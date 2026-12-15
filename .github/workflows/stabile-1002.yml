@@ -39,6 +39,7 @@ jobs:
         run: node parata-legibility-test.mjs | grep -v '^(1)'
       - name: parata-legibility (rosso, scena scurita, deve fallire)
         working-directory: tests/visual
+        shell: bash
         run: |
-          if CPM_NO_G961=1 node parata-legibility-test.mjs | grep -v '^(1)'; then echo "ROSSO NON RIUSCITO"; exit 1; fi
-          echo "rosso ok"
+          if CPM_NO_G961=1 node parata-legibility-test.mjs > rosso.txt; then cat rosso.txt; echo "ROSSO NON RIUSCITO"; exit 1; fi
+          grep -E "giro intero|luminosita|SCENA TROPPO" rosso.txt; echo "rosso ok"
