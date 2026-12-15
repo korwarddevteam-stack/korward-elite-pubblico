@@ -585,13 +585,48 @@ function proposteEsteroAg(p,lg,max){
   if(pair&&!r.some(x=>x.v.esito==="si")){const sec=CLUBS.filter(c=>c.lg===pair[1]&&!c.isU18).map(voto).filter(x=>x.v.esito==="si").sort((a,b)=>a.ord-b.ord);
     if(sec.length)r=sec.slice(0,N);}
   return r.map(x=>({club:x.club,esito:x.v.esito,testo:x.v.testo}));}
+/* [giro 1007 · PO-1165, «Quella + le idee piu' semplici»] DUE IDEE DEL RAPPORTO agente-cuore, le piu' semplici, sulle stesse regole.
+   1) «Voglio giocare le coppe europee»: club che oggi stanno in zona Europa nel loro campionato. Il tuo campionato si legge dalla
+      classifica VERA (p.standings, appena c'e' una giornata giocata); gli altri campionati il gioco non li simula giornata per giornata,
+      quindi il procuratore li ordina per prestigio del club (con lo spostamento di prestigio della carriera, clubPrestigeShifts) — e lo
+      DICE («di solito», non «sono qualificati»). Quanti posti: postiEuropa530 (la regola unica del rollover); che coppa: coppaPerPosto763.
+   2) «Torno a casa»: dai 30 anni, se la squadra del cuore e' un'altra, il procuratore la propone lui (riga nel riquadro + tasto che apre la
+      stessa valutazione); se il cuore non l'hai ancora detto, ti chiede quale sia. Niente contratto nuovo: il contatto e' quello di sempre.
+   Rosso window.__CPM_NO_G1007: niente terzo tasto, niente proposta di ritorno (com'era). */
+function _no1007(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1007;}catch(_e){return false;}}
+function zonaEuropaAg(p,lg){
+  if(typeof CLUBS==="undefined")return[];const n=(typeof postiEuropa530==="function")?postiEuropa530(lg):0;if(!n)return[];
+  const sh=(p&&p.clubPrestigeShifts)||{};const ov=(p&&p.leagueOverrides)||{};
+  const della=CLUBS.filter(c=>c&&!c.isU18&&((ov[c.id]||c.lg)===lg));
+  const mia=p&&p.club&&(ov[p.club.id]||p.club.lg)===lg;const st=(p&&p.standings)||[];
+  let ord=null,vera=false;
+  if(mia&&st.some(r=>r&&(r.played|0)>0)){
+    const ids=st.slice().sort((a,b)=>(b.pts-a.pts)||((b.gf-b.ga)-(a.gf-a.ga))||((b.gf|0)-(a.gf|0))).map(r=>r.id||r.n);
+    ord=ids.map(id=>della.find(c=>c.id===id||c.n===id)).filter(Boolean);vera=ord.length>=n;}
+  if(!vera)ord=della.slice().sort((a,b)=>((+b.p||60)+(sh[b.id]||0))-((+a.p||60)+(sh[a.id]||0))||a.n.localeCompare(b.n));
+  return ord.slice(0,n).map((c,i)=>({club:c,pos:i+1,coppa:(typeof coppaPerPosto763==="function")?coppaPerPosto763(lg,i):"UCL",vera}));}
+function proposteEuropaAg(p,max){
+  if(_no1007()||typeof CLUBS==="undefined")return[];const N=max||3;const curP=+((p&&p.club&&p.club.p)||60);const cid=(p&&p.club&&p.club.id)||"";
+  const lgs=[...new Set(CLUBS.filter(c=>c&&!c.isU18&&c.lg).map(c=>c.lg))];
+  const tutti=[];lgs.forEach(lg=>zonaEuropaAg(p,lg).forEach(z=>{if(z.club.id!==cid)tutti.push(z);}));
+  const vot=tutti.map(z=>{const v=valutaClubAgente(p,z.club.id);return{...z,esito:v.esito,testo:v.testo,ord:(v.esito==="si"?0:1)*1000+(z.coppa==="UCL"?0:z.coppa==="UEL"?1:2)*4+Math.abs((+z.club.p||60)-(curP+3))/10};});
+  vot.sort((a,b)=>a.ord-b.ord||a.club.n.localeCompare(b.club.n));
+  return vot.slice(0,N).map(z=>({club:z.club,esito:z.esito,testo:z.testo,coppa:z.coppa,pos:z.pos,vera:z.vera}));}
+function ritornoAg(p){
+  if(_no1007()||_noCuore())return null;const _p=p||{};
+  if((_p.proStatus||"u18")!=="pro"||(+_p.age||0)<30||_p.loan||!_p.hasAgent)return null;
+  const cuore=_p.cuoreClub&&typeof CLUBS!=="undefined"?CLUBS.find(c=>c.id===_p.cuoreClub):null;
+  if(cuore&&_p.club&&_p.club.id===cuore.id)return null;
+  if(cuore)return{tipo:"cuore",club:cuore,testo:`Hai ${_p.age} anni. Se un giorno vuoi chiudere al ${cuore.n}, la squadra che tifavi da bambino, è il momento di parlarne.`};
+  return{tipo:"scegli",club:null,testo:`Hai ${_p.age} anni. C'è una squadra a cui sei legato da bambino? Se vuoi tornare a casa, dimmi quale.`};}
 /* il contatto: l'offerta vera, dal generatore di sempre, sul club della pista (null se oggi non si puo') */
 function contattoClubAgente(p,clubId){
   if(_noCuore())return null;const v=valutaClubAgente(p,clubId);if(v.esito!=="si")return null;
   const o=generateTransferOffer(p,{mode:"club",clubId,forza:true});
   return(o&&o.club&&o.club.id===clubId)?{...o,pista:(p.pistaAgente&&p.pistaAgente.tipo)||"cuore"}:null;}
 if(typeof window!=='undefined'){window.valutaClubAgente=valutaClubAgente;window.legheEsteroAg=legheEsteroAg;window.proposteEsteroAg=proposteEsteroAg;
-  window.contattoClubAgente=contattoClubAgente;window.cassaClubAg=cassaClubAg;window.mercatoApertoAg=mercatoApertoAg;}
+  window.contattoClubAgente=contattoClubAgente;window.cassaClubAg=cassaClubAg;window.mercatoApertoAg=mercatoApertoAg;
+  window.zonaEuropaAg=zonaEuropaAg;window.proposteEuropaAg=proposteEuropaAg;window.ritornoAg=ritornoAg;}
 
 /* [7.378.0 Procuratore R5 §6 «il procuratore NON deve aspettare che il giocatore lo interroghi» +
    §8 «ponte narrativo verso il mercato, con progressione»] L'INIZIATIVA.
