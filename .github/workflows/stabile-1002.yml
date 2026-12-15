@@ -37,7 +37,7 @@ jobs:
       - name: parata-legibility (verde)
         working-directory: tests/visual
         run: node parata-legibility-test.mjs | grep -v '^(1)'
-      - name: parata-legibility (rosso, scena scurita: deve fallire)
+      - name: parata-legibility (rosso, scena scurita, deve fallire)
         working-directory: tests/visual
         run: |
           if CPM_NO_G961=1 node parata-legibility-test.mjs | grep -v '^(1)'; then echo "ROSSO NON RIUSCITO"; exit 1; fi
