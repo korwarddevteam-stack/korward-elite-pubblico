@@ -2611,3 +2611,6 @@ Sulla scheda delle idee agente-cuore Antonio ha scelto «Quella + le idee più s
 
 ### 15/12 21:02 (ora di Roma) — questionario: PO-1091, rapporto col presidente
 Sulla scheda del rapporto col presidente Antonio ha scelto «Rinnovi + cessioni + promesse» (scelta di Antonio sulla scheda, 15/12 20:02 UTC) → il rapporto pesa su rinnovi, offerte/cessioni e promesse mantenute o rotte. Giro 1008 (Opus, giro grande).
+
+### 15/12 21:07 (ora di Roma) — questionario: PO-555, cammino nella card «Prossima»
+Sulla scheda del cammino della squadra Antonio ha scelto «Ultime 5 + record stagione» (scelta di Antonio sulla scheda, 15/12 20:07 UTC) → nella card «Prossima» della Home le ultime 5 con V/P/S colorate e il totale vittorie-pareggi-sconfitte della stagione. Giro 1009 (Sonnet).
