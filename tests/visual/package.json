@@ -1006,6 +1006,7 @@
     "svincolato-198": "node svincolato-198.mjs",
     "svincolato-913": "node svincolato-913.mjs",
     "agente-cuore": "node agente-cuore.mjs",
+    "agente-1007": "node agente-1007.mjs",
     "home-199": "node home-199.mjs",
     "prima-giornata-371": "node prima-giornata-371.mjs",
     "home-298": "node home-298.mjs && CPM_ROSSO=1 node home-298.mjs",
