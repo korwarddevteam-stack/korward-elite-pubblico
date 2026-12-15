@@ -59,7 +59,12 @@ async function renewIfNeeded(page,c,s,tried){
   if(currentScreen!=='dashboard')await page.evaluate(()=>window.__CPM_CAREER.goScreen('dashboard'));
   await page.evaluate(()=>window.__CPM_CAREER.goTab('dashboard'));
   await sleep(120);
-  for(let n=0;n<12;n++){
+  /* [giro 1004 PO-1197] Sotto carico un riquadro (festa, mister, svincolato198) si apre con una dissolvenza SOPRA il bottone scelto fra la
+     lettura e il clic: il clic scade perche' un altro riquadro intercetta il tocco. Non e' un difetto del gioco ma una corsa della sonda:
+     il clic sul bottone scelto dura poco (1,5 s) e, se scade, si rilegge lo stato (il riquadro in cima e' ora un altro) invece di morire.
+     Il controllo non si allenta: il clic finale su «Negozia rinnovo» e' ancora obbligatorio e, dopo i tentativi, lancia lo stesso errore. */
+  let clickRetry1004=0;
+  for(let n=0;n<16;n++){
     const active=await page.evaluate(()=>{
       document.querySelectorAll('[data-cpm-qa-active]').forEach(x=>x.removeAttribute('data-cpm-qa-active'));
       const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.includes('Negozia rinnovo'));
@@ -82,7 +87,9 @@ async function renewIfNeeded(page,c,s,tried){
       return{ready:false,reason:'renew button obstructed',hit:hit?.textContent?.slice(0,160)};
     });
     if(active.choice){
-      await page.locator('[data-cpm-qa-active="1"]').first().click({timeout:8000});await sleep(120);
+      try{await page.locator('[data-cpm-qa-active="1"]').first().click({timeout:1500});}
+      catch(e){clickRetry1004++;c.interventions.push({season:s.season,week:s.week,screen:'active blocking modal',action:'diagnostic: click covered by a newer modal, re-reading',label:active.label,retry:clickRetry1004});await sleep(250);continue;}
+      await sleep(120);
       c.interventions.push({season:s.season,week:s.week,screen:'active blocking modal',action:'UI: first active choice',label:active.label,modal:active.modal});
       continue;
     }
@@ -96,7 +103,17 @@ async function renewIfNeeded(page,c,s,tried){
     c.contractActions.push({before,screen,action:'renew-button-not-visible'});
     return await page.evaluate(()=>window.__CPM_CAREER.snapshot());
   }
-  try{await renew.click({timeout:4000});}catch(e){
+  let renewErr1004=null;
+  for(let t=0;t<3;t++){
+    try{await renew.click({timeout:4000});renewErr1004=null;break;}catch(e){
+      renewErr1004=e;if(t===2)break;
+      /* un riquadro puo' essersi aperto sopra il bottone dopo la lettura: lo si chiude (stessa regola del ciclo sopra) e si riprova */
+      const ch=await page.evaluate(()=>{const modals=[...document.querySelectorAll('div')].filter(x=>{const r=x.getBoundingClientRect(),st=getComputedStyle(x);return r.width>0&&r.height>0&&st.position==='fixed'&&Number.parseInt(st.zIndex,10)>=1000;}).reverse();for(const m of modals)for(const b of m.querySelectorAll('button')){const q=b.getBoundingClientRect();if(!q.width||!q.height||b.disabled)continue;const cx=q.x+q.width/2,cy=q.y+q.height/2;if(cx<0||cy<0||cx>=innerWidth||cy>=innerHeight)continue;const h=document.elementFromPoint(cx,cy);if(h!==b&&!b.contains(h))continue;b.setAttribute('data-cpm-qa-active','1');return b.textContent?.trim().slice(0,160);}return null;});
+      if(ch){await page.locator('[data-cpm-qa-active="1"]').first().click({timeout:1500}).catch(()=>{});c.interventions.push({season:s.season,week:s.week,screen:'renewal click retry',action:'UI: closed a modal opened over the button',label:ch,retry:t+1});}
+      await sleep(300);
+    }
+  }
+  if(renewErr1004){const e=renewErr1004;
     const blocker=await page.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.includes('Negozia rinnovo'));if(!b)return{button:'missing'};const r=b.getBoundingClientRect();return{screen:window.__CPM_CAREER?.screen(),button:{x:r.x,y:r.y,w:r.width,h:r.height},atPoint:document.elementsFromPoint(r.x+r.width/2,r.y+r.height/2).slice(0,6).map(x=>({tag:x.tagName,text:x.textContent?.slice(0,100)||'',className:typeof x.className==='string'?x.className.slice(0,100):''})),visibleButtons:[...document.querySelectorAll('button')].filter(x=>x.getBoundingClientRect().width&&x.getBoundingClientRect().height).slice(-18).map(x=>x.textContent?.trim().slice(0,85))};});
     await page.screenshot({path:path.join(ROOT,'reports/codex/career-renew-blocked-86.png')}).catch(()=>{});
     c.contractActions.push({before,screen,action:'UI renewal blocked',blocker,error:String(e.message).slice(0,160)});
