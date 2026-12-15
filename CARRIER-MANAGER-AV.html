@@ -23353,6 +23353,9 @@ function ThreeMatchView(props){
           let a=null;for(const x of (glbAvatars||[]))if(x&&x.proc===pp.mesh){a=x;break;}
           out.push({i,d:+d.toFixed(2),g:a?(a._gName||null):null,w:(a&&a._gAct)?+a._gAct.getEffectiveWeight().toFixed(2):0});});
         return {by:+ball.position.y.toFixed(2),p:out};}catch(_e){return null;}};
+      window.__CPM_ALTEZZA1022=function(){try{const _h=(renderer&&renderer.domElement&&renderer.domElement.clientHeight)||915;camera.updateMatrixWorld(true);/* [giro 1022, solo sonde] altezza apparente (frazione dello schermo) e quadro di portiere avversario, eroe e pallone */
+        const alt=(m)=>{if(!m)return null;const a=new THREE.Vector3(m.position.x,0,m.position.z).project(camera),b=new THREE.Vector3(m.position.x,1.75,m.position.z).project(camera);return{h:+(Math.abs(b.y-a.y)/2).toFixed(3),on:Math.abs(a.x)<=1&&Math.abs(b.y)<=1&&Math.abs(a.y)<=1&&a.z<1};};
+        const bp=ball.position.clone().project(camera);return{gk:alt(awayGkMesh),eroe:alt(hero),pal:{on:Math.abs(bp.x)<=1&&Math.abs(bp.y)<=1&&bp.z<1,x:+bp.x.toFixed(2),y:+bp.y.toFixed(2)},arco:!!ballArcActive,aT:+(+ballArcT||0).toFixed(2)};}catch(_e){return null;}};
       window.__CPM_INQ74=function(gx,gy){try{const v=new THREE.Vector3(G2X(gx),0.5,G2Z(gy)).project(camera);return{x:+v.x.toFixed(2),y:+v.y.toFixed(2),on:Math.abs(v.x)<=1&&Math.abs(v.y)<=1&&v.z<1};}catch(_e){return null;}};/* [sonda #74] un punto del campo e' in quadro? (test-only) */
       window.__CPM_PALL278=function(){try{const _g=ball.geometry.parameters||{},_hg=ballHalo.geometry.parameters||{};const _hh=(renderer&&renderer.domElement&&renderer.domElement.clientHeight)||915,_ww=(renderer&&renderer.domElement&&renderer.domElement.clientWidth)||412;
         const _c=ball.position.clone().project(camera);const _rt=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0).normalize();const _re=_g.radius*ball.scale.x;
