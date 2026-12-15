@@ -418,6 +418,24 @@ const CHIAVI868={/* misurato sulle foto del banco (giro 868) e sui provini del 5
     {u:0.55,o:{upperarm_l:{R:150,F:-8},upperarm_r:{R:150,F:8},lowerarm_l:{R:30},lowerarm_r:{R:30},spine_02:{R:-6},head:{R:-4}}},
     {u:0.80,o:{upperarm_l:{R:42,F:-4},upperarm_r:{R:42,F:4},lowerarm_l:{R:62},lowerarm_r:{R:62},spine_02:{R:-3}}},
     {u:1.00,o:{upperarm_l:{R:38,F:-4},upperarm_r:{R:38,F:4},lowerarm_l:{R:66},lowerarm_r:{R:66},spine_02:{R:-2}}}]};
+/* [giro 1025 PO-1214 «Migliora la fluidita' e la qualita' nello scambio della maglia», Antonio 15/12 21:58] LE POSE SI PASSANO IL TESTIMONE.
+   Misurato (sonda misura-1025, passo fisso 1/60 s): al cambio di fase la mano saltava fino a 13,7 u/s in UN fotogramma (t 3,92 togli→scambio,
+   t 6,62 indossa→abbraccio), 79 fotogrammi sopra 3 u/s. Causa: ogni gesto a chiavi partiva dalla posa ferma ({u:0} vuota) mentre il gesto di
+   prima finiva con le braccia avanti, e il mixer al cambio li media a peso pieno: le braccia cadevano a meta' strada in un fotogramma. Ora la
+   prima chiave di ogni gesto della scena e' l'ULTIMA del gesto che lo precede (stretta → togli · togli → scambio · scambio → indossa868 ·
+   indossa → abbraccio868). L'abbraccio e' suo (abbraccio868): un braccio sopra la spalla e uno sotto il braccio dell'altro, busto e testa di
+   lato; le mani le porta sulla schiena l'IK di _abbraccio1025 (src/12, dopo la presa 874). Rosso __CPM_NO_G1025 (letto al caricamento: le
+   clip si costruiscono una volta): pose e abbraccio di prima. */
+function _g1025(){try{return _g868()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1025);}catch(_e){return false;}}
+if(!(typeof window!=='undefined'&&window.__CPM_NO_G1025)){
+  const _fine=n=>{const K=CHIAVI868[n];return JSON.parse(JSON.stringify(K[K.length-1].o||{}));};
+  CHIAVI868.togli868=[{u:0,o:_fine('stretta868')}].concat(CHIAVI868.togli868.slice(1));
+  CHIAVI868.scambio868=[{u:0,o:_fine('togli868')}].concat(CHIAVI868.scambio868.slice(1));
+  CHIAVI868.indossa868=[{u:0,o:_fine('scambio868')}].concat(CHIAVI868.togli868.slice(1));
+  CHIAVI868.abbraccio868=[{u:0,o:_fine('togli868')},
+    {u:0.22,o:{upperarm_r:{R:42,F:-38},lowerarm_r:{R:30},upperarm_l:{R:36,F:38},lowerarm_l:{R:30},spine_02:{R:-3},head:{U:8}}},/* braccia aperte mentre si viene incontro */
+    {u:0.40,o:{upperarm_r:{R:80,F:-10},lowerarm_r:{R:56},upperarm_l:{R:46,F:12},lowerarm_l:{R:66},spine_02:{R:-8,F:-6},head:{F:-8,U:26}}},
+    {u:1.00,o:{upperarm_r:{R:80,F:-10},lowerarm_r:{R:58},upperarm_l:{R:46,F:12},lowerarm_l:{R:66},spine_02:{R:-8,F:-6},head:{F:-8,U:26}}}];}
 Object.assign(CHIAVI577,CHIAVI868);
 /* lo scambio delle divise. I corpi della partita (CGTrader) vestono la maglia con materiali del pacchetto chiamati «HyperShirt*»,
    condivisi fra i compagni (cache dei kit, _applyHyperKit): non si ritinge un materiale (cambierebbe la squadra intera), si scambiano i
@@ -518,6 +536,40 @@ function _presa874(root,S,r,sx,w){try{const B=_ossa874(root);if(!B||typeof THREE
   for(const b of [B.U,B.F,B.H]){const u=b.userData;(u.q874o||(u.q874o=new T.Quaternion())).copy(b.quaternion);}
   return true;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_E874=String(_e&&_e.message||_e);}catch(_e2){}return false;}}
 /* PRESA874-FINE */
+/* [giro 1025 PO-1214] le ossa che contano nello scambio di maglia, dallo scheletro di una maglia DISEGNATA (come _ossa874) */
+function _ossa1025(root){if(!root)return null;const u=root.userData||(root.userData={});if(u.b1025&&u.b1025.vis&&u.b1025.vis.visible)return u.b1025;let R=null;
+  root.traverse(o=>{if(R||!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const B={vis:o};for(const b of o.skeleton.bones){if(b.name==='hand_l')B.hl=b;else if(b.name==='hand_r')B.hr=b;else if(b.name==='head')B.te=b;else if(b.name==='spine_03')B.pe=b;else if(b.name==='pelvis')B.ba=b;}
+    if(B.hl&&B.hr&&B.te&&B.pe)R=B;});u.b1025=R;return R;}
+/* [giro 1025] LE BRACCIA DELL'ABBRACCIO: IK a due ossa (stessa geometria della presa 874: coseno nel piano del gomito della posa) per le due
+   braccia di ciascuno. Bersagli sulla SCHIENA dell'altro: la destra sopra la sua spalla sinistra (scapola), la sinistra sotto il suo braccio
+   destro (fianco, dietro); due pacche della destra. Si disfa in testa al fotogramma (_dis1025, come _dis874). */
+let _w1025=null;
+function _braccio1025(root,lato){if(!root)return null;const u=root.userData||(root.userData={});const K='a1025'+lato;if(u[K]&&u[K].vis&&u[K].vis.visible)return u[K];let R=null;
+  root.traverse(o=>{if(R||!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const B={vis:o};for(const b of o.skeleton.bones){if(b.name==='upperarm_'+lato)B.U=b;else if(b.name==='lowerarm_'+lato)B.F=b;else if(b.name==='hand_'+lato)B.H=b;}
+    if(B.U&&B.F&&B.H&&B.F.parent===B.U&&B.H.parent===B.F)R=B;});u[K]=R;return R;}
+function _dis1025(root){try{if(!root||!root.userData)return;for(const K of ['a1025l','a1025r']){const B=root.userData[K];if(!B)continue;for(const b of [B.U,B.F]){const u=b.userData;if(u.q1025o){if(b.quaternion.equals(u.q1025o))b.quaternion.copy(u.q1025i);u.q1025o=null;}}}}catch(_e){}}
+function _ik1025(B,tgt,w){try{if(!B||!(w>0))return false;const T=THREE;const W=_w1025||(_w1025={s:new T.Vector3(),el:new T.Vector3(),hn:new T.Vector3(),D:new T.Vector3(),e:new T.Vector3(),e2:new T.Vector3(),nr:new T.Vector3(),pp:new T.Vector3(),t:new T.Vector3(),q:new T.Quaternion(),pw:new T.Quaternion(),uw:new T.Quaternion(),lw:new T.Quaternion()});
+  B.U.parent.updateWorldMatrix(true,true);for(const b of [B.U,B.F]){const u=b.userData;(u.q1025i||(u.q1025i=new T.Quaternion())).copy(b.quaternion);}
+  B.U.getWorldPosition(W.s);B.F.getWorldPosition(W.el);B.H.getWorldPosition(W.hn);W.t.lerpVectors(W.hn,tgt,w);
+  const a1=W.el.distanceTo(W.s),b1=W.hn.distanceTo(W.el);if(a1<1e-5||b1<1e-5)return false;
+  W.D.subVectors(W.t,W.s);let dl=W.D.length();if(dl<1e-5)return false;W.D.multiplyScalar(1/dl);dl=Math.max(Math.abs(a1-b1)+1e-4,Math.min(a1+b1-1e-3,dl));
+  W.e2.subVectors(W.el,W.s);W.nr.crossVectors(W.e2,W.e.subVectors(W.hn,W.s));if(W.nr.lengthSq()<1e-10)W.nr.set(0,1,0).cross(W.D);
+  W.pp.crossVectors(W.nr,W.D);if(W.pp.lengthSq()<1e-12)return false;W.pp.normalize();if(W.pp.dot(W.e2)<0)W.pp.negate();
+  const ca=Math.max(-1,Math.min(1,(a1*a1+dl*dl-b1*b1)/(2*a1*dl))),sa=Math.sqrt(Math.max(0,1-ca*ca));
+  W.e.copy(W.D).multiplyScalar(ca*a1).addScaledVector(W.pp,sa*a1);
+  W.q.setFromUnitVectors(W.e2.normalize(),W.nr.copy(W.e).normalize());B.U.getWorldQuaternion(W.uw);B.U.parent.getWorldQuaternion(W.pw);
+  B.U.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.uw));B.U.updateMatrixWorld(true);
+  B.F.getWorldPosition(W.el);B.H.getWorldPosition(W.hn);W.e2.subVectors(W.hn,W.el);W.e.copy(W.s).addScaledVector(W.D,dl).sub(W.el);
+  if(W.e2.lengthSq()>1e-10&&W.e.lengthSq()>1e-10){W.q.setFromUnitVectors(W.e2.normalize(),W.e.normalize());B.F.getWorldQuaternion(W.lw);B.F.parent.getWorldQuaternion(W.pw);B.F.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));B.F.updateMatrixWorld(true);}
+  for(const b of [B.U,B.F]){const u=b.userData;(u.q1025o||(u.q1025o=new T.Quaternion())).copy(b.quaternion);}return true;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_E1025=String(_e&&_e.message||_e);}catch(_e2){}return false;}}
+/* A abbraccia B: rA/rB radici disegnate, w peso, t tempo di scena (pacche) */
+function _abbraccio1025(rA,rB,w,t,ry){try{const T=THREE,PB=_ossa1025(rB);if(!PB)return 0;
+  const b=PB.pe.getWorldPosition(new T.Vector3());const n=new T.Vector3(Math.sin(ry),0,Math.cos(ry));/* dove guarda A (la schiena di B sta oltre il suo petto lungo questa retta) */
+  const dx=new T.Vector3(-n.z,0,n.x);/* destra di A: guardando +x la destra e' +z */
+  const pat=(t>7.35&&t<8.05)?0.035*Math.max(0,Math.sin((t-7.35)/0.35*Math.PI*2)):0;
+  const tR=b.clone().addScaledVector(n,0.11).addScaledVector(dx,0.02);tR.y-=0.01-pat;/* sopra la sua spalla sinistra, sulla scapola */
+  const tL=b.clone().addScaledVector(n,0.08).addScaledVector(dx,-0.12);tL.y-=0.06;/* sotto il suo braccio destro, a meta' schiena */
+  let k=0;if(_ik1025(_braccio1025(rA,'r'),tR,w))k++;if(_ik1025(_braccio1025(rA,'l'),tL,w))k++;return k;}catch(_e){return 0;}}
 /* la base e' la posa FERMA: `idle` del corpo e' un'attesa lunga 8,2 s che sposta il peso e alza un ginocchio (misurato nei provini):
    sotto un'esultanza le gambe camminerebbero. Si prende il suo primo fotogramma e lo si tiene per DUR577 secondi. */
 const DUR577=2.4;
@@ -1933,14 +1985,19 @@ function ThreeMatchView(props){
         /* macchie in proporzione al capo (misurato: con una frequenza sola per tutto il corpo i pantaloncini erano UNA cella, tutti grigi) */
         const nc=/Shirt/.test(base.name)?9:(/Shorts/.test(base.name)?6:10),F=new THREE.Vector3(nc/dm,bb.min.y,sy||1);
         const w=/Shirt/.test(base.name)?0.6:(/Boots/.test(base.name)?0.75:1.0);
+        /* [giro 1025 PO-1214 «macchie grigie sui pantaloncini»] misurato con la pioggia sul banco: il fango era un marrone quasi nero
+           (0,085·0,055·0,026) mescolato a meta' sulla stoffa bianca = grigio (0,54·0,53·0,51), e il bordo largo della macchia lo
+           sfumava in alone. Ora la terra MOLTIPLICA il colore della stoffa per un marrone (resta terra su ogni tinta: beige-marrone sul
+           bianco, piu' scuro sul colore) e il bordo e' stretto: chiazze, non nebbia. Rosso __CPM_NO_G1025: il fango di prima. */
+        const _v1025=!(typeof window!=='undefined'&&window.__CPM_NO_G1025);
         m.onBeforeCompile=(sh,r)=>{if(typeof prev==='function'&&prev!==THREE.Material.prototype.onBeforeCompile)prev.call(m,sh,r);
           sh.uniforms.uSporco866=u;sh.uniforms.uF866={value:F};sh.uniforms.uW866={value:w};
           sh.vertexShader='varying vec3 vP866;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n\tvP866=position;');
           sh.fragmentShader='uniform float uSporco866;\nuniform vec3 uF866;\nuniform float uW866;\nvarying vec3 vP866;\nfloat _h866(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat _vn866(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(_h866(i),_h866(i+vec2(1.,0.)),f.x),mix(_h866(i+vec2(0.,1.)),_h866(i+vec2(1.,1.)),f.x),f.y);}\n'+sh.fragmentShader
-            .replace('#include <map_fragment>','#include <map_fragment>\n\tfloat _m866=0.;\n\tif(uSporco866>0.001){vec3 _q=vP866*uF866.x;float _n866=(_vn866(_q.xy)+_vn866(_q.zy+7.3))*0.33+_vn866(_q.xz*2.3+1.7)*0.34;float _lo=1.-clamp((vP866.y-uF866.y)/uF866.z,0.,1.);float _s=uSporco866*(0.55+0.65*_lo);_m866=smoothstep(0.58-0.30*_s,0.76-0.22*_s,_n866)*uW866*min(1.,_s*1.6)*0.9;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.085,0.055,0.026),_m866);}')
+            .replace('#include <map_fragment>','#include <map_fragment>\n\tfloat _m866=0.;\n\tif(uSporco866>0.001){vec3 _q=vP866*uF866.x;float _n866=(_vn866(_q.xy)+_vn866(_q.zy+7.3))*0.33+_vn866(_q.xz*2.3+1.7)*0.34;float _lo=1.-clamp((vP866.y-uF866.y)/uF866.z,0.,1.);float _s=uSporco866*(0.55+0.65*_lo);'+(_v1025?'_m866=smoothstep(0.60-0.30*_s,0.68-0.26*_s,_n866)*uW866*min(1.,_s*1.6)*0.92;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.40,0.27,0.13),_m866);':'_m866=smoothstep(0.58-0.30*_s,0.76-0.22*_s,_n866)*uW866*min(1.,_s*1.6)*0.9;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.085,0.055,0.026),_m866);')+'}')
             .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n\ttotalEmissiveRadiance*=(1.-0.8*_m866);');
           try{if(typeof window!=='undefined')window.__CPM_SP866N=(window.__CPM_SP866N|0)+1;}catch(_e){}};
-        m.customProgramCacheKey=()=>'fango866|'+pk;m.needsUpdate=true;o.material=m;}
+        m.customProgramCacheKey=()=>'fango866'+(_v1025?'v':'')+'|'+pk;m.needsUpdate=true;o.material=m;}
       try{if(typeof window!=='undefined')window.__CPM_FANGO866=(window.__CPM_FANGO866|0)+tocca.length;}catch(_e){}
     }catch(_e866){try{if(typeof window!=='undefined')window.__CPM_SEGNI866_ERR='fango: '+String(_e866&&_e866.message||_e866);}catch(_e){}}};
     // [7.94.0 collaudo PO «le bandierine sul campo non si vedono»] BANDIERINE D'ANGOLO: 4 aste con bandierina ai
@@ -2352,7 +2409,7 @@ function ThreeMatchView(props){
       if(protectedPose)_animLodStats.protected++;if(cadence===1)_animLodStats.fullRate++;else if(cadence===2)_animLodStats.halfRate++;else _animLodStats.quarterRate++;
       if(!due)return false;
       av._animLodAccum=(av._animLodAccum||0)+delta;const sample=Math.min(av._animLodAccum,0.066);av._animLodAccum=0;
-      av.mx.update(sample);if(typeof window!=='undefined'&&window.__CPM_J469)av._mx469={f:_animLodStats.frames,s:+sample.toFixed(3),c:cadence,p:[+_animLodProbe.x.toFixed(2),+_animLodProbe.y.toFixed(2),+_animLodProbe.z.toFixed(4)],cm:camera.uuid===(sr.current.camera&&sr.current.camera.uuid)?1:0};if(av._hyper&&av.visualRoot){_dis874(av.visualRoot);/* [giro 874] la presa si disfa prima della postura */_corrPostura23(_ossa23(av.visualRoot));}_piedi77(av);_animLodStats.mixerUpdates++;_animLodStats.lastFrameUpdates++;return true;
+      av.mx.update(sample);if(typeof window!=='undefined'&&window.__CPM_J469)av._mx469={f:_animLodStats.frames,s:+sample.toFixed(3),c:cadence,p:[+_animLodProbe.x.toFixed(2),+_animLodProbe.y.toFixed(2),+_animLodProbe.z.toFixed(4)],cm:camera.uuid===(sr.current.camera&&sr.current.camera.uuid)?1:0};if(av._hyper&&av.visualRoot){_dis874(av.visualRoot);_dis1025(av.visualRoot);/* [giro 1025] anche l'abbraccio *//* [giro 874] la presa si disfa prima della postura */_corrPostura23(_ossa23(av.visualRoot));}_piedi77(av);_animLodStats.mixerUpdates++;_animLodStats.lastFrameUpdates++;return true;
     };
     if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))try{window.__CPM_BURST77=(home)=>{goalBurstT=0;goalBurstHome=!!home;goalBurstStadHome=!!home;return true;};}catch(_e77b){}/* [7.999.77+] test-only: fa esultare la panchina come per un gol (home=true: la panchina di casa) */
     if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))try{window.__CPM_F077_SET=(v)=>{const a=(glbAvatars||[]).find(x=>x&&x.proc&&x.proc._isHero);if(!a)return false;a._f077=+v;return true;};}catch(_e203){}/* [7.999.143] test-only: impone la quota a terra dell'eroe (una partita che l'ha trascinata giu'), per un guardiano piedi-203 che non dipenda dal caso */
@@ -12883,20 +12940,27 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(typeof window!=='undefined'&&window.__CPM_CERT_SET!=null&&(_CPM_TEST||_SIT_TEST)){_S.t=+window.__CPM_CERT_SET||0;window.__CPM_CERT_SET=null;}if(typeof window!=='undefined'&&window.__CPM_T868!=null&&(_CPM_TEST||_SIT_TEST))_S.t=+window.__CPM_T868;/* [giro 868] solo banco: tempo di scena inchiodato per misurare e fotografare *//* stesso varco di collaudo della premiazione: la sonda centra ogni tempo */
           const _t=_S.t,_om=_S.om;ceremonyT=_t;
           const _V=_sv868(),T8=TEMPI868;/* [scambio vero] le fasi nuove: togli · scambio (le maglie passano di mano) · indossa */
-          const _fase=_V?(_t<T8.incontro?"incontro":_t<T8.mano?"mano":_t<T8.togli?"togli":_t<T8.scambio?"scambio":_t<T8.indossa?"indossa":_t<T8.abbraccio?"abbraccio":"congedo"):(_t<1.3?"incontro":_t<2.7?"mano":_t<3.9?"scambio":_t<5.6?"abbraccio":"congedo");
+          const _fase=_S.fase1025=_V?(_t<T8.incontro?"incontro":_t<T8.mano?"mano":_t<T8.togli?"togli":_t<T8.scambio?"scambio":_t<T8.indossa?"indossa":_t<T8.abbraccio?"abbraccio":"congedo"):(_t<1.3?"incontro":_t<2.7?"mano":_t<3.9?"scambio":_t<5.6?"abbraccio":"congedo");
           try{if(typeof _bShadow534!=='undefined'&&_bShadow534)_bShadow534.visible=false;}catch(_e){}/* [scambio vero] misurato sulle foto: il pallone era nascosto ma la sua ombra ambra restava a terra fra i due (macchia sul cerchio) */
           const _dM=_g874()?0.35:0.46;/* [giro 874] misurato: a 0,92 u con braccia di 0,42 u di portata le mani non arrivano (palmi a 0,79): la stretta si fa a 0,70 u */
-          const _d=_V?(_t<T8.incontro?(1.9-(1.9-_dM)*Math.min(1,_t/1.15)):_t<T8.mano?_dM:_t<T8.indossa?(_dM+(0.5-_dM)*Math.min(1,(_t-T8.mano)/0.3)):_t<T8.abbraccio?(0.5-(0.5-0.33)*Math.min(1,(_t-T8.indossa)/0.4)):(0.33+(0.75-0.33)*Math.min(1,(_t-T8.abbraccio)/0.5))):_t<1.3?(1.9-(1.9-_dM)*Math.min(1,_t/1.15)):_t<2.7?_dM:_t<3.9?(_dM+(0.46-_dM)*Math.min(1,(_t-2.7)/0.3)):_t<5.6?(0.46-(0.46-0.33)*Math.min(1,(_t-3.9)/0.4)):(0.33+(0.75-0.33)*Math.min(1,(_t-5.6)/0.5));/* mani che si toccano, scambio a 0,92 u, abbraccio a 0,66 */
+          let _d=_V?(_t<T8.incontro?(1.9-(1.9-_dM)*Math.min(1,_t/1.15)):_t<T8.mano?_dM:_t<T8.indossa?(_dM+(0.5-_dM)*Math.min(1,(_t-T8.mano)/0.3)):_t<T8.abbraccio?(0.5-(0.5-0.33)*Math.min(1,(_t-T8.indossa)/0.4)):(0.33+(0.75-0.33)*Math.min(1,(_t-T8.abbraccio)/0.5))):_t<1.3?(1.9-(1.9-_dM)*Math.min(1,_t/1.15)):_t<2.7?_dM:_t<3.9?(_dM+(0.46-_dM)*Math.min(1,(_t-2.7)/0.3)):_t<5.6?(0.46-(0.46-0.33)*Math.min(1,(_t-3.9)/0.4)):(0.33+(0.75-0.33)*Math.min(1,(_t-5.6)/0.5));/* mani che si toccano, scambio a 0,92 u, abbraccio a 0,66 */
+          /* [giro 1025] abbraccio vero: petto contro petto (radici a 0,42, non 0,66 con le braccia tese davanti alle facce), avvicinamento e
+             congedo in curva dolce invece che a rampa (la rampa partiva e si fermava di colpo) */
+          const _sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+          let _z1025=0;/* ognuno si sposta un poco alla SUA sinistra: le teste si passano di fianco, il braccio destro va sopra la spalla dell'altro */
+          if(_V&&_g1025()&&_t>=T8.indossa){const _k=_t<T8.abbraccio?_sm((_t-T8.indossa-0.15)/0.6):1-_sm((_t-T8.abbraccio)/0.8);_d=_t<T8.abbraccio?(0.5-(0.5-0.12)*_k):(0.12+(0.75-0.12)*(1-_k));_z1025=0.1*_k;}
           const _pos=(m,x)=>{m.position.x=x;m.position.z=0;m._ctx=x;m._ctz=0;m._htx=x;m._htz=0;m._vx=0;m._vz=0;m._hvx=0;m._hvz=0;m.rotation.y=x<0?Math.PI/2:-Math.PI/2;};/* i due si guardano */
           /* [giro 874] da campione e' il giovane che viene da te: tu aspetti sul cerchio (a 0,46), lui arriva da 3,4 u */
           const _ch874=!!(_M.chiesta&&_g874()),_dE=(_ch874&&_t<1.3)?_dM:_d,_dO=(_ch874&&_t<1.3)?(3.4-(3.4-_dM)*Math.min(1,_t/1.15)):_d;
           if(hero)_pos(hero,-_dE);if(_om)_pos(_om,_dO);
+          if(_z1025){if(hero){hero.position.z=-_z1025;hero._ctz=hero._htz=-_z1025;}if(_om){_om.position.z=_z1025;_om._ctz=_om._htz=_z1025;}}
           /* [giro 874] i due si guardano DAVVERO: misurato al giro 868 l'eroe disegnato stava di tre quarti verso la camera (la rotazione del corpo
              procedurale non arriva alla radice del corpo 3D dell'eroe), e la sua mano della stretta finiva dietro il busto. Come nelle altre
              cerimonie (capitano, mister, palco) si gira anche la radice del corpo 3D. */
           if(_g874()){try{for(const m of [hero,_om]){if(!m)continue;const a=(glbAvatars||[]).find(x=>x&&x.proc===m);if(a&&a.root)a.root.rotation.y=m.rotation.y;}}catch(_e874r){}}
           _S.w874=(_fase==="mano"&&_g874())?Math.min(1,Math.max(0,(_t-1.35)/0.25))*Math.min(1,Math.max(0,(2.7-_t)/0.25)):0;/* [giro 874] peso della presa: entra e esce in 0,25 s */
-          const _gs=_fase==="mano"?"stretta868":(_fase==="togli"||_fase==="indossa")?"togli868":_fase==="scambio"?"scambio868":_fase==="abbraccio"?"abbraccio577":null;
+          const _n1025=_V&&_g1025();/* [giro 1025] infilarsi ha la sua clip (parte da dove finisce lo scambio), l'abbraccio e' il suo */
+          const _gs=_fase==="mano"?"stretta868":_fase==="togli"?"togli868":_fase==="indossa"?(_n1025?"indossa868":"togli868"):_fase==="scambio"?"scambio868":_fase==="abbraccio"?(_n1025?"abbraccio868":"abbraccio577"):null;
           _S.u868=_fase==="togli"?Math.min(1,(_t-T8.mano)/(T8.togli-T8.mano)):_fase==="indossa"?Math.min(1,(_t-T8.scambio)/(T8.indossa-T8.scambio)):null;/* [scambio vero] togli868 segue il tempo della scena (src/12, mixer dei gesti) */
           sr.current._g868=_gs;if(_om)_om._cel577=_gs;
           if(_V){const _ah=(glbAvatars||[]).find(a=>a&&a.proc===hero),_ao=_om?(glbAvatars||[]).find(a=>a&&a.proc===_om):null;
@@ -16487,7 +16551,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               if(_a._b410==null&&ballArcActive&&ballArcDur>0&&ballArcT<ballArcDur*0.999){_a._gAct.paused=true;_a._gAct.time=_K410*clamp(ballArcT/ballArcDur,0,1);}
               else if(_a._b410==null){_a._b410=+oppActT;_a._gAct.paused=false;_a._gAct.setEffectiveTimeScale(1);_a._gAct.time=Math.max(_a._gAct.time||0,_K410);}}
             if(_ai!==0&&sr.current._capLift137&&_a.proc===sr.current._capLift137&&_a._gName==='lift'&&_a._gAct){const _ld=_a._gAct.getClip().duration||1;_a._gAct.paused=true;_a._gAct.time=Math.min((_a._gAct.time||0)+aDt*1.4,_ld*0.45);}/* [giro 47 · PO-002] il CAPITANO tiene la coppa al cielo: stesso congelamento all'apice dell'eroe (45%), solo mentre la cerimonia glielo chiede */
-            if(_esu577(_a._gName)&&_a._gAct){const _ld577=_a._gAct.getClip().duration||1;_a._gAct.paused=true;_a._gAct.time=Math.min((_a._gAct.time||0)+aDt,_ld577-0.02);if(_a._gName==='togli868'&&sr.current._m868&&sr.current._m868.u868!=null)_a._gAct.time=Math.min(_ld577-0.02,_ld577*sr.current._m868.u868);/* [scambio vero] togliersi/infilarsi la maglia dura quanto la sua fase */if(typeof window!=='undefined'&&window.__CPM_G577W&&(_CPM_TEST||_SIT_TEST)){try{const W=window.__CPM_G577W,k=((propsRef.current&&propsRef.current.ceremony)?'cer:':'')+(_ai===0?'eroe:':'comp:')+_a._gName;W[k]=(W[k]|0)+1;}catch(_e){}}}/* [giro 577] la clip nostra si suona una volta e TIENE l'ultima posa finche' l'esultanza la chiede (_tieni577): il mixer la rilascerebbe in fondo e la ri-armerebbe */
+            if(_esu577(_a._gName)&&_a._gAct){const _ld577=_a._gAct.getClip().duration||1;_a._gAct.paused=true;_a._gAct.time=Math.min((_a._gAct.time||0)+aDt,_ld577-0.02);if((_a._gName==='togli868'||_a._gName==='indossa868')&&sr.current._m868&&sr.current._m868.u868!=null)_a._gAct.time=Math.min(_ld577-0.02,_ld577*sr.current._m868.u868);/* [scambio vero] togliersi/infilarsi la maglia dura quanto la sua fase */if(typeof window!=='undefined'&&window.__CPM_G577W&&(_CPM_TEST||_SIT_TEST)){try{const W=window.__CPM_G577W,k=((propsRef.current&&propsRef.current.ceremony)?'cer:':'')+(_ai===0?'eroe:':'comp:')+_a._gName;W[k]=(W[k]|0)+1;}catch(_e){}}}/* [giro 577] la clip nostra si suona una volta e TIENE l'ultima posa finche' l'esultanza la chiede (_tieni577): il mixer la rilascerebbe in fondo e la ri-armerebbe */
             if(_ai===0&&(sr.current._cerLift===1||sr.current._celLift371===1)&&_a._gName==='lift'&&_a._gAct){/* [7.384.0] il congelamento all'apice esisteva SOLO per la cerimonia: senza, la clip d'esultanza arrivava in fondo, veniva rilasciata e ri-armata al fotogramma dopo — misurato un ri-armo per esultanza anche a scala corretta. Braccia al cielo si TENGONO. */const _ld=_a._gAct.getClip().duration||1;if(sr.current._cerLift===1&&P.ceremony&&P.ceremony.light&&!(typeof window!=='undefined'&&window.__CPM_NO_FESTA57)){/* [7.999.57 collaudo PO «l'eroe rimane freezato per un po'» nella festa di fine partita] MISURATO (sonda festa coi corpi): nella festa LEGGERA (niente trofeo) la clip mx-victory-jump restava in pausa al 34% — a meta' salto — per tutti i festeggiamenti (>10 s). Il congelamento all'apice serve a tenere la COPPA in mano: senza coppa l'esultanza si suona intera e riparte. Rosso __CPM_NO_FESTA57. */_a._gAct.paused=false;if((_a._gAct.time||0)>=_ld*0.97)_a._gAct.time=0.02*_ld;}else{_a._gAct.paused=true;_a._gAct.time=Math.min((_a._gAct.time||0)+aDt*1.4,_ld*((typeof window!=='undefined'&&_CPM_TEST&&window.__CPM_LIFTFR!=null)?+window.__CPM_LIFTFR:((typeof window!=='undefined'&&window.__CPM_NO_POSA191)?0.34:0.45)));}}/* [7.999.118 collaudo PO-191 «eroe in posa sbagliata (gamba alzata)»] MISURATO scorrendo mx-victory (testimone __CPM_CER476.mani.pL/pR): al 34% l'eroe e' a META' SALTO — piedi 0,25-0,39 sul piano, gambe divaricate, braccia piegate; al 45% e' in piedi (piedi 0,20 contro 0,12-0,16 da fermo) con le braccia tese al massimo (mani 2,14 sopra i piedi) e la coppa in presa (0,05). Si congela li'. Rosso __CPM_NO_POSA191. __CPM_LIFTFR: solo collaudo, per scorrere la clip *//* [7.24.1] avanza fino all'APICE della rimessa (mani sopra la testa) e CONGELA — niente lancio */
             {const _gTot=Math.min(1,_a._gw+(_a._gPw||0)),_lbW=_lb*_lb*(3-2*_lb);/* [7.49.0 BL-06] smoothstep sul blend idle↔corsa (estremi morbidi) + il totale gesto include il prev in fade → pesi sempre ≈1 */
             {const _ws=(_ai===0&&_a._spr252)?(_a._ws252||0):0;if(_a.run)_a.run.weight=_lbW*(1-_gTot)*(1-_ws);if(_ws||(_a._spr252&&_a._spr252.weight))_a._spr252.weight=_lbW*(1-_gTot)*_ws;}/* [PO-252/1] la corsa si divide fra jog e scatto */if(_a.idle)_a.idle.weight=(1-_lbW)*(1-_gTot);_attesa32(_a,P,aDt);}
@@ -16648,16 +16712,28 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           const V=sr.current._v868||(sr.current._v868=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()]);
           const pe=_ah&&_mani868(_ah.visualRoot||_ah.root,V[0]),po=_ao&&_mani868(_ao.visualRoot||_ao.root,V[1]);
           const vis=t>=T8.via&&t<T8.veste&&!!pe&&!!po&&_sv868();const k=t<T8.passa0?0:t>=T8.passa1?1:(t-T8.passa0)/(T8.passa1-T8.passa0),ks=k*k*(3-2*k);
-          _S.tee.forEach((g,i)=>{g.visible=vis;if(!vis)return;const da=i===0?pe:po,a=i===0?po:pe;V[2].copy(da).lerp(a,ks);V[2].y+=0.14*Math.sin(Math.PI*ks)+0.03;V[2].z+=(i===0?0.16:-0.16)*Math.sin(Math.PI*ks);/* s'incrociano una davanti all'altra, non si compenetrano */g.position.copy(V[2]);
+          _S.tee.forEach((g,i)=>{g.visible=vis;if(!vis)return;const da=i===0?pe:po,a=i===0?po:pe;V[2].copy(da).lerp(a,ks);V[2].y+=0.14*Math.sin(Math.PI*ks)+0.03+((_g1025()?(i===0?0.13:-0.13):0)*Math.sin(Math.PI*ks));/* [giro 1025] una passa sopra e una sotto: si vedono entrambe */V[2].z+=(i===0?0.16:-0.16)*Math.sin(Math.PI*ks);/* s'incrociano una davanti all'altra, non si compenetrano */g.position.copy(V[2]);
             g.rotation.set(0,Math.atan2(camera.position.x-g.position.x,camera.position.z-g.position.z),0);});
           if(typeof window!=='undefined'&&window.__CPM_G868){const W=window.__CPM_G868;W.tee=vis?_S.tee.map(g=>[+g.position.x.toFixed(2),+g.position.y.toFixed(2)]):null;W.teeK=+ks.toFixed(2);}}catch(_e){}}
         if(sr.current._m868){try{const _S=sr.current._m868,_om=_S.om;const _ah=(glbAvatars||[]).find(a=>a&&a.proc===hero),_ao=_om?(glbAvatars||[]).find(a=>a&&a.proc===_om):null;
           const _rh=_ah&&(_ah.visualRoot||_ah.root),_ro=_ao&&(_ao.visualRoot||_ao.root);
           if(_rh&&_ro){_dis874(_rh);_dis874(_ro);const _w=_S.w874||0;const _sx=(_om&&hero&&_om.position.x>=hero.position.x)?1:-1;
+            _dis1025(_rh);_dis1025(_ro);
+            {const T8=TEMPI868,t=_S.t||0;const wA=(_g1025()&&_sv868()&&_S.fase1025==='abbraccio')?(x=>x*x*(3-2*x))(Math.min(1,Math.max(0,(t-T8.indossa-0.55)/0.4)))*Math.min(1,Math.max(0,(T8.abbraccio-t)/0.3)):0;_S.w1025=wA;
+              if(wA>0){_S.ik1025=_abbraccio1025(_rh,_ro,wA,t,hero.rotation.y)+_abbraccio1025(_ro,_rh,wA,t,_om.rotation.y);}
+              if(typeof window!=='undefined'&&window.__CPM_G868&&(_CPM_TEST||_SIT_TEST)){window.__CPM_G868.ik1025=_S.ik1025||0;window.__CPM_G868.w1025=+wA.toFixed(2);window.__CPM_G868.e1025=window.__CPM_E1025||null;}}
             if(_w>0&&_g874()){_presa874(_rh,_S,'e',_sx,0);_presa874(_ro,_S,'o',-_sx,0);/* prima le due mani come le mette la posa, poi la presa: entrambe dello stesso fotogramma */_S.ik874=[_presa874(_rh,_S,'e',_sx,_w)?1:0,_presa874(_ro,_S,'o',-_sx,_w)?1:0];}
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)){const W=window.__CPM_G868;if(W){const a=_palmo874(_rh,sr.current._p874a||(sr.current._p874a=new THREE.Vector3())),b=_palmo874(_ro,sr.current._p874b||(sr.current._p874b=new THREE.Vector3()));
               if(a&&b){const dd=+a.distanceTo(b).toFixed(3);W.palmi=dd;W.wPresa=+(+_w).toFixed(2);if(_S.t>=1.6&&_S.t<=2.45){W.palmiMax=Math.max(W.palmiMax||0,dd);W.palmiMin=Math.min(W.palmiMin==null?9:W.palmiMin,dd);}
                 const B=_ossa874(_rh),B2=_ossa874(_ro);if(B&&B2){const s=new THREE.Vector3(),h=new THREE.Vector3(),f=v=>[+v.x.toFixed(3),+v.y.toFixed(3),+v.z.toFixed(3)];B.U.getWorldPosition(s);B.H.getWorldPosition(h);W.braccio=+s.distanceTo(h).toFixed(3);W.ossa={es:f(s),eh:f(h),ea:f(a)};B2.U.getWorldPosition(s);B2.H.getWorldPosition(h);W.ossa.os=f(s);W.ossa.oh=f(h);W.ossa.oa=f(b);W.ossa.err=window.__CPM_E874||null;W.ossa.ik=_S.ik874||null;W.ossa.He=_S.h874&&_S.h874.e?f(_S.h874.e):null;W.ossa.Ho=_S.h874&&_S.h874.o?f(_S.h874.o):null;W.ossa.R=_S.r874?[+(+_S.r874.e||0).toFixed(3),+(+_S.r874.o||0).toFixed(3)]:null;W.ossa.tg=_w874?[+_w874.t.x.toFixed(3),+_w874.t.y.toFixed(3),+_w874.t.z.toFixed(3)]:null;W.ossa.P=_w874?[+_w874.P.x.toFixed(3),+_w874.P.y.toFixed(3),+_w874.P.z.toFixed(3)]:null;}}}}}}catch(_e874){}}
+        /* [giro 1025 PO-1214] TESTIMONE DELLA SCENA (solo banco, __CPM_F1025 = []): a ogni fotogramma tempo di scena, fase e le ossa dei due
+           corpi disegnati (mani, testa, petto), per misurare la fluidita' (salti delle mani fra un fotogramma e l'altro) e i corpi che si
+           compenetrano. Va dopo la presa e l'abbraccio: misura cio' che si disegna. */
+        if(sr.current._m868&&typeof window!=='undefined'&&Array.isArray(window.__CPM_F1025)&&(_CPM_TEST||_SIT_TEST)){try{const _S=sr.current._m868,_om=_S.om;
+          const _ah=(glbAvatars||[]).find(a=>a&&a.proc===hero),_ao=_om?(glbAvatars||[]).find(a=>a&&a.proc===_om):null;
+          const L=window.__CPM_F1025;if(_ah&&_ao&&L.length<4000){const r=[+(+_S.t).toFixed(3),sr.current._g868||'',_S.fase1025||''];
+            for(const av of [_ah,_ao]){const B=_ossa1025(av.visualRoot||av.root);if(!B){r.push(null);continue;}const o={};for(const k in B){if(k==='vis')continue;const v=B[k].getWorldPosition(new THREE.Vector3());o[k]=[+v.x.toFixed(3),+v.y.toFixed(3),+v.z.toFixed(3)];}r.push(o);}
+            r.push({ik:_S.ik1025||0,w:_S.w1025||0,e:window.__CPM_E1025||null,tee:(_S.tee&&_S.tee[0]&&_S.tee[0].visible)?_S.tee.map(g=>[+g.position.x.toFixed(3),+g.position.y.toFixed(3),+g.position.z.toFixed(3)]):null});L.push(r);}}catch(_e1025){}}
         // 5.49.19: NUMERI DI MAGLIA sul DORSO ANIMATO — seguono l'osso della schiena (non si staccano più durante corsa/ingresso).
         const _nv=sr.current._numV||(sr.current._numV=new THREE.Vector3());
         for(let _ai=0;_ai<glbAvatars.length;_ai++){const _a=glbAvatars[_ai],_np=_a.numPlane;if(!_np)continue;
