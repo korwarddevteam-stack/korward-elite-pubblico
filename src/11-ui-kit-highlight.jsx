@@ -195,9 +195,10 @@ function AnelloV2({v,max=100,col,label,size=46}){
     {label&&<span style={{fontSize:FS.caption,fontWeight:FW.semibold,letterSpacing:"0.08em",textTransform:"uppercase",color:TINTE.sec}}>{label}</span>}
   </div>);}
 /* forma: le ultime partite come quadratini col segno V/N/P (inchiostro scuro su tinta chiara: >=7:1 su ognuna) */
-function FormaV2({lista,lato=18}){
+function FormaV2({lista,lato=18,vps=false}){
   const L=(lista||[]).slice(-5);if(!L.length)return null;
-  const es=(m)=>m.won?["V","#4ade80"]:m.drew?["N","#e5e7eb"]:["P","#fca5a5"];
+  /* [giro 1009 · PO-555] vps: V/P/S (vittoria · pareggio · sconfitta) come li legge il giocatore; di default restano V/N/P degli altri posti. Rosso __CPM_NO_G1009 = V/N/P anche nella «Prossima». */
+  const es=vps&&!(typeof window!=="undefined"&&window.__CPM_NO_G1009)?((m)=>m.won?["V","#4ade80"]:m.drew?["P","#e5e7eb"]:["S","#fca5a5"]):((m)=>m.won?["V","#4ade80"]:m.drew?["N","#e5e7eb"]:["P","#fca5a5"]);
   return(<div data-cpm="forma-v2" role="img" aria-label={"Forma: "+L.map(m=>es(m)[0]).join(" ")} style={{display:"flex",gap:3}}>
     {L.map((m,i)=>{const e=es(m);const r=(m.homeScore!=null&&m.awayScore!=null)?(" "+m.homeScore+"-"+m.awayScore):"";
       return <span key={i} title={(m.opponent||"")+r} style={{width:lato,height:lato,borderRadius:RAD.xs,background:e[1],color:TINTE.bg,display:"inline-flex",alignItems:"center",justifyContent:"center",...fsTV(FS.caption,FW.bold)}}>{e[0]}</span>;})}

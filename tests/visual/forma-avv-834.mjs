@@ -67,10 +67,10 @@ const C = await home(rossi, false, 1, null);
 await b.close(); srv.close();
 if (errs.length) console.log('errori: ' + errs.slice(0, 5).join(' | '));
 if (!A || !C || A.err || C.err) { console.log('non giudicato: ' + (A && A.err || C && C.err || 'pagina non raggiunta')); process.exit(1); }
-const okA = A.forma === 'VVNPV';
+const okA = A.forma === 'VVPSV';
 const okB = A.righe === 2 && A.dy <= 1 && !A.overflowX;
 const okC = C.forma === '' && C.righe === 2 && C.dy <= 1 && !C.overflowX;
-console.log(`A  forma avversario «${A.forma}» (attesa VVNPV) → ${okA ? 'ok' : 'NO'}`);
+console.log(`A  forma avversario «${A.forma}» (attesa VVPSV) → ${okA ? 'ok' : 'NO'}`);
 console.log(`B  «Xª in classifica»: ${A.righe} righe, top ${A.top} dy ${A.dy} · scroll orizzontale ${A.overflowX ? 'SI' : 'no'} → ${okB ? 'ok' : 'NO'}`);
 console.log(`C  senza forma salvata: striscia «${C.forma}» righe ${C.righe} dy ${C.dy} → ${okC ? 'ok' : 'NO'}`);
 let ok;
