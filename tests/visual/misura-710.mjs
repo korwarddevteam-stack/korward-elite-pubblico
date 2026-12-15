@@ -14,9 +14,9 @@ const srv = await startServer(); const b = await launchBrowser();
 async function gioca(sd) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd;
-  await page.addInitScript(([s, f, g]) => { window.__CPM_GLB = g; window.__CPM_REC = true; window.__CPM_REC710 = 1; window.__CPM_PRESENT = 1; window.__CPM_REALWAIT = 1;
+  await page.addInitScript(([s, f, g, g1200]) => { window.__CPM_GLB = g; window.__CPM_REC = true; window.__CPM_REC710 = 1; window.__CPM_PRESENT = 1; window.__CPM_REALWAIT = 1; if (g1200) window.__CPM_W1200 = {};
     (f || '').split(',').forEach(k => { if (k) window[k] = 1; }); localStorage.setItem('cpm-match-speed', '2');
-    if (!sessionStorage.getItem('__p710')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p710', '1'); } }, [sv, process.env.CPM_FLAG || '', GLB]);
+    if (!sessionStorage.getItem('__p710')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p710', '1'); } }, [sv, process.env.CPM_FLAG || '', GLB, !!process.env.CPM_W1200]);
   if (process.env.CPM_PARATA) await page.addInitScript(() => { window.__P710 = 0;/* come highlight-95 CPM_G138PARATA: ogni passaggio arrivato diventa un tiro del compagno PARATO, il resto lo fa il gioco */
     setInterval(() => { try { const M = window.__CPM_MOTORE_OBJ && window.__CPM_MOTORE_OBJ(); if (!M || M.__p710 || typeof M.giocaScena !== 'function') return; const f = M.giocaScena;
       M.giocaScena = function (o) { const r = f.apply(this, arguments); if (r && r.fam === 'assist' && r.esito && r.esito !== 'intercettato') { window.__P710++; return Object.assign({}, r, { ok: false, esito: 'saved' }); } return r; }; M.__p710 = 1; } catch (e) {} }, 200); });
@@ -32,11 +32,14 @@ async function gioca(sd) {
   while (Date.now() - t0 < +(process.env.CPM_TETTO || 420000)) { try { ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE());
       R = await page.evaluate(() => window.__CPM_RES218 || []); W = await page.evaluate(() => window.__CPM_W710 || []); } catch (e) { break; }
     if (ph === 'ended' || ph === 'ceremony') break;
+    if (FOTO && process.env.CPM_FOTO_TUFFO) { /* [giro 1001] foto a meta' tuffo (testimone __CPM_W1200, serve CPM_W1200=1) */ let G = null; try { G = await page.evaluate(() => { const L = (window.__CPM_W1200 && window.__CPM_W1200.L) || []; const S = L[L.length - 1]; return S ? { k: S.k, t: S.f.length ? S.f[S.f.length - 1][0] : 0 } : null; }); } catch (e) {}
+      if (G && !fatte.has(G.k) && G.t >= +process.env.CPM_FOTO_TUFFO) { fatte.add(G.k); const nm = FOTO + '/1200-' + (process.env.CPM_FOTO_TAG || 'x') + '-s' + sd + '-' + fatte.size; try { await page.screenshot({ path: nm + '.png' }); fs.writeFileSync(nm + '.json', JSON.stringify(await page.evaluate(() => { const L = window.__CPM_W1200.L; const S = L[L.length - 1]; return S.f[S.f.length - 1]; }))); } catch (e) {} }
+      await sleep(60); continue; }
     if (FOTO) { const L = W[W.length - 1]; const fr = L && L.f[L.f.length - 1]; const iC = L ? L.f.findIndex(x => x[1] !== 'assist_shot') : -1; if (L && !fatte.has(L.k) && fr && (process.env.CPM_FOTO_CONTATTO ? (iC > 0 && L.f.length - 1 - iC <= 2) : (fr[1] === 'assist_shot' && fr[2] >= +(process.env.CPM_FOTO_T || 0.62)))) { fatte.add(L.k);
       try { await page.screenshot({ path: FOTO + '/710-' + (process.env.CPM_FOTO_TAG || 'x') + '-s' + sd + '-k' + L.k + '.png' }); fs.writeFileSync(FOTO + '/710-' + (process.env.CPM_FOTO_TAG || 'x') + '-s' + sd + '-k' + L.k + '.json', JSON.stringify(fr)); } catch (e) {} } await sleep(150); continue; }
     await sleep(1500); }
-  const P = await page.evaluate(() => window.__P710 || 0).catch(() => 0); await ctx.close().catch(() => {});
-  return { P, sd, ph, R: R.filter(r => r.rew === 'assist'), W };
+  const P = await page.evaluate(() => window.__P710 || 0).catch(() => 0); const G1200 = await page.evaluate(() => (window.__CPM_W1200 && window.__CPM_W1200.L) || []).catch(() => []); await ctx.close().catch(() => {});
+  return { P, sd, ph, R: R.filter(r => r.rew === 'assist'), W, G1200 };
 }
 const out = []; const q = [...SEMI];
 await Promise.all([0, 1].map(async () => { while (q.length) { const sd = q.shift(); try { const r = await gioca(sd); out.push(r); console.log('seme ' + sd + ' fine ' + r.ph + ' scene assist ' + r.R.length + ' tiri del compagno ' + r.W.length); } catch (e) { console.log('seme ' + sd + ' errore ' + String(e).slice(0, 120)); } } }));

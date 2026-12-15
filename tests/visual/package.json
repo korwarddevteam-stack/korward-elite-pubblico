@@ -867,6 +867,7 @@
     "parata-100": "node parata-100.mjs",
     "parata-710": "node parata-710.mjs",
     "parata-948": "node parata-948.mjs",
+    "portiere-1200": "node portiere-1200.mjs",
     "tuffo-719": "node tuffo-719.mjs",
     "misura-710": "node misura-710.mjs",
     "tiri-726": "node tiri-726.mjs",
