@@ -1238,7 +1238,7 @@ Numeri assegnati dal treno il 14/12 (PO-1134…PO-1166). Le voci FATTE sono già
 | PO-1196 | 15/12 | offer-unreadable: 24 anomalie «club non identificato» nelle offerte (trovate dal giro 995) | difetto (offerte) | FATTA · giro 1000 (53d6b58): era la sonda career-matrix, non il gioco | — | — | offer-unreadable | giro 995 |
 | PO-1197 | 15/12 | renew-click-blocked instabile sotto carico (nota del giro 995, da osservare) | controlli (nota) | IN CODA · nota | — | — | renew-click-blocked | giro 995 |
 | PO-1198 | 15/12 | festa nello spogliatoio: il mister si gira col corpo verso il marcatore (voce nuova del giro 992) | grafica 3D | FATTA · 7.999.354 (giro 1003, 85976d1) | — | — | gesti-sguardi-992 | giro 992 |
-| PO-1199 | 15/12 | dal giro 996: il guardiano parata-legibility oscilla su main (57,8-64,8 contro soglia 64): da stabilizzare | controlli | IN CODA | | | parata-legibility | rapporto giro 996 |
+| PO-1199 | 15/12 | dal giro 996: il guardiano parata-legibility oscilla su main (57,8-64,8 contro soglia 64): da stabilizzare | controlli | FATTA · controllo (giro 1002, 2852b13), il gioco non cambia | | | parata-legibility | rapporto giro 996 |
 | PO-1200 | 15/12 | dal giro 996: nel tuffo sul tiro del compagno il portiere esce dalla linea di 2-3 u | grafica (partita, portiere) | IN CODA (Opus) | | | | rapporto giro 996 |
 
 ## Ricostruzione (fonti e regole di stato)
