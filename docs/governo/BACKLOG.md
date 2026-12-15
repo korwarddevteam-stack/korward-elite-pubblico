@@ -1254,6 +1254,8 @@ Numeri assegnati dal treno il 14/12 (PO-1134…PO-1166). Le voci FATTE sono già
 | PO-1212 | 15/12 | rifacimento della scena degli autografi (già avviato nel suo vecchio thread) | scena 3D | FATTA · 7.999.364 (giro 1023, c155784) | | | | coordinatore 15/12 |
 | PO-1213 | 15/12 21:50 | «Domanda fuori luogo, ancora deve iniziare il campionato» (foto): in conferenza il giornalista chiede «cosa cambieresti da domani?» e le risposte parlano di «ultime partite», ma il campionato non è ancora iniziato: domande e risposte devono seguire la situazione reale (prestagione) | difetto (testi/condizioni conferenza) | IN CODA · giro 1024 (Sonnet) | | | | richiesta di Antonio 15/12 21:50 |
 | PO-1214 | 15/12 21:58 | «Migliora la fluidità e la qualità nello scambio della maglia» (foto): le mani dei due giocatori arrivano sul viso dell'altro, i corpi si compenetrano, i pantaloncini hanno macchie grigie | miglioria (grafica 3D, scambio maglia) | IN CODA · giro 1025 (Opus) | | | | richiesta di Antonio 15/12 21:58 |
+| PO-1215 | 15/12 | spogliatoio: chi parla e i seduti devono stare fermi (richiesta di Antonio riferita dal coordinatore) | miglioria (grafica 3D, spogliatoio) | IN CODA · giro 1026 | | | | coordinatore 15/12 |
+| PO-1216 | 15/12 | la schermata pre-partita (Gioca / Momenti salienti / Salta formazioni) non deve essere saltata quando scegli di giocare (richiesta di Antonio riferita dal coordinatore; da leggere con PO-1160) | difetto (UI pre-partita) | IN CODA · giro 1027 | | | | coordinatore 15/12 |
 
 ## Ricostruzione (fonti e regole di stato)
 
