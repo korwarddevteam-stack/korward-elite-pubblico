@@ -596,6 +596,60 @@ function popGain(p,amt){
   const dim=cur<50?1:cur<65?0.68:cur<80?0.42:cur<90?0.24:0.12;
   return Math.max(1,Math.round(amt*career*dim));
 }
+/* [giro 1015 · PO-1204, scelta di Antonio 15/12] GIOCATORE DEL MESE: a fine mese (W.6/12/18/24) tre candidati, tu e due rivali di altri club della tua lega,
+   e il voto dei tifosi (percentuali che fanno 100) calcolato da gol e voti. Il punteggio e' quello del vecchio «MVP del Mese» (gol*10 + voto + forma);
+   il rivale 1 e' lo stesso di prima, il rivale 2 e' nuovo: vinci se sei davanti a tutti e hai segnato almeno 2 gol. Pura e seminata (stesso mese = stesso esito
+   su ogni percorso). Rosso __CPM_NO_G1015 = come prima (un rivale nascosto, nessun candidato, nessuna card). */
+function _g1015(){try{return typeof window!=="undefined"&&!!(window.__CPM_NO_G1015);}catch(_e){return false;}}
+function premioMese1015(p,wk,mName){
+  const mh=(p.matchHistory||[]).filter(m=>!m.simulated).slice(-6);
+  const g=mh.reduce((t,m)=>t+(m.goals||0),0);
+  const ar=mh.length>0?mh.reduce((t,m)=>t+(m.rating||6),0)/mh.length:6;
+  const ps=g*10+(ar-6)*8+Math.max(0,(p.form||70)-65)*0.3;
+  const sd=Math.abs(hashStr(`mvp130_${p.season||1}_${wk}`));
+  const pres=p.club?.p||65;
+  const cg=Math.round((pres/100)*3.2+(sd%5)*0.6),cs=cg*10+(sd%4)*2;
+  if(_g1015())return{win:ps>=cs&&g>=2,cand:null,g,ar:Math.round(ar*10)/10,month:mName};
+  const cg2=Math.round((pres/100)*2.9+((sd>>>3)%5)*0.6),cs2=cg2*10+((sd>>>5)%4)*2;
+  let pool=[];try{pool=(getLeagueClubs(p)||[]).filter(c=>c&&c.id!==(p.club&&p.club.id));}catch(_e){}
+  const usati=[];const rv=(k,gl,sc,tag)=>{const c=pool.length?pool[Math.abs(hashStr(`gm1015_${p.season||1}_${wk}_${tag}`))%pool.length]:null;
+    const nb0=(c&&typeof nomiNazione713==="function"&&nomiNazione713(c.nat))||(c&&NAME_BY_NAT[c.nat])||NAME_BY_NAT["🇮🇹"];const nb={first:nb0.first,last:nb0.last||nb0.l};
+    const h=Math.abs(hashStr(`gm1015n_${p.season||1}_${wk}_${tag}`));
+    return{n:nb.first[h%nb.first.length].charAt(0)+". "+(()=>{let j=(h>>>4)%nb.last.length;while(usati.indexOf(nb.last[j])>=0)j=(j+1)%nb.last.length;usati.push(nb.last[j]);return nb.last[j];})(),club:c?(c.a||c.n):"",g:gl,v:Math.round((6.3+(sc/10)*0.12+((sd>>>(tag*2))%4)*0.1)*10)/10,s:sc,eroe:false};};
+  const A={n:p.name||"Tu",club:p.club?(p.club.a||p.club.n):"",g,v:Math.round(ar*10)/10,s:ps,eroe:true};
+  const R1=rv(1,cg,cs,1),R2=rv(2,cg2,cs2,2);R1.v=Math.max(R1.v,6.2);R2.v=Math.max(R2.v,6.2);
+  const C=[A,R1,R2];const w=C.map(c=>Math.max(1,c.s+25));const tot=w.reduce((a,b)=>a+b,0);
+  const pct=w.map(x=>Math.floor(x*100/tot));let rest=100-pct.reduce((a,b)=>a+b,0);const ord=w.map((x,i)=>i).sort((a,b)=>w[b]-w[a]);let k=0;while(rest>0){pct[ord[k%3]]++;rest--;k++;}
+  C.forEach((c,i)=>{c.pct=pct[i];});
+  const win=ps>=cs&&ps>=cs2&&g>=2;
+  return{win,cand:C,g,ar:Math.round(ar*10)/10,month:mName};
+}
+/* scrive l'esito sul giocatore (idempotente per stagione+settimana: due percorsi della settimana possono arrivare qui). La popolarita' passa dal freno popGain. */
+function scriviPremioMese1015(q,wk,r){
+  if(!r)return q;
+  const sn=q.season||1;
+  if(r.cand){
+    if((q.giocatoreMese1015||[]).some(a=>a&&a.season===sn&&a.week===wk))return q;
+  }else{
+    if((q.mvpMonthAwards||[]).some(a=>a&&a.season===sn&&a.week===wk))return q;
+    if(!r.win)return q;
+  }
+  const out={...q};
+  if(r.cand){
+    const top=[...r.cand].sort((a,b)=>b.pct-a.pct)[0];
+    const hist=[...(q.giocatoreMese1015||[]),{season:sn,week:wk,month:r.month,cand:r.cand.map(c=>({n:c.n,club:c.club,g:c.g,v:c.v,pct:c.pct,eroe:c.eroe})),won:!!r.win,visto:!r.win}].slice(-24);
+    out.giocatoreMese1015=hist;
+    if(!r.win)out.log=[`🗳️ Giocatore del mese di ${r.month}: ${top.eroe?"hai quasi vinto":"vince "+top.n} (${top.pct}%) · tu ${r.cand[0].pct}%`,...(q.log||[])].slice(0,60);
+  }
+  if(r.win){
+    out.mvpMonthAwards=[...(q.mvpMonthAwards||[]),{season:sn,week:wk,month:r.month,goals:r.g,rating:r.ar}];
+    out.diary=capDiary([...(q.diary||[]),{season:sn,week:wk,type:"mvp_mese",e:"⭐",headline:`Giocatore del mese ${r.month} — ${q.club?.lg||"Lega A"}`,body:`${r.g} gol e media voto ${r.ar} nelle ultime uscite${r.cand?`: il voto dei tifosi ti ha dato il ${r.cand[0].pct}%`:""}. Riconoscimento mensile.`,color:TH.goldText}]);
+    out.popularity=clamp((q.popularity||20)+popGain(q,4),0,100);
+    out.morale=clamp((q.morale||70)+6,0,100);
+    out.log=[`⭐ Giocatore del mese di ${r.month}: ${r.g} gol nelle ultime uscite!`,...(out.log||q.log||[])].slice(0,60);
+  }
+  return out;
+}
 const pick=arr=>arr[Math.floor(_cpmRnd()*arr.length)];
 const shuffle=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=rng(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
 /* [7.489.0] il selettore pesato accetta un GENERATORE INIETTATO: e' il punto in cui la cronaca smette

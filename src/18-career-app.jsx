@@ -2015,27 +2015,12 @@ const getThisWeekMatchday=()=>{
         const _pw=parseInt(String(prevWk).split("|")[1]||"0",10);
         if([6,12,18,24].includes(_pw)&&!p.injured){
           const _months=["","Ottobre","Novembre","Dicembre","Gennaio"];const _mIdx=_pw/6;const _mName=_months[_mIdx]||`Mese ${_mIdx}`;
-          const _mh=(p.matchHistory||[]).filter(m=>!m.simulated).slice(-6);
-          const _rg=_mh.reduce((t,m)=>t+(m.goals||0),0);
-          const _ar=_mh.length>0?_mh.reduce((t,m)=>t+(m.rating||6),0)/_mh.length:6;
-          const _ps=_rg*10+(_ar-6)*8+Math.max(0,(p.form||70)-65)*0.3;
-          const _sd=Math.abs(hashStr(`mvp130_${p.season||1}_${_pw}`));
-          const _cg=Math.round(((p.club?.p||65)/100)*3.2+(_sd%5)*0.6);
-          const _cs=_cg*10+(_sd%4)*2;
-          if(_ps>=_cs&&_rg>=2){
-            /* [7.184.0 collaudo PO «è corretto lo storico award?»] questo path (live/simula) premiava con notifica+morale+log
-               ma NON scriveva mvpMonthAwards → chi gioca dal vivo vinceva l'MVP del Mese senza che finisse nello STORICO
-               (2 sole voci in 17 stagioni). Ora l'award+diario si scrivono QUI, con dedup per (season,week) → idempotente
-               anche se il blocco inline di doAdvanceWeek è già passato. */
-            let _fired84=false;
-            setPlayer(q=>{
-              if((q.mvpMonthAwards||[]).some(a=>a&&a.season===(q.season||1)&&a.week===_pw))return q;/* già premiato questo mese (path doAdvanceWeek) */
-              _fired84=true;
-              const _award={season:q.season||1,week:_pw,month:_mName,goals:_rg,rating:Math.round(_ar*10)/10};
-              const _dE={season:q.season||1,week:_pw,type:"mvp_mese",e:"⭐",headline:`MVP ${_mName} — ${q.club?.lg||"Lega A"}`,body:`${_rg} gol e media voto ${Math.round(_ar*10)/10} nelle ultime settimane. Riconoscimento mensile.`,color:TH.goldText};
-              return {...q,mvpMonthAwards:[...(q.mvpMonthAwards||[]),_award],diary:capDiary([...(q.diary||[]),_dE]),popularity:clamp((q.popularity||20)+popGain(q,4),0,100),morale:clamp((q.morale||70)+5,0,100),log:[`⭐ MVP del Mese di ${_mName}: ${_rg} gol nelle ultime uscite!`,...(q.log||[])].slice(0,60)};
-            });
-            setTimeout(()=>{if(_fired84)notify(`⭐ MVP del Mese — ${_mName}! ${_rg} gol recenti.`,"#f59e0b");},500);
+          {
+          /* [giro 1015 · PO-1204] tre candidati e voto dei tifosi: premioMese1015 (src/05); stesso esito su ogni percorso, scritto una volta sola per (stagione, settimana) */
+          const _r1015=premioMese1015(p,_pw,_mName);
+          let _fired84=false;
+          setPlayer(q=>{const _n=scriviPremioMese1015(q,_pw,_r1015);if(_n!==q)_fired84=true;return _n;});
+          setTimeout(()=>{if(!_fired84)return;if(_r1015.win)notify(`⭐ Giocatore del Mese — ${_mName}! ${_r1015.g} gol recenti.`,"#f59e0b");else if(_r1015.cand)notify(`🗳️ Giocatore del mese di ${_mName}: non hai vinto (${_r1015.cand[0].pct}%).`,TH.muted);},500);
           }
         }
       }
@@ -6351,26 +6336,13 @@ const getThisWeekMatchday=()=>{
       const _months=["","Ottobre","Novembre","Dicembre","Gennaio"];
       const _mIdx=weekVal/6;
       const _mName=_months[_mIdx]||`Mese ${_mIdx}`;
-      const _recentMH=(player.matchHistory||[]).filter(m=>!m.simulated).slice(-6);
-      const _recentGoals=_recentMH.reduce((s,m)=>s+(m.goals||0),0);
-      const _avgRating=_recentMH.length>0?_recentMH.reduce((s,m)=>s+(m.rating||6),0)/_recentMH.length:6;
-      const _pScore=_recentGoals*10+(_avgRating-6)*8+Math.max(0,(player.form||70)-65)*0.3;
-      const _seed=Math.abs(hashStr(`mvp130_${player.season||1}_${weekVal}`));
-      const _pres=player.club?.p||65;
-      const _compGoals=Math.round((_pres/100)*3.2+(_seed%5)*0.6);
-      const _compScore=_compGoals*10+(_seed%4)*2;
-      const _win=_pScore>=_compScore&&_recentGoals>=2;
-      if(_win){
-        setTimeout(()=>{
-          setPlayer(p=>{
-            if((p.mvpMonthAwards||[]).some(a=>a&&a.season===(p.season||1)&&a.week===weekVal))return p;/* [7.184.0] dedup (season,week): il chokepoint path-uniform ora scrive anch'esso lo storico */
-            const _award={season:p.season||1,week:weekVal,month:_mName,goals:_recentGoals,rating:Math.round(_avgRating*10)/10};
-            const _dEntry={season:p.season||1,week:weekVal,type:"mvp_mese",e:"⭐",headline:`MVP ${_mName} — ${p.club?.lg||"Lega A"}`,body:`${_recentGoals} gol e media voto ${Math.round(_avgRating*10)/10} nelle ultime settimane. Riconoscimento mensile.`,color:TH.goldText};
-            return{...p,mvpMonthAwards:[...(p.mvpMonthAwards||[]),_award],morale:clamp((p.morale||70)+8,0,100),popularity:clamp((p.popularity||20)+5,0,100),diary:capDiary([...(p.diary||[]),_dEntry])};
-          });
-          notify(`⭐ MVP del Mese — ${_mName}! ${_recentGoals} gol recenti.`,"#f59e0b");
-        },700);
-      }
+      /* [giro 1015 · PO-1204] come sopra: premioMese1015 + scriviPremioMese1015 */
+      const _r1015=premioMese1015(player,weekVal,_mName);
+      let _fired1015=false;
+      setTimeout(()=>{
+        setPlayer(p=>{const _n=scriviPremioMese1015(p,weekVal,_r1015);if(_n!==p)_fired1015=true;return _n;});
+        setTimeout(()=>{if(!_fired1015)return;if(_r1015.win)notify(`⭐ Giocatore del Mese — ${_mName}! ${_r1015.g} gol recenti.`,"#f59e0b");else if(_r1015.cand)notify(`🗳️ Giocatore del mese di ${_mName}: non hai vinto (${_r1015.cand[0].pct}%).`,TH.muted);},60);
+      },700);
     }
     // Sprint 35 — Agent task result notification
     if(prevAgentTask&&player.hasAgent){
@@ -8381,6 +8353,16 @@ const getThisWeekMatchday=()=>{
           </>} onClose={()=>setShowSettings(false)} onExitToMenu={onExitToMenu}/>}
       {/* Sprint 217 — Milestone celebration modal */}
       {milestoneModal&&!_att354()&&<MilestoneCelebrationModal milestone={milestoneModal} onDismiss={()=>setMilestoneModal(null)}/>}
+      {/* [giro 1015 · PO-1204] la card del Giocatore del mese: compare una volta, solo se hai vinto, e non sopra un'altra finestra */}
+      {(()=>{const _gm=(player.giocatoreMese1015||[]);const _u=_gm[_gm.length-1];if(!_u||!_u.won||_u.visto||milestoneModal||careerMomentModal||_g1015())return null;
+        const _chiudi=()=>setPlayer(q=>({...q,giocatoreMese1015:(q.giocatoreMese1015||[]).map(a=>a===_u||(a&&a.season===_u.season&&a.week===_u.week)?{...a,visto:true}:a)}));
+        return(<Modal z={9996} cpm="giocatore-mese1015" title={"⭐ Giocatore del mese · "+_u.month} onClose={_chiudi} dismissable={false} footer={<Btn onClick={_chiudi} fw>Grande!</Btn>}>
+          <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:SP.sm}}>Il voto dei tifosi ti ha premiato. Questi i tre candidati:</div>
+          {_u.cand.map((c,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 0",borderBottom:i<_u.cand.length-1?"1px solid "+TH.cardBorder:"none"}}>
+            <div style={{flex:1,minWidth:0}}><div style={{fontSize:FS.body,fontWeight:c.eroe?800:600,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{c.eroe?"Tu":c.n}{c.club?" · "+c.club:""}</div>
+            <div style={{fontSize:FS.caption,color:TH.muted}}>{c.g} gol · voto {String(c.v).replace(".",",")}</div></div>
+            <Badge tone={c.eroe?"gold":"neutral"} size="sm">{c.pct}%</Badge></div>))}
+        </Modal>);})()}
       {/* Sprint 56 — Tutorial onboarding (solo primo avvio) */}
       {/* [giro 922 · PO-714] la guida del primo giorno: si riapre dall'ingranaggio (guida922) e non si apre sopra il wizard d'apertura
          stagione ne' sopra un'altra finestra della fila (_fila23): aspetta che si chiudano. Rosso __CPM_NO_G922 = come prima. */}
@@ -12738,15 +12720,15 @@ const getThisWeekMatchday=()=>{
           })()}
           {/* Sprint 130 — Premi del Mese */}
           {(player.mvpMonthAwards||[]).length>0&&(
-            <Fisarmonica id="profilo-mvp-mese" titolo="MVP del Mese" quante={(player.mvpMonthAwards||[]).length}><Card style={{padding:"9px 12px",borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none"}}>
+            <Fisarmonica id="profilo-mvp-mese" titolo="Giocatore del Mese" quante={(player.mvpMonthAwards||[]).length}><Card style={{padding:"9px 12px",borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none"}}>
               
               <div data-scorri341="1" style={{..._scorri341(360)}}>{/* [7.999.54 censimento riquadri: il titolo contava tutti i premi, la lista ne mostrava 8] tutti, con scroll interno */}
               {[...(player.mvpMonthAwards||[])].reverse().map((a,i)=>(
                 <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"5px 0",borderBottom:i<(player.mvpMonthAwards||[]).length-1?"1px solid "+TH.cardBorder:"none"}}>
                   <span style={{fontSize:FS.subhead,flexShrink:0}}>⭐</span>
                   <div style={{flex:1}}>
-                    <div style={{fontSize:FS.caption,fontWeight:700,color:TH.text}}>MVP {a.month}</div>
-                    <div style={{fontSize:FS.caption,color:TH.muted}}>S.{a.season} · Sett. {a.week} · {a.goals} gol · voto {a.rating!=null?String(a.rating).replace(".",","):"–"}</div>
+                    <div style={{fontSize:FS.caption,fontWeight:700,color:TH.text}}>Giocatore del mese · {a.month}</div>
+                    <div style={{fontSize:FS.caption,color:TH.muted}}>S.{a.season} · Sett. {a.week} · {a.goals} gol · voto {a.rating!=null?String(a.rating).replace(".",","):"–"}</div>{(()=>{const _e=(player.giocatoreMese1015||[]).find(x=>x&&x.season===a.season&&x.week===a.week);return _e?<div data-cpm="gm1015-voto" style={{fontSize:FS.caption,color:TH.muted}}>Voto dei tifosi: {_e.cand.map(c=>(c.eroe?"tu":c.n)+" "+c.pct+"%").join(" · ")}</div>:null;})()}
                   </div>
                   <Badge tone="gold" size="sm">Premio</Badge>
                 </div>
