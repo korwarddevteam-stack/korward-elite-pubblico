@@ -2836,6 +2836,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const striscia96bRef=useRef(true);/* [giro 96b D14] la striscia sotto la vista 3D com'era prima della cerimonia */
   useEffect(()=>{if(phase==="walkout"||phase==="matchday")fine977Ref.current=false;},[phase]);
   const [inno206,setInno206]=useState(false);/* [giro 206 PO-412] la scritta dell'inno segue la scena 3D (che alza __CPM_INNO206ON quando le squadre sono schierate) */
+  useEffect(()=>{try{AudioMgr.inno(inno206&&phase==="walkout");}catch(_e){}return ()=>{try{AudioMgr.inno(false);}catch(_e){}};},[inno206,phase]);/* [giro 1010 PO-476] la musica dell'inno segue la scritta: parte con le squadre schierate, si spegne in dissolvenza alla fine o all'uscita dall'ingresso */
   useEffect(()=>{if(phase!=="walkout"){setInno206(false);return;}const _id=setInterval(()=>{try{const v=(typeof window!=='undefined'&&window.__CPM_INNO206ON)||false;setInno206(p=>p===v?p:v);}catch(_e){}},300);return ()=>clearInterval(_id);},[phase]);/* [7.976.0] una partita nuova ha diritto al suo fischio: la guardia si azzera all'ingresso in campo, non solo al montaggio del componente */
   /* [giro 652 PO-839 «il fallo cercato negli ultimi minuti deve dare sempre la punizione prima del fischio»] MISURATO (misura-652, scena
      150 riuscita fuori area a 75/50 col cronometro portato al minuto): all'88' fallo fischiato e punizione battuta; al 90', 92' e 94'
