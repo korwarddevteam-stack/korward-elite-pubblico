@@ -2626,3 +2626,6 @@ Sulla scheda delle nuove idee e scene 3D Antonio ha scelto «5 idee + 5 scene, s
 
 ### 15/12 22:34 (ora di Roma) — questionario: PO-1012/1013, giornalista e sfida col compagno
 Sulla scheda delle due idee Antonio ha scelto «Chiudi, non mi servono» (scelta di Antonio sulla scheda, 15/12 21:34 UTC) → PO-1012 e PO-1013 chiuse, non riproporre.
+
+### 15/12 22:40 (ora di Roma) — questionario: PO-920/921, schede singole (giro 1012)
+Scelte di Antonio sulle schede (15/12 21:36-21:40 UTC, riferite dal thread del giro 1012): APPROVATE completa: 1 Il mister viene esonerato (PO-1202, Opus), 2 Giocatore del mese (PO-1203, Sonnet), 3 Sponsor dello scarpino con 3 offerte (PO-1204, Opus), 5 Ritorno da ex club (PO-1205, Sonnet); scene S1 Infermeria (PO-1206, Opus), S2 Firma del contratto, set ufficio di PO-976 (PO-1207, Opus). PICCOLE: S3 Viaggio di trasferta, solo il pullman che arriva allo stadio visto da fuori (PO-1208, Opus); S4 Sorteggio coppe, solo tabellone 3D con stemmi, senza urna né mani (PO-1209, Opus). SCARTATE, non riproporre: idea 4 La nemesi, scena 5 Cena di squadra. Giri 1013-1020 in quest'ordine. Dettagli: giri/giro1012/PROPOSTE-1012.md.
