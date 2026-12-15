@@ -2006,9 +2006,9 @@ const getThisWeekMatchday=()=>{
       }
       /* richiesta di cessione: valutata «dopo 2 settimane» su qualunque path (blocco inline ~22088) */
       if(p.transferRequest?.status==="pending"&&(curW-(p.transferRequest.week||1))>=2){
-        const _pres=p.club?.p||65;const _acceptProb=_pres<65?0.65:_pres<80?0.45:0.25;/* stessa curva del blocco inline */
-        if(Math.random()<_acceptProb){setPlayer(q=>({...q,transferRequest:{...q.transferRequest,status:"accepted"},transferListed:true}));setTimeout(()=>notify("🤝 Il club accetta la tua richiesta. Sei in lista transfer.",TH.success),300);}
-        else{const _ctPen=Math.random()<0.5?-8:-5;setPlayer(q=>({...q,transferRequest:{...q.transferRequest,status:"rejected"},coachTrust:clamp((q.coachTrust||60)+_ctPen,0,100)}));setTimeout(()=>notify(`❌ Il club respinge la cessione (${_ctPen} fiducia mister).`,TH.danger),300);}
+        const _pres=p.club?.p||65;const _acceptProb=richiesta1008(p,_pres<65?0.65:_pres<80?0.45:0.25);/* stessa curva del blocco inline (+ giro 1008) */const _pq1008=perche1008(p);
+        if(Math.random()<_acceptProb){setPlayer(q=>({...q,transferRequest:{...q.transferRequest,status:"accepted"},transferListed:true}));setTimeout(()=>notify("🤝 Il club accetta la tua richiesta. Sei in lista transfer."+_pq1008,TH.success),300);}
+        else{const _ctPen=Math.random()<0.5?-8:-5;setPlayer(q=>({...q,transferRequest:{...q.transferRequest,status:"rejected"},coachTrust:clamp((q.coachTrust||60)+_ctPen,0,100)}));setTimeout(()=>notify(`❌ Il club respinge la cessione (${_ctPen} fiducia mister).${_pq1008}`,TH.danger),300);}
       }
       /* MVP del Mese a fine W6/12/18/24 (stesse formule del blocco inline ~22187) */
       {
@@ -2172,7 +2172,7 @@ const getThisWeekMatchday=()=>{
   /* [giro 198] interruttore del giro: rosso __CPM_NO_G198 = la scheda Agente, il tasto del momento e lo svincolo come prima */
   const _g198=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G198);
   /* [giro 198] il club vuole trattare? la stessa soglia con cui openNegoModal rifiuta (fiducia < 40, o riserva con fiducia < 52) */
-  const _clubTratta198=(p)=>{try{const ro=(typeof calcSquadRole==="function")?calcSquadRole(p):null;return !((p.coachTrust||60)<40||(ro==="riserva"&&(p.coachTrust||60)<52));}catch(_e){return true;}};
+  const _clubTratta198=(p)=>{try{const ro=(typeof calcSquadRole==="function")?calcSquadRole(p):null;return !((p.coachTrust||60)<sogliaRifiuto1008(p)/* [giro 1008] stessa soglia di openNegoModal */||(ro==="riserva"&&(p.coachTrust||60)<52));}catch(_e){return true;}};
   /* [giro 198 · PO-446] il tasto che si ferma porta dove c'e' la cosa da fare: la scheda Agente, col riquadro «Da fare ora» in vista */
   const _vaiAgente198=()=>{try{goTab("agente");setTimeout(()=>{try{const el=document.querySelector('[data-cpm="agente198-ora"]');if(el)el.scrollIntoView({block:"start",behavior:"instant"});}catch(_e){}},120);}catch(_e){}};
   /* [giro 354 · PO-522, decisione PO «Mai coperto»] quando «Vai al prossimo momento» si ferma sul rinnovo, l'evento della settimana
@@ -2369,6 +2369,7 @@ const getThisWeekMatchday=()=>{
   //   handler veri del gioco. Registrato a ogni render → closure sempre fresche.
   useEffect(()=>{if(_CPM_TEST&&typeof window!=='undefined'){
     window.__CPM_CAREER={
+      nego1008:()=>{try{openNegoModal();return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 1008] apre la trattativa vera del rinnovo (guardiano presidente-1008) */
       worldTouch709:(q)=>{try{return worldTouch(q||player);}catch(e){return "error:"+(e&&e.message);}},/* [giro 709 PO-918] il «mondo fuori» VERO su un eroe qualsiasi (guardiano chiamanti-709) */
       bond659:(q)=>{try{return bondEvent(q||player);}catch(e){return "error:"+(e&&e.message);}},/* [giro 659] episodio dello spogliatoio VERO su un eroe qualsiasi */
       curva659:(q)=>{try{return curvaView(q||player);}catch(e){return "error:"+(e&&e.message);}},
@@ -6211,14 +6212,14 @@ const getThisWeekMatchday=()=>{
         const _trWk=updP.transferRequest.week||1;const _curWk=updP.week||1;
         if((_curWk-_trWk)>=2){
           const _pres=updP.club?.p||65;
-          const _acceptProb=_pres<65?0.65:_pres<80?0.45:0.25;
+          const _acceptProb=richiesta1008(updP,_pres<65?0.65:_pres<80?0.45:0.25);/* [giro 1008] ±15 punti dal rapporto col presidente */const _pq1008=perche1008(updP);
           if(Math.random()<_acceptProb){
             updP={...updP,transferRequest:{...updP.transferRequest,status:"accepted"},transferListed:true};
-            setTimeout(()=>notify("🤝 Il club accetta la tua richiesta. Sei in lista transfer.",TH.success),300);
+            setTimeout(()=>notify("🤝 Il club accetta la tua richiesta. Sei in lista transfer."+_pq1008,TH.success),300);
           }else{
             const _ctPen=Math.random()<0.5?-8:-5;
             updP={...updP,transferRequest:{...updP.transferRequest,status:"rejected"},coachTrust:clamp((updP.coachTrust||60)+_ctPen,0,100)};
-            setTimeout(()=>notify(`❌ Il club respinge la cessione (${_ctPen} fiducia mister).`,TH.danger),300);
+            setTimeout(()=>notify(`❌ Il club respinge la cessione (${_ctPen} fiducia mister).${_pq1008}`,TH.danger),300);
           }
         }
       }
@@ -7154,15 +7155,16 @@ const getThisWeekMatchday=()=>{
     //   il club RIFIUTA di trattare → lo svincolo è un rischio reale: il tasto GIOCA resta bloccato finché
     //   non firmi altrove (il flusso «trova squadra» / offerte esiste già). Prima il club non rifiutava MAI.
     const _role82=(typeof calcSquadRole==="function")?calcSquadRole(player):null;
-    if((player.coachTrust||60)<40||(_role82==="riserva"&&(player.coachTrust||60)<52)){
-      setNegoModal({step:"refused",baseWage:player.contract?.wage||0,baseDuration:0,playerAsk:null,clubFinalWage:null,clubFinalDuration:null});
+    const _sog1008=sogliaRifiuto1008(player);/* [giro 1008] coi rapporti molto tesi col presidente il club non tratta gia' sotto 48 */
+    if((player.coachTrust||60)<_sog1008||(_role82==="riserva"&&(player.coachTrust||60)<52)){
+      setNegoModal({step:"refused",pres1008:(player.coachTrust||60)>=40&&_sog1008>40&&!(_role82==="riserva"&&(player.coachTrust||60)<52),baseWage:player.contract?.wage||0,baseDuration:0,playerAsk:null,clubFinalWage:null,clubFinalDuration:null});
       return;
     }
     const _gR159=golRinnovo159(player);/* [giro 159 D9] media stagione scorsa + in corso */
     const growthMult=_gR159>12?1.18:_gR159>6?1.08:0.97;
     const rawWage=Math.round((player.contract?.wage||577)*growthMult);
     const ovrCap=_ovrToWageWeekly133(player.ovr||65,player.club?.p||60)*1.25; // Sprint 133
-    const baseWage=clamp(rawWage,500,ovrCap);
+    const baseWage=Math.round(clamp(rawWage,500,ovrCap)*stipendio1008(player));/* [giro 1008] ±8% dal rapporto col presidente, dichiarato nel riquadro */
     const baseDur=1+(Math.abs(hashStr((player.name||"x")+"|nego|"+(player.season||1)))%3);// [5.95.0 QW audit EC-2] durata deterministica per stagione: niente reroll annulla/riapri
     setNegoModal({baseWage,baseDuration:baseDur,step:"choose",playerAsk:null,clubFinalWage:null,clubFinalDuration:null});
   };
@@ -7187,7 +7189,7 @@ const getThisWeekMatchday=()=>{
        valere ZERO stagioni in piu' a un rinnovo di 1 anno (29 casi su 29 nelle sintetiche). Ora la stagione in corso resta coperta e
        gli anni firmati si AGGIUNGONO: durata = max(residua,1) + firmati. Rosso __CPM_NO_RIN270, guardiano rinnovo-270. */
     const _durRin270=(typeof window!=='undefined'&&window.__CPM_NO_RIN270)?(()=>duration):(q=>Math.max(1,q.contract?.duration||0)+duration);
-    setPlayer(p=>({...p,contract:{duration:_durRin270(p),wage:finalWage,expiresAtSeason:scadenzaRinnovo159b(p.season,_durRin270(p))/* [giro 159b] */},contractExpired:false,...((typeof window!=='undefined'&&window.__CPM_NO_G98D8)?{}:{transferListed:false,transferRequest:null}),/* [giro 98 D8, collaudo carriera 177 n.4: dopo «Contratto rinnovato!» la home diceva ancora «Sei in lista cessioni» e a W8 il giocatore e' stato ceduto] chi rinnova resta: il rinnovo toglie dalla lista cessioni e chiude la richiesta di cessione. Rosso __CPM_NO_G98D8 */agentRenewalBonus:0,renewalSeason:(p.season||1),morale:clamp((p.morale||70)+((p.renewalSeason||0)===(p.season||1)?0:8),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"contract_renewal",e:"📋",headline:"Contratto rinnovato!",body:`${duration} ann${duration===1?"o":"i"} con ${p.club?.n||"–"} · ${annKStr}${p.hasAgent?" (+15% agente)":""}`,color:"#1e40af"}]),log:[`📋 Rinnovo: ${duration} stag. a ${annKStr}`,...(p.log||[])].slice(0,60)}));
+    setPlayer(p=>({...p,...((r=>r?{pres870:r}:{})(tocca1008(p,RAPP1008.rinnovo)))/* [giro 1008] rinnovo firmato: rapporto +4 */,contract:{duration:_durRin270(p),wage:finalWage,expiresAtSeason:scadenzaRinnovo159b(p.season,_durRin270(p))/* [giro 159b] */},contractExpired:false,...((typeof window!=='undefined'&&window.__CPM_NO_G98D8)?{}:{transferListed:false,transferRequest:null}),/* [giro 98 D8, collaudo carriera 177 n.4: dopo «Contratto rinnovato!» la home diceva ancora «Sei in lista cessioni» e a W8 il giocatore e' stato ceduto] chi rinnova resta: il rinnovo toglie dalla lista cessioni e chiude la richiesta di cessione. Rosso __CPM_NO_G98D8 */agentRenewalBonus:0,renewalSeason:(p.season||1),morale:clamp((p.morale||70)+((p.renewalSeason||0)===(p.season||1)?0:8),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"contract_renewal",e:"📋",headline:"Contratto rinnovato!",body:`${duration} ann${duration===1?"o":"i"} con ${p.club?.n||"–"} · ${annKStr}${p.hasAgent?" (+15% agente)":""}`,color:"#1e40af"}]),log:[`📋 Rinnovo: ${duration} stag. a ${annKStr}`,...(p.log||[])].slice(0,60)}));
     setNegoModal(null);setTransferOffer(null);
     notify(`✅ Contratto rinnovato! ${duration} ann${duration===1?"o":"i"} · ${annKStr}`,TH.success);
   };
@@ -8131,7 +8133,7 @@ const getThisWeekMatchday=()=>{
      Nessun bump SAVE. Rosso __CPM_NO_G870 = la notte finisce come nel pezzo 1 (nessuna cessione). Guardiano npm run cessione-870. */
   const _g870=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G870);
   const _cessione870=(n)=>{try{if(!_g870()||!n)return null;
-    const r=hashStr(`${player.name||""}|${player.season||1}|${player.week||1}|870`)%100;if(r>=50)return null;
+    const r=hashStr(`${player.name||""}|${player.season||1}|${player.week||1}|870`)%100;if(r>=notte1008(player))return null;/* [giro 1008] 50 ± 20 dal rapporto col presidente */
     const visti=n.chiamate.map(c=>c.o&&c.o.club&&c.o.club.id);let o=null;
     for(let i=0;i<8;i++){const t=generateTransferOffer(player,null);if(t&&t.club&&!t.isRenewal&&t.type==="trasferimento definitivo"&&visti.indexOf(t.club.id)<0){o=t;break;}}
     if(!o)return null;const val=Math.max(0.5,+player.value||0.8);const fee=Math.round(val*(1.5+(r%31)/100)*10)/10;
@@ -9148,6 +9150,7 @@ const getThisWeekMatchday=()=>{
                   <div>
                     <div style={{fontSize:FS.body,fontWeight:800,color:TH.txGreen}}>{annK(baseWage)} / anno</div>
                     <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{baseDuration} ann{baseDuration===1?"o":"i"} · {annK(baseWage)}/anno{player.hasAgent&&<span style={{color:TH.accentText}}> → +15% agente</span>}</div>{/* [7.36.1] solo annuale */}
+                    {step!=="refused"&&rigaRinnovo1008(player)&&<div data-cpm="rinnovo1008" style={{fontSize:FS.caption,color:TH.text,marginTop:4,lineHeight:1.4}}>{rigaRinnovo1008(player)}</div>}{/* [giro 1008] il perche' dell'offerta */}
                   </div>
                   <div style={{fontSize:FS.title,fontWeight:900,color:TH.txGreen}}>✔</div>
                 </div>
@@ -9208,7 +9211,7 @@ const getThisWeekMatchday=()=>{
                   <div style={{background:TH.lossBg,borderRadius:RAD.sm,padding:"14px",marginBottom:10,border:"1px solid "+TH.bdRed,textAlign:"center"}}>
                     <div style={{fontSize:FS.subhead,marginBottom:4}}>🚪</div>
                     <div style={{fontSize:FS.small,fontWeight:800,color:TH.lossFg,marginBottom:4}}>Il club non intende rinnovare</div>
-                    <div style={{fontSize:FS.caption,color:"#9f1239",lineHeight:1.6}}>«Abbiamo deciso di puntare su altri profili.» La fiducia dell'allenatore è troppo bassa: guadagnatela sul campo, o trova una nuova squadra prima dell'inizio della prossima stagione (tab Agente → richieste e offerte di mercato).</div>
+                    <div style={{fontSize:FS.caption,color:"#9f1239",lineHeight:1.6}}>«Abbiamo deciso di puntare su altri profili.» {negoModal.pres1008?"Il presidente non vuole trattare: con lui i rapporti sono pessimi.":"La fiducia dell'allenatore è troppo bassa:"} guadagnatela sul campo, o trova una nuova squadra prima dell'inizio della prossima stagione (tab Agente → richieste e offerte di mercato).</div>
                   </div>
                   <Btn onClick={()=>{_rifiuta165b();setNegoModal(null);}} v="secondary" fw>Ho capito</Btn>
                 </div>
@@ -11998,6 +12001,15 @@ const getThisWeekMatchday=()=>{
                         <span style={{fontSize:FS.small,color:col,minWidth:0}}>{x.esito==="ok"?"✅ ":x.esito==="no"?"❌ ":"🏛️ "}{PROM873[x.t].label}</span>
                         <span className="cpm-num" style={{fontSize:FS.small,fontWeight:FW.semibold,color:x.esito?col:TINTE.sec,textAlign:"right",whiteSpace:"nowrap"}}>{x.esito==="ok"?"Mantenuta":x.esito==="no"?("Mancata"+((!no875()&&x.scelta)?({cessione:" · cessione chiesta",conferenza:" · detto in conferenza",resta:" · sei rimasto"}[x.scelta]||""):"")):("entro sett. "+x.scad)}</span>
                       </div>);})}
+                  </div>);})()}
+                {(()=>{const rc=rigaClub1008(player);if(!rc)return null;/* [giro 1008 · PO-1091] il rapporto col presidente e le sue conseguenze */
+                  const col=rc.f==="buono"?TINTE.verde:rc.f==="teso"?TINTE.rosso:TINTE.sec;
+                  return(<div data-cpm="presidente1008" data-fascia1008={rc.f} style={{display:"flex",flexDirection:"column",gap:4,borderTop:"1px solid "+TINTE.bordo,paddingTop:8}}>
+                    <div style={riga}>
+                      <span style={{fontSize:FS.small,color:TINTE.testo,minWidth:0}}>🏛️ Rapporto col presidente</span>
+                      <span className="cpm-num" style={{fontSize:FS.small,fontWeight:FW.semibold,color:col,whiteSpace:"nowrap"}}>{rc.f==="buono"?"Buono":rc.f==="teso"?"Teso":"Neutro"} · {rc.v>0?"+":""}{rc.v}</span>
+                    </div>
+                    <div style={{fontSize:FS.caption,color:TINTE.sec,lineHeight:1.4}}>{rc.txt}</div>
                   </div>);})()}
               </section>);})()}
             {/* Header Club */}

@@ -78,7 +78,7 @@ const WEEKLY_EVENTS=[
   {w:3,txt:"🤩 Un tuo fan ti ferma per strada. Ti senti una star.",ef:{morale:9,popularity:5}},
   {w:3,txt:"🏆 Citato in una top list di giovani europei.",ef:{popularity:12,value:0.2,morale:9},cond:p=>(p.age||18)<=23/* [7.161.0 A5] */},
   // ── TEAM / CLUB — POSITIVE ───────────────────────────────────────────────
-  {w:5,txt:"🍽️ Cena col presidente. Ti promette un futuro da titolare.",pres873:"titolare"/* [giro 873] diventa un impegno con scadenza */,ef:{morale:12,coachTrust:6,popularity:5},cond:p=>(p.squadRole||"rotazione")!=="titolare"&&!p.isCaptain/* [7.161.0 M1] non «prometti la titolarità» al titolare/capitano */&&(no352()||eta352(p)<=27)/* [giro 352] il «futuro» si promette a chi ce l'ha davanti */},
+  {w:5,txt:"🍽️ Cena col presidente. Ti promette un futuro da titolare.",pres873:"titolare"/* [giro 873] diventa un impegno con scadenza */,ef:{morale:12,coachTrust:6,popularity:5},cond:p=>promette1008(p)/* [giro 1008] rapporti tesi = nessuna promessa */&&(p.squadRole||"rotazione")!=="titolare"&&!p.isCaptain/* [7.161.0 M1] non «prometti la titolarità» al titolare/capitano */&&(no352()||eta352(p)<=27)/* [giro 352] il «futuro» si promette a chi ce l'ha davanti */},
   {w:4,txt:"💬 Il capitano ti porta in giro per la città. Amicizia solida.",ef:{morale:10,coachTrust:5},cond:p=>no352()||(nuovo352(p)&&!p.isCaptain)/* [giro 352] la citta' si mostra a chi e' appena arrivato */},
   {w:4,txt:"🌄 Ritiro pre-campionato fantastico. Gruppo unito come mai.",ef:{morale:11,form:7,fatigue:-8},cond:p=>(p.week||1)<=3},
   {w:4,txt:"🏠 Ambiente familiare sereno. Testa libera, gambe leggere.",ef:{morale:9,fatigue:-10,form:6}},
@@ -139,7 +139,7 @@ const WEEKLY_EVENTS=[
   {w:5,txt:"🤝 Il club firma un accordo con un brand globale. Bonus per tutti i giocatori.",ef:{morale:11,popularity:5}},
   {w:4,txt:"👔 Cambia il direttore sportivo. Nuova gestione, nuove priorità: senti pressione.",ef:{coachTrust:-4,morale:-6,form:-3}},
   {w:4,txt:"💸 Il club acquista un big internazionale: i tifosi esplodono di gioia, tu ti senti in competizione.",ef:{morale:-5,form:3,coachTrust:-2}},
-  {w:3,txt:"🏆 Il presidente promette un mercato di gennaio ambizioso. Clima eccitante.",pres873:"mercato"/* [giro 873] diventa un impegno con scadenza */,ef:{morale:10,form:5},cond:p=>(p.week||1)>=15&&(p.week||1)<=22&&(p.proStatus||"u18")==="pro"},
+  {w:3,txt:"🏆 Il presidente promette un mercato di gennaio ambizioso. Clima eccitante.",pres873:"mercato"/* [giro 873] diventa un impegno con scadenza */,ef:{morale:10,form:5},cond:p=>promette1008(p)/* [giro 1008] rapporti tesi = nessuna promessa */&&(p.week||1)>=15&&(p.week||1)<=22&&(p.proStatus||"u18")==="pro"},
   // ── NAZIONALE & PALCOSCENICO INTERNAZIONALE ───────────────────────────────
   {w:6,txt:"🌍 Il ct della nazionale ti segue da vicino: sei nella lista dei pre-convocati.",ef:{morale:12,popularity:11,form:6},cond:p=>p.proStatus==="pro"&&p.ovr>=70},
   {w:5,txt:"📺 Il tuo nome appare per la prima volta in una lista ufficiale della nazionale.",ef:{popularity:14,morale:11,value:0.2},cond:p=>p.proStatus==="pro"&&p.ovr>=68&&(no352()||(p.nationalCaps||0)===0)/* [giro 352] «per la prima volta»: solo a chi non ha ancora presenze in Nazionale */},
@@ -1563,16 +1563,19 @@ const PROM873_OK={morale:5,coachTrust:4},PROM873_NO={morale:-4};
 /* registra la promessa dell'evento (null se l'evento non e' una promessa o se la stessa promessa e' gia' aperta nella stagione) */
 function registra873(p,ev){try{if(no873()||!ev||!ev.pres873||!PROM873[ev.pres873]||(p.proStatus||"u18")!=="pro")return null;/* il riquadro della stagione e' dei professionisti */const sn=p.season||1,L=Array.isArray(p.promPres873)?p.promPres873:[];
   if(L.some(x=>x&&x.t===ev.pres873&&x.s===sn&&x.esito==null))return null;
-  return [...L.filter(x=>x&&x.s>=sn-1),{t:ev.pres873,s:sn,w:p.week||1,scad:PROM873[ev.pres873].scad(p),esito:null}];}catch(_e){return null;}}
+  return [...L.filter(x=>x&&x.s>=sn-1),{t:ev.pres873,s:sn,w:p.week||1,scad:PROM873[ev.pres873].scad(p),esito:null,...(no1008()?{}:{cid:cid1008(p)})/* [giro 1008] il club della promessa */}];}catch(_e){return null;}}
 /* le promesse aperte arrivate a scadenza (o di una stagione gia' chiusa) */
 function scadute873(p){if(no873()||!p||!Array.isArray(p.promPres873))return[];const sn=p.season||1,wk=p.week||1;
   return p.promPres873.filter(x=>x&&x.esito==null&&PROM873[x.t]&&(x.s<sn||wk>=x.scad));}
 /* verifica sui fatti e applica: ritorna i campi da scrivere e le righe di diario (puro) */
 function risolvi873(p){try{const due=scadute873(p);if(!due.length)return null;let mor=p.morale||70,tr=p.coachTrust||60;const righe=[];
+  const _buono1008=rapporto1008(p)>=30;let _d1008=0;/* [giro 1008] */
   const L=p.promPres873.map(x=>{if(!due.includes(x))return x;const d=PROM873[x.t],ok=!!d.ok(p);
-    if(ok){mor+=PROM873_OK.morale;tr+=PROM873_OK.coachTrust;}else mor+=PROM873_NO.morale;
-    righe.push({ok,txt:ok?d.okMsg:d.noMsg});return{...x,esito:ok?"ok":"no",wE:p.week||1,sE:p.season||1};});
-  return{campi:{promPres873:L,morale:clamp(mor,0,100),coachTrust:clamp(tr,0,100)},righe};}catch(_e){return null;}}
+    if(ok){mor+=PROM873_OK.morale;tr+=PROM873_OK.coachTrust;}else mor+=(_buono1008?-2:PROM873_NO.morale);
+    if(!(x.cid&&x.cid!==cid1008(p)))_d1008+=ok?RAPP1008.promOk:RAPP1008.promNo;/* [giro 1008] solo la promessa del club attuale */
+    righe.push({ok,txt:(ok?d.okMsg:d.noMsg)+(!ok&&_buono1008?" Il presidente ti chiama per scusarsi: il colpo pesa meno.":"")});return{...x,esito:ok?"ok":"no",wE:p.week||1,sE:p.season||1};});
+  const _r1008=tocca1008(p,_d1008);
+  return{campi:{promPres873:L,morale:clamp(mor,0,100),coachTrust:clamp(tr,0,100),...(_r1008?{pres870:_r1008}:{})},righe};}catch(_e){return null;}}
 
 /* [giro 875 · PO-1006 «Le promesse del presidente», pezzo 2 di 2] QUANDO UNA PROMESSA SALTA, SCEGLI TU. Pezzo 1 (giro 873): la promessa
    mancata dava solo morale -4 e una riga rossa. Ora la promessa con esito «no» resta APERTA come scelta (campo `scelta` sulla stessa voce
@@ -1610,7 +1613,45 @@ function daScegliere875(p){if(no875()||no873()||!p||!Array.isArray(p.promPres873
 /* applica la scelta k alla promessa da scegliere: ritorna {campi, txt} (puro) o null */
 function scegli875(p,k){try{const x=daScegliere875(p),c=SCELTE875.find(o=>o.k===k);if(!x||!c)return null;
   const txt=c.txt(p),fx=c.fx(p);
-  return{campi:{...fx,promPres873:p.promPres873.map(y=>y===x?{...y,scelta:k,wS:p.week||1}:y)},txt};}catch(_e){return null;}}
+  const _r1008=tocca1008(p,RAPP1008[k]||0);
+  return{campi:{...fx,...(_r1008?{pres870:_r1008}:{}),promPres873:p.promPres873.map(y=>y===x?{...y,scelta:k,wS:p.week||1}:y)},txt};}catch(_e){return null;}}
+/* [giro 1008 · PO-1091, scelta PO 15/12 20:02 «Rinnovi + cessioni + promesse»] IL RAPPORTO COL PRESIDENTE PESA. Il giro 870 aveva
+   aggiunto il numero salvato `player.pres870 = {cid, v}` (−100..100, vale solo per il club `cid`: cambiando club si riparte da 0) ma
+   nessuna parte del gioco lo leggeva. Ora, con effetti moderati e una riga che dice il perche':
+   - RINNOVI: l'offerta di partenza del club si sposta di ±8% al massimo (8% × v/100) e la riga «🏛️ …» lo dice nel riquadro del
+     rinnovo; con v <= −50 il club rifiuta di trattare gia' con la fiducia del mister sotto 48 (sotto 40 come prima negli altri casi).
+   - CESSIONI: la richiesta di cessione e' accolta con +15 punti percentuali × v/100 (il presidente che ti stima ti ascolta); nella notte
+     del mercato la cessione alle tue spalle scatta nel 50% − 20 × v/100 dei casi (piu' facile se i rapporti sono tesi).
+   - PROMESSE: un presidente coi rapporti tesi (v <= −30) non ti invita a cena e non promette nulla; una promessa mantenuta vale +6,
+     una mancata −5; con rapporti buoni (v >= 30) la promessa mancata pesa meno sul morale (−2 invece di −4) e il presidente si scusa.
+     Le scelte dopo la promessa mancata: cessione −8, conferenza −10, resta +5. Un rinnovo firmato +4.
+   Scheda Club, riquadro «La stagione»: la riga «Rapporto col presidente» con fascia e conseguenze. Nessun bump SAVE (campo gia' salvato).
+   Rosso window.__CPM_NO_G1008 = comportamento di prima (rapporto letto come 0, nessuna variazione nuova, nessuna riga).
+   Guardiano `npm run presidente-1008`. */
+const no1008=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1008;
+const RAPP1008={promOk:6,promNo:-5,cessione:-8,conferenza:-10,resta:5,rinnovo:4};
+function cid1008(p){return (p&&p.club&&(p.club.id||p.club.n))||null;}
+/* il rapporto col presidente del club attuale (0 se di un altro club, da Primavera o col rosso) */
+function rapporto1008(p){try{if(no1008()||!p||(p.proStatus||"u18")!=="pro")return 0;const c=cid1008(p);
+  return(c&&p.pres870&&p.pres870.cid===c)?clamp(Math.round(+p.pres870.v||0),-100,100):0;}catch(_e){return 0;}}
+/* il nuovo valore dopo una variazione d (null col rosso o senza club) */
+function tocca1008(p,d){try{if(no1008()||!d||!p)return null;const c=cid1008(p);if(!c)return null;
+  const q=(p.pres870&&p.pres870.cid===c)?(+p.pres870.v||0):0;return{cid:c,v:clamp(Math.round(q+d),-100,100),s:p.season||1,w:p.week||1};}catch(_e){return null;}}
+function fascia1008(v){return v>=30?"buono":v<=-30?"teso":"neutro";}
+/* rinnovo: moltiplicatore dell'offerta di partenza (±8%) e soglia di fiducia sotto cui il club non tratta */
+function stipendio1008(p){return 1+0.08*rapporto1008(p)/100;}
+function sogliaRifiuto1008(p){return rapporto1008(p)<=-50?48:40;}
+function rigaRinnovo1008(p){const v=rapporto1008(p),pc=Math.round(8*v/100);if(!pc)return null;
+  return pc>0?`🏛️ Il presidente ti stima (rapporto +${v}): offerta di partenza +${pc}%.`:`🏛️ Col presidente i rapporti sono tesi (rapporto ${v}): offerta di partenza ${pc}%.`;}
+/* cessione: probabilita' che la richiesta sia accolta; cessione nella notte del mercato (su 100) */
+function richiesta1008(p,base){return clamp(base+0.15*rapporto1008(p)/100,0.1,0.9);}
+function notte1008(p){return Math.round(50-20*rapporto1008(p)/100);}
+function perche1008(p){const v=rapporto1008(p);return v>=30?" Il presidente ti stima e ti ha ascoltato.":v<=-30?" Col presidente i rapporti sono tesi.":"";}
+/* promesse: il presidente promette solo se i rapporti non sono tesi */
+function promette1008(p){return rapporto1008(p)>-30;}
+/* la riga della scheda Club */
+function rigaClub1008(p){if(no1008()||!p||(p.proStatus||"u18")!=="pro")return null;const v=rapporto1008(p),f=fascia1008(v);
+  return{v,f,txt:f==="buono"?"Ti stima: rinnovi più generosi, richieste di cessione ascoltate.":f==="teso"?"Rapporti tesi: rinnovi più stretti, niente promesse, può venderti più facilmente.":"Né amico né nemico: promesse mantenute e rinnovi firmati lo fanno crescere."};}
 
 // Sprint 100 — End-of-season coach dialogs (keyed by result + coachStyle)
 const SEASON_END_COACH=[
