@@ -2605,3 +2605,6 @@ Sulla scheda del giro 992 Antonio ha scelto «Sì, solo le mani dalla scrivania�
 
 ### 15/12 21:01 (ora di Roma) — questionario: PO-1160, finestra pre-partita «Cambia»
 Sulla scheda della finestra pre-partita che si ripete Antonio ha scelto «Toglila del tutto» (scelta di Antonio sulla scheda, 15/12 20:01 UTC) → niente finestra: si va dritti alla partita, il cambio resta solo dalla formazione. Giro 1006 (Opus).
+
+### 15/12 21:02 (ora di Roma) — questionario: PO-1165, idee sull'agente del cuore
+Sulla scheda delle idee agente-cuore Antonio ha scelto «Quella + le idee più semplici» (scelta di Antonio sulla scheda, 15/12 20:02 UTC) → richiesta «squadra del cuore» nel dialogo con l'agente (unita al punto 2 dell'11/12 13:22 e alla richiesta del 14/12 20:48) + consigli e commenti semplici sul cuore (nostalgia, ritorno). Giro 1007 (Opus per la logica, Sonnet per i testi).
