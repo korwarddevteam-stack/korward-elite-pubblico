@@ -9,6 +9,8 @@ permissions:
   contents: read
 jobs:
   controlla:
+    # nel repo privato di archivio i modelli sono tracciati: li' il guardiano non ha senso
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
