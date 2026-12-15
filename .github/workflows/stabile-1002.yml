@@ -1,0 +1,44 @@
+name: Parata-legibility, ripetizioni (giro 1002)
+# [giro 1002, PO-1199] Ripete parata-legibility N volte su macchine diverse per vedere se l'esito e' stabile. Solo a mano o al push di questo file.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/project-thread-5sh836']
+    paths: ['.github/workflows/stabile-1002.yml', 'tests/visual/parata-legibility-test.mjs']
+permissions:
+  contents: read
+jobs:
+  ripeti:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        corsa: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati (modelli 3D fuori dal repo pubblico)
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze di tests/visual
+        working-directory: tests/visual
+        run: npm install --no-audit --no-fund
+      - name: Chromium
+        working-directory: tests/visual
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: parata-legibility (verde)
+        working-directory: tests/visual
+        run: node parata-legibility-test.mjs | grep -v '^(1)'
+      - name: parata-legibility (rosso, scena scurita: deve fallire)
+        working-directory: tests/visual
+        run: |
+          if CPM_NO_G961=1 node parata-legibility-test.mjs | grep -v '^(1)'; then echo "ROSSO NON RIUSCITO"; exit 1; fi
+          echo "rosso ok"

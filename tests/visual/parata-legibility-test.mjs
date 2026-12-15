@@ -125,16 +125,48 @@ async function apriParata(clubHex) {
   const aperta = await page.evaluate(() => /LA PARATA/.test(document.body.innerText || ''));
   if (!aperta) { guasti.push('(2) la parata non si e\' aperta: sonda cieca sulla luminosita\''); }
   else {
-    const buf = await page.screenshot({ type: 'png' });
     const { PNG } = await import('pngjs');
-    const png = PNG.sync.read(buf);
-    let somma = 0, n = 0, scuri = 0;
-    for (let y = 0; y < png.height; y += 3) for (let x = 0; x < png.width; x += 3) {
-      const i = (png.width * y + x) << 2;
-      const l = (process.env.CPM_NO_G961 === '1' ? 0.5 : 1) * (0.2126 * png.data[i] + 0.7152 * png.data[i + 1] + 0.0722 * png.data[i + 2]);
-      somma += l; n++; if (l < 24) scuri++;
+    /* [giro 1002 PO-1199] LA SCENA NON E' UN FOTOGRAMMA: E' UN GIRO DI QUATTRO INQUADRATURE. MISURATO (misura-1002, 3 corse locali + corse
+       del treno): la regia della parata (src/16, SHOTS · SHOT_T 7,5 s · BLEND 1,6 s, orologio di PARETE dalla montatura) cambia inquadratura ogni
+       7,5 s e ognuna ha la sua luce: (12,5 · 8,8 · 25) ~67,5 · (-17,5 · 3,3 · 33) ~66-75 · (-5,5 · 7,4 · 19) ~63 · (1,8 · 8,7 · 10) ~72-81, con
+       57,9-58,5 nei frame di passaggio fra due inquadrature. Il guardiano fotografava UN fotogramma dopo un'attesa che dipende dal caricamento:
+       cadeva ogni volta in un punto diverso del giro (57,8 · 63,4 · 64,1 · 64,8 contro la soglia 64) = misurava il PROPRIO cronometro, non la
+       scena (stessa trappola di 7.360/7.502). Ora si campiona un giro INTERO, ogni fotogramma e' attribuito alla sua inquadratura dalla camera
+       vera (__CPM_PARATA.cam, test-only), i fotogrammi di passaggio si scartano, e si giudica la media delle MEDIANE delle quattro
+       inquadrature: non dipende da dove si parte ne' da quanti fotogrammi cadono in ciascuna. Soglie IDENTICHE (64 · 25%). Se un'inquadratura
+       ha meno di 3 fotogrammi buoni la misura e' «non giudicata» = rossa. */
+    const SHOTS_P = [[12.5, 8.8, 25], [-17.5, 3.3, 33], [-5.5, 7.4, 19], [1.8, 8.7, 10.0]];
+    const per = SHOTS_P.map(() => ({ lum: [], nero: [] }));
+    let scartati = 0, tot = 0;
+    const t0 = Date.now();
+    const med = (v) => { const w = v.slice().sort((x, y) => x - y); const m = w.length >> 1; return w.length % 2 ? w[m] : (w[m - 1] + w[m]) / 2; };
+    while ((Date.now() - t0) < 75000) {
+      const cp = await page.evaluate(() => { const c = window.__CPM_PARATA && window.__CPM_PARATA.cam; return c ? [c.position.x, c.position.y, c.position.z] : null; });
+      const buf = await page.screenshot({ type: 'png' });
+      if (!cp) { guasti.push('(2) la camera della parata non e\' esposta (__CPM_PARATA.cam): sonda cieca'); break; }
+      let bi = 0, bd = 1e9;
+      SHOTS_P.forEach((p, i) => { const d = Math.hypot(cp[0] - p[0], cp[1] - p[1], cp[2] - p[2]); if (d < bd) { bd = d; bi = i; } });
+      tot++;
+      if (bd > 3.0) { scartati++; }   // fotogramma di passaggio fra due inquadrature (o ancora in volo verso la prima)
+      else {
+        const png = PNG.sync.read(buf);
+        let somma = 0, n = 0, scuri = 0;
+        for (let y = 0; y < png.height; y += 3) for (let x = 0; x < png.width; x += 3) {
+          const i = (png.width * y + x) << 2;
+          const l = (process.env.CPM_NO_G961 === '1' ? 0.5 : 1) * (0.2126 * png.data[i] + 0.7152 * png.data[i + 1] + 0.0722 * png.data[i + 2]);
+          somma += l; n++; if (l < 24) scuri++;
+        }
+        per[bi].lum.push(somma / n); per[bi].nero.push(100 * scuri / n);
+      }
+      if ((Date.now() - t0) > 31000 && per.every(q => q.lum.length >= 3)) break;   // un giro intero (4 x 7,5 s) e tutte le inquadrature viste
     }
-    const media = somma / n, pctScuri = 100 * scuri / n;
+    const scarse = per.map((q, i) => q.lum.length < 3 ? i : -1).filter(i => i >= 0);
+    if (scarse.length) guasti.push(`(2) NON GIUDICATA: l'inquadratura ${scarse.join(',')} ha meno di 3 fotogrammi buoni (${per.map(q => q.lum.length).join('/')} su ${tot}, ${scartati} di passaggio): una misura senza tutto il giro non vale`);
+    const okq = per.filter(q => q.lum.length >= 3);
+    const mediaIn = okq.map(q => med(q.lum)), neroIn = okq.map(q => med(q.nero));
+    const media = mediaIn.length ? mediaIn.reduce((x, y) => x + y, 0) / mediaIn.length : 0;
+    const pctScuri = neroIn.length ? neroIn.reduce((x, y) => x + y, 0) / neroIn.length : 100;
+    console.log(`(2) giro intero: ${tot} fotogrammi (${scartati} di passaggio) · per inquadratura (mediana): ` + per.map((q, i) => q.lum.length ? `#${i} ${med(q.lum).toFixed(1)}/${med(q.nero).toFixed(1)}% (${q.lum.length})` : `#${i} —`).join(' · '));
     /* SOGLIE MISURATE, NON SCELTE A OCCHIO. La prima stesura usava 34 e 55%: la scena di cui il PO si
        lamentava («troppo troppo buia») misura 52.5/255 con il 42.2% di fotogramma quasi nero — sarebbe
        PASSATA, e il guardiano sarebbe stato verde proprio sul difetto per cui e' nato. Le soglie stanno
