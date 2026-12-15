@@ -66856,6 +66856,8 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      il tasto unico della finestra della settimana chiede il modo ricordato (player.modoPartita903); startMatch lo consuma in modo903Ref, che
      LiveMatch applica al posto della pre-partita. Solo partite del club (non la Nazionale: ha il suo percorso corto, giro 707). */
   const modoChiesto903Ref=useRef(null),modo903Ref=useRef(null);
+  /* [giro 1027 · PO-1216] la pre-partita non si salta MAI quando decidi di giocare: niente tasto «come l'ultima volta». Solo col rosso __CPM_NO_G1027=true torna il tasto ricordato del giro 903. */
+  const _g1027=()=>typeof window!=='undefined'&&window.__CPM_NO_G1027===true;
   const _g903=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G903);
   const _etich903=m=>m==="solo"?"Gioca solo i momenti salienti":m==="salta"?"Gioca senza formazioni e ingresso":"Gioca la partita intera";
   /* [giro 173 · PO-364, decisioni PO e sessione madre 12/11] rifiniture del tasto «Vai al prossimo momento» (165/165b) e della partita a soli
@@ -68152,7 +68154,7 @@ const getThisWeekMatchday=()=>{
     if(az==="primavera")return _sim("Questa settimana la Primavera gioca senza di te");
     if(az==="squalifica")return _sim("Sei squalificato: la partita viene simulata");
     if(az==="non_convocato")return _sim(coachDecision.reason?("Non convocato: "+coachDecision.reason):"Non convocato: la partita viene simulata");
-    const _mem903=(_g903()&&["intera","salta","solo"].includes(player.modoPartita903)&&showMatchPrompt.type!=="national"&&!_c912)?player.modoPartita903:null;
+    const _mem903=(_g903()&&_g1027()&&["intera","salta","solo"].includes(player.modoPartita903)&&showMatchPrompt.type!=="national"&&!_c912)?player.modoPartita903:null;
     modoChiesto903Ref.current=_mem903;
     if(coachDecision.status==="bench")notify(coachDecision.reason?("Parti dalla panchina: "+coachDecision.reason):"Parti dalla panchina",TH.warning);
     setShowMatchPrompt(null);setCoachDecision(null);startMatch();
@@ -74928,7 +74930,7 @@ const getThisWeekMatchday=()=>{
             const _tipoV=_pv912?("Prima squadra · "+((_c912.club&&_c912.club.lg)||"campionato")):_tipo;
             const _tn=_dec?(_dec.status==="starter"?{bg:TH.bgGreen,bd:TH.bdGreen,tx:TH.txGreen,l:"Sei titolare"}:_dec.status==="bench"?{bg:TH.bgAmber,bd:TH.bdAmber,tx:TH.txAmber,l:"Parti dalla panchina"}:{bg:TH.bgRed,bd:TH.bdRed,tx:TH.txRed,l:"Non convocato"}):null;
             const _derby=showMatchPrompt.type!=="cup"&&isDerby(player.club?.id,showMatchPrompt.opponentId);
-            const _mem903=(_g903()&&["intera","salta","solo"].includes(player.modoPartita903)&&showMatchPrompt.type!=="national"&&coachDecision?.status!=="not_called"&&!player.injured&&!player.isSuspended&&!simula302)?player.modoPartita903:null;/* [giro 903] */
+            const _mem903=(_g903()&&_g1027()&&["intera","salta","solo"].includes(player.modoPartita903)&&showMatchPrompt.type!=="national"&&coachDecision?.status!=="not_called"&&!player.injured&&!player.isSuspended&&!simula302)?player.modoPartita903:null;/* [giro 903] */
             return(
           <div data-cpm="partita23" style={{display:"flex",flexDirection:"column",gap:_sb(SP.md)}}>
             <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8}}>Settimana {player.week||1} · {_tipoV}</div>
