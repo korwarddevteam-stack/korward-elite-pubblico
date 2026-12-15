@@ -2602,3 +2602,6 @@ Su PO-356 Antonio ha scelto «Sì, chiudi» (scelta di Antonio sulla scheda, 15/
 
 ### 15/12 17:56 (ora di Roma) — questionario: giro 992 (PO-1192), gesti e sguardi
 Sulla scheda del giro 992 Antonio ha scelto «Sì, solo le mani dalla scrivania» (scelta di Antonio sulla scheda, 15/12 16:56 UTC, riferita dal thread del giro) → il ramo e463908 è già quella versione; unito come 7.999.350, nessuna modifica.
+
+### 15/12 21:01 (ora di Roma) — questionario: PO-1160, finestra pre-partita «Cambia»
+Sulla scheda della finestra pre-partita che si ripete Antonio ha scelto «Toglila del tutto» (scelta di Antonio sulla scheda, 15/12 20:01 UTC) → niente finestra: si va dritti alla partita, il cambio resta solo dalla formazione. Giro 1006 (Opus).
