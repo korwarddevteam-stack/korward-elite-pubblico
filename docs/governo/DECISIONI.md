@@ -2620,3 +2620,6 @@ Sulla scheda dell'inno Antonio ha scelto «Consento il sito della musica» (scel
 
 ### 15/12 21:14 (ora di Roma) — questionario: PO-973, attese all'avvio partita
 Sulla scheda delle due attese da 0,8 s Antonio ha scelto «Chiudi, lascia com'è» (scelta di Antonio sulla scheda, 15/12 20:13 UTC) → voce chiusa, nessuna modifica (resta «Tienila a pezzi» di PO-974).
+
+### 15/12 22:33 (ora di Roma) — questionario: PO-920/921, nuove idee e scene 3D
+Sulla scheda delle nuove idee e scene 3D Antonio ha scelto «5 idee + 5 scene, schede singole» (scelta di Antonio sulla scheda, 15/12 21:33 UTC) → un giro prepara 5 idee di gioco (niente allenamenti) e 5 scene 3D nuove, da mostrargli una scheda alla volta. Giro 1012 (Sonnet, solo elenco, nessuna modifica al gioco).
