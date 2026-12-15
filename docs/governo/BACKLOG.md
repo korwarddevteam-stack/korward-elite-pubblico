@@ -1251,6 +1251,8 @@ Numeri assegnati dal treno il 14/12 (PO-1134…PO-1166). Le voci FATTE sono già
 | PO-1209 | 15/12 | Scena 3D Viaggio di trasferta, versione PICCOLA: solo il pullman che arriva allo stadio visto da fuori | scena 3D | IN CODA · giro 1020 (Opus) | | | | scelta di Antonio sulla scheda 15/12 (giro 1012) |
 | PO-1210 | 15/12 | Scena 3D Sorteggio coppe, versione PICCOLA: solo tabellone 3D con stemmi che si abbinano, senza urna né mani | scena 3D | IN CODA · giro 1021 (Opus) | | | | scelta di Antonio sulla scheda 15/12 (giro 1012) |
 | PO-1211 | 15/12 21:42 | «migliora tutti gli highlights , rendili sempre più realistici possibile» — primo passo: elenco dei difetti di realismo per ogni tipo di highlight, poi correzioni a pezzi | miglioria (grafica 3D, highlight) | IN CODA · giro 1022 (Opus) | | | | richiesta di Antonio 15/12 21:42 |
+| PO-1212 | 15/12 | rifacimento della scena degli autografi (già avviato nel suo vecchio thread) | scena 3D | IN CORSO · giro 1023 | | | | coordinatore 15/12 |
+| PO-1213 | 15/12 21:50 | «Domanda fuori luogo, ancora deve iniziare il campionato» (foto): in conferenza il giornalista chiede «cosa cambieresti da domani?» e le risposte parlano di «ultime partite», ma il campionato non è ancora iniziato: domande e risposte devono seguire la situazione reale (prestagione) | difetto (testi/condizioni conferenza) | IN CODA · giro 1024 (Sonnet) | | | | richiesta di Antonio 15/12 21:50 |
 
 ## Ricostruzione (fonti e regole di stato)
 
