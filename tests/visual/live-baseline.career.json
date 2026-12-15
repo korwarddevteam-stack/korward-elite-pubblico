@@ -1,0 +1,12 @@
+{
+ "hl": {
+  "pass": 10,
+  "warn": 0,
+  "fail": 0
+ },
+ "p90BallJump": 8.6,
+ "p90Statues": 4,
+ "p90Overlaps": 0,
+ "pageErrors": 0,
+ "stalled": 0
+}

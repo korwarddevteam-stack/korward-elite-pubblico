@@ -1,0 +1,164 @@
+{
+  "versione": "7.999.96",
+  "compito": "PO-021/035: coda delle goleade nel motore e nelle partite vere",
+  "comando": [
+    "node tests/codex/goleade-credibilita.mjs A",
+    "node tests/codex/goleade-precompile.mjs",
+    "$env:CPM_LIGHT_CHROME='1'; $env:CPM_CHROME='C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'; node tests/codex/goleade-credibilita.mjs B",
+    "$env:CPM_LIVE_MATCHES='23'; $env:CPM_SKIP_INDICES='9,12,18'; node tests/codex/goleade-credibilita.mjs B"
+  ],
+  "seme": "A: 960100 + 1000 × indiceCoppia + i, i=0…99; B: 960200 + i × 97, i=0…22 esclusi i=9,12,18 non validi, nomi distinti",
+  "misure": [
+    {
+      "nome": "50-50",
+      "valore": {
+        "n": 100,
+        "seven": 0,
+        "margin5": 2,
+        "goals": [
+          1.49,
+          1.46
+        ],
+        "vnd": [
+          30,
+          27,
+          43
+        ]
+      },
+      "soglia": "nessuna soglia prescritta per l’audit",
+      "esito": "ok"
+    },
+    {
+      "nome": "60-50",
+      "valore": {
+        "n": 100,
+        "seven": 0,
+        "margin5": 0,
+        "goals": [
+          1.51,
+          0.95
+        ],
+        "vnd": [
+          50,
+          26,
+          24
+        ]
+      },
+      "soglia": "nessuna soglia prescritta per l’audit",
+      "esito": "ok"
+    },
+    {
+      "nome": "70-50",
+      "valore": {
+        "n": 100,
+        "seven": 0,
+        "margin5": 6,
+        "goals": [
+          1.79,
+          0.73
+        ],
+        "vnd": [
+          56,
+          26,
+          18
+        ]
+      },
+      "soglia": "nessuna soglia prescritta per l’audit",
+      "esito": "ok"
+    },
+    {
+      "nome": "80-50",
+      "valore": {
+        "n": 100,
+        "seven": 0,
+        "margin5": 4,
+        "goals": [
+          1.93,
+          0.58
+        ],
+        "vnd": [
+          64,
+          23,
+          13
+        ]
+      },
+      "soglia": "nessuna soglia prescritta per l’audit",
+      "esito": "ok"
+    },
+    {
+      "nome": "95-50",
+      "valore": {
+        "n": 100,
+        "seven": 0,
+        "margin5": 8,
+        "goals": [
+          2.45,
+          0.45
+        ],
+        "vnd": [
+          79,
+          11,
+          10
+        ]
+      },
+      "soglia": "nessuna soglia prescritta per l’audit",
+      "esito": "ok"
+    },
+    {
+      "nome": "95-80",
+      "valore": {
+        "n": 100,
+        "seven": 0,
+        "margin5": 2,
+        "goals": [
+          2.04,
+          0.9
+        ],
+        "vnd": [
+          63,
+          21,
+          16
+        ]
+      },
+      "soglia": "nessuna soglia prescritta per l’audit",
+      "esito": "ok"
+    },
+    {
+      "nome": "50-95",
+      "valore": {
+        "n": 100,
+        "seven": 2,
+        "margin5": 9,
+        "goals": [
+          0.65,
+          2.46
+        ],
+        "vnd": [
+          69,
+          21,
+          10
+        ]
+      },
+      "soglia": "nessuna soglia prescritta per l’audit",
+      "esito": "ok"
+    },
+    {
+      "nome": "partite vere",
+      "valore": {
+        "n": 20,
+        "sevenOrMargin5": 0,
+        "eventScoreMismatch": 0,
+        "sources": {
+          "highlight": 13,
+          "cronaca": 21,
+          "setpiece": 4
+        },
+        "invalidAttempts": 3
+      },
+      "soglia": "20 partite richieste",
+      "esito": "ok"
+    }
+  ],
+  "segnalazioni": [],
+  "parteB": "completata"
+}

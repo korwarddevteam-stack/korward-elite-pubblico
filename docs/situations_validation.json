@@ -1,0 +1,825 @@
+{
+  "totalCombos": 573,
+  "clean": 560,
+  "warns": 13,
+  "fails": 0,
+  "catFails": 0,
+  "catWarns": 1,
+  "scores": {
+    "animazione": 100,
+    "fisica_palla": 100,
+    "sincronizzazione": 100,
+    "regia": 100,
+    "post_hl": 100,
+    "realismo": 100
+  },
+  "guards": [
+    {
+      "name": "AWAY_GOAL_X=46 nel sorgente",
+      "ok": true
+    },
+    {
+      "name": "G2X=(gx-50)",
+      "ok": true
+    },
+    {
+      "name": "altezza dell'arco: pancia*ampiezza + corda contatto→arrivo",
+      "ok": true
+    },
+    {
+      "name": "senza profilo la pancia resta sin(u*PI) (parabola classica conservata)",
+      "ok": true
+    },
+    {
+      "name": "arco con quota di contatto e di arrivo (7.214/7.215)",
+      "ok": true
+    },
+    {
+      "name": "outcome: goal→in_net/in_net_high",
+      "ok": true
+    },
+    {
+      "name": "outcome: cross→cross_goal",
+      "ok": true
+    },
+    {
+      "name": "outcome success: pass→assist_recv→assist_shot",
+      "ok": true
+    },
+    {
+      "name": "outcome fail: palo decision-driven (_ek|| roll<0.20)→hit_post",
+      "ok": true
+    },
+    {
+      "name": "outcome fail: parata decision-driven (_ek|| roll<0.85), split save/wide",
+      "ok": true
+    },
+    {
+      "name": "camera FAR_POST_CROSS side-tracking",
+      "ok": true
+    },
+    {
+      "name": "arc cross_far_post tgtZ=-_side*(11..)",
+      "ok": true
+    },
+    {
+      "name": "fix: dribble/build/tackle(non-def)-gol → in_net",
+      "ok": true
+    },
+    {
+      "name": "fix: hlReward passato come prop",
+      "ok": true
+    },
+    {
+      "name": "fix: shot_curled palo lontano usa -_side",
+      "ok": true
+    },
+    {
+      "name": "fix: header_far_post usa -_side",
+      "ok": true
+    },
+    {
+      "name": "fix: near_post_cross clamp TgtX byline+speed",
+      "ok": true
+    },
+    {
+      "name": "fix: penalty_panenka arco più alto del rigore normale",
+      "ok": true
+    }
+  ],
+  "worst": [
+    {
+      "si": 148,
+      "ai": 0,
+      "realismo": 93,
+      "sit": "🏃 Rimessa dal portiere — verticale!",
+      "act": "🏃 Scatto in profondità e cross basso",
+      "cls": {
+        "type": "cross",
+        "pattern": "FAR_POST_CROSS",
+        "variant": "cross_far_post"
+      },
+      "issues": [
+        {
+          "cat": "ball",
+          "sev": "warn",
+          "msg": "velocità di picco non plausibile (81 u/s)"
+        },
+        {
+          "cat": "coerenza",
+          "sev": "warn",
+          "msg": "cross da posizione centrale (non laterale)"
+        }
+      ]
+    },
+    {
+      "si": 39,
+      "ai": 1,
+      "realismo": 96,
+      "sit": "⚡ Corsa di inserimento sul cross!",
+      "act": "🦵 Tiro di prima",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_first_time"
+      },
+      "issues": [
+        {
+          "cat": "ball",
+          "sev": "warn",
+          "msg": "velocità di picco non plausibile (75 u/s)"
+        }
+      ]
+    },
+    {
+      "si": 156,
+      "ai": 2,
+      "realismo": 96,
+      "sit": "🎯 Lancio millimetrico in profondità!",
+      "act": "💥 Missile a scavalcare la difesa",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_power"
+      },
+      "issues": [
+        {
+          "cat": "ball",
+          "sev": "warn",
+          "msg": "velocità di picco non plausibile (80 u/s)"
+        }
+      ]
+    },
+    {
+      "si": 63,
+      "ai": 2,
+      "realismo": 97,
+      "sit": "🎯 Tiro ad incrociare sul palo lontano!",
+      "act": "↗️ Cross basso sul secondo palo",
+      "cls": {
+        "type": "cross",
+        "pattern": "FAR_POST_CROSS",
+        "variant": "cross_far_post"
+      },
+      "issues": [
+        {
+          "cat": "coerenza",
+          "sev": "warn",
+          "msg": "cross da posizione centrale (non laterale)"
+        }
+      ]
+    },
+    {
+      "si": 67,
+      "ai": 2,
+      "realismo": 97,
+      "sit": "🦶 Tiro col mancino a sorpresa!",
+      "act": "↗️ Cross col mancino",
+      "cls": {
+        "type": "cross",
+        "pattern": "NEAR_POST_CROSS",
+        "variant": "cross_near_post"
+      },
+      "issues": [
+        {
+          "cat": "coerenza",
+          "sev": "warn",
+          "msg": "cross da posizione centrale (non laterale)"
+        }
+      ]
+    },
+    {
+      "si": 93,
+      "ai": 2,
+      "realismo": 97,
+      "sit": "🌀 Elastico in area!",
+      "act": "↗️ Cross dopo dribbling",
+      "cls": {
+        "type": "cross",
+        "pattern": "NEAR_POST_CROSS",
+        "variant": "cross_near_post"
+      },
+      "issues": [
+        {
+          "cat": "coerenza",
+          "sev": "warn",
+          "msg": "cross da posizione centrale (non laterale)"
+        }
+      ]
+    },
+    {
+      "si": 94,
+      "ai": 1,
+      "realismo": 97,
+      "sit": "🦵 Step-over e via!",
+      "act": "🌀 Step-over e cross",
+      "cls": {
+        "type": "cross",
+        "pattern": "NEAR_POST_CROSS",
+        "variant": "cross_near_post"
+      },
+      "issues": [
+        {
+          "cat": "coerenza",
+          "sev": "warn",
+          "msg": "cross da posizione centrale (non laterale)"
+        }
+      ]
+    },
+    {
+      "si": 95,
+      "ai": 1,
+      "realismo": 97,
+      "sit": "💨 Finta di corpo e scatto!",
+      "act": "🌀 Finta di corpo e cross",
+      "cls": {
+        "type": "cross",
+        "pattern": "NEAR_POST_CROSS",
+        "variant": "cross_near_post"
+      },
+      "issues": [
+        {
+          "cat": "coerenza",
+          "sev": "warn",
+          "msg": "cross da posizione centrale (non laterale)"
+        }
+      ]
+    },
+    {
+      "si": 99,
+      "ai": 2,
+      "realismo": 97,
+      "sit": "⚡ Scatto puro — nessuno ti segue!",
+      "act": "↗️ Cross al volo in corsa",
+      "cls": {
+        "type": "cross",
+        "pattern": "NEAR_POST_CROSS",
+        "variant": "cross_near_post"
+      },
+      "issues": [
+        {
+          "cat": "coerenza",
+          "sev": "warn",
+          "msg": "cross da posizione centrale (non laterale)"
+        }
+      ]
+    },
+    {
+      "si": 101,
+      "ai": 1,
+      "realismo": 97,
+      "sit": "🌀 Cambio di direzione a 180°!",
+      "act": "🎯 Giro e cross",
+      "cls": {
+        "type": "cross",
+        "pattern": "NEAR_POST_CROSS",
+        "variant": "cross_near_post"
+      },
+      "issues": [
+        {
+          "cat": "coerenza",
+          "sev": "warn",
+          "msg": "cross da posizione centrale (non laterale)"
+        }
+      ]
+    },
+    {
+      "si": 136,
+      "ai": 0,
+      "realismo": 97,
+      "sit": "🛑 Cross basso in area — intercetta!",
+      "act": "🛑 Blocca il cross con il corpo",
+      "cls": {
+        "type": "cross",
+        "pattern": "NEAR_POST_CROSS",
+        "variant": "cross_near_post"
+      },
+      "issues": [
+        {
+          "cat": "coerenza",
+          "sev": "warn",
+          "msg": "cross da posizione centrale (non laterale)"
+        }
+      ]
+    },
+    {
+      "si": 173,
+      "ai": 2,
+      "realismo": 97,
+      "sit": "🎯 Cucchiaio a giro sul palo lontano!",
+      "act": "↗️ Cross sul secondo palo",
+      "cls": {
+        "type": "cross",
+        "pattern": "FAR_POST_CROSS",
+        "variant": "cross_far_post"
+      },
+      "issues": [
+        {
+          "cat": "coerenza",
+          "sev": "warn",
+          "msg": "cross da posizione centrale (non laterale)"
+        }
+      ]
+    },
+    {
+      "si": 186,
+      "ai": 2,
+      "realismo": 97,
+      "sit": "👟 Muro di prima e scatto — dai e vai in area!",
+      "act": "⚡ Uno-due e conclusione al volo",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_power"
+      },
+      "issues": [
+        {
+          "cat": "coerenza",
+          "sev": "warn",
+          "msg": "volée su palla non aerea (feet)"
+        }
+      ]
+    },
+    {
+      "si": 0,
+      "ai": 0,
+      "realismo": 100,
+      "sit": "⚡ Solo davanti al portiere!",
+      "act": "🦵 Tiro angolato",
+      "cls": {
+        "type": "shot",
+        "pattern": "ONE_ON_ONE",
+        "variant": "shot_one_on_one"
+      },
+      "issues": []
+    },
+    {
+      "si": 0,
+      "ai": 1,
+      "realismo": 100,
+      "sit": "⚡ Solo davanti al portiere!",
+      "act": "🎯 Piazzato basso",
+      "cls": {
+        "type": "shot",
+        "pattern": "ONE_ON_ONE",
+        "variant": "shot_one_on_one"
+      },
+      "issues": []
+    },
+    {
+      "si": 0,
+      "ai": 2,
+      "realismo": 100,
+      "sit": "⚡ Solo davanti al portiere!",
+      "act": "🤸 Pallonetto",
+      "cls": {
+        "type": "shot",
+        "pattern": "ONE_ON_ONE",
+        "variant": "shot_chip"
+      },
+      "issues": []
+    },
+    {
+      "si": 1,
+      "ai": 0,
+      "realismo": 100,
+      "sit": "🤸 Rovesciata spettacolare!",
+      "act": "🤸 Rovesciata!",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_volley"
+      },
+      "issues": []
+    },
+    {
+      "si": 1,
+      "ai": 1,
+      "realismo": 100,
+      "sit": "🤸 Rovesciata spettacolare!",
+      "act": "✈️ Stacco di testa",
+      "cls": {
+        "type": "header",
+        "pattern": "HEADER_ATTACK",
+        "variant": "header_near_post"
+      },
+      "issues": []
+    },
+    {
+      "si": 1,
+      "ai": 2,
+      "realismo": 100,
+      "sit": "🤸 Rovesciata spettacolare!",
+      "act": "🦵 Tiro di prima",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_first_time"
+      },
+      "issues": []
+    },
+    {
+      "si": 2,
+      "ai": 0,
+      "realismo": 100,
+      "sit": "⚡ Tap-in! Porta quasi vuota.",
+      "act": "🦵 Spingila dentro!",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_first_time"
+      },
+      "issues": []
+    },
+    {
+      "si": 2,
+      "ai": 1,
+      "realismo": 100,
+      "sit": "⚡ Tap-in! Porta quasi vuota.",
+      "act": "🎯 Precisione",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_first_time"
+      },
+      "issues": []
+    },
+    {
+      "si": 2,
+      "ai": 2,
+      "realismo": 100,
+      "sit": "⚡ Tap-in! Porta quasi vuota.",
+      "act": "🦶 Deviazione di prima",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_first_time"
+      },
+      "issues": []
+    },
+    {
+      "si": 3,
+      "ai": 0,
+      "realismo": 100,
+      "sit": "🌀 Con palla in area — un difensore tra te e la porta!",
+      "act": "🦵 Tiro a giro",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_curled"
+      },
+      "issues": []
+    },
+    {
+      "si": 3,
+      "ai": 1,
+      "realismo": 100,
+      "sit": "🌀 Con palla in area — un difensore tra te e la porta!",
+      "act": "🌀 Dribbling portiere",
+      "cls": {
+        "type": "dribble",
+        "pattern": "DRIBBLE_SHOT",
+        "variant": "dribble_feint"
+      },
+      "issues": []
+    },
+    {
+      "si": 3,
+      "ai": 2,
+      "realismo": 100,
+      "sit": "🌀 Con palla in area — un difensore tra te e la porta!",
+      "act": "🎯 Assist retropassaggio",
+      "cls": {
+        "type": "pass",
+        "pattern": "COMBINATION",
+        "variant": null
+      },
+      "issues": []
+    },
+    {
+      "si": 4,
+      "ai": 0,
+      "realismo": 100,
+      "sit": "🎯 Deviazione ravvicinata!",
+      "act": "🦵 Deviazione istintiva",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_first_time"
+      },
+      "issues": []
+    },
+    {
+      "si": 4,
+      "ai": 1,
+      "realismo": 100,
+      "sit": "🎯 Deviazione ravvicinata!",
+      "act": "🦶 Deviazione di piede",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_first_time"
+      },
+      "issues": []
+    },
+    {
+      "si": 4,
+      "ai": 2,
+      "realismo": 100,
+      "sit": "🎯 Deviazione ravvicinata!",
+      "act": "🌀 Prima intenzione",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_first_time"
+      },
+      "issues": []
+    },
+    {
+      "si": 5,
+      "ai": 0,
+      "realismo": 100,
+      "sit": "🔴 RIGORE! Sul dischetto.",
+      "act": "💥 Angolato rasoterra",
+      "cls": {
+        "type": "penalty",
+        "pattern": "PENALTY",
+        "variant": null
+      },
+      "issues": []
+    },
+    {
+      "si": 5,
+      "ai": 1,
+      "realismo": 100,
+      "sit": "🔴 RIGORE! Sul dischetto.",
+      "act": "🎯 Cucchiaio",
+      "cls": {
+        "type": "penalty",
+        "pattern": "PENALTY",
+        "variant": "penalty_panenka"
+      },
+      "issues": []
+    },
+    {
+      "si": 5,
+      "ai": 2,
+      "realismo": 100,
+      "sit": "🔴 RIGORE! Sul dischetto.",
+      "act": "⚡ Centro-alto",
+      "cls": {
+        "type": "penalty",
+        "pattern": "PENALTY",
+        "variant": null
+      },
+      "issues": []
+    },
+    {
+      "si": 6,
+      "ai": 0,
+      "realismo": 100,
+      "sit": "🏳️ Corner! Attacca il secondo palo.",
+      "act": "✈️ Stacco di testa",
+      "cls": {
+        "type": "header",
+        "pattern": "HEADER_ATTACK",
+        "variant": "header_far_post"
+      },
+      "issues": []
+    },
+    {
+      "si": 6,
+      "ai": 1,
+      "realismo": 100,
+      "sit": "🏳️ Corner! Attacca il secondo palo.",
+      "act": "🦵 Tiro al volo",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_volley"
+      },
+      "issues": []
+    },
+    {
+      "si": 6,
+      "ai": 2,
+      "realismo": 100,
+      "sit": "🏳️ Corner! Attacca il secondo palo.",
+      "act": "🤝 Sponda per compagno",
+      "cls": {
+        "type": "pass",
+        "pattern": "COMBINATION",
+        "variant": null
+      },
+      "issues": []
+    },
+    {
+      "si": 7,
+      "ai": 0,
+      "realismo": 100,
+      "sit": "✈️ Cross in area! Attacca il pallone.",
+      "act": "✈️ Colpo di testa",
+      "cls": {
+        "type": "header",
+        "pattern": "HEADER_ATTACK",
+        "variant": "header_near_post"
+      },
+      "issues": []
+    },
+    {
+      "si": 7,
+      "ai": 1,
+      "realismo": 100,
+      "sit": "✈️ Cross in area! Attacca il pallone.",
+      "act": "🦵 Tiro di prima",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_first_time"
+      },
+      "issues": []
+    },
+    {
+      "si": 7,
+      "ai": 2,
+      "realismo": 100,
+      "sit": "✈️ Cross in area! Attacca il pallone.",
+      "act": "🤸 Tacco",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_power"
+      },
+      "issues": []
+    },
+    {
+      "si": 8,
+      "ai": 0,
+      "realismo": 100,
+      "sit": "💥 Tiro dal limite!",
+      "act": "💥 Tiro di potenza",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_power"
+      },
+      "issues": []
+    },
+    {
+      "si": 8,
+      "ai": 1,
+      "realismo": 100,
+      "sit": "💥 Tiro dal limite!",
+      "act": "🎯 Piazzato angolato",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_curled"
+      },
+      "issues": []
+    },
+    {
+      "si": 8,
+      "ai": 2,
+      "realismo": 100,
+      "sit": "💥 Tiro dal limite!",
+      "act": "🏃 Avanza in area",
+      "cls": {
+        "type": "shot",
+        "pattern": "BALL_CARRY",
+        "variant": "shot_power"
+      },
+      "issues": []
+    },
+    {
+      "si": 9,
+      "ai": 0,
+      "realismo": 100,
+      "sit": "⚽ Tiro al volo dal limite!",
+      "act": "⚽ Volée potente",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_volley"
+      },
+      "issues": []
+    },
+    {
+      "si": 9,
+      "ai": 1,
+      "realismo": 100,
+      "sit": "⚽ Tiro al volo dal limite!",
+      "act": "🎯 Mezza volée",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_volley"
+      },
+      "issues": []
+    },
+    {
+      "si": 9,
+      "ai": 2,
+      "realismo": 100,
+      "sit": "⚽ Tiro al volo dal limite!",
+      "act": "🦵 Controllo e tiro",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_power"
+      },
+      "issues": []
+    },
+    {
+      "si": 10,
+      "ai": 0,
+      "realismo": 100,
+      "sit": "🎯 Pallonetto su portiere in uscita!",
+      "act": "🎯 Pallonetto preciso",
+      "cls": {
+        "type": "shot",
+        "pattern": "ONE_ON_ONE",
+        "variant": "shot_chip"
+      },
+      "issues": []
+    },
+    {
+      "si": 10,
+      "ai": 1,
+      "realismo": 100,
+      "sit": "🎯 Pallonetto su portiere in uscita!",
+      "act": "💥 Tiro di potenza",
+      "cls": {
+        "type": "shot",
+        "pattern": "ONE_ON_ONE",
+        "variant": "shot_one_on_one"
+      },
+      "issues": []
+    },
+    {
+      "si": 10,
+      "ai": 2,
+      "realismo": 100,
+      "sit": "🎯 Pallonetto su portiere in uscita!",
+      "act": "🌀 Dribbling portiere",
+      "cls": {
+        "type": "dribble",
+        "pattern": "DRIBBLE_SHOT",
+        "variant": "dribble_feint"
+      },
+      "issues": []
+    },
+    {
+      "si": 11,
+      "ai": 0,
+      "realismo": 100,
+      "sit": "💥 Conclusione di collo pieno!",
+      "act": "💥 Collo pieno!",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_power"
+      },
+      "issues": []
+    },
+    {
+      "si": 11,
+      "ai": 1,
+      "realismo": 100,
+      "sit": "💥 Conclusione di collo pieno!",
+      "act": "🎯 Interno precisione",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_power"
+      },
+      "issues": []
+    },
+    {
+      "si": 11,
+      "ai": 2,
+      "realismo": 100,
+      "sit": "💥 Conclusione di collo pieno!",
+      "act": "🌀 Finta e tiro",
+      "cls": {
+        "type": "dribble",
+        "pattern": "DRIBBLE_SHOT",
+        "variant": "dribble_feint"
+      },
+      "issues": []
+    },
+    {
+      "si": 12,
+      "ai": 0,
+      "realismo": 100,
+      "sit": "🦵 Tiro con l'esterno del piede!",
+      "act": "🦵 Esterno a giro",
+      "cls": {
+        "type": "shot",
+        "pattern": "EDGE_SHOT",
+        "variant": "shot_curled"
+      },
+      "issues": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.korward.elite",
+    "sha256_cert_fingerprints": [
+      "DB:5C:05:2B:64:FA:5F:5C:7D:41:D1:E2:CF:7C:E6:F2:18:FB:12:38:22:D8:08:57:B2:EC:3A:83:D3:82:67:4E",
+      "21:08:CC:65:2A:11:54:F0:28:F4:E6:90:79:5C:ED:8D:25:65:36:5C:AF:EF:D9:2A:B7:A4:B5:9F:7F:E4:DE:03"
+    ]
+  }
+}]

@@ -1,0 +1,4316 @@
+{
+ "scelta": {
+  "i": 23,
+  "k": 1,
+  "text": "⚡ Scatto in profondità!",
+  "labels": [
+   "⚡ Scatto e tiro",
+   "🎯 Filtrante per compagno",
+   "🌀 Dribbling difensore"
+  ]
+ },
+ "sintesi": {
+  "intento": "through",
+  "situazione": "⚡ Scatto in profondità!",
+  "azione": "🎯 Filtrante per compagno",
+  "campioni": 34,
+  "fasi": [
+   "hl_choose",
+   "hl_result"
+  ],
+  "gestiEroePerScena": {
+   "10023": {
+    "n": 4,
+    "gesti": [
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "tipi": [
+     "pass"
+    ]
+   }
+  },
+  "perFotogramma": {
+   "pass": {
+    "fotogrammi": 21,
+    "minPiede": 0.226,
+    "ctAlMin": 0.159,
+    "byAlMin": 0.22,
+    "faceAlMin": 3.6,
+    "kick": null
+   }
+  },
+  "montaggiVeriEroe": {
+   "10023": [
+    "pass"
+   ]
+  },
+  "campioniConGesto": 3,
+  "clip": [
+   "pass"
+  ],
+  "contatto": {
+   "i": 9,
+   "gesto": "pass",
+   "clipTime": 0.159,
+   "clipDur": 0.417,
+   "piedeSx": 0.609,
+   "piedeDx": 0.226,
+   "facingGoalDeg": 3.6,
+   "inFrame": true,
+   "ballInFrame": true,
+   "height": 0.086
+  },
+  "eroeNelQuadro": 0.97,
+  "tpose": [],
+  "tposeCampioni": 0,
+  "contestoConGesto": [],
+  "corpiDisegnati": [
+   5
+  ],
+  "errors": []
+ },
+ "frames": [
+  {
+   "i": 0,
+   "t": 2977,
+   "phase": "hl_choose",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 5,
+     "y": 0.22,
+     "z": -10.2
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.321,
+      "armR": 0.522,
+      "handsAtChest": 0.144,
+      "footBallL": 22.249,
+      "footBallR": 22.946,
+      "loco": "strL",
+      "facingGoalDeg": 57.7,
+      "inFrame": false,
+      "height": 0.037,
+      "ballInFrame": true
+     },
+     {
+      "i": 9,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.45,
+      "armR": 0.458,
+      "handsAtChest": 0.099,
+      "footBallL": 6.715,
+      "footBallR": 6.753,
+      "loco": null
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.399,
+      "armR": 0.409,
+      "handsAtChest": 0.089,
+      "footBallL": 37.466,
+      "footBallR": 37.085,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.432,
+      "armR": 0.44,
+      "handsAtChest": 0.099,
+      "footBallL": 11.92,
+      "footBallR": 11.728,
+      "loco": null
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.389,
+      "armR": 0.422,
+      "handsAtChest": 0.114,
+      "footBallL": 13.544,
+      "footBallR": 13.743,
+      "loco": null
+     }
+    ]
+   },
+   "g000": null,
+   "touch": null,
+   "mounts": null
+  },
+  {
+   "i": 1,
+   "t": 4053,
+   "phase": "hl_choose",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 5,
+     "y": 0.22,
+     "z": -10.2
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.419,
+      "armR": 0.476,
+      "handsAtChest": 0.051,
+      "footBallL": 0.403,
+      "footBallR": 0.258,
+      "loco": "strL",
+      "facingGoalDeg": 22.5,
+      "inFrame": true,
+      "height": 0.073,
+      "ballInFrame": true
+     },
+     {
+      "i": 9,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.415,
+      "armR": 0.512,
+      "handsAtChest": 0.036,
+      "footBallL": 6.974,
+      "footBallR": 6.652,
+      "loco": "strL"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.431,
+      "armR": 0.371,
+      "handsAtChest": 0.064,
+      "footBallL": 37.864,
+      "footBallR": 37.166,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.416,
+      "armR": 0.451,
+      "handsAtChest": 0.077,
+      "footBallL": 12.231,
+      "footBallR": 11.518,
+      "loco": null
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.36,
+      "armR": 0.453,
+      "handsAtChest": 0.039,
+      "footBallL": 13.621,
+      "footBallR": 13.382,
+      "loco": "strR"
+     }
+    ]
+   },
+   "g000": null,
+   "touch": null,
+   "mounts": null
+  },
+  {
+   "i": 2,
+   "t": 4539,
+   "phase": "hl_choose",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 5,
+     "y": 0.22,
+     "z": -10.2
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.404,
+      "armR": 0.499,
+      "handsAtChest": 0.07,
+      "footBallL": 0.392,
+      "footBallR": 0.25,
+      "loco": "strL",
+      "facingGoalDeg": 22.5,
+      "inFrame": true,
+      "height": 0.073,
+      "ballInFrame": true
+     },
+     {
+      "i": 9,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.384,
+      "armR": 0.534,
+      "handsAtChest": 0.04,
+      "footBallL": 6.914,
+      "footBallR": 6.509,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.377,
+      "armR": 0.508,
+      "handsAtChest": 0.103,
+      "footBallL": 38.534,
+      "footBallR": 38.472,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.387,
+      "armR": 0.507,
+      "handsAtChest": 0.094,
+      "footBallL": 11.441,
+      "footBallR": 11.11,
+      "loco": null
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.364,
+      "armR": 0.466,
+      "handsAtChest": 0.047,
+      "footBallL": 13.376,
+      "footBallR": 12.98,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": null,
+   "touch": null,
+   "mounts": null
+  },
+  {
+   "i": 3,
+   "t": 5188,
+   "phase": "hl_choose",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 5,
+     "y": 0.22,
+     "z": -10.2
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.386,
+      "armR": 0.439,
+      "handsAtChest": 0.038,
+      "footBallL": 0.33,
+      "footBallR": 0.368,
+      "loco": "strL",
+      "facingGoalDeg": 22.5,
+      "inFrame": true,
+      "height": 0.073,
+      "ballInFrame": true
+     },
+     {
+      "i": 9,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.402,
+      "armR": 0.471,
+      "handsAtChest": 0.103,
+      "footBallL": 6.554,
+      "footBallR": 6.4,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.449,
+      "armR": 0.359,
+      "handsAtChest": 0.05,
+      "footBallL": 39.641,
+      "footBallR": 39.353,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.381,
+      "armR": 0.498,
+      "handsAtChest": 0.085,
+      "footBallL": 9.915,
+      "footBallR": 10.145,
+      "loco": null
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.362,
+      "armR": 0.446,
+      "handsAtChest": 0.088,
+      "footBallL": 12.287,
+      "footBallR": 12.693,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": null,
+   "touch": null,
+   "mounts": null
+  },
+  {
+   "i": 4,
+   "t": 5719,
+   "phase": "hl_choose",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 5,
+     "y": 0.22,
+     "z": -10.2
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.371,
+      "armR": 0.446,
+      "handsAtChest": 0.057,
+      "footBallL": 0.404,
+      "footBallR": 0.338,
+      "loco": "strL",
+      "facingGoalDeg": 22.5,
+      "inFrame": true,
+      "height": 0.074,
+      "ballInFrame": true
+     },
+     {
+      "i": 9,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.464,
+      "armR": 0.373,
+      "handsAtChest": 0.033,
+      "footBallL": 6.582,
+      "footBallR": 6.267,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.39,
+      "armR": 0.398,
+      "handsAtChest": 0.127,
+      "footBallL": 39.78,
+      "footBallR": 40.772,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.424,
+      "armR": 0.351,
+      "handsAtChest": 0.079,
+      "footBallL": 7.91,
+      "footBallR": 8.542,
+      "loco": null
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.396,
+      "armR": 0.33,
+      "handsAtChest": 0.089,
+      "footBallL": 10.724,
+      "footBallR": 11.532,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": null,
+   "touch": null,
+   "mounts": null
+  },
+  {
+   "i": 5,
+   "t": 6261,
+   "phase": "hl_choose",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 5,
+     "y": 0.22,
+     "z": -10.2
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.449,
+      "armR": 0.473,
+      "handsAtChest": 0.058,
+      "footBallL": 0.554,
+      "footBallR": 0.334,
+      "loco": "strL",
+      "facingGoalDeg": 22.5,
+      "inFrame": true,
+      "height": 0.074,
+      "ballInFrame": true
+     },
+     {
+      "i": 9,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.441,
+      "armR": 0.419,
+      "handsAtChest": 0.112,
+      "footBallL": 6.857,
+      "footBallR": 7.076,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.417,
+      "armR": 0.446,
+      "handsAtChest": 0.084,
+      "footBallL": 40.917,
+      "footBallR": 40.061,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.451,
+      "armR": 0.364,
+      "handsAtChest": 0.038,
+      "footBallL": 6.502,
+      "footBallR": 6.44,
+      "loco": null
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.425,
+      "armR": 0.342,
+      "handsAtChest": 0.028,
+      "footBallL": 9.171,
+      "footBallR": 9.457,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": null,
+   "touch": null,
+   "mounts": null
+  },
+  {
+   "i": 6,
+   "t": 6889,
+   "phase": "hl_choose",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 5,
+     "y": 0.22,
+     "z": -10.2
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.461,
+      "armR": 0.475,
+      "handsAtChest": 0.17,
+      "footBallL": 0.518,
+      "footBallR": 0.366,
+      "loco": "strL",
+      "facingGoalDeg": 22.5,
+      "inFrame": true,
+      "height": 0.074,
+      "ballInFrame": true
+     },
+     {
+      "i": 9,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.466,
+      "armR": 0.374,
+      "handsAtChest": 0.03,
+      "footBallL": 7.924,
+      "footBallR": 7.5,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.442,
+      "armR": 0.356,
+      "handsAtChest": 0.033,
+      "footBallL": 39.914,
+      "footBallR": 40.378,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.38,
+      "armR": 0.506,
+      "handsAtChest": 0.09,
+      "footBallL": 4.987,
+      "footBallR": 5,
+      "loco": null
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.359,
+      "armR": 0.47,
+      "handsAtChest": 0.085,
+      "footBallL": 7.304,
+      "footBallR": 7.737,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": null,
+   "touch": null,
+   "mounts": null
+  },
+  {
+   "i": 7,
+   "t": 7453,
+   "phase": "hl_choose",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 5,
+     "y": 0.22,
+     "z": -10.2
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.401,
+      "armR": 0.41,
+      "handsAtChest": 0.151,
+      "footBallL": 0.366,
+      "footBallR": 0.387,
+      "loco": "strL",
+      "facingGoalDeg": 22.5,
+      "inFrame": true,
+      "height": 0.074,
+      "ballInFrame": true
+     },
+     {
+      "i": 9,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.453,
+      "armR": 0.378,
+      "handsAtChest": 0.129,
+      "footBallL": 8.381,
+      "footBallR": 8.691,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.417,
+      "armR": 0.444,
+      "handsAtChest": 0.084,
+      "footBallL": 40.266,
+      "footBallR": 39.398,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.403,
+      "armR": 0.362,
+      "handsAtChest": 0.125,
+      "footBallL": 3.871,
+      "footBallR": 4.084,
+      "loco": null
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.389,
+      "armR": 0.331,
+      "handsAtChest": 0.109,
+      "footBallL": 6.082,
+      "footBallR": 6.608,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": null,
+   "touch": null,
+   "mounts": null
+  },
+  {
+   "i": 8,
+   "t": 8140,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 5,
+     "y": 0.22,
+     "z": -10.2
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": "pass",
+      "weight": 0.5,
+      "clip": "pass",
+      "clipTime": 0.015,
+      "clipDur": 0.417,
+      "armL": 0.433,
+      "armR": 0.41,
+      "handsAtChest": 0.154,
+      "footBallL": 0.42,
+      "footBallR": 0.35,
+      "loco": "strL",
+      "facingGoalDeg": 22.5,
+      "inFrame": true,
+      "height": 0.074,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.394,
+      "armR": 0.374,
+      "handsAtChest": 0.113,
+      "footBallL": 10.417,
+      "footBallR": 9.497,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.381,
+      "armR": 0.465,
+      "handsAtChest": 0.093,
+      "footBallL": 39.239,
+      "footBallR": 39.898,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.454,
+      "armR": 0.359,
+      "handsAtChest": 0.063,
+      "footBallL": 3.806,
+      "footBallR": 3.489,
+      "loco": null
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.408,
+      "armR": 0.344,
+      "handsAtChest": 0.134,
+      "footBallL": 6.095,
+      "footBallR": 6.419,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 1,
+     "gesti": [
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 9,
+   "t": 8688,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 5,
+     "y": 0.22,
+     "z": -10.2
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": "pass",
+      "weight": 0.997,
+      "clip": "pass",
+      "clipTime": 0.159,
+      "clipDur": 0.417,
+      "armL": 0.635,
+      "armR": 0.56,
+      "handsAtChest": 0.108,
+      "footBallL": 0.609,
+      "footBallR": 0.226,
+      "loco": "strL",
+      "facingGoalDeg": 3.6,
+      "inFrame": true,
+      "height": 0.086,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.385,
+      "armR": 0.393,
+      "handsAtChest": 0.076,
+      "footBallL": 10.261,
+      "footBallR": 9.442,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.388,
+      "armR": 0.399,
+      "handsAtChest": 0.048,
+      "footBallL": 39.062,
+      "footBallR": 39.658,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.436,
+      "armR": 0.364,
+      "handsAtChest": 0.13,
+      "footBallL": 3.763,
+      "footBallR": 3.619,
+      "loco": null
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.397,
+      "armR": 0.398,
+      "handsAtChest": 0.082,
+      "footBallL": 6.295,
+      "footBallR": 6.908,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 1,
+     "gesti": [
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 10,
+   "t": 9255,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 5,
+     "y": 0.501,
+     "z": -10.2
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": "pass",
+      "weight": 1,
+      "clip": "pass",
+      "clipTime": 0.309,
+      "clipDur": 0.417,
+      "armL": 0.656,
+      "armR": 0.585,
+      "handsAtChest": 0.139,
+      "footBallL": 1.157,
+      "footBallR": 0.714,
+      "loco": "run",
+      "facingGoalDeg": 4.8,
+      "inFrame": true,
+      "height": 0.094,
+      "ballInFrame": true
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.404,
+      "armR": 0.396,
+      "handsAtChest": 0.034,
+      "footBallL": 39.117,
+      "footBallR": 39.366,
+      "loco": null
+     },
+     {
+      "i": 16,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.397,
+      "armR": 0.466,
+      "handsAtChest": 0.103,
+      "footBallL": 9.427,
+      "footBallR": 9.817,
+      "loco": "run"
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.422,
+      "armR": 0.438,
+      "handsAtChest": 0.083,
+      "footBallL": 3.811,
+      "footBallR": 3.741,
+      "loco": null
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.364,
+      "armR": 0.48,
+      "handsAtChest": 0.095,
+      "footBallL": 7.183,
+      "footBallR": 7.515,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 1,
+     "gesti": [
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 11,
+   "t": 9847,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 9.792,
+     "y": 1.183,
+     "z": -9.425
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0.601,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.454,
+      "armR": 0.401,
+      "handsAtChest": 0.124,
+      "footBallL": 3.716,
+      "footBallR": 3.721,
+      "loco": "run",
+      "facingGoalDeg": 7.8,
+      "inFrame": true,
+      "height": 0.1,
+      "ballInFrame": true
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.413,
+      "armR": 0.402,
+      "handsAtChest": 0.051,
+      "footBallL": 34.415,
+      "footBallR": 34.072,
+      "loco": null
+     },
+     {
+      "i": 16,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.431,
+      "armR": 0.36,
+      "handsAtChest": 0.091,
+      "footBallL": 4.468,
+      "footBallR": 4.911,
+      "loco": "run"
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.381,
+      "armR": 0.507,
+      "handsAtChest": 0.091,
+      "footBallL": 1.457,
+      "footBallR": 1.731,
+      "loco": null
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.418,
+      "armR": 0.336,
+      "handsAtChest": 0.037,
+      "footBallL": 5.413,
+      "footBallR": 5.328,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 2,
+     "gesti": [
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 12,
+   "t": 10633,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 13.015,
+     "y": 0.35,
+     "z": -9.775
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0.151,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.416,
+      "armR": 0.46,
+      "handsAtChest": 0.101,
+      "footBallL": 6.202,
+      "footBallR": 5.558,
+      "loco": "run",
+      "facingGoalDeg": 13.6,
+      "inFrame": true,
+      "height": 0.089,
+      "ballInFrame": true
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.426,
+      "armR": 0.468,
+      "handsAtChest": 0.071,
+      "footBallL": 31.314,
+      "footBallR": 30.895,
+      "loco": null
+     },
+     {
+      "i": 16,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.388,
+      "armR": 0.484,
+      "handsAtChest": 0.074,
+      "footBallL": 2.544,
+      "footBallR": 1.896,
+      "loco": "strL"
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.365,
+      "armR": 0.398,
+      "handsAtChest": 0.091,
+      "footBallL": 5.112,
+      "footBallR": 5.662,
+      "loco": "strR"
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.4,
+      "armR": 0.369,
+      "handsAtChest": 0.131,
+      "footBallL": 5.686,
+      "footBallR": 6.244,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 13,
+   "t": 11159,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 11.839,
+     "y": 0.22,
+     "z": -11.628
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0.029,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.41,
+      "armR": 0.405,
+      "handsAtChest": 0.113,
+      "footBallL": 4.325,
+      "footBallR": 4.896,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.094,
+      "ballInFrame": true
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.437,
+      "armR": 0.504,
+      "handsAtChest": 0.073,
+      "footBallL": 32.231,
+      "footBallR": 32.62,
+      "loco": null
+     },
+     {
+      "i": 16,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.408,
+      "armR": 0.43,
+      "handsAtChest": 0.089,
+      "footBallL": 6.937,
+      "footBallR": 6.006,
+      "loco": "run"
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.412,
+      "armR": 0.378,
+      "handsAtChest": 0.069,
+      "footBallL": 6.084,
+      "footBallR": 5.408,
+      "loco": "run"
+     },
+     {
+      "i": 20,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.376,
+      "armR": 0.35,
+      "handsAtChest": 0.131,
+      "footBallL": 10.164,
+      "footBallR": 9.463,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 14,
+   "t": 11707,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 11.197,
+     "y": 0.22,
+     "z": -12.238
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0.008,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.408,
+      "armR": 0.375,
+      "handsAtChest": 0.098,
+      "footBallL": 4.061,
+      "footBallR": 4.426,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.103,
+      "ballInFrame": true
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.417,
+      "armR": 0.435,
+      "handsAtChest": 0.112,
+      "footBallL": 33.11,
+      "footBallR": 33.213,
+      "loco": null
+     },
+     {
+      "i": 14,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.439,
+      "armR": 0.381,
+      "handsAtChest": 0.141,
+      "footBallL": 11.207,
+      "footBallR": 10.21,
+      "loco": "run"
+     },
+     {
+      "i": 16,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.464,
+      "armR": 0.369,
+      "handsAtChest": 0.082,
+      "footBallL": 8.97,
+      "footBallR": 9.596,
+      "loco": "run"
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.424,
+      "armR": 0.386,
+      "handsAtChest": 0.139,
+      "footBallL": 5.406,
+      "footBallR": 6.328,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 15,
+   "t": 12239,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.771,
+     "y": 0.22,
+     "z": -12.493
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0.002,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.378,
+      "armR": 0.493,
+      "handsAtChest": 0.144,
+      "footBallL": 3.835,
+      "footBallR": 4.251,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.109,
+      "ballInFrame": true
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.408,
+      "armR": 0.403,
+      "handsAtChest": 0.131,
+      "footBallL": 33.588,
+      "footBallR": 33.408,
+      "loco": null
+     },
+     {
+      "i": 14,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.427,
+      "armR": 0.481,
+      "handsAtChest": 0.083,
+      "footBallL": 11.047,
+      "footBallR": 10.954,
+      "loco": "run"
+     },
+     {
+      "i": 16,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.413,
+      "armR": 0.514,
+      "handsAtChest": 0.072,
+      "footBallL": 11.361,
+      "footBallR": 11.822,
+      "loco": "run"
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.413,
+      "armR": 0.493,
+      "handsAtChest": 0.031,
+      "footBallL": 5.93,
+      "footBallR": 5.656,
+      "loco": "back"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 16,
+   "t": 12779,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.497,
+     "y": 0.22,
+     "z": -12.594
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0.001,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.403,
+      "armR": 0.426,
+      "handsAtChest": 0.177,
+      "footBallL": 3.679,
+      "footBallR": 3.977,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.113,
+      "ballInFrame": true
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.444,
+      "armR": 0.363,
+      "handsAtChest": 0.065,
+      "footBallL": 10.104,
+      "footBallR": 10.747,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.412,
+      "armR": 0.436,
+      "handsAtChest": 0.127,
+      "footBallL": 33.763,
+      "footBallR": 33.707,
+      "loco": null
+     },
+     {
+      "i": 14,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.392,
+      "armR": 0.504,
+      "handsAtChest": 0.081,
+      "footBallL": 11.244,
+      "footBallR": 11.429,
+      "loco": "run"
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.416,
+      "armR": 0.436,
+      "handsAtChest": 0.097,
+      "footBallL": 5.038,
+      "footBallR": 5.015,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 17,
+   "t": 13293,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.349,
+     "y": 0.22,
+     "z": -12.629
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.42,
+      "armR": 0.391,
+      "handsAtChest": 0.142,
+      "footBallL": 3.589,
+      "footBallR": 3.817,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.115,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.407,
+      "armR": 0.325,
+      "handsAtChest": 0.044,
+      "footBallL": 11.152,
+      "footBallR": 11.654,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.468,
+      "armR": 0.377,
+      "handsAtChest": 0.048,
+      "footBallL": 8.966,
+      "footBallR": 8.751,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.398,
+      "armR": 0.451,
+      "handsAtChest": 0.11,
+      "footBallL": 33.934,
+      "footBallR": 33.831,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.445,
+      "armR": 0.366,
+      "handsAtChest": 0.039,
+      "footBallL": 4.05,
+      "footBallR": 4.229,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 18,
+   "t": 13883,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.22,
+     "y": 0.22,
+     "z": -12.649
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.391,
+      "armR": 0.428,
+      "handsAtChest": 0.084,
+      "footBallL": 3.501,
+      "footBallR": 3.701,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.117,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.42,
+      "armR": 0.339,
+      "handsAtChest": 0.046,
+      "footBallL": 11.053,
+      "footBallR": 10.948,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.4,
+      "armR": 0.466,
+      "handsAtChest": 0.105,
+      "footBallL": 6.858,
+      "footBallR": 7.422,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.36,
+      "armR": 0.467,
+      "handsAtChest": 0.1,
+      "footBallL": 34.063,
+      "footBallR": 33.928,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.388,
+      "armR": 0.439,
+      "handsAtChest": 0.111,
+      "footBallL": 1.892,
+      "footBallR": 2.748,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 19,
+   "t": 14440,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.139,
+     "y": 0.22,
+     "z": -12.657
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.401,
+      "armR": 0.47,
+      "handsAtChest": 0.105,
+      "footBallL": 3.399,
+      "footBallR": 3.613,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.118,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.42,
+      "armR": 0.338,
+      "handsAtChest": 0.049,
+      "footBallL": 10.864,
+      "footBallR": 10.669,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.436,
+      "armR": 0.459,
+      "handsAtChest": 0.084,
+      "footBallL": 6.547,
+      "footBallR": 5.653,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.394,
+      "armR": 0.479,
+      "handsAtChest": 0.168,
+      "footBallL": 34.104,
+      "footBallR": 33.99,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.423,
+      "armR": 0.413,
+      "handsAtChest": 0.096,
+      "footBallL": 1.833,
+      "footBallR": 0.911,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 20,
+   "t": 15059,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.09,
+     "y": 0.22,
+     "z": -12.659
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.405,
+      "armR": 0.516,
+      "handsAtChest": 0.154,
+      "footBallL": 3.17,
+      "footBallR": 3.572,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.119,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.389,
+      "armR": 0.37,
+      "handsAtChest": 0.056,
+      "footBallL": 10.812,
+      "footBallR": 10.126,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.45,
+      "armR": 0.362,
+      "handsAtChest": 0.05,
+      "footBallL": 5.283,
+      "footBallR": 5.691,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.429,
+      "armR": 0.462,
+      "handsAtChest": 0.173,
+      "footBallL": 34.132,
+      "footBallR": 34.113,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.387,
+      "armR": 0.471,
+      "handsAtChest": 0.086,
+      "footBallL": 0.929,
+      "footBallR": 1.558,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 21,
+   "t": 15589,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.057,
+     "y": 0.22,
+     "z": -12.661
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.349,
+      "armR": 0.498,
+      "handsAtChest": 0.171,
+      "footBallL": 3.003,
+      "footBallR": 3.577,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.119,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.385,
+      "armR": 0.424,
+      "handsAtChest": 0.117,
+      "footBallL": 10.563,
+      "footBallR": 9.969,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.439,
+      "armR": 0.407,
+      "handsAtChest": 0.129,
+      "footBallL": 5.757,
+      "footBallR": 4.669,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.419,
+      "armR": 0.428,
+      "handsAtChest": 0.151,
+      "footBallL": 34.158,
+      "footBallR": 34.204,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.398,
+      "armR": 0.44,
+      "handsAtChest": 0.098,
+      "footBallL": 0.991,
+      "footBallR": 0.931,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 22,
+   "t": 16123,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.052,
+     "y": 0.22,
+     "z": -12.661
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.421,
+      "armR": 0.435,
+      "handsAtChest": 0.112,
+      "footBallL": 3.146,
+      "footBallR": 3.595,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.12,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.394,
+      "armR": 0.431,
+      "handsAtChest": 0.149,
+      "footBallL": 10.412,
+      "footBallR": 9.974,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.445,
+      "armR": 0.45,
+      "handsAtChest": 0.046,
+      "footBallL": 5.141,
+      "footBallR": 5.304,
+      "loco": "back"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.411,
+      "armR": 0.365,
+      "handsAtChest": 0.109,
+      "footBallL": 34.171,
+      "footBallR": 34.208,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.407,
+      "armR": 0.433,
+      "handsAtChest": 0.152,
+      "footBallL": 1.001,
+      "footBallR": 0.947,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 23,
+   "t": 16725,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.052,
+     "y": 0.22,
+     "z": -12.661
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.419,
+      "armR": 0.45,
+      "handsAtChest": 0.115,
+      "footBallL": 3.278,
+      "footBallR": 3.65,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.12,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.399,
+      "armR": 0.415,
+      "handsAtChest": 0.161,
+      "footBallL": 10.245,
+      "footBallR": 10.02,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.425,
+      "armR": 0.38,
+      "handsAtChest": 0.128,
+      "footBallL": 5.635,
+      "footBallR": 5.198,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.403,
+      "armR": 0.427,
+      "handsAtChest": 0.102,
+      "footBallL": 34.165,
+      "footBallR": 34.241,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.413,
+      "armR": 0.44,
+      "handsAtChest": 0.161,
+      "footBallL": 1.011,
+      "footBallR": 0.952,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 24,
+   "t": 17392,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.052,
+     "y": 0.22,
+     "z": -12.661
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.375,
+      "armR": 0.45,
+      "handsAtChest": 0.107,
+      "footBallL": 3.328,
+      "footBallR": 3.704,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.12,
+      "ballInFrame": true
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.463,
+      "armR": 0.388,
+      "handsAtChest": 0.058,
+      "footBallL": 5.337,
+      "footBallR": 5.66,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.383,
+      "armR": 0.502,
+      "handsAtChest": 0.131,
+      "footBallL": 34.165,
+      "footBallR": 34.222,
+      "loco": null
+     },
+     {
+      "i": 17,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.436,
+      "armR": 0.35,
+      "handsAtChest": 0.029,
+      "footBallL": 9.984,
+      "footBallR": 10.426,
+      "loco": "run"
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.395,
+      "armR": 0.426,
+      "handsAtChest": 0.109,
+      "footBallL": 1.025,
+      "footBallR": 0.929,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 25,
+   "t": 17901,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.052,
+     "y": 0.22,
+     "z": -12.661
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.377,
+      "armR": 0.444,
+      "handsAtChest": 0.095,
+      "footBallL": 3.362,
+      "footBallR": 3.733,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.12,
+      "ballInFrame": true
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.436,
+      "armR": 0.496,
+      "handsAtChest": 0.088,
+      "footBallL": 5.287,
+      "footBallR": 5.936,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.382,
+      "armR": 0.456,
+      "handsAtChest": 0.166,
+      "footBallL": 34.168,
+      "footBallR": 34.11,
+      "loco": null
+     },
+     {
+      "i": 17,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.434,
+      "armR": 0.349,
+      "handsAtChest": 0.106,
+      "footBallL": 9.722,
+      "footBallR": 9.719,
+      "loco": "run"
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.382,
+      "armR": 0.431,
+      "handsAtChest": 0.101,
+      "footBallL": 1.021,
+      "footBallR": 0.934,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 26,
+   "t": 18491,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.052,
+     "y": 0.22,
+     "z": -12.661
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.407,
+      "armR": 0.432,
+      "handsAtChest": 0.17,
+      "footBallL": 3.376,
+      "footBallR": 3.72,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.12,
+      "ballInFrame": true
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.413,
+      "armR": 0.479,
+      "handsAtChest": 0.139,
+      "footBallL": 5.567,
+      "footBallR": 5.871,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.407,
+      "armR": 0.426,
+      "handsAtChest": 0.171,
+      "footBallL": 34.172,
+      "footBallR": 34.057,
+      "loco": null
+     },
+     {
+      "i": 17,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.413,
+      "armR": 0.383,
+      "handsAtChest": 0.127,
+      "footBallL": 9.682,
+      "footBallR": 10.023,
+      "loco": "run"
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.389,
+      "armR": 0.427,
+      "handsAtChest": 0.113,
+      "footBallL": 1.01,
+      "footBallR": 0.921,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 27,
+   "t": 19006,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.052,
+     "y": 0.22,
+     "z": -12.661
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.407,
+      "armR": 0.426,
+      "handsAtChest": 0.181,
+      "footBallL": 3.389,
+      "footBallR": 3.617,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.12,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.384,
+      "armR": 0.347,
+      "handsAtChest": 0.098,
+      "footBallL": 10.125,
+      "footBallR": 9.918,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.397,
+      "armR": 0.474,
+      "handsAtChest": 0.104,
+      "footBallL": 5.636,
+      "footBallR": 5.977,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.422,
+      "armR": 0.393,
+      "handsAtChest": 0.139,
+      "footBallL": 34.19,
+      "footBallR": 34.053,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.392,
+      "armR": 0.417,
+      "handsAtChest": 0.094,
+      "footBallL": 0.968,
+      "footBallR": 1.084,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 28,
+   "t": 19532,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.052,
+     "y": 0.22,
+     "z": -12.661
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.421,
+      "armR": 0.435,
+      "handsAtChest": 0.159,
+      "footBallL": 3.398,
+      "footBallR": 3.506,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.12,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.377,
+      "armR": 0.405,
+      "handsAtChest": 0.103,
+      "footBallL": 10.105,
+      "footBallR": 9.914,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.429,
+      "armR": 0.451,
+      "handsAtChest": 0.172,
+      "footBallL": 5.737,
+      "footBallR": 6.078,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.404,
+      "armR": 0.409,
+      "handsAtChest": 0.072,
+      "footBallL": 34.224,
+      "footBallR": 34.08,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.414,
+      "armR": 0.442,
+      "handsAtChest": 0.103,
+      "footBallL": 0.934,
+      "footBallR": 1.218,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 29,
+   "t": 20142,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.052,
+     "y": 0.22,
+     "z": -12.661
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.403,
+      "armR": 0.439,
+      "handsAtChest": 0.121,
+      "footBallL": 3.409,
+      "footBallR": 3.433,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.12,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.355,
+      "armR": 0.463,
+      "handsAtChest": 0.144,
+      "footBallL": 10.097,
+      "footBallR": 9.857,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.441,
+      "armR": 0.46,
+      "handsAtChest": 0.146,
+      "footBallL": 5.766,
+      "footBallR": 6.394,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.39,
+      "armR": 0.446,
+      "handsAtChest": 0.098,
+      "footBallL": 34.25,
+      "footBallR": 34.104,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.425,
+      "armR": 0.453,
+      "handsAtChest": 0.115,
+      "footBallL": 0.853,
+      "footBallR": 1.109,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 30,
+   "t": 20678,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.052,
+     "y": 0.22,
+     "z": -12.661
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.382,
+      "armR": 0.435,
+      "handsAtChest": 0.101,
+      "footBallL": 3.418,
+      "footBallR": 3.43,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.12,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.372,
+      "armR": 0.407,
+      "handsAtChest": 0.171,
+      "footBallL": 10.097,
+      "footBallR": 9.776,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.403,
+      "armR": 0.455,
+      "handsAtChest": 0.105,
+      "footBallL": 5.766,
+      "footBallR": 6.467,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.404,
+      "armR": 0.474,
+      "handsAtChest": 0.101,
+      "footBallL": 34.233,
+      "footBallR": 34.102,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.394,
+      "armR": 0.459,
+      "handsAtChest": 0.131,
+      "footBallL": 0.769,
+      "footBallR": 1.095,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 31,
+   "t": 21312,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.052,
+     "y": 0.22,
+     "z": -12.661
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.392,
+      "armR": 0.429,
+      "handsAtChest": 0.14,
+      "footBallL": 3.424,
+      "footBallR": 3.495,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.12,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.387,
+      "armR": 0.392,
+      "handsAtChest": 0.167,
+      "footBallL": 10.097,
+      "footBallR": 9.77,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.433,
+      "armR": 0.451,
+      "handsAtChest": 0.166,
+      "footBallL": 5.757,
+      "footBallR": 6.266,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.411,
+      "armR": 0.509,
+      "handsAtChest": 0.132,
+      "footBallL": 34.11,
+      "footBallR": 34.101,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.409,
+      "armR": 0.445,
+      "handsAtChest": 0.143,
+      "footBallL": 0.961,
+      "footBallR": 1.147,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 32,
+   "t": 21917,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.052,
+     "y": 0.22,
+     "z": -12.661
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.412,
+      "armR": 0.429,
+      "handsAtChest": 0.17,
+      "footBallL": 3.43,
+      "footBallR": 3.513,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.12,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.397,
+      "armR": 0.37,
+      "handsAtChest": 0.146,
+      "footBallL": 10.108,
+      "footBallR": 9.792,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.419,
+      "armR": 0.449,
+      "handsAtChest": 0.136,
+      "footBallL": 5.745,
+      "footBallR": 6.464,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.376,
+      "armR": 0.521,
+      "handsAtChest": 0.162,
+      "footBallL": 33.926,
+      "footBallR": 34.115,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.427,
+      "armR": 0.427,
+      "handsAtChest": 0.114,
+      "footBallL": 0.948,
+      "footBallR": 1.135,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  },
+  {
+   "i": 33,
+   "t": 22463,
+   "phase": "hl_result",
+   "sit": null,
+   "a": {
+    "ball": {
+     "x": 10.052,
+     "y": 0.22,
+     "z": -12.661
+    },
+    "actors": [
+     {
+      "i": 0,
+      "hero": true,
+      "gk": false,
+      "team": "home",
+      "lod": "lod0",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.41,
+      "armR": 0.434,
+      "handsAtChest": 0.172,
+      "footBallL": 3.433,
+      "footBallR": 3.499,
+      "loco": "run",
+      "facingGoalDeg": 14,
+      "inFrame": true,
+      "height": 0.12,
+      "ballInFrame": true
+     },
+     {
+      "i": 6,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.386,
+      "armR": 0.374,
+      "handsAtChest": 0.096,
+      "footBallL": 10.138,
+      "footBallR": 9.838,
+      "loco": "run"
+     },
+     {
+      "i": 10,
+      "hero": false,
+      "gk": false,
+      "team": "home",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.4,
+      "armR": 0.444,
+      "handsAtChest": 0.099,
+      "footBallL": 5.737,
+      "footBallR": 6.373,
+      "loco": "run"
+     },
+     {
+      "i": 11,
+      "hero": false,
+      "gk": true,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.354,
+      "armR": 0.495,
+      "handsAtChest": 0.165,
+      "footBallL": 33.895,
+      "footBallR": 34.129,
+      "loco": null
+     },
+     {
+      "i": 19,
+      "hero": false,
+      "gk": false,
+      "team": "away",
+      "lod": "lod1",
+      "gesture": null,
+      "weight": 0,
+      "clip": null,
+      "clipTime": null,
+      "clipDur": null,
+      "armL": 0.387,
+      "armR": 0.44,
+      "handsAtChest": 0.139,
+      "footBallL": 0.946,
+      "footBallR": 1.234,
+      "loco": "run"
+     }
+    ]
+   },
+   "g000": {
+    "10023": {
+     "n": 4,
+     "gesti": [
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "tipi": [
+      "pass"
+     ]
+    }
+   },
+   "touch": null,
+   "mounts": {
+    "10023": [
+     "pass"
+    ]
+   }
+  }
+ ]
+}

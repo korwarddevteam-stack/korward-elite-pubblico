@@ -1,0 +1,1914 @@
+{
+ "before": {
+  "buttons": [
+   "⏸",
+   "1×",
+   "⚠️",
+   "🧱Blocca con il corpoFISICO · 67",
+   "✋Devia col piedeTECNICA · 55",
+   "📣Chiama il portiereTECNICA · 55"
+  ],
+  "keeper": {
+   "hasKeeper": true,
+   "visible": true,
+   "lod": "lod2",
+   "gesture": null,
+   "gestureWeight": 0,
+   "clip": null,
+   "clipTime": null,
+   "clipDur": null,
+   "hands": {
+    "x": -37.933,
+    "y": 1.197,
+    "z": 1.601
+   },
+   "ball": {
+    "x": -2.71,
+    "y": 0.22,
+    "z": 8.123
+   },
+   "handBall": 35.836,
+   "armOpen": 0.408,
+   "handsAboveSpine": -0.062,
+   "root": {
+    "x": -38.066,
+    "y": 0,
+    "z": 1.369
+   },
+   "opp": {
+    "type": null,
+    "t": 0,
+    "isKeeper": false,
+    "claim": false
+   },
+   "screen": {
+    "keeperInFrame": false,
+    "ballInFrame": false,
+    "keeperHeight": 0.041
+   },
+   "presa": null
+  },
+  "phase": "hl_choose"
+ },
+ "sintesi": {
+  "azioneOfferta": true,
+  "testo": {
+   "coerente": 0,
+   "incoerente": 2,
+   "gesti": [
+    "catch",
+    "gkThrow"
+   ]
+  },
+  "frase": "🚨 Para in tuffo — miracoloso!",
+  "campioni": 24,
+  "fasi": [
+   "hl_result"
+  ],
+  "campioniInPresa": 17,
+  "clip": [
+   "gk-high-catch"
+  ],
+  "portiereSempreDisegnato": true,
+  "lodPortiere": [
+   "lod2",
+   "lod1"
+  ],
+  "lodPortiereInPresa": [
+   "lod1"
+  ],
+  "promozione": {
+   "promosso": true,
+   "lod": "lod1"
+  },
+  "triangoli": {
+   "mediana": 64655,
+   "max": 64699
+  },
+  "distanzaMinimaPallaMani": 0,
+  "distanzaDopoContatto": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "aperturaBracciaMax": 0.705,
+  "maniSopraBustoAlContatto": 0.823,
+  "portiereNelQuadroAlContatto": true,
+  "altezzaApparenteAlContatto": 0.18,
+  "quotaNelQuadroDopoArmo": 0.91,
+  "tempoClipAlContatto": 1.058,
+  "fotogrammi": {
+   "apertura": {
+    "i": 1,
+    "t": 2708,
+    "phase": "hl_result",
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 0.898,
+    "clip": "gk-high-catch",
+    "clipTime": 0.049,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -38.053,
+     "y": 1.219,
+     "z": 1.834
+    },
+    "ball": {
+     "x": -2.71,
+     "y": 0.22,
+     "z": 8.123
+    },
+    "handBall": 35.912,
+    "armOpen": 0.565,
+    "handsAboveSpine": -0.029,
+    "root": {
+     "x": -38.132,
+     "y": 0,
+     "z": 1.377
+    },
+    "opp": {
+     "type": "opp_stumble",
+     "t": 0.055,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": false,
+     "keeperHeight": 0.11
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": null,
+     "cam": 4
+    }
+   },
+   "contatto": {
+    "i": 8,
+    "t": 7672,
+    "phase": "hl_result",
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 1.146,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -41.813,
+     "y": 2.069,
+     "z": 1.704
+    },
+    "ball": {
+     "x": -41.813,
+     "y": 2.069,
+     "z": 1.704
+    },
+    "handBall": 0,
+    "armOpen": 0.329,
+    "handsAboveSpine": 0.823,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.18
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 45
+    }
+   },
+   "recupero": {
+    "i": 23,
+    "t": 15910,
+    "phase": "hl_result",
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": "gk-throw",
+    "clipTime": 2.292,
+    "clipDur": 2.292,
+    "hands": {
+     "x": -41.55,
+     "y": 1.166,
+     "z": 1.69
+    },
+    "ball": {
+     "x": -41.55,
+     "y": 1.166,
+     "z": 1.69
+    },
+    "handBall": 0,
+    "armOpen": 0.44,
+    "handsAboveSpine": -0.091,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 147
+    }
+   }
+  },
+  "errors": []
+ },
+ "frames": [
+  {
+   "i": 0,
+   "t": 2154,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod2",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": null,
+    "clipTime": null,
+    "clipDur": null,
+    "hands": {
+     "x": -37.933,
+     "y": 1.197,
+     "z": 1.601
+    },
+    "ball": {
+     "x": -2.71,
+     "y": 0.22,
+     "z": 8.123
+    },
+    "handBall": 35.836,
+    "armOpen": 0.408,
+    "handsAboveSpine": -0.062,
+    "root": {
+     "x": -38.066,
+     "y": 0,
+     "z": 1.369
+    },
+    "opp": {
+     "type": null,
+     "t": 0,
+     "isKeeper": false,
+     "claim": false
+    },
+    "screen": {
+     "keeperInFrame": false,
+     "ballInFrame": false,
+     "keeperHeight": 0.041
+    },
+    "presa": null
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 0,
+     "lod2": 22
+    }
+   },
+   "sceneT": 0.1,
+   "tri": 61233,
+   "gkLod1": null
+  },
+  {
+   "i": 1,
+   "t": 2708,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 0.898,
+    "clip": "gk-high-catch",
+    "clipTime": 0.049,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -38.053,
+     "y": 1.219,
+     "z": 1.834
+    },
+    "ball": {
+     "x": -2.71,
+     "y": 0.22,
+     "z": 8.123
+    },
+    "handBall": 35.912,
+    "armOpen": 0.565,
+    "handsAboveSpine": -0.029,
+    "root": {
+     "x": -38.132,
+     "y": 0,
+     "z": 1.377
+    },
+    "opp": {
+     "type": "opp_stumble",
+     "t": 0.055,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": false,
+     "keeperHeight": 0.11
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": null,
+     "cam": 4
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 0.2685,
+   "tri": 62393,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 2,
+   "t": 3276,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 0.998,
+    "clip": "gk-high-catch",
+    "clipTime": 0.155,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -38.304,
+     "y": 1.233,
+     "z": 1.886
+    },
+    "ball": {
+     "x": -2.71,
+     "y": 0.22,
+     "z": 8.123
+    },
+    "handBall": 36.151,
+    "armOpen": 0.577,
+    "handsAboveSpine": -0.011,
+    "root": {
+     "x": -38.371,
+     "y": 0,
+     "z": 1.408
+    },
+    "opp": {
+     "type": "opp_stumble",
+     "t": 0.175,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": false,
+     "ballInFrame": false,
+     "keeperHeight": 0.157
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": null,
+     "cam": 11
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 0.5480999999998603,
+   "tri": 62435,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 3,
+   "t": 4117,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 0.27,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -38.736,
+     "y": 1.23,
+     "z": 1.966
+    },
+    "ball": {
+     "x": -2.71,
+     "y": 0.22,
+     "z": 8.123
+    },
+    "handBall": 36.563,
+    "armOpen": 0.586,
+    "handsAboveSpine": -0.014,
+    "root": {
+     "x": -38.777,
+     "y": 0,
+     "z": 1.462
+    },
+    "opp": {
+     "type": "opp_stumble",
+     "t": 0.306,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": false,
+     "ballInFrame": false,
+     "keeperHeight": 0.181
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": null,
+     "cam": 17
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 0.7870999999998605,
+   "tri": 62487,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 4,
+   "t": 4772,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 0.421,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -39.487,
+     "y": 1.207,
+     "z": 1.959
+    },
+    "ball": {
+     "x": -5.787,
+     "y": 1.102,
+     "z": 7.514
+    },
+    "handBall": 34.155,
+    "armOpen": 0.601,
+    "handsAboveSpine": -0.041,
+    "root": {
+     "x": -39.549,
+     "y": 0,
+     "z": 1.564
+    },
+    "opp": {
+     "type": "opp_stumble",
+     "t": 0.478,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": false,
+     "keeperHeight": 0.186
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": null,
+     "cam": 23
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 1.0484999999997675,
+   "tri": 62670,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 5,
+   "t": 5532,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 0.61,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -40.569,
+     "y": 1.498,
+     "z": 1.771
+    },
+    "ball": {
+     "x": -14.032,
+     "y": 2.237,
+     "z": 5.884
+    },
+    "handBall": 26.863,
+    "armOpen": 0.651,
+    "handsAboveSpine": 0.254,
+    "root": {
+     "x": -40.595,
+     "y": 0,
+     "z": 1.704
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": false,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": null,
+     "cam": 30
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 1.3228999999996747,
+   "tri": 62648,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 6,
+   "t": 6339,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 0.775,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -41.201,
+     "y": 1.191,
+     "z": 1.897
+    },
+    "ball": {
+     "x": -21.261,
+     "y": 2.392,
+     "z": 4.454
+    },
+    "handBall": 20.139,
+    "armOpen": 0.533,
+    "handsAboveSpine": -0.043,
+    "root": {
+     "x": -41.185,
+     "y": 0,
+     "z": 1.783
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": false,
+     "keeperHeight": 0.18
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": null,
+     "cam": 35
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 1.5330999999996282,
+   "tri": 62604,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 7,
+   "t": 6996,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 0.96,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -41.38,
+     "y": 1.998,
+     "z": 1.999
+    },
+    "ball": {
+     "x": -34.181,
+     "y": 1.579,
+     "z": 2.538
+    },
+    "handBall": 7.232,
+    "armOpen": 0.337,
+    "handsAboveSpine": 0.74,
+    "root": {
+     "x": -41.478,
+     "y": 0,
+     "z": 1.822
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": false,
+     "keeperHeight": 0.18
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": null,
+     "cam": 40
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 1.7477999999998146,
+   "tri": 62698,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 8,
+   "t": 7672,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 1.146,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -41.813,
+     "y": 2.069,
+     "z": 1.704
+    },
+    "ball": {
+     "x": -41.813,
+     "y": 2.069,
+     "z": 1.704
+    },
+    "handBall": 0,
+    "armOpen": 0.329,
+    "handsAboveSpine": 0.823,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.18
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 45
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 1.958899999999908,
+   "tri": 63872,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 9,
+   "t": 8297,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 1.392,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -41.8,
+     "y": 1.884,
+     "z": 1.545
+    },
+    "ball": {
+     "x": -41.8,
+     "y": 1.884,
+     "z": 1.545
+    },
+    "handBall": 0,
+    "armOpen": 0.405,
+    "handsAboveSpine": 0.649,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.181
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 52
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 2.2373999999999072,
+   "tri": 64565,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 10,
+   "t": 8942,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 1.621,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -41.839,
+     "y": 1.722,
+     "z": 1.418
+    },
+    "ball": {
+     "x": -41.839,
+     "y": 1.722,
+     "z": 1.418
+    },
+    "handBall": 0,
+    "armOpen": 0.49,
+    "handsAboveSpine": 0.526,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.181
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 58
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 2.4969999999997667,
+   "tri": 64679,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 11,
+   "t": 9534,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 1.853,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -42.058,
+     "y": 1.354,
+     "z": 1.238
+    },
+    "ball": {
+     "x": -42.058,
+     "y": 1.354,
+     "z": 1.238
+    },
+    "handBall": 0,
+    "armOpen": 0.697,
+    "handsAboveSpine": 0.227,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.181
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 64
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 2.7599999999997658,
+   "tri": 64679,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 12,
+   "t": 10126,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 2.082,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -42.026,
+     "y": 0.866,
+     "z": 1.198
+    },
+    "ball": {
+     "x": -42.026,
+     "y": 0.866,
+     "z": 1.198
+    },
+    "handBall": 0,
+    "armOpen": 0.705,
+    "handsAboveSpine": -0.186,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 70
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 3.0197999999998113,
+   "tri": 64679,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 13,
+   "t": 10643,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 2.293,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -42.057,
+     "y": 0.707,
+     "z": 1.428
+    },
+    "ball": {
+     "x": -42.057,
+     "y": 0.707,
+     "z": 1.428
+    },
+    "handBall": 0,
+    "armOpen": 0.616,
+    "handsAboveSpine": -0.311,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.181
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 76
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 3.259399999999904,
+   "tri": 64667,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 14,
+   "t": 11280,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 2.536,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -42.121,
+     "y": 0.915,
+     "z": 2.137
+    },
+    "ball": {
+     "x": -42.121,
+     "y": 0.915,
+     "z": 2.137
+    },
+    "handBall": 0,
+    "armOpen": 0.616,
+    "handsAboveSpine": -0.128,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": false,
+     "keeperHeight": 0.185
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 83
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 3.53519999999995,
+   "tri": 63218,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 15,
+   "t": 11780,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 2.785,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -41.982,
+     "y": 1.121,
+     "z": 2.292
+    },
+    "ball": {
+     "x": -41.982,
+     "y": 1.121,
+     "z": 2.292
+    },
+    "handBall": 0,
+    "armOpen": 0.541,
+    "handsAboveSpine": 0.001,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.184
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 91
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 3.8178000000000423,
+   "tri": 64622,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 16,
+   "t": 12263,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 3.068,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -41.988,
+     "y": 1.129,
+     "z": 2.295
+    },
+    "ball": {
+     "x": -41.988,
+     "y": 1.129,
+     "z": 2.295
+    },
+    "handBall": 0,
+    "armOpen": 0.555,
+    "handsAboveSpine": -0.001,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 99
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 4.138600000000088,
+   "tri": 64660,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 17,
+   "t": 12733,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "catch",
+    "gestureWeight": 1,
+    "clip": "gk-high-catch",
+    "clipTime": 3.347,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -41.987,
+     "y": 1.136,
+     "z": 2.299
+    },
+    "ball": {
+     "x": -41.987,
+     "y": 1.136,
+     "z": 2.299
+    },
+    "handBall": 0,
+    "armOpen": 0.552,
+    "handsAboveSpine": 0.006,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 106
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 4.455100000000087,
+   "tri": 64699,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 18,
+   "t": 13283,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0.224,
+    "clip": "gk-throw",
+    "clipTime": 1.091,
+    "clipDur": 2.292,
+    "hands": {
+     "x": -41.746,
+     "y": 1.256,
+     "z": 1.932
+    },
+    "ball": {
+     "x": -41.746,
+     "y": 1.256,
+     "z": 1.932
+    },
+    "handBall": 0,
+    "armOpen": 0.612,
+    "handsAboveSpine": -0.002,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 113
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 4.766900000000132,
+   "tri": 64667,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 19,
+   "t": 13781,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0.057,
+    "clip": "gk-throw",
+    "clipTime": 2.22,
+    "clipDur": 2.292,
+    "hands": {
+     "x": -41.693,
+     "y": 1.184,
+     "z": 1.876
+    },
+    "ball": {
+     "x": -41.693,
+     "y": 1.184,
+     "z": 1.876
+    },
+    "handBall": 0,
+    "armOpen": 0.509,
+    "handsAboveSpine": -0.073,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 120
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 5.037800000000272,
+   "tri": 64667,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 20,
+   "t": 14304,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0.013,
+    "clip": "gk-throw",
+    "clipTime": 2.292,
+    "clipDur": 2.292,
+    "hands": {
+     "x": -41.646,
+     "y": 1.154,
+     "z": 1.764
+    },
+    "ball": {
+     "x": -41.646,
+     "y": 1.154,
+     "z": 1.764
+    },
+    "handBall": 0,
+    "armOpen": 0.515,
+    "handsAboveSpine": -0.103,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 128
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 5.332700000000643,
+   "tri": 64667,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 21,
+   "t": 14838,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0.002,
+    "clip": "gk-throw",
+    "clipTime": 2.292,
+    "clipDur": 2.292,
+    "hands": {
+     "x": -41.562,
+     "y": 1.133,
+     "z": 1.735
+    },
+    "ball": {
+     "x": -41.562,
+     "y": 1.133,
+     "z": 1.735
+    },
+    "handBall": 0,
+    "armOpen": 0.477,
+    "handsAboveSpine": -0.124,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 135
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 5.682700000000642,
+   "tri": 64667,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 22,
+   "t": 15414,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0.001,
+    "clip": "gk-throw",
+    "clipTime": 2.292,
+    "clipDur": 2.292,
+    "hands": {
+     "x": -41.539,
+     "y": 1.142,
+     "z": 1.713
+    },
+    "ball": {
+     "x": -41.539,
+     "y": 1.142,
+     "z": 1.713
+    },
+    "handBall": 0,
+    "armOpen": 0.446,
+    "handsAboveSpine": -0.115,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 141
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 5.909200000000641,
+   "tri": 64655,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 23,
+   "t": 15910,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": "gk-throw",
+    "clipTime": 2.292,
+    "clipDur": 2.292,
+    "hands": {
+     "x": -41.55,
+     "y": 1.166,
+     "z": 1.69
+    },
+    "ball": {
+     "x": -41.55,
+     "y": 1.166,
+     "z": 1.69
+    },
+    "handBall": 0,
+    "armOpen": 0.44,
+    "handsAboveSpine": -0.091,
+    "root": {
+     "x": -41.491,
+     "y": 0,
+     "z": 1.824
+    },
+    "opp": {
+     "type": null,
+     "t": 0.56,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.882,
+     "contactClipT": 1.058,
+     "cam": 147
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 6.2086000000007795,
+   "tri": 64655,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  }
+ ]
+}

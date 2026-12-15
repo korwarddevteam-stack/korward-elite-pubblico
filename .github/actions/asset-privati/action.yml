@@ -1,0 +1,43 @@
+# Asset privati (repo pubblico, 15/12/2026): rimette al loro posto i modelli 3D di terzi e i loro derivati,
+# che per licenza non possono stare nel repository pubblico (regola unica: tools/asset-privati.mjs).
+# Nel repository privato che li contiene gia' non fa nulla.
+name: Asset privati
+description: Scarica gli asset privati dal repository degli asset e li mette al loro posto
+inputs:
+  token:
+    description: token di sola lettura sul repository degli asset (secret ASSET_TOKEN)
+    required: false
+    default: ''
+  repository:
+    description: repository privato degli asset
+    required: false
+    default: korwarddevteam-stack/korward-elite-asset
+runs:
+  using: composite
+  steps:
+    - name: Gia' presenti?
+      id: c
+      shell: bash
+      run: |
+        if [ -f assets/korward-regular-player.glb ]; then echo "presenti=1" >> "$GITHUB_OUTPUT"; echo "asset privati gia' nel checkout"; else echo "presenti=0" >> "$GITHUB_OUTPUT"; fi
+    - name: Token mancante
+      if: steps.c.outputs.presenti == '0' && inputs.token == ''
+      shell: bash
+      run: |
+        echo "::error::manca il secret ASSET_TOKEN (sola lettura su ${{ inputs.repository }}): senza, i modelli 3D non ci sono"
+        exit 1
+    - name: Scarica il repository degli asset
+      if: steps.c.outputs.presenti == '0'
+      uses: actions/checkout@v4
+      with:
+        repository: ${{ inputs.repository }}
+        token: ${{ inputs.token }}
+        path: _asset_privati
+        persist-credentials: false
+    - name: Mettili al loro posto
+      if: steps.c.outputs.presenti == '0'
+      shell: bash
+      run: |
+        node tools/asset-privati.mjs prendi _asset_privati
+        rm -rf _asset_privati
+        node tools/asset-privati.mjs presenti

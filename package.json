@@ -1,0 +1,30 @@
+{
+  "name": "korward-elite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Korward Elite — Football Career Simulator (packaging Capacitor per Google Play)",
+  "scripts": {
+    "asset-pubblici": "node tools/asset-privati.mjs controlla",
+    "asset-prendi": "node tools/asset-privati.mjs prendi",
+    "audit:animation": "node tests/character-lab/animation-inventory.cjs",
+    "audit:animation-performance": "node tests/character-lab/animation-performance-baseline.mjs",
+    "build:web": "node tools/build-dist.mjs",
+    "validate:web": "node tools/validate-dist.mjs",
+    "package": "npm run build:web && npx cap sync android",
+    "assets:gen": "node tools/gen-assets.mjs",
+    "assets:android": "npx capacitor-assets generate --assetPath resources --android",
+    "android:open": "npx cap open android",
+    "android:aab": "node tools/gradle.mjs bundleRelease",
+    "android:apk": "node tools/gradle.mjs assembleDebug"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.6.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/splash-screen": "^8.0.2"
+  }
+}

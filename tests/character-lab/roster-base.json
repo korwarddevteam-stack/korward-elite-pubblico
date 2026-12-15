@@ -1,0 +1,18 @@
+{
+ "modo": null,
+ "sit": 33,
+ "lod": null,
+ "roster": "undefined",
+ "budget": "function",
+ "ottimizzato": false,
+ "triangoli": 1103244,
+ "disegni": null,
+ "auditDefinito": "undefined",
+ "avatarConVarianti": null,
+ "animazioni": 0,
+ "assistenti": null,
+ "fase": "hl_choose",
+ "situazione": null,
+ "fps": 1.2,
+ "errori": []
+}

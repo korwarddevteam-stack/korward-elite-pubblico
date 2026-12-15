@@ -1,0 +1,1861 @@
+{
+ "before": {
+  "buttons": [
+   "⏸",
+   "1×",
+   "⚠️",
+   "🧱Blocca con il corpoFISICO · 67",
+   "✋Devia col piedeTECNICA · 55",
+   "📣Chiama il portiereTECNICA · 55"
+  ],
+  "keeper": {
+   "hasKeeper": true,
+   "visible": true,
+   "lod": "lod2",
+   "gesture": null,
+   "gestureWeight": 0,
+   "clip": null,
+   "clipTime": null,
+   "clipDur": null,
+   "hands": {
+    "x": -37.937,
+    "y": 1.197,
+    "z": 1.603
+   },
+   "ball": {
+    "x": -0.947,
+    "y": 0.22,
+    "z": 5.436
+   },
+   "handBall": 37.2,
+   "armOpen": 0.408,
+   "handsAboveSpine": -0.062,
+   "root": {
+    "x": -38.066,
+    "y": 0,
+    "z": 1.369
+   },
+   "opp": {
+    "type": null,
+    "t": 0,
+    "isKeeper": false,
+    "claim": false
+   },
+   "screen": {
+    "keeperInFrame": false,
+    "ballInFrame": true,
+    "keeperHeight": 0.117
+   },
+   "presa": null
+  },
+  "phase": "hl_choose"
+ },
+ "sintesi": {
+  "azioneOfferta": true,
+  "testo": {
+   "coerente": 1,
+   "incoerente": 1,
+   "gesti": [
+    "dive",
+    "gkThrow"
+   ]
+  },
+  "frase": "🚨 Para in tuffo — miracoloso!",
+  "campioni": 24,
+  "fasi": [
+   "hl_result"
+  ],
+  "campioniInPresa": 0,
+  "clip": [],
+  "portiereSempreDisegnato": true,
+  "lodPortiere": [
+   "lod2",
+   "lod1"
+  ],
+  "lodPortiereInPresa": [],
+  "promozione": {
+   "promosso": true,
+   "lod": "lod1"
+  },
+  "triangoli": {
+   "mediana": 64615,
+   "max": 64617
+  },
+  "distanzaMinimaPallaMani": 0,
+  "distanzaDopoContatto": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "aperturaBracciaMax": 0.943,
+  "maniSopraBustoAlContatto": -0.377,
+  "portiereNelQuadroAlContatto": true,
+  "altezzaApparenteAlContatto": 0.179,
+  "quotaNelQuadroDopoArmo": 1,
+  "tempoClipAlContatto": null,
+  "fotogrammi": {
+   "apertura": null,
+   "contatto": {
+    "i": 8,
+    "t": 7691,
+    "phase": "hl_result",
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "dive",
+    "gestureWeight": 1,
+    "clip": "gk-dive",
+    "clipTime": 1.228,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -38.023,
+     "y": 0.357,
+     "z": 1.438
+    },
+    "ball": {
+     "x": -38.023,
+     "y": 0.357,
+     "z": 1.438
+    },
+    "handBall": 0,
+    "armOpen": 0.642,
+    "handsAboveSpine": -0.377,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.179
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 48
+    }
+   },
+   "recupero": {
+    "i": 23,
+    "t": 15592,
+    "phase": "hl_result",
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 2.867,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.732,
+     "y": 1.162,
+     "z": 1.882
+    },
+    "ball": {
+     "x": -41.732,
+     "y": 1.162,
+     "z": 1.882
+    },
+    "handBall": 0,
+    "armOpen": 0.471,
+    "handsAboveSpine": -0.094,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 150
+    }
+   }
+  },
+  "errors": []
+ },
+ "frames": [
+  {
+   "i": 0,
+   "t": 2650,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod2",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": null,
+    "clipTime": null,
+    "clipDur": null,
+    "hands": {
+     "x": -37.937,
+     "y": 1.197,
+     "z": 1.603
+    },
+    "ball": {
+     "x": -0.947,
+     "y": 0.22,
+     "z": 5.436
+    },
+    "handBall": 37.2,
+    "armOpen": 0.408,
+    "handsAboveSpine": -0.062,
+    "root": {
+     "x": -38.066,
+     "y": 0,
+     "z": 1.369
+    },
+    "opp": {
+     "type": null,
+     "t": 0,
+     "isKeeper": false,
+     "claim": false
+    },
+    "screen": {
+     "keeperInFrame": false,
+     "ballInFrame": true,
+     "keeperHeight": 0.117
+    },
+    "presa": null
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 0,
+     "lod2": 22
+    }
+   },
+   "sceneT": 0.1,
+   "tri": 56333,
+   "gkLod1": null
+  },
+  {
+   "i": 1,
+   "t": 3313,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "dive",
+    "gestureWeight": 0.946,
+    "clip": "gk-dive",
+    "clipTime": 0.06,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -37.919,
+     "y": 1.049,
+     "z": 1.632
+    },
+    "ball": {
+     "x": -0.947,
+     "y": 0.22,
+     "z": 5.436
+    },
+    "handBall": 37.177,
+    "armOpen": 0.495,
+    "handsAboveSpine": -0.187,
+    "root": {
+     "x": -38.158,
+     "y": 0,
+     "z": 1.38
+    },
+    "opp": {
+     "type": "opp_stumble",
+     "t": 0.072,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": false,
+     "keeperHeight": 0.184
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 5
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 0.31290000000002327,
+   "tri": 62658,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 2,
+   "t": 3914,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "dive",
+    "gestureWeight": 0.999,
+    "clip": "gk-dive",
+    "clipTime": 0.158,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -38.235,
+     "y": 1.082,
+     "z": 1.478
+    },
+    "ball": {
+     "x": -0.947,
+     "y": 0.22,
+     "z": 5.436
+    },
+    "handBall": 37.507,
+    "armOpen": 0.465,
+    "handsAboveSpine": -0.166,
+    "root": {
+     "x": -38.414,
+     "y": 0,
+     "z": 1.413
+    },
+    "opp": {
+     "type": "opp_stumble",
+     "t": 0.191,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": false,
+     "keeperHeight": 0.181
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 11
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 0.5800999999999767,
+   "tri": 62626,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 3,
+   "t": 4457,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "dive",
+    "gestureWeight": 1,
+    "clip": "gk-dive",
+    "clipTime": 0.289,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -38.65,
+     "y": 1.18,
+     "z": 1.465
+    },
+    "ball": {
+     "x": -0.947,
+     "y": 0.22,
+     "z": 5.436
+    },
+    "handBall": 37.924,
+    "armOpen": 0.495,
+    "handsAboveSpine": -0.114,
+    "root": {
+     "x": -38.952,
+     "y": 0,
+     "z": 1.478
+    },
+    "opp": {
+     "type": "opp_stumble",
+     "t": 0.35,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": false,
+     "keeperHeight": 0.179
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 18
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 0.8587999999999304,
+   "tri": 62602,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 4,
+   "t": 4965,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "dive",
+    "gestureWeight": 1,
+    "clip": "gk-dive",
+    "clipTime": 0.447,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -39.495,
+     "y": 1.018,
+     "z": 1.582
+    },
+    "ball": {
+     "x": -6.732,
+     "y": 1.476,
+     "z": 4.398
+    },
+    "handBall": 32.888,
+    "armOpen": 0.455,
+    "handsAboveSpine": -0.154,
+    "root": {
+     "x": -39.901,
+     "y": 0,
+     "z": 1.584
+    },
+    "opp": {
+     "type": "opp_stumble",
+     "t": 0.541,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": false,
+     "keeperHeight": 0.175
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 24
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 1.1336999999999537,
+   "tri": 62731,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 5,
+   "t": 5690,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "dive",
+    "gestureWeight": 1,
+    "clip": "gk-dive",
+    "clipTime": 0.622,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -39.625,
+     "y": 0.822,
+     "z": 1.856
+    },
+    "ball": {
+     "x": -15.319,
+     "y": 2.271,
+     "z": 2.856
+    },
+    "handBall": 24.37,
+    "armOpen": 0.519,
+    "handsAboveSpine": -0.28,
+    "root": {
+     "x": -40.958,
+     "y": 0,
+     "z": 1.685
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": false,
+     "keeperHeight": 0.172
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 30
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 1.3932999999999307,
+   "tri": 62759,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 6,
+   "t": 6362,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "dive",
+    "gestureWeight": 1,
+    "clip": "gk-dive",
+    "clipTime": 0.822,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -39.125,
+     "y": 1.196,
+     "z": 1.849
+    },
+    "ball": {
+     "x": -25.24,
+     "y": 1.936,
+     "z": 1.091
+    },
+    "handBall": 13.926,
+    "armOpen": 0.883,
+    "handsAboveSpine": -0.015,
+    "root": {
+     "x": -41.676,
+     "y": 0,
+     "z": 1.753
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": false,
+     "keeperHeight": 0.172
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 36
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 1.6528999999999077,
+   "tri": 62783,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 7,
+   "t": 7019,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "dive",
+    "gestureWeight": 1,
+    "clip": "gk-dive",
+    "clipTime": 0.999,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -38.557,
+     "y": 1.104,
+     "z": 1.657
+    },
+    "ball": {
+     "x": -38.666,
+     "y": 0.874,
+     "z": 1.644
+    },
+    "handBall": 0.255,
+    "armOpen": 0.943,
+    "handsAboveSpine": -0.12,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.176
+    },
+    "presa": {
+     "held": false,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 41
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 1.8680999999999777,
+   "tri": 63759,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 8,
+   "t": 7691,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": "dive",
+    "gestureWeight": 1,
+    "clip": "gk-dive",
+    "clipTime": 1.228,
+    "clipDur": 3.375,
+    "hands": {
+     "x": -38.023,
+     "y": 0.357,
+     "z": 1.438
+    },
+    "ball": {
+     "x": -38.023,
+     "y": 0.357,
+     "z": 1.438
+    },
+    "handBall": 0,
+    "armOpen": 0.642,
+    "handsAboveSpine": -0.377,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.179
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 48
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 2.1445999999999774,
+   "tri": 64308,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 9,
+   "t": 8243,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0.368,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 0.416,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.101,
+     "y": 1.117,
+     "z": 1.754
+    },
+    "ball": {
+     "x": -41.101,
+     "y": 1.117,
+     "z": 1.754
+    },
+    "handBall": 0,
+    "armOpen": 0.494,
+    "handsAboveSpine": -0.004,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.18
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 55
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 2.4910999999999763,
+   "tri": 64083,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 10,
+   "t": 8677,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0.126,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 0.771,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.496,
+     "y": 1.191,
+     "z": 2.003
+    },
+    "ball": {
+     "x": -41.496,
+     "y": 1.191,
+     "z": 2.003
+    },
+    "handBall": 0,
+    "armOpen": 0.509,
+    "handsAboveSpine": -0.058,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.18
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 60
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 2.701999999999999,
+   "tri": 64241,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 11,
+   "t": 9271,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0.033,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 1.212,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.672,
+     "y": 1.205,
+     "z": 1.952
+    },
+    "ball": {
+     "x": -41.672,
+     "y": 1.205,
+     "z": 1.952
+    },
+    "handBall": 0,
+    "armOpen": 0.476,
+    "handsAboveSpine": -0.049,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.181
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 66
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 2.9635999999999747,
+   "tri": 64617,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 12,
+   "t": 9772,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0.009,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 1.669,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.808,
+     "y": 1.233,
+     "z": 1.897
+    },
+    "ball": {
+     "x": -41.808,
+     "y": 1.233,
+     "z": 1.897
+    },
+    "handBall": 0,
+    "armOpen": 0.477,
+    "handsAboveSpine": -0.022,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.181
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 73
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 3.234099999999857,
+   "tri": 64615,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 13,
+   "t": 10311,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0.002,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 2.109,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.884,
+     "y": 1.202,
+     "z": 1.857
+    },
+    "ball": {
+     "x": -41.884,
+     "y": 1.202,
+     "z": 1.857
+    },
+    "handBall": 0,
+    "armOpen": 0.535,
+    "handsAboveSpine": -0.053,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.181
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 79
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 3.4949999999998798,
+   "tri": 64615,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 14,
+   "t": 10837,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 2.636,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.961,
+     "y": 1.148,
+     "z": 1.818
+    },
+    "ball": {
+     "x": -41.961,
+     "y": 1.148,
+     "z": 1.818
+    },
+    "handBall": 0,
+    "armOpen": 0.512,
+    "handsAboveSpine": -0.106,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 86
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 3.8076999999999486,
+   "tri": 64615,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 15,
+   "t": 11292,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 2.867,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -42.036,
+     "y": 1.175,
+     "z": 1.745
+    },
+    "ball": {
+     "x": -42.036,
+     "y": 1.175,
+     "z": 1.745
+    },
+    "handBall": 0,
+    "armOpen": 0.455,
+    "handsAboveSpine": -0.079,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 93
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 4.122900000000017,
+   "tri": 64615,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 16,
+   "t": 11948,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 2.867,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -42.032,
+     "y": 1.209,
+     "z": 1.639
+    },
+    "ball": {
+     "x": -42.032,
+     "y": 1.209,
+     "z": 1.639
+    },
+    "handBall": 0,
+    "armOpen": 0.45,
+    "handsAboveSpine": -0.046,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 100
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 4.4347000000000625,
+   "tri": 64615,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 17,
+   "t": 12447,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 2.867,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.925,
+     "y": 1.195,
+     "z": 1.568
+    },
+    "ball": {
+     "x": -41.925,
+     "y": 1.195,
+     "z": 1.568
+    },
+    "handBall": 0,
+    "armOpen": 0.48,
+    "handsAboveSpine": -0.06,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 108
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 4.721800000000038,
+   "tri": 64615,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 18,
+   "t": 12969,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 2.867,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.809,
+     "y": 1.183,
+     "z": 1.596
+    },
+    "ball": {
+     "x": -41.809,
+     "y": 1.183,
+     "z": 1.596
+    },
+    "handBall": 0,
+    "armOpen": 0.498,
+    "handsAboveSpine": -0.073,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 115
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 4.962800000000153,
+   "tri": 64615,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 19,
+   "t": 13452,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 2.867,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.731,
+     "y": 1.156,
+     "z": 1.695
+    },
+    "ball": {
+     "x": -41.731,
+     "y": 1.156,
+     "z": 1.695
+    },
+    "handBall": 0,
+    "armOpen": 0.513,
+    "handsAboveSpine": -0.101,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 123
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 5.285600000000083,
+   "tri": 64615,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 20,
+   "t": 13945,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 2.867,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.75,
+     "y": 1.138,
+     "z": 1.769
+    },
+    "ball": {
+     "x": -41.75,
+     "y": 1.138,
+     "z": 1.769
+    },
+    "handBall": 0,
+    "armOpen": 0.495,
+    "handsAboveSpine": -0.119,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 130
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 5.568600000000199,
+   "tri": 64615,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 21,
+   "t": 14466,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 2.867,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.771,
+     "y": 1.134,
+     "z": 1.801
+    },
+    "ball": {
+     "x": -41.771,
+     "y": 1.134,
+     "z": 1.801
+    },
+    "handBall": 0,
+    "armOpen": 0.463,
+    "handsAboveSpine": -0.123,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 136
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 5.793300000000269,
+   "tri": 64615,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 22,
+   "t": 14954,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 2.867,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.747,
+     "y": 1.161,
+     "z": 1.823
+    },
+    "ball": {
+     "x": -41.747,
+     "y": 1.161,
+     "z": 1.823
+    },
+    "handBall": 0,
+    "armOpen": 0.44,
+    "handsAboveSpine": -0.096,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 143
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 6.111800000000268,
+   "tri": 64615,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  },
+  {
+   "i": 23,
+   "t": 15592,
+   "phase": "hl_result",
+   "keeper": {
+    "hasKeeper": true,
+    "visible": true,
+    "lod": "lod1",
+    "gesture": null,
+    "gestureWeight": 0,
+    "clip": "mx-goalkeeper-overhand-throw",
+    "clipTime": 2.867,
+    "clipDur": 2.867,
+    "hands": {
+     "x": -41.732,
+     "y": 1.162,
+     "z": 1.882
+    },
+    "ball": {
+     "x": -41.732,
+     "y": 1.162,
+     "z": 1.882
+    },
+    "handBall": 0,
+    "armOpen": 0.471,
+    "handsAboveSpine": -0.094,
+    "root": {
+     "x": -41.877,
+     "y": 0,
+     "z": 1.772
+    },
+    "opp": {
+     "type": null,
+     "t": 0.579,
+     "isKeeper": false,
+     "claim": true
+    },
+    "screen": {
+     "keeperInFrame": true,
+     "ballInFrame": true,
+     "keeperHeight": 0.182
+    },
+    "presa": {
+     "held": true,
+     "clipAt": 0,
+     "remAt": 1.21,
+     "ts": 0.826,
+     "contactClipT": null,
+     "cam": 150
+    }
+   },
+   "roster": {
+    "visible": 5,
+    "total": 23,
+    "hero": 0,
+    "keeper": 1,
+    "lod": {
+     "lod0": 1,
+     "lod1": 1,
+     "lod2": 21
+    }
+   },
+   "sceneT": 6.392700000000174,
+   "tri": 64615,
+   "gkLod1": {
+    "promosso": true,
+    "lod": "lod1"
+   }
+  }
+ ]
+}

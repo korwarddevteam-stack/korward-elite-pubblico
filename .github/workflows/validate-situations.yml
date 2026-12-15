@@ -1,0 +1,154 @@
+name: Validate Situations (quality gate)
+
+# Quality gate del motore Situations: gira l'intera suite di validazione
+# (determinismo, stato iniziale/finale, movimenti, orientamento, visivo, golden,
+# coerenza dati). Fallisce il workflow se un solo check hard fallisce.
+# [giro 327, decisione PO 22/11] SOLO A MANO: non parte piu' a ogni push (main, staging,
+# claude/**) ne' sulle pull request; si avvia da Actions con «Run workflow». I controlli
+# automatici dei push stanno nel treno (verifica-guardiani.yml). Guardiano: deploy-326 (sezione E).
+on:
+  workflow_dispatch: {}
+
+# [security audit 2026-08-13] MINIMO PRIVILEGIO. Questo workflow non dichiarava alcun
+# `permissions`, quindi ereditava il default del repository — che puo' essere di SCRITTURA.
+# Il gate non scrive nulla: fa checkout, installa, esegue test e carica un artifact (che
+# non richiede permessi sui contenuti). Sola lettura, esplicita.
+permissions:
+  contents: read
+
+# annulla run obsolete sullo stesso ref
+concurrency:
+  group: validate-situations-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: tests/visual
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati (modelli 3D fuori dal repo pubblico)
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies + Chromium
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+
+      # Test node-side (veloci, no browser): falliscono PRIMA del gate costoso (fail-fast)
+      # [7.554] IL SORGENTE E' IN FRAMMENTI, E IL FILE GENERATO NON SI MODIFICA A MANO.
+      #   Da oggi CARRIER-MANAGER-AV.html si RICOMPONE da src/ (20 frammenti, stesso scope, stessa
+      #   semantica: la concatenazione e' byte-identica). Il rischio nuovo che questo introduce e' uno solo,
+      #   e va sorvegliato qui: che qualcuno modifichi il file generato invece dei frammenti e perda il
+      #   lavoro al rebuild successivo. Questo passo e' l'unica difesa, e sta PRIMA di tutto il resto
+      #   perche' e' istantaneo e perche' se fallisce ogni altro numero del gate parla di un file
+      #   che non e' quello che qualcuno ha scritto.
+      - name: Il sorgente e i frammenti coincidono (byte per byte)
+        working-directory: .
+        run: node tools/check-src.mjs
+
+      # test:vision (AI Vision engine, Ollama) TOLTO dal rituale su decisione del PO (09/09): mai usato in una
+      # decisione di questa missione, Ollama irraggiungibile da qui; il codice resta dormiente, si lancia a mano.
+
+      # ⚠️ Se questo passo fallisce con «BACKBONE REGRESSION», la prima domanda NON e' «rigenero la
+      #    baseline?»: e' «gli scostamenti sono corretti?». La baseline e' rimasta ferma dal 7.368.0 al
+      #    7.385.0 — undici giorni di CI rossa a ogni push — perche' quel commit cambio' la derivazione
+      #    del pattern (un passaggio in una situazione `through` non e' piu' una COMBINATION) e non la
+      #    rigenero'. Si verifica scostamento per scostamento, poi: npm run test:logic:update-baseline
+      - name: Logic tests — Decision Engine + cine backbone + backbone regression (test:logic)
+        run: npm run test:logic
+
+      # [7.386.0] la tastiera non deve rubare i tasti a chi scrive: difetto trovato negli appunti di
+      #   collaudo del PO (mancava ogni «p»), non da una sonda. Costa pochi secondi e sta prima del gate.
+      - name: Tastiera — le scorciatoie non mangiano il testo
+        run: npm run typing-shortcuts
+
+      - name: Run quality gate (191 Situations, 14 categorie)
+        run: npm run validate-situations
+
+      # [7.554] IL VERDETTO DEL GATE SI LEGGE SENZA SCARICARE NIENTE.
+      #   Il gate falliva in CI e passava in locale, e per giorni nessuno ha saputo QUALE categoria fosse
+      #   rossa: il verdetto viveva solo nel log del passo e nell'artifact da 6 MB. Un guardiano che non si
+      #   riesce a leggere non protegge nessuno. Ora il riepilogo del run porta la tabella delle 14 categorie
+      #   e l'elenco dei fallimenti, visibile dalla pagina del run (e quindi anche da chi legge la mail).
+      - name: Verdetto del gate nel riepilogo (anche quando e' rosso)
+        if: always()
+        run: |
+          {
+            echo "## Quality gate — verdetto"
+            if [ -f out/validate/run-summary.json ]; then
+              node -e '
+                const s = require("./out/validate/run-summary.json");
+                console.log("");
+                console.log("gameVersion **" + s.gameVersion + "** · " + s.total + " Situations · fingerprint `" + s.fingerprint + "`");
+                console.log("");
+                console.log("| | categoria | issue | warn |");
+                console.log("|---|---|---:|---:|");
+                for (const c of s.checks) console.log("| " + (c.pass ? "✅" : "❌") + " | " + c.id + " | " + c.issues + " | " + c.warnings + " |");
+                console.log("");
+                const rotte = s.checks.filter(c => !c.pass).map(c => c.id);
+                console.log(rotte.length ? "**FAIL — " + rotte.join(", ") + "**" : "**PASS**");
+                const f = (s.failures || []).slice(0, 25);
+                if (f.length) { console.log(""); console.log("### I primi " + f.length + " fallimenti"); console.log("```"); for (const x of f) console.log(JSON.stringify(x)); console.log("```"); }
+              '
+            else
+              echo "\`run-summary.json\` **assente**: il gate e' morto prima di scrivere il report (guarda il FATAL nel log del passo)."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Save path GATE-BLIND: esercita la migration reale su save storici sintetici (AC-131..140)
+      - name: Save-compat test (migration)
+        run: npm run save-compat
+
+      # D1 Replay Engine: registra + valida la completezza dei replay (AC-051..055)
+      - name: Replay completeness (D1)
+        run: npm run replay
+
+      - name: Upload report (HTML + screenshot)
+        if: always()  # carica il report anche quando il gate fallisce
+        uses: actions/upload-artifact@v4
+        with:
+          name: situations-validation-report
+          path: tests/visual/out/validate
+          retention-days: 14
+          if-no-files-found: ignore
+
+  # [messa in sicurezza · FASE 5] CRITICAL CAREER TEST SUITE.
+  # L'audit forense ha trovato il buco sistemico: il gate proteggeva benissimo cio' che si VEDE (il
+  # motore 3D delle situazioni) e quasi per niente cio' che si PERDE (salvataggi, calendario, risultati,
+  # classifica). Nessun guardiano di carriera girava in CI, 225 file di test su 280 non avevano nemmeno
+  # uno script npm, e uno era morto da tempo con un import sbagliato senza che nessuno se ne accorgesse.
+  # Questi otto attraversano il runtime vero, rileggono lo stato PERSISTITO e falliscono se la logica
+  # difettosa viene reintrodotta (ognuno porta la sua prova del rosso).
+  # Job SEPARATO: gira in parallelo al gate, cosi' non ne allunga il tempo ne' rischia il timeout.
+  career-critical:
+    name: Critical Career Suite (carriera · calendario · persistenza)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: tests/visual
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati (modelli 3D fuori dal repo pubblico)
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies + Chromium
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+      - name: Critical Career Suite
+        run: npm run career-critical

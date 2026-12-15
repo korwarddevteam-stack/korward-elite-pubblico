@@ -1,0 +1,18 @@
+{
+ "rosso": null,
+ "play": true,
+ "aperta": true,
+ "fine": {
+  "fase": "ended",
+  "motm": true,
+  "figurine": 3
+ },
+ "numeri": "👟 | 47 | Palloni ricevuti | 🎯 | 38/41 | Passaggi riusciti | ⚽ | 0/6 | Tiri in porta | 🛡️ | 1 | Recuperi",
+ "eroeBrain": null,
+ "voci": [
+  true,
+  true,
+  true
+ ],
+ "errori": []
+}

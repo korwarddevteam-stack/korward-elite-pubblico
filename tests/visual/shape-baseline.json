@@ -1,0 +1,14 @@
+{
+ "awayBack_spread": 44.2,
+ "awayBack_slope": -0.136,
+ "awayBack_minGap": 0,
+ "awayBack_pinned": 0.212,
+ "awayMid_spread": 35,
+ "awayMid_slope": -0.071,
+ "awayMid_minGap": 0.15,
+ "awayMid_pinned": 0.078,
+ "homeBack_spread": 47.8,
+ "homeBack_slope": 0.015,
+ "homeBack_minGap": 0.15,
+ "homeBack_pinned": 0.197
+}

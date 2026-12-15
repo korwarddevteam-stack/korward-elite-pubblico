@@ -1,0 +1,218 @@
+name: Trenino del giro — GitHub giudica al push
+# [giro 731, PO-875 — decisione PO 8/12 07:44 «Seconda corsa sullo stesso commit»] I guardiani oltre la capacita' («rimandati») li gioca
+# una SECONDA CORSA di questo workflow, avviata da sola dal job d'esito (workflow_dispatch fase=rimandati sha=<commit>): stessa scelta
+# meno i gia' giudicati sul commit, su min(14, 18 − occupate) macchine; riparte (ondate 2-4) finche' giudica qualcosa. Gli stati vanno
+# sullo STESSO commit e «trenino-giro» li riassume tutti. Logica: tools/giro-671.mjs (posti731, giudicati731, prossima731).
+# Guardiano: npm run giro-731 (rosso CPM_NO_G731=1).
+run-name: "${{ inputs.fase == 'rimandati' && format('Trenino del giro: rimandati (ondata {0}) {1}', inputs.ondata, github.ref_name) || format('Trenino del giro {0}', github.ref_name) }}"
+
+# [giro 671, PO-865 — decisione PO 6/12 00:35 «Il giro pusha, GitHub giudica»]
+# Al push del ramo di un giro (sviluppo/** o claude/**) gira un TRENINO PICCOLO: le righe della mappa toccate dal giro (diff dall'antenato
+# comune con main) + le 17 sentinelle. Logica: tools/giro-671.mjs (scelta del giro 317, posti, stati del commit). Taglio e riepilogo:
+# tests/visual/ci-treno-308.mjs, gli stessi del treno.
+# MACCHINE: al massimo 4 per corsa, e mai dentro i 2 posti riservati (deploy + custode/sveglia, deploy-326 sezione C): il piano conta le
+#   macchine prese dalle altre corse attive e prende min(4, 18 - occupate). Zero posti → non gira niente e lo dichiara.
+# ESITO, una chiamata:  gh api repos/<repo>/commits/<sha>/statuses   → contesti «giro/<guardiano>» + riassunto «trenino-giro».
+#   verde = success · rosso nuovo = failure · rosso noto (ROSSI-DICHIARATI di main) = success «rosso noto» · non giudicato = failure.
+# LA CORSA NON FALLISCE MAI per un guardiano rosso (niente mail «Run failed»): l'esito sta negli stati e nel riepilogo.
+# Niente tag, niente scritture nel repository, niente rilascio: il passo del rilascio resta del treno (verifica-guardiani.yml).
+# Guardiano: npm run giro-671 (rosso CPM_NO_G671=1), e deploy-326 sezione F.
+on:
+  workflow_dispatch:
+    inputs:
+      fase:
+        description: 'prima (scelta intera) o rimandati (solo i non ancora giudicati sul commit)'
+        type: choice
+        options: [prima, rimandati]
+        default: prima
+      ondata:
+        description: 'numero dell ondata della seconda corsa (1-4)'
+        default: '1'
+      sha:
+        description: 'commit da giudicare (seconda corsa: se il ramo ha una punta nuova non gioca niente)'
+        default: ''
+
+permissions:
+  contents: read
+
+# Concorrenza PER RAMO: un push nuovo dello stesso giro annulla la corsa vecchia (giudica solo la punta); giri diversi corrono insieme,
+# ognuno nei suoi posti (tools/giro-671.mjs posti671).
+# [giro 731] la fase sta nel gruppo: la seconda corsa non annulla (e non e' annullata da) la prima.
+concurrency:
+  group: trenino-giro-${{ github.ref }}-${{ inputs.fase || 'prima' }}
+  cancel-in-progress: true
+
+jobs:
+  piano:
+    name: Piano del trenino del giro
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read   # contare le macchine prese dalle altre corse
+    outputs:
+      matrice: ${{ steps.taglio.outputs.matrice }}
+      paralleli: ${{ steps.scelta.outputs.paralleli }}
+      posti: ${{ steps.scelta.outputs.posti }}
+      elenco: ${{ steps.scelta.outputs.elenco }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # antenato comune con main
+      - name: Asset privati (modelli 3D fuori dal repo pubblico)
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Scelta e posti (giro 671)
+        id: scelta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/giro-671.mjs piano --uscita scelta.json --fase "${{ inputs.fase || 'prima' }}" --ondata "${{ inputs.ondata || '1' }}" --sha "${{ inputs.sha || github.sha }}"
+      - name: Taglio in parti (un'ondata sola)
+        id: taglio
+        if: steps.scelta.outputs.posti != '0'
+        working-directory: tests/visual
+        env:
+          CPM_TRENO_ELENCO: ${{ steps.scelta.outputs.elenco }}
+          CPM_TRENO_OBIETTIVO_S: ${{ steps.scelta.outputs.obiettivo_s }}
+          CPM_TRENO_PARALLELI: ${{ steps.scelta.outputs.paralleli }}
+        run: node ci-treno-308.mjs piano
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scelta-giro
+          path: scelta.json
+          retention-days: 14
+
+  guardiani:
+    name: ${{ matrix.nome }}
+    needs: piano
+    if: needs.piano.outputs.posti != '0' && needs.piano.outputs.matrice != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.piano.outputs.paralleli || '1') }}   # [giro 671] min(4, 18 - occupate): tools/giro-671.mjs
+      matrix: ${{ fromJSON(needs.piano.outputs.matrice) }}
+    defaults:
+      run:
+        working-directory: tests/visual
+    env:
+      CPM_CI_PAR: '0'
+      VISION_PROVIDER: none
+      CPM_TRENO_BILANCIO_S: '6600'
+      CPM_JOB_TIMEOUT_MIN: '120'
+      CPM_PARTITA_INTERA: '1'
+    steps:
+      - name: Inizio del job
+        working-directory: ${{ github.workspace }}
+        run: echo "CPM_JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Asset privati (modelli 3D fuori dal repo pubblico)
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze di tests/visual (npm install)
+        run: npm install --no-audit --no-fund
+      - name: Python con numpy e Pillow
+        run: |
+          python3 -c "import numpy, PIL" 2>/dev/null || python3 -m pip install --quiet --user --break-system-packages numpy pillow || sudo apt-get install -y -q python3-numpy python3-pil
+      - name: Chromium (Playwright, nel runner)
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Guardiani di questa parte (esce sempre 0)
+        timeout-minutes: 113
+        env:
+          CPM_PARTE: ${{ matrix.nome }}
+          CPM_ATTESI_S: ${{ matrix.attesi_s }}
+        run: node ci-treno-308.mjs esegui "${{ matrix.guardiani }}"
+      - name: Uscita come artifact
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: giro-parte-${{ matrix.parte }}
+          path: |
+            tests/visual/out/
+            !tests/visual/out/.precompilata-237/
+            !tests/visual/out/**/*.glb
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
+  esito:
+    name: Esito (stati del commit)
+    needs: [piano, guardiani]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      contents: read
+      actions: write    # ricostruire una parte dal log (giro 330) + avviare la seconda corsa coi rimandati (giro 731)
+      statuses: write   # uno stato per guardiano sul commit giudicato
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Asset privati (modelli 3D fuori dal repo pubblico)
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rossi dichiarati di main (non del ramo)
+        run: git show origin/main:docs/governo/ROSSI-DICHIARATI.json > docs/governo/ROSSI-DICHIARATI.json || echo "::warning::ROSSI-DICHIARATI di main non letto, uso quello del ramo"
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: parti
+          pattern: giro-parte-*
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: scelta-giro
+          path: .
+      - name: Riepilogo (ci-treno-308 riunisci)
+        if: needs.piano.outputs.posti != '0'
+        env:
+          CPM_TRENO_MATRICE: ${{ needs.piano.outputs.matrice }}
+          CPM_TRENO_ELENCO: ${{ needs.piano.outputs.elenco }}
+          CPM_TRENO_SHA: ${{ github.sha }}
+          CPM_TRENO_RAMO: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: node tests/visual/ci-treno-308.mjs riunisci parti || true
+      - name: Stati del commit (una chiamata per leggerli)
+        id: stati
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPM_CORSA_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node tools/giro-671.mjs stati --esito parti/esito-treno.json --scelta scelta.json --sha "$GITHUB_SHA" || true   # [giro 731] seconda corsa: = inputs.sha (se il ramo e' andato avanti il piano l'ha dichiarato superato e qui non si scrive niente)
+      - name: Seconda corsa coi rimandati (giro 731)
+        if: steps.stati.outputs.rilancia == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/trenino-giro-671.yml/dispatches" -f ref="${{ github.ref_name }}" -f "inputs[fase]=rimandati" -f "inputs[ondata]=${{ steps.stati.outputs.ondata_prossima }}" -f "inputs[sha]=${{ steps.stati.outputs.sha }}"
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: esito-giro
+          path: |
+            scelta.json
+            parti/riepilogo-totale.json
+            parti/riepilogo-totale.md
+            parti/esito-treno.json
+          if-no-files-found: warn
+          retention-days: 14

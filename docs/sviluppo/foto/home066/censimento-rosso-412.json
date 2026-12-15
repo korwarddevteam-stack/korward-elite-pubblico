@@ -1,0 +1,1418 @@
+{
+ "rosso": true,
+ "larg": 412,
+ "tema": "chiaro",
+ "scenari": [
+  {
+   "nome": "u18-inizio",
+   "riquadri": [
+    {
+     "i": 0,
+     "titolo": "CIO FC CIOCIARO PRIMAVERA Primavera 2 · St. 1 · ",
+     "h": 98,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 1,
+     "titolo": "CORSA ALLA PRIMA SQUADRA Ti giudicano dalla 6ª p",
+     "h": 200,
+     "raggio": "12px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 2,
+     "titolo": "PROSSIMA · PRIMAVERA 2 · 1ª GIORNATA SETT. 1 · T",
+     "h": 398,
+     "raggio": "20px",
+     "fondo": "rgb(97, 66, 17)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 3,
+     "titolo": "STAGIONE 1 · SETTIMANA 1 DI 38 0 PARTITE 0 GOL 0",
+     "h": 133,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 4,
+     "titolo": "66 ATT Probe Home Italia · Attaccante · 17 anni ",
+     "h": 199,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 5,
+     "titolo": "🤝 60/100 Fiducia del mister ⭐ 50/100 Popolarità",
+     "h": 79,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 6,
+     "titolo": "La tua settimana › 📅 Settimana di campionato Si",
+     "h": 192,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 7,
+     "titolo": "Obiettivi della stagione › OBIETTIVI STAGIONE 1 ",
+     "h": 180,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 8,
+     "titolo": "Ultime notizie › 🤵 Marco Gestini segue la tua c",
+     "h": 86,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    }
+   ],
+   "scrollW": 412,
+   "W": 412
+  },
+  {
+   "nome": "pro-inizio",
+   "riquadri": [
+    {
+     "i": 0,
+     "titolo": "CFM CF MADRID Liga Ibérica · St. 4 · Sett. 2/38 ",
+     "h": 98,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 1,
+     "titolo": "⏩ Vai al prossimo momento",
+     "h": 92,
+     "raggio": "12px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 2,
+     "titolo": "PROSSIMA · LIGA IBÉRICA · 2ª GIORNATA SETT. 2 · ",
+     "h": 399,
+     "raggio": "20px",
+     "fondo": "rgb(71, 73, 76)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 3,
+     "titolo": "STAGIONE 4 · SETTIMANA 2 DI 38 1 PARTITE 0 GOL 0",
+     "h": 133,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 4,
+     "titolo": "80 ATT Probe Home Italia · Attaccante · 25 anni ",
+     "h": 199,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 5,
+     "titolo": "🤝 60/100 Fiducia del mister ⭐ 50/100 Popolarità",
+     "h": 79,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 6,
+     "titolo": "La tua storia › ⚔️ Il rivale in casa Il club ha ",
+     "h": 194,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 7,
+     "titolo": "Il progetto del club › 🏛️ Progetto solido Nessu",
+     "h": 196,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 8,
+     "titolo": "Offerta di sponsor · Concessionaria Del Corso › ",
+     "h": 199,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 9,
+     "titolo": "Il tuo procuratore: boutique o global? › IL TUO ",
+     "h": 256,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [
+      "P1 riquadro del procuratore senza la sua figurina"
+     ],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 10,
+     "titolo": "La tua settimana › 📅 Settimana di campionato Si",
+     "h": 376,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 11,
+     "titolo": "🏷️ Mercato Estivo aperto 4 settimane rimanenti",
+     "h": 56,
+     "raggio": "16px",
+     "fondo": "rgb(22, 35, 59)",
+     "viol": [
+      "F1 fondo non neutro rgb(22, 35, 59)"
+     ],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 12,
+     "titolo": "Obiettivi della stagione › OBIETTIVI STAGIONE 4 ",
+     "h": 182,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 13,
+     "titolo": "OBIETTIVI PERSONALI › 🏹 La prima stagione da pr",
+     "h": 141,
+     "raggio": "6px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [
+      "A1 fisarmonica col cappello delle schede (raggio 6), non la Card col momento"
+     ],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 14,
+     "titolo": "Voci di mercato › VOCI DI MERCATO — W.2 🛡️ AT M",
+     "h": 227,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 15,
+     "titolo": "Classifica › CLASSIFICA · W.2/38 1 ATM ATM 3 1gj",
+     "h": 249,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 16,
+     "titolo": "Ultime notizie › 🤵 Marco Gestini segue la tua c",
+     "h": 126,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    }
+   ],
+   "scrollW": 412,
+   "W": 412
+  },
+  {
+   "nome": "pro-meta",
+   "riquadri": [
+    {
+     "i": 0,
+     "titolo": "CFM CF MADRID Liga Ibérica · St. 4 · Sett. 19/38",
+     "h": 98,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 1,
+     "titolo": "⏩ Vai al prossimo momento",
+     "h": 92,
+     "raggio": "12px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 2,
+     "titolo": "PROSSIMA · COPPA NAZIONALE · FINALE SETT. 19 · C",
+     "h": 367,
+     "raggio": "20px",
+     "fondo": "rgb(71, 73, 76)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 3,
+     "titolo": "STAGIONE 4 · SETTIMANA 19 DI 38 18 PARTITE 9 GOL",
+     "h": 133,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 4,
+     "titolo": "80 ATT Probe Home Italia · Attaccante · 25 anni ",
+     "h": 199,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 5,
+     "titolo": "🤝 60/100 Fiducia del mister ⭐ 50/100 Popolarità",
+     "h": 79,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 6,
+     "titolo": "MERCATO INVERNALE APERTO — FINO ALLA SETTIMANA 2",
+     "h": 155,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 7,
+     "titolo": "La tua storia › 🌙 La vigilia della finale La ci",
+     "h": 194,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 8,
+     "titolo": "Il progetto del club › 🌍 A un passo dall'Europa",
+     "h": 176,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 9,
+     "titolo": "Offerta di sponsor · Concessionaria Del Corso › ",
+     "h": 199,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 10,
+     "titolo": "Il tuo procuratore: boutique o global? › IL TUO ",
+     "h": 256,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [
+      "P1 riquadro del procuratore senza la sua figurina"
+     ],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 11,
+     "titolo": "È arrivato uno che gioca nel tuo ruolo › ⏳ NEL P",
+     "h": 252,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 12,
+     "titolo": "Il mondo fuori › 👀 C'era il CT, in tribuna Lo s",
+     "h": 228,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 13,
+     "titolo": "🎯 La corsa al capocannoniere › LA CORSA AL CAPO",
+     "h": 279,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 14,
+     "titolo": "La tua settimana › 🏆 La settimana della FINALE ",
+     "h": 465,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 15,
+     "titolo": "Duello capocannoniere › #17 Luca Moreau GIR 10 #",
+     "h": 140,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 16,
+     "titolo": "📢 Sei in lista cessioni 5 settimane rimanenti R",
+     "h": 76,
+     "raggio": "16px",
+     "fondo": "rgb(42, 31, 12)",
+     "viol": [
+      "F1 fondo non neutro rgb(42, 31, 12)"
+     ],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 17,
+     "titolo": "Obiettivi della stagione › OBIETTIVI STAGIONE 4 ",
+     "h": 182,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 18,
+     "titolo": "OBIETTIVI PERSONALI › 🏹 La prima stagione da pr",
+     "h": 141,
+     "raggio": "6px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [
+      "A1 fisarmonica col cappello delle schede (raggio 6), non la Card col momento"
+     ],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 19,
+     "titolo": "Voci di mercato › VOCI DI MERCATO — W.19 📋 Sei ",
+     "h": 130,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 20,
+     "titolo": "Ultime notizie › 🤵 Marco Gestini segue la tua c",
+     "h": 86,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    }
+   ],
+   "scrollW": 412,
+   "W": 412
+  },
+  {
+   "nome": "pro-fine",
+   "riquadri": [
+    {
+     "i": 0,
+     "titolo": "CFM CF MADRID Liga Ibérica · St. 4 · Sett. 36/38",
+     "h": 98,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 1,
+     "titolo": "⏩ Vai al prossimo momento",
+     "h": 92,
+     "raggio": "12px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 2,
+     "titolo": "PROSSIMA · LIGA IBÉRICA · 32ª GIORNATA SETT. 36 ",
+     "h": 399,
+     "raggio": "20px",
+     "fondo": "rgb(71, 73, 76)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 3,
+     "titolo": "STAGIONE 4 · SETTIMANA 36 DI 38 33 PARTITE 17 GO",
+     "h": 133,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 4,
+     "titolo": "80 ATT Probe Home Italia · Attaccante · 25 anni ",
+     "h": 199,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 5,
+     "titolo": "🤝 60/100 Fiducia del mister ⭐ 50/100 Popolarità",
+     "h": 79,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 6,
+     "titolo": "Il progetto del club › 🌍 A un passo dall'Europa",
+     "h": 176,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 7,
+     "titolo": "Offerta di sponsor · Concessionaria Del Corso › ",
+     "h": 199,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 8,
+     "titolo": "❤️ Vita privata › Qualcuno in tribuna Sofia era ",
+     "h": 196,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 9,
+     "titolo": "Il tuo procuratore: boutique o global? › IL TUO ",
+     "h": 256,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [
+      "P1 riquadro del procuratore senza la sua figurina"
+     ],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 10,
+     "titolo": "È arrivato uno che gioca nel tuo ruolo › ⏳ NEL P",
+     "h": 252,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 11,
+     "titolo": "Il mondo fuori › 🎙️ Alessandro Müller parla di ",
+     "h": 228,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 12,
+     "titolo": "La tua settimana › 📅 Settimana di campionato Si",
+     "h": 468,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 13,
+     "titolo": "Duello capocannoniere › #17 Luca Gomez MAD 19 #1",
+     "h": 140,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 14,
+     "titolo": "Obiettivi della stagione › OBIETTIVI STAGIONE 4 ",
+     "h": 185,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 15,
+     "titolo": "OBIETTIVI PERSONALI › ✅ La prima stagione da pro",
+     "h": 143,
+     "raggio": "6px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [
+      "A1 fisarmonica col cappello delle schede (raggio 6), non la Card col momento"
+     ],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 16,
+     "titolo": "Notizie della settimana › 📊 CF Madrid al 2° pos",
+     "h": 171,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 17,
+     "titolo": "Voci di mercato › VOCI DI MERCATO — W.36 🔥 I bo",
+     "h": 227,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 18,
+     "titolo": "Classifica › CLASSIFICA · W.36/38 1 CAT CAT 77 3",
+     "h": 249,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 19,
+     "titolo": "Ultime notizie › 🤵 Marco Gestini segue la tua c",
+     "h": 318,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    }
+   ],
+   "scrollW": 412,
+   "W": 412
+  },
+  {
+   "nome": "pro-infortunato",
+   "riquadri": [
+    {
+     "i": 0,
+     "titolo": "CFM CF MADRID Liga Ibérica · St. 4 · Sett. 12/38",
+     "h": 98,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 1,
+     "titolo": "⏩ Vai al prossimo momento",
+     "h": 92,
+     "raggio": "12px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 2,
+     "titolo": "PROSSIMA · LIGA IBÉRICA · 11ª GIORNATA SETT. 12 ",
+     "h": 399,
+     "raggio": "20px",
+     "fondo": "rgb(71, 73, 76)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 3,
+     "titolo": "STAGIONE 4 · SETTIMANA 12 DI 38 18 PARTITE 9 GOL",
+     "h": 133,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 4,
+     "titolo": "80 ATT Probe Home Italia · Attaccante · 25 anni ",
+     "h": 199,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 5,
+     "titolo": "🤝 60/100 Fiducia del mister ⭐ 50/100 Popolarità",
+     "h": 79,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 6,
+     "titolo": "Il progetto del club › 🌍 A un passo dall'Europa",
+     "h": 176,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 7,
+     "titolo": "Offerta di sponsor · Concessionaria Del Corso › ",
+     "h": 199,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 8,
+     "titolo": "❤️ Vita privata › Qualcuno in tribuna Sofia era ",
+     "h": 196,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 9,
+     "titolo": "Il tuo procuratore: boutique o global? › IL TUO ",
+     "h": 256,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [
+      "P1 riquadro del procuratore senza la sua figurina"
+     ],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 10,
+     "titolo": "È arrivato uno che gioca nel tuo ruolo › ⏳ NEL P",
+     "h": 252,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 11,
+     "titolo": "Il mondo fuori › 🎙️ Alessandro Müller parla di ",
+     "h": 228,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 12,
+     "titolo": "La tua settimana › 📅 Settimana di campionato Si",
+     "h": 468,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 13,
+     "titolo": "Duello capocannoniere › 🔥 SORPASSO #1 Diego Nie",
+     "h": 160,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 14,
+     "titolo": "🟠 Stiramento muscolare 🟠 Medio ⏳ 3 settimane r",
+     "h": 173,
+     "raggio": "16px",
+     "fondo": "rgb(44, 21, 24)",
+     "viol": [
+      "F1 fondo non neutro rgb(44, 21, 24)"
+     ],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 15,
+     "titolo": "Obiettivi della stagione › OBIETTIVI STAGIONE 4 ",
+     "h": 182,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 16,
+     "titolo": "OBIETTIVI PERSONALI › 🏹 La prima stagione da pr",
+     "h": 141,
+     "raggio": "6px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [
+      "A1 fisarmonica col cappello delle schede (raggio 6), non la Card col momento"
+     ],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 17,
+     "titolo": "Notizie della settimana › 📉 Momento nero per FC",
+     "h": 171,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 18,
+     "titolo": "Voci di mercato › VOCI DI MERCATO — W.12 💼 FC G",
+     "h": 227,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 19,
+     "titolo": "Classifica › CLASSIFICA · W.12/38 1 CAT CAT 25 1",
+     "h": 249,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 20,
+     "titolo": "Ultime notizie › 🤵 Marco Gestini segue la tua c",
+     "h": 190,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    }
+   ],
+   "scrollW": 412,
+   "W": 412
+  },
+  {
+   "nome": "pro-svincolato",
+   "riquadri": [
+    {
+     "i": 0,
+     "titolo": "⛔ Sei svincolato: senza contratto non giochi. Ri",
+     "h": 58,
+     "raggio": "12px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 1,
+     "titolo": "CFM CF MADRID Liga Ibérica · St. 4 · Sett. 23/38",
+     "h": 98,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 2,
+     "titolo": "⏩ Vai al prossimo momento prima trova una squadr",
+     "h": 112,
+     "raggio": "12px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 3,
+     "titolo": "PROSSIMA · LIGA IBÉRICA · 21ª GIORNATA SETT. 23 ",
+     "h": 399,
+     "raggio": "20px",
+     "fondo": "rgb(71, 73, 76)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 4,
+     "titolo": "STAGIONE 4 · SETTIMANA 23 DI 38 18 PARTITE 9 GOL",
+     "h": 133,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 5,
+     "titolo": "80 ATT Probe Home Italia · Attaccante · 25 anni ",
+     "h": 199,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 6,
+     "titolo": "🤝 60/100 Fiducia del mister ⭐ 50/100 Popolarità",
+     "h": 79,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 7,
+     "titolo": "Il progetto del club › 🌍 A un passo dall'Europa",
+     "h": 176,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 8,
+     "titolo": "Offerta di sponsor · Concessionaria Del Corso › ",
+     "h": 199,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 9,
+     "titolo": "Il tuo procuratore: boutique o global? › IL TUO ",
+     "h": 256,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [
+      "P1 riquadro del procuratore senza la sua figurina"
+     ],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 10,
+     "titolo": "È arrivato uno che gioca nel tuo ruolo › ⏳ NEL P",
+     "h": 252,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 11,
+     "titolo": "Il mondo fuori › 🎙️ Alessandro Müller parla di ",
+     "h": 207,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 12,
+     "titolo": "🎯 La corsa al capocannoniere › LA CORSA AL CAPO",
+     "h": 279,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 13,
+     "titolo": "La tua settimana › 📅 Settimana di campionato Si",
+     "h": 468,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 14,
+     "titolo": "Duello capocannoniere › #17 Luca Gomez MAD 12 #1",
+     "h": 140,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 15,
+     "titolo": "📋 Contratto scaduto — sei svincolato Rinnova co",
+     "h": 164,
+     "raggio": "16px",
+     "fondo": "rgb(42, 31, 12)",
+     "viol": [
+      "F1 fondo non neutro rgb(42, 31, 12)"
+     ],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 16,
+     "titolo": "🏷️ Mercato Invernale aperto 1 settimana rimanen",
+     "h": 56,
+     "raggio": "16px",
+     "fondo": "rgb(22, 35, 59)",
+     "viol": [
+      "F1 fondo non neutro rgb(22, 35, 59)"
+     ],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 17,
+     "titolo": "Obiettivi della stagione › OBIETTIVI STAGIONE 4 ",
+     "h": 182,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 18,
+     "titolo": "OBIETTIVI PERSONALI › 🏹 La prima stagione da pr",
+     "h": 141,
+     "raggio": "6px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [
+      "A1 fisarmonica col cappello delle schede (raggio 6), non la Card col momento"
+     ],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 19,
+     "titolo": "Notizie della settimana › ⚽ Miglior attacco dell",
+     "h": 171,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 20,
+     "titolo": "Voci di mercato › VOCI DI MERCATO — W.23 🔥 I bo",
+     "h": 227,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 21,
+     "titolo": "Classifica › CLASSIFICA · W.23/38 1 CAT CAT 51 2",
+     "h": 249,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 22,
+     "titolo": "Ultime notizie › 🤵 Marco Gestini segue la tua c",
+     "h": 294,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    }
+   ],
+   "scrollW": 412,
+   "W": 412
+  },
+  {
+   "nome": "pro-record",
+   "riquadri": [
+    {
+     "i": 0,
+     "titolo": "CFM CF MADRID Liga Ibérica · St. 4 · Sett. 30/38",
+     "h": 98,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 1,
+     "titolo": "⏩ Vai al prossimo momento",
+     "h": 92,
+     "raggio": "12px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 2,
+     "titolo": "PROSSIMA · LIGA IBÉRICA · 27ª GIORNATA SETT. 30 ",
+     "h": 446,
+     "raggio": "20px",
+     "fondo": "rgb(71, 73, 76)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 3,
+     "titolo": "STAGIONE 4 · SETTIMANA 30 DI 38 26 PARTITE 34 GO",
+     "h": 208,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 4,
+     "titolo": "80 ATT Probe Home Italia · Attaccante · 25 anni ",
+     "h": 199,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 5,
+     "titolo": "🤝 60/100 Fiducia del mister ⭐ 50/100 Popolarità",
+     "h": 79,
+     "raggio": "0px",
+     "fondo": "rgba(0, 0, 0, 0)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 6,
+     "titolo": "LO SPOGLIATOIO 🔥 L'asse con Sergio Blanco La sq",
+     "h": 178,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": false
+    },
+    {
+     "i": 7,
+     "titolo": "Il progetto del club › 🌍 A un passo dall'Europa",
+     "h": 176,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 8,
+     "titolo": "Offerta di sponsor · Concessionaria Del Corso › ",
+     "h": 199,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 9,
+     "titolo": "Il tuo procuratore: boutique o global? › IL TUO ",
+     "h": 256,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [
+      "P1 riquadro del procuratore senza la sua figurina"
+     ],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 10,
+     "titolo": "È arrivato uno che gioca nel tuo ruolo › ⏳ NEL P",
+     "h": 252,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 11,
+     "titolo": "Il mondo fuori › 🎙️ Alessandro Müller parla di ",
+     "h": 228,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 12,
+     "titolo": "🎯 La corsa al capocannoniere › LA CORSA AL CAPO",
+     "h": 279,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 13,
+     "titolo": "La tua settimana › 📅 Settimana di campionato Si",
+     "h": 546,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 14,
+     "titolo": "Duello capocannoniere › #1 ★ Probe Home CFM 34 #",
+     "h": 140,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 15,
+     "titolo": "Obiettivi della stagione › OBIETTIVI STAGIONE 4 ",
+     "h": 185,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 16,
+     "titolo": "OBIETTIVI PERSONALI › ✅ La prima stagione da pro",
+     "h": 145,
+     "raggio": "6px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [
+      "A1 fisarmonica col cappello delle schede (raggio 6), non la Card col momento"
+     ],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 17,
+     "titolo": "Notizie della settimana › 📉 Momento nero per FC",
+     "h": 171,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 18,
+     "titolo": "Voci di mercato › VOCI DI MERCATO — W.30 💼 FC I",
+     "h": 227,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 19,
+     "titolo": "Classifica › CLASSIFICA · W.30/38 1 CAT CAT 66 2",
+     "h": 249,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    },
+    {
+     "i": 20,
+     "titolo": "Ultime notizie › 🤵 Marco Gestini segue la tua c",
+     "h": 286,
+     "raggio": "16px",
+     "fondo": "rgb(26, 30, 39)",
+     "viol": [],
+     "figurine": 0,
+     "fisarmonica": true
+    }
+   ],
+   "scrollW": 412,
+   "W": 412
+  }
+ ],
+ "errori": [],
+ "esito": "ROSSO",
+ "totali": {
+  "riquadri": 132,
+  "fuoriStandard": 17,
+  "scenari": 7,
+  "sforamentoPagina": []
+ }
+}

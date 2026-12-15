@@ -1,0 +1,158 @@
+{
+ "salvato": null,
+ "eroe": {
+  "registro": {
+   "nome": "Luca Brain",
+   "volto": null,
+   "avatarId": 5,
+   "ruolo": "Attaccante",
+   "col": "#dc2626",
+   "col2": "#111111",
+   "club": "AC Milanello"
+  },
+  "id": 28,
+  "candidati": [
+   28,
+   47,
+   105,
+   107,
+   163,
+   249
+  ]
+ },
+ "dashboard": [
+  {
+   "tipo": "giocatore",
+   "nome": "Luca Brain",
+   "src": "lotto-01/volto-0028.webp",
+   "w": 35,
+   "h": 48
+  }
+ ],
+ "completa": {
+  "testo": "KORWARD | Luca | BRAIN | ATTACCANTE | 183 cm · 77 kg",
+  "larga": 260,
+  "alta": 364,
+  "piena": true,
+  "sfondo": "rgba(0, 0, 0, 0)"
+ },
+ "misterEta": {
+  "uominiSu40": 40,
+  "giornalisteConVolto": 20,
+  "giornalisteDonne": 20,
+  "n": 40,
+  "min": 52,
+  "mediana": 53,
+  "max": 58
+ },
+ "club": [
+  {
+   "tipo": "giocatore",
+   "nome": "Luca Brain",
+   "src": "lotto-01/volto-0028.webp",
+   "w": 35,
+   "h": 48
+  }
+ ],
+ "intervista": [
+  {
+   "tipo": "giocatore",
+   "nome": "Luca Brain",
+   "src": "lotto-01/volto-0028.webp",
+   "w": 35,
+   "h": 48
+  },
+  {
+   "tipo": "giornalista",
+   "nome": "Marco Ferretti",
+   "src": "lotto-05/volto-0501.webp",
+   "w": 28,
+   "h": 39
+  }
+ ],
+ "anteprime": {
+  "mini": [
+   {
+    "larg": 41,
+    "quotaFoto": 0.88
+   },
+   {
+    "larg": 32,
+    "quotaFoto": 0.85
+   }
+  ],
+  "immagini": [
+   {
+    "src": "lotto-01/volto-0028.webp",
+    "ok": true
+   },
+   {
+    "src": "lotto-09/volto-0901.webp",
+    "ok": true
+   },
+   {
+    "src": "lotto-02/volto-0204.webp",
+    "ok": true
+   },
+   {
+    "src": "lotto-04/volto-0359.webp",
+    "ok": true
+   },
+   {
+    "src": "lotto-09/volto-0904.webp",
+    "ok": true
+   },
+   {
+    "src": "lotto-10/volto-0977.webp",
+    "ok": true
+   },
+   {
+    "src": "lotto-09/volto-0901.webp",
+    "ok": true
+   },
+   {
+    "src": "lotto-03/volto-0263.webp",
+    "ok": true
+   },
+   {
+    "src": "lotto-03/volto-0263.webp",
+    "ok": true
+   }
+  ],
+  "testo": {
+   "figurine": 9,
+   "righe": 16,
+   "fuori": 0,
+   "tronchi": 0,
+   "sottoGli11": 0
+  }
+ },
+ "scena": {
+  "chiavi": [
+   "Compagno 3",
+   "Compagno 20"
+  ],
+  "dentro": [
+   "lotto-01/volto-0089.webp",
+   "lotto-01/volto-0091.webp"
+  ],
+  "fuori": [
+   "lotto-01/volto-0089.webp",
+   "lotto-01/volto-0089.webp"
+  ],
+  "giornalistaImmagini": 0
+ },
+ "dopoRicarica": 28,
+ "stabile": true,
+ "riservato": {
+  "eroe": 28,
+  "collisioni": 0
+ },
+ "richiestePortraits": {
+  "totale": 17,
+  "uniche": 12,
+  "indice": 2,
+  "manifest": 0
+ },
+ "errori": []
+}
