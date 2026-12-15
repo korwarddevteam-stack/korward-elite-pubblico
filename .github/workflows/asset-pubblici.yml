@@ -1,0 +1,36 @@
+# Asset privati (15/12/2026): il repo pubblico non deve mai contenere modelli 3D di terzi (regola: tools/asset-privati.mjs).
+# Al push e sulle pull request: guardiano statico (nessun token). A mano: prova anche il recupero dal repo privato degli asset.
+name: Asset pubblici
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Nessun modello di terzi nel repo
+        run: node tools/asset-privati.mjs controlla
+      - name: Prova del rosso
+        run: |
+          if CPM_ROSSO_ASSET=1 node tools/asset-privati.mjs controlla; then echo "::error::il guardiano non vede il file finto"; exit 1; fi
+  recupero:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Asset privati (modelli 3D fuori dal repo pubblico)
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - name: Il checkout resta pulito (i modelli sono ignorati da git)
+        run: test -z "$(git status --porcelain)" && node tools/asset-privati.mjs controlla
