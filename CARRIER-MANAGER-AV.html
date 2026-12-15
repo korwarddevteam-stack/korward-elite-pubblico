@@ -62239,12 +62239,19 @@ function BordoCampo876({compito=null,club=null,coachName="mister",onOk=null}){
    vicina di 0,25); l'eroe applaude (niente selfie); ogni corpo ha i piedi a terra a ogni fotogramma (suola della posa ferma misurata al
    montaggio); il piazzale ha bandiere del club, il tavolino del pennarello e il cartello «AUTOGRAFI». Testimone __CPM_AUT883._mis().
    Guardiano npm run autografi-991, rosso window.__CPM_NO_G991 (= com'era). */
+/* [giro 1023 · PO-1212, Antonio 15/12 22:46 «Gli autografi con i bambini sono terribili, cambia completamente le scene...con adulti e
+   tifosi in generale senza mettersi in fila. Rivedila seriamente»] la scena non e' piu' una fila di bambini: all'uscita del centro sportivo
+   un CAPANNELLO di tifosi adulti (1,64-1,86 m, la stessa scala dell'eroe) gli sta intorno, in tuta coi colori del club o colori qualunque,
+   meta' con la sciarpa del club al collo, tre col telefono in mano che filmano; l'eroe firma a quello davanti. Poi tutti stretti intorno a
+   lui per la foto ricordo, alla sua stessa profondita' (nessuno davanti piu' vicino di 0,25 alla camera). Niente transenna, niente fila,
+   niente maglie da calcio. Rosso window.__CPM_NO_G1023 = la scena del giro 991 (bambini in fila). Guardiano npm run autografi-1023. */
+function _g1023(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1023);}catch(_e){return true;}}
 function _g991(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G991);}catch(_e){return true;}}
 function _g883(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G883);}catch(_e){return true;}}
 const DURATA883=10000,FASE883=4600,FLASH883=6500;
 /* compensazione MISURATA col guardiano autografi-883 (viso reso contro figurina, nel primo tempo): l'eroe come le scene di giorno del 863;
    i bambini, girati verso l'eroe e lontano dalla luce principale, rendevano 0,81 della figurina su tutti e tre i canali (sei su sei) */
-Object.assign(RESA240,{'autografi-883':{eroe:[1.45,1.08,0.93],bambino:[1.78,1.33,1.16]}});
+Object.assign(RESA240,{'autografi-883':_g1023()?{eroe:[1.4,0.95,0.8],bambino:[1.78,1.33,1.16],tifoso:[1.74,1.17,0.98]}:{eroe:[1.45,1.08,0.93],bambino:[1.78,1.33,1.16]}});/* [giro 1023] rimisurata col capannello: tifosi e eroe rendevano G/B 13-20% sopra la figurina */
 function gradinoPop883(v){try{const s=(typeof GRADINI235!=='undefined'&&GRADINI235.popolarita&&GRADINI235.popolarita.s)||[20,40,60,80];const x=Math.round(+v||0);return 1+s.filter(t=>x>=t).length;}catch(_e){return 1;}}
 function parolaPop883(n){try{return GRADINI235.popolarita.p[n-1]||"";}catch(_e){return "";}}
 /* {init:n} = prima volta su questo salvataggio (si registra il gradino, niente scena) · {scena:n} = gradino nuovo · null = niente */
@@ -62292,20 +62299,21 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     {const ferro=new T.MeshStandardMaterial({color:0x2b2f36,roughness:0.5,metalness:0.6});for(let i=0;i<14;i++){const s=new T.Mesh(new T.CylinderGeometry(0.02,0.02,1.9,6),ferro);s.position.set(-4.2+i*0.17,0.95,-4.6);scene.add(s);}
       const tr=new T.Mesh(new T.BoxGeometry(2.4,0.06,0.04),ferro);tr.position.set(-3.1,1.85,-4.6);scene.add(tr);}
     /* la transenna che tiene la fila (dietro ai bambini): pannelli grigi coi piedi */
-    {const met=new T.MeshStandardMaterial({color:0xb7bcc4,roughness:0.45,metalness:0.6});for(let s=0;s<3;s++){const g=new T.Group();g.position.set(1.75+s*1.21,0,-0.4-s*1.65);g.rotation.y=0.938;scene.add(g);/* lungo la fila, sul suo lato destro */
+    if(!_g1023()){const met=new T.MeshStandardMaterial({color:0xb7bcc4,roughness:0.45,metalness:0.6});for(let s=0;s<3;s++){const g=new T.Group();g.position.set(1.75+s*1.21,0,-0.4-s*1.65);g.rotation.y=0.938;scene.add(g);/* lungo la fila, sul suo lato destro */
       [0.05,1.05].forEach(y=>{const b=new T.Mesh(new T.CylinderGeometry(0.022,0.022,2.0,6),met);b.rotation.z=Math.PI/2;b.position.y=y;g.add(b);});
       for(let k=0;k<9;k++){const v=new T.Mesh(new T.CylinderGeometry(0.012,0.012,1.0,5),met);v.position.set(-0.96+k*0.24,0.55,0);g.add(v);}
       [-0.98,0.98].forEach(x=>{const p=new T.Mesh(new T.BoxGeometry(0.06,0.04,0.55),met);p.position.set(x,0.02,0);g.add(p);});}}
-    const tavolo991=[];/* il tavolino del pennarello: nella foto di gruppo si toglie (starebbe davanti ai bambini) */
+    const tavolo991=[];/* [giro 1023] nel capannello il tavolino non c'e' (si sta in piedi intorno all'eroe) *//* il tavolino del pennarello: nella foto di gruppo si toglie (starebbe davanti ai bambini) */
     if(_g991()){/* [giro 991 · PO-1191] il piazzale vestito: bandiere del club ai lati del cancello, il cartello della fila, il tavolino coi fogli */
       [-6.6,-5.4,6.6,7.8].forEach((x,i)=>{box(0.06,3.2,0.06,0x9aa0a8,x,1.6,-4.2,{metalness:0.6,roughness:0.4});const f=new T.Mesh(new T.PlaneGeometry(0.9,1.4),new T.MeshStandardMaterial({color:i%2?awayHex:homeHex,roughness:0.9,side:T.DoubleSide}));f.position.set(x+0.48,2.55,-4.2);scene.add(f);});
       const cart=testo("AUTOGRAFI ✍",1.5,0.42,awayHex,homeHex);cart.position.set(4.95,1.35,-3.1);cart.rotation.y=-0.5;scene.add(cart);box(0.05,1.15,0.05,0x9aa0a8,4.95,0.58,-3.13);
       tavolo991.push(box(0.9,0.05,0.55,0xf2efe8,-0.95,0.74,0.95));[[-1.35,0.75],[-0.55,0.75],[-1.35,1.15],[-0.55,1.15]].forEach(q=>tavolo991.push(box(0.04,0.72,0.04,0x6d7279,q[0],0.36,q[1])));
       for(let i=0;i<5;i++){const fo=new T.Mesh(new T.PlaneGeometry(0.21,0.29),new T.MeshStandardMaterial({color:0xffffff,roughness:0.9}));fo.rotation.x=-Math.PI/2;fo.rotation.z=(i-2)*0.25;fo.position.set(-1.2+i*0.12,0.77,0.95+(i%2)*0.06);scene.add(fo);tavolo991.push(fo);}
       [[-8.5,0.5],[8.8,0.2],[-8,-2.5],[9.4,-2.8]].forEach(q=>{box(0.6,0.5,0.6,0x7a5a3c,q[0],0.25,q[1]);const c=new T.Mesh(new T.SphereGeometry(0.5,10,8),new T.MeshStandardMaterial({color:0x3b7a34,roughness:1}));c.position.set(q[0],0.85,q[1]);scene.add(c);});}
+    if(_g1023())tavolo991.forEach(m=>{m.visible=false;});
     for(let i=0;i<12;i++){const a=new T.Mesh(new T.ConeGeometry(1.3,4.0,7),new T.MeshStandardMaterial({color:[0x2c6a2e,0x356f33,0x24572a][i%3],roughness:1}));a.position.set(i<6?-15+i*1.6:9+(i-6)*1.7,2.0,-9-R(40+i)*3);scene.add(a);}
     /* ── la regia: fila (camera di lato, l'eroe a sinistra e la fila che va a destra) poi foto (camera davanti al gruppo, come il fotografo) ── */
-    const CAM=_g991()?{fila:{a:[-1.7,1.5,5.4],b:[-1.25,1.45,4.6],g:[1.0,1.15,-1.5]},foto:{a:[0,1.3,7.0],b:[0,1.25,6.3],g:[0,0.95,0]}}:{fila:{a:[-1.7,1.7,5.4],b:[-1.25,1.6,4.6],g:[1.2,0.95,-1.5]},foto:{a:[0,1.45,6.6],b:[0,1.4,5.7],g:[0,1.05,0]}};
+    const CAM=_g1023()?{fila:{a:[1.0,1.8,6.6],b:[0.7,1.72,5.9],g:[0,1.1,-0.35]},foto:{a:[0,1.45,5.8],b:[0,1.4,5.1],g:[0,1.15,0]}}:_g991()?{fila:{a:[-1.7,1.5,5.4],b:[-1.25,1.45,4.6],g:[1.0,1.15,-1.5]},foto:{a:[0,1.3,7.0],b:[0,1.25,6.3],g:[0,0.95,0]}}:{fila:{a:[-1.7,1.7,5.4],b:[-1.25,1.6,4.6],g:[1.2,0.95,-1.5]},foto:{a:[0,1.45,6.6],b:[0,1.4,5.7],g:[0,1.05,0]}};
     /* ── i corpi ── */
     const uomini=[];let eroe=null;const bimbi=[];const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
     const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null):Promise.resolve(null);
@@ -62326,6 +62334,29 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const PIEDI=['foot_l','foot_r','ball_l','ball_r'],_vP=new T.Vector3();
     const piedi=(u)=>{if(!u.pi){u.pi=[];u.av.traverse(o=>{if(o.isBone&&PIEDI.indexOf(o.name)>=0)u.pi.push(o);});}u.av.updateMatrixWorld(true);let m=Infinity;for(const o of u.pi){o.getWorldPosition(_vP);m=Math.min(m,_vP.y);}return m===Infinity?null:m-u.av.position.y;};
     const aTerra=(u)=>{if(u.suola==null)return;const m=piedi(u);if(m!=null)u.av.position.y=u.suola-m;};
+    /* [giro 1023] il capannello: P1023 = dove stanno mentre l'eroe firma (intorno a lui, mai in fila; il primo e' quello che riceve l'autografo),
+       F1023 = la foto ricordo stretti intorno a lui; TEL1023 = chi ha il telefono in mano (filma, poi il selfie di gruppo) */
+    const P1023=[[0.78,0.6],[-0.78,0.62],[1.12,0.12],[-1.18,-0.05],[0.52,-0.62],[-0.42,-0.78],[1.5,-0.72],[-1.52,-0.82]];
+    const F1023=[[-0.56,0.22],[0.56,0.22],[-1.08,0.02],[1.08,0.02],[-0.32,-0.46],[0.34,-0.48],[-0.86,-0.52],[0.9,-0.54]];
+    const CL1023=['rohr-clapping-and-agree','rohr-standing-clapping','rohr-fist-up-cheering','rohr-clapping-and-agree','rohr-clap-twice-hand-up','rohr-fist-up-cheering','rohr-standing-clapping','rohr-fist-up-cheering'];/* niente selfie: la clip piega e torce il busto */
+    const FE1023=['rohr-standing-clapping','rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-standing-clapping','rohr-clap-twice-hand-up','rohr-fist-up-cheering','rohr-clapping-hands-up','rohr-fist-up-cheering'],TEL1023=[2,5,7];/* i telefoni alzati nel pugno */
+    const TUTA1023=[homeHex,'#1f3a5f','#3b3b46',awayHex,'#7a1f2b','#2f4f3a',homeHex,'#8a6d3b'];
+    const attacca=(av,osso,mesh,pos)=>{try{let b=null;av.traverse(o=>{if(!b&&o.isBone&&o.name===osso)b=o;});if(!b)return false;av.updateMatrixWorld(true);const ws=new T.Vector3();b.getWorldScale(ws);
+      mesh.scale.set(mesh.scale.x/(ws.x||1),mesh.scale.y/(ws.y||1),mesh.scale.z/(ws.z||1));mesh.position.set(pos[0]/(ws.x||1),pos[1]/(ws.y||1),pos[2]/(ws.z||1));b.add(mesh);return true;}catch(_e){return false;}};
+    const tifosi1023=(pkg)=>{stato.vestiti=[];stato.sciarpe=0;stato.telefoni=0;
+      for(let i=0;i<P1023.length;i++){const col=TUTA1023[(i+seme)%TUTA1023.length],alt=1.64+R(60+i)*0.22;
+        const b=corpoCG23(pkg,{shirt:col,shorts:col,socks:col,altezza:alt});if(!b)continue;
+        try{if(K){K._applyHyperKit(b,{shirt:col,shorts:col,socks:col,shoes:'#24262b',pattern:'solid'},null);if(K._vesti573)K._vesti573(b,'tuta',{shirt:col,c2:'#f2f2f2'});}}catch(_e){}
+        try{cgCorporatura(b,{girth:0.96+R(65+i)*0.1});}catch(_e){}
+        stato.maglie.push(null);stato.vestiti.push({tuta:col});
+        const fb=(typeof figurina240==='function')?figurina240(b,'tifoso1023|'+seme+'|'+(i%6),'autografi-883','tifoso'):null;if(fb)stato.figBambini++;
+        else{try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('autografi1023/'+seme+'/'+i)):null;if(ap)cgCapelli142(b,ap);}catch(_e){}b.userData.chi240={nome:null,ruolo:'tifoso'};}
+        if(i%2===0){/* la sciarpa del club: un anello al collo e i due capi che pendono sul petto */
+          const g=new T.Group();const sc=new T.Mesh(new T.TorusGeometry(0.075,0.028,6,16),new T.MeshStandardMaterial({color:homeHex,roughness:0.95}));sc.rotation.x=Math.PI/2;g.add(sc);
+          [-0.045,0.045].forEach((x,k)=>{const c=new T.Mesh(new T.BoxGeometry(0.06,0.3,0.018),new T.MeshStandardMaterial({color:k?awayHex:homeHex,roughness:0.95}));c.position.set(x,-0.17,0.075);g.add(c);});
+          if(attacca(b,'neck_01',g,[0,0,0]))stato.sciarpe++;g.userData.sciarpa1023=true;}
+        if(TEL1023.indexOf(i)>=0){const tel=new T.Mesh(new T.BoxGeometry(0.075,0.15,0.012),new T.MeshStandardMaterial({color:0x15171c,roughness:0.35,metalness:0.4}));if(attacca(b,'hand_r',tel,[0,0.09,0.03]))stato.telefoni++;}
+        const f=P1023[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.3-f[1]),CL1023[i],0.75+R(70+i)*0.3,R(80+i)*2);u.i=i;bimbi.push(u);}};
     const ATTESA=['idle','idle','idle','idle','idle','idle']/* in fila si aspetta fermi (le clip d'attesa con le braccia alzavano il viso verso la luce: pelle bimodale 0,81 / 1,2) */,FESTA=['rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-pointing-up-cheering','rohr-hands-up-swaying','rohr-clapping-hands-up','rohr-fist-up-cheering'];
     Promise.all([_pr,_pr2,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg,rohr])=>{if(!pkg||!alive)return;
       clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr&&(rohr.animations||[]).find(c=>c&&c.name===n))||null;
@@ -62335,10 +62366,11 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
         try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
         const fg=(typeof figurina240==='function')?figurina240(av,nome||'eroe','autografi-883','eroe'):null;stato.figurina=!!fg;
         if(!fg){try{const a2=(typeof AVATARS!=='undefined')&&AVATARS[((avatarId|0)%AVATARS.length+AVATARS.length)%AVATARS.length];if(a2)cgCapelli142(av,{hair:a2.hair,skin:a2.skin});}catch(_e){}}
-        eroe=metti(av,0,0.45,Math.atan2(0.75,-0.6),'rohr-clapping-and-agree',0.55,0);stato.clipEroe.push(eroe.clip);
+        eroe=_g1023()?metti(av,0,0.3,Math.atan2(P1023[0][0],P1023[0][1]-0.3)*0.55,'rohr-clapping-and-agree',0.55,0):metti(av,0,0.45,Math.atan2(0.75,-0.6),'rohr-clapping-and-agree',0.55,0);stato.clipEroe.push(eroe.clip);
         /* il pennarello in mano (osso della mano destra), con la scala del mondo annullata: 14 cm in ogni corpo */
         try{let mano=null;av.traverse(o=>{if(!mano&&o.isBone&&/^hand_r$/i.test(o.name))mano=o;});if(mano){av.updateMatrixWorld(true);const ws=new T.Vector3();mano.getWorldScale(ws);
           const pen=new T.Mesh(new T.CylinderGeometry(0.009,0.009,0.14,8),new T.MeshStandardMaterial({color:0x111318,roughness:0.4}));pen.scale.set(1/(ws.x||1),1/(ws.y||1),1/(ws.z||1));pen.position.set(0,0.08/(ws.y||1),0.03/(ws.z||1));mano.add(pen);stato.pennarello=true;}}catch(_e){}}
+      if(_g1023())tifosi1023(pkg);else{
       const N80=_g991(),PANT=['#3d5a80','#6b7078','#b49a6e','#2b2f36','#3d5a80','#8a5a44'],MAGL=[homeHex,'#e8414a',homeHex,'#2f7dd1',awayHex,'#f2c230'],SCARPE=['#f2f2f2','#e85d3a','#2f7dd1','#f2f2f2','#1d1f24','#3cb371'];
       stato.vestiti=[];
       for(let i=0;i<6;i++){const kb=N80?{shirt:MAGL[(i+(seme%3))%6],c2:'#f2f2f2',shorts:PANT[(i+(seme%5))%6],socks:'#f2f2f2',shoes:SCARPE[i],pattern:'solid'}:kitCasa;
@@ -62348,14 +62380,14 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
         const fb=(typeof figurina240==='function')?figurina240(b,'bimbo883|'+seme+'|'+i,'autografi-883','bambino'):null;if(fb)stato.figBambini++;
         else{try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('autografi883/'+seme+'/'+i)):null;if(ap)cgCapelli142(b,ap);}catch(_e){}b.userData.chi240={nome:null,ruolo:'bambino'};}
         b.traverse(o=>{if(o.isBone&&o.name==='head')o.scale.setScalar(N80?1.32:1.14);});/* proporzioni da bambino: la testa conta di piu' sul corpo */
-        const f=FILA[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.45-f[1])+(R(100+i)-0.5)*0.3,ATTESA[i],0.7+R(70+i)*0.3,R(80+i)*2);u.i=i;bimbi.push(u);}
+        const f=FILA[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.45-f[1])+(R(100+i)-0.5)*0.3,ATTESA[i],0.7+R(70+i)*0.3,R(80+i)*2);u.i=i;bimbi.push(u);}}
       uomini.forEach(u=>{u.av.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});});
       stato.corpi=uomini.length;stato.bambini=bimbi.length;try{const hb=(u)=>{u.av.updateMatrixWorld(true);let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});const v=new T.Vector3();if(h)h.getWorldPosition(v);return +v.y.toFixed(2);};/* quota della testa (osso), in metri */stato._alt={eroe:eroe?hb(eroe):0,bimbiMax:Math.max(0,...bimbi.map(hb))};}catch(_e){}stato.pronta=true;stato.tPronta=performance.now();
       /* [giro 991 · PO-1191] testimone: per corpo quota della testa e dei piedi (m), altezza a schermo (frazione) e se sta nel quadro */
       stato._mis=()=>{try{const vh=new T.Vector3(),vp=new T.Vector3();cam.updateMatrixWorld(true);const una=(u)=>{u.av.updateMatrixWorld(true);let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});if(h)h.getWorldPosition(vh);
           const pm=piedi(u),py=pm==null?0:pm+u.av.position.y;vp.set(u.av.position.x,py,u.av.position.z);const a=vh.clone().project(cam),c=vp.clone().project(cam);
-          return {testa:+vh.y.toFixed(3),piedi:+py.toFixed(3),schermo:+((a.y-c.y)/2).toFixed(3),dentro:Math.abs(a.x)<=1&&Math.abs(c.x)<=1&&a.y<=1&&c.y>=-1};};
-        return {fase:stato.fase,eroe:eroe?una(eroe):null,bimbi:bimbi.map(una),maglie:stato.maglie.slice(),vestiti:(stato.vestiti||[]).slice(),clip:eroe&&eroe.clip};}catch(e){return {errore:String(e&&e.message||e)};}};
+          return {clip:u.clip,x:+u.av.position.x.toFixed(2),z:+u.av.position.z.toFixed(2),testa:+vh.y.toFixed(3),piedi:+py.toFixed(3),schermo:+((a.y-c.y)/2).toFixed(3),dentro:Math.abs(a.x)<=1&&Math.abs(c.x)<=1&&a.y<=1&&c.y>=-1};};
+        return {fase:stato.fase,fila:!_g1023(),sciarpe:stato.sciarpe|0,telefoni:stato.telefoni|0,eroe:eroe?una(eroe):null,bimbi:bimbi.map(una),maglie:stato.maglie.slice(),vestiti:(stato.vestiti||[]).slice(),clip:eroe&&eroe.clip};}catch(e){return {errore:String(e&&e.message||e)};}};
     }).catch(()=>{});
     /* ── il ciclo: clip, regola delle spalle (giro 146), regia a due tempi, lampo e foto ── */
     let tPrev=performance.now(),fot=0,faseOra='fila';
@@ -62363,7 +62395,8 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
       const fase=el<FASE883?'fila':'foto';
       if(fase!==faseOra&&eroe){faseOra=fase;stato.fase=fase;stato.tFoto=now;/* stacco: tutti in posa per la foto */
         sposta(eroe,0,0,0);suona(eroe,CLIP_FOTO_EROE,0.9,0.2);tavolo991.forEach(m=>{m.visible=false;});stato.clipEroe.push(eroe.clip);
-        bimbi.forEach((u,k)=>{const p=FOTO[k%FOTO.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.6);suona(u,FESTA[k%FESTA.length],0.8+R(120+k)*0.3,R(130+k)*1.5);});}
+        if(_g1023()){sposta(eroe,0,0.15,0);bimbi.forEach((u,k)=>{const p=F1023[k%F1023.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.7);suona(u,FE1023[k%FE1023.length],0.8+R(120+k)*0.3,R(130+k)*1.5);});}
+        else bimbi.forEach((u,k)=>{const p=FOTO[k%FOTO.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.6);suona(u,FESTA[k%FESTA.length],0.8+R(120+k)*0.3,R(130+k)*1.5);});}
       for(const u of uomini){u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}if(_g991())aTerra(u);}
       const C=CAM[fase],t0=fase==='fila'?0:FASE883,t1=fase==='fila'?FASE883:DURATA883,k=Math.max(0,Math.min(1,(el-t0)/(t1-t0))),e=k*k*(3-2*k);
       cam.position.set(C.a[0]+(C.b[0]-C.a[0])*e,C.a[1]+(C.b[1]-C.a[1])*e,C.a[2]+(C.b[2]-C.a[2])*e);cam.lookAt(C.g[0],C.g[1],C.g[2]);
@@ -62396,13 +62429,13 @@ function AutografiScena883({aut,player,onFine}){
       <div style={{position:"absolute",inset:0,background:"#000",opacity:stacco?1:0,transition:stacco?"opacity 150ms ease-in":"opacity 220ms ease-out",pointerEvents:"none"}}/>
       <div data-cpm="lampo883" style={{position:"absolute",inset:0,background:"#fff",opacity:lampo?0.95:0,transition:lampo?"none":"opacity 520ms ease-out",pointerEvents:"none"}}/>
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 12px",background:"linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none"}}>
-        <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.8}}>Al centro sportivo</div>
-        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>La fila degli autografi</div>
-        {parola&&<div style={{fontSize:FS.body,fontWeight:600,marginTop:2,paddingRight:88,opacity:0.9}}>{"Ora sei «"+parola+"»: i piccoli tifosi ti aspettano all'uscita"}</div>}
+        <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.8}}>{_g1023()?"All'uscita del centro sportivo":"Al centro sportivo"}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{_g1023()?"Autografi e foto coi tifosi":"La fila degli autografi"}</div>
+        {parola&&<div style={{fontSize:FS.body,fontWeight:600,marginTop:2,paddingRight:88,opacity:0.9}}>{"Ora sei «"+parola+(_g1023()?"»: i tifosi ti aspettano all'uscita":"»: i piccoli tifosi ti aspettano all'uscita")}</div>}
       </div>
       {foto&&<div data-cpm="foto883" style={{position:"absolute",left:"50%",bottom:"max(28px, env(safe-area-inset-bottom))",transform:"translateX(-50%) rotate(-3deg)",width:"min(50vw, 240px)",background:"#fbfaf6",padding:"8px 8px 10px",borderRadius:RAD.xs,boxShadow:"0 10px 30px rgba(0,0,0,0.45)",pointerEvents:"none"}}>
         <img src={foto} alt="Foto ricordo coi piccoli tifosi" style={{display:"block",width:"100%",aspectRatio:"3 / 4",objectFit:"cover",borderRadius:RAD.xs}}/>
-        <div style={{fontSize:FS.caption,fontWeight:700,color:"#2a2a2a",textAlign:"center",marginTop:6}}>{"Foto ricordo al centro sportivo"}</div>
+        <div style={{fontSize:FS.caption,fontWeight:700,color:"#2a2a2a",textAlign:"center",marginTop:6}}>{_g1023()?"Foto ricordo coi tifosi":"Foto ricordo al centro sportivo"}</div>
       </div>}
       <button data-cpm="salta883" onClick={()=>chiudi('salta')} style={{position:"absolute",top:"max(14px, env(safe-area-inset-top))",right:14,minWidth:64,minHeight:44,padding:"8px 14px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.body,fontWeight:800,fontFamily:"inherit",cursor:"pointer"}}>Salta ›</button>
     </div>);

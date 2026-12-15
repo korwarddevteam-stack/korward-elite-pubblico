@@ -4,7 +4,7 @@
      S · scena: popolarita' 45 (gradino 3 «Apprezzato») e autografi883 = 2 -> al caricamento parte la scena; si giudica
          A velo [data-cpm=autografi883] col gradino 3, testimone __CPM_AUT883 pronto con eroe + 6 bambini;
          B «Salta» visibile, dentro lo schermo, almeno 44 px;
-         C i sei bambini sono vestiti da tifosi (nessuno col TUO numero, giro 991 · PO-1191) e sono piu' bassi dell'eroe (altezza dei corpi);
+         C gli otto tifosi sono adulti in tuta (nessuno col TUO numero) alla scala dell'eroe (giro 1023);
          D la regia fa i due tempi: «fila» (clip d'attesa) poi «foto» (eroe che applaude, giro 991 · PO-1191) e la foto ricordo a schermo ([data-cpm=foto883]);
          E pelle: eroe e bambini con figurina, mediana dei visi resi entro CIE76 12 dalla figurina (testimone misuraPelle240);
          F chiusura a tempo fra 9 e 11 s sull'orologio della pagina; campo salvato autografi883 = 3; nessuna seconda scena dopo;
@@ -53,13 +53,13 @@ const esiti = [];
   if (g) {
     await page.waitForFunction(() => window.__CPM_AUT883 && window.__CPM_AUT883.pronta, null, { timeout: 60000 }).catch(() => {});
     const s = await page.evaluate(() => { const s = window.__CPM_AUT883; return s ? { pronta: s.pronta, corpi: s.corpi, bambini: s.bambini, figurina: s.figurina, figBambini: s.figBambini, maglie: s.maglie, fase: s.fase, insegna: s.insegna, t0: s.t0 } : null; });
-    E.scena = s; if (!s || !s.pronta || s.corpi !== 7 || s.bambini !== 6) E.guasti.push('A: corpi ' + JSON.stringify(s && { c: s.corpi, b: s.bambini }));
+    E.scena = s; if (!s || !s.pronta || s.corpi !== 9 || s.bambini !== 8/* [giro 1023] otto tifosi adulti */) E.guasti.push('A: corpi ' + JSON.stringify(s && { c: s.corpi, b: s.bambini }));
     const bt = await page.evaluate(() => { const x = document.querySelector('[data-cpm=salta883]'); if (!x) return null; const r = x.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, t: x.textContent.trim() }; });
     E.salta = bt; if (!bt || bt.w < 44 || bt.h < 44 || bt.x < 0 || bt.y < 0 || bt.x + bt.w > 390 || bt.y + bt.h > 844 || !/Salta/.test(bt.t)) E.guasti.push('B: «Salta» ' + JSON.stringify(bt));
-    if (!s || !s.maglie || s.maglie.length !== 6 || s.maglie.some(n => n === 11)) E.guasti.push('C: maglie dei bambini ' + JSON.stringify(s && s.maglie));/* [giro 991 · PO-1191] i bambini sono vestiti da tifosi: nessuno col numero dell'eroe */
+    if (!s || !s.maglie || s.maglie.length !== 8 || s.maglie.some(n => n === 11)) E.guasti.push('C: maglie dei bambini ' + JSON.stringify(s && s.maglie));/* [giro 991 · PO-1191] i bambini sono vestiti da tifosi: nessuno col numero dell'eroe */
     /* altezze dei corpi dal riquadro (sola lettura): bambini piu' bassi dell'eroe */
     const alt = await page.evaluate(() => { try { const T = THREE; const S = window.__CPM_AUT883; return S && S._alt ? S._alt : null; } catch (e) { return null; } });
-    E.altezze = alt; if (!alt || !(alt.eroe > 1.4) || !(alt.bimbiMax > 0.8) || !(alt.bimbiMax < alt.eroe - 0.25)) E.guasti.push('C: altezze ' + JSON.stringify(alt));
+    E.altezze = alt; if (!alt || !(alt.eroe > 1.4) || !(alt.bimbiMax > 0.8) || !(alt.bimbiMax > 1.4 && alt.bimbiMax <= alt.eroe + 0.15)/* [giro 1023] tifosi adulti alla scala dell'eroe */) E.guasti.push('C: altezze ' + JSON.stringify(alt));
     const fila = await page.evaluate(() => window.__CPM_AUT883 && { fase: window.__CPM_AUT883.fase, clip: window.__CPM_AUT883.clipEroe.slice() });
     E.fila = fila; if (!fila || fila.fase !== 'fila') E.guasti.push('D: primo tempo non «fila» ' + JSON.stringify(fila));
     /* [giro 954] la foto della fila si scatta SUBITO, prima della misura della pelle: sul banco quella misura puo' durare oltre i 4,6 s del primo tempo e la foto finiva nel secondo */
@@ -70,7 +70,7 @@ const esiti = [];
     E.grezzi = P;
     const dl = (P || []).filter(c => c.fig).map(c => ({ r: c.ruolo, de: +de(c.reso, hex(c.fig)).toFixed(1) }));
     const v = dl.map(c => c.de).sort((a, c) => a - c); E.pelle = { visi: dl, mediana: v.length ? v[v.length >> 1] : null };
-    if (!s || !s.figurina || s.figBambini !== 6) E.guasti.push('E: figurine eroe ' + (s && s.figurina) + ' bambini ' + (s && s.figBambini));
+    if (!s || !s.figurina || s.figBambini !== 8) E.guasti.push('E: figurine eroe ' + (s && s.figurina) + ' bambini ' + (s && s.figBambini));
     if (!dl.some(c => c.r === 'eroe') || !(E.pelle.mediana <= DE)) E.guasti.push('E: pelle ' + JSON.stringify(E.pelle));
     await page.waitForFunction(() => { const s = window.__CPM_AUT883; return s && s.fase === 'foto' && document.querySelector('[data-cpm=foto883]'); }, null, { timeout: 20000 }).catch(() => {});
     const ft = await page.evaluate(() => { const s = window.__CPM_AUT883; const d = document.querySelector('[data-cpm=foto883] img'); return s ? { fase: s.fase, clip: s.clipEroe.slice(), foto: s.foto, img: !!(d && d.src && d.src.startsWith('data:image')) } : null; });
