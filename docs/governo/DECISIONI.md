@@ -2614,3 +2614,6 @@ Sulla scheda del rapporto col presidente Antonio ha scelto «Rinnovi + cessioni 
 
 ### 15/12 21:07 (ora di Roma) — questionario: PO-555, cammino nella card «Prossima»
 Sulla scheda del cammino della squadra Antonio ha scelto «Ultime 5 + record stagione» (scelta di Antonio sulla scheda, 15/12 20:07 UTC) → nella card «Prossima» della Home le ultime 5 con V/P/S colorate e il totale vittorie-pareggi-sconfitte della stagione. Giro 1009 (Sonnet).
+
+### 15/12 21:08 (ora di Roma) — questionario: PO-476, inno a centrocampo
+Sulla scheda dell'inno Antonio ha scelto «Consento il sito della musica» (scelta di Antonio sulla scheda, 15/12 20:08 UTC) → Antonio autorizza l'host opengameart.org alla rete delle sessioni (lo fa lui nelle impostazioni dell'ambiente, vale per le sessioni nuove); poi Sonnet scarica «A Legend Will Rise» (CodeManu, CC0, taglio 41,5→48,5 s), lo inserisce e registra la licenza. Giro 1010 dopo l'autorizzazione.
