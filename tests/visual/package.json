@@ -280,6 +280,7 @@
     "gesti-884": "node gesti-884.mjs",
     "sguardo-891": "node sguardo-891.mjs",
     "gesti-sguardi-992": "node gesti-sguardi-992.mjs",
+    "gira-1003": "node gira-1003.mjs",
     "cerimonie": "node cerimonie-test.mjs",
     "ingresso-276": "node ingresso-276.mjs",
     "stadi-064": "node stadi-064.mjs",

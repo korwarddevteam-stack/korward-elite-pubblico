@@ -80,7 +80,7 @@ async function bordo(rosso) {
 }
 /* ── SPOGLIATOIO (discorso del mister) e FESTA ── */
 async function banco854(rosso, festa) {
-  const { ctx, page, errs } = await pagina(([r, f]) => { window.__CPM_GLB = true; localStorage.setItem('cpm-intro-seen', '1'); if (r) window.__CPM_NO_G992 = 1; window.__CPM_SCENA_pre = 'mister'; if (f) window.__CPM_SCENA_festa = 'gavettone'; }, [rosso, festa]);
+  const { ctx, page, errs } = await pagina(([r, f]) => { window.__CPM_GLB = true; localStorage.setItem('cpm-intro-seen', '1'); if (r) { window.__CPM_NO_G992 = 1; window.__CPM_NO_G1003 = 1; }/* [giro 1003] il rosso e' «com'era»: anche il corpo del mister resta dov'era */ window.__CPM_SCENA_pre = 'mister'; if (f) window.__CPM_SCENA_festa = 'gavettone'; }, [rosso, festa]);
   const props = festa ? { club: CLUB, avatarId: 2, heroNum: 9, heroName: HERO, compagni: COMP, tipo: 'festa', festa: FESTA, mister: MISTER } : { club: CLUB, avatarId: 2, heroNum: 9, heroName: HERO, compagni: COMP, tipo: 'derby', mister: MISTER };
   const ok = await page.evaluate(p => { window.__CPM_FINE854 = null; return typeof window.__CPM_APRI854 === 'function' ? window.__CPM_APRI854(p) : 'assente'; }, props);
   await page.waitForFunction(() => window.__CPM_G854 && (window.__CPM_G854.pronta || window.__CPM_G854.errore), null, { timeout: 90000 }).catch(() => {});

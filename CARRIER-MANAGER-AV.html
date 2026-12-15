@@ -61279,6 +61279,18 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       const k=PM992.w*PM992.w*(3-2*PM992.w),W=G.sguardo992;W.on=on;if(on){const r=PM992.f(k,PM992.has?PM992.tg:null);W.w=r.w;if(k>0.9&&r.err0!=null)W.err0=r.err0;}
       if(k>0.9&&PM992.has){/* la misura, in tutti e due i bracci: gradi fra lo sguardo (ossa) e la testa di chi ascolta */PM992.f.head.getWorldPosition(_v);const t=PM992.tg.clone().sub(_v).normalize(),v=PM992.f.vista(new T.Vector3());
         const e=+(Math.acos(Math.max(-1,Math.min(1,v.dot(t))))*180/Math.PI).toFixed(1);W.n++;W.err=e;W.errMax=Math.max(W.errMax,e);W.errMed=+(((W.errMed||0)*(W.n-1)+e)/W.n).toFixed(1);}};
+    /* [giro 1003 · PO-1198 «nella festa il mister si gira col corpo verso il marcatore»] quando ride (beat 2) il mister non resta di
+       tre quarti fra il gruppo e la camera: in 0,8 s il corpo si gira sul posto verso il marcatore, e la camera del beat 2 gira con lui
+       (stessa distanza e stesso angolo di prima rispetto al suo petto: il viso resta di tre quarti in quadro). Lo sguardo del 992 fa il
+       resto con la testa. Nessun passo, nessun gesto in piu' (Antonio 15/12: mister fermo, gesti misurati). Testimone G.gira1003: k,
+       corpo (gradi fra il petto e il marcatore), cam (gradi fra petto e camera, il viso in quadro). Rosso window.__CPM_NO_G1003 = com'era. */
+    const GM1003={ry0:null,ry1:null,k:0,on:false};
+    const GIRA1003=(s)=>{const u=S.mister,m=S.marc;if(!F||!u||!m||m===u)return;const on=!(typeof window!=='undefined'&&window.__CPM_NO_G1003);
+      if(s<TT.mister-0.1)return;const a=u.av;
+      if(GM1003.ry0==null){GM1003.ry0=a.rotation.y;let d=Math.atan2(m.av.position.x-a.position.x,m.av.position.z-a.position.z)-GM1003.ry0;d=Math.atan2(Math.sin(d),Math.cos(d));GM1003.ry1=GM1003.ry0+d;GM1003.on=on;}
+      if(GM1003.on){const x=Math.min(1,Math.max(0,(s-(TT.mister-0.1))/0.8));GM1003.k=x*x*(3-2*x);a.rotation.y=GM1003.ry0+(GM1003.ry1-GM1003.ry0)*GM1003.k;}
+      if(!G.gira1003||(fot%3)===0){const dm=Math.atan2(m.av.position.x-a.position.x,m.av.position.z-a.position.z)-a.rotation.y,dc=Math.atan2(cam.position.x-a.position.x,cam.position.z-a.position.z)-a.rotation.y;const g=x=>+Math.abs(Math.atan2(Math.sin(x),Math.cos(x))*180/Math.PI).toFixed(1);
+        G.gira1003={on:GM1003.on,k:+GM1003.k.toFixed(2),corpo:g(dm),cam:g(dc),s:+s.toFixed(2)};}};
     const sm879=(x)=>{const k=Math.min(1,Math.max(0,x));return k*k*(3-2*k);};
     const alza858=(u)=>{if(D){/* [giro 879] a testa bassa finche' il capitano non parla, poi lo guardano; tu, se taci, la riabbassi */let k=1-sm879((G.tScena-TT.cap)/0.8);
         if(u===S.eroe&&sceltaRef.current==='taci')k=Math.max(k,sm879((G.tScena-TT.scelta)/0.8));u.k858=k;return;}
@@ -61351,7 +61363,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
           G.cammina.d=+d.toFixed(2);G.cammina.dPorta=+Math.hypot(PORTA858.x-p.x,PORTA858.z-p.z).toFixed(2);if(G.beat>=4&&G.cammina.kNero==null)G.cammina.kNero=+(d/w.L).toFixed(2);}
         if(scP==='cerchio')cerchioPre(s);if(scP==='capitano')capPre(s);/* [Voce nuova] */
         for(const u of uomini)u.mx.update(dt);
-        SGUARDOM992(s);/* [giro 992] lo sguardo del mister prima della risata */
+        GIRA1003(s);/* [giro 1003] il corpo verso il marcatore, prima dello sguardo */SGUARDOM992(s);/* [giro 992] lo sguardo del mister prima della risata */
         if(F){if(scF==='cerchio'||scF==='selfie')festaVar(s,dt);else festa882Fot(s,dt);}
         if(D&&S.cap){const a=S.cap.av;if(G.capDeriva==null)G.capDeriva=0;G.capDeriva=Math.max(G.capDeriva,+Math.hypot(a.position.x+1.6,a.position.z-0.6).toFixed(2));a.position.x=-1.6;a.position.z=0.6;G.capQuota=Math.max(G.capQuota||0,+Math.abs(a.position.y).toFixed(3));}PARLA884();SGUARDO891();/* [giro 891] lo sguardo dopo le braccia *//* [giro 884] G.capQuota: quota del capitano (|y| dopo la suola del fotogramma prima), in tutti e due i bracci *//* [giro 879] il capitano resta sul suo punto anche se una clip porta la radice a spasso. Testimone G.capDeriva (prima del ritorno) */
         for(const u of uomini){if(u.chino){alza858(u);china(u);}terra(u);u.om.position.set(u.av.position.x,0.012,u.av.position.z+0.15);}
@@ -61369,7 +61381,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
           if(pov&&S.marc&&S.marc.B.head){S.marc.av.updateMatrixWorld(true);S.marc.B.head.getWorldPosition(_v);const hx=_v.x,hy=_v.y,hz=_v.z;const ry=S.marc.av.rotation.y;_tp.set(hx+Math.sin(ry)*1.05+0.12,hy+0.32,hz+Math.cos(ry)*1.05);_tg.set(hx*0.5,hy-0.18,hz-0.5);if(G.var)G.var.pov++;}/* lo sguardo del telefono: il viso del marcatore e il gruppo dietro */
           else{_tp.set(1.0,1.7,1.9);_tg.set(0,1.35,-0.8);}}
         else if(b===1){let hy=1.7;if(S.marc&&S.marc.B.head){S.marc.av.updateMatrixWorld(true);hy=S.marc.B.head.getWorldPosition(_v).y;}if(_g930()){const c=cam930();_tp.set(c.p[0],c.p[1],c.p[2]);_tg.set(c.g[0],hy+c.g[1],c.g[2]);}/* [giro 930] di tre quarti di lato: il getto scende sulla testa davanti alla camera */else if(_g887()){_tp.set(0.85,1.72,1.45);_tg.set(C882.x+0.15,hy+0.12,C882.z-0.27);}/* [giro 887] marcatore e chi porta il secchio insieme */else{_tp.set(0.7,1.6,1.3);_tg.set(C882.x,hy+0.18,C882.z-0.2);}}
-        else if(b===2){let mh=1.7;if(S.mister&&S.mister.B.head){S.mister.av.updateMatrixWorld(true);mh=S.mister.B.head.getWorldPosition(_v).y;}_tp.set(CAMM882.x,CAMM882.y,CAMM882.z);_tg.set(MIS882.x,mh-0.1,MIS882.z);}
+        else if(b===2){let mh=1.7;if(S.mister&&S.mister.B.head){S.mister.av.updateMatrixWorld(true);mh=S.mister.B.head.getWorldPosition(_v).y;}_tp.set(CAMM882.x,CAMM882.y,CAMM882.z);_tg.set(MIS882.x,mh-0.1,MIS882.z);if(GM1003.on&&GM1003.ry0!=null&&S.mister){/* [giro 1003] la camera gira col mister: stesso angolo e stessa distanza dal suo petto */const a=S.mister.av,dy=a.rotation.y-GM1003.ry0,ox=CAMM882.x-a.position.x,oz=CAMM882.z-a.position.z,c=Math.cos(dy),sn=Math.sin(dy);_tp.x=a.position.x+ox*c+oz*sn;_tp.z=a.position.z-ox*sn+oz*c;if(G.gira1003){const d=Math.atan2(_tp.x-a.position.x,_tp.z-a.position.z)-a.rotation.y;G.gira1003.camT=+Math.abs(Math.atan2(Math.sin(d),Math.cos(d))*180/Math.PI).toFixed(1);}}}
         else{_tp.set(0.2,1.6,2.6);_tg.set(0,1.3,-1.2);}}
       else if(D){/* [giro 879] stanza · il capitano visto dalla panca · tu (seduto o in piedi) · la stanza dalla porta se taci */
         if(b===0){const k=Math.min(1,Math.max(0,s)/TT.cap);_tp.set(2.7-0.7*k,1.65-0.1*k,3.2-0.5*k);_tg.set(-0.7,0.95,-2.3);}
