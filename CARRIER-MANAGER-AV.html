@@ -33955,9 +33955,18 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
              e la quota, le braccia e il volo restano quelli della clip. Solo in z (il portiere guarda lungo x: il suo lato e' la z). */
           if(_a._isGk&&_a.proc===oppMesh&&oppMesh&&(oppActType==='gk_dive'||oppActType==='gk_block')&&!(typeof window!=='undefined'&&window.__CPM_NO_G410)){try{const _vr410=_a.visualRoot||_a.root;const _hb410=_a._hips73||(_a._hips73=_findBone904(_vr410,/^pelvis$|Hips$/i));
             if(_hb410){const _w410=(sr.current._w410||(sr.current._w410=new THREE.Vector3()));_a.root.updateMatrixWorld(true);_hb410.getWorldPosition(_w410);const _dz410=_w410.z-_a.root.position.z;
-              if(_a._o410==null||_a._o410k!==oppMesh._divePz||oppActT<=aDt*1.5){_a._o410=_dz410;_a._o410k=oppMesh._divePz;}
-              _a.root.position.z-=(_dz410-_a._o410);}}catch(_e410){}}
-          else if(_a._o410!=null)_a._o410=null;
+              const _dx1200=_w410.x-_a.root.position.x;
+              if(_a._o410==null||_a._o410k!==oppMesh._divePz||oppActT<=aDt*1.5){_a._o410=_dz410;_a._o410k=oppMesh._divePz;_a._ox1200=_dx1200;}
+              _a.root.position.z-=(_dz410-_a._o410);
+              /* [giro 1001 PO-1200 «nel tuffo sul tiro del compagno il portiere esce dalla linea di 2-3 u». Rosso __CPM_NO_G1200, guardiano portiere-1200]
+                 IL TUFFO NON PORTA IL PORTIERE VERSO IL CAMPO. MISURATO (misura-710 con CPM_W1200, parate provocate, corpi accesi, testimone
+                 __CPM_W1200 sul fotogramma disegnato): il punto logico resta fermo in x, ma il bacino del corpo durante la clip avanza verso il
+                 campo fino a 3,3-3,9 u (5 tuffi su 7 oltre 2,4 u): la correzione del giro 410 toglieva solo lo spostamento in z, e col portiere
+                 girato verso il pallone parte del volo laterale della clip finisce in x. Ora anche in x il bacino resta sul piano da cui il gesto
+                 e' partito, con 0,25 u di margine (un tuffo vero va appena in avanti): il corpo si tuffa di lato, sulla sua linea. */
+              if(_a._ox1200!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G1200)){const _ex1200=_dx1200-_a._ox1200;if(Math.abs(_ex1200)>0.25)_a.root.position.x-=_ex1200-Math.sign(_ex1200)*0.25;}
+              _a._k1200=[_a.root.position.x-_p.position.x,_a.root.position.z-_p.position.z];/* [giro 1001] la correzione del gesto per il blocco 96a D5, che riparte dal punto logico e la cancellava (misurato: radice = punto logico su tutti i fotogrammi disegnati) */}}catch(_e410){}}
+          else{_a._k1200=null;if(_a._o410!=null){_a._o410=null;_a._ox1200=null;}}
           if(typeof window!=='undefined'&&window.__CPM_CGTRADER_LOD_RUNTIME&&typeof window.__CPM_CGTRADER_LOD_RUNTIME.update==='function')window.__CPM_CGTRADER_LOD_RUNTIME.update(_a,_ai);/* [7.246.0 batch PO «l'eroe si butta a terra da posizione sbagliata»] le pose difensive procedurali AFFONDANO y (-0.18/-0.35) perché GLB-OFF il corpo è RUOTATO orizzontale (scivolata) — ma il root CH38 copia SOLO la y, non la rotazione → modello conficcato nel prato fino alle ginocchia su lunge/press. La y negativa dell'eroe non passa al GLB (le clip fanno da sole la discesa); la y POSITIVA (salto di testa, esultanza) resta */
           // facing GRADUALE verso la direzione di movimento (turn-rate cap) — NIENTE snap per-frame (era la causa principale del "twitch schizofrenico"
           // degli avatar). Soglia di movimento più alta (0.02 vs 0.003) → non rifà il facing per micro-movimenti. Fermo durante il tuffo GK.
@@ -35251,7 +35260,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       /* il portiere si inquadra dove sta il CORPO DISEGNATO: col corpo acceso il tuffo porta il bacino lontano dalla mesh logica (misurato: a
          destra del quadro, tagliato, con l'etichetta del portiere sul centro della porta). Busto del corpo (osso della spina del livello di dettaglio attivo) rispetto alla radice, altrimenti la mesh logica. */
       const _gk948=(out)=>{out.copy(awayGkMesh.position);try{const _ga=glbAvatars&&glbAvatars.find(a=>a&&a.proc===awayGkMesh);
-        if(_ga&&_ga.root&&_ga.root.visible!==false&&_ga.spine&&_ga.spine.getWorldPosition){_ga.spine.getWorldPosition(out);out.x+=awayGkMesh.position.x-_ga.root.position.x;out.z+=awayGkMesh.position.z-_ga.root.position.z;}/* la spina del livello di dettaglio ATTIVO (cambia col LOD), riportata sulla radice che verra' disegnata: dopo questo punto il blocco 96a D5 rimette la radice sulla posizione logica, e nel tuffo il busto sta fino a 3 u davanti alla radice */
+        if(_ga&&_ga.root&&_ga.root.visible!==false&&_ga.spine&&_ga.spine.getWorldPosition){_ga.spine.getWorldPosition(out);const _k12=(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&_ga._k1200)||null;out.x+=awayGkMesh.position.x+(_k12?_k12[0]:0)-_ga.root.position.x;out.z+=awayGkMesh.position.z+(_k12?_k12[1]:0)-_ga.root.position.z;}/* [giro 1001] la radice che verra' disegnata ora e' il punto logico PIU' la correzione del gesto (blocco 96a D5) *//* la spina del livello di dettaglio ATTIVO (cambia col LOD), riportata sulla radice che verra' disegnata: dopo questo punto il blocco 96a D5 rimette la radice sulla posizione logica, e nel tuffo il busto sta fino a 3 u davanti alla radice */
       }catch(_eh948){}out.y=0;return out;};
       {const S9=sr.current,K9=S9._k96,_W9=(typeof window!=='undefined')?window:{};
        S9._sh948=1;try{const _k9=S9._actSitKey403,_Z9=S9._z710;let Z9=S9._p948;
@@ -35343,7 +35352,13 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
          piedi e la regia lo inquadra), l'altro fa tutto il passo; fra due comprimari meta' ciascuno. Il punto di partenza e' SEMPRE la
          posizione logica del corpo (proc), quindi lo spostamento vale per il fotogramma disegnato e non si accumula. */
       try{if(glbAvatars&&glbAvatars.length&&/^hl_/.test(String(P.matchPhase||''))&&!P.ceremony&&!(typeof window!=='undefined'&&window.__CPM_NO_G96D5)){
-        const _L96=[];for(const a of glbAvatars){if(a&&a.root&&a.root.visible&&a.proc){a._sx96=a.proc.position.x;a._sz96=a.proc.position.z;_L96.push(a);}}
+        const _L96=[];const _k1200on=!(typeof window!=='undefined'&&window.__CPM_NO_G1200);
+        /* [giro 1001] la correzione del gesto si ricalcola QUI, dopo il mixer di questo fotogramma: il blocco del giro 410 legge la posa del
+           fotogramma prima, e nel volo della clip (il bacino fa 2,2 u in un fotogramma a 0,3 s) il corpo disegnato scattava per un fotogramma */
+        if(_k1200on)for(const a of glbAvatars){if(!a||!a._k1200||a._o410==null||a._ox1200==null||!a._hips73||!a.root||!a.proc)continue;try{const _w=(sr.current._w1200||(sr.current._w1200=new THREE.Vector3()));
+          a.root.position.x=a.proc.position.x;a.root.position.z=a.proc.position.z;a.root.updateMatrixWorld(true);a._hips73.getWorldPosition(_w);
+          const _ex=(_w.x-a.proc.position.x)-a._ox1200;a._k1200=[Math.abs(_ex)>0.25?-(_ex-Math.sign(_ex)*0.25):0,-((_w.z-a.proc.position.z)-a._o410)];}catch(_e1200b){}}
+        for(const a of glbAvatars){if(a&&a.root&&a.root.visible&&a.proc){const _c=(_k1200on&&a._k1200)||null;a._sx96=a.proc.position.x+(_c?_c[0]:0);a._sz96=a.proc.position.z+(_c?_c[1]:0);_L96.push(a);}}/* [giro 1001 PO-1200] il portiere nel tuffo parte dal punto logico PIU' la correzione del gesto (giri 410 e 1001): senza, D5 la cancellava e il corpo disegnato andava dove lo portava la clip */
         const _MIN96=0.62;
         for(let it=0;it<3;it++){let mv=0;
           for(let i=0;i<_L96.length;i++)for(let j=i+1;j<_L96.length;j++){const A=_L96[i],B=_L96[j];let dx=B._sx96-A._sx96,dz=B._sz96-A._sz96,d=Math.hypot(dx,dz);
@@ -35447,6 +35462,13 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
         if(sr.current._k710===_k710&&sr.current._t710!=null&&now-sr.current._t710<8000){const _L=window.__CPM_W710,_S=_L[_L.length-1];if(_S&&_S.f.length<400){camera.updateMatrixWorld(true);
           const _p=awayGkMesh.position,_a=new THREE.Vector3(_p.x,0,_p.z).project(camera),_b=new THREE.Vector3(_p.x,1.8,_p.z).project(camera);
           _S.f.push([Math.round(now-sr.current._t710),hlPostArcType||'',+(hlPostArcT||0).toFixed(2),oppMesh===awayGkMesh?(oppActType||''):'',+(oppActT||0).toFixed(2),+Math.hypot(_p.x-ball.position.x,_p.z-ball.position.z).toFixed(2),+_a.x.toFixed(3),+_a.y.toFixed(3),+(Math.abs(_b.y-_a.y)/2).toFixed(3),+ball.position.x.toFixed(2),+ball.position.z.toFixed(2),+_p.x.toFixed(2),+_p.z.toFixed(2),...(()=>{const _c=new THREE.Vector3(ball.position.x,Math.max(0.11,ball.position.y),ball.position.z).project(camera);return[+_c.x.toFixed(3),+_c.y.toFixed(3),+camera.fov.toFixed(1),+((sr.current._p948&&sr.current._p948.k===_k710)?sr.current._p948.w:0).toFixed(2),...(()=>{const _h=_gk948(new THREE.Vector3());const _a2=_h.clone().project(camera),_b2=_h.clone().setY(1.8).project(camera);return[+_a2.x.toFixed(3),+_a2.y.toFixed(3),+(Math.abs(_b2.y-_a2.y)/2).toFixed(3)];})()];})()]);}}}catch(_e710){}}/* [giro 996] in coda: pallone nel quadro (ndc), apertura disegnata, peso dello stringere sulla porta, corpo disegnato del portiere (ndc e altezza) */
+      /* [giro 1001 PO-1200] TESTIMONE (solo sonde, window.__CPM_W1200): nel gesto del portiere avversario (tuffo/riflesso/presa), sul fotogramma
+         DISEGNATO, dove sta il corpo rispetto alla linea di porta: punto logico, radice, bacino e busto (x = verso il campo, la linea e' _GLX). */
+      if(typeof window!=='undefined'&&window.__CPM_W1200&&awayGkMesh&&oppMesh===awayGkMesh&&/^gk_/.test(oppActType||'')){try{const _L=window.__CPM_W1200.L||(window.__CPM_W1200.L=[]);const _k=String(sr.current._actSitKey403)+'|'+(oppMesh._divePz!=null?(+oppMesh._divePz).toFixed(2):'');
+        let _S=_L[_L.length-1];if(!_S||_S.k!==_k){if(_L.length>=120)_S=null;else{_S={k:_k,g:oppActType,pa:hlPostArcType||'',f:[]};_L.push(_S);}}
+        if(_S&&_S.f.length<300){const _ga=glbAvatars&&glbAvatars.find(a=>a&&a.proc===awayGkMesh);const _hp=new THREE.Vector3(),_sp=new THREE.Vector3();let _vis=0;
+          if(_ga&&_ga.root&&_ga.root.visible!==false){_vis=1;const _hb=_ga._hips73||(_ga._hips73=_findBone904(_ga.visualRoot||_ga.root,/^pelvis$|Hips$/i));if(_hb)_hb.getWorldPosition(_hp);if(_ga.spine&&_ga.spine.getWorldPosition)_ga.spine.getWorldPosition(_sp);}
+          _S.f.push([+(oppActT||0).toFixed(2),oppActType,+awayGkMesh.position.x.toFixed(2),+awayGkMesh.position.z.toFixed(2),_vis?+_ga.root.position.x.toFixed(2):null,_vis?+_ga.root.position.z.toFixed(2):null,_vis?+_hp.x.toFixed(2):null,_vis?+_hp.z.toFixed(2):null,_vis?+_sp.x.toFixed(2):null,_vis?+_sp.z.toFixed(2):null,+ball.position.x.toFixed(2),+ball.position.z.toFixed(2),+ball.position.y.toFixed(2),48.6,_vis?+_hp.y.toFixed(2):null,...(()=>{if(!_vis)return[null,null,0];camera.updateMatrixWorld(true);const _n=_hp.clone().project(camera);return[+_n.x.toFixed(3),+_n.y.toFixed(3),+((sr.current._p948&&sr.current._p948.w)||0).toFixed(2)];})()]);}}catch(_e1200){}}/* in coda: bacino nel quadro disegnato (ndc) e peso dello stringere sulla parata (giro 996) */
       if(_ap548&&camera){camera.position.x-=_ap548[0];camera.position.z-=_ap548[1];camera.updateMatrixWorld();}/* [giro 548] la scossa vale solo per il fotogramma disegnato */
       sr.current._ap261f=0;sr.current._snapF261=null;if(sr.current._sosp261&&/^hl_/.test(P.matchPhase||'')&&!sr.current._sceneCut&&!sr.current._cutSnap)sr.current._sosp261=0;/* [giro 40 PO-261] la scena e' a schermo: da qui un salto torna visibile */
       if(sr.current._w232p){const _p232=sr.current._w232p;sr.current._w232p=null;_w232(_p232);}/* [7.999.162 PO-232] */
