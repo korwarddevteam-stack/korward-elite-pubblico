@@ -946,6 +946,7 @@
     "salta-163": "node salta-163.mjs",
     "scena-pausa": "node scena-pausa.mjs",
     "ferma-salto": "node ferma-salto.mjs",
+    "salto-1013": "node salto-1013.mjs",
     "salto-660": "node salto-660.mjs",
     "salto-323": "node salto-323.mjs",
     "resto-910": "node resto-910.mjs",
