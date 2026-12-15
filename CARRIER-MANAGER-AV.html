@@ -7145,8 +7145,21 @@ const RILANCIO239={
       {tone:"diretto",txt:"Che siamo ancora qui. E che la prossima sarà un'altra partita.",ef:{m:2,p:2,t:-1}},
       {tone:"diplomatico",txt:"Nessun segnale: agli ottavi si riparte da zero, per tutti.",ef:{m:1,p:1,t:1}},
       {tone:"umile",txt:"Forse che siamo battibili. Tocca a noi dimostrare il contrario.",ef:{m:1,p:0,t:2}}]}]};
+/* [giro 1024 · PO-1213 — Antonio 15/12 «Domanda fuori luogo, ancora deve iniziare il campionato» · rosso __CPM_NO_G1024] LE DOMANDE SEGUONO LA
+   SITUAZIONE REALE. Foto: intervista della settimana a campionato non iniziato, rilancio «Cosa cambieresti da domani?» con la risposta
+   «Nelle ultime partite ce n'è stata poca». Causa: il rilancio scelto per tono non guardava se esistesse un passato (l'esito `es` c'e'
+   solo dopo una partita) e la domanda della settimana nemmeno. Ora `campionatoNonIniziato1024(p)` (nessuna gara di campionato giocata
+   e nessuna partita registrata in questa stagione) toglie, da rilancio e da domande della settimana, quelle che parlano di ultime
+   partite, classifica, punti, partita di oggi o stagione «finora». Se il filtro svuotasse la lista resta la lista intera. */
+function _noG1024(){return typeof window!=='undefined'&&!!window.__CPM_NO_G1024;}
+function campionatoNonIniziato1024(p){try{if(_noG1024()||!p)return false;
+  if((p.calendar||[]).some(m=>m&&(!m.type||m.type==="league")&&m.played))return false;
+  const sn=p.season||1;if((p.matchHistory||[]).some(m=>m&&(m.season||1)===sn))return false;
+  return true;}catch(e){return false;}}
+const _PASSATO1024=/(?:ultim[eio] (?:\w+ )?(?:partit|gare|giornat)|ultima|classifica|punti|finora|periodo recente|partita di oggi|\boggi\b|stasera|di fila|in campionato|zona europea|zona calda|retroced)/i;
+function senzaPassato1024(r){return !_PASSATO1024.test(String(r.q||"")+" "+(r.a||[]).map(x=>x&&x.txt).join(" "));}
 function rilancio24(tone,seed,es){if(es&&es.turno==="qualificato"&&!_no239iv()){const Q=RILANCIO239[tone]||RILANCIO239.diplomatico;const x=Q[hashIv24(seed)%Q.length];return {q:x.q,a:[...x.a,IV_NOCOMMENT24]};}
-  let L=RILANCIO24[tone]||RILANCIO24.diplomatico;if(es&&!_no222iv()){const F=L.filter(r=>coerenteRil222(r,es));if(F.length)L=F;}const r=L[hashIv24(seed)%L.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}
+  let L=RILANCIO24[tone]||RILANCIO24.diplomatico;if(es&&es.nonIniziato&&!_noG1024()){const F0=L.filter(senzaPassato1024);if(F0.length)L=F0;}else if(es&&!_no222iv()){const F=L.filter(r=>coerenteRil222(r,es));if(F.length)L=F;}const r=L[hashIv24(seed)%L.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}
 const PRIMA24={
   win:{diretto:"{nome}: «Non ci fermiamo qui»",diplomatico:"{nome} divide i meriti: «Vittoria di tutti»",umile:"{nome} vola basso dopo il successo sul {opp}"},
   loss:{diretto:"{nome} non ci sta: «Serve di più da tutti»",diplomatico:"{nome}: «Si riparte insieme»",umile:"{nome} si prende le colpe del ko col {opp}"},
@@ -8309,6 +8322,7 @@ function pickInterviewByCtx(p,matchResult=null,escludi183=null){/* [giro 183] es
   const _u18Q455=(p.proStatus||"u18")!=="pro";
   const pool=INTERVIEW_QS.filter(q=>q.ctx.some(c=>ctx.has(c))&&(!_u18Q455||q.y===1)&&(!q.cond||(function(){try{return q.cond(p,_venueInfo);}catch(e){return false;}})()));/* [6.97.0 collaudo PO «eviterei di parlare di Nazionale a un OVR basso in B — tutto deve avere una logica»] le domande possono dichiarare una cond di pertinenza */
   const fresh=pool.filter(q=>!_recentInterviewQs.includes(q.q));
+  if(!matchResult&&campionatoNonIniziato1024(p)){const P0=pool.filter(senzaPassato1024);if(P0.length){pool.length=0;P0.forEach(x=>pool.push(x));fresh.length=0;pool.filter(q=>!_recentInterviewQs.includes(q.q)).forEach(x=>fresh.push(x));}}/* [giro 1024] */
   if(escludi183){const f2=pool.filter(q=>!escludi183.has(hIv183(q)));if(!f2.length)return null;const f3=f2.filter(q=>!_recentInterviewQs.includes(q.q));const ch=(f3.length?f3:f2)[Math.floor(Math.random()*(f3.length||f2.length))];_recentInterviewQs.push(ch.q);if(_recentInterviewQs.length>10)_recentInterviewQs.shift();return{q:ch,paper:NEWSPAPERS[Math.floor(Math.random()*NEWSPAPERS.length)]};}
   const chosen=(fresh.length?fresh:pool.length?pool:INTERVIEW_QS)[Math.floor(Math.random()*((fresh.length||pool.length)||INTERVIEW_QS.length))];
   _recentInterviewQs.push(chosen.q);
@@ -66976,7 +66990,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
        risposta si applicano subito, come prima: chiudere la finestra non li annulla. Rosso __CPM_NO_IV24. */
     if(!(typeof window!=='undefined'&&window.__CPM_NO_IV24)&&interviewModal){
       const _m=interviewModal,_t0=_m.tot||{},_tot={m:(_t0.m||0)+(ef.m||0),p:(_t0.p||0)+(ef.p||0),t:(_t0.t||0)+(ef.t||0),f:(_t0.f||0)+(ef.f||0)};
-      if(_m.step!=="rilancio"){setInterviewModal({..._m,step:"rilancio",tone1:ans.tone,q0:_m.q,q:(_m.matchCtx==="presentazione"&&!(typeof window!=="undefined"&&window.__CPM_NO_PRES214))?rilPres214(ans.tone,(player.club&&player.club.id)||"c"):rilancio24(ans.tone,((_m.q&&_m.q.q)||"")+((typeof window!=='undefined'&&window.__CPM_NO_RIL12)?"":"|"+(player.season||1)+"|"+(player.week||1)),_m.esito222)/* [7.999.12 collaudo PO «seconda domanda sempre uguale»] il seme cambia a ogni partita */,tot:_tot});return;}
+      if(_m.step!=="rilancio"){setInterviewModal({..._m,step:"rilancio",tone1:ans.tone,q0:_m.q,q:(_m.matchCtx==="presentazione"&&!(typeof window!=="undefined"&&window.__CPM_NO_PRES214))?rilPres214(ans.tone,(player.club&&player.club.id)||"c"):rilancio24(ans.tone,((_m.q&&_m.q.q)||"")+((typeof window!=='undefined'&&window.__CPM_NO_RIL12)?"":"|"+(player.season||1)+"|"+(player.week||1)),_m.esito222||(campionatoNonIniziato1024(player)?{nonIniziato:true}:null))/* [giro 1024] [7.999.12 collaudo PO «seconda domanda sempre uguale»] il seme cambia a ogni partita */,tot:_tot});return;}
       setInterviewModal({..._m,step:"esito",tone2:ans.tone,tot:_tot});return;
     }
     setInterviewFeedback({tone:ans.tone,label:toneLabel,ef});
