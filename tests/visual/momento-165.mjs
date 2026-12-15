@@ -188,10 +188,10 @@ try {
       chiaviAperte++; perche[fine.perche] = (perche[fine.perche] || 0) + 1;
       const k = await page.evaluate(() => { const C = window.__CPM_CAREER, md = C.thisWeekMd(), p = C.snapshot();
         const e = (p.calendar || []).find(m => m.week === (p.week || 1) && m.matchday === (md && md.matchday));
-        return { prompt: !!document.querySelector('[data-cpm="partita23"]') || /Simula e avanza|Simula partita/i.test(document.body.innerText), chiave: C.chiave163(), giocata: !!(e && e.played) }; });
+        return { prompt: !!document.querySelector('[data-cpm="partita23"]') || !!document.querySelector('[data-cpm="simula-v2"]') /* [giro 1006] senza finestra: la Home col suo Simula */ || /Simula e avanza|Simula partita/i.test(document.body.innerText), chiave: C.chiave163(), giocata: !!(e && e.played) }; });
       if (k.prompt && k.chiave && !k.giocata) chiaviOk++; else note.push(`fermata partita anomala: ${JSON.stringify(k)}`);
       tocchi++;
-      if (!(await clicca(page, '[data-cpm="simula-conferma"]'))) { await page.getByText('Simula partita', { exact: false }).first().click({ timeout: 5000 }).catch(() => {}); }
+      if (!(await clicca(page, '[data-cpm="simula-conferma"]')) && !(await clicca(page, '[data-cpm="simula-v2"]')))/* [giro 1006] senza finestra si simula dalla Home */ { await page.getByText('Simula partita', { exact: false }).first().click({ timeout: 5000 }).catch(() => {}); }
       await sleep(1500);
     } else if (motivo === 'scelta da fare') {
       scelteAperte++;

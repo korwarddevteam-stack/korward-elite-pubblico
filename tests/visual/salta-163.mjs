@@ -104,12 +104,21 @@ try {
       chiaviAperte++;
       const k = await page.evaluate(() => { const C = window.__CPM_CAREER, md = C.thisWeekMd(), p = C.snapshot();
         const e = (p.calendar || []).find(m => m.week === (p.week || 1) && m.matchday === (md && md.matchday));
-        return { prompt: !!document.querySelector('[data-cpm="partita23"]') || /Simula e avanza|Simula partita/i.test(document.body.innerText), chiave: C.chiave163(), giocata: !!(e && e.played) }; });
+        return { prompt: !!document.querySelector('[data-cpm="partita23"]') || !!document.querySelector('[data-cpm="simula-v2"]') /* [giro 1006] senza finestra: la Home col suo Simula */ || /Simula e avanza|Simula partita/i.test(document.body.innerText), chiave: C.chiave163(), giocata: !!(e && e.played) }; });
       if (k.prompt && k.chiave && !k.giocata) chiaviOk++;
       else note.push(`fermata chiave anomala: ${JSON.stringify(k)}`);
       /* il giocatore qui sceglie: il banco simula dal prompt aperto (stesso bottone del gioco) */
       tocchi++;
-      if (!(await clicca(page, '[data-cpm="simula-conferma"]'))) { await page.getByText('Simula partita', { exact: false }).first().click({ timeout: 5000 }).catch(() => {}); }
+      if (!(await page.$('[data-cpm="simula-conferma"]'))) { await page.evaluate(() => { const b = [...document.querySelectorAll('[data-cpm="salta163-riepilogo"] button')].pop(); if (b) b.click(); }).catch(() => {}); await sleep(500); }/* [giro 1006] il riepilogo copre la Home */
+      if (!(await clicca(page, '[data-cpm="simula-conferma"]')) && !(await clicca(page, '[data-cpm="simula-v2"]')))/* [giro 1006] senza finestra si simula dalla Home */ { await page.getByText('Simula partita', { exact: false }).first().click({ timeout: 5000 }).catch(() => {}); }
+      await sleep(1500);
+    } else if (motivo === 'chiamata') {
+      /* [giro 1006] la chiamata in prima squadra (giro 912, a caso secondo la forma) e' di un altro guardiano: qui il banco simula dalla Home
+         come il giocatore che non vuole andare coi grandi. Prima la finestra restava aperta e il banco la chiudeva senza simulare (la
+         corsa si sarebbe rifermata sulla stessa settimana). */
+      tocchi++;
+      await page.evaluate(() => { const b = [...document.querySelectorAll('[data-cpm="salta163-riepilogo"] button')].pop(); if (b) b.click(); }).catch(() => {}); await sleep(500);
+      if (!(await clicca(page, '[data-cpm="simula-conferma"]'))) await clicca(page, '[data-cpm="simula-v2"]');
       await sleep(1500);
     } else if (motivo === 'fine stagione') { break; }
     else {

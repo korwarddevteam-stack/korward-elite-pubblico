@@ -161,7 +161,7 @@ try {
         if (c.esito === 'scaduto') { ok(false, `${nome}: la corsa non si è fermata entro 200 s`); break; }
         const motivo = c.fine ? c.fine.motivo : '?'; fermate[motivo] = (fermate[motivo] || 0) + 1;
         if (motivo === 'partita chiave') { perche.push(`W${c.fine.w} ${c.fine.perche}`); tocchi++;
-          if (!(await clicca(page, '[data-cpm="simula-conferma"]'))) await page.getByText('Simula partita', { exact: false }).first().click({ timeout: 5000 }).catch(() => {});
+          if (!(await clicca(page, '[data-cpm="simula-conferma"]')) && !(await clicca(page, '[data-cpm="simula-v2"]')))/* [giro 1006] senza finestra si simula dalla Home */ await page.getByText('Simula partita', { exact: false }).first().click({ timeout: 5000 }).catch(() => {});
           await sleep(1500); }
         else if (motivo === 'fine stagione') break;
         else { tocchi++; await page.evaluate(() => { try { window.__CPM_CAREER.scegli(0); } catch (e) {} window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.chiudi163(); });

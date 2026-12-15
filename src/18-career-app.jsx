@@ -2104,6 +2104,41 @@ const getThisWeekMatchday=()=>{
      Gli impulsi di routine si scelgono da soli con un'estrazione seedata (§3 del progetto: hashStr, mai Math.random) fra le
      scelte che il conto permette, e il riepilogo finale li elenca. Rosso __CPM_NO_SALTA153 = tasto assente. */
   const[salta163,setSalta163]=useState(null);/* null | {fase:"conferma"} | {fase:"corsa",...} */
+  /* [giro 1006 · PO-1160, scelta di Antonio sulla scheda 15/12 20:01 UTC «Toglila del tutto»] NIENTE FINESTRA PRE-PARTITA. Il prompt resta lo
+     stato che porta la partita della settimana (decisione del mister, «Vai al prossimo momento», scorciatoie), ma non si disegna piu':
+     appena la decisione del mister c'e', si fa da soli quello che faceva il tasto giusto della finestra.
+     «⚽ Gioca» (o Avanza/tastiera) → la partita: col modo ricordato (giro 903) come «Come l'ultima volta», senza modo → la pre-partita;
+     il modo si cambia dalle Formazioni («indietro» → pre-partita, giro 294). «Simula» della Home → simula subito (anche la sala stampa del
+     giro 522). Squalificato, non convocato/svincolato o Primavera dopo la prima squadra → la settimana si simula, col motivo in un avviso.
+     «Non ora» = non toccare il tasto. Le sonde che aprono il prompt dal varco apriPartita (_sonda1006) vedono ancora la finestra.
+     Rosso window.__CPM_NO_G1006: la finestra torna come prima. */
+  const fatto1006Ref=useRef(null);
+  const _g1006=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1006);
+  useEffect(()=>{try{
+    if(!_g1006()||!showMatchPrompt||showMatchPrompt._sonda1006||!coachDecision)return;
+    if(fatto1006Ref.current===showMatchPrompt)return;
+    if(salta163&&salta163.fase==="corsa")return;/* la corsa di «Vai al prossimo momento» decide da se' (simula o si ferma) */
+    if(showMatchPrompt._salta1006){fatto1006Ref.current=showMatchPrompt;setShowMatchPrompt(null);return;}/* fermata su partita chiave o chiamata: si resta sulla Home, col suo Gioca e il suo Simula */
+    if(simPres522||interviewModal)return;
+    fatto1006Ref.current=showMatchPrompt;
+    const _c912=(!showMatchPrompt.type||showMatchPrompt.type==="league")?chiamata912(player):null;
+    const _sim=(motivo)=>{if(motivo)notify(motivo,TH.warning);if(simula522())return;if(player.isSuspended)setPlayer(p=>({...p,isSuspended:false}));simulateAndAdvance();};
+    let az;
+    if(simula302||player.injured)az="simula";
+    else if(_c912&&_c912.giocata){az="primavera";}
+    else if(player.isSuspended){az="squalifica";}
+    else if(coachDecision.status==="not_called"&&!_c912){az="non_convocato";}
+    else az="gioca";
+    try{if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))(window.__CPM_G1006=window.__CPM_G1006||[]).push({w:player.week||1,az,dec:coachDecision.status,modo:player.modoPartita903||null});}catch(_e){}
+    if(az==="simula")return _sim(null);
+    if(az==="primavera")return _sim("Questa settimana la Primavera gioca senza di te");
+    if(az==="squalifica")return _sim("Sei squalificato: la partita viene simulata");
+    if(az==="non_convocato")return _sim(coachDecision.reason?("Non convocato: "+coachDecision.reason):"Non convocato: la partita viene simulata");
+    const _mem903=(_g903()&&["intera","salta","solo"].includes(player.modoPartita903)&&showMatchPrompt.type!=="national"&&!_c912)?player.modoPartita903:null;
+    modoChiesto903Ref.current=_mem903;
+    if(coachDecision.status==="bench")notify(coachDecision.reason?("Parti dalla panchina: "+coachDecision.reason):"Parti dalla panchina",TH.warning);
+    setShowMatchPrompt(null);setCoachDecision(null);startMatch();
+  }catch(_e){}},[showMatchPrompt,coachDecision,salta163,simPres522,interviewModal]);// eslint-disable-line
   /* [giro 238 · PO-501] a corsa finita si apre la finestra del richiamo arrivato durante la corsa (dopo la dichiarazione di salta163) */  useEffect(()=>{if(salta163&&salta163.fase==="corsa")return;const r=rich238Ref.current;if(!r)return;rich238Ref.current=null;
     if((player.season||1)===((player.richiamo198&&player.richiamo198.s)||0)&&(player.renewalSeason||0)!==(player.season||1)&&!player.contractExpired)setRichiamo198(r);},[salta163]);// eslint-disable-line
   const[saltaTick163,setSaltaTick163]=useState(0);
@@ -2350,7 +2385,7 @@ const getThisWeekMatchday=()=>{
       if(player.injured){if(!player.weekLived){liveCurrentWeek();return;}doAdvanceWeek();return;}
       if(!player.weekLived){liveCurrentWeek();return;}
       const md=getThisWeekMatchday();
-      if(md){{const _c=chiamata912(player);if(_c&&!_c.giocata){setSimula302(false);setShowMatchPrompt(md);return _saltaStop163("chiamata",{chi:"prima squadra"});}}/* [giro 912] */const k=_chiave165(player,md);setSimula302(!k||(typeof window!=='undefined'&&!!window.__CPM_NO_G188));setShowMatchPrompt(md);if(k)return _saltaStop163("partita chiave",{perche:k});return;}/* [giro 188 PO-400] alla fermata per partita chiave il riquadro e' quello di sempre (Gioca + Simula, con le regole convocato/infortunio/squalifica); le gare senza posta restano in modalita' Simula e le chiude il tasto da solo. Rosso __CPM_NO_G188 */
+      if(md){{const _c=chiamata912(player);if(_c&&!_c.giocata){setSimula302(false);setShowMatchPrompt(_g1006()?{...md,_salta1006:true}:md);return _saltaStop163("chiamata",{chi:"prima squadra"});}}/* [giro 912] */const k=_chiave165(player,md);setSimula302(!k||(typeof window!=='undefined'&&!!window.__CPM_NO_G188));setShowMatchPrompt(_g1006()?{...md,_salta1006:true}:md);if(k)return _saltaStop163("partita chiave",{perche:k});return;}/* [giro 188 PO-400] alla fermata per partita chiave il riquadro e' quello di sempre (Gioca + Simula, con le regole convocato/infortunio/squalifica); le gare senza posta restano in modalita' Simula e le chiude il tasto da solo. Rosso __CPM_NO_G188 */
       doAdvanceWeek();
     }catch(_e){_saltaStop163("errore");}
   },[saltaTick163]);// eslint-disable-line
@@ -2497,7 +2532,7 @@ const getThisWeekMatchday=()=>{
       avv166:()=>{try{const av=(CLUBS||[]).find(c=>c.lg===(player.club&&player.club.lg)&&c.id!==(player.club&&player.club.id));return av?{id:av.id,peso:calcMatchWeight(player,av.id,player.standings||[],player.week||1)}:null;}catch(e){return null;}},/* [giro 166] sola sonda: l'avversario che apriPartita mette nel prompt e il suo peso */
       apriPartita:(stato,tipo166)=>{try{const av=(CLUBS||[]).find(c=>c.lg===(player.club&&player.club.lg)&&c.id!==(player.club&&player.club.id))||{id:"x",n:"FC Avversario"};
         setCoachDecision({status:stato||"starter",reason:"Sei tra i migliori della rosa: il mister non può lasciarti fuori."});
-        setShowMatchPrompt({type:tipo166||"league",isHome:false,opponentName:av.n,opponentId:av.id});return true;}catch(e){return "error:"+(e&&e.message);}},
+        setShowMatchPrompt({type:tipo166||"league",isHome:false,opponentName:av.n,opponentId:av.id,_sonda1006:true});return true;}catch(e){return "error:"+(e&&e.message);}},
       apriPresentazione:(beat)=>{try{setPresEvent({beat:Math.max(0,beat|0)});return true;}catch(e){return "error:"+(e&&e.message);}},
       apriGala:(aw)=>{try{setSeasonAwardsData(aw||{
         palloneOro:{playerWins:true,top3:[{name:"TU",isPlayer:true,club:"FC Merseyside",goals:34},{name:"L. Moreno",club:"CF Madrid",goals:31},{name:"K. Adeyemi",club:"Deutsche Elf",goals:29}]},
@@ -8798,7 +8833,7 @@ const getThisWeekMatchday=()=>{
       )}
 
       {/* == Match Prompt — Gioca / Simula / Annulla == */}
-      {showMatchPrompt&&!(simPres522&&interviewModal)/* [giro 522] sotto la sala stampa il prompt aspetta */&&(
+      {showMatchPrompt&&(!_g1006()||showMatchPrompt._sonda1006)/* [giro 1006 · PO-1160] la finestra non si disegna piu' (rosso __CPM_NO_G1006; varco sonde) */&&!(simPres522&&interviewModal)/* [giro 522] sotto la sala stampa il prompt aspetta */&&(
         /* [23/09 POC — collaudo PO «schermata fuori standard / uniformita'»] stesso Modal del kit del pop-up della
            settimana: allineato a sinistra, stemma dell'avversario al posto del pallone gigante, decisione del mister
            con i token semantici, azione primaria del kit. Rosso __CPM_NO_MATCHPROMPT23. */

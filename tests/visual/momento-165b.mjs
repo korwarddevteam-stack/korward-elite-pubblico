@@ -151,7 +151,7 @@ try {
       fermate[motivo] = (fermate[motivo] || 0) + 1;
       if (motivo === 'partita chiave') {
         tocchi++;
-        if (!(await clicca(page, '[data-cpm="simula-conferma"]'))) { await page.getByText('Simula partita', { exact: false }).first().click({ timeout: 5000 }).catch(() => {}); }
+        if (!(await clicca(page, '[data-cpm="simula-conferma"]')) && !(await clicca(page, '[data-cpm="simula-v2"]')))/* [giro 1006] senza finestra si simula dalla Home */ { await page.getByText('Simula partita', { exact: false }).first().click({ timeout: 5000 }).catch(() => {}); }
         await sleep(1500);
       } else if (motivo === 'scelta da fare') {
         scelteAperte++; const ti = c.fine.storia || 'senza tipo'; storie[ti] = (storie[ti] || 0) + 1;

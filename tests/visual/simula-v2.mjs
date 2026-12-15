@@ -21,7 +21,7 @@ const statoSim = (page) => page.evaluate(() => { const x = document.querySelecto
   const s = await statoSim(page);
   if (!s) ko.push('A: manca il tasto Simula'); else { if (!s.dis || !/vivi la settimana/.test(s.motivo)) ko.push('A: Simula non spento col motivo (' + s.motivo + ')'); if (s.h < 44 || s.w < 44) ko.push('A: tasto ' + Math.round(s.w) + 'x' + Math.round(s.h)); }
   console.log('  A settimana da vivere: ' + JSON.stringify(s)); await ctx.close(); }
-/* 2) settimana vissuta: Simula apre il prompt con la scelta fatta */
+/* 2) settimana vissuta: Simula simula subito (giro 1006; prima apriva il prompt con la scelta fatta) */
 { const { ctx, page } = await apriBancoV2(b, srv.address().port, f, { rosso: ROSSO, errs, prep: 'p.weekLived=true;p.injured=false;p.isSuspended=false;' });
   const s = await statoSim(page); const w0 = await page.evaluate(() => document.querySelector('[data-cpm="testata-v2"]')?.textContent || '');
   if (!s) ko.push('B: manca il tasto Simula');
@@ -34,7 +34,11 @@ const statoSim = (page) => page.evaluate(() => { const x = document.querySelecto
       return { scelta: !!m.querySelector('[data-cpm="simula-scelta"]'), gioca: [...m.querySelectorAll('button')].some(x => /^Gioca/.test((x.textContent || '').trim())), conf: !!m.querySelector('[data-cpm="simula-conferma"]'),
         mister: /titolare|panchina|convocato/i.test(m.textContent) }; });
     console.log('  B prompt: ' + JSON.stringify(p));
-    if (!p) ko.push('B: Simula non apre il prompt della partita'); else { if (!p.scelta || p.gioca || !p.conf) ko.push('B: prompt senza la scelta Simula fatta ' + JSON.stringify(p)); if (!p.mister) ko.push('B: manca la decisione del mister'); }
+    /* [giro 1006 · PO-1160 «Toglila del tutto»] la finestra non c'e' piu': Simula della Home simula subito e la settimana avanza */
+    if (!p) { const w1 = await page.evaluate(() => document.querySelector('[data-cpm="testata-v2"]')?.textContent || '');
+      const sett = t => (t.match(/Sett\.\s*(\d+)/) || [])[1];
+      console.log(`  B senza finestra: settimana ${sett(w0)} -> ${sett(w1)}`); if (!(+sett(w1) > +sett(w0))) ko.push('B: Simula non ha avanzato la settimana'); }
+    else { if (!p.scelta || p.gioca || !p.conf) ko.push('B: prompt senza la scelta Simula fatta ' + JSON.stringify(p)); if (!p.mister) ko.push('B: manca la decisione del mister'); }
     if (p) { await page.click('[data-cpm="simula-conferma"]'); await sleep(2500);
       const w1 = await page.evaluate(() => document.querySelector('[data-cpm="testata-v2"]')?.textContent || '');
       const sett = t => (t.match(/Sett\.\s*(\d+)/) || [])[1];

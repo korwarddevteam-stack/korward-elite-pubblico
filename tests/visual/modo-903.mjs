@@ -53,12 +53,20 @@ async function partita(page, { scelta = 'intera', viaMemoria = false, cambia = f
   out.prompt = await page.evaluate(() => { const m = document.querySelector('[data-cpm="partita23"]'); if (!m) return null;
     return { mem: !!document.querySelector('[data-cpm="gioca-903"]'), mem903: ((document.querySelector('[data-cpm="gioca-903-tasto"]') || {}).textContent || '').trim(), cambia: !!document.querySelector('[data-cpm="cambia-903"]'),
       bottoni: [...m.querySelectorAll('button')].map(b => (b.textContent || '').trim()) }; });
-  if (!out.prompt) { out.err = 'finestra della partita non trovata'; return out; }
-  if (foto) await page.screenshot({ path: path.join(FOTO, foto) }).catch(() => {});
-  let senzaMem = !viaMemoria;
-  if (viaMemoria && !await tocca('[data-cpm="gioca-903-tasto"]', null, 'finestra:tasto ricordato')) { out.mancaMem = true; senzaMem = true; }/* nel rosso: si gioca dalla strada di sempre e si contano i tocchi */
-  if (senzaMem) { if (cambia) { if (!await tocca('[data-cpm="cambia-903"]', null, 'finestra:Cambia')) { out.err = 'Cambia assente'; return out; } }
-    else if (!await tocca('[data-cpm="partita23"] button', '^Gioca la partita', 'finestra:Gioca la partita')) { out.err = 'Gioca la partita assente'; return out; } }
+  /* [giro 1006 · PO-1160 «Toglila del tutto»] la finestra non c'e' piu': «⚽ Gioca» porta dritti alla partita col modo ricordato; il modo si
+     cambia dalle Formazioni («← Indietro» → pre-partita). Con la finestra (rosso __CPM_NO_G1006) si usa la strada di prima. */
+  if (out.prompt) {
+    if (foto) await page.screenshot({ path: path.join(FOTO, foto) }).catch(() => {});
+    let senzaMem = !viaMemoria;
+    if (viaMemoria && !await tocca('[data-cpm="gioca-903-tasto"]', null, 'finestra:tasto ricordato')) { out.mancaMem = true; senzaMem = true; }/* nel rosso: si gioca dalla strada di sempre e si contano i tocchi */
+    if (senzaMem) { if (cambia) { if (!await tocca('[data-cpm="cambia-903"]', null, 'finestra:Cambia')) { out.err = 'Cambia assente'; return out; } }
+      else if (!await tocca('[data-cpm="partita23"] button', '^Gioca la partita', 'finestra:Gioca la partita')) { out.err = 'Gioca la partita assente'; return out; } }
+  } else {
+    out.diretto = true;
+    if (cambia) { if (!await page.waitForFunction(() => typeof window.__CPM_PHASE === 'function' && window.__CPM_PHASE() === 'formations', null, { timeout: 30000, polling: 100 }).then(() => true).catch(() => false)) { out.err = 'Formazioni non raggiunte per cambiare modo'; return out; }
+      await sleep(800); if (!await tocca('[data-cpm="indietro294"]', null, 'formazioni:Indietro')) { out.err = 'Indietro assente nelle Formazioni'; return out; }
+      await page.waitForFunction(() => window.__CPM_PHASE() === 'matchday', null, { timeout: 30000, polling: 100 }).catch(() => {}); }
+  }
   /* dalla finestra al calcio d'inizio: si preme il tasto della strada su ogni schermata che lo chiede */
   const t0 = Date.now(); let ultimaF = null;
   while (Date.now() - t0 < 150000) {
@@ -98,16 +106,17 @@ async function braccioVerde() {
   const m0 = await snap(A.page); ck('M migrazione', m0 && m0.has && m0.modo === null, J(m0));
   await aHome(A.page, true);
   const a1 = await partita(A.page, { scelta: 'intera', foto: 'prima-finestra.png' }); console.log('  ' + riga('A1', a1));
-  ck('A1 prima partita', a1.ok && !a1.prompt.mem && a1.prepartitaVista && a1.salvato && a1.salvato.modo === 'intera', `tocchi ${a1.tocchi}, salvato ${J(a1.salvato)}`);
+  const memo = o => !!(o.prompt ? o.prompt.mem : (o.diretto && o.modo903 && o.modo903.applicato));
+  ck('A1 prima partita', a1.ok && !memo(a1) && a1.prepartitaVista && a1.salvato && a1.salvato.modo === 'intera', `tocchi ${a1.tocchi}, salvato ${J(a1.salvato)}`);
   await aHome(A.page, false);
   const a2 = await partita(A.page, { viaMemoria: true, foto: 'dopo-finestra.png' }); console.log('  ' + riga('A2', a2));
-  ck('A2 seconda partita ricordata', a2.ok && a2.prompt.mem && a2.prompt.cambia && /intera/.test(a2.prompt.mem903) && !a2.prepartitaVista && a2.modo903 && a2.modo903.applicato === 'intera' && a2.tocchi <= 4 && a2.tocchi < a1.tocchi && a2.soli === false, `tocchi ${a1.tocchi} → ${a2.tocchi}, soli salienti ${a2.soli}`);
+  ck('A2 seconda partita ricordata', a2.ok && memo(a2) && (a2.diretto || (a2.prompt.cambia && /intera/.test(a2.prompt.mem903))) && !a2.prepartitaVista && a2.modo903 && a2.modo903.applicato === 'intera' && a2.tocchi <= 4 && a2.tocchi < a1.tocchi && a2.soli === false, `tocchi ${a1.tocchi} → ${a2.tocchi}, soli salienti ${a2.soli}`);
   await aHome(A.page, false);
   const a3 = await partita(A.page, { cambia: true, scelta: 'salta', foto: 'dopo-cambia.png' }); console.log('  ' + riga('A3', a3));
   ck('A3 Cambia apre la pre-partita', a3.ok && a3.prepartitaVista && (a3.prepartita || []).some(t => /^Analisi dell'avversario/.test(t)) && (a3.prepartita || []).some(t => /^Gioca solo i momenti salienti/.test(t)) && a3.salvato && a3.salvato.modo === 'salta', `pre-partita ${J(a3.prepartita)}, salvato ${J(a3.salvato)}`);
   await aHome(A.page, false);
   const a4 = await partita(A.page, { viaMemoria: true }); console.log('  ' + riga('A4', a4));
-  ck('A4 «salta» ricordato', a4.ok && /senza formazioni/.test(a4.prompt.mem903 || '') && !a4.prepartitaVista && a4.tocchi === 2, `tocchi ${a4.tocchi}`);
+  ck('A4 «salta» ricordato', a4.ok && (a4.diretto ? (a4.modo903 && a4.modo903.applicato === 'salta' && a4.tocchi === 1) : (/senza formazioni/.test(a4.prompt.mem903 || '') && a4.tocchi === 2)) && !a4.prepartitaVista, `tocchi ${a4.tocchi}`);
   if (A.errs.length) console.log('  errori di pagina A: ' + J(A.errs.slice(0, 5)));
   ck('A errori di pagina', A.errs.length === 0, String(A.errs.length));
   await A.b.close(); A.srv.close();
@@ -119,7 +128,7 @@ async function braccioVerde() {
   ck('B1 prima partita a soli salienti', b1.ok && b1.salvato && b1.salvato.modo === 'solo', `tocchi ${b1.tocchi}`);
   await aHome(B.page, false);
   const b2 = await partita(B.page, { viaMemoria: true }); console.log('  ' + riga('B2', b2));
-  ck('B2 «solo» ricordato', b2.ok && /salienti/.test(b2.prompt.mem903 || '') && !b2.prepartitaVista && b2.modo903 && b2.modo903.applicato === 'solo' && b2.tocchi <= 4 && b2.passi.includes('fase:formations') && b2.soli === true, `tocchi ${b1.tocchi} → ${b2.tocchi}, soli salienti ${b2.soli}`);
+  ck('B2 «solo» ricordato', b2.ok && (b2.diretto || /salienti/.test(b2.prompt.mem903 || '')) && !b2.prepartitaVista && b2.modo903 && b2.modo903.applicato === 'solo' && b2.tocchi <= 4 && b2.passi.includes('fase:formations') && b2.soli === true, `tocchi ${b1.tocchi} → ${b2.tocchi}, soli salienti ${b2.soli}`);
   ck('B errori di pagina', B.errs.length === 0, String(B.errs.length));
   await B.b.close(); B.srv.close();
   return { ok: esiti.every(e => e.v), esiti, tocchi: { prima: a1.tocchi, intera: a2.tocchi, salta: a4.tocchi, soloPrima: b1.tocchi, solo: b2.tocchi } };
@@ -134,8 +143,8 @@ async function braccioRosso() {
   await aHome(R.page, false);
   const r2 = await partita(R.page, { viaMemoria: true }); console.log('  ' + riga('R2', r2));
   await R.b.close(); R.srv.close();
-  const giudicabile = r1.ok && r2.prompt;
-  const passa = giudicabile && r2.prompt.mem && !r2.prepartitaVista && r2.tocchi <= 4 && r2.tocchi < r1.tocchi;
+  const giudicabile = r1.ok && (r2.prompt || r2.diretto);
+  const passa = giudicabile && (r2.prompt ? r2.prompt.mem : true) && !r2.prepartitaVista && r2.tocchi <= 4 && r2.tocchi < r1.tocchi;
   return { giudicabile: !!giudicabile, bocciato: !!giudicabile && !passa, tocchi: [r1.tocchi, r2.tocchi] };
 }
 
