@@ -17,12 +17,12 @@ Ordinati per impatto visivo (il più evidente in alto):
 | # | Tipo | Difetto visto | Dove (seme, highlight) | Stato |
 |---|---|---|---|---|
 | 1 | Cross parato | «Il portiere esce e blocca il cross», ma il portiere resta sulla linea, il pallone cade a terra 2,7 m davanti a lui e rotola verso il campo fino a 5,6 m: testo e 3D si contraddicono | 1234 h4 (68') | **corretto, pezzo 1** |
-| 2 | Dopo ogni esito non-gol (muro, parata, respinta, contrasto) | il pallone resta fermo nel cerchio della zona e i 22 stanno immobili per 9-22 s reali: nessuno va sul pallone vagante | 1234 h1/h6/h7, 55 h5, 99 h2 | da fare (pezzo 2) |
-| 3 | Contrasto finito in fallo | la scivolata parte lontano dal portatore, il pallone se ne va da solo, nessuno cade: fallo fischiato senza contatto visibile | 1234 h1 (7') | da fare |
-| 4 | Colpo di testa murato | il difensore «mura» un colpo di testa con una scivolata a terra: gesto incoerente con l'altezza del pallone | 1234 h6 (88') | da fare |
-| 5 | Conclusione di prima murata | prima del muro il pallone sale a campanile sopra la testa dell'eroe e poi riappare a terra fra i piedi del difensore | 1234 h7 (93') | da fare |
-| 6 | Cross dalla fascia | l'eroe e il suo marcatore si compenetrano nel gesto del cross (due corpi uno dentro l'altro) | 1234 h4 | da fare |
-| 7 | Cross e testa, camera | dopo il cross la regia resta sull'eroe lontano: la presa/parata in area si vede piccola o non si vede | 1234 h4, 55 h5 | da fare |
+| 2 | Dopo ogni esito non-gol (muro, parata, respinta, contrasto) | il pallone resta fermo nel cerchio della zona e i 22 stanno immobili per 9-22 s reali: nessuno va sul pallone vagante | 1234 h1/h6/h7, 55 h5, 99 h2 | **falso allarme** (vedi sotto) |
+| 3 | Contrasto finito in fallo | la scivolata parte lontano dal portatore, il pallone se ne va da solo, nessuno cade: fallo fischiato senza contatto visibile | 1234 h1 (7') | da riverificare (filmato col teatro spento) |
+| 4 | Colpo di testa murato | il difensore «mura» un colpo di testa con una scivolata a terra: gesto incoerente con l'altezza del pallone | 1234 h6 (88') | **corretto, pezzo 3** |
+| 5 | Conclusione di prima murata | prima del muro il pallone sale a campanile sopra la testa dell'eroe e poi riappare a terra fra i piedi del difensore | 1234 h7 (93') | da riverificare (filmato col teatro spento) |
+| 6 | Cross dalla fascia | l'eroe e il suo marcatore si compenetrano nel gesto del cross (due corpi uno dentro l'altro) | 1234 h4 | **non confermato**: misura 0,56 u minimo, è contatto, non compenetrazione |
+| 7 | Cross e testa, camera | dopo il cross la regia resta sull'eroe lontano: la presa/parata in area si vede piccola o non si vede | 1234 h4, 55 h5 | confermato col teatro acceso, prossimo |
 
 ## Pezzo 1 — La presa del portiere sul cross finisce in mano (rosso `__CPM_NO_G1022`)
 
@@ -59,5 +59,34 @@ Foto prima/dopo: `docs/sviluppo/giro1022/presa-prima-dopo.jpg`.
 - **Non girati qui** (pesanti, li gira il treno su Actions): gate `validate-situations`, `partita-vera`, `replay`, `career-critical`,
   `save-compat`. Il gate gira a corpi spenti: la presa cambia solo quota d'arrivo e coda della scena del cross parato forzato.
 
+## Correzione dell'elenco: la sonda aveva la costruzione spenta
+`misura-1022-filmini.mjs` apre il gioco con `?cpmtest=1` e senza `__CPM_CINE`: così la costruzione dell'azione e il «vincitore
+dell'esito» del giro 31 (`_post31`) sono spenti, e il pallone dopo un contrasto restava di nessuno. Rifatte le misure con
+`CPM_FLAG=__CPM_CINE` (partite 1234, 2021, 7, 55):
+- **difetto 2 (pallone abbandonato)**: falso allarme. Sui contrasti persi il vincitore prende il pallone (giocatore più vicino a
+  0,1-0,2 u nella coda della scena). Nessuna modifica.
+- **difetto 6 (corpi compenetrati)**: non confermato. Distanza minima eroe–avversario 0,56-0,6 u su 21 highlight (un pavimento di
+  separazione esiste): è contatto, non un corpo dentro l'altro. Nella foto del seme 1234 h4 il marcatore è DIETRO l'eroe, coperto.
+- **difetti 4 e 7**: confermati anche col gioco completo. **3 e 5** da rifilmare (non ricapitati nei semi rifatti).
+La sonda ora annota anche `hd` (avversario più vicino all'eroe); `misura-1022-corpi.mjs` misura lo stesso sul banco (5 cross: 1
+contatto a 0,58 u).
+
+## Pezzo 3 — Il colpo di testa si mura in piedi (rosso `__CPM_NO_G1022B`)
+**Causa.** Il muro del giro 41 (`src/12`, esito «blocked» su tiro e testa) mette il difensore più vicino al punto del muro in
+`opp_tackle` e gli suona la clip `tackle`; finito il gesto del canale `_mateFx`, il ripiego dei gesti (`oppActType==='opp_tackle'`)
+rimonta la scivolata. Sul colpo di testa il pallone passa al muro a 0,7-1,5 u d'altezza: il difensore gli scivolava sotto.
+**Correzione.** Solo sulla testa (`t==="header"`): il gesto del muro è la clip `header` (la stessa della reazione di reparto
+7.519) e il difensore è marcato `_tst1022` per la scena, così il ripiego non rimonta la scivolata. Passo e punto del muro
+(giri 41/343, `_slideSpd10`) invariati; tiro invariato. Gancio di sola lettura `__CPM_GESTI1022(r)` (clip e peso degli avversari
+vicino al pallone, letti dagli avatar disegnati).
+**Guardiano `npm run testa-1022`** (corpi accesi, 412×915, pagina nuova per scena, esito forzato «blocked»), MAPPA nella riga di
+src/12-13. Misure:
+- verde 5/5 scene (gi1, 41, 55, 88, 124): 0 fotogrammi di scivolata vicino al pallone, colpo di testa del difensore in tutte,
+  pallone a 0,72-1,54 u d'altezza mentre il difensore la prende;
+- rosso (`CPM_ROSSO=1`) 3/3: scivolata in tutte (4-11 fotogrammi), nessun colpo di testa.
+Foto `docs/sviluppo/giro1022/testa-prima-dopo.jpg` (gi53: a sinistra la scivolata, a destra il difensore in piedi).
+**Controlli:** testa-1022 verde+rosso · difesa-343 verde (e rosso vede) · nomi-scrittori-696 verde (aggiunto il nome del codice 34
+«presa1022» del pezzo 1, che mancava) · test:logic verde · mappa-unica verde. Non girati qui: gate, partita-vera (al treno).
+
 ## Cosa resta aperto
-I difetti 2-7 dell'elenco, uno per pezzo. Prossimo: il 2 (dopo l'esito qualcuno va sul pallone vagante).
+Prossimo: il 7 (camera dopo il cross). Poi rifilmare 3 e 5 col teatro acceso.
