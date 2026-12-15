@@ -72,7 +72,7 @@ async function stagione(rosso) {
     const motivo = f ? f.motivo : '?'; fermate[motivo] = (fermate[motivo] || 0) + 1;
     if (motivo === 'rinnovo') rinnovo.push(`W${f.w}`);
     await richiamo(page, visti);
-    if (motivo === 'partita chiave') { if (!(await clicca(page, '[data-cpm="simula-conferma"]'))) await page.getByText('Simula partita', { exact: false }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(1500); }
+    if (motivo === 'partita chiave') { if (!(await page.$('[data-cpm="simula-conferma"]'))) { await page.evaluate(() => { const b = [...document.querySelectorAll('[data-cpm="salta163-riepilogo"] button')].pop(); if (b) b.click(); }).catch(() => {}); await sleep(500); }/* [giro 1006] il riepilogo copre la Home */ if (!(await clicca(page, '[data-cpm="simula-conferma"]')) && !(await clicca(page, '[data-cpm="simula-v2"]')))/* [giro 1006] senza finestra si simula dalla Home */ await page.getByText('Simula partita', { exact: false }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(1500); }
     else if (motivo === 'fine stagione') break;
     else { await page.evaluate(() => { try { window.__CPM_CAREER.scegli(0); } catch (e) {} window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.chiudi163(); });
       if (motivo === 'mercato') await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); if (p.transferSaga && !p.transferSaga.delivered) window.__CPM_CAREER.patch({ transferSaga: null }); });

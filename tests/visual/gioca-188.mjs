@@ -31,7 +31,7 @@ await installCdnRoutes(page);
 const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 200)));
 const clicca = async (sel) => { const el = await page.$(sel); if (!el) return false; try { await el.scrollIntoViewIfNeeded(); await el.click({ timeout: 4000 }); return true; } catch (e) { return false; } };
 try {
-  await page.addInitScript(([pl, r]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (r) window.__CPM_NO_G188 = 1;
+  await page.addInitScript(([pl, r]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (r) { window.__CPM_NO_G188 = 1; window.__CPM_NO_G1006 = 1; }/* [giro 1006] senza la finestra la fermata resta sulla Home: il rosso del 187 si vede solo con la finestra */
     localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: pl })); }, [PLAYER, ROSSO]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 60000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 60000 });
@@ -66,7 +66,8 @@ try {
     await page.evaluate(() => { const b = [...document.querySelectorAll('[data-cpm="salta163-riepilogo"] button')].pop(); if (b) b.click(); }); await sleep(900);
     const r = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null);
       const t = b.map(x => (x.textContent || '').trim());
-      return { gioca: t.filter(x => /^Gioca/.test(x)), simula: !!document.querySelector('[data-cpm="simula-conferma"]'), frase: !!document.querySelector('[data-cpm="simula-scelta"]'),
+      /* [giro 1006 · PO-1160] senza finestra il riquadro e' la card della Home: «⚽ Gioca» + «Simula» (data-cpm simula-v2) */
+      return { gioca: t.filter(x => /^(⚽ )?Gioca/.test(x)), simula: !!document.querySelector('[data-cpm="simula-conferma"]') || [...document.querySelectorAll('[data-cpm="simula-v2"]')].some(x => x.offsetParent !== null && !x.disabled), frase: !!document.querySelector('[data-cpm="simula-scelta"]'),
         titolo: (document.body.innerText.match(/Partita chiave[^\n]*/) || [''])[0], dec: (window.__CPM_CAREER.snapshot() || {}).injured }; });
     note.push(`riquadro: titolo «${r.titolo}» · tasti Gioca ${JSON.stringify(r.gioca)} · Simula ${r.simula} · frase «Hai scelto Simula» ${r.frase}`);
     if (FOTO) { const p = `../../docs/sviluppo/giro188/${FOTO}-375.png`; await page.screenshot({ path: p }); note.push('foto → ' + p); }
@@ -74,7 +75,7 @@ try {
     ok(!r.frase, 'nessuna frase «Hai scelto Simula» alla fermata per partita chiave');
     ok(r.gioca.length > 0, `il tasto Gioca c'è (${r.gioca.join(' / ') || 'assente'})`);
     if (r.gioca.length) {
-      await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => x.offsetParent !== null && /^Gioca la partita|^Gioca · parti/.test((x.textContent || '').trim())); if (b) b.click(); });
+      await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => x.offsetParent !== null && /^Gioca la partita|^Gioca · parti|^⚽ Gioca/.test((x.textContent || '').trim())); if (b) b.click(); });
       let fase = null; const t0 = Date.now();
       while (Date.now() - t0 < 20000) { fase = await page.evaluate(() => { try { return window.__CPM_PHASE ? window.__CPM_PHASE() : null; } catch (e) { return null; } }); if (fase) break; await sleep(300); }
       ok(!!fase, `clic su Gioca → la partita parte (fase ${fase})`);
