@@ -2617,3 +2617,6 @@ Sulla scheda del cammino della squadra Antonio ha scelto «Ultime 5 + record sta
 
 ### 15/12 21:08 (ora di Roma) — questionario: PO-476, inno a centrocampo
 Sulla scheda dell'inno Antonio ha scelto «Consento il sito della musica» (scelta di Antonio sulla scheda, 15/12 20:08 UTC) → Antonio autorizza l'host opengameart.org alla rete delle sessioni (lo fa lui nelle impostazioni dell'ambiente, vale per le sessioni nuove); poi Sonnet scarica «A Legend Will Rise» (CodeManu, CC0, taglio 41,5→48,5 s), lo inserisce e registra la licenza. Giro 1010 dopo l'autorizzazione.
+
+### 15/12 21:14 (ora di Roma) — questionario: PO-973, attese all'avvio partita
+Sulla scheda delle due attese da 0,8 s Antonio ha scelto «Chiudi, lascia com'è» (scelta di Antonio sulla scheda, 15/12 20:13 UTC) → voce chiusa, nessuna modifica (resta «Tienila a pezzi» di PO-974).
