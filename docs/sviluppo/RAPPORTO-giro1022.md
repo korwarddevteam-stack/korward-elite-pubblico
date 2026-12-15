@@ -104,5 +104,12 @@ può coprire la presa.
   colpito; poi uno stacco ravvicinato sul portiere a terra, il compagno fuori quadro. Sul banco l'esito «riuscito» del cross non si
   forza con `__CPM_FORCE_OUTCOME=ok` (escono out/intercepted/saved): serve un'altra via per provocarlo.
 
+### Prima misura sul banco del cross riuscito (sonda `misura-1022-ricevente.mjs`, `__CPM_FORCE_OUTCOME='success'`)
+Scene di 8 s, 5 cross: due escono «chance». gi16: il pallone arriva al compagno a 0,52 u e 0,85 d'altezza, poi rotola via
+(1,9 u dopo 0,8 s); gi87: il compagno più vicino resta a 1,14 u col pallone a 2,5 d'altezza, poi il pallone cade e si allontana
+fino a 2,3 u. In nessuna delle due il compagno conclude entro la finestra: da capire se sul banco la conclusione del compagno è
+spenta o se è il difetto visto in partita (808 h4). Le altre tre scene non hanno un esito leggibile (kind nullo).
+
 ## Cosa resta aperto
-Prossimo: il cross «palla perfetta» che deve arrivare al compagno alla sua altezza. Da rifilmare: 3 (fallo senza contatto).
+Prossimo: il cross «palla perfetta» che deve arrivare al compagno alla sua altezza e finire in una conclusione vista.
+Da rifilmare: 3 (fallo senza contatto).
