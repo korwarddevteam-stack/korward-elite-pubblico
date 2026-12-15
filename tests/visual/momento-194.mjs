@@ -70,7 +70,7 @@ async function corsaConIntervista(player, flag) {
   const finita = await aspettaFine(page, 90000); await sleep(600);
   const r = await page.evaluate(() => { const L = window.__CPM_SALTA153 || [], p = window.__CPM_CAREER.snapshot(); const rp = document.querySelector('[data-cpm="salta163-riepilogo"]');
     return { fine: L[L.length - 1] || null, iv: window.__CPM_IV194 || [], log: (p.log || []).filter(l => /^🎙️ \[/.test(l)).slice(0, 4), toni: p.ivToni194 || null,
-      riep: rp ? rp.innerText : null, ivAperta: !!document.querySelector('[data-cpm="eroe-intervista23"],[data-cpm="risposta24"]') }; });
+      riep: rp ? rp.textContent : null /* [giro 1013] le scelte fatte da solo stanno nel riquadro chiuso: si leggono dal testo */, ivAperta: !!document.querySelector('[data-cpm="eroe-intervista23"],[data-cpm="risposta24"]') }; });
   return { premuto: true, finita, page, errors, ...r };
 }
 
