@@ -1240,7 +1240,7 @@ Numeri assegnati dal treno il 14/12 (PO-1134…PO-1166). Le voci FATTE sono già
 | PO-1198 | 15/12 | festa nello spogliatoio: il mister si gira col corpo verso il marcatore (voce nuova del giro 992) | grafica 3D | FATTA · 7.999.354 (giro 1003, 85976d1) | — | — | gesti-sguardi-992 | giro 992 |
 | PO-1199 | 15/12 | dal giro 996: il guardiano parata-legibility oscilla su main (57,8-64,8 contro soglia 64): da stabilizzare | controlli | FATTA · controllo (giro 1002, 2852b13), il gioco non cambia | | | parata-legibility | rapporto giro 996 |
 | PO-1200 | 15/12 | dal giro 996: nel tuffo sul tiro del compagno il portiere esce dalla linea di 2-3 u | grafica (partita, portiere) | FATTA · 7.999.357 (giro 1001, dfd7b6c) | | | | rapporto giro 996 |
-| PO-1201 | 15/12 | dal giro 1001: parata-948 «regia tornata» esce 3/7 e 2/7 contro soglia 4/7 (al limite anche prima, 4/7): la finestra di 8 s del testimone 710 si chiude prima del ritorno della regia; da stabilizzare. Da giudicare sul trenino anche portiere-410 (ora la correzione in z arriva a schermo) | controlli | IN CODA (Sonnet) | | | parata-948 | rapporto giro 1001 |
+| PO-1201 | 15/12 | dal giro 1001: parata-948 «regia tornata» esce 3/7 e 2/7 contro soglia 4/7 (al limite anche prima, 4/7): la finestra di 8 s del testimone 710 si chiude prima del ritorno della regia; da stabilizzare. Da giudicare sul trenino anche portiere-410 (ora la correzione in z arriva a schermo) | controlli | FATTA · sonda (giro 1011, 0cae1d0), il gioco non cambia | | | parata-948 | rapporto giro 1001 |
 
 ## Ricostruzione (fonti e regole di stato)
 
