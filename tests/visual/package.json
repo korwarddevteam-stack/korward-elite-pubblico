@@ -112,6 +112,7 @@
     "portiere-223": "node portiere-223.mjs && CPM_ROSSO=1 node portiere-223.mjs",
     "portiere-265": "node portiere-265.mjs",
     "portiere-295": "node portiere-295.mjs",
+    "presa-1022": "node presa-1022.mjs",
     "portiere-410": "node portiere-410.mjs",
     "portiere-525": "node portiere-525.mjs",
     "portiere-702": "node portiere-702.mjs",
