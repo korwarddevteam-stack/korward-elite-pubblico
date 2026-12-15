@@ -2608,3 +2608,6 @@ Sulla scheda della finestra pre-partita che si ripete Antonio ha scelto «Toglil
 
 ### 15/12 21:02 (ora di Roma) — questionario: PO-1165, idee sull'agente del cuore
 Sulla scheda delle idee agente-cuore Antonio ha scelto «Quella + le idee più semplici» (scelta di Antonio sulla scheda, 15/12 20:02 UTC) → richiesta «squadra del cuore» nel dialogo con l'agente (unita al punto 2 dell'11/12 13:22 e alla richiesta del 14/12 20:48) + consigli e commenti semplici sul cuore (nostalgia, ritorno). Giro 1007 (Opus per la logica, Sonnet per i testi).
+
+### 15/12 21:02 (ora di Roma) — questionario: PO-1091, rapporto col presidente
+Sulla scheda del rapporto col presidente Antonio ha scelto «Rinnovi + cessioni + promesse» (scelta di Antonio sulla scheda, 15/12 20:02 UTC) → il rapporto pesa su rinnovi, offerte/cessioni e promesse mantenute o rotte. Giro 1008 (Opus, giro grande).
