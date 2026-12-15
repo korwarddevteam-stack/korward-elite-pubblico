@@ -2623,3 +2623,6 @@ Sulla scheda delle due attese da 0,8 s Antonio ha scelto «Chiudi, lascia com'è
 
 ### 15/12 22:33 (ora di Roma) — questionario: PO-920/921, nuove idee e scene 3D
 Sulla scheda delle nuove idee e scene 3D Antonio ha scelto «5 idee + 5 scene, schede singole» (scelta di Antonio sulla scheda, 15/12 21:33 UTC) → un giro prepara 5 idee di gioco (niente allenamenti) e 5 scene 3D nuove, da mostrargli una scheda alla volta. Giro 1012 (Sonnet, solo elenco, nessuna modifica al gioco).
+
+### 15/12 22:34 (ora di Roma) — questionario: PO-1012/1013, giornalista e sfida col compagno
+Sulla scheda delle due idee Antonio ha scelto «Chiudi, non mi servono» (scelta di Antonio sulla scheda, 15/12 21:34 UTC) → PO-1012 e PO-1013 chiuse, non riproporre.
