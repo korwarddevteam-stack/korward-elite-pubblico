@@ -2439,6 +2439,17 @@
     "sha256": "65c892eba361402e1519c01e5082781931879d247c39a80e45af044303766a6a",
     "taglio": "brano intero, loop dell'autore"
    }
+  },
+  "music/ceremony/inno-centrocampo": {
+   "evento": "music.inno (inno a centrocampo, giro 1010 PO-476)",
+   "licenza": "CC0",
+   "cc0": true,
+   "autore": "Spring",
+   "pagina": "https://opengameart.org/content/aeitian-national-anthem",
+   "file": "https://opengameart.org/sites/default/files/Aeitian%20National%20Anthem.ogg",
+   "letta": "2026-12-15",
+   "sha256_sorgente": "c2770c121de86b0a7729a394efab83003139821c63cd0082d6bb61ea2ca79d33",
+   "nota": "primi 9 s del brano (49,5 s), loudnorm -18 LUFS, dissolvenza finale 1,8 s, ogg 96k + mp3 di riserva"
   }
  }
 }

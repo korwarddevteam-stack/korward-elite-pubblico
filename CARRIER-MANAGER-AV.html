@@ -11138,6 +11138,18 @@ const AudioMgr=(function(){
         const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.connect(g);s.start();_fes882.src=s;_fes882.g=g;_fes882.n++;};
       if(_fes882.buf)go(_fes882.buf);else _tryFetchDecode([A149+FES882+'.ogg',A149+FES882+'.mp3'],0,b=>{_fes882.buf=b;go(b);});}
     else{_fes882.on=false;const s=_fes882.src,g=_fes882.g;_fes882.src=null;_fes882.g=null;if(g)try{g.gain.setTargetAtTime(0.0001,now(),0.3);}catch(_e){}if(s)try{s.stop(now()+1.4);}catch(_e){}}}catch(_e){}}
+  // [giro 1010 — PO-476] L'INNO A CENTROCAMPO ha la sua musica: «Aeitian National Anthem» (Spring, CC0, opengameart.org), tagliato ai primi 9 s
+  //   con dissolvenza (tools: ffmpeg, riga in LICENZE.json «altri» e in docs/governo/CREDITI-fonti.md). Parte quando la scena 3D alza
+  //   __CPM_INNO206ON (squadre schierate), si spegne in dissolvenza quando scende o la partita lascia l'ingresso. Come festa882: indipendente
+  //   dalla musica di scena, caricato solo alla prima volta (90 KB), rispetta muto, cursore Musica (bus 'music') e SILENT. Testimone __CPM_INNO1010A.
+  //   Rosso window.__CPM_NO_G1010: muta (l'inno com'era prima).
+  const INNO1010='music/ceremony/inno-centrocampo';const _inno1010={on:false,buf:null,src:null,g:null,n:0,chieste:0};
+  function inno(on){try{const W=(typeof window!=='undefined')?window:{};W.__CPM_INNO1010A=_inno1010;if(W.__CPM_NO_G1010)return;on=!!on;
+    if(on){if(_inno1010.on)return;_inno1010.chieste++;_inno1010.on=true;if(SILENT()||!ready||!ctx||!cfg.on.music)return;
+      const go=(buf)=>{if(!_inno1010.on||_inno1010.src||!buf)return;const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(0.55,now(),0.2);
+        const s=ctx.createBufferSource();s.buffer=buf;s.loop=false;s.connect(g);s.start();_inno1010.src=s;_inno1010.g=g;_inno1010.n++;};
+      if(_inno1010.buf)go(_inno1010.buf);else _tryFetchDecode([A149+INNO1010+'.ogg',A149+INNO1010+'.mp3'],0,b=>{_inno1010.buf=b;go(b);});}
+    else{if(!_inno1010.on)return;_inno1010.on=false;const s=_inno1010.src,g=_inno1010.g;_inno1010.src=null;_inno1010.g=null;if(g)try{g.gain.setTargetAtTime(0.0001,now(),0.3);}catch(_e){}if(s)try{s.stop(now()+1.4);}catch(_e){}}}catch(_e){}}
   function exitMatch(){ if(SILENT())return; inMatch=false; applyBus();/* [giro 402] fuori partita guadagno 1 */ crowdStop(); if(ready&&_curPhase==='career'){_mus23('career');ambienceStart();} else if(ready&&_g430On()&&(_intro430||_MENU430.test(String(_curPhase))))scene(_curPhase);/* [giro 430] finito il provino, sulla schermata dei provini torna A */ }
   // [7.102.0 collaudo PO «rumore folla ed effetti della partita devono spegnersi nella schermata del giornale»]
   //   al FISCHIO FINALE (fase 'ended' = rassegna stampa) il letto-folla si SPEGNE (gli effetti di partita sono one-shot
@@ -11228,7 +11240,7 @@ const AudioMgr=(function(){
     if(!_g172On()){if(el&&el.closest&&el.closest('button,[role="button"],a[href],.cpm-clickable,label'))play('ui.click');return;}
     const m=el&&el.closest&&el.closest('[data-suono]');if(!m)return;const tn=Date.now();if(tn-_ui172<450)return;_ui172=tn;
     play(m.getAttribute('data-suono')==='apri'?'ui.popup':'ui.confirm');}catch(_e){}}
-  return {unlock,play,tocco,scene,ceremony,festa882,intro,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
+  return {unlock,play,tocco,scene,ceremony,festa882,inno,intro,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
     ui:{click:()=>play('ui.click'),nav:()=>play('ui.nav'),back:()=>play('ui.back')},
     setOn,setVol,setMaster,toggleMute,getCfg,preview,debug,catalog:()=>Object.keys(SFX),cats:CATS};
 })();
@@ -42181,6 +42193,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const striscia96bRef=useRef(true);/* [giro 96b D14] la striscia sotto la vista 3D com'era prima della cerimonia */
   useEffect(()=>{if(phase==="walkout"||phase==="matchday")fine977Ref.current=false;},[phase]);
   const [inno206,setInno206]=useState(false);/* [giro 206 PO-412] la scritta dell'inno segue la scena 3D (che alza __CPM_INNO206ON quando le squadre sono schierate) */
+  useEffect(()=>{try{AudioMgr.inno(inno206&&phase==="walkout");}catch(_e){}return ()=>{try{AudioMgr.inno(false);}catch(_e){}};},[inno206,phase]);/* [giro 1010 PO-476] la musica dell'inno segue la scritta: parte con le squadre schierate, si spegne in dissolvenza alla fine o all'uscita dall'ingresso */
   useEffect(()=>{if(phase!=="walkout"){setInno206(false);return;}const _id=setInterval(()=>{try{const v=(typeof window!=='undefined'&&window.__CPM_INNO206ON)||false;setInno206(p=>p===v?p:v);}catch(_e){}},300);return ()=>clearInterval(_id);},[phase]);/* [7.976.0] una partita nuova ha diritto al suo fischio: la guardia si azzera all'ingresso in campo, non solo al montaggio del componente */
   /* [giro 652 PO-839 «il fallo cercato negli ultimi minuti deve dare sempre la punizione prima del fischio»] MISURATO (misura-652, scena
      150 riuscita fuori area a 75/50 col cronometro portato al minuto): all'88' fallo fischiato e punizione battuta; al 90', 92' e 94'
