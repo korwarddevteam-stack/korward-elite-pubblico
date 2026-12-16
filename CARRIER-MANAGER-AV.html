@@ -58516,6 +58516,41 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
       const ind=new THREE.Mesh(new THREE.PlaneGeometry(4.2,0.55),new THREE.MeshBasicMaterial({map:tela705(_txt705,'#0b0d12','#ffb020',512,64,true)}));ind.position.set(0,4.62,8.045);bus.add(ind);
       try{if(typeof window!=='undefined')window.__CPM_BUS705={parapetto:true,indicatore:true,acc:acc705};}catch(_e){}
     }catch(_e705b){}}
+    if(_g705&&!(typeof window!=='undefined'&&window.__CPM_NO_G1029P2)){try{/* [giro 1029 · PO-1219 Antonio 16/12 «Il pullman nelle scene 3D va modernizzato, sembra una
+         scatoletta di tonno»] LA SCOCCA DEL PULLMAN SCOPERTO NON E' PIU' UNA SCATOLA. Stesso ingombro (6,4 x 16, piano scoperto a 5,4: la squadra
+         sul tetto non si sposta) ma sagoma vera: profilo estruso con spigoli arrotondati e smussi, muso col parabrezza inclinato a tutta
+         larghezza, vetrata continua scura coi montanti sottili, livrea con la «vela» nel secondo colore e i passaruota. Le scatole di prima
+         (scocca, fascia scura, fascia bassa, minigonna, montanti, mascherina) si nascondono. Rosso __CPM_NO_G1029P2. Testimone __CPM_BUS1029. */
+      const T=THREE,W=6.4,D=W-0.2,nasc=[];
+      bus.children.slice().forEach(o=>{const p=o.geometry&&o.geometry.parameters,t=o.geometry&&o.geometry.type;if(!p)return;
+        if(t==='BoxGeometry'&&p.width>=6&&p.depth>=15.9){o.visible=false;nasc.push('fascia');}/* scocca, fascia scura, fascia bassa, minigonna, filetti */
+        else if(t==='BoxGeometry'&&p.width<=0.03&&Math.abs(p.height-1.14)<0.01){o.visible=false;nasc.push('montante');}
+        else if(t==='BoxGeometry'&&Math.abs(p.width-6.0)<0.01&&Math.abs(p.height-1.0)<0.01){o.visible=false;nasc.push('mascherina');}
+        else if(t==='PlaneGeometry'&&Math.abs(p.width-5.6)<0.01&&Math.abs(p.height-2.1)<0.01){o.visible=false;nasc.push('parabrezza');}
+        else if(t==='PlaneGeometry'&&Math.abs(p.width-4.2)<0.01){o.position.z=8.03;o.position.y=4.3;o.rotation.x=-0.1;}});/* l'indicatore di linea sul muso nuovo */
+      const sh=new T.Shape();/* profilo di fianco: x = lungo il pullman (muso a +8), y = quota */
+      sh.moveTo(-7.6,0.7);sh.lineTo(7.5,0.7);sh.quadraticCurveTo(7.9,0.7,7.9,1.1);sh.lineTo(7.9,2.3);sh.quadraticCurveTo(7.88,4.2,7.62,4.95);sh.quadraticCurveTo(7.56,5.3,7.25,5.3);/* lo smusso aggiunge 0,1 tutto intorno: fuori resta 0,6-5,4 e ±8 */
+      sh.lineTo(-7.5,5.3);sh.quadraticCurveTo(-7.9,5.3,-7.9,4.9);sh.lineTo(-7.9,1.1);sh.quadraticCurveTo(-7.9,0.7,-7.6,0.7);
+      const eg=new T.ExtrudeGeometry(sh,{depth:D,bevelEnabled:true,bevelThickness:0.1,bevelSize:0.1,bevelSegments:3,curveSegments:10});eg.translate(0,0,-D/2);eg.rotateY(-Math.PI/2);
+      const mS=new T.MeshStandardMaterial({color:0xffffff,roughness:0.36,metalness:0});_liv192(mS);
+      const sc=new T.Mesh(eg,mS);bus.add(sc);
+      const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;return t;};
+      /* vetrata continua: vetro scuro con riflesso, montanti sottili, angoli arrotondati */
+      const vetro=tela(1024,128,(g,w,h)=>{g.clearRect(0,0,w,h);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0d141f');gr.addColorStop(0.5,'#233246');gr.addColorStop(1,'#101826');
+        const rr=(x0,y0,x1,y1,r)=>{g.beginPath();g.moveTo(x0+r,y0);g.lineTo(x1-r,y0);g.quadraticCurveTo(x1,y0,x1,y0+r);g.lineTo(x1,y1-r);g.quadraticCurveTo(x1,y1,x1-r,y1);g.lineTo(x0+r,y1);g.quadraticCurveTo(x0,y1,x0,y1-r);g.lineTo(x0,y0+r);g.quadraticCurveTo(x0,y0,x0+r,y0);};
+        g.fillStyle='#0a0e15';rr(0,0,w,h,26);g.fill();g.fillStyle=gr;const N=7,s=w/N;for(let i=0;i<N;i++){rr(i*s+5,6,(i+1)*s-5,h-6,16);g.fill();}
+        g.fillStyle='rgba(255,255,255,0.10)';for(let i=0;i<N;i++){g.beginPath();g.moveTo(i*s+30,8);g.lineTo(i*s+70,8);g.lineTo(i*s+20,h-8);g.lineTo(i*s-20,h-8);g.closePath();g.fill();}});
+      const mV=new T.MeshBasicMaterial({map:vetro,transparent:true});
+      for(const lx of [-1,1]){const v=new T.Mesh(new T.PlaneGeometry(13.6,1.75),mV);v.position.set(lx*(W/2+0.004),3.45,-0.55);v.rotation.y=lx*Math.PI/2;bus.add(v);}
+      /* livrea bassa: la vela nel secondo colore e i passaruota scuri (sopra la tinta del club della scocca) */
+      const vela=(lato)=>tela(1024,128,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle=awayHex||'#ffffff';g.beginPath();g.moveTo(0,112);g.bezierCurveTo(320,108,640,56,1024,22);g.lineTo(1024,44);g.bezierCurveTo(660,80,340,124,0,128);g.closePath();g.fill();
+        g.fillStyle='#0b0d12';for(const z of [-5.6,5.6]){const u=((lato>0?-z:z)+8)/16*w;g.beginPath();g.arc(u,h,1.22/16*w,Math.PI,0);g.fill();}});
+      for(const lx of [-1,1]){const m=new T.Mesh(new T.PlaneGeometry(16,2.0),new T.MeshStandardMaterial({map:vela(lx),transparent:true,roughness:0.5,color:new T.Color(0.36,0.36,0.36)}));m.position.set(lx*(W/2+0.006),1.6,0);m.rotation.y=lx*Math.PI/2;bus.add(m);}
+      /* il muso: parabrezza a tutta larghezza lungo l'inclinazione, fascia scura dei fari */
+      const ws=new T.Mesh(new T.PlaneGeometry(W-0.5,2.35),new T.MeshBasicMaterial({map:tela(512,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0c121c');gr.addColorStop(1,'#26364a');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='rgba(255,255,255,0.08)';g.beginPath();g.moveTo(60,0);g.lineTo(180,0);g.lineTo(90,h);g.lineTo(-30,h);g.closePath();g.fill();})}));
+      ws.position.set(0,3.45,7.99);ws.rotation.x=-0.1;bus.add(ws);
+      try{eg.computeBoundingBox();const bb=eg.boundingBox;window.__CPM_BUS1029={sagoma:true,nascosti:nasc.length,dettaglio:nasc.join(','),ingombro:[bb.min.x,bb.max.x,bb.min.y,bb.max.y,bb.min.z,bb.max.z].map(v=>+v.toFixed(2))};}catch(_e){}
+    }catch(_e1029p){try{window.__CPM_BUS1029={errore:String(_e1029p&&_e1029p.message||_e1029p).slice(0,120)};}catch(_e){}}}
     scene.add(bus);
     /* [7.429.0 collaudo PO «sul pullman c'e' un trofeo che gira ma non e' lo scudetto vinto»] IL TROFEO
        A PRUA E' QUELLO DELLA COMPETIZIONE: prima girava sempre la coppetta generica. Scudetto = il

@@ -107,3 +107,11 @@ Dopo il pezzo 1 le mappe in scena scendono da 43 a 22 Mpx (censimento rifatto: 1
 **Misura.** Pixel quasi bianchi 2,1% contro 6,4%. Foto `infermeria-prima-dopo.jpg`.
 
 **Controlli.** `infermeria-1029` verde + rosso (nuovo, riga src/16) · `infermeria-1018` verde (3 prove, 0 guasti) · `mappa-unica` verde.
+
+## Pezzo 7 — il pullman moderno (Antonio 16/12 18:54 «sembra una scatoletta di tonno… in tutte le scene»)
+
+**Dove compare.** Due scene: il pullman scoperto della parata (ParataBus3D) e l'arrivo allo stadio (Pullman1020, giro 1020 di oggi, che ha già una sagoma estrusa con parabrezza inclinato, livrea e finestrini). La scatola era quella della parata: scocca `BoxGeometry` 6,4 × 4,6 × 16 più fasce piatte sovrapposte.
+
+**Correzione (src/16, `ParataBus3D`).** Scocca nuova a profilo estruso con smussi e spigoli arrotondati, muso col parabrezza inclinato a tutta larghezza, vetrata continua scura coi montanti sottili, livrea con la vela nel secondo colore e i passaruota; la tinta del club passa ancora da `_liv192` (colore misurato dal giro 192). Le scatole di prima si nascondono (18 pezzi). Stesso ingombro (±3,2 · 0,6-5,4 · ±8): la squadra sul tetto non si sposta. Rosso `__CPM_NO_G1029P2`, testimone `__CPM_BUS1029`.
+
+**Controlli.** `pullman-1029` verde + rosso (nuovo, riga src/16) · `parata-705` verde (eroe sul tetto a 5,48, coppa nelle mani, 72 tifosi) · `cerimonie-192` verde (colore della livrea) · `mappa-unica` verde. Foto `pullman-prima-dopo.jpg`.
