@@ -137,3 +137,27 @@ Misura (misura-1022-ricevente, cross con esito «occasione sprecata, para il por
 Correzione (src/12, ramo `cross_goal`): solo sull'occasione, il bersaglio della consegna è il compagno che la attacca; si incontrano, lui la colpisce (di testa a 1,9) e parte l'esito deciso dal motore. Firma scrittore 35 `consegna1022`. Rosso `__CPM_NO_G1022F`.
 Guardiano `npm run consegna-1022`: verde 8 occasioni su 8 col tocco, rosso 2 senza tocco. Verdi cross-218, testa-380, nomi-scrittori-696. Limite: in gi148 il compagno è lontano e la testata parte da ~30 u dalla porta (il cross della scena cade lontano da tutti: non toccato).
 portiere-715 (cross forzati a gol, ramo non toccato dalla correzione): 1 scena su 5 rossa in due corse, ogni volta una scena diversa, quella col portiere che parte a z 1,1 (guadagno 0,6 u); sulla base senza modifica la stessa corsa è uscita verde con partenze diverse. Lo segnalo come instabile, da far giudicare al treno.
+
+## Pezzo 7 — mani, dita e guanti del portiere (16/12 sera, richiesta PO «occhio alle mani, al numero di dita»)
+
+**Misura.** Nuovo gancio di sonda `__CPM_MANI1022` (solo `cpmtest`): angoli delle tre falangi di ogni dito, lunghezza, scala, e
+primo piano 256 px di ogni mano dal fotogramma vivo. Sonda `misura-1022-mani.mjs` (corpi accesi, notte, tiro/cross/testa/contrasto,
+lettura · gesto · coda).
+- **Eroe**: 5 dita su 5 su tutte le 24 mani misurate, pose naturali (falangi 9-60°, nessuna iperestensione, scala sana). Le dita
+  non hanno chiavi nelle clip: restano nella posa rilassata del modello in tutte le fasi (non è un difetto visibile, dichiarato).
+- **Portiere**: guanti «a schegge». Causa misurata: la mano CGTrader è un pezzo a sé (261 vertici, 304 triangoli) ritagliato dalla
+  TRASPARENZA della texture della pelle (alphaTest 0,5, doppia faccia); il guanto del giro 201 era un materiale a tinta piatta senza
+  texture, quindi mostrava le schegge di poligoni che la pelle scarta. In più le facce di confine restavano color pelle e il
+  polsino correva lungo gli spigoli (zig-zag).
+
+**Correzione** (`_guanti201`, src/12): il guanto tiene texture e ritaglio della pelle, con le pieghe (luminanza) sotto il suo colore;
+le facce del polso stanno in entrambi i gruppi e il guanto si ferma dove il peso delle ossa della mano scende sotto metà (attributo
+`mano1022`), con un polsino leggermente più scuro. Rosso `__CPM_NO_G1022G` = il guanto di prima. Il testimone `__CPM_GUANTI201`
+conta come prima (stesse 3.412 facce sul corpo intero).
+
+**Guardiano** `npm run guanti-1022` VERDE: verde 12 mani 5/5 dita, 6 guanti con ritaglio e polsino; rosso 0 su 6.
+Foto prima/dopo: `giri/giro1022/guanti-prima-dopo.jpg`.
+
+**Non girati / noti.** `guanti-201` è ROSSO anche sul codice di prima (quote per pezzo identiche col rosso 1022: 0,281 · 0,374 ·
+0,342 contro tetto 0,30): le braccia nude sono pezzi piccoli a sé, e lì la mano è più di un terzo delle facce. Il tetto era tarato
+sul corpo intero; da riguardare col treno (non abbassato né alzato qui). Gate e partita-vera lasciati al treno.

@@ -19004,11 +19004,24 @@ function _guanti201(visual,hex){try{if(!visual||!hex||typeof THREE==='undefined'
     const _c4=(a,v,c)=>c===0?a.getX(v):c===1?a.getY(v):c===2?a.getZ(v):a.getW(v);/* three r128: BufferAttribute non ha getComponent */
     const vm=new Uint8Array(ji.count);for(let v=0;v<ji.count;v++){let best=-1,bw=-1;for(let c=0;c<4;c++){const w=_c4(jw,v,c);if(w>bw){bw=w;best=_c4(ji,v,c);}}vm[v]=ossa[best]?1:0;}
     const g=g0.clone();const idx=g.index?Array.from(g.index.array):Array.from({length:ji.count},(_,i)=>i);
-    const pelle=[],guanto=[];for(let f=0;f+2<idx.length;f+=3){const a=idx[f],b=idx[f+1],c=idx[f+2];((vm[a]&&vm[b]&&vm[c])?guanto:pelle).push(a,b,c);}
+    const _v1022g=!(typeof window!=='undefined'&&window.__CPM_NO_G1022G);/* [giro 1022 PO-1211, PO 16/12 «occhio alle mani»] primo piano del portiere: le mani CGTrader sono poche facce (304 triangoli per mano) e il dettaglio sta tutto nella TEXTURE della pelle; il guanto a tinta piatta mostrava i prismi delle dita a schegge, e le facce di confine con un solo vertice di pelle restavano color pelle fra le dita (guanto a brandelli). Qui: faccia-guanto con 2 vertici su 3 della mano, e il guanto tiene le pieghe della texture (luminanza) sotto il suo colore. Rosso __CPM_NO_G1022G: il guanto di prima. */
+    const pelle=[],guanto=[];let pieni=0;for(let f=0;f+2<idx.length;f+=3){const a=idx[f],b=idx[f+1],c=idx[f+2];const n=vm[a]+vm[b]+vm[c];
+      if(!_v1022g){((n===3)?guanto:pelle).push(a,b,c);continue;}
+      /* le facce a cavallo del polso stanno in ENTRAMBI i gruppi: la pelle sotto, il guanto sopra (spinto avanti) che si ferma dove il
+         peso delle ossa della mano scende sotto meta' — il bordo del polsino corre dentro la faccia, non lungo i suoi spigoli (a zig-zag) */
+      if(n<3)pelle.push(a,b,c);if(n>0)guanto.push(a,b,c);if(n===3)pieni++;}
     if(!guanto.length)return;
     g.setIndex(pelle.concat(guanto));g.clearGroups();g.addGroup(0,pelle.length,0);g.addGroup(pelle.length,guanto.length,1);
     const mg=new THREE.MeshStandardMaterial({color:new THREE.Color(hex),roughness:.7,metalness:0,skinning:true});
-    m.geometry=g;m.material=[mat0,mg];m.userData.guanti201=true;tot+=guanto.length/3;tutte+=(pelle.length+guanto.length)/3;});
+    if(_v1022g&&mat0.map){const wm=new Float32Array(ji.count);for(let v=0;v<ji.count;v++){let s=0;for(let c=0;c<4;c++)if(ossa[_c4(ji,v,c)])s+=_c4(jw,v,c);wm[v]=s;}
+      g.setAttribute('mano1022',new THREE.BufferAttribute(wm,1));
+      /* la mano e' ritagliata dalla trasparenza della texture della pelle (alphaTest 0,5 su schegge di poligoni): il guanto la tiene,
+         con le pieghe della texture (luminanza) sotto il suo colore */
+      mg.map=mat0.map;mg.alphaTest=mat0.alphaTest;mg.side=mat0.side;mg.roughness=.82;mg.polygonOffset=true;mg.polygonOffsetFactor=-1;mg.polygonOffsetUnits=-4;
+      mg.onBeforeCompile=sh=>{sh.vertexShader='attribute float mano1022;\nvarying float vM1022;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n\tvM1022=mano1022;');
+        sh.fragmentShader='varying float vM1022;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n\tif(vM1022<0.5)discard;\n\tdiffuseColor.rgb=diffuse*clamp(dot(texelColor.rgb,vec3(0.299,0.587,0.114))/0.30,0.55,1.25)*(1.0-0.35*(1.0-smoothstep(0.5,0.62,vM1022)));');};
+      mg.customProgramCacheKey=()=>'guanto1022';}
+    m.geometry=g;m.material=[mat0,mg];m.userData.guanti201=true;tot+=_v1022g?pieni:guanto.length/3;tutte+=_v1022g?idx.length/3:(pelle.length+guanto.length)/3;});/* [giro 1022] il testimone conta le facce tutte di mano e le facce del corpo una volta sola (quelle del polso stanno in due gruppi) */
   try{if(typeof window!=='undefined'&&tot){(window.__CPM_GUANTI201=window.__CPM_GUANTI201||[]).push(tot);(window.__CPM_GUANTI201Q=window.__CPM_GUANTI201Q||[]).push(+(tot/Math.max(1,tutte)).toFixed(3));}}catch(_e){}
   return tot;}catch(_e){return 0;}}
 /* [giro 142 PO-343 «nella presentazione della squadra sono tutti uguali»] L'ASPETTO DEL CORPO CGTRADER E' UNA FUNZIONE SOLA.
@@ -23530,6 +23543,20 @@ function ThreeMatchView(props){
       window.__CPM_ALTEZZA1022=function(){try{const _h=(renderer&&renderer.domElement&&renderer.domElement.clientHeight)||915;camera.updateMatrixWorld(true);/* [giro 1022, solo sonde] altezza apparente (frazione dello schermo) e quadro di portiere avversario, eroe e pallone */
         const alt=(m)=>{if(!m)return null;const a=new THREE.Vector3(m.position.x,0,m.position.z).project(camera),b=new THREE.Vector3(m.position.x,1.75,m.position.z).project(camera);return{x:+a.x.toFixed(3),y:+a.y.toFixed(3),h:+(Math.abs(b.y-a.y)/2).toFixed(3),on:Math.abs(a.x)<=1&&Math.abs(b.y)<=1&&Math.abs(a.y)<=1&&a.z<1};};
         const bp=ball.position.clone().project(camera);return{gk:alt(awayGkMesh),eroe:alt(hero),pal:{on:Math.abs(bp.x)<=1&&Math.abs(bp.y)<=1&&bp.z<1,x:+bp.x.toFixed(2),y:+bp.y.toFixed(2)},arco:!!ballArcActive,aT:+(+ballArcT||0).toFixed(2),pat:hlPostArcType||null,ws:(sr.current._bj0&&sr.current._bj0.src)||null};}catch(_e){return null;}};
+      window.__CPM_MANI1022=function(chi,dist){try{/* [giro 1022 PO-1211, solo sonde] PRIMO PIANO DELLE MANI di un corpo (0 = eroe, o indice in glbAvatars) dal fotogramma vivo, e angoli delle dita: richiesta PO 16/12 «occhio alle mani, al numero di dita» */
+        const av=(chi==null||chi===0)?(glbAvatars||[]).find(a=>a&&a.proc===hero):chi==='gk'?(glbAvatars||[]).find(a=>a&&a.proc===awayGkMesh):(glbAvatars||[])[chi];if(!av||!av.root)return null;
+        const ossa={};av.root.traverse(o=>{if(o.isBone&&/^(hand|thumb|index|middle|ring|pinky)_(0[123]_)?[lr]$/i.test(o.name))ossa[o.name.toLowerCase()]=o;});
+        const out={nome:String(av.proc&&av.proc.userData&&av.proc.userData.chi240||''),mani:{},guanti:[]};av.root.traverse(o=>{if(!o.isSkinnedMesh||!Array.isArray(o.material)||!o.userData.guanti201)return;const[p0,p1]=o.material;out.guanti.push({nome:o.name,ritaglio:!!(p1&&p0&&p1.alphaTest===p0.alphaTest&&p1.map&&p1.map===p0.map),polso:!!o.geometry.getAttribute('mano1022'),at:[p0&&p0.alphaTest,p1&&p1.alphaTest]});});const W=new THREE.Vector3(),W2=new THREE.Vector3(),W3=new THREE.Vector3();
+        for(const s of ['l','r']){const h=ossa['hand_'+s];if(!h)continue;h.updateWorldMatrix(true,true);const dita={};
+          for(const d of ['thumb','index','middle','ring','pinky']){const b=[1,2,3].map(k=>ossa[d+'_0'+k+'_'+s]).filter(Boolean);if(b.length<3){dita[d]=null;continue;}
+            const P=[h,...b].map(o=>new THREE.Vector3().setFromMatrixPosition(o.matrixWorld));const ang=[];for(let i=1;i<P.length-1;i++){W.subVectors(P[i],P[i-1]).normalize();W2.subVectors(P[i+1],P[i]).normalize();ang.push(+(Math.acos(Math.max(-1,Math.min(1,W.dot(W2))))*57.3).toFixed(0));}
+            const sc=b.map(o=>{o.matrixWorld.decompose(W,new THREE.Quaternion(),W3);return +W3.x.toFixed(3);});dita[d]={ang,len:+(P[1].distanceTo(P[3])).toFixed(3),sc};}
+          let img=null;if(dist){const hp=new THREE.Vector3().setFromMatrixPosition(h.matrixWorld);const fw=new THREE.Vector3(Math.sin(av.root.rotation.y),0,Math.cos(av.root.rotation.y));
+            const cam=new THREE.PerspectiveCamera(30,1,0.02,20);cam.position.copy(hp).addScaledVector(fw,dist).add(new THREE.Vector3(0,dist*0.25,0)).addScaledVector(new THREE.Vector3(fw.z,0,-fw.x),(s==='l'?1:-1)*dist*0.5);cam.lookAt(hp);cam.updateMatrixWorld(true);
+            const R=256,rt=new THREE.WebGLRenderTarget(R,R),pr=renderer.getRenderTarget();renderer.setRenderTarget(rt);renderer.render(scene,cam);const px=new Uint8Array(R*R*4);renderer.readRenderTargetPixels(rt,0,0,R,R,px);renderer.setRenderTarget(pr);rt.dispose();
+            const cv=document.createElement('canvas');cv.width=R;cv.height=R;const cx=cv.getContext('2d');const id=cx.createImageData(R,R);for(let y=0;y<R;y++)for(let x=0;x<R*4;x++){const v=px[(R-1-y)*R*4+x];id.data[y*R*4+x]=(x%4===3)?255:Math.min(255,Math.round(255*Math.pow(v/255,1/2.2)));}cx.putImageData(id,0,0);img=cv.toDataURL('image/jpeg',0.85);}
+          out.mani[s]={dita,img};}
+        return out;}catch(_e){return {err:String(_e&&_e.message||_e)};}};
       window.__CPM_INQ74=function(gx,gy){try{const v=new THREE.Vector3(G2X(gx),0.5,G2Z(gy)).project(camera);return{x:+v.x.toFixed(2),y:+v.y.toFixed(2),on:Math.abs(v.x)<=1&&Math.abs(v.y)<=1&&v.z<1};}catch(_e){return null;}};/* [sonda #74] un punto del campo e' in quadro? (test-only) */
       window.__CPM_PALL278=function(){try{const _g=ball.geometry.parameters||{},_hg=ballHalo.geometry.parameters||{};const _hh=(renderer&&renderer.domElement&&renderer.domElement.clientHeight)||915,_ww=(renderer&&renderer.domElement&&renderer.domElement.clientWidth)||412;
         const _c=ball.position.clone().project(camera);const _rt=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0).normalize();const _re=_g.radius*ball.scale.x;

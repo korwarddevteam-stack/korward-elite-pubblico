@@ -116,6 +116,7 @@
     "testa-1022": "node testa-1022.mjs",
     "piedi-1022": "node piedi-1022.mjs",
     "consegna-1022": "node consegna-1022.mjs",
+    "guanti-1022": "node guanti-1022.mjs",
     "portiere-410": "node portiere-410.mjs",
     "portiere-525": "node portiere-525.mjs",
     "portiere-702": "node portiere-702.mjs",
