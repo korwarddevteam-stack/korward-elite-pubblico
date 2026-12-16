@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        lavoro: [P-verde, P-rosso, difesa-1035, teste-1035, volti-gpu-590, volti-difesa-520, memoria-938]
+        lavoro: [capelli-1035, memoria-938, volti-difesa-520, teste-470, P-verde, volti-gpu-590]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

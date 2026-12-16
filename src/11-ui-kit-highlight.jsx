@@ -2447,7 +2447,8 @@ function _linCol178(m,k,kg,kc,ks){const c=m[k];if(!c||!c.isColor)return;const u=
   if(u[kg]!==undefined&&u[kg]===h){u[kc]=h;return;}/* fattore glTF intatto: e' gia' lineare */
   if(ks)u[ks]='#'+c.getHexString();c.convertSRGBToLinear();u[kc]=c.getHex();}
 function _linTex178(m,k){const t=m[k];if(!t||!t.isTexture||t.encoding!==THREE.LinearEncoding)return;const im=t.image;
-  const ok=t.isCanvasTexture||(typeof HTMLCanvasElement!=='undefined'&&im instanceof HTMLCanvasElement)||(typeof HTMLImageElement!=='undefined'&&im instanceof HTMLImageElement);
+  const ok=t.isCanvasTexture||(typeof HTMLCanvasElement!=='undefined'&&im instanceof HTMLCanvasElement)||(typeof HTMLImageElement!=='undefined'&&im instanceof HTMLImageElement)
+    ||(typeof ImageBitmap!=='undefined'&&im instanceof ImageBitmap&&im._src1035!==undefined);/* [giro 1035] le mappe della testa ridotte (mappaTesta1035) sono ImageBitmap: senza questa riga restavano lette come lineari e i visi uscivano slavati (foto del primo tentativo) */
   if(!ok)return;t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;m.needsUpdate=true;}
 function _linMat178(m){if(!m||m.isShaderMaterial||m.isRawShaderMaterial)return;
   /* materiali con shader modificato (folla a sagome del giro 147: i colori del club arrivano PER ISTANZA, non dal materiale): restano come
@@ -2518,6 +2519,26 @@ function leggero233(){try{if(typeof window==='undefined')return false;const f=wi
   if(!_g233())return false;const s=Math.min((window.screen&&screen.width)||9999,(window.screen&&screen.height)||9999);const c=navigator.connection||{};
   return s<=500||(!!navigator.deviceMemory&&navigator.deviceMemory<=4)||!!c.saveData;}catch(_e){return false;}}
 function urlLod233(liv){return './assets/cgtrader-review-'+((liv==='lod0'&&leggero233())?'lod1':liv)+'-kit-adapter.glb';}
+/* [giro 1035 · PO-1229 «scene 3D di qualita', badando a prestazioni e memoria»] LE MAPPE DELLA TESTA A 1024. MISURATO (censimento
+   delle trame, 412x915, corpi accesi): le quattro mappe testa+capelli CGTrader (KorwardNativeHair_*, viso, collo e capelli nello stesso
+   atlante) sono 2048x2048: negli autografi 3 mappe = 12,6 dei 22,1 Mpx di trame della scena, nella parata 4 = 16,8 di 28,1 (con le
+   mipmap ~22 MB di scheda grafica l'una). Su un telefono a 412 px un viso in primo piano occupa ~150-200 px: la mappa a 1024 (il viso
+   ~256 texel) basta e costa un quarto. Si riduce con createImageBitmap SENZA premoltiplicare l'alfa (una tela 2D premoltiplica e
+   annerisce il colore dei texel trasparenti: frange scure sui ricci col ritaglio alfa) e SENZA conversione di colore (three carica le
+   immagini con UNPACK_COLORSPACE_CONVERSION a NONE: con la conversione del browser i visi uscivano slavati, foto del primo tentativo). La bitmap si prepara accanto alla decodifica
+   (__CPM_TESTE237) e la trama la usa subito; se non e' ancora pronta la trama parte con l'immagine intera e la cambia appena arriva.
+   Rosso window.__CPM_NO_G1035C = mappe a 2048 come prima. Guardiano npm run capelli-1035. */
+function _g1035c(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1035C);}catch(_e){return true;}}
+const LATO1035=1024;
+function rid1035(im){try{if(!_g1035c()||!im||typeof createImageBitmap!=='function')return null;const w=(im.naturalWidth|0)||(im.width|0);if(w<=LATO1035)return null;
+  const C=window.__CPM_RID1035=window.__CPM_RID1035||{n:0,pronte:0,ko:0,m:new Map()};let r=C.m.get(im);
+  if(!r){r={b:null,p:null};C.m.set(im,r);C.n++;r.p=createImageBitmap(im,{resizeWidth:LATO1035,resizeHeight:Math.round(LATO1035*((im.naturalHeight|0)||(im.height|0)||w)/w),resizeQuality:'high',premultiplyAlpha:'none',colorSpaceConversion:'none'}).then(b=>{try{b._src1035=im.currentSrc||im.src||'';}catch(_e){}r.b=b;C.pronte++;return b;}).catch(()=>{C.ko++;return null;});}
+  return r;}catch(_e){return null;}}
+/* la trama della testa a 1024: con la bitmap gia' pronta la usa subito, altrimenti la cambia appena arriva (needsUpdate: three ricarica
+   la trama alla nuova misura e la scheda libera la vecchia) */
+function mappaTesta1035(tex){try{if(!tex||!tex.image)return tex;const im=tex.image,r=rid1035(im);if(!r)return tex;
+  if(r.b){tex.image=r.b;tex.needsUpdate=true;return tex;}
+  r.p.then(b=>{try{if(b&&tex.image===im){tex.image=b;tex.needsUpdate=true;}}catch(_e){}});return tex;}catch(_e){return tex;}}
 function urlTesta233(k){return _g233()?'./assets/hair-colors/webp/HEAD_hair_'+k+'.webp':'./assets/hair-colors/source-textures/HEAD_hair_'+k+'.png';}
 /* avanzamento (0..1) di un elenco di file: byte arrivati su byte attesi (loadGLB li annota in __CPM_GLBP196); un file senza
    dimensione dichiarata conta come la media degli altri */
@@ -2557,7 +2578,7 @@ function prepara233(gruppo){try{if(typeof window==='undefined'||window.__CPM_GLB
   if(gruppo==='intro'){if(cg&&!window.__CPM_NO_CGINTRO)L=['./assets/cgtrader-review-lod1-kit-adapter.glb'];}
   else if(gruppo==='partita'){L=['korward-regular-player'].concat(cg?[]:['korward-regular-player-slim','korward-regular-player-stocky']).concat(['idle','jog','kick','penalty','header','tackle','volley','gk-dive','gk-catch','gk-block','receive','throwin','jog-back','strafe-left','strafe-right','pass','dribble','change-direction','missed-chance','walk'].map(n=>'korward-regular-anims/regular-anim-'+n)).map(n=>'./assets/'+n+'.glb');
     if(cg){['lod0','lod1','lod2'].forEach(l=>{const u=urlLod233(l);if(L.indexOf(u)<0)L.push(u);});L=L.concat(['./assets/cgtrader-clip-mixamo.glb','./assets/cgtrader-clip-po.glb','./assets/cgtrader-clip-po2.glb']);
-      const T=window.__CPM_TESTE237=window.__CPM_TESTE237||{};['brown','black','blond','auburn'].forEach(k=>{try{if(T[k])return;const im=new Image();im.decoding='async';im.src=urlTesta233(k);const fatto=()=>{T[k]=im;};if(im.decode)im.decode().then(fatto).catch(()=>{});else im.onload=fatto;}catch(e){}});}}
+      const T=window.__CPM_TESTE237=window.__CPM_TESTE237||{};['brown','black','blond','auburn'].forEach(k=>{try{if(T[k])return;const im=new Image();im.decoding='async';im.src=urlTesta233(k);const fatto=()=>{T[k]=im;rid1035(im);};if(im.decode)im.decode().then(fatto).catch(()=>{});else im.onload=fatto;}catch(e){}});}}
   if(!L.length)return null;const g={gruppo,urls:L,t0:Date.now(),fine:null,fatti:0};_vol233.gruppi.push(g);
   try{const w=(window.__CPM_G233=window.__CPM_G233||{});(w.gruppi=w.gruppi||[]).push(g);}catch(_e){}
   const agg237=()=>{try{const G=_vol233.gruppi;window.__CPM_PRE237={fatti:G.reduce((s,x)=>s+x.fatti,0),tot:G.reduce((s,x)=>s+x.urls.length,0),t0:G[0].t0,fine:G.every(x=>x.fine)?Date.now()-G[0].t0:null};}catch(_e){}};agg237();/* lo stesso testimone delle sonde di PO-237/PO-241 */
@@ -2607,7 +2628,7 @@ if(typeof window!=='undefined'&&window.__CPM_GLB!==false){try{
     const idle=f=>{try{if(typeof requestIdleCallback==='function')requestIdleCallback(f,{timeout:1500});else setTimeout(f,60);}catch(e){setTimeout(f,60);}};
     const T=window.__CPM_TESTE237=window.__CPM_TESTE237||{};
     if(_cg237)['brown','black','blond','auburn'].forEach(function(k){try{if(T[k])return;const im=new Image();im.decoding='async';im.src='./assets/hair-colors/source-textures/HEAD_hair_'+k+'.png';
-      const fatto=function(){T[k]=im;};if(im.decode)im.decode().then(fatto).catch(function(){});else im.onload=fatto;}catch(e){}});
+      const fatto=function(){T[k]=im;rid1035(im);};if(im.decode)im.decode().then(fatto).catch(function(){});else im.onload=fatto;}catch(e){}});
     /* il corpo «regular» e le sue 19 clip li carica la partita in ogni modo GLB (src/12, _bodyUrl907 e la lista accanto); il
        pre-caricamento 6.95.0 qui sopra scarica footballer.glb/anim-*.glb, che quella lista non contiene. Stesse URL esatte, cosi'
        _glbCache le riconosce. */
