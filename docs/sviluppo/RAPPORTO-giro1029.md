@@ -164,3 +164,10 @@ Montato da solo sul banco esce nero; aperto come nel gioco («Parti per il ritir
 ## Pezzo 11 — ombre della squadra sul tetto del pullman (parata)
 
 Suolo invisibile alla quota del piano scoperto (5,4, dentro il gruppo del pullman: segue il viale) e `_ombre1029` sugli 8 corpi del tetto. Misura: 8/8 ombre posate a 5,445. `_ombre1029` ora nasconde l'ombra se sotto il bacino non c'è un suolo (prima finiva a quota 0). Guardiano `ombre-1029` esteso alla parata (6 scene). Verdi parata-705, parata-1029, dita-1029.
+
+## Pezzo 12 — alberi del ritiro
+
+**Prima:** abeti e latifoglie a facce piatte (poliedri lisci) e verdi slavati: il colore per istanza non passava dalla conversione dei materiali.
+**Correzione** (src/16, `_g1029r` + `_chioma1029`): chiome mosse (ogni vertice spostato in modo stabile, niente crepe) con normali dal centro, quindi morbide; abeti a 14 spicchi su 3 piani invece di 8 a faccia piatta; verdi portati a lineare. Stessi 46 alberi e stesse InstancedMesh: nessuna chiamata di disegno in più; latifoglie restano a 240 vertici per chioma (provato il dettaglio 2 da 960: non serve, alleggerito).
+**Misura:** saturazione del verde nella fascia degli alberi 0,517 contro 0,307 di prima. Foto `ritiro-alberi-prima-dopo.jpg` (sopra prima).
+**Guardiano** `npm run ritiro-1029` (verde + rosso `__CPM_NO_G1029R`). Verdi anche ritiro-489, ritiro-701.

@@ -60578,8 +60578,10 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
       const posA=i=>{const lato=i%3;return [lato===0?(-60+R(i)*120):(lato===1?-(28+R(i)*30):(28+R(i)*30)),lato===0?-(22+R(i+90)*34):(-14+R(i+90)*60),0.7+R(i+200)*0.7];};
       const tronco=new T.InstancedMesh(new T.CylinderGeometry(0.22,0.3,2.2,6),new T.MeshStandardMaterial({color:0x5a4030,roughness:1}),NA);
       if(campoV){/* [giro 489] gli alberi non sono piu' coni: abeti a tre palchi e latifoglie a chioma di tre masse, tinta per albero */
-        const pal=[new T.InstancedMesh(new T.ConeGeometry(1.75,2.6,8),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true}),NA),new T.InstancedMesh(new T.ConeGeometry(1.35,2.3,8),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true}),NA),new T.InstancedMesh(new T.ConeGeometry(0.9,1.9,8),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true}),NA)];
-        const masse=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true}),NA*3);
+        const _r29=_g1029r();const cono=(r,h)=>_r29?_chioma1029(T,new T.ConeGeometry(r,h,14,3),0.22):new T.ConeGeometry(r,h,8);const fl=!_r29;
+        const pal=[new T.InstancedMesh(cono(1.75,2.6),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:fl}),NA),new T.InstancedMesh(cono(1.35,2.3),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:fl}),NA),new T.InstancedMesh(cono(0.9,1.9),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:fl}),NA)];
+        const masse=new T.InstancedMesh(_r29?_chioma1029(T,new T.IcosahedronGeometry(1,1),0.3):new T.IcosahedronGeometry(1,1),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:fl}),NA*3);
+        if(_r29){const _sh=cl.setHex;cl.setHex=function(h){_sh.call(this,h);return this.convertSRGBToLinear();};try{window.__CPM_RIT1029={alberi:NA,chiome:'morbide'};}catch(_e){}}/* il colore per istanza non passa dalla conversione dei materiali */
         const verdi=sera?[0x22452a,0x2c5230,0x324a26,0x1e3e2c]:[0x2f6e32,0x3d7f37,0x4d8a3a,0x2a5f36];let km=0;
         for(let i=0;i<NA;i++){const [x,z,k]=posA(i);const abete=R(600+i)<0.45;p.set(x,1.1*k,z);s.set(k,k,k);M.compose(p,q,s);tronco.setMatrixAt(i,M);cl.setHex(verdi[(i*7+((R(700+i)*4)|0))%4]);
           for(let j=0;j<3;j++){if(abete){p.set(x,(2.3+j*1.35)*k,z);s.set(k,k,k);}else p.set(x+999,0,z);M.compose(p,q,s);pal[j].setMatrixAt(i,M);pal[j].setColorAt(i,cl);}
@@ -63651,6 +63653,13 @@ function testo965(c,e){const b=(c&&c.breve)||"il compito";
 function _scena876(){try{if(!_g876()||typeof THREE==='undefined'||typeof window==='undefined')return false;
   if(window.__CPM_GLB===false)return false;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test(window.location.search||''))return false;}catch(_e){}
   return true;}catch(_e){return false;}}
+/* [giro 1029 PO-1219] alberi del ritiro: chiome mosse e morbide invece dei poliedri a facce piatte, verdi portati a lineare. Rosso __CPM_NO_G1029R. */
+function _g1029r(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029R);}catch(_e){return true;}}
+function _chioma1029(T,g,amp){const rr=n=>{const v=Math.sin(n*12.9898+78.233)*43758.5453;return v-Math.floor(v);};const pp=g.attributes.position,v=new T.Vector3(),c=new T.Vector3();
+  g.computeBoundingBox();g.boundingBox.getCenter(c);const nn=new Float32Array(pp.count*3);
+  for(let k=0;k<pp.count;k++){v.fromBufferAttribute(pp,k);const key=Math.round(v.x*97)*7+Math.round(v.y*97)*13+Math.round(v.z*97)*17;const j=1-amp/2+amp*rr(key);
+    const d=v.clone().sub(c);d.x*=j;d.z*=j;d.y*=(1-amp/4+amp/2*rr(key+5));v.copy(c).add(d);pp.setXYZ(k,v.x,v.y,v.z);const n=d.normalize();nn[k*3]=n.x;nn[k*3+1]=n.y;nn[k*3+2]=n.z;}
+  g.setAttribute('normal',new T.BufferAttribute(nn,3));pp.needsUpdate=true;return g;}/* stessa posizione = stesso sobbalzo (niente crepe); normali dal centro: la chioma si legge morbida */
 function _g1029b(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029B);}catch(_e){return true;}}
 function BordoCampoStage876({club=null,coachName="mister"}){
   const ref=React.useRef(null);

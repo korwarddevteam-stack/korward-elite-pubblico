@@ -2,13 +2,13 @@
 /* [giro 1029 · PO-1219] SONDA (non guardiano): il ritiro, che montato da solo sul banco esce nero (censimento, mani-1029, fluidita-1029),
    aperto dal percorso vero (apriRitiro del giro 489, corpi accesi, 412x838). Per ~12 s, a ogni requestAnimationFrame, sui corpi del
    racconto (__CPM_R481_DBG.uomini): piega massima delle falangi (oltre 115° = dito nel palmo), punte delle dita fuse (< 0,12 del palmo),
-   e scatti delle ossa grandi (> 25° fra due fotogrammi e oltre 900°/s di parete). Due foto in out/ritiro-1029/. */
+   e scatti delle ossa grandi (> 25° fra due fotogrammi e oltre 900°/s di parete). Due foto in out/ritiro-1029/ (CPM_ROSSO_RIT=1: alberi di prima, __CPM_NO_G1029R, foto rosso-*). */
 import fs from 'node:fs';
 import { startServer, launchBrowser, sleep } from './lib/harness.mjs';
 import { apriRitiro, attendiPronta } from './misura-489.mjs';
-const OUT = new URL('./out/ritiro-1029/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true });
+const OUT = new URL('./out/ritiro-1029/', import.meta.url).pathname + (process.env.CPM_ROSSO_RIT ? 'rosso-' : ''); fs.mkdirSync(OUT, { recursive: true });
 const srv = await startServer(); const b = await launchBrowser();
-const { ctx, page, err, ok } = await apriRitiro(b, srv.address().port, { __CPM_GLB: true, __CPM_TOD: 'day' }, { viewport: { width: 412, height: 838 } });
+const { ctx, page, err, ok } = await apriRitiro(b, srv.address().port, { __CPM_GLB: true, __CPM_TOD: 'day', ...(process.env.CPM_ROSSO_RIT ? { __CPM_NO_G1029R: 1 } : {}) }, { viewport: { width: 412, height: 838 } });
 const s = await attendiPronta(page); console.log('ritiro aperto', ok, 'pronta', !!(s && s.pronta));
 await sleep(2500); await page.screenshot({ path: OUT + 'ritiro-a.jpg', type: 'jpeg', quality: 80 });
 await page.evaluate(() => new Promise(res => {
