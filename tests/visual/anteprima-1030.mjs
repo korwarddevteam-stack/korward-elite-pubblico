@@ -7,10 +7,11 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 const d = path.dirname(fileURLToPath(import.meta.url));
 let h = fs.readFileSync(path.join(d, '..', '..', 'CARRIER-MANAGER-AV.html'), 'utf8');
 const rosso = process.env.CPM_PROVA_ROSSO === '1' || process.env.__CPM_NO_G1030B === '1';
-if (rosso) h = h.split('anteprima-voce1030').join('x');
+if (rosso) h = h.split('anteprima-voce1030').join('x').split('(lv?TINTE.oro:TH.cardBorder)').join('(TH.cardBorder)');
+const staff = h.includes('(lv?TINTE.oro:TH.cardBorder)');
 const tessera = h.includes('data-cpm="anteprima-voce1030"');
 const q = ['Sett. 9 · 19 · 28 · 35', 'Sett. 5-15 + eliminazione', 'Da sett. 20'].map(t => (h.split('q:"' + t + '"').length - 1));
-const ok = tessera && q.every(n => n >= 2);
-console.log(`anteprima-1030: tessera=${tessera} chip(quando)=${q.join('/')}${rosso ? ' (braccio rosso)' : ''}`);
+const ok = tessera && staff && q.every(n => n >= 2);
+console.log(`anteprima-1030: tessera=${tessera} staff-riquadro=${staff} chip(quando)=${q.join('/')}${rosso ? ' (braccio rosso)' : ''}`);
 if (rosso) process.exit(ok ? 1 : 0);
 process.exit(ok ? 0 : 1);
