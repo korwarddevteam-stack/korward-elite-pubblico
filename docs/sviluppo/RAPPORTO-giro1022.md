@@ -131,3 +131,9 @@ Dopo (con il giro 1029 di main): corpi vicini 4,7%, tutti 4,1%. Guardiano `npm r
 Provato e tolto: limite di velocità di rotazione dei corpi fermi (nessun guadagno misurabile, piazzati peggio).
 Restano: corpi che ruotano su se stessi (+gira 7-36%), disappunto nella sua coda (idle<miss 44%), scivolate e tuffi (movimento voluto).
 Foto: un fotogramma fermo non mostra uno scivolamento e nelle scene forzate l'eroe è in movimento (6 fotogrammi di gi128 guardati): i numeri sono per piede-fotogramma.
+
+## Pezzo 6: sull'occasione il cross va al compagno che deve concludere (filmino 808 h4)
+Misura (misura-1022-ricevente, cross con esito «occasione sprecata, para il portiere», `__CPM_SPRECA174=saved`, corpi accesi, 8 scene): la consegna dopo il cross puntava sempre a goal-6. In 2 scene su 8 (gi99, gi148) il compagno restava a 2 u o più, nessuno toccava il pallone e dopo l'attesa di riserva (7.605) partiva la conclusione: il portiere parava un pallone mai colpito (gi148: pallone 2,6 sopra il compagno, poi fermo 4-5 s davanti al portiere).
+Correzione (src/12, ramo `cross_goal`): solo sull'occasione, il bersaglio della consegna è il compagno che la attacca; si incontrano, lui la colpisce (di testa a 1,9) e parte l'esito deciso dal motore. Firma scrittore 35 `consegna1022`. Rosso `__CPM_NO_G1022F`.
+Guardiano `npm run consegna-1022`: verde 8 occasioni su 8 col tocco, rosso 2 senza tocco. Verdi cross-218, testa-380, nomi-scrittori-696. Limite: in gi148 il compagno è lontano e la testata parte da ~30 u dalla porta (il cross della scena cade lontano da tutti: non toccato).
+portiere-715 (cross forzati a gol, ramo non toccato dalla correzione): 1 scena su 5 rossa in due corse, ogni volta una scena diversa, quella col portiere che parte a z 1,1 (guadagno 0,6 u); sulla base senza modifica la stessa corsa è uscita verde con partenze diverse. Lo segnalo come instabile, da far giudicare al treno.
