@@ -3,6 +3,7 @@
    handler veri (__CPM_CAREER), tempo di storage.save (parte sincrona = blocco del thread principale), tempo di avvio con auto-ripresa.
    Uso: CPM_STAGIONI=3 node misura-salvataggio.mjs */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { contaSalvataggi543, attendiSalvataggio543, attendiEvento543 } from './lib/attese-543.mjs';
 const STAG = +(process.env.CPM_STAGIONI || 3);
 const srv = await startServer(); const port = srv.address().port;
 const browser = await launchBrowser();
@@ -22,7 +23,7 @@ await page.waitForFunction(() => document.getElementById('root')?.children.lengt
 await sleep(1500);
 try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
 await page.waitForFunction(() => !!window.__CPM_CAREER, { timeout: 20000 });
-await sleep(1200);
+await attendiSalvataggio543(page, { motivo: 'misura-salvataggio: carriera caricata' });
 const misura = (etichetta) => page.evaluate(async (et) => {
   const raw = localStorage.getItem('cpm-v3') || '';
   const d = JSON.parse(raw); const p = d.player;
@@ -40,10 +41,10 @@ const out = [await misura('avvio')];
 let seasons = 0, iter = 0;
 while (iter++ < 900 && seasons < STAG) {
   const r = await page.evaluate(() => { const C = window.__CPM_CAREER; const res = C.step(); C.dismiss(); return { res, st: C.get() }; });
-  if (r.res === 'seasonEnd') { await page.evaluate(() => window.__CPM_CAREER.startNewSeason()); seasons++; await sleep(900); await page.evaluate(() => window.__CPM_CAREER.dismiss()); out.push(await misura('fine stagione ' + seasons)); continue; }
+  if (r.res === 'seasonEnd') { await page.evaluate(() => window.__CPM_CAREER.startNewSeason()); seasons++; await attendiSalvataggio543(page, { motivo: 'misura-salvataggio: nuova stagione salvata' }); await page.evaluate(() => window.__CPM_CAREER.dismiss()); out.push(await misura('fine stagione ' + seasons)); continue; }
   if (r.res && r.res.startsWith('blocked:')) await page.evaluate(() => window.__CPM_CAREER.clearTournaments());
 }
-await sleep(1000);
+await attendiSalvataggio543(page, { motivo: 'misura-salvataggio: fine delle stagioni' });
 console.table(out);
 // avvio con auto-ripresa (pagina NON test): tempo dal goto al render di carriera
 await page.evaluate(() => { localStorage.setItem('cpm-active', '0'); });

@@ -8,6 +8,7 @@
    Controllo di non invasione: lo stesso salvataggio SENZA `estate955` (come i ~75 salvataggi sintetici delle sonde) non ha
    il passo. ROSSO (window.__CPM_NO_G851): il passo non compare → il guardiano deve dirlo. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { contaSalvataggi543, attendiSalvataggio543, attendiEvento543 } from './lib/attese-543.mjs';
 import fs from 'node:fs';
 fs.mkdirSync('out/estate851', { recursive: true });
 const srv = await startServer(); const port = srv.address().port;
@@ -31,8 +32,9 @@ async function giro({ conEstate, rosso, foto, rollover }) {
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 3000 }); } catch (e) {}
   await sleep(1500);
   if (rollover) {
+    const n851 = await contaSalvataggi543(page);
     const ok = await page.evaluate(() => window.__CPM_CAREER.startNewSeason());
-    await sleep(2500);
+    await attendiSalvataggio543(page, { dopo: n851, motivo: 'estate-851: nuova stagione salvata' });
     const p = await page.evaluate(() => JSON.parse(localStorage.getItem('cpm-v3')).player);
     const pend = await page.evaluate(() => window.__CPM_CAREER.openingPending());
     await page.close();
@@ -52,8 +54,9 @@ async function giro({ conEstate, rosso, foto, rollover }) {
   if (foto && vista.passo) await page.screenshot({ path: `out/estate851/${foto}.png` });
   if (vista.passo && !rosso) {
     const prima = await page.evaluate(() => JSON.parse(localStorage.getItem('cpm-v3')).player);
+    const n851b = await contaSalvataggi543(page);
     await page.click('[data-estate851=preparazione]');
-    await sleep(1500);
+    await attendiSalvataggio543(page, { dopo: n851b, motivo: 'estate-851: preparazione salvata' });
     const dopo = await page.evaluate(() => JSON.parse(localStorage.getItem('cpm-v3')).player);
     r.fis = (dopo.stats.fisico - prima.stats.fisico); r.vel = (dopo.stats['velocità'] - prima.stats['velocità']); r.fat = (dopo.fatigue - prima.fatigue);
     r.seas = dopo.estateSeason955; r.diario = (dopo.diary || []).filter(d => d.estate851).length;

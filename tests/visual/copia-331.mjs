@@ -6,6 +6,7 @@
  * Prova del rosso: CPM_ROSSO=1 arma __CPM_NO_G331 → il tasto non si disegna → il guardiano DEVE uscire 1.
  */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { contaSalvataggi543, attendiSalvataggio543, attendiEvento543 } from './lib/attese-543.mjs';
 import fs from 'node:fs';
 const ROSSO = process.env.CPM_ROSSO === '1';
 const srv = await startServer(); const port = srv.address().port;
@@ -71,7 +72,7 @@ let file = null;
 if (file && fs.existsSync(file)) { /* 3) reimportazione su pagina nuova */
   const { ctx, page } = await apri(false);
   await page.locator('input[type=file][accept=".json"]').setInputFiles(file);
-  await sleep(2500);
+  await attendiEvento543(page, () => { try { return JSON.parse(localStorage.getItem('cpm-v3')).player.name === 'Riserva Test'; } catch (e) { return false; } }, { motivo: 'copia-331: carriera importata nello slot 1' });
   const dopo = await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('cpm-v3')).player.name; } catch (e) { return null; } });
   ok(dopo === 'Riserva Test', 'con «Importa» su una pagina nuova la carriera torna nello slot 1: ' + dopo);
   await ctx.close();

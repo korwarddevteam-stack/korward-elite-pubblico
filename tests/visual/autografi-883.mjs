@@ -14,6 +14,7 @@
    Rosso: CPM_ROSSO=1 arma window.__CPM_NO_G883 -> nessuna scena e nessun campo: S e K devono cadere su A, I sul campo.
    CPM_FOTO=1 scrive out/g883/883-fila.jpg e 883-foto.jpg. CPM_RESA=r,g,b solo per tarare RESA240['autografi-883']. Uscita 0 = verde. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { contaSalvataggi543, attendiSalvataggio543, attendiEvento543 } from './lib/attese-543.mjs';
 import fs from 'node:fs';
 const ROSSO = process.env.CPM_ROSSO === '1', FOTO = !!process.env.CPM_FOTO, DE = 12;
 const RESA = process.env.CPM_RESA ? process.env.CPM_RESA.split(',').map(Number) : null;
@@ -81,14 +82,15 @@ const esiti = [];
     E.durata = d; if (!d || d.fine !== 'tempo' || d.durata < 9000 || d.durata > 11000) E.guasti.push('F: chiusura ' + JSON.stringify(d));
     await sleep(2500); const ancora = await velo(page); if (ancora) E.guasti.push('F: seconda scena dopo la prima');
   }
-  await sleep(1500); const dopo = await giocatore(page); E.dopo = dopo; const pr = base({ autografi883: 2 }).player;
+  await attendiSalvataggio543(page, { motivo: 'autografi883 salvato (F)' });
+  const dopo = await giocatore(page); E.dopo = dopo; const pr = base({ autografi883: 2 }).player;
   if (!dopo || dopo.autografi883 !== 3) E.guasti.push('F: campo salvato ' + (dopo && dopo.autografi883));
   for (const k of ['popularity', 'morale', 'coachTrust', 'bankBalance', 'form']) if (dopo && dopo[k] !== pr[k]) E.guasti.push(`G: ${k} ${pr[k]} → ${dopo[k]}`);
   E.errori = err; if (err.length) E.guasti.push('errori pagina: ' + err.join(' | ')); esiti.push(E); await ctx.close(); }
 /* ── I: prima volta, campo assente ── */
 { const { ctx, page, err } = await apri(b, port, base({})); const E = { prova: 'I', guasti: [] };
   const g = await aspettaVelo(page, 6000); if (g) E.guasti.push('I: scena partita su un salvataggio senza il campo');
-  await sleep(1000); const dopo = await giocatore(page); E.campo = dopo && dopo.autografi883; if (E.campo !== 3) E.guasti.push('I: campo ' + E.campo + ' invece di 3');
+  await attendiSalvataggio543(page, { motivo: 'autografi883 salvato (I)' }); const dopo = await giocatore(page); E.campo = dopo && dopo.autografi883; if (E.campo !== 3) E.guasti.push('I: campo ' + E.campo + ' invece di 3');
   E.errori = err; if (err.length) E.guasti.push('errori pagina: ' + err.join(' | ')); esiti.push(E); await ctx.close(); }
 /* ── K: «Salta» ── */
 { const { ctx, page, err } = await apri(b, port, base({ autografi883: 1, popularity: 25 })); const E = { prova: 'K', guasti: [] };

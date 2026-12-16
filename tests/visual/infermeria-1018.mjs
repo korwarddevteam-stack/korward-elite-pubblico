@@ -19,6 +19,7 @@
           CPM_ROSSO=F arma __CPM_NO_G1018F + __CPM_NO_G1018A → medico che dondola e corpo dentro il lettino (D ed E devono cadere).
    CPM_FOTO=1 scrive out/g1018/<tipo>.jpg. CPM_RESA=r,g,b solo per tarare RESA240.infermeria. Uscita 0 = verde. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { contaSalvataggi543, attendiSalvataggio543, attendiEvento543 } from './lib/attese-543.mjs';
 import fs from 'node:fs';
 const ROSSO = process.env.CPM_ROSSO || '', FOTO = !!process.env.CPM_FOTO;
 const RESA = process.env.CPM_RESA ? process.env.CPM_RESA.split(',').map(Number) : null;
@@ -70,7 +71,7 @@ for (const [tipo, come] of prove) {
   const t0 = Date.now(); let velo = false;
   while (Date.now() - t0 < 6000) { velo = await page.evaluate(t => { const d = document.querySelector('[data-cpm=infermeria1018]'); return !!d && d.getAttribute('data-tipo') === t; }, tipo); if (velo) break; await sleep(150); }
   E.velo = velo; if (!velo) E.guasti.push('A: scena non partita');
-  if (tipo === 'visita') { await sleep(600); const cl = await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('cpm-v3')).player.club.id; } catch (e) { return null; } });
+  if (tipo === 'visita') { await attendiSalvataggio543(page, { motivo: 'infermeria-1018: trasferimento salvato' }); const cl = await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('cpm-v3')).player.club.id; } catch (e) { return null; } });
     E.clubDopo = cl; if (!av || cl !== av.club) E.guasti.push('G: trasferimento non avvenuto ' + JSON.stringify({ av, cl })); }
   if (velo) {
     await page.waitForFunction(() => window.__CPM_INF1018 && window.__CPM_INF1018.pronta && window.__CPM_INF1018.dentro, null, { timeout: 60000 }).catch(() => {});
