@@ -1701,7 +1701,7 @@ function _n470(x,y,z){const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z);l
     if(!(k[s*3]===ix&&k[s*3+1]===iy&&k[s*3+2]===iz)){const o=s*8;v[o]=_h470(ix,iy,iz);v[o+1]=_h470(ix+1,iy,iz);v[o+2]=_h470(ix,iy+1,iz);v[o+3]=_h470(ix+1,iy+1,iz);v[o+4]=_h470(ix,iy,iz+1);v[o+5]=_h470(ix+1,iy,iz+1);v[o+6]=_h470(ix,iy+1,iz+1);v[o+7]=_h470(ix+1,iy+1,iz+1);k[s*3]=ix;k[s*3+1]=iy;k[s*3+2]=iz;}
     const o=s*8;a=v[o];b=v[o+1];c=v[o+2];d=v[o+3];e=v[o+4];f=v[o+5];g=v[o+6];h=v[o+7];}
   return (a+(b-a)*fx)*(1-fy)*(1-fz)+(c+(d-c)*fx)*fy*(1-fz)+(e+(f-e)*fx)*(1-fy)*fz+(g+(h-g)*fx)*fy*fz;}
-function _img470(url,lato){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=cv.height=lato;/* [giro 1035 · PO-1228] tela letta una volta sola: con willReadFrequently resta nella memoria del processore e getImageData non aspetta la scheda grafica (profilo del giro 1034 sul runner: 3,5 s su 120 s in questo caricamento). Rosso __CPM_NO_G1035T */const g=_v1035t()?(_T1035.img++,cv.getContext('2d',{willReadFrequently:true})):cv.getContext('2d');g.drawImage(im,0,0,lato,lato);ok(g.getImageData(0,0,lato,lato));}catch(e){ko(e);}};im.onerror=()=>ko(new Error('immagine '+url));im.src=url;});}
+function _img470(url,lato){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=cv.height=lato;const g=cv.getContext('2d');g.drawImage(im,0,0,lato,lato);ok(g.getImageData(0,0,lato,lato));}catch(e){ko(e);}};im.onerror=()=>ko(new Error('immagine '+url));im.src=url;});}
 function _glb470(url){return new Promise((ok,ko)=>{try{new THREE.GLTFLoader().load(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e508){}/* [giro 508] registro dei GLB arrivati (giro 233): le teste lo saltavano e peso-403 le dava «chieste e mai caricate» */let m=null;g.scene.traverse(o=>{if(o.isMesh&&!m)m=o;});if(m&&_v488()&&m.geometry.attributes.uv2){/* [giro 488] seconda impaginazione: volto a 0,73 mm per texel invece di 1,00 (tools/teste-470.py, impagina488) */m.geometry.setAttribute('uvPrima',m.geometry.attributes.uv);m.geometry.setAttribute('uv',m.geometry.attributes.uv2);m.geometry.deleteAttribute('uv2');}m?ok(m.geometry):ko(new Error('maglia '+url));},undefined,ko);}catch(e){ko(e);}});}
 function _base470(){return (typeof window!=='undefined'&&window.__CPM_BASE470)||'./';}
 /* vertici doppi (bordo delle isole UV) → rappresentante: serve a ricalcolare normali SENZA cucitura dopo lo spostamento della chioma */
@@ -2898,7 +2898,7 @@ function _conf590(out,row,d,W){for(let k=1;k<=9;k++){const i=(((k/10)*W)|0)*4,px
    (_conf590), stessa ricarica; una trama cambiata nel frattempo (version) non si giudica. gl.isTexture (vero/falso solo dopo una perdita del
    contesto) si chiede solo dopo un evento webglcontextlost/restored della tela o a un giro ogni 20. gpu590 resta sincrona per le sonde.
    Rosso __CPM_NO_G1035 (= percorso del giro 590/520: lettura sincrona e isTexture a ogni giro). */
-const _T1035={margine:0,img:0};try{if(typeof window!=='undefined')window.__CPM_T1035=_T1035;}catch(_e){}/* [giro 1035] testimone: cotture col margine a lista e letture su tela del processore */
+const _T1035={margine:0};try{if(typeof window!=='undefined')window.__CPM_T1035=_T1035;}catch(_e){}/* [giro 1035] testimone: cotture col margine a lista e letture su tela del processore */
 function _v1035t(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1035T);}catch(_e){return true;}}
 function _g1035(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1035);}catch(_e){return true;}}
 const Q1035=new Map(),_ev1035=new WeakSet();
@@ -2937,7 +2937,7 @@ function difesa520(rn,sc,cam){if(rn)_V520={rn,sc,cam};if(!_g520()||!rn||!sc)retu
     const k=t.uuid,v=(DIF520.ric590[k]|0);DIF520.motivi['gpu']=(DIF520.motivi['gpu']|0)+1;if(v<2){DIF520.ric590[k]=v+1;DIF520.gpuR=(DIF520.gpuR|0)+1;t.needsUpdate=true;try{rn.initTexture(t);}catch(_e){}}else per.set(t,'gpu');};
     const asc=!!_asc1035(rn);/* [giro 1035] con WebGL2 prima le letture arrivate, poi tre richieste nuove (nessuna attesa della scheda) */
     if(asc)raccogli1035(rn).forEach(([t,r])=>{if(t===S.atl478)DIF520.atlR1035=r;else if(tex.indexOf(t)>=0&&!per.has(t))esito590(t,r);});
-    for(let i=0;i<Math.min(3,tex.length);i++){const t=tex[(DIF520.rr590=(DIF520.rr590|0)+1)%tex.length];if(per.has(t))continue;DIF520.gpuC=(DIF520.gpuC|0)+1;
+    for(let i=0;i<Math.min(asc?8:3,tex.length);i++){const t=tex[(DIF520.rr590=(DIF520.rr590|0)+1)%tex.length];if(per.has(t))continue;DIF520.gpuC=(DIF520.gpuC|0)+1;/* [giro 1035] la lettura asincrona non ferma la scheda: 8 trame a giro invece di 3, cosi' il giro di tutte le teste (25 nella partita) resta piu' corto di prima nonostante l'esito arrivi al giro dopo (volti-gpu-590 sul runner: 5/25 ancora nere a 14 s con 3) */
       if(asc){chiedi1035(rn,t);continue;}esito590(t,gpu590(rn,t));}}
   let n=0;const giro=new Set();lista.forEach(([o,U])=>{const m=per.get(U.tex);if(m){_ricuoci520(o,U,m,giro);n++;}});
   /* l'atlante dei ricci (tela 256², condiviso da tutti i ricci) */
