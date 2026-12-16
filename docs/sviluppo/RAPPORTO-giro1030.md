@@ -37,6 +37,9 @@ Occhio da designer + contrasto non testuale: il tratto pieno dei cursori era ros
 - Partita 2D (HUD, scelta, post-partita) a 412: nessun overflow, 0 sotto 10 px, contrasto 0 difetti; resa coerente. Foto: `docs/collaudo-grafico/g1030/partita-2d-412.png`.
 - Scena 3D (festa a fine partita, solo l'angolo della foto del banco): i corpi sembrano a bassa definizione; NON posso dire se sia il banco headless senza i corpi veri. Da giudicare dal giro 1029 con i corpi accesi.
 
+## Lotto 8 — colonna da PC a ~760 px (ok del coordinatore)
+`.cpm-career` sopra i 1024 px: max-width 680 px css (= ~760 a schermo, perché `.cpm-scroll` ha zoom 1,12; il primo tentativo a 760 css dava 852 a schermo), centrata (src/19, rosso `__CPM_NO_G1030D`). Prima 1180 css (~925-1000 a schermo, 150 caratteri per riga). Foto prima/dopo a 1280: `docs/collaudo-grafico/g1030/lotto8-pc1280-*.png`; a 412 nulla cambia (regola sopra 1024). Verdi: pc-tablet-292 (verde + rosso), pc-289, anteprima-1030 esteso. **Non ho applicato `.cpm-leggi289` ai paragrafi**: a 62ch (~400 px) in una colonna da 760 il testo occuperebbe poco più della metà e lascerebbe vuoto il resto; con la colonna già stretta le righe sono ~100 caratteri. Non ho rifatto la griglia completa a 412 dopo questa modifica (regola solo ≥1024): `pc-tablet-292` conferma «telefono identico».
+
 ## Club
 Ho guardato la schermata Club: gerarchia e riquadri già coerenti, nessuna modifica proposta ora.
 
