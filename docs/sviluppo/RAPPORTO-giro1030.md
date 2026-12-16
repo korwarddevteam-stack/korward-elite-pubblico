@@ -24,6 +24,12 @@ Occhio da designer: tre paragrafi grigi da 12 px in riquadri piatti con emoji mi
 ## Lotto 4 — Ufficio · Staff privato
 Ogni membro dello staff era una riga con filetto, con l'icona isolata al centro lontano dal titolo. Ora è un riquadro (fondo surface2, bordo, bordo oro se attivo), icona allineata al titolo; la larghezza del testo resta invariata (il primo tentativo con tessera da 36 px stringeva la colonna e l'ho scartato). Foto: `docs/collaudo-grafico/g1030/lotto4-ufficio-prima-dopo.png`. Verdi: design-system, livello-79, trainer-288, acquisti-281, patrimonio-303, griglia (overflow 0, contrasto 0/2006). Guardiano: `anteprima-1030` esteso (verde + rosso). Non ho toccato la logica dello staff.
 
+## Lotto 5 — contrasto sui fondi a gradiente (Home «Come si inizia»)
+La griglia escludeva i fondi a gradiente (49 nodi su 14 schermate a 412). Ora li misura sul PEGGIORE fra le tinte dichiarate del gradiente (`nGradMisurati`/`nGradSotto`/`gradPeggiori` in dati.json). Risultato: 47 su 49 ok; **3 sotto soglia** nella Home: le cifre 1-2-3 di «Come si inizia» (inchiostro scuro su `oroCornice`, tratto #9c6a12: 4,09:1 contro 4,5). Corretto: tinta unica `TINTE.oro`, stessa aureola. Dopo: 0 sotto soglia su tutte le schermate (con e senza gradienti). Limite dichiarato: legge le tinte dei gradienti, non i pixel; le immagini (url) restano escluse. Foto: `docs/collaudo-grafico/g1030/lotto5-home-cifre-prima-dopo.png`. Guardiano: `anteprima-1030` esteso (verde + rosso). Verdi: design-system, home-199, crea-home-295, taratura griglia 14/14.
+
+## Club
+Ho guardato la schermata Club: gerarchia e riquadri già coerenti, nessuna modifica proposta ora.
+
 ## Aperto
 - «Giornata 99 di 1» nella Prepartita: probabile artefatto della giornata iniettata dalla sonda, da verificare nel gioco vero.
 - Contrasto sui fondi a gradiente (ESCLUSI dalla griglia: 16 nodi nel Profilo, 18 nella Nazionale, 9 in Classifica): serve una misura a pixel, non l'ho ancora fatta.

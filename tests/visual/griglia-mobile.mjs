@@ -362,10 +362,10 @@ function MISURA(W) {
   const _fondo = new WeakMap();
   const fondo = (el) => { let v = _fondo.get(el); if (!v) { v = fondoCalc(el); _fondo.set(el, v); } return v; };
   const fondoCalc = (el) => {
-    const strati = []; let n = el, grad = false, opaco = false;
+    const strati = []; let n = el, grad = false, opaco = false, stops = null;
     while (n && n.nodeType === 1) {
       const cs = gcs(n);
-      if (cs.backgroundImage && cs.backgroundImage !== 'none') grad = true;
+      if (cs.backgroundImage && cs.backgroundImage !== 'none') { grad = true; if (!stops && /gradient\(/.test(cs.backgroundImage)) stops = (cs.backgroundImage.match(/rgba?\([^)]*\)/g) || []).map(leggi).filter(Boolean); }/* [giro 1030] le tinte dichiarate del gradiente piu' vicino: il contrasto si legge sul PEGGIORE */
       const c = leggi(cs.backgroundColor);
       if (c && c.a > 0.004) { strati.push(c); if (c.a >= 0.999) { opaco = true; break; } }
       n = n.parentElement;
@@ -373,7 +373,7 @@ function MISURA(W) {
     if (!opaco) strati.push({ r: 255, g: 255, b: 255, a: 1 }); /* il fondo ultimo del browser */
     let base = strati[strati.length - 1];
     for (let i = strati.length - 2; i >= 0; i--) base = sopra(strati[i], base);
-    return { col: base, grad };
+    return { col: base, grad, stops };
   };
 
   /* ── M3 + M6 · i nodi di testo visibili ──────────────────────────────────────────────────── */
@@ -433,7 +433,19 @@ function MISURA(W) {
        si contano a parte, cosi' l'esclusione resta visibile nel rapporto invece di sparire. */
     if (!/[\p{L}\p{N}]/u.test(nodo.nodeValue || '')) { R.nEmoji++; continue; }
     const f = fondo(p);
-    if (f.grad) { R.nGradiente++; continue; }
+    if (f.grad) {
+      R.nGradiente++;
+      if (f.stops && f.stops.length) {/* [giro 1030] contrasto sul gradiente: peggiore fra le tinte dichiarate (sotto il testo non puo' andare peggio ai capi) */
+        let tcg = leggi(cs.color); if (tcg) {
+          const fsg = parseFloat(cs.fontSize) || 0, fwg = parseInt(cs.fontWeight, 10) || 400;
+          let peg = 99; for (const st of f.stops) { const fc = st.a < 0.999 ? sopra(st, f.col) : st; const t2 = tcg.a < 0.999 ? sopra(tcg, fc) : tcg; const l1g = lum(t2), l2g = lum(fc); peg = Math.min(peg, (Math.max(l1g, l2g) + 0.05) / (Math.min(l1g, l2g) + 0.05)); }
+          R.nGradMisurati = (R.nGradMisurati | 0) + 1;
+          const sg = (fsg >= 18 || (fsg >= 14 && fwg >= 700)) ? 3 : 4.5;
+          if (peg < sg) { R.nGradSotto = (R.nGradSotto | 0) + 1; (R.gradPeggiori = R.gradPeggiori || []).push({ rap: Math.round(peg * 100) / 100, soglia: sg, fs: fsg, sel: sel(p), txt: (nodo.nodeValue || '').replace(/\s+/g, ' ').trim().slice(0, 30) }); }
+        }
+      }
+      continue;
+    }
     let tc = leggi(cs.color); if (!tc) continue;
     if (tc.a < 0.999) tc = sopra(tc, f.col);
     const l1 = lum(tc), l2 = lum(f.col);
