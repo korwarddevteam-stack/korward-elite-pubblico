@@ -249,7 +249,7 @@ if (esito) {
 }
 { /* 5. statico: il pannello porta l'esito e il rilancio lo riceve (il percorso del CareerApp che la sonda non attraversa) */
   const fs = await import('node:fs'); const html = fs.readFileSync(new URL('../../CARRIER-MANAGER-AV.html', import.meta.url), 'utf8');
-  ok(/esito222:\(\(\)=>\{try\{return\(typeof window!=='undefined'&&window\.__CPM_NO_G222\)\?null:esitoTurno211\(player,result\)/.test(html) && /\),_m\.esito222\)/.test(html), '5) il pannello del dopo-partita porta esito222 e il rilancio lo riceve (src/18)'); }
+  ok(/esito222:\(\(\)=>\{try\{return\(typeof window!=='undefined'&&window\.__CPM_NO_G222\)\?null:esitoTurno211\(player,result\)/.test(html) && /\),_m\.esito222(?:\|\|\(campionatoNonIniziato1024\(player\)\?\{nonIniziato:true\}:null\))?\)/.test(html), '5) il pannello del dopo-partita porta esito222 e il rilancio lo riceve (src/18)'); }
 ok(errors.length === 0, `nessun errore di pagina (${errors.length}${errors.length ? ': ' + errors[0] : ''})`);
 console.log(`\n${ROSSO ? '[braccio ROSSO __CPM_NO_G211] ' : ''}${ROSSO222 ? '[braccio ROSSO __CPM_NO_G222] ' : ''}${ROSSO239 ? '[braccio ROSSO __CPM_NO_G239] ' : ''}interviste-211: ${fails.length ? 'ROSSO' : 'VERDE'} (${oks.length} ok · ${fails.length} ko)`);
 process.exit(fails.length ? 1 : 0);

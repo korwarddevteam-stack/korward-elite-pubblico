@@ -34,6 +34,7 @@ const ATTESI = [
   ['Interface Sounds', ['Interface Sounds', '85 Short Music Jingles', 'Kenney', 'CC0 1.0']],
   ['Victory Fanfare Short', ['Victory Fanfare Short', 'cynicmusic', 'CC0 1.0']],
   ['Beach Sports Theme', ['Beach Sports Theme (Loop)', 'Trex0n', 'CC0 1.0']],
+  ['Aeitian National Anthem', ['Aeitian National Anthem', 'Spring', 'CC0']],/* [giro 1010 PO-476] inno a centrocampo */
   ['Happy Adventure', ['Happy Adventure (Loop)', 'TinyWorlds', 'CC0 1.0']],
   ['Brusio di folla', ['Brusio di folla', 'Realizzato per Korward Elite']],/* [PO-290] testo per il giocatore */
   ['DiceBear (libreria)', ['DiceBear', 'Florian Körner', 'MIT']],
@@ -75,7 +76,7 @@ for (const w of [360, 412]) {
   // 1) il pulsante del kit
   const p = await page.evaluate(() => {
     const el = document.querySelector('[data-cpm="crediti254-pulsante"]');
-    const nc = [...document.querySelectorAll('button')].find(x => /^\s*Nuova carriera\s*$/.test(x.textContent || ''));
+    const nc = [...document.querySelectorAll('button')].find(x => /^\W*Nuova carriera\W*$/i.test(x.textContent || ''))/* [giro 956] il tasto ora porta icona e freccia nel testo */;
     if (!el) return null;
     const r = el.getBoundingClientRect(), col = el.parentElement.getBoundingClientRect(), cs = getComputedStyle(el);
     return { tag: el.tagName, w: r.width, col: col.width, sotto: nc ? r.top >= nc.getBoundingClientRect().bottom : false,

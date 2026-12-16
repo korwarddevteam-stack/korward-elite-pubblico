@@ -1,16 +1,17 @@
 #!/usr/bin/env node
-/* GUARDIANO del giro 991 · PO-1191 («Ma che cos'è sto schifo??», Antonio 15/12: la fila degli autografi sembrava una squadra in posa con un eroe
-   gigante sospeso). Telefono 412x915, corpi accesi, salvataggio Primavera (numero 19). Testimone __CPM_AUT883._mis() nei due tempi
-   (fila, e tre campioni nella foto ricordo). Giudica:
-     S scala  · testa dell'eroe fra 1,55 e 1,98 m; ogni bambino con la testa sotto 0,68 di quella dell'eroe; nella foto ogni bambino
-                alto a schermo al massimo 0,75 dell'eroe (prima stavano davanti alla camera e sembravano alti quanto lui);
-     P piedi  · eroe e bambini con la suola entro 0,08 m da terra in ogni campione (l'eroe restava sospeso sopra l'ombra);
-     N numeri · nessun bambino col numero dell'eroe e vestiti diversi dalla divisa (sei 19 = una squadra, non dei tifosi);
-     T tifosi · almeno 5 bambini dentro il quadro in entrambi i tempi.
-   Rosso: CPM_ROSSO=1 arma window.__CPM_NO_G991 (= com'era): deve cadere su S, N e P o T. CPM_OUT=dir per le foto. Uscita 0 = verde. */
+/* GUARDIANO del giro 1023 · PO-1212 (Antonio 15/12 22:46: «Gli autografi con i bambini sono terribili, cambia completamente le scene...con
+   adulti e tifosi in generale senza mettersi in fila»). Telefono 412x915, corpi accesi, salvataggio Primavera (numero 19). Testimone
+   __CPM_AUT883._mis() nel primo tempo (autografi) e in tre campioni della foto ricordo. Giudica:
+     S scala   · testa dell'eroe fra 1,55 e 1,98 m; ogni tifoso adulto (testa fra 0,82 e 1,08 di quella dell'eroe); nella foto ogni tifoso
+                 alto a schermo fra 0,75 e 1,15 dell'eroe (nessun gigante, nessun bambino);
+     P piedi   · eroe e tifosi con la suola entro 0,08 m da terra in ogni campione;
+     F capannello · nessuna fila: tifosi su entrambi i lati dell'eroe, tutti entro 2 m da lui, distanza mediana entro 1,4 m, nessuna transenna;
+     N vestiti · nessun numero, nessuna divisa (tute), almeno 3 sciarpe e 2 telefoni;
+     T quadro  · almeno 7 tifosi su 8 dentro il quadro in entrambi i tempi.
+   Rosso: CPM_ROSSO=1 arma window.__CPM_NO_G1023 (= la scena del giro 991, bambini in fila): deve cadere su S, F e N. Uscita 0 = verde. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import fs from 'node:fs';
-const OUT = process.env.CPM_OUT || 'out/g991'; fs.mkdirSync(OUT, { recursive: true });
+const OUT = process.env.CPM_OUT || 'out/g1023'; fs.mkdirSync(OUT, { recursive: true });
 const save = { phase: 'career', player: { name: 'Luca Moretti', nation: 'Italia', avatarId: 3, proStatus: 'u18', season: 1, week: 14, weekLived: false, age: 17, ovr: 62, tutorialDone: true,
   position: 'Attaccante', campDone: true, mercatoSeen: 1, presidentModalSeason: 1, jerseyNumSeason: 1, presentSeason: 1, drawSeen: 1, jerseyNum: 19,
   squadRole: 'titolare', coachTrust: 60, value: 3, popularity: 45, autografi883: 2, goals: 0, assists: 0, matches: 0, matchHistory: [], diary: [], bankBalance: 20000,
@@ -21,7 +22,7 @@ const save = { phase: 'career', player: { name: 'Luca Moretti', nation: 'Italia'
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, serviceWorkers: 'block' }); await installCdnRoutes(ctx);
 const page = await ctx.newPage(); const err = []; page.on('pageerror', e => err.push(String(e.message).slice(0, 200)));
-const w = { __CPM_GLB: true, __CPM_AUTOGRAFI883: 1, ...(process.env.CPM_ROSSO === '1' ? { __CPM_NO_G991: true } : {}) };
+const w = { __CPM_GLB: true, __CPM_AUTOGRAFI883: 1, ...(process.env.CPM_ROSSO === '1' ? { __CPM_NO_G1023: true } : {}) };
 await page.addInitScript(o => { if (!sessionStorage.getItem('g')) { localStorage.setItem('cpm-v3', JSON.stringify(o.s)); sessionStorage.setItem('g', '1'); } localStorage.setItem('cpm-intro-seen', '1'); Object.assign(window, o.w); }, { s: save, w });
 await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1500);
@@ -37,24 +38,29 @@ await b.close(); srv.close();
 const ROSSO = process.env.CPM_ROSSO === '1', guasti = [], cad = new Set();
 const g = (c, t) => { guasti.push(c + ': ' + t); cad.add(c); };
 const M1 = m1 && m1.mis, F = m2.filter(x => x && x.fase === 'foto');
-if (!M1 || !M1.eroe || M1.bimbi.length !== 6) g('A', 'testimone fila ' + JSON.stringify(m1).slice(0, 200));
+if (!M1 || !M1.eroe || M1.bimbi.length !== 8) g('A', 'testimone fila ' + JSON.stringify(m1).slice(0, 200));
 if (F.length < 3) g('A', 'foto ricordo: ' + F.length + ' campioni su 3');
 const hero = 19;
 for (const M of [M1, ...F].filter(Boolean)) {
   if (!M.eroe) continue; const e = M.eroe;
   if (!(e.testa >= 1.55 && e.testa <= 1.98)) g('S', `${M.fase}: testa eroe ${e.testa} m`);
-  M.bimbi.forEach((c, i) => { if (!(c.testa <= 0.68 * e.testa)) g('S', `${M.fase}: bambino ${i} testa ${c.testa} contro eroe ${e.testa}`);
-    if (M.fase === 'foto' && !(c.schermo <= 0.75 * e.schermo)) g('S', `foto: bambino ${i} alto a schermo ${c.schermo} contro eroe ${e.schermo}`);
-    if (!(Math.abs(c.piedi) <= 0.08)) g('P', `${M.fase}: bambino ${i} piedi a ${c.piedi} m`); });
+  M.bimbi.forEach((c, i) => { const r = c.testa / e.testa; if (!(r >= 0.82 && r <= 1.08)) g('S', `${M.fase}: tifoso ${i} testa ${c.testa} contro eroe ${e.testa}`);
+    if (M.fase === 'foto') { const q = c.schermo / e.schermo; if (!(q >= 0.75 && q <= 1.15)) g('S', `foto: tifoso ${i} alto a schermo ${c.schermo} contro eroe ${e.schermo}`); }
+    if (!(Math.abs(c.piedi) <= 0.08)) g('P', `${M.fase}: tifoso ${i} piedi a ${c.piedi} m`); });
   if (!(Math.abs(e.piedi) <= 0.08)) g('P', `${M.fase}: eroe piedi a ${e.piedi} m (sospeso)`);
-  const dentro = M.bimbi.filter(c => c.dentro).length; if (dentro < 5) g('T', `${M.fase}: ${dentro} bambini nel quadro`);
+  const dentro = M.bimbi.filter(c => c.dentro).length; if (dentro < 7) g('T', `${M.fase}: ${dentro} tifosi nel quadro`);
+  if (M.fila) g('F', `${M.fase}: c'e' la fila con la transenna`);
+  const d = M.bimbi.map(c => Math.hypot(c.x - e.x, c.z - e.z)).sort((a, b) => a - b);
+  if (!d.length || d[d.length - 1] > 2.0 || d[d.length >> 1] > 1.4) g('F', `${M.fase}: tifosi lontani dall'eroe (distanze ${d.map(v => v.toFixed(1)).join(',')})`);
+  if (!(M.bimbi.some(c => c.x < e.x - 0.3) && M.bimbi.some(c => c.x > e.x + 0.3))) g('F', `${M.fase}: tifosi tutti da un lato`);
 }
-if (M1) { if (M1.maglie.length !== 6 || M1.maglie.some(n => n === hero)) g('N', 'numeri dei bambini ' + JSON.stringify(M1.maglie));
-  if (!M1.vestiti || M1.vestiti.length !== 6) g('N', 'bambini con la divisa della squadra, non vestiti da tifosi'); }
+if (M1) { if (M1.maglie.length < 8 || M1.maglie.some(n => n != null)) g('N', 'numeri ' + JSON.stringify(M1.maglie) + ' (servono 8 tifosi senza numero)');
+  if (!M1.vestiti || !M1.vestiti.every(v => v && v.tuta)) g('N', 'tifosi senza tuta (divisa o pantaloncini)');
+  if (!(M1.sciarpe >= 3)) g('N', 'sciarpe ' + M1.sciarpe); if (!(M1.telefoni >= 2)) g('N', 'telefoni ' + M1.telefoni); }
 if (err.length) g('E', 'errori pagina ' + err.join(' | '));
 const uniq = [...new Set(guasti)];
-console.log(JSON.stringify({ fila: M1 && { eroe: M1.eroe, bimbi: M1.bimbi.map(c => c.testa) }, foto: F.map(M => ({ eroe: M.eroe, schermo: M.bimbi.map(c => c.schermo), piedi: M.bimbi.map(c => c.piedi) })) }));
+console.log(JSON.stringify({ primo: M1 && { eroe: M1.eroe, testa: M1.bimbi.map(c => c.testa), sciarpe: M1.sciarpe, telefoni: M1.telefoni, dentro: M1.bimbi.filter(c => c.dentro).length }, foto: F.map(M => ({ eroe: M.eroe.schermo, schermo: M.bimbi.map(c => c.schermo), dentro: M.bimbi.filter(c => c.dentro).length })) }));
 uniq.slice(0, 14).forEach(t => console.log('  ✗ ' + t));
-if (ROSSO) { const vede = cad.has('S') && cad.has('N') && (cad.has('P') || cad.has('T'));
-  console.log(`BRACCIO ROSSO (__CPM_NO_G991): cadute ${[...cad].join(',') || 'nessuna'} → ${vede ? 'il guardiano VEDE il difetto' : 'il guardiano NON vede il difetto'}`); process.exit(vede ? 0 : 1); }
+if (ROSSO) { const vede = cad.has('S') && cad.has('N') && cad.has('F');
+  console.log(`BRACCIO ROSSO (__CPM_NO_G1023): cadute ${[...cad].join(',') || 'nessuna'} → ${vede ? 'il guardiano VEDE il difetto' : 'il guardiano NON vede il difetto'}`); process.exit(vede ? 0 : 1); }
 console.log(`BRACCIO VERDE: ${uniq.length} guasti → ${uniq.length ? 'ROSSO' : 'VERDE'}`); process.exit(uniq.length ? 1 : 0);

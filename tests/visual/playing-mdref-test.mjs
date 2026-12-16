@@ -32,15 +32,16 @@ const SAVE = { phase: 'career', player: {
   form: 74, morale: 74, fatigue: 10, popularity: 50, value: 25, bankBalance: 90000, goals: 6, assists: 3, matches: 11,
   contract: { duration: 3, wage: 30000, expiresAtSeason: 8 } } };
 
-async function apri(rompi = false) {
+async function apri(rompi = false, rompi2 = false) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } });
   await installCdnRoutes(page);
   page.on('pageerror', e => guasti.push('pageerror: ' + String(e.message).slice(0, 120)));
   await page.addInitScript(cfg => {
     window.__CPM_GLB = false;
+    if (cfg.rompi2) window.__CPM_NO_G1027B = 1;   // [giro 1027] ripristina il prompt «gia' fatto» che bloccava la riapertura
     if (cfg.rompi) window.__CPM_NO_P0_3 = 1;   // ripristina il ciclo di vita difettoso (prova del rosso)
     localStorage.setItem('cpm-v3', JSON.stringify(cfg.sv));
-  }, { sv: SAVE, rompi });
+  }, { sv: SAVE, rompi, rompi2 });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 40000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, { timeout: 40000 });
   await sleep(1500);
@@ -54,15 +55,16 @@ async function apri(rompi = false) {
    elementi a blocco: il textContent li incolla («Giocavs …») e la regex non trovava piu' il pulsante (sonda cieca, 3 rossi).
    Si legge il testo COME LO VEDE il giocatore (innerText: una riga per blocco), e lo spazio fra «Gioca» e «vs» resta preteso. */
 const apriPrePartita = async (page) => {
-  await page.evaluate(() => { const b2 = Array.from(document.querySelectorAll('button')).find(x => /Gioca\s+vs/i.test(x.innerText || '')); if (b2) b2.click(); });
+  await page.evaluate(() => { const b2 = Array.from(document.querySelectorAll('button')).find(x => /^\W*Gioca\s+vs/i.test((x.innerText || '').trim())/* [giro 1027] ancorata all'inizio: il tasto «Vai al prossimo momento» (giro 1013) nomina la gara nel suo sottotitolo e veniva preso al posto di «Gioca» */); if (b2) b2.click(); });
+  /* [giro 1027] dal giro 1006 «⚽ Gioca» porta dritto alla pre-partita (niente finestra) e dal 1027 la mostra SEMPRE: non si preme piu' «Gioca la partita» (porterebbe alle Formazioni, da cui «← Indietro» torna alla pre-partita e non esce). Si aspetta la pre-partita. */
+  await page.waitForFunction(() => !!window.__CPM_CAREER.mdRef() && typeof window.__CPM_PHASE === 'function' && window.__CPM_PHASE() === 'matchday', null, { timeout: 30000, polling: 100 }).catch(() => {});/* si aspetta l'EVENTO: riferimento carico + pre-partita */
   await sleep(1500);
-  await page.evaluate(() => { const b2 = Array.from(document.querySelectorAll('button')).find(x => /Gioca la partita/i.test(x.textContent || '')); if (b2) b2.click(); });
-  await sleep(2500);
 };
 /* torna indietro dal pre-partita: e' il callback onQuit del bottone di ritorno */
 const tornaIndietro = async (page) => {
   const ok = await page.evaluate(() => {
-    const b2 = Array.from(document.querySelectorAll('button')).find(x => /^←|Torna|Indietro|Esci|Rimani in dashboard/i.test((x.textContent || '').trim()));
+    const b2 = Array.from(document.querySelectorAll('button')).find(x => /^Torna alla home/i.test((x.textContent || '').trim()))
+      || Array.from(document.querySelectorAll('button')).find(x => /^←|Torna|Indietro|Esci|Rimani in dashboard/i.test((x.textContent || '').trim()));
     if (b2) { b2.click(); return (b2.textContent || '').trim().slice(0, 20); } return null;
   });
   await sleep(1800); return ok;
@@ -120,6 +122,17 @@ const stato = (page) => page.evaluate(() => {
   console.log(`\n3) riapertura dopo un'uscita → riferimento ${s.mdRef ? 'md' + s.mdRef.matchday : 'nessuno'} (gara vera md${md && md.matchday})`);
   if (!s.mdRef) guasti.push('(3) REGRESSIONE: dopo un\'uscita non si riesce piu\' ad aprire la gara');
   else if (md && s.mdRef.matchday !== md.matchday) guasti.push(`(3) riferimento incoerente: md${s.mdRef.matchday} invece di md${md.matchday}`);
+}
+
+/* ─────────── ROSSO 3 [giro 1027]: col vecchio effetto la riapertura dopo l'uscita NON apre la gara ─────────── */
+{
+  const page = await apri(false, true);
+  await apriPrePartita(page); await tornaIndietro(page);
+  await apriPrePartita(page);
+  const s = await stato(page);
+  await page.close();
+  console.log(`\nROSSO 3) con __CPM_NO_G1027B: riapertura → riferimento ${s.mdRef ? 'md' + s.mdRef.matchday + ' (il guardiano non vede il difetto)' : 'nessuno — difetto riprodotto ✓'}`);
+  if (s.mdRef) guasti.push('(ROSSO 3) l\'interruttore non riproduce il blocco della riapertura');
 }
 
 /* ─────────── 4+5: partita realmente giocata → il commit continua a funzionare ─────────── */

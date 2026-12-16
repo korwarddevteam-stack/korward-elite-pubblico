@@ -238,6 +238,51 @@ const sponsorView=(p)=>{try{
   const f=fattoreSeguaci859(_sg859.n,t);/* [giro 859] l'offerta guarda il contatore: fra x0,8 e x1,5 */
   return{tier:t.k,e:t.e,label:t.n,brand,weekly:Math.round(weekly0*f),seg859:{n:_sg859.n,f,prima:pop<(t.min-shift)}};
 }catch(_e){return null;}};
+/* [giro 1016 · PO-1205, idea 3 del giro 1012 scelta da Antonio 15/12 «Il tuo scarpino (sponsor tecnico)»] LO SPONSOR DELLO SCARPINO
+   SONO TRE OFFERTE. Quando la fascia che si apre e' quella tecnica (le scarpe, popolarita' 55 o seguaci che la anticipano) al posto
+   dell'offerta unica arrivano i tre marchi della fascia (inventati, gia' passati dall'audit) con tre formule diverse, calcolate sul
+   compenso W che l'offerta unica avrebbe avuto:
+   · «soldi» — firma subito 20×W sul conto, poi W×0,5 a settimana;
+   · «gol»   — W×0,7 a settimana + W×0,6 per ogni gol della stagione (pagato dall'economia della settimana, tutti e tre i path);
+   · «prestigio» — W×0,85 a settimana + 6 punti di popolarita' alla firma.
+   Su una stagione da ~38 settimane valgono ~39W, ~27W+0,6W×gol, ~32W+popolarita': nessuna e' sempre la migliore. Un accordo firmato
+   resta per sempre (come gli altri sponsor). Il marchio di ogni formula e' seedato sul nome. Rosso __CPM_NO_G1016 = offerta unica di prima. */
+function _g1016(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1016);}
+const SCARPINO_FORMULE1016=[
+  {k:"soldi",e:"💰",l:"Soldi subito",d:"un assegno alla firma, poi un fisso più basso"},
+  {k:"gol",e:"⚽",l:"Bonus gol",d:"fisso più basso, ma ogni gol in stagione vale un premio"},
+  {k:"prestigio",e:"⭐",l:"Prestigio",d:"il marchio che fa immagine: meno soldi, più popolarità"}];
+function scarpinoOfferte1016(p){try{
+  if(!_g1016())return null;const sp=sponsorView(p);if(!sp||sp.tier!=="tecnico")return null;
+  const t=_SPON_TIERS.find(function(x){return x.k==="tecnico";});const W=sp.weekly;
+  const r=hashStr((p.name||"x")+"_scarpino1016")%3;
+  return SCARPINO_FORMULE1016.map(function(f,i){const brand=t.brands[(i+r)%t.brands.length];
+    const o={k:f.k,e:f.e,l:f.l,d:f.d,brand,tier:"tecnico",label:sp.label,W};
+    if(f.k==="soldi"){o.weekly=Math.round(W*0.5);o.firma=Math.round(W*20);}
+    else if(f.k==="gol"){o.weekly=Math.round(W*0.7);o.gol=Math.round(W*0.6);}
+    else{o.weekly=Math.round(W*0.85);o.pop=6;}
+    return o;});
+}catch(_e){return null;}}
+/* i campi da scrivere alla firma (p = giocatore corrente) */
+function firmaScarpino1016(p,k){const L=scarpinoOfferte1016(p);const o=L&&L.find(function(x){return x.k===k;});if(!o)return {};
+  const sn=p.season||1;
+  const ent={tier:"tecnico",brand:o.brand,weekly:o.weekly,season:sn,formula1016:o.k,...(o.gol?{gol1016:{eur:o.gol,s:sn,base:p.goals||0}}:{})};
+  const cosa=o.k==="soldi"?(o.firma.toLocaleString("it-IT")+"€ alla firma + "+o.weekly.toLocaleString("it-IT")+"€/settimana")
+    :o.k==="gol"?(o.weekly.toLocaleString("it-IT")+"€/settimana + "+o.gol.toLocaleString("it-IT")+"€ a gol")
+    :(o.weekly.toLocaleString("it-IT")+"€/settimana + "+o.pop+" di popolarità");
+  return {sponsors:[...(p.sponsors||[]),ent],
+    ...(o.firma?{bankBalance:(p.bankBalance||0)+o.firma}:{}),
+    ...(o.pop?{popularity:clamp((p.popularity||0)+o.pop,0,100)}:{}),
+    ledger:[...(p.ledger||[]),{t:"sponsor",who:o.brand,what:"scarpino «"+o.l+"»: "+cosa,season:sn,week:p.week||1,club:(p.club&&p.club.id)||""}].slice(-60),
+    log:["👟 Scarpino "+o.brand+" («"+o.l+"»): "+cosa+".",...(p.log||[])].slice(0,60)};}
+/* l'economia della settimana paga i gol nuovi della stagione: {eur, sponsors} oppure null */
+function bonusGol1016(p){try{
+  const a=p&&p.sponsors;if(!Array.isArray(a)||!a.some(function(s){return s&&s.gol1016;}))return null;
+  const sn=p.season||1,g=p.goals||0;let eur=0;
+  const out=a.map(function(s){if(!s||!s.gol1016)return s;const b=s.gol1016;const base=(b.s===sn)?(b.base||0):0;const n=Math.max(0,g-base);
+    if(b.s===sn&&n===0)return s;eur+=n*(b.eur||0);return {...s,gol1016:{...b,s:sn,base:g}};});
+  return {eur,sponsors:out};
+}catch(_e){return null;}}
 /* [giro 859 · PO-956 «I tuoi seguaci sui social», pezzo 2 di 2 — «gli sponsor guardano i seguaci nelle offerte»] le offerte di
    sponsor personale (le quattro fasce qui sopra, marchi inventati gia' passati dall'audit del copyright) leggono il contatore del
    giro 853. Due effetti, nient'altro: (1) ogni fascia ha i suoi «seguaci attesi» (quelli che il contatore darebbe a quella
@@ -373,6 +418,33 @@ function misterUsati215(p){const u=new Set();((p&&p.coachHistory)||[]).forEach(c
 function misterLibero215(nome,p,h){try{if(typeof window!=="undefined"&&window.__CPM_NO_MISTER215)return nome;if(!p)return nome;const u=misterUsati215(p);if(!u.has(nome))return nome;
   const L=[...COACH_NAMES,...((typeof NAME_BY_NAT!=="undefined"&&NAME_BY_NAT["🇮🇹"]&&NAME_BY_NAT["🇮🇹"].last)||[]).filter(x=>COACH_NAMES.indexOf(x)<0)];
   const i0=Math.abs(h|0)%L.length;for(let k=0;k<L.length;k++){const n="Mister "+L[(i0+k)%L.length];if(!u.has(n))return n;}return nome;}catch(_e){return nome;}}
+/* [giro 1014 · PO-1203, scelta PO 15/12 sulla scheda del giro 1012 «Il mister viene esonerato», versione completa] L'esonero c'era
+   dal 7.28.0 (card in Home dopo >=5 sconfitte nelle ultime 7 di lega in zona retrocessione, esame di 4 gare), ma MISURATO nel codice:
+   (a) lo stile del nuovo mister usciva da una lista a parte ["Difensivista","Offensivo","Bilanciato","Motivatore"]: 2 stili su 4 non
+   esistono in COACH_STYLES (scheda del mister, discorsi pre-partita e fine stagione ricadevano su «Bilanciato») e 1 volta su 4 poteva
+   essere lo STESSO stile del mister cacciato; (b) il mister cacciato spariva dallo storico allenatori; (c) nessuna presentazione ne'
+   primo colloquio. Ora: stile dalla lista vera, sempre diverso da quello di prima (nuovoMister1014); il mister esonerato resta nello
+   storico coi numeri fino all'esonero (esonero1014, quota1014 li toglie dal conto del successore); al tasto della card il nuovo mister
+   si presenta nell'ufficio 3D (presentazione1014: frase del suo stile + tre risposte che muovono la fiducia, che riparte da 48).
+   Nessun campo obbligatorio nuovo (SAVE invariato). Rosso window.__CPM_NO_G1014 = come prima. Guardiano npm run esonero-1014. */
+const _g1014=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1014);
+function nuovoMister1014(p,seed){const h=Math.abs(seed|0);const name=misterLibero215("Mister "+COACH_NAMES[h%COACH_NAMES.length],p,h);
+  if(!_g1014())return{name,style:["Difensivista","Offensivo","Bilanciato","Motivatore"][h%4],trustMod:0,desc:null};
+  const old=(p&&p.coach&&p.coach.style)||null;const L=COACH_STYLES.filter(c=>c.style!==old);const cs=L[(h>>>3)%L.length];
+  return{name,style:cs.style,trustMod:cs.trustMod,desc:cs.desc};}
+const PRES1014={Offensivo:"Da domani si attacca: voglio gente che punta la porta, non che la guarda.",Difensivo:"Prima non si prende gol, poi tutto il resto. Chi non rincorre, non gioca.",
+  Bilanciato:"Né eroi né comparse: equilibrio. Il posto si guadagna in settimana.",Pressing:"Si corre dal primo all'ultimo minuto. Chi si ferma, si siede.",
+  Contropiede:"Pochi tocchi e ripartenze veloci: mi servono gambe e testa fredda.","Possesso Palla":"La palla è nostra e ce la teniamo: tecnica e visione, prima di tutto."};
+function presentazione1014(coach){const c=coach||{};const st=c.style||"Bilanciato";const nm=String(c.name||"Il mister").replace(/^Mister\s+/,"");
+  return{nuovo1014:true,ufficio:"fiducia",q:`«Piacere, sono ${nm}. ${PRES1014[st]||PRES1014.Bilanciato} Di te ho letto i numeri, ma non ti conosco: per me oggi siete tutti uguali.»`,
+    tone_pos:"«Mister, mi dica dove mi vuole: il posto me lo guadagno in campo.»",ef_pos:{coachTrust:6,morale:2},
+    tone_neu:"«Ho capito. Lavoro e aspetto la mia occasione.»",ef_neu:{coachTrust:2},
+    tone_neg:"«Col mister di prima giocavo sempre: spero che non cambi niente.»",ef_neg:{coachTrust:-6,morale:-2}};}
+/* i numeri della stagione che spettano al mister esonerato (gia' scritti nel suo rigo dello storico) */
+function quota1014(p){const s=(p&&p.season)||1;const e=((p&&p.coachHistory)||[]).find(c=>c&&c.esonerato1014&&c.season===s);return e?{goals:e.goals|0,assists:e.assists|0,matches:e.matches|0}:{goals:0,assists:0,matches:0};}
+function esonero1014(p,nuovo){if(!_g1014())return{};const old=(p&&p.coach)||{};const s=(p&&p.season)||1;
+  const rigo={name:old.name||"Il Mister",style:old.style||"Bilanciato",season:s,club:(p.club&&(p.club.n||p.club.name))||null,goals:p.goals||0,assists:p.assists||0,matches:p.matches||0,ovr:p.ovr||60,coachTrust:p.coachTrust||60,esonerato1014:true,week:p.week||1};
+  return{coach:{name:nuovo.name,style:nuovo.style,trustMod:nuovo.trustMod||0},coachHistory:[...((p&&p.coachHistory)||[]),rigo].slice(-20)};}
 function coachDiClub23(club,season,p){try{const k=String((club&&(club.id||club.n))||"x")+"|"+(season||1);let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;h=Math.abs(h);
   const cs=COACH_STYLES[(h>>>5)%COACH_STYLES.length];return{name:misterLibero215("Mister "+COACH_NAMES[h%COACH_NAMES.length],p,h),style:cs.style,trustMod:cs.trustMod,desc:cs.desc};}catch(_e){return null;}}
 // Sprint 11 — S11.4 Derby database

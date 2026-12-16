@@ -1,0 +1,67 @@
+# Giro 1029 · PO-1219 — scene 3D credibili, badando a memoria e prestazioni
+
+Base: main 7.999.381. Ramo `claude/project-thread-1t6etu`. Highlights esclusi (giro 1022), scambio maglia escluso (giro 1031).
+
+## Passo 1 · censimento (sonda `npm run censimento-1029`, 412x915, corpi accesi, una pagina nuova per scena)
+
+Costo misurato sul banco software (fotogrammi al secondo utili solo per confronto fra scene, non sono numeri da telefono).
+
+| Scena | Oggetti | Corpi (maglie con ossa) | Mappe vive | Mpx di mappe | Triangoli | fps banco | Difetti visti |
+|---|---|---|---|---|---|---|---|
+| Parata del pullman | 7.188 | 560 | 500 | 34,9 | 374.520 | 6,3 | la piu' pesante di tutte; squadra minuscola sul tetto, citta' a scatole, tifosi quasi fuori quadro |
+| Autografi | 854 | 63 | 131 | 43,0 | 111.557 | 7,0 | capelli 2048 duplicati (corretto, pezzo 1); tifosi tutti nella stessa posa d'applauso |
+| Firma | 337 | 14 | 43 | 7,1 | 25.443 | 6,7 | primo piano della mano enorme, dita deformate |
+| Presentazione | 682 | 28 | 44 | 13,6 | 155.596 | 12,3 | folla a sagome pixelate da vicino |
+| Spogliatoio | 728 | 49 | 84 | 16,2 | 85.791 | 13,3 | compagni seduti tutti nella stessa posa |
+| Infermeria | 281 | 14 | 41 | 3,8 | 25.808 | 14,0 | pareti bianche vuote, luce piatta |
+| Bordo campo | 165 | 7 | 22 | 1,6 | 13.551 | 14,0 | alberi a palla, prato piatto, mister tagliato dal bordo |
+| Pullman (arrivo) | 831 | 0 | 21 | 1,7 | 17.430 | 15,3 | buona |
+| Sorteggio | 139 | 0 | 17 | 3,0 | 11.606 | 17,0 | buona |
+| Ufficio mister | 118 | 7 | 22 | 1,7 | 12.489 | 17,7 | buona |
+| Impegno (spot) | 109 | 7 | 18 | 2,1 | 12.769 | 20,7 | set vuoto: fondo bianco infinito e un cartello |
+| Gala | 226 | 6 | 20 | 4,8 | 18.504 | 21,7 | palco quasi vuoto |
+| Intervista 3D | 270 | 46 | 54 | 2,8 | 40.530 | 20,3 | eroe in posa a T e senza vestiti: NON si vede nel gioco (vive solo col rosso `__CPM_NO963`; il gioco usa la scena 2D) |
+| Ritiro | — | — | — | — | — | — | montata da sola resta nera (vuole il piano del ritiro): da misurare dal percorso vero |
+
+Non misurate in questo passo: introduzione, visore del giocatore, cerimonie dentro la partita (ingresso, inno, premiazione, rigori). Nessuna scena usa le ombre vere (shadowMap spenta ovunque): i corpi stanno su dischi d'ombra.
+
+## Pezzo 1 · una mappa dei capelli per colore (src/12, `cgCapelli142`)
+
+Causa misurata: aprendo una scena affollata prima di una partita le immagini dei capelli non sono ancora preparate (`prepara233`); i corpi chiedono la mappa tutti insieme e ogni richiesta arrivata prima che la prima tornasse creava la sua mappa 2048x2048. Autografi: 9 mappe (6 nere) per 3 immagini, ~21 MB di scheda grafica l'una con le mip.
+Correzione: la prima richiesta mette in fila le altre; una sola mappa per colore. Aspetto identico (foto prima/dopo).
+Non cambia: la partita (usa un'altra cache, `_cgtraderHairTexture`), i colori, le teste cotte.
+Guardiano `npm run capelli-1029` (riga src/12 della MAPPA): verde 3 mappe per 3 immagini, rosso `__CPM_NO_G1029` 9 per 3. Mappe vive nella scena 125 contro 129.
+Controlli: capelli-1029 verde+rosso · mappa-unica verde · test:logic verde · save-compat 15/15. memoria-938: vedi sotto.
+memoria-938: verde, heap alla 3ª partita 321 MB (budget 400; misura precedente 322).
+
+## Passi sul posto (richiesta di Antonio 16/12 10:15, «verificare a tappeto»)
+
+Sonde: `passi-1029.mjs` (le 12 scene fuori partita, montate da sole) e `passi-partita-1029.mjs` (partita vera, corpi accesi, costruzione
+e teatro accesi). Per ogni scheletro: bacino e piedi in coordinate di mondo dopo ogni disegno; «sul posto» = bacino fermo entro 0,15 in
+1,5 s ma un piede che fa piu' di 0,25 di strada o si alza due volte.
+
+- Scene fuori partita: nessun caso senza senso. Segnalati solo il palleggio dello spot (giusto) e i saltelli di festa sul tetto del pullman
+  (5 corpi, 2 salti in 7 s: esultanza).
+- Partita vera, base: sul posto il 26% del tempo dei corpi in SCELTA e il 21% in ESITO, eroe compreso, sempre con la sola clip «idle» a
+  peso pieno e la corsa a zero. Causa: la «idle» dei corpi CGTrader (8,2 s, 197 chiavi) piega ginocchia fino a 57° e caviglie fino a 36°.
+
+## Pezzo 2 · l'attesa ha le gambe ferme (src/11, `_idleCalmo1029` dentro `loadGLB`)
+
+Una volta al caricamento dei pacchetti CGTrader, nella clip «idle» le tracce di bacino e gambe restano sul primo fotogramma (lo stesso
+della posa ferma `_fermo577`): 9 tracce per pacchetto. Busto, braccia e testa si muovono come prima. Vale per ogni scena che usa quella clip.
+Misura (tre highlights, due bracci in parallelo): sul posto in scelta 22,4% → 2,7%; in esito 28 → 10 secondi-corpo. Il residuo in esito e'
+la reazione «disappunto» dell'eroe dopo un errore (gesto voluto) e corpi che girano su se stessi.
+Guardiano `npm run passi-1029` (riga src/12 della MAPPA, partita vera): verde quota in scelta <= 5% con almeno 60 secondi-corpo misurati,
+rosso `__CPM_NO_G1029P` >= 12%. Nascita: verde 2,7%, rosso 22,4%.
+Gancio solo banco `window.__CPM_AV1029` (src/12): la sonda riconosce i corpi (eroe, clip attive).
+Controlli: passi-1029 verde+rosso · volano-366 verde (la suola della posa ferma non cambia) · mappa-unica verde ·
+walkout-fermi-197 «cieco» (180 fotogrammi < 200 in entrambi i bracci): gia' in ROSSI-DICHIARATI come instabile; l'ingresso usa le clip di
+corsa, non questa.
+
+## Aperto (prossimi pezzi, in ordine d'impatto)
+1. Parata: 560 maglie con ossa, 7.188 oggetti, 500 mappe (72 tifosi CGTrader quasi sempre fuori quadro): la scena piu' pesante.
+2. Autografi: 43 Mpx di mappe, tifosi tutti nella stessa posa.
+3. Firma: primo piano della mano deformata.
+4. Set poveri: spot (fondo bianco), infermeria (pareti vuote), bordo campo (alberi a palla), gala (palco vuoto).
+5. Nessuna scena ha ombre vere: i corpi stanno su dischi.
+6. Da misurare: ritiro dal percorso vero, introduzione, cerimonie dentro la partita.

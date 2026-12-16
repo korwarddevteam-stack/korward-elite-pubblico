@@ -24,8 +24,8 @@ const misura = (page, sel) => page.evaluate((sel) => {
   const r = chip.getBoundingClientRect(); let op = 1; for (let e = chip; e && e.nodeType === 1; e = e.parentElement) op *= +getComputedStyle(e).opacity;
   const vis = getComputedStyle(chip).visibility !== 'hidden' && op > 0.05;
   const inter = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-  const contenuto = (el) => /^(BUTTON|A|INPUT|SELECT|TEXTAREA|IMG|CANVAS|svg)$/.test(el.tagName) || el.getAttribute('role') === 'button'
-    || [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || (sel && el.matches(sel));
+  const contenuto = (el) => !(el.tagName === 'svg' && el.getAttribute('aria-hidden') === 'true')/* [giro 956] lo stadio disegnato della testata e' decorazione, non contenuto */ && (/^(BUTTON|A|INPUT|SELECT|TEXTAREA|IMG|CANVAS|svg)$/.test(el.tagName) || el.getAttribute('role') === 'button'
+    || [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || (sel && el.matches(sel)));
   let px = 0; const tocchi = [];
   if (vis) for (const el of document.querySelectorAll('body *')) {
     if (el === chip || el.contains(chip) || chip.contains(el)) continue;

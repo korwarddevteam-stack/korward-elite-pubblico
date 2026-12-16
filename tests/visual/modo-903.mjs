@@ -15,7 +15,7 @@
      A4 terza partita: tasto ricordato «senza formazioni e ingresso»: 2 tocchi;
    (carriera B) B1 prima partita a soli salienti → «solo»; B2 seconda: tasto ricordato, formazioni e ingresso (giro 246) e niente pre-partita,
         la partita e' davvero a soli salienti (__CPM_LM166 / velo) — tocchi <= 4.
-   ROSSO window.__CPM_NO_G903 (dall'avvio): la seconda partita deve essere BOCCIATA (nessun tasto ricordato, stessi tocchi della prima).
+   [giro 1027] dal 15/12 il tasto ricordato e' SPENTO di default (la pre-partita non si salta mai): questo guardiano prova il percorso del 903 accendendolo con __CPM_NO_G1027=true.\n   ROSSO window.__CPM_NO_G903 (dall'avvio): la seconda partita deve essere BOCCIATA (nessun tasto ricordato, stessi tocchi della prima).
    «Non giudicato» = rosso. Verde e rosso stampati per ultimi. Foto in docs/sviluppo/giro903/. Uso: node modo-903.mjs (CPM_PARTE=verde|rosso) */
 import fs from 'node:fs'; import path from 'node:path';
 import { ROOT, sleep } from './lib/harness.mjs';
@@ -101,7 +101,7 @@ const riga = (n, o) => `${n}: ${o.err ? 'ERRORE ' + o.err + ' · ' : ''}tocchi $
 async function braccioVerde() {
   const esiti = []; const ck = (nome, v, msg) => { esiti.push({ nome, v: !!v }); console.log(`  ${v ? 'OK ' : 'NO '} ${nome}: ${msg}`); };
   console.log('== VERDE · carriera A (intera → ricordata → Cambia → salta → ricordata)');
-  let A = await apriCarriera166({ mobile: true, dsf: 2 });
+  let A = await apriCarriera166({ mobile: true, dsf: 2, init: { __CPM_NO_G1027: true } });
   await A.page.addInitScript(() => { try { localStorage.removeItem('cpm-match-resume'); } catch (e) {} });
   const m0 = await snap(A.page); ck('M migrazione', m0 && m0.has && m0.modo === null, J(m0));
   await aHome(A.page, true);
@@ -121,7 +121,7 @@ async function braccioVerde() {
   ck('A errori di pagina', A.errs.length === 0, String(A.errs.length));
   await A.b.close(); A.srv.close();
   console.log('== VERDE · carriera B (solo salienti → ricordata)');
-  const B = await apriCarriera166({ nome: 'Collaudo Modo' });
+  const B = await apriCarriera166({ nome: 'Collaudo Modo', init: { __CPM_NO_G1027: true } });
   await B.page.addInitScript(() => { try { localStorage.removeItem('cpm-match-resume'); } catch (e) {} });
   await aHome(B.page, true);
   const b1 = await partita(B.page, { scelta: 'solo' }); console.log('  ' + riga('B1', b1));
@@ -136,7 +136,7 @@ async function braccioVerde() {
 
 async function braccioRosso() {
   console.log('== ROSSO · __CPM_NO_G903 (dall\'avvio)');
-  const R = await apriCarriera166({ init: { __CPM_NO_G903: true } });
+  const R = await apriCarriera166({ init: { __CPM_NO_G903: true, __CPM_NO_G1027: true } });
   await R.page.addInitScript(() => { try { localStorage.removeItem('cpm-match-resume'); } catch (e) {} });
   await aHome(R.page, true);
   const r1 = await partita(R.page, { scelta: 'intera' }); console.log('  ' + riga('R1', r1));

@@ -44,7 +44,7 @@ async function carriera(page) {
 }
 /* ── UFFICIO ── */
 async function ufficio(rosso) {
-  const { ctx, page, errs } = await pagina(([s, r]) => { window.__CPM_GLB = true; window.__CPM_UFFICIO862 = 1; if (r) window.__CPM_NO_G992 = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso]);
+  const { ctx, page, errs } = await pagina(([s, r]) => { window.__CPM_GLB = true; window.__CPM_UFFICIO862 = 1; window.__CPM_NO_G1026 = 1;/* [giro 1026] il gesto del mister seduto e' spento per scelta di Antonio (15/12, «solo le mani dalla scrivania»): vive solo col rosso del 1026, e qui si controlla che quel codice resti sano; le mani ferme le giudica spogliatoio-1026 */ if (r) window.__CPM_NO_G992 = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso]);
   await carriera(page); await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(600);
   await page.evaluate(() => window.__CPM_CAREER.misterUfficio862('panchina'));
   await page.waitForFunction(() => window.__CPM_UFF862 && window.__CPM_UFF862.pronta, null, { timeout: 90000 }).catch(() => {});

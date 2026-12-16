@@ -7,7 +7,7 @@
        C  i tempi (orologio di scena inchiodato dal varco __CPM_T868, la cerimonia tenuta aperta da __CPM_CER_HOLD):
             mano     — i due a centrocampo (|x| <= 1,2), distanza 0,8-1,2 u, gesto stretta868 montato su eroe e avversario;
             scambio  — dopo 3,2 s le tinte delle maglie dei due corpi si sono scambiate (testimone __CPM_G868.magEroe/magAvv);
-            abbraccio— distanza <= 1,0 u, abbraccio577 montato su entrambi;
+            abbraccio— distanza <= 1,0 u, abbraccio577 (dal giro 1025 abbraccio868 nello scambio vero) montato su entrambi;
        D  «Salta →» porta alla card di fine gara (fase ended);
        E  la parete: un salvataggio di carriera con due maglie mostra nel Profilo [data-cpm=parete868] con due maglie e i loro nomi.
    ROSSO (window.__CPM_NO_G868): nessuna maglia, nessuna scena (la partita va dritta a ended), nessuna parete. Il guardiano deve vederlo.
@@ -133,7 +133,8 @@ async function scena(b, port, rosso, opz = {}) {
     const wA = await misura(V ? 7.2 : 4.6, opz.tag ? null : 'abbraccio');
     R.num.abbraccio = `dist ${wA.dist} · fasi ${wA.fasi.join('>')}`;
     if (!(wA.dist <= 1.0)) no(`C: distanza all'abbraccio ${wA.dist}`);
-    if (!(wA.gesti['eroe:abbraccio577'] > 0 && wA.gesti['avv:abbraccio577'] > 0)) no(`C: abbraccio non montato (${JSON.stringify(wA.gesti)})`);
+    const _ab = k => (wA.gesti[k + ':abbraccio577'] | 0) + (wA.gesti[k + ':abbraccio868'] | 0);/* [giro 1025] lo scambio vero ha il suo abbraccio (abbraccio868) */
+    if (!(_ab('eroe') > 0 && _ab('avv') > 0)) no(`C: abbraccio non montato (${JSON.stringify(wA.gesti)})`);
     /* D: Salta */
     await page.evaluate(() => { window.__CPM_T868 = null; });
     await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(e => /^Salta/.test((e.textContent || '').trim())); if (x) x.click(); });
