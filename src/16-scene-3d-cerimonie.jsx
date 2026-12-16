@@ -2331,7 +2331,7 @@ function _cotto496(M,pelleHex,poi){if(!_v496()||_x496('F')){let c=null;try{c=_cu
   /* budget della fetta ADATTIVO: il 30 % del tempo passato dalla fetta precedente (disegno e il resto del gioco), fra 8 e 40 ms. Telefono a
      60 fps: ~8 ms per fotogramma. Fotogrammi lenti (banco, disegno software ~150 ms): fino a 40 ms, altrimenti le 22 teste arrivavano dopo
      minuti (misurato: 12 su 66 corpi dopo 120 s con 8 ms fissi; visi-491 B ne vuole 16 entro 90 s) */
-  const passo=()=>{const t0=(typeof performance!=='undefined'?performance.now():Date.now());if(C.fine)C.gap=(C.gap||0)+(t0-C.fine);const m=_VM496;_VM496={};let fz='';try{fz=String(window.__CPM_FASE496||'');}catch(_e){}const bud=Math.max(_fetta534(),(C.fine&&fz.indexOf('hl_')!==0&&!_lento508())?Math.min(40,Math.max(8,0.3*(t0-C.fine))):8);/* negli highlight (gesti, esiti a tempo) solo la fetta minima: misurato con corpi-073, fotogrammi d'esito 161-178 senza teste, 128-135 (e una scena a 0) col budget adattivo */
+  const passo=()=>{const t0=(typeof performance!=='undefined'?performance.now():Date.now());if(C.fine)C.gap=(C.gap||0)+(t0-C.fine);const m=_VM496;_VM496={};let fz='';try{fz=String(window.__CPM_FASE496||'');}catch(_e){}const bud=Math.max(_fetta534(),_veloAttivo1029()?60:0,(C.fine&&fz.indexOf('hl_')!==0&&!_lento508())?Math.min(40,Math.max(8,0.3*(t0-C.fine))):8);/* negli highlight (gesti, esiti a tempo) solo la fetta minima: misurato con corpi-073, fotogrammi d'esito 161-178 senza teste, 128-135 (e una scena a 0) col budget adattivo */
     try{while(C.q.length){const J=C.q[0];if(!J.g)J.g=_cuoci470g(J.M,J.pelleHex);let r;const tq=_ora502();try{r=J.g.next();}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}r={done:true,value:null};}
         {const d=_ora502()-tq,et=(r&&typeof r.value==='string')?r.value:('dopo '+(J.et||'inizio'));if(r&&typeof r.value==='string')J.et=r.value;const T=_CODA496.tratti||(_CODA496.tratti={});if(!(T[et]>=d))T[et]=+d.toFixed(1);}/* [giro 502] durata massima per tratto (fra due cessioni) */
         if(r.done){C.q.shift();if(_v502()){const v=r.value,f=J.poi;_dopo496(()=>{try{f(v);}catch(_e){}});}else{_VM496=m;try{J.poi(r.value);}catch(_e){}_VM496={};}}/* [giro 502] la consegna (texture, _veste470, salvataggio) in un compito suo: dentro la fetta arrivava a 200 ms col telefono simulato */
@@ -3977,6 +3977,36 @@ let _sbuffo1029T=null;
 function _sbuffo1029(){if(_sbuffo1029T)return _sbuffo1029T;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
   [[32,32,30,0.55],[24,28,18,0.35],[40,36,17,0.3],[30,40,15,0.25]].forEach(([x,y,r,a])=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba(255,255,255,'+a+')');q.addColorStop(0.6,'rgba(255,255,255,'+(a*0.45)+')');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,64,64);});
   _sbuffo1029T=new THREE.CanvasTexture(c);return _sbuffo1029T;}
+/* [giro 1029 · Antonio 16/12 20:18 «mostra le scene 3D solo dopo che i volti sono caricati» · «mi è capitato con il mister che all'improvviso
+   cambia volto e viene messo quello giusto»] Causa misurata (sonda volti, pagina nuova, 412x915): ogni corpo con figurina nasce con la testa
+   generica del pacchetto e la testa cotta dalla figurina (testa470, cottura a fette) arriva dopo: ufficio 74 fotogrammi su 152 col mister
+   senza il suo volto, bordocampo 65/90, spogliatoio e firma tutti i fotogrammi dei primi 14 s sul banco.
+   Regola per OGNI scena 3D fuori partita (la partita ha i suoi tempi e marca la scena noVelo1029): finche' un corpo VISIBILE ha la testa
+   cotta in arrivo, la tela resta trasparente (si vede il fondo della scena, i testi e «Salta» restano), e la cottura prende fette grandi
+   (niente da far scorrere sullo schermo intanto). Quando i volti sono tutti pronti la tela compare con una dissolvenza di 0,25 s e non si
+   rivela piu' (nessun lampo nero a scena in corso). Tetto 10 s: una scena non resta mai buia. Testimone window.__CPM_VELO1029.
+   Rosso __CPM_NO_G1029V */
+function _g1029v(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029V);}catch(_e){return true;}}
+let _VELATI1029=0;
+function _veloAttivo1029(){return _VELATI1029>0;}
+/* [giro 1029] l'orologio di una scena sta fermo finche' il velo la copre: chi ha una cronologia sposta la sua origine di quanto restituisce (ms) */
+function _fermoVelo1029(o){const now=performance.now();const d=(o.u!=null&&_veloAttivo1029())?now-o.u:0;o.u=now;if(d>0)o.ms=(o.ms||0)+d;return d;}
+function _voltiInArrivo1029(s){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});return n;}
+/* mentre la tela e' velata, al centro un segno discreto di attesa (tre punti che pulsano), sotto ai testi e a «Salta» della scena */
+function _attesa1029(cv){try{const host=cv&&cv.parentElement;if(!host)return null;if(!document.getElementById('st1029v')){const st=document.createElement('style');st.id='st1029v';
+    st.textContent='@keyframes p1029v{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}.a1029v{position:fixed;transform:translate(-50%,-50%);display:flex;gap:10px;pointer-events:none;z-index:9999}.a1029v i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.85);animation:p1029v 1.1s infinite ease-in-out}.a1029v i:nth-child(2){animation-delay:.18s}.a1029v i:nth-child(3){animation-delay:.36s}@media (prefers-reduced-motion:reduce){.a1029v i{animation:none;opacity:.7}}';document.head.appendChild(st);}
+  const d=document.createElement('div');d.className='a1029v';d.setAttribute('role','status');d.setAttribute('aria-label','Preparazione della scena');d.innerHTML='<i></i><i></i><i></i>';
+  const q=host.getBoundingClientRect();d.style.left=(q.left+q.width/2)+'px';d.style.top=(q.top+q.height/2)+'px';document.body.appendChild(d);const t0=Date.now(),iv=setInterval(()=>{if(!d.parentNode||!cv.isConnected||Date.now()-t0>11000){clearInterval(iv);try{if(d.parentNode)d.parentNode.removeChild(d);}catch(_e){}}},250);/* scena chiusa con «Salta» mentre era velata: i puntini se ne vanno con lei */return d;}/* fissato sul centro della scena, sopra ai suoi strati (la scena puo' avere un velo suo sopra la tela) */catch(_e){return null;}}
+function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,velato:false,k:0};
+  const W=()=>{try{return window.__CPM_VELO1029||(window.__CPM_VELO1029={velate:0,rivelate:0,tetto:0,msMax:0,frSenza:0});}catch(_e){return {};}};
+  const mostra=(tetto)=>{V.fatto=true;try{if(V.attesa&&V.attesa.parentNode)V.attesa.parentNode.removeChild(V.attesa);}catch(_e){}V.attesa=null;if(V.velato){V.velato=false;_VELATI1029=Math.max(0,_VELATI1029-1);const c=r.domElement;c.style.transition='filter .25s ease-out';c.style.filter='';const w=W();w.rivelate++;if(tetto)w.tetto++;const ms=performance.now()-V.t0;if(ms>w.msMax)w.msMax=Math.round(ms);}};
+  r.render=function(s,c){try{if(!V.fatto&&s&&s.isScene&&!s.userData.noVelo1029&&_g1029v()){
+      if(!V.velato){if(_voltiInArrivo1029(s)){V.velato=true;V.t0=performance.now();_VELATI1029++;r.domElement.style.filter='brightness(0)';/* nero, non trasparente: a opacita' 0 il browser non compone la tela e la prima resa vera (materiali delle teste) slitta a velo alzato */W().velate++;V.attesa=_attesa1029(r.domElement);}}
+      else if(V.velato){if(V.ok)mostra(V.ok===2);else if(performance.now()-V.t0>10000)V.ok=2;else if(V.k++%4===0&&!_voltiInArrivo1029(s))V.ok=1;}}
+    }catch(_e){}return R(s,c);};/* volti pronti: si disegna ancora UNA volta sotto il velo (la prima resa delle teste cotte compila i materiali: sul banco 8 s) e si alza al fotogramma dopo, cosi' la scena ferma l'orologio anche per quella resa */
+  r.__velo1029=V;}catch(_e){}return r;}
+(function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__v1029)return;const O=THREE.WebGLRenderer;
+  const N=function(o){const r=new O(o);return _velo1029(r);};N.prototype=O.prototype;N.__v1029=true;THREE.WebGLRenderer=N;}catch(_e){}})();
 function _g1029k(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029K);}catch(_e){return true;}}
 function _g1029u(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029U);}catch(_e){return true;}}
 function _g1029g(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029G);}catch(_e){return true;}}
@@ -7173,10 +7203,10 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     const host=ref.current;const G={tipo,dopo:!!D,festa:!!F,stile,frase,scena:F?V.fe:D?'sconfitta':V.pre,pronta:false,corpi:0,figurine:0,maglie:[],targhe:[],beat:0,t0:performance.now(),tScena:0,eroe:[],piedi:{max:0,n:0},spalle:0,ceduti:0,errore:null,fine:null,gambe1026:_g1026()?{}:null};/* [giro 1026] chi ha le gambe ferme e con quale clip */
     try{window.__CPM_G854=G;}catch(_e){}
     if(F){try{AudioMgr.festa882(true);G.musica=true;}catch(_e){G.musica=false;}}/* [giro 882] la musica della festa (si spegne a fine scena o all'uscita) */
-    let alive=true,raf=0,tPronta=-1;const tAvvio=performance.now();const c858=_g858(),scP=(!D&&!F&&c858)?V.pre:'mister',scF=F?V.fe:null,TT=D?TEMPI879:F?((_gVar()&&TEMPI_FESTA[scF])||TEMPI882):(scP==='cerchio'?TEMPI_CER:scP==='capitano'?TEMPI_CAP:(c858?TEMPI858:TEMPI854));/* [Voce nuova · scene che cambiano] */
+    let alive=true,raf=0,tPronta=-1;let tAvvio=performance.now();const VL1029={};const c858=_g858(),scP=(!D&&!F&&c858)?V.pre:'mister',scF=F?V.fe:null,TT=D?TEMPI879:F?((_gVar()&&TEMPI_FESTA[scF])||TEMPI882):(scP==='cerchio'?TEMPI_CER:scP==='capitano'?TEMPI_CAP:(c858?TEMPI858:TEMPI854));/* [Voce nuova · scene che cambiano] */
     const LASCIA=(F&&scF==='gavettone'&&_gVar())?TT.mister-0.1:GAV887.lascia;/* il secchio si posa a camera girata sul mister *//* [giro 858] *//* [giro 879] */
     const ritmo=()=>{/* la cronologia: avanza anche senza 3D (WebGL assente: si resta sul fondo con la frase) */
-      const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now;let s=tPronta<0?-1:(now-tPronta)/1000;
+      const now=performance.now();{const d=_fermoVelo1029(VL1029);tAvvio+=d;if(tPronta>=0)tPronta+=d;G.velo1029=Math.round(VL1029.ms||0);}/* [giro 1029] ferma sotto il velo */if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now;let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA854!=null&&s>+window.__CPM_FERMA854){s=+window.__CPM_FERMA854;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma a un secondo dato (foto) */G.tScena=+s.toFixed(2);
       if(D){/* [giro 879] 0 stanza · 1 il capitano parla · 2 la scelta (la cronologia aspetta) · 3 la risposta · 4 il nero */
         if(s>=TT.scelta&&!sceltaRef.current){s=TT.scelta;tPronta=now-s*1000;G.tScena=+s.toFixed(2);}
@@ -8672,7 +8702,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
     }).catch(()=>{});
     /* ── il ciclo: clip, regola delle spalle (giro 146), palleggio, carrellata della camera ── */
     let tPrev=performance.now(),fot=0;const vP=new T.Vector3();
-    const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;
+    const VL1029={};const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);/* [giro 1029] la carrellata parte quando il velo si alza */
       for(const u of uomini){u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}}
       if(palla&&eroe&&piedi&&piedi.length){/* il pallone salta sul piede piu' alto: fisica semplice, nessun punto fisso */
         eroe.av.updateMatrixWorld(true);let best=null;for(const pb of piedi){pb.getWorldPosition(vP);if(!best||vP.y>best.y)best=vP.clone();}
@@ -8699,7 +8729,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
 /* il velo a tutto schermo: titolo, scena, «Salta» in alto a destra; si chiude da solo dopo DURATA863 (orologio della pagina) */
 function ImpegnoScena863({imp,player,onFine}){
   const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_IMP863;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
-  React.useEffect(()=>{const t=setTimeout(()=>chiudi('tempo'),DURATA863);return ()=>clearTimeout(t);},[]);
+  React.useEffect(()=>{const VL={};let lim=performance.now()+DURATA863;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
   if(!imp)return null;
   return(
     <div data-cpm="impegno863" data-tipo={imp.tipo} style={{position:"fixed",inset:0,zIndex:(typeof window!=="undefined"&&window.__CPM_NO_GV863)?9998:10001/* [14/12, Antonio «con Vai al prossimo momento le pubblicità dell'eroe vanno in secondo piano»] il momento (9998, dopo nel DOM), il risultato (9999) e il consiglio del primo avanzamento veloce (10000) coprivano la scena: ora sta sopra finché dura o finché tocchi «Salta» */,background:"#0d1220"}}>
@@ -8979,8 +9009,8 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
       av.traverse(b=>{if(b.isBone&&OSSA.includes(b.name)&&!o[b.name+'_']){o[b.name+'_']=b;}});
       for(const nb of OSSA){const b=o[nb+'_'];if(!b)continue;const p=b.getWorldPosition(new T.Vector3());if(o[nb]){const d=p.distanceTo(o[nb]);if(/^hand/.test(nb))s.mani=+(s.mani+d).toFixed(4);else s.piedi=+(s.piedi+d).toFixed(4);}o[nb]=p;}s.n++;};
     /* ── il ciclo ── */
-    let tPrev=performance.now(),fot=0,fotP=0,passoEcg=0;const SG={e:null,m:null,off:false};
-    const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;
+    let tPrev=performance.now(),fot=0,fotP=0,passoEcg=0;const SG={e:null,m:null,off:false};const VL1029={};
+    const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);stato.velo1029=Math.round(VL1029.ms||0);/* [giro 1029] la carrellata parte quando il velo si alza */
       if(eroe&&baseEroe){for(const e of baseEroe){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}}
       if(medico&&baseMed){for(const e of baseMed){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}}/* tutta la posa riscritta in assoluto: fermo, nessuna deriva (invariante 261) */
       if(mxM)mxM.update(dt);
@@ -9013,7 +9043,7 @@ function voce1018(inf,club){const n=club&&club.n;if(inf.tipo==="visita")return "
   const l=String(inf.label||"").toLowerCase();return "«"+(l?l.charAt(0).toUpperCase()+l.slice(1)+": ":"")+"ghiaccio, elettrostimolazione e pazienza. Seguiamo il protocollo, un passo alla volta, e torni in campo.»";}
 function InfermeriaScena1018({inf,player,onFine}){
   const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_INF1018;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
-  React.useEffect(()=>{const t=setTimeout(()=>chiudi('tempo'),DURATA1018);return ()=>clearTimeout(t);},[]);
+  React.useEffect(()=>{const VL={};let lim=performance.now()+DURATA1018;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
   if(!inf)return null;const club=inf.club||(player&&player.club)||null;
   const sotto=inf.tipo==="visita"?(club&&club.n?"Il primo giorno al "+club.n:"Il primo giorno al club nuovo"):(inf.label?inf.label+" · il primo giorno di cure":"Il primo giorno di cure");
   return(
@@ -9283,7 +9313,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
     const RE_F=/^(pelvis|calf_[lr]|foot_[lr]|head)$/;const fermo=(u,k)=>{const F=stato.fermo;const m=u.fm||(u.fm={});let mx=F[k]||0;for(const n in u.B){if(!RE_F.test(n))continue;u.B[n].getWorldPosition(_w);if(!m[n]){m[n]=_w.clone();continue;}const d=_w.distanceTo(m[n]);if(n!=='head'&&d>mx)mx=d;}F[k]=+mx.toFixed(4);};
     const clock=new T.Clock();let t0=0,fot=0,fase=0,nero=false,inkPrec=null;const tip=new T.Vector3(),dirP=new T.Vector3(),_q=new T.Quaternion(),UP=new T.Vector3(0,1,0);
     const lampoT=[];let tLampo=-9;const k1019=()=>{const el=t0?(performance.now()-t0)/1000:0;return (el-TEMPI1019.firma[0])/(TEMPI1019.firma[1]-TEMPI1019.firma[0]);};
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);clock.getDelta();fot++;
+    const VL1029={};const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);clock.getDelta();fot++;{const d=_fermoVelo1029(VL1029);if(t0)t0+=d;}/* [giro 1029] la regia parte quando il velo si alza */
       const el=t0?(performance.now()-t0)/1000:0;stato.t=+el.toFixed(2);
       /* la regia */
       const nuovaFase=!t0?0:el<TEMPI1019.primo?1:el<TEMPI1019.firma[1]+0.15?2:el<TEMPI1019.nero[0]?3:el<TEMPI1019.foto?4:5;
@@ -9328,7 +9358,7 @@ const FRASI1019={trasferimento:["Benvenuto. Da oggi questa è casa tua.","Qui si
 function FirmaScena1019({firma,player,onFine}){
   const fine=React.useRef(false);const [nero,setNero]=React.useState(false);const [fase,setFase]=React.useState('carica');
   const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_F1019;if(s){s.fine=come;}window.__CPM_FINE1019=come;}catch(_e){}onFine&&onFine();};
-  React.useEffect(()=>{const t=setTimeout(()=>chiudi('tempo'),DURATA1019+4000);/* tetto: anche se i corpi tardano a caricare */return ()=>clearTimeout(t);},[]);
+  React.useEffect(()=>{const VL={};let lim=performance.now()+DURATA1019+4000;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim)chiudi('tempo');},100);/* tetto: anche se i corpi tardano a caricare (il tempo sotto il velo, giro 1029, non conta) */return ()=>clearInterval(t);},[]);
   React.useEffect(()=>{if(fase!=='foto')return;const t=setTimeout(()=>chiudi('tempo'),DURATA1019-TEMPI1019.foto*1000);return ()=>clearTimeout(t);},[fase]);
   if(!firma)return null;
   const club=firma.club||player.club||{};const tipo=firma.tipo==='rinnovo'?'rinnovo':'trasferimento';
@@ -9763,7 +9793,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     }).catch(()=>{});
     /* ── il ciclo: clip, regola delle spalle (giro 146), regia a due tempi, lampo e foto ── */
     let tPrev=performance.now(),fot=0,faseOra='fila';
-    const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;const el=now-stato.t0;
+    const VL1029={};const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);const el=now-stato.t0;/* [giro 1029] ferma sotto il velo */
       const fase=el<FASE883?'fila':'foto';
       if(fase!==faseOra&&eroe){faseOra=fase;stato.fase=fase;stato.tFoto=now;/* stacco: tutti in posa per la foto */
         sposta(eroe,0,0,0);suona(eroe,CLIP_FOTO_EROE,0.9,0.2);tavolo991.forEach(m=>{m.visible=false;});stato.clipEroe.push(eroe.clip);
@@ -9793,7 +9823,8 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
 function AutografiScena883({aut,player,onFine}){
   const fine=React.useRef(false);const[foto,setFoto]=React.useState(null);const[lampo,setLampo]=React.useState(false);const[stacco,setStacco]=React.useState(false);
   const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_AUT883;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
-  React.useEffect(()=>{const t=[setTimeout(()=>setStacco(true),FASE883-170),setTimeout(()=>setStacco(false),FASE883+90),setTimeout(()=>{setLampo(true);setTimeout(()=>setLampo(false),70);},FLASH883-40),setTimeout(()=>chiudi('tempo'),DURATA883)];return ()=>t.forEach(clearTimeout);},[]);
+  React.useEffect(()=>{/* [giro 1029] stessi tempi, contati solo a velo alzato */const VL={},t0=performance.now();let off=0;const fatti={};const ev=[[FASE883-170,()=>setStacco(true)],[FASE883+90,()=>setStacco(false)],[FLASH883-40,()=>{setLampo(true);setTimeout(()=>setLampo(false),70);}],[DURATA883,()=>chiudi('tempo')]];
+    const t=setInterval(()=>{off+=_fermoVelo1029(VL);const el=performance.now()-t0-off;ev.forEach((e,i)=>{if(!fatti[i]&&el>=e[0]){fatti[i]=1;e[1]();}});},30);return ()=>clearInterval(t);},[]);
   if(!aut)return null;const parola=parolaPop883(aut.gradino);
   return(
     <div data-cpm="autografi883" data-gradino={aut.gradino} style={{position:"fixed",inset:0,zIndex:9998,background:"#a9d3ee"}}>
