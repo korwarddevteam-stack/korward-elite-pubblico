@@ -63175,13 +63175,17 @@ function _visoBimbo1234(av){try{av.updateMatrixWorld(true);const out={vert:0};co
     A.copy(m.matrixWorld).multiply(m.bindMatrixInverse).multiply(hb.matrixWorld).multiply(m.skeleton.boneInverses[hi]).multiply(m.bindMatrix);Ai.copy(A).invert();
     const pts=[];let cx=0,cy=0,cz=0;for(let k=0;k<P.count;k++)if(pesi[k]>0.5){v.fromBufferAttribute(P,k).applyMatrix4(A);pts.push(k);cx+=v.x;cy+=v.y;cz+=v.z;}cx/=pts.length;cy/=pts.length;cz/=pts.length;
     const fx=0,fz=1;/* il corpo appena costruito guarda +z (prima di metti) */let ymin=Infinity,ymax=-Infinity;for(const k of pts){v.fromBufferAttribute(P,k).applyMatrix4(A);ymin=Math.min(ymin,v.y);ymax=Math.max(ymax,v.y);}const eye=cy+0.012,mento=ymin;/* memoria: si copia solo la posizione, il resto resta condiviso col modello */const G2=new THREE.BufferGeometry();if(G.index)G2.setIndex(G.index);for(const ak in G.attributes)G2.setAttribute(ak,ak==='position'?G.attributes.position.clone():G.attributes[ak]);G2.groups=G.groups.map(g=>({...g}));const P2=G2.attributes.position;out.byte=(out.byte||0)+P.count*12;
-    for(let k=0;k<P.count;k++){const pw=pesi[k];if(pw<=0.05)continue;v.fromBufferAttribute(P,k).applyMatrix4(A);const dx=v.x-cx,dz=v.z-cz,dy=v.y-cy;
+    const sm5=(a,b,q)=>Math.min(1,Math.max(0,(q-a)/(b-a)));const _nas=!(typeof window!=='undefined'&&window.__CPM_NO_G1234N);
+    for(let k=0;k<P.count;k++){const pw=pesi[k];if(pw<=0.05)continue;v.fromBufferAttribute(P,k);
+      if(_nas){/* naso piccolo e arcata delle sopracciglia piatta, nello spazio della maglia (metri, +z davanti): un bambino non ha il profilo di un uomo */const Y=v.y;let kz=sm5(1.572,1.585,Y)*(1-sm5(1.64,1.652,Y));if(v.z>0.095&&kz>0)v.z=v.z-(v.z-0.095)*0.55*kz;kz=sm5(1.632,1.642,Y)*(1-sm5(1.672,1.684,Y));if(v.z>0.082&&kz>0)v.z=v.z-(v.z-0.082)*0.5*kz;
+        kz=sm5(1.57,1.59,Y)*(1-sm5(1.615,1.632,Y))*sm5(0.03,0.055,v.z)*(1-sm5(0.09,0.1,v.z))*sm5(0.02,0.04,Math.abs(v.x));if(kz>0){v.x*=1+0.05*kz;v.z+=0.01*kz;}/* guance piene */}
+      v.applyMatrix4(A);const dx=v.x-cx,dz=v.z-cz,dy=v.y-cy;
       const fw=dx*fx+dz*fz,sx=dx*fz-dz*fx;let nf=fw,ns=sx,ny=v.y;
       if(v.y<eye){const t=Math.min(1,(eye-v.y)/Math.max(0.02,eye-mento));const fr=fw>0?1:0.4;/* il davanti del viso piu' del collo dietro */
-        nf=fw*(1-0.22*t*fr);ns=sx*(1-0.17*t*fr);ny=v.y+(eye-v.y)*0.2*t*fr;}
+        nf=fw*(1-0.22*t*fr);ns=sx*(1-0.17*t*fr);ny=v.y+(eye-v.y)*(_nas?0.3:0.2)*t*fr;}
       else{const t=Math.min(1,(v.y-eye)/Math.max(0.02,ymax-eye));nf=fw*(1+0.07*t);ns=sx*(1+0.07*t);ny=eye+(v.y-eye)*(1+0.06*t);}
       w.set(cx+nf*fx+ns*fz,ny,cz+nf*fz-ns*fx);v.fromBufferAttribute(P,k).applyMatrix4(A);v.lerp(w,Math.min(1,pw));v.applyMatrix4(Ai);P2.setXYZ(k,v.x,v.y,v.z);out.vert++;}out.quote=[+(ymin).toFixed(3),+(cy).toFixed(3),+(ymax).toFixed(3)];
-    m.geometry=G2;/* normali della posa originale: ricalcolarle aprirebbe le cuciture */m.userData.geo1234=true;});
+    m.userData.geo0_1234=G;m.geometry=G2;/* normali della posa originale: ricalcolarle aprirebbe le cuciture */m.userData.geo1234=true;});
   return out;}catch(_e){return {err:String(_e&&_e.message||_e)};}}
 function _bimbo1234(av,alt){try{av.traverse(o=>{if(o.isBone&&SCALE1234[o.name]){o.scale.multiplyScalar(SCALE1234[o.name]);o.userData.s1234=o.scale.clone();}});
   av.updateMatrixWorld(true);let lo=Infinity,hi=-Infinity;const v=new THREE.Vector3();av.traverse(b=>{if(!b.isBone)return;b.getWorldPosition(v);lo=Math.min(lo,v.y);hi=Math.max(hi,v.y);});
@@ -63195,6 +63199,48 @@ function _proporzioni1234(av){try{av.updateMatrixWorld(true);let y0=Infinity,y1=
       const ws=[W.getX(k),W.getY(k),W.getZ(k),W.getW(k)],is=[I.getX(k),I.getY(k),I.getZ(k),I.getW(k)];let bw=-1,bi=-1;for(let j=0;j<4;j++){if(ws[j]>bw){bw=ws[j];bi=is[j];}}if(bi===hi){h0=Math.min(h0,v.y);h1=Math.max(h1,v.y);}}});
   if(!(y1>y0)||!(h1>h0))return null;return {statura:+(y1-y0).toFixed(3),testa:+((h1-h0)/(y1-y0)).toFixed(3)};}catch(_e){return null;}}
 /* le clip con tracce di scala riscriverebbero le ossa: si riapplicano dopo il mixer */
+/* [giro 1029 · PO-1234, coordinatore 17/12 «bambini con l'ombra della barba non vanno»] IL VISO DA BAMBINO: NIENTE BARBA, SOPRACCIGLIA
+   LEGGERE. La trama della testa del corpo CGTrader (quella dei capelli per colore) ha dipinti l'ombra della barba su mento e mandibola e
+   sopracciglia folte: su un bambino lo fanno adulto. Qui, una volta per trama dei capelli e per scena, se ne fa una copia a 512 in cui
+   quelle due zone (trovate dalla GEOMETRIA della testa, non a occhio: mento/mandibola fra 1,49 e 1,60 m davanti alle orecchie, bocca
+   esclusa; arcate sopra gli occhi) vengono SOLO SCHIARITE verso la pelle mediana della guancia, tenendo un terzo della grana fine.
+   Nessun asset nuovo: si lavora sulla trama gia' caricata. Rosso __CPM_NO_G1234P = trama adulta. Testimone av.userData.pul1234
+   {barba:[prima,dopo]}: scuro medio sotto la pelle nella zona della barba. */
+function _g1234P(){return _g1234()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1234P);}
+function _maschera1234(G,cache){try{if(cache.has('maschera'))return cache.get('maschera');const P=G.attributes.position,U=G.attributes.uv;if(!P||!U)return null;
+  let ym=-Infinity;for(let k=0;k<P.count;k++)ym=Math.max(ym,P.getY(k));if(Math.abs(ym-1.758)>0.03)return null;/* non e' la testa del pacchetto che conosciamo */
+  const S=256,c=document.createElement('canvas'),c2=document.createElement('canvas');c.width=c.height=c2.width=c2.height=S;const x=c.getContext('2d'),x2=c2.getContext('2d');for(const q of [x,x2]){q.fillStyle='#000';q.fillRect(0,0,S,S);q.globalCompositeOperation='lighten';}
+  const sm=(a,b,v)=>Math.min(1,Math.max(0,(v-a)/(b-a)));const V=new Float32Array(P.count*3),Fv=new Float32Array(P.count);
+  for(let k=0;k<P.count;k++){const X=P.getX(k),Y=P.getY(k),Z=P.getZ(k),ax=Math.abs(X);
+    const bocca=sm(0.075,0.09,Z)*(1-sm(0.026,0.034,ax))*(1-sm(0.008,0.016,Math.abs(Y-1.566)));
+    V[k*3]=sm(1.49,1.515,Y)*(1-sm(1.588,1.60,Y))*sm(0,0.025,Z)*(1-bocca);
+    V[k*3+1]=sm(1.638,1.645,Y)*(1-sm(1.664,1.672,Y))*sm(0.05,0.065,Z)*sm(0.008,0.016,ax)*(1-sm(0.068,0.078,ax));
+    V[k*3+2]=(Y>1.595&&Y<1.62&&Z>0.05&&ax>0.035)?1:0;
+    const occhi=sm(0.05,0.065,Z)*sm(1.612,1.618,Y)*(1-sm(1.632,1.638,Y))*sm(0.012,0.018,ax)*(1-sm(0.05,0.058,ax)),narici=sm(0.085,0.1,Z)*sm(1.58,1.586,Y)*(1-sm(1.598,1.606,Y))*(1-sm(0.022,0.03,ax));
+    Fv[k]=sm(1.5,1.52,Y)*(1-sm(1.69,1.705,Y))*sm(0.02,0.045,Z)*(1-Math.max(occhi,narici,bocca));}
+  const I=G.index,n=I?I.count:P.count;
+  for(let t=0;t+2<n;t+=3){const q=[I?I.getX(t):t,I?I.getX(t+1):t+1,I?I.getX(t+2):t+2];const r=(V[q[0]*3]+V[q[1]*3]+V[q[2]*3])/3,g=(V[q[0]*3+1]+V[q[1]*3+1]+V[q[2]*3+1])/3,b=Math.min(V[q[0]*3+2],V[q[1]*3+2],V[q[2]*3+2]);
+    const f=(Fv[q[0]]+Fv[q[1]]+Fv[q[2]])/3;if(f>0.01){x2.fillStyle='rgb('+(f*255|0)+',0,0)';x2.beginPath();x2.moveTo(U.getX(q[0])*S,U.getY(q[0])*S);x2.lineTo(U.getX(q[1])*S,U.getY(q[1])*S);x2.lineTo(U.getX(q[2])*S,U.getY(q[2])*S);x2.closePath();x2.fill();}
+    if(r<0.01&&g<0.01&&b<0.5)continue;x.fillStyle='rgb('+(r*255|0)+','+(g*255|0)+','+(b*255|0)+')';x.beginPath();x.moveTo(U.getX(q[0])*S,U.getY(q[0])*S);x.lineTo(U.getX(q[1])*S,U.getY(q[1])*S);x.lineTo(U.getX(q[2])*S,U.getY(q[2])*S);x.closePath();x.fill();}
+  c.viso1234=c2;cache.set('maschera',c);return c;}catch(_e){return null;}}
+function _visoPulito1234(av,cache){try{if(!av||av.userData.pul1234)return av&&av.userData.pul1234;let mesh=null;
+  av.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material)&&/^(Material\.002|KorwardNativeHair_)/.test(o.material.name||''))mesh=o;});
+  if(!mesh||(av.userData.cpmNativeHair&&av.userData.cpmNativeHair.pending))return null;const mat=mesh.material,map=mat.map,im=map&&map.image;if(!im||!(im.width>0))return null;
+  let rec=cache.get(mat.uuid);
+  if(!rec){const M=_maschera1234(mesh.userData.geo0_1234||mesh.geometry,cache);if(!M){av.userData.pul1234={no:'maschera'};return av.userData.pul1234;}
+    const N=512,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true});/* 512: il viso di un bambino occupa ~60 px a 412 di larghezza; 1 MB di scheda per colore di capelli */
+    x.filter='blur(1px)';x.drawImage(im,0,0,N,N);const Lo=x.getImageData(0,0,N,N).data;x.filter='none';x.clearRect(0,0,N,N);x.drawImage(im,0,0,N,N);const A=x.getImageData(0,0,N,N),a=A.data;
+    const mc=document.createElement('canvas');mc.width=mc.height=N;const mx=mc.getContext('2d',{willReadFrequently:true});mx.filter='blur(3px)';mx.drawImage(M,0,0,N,N);const Mk=mx.getImageData(0,0,N,N).data;mx.clearRect(0,0,N,N);mx.drawImage(M.viso1234,0,0,N,N);const Mf=mx.getImageData(0,0,N,N).data;
+    mx.filter='none';mx.clearRect(0,0,N,N);mx.drawImage(M,0,0,N,N);const Mg=mx.getImageData(0,0,N,N).data;let nbarba=0;for(let p=0;p<Mk.length;p+=4)if(Mk[p]>128)nbarba++;
+    const cr=[],cg=[],cb=[];for(let p=0;p<a.length;p+=4)if(Mg[p+2]>128&&a[p]+a[p+1]+a[p+2]>60){cr.push(a[p]);cg.push(a[p+1]);cb.push(a[p+2]);}
+    if(cr.length<50){av.userData.pul1234={no:'guancia',n:cr.length,nbarba};return av.userData.pul1234;}const med=v=>{v.sort((p,q)=>p-q);return v[v.length>>1];};const sk=[med(cr),med(cg),med(cb)],lsk=(sk[0]+sk[1]+sk[2])/3;
+    let s0=0,s1=0,nn=0;
+    for(let p=0;p<a.length;p+=4){const mb=Mk[p]/255,mg=Mk[p+1]/255;const mf=Mf[p]/255;if(mb<0.004&&mg<0.004&&mf<0.004)continue;const l0=(a[p]+a[p+1]+a[p+2])/3;
+      for(let ch=0;ch<3;ch++){const t=sk[ch]+(a[p+ch]-Lo[p+ch])*0.15;let v=a[p+ch];v+=mf*0.7*Math.max(0,t-v);v+=mb*0.9*Math.max(0,t-v);v+=mg*0.8*Math.max(0,t-v);a[p+ch]=v;}
+      if(mb>0.5){s0+=Math.max(0,lsk-l0);s1+=Math.max(0,lsk-(a[p]+a[p+1]+a[p+2])/3);nn++;}}
+    x.putImageData(A,0,0);const tx=new THREE.CanvasTexture(c);tx.flipY=map.flipY;tx.encoding=map.encoding;tx.wrapS=map.wrapS;tx.wrapT=map.wrapT;tx.anisotropy=map.anisotropy;tx.needsUpdate=true;
+    const m2=mat.clone();m2.name=mat.name+'|bimbo1234';m2.map=tx;m2.needsUpdate=true;rec={mat:m2,barba:[+(s0/Math.max(1,nn)).toFixed(1),+(s1/Math.max(1,nn)).toFixed(1)],px:nn};cache.set(mat.uuid,rec);}
+  mesh.material=rec.mat;av.userData.pul1234={barba:rec.barba,px:rec.px};return av.userData.pul1234;}catch(_e){av.userData.pul1234={no:String(_e&&_e.message||_e)};return av.userData.pul1234;}}
 function _bimboTieni1234(av){try{av.traverse(o=>{if(o.isBone&&o.userData.s1234)o.scale.copy(o.userData.s1234);});}catch(_e){}}
 const TITOLI863={spot:"Sul set dello spot",ospedale:"In visita al reparto pediatrico",scuola:"Alla scuola calcio",beneficenza:"Sul palco della fondazione"};
 function impegno863(id,i){try{if(!_g863()||!id)return null;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_IMPEGNI863))return null;const m=IMPEGNI863[id];return (m&&m[i])||null;}catch(_e){return null;}}
@@ -63370,8 +63416,9 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
     }).catch(()=>{});
     /* ── il ciclo: clip, regola delle spalle (giro 146), palleggio, carrellata della camera ── */
     let tPrev=performance.now(),fot=0;const vP=new T.Vector3();
+    const PUL1234=new Map(),_pul1234=_g1234P();/* [PO-1234] trame del viso da bambino di questa scena: muoiono con lei */
     const VL1029={};const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);/* [giro 1029] la carrellata parte quando il velo si alza */
-      for(const u of uomini){u.mx.update(dt);if(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino')_bimboTieni1234(u.av);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}}
+      for(const u of uomini){u.mx.update(dt);if(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino')_bimboTieni1234(u.av);if(_pul1234&&!u.av.userData.pul1234&&u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){const r=_visoPulito1234(u.av,PUL1234);if(r)stato.pulito1234=(stato.pulito1234||[]).concat([r]);}if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}}
       if(palla&&eroe&&piedi&&piedi.length){/* il pallone salta sul piede piu' alto: fisica semplice, nessun punto fisso */
         eroe.av.updateMatrixWorld(true);let best=null;for(const pb of piedi){pb.getWorldPosition(vP);if(!best||vP.y>best.y)best=vP.clone();}
         const p=palla.position;let vy=palla.userData.vy-9.8*dt;p.y+=vy*dt;const pianoPiede=best.y+0.13;
@@ -63381,6 +63428,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       if(stato._rec)stato._rec.visible=(Math.floor(now/500)%2)===0;
       const k=Math.min(1,(now-stato.t0)/DURATA863),e=k*k*(3-2*k);
       cam.position.set(camA[0]+(camB[0]-camA[0])*e,camA[1]+(camB[1]-camA[1])*e,camA[2]+(camB[2]-camA[2])*e);cam.lookAt(guarda[0],guarda[1],guarda[2]);
+      if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CAM1234){const q=window.__CPM_CAM1234;cam.position.set(q.p[0],q.p[1],q.p[2]);cam.lookAt(q.g[0],q.g[1],q.g[2]);}/* [PO-1234] solo banco: primo piano di un bambino per la foto */
       renderer.render(scene,cam);stato.fotogrammi=fot;
       try{if(typeof misuraCorpi212==='function')misuraCorpi212('impegno',scene,cam);}catch(_e){}
       try{if(typeof window!=='undefined'&&window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('impegno-'+tipo,renderer,scene,cam);}catch(_e){}

@@ -15,7 +15,7 @@
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import { contaSalvataggi543, attendiSalvataggio543, attendiEvento543 } from './lib/attese-543.mjs';
 import fs from 'node:fs';
-const ROSSO = process.env.CPM_ROSSO === '1', ROSSOP = process.env.CPM_ROSSO === 'P', ROSSOB = process.env.CPM_ROSSO === 'B', FOTO = !!process.env.CPM_FOTO;/* [giro 957] CPM_ROSSO=P arma __CPM_NO_G957P: solo H (pelle della coscia sotto i calzoncini dello spot) deve cadere */
+const ROSSO = process.env.CPM_ROSSO === '1', ROSSOP = process.env.CPM_ROSSO === 'P', ROSSOB = process.env.CPM_ROSSO === 'B', ROSSOC = process.env.CPM_ROSSO === 'C', FOTO = !!process.env.CPM_FOTO;/* [giro 957] CPM_ROSSO=P arma __CPM_NO_G957P: solo H (pelle della coscia sotto i calzoncini dello spot) deve cadere */
 const RESA = process.env.CPM_RESA ? process.env.CPM_RESA.split(',').map(Number) : null;
 const CASI = [['wi_sponsor_pers', 'spot', 0], ['wi_ospedale', 'ospedale', 3], ['wi_giovani_accademia', 'scuola', 4], ['wi_beneficenza', 'beneficenza', 0]]
   .filter(c => !process.env.CPM_SOLO || process.env.CPM_SOLO.split(',').includes(c[1]));
@@ -49,7 +49,7 @@ fs.mkdirSync('out/g863', { recursive: true });
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const esiti = []; let rossi = 0;
 for (const [id, tipo, attese] of CASI) {
-  const w = { __CPM_GLB: true, __CPM_IMPEGNI863: 1, ...(ROSSO ? { __CPM_NO_G863: true } : {}), ...(ROSSOP ? { __CPM_NO_G957P: true } : {}), ...(ROSSOB ? { __CPM_NO_G1234: true } : {}), __CPM_G1234W: 1, ...(RESA ? { __CPM_RESA240: RESA } : {}) };
+  const w = { __CPM_GLB: true, __CPM_IMPEGNI863: 1, ...(ROSSO ? { __CPM_NO_G863: true } : {}), ...(ROSSOP ? { __CPM_NO_G957P: true } : {}), ...(ROSSOB ? { __CPM_NO_G1234: true } : {}), ...(ROSSOC ? { __CPM_NO_G1234P: true, __CPM_NO_G1234N: true } : {}), __CPM_G1234W: 1, ...(process.env.CPM_CAM ? { __CPM_CAM1234: JSON.parse(process.env.CPM_CAM) } : {}), ...(RESA ? { __CPM_RESA240: RESA } : {}) };
   for (const come of ['tempo', 'salta']) {
     if (come === 'salta' && tipo !== 'spot') continue;/* «Salta» si giudica una volta: e' lo stesso tasto per le quattro scene */
     const { ctx, page, err } = await apri(b, port, w); const E = { id, tipo, come, guasti: [] };
@@ -77,13 +77,16 @@ for (const [id, tipo, attese] of CASI) {
           E.pelle = P; if (P && P.reso && P.fig && P.fig.p) E.pelle.de = +de(P.reso, hex(P.fig.p)).toFixed(1);
           if (!s || !s.figurina) E.guasti.push('E: figurina non applicata'); else if (!(E.pelle && E.pelle.de <= DE)) E.guasti.push('E: pelle fuori soglia ' + JSON.stringify(E.pelle));
         }
-        if (FOTO && !ROSSO) { const suf = ROSSOB ? '-rossoB' : ''; await sleep(2500); await page.screenshot({ path: `out/g863/863-${tipo}${suf}.jpg`, quality: 82, type: 'jpeg' }); if (process.env.CPM_FOTO2) { await sleep(3500); await page.screenshot({ path: `out/g863/863-${tipo}${suf}-vicino.jpg`, quality: 82, type: 'jpeg' }); } }
+        if (FOTO && !ROSSO) { const suf = ROSSOB ? '-rossoB' : ROSSOC ? '-rossoC' : ''; await sleep(2500); await page.screenshot({ path: `out/g863/863-${tipo}${suf}.jpg`, quality: 82, type: 'jpeg' }); if (process.env.CPM_FOTO2) { await sleep(3500); await page.screenshot({ path: `out/g863/863-${tipo}${suf}-vicino.jpg`, quality: 82, type: 'jpeg' }); } }
         /* [giro 1029 · PO-1234 «non sono davvero bimbi»] I · ospedale e scuola: ogni bambino in piedi ha la testa >= 0,18 della statura
            (vertici veri, collo compreso: l'eroe adulto 0,151, i bambini di prima 0,166) e statura <= 1,35 m; in reparto uno e' seduto. Col rosso B (__CPM_NO_G1234) I deve cadere. */
         if (tipo === 'ospedale' || tipo === 'scuola') { const pr = await page.evaluate(() => window.__CPM_IMP863 && window.__CPM_IMP863.prop1234).catch(() => null); E.prop = pr; E.mem1234 = await page.evaluate(() => (window.__CPM_IMP863 && window.__CPM_IMP863.bimbi1234 || []).reduce((a, b) => a + ((b && b.viso && b.viso.byte) || 0), 0)).catch(() => null); console.log("   memoria visi da bimbo (posizioni copiate):", E.mem1234, "byte");
           const b = (pr || []).filter(x => x.bimbo), inPiedi = b.filter(x => !/sitting/.test(x.clip || ''));
           if (!b.length) E.guasti.push('I: bambini non misurati'); else { const bad = inPiedi.filter(x => !(x.testa >= 0.18 && x.statura <= 1.35)); if (bad.length) E.guasti.push('I: proporzioni da adulto ' + JSON.stringify(bad));
-            if (tipo === 'ospedale' && !b.some(x => /sitting/.test(x.clip || ''))) E.guasti.push('I: nessun bambino sul letto'); } }
+            if (tipo === 'ospedale' && !b.some(x => /sitting/.test(x.clip || ''))) E.guasti.push('I: nessun bambino sul letto'); }
+          /* J [PO-1234, viso]: ogni bambino ha la trama senza barba (scuro sotto la pelle nella zona della barba ridotto almeno a 0,4 del prima) */
+          const pu = await page.evaluate(() => window.__CPM_IMP863 && window.__CPM_IMP863.pulito1234).catch(() => null); E.pulito = pu; console.log('   viso da bimbo (barba prima→dopo):', JSON.stringify(pu));
+          if (!ROSSOB) { const nb = b.length; if (!pu || pu.length < nb || pu.some(x => !x.barba || !(x.barba[0] > 2 && x.barba[1] <= x.barba[0] * 0.4))) E.guasti.push('J: viso con la barba ' + JSON.stringify(pu)); } }
         if (tipo === 'spot' || tipo === 'scuola') { await page.waitForFunction(() => { const s = window.__CPM_IMP863; return !document.querySelector('[data-cpm=impegno863]') || (s && performance.now() - s.t0 > 8200); }, null, { timeout: 15000 }).catch(() => {}); const pl = await page.evaluate(() => window.__CPM_IMP863 && window.__CPM_IMP863.palla); E.palla = pl;
           if (!pl || pl.tocchi < 4 || pl.maxY < 0.5) E.guasti.push('F: palleggio assente ' + JSON.stringify(pl)); }
         if (tipo === 'spot') { const m = await page.evaluate(() => window.__CPM_IMP863 && window.__CPM_IMP863.marchio); if (!MARCHI.includes(m)) E.guasti.push('G: marchio ' + m);
@@ -105,7 +108,7 @@ for (const [id, tipo, attese] of CASI) {
   }
 }
 await b.close(); srv.close();
-fs.mkdirSync('out/g863', { recursive: true }); fs.writeFileSync(`out/g863/esiti-${ROSSO ? 'rosso' : ROSSOP ? 'rossoP' : ROSSOB ? 'rossoB' : 'verde'}.json`, JSON.stringify(esiti, null, 1));
+fs.mkdirSync('out/g863', { recursive: true }); fs.writeFileSync(`out/g863/esiti-${ROSSO ? 'rosso' : ROSSOP ? 'rossoP' : ROSSOB ? 'rossoB' : ROSSOC ? 'rossoC' : 'verde'}.json`, JSON.stringify(esiti, null, 1));
 /* D: gli scarti si confrontano con l'altro braccio se c'e' gia' (stesso salvataggio, stessa scelta) */
 const altro = `out/g863/esiti-${ROSSO ? 'verde' : 'rosso'}.json`; let dOk = null;
 if (!ROSSOP && fs.existsSync(altro)) { const A = JSON.parse(fs.readFileSync(altro)); dOk = esiti.every(e => { const o = A.find(x => x.id === e.id && x.come === e.come); return !o || JSON.stringify(o.scarti) === JSON.stringify(e.scarti); }); console.log('D: scarti identici fra i due bracci =', dOk); }
@@ -114,6 +117,8 @@ if (ROSSO) { const caduti = esiti.filter(e => e.guasti.some(g => /^A:/.test(g)))
   console.log(`BRACCIO ROSSO (__CPM_NO_G863): scene cadute ${caduti}/${esiti.length} · ${verde ? 'il guardiano VEDE il difetto' : 'il guardiano NON vede il difetto'}`); process.exit(verde ? 0 : 1); }
 if (ROSSOB) { const soloI = esiti.every(e => e.guasti.every(g => /^I:/.test(g))), visto = esiti.some(e => e.guasti.some(g => /^I:/.test(g)));
   console.log(`BRACCIO ROSSO (__CPM_NO_G1234): I ${visto ? 'caduto' : 'NON caduto'} · altri guasti ${soloI ? 'nessuno' : 'presenti'} → ${visto && soloI ? 'il guardiano VEDE il difetto' : 'il guardiano NON vede il difetto'}`); process.exit(visto && soloI ? 0 : 1); }
+if (ROSSOC) { const soloJ = esiti.every(e => e.guasti.every(g => /^J:/.test(g))), visto = esiti.some(e => e.guasti.some(g => /^J:/.test(g)));
+  console.log(`BRACCIO ROSSO (__CPM_NO_G1234P): J ${visto ? 'caduto' : 'NON caduto'} · altri guasti ${soloJ ? 'nessuno' : 'presenti'} → ${visto && soloJ ? 'il guardiano VEDE il difetto' : 'il guardiano NON vede il difetto'}`); process.exit(visto && soloJ ? 0 : 1); }
 if (ROSSOP) { const soloH = esiti.every(e => e.guasti.every(g => /^H:/.test(g))), visto = esiti.some(e => e.guasti.some(g => /^H:/.test(g)));
   console.log(`BRACCIO ROSSO (__CPM_NO_G957P): H ${visto ? 'caduto' : 'NON caduto'} · altri guasti ${soloH ? 'nessuno' : 'presenti'} → ${visto && soloH ? 'il guardiano VEDE il difetto' : 'il guardiano NON vede il difetto'}`); process.exit(visto && soloH ? 0 : 1); }
 const verde = guasti === 0 && dOk !== false;
