@@ -306,6 +306,7 @@
     "ritiro-1029": "node ritiro-1029.mjs",
     "tifosi-1029": "node tifosi-1029.mjs",
     "transenne-1029": "node transenne-1029.mjs",
+    "ombre-morbide-1029": "node ombre-morbide-1029.mjs",
     "censimento-1029": "node censimento-scene-1029.mjs",
     "punteggio-940": "node punteggio-940.mjs",
     "gesti-884": "node gesti-884.mjs",

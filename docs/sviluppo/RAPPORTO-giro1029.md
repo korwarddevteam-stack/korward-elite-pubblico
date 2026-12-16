@@ -186,3 +186,12 @@ Suolo invisibile alla quota del piano scoperto (5,4, dentro il gruppo del pullma
 - Misura (412×915, banco): mesh 740 → 257, geometrie in memoria 426 → 186, chiamate di disegno 143 → 122. Triangoli 21.554 → 27.098, perché le transenne istanziate non vengono più scartate fuori quadro (costo trascurabile rispetto alle chiamate risparmiate).
 - Foto prima/dopo identiche a schermo (le transenne restano uguali).
 - Guardiano `npm run transenne-1029` (verde + rosso `__CPM_NO_G1029U`), nella riga src/16 della MAPPA. `pullman-1020` PASS, `mappa-unica` verde.
+
+## Pezzo 15 — ombre morbide sotto i corpi (impegni, autografi, ritiro)
+
+- Difetto visto nel censimento a 412 px: sotto i corpi di impegni (spot), autografi e ritiro l'ombra era un disco a 18 lati di nero uniforme, con il bordo netto e gli spigoli visibili sul pavimento chiaro; negli autografi i dischi sovrapposti facevano macchie piu' scure.
+- Correzione (src/16, `_ombraMorbida1029`, `_g1029s`): una sola trama radiale da 64 px condivisa da tutte le ombre, piena al centro e a zero sul bordo; opacita' ×1,45 perche' il centro resti scuro come prima. Nessuna geometria nuova.
+- Misura (spot, riga che passa per il centro dell'ombra): salto massimo fra due pixel vicini sul bordo 33 → 2; contrasto centro/pavimento invariato (167/232 → 175/232).
+- Foto prima/dopo: `ombre-morbide-prima-dopo.jpg` (spot e autografi, prima a sinistra).
+- Guardiano `npm run ombre-morbide-1029` (verde + rosso `__CPM_NO_G1029S`), nella riga src/16 della MAPPA. Verdi anche `impegni-863`, `autografi-1023`, `ritiro-1029`, `mappa-unica`.
+- Misurato e lasciato: autografi resta la scena piu' pesante (22 Mpx), ma il peso sono le tre trame dei capelli a 2048 (contengono viso e collo, abbassarle sfocherebbe i volti) e le trame delle tute, gia' condivise per colore.
