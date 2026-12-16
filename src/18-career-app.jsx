@@ -701,6 +701,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[negoModal,setNegoModal]=useState(null); // Sprint 54: contract negotiation
   const[weekLiveModal,setWeekLiveModal]=useState(null);   // {event, changes}
   const[autScena883,setAut883]=useState(null);/* [giro 883 · PO-1010] {gradino}: la fila degli autografi al centro sportivo (mai salvata; nel salvataggio solo autografi883) */
+  const[infScena1018,setInf1018]=useState(null);/* [giro 1018 · PO-1207] {tipo:'visita'|'fisio',club,label}: la scena dell'infermeria (mai salvata) */
   const[impScena863,setImpegno863]=useState(null);/* [giro 863 · PO-977] {tipo}: scena dell'impegno accettato (mai salvata) */
   const[showAdvanceConfirm,setShowAdvanceConfirm]=useState(false);
   const[showCessioneConfirm,setShowCessioneConfirm]=useState(false); // Sprint 106
@@ -5557,6 +5558,7 @@ const getThisWeekMatchday=()=>{
       });
       const iT=INJURY_TYPES_META[type]||{label:"Infortunio",icon:"🩹"};
       setTimeout(()=>setWeekLiveModal({event:{txt:rehab.txt},changes:{fatigue:ef.fatigue||0,morale:ef.morale||0,form:ef.form||0},isRehab:true,rehabIcon:rehab.icon,injuryLabel:iT.label,injuryWeeks:wk}),50);
+      try{if(typeof infermeria1018==='function'&&infermeria1018('fisio')&&wk>=(player.originalInjuryWeeks||wk))setTimeout(()=>setInf1018({tipo:'fisio',label:iT.label}),250);}catch(_e1018){}/* [giro 1018 · PO-1207] la prima settimana vissuta dell'infortunio passa dall'infermeria (una volta per infortunio: le settimane dopo hanno meno settimane residue) */
       return;
     }
     // Sprint 60: quarterly coach review (W8/16/24/32, pro only, once per trigger week)
@@ -7629,6 +7631,7 @@ const getThisWeekMatchday=()=>{
     if(_g483())setInterviewModal(m=>(m&&m.matchCtx!=="presentazione")?null:m);/* [giro 483 · PO-710] firmato: nessuna intervista del vecchio club resta in coda */
     setPresentationData({club:tc.club,contractType:tc.type,playerName:player.name});
     setScreen("clubPresentation");
+    try{if(typeof infermeria1018==='function'&&infermeria1018('visita'))setTimeout(()=>setInf1018({tipo:'visita',club:tc.club}),150);}catch(_e1018){}/* [giro 1018 · PO-1207] firmato: le visite mediche al club nuovo, prima della presentazione */
     // S11.7: record transfer bonus (OVR≥85 to prestige≥90 club)
     const isRecordTransfer=(player.ovr||65)>=85&&(tc.club?.p||0)>=90;
     if(isRecordTransfer){setTimeout(()=>notify(`🌟 TRASFERIMENTO RECORD! Popolarità e valore alle stelle!`,"#f59e0b"),800);setPlayer(p=>({...p,popularity:clamp((p.popularity||20)+popGain(p,20),0,100),value:Math.max((p.value||1),Math.min((p.value||1)*1.5,260))}));}/* [7.40.1] il vecchio cap 50 alla nuova scala AVREBBE RIDOTTO il valore di una star >50M (min→50): mai sotto il valore corrente, tetto 260M */
@@ -7796,6 +7799,7 @@ const getThisWeekMatchday=()=>{
   if(screen==="clubPresentation"&&presentationData)return(
     <div style={{width:"100%"}}>
       <ClubPresentationScreen club={presentationData.club} contractType={presentationData.contractType} playerName={presentationData.playerName} onContinue={()=>{setPresentationData(null);setScreen("dashboard");setTab("dashboard");}}/>
+      {infScena1018&&typeof InfermeriaScena1018==='function'&&<InfermeriaScena1018 inf={infScena1018} player={player} onFine={()=>setInf1018(null)}/>}{/* [giro 1018 · PO-1207] firmato: le visite mediche sopra la presentazione, che resta sotto e riparte quando la scena finisce o tocchi «Salta» */}
     </div>
   );
 
@@ -8558,6 +8562,7 @@ const getThisWeekMatchday=()=>{
           </Modal>
         ))}
 
+      {infScena1018&&typeof InfermeriaScena1018==='function'&&<InfermeriaScena1018 inf={infScena1018} player={player} onFine={()=>setInf1018(null)}/>}{/* [giro 1018 · PO-1207] l'infermeria: visite mediche dopo la firma, fisioterapia nella prima settimana d'infortunio; «Salta» sempre visibile */}
       {impScena863&&typeof ImpegnoScena863==='function'&&<ImpegnoScena863 imp={impScena863} player={player} onFine={()=>setImpegno863(null)}/>}{/* [giro 863 · PO-977] la scena dell'impegno fuori dal campo, «Salta» sempre visibile */}
       {autScena883&&typeof AutografiScena883==='function'&&<AutografiScena883 aut={autScena883} player={player} onFine={()=>setAut883(null)}/>}{/* [giro 883 · PO-1010] la fila degli autografi al centro sportivo, «Salta» sempre visibile */}
       {/* == Sprint 25A — Career Moment Modal == */}
