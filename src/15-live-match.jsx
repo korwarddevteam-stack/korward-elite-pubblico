@@ -3690,15 +3690,29 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      il filo principale restava occupato ~9 s (montaggio della scena 3D, corpi, panchina con la giacca del mister, compilazione di prova).
      Ora la stessa scena si MONTA sulle formazioni (fuori schermo, nascosta, giro di disegno fermo: ThreeMatchView prop pre714) e al clic
      resta montata: e' lo stesso elemento React, quindi niente secondo montaggio. Rosso __CPM_NO_G714 = montaggio al clic. */
+  const [bus1020,setBus1020]=useState(null);const bus1020Ref=useRef(null);bus1020Ref.current=bus1020;
   const [pre714,setPre714]=useState(false);const pre714Ref=useRef(false);const avv714Ref=useRef(false);
   const _on714=()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G714)return false;if(_CPM_TEST&&!window.__CPM_COMEVERO703&&!window.__CPM_PRE714)return false;return true;}catch(_e){return false;}};
   useEffect(()=>{avv714Ref.current=false;if(phase!=="formations"){setPre714(false);return;}if(!_on714())return;
+    if(bus1020)return;/* [giro 1020] col pullman a schermo la scena della partita aspetta che finisca */
     const t=setTimeout(()=>{if(avv714Ref.current)return;/* clic gia' arrivato: la scena la monta il clic */setPre714(true);try{window.__CPM_PRE714V={via:performance.now()};}catch(_e){}},(typeof window!=='undefined'&&+window.__CPM_PRE714MS)||700);/* prima le formazioni si disegnano e si leggono */
-    return()=>clearTimeout(t);},[phase]);
+    return()=>clearTimeout(t);},[phase,!!bus1020]);
   const _pre714v=pre714&&phase==="formations";pre714Ref.current=_pre714v;
   /* [giro 854 · PO-975] LO SPOGLIATOIO PRIMA DELLA PARTITA: nelle partite che contano «Ingresso in campo» passa prima dalla scena dello
      spogliatoio (src/16 Spogliatoio854), che alla fine (o a «Salta») richiama questo stesso avvio. «Salta l'ingresso» (dest playing) no.
      Sotto ?cpmtest=1 solo con window.__CPM_SPOG854. Rosso __CPM_NO_G854. */
+  /* [giro 1020 · PO-1209] IL PULLMAN CHE ARRIVA ALLO STADIO: uscendo dal pre-partita (Gioca o salienti) di una trasferta che conta
+     (pullman1020, src/16) la prima volta si vede la scena del pullman, poi le formazioni. Mentre e' a schermo la scena della partita
+     non si prepara (giro 714): due scene 3D insieme sul telefono. Sotto ?cpmtest=1 solo con window.__CPM_PUL1020_ON
+     (__CPM_PUL1020_FORZA = anche fuori dalle trasferte che contano). Rosso __CPM_NO_G1020. */
+  const _apri1020=()=>{try{if(typeof pullman1020!=='function'||(typeof window!=='undefined'&&window.__CPM_NO_G1020))return;
+    if(_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_PUL1020_ON))return;
+    const forza=_CPM_TEST&&!!window.__CPM_PUL1020_FORZA;
+    const peso=context==="trial"?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);
+    if(!forza&&!pullman1020({context,isHome:isMatchHome,peso,player}))return;
+    const noi=isMatchHome===false?awayTeamObj:homeTeamObj,loro=isMatchHome===false?homeTeamObj:awayTeamObj;
+    let st="";try{st=_stadio368(stadium)||"";}catch(_e){}
+    setBus1020({club:noi||player.club||null,opp:loro||opponent||null,stadio:st});try{window.__CPM_BUS1020={aperto:performance.now(),peso};}catch(_e){}}catch(_e){}};
   const [spog854,setSpog854]=useState(null);const visto854Ref=useRef(false);const ing854Ref=useRef(null);
   const _on854=()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G854)return false;if(_CPM_TEST&&!window.__CPM_SPOG854)return false;return typeof contaSpogliatoio854==='function';}catch(_e){return false;}};
   const _avvia703=(dest)=>{if(dest==="walkout"&&spog854){setSpog854(null);}/* Invio durante lo spogliatoio = salta */
@@ -4820,6 +4834,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
        NON si rigenera (con un'AI configurata la risposta potrebbe cambiare): vale quella gia' caricata, o quella ancora in arrivo. */
     if(_g294&&tattica294Ref.current){setPhase("formations");return;}
     tattica294Ref.current=1;
+    _apri1020();/* [giro 1020] la prima uscita dal pre-partita di una trasferta che conta */
     setOppTacticLoading(true);
     setPhase("formations");
     const tactic=await generateOpponentTactic(opponent,player.stats,player.week||1);
@@ -12540,6 +12555,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       {phase==="matchday"&&showScout&&<ScoutReportScreen report={scoutReport} opponent={opponent?{...opponent,lg:(((player.leagueOverrides||{})[opponent.id])||opponent.lg)}:opponent}/* [7.170.0] lega avversaria override-aware (neopromosse/retrocesse) anche nell'analisi prematch */ loading={scoutLoading} onClose={()=>setShowScout(false)} mister={(()=>{try{return misterInPartita(player,context);}catch(_e){return null;}})()/* [PO-217] la voce del consiglio: il mister di QUESTA partita (CT in Nazionale) */} mine={(homeTeamObj&&opponent&&homeTeamObj.id===opponent.id)?awayTeamObj:homeTeamObj/* lo stemma che NON e' l'avversario (in Nazionale home e' sempre la tua) */}/>}
       {sc882&&<Spogliatoio854 tipo="festa" festa={sc882.festa} club={_heroSideClub} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={sc882.rosa} mister={sc882.mister} onFine={(come,_k,foto)=>{const f=sc882.festa;setSc882(null);try{window.__CPM_FINE882={come,foto:!!foto};}catch(_e){}onMatchEnd({..._buildEndResult(),festa882:{...f,foto:foto||null,come}});}}/>}{/* [giro 882 · PO-1009] */}
       {sc879&&<Spogliatoio854 tipo="sconfitta" dopo={sc879.dopo} club={_heroSideClub} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={sc879.rosa} onFine={(come,k)=>{const d=sc879.dopo;setSc879(null);let es='taci';try{es=esito879(k,d);}catch(_e){}try{window.__CPM_FINE879={come,k,es};}catch(_e){}onMatchEnd({..._buildEndResult(),spog879:{k:es,scelta:k,come}});}}/>}{/* [giro 879 · PO-1008] */}
+      {bus1020&&(phase==="formations"||phase==="matchday")&&<Pullman1020 club={bus1020.club} opp={bus1020.opp} stadio={bus1020.stadio} onFine={(come)=>{setBus1020(null);try{window.__CPM_FINE1020=come;}catch(_e){}}}/>}{/* [giro 1020 · PO-1209] */}
       {phase==="formations"&&spog854&&<Spogliatoio854 tipo={spog854} club={isMatchHome===false?awayTeamObj:homeTeamObj} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={isMatchHome===false?awayRoster:homeRoster} mister={(typeof misterInPartita==='function'&&misterInPartita(player,context))||player.coach||null} onFine={()=>{setSpog854(null);_avvia703("walkout");}} cap854={(()=>{try{const f=(typeof fascia299==='function')?fascia299(player,isMatchHome===false?awayRoster:homeRoster):null;return f?(f.cap===player.name?f.vice:f.cap):null;}catch(_e){return null;}})()}/>}{/* [giro 854 · PO-975] */}
       {phase==="formations"&&<FormationView homeTeam={homeTeamObj} awayTeam={awayTeamObj} player={player} rig257={rig257?rig257.nome:null} rigLato257={isMatchHome===false?"away":"home"} homeRoster={_rosaVista112(homeRoster,!isMatchHome)} awayRoster={_rosaVista112(awayRoster,isMatchHome)} onContinue={()=>_avvia703("walkout")} onSkip={()=>_avvia703("playing")}/* [giro 703] */ onBack={_g294?_indietro294:null}/* [giro 294 PO-566] */ oppTactic={oppTactic} oppTacticLoading={oppTacticLoading} homeKitCol={scoreHomeCol} awayKitCol={scoreAwayCol} competition={(context==="euro_group"||context==="euro_ko")?(player.euro?.competition||null):null} euroRound={_roundLabel}/* [7.32.7] etichetta turno UNIFICATA (giornata campionato · turno coppa · fase euro/nazionale) — per euro produce le stesse stringhe di prima */ contextLabel={(!_leagueCtx&&context!=="euro_group"&&context!=="euro_ko")?_compLabel:null}/>}{/* [6.42.0] passa l'etichetta competizione per coppa/nazionale (euro ha già il suo path via competition) */}
 

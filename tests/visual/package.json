@@ -273,6 +273,7 @@
     "parata": "node parata-test.mjs",
     "tasti-747": "node tasti-747.mjs",
     "spogliatoio-854": "node spogliatoio-854.mjs",
+    "pullman-1020": "node pullman-1020.mjs",
     "festa-882": "node festa-882.mjs",
     "festa-rigori-980": "node festa-rigori-980.mjs",
     "festa-rigori-982": "node festa-rigori-982.mjs",
