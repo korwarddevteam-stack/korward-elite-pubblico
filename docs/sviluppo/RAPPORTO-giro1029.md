@@ -156,3 +156,7 @@ Sonda `tests/visual/fluidita-1029.mjs` (non guardiano): 12 s per scena, ossa gra
 - Spogliatoio (4): la clip «alzarsi» viene portata avanti col tempo di parete, non con quello del banco: a ~6 fps salta 0,13 s di clip per fotogramma; sul telefono a 60 fps è un braccio che si alza a 456°/s. Non è un difetto.
 - Firma (16, un solo fotogramma): tutti i corpi cambiano posa insieme dietro allo stacco nero (seduti, poi in piedi per la foto). Voluto.
 - Autografi (4): un tifoso che batte le mani. Normale.
+
+## Ritiro — misurato dal percorso vero (nessuna correzione)
+
+Montato da solo sul banco esce nero; aperto come nel gioco («Parti per il ritiro», sonda `tests/visual/ritiro-mani-1029.mjs`, 12 s, 91 fotogrammi, tutti i corpi del racconto): piega massima delle dita 66,8° (nessuna oltre 115°), dita fuse 0 (minimo 0,163 del palmo), 0 scatti delle ossa grandi su 23.400 misure. Le ombre sotto i corpi c'erano già (giro 481).
