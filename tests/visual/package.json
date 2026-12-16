@@ -393,6 +393,7 @@
     "patrimonio-303": "node patrimonio-303.mjs && CPM_PROVA_ROSSO=1 node patrimonio-303.mjs",
     "accademia-981": "node accademia-981.mjs && CPM_PROVA_ROSSO=1 node accademia-981.mjs",
     "intro-292": "node intro-292.mjs && CPM_PROVA_ROSSO=1 node intro-292.mjs",
+    "anteprima-1030": "node anteprima-1030.mjs && CPM_PROVA_ROSSO=1 node anteprima-1030.mjs",
     "commento-1030": "node commento-1030.mjs && CPM_PROVA_ROSSO=1 node commento-1030.mjs",
     "tema-unico": "node tema-unico.mjs && CPM_PROVA_ROSSO=1 node tema-unico.mjs",
     "homepc-284": "CPM_PROVA_ROSSO=1 node homepc-284.mjs",

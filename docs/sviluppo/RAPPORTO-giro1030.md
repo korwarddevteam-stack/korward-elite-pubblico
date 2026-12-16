@@ -18,6 +18,9 @@ GAME_VERSION, docs/governo, scene 3D.
 ## Lotto 2 — bersagli del dito (misura, nessuna correzione necessaria)
 Aggiunta alla griglia mobile la misura «bersagli sotto 44 px» (`R.piccoli` in dati.json): bottoni, link e campi visibili col rettangolo OPPURE l'estensione `::before/::after` (lo strato `tocco213` del giro 213) sotto 44 px. Prima stesura senza l'estensione: 108 «difetti» (toggle 24x42, strisce «Sostieni/Idee» 27, righe di Ufficio 31) tutti falsi, perché il tocco vero è già esteso a 44. Con l'estensione: **0 su ~500 elementi interattivi in 14 schermate**. Quindi nessuna modifica al gioco; la misura resta come metro. Taratura della griglia 13/13.
 
+## Lotto 3 — Stagione · Coppe (stato vuoto «Nessuna coppa in corso»)
+Occhio da designer: tre paragrafi grigi da 12 px in riquadri piatti con emoji minuscola, senza gerarchia e senza il «quando» a colpo d'occhio. Ora (componente `AnteprimaSezione`, src/11): riquadro con bordo, emoji in tessera 40 px, titolo 13 px, **chip «quando»** (Sett. 9·19·28·35 · Sett. 5-15 + eliminazione · Da sett. 20), testo 12 px con più aria. Stesso componente per l'anteprima delle coppe da Primavera/U18. Foto: `docs/collaudo-grafico/g1030/lotto3-coppe-prima-dopo.png`. Guardiano statico `npm run anteprima-1030` (verde + rosso `__CPM_NO_G1030B`), in MAPPA su src/. Griglia dopo: overflow 0, contrasto 0/2006, sotto 10 px 0. design-system, save-compat, mappa-unica verdi. Memoria/fluidità: solo markup statico, nessun lavoro per fotogramma; non misurato a parte.
+
 ## Aperto
 - «Giornata 99 di 1» nella Prepartita: probabile artefatto della giornata iniettata dalla sonda, da verificare nel gioco vero.
 - Contrasto sui fondi a gradiente (ESCLUSI dalla griglia: 16 nodi nel Profilo, 18 nella Nazionale, 9 in Classifica): serve una misura a pixel, non l'ho ancora fatta.

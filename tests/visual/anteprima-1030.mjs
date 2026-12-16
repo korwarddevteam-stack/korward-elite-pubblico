@@ -1,0 +1,16 @@
+#!/usr/bin/env node
+/* [giro 1030 · PO-1220 lotto 3] L'ANTEPRIMA DI SEZIONE (stati vuoti: Coppe) e' fatta di riquadri con icona in tessera e
+   chip «quando», non di un elenco di testo. Statico (~1 s): nel gioco ricomposto la voce ha la tessera 40 px
+   (data-cpm=anteprima-voce1030) e ogni voce delle tre coppe ha il suo `q`. Rosso (CPM_PROVA_ROSSO=1 o __CPM_NO_G1030B=1): si toglie
+   la tessera dal testo in memoria e il controllo deve fallire. La resa vera e' in docs/collaudo-grafico/g1030/. */
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const d = path.dirname(fileURLToPath(import.meta.url));
+let h = fs.readFileSync(path.join(d, '..', '..', 'CARRIER-MANAGER-AV.html'), 'utf8');
+const rosso = process.env.CPM_PROVA_ROSSO === '1' || process.env.__CPM_NO_G1030B === '1';
+if (rosso) h = h.split('anteprima-voce1030').join('x');
+const tessera = h.includes('data-cpm="anteprima-voce1030"');
+const q = ['Sett. 9 · 19 · 28 · 35', 'Sett. 5-15 + eliminazione', 'Da sett. 20'].map(t => (h.split('q:"' + t + '"').length - 1));
+const ok = tessera && q.every(n => n >= 2);
+console.log(`anteprima-1030: tessera=${tessera} chip(quando)=${q.join('/')}${rosso ? ' (braccio rosso)' : ''}`);
+if (rosso) process.exit(ok ? 1 : 0);
+process.exit(ok ? 0 : 1);
