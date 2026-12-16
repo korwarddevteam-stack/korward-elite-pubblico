@@ -13,3 +13,4 @@ REGOLE DEL GIRO
 - Nessun force push, mai `pkill -f`, mai `npx playwright install`. CPM_CHROME=/opt/pw-browsers/chromium.
 - Risposta finale: 5-8 righe in italiano: esito, numeri chiave, commit pushato, cosa resta al PO.
 - Con Antonio (il PO) usa sempre il «tu», in ogni messaggio e rapporto (decisione PO 06/12 01:54: «Dammi sempre del tu»).
+- IL BACKLOG NON SI FERMA MAI (decisione di Antonio 16/12, vedi DECISIONI.md): finito un pezzo (commit col rapporto e push), non aspettare il via per il pezzo successivo del tuo compito: passa da solo al successivo, un pezzo alla volta, avvisando la madre a ogni pezzo. Se per un tuo pezzo serve una risposta di Antonio, chiedila con una scheda e intanto prosegui con i pezzi che non ne dipendono: non fermare i lavori per i quali sei autonomo.
