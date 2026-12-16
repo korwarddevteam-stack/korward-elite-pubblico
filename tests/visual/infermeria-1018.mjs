@@ -15,6 +15,7 @@
      F · l'eroe ha pelle e capelli dalla sua figurina (figurina240) e il viso reso sta entro CIE76 12 (testimone misuraPelle240);
      G · la visita mostra il club NUOVO (cartello del reparto) e il trasferimento e' avvenuto lo stesso (club cambiato nel salvataggio).
    Rossi: CPM_ROSSO=1 arma __CPM_NO_G1018 → nessuna scena (A deve cadere, G-club cambia lo stesso);
+          CPM_ROSSO=P arma __CPM_NO_G1029P → testa cotta col solo fattore della testa del pacchetto, viso chiaro (F deve cadere; giro 1029: F si misura a velo alzato).
           CPM_ROSSO=F arma __CPM_NO_G1018F + __CPM_NO_G1018A → medico che dondola e corpo dentro il lettino (D ed E devono cadere).
    CPM_FOTO=1 scrive out/g1018/<tipo>.jpg. CPM_RESA=r,g,b solo per tarare RESA240.infermeria. Uscita 0 = verde. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
@@ -63,7 +64,7 @@ const esiti = [];
 const prove = [['visita', 'tempo'], ['fisio', 'tempo'], ['visita', 'salta']].filter(p => !process.env.CPM_SOLO || process.env.CPM_SOLO.split(',').includes(p[0] + ':' + p[1]));
 for (const [tipo, come] of prove) {
   if (ROSSO && come === 'salta') continue;
-  const w = { __CPM_GLB: true, __CPM_INFERMERIA1018: 1, ...(ROSSO === '1' ? { __CPM_NO_G1018: true } : {}), ...(ROSSO === 'F' ? { __CPM_NO_G1018F: true, __CPM_NO_G1018A: true } : {}), ...(RESA ? { __CPM_RESA240: RESA } : {}) };
+  const w = { __CPM_GLB: true, __CPM_INFERMERIA1018: 1, ...(ROSSO === '1' ? { __CPM_NO_G1018: true } : {}), ...(ROSSO === 'F' ? { __CPM_NO_G1018F: true, __CPM_NO_G1018A: true } : {}), ...(ROSSO === 'P' ? { __CPM_NO_G1029P: true } : {}), ...(RESA ? { __CPM_RESA240: RESA } : {}) };
   const { ctx, page, err } = await apri(b, port, tipo, w); const E = { tipo, come, guasti: [] };
   const av = await avvia(page, tipo); E.avvio = av;
   const t0 = Date.now(); let velo = false;
@@ -80,13 +81,15 @@ for (const [tipo, come] of prove) {
       return { x: r.x, y: r.y, w: r.width, h: r.height, vis: cs.visibility !== 'hidden' && +cs.opacity > 0.5, testo: x.textContent.trim() }; });
     E.salta = bt; if (!bt || !bt.vis || bt.w < 44 || bt.h < 44 || bt.x < 0 || bt.y < 0 || bt.x + bt.w > 390 || bt.y + bt.h > 844 || !/Salta/.test(bt.testo)) E.guasti.push('B: «Salta» non visibile o troppo piccolo');
     if (come === 'tempo') {
+      /* [giro 1029] il viso si misura quando si vede: a velo alzato (sotto il velo c'e' la testa provvisoria, che nessuno vede) */
+      await page.waitForFunction(() => { const v = window.__CPM_VELO1029; return !v || v.rivelate >= v.velate; }, null, { timeout: 30000 }).catch(() => {});
       await page.evaluate(() => { window.__CPM_G240W = { chiedi: true, scena: 'infermeria', esiti: [], raggio: 0.18, foto: [], fotoMax: 0, tutti: false }; });
       await page.waitForFunction(() => window.__CPM_G240W.esiti.length > 0, null, { timeout: 30000 }).catch(() => {});
       const P = await page.evaluate(() => { const W = window.__CPM_G240W, e = W.esiti[0]; if (!e) return null; const c = e.corpi.find(x => x.ruolo === 'eroe'); if (!c) return { corpi: e.corpi.length };
         const f = window.__CPM_FIG240 ? window.__CPM_FIG240(c.nome) : null; return { nome: c.nome, reso: c.reso, fig: f ? { p: f.p } : null }; });
       E.pelle = P; if (P && P.reso && P.fig && P.fig.p) E.pelle.de = +de(P.reso, hex(P.fig.p)).toFixed(1);
       if (!s0 || !s0.figurina) E.guasti.push('F: figurina non applicata'); else if (!(E.pelle && E.pelle.de <= DE)) E.guasti.push('F: pelle fuori soglia ' + JSON.stringify(E.pelle));
-      if (FOTO && !ROSSO) { await sleep(2500); await page.screenshot({ path: `out/g1018/${tipo}.jpg`, quality: 82, type: 'jpeg' }); }
+      if (FOTO && (!ROSSO || ROSSO === "P")) { await sleep(2500); await page.screenshot({ path: `out/g1018/${tipo}${ROSSO ? "-rosso" + ROSSO : ""}.jpg`, quality: 82, type: 'jpeg' }); }
       await page.waitForFunction(() => { const s = window.__CPM_INF1018; return !document.querySelector('[data-cpm=infermeria1018]') || (s && performance.now() - s.t0 > 6500); }, null, { timeout: 20000 }).catch(() => {});
       const s1 = await page.evaluate(() => { const s = window.__CPM_INF1018; return s ? JSON.parse(JSON.stringify({ dentro: s.dentro, strada: s.strada, fot: s.fotogrammi })) : null; });
       E.fine = s1; const D = [s0 && s0.dentro, s1 && s1.dentro];
@@ -114,4 +117,6 @@ if (ROSSO === '1') { const ok = esiti.every(e => e.guasti.some(g => /^A:/.test(g
   console.log(`BRACCIO ROSSO (__CPM_NO_G1018): scene assenti ${esiti.filter(e => !e.velo).length}/${esiti.length}, trasferimento intatto → ${ok ? 'il guardiano VEDE il difetto' : 'il guardiano NON vede il difetto'}`); process.exit(ok ? 0 : 1); }
 if (ROSSO === 'F') { const ok = esiti.every(e => e.guasti.some(g => /^D:/.test(g)) && e.guasti.some(g => /^E: medico/.test(g)));
   console.log(`BRACCIO ROSSO (__CPM_NO_G1018F/A): D ed E cadute in ${esiti.filter(e => e.guasti.some(g => /^D:/.test(g)) && e.guasti.some(g => /^E:/.test(g))).length}/${esiti.length} → ${ok ? 'il guardiano VEDE il difetto' : 'il guardiano NON vede il difetto'}`); process.exit(ok ? 0 : 1); }
+if (ROSSO === 'P') { const t = esiti.filter(e => e.pelle); const ok = t.length > 0 && t.every(e => e.guasti.some(g => /^F:/.test(g)));
+  console.log(`BRACCIO ROSSO (__CPM_NO_G1029P, testa cotta senza fattore dell'infermeria): F caduta in ${t.filter(e => e.guasti.some(g => /^F:/.test(g))).length}/${t.length} → ${ok ? 'il guardiano VEDE il difetto' : 'il guardiano NON vede il difetto'}`); process.exit(ok ? 0 : 1); }
 console.log(`BRACCIO VERDE: ${esiti.length} prove, ${guasti} guasti → ${guasti ? 'ROSSO' : 'VERDE'}`); process.exit(guasti ? 1 : 0);

@@ -758,6 +758,25 @@ function portaLegame(vecchi,nuovi,stagioni){
       return {...n,bond:b,...(o.bondMilestones?{bondMilestones:o.bondMilestones}:{})};});
   }catch(e){return nuovi;}
 }
+/* [giro 1036 · PO-1232, «Il mentore giovane e panchinaro??»] il ruolo si sceglie dalla rosa, non dal sorteggio: il Mentore e' il titolare (slot 1-10)
+   con piu' anni nel club, il Capitano un altro titolare anziano, il Rivale interno uno della panchina (non U21, non portiere), l'Amico chi resta
+   (U21 compresi). Gli anni sono quelli dello slot (anniClub871): la rosa non porta l'eta' del singolo. Rosso __CPM_NO_G1036 = sorteggio di prima. */
+function _no1036(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G1036;}catch(_e){return false;}}
+function assegnaRuoli1036(club,season,ids){
+  try{
+    const ros=generateTeamRoster(club||{id:"u18",n:"U18",nat:"\uD83C\uDDEE\uD83C\uDDF9"},season||1)||[];
+    const cid=(club&&(club.id||club.n))||"u18";const usati=new Set();const out={};
+    const gk=i=>i===0||/portiere/i.test(String((ros[i]&&ros[i].role)||""));
+    const tie=i=>Math.abs(hashStr(cid+"|r1036|"+i))%1000;
+    const scegli=(da,a,ordine)=>{let best=-1,bs=-1e9;for(let i=da;i<=a&&i<ros.length;i++){if(usati.has(i)||gk(i)||!ros[i]||!ros[i].name)continue;
+      const sc=(ordine==="anziano"?anniClub871(club,season,i)*1000:0)+tie(i)/1000;if(sc>bs){bs=sc;best=i;}}
+      return best;};
+    const pref={mentore:[1,10,"anziano"],capitano:[1,10,"anziano"],ex_capitano:[1,10,"anziano"],conflittuale:[11,20,"x"],amico:[11,22,"x"]};
+    ["mentore","capitano","ex_capitano","conflittuale","amico"].forEach(id=>{if(ids.indexOf(id)<0)return;
+      const q=pref[id];let i=scegli(q[0],q[1],q[2]);if(i<0)i=scegli(1,ros.length-1,"anziano");if(i>=0){usati.add(i);out[id]=ros[i].name;}});
+    return out;
+  }catch(_e){return {};}
+}
 // Sprint 24 — generate 3 teammates from the actual squad roster (seeded by club+season)
 function generateTeammates(player,keepBond){
   // [7.106.3 collaudo PO «Nino non lo vedo in rosa»] archetipi/SLOT stabili dal SOLO club (non cambiano ogni stagione),
@@ -769,8 +788,9 @@ function generateTeammates(player,keepBond){
   const pool=seededShuffle(roster.slice(1),cseed^0xDEADBEEF); // skip GK
   const archs=TEAMMATE_ARCHETYPES.filter(a=>a.id!=="ex_capitano");/* [7.184.0 collaudo PO «troppi ex capitano!»] ex_capitano è un ruolo ASSUNTO (cessione fascia 7.5.0/7.179.0), mai pescabile a caso: nel pool poteva uscire INSIEME a capitano → con l'eroe capitano la conversione ne produceva DUE */
   for(let i=archs.length-1;i>0;i--){const j=Math.floor(sr(i)*(i+1));[archs[i],archs[j]]=[archs[j],archs[i]];}
-  return archs.slice(0,3).map((a,i)=>{const _cap=(a.id==="capitano"&&player&&player.isCaptain);/* [7.179.0 collaudo PO «possibile incongruenza capitano»: se la fascia è dell EROE, ogni rigenerazione dei compagni ricreava comunque un compagno "Il Capitano" (il fix 7.5.0 copriva solo il passaggio di fascia) → qui, al chokepoint, diventa L Ex Capitano */
-    return {name:(pool[i]&&pool[i].name)||"Compagno",archetype:_cap?"ex_capitano":a.id,icon:_cap?"🎖️":a.icon,bond:(keepBond&&keepBond[a.id]!=null)?keepBond[a.id]:40};});
+  const _sc=archs.slice(0,3);const _r1036=_no1036()?{}:assegnaRuoli1036(player.club||{id:"u18",n:"U18"},player.season||1,_sc.map(a=>(a.id==="capitano"&&player&&player.isCaptain)?"ex_capitano":a.id));
+  return _sc.map((a,i)=>{const _cap=(a.id==="capitano"&&player&&player.isCaptain);/* [7.179.0 collaudo PO «possibile incongruenza capitano»: se la fascia è dell EROE, ogni rigenerazione dei compagni ricreava comunque un compagno "Il Capitano" (il fix 7.5.0 copriva solo il passaggio di fascia) → qui, al chokepoint, diventa L Ex Capitano */
+    return {name:_r1036[_cap?"ex_capitano":a.id]||(pool[i]&&pool[i].name)||"Compagno",archetype:_cap?"ex_capitano":a.id,icon:_cap?"🎖️":a.icon,bond:(keepBond&&keepBond[a.id]!=null)?keepBond[a.id]:40};});
 }
 // [7.106.3] i compagni salvati (name congelato alla stagione di ingaggio) vanno RI-SINCRONIZZATI alla rosa corrente:
 //   stesso pool di generateTeammates → l'i-esimo teammate riceve il nome dell'i-esimo slot ATTUALE (archetipi/bond intatti).
@@ -784,7 +804,8 @@ function syncTeammateNames(player){
   const cseed=hashStr(player.club?.id||player.club?.n||"u18");
   const roster=generateTeamRoster(player.club,player.season||1);
   const pool=seededShuffle(roster.slice(1),cseed^0xDEADBEEF);
-  let changed=false;const out=tms.map((t,i)=>{const nm=(pool[i%pool.length]||{}).name;if(nm&&nm!==t.name){changed=true;return{...t,name:nm};}return t;});
+  const _r1036=_no1036()?{}:assegnaRuoli1036(player.club,player.season||1,tms.map(t=>t&&t.archetype));
+  let changed=false;const out=tms.map((t,i)=>{const nm=_r1036[t&&t.archetype]||(pool[i%pool.length]||{}).name;if(nm&&nm!==t.name){changed=true;return{...t,name:nm};}return t;});
   return changed?out:tms;
 }
 /* [giro ex-compagni veri · PO 10/12 «Ti chiama Cédric Marie, tuo ex compagno dai tempi del FC Marseille — ma chi è?? Non è vero»]

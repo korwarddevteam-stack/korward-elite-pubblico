@@ -31,8 +31,24 @@ async function giro(rosso) { const out = {}; for (const nome of scelte) {
   out[nome] = { velo: vv, fr: v.frCorpi, senza: v.frNonPronti }; await page.close();
 } return out; }
 fs.mkdirSync(new URL('./out/', import.meta.url), { recursive: true });
-const V = await giro(false), R = await giro(true); await b.close(); srv.close();
+/* FESTA a freddo (8 volti mai cotti, il caso piu' pesante): sotto il velo il disegno si dirada e la lettura/cottura ha fette lunghe (_g1029w).
+   Verde: al velo alzato l'eroe e almeno 6 volti su 8 sono pronti (misurato 7/8). Rosso __CPM_NO_G1029W: 0-1 su 8 (banco). */
+const FCOMP = [['Luca Ferri', 1], ['Marco Bassi', 2], ['Davide Conti', 4], ['Paolo Greco', 5], ['Andrea Riva', 3], ['Simone Leone', 8], ['Matteo Sala', 6], ['Nicola Testa', 7], ['Fabio Neri', 11], ['Enrico Villa', 10]].map(([name, num]) => ({ name, num }));
+const FP = { club: { id: 'parm', n: 'FC Parmense', a: 'PAR', p: 62, c: '#1d4ed8', c2: '#f8fafc', nat: 'IT', lg: 'Lega A' }, avatarId: 2, heroNum: 9, heroName: 'Giro Prova', compagni: FCOMP, tipo: 'festa',
+  festa: { io: 2, lo: 1, tipo: 'coppa', etichetta: 'Coppa', marcEroe: true, marcNome: 'Giro Prova', marcNum: null, marcInRosa: true, minuto: 78, misterNome: 'Carlo Bruni', risata: 'x', avv: 'AC Lombarda', seme: 1 }, mister: { name: 'Carlo Bruni', style: 'Offensivo' } };
+async function festa(rossoW) {
+  const page = await (await b.newContext({ viewport: { width: 412, height: 915 } })).newPage(); await installCdnRoutes(page);
+  await page.addInitScript(w => { window.__CPM_GLB = true; localStorage.setItem('cpm-intro-seen', '1'); if (w) window.__CPM_NO_G1029W = 1; }, rossoW);
+  await page.goto(url, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => typeof window.__CPM_APRI854 === 'function', null, { timeout: 90000 });
+  await page.evaluate(p => window.__CPM_APRI854(p), FP); const t0 = Date.now(); let o = null;
+  while (Date.now() - t0 < 40000) { o = await page.evaluate(() => { const D = window.__CPM_G854_DBG, v = window.__CPM_VELO1029; if (!v || !v.rivelate || !D || !D.S || !D.S.eroe) return null;
+      const T = x => x.av.userData.testa470 || x.av.userData.testa467; return { eroe: !!(T(D.S.eroe) && T(D.S.eroe).pronta), pronti: D.uomini.filter(x => T(x) && T(x).pronta).length, corpi: D.uomini.length, veloMs: v.msMax }; });
+    if (o) break; await sleep(250); }
+  console.log('festa ' + (rossoW ? 'rosso W' : 'verde  '), JSON.stringify(o)); await page.close(); return o; }
+const V = await giro(false), R = await giro(true); const FV = await festa(false), FR = await festa(true); await b.close(); srv.close();
 let ok = true; for (const n of scelte) { const v = V[n], r = R[n];
   if (!(v.velo && v.velo.velate >= 1 && v.senza === 0 && v.fr > 0)) { ok = false; console.log('verde fallito', n); }
   if (!(r.senza > 0 && !r.velo)) { ok = false; console.log('rosso non cade', n); } }
+if (!(FV && FV.eroe && FV.pronti >= FV.corpi - 2)) { ok = false; console.log('verde fallito: festa, volti pronti al velo alzato troppo pochi'); }
+if (!(FR && FR.pronti <= FR.corpi / 2)) { ok = false; console.log('rosso W non cade (festa)'); }
 console.log(ok ? 'volti-1029 VERDE (braccio rosso distinto)' : 'volti-1029 ROSSO'); process.exit(ok ? 0 : 1);

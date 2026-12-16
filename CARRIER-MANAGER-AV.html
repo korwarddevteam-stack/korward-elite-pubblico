@@ -6932,7 +6932,7 @@ function capDiary(a){try{if(!Array.isArray(a)||a.length<=DIARY_CAP)return a;
   const cur=a.reduce((m,e)=>Math.max(m,(e&&e.season)|0),0);
   let r=a.filter(e=>!e||((e.season|0)>=cur-1)||!_DIARY_MINORI.has(e.type));
   return r.length>DIARY_CAP?r.slice(-DIARY_CAP):r;}catch(_e){return Array.isArray(a)?a.slice(-DIARY_CAP):a;}}
-const GAME_VERSION="7.999.412";/* [7.999.412] giro 1035 PO-1227/1228 parte 1: teste 3D senza letture sincrone dalla scheda grafica */ /* [7.999.411] giro 1029 pezzi 19-20: scene 3D solo a volti pronti, uno scheletro per corpo anche in partita */ /* [7.999.410] giro 1030 lotto 8: colonna della carriera a 680 px da PC */ /* [7.999.409] giro 1029 pezzo 18: uno scheletro condiviso dalle maglie dei corpi, scene fuori partita più leggere */ /* [7.999.408] giro 1030 lotto 6: cursori del volume in Opzioni più leggibili */ /* [7.999.407] giro 1030 lotto 5: cifre di Come si inizia a tinta unita, più leggibili */ /* [7.999.406] giro 1029 pezzo 17: alberi del bordocampo con chioma morbida */ /* [7.999.405] giro 1029 pezzo 16: fumogeni della parata rotondi e sfumati */ /* [7.999.404] giro 1029 pezzo 15: ombre morbide sotto spot, autografi e ritiro */ /* [7.999.403] giro 1029 pezzo 14: transenne del pullman in una sola istanza */ /* [7.999.402] giro 1029 pezzo 13: tifosi della parata più leggeri in memoria */ /* [7.999.401] giro 1022 pezzo 8b: sul fallo dell eroe il pallone resta vicino a chi lo subisce */ /* [7.999.400] parata: ombre della squadra sul tetto del pullman; ritiro: alberi a chioma morbida con verdi non slavati (PO-1219, giro 1029 pezzi 11 e 12); guardiani ombre-1029 esteso e ritiro-1029 */ /* [7.999.399] scambio di maglia rifatto: maglia di stoffa, gesti nuovi, piedi fermi, abbraccio piu naturale e scambio piu raro (PO-1221, giro 1031); guardiano scambio-1031 */ /* [7.999.398] highlights piu realistici, pezzo 8: sul fallo chi aveva il pallone cade al contatto e si rialza, non riparte palla al piede sotto la scritta FALLO (PO-1211, giro 1022); guardiano fallo-1022 */ /* [7.999.397] guanti del portiere: niente piu schegge e polsino a zig-zag, il guanto tiene texture e ritaglio della mano (PO-1211, giro 1022 pezzo 7); guardiano guanti-1022 */ /* [7.999.396] ombre di contatto sotto i corpi anche nella serata, nell ufficio, in infermeria, nella firma e a bordo campo (PO-1219, giro 1029 pezzo 10); guardiano ombre-1029 */ /* [7.999.395] highlights piu realistici, pezzo 6: dopo un cross sull occasione la consegna va al compagno che attacca, il portiere non para piu un pallone che nessuno ha toccato (PO-1211, giro 1022); guardiano consegna-1022 */ /* [7.999.394] gala piu curato: parete LED dietro al trofeo, filo d oro sul podio, tappeto di velluto, ombre di contatto sotto i corpi (PO-1219, giro 1029 pezzo 9); guardiano gala-1029 */ /* [7.999.393] parata: le dita dell eroe non finiscono piu dentro il palmo (falangi da 145 a 109 gradi al massimo) (PO-1224, giro 1029 pezzo 8); guardiano dita-1029 */ /* [7.999.392] pullman della parata piu moderno: scocca arrotondata, parabrezza inclinato, vetrata continua, livrea con vela (PO-1223, giro 1029 pezzo 7); guardiano pullman-1029 */ /* [7.999.391] infermeria 3D piu curata: piastrelle a meta parete, battiscopa, vinile scuro, controsoffitto con plafoniere (PO-1219, giro 1029 pezzo 6); guardiano infermeria-1029 */ /* [7.999.390] grafica schermate: riquadri dello Staff privato nell Ufficio piu curati (PO-1220, giro 1030 lotto 4); guardiano anteprima-1030 esteso */ /* [7.999.389] bordocampo piu leggero: alberi a tre ciuffi irregolari in due istanze invece di 28 mesh (PO-1219, giro 1029 pezzo 5); guardiano bordocampo-1029 */ /* [7.999.388] highlights piu realistici, pezzo 5: pressing, chiamata e conduzione a radice ferma tengono i piedi piantati, la presa non si scioglie a scatti (PO-1211, giro 1022); guardiano piedi-1022 esteso */ /* [7.999.387] scena della firma: primo piano con la camera piu lontana dalla mano e penna tenuta fra pollice e indice (PO-1219, giro 1029 pezzo 4); guardiano firma-1029 */ /* [7.999.386] scena parata piu leggera: i tifosi fuori quadro non aggiornano mixer e spalle, chiamate di disegno da 314 a 239 (PO-1219, giro 1029 pezzo 3); guardiano parata-1029 */ /* [7.999.385] scene 3D piu leggere e credibili: una mappa dei capelli per colore (autografi da 9 mappe a 3) e niente passi sul posto nell idle dei giocatori in scelta (PO-1219, giro 1029); guardiani capelli-1029, passi-1029 */ /* [7.999.384] highlights piu realistici, pezzo 4: i gesti da fermo dell eroe (disperazione dopo il tiro sbagliato) tengono i piedi piantati (PO-1211, giro 1022); guardiano piedi-1022 */ /* [7.999.383] grafica schermate: riquadri piu curati nello stato vuoto «Nessuna coppa in corso» e simili (PO-1220, giro 1030 lotto 3); guardiano anteprima-1030 */ /* [7.999.382] tolto un commento di codice che compariva in cima a ogni schermata di carriera (bug del giro 1019; PO-1220, giro 1030 lotto 1); guardiano commento-1030 */ /* [7.999.381] dopo un trasferimento accettato le scene vanno in ordine: firma, visite mediche, presentazione, mai due insieme (PO-1208 e PO-1207, giro 1019) */ /* [7.999.380] sorteggio delle coppe: tabellone 3D con gli stemmi che si abbinano, tasto «Guarda il sorteggio» (PO-1210, giro 1021); guardiano sorteggio-1021 */ /* [7.999.379] firma del contratto nell ufficio del presidente: scena 3D dopo il trasferimento accettato e i rinnovi (PO-1208, giro 1019); guardiano firma-1019 */ /* [7.999.378] pullman: insegna dello stadio intera nel quadro su due righe, niente lampioni davanti all ingresso (PO-1209, giro 1020 b) */ /* [7.999.377] infermeria 3D: visita medica dopo un trasferimento e fisioterapia nella prima settimana d infortunio (PO-1206 ora PO-1207, giro 1018); guardiano infermeria-1018 */ /* [7.999.376] il pullman della squadra arriva allo stadio (scena 3D da fuori, circa 9 s, Salta) prima delle trasferte importanti e di Coppa Europa (PO-1209 ora PO-1210 viaggio, giro 1020); guardiano pullman-1020 */ /* [7.999.375] dopo «Torna alla home» il secondo «Gioca» funziona di nuovo (bug del giro 1006; PO-1216, giro 1027); playing-mdref riparato */ /* [7.999.374] sponsor dello scarpino: da un certo livello 3 offerte di marchi inventati, premio gol nell economia settimanale (PO-1204 ex PO-1205, giro 1016); guardiano scarpino-1016 */ /* [7.999.373] il mister viene esonerato: nuovo mister con stile vero e diverso dal cacciato, presentazione nell ufficio con tre risposte, il cacciato resta nello storico (PO-1203, giro 1014); guardiano esonero-1014 */ /* [7.999.372] nei Crediti compare anche la musica dell inno (PO-1169, giro 956 gruppo 1: crediti-254, chip-269) */ /* [7.999.371] highlights piu realistici, pezzo 3: sul colpo di testa murato il difensore va incontro al pallone e lo prende di testa, in piedi (PO-1211, giro 1022); guardiano testa-1022 */ /* [7.999.370] spogliatoio: chi parla e chi e seduto sta fermo con le gambe; ufficio del mister: mani appoggiate al tavolo senza attraversarlo (PO-1215 e PO-1217, giro 1026); guardiano spogliatoio-1026 */ /* [7.999.369] la pre-partita non si salta piu: scegli tu ogni volta come giocare (PO-1216, giro 1027); guardiano prepartita-1027 */ /* [7.999.368] scambio della maglia piu fluido e curato: abbraccio nuovo, niente mani sul viso ne corpi compenetrati (PO-1214, giro 1025); guardiano scambio-1025 */ /* [7.999.367] highlights piu realistici, pezzo 1: sul cross parato in presa il portiere esce e tiene il pallone fra le mani (PO-1211, giro 1022); guardiano presa-1022 */ /* [7.999.366] giornalista: niente domande su ultime partite e classifica a campionato non iniziato (PO-1213, giro 1024); guardiano nessun-passato-1024 */ /* [7.999.365] «Vai al prossimo momento» racconta cosa succede mentre scorre, tasto VAI piu chiaro e riepilogo finale piu corto (PO-1202, giro 1013); guardiano salto-1013 */ /* [7.999.364] scena autografi rifatta: capannello di 8 tifosi adulti con sciarpe e telefoni, niente fila ne bambini (PO-1212, giro 1023); guardiano autografi-1023 */ /* [7.999.363] giocatore del mese: a fine mese 3 candidati, voto dei tifosi, card e un po' di popolarita se vinci (PO-1204, giro 1015); guardiano giocatore-mese-1015 */ /* [7.999.362] ritorno da ex club: contro un club in cui sei stato avviso pre-partita, fischi/applausi in cronaca e scelta se esultare (PO-1206, giro 1017); guardiano ex-club-1017 */ /* [7.999.361] l'inno a centrocampo ha la sua musica, CC0 «A Legend Will Rise» (PO-476, giro 1010); guardiano inno-1010 */ /* [7.999.360] niente piu finestra pre-partita «Cambia»: si va dritti alla partita (PO-1160, giro 1006); guardiano partita-1006 */ /* [7.999.359] il rapporto col presidente conta su rinnovi, offerte/cessioni e promesse (PO-1091, giro 1008); guardiano presidente-1008 */ /* [7.999.358] nella card Prossima della Home il cammino: ultime 5 V/P/S colorate e record della stagione (PO-555, giro 1009); guardiano prossima-1009 */ /* [7.999.357] nel tuffo sul tiro del compagno il portiere resta sulla linea (PO-1200, giro 1001); guardiano portiere-1200 */ /* [7.999.356] l'agente propone «Voglio giocare le coppe europee» e «Tornare a casa» dai 30 anni (PO-1165, giro 1007); guardiano agente-1007 */ /* [7.999.355] strumento di prova delle punizioni, solo con ?cpmtest=1: nel gioco non cambia niente (PO-1129, giro 1005); guardiano punizione-1129 */ /* [7.999.354] nella festa il mister si gira col corpo verso il marcatore e la camera lo segue (PO-1198, giro 1003); guardiano gira-1003 */ /* [7.999.353] la parata del compagno si vede da vicino: inquadratura piu vicina alla porta per qualche istante (PO-948, giro 996); guardiano parata-948 */ /* [7.999.352] la presa del vincitore non sposta piu il pallone di scatto: niente salto a 36 u/s (PO-1193, giro 998); guardiano presa-998 */
+const GAME_VERSION="7.999.416";/* [7.999.416] giro 1037 PO-1233: in Home le storie che chiedono una scelta stanno in alto */ /* [7.999.415] giro 1035 PO-1229: mappe testa e capelli a 1024, meno memoria negli autografi */ /* [7.999.414] giro 1029 pezzo 21: volti pronti alla festa e pelle dell eroe in infermeria */ /* [7.999.413] giro 1036 PO-1232: il Mentore dello spogliatoio è un titolare anziano */ /* [7.999.412] giro 1035 PO-1227/1228 parte 1: teste 3D senza letture sincrone dalla scheda grafica */ /* [7.999.411] giro 1029 pezzi 19-20: scene 3D solo a volti pronti, uno scheletro per corpo anche in partita */ /* [7.999.410] giro 1030 lotto 8: colonna della carriera a 680 px da PC */ /* [7.999.409] giro 1029 pezzo 18: uno scheletro condiviso dalle maglie dei corpi, scene fuori partita più leggere */ /* [7.999.408] giro 1030 lotto 6: cursori del volume in Opzioni più leggibili */ /* [7.999.407] giro 1030 lotto 5: cifre di Come si inizia a tinta unita, più leggibili */ /* [7.999.406] giro 1029 pezzo 17: alberi del bordocampo con chioma morbida */ /* [7.999.405] giro 1029 pezzo 16: fumogeni della parata rotondi e sfumati */ /* [7.999.404] giro 1029 pezzo 15: ombre morbide sotto spot, autografi e ritiro */ /* [7.999.403] giro 1029 pezzo 14: transenne del pullman in una sola istanza */ /* [7.999.402] giro 1029 pezzo 13: tifosi della parata più leggeri in memoria */ /* [7.999.401] giro 1022 pezzo 8b: sul fallo dell eroe il pallone resta vicino a chi lo subisce */ /* [7.999.400] parata: ombre della squadra sul tetto del pullman; ritiro: alberi a chioma morbida con verdi non slavati (PO-1219, giro 1029 pezzi 11 e 12); guardiani ombre-1029 esteso e ritiro-1029 */ /* [7.999.399] scambio di maglia rifatto: maglia di stoffa, gesti nuovi, piedi fermi, abbraccio piu naturale e scambio piu raro (PO-1221, giro 1031); guardiano scambio-1031 */ /* [7.999.398] highlights piu realistici, pezzo 8: sul fallo chi aveva il pallone cade al contatto e si rialza, non riparte palla al piede sotto la scritta FALLO (PO-1211, giro 1022); guardiano fallo-1022 */ /* [7.999.397] guanti del portiere: niente piu schegge e polsino a zig-zag, il guanto tiene texture e ritaglio della mano (PO-1211, giro 1022 pezzo 7); guardiano guanti-1022 */ /* [7.999.396] ombre di contatto sotto i corpi anche nella serata, nell ufficio, in infermeria, nella firma e a bordo campo (PO-1219, giro 1029 pezzo 10); guardiano ombre-1029 */ /* [7.999.395] highlights piu realistici, pezzo 6: dopo un cross sull occasione la consegna va al compagno che attacca, il portiere non para piu un pallone che nessuno ha toccato (PO-1211, giro 1022); guardiano consegna-1022 */ /* [7.999.394] gala piu curato: parete LED dietro al trofeo, filo d oro sul podio, tappeto di velluto, ombre di contatto sotto i corpi (PO-1219, giro 1029 pezzo 9); guardiano gala-1029 */ /* [7.999.393] parata: le dita dell eroe non finiscono piu dentro il palmo (falangi da 145 a 109 gradi al massimo) (PO-1224, giro 1029 pezzo 8); guardiano dita-1029 */ /* [7.999.392] pullman della parata piu moderno: scocca arrotondata, parabrezza inclinato, vetrata continua, livrea con vela (PO-1223, giro 1029 pezzo 7); guardiano pullman-1029 */ /* [7.999.391] infermeria 3D piu curata: piastrelle a meta parete, battiscopa, vinile scuro, controsoffitto con plafoniere (PO-1219, giro 1029 pezzo 6); guardiano infermeria-1029 */ /* [7.999.390] grafica schermate: riquadri dello Staff privato nell Ufficio piu curati (PO-1220, giro 1030 lotto 4); guardiano anteprima-1030 esteso */ /* [7.999.389] bordocampo piu leggero: alberi a tre ciuffi irregolari in due istanze invece di 28 mesh (PO-1219, giro 1029 pezzo 5); guardiano bordocampo-1029 */ /* [7.999.388] highlights piu realistici, pezzo 5: pressing, chiamata e conduzione a radice ferma tengono i piedi piantati, la presa non si scioglie a scatti (PO-1211, giro 1022); guardiano piedi-1022 esteso */ /* [7.999.387] scena della firma: primo piano con la camera piu lontana dalla mano e penna tenuta fra pollice e indice (PO-1219, giro 1029 pezzo 4); guardiano firma-1029 */ /* [7.999.386] scena parata piu leggera: i tifosi fuori quadro non aggiornano mixer e spalle, chiamate di disegno da 314 a 239 (PO-1219, giro 1029 pezzo 3); guardiano parata-1029 */ /* [7.999.385] scene 3D piu leggere e credibili: una mappa dei capelli per colore (autografi da 9 mappe a 3) e niente passi sul posto nell idle dei giocatori in scelta (PO-1219, giro 1029); guardiani capelli-1029, passi-1029 */ /* [7.999.384] highlights piu realistici, pezzo 4: i gesti da fermo dell eroe (disperazione dopo il tiro sbagliato) tengono i piedi piantati (PO-1211, giro 1022); guardiano piedi-1022 */ /* [7.999.383] grafica schermate: riquadri piu curati nello stato vuoto «Nessuna coppa in corso» e simili (PO-1220, giro 1030 lotto 3); guardiano anteprima-1030 */ /* [7.999.382] tolto un commento di codice che compariva in cima a ogni schermata di carriera (bug del giro 1019; PO-1220, giro 1030 lotto 1); guardiano commento-1030 */ /* [7.999.381] dopo un trasferimento accettato le scene vanno in ordine: firma, visite mediche, presentazione, mai due insieme (PO-1208 e PO-1207, giro 1019) */ /* [7.999.380] sorteggio delle coppe: tabellone 3D con gli stemmi che si abbinano, tasto «Guarda il sorteggio» (PO-1210, giro 1021); guardiano sorteggio-1021 */ /* [7.999.379] firma del contratto nell ufficio del presidente: scena 3D dopo il trasferimento accettato e i rinnovi (PO-1208, giro 1019); guardiano firma-1019 */ /* [7.999.378] pullman: insegna dello stadio intera nel quadro su due righe, niente lampioni davanti all ingresso (PO-1209, giro 1020 b) */ /* [7.999.377] infermeria 3D: visita medica dopo un trasferimento e fisioterapia nella prima settimana d infortunio (PO-1206 ora PO-1207, giro 1018); guardiano infermeria-1018 */ /* [7.999.376] il pullman della squadra arriva allo stadio (scena 3D da fuori, circa 9 s, Salta) prima delle trasferte importanti e di Coppa Europa (PO-1209 ora PO-1210 viaggio, giro 1020); guardiano pullman-1020 */ /* [7.999.375] dopo «Torna alla home» il secondo «Gioca» funziona di nuovo (bug del giro 1006; PO-1216, giro 1027); playing-mdref riparato */ /* [7.999.374] sponsor dello scarpino: da un certo livello 3 offerte di marchi inventati, premio gol nell economia settimanale (PO-1204 ex PO-1205, giro 1016); guardiano scarpino-1016 */ /* [7.999.373] il mister viene esonerato: nuovo mister con stile vero e diverso dal cacciato, presentazione nell ufficio con tre risposte, il cacciato resta nello storico (PO-1203, giro 1014); guardiano esonero-1014 */ /* [7.999.372] nei Crediti compare anche la musica dell inno (PO-1169, giro 956 gruppo 1: crediti-254, chip-269) */ /* [7.999.371] highlights piu realistici, pezzo 3: sul colpo di testa murato il difensore va incontro al pallone e lo prende di testa, in piedi (PO-1211, giro 1022); guardiano testa-1022 */ /* [7.999.370] spogliatoio: chi parla e chi e seduto sta fermo con le gambe; ufficio del mister: mani appoggiate al tavolo senza attraversarlo (PO-1215 e PO-1217, giro 1026); guardiano spogliatoio-1026 */ /* [7.999.369] la pre-partita non si salta piu: scegli tu ogni volta come giocare (PO-1216, giro 1027); guardiano prepartita-1027 */ /* [7.999.368] scambio della maglia piu fluido e curato: abbraccio nuovo, niente mani sul viso ne corpi compenetrati (PO-1214, giro 1025); guardiano scambio-1025 */ /* [7.999.367] highlights piu realistici, pezzo 1: sul cross parato in presa il portiere esce e tiene il pallone fra le mani (PO-1211, giro 1022); guardiano presa-1022 */ /* [7.999.366] giornalista: niente domande su ultime partite e classifica a campionato non iniziato (PO-1213, giro 1024); guardiano nessun-passato-1024 */ /* [7.999.365] «Vai al prossimo momento» racconta cosa succede mentre scorre, tasto VAI piu chiaro e riepilogo finale piu corto (PO-1202, giro 1013); guardiano salto-1013 */ /* [7.999.364] scena autografi rifatta: capannello di 8 tifosi adulti con sciarpe e telefoni, niente fila ne bambini (PO-1212, giro 1023); guardiano autografi-1023 */ /* [7.999.363] giocatore del mese: a fine mese 3 candidati, voto dei tifosi, card e un po' di popolarita se vinci (PO-1204, giro 1015); guardiano giocatore-mese-1015 */ /* [7.999.362] ritorno da ex club: contro un club in cui sei stato avviso pre-partita, fischi/applausi in cronaca e scelta se esultare (PO-1206, giro 1017); guardiano ex-club-1017 */ /* [7.999.361] l'inno a centrocampo ha la sua musica, CC0 «A Legend Will Rise» (PO-476, giro 1010); guardiano inno-1010 */ /* [7.999.360] niente piu finestra pre-partita «Cambia»: si va dritti alla partita (PO-1160, giro 1006); guardiano partita-1006 */ /* [7.999.359] il rapporto col presidente conta su rinnovi, offerte/cessioni e promesse (PO-1091, giro 1008); guardiano presidente-1008 */ /* [7.999.358] nella card Prossima della Home il cammino: ultime 5 V/P/S colorate e record della stagione (PO-555, giro 1009); guardiano prossima-1009 */ /* [7.999.357] nel tuffo sul tiro del compagno il portiere resta sulla linea (PO-1200, giro 1001); guardiano portiere-1200 */ /* [7.999.356] l'agente propone «Voglio giocare le coppe europee» e «Tornare a casa» dai 30 anni (PO-1165, giro 1007); guardiano agente-1007 */ /* [7.999.355] strumento di prova delle punizioni, solo con ?cpmtest=1: nel gioco non cambia niente (PO-1129, giro 1005); guardiano punizione-1129 */ /* [7.999.354] nella festa il mister si gira col corpo verso il marcatore e la camera lo segue (PO-1198, giro 1003); guardiano gira-1003 */ /* [7.999.353] la parata del compagno si vede da vicino: inquadratura piu vicina alla porta per qualche istante (PO-948, giro 996); guardiano parata-948 */ /* [7.999.352] la presa del vincitore non sposta piu il pallone di scatto: niente salto a 36 u/s (PO-1193, giro 998); guardiano presa-998 */
 /* [7.999.351] il cambio di stagione azzera le giornate giocate in memoria come al caricamento (PO-1195, giro 999); guardiano playedmd-stagione-999 */
 /* [7.999.350] gesto di chi parla per il mister dell ufficio e sguardo verso chi ascolta in ufficio, bordo campo, festa (PO-1094 e PO-1105, giro 992); guardiano gesti-sguardi-992 */
 /* [7.999.349] foto di squadra del ritiro senza compagni infortunati (PO-1119, giro 997); guardiano scene-919 */
@@ -9734,6 +9734,25 @@ function portaLegame(vecchi,nuovi,stagioni){
       return {...n,bond:b,...(o.bondMilestones?{bondMilestones:o.bondMilestones}:{})};});
   }catch(e){return nuovi;}
 }
+/* [giro 1036 · PO-1232, «Il mentore giovane e panchinaro??»] il ruolo si sceglie dalla rosa, non dal sorteggio: il Mentore e' il titolare (slot 1-10)
+   con piu' anni nel club, il Capitano un altro titolare anziano, il Rivale interno uno della panchina (non U21, non portiere), l'Amico chi resta
+   (U21 compresi). Gli anni sono quelli dello slot (anniClub871): la rosa non porta l'eta' del singolo. Rosso __CPM_NO_G1036 = sorteggio di prima. */
+function _no1036(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G1036;}catch(_e){return false;}}
+function assegnaRuoli1036(club,season,ids){
+  try{
+    const ros=generateTeamRoster(club||{id:"u18",n:"U18",nat:"\uD83C\uDDEE\uD83C\uDDF9"},season||1)||[];
+    const cid=(club&&(club.id||club.n))||"u18";const usati=new Set();const out={};
+    const gk=i=>i===0||/portiere/i.test(String((ros[i]&&ros[i].role)||""));
+    const tie=i=>Math.abs(hashStr(cid+"|r1036|"+i))%1000;
+    const scegli=(da,a,ordine)=>{let best=-1,bs=-1e9;for(let i=da;i<=a&&i<ros.length;i++){if(usati.has(i)||gk(i)||!ros[i]||!ros[i].name)continue;
+      const sc=(ordine==="anziano"?anniClub871(club,season,i)*1000:0)+tie(i)/1000;if(sc>bs){bs=sc;best=i;}}
+      return best;};
+    const pref={mentore:[1,10,"anziano"],capitano:[1,10,"anziano"],ex_capitano:[1,10,"anziano"],conflittuale:[11,20,"x"],amico:[11,22,"x"]};
+    ["mentore","capitano","ex_capitano","conflittuale","amico"].forEach(id=>{if(ids.indexOf(id)<0)return;
+      const q=pref[id];let i=scegli(q[0],q[1],q[2]);if(i<0)i=scegli(1,ros.length-1,"anziano");if(i>=0){usati.add(i);out[id]=ros[i].name;}});
+    return out;
+  }catch(_e){return {};}
+}
 // Sprint 24 — generate 3 teammates from the actual squad roster (seeded by club+season)
 function generateTeammates(player,keepBond){
   // [7.106.3 collaudo PO «Nino non lo vedo in rosa»] archetipi/SLOT stabili dal SOLO club (non cambiano ogni stagione),
@@ -9745,8 +9764,9 @@ function generateTeammates(player,keepBond){
   const pool=seededShuffle(roster.slice(1),cseed^0xDEADBEEF); // skip GK
   const archs=TEAMMATE_ARCHETYPES.filter(a=>a.id!=="ex_capitano");/* [7.184.0 collaudo PO «troppi ex capitano!»] ex_capitano è un ruolo ASSUNTO (cessione fascia 7.5.0/7.179.0), mai pescabile a caso: nel pool poteva uscire INSIEME a capitano → con l'eroe capitano la conversione ne produceva DUE */
   for(let i=archs.length-1;i>0;i--){const j=Math.floor(sr(i)*(i+1));[archs[i],archs[j]]=[archs[j],archs[i]];}
-  return archs.slice(0,3).map((a,i)=>{const _cap=(a.id==="capitano"&&player&&player.isCaptain);/* [7.179.0 collaudo PO «possibile incongruenza capitano»: se la fascia è dell EROE, ogni rigenerazione dei compagni ricreava comunque un compagno "Il Capitano" (il fix 7.5.0 copriva solo il passaggio di fascia) → qui, al chokepoint, diventa L Ex Capitano */
-    return {name:(pool[i]&&pool[i].name)||"Compagno",archetype:_cap?"ex_capitano":a.id,icon:_cap?"🎖️":a.icon,bond:(keepBond&&keepBond[a.id]!=null)?keepBond[a.id]:40};});
+  const _sc=archs.slice(0,3);const _r1036=_no1036()?{}:assegnaRuoli1036(player.club||{id:"u18",n:"U18"},player.season||1,_sc.map(a=>(a.id==="capitano"&&player&&player.isCaptain)?"ex_capitano":a.id));
+  return _sc.map((a,i)=>{const _cap=(a.id==="capitano"&&player&&player.isCaptain);/* [7.179.0 collaudo PO «possibile incongruenza capitano»: se la fascia è dell EROE, ogni rigenerazione dei compagni ricreava comunque un compagno "Il Capitano" (il fix 7.5.0 copriva solo il passaggio di fascia) → qui, al chokepoint, diventa L Ex Capitano */
+    return {name:_r1036[_cap?"ex_capitano":a.id]||(pool[i]&&pool[i].name)||"Compagno",archetype:_cap?"ex_capitano":a.id,icon:_cap?"🎖️":a.icon,bond:(keepBond&&keepBond[a.id]!=null)?keepBond[a.id]:40};});
 }
 // [7.106.3] i compagni salvati (name congelato alla stagione di ingaggio) vanno RI-SINCRONIZZATI alla rosa corrente:
 //   stesso pool di generateTeammates → l'i-esimo teammate riceve il nome dell'i-esimo slot ATTUALE (archetipi/bond intatti).
@@ -9760,7 +9780,8 @@ function syncTeammateNames(player){
   const cseed=hashStr(player.club?.id||player.club?.n||"u18");
   const roster=generateTeamRoster(player.club,player.season||1);
   const pool=seededShuffle(roster.slice(1),cseed^0xDEADBEEF);
-  let changed=false;const out=tms.map((t,i)=>{const nm=(pool[i%pool.length]||{}).name;if(nm&&nm!==t.name){changed=true;return{...t,name:nm};}return t;});
+  const _r1036=_no1036()?{}:assegnaRuoli1036(player.club,player.season||1,tms.map(t=>t&&t.archetype));
+  let changed=false;const out=tms.map((t,i)=>{const nm=_r1036[t&&t.archetype]||(pool[i%pool.length]||{}).name;if(nm&&nm!==t.name){changed=true;return{...t,name:nm};}return t;});
   return changed?out:tms;
 }
 /* [giro ex-compagni veri · PO 10/12 «Ti chiama Cédric Marie, tuo ex compagno dai tempi del FC Marseille — ma chi è?? Non è vero»]
@@ -56885,7 +56906,7 @@ function _cotto496(M,pelleHex,poi){if(!_v496()||_x496('F')){let c=null;try{c=_cu
   /* budget della fetta ADATTIVO: il 30 % del tempo passato dalla fetta precedente (disegno e il resto del gioco), fra 8 e 40 ms. Telefono a
      60 fps: ~8 ms per fotogramma. Fotogrammi lenti (banco, disegno software ~150 ms): fino a 40 ms, altrimenti le 22 teste arrivavano dopo
      minuti (misurato: 12 su 66 corpi dopo 120 s con 8 ms fissi; visi-491 B ne vuole 16 entro 90 s) */
-  const passo=()=>{const t0=(typeof performance!=='undefined'?performance.now():Date.now());if(C.fine)C.gap=(C.gap||0)+(t0-C.fine);const m=_VM496;_VM496={};let fz='';try{fz=String(window.__CPM_FASE496||'');}catch(_e){}const bud=Math.max(_fetta534(),_veloAttivo1029()?60:0,(C.fine&&fz.indexOf('hl_')!==0&&!_lento508())?Math.min(40,Math.max(8,0.3*(t0-C.fine))):8);/* negli highlight (gesti, esiti a tempo) solo la fetta minima: misurato con corpi-073, fotogrammi d'esito 161-178 senza teste, 128-135 (e una scena a 0) col budget adattivo */
+  const passo=()=>{const t0=(typeof performance!=='undefined'?performance.now():Date.now());if(C.fine)C.gap=(C.gap||0)+(t0-C.fine);const m=_VM496;_VM496={};let fz='';try{fz=String(window.__CPM_FASE496||'');}catch(_e){}const bud=Math.max(_fetta534(),_veloAttivo1029()?(_g1029w()?120:60):0,(C.fine&&fz.indexOf('hl_')!==0&&!_lento508())?Math.min(40,Math.max(8,0.3*(t0-C.fine))):8);/* negli highlight (gesti, esiti a tempo) solo la fetta minima: misurato con corpi-073, fotogrammi d'esito 161-178 senza teste, 128-135 (e una scena a 0) col budget adattivo */
     try{while(C.q.length){const J=C.q[0];if(!J.g)J.g=_cuoci470g(J.M,J.pelleHex);let r;const tq=_ora502();try{r=J.g.next();}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}r={done:true,value:null};}
         {const d=_ora502()-tq,et=(r&&typeof r.value==='string')?r.value:('dopo '+(J.et||'inizio'));if(r&&typeof r.value==='string')J.et=r.value;const T=_CODA496.tratti||(_CODA496.tratti={});if(!(T[et]>=d))T[et]=+d.toFixed(1);}/* [giro 502] durata massima per tratto (fra due cessioni) */
         if(r.done){C.q.shift();if(_v502()){const v=r.value,f=J.poi;_dopo496(()=>{try{f(v);}catch(_e){}});}else{_VM496=m;try{J.poi(r.value);}catch(_e){}_VM496={};}}/* [giro 502] la consegna (texture, _veste470, salvataggio) in un compito suo: dentro la fetta arrivava a 200 ms col telefono simulato */
@@ -57301,7 +57322,7 @@ function _ora502(){return typeof performance!=='undefined'?performance.now():Dat
 const _LET502={fette:0,msMax:0,ms:0};
 function _x502(k){try{return typeof window!=='undefined'&&typeof window.__CPM_X502==='string'&&window.__CPM_X502.indexOf(k)>=0;}catch(_e){return false;}}/* solo banco: F = lettura in un colpo, D = niente disco */
 function _fette502(gf){return new Promise((ok,ko)=>{if(!_v502()||_x502('F')){try{const g=gf();let r=g.next();while(!r.done)r=g.next();ok(r.value);}catch(e){ko(e);}return;}
-  const g=gf();let ip=0;const passo=()=>{const t0=_ora502();let r=null,fine=false;try{for(;;){const a=_ora502();r=g.next();const d=_ora502()-a;if(d>_LET502.msMax)_LET502.msMax=d;{const SG=_LET502.seg||(_LET502.seg=[]);if(!(SG[ip]>=d))SG[ip]=+d.toFixed(1);ip++;}if(r.done){fine=true;break;}if(_ora502()-t0>Math.max(8,_fetta534()))break;}}catch(e){ko(e);return;}
+  const g=gf();let ip=0;const passo=()=>{const t0=_ora502();let r=null,fine=false;try{for(;;){const a=_ora502();r=g.next();const d=_ora502()-a;if(d>_LET502.msMax)_LET502.msMax=d;{const SG=_LET502.seg||(_LET502.seg=[]);if(!(SG[ip]>=d))SG[ip]=+d.toFixed(1);ip++;}if(r.done){fine=true;break;}if(_ora502()-t0>Math.max(8,_fetta534(),(_veloAttivo1029()&&_g1029w())?120:0))break;}}/* [giro 1029] sotto il velo la lettura del ritratto ha fette lunghe: non si vede niente */catch(e){ko(e);return;}
     const d=_ora502()-t0;_LET502.fette++;_LET502.ms+=d;try{if(typeof window!=='undefined')window.__CPM_LETTURA502={fette:_LET502.fette,ms:Math.round(_LET502.ms),msMax:+_LET502.msMax.toFixed(1),passi:_LET502.seg||null};}catch(_e){}
     if(fine)ok(r.value);else _dopo496(passo);};_dopo496(passo);});}
 /* ---- disco ---- */
@@ -58583,8 +58604,11 @@ function _sbuffo1029(){if(_sbuffo1029T)return _sbuffo1029T;const c=document.crea
 function _g1029v(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029V);}catch(_e){return true;}}
 let _VELATI1029=0;
 function _veloAttivo1029(){return _VELATI1029>0;}
+function _g1029w(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029W);}catch(_e){return true;}}
 /* [giro 1029] l'orologio di una scena sta fermo finche' il velo la copre: chi ha una cronologia sposta la sua origine di quanto restituisce (ms) */
-function _fermoVelo1029(o){const now=performance.now();const d=(o.u!=null&&_veloAttivo1029())?now-o.u:0;o.u=now;if(d>0)o.ms=(o.ms||0)+d;return d;}
+const _VT1029={ms:0,da:0};/* tempo totale passato sotto un velo (ms): un solo conto per tutti gli orologi, cosi' scena e riquadro si spostano uguali */
+function _veloMs1029(){return _VT1029.ms+(_VELATI1029>0?performance.now()-_VT1029.da:0);}
+function _fermoVelo1029(o){const m=_veloMs1029();const d=o.u!=null?m-o.u:0;o.u=m;if(d>0)o.ms=(o.ms||0)+d;return d;}
 function _voltiInArrivo1029(s){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});return n;}
 /* mentre la tela e' velata, al centro un segno discreto di attesa (tre punti che pulsano), sotto ai testi e a «Salta» della scena */
 function _attesa1029(cv){try{const host=cv&&cv.parentElement;if(!host)return null;if(!document.getElementById('st1029v')){const st=document.createElement('style');st.id='st1029v';
@@ -58593,11 +58617,11 @@ function _attesa1029(cv){try{const host=cv&&cv.parentElement;if(!host)return nul
   const q=host.getBoundingClientRect();d.style.left=(q.left+q.width/2)+'px';d.style.top=(q.top+q.height/2)+'px';document.body.appendChild(d);const t0=Date.now(),iv=setInterval(()=>{if(!d.parentNode||!cv.isConnected||Date.now()-t0>11000){clearInterval(iv);try{if(d.parentNode)d.parentNode.removeChild(d);}catch(_e){}}},250);/* scena chiusa con «Salta» mentre era velata: i puntini se ne vanno con lei */return d;}/* fissato sul centro della scena, sopra ai suoi strati (la scena puo' avere un velo suo sopra la tela) */catch(_e){return null;}}
 function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,velato:false,k:0};
   const W=()=>{try{return window.__CPM_VELO1029||(window.__CPM_VELO1029={velate:0,rivelate:0,tetto:0,msMax:0,frSenza:0});}catch(_e){return {};}};
-  const mostra=(tetto)=>{V.fatto=true;try{if(V.attesa&&V.attesa.parentNode)V.attesa.parentNode.removeChild(V.attesa);}catch(_e){}V.attesa=null;if(V.velato){V.velato=false;_VELATI1029=Math.max(0,_VELATI1029-1);const c=r.domElement;c.style.transition='filter .25s ease-out';c.style.filter='';const w=W();w.rivelate++;if(tetto)w.tetto++;const ms=performance.now()-V.t0;if(ms>w.msMax)w.msMax=Math.round(ms);}};
+  const mostra=(tetto)=>{V.fatto=true;try{if(V.attesa&&V.attesa.parentNode)V.attesa.parentNode.removeChild(V.attesa);}catch(_e){}V.attesa=null;if(V.velato){V.velato=false;if(_VELATI1029===1)_VT1029.ms+=performance.now()-_VT1029.da;_VELATI1029=Math.max(0,_VELATI1029-1);const c=r.domElement;c.style.transition='filter .25s ease-out';c.style.filter='';const w=W();w.rivelate++;if(tetto)w.tetto++;const ms=performance.now()-V.t0;if(ms>w.msMax)w.msMax=Math.round(ms);}};
   r.render=function(s,c){try{if(!V.fatto&&s&&s.isScene&&!s.userData.noVelo1029&&_g1029v()){
-      if(!V.velato){if(_voltiInArrivo1029(s)){V.velato=true;V.t0=performance.now();_VELATI1029++;r.domElement.style.filter='brightness(0)';/* nero, non trasparente: a opacita' 0 il browser non compone la tela e la prima resa vera (materiali delle teste) slitta a velo alzato */W().velate++;V.attesa=_attesa1029(r.domElement);}}
-      else if(V.velato){if(V.ok)mostra(V.ok===2);else if(performance.now()-V.t0>10000)V.ok=2;else if(V.k++%4===0&&!_voltiInArrivo1029(s))V.ok=1;}}
-    }catch(_e){}return R(s,c);};/* volti pronti: si disegna ancora UNA volta sotto il velo (la prima resa delle teste cotte compila i materiali: sul banco 8 s) e si alza al fotogramma dopo, cosi' la scena ferma l'orologio anche per quella resa */
+      if(!V.velato){if(_voltiInArrivo1029(s)){V.cam=c;V.velato=true;V.t0=performance.now();if(_VELATI1029===0)_VT1029.da=V.t0;_VELATI1029++;r.domElement.style.filter='brightness(0)';/* nero, non trasparente: a opacita' 0 il browser non compone la tela e la prima resa vera (materiali delle teste) slitta a velo alzato */W().velate++;V.attesa=_attesa1029(r.domElement);}}
+      else if(V.velato){if(V.ok)mostra(V.ok===2);else if(performance.now()-V.t0>10000)V.ok=2;else if(V.k++%4===0){if(!_voltiInArrivo1029(s))V.ok=1;}else if(_g1029w()&&c===V.cam)return;}}/* solo la camera della scena: i primi piani dei testimoni (pelle-240) si disegnano sempre */
+    }catch(_e){}return R(s,c);};/* [giro 1029] sotto il velo si disegna un fotogramma su quattro: il tempo va alla cottura dei volti (rosso __CPM_NO_G1029W) *//* volti pronti: si disegna ancora UNA volta sotto il velo (la prima resa delle teste cotte compila i materiali: sul banco 8 s) e si alza al fotogramma dopo, cosi' la scena ferma l'orologio anche per quella resa */
   r.__velo1029=V;}catch(_e){}return r;}
 (function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__v1029)return;const O=THREE.WebGLRenderer;
   const N=function(o){const r=new O(o);return _velo1029(r);};N.prototype=O.prototype;N.__v1029=true;THREE.WebGLRenderer=N;}catch(_e){}})();
@@ -63350,7 +63374,11 @@ function ImpegnoScena863({imp,player,onFine}){
 function _g1018(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1018);}catch(_e){return true;}}
 const DURATA1018=8000;
 const TITOLI1018={visita:"Visite mediche",fisio:"Fisioterapia"};
-if(typeof RESA240!=='undefined'&&!RESA240.infermeria)RESA240.infermeria=[2.64,1.62,1.36];/* compensazione delle luci sul viso dell'eroe, MISURATA col guardiano infermeria-1018 (CPM_RESA): quella dell'ospedale [1,23 0,65 0,48] dava CIE76 23,3, questa 2,3 dalla figurina */
+if(typeof RESA240!=='undefined'&&!RESA240.infermeria)RESA240.infermeria=[2.64,1.62,1.36];
+/* [giro 1029 · PO-1219] la testa COTTA nell'infermeria: la RESA qui sopra e' tarata sulla testa del pacchetto (fattori alti) e la testa cotta la prendeva
+   intera, uscendo chiara e slavata (CIE76 22,6 visita · 19,9 fisio, misurata a velo alzato col testimone di pelle-240). Come lo spogliatoio (giro 861) e il
+   ritiro (giro 532): un fattore sulla sola pelle della testa cotta. Rosso window.__CPM_NO_G1029P (fattore 1). */
+if(typeof D532!=='undefined'&&!D532.infermeria&&!(typeof window!=='undefined'&&window.__CPM_NO_G1029P))D532.infermeria=[0.66,0.44,0.41];/* compensazione delle luci sul viso dell'eroe, MISURATA col guardiano infermeria-1018 (CPM_RESA): quella dell'ospedale [1,23 0,65 0,48] dava CIE76 23,3, questa 2,3 dalla figurina */
 function infermeria1018(tipo){try{if(!_g1018()||!TITOLI1018[tipo]||typeof window==='undefined')return null;
   if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_INFERMERIA1018)return null;
   if(window.__CPM_GLB===false)return null;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test(window.location.search||''))return null;}catch(_e){}
@@ -76090,8 +76118,59 @@ const getThisWeekMatchday=()=>{
         </div>);})}
       {aperte>0&&!fine&&<div style={{fontSize:FS.caption,color:TH.muted,marginTop:4}}>Se fai scorrere le ore, un'offerta oltre la sua scadenza decade.</div>}
     </Modal>);};
+  const _g1037=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1037);
+  /* [giro 1037 · PO-1233, Antonio 16/12 «Sta roba e' nascosta, me ne sono accorto per caso»] le storie che chiedono una scelta o si leggono (la saga a puntate, il capitolo dell'eta') stavano in fondo alla Home, chiuse in fisarmonica. Ora salgono nel blocco «Da decidere», aperte e con il segno «Nuova». */
+  _sc199.serie=tab==="dashboard"&&_g1037()&&(()=>{
+        const sv=serialView(player);if(!sv)return null;
+        return(
+        <Card momentoAperto={_g1037()} momento={`${sv.e||"🌱"} ${sv.lab||"La saga"}`} momentoInk={_n30("#fff",undefined)} momentoNota={`capitolo ${sv.ep+1} di ${sv.tot||4}`} /* [G10 · 7.964] fisarmonica */ style={{marginBottom:8,padding:"7px 12px",background:_n30("linear-gradient(150deg,#12101f,#1b1730)",TH.card),border:_n30("1px solid #4c3f7a","1px solid "+TH.cardBorder)}}>
+          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:7}}>
+            <div style={{flex:1,minWidth:0}}>{(typeof window!=='undefined'&&window.__CPM_NO_G1037)?<span style={{fontSize:FS.caption,color:_n30("#c4b5fd",semTesto945("#c4b5fd")),textTransform:"uppercase",letterSpacing:2}}>{sv.lab}</span>:null}</div>{/* [giro 1037 PO-1233] il titolo della saga e' gia' quello del riquadro: non si ripete (rosso __CPM_NO_G1037) */}
+            <div style={{display:"flex",gap:4,flexShrink:0}}>{Array.from({length:sv.tot}).map((_,i)=>(
+              <span key={i} style={{width:i===sv.ep?14:6,height:6,borderRadius:RAD.pill,background:i<=sv.ep?"#a78bfa":"#3b3358",transition:"width .2s"}}/>))}</div>
+          </div>
+          <div style={{fontSize:FS.caption,color:_n30("#8b7fb8",semTesto945("#8b7fb8")),fontWeight:700,marginBottom:6}}>PUNTATA {sv.ep+1} DI {sv.tot}</div>
+          <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
+            <span style={{fontSize:FS.title,lineHeight:1}}>{sv.e}</span>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontSize:FS.body,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{sv.t}</div>
+              <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.78)",TH.muted),lineHeight:1.55}}>{sv.d}</div>
+            </div>
+          </div>
+          <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+            {sv.choices.map((c,i)=>(
+              <Btn key={i} v={i===0?"outline":"ghost"} style={{flex:"1 1 46%"}} onClick={()=>setPlayer(p=>{
+                const _ch=[...((p.serial&&p.serial.ch)||[]),c.c];
+                const _fin=sv.last;
+                return{...p,...c.fx(p),
+                  serial:_fin?null:{k:sv.k,ep:sv.ep+1,s:p.season||1,w:p.week||1,ch:_ch,club:(p.club&&p.club.id)||""},
+                  ...(_fin?{serialDone:{...(p.serialDone||{}),[sv.k]:p.season||1},serialSeenSeason:p.season||1}:{}),
+                  diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:sv.e,headline:sv.t,body:sv.d.slice(0,180),color:_n30("#a78bfa",semTesto945("#a78bfa"))}]),
+                  log:[`${sv.e} ${sv.lab} — ${sv.t}`,...(p.log||[])].slice(0,60)};
+              })}>{c.l}</Btn>
+            ))}
+          </div>
+        </Card>);})();
+  _sc199.fase=tab==="dashboard"&&_g1037()&&(()=>{
+        const pa=phaseArc(player);if(!pa)return null;
+        const _lab=pa.f==="esordiente"?"I primi passi":pa.f==="titolare"?"Nel pieno della carriera":"L'ultimo tratto";/* [7.999.49 parte A] maiuscole all'italiana (l'occhiello e' gia' maiuscolo da CSS) */
+        return(
+        <Card momentoAperto={_g1037()} momento={pa.t||_lab} momentoInk={_n30("#fff",undefined)} /* [7.999.49 parte A] tolta la nota «NEL PIENO»: ripeteva la fase senza riferimento */ /* [G10 · 7.964] fisarmonica */ style={{marginBottom:8,padding:"13px 15px",background:_n30("linear-gradient(150deg,#1a1410,#241a12)",TH.card),border:_n30("1px solid #6b5233","1px solid "+TH.cardBorder)}}>
+          <div style={{fontSize:FS.caption,color:_n30("#fbbf24",semTesto945("#fbbf24")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>⏳ {_lab}</div>
+          <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
+            <span style={{fontSize:FS.title,lineHeight:1}}>{pa.e}</span>
+            <div style={{flex:1,minWidth:0}}>
+              {!(dup068On()&&pa.t)&&<div style={{fontSize:FS.small,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{pa.t}</div>}{/* [7.999.173 PO-066 giro 68] pa.t e' gia' il titolo della fisarmonica */}
+              <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.76)",TH.muted),lineHeight:1.55}}>{pa.d}</div>
+            </div>
+          </div>
+          <Btn v="ghost" fw onClick={()=>setPlayer(p=>({...p,...pa.fx(p),
+            phaseSeen:{...(p.phaseSeen||{}),[pa.k]:p.season||1},phaseSeenSeason:p.season||1,
+            diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:pa.e,headline:pa.t,body:pa.d.slice(0,180),color:_n30("#fbbf24",semTesto945("#fbbf24"))}]),
+            log:[`${pa.e} ${pa.t}`,...(p.log||[])].slice(0,60)}))}>Continua →</Btn>
+        </Card>);})();
   const _sc199ok={saga:(()=>{const sg=player.transferSaga;if(!sg||sg.delivered||sg.season!==(player.season||1))return false;const d=(player.week||1)-(sg.week||1);return (d===1&&!sg.tone)||d>=2;})(),
-    shooting:true,riconquista:true,allenamento:true,rinnovo:true,sponsor:true,patto:true,promessa:true/* [giro 875] */};
+    shooting:true,riconquista:true,allenamento:true,rinnovo:true,sponsor:true,patto:true,promessa:true/* [giro 875] */,serie:true,fase:true/* [giro 1037] */};
   const _sc199N=Object.keys(_sc199ok).filter(k=>_sc199ok[k]&&_sc199[k]);
   /* [giro 335 · PO-615] «Sei svincolato» + «Da decidere» come un pezzo solo: col verde sta SOPRA il tasto principale, col rosso
      __CPM_NO_G335 dove l'aveva messo il giro 198/199 (sotto il tasto). _cimaN335 = c'e' qualcosa sopra il tasto. */
@@ -76113,7 +76192,7 @@ const getThisWeekMatchday=()=>{
             <span style={{...fsTV(FS.caption,FW.bold),letterSpacing:"0.12em",textTransform:"uppercase",color:TINTE.oro}}>⚡ Da decidere</span>
             <span className="cpm-num" style={{...fsTV(FS.caption,FW.bold),minWidth:20,textAlign:"center",padding:"1px 6px",borderRadius:RAD.pill,background:TINTE.oro,color:TINTE.bg}}>{_sc199N.length}</span>
           </div>
-          {_sc199N.map(k=>(<div key={k} data-cpm={"scelta199-"+k}>{_sc199[k]}</div>))}
+          {_sc199N.map(k=>(<div key={k} data-cpm={"scelta199-"+k}>{(k==="serie"||k==="fase")&&<div data-cpm="nuova1037" style={{display:"inline-block",marginBottom:4,...fsTV(FS.caption,FW.bold),letterSpacing:"0.1em",textTransform:"uppercase",padding:"1px 8px",borderRadius:RAD.pill,background:TINTE.oro,color:TINTE.bg}}>✨ Nuova storia</div>}{_sc199[k]}</div>))}
         </section>
       )}
   </>);
@@ -78414,24 +78493,7 @@ const getThisWeekMatchday=()=>{
           </div>
         </Card>);})()}
       {/* [7.271.0 P3] IL CAPITOLO DELLA TUA ETÀ — esordiente · titolare · veterano */}
-      {tab==="dashboard"&&(()=>{
-        const pa=phaseArc(player);if(!pa)return null;
-        const _lab=pa.f==="esordiente"?"I primi passi":pa.f==="titolare"?"Nel pieno della carriera":"L'ultimo tratto";/* [7.999.49 parte A] maiuscole all'italiana (l'occhiello e' gia' maiuscolo da CSS) */
-        return(
-        <Card momento={pa.t||_lab} momentoInk={_n30("#fff",undefined)} /* [7.999.49 parte A] tolta la nota «NEL PIENO»: ripeteva la fase senza riferimento */ /* [G10 · 7.964] fisarmonica */ style={{marginBottom:8,padding:"13px 15px",background:_n30("linear-gradient(150deg,#1a1410,#241a12)",TH.card),border:_n30("1px solid #6b5233","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30("#fbbf24",semTesto945("#fbbf24")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>⏳ {_lab}</div>
-          <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
-            <span style={{fontSize:FS.title,lineHeight:1}}>{pa.e}</span>
-            <div style={{flex:1,minWidth:0}}>
-              {!(dup068On()&&pa.t)&&<div style={{fontSize:FS.small,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{pa.t}</div>}{/* [7.999.173 PO-066 giro 68] pa.t e' gia' il titolo della fisarmonica */}
-              <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.76)",TH.muted),lineHeight:1.55}}>{pa.d}</div>
-            </div>
-          </div>
-          <Btn v="ghost" fw onClick={()=>setPlayer(p=>({...p,...pa.fx(p),
-            phaseSeen:{...(p.phaseSeen||{}),[pa.k]:p.season||1},phaseSeenSeason:p.season||1,
-            diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:pa.e,headline:pa.t,body:pa.d.slice(0,180),color:_n30("#fbbf24",semTesto945("#fbbf24"))}]),
-            log:[`${pa.e} ${pa.t}`,...(p.log||[])].slice(0,60)}))}>Continua →</Btn>
-        </Card>);})()}
+      {(!_g1037()||!_sc199ok.fase)&&_sc199.fase}{/* [giro 1037 PO-1233] idem per il capitolo dell'eta' (rosso __CPM_NO_G1037) */}
       {/* [7.270.0 P2] IL MONDO TI ATTRAVERSA — rivale, ex compagni, ex club, CT */}
       {tab==="dashboard"&&(()=>{
         const wt=worldTouch(player);if(!wt)return null;
@@ -78464,37 +78526,7 @@ const getThisWeekMatchday=()=>{
           })}>{bene?"Una stretta di mano →":"Prendere nota →"}</Btn>
         </Card>);})()}
       {/* [7.269.0 P1] LA SERIE A PUNTATE — un arco alla volta, con scelte che si compongono */}
-      {tab==="dashboard"&&(()=>{
-        const sv=serialView(player);if(!sv)return null;
-        return(
-        <Card momento={`${sv.e||"🌱"} ${sv.lab||"La saga"}`} momentoInk={_n30("#fff",undefined)} momentoNota={`capitolo ${sv.ep+1} di ${sv.tot||4}`} /* [G10 · 7.964] fisarmonica */ style={{marginBottom:8,padding:"7px 12px",background:_n30("linear-gradient(150deg,#12101f,#1b1730)",TH.card),border:_n30("1px solid #4c3f7a","1px solid "+TH.cardBorder)}}>
-          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:7}}>
-            <div style={{fontSize:FS.caption,color:_n30("#c4b5fd",semTesto945("#c4b5fd")),textTransform:"uppercase",letterSpacing:2,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{sv.lab}</div>
-            <div style={{display:"flex",gap:4,flexShrink:0}}>{Array.from({length:sv.tot}).map((_,i)=>(
-              <span key={i} style={{width:i===sv.ep?14:6,height:6,borderRadius:RAD.pill,background:i<=sv.ep?"#a78bfa":"#3b3358",transition:"width .2s"}}/>))}</div>
-          </div>
-          <div style={{fontSize:FS.caption,color:_n30("#8b7fb8",semTesto945("#8b7fb8")),fontWeight:700,marginBottom:6}}>PUNTATA {sv.ep+1} DI {sv.tot}</div>
-          <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
-            <span style={{fontSize:FS.title,lineHeight:1}}>{sv.e}</span>
-            <div style={{flex:1,minWidth:0}}>
-              <div style={{fontSize:FS.body,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{sv.t}</div>
-              <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.78)",TH.muted),lineHeight:1.55}}>{sv.d}</div>
-            </div>
-          </div>
-          <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-            {sv.choices.map((c,i)=>(
-              <Btn key={i} v={i===0?"outline":"ghost"} style={{flex:"1 1 46%"}} onClick={()=>setPlayer(p=>{
-                const _ch=[...((p.serial&&p.serial.ch)||[]),c.c];
-                const _fin=sv.last;
-                return{...p,...c.fx(p),
-                  serial:_fin?null:{k:sv.k,ep:sv.ep+1,s:p.season||1,w:p.week||1,ch:_ch,club:(p.club&&p.club.id)||""},
-                  ...(_fin?{serialDone:{...(p.serialDone||{}),[sv.k]:p.season||1},serialSeenSeason:p.season||1}:{}),
-                  diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:sv.e,headline:sv.t,body:sv.d.slice(0,180),color:_n30("#a78bfa",semTesto945("#a78bfa"))}]),
-                  log:[`${sv.e} ${sv.lab} — ${sv.t}`,...(p.log||[])].slice(0,60)};
-              })}>{c.l}</Btn>
-            ))}
-          </div>
-        </Card>);})()}
+      {(!_g1037()||!_sc199ok.serie)&&_sc199.serie}{/* [giro 1037 PO-1233] con la scelta aperta la saga sale nel blocco «Da decidere» in cima (rosso __CPM_NO_G1037: resta qui, chiusa) */}
       {/* [7.30.0 ONDA 5 — §S8] PANCHINA COME GAMEPLAY — l'arco della riconquista */}
       {(!_g199()||!_sc199ok.riconquista)&&_sc199.riconquista}{/* [giro 199 · PO-408] con la scelta aperta questo riquadro sale nel blocco «Da decidere» in cima alla Home (rosso __CPM_NO_G199: resta qui) */}
       {/* [7.30.0 ONDA 5 — §S15] LA SETTIMANA-TIPO — le eccezioni dell'allenamento */}
@@ -78661,7 +78693,7 @@ const getThisWeekMatchday=()=>{
         }catch(_e){}
         const _rows=_hi===0?[_tb[0],_rv]:[_rv,_tb[_hi]];
         return(
-        <Card momento="Duello capocannoniere" /* [7.971] fisarmonica (rilievo PO: «ci vorrebbe un po' di organizzazione, accordion») */ style={{marginBottom:8,padding:"9px 12px"}}>
+        <Card momento="Duello capocannoniere" momentoNota={(typeof window!=='undefined'&&window.__CPM_NO_G1037)?null:(_delta===0?"pari":_delta>0?"a -"+_delta:"a +"+(-_delta))} /* [7.971] fisarmonica (rilievo PO: «ci vorrebbe un po' di organizzazione, accordion») */ style={{marginBottom:8,padding:"9px 12px"}}>
           <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}>
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,flex:1}}>{dup068On()?null:"Duello capocannoniere"}</div>{/* [7.999.173 PO-066 giro 68] resta solo il segnale SORPASSO */}
             {_sorp&&<div style={{fontSize:FS.caption,background:"#16a34a",color:"#fff",borderRadius:RAD.sm,padding:"2px 8px",fontWeight:800}}>🔥 SORPASSO</div>}
