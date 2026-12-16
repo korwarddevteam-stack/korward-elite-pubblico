@@ -1,11 +1,9 @@
 name: Prove giro 1035 (alleggerire prima della produzione)
 # [giro 1035, PO-1227/1228/1229] Prove pesanti del giro su Actions (regola di progetto): profilo A/B col rosso, guardiani delle teste e memoria.
-# Solo misura, nessuna scrittura nel repo. Parte a mano o quando cambia QUESTO file su un ramo claude/**.
+# Solo misura, nessuna scrittura nel repo. Parte solo a mano (Run workflow): unito nei rami del treno, un trigger push faceva ripartire
+# le prove a ogni unione.
 on:
   workflow_dispatch:
-  push:
-    branches: ['claude/**']
-    paths: ['.github/workflows/giro-1035.yml']
 permissions:
   contents: read
 jobs:
