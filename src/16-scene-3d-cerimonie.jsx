@@ -3969,6 +3969,14 @@ let _omb1029sT=null;
 function _ombraMorbida1029(T,mat,k){try{if(!_g1029s()||!mat)return mat;if(!_omb1029sT){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);
   r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(0.35,'rgba(255,255,255,0.92)');r.addColorStop(0.7,'rgba(255,255,255,0.4)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);
   _omb1029sT=new T.CanvasTexture(c);}mat.map=_omb1029sT;mat.opacity=Math.min(0.6,mat.opacity*(k||1.45));mat.needsUpdate=true;try{window.__CPM_OMBS1029=(window.__CPM_OMBS1029||0)+1;}catch(_e){}return mat;}catch(_e){return mat;}}
+/* [giro 1029 PO-1219] fumogeni della parata: erano punti senza trama, cioe' quadrati pieni (a schermo una colonna di blocchi rosa pixelati).
+   Ora sbuffi rotondi e sfumati (trama radiale a nuvola da 64 px, una per tutti i pennacchi), piu' grandi e piu' trasparenti, e il pennacchio
+   si allarga salendo. Rosso __CPM_NO_G1029N */
+function _g1029n(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029N);}catch(_e){return true;}}
+let _sbuffo1029T=null;
+function _sbuffo1029(){if(_sbuffo1029T)return _sbuffo1029T;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+  [[32,32,30,0.55],[24,28,18,0.35],[40,36,17,0.3],[30,40,15,0.25]].forEach(([x,y,r,a])=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba(255,255,255,'+a+')');q.addColorStop(0.6,'rgba(255,255,255,'+(a*0.45)+')');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,64,64);});
+  _sbuffo1029T=new THREE.CanvasTexture(c);return _sbuffo1029T;}
 function _g1029k(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029K);}catch(_e){return true;}}
 function _g1029u(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029U);}catch(_e){return true;}}
 function _g1029g(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029G);}catch(_e){return true;}}
@@ -4212,7 +4220,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
       const sx=(si%2===0?-1:1)*11.5,sz=-30+si*22;
       for(let i=0;i<n;i++){sp[i*3]=sx+(Math.random()-0.5)*1.2;sp[i*3+1]=Math.random()*7;sp[i*3+2]=sz+(Math.random()-0.5)*1.2;sv.push(0.8+Math.random()*1.4);}
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(sp,3));
-      const m=new THREE.PointsMaterial({color:new THREE.Color(si%2===0?homeHex:awayHex).lerp(new THREE.Color(0xffffff),0.35),size:1.5,transparent:true,opacity:0.5,depthWrite:false});
+      const m=new THREE.PointsMaterial({color:new THREE.Color(si%2===0?homeHex:awayHex).lerp(new THREE.Color(0xffffff),0.35),size:1.5,transparent:true,opacity:0.5,depthWrite:false});if(_g1029n()){m.map=_sbuffo1029();m.size=3.2;m.opacity=0.6;try{window.__CPM_FUMO1029=(window.__CPM_FUMO1029||0)+1;}catch(_e){}}/* [giro 1029] sbuffi rotondi */
       const pts=new THREE.Points(g,m);worldGrp.add(pts);smokes.push({g,sp,sv,n,sx,sz});}
     /* IL PULLMAN SCOPERTO (fermo in scena: il mondo gli scorre incontro) */
     const bus=new THREE.Group();
@@ -4610,7 +4618,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
       if(eroe23){if(cup._spin429)cup._spin429.rotation.y=0;}else if(cup._spin429)cup._spin429.rotation.y+=dt*1.1;else cup.rotation.y+=dt*1.4;/* [24/09 POC] in mano all'eroe la coppa non gira *//* [7.429.0] gira il trofeo, non il piedistallo */
       flags.forEach((f,i)=>{f._tela.rotation.y=Math.sin(el2*2.2+i)*0.45;});
       crowds.forEach(cr=>{for(let i=0;i<cr.n;i+=3){cr.cp[i*3+1]=cr.base[i]+Math.abs(Math.sin(el2*3+i))*0.5;}cr.g.attributes.position.needsUpdate=true;});
-      smokes.forEach((sm,si)=>{for(let i=0;i<sm.n;i++){sm.sp[i*3+1]+=sm.sv[i]*dt;sm.sp[i*3]+=Math.sin(el2+i)*0.15*dt;
+      const _al1029=_g1029n();smokes.forEach((sm,si)=>{for(let i=0;i<sm.n;i++){sm.sp[i*3+1]+=sm.sv[i]*dt;sm.sp[i*3]+=Math.sin(el2+i)*0.15*dt;if(_al1029){sm.sp[i*3]+=(sm.sp[i*3]-sm.sx)*0.12*dt;sm.sp[i*3+2]+=(sm.sp[i*3+2]-sm.sz)*0.12*dt;}/* [giro 1029] il pennacchio si allarga salendo */
         if(sm.sp[i*3+1]>9+ (si%3)){sm.sp[i*3+1]=0.3;sm.sp[i*3]=sm.sx+(Math.random()-0.5)*1.2;sm.sp[i*3+2]=sm.sz+(Math.random()-0.5)*1.2;}}
         sm.g.attributes.position.needsUpdate=true;});
       for(let i=0;i<CN;i++){cpv[i*3]+=cvv[i][0]*dt;cpv[i*3+1]+=cvv[i][1]*dt;cpv[i*3+2]+=cvv[i][2]*dt;if(cpv[i*3+1]<0.2){cpv[i*3+1]=16+Math.random()*10;cpv[i*3]=(Math.random()-0.5)*44;cpv[i*3+2]=(Math.random()-0.5)*70;}}
