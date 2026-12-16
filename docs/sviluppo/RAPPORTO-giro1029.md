@@ -171,3 +171,10 @@ Suolo invisibile alla quota del piano scoperto (5,4, dentro il gruppo del pullma
 **Correzione** (src/16, `_g1029r` + `_chioma1029`): chiome mosse (ogni vertice spostato in modo stabile, niente crepe) con normali dal centro, quindi morbide; abeti a 14 spicchi su 3 piani invece di 8 a faccia piatta; verdi portati a lineare. Stessi 46 alberi e stesse InstancedMesh: nessuna chiamata di disegno in più; latifoglie restano a 240 vertici per chioma (provato il dettaglio 2 da 960: non serve, alleggerito).
 **Misura:** saturazione del verde nella fascia degli alberi 0,517 contro 0,307 di prima. Foto `ritiro-alberi-prima-dopo.jpg` (sopra prima).
 **Guardiano** `npm run ritiro-1029` (verde + rosso `__CPM_NO_G1029R`). Verdi anche ritiro-489, ritiro-701.
+
+## Pezzo 13 — memoria della parata: trame dei tifosi
+
+**Misura** (scena della parata, texture in scena): le mappe più pesanti erano 50 immagini 512×512 (13,1 Mpx) per i 72 tifosi in tuta. Ogni coppia maglia/pantaloni fa la sua trama ricolorata (maglia, gambe, più la maschera della pelle); i pantaloni erano sorteggiati a parte dalla maglia, quindi le coppie erano ~20. Le 4 trame dei capelli a 2048 (16,8 Mpx) sono la voce più grande dopo questa, ma contengono anche il viso: non le ho toccate per non perdere dettaglio nei primi piani.
+**Correzione** (src/16, `_g1029k`): pantaloni legati al colore della maglia. Restano 6 combinazioni di colori sulla folla.
+**Dopo:** trame 512 dei tifosi 40 → 12 (guardiano), mappe 512 in scena 13,1 → 5,8 Mpx, texture in scena 110 → 82 (circa 29 MB in meno di memoria grafica, ~39 MB con i mipmap). Verdi parata-705, parata-969.
+**Guardiano** `npm run tifosi-1029` (verde + rosso `__CPM_NO_G1029K`).
