@@ -21,6 +21,9 @@ Aggiunta alla griglia mobile la misura «bersagli sotto 44 px» (`R.piccoli` in 
 ## Lotto 3 — Stagione · Coppe (stato vuoto «Nessuna coppa in corso»)
 Occhio da designer: tre paragrafi grigi da 12 px in riquadri piatti con emoji minuscola, senza gerarchia e senza il «quando» a colpo d'occhio. Ora (componente `AnteprimaSezione`, src/11): riquadro con bordo, emoji in tessera 40 px, titolo 13 px, **chip «quando»** (Sett. 9·19·28·35 · Sett. 5-15 + eliminazione · Da sett. 20), testo 12 px con più aria. Stesso componente per l'anteprima delle coppe da Primavera/U18. Foto: `docs/collaudo-grafico/g1030/lotto3-coppe-prima-dopo.png`. Guardiano statico `npm run anteprima-1030` (verde + rosso `__CPM_NO_G1030B`), in MAPPA su src/. Griglia dopo: overflow 0, contrasto 0/2006, sotto 10 px 0. design-system, save-compat, mappa-unica verdi. Memoria/fluidità: solo markup statico, nessun lavoro per fotogramma; non misurato a parte.
 
+## Lotto 4 — Ufficio · Staff privato
+Ogni membro dello staff era una riga con filetto, con l'icona isolata al centro lontano dal titolo. Ora è un riquadro (fondo surface2, bordo, bordo oro se attivo), icona allineata al titolo; la larghezza del testo resta invariata (il primo tentativo con tessera da 36 px stringeva la colonna e l'ho scartato). Foto: `docs/collaudo-grafico/g1030/lotto4-ufficio-prima-dopo.png`. Verdi: design-system, livello-79, trainer-288, acquisti-281, patrimonio-303, griglia (overflow 0, contrasto 0/2006). Guardiano: `anteprima-1030` esteso (verde + rosso). Non ho toccato la logica dello staff.
+
 ## Aperto
 - «Giornata 99 di 1» nella Prepartita: probabile artefatto della giornata iniettata dalla sonda, da verificare nel gioco vero.
 - Contrasto sui fondi a gradiente (ESCLUSI dalla griglia: 16 nodi nel Profilo, 18 nella Nazionale, 9 in Classifica): serve una misura a pixel, non l'ho ancora fatta.
