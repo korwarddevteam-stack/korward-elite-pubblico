@@ -21,3 +21,6 @@ Il lavoro è metodico ma lungo (circa 40 s-30 min ciascuno). Non posso confermar
 Dopo il clone di `korward-elite-asset` accanto al pubblico, `asset-prendi` mette a posto 116 file e i guardiani 3D girano.
 - `autografi-991`: **rosso vero, riprodotto** (2 giri: 55 e 14 guasti). Nella scena della fila gli autografi i bambini hanno la testa a 1,70-1,72 m contro 1,76-1,77 dell'eroe (il guardiano chiede ≤ 0,68 × eroe) e in foto ricordo alti a schermo 0,30 contro 0,30; il testimone dice `fila:false`. Non so se il difetto è nei bambini (scala non applicata) o nella misura: **non posso confermarlo**. Voce nuova: «autografi-991: i bambini della fila alti quanto l'eroe, da rimisurare» (Opus, 3D).
 - Non rigirati per tempo: tuffo-740, muro-735, portiere-702, tiri-726, festa-882, spogliatoio-879, gesti-sguardi-992, gira-1003.
+
+## Correzione: autografi-991 ritirato (16/12)
+La nota qui sopra («rosso vero») è superata: Antonio ha tolto bambini e fila e il giro 1023 (7.999.364) ha rifatto la scena con 8 tifosi adulti; il guardiano 991 misurava una scena che non c'è più. Ritirato (file, script npm, voce nella MAPPA); la scena resta coperta da `autografi-1023`. **Nessuna voce nuova.** `mappa-unica` è rosso anche prima di questa modifica («la mirata perde 351 guardiani»), non per questo cambio: non l'ho toccato.
