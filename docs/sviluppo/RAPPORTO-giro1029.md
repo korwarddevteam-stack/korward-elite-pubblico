@@ -75,3 +75,15 @@ corsa, non questa.
 **Misura dopo.** Aggiornamenti saltati 78-80%; chiamate di disegno nel censimento 314 → 239; fps banco 8,3 contro 7,2 nell'ultima passata (6,5 contro 5,8 in una precedente: sul banco software gli fps oscillano, non li giudico). Foto: `parata-controllo.jpg` (stessa pagina, regola accesa e poi spenta: i tifosi in quadro si muovono in entrambi; la camera della parata si sposta in fretta, quindi le inquadrature non coincidono).
 
 **Controlli.** `parata-1029` verde + rosso (nuovo, riga src/16 della MAPPA) · `parata-705` verde (eroe sul tetto, coppa nelle mani, 72 tifosi, 5 esultanze) · `parata-969` verde (1069 tifosi della banda, 175 visibili da vicino) · `mappa-unica` verde.
+
+## Autografi — verificati, nessun pezzo nuovo
+
+Dopo il pezzo 1 le mappe in scena scendono da 43 a 22 Mpx (censimento rifatto: 125 texture vive, 103 chiamate). Le «pose uguali» del censimento sono il banco: misurate le azioni dei mixer, ogni tifoso suona la sua clip (otto clip diverse, peso 1), ma a 6 fotogrammi al secondo il passo è tagliato a 0,05 s e in 1,5 s di parete la clip avanza di 0,3 s, quindi le foto colgono tutti nello stesso istante dell'applauso. Sul telefono il tempo scorre intero. Nessuna correzione.
+
+## Pezzo 4 — firma: il primo piano della mano
+
+**Prima.** Nel primo piano la camera stava a 0,40-0,58 m dalla mano: la mano riempiva lo schermo e si vedevano i poligoni, le dita storte e la penna che attraversava le dita (direzione fissa, non legata alla mano).
+
+**Correzione (src/16, `FirmaStage1019`).** Camera del primo piano più lontana (0,82-1,06 m: mano, foglio e firma nello stesso quadro); la penna sale dalla punta sul foglio al pizzico fra le punte di pollice e indice e piega verso l'incavo della mano, quindi la mano la tiene. Rosso `__CPM_NO_G1029M`, testimone `__CPM_F1029M`.
+
+**Controlli.** `firma-1029` verde + rosso (nuovo, riga src/16: penna che segue la mano, camera ≥ 0,75 m, inchiostro sul foglio, zero errori; rosso camera 0,40 m) · `firma-1019` verde · `mappa-unica` verde. Foto `firma-prima-dopo.jpg`.

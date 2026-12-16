@@ -8941,6 +8941,9 @@ function _presa1019(av,l,k){try{const T=THREE,nb=av.userData.nb1019;if(!nb)retur
   for(const d in ANG)for(let i=1;i<=3;i++){const b=nb[d+'_0'+i+'_'+l];if(!b)continue;b.parent.updateMatrixWorld(true);b.getWorldQuaternion(bw);b.parent.getWorldQuaternion(pw);
     q.setFromAxisAngle(ax,ANG[d][i-1]*k);b.quaternion.copy(pw.invert().multiply(q).multiply(bw)).normalize();b.updateMatrixWorld(true);}
   try{const s=window.__CPM_F1019;if(s){const t3=new T.Vector3();nb['index_03_'+l].getWorldPosition(t3);s.presa={n:(s.presa&&s.presa.n||0)+1,punta:t3.distanceTo(h).toFixed(3),e:[e.x,e.y,e.z].map(x=>+x.toFixed(2))};}}catch(_e){}}catch(_e){try{window.__CPM_F1019.presaErr=String(_e.message);}catch(_e2){}}}
+/* [giro 1029 · PO-1219] primo piano della firma credibile: camera piu' lontana (la mano non riempie lo schermo: a quella distanza si vedevano i poligoni e le dita storte) e penna tenuta fra pollice e indice. Rosso __CPM_NO_G1029M. */
+function _g1029m(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029M);}catch(_e){return true;}}
+let _v1029m=null;
 function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroNum=0,onNero=null,onFase=null}){
   const ref=React.useRef(null);
   React.useEffect(()=>{
@@ -9046,7 +9049,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
     const lamp=new T.PointLight(0xffd8a0,0.35,2.5);lamp.position.set(-0.72,DY+0.3,-0.2);scene.add(lamp);
     const lampo=new T.PointLight(0xffffff,0,12);scene.add(lampo);
     /* ── le inquadrature ── */
-    const SH={largo:{p:[2.7,1.75,2.4],p2:[2.45,1.65,2.15],g:[0,0.92,0]},primo:{p:[0.66,1.1,-0.02],p2:[0.6,1.06,0.02],g:[0.22,0.8,0.27]},foto:{p:[0,1.42,3.4],p2:[0,1.4,3.15],g:[0,1.25,0.9]}};
+    const SH={largo:{p:[2.7,1.75,2.4],p2:[2.45,1.65,2.15],g:[0,0.92,0]},primo:_g1029m()?{p:[1.0,1.42,-0.18],p2:[0.92,1.34,-0.1],g:[0.22,0.8,0.27]}:{p:[0.66,1.1,-0.02],p2:[0.6,1.06,0.02],g:[0.22,0.8,0.27]},foto:{p:[0,1.42,3.4],p2:[0,1.4,3.15],g:[0,1.25,0.9]}};
     const setCam=(k,e)=>{const s=SH[k];cam.position.set(s.p[0]+(s.p2[0]-s.p[0])*e,s.p[1]+(s.p2[1]-s.p[1])*e,s.p[2]+(s.p2[2]-s.p[2])*e);cam.lookAt(s.g[0],s.g[1],s.g[2]);};
     setCam('largo',0);stato.stanza=true;
     /* ── i corpi ── */
@@ -9156,7 +9159,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
         else{E0.sg(1,hP);P0.sg(1,hE);}}catch(_e){}}
       /* la penna fra pollice e indice, la punta sul foglio; l'inchiostro resta dove la punta tocca */
       if(E0&&E0.B&&fase>=1&&fase<=3&&penna.visible){try{E0.B.index_03_r.getWorldPosition(tip);E0.B.thumb_03_r.getWorldPosition(dirP);tip.lerp(dirP,0.4);tip.z-=0.025;
-        const sopra=(E0.lift||0)+(k1019()>=1||k1019()<=0?0.02:0);tip.y=DY+0.0085+sopra;dirP.set(0.25,0.85,0.5).normalize();penna.position.copy(tip);_q.setFromUnitVectors(UP,dirP);penna.quaternion.copy(_q);
+        const sopra=(E0.lift||0)+(k1019()>=1||k1019()<=0?0.02:0);tip.y=DY+0.0085+sopra;if(_g1029m()){/* [giro 1029 · PO-1219] la penna sale dalla punta sul foglio al pizzico fra le punte di pollice e indice e piega verso l'incavo della mano, cosi' la mano la tiene invece di starle accanto (prima: direzione fissa, la penna attraversava le dita) */const V=_v1029m||(_v1029m=[new T.Vector3(),new T.Vector3(),new T.Vector3()]);E0.B.index_03_r.getWorldPosition(V[0]);E0.B.thumb_03_r.getWorldPosition(V[1]);V[0].lerp(V[1],0.5);/* il pizzico: fra le punte di pollice e indice */E0.B.index_01_r.getWorldPosition(V[1]);E0.B.thumb_02_r.getWorldPosition(V[2]);V[1].lerp(V[2],0.5).sub(V[0]);/* dal pizzico all'incavo della mano */dirP.copy(V[0]).sub(tip);if(dirP.lengthSq()>1e-6)dirP.normalize();if(V[1].lengthSq()>1e-6)dirP.addScaledVector(V[1].normalize(),0.7);if(dirP.lengthSq()>1e-6)dirP.normalize();else dirP.set(0.25,0.85,0.5).normalize();try{const w=window.__CPM_F1029M||(window.__CPM_F1029M={n:0,ang:0});w.n++;w.ang=Math.max(w.ang,+(Math.acos(Math.max(-1,Math.min(1,dirP.y)))*57.3).toFixed(1));}catch(_e){}}else dirP.set(0.25,0.85,0.5).normalize();penna.position.copy(tip);_q.setFromUnitVectors(UP,dirP);penna.quaternion.copy(_q);
         const kf=(el-TEMPI1019.firma[0])/(TEMPI1019.firma[1]-TEMPI1019.firma[0]);
         if(kf>0&&kf<1&&sopra<0.002){const lo=foglio.worldToLocal(tip.clone());const cx=(lo.x/0.21+0.5)*CW,cy=(0.5-lo.y/0.28)*CH;
           if(inkPrec){gC.strokeStyle="#16214f";gC.lineWidth=2.2;gC.lineCap="round";gC.beginPath();gC.moveTo(inkPrec[0],inkPrec[1]);gC.lineTo(cx,cy);gC.stroke();texC.needsUpdate=true;stato.inchiostro++;}inkPrec=[cx,cy];}else inkPrec=null;}catch(_e){}}
