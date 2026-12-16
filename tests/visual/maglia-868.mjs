@@ -92,7 +92,10 @@ async function scena(b, port, rosso, opz = {}) {
     if (opz.campione && !opz.no874) {
       const wI = await misura(0.6, null);
       R.num.incontro = wI ? `eroe x ${wI.cx} · avv x ${wI.ox}` : null;
-      if (!wI || !(Math.abs(wI.cx + 0.35) <= 0.05) || !(wI.ox >= 1.2)) no(`G: all'incontro non e' lui che viene da te (${R.num.incontro})`);
+      /* [giro 1031 PO-1221, Antonio 16/12 09:15 «devono stare fermi con i piedi»] dal giro 1031 nessuno cammina nella scena: il giovane e' gia'
+         davanti a te (0,62 u) e la maglia «chiesta» la dicono la fascia e la parete (controlli G qui sopra e sotto). Senza 1031 vale la camminata del 874. */
+      if (!wI) no(`G: incontro non misurato`);
+      else if (opz.no1031 ? !(Math.abs(wI.cx + 0.35) <= 0.05 && wI.ox >= 1.2) : !(Math.abs(wI.cx + 0.31) <= 0.03 && Math.abs(wI.ox - 0.31) <= 0.03)) no(`G: all'incontro ${opz.no1031 ? "non e' lui che viene da te" : 'i due non sono fermi al loro posto (giro 1031)'} (${R.num.incontro})`);
     }
     const wM = await misura(2.0, opz.tag === 'rosso874' ? null : 'mano' + tag);
     if (process.env.CPM_DUMP) console.log("OSSA", JSON.stringify(wM && wM.ossa));
