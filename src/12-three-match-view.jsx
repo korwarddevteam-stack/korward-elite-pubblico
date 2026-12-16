@@ -842,9 +842,18 @@ function cgCapelli142(visual,appearance){try{if(!visual||typeof THREE==='undefin
   const _fila1029=_g1029?{_attese1029:[applica]}:null;if(_fila1029)_cgCapTex142.set(variant,_fila1029);
   new THREE.TextureLoader().load(urlTesta233(variant),lt=>{lt.flipY=false;lt.needsUpdate=true;lt._ok142=true;_cgCapTex142.set(variant,lt);if(_fila1029)_fila1029._attese1029.forEach(f=>{try{f(lt);}catch(_e){}});else applica(lt);},undefined,()=>{if(_fila1029&&_cgCapTex142.get(variant)===_fila1029)_cgCapTex142.delete(variant);});
   visual.userData.cpmNativeHair={variant,applied:0,pending:true};return variant;}catch(_e){return null;}}
+/* [giro 1029 PO-1219 «prestazioni e memoria»] uno scheletro per corpo: SkeletonUtils.clone da' a ciascuna delle 7 maglie con pelle di un corpo CGTrader
+   il SUO Skeleton, con le stesse 75 ossa e le stesse matrici inverse. Ogni Skeleton ricalcola 75 matrici a fotogramma e carica la sua trama delle ossa:
+   nella parata 560 scheletri per 80 corpi. Le maglie dello stesso corpo con ossa identiche condividono ora il primo Skeleton (la bindMatrix resta
+   della maglia). Rosso __CPM_NO_G1029Q */
+function _g1029q(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029Q);}catch(_e){return true;}}
+function _unoScheletro1029(av){try{if(!_g1029q())return 0;const sk=[];let n=0;av.traverse(o=>{if(!o.isSkinnedMesh||!o.skeleton)return;
+    const s=o.skeleton,c=sk.find(x=>x!==s&&x.bones.length===s.bones.length&&x.bones.every((b,i)=>b===s.bones[i])&&x.boneInverses.every((m,i)=>m.equals(s.boneInverses[i])));
+    if(c){o.skeleton=c;n++;}else sk.push(s);});
+  try{window.__CPM_SK1029=(window.__CPM_SK1029||0)+n;}catch(_e){}return n;}catch(_e){return 0;}}
 function corpoCG23(pkg,{shirt,shorts,socks,shoes,altezza}){try{
   if(!pkg||!pkg.scene||!(THREE.SkeletonUtils&&THREE.SkeletonUtils.clone))return null;
-  const av=THREE.SkeletonUtils.clone(pkg.scene);av.updateMatrixWorld(true);
+  const av=THREE.SkeletonUtils.clone(pkg.scene);_unoScheletro1029(av);av.updateMatrixWorld(true);
   let lo=Infinity,hi=-Infinity;const v=new THREE.Vector3();av.traverse(b=>{if(!b.isBone)return;b.getWorldPosition(v);lo=Math.min(lo,v.y);hi=Math.max(hi,v.y);});
   const hh=(hi-lo)>0.5?(hi-lo):1.8;av.scale.setScalar((altezza||1.82)/hh);av.updateMatrixWorld(true);av.userData.alt431={h:altezza||1.82};/* [giro 431] statura dichiarata (testimone) */
   const col={HyperShirt:shirt,HyperShorts:shorts,HyperSocks:socks||shirt,HyperBoots:shoes||'#15161a'};
