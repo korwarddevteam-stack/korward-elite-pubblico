@@ -76118,8 +76118,59 @@ const getThisWeekMatchday=()=>{
         </div>);})}
       {aperte>0&&!fine&&<div style={{fontSize:FS.caption,color:TH.muted,marginTop:4}}>Se fai scorrere le ore, un'offerta oltre la sua scadenza decade.</div>}
     </Modal>);};
+  const _g1037=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1037);
+  /* [giro 1037 · PO-1233, Antonio 16/12 «Sta roba e' nascosta, me ne sono accorto per caso»] le storie che chiedono una scelta o si leggono (la saga a puntate, il capitolo dell'eta') stavano in fondo alla Home, chiuse in fisarmonica. Ora salgono nel blocco «Da decidere», aperte e con il segno «Nuova». */
+  _sc199.serie=tab==="dashboard"&&_g1037()&&(()=>{
+        const sv=serialView(player);if(!sv)return null;
+        return(
+        <Card momentoAperto={_g1037()} momento={`${sv.e||"🌱"} ${sv.lab||"La saga"}`} momentoInk={_n30("#fff",undefined)} momentoNota={`capitolo ${sv.ep+1} di ${sv.tot||4}`} /* [G10 · 7.964] fisarmonica */ style={{marginBottom:8,padding:"7px 12px",background:_n30("linear-gradient(150deg,#12101f,#1b1730)",TH.card),border:_n30("1px solid #4c3f7a","1px solid "+TH.cardBorder)}}>
+          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:7}}>
+            <div style={{flex:1,minWidth:0}}>{(typeof window!=='undefined'&&window.__CPM_NO_G1037)?<span style={{fontSize:FS.caption,color:_n30("#c4b5fd",semTesto945("#c4b5fd")),textTransform:"uppercase",letterSpacing:2}}>{sv.lab}</span>:null}</div>{/* [giro 1037 PO-1233] il titolo della saga e' gia' quello del riquadro: non si ripete (rosso __CPM_NO_G1037) */}
+            <div style={{display:"flex",gap:4,flexShrink:0}}>{Array.from({length:sv.tot}).map((_,i)=>(
+              <span key={i} style={{width:i===sv.ep?14:6,height:6,borderRadius:RAD.pill,background:i<=sv.ep?"#a78bfa":"#3b3358",transition:"width .2s"}}/>))}</div>
+          </div>
+          <div style={{fontSize:FS.caption,color:_n30("#8b7fb8",semTesto945("#8b7fb8")),fontWeight:700,marginBottom:6}}>PUNTATA {sv.ep+1} DI {sv.tot}</div>
+          <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
+            <span style={{fontSize:FS.title,lineHeight:1}}>{sv.e}</span>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontSize:FS.body,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{sv.t}</div>
+              <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.78)",TH.muted),lineHeight:1.55}}>{sv.d}</div>
+            </div>
+          </div>
+          <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+            {sv.choices.map((c,i)=>(
+              <Btn key={i} v={i===0?"outline":"ghost"} style={{flex:"1 1 46%"}} onClick={()=>setPlayer(p=>{
+                const _ch=[...((p.serial&&p.serial.ch)||[]),c.c];
+                const _fin=sv.last;
+                return{...p,...c.fx(p),
+                  serial:_fin?null:{k:sv.k,ep:sv.ep+1,s:p.season||1,w:p.week||1,ch:_ch,club:(p.club&&p.club.id)||""},
+                  ...(_fin?{serialDone:{...(p.serialDone||{}),[sv.k]:p.season||1},serialSeenSeason:p.season||1}:{}),
+                  diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:sv.e,headline:sv.t,body:sv.d.slice(0,180),color:_n30("#a78bfa",semTesto945("#a78bfa"))}]),
+                  log:[`${sv.e} ${sv.lab} — ${sv.t}`,...(p.log||[])].slice(0,60)};
+              })}>{c.l}</Btn>
+            ))}
+          </div>
+        </Card>);})();
+  _sc199.fase=tab==="dashboard"&&_g1037()&&(()=>{
+        const pa=phaseArc(player);if(!pa)return null;
+        const _lab=pa.f==="esordiente"?"I primi passi":pa.f==="titolare"?"Nel pieno della carriera":"L'ultimo tratto";/* [7.999.49 parte A] maiuscole all'italiana (l'occhiello e' gia' maiuscolo da CSS) */
+        return(
+        <Card momentoAperto={_g1037()} momento={pa.t||_lab} momentoInk={_n30("#fff",undefined)} /* [7.999.49 parte A] tolta la nota «NEL PIENO»: ripeteva la fase senza riferimento */ /* [G10 · 7.964] fisarmonica */ style={{marginBottom:8,padding:"13px 15px",background:_n30("linear-gradient(150deg,#1a1410,#241a12)",TH.card),border:_n30("1px solid #6b5233","1px solid "+TH.cardBorder)}}>
+          <div style={{fontSize:FS.caption,color:_n30("#fbbf24",semTesto945("#fbbf24")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>⏳ {_lab}</div>
+          <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
+            <span style={{fontSize:FS.title,lineHeight:1}}>{pa.e}</span>
+            <div style={{flex:1,minWidth:0}}>
+              {!(dup068On()&&pa.t)&&<div style={{fontSize:FS.small,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{pa.t}</div>}{/* [7.999.173 PO-066 giro 68] pa.t e' gia' il titolo della fisarmonica */}
+              <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.76)",TH.muted),lineHeight:1.55}}>{pa.d}</div>
+            </div>
+          </div>
+          <Btn v="ghost" fw onClick={()=>setPlayer(p=>({...p,...pa.fx(p),
+            phaseSeen:{...(p.phaseSeen||{}),[pa.k]:p.season||1},phaseSeenSeason:p.season||1,
+            diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:pa.e,headline:pa.t,body:pa.d.slice(0,180),color:_n30("#fbbf24",semTesto945("#fbbf24"))}]),
+            log:[`${pa.e} ${pa.t}`,...(p.log||[])].slice(0,60)}))}>Continua →</Btn>
+        </Card>);})();
   const _sc199ok={saga:(()=>{const sg=player.transferSaga;if(!sg||sg.delivered||sg.season!==(player.season||1))return false;const d=(player.week||1)-(sg.week||1);return (d===1&&!sg.tone)||d>=2;})(),
-    shooting:true,riconquista:true,allenamento:true,rinnovo:true,sponsor:true,patto:true,promessa:true/* [giro 875] */};
+    shooting:true,riconquista:true,allenamento:true,rinnovo:true,sponsor:true,patto:true,promessa:true/* [giro 875] */,serie:true,fase:true/* [giro 1037] */};
   const _sc199N=Object.keys(_sc199ok).filter(k=>_sc199ok[k]&&_sc199[k]);
   /* [giro 335 · PO-615] «Sei svincolato» + «Da decidere» come un pezzo solo: col verde sta SOPRA il tasto principale, col rosso
      __CPM_NO_G335 dove l'aveva messo il giro 198/199 (sotto il tasto). _cimaN335 = c'e' qualcosa sopra il tasto. */
@@ -76141,7 +76192,7 @@ const getThisWeekMatchday=()=>{
             <span style={{...fsTV(FS.caption,FW.bold),letterSpacing:"0.12em",textTransform:"uppercase",color:TINTE.oro}}>⚡ Da decidere</span>
             <span className="cpm-num" style={{...fsTV(FS.caption,FW.bold),minWidth:20,textAlign:"center",padding:"1px 6px",borderRadius:RAD.pill,background:TINTE.oro,color:TINTE.bg}}>{_sc199N.length}</span>
           </div>
-          {_sc199N.map(k=>(<div key={k} data-cpm={"scelta199-"+k}>{_sc199[k]}</div>))}
+          {_sc199N.map(k=>(<div key={k} data-cpm={"scelta199-"+k}>{(k==="serie"||k==="fase")&&<div data-cpm="nuova1037" style={{display:"inline-block",marginBottom:4,...fsTV(FS.caption,FW.bold),letterSpacing:"0.1em",textTransform:"uppercase",padding:"1px 8px",borderRadius:RAD.pill,background:TINTE.oro,color:TINTE.bg}}>✨ Nuova storia</div>}{_sc199[k]}</div>))}
         </section>
       )}
   </>);
@@ -78442,24 +78493,7 @@ const getThisWeekMatchday=()=>{
           </div>
         </Card>);})()}
       {/* [7.271.0 P3] IL CAPITOLO DELLA TUA ETÀ — esordiente · titolare · veterano */}
-      {tab==="dashboard"&&(()=>{
-        const pa=phaseArc(player);if(!pa)return null;
-        const _lab=pa.f==="esordiente"?"I primi passi":pa.f==="titolare"?"Nel pieno della carriera":"L'ultimo tratto";/* [7.999.49 parte A] maiuscole all'italiana (l'occhiello e' gia' maiuscolo da CSS) */
-        return(
-        <Card momento={pa.t||_lab} momentoInk={_n30("#fff",undefined)} /* [7.999.49 parte A] tolta la nota «NEL PIENO»: ripeteva la fase senza riferimento */ /* [G10 · 7.964] fisarmonica */ style={{marginBottom:8,padding:"13px 15px",background:_n30("linear-gradient(150deg,#1a1410,#241a12)",TH.card),border:_n30("1px solid #6b5233","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30("#fbbf24",semTesto945("#fbbf24")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>⏳ {_lab}</div>
-          <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
-            <span style={{fontSize:FS.title,lineHeight:1}}>{pa.e}</span>
-            <div style={{flex:1,minWidth:0}}>
-              {!(dup068On()&&pa.t)&&<div style={{fontSize:FS.small,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{pa.t}</div>}{/* [7.999.173 PO-066 giro 68] pa.t e' gia' il titolo della fisarmonica */}
-              <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.76)",TH.muted),lineHeight:1.55}}>{pa.d}</div>
-            </div>
-          </div>
-          <Btn v="ghost" fw onClick={()=>setPlayer(p=>({...p,...pa.fx(p),
-            phaseSeen:{...(p.phaseSeen||{}),[pa.k]:p.season||1},phaseSeenSeason:p.season||1,
-            diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:pa.e,headline:pa.t,body:pa.d.slice(0,180),color:_n30("#fbbf24",semTesto945("#fbbf24"))}]),
-            log:[`${pa.e} ${pa.t}`,...(p.log||[])].slice(0,60)}))}>Continua →</Btn>
-        </Card>);})()}
+      {(!_g1037()||!_sc199ok.fase)&&_sc199.fase}{/* [giro 1037 PO-1233] idem per il capitolo dell'eta' (rosso __CPM_NO_G1037) */}
       {/* [7.270.0 P2] IL MONDO TI ATTRAVERSA — rivale, ex compagni, ex club, CT */}
       {tab==="dashboard"&&(()=>{
         const wt=worldTouch(player);if(!wt)return null;
@@ -78492,37 +78526,7 @@ const getThisWeekMatchday=()=>{
           })}>{bene?"Una stretta di mano →":"Prendere nota →"}</Btn>
         </Card>);})()}
       {/* [7.269.0 P1] LA SERIE A PUNTATE — un arco alla volta, con scelte che si compongono */}
-      {tab==="dashboard"&&(()=>{
-        const sv=serialView(player);if(!sv)return null;
-        return(
-        <Card momento={`${sv.e||"🌱"} ${sv.lab||"La saga"}`} momentoInk={_n30("#fff",undefined)} momentoNota={`capitolo ${sv.ep+1} di ${sv.tot||4}`} /* [G10 · 7.964] fisarmonica */ style={{marginBottom:8,padding:"7px 12px",background:_n30("linear-gradient(150deg,#12101f,#1b1730)",TH.card),border:_n30("1px solid #4c3f7a","1px solid "+TH.cardBorder)}}>
-          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:7}}>
-            <div style={{fontSize:FS.caption,color:_n30("#c4b5fd",semTesto945("#c4b5fd")),textTransform:"uppercase",letterSpacing:2,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{sv.lab}</div>
-            <div style={{display:"flex",gap:4,flexShrink:0}}>{Array.from({length:sv.tot}).map((_,i)=>(
-              <span key={i} style={{width:i===sv.ep?14:6,height:6,borderRadius:RAD.pill,background:i<=sv.ep?"#a78bfa":"#3b3358",transition:"width .2s"}}/>))}</div>
-          </div>
-          <div style={{fontSize:FS.caption,color:_n30("#8b7fb8",semTesto945("#8b7fb8")),fontWeight:700,marginBottom:6}}>PUNTATA {sv.ep+1} DI {sv.tot}</div>
-          <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
-            <span style={{fontSize:FS.title,lineHeight:1}}>{sv.e}</span>
-            <div style={{flex:1,minWidth:0}}>
-              <div style={{fontSize:FS.body,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{sv.t}</div>
-              <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.78)",TH.muted),lineHeight:1.55}}>{sv.d}</div>
-            </div>
-          </div>
-          <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-            {sv.choices.map((c,i)=>(
-              <Btn key={i} v={i===0?"outline":"ghost"} style={{flex:"1 1 46%"}} onClick={()=>setPlayer(p=>{
-                const _ch=[...((p.serial&&p.serial.ch)||[]),c.c];
-                const _fin=sv.last;
-                return{...p,...c.fx(p),
-                  serial:_fin?null:{k:sv.k,ep:sv.ep+1,s:p.season||1,w:p.week||1,ch:_ch,club:(p.club&&p.club.id)||""},
-                  ...(_fin?{serialDone:{...(p.serialDone||{}),[sv.k]:p.season||1},serialSeenSeason:p.season||1}:{}),
-                  diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:sv.e,headline:sv.t,body:sv.d.slice(0,180),color:_n30("#a78bfa",semTesto945("#a78bfa"))}]),
-                  log:[`${sv.e} ${sv.lab} — ${sv.t}`,...(p.log||[])].slice(0,60)};
-              })}>{c.l}</Btn>
-            ))}
-          </div>
-        </Card>);})()}
+      {(!_g1037()||!_sc199ok.serie)&&_sc199.serie}{/* [giro 1037 PO-1233] con la scelta aperta la saga sale nel blocco «Da decidere» in cima (rosso __CPM_NO_G1037: resta qui, chiusa) */}
       {/* [7.30.0 ONDA 5 — §S8] PANCHINA COME GAMEPLAY — l'arco della riconquista */}
       {(!_g199()||!_sc199ok.riconquista)&&_sc199.riconquista}{/* [giro 199 · PO-408] con la scelta aperta questo riquadro sale nel blocco «Da decidere» in cima alla Home (rosso __CPM_NO_G199: resta qui) */}
       {/* [7.30.0 ONDA 5 — §S15] LA SETTIMANA-TIPO — le eccezioni dell'allenamento */}
@@ -78689,7 +78693,7 @@ const getThisWeekMatchday=()=>{
         }catch(_e){}
         const _rows=_hi===0?[_tb[0],_rv]:[_rv,_tb[_hi]];
         return(
-        <Card momento="Duello capocannoniere" /* [7.971] fisarmonica (rilievo PO: «ci vorrebbe un po' di organizzazione, accordion») */ style={{marginBottom:8,padding:"9px 12px"}}>
+        <Card momento="Duello capocannoniere" momentoNota={(typeof window!=='undefined'&&window.__CPM_NO_G1037)?null:(_delta===0?"pari":_delta>0?"a -"+_delta:"a +"+(-_delta))} /* [7.971] fisarmonica (rilievo PO: «ci vorrebbe un po' di organizzazione, accordion») */ style={{marginBottom:8,padding:"9px 12px"}}>
           <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}>
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,flex:1}}>{dup068On()?null:"Duello capocannoniere"}</div>{/* [7.999.173 PO-066 giro 68] resta solo il segnale SORPASSO */}
             {_sorp&&<div style={{fontSize:FS.caption,background:"#16a34a",color:"#fff",borderRadius:RAD.sm,padding:"2px 8px",fontWeight:800}}>🔥 SORPASSO</div>}
