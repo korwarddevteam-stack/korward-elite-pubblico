@@ -35,6 +35,7 @@ if (cdp) { const { profile } = await cdp.send('Profiler.stop'); const by = new M
     const nd = profile.nodes.find(n => n.callFrame.functionName === process.env.CPM_RIGHE); await cdp.send('Debugger.enable'); const src = (await cdp.send('Debugger.getScriptSource', { scriptId: nd.callFrame.scriptId })).scriptSource.split('\n');
     for (const [l, k] of [...lt].sort((a, c) => c[1] - a[1]).slice(0, 14)) console.log(`  ${k} tick · riga ${l}: ${src[l - 1].trim().slice(0, 170)}`); }
   for (const [k, us] of [...m].sort((a, c) => c[1] - a[1]).slice(0, 25)) console.log(`${(100 * us / tot).toFixed(1).padStart(5)}%  ${(us / 1e3).toFixed(0).padStart(6)} ms  ${k}`); }
+console.log('T1035', JSON.stringify(await p.evaluate(() => window.__CPM_T1035 || null).catch(() => null))); /* [giro 1035] percorsi nuovi usati */
 console.log(`TOTALE lettura ${tL} ms · cottura ${tC} ms · errori pagina ${err.length}${err.length ? ' ' + err[0] : ''}`);
 const i = process.argv.indexOf('--json'); if (i > 0) fs.writeFileSync(process.argv[i + 1], JSON.stringify({ tL, tC, out }, null, 1));
 await b.close(); srv.close();

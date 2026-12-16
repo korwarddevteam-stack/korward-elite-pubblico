@@ -1,0 +1,46 @@
+name: Prove giro 1035 (alleggerire prima della produzione)
+# [giro 1035, PO-1227/1228/1229] Prove pesanti del giro su Actions (regola di progetto): profilo A/B col rosso, guardiani delle teste e memoria.
+# Solo misura, nessuna scrittura nel repo. Parte a mano o quando cambia QUESTO file su un ramo claude/**.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/giro-1035.yml']
+permissions:
+  contents: read
+jobs:
+  base:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        lavoro: [P-verde, P-rosso, difesa-1035, teste-1035, volti-gpu-590, volti-difesa-520, memoria-938]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze
+        working-directory: tests/visual
+        run: npm install --no-audit --no-fund
+      - name: Chromium
+        working-directory: tests/visual
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Misura
+        working-directory: tests/visual
+        run: |
+          case "${{ matrix.lavoro }}" in
+            P-verde) CPM_SEC=120 CPM_RIGHE=12 CPM_CHI=setSize,isTexture,readPixels,checkFramebufferStatus,difesa520,_cuoci470g,getImageData node profilo-partita-fluidita.mjs 2>&1 ;;
+            P-rosso) CPM_ROSSO=__CPM_NO_G1035+__CPM_NO_G1035T CPM_SEC=120 CPM_RIGHE=12 CPM_CHI=setSize,isTexture,readPixels,checkFramebufferStatus,difesa520,_cuoci470g,getImageData node profilo-partita-fluidita.mjs 2>&1 ;;
+            *) npm run "${{ matrix.lavoro }}" 2>&1 ;;
+          esac
