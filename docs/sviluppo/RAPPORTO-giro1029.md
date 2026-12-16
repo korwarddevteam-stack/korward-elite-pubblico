@@ -195,3 +195,10 @@ Suolo invisibile alla quota del piano scoperto (5,4, dentro il gruppo del pullma
 - Foto prima/dopo: `ombre-morbide-prima-dopo.jpg` (spot e autografi, prima a sinistra).
 - Guardiano `npm run ombre-morbide-1029` (verde + rosso `__CPM_NO_G1029S`), nella riga src/16 della MAPPA. Verdi anche `impegni-863`, `autografi-1023`, `ritiro-1029`, `mappa-unica`.
 - Misurato e lasciato: autografi resta la scena piu' pesante (22 Mpx), ma il peso sono le tre trame dei capelli a 2048 (contengono viso e collo, abbassarle sfocherebbe i volti) e le trame delle tute, gia' condivise per colore.
+
+## Pezzo 16 — fumogeni della parata
+
+- Difetto visto nel nuovo giro di foto (412 px, 9 s): i 4 fumogeni nei colori del club erano `Points` senza trama, cioe' quadrati pieni da 1,5: a schermo una colonna di blocchi rosa pixelati davanti al pullman.
+- Correzione (src/16, `_g1029n`, `_sbuffo1029`): trama a nuvola da 64 px condivisa dai quattro pennacchi (quattro gradienti radiali sovrapposti), sbuffi piu' grandi (3,2) e opacita' 0,6; nel ciclo il pennacchio si allarga salendo. Stessi 360 punti, una trama sola in piu' (16 kB).
+- Foto prima/dopo: `fumogeni-prima-dopo.jpg` (prima a sinistra).
+- Guardiano `npm run fumo-1029` (verde + rosso `__CPM_NO_G1029N`), nella riga src/16 della MAPPA. `parata-705` e `mappa-unica` verdi.
