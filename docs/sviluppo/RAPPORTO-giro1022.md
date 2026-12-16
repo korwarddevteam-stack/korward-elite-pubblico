@@ -161,3 +161,14 @@ Foto prima/dopo: `giri/giro1022/guanti-prima-dopo.jpg`.
 **Non girati / noti.** `guanti-201` è ROSSO anche sul codice di prima (quote per pezzo identiche col rosso 1022: 0,281 · 0,374 ·
 0,342 contro tetto 0,30): le braccia nude sono pezzi piccoli a sé, e lì la mano è più di un terzo delle facce. Il tetto era tarato
 sul corpo intero; da riguardare col treno (non abbassato né alzato qui). Gate e partita-vera lasciati al treno.
+
+## Pezzo 8 — il fallo dell'eroe si vede (difetto 3, rifilmato col teatro acceso)
+
+**Rifilmato** (seme 1234 h1, teatro e costruzione accesi): il contatto della scivolata ora si vede (l'eroe arriva sui piedi di
+Mitchell), ma il riquadro diceva «FALLO · Cartellino meritato» mentre l'avversario restava in piedi e ripartiva palla al piede.
+**Causa:** con chiave «foul» il descrittore difensivo (`resolveDefensiveOutcome`) era quello di un intervento qualunque; il 3D non
+sapeva del fallo. **Correzione:** src/15 manda al 3D `kind:"foul"`; src/12 lascia il pallone un passo avanti a chi lo aveva e quel
+corpo cade al contatto (inciampo → a terra → si rialza, i gesti della caduta 7.999.8) restando dove è stato toccato (canale
+`_vit1022`). Rosso `__CPM_NO_G1022H`. **Guardiano** `npm run fallo-1022`: verde 3/3 scene con caduta, spostamento a terra 0;
+rosso 0/3. Foto: `giri/giro1022/fallo-prima-dopo.jpg` (sopra prima, sotto dopo). test:logic verde, mappa-unica verde.
+Non girati: gate, partita-vera.
