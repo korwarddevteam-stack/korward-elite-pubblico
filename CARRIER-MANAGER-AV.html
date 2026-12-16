@@ -58474,6 +58474,7 @@ function _ombre1029(scene,suoli,K){if(!_g1029o()||typeof THREE==='undefined'||!s
     for(let j=i;j<lista.length;j++)lista[j].visible=false;
     try{if(typeof window!=='undefined')window.__CPM_OMB1029=st;}catch(_e){}}};}
 function _g1029k(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029K);}catch(_e){return true;}}
+function _g1029u(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029U);}catch(_e){return true;}}
 function _g1029g(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029G);}catch(_e){return true;}}
 function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
   /* [7.949 — DIFETTO MIO DELLA 7.948, GIA' SPEDITO E QUI CORRETTO.] La sostituzione che ha aggiunto
@@ -62400,7 +62401,17 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
         const tb=new T.Mesh(new T.PlaneGeometry(2.4,1.4,8,1),new T.MeshStandardMaterial({map:telaBandiera843(loro,loro2,i%4),side:T.DoubleSide,roughness:0.8}));tb.position.set(1.22,8.1,0);fg.add(tb);fg._tela=tb;scene.add(fg);bandiere.push(fg);}}}
     /* ── transenne lungo il marciapiede (con il varco dell'ingresso) ── */
     {const mB=new T.MeshStandardMaterial({color:0xaeb4bf,roughness:0.4,metalness:0.6});
-      for(let x=-60;x<=60;x+=2.4){if(Math.abs(x)<8)continue;const tr=new T.Group();tr.position.set(x,0,-10.2);
+      if(_g1029u()){/* [giro 1029 PO-1219] le transenne erano 44 gruppi da 11 scatole, ognuna con la sua geometria (484 geometrie, ~480 oggetti):
+          ora una transenna sola, fusa in una geometria, ripetuta con un InstancedMesh (1 geometria, 1 chiamata). Stessa forma e stessi posti. Rosso __CPM_NO_G1029U. */
+        const parti=[];const box=(w,h,d,x,y)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,0);parti.push(g);};
+        for(const y of [0.25,1.05])box(2.3,0.05,0.05,0,y);for(let k=0;k<7;k++)box(0.03,0.8,0.03,-1.05+k*0.35,0.65);for(const xx of [-1.1,1.1])box(0.06,1.1,0.5,xx,0.55);
+        const nV=parti.reduce((a,g)=>a+g.attributes.position.count,0),P=new Float32Array(nV*3),N=new Float32Array(nV*3),U=new Float32Array(nV*2);let o=0;
+        parti.forEach(g=>{P.set(g.attributes.position.array,o*3);N.set(g.attributes.normal.array,o*3);U.set(g.attributes.uv.array,o*2);o+=g.attributes.position.count;g.dispose();});
+        const gT=new T.BufferGeometry();gT.setAttribute('position',new T.BufferAttribute(P,3));gT.setAttribute('normal',new T.BufferAttribute(N,3));gT.setAttribute('uv',new T.BufferAttribute(U,2));
+        const xs=[];for(let x=-60;x<=60;x+=2.4){if(Math.abs(x)<8)continue;xs.push(x);}
+        const im=new T.InstancedMesh(gT,mB,xs.length),M4=new T.Matrix4();xs.forEach((x,i)=>{M4.makeTranslation(x,0,-10.2);im.setMatrixAt(i,M4);});im.instanceMatrix.needsUpdate=true;im.frustumCulled=false;scene.add(im);
+        try{window.__CPM_TR1029={transenne:xs.length,vertici:nV};}catch(_e){}}
+      else for(let x=-60;x<=60;x+=2.4){if(Math.abs(x)<8)continue;const tr=new T.Group();tr.position.set(x,0,-10.2);
         for(const y of [0.25,1.05]){const b=new T.Mesh(new T.BoxGeometry(2.3,0.05,0.05),mB);b.position.y=y;tr.add(b);}
         for(let k=0;k<7;k++){const s=new T.Mesh(new T.BoxGeometry(0.03,0.8,0.03),mB);s.position.set(-1.05+k*0.35,0.65,0);tr.add(s);}
         for(const xx of [-1.1,1.1]){const s=new T.Mesh(new T.BoxGeometry(0.06,1.1,0.5),mB);s.position.set(xx,0.55,0);tr.add(s);}scene.add(tr);}}
