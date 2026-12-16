@@ -238,6 +238,51 @@ const sponsorView=(p)=>{try{
   const f=fattoreSeguaci859(_sg859.n,t);/* [giro 859] l'offerta guarda il contatore: fra x0,8 e x1,5 */
   return{tier:t.k,e:t.e,label:t.n,brand,weekly:Math.round(weekly0*f),seg859:{n:_sg859.n,f,prima:pop<(t.min-shift)}};
 }catch(_e){return null;}};
+/* [giro 1016 · PO-1205, idea 3 del giro 1012 scelta da Antonio 15/12 «Il tuo scarpino (sponsor tecnico)»] LO SPONSOR DELLO SCARPINO
+   SONO TRE OFFERTE. Quando la fascia che si apre e' quella tecnica (le scarpe, popolarita' 55 o seguaci che la anticipano) al posto
+   dell'offerta unica arrivano i tre marchi della fascia (inventati, gia' passati dall'audit) con tre formule diverse, calcolate sul
+   compenso W che l'offerta unica avrebbe avuto:
+   · «soldi» — firma subito 20×W sul conto, poi W×0,5 a settimana;
+   · «gol»   — W×0,7 a settimana + W×0,6 per ogni gol della stagione (pagato dall'economia della settimana, tutti e tre i path);
+   · «prestigio» — W×0,85 a settimana + 6 punti di popolarita' alla firma.
+   Su una stagione da ~38 settimane valgono ~39W, ~27W+0,6W×gol, ~32W+popolarita': nessuna e' sempre la migliore. Un accordo firmato
+   resta per sempre (come gli altri sponsor). Il marchio di ogni formula e' seedato sul nome. Rosso __CPM_NO_G1016 = offerta unica di prima. */
+function _g1016(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1016);}
+const SCARPINO_FORMULE1016=[
+  {k:"soldi",e:"💰",l:"Soldi subito",d:"un assegno alla firma, poi un fisso più basso"},
+  {k:"gol",e:"⚽",l:"Bonus gol",d:"fisso più basso, ma ogni gol in stagione vale un premio"},
+  {k:"prestigio",e:"⭐",l:"Prestigio",d:"il marchio che fa immagine: meno soldi, più popolarità"}];
+function scarpinoOfferte1016(p){try{
+  if(!_g1016())return null;const sp=sponsorView(p);if(!sp||sp.tier!=="tecnico")return null;
+  const t=_SPON_TIERS.find(function(x){return x.k==="tecnico";});const W=sp.weekly;
+  const r=hashStr((p.name||"x")+"_scarpino1016")%3;
+  return SCARPINO_FORMULE1016.map(function(f,i){const brand=t.brands[(i+r)%t.brands.length];
+    const o={k:f.k,e:f.e,l:f.l,d:f.d,brand,tier:"tecnico",label:sp.label,W};
+    if(f.k==="soldi"){o.weekly=Math.round(W*0.5);o.firma=Math.round(W*20);}
+    else if(f.k==="gol"){o.weekly=Math.round(W*0.7);o.gol=Math.round(W*0.6);}
+    else{o.weekly=Math.round(W*0.85);o.pop=6;}
+    return o;});
+}catch(_e){return null;}}
+/* i campi da scrivere alla firma (p = giocatore corrente) */
+function firmaScarpino1016(p,k){const L=scarpinoOfferte1016(p);const o=L&&L.find(function(x){return x.k===k;});if(!o)return {};
+  const sn=p.season||1;
+  const ent={tier:"tecnico",brand:o.brand,weekly:o.weekly,season:sn,formula1016:o.k,...(o.gol?{gol1016:{eur:o.gol,s:sn,base:p.goals||0}}:{})};
+  const cosa=o.k==="soldi"?(o.firma.toLocaleString("it-IT")+"€ alla firma + "+o.weekly.toLocaleString("it-IT")+"€/settimana")
+    :o.k==="gol"?(o.weekly.toLocaleString("it-IT")+"€/settimana + "+o.gol.toLocaleString("it-IT")+"€ a gol")
+    :(o.weekly.toLocaleString("it-IT")+"€/settimana + "+o.pop+" di popolarità");
+  return {sponsors:[...(p.sponsors||[]),ent],
+    ...(o.firma?{bankBalance:(p.bankBalance||0)+o.firma}:{}),
+    ...(o.pop?{popularity:clamp((p.popularity||0)+o.pop,0,100)}:{}),
+    ledger:[...(p.ledger||[]),{t:"sponsor",who:o.brand,what:"scarpino «"+o.l+"»: "+cosa,season:sn,week:p.week||1,club:(p.club&&p.club.id)||""}].slice(-60),
+    log:["👟 Scarpino "+o.brand+" («"+o.l+"»): "+cosa+".",...(p.log||[])].slice(0,60)};}
+/* l'economia della settimana paga i gol nuovi della stagione: {eur, sponsors} oppure null */
+function bonusGol1016(p){try{
+  const a=p&&p.sponsors;if(!Array.isArray(a)||!a.some(function(s){return s&&s.gol1016;}))return null;
+  const sn=p.season||1,g=p.goals||0;let eur=0;
+  const out=a.map(function(s){if(!s||!s.gol1016)return s;const b=s.gol1016;const base=(b.s===sn)?(b.base||0):0;const n=Math.max(0,g-base);
+    if(b.s===sn&&n===0)return s;eur+=n*(b.eur||0);return {...s,gol1016:{...b,s:sn,base:g}};});
+  return {eur,sponsors:out};
+}catch(_e){return null;}}
 /* [giro 859 · PO-956 «I tuoi seguaci sui social», pezzo 2 di 2 — «gli sponsor guardano i seguaci nelle offerte»] le offerte di
    sponsor personale (le quattro fasce qui sopra, marchi inventati gia' passati dall'audit del copyright) leggono il contatore del
    giro 853. Due effetti, nient'altro: (1) ogni fascia ha i suoi «seguaci attesi» (quelli che il contatore darebbe a quella
