@@ -34,7 +34,7 @@ async function apri(save) {
   const page = await ctx.newPage();
   await installCdnRoutes(page);
   const errori = []; page.on('pageerror', e => errori.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = false; if (rosso) window.__CPM_NO_SQ222 = true;
+  await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = false; window.__CPM_NO_G728 = true; /* [giro 1033] la gara di coppa si inietta in una settimana libera = sosta; dal giro 728 spostaCoppa728 la sposterebbe: questa sonda giudica il voto/svincolato, non la collocazione della coppa (guardiano coppa-728) */ if (rosso) window.__CPM_NO_SQ222 = true;
     localStorage.setItem('cpm-v3', JSON.stringify(s)); }, { s: save, rosso: ROSSO });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 30000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 40000 });
