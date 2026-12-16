@@ -1,0 +1,38 @@
+// Guardiano giro 1029 (PO-1219, Antonio 16/12 20:18 «mostra le scene 3D solo dopo che i volti sono caricati»): nessun fotogramma VISIBILE
+// di una scena 3D fuori partita con un corpo la cui testa cotta (figurina) non e' ancora pronta. Pagina nuova per scena (volti mai cotti),
+// ufficio del mister (il caso di Antonio) e impegno. Verde: la tela si vela, 0 fotogrammi senza volto, poi la scena compare.
+// Rosso __CPM_NO_G1029V: fotogrammi con la faccia generica che poi cambia.
+import fs from 'node:fs';
+import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+process.env.CPM_CHROME = process.env.CPM_CHROME || '/opt/pw-browsers/chromium';
+const src = fs.readFileSync(new URL('./censimento-scene-1029.mjs', import.meta.url), 'utf8');
+const blocco = src.slice(src.indexOf('const CLUB'), src.indexOf('const scelte'));
+const { SCENE } = await import('data:text/javascript,' + encodeURIComponent(blocco + 'export { SCENE };'));
+const scelte = (process.argv[2] || 'ufficio,impegno').split(',');
+const esiti = {};
+const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser();
+async function giro(rosso) { const out = {}; for (const nome of scelte) {
+  const [comp, props] = SCENE[nome];
+  const page = await (await b.newContext({ viewport: { width: 412, height: 915 } })).newPage(); await installCdnRoutes(page);
+  await page.addInitScript(e => { for (const k of e) window[k] = 1; }, rosso ? ['__CPM_NO_G1029V'] : []);
+  await page.goto(url, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 });
+  await page.evaluate(([comp, props]) => { const W = window.__V = { pre: 1, primo: null, nonPronti: 0, frNonPronti: 0, frCorpi: 0, t0: performance.now(), ultimo: null, vis: 0 };
+    const O = THREE.WebGLRenderer; const N = function (o) { const r = new O(o); const R = r.render.bind(r); r.render = (s, c) => { const out = R(s, c); if (s && s.isScene) { let corpi = 0, np = 0;
+        s.traverse(x => { const U = x.userData && (x.userData.testa470 || x.userData.testa467); if (!U) return; for (let p = x; p; p = p.parent) if (p.visible === false) return; corpi++; if (!U.pronta) np++; });
+        const cv = r.domElement; let vis = 1; for (let e = cv; e && e.style; e = e.parentElement) { const st = getComputedStyle(e); if (st.display === 'none' || st.visibility === 'hidden' || +st.opacity === 0 || /brightness\(0\)/.test(st.filter)) vis = 0; }/* velo: tela nera (filtro) */
+        if (corpi && vis && r.domElement.style.opacity !== '0') { W.frCorpi++; if (W.primo == null) W.primo = performance.now() - W.t0; if (np) { W.frNonPronti++; W.nonPronti = Math.max(W.nonPronti, np); W.ultimo = performance.now() - W.t0; } } } return out; }; return r; };
+    N.prototype = O.prototype; THREE.WebGLRenderer = N;
+    document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el);
+    ReactDOM.createRoot(el).render(React.createElement(window[comp] || eval(comp), props)); }, [comp, props]);
+  let foto = false; const t0 = Date.now();
+  while (Date.now() - t0 < 22000) { const v = await page.evaluate(() => window.__V); if (!foto && v.frNonPronti > 0) { foto = true; await page.screenshot({ path: new URL(`./out/volti-1029-${nome}-${rosso ? 'rosso' : 'verde'}.jpg`, import.meta.url).pathname, type: 'jpeg', quality: 80 }); } await sleep(250); }
+  const v = await page.evaluate(() => window.__V);
+  const vv = await page.evaluate(() => window.__CPM_VELO1029 || null); console.log(nome.padEnd(13), JSON.stringify(vv), JSON.stringify({ primoMs: v.primo && Math.round(v.primo), frCorpi: v.frCorpi, frSenzaVolto: v.frNonPronti, maxSenza: v.nonPronti, ultimoMs: v.ultimo && Math.round(v.ultimo) }));
+  out[nome] = { velo: vv, fr: v.frCorpi, senza: v.frNonPronti }; await page.close();
+} return out; }
+fs.mkdirSync(new URL('./out/', import.meta.url), { recursive: true });
+const V = await giro(false), R = await giro(true); await b.close(); srv.close();
+let ok = true; for (const n of scelte) { const v = V[n], r = R[n];
+  if (!(v.velo && v.velo.velate >= 1 && v.senza === 0 && v.fr > 0)) { ok = false; console.log('verde fallito', n); }
+  if (!(r.senza > 0 && !r.velo)) { ok = false; console.log('rosso non cade', n); } }
+console.log(ok ? 'volti-1029 VERDE (braccio rosso distinto)' : 'volti-1029 ROSSO'); process.exit(ok ? 0 : 1);

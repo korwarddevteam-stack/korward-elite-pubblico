@@ -216,3 +216,20 @@ Suolo invisibile alla quota del piano scoperto (5,4, dentro il gruppo del pullma
 - Correzione (src/12, `_unoScheletro1029` dentro `corpoCG23`, quindi in tutte le scene fuori partita: parata, autografi, firma, ritiro, spogliatoio, infermeria, home…): le maglie dello stesso corpo con ossa e inverse identiche condividono il primo scheletro. La `bindMatrix` resta della maglia. Le pose non cambiano (stesse ossa). La partita non usa `corpoCG23` e non è toccata.
 - Misura nella parata (412×915, banco): scheletri 560 → 80, trame in memoria 429 → 111, tempo di `renderer.render` per fotogramma 16,2 → 12,8 ms (−21%). Negli autografi: scheletri 63 → 9, trame 124 → 70.
 - Guardiano `npm run scheletri-1029` (verde + rosso `__CPM_NO_G1029Q`), nella riga src/12/13 della MAPPA. Verdi `dita-1029`, `parata-705`, `firma-1019`, `mappa-unica`. `spalle-146` esce «verde con rilievi» per la nuca a 0,005-0,006 sul limite 0,005 (panchina/presentazione): lo stesso rilievo c'è anche sulla base senza la modifica (0,005), quindi è preesistente, come quello già segnalato su serata-261.
+
+## Pezzo 19 — uno scheletro per corpo anche in partita
+
+- Il pezzo 18 copriva solo `corpoCG23`. Ora anche ogni altro `SkeletonUtils.clone` passa da `_unoScheletro1029` (src/12, una sola avvolta del clone, stesso interruttore rosso `__CPM_NO_G1029Q`).
+- Misura su un highlight di partita (banco, 412×915): scheletri 766 → 110, trame in memoria 997 → 331; tempo di disegno invariato sul banco (9,1 contro 9,3 ms).
+- Verdi `passi-1029` (passi sul posto 1,8% contro 13,8% del rosso) e `memoria-938` (310 MB alla terza partita, tetto 400).
+
+## Pezzo 20 — la scena 3D si mostra solo coi volti caricati (richiesta del PO 16/12)
+
+- Richiesta del PO: «mostra le scene 3D solo dopo che i volti sono caricati»; «mi è capitato con il mister che all'improvviso cambia volto e viene messo quello giusto».
+- Riprodotto (banco, fotogrammi disegnati con un corpo ancora senza la sua testa cotta): ufficio 74 su 152 (fino a 8,3 s), bordocampo 65 su 90, spogliatoio e firma per tutti i primi 14 s. Il volto generico e poi il cambio erano la testa provvisoria sostituita dalla testa cotta (`testa470`).
+- Correzione (src/16, `_velo1029`, avvolge il `render` di ogni `WebGLRenderer` delle scene; la partita ne e' esclusa con `scene.userData.noVelo1029`): finche' un corpo visibile ha la testa non pronta, la tela resta nera (filtro, non opacita' 0: a opacita' 0 il browser non compone la tela e la prima resa dei materiali delle teste slittava a velo alzato, 8 s di blocco sul banco) con tre puntini al centro (accessibili, rispettano «riduci movimento"). Quando i volti sono pronti si disegna ancora un fotogramma sotto il velo, poi si alza in 0,25 s. Tetto 10 s. Finche' c'e' un velo, la cottura delle teste usa fette da 60 ms.
+- L'orologio delle scene sta fermo sotto il velo (`_fermoVelo1029`): spogliatoio, infermeria, impegni, firma, autografi contano i loro tempi solo a velo alzato, quindi il giocatore vede la scena intera.
+- Durata del velo sul banco (grafica software, sul telefono molto meno): ufficio ~2-4 s, impegno ~2-4 s, infermeria ~3 s, spogliatoio 5-10 s, firma ~10 s, autografi al tetto. Presentazione, galà, ritiro e parata non hanno teste cotte: nessun velo.
+- Foto `volti-prima-dopo.jpg` (cartella del giro): prima a 2,6 s col volto generico, poi col volto giusto; dopo: velo coi puntini, poi la scena col volto giusto dal primo fotogramma.
+- Guardiano `npm run volti-1029` (ufficio + impegno, pagina nuova per ciascuno): fotogrammi visibili con un volto non pronto 0 e 0, rosso `__CPM_NO_G1029V` 68 e 83. Nella riga src/16 della MAPPA.
+- Verdi: `spogliatoio-854`, `infermeria-1018`, `ufficio-862`, `impegni-863`, `firma-1019`, `autografi-883`, `autografi-1023`, `mappa-unica`. Prima dell'orologio fermo spogliatoio-854 (durata 24,6 s) e infermeria-1018 (una prova su tre) uscivano rossi per colpa del velo: corretti.
