@@ -58467,7 +58467,7 @@ function _ombre1029(scene,suoli,K){if(!_g1029o()||typeof THREE==='undefined'||!s
     if(!roots){if(tc--<=0){tc=30;cache=scene.children.filter(c=>!c.isMesh&&!c.isLight&&!c.isCamera&&bacino(c));}roots=cache;}/* senza elenco: i figli della scena che hanno un bacino, riletti ogni 30 fotogrammi */
     (roots||[]).forEach(r=>{if(!r||!r.parent||r.visible===false)return;const b=bacino(r);if(!b)return;b.getWorldPosition(v);
       let m=lista[i];if(!m){m=new T.Mesh(geo,new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));m.rotation.x=-Math.PI/2;m.renderOrder=1;scene.add(m);lista[i]=m;}
-      i++;ray.set(v,giu);ray.far=4;const h=suoli&&suoli.length?ray.intersectObjects(suoli,false)[0]:null;const y0=h?h.point.y:0;
+      i++;ray.set(v,giu);ray.far=4;const h=suoli&&suoli.length?ray.intersectObjects(suoli,false)[0]:null;if(suoli&&suoli.length&&!h){m.visible=false;st.n++;st.quote.push(null);return;}/* nessun suolo sotto: niente ombra sospesa o a terra */const y0=h?h.point.y:0;
       const alto=Math.max(0,v.y-y0);const f=Math.max(0.25,Math.min(1,1.6-alto*0.62));
       m.position.set(v.x,y0+0.012,v.z);m.scale.set(0.95*K*(0.7+0.3*f),0.75*K*(0.7+0.3*f),1);m.material.opacity=f;m.visible=true;
       st.n++;if(h)st.posate++;st.quote.push(+y0.toFixed(3));});
@@ -58726,6 +58726,8 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
     const _g192d=!(typeof window!=='undefined'&&window.__CPM_NO_G192D),_LIV192=(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_LIV192)?+window.__CPM_LIV192:0.3;
     const _liv192=(m,mul)=>{if(!_g192d||!m||!m.color)return m;m.color=new THREE.Color(homeHex).convertSRGBToLinear().multiplyScalar(_LIV192*(mul||1));if(m.userData)m.userData._c178=m.color.getHex();if('metalness' in m)m.metalness=0;return m;};
     const body=new THREE.Mesh(new THREE.BoxGeometry(6.4,4.6,16),_N23?new THREE.MeshStandardMaterial({color:new THREE.Color(homeHex),roughness:0.42,metalness:0.18}):new THREE.MeshLambertMaterial({color:new THREE.Color(homeHex)}));body.position.y=3.1;bus.add(body);_liv192(body.material);
+    /* [giro 1029 PO-1219] ombre di contatto della squadra sul tetto: suolo invisibile alla quota del piano scoperto (5,4), il raggio lo trova anche se non si disegna */
+    const _tetto1029=new THREE.Mesh(new THREE.PlaneGeometry(6.6,17),new THREE.MeshBasicMaterial());_tetto1029.rotation.x=-Math.PI/2;_tetto1029.position.y=5.4;_tetto1029.visible=false;bus.add(_tetto1029);const _omb1029p=_ombre1029(scene,[_tetto1029],0.9);
     if(_N23){const _low=new THREE.Mesh(new THREE.BoxGeometry(6.44,1.5,16.04),new THREE.MeshStandardMaterial({color:new THREE.Color(homeHex).multiplyScalar(0.55),roughness:0.5,metalness:0.2}));_liv192(_low.material,0.55*0.55);_low.position.y=1.55;bus.add(_low);}/* fascia bassa scura: la livrea ha un disegno, non una tinta sola */
     const band=new THREE.Mesh(new THREE.BoxGeometry(6.45,1.1,16.05),new THREE.MeshLambertMaterial({color:0x1c2230}));band.position.y=3.4;bus.add(band);
     /* [7.429.0 collaudo PO «pullman scoperto che sembra uno scatolo di scarpe»] IL MUSETTO E I DETTAGLI:
@@ -59123,7 +59125,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
       caim.set(A.a[0]+(B.a[0]-A.a[0])*ww,A.a[1]+(B.a[1]-A.a[1])*ww,A.a[2]+(B.a[2]-A.a[2])*ww);
       cam.position.copy(cpos);cam.lookAt(caim);
       if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_PARCAM192&&eroe23){try{const _e=new THREE.Vector3();eroe23.getWorldPosition(_e);cam.position.set(_e.x+1.2,_e.y+1.9,_e.z+3.4);cam.lookAt(_e.x,_e.y+1.9,_e.z);}catch(_e){}}/* [giro 192] solo collaudo: primo piano sull'eroe con la coppa */
-      men.forEach(m=>{if(m._cg23&&m._cg23.eroe)_dita1029(m);});/* [giro 1029] subito prima del disegno: le dita dell'eroe (presa sul trofeo) non entrano nel palmo */
+      men.forEach(m=>{if(m._cg23&&m._cg23.eroe)_dita1029(m);});if(_omb1029p)try{_omb1029p.agg(men);}catch(_e){}/* [giro 1029] subito prima del disegno: le dita dell'eroe (presa sul trofeo) non entrano nel palmo */
       renderer.render(scene,cam);misuraCorpi212('parata',scene,cam);if(typeof window!=='undefined'&&window.__CPM_G240W)misuraPelle240('parata',renderer,scene,cam);if(((st240.f=(st240.f|0)+1)%20)===0||st240.f<90)for(const m240 of men)rifaiPelle240(m240);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */};
     tick();
     const onR=()=>{try{cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};
@@ -60823,8 +60825,10 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
       const posA=i=>{const lato=i%3;return [lato===0?(-60+R(i)*120):(lato===1?-(28+R(i)*30):(28+R(i)*30)),lato===0?-(22+R(i+90)*34):(-14+R(i+90)*60),0.7+R(i+200)*0.7];};
       const tronco=new T.InstancedMesh(new T.CylinderGeometry(0.22,0.3,2.2,6),new T.MeshStandardMaterial({color:0x5a4030,roughness:1}),NA);
       if(campoV){/* [giro 489] gli alberi non sono piu' coni: abeti a tre palchi e latifoglie a chioma di tre masse, tinta per albero */
-        const pal=[new T.InstancedMesh(new T.ConeGeometry(1.75,2.6,8),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true}),NA),new T.InstancedMesh(new T.ConeGeometry(1.35,2.3,8),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true}),NA),new T.InstancedMesh(new T.ConeGeometry(0.9,1.9,8),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true}),NA)];
-        const masse=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true}),NA*3);
+        const _r29=_g1029r();const cono=(r,h)=>_r29?_chioma1029(T,new T.ConeGeometry(r,h,14,3),0.22):new T.ConeGeometry(r,h,8);const fl=!_r29;
+        const pal=[new T.InstancedMesh(cono(1.75,2.6),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:fl}),NA),new T.InstancedMesh(cono(1.35,2.3),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:fl}),NA),new T.InstancedMesh(cono(0.9,1.9),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:fl}),NA)];
+        const masse=new T.InstancedMesh(_r29?_chioma1029(T,new T.IcosahedronGeometry(1,1),0.3):new T.IcosahedronGeometry(1,1),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:fl}),NA*3);
+        if(_r29){const _sh=cl.setHex;cl.setHex=function(h){_sh.call(this,h);return this.convertSRGBToLinear();};try{window.__CPM_RIT1029={alberi:NA,chiome:'morbide'};}catch(_e){}}/* il colore per istanza non passa dalla conversione dei materiali */
         const verdi=sera?[0x22452a,0x2c5230,0x324a26,0x1e3e2c]:[0x2f6e32,0x3d7f37,0x4d8a3a,0x2a5f36];let km=0;
         for(let i=0;i<NA;i++){const [x,z,k]=posA(i);const abete=R(600+i)<0.45;p.set(x,1.1*k,z);s.set(k,k,k);M.compose(p,q,s);tronco.setMatrixAt(i,M);cl.setHex(verdi[(i*7+((R(700+i)*4)|0))%4]);
           for(let j=0;j<3;j++){if(abete){p.set(x,(2.3+j*1.35)*k,z);s.set(k,k,k);}else p.set(x+999,0,z);M.compose(p,q,s);pal[j].setMatrixAt(i,M);pal[j].setColorAt(i,cl);}
@@ -63896,6 +63900,13 @@ function testo965(c,e){const b=(c&&c.breve)||"il compito";
 function _scena876(){try{if(!_g876()||typeof THREE==='undefined'||typeof window==='undefined')return false;
   if(window.__CPM_GLB===false)return false;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test(window.location.search||''))return false;}catch(_e){}
   return true;}catch(_e){return false;}}
+/* [giro 1029 PO-1219] alberi del ritiro: chiome mosse e morbide invece dei poliedri a facce piatte, verdi portati a lineare. Rosso __CPM_NO_G1029R. */
+function _g1029r(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029R);}catch(_e){return true;}}
+function _chioma1029(T,g,amp){const rr=n=>{const v=Math.sin(n*12.9898+78.233)*43758.5453;return v-Math.floor(v);};const pp=g.attributes.position,v=new T.Vector3(),c=new T.Vector3();
+  g.computeBoundingBox();g.boundingBox.getCenter(c);const nn=new Float32Array(pp.count*3);
+  for(let k=0;k<pp.count;k++){v.fromBufferAttribute(pp,k);const key=Math.round(v.x*97)*7+Math.round(v.y*97)*13+Math.round(v.z*97)*17;const j=1-amp/2+amp*rr(key);
+    const d=v.clone().sub(c);d.x*=j;d.z*=j;d.y*=(1-amp/4+amp/2*rr(key+5));v.copy(c).add(d);pp.setXYZ(k,v.x,v.y,v.z);const n=d.normalize();nn[k*3]=n.x;nn[k*3+1]=n.y;nn[k*3+2]=n.z;}
+  g.setAttribute('normal',new T.BufferAttribute(nn,3));pp.needsUpdate=true;return g;}/* stessa posizione = stesso sobbalzo (niente crepe); normali dal centro: la chioma si legge morbida */
 function _g1029b(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029B);}catch(_e){return true;}}
 function BordoCampoStage876({club=null,coachName="mister"}){
   const ref=React.useRef(null);
