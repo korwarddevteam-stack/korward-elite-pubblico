@@ -1,0 +1,44 @@
+name: Misura profilo CPU e ripresa (giro 1034)
+# [giro 1034, PO-1225] Seguito di misura-produzione-1034: D) profilo CPU di una partita vera (funzioni calde per fase), E) guardiano ripresa-background.
+# Solo misura, nessuna scrittura nel repo. Parte a mano o quando cambia QUESTO file su un ramo claude/**.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/misura-profilo-1034.yml']
+permissions:
+  contents: read
+jobs:
+  base:
+    strategy:
+      fail-fast: false
+      matrix:
+        lavoro: [D-profilo]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze
+        working-directory: tests/visual
+        run: npm install --no-audit --no-fund
+      - name: Chromium
+        working-directory: tests/visual
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Misura
+        working-directory: tests/visual
+        run: |
+          case "${{ matrix.lavoro }}" in
+            D-profilo) CPM_SEC=120 CPM_RIGHE=12 CPM_CHI=setSize,isTexture,getImageData,getProgramParameter,_cuoci470g node profilo-partita-fluidita.mjs 2>&1 ;;
+            E-ripresa) node ripresa-background.mjs 2>&1 ;;
+          esac

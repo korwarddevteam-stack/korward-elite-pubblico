@@ -1,0 +1,60 @@
+name: Misura di produzione (giro 1034)
+# [giro 1034, PO-1225] Misura SOLA, nessuna scrittura nel repo. Parte a mano (workflow_dispatch) o quando cambia QUESTO file su un ramo claude/**.
+# Tre lavori su tre macchine: A) partite di fila a 412 px con CPU rallentata (fotogrammi per fase, memoria, ripresa dal background);
+# B) il guardiano memoria-938 (3 partite, budget 400 MB, agganci di collaudo tolti); C) il censimento delle scene 3D fuori partita (1029).
+on:
+  workflow_dispatch:
+    inputs:
+      partite:
+        description: 'partite di fila nel lavoro A'
+        default: '3'
+      throttle:
+        description: 'rallentamento CPU (4 = telefono medio)'
+        default: '4'
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/misura-produzione-1034.yml']
+permissions:
+  contents: read
+jobs:
+  base:
+    strategy:
+      fail-fast: false
+      matrix:
+        lavoro: [A-partite, B-memoria-938, C-scene]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze
+        working-directory: tests/visual
+        run: npm install --no-audit --no-fund
+      - name: Chromium
+        working-directory: tests/visual
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+          nproc; free -m
+      - name: Misura
+        working-directory: tests/visual
+        run: |
+          mkdir -p ../../esito
+          case "${{ matrix.lavoro }}" in
+            A-partite) CPM_PARTITE="${{ inputs.partite || '3' }}" CPM_THROTTLE="${{ inputs.throttle || '4' }}" CPM_OUT=../../esito/misura.json node misura-produzione-1034.mjs 2>&1 | tee ../../esito/A.log ;;
+            B-memoria-938) npm run memoria-938 2>&1 | tee ../../esito/B.log ;;
+            C-scene) node censimento-scene-1029.mjs 2>&1 | tee ../../esito/C.log; cp out/censimento-1029/censimento.json ../../esito/ 2>/dev/null || true ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esito-${{ matrix.lavoro }}
+          path: esito
