@@ -63536,6 +63536,7 @@ function testo965(c,e){const b=(c&&c.breve)||"il compito";
 function _scena876(){try{if(!_g876()||typeof THREE==='undefined'||typeof window==='undefined')return false;
   if(window.__CPM_GLB===false)return false;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test(window.location.search||''))return false;}catch(_e){}
   return true;}catch(_e){return false;}}
+function _g1029b(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029B);}catch(_e){return true;}}
 function BordoCampoStage876({club=null,coachName="mister"}){
   const ref=React.useRef(null);
   React.useEffect(()=>{
@@ -63578,7 +63579,19 @@ function BordoCampoStage876({club=null,coachName="mister"}){
       const rec=new T.Mesh(new T.PlaneGeometry(80,2.4),new T.MeshBasicMaterial({map:rete,transparent:true,opacity:0.7,depthWrite:false}));rec.position.set(0,1.2,-7);scene.add(rec);
       const fascia=box(80,0.5,0.05,new T.MeshStandardMaterial({color:homeHex,roughness:0.8}),0,0.25,-6.95);fascia.material.color.multiplyScalar(0.85);
       const verde=new T.MeshStandardMaterial({color:0x2f5d2a,roughness:1}),tronco=new T.MeshStandardMaterial({color:0x5a4030,roughness:1});
-      for(let i=0;i<14;i++){const x=-26+i*4+((i*37)%5)*0.4,z=-11-((i*53)%4),h=4+((i*29)%3);const tr=new T.Mesh(new T.CylinderGeometry(0.15,0.2,1.6,6),tronco);tr.position.set(x,0.8,z);scene.add(tr);
+      if(_g1029b()){/* [giro 1029 · PO-1219] alberi credibili: chioma di tre ciuffi irregolari in tre verdi (non piu' una palla liscia su uno stecco), tronco
+          che sale dentro la chioma; due InstancedMesh (chiome e tronchi) invece di 28 maglie: meno chiamate di disegno. Rosso __CPM_NO_G1029B. */
+        const rr=n=>{const v=Math.sin(n*12.9898+78.233)*43758.5453;return v-Math.floor(v);};
+        const gC=new T.IcosahedronGeometry(1,1),pp=gC.attributes.position,vv=new T.Vector3();for(let k=0;k<pp.count;k++){vv.fromBufferAttribute(pp,k);const j=0.82+0.3*rr(Math.round((vv.x*7+vv.y*13+vv.z*17)*100));vv.multiplyScalar(j);pp.setXYZ(k,vv.x,vv.y,vv.z);}gC.computeVertexNormals();
+        const chiome=new T.InstancedMesh(gC,new T.MeshStandardMaterial({color:0xffffff,roughness:1}),14*3),tronchi=new T.InstancedMesh(new T.CylinderGeometry(0.12,0.24,1,7),tronco,14);
+        const M4=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),P=new T.Vector3(),S=new T.Vector3(),CV=[new T.Color(0x2f5d2a),new T.Color(0x3a6e30),new T.Color(0x264f24)].map(c=>c.convertSRGBToLinear());/* il colore per istanza non passa dalla conversione dei materiali: si porta a lineare a mano */let ci=0;
+        for(let i=0;i<14;i++){const x=-26+i*4+((i*37)%5)*0.4,z=-11-((i*53)%4),h=4+((i*29)%3),r=1.5+((i*17)%3)*0.3,yc=1.6+h*0.45;
+          P.set(x,(yc-0.2)/2,z);S.set(1,yc-0.2,1);M4.compose(P,Q.set(0,0,0,1),S);tronchi.setMatrixAt(i,M4);
+          for(let k=0;k<3;k++){const a=rr(i*7+k)*6.283,d=k?r*0.45:0;P.set(x+Math.cos(a)*d,yc+(k?-r*0.15+rr(i*11+k)*r*0.35:r*0.15),z+Math.sin(a)*d*0.6);
+            const sc=r*(k?0.72:0.9);S.set(sc,sc*(1.05+rr(i*5+k)*0.2),sc);E.set(0,rr(i*3+k)*6.283,0);M4.compose(P,Q.setFromEuler(E),S);chiome.setMatrixAt(ci,M4);chiome.setColorAt(ci,CV[(i+k)%3]);ci++;}}
+        chiome.instanceMatrix.needsUpdate=true;if(chiome.instanceColor)chiome.instanceColor.needsUpdate=true;tronchi.instanceMatrix.needsUpdate=true;chiome.frustumCulled=false;tronchi.frustumCulled=false;/* r128: l'istanza non ha sfera propria, si taglierebbe sulla sfera della forma all'origine */scene.add(chiome);scene.add(tronchi);
+        try{window.__CPM_BC1029={alberi:14,ciuffi:ci};}catch(_e){}void verde;}
+      else for(let i=0;i<14;i++){const x=-26+i*4+((i*37)%5)*0.4,z=-11-((i*53)%4),h=4+((i*29)%3);const tr=new T.Mesh(new T.CylinderGeometry(0.15,0.2,1.6,6),tronco);tr.position.set(x,0.8,z);scene.add(tr);
         const ch=new T.Mesh(new T.SphereGeometry(1.6+((i*17)%3)*0.3,10,8),verde);ch.position.set(x,1.6+h*0.45,z);ch.scale.y=1.25;scene.add(ch);}
       const pal=box(14,4.2,5,new T.MeshStandardMaterial({color:0xe6e1d6,roughness:0.9}),-10,2.1,-16);
       box(14.2,0.3,5.2,new T.MeshStandardMaterial({color:homeHex,roughness:0.7}),-10,4.3,-16);

@@ -87,3 +87,13 @@ Dopo il pezzo 1 le mappe in scena scendono da 43 a 22 Mpx (censimento rifatto: 1
 **Correzione (src/16, `FirmaStage1019`).** Camera del primo piano più lontana (0,82-1,06 m: mano, foglio e firma nello stesso quadro); la penna sale dalla punta sul foglio al pizzico fra le punte di pollice e indice e piega verso l'incavo della mano, quindi la mano la tiene. Rosso `__CPM_NO_G1029M`, testimone `__CPM_F1029M`.
 
 **Controlli.** `firma-1029` verde + rosso (nuovo, riga src/16: penna che segue la mano, camera ≥ 0,75 m, inchiostro sul foglio, zero errori; rosso camera 0,40 m) · `firma-1019` verde · `mappa-unica` verde. Foto `firma-prima-dopo.jpg`.
+
+## Pezzo 5 — bordocampo: alberi credibili
+
+**Prima.** Gli alberi dietro la panchina erano una palla liscia verde su uno stecco (28 maglie, una sfera e un cilindro per albero): in primo piano sembravano lecca-lecca.
+
+**Correzione (src/16, `BordoCampoStage876`).** Chioma di tre ciuffi irregolari (icosaedro deformato, tre verdi), tronco che sale dentro la chioma; tutto in due InstancedMesh (chiome e tronchi). Il colore per istanza è portato a lineare a mano, le istanze non si tagliano sulla sfera all'origine (r128). Rosso `__CPM_NO_G1029B`, testimone `__CPM_BC1029`.
+
+**Misura.** Chiamate di disegno 31 contro 32 (gli alberi in quadro sono pochi: il guadagno vero è nelle maglie, 28 → 2). Foto `bordocampo-prima-dopo.jpg`.
+
+**Controlli.** `bordocampo-1029` verde + rosso (nuovo, riga src/16) · `bordocampo-876` verde · `mappa-unica` verde.

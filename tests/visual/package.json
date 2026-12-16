@@ -292,6 +292,7 @@
     "passi-1029": "node passi-1029-g.mjs",
     "parata-1029": "node parata-1029.mjs",
     "firma-1029": "node firma-1029.mjs",
+    "bordocampo-1029": "node bordocampo-1029.mjs",
     "censimento-1029": "node censimento-scene-1029.mjs",
     "punteggio-940": "node punteggio-940.mjs",
     "gesti-884": "node gesti-884.mjs",
