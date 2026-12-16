@@ -58226,6 +58226,14 @@ function _ombre1029(scene,suoli,K){if(!_g1029o()||typeof THREE==='undefined'||!s
       st.n++;if(h)st.posate++;st.quote.push(+y0.toFixed(3));});
     for(let j=i;j<lista.length;j++)lista[j].visible=false;
     try{if(typeof window!=='undefined')window.__CPM_OMB1029=st;}catch(_e){}}};}
+/* [giro 1029 PO-1219 «scene 3D credibili»] ombre a disco morbide: le ombre sotto i corpi di impegni, autografi e ritiro erano dischi a 18 lati di nero uniforme
+   (bordo netto e spigoli visibili sul pavimento chiaro dello spot). Una sola trama radiale da 64 px condivisa: piena al centro, sfuma a zero sul bordo;
+   l'opacita' sale perche' il centro resti scuro come prima. Rosso __CPM_NO_G1029S */
+function _g1029s(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029S);}catch(_e){return true;}}
+let _omb1029sT=null;
+function _ombraMorbida1029(T,mat,k){try{if(!_g1029s()||!mat)return mat;if(!_omb1029sT){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);
+  r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(0.35,'rgba(255,255,255,0.92)');r.addColorStop(0.7,'rgba(255,255,255,0.4)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);
+  _omb1029sT=new T.CanvasTexture(c);}mat.map=_omb1029sT;mat.opacity=Math.min(0.6,mat.opacity*(k||1.45));mat.needsUpdate=true;try{window.__CPM_OMBS1029=(window.__CPM_OMBS1029||0)+1;}catch(_e){}return mat;}catch(_e){return mat;}}
 function _g1029k(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029K);}catch(_e){return true;}}
 function _g1029u(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029U);}catch(_e){return true;}}
 function _g1029g(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029G);}catch(_e){return true;}}
@@ -60668,7 +60676,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
     else{scene.add(new T.HemisphereLight(0xd8ecff,0x4f8038,0.85));const s1=new T.DirectionalLight(0xfff3dc,0.95);s1.position.set(18,38,26);scene.add(s1);}
     if(campoV){const f=new T.DirectionalLight(sera?0xffd2a8:0xffffff,sera?0.85:0.75);f.position.set(2,7,30);scene.add(f);}/* [giro 489] il pannello del fotografo: luce morbida dal lato della camera (senza, i visi restavano in ombra) */
     /* ── attrezzi: conetti, palloni (e nel campo vivo: sacca dei palloni, cassa delle borracce in primo piano) ── */
-    const matOmbra=new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:sera?0.26:0.34,depthWrite:false}),geoOmbra=new T.CircleGeometry(0.42,18);
+    const matOmbra=_ombraMorbida1029(T,new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:sera?0.26:0.34,depthWrite:false})),geoOmbra=new T.CircleGeometry(0.42,18);
     const ombra=(x,z,k)=>{const o=new T.Mesh(geoOmbra,matOmbra);o.rotation.x=-Math.PI/2;o.position.set(x,0.02,z);o.scale.setScalar(k||1);scene.add(o);return o;};
     const pallaTex=(()=>{const c=document.createElement("canvas");c.width=64;c.height=32;const g=c.getContext("2d");g.fillStyle="#f6f6f6";g.fillRect(0,0,64,32);g.fillStyle="#1b1f2a";[[8,8],[24,22],[40,8],[56,22],[24,2],[56,2],[8,30],[40,30]].forEach(p=>{g.beginPath();g.arc(p[0],p[1],4.2,0,Math.PI*2);g.fill();});return new T.CanvasTexture(c);})();
     const geoPalla=new T.SphereGeometry(0.11,14,10),matPalla=new T.MeshStandardMaterial({map:pallaTex,roughness:0.6});
@@ -62818,7 +62826,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
     const key=new T.DirectionalLight(0xfff1e0,1.0);key.position.set(2.5,5,6);scene.add(key);
     const fill=new T.DirectionalLight(0xd6e4ff,0.45);fill.position.set(-4,3,4);scene.add(fill);
     const rim=new T.DirectionalLight(0xffffff,0.35);rim.position.set(0,4,-5);scene.add(rim);
-    const matOmbra=new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.28,depthWrite:false});
+    const matOmbra=_ombraMorbida1029(T,new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.28,depthWrite:false}));/* [giro 1029] ombra morbida */
     const ombra=(x,z,k)=>{const o=new T.Mesh(new T.CircleGeometry(0.42,18),matOmbra);o.rotation.x=-Math.PI/2;o.position.set(x,0.012,z);o.scale.setScalar(k||1);scene.add(o);return o;};
     const pallaTex=(()=>{const c=document.createElement("canvas");c.width=64;c.height=32;const g=c.getContext("2d");g.fillStyle="#f6f6f6";g.fillRect(0,0,64,32);g.fillStyle="#1b1f2a";[[8,8],[24,22],[40,8],[56,22],[24,2],[56,2],[8,30],[40,30]].forEach(p=>{g.beginPath();g.arc(p[0],p[1],4.2,0,Math.PI*2);g.fill();});return new T.CanvasTexture(c);})();
     const faiPalla=(x,y,z)=>{const b=new T.Mesh(new T.SphereGeometry(0.11,16,12),new T.MeshStandardMaterial({map:pallaTex,roughness:0.55}));b.position.set(x,y,z);scene.add(b);return b;};
@@ -63902,7 +63910,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const key=new T.DirectionalLight(0xfff1e0,1.0);key.position.set(2.5,5,6);scene.add(key);
     const fill=new T.DirectionalLight(0xd6e4ff,0.45);fill.position.set(-4,3,4);scene.add(fill);
     const rim=new T.DirectionalLight(0xffffff,0.35);rim.position.set(0,4,-5);scene.add(rim);
-    const matOmbra=new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.28,depthWrite:false});
+    const matOmbra=_ombraMorbida1029(T,new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.28,depthWrite:false}));/* [giro 1029] ombra morbida */
     const ombra=(x,z,k)=>{const o=new T.Mesh(new T.CircleGeometry(0.42,18),matOmbra);o.rotation.x=-Math.PI/2;o.position.set(x,0.012,z);o.scale.setScalar(k||1);scene.add(o);return o;};
     /* ── il piazzale del centro sportivo: prato, piazzale, edificio con l'insegna del club, cancello, transenna della fila, alberi ── */
     const prato=new T.Mesh(new T.PlaneGeometry(90,90),new T.MeshStandardMaterial({color:0x4f8d38,roughness:1}));prato.rotation.x=-Math.PI/2;prato.position.y=-0.01;scene.add(prato);
