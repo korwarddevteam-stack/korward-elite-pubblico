@@ -25312,7 +25312,7 @@ function ThreeMatchView(props){
                 raccoglie (l'inseguitore del logico tace in hl_result senza arco). Si arma il VINCITORE dell'esito: riuscito = la nostra
                 squadra (il piu' vicino al pallone, eroe compreso), fallito = la loro; il driver piu' sotto lo porta sul pallone e poi
                 palla al piede. Fuori: palla uscita (rimessa/angolo), gol subito, presa del portiere. */
-              {const _dt31=P.hlDefTraj||{};if(!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_TIENI31)&&!_dt31.toTouch&&!_dt31.toGoalLine&&!_dt31.toOwnGoal&&!_dt31.gkClaim&&typeof _hs==='boolean'&&!(sr.current._post31&&sr.current._post31.k===P.hlSitKey))sr.current._post31={k:P.hlSitKey,ok:_hs,win:null,kind:_dt31.kind||null,t:0};}
+              {const _dt31=P.hlDefTraj||{};if(!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_TIENI31)&&!_dt31.toTouch&&!_dt31.toGoalLine&&!_dt31.toOwnGoal&&!_dt31.gkClaim&&!(_dt31.kind==='foul'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1022H))&&typeof _hs==='boolean'&&!(sr.current._post31&&sr.current._post31.k===P.hlSitKey))sr.current._post31={k:P.hlSitKey,ok:_hs,win:null,kind:_dt31.kind||null,t:0};}
               if(_hs===true){heroPostT=0;heroPostType="fist";}
               else if(P.hlDefTraj&&P.hlDefTraj.toOwnGoal&&!(typeof window!=='undefined'&&window.__CPM_NO535)){hlPostArcT=0;hlPostArcType="in_net_own";}}/* [7.530.0 NO535] il gol subito completa il viaggio: a fine arco la palla ENTRA nella nostra porta (canale in_net_own), non muore davanti ai pali */
             else if(_hs===true&&P.hlReward==="assist"&&(_ht==="shot"||_ht==="penalty"||_ht==="freekick"||_ht==="header")){
@@ -27272,7 +27272,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                alla nostra difesa avanzata. Su OGNI fallimento difensivo (salvo gol subito/presa GK, che hanno
                la loro semantica) il pallone non può avanzare oltre il punto in cui sta: resta all'avversario
                che prosegue verso la NOSTRA porta. */
-            if(P.hlSuccess===false&&!_dt.toOwnGoal&&!_dt.gkClaim)_gx=Math.min(_gx,clamp((ball.position.x+50)-4,4,96));
+            if(P.hlSuccess===false&&!_dt.toOwnGoal&&!_dt.gkClaim&&!(_dt.kind==='foul'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1022H)))/* [giro 1022] sul fallo il pallone resta fra i piedi di chi l'ha subito */_gx=Math.min(_gx,clamp((ball.position.x+50)-4,4,96));
             ballArcTgtX=G2X(_gx);ballArcTgtZ=G2Z(_gy);
             /* [7.777.0 collaudo PO «non sono azioni di calcio vero» — rosso __CPM_NO777] LA RESPINTA RIUSCITA NON CERCAVA
                NESSUNO. Misurato su 10 scene difensive risolte con SUCCESSO: il pallone finiva ai piedi di un nostro solo
@@ -27320,7 +27320,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             const _via31=(m)=>{try{const S=sr.current._c31;const _pp=S&&S.k===P.hlSitKey&&S.i>=0&&sr.current.players[S.i];const _cm=_pp&&_pp.mesh;
               if(m===hero&&!(typeof window!=='undefined'&&window.__CPM_NO_G291))return _verso291(m,_cm||null,0,ball);/* [giro 291 PO-550] l'eroe che ha recuperato va verso la porta avversaria */
               if(_cm){const ex=m.position.x-_cm.position.x,ez=m.position.z-_cm.position.z,el=Math.hypot(ex,ez);if(el>0.05)return {x:ex/el,z:ez/el};}}catch(_e){}return {x:1,z:0};};
-            if(!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_TIENI31)&&!_dt.toTouch&&!_dt.toGoalLine&&!_dt.toOwnGoal&&!_dt.gkClaim&&typeof P.hlSuccess==='boolean'){
+            if(!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_TIENI31)&&!_dt.toTouch&&!_dt.toGoalLine&&!_dt.toOwnGoal&&!_dt.gkClaim&&!(_dt.kind==='foul'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1022H))/* [giro 1022] fallo: il pallone resta fermo un passo davanti a chi l'ha subito (punizione), nessun vincitore lo porta via */&&typeof P.hlSuccess==='boolean'){
               const _ok31=P.hlSuccess===true;let _w31=null;
               if(_ok31){if(passTargetMesh&&passTargetMesh!==hero)_w31=passTargetMesh;
                 else{let _bd=hero?Math.hypot(hero.position.x-ballArcTgtX,hero.position.z-ballArcTgtZ):1e9;_w31=hero||null;

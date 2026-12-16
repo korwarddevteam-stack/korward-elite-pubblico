@@ -172,3 +172,10 @@ corpo cade al contatto (inciampo → a terra → si rialza, i gesti della caduta
 `_vit1022`). Rosso `__CPM_NO_G1022H`. **Guardiano** `npm run fallo-1022`: verde 3/3 scene con caduta, spostamento a terra 0;
 rosso 0/3. Foto: `giri/giro1022/fallo-prima-dopo.jpg` (sopra prima, sotto dopo). test:logic verde, mappa-unica verde.
 Non girati: gate, partita-vera.
+
+### Pezzo 8b — il pallone del fallo resta lì
+Filmato gi128: chi subiva il fallo cadeva, ma il pallone rotolava a 6-10 u e lui, rialzato, ripartiva palla al piede.
+Cause: la regola «vincitore» del giro 31 (sulla fallita elegge il portatore e gli dà il pallone 2,5 u oltre l'eroe) e il tetto
+«pallone 4 u dietro» delle fallite difensive. Sul fallo (kind "foul") nessuna delle due si applica più (rosso `__CPM_NO_G1022H`).
+Misura (fallo-1022, ora controlla anche la distanza pallone-vittima a 4,5 s di scena): prima 5,7-6,3 u, dopo 3,1-3,4 u (soglia 4).
+Verde gi31/gi128/gi137 cade e si rialza, spostamento 0; rosso nessuna caduta. test:logic verde.
