@@ -18,7 +18,7 @@
    Tutto il resto è validato analiticamente sulle formule reali del motore.
    ============================================================================ */
 const fs=require('fs');
-const HTML='/home/user/Carrier-manager-/CARRIER-MANAGER-AV.html';
+const HTML=require('path').resolve(__dirname,'..','CARRIER-MANAGER-AV.html'); // [giro 1033] mai piu' il percorso fisso della vecchia macchina
 const src=fs.readFileSync(HTML,'utf8');
 const L=src.split('\n');
 
@@ -499,8 +499,8 @@ md+=`\n## Non coperto qui (richiede harness browser+WebGL)\n`;
 md+=`- Screenshot/replay reali dei frame\n- Raycast camera-dentro-mesh a livello di pixel\n- Clipping pallone↔giocatori per-frame (qui validato solo a livello di traiettoria/bounds)\n- "Ice skating" reale (velocità piedi vs traslazione) — qui approssimato da velocità di traslazione\n`;
 md+=`\n_Per abilitarli: aggiungere puppeteer + esecuzione headless con SwiftShader e hook su \`sr.current\`/THREE meshes._\n`;
 
-fs.writeFileSync('/home/user/Carrier-manager-/docs/SITUATIONS_VALIDATION_REPORT.md',md);
-fs.writeFileSync('/home/user/Carrier-manager-/docs/situations_validation.json',JSON.stringify({totalCombos,clean:clean.length,warns:warns.length,fails:fails.length,catFails:catFails.length,catWarns:catWarns.length,scores:{animazione:avg('animazione'),fisica_palla:avg('fisica_palla'),sincronizzazione:avg('sincronizzazione'),regia:avg('regia'),post_hl:avg('post_hl'),realismo:avg('realismo')},guards,worst:worst.map(r=>({si:r.si,ai:r.ai,realismo:r.sub.realismo,sit:r.sit,act:r.act,cls:r.cls,issues:r.issues}))},null,2));
+fs.writeFileSync(require('path').resolve(__dirname,'..','docs')+'/SITUATIONS_VALIDATION_REPORT.md',md);
+fs.writeFileSync(require('path').resolve(__dirname,'..','docs')+'/situations_validation.json',JSON.stringify({totalCombos,clean:clean.length,warns:warns.length,fails:fails.length,catFails:catFails.length,catWarns:catWarns.length,scores:{animazione:avg('animazione'),fisica_palla:avg('fisica_palla'),sincronizzazione:avg('sincronizzazione'),regia:avg('regia'),post_hl:avg('post_hl'),realismo:avg('realismo')},guards,worst:worst.map(r=>({si:r.si,ai:r.ai,realismo:r.sub.realismo,sit:r.sit,act:r.act,cls:r.cls,issues:r.issues}))},null,2));
 
 // console summary
 const cohFails=byCat('coerenza').filter(i=>i.sev==='fail');

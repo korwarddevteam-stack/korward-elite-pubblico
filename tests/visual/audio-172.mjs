@@ -40,7 +40,7 @@ const REG = JSON.parse(fs.readFileSync(path.join(AUD, 'LICENZE.json'), 'utf8'));
 const OUT = path.join(ROOT, 'tests/visual/out'); fs.mkdirSync(OUT, { recursive: true });
 const FOTO = path.join(ROOT, 'docs/sviluppo/giro172/foto'); fs.mkdirSync(FOTO, { recursive: true });
 const SOGLIA = { giuntoRapp: 1.5, giuntoDb: 1.5, sopra8k: 1, sotto100: 1, piatt: 0.025, menuDur: 0.150, menu8k: 10, margine: 6, menuPicco: -18 };
-const misuraFile = fl => JSON.parse(execFileSync('python3', ['-I', path.join(ROOT, 'tools/audio-172/misura-file.py'), ...fl.map(f => path.join(AUD, f))]).toString());
+const misuraFile = fl => JSON.parse(execFileSync('python3', ['-E', '-P', path.join(ROOT, 'tools/audio-172/misura-file.py'), ...fl.map(f => path.join(AUD, f))]).toString());
 
 /* ---------------- A. statico ---------------- */
 const NUOVI = ['sfx/crowd/letto-1', 'sfx/crowd/letto-2', 'sfx/crowd/caldo-1', 'sfx/crowd/caldo-2', 'sfx/crowd/esulta-2', 'sfx/crowd/fischi-2', 'sfx/crowd/ohh-2',

@@ -22,7 +22,14 @@
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 const QUI = path.dirname(new URL(import.meta.url).pathname), ROOT = path.resolve(QUI, '../..'), BASE = process.env.CPM_G539_BASE || '0056f90';
 const SOLO_ROSSO = process.env.CPM_NO_G539 === '1';
-const leggi = (rel, rosso) => rosso ? execFileSync('git', ['show', BASE + ':' + rel], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 }) : fs.readFileSync(path.join(ROOT, rel), 'utf8');
+/* [giro 1033] la base 0056f90 non esiste piu' nella storia del repo pubblico (storia ripartita da zero): il braccio rosso
+   ricostruisce «il comportamento di prima» TOGLIENDO dal file di oggi le tre righe che il giro 539 ha aggiunto. Con CPM_G539_BASE
+   esplicito (un commit vero) si legge ancora dalla storia. */
+const SENZA_539 = { '.github/workflows/verifica-guardiani.yml': t => t.replace(/^ *CPM_PARTITA_INTERA: '1'.*\n/gm, ''),
+  'tests/visual/ci-runner.mjs': t => t.replace(/delete process\.env\.CPM_PARTITA_INTERA/g, '/* tolto */'),
+  'tests/visual/ci-treno-308.mjs': t => t.replace(/INTERA_539/g, 'ASSENTE_539') };
+const leggi = (rel, rosso) => (rosso && process.env.CPM_G539_BASE) ? execFileSync('git', ['show', BASE + ':' + rel], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 })
+  : rosso ? (SENZA_539[rel] || (t => t))(fs.readFileSync(path.join(ROOT, rel), 'utf8')) : fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const { aspettaFischio270 } = await import('./lib/fischio-270.mjs');
 
 function pagina() {/* pagina finta: page.evaluate(fn, arg) esegue fn in node contro un window finto */
