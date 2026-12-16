@@ -65,3 +65,13 @@ corsa, non questa.
 4. Set poveri: spot (fondo bianco), infermeria (pareti vuote), bordo campo (alberi a palla), gala (palco vuoto).
 5. Nessuna scena ha ombre vere: i corpi stanno su dischi.
 6. Da misurare: ritiro dal percorso vero, introduzione, cerimonie dentro la partita.
+
+## Pezzo 3 — parata: i tifosi fuori quadro non aggiornano lo scheletro
+
+**Misura prima.** La parata è la scena più pesante del censimento: 72 tifosi CGTrader, 560 maglie con ossa, banco a 6,3 fotogrammi al secondo. Ogni fotogramma aggiornava mixer e regola delle spalle (`_spalle146`) di tutti i 72 tifosi, anche di quelli dietro la camera.
+
+**Correzione (src/16, `ParataBus3D`).** Prima del ciclo dei tifosi si calcola il tronco di visione della camera; un tifoso la cui sfera (centro a 0,9 × scala sopra i piedi, raggio 1,3) è fuori quadro non aggiorna mixer né spalle, ma il suo tempo continua ad accumularsi e lo recupera appena rientra. Chi si vede è aggiornato nello stesso fotogramma, prima del disegno: ciò che si vede non cambia. Rosso `__CPM_NO_G1029F` (tutti aggiornati come prima), testimone `__CPM_PAR1029 {agg, salt, fot}`.
+
+**Misura dopo.** Aggiornamenti saltati 78-80%; chiamate di disegno nel censimento 314 → 239; fps banco 8,3 contro 7,2 nell'ultima passata (6,5 contro 5,8 in una precedente: sul banco software gli fps oscillano, non li giudico). Foto: `parata-controllo.jpg` (stessa pagina, regola accesa e poi spenta: i tifosi in quadro si muovono in entrambi; la camera della parata si sposta in fretta, quindi le inquadrature non coincidono).
+
+**Controlli.** `parata-1029` verde + rosso (nuovo, riga src/16 della MAPPA) · `parata-705` verde (eroe sul tetto, coppa nelle mani, 72 tifosi, 5 esultanze) · `parata-969` verde (1069 tifosi della banda, 175 visibili da vicino) · `mappa-unica` verde.
