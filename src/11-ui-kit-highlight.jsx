@@ -683,10 +683,11 @@ function AnteprimaSezione({icona,titolo,sotto,voci=[],nota}){
       </div>
     </div>
     <div style={{display:"flex",flexDirection:"column",gap:8}}>
-      {voci.map(function(v,i){return(<div key={i} style={{display:"flex",gap:9,alignItems:"flex-start",padding:"8px 10px",background:TH.surface2,borderRadius:RAD.sm}}>
-        <span style={{fontSize:FS.bodyLg,lineHeight:1.2}}>{v.e}</span>
-        <div style={{flex:1,minWidth:0}}><div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{v.t}</div>
-          <div className="cpm-leggi289" style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5}}>{v.d}</div></div></div>);})}
+      {voci.map(function(v,i){return(<div key={i} data-cpm="anteprima-voce1030" style={{display:"flex",gap:12,alignItems:"flex-start",padding:"12px",background:TH.surface2,border:"1px solid "+TH.cardBorder,borderRadius:RAD.md}}>
+        <span aria-hidden style={{flexShrink:0,width:40,height:40,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.title,lineHeight:1,background:TH.card,border:"1px solid "+TH.cardBorder,borderRadius:RAD.md}}>{v.e}</span>
+        <div style={{flex:1,minWidth:0}}>
+          <div style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:"4px 8px"}}><span style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>{v.t}</span>{v.q&&<span style={{fontSize:FS.caption,fontWeight:FW.semibold,color:TH.brandText,border:"1px solid "+TH.primaryBorder,borderRadius:RAD.pill,padding:"1px 8px",whiteSpace:"nowrap"}}>{v.q}</span>}</div>
+          <div className="cpm-leggi289" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.5,marginTop:3}}>{v.d}</div></div></div>);})}
     </div>
     {nota&&<div style={{fontSize:FS.caption,color:TH.brandText,fontWeight:FW.semibold,marginTop:10}}>{nota}</div>}
   </div></Card>);
