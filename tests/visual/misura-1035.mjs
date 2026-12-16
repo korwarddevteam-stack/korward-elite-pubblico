@@ -23,8 +23,10 @@ await page.addInitScript(fl => {
 await openMatch(page, port, { skipLoadAll: true, name: 'Misura1035' });
 await page.evaluate(() => { window.__M1035.on = true; window.__CPM_AUTOPLAY(true, { seed: 1035, policy: 'seeded', tickMs: 300 }); });
 const t0 = Date.now(); const fasi = {};
-while (Date.now() - t0 < SEC * 1000) { await sleep(1000); const f = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); fasi[f] = (fasi[f] | 0) + 1; }
-const r = await page.evaluate(() => ({ c: window.__M1035.c, ms: Object.fromEntries(Object.entries(window.__M1035.ms).map(([k, v]) => [k, +v.toFixed(1)])), sz: window.__M1035.sz, rp: window.__M1035.rp, dif: window.__CPM_DIF520 ? { giri: window.__CPM_DIF520.giri, controlli: window.__CPM_DIF520.controlli, vivi: window.__CPM_DIF520.vivi1035 | 0, asc: window.__CPM_DIF520.asc1035 | 0, letti: window.__CPM_DIF520.letti1035 | 0, webgl2: !!(window.__CPM3D && window.__CPM3D.renderer && window.__CPM3D.renderer.capabilities.isWebGL2), gpuC: window.__CPM_DIF520.gpuC, perse: window.__CPM_DIF520.perse } : null, resize74: window.__CPM_RESIZE74 | 0 }));
+const cotF = {}; let cot0 = 0;
+while (Date.now() - t0 < SEC * 1000) { await sleep(1000); const [f, cm] = await page.evaluate(() => [window.__CPM_PHASE && window.__CPM_PHASE(), (window.__CPM_COTTURA496 || {}).ms || 0]).catch(() => [null, 0]); fasi[f] = (fasi[f] | 0) + 1; if (cm >= cot0) { const k = /^hl_/.test(f || '') ? 'hl' : (f || '?'); cotF[k] = (cotF[k] | 0) + (cm - cot0); } cot0 = cm; }
+fasi.cotturaPerFase = cotF;
+const r = await page.evaluate(() => ({ c: window.__M1035.c, ms: Object.fromEntries(Object.entries(window.__M1035.ms).map(([k, v]) => [k, +v.toFixed(1)])), sz: window.__M1035.sz, rp: window.__M1035.rp, dif: window.__CPM_DIF520 ? { giri: window.__CPM_DIF520.giri, controlli: window.__CPM_DIF520.controlli, vivi: window.__CPM_DIF520.vivi1035 | 0, asc: window.__CPM_DIF520.asc1035 | 0, letti: window.__CPM_DIF520.letti1035 | 0, webgl2: !!(window.__CPM3D && window.__CPM3D.renderer && window.__CPM3D.renderer.capabilities.isWebGL2), gpuC: window.__CPM_DIF520.gpuC, perse: window.__CPM_DIF520.perse } : null, resize74: window.__CPM_RESIZE74 | 0, cottura: window.__CPM_COTTURA496 || null }));
 console.log('MISURA1035', JSON.stringify({ sec: SEC, flag: FLAG, fasi, ...r, pageerror: errs.length }));
 let esito = 0;
 if (process.argv.includes('--guardiano')) {
