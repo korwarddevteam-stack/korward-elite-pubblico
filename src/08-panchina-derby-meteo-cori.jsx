@@ -373,6 +373,33 @@ function misterUsati215(p){const u=new Set();((p&&p.coachHistory)||[]).forEach(c
 function misterLibero215(nome,p,h){try{if(typeof window!=="undefined"&&window.__CPM_NO_MISTER215)return nome;if(!p)return nome;const u=misterUsati215(p);if(!u.has(nome))return nome;
   const L=[...COACH_NAMES,...((typeof NAME_BY_NAT!=="undefined"&&NAME_BY_NAT["🇮🇹"]&&NAME_BY_NAT["🇮🇹"].last)||[]).filter(x=>COACH_NAMES.indexOf(x)<0)];
   const i0=Math.abs(h|0)%L.length;for(let k=0;k<L.length;k++){const n="Mister "+L[(i0+k)%L.length];if(!u.has(n))return n;}return nome;}catch(_e){return nome;}}
+/* [giro 1014 · PO-1203, scelta PO 15/12 sulla scheda del giro 1012 «Il mister viene esonerato», versione completa] L'esonero c'era
+   dal 7.28.0 (card in Home dopo >=5 sconfitte nelle ultime 7 di lega in zona retrocessione, esame di 4 gare), ma MISURATO nel codice:
+   (a) lo stile del nuovo mister usciva da una lista a parte ["Difensivista","Offensivo","Bilanciato","Motivatore"]: 2 stili su 4 non
+   esistono in COACH_STYLES (scheda del mister, discorsi pre-partita e fine stagione ricadevano su «Bilanciato») e 1 volta su 4 poteva
+   essere lo STESSO stile del mister cacciato; (b) il mister cacciato spariva dallo storico allenatori; (c) nessuna presentazione ne'
+   primo colloquio. Ora: stile dalla lista vera, sempre diverso da quello di prima (nuovoMister1014); il mister esonerato resta nello
+   storico coi numeri fino all'esonero (esonero1014, quota1014 li toglie dal conto del successore); al tasto della card il nuovo mister
+   si presenta nell'ufficio 3D (presentazione1014: frase del suo stile + tre risposte che muovono la fiducia, che riparte da 48).
+   Nessun campo obbligatorio nuovo (SAVE invariato). Rosso window.__CPM_NO_G1014 = come prima. Guardiano npm run esonero-1014. */
+const _g1014=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1014);
+function nuovoMister1014(p,seed){const h=Math.abs(seed|0);const name=misterLibero215("Mister "+COACH_NAMES[h%COACH_NAMES.length],p,h);
+  if(!_g1014())return{name,style:["Difensivista","Offensivo","Bilanciato","Motivatore"][h%4],trustMod:0,desc:null};
+  const old=(p&&p.coach&&p.coach.style)||null;const L=COACH_STYLES.filter(c=>c.style!==old);const cs=L[(h>>>3)%L.length];
+  return{name,style:cs.style,trustMod:cs.trustMod,desc:cs.desc};}
+const PRES1014={Offensivo:"Da domani si attacca: voglio gente che punta la porta, non che la guarda.",Difensivo:"Prima non si prende gol, poi tutto il resto. Chi non rincorre, non gioca.",
+  Bilanciato:"Né eroi né comparse: equilibrio. Il posto si guadagna in settimana.",Pressing:"Si corre dal primo all'ultimo minuto. Chi si ferma, si siede.",
+  Contropiede:"Pochi tocchi e ripartenze veloci: mi servono gambe e testa fredda.","Possesso Palla":"La palla è nostra e ce la teniamo: tecnica e visione, prima di tutto."};
+function presentazione1014(coach){const c=coach||{};const st=c.style||"Bilanciato";const nm=String(c.name||"Il mister").replace(/^Mister\s+/,"");
+  return{nuovo1014:true,ufficio:"fiducia",q:`«Piacere, sono ${nm}. ${PRES1014[st]||PRES1014.Bilanciato} Di te ho letto i numeri, ma non ti conosco: per me oggi siete tutti uguali.»`,
+    tone_pos:"«Mister, mi dica dove mi vuole: il posto me lo guadagno in campo.»",ef_pos:{coachTrust:6,morale:2},
+    tone_neu:"«Ho capito. Lavoro e aspetto la mia occasione.»",ef_neu:{coachTrust:2},
+    tone_neg:"«Col mister di prima giocavo sempre: spero che non cambi niente.»",ef_neg:{coachTrust:-6,morale:-2}};}
+/* i numeri della stagione che spettano al mister esonerato (gia' scritti nel suo rigo dello storico) */
+function quota1014(p){const s=(p&&p.season)||1;const e=((p&&p.coachHistory)||[]).find(c=>c&&c.esonerato1014&&c.season===s);return e?{goals:e.goals|0,assists:e.assists|0,matches:e.matches|0}:{goals:0,assists:0,matches:0};}
+function esonero1014(p,nuovo){if(!_g1014())return{};const old=(p&&p.coach)||{};const s=(p&&p.season)||1;
+  const rigo={name:old.name||"Il Mister",style:old.style||"Bilanciato",season:s,club:(p.club&&(p.club.n||p.club.name))||null,goals:p.goals||0,assists:p.assists||0,matches:p.matches||0,ovr:p.ovr||60,coachTrust:p.coachTrust||60,esonerato1014:true,week:p.week||1};
+  return{coach:{name:nuovo.name,style:nuovo.style,trustMod:nuovo.trustMod||0},coachHistory:[...((p&&p.coachHistory)||[]),rigo].slice(-20)};}
 function coachDiClub23(club,season,p){try{const k=String((club&&(club.id||club.n))||"x")+"|"+(season||1);let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;h=Math.abs(h);
   const cs=COACH_STYLES[(h>>>5)%COACH_STYLES.length];return{name:misterLibero215("Mister "+COACH_NAMES[h%COACH_NAMES.length],p,h),style:cs.style,trustMod:cs.trustMod,desc:cs.desc};}catch(_e){return null;}}
 // Sprint 11 — S11.4 Derby database

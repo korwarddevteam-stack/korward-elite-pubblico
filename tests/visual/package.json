@@ -227,6 +227,7 @@
     "save-compat": "node run-save-compat.mjs",
     "popolarita-993": "node popolarita-993.mjs",
     "giocatore-mese-1015": "node giocatore-mese-1015.mjs",
+    "esonero-1014": "node esonero-1014.mjs",
     "offerte-1000": "node offerte-1000.mjs && (CPM_NO_G1000=1 node offerte-1000.mjs; test $? -eq 1)",
     "stato-rosa-911": "node stato-rosa-911.mjs && CPM_PROVA_ROSSO=1 CPM_STAGIONI=2 node stato-rosa-911.mjs",
     "infortuni-914": "node infortuni-914.mjs && CPM_PROVA_ROSSO=1 CPM_STAGIONI=1 node infortuni-914.mjs",
