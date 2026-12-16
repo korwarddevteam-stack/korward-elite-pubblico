@@ -24,9 +24,15 @@ for (const v of VARIANTI) {
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, { timeout: 60000 });
   await sleep(1500);
   try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
-  await sleep(2500);
-  await page.evaluate(() => { const b2 = Array.from(document.querySelectorAll('button')).find(x => /Gioca vs/i.test(x.textContent || '')); if (b2) b2.click(); }); await sleep(1500);
-  await page.evaluate(() => { const b2 = Array.from(document.querySelectorAll('button')).find(x => /Gioca la partita/i.test(x.textContent || '')); if (b2) b2.click(); }); await sleep(2500);
+  /* [giro 1033] il flusso d'ingresso e' quello di lib/partita-166.mjs (aperture dell'anno chiuse dal gancio, poi il prompt della partita e la
+     pre-partita del giro 1027): il vecchio giro di clic su «Gioca vs» non trovava piu' niente tra conferenze e sponsor. */
+  await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); await sleep(600);
+  for (let i = 0; i < 12; i++) { const n = await page.evaluate(() => (window.__CPM_CAREER.openingPending() || []).length); if (!n) break; await page.evaluate(() => window.__CPM_CAREER.resolveOpening()); await sleep(300); }
+  await page.evaluate(() => { try { window.__CPM_CAREER.dismiss && window.__CPM_CAREER.dismiss(); } catch (e) {} });
+  if (v.k !== 0) { /* il ritmo della funzione pura si legge una volta sola, sulla prima variante: qui serve solo la partita */ }
+  await page.evaluate(() => window.__CPM_CAREER.apriPartita('starter')); await sleep(700);
+  await page.evaluate(() => { const b2 = Array.from(document.querySelectorAll('[data-cpm="partita23"] button')).find(x => /^Gioca la partita/i.test((x.textContent || '').trim())); if (b2) b2.click(); }); await sleep(1500);
+  for (let i = 0; i < 3; i++) { await page.evaluate(() => { const b2 = [...document.querySelectorAll('[data-cpm="prepartita23"] button')].find(x => /^(?:Vedi le formazioni|Gioca la partita)/.test((x.textContent || '').trim())); if (b2) b2.click(); }); await sleep(1500); }
   for (let i = 0; i < 30; i++) { const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (ph === 'playing') break; await page.keyboard.press('Enter'); await sleep(1500); }
   if (v.k === 0) {
     const A = await page.evaluate(() => { const f = window.__CPM_TASSO28; if (!f) return null;
