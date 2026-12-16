@@ -39,7 +39,7 @@ async function braccio(rosso) {
     R.m = await page.evaluate(() => {
       const W = window.__R1029, per = {}; let vestiti = 0;
       W.sc.traverse(o => { if (o.userData && o.userData.cpmNativeHair && o.userData.cpmNativeHair.applied) vestiti++;
-        if (!o.isMesh) return; [].concat(o.material || []).forEach(mt => { const t = mt && mt.map; const s = t && t.image && (t.image.currentSrc || t.image.src); if (s && /hair-colors/.test(s)) { const k = s.split('/').pop(); (per[k] = per[k] || new Set()).add(t.uuid); } }); });
+        if (!o.isMesh) return; [].concat(o.material || []).forEach(mt => { const t = mt && mt.map; const s = t && t.image && (t.image.currentSrc || t.image.src || t.image._src1035); if (s && /hair-colors/.test(s)) { const k = s.split('/').pop(); (per[k] = per[k] || new Set()).add(t.uuid); } }); });
       const mappe = {}; for (const k in per) mappe[k] = per[k].size;
       return { vestiti, mappe, immagini: Object.keys(mappe).length, totale: Object.values(mappe).reduce((a, x) => a + x, 0), textureVive: W.r.info.memory.textures, geometrie: W.r.info.memory.geometries };
     });
