@@ -10,6 +10,7 @@
    Uso: cd tests/visual && CPM_CHROME=/opt/pw-browsers/chromium node classifica-977.mjs */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { contaSalvataggi543, attendiSalvataggio543, attendiEvento543 } from './lib/attese-543.mjs';
 const ROSSO = process.env.CPM_ROSSO977 === '1';
 const leggi = f => { const j = JSON.parse(fs.readFileSync(new URL('./fixtures/' + f, import.meta.url))); let v = j['cpm-v3'] || j; if (typeof v === 'string') v = JSON.parse(v); return v.player ? v : { phase: 'career', player: v }; };
 const S20 = leggi('save-c177-s5w20.json'), S38 = leggi('save-190-s12-ovr93.json');
@@ -36,7 +37,7 @@ for (const k of CASI) {
   const ante = await page.evaluate(() => window.__CPM_ANTE212 || null);
   await page.evaluate(() => window.__CPM_CAREER.goTab('standings')); await sleep(800);
   await page.evaluate(lg => { const s = document.querySelector('select[data-cpm="lega23"]'); if (s) { const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(s, lg); s.dispatchEvent(new Event('change', { bubbles: true })); } }, club.lg);
-  await sleep(1200);
+  await attendiSalvataggio543(page, { motivo: 'classifica-977: salvataggio dopo il cambio di lega' });
   const tab = await page.evaluate(() => window.__CPM_G977 || null);
   const mondoTab = await page.evaluate(({ lg }) => { const g = JSON.parse(localStorage.getItem('cpm-v3')).player; return calcWorldStandings(lg, g.season || 1, g.week || 1, g.leagueOverrides || {}).map(t => (t.id || t.n) + ':' + (t.pts | 0) + ':' + (t.played | 0)).join(','); }, { lg: club.lg });
   out.push({ caso: k.id, mondoDiverso: !!(ante && ante.tab !== mondoTab), club: club.id, lg: club.lg, ante: ante && ante.pos, tab: tab && tab.pos, uguale: !!(ante && tab && ante.tab === tab.tab), mondo: ante && ante.fonte, errs });

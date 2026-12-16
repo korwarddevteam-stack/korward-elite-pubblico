@@ -167,6 +167,44 @@ voce('npd-756.mjs', ["new Function('return ' + m[0]"], 'nodo', () => {
     return [...['_brandOk453', '_notoOk453', '_statusOk453'].map(n => [n, espr(riga(n)), {}]), ['_primaCasa77', espr(HTML.slice(i0, HTML.indexOf('};\n', i0) + 1).replace(/^const _primaCasa77=/, '')), { extra: ['window'] /* la sonda dichiara `const window = ...` giusto prima dell'eval */ }]];
   });
 }
+/* [giro 1033 · PO-1237] sonde dei giri 877-1029 entrate senza voce: ognuna riprende le STESSE fette di sorgente della sonda (stesse regex/ancore) */
+const S18 = SRC('18-career-app.jsx'), S09 = SRC('09-audio-scout-anagrafiche.jsx'), S05 = SRC('05-cronaca-stadi-formazioni.jsx'), S08 = SRC('08-panchina-derby-meteo-cori.jsx'), S16 = SRC('16-scene-3d-cerimonie.jsx');
+const preso = (src, re, nome) => { const m = src.match(re); if (!m) throw new Error(`${nome} non trovata`); return m[0]; };
+voce('avviso-985.mjs', ["new Function('window','senatore878',src+';return avviso985;')"], 'nodo', () => {
+  const i = S09.indexOf('function avviso985('), j = S09.indexOf('\nfunction effetto878(', i); if (i < 0 || j < 0) throw new Error('avviso985 non trovata');
+  return [['avviso985', avvolgi(['window', 'senatore878'], S09.slice(i, j) + ';return avviso985;'), {}]]; });
+voce('esonero-1014.mjs', ["vm.runInContext(codice + ';this.F={nuovoMister1014"], 'vm', () => [['blocco esonero 1014', [
+  preso(S08, /const COACH_NAMES=\[[^\n]*\n/, 'COACH_NAMES'), preso(S08, /const COACH_STYLES=\[[\s\S]*?\n\];\n/, 'COACH_STYLES'),
+  preso(S08, /function misterUsati215\(p\)[^\n]*\n/, 'misterUsati215'), preso(S08, /function misterLibero215\(nome,p,h\)[^\n]*\n[^\n]*\n[^\n]*\n/, 'misterLibero215'),
+  preso(S08, /const _g1014=[\s\S]*?(?=function coachDiClub23)/, 'blocco 1014')].join('\n'), { extra: ['window', 'NAME_BY_NAT'] /* il contesto vm della sonda: {window, Math, String, Array, Object, Set, NAME_BY_NAT} */ }]]);
+voce('ex-club-1017.mjs', ["const mk = new Function('window', `${hashSrc"], 'nodo', () => {
+  const fn = preso(SRC('15-live-match.jsx'), /function exAvv1017\(player,opponent\)\{[\s\S]*?\n\}\n/, 'exAvv1017');
+  let hs = (SRC('02-club-leghe-albo.jsx').match(/function hashStr\([\s\S]*?\n\}/) || SRC('01-bootstrap-tema-avatar.jsx').match(/function hashStr\([\s\S]*?\n\}/) || [])[0] || null;
+  if (!hs) for (const f of fs.readdirSync(path.join(R, 'src')).filter(x => x.endsWith('.jsx'))) { const m = SRC(f).match(/(?:const hashStr=|function hashStr\()[^\n]*/); if (m) { hs = m[0]; break; } }
+  if (!hs) throw new Error('hashStr non trovata');
+  return [['exAvv1017', avvolgi(['window'], `${hs.startsWith('function') ? hs : hs.replace(/;?$/, ';')}\n${fn}\nreturn exAvv1017;`), {}]]; });
+voce('giocatore-mese-1015.mjs', ["vm.runInContext(codice + ';this.F={premioMese1015"], 'vm', () => [['premioMese1015 + scriviPremioMese1015', [
+  preso(S09, /function hashStr\(s\)\{[^\n]*\n/, 'hashStr'), preso(S05, /function _g993\(\)[\s\S]*?\nfunction popGain\(p,amt\)\{[\s\S]*?\n\}\n/, 'popGain'),
+  preso(S05, /function _g1015\(\)[\s\S]*?\nfunction scriviPremioMese1015\(q,wk,r\)\{[\s\S]*?\n\}\n/, 'premioMese1015')].join('\n'),
+  { extra: ['window', 'getLeagueClubs', 'NAME_BY_NAT', 'clamp', 'capDiary', 'TH'] /* il contesto vm della sonda */ }]]);
+voce('popolarita-993.mjs', ["vm.runInContext(m[0] + ';this.popGain=popGain;'"], 'vm', () => [['popGain', preso(S05, /function _g993\(\)[\s\S]*?\nfunction popGain\(p,amt\)\{[\s\S]*?\n\}\n/, 'popGain'), { extra: ['window'] }]]);
+voce('rumore-n470.mjs', ["vm.runInNewContext(h.replace('const _h470="], 'vm', () => {
+  const h = preso(S16, /const _h470=\(x,y,z\)=>\{[^\n]*\};/, '_h470');
+  const i0 = S16.indexOf('const _nc470='), i1 = S16.indexOf('return (a+(b-a)*fx)', i0), i2 = S16.indexOf('}', S16.indexOf('*fz;', i1)); if (i0 < 0 || i1 < 0) throw new Error('_n470 non trovata');
+  return [['_h470 + cache _n470', h + '\n' + S16.slice(i0, i2 + 1), { extra: ['window', 'conta'] /* la sonda mette window e il contatore `conta` */ }]]; });
+voce('saghe-986.mjs', ["const gate=new Function('window','sn','A','_sagaState','p'"], 'nodo', () => {
+  const i = S18.indexOf('const _st986='), j = S18.indexOf('\n      }', i); if (i < 0 || j < 0) throw new Error('cancello 986 non trovato');
+  return [['cancello _st986', avvolgi(['window', 'sn', 'A', '_sagaState', 'p'], `let r="passa";for(const _ of [1]){${S18.slice(i, j + 8).replace(/continue;/g, '{r="blocca";break;}')}} return r;`), {}]]; });
+voce('saghe-seme-877.mjs', ["return new Function('window',hashSrc+mixSrc+semeSrc+"], 'nodo', () => {
+  const S13 = SRC('13-prepartita-formazioni.jsx');
+  const hashSrc = preso(S09, /function hashStr\(s\)\{[^\n]*\}/, 'hashStr'), mixSrc = preso(S13, /const _mix32=x=>\{[^\n]*\};/, '_mix32'), semeSrc = preso(S18, /const _seme877=\(id,tag,sn\)=>\{[^\n]*\};/, '_seme877');
+  return ['capinj', 'erede'].map(tag => { const i = S18.indexOf('_seme877(((p.club&&p.club.id)||"x"),"' + tag + '"'); if (i < 0) throw new Error('trigger ' + tag);
+    const j = S18.indexOf('wk!==', i), e = S18.indexOf('\n', j); const b = S18.slice(i, e).replace('(p.season||1)', 'sn').replace(/\(\(p\.club&&p\.club\.id\)\|\|"x"\)/, 'id');
+    return ['trigger ' + tag, avvolgi(['window'], hashSrc + mixSrc + semeSrc + `return (id,sn,wk)=>{const h=${b} return true;}`), {}]; }); });
+voce('volume-921.mjs', ["new Function('window', m[0] + '\\nreturn {volPos921,posVol921};')"], 'nodo', () => [['volPos921+posVol921',
+  avvolgi(['window'], preso(S09, /const _g921On=[^\n]*\nconst volPos921=[^\n]*\nconst posVol921=[^\n]*/, 'volPos921') + '\nreturn {volPos921,posVol921};'), {}]]);
+/* classifica-919: le stringhe GIUDICE e att927 sono funzioni che la sonda valuta nella pagina del gioco */
+voce('classifica-919.mjs', ['const G = eval(giudice);', 'const ATT = eval(att927);'], 'pagina', () => [...locali('classifica-919.mjs', 'GIUDICE'), ...locali('classifica-919.mjs', 'att927')].map(([e, t]) => [e, espr(t), {}]));
 /* — contesti vm — */
 const CI_RUNNER = () => { const L = SONDA('ci-runner.mjs').split('\n'); const a = L.findIndex(l => l.startsWith('const CATENE = {')), m = L.findIndex(l => l.startsWith('const MAPPA = ['));
   const z = L.findIndex((l, i) => i > m && l.startsWith('];')); if (a < 0 || m < 0 || z < 0) throw new Error('CATENE/MAPPA non trovate in ci-runner.mjs');
@@ -205,7 +243,7 @@ voce('test/logic/indice-primavera-163.test.mjs', ["const i0 = s.indexOf('const I
   const i0 = s.indexOf('const IP153_TACCHE='), i1 = s.indexOf('function partitaChiave163('), i2 = s.indexOf('}catch(_e){return null;}}', i1) + '}catch(_e){return null;}}'.length;
   const j0 = s9.indexOf('function _no259('), j1 = s9.indexOf('\n', s9.indexOf('return a.sort((x,y)=>((y.pts', j0));
   if (i0 < 0 || i1 < i0 || i2 < i1 || j0 < 0 || j1 < j0) throw new Error('fette non trovate');
-  return [['indicePrimavera + partitaChiave163', avvolgi(['CLUBS', 'isDerby', '_ovrToWageWeekly133', 'hashStr', 'seededRng'], s9.slice(j0, j1) + '\n' + s.slice(i0, i2) + '\nreturn {indicePrimavera,partitaChiave163};'), {}]]; });
+  return [['indicePrimavera + partitaChiave163', avvolgi(['CLUBS', 'isDerby', '_ovrToWageWeekly133', 'hashStr', 'seededRng'], s9.slice(j0, j1) + '\n' + s.slice(i0, i2) + '\nreturn {indicePrimavera,partitaChiave163};'), { extra: ['COACH_NAMES', 'COACH_STYLES', 'TH', 'clamp', 'generateSeasonCalendar', 'simulateMatch'] /* [giro 1033] la fetta (da IP153_TACCHE a partitaChiave163) ora contiene anche le funzioni del giro 912 (convocazione/esordio/primoContratto...) che leggono questi nomi; la sonda chiama SOLO indicePrimavera e partitaChiave163, che non li toccano */ }]]; });
 /* — gia' rotte di loro, in archivio: l'ancora che cercano nel gioco non esiste piu' (la sonda stessa esce «blocco … non trovato»). Non si correggono: sono ritirate */
 const SCADUTE = { 'archivio/rivale-patto-variety-test.mjs': 'cerca `const _ang=[],_myS=p.goals||0,_rvS=p.rival.goals||0;` ma il gioco ora scrive `const _ang=[],_myS=(typeof leagueGoalsOf==="function")?...` (src/18 r.4130): esce «blocco angoli del rivale non trovato» prima di valutare' };
 /* — pulite per costruzione: il testo non nasce dal gioco — */
@@ -213,6 +251,9 @@ const COSTRUZIONE = {};
 for (const f of ['archivio/_festa47-foto.mjs', 'archivio/_gala-foto.mjs', 'archivio/apertura-naturale-sonda.mjs', 'archivio/codici-naturali-sonda.mjs', 'archivio/conduzione-piede-sonda.mjs',
   'archivio/punizione-taccuino-sonda.mjs', 'archivio/ritardo-eroe-sonda.mjs', 'archivio/ritorno-sonda.mjs', 'archivio/stacco-eroe-sonda.mjs', 'archivio/stacco-naturale-sonda.mjs'])
   COSTRUZIONE[f] = 'il testo e\' CPM_INIT, scritto da chi lancia la sonda (new Function(process.env.CPM_INIT) per addInitScript): niente estratto dal gioco';
+/* [giro 1033 · PO-1237] `eval(comp)`: `comp` e' il NOME di un componente del gioco (es. 'ModalePartita') risolto nella pagina del gioco: niente testo estratto */
+for (const f of ['censimento-scene-1029.mjs', 'fluidita-1029.mjs', 'mani-1029.mjs', 'ombre-1029.mjs', 'passi-1029.mjs', 'volti-1029.mjs'])
+  COSTRUZIONE[f] = "eval(<nome di componente>) nella pagina del gioco: il nome lo passa la sonda, non c'e' testo estratto";
 COSTRUZIONE['clip-180.mjs'] = 'valuta GLTFLoader.js da node_modules/three (libreria di terzi, non estratto dal gioco)';
 
 /* ───────── 1. censimento ───────── */

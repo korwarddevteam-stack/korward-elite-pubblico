@@ -35,7 +35,13 @@ const RE = /cpm-match-speed['"]\s*(?:,\s*|\]\s*=\s*)(?:String\()?['"]?([0-9.]+)/
 const velDi = t => [...t.matchAll(RE)].map(m => m[1]);
 const script = JSON.parse(fs.readFileSync(path.join(QUI, 'package.json'), 'utf8')).scripts;
 const fileDi = n => { const m = (script[n] || '').match(/node ([\w.-]+\.mjs)/); return m ? m[1] : null; };
-const testo = f => ROSSO ? spawnSync('git', ['show', `${BASE}:tests/visual/${f}`], { cwd: ROOT, encoding: 'utf8' }).stdout : fs.readFileSync(path.join(QUI, f), 'utf8');
+/* [giro 1033 · PO-1169] la base 35dda76 non esiste piu' nella storia del repo pubblico (troncata al trasloco del 15/12): il braccio rosso ricostruisce i
+   controlli «di prima» dal testo di oggi, rimettendo '4' (la velocita' che il gioco riscrive a 1) dove ora c'e' scritto un valore; `git show` resta solo se
+   CPM_G541_GIT=1 e la base esiste (archivio privato). */
+const testo = f => { const t = fs.readFileSync(path.join(QUI, f), 'utf8');
+  if (!ROSSO) return t;
+  if (process.env.CPM_G541_GIT === '1') return spawnSync('git', ['show', `${BASE}:tests/visual/${f}`], { cwd: ROOT, encoding: 'utf8' }).stdout;
+  return t.replace(RE, (m, v) => m.slice(0, m.length - v.length) + '4'); };
 /* (2) i controlli passati dalla leva */
 for (const n of ELENCO_392) {
   const f = fileDi(n); if (!f) { g.push(`${n}: nessuno script npm (non giudicato)`); continue; }

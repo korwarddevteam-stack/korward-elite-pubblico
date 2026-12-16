@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { contaSalvataggi543, attendiSalvataggio543, attendiEvento543 } from './lib/attese-543.mjs';
 
 const FOTO = path.join(ROOT, 'docs', 'sviluppo', 'giro850'); fs.mkdirSync(FOTO, { recursive: true });
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
@@ -78,11 +79,13 @@ async function braccio(rosso) {
     r.offerte = await p2.evaluate(() => [...document.querySelectorAll('.cpm-offers > *')].map(c => ({ nome: (c.querySelector('div[style*="font-weight: 700"]') || c).innerText.split('\n')[0].trim(), padre: !!c.querySelector('[data-cpm="vivaio850"]') })));
     await foto(p2, `${tag}-offerte-412.png`, '.cpm-offers');
     console.log(`  ${tag} D: offerte ${JSON.stringify(r.offerte)}`);
+    const n850 = await contaSalvataggi543(p2);
     try { await p2.locator('.cpm-offers > *').first().getByText('Scegli', { exact: false }).click({ timeout: 8000 }); } catch (e) { }
-    await sleep(3000);
+    /* la carriera non e' ancora montata (niente __CPM_CAREER da confrontare): l'evento e' una scrittura di 'cpm-v3' dopo il clic, con il giocatore dentro */
+    await attendiEvento543(p2, (n) => { try { return window.__T543.n > n && !!JSON.parse(localStorage.getItem('cpm-v3')).player; } catch (e) { return false; } }, { arg: n850, motivo: 'figlio-850: offerta scelta e salvata' });
     const leggi = () => p2.evaluate(() => { try { const s = JSON.parse(localStorage.getItem('cpm-v3') || 'null'); return s && s.player ? { name: s.player.name, club: s.player.club && s.player.club.id, padre: s.player.famiglia && s.player.famiglia.padre && s.player.famiglia.padre.nome } : null; } catch (e) { return null; } });
     r.salvato = await leggi();
-    await p2.reload({ waitUntil: 'load', timeout: 90000 }); await sleep(3000);
+    await p2.reload({ waitUntil: 'load', timeout: 90000 }); await attendiEvento543(p2, () => { try { return !!JSON.parse(localStorage.getItem('cpm-v3')).player; } catch (e) { return false; } }, { motivo: 'figlio-850: pagina riaperta con il salvataggio' });
     r.riaperto = await leggi();
     console.log(`  ${tag} D: salvato ${JSON.stringify(r.salvato)} · dopo riapertura ${JSON.stringify(r.riaperto)}`);
     await ctx2.close();

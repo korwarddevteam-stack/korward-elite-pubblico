@@ -13,6 +13,7 @@
    CPM_FOTO=1 scrive out/g863/863-<tipo>.jpg (la scena a meta' durata). CPM_SOLO=spot,ospedale per un sottoinsieme.
    CPM_RESA=r,g,b (solo taratura di RESA240.impegno). Uscita 0 = verde. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { contaSalvataggi543, attendiSalvataggio543, attendiEvento543 } from './lib/attese-543.mjs';
 import fs from 'node:fs';
 const ROSSO = process.env.CPM_ROSSO === '1', ROSSOP = process.env.CPM_ROSSO === 'P', FOTO = !!process.env.CPM_FOTO;/* [giro 957] CPM_ROSSO=P arma __CPM_NO_G957P: solo H (pelle della coscia sotto i calzoncini dello spot) deve cadere */
 const RESA = process.env.CPM_RESA ? process.env.CPM_RESA.split(',').map(Number) : null;
@@ -53,7 +54,7 @@ for (const [id, tipo, attese] of CASI) {
     if (come === 'salta' && tipo !== 'spot') continue;/* «Salta» si giudica una volta: e' lo stesso tasto per le quattro scene */
     const { ctx, page, err } = await apri(b, port, w); const E = { id, tipo, come, guasti: [] };
     const r = await page.evaluate(i => window.__CPM_CAREER.apriImpulso(i), id); if (r !== true) E.guasti.push('impulso non aperto: ' + r);
-    await sleep(800); const prima = await giocatore(page);
+    await attendiSalvataggio543(page, { motivo: 'impegni-863: impulso aperto' }); const prima = await giocatore(page);
     const ok = await page.evaluate(() => { const bt = [...document.querySelectorAll('button')].filter(x => x.offsetParent && /^\s*\S+\s/.test(x.textContent || '') && x.closest('[role=dialog],div'));
       const c = bt.find(x => /Firmo|Ci vado con|Vado —|Lo pago io/.test(x.textContent || '')); if (!c) return false; c.click(); return true; });
     if (!ok) E.guasti.push('risposta che accetta non trovata');
@@ -90,7 +91,7 @@ for (const [id, tipo, attese] of CASI) {
         await sleep(400); const via = await page.evaluate(() => !document.querySelector('[data-cpm=impegno863]')); const d = await page.evaluate(() => { const s = window.__CPM_IMP863; return s && s.tFine ? { durata: Math.round(s.tFine - s.t0), fine: s.fine } : null; });
         E.durata = d; if (!via || !d || d.fine !== 'salta' || d.durata > 5000) E.guasti.push('C: «Salta» non chiude ' + JSON.stringify(d));
       }
-    } else await sleep(2000);
+    } else await attendiSalvataggio543(page, { motivo: 'impegni-863: esito salvato' });
     const dopo = await giocatore(page); E.scarti = {}; for (const k of CAMPI) E.scarti[k] = +(((dopo && dopo[k]) || 0) - ((prima && prima[k]) || 0)).toFixed(3);
     E.errori = err; if (err.length) E.guasti.push('errori pagina: ' + err.join(' | '));
     esiti.push(E); console.log(`${tipo.padEnd(12)} ${come.padEnd(6)} velo ${E.velo} · corpi ${E.scena && E.scena.corpi} · pelle ${E.pelle ? E.pelle.de : '-'} · palla ${E.palla ? E.palla.tocchi + '/' + E.palla.maxY : '-'} · durata ${E.durata ? E.durata.durata + ' ' + E.durata.fine : '-'} · scarti ${JSON.stringify(E.scarti)}${E.guasti.length ? '\n   ✗ ' + E.guasti.join('\n   ✗ ') : ''}`);

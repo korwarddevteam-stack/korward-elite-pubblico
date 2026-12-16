@@ -9,6 +9,7 @@
    Uso: CPM_CHROME=/opt/pw-browsers/chromium node forma-avv-834.mjs */
 import fs from 'node:fs'; import path from 'node:path';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { contaSalvataggi543, attendiSalvataggio543, attendiEvento543 } from './lib/attese-543.mjs';
 import { SAVE, INIT } from './lib/banco-g0.mjs';
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
@@ -37,7 +38,7 @@ async function home(rossi, conForma, dsf, foto) {
   await page.addInitScript(() => { try { const v = sessionStorage.getItem('h834'); if (v) localStorage.setItem('cpm-v3', v); } catch (e) {} });
   await page.addInitScript(() => { const s = document.createElement('style'); s.textContent = '*,*::before,*::after{transition:none!important;animation:none!important}'; document.addEventListener('DOMContentLoaded', () => document.head.appendChild(s)); });
   const pronta = () => page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
-  await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await pronta(); await sleep(800);
+  await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await pronta(); await attendiEvento543(page, () => { try { return !!JSON.parse(localStorage.getItem('cpm-v3')).player; } catch (e) { return false; } }, { motivo: 'forma-avv-834: salvataggio di prova presente' });
   await page.evaluate(({ forma }) => { const s = JSON.parse(localStorage.getItem('cpm-v3')); const p = s.player;
     const pool = CLUBS; const c = pool.find(x => x.id === 'liv'); p.club = { ...c }; const lc = pool.filter(x => x.lg === c.lg);
     p.calendar = generateSeasonCalendar(p.club, lc, p.season * 777 + hashStr(p.club.id)); const m = p.calendar.find(x => x.week > p.week && x.opponentId); p.week = m.week;
