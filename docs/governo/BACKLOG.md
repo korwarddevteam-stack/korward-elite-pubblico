@@ -1272,6 +1272,7 @@ Numeri assegnati dal treno il 14/12 (PO-1134…PO-1166). Le voci FATTE sono già
 | PO-1230 | 16/12 | Memoria pulita a 6 partite di fila (tele e teste in cache si fermano?) | misura | DA FARE · Sonnet, solo misura su Actions | — | — | memoria-938 | giro 1034 |
 | PO-1231 | 16/12 | Layout PC: colonna max ~760 px sopra 1024 px e .cpm-leggi289 sui paragrafi lunghi della Home (tocca pc-tablet-292) | miglioria (schermate) | IN CORSO · giro 1030 (Sonnet) | giro 1030 | — | pc-tablet-292 | giro 1030 |
 | PO-1232 | 16/12 | Richiesta di Antonio (via coordinatore): in Club > Lo spogliatoio il «Mentore» è un U21 in panchina → correggere la regola dei ruoli Mentore/Capitano/Rivale interno | correzione (carriera, spogliatoio) | FATTA 7.999.413 · giro 1036 | giro 1036 | — | da creare | coordinatore |
+| PO-1233 | 16/12 | Richiesta di Antonio: «Le storie in Home sono nascoste in fisarmonica in fondo» → portare in alto la storia che chiede una scelta con un segnale di novità; togliere i doppioni (titolo ripetuto nella card «La corsa al capocannoniere»; «Duello capocannoniere» simile) | miglioria (Home, UI) | IN CORSO · giro 1037 (Sonnet, UI) | giro 1037 | — | da creare | Antonio via coordinatore |
 
 ## Ricostruzione (fonti e regole di stato)
 
