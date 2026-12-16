@@ -291,6 +291,7 @@
     "firma-1019": "node firma-1019.mjs",
     "capelli-1029": "node capelli-1029.mjs",
     "passi-1029": "node passi-1029-g.mjs",
+    "parata-1029": "node parata-1029.mjs",
     "censimento-1029": "node censimento-scene-1029.mjs",
     "punteggio-940": "node punteggio-940.mjs",
     "gesti-884": "node gesti-884.mjs",
