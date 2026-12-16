@@ -6,6 +6,10 @@
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = process.env.CPM_ROSSO === '1';
 const srv = await startServer(); const port = srv.address().port; const browser = await launchBrowser();
+/* [giro 1033, PO-1169] il tetto delle cifre e' il corpo «display» della scala tipografica (FS.display = 32, src/01), quello del disegno in vigore:
+   il 24 (FS.h) era il metro del 7.999.23, prima che la home avesse il riquadro stagione a cifre grandi; sopra il display (displayLg 44, hero 64) una cifra
+   della home e' ancora «troppo spazio». Il braccio rosso misura col vecchio tetto di 24: deve vedere le cifre da 32, prova che la misura funziona. */
+const CAP = ROSSO ? 24 : 32;
 const out = []; const E = [];
 for (const w of [360, 412]) {
   const page = await browser.newPage({ viewport: { width: w, height: 915 } }); await installCdnRoutes(page);
@@ -21,11 +25,11 @@ for (const w of [360, 412]) {
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, { timeout: 40000 });
   await sleep(1500); try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
   await sleep(2500);
-  const m = await page.evaluate(() => { const nums = [...document.querySelectorAll('.cpm-num')].filter(e => e.offsetParent);
+  const m = await page.evaluate((CAP) => { const nums = [...document.querySelectorAll('.cpm-num')].filter(e => e.offsetParent);
     const ga = nums.find(e => /^26\s·\s10$/.test(e.textContent.trim()));
     const r = ga ? { h: ga.getBoundingClientRect().height, fs: parseFloat(getComputedStyle(ga).fontSize) } : null;
-    const big = nums.map(e => ({ t: e.textContent.trim().slice(0, 12), fs: parseFloat(getComputedStyle(e).fontSize) })).filter(x => x.fs > 24);
-    return { ga: r, big }; });
+    const big = nums.map(e => ({ t: e.textContent.trim().slice(0, 12), fs: parseFloat(getComputedStyle(e).fontSize) })).filter(x => x.fs > CAP);
+    return { ga: r, big }; }, CAP);
   out.push({ w, ...m }); await page.close();
 }
 await browser.close(); srv.close();
@@ -34,7 +38,7 @@ const fails = [];
 /* [7.999.97 PO-178] il riquadro «Gol e assist» e' stato tolto dalla home nella 7.999.49 (parte A): la sua assenza non e' piu' un
    difetto; se torna, deve stare su una riga. Resta il tetto dei 24 px su tutte le cifre della home. */
 for (const o of out) { if (!o.ga) {} else if (o.ga.h > o.ga.fs * 1.6) fails.push(`${o.w}px: «26 · 10» a capo (alto ${o.ga.h.toFixed(0)} px, corpo ${o.ga.fs})`);
-  if (o.big.length) fails.push(`${o.w}px: cifre sopra i 24 px: ${JSON.stringify(o.big.slice(0, 4))}`); }
+  if (o.big.length) fails.push(`${o.w}px: cifre sopra i ${CAP} px: ${JSON.stringify(o.big.slice(0, 4))}`); }
 if (E.length) fails.push('errori di pagina: ' + E[0]);
-if (ROSSO) { const ok = fails.some(f => /24 px|a capo/.test(f)); console.log(ok ? '✅ ROSSO come atteso: senza il 7.999.23 tornano le cifre grandi' : '❌ il rosso non riproduce'); process.exit(ok ? 0 : 1); }
+if (ROSSO) { const ok = fails.some(f => /24 px|a capo/.test(f)); console.log(ok ? '✅ ROSSO come atteso: col metro di 24 px la misura vede le cifre da 32' : '❌ il rosso non riproduce'); process.exit(ok ? 0 : 1); }
 console.log(fails.length ? '❌ FAIL numeri-home\n  ' + fails.join('\n  ') : '✅ PASS numeri-home'); process.exit(fails.length ? 1 : 0);

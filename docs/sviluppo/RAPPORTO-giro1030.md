@@ -30,6 +30,16 @@ La griglia escludeva i fondi a gradiente (49 nodi su 14 schermate a 412). Ora li
 ## Lotto 6 — Opzioni, cursori del volume
 Occhio da designer + contrasto non testuale: il tratto pieno dei cursori era rosso scuro (#8e1f33) sulla scheda (~1,7:1, sotto il 3:1 dei componenti) e il tratto vuoto era bianco abbagliante in un'interfaccia scura. Ora `accentColor` oro e `colorScheme: dark` (parte vuota scura): src/19. Foto: `docs/collaudo-grafico/g1030/lotto6-opzioni-prima-dopo.png`. Guardiano statico: `anteprima-1030` esteso (verde + rosso). Verdi: design-system, griglia; accessibilita-234: il braccio verde passa (cursori 49 px, comandi audio 13/13), ma l'esito finale è ✗ perché il clone è shallow e non trova la base `ea02adf0^` (prova del manifest «non giudicato (git)»), non per questa modifica. Non posso confermare che sia verde sul treno.
 
+## Lotto 7 — pagina intera, tablet/PC, partita 2D (solo revisione, nessuna modifica al gioco)
+- Strumento: `CPM_PAGINA=1` (+ `CPM_ALTEZZA`) nella griglia mobile fa la foto della pagina INTERA (l'app scorre in un contenitore interno: si allunga la finestra). Usato a 412 su 14 schermate (Home 2541 px, Profilo 1940, Ufficio 2038).
+- Parti sotto la piega (Home, Profilo, Ufficio, Agente): gerarchia e riquadri coerenti, nessun difetto nuovo oltre ai lotti già fatti. Osservazione: la Home è lunga (circa 10 fisarmoniche in coda); è una scelta di prodotto, non la tocco.
+- Tablet 820 / PC 1280: la colonna dei contenuti è larga (~930 px a 1280) e le righe di testo da 12 px diventano lunghissime (es. testo dello sponsor su una riga sola). Esiste già la classe `.cpm-leggi289` (62ch) ma è applicata solo in alcuni punti. **Proposta, non fatta** (tocca il layout deciso dai giri 156/289/292 e serve il loro guardiano `pc-tablet-292`): limitare a ~760 px la colonna sopra i 1024 px e applicare `.cpm-leggi289` ai paragrafi lunghi delle card della Home.
+- Partita 2D (HUD, scelta, post-partita) a 412: nessun overflow, 0 sotto 10 px, contrasto 0 difetti; resa coerente. Foto: `docs/collaudo-grafico/g1030/partita-2d-412.png`.
+- Scena 3D (festa a fine partita, solo l'angolo della foto del banco): i corpi sembrano a bassa definizione; NON posso dire se sia il banco headless senza i corpi veri. Da giudicare dal giro 1029 con i corpi accesi.
+
+## Lotto 8 — colonna da PC a ~760 px (ok del coordinatore)
+`.cpm-career` sopra i 1024 px: max-width 680 px css (= ~760 a schermo, perché `.cpm-scroll` ha zoom 1,12; il primo tentativo a 760 css dava 852 a schermo), centrata (src/19, rosso `__CPM_NO_G1030D`). Prima 1180 css (~925-1000 a schermo, 150 caratteri per riga). Foto prima/dopo a 1280: `docs/collaudo-grafico/g1030/lotto8-pc1280-*.png`; a 412 nulla cambia (regola sopra 1024). Verdi: pc-tablet-292 (verde + rosso), pc-289, anteprima-1030 esteso. **Non ho applicato `.cpm-leggi289` ai paragrafi**: a 62ch (~400 px) in una colonna da 760 il testo occuperebbe poco più della metà e lascerebbe vuoto il resto; con la colonna già stretta le righe sono ~100 caratteri. Non ho rifatto la griglia completa a 412 dopo questa modifica (regola solo ≥1024): `pc-tablet-292` conferma «telefono identico».
+
 ## Club
 Ho guardato la schermata Club: gerarchia e riquadri già coerenti, nessuna modifica proposta ora.
 

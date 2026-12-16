@@ -1,7 +1,6 @@
 name: Prove giro 1035 (alleggerire prima della produzione)
 # [giro 1035, PO-1227/1228/1229] Prove pesanti del giro su Actions (regola di progetto): profilo A/B col rosso, guardiani delle teste e memoria.
-# Solo misura, nessuna scrittura nel repo. Parte solo a mano (Run workflow): unito nei rami del treno, un trigger push faceva ripartire
-# le prove a ogni unione.
+# Solo misura, nessuna scrittura nel repo. Parte solo a mano (il trigger push e' tolto: unito in main faceva partire una corsa su ogni ramo claude/** che lo eredita).
 on:
   workflow_dispatch:
 permissions:
@@ -12,7 +11,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        lavoro: [capelli-1035, memoria-938, volti-difesa-520, teste-470, P-verde, volti-gpu-590]
+        lavoro: [capelli-1035, difesa-1035, memoria-938, volti-difesa-520, teste-470, P-verde, volti-gpu-590]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
