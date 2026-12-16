@@ -829,10 +829,18 @@ function cgCapelli142(visual,appearance){try{if(!visual||typeof THREE==='undefin
     const nx=src.map(b=>{if(!b||b.name!=='Material.002')return b;const k=b.uuid+'|'+variant;let mt=_cgCapMat142.get(k);if(!mt){mt=b.clone();mt.name='KorwardNativeHair_'+variant;mt.map=tex;mt.color.set(0xffffff);mt.needsUpdate=true;_cgCapMat142.set(k,mt);}return mt;});
     m.material=Array.isArray(m.material)?nx:nx[0];});visual.userData.cpmNativeHair={variant,applied:1};};
   let t=_cgCapTex142.get(variant);if(t&&t._ok142){applica(t);return variant;}
+  /* [giro 1029 · PO-1219 «scene 3D di qualita', badando a prestazioni e memoria»] UNA MAPPA DEI CAPELLI PER COLORE. MISURATO
+     (censimento-scene-1029.mjs + sonda delle mappe, 412x915, corpi accesi): negli autografi, aperti prima di una partita (immagini dei
+     capelli non ancora preparate da prepara233), i corpi chiedevano la mappa tutti insieme e ogni richiesta partita prima che la prima
+     tornasse faceva la SUA mappa da 2048x2048: 9 mappe dei capelli (6 sole nere) invece di 3, ~21 MB di scheda grafica l'una. Ora la
+     prima richiesta mette in fila le altre e la mappa e' una sola. Rosso __CPM_NO_G1029 = una mappa per richiesta, come prima. */
+  const _g1029=!(typeof window!=='undefined'&&window.__CPM_NO_G1029);
+  if(_g1029&&t&&t._attese1029){t._attese1029.push(applica);visual.userData.cpmNativeHair={variant,applied:0,pending:true};return variant;}
   const im=(typeof window!=='undefined'&&window.__CPM_TESTE237)?window.__CPM_TESTE237[variant]:null;
   if(im&&im.complete&&im.naturalWidth>0){t=new THREE.Texture(im);t.flipY=false;t.needsUpdate=true;t._ok142=true;_cgCapTex142.set(variant,t);applica(t);return variant;}
   /* la testa resta quella del GLB finche' la mappa non e' arrivata (lezione PO-232: una mappa vuota col ritaglio alfa cancella la testa) */
-  new THREE.TextureLoader().load(urlTesta233(variant),lt=>{lt.flipY=false;lt.needsUpdate=true;lt._ok142=true;_cgCapTex142.set(variant,lt);applica(lt);});
+  const _fila1029=_g1029?{_attese1029:[applica]}:null;if(_fila1029)_cgCapTex142.set(variant,_fila1029);
+  new THREE.TextureLoader().load(urlTesta233(variant),lt=>{lt.flipY=false;lt.needsUpdate=true;lt._ok142=true;_cgCapTex142.set(variant,lt);if(_fila1029)_fila1029._attese1029.forEach(f=>{try{f(lt);}catch(_e){}});else applica(lt);},undefined,()=>{if(_fila1029&&_cgCapTex142.get(variant)===_fila1029)_cgCapTex142.delete(variant);});
   visual.userData.cpmNativeHair={variant,applied:0,pending:true};return variant;}catch(_e){return null;}}
 function corpoCG23(pkg,{shirt,shorts,socks,shoes,altezza}){try{
   if(!pkg||!pkg.scene||!(THREE.SkeletonUtils&&THREE.SkeletonUtils.clone))return null;
@@ -2243,6 +2251,7 @@ function ThreeMatchView(props){
     heroMark.rotation.x=Math.PI;scene.add(heroMark);
     // ===== 1.0b-CH38 — CALCIATORE GLB reale (CH38 Mixamo) per TUTTI (eroe + 21). ORA DEFAULT. Fallback automatico al procedurale se il GLB non carica. =====
     let glbAvatars=null; // [{root,mx,idle,run,proc,lx,lz}]
+    try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_AV1029=()=>glbAvatars;}catch(_e1029){}/* [giro 1029] solo banco: la sonda dei passi sul posto riconosce i corpi (eroe, lato, clip) */
     /* Animation-audit: sola osservabilità. Non legge né scrive lo stato del match;
        espone il costo istantaneo del renderer per il banco mobile. */
     const _animLodStats={frames:0,mixerUpdates:0,fullRate:0,halfRate:0,quarterRate:0,protected:0,lastFrameUpdates:0};
