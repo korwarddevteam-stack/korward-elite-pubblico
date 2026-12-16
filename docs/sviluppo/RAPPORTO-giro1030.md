@@ -27,6 +27,9 @@ Ogni membro dello staff era una riga con filetto, con l'icona isolata al centro 
 ## Lotto 5 — contrasto sui fondi a gradiente (Home «Come si inizia»)
 La griglia escludeva i fondi a gradiente (49 nodi su 14 schermate a 412). Ora li misura sul PEGGIORE fra le tinte dichiarate del gradiente (`nGradMisurati`/`nGradSotto`/`gradPeggiori` in dati.json). Risultato: 47 su 49 ok; **3 sotto soglia** nella Home: le cifre 1-2-3 di «Come si inizia» (inchiostro scuro su `oroCornice`, tratto #9c6a12: 4,09:1 contro 4,5). Corretto: tinta unica `TINTE.oro`, stessa aureola. Dopo: 0 sotto soglia su tutte le schermate (con e senza gradienti). Limite dichiarato: legge le tinte dei gradienti, non i pixel; le immagini (url) restano escluse. Foto: `docs/collaudo-grafico/g1030/lotto5-home-cifre-prima-dopo.png`. Guardiano: `anteprima-1030` esteso (verde + rosso). Verdi: design-system, home-199, crea-home-295, taratura griglia 14/14.
 
+## Lotto 6 — Opzioni, cursori del volume
+Occhio da designer + contrasto non testuale: il tratto pieno dei cursori era rosso scuro (#8e1f33) sulla scheda (~1,7:1, sotto il 3:1 dei componenti) e il tratto vuoto era bianco abbagliante in un'interfaccia scura. Ora `accentColor` oro e `colorScheme: dark` (parte vuota scura): src/19. Foto: `docs/collaudo-grafico/g1030/lotto6-opzioni-prima-dopo.png`. Guardiano statico: `anteprima-1030` esteso (verde + rosso). Verdi: design-system, griglia; accessibilita-234: il braccio verde passa (cursori 49 px, comandi audio 13/13), ma l'esito finale è ✗ perché il clone è shallow e non trova la base `ea02adf0^` (prova del manifest «non giudicato (git)»), non per questa modifica. Non posso confermare che sia verde sul treno.
+
 ## Club
 Ho guardato la schermata Club: gerarchia e riquadri già coerenti, nessuna modifica proposta ora.
 

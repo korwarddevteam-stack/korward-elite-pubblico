@@ -10,10 +10,12 @@ const rosso = process.env.CPM_PROVA_ROSSO === '1' || process.env.__CPM_NO_G1030B
 if (rosso) h = h.split('anteprima-voce1030').join('x').split('(lv?TINTE.oro:TH.cardBorder)').join('(TH.cardBorder)');
 const staff = h.includes('(lv?TINTE.oro:TH.cardBorder)');
 if (rosso) h = h.split('background:_homeStadio()?TINTE.oro:TH.warning').join('background:_homeStadio()?TINTE.oroCornice:TH.warning');
+if (rosso) h = h.split("accentColor:TINTE.oro,colorScheme:'dark'").join('accentColor:TH.primary');
+const cursori = h.includes("accentColor:TINTE.oro,colorScheme:'dark'");/* cursori audio: parte piena oro e vuota scura (rosso scuro su scheda ~1,7:1, vuoto bianco) */
 const cifre = !h.includes('background:_homeStadio()?TINTE.oroCornice:TH.warning,color:TINTE.bg');/* numeri di «Come si inizia»: inchiostro scuro su TINTA UNICA (sul gradiente oroCornice il tratto #9c6a12 dava 4,09:1) */
 const tessera = h.includes('data-cpm="anteprima-voce1030"');
 const q = ['Sett. 9 · 19 · 28 · 35', 'Sett. 5-15 + eliminazione', 'Da sett. 20'].map(t => (h.split('q:"' + t + '"').length - 1));
-const ok = tessera && staff && cifre && q.every(n => n >= 2);
-console.log(`anteprima-1030: tessera=${tessera} staff-riquadro=${staff} cifre-home=${cifre} chip(quando)=${q.join('/')}${rosso ? ' (braccio rosso)' : ''}`);
+const ok = tessera && staff && cifre && cursori && q.every(n => n >= 2);
+console.log(`anteprima-1030: tessera=${tessera} staff-riquadro=${staff} cifre-home=${cifre} cursori=${cursori} chip(quando)=${q.join('/')}${rosso ? ' (braccio rosso)' : ''}`);
 if (rosso) process.exit(ok ? 1 : 0);
 process.exit(ok ? 0 : 1);
