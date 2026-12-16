@@ -34,3 +34,11 @@ Motore, esiti, carriera, salvataggio (nessun campo nuovo), partite in casa, Simu
 ## Aperto
 - Sul banco la scena gira a pochi fotogrammi al secondo: la fluidità va guardata sul telefono.
 - In verticale l'insegna lunga dello stadio a fine scena è tagliata a sinistra (si legge la seconda parola intera).
+
+## Giro 1020 b — insegna dello stadio tagliata sul telefono (412 px in verticale)
+
+- Difetto: a pullman fermo l'insegna col nome dello stadio usciva dal bordo sinistro del quadro (nomi lunghi come «Stadio Olimpico Granata»).
+- Correzione (src/16): l'insegna è larga al massimo 17 e un nome lungo va su due righe bilanciate; camera e panoramica verso l'ingresso finiscono quando il pullman si ferma (5,2 s), non più a 8,2 s; niente lampioni davanti all'ingresso e all'insegna.
+- Misura: angoli dell'insegna proiettati nel quadro (`__CPM_G1020.insQ`/`insFermo`). Prima: x min −1,04 appena fermo. Dopo: 17/17 campioni dentro, x da −0,94 a 0,29 a 5,3 s e da −0,86 a 0,37 a 7,5 s; pullman sempre nel quadro (100%, altezza da fermo 0,112).
+- Guardiano `npm run pullman-1020`: nuova prova INSEGNA (ogni campione a pullman fermo dentro [−1,1]). Verde VERDE, rosso ROSSO su QUANDO e VERA.
+- Foto: `docs/sviluppo/giro1020/insegna-intera-412.jpg` (5,3 s e 7,5 s).

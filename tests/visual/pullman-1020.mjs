@@ -6,6 +6,7 @@
      2) PRONTA   scena disegnata, nessun errore, tifosi >= 150 (la folla della partita dietro le transenne)
      3) ARRIVO   il pullman parte da x >= 40, non torna mai indietro e dopo l'arrivo (5,2 s) e' fermo davanti all'ingresso (|x| < 0,3)
      4) QUADRO   dopo 1,5 s il pullman e' nel quadro in almeno il 95% dei campioni; fermo, alto almeno 0,10 del quadro
+     5b) INSEGNA [giro 1020 b] a pullman fermo l'insegna dello stadio sta tutta nel quadro del telefono (era tagliata a sinistra)
      5) NOMI     l'insegna 3D porta il nome dello stadio; la didascalia nomina stadio, club e avversario
      6) FRECCE   a pullman fermo le quattro frecce lampeggiano (accese in qualche fotogramma)
      7) SALTA    «Salta» dentro lo schermo, alto >= 44 px, in OGNI campione
@@ -50,7 +51,7 @@ async function banco(NO) {
       out.campioni++; if (c.vis) out.saltaVisibile++;
       if (c.fine) break; await sleep(250);
     }
-    out.G = await page.evaluate(() => { const G = window.__CPM_G1020 || {}; return { pronta: G.pronta, errore: G.errore, tifosi: G.tifosi, bus: G.bus, quadro: G.quadro, insegna: G.insegna, frecce: G.frecce, fine: G.fine, fineS: G.fineS,
+    out.G = await page.evaluate(() => { const G = window.__CPM_G1020 || {}; return { pronta: G.pronta, errore: G.errore, tifosi: G.tifosi, bus: G.bus, quadro: G.quadro, insegna: G.insegna, frecce: G.frecce, insFermo: G.insFermo, fine: G.fine, fineS: G.fineS,
       testo: (document.querySelector('[data-cpm="testo1020"]') || {}).textContent || '' }; });
     /* salto: seconda apertura, clic vero a 3 s */
     await page.evaluate(p => { window.__CPM_FINE1020 = null; window.__CPM_APRI1020(p); }, PROPS);
@@ -101,6 +102,7 @@ function giudica(o, v) {
   const Q = (G.quadro || []).filter(x => x[0] >= 1.5), qin = Q.length ? Q.filter(x => x[1]).length / Q.length : 0, fermi = Q.filter(x => x[0] >= 5.3), hmin = fermi.length ? Math.min(...fermi.map(x => x[2])) : 0;
   add('QUADRO', Q.length >= 10 && qin >= 0.95 && hmin >= 0.10, `nel quadro ${(qin * 100).toFixed(0)}% di ${Q.length} · altezza da fermo min ${hmin}`);
   add('NOMI', G.insegna === PROPS.stadio && G.testo.includes(PROPS.stadio) && G.testo.includes(PROPS.club.n) && G.testo.includes(PROPS.opp.n), `insegna «${G.insegna}» · didascalia «${G.testo}»`);
+  { const I = G.insFermo || [], ok = I.length >= 3 && I.every(q => q[1] >= -1 && q[2] <= 1 && q[3] >= -1 && q[4] <= 1); add('INSEGNA', ok, `fuori ${JSON.stringify(I.filter(q => !(q[1] >= -1 && q[2] <= 1 && q[3] >= -1 && q[4] <= 1)).slice(0,4))} · insegna nel quadro a pullman fermo in ${I.filter(q => q[1] >= -1 && q[2] <= 1 && q[3] >= -1 && q[4] <= 1).length}/${I.length} campioni · ultimo ${JSON.stringify(I[I.length - 1])}`); }
   add('FRECCE', G.frecce > 0, `fotogrammi con le frecce accese ${G.frecce}`);
   add('SALTA', o.campioni >= 10 && o.saltaVisibile === o.campioni, `${o.saltaVisibile}/${o.campioni}`);
   add('DURATA', G.fine && G.fine.come === 'fine' && G.fineS >= 8.5 && G.fineS <= 10, `fine ${JSON.stringify(G.fine)} · secondi di scena ${G.fineS}`);
