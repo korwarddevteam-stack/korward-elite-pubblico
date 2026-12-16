@@ -119,3 +119,15 @@ Misura a tappeto (misura-1022-posto.mjs, 7 tipi di highlight, corpi accesi): nes
 Correzione (src/12, `_passi469`): durante il gesto `miss` e la sua dissolvenza la regola dei passi del giro 469 resta accesa (piedi piantati, passo se serve). Rosso `__CPM_NO_G1022C`.
 Guardiano `npm run piedi-1022` (famiglia tiro, verde contro rosso sulle stesse scene): rosso scivola 66,7%, verde 16,7% (soglie: rosso >= 50%, verde <= 0,6 x rosso). ferma-455 resta verde (scivola a radice ferma 17,7% → 15,7%). Foto non fatte: il difetto e' un movimento, i numeri sono per piede-fotogramma.
 Aperto: le cerimonie e le altre scene 3D fuori dagli highlight non sono in questa misura (guardiano comune del giro 1029).
+
+## Pezzo 5: piedi che scivolano nei momenti da fermo, verso lo zero (16/12, sopra main 7.999.385 col giro 1029)
+Misura: sonda pattinamento-451, corpi accesi, famiglie tiro · difesa · piazzati, corpi a radice ferma, cause «da fermi» (riposo, disappunto, pressing, chiamata, conduzione).
+Prima: corpi vicini alla camera 20,9% dei piede-fotogrammi che scivolano (lod0), tutti 12,3%.
+Cause trovate e corrette (src/12, `_passi469`):
+- pressing, chiamata e conduzione montati a radice ferma: la clip è una corsetta, il corpo fermo «correva sul posto» (65-100%). Piedi piantati alla quota del piede più basso, passo solo se la posa si allontana davvero (rosso `__CPM_NO_G1022C`).
+- il piede piantato prendeva beccheggio e rollio dalla posa: la punta strisciava (era la causa maggiore, 65-77% → 16% sul pressing). Ora il piede piantato a terra tiene tutta la sua direzione (rosso `__CPM_NO_G1022D`).
+- isteresi: chi è piantato si scioglie solo oltre 0,6 m/s (la «lascia» a radice ferma scivolava 56-100%).
+Dopo (con il giro 1029 di main): corpi vicini 4,7%, tutti 4,1%. Guardiano `npm run piedi-1022` ora sui momenti da fermo di tiro+difesa: verde 3,8%, rosso 12,4% (soglie verde <= 6%, rosso >= 8% e >= 1,5 x verde). Verdi anche ferma-455, volano-366, portatore-286, test:logic.
+Provato e tolto: limite di velocità di rotazione dei corpi fermi (nessun guadagno misurabile, piazzati peggio).
+Restano: corpi che ruotano su se stessi (+gira 7-36%), disappunto nella sua coda (idle<miss 44%), scivolate e tuffi (movimento voluto).
+Foto: un fotogramma fermo non mostra uno scivolamento e nelle scene forzate l'eroe è in movimento (6 fotogrammi di gi128 guardati): i numeri sono per piede-fotogramma.
