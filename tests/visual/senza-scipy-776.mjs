@@ -29,14 +29,14 @@ else {
     if (!a.equals(b)) { let n = 0; for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) n++; dif.push(`testa-${l}.glb diverso da quello in git (${a.length} contro ${b.length} byte, ${n} byte diversi)`); }
     else note.push(`${l} identica`);
   }
-  const pel = spawnSync('python3', ['-B', '-I', '-c', `
+  const pel = spawnSync('python3', ['-B', '-E', '-P', '-c', `
 import sys; from PIL import Image; import numpy as np
 a = Image.open(sys.argv[1]).convert('RGB'); b = Image.open(sys.argv[2]).convert('RGB')
 print(a.size[0], round(float(np.abs(np.asarray(a).astype(int) - np.asarray(b).astype(int)).mean()), 3))`, path.join(fuori, 'pelle.webp'), path.join(ROOT, 'assets', 'teste470', 'pelle.webp')], { encoding: 'utf8' });
   const [lato, medio] = (pel.stdout || '').trim().split(' ').map(Number);
   if (lato !== 1024) dif.push(`pelle.webp di lato ${lato}, attesi 1024`); else if (!(medio <= 2.0)) dif.push(`pelle.webp lontana da quella in git: distanza media ${medio}/255 > 2,0`); else note.push(`pelle a ${medio}/255 da quella in git`);
   /* confronto con scipy vero, se la macchina lo ha */
-  const haScipy = spawnSync('python3', ['-B', '-I', '-c', 'import scipy'], { encoding: 'utf8' }).status === 0;
+  const haScipy = spawnSync('python3', ['-B', '-E', '-P', '-c', 'import scipy'], { encoding: 'utf8' }).status === 0;
   if (haScipy) {
     const f2 = fs.mkdtempSync(path.join(os.tmpdir(), 'teste-776s-'));
     const rs = spawnSync('python3', ['-B', path.join(ROOT, 'tools', 'teste-470.py')], { env: { ...process.env, CPM_FUORI_470: f2 }, encoding: 'utf8', maxBuffer: 1 << 26 });
