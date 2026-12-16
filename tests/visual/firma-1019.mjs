@@ -9,6 +9,7 @@
    2 lampi; (F) «Salta» presente (alto almeno 44 px, dentro lo schermo) e la scena si chiude da sola (__CPM_FINE1019 = «tempo»);
    (G) nessun errore di pagina. (H) l'integrazione: un trasferimento accettato col gancio di collaudo (setOffer → acceptTransfer) apre
    [data-cpm=firma1019] sopra la presentazione del club.
+   (I) [7.999.379] ORDINE dopo il trasferimento (anche l'infermeria armata): firma, poi visite mediche, poi presentazione; mai due scene insieme.
    ROSSO window.__CPM_NO_G1019: nessuna scena (A e H rossi). Foto: out/firma-1019/*.png (tre momenti). */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
@@ -18,7 +19,7 @@ const srv = await startServer(); const url = `http://localhost:${srv.address().p
 async function braccio(rosso) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(([r]) => { window.__CPM_FIRMA1019 = 1; if (r) window.__CPM_NO_G1019 = 1; }, [rosso]);
+  await page.addInitScript(([r]) => { window.__CPM_FIRMA1019 = 1; window.__CPM_INFERMERIA1018 = 1; if (r) window.__CPM_NO_G1019 = 1; }, [rosso]);
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(1000);
   const R = { rosso };
@@ -46,8 +47,15 @@ async function braccio(rosso) {
     await sleep(1200); await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} }); await sleep(500);
     await page.evaluate(() => window.__CPM_CAREER.setOffer({ club: { id: 'prova1019', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' }, type: 'transfer', wage: 9000, duration: 3 })); await sleep(800);
     await page.evaluate(() => { const k = [...document.querySelectorAll('button')].find(x => /Accetta|Firma/.test(x.textContent || '')); if (k) k.click(); return !!k; });
-    await sleep(2500);
-    return page.evaluate(() => ({ scena: !!document.querySelector('[data-cpm="firma1019"]'), tipo: (document.querySelector('[data-cpm="firma1019"]') || {}).getAttribute?.('data-tipo') || null }));
+    await sleep(1500);
+    const h = await page.evaluate(() => ({ scena: !!document.querySelector('[data-cpm="firma1019"]'), tipo: (document.querySelector('[data-cpm="firma1019"]') || {}).getAttribute?.('data-tipo') || null }));
+    /* I · ORDINE (7.999.379): dopo la firma le visite mediche, poi la presentazione; mai due scene insieme. Si campiona lo schermo fino alla presentazione libera */
+    const seq = [], t0 = Date.now(); let insieme = 0, prec = '';
+    while (Date.now() - t0 < 90000) { const s = await page.evaluate(() => (document.querySelector('[data-cpm="firma1019"]') ? 'F' : '') + (document.querySelector('[data-cpm="infermeria1018"]') ? 'I' : ''));
+      if (s.length > 1) insieme++; if (s !== prec) { seq.push(s || 'P'); prec = s; } if (s === '' && seq.includes('I')) break; await sleep(250); }
+    h.ordine = seq.join('>'); h.insieme = insieme;
+    h.presentazione = await page.evaluate(() => /Benvenuto|presentazione|Presentazione/.test(document.body.innerText));
+    return h;
   }).catch(e => ({ errore: String(e.message).slice(0, 100) }));
   R.pageerror = pe; await ctx.close(); return R;
 }
@@ -63,6 +71,7 @@ const ok = {
   F: !!V.salta && V.salta.h >= 44 && V.salta.dentro && V.fine === 'tempo',
   G: V.pageerror.length === 0,
   H: !!(V.H && V.H.scena && V.H.tipo === 'trasferimento'),
+  I: !!(V.H && V.H.ordine === 'F>I>P' && V.H.insieme === 0),
 };
 const rossoOk = Rr.apri !== true && !(Rr.H && Rr.H.scena);
 console.log(JSON.stringify({ verde: { apri: V.apri, F: { corpi: F.corpi, figurine: F.figurine, mani: M, fermo: fz, inchiostro: F.inchiostro, sciarpa: F.sciarpa, lampi: F.lampi, ik: F.ik, errore: F.errore }, salta: V.salta, fine: V.fine, H: V.H, pageerror: V.pageerror }, rosso: { apri: Rr.apri, H: Rr.H, pageerror: Rr.pageerror } }, null, 1));

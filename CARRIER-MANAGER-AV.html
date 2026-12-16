@@ -74675,8 +74675,9 @@ const getThisWeekMatchday=()=>{
     if(_g483())setInterviewModal(m=>(m&&m.matchCtx!=="presentazione")?null:m);/* [giro 483 · PO-710] firmato: nessuna intervista del vecchio club resta in coda */
     setPresentationData({club:tc.club,contractType:tc.type,playerName:player.name});
     setScreen("clubPresentation");
-    try{if(typeof infermeria1018==='function'&&infermeria1018('visita'))setTimeout(()=>setInf1018({tipo:'visita',club:tc.club}),150);}catch(_e1018){}/* [giro 1018 · PO-1207] firmato: le visite mediche al club nuovo, prima della presentazione */
-    try{if(typeof firma1019On==="function"&&firma1019On())setFirma1019({club:tc.club,tipo:"trasferimento",anni:tc.duration||2});}catch(_e1019){}/* [giro 1019 · PO-1208] prima della presentazione, la firma dal presidente */
+    {let _vis1018=null;try{if(typeof infermeria1018==='function'&&infermeria1018('visita'))_vis1018={tipo:'visita',club:tc.club};}catch(_e1018){}/* [giro 1018 · PO-1207] firmato: le visite mediche al club nuovo, prima della presentazione */
+    let _f1019=false;try{if(typeof firma1019On==="function"&&firma1019On()){setFirma1019({club:tc.club,tipo:"trasferimento",anni:tc.duration||2,poi:_vis1018});_f1019=true;}}catch(_e1019){}/* [giro 1019 · PO-1208] prima della presentazione, la firma dal presidente */
+    if(_vis1018&&!_f1019)setTimeout(()=>setInf1018(_vis1018),150);}/* [7.999.379, ordine firma → visite → presentazione] con la firma in scena le visite partono alla sua fine (poi), mai insieme: due scene 3D sovrapposte con lo stesso zIndex */
     // S11.7: record transfer bonus (OVR≥85 to prestige≥90 club)
     const isRecordTransfer=(player.ovr||65)>=85&&(tc.club?.p||0)>=90;
     if(isRecordTransfer){setTimeout(()=>notify(`🌟 TRASFERIMENTO RECORD! Popolarità e valore alle stelle!`,"#f59e0b"),800);setPlayer(p=>({...p,popularity:clamp((p.popularity||20)+popGain(p,20),0,100),value:Math.max((p.value||1),Math.min((p.value||1)*1.5,260))}));}/* [7.40.1] il vecchio cap 50 alla nuova scala AVREBBE RIDOTTO il valore di una star >50M (min→50): mai sotto il valore corrente, tetto 260M */
@@ -74843,7 +74844,7 @@ const getThisWeekMatchday=()=>{
 
   if(screen==="clubPresentation"&&presentationData)return(
     <div style={{width:"100%"}}>
-      {firma1019&&typeof FirmaScena1019==="function"&&<FirmaScena1019 firma={firma1019} player={player} onFine={()=>setFirma1019(null)}/>}{/* [giro 1019 · PO-1208] la firma nell'ufficio del presidente */}
+      {firma1019&&typeof FirmaScena1019==="function"&&<FirmaScena1019 firma={firma1019} player={player} onFine={()=>{const _poi=firma1019&&firma1019.poi;setFirma1019(null);if(_poi)setInf1018(_poi);}}/>}/* nello stesso aggiornamento: la presentazione sotto non si scopre fra le due scene */{/* [giro 1019 · PO-1208] la firma nell'ufficio del presidente */}
       <ClubPresentationScreen club={presentationData.club} contractType={presentationData.contractType} playerName={presentationData.playerName} onContinue={()=>{setPresentationData(null);setScreen("dashboard");setTab("dashboard");}}/>
       {infScena1018&&typeof InfermeriaScena1018==='function'&&<InfermeriaScena1018 inf={infScena1018} player={player} onFine={()=>setInf1018(null)}/>}{/* [giro 1018 · PO-1207] firmato: le visite mediche sopra la presentazione, che resta sotto e riparte quando la scena finisce o tocchi «Salta» */}
     </div>
@@ -75625,7 +75626,7 @@ const getThisWeekMatchday=()=>{
         ))}
 
       {infScena1018&&typeof InfermeriaScena1018==='function'&&<InfermeriaScena1018 inf={infScena1018} player={player} onFine={()=>setInf1018(null)}/>}{/* [giro 1018 · PO-1207] l'infermeria: visite mediche dopo la firma, fisioterapia nella prima settimana d'infortunio; «Salta» sempre visibile */}
-      {firma1019&&typeof FirmaScena1019==="function"&&<FirmaScena1019 firma={firma1019} player={player} onFine={()=>setFirma1019(null)}/>}{/* [giro 1019 · PO-1208] la firma nell'ufficio del presidente */}
+      {firma1019&&typeof FirmaScena1019==="function"&&<FirmaScena1019 firma={firma1019} player={player} onFine={()=>{const _poi=firma1019&&firma1019.poi;setFirma1019(null);if(_poi)setInf1018(_poi);}}/>}/* nello stesso aggiornamento: la presentazione sotto non si scopre fra le due scene */{/* [giro 1019 · PO-1208] la firma nell'ufficio del presidente */}
       {impScena863&&typeof ImpegnoScena863==='function'&&<ImpegnoScena863 imp={impScena863} player={player} onFine={()=>setImpegno863(null)}/>}{/* [giro 863 · PO-977] la scena dell'impegno fuori dal campo, «Salta» sempre visibile */}
       {autScena883&&typeof AutografiScena883==='function'&&<AutografiScena883 aut={autScena883} player={player} onFine={()=>setAut883(null)}/>}{/* [giro 883 · PO-1010] la fila degli autografi al centro sportivo, «Salta» sempre visibile */}
       {/* == Sprint 25A — Career Moment Modal == */}
