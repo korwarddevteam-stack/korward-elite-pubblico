@@ -97,3 +97,13 @@ Dopo il pezzo 1 le mappe in scena scendono da 43 a 22 Mpx (censimento rifatto: 1
 **Misura.** Chiamate di disegno 31 contro 32 (gli alberi in quadro sono pochi: il guadagno vero è nelle maglie, 28 → 2). Foto `bordocampo-prima-dopo.jpg`.
 
 **Controlli.** `bordocampo-1029` verde + rosso (nuovo, riga src/16) · `bordocampo-876` verde · `mappa-unica` verde.
+
+## Pezzo 6 — infermeria: la stanza vestita
+
+**Prima.** Un terzo del quadro era parete bianca vuota in alto e un terzo vinile chiarissimo in basso: la stanza sembrava un fondo bianco (6,4% di pixel quasi bianchi a 412 px).
+
+**Correzione (src/16, `InfermeriaStage1018`).** Piastrelle chiare a metà parete con battiscopa e listello, parete sopra in grigio caldo, vinile più scuro (tinta applicata dopo la mappa del giro 1018), controsoffitto a pannelli con tre plafoniere accese. Texture da 256 px. Rosso `__CPM_NO_G1029I`, testimone `__CPM_INF1018.stanza1029`. Luci invariate (la compensazione `RESA240` resta valida).
+
+**Misura.** Pixel quasi bianchi 2,1% contro 6,4%. Foto `infermeria-prima-dopo.jpg`.
+
+**Controlli.** `infermeria-1029` verde + rosso (nuovo, riga src/16) · `infermeria-1018` verde (3 prove, 0 guasti) · `mappa-unica` verde.

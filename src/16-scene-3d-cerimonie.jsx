@@ -8603,6 +8603,7 @@ function infermeria1018(tipo){try{if(!_g1018()||!TITOLI1018[tipo]||typeof window
   if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_INFERMERIA1018)return null;
   if(window.__CPM_GLB===false)return null;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test(window.location.search||''))return null;}catch(_e){}
   return tipo;}catch(_e){return null;}}
+function _g1029i(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029I);}catch(_e){return true;}}
 function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum=0}){
   const ref=React.useRef(null);
   React.useEffect(()=>{
@@ -8632,6 +8633,20 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
     const pav=new T.Mesh(new T.PlaneGeometry(12,10),new T.MeshStandardMaterial({color:0xcfd9dd,roughness:0.55}));pav.rotation.x=-Math.PI/2;scene.add(pav);
     const muroM=new T.MeshStandardMaterial({color:0xe8f0f1,roughness:0.95});
     {const m=new T.Mesh(new T.PlaneGeometry(14,5),muroM);m.position.set(0,2.5,-2.4);scene.add(m);const s=new T.Mesh(new T.PlaneGeometry(10,5),muroM);s.rotation.y=Math.PI/2;s.position.set(-3.4,2.5,1.6);scene.add(s);}
+    if(_g1029i()){/* [giro 1029 · PO-1219] la stanza non e' piu' un fondo bianco abbagliato: piastrelle chiare a meta' parete con battiscopa, parete
+        sopra in grigio caldo, pavimento in vinile a puntini piu' scuro (prima riempiva un terzo del quadro di bianco), controsoffitto a pannelli con
+        due plafoniere accese al posto del muro vuoto in alto. Una texture per tipo, piccole (256 px). Rosso __CPM_NO_G1029I. */
+      const tex=(w,h,f,rx,ry)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;return t;};
+      muroM.color.setHex(0xd9dcd8);
+      pav.userData.tinta1029=0x9eabaf;/* il vinile (mappa disegnata piu' sotto, giro 1018) prende un tono piu' scuro: prima abbagliava */
+      const piast=new T.MeshStandardMaterial({roughness:0.35,map:tex(256,256,(g,w,h)=>{g.fillStyle="#d6e6e6";g.fillRect(0,0,w,h);g.strokeStyle="#9fb5b7";g.lineWidth=4;for(let x=0;x<=w;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();}for(let y=0;y<=h;y+=64){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}},14,1.2)});
+      const pf=new T.Mesh(new T.PlaneGeometry(14,1.2),piast);pf.position.set(0,0.6,-2.395);scene.add(pf);
+      const pl=new T.Mesh(new T.PlaneGeometry(10,1.2),piast.clone());pl.material.map=piast.map.clone();pl.material.map.repeat.set(10,1.2);pl.material.map.needsUpdate=true;pl.rotation.y=Math.PI/2;pl.position.set(-3.395,0.6,1.6);scene.add(pl);
+      const bat=new T.MeshStandardMaterial({color:0x5d6b70,roughness:0.6});{const b1=new T.Mesh(new T.BoxGeometry(14,0.1,0.02),bat);b1.position.set(0,0.05,-2.385);scene.add(b1);const b2=new T.Mesh(new T.BoxGeometry(0.02,0.1,10),bat);b2.position.set(-3.385,0.05,1.6);scene.add(b2);}
+      {const b3=new T.Mesh(new T.BoxGeometry(14,0.04,0.03),bat);b3.position.set(0,1.21,-2.38);scene.add(b3);}
+      const sof=new T.Mesh(new T.PlaneGeometry(14,10),new T.MeshStandardMaterial({roughness:0.9,map:tex(256,256,(g,w,h)=>{g.fillStyle="#e4e6e3";g.fillRect(0,0,w,h);g.strokeStyle="#b9bdb8";g.lineWidth=3;g.strokeRect(1,1,w-2,h-2);},10,8)}));sof.rotation.x=Math.PI/2;sof.position.set(0,3.0,2.6);scene.add(sof);
+      const lampM=new T.MeshBasicMaterial({color:0xfdfcf4});[[-1.2,0.4],[1.4,0.4],[0.1,2.6]].forEach(([x,z])=>{const l=new T.Mesh(new T.PlaneGeometry(1.2,0.6),lampM);l.rotation.x=Math.PI/2;l.position.set(x,2.99,z);scene.add(l);});
+      try{stato.stanza1029=true;}catch(_e){}}
     box(12,0.12,0.02,homeHex,0,1.02,-2.38);/* la fascia nel colore del club */
     box(12,0.14,0.03,0xb9c6cb,0,0.07,-2.38);/* il battiscopa */
     {const t=tela(128,128,(g,w,h)=>{g.fillStyle="#ffffff";g.fillRect(0,0,w,h);g.fillStyle="#1f9d55";g.fillRect(w*0.38,h*0.12,w*0.24,h*0.76);g.fillRect(w*0.12,h*0.38,w*0.76,h*0.24);});
@@ -8751,7 +8766,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
         const as=box(0.34,0.03,0.42,0x93c5fd,-LT.L/2+0.62,0.015,-0.05,{roughness:0.95},true);lettino.add(as);}
       /* il pavimento a piastrelle e la plafoniera */
       pav.material.map=tela(256,256,(g,w,h)=>{g.fillStyle="#d3dde1";g.fillRect(0,0,w,h);g.strokeStyle="rgba(120,140,150,0.35)";g.lineWidth=2;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64,h);g.stroke();g.beginPath();g.moveTo(0,i*64);g.lineTo(w,i*64);g.stroke();}
-        for(let i=0;i<40;i++){g.fillStyle="rgba(255,255,255,0.12)";g.fillRect((i*53)%w,(i*97)%h,3,3);}});pav.material.map.wrapS=pav.material.map.wrapT=T.RepeatWrapping;pav.material.map.repeat.set(12,10);pav.material.needsUpdate=true;}
+        for(let i=0;i<40;i++){g.fillStyle="rgba(255,255,255,0.12)";g.fillRect((i*53)%w,(i*97)%h,3,3);}});pav.material.map.wrapS=pav.material.map.wrapT=T.RepeatWrapping;pav.material.map.repeat.set(12,10);if(pav.userData.tinta1029)pav.material.color.setHex(pav.userData.tinta1029);pav.material.needsUpdate=true;}
     let camA=[1.0,1.5,3.9],camB=[0.7,1.35,2.75],guarda=[0.05,1.0,-0.1];
     cam.position.set(camA[0],camA[1],camA[2]);cam.lookAt(guarda[0],guarda[1],guarda[2]);
     /* ── i corpi ── */
