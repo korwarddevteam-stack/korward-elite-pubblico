@@ -6932,7 +6932,7 @@ function capDiary(a){try{if(!Array.isArray(a)||a.length<=DIARY_CAP)return a;
   const cur=a.reduce((m,e)=>Math.max(m,(e&&e.season)|0),0);
   let r=a.filter(e=>!e||((e.season|0)>=cur-1)||!_DIARY_MINORI.has(e.type));
   return r.length>DIARY_CAP?r.slice(-DIARY_CAP):r;}catch(_e){return Array.isArray(a)?a.slice(-DIARY_CAP):a;}}
-const GAME_VERSION="7.999.376";/* [7.999.376] il pullman della squadra arriva allo stadio (scena 3D da fuori, circa 9 s, Salta) prima delle trasferte importanti e di Coppa Europa (PO-1209 ora PO-1210 viaggio, giro 1020); guardiano pullman-1020 */ /* [7.999.375] dopo «Torna alla home» il secondo «Gioca» funziona di nuovo (bug del giro 1006; PO-1216, giro 1027); playing-mdref riparato */ /* [7.999.374] sponsor dello scarpino: da un certo livello 3 offerte di marchi inventati, premio gol nell economia settimanale (PO-1204 ex PO-1205, giro 1016); guardiano scarpino-1016 */ /* [7.999.373] il mister viene esonerato: nuovo mister con stile vero e diverso dal cacciato, presentazione nell ufficio con tre risposte, il cacciato resta nello storico (PO-1203, giro 1014); guardiano esonero-1014 */ /* [7.999.372] nei Crediti compare anche la musica dell inno (PO-1169, giro 956 gruppo 1: crediti-254, chip-269) */ /* [7.999.371] highlights piu realistici, pezzo 3: sul colpo di testa murato il difensore va incontro al pallone e lo prende di testa, in piedi (PO-1211, giro 1022); guardiano testa-1022 */ /* [7.999.370] spogliatoio: chi parla e chi e seduto sta fermo con le gambe; ufficio del mister: mani appoggiate al tavolo senza attraversarlo (PO-1215 e PO-1217, giro 1026); guardiano spogliatoio-1026 */ /* [7.999.369] la pre-partita non si salta piu: scegli tu ogni volta come giocare (PO-1216, giro 1027); guardiano prepartita-1027 */ /* [7.999.368] scambio della maglia piu fluido e curato: abbraccio nuovo, niente mani sul viso ne corpi compenetrati (PO-1214, giro 1025); guardiano scambio-1025 */ /* [7.999.367] highlights piu realistici, pezzo 1: sul cross parato in presa il portiere esce e tiene il pallone fra le mani (PO-1211, giro 1022); guardiano presa-1022 */ /* [7.999.366] giornalista: niente domande su ultime partite e classifica a campionato non iniziato (PO-1213, giro 1024); guardiano nessun-passato-1024 */ /* [7.999.365] «Vai al prossimo momento» racconta cosa succede mentre scorre, tasto VAI piu chiaro e riepilogo finale piu corto (PO-1202, giro 1013); guardiano salto-1013 */ /* [7.999.364] scena autografi rifatta: capannello di 8 tifosi adulti con sciarpe e telefoni, niente fila ne bambini (PO-1212, giro 1023); guardiano autografi-1023 */ /* [7.999.363] giocatore del mese: a fine mese 3 candidati, voto dei tifosi, card e un po' di popolarita se vinci (PO-1204, giro 1015); guardiano giocatore-mese-1015 */ /* [7.999.362] ritorno da ex club: contro un club in cui sei stato avviso pre-partita, fischi/applausi in cronaca e scelta se esultare (PO-1206, giro 1017); guardiano ex-club-1017 */ /* [7.999.361] l'inno a centrocampo ha la sua musica, CC0 «A Legend Will Rise» (PO-476, giro 1010); guardiano inno-1010 */ /* [7.999.360] niente piu finestra pre-partita «Cambia»: si va dritti alla partita (PO-1160, giro 1006); guardiano partita-1006 */ /* [7.999.359] il rapporto col presidente conta su rinnovi, offerte/cessioni e promesse (PO-1091, giro 1008); guardiano presidente-1008 */ /* [7.999.358] nella card Prossima della Home il cammino: ultime 5 V/P/S colorate e record della stagione (PO-555, giro 1009); guardiano prossima-1009 */ /* [7.999.357] nel tuffo sul tiro del compagno il portiere resta sulla linea (PO-1200, giro 1001); guardiano portiere-1200 */ /* [7.999.356] l'agente propone «Voglio giocare le coppe europee» e «Tornare a casa» dai 30 anni (PO-1165, giro 1007); guardiano agente-1007 */ /* [7.999.355] strumento di prova delle punizioni, solo con ?cpmtest=1: nel gioco non cambia niente (PO-1129, giro 1005); guardiano punizione-1129 */ /* [7.999.354] nella festa il mister si gira col corpo verso il marcatore e la camera lo segue (PO-1198, giro 1003); guardiano gira-1003 */ /* [7.999.353] la parata del compagno si vede da vicino: inquadratura piu vicina alla porta per qualche istante (PO-948, giro 996); guardiano parata-948 */ /* [7.999.352] la presa del vincitore non sposta piu il pallone di scatto: niente salto a 36 u/s (PO-1193, giro 998); guardiano presa-998 */
+const GAME_VERSION="7.999.377";/* [7.999.377] infermeria 3D: visita medica dopo un trasferimento e fisioterapia nella prima settimana d infortunio (PO-1206 ora PO-1207, giro 1018); guardiano infermeria-1018 */ /* [7.999.376] il pullman della squadra arriva allo stadio (scena 3D da fuori, circa 9 s, Salta) prima delle trasferte importanti e di Coppa Europa (PO-1209 ora PO-1210 viaggio, giro 1020); guardiano pullman-1020 */ /* [7.999.375] dopo «Torna alla home» il secondo «Gioca» funziona di nuovo (bug del giro 1006; PO-1216, giro 1027); playing-mdref riparato */ /* [7.999.374] sponsor dello scarpino: da un certo livello 3 offerte di marchi inventati, premio gol nell economia settimanale (PO-1204 ex PO-1205, giro 1016); guardiano scarpino-1016 */ /* [7.999.373] il mister viene esonerato: nuovo mister con stile vero e diverso dal cacciato, presentazione nell ufficio con tre risposte, il cacciato resta nello storico (PO-1203, giro 1014); guardiano esonero-1014 */ /* [7.999.372] nei Crediti compare anche la musica dell inno (PO-1169, giro 956 gruppo 1: crediti-254, chip-269) */ /* [7.999.371] highlights piu realistici, pezzo 3: sul colpo di testa murato il difensore va incontro al pallone e lo prende di testa, in piedi (PO-1211, giro 1022); guardiano testa-1022 */ /* [7.999.370] spogliatoio: chi parla e chi e seduto sta fermo con le gambe; ufficio del mister: mani appoggiate al tavolo senza attraversarlo (PO-1215 e PO-1217, giro 1026); guardiano spogliatoio-1026 */ /* [7.999.369] la pre-partita non si salta piu: scegli tu ogni volta come giocare (PO-1216, giro 1027); guardiano prepartita-1027 */ /* [7.999.368] scambio della maglia piu fluido e curato: abbraccio nuovo, niente mani sul viso ne corpi compenetrati (PO-1214, giro 1025); guardiano scambio-1025 */ /* [7.999.367] highlights piu realistici, pezzo 1: sul cross parato in presa il portiere esce e tiene il pallone fra le mani (PO-1211, giro 1022); guardiano presa-1022 */ /* [7.999.366] giornalista: niente domande su ultime partite e classifica a campionato non iniziato (PO-1213, giro 1024); guardiano nessun-passato-1024 */ /* [7.999.365] «Vai al prossimo momento» racconta cosa succede mentre scorre, tasto VAI piu chiaro e riepilogo finale piu corto (PO-1202, giro 1013); guardiano salto-1013 */ /* [7.999.364] scena autografi rifatta: capannello di 8 tifosi adulti con sciarpe e telefoni, niente fila ne bambini (PO-1212, giro 1023); guardiano autografi-1023 */ /* [7.999.363] giocatore del mese: a fine mese 3 candidati, voto dei tifosi, card e un po' di popolarita se vinci (PO-1204, giro 1015); guardiano giocatore-mese-1015 */ /* [7.999.362] ritorno da ex club: contro un club in cui sei stato avviso pre-partita, fischi/applausi in cronaca e scelta se esultare (PO-1206, giro 1017); guardiano ex-club-1017 */ /* [7.999.361] l'inno a centrocampo ha la sua musica, CC0 «A Legend Will Rise» (PO-476, giro 1010); guardiano inno-1010 */ /* [7.999.360] niente piu finestra pre-partita «Cambia»: si va dritti alla partita (PO-1160, giro 1006); guardiano partita-1006 */ /* [7.999.359] il rapporto col presidente conta su rinnovi, offerte/cessioni e promesse (PO-1091, giro 1008); guardiano presidente-1008 */ /* [7.999.358] nella card Prossima della Home il cammino: ultime 5 V/P/S colorate e record della stagione (PO-555, giro 1009); guardiano prossima-1009 */ /* [7.999.357] nel tuffo sul tiro del compagno il portiere resta sulla linea (PO-1200, giro 1001); guardiano portiere-1200 */ /* [7.999.356] l'agente propone «Voglio giocare le coppe europee» e «Tornare a casa» dai 30 anni (PO-1165, giro 1007); guardiano agente-1007 */ /* [7.999.355] strumento di prova delle punizioni, solo con ?cpmtest=1: nel gioco non cambia niente (PO-1129, giro 1005); guardiano punizione-1129 */ /* [7.999.354] nella festa il mister si gira col corpo verso il marcatore e la camera lo segue (PO-1198, giro 1003); guardiano gira-1003 */ /* [7.999.353] la parata del compagno si vede da vicino: inquadratura piu vicina alla porta per qualche istante (PO-948, giro 996); guardiano parata-948 */ /* [7.999.352] la presa del vincitore non sposta piu il pallone di scatto: niente salto a 36 u/s (PO-1193, giro 998); guardiano presa-998 */
 /* [7.999.351] il cambio di stagione azzera le giornate giocate in memoria come al caricamento (PO-1195, giro 999); guardiano playedmd-stagione-999 */
 /* [7.999.350] gesto di chi parla per il mister dell ufficio e sguardo verso chi ascolta in ufficio, bordo campo, festa (PO-1094 e PO-1105, giro 992); guardiano gesti-sguardi-992 */
 /* [7.999.349] foto di squadra del ritiro senza compagni infortunati (PO-1119, giro 997); guardiano scene-919 */
@@ -62588,6 +62588,313 @@ function ImpegnoScena863({imp,player,onFine}){
       <button data-cpm="salta863" onClick={()=>chiudi('salta')} style={{position:"absolute",top:"max(14px, env(safe-area-inset-top))",right:14,minWidth:64,minHeight:44,padding:"8px 14px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.body,fontWeight:800,fontFamily:"inherit",cursor:"pointer"}}>Salta ›</button>
     </div>);
 }
+/* ══ [giro 1018 · PO-1207 «L'infermeria», scelta di Antonio sulla scheda 15/12 (giro 1012, scena S1: «Fai»)] ══
+   UN set clinica, due usi: le VISITE MEDICHE quando firmi per un club nuovo (parte dopo la firma, sopra la presentazione) e la
+   FISIOTERAPIA nella prima settimana vissuta di un infortunio (sopra la finestra della riabilitazione). La scena e' solo da vedere:
+   dura DURATA1018 ms, «Salta» sempre visibile, non scrive nulla nel salvataggio e non cambia nessun effetto.
+   Regole di Antonio per le scene (spogliatoio 1026, ufficio 862): chi e' seduto e chi parla sta FERMO (l'eroe seduto sul lettino e' la
+   posa seduta di `sit-to-stand` riscritta in assoluto a ogni fotogramma, invariante 261; il medico in piedi e' `idle` a 0,02: un respiro,
+   niente gambe che camminano sul posto) e le mani non attraversano gli oggetti: il lettino si mette DOPO la posa, sotto il bacino vero,
+   e il testimone conta i vertici dei corpi dentro gli oggetti solidi della stanza (mani comprese).
+   Corpi: lo stesso pacchetto CGTrader (lod1) di ufficio e impegni, nessun file nuovo. L'eroe prende pelle e capelli dalla sua figurina
+   (figurina240, scena 'infermeria'); il medico in tuta chiara, volto dal gruppo dei volti con una chiave sua (nessun nome vero).
+   Sul banco (?cpmtest=1) spenta salvo window.__CPM_INFERMERIA1018. Rosso window.__CPM_NO_G1018 = nessuna scena (com'era).
+   Testimone window.__CPM_INF1018. */
+function _g1018(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1018);}catch(_e){return true;}}
+const DURATA1018=8000;
+const TITOLI1018={visita:"Visite mediche",fisio:"Fisioterapia"};
+if(typeof RESA240!=='undefined'&&!RESA240.infermeria)RESA240.infermeria=[2.64,1.62,1.36];/* compensazione delle luci sul viso dell'eroe, MISURATA col guardiano infermeria-1018 (CPM_RESA): quella dell'ospedale [1,23 0,65 0,48] dava CIE76 23,3, questa 2,3 dalla figurina */
+function infermeria1018(tipo){try{if(!_g1018()||!TITOLI1018[tipo]||typeof window==='undefined')return null;
+  if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_INFERMERIA1018)return null;
+  if(window.__CPM_GLB===false)return null;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test(window.location.search||''))return null;}catch(_e){}
+  return tipo;}catch(_e){return null;}}
+function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum=0}){
+  const ref=React.useRef(null);
+  React.useEffect(()=>{
+    const host=ref.current;if(!host||typeof THREE==='undefined')return;
+    const T=THREE;let alive=true,raf=0;
+    const stato={tipo,pronta:false,corpi:0,figurina:false,t0:performance.now(),fotogrammi:0,clip:{},lettino:null,dentro:null,strada:null,sacca:null};
+    try{window.__CPM_INF1018=stato;}catch(_e){}
+    let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){return;}
+    const W=()=>host.clientWidth||360,H=()=>host.clientHeight||640;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W(),H());
+    host.appendChild(renderer.domElement);renderer.domElement.style.cssText="position:absolute;inset:0;width:100%;height:100%;";
+    const scene=new T.Scene();scene.background=new T.Color(0xdfe8ec);
+    if(typeof sviluppoColore178==='function')sviluppoColore178(renderer,scene,{luce:1.6,nome:'infermeria1018'});
+    const cam=new T.PerspectiveCamera(40,W()/H(),0.1,60);
+    const _fov=()=>{const a=cam.aspect;cam.fov=a<0.62?Math.min(68,2*Math.atan(Math.tan(20*Math.PI/180)*0.62/a)*180/Math.PI):40;cam.updateProjectionMatrix();};_fov();
+    const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
+    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};
+    const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);return new T.CanvasTexture(c);};
+    const solidi=[];/* gli oggetti che un corpo non deve attraversare: li misura il testimone */
+    const box=(w,h,d,col,x,y,z,opz,solido)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial(Object.assign({color:col,roughness:0.7},opz||{})));m.position.set(x,y,z);scene.add(m);if(solido)solidi.push(m);return m;};
+    /* ── luci: la stessa regia degli impegni (giro 863), cosi' la compensazione della pelle parte da una misurata ── */
+    scene.add(new T.HemisphereLight(0xeef2ff,0x50463c,0.75));
+    const key=new T.DirectionalLight(0xfff1e0,1.0);key.position.set(2.5,5,6);scene.add(key);
+    const fill=new T.DirectionalLight(0xd6e4ff,0.45);fill.position.set(-4,3,4);scene.add(fill);
+    const rim=new T.DirectionalLight(0xffffff,0.35);rim.position.set(0,4,-5);scene.add(rim);
+    /* ── la stanza: pavimento in vinile, pareti chiare, fascia del club, croce verde ── */
+    const pav=new T.Mesh(new T.PlaneGeometry(12,10),new T.MeshStandardMaterial({color:0xcfd9dd,roughness:0.55}));pav.rotation.x=-Math.PI/2;scene.add(pav);
+    const muroM=new T.MeshStandardMaterial({color:0xe8f0f1,roughness:0.95});
+    {const m=new T.Mesh(new T.PlaneGeometry(14,5),muroM);m.position.set(0,2.5,-2.4);scene.add(m);const s=new T.Mesh(new T.PlaneGeometry(10,5),muroM);s.rotation.y=Math.PI/2;s.position.set(-3.4,2.5,1.6);scene.add(s);}
+    box(12,0.12,0.02,homeHex,0,1.02,-2.38);/* la fascia nel colore del club */
+    box(12,0.14,0.03,0xb9c6cb,0,0.07,-2.38);/* il battiscopa */
+    {const t=tela(128,128,(g,w,h)=>{g.fillStyle="#ffffff";g.fillRect(0,0,w,h);g.fillStyle="#1f9d55";g.fillRect(w*0.38,h*0.12,w*0.24,h*0.76);g.fillRect(w*0.12,h*0.38,w*0.76,h*0.24);});
+      const m=new T.Mesh(new T.PlaneGeometry(0.42,0.42),new T.MeshStandardMaterial({map:t,roughness:0.8}));m.position.set(-0.4,2.35,-2.37);scene.add(m);}
+    /* il cartello del reparto, col nome del club */
+    {const nomeC=String((club&&(club.n||club.a))||"").toUpperCase();const t=tela(1024,160,(g,w,h)=>{g.fillStyle=homeHex;g.fillRect(0,0,w,h);g.fillStyle=awayHex;g.font="900 84px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(("AREA MEDICA "+nomeC).trim(),w/2,h*0.54,w*0.92);});
+      const m=new T.Mesh(new T.PlaneGeometry(2.6,0.4),new T.MeshStandardMaterial({map:t,roughness:0.8}));m.position.set(1.0,2.35,-2.37);scene.add(m);}
+    /* il poster dei muscoli della gamba: sagoma e fasce colorate (disegno semplice, nessuna immagine presa da fuori) */
+    {const t=tela(256,384,(g,w,h)=>{g.fillStyle="#fbfaf6";g.fillRect(0,0,w,h);g.strokeStyle="#64748b";g.lineWidth=4;
+      g.beginPath();g.moveTo(w*0.38,h*0.06);g.lineTo(w*0.62,h*0.06);g.lineTo(w*0.60,h*0.48);g.lineTo(w*0.58,h*0.90);g.lineTo(w*0.44,h*0.90);g.lineTo(w*0.42,h*0.48);g.closePath();g.stroke();
+      [["#ef4444",0.10,0.30],["#f97316",0.30,0.46],["#ef4444",0.52,0.74]].forEach(([c,a,b])=>{g.fillStyle=c;g.globalAlpha=0.55;g.fillRect(w*0.43,h*a,w*0.16,h*(b-a));});g.globalAlpha=1;
+      g.fillStyle="#334155";g.font="700 22px Arial";g.textAlign="center";g.fillText("ARTO INFERIORE",w/2,h*0.97);});
+      const m=new T.Mesh(new T.PlaneGeometry(0.62,0.93),new T.MeshStandardMaterial({map:t,roughness:0.9}));m.position.set(tipo==="fisio"?1.1:-3.0,1.75,-2.37);scene.add(m);}
+    /* l'armadietto dei medicinali (vetrina, scatole) contro la parete di fondo a sinistra */
+    box(0.9,1.8,0.4,0xf1f4f5,-2.1,0.9,-2.15,{roughness:0.5},true);
+    {const v=new T.Mesh(new T.PlaneGeometry(0.78,1.1),new T.MeshStandardMaterial({color:0xbfd7df,roughness:0.15,metalness:0.1,transparent:true,opacity:0.55}));v.position.set(-2.1,1.25,-1.94);scene.add(v);
+      [[0x60a5fa,-2.3,1.0],[0xf87171,-2.0,1.0],[0xfacc15,-2.25,1.45],[0x34d399,-1.95,1.45]].forEach(([c,x,y])=>box(0.16,0.14,0.18,c,x,y,-2.1,{roughness:0.6}));[0.75,1.2,1.65].forEach(y=>box(0.8,0.02,0.34,0xdde3e6,-2.1,y-0.1,-2.12,{roughness:0.4}));}
+    /* ── il carrello con lo strumento: monitor del cuore (visita) o elettrostimolatore (fisioterapia) ── */
+    const ecg={cv:null,g:null,t:null,x:0};
+    const monTex=(()=>{const c=document.createElement("canvas");c.width=256;c.height=160;const g=c.getContext("2d");g.fillStyle="#04140c";g.fillRect(0,0,256,160);ecg.cv=c;ecg.g=g;const t=new T.CanvasTexture(c);ecg.t=t;return t;})();
+    const pulsa=(fase)=>{/* la traccia del cuore: un battito ogni 64 px, una colonna nuova per passo (orologio della scena) */const g=ecg.g;if(!g)return;const x=ecg.x%256,y0=96;
+      g.fillStyle="#04140c";g.fillRect(x,0,10,160);const p=(ecg.x%64),yv=p===10?40:p===11?130:p===12?78:(p>=24&&p<32?y0-8*Math.sin((p-24)/8*Math.PI):y0);
+      g.strokeStyle=tipo==="fisio"?"#fbbf24":"#34d399";g.lineWidth=2;g.beginPath();g.moveTo(Math.max(0,x-1),ecg.py==null?yv:ecg.py);g.lineTo(x,yv);g.stroke();ecg.py=x===0?null:yv;
+      g.fillStyle="#04140c";g.fillRect(170,6,84,30);g.fillStyle=tipo==="fisio"?"#fbbf24":"#34d399";g.font="700 22px Arial";g.textAlign="right";g.fillText(tipo==="fisio"?"25 Hz":(54+((fase|0)%3))+" bpm",250,30);ecg.x++;ecg.t.needsUpdate=true;};
+    const carrello=new T.Group();scene.add(carrello);
+    const metallo={metalness:0.55,roughness:0.35};
+    {const tp=box(0.62,0.04,0.46,0xd8dee2,0,0.82,0,metallo,true);carrello.add(tp);const tb=box(0.62,0.04,0.46,0xd8dee2,0,0.32,0,metallo,true);carrello.add(tb);
+      [[-0.28,-0.2],[0.28,-0.2],[-0.28,0.2],[0.28,0.2]].forEach(([x,z])=>{const g=box(0.03,0.8,0.03,0xaeb6bc,x,0.42,z,metallo,true);carrello.add(g);});
+      const sc=box(0.5,tipo==="fisio"?0.18:0.34,0.3,0x2a2f36,0,tipo==="fisio"?0.93:1.01,-0.02,{roughness:0.5},true);carrello.add(sc);
+      const vt=new T.Mesh(new T.PlaneGeometry(tipo==="fisio"?0.26:0.42,tipo==="fisio"?0.12:0.27),new T.MeshBasicMaterial({map:monTex}));vt.position.set(tipo==="fisio"?-0.08:0,tipo==="fisio"?0.94:1.01,0.131);carrello.add(vt);
+      if(tipo==="fisio"){[0.1,0.17].forEach((x,i)=>{const m=new T.Mesh(new T.CylinderGeometry(0.022,0.022,0.02,14),new T.MeshStandardMaterial({color:i?0xef4444:0x3b82f6,roughness:0.4}));m.rotation.x=Math.PI/2;m.position.set(x,0.93,0.13);carrello.add(m);});}}
+    /* visite mediche: lo stadiometro e la tabella delle lettere per la vista */
+    if(tipo==="visita"){box(0.05,2.05,0.05,0xaeb6bc,0.35,1.025,-2.3,metallo,true);box(0.4,0.03,0.24,0xdfe5e8,0.35,1.92,-2.2,metallo,true);box(0.5,0.05,0.38,0x6b7680,0.35,0.025,-2.12,{roughness:0.5},true);
+      const t=tela(256,320,(g,w,h)=>{g.fillStyle="#ffffff";g.fillRect(0,0,w,h);g.fillStyle="#111827";g.textAlign="center";g.textBaseline="middle";["E","F P","T O Z","L P E D","P E C F D","E D F C Z P"].forEach((r,i)=>{g.font="700 "+(64-i*10)+"px Arial";g.fillText(r,w/2,28+i*48);});});
+      const m=new T.Mesh(new T.PlaneGeometry(0.5,0.62),new T.MeshStandardMaterial({map:t,roughness:0.9}));m.position.set(1.0,1.65,-2.37);scene.add(m);}
+    else{/* fisioterapia: la pila di asciugamani piegati e il rullo di gommapiuma sullo scaffale */
+      box(1.0,0.04,0.34,0xc9d2d6,0.25,1.15,-2.2,metallo,true);[0x93c5fd,0xf1f5f9,0x93c5fd].forEach((c,i)=>box(0.36,0.07,0.26,c,0.0,1.205+i*0.072,-2.2,{roughness:0.95}));
+      const r=new T.Mesh(new T.CylinderGeometry(0.08,0.08,0.45,16),new T.MeshStandardMaterial({color:homeHex,roughness:0.9}));r.rotation.z=Math.PI/2;r.position.set(0.5,1.25,-2.2);scene.add(r);}
+    /* ── il lettino: si costruisce subito (si vede anche prima dei corpi), si rimette sotto il bacino vero quando arriva l'eroe ── */
+    const lettino=new T.Group();scene.add(lettino);const LT={L:1.9,P:0.7,top:0.66};
+    const imb=box(LT.L,0.09,LT.P,0x2f6f8f,0,-0.045,0,{roughness:0.6},true);imb.userData.n1018='lettino';lettino.add(imb);/* l'imbottitura: il suo piano e' lo zero del gruppo */
+    const cart=box(LT.L*0.86,0.004,LT.P*0.82,0xfbfbf8,0,0.002,0,{roughness:0.95});lettino.add(cart);/* il rotolo di carta steso sopra */
+    const tel=box(LT.L-0.06,0.05,LT.P-0.08,0xb7c0c6,0,-0.115,0,metallo,true);lettino.add(tel);
+    const gambe=[];[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{const g=box(0.045,1,0.045,0xaeb6bc,sx*(LT.L/2-0.1),0,sz*(LT.P/2-0.08),metallo,true);lettino.add(g);gambe.push(g);});
+    const piazzaLettino=(x,z,top)=>{lettino.position.set(x,top,z);gambe.forEach(g=>{g.scale.y=Math.max(0.1,top-0.14);g.position.y=-0.14-(top-0.14)/2;});lettino.updateMatrixWorld(true);stato.lettino={x:+x.toFixed(3),z:+z.toFixed(3),top:+top.toFixed(3)};};
+    piazzaLettino(-0.3,-0.25,LT.top);
+    carrello.position.set(tipo==="fisio"?1.25:-1.65,0,tipo==="fisio"?-0.85:-0.7);carrello.rotation.y=tipo==="fisio"?-0.35:0.4;
+    /* ── [giro 1018, Antonio 16/12 «le scene 3D devono essere dettagliate e di qualità»] I DETTAGLI DELLA STANZA. Tutto procedurale (nessun file
+       nuovo), tutto lontano dai corpi e registrato fra i solidi: il testimone giudica anche questi. ── */
+    {const nero={color:0x22262c,roughness:0.5},acciaio={color:0xc7cdd2,metalness:0.6,roughness:0.3};
+      /* la finestra a destra con le veneziane e il campo d'allenamento fuori */
+      const fuori=tela(512,320,(g,w,h)=>{const c=g.createLinearGradient(0,0,0,h*0.45);c.addColorStop(0,"#8fc0ea");c.addColorStop(1,"#d9ecf8");g.fillStyle=c;g.fillRect(0,0,w,h*0.45);
+        for(let i=0;i<9;i++){g.fillStyle=["#2f6b2a","#3a7a31","#285e25"][i%3];g.beginPath();g.arc(i*64+20,h*0.45,40+(i*37)%22,Math.PI,0);g.fill();}
+        for(let i=0;i<8;i++){g.fillStyle=i%2?"#4a9a33":"#418d2d";g.fillRect(0,h*0.45+i*h*0.07,w,h*0.07);}
+        g.strokeStyle="rgba(255,255,255,0.8)";g.lineWidth=3;g.strokeRect(w*0.15,h*0.55,w*0.7,h*0.5);g.fillStyle="#f4f4f4";[0.3,0.7].forEach(x=>{g.fillRect(w*x-16,h*0.62,32,4);});
+        g.fillStyle="#ff7a1a";for(let i=0;i<6;i++){g.beginPath();g.moveTo(w*0.25+i*40,h*0.8);g.lineTo(w*0.25+i*40+6,h*0.8-14);g.lineTo(w*0.25+i*40+12,h*0.8);g.fill();}});
+      const fin=new T.Mesh(new T.PlaneGeometry(1.3,1.25),new T.MeshBasicMaterial({map:fuori}));fin.position.set(2.15,1.7,-2.385);scene.add(fin);
+      const tel2={color:0xf4f6f7,roughness:0.4};box(1.42,0.07,0.08,0xf4f6f7,2.15,2.35,-2.34,tel2,true);box(1.42,0.07,0.12,0xf4f6f7,2.15,1.05,-2.32,tel2,true);box(0.07,1.36,0.08,0xf4f6f7,1.47,1.7,-2.34,tel2,true);box(0.07,1.36,0.08,0xf4f6f7,2.83,1.7,-2.34,tel2,true);
+      for(let i=0;i<9;i++){const l=box(1.3,0.012,0.06,0xf7f7f4,2.15,2.27-i*0.075,-2.33,{roughness:0.6});l.rotation.x=0.9;}/* le veneziane alzate a meta' */
+      /* il diafanoscopio con la radiografia del ginocchio */
+      const rx=tela(256,320,(g,w,h)=>{g.fillStyle="#0b0f14";g.fillRect(0,0,w,h);g.fillStyle="rgba(210,225,235,0.85)";
+        g.beginPath();g.ellipse(w*0.5,h*0.2,w*0.16,h*0.2,0,0,Math.PI*2);g.fill();g.beginPath();g.ellipse(w*0.5,h*0.78,w*0.13,h*0.24,0,0,Math.PI*2);g.fill();
+        g.fillStyle="#0b0f14";g.fillRect(0,h*0.44,w,h*0.07);g.fillStyle="rgba(210,225,235,0.7)";g.beginPath();g.ellipse(w*0.66,h*0.46,w*0.06,h*0.04,0,0,Math.PI*2);g.fill();
+        g.fillStyle="rgba(255,255,255,0.75)";g.font="700 18px Arial";g.fillText("R",14,26);});
+      box(0.72,0.86,0.05,0xe6e9eb,-1.0,2.02,-2.36,{roughness:0.5},true);const lx=new T.Mesh(new T.PlaneGeometry(0.6,0.74),new T.MeshBasicMaterial({map:rx}));lx.position.set(-1.0,2.02,-2.33);scene.add(lx);
+      /* l'orologio a muro */
+      const orologio=tela(128,128,(g,w,h)=>{g.fillStyle="#ffffff";g.beginPath();g.arc(64,64,60,0,Math.PI*2);g.fill();g.strokeStyle="#1f2937";g.lineWidth=6;g.stroke();g.lineWidth=3;
+        for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.beginPath();g.moveTo(64+Math.sin(a)*46,64-Math.cos(a)*46);g.lineTo(64+Math.sin(a)*54,64-Math.cos(a)*54);g.stroke();}
+        g.lineWidth=5;g.beginPath();g.moveTo(64,64);g.lineTo(64+Math.sin(5.3)*28,64-Math.cos(5.3)*28);g.stroke();g.lineWidth=3;g.beginPath();g.moveTo(64,64);g.lineTo(64,20);g.stroke();g.fillStyle=homeHex;g.beginPath();g.arc(64,64,5,0,Math.PI*2);g.fill();});
+      {const m=new T.Mesh(new T.CircleGeometry(0.17,32),new T.MeshStandardMaterial({map:orologio,roughness:0.6}));m.position.set(-1.75,2.3,-2.37);scene.add(m);}
+      /* il lavandino con lo specchio, il rubinetto, il sapone e i guanti */
+      box(0.62,0.8,0.45,0xf1f4f5,-1.0,0.4,-2.15,{roughness:0.5},true);box(0.66,0.04,0.5,0xdfe4e7,-1.0,0.82,-2.13,{roughness:0.2,metalness:0.1},true);
+      {const v=new T.Mesh(new T.CylinderGeometry(0.17,0.13,0.06,24,1,true),new T.MeshStandardMaterial({color:0xffffff,roughness:0.15,side:T.DoubleSide}));v.position.set(-1.0,0.82,-2.1);scene.add(v);
+        const r=new T.Mesh(new T.TorusGeometry(0.06,0.012,8,16,Math.PI),new T.MeshStandardMaterial(acciaio));r.position.set(-1.0,0.9,-2.28);scene.add(r);
+        const sp=new T.Mesh(new T.PlaneGeometry(0.5,0.42),new T.MeshStandardMaterial({color:0xcfe3ea,roughness:0.05,metalness:0.6}));sp.position.set(-1.0,1.28,-2.37);scene.add(sp);
+        box(0.08,0.16,0.07,0xf4f4f4,-0.66,1.12,-2.34,{roughness:0.4});box(0.2,0.12,0.08,0x93c5fd,-1.36,1.1,-2.34,{roughness:0.7});}
+      /* il cestino a pedale */
+      {const c=new T.Mesh(new T.CylinderGeometry(0.15,0.13,0.42,20),new T.MeshStandardMaterial(acciaio));c.position.set(-1.55,0.21,-2.05);scene.add(c);solidi.push(c);}
+      /* la pianta in vaso nell'angolo */
+      {const v=new T.Mesh(new T.CylinderGeometry(0.2,0.15,0.42,18),new T.MeshStandardMaterial({color:0x4b5563,roughness:0.8}));v.position.set(2.75,0.21,-1.85);scene.add(v);solidi.push(v);
+        for(let i=0;i<9;i++){const f=new T.Mesh(new T.SphereGeometry(0.16,10,8),new T.MeshStandardMaterial({color:[0x2f7d32,0x3b8f3e,0x256b2a][i%3],roughness:0.9}));f.scale.set(0.55,1.25,0.3);f.position.set(2.75+Math.sin(i*2.1)*0.14,0.62+(i%3)*0.16,-1.85+Math.cos(i*2.1)*0.12);f.rotation.set(Math.sin(i)*0.5,i,Math.cos(i)*0.5);scene.add(f);}}
+      /* lo sgabello a rotelle del medico */
+      {const g=new T.Group();g.position.set(1.65,0,0.85);scene.add(g);const sd=new T.Mesh(new T.CylinderGeometry(0.2,0.2,0.07,22),new T.MeshStandardMaterial(nero));sd.position.y=0.58;g.add(sd);
+        const as=new T.Mesh(new T.CylinderGeometry(0.025,0.025,0.5,10),new T.MeshStandardMaterial(acciaio));as.position.y=0.31;g.add(as);
+        for(let i=0;i<5;i++){const a=i/5*Math.PI*2,b=new T.Mesh(new T.BoxGeometry(0.26,0.025,0.04),new T.MeshStandardMaterial(nero));b.position.set(Math.cos(a)*0.13,0.06,Math.sin(a)*0.13);b.rotation.y=-a;g.add(b);
+          const r=new T.Mesh(new T.SphereGeometry(0.03,8,6),new T.MeshStandardMaterial(nero));r.position.set(Math.cos(a)*0.25,0.03,Math.sin(a)*0.25);g.add(r);}solidi.push(sd);}
+      /* il cuscino e lo schienale alzato del lettino, il rotolo di carta in fondo */
+      {const cu=box(0.4,0.1,LT.P*0.7,0xf8fafc,-LT.L/2+0.25,0.05,0,{roughness:0.9},true);cu.rotation.z=-0.12;lettino.add(cu);
+        const rot=new T.Mesh(new T.CylinderGeometry(0.06,0.06,LT.P*0.86,18),new T.MeshStandardMaterial({color:0xfbfbf8,roughness:0.95}));rot.rotation.x=Math.PI/2;rot.position.set(LT.L/2+0.04,-0.06,0);lettino.add(rot);solidi.push(rot);}
+      if(tipo==="visita"){/* la lampada da visita sul braccio snodato, accesa, accanto alla testa del lettino */
+        const g=new T.Group();g.position.set(-1.75,0,-0.75);scene.add(g);const ba=new T.Mesh(new T.CylinderGeometry(0.2,0.22,0.05,22),new T.MeshStandardMaterial(nero));ba.position.y=0.025;g.add(ba);
+        const as=new T.Mesh(new T.CylinderGeometry(0.02,0.02,1.4,10),new T.MeshStandardMaterial(acciaio));as.position.y=0.72;g.add(as);
+        const br=new T.Mesh(new T.CylinderGeometry(0.015,0.015,0.6,8),new T.MeshStandardMaterial(acciaio));br.rotation.z=-1.1;br.position.set(0.26,1.55,0.05);g.add(br);
+        const te=new T.Mesh(new T.CylinderGeometry(0.13,0.09,0.1,24),new T.MeshStandardMaterial({color:0xf4f6f7,roughness:0.3}));te.position.set(0.52,1.68,0.1);te.rotation.z=0.5;g.add(te);
+        const lu=new T.Mesh(new T.CircleGeometry(0.1,24),new T.MeshBasicMaterial({color:0xfff6dc}));lu.position.set(0.545,1.635,0.1);lu.rotation.set(Math.PI/2,0,0.5);g.add(lu);
+        const pl=new T.PointLight(0xfff1d6,0.35,3);pl.position.set(0.6,1.5,0.15);g.add(pl);[ba,as,te].forEach(m=>solidi.push(m));
+        /* la cyclette per la prova da sforzo, col display e la fascia del cardiofrequenzimetro */
+        const cy=new T.Group();cy.position.set(1.5,0,-1.65);cy.rotation.y=-0.75;scene.add(cy);const tela3=new T.MeshStandardMaterial({color:0x2a2f36,roughness:0.4,metalness:0.3});
+        const pz=(w,h,d,x,y,z,rx,mt)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mt||tela3);m.position.set(x,y,z);if(rx)m.rotation.x=rx;cy.add(m);solidi.push(m);return m;};
+        pz(0.5,0.06,0.9,0,0.04,0);pz(0.08,0.7,0.08,0,0.4,0.25,-0.25);pz(0.08,0.85,0.08,0,0.45,-0.3,0.3);pz(0.26,0.06,0.32,0,0.8,0.32,0,new T.MeshStandardMaterial(nero));
+        pz(0.5,0.04,0.04,0,1.0,-0.45,0,new T.MeshStandardMaterial(acciaio));const vo=new T.Mesh(new T.CylinderGeometry(0.2,0.2,0.08,26),new T.MeshStandardMaterial({color:homeHex,roughness:0.5,metalness:0.3}));vo.rotation.z=Math.PI/2;vo.position.set(0,0.3,-0.12);cy.add(vo);solidi.push(vo);
+        const dsp=tela(128,64,(g2,w,h)=>{g2.fillStyle="#041019";g2.fillRect(0,0,w,h);g2.fillStyle="#38bdf8";g2.font="700 26px Arial";g2.textAlign="center";g2.fillText("150 W",w/2,40);});
+        const dp=new T.Mesh(new T.PlaneGeometry(0.2,0.1),new T.MeshBasicMaterial({map:dsp}));dp.position.set(0,1.08,-0.42);dp.rotation.x=-0.5;cy.add(dp);
+        /* sul carrello: lo stetoscopio arrotolato e la cartella clinica */
+        const st=new T.Mesh(new T.TorusGeometry(0.07,0.008,8,28),new T.MeshStandardMaterial(nero));st.rotation.x=Math.PI/2;st.position.set(0.17,0.86,0.13);carrello.add(st);
+        const cp=new T.Mesh(new T.CylinderGeometry(0.025,0.025,0.012,18),new T.MeshStandardMaterial(acciaio));cp.position.set(0.25,0.85,0.08);carrello.add(cp);
+        const ca=new T.Mesh(new T.BoxGeometry(0.2,0.012,0.27),new T.MeshStandardMaterial({color:homeHex,roughness:0.7}));ca.position.set(-0.17,0.85,0.1);ca.rotation.y=0.2;carrello.add(ca);
+        const fo=new T.Mesh(new T.BoxGeometry(0.18,0.004,0.24),new T.MeshStandardMaterial({color:0xfbfbf8,roughness:0.9}));fo.position.set(-0.17,0.858,0.1);fo.rotation.y=0.2;carrello.add(fo);}
+      else{/* fisioterapia: la palla svizzera nel colore del club, il tappetino arrotolato, gli elastici appesi, il secchio del ghiaccio */
+        const pb=new T.Mesh(new T.SphereGeometry(0.33,28,20),new T.MeshStandardMaterial({color:homeHex,roughness:0.45}));pb.position.set(1.55,0.33,-1.6);scene.add(pb);solidi.push(pb);
+        const tp=new T.Mesh(new T.CylinderGeometry(0.09,0.09,0.6,20),new T.MeshStandardMaterial({color:0x334155,roughness:0.9}));tp.rotation.z=Math.PI/2;tp.position.set(2.45,0.09,-0.75);scene.add(tp);solidi.push(tp);
+        [[0xef4444,0.35],[0xfacc15,0.45],[0x22c55e,0.55]].forEach(([c,x])=>{const e=new T.Mesh(new T.TorusGeometry(0.14,0.012,6,24),new T.MeshStandardMaterial({color:c,roughness:0.6}));e.scale.y=1.8;e.position.set(x,1.75,-2.33);scene.add(e);});
+        box(0.04,0.04,0.12,0x9ca3af,0.45,2.02,-2.32,{metalness:0.5});
+        const sec=new T.Mesh(new T.CylinderGeometry(0.15,0.12,0.25,20,1,true),new T.MeshStandardMaterial({color:0x60a5fa,roughness:0.5,side:T.DoubleSide}));sec.position.set(0.95,0.125,-0.95);scene.add(sec);solidi.push(sec);
+        for(let i=0;i<6;i++){const g=new T.Mesh(new T.BoxGeometry(0.06,0.05,0.06),new T.MeshStandardMaterial({color:0xe0f2fe,roughness:0.1,transparent:true,opacity:0.85}));g.position.set(0.95+Math.sin(i*2.4)*0.06,0.22+(i%2)*0.03,-0.95+Math.cos(i*2.4)*0.06);g.rotation.set(i,i*0.7,0);scene.add(g);}
+        /* l'asciugamano piegato sul lettino, verso la testa */
+        const as=box(0.34,0.03,0.42,0x93c5fd,-LT.L/2+0.62,0.015,-0.05,{roughness:0.95},true);lettino.add(as);}
+      /* il pavimento a piastrelle e la plafoniera */
+      pav.material.map=tela(256,256,(g,w,h)=>{g.fillStyle="#d3dde1";g.fillRect(0,0,w,h);g.strokeStyle="rgba(120,140,150,0.35)";g.lineWidth=2;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64,h);g.stroke();g.beginPath();g.moveTo(0,i*64);g.lineTo(w,i*64);g.stroke();}
+        for(let i=0;i<40;i++){g.fillStyle="rgba(255,255,255,0.12)";g.fillRect((i*53)%w,(i*97)%h,3,3);}});pav.material.map.wrapS=pav.material.map.wrapT=T.RepeatWrapping;pav.material.map.repeat.set(12,10);pav.material.needsUpdate=true;}
+    let camA=[1.0,1.5,3.9],camB=[0.7,1.35,2.75],guarda=[0.05,1.0,-0.1];
+    cam.position.set(camA[0],camA[1],camA[2]);cam.lookAt(guarda[0],guarda[1],guarda[2]);
+    /* ── i corpi ── */
+    let eroe=null,baseEroe=null,medico=null,mxM=null,baseMed=null;const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
+    const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null):Promise.resolve(null);
+    Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!pkg||!alive)return;
+      const clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||null;
+      try{/* l'eroe, seduto sul bordo del lettino, in divisa del club */
+        const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};const alt=Math.min(1.95,ce.height||1.86);
+        const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:alt});
+        if(av){try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined);}catch(_e){}
+          stato.calzoncini=(typeof calzoncini863==='function')?calzoncini863(av,false):0;
+          try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
+          const fg=(typeof figurina240==='function')?figurina240(av,nome||'eroe','infermeria','eroe'):null;stato.figurina=!!fg;
+          if(!fg){try{const a2=(typeof AVATARS!=='undefined')&&AVATARS[((avatarId|0)%AVATARS.length+AVATARS.length)%AVATARS.length];if(a2)cgCapelli142(av,{hair:a2.hair,skin:a2.skin});}catch(_e){}}
+          try{if(typeof _pelle957==='function'&&typeof _gambe957==='function')stato.pelle957=_pelle957(_gambe957(av));}catch(_e){}
+          av.position.set(-0.3,0,0);av.rotation.y=0;scene.add(av);
+          const cs=clipDi('sit-to-stand');
+          if(cs){/* la posa seduta: primo fotogramma di sit-to-stand, FERMA (come il mister seduto dell'ufficio e lo spogliatoio 854) */
+            const mx=new T.AnimationMixer(av);const a=mx.clipAction(cs);a.play();a.time=0.02;a.paused=true;mx.update(0);
+            const B={};av.traverse(o=>{if(o.isBone)B[o.name]=o;});const _v=new T.Vector3();av.updateMatrixWorld(true);
+            const pv=B.pelvis?B.pelvis.getWorldPosition(new T.Vector3()):new T.Vector3(-0.3,0.55,0);
+            const SED=(typeof window!=='undefined'&&window.__CPM_SED1018!=null)?+window.__CPM_SED1018:0.07;/* il piano sotto il centro del bacino (lo stesso dell'ufficio); ritarato dal testimone «dentro» */
+            const BORDO=(typeof window!=='undefined'&&window.__CPM_BORDO1018!=null)?+window.__CPM_BORDO1018:0.16;/* dal bacino al bordo davanti del lettino: le cosce appoggiano, le gambe pendono fuori */
+            av.position.y+=LT.top-(pv.y-SED);av.updateMatrixWorld(true);const pv2=B.pelvis.getWorldPosition(new T.Vector3());
+            piazzaLettino(pv2.x,pv2.z+BORDO-LT.P/2,LT.top);
+            {/* il corpo si APPOGGIA: il vertice piu' basso della pelle e dei vestiti dentro l'impronta del lettino va sul piano (misurato, non a occhio) */
+              const x0=pv2.x-LT.L/2,x1=pv2.x+LT.L/2,z1=pv2.z+BORDO,z0=z1-LT.P;let ym=9;const vv=new T.Vector3();
+              av.traverse(o=>{if(!o.isSkinnedMesh||!o.visible)return;const pa=o.geometry.attributes.position;o.updateMatrixWorld(true);for(let i=0;i<pa.count;i++){vv.fromBufferAttribute(pa,i);o.boneTransform(i,vv);vv.applyMatrix4(o.matrixWorld);if(vv.x>x0&&vv.x<x1&&vv.z>z0&&vv.z<z1&&vv.y<ym)ym=vv.y;}});
+              const alza=(typeof window!=='undefined'&&window.__CPM_NO_G1018A)?0:(ym<9?LT.top+0.002-ym:0);av.position.y+=alza;av.updateMatrixWorld(true);stato.alza=+alza.toFixed(3);}/* rosso __CPM_NO_G1018A: il bacino dove lo mette la stima (dentro l'imbottitura) */
+            stato.piedi=+Math.min(B.foot_l?B.foot_l.getWorldPosition(_v).y:9,B.foot_r?B.foot_r.getWorldPosition(_v).y:9).toFixed(3);
+            baseEroe=[];av.traverse(o=>{if(o.isBone)baseEroe.push([o,o.quaternion.clone(),o.position.clone()]);});try{mx.stopAllAction();}catch(_e){}for(const e of baseEroe){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}av.updateMatrixWorld(true);/* fermare il mixer rimette le ossa a riposo: la posa seduta si riscrive subito (la sacca si misura su quella) */stato.clip.eroe='seduto';stato.ossa={};['pelvis','thigh_l','calf_l','foot_l','thigh_r','calf_r','hand_l','hand_r','head'].forEach(n=>{if(B[n]){const w=B[n].getWorldPosition(new T.Vector3());stato.ossa[n]=[+w.x.toFixed(2),+w.y.toFixed(2),+w.z.toFixed(2)];}});
+            if(tipo==="fisio"&&B.calf_l&&B.foot_l){/* la sacca del ghiaccio sulla coscia sinistra (quella verso lo strumento), APPOGGIATA: il fondo sta sul punto piu' alto della pelle li' sotto */
+              const a1=B.calf_l.getWorldPosition(new T.Vector3()),a2=B.foot_l.getWorldPosition(new T.Vector3()),c=a1.clone().lerp(a2,0.42);/* sul polpaccio, che pende libero: sulla coscia ricade la maglia e sulle ginocchia ci sono le mani (misurato: 1-5 vertici dentro) */
+              const s=box(0.13,0.035,0.2,0x7dd3fc,c.x,c.y,c.z,{roughness:0.25,metalness:0.05},true);s.userData.n1018='sacca';
+              const dir=a2.clone().sub(a1).normalize(),fuori=new T.Vector3(Math.sign(a1.x-pv2.x)||1,0,0),su=fuori.clone().multiplyScalar(0.8).add(new T.Vector3(0,0,0.6));su.addScaledVector(dir,-su.dot(dir)).normalize();
+              s.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3().crossVectors(su,dir),su,dir));/* lunga come la coscia e inclinata come lei, sul FIANCO esterno (sopra la coscia la maglia ricade, vicino al ginocchio ci sono le mani) */
+              s.updateMatrixWorld(true);const inv=s.matrixWorld.clone().invert(),vv=new T.Vector3();let lmax=-9;
+              av.traverse(o=>{if(!o.isSkinnedMesh||!o.visible)return;const pa=o.geometry.attributes.position;o.updateMatrixWorld(true);for(let i=0;i<pa.count;i++){vv.fromBufferAttribute(pa,i);o.boneTransform(i,vv);vv.applyMatrix4(o.matrixWorld).applyMatrix4(inv);if(Math.abs(vv.x)<0.075&&Math.abs(vv.z)<0.11&&vv.y<0.25&&vv.y>lmax)lmax=vv.y;}});
+              const up=new T.Vector3(0,1,0).applyQuaternion(s.quaternion);s.position.addScaledVector(up,lmax+0.0175+0.003);s.updateMatrixWorld(true);const ym=s.position.y;/* APPOGGIATA: il fondo sta sopra il punto piu' alto della pelle sotto la sua impronta (misurato nel suo riferimento) */
+              stato.sacca={y:+(ym).toFixed(3),alzata:+lmax.toFixed(3)};
+              /* i due cavi dell'elettrostimolatore: escono dalla sacca verso fuori e scendono al carrello */
+              carrello.updateMatrixWorld(true);[0.1,0.17].forEach((dx,i)=>{const fine=new T.Vector3(dx,0.93,0.15).applyMatrix4(carrello.matrixWorld);const ini=s.position.clone().addScaledVector(up,0.02).addScaledVector(dir,i?0.05:-0.05);/* dagli elettrodi sulla sacca */
+                const cur=new T.CatmullRomCurve3([ini,ini.clone().addScaledVector(up,0.2),new T.Vector3((ini.x+fine.x)/2+0.2,Math.min(ini.y,fine.y)-0.12,(ini.z+fine.z)/2),fine]);
+                const m=new T.Mesh(new T.TubeGeometry(cur,24,0.005,5,false),new T.MeshStandardMaterial({color:i?0xef4444:0x3b82f6,roughness:0.5}));scene.add(m);});}}
+          else{const mx=new T.AnimationMixer(av);const c=clipDi('idle');if(c){const a=mx.clipAction(c);a.play();mx.update(0);}stato.clip.eroe='idle';}
+          eroe=av;stato.corpi++;}
+      }catch(_e){try{console.warn('[CPM-1018] eroe',_e&&_e.message);}catch(_ee){}}
+      try{/* il medico (visita) o il fisioterapista: in piedi, in tuta chiara, girato verso l'eroe; `idle` quasi fermo */
+        const ch='staff-medico/'+String((club&&(club.id||club.n))||'club')+'/'+tipo;
+        const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(ch)):null;
+        const av=corpoCG23(pkg,{shirt:'#eef2f5',shorts:'#dfe6eb',socks:'#eef2f5',altezza:1.72+((hashStr(ch)>>>0)%10)/100});
+        if(av){const kitM={shirt:'#eef2f5',shorts:'#dfe6eb',socks:'#eef2f5',shoes:'#f4f4f4',pattern:'solid'};
+          try{if(K){K._applyHyperKit(av,kitM,null);if(K._vesti573)K._vesti573(av,'tuta',kitM);}}catch(_e){}
+          try{if(ap)cgCorporatura(av,{girth:ap.girth||1});}catch(_e){}
+          const fg=(typeof figurina240==='function')?figurina240(av,ch,'infermeria','medico','giocatore'):null;if(!fg){try{if(ap)cgCapelli142(av,ap);}catch(_e){}}
+          const ex=eroe?eroe.position.x:-0.3,ez=eroe?eroe.position.z:0;
+          const mxp=tipo==="fisio"?ex+1.25:ex+1.05,mzp=tipo==="fisio"?ez+0.15:ez+0.35;
+          av.position.set(mxp,0,mzp);av.rotation.y=Math.atan2(ex-mxp,ez-mzp);scene.add(av);
+          mxM=new T.AnimationMixer(av);const c=clipDi('idle');if(c){const a=mxM.clipAction(c);a.play();stato.clip.medico='idle';
+            if(typeof window!=='undefined'&&window.__CPM_NO_G1018F){a.timeScale=0.6;}/* rosso: la posa d'attesa che gira (dondola, piedi che si spostano) */
+            else{/* FERMO (Antonio: chi parla sta fermo, niente gambe che camminano sul posto): un fotogramma di idle, letto una volta e riscritto in assoluto a ogni fotogramma (invariante 261) */
+              a.time=0.4;a.paused=true;mxM.update(0);baseMed=[];av.traverse(o=>{if(o.isBone)baseMed.push([o,o.quaternion.clone(),o.position.clone()]);});try{mxM.stopAllAction();}catch(_e){}mxM=null;stato.clip.medico='idle-fermo';}}
+          medico=av;stato.corpi++;}
+      }catch(_e){try{console.warn('[CPM-1018] medico',_e&&_e.message);}catch(_ee){}}
+      [eroe,medico].forEach(a=>{if(a)a.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});});
+      {/* la regia: tutti e due dentro il quadro anche sul telefono in verticale (campo orizzontale ~35°): carrellata lenta in avanti */
+        const ex=eroe?eroe.position.x:-0.3,ez=eroe?eroe.position.z:0,mx2=medico?medico.position.x:ex+1,cx=(ex+mx2)/2;
+        guarda=[cx,1.02,ez];camA=[cx+0.35,1.35,ez+5.9];camB=[cx+0.2,1.25,ez+4.8];}
+      stato.pronta=true;stato.tPronta=performance.now();
+    }).catch(()=>{});
+    /* ── testimoni (in tutti e due i bracci): vertici dei corpi DENTRO gli oggetti solidi, e la strada di mani e piedi in scena ── */
+    const _vv=new T.Vector3(),_bx=[];
+    const _inv=[],_lp=new T.Vector3();/* il punto si porta nel riferimento dell'oggetto (anche ruotato o scalato): nessuna scatola allineata agli assi che gonfia l'impronta */
+    const dentro=(av,passo)=>{let n=0,tot=0;const per={};while(_bx.length<solidi.length){_bx.push(new T.Box3());_inv.push(new T.Matrix4());}for(let k=0;k<solidi.length;k++){const m=solidi[k];m.updateMatrixWorld(true);if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();_bx[k].copy(m.geometry.boundingBox);_inv[k].copy(m.matrixWorld).invert();}
+      av.updateMatrixWorld(true);av.traverse(o=>{if(!o.isSkinnedMesh||!o.visible)return;const pa=o.geometry.attributes.position;const nm=(Array.isArray(o.material)?o.material[0]:o.material);const nome=(nm&&nm.name)||o.name||'?';
+        for(let i=0;i<pa.count;i+=passo){_vv.fromBufferAttribute(pa,i);o.boneTransform(i,_vv);_vv.applyMatrix4(o.matrixWorld);tot++;for(let k=0;k<solidi.length;k++){_lp.copy(_vv).applyMatrix4(_inv[k]);const q=_bx[k],sc=solidi[k].getWorldScale(_lp.clone()),tx=0.006/Math.abs(sc.x||1),ty=0.006/Math.abs(sc.y||1),tz=0.006/Math.abs(sc.z||1);/* 6 mm di tolleranza, in unita' dell'oggetto */
+          if(_lp.x>q.min.x+tx&&_lp.x<q.max.x-tx&&_lp.y>q.min.y+ty&&_lp.y<q.max.y-ty&&_lp.z>q.min.z+tz&&_lp.z<q.max.z-tz){n++;per[nome+'@'+(solidi[k].userData.n1018||k)]=(per[nome+'@'+(solidi[k].userData.n1018||k)]|0)+1;break;}}}});
+      return {n,tot,per};};
+    const OSSA=['hand_l','hand_r','foot_l','foot_r'],orme={};
+    const strada=(av,chi)=>{const S=stato.strada||(stato.strada={});const s=S[chi]||(S[chi]={mani:0,piedi:0,n:0});const o=orme[chi]||(orme[chi]={});av.updateMatrixWorld(true);
+      av.traverse(b=>{if(b.isBone&&OSSA.includes(b.name)&&!o[b.name+'_']){o[b.name+'_']=b;}});
+      for(const nb of OSSA){const b=o[nb+'_'];if(!b)continue;const p=b.getWorldPosition(new T.Vector3());if(o[nb]){const d=p.distanceTo(o[nb]);if(/^hand/.test(nb))s.mani=+(s.mani+d).toFixed(4);else s.piedi=+(s.piedi+d).toFixed(4);}o[nb]=p;}s.n++;};
+    /* ── il ciclo ── */
+    let tPrev=performance.now(),fot=0,fotP=0,passoEcg=0;const SG={e:null,m:null,off:false};
+    const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;
+      if(eroe&&baseEroe){for(const e of baseEroe){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}}
+      if(medico&&baseMed){for(const e of baseMed){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}}/* tutta la posa riscritta in assoluto: fermo, nessuna deriva (invariante 261) */
+      if(mxM)mxM.update(dt);
+      for(const a of [eroe,medico]){if(a&&typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(a));}catch(_e){}}}
+      if(eroe&&medico&&typeof _sguardo891==='function'&&!SG.off){try{/* si guardano: l'eroe alza gli occhi sul medico, il medico guarda l'eroe (giro 891: collo e testa riscritti in assoluto, al massimo 46°) */
+        if(!SG.e){SG.e=_sguardo891(eroe);SG.m=_sguardo891(medico);if(!SG.e||!SG.m)SG.off=true;}
+        if(SG.e&&SG.m){const he=SG.e.head.getWorldPosition(new T.Vector3()),hm=SG.m.head.getWorldPosition(new T.Vector3());const re=SG.e(tipo==="fisio"?0.55:0.8,hm),rm=SG.m(1,he);/* l'eroe gira gli occhi verso il medico ma non tutta la testa: a lato (fisioterapia) il giro pieno torceva il collo */if((fot%30)===1)stato.sguardo={eroe:re&&re.err,medico:rm&&rm.err};}}catch(_e){SG.off=true;}}
+      passoEcg+=dt*90;while(passoEcg>=1){pulsa(fot/60);passoEcg-=1;}
+      const k=Math.min(1,(now-stato.t0)/DURATA1018),e=k*k*(3-2*k);
+      cam.position.set(camA[0]+(camB[0]-camA[0])*e,camA[1]+(camB[1]-camA[1])*e,camA[2]+(camB[2]-camA[2])*e);cam.lookAt(guarda[0],guarda[1],guarda[2]);
+      renderer.render(scene,cam);stato.fotogrammi=fot;
+      if(stato.pronta){fotP++;try{if(fotP===3||fotP%5===0){if(eroe)strada(eroe,'eroe');if(medico)strada(medico,'medico');}
+        if(fotP===6||fotP%60===0){const D={};if(eroe)D.eroe=dentro(eroe,2);if(medico)D.medico=dentro(medico,3);stato.dentro=D;}}catch(_e){stato.errTest=String(_e&&_e.message||_e).slice(0,80);}}
+      try{if(typeof window!=='undefined'&&window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('infermeria',renderer,scene,cam);}catch(_e){}
+      if(eroe&&(fot<90||(fot%30)===0)){try{rifaiPelle240(eroe);if(medico)rifaiPelle240(medico);}catch(_e){}}};
+    loop();
+    const onRs=()=>{try{renderer.setSize(W(),H());cam.aspect=W()/H();_fov();}catch(_e){}};window.addEventListener('resize',onRs);
+    return ()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onRs);
+      try{if(mxM)mxM.stopAllAction();}catch(_e){}
+      try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.map)m.map.dispose();m.dispose&&m.dispose();});}});}catch(_e){}
+      try{renderer.dispose();if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
+      try{stato.chiusa=performance.now();}catch(_e){}};
+  },[tipo]);
+  return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden",background:"#dfe8ec"}}/>;
+}
+/* il velo a tutto schermo: titolo, scena, «Salta» in alto a destra; si chiude da solo dopo DURATA1018 (orologio della pagina) */
+/* la frase di chi ti visita (nessun nome: il medico del club non ha un nome in questa scena) */
+function voce1018(inf,club){const n=club&&club.n;if(inf.tipo==="visita")return "«Cuore, muscoli e articolazioni a posto: idoneo."+(n?" Benvenuto al "+n+".":"")+" Da domani sei a disposizione del mister.»";
+  const l=String(inf.label||"").toLowerCase();return "«"+(l?l.charAt(0).toUpperCase()+l.slice(1)+": ":"")+"ghiaccio, elettrostimolazione e pazienza. Seguiamo il protocollo, un passo alla volta, e torni in campo.»";}
+function InfermeriaScena1018({inf,player,onFine}){
+  const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_INF1018;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
+  React.useEffect(()=>{const t=setTimeout(()=>chiudi('tempo'),DURATA1018);return ()=>clearTimeout(t);},[]);
+  if(!inf)return null;const club=inf.club||(player&&player.club)||null;
+  const sotto=inf.tipo==="visita"?(club&&club.n?"Il primo giorno al "+club.n:"Il primo giorno al club nuovo"):(inf.label?inf.label+" · il primo giorno di cure":"Il primo giorno di cure");
+  return(
+    <div data-cpm="infermeria1018" data-tipo={inf.tipo} style={{position:"fixed",inset:0,zIndex:10001,background:"#dfe8ec"}}>
+      <div style={{position:"absolute",left:0,right:0,top:0,height:"66%",overflow:"hidden"}}><InfermeriaStage1018 tipo={inf.tipo} club={club} avatarId={(player&&player.avatarId)||0} nome={(player&&player.name)||""} heroNum={(player&&player.jerseyNum)||0}/></div>
+      <div data-cpm="infermeria1018-voce" style={{position:"absolute",left:0,right:0,bottom:0,height:"34%",boxSizing:"border-box",padding:"16px 18px max(16px, env(safe-area-inset-bottom))",background:TH.bg,borderTop:"3px solid "+((club&&club.c)||TH.border),display:"flex",flexDirection:"column",justifyContent:"center",gap:8}}>
+        <div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:2,textTransform:"uppercase",color:TH.muted}}>{inf.tipo==="visita"?"Il medico sociale":"Il fisioterapista"}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.text,lineHeight:1.4}}>{voce1018(inf,club)}</div>
+      </div>
+      <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 12px",background:"linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none"}}>
+        <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.8}}>Infermeria</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{TITOLI1018[inf.tipo]||""}</div>
+        <div style={{fontSize:FS.caption,fontWeight:600,marginTop:2,opacity:0.85,paddingRight:88}}>{sotto}</div>
+      </div>
+      <button data-cpm="salta1018" onClick={()=>chiudi('salta')} style={{position:"absolute",top:"max(14px, env(safe-area-inset-top))",right:14,minWidth:64,minHeight:44,padding:"8px 14px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.body,fontWeight:800,fontFamily:"inherit",cursor:"pointer"}}>Salta ›</button>
+    </div>);
+}
+try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){window.__CPM_APRI1018=(inf)=>{try{if(!_g1018())return null;let el=document.getElementById('banco1018');if(el){try{el._r.unmount();}catch(_e){}el.remove();}
+  el=document.createElement('div');el.id='banco1018';document.body.appendChild(el);const r=ReactDOM.createRoot(el);el._r=r;
+  r.render(React.createElement(InfermeriaScena1018,{inf,player:inf.player||{name:'Marco Ferrante',avatarId:5,jerseyNum:9,club:inf.club},onFine:()=>{try{window.__CPM_FINE1018=1;}catch(_e){}}}));return true;}catch(e){return String(e&&e.message||e);}};}}catch(_e1018){}
 /* [giro 876 · PO-1007 «Il mister a bordo campo prima del big match», pezzo 1 di 2 (scena e compito)] Nella settimana del big match (peso della
    partita >= 6, la stessa soglia del cartello «Big match» della pre-partita) il mister ti prende da parte al centro sportivo, vicino alla
    panchina, e ti da' UN compito per la partita. La scena dura ~7 s di regia (avvicinamento della camera, poi ferma); sotto, le sue parole e il
@@ -67108,6 +67415,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[negoModal,setNegoModal]=useState(null); // Sprint 54: contract negotiation
   const[weekLiveModal,setWeekLiveModal]=useState(null);   // {event, changes}
   const[autScena883,setAut883]=useState(null);/* [giro 883 · PO-1010] {gradino}: la fila degli autografi al centro sportivo (mai salvata; nel salvataggio solo autografi883) */
+  const[infScena1018,setInf1018]=useState(null);/* [giro 1018 · PO-1207] {tipo:'visita'|'fisio',club,label}: la scena dell'infermeria (mai salvata) */
   const[impScena863,setImpegno863]=useState(null);/* [giro 863 · PO-977] {tipo}: scena dell'impegno accettato (mai salvata) */
   const[showAdvanceConfirm,setShowAdvanceConfirm]=useState(false);
   const[showCessioneConfirm,setShowCessioneConfirm]=useState(false); // Sprint 106
@@ -71966,6 +72274,7 @@ const getThisWeekMatchday=()=>{
       });
       const iT=INJURY_TYPES_META[type]||{label:"Infortunio",icon:"🩹"};
       setTimeout(()=>setWeekLiveModal({event:{txt:rehab.txt},changes:{fatigue:ef.fatigue||0,morale:ef.morale||0,form:ef.form||0},isRehab:true,rehabIcon:rehab.icon,injuryLabel:iT.label,injuryWeeks:wk}),50);
+      try{if(typeof infermeria1018==='function'&&infermeria1018('fisio')&&wk>=(player.originalInjuryWeeks||wk))setTimeout(()=>setInf1018({tipo:'fisio',label:iT.label}),250);}catch(_e1018){}/* [giro 1018 · PO-1207] la prima settimana vissuta dell'infortunio passa dall'infermeria (una volta per infortunio: le settimane dopo hanno meno settimane residue) */
       return;
     }
     // Sprint 60: quarterly coach review (W8/16/24/32, pro only, once per trigger week)
@@ -74038,6 +74347,7 @@ const getThisWeekMatchday=()=>{
     if(_g483())setInterviewModal(m=>(m&&m.matchCtx!=="presentazione")?null:m);/* [giro 483 · PO-710] firmato: nessuna intervista del vecchio club resta in coda */
     setPresentationData({club:tc.club,contractType:tc.type,playerName:player.name});
     setScreen("clubPresentation");
+    try{if(typeof infermeria1018==='function'&&infermeria1018('visita'))setTimeout(()=>setInf1018({tipo:'visita',club:tc.club}),150);}catch(_e1018){}/* [giro 1018 · PO-1207] firmato: le visite mediche al club nuovo, prima della presentazione */
     // S11.7: record transfer bonus (OVR≥85 to prestige≥90 club)
     const isRecordTransfer=(player.ovr||65)>=85&&(tc.club?.p||0)>=90;
     if(isRecordTransfer){setTimeout(()=>notify(`🌟 TRASFERIMENTO RECORD! Popolarità e valore alle stelle!`,"#f59e0b"),800);setPlayer(p=>({...p,popularity:clamp((p.popularity||20)+popGain(p,20),0,100),value:Math.max((p.value||1),Math.min((p.value||1)*1.5,260))}));}/* [7.40.1] il vecchio cap 50 alla nuova scala AVREBBE RIDOTTO il valore di una star >50M (min→50): mai sotto il valore corrente, tetto 260M */
@@ -74205,6 +74515,7 @@ const getThisWeekMatchday=()=>{
   if(screen==="clubPresentation"&&presentationData)return(
     <div style={{width:"100%"}}>
       <ClubPresentationScreen club={presentationData.club} contractType={presentationData.contractType} playerName={presentationData.playerName} onContinue={()=>{setPresentationData(null);setScreen("dashboard");setTab("dashboard");}}/>
+      {infScena1018&&typeof InfermeriaScena1018==='function'&&<InfermeriaScena1018 inf={infScena1018} player={player} onFine={()=>setInf1018(null)}/>}{/* [giro 1018 · PO-1207] firmato: le visite mediche sopra la presentazione, che resta sotto e riparte quando la scena finisce o tocchi «Salta» */}
     </div>
   );
 
@@ -74983,6 +75294,7 @@ const getThisWeekMatchday=()=>{
           </Modal>
         ))}
 
+      {infScena1018&&typeof InfermeriaScena1018==='function'&&<InfermeriaScena1018 inf={infScena1018} player={player} onFine={()=>setInf1018(null)}/>}{/* [giro 1018 · PO-1207] l'infermeria: visite mediche dopo la firma, fisioterapia nella prima settimana d'infortunio; «Salta» sempre visibile */}
       {impScena863&&typeof ImpegnoScena863==='function'&&<ImpegnoScena863 imp={impScena863} player={player} onFine={()=>setImpegno863(null)}/>}{/* [giro 863 · PO-977] la scena dell'impegno fuori dal campo, «Salta» sempre visibile */}
       {autScena883&&typeof AutografiScena883==='function'&&<AutografiScena883 aut={autScena883} player={player} onFine={()=>setAut883(null)}/>}{/* [giro 883 · PO-1010] la fila degli autografi al centro sportivo, «Salta» sempre visibile */}
       {/* == Sprint 25A — Career Moment Modal == */}
