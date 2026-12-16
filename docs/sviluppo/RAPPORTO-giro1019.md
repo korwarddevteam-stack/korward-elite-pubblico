@@ -37,3 +37,6 @@ Termini del contratto, soldi, salvataggio (nessun campo nuovo), ufficio del mist
 - La luce sulla pelle della scena (`RESA240.firma`) non è tarata col metro di pelle-240: usa quella dell'ufficio. A occhio le facce sono giuste, ma non è misurato.
 - La prima firma da professionista non apre la scena.
 - Il presidente ha la stessa faccia in ogni club: la figurina usa la chiave della carriera, che oggi è uguale per tutti i club.
+
+## Seguito sulla 7.999.379: ordine firma → visite → presentazione
+Unita all'infermeria (giro 1018), dopo un trasferimento la firma e le visite mediche partivano **nello stesso momento**: due scene 3D una sopra l'altra, con lo stesso livello (10001). Ora la firma porta con sé le visite (`poi`) e alla sua fine le apre nello stesso aggiornamento, così la presentazione sotto non si vede fra le due scene. Senza la scena della firma (rosso o corpi spenti) le visite partono come prima. Il guardiano `firma-1019` ha un controllo nuovo (I), con l'infermeria armata: lo schermo campionato dà **F>I>P** e **0 momenti con due scene insieme**. Con il rosso dà I>P. `infermeria-1018` è verde (verde e i due rossi).
