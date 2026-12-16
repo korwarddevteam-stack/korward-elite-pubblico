@@ -338,6 +338,8 @@ jobs:
             echo "attivo=$attivo" > /tmp/blocco-stato.txt
             if [ "$MODO" != "prova" ] && { [ "$prima" = "$dopo" ] || { [ "$prima" = "nessuno" ] && [ "$attivo" = "false" ]; }; }; then echo "blocco invariato ($dopo): nessun commit"; scritto=invariato; break; fi
             cp /tmp/nuovo.json "$F"; git add "$F"
+            # [16/12] il perche' dei rossi sta nell'artifact, che la sessione di lavoro non puo' scaricare: lo si copia anche in un file leggibile del repo
+            if [ -f esito/riepilogo-totale.md ]; then cp esito/riepilogo-totale.md docs/governo/RIEPILOGO-TRENO.md; git add docs/governo/RIEPILOGO-TRENO.md; fi
             git commit -q -m "Treno grande: rilasci $([ "$attivo" = true ] && echo BLOCCATI || echo sbloccati) (corsa $CPM_CORSA)" -m "Bloccanti: $dopo · prima: $prima · commit giudicato $SHA_GIUDICATO su $RAMO_GIUDICATO · $CPM_CORSA_URL"
             if git push -q origin "HEAD:refs/heads/$dest"; then scritto=si; break; fi
             echo "push rifiutato (main si e' mosso): rileggo e riprovo"; sleep $((i * 5))
