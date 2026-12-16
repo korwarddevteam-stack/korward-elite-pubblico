@@ -10,3 +10,9 @@ Non ho abbassato nessuna soglia.
 
 ## Ancora da fare (non diagnosticati): 120 guardiani
 Il lavoro è metodico ma lungo (circa 40 s-30 min ciascuno). Non posso confermare quali siano difetti del gioco finché non li rigiro. Famiglie sospette di essere ambientali sul runner pubblico (modelli 3D arrivano dal privato): audio-*, controlli-lunghi-*, tutti i GLB.
+
+## Aggiornamento (16/12 mattina)
+- `seguaci-853`: **verde** sul banco, braccio rosso `__CPM_NO_G853` atteso rosso. Nella corsa notturna era rosso: non riprodotto in sessione (il clic Polemico/Umile risponde e i post escono). Il rosso di Actions va letto come carico del runner finché un secondo treno non lo conferma. Non ho cambiato niente.
+- `autografi-991`: rosso in sessione con «fila maglie: []». **Non posso confermarlo come difetto del gioco**: il repo pubblico non ha i modelli 3D (`assets/**/*.glb`) e la sessione non vede il repo privato degli asset. Stessa limitazione per tuffo-740, muro-735, portiere-702, tiri-726, festa-882, spogliatoio-879, gesti-sguardi-992, gira-1003: servono i modelli, quindi si rigirano su Actions (secret ASSET_TOKEN).
+- Altri provati rapidamente in sessione, senza intervento: `calendario-218` verde; `coppa-prestito-245` verde col rosso visibile; `store-236` rosso su S2 (non analizzato); `disappunto` e `nazionale-155` rossi (da analizzare: 3D la prima, regola «da svincolato nessuna convocazione» la seconda); `etichette-95` KO (da analizzare); `crea-home-295` esce con errore Node; `misura-233` e `impegni-863` sforano 2 minuti.
+- Voci nuove: nessun difetto del gioco confermato oltre alla voce dei Crediti già corretta.
