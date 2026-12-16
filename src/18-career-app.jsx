@@ -2111,6 +2111,7 @@ const getThisWeekMatchday=()=>{
     /* matchHistory e' tagliato a 200 voci: oltre, l'indice di partenza non vale piu' e si legge per stagione/settimana */
     return (L.length<200?L.slice(st.mh0||0):L.filter(m=>m&&((m.season||0)>s0||((m.season||0)===s0&&(m.week||0)>=w0)))).filter(m=>m&&!m.national);};
   useEffect(()=>{try{
+    if(!showMatchPrompt&&!(typeof window!=='undefined'&&window.__CPM_NO_G1027B))fatto1006Ref.current=null;/* [giro 1027] rosso __CPM_NO_G1027B: la gara e' lo STESSO oggetto del calendario: dopo «Torna alla home» il secondo «⚽ Gioca» rimetteva lo stesso prompt, l'effetto lo credeva gia' fatto e restava una finestra invisibile che bloccava Gioca e Avanza (playing-mdref test 3). Quando il prompt si chiude il «fatto» si dimentica. */
     if(!_g1006()||!showMatchPrompt||showMatchPrompt._sonda1006||!coachDecision)return;
     if(fatto1006Ref.current===showMatchPrompt)return;
     if(salta163&&salta163.fase==="corsa")return;/* la corsa di «Vai al prossimo momento» decide da se' (simula o si ferma) */

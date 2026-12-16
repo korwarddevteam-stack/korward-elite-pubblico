@@ -11,3 +11,6 @@
 **Foto:** `1027-prima-dopo-412.jpg` (a sinistra col difetto: 2ª partita salta alle Formazioni; a destra la pre-partita).
 
 **Non girati:** gate completo, partita-vera, catena grafica (cambio solo di flusso, nessun 3D).
+
+## Aggiunta 16/12 — playing-mdref rosso su main
+Due cause, una nella sonda e una nel gioco. (1) Sonda: dopo il giro 1006 «⚽ Gioca» porta dritto alla pre-partita; la sonda premeva ancora «Gioca la partita» (→ Formazioni, dove «← Indietro» torna alla pre-partita e non esce) e trovava «Gioca vs» anche nel sottotitolo di «Vai al prossimo momento» (giro 1013): ora apre con «Gioca» ancorato, aspetta la pre-partita e esce con «Torna alla home». (2) **Bug vero del gioco** (giro 1006): dopo «Torna alla home» il secondo «⚽ Gioca» non faceva nulla: la gara è lo stesso oggetto del calendario, l'effetto di `fatto1006Ref` la credeva già fatta e restava una finestra invisibile che bloccava Gioca e Avanza. Ora il «fatto» si dimentica quando il prompt si chiude. Rosso `__CPM_NO_G1027B` (braccio ROSSO 3 di playing-mdref). playing-mdref verde, prepartita-1027 verde+rosso.
