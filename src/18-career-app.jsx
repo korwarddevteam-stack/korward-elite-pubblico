@@ -866,6 +866,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const titleStakesRef=useRef(null); // [5.93.0] titleStakes dell\'ultima partita montata (per il flag cerimonia)
   const[careerMomentModal,setCareerMomentModal]=useState(null);
   const[notte867,setNotte867]=useState(null);const[cess870,setCess870]=useState(null);/* [giro 870 · PO-1003] la cessione proposta dal club a fine notte: {o, fee, val, cid, cn} (stato locale) *//* [giro 867 · PO-1003] la notte del mercato: {k, ora, chiamate[]} (stato locale; il visto e' persistito in player.notte867) */
+  const[sort1021,setSort1021]=useState(null);/* [giro 1021 · PO-1210] il tabellone 3D del sorteggio (src/16 Sorteggio1021): {forma,club,avv,comp,turno,dopo} */
   const[drawRevealN,setDrawRevealN]=useState(0);// [7.12.0] notte dei sorteggi: quante avversarie sono state estratte dall'urna (stato locale, il visto è persistito in player.drawSeen)   // Sprint 25A — unique career moment
   const[monthlyReviewModal,setMonthlyReviewModal]=useState(null);  // Sprint 60: quarterly coach review
   const[jerseyPickModal,setJerseyPickModal]=useState(false); // Sprint 74: jersey number picker
@@ -7697,6 +7698,7 @@ const getThisWeekMatchday=()=>{
       </div>
     </div>);})():null;
   if(presEvent)return _presOverlay;
+  if(sort1021&&typeof Sorteggio1021==='function')return <Sorteggio1021 forma={sort1021.forma} club={sort1021.club} avv={sort1021.avv} comp={sort1021.comp} turno={sort1021.turno} onFine={(come)=>{const d=sort1021.dopo;setSort1021(null);if(d==='girone')setDrawRevealN(3);try{window.__CPM_FINE1021=come;}catch(_e){}}}/>;/* [giro 1021 · PO-1210] lo studio del sorteggio: a fine scena (o «Salta») il girone del wizard e' gia' estratto */
   /* [7.337.0 RITIRO 2.0] IL RACCONTO DEL RITIRO — overlay a beat (pattern serata di presentazione):
      arrivo → decisione dello staff → vita del ritiro → gerarchie del mister → amichevoli → la TUA risposta
      (unica scelta, comportamentale). Tutto derivato dai motori puri: chiudere e riaprire non cambia nulla. */
@@ -9416,7 +9418,8 @@ const getThisWeekMatchday=()=>{
                     <span style={{fontSize:FS.caption,color:TH.faint}}>prestigio {_woppsW[i]?.p||"–"}</span>
                   </>):(<span style={{flex:1,fontSize:FS.small,fontWeight:800,color:TH.faint,letterSpacing:3}}>? ? ? ? ?</span>)}
                 </div>))}
-              {!_drawDone&&<Btn v="primary" fw onClick={()=>setDrawRevealN(n=>n+1)} style={{marginTop:6}}>🎱 Estrai dall'urna</Btn>}
+              {!_drawDone&&drawRevealN===0&&typeof _g1021==='function'&&_g1021()&&_woppsW.length>=3&&<Btn v="primary" fw data-cpm="guarda1021" onClick={()=>setSort1021({forma:"girone",club:player.club,avv:_woppsW,comp:_euW?.competition||"UCL",dopo:"girone"})} style={{marginTop:6}}>📺 Guarda il sorteggio</Btn>}{/* [giro 1021 · PO-1210] */}
+              {!_drawDone&&<Btn v={drawRevealN===0&&typeof _g1021==='function'&&_g1021()&&_woppsW.length>=3?"ghost":"primary"} fw onClick={()=>setDrawRevealN(n=>n+1)} style={{marginTop:6}}>🎱 Estrai dall'urna</Btn>}
               {_drawDone&&<Btn v="primary" fw onClick={()=>{setPlayer(p=>({...p,drawSeen:p.season||1,log:[`🎱 Sorteggio ${_ecNW}: ${_woppsW.map(o=>o.n).join(" · ")}`,...(p.log||[])].slice(0,60)}));setDrawRevealN(0);}} style={{marginTop:6}}>Al lavoro — girone noto ✅</Btn>}
             </div>)}
             {!k&&(<div style={{textAlign:"center"}}>
@@ -11390,6 +11393,7 @@ const getThisWeekMatchday=()=>{
                 return(<div style={{fontSize:FS.caption,color:TH.txAmber,marginBottom:6}}>
                   🏆 In gara · <strong>{["","Ottavi di Finale","Quarti di Finale","Semifinale","FINALE"][player.cup.round]||`Turno ${player.cup.round}`}</strong>
                   {nextCupMd?<> · prossima: <strong>vs {nextCupMd.opponentName}</strong> · W.{nextCupMd.week}</>:<> · prossima settimana: <strong>W.{player.cup.nextWeek||"–"}</strong></>}
+                  {nextCupMd&&typeof _g1021==='function'&&_g1021()&&<div style={{marginTop:6}}><Btn v="outline" size="sm" data-cpm="coppa1021" onClick={()=>{const _o=(CLUBS||[]).find(c=>c.id===nextCupMd.opponentId)||(CLUBS||[]).find(c=>c.n===nextCupMd.opponentName)||{id:nextCupMd.opponentId,n:nextCupMd.opponentName};setSort1021({forma:"coppia",club:player.club,avv:[_o],turno:["","Ottavi di Finale","Quarti di Finale","Semifinale","Finale"][player.cup.round]||"",dopo:"coppa"});}}>📺 Tabellone del sorteggio</Btn></div>}{/* [giro 1021 · PO-1210] */}
                 </div>);
               })()}
               {(player.cup.results||[]).length>0&&(
