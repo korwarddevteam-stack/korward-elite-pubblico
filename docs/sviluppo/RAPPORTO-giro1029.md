@@ -148,3 +148,11 @@ Dopo il pezzo 1 le mappe in scena scendono da 43 a 22 Mpx (censimento rifatto: 1
 
 **Guardiano** `npm run ombre-1029` (5 scene verdi + rosso `__CPM_NO_G1029O`). Verdi anche infermeria-1018, firma-1019, bordocampo-876.
 `serata-261` esce «verde con rilievi» (nuca 0,0055 > 0,005): **uguale sulla base afdbdac senza questo pezzo** (0,0053), quindi preesistente e non causato dalle ombre (che non toccano le ossa).
+
+## Fluidità dei movimenti — verifica in tutte le scene (nessuna correzione)
+
+Sonda `tests/visual/fluidita-1029.mjs` (non guardiano): 12 s per scena, ossa grandi di ogni corpo visibile, rotazione per fotogramma fuori dai tagli di camera. Scatto = più di 25° in un fotogramma e oltre 900°/s.
+- 0 scatti: intervista, serata, parata, galà, ufficio, impegno, infermeria, bordocampo, pullman, sorteggio (gli ultimi due senza corpi con ossa). Ritiro sul banco esce nero.
+- Spogliatoio (4): la clip «alzarsi» viene portata avanti col tempo di parete, non con quello del banco: a ~6 fps salta 0,13 s di clip per fotogramma; sul telefono a 60 fps è un braccio che si alza a 456°/s. Non è un difetto.
+- Firma (16, un solo fotogramma): tutti i corpi cambiano posa insieme dietro allo stacco nero (seduti, poi in piedi per la foto). Voluto.
+- Autografi (4): un tifoso che batte le mani. Normale.
