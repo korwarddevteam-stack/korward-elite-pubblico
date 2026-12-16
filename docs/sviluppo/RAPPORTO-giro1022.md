@@ -179,3 +179,9 @@ Cause: la regola «vincitore» del giro 31 (sulla fallita elegge il portatore e 
 «pallone 4 u dietro» delle fallite difensive. Sul fallo (kind "foul") nessuna delle due si applica più (rosso `__CPM_NO_G1022H`).
 Misura (fallo-1022, ora controlla anche la distanza pallone-vittima a 4,5 s di scena): prima 5,7-6,3 u, dopo 3,1-3,4 u (soglia 4).
 Verde gi31/gi128/gi137 cade e si rialza, spostamento 0; rosso nessuna caduta. test:logic verde.
+
+### Misura dopo il pezzo 8b (ferma-455, tiro+difesa, solo verde/rosso 455)
+Verde: corsa sul posto 0,0% · scivola 16,6% (rosso 7,6%/19,6% prima del giro). «+gira» (corpi che ruotano) residuo: 5,7% + 4,9% + 4,9% delle cause, non piu' in testa.
+Il salto «g:miss lod0 presa» (7 fotogrammi, 8 m) visto in 2 corse su 7 non si riproduce: misura-469 su gi0/50/55 (successo e fallimento) nessun salto dell'eroe, pattinamento tiro x4 (con e senza la correzione provata) miss a 0-8 cm.
+Correzione provata (passo invece dello scatto quando la presa si stacca nel disappunto) TOLTA: senza un difetto riprodotto non si spedisce (No Blind Fix).
+Resti principali: corpi lontani (lod2) col riposo e la radice che striscia fra 0,3 e 0,6 m/s («idle lod2 libero:moto»), e i gesti di caduta/rialzo dei corpi lontani (il piede si sposta perche' il gesto lo chiede).
