@@ -259,3 +259,21 @@ Escluso il sistema dei passi a piedi piantati (giro 469): 0,05-0,25 passi al sec
 
 **Guardiano** `npm run eroe-gambe-1029` (riga src/12|13 della MAPPA): verde <= 1,0 s e nessun errore di pagina; rosso `CPM_ROSSOE=1` >= 3,0 s (misurato 16,6). Rigiocati verdi: `disappunto`, `corpi-073`.
 Foto: `giri/giro1029/eroe-gambe-prima-dopo.jpg` in project-files (sopra prima, sotto dopo: sei fotogrammi della scelta ogni ~0,5 s di scena).
+
+## Pezzo 23 — PO-1234, bambini veri nell'ospedale pediatrico (e nella scuola calcio)
+
+Antonio 16/12 23:29: «La scena dell'ospedale pediatrico è terribile perchè non sono davvero bimbi».
+
+**Misura prima.** I bambini erano corpi adulti rimpiccioliti: statura 1,36-1,50 (in scala scena), testa 0,166 dell'altezza (un adulto sta a 0,13-0,15, l'eroe misura 0,151), stessa maglia e pantaloncini della prima squadra, nessuno a letto.
+
+**Correzione (src/16, `_bimbo1234`).**
+- Proporzioni: testa ×1,34, cosce ×0,88, torace alto ×0,94 (le clavicole no: con `_spalle146` le braccia si staccavano), statura 1,08-1,28, riadattata sull'estensione delle ossa.
+- Viso (`_visoBimbo1234`): sotto gli occhi mento e mandibola più corti e stretti, sopra gli occhi cranio un po' più largo e alto; deformazione pesata sull'osso della testa, normali originali (niente cuciture). Si copia SOLO l'attributo posizione (66-88 KB per scena), il resto resta condiviso col modello; lo smontaggio della scena lo libera con le altre geometrie.
+- Ospedale: pigiami pastello (pantaloncini, calzettoni, scarpe), un bambino seduto sul bordo del letto con gambe giù (`rohr-sitting-clapping`), gli altri due davanti all'eroe e dentro il quadro (prima erano sul bordo destro, uno fuori).
+- Le scale delle ossa si riapplicano dopo il mixer (`_bimboTieni1234`, prima di `_spalle146`).
+
+**Guardiano.** Dentro `impegni-863` (controllo I): ogni bambino in piedi testa ≥ 0,18 e statura ≤ 1,35, in ospedale uno seduto. Verde: 0 guasti su ospedale+scuola e su tutte e 5 le scene (testa 0,187-0,192, statura 1,07-1,18). Rosso `CPM_ROSSO=B` (`__CPM_NO_G1234`): «I caduto, altri guasti nessuno». Anche i rossi 1 e P restano rossi come prima. Lo script npm ora gira anche il braccio B.
+
+**Foto** a 412 px: `ospedale-bambini-prima-dopo.jpg`, `scuola-bambini-prima-dopo.jpg` (project-files giri/giro1029/).
+
+**Resta.** I visi sono quelli del modello adulto modellati: più tondi e corti, ma la texture (sopracciglia, ombra della barba) è adulta. Una texture di viso da bambino sarebbe un asset nuovo (repo degli asset), non fatta.
