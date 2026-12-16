@@ -1276,6 +1276,8 @@ Numeri assegnati dal treno il 14/12 (PO-1134…PO-1166). Le voci FATTE sono già
 | PO-1234 | 16/12 23:29 | Richiesta di Antonio: «La scena dell'ospedale pediatrico è terribile perchè non sono davvero bimbi» → i bambini della scena devono essere davvero bimbi (statura, proporzioni, corpo), non adulti | correzione (scena 3D) | IN CORSO · giro 1029 (Opus) dopo le gambe dell'eroe negli highlight | giro 1029 | — | da creare | Antonio via thread 1029 |
 | PO-1235 | 16/12 | Sonda memoria fino alla 6ª partita: far arrivare memoria-275 oltre la 3ª (agganci tolti a ogni avvio) ed escludere prima che sia il gioco a fermarsi alla 4ª (__CPM_AUTOPLAY non è una funzione) | misura/correzione | IN CORSO · giro 1038 (Sonnet), seguito di PO-1230 | giro 1038 | — | memoria-275 | giro 1030 |
 | PO-1236 | 16/12 | Campione della testa nella difesa520 senza lettura sincrona (getImageData di _campione520 paga ~4-5 s su 120 s di partita sul runner; il banco non la vede; la prova «tele in memoria» 7ed134c è stata ritirata: teste-470 rosso 21 prove) | prestazioni (pipeline teste 3D) | IN CORSO · giro 1039 (Opus), misura solo sul runner | giro 1039 | — | volti-difesa-520, teste-470 | giro 1035 |
+| PO-1237 | 16/12 | Debito: estratti-809, 16 sonde senza voce nel censimento | debito controlli | IN CORSO · giro 1033 (Sonnet) | giro 1033 | — | estratti-809 | giro 1033 |
+| PO-1238 | 16/12 | Debito: attese-543, 16 attese fisse (sleep) in 10 file di test | debito controlli | IN CORSO · giro 1033 (Sonnet) | giro 1033 | — | attese-543 | giro 1033 |
 
 ## Ricostruzione (fonti e regole di stato)
 
