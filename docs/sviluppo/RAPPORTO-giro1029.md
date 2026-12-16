@@ -202,3 +202,10 @@ Suolo invisibile alla quota del piano scoperto (5,4, dentro il gruppo del pullma
 - Correzione (src/16, `_g1029n`, `_sbuffo1029`): trama a nuvola da 64 px condivisa dai quattro pennacchi (quattro gradienti radiali sovrapposti), sbuffi piu' grandi (3,2) e opacita' 0,6; nel ciclo il pennacchio si allarga salendo. Stessi 360 punti, una trama sola in piu' (16 kB).
 - Foto prima/dopo: `fumogeni-prima-dopo.jpg` (prima a sinistra).
 - Guardiano `npm run fumo-1029` (verde + rosso `__CPM_NO_G1029N`), nella riga src/16 della MAPPA. `parata-705` e `mappa-unica` verdi.
+
+## Pezzo 17 — chiome degli alberi del bordocampo
+
+- Difetto visto nel nuovo giro di foto: l'albero dietro al mister (in primo piano) era un poliedro a facce piatte. La chioma istanziata del pezzo 5 calcolava le normali su un icosaedro senza indici, quindi una normale per faccia.
+- Correzione (src/16, `_g1029t`): stessa chioma del ritiro (`_chioma1029`, normali dal centro) con un passo di suddivisione in piu': 180 triangoli per ciuffo invece di 80 (+4.200 triangoli sui 42 ciuffi, sempre un solo InstancedMesh, chiamate invariate).
+- Foto prima/dopo: `bordocampo-chioma-prima-dopo.jpg` (prima a sinistra).
+- Guardiano `npm run chioma-bordocampo-1029`: triangoli a faccia piatta 0% contro 100% del rosso `__CPM_NO_G1029T`. `bordocampo-1029`, `bordocampo-876` e `mappa-unica` verdi.

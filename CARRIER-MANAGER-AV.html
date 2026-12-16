@@ -63688,6 +63688,10 @@ function _chioma1029(T,g,amp){const rr=n=>{const v=Math.sin(n*12.9898+78.233)*43
   for(let k=0;k<pp.count;k++){v.fromBufferAttribute(pp,k);const key=Math.round(v.x*97)*7+Math.round(v.y*97)*13+Math.round(v.z*97)*17;const j=1-amp/2+amp*rr(key);
     const d=v.clone().sub(c);d.x*=j;d.z*=j;d.y*=(1-amp/4+amp/2*rr(key+5));v.copy(c).add(d);pp.setXYZ(k,v.x,v.y,v.z);const n=d.normalize();nn[k*3]=n.x;nn[k*3+1]=n.y;nn[k*3+2]=n.z;}
   g.setAttribute('normal',new T.BufferAttribute(nn,3));pp.needsUpdate=true;return g;}/* stessa posizione = stesso sobbalzo (niente crepe); normali dal centro: la chioma si legge morbida */
+/* [giro 1029 PO-1219] alberi del bordocampo: la chioma istanziata del pezzo 5 aveva le normali per faccia (icosaedro senza indici), cioe' un poliedro
+   a facce piatte ben visibile quando l'albero e' in primo piano dietro al mister. Ora come il ritiro (_chioma1029): normali dal centro e un passo di
+   suddivisione in piu' (180 triangoli per ciuffo invece di 80, +4.200 sui 42 ciuffi). Rosso __CPM_NO_G1029T */
+function _g1029t(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029T);}catch(_e){return true;}}
 function _g1029b(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029B);}catch(_e){return true;}}
 function BordoCampoStage876({club=null,coachName="mister"}){
   const ref=React.useRef(null);
@@ -63734,7 +63738,7 @@ function BordoCampoStage876({club=null,coachName="mister"}){
       if(_g1029b()){/* [giro 1029 · PO-1219] alberi credibili: chioma di tre ciuffi irregolari in tre verdi (non piu' una palla liscia su uno stecco), tronco
           che sale dentro la chioma; due InstancedMesh (chiome e tronchi) invece di 28 maglie: meno chiamate di disegno. Rosso __CPM_NO_G1029B. */
         const rr=n=>{const v=Math.sin(n*12.9898+78.233)*43758.5453;return v-Math.floor(v);};
-        const gC=new T.IcosahedronGeometry(1,1),pp=gC.attributes.position,vv=new T.Vector3();for(let k=0;k<pp.count;k++){vv.fromBufferAttribute(pp,k);const j=0.82+0.3*rr(Math.round((vv.x*7+vv.y*13+vv.z*17)*100));vv.multiplyScalar(j);pp.setXYZ(k,vv.x,vv.y,vv.z);}gC.computeVertexNormals();
+        let gC;if(_g1029t()){gC=_chioma1029(T,new T.IcosahedronGeometry(1,2),0.26);try{window.__CPM_BCT1029={vertici:gC.attributes.position.count};}catch(_e){}}/* [giro 1029] chioma morbida: normali dal centro, contorno piu' tondo */else{gC=new T.IcosahedronGeometry(1,1);const pp=gC.attributes.position,vv=new T.Vector3();for(let k=0;k<pp.count;k++){vv.fromBufferAttribute(pp,k);const j=0.82+0.3*rr(Math.round((vv.x*7+vv.y*13+vv.z*17)*100));vv.multiplyScalar(j);pp.setXYZ(k,vv.x,vv.y,vv.z);}gC.computeVertexNormals();}
         const chiome=new T.InstancedMesh(gC,new T.MeshStandardMaterial({color:0xffffff,roughness:1}),14*3),tronchi=new T.InstancedMesh(new T.CylinderGeometry(0.12,0.24,1,7),tronco,14);
         const M4=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),P=new T.Vector3(),S=new T.Vector3(),CV=[new T.Color(0x2f5d2a),new T.Color(0x3a6e30),new T.Color(0x264f24)].map(c=>c.convertSRGBToLinear());/* il colore per istanza non passa dalla conversione dei materiali: si porta a lineare a mano */let ci=0;
         for(let i=0;i<14;i++){const x=-26+i*4+((i*37)%5)*0.4,z=-11-((i*53)%4),h=4+((i*29)%3),r=1.5+((i*17)%3)*0.3,yc=1.6+h*0.45;
