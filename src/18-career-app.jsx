@@ -2762,8 +2762,9 @@ const getThisWeekMatchday=()=>{
     const spIn=(p.sponsors||[]).reduce((s,x)=>s+(x&&x.weekly||0),0);/* [7.29.0 ONDA 4 §S10] il secondo stipendio */
     const cost=(p.hasAgent?Math.round(wg*_agFee):0)+(typeof window!=='undefined'&&window.__CPM_NO_STAFF24?((p.perkTrainer?Math.max(700,Math.round(wg*0.05)):0)+(p.perkNutrition?Math.max(500,Math.round(wg*0.04)):0)):staffCostTot24(p));/* [7.989.0 F1] quattro figure a livelli; livello 1 = costo storico *//* [7.179.0 backlog #2] lo staff personale ha un MINIMO FISSO (700/500€): con stipendi bassi i costi possono superare le entrate → la sospensione automatica a fondi finiti (ramo bb<0) è finalmente raggiungibile, non più dead code */
     const _ac24=(p.academy24&&!p.academy24.paused&&!(typeof window!=='undefined'&&window.__CPM_NO_ACCADEMIA24))?academyCost24(p).week:0;/* [7.990.0 F2] */
-    let bb=(p.bankBalance||0)+wg+spIn-cost-_ac24,pt=p.perkTrainer,pn=p.perkNutrition,pf=p.perkFisio,pm=p.perkMental;
-    let _acP24=null;if(bb<0){pt=false;pn=false;pf=pf?false:pf;pm=pm?false:pm;if(_ac24)_acP24={...p.academy24,paused:true};bb=Math.max(0,(p.bankBalance||0)+wg+spIn-(p.hasAgent?Math.round(wg*_agFee):0));}
+    const _bg1016=(typeof bonusGol1016==="function"&&_g1016())?bonusGol1016(p):null;/* [giro 1016 · PO-1205] premio gol dello scarpino */
+    let bb=(p.bankBalance||0)+wg+spIn+(_bg1016?_bg1016.eur:0)-cost-_ac24,pt=p.perkTrainer,pn=p.perkNutrition,pf=p.perkFisio,pm=p.perkMental;
+    let _acP24=null;if(bb<0){pt=false;pn=false;pf=pf?false:pf;pm=pm?false:pm;if(_ac24)_acP24={...p.academy24,paused:true};bb=Math.max(0,(p.bankBalance||0)+wg+spIn+(_bg1016?_bg1016.eur:0)-(p.hasAgent?Math.round(wg*_agFee):0));}
     /* [7.178.0 RC-11] il reset della ricerca-offerta alla finestra INVERNALE (W19) viveva solo in doAdvanceWeek:
        chi giocava/simulava la W18 non riotteneva mai la ricerca. Chokepoint path-uniform (idempotente col winReset storico). */
     const _winRst=(((p.week||1)+1)===19&&p.windowOfferUsed)?{windowOfferUsed:false}:{};
@@ -2789,7 +2790,7 @@ const getThisWeekMatchday=()=>{
     const _ah=agentHintCheck({...p,bankBalance:Math.round(bb)});
     const _ahF=_ah.due?{agentHint:{...(p.agentHint||{}),due:_ah.due,fee:_ah.fee,n:((p.agentHint&&+p.agentHint.n)||0)+1,s:p.season||1,w:p.week||1,
       spSeen:(p.agentHint&&p.agentHint.spSeen)||(_ah.due==="sponsor")}}:{};
-    return {bankBalance:Math.round(bb),...patrimonioPunto303(p,bb),perkTrainer:pt,perkNutrition:pn,...(pf!==p.perkFisio?{perkFisio:pf}:{}),...(pm!==p.perkMental?{perkMental:pm}:{}),...(_acP24?{academy24:_acP24}:{}),..._winRst,..._ahF,..._ciF,..._ivF,..._rdF};
+    return {bankBalance:Math.round(bb),...patrimonioPunto303(p,bb),perkTrainer:pt,perkNutrition:pn,...(pf!==p.perkFisio?{perkFisio:pf}:{}),...(pm!==p.perkMental?{perkMental:pm}:{}),...(_acP24?{academy24:_acP24}:{}),..._winRst,..._ahF,..._ciF,..._ivF,..._rdF,...(_bg1016?{sponsors:_bg1016.sponsors}:{})};
   };
   // [6.82.0] STORICO NAZIONALE (collaudo PO «non c'è lo storico delle partite giocate in nazionale»):
   //   ogni presenza lascia una riga PERSISTENTE in p.natHistory (cap 60 — matchHistory è stagionale e si
@@ -8030,6 +8031,22 @@ const getThisWeekMatchday=()=>{
      fisarmonica chiusa in cima). Stesso riquadro, stessi pulsanti, stesso stato. Rosso __CPM_NO_G335 = resta dov'era. */
   const _g335=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G335);
   const _sponsorCard335=(aperto)=>{      const sp=sponsorView(player);if(!sp)return null;
+        const _of1016=(typeof scarpinoOfferte1016==="function")?scarpinoOfferte1016(player):null;/* [giro 1016 · PO-1205] lo sponsor dello scarpino: tre offerte, una scelta */
+        if(_of1016)return(
+        <Card data-cpm="scarpino1016" momentoAperto={aperto} momento="Lo sponsor dello scarpino · tre offerte" momentoInk={_n30("#fff",undefined)} style={{marginBottom:8,padding:"9px 12px",background:_n30("linear-gradient(150deg,#101b2a,#14243a)",TH.card),border:_n30("1px solid #2a4a7a","1px solid "+TH.cardBorder)}}>
+          <div style={{fontSize:FS.caption,color:_n30("#93c5fd",semTesto945("#93c5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>👟 Lo sponsor dello scarpino</div>
+          <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}}>Tre marchi vogliono vederti in campo con le loro scarpe. Ne puoi firmare uno solo, e l'accordo resta.</div>
+          {sp.seg859&&<div data-cpm="sponsor-seguaci859" style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}}>📱 Guardano i tuoi <strong className="cpm-num">{fmtSeguaci853(sp.seg859.n)}</strong> seguaci{sp.seg859.f!==1?<>: offerte <strong className="cpm-num">{sp.seg859.f>1?"+":"−"}{Math.round(Math.abs(sp.seg859.f-1)*100)}%</strong></>:null}.</div>}
+          <div style={{display:"flex",flexDirection:"column",gap:6,marginBottom:8}}>
+            {_of1016.map(o=>(<Btn key={o.k} data-scarpino1016={o.k} v="outline" fw style={{textAlign:"left",whiteSpace:"normal",height:"auto",padding:"8px 10px"}}
+              onClick={()=>{setPlayer(p=>({...p,...firmaScarpino1016(p,o.k)}));setTimeout(()=>notify(`👟 Firmato con ${o.brand}`,TH.success),60);}}>
+              <span style={{display:"block",fontWeight:FW.bold}}>{o.e} {o.brand} · {o.l}</span>
+              <span className="cpm-num" style={{display:"block",fontSize:FS.caption,opacity:0.9}}>{o.k==="soldi"?<>{_eur49(o.firma)} alla firma + {_eur49(o.weekly)} a settimana</>:o.k==="gol"?<>{_eur49(o.weekly)} a settimana + {_eur49(o.gol)} a gol</>:<>{_eur49(o.weekly)} a settimana + {o.pop} di popolarità</>}</span>
+              <span style={{display:"block",fontSize:FS.caption,opacity:0.75}}>{o.d}</span>
+            </Btn>))}
+          </div>
+          <Btn v="ghost" fw onClick={()=>setPlayer(p=>({...p,sponsorDecl:{tier:sp.tier,season:p.season||1},log:[`💬 Offerte per lo scarpino declinate: ora conta solo il campo.`,...(p.log||[])].slice(0,60)}))}>Non ora</Btn>
+        </Card>);
         return(
         <Card data-cpm="sponsor335" momentoAperto={aperto} momento={`Offerta di sponsor · ${sp.brand}`}/* [7.999.49 parte A] era un secondo «Il tuo procuratore»: il titolo ora dice cosa c'e' dentro */ momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30("linear-gradient(150deg,#101b2a,#14243a)",TH.card),border:_n30("1px solid #2a4a7a","1px solid "+TH.cardBorder)}}>
           <div style={{fontSize:FS.caption,color:_n30("#93c5fd",semTesto945("#93c5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>{sp.e} Sponsor — nuova offerta</div>
