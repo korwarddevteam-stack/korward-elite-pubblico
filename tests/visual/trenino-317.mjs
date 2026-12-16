@@ -139,6 +139,12 @@ ok(sent.length === 17, `sentinelle lette dalla mappa: ${sent.length} (attese 17)
     console.log(`   [giro 753] db4da95 mancante sul banco: fetch mirato ${fetch753}`);
   }
   let corto753 = false; try { corto753 = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT, encoding: 'utf8' }).trim() === 'true'; } catch {}
+  /* [giro 1032] nel repo pubblico la storia riparte dalla 7.999.353: db4da95 non esiste piu' (ne' qui ne' sul remoto). Il caso si ricostruisce
+     dal package.json di oggi: il vagone aggiungeva due script (finto-358 e treno-tempo-358), il genitore no. */
+  if ((!p0 || !p1) && pkg.scripts['finto-358'] && pkg.scripts['treno-tempo-358']) {
+    const sc0 = { ...pkg.scripts }; delete sc0['finto-358']; delete sc0['treno-tempo-358'];
+    p0 = { ...pkg, scripts: sc0 }; p1 = pkg; console.log('   [giro 1032] db4da95 assente dalla storia del repo pubblico: caso ricostruito dal package.json attuale (senza i due script del giro 358 come «genitore»)');
+  }
   if ((!p0 || !p1) && !NO753 && corto753) console.log('   ⚪ NON GIUDICABILE SU CLONE CORTO: commit db4da95 non raggiungibile neanche col fetch mirato — caso del treno 45550618332 non giudicato');
   else if (!p0 || !p1) ok(false, 'commit db4da95 non raggiungibile: caso del treno 45550618332 NON GIUDICATO (serve la storia di lavoro/201)');
   else { const s = T.scegli({ toccati: ['tests/visual/package.json'], mappa, mappaBase: mappa, pkg: p1, pkgBase: p0 });
