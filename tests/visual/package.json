@@ -290,7 +290,7 @@
     "gocce-893": "node gocce-893.mjs",
     "gavettone-887": "node gavettone-887.mjs",
     "spogliatoio-879": "node spogliatoio-879.mjs",
-    "infermeria-1018": "node infermeria-1018.mjs && CPM_ROSSO=1 node infermeria-1018.mjs && CPM_ROSSO=F node infermeria-1018.mjs",
+    "infermeria-1018": "node infermeria-1018.mjs && CPM_ROSSO=1 node infermeria-1018.mjs && CPM_ROSSO=F node infermeria-1018.mjs && CPM_ROSSO=P CPM_SOLO=visita:tempo,fisio:tempo node infermeria-1018.mjs",
     "spogliatoio-1026": "node spogliatoio-1026.mjs",
     "firma-1019": "node firma-1019.mjs",
     "capelli-1029": "node capelli-1029.mjs",
