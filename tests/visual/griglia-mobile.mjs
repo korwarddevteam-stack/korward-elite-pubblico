@@ -132,7 +132,7 @@ const TAGLIE_TUTTE = [
    — a 320 px, sotto ogni telefono di elenco, l'overflow deve comparire; se non comparisse nemmeno
    li', lo zero delle cinque larghezze sarebbe della sonda, non del gioco. */
 const _filtro = (process.env.CPM_LARG || '').split(',').map(x => +x).filter(Boolean);
-const TAGLIE = _filtro.length ? _filtro.map(w => TAGLIE_TUTTE.find(t => t.w === w) || { w, h: 800 }) : TAGLIE_TUTTE;
+const TAGLIE = _filtro.length ? _filtro.map(w => TAGLIE_TUTTE.find(t => t.w === w) || { w, h: +(process.env.CPM_ALTEZZA || 800) }) : TAGLIE_TUTTE;
 
 const OUT = process.env.CPM_OUT ? path.resolve(process.env.CPM_OUT) : path.join(ROOT, 'docs', 'collaudo-grafico', 'g0');
 
@@ -733,7 +733,9 @@ const misuraTutte = async (page, sc) => {
     await attendiFermo(page); await congela(page);
     const m = await page.evaluate(MISURA, t.w);
     (DATI[sc.id] = DATI[sc.id] || {})[t.w] = m;
-    if (FOTO) { try { await page.screenshot({ path: path.join(dirDi(t.w), sc.id + '.png'), animations: 'disabled', caret: 'hide', timeout: 40000 }); } catch (e) { saltate.push(`foto ${sc.id}@${t.w}: ${String(e.message).slice(0, 60)}`); } }
+    if (FOTO && process.env.CPM_PAGINA === '1' && m.altezzaPx > t.h) { try { await page.setViewportSize({ width: t.w, height: Math.min(6000, Math.round(m.altezzaPx) + 140) }); await sleep(350); } catch (_e) {} }/* [giro 1030] pagina intera: l'app scorre in un contenitore interno, quindi si allunga la finestra */
+    if (FOTO) { try { await page.screenshot({ path: path.join(dirDi(t.w), sc.id + '.png'), animations: 'disabled', caret: 'hide', fullPage: process.env.CPM_PAGINA === '1', timeout: 40000 }/* [giro 1030] CPM_PAGINA=1: foto della pagina intera, non solo della prima schermata */); } catch (e) { saltate.push(`foto ${sc.id}@${t.w}: ${String(e.message).slice(0, 60)}`); } }
+    if (FOTO && process.env.CPM_PAGINA === '1') { try { await page.setViewportSize({ width: t.w, height: t.h }); } catch (_e) {} }
     process.stdout.write(`  ${String(t.w).padStart(3)}px ${sc.id.padEnd(22)} overflow ${String(m.overflowPx).padStart(3)}px · fuori ${String(m.nFuori).padStart(2)} (${m.nContenuti}) · <10px ${String(m.nPiccoli).padStart(3)} · <11px ${String(m.nSottoPav).padStart(3)}/${String(m.nTesto).padStart(3)} (min ${m.minFs}) · contrasto ${String(m.nSotto).padStart(3)}/${m.nMisurati}\n`);
   }
 };
