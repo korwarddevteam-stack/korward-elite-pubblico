@@ -1271,7 +1271,7 @@ Numeri assegnati dal treno il 14/12 (PO-1134…PO-1166). Le voci FATTE sono già
 | PO-1229 | 16/12 | Parata e autografi: LOD dei figuranti, texture condivise per colore, tetto sui corpi animati (parata 318k triangoli, 560 corpi; autografi 22,6 Mpx) | prestazioni/qualità 3D | IN CORSO · giro 1035 (Opus), ordine 1227→1228→1229 | giro 1035 | — | tifosi-1029 | giro 1034 |
 | PO-1230 | 16/12 | Memoria pulita a 6 partite di fila (tele e teste in cache si fermano?) | misura | DA FARE · Sonnet, solo misura su Actions | — | — | memoria-938 | giro 1034 |
 | PO-1231 | 16/12 | Layout PC: colonna max ~760 px sopra 1024 px e .cpm-leggi289 sui paragrafi lunghi della Home (tocca pc-tablet-292) | miglioria (schermate) | IN CORSO · giro 1030 (Sonnet) | giro 1030 | — | pc-tablet-292 | giro 1030 |
-| PO-1232 | 16/12 | Richiesta di Antonio (via coordinatore): in Club > Lo spogliatoio il «Mentore» è un U21 in panchina → correggere la regola dei ruoli Mentore/Capitano/Rivale interno | correzione (carriera, spogliatoio) | IN CORSO · giro 1036 (Sonnet, logica semplice; Opus se tocca il motore) | giro 1036 | — | da creare | coordinatore |
+| PO-1232 | 16/12 | Richiesta di Antonio (via coordinatore): in Club > Lo spogliatoio il «Mentore» è un U21 in panchina → correggere la regola dei ruoli Mentore/Capitano/Rivale interno | correzione (carriera, spogliatoio) | FATTA 7.999.413 · giro 1036 | giro 1036 | — | da creare | coordinatore |
 
 ## Ricostruzione (fonti e regole di stato)
 
