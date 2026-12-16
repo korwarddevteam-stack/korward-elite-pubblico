@@ -2476,6 +2476,18 @@ function sviluppoColore178(renderer,scene,opts){try{
   scene.onAfterRender=function(r,s,c){for(let i=0;i<L.length;i+=2)L[i].intensity=L[i+1];L.length=0;if(pA)pA.call(this,r,s,c);};
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const w=(window.__CPM_G178=window.__CPM_G178||{});(w.scene=w.scene||[]).push({nome:(opts&&opts.nome)||'?',luce,expo:SVIL178.expo});}}catch(_e){}
   return true;}catch(_e){return false;}}
+/* [giro 1029 · PO-1219, Antonio 16/12 10:15 «molte scene 3D, compresi gli highlights, hanno i giocatori o i personaggi 3D che si muovono
+   sul posto senza alcun senso»] L'ATTESA HA LE GAMBE FERME. MISURATO (passi-partita-1029.mjs, partita vera, corpi accesi, 412x915): negli
+   highlights il 26% del tempo dei corpi in scelta e il 21% in esito era «sul posto» (bacino fermo entro 0,15 in 1,5 s, un piede che fa
+   0,25-0,57 di strada o si alza due volte), eroe compreso, sempre con la sola clip «idle» a peso pieno e la corsa a zero. Causa: la «idle»
+   dei corpi CGTrader dura 8,2 s e piega ginocchia fino a 57° e caviglie fino a 36° (passetti e cambi d'appoggio). Ora, una volta al
+   caricamento del pacchetto, le tracce di bacino e gambe (coscia, ginocchio, piede, punta, torsioni, appoggi ik) restano sul primo
+   fotogramma, lo stesso della posa ferma di _fermo577: busto, braccia e testa respirano come prima, i piedi stanno a terra. Vale per tutte
+   le scene che usano quella clip (partita, panchina, ingresso, cerimonie). Rosso __CPM_NO_G1029P = la idle di prima. */
+const _GAMBE1029=/^(pelvis|thigh_[lr]|calf_[lr]|foot_[lr]|ball_[lr]|thigh_twist_01_[lr]|calf_twist_01_[lr]|ik_foot_root|ik_foot_[lr])\./;
+function _idleCalmo1029(g){if(typeof window!=='undefined'&&window.__CPM_NO_G1029P)return 0;const L=(g&&g.animations)||[];let n=0;
+  L.forEach(c=>{if(!c||c.name!=='idle'||c.userData1029)return;c.tracks=c.tracks.map(t=>{if(!_GAMBE1029.test(t.name)||t.times.length<3)return t;const k=t.getValueSize(),v=Array.from(t.values.slice(0,k));n++;return new t.constructor(t.name,[0,c.duration],v.concat(v));});c.userData1029=n;});
+  try{if(typeof window!=='undefined')(window.__CPM_IDLE1029=window.__CPM_IDLE1029||[]).push(n);}catch(_e){}return n;}
 function loadGLB(url){
   // [7.8.1 collaudo PO «mai burattini»] NON cachare i FALLIMENTI: prima un errore transitorio (rete mobile
   //   durante il prefetch al boot) restava cachato come promise RIFIUTATA → ogni retry (incluso il caricamento
@@ -2484,7 +2496,7 @@ function loadGLB(url){
   if(!_glbCache[url])_glbCache[url]=new Promise((res,rej)=>{
     if(typeof THREE.GLTFLoader==='undefined'){rej(new Error('no GLTFLoader'));return;}
     new THREE.GLTFLoader().load(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e233){}/* [ottimizzazione memoria 12/12, rosso __CPM_NO_GLBP] il modello in cache teneva il suo lettore (g.parser) e con lui il file GLB intero
-      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{const _cg196=/cgtrader/i.test(url);if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
+      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/cgtrader/i.test(url))_idleCalmo1029(g);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url);if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
   }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});
   return _glbCache[url];
 }
