@@ -505,6 +505,17 @@ function MISURA(W) {
     document.querySelectorAll('button[title^="Invia idee"]').forEach(b => { hf = Math.round(b.getBoundingClientRect().height); });
     R.hVoce = hv; R.hSostieni = hd; R.hFeedback = hf;
   } catch (_e) { R.hVoce = -1; R.hSostieni = -1; R.hFeedback = -1; }
+  /* [giro 1030 · PO-1220] BERSAGLI DEL DITO sotto i 44 px: bottoni/link/campi VISIBILI il cui rettangolo e' piu' basso
+     o piu' stretto di 44 px (soglia consigliata per il tocco). Si contano i piu' esterni e si nominano i 12 peggiori. */
+  try {
+    const els = [...document.querySelectorAll('button, a[href], [role="button"], input:not([type="hidden"]), select, textarea, [onclick]')];
+    const vis = els.filter(e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && parseFloat(cs.opacity) > 0.1 && !e.closest('[aria-hidden="true"]'); });
+    const efft = (e, r) => { let w = r.width, h = r.height; for (const ps of ['::before', '::after']) { const c = getComputedStyle(e, ps); if (c.content !== 'none' && c.position === 'absolute') { const cw = parseFloat(c.width), ch = parseFloat(c.height); if (cw > w) w = cw; if (ch > h) h = ch; } } return { w, h }; };
+    const picc = vis.map(e => { const r0 = e.getBoundingClientRect(); const ef = efft(e, r0); const r = { width: ef.w, height: ef.h }; return { h: Math.round(r.height), w: Math.round(r.width), sel: e.tagName.toLowerCase() + (e.getAttribute('data-cpm') ? '[data-cpm=' + e.getAttribute('data-cpm') + ']' : '') + (e.getAttribute('title') ? '[title=' + e.getAttribute('title').slice(0, 20) + ']' : ''), txt: (e.innerText || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 30) }; })
+      .filter(x => x.h < 44 || x.w < 44);
+    picc.sort((a, b) => Math.min(a.h, a.w) - Math.min(b.h, b.w));
+    R.piccoli = { n: picc.length, tot: vis.length, peggiori: picc.slice(0, 12) };
+  } catch (_e) { R.piccoli = { n: -1, tot: 0, peggiori: [] }; }
   /* [22/09 · rilievi PO in serie: «disomogenea dalle altre», «fuori standard», «terribile»]
      LE SUPERFICI SCURE DENTRO UN GIOCO CHE HA UN TEMA SOLO, CHIARO (dalla 7.947).
      Il PO ha segnalato sette schermate diverse in pochi minuti — formazioni, il mondo fuori,

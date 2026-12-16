@@ -15,6 +15,10 @@ design-system verde · test:logic verde · save-compat 15/15 · griglia-mobile u
 ## Cosa NON cambia
 GAME_VERSION, docs/governo, scene 3D.
 
+## Lotto 2 — bersagli del dito (misura, nessuna correzione necessaria)
+Aggiunta alla griglia mobile la misura «bersagli sotto 44 px» (`R.piccoli` in dati.json): bottoni, link e campi visibili col rettangolo OPPURE l'estensione `::before/::after` (lo strato `tocco213` del giro 213) sotto 44 px. Prima stesura senza l'estensione: 108 «difetti» (toggle 24x42, strisce «Sostieni/Idee» 27, righe di Ufficio 31) tutti falsi, perché il tocco vero è già esteso a 44. Con l'estensione: **0 su ~500 elementi interattivi in 14 schermate**. Quindi nessuna modifica al gioco; la misura resta come metro. Taratura della griglia 13/13.
+
 ## Aperto
 - «Giornata 99 di 1» nella Prepartita: probabile artefatto della giornata iniettata dalla sonda, da verificare nel gioco vero.
-- Censimento tasti < 44 px e contrasto su gradienti: lotto 2.
+- Contrasto sui fondi a gradiente (ESCLUSI dalla griglia: 16 nodi nel Profilo, 18 nella Nazionale, 9 in Classifica): serve una misura a pixel, non l'ho ancora fatta.
+- Scene 3D: nessuna segnalazione da questo giro finora (non le ho valutate).
