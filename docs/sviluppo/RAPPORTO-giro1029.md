@@ -277,3 +277,20 @@ Antonio 16/12 23:29: «La scena dell'ospedale pediatrico è terribile perchè no
 **Foto** a 412 px: `ospedale-bambini-prima-dopo.jpg`, `scuola-bambini-prima-dopo.jpg` (project-files giri/giro1029/).
 
 **Resta.** I visi sono quelli del modello adulto modellati: più tondi e corti, ma la texture (sopracciglia, ombra della barba) è adulta. Una texture di viso da bambino sarebbe un asset nuovo (repo degli asset), non fatta.
+
+## Pezzo 24 — PO-1234 seguito: viso da bambino senza barba
+
+Coordinatore 17/12: «bambini con l'ombra della barba non vanno».
+
+**Causa.** La barba di fondo e le sopracciglia folte sono DIPINTE nella trama della testa del corpo CGTrader (la stessa per tutti i capelli dello stesso colore). Misura: scuro medio sotto la pelle della guancia nella zona della barba 32-39 (su 255).
+
+**Correzione (src/16, `_visoPulito1234` + `_maschera1234`).** Nessun asset nuovo: si lavora sulla trama già caricata, una copia a 512 per colore di capelli e per scena (1 MB di scheda grafica a colore, liberata con la scena).
+- Le zone si trovano dalla geometria della testa (spazio della maglia in metri, uguale in lod0/1/2): mento e mandibola davanti alle orecchie con la bocca esclusa; arcate delle sopracciglia; tutto il viso con occhi, narici e bocca esclusi.
+- Lì i pixel vengono solo schiariti verso la pelle mediana della guancia, con un po' della grana fine. Il risultato: barba 32-39 → 6-7, sopracciglia leggere, viso più liscio. Occhi, labbra e capelli restano invariati.
+- Geometria (`_visoBimbo1234`): naso più piccolo, arcata sopraccigliare piatta, guance più piene e parte bassa del viso più corta (rosso `__CPM_NO_G1234N`).
+
+**Guardiano.** Dentro `impegni-863`, controllo J: ogni bambino ha la trama pulita, con la barba ridotta almeno a 0,4 del prima. Verde: 5/5 scene, 0 guasti. Rosso `CPM_ROSSO=C` (`__CPM_NO_G1234P` + `__CPM_NO_G1234N`): «J caduto, altri guasti nessuno». Il rosso B è ancora rosso. Lo script npm gira anche il braccio C. Il gancio della camera solo per il banco (`__CPM_CAM1234`) serve per il primo piano.
+
+**Foto** a 412 px: `viso-bambino-primo-piano-prima-dopo.jpg`, `viso-bambino-scena-prima-dopo.jpg`.
+
+**Resta.** La forma del cranio e le pieghe modellate (fronte, palpebre) sono ancora quelle del modello adulto. Da vicino il viso resta quello di un ragazzo più che di un bimbo. Alla distanza della scena si legge come bambino. Un modello di testa da bambino vero sarebbe un asset nuovo con una licenza da verificare: non l'ho fatto.
