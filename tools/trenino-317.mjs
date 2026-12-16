@@ -230,7 +230,7 @@ export function commitDaUltimo546({ ultimo, storia, ancestore }) {
   if (!v) return null;
   if (ultimo.commit_main && /^[0-9a-f]{7,40}$/.test(ultimo.commit_main) && (!ancestore || ancestore(ultimo.commit_main)))
     return { versione: v, sha: ultimo.commit_main, regola: 'campo commit_main di ULTIMO-RILASCIO.json' };
-  const c = (storia || []).find(x => { const o = String(x.oggetto || ''); return o.startsWith(v + ' — ') || o.startsWith(v + ':'); });
+  const c = (storia || []).find(x => { const o = String(x.oggetto || ''); return o.startsWith(v + ' — ') || o.startsWith(v + ':') || o.startsWith('Versione ' + v + ':'); });/* [giro 1032] nel repo pubblico i rilasci a mano si intitolano «Versione X: …» */
   return c ? { versione: v, sha: c.sha, oggetto: c.oggetto, regola: `ultimo commit di main «${v} — …» o «${v}: …»` } : { versione: v, sha: null };
 }
 /** Ultimo rilascio: il tag v<versione> piu' alto (raggiungibile o no) o, se ULTIMO-RILASCIO.json di main dice una versione piu' alta

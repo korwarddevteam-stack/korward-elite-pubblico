@@ -71,7 +71,7 @@ try {
   const u = T.ultimoRilascio(ROOT, 'origin', 'main');
   const ogg = g(ROOT, 'log', '-1', '--format=%s', u.sha);
   const anc = (() => { try { g(ROOT, 'merge-base', '--is-ancestor', u.sha, main); return true; } catch { return false; } })();
-  ok(anc && (ogg.startsWith(uv.versione + ' — ') || ogg.startsWith(uv.versione + ':')), `ULTIMO-RILASCIO ${uv.versione} → base ${u.sha.slice(0, 8)} «${ogg.slice(0, 70)}» (in main: ${anc}) — ${u.come}`);
+  ok(anc && (ogg.startsWith(uv.versione + ' — ') || ogg.startsWith(uv.versione + ':') || ogg.startsWith('Versione ' + uv.versione + ':')), `ULTIMO-RILASCIO ${uv.versione} → base ${u.sha.slice(0, 8)} «${ogg.slice(0, 70)}» (in main: ${anc}) — ${u.come}`);
 } catch (err) { ok(false, 'C interrotto: ' + (err.stderr || err.message).toString().slice(-400)); }
 
 console.log('\n== D. [giro 559] nessun tag per le versioni manuali ==');
