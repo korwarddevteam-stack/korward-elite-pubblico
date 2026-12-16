@@ -299,6 +299,7 @@
     "pullman-1029": "node pullman-1029.mjs",
     "dita-1029": "node dita-1029.mjs",
     "gala-1029": "node gala-1029.mjs",
+    "ombre-1029": "node ombre-1029.mjs",
     "censimento-1029": "node censimento-scene-1029.mjs",
     "punteggio-940": "node punteggio-940.mjs",
     "gesti-884": "node gesti-884.mjs",

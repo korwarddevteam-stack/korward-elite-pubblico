@@ -141,3 +141,10 @@ Dopo il pezzo 1 le mappe in scena scendono da 43 a 22 Mpx (censimento rifatto: 1
 **Misura:** 2 ombre su 2 corpi, entrambe posate (quota 0); costo aggiunto 13 oggetti (8 fili, parete, cornice, 2 ombre, tappeto invariato). Foto `gala-prima-dopo.jpg`.
 
 **Guardiano** `npm run gala-1029` (verde + rosso). Verdi anche gala-presentatori-516 e presentatori-figurine.
+
+## Pezzo 10 — ombre di contatto nelle altre scene
+
+`_ombre1029` (pezzo 9) ora anche in serata di presentazione (sul prato, corpi della fila), ufficio del mister, infermeria, firma e bordocampo. Senza elenco legge da sola i figli della scena con un bacino (ogni 30 fotogrammi). Misura: serata 4/4 ombre posate, ufficio 1/1, infermeria 2/2, firma 2/2, bordocampo 1/1. Si vedono soprattutto in infermeria, bordocampo e serata (in ufficio e firma il pavimento resta fuori quadro). Foto `ombre-prima-dopo.jpg` (sopra prima, sotto dopo).
+
+**Guardiano** `npm run ombre-1029` (5 scene verdi + rosso `__CPM_NO_G1029O`). Verdi anche infermeria-1018, firma-1019, bordocampo-876.
+`serata-261` esce «verde con rilievi» (nuca 0,0055 > 0,005): **uguale sulla base afdbdac senza questo pezzo** (0,0053), quindi preesistente e non causato dalle ombre (che non toccano le ossa).
