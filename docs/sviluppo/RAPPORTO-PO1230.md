@@ -30,3 +30,19 @@ Un giro Sonnet: far arrivare `memoria-275.mjs` fino alla 6ª partita (capire per
 
 ## Cosa non è stato fatto
 Nessuna modifica al gioco. Nessun dato su telefoni veri: il rallentamento CPU/GL software di Actions non è un dispositivo.
+
+## Aggiunta: sonda del giro 1034 su 6 partite (fotogrammi, CPU rallentata 4×)
+Il lavoro `sonda6` è finito, ma ha giocato **solo 3 partite** (stesso limite: i provini sono tre). Fluidità in gioco fluido (`playing`), tempo per fotogramma con CPU rallentata 4× e grafica software di Actions (valori assoluti non confrontabili con un telefono):
+| partita | durata | fotogrammi | p50 ms | p90 ms | long task (n / ms) |
+|---|---|---|---|---|---|
+| 1 | 419 s | 879 | 183 | 233 | 111 / 15817 |
+| 2 | 613 s | 1080 | 183 | 217 | 89 / 14526 |
+| 3 | 723 s | 1075 | 167 | 217 | 60 / 7278 |
+Nelle prime 3 partite il tempo per fotogramma **non peggiora** (p50 183 → 183 → 167 ms) e i long task calano. Non dice nulla sulla 4ª-6ª.
+
+## Diagnosi del blocco alla 4ª partita (PO-1235)
+Misurato in locale: dopo la 3ª partita lo schermo mostra «PROVINO 3 DI 3 · COMPLETATO … VEDI LE OFFERTE DEI CLUB →». **Non è il gioco**: i provini iniziali sono tre, poi il gioco passa alle offerte. La sonda non entrava in una partita perché non ce n'era una montata (`__CPM_AUTOPLAY` non definito).
+
+## PO-1235 (giro 1038), stato parziale
+
+Sonda in modalita carriera (CPM_CARRIERA1235=1) su Actions, corsa 49929109113. Quattro partite giocate senza blocchi: il gioco non si ferma alla 4a. Con agganci accesi heap dopo GC all avvio 284/486/866/1241 MB e tele 33,9/53,4/96,4/142,7 Mpx (effetto strumento). Il punto pulito a agganci tolti risulta con scena 0 (heap 122 MB): misura non valida, da correggere togliendo gli agganci a partita montata. Corse N=5,6,7 ancora in corso.
