@@ -16,6 +16,11 @@ name: Treno — trenino a ogni unione, treno grande di notte
 # (docs/governo/ROSSI-DICHIARATI.json) / non giudicato. Finche' la taratura non e' chiusa il giudice resta il banco.
 # Solo runner standard ubuntu-latest, sola lettura sui contenuti, nessun segreto.
 on:
+  # [giro 1033, PO-1226 · giro 777] il treno di lavoro/** parte al push (rami lavoro e prova; i rami dei giri hanno il trenino del giro),
+  # con filtro solo sui documenti. Resta l'avvio a mano per un commit gia' spinto.
+  push:
+    branches: ['lavoro/**', 'prova/**']
+    paths-ignore: ['docs/**', '**/*.md']
   workflow_dispatch:
     inputs:
       tipo:

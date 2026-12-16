@@ -18,6 +18,12 @@ run-name: "${{ inputs.fase == 'rimandati' && format('Trenino del giro: rimandati
 # Niente tag, niente scritture nel repository, niente rilascio: il passo del rilascio resta del treno (verifica-guardiani.yml).
 # Guardiano: npm run giro-671 (rosso CPM_NO_G671=1), e deploy-326 sezione F.
 on:
+  # [giro 1033, PO-1226 — decisione PO 16/12 20:10 «Riaccendi il treno di notte»] il push torna (nel repo pubblico erano rimasti solo gli avvii a mano).
+  # [giro 730] filtro solo sui documenti: un push di sole note non ha niente da giudicare. Rilancio a mano sul secondo ramo:
+  #   gh api -X POST repos/<repo>/actions/workflows/trenino-giro-671.yml/dispatches -f ref=<ramo>
+  push:
+    branches: ['sviluppo/**', 'claude/**']
+    paths-ignore: ['docs/**', '**/*.md']
   workflow_dispatch:
     inputs:
       fase:

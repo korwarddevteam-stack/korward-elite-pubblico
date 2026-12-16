@@ -8,6 +8,14 @@ name: Treno grande di notte — custode della coda (giro 330)
 # tools/custode-notte-330.mjs (guardiano npm run treno-330, rosso CPM_NO_G330=1). Occupa UNA macchina mentre aspetta: treno 15 +
 # custode 1 + deploy 1 + Validate Situations a mano 2 = 19 su 20. La corsa non fallisce mai: l'esito sta nel riepilogo.
 on:
+  # [giro 1033, PO-1226 — decisione PO 16/12 20:10 «Riaccendi il treno di notte»] il cron sta SOLO qui (giro 333): due orari, mai al minuto 0 o 30.
+  schedule:
+    - cron: '7 1 * * *'
+    - cron: '43 2 * * *'
+  # [giro 359] seconda rete: la fine di un treno o di un deploy sveglia il custode se stanotte non c'e'
+  workflow_run:
+    workflows: ['Treno — trenino a ogni unione, treno grande di notte', 'Deploy to GitHub Pages']
+    types: [completed]
   workflow_dispatch:
     inputs:
       notte:
