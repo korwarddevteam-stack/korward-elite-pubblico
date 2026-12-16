@@ -23987,6 +23987,7 @@ function ThreeMatchView(props){
       else{mesh._lL.rotation.x*=0.82;mesh._lR.rotation.x*=0.82;mesh._aL.rotation.x*=0.82;mesh._aR.rotation.x*=0.82;mesh.position.y*=0.8;mesh._idle=(mesh._idle||0)+dt*1.5;mesh.rotation.z=Math.sin(mesh._idle)*0.02;}
     };
     const animOne=(mesh,tx,tz,dt,k,bx,bz)=>{
+      {const _V=sr.current._vit1022;if(_V&&_V.mesh===mesh&&_V.t>=0&&_V.t<4.4){mesh.position.x=_V.p.x;mesh.position.z=_V.p.z;mesh._vx=0;mesh._vz=0;return;}}/* [giro 1022] chi subisce il fallo cade dove e' stato toccato: nessuna guida lo trascina mentre e' a terra */
       if(mesh===awayGkMesh&&sr.current._w295){const _q295=sr.current._w295;_q295.n++;if(_q295.n===1){_q295.x1=tx;_q295.z1=tz;}else{_q295.x2=tx;_q295.z2=tz;}}/* [giro 295, solo testimone con __CPM_REC229] quante guide muovono il portiere avversario in questo fotogramma, e verso dove */
       const dx=tx-mesh.position.x,dz=tz-mesh.position.z,d=Math.hypot(dx,dz);
       // Step C — MOVIMENTO: l'EROE resta CRISP (lerp diretto); gli off-ball usano bersaglio COMMESSO smussato + modello a VELOCITÀ con inerzia
@@ -24512,6 +24513,7 @@ function ThreeMatchView(props){
         if(typeof window!=='undefined'&&window.__CPM_G631!==undefined&&window.__CPM_SCIV381){try{/* [giro 631] testimone (solo banco): a ogni fotogramma dell'esito la distanza piede del difensore del fallo → gambe dell'eroe (ossa dell'ultimo disegnato); quando l'eroe comincia a cadere si registra la MINIMA degli ultimi 0,15 s di scena: il tocco cade nel fotogramma prima della caduta, e a pochi fotogrammi al secondo fra i due il piede scorre fino a ~1 u */
           const _H=(sr.current._h631&&sr.current._h631.k===P.hlSitKey)?sr.current._h631:(sr.current._h631={k:P.hlSitKey,t:0,v:[]});_H.t+=dt;const _s=window.__CPM_SCIV381(),_c=(_s&&_s.corpi||[]).find(c=>!c.eroe&&c.src==='fallo');_H.v.push([_H.t,_c&&_c.piedeGambe!=null?_c.piedeGambe:null]);while(_H.v.length&&_H.v[0][0]<_H.t-0.3)_H.v.shift();
           if(!(_pc631>0)&&sr.current._cad8T>0){let _m=null;for(const [_t,_d] of _H.v)if(_t>=_H.t-0.15-1e-6&&_d!=null&&(_m==null||_d<_m))_m=_d;const _W=window.__CPM_G631;if(_W.length<200)_W.push({k:P.hlSitKey,caduta:1,pg:_m,ora:_c?_c.piedeGambe:null,clip:_c?_c.clip:null});}}catch(_e){}}}else sr.current._cad8T=-1;}/* [7.999.8 CADUTA] orologio di scena della caduta dell'eroe: parte all'esito «fallo subito / punizione conquistata», muore fuori da hl_result */
+      {const _V=sr.current._vit1022;if(_V){if(!isResult||_V.k!==P.hlSitKey)sr.current._vit1022=null;else _V.t+=dt;}}/* [giro 1022] orologio della caduta di chi subisce il fallo dell'eroe: muore fuori da hl_result */
       const slow=isResult?((tlOn&&!_no460)?1:(0.28+0.72*Math.min(resultT/1.6,1))):1;
       const aDt=dt*slow,ak=Math.min(1,aDt*6.5);
       /* [7.461.0] LA DICHIARAZIONE DELLA SCENA, statement ISOLATO fuori da ogni catena if/else (la trappola
@@ -27245,6 +27247,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 sr.current._adv773={mesh:_bm773,tx:G2X(19),tz:clamp(ball.position.z,-14,14),gk:_hgk83,gz:G2Z(_gy),done:false};}
               else if(_hgk83&&!oppActType){oppActType="gk_dive";{try{if(typeof window!=='undefined'&&window.__CPM_REC){const _G=(window.__CPM_GK799=window.__CPM_GK799||[]);if(_G.length<200)_G.push({tag:"T6",t:(typeof ballArcT!=="undefined"&&ballArcT!=null)?+(+ballArcT).toFixed(2):null,act:(typeof ballArcActive!=="undefined"&&ballArcActive)?1:0,dur:(typeof ballArcDur!=="undefined"&&ballArcDur!=null)?+(+ballArcDur).toFixed(2):null});}}catch(_e799){}}oppActT=0;oppMesh=_hgk83;const _gz83=G2Z(_gy);oppDiveDir=_gz83>=_hgk83.position.z?1:-1;_hgk83._divePz=_hgk83.position.z;_hgk83._diveYaw=_hgk83.rotation.y;_hgk83._diveToZ=clamp(_gz83,_hgk83.position.z-6,_hgk83.position.z+6);}
             }                              // [5.75.0 IA-2c] gol subito → palla nella PROPRIA porta (gx≈0)
+            else if(_dt.kind==='foul'){/* [giro 1022] fallo dell'eroe: il pallone resta ai piedi di chi lo aveva (un passo avanti, dove
+                inciampa), e quel corpo cade al contatto: inciampo, a terra, si rialza (canale _vit1022, gesti della caduta 7.999.8) */
+              let _bmF=null,_bdF=1e9;sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(src&&src.team==='away'&&!src.gk){const d=Math.hypot(pp.mesh.position.x-ball.position.x,pp.mesh.position.z-ball.position.z);if(d<_bdF){_bdF=d;_bmF=pp.mesh;}}});
+              if(_bmF){_gx=clamp((_bmF.position.x+50)-1.2,4,96);_gy=clamp(_bmF.position.z/0.68+50,6,94);
+                sr.current._vit1022={mesh:_bmF,k:P.hlSitKey,t:Math.min(0,ballArcT||0),p:_bmF.position.clone()};}
+              else{_gx=clamp(_px-1,4,96);_gy=_py;}
+            }
             else if(_dt.kind==='beaten'){/* [7.247.0 gi35 «non si capisce la dinamica / sembra rubare la palla»]
                 l'avversario che TI HA SALTATO prosegue palla al piede: il pallone va sul piede del portatore
                 avversario più vicino, avanzato verso la NOSTRA porta (loro attaccano x decrescente) — prima il
@@ -34543,7 +34552,8 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           const _mfx=sr.current._mateFx;
           const _bg23=(sr.current._brainOn&&_a.proc&&_a.proc._brainG&&_a.gestures)?_a.proc._brainG:null;
           const _brainWant=_bg23?(_bg23.nomi.find(n=>_a.gestures[n])||null):null;/* [23/09 POC] il primo gesto della riga che QUESTO corpo possiede */
-          const _mateWant=(_mfx&&_mfx.mesh===_a.proc&&_mfx.t>0)?_mfx.name:((_a.proc&&_esu577(_a.proc._cel577)&&_a.gestures&&_a.gestures[_a.proc._cel577])?_a.proc._cel577:_brainWant);/* [giro 577] il compagno arrivato accanto al marcatore fa il suo gesto */
+          const _vit1022=sr.current._vit1022,_vw1022=(_vit1022&&_vit1022.mesh===_a.proc&&_vit1022.t>=0&&_a.gestures)?(_vit1022.t<1.45?'trip':_vit1022.t<2.45?'fallen':_vit1022.t<4.4?'standUp':null):null;
+          const _mateWant=(_vw1022&&_a.gestures[_vw1022])?_vw1022:(_mfx&&_mfx.mesh===_a.proc&&_mfx.t>0)?_mfx.name:((_a.proc&&_esu577(_a.proc._cel577)&&_a.gestures&&_a.gestures[_a.proc._cel577])?_a.proc._cel577:_brainWant);/* [giro 577] il compagno arrivato accanto al marcatore fa il suo gesto */
           if(_mfx&&_mfx.w343&&_mfx.w343.g==null&&_mfx.mesh===_a.proc&&_mfx.t>0)_mfx.w343.g=+(sr.current._clk343||0).toFixed(3);
           /* [giro 415, PO-679 «il compagno ha segnato calciando come se fosse spalla alla porta»] TESTIMONE (solo collaudo): per ogni fotogramma
              del gesto di conclusione del compagno, l'angolo fra il davanti VERO del corpo (perpendicolare alla linea delle spalle e delle anche
@@ -50872,6 +50882,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
        consegna la palla al PORTIERE DI CASA che esce in presa (gesto gk_catch nel post-guard 3D), invece
        della spazzata anonima di resolveDefensiveOutcome. Flag strutturale bakato in S(), mai testo a runtime. */
     if(ok&&action.gkCall&&_isDefHL76)_defTraj={kind:"gk_claim",poss:"home",gkClaim:true,arcH:2.4,arcDur:0.62};
+    /* [giro 1022 PO-1211 «highlights realistici», difetto 3 del censimento] FALLO DELL'EROE: riquadro e cronaca dicono «FALLO» e
+       cartellino, ma il descrittore difensivo era quello di un intervento qualunque (palla deviata, «beaten»): l'avversario restava in
+       piedi e ripartiva palla al piede. Ora il 3D riceve un fallo: chi aveva il pallone cade, il pallone resta li' (punizione).
+       Rosso __CPM_NO_G1022H. */
+    if(!ok&&key==="foul"&&_isDefHL76&&!(typeof window!=='undefined'&&window.__CPM_NO_G1022H))_defTraj={kind:"foul",poss:"opp",arcH:0.12,arcDur:0.45,side:_defTraj&&_defTraj.side};
     /* [7.239.0 #55 batch PO gi45 «Non si vede la parata/il tackle» + cluster storico gi31-36] LA SCENA
        DIFENSIVA HA UN PRIMA: finora la minaccia era implicita (la palla nasceva accanto all'eroe e si
        spostava di 4u) e l'intervento non aveva nulla contro cui leggersi. Due famiglie STRUTTURALI

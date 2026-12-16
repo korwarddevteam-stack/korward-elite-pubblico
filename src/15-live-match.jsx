@@ -11154,6 +11154,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
        consegna la palla al PORTIERE DI CASA che esce in presa (gesto gk_catch nel post-guard 3D), invece
        della spazzata anonima di resolveDefensiveOutcome. Flag strutturale bakato in S(), mai testo a runtime. */
     if(ok&&action.gkCall&&_isDefHL76)_defTraj={kind:"gk_claim",poss:"home",gkClaim:true,arcH:2.4,arcDur:0.62};
+    /* [giro 1022 PO-1211 «highlights realistici», difetto 3 del censimento] FALLO DELL'EROE: riquadro e cronaca dicono «FALLO» e
+       cartellino, ma il descrittore difensivo era quello di un intervento qualunque (palla deviata, «beaten»): l'avversario restava in
+       piedi e ripartiva palla al piede. Ora il 3D riceve un fallo: chi aveva il pallone cade, il pallone resta li' (punizione).
+       Rosso __CPM_NO_G1022H. */
+    if(!ok&&key==="foul"&&_isDefHL76&&!(typeof window!=='undefined'&&window.__CPM_NO_G1022H))_defTraj={kind:"foul",poss:"opp",arcH:0.12,arcDur:0.45,side:_defTraj&&_defTraj.side};
     /* [7.239.0 #55 batch PO gi45 «Non si vede la parata/il tackle» + cluster storico gi31-36] LA SCENA
        DIFENSIVA HA UN PRIMA: finora la minaccia era implicita (la palla nasceva accanto all'eroe e si
        spostava di 4u) e l'intervento non aveva nulla contro cui leggersi. Due famiglie STRUTTURALI
