@@ -17,8 +17,8 @@ const ROSSO = !!process.env.CPM_ROSSO, TAG = process.env.CPM_TAG || (ROSSO ? 'ro
 const FOTO = (process.env.CPM_FOTO || '').split(',').filter(Boolean).map(Number);
 const VP = { width: 412, height: 915 };
 
-export async function misuraScambio(b, port, { rosso = false, foto = [], tag = 'verde', fine = 9.2, raw = false, pioggia = !!process.env.CPM_PIOGGIA } = {}) {
-  const prepara = p => p.addInitScript(([r, pg]) => { window.__CPM_GLB = true; window.__CPM_REC = true; window.__CPM_SI868 = 1; window.__CPM_FORZA868 = 1; window.__CPM_CER_HOLD = 1; if (r) window.__CPM_NO_G1025 = 1; if (pg) { window.__CPM_WFX458 = 'rain'; window.__CPM_MIN866 = 90; window.__CPM_TOD = 'night'; } localStorage.setItem('cpm-match-speed', '2'); }, [rosso ? 1 : 0, pioggia ? 1 : 0]);
+export async function misuraScambio(b, port, { rosso = false, foto = [], tag = 'verde', fine = 9.2, raw = false, pioggia = !!process.env.CPM_PIOGGIA, no1031 = false, extra = null } = {}) {
+  const prepara = p => p.addInitScript(([r, pg, n31]) => { window.__CPM_GLB = true; window.__CPM_REC = true; window.__CPM_SI868 = 1; window.__CPM_FORZA868 = 1; window.__CPM_CER_HOLD = 1; if (r) window.__CPM_NO_G1025 = 1; if (n31) window.__CPM_NO_G1031 = 1; if (pg) { window.__CPM_WFX458 = 'rain'; window.__CPM_MIN866 = 90; window.__CPM_TOD = 'night'; } localStorage.setItem('cpm-match-speed', '2'); }, [rosso ? 1 : 0, pioggia ? 1 : 0, no1031 ? 1 : 0]);
   const { page } = await apriPartita780(b, port, { skipLoadAll: true, name: 'Maglia868' }, { viewport: VP, prepara });
   try {
     await page.waitForFunction(() => window.__CPM_PHASE && ['matchday', 'formations', 'walkout', 'playing'].includes(window.__CPM_PHASE()), null, { timeout: 90000 });
@@ -47,7 +47,7 @@ export async function misuraScambio(b, port, { rosso = false, foto = [], tag = '
     }
     const L = await page.evaluate(() => window.__CPM_F1025 || []);
     if (process.env.CPM_RAW) fs.writeFileSync(path.join(OUT, tag + '-raw.json'), JSON.stringify(L));
-    const R = analizza(L); if (raw) R.raw = L; return R;
+    const R = analizza(L); if (raw) R.raw = L; if (extra) R.extra = await extra(page); return R;
   } finally { await page.context().close().catch(() => {}); await page.close().catch(() => {}); }
 }
 
@@ -87,7 +87,7 @@ export function analizza(L) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
   try {
-    const R = await misuraScambio(b, port, { rosso: ROSSO, foto: FOTO, tag: TAG });
+    const R = await misuraScambio(b, port, { rosso: ROSSO, foto: FOTO, tag: TAG, no1031: !!process.env.CPM_NO1031 });
     fs.writeFileSync(path.join(OUT, TAG + '.json'), JSON.stringify(R, null, 1));
     console.log(TAG.toUpperCase(), JSON.stringify(R));
   } finally { await b.close().catch(() => {}); srv.close(); }

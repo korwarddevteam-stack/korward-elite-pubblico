@@ -3004,6 +3004,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     const _pO=+((opponent&&(opponent.p||opponent.prestige))||0),_pM=+((_heroSideClub&&(_heroSideClub.p||_heroSideClub.prestige))||0);
     const _forte=context!=="trial"&&_pO>0&&_pM>0&&(_pO-_pM)>=12;
     if(!(_imp||_forte||_forza))return null;
+    if(!_forza&&typeof _raro1031==='function'&&!_raro1031(player.maglie868,player.season||1,player.week||1,String((opponent&&(opponent.id||opponent.n||opponent.name))||'')+'|'+String(context||''),_campione874()))return null;/* [giro 1031 PO-1221] piu' raro */
     const mp=matchPlayersRef.current||matchPlayers||[];let bi=-1,bv=-1;
     const _ch874=_campione874();let _eta874=0;const _cand874=[];
     /* [giro 874 PO-1011 pezzo 2] da campione (popolarita' «Idolo», 80+, la scala GRADINI235) e' il PIU' GIOVANE dei loro titolari di movimento a
