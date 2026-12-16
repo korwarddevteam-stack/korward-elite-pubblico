@@ -11,9 +11,9 @@ async function prova(w, rosso) {
   const errs = []; page.on('pageerror', e => errs.push(e.message));
   if (rosso) await page.addInitScript(() => { window.__CPM_NO_IND295 = 1; });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
-  const nuova = () => page.evaluate(() => [...document.querySelectorAll('button')].some(x => /^\s*Nuova carriera\s*$/.test(x.textContent || '')));
+  const nuova = () => page.evaluate(() => [...document.querySelectorAll('button')].some(x => /Nuova carriera/.test(x.textContent || '')));
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /Nuova carriera/.test(x.textContent || '')), null, { timeout: 60000 });
-  await page.evaluate(() => [...document.querySelectorAll('button')].find(x => /^\s*Nuova carriera\s*$/.test(x.textContent || '')).click());
+  await page.evaluate(() => [...document.querySelectorAll('button')].find(x => /Nuova carriera/.test(x.textContent || '')).click());
   await page.waitForFunction(() => /Crea il tuo calciatore/i.test(document.body.innerText), null, { timeout: 30000 }).catch(() => {});
   await sleep(400);
   const ko = [];
