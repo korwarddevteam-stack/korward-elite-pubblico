@@ -178,3 +178,11 @@ Suolo invisibile alla quota del piano scoperto (5,4, dentro il gruppo del pullma
 **Correzione** (src/16, `_g1029k`): pantaloni legati al colore della maglia. Restano 6 combinazioni di colori sulla folla.
 **Dopo:** trame 512 dei tifosi 40 → 12 (guardiano), mappe 512 in scena 13,1 → 5,8 Mpx, texture in scena 110 → 82 (circa 29 MB in meno di memoria grafica, ~39 MB con i mipmap). Verdi parata-705, parata-969.
 **Guardiano** `npm run tifosi-1029` (verde + rosso `__CPM_NO_G1029K`).
+
+## Pezzo 14 — transenne del pullman all'arrivo (memoria)
+
+- Causa misurata: in `Pullman1020` le transenne lungo il marciapiede erano 44 gruppi da 11 scatole (484 mesh, ognuna con la sua geometria): da sole due terzi delle mesh della scena.
+- Correzione (src/16, `_g1029u`): le 11 scatole diventano una geometria unica, disegnata come un solo `InstancedMesh` sulle 44 posizioni. Testimone `__CPM_TR1029`.
+- Misura (412×915, banco): mesh 740 → 257, geometrie in memoria 426 → 186, chiamate di disegno 143 → 122. Triangoli 21.554 → 27.098, perché le transenne istanziate non vengono più scartate fuori quadro (costo trascurabile rispetto alle chiamate risparmiate).
+- Foto prima/dopo identiche a schermo (le transenne restano uguali).
+- Guardiano `npm run transenne-1029` (verde + rosso `__CPM_NO_G1029U`), nella riga src/16 della MAPPA. `pullman-1020` PASS, `mappa-unica` verde.
