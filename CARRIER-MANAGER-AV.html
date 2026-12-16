@@ -57397,11 +57397,44 @@ function gpu590(rn,tex){try{const pr=rn.properties.get(tex),img=tex&&tex.image;i
   gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,pr.__webglTexture,0);
   const st=gl.checkFramebufferStatus(gl.FRAMEBUFFER),out={st:st===gl.FRAMEBUFFER_COMPLETE?1:0,conf:0,div:0,nero:0,g:[],t:[]};
   /* UNA lettura dalla scheda per trama (la riga di mezzo: una lettura sincrona costa un'attesa della scheda, non se ne fanno cinque) */
-  if(out.st){const y=H>>1,row=S.row590&&S.row590.length>=W*4?S.row590:(S.row590=new Uint8Array(W*4));gl.readPixels(0,y,W,1,gl.RGBA,gl.UNSIGNED_BYTE,row);const d=c2.getImageData(0,y,W,1).data;
-    for(let k=1;k<=9;k++){const i=(((k/10)*W)|0)*4,px=[row[i],row[i+1],row[i+2],row[i+3]],q=[d[i],d[i+1],d[i+2],d[i+3]];out.g.push(px);out.t.push(q);
-      if(q[3]<200){if(q[3]===0){out.conf++;if(px[3]>128)out.div++;}continue;}out.conf++;const dd=Math.abs(px[0]-q[0])+Math.abs(px[1]-q[1])+Math.abs(px[2]-q[2])+Math.abs(px[3]-q[3]);if(dd>60)out.div++;if(px[0]+px[1]+px[2]<=6&&q[0]+q[1]+q[2]>40)out.nero++;}}
+  if(out.st){const y=H>>1,row=S.row590&&S.row590.length>=W*4?S.row590:(S.row590=new Uint8Array(W*4));gl.readPixels(0,y,W,1,gl.RGBA,gl.UNSIGNED_BYTE,row);_conf590(out,row,c2.getImageData(0,y,W,1).data,W);}
   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,null,0);gl.bindFramebuffer(gl.FRAMEBUFFER,fb0);
   out.persa=!out.st||(out.conf>=2&&out.div>=Math.ceil(out.conf*0.6));return out;}catch(_e){return null;}}
+/* confronto in nove punti fra la riga letta dalla scheda (row) e la stessa riga della tela (d): lo stesso del giro 590, ora condiviso */
+function _conf590(out,row,d,W){for(let k=1;k<=9;k++){const i=(((k/10)*W)|0)*4,px=[row[i],row[i+1],row[i+2],row[i+3]],q=[d[i],d[i+1],d[i+2],d[i+3]];out.g.push(px);out.t.push(q);
+      if(q[3]<200){if(q[3]===0){out.conf++;if(px[3]>128)out.div++;}continue;}out.conf++;const dd=Math.abs(px[0]-q[0])+Math.abs(px[1]-q[1])+Math.abs(px[2]-q[2])+Math.abs(px[3]-q[3]);if(dd>60)out.div++;if(px[0]+px[1]+px[2]<=6&&q[0]+q[1]+q[2]>40)out.nero++;}}
+/* [giro 1035 · PO-1227] LA DIFESA DELLE TESTE NON FERMA PIU' LA SCHEDA GRAFICA. MISURATO (sonda misura-1035, partita vera 60 s, banco):
+   gl.readPixels di gpu590 = 22 chiamate e 2.739 ms (125 ms l'una: una lettura sincrona aspetta che la scheda finisca TUTTO il lavoro in
+   coda); sul runner di Actions lo stesso tempo finiva su gl.isTexture (la prima chiamata sincrona del giro paga l'attesa: 3,7-4,7 s su 120 s
+   nel giro 1034). Ora, con WebGL2, la riga si chiede alla scheda in un buffer (PIXEL_PACK_BUFFER) con una barriera (fenceSync) e si legge
+   al giro DOPO (~1,5 s), solo se la barriera e' gia' passata (clientWaitSync a tempo 0): nessuna attesa. Stesso confronto in nove punti
+   (_conf590), stessa ricarica; una trama cambiata nel frattempo (version) non si giudica. gl.isTexture (vero/falso solo dopo una perdita del
+   contesto) si chiede solo dopo un evento webglcontextlost/restored della tela o a un giro ogni 20. gpu590 resta sincrona per le sonde.
+   Rosso __CPM_NO_G1035 (= percorso del giro 590/520: lettura sincrona e isTexture a ogni giro). */
+function _g1035(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1035);}catch(_e){return true;}}
+const Q1035=new Map(),_ev1035=new WeakSet();
+function _asc1035(rn){try{const gl=rn.getContext();return _g1035()&&typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext&&!gl.isContextLost()?gl:null;}catch(_e){return null;}}
+function _lascia1035(gl,q){try{gl.deleteSync(q.sy);}catch(_e){}try{gl.deleteBuffer(q.pb);}catch(_e){}}
+/* chiede alla scheda la riga di mezzo della trama, senza aspettare */
+function chiedi1035(rn,tex){const gl=_asc1035(rn);if(!gl||Q1035.has(tex))return false;try{const pr=rn.properties.get(tex),img=tex&&tex.image;if(!pr||!pr.__webglTexture||!img||!(img.width|0)||!img.getContext)return false;
+  const W=img.width|0,H=img.height|0,S=TESTE470,fb0=gl.getParameter(gl.FRAMEBUFFER_BINDING),pb0=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);let fb=S.fb590;if(!fb||!gl.isFramebuffer(fb)){fb=gl.createFramebuffer();S.fb590=fb;}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,pr.__webglTexture,0);const st=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;let q=null;
+  if(st){const pb=gl.createBuffer();gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb);gl.bufferData(gl.PIXEL_PACK_BUFFER,W*4,gl.STREAM_READ);gl.readPixels(0,H>>1,W,1,gl.RGBA,gl.UNSIGNED_BYTE,0);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb0);
+    const sy=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);q={gl,pb,sy,W,y:H>>1,ver:tex.version,giro:DIF520.giri};}
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,null,0);gl.bindFramebuffer(gl.FRAMEBUFFER,fb0);
+  if(!st){Q1035.set(tex,{fatta:{st:0,conf:0,div:0,nero:0,g:[],t:[],persa:true}});return true;}gl.flush();Q1035.set(tex,q);DIF520.asc1035=(DIF520.asc1035|0)+1;return true;}catch(_e){return false;}}
+/* raccoglie le letture arrivate: [[tex,esito]] (esito come gpu590); quelle ancora in viaggio restano in coda (tetto 40 giri) */
+function raccogli1035(rn){const gl=_asc1035(rn),out=[];Q1035.forEach((q,tex)=>{try{if(q.fatta){Q1035.delete(tex);out.push([tex,q.fatta]);return;}
+    if(!gl||q.gl!==gl){Q1035.delete(tex);return;}const w=gl.clientWaitSync(q.sy,0,0);
+    if(w===gl.TIMEOUT_EXPIRED){if(DIF520.giri-q.giro>40){_lascia1035(gl,q);Q1035.delete(tex);}return;}
+    Q1035.delete(tex);if(w===gl.WAIT_FAILED||tex.version!==q.ver||!tex.image||!tex.image.getContext){_lascia1035(gl,q);return;}
+    const S=TESTE470,row=S.row590&&S.row590.length>=q.W*4?S.row590:(S.row590=new Uint8Array(q.W*4)),pb0=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER,q.pb);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,row,0,q.W*4);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb0);_lascia1035(gl,q);
+    const c2=tex.image.getContext('2d',{willReadFrequently:true});if(!c2)return;const e={st:1,conf:0,div:0,nero:0,g:[],t:[]};_conf590(e,row,c2.getImageData(0,q.y,q.W,1).data,q.W);
+    e.persa=e.conf>=2&&e.div>=Math.ceil(e.conf*0.6);DIF520.letti1035=(DIF520.letti1035|0)+1;out.push([tex,e]);}catch(_e){Q1035.delete(tex);}});return out;}
+/* isTexture solo quando serve: dopo una perdita/ripresa del contesto, o un giro ogni 20 */
+function _vivi1035(rn){if(!_g1035())return true;try{const cv=rn.domElement;if(cv&&!_ev1035.has(cv)){_ev1035.add(cv);const f=()=>{DIF520.ctx1035=1;};cv.addEventListener('webglcontextlost',f);cv.addEventListener('webglcontextrestored',f);}}catch(_e){}
+  if(DIF520.ctx1035||(DIF520.giri%20)===1){DIF520.ctx1035=0;DIF520.vivi1035=(DIF520.vivi1035|0)+1;return true;}return false;}
 function _ricuoci520(av,U,perche,giro){const S=TESTE470,k=U.n+'',F=U.fig520;DIF520.perse++;DIF520.motivi[perche]=(DIF520.motivi[perche]|0)+1;
   const R=S.rit[k];if(R&&R.tex===U.tex){delete S.rit[k];try{R.tex.dispose();}catch(_e){}}
   via470(av);DIF520.native++;/* i tre livelli di dettaglio dello stesso giocatore sono tre corpi con la stessa figurina: una perdita = un tentativo */if(!giro.has(k)){giro.add(k);DIF520.tent[k]=(DIF520.tent[k]|0)+1;}const t=DIF520.tent[k];
@@ -57409,14 +57442,19 @@ function _ricuoci520(av,U,perche,giro){const S=TESTE470,k=U.n+'',F=U.fig520;DIF5
 function difesa520(rn,sc,cam){if(rn)_V520={rn,sc,cam};if(!_g520()||!rn||!sc)return 0;DIF520.giri++;const S=TESTE470,per=new Map();let lista=[];
   try{sc.traverse(o=>{const U=o.userData&&o.userData.testa470;if(U&&U.tex&&U.pronta)lista.push([o,U]);});}catch(_e){return 0;}
   const tex=[];lista.forEach(([o,U])=>{if(tex.indexOf(U.tex)<0)tex.push(U.tex);});
-  tex.forEach(t=>{DIF520.controlli++;let m=_tela520(t.image);if(!m&&_glVivo520(rn,t)===false){try{t.dispose();DIF520.glTex++;}catch(_e){}}if(m)per.set(t,m);});
+  const viv=_vivi1035(rn);tex.forEach(t=>{DIF520.controlli++;let m=_tela520(t.image);if(!m&&viv&&_glVivo520(rn,t)===false){try{t.dispose();DIF520.glTex++;}catch(_e){}}if(m)per.set(t,m);});
   for(let i=0;i<Math.min(3,tex.length);i++){const t=tex[(DIF520.rr++)%tex.length];if(per.has(t))continue;const c=_campione520(t.image);if(c&&c.a===0&&c.s===0)per.set(t,'vuota');}
-  if(_g590()){for(let i=0;i<Math.min(3,tex.length);i++){const t=tex[(DIF520.rr590=(DIF520.rr590|0)+1)%tex.length];if(per.has(t))continue;const r=gpu590(rn,t);DIF520.gpuC=(DIF520.gpuC|0)+1;if(!r||!r.persa)continue;
-    const k=t.uuid,v=(DIF520.ric590[k]|0);DIF520.motivi['gpu']=(DIF520.motivi['gpu']|0)+1;if(v<2){DIF520.ric590[k]=v+1;DIF520.gpuR=(DIF520.gpuR|0)+1;t.needsUpdate=true;try{rn.initTexture(t);}catch(_e){}}else per.set(t,'gpu');}}
+  if(_g590()){const esito590=(t,r)=>{if(!r||!r.persa)return;
+    const k=t.uuid,v=(DIF520.ric590[k]|0);DIF520.motivi['gpu']=(DIF520.motivi['gpu']|0)+1;if(v<2){DIF520.ric590[k]=v+1;DIF520.gpuR=(DIF520.gpuR|0)+1;t.needsUpdate=true;try{rn.initTexture(t);}catch(_e){}}else per.set(t,'gpu');};
+    const asc=!!_asc1035(rn);/* [giro 1035] con WebGL2 prima le letture arrivate, poi tre richieste nuove (nessuna attesa della scheda) */
+    if(asc)raccogli1035(rn).forEach(([t,r])=>{if(t===S.atl478)DIF520.atlR1035=r;else if(tex.indexOf(t)>=0&&!per.has(t))esito590(t,r);});
+    for(let i=0;i<Math.min(3,tex.length);i++){const t=tex[(DIF520.rr590=(DIF520.rr590|0)+1)%tex.length];if(per.has(t))continue;DIF520.gpuC=(DIF520.gpuC|0)+1;
+      if(asc){chiedi1035(rn,t);continue;}esito590(t,gpu590(rn,t));}}
   let n=0;const giro=new Set();lista.forEach(([o,U])=>{const m=per.get(U.tex);if(m){_ricuoci520(o,U,m,giro);n++;}});
   /* l'atlante dei ricci (tela 256², condiviso da tutti i ricci) */
   try{if(S.atl478&&S.cv478){let m=_tela520(S.cv478);if(!m&&(DIF520.giri%4)===0){const c=_campione520(S.cv478);if(c&&c.a===0)m='vuota';}
-    if(!m&&_g590()&&(DIF520.giri%4)===2){const r=gpu590(rn,S.atl478);DIF520.gpuC++;if(r&&r.persa){const v=DIF520.ric590.atl|0;DIF520.motivi['gpu-atl']=(DIF520.motivi['gpu-atl']|0)+1;if(v<2){DIF520.ric590.atl=v+1;DIF520.gpuR++;S.atl478.needsUpdate=true;try{rn.initTexture(S.atl478);}catch(_e){}}else m='gpu';}}
+    if(!m&&_g590()&&(DIF520.giri%4)===2&&_asc1035(rn)){chiedi1035(rn,S.atl478);DIF520.gpuC++;}/* [giro 1035] richiesta qui, esito al giro dopo */
+    if(!m&&_g590()&&(_asc1035(rn)?DIF520.atlR1035:(DIF520.giri%4)===2)){const r=_asc1035(rn)?DIF520.atlR1035:gpu590(rn,S.atl478);DIF520.atlR1035=null;if(!_asc1035(rn))DIF520.gpuC++;if(r&&r.persa){const v=DIF520.ric590.atl|0;DIF520.motivi['gpu-atl']=(DIF520.motivi['gpu-atl']|0)+1;if(v<2){DIF520.ric590.atl=v+1;DIF520.gpuR++;S.atl478.needsUpdate=true;try{rn.initTexture(S.atl478);}catch(_e){}}else m='gpu';}}
     if(m){const vecchia=S.atl478;S.atl478=null;const nuova=_atl478();sc.traverse(x=>{const ms=x.material?(Array.isArray(x.material)?x.material:[x.material]):[];ms.forEach(mt=>{if(mt&&mt.map===vecchia)mt.map=nuova;});});try{vecchia.dispose();}catch(_e){}DIF520.atl++;DIF520.motivi['atl-'+m]=(DIF520.motivi['atl-'+m]|0)+1;}}}catch(_e){}
   return n;}
 /* il testimone: le teste in quadro (al massimo 8, le piu' vicine), stato della trama e dei buffer, scheda grafica */
