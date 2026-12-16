@@ -2632,3 +2632,6 @@ Scelte di Antonio sulle schede (15/12 21:36-21:40 UTC, riferite dal thread del g
 
 ### 16/12 09:55 (ora di Roma) — scelta di Antonio sulla scheda: priorità fino alla produzione
 Antonio ha scelto «Prima qualità, idee dopo il 19» (scelta di Antonio sulla scheda, 16/12 ~08:55 UTC, riferita dal coordinatore) → fino al 19/12 solo correzioni, qualità delle scene 3D (giro 1029, thread «Rendere credibili tutte le scene 3D»), grafica di tutte le schermate (giro 1030, thread «Migliorare la grafica di tutte le schermate») e controlli rossi. Le idee parcheggiate (PO-388, 389, 395, 416, 422, 424, 435, 440, 441 e le «IDEA DA RIPRENDERE») e PO-1030/PO-1071 vanno dopo la produzione.
+
+### 16/12 09:56 (ora di Roma) — PO-1030 e PO-1071 chiuse
+Su PO-1030 (pelle.webp) e PO-1071 (prototipo partita-vera) Antonio ha scritto «Chiudile, non servono.» (messaggio di Antonio 16/12 08:56 UTC, cmsg_018jYW7dJssW9JejXsAZLwoCW8bBGQ4xa94joYFSNkEv6d) → voci chiuse, nessuna modifica, non riproporre.
