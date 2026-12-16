@@ -160,3 +160,7 @@ Sonda `tests/visual/fluidita-1029.mjs` (non guardiano): 12 s per scena, ossa gra
 ## Ritiro — misurato dal percorso vero (nessuna correzione)
 
 Montato da solo sul banco esce nero; aperto come nel gioco («Parti per il ritiro», sonda `tests/visual/ritiro-mani-1029.mjs`, 12 s, 91 fotogrammi, tutti i corpi del racconto): piega massima delle dita 66,8° (nessuna oltre 115°), dita fuse 0 (minimo 0,163 del palmo), 0 scatti delle ossa grandi su 23.400 misure. Le ombre sotto i corpi c'erano già (giro 481).
+
+## Pezzo 11 — ombre della squadra sul tetto del pullman (parata)
+
+Suolo invisibile alla quota del piano scoperto (5,4, dentro il gruppo del pullman: segue il viale) e `_ombre1029` sugli 8 corpi del tetto. Misura: 8/8 ombre posate a 5,445. `_ombre1029` ora nasconde l'ombra se sotto il bacino non c'è un suolo (prima finiva a quota 0). Guardiano `ombre-1029` esteso alla parata (6 scene). Verdi parata-705, parata-1029, dita-1029.

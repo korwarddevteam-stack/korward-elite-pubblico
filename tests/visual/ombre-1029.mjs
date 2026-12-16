@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* [giro 1029 · PO-1219] GUARDIANO delle ombre di contatto (src/16, _ombre1029) nelle scene fuori dal gala: serata di presentazione,
-   ufficio del mister, infermeria, firma, bordocampo. Pagina nuova per scena, 412x915, corpi accesi, 8 s.
+   ufficio del mister, infermeria, firma, bordocampo, parata (squadra sul tetto del pullman). Pagina nuova per scena, 412x915, corpi accesi, 8 s.
    verde: A almeno un'ombra per scena (__CPM_OMB1029.n >= 1); B tutte posate sul suolo dato (posate == n); C nessun errore di pagina.
    rosso (__CPM_NO_G1029O, infermeria): nessuna ombra. Foto in out/ombre-1029/. Il gala ha il suo guardiano (gala-1029). */
 import fs from 'node:fs';
@@ -12,6 +12,7 @@ const SC = {
   infermeria: ['InfermeriaStage1018', { tipo: 'visita', club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9 }],
   firma: ['FirmaStage1019', { club: CLUB, tipo: 'trasferimento', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9 }],
   bordocampo: ['BordoCampoStage876', { club: CLUB, coachName: 'Rinaldi' }],
+  parata: ['ParataBus3D', { club: CLUB, euroWin: false, avatarId: 3, heroNum: 9 }],
 };
 const OUT = new URL('./out/ombre-1029/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true });
 const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser();
@@ -37,4 +38,4 @@ for (const r of ris) {
   else if (r.o.p !== r.o.n) err.push(`B ${r.k}: ombre non posate ${r.o.p}/${r.o.n}`);
 }
 if (err.length) { console.log('❌ ombre-1029:\n - ' + err.join('\n - ')); process.exit(1); }
-console.log('✅ ombre-1029: ombre di contatto posate in serata, ufficio, infermeria, firma e bordocampo; rosso senza');
+console.log('✅ ombre-1029: ombre di contatto posate in serata, ufficio, infermeria, firma, bordocampo e parata; rosso senza');
