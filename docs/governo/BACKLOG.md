@@ -1257,6 +1257,7 @@ Numeri assegnati dal treno il 14/12 (PO-1134…PO-1166). Le voci FATTE sono già
 | PO-1215 | 15/12 22:01 | «Quando parla qualcuno nello spogliatoio non deve muoversi con le gambe, deve stare fermo sul posto» · «Anche chi parla» (Antonio 15/12 22:01-22:02, foto): vale per i seduti e per chi parla | miglioria (grafica 3D, spogliatoio) | FATTA · 7.999.370 (giro 1026, d6e60e0) | | | | richiesta di Antonio 15/12 22:01 |
 | PO-1217 | 15/12 23:26 | «Le mani si muovono in maniera compulsiva ed attraversano il tavolo» (Antonio, ufficio del mister): mani appoggiate davvero al tavolo | difetto (grafica 3D, ufficio) | FATTA · 7.999.370 (giro 1026, d6e60e0, dentro il giro di PO-1215) | | | | richiesta di Antonio 15/12 23:26 |
 | PO-1216 | 15/12 22:03 | «Non deve essere saltata questa schermata se decido di giocare! Bisogna dare la possibilità di scegliere» (Antonio 15/12 22:03, foto): la schermata pre-partita (Gioca / Momenti salienti / Salta formazioni) deve comparire e lasciare la scelta; da leggere con PO-1160 (giro 1006, finestra «Cambia» tolta) | difetto (UI pre-partita) | FATTA · 7.999.369 (giro 1027, 6488308) | | | | richiesta di Antonio 15/12 22:03 |
+| PO-1218 | 16/12 | dal giro 956: mappa-unica è rosso anche su main 362fa10 («la mirata perde 351 guardiani»): da capire (la mappa di ci-runner ha perso righe o un file non è coperto?) | controlli | IN CODA · giro 1028 (Sonnet) | | | mappa-unica | thread giro 956 |
 
 ## Ricostruzione (fonti e regole di stato)
 
