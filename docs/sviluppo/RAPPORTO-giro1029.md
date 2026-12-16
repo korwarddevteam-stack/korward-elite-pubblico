@@ -115,3 +115,17 @@ Dopo il pezzo 1 le mappe in scena scendono da 43 a 22 Mpx (censimento rifatto: 1
 **Correzione (src/16, `ParataBus3D`).** Scocca nuova a profilo estruso con smussi e spigoli arrotondati, muso col parabrezza inclinato a tutta larghezza, vetrata continua scura coi montanti sottili, livrea con la vela nel secondo colore e i passaruota; la tinta del club passa ancora da `_liv192` (colore misurato dal giro 192). Le scatole di prima si nascondono (18 pezzi). Stesso ingombro (±3,2 · 0,6-5,4 · ±8): la squadra sul tetto non si sposta. Rosso `__CPM_NO_G1029P2`, testimone `__CPM_BUS1029`.
 
 **Controlli.** `pullman-1029` verde + rosso (nuovo, riga src/16) · `parata-705` verde (eroe sul tetto a 5,48, coppa nelle mani, 72 tifosi) · `cerimonie-192` verde (colore della livrea) · `mappa-unica` verde. Foto `pullman-prima-dopo.jpg`.
+
+## Pezzo 8 — mani e dita in tutte le scene 3D (richiesta 16/12 18:57)
+
+**Misura** (sonda `tests/visual/mani-1029.mjs`, 10 s per scena, corpi accesi): per ogni corpo con le dita (firma, autografi, infermeria, spogliatoio, ufficio, bordocampo, parata, serata) piega di ogni falange, punte delle dita fuse, salti della mano rispetto al bacino.
+- Dita fuse: **nessuna** in nessuna scena.
+- Dita dentro il palmo: **solo l'eroe della parata** (clip `mx-victory-705`): falangi a 116-145°.
+- Salti della mano: solo ai tagli di scena o quando il corpo rientra nel quadro (firma, autografi, parata), non difetti.
+- Galà, pullman, sorteggio: nessun corpo con dita. Ritiro: sul banco esce nero, non misurato.
+
+**Correzione** (src/16, `_dita1029`, subito prima del disegno): ogni falangea oltre 100° torna verso la posa di riposo del modello (dalle `boneInverses`), al massimo 4 passi. Costo: 14 ossa per fotogramma, solo sull'eroe.
+
+**Dopo:** piega massima 108,6-109,2°, 0 falangi oltre 115°. Rosso `__CPM_NO_G1029D`: 144,9°, 952 fotogrammi-falange oltre 115°.
+
+**Guardiano** `npm run dita-1029` (verde + rosso), riga src/16 della MAPPA. Verdi anche parata-705, parata-1029, cerimonie-192.

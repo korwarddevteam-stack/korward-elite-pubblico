@@ -58198,6 +58198,25 @@ function telaBandiera843(c1,c2,d){const [a,b]=coppia843(c1,c2),k=a+'|'+b+'|'+d;i
   else if(d===2){x.beginPath();x.moveTo(W,0);x.lineTo(W,H);x.lineTo(0,H);x.closePath();x.fill();}
   else{x.fillRect(0,0,W,H);x.fillStyle=a;x.fillRect(7,7,W-14,H-14);x.fillStyle=b;x.fillRect(0,H*0.4,W,H*0.2);}
   const t=new THREE.CanvasTexture(cv);t.userData={c843:[a,b],d843:d};_TELE843[k]=t;return t;}
+/* [giro 1029 · PO-1219, Antonio 16/12 «Occhio sempre nelle scene 3D alle mani, al numero di dita»] DITA DENTRO IL PALMO. Misurato con la sonda
+   mani-1029 in tutte le scene 3D fuori dagli highlights: l'unico corpo con falangi piegate oltre 115° (fino a 145°, un pugno vero sta a
+   90-110°: le dita entrano nella mano) e' l'eroe della parata, con la clip «mx-victory» ferma al 45% mentre alza il trofeo. Qui, DOPO il
+   mixer, ogni falange piegata oltre MAX (angolo fra il suo segmento e quello prima, nel mondo) torna verso la posa di legame (quaternione
+   locale ricavato da skeleton.boneInverses, calcolato una volta) quanto basta. Le dita restano chiuse sui manici, non attraversano il palmo.
+   Rosso __CPM_NO_G1029D. Testimone __CPM_DITA1029 {n, corretti, max}. */
+function _g1029d(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029D);}catch(_e){return true;}}
+function _dita1029(av,MAX){if(!_g1029d()||!av||typeof THREE==='undefined')return;MAX=MAX||100;const T=THREE;
+  try{let R=av.userData.dita1029;if(!R){R=av.userData.dita1029={ossa:[],ok:false};let sk=null;av.traverse(o=>{if(!sk&&o.isSkinnedMesh&&o.skeleton)sk=o.skeleton;});if(!sk)return;
+      const W=new Map();sk.bones.forEach((b,i)=>{W.set(b,new T.Matrix4().copy(sk.boneInverses[i]).invert());});
+      const B={};sk.bones.forEach(b=>{B[b.name]=b;});
+      for(const l of ['l','r'])for(const f of ['index','middle','ring','pinky','thumb'])for(let k=1;k<=3;k++){const b=B[f+'_0'+k+'_'+l];if(!b||!W.has(b))continue;
+        const pw=W.get(b.parent)||null;const loc=pw?new T.Matrix4().copy(pw).invert().multiply(W.get(b)):W.get(b).clone();const q=new T.Quaternion(),p=new T.Vector3(),s=new T.Vector3();loc.decompose(p,q,s);
+        const prima=k===1?B['hand_'+l]:B[f+'_0'+(k-1)+'_'+l],dopo=k<3?B[f+'_0'+(k+1)+'_'+l]:null;if(!prima||!dopo||(f==='thumb'&&k===1))continue;R.ossa.push({b,q,prima,dopo});}
+      R.ok=true;R.v=[new T.Vector3(),new T.Vector3(),new T.Vector3(),new T.Vector3(),new T.Vector3()];}
+    if(!R.ok)return;const [a,c,p0,p1,p2]=R.v;let n=0,mx=0;av.updateMatrixWorld(true);
+    for(const o of R.ossa){for(let it=0;it<4;it++){o.prima.getWorldPosition(p0);o.b.getWorldPosition(p1);o.dopo.getWorldPosition(p2);a.subVectors(p1,p0).normalize();c.subVectors(p2,p1).normalize();
+        const g=Math.acos(Math.max(-1,Math.min(1,a.dot(c))))*57.3;if(it===0&&g>mx)mx=g;if(g<=MAX)break;o.b.quaternion.slerp(o.q,Math.min(1,(g-MAX)/g+0.15));o.b.updateMatrixWorld(true);if(it===0)n++;}}
+    try{const w=window.__CPM_DITA1029||(window.__CPM_DITA1029={n:0,corretti:0,max:0});w.n++;w.corretti+=n;w.max=Math.max(w.max,+mx.toFixed(1));}catch(_e){}}catch(_e){}}
 function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
   /* [7.949 — DIFETTO MIO DELLA 7.948, GIA' SPEDITO E QUI CORRETTO.] La sostituzione che ha aggiunto
      `!senzaCorpi` alle tre cerimonie ha toccato ANCHE questa, che pero' non aveva quel parametro: alla
@@ -58847,6 +58866,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
       caim.set(A.a[0]+(B.a[0]-A.a[0])*ww,A.a[1]+(B.a[1]-A.a[1])*ww,A.a[2]+(B.a[2]-A.a[2])*ww);
       cam.position.copy(cpos);cam.lookAt(caim);
       if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_PARCAM192&&eroe23){try{const _e=new THREE.Vector3();eroe23.getWorldPosition(_e);cam.position.set(_e.x+1.2,_e.y+1.9,_e.z+3.4);cam.lookAt(_e.x,_e.y+1.9,_e.z);}catch(_e){}}/* [giro 192] solo collaudo: primo piano sull'eroe con la coppa */
+      men.forEach(m=>{if(m._cg23&&m._cg23.eroe)_dita1029(m);});/* [giro 1029] subito prima del disegno: le dita dell'eroe (presa sul trofeo) non entrano nel palmo */
       renderer.render(scene,cam);misuraCorpi212('parata',scene,cam);if(typeof window!=='undefined'&&window.__CPM_G240W)misuraPelle240('parata',renderer,scene,cam);if(((st240.f=(st240.f|0)+1)%20)===0||st240.f<90)for(const m240 of men)rifaiPelle240(m240);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */};
     tick();
     const onR=()=>{try{cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};
