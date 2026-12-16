@@ -88,5 +88,34 @@ Foto `docs/sviluppo/giro1022/testa-prima-dopo.jpg` (gi53: a sinistra la scivolat
 **Controlli:** testa-1022 verde+rosso · difesa-343 verde (e rosso vede) · nomi-scrittori-696 verde (aggiunto il nome del codice 34
 «presa1022» del pezzo 1, che mancava) · test:logic verde · mappa-unica verde. Non girati qui: gate, partita-vera (al treno).
 
+## Difetto 7 (camera dopo il cross): misurato, lasciato
+Sonda `misura-1022-camera.mjs` + gancio di sola prova `__CPM_ALTEZZA1022` (altezza apparente di portiere ed eroe). Cross parati sul
+banco (gi16, gi67): all'arrivo del pallone portiere e pallone sono in quadro, il portiere alto 0,05-0,06 dello schermo contro
+0,11-0,13 dell'eroe in primo piano. Si legge (foto: eroe in primo piano che si dispera, presa in fondo). Stringere o spostare la
+regia è una scelta del PO (il 7.509 ha bocciato lo zoom stretto): non toccato. Nota: il riquadro «PRESA ALTA DEL PORTIERE» in alto
+può coprire la presa.
+
+## Nuovi filmini col gioco completo (semi 99, 808, `CPM_FLAG=__CPM_CINE`)
+- Tiro murato di prima (ex difetto 5): col teatro acceso nessun campanile; il difensore scivola sulla linea e mura. Dopo il muro il
+  raccoglitore 7.618 arriva a 1,2 u dal pallone e si ferma (sonda `misura-1022-murato.mjs`, 4 tiri: coda 1,1-1,3 u; in partita
+  vera 1234 h7 resta a 4,3 u). Piccolo, non urgente.
+- **Candidato prossimo pezzo:** 808 h4 (89'), cross riuscito «Palla perfetta per HUGHES, ma il portiere gli chiude lo specchio»:
+  il pallone passa a 3,8 u d'altezza sopra il compagno (`hd` 0,9 u in pianta) e il portiere para un pallone che nessuno ha
+  colpito; poi uno stacco ravvicinato sul portiere a terra, il compagno fuori quadro. Sul banco l'esito «riuscito» del cross non si
+  forza con `__CPM_FORCE_OUTCOME=ok` (escono out/intercepted/saved): serve un'altra via per provocarlo.
+
+### Prima misura sul banco del cross riuscito (sonda `misura-1022-ricevente.mjs`, `__CPM_FORCE_OUTCOME='success'`)
+Scene di 8 s, 5 cross: due escono «chance». gi16: il pallone arriva al compagno a 0,52 u e 0,85 d'altezza, poi rotola via
+(1,9 u dopo 0,8 s); gi87: il compagno più vicino resta a 1,14 u col pallone a 2,5 d'altezza, poi il pallone cade e si allontana
+fino a 2,3 u. In nessuna delle due il compagno conclude entro la finestra: da capire se sul banco la conclusione del compagno è
+spenta o se è il difetto visto in partita (808 h4). Le altre tre scene non hanno un esito leggibile (kind nullo).
+
 ## Cosa resta aperto
-Prossimo: il 7 (camera dopo il cross). Poi rifilmare 3 e 5 col teatro acceso.
+Prossimo: il cross «palla perfetta» che deve arrivare al compagno alla sua altezza e finire in una conclusione vista.
+Da rifilmare: 3 (fallo senza contatto).
+
+## Pezzo 4 — i gesti da fermo tengono i piedi (segnalazione PO 16/12 «si muovono sul posto senza senso»)
+Misura a tappeto (misura-1022-posto.mjs, 7 tipi di highlight, corpi accesi): nessun corpo va avanti e indietro senza motivo (radice che oscilla 0,9% in lettura, 3,2% nell'esito) e nessuna corsa sul posto (ferma-455: 0,0%). Il movimento «sul posto» che si vede e' dei PIEDI che scivolano mentre il corpo e' fermo: peggiore il gesto di disperazione dell'eroe dopo il tiro sbagliato (clip `miss`, scivola 87,5%) e la sua coda (91,8%).
+Correzione (src/12, `_passi469`): durante il gesto `miss` e la sua dissolvenza la regola dei passi del giro 469 resta accesa (piedi piantati, passo se serve). Rosso `__CPM_NO_G1022C`.
+Guardiano `npm run piedi-1022` (famiglia tiro, verde contro rosso sulle stesse scene): rosso scivola 66,7%, verde 16,7% (soglie: rosso >= 50%, verde <= 0,6 x rosso). ferma-455 resta verde (scivola a radice ferma 17,7% → 15,7%). Foto non fatte: il difetto e' un movimento, i numeri sono per piede-fotogramma.
+Aperto: le cerimonie e le altre scene 3D fuori dagli highlight non sono in questa misura (guardiano comune del giro 1029).
