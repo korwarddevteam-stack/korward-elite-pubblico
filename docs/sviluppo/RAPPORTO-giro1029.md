@@ -209,3 +209,10 @@ Suolo invisibile alla quota del piano scoperto (5,4, dentro il gruppo del pullma
 - Correzione (src/16, `_g1029t`): stessa chioma del ritiro (`_chioma1029`, normali dal centro) con un passo di suddivisione in piu': 180 triangoli per ciuffo invece di 80 (+4.200 triangoli sui 42 ciuffi, sempre un solo InstancedMesh, chiamate invariate).
 - Foto prima/dopo: `bordocampo-chioma-prima-dopo.jpg` (prima a sinistra).
 - Guardiano `npm run chioma-bordocampo-1029`: triangoli a faccia piatta 0% contro 100% del rosso `__CPM_NO_G1029T`. `bordocampo-1029`, `bordocampo-876` e `mappa-unica` verdi.
+
+## Pezzo 18 — uno scheletro per corpo (memoria e fluidità di tutte le scene coi corpi CGTrader)
+
+- Causa misurata: `SkeletonUtils.clone` dà a ciascuna delle 7 maglie con pelle di un corpo il SUO `Skeleton`, con le stesse 75 ossa e le stesse matrici inverse. Ogni scheletro ricalcola 75 matrici a fotogramma e carica la sua trama delle ossa (32×32 float). Nella parata c'erano 560 scheletri per 80 corpi, e 371 delle 429 trame vive erano trame di ossa.
+- Correzione (src/12, `_unoScheletro1029` dentro `corpoCG23`, quindi in tutte le scene fuori partita: parata, autografi, firma, ritiro, spogliatoio, infermeria, home…): le maglie dello stesso corpo con ossa e inverse identiche condividono il primo scheletro. La `bindMatrix` resta della maglia. Le pose non cambiano (stesse ossa). La partita non usa `corpoCG23` e non è toccata.
+- Misura nella parata (412×915, banco): scheletri 560 → 80, trame in memoria 429 → 111, tempo di `renderer.render` per fotogramma 16,2 → 12,8 ms (−21%). Negli autografi: scheletri 63 → 9, trame 124 → 70.
+- Guardiano `npm run scheletri-1029` (verde + rosso `__CPM_NO_G1029Q`), nella riga src/12/13 della MAPPA. Verdi `dita-1029`, `parata-705`, `firma-1019`, `mappa-unica`. `spalle-146` esce «verde con rilievi» per la nuca a 0,005-0,006 sul limite 0,005 (panchina/presentazione): lo stesso rilievo c'è anche sulla base senza la modifica (0,005), quindi è preesistente, come quello già segnalato su serata-261.

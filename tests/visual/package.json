@@ -309,6 +309,7 @@
     "ombre-morbide-1029": "node ombre-morbide-1029.mjs",
     "fumo-1029": "node fumo-1029.mjs",
     "chioma-bordocampo-1029": "node chioma-bordocampo-1029.mjs",
+    "scheletri-1029": "node scheletri-1029.mjs",
     "censimento-1029": "node censimento-scene-1029.mjs",
     "punteggio-940": "node punteggio-940.mjs",
     "gesti-884": "node gesti-884.mjs",
