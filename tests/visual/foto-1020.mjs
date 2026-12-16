@@ -15,5 +15,5 @@ await page.evaluate(p => { window.__CPM_FERMA1020 = 0; window.__CPM_APRI1020(p);
 for (const t of TT) { await page.evaluate(x => { window.__CPM_FERMA1020 = x; }, t);
   await page.waitForFunction(x => window.__CPM_G1020 && window.__CPM_G1020.tScena >= x - 0.01, t, { timeout: 120000 }); await sleep(1500);
   await page.screenshot({ path: DIR + `pullman-${String(t).replace('.', '_')}s.jpg`, type: 'jpeg', quality: 80 }); }
-console.log(JSON.stringify({ errs, G: await page.evaluate(() => { const G = window.__CPM_G1020; return { tifosi: G.tifosi, errore: G.errore, q: G.quadro.slice(-3) }; }) }));
+console.log(JSON.stringify({ errs, G: await page.evaluate(() => { const G = window.__CPM_G1020; return { tifosi: G.tifosi, errore: G.errore, q: G.quadro.slice(-3), ins: G.insQ }; }) }));
 await browser.close(); srv.close();
