@@ -25,19 +25,20 @@ async function braccio(flag) {
     { const s0 = await scena(), t0 = Date.now(); while (Date.now() - t0 < 10000 && (await scena()) - s0 < 0.8) await sleep(80); }
     await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'fail'; });
     await page.evaluate(kk => window.__CPM_RESOLVE(kk), k).catch(() => {});
-    const c0 = await scena(), tR = Date.now(); const cad = {}; let pos0 = null, sposta = 0;
+    const c0 = await scena(), tR = Date.now(); const cad = {}; let pos0 = null, sposta = 0, dFin = null;
     while (Date.now() - tR < 60000) {
-      const o = await page.evaluate(() => { const G = window.__CPM_GESTI1022 && window.__CPM_GESTI1022(8); const s = window.__CPM_STATE && window.__CPM_STATE(); return { G, t: window.__CPM_SCENET || 0, pl: s && s.ok ? s.players.map(p => [p.x, p.y]) : null }; }).catch(() => null);
-      if (o && o.G) { for (const p of o.G.p) if (/^(trip|fallen|standUp)$/.test(p.g || '')) { cad[p.i] = (cad[p.i] || new Set()).add(p.g); if (o.pl) { const q = o.pl[p.i]; if (!pos0) pos0 = { i: p.i, q }; else if (pos0.i === p.i) sposta = Math.max(sposta, Math.hypot(q[0] - pos0.q[0], (q[1] - pos0.q[1]) * 0.68)); } } }
+      const o = await page.evaluate(() => { const G = window.__CPM_GESTI1022 && window.__CPM_GESTI1022(30); const s = window.__CPM_STATE && window.__CPM_STATE(); return { G, t: window.__CPM_SCENET || 0, pl: s && s.ok ? s.players.map(p => [p.x, p.y]) : null }; }).catch(() => null);
+      if (o && o.G) { for (const p of o.G.p) if (p.d <= 8 && /^(trip|fallen|standUp)$/.test(p.g || '')) { cad[p.i] = (cad[p.i] || new Set()).add(p.g); if (o.pl) { const q = o.pl[p.i]; if (!pos0) pos0 = { i: p.i, q }; else if (pos0.i === p.i) sposta = Math.max(sposta, Math.hypot(q[0] - pos0.q[0], (q[1] - pos0.q[1]) * 0.68)); } } }
+      if (o && o.G && pos0) { const v = o.G.p.find(p => p.i === pos0.i); dFin = v ? v.d : 99; }
       if (o && o.t - c0 >= 4.5) break; await sleep(120);
     }
-    const chi = Object.keys(cad); out.push({ gi, cade: chi.length > 0, fasi: chi.length ? [...cad[chi[0]]].join('>') : '', sposta: +sposta.toFixed(2) });
+    const chi = Object.keys(cad); out.push({ gi, cade: chi.length > 0, fasi: chi.length ? [...cad[chi[0]]].join('>') : '', sposta: +sposta.toFixed(2), dPalla: dFin });
     console.log(`  ${flag || 'verde'} gi${gi}: ${JSON.stringify(out[out.length - 1])}`);
   }
   await page.close().catch(() => {}); return out;
 }
 const V = await braccio(''), R = await braccio('__CPM_NO_G1022H');
 await b.close(); srv.close();
-const okV = V.length > 0 && V.every(x => x.cade && x.sposta <= 0.3), okR = R.length > 0 && R.every(x => !x.cade);
+const okV = V.length > 0 && V.every(x => x.cade && x.sposta <= 0.3 && x.dPalla != null && x.dPalla <= 4), okR = R.length > 0 && R.every(x => !x.cade);
 console.log(okV && okR ? 'FALLO-1022 VERDE' : `FALLO-1022 ROSSO (verde ${okV} · rosso separa ${okR})`);
 process.exit(okV && okR ? 0 : 1);
