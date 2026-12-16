@@ -56597,7 +56597,7 @@ function _modello470(R,clsF,Vx){const S=TESTE470,riga=R.riga,ang=(S.dati&&S.dati
     return Math.max(0,t)*(dentro===undefined?_ss470(0.30,0.75,cop):dentro);};
   return M;}
 /* COTTURA della trama di un giocatore (512²): vedi la costruzione in testa al blocco */
-function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessione ogni 256 texel: un blocco di 1.024 durava fino a 84 ms col telefono simulato */const S=TESTE470,A=S.atl,N=S.S,R=M.R,L=A.lista,pe=R.pe,ca=R.ca,rif=S.RIF,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d'),O=g.createImageData(N,N),o=O.data,tmp=[0,0,0];
+function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessione ogni 256 texel: un blocco di 1.024 durava fino a 84 ms col telefono simulato */const S=TESTE470,A=S.atl,N=S.S,R=M.R,L=A.lista,pe=R.pe,ca=R.ca,rif=S.RIF,cv=document.createElement('canvas');cv.width=cv.height=N;const g=_ctx1035(cv),O=g.createImageData(N,N),o=O.data,tmp=[0,0,0];
   const cop=new Float32Array(N*N),wfr=new Float32Array(N*N),nzE=new Float32Array(N*N);
   /* peso del ritratto di fronte nel texel i, e punto (spostato dalla chioma) da cui si campiona */
   const NB=56,Y0=1.50,DY=0.004,fc=[new Float32Array(NB*4),new Float32Array(NB*4)];
@@ -57322,7 +57322,7 @@ function _disco502(n,riga,pelle,poi){const S=TESTE470,k=n+'';let chiamato=false;
   if(S.rit[k]||!_disco502ok()){via();return;}const t0=_ora502();
   _apri502(db=>{if(!db||S.rit[k]){via();return;}let ch='';try{ch=_chiave502(n,riga,pelle);}catch(_e){via();return;}_DB502.letti++;
     try{const tx=db.transaction('teste','readonly'),rq=tx.objectStore('teste').get(ch);rq.onerror=()=>via();rq.onsuccess=()=>{const v=rq.result;if(!v||S.rit[k]){via();return;}
-      (async()=>{const bm=await createImageBitmap(v.png),u=await _unzip502(v.bin),m=v.meta,NN=S.S*S.S,cv=document.createElement('canvas');cv.width=bm.width;cv.height=bm.height;cv.getContext('2d').drawImage(bm,0,0);try{bm.close();}catch(_e){}
+      (async()=>{const bm=await createImageBitmap(v.png),u=await _unzip502(v.bin),m=v.meta,NN=S.S*S.S,cv=document.createElement('canvas');cv.width=bm.width;cv.height=bm.height;_ctx1035(cv).drawImage(bm,0,0);try{bm.close();}catch(_e){}
         if(S.rit[k]){via();return;}let o=0;const cov8=u.slice(o,o+NN);o+=NN;let den8=null;if(m.den){den8=u.slice(o,o+NN);o+=NN;}const pos502={};
         for(const l of ['lod0','lod1','lod2']){const nb=m.pos[l];if(!nb)continue;const f=new Float32Array(u.buffer.slice(o,o+nb*4));o+=nb*4;pos502[l]={pos:f,mosso:m.mosso[l]};}
         const R={ok:true,n,L:S.RL,pe:m.pe,ca:m.ca,riga,lim:m.lim?true:null,disco502:true,q:[]};R.cotta={cov8,den8,cv:null,lato:m.lato,bc:m.bc,bMento:m.bMento};
@@ -57411,6 +57411,12 @@ function _int520(){try{const w=window,a=[];[['__CPM_NO_G508','M2'],['__CPM_NO_G5
 /* stato della tela sorgente: null = sana per i controlli economici */
 function _tela520(img){try{if(!img)return 'senza';if(!(img.width|0)||!(img.height|0))return '0x0';if(img.getContext){const c=img.getContext('2d');if(c&&typeof c.isContextLost==='function'&&c.isContextLost())return 'persa';}return null;}catch(_e){return 'errore';}}
 /* campione 8×8 della tela (rimpicciolita): {a: somma alfa, s: somma rgb, px: pixel centrale} */
+/* [giro 1035 · PO-1227 seguito] LA TELA DELLA TESTA COTTA STA IN MEMORIA, NON SULLA SCHEDA. MISURATO sul runner di Actions (profilo
+   partita 120 s): tolte le attese di gl.isTexture e gl.readPixels, la prima lettura sincrona del giro diventa getImageData di
+   _campione520 (4,9 s: la tela 2D della testa, accelerata sulla scheda, per essere letta aspetta tutto il lavoro in coda, disegno della
+   partita compreso). La tela della testa si riempie solo con putImageData/drawImage senza scala: con willReadFrequently resta in memoria,
+   i pixel sono gli stessi, la lettura del campione e della riga del 590 non tocca la scheda. Rosso window.__CPM_NO_G1035L = tela come prima. */
+function _ctx1035(cv){try{if(!(typeof window!=='undefined'&&window.__CPM_NO_G1035L))return cv.getContext('2d',{willReadFrequently:true});}catch(_e){}return cv.getContext('2d');}
 function _campione520(img){try{const S=TESTE470;let c=S.cv520;if(!c){c=document.createElement('canvas');c.width=c.height=8;S.cv520=c;}const g=c.getContext('2d',{willReadFrequently:true});g.clearRect(0,0,8,8);g.drawImage(img,0,0,8,8);const d=g.getImageData(0,0,8,8).data;let a=0,s=0;for(let i=0;i<d.length;i+=4){s+=d[i]+d[i+1]+d[i+2];a+=d[i+3];}const j=(4*8+4)*4;DIF520.campioni++;return {a,s,px:[d[j],d[j+1],d[j+2],d[j+3]]};}catch(_e){return null;}}
 function _glVivo520(rn,tex){try{const pr=rn.properties.get(tex);if(!pr||!pr.__webglTexture)return null;return rn.getContext().isTexture(pr.__webglTexture);}catch(_e){return null;}}
 /* [giro 590 · PO-736] LA TRAMA SULLA SCHEDA GRAFICA. Il giro 520 guarda la TELA (dimensioni, contesto, campione) e se la scheda grafica
