@@ -129,3 +129,15 @@ Dopo il pezzo 1 le mappe in scena scendono da 43 a 22 Mpx (censimento rifatto: 1
 **Dopo:** piega massima 108,6-109,2°, 0 falangi oltre 115°. Rosso `__CPM_NO_G1029D`: 144,9°, 952 fotogrammi-falange oltre 115°.
 
 **Guardiano** `npm run dita-1029` (verde + rosso), riga src/16 della MAPPA. Verdi anche parata-705, parata-1029, cerimonie-192.
+
+## Pezzo 9 — palco del galà e ombre di contatto
+
+**Prima:** dietro al trofeo pannelli scuri lisci, podio a due scatole senza bordi, tappeto rosso a pois neri, nessuna ombra: i presentatori sembravano appoggiati sull'aria (nessuna scena del gioco ha la mappa delle ombre, per costo).
+
+**Correzione** (src/16):
+- `_ombre1029(scene, suoli)`: una macchia morbida sotto ogni corpo, posata col raggio verso il basso sul primo suolo sotto il bacino (pavimento o podio), più piccola e chiara se il corpo sale. Un piano per corpo, una trama 64 px per scena. Riconosce i bacini CGTrader (`pelvis`), Bip01 e Mixamo. Rosso `__CPM_NO_G1029O`. Riutilizzabile nelle altre scene.
+- Galà (`_g1029g`, rosso `__CPM_NO_G1029G`): parete LED 6×5,4 dietro al trofeo (raggi dal centro, griglia di pixel, cornice), filo d'oro sugli spigoli dei due gradini del podio, tappeto di velluto con grana fine e bordo più scuro al posto dei pois.
+
+**Misura:** 2 ombre su 2 corpi, entrambe posate (quota 0); costo aggiunto 13 oggetti (8 fili, parete, cornice, 2 ombre, tappeto invariato). Foto `gala-prima-dopo.jpg`.
+
+**Guardiano** `npm run gala-1029` (verde + rosso). Verdi anche gala-presentatori-516 e presentatori-figurine.
