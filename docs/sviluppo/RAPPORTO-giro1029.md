@@ -242,3 +242,20 @@ Suolo invisibile alla quota del piano scoperto (5,4, dentro il gruppo del pullma
 - Infermeria: misurando il viso quando si vede (a velo alzato; prima si misurava la testa provvisoria) la testa COTTA dell'eroe usciva chiara: CIE76 22,6 visita · 19,9 fisio. Stessa causa del giro 861 nello spogliatoio: la RESA tarata sul pacchetto. Fattore `D532.infermeria` [0,66 0,44 0,41]: 4,7 e 5,7. Rosso `__CPM_NO_G1029P` nel guardiano `infermeria-1018` (F cade 2/2). Foto `infermeria-volto-prima-dopo.jpg` (390 px, viewport del guardiano).
 - Verdi: volti-1029, spogliatoio-854, festa-882 (prima dell'ultimo ritocco al conto del velo), infermeria-1018 (verde + 3 rossi), impegni-863, firma-1019, autografi-883, autografi-1023, ufficio-862, mappa-unica. Sonda `sonda-festa-1029.mjs`.
 - Da fare: la stessa misura della pelle a velo alzato in firma, ufficio, impegni e autografi (scene senza fattore della testa cotta).
+
+## Pezzo 22 — l'eroe non muove piu' le gambe a vuoto negli highlight
+
+Antonio 16/12 23:19: «Perche' l'eroe muove sempre all'impazzata piedi e gambe?» · «In tutti gli highlights» · «Anche dopo un cross o dopo un gol, mentre aspetta un passaggio ecc».
+
+**Misura** (`sonda-eroe-gambe-1029.mjs`, partita vera dal salvataggio di prova, corpi accesi, 412x915, solo l'eroe, per fase; tempo di scena dal mixer dell'eroe): eroe fermo (bacino entro 0,15 in 1,5 s) con un piede che fa strada > 0,25 o si alza due volte. Tre sorgenti:
+1. **Scelta, azione di dribbling**: l'eroe fermo ripeteva in giro la clip di conduzione di palla (`dribble`, tre tocchi) a 0,45x per tutta l'attesa (6-7 s di scena). Era una coreografia «di revisione» lasciata viva fino alla scelta.
+2. **Dopo l'esito, occasione sprecata**: il disappunto (`mx-disappunto`, «Golf Bad Shot») sposta i piedi di 0,3-0,5 col bacino fermo.
+3. **Dopo l'esito, dribbling**: la conduzione correva a 2,5x (durata clip / finestra del gesto).
+Escluso il sistema dei passi a piedi piantati (giro 469): 0,05-0,25 passi al secondo di scena, uguale nei due bracci.
+
+**Correzione** (rosso unico `__CPM_NO_G1029E`): la conduzione accompagna solo l'avvicinamento (`hl_move`), nella scelta l'eroe aspetta in idle; la conduzione nell'esito suona a velocita' nativa; il disappunto ha bacino e gambe fermi come la idle del pezzo 2 (`_idleCalmo1029`, src/11), mani alla testa e busto intatti.
+
+**Dopo** (stessa partita, seme 11): secondi «gambe a vuoto da fermo» 26,2 → 9,8 (scelta 9,0 → 0; esito 15,8 → 7,8). Con conduzione o disappunto: 16,6 s → 0,7 s su 198 s di scelta+esito. Il residuo (7 s) e' riposo + colpo di testa con l'eroe che ruota sul posto a passi (giro 469), identico nei due bracci.
+
+**Guardiano** `npm run eroe-gambe-1029` (riga src/12|13 della MAPPA): verde <= 1,0 s e nessun errore di pagina; rosso `CPM_ROSSOE=1` >= 3,0 s (misurato 16,6). Rigiocati verdi: `disappunto`, `corpi-073`.
+Foto: `giri/giro1029/eroe-gambe-prima-dopo.jpg` in project-files (sopra prima, sotto dopo: sei fotogrammi della scelta ogni ~0,5 s di scena).
