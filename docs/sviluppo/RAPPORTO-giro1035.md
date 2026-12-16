@@ -13,17 +13,18 @@ niente cache teste 48→28 e niente Worker per le teste (esclusi il 13/12), qual
 **Cosa cambia.** Con WebGL2 la riga della trama si chiede alla scheda in un buffer con barriera (PBO + `fenceSync`) e si legge al giro
 dopo solo se la barriera è passata (`clientWaitSync` a 0): nessuna attesa. `isTexture` solo a un giro su 20 o dopo una perdita del
 contesto. Con la lettura asincrona si controllano 8 trame per giro (con 3 il 590 sul runner arrivava tardi: rosso al primo giro su Actions).
-Seguito (7ed134c): tolte le attese di isTexture/readPixels, sul runner la prima lettura sincrona del giro diventava `getImageData` di
-`_campione520` (4.877 ms su 120 s): la tela 2D della testa cotta, accelerata sulla scheda, aspettava tutta la coda. Ora le tele delle
-teste cotte nascono con `willReadFrequently` (si riempiono solo con putImageData/drawImage senza scala: pixel identici).
+Seguito PROVATO E TOLTO (7ed134c, revert subito dopo): tolte le attese di isTexture/readPixels, sul runner la prima lettura sincrona
+del giro diventa `getImageData` di `_campione520` (4.877 ms su 120 s). Ho provato a tenere in memoria le tele delle teste cotte
+(`willReadFrequently`): sul banco impronte identiche 10/10, ma sul runner teste-470 verde è uscito ROSSO (21 prove fallite) e l'attesa
+non è sparita (_campione520 3.932 ms, getImageData totale 12 s). Non spedito.
 
 **Misure.** Runner, profilo partita 120 s: isTexture 6.283 → 14 ms; readPixels sincrone 492 ms → 0 (le asincrone costano ~0);
 letture sincrone complessive della difesa ~14,8 s → ~5,7 s (prima del seguito 7ed134c; la misura dopo il seguito è nella corsa
 di Actions del commit, vedi sotto).
 
 **Guardiano** `npm run difesa-1035` (verde + rosso `__CPM_NO_G1035` + `__CPM_NO_G1035L`): 0 letture sincrone nella difesa, almeno una
-asincrona arrivata, isTexture a un giro su 20, tele delle teste in memoria. Banco: verde 0 sincrone / 38 asincrone / tele 16/16; rosso
-23 sincrone / 55 isTexture / tele 0/15.
+asincrona arrivata, isTexture a un giro su 20. Runner: verde 0 sincrone / 67 asincrone / isTexture a 1 giro su 12; rosso 29 sincrone /
+227 isTexture in 13 giri.
 
 ## PO-1228 — teste 3D più leggere (c96bf94, da000a0)
 
@@ -60,9 +61,15 @@ bitmap (`_src1035`).
 
 - da000a0: difesa-1035, teste-1035, volti-gpu-590, volti-difesa-520, profili P-verde/P-rosso VERDI; memoria-938 VERDE (324 MB, budget 400).
 - c96bf94: teste-1035 e volti-gpu-590 ROSSI (cause sopra, corrette in da000a0); memoria-938 VERDE (355 MB).
-- 8951d9c e 7ed134c: corse in coda al momento di scrivere; esiti al treno nel thread.
+- 8951d9c: capelli-1035, memoria-938 (348 MB), volti-difesa-520, volti-gpu-590 VERDI; teste-470 verde in tutti i bracci JS, l'ultimo
+  passo volto-478 NON GIUDICATO sul runner (numpy mancante nel Python del runner, ambiente), verde rifatto in locale. Online nella 7.999.415.
+- 7ed134c (tele in memoria): teste-470 ROSSO sul runner → tolto (revert).
 
 ## Resta aperto
+
+- Sul runner la prima lettura sincrona del giro della difesa resta `getImageData` di `_campione520` (~4-5 s su 120 s): l'attesa della
+  scheda si è spostata lì, non è sparita. Voce nuova: campione della testa senza lettura sincrona (per esempio dalla tela del
+  ritratto già in memoria, o lettura asincrona come il 590) — da misurare sul runner, non sul banco.
 
 - Il costo della cottura delle teste resta sul thread principale (per decisione: niente Worker).
 - Non posso confermare sul telefono vero il guadagno di fluidità: le misure sono del banco e del runner (fps assoluti non confrontabili).
