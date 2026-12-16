@@ -58473,6 +58473,7 @@ function _ombre1029(scene,suoli,K){if(!_g1029o()||typeof THREE==='undefined'||!s
       st.n++;if(h)st.posate++;st.quote.push(+y0.toFixed(3));});
     for(let j=i;j<lista.length;j++)lista[j].visible=false;
     try{if(typeof window!=='undefined')window.__CPM_OMB1029=st;}catch(_e){}}};}
+function _g1029k(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029K);}catch(_e){return true;}}
 function _g1029g(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029G);}catch(_e){return true;}}
 function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
   /* [7.949 — DIFETTO MIO DELLA 7.948, GIA' SPEDITO E QUI CORRETTO.] La sostituzione che ha aggiunto
@@ -58947,7 +58948,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
           loadGLB(urlLod233('lod2')).catch(()=>null).then(pk2=>{if(!alive)return;const pkT=pk2||pkg,N=36;let K705=null;try{K705=(typeof kitCG489==='function')?kitCG489(new Map()):null;}catch(_e){}
             const cols=[homeHex,homeHex,awayHex,'#2b3445','#e9e2d4','#5a2a2a'],pant=['#1f2937','#334155','#1e3a8a','#3f3f46'];
             const _NL969=side=>(typeof window!=='undefined'&&window.__CPM_NO_G969)?N:(side<0?48:24);/* [giro 969] stessi 72 corpi, ridistribuiti: a sinistra (il marciapiede che la camera dal marciapiede ha davanti) 48, a destra 24 (nessuna inquadratura li vede da vicino: misura-969) */
-            for(const side of [-1,1])for(let i=0,NL=_NL969(side);i<NL;i++){try{const k=(side<0?0:500)+i,row=i%2,alt=1.6+R(k*7+1)*0.28,sh=cols[Math.floor(R(k*11+3)*cols.length)],pa=pant[k%pant.length];
+            for(const side of [-1,1])for(let i=0,NL=_NL969(side);i<NL;i++){try{const k=(side<0?0:500)+i,row=i%2,alt=1.6+R(k*7+1)*0.28,_si=Math.floor(R(k*11+3)*cols.length),sh=cols[_si],pa=_g1029k()?pant[_si%pant.length]:pant[k%pant.length];/* [giro 1029 PO-1219] pantaloni legati alla maglia: le trame ricolorate (512 px, una per coppia di colori) scendono da 50 a ~16 per 72 tifosi. Rosso __CPM_NO_G1029K */
               const av=corpoCG23(pkT,{shirt:sh,shorts:pa,socks:pa,altezza:alt});if(!av)continue;_kit204(av);
               try{if(K705){K705._applyHyperKit(av,{shirt:sh,shorts:pa,socks:pa,shoes:'#24262b',pattern:'solid'},null);if(K705._vesti573)K705._vesti573(av,'tuta',{shirt:sh,c2:pa});}}catch(_e){}/* come i tifosi del ritiro (giro 701): pantaloni lunghi, non calzettoni da calciatore */
               try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('tifoso705/'+((club&&club.id)||'x')+'/'+k)):null;if(ap){if(typeof cgCorporatura==='function')cgCorporatura(av,ap);if(typeof cgCapelli142==='function')cgCapelli142(av,ap);}}catch(_e){}
