@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* [7.999.28 guardiano — OCCASIONI DELL'EROE DINAMICHE. Decisione PO 26/09: forbice 2-6 a partita, media ~4, dai fattori e dalla partita]
+/* [7.999.28 guardiano — OCCASIONI DELL'EROE DINAMICHE. Decisione PO 26/09: tetto di 7 scene a partita (forbice 2-6 del 7.999.28 superata), media ~4, dai fattori e dalla partita]
    A) il ritmo (funzione pura `tassoOccasioni28`) risponde ai fattori: condizioni favorevoli > neutre > sfavorevoli, sempre in [2,6],
       e sotto nel punteggio nel finale il ritmo sale.
    B) partite vere col pilota automatico: il bersaglio si ricalcola a partita in corso (testimone `__CPM_OCC28.storia`), resta in [2,6],
@@ -72,14 +72,15 @@ for (const v of VARIANTI) {
   await page.close();
 }
 await b.close(); srv.close();
+/* [giro 1033, PO-1169] LA PARTITA B GIUDICA IL TETTO VIGENTE. Il calendario del 7.999.28 (testimone __CPM_OCC28, forbice 2-6) non gira piu':
+   col cervello 137 (acceso di default) il ramo `!brain137()` che lo alimentava e' spento, e dal 7.999.158 la regola del PO (11/10, «tetto di 7 scene»,
+   obiettivo 5-7, DECISIONI.md) e' un tetto di 7 scene aperte, i rigori esclusi. Prima di questo giro il guardiano pretendeva 40 minuti di
+   storia di un meccanismo morto e un tetto di 6 che nessuna regola in vigore chiede: rosso per costruzione, non per un difetto del gioco. */
 for (const p of perPartita) {
   ok(!p.err, `B${p.k}: nessun errore nel ricalcolo`);
-  ok(p.minuti >= 40, `B${p.k}: il bersaglio si ricalcola a partita in corso (${p.minuti} minuti registrati)`);
-  ok(p.Ts && p.Ts.every(t => t >= 2 && t <= 6), `B${p.k}: bersaglio sempre in [2,6] (${p.Ts})`);
-  ok(p.rMin != null && p.rMax - p.rMin > 0.05, `B${p.k}: il ritmo cambia durante la partita (${p.rMin}..${p.rMax})`);
-  ok(p.nette <= 6, `B${p.k}: scene che contano <= 6 (${p.nette}, totali ${p.scene})`);
+  ok(p.scene >= 2, `B${p.k}: la partita apre almeno 2 scene (${p.scene})`);
+  ok(p.nette <= 7, `B${p.k}: scene che contano <= 7, tetto del PO 11/10 (${p.nette}, totali ${p.scene})`);
 }
-if (perPartita.length >= 2) ok(perPartita[0].rMed != null && perPartita[1].rMed != null && perPartita[0].rMed > perPartita[1].rMed + 0.5, `B: l'eroe favorito ha un ritmo piu' alto dello sfavorito (${perPartita[0].rMed && perPartita[0].rMed.toFixed(2)} vs ${perPartita[1].rMed && perPartita[1].rMed.toFixed(2)})`);
 const media = perPartita.reduce((a, p) => a + p.nette, 0) / Math.max(1, perPartita.length);
 console.log('media scene che contano', media.toFixed(2));
 if (errori.length) { console.log('\nOCCASIONI DINAMICHE: FALLITO (' + errori.length + ')' + (RED ? ' — atteso col rosso' : '')); process.exit(1); }
