@@ -113,3 +113,9 @@ spenta o se è il difetto visto in partita (808 h4). Le altre tre scene non hann
 ## Cosa resta aperto
 Prossimo: il cross «palla perfetta» che deve arrivare al compagno alla sua altezza e finire in una conclusione vista.
 Da rifilmare: 3 (fallo senza contatto).
+
+## Pezzo 4 — i gesti da fermo tengono i piedi (segnalazione PO 16/12 «si muovono sul posto senza senso»)
+Misura a tappeto (misura-1022-posto.mjs, 7 tipi di highlight, corpi accesi): nessun corpo va avanti e indietro senza motivo (radice che oscilla 0,9% in lettura, 3,2% nell'esito) e nessuna corsa sul posto (ferma-455: 0,0%). Il movimento «sul posto» che si vede e' dei PIEDI che scivolano mentre il corpo e' fermo: peggiore il gesto di disperazione dell'eroe dopo il tiro sbagliato (clip `miss`, scivola 87,5%) e la sua coda (91,8%).
+Correzione (src/12, `_passi469`): durante il gesto `miss` e la sua dissolvenza la regola dei passi del giro 469 resta accesa (piedi piantati, passo se serve). Rosso `__CPM_NO_G1022C`.
+Guardiano `npm run piedi-1022` (famiglia tiro, verde contro rosso sulle stesse scene): rosso scivola 66,7%, verde 16,7% (soglie: rosso >= 50%, verde <= 0,6 x rosso). ferma-455 resta verde (scivola a radice ferma 17,7% → 15,7%). Foto non fatte: il difetto e' un movimento, i numeri sono per piede-fotogramma.
+Aperto: le cerimonie e le altre scene 3D fuori dagli highlight non sono in questa misura (guardiano comune del giro 1029).
