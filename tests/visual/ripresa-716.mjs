@@ -12,21 +12,20 @@
      Meno del minimo: NON GIUDICATO = rosso.
    Uso: node ripresa-716.mjs · CPM_SOLO=verde|rosso · CPM_GIRI=6 (si ferma appena ha 3 casi) */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, forceSituation, sleep } from './lib/harness.mjs';
-const MINP = process.env.CPM_INTERVALLO ? 44 : 3; /* [giro 1045] CPM_INTERVALLO=1: si parte al 44' per provocare le scene a cavallo dell'intervallo */
+const MINP = process.env.CPM_INTERVALLO ? 36 : 3; /* [giro 1045] CPM_INTERVALLO=1: si parte al 44' per provocare le scene a cavallo dell'intervallo */
 const SOLO = process.env.CPM_SOLO || '', GIRI = +(process.env.CPM_GIRI || 6), MIN = 3;
 async function braccio(b, port, flags, nome) {
   const ctx = await b.newContext({ viewport: { width: 800, height: 450 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const errori = []; page.on('pageerror', e => errori.push(String(e.message).slice(0, 160)));
   await page.addInitScript((fl) => { window.__CPM_GLB = false; window.__CPM_REC = true; (fl || '').split(',').filter(Boolean).forEach(f => { window[f] = 1; }); }, flags);
   await openMatch(page, port, { name: nome, skipLoadAll: true });
-  if (MINP > 3) { /* [giro 1045] fino al 44' le scene che si aprono da sole si risolvono e si chiudono: senza, la partita resta ferma in hl_* (misurato: clock a 15' dopo 20 minuti) */
-    const t0 = Date.now(); let ultimo = -1;
-    while (Date.now() - t0 < 1500000) { await sleep(700);
-      const s = await page.evaluate(() => { const ph = window.__CPM_PHASE && window.__CPM_PHASE(); const ck = ((window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0) | 0);
-        if (ph === 'hl_choose') { try { window.__CPM_RESOLVE(0); } catch (e) {} }
-        if (ph === 'hl_result') { const b = document.querySelector('[data-cpm="continua-hl-v2"]') || document.querySelector('[data-cpm="esito"]'); if (b) b.click(); }
-        return { ph, ck }; });
-      ultimo = s.ck; if (s.ph === 'playing' && s.ck >= MINP) break; if (s.ph === 'ended' || s.ph === 'ceremony') break; }
+  if (MINP > 3) { /* [giro 1045] fino al minuto di partenza la partita si gioca da sola (autoplay come match-full): senza, ferma in hl_* (misurato su Actions: clock a 3-9' dopo 26 minuti) */
+    await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 1045, policy: 'seeded', tickMs: 300 }));
+    const t0 = Date.now();
+    while (Date.now() - t0 < 1500000) { await sleep(500);
+      const s = await page.evaluate(() => ({ ph: window.__CPM_PHASE && window.__CPM_PHASE(), ck: ((window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0) | 0) }));
+      if (s.ph === 'playing' && s.ck >= MINP) break; if (s.ph === 'ended' || s.ph === 'ceremony') break; }
+    await page.evaluate(() => window.__CPM_AUTOPLAY(false)); await sleep(1500);
   } else
   await page.waitForFunction((m) => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing' && ((window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0) | 0) >= m, MINP, { timeout: 1200000 }).catch(() => {});
   console.log(`[${nome}] partenza al minuto ${await page.evaluate(() => (window.__CPM_CLOCK ? window.__CPM_CLOCK() : -1))}`);

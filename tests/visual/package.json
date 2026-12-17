@@ -1256,7 +1256,7 @@
     "angolo-653": "node angolo-653.mjs",
     "fine-698": "node fine-698.mjs",
     "ripresa-716": "node ripresa-716.mjs",
-    "ripresa-1045": "CPM_INTERVALLO=1 CPM_GIRI=6 node ripresa-716.mjs",
+    "ripresa-1045": "CPM_INTERVALLO=1 CPM_GIRI=5 node ripresa-716.mjs",
     "ripresa-background": "node ripresa-background.mjs",
     "misura-salvataggio": "node misura-salvataggio.mjs",
     "corpi-657": "node corpi-657.mjs",
