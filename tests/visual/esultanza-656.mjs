@@ -21,7 +21,17 @@ const SCATTI = [-0.4, 0.1, 0.25, 0.4, 0.6, 0.9, 1.3, 1.8];
 if (FOTO) fs.mkdirSync('out/foto-656', { recursive: true });
 const med = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
+/* [giro 1040] UNA PAGINA NUOVA PER OGNI ESULTANZA (regola 7.483 «una pagina stanca non e' il gioco»). MISURATO (sonda e656, 4 corse):
+   la prima esultanza della pagina non e' mai coperta (0 su 4), la seconda e la terza si' (fino al 24% dei fotogrammi): un avversario
+   della scena forzata PRIMA, ancora in viaggio, attraversa la linea camera-eroe fra 1,2 e 2,3 s. Sul banco lo stacco fra due scene e'
+   spento, nel gioco no. Soglie invariate. */
 async function braccio(rosso) {
+  const ris = [], errors = [];
+  for (const pick of CASI) { const r = await braccio1(rosso, pick); ris.push(...r.ris); errors.push(...r.errors); }
+  return { ris, errors };
+}
+async function braccio1(rosso, solo) {
+  const CASI1 = [solo];
   const page = await b.newPage({ viewport: { width: 412, height: 600 } }); await installCdnRoutes(page);
   await page.addInitScript(([r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'day'; window.__CPM_G637W = {}; window.__CPM_G651W = {}; window.__CPM_G656W = {}; if (r) window.__CPM_NO_G656 = 1; }, [rosso]);
   const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 140)));
@@ -31,7 +41,7 @@ async function braccio(rosso) {
   await page.evaluate(() => { const g = window.goalContext; window.goalContext = c => { const r = g(c); return r && r.tier !== 'OWN_GOAL' ? { ...r, heat: 3, tier: 'MATCH_WINNER' } : r; };
     const o = window.pickCelebration; window.pickCelebration = (c, opt) => { const id = window.__G656_PICK; return (id && (window.CELEBRATIONS || []).find(y => y.id === id)) || o(c, opt); }; });
   const ris = [];
-  for (const pick of CASI) {
+  for (const pick of CASI1) {
     if (gi < 0) break;
     await page.evaluate(([g, p]) => { window.__CPM_G637W = {}; window.__CPM_G651W = {}; window.__CPM_G656W = {}; window.__G656_PICK = p; window.__CPM_CELEB = null; window.__CPM_CELDONE84 = 0; window.__CPM_FORCED_MODE = true; window.__CPM_FORCE_SIT(g, true); }, [gi, pick]);
     await sleep(700);
