@@ -7946,7 +7946,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                E' la geometria in cui il difetto D3 di __CPM_NO_G103D (z che converge a 2,2 e respinta a u 0,72 dovunque sia il pallone) si
                vede: col gioco corretto la z converge a 3,2 e la respinta aspetta il contatto. Fuori da cpmtest non esiste. Testimone
                window.__CPM_G145W {n fotogrammi, scene}. */
-            if(_gk95&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_G145GEO){try{const _o145=(+window.__CPM_G145GEO>1)?+window.__CPM_G145GEO:20;
+            /* [giro 1051 PO-1254] la geometria di prova non si applica a un portiere gia' in tuffo (sul cross il tuffo parte all'incornata, giro 5.83 IA-3):
+               il tuffo lo riportava indietro a ogni fotogramma e il pallone inseguiva un punto in cui il portiere non c'era (misurato: pallone a y 62,
+               portiere a y 40). Con __CPM_NO_G1051 si torna a com'era. */
+            if(_gk95&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_G145GEO&&(window.__CPM_NO_G1051||!(oppActType&&oppMesh===_gk95&&sr.current._g145z==null))){try{const _o145=(+window.__CPM_G145GEO>1)?+window.__CPM_G145GEO:20;
               if(sr.current._g145z==null||hlPostArcT<(sr.current._g145t||0)){sr.current._g145z=clamp(ball.position.z+(ball.position.z>=0?-1:1)*_o145,-24,24);const _W=(window.__CPM_G145W=window.__CPM_G145W||{n:0,scene:0});_W.scene++;}
               sr.current._g145t=hlPostArcT;_gk95.position.z=sr.current._g145z;window.__CPM_G145W.n++;}catch(_e145){}}
             /* [giro 710 PO-922 «il piu' delle volte la parata del portiere non e' evidente», rosso __CPM_NO_G710, guardiano parata-710]
@@ -11407,7 +11410,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         __w266c('G');
         sr.current._fr295=(sr.current._fr295|0)+1;/* [giro 295 PO-518] contatore di fotogramma: chi ha gia' guidato il portiere in QUESTO fotogramma */
         for(let i=0;i<_players.length&&!P.ceremony&&!P.shootout;i++){const t=_tg[i],pp=_players[i];if(!t||!pp||!t.gk)continue;if(oppActType&&pp.mesh===oppMesh)continue;/* [7.2.0] portieri fermi ai pali durante la premiazione */
-          const gm=pp.mesh;const _gx=G2X(clamp(t.x,2,98)),_gz=G2Z(clamp(t.y,2,98));
+          const gm=pp.mesh;
+          /* [giro 1051 PO-1254, SOLO SONDE ?cpmtest=1] la geometria di prova del giro 145 (__CPM_G145GEO) mette il portiere di lato al pallone
+             per il volo del tiro parato del compagno, ma questo ciclo lo riportava al suo punto nello stesso fotogramma: misurato (highlight-95
+             s12/7 «Cross basso teso», __CPM_GKB95) il portiere restava a 22-30 u dal punto su cui convergeva il pallone, e contatto-103 era rosso
+             per un portiere che non era li'. Finche' la geometria di prova tiene il portiere, il ciclo non lo guida. Fuori da cpmtest non esiste. */
+          if(_CPM_TEST&&gm===awayGkMesh&&sr.current._g145z!=null&&hlPostArcType==="assist_shot"&&typeof window!=='undefined'&&window.__CPM_G145GEO&&!window.__CPM_NO_G1051){gm.position.z=sr.current._g145z;gm._ctz=gm.position.z;gm._vz=0;continue;}const _gx=G2X(clamp(t.x,2,98)),_gz=G2Z(clamp(t.y,2,98));
           // 5.49.10: il PORTIERE è freezato come gli altri all'avvio dell'highlight — SNAP in posizione poi FERMO durante la fase di lettura,
           //   in attesa dei 2 eventi (conclusione movimenti eroe + scelta). La posa di pronto resta applicata. Sotto cpmtest il freeze è off (gate).
           if(_doSnap){gm.position.x=_gx;gm.position.z=_gz;gm._ctx=_gx;gm._ctz=_gz;gm._vx=0;gm._vz=0;gm._px=_gx;gm._pz=_gz;if(gm===awayGkMesh)sr.current._snap265=1;gm._gd295=sr.current._fr295;}
