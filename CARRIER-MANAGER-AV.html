@@ -8948,10 +8948,61 @@ function allinea853(p){try{
     if(importante853(m))pend={sn,wk:m.week||p.week||1,opp:m.opponent||"",hs:m.homeScore,as:m.awayScore,g:m.goals|0,a:m.assists|0,r:+m.rating||6,won:!!m.won,drew:!!m.drew,cup:!!m.cup,euro:!!m.euro};});
   if(s.pop!=null&&pop!==s.pop){const d=Math.round(n*(pop-s.pop)*0.004*(pop>s.pop?_sat853(n,pop):1));n+=d;if(d)ult.push({sn,wk:p.week||1,d,t:pop>s.pop?"Se ne parla: la tua popolarita' sale":"Periodo opaco: la popolarita' cala"});}
   if(s.club&&cid&&s.club!==cid){const d=Math.round(n*(0.04+Math.max(0,cP-(+s.clubP||0))/250)*_sat853(n,pop));n+=d;ult.push({sn,wk:p.week||1,d,t:"Trasferimento a "+((p.club&&(p.club.n||p.club.name))||"un club nuovo")});}
+  /* [giro 1059 · PO-1252] il saluto ai tifosi: quando il club cambia, davanti c'e' l'istantanea del club di prima (s.up) e il post di addio nasce da li' */
+  const _g=_g1059()&&s.club&&cid&&s.club!==cid&&s.up&&s.up.cid===s.club;
+  let addio=null;if(_g){addio=addio1059(p,s.up,n);if(addio){n+=addio.d;ult.push({sn,wk:p.week||1,d:addio.d,t:"Saluto ai tifosi di "+addio.club});}}
+  const up=istantanea1059(p,cid,s.up);
   n=Math.max(100,Math.round(n));
-  if(p.social&&s.n===n&&s.sn===sn&&(s.visti|0)===mh.length&&s.pop===pop&&s.club===cid&&s.pend===pend)return p;
-  return{...p,social:{...s,n,sn,visti:mh.length,pop,club:cid,clubP:cP,pend,ult:[...ult.reverse(),...(s.ult||[])].slice(0,5),post:s.post||[]}};
+  if(p.social&&s.n===n&&s.sn===sn&&(s.visti|0)===mh.length&&s.pop===pop&&s.club===cid&&s.pend===pend&&(!_g1059()||JSON.stringify(s.up)===JSON.stringify(up)))return p;
+  return{...p,social:{...s,n,sn,visti:mh.length,pop,club:cid,clubP:cP,pend,...(_g1059()?{up}:{}),ult:[...ult.reverse(),...(s.ult||[])].slice(0,5),post:addio?[addio.post,...(s.post||[])].slice(0,5):(s.post||[])},
+    ...(addio?{log:[`📣 Saluto ai tifosi di ${addio.club}: +${fmtSeguaci853(addio.d)} seguaci.`,...(p.log||[])].slice(0,60)}:{})};
 }catch(e){return p;}}
+/* [giro 1059 · PO-1252 «Post di arrivederci ai tifosi quando lascio una squadra»] il saluto riusa il feed del giro 853: nessun sistema
+   nuovo, nessun effetto su morale, fiducia o impulsi (solo il contatore dei seguaci, in piccolo). Un solo punto d'ingresso: allinea853
+   tiene l'ISTANTANEA del club (nome, stagione d'arrivo, ultima stagione vista, scadenza, svincolo, lista cessioni, giovanili, prestito) e,
+   quando il club cambia, il post nasce da quella del club che lasci. Il motivo si legge dallo stato: giovanili (salto in prima squadra) ·
+   fine prestito · prestito · scadenza (contratto finito o svincolato) · cessione (eri in lista) · passaggio. Il testo dipende da club,
+   anni, trofei (player.trophies col nome del club) e motivo; seedato (hashStr), nessun nome reale. Rosso __CPM_NO_G1059 = nessun saluto. */
+function _g1059(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1059);}
+function istantanea1059(p,cid,prev){
+  const c=(p&&p.club)||{},sn=(p&&p.season)||1,stesso=!!(prev&&prev.cid===cid);
+  let da=stesso&&prev.da?prev.da:0;
+  if(!da){/* club nuovo (o salvataggio vecchio): arrivo = questa stagione; per un salvataggio vecchio si risale la storia dello stesso club */
+    da=sn;if(!prev){const nm=c.n||c.name||"",h=(p.history||[]).filter(x=>x&&x.club===nm).map(x=>+x.season||0).filter(Boolean);if(h.length)da=Math.min(da,...h);}}
+  return{cid,cn:c.n||c.name||"",cm:c.name||c.n||"",da,sl:sn,sc:(p.contract&&+p.contract.expiresAtSeason)||0,ex:!!p.contractExpired,tl:!!p.transferListed,cu:!!(c.isU18||(p.proStatus||"u18")!=="pro"),ln:!!p.loan};}
+function motivo1059(old,p){
+  if(old.cu)return"giovanili";
+  if(old.ln&&!p.loan)return"finePrestito";
+  if(p.loan&&!old.ln)return"prestito";
+  if(old.ex||(old.sc&&(p.season||1)>old.sc))return"scadenza";
+  if(old.tl)return"cessione";
+  return"passaggio";}
+const ADDIO1059={
+  passaggio:["Dopo {A} a {club} è arrivato il momento di una nuova sfida. Grazie a tutti, vi porto nel cuore.{T}","Lascio {club} dopo {A}. Non è un addio freddo: qui ho imparato tanto.{T} Grazie, tifosi.","Ci sono scelte che fanno male. Dopo {A} saluto {club} e la sua gente.{T}"],
+  cessione:["Il club ha deciso di cedermi e io rispetto la scelta. Dopo {A} a {club} resta la gratitudine per voi.{T}","Si chiude il capitolo {club}: {A} di sacrifici e di sorrisi. Grazie per il calore, sempre.{T}","Non è stata una mia scelta, ma vi ringrazio per {A} insieme a {club}.{T}"],
+  scadenza:["Il contratto è finito e le strade si separano. {A} a {club}: grazie di tutto, tifosi.{T}","Finisce qui con {club} dopo {A}. Me ne vado a testa alta, grazie per ogni coro.{T}","Il tempo a {club} è scaduto, ma i ricordi restano. Grazie per il tempo passato insieme ({A}).{T}"],
+  prestito:["Parto in prestito, ma non è un addio: {club} resta casa mia. Ci rivediamo presto.{T}","Vado a farmi le ossa altrove. Dopo {A} a {club} prometto di tornare più forte.{T}"],
+  finePrestito:["Il prestito è finito: grazie a {club} e ai suoi tifosi per questo tempo insieme ({A}).{T}","Si torna indietro, ma i giorni a {club} non li dimentico. Grazie di cuore!{T}"],
+  giovanili:["Salgo in prima squadra: dopo {A} con {club} è il giorno del grande salto. Grazie a chi mi ha cresciuto.{T}","Il settore giovanile resta la mia prima casa. {A} con {club}: grazie a tutti, da qui si parte.{T}"]};
+const COMM1059={
+  passaggio:["Grazie di tutto, sei stato uno di noi ❤️","Peccato, ti avremmo voluto ancora qui","In bocca al lupo per la nuova avventura 👏","Non ti dimentichiamo, torna a trovarci","La curva ti saluta, qualunque maglia indosserai","Ci mancherai in campo e fuori"],
+  cessione:["Il club non doveva lasciarti andare","Decisioni che non capiremo mai... grazie comunque","Hai dato tutto, nessuno può dirti niente","Ti aspettiamo da avversario, ma col rispetto di sempre","Grazie per ogni partita 👏","Che peccato, eri uno di noi"],
+  scadenza:["Finisce un ciclo, grazie di cuore","Rispetto per come te ne vai, a testa alta","Il rinnovo non è arrivato, che peccato","Grazie per le giornate belle e per quelle difficili","La porta di casa resta aperta 🚪","In bocca al lupo!"],
+  prestito:["Torna presto, ti aspettiamo!","Fatti le ossa e poi rientra più forte 💪","Il tuo posto qui non lo prende nessuno","Buona fortuna, la curva ti segue anche da lontano","Vai e spacca tutto!","Ci vediamo a fine stagione"],
+  finePrestito:["Grazie per averci regalato questa stagione","Eri uno di noi, anche se solo per un po'","Torna a trovarci quando vuoi","È stato un piacere averti qui 👏","Ti seguiremo da lontano","Con te in campo si sognava"],
+  giovanili:["Il vivaio è orgoglioso di te 👏","Dalle giovanili alla prima squadra, che storia!","Fai vedere a tutti chi sei","Ti ricordiamo ragazzino, ora sei un professionista","Orgoglio puro ❤️","Non montarti la testa, ma goditela!"]};
+function anni1059(old,p){const a=Math.max(1,((old.sl||p.season||1)-(old.da||old.sl||1))+1);return a===1?"un anno":a+" anni";}
+function trofei1059(old,p){const nn=[old.cn,old.cm].filter(Boolean);return(p.trophies||[]).filter(t=>t&&nn.includes(t.club)&&!t.isNational&&(+t.season||0)>=(old.da||0)).length;}
+function addio1059(p,old,n){try{
+  const mot=motivo1059(old,p),club=old.cm||old.cn||"il club",A=anni1059(old,p),nt=trofei1059(old,p);
+  const T=nt===0?"":nt===1?" Un trofeo vinto insieme.":" "+nt+" trofei vinti insieme.";
+  const seed=(p.name||"")+"|"+(p.season||1)+"|"+(p.week||1)+"|"+old.cid+"|"+mot+"|addio1059";
+  const lista=ADDIO1059[mot]||ADDIO1059.passaggio,txt=lista[hashStr(seed)%lista.length].replace(/\{club\}/g,club).replace(/\{A\}/g,A).replace(/\{T\}/g,T);
+  const pool=COMM1059[mot]||COMM1059.passaggio,comm=[],usati={};
+  for(let i=0;comm.length<3&&i<20;i++){const k=hashStr(seed+"|c"+i)%pool.length;if(usati[k])continue;usati[k]=1;comm.push({u:UTENTI853[hashStr(seed+"|u"+i)%UTENTI853.length],t:pool[k]});}
+  const pop=clamp(+p.popularity||20,0,100),d=Math.max(5,Math.round(n*0.004*_sat853(n,pop)*(1+Math.min(nt,3)*0.25)));
+  return{club,d,post:{sn:p.season||1,wk:p.week||1,tono:"addio",mot,club,anni:A,tr:nt,txt,comm,d}};
+}catch(e){return null;}}
 /* il post da scrivere: solo per la partita importante piu' recente, e solo per tre settimane */
 function postAperto853(p){const s=p&&p.social,q=s&&s.pend;if(!_g853()||!q)return null;if(q.sn!==(p.season||1)||(p.week||1)-q.wk>3)return null;return q;}
 const TONI853={
@@ -68277,7 +68328,13 @@ function SocialProfilo853({player,setPlayer}){
         <button data-tono853="salta" onClick={()=>setPlayer(p=>saltaPost853(p))} style={{minHeight:44,padding:"8px 10px",borderRadius:RAD.sm,border:"1px solid "+TINTE.bordo,background:"transparent",color:TINTE.sec,cursor:"pointer",fontSize:FS.small}}>Non pubblico niente</button>
       </div>
     </div>}
-    {post&&<div data-cpm="ultimo-post853" style={riq}>
+    {post&&post.tono==="addio"&&<div data-cpm="post-addio1059" style={riq}>{/* [giro 1059 · PO-1252] il saluto ai tifosi del club che hai lasciato */}
+      <span style={{fontSize:FS.small,color:TINTE.sec}}>📣 Il tuo saluto ai tifosi · {post.club} · St. {post.sn}, sett. {post.wk}</span>
+      <span style={{fontSize:FS.body,color:TINTE.testo}}>«{post.txt}»</span>
+      {(post.comm||[]).map((c,i)=>(<span key={i} style={{fontSize:FS.small,color:TINTE.sec,overflowWrap:"anywhere"}}><b style={{color:TINTE.testo,fontWeight:FW.semibold}}>@{c.u}</b> {c.t}</span>))}
+      <span className="cpm-num" style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.verde}}>{segno(post.d)} seguaci</span>
+    </div>}
+    {post&&post.tono!=="addio"&&<div data-cpm="ultimo-post853" style={riq}>
       <span style={{fontSize:FS.small,color:TINTE.sec}}>{(TONI853[post.tono]||{}).e} Il tuo ultimo post · {(TONI853[post.tono]||{}).l} · St. {post.sn}, sett. {post.wk}</span>
       <span style={{fontSize:FS.body,color:TINTE.testo}}>«{post.txt}»</span>
       {(post.comm||[]).map((c,i)=>(<span key={i} style={{fontSize:FS.small,color:TINTE.sec,overflowWrap:"anywhere"}}><b style={{color:TINTE.testo,fontWeight:FW.semibold}}>@{c.u}</b> {c.t}</span>))}
@@ -68650,7 +68707,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   _TP235.c=_g235()?((player&&player.club&&player.club.c)||null):null;/* [giro 235 · PO-458] il colore del tasto principale: quello del club del giocatore (src/11, tasto235) */
   /* [giro 853 · PO-956] i seguaci si allineano allo stato a ogni cambio di partite, popolarita' o club: un solo punto, i tre
      percorsi della settimana (giocata, simulata, avanzata) passano tutti da qui. allinea853 e' idempotente. */
-  useEffect(()=>{setPlayer(p=>allinea853(p));},[player.matchHistory,player.popularity,player.club,player.season]);
+  useEffect(()=>{setPlayer(p=>allinea853(p));},[player.matchHistory,player.popularity,player.club,player.season,player.contractExpired,player.transferListed,player.loan]);/* [giro 1059] scadenza, lista cessioni e prestito entrano nell'istantanea del saluto */
   const _pk853=(player.social&&player.social.pend)?(player.social.pend.sn+"|"+player.social.pend.wk+"|"+player.social.pend.opp):"";
   useEffect(()=>{if(_pk853&&_g853())notify("📱 Partita importante: nel Profilo puoi scrivere un post per i tuoi seguaci.",TINTE.blu);},[_pk853]);
   /* [giro 985 · PO-1098] avviso a W22: la cessione del senatore aspetta che tu apra il riquadro (src/09 avviso985). Un solo punto: i tre percorsi della settimana cambiano `week`. */
