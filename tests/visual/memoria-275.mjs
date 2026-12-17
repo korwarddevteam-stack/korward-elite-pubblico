@@ -126,7 +126,8 @@ for (let g = 0; g < PARTITE; g++) {
   if (CARRIERA && process.env.CPM_VIAHOOK275 && g + 2 === PARTITE) { /* [giro 1038] il punto pulito vale solo con la partita montata: fase 'playing' e almeno una tela. Se siamo ancora sulla scheda prepartita, si preme Gioca (con gli agganci ancora accesi) fino a montarla. */
     for (let k = 0; k < 12; k++) { const st = await page.evaluate(() => ({ fase: window.__CPM_PHASE && window.__CPM_PHASE(), canvas: document.querySelectorAll('canvas').length }));
       console.log('DIAG1235 prima-rimozione', k, JSON.stringify(st)); if (st.fase === 'playing' && st.canvas > 0) break;
-      await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null); const x = bs.find(b => /^\W*(Gioca|Calcio d.inizio|Inizia|Entra in campo|Vai alla partita)/i.test((b.textContent || '').trim())); if (x) x.click(); });
+      console.log('DIAG1235 bottoni', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null).map(b => (b.textContent || '').trim().slice(0, 28)).slice(0, 14))));
+      await page.evaluate(s => { try { window.__CPM_AUTOPLAY(true, { seed: s, policy: 'seeded', tickMs: 300 }); } catch (e) {} }, 555 + g * 99); /* l'autoplay porta da solo la scheda prepartita e le formazioni fino al gioco */
       await sleep(4000); }
     await sleep(2000); }
   if (process.env.CPM_VIAHOOK275 && g + 2 === PARTITE) { /* [giro rallentamenti] solo all'avvio dell'ULTIMA partita: tolti gli agganci l'autoplay non c'e' piu' (con CPM_PARTITE275=3 la sonda moriva alla 2ª) */ /* tutti gli agganci di collaudo window.__CPM* (funzioni E oggetti): quello che resta e' produzione */
