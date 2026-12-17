@@ -36,7 +36,12 @@ async function braccio(b, port, flags, nome) {
     const R = await page.evaluate(() => window.__CPM_R716 || []);
     const p = R.find(x => !x.ang) || null;
     console.log(`[${nome}]   giro ${g + 1} · fasi ${fasi.join('>')} · scena pronta ${p ? (p.rinv ? 'rinviata' : 'NON rinviata') + ' (' + p.min + "')" : 'no'} · ripresa ${rip ? 'scritta (fase ' + rip.ph + ')' : 'non scritta'} · scena nuova ${apre != null ? 'aperta ' + (apre.rip ? 'dopo la ripresa' : 'PRIMA della ripresa') : 'no'}`);
-    if (p) casi.push({ rinv: !!p.rinv, apreSenzaRip: apre != null && !apre.rip });
+    /* [giro 1040] una scena pronta a cavallo dell'intervallo (44'-46') non si giudica qui: al 45' il motore riparte col calcio d'inizio del
+       secondo tempo (registro: turn «secondo-tempo»), non con la ripresa dopo la scena che il testimone __CPM_RIP202 scrive. Misurato in CI
+       e sul banco (giro 3: pronta al 45', rinviata, scena al 46' senza RIP202). Dichiarato e segnalato come voce nuova; il giro conta come
+       non giudicato e se ne gioca un altro (fino a CPM_GIRI). */
+    if (p && p.min >= 44 && p.min <= 46) console.log(`[${nome}]   ⚪ giro ${g + 1}: scena pronta al ${p.min}' a cavallo dell'intervallo, non giudicata`);
+    else if (p) casi.push({ rinv: !!p.rinv, apreSenzaRip: apre != null && !apre.rip });
     await page.evaluate(() => { window.__CPM_APRI653 = 0; });
     if (/^hl_/.test(await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()))) { await page.evaluate(() => { window.__CPM_FORCED_MODE = true; }); }
   }

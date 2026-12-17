@@ -19,7 +19,11 @@ import { derivaBigMatch } from './big-match-deriva.mjs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 
 /* [giro 733 PO-881] la derivazione del salvataggio vive in big-match-deriva.mjs: la usa anche festa-537 (scenario «b:N») */
-const deriva = derivaBigMatch;
+/* [giro 1040] GIORNATA 38 (FC Berlin Nord, prestigio 62, in casa) invece della 37 (FC Werkstadt, 89, fuori). MISURATO (CI 49914800959 e banco):
+   contro Werkstadt nessuna vittoria in 12 partite (semi A 1-6, B 1,3,4,8,2,5: 4 pari, 8 sconfitte), quindi festa e big win mai esercitati
+   («non giudicata» = rosso). Le regole del peso non cambiano: alla 38 corsa al titolo +3 (2 punti dalla vetta, una partita da giocare) e
+   finale di stagione +3 danno ancora mw 7, col rivale +2 mw 9. */
+const deriva = (sc, n) => derivaBigMatch(sc, n, 38);
 
 const SCENARI = [{ id: 'A', atteso: 7 }, { id: 'B', atteso: 9 }];
 /* semi per scenario (nome «… B<n>» + pilota automatico n): si gioca finche' esce una VITTORIA, perche' festa e big win vivono solo li'.

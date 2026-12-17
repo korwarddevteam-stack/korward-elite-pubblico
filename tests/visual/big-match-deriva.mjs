@@ -7,10 +7,10 @@
    Torna { S (chiavi di localStorage), opp (id dell'avversario della giornata 37) }. Nessun file nuovo da tenere allineato. */
 import fs from 'node:fs';
 const base = JSON.parse(fs.readFileSync(new URL('./fixtures/save-c177-s5w20.json', import.meta.url)));
-const GIORNATA = 37;
+const GIORNATA_STD = 37;/* [giro 1040] big-match-684 passa 38 (vedi li') */
 
 /* deriva il salvataggio: tutte le giornate prima della 37 giocate (risultati simulati), classifica allineata alle partite giocate */
-export function derivaBigMatch(scenario, n) {
+export function derivaBigMatch(scenario, n, GIORNATA = GIORNATA_STD) {
   const S = JSON.parse(JSON.stringify(base)); const v = JSON.parse(S['cpm-v3']); const pl = v.player;
   pl.name = pl.name + ' B' + n; pl.week = GIORNATA; pl.weekLived = false;
   let gioc = 0;

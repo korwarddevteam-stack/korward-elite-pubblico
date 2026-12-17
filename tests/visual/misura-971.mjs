@@ -20,6 +20,12 @@ export async function misura971(b, port, rosso, foto) {
     await attendiPronta(page);
     await page.waitForFunction(() => { const D = window.__CPM_R481_DBG; return D && D.S && D.S.sc && D.S.sc.id === 'stretching' && D.uomini.length; }, null, { timeout: 60000 }).catch(() => {});
     await sleep(3000);
+    /* [giro 1040] la suola si misura DENTRO una tenuta: ogni esercizio entra in 0,9 s ed esce in 0,6 s ogni 6 s di scena (src/16, ritardo
+       per corpo fino a 0,7 s), e nell'entrata/uscita il piede d'appoggio cambia davvero. Prima si misuravano 60 fotogrammi dopo 3 s di
+       PARETE: sul runner lento (CPU contesa) la finestra cavalcava il cambio di lato → «piede d'appoggio 0,097-0,115» (rosso stabile in CI,
+       riprodotto identico partendo la misura a t 0,2: e' il piede SINISTRO della clip di base, 0,115 prima dell'esercizio, che scende a 0,098 quando la posa entra; nella tenuta resta 0,097-0,098). Ora si aspetta l'inizio di una tenuta sull'orologio della scena (testimone __CPM_ST971.t) e la
+       suola conta solo i fotogrammi con t mod 6 in [1,6 · 5,3]. Nel rosso (__CPM_NO_G971) il testimone non c'e': misura come prima. */
+    await page.waitForFunction(() => { const s = window.__CPM_ST971; if (!s) return true; const g = s.t % 6; return g >= 1.6 && g <= 2.6; }, null, { timeout: 120000, polling: 50 }).catch(() => {});
     const m = await page.evaluate(() => new Promise(res => {
       const D = window.__CPM_R481_DBG; if (!D || !D.S.sc || D.S.sc.id !== 'stretching') return res(null); const T = THREE; const v = new T.Vector3(), w = new T.Vector3();
       const vis = D.uomini.filter(u => u.av.visible);
@@ -27,7 +33,9 @@ export async function misura971(b, port, rosso, foto) {
       const acc = vis.map(() => ({ gin: 0, mano: 9, suolaMin: 9, suolaMax: -9, es: {} }));
       let n = 0; const N = 60;
       const ang = (a, b, c) => { const x = a.clone().sub(b).normalize(), y = c.clone().sub(b).normalize(); return Math.acos(Math.max(-1, Math.min(1, x.dot(y)))) * 180 / Math.PI; };
+      let nTen = 0, uscita = false; const t00 = window.__CPM_ST971 ? window.__CPM_ST971.t : null;
       const passo = () => {
+        const st = window.__CPM_ST971; const tenuta = !uscita && (!st || t00 == null || (st.t - t00 < 3.6 && (st.t % 6) >= 1.6 && (st.t % 6) <= 5.3)); if (!tenuta && st) uscita = true; if (tenuta) nTen++;
         vis.forEach((u, i) => { const B = ossa[i]; u.av.updateMatrixWorld(true); const a = acc[i];
           for (const s of ['l', 'r']) { if (!B['thigh_' + s] || !B['calf_' + s] || !B['foot_' + s]) continue;
             const t = B['thigh_' + s].getWorldPosition(new T.Vector3()), c = B['calf_' + s].getWorldPosition(new T.Vector3()), f = B['foot_' + s].getWorldPosition(new T.Vector3());
@@ -35,10 +43,10 @@ export async function misura971(b, port, rosso, foto) {
           for (const s of ['l', 'r']) { const o = s === 'l' ? 'r' : 'l'; if (!B['hand_' + s] || !B['upperarm_' + o]) continue;
             const alt = u.av.userData.alt489 || 1.8; a.mano = Math.min(a.mano, B['hand_' + s].getWorldPosition(v).distanceTo(B['upperarm_' + o].getWorldPosition(w)) / alt); }
           const yl = B.foot_l ? B.foot_l.getWorldPosition(v).y : 9, yr = B.foot_r ? B.foot_r.getWorldPosition(w).y : 9; const ym = Math.min(yl, yr);
-          a.suolaMin = Math.min(a.suolaMin, ym); a.suolaMax = Math.max(a.suolaMax, ym);
+          if (tenuta) { a.suolaMin = Math.min(a.suolaMin, ym); a.suolaMax = Math.max(a.suolaMax, ym); }
           const e = u.av.userData.es971; if (e) a.es[e] = 1; });
         if (++n < N) requestAnimationFrame(passo); else res({ scena: D.S.sc.id, corpi: vis.map((u, i) => ({ chi: (u.o && (u.o.nome || u.o.ruolo || ('n' + u.o.slot))) || '?', clip: u.cur && u.cur.getClip ? u.cur.getClip().name : '-',
-          gin: +acc[i].gin.toFixed(0), mano: +acc[i].mano.toFixed(3), suola: [+acc[i].suolaMin.toFixed(3), +acc[i].suolaMax.toFixed(3)], es: Object.keys(acc[i].es) })), st: window.__CPM_ST971 || null });
+          gin: +acc[i].gin.toFixed(0), mano: +acc[i].mano.toFixed(3), suola: [+acc[i].suolaMin.toFixed(3), +acc[i].suolaMax.toFixed(3)], es: Object.keys(acc[i].es) })), st: window.__CPM_ST971 || null, nTen });
       };
       requestAnimationFrame(passo); }));
     await page.evaluate(INIETTA146);

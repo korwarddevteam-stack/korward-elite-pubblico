@@ -170,12 +170,12 @@ const PERCORSI = [
   { nome: 'Europa eliminazione diretta (prompt)', tipo: 'prompt', md: 'euro' },
   { nome: 'Nazionale amichevole (prompt → convocazione)', tipo: 'prompt', md: 'national' },
   { nome: 'Primavera U18 (prompt)', tipo: 'prompt', md: null, u18: true, fischio: true },
-  { nome: 'Coppa delle Nazioni (tasto della home)', tipo: 'home', patch: s => NC(s) },
-  { nome: 'Coppa delle Nazioni (lobby)', tipo: 'lobby', patch: s => NC(s) },
+  { nome: 'Coppa delle Nazioni (tasto della home)', tipo: 'home', patch: s => NC(s), estate: true },
+  { nome: 'Coppa delle Nazioni (lobby)', tipo: 'lobby', patch: s => NC(s), estate: true },
   { nome: 'Europeo qualificazioni (tasto della home)', tipo: 'home', patch: () => EM('Europeo', 'qualificazioni') },
-  { nome: 'Mondiale gironi (tasto della home)', tipo: 'home', patch: () => EM('Mondiale', 'group'), fischio: true },
-  { nome: 'Mondiale gironi (lobby)', tipo: 'lobby', patch: () => EM('Mondiale', 'group') },
-  { nome: 'Mondiale eliminazione diretta (tasto della home)', tipo: 'home', patch: () => EM('Mondiale', 'quarti', { koPhase: 'quarti', koOpponent: 'Germania' }) },
+  { nome: 'Mondiale gironi (tasto della home)', tipo: 'home', patch: () => EM('Mondiale', 'group'), fischio: true, estate: true },
+  { nome: 'Mondiale gironi (lobby)', tipo: 'lobby', patch: () => EM('Mondiale', 'group'), estate: true },
+  { nome: 'Mondiale eliminazione diretta (tasto della home)', tipo: 'home', patch: () => EM('Mondiale', 'quarti', { koPhase: 'quarti', koOpponent: 'Germania' }), estate: true },
   { nome: 'provino (creazione)', tipo: 'provino', fischio: true },
 ];
 
@@ -197,9 +197,13 @@ async function percorso(P, rosso) {
       const CAL0 = await A.page.evaluate(() => window.__CPM_CAREER.snapshot().calendar || []);
       const s0 = await A.page.evaluate(() => window.__CPM_CAREER.snapshot());
       if (P.u18) { await A.page.evaluate(() => window.__CPM_CAREER.patch({ proStatus: 'u18' })); await sleep(400); }
+      /* [giro 1040] dal giro 723 (PO-961) Coppa delle Nazioni, gironi e fase finale di Europeo/Mondiale si giocano in ESTATE (W.39):
+         in una settimana di lega il torneo e' «in attesa» e il tasto della home/lobby apre la gara del CLUB (misurato: «Mondiale gironi»
+         giocava FC Koln, euroMondiale.groupMatchIdx restava 0 → «registrata false»). Questi percorsi si mettono alla W.39. */
+      const WT = P.estate ? 39 : A.W;
       if (P.tipo === 'prompt') r = await daPrompt(A.page, A.W, P.md, fuori, CAL0);
-      else if (P.tipo === 'home') r = await daHome(A.page, A.W, P.patch(s0), fuori);
-      else r = await daLobby(A.page, A.W, P.patch(s0), fuori);
+      else if (P.tipo === 'home') r = await daHome(A.page, WT, P.patch(s0), fuori);
+      else r = await daLobby(A.page, WT, P.patch(s0), fuori);
       const n0 = (s0.matchHistory || []).length;
       registrata = P.u18 ? (p => p.evaluate((n0) => ((JSON.parse(localStorage.getItem('cpm-v3') || '{}').player || {}).matchHistory || []).length > n0, n0))
         : (p => p.evaluate(() => { const e = (JSON.parse(localStorage.getItem('cpm-v3') || '{}').player || {}).euroMondiale; return !!e && (e.groupMatchIdx | 0) >= 1; }));
