@@ -75,12 +75,18 @@ const srgb2lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v 
 function Lstar(r, g, b) { const Y = 0.2126 * srgb2lin(r) + 0.7152 * srgb2lin(g) + 0.0722 * srgb2lin(b); return Y > 0.008856 ? 116 * Math.cbrt(Y) - 16 : 903.3 * Y; }
 
 /* analisi di uno scatto */
-export function analizza(s, DL = 15) {
+/* [giro 1040 · PO-1239] RITARATA SUI DUE BRACCI: dal giro 526 la pelle del volto e' piu' chiara (cotture e resa dei giri successivi) e la
+   fascia del braccio rosso (__CPM_NO_G414), ancora ben visibile nella foto (riga bianca sottile sul bordo della calotta), sta solo +12/+13
+   L* sopra la mediana della pelle: con «chiaro» a +15 e confine largo il 3% del viso la sonda la diluiva e non la vedeva piu'
+   (rosso 2,7 punti, verde 0,8: misura cieca). Misurato su 78 primi piani per braccio, notte e giorno: «chiaro» a +10 e confine all'1,5%
+   del viso (la fascia e' larga ~1-2%) → verde max 0,4-0,5 punti, rosso max 14,5-14,7 con 6 scatti oltre 5. La soglia del guardiano
+   (nessuno scatto verde oltre 5 punti) NON cambia. Prima: DL 15, R 3%. */
+export function analizza(s, DL = 10, RF = 0.015) {
   const { W, H } = s; const V = Buffer.from(s.viso, 'base64'), Lb = Buffer.from(s.lab, 'base64'); const n = W * H;
   const cls = new Uint8Array(n); /* 0 fondo/corpo · 1 capelli · 2 pelle */
   let x0 = W, x1 = 0, y0 = H, y1 = 0;
   for (let i = 0; i < n; i++) { const r = Lb[i * 4], g = Lb[i * 4 + 1], b = Lb[i * 4 + 2]; if (r > 160 && g < 90 && b < 90) cls[i] = 1; else if (g > 160 && r < 90 && b < 90) cls[i] = 2; if (cls[i]) { const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
-  const lato = Math.max(1, Math.min(x1 - x0, y1 - y0)); const R = Math.max(2, Math.round(lato * 0.03));
+  const lato = Math.max(1, Math.min(x1 - x0, y1 - y0)); const R = Math.max(2, Math.round(lato * RF));
   /* distanza (scacchiera) dai capelli, due passate */
   const INF = 1e9, d = new Float32Array(n).fill(INF); for (let i = 0; i < n; i++) if (cls[i] === 1) d[i] = 0;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; let v = d[i]; if (x > 0) v = Math.min(v, d[i - 1] + 1); if (y > 0) { v = Math.min(v, d[i - W] + 1); if (x > 0) v = Math.min(v, d[i - W - 1] + 1); if (x < W - 1) v = Math.min(v, d[i - W + 1] + 1); } d[i] = v; }
