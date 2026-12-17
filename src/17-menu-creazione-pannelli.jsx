@@ -3430,7 +3430,13 @@ function SocialProfilo853({player,setPlayer}){
         <button data-tono853="salta" onClick={()=>setPlayer(p=>saltaPost853(p))} style={{minHeight:44,padding:"8px 10px",borderRadius:RAD.sm,border:"1px solid "+TINTE.bordo,background:"transparent",color:TINTE.sec,cursor:"pointer",fontSize:FS.small}}>Non pubblico niente</button>
       </div>
     </div>}
-    {post&&<div data-cpm="ultimo-post853" style={riq}>
+    {post&&post.tono==="addio"&&<div data-cpm="post-addio1059" style={riq}>{/* [giro 1059 · PO-1252] il saluto ai tifosi del club che hai lasciato */}
+      <span style={{fontSize:FS.small,color:TINTE.sec}}>📣 Il tuo saluto ai tifosi · {post.club} · St. {post.sn}, sett. {post.wk}</span>
+      <span style={{fontSize:FS.body,color:TINTE.testo}}>«{post.txt}»</span>
+      {(post.comm||[]).map((c,i)=>(<span key={i} style={{fontSize:FS.small,color:TINTE.sec,overflowWrap:"anywhere"}}><b style={{color:TINTE.testo,fontWeight:FW.semibold}}>@{c.u}</b> {c.t}</span>))}
+      <span className="cpm-num" style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.verde}}>{segno(post.d)} seguaci</span>
+    </div>}
+    {post&&post.tono!=="addio"&&<div data-cpm="ultimo-post853" style={riq}>
       <span style={{fontSize:FS.small,color:TINTE.sec}}>{(TONI853[post.tono]||{}).e} Il tuo ultimo post · {(TONI853[post.tono]||{}).l} · St. {post.sn}, sett. {post.wk}</span>
       <span style={{fontSize:FS.body,color:TINTE.testo}}>«{post.txt}»</span>
       {(post.comm||[]).map((c,i)=>(<span key={i} style={{fontSize:FS.small,color:TINTE.sec,overflowWrap:"anywhere"}}><b style={{color:TINTE.testo,fontWeight:FW.semibold}}>@{c.u}</b> {c.t}</span>))}
