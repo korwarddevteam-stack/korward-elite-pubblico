@@ -2649,6 +2649,6 @@ Domanda: «Il treno di controllo notturno oggi è spento dopo il trasloco. Lo ri
 ## 17/12 — Stop fino a lunedì 21/12 ore 13:00 (Roma)
 Antonio: «ok terminiamo i 6+1 lavori e poi fermiamoci fino a lunedì alle 13:00 se possibile»
 - Si finiscono e si uniscono solo i giri già in corsa (1051, 1056, 1057, 1058, 1059, 1030/1033 e il pezzo volti PO-1253). Nessuna voce nuova, nessun giro nuovo.
-- Spento: workflow `treno-notte-330.yml` (cron notturno, workflow_run, custode), disabilitato via API (`disabled_manually`). Lunedì si riaccende con `PUT .../actions/workflows/treno-notte-330.yml/enable`.
+- Treno notturno (`treno-notte-330.yml`): Antonio 17/12 10:20 «magari fallo girare solo stanotte» → acceso solo per la notte 17-18/12, poi spento via API (`PUT .../disable`) la mattina del 18/12 dopo le 06:00 UTC. Lunedì 21/12 13:00 si riaccende con `PUT .../enable`.
 - Resta spento il rilascio automatico (RILASCIO-AUTO.json attivo=false).
 - Lunedì 21/12 13:00: riaccendere il treno notturno; le 28 idee parcheggiate (PO-381…447) si propongono ad Antonio una per una; PO-1175 (richiesta produzione Play) resta di Antonio.
