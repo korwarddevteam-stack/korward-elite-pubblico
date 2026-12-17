@@ -123,6 +123,12 @@ for (let g = 0; g < PARTITE; g++) {
         let k = 0; const nomi = []; for (const key of Object.getOwnPropertyNames(window)) { if (std.has(key) || !new RegExp(re).test(key)) continue; try { window[key] = null; delete window[key]; k++; nomi.push(key); } catch (e) {} } return { k, nomi: nomi.filter(x => !/^__CPM_/.test(x)).slice(0, 80) }; }, re);
       console.log('tolte', tag, n.k, JSON.stringify(n.nomi)); T.push(await tappa(`avvio-2-senza-${tag}`)); }
   }
+  if (CARRIERA && process.env.CPM_VIAHOOK275 && g + 2 === PARTITE) { /* [giro 1038] il punto pulito vale solo con la partita montata: fase 'playing' e almeno una tela. Se siamo ancora sulla scheda prepartita, si preme Gioca (con gli agganci ancora accesi) fino a montarla. */
+    for (let k = 0; k < 12; k++) { const st = await page.evaluate(() => ({ fase: window.__CPM_PHASE && window.__CPM_PHASE(), canvas: document.querySelectorAll('canvas').length }));
+      console.log('DIAG1235 prima-rimozione', k, JSON.stringify(st)); if (st.fase === 'playing' && st.canvas > 0) break;
+      await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null); const x = bs.find(b => /^\W*(Gioca|Calcio d.inizio|Inizia|Entra in campo|Vai alla partita)/i.test((b.textContent || '').trim())); if (x) x.click(); });
+      await sleep(4000); }
+    await sleep(2000); }
   if (process.env.CPM_VIAHOOK275 && g + 2 === PARTITE) { /* [giro rallentamenti] solo all'avvio dell'ULTIMA partita: tolti gli agganci l'autoplay non c'e' piu' (con CPM_PARTITE275=3 la sonda moriva alla 2ª) */ /* tutti gli agganci di collaudo window.__CPM* (funzioni E oggetti): quello che resta e' produzione */
     const n = await page.evaluate(() => { let k = 0; for (const key of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(key)) { try { window[key] = null; delete window[key]; k++; } catch (e) {} } return k; });
     console.log('agganci __CPM* tolti', n);
