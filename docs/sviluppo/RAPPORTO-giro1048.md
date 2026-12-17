@@ -63,3 +63,32 @@ Non girati qui: gate 14/14, catena grafica completa, partita-vera (il treno su A
 
 - Mani e dita: non toccate da questo giro (nessun corpo cambiato).
 - Stili arena (vetro) e borgo (pensilina) non ridisegnati: se vuoi, sono il pezzo successivo.
+
+---
+
+## Pezzo 2 — pensilina del borgo e tubo di vetro dell'arena (richiesta del coordinatore 17/12 08:37: «il tunnel in generale»)
+
+**Prima (foto `foto-giro1048/tunnel-borgo-arena-prima-dopo.jpg`):** nel borgo una lastra verde piatta sopra due pilastri e un
+architrave pieni nel colore del club (con un club bianconero: un blocco scuro); nell'arena due lastre di plexiglas quasi invisibili
+(opacità 0,18), un tetto piatto scuro e una fascia chiara.
+
+**Dopo (src/11):**
+- `_pensilina1048`: pensilina a sbalzo in policarbonato traslucido tinta col club, telaio d'acciaio a tre travi, trave di bordo nel
+  colore del club con LED, due mensole a ginocchio ancorate alla tribuna, LED sotto il bordo e due faretti. Tutto sopra 3,3 (il varco
+  davanti alla bocca arriva a 2,6). Portale in pietra chiara con zoccolo scuro e riga del club sull'architrave (stessa sagoma dei
+  pilastri di prima, stesse etichette).
+- `_vetro1048`: vetrata con montanti d'acciaio ogni ~1,4 (7 campate), traversi a terra e in alto, fascia nel colore del club
+  all'altezza degli occhi, volta di vetro con centine, due linee LED all'imposta, luce in chiave, portale del club col bordo a LED.
+- Testimone `__CPM_T1048` comune (`stile` soffietto/vetro/pensilina); maxX/maxZ contano solo i pezzi che scendono sotto 2,6.
+- Stesso rosso `__CPM_NO_G1048` (tornano tutti e tre i tunnel di prima).
+
+**Misure:** vetro 36 pezzi, largo 3,16, alto 3,60, facce interne 2,93, niente oltre la bocca; pensilina 13 pezzi, nessuno sotto 2,6,
+alta 3,84.
+
+**Controlli sulla versione finale (pezzo 1 + 2):** `tunnel-1048` verde 5 stadi (comunale, moderno_it, sudamericano, borgo, arena) + rosso
+visto 5/5 · `tunnel-285` verde + rosso (198 s) · `tunnel-304` verde 8/8 + rosso 7/8 (409 s) · `tunnel-529` verde + rosso (218 s) ·
+`tunnel-411` verde 6 giri + rosso (441 s) · `tunnel-485` verde 10 scenari + rosso 4/4 (755 s) · `tunnel-245` verde 20 stadi + rossi 245 e
+255 visti (918 s) · `memoria-938` verde, 309 MB alla 3ª partita (1083 s). Non girati: gate 14/14, catena grafica, partita-vera.
+
+**Aperto:** lo stile `cemento` (bocca nella faccia della tribuna, senza tratto coperto) ha solo il portale del giro 46 e il corridoio del
+giro 411: non toccato.

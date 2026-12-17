@@ -1506,9 +1506,15 @@ function _grad1048(geo,lo,hi){/* colore per vertice dall'altezza: lo in basso, h
   geo.setAttribute('color',new THREE.BufferAttribute(c,3));return geo;}
 function _volta1048(r,len,s,seg){/* mezza volta ribassata: asse lungo z, base a y 0, apice a r*s */
   const g=new THREE.CylinderGeometry(r,r,len,seg||16,1,true,Math.PI/2,Math.PI);g.rotateX(Math.PI/2);g.scale(1,s,1);return g;}
-function _tunnel1048(o){const {scene,tx,fz,mz,L,w,h,homeHex,frM}=o;const out={moduli:0,mesh:0,maxX:0,maxY:0,maxZ:-1e9,minIn:1e9};
-  const add=(m,tag)=>{if(tag)m.userData.ost245=tag;m.userData.t1048=1;scene.add(m);out.mesh++;m.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(m);
-    out.maxX=Math.max(out.maxX,Math.abs(bb.max.x-tx),Math.abs(bb.min.x-tx));out.maxY=Math.max(out.maxY,bb.max.y);out.maxZ=Math.max(out.maxZ,bb.max.z);return m;};
+function _out1048(stile){return {stile,moduli:0,mesh:0,maxX:0,maxY:0,maxZ:-1e9,minIn:1e9};}
+/* registra un pezzo (mesh o gruppo) nella scena e nel testimone: maxX/maxZ contano SOLO i pezzi che scendono sotto 2,6 (corpi, varco di
+   tunnel-285, uscita della sostituzione di tunnel-304); maxY conta tutto */
+function _add1048(out,scene,tx){return (m,tag)=>{if(tag)m.userData.ost245=tag;m.userData.t1048=1;scene.add(m);m.updateMatrixWorld(true);const bb=new THREE.Box3();
+  m.traverse(c=>{if(!c.isMesh)return;out.mesh++;bb.setFromObject(c);out.maxY=Math.max(out.maxY,bb.max.y);
+    if(bb.min.y<2.6){out.maxX=Math.max(out.maxX,Math.abs(bb.max.x-tx),Math.abs(bb.min.x-tx));out.maxZ=Math.max(out.maxZ,bb.max.z);}});return m;};}
+function _fine1048(out,mz){out.maxZ=out.maxZ>-1e8?+out.maxZ.toFixed(3):null;out.maxX=+out.maxX.toFixed(3);out.maxY=+out.maxY.toFixed(3);out.minIn=out.minIn<1e8?+out.minIn.toFixed(3):null;out.mz=mz;
+  try{if(typeof window!=='undefined')window.__CPM_T1048=out;}catch(_e){}return out;}
+function _tunnel1048(o){const {scene,tx,fz,mz,L,w,h,homeHex,frM}=o;const out=_out1048('soffietto');const add=_add1048(out,scene,tx);
   const shM=new THREE.MeshLambertMaterial({color:0xb8bdc5,vertexColors:true,side:THREE.DoubleSide});
   const plM=new THREE.MeshLambertMaterial({color:0x33373e}),ribM=new THREE.MeshLambertMaterial({color:0x6b717a});
   const hc=new THREE.Color(homeHex),ledM=new THREE.MeshBasicMaterial({color:hc.clone().lerp(new THREE.Color(0xffffff),0.55)});
@@ -1534,9 +1540,55 @@ function _tunnel1048(o){const {scene,tx,fz,mz,L,w,h,homeHex,frM}=o;const out={mo
     const le=new THREE.Mesh(new THREE.BoxGeometry(0.03,h-0.25,0.06),ledM);le.position.set(tx+sd*(xF-0.08-0.015),(h-0.25)/2+0.12,mz-0.05);add(le);});
   const ar=new THREE.Mesh(_volta1048(R_MAX,0.32,S),frM);ar.position.set(tx,h,pz);add(ar);
   const al=new THREE.Mesh(_volta1048(xF-0.06,0.06,S,20),ledM);al.position.set(tx,h-0.02,mz-0.05);add(al);
-  out.maxZ=+out.maxZ.toFixed(3);out.maxX=+out.maxX.toFixed(3);out.maxY=+out.maxY.toFixed(3);out.minIn=+out.minIn.toFixed(3);out.mz=mz;
-  try{if(typeof window!=='undefined')window.__CPM_T1048=out;}catch(_e){}
-  return out;}
+  return _fine1048(out,mz);}
+/* [giro 1048, pezzo 2 — richiesta del coordinatore 17/12 08:37: «la richiesta di Antonio riguardava il tunnel in generale»]
+   IL TUBO DI VETRO DELL'ARENA. Prima: due lastre di plexiglas quasi invisibili (opacita' 0,18), un tetto piatto scuro e una fascia chiara.
+   Ora: vetrata con montanti d'acciaio ogni ~1,4, traverso a terra e in alto, fascia satinata nel colore del club all'altezza degli occhi
+   (come le vetrofanie vere), volta di vetro con le centine, due linee LED lungo l'imposta della volta, luce in chiave dentro e il portale
+   nel colore del club col bordo a LED. Stessi vincoli del soffietto (pezzi bassi entro ±3,16 e mai oltre la bocca, facce interne >= 2,90). */
+function _vetro1048(o){const {scene,tx,fz,mz,L,w,h,homeHex,frM}=o;const out=_out1048('vetro');const add=_add1048(out,scene,tx);
+  const hc=new THREE.Color(homeHex),W2=w/2;
+  const glM=new THREE.MeshLambertMaterial({color:0xcfe6f5,transparent:true,opacity:0.26,side:THREE.DoubleSide,depthWrite:false});
+  const mulM=new THREE.MeshLambertMaterial({color:0x4c535d}),satM=new THREE.MeshLambertMaterial({color:hc.clone().lerp(new THREE.Color(0xffffff),0.35)});
+  const ledM=new THREE.MeshBasicMaterial({color:hc.clone().lerp(new THREE.Color(0xffffff),0.55)}),lightM=new THREE.MeshBasicMaterial({color:0xfff0d2});
+  const R0=W2+0.06,RP=W2+0.16,S=0.6/RP,zc=fz+L/2,n=Math.max(3,Math.round(L/1.4));
+  const gg=new THREE.BoxGeometry(0.06,h,L),rlg=new THREE.BoxGeometry(0.14,0.18,L),rtg=new THREE.BoxGeometry(0.14,0.12,L),sg=new THREE.BoxGeometry(0.07,0.12,L),
+    lg=new THREE.BoxGeometry(0.04,0.04,L),mg=new THREE.BoxGeometry(0.12,h,0.1);
+  [-1,1].forEach(sd=>{
+    const gl=new THREE.Mesh(gg,glM);gl.position.set(tx+sd*W2,h/2,zc);add(gl,'tunnel-parete');
+    const rl=new THREE.Mesh(rlg,mulM);rl.position.set(tx+sd*(W2+0.01),0.09,zc);add(rl,'tunnel-parete');
+    const rt=new THREE.Mesh(rtg,mulM);rt.position.set(tx+sd*(W2+0.01),h-0.06,zc);add(rt,'tunnel-parete');
+    const st=new THREE.Mesh(sg,satM);st.position.set(tx+sd*W2,1.15,zc);add(st);
+    const le=new THREE.Mesh(lg,ledM);le.position.set(tx+sd*(W2+0.05),h+0.03,zc);add(le);
+    for(let i=1;i<n;i++){const m=new THREE.Mesh(mg,mulM);m.position.set(tx+sd*(W2+0.02),h/2,fz+L*i/n);add(m,'tunnel-parete');}});
+  out.minIn=W2-0.07;
+  add((()=>{const m=new THREE.Mesh(_volta1048(R0,L,S,18),glM);m.position.set(tx,h,zc);return m;})());
+  const cg=_volta1048(R0+0.03,0.08,S,14);for(let i=1;i<n;i++){const m=new THREE.Mesh(cg,mulM);m.position.set(tx,h,fz+L*i/n);add(m);}
+  add((()=>{const m=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.03,L*0.9),lightM);m.position.set(tx,h+R0*S-0.06,zc);return m;})());
+  const pz=mz-0.16,pg=new THREE.BoxGeometry(0.18,h,0.32);
+  [-1,1].forEach(sd=>{const p=new THREE.Mesh(pg,frM);p.position.set(tx+sd*(W2+0.07),h/2,pz);add(p,'tunnel-pilastro');
+    const le=new THREE.Mesh(new THREE.BoxGeometry(0.03,h-0.25,0.06),ledM);le.position.set(tx+sd*(W2-0.035),(h-0.25)/2+0.12,mz-0.05);add(le);});
+  add((()=>{const m=new THREE.Mesh(_volta1048(RP,0.32,S),frM);m.position.set(tx,h,pz);return m;})());
+  add((()=>{const m=new THREE.Mesh(_volta1048(W2-0.02,0.06,S,20),ledM);m.position.set(tx,h-0.02,mz-0.05);return m;})());
+  out.moduli=n;return _fine1048(out,mz);}
+/* [giro 1048, pezzo 2] LA PENSILINA DEL BORGO. Prima: una lastra verde piatta inclinata. Ora una pensilina a sbalzo: lastra di
+   policarbonato traslucido tinta col colore del club, telaio d'acciaio con tre travi, trave di bordo nel colore del club, due mensole
+   a ginocchio ancorate alla tribuna, LED sotto e sul bordo, due faretti. Tutto sopra 3,3: il varco davanti alla bocca (fino a 2,6) resta libero. */
+function _pensilina1048(o){const {scene,tx,fz,w,h,homeHex,frM}=o;const out=_out1048('pensilina');const add=_add1048(out,scene,tx);
+  const hc=new THREE.Color(homeHex),W2=w/2,D=2.4,WW=w+1.2;
+  const pcM=new THREE.MeshLambertMaterial({color:hc.clone().lerp(new THREE.Color(0xc9d6dc),0.6),transparent:true,opacity:0.82,side:THREE.DoubleSide,depthWrite:false});
+  const stM=new THREE.MeshLambertMaterial({color:0x5a6069}),ledM=new THREE.MeshBasicMaterial({color:hc.clone().lerp(new THREE.Color(0xffffff),0.55)}),lightM=new THREE.MeshBasicMaterial({color:0xfff0d2});
+  const g=new THREE.Group();g.position.set(tx,h+0.45,fz+0.02);g.rotation.x=-0.1;
+  const M=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m;};
+  M(new THREE.BoxGeometry(WW,0.04,D),pcM,0,0,D/2);
+  M(new THREE.BoxGeometry(WW+0.1,0.28,0.14),frM,0,0,D);M(new THREE.BoxGeometry(WW+0.12,0.04,0.02),ledM,0,0.04,D+0.08);
+  const sb=new THREE.BoxGeometry(0.1,0.16,D);[-1,0,1].forEach(k=>M(sb,stM,k*(WW/2-0.05),-0.06,D/2));
+  M(new THREE.BoxGeometry(WW-0.2,0.03,0.05),ledM,0,-0.11,D-0.1);
+  const dl=new THREE.BoxGeometry(0.26,0.02,0.26);[-1,1].forEach(k=>M(dl,lightM,k*1.1,-0.03,D*0.5));
+  /* mensole a ginocchio sotto la lastra: dalla tribuna (0,5 sotto) a 1 m di sbalzo; piastre d'ancoraggio */
+  const by=0.5,bz=1.0,bl=Math.hypot(by,bz),bg=new THREE.BoxGeometry(0.07,bl,0.07),ag=new THREE.BoxGeometry(0.16,0.7,0.06);
+  [-1,1].forEach(k=>{const t=M(bg,stM,k*(WW/2-0.05),-0.08-by/2,bz/2+0.03);t.rotation.x=Math.atan2(bz,by);M(ag,stM,k*(WW/2-0.05),-0.3,0.03);});
+  add(g);return _fine1048(out,fz);}
 function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   // Scale by prestige: XL(>88) / LG(>72) / MD(>55) / SM(<55)
   const p=typeof stadCfg==="number"?stadCfg:stadCfg.prestige||65;
@@ -2336,15 +2388,21 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     const _frM=new THREE.MeshLambertMaterial({color:new THREE.Color(homeHex)});
     const _inM=new THREE.MeshBasicMaterial({color:0x07080c});
     if(!_v411){const mouth=new THREE.Mesh(new THREE.PlaneGeometry(_w-0.6,_h-0.3),_inM);mouth.position.set(_tx,(_h-0.3)/2,_fz+0.12);/* davanti allo striscione della competizione (+0,06), che altrimenti tappa la bocca */scene.add(mouth);}
-    [-1,1].forEach(sd=>{const pl=new THREE.Mesh(new THREE.BoxGeometry(0.45,_h,0.5),_frM);pl.position.set(_tx+sd*(_w/2-0.1),_h/2,_fz+0.2);pl.userData.ost245='tunnel-pilastro';scene.add(pl);});
-    const lin=new THREE.Mesh(new THREE.BoxGeometry(_w+0.4,0.5,0.55),_frM);lin.position.set(_tx,_h+0.2,_fz+0.2);scene.add(lin);
+    /* [giro 1048, pezzo 2] nel borgo il portale e' in pietra chiara con la riga del club sull'architrave (prima: due pilastri e un
+       architrave pieni nel colore del club, un blocco scuro sotto la pensilina). Rosso __CPM_NO_G1048. */
+    const _pb1048=K46==="borgo"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1048),_pM=_pb1048?new THREE.MeshLambertMaterial({color:0x9a9388}):_frM;
+    [-1,1].forEach(sd=>{const pl=new THREE.Mesh(new THREE.BoxGeometry(0.45,_h,0.5),_pM);pl.position.set(_tx+sd*(_w/2-0.1),_h/2,_fz+0.2);pl.userData.ost245='tunnel-pilastro';scene.add(pl);});
+    const lin=new THREE.Mesh(new THREE.BoxGeometry(_w+0.4,0.5,0.55),_pM);lin.position.set(_tx,_h+0.2,_fz+0.2);scene.add(lin);
+    if(_pb1048){const rg=new THREE.Mesh(new THREE.BoxGeometry(_w+0.42,0.12,0.02),_frM);rg.position.set(_tx,_h+0.2,_fz+0.48);scene.add(rg);
+      [-1,1].forEach(sd=>{const zc=new THREE.Mesh(new THREE.BoxGeometry(0.47,0.35,0.52),new THREE.MeshLambertMaterial({color:0x6d675e}));zc.position.set(_tx+sd*(_w/2-0.1),0.175,_fz+0.2);zc.userData.ost245='tunnel-pilastro';scene.add(zc);});}
     let _stile="cemento";
-    if(K46==="borgo"){_stile="pensilina";
+    if(K46==="borgo"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1048)){_stile="pensilina";_pensilina1048({scene,tx:_tx,fz:_fz,w:_w,h:_h,homeHex,frM:_frM});}
+    else if(K46==="borgo"){_stile="pensilina";
       const can=new THREE.Mesh(new THREE.BoxGeometry(_w+1.2,0.14,2.4),new THREE.MeshLambertMaterial({color:0x2f5a36}));can.position.set(_tx,_h+0.5,_fz+1.1);can.rotation.x=-0.12;scene.add(can);}
     else if(_L>0.6){
       const _isA=K46==="arena";_stile=_isA?"vetro":"telescopico";
-      const _g1048=!_isA&&!(typeof window!=='undefined'&&window.__CPM_NO_G1048);
-      if(_g1048){_tunnel1048({scene,tx:_tx,fz:_fz,mz:_mz,L:_L,w:_w,h:_h,homeHex,frM:_frM});}
+      const _g1048=!(typeof window!=='undefined'&&window.__CPM_NO_G1048);
+      if(_g1048){(_isA?_vetro1048:_tunnel1048)({scene,tx:_tx,fz:_fz,mz:_mz,L:_L,w:_w,h:_h,homeHex,frM:_frM});}
       else{
       const wM=_isA?_plexiM:new THREE.MeshLambertMaterial({color:0x2a2f38});
       [-1,1].forEach(sd=>{const w=new THREE.Mesh(new THREE.BoxGeometry(0.16,_h,_L),wM);w.position.set(_tx+sd*_w/2,_h/2,_fz+_L/2);w.userData.ost245='tunnel-parete';scene.add(w);});
