@@ -2,6 +2,9 @@ name: Collaudo giro 1042 (partita-vera + career-critical)
 # [giro 1042, PO-1244] Collaudo di produzione sulle ultime versioni. Solo a mano, sola lettura. Esiti nei log dei job.
 on:
   workflow_dispatch:
+  push:
+    branches: [claude/project-thread-m3p7ix]
+    paths: [".github/workflows/collaudo-1042.yml"]
 permissions:
   contents: read
 jobs:
