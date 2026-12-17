@@ -6,7 +6,7 @@
    VERDE:
      V1 prima partita: «⚽ Gioca» della Home → pre-partita (fase matchday) con «Torna alla home» (= il vecchio «Non ora»), MAI la finestra;
         scelta «Gioca la partita» → il salvataggio ricorda «intera»;
-     V2 seconda partita: «⚽ Gioca» → Formazioni direttamente (modo ricordato applicato), mai la finestra; «← Indietro» → pre-partita con
+     V2 seconda partita: «⚽ Gioca» → pre-partita (giro 1027: mai saltata), mai la finestra; la pre-partita ha
         «Gioca solo i momenti salienti» e «Salta formazioni e ingresso» (il modo si cambia da li'); scelta «Salta» → salvato «salta»;
      V3 «Simula» della Home → la settimana avanza, mai la finestra, nessuna partita aperta;
      V4 non convocato (gancio di collaudo __CPM_CD229): «⚽ Gioca» → la settimana si simula, mai la finestra (testimone az non_convocato);
@@ -70,17 +70,16 @@ async function braccioVerde() {
   /* V2 */
   await aHome(A.page, false); await arma(A.page);
   const g2 = await clic(A.page, 'button', '^⚽ Gioca');
-  const fo2 = g2 && await aspettaFase(A.page, ['formations']);
-  await sleep(1000);
-  const ind = fo2 && await clic(A.page, '[data-cpm="indietro294"]', null);
-  const pp2 = ind && await aspettaFase(A.page, ['matchday']);
+  /* [giro 1040] dal giro 1027 (PO-1216, «la pre-partita non si salta MAI quando decidi di giocare») anche la seconda partita apre la
+     pre-partita: il modo si cambia da li'. Prima: Formazioni dirette e «← Indietro» alla pre-partita (giro 903, ora solo col rosso 1027). */
+  const pp2 = g2 && await aspettaFase(A.page, ['matchday']); const fo2 = false, ind = null;
   await sleep(800);
   const tasti2 = await A.page.evaluate(() => [...document.querySelectorAll('[data-cpm="prepartita23"] button')].map(b => (b.textContent || '').trim().slice(0, 40))).catch(() => []);
   const f2 = await vista(A.page);
   const sal = await clic(A.page, '[data-cpm="salta-336"]', null);
   const k2 = sal && await finoAlCalcio(A.page);
   await sleep(1500); const s2 = await snap(A.page);
-  ck('V2 seconda partita: dritti alle Formazioni, il modo si cambia da li\'', g2 && fo2 && f2 === 0 && pp2 && tasti2.some(t => /^Gioca solo i momenti salienti/.test(t)) && tasti2.some(t => /^Salta formazioni/.test(t)) && k2 && s2 && s2.modo === 'salta', `finestra vista ${f2} · formazioni ${fo2} · indietro ${ind} → pre-partita ${pp2} · tasti ${J(tasti2)} · salvato ${J(s2)}`);
+  ck('V2 seconda partita: pre-partita (giro 1027), il modo si cambia da li\'', g2 && f2 === 0 && pp2 && tasti2.some(t => /^Gioca solo i momenti salienti/.test(t)) && tasti2.some(t => /^Salta formazioni/.test(t)) && k2 && s2 && s2.modo === 'salta', `finestra vista ${f2} · formazioni ${fo2} · indietro ${ind} → pre-partita ${pp2} · tasti ${J(tasti2)} · salvato ${J(s2)}`);
   /* V3 */
   await aHome(A.page, false); await arma(A.page);
   const w3 = await snap(A.page);
