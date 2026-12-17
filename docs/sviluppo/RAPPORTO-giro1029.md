@@ -319,3 +319,11 @@ Il censimento accetta ora `CPM_DSF`, `CPM_FLAGS` e `CPM_SUF` (foto a DSF 2 e bra
 - **Guardiano:** `capelli-parata-1029` ora giudica parata, spogliatoio e presentazione (A materiali, B ≤1024 sui corpi visibili, C nessuna 2048 sulla scheda, D errori). Verde 3/3, rosso 3/3.
 - **Foto prima/dopo** (412, DSF 2, 9 s): stessa resa a occhio. In project-files `giri/giro1029/spogliatoio-capelli-1024-prima-dopo.jpg` e `presentazione-capelli-1024-prima-dopo.jpg`.
 - **Non regressione:** volti-1029 verde. `spogliatoio-1026` ha il braccio ROSSO che non vede il difetto («capitano 0 cm»), identico sulla base a52fd7d: preesistente, non da questo pezzo.
+
+## Chiusura del giro — luci e ombre (coordinatore 17/12: «se non c'è più niente da fare, scrivilo con le misure»)
+
+- **Ombre di contatto:** presenti in tutte le scene con persone. `_ombre1029` in presentazione, galà, bordocampo, serata, ufficio, infermeria, firma; dischi morbidi `_ombraMorbida1029` in impegni (spot/ospedale/scuola), autografi, ritiro; ombre proprie in spogliatoio (una per corpo), pullman d'arrivo (sotto il mezzo) e parata (tetto del pullman). Nessuna scena con persone senza ombra.
+- **Mappe d'ombra in tempo reale:** spente ovunque (`shadowMap` false nel censimento) per scelta: su telefono costano un secondo disegno della scena per ogni luce; le ombre di contatto danno l'appoggio a terra a costo quasi nullo.
+- **Foto di controllo** (412x915, tutte le scene): nessuna scena buia o senza luce. Due falsi allarmi chiariti con misura: autografi nera a 9 s sul banco = velo dei volti (si apre fra 9 e 14 s sul banco, `msMax` 9.022 ms, sotto il tetto di 10 s; sul telefono è più veloce); pullman nero a 9 s = dissolvenza di fine scena voluta (`TEMPI1020.fermo`). Chiome del bordocampo: la foto vecchia era precedente al pezzo 17, quella nuova è morbida (confronto col rosso `__CPM_NO_G1029T`).
+- **Sonda:** `censimento-scene-1029.mjs` accetta `CPM_FOTO` (secondi delle foto) e registra lo stato del velo.
+- **Restano fuori, con motivo:** autografi 11 Mpx di trame 512 per corpo (servirebbe un atlante condiviso: lavoro grosso con rischio sui volti); cranio e pieghe dei bimbi dal modello adulto (serve un modello nuovo con licenza); ritiro non si monta dal banco (si verifica dal percorso vero, già fatto); braccio rosso di `spogliatoio-1026` cieco, preesistente.
