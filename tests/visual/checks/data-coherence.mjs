@@ -21,9 +21,13 @@ export default {
     const tmpMd = path.join(tmpDir, 'report.md');
     // patcha i 3 path hardcoded (/home/user/...) verso file locali
     let src = fs.readFileSync(harness, 'utf8');
-    src = src.replace(/const HTML=['"][^'"]+['"];/, `const HTML=${JSON.stringify(path.join(ROOT, 'CARRIER-MANAGER-AV.html'))};`)
+    /* [giro 1042] dal giro 1033 la suite risolve l'HTML da __dirname (const HTML=require('path').resolve(...)): la copia sta in out/_analytic, quindi senza questa sostituzione cercava out/CARRIER-MANAGER-AV.html e il check cadeva. Si sostituisce la riga intera, in entrambe le forme. */
+    src = src.replace(/const HTML=[^\n]*;/, `const HTML=${JSON.stringify(path.join(ROOT, 'CARRIER-MANAGER-AV.html'))};`)
              .replace(/'\/home\/user\/Carrier-manager-\/docs\/SITUATIONS_VALIDATION_REPORT\.md'/g, JSON.stringify(tmpMd))
-             .replace(/'\/home\/user\/Carrier-manager-\/docs\/situations_validation\.json'/g, JSON.stringify(tmpJson));
+             .replace(/'\/home\/user\/Carrier-manager-\/docs\/situations_validation\.json'/g, JSON.stringify(tmpJson))
+             /* [giro 1042] le due scritture dal giro 1033 sono require('path').resolve(__dirname,'..','docs')+'/NOME': si portano sui file temporanei (la copia vive in out/_analytic) */
+             .replace(/require\('path'\)\.resolve\(__dirname,'\.\.','docs'\)\+'\/SITUATIONS_VALIDATION_REPORT\.md'/g, JSON.stringify(tmpMd))
+             .replace(/require\('path'\)\.resolve\(__dirname,'\.\.','docs'\)\+'\/situations_validation\.json'/g, JSON.stringify(tmpJson));
     const tmpHarness = path.join(tmpDir, '_analytic.cjs');
     fs.writeFileSync(tmpHarness, src);
     /* [7.554.0 collaudo PO «una marea di run failed»] IL FALSO VERDE PIU' PERICOLOSO DELLA MISSIONE.
