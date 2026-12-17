@@ -57,7 +57,7 @@ export async function attendiTeste(page) { const t0 = Date.now();
     if (ora - t0 > 360000) return { pronte: c ? c.ok : 0, totale: c ? c.n : 0, ms: ora - t0, esito: 'tetto 360 s' };
     await sleep(1000); } }
 
-export async function partita(b, port, tod, flags, fotoMax) {
+export async function partita(b, port, tod, flags, fotoMax, opz = {}) {
   const ctx = await b.newContext({ viewport: { width: 800, height: 450 }, serviceWorkers: 'block' }); await installCdnRoutes(ctx); const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
   await p.addInitScript(([o, f, tod, d532]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = tod; for (const k of f) window[k] = 1; if (d532) window.__CPM_D532 = d532; localStorage.setItem('cpm-v3', JSON.stringify(o)); localStorage.setItem('cpm-intro-seen', '1'); }, [SAVE, flags, tod, process.env.CPM_D532 ? JSON.parse(process.env.CPM_D532) : null]);
   try { await p.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1&cpmwx=partly`, { waitUntil: 'load', timeout: 120000 });
@@ -67,10 +67,23 @@ export async function partita(b, port, tod, flags, fotoMax) {
     await p.evaluate(() => window.__CPM_CAREER.playMatch());
     const ph = () => p.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); const pronto = () => p.evaluate(() => !!(window.__CPM3D && window.__CPM3D.renderer && window.__CPM_GLB_READY)).catch(() => false);
     const clic = (re) => p.evaluate((s) => { const bs = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null); const x = bs.find(q => new RegExp(s, 'i').test(q.textContent || '')); if (x) x.click(); return !!x; }, re).catch(() => false);
-    for (let k = 0; k < 120; k++) { const f = await ph(); if (f === 'walkout' && await pronto()) break; if (f === 'playing') break; await clic('Vedi le formazioni|Ingresso in campo|Diplomatico|Siamo pronti|Continua'); await sleep(700); }
+    /* [giro 1040] opz.hl: si misura SOLO negli highlight (il 3D della partita; in gioco fluido il campo e' 2D). Senza, il ciclo si fermava
+       all'ingresso in campo appena il 3D era pronto: sul runner lento la «partita di notte» di teste-chiare-532 misurava la fila del walkout
+       (26 corpi, dL +5,1), in sessione un highlight (7 corpi, +1,5): due scene diverse sotto lo stesso nome. */
+    for (let k = 0; k < (opz.hl ? 400 : 120); k++) { const f = await ph(); if (opz.hl) { if (/^hl_/.test(f || '')) break; } else { if (f === 'walkout' && await pronto()) break; if (f === 'playing') break; } await clic('Vedi le formazioni|Ingresso in campo|Diplomatico|Siamo pronti|Continua'); await sleep(700); }
     await sleep(2500);
     /* le teste cotte arrivano a fette: si aspetta che ogni corpo con nome in scena abbia la sua (evento, non tempo) */
     await p.waitForFunction(() => { let n = 0, ok = 0; const s = window.__CPM3D && window.__CPM3D.scene; if (!s) return false; s.traverse(o => { const u = o.userData; if (u && u.chi240 && u.chi240.nome) { n++; if (u.testa470 && u.testa470.pronta) ok++; } }); return n >= 20 && ok >= n - 1; }, null, { timeout: 120000 }).catch(() => {});
+    if (opz.hl) {/* passate solo dentro un highlight, accumulate per corpo su piu' scene finche' ci sono opz.min corpi (tetto 12 passate) */
+      const per = {}, fasi = []; let passate = 0;
+      for (let g = 0; g < 40 && passate < 12; g++) { const f = await ph(); if (f === 'ended') break;
+        if (!/^hl_/.test(f || '')) { await clic('Continua'); await sleep(600); continue; }
+        const q = await passata(p, 'partita:', 0); if (q.errore) { await sleep(500); continue; } passate++; fasi.push(f);
+        for (const c of q.corpi) { if (!c.cotta || !c.rif) continue; (per[c.nome] || (per[c.nome] = { nome: c.nome, ruolo: c.ruolo, k: c.k, v: [] })).v.push(c); }
+        if (passate >= 3 && Object.keys(per).length >= (opz.min || 6)) break; await sleep(700); }
+      const corpi = Object.values(per).map(o => { const rif = [0, 1, 2].map(i => med(o.v.map(c => c.rif[i]))), reso = [0, 1, 2].map(i => med(o.v.map(c => c.reso[i])));
+        return { nome: o.nome, ruolo: o.ruolo, k: o.k, n: o.v.length, rif, reso, dL: +(lab(reso)[0] - lab(rif)[0]).toFixed(1), dE: +dE(reso, rif).toFixed(1) }; });
+      return { corpi, fase: fasi.join(','), passate, err: err.slice(0, 3) }; }
     const r = await misuraScena(p, 'partita:', 3, fotoMax); r.fase = await ph(); r.err = err.slice(0, 3); return r; } finally { await ctx.close(); } }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

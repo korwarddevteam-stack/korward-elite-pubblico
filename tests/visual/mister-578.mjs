@@ -10,9 +10,19 @@ import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const SAVE = JSON.parse(fs.readFileSync(new URL('./fixtures/save-194-primavera-w38.json', import.meta.url)));
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
+/* [giro 1040] le schede sono poche e solo dove c'e' posta (PO-259: punteggio in bilico, fiato corto, panchina): con 'Prova Rossi' e il
+   seme 2590 la partita del verde (il seme di partita nasce anche dal NOME) non ne produceva piu' nessuna fino al 90' (misurato: «fine»
+   per clock, zero pop919) → «giudicato:false» stabile in CI. Il gioco era sano: con altri nomi la scheda esce (fiato corto al 6',
+   pari al 76'). Ogni braccio prova le partite di NOMI in ordine e si ferma alla prima che porta una scheda; nessuna = non giudicato. */
+const NOMI = ['Prova Bianchi', 'Marco Rossi', 'Prova Rossi'];
 async function braccio(rosso, W, H) {
+  let r = null;
+  for (const nome of NOMI) { r = await partita(rosso, W, H, nome); if (r.giudicato) return { ...r, nome }; }
+  return r;
+}
+async function partita(rosso, W, H, NOME) {
   const page = await b.newPage({ viewport: { width: W, height: H } }); await installCdnRoutes(page);
-  const save = JSON.parse(JSON.stringify(SAVE)); save.player.name = 'Prova Rossi';
+  const save = JSON.parse(JSON.stringify(SAVE)); save.player.name = NOME;
   await page.addInitScript((o) => { window.__CPM_GLB = false; window.__CPM_PRESENT = 1; window.__CPM_SCMS681 = 30000; window.__CPM_NO_ORD18 = 1;
     if (o.rosso) window.__CPM_NO_G578 = 1; localStorage.setItem('cpm-match-speed', '4'); localStorage.setItem('cpm-v3', JSON.stringify(o.save)); }, { save, rosso });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });

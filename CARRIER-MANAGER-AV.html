@@ -58629,6 +58629,11 @@ function _g1029w(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G10
 /* [giro 1029] l'orologio di una scena sta fermo finche' il velo la copre: chi ha una cronologia sposta la sua origine di quanto restituisce (ms) */
 const _VT1029={ms:0,da:0};/* tempo totale passato sotto un velo (ms): un solo conto per tutti gli orologi, cosi' scena e riquadro si spostano uguali */
 function _veloMs1029(){return _VT1029.ms+(_VELATI1029>0?performance.now()-_VT1029.da:0);}
+/* [giro 1040 · PO-1242, solo banco] OROLOGIO A PASSO FISSO della festa dello spogliatoio: con window.__CPM_PASSO854=<s> (sotto ?cpmtest=1)
+   ogni fotogramma fa avanzare la scena di <s> secondi, cronologia e mixer insieme. Sul runner conteso la festa girava a 38 fotogrammi
+   invece di ~190 (misurato in CI e riprodotto con la CPU rallentata ×20) e i testimoni per-fotogramma di gavettone-895 (getto, petto
+   che si somma) non avevano campioni: il guardiano giudicava la macchina, non la scena. Fuori dal banco non esiste. */
+function _passo1040(){try{return (typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_PASSO854>0)?Math.min(0.05,+window.__CPM_PASSO854):0;}catch(_e){return 0;}}
 function _fermoVelo1029(o){const m=_veloMs1029();const d=o.u!=null?m-o.u:0;o.u=m;if(d>0)o.ms=(o.ms||0)+d;return d;}
 function _voltiInArrivo1029(s){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});return n;}
 /* mentre la tela e' velata, al centro un segno discreto di attesa (tre punti che pulsano), sotto ai testi e a «Salta» della scena */
@@ -61872,10 +61877,10 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     const host=ref.current;const G={tipo,dopo:!!D,festa:!!F,stile,frase,scena:F?V.fe:D?'sconfitta':V.pre,pronta:false,corpi:0,figurine:0,maglie:[],targhe:[],beat:0,t0:performance.now(),tScena:0,eroe:[],piedi:{max:0,n:0},spalle:0,ceduti:0,errore:null,fine:null,gambe1026:_g1026()?{}:null};/* [giro 1026] chi ha le gambe ferme e con quale clip */
     try{window.__CPM_G854=G;}catch(_e){}
     if(F){try{AudioMgr.festa882(true);G.musica=true;}catch(_e){G.musica=false;}}/* [giro 882] la musica della festa (si spegne a fine scena o all'uscita) */
-    let alive=true,raf=0,tPronta=-1;let tAvvio=performance.now();const VL1029={};const c858=_g858(),scP=(!D&&!F&&c858)?V.pre:'mister',scF=F?V.fe:null,TT=D?TEMPI879:F?((_gVar()&&TEMPI_FESTA[scF])||TEMPI882):(scP==='cerchio'?TEMPI_CER:scP==='capitano'?TEMPI_CAP:(c858?TEMPI858:TEMPI854));/* [Voce nuova · scene che cambiano] */
+    let alive=true,raf=0,tPronta=-1;let tAvvio=performance.now();let vNow1040=tAvvio;const VL1029={};const c858=_g858(),scP=(!D&&!F&&c858)?V.pre:'mister',scF=F?V.fe:null,TT=D?TEMPI879:F?((_gVar()&&TEMPI_FESTA[scF])||TEMPI882):(scP==='cerchio'?TEMPI_CER:scP==='capitano'?TEMPI_CAP:(c858?TEMPI858:TEMPI854));/* [Voce nuova · scene che cambiano] */
     const LASCIA=(F&&scF==='gavettone'&&_gVar())?TT.mister-0.1:GAV887.lascia;/* il secchio si posa a camera girata sul mister *//* [giro 858] *//* [giro 879] */
     const ritmo=()=>{/* la cronologia: avanza anche senza 3D (WebGL assente: si resta sul fondo con la frase) */
-      const now=performance.now();{const d=_fermoVelo1029(VL1029);tAvvio+=d;if(tPronta>=0)tPronta+=d;G.velo1029=Math.round(VL1029.ms||0);}/* [giro 1029] ferma sotto il velo */if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now;let s=tPronta<0?-1:(now-tPronta)/1000;
+      const p854=_passo1040();let now;{const d=_fermoVelo1029(VL1029);if(p854){if(!(d>0))vNow1040+=p854*1000;now=vNow1040;}else{now=performance.now();tAvvio+=d;if(tPronta>=0)tPronta+=d;}G.velo1029=Math.round(VL1029.ms||0);}/* [giro 1029] ferma sotto il velo · [giro 1040] solo banco: a passo fisso il velo ferma l'orologio virtuale */if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now;let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA854!=null&&s>+window.__CPM_FERMA854){s=+window.__CPM_FERMA854;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma a un secondo dato (foto) */G.tScena=+s.toFixed(2);
       if(D){/* [giro 879] 0 stanza · 1 il capitano parla · 2 la scelta (la cronologia aspetta) · 3 la risposta · 4 il nero */
         if(s>=TT.scelta&&!sceltaRef.current){s=TT.scelta;tPronta=now-s*1000;G.tScena=+s.toFixed(2);}
@@ -62352,7 +62357,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     const clock=new T.Clock();
     const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);
       try{const t9=window.__CPM_TOCCO219;if(!window.__CPM_NO_G219&&t9&&(t9.n>0||t9.tieni)&&performance.now()<t9.fino){if(t9.n>0)t9.n--;G.ceduti++;clock.getDelta();return;}}catch(_e){}/* [giro 219] un tocco passa prima del disegno */
-      const dt=Math.min(0.05,clock.getDelta());fot++;G.fot=fot;const s=ritmo();
+      const dt=_passo1040()||Math.min(0.05,clock.getDelta());if(_passo1040())clock.getDelta();fot++;G.fot=fot;const s=ritmo();
       if(G.pronta){
         if(D){/* [giro 879] tu, se prendi la parola, ti alzi */
           /* niente gesto: mx-disappunto (pacchetto PO) misurato porta la radice a 2,5 m e il bacino sotto il pavimento (-0,74 m): il capitano parla fermo, in idle */

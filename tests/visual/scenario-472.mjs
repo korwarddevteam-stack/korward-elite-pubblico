@@ -12,7 +12,12 @@
    treno grande del 5/12). Lo scenario resta quello del giro 472; cambia solo l'avversario che lo produce oggi, trovato con
    cerca-scenario-625.mjs (16 nomi inventati provati, seme 7304: «FC Moselfurt» → 3-1, «Sostituito al 92'», «Fuochi»). */
 export const AVV472 = { n: 'FC Moselfurt', a: 'MOS' };
-export const SCENARIO472 = { mio: 3, loro: 1, min: /Sostituito al 92'/, festa: /Fuochi d'artificio/ };
+/* [giro 1040 PO-1242] dalla 7.999.4xx «FC Moselfurt» col seme 7304 finisce 6-3, «Sostituito al 78'», «Fuochi» (rassegna-202/224 non
+   giudicati nella corsa 49914800959). Il 92' non esce piu' con nessuno dei 12 nomi provati (cerca-scenario-625: la sostituzione cade al
+   78' o all'88'). Scelta notturna, con la consigliata: si tiene un caso ALMENO cosi' duro — stesso riquadro (vittoria + riga della
+   sostituzione con minuto di due cifre + riga dei fuochi) e tabellino piu' lungo (nove gol invece di quattro). Lo scenario si
+   aggiorna QUI, dichiarato, mai in silenzio. */
+export const SCENARIO472 = { mio: 6, loro: 3, min: /Sostituito al 78'/, festa: /Fuochi d'artificio/ };
 
 export async function fissaAvversario472(page, avv = AVV472) {/* [giro 625] avv: solo per la sonda cerca-scenario-625 */
   return page.evaluate((A) => {

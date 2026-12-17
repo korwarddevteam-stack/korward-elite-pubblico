@@ -105,7 +105,9 @@ async function giro(sigla, rosso) {
     /* [giro 112b] il lampo si misura a partita IN PAUSA: e' un effetto a tempo reale del campo 2D, e se durante i 2,2 s parte un
        highlight (fase hl_intro) il campo smette di disegnare e `spento` non arriva mai — misurato col modulo vero del club di prova,
        che fa nascere un'occasione prima. In pausa il cronometro e' fermo, nessun highlight parte, il campo continua a disegnare. */
-    await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(q => (q.textContent || '').trim() === '⏸'); if (x) x.click(); }); await sleep(400);
+    /* [giro 1040] il tasto della pausa e' un'icona (giro 475, [data-cpm=pausa475], aria-pressed): la ricerca del testo «⏸» non lo trovava
+       piu', la partita non si fermava e un highlight spegneva il 2D prima del «spento» → «lampo non spento entro 15 s» (CI e sessione) */
+    await page.evaluate(() => { const x = (q => q && q.getAttribute('aria-pressed') !== 'true' ? q : null)(document.querySelector('[data-cpm="pausa475"]')); if (x) x.click(); }); await sleep(400);
     /* [giro 503] il lampo si giudica sull'orologio della PAGINA, non su una sleep(2200) della sonda: un osservatore a fotogrammi (rAF)
        annota il primo fotogramma acceso, il primo spento e il buco piu' lungo fra due fotogrammi; la sonda ASPETTA l'evento «spento»
        (tetto 15 s, che serve solo a non appendersi). Verde: spento entro 2 s di pagina dal primo fotogramma acceso, piu' il buco
@@ -120,10 +122,10 @@ async function giro(sigla, rosso) {
     mis.oss = await page.evaluate(() => { const W = window.__CPM_OSS503; return { durata: W.on != null && W.off != null ? Math.round(W.off - W.on) : null, gap: Math.round(W.gap), fr: W.fr, fasi: W.fasi }; });
     mis.lampoSpento = mis.oss.durata != null && mis.oss.durata <= 2000 + mis.oss.gap;
     mis.pixelDopo = await page.evaluate(PIXEL);
-    await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(q => (q.textContent || '').trim() === '▶'); if (x) x.click(); }); await sleep(400);/* si riparte: la pausa seguente la mette la sonda */
+    await page.evaluate(() => { const x = (q => q && q.getAttribute('aria-pressed') === 'true' ? q : null)(document.querySelector('[data-cpm="pausa475"]')); if (x) x.click(); }); await sleep(400);/* si riparte: la pausa seguente la mette la sonda */
     mis.fps = await FPS(page);
     /* pausa: il cronometro si ferma (niente highlight in calendario che spengono il 2D), il campo 2D continua a disegnarsi */
-    mis.pausa = await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(q => (q.textContent || '').trim() === '⏸'); if (x) { x.click(); return true; } return false; }); await sleep(800);
+    mis.pausa = await page.evaluate(() => { const x = (q => q && q.getAttribute('aria-pressed') !== 'true' ? q : null)(document.querySelector('[data-cpm="pausa475"]')); if (x) { x.click(); return true; } return false; }); await sleep(800);
     await page.evaluate(() => window.__CPM_SALTA297(30, 2, 1)); await sleep(1500); mis.t1 = await page.evaluate(TESTATA);
     await page.evaluate(() => window.__CPM_SALTA297(60, 3, 1)); await sleep(1500);
     mis.t2 = await page.evaluate(TESTATA); await foto('ripresa');

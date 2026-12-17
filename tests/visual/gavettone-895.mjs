@@ -22,7 +22,7 @@ const srv = await startServer(), port = srv.address().port, browser = await laun
 async function apertura(NO, eroe) {
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }), page = await ctx.newPage();
   await installCdnRoutes(page); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-  await page.addInitScript((no) => { window.__CPM_GLB = true; localStorage.setItem('cpm-intro-seen', '1'); if (no) window.__CPM_NO_G895 = 1; }, NO);
+  await page.addInitScript((no) => { window.__CPM_GLB = true; window.__CPM_PASSO854 = 1 / 30; /* [giro 1040] orologio a passo fisso: i testimoni per-fotogramma non dipendono dalla velocita' della macchina */ localStorage.setItem('cpm-intro-seen', '1'); if (no) window.__CPM_NO_G895 = 1; }, NO);
   try {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
