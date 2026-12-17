@@ -2641,3 +2641,7 @@ Antonio, 16/12 17:50-17:52 UTC (messaggi cmsg_018jYW7dJssW9JejXsAZLwoC5vMfaMcJJG
 
 ## 16/12 20:10 UTC — treno di controllo notturno (scelta di Antonio sulla scheda)
 Domanda: «Il treno di controllo notturno oggi è spento dopo il trasloco. Lo riaccendo?» Scelta: «Riaccendi il treno di notte». Si rimettono nei workflow del repo pubblico il cron della notte e i trigger workflow_run/push mancanti (guardiano notte-333); giro Sonnet dedicato. Fino ad allora notte-333 resta dichiarato in ROSSI-DICHIARATI.
+
+## 17/12 11:18 (Roma) — chiusura del backlog (scelte di Antonio sul questionario a bottoni)
+1) Le 28 idee parcheggiate (PO-381…447) gli vengono proposte una a una DOPO il 19 (non prima della richiesta di produzione).
+2) PO-1252 «Post di arrivederci ai tifosi quando lascio una squadra» va fatto SUBITO, prima del 19 (Sonnet): sale dalla coda al primo posto libero (giro 1059). Deve riusare i post social già esistenti (giro 853), non un sistema nuovo.
