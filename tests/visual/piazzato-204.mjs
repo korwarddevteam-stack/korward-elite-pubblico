@@ -46,7 +46,7 @@ function giudica(r) {
   return { giudicata: true, fine: x.fine, errs: x.errs, casi };
 }
 if (!SOLO_LOT) {
-  const [v, r] = await Promise.all([gioca('verde', { CPM_PROVA204: '1' }), gioca('rosso', { CPM_PROVA204: '1', CPM_ROSSO204: '1' })]);
+  const [v, r] = await Promise.all([gioca('verde', { CPM_PROVA204: '1', CPM_PROVA1040: '1' }), gioca('rosso', { CPM_PROVA204: '1', CPM_PROVA1040: '1', CPM_ROSSO204: '1' })]);
   const gv = giudica(v), gr = giudica(r);
   console.log('verde ' + JSON.stringify(gv)); console.log('rosso ' + JSON.stringify(gr));
   { const c = gv.casi || []; const pass = gv.giudicata && gv.errs === 0 && c.length >= 1 && c.every(q => q.visione && q.esitoDom === ESITO_TXT[q.esitoMotore] && q.fasi.length === 1 && q.fasi[0] === 'playing' && q.ok3d && q.battute === 1 && q.giocate === 0);
@@ -59,10 +59,13 @@ if (!SOLO_LOT) {
   const lv = await misura90(browser, port, {}), lr = await misura90(browser, port, { rosso: true }), l8 = await misura90(browser, port, { rosso208: true });
   await browser.close(); srv.close();
   console.log('lotteria verde ' + JSON.stringify(lv)); console.log('lotteria rosso ' + JSON.stringify(lr));
-  const pv = lv.errs === 0 && lv.giudicati >= 3 && lv.pixelGiudicati >= 3 && lv.minutoDisegnato === 0 && lv.pixelGialliMax === 0;
-  const pr = lr.giudicati >= 3 && lr.pixelGiudicati >= 3 && lr.minutoDisegnato >= 1 && lr.pixelGialliMax >= 100;
-  esiti.push(`${pv ? '✅' : '❌'} verde lotteria: minuto disegnato ${lv.minutoDisegnato}/${lv.giudicati} · pixel gialli dietro il tabellone ${lv.pixelGialliMax}`);
-  esiti.push(`${pr ? '✅' : '❌'} rosso lotteria __CPM_NO_G204: minuto disegnato ${lr.minutoDisegnato}/${lr.giudicati} · pixel gialli ${lr.pixelGialliMax}`); ok = ok && pv && pr;
+  /* [giro 1040] dal giro 458 il maxischermo puo' stare fuori dall'inquadratura della lotteria (tasca d'angolo): la foto dietro il tabellone si giudica
+     solo se il pannello e' nel quadro in almeno 3 campioni (Q); sempre la TELA del maxischermo (stessa fascia, stesse soglie). */
+  const Q = (l) => (l.nelQuadro | 0) >= 3;
+  const pv = lv.errs === 0 && lv.giudicati >= 3 && lv.minutoDisegnato === 0 && lv.telaGiudicati >= 3 && lv.telaGialliMax === 0 && (!Q(lv) || (lv.pixelGiudicati >= 3 && lv.pixelGialliMax === 0));
+  const pr = lr.giudicati >= 3 && lr.minutoDisegnato >= 1 && lr.telaGiudicati >= 3 && lr.telaGialliMax >= 100 && (!Q(lr) || (lr.pixelGiudicati >= 3 && lr.pixelGialliMax >= 100));
+  esiti.push(`${pv ? '✅' : '❌'} verde lotteria: minuto disegnato ${lv.minutoDisegnato}/${lv.giudicati} · gialli sulla tela ${lv.telaGialliMax} · pannello nel quadro ${lv.nelQuadro}/${lv.giudicati} (max ${lv.quadroMax})${Q(lv) ? '' : ' ⚪ fuori quadro: la foto dietro il tabellone (folla) non si giudica'} · pixel gialli dietro il tabellone ${lv.pixelGialliMax}`);
+  esiti.push(`${pr ? '✅' : '❌'} rosso lotteria __CPM_NO_G204: minuto disegnato ${lr.minutoDisegnato}/${lr.giudicati} · gialli sulla tela ${lr.telaGialliMax} · pixel gialli ${lr.pixelGialliMax}`); ok = ok && pv && pr;
   /* [giro 208 PO-468] il maxischermo durante la lotteria dice «RIGORI» e il punteggio della SERIE, aggiornato a ogni tiro; nessun
      punteggio della partita dietro il tabellone. SOGLIA DICHIARATA (verde): almeno 10 campioni del testimone __CPM_SB208, tutti in modo
      «rigori», 0 in modo «partita», 0 punteggi disegnati che la serie non ha mai avuto, almeno 3 punteggi diversi disegnati (la serie
@@ -70,10 +73,10 @@ if (!SOLO_LOT) {
      (misurato 1.168-1.170), giudicati solo i campioni fuori dallo stacco nero fra due rigori (lì il 3D è coperto), almeno 3. ROSSO __CPM_NO_G208: 0 in modo «rigori», almeno 10 in modo «partita», meno di 100 pixel bianchi (misurato 0).
      Meno campioni = non giudicato = rosso. */
   console.log('lotteria rosso208 ' + JSON.stringify(l8));
-  const sv = lv.serieGiudicati >= 10 && lv.maxischermoRigori === lv.serieGiudicati && lv.maxischermoPartita === 0 && lv.disegnatiFuoriSerie === 0 && lv.punteggiDisegnati.length >= 3 && lv.ultimoDisegnato === lv.ultimaSerie && lv.pixelBianchiGiudicati >= 3 && lv.pixelBianchiMin >= 300;
-  const sr = l8.errs === 0 && l8.serieGiudicati >= 10 && l8.maxischermoRigori === 0 && l8.maxischermoPartita >= 10 && l8.pixelGiudicati >= 3 && l8.pixelBianchiMax < 100;
-  esiti.push(`${sv ? '✅' : '❌'} verde maxischermo: «RIGORI» ${lv.maxischermoRigori}/${lv.serieGiudicati} · punteggi della serie disegnati ${lv.punteggiDisegnati.join(' · ')} (ultimo ${lv.ultimoDisegnato} = serie ${lv.ultimaSerie}) · fuori serie ${lv.disegnatiFuoriSerie} · pixel bianchi (minimo fuori dagli stacchi) ${lv.pixelBianchiMin} su ${lv.pixelBianchiGiudicati} campioni`);
-  esiti.push(`${sr ? '✅' : '❌'} rosso maxischermo __CPM_NO_G208: punteggio della partita ${l8.maxischermoPartita}/${l8.serieGiudicati} (ultimo ${l8.ultimoDisegnato}) · «RIGORI» ${l8.maxischermoRigori} · pixel bianchi ${l8.pixelBianchiMax}`); ok = ok && sv && sr; }
+  const sv = lv.serieGiudicati >= 10 && lv.maxischermoRigori === lv.serieGiudicati && lv.maxischermoPartita === 0 && lv.disegnatiFuoriSerie === 0 && lv.punteggiDisegnati.length >= 3 && lv.ultimoDisegnato === lv.ultimaSerie && lv.telaGiudicati >= 3 && lv.telaBianchiMin >= 300 && (!Q(lv) || (lv.pixelBianchiGiudicati >= 3 && lv.pixelBianchiMin >= 300));
+  const sr = l8.errs === 0 && l8.serieGiudicati >= 10 && l8.maxischermoRigori === 0 && l8.maxischermoPartita >= 10 && l8.telaGiudicati >= 3 && l8.telaBianchiMax < 100 && (!Q(l8) || (l8.pixelGiudicati >= 3 && l8.pixelBianchiMax < 100));
+  esiti.push(`${sv ? '✅' : '❌'} verde maxischermo: «RIGORI» ${lv.maxischermoRigori}/${lv.serieGiudicati} · punteggi della serie disegnati ${lv.punteggiDisegnati.join(' · ')} (ultimo ${lv.ultimoDisegnato} = serie ${lv.ultimaSerie}) · fuori serie ${lv.disegnatiFuoriSerie} · bianchi sulla tela (minimo) ${lv.telaBianchiMin} · pixel bianchi (minimo fuori dagli stacchi) ${lv.pixelBianchiMin} su ${lv.pixelBianchiGiudicati} campioni${Q(lv) ? '' : ' (fuori quadro, non giudicati)'}`);
+  esiti.push(`${sr ? '✅' : '❌'} rosso maxischermo __CPM_NO_G208: punteggio della partita ${l8.maxischermoPartita}/${l8.serieGiudicati} (ultimo ${l8.ultimoDisegnato}) · «RIGORI» ${l8.maxischermoRigori} · bianchi sulla tela ${l8.telaBianchiMax} · pixel bianchi ${l8.pixelBianchiMax}`); ok = ok && sv && sr; }
 for (const e of esiti) console.log(e);
 console.log(ok ? '✅ piazzato-204 verde (e il rosso si vede)' : '❌ piazzato-204 rosso');
 process.exit(ok ? 0 : 1);

@@ -55,6 +55,14 @@ export async function misura90(browser, port, { rosso = false, rosso208 = false,
       { const tDopo = await pg.evaluate(() => Date.now()); const St = await pg.evaluate(() => window.__CPM_STACCHI217 || []);
         r.staccoFoto = St.some(([a, b]) => a <= tDopo && (b == null || b >= r.tPrima - STACCO_MARGINE_MS)); r.stacco = r.staccoIstante || r.staccoFoto; }/* [giro 208] i pixel bianchi della scritta «RIGORI» nella stessa fascia */
     }
+    if (r.tab && r.ph === 'shootout') {/* [giro 1040] dal giro 458 il maxischermo in molti impianti sta nella tasca d'angolo, sopra l'inquadratura della lotteria:
+         la foto dietro il tabellone mostra la folla (il suo giallo e il suo bianco sono di tifosi, uguali nei due bracci). Si misura anche la TELA
+         del maxischermo (stessa fascia sotto il punteggio dove si disegnano «RIGORI» e il minuto) e la quota del pannello nel quadro
+         (__CPM_COPRE458): i pixel della foto si giudicano solo se il pannello e' nel quadro. */
+      Object.assign(r, await pg.evaluate(() => { const o = {}; try { const c = window.__CPM_SBTELA1040; if (c) { const d = c.getContext('2d').getImageData(312, 340, 400, 104).data; let n = 0, w = 0;
+          for (let k = 0; k < d.length; k += 4) { const R = d[k], G = d[k + 1], B = d[k + 2]; if (R > 150 && G > 140 && R - B > 45 && G - B > 35 && R >= G) n++; if (R > 170 && G > 170 && B > 170 && Math.max(R, G, B) - Math.min(R, G, B) < 40) w++; } o.telaGiallo = n; o.telaBianco = w; } } catch (e) {}
+        try { const q = window.__CPM_COPRE458 && window.__CPM_COPRE458(); if (q && q.inQuadro != null) o.quadro = q.inQuadro; } catch (e) {} return o; }));
+    }
     campioni.push(r);
     if (foto && i === 3) await pg.screenshot({ path: foto });
   }
@@ -71,7 +79,10 @@ export async function misura90(browser, port, { rosso = false, rosso208 = false,
   const conSb = tutti.filter(c => c.sb8);
   const giud = campioni.filter(c => c.tab && c.ph === 'shootout');
   const px = giud.filter(c => c.giallo != null);
-  return { errs: errs.length, giudicati: giud.length, minutoDisegnato: giud.filter(c => c.sb != null && c.sb >= 0).length, senzaMinuto: giud.filter(c => c.sb === -1).length,
+  const tl = giud.filter(c => c.telaGiallo != null), inq = giud.filter(c => c.quadro != null && c.quadro > 0.2);
+  const tela = { telaGiudicati: tl.length, telaGialliMax: tl.length ? Math.max(...tl.map(c => c.telaGiallo)) : null, telaBianchiMin: tl.length ? Math.min(...tl.map(c => c.telaBianco)) : null, telaBianchiMax: tl.length ? Math.max(...tl.map(c => c.telaBianco)) : null,
+    quadroMax: giud.some(c => c.quadro != null) ? Math.max(...giud.filter(c => c.quadro != null).map(c => c.quadro)) : null, nelQuadro: inq.length };/* [giro 1040] */
+  return { ...tela, errs: errs.length, giudicati: giud.length, minutoDisegnato: giud.filter(c => c.sb != null && c.sb >= 0).length, senzaMinuto: giud.filter(c => c.sb === -1).length,
     pixelGiudicati: px.length, pixelGialliMax: px.length ? Math.max(...px.map(c => c.giallo)) : null,
     pixelBianchiGiudicati: px.filter(c => !c.stacco).length, staccoSoloInFoto: px.filter(c => c.staccoFoto && !c.staccoIstante).length, bianchiSottoStacco: px.filter(c => c.stacco).map(c => c.bianco), pixelBianchiMin: px.filter(c => !c.stacco).length ? Math.min(...px.filter(c => !c.stacco).map(c => c.bianco)) : null, pixelBianchiMax: px.length ? Math.max(...px.map(c => c.bianco)) : null,
     serieGiudicati: conSb.length, maxischermoRigori: conSb.filter(c => c.sb8.modo === 'rigori').length, maxischermoPartita: conSb.filter(c => c.sb8.modo === 'partita').length,

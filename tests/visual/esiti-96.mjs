@@ -166,6 +166,12 @@ async function blocco6(rosso) {
       if (m.feetIn && m.feetY > m.top) piedi++; if (m.ballY != null && m.ballY > m.top) palla++;
       if (m.tr && (m.tr.sw > m.tr.cw + 1 || m.tr.sh > m.tr.ch + 1)) tronco = m.tr.txt;
     }
+    /* [giro 1040] i titoli d'esito di oggi sono corti (misurati: 5-35 caratteri, tutti dentro la riga): da soli non esercitano mai il «va a capo»
+       e il braccio rosso non cadeva. Si PROVOCA un titolo lungo dalla sonda (testo sostituito per un istante nel titolo vero, stessi stili del
+       gioco, poi rimesso): verde = va a capo, rosso = troncato. Conta come una misura in piu' della stessa scena. */
+    if (n) { const lungo = await page.evaluate(() => { const t = document.querySelector('[data-cpm="esito"] [data-cpm="esito-titolo"]'); if (!t) return null; const old = t.innerHTML;
+        t.textContent = 'Il portiere respinge corto e il difensore spazza lontano dall\'area di rigore'; const r = { sw: t.scrollWidth, cw: t.clientWidth, sh: t.scrollHeight, ch: t.clientHeight }; t.innerHTML = old; return r; }).catch(() => null);
+      if (lungo && (lungo.sw > lungo.cw + 1 || lungo.sh > lungo.ch + 1)) tronco = tronco || 'titolo lungo provocato'; }
     if (!n) continue; visti.D6++; visti.D7++; altezze.push(h);
     if (piedi >= 2 || palla >= 3) f.D6.push(`gi${gi}: sotto il riquadro piedi ${piedi}/${n} · pallone ${palla}/${n}`);
     if (tronco) f.D7.push(`gi${gi}: titolo troncato «${tronco}»`);
@@ -188,8 +194,13 @@ async function blocco12(rosso) {
     let rv = 0; const t0 = Date.now(); while (Date.now() - t0 < 15000) { rv = await page.evaluate(() => window.__CPM_REVAT95 || 0); if (rv) break; await sleep(150); }
     if (!rv) { ngD12++; continue; }/* esito mai rivelato (macchina carica): scena non giudicata, non un difetto */
     await sleep(700);
+    /* [giro 1040] sul runner lento (CI) la scheda arriva qualche fotogramma dopo il testimone __CPM_REVAT95: si ASPETTA l'evento (scheda
+       in pagina o fine di hl_result, tetto 5 s) invece dei 700 ms fissi; se in pagina c'e' ancora l'attesa «⏳» l'esito non e' rivelato
+       a schermo e la scena non e' giudicata (come sopra). La striscia del rosso non ha ne' scheda ne' «⏳»: resta un difetto. */
+    { const t1 = Date.now(); while (Date.now() - t1 < 5000) { const ok = await page.evaluate(() => !!document.querySelector('[data-cpm="esito-pc"]') || !(window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_result')).catch(() => true); if (ok) break; await sleep(150); } }
     const m = await page.evaluate(() => {
       if (window.__CPM_PHASE && window.__CPM_PHASE() !== 'hl_result') return { fuori: true };
+      if (!document.querySelector('[data-cpm="esito-pc"]') && [...document.querySelectorAll('div')].some(d => d.children.length <= 2 && /^⏳/.test((d.textContent || '').trim()))) return { fuori: true };
       const e = document.querySelector('[data-cpm="esito-pc"]'); if (!e) return { manca: true };
       const col = e.parentElement.getBoundingClientRect(), r = e.getBoundingClientRect();
       const t = e.querySelector('[data-cpm="esito-titolo"]'); const bt = [...e.querySelectorAll('button')].find(x => /Continua/.test(x.textContent));
@@ -247,7 +258,7 @@ async function blocco15(rosso) {
   await page.evaluate(() => { try { window.__CPM_SKIPWALK277 = true; } catch (e) {} });
   await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 60000 }).catch(() => {});
   await sleep(1500);
-  const l2 = await page.evaluate(TOCCO, '^(⏸|▶|1×|1,5×|2×|⚠️)$');
+  const l2 = await page.evaluate(TOCCO, "^(⏸|▶|1×|1,5×|2×|⚠️)$|^(Metti in pausa|Riprendi|Segna un'azione sbagliata)");/* [giro 1040] pausa e ⚠️ sono diventati icone senza testo: si riconoscono dall'aria-label (il nome che il tasto dichiara) */
   if (l2.length < 3) f.D15.push(`comandi della barra trovati ${l2.length} su 3 (pausa, velocita', ⚠️)`); giudica(l2, 'barra');
   const cvH = () => page.evaluate(() => { const cv = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0]; return cv ? Math.round(cv.getBoundingClientRect().height) : 0; });
   const h0 = await cvH();
