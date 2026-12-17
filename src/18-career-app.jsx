@@ -2682,7 +2682,11 @@ const getThisWeekMatchday=()=>{
     const mkRng=(s)=>{let sr=hashStr(s);return ()=>{sr=((sr*1664525+1013904223)&0xffffffff)>>>0;return sr/0xffffffff;};};
     // Coppa delle Nazioni — ogni 2 stagioni pro (skip negli anni Euro/Mondiale)
     const _t706=natTorneo706(season,p.nation);/* [giro 706 · PO-915] la cadenza la decide natTorneo706 */
-    if(_t706==="Coppa delle Nazioni"&&(!_e723||wk>=38)&&(p.nationalCaps||0)>=2&&!(p.worldMemory||[]).some(m=>m.type==="nations_cup"&&m.season===season)&&!p.nationsCupQueue?.active&&!(p.euroMondiale?.active&&!p.euroMondiale?.done)){
+    /* [giro 1052 · PO-1255] DA SVINCOLATO NIENTE NAZIONALE vale anche per la Coppa delle Nazioni d'estate (PO-155): il cancello delle
+       finestre guardava il contratto, questa chiamata no — misurato nel guardiano nazionale-155: svincolato tutta la stagione, CT che
+       rifiuta 4 finestre su 4, poi alla W.39 4 presenze, 2 gol e voti 6,7-7,4 in Coppa delle Nazioni. Rosso __CPM_NO_G1052. */
+    const _sv1052=!!p.contractExpired&&!(typeof window!=='undefined'&&window.__CPM_NO_G1052);
+    if(_t706==="Coppa delle Nazioni"&&!_sv1052&&(!_e723||wk>=38)&&(p.nationalCaps||0)>=2&&!(p.worldMemory||[]).some(m=>m.type==="nations_cup"&&m.season===season)&&!p.nationsCupQueue?.active&&!(p.euroMondiale?.active&&!p.euroMondiale?.done)){
       const rng=mkRng((p.nation||"Italia")+season);
       const opps=[...natOppPool10(NAT_POOL_EU.includes(p.nation||"Italia")?"Europeo":"Mondiale").filter(n=>n!==(p.nation||"Italia"))].sort(()=>rng()-.5).slice(0,3);/* [6.46.0] Coppa Nazioni = continentale (europee) · [6.74.0 QA-12] per le nazioni extra-europee usa il pool mondiale (Brasile non gioca un torneo di sole europee) */
       return {patch:{nationsCupQueue:{active:true,opponents:opps,matchIdx:0,pts:0,matches:[],done:false,season}},

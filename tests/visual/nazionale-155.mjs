@@ -6,7 +6,8 @@
       amichevoli cadono SOLO nelle soste, almeno 3 finestre valutate e almeno 2 presenze nella stagione.
    B) stesso profilo ma SVINCOLATO (contractExpired): zero valutazioni passate al cancello e zero presenze.
    Rossi: CPM_ROSSO=fin accende __CPM_NO_FIN155 (torna il dado settimanale: finestre valutate < 3 → A fallisce);
-          CPM_ROSSO=sv accende __CPM_NO_SV155 (lo svincolato torna convocabile → B fallisce). */
+          CPM_ROSSO=sv accende __CPM_NO_SV155 (lo svincolato torna convocabile → B fallisce);
+          CPM_ROSSO=g1052 accende __CPM_NO_G1052 (giro 1052: la Coppa delle Nazioni d'estate torna a chiamare lo svincolato → B fallisce). */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = process.env.CPM_ROSSO || '';
 const srv = await startServer(); const port = srv.address().port; const browser = await launchBrowser();
@@ -25,7 +26,7 @@ async function stagione(svincolato) {
   const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 160)));
   await page.addInitScript(c => {
     window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; window.__CPM_CALLUP = [];
-    if (c.rosso === 'fin') window.__CPM_NO_FIN155 = true; if (c.rosso === 'sv') window.__CPM_NO_SV155 = true;
+    if (c.rosso === 'fin') window.__CPM_NO_FIN155 = true; if (c.rosso === 'sv') window.__CPM_NO_SV155 = true; if (c.rosso === 'g1052') window.__CPM_NO_G1052 = true; /* [giro 1052] Coppa delle Nazioni d'estate anche da svincolato → B fallisce */
     const S = 5;
     const save = { phase: 'career', player: { name: 'Probe Finestre', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: S, week: 2, age: 26, ovr: 88, tutorialDone: true, nationalCaps: 12,
       campDone: true, presidentModalSeason: S, jerseyNumSeason: S, drawSeen: S, mercatoSeen: S, presentSeason: S, weekLived: false, seasonPledge: { season: S, tone: 'equilibrato' },

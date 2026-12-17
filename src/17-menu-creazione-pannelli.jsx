@@ -3098,9 +3098,14 @@ function migratePlayer(player){
     // Sprint 24 migrations
     if(!('teammates' in newP)){newP={...newP,teammates:generateTeammates(newP)};changed=true;}
     /* [legame compagni di lunga data] salvataggi vecchi: i rollover passati avevano azzerato il legame → una tantum +7 per ogni stagione già giocata nel club attuale (fanLegend) */
+    /* [giro 1052 · PO-1255] la migrazione deve arrivare in un passo solo: con un salvataggio senza `legameTen` il primo caricamento
+       faceva SOLO la tantum del legame (ramo sotto) e non riallineava i nomi; il secondo caricamento li cambiava (misurato: 3 nomi su 3
+       diversi fra la prima e la seconda migrazione, terza migrazione ferma). Ora il riallineamento vale anche dopo la tantum.
+       Rosso __CPM_NO_G1052 = comportamento di prima. Guardiani stile-unico-75 e neutro-287 («seconda migrazione senza effetto»). */
+    const _leg1052=!('legameTen' in newP)&&Array.isArray(newP.teammates);
     if(!('legameTen' in newP)&&Array.isArray(newP.teammates)){const _fl=(newP.fanLegend||[]).find(f=>f&&f.clubId===(newP.club&&(newP.club.id||newP.club.n)));const _n=(newP.proStatus==="pro"&&_fl)?(_fl.seasons||0):0;newP={...newP,legameTen:1,...(_n>0?{teammates:portaLegame([],newP.teammates,0).map(t=>({...t,bond:Math.min(100,(t.bond!=null?t.bond:40)+LEGAME_PER_STAGIONE*_n)}))}:{})};changed=true;}
     // [7.106.3 collaudo PO «Nino non lo vedo in rosa»] ri-sincronizza i nomi dei compagni alla rosa CORRENTE (real players)
-    else{const _syncT=syncTeammateNames(newP);if(_syncT!==newP.teammates){newP={...newP,teammates:_syncT};changed=true;}}
+    if(!_leg1052||!(typeof window!=='undefined'&&window.__CPM_NO_G1052)){const _syncT=syncTeammateNames(newP);if(_syncT!==newP.teammates){newP={...newP,teammates:_syncT};changed=true;}}
     if(newP.isCaptain&&(newP.teammates||[]).some(t=>t&&t.archetype==="capitano")){newP={...newP,teammates:newP.teammates.map(t=>t&&t.archetype==="capitano"?{...t,archetype:"ex_capitano",icon:"🎖️"}:t)};changed=true;}/* [7.179.0 HEAL] save con DUE capitani (eroe + compagno): il compagno cede la fascia */
     {/* [7.184.0 HEAL collaudo PO «troppi ex capitano!»] ex_capitano usciva anche dal pool casuale → save con 2+ «L'Ex Capitano»
         (o con un ex_capitano senza che l'eroe abbia MAI preso la fascia = «ti ha ceduto la fascia» falso). Tiene al massimo
