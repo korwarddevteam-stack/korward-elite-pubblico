@@ -16427,6 +16427,10 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           if(_du650!=null){const _cy=_yaw650(_a);let _d=((_du650-(_cy==null?_a.root.rotation.y:_cy))%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;_a.root.rotation.y+=_d*Math.min(dt*8,1);}
           else if(_df650!=null){const _cy650=_yaw650(_a);let _da650=((_df650-(_cy650==null?_a.root.rotation.y:_cy650))%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;_a.root.rotation.y+=_da650*Math.min(dt*10,1);if(_a._gName){_a._tgt517=_df650;_a._aim517=_df650;}}
           else if(_tst419){const _ta419=Math.atan2(GOAL_LINE_X-_p.position.x,0-_p.position.z);let _da419=((_ta419-_a.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;_a.root.rotation.y+=_da419*Math.min(dt*9,1);}
+          else if(_ai===0&&_a._gName==='miss'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G1050G||window.__CPM_NO_G1029E))){/* [giro 1050 PO-1253, rosso __CPM_NO_G1050G] IL DISAPPUNTO
+            NON GIRA IL CORPO: ha le gambe ferme (giro 1029, _idleCalmo1029) e qui il corpo ruotava lo stesso (mira o direzione di corsa):
+            misurato (eroe-gambe-1029, partita vera seme 11) ~130 gradi in 2,5 s al 36' e al 76', i piedi strisciavano in tondo sul prato
+            (1,0 s nella 7.999.417, 1,1-1,4 s dopo, soglia 1,0). Le mani alla testa si fanno dove si e' calciato. */}
           else if(_a._gName&&_a._aim517!=null&&!_a._isGk){/* [7.517.0 R3/2] durante il gesto comanda la MIRA
             latchata al montaggio: prima la rotazione si spegneva sotto ~1,8 u/s (gate _gsp) e il tiro si
             giocava col facing dell'avvicinamento. Turn-rate dedicato, continuo per tutto il gesto. */
