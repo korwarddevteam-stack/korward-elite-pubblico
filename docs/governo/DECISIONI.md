@@ -2645,3 +2645,10 @@ Domanda: «Il treno di controllo notturno oggi è spento dopo il trasloco. Lo ri
 ## 17/12 11:18 (Roma) — chiusura del backlog (scelte di Antonio sul questionario a bottoni)
 1) Le 28 idee parcheggiate (PO-381…447) gli vengono proposte una a una DOPO il 19 (non prima della richiesta di produzione).
 2) PO-1252 «Post di arrivederci ai tifosi quando lascio una squadra» va fatto SUBITO, prima del 19 (Sonnet): sale dalla coda al primo posto libero (giro 1059). Deve riusare i post social già esistenti (giro 853), non un sistema nuovo.
+
+## 17/12 — Stop fino a lunedì 21/12 ore 13:00 (Roma)
+Antonio: «ok terminiamo i 6+1 lavori e poi fermiamoci fino a lunedì alle 13:00 se possibile»
+- Si finiscono e si uniscono solo i giri già in corsa (1051, 1056, 1057, 1058, 1059, 1030/1033 e il pezzo volti PO-1253). Nessuna voce nuova, nessun giro nuovo.
+- Spento: workflow `treno-notte-330.yml` (cron notturno, workflow_run, custode), disabilitato via API (`disabled_manually`). Lunedì si riaccende con `PUT .../actions/workflows/treno-notte-330.yml/enable`.
+- Resta spento il rilascio automatico (RILASCIO-AUTO.json attivo=false).
+- Lunedì 21/12 13:00: riaccendere il treno notturno; le 28 idee parcheggiate (PO-381…447) si propongono ad Antonio una per una; PO-1175 (richiesta produzione Play) resta di Antonio.
