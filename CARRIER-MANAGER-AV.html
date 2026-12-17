@@ -27177,10 +27177,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                sr.current._int10=null;
                if(!_blk331&&!(typeof window!=='undefined'&&window.__CPM_NO_INT10)){try{
                  const _lx=_fx-_phx,_lz=_fz-_phz,_l2=Math.max(0.01,_lx*_lx+_lz*_lz);
-                 const _prj=m=>{const u=clamp(((m.position.x-_phx)*_lx+(m.position.z-_phz)*_lz)/_l2,(typeof window!=="undefined"&&window.__CPM_NO_FILTR23)?0.25:0.45,0.85);/* [7.999.23 appunti PO «012 verticalizzazione all'indietro»] il difensore piu' vicino sta quasi sempre a ridosso di chi passa: col minimo al 25% il taglio arrivava dopo 2-4 unita'. Ora il pallone percorre almeno meta' strada. Rosso __CPM_NO_FILTR23 */const qx=_phx+_lx*u,qz=_phz+_lz*u;return{qx,qz,d:Math.hypot(m.position.x-qx,m.position.z-qz)};};
+                 const _prj=m=>{const u=clamp(((m.position.x-_phx)*_lx+(m.position.z-_phz)*_lz)/_l2,(typeof window!=="undefined"&&window.__CPM_NO_FILTR23)?0.25:0.45,0.85);/* [7.999.23 appunti PO «012 verticalizzazione all'indietro»] il difensore piu' vicino sta quasi sempre a ridosso di chi passa: col minimo al 25% il taglio arrivava dopo 2-4 unita'. Ora il pallone percorre almeno meta' strada. Rosso __CPM_NO_FILTR23 */const qx=_phx+_lx*u,qz=_phz+_lz*u;return{qx,qz,u,d:Math.hypot(m.position.x-qx,m.position.z-qz)};};
                  let _bm=null,_bq=null;sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(src&&src.team==='away'&&!src.gk&&pp.mesh){const q=_prj(pp.mesh);if(!_bq||q.d<_bq.d){_bq=q;_bm=pp.mesh;}}});
                  if(_bm){const _cm=_castDif23(null,_bq.qx,_bq.qz,14);if(_cm&&_cm!==_bm){const qc=_prj(_cm);if(qc.d<=_bq.d+3){_bm=_cm;_bq=qc;}}
-                   _ix=_bq.qx;_iz=_bq.qz;ballArcTgtX=_ix;ballArcTgtZ=_iz;_im=_bm;sr.current._int10={d:_bq.d,m:_bm};}
+                   _ix=_bq.qx;_iz=_bq.qz;ballArcTgtX=_ix;ballArcTgtZ=_iz;_im=_bm;sr.current._int10={d:_bq.d,m:_bm};if(typeof window!=='undefined'&&window.__CPM_INT1051!==undefined){try{(window.__CPM_INT1051=window.__CPM_INT1051||[]).push({k:P.hlOutcomeKind||null,u:+_bq.u.toFixed(3),L:+Math.sqrt(_l2).toFixed(1)});}catch(_e){}}/* [giro 1051] testimone del taglio: frazione della linea passatore-ricevente (solo sonde) */}
                }catch(_e10){sr.current._int10=null;}}
                if(!sr.current._int10)_im=_castDif23(_im,_ix,_iz,14);if(_im){oppActType="opp_tackle";oppActT=0;oppMesh=_im;oppMesh._divePz=_im.position.z;oppDiveDir=_iz>=_im.position.z?1:-1;oppMesh._slideToX=_ix;oppMesh._slideToZ=_iz;_im._src598=["intercetto",P.hlSitKey];sr.current._int640={m:_im,k:P.hlSitKey};/* [giro 640] chi ha intercettato: il pallone restera' suo */}
                passTargetMesh=null;}
@@ -29378,8 +29378,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             const _ss405=P.stagedSpot&&P.stagedSpot.current,_src405=(P.allPlayers||[])[i];
             if(_ss405&&_src405&&_src405._taker402&&((typeof window!=='undefined'&&window.__CPM_NO_SPOT266)||_ss405.taker===i)){/* [giro 43 PO-266] solo il battitore piazzato per questa scena (src/15) */
               const _sx5=G2X(clamp(_ss405.x,2,98)),_sz5=G2Z(clamp(_ss405.y,2,98));
-              if(Math.hypot(_sx5-pp.mesh.position.x,_sz5-pp.mesh.position.z)>1.5){
-                if(_CPM_TEST)pp.mesh._w798='s5';pp.mesh.position.x=_sx5;pp.mesh.position.z=_sz5;pp.mesh._ctx=_sx5;pp.mesh._ctz=_sz5;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx5;pp.mesh._pz=_sz5;if(_g286)pp.mesh._frz685=null;continue;}
+              /* [giro 1051 PO-1254, portatore-286 rosso sulla mappa 7.999.421, rosso __CPM_NO_G1051P] NELLA FASE DI MOVIMENTO IL BATTITORE
+                 RESTA SUL PUNTO. Misurato (portatore-286 gi37, nome ProvaCv, corpi accesi, anche sulla 7.999.388): in hl_move il congelamento di
+                 lettura non vale, il driver lo portava via a ~3,5 u/s per 0,45 s e a 1,5 u la colla lo rimetteva sul pallone: 4,6 inversioni al
+                 secondo di scena, 1,65 u. In hl_move il battitore (mai l'eroe) e' tenuto sul punto a ogni fotogramma, come fa la colla. */
+              const _hold1051=!(typeof window!=='undefined'&&(window.__CPM_NO_G1051P||window.__CPM_NO_G286))&&P.matchPhase==='hl_move'&&pp.mesh!==hero;
+              if(_hold1051||Math.hypot(_sx5-pp.mesh.position.x,_sz5-pp.mesh.position.z)>1.5){
+                if(_CPM_TEST)pp.mesh._w798=_hold1051?'s1051':'s5';pp.mesh.position.x=_sx5;pp.mesh.position.z=_sz5;pp.mesh._ctx=_sx5;pp.mesh._ctz=_sz5;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx5;pp.mesh._pz=_sz5;if(_g286)pp.mesh._frz685=null;continue;}
               _tk286=true;}
             /* [giro 375 PO-637] LA BARRIERA E' SCHIERATA QUANDO SI LEGGE LA SCENA. Misurato (misura-375, teatro acceso, GLB): nelle fasi di
                lettura il congelamento tiene i corpi dove la scena li ha trovati, cioe' sulla linea difensiva (gi81: corpi a 15-30 m dal
