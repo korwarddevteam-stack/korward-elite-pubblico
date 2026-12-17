@@ -38,17 +38,21 @@ const FP = { club: { id: 'parm', n: 'FC Parmense', a: 'PAR', p: 62, c: '#1d4ed8'
   festa: { io: 2, lo: 1, tipo: 'coppa', etichetta: 'Coppa', marcEroe: true, marcNome: 'Giro Prova', marcNum: null, marcInRosa: true, minuto: 78, misterNome: 'Carlo Bruni', risata: 'x', avv: 'AC Lombarda', seme: 1 }, mister: { name: 'Carlo Bruni', style: 'Offensivo' } };
 async function festa(rossoW) {
   const page = await (await b.newContext({ viewport: { width: 412, height: 915 } })).newPage(); await installCdnRoutes(page);
-  await page.addInitScript(w => { window.__CPM_GLB = true; localStorage.setItem('cpm-intro-seen', '1'); if (w) window.__CPM_NO_G1029W = 1; }, rossoW);
+  await page.addInitScript(w => { window.__CPM_GLB = true; localStorage.setItem('cpm-intro-seen', '1'); if (w) window.__CPM_NO_G1029W = 1; window.__CPM_TETTO1050 = 120000; }, rossoW);
   await page.goto(url, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => typeof window.__CPM_APRI854 === 'function', null, { timeout: 90000 });
   await page.evaluate(p => window.__CPM_APRI854(p), FP); const t0 = Date.now(); let o = null;
-  while (Date.now() - t0 < 40000) { o = await page.evaluate(() => { const D = window.__CPM_G854_DBG, v = window.__CPM_VELO1029; if (!v || !v.rivelate || !D || !D.S || !D.S.eroe) return null;
-      const T = x => x.av.userData.testa470 || x.av.userData.testa467; return { eroe: !!(T(D.S.eroe) && T(D.S.eroe).pronta), pronti: D.uomini.filter(x => T(x) && T(x).pronta).length, corpi: D.uomini.length, veloMs: v.msMax }; });
+  while (Date.now() - t0 < 150000) { o = await page.evaluate(() => { const D = window.__CPM_G854_DBG, v = window.__CPM_VELO1029; if (!v || !v.rivelate || !D || !D.S || !D.S.eroe) return null;
+      const T = x => x.av.userData.testa470 || x.av.userData.testa467; return { eroe: !!(T(D.S.eroe) && T(D.S.eroe).pronta), pronti: D.uomini.filter(x => T(x) && T(x).pronta).length, corpi: D.uomini.length, veloMs: v.msMax, tetto: v.tetto }; });
     if (o) break; await sleep(250); }
   console.log('festa ' + (rossoW ? 'rosso W' : 'verde  '), JSON.stringify(o)); await page.close(); return o; }
 const V = await giro(false), R = await giro(true); const FV = await festa(false), FR = await festa(true); await b.close(); srv.close();
 let ok = true; for (const n of scelte) { const v = V[n], r = R[n];
   if (!(v.velo && v.velo.velate >= 1 && v.senza === 0 && v.fr > 0)) { ok = false; console.log('verde fallito', n); }
   if (!(r.senza > 0 && !r.velo)) { ok = false; console.log('rosso non cade', n); } }
-if (!(FV && FV.eroe && FV.pronti >= FV.corpi - 2)) { ok = false; console.log('verde fallito: festa, volti pronti al velo alzato troppo pochi'); }
-if (!(FR && FR.pronti <= FR.corpi / 2)) { ok = false; console.log('rosso W non cade (festa)'); }
+/* [giro 1050 PO-1253] la festa giudicava la VELOCITA' DELLA MACCHINA: col tetto del velo a 10 s il verde arrivava al tetto anche sul
+   commit che chiude il giro 1029 (banco 5-6 volti su 8, runner 3 su 8, contro i 7/8 misurati quella sera). Ora il tetto del banco e' 120 s
+   (__CPM_TETTO1050, solo ?cpmtest=1): il verde deve alzare il velo coi volti pronti e senza tetto; il rosso W (ogni fotogramma disegnato
+   sotto il velo) deve metterci almeno il doppio. Misurato sul banco: verde 12,1 s, rosso 42,3 s. */
+if (!(FV && FV.eroe && FV.pronti >= FV.corpi - 2 && !FV.tetto)) { ok = false; console.log('verde fallito: festa, velo alzato senza i volti pronti o al tetto'); }
+if (!(FR && FV && FR.veloMs >= 2 * FV.veloMs)) { ok = false; console.log('rosso W non cade (festa): la cottura non e\' piu\' lenta del doppio'); }
 console.log(ok ? 'volti-1029 VERDE (braccio rosso distinto)' : 'volti-1029 ROSSO'); process.exit(ok ? 0 : 1);

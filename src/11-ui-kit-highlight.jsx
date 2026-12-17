@@ -2594,9 +2594,21 @@ function sviluppoColore178(renderer,scene,opts){try{
    fotogramma, lo stesso della posa ferma di _fermo577: busto, braccia e testa respirano come prima, i piedi stanno a terra. Vale per tutte
    le scene che usano quella clip (partita, panchina, ingresso, cerimonie). Rosso __CPM_NO_G1029P = la idle di prima. */
 const _GAMBE1029=/^(pelvis|thigh_[lr]|calf_[lr]|foot_[lr]|ball_[lr]|thigh_twist_01_[lr]|calf_twist_01_[lr]|ik_foot_root|ik_foot_[lr])\./;
+/* [giro 1050 PO-1253, rosso __CPM_NO_G1050D] LE GAMBE DEL DISAPPUNTO SONO QUELLE DEL RIPOSO. Il giro 1029 le ferma sul PRIMO fotogramma
+   del disappunto, che col bacino inchiodato del pacchetto (giro 73) e' una posa a gambe alzate: nella dissolvenza disappunto<->riposo
+   un piede si alzava fino a 0,24 e strisciava 0,3 u senza un passo (eroe-gambe-1029, partita vera seme 11, al 36' e al 76'; 1,0 s nella
+   7.999.417, 1,1-1,4 s dopo, soglia 1,0). Ora le tracce delle gambe del disappunto tengono il primo fotogramma di `idle` (la base dei
+   gesti fatti da noi, _fermo577): idle e disappunto stanno in pacchetti diversi, quindi la base si ricorda dal primo che arriva. */
+const _B1050={idle:null,dis:[]};
+function _gambeRiposo1050(){try{if(!_B1050.idle||!_B1050.dis.length||(typeof window!=='undefined'&&(window.__CPM_NO_G1050D||window.__CPM_NO_G1029E)))return;
+  _B1050.dis.splice(0).forEach(c=>{c.tracks.forEach(t=>{const v=_B1050.idle[t.name];if(!v||!_GAMBE1029.test(t.name)||v.length!==t.getValueSize()||t.values.length!==2*v.length)return;t.values.set(v,0);t.values.set(v,v.length);});c.userData1050=1;});}catch(_e){}}
 function _idleCalmo1029(g){if(typeof window!=='undefined'&&window.__CPM_NO_G1029P)return 0;const L=(g&&g.animations)||[];let n=0;
   const _e1029=!(typeof window!=='undefined'&&window.__CPM_NO_G1029E);/* [giro 1029, Antonio 16/12 23:19 «Perche' l'eroe muove sempre all'impazzata piedi e gambe?» «Anche dopo un cross o dopo un gol»] anche il DISAPPUNTO dell'eroe (mx-disappunto, «Golf Bad Shot») ha le gambe ferme: misurato (sonda-eroe-gambe-1029, partita vera) piedi a 0,3-0,5 di strada col bacino fermo, 6 s su 26 dell'esito. Mani alla testa e busto restano. Rosso __CPM_NO_G1029E */
-  L.forEach(c=>{if(!c||!(c.name==='idle'||(_e1029&&c.name==='mx-disappunto'))||c.userData1029)return;c.tracks=c.tracks.map(t=>{if(!_GAMBE1029.test(t.name)||t.times.length<3)return t;const k=t.getValueSize(),v=Array.from(t.values.slice(0,k));n++;return new t.constructor(t.name,[0,c.duration],v.concat(v));});c.userData1029=n;});
+  L.forEach(c=>{if(!c||!(c.name==='idle'||(_e1029&&c.name==='mx-disappunto'))||c.userData1029)return;
+    if(c.name==='idle'&&!_B1050.idle){_B1050.idle={};c.tracks.forEach(t=>{if(_GAMBE1029.test(t.name)){const k=t.getValueSize();_B1050.idle[t.name]=Array.from(t.values.slice(0,k));}});}
+    c.tracks=c.tracks.map(t=>{if(!_GAMBE1029.test(t.name)||t.times.length<3)return t;const k=t.getValueSize(),v=Array.from(t.values.slice(0,k));n++;return new t.constructor(t.name,[0,c.duration],v.concat(v));});c.userData1029=n;
+    if(c.name==='mx-disappunto')_B1050.dis.push(c);});
+  _gambeRiposo1050();
   try{if(typeof window!=='undefined')(window.__CPM_IDLE1029=window.__CPM_IDLE1029||[]).push(n);}catch(_e){}return n;}
 function loadGLB(url){
   // [7.8.1 collaudo PO «mai burattini»] NON cachare i FALLIMENTI: prima un errore transitorio (rete mobile

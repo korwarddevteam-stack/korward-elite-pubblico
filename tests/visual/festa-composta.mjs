@@ -17,7 +17,10 @@ async function braccio(rosso) {
   await page.waitForFunction(() => window.__CPM_CER425 && window.__CPM_CER425.beatsD, null, { timeout: 60000 });
   const out = {};
   for (const [k, T, attesa] of [['A', 4.5, 2500], ['B', 10.5, 5000]]) {
-    await page.evaluate(t => { window.__CPM_CERT_SET = t; }, T); await sleep(attesa);
+    /* [giro 1050 PO-1253] si aspetta il TEMPO DI SCENA (attesa/1000 s dopo T, orologio __CPM_CERT1050), non la parete: sul runner
+       conteso 5 s veri non portavano alla posa dell'alzata (verde 0,107 in CI; riprodotto con la CPU rallentata x14: 0,313). */
+    await page.evaluate(t => { window.__CPM_CERT_SET = t; }, T); await sleep(300);
+    { const t0 = Date.now(); while (Date.now() - t0 < 120000) { const c = await page.evaluate(() => window.__CPM_CERT1050 ? window.__CPM_CERT1050() : null); if (c == null) { await sleep(attesa); break; } if (c >= T + attesa / 1000) break; await sleep(250); } }
     const S = []; for (let i = 0; i < 8; i++) { S.push(await page.evaluate(() => (window.__CPM_FESTAV ? window.__CPM_FESTAV() : []).filter(x => !x.eroe && x.x > -40 && x.x < 10))); await sleep(400); }
     const n = Math.min(...S.map(s => s.length)); const ex = []; let yb = 0;
     for (let c = 0; c < n; c++) { let m = 0; for (let q = 0; q < S[0][c].os.length; q++) { const v = S.map(s => s[c].os[q]); m = Math.max(m, Math.max(...v) - Math.min(...v)); } ex.push(m); const ys = S.map(s => s[c].y); yb = Math.max(yb, Math.max(...ys) - Math.min(...ys)); }

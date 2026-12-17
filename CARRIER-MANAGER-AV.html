@@ -17100,9 +17100,21 @@ function sviluppoColore178(renderer,scene,opts){try{
    fotogramma, lo stesso della posa ferma di _fermo577: busto, braccia e testa respirano come prima, i piedi stanno a terra. Vale per tutte
    le scene che usano quella clip (partita, panchina, ingresso, cerimonie). Rosso __CPM_NO_G1029P = la idle di prima. */
 const _GAMBE1029=/^(pelvis|thigh_[lr]|calf_[lr]|foot_[lr]|ball_[lr]|thigh_twist_01_[lr]|calf_twist_01_[lr]|ik_foot_root|ik_foot_[lr])\./;
+/* [giro 1050 PO-1253, rosso __CPM_NO_G1050D] LE GAMBE DEL DISAPPUNTO SONO QUELLE DEL RIPOSO. Il giro 1029 le ferma sul PRIMO fotogramma
+   del disappunto, che col bacino inchiodato del pacchetto (giro 73) e' una posa a gambe alzate: nella dissolvenza disappunto<->riposo
+   un piede si alzava fino a 0,24 e strisciava 0,3 u senza un passo (eroe-gambe-1029, partita vera seme 11, al 36' e al 76'; 1,0 s nella
+   7.999.417, 1,1-1,4 s dopo, soglia 1,0). Ora le tracce delle gambe del disappunto tengono il primo fotogramma di `idle` (la base dei
+   gesti fatti da noi, _fermo577): idle e disappunto stanno in pacchetti diversi, quindi la base si ricorda dal primo che arriva. */
+const _B1050={idle:null,dis:[]};
+function _gambeRiposo1050(){try{if(!_B1050.idle||!_B1050.dis.length||(typeof window!=='undefined'&&(window.__CPM_NO_G1050D||window.__CPM_NO_G1029E)))return;
+  _B1050.dis.splice(0).forEach(c=>{c.tracks.forEach(t=>{const v=_B1050.idle[t.name];if(!v||!_GAMBE1029.test(t.name)||v.length!==t.getValueSize()||t.values.length!==2*v.length)return;t.values.set(v,0);t.values.set(v,v.length);});c.userData1050=1;});}catch(_e){}}
 function _idleCalmo1029(g){if(typeof window!=='undefined'&&window.__CPM_NO_G1029P)return 0;const L=(g&&g.animations)||[];let n=0;
   const _e1029=!(typeof window!=='undefined'&&window.__CPM_NO_G1029E);/* [giro 1029, Antonio 16/12 23:19 «Perche' l'eroe muove sempre all'impazzata piedi e gambe?» «Anche dopo un cross o dopo un gol»] anche il DISAPPUNTO dell'eroe (mx-disappunto, «Golf Bad Shot») ha le gambe ferme: misurato (sonda-eroe-gambe-1029, partita vera) piedi a 0,3-0,5 di strada col bacino fermo, 6 s su 26 dell'esito. Mani alla testa e busto restano. Rosso __CPM_NO_G1029E */
-  L.forEach(c=>{if(!c||!(c.name==='idle'||(_e1029&&c.name==='mx-disappunto'))||c.userData1029)return;c.tracks=c.tracks.map(t=>{if(!_GAMBE1029.test(t.name)||t.times.length<3)return t;const k=t.getValueSize(),v=Array.from(t.values.slice(0,k));n++;return new t.constructor(t.name,[0,c.duration],v.concat(v));});c.userData1029=n;});
+  L.forEach(c=>{if(!c||!(c.name==='idle'||(_e1029&&c.name==='mx-disappunto'))||c.userData1029)return;
+    if(c.name==='idle'&&!_B1050.idle){_B1050.idle={};c.tracks.forEach(t=>{if(_GAMBE1029.test(t.name)){const k=t.getValueSize();_B1050.idle[t.name]=Array.from(t.values.slice(0,k));}});}
+    c.tracks=c.tracks.map(t=>{if(!_GAMBE1029.test(t.name)||t.times.length<3)return t;const k=t.getValueSize(),v=Array.from(t.values.slice(0,k));n++;return new t.constructor(t.name,[0,c.duration],v.concat(v));});c.userData1029=n;
+    if(c.name==='mx-disappunto')_B1050.dis.push(c);});
+  _gambeRiposo1050();
   try{if(typeof window!=='undefined')(window.__CPM_IDLE1029=window.__CPM_IDLE1029||[]).push(n);}catch(_e){}return n;}
 function loadGLB(url){
   // [7.8.1 collaudo PO «mai burattini»] NON cachare i FALLIMENTI: prima un errore transitorio (rete mobile
@@ -21432,6 +21444,7 @@ function ThreeMatchView(props){
        che entrano dalla bocca (proc + corpo disegnato, dentro/fuori, ritardo) proiettati in camera (petto, NDC), i veli fra il corpo e la
        bocca, se il corpo sta dentro l'ombra del sole. Nessuna scrittura sulla scena. Lo scivolamento si conta a ogni fotogramma nel ciclo dei
        corpi (`window.__CPM_W411`, armato dalla sonda). */
+    if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_CERT1050=()=>{try{return ceremonyT;}catch(_e){return -1;}};/* [giro 1050 PO-1253] solo collaudo: orologio di scena della cerimonia (festa-composta aspetta il TEMPO DI SCENA, non la parete: sul runner lento 5 s veri non bastavano ad arrivare alla posa) */
     if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_FESTAV=()=>{try{/* [voce nuova: festa composta] testimone solo collaudo: che cosa suona ogni corpo di casa in cerimonia */
       return ((typeof glbAvatars!=='undefined'&&glbAvatars)||[]).filter(a=>a&&a.root&&a.root.visible!==false&&a.proc&&a.proc.visible!==undefined).map(a=>{const acts=(a.mx&&a.mx._actions)||[];
         return {eroe:!!(a.proc&&a.proc._isHero),g:a._gName||null,gw:a._gAct?+a._gAct.getEffectiveWeight().toFixed(2):null,run:a.run?+a.run.getEffectiveWeight().toFixed(2):null,ts:a.run?+a.run.timeScale.toFixed(2):null,spS:a._spS!=null?+a._spS.toFixed(2):null,loco:a._locoName||null,
@@ -25786,7 +25799,12 @@ function ThreeMatchView(props){
                    respinta: MISURATO col testimone __CPM_W31 (gi54 «L'avversario passa») il post-arco `deflect` portava il pallone a 3-6 u dal
                    portatore che lo aveva appena tenuto, e a +2 s non era di nessuno. Il pallone resta suo. */
                 const _k31=!!(P.hlDef&&sr.current._post31&&sr.current._post31.k===(propsRef.current&&propsRef.current.hlSitKey)&&sr.current._post31.ok===false&&sr.current._post31.win);
-                if(!_k31){hlPostArcT=0;hlPostArcType="deflect";}
+                /* [giro 1050 PO-1253, rosso __CPM_NO_G1050F] SUL FALLO NIENTE RESPINTA: il giro 1022 lascia il pallone ai piedi di chi subisce
+                   il fallo, ma qui partiva ancora il post-arco `deflect` con la spinta di lato a caso: misurato (fallo-1022, gi31/128/137) il
+                   pallone rotolava di lato 3-4,5 u mentre l'avversario era a terra, e la distanza finale cambiava da una corsa all'altra
+                   (rosso sul runner 4,01-4,26 contro la soglia 4). Come per il vincitore del giro 31: il pallone resta suo. */
+                const _f1050=!!(P.hlDef&&P.hlDefTraj&&P.hlDefTraj.kind==='foul'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G1022H||window.__CPM_NO_G1050F)));
+                if(!_k31&&!_f1050){hlPostArcT=0;hlPostArcType="deflect";}
                 /* [7.514.0 R2/3 — LA RESPINTA NASCE DAL CONTATTO, NON DAL DADO: audit «le sue velocita' sono
                    estratte a caso» + «rimbalzi senza senso»] L'impulso della parata e' la RIFLESSIONE del volo
                    in arrivo, smorzata (k=0,28 orizzontale — la stessa famiglia di restituzione del deflect a
@@ -34774,6 +34792,10 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           if(_du650!=null){const _cy=_yaw650(_a);let _d=((_du650-(_cy==null?_a.root.rotation.y:_cy))%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;_a.root.rotation.y+=_d*Math.min(dt*8,1);}
           else if(_df650!=null){const _cy650=_yaw650(_a);let _da650=((_df650-(_cy650==null?_a.root.rotation.y:_cy650))%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;_a.root.rotation.y+=_da650*Math.min(dt*10,1);if(_a._gName){_a._tgt517=_df650;_a._aim517=_df650;}}
           else if(_tst419){const _ta419=Math.atan2(GOAL_LINE_X-_p.position.x,0-_p.position.z);let _da419=((_ta419-_a.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;_a.root.rotation.y+=_da419*Math.min(dt*9,1);}
+          else if(_ai===0&&_a._gName==='miss'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G1050G||window.__CPM_NO_G1029E))){/* [giro 1050 PO-1253, rosso __CPM_NO_G1050G] IL DISAPPUNTO
+            NON GIRA IL CORPO: ha le gambe ferme (giro 1029, _idleCalmo1029) e qui il corpo ruotava lo stesso (mira o direzione di corsa):
+            misurato (eroe-gambe-1029, partita vera seme 11) ~130 gradi in 2,5 s al 36' e al 76', i piedi strisciavano in tondo sul prato
+            (1,0 s nella 7.999.417, 1,1-1,4 s dopo, soglia 1,0). Le mani alla testa si fanno dove si e' calciato. */}
           else if(_a._gName&&_a._aim517!=null&&!_a._isGk){/* [7.517.0 R3/2] durante il gesto comanda la MIRA
             latchata al montaggio: prima la rotazione si spegneva sotto ~1,8 u/s (gate _gsp) e il tiro si
             giocava col facing dell'avvicinamento. Turn-rate dedicato, continuo per tutto il gesto. */
@@ -58775,6 +58797,9 @@ function _sbuffo1029(){if(_sbuffo1029T)return _sbuffo1029T;const c=document.crea
 function _g1029v(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029V);}catch(_e){return true;}}
 let _VELATI1029=0;
 function _veloAttivo1029(){return _VELATI1029>0;}
+/* [giro 1050 PO-1253, solo banco] tetto del velo: 10 s in gioco; sotto ?cpmtest=1 la sonda lo puo' allungare (window.__CPM_TETTO1050, ms)
+   per giudicare la cottura dei volti senza giudicare la velocita' della macchina (sul runner il verde arrivava al tetto con 3 volti su 8) */
+function _tetto1050(){try{const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined')?+window.__CPM_TETTO1050:0;return t>0?t:10000;}catch(_e){return 10000;}}
 function _g1029w(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029W);}catch(_e){return true;}}
 /* [giro 1029] l'orologio di una scena sta fermo finche' il velo la copre: chi ha una cronologia sposta la sua origine di quanto restituisce (ms) */
 const _VT1029={ms:0,da:0};/* tempo totale passato sotto un velo (ms): un solo conto per tutti gli orologi, cosi' scena e riquadro si spostano uguali */
@@ -58804,7 +58829,7 @@ function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,vel
   const mostra=(tetto)=>{V.fatto=true;try{if(V.attesa&&V.attesa.parentNode)V.attesa.parentNode.removeChild(V.attesa);}catch(_e){}V.attesa=null;if(V.velato){V.velato=false;if(_VELATI1029===1)_VT1029.ms+=performance.now()-_VT1029.da;_VELATI1029=Math.max(0,_VELATI1029-1);const c=r.domElement;c.style.transition='filter .25s ease-out';c.style.filter='';const w=W();w.rivelate++;if(tetto)w.tetto++;const ms=performance.now()-V.t0;if(ms>w.msMax)w.msMax=Math.round(ms);}};
   r.render=function(s,c){try{if(!V.fatto&&s&&s.isScene&&!s.userData.noVelo1029&&_g1029v()){
       if(!V.velato){if(_voltiInArrivo1029(s)){V.cam=c;V.velato=true;V.t0=performance.now();if(_VELATI1029===0)_VT1029.da=V.t0;_VELATI1029++;r.domElement.style.filter='brightness(0)';/* nero, non trasparente: a opacita' 0 il browser non compone la tela e la prima resa vera (materiali delle teste) slitta a velo alzato */W().velate++;V.attesa=_attesa1029(r.domElement);}}
-      else if(V.velato){if(V.ok)mostra(V.ok===2);else if(performance.now()-V.t0>10000)V.ok=2;else if(V.k++%4===0){if(!_voltiInArrivo1029(s))V.ok=1;}else if(_g1029w()&&c===V.cam)return;}}/* solo la camera della scena: i primi piani dei testimoni (pelle-240) si disegnano sempre */
+      else if(V.velato){if(V.ok)mostra(V.ok===2);else if(performance.now()-V.t0>_tetto1050())V.ok=2;else if(V.k++%4===0){if(!_voltiInArrivo1029(s))V.ok=1;}else if(_g1029w()&&c===V.cam)return;}}/* solo la camera della scena: i primi piani dei testimoni (pelle-240) si disegnano sempre */
     if(s&&s.userData&&s.userData.capelli1029)_capelliScena1029(r,s);}catch(_e){}return R(s,c);};/* [giro 1029] sotto il velo si disegna un fotogramma su quattro: il tempo va alla cottura dei volti (rosso __CPM_NO_G1029W) *//* volti pronti: si disegna ancora UNA volta sotto il velo (la prima resa delle teste cotte compila i materiali: sul banco 8 s) e si alza al fotogramma dopo, cosi' la scena ferma l'orologio anche per quella resa */
   r.__velo1029=V;}catch(_e){}return r;}
 (function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__v1029)return;const O=THREE.WebGLRenderer;

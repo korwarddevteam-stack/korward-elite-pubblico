@@ -18,7 +18,10 @@ const srv = await startServer(); const url = `http://localhost:${srv.address().p
 let tuttiOk = true;
 for (const nome of (process.env.CPM_SCENE || 'parata,spogliatoio,presentazione').split(',')) {
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
-if (ROSSO) await page.addInitScript(() => { window.__CPM_NO_G1029C = true; });
+/* [giro 1050 PO-1253] dal giro 1035 (mappaTesta1035) ogni trama della testa nasce gia' a 1024: col solo __CPM_NO_G1029C il difetto
+   «capelli a 2048 in parata» non si puo' piu' produrre e il rosso non cadeva mai (runner e banco). Il rosso toglie entrambe le
+   riduzioni (__CPM_NO_G1035C riporta le mappe a 2048): cosi' giudica di nuovo che, senza riduzione, il guardiano vede il difetto. */
+if (ROSSO) await page.addInitScript(() => { window.__CPM_NO_G1029C = true; window.__CPM_NO_G1035C = true; });
 const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
 await page.goto(url, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
