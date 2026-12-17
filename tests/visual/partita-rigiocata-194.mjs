@@ -12,6 +12,12 @@ import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harne
 import { aspettaFischio270 } from './lib/fischio-270.mjs';
 const fischio270 = [];
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-194-primavera-w38.json', import.meta.url)));
+/* [giro 1040] la conferenza pre-partita esce solo coi big match (mw >= 7). Nel salvataggio del PO il titolo e' gia' vinto (87 punti contro 55)
+   e dal «verdetto gia' scritto non pesa» il peso e' 1 (misurato: calcMatchWeight 1, verdettoDeciso titoloVinto): la conferenza non si apriva
+   mai e il verde non era giudicabile (confPrima false nei due bracci). Si DERIVA in memoria una corsa al titolo aperta: l'Altoadige primo con
+   2 punti sulla seconda e una giornata da giocare (corsa al titolo +3, finale di stagione +3 → mw 7). Il resto del salvataggio non cambia. */
+{ const st = save.player.standings || []; const me = st.find(r => r.id === save.player.club.id); const altri = st.filter(r => r !== me).map(r => r.pts || 0);
+  if (me && altri.length) { const sec = Math.max(...altri); const d = me.pts - (sec + 2); me.pts = sec + 2; me.wins = Math.max(0, (me.wins || 0) - Math.ceil(d / 3)); } }
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(rosso) {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
