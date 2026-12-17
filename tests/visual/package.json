@@ -814,6 +814,7 @@
     "guance-627": "node guance-627.mjs",
     "guance-1047": "node guance-1047.mjs",
     "volti-1053": "node volti-1053.mjs",
+    "ombra-1056": "node ombra-1056.mjs",
     "respiro-534": "node respiro-534.mjs",
     "macchina-755": "node macchina-755.mjs",
     "stempiati-554": "node stempiati-554.mjs && CPM_NO554=1 node stempiati-554.mjs",

@@ -2450,7 +2450,7 @@ function _chioma470(geo,M,kf){const S=TESTE470,T=THREE,n=geo.attributes.position
   if(_g604())_orbite604(pos,nor,n);/* [giro 604] orbite e piega sotto le sopracciglia: stessa piega, facce rivolte in basso (vedi _orbite604) */
   if(_g627())_guance627(pos,nor,n);/* [giro 627] guance lontane dal sole: normali piegate verso il raggio della testa (vedi _guance627) */
   g.setAttribute('normal',new T.BufferAttribute(nor,3));
-  if(_g1047()){const n47=new Float32Array(nor);_volto1047(pos,n47,n);g.setAttribute('n1047',new T.BufferAttribute(n47,3));}/* [giro 1047] seconda normale del viso, piegata in avanti: la usa lo shader solo col sole basso (vedi _volto1047) */if(geo.boundingSphere)g.boundingSphere=geo.boundingSphere.clone();else g.computeBoundingSphere();g.boundingSphere.radius+=0.06;g.userData.mosso470=mosso;return g;}
+  if(_g1047()){const n47=new Float32Array(nor);_volto1047(pos,n47,n);g.setAttribute('n1047',new T.BufferAttribute(n47,3));}/* [giro 1047] seconda normale del viso, piegata in avanti: la usa lo shader solo col sole basso (vedi _volto1047) */if(_g1056())g.setAttribute('o1056',new T.BufferAttribute(_ombra1056(pos,nor,n),1));/* [giro 1056] ombra morbida sotto il mento (vedi _ombra1056) */if(geo.boundingSphere)g.boundingSphere=geo.boundingSphere.clone();else g.computeBoundingSphere();g.boundingSphere.radius+=0.06;g.userData.mosso470=mosso;return g;}
 /* [giro 596 · PO-760] LE ALI DEL NASO SCURE AL TRAMONTO. Sulla testa cotta le facce delle ali del naso guardano in BASSO (32-36 vertici su 85
    del naso con normale y < -0,3, minimo -0,99, sonda-596): non le prende ne' il sole ne' la luce del fotografo, solo il lato «terreno»
    dell'emisfero. Di giorno l'emisfero e' forte (cielo 0,85) e le ali restano leggibili; al tramonto la luce e' quasi tutta direzionale
@@ -2505,6 +2505,29 @@ function _guance627(pos,nor,n){const S=TESTE470,ss=_ss470,K=0.8;for(let i=0;i<n;
    nelle cerimonie e in PARTITA il materiale resta quello di prima (stesso programma, stessa normale): in partita al tramonto la piega
    schiariva i visi di +3,3 L* di mediana (misura-532: 4,6 contro 1,3) e li' le chiazze non sono misurate: resta aperto. Rosso
    window.__CPM_NO_G1047 (niente attributo, niente shader: come prima). */
+/* [giro 1056 · PO-1259] OMBRA SOTTO IL MENTO NELLE RIPRESE DAL BASSO. Misurato (sonda-1056.mjs, testimone _basso1056: camera 35 gradi
+   sotto il mento, partita di giorno, 5 visi): le facce rivolte in basso (sotto la mascella, collo sotto il mento) escono dalla resa quanto
+   le dipinge il ritratto, cioe' le luci della scena non aggiungono ombra (resa meno ritratto: sotto -0,9 L* contro viso +0,6 di mediana);
+   dove il ritratto non ha ombra dipinta (pelle chiara, niente barba) il sotto del mento ha la stessa luce del viso e il volto sembra
+   appiccicato al collo. Una testa vera, con la luce dall'alto, ha sotto il mento un'ombra di contatto: la mascella copre il cielo al collo
+   e il sotto della mascella guarda solo il terreno. Qui un attributo per vertice (o1056, 0 = niente) solo sulle teste cotte: il sotto
+   della mascella (normale verso il basso, fra la base del collo e il mento) e il collo sotto lo sbalzo del mento (quanto il mento sporge
+   in avanti sopra il vertice, rispetto a quanto il vertice sta sotto), a zero sopra il mento e verso la cucitura col corpo. Lo shader
+   moltiplica la luce diffusa e speculare per 1 - A·o1056: il viso sopra il mento non cambia di un bit. SOLO IN PARTITA DI GIORNO E AL
+   TRAMONTO (interruttore _A1056 scritto da d532Partita): misurata la luce che fa ombra (resa meno ritratto, sotto meno viso), partita
+   giorno -3,2 e tramonto -2,8 contro notte -19,5, serata -29,2, ritiro giorno -13,8 e tramonto -42: dove l'ombra c'e' gia' non si tocca.
+   Rosso
+   window.__CPM_NO_G1056 (niente attributo, niente shader: come prima). */
+function _g1056(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1056);}
+const A1056=0.55,_A1056={value:0};/* intensita' (A1056) e interruttore condiviso della partita: d532Partita lo accende di giorno e al tramonto */
+function _ombra1056(pos,nor,n){const S=TESTE470,ss=_ss470,M=S.MENTO||1.5247,o=new Float32Array(n),NB=24,X0=-0.096,DX=0.008,jf=new Float32Array(NB).fill(-9);
+  for(let i=0;i<n;i++){const y=pos[i*3+1];if(y<M-0.008||y>M+0.035)continue;const b=Math.floor((pos[i*3]-S.CX-X0)/DX);if(b<0||b>=NB)continue;const z=pos[i*3+2];if(z>jf[b])jf[b]=z;}
+  for(let i=0;i<n;i++){const x=pos[i*3]-S.CX,y=pos[i*3+1],z=pos[i*3+2],dz=z-S.CZ;if(y>M+0.05||y<1.44||dz<-0.03)continue;
+    const fr=ss(-0.03,0.01,dz),cuc=ss(1.45,1.49,y);let oj=0,on=0;
+    const ny=nor[i*3+1];if(y>M-0.015)oj=ss(-0.25,-0.75,ny)*0.85*(1-ss(M+0.03,M+0.05,y));
+    const b=Math.floor((x-X0)/DX);if(b>=0&&b<NB&&jf[b]>-1&&y<M+0.005){const ov=jf[b]-z,h=Math.max(0.006,M-y+0.008);if(ov>0)on=Math.atan2(ov,h)/(Math.PI/2);}
+    o[i]=Math.min(1,Math.max(oj,on))*fr*cuc;}
+  return o;}
 function _g1047(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1047);}
 function _volto1047(pos,nor,n){const S=TESTE470,ss=_ss470,K=1,F=1;for(let i=0;i<n;i++){const x=pos[i*3]-S.CX,y=pos[i*3+1],z=pos[i*3+2],ax=Math.abs(x);if(z<-0.01||y<1.5||y>1.7||ax>0.115)continue;
   const k=K*(1-ss(0.09,0.115,ax))*ss(1.5,1.53,y)*(1-ss(1.675,1.7,y))*ss(-0.01,0.02,z);if(k<=0)continue;
@@ -2562,7 +2585,7 @@ function _g1046(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1046);}
 function _g1053(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1053);}
 const _W1053={value:0};
 function walk1046(on){_walk1046=!!on;}
-function d532Partita(tod){try{_W1053.value=(_g1053()&&_g1047()&&(tod==='day'||tod==='dusk'))?1:0;}catch(_e3){}try{if(typeof THREE==='undefined')return;if(!_D532P)_D532P=new THREE.Vector3(1,1,1);const q=_d532('partita',tod);const w=(_walk1046&&_g1046())?((typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_W1046)||W1046):[1,1,1];_D532P.set(q[0]*w[0],q[1]*w[1],q[2]*w[2]);try{if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_D1046={walk:_walk1046,v:[_D532P.x,_D532P.y,_D532P.z]};}catch(_e2){}}catch(_e){}}
+function d532Partita(tod){try{_W1053.value=(_g1053()&&_g1047()&&(tod==='day'||tod==='dusk'))?1:0;}catch(_e3){}try{_A1056.value=(_g1056()&&(tod==='day'||tod==='dusk'))?A1056:0;}catch(_e4){}try{if(typeof THREE==='undefined')return;if(!_D532P)_D532P=new THREE.Vector3(1,1,1);const q=_d532('partita',tod);const w=(_walk1046&&_g1046())?((typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_W1046)||W1046):[1,1,1];_D532P.set(q[0]*w[0],q[1]*w[1],q[2]*w[2]);try{if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_D1046={walk:_walk1046,v:[_D532P.x,_D532P.y,_D532P.z]};}catch(_e2){}}catch(_e){}}
 const _U556={value:1};/* [giro 556] interruttore condiviso (1 = correzione accesa; il rosso lo mette a 0 alla creazione del materiale; la sonda lo commuta sulla stessa pagina) */
 function _materiale470(base,U,av){const S=TESTE470,T=THREE,gia=S.fatti.get(base);if(gia&&gia.n===U.n)return base;const sotto=(gia&&gia.sotto)||base,c=sotto.clone();c.userData=Object.assign({},sotto.userData||{});S.fatti.set(c,{n:U.n,sotto});
   const pg=U.rit.pe,tg=[_lin470(pg[0]),_lin470(pg[1]),_lin470(pg[2])],u225=sotto.userData&&sotto.userData.u225,bs=[203,133,109],fb=(sotto.userData&&sotto.userData.lin240===false)?(v=>v/255):_lin470;
@@ -2572,7 +2595,7 @@ function _materiale470(base,U,av){const S=TESTE470,T=THREE,gia=S.fatti.get(base)
   const w1047=(_g1047()&&!(sotto.userData&&sotto.userData.auto240)&&/-dusk$/.test((av&&av.userData&&av.userData.scena240)||''))?{value:1}:(_g1047()&&_g1053()&&sotto.userData&&sotto.userData.auto240)?_W1053:null;/* [giro 1053] in partita l'interruttore condiviso (1 di giorno e al tramonto, 0 di notte) *//* [giro 1047] solo col sole basso del ritiro al tramonto (la partita resta com'era, vedi _volto1047) */S.fatti.get(c).w1047=w1047;/* per le sonde: prima/dopo sulla stessa posa */
   const prima=sotto.onBeforeCompile,chiave=sotto.customProgramCacheKey?sotto.customProgramCacheKey():'';c.map=U.tex;const g556=true;_U556.value=(typeof window!=='undefined'&&window.__CPM_NO_G556)?0:1;if(c.color)c.color.set(0xffffff);
   c.onBeforeCompile=(sh,r)=>{try{if(prima)prima.call(sotto,sh,r);}catch(_e){}sh.uniforms.uK470={value:K};sh.uniforms.uResa470=sh.uniforms.uResa240||{value:new T.Vector3(1,1,1)};sh.uniforms.uD532={value:d532v};if(mk496)sh.uniforms.uMk532={value:mk496};sh.uniforms.uC869={value:c869v};
-    if(w1047&&sh.vertexShader.indexOf('#include <beginnormal_vertex>')>=0){sh.uniforms.uW1047=w1047;sh.vertexShader='attribute vec3 n1047;\nuniform float uW1047;\n'+sh.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nif(uW1047>0.0&&dot(n1047,n1047)>0.5)objectNormal=normalize(mix(objectNormal,n1047,uW1047));');}/* [giro 1047] la geometria senza n1047 (testa non ancora cotta) legge 0: resta la normale */
+    if(_g1056()&&sotto.userData&&sotto.userData.auto240&&sh.vertexShader.indexOf('#include <begin_vertex>')>=0&&sh.fragmentShader.indexOf('#include <aomap_fragment>')>=0){sh.uniforms.uA1056=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_A1056)||_A1056;sh.vertexShader='attribute float o1056;\nvarying float vO1056;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvO1056=o1056;');sh.fragmentShader='uniform float uA1056;\nvarying float vO1056;\n'+sh.fragmentShader.replace('#include <aomap_fragment>','{float a1056=1.0-uA1056*clamp(vO1056,0.0,1.0);reflectedLight.directDiffuse*=a1056;reflectedLight.indirectDiffuse*=a1056;reflectedLight.directSpecular*=a1056;reflectedLight.indirectSpecular*=a1056;}\n#include <aomap_fragment>');}/* [giro 1056] ombra di contatto sotto il mento (vedi _ombra1056); la geometria senza o1056 legge 0: niente ombra */if(w1047&&sh.vertexShader.indexOf('#include <beginnormal_vertex>')>=0){sh.uniforms.uW1047=w1047;sh.vertexShader='attribute vec3 n1047;\nuniform float uW1047;\n'+sh.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nif(uW1047>0.0&&dot(n1047,n1047)>0.5)objectNormal=normalize(mix(objectNormal,n1047,uW1047));');}/* [giro 1047] la geometria senza n1047 (testa non ancora cotta) legge 0: resta la normale */
     sh.fragmentShader='uniform vec3 uK470;\nuniform vec3 uResa470;\nuniform vec3 uD532;\nuniform vec3 uC869;\n'+(mk496?'uniform sampler2D uMk532;\n':'')+sh.fragmentShader.replace('#include <color_fragment>','{vec3 t470=texture2D(map,vUv).rgb;diffuseColor.rgb=pow(t470,vec3(2.2))*uK470*uResa470*'+(mk496?'mix(uD532,uC869,texture2D(uMk532,vUv).r)':'uD532')+';diffuseColor.a=1.0;}\n#include <color_fragment>');
     /* [giro 496 · PO-713] IL VELO SUI CAPELLI SCURI. Misurato (misura-496-capelli.mjs): l'albedo della chioma a luce piatta e' gia' piu' scuro
        della figurina (×0,76), ma sotto le luci del giorno la chioma esce ×1,83: un velo ADDITIVO di +16-20 di luminanza, la speculare del
@@ -2588,7 +2611,7 @@ function _materiale470(base,U,av){const S=TESTE470,T=THREE,gia=S.fatti.get(base)
        (terreno grigio; tinta orizzontale su tutte le normali) spostavano la tinta di TUTTO il viso verso il rosso di 4-5 gradi. Corpo, capelli, teste non cotte: invariati. Rosso window.__CPM_NO_G556. */
     if(g556){const L=T.ShaderChunk.lights_pars_begin,a='vec3 irradiance = mix( hemiLight.groundColor, hemiLight.skyColor, hemiDiffuseWeight );';
       if(L&&L.indexOf(a)>=0&&sh.fragmentShader.indexOf('#include <lights_pars_begin>')>=0){sh.uniforms.uG556=_U556;sh.fragmentShader='uniform float uG556;\n'+sh.fragmentShader.replace('#include <lights_pars_begin>',L.replace(a,'vec3 g556=hemiLight.groundColor;g556=mix(g556,vec3(dot(g556,vec3(0.2126,0.7152,0.0722))),uG556'+(mk496?'*(1.0-texture2D(uMk532,vUv).r)':'')+');vec3 irradiance = mix( g556, hemiLight.skyColor, hemiDiffuseWeight );'));const F=S.fatti.get(c);if(F)F.g556=1;}}};
-  c.customProgramCacheKey=()=>chiave+'|t470'+(mk496?'|s496':'')+(g556?'|g556':'')+(w1047?'|w1047':'');c.needsUpdate=true;return c;}
+  c.customProgramCacheKey=()=>chiave+'|t470'+(mk496?'|s496':'')+(g556?'|g556':'')+(w1047?'|w1047':'')+((_g1056()&&sotto.userData&&sotto.userData.auto240)?'|o1056':'');c.needsUpdate=true;return c;}
 function _veste470(av){try{const U=av&&av.userData&&av.userData.testa470;if(!U||!U.tex||!U.mod||typeof THREE==='undefined')return 0;const S=TESTE470;let fatti=0;
     av.traverse(m=>{if(!m.isMesh||!m.material)return;const src=Array.isArray(m.material)?m.material:[m.material];let testa=false;
       const nx=src.map(b=>{if(!b)return b;const nome=(b.userData&&b.userData.base225)||(/^KorwardNativeHair_/.test(b.name)?'Material.002':b.name);if(nome!=='Material.002')return b;testa=true;return _materiale470(b,U,av);});
@@ -3283,6 +3306,37 @@ function _rif532(renderer,cam2,c,px,n,R,Wd,Hd,r,W){try{const T=THREE,S=TESTE470;
     const md=z=>{z.sort((x,y)=>x-y);return z[z.length>>1];};r.px532=a[0].length;if(a[0].length>=30){r.rif532=a.map(md);r.reso532=b.map(md);}
     if(W.foto532&&W.foto532.length<(W.fotoMax532||0)){const fx=(buf)=>{const cv=document.createElement('canvas');cv.width=cv.height=n;const g=cv.getContext('2d'),im=g.createImageData(n,n);for(let y=0;y<n;y++)for(let x=0;x<n*4;x++)im.data[y*n*4+x]=(x%4===3)?255:buf[(n-1-y)*n*4+x];g.putImageData(im,0,0);return cv.toDataURL('image/png');};W.foto532.push({nome:r.nome,resa:fx(px),ritratto:fx(p2)});}
   }finally{renderer.outputEncoding=oe;renderer.toneMapping=tm;renderer.autoClear=ac;renderer.setClearColor(cc,ca);for(const [m,mt] of sw)m.material=mt;for(const t of tmp)t.dispose();}}catch(_e){r.err532=String(_e&&_e.message||_e);}}
+/* [giro 1056 · PO-1259] TESTIMONE DELLA RIPRESA DAL BASSO (sola lettura, solo con window.__CPM_G240W.basso1056). Stesso giro dei corpi
+   di misuraPelle240, ma la camera sta SOTTO il mento (35 gradi dal basso, 0,5 dal viso) e guarda in su. Tre disegni sugli stessi pixel:
+   la resa con le luci della scena; le normali di mondo della sola testa cotta (MeshNormalMaterial, ricondotte al mondo); il ritratto cotto
+   senza luci. Classi di pixel della testa cotta: «sotto» = facce rivolte in basso (normale·su < -0,35: sotto il mento e collo sotto la
+   mascella), «viso» = facce verso la camera del davanti (normale·avanti > 0,7, normale·su > -0,15, sopra la bocca a schermo). r.b1056 = mediane L* delle due classi nella
+   resa e nel ritratto, e dL = sotto - viso (negativo = ombra). W.foto1056 raccoglie le foto (resa) se chiesto. */
+function _basso1056(renderer,scene,c,hp,fwd,su,k,r,W,per,ogg){const T=THREE,S=TESTE470,gl=renderer.getContext(),Wd=gl.drawingBufferWidth,Hd=gl.drawingBufferHeight;
+  let av=null;for(let x=c.ms[0],q=0;x&&q<16&&!av;x=x.parent,q++)if(x.userData&&x.userData.testa470)av=x;const U=av&&av.userData.testa470;r.cotta=!!(U&&U.tex&&U.pronta);if(!r.cotta)return;
+  const cam=new T.PerspectiveCamera(30,Wd/Math.max(1,Hd),0.03,80),f=new T.Vector3().copy(hp).addScaledVector(su,0.0*k).addScaledVector(fwd,0.07*k);
+  const ang=(W.ang1056!=null?W.ang1056:35)*Math.PI/180,d=0.5*k;cam.up.copy(su);cam.position.copy(f).addScaledVector(fwd,Math.cos(ang)*d).addScaledVector(su,-Math.sin(ang)*d);cam.lookAt(f);cam.updateMatrixWorld(true);
+  const vic=[],pw=new T.Vector3();for(const o of ogg){if(o.visible&&pw.setFromMatrixPosition(o.matrixWorld).distanceTo(hp)<2.2*k){o.visible=false;vic.push(o);}}per.forEach(o2=>{if(o2!==c)for(const m of o2.ms){if(m.visible){m.visible=false;vic.push(m);}}});
+  const N=Math.min(Wd,Hd,320),x0=Math.round(Wd/2-N/2),y0=Math.round(Hd/2-N/2),A=new Uint8Array(N*N*4),B=new Uint8Array(N*N*4),C=new Uint8Array(N*N*4);
+  const tmp=[],sw=[],oe=renderer.outputEncoding,ac=renderer.autoClear,cc=renderer.getClearColor(new T.Color()),ca=renderer.getClearAlpha(),tm=renderer.toneMapping;
+  try{renderer.render(scene,cam);gl.readPixels(x0,y0,N,N,gl.RGBA,gl.UNSIGNED_BYTE,A);
+    const nm=new T.MeshNormalMaterial({skinning:true}),verde=new T.MeshBasicMaterial({color:0x00ff00,skinning:true,toneMapped:false,fog:false}),rit=new T.MeshBasicMaterial({map:U.tex,skinning:true,toneMapped:false,fog:false});tmp.push(nm,verde,rit);
+    const giro=(mat)=>{for(const m of c.ms){const a=Array.isArray(m.material)?m.material:[m.material];const nx=a.map(mt=>{const fz=mt&&S.fatti&&S.fatti.get(mt);return (fz&&fz.K)?mat:verde;});m.material=Array.isArray(m.material)?nx:nx[0];}};
+    for(const m of c.ms)sw.push([m,m.material]);
+    renderer.outputEncoding=T.LinearEncoding;renderer.toneMapping=T.NoToneMapping;renderer.setClearColor(0x00ff00,1);renderer.autoClear=false;
+    giro(nm);renderer.clear(true,true,true);for(const m of c.ms)if(m.visible)renderer.render(m,cam);gl.readPixels(x0,y0,N,N,gl.RGBA,gl.UNSIGNED_BYTE,B);
+    for(const [m,mt] of sw)m.material=mt;giro(rit);renderer.clear(true,true,true);for(const m of c.ms)if(m.visible)renderer.render(m,cam);gl.readPixels(x0,y0,N,N,gl.RGBA,gl.UNSIGNED_BYTE,C);
+  }finally{renderer.outputEncoding=oe;renderer.toneMapping=tm;renderer.autoClear=ac;renderer.setClearColor(cc,ca);for(const [m,mt] of sw)m.material=mt;for(const t of tmp)t.dispose();for(const o of vic)o.visible=true;}
+  const Lab=(R,G,Bb)=>{const l=v=>{v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4);};const Y=0.2126*l(R)+0.7152*l(G)+0.0722*l(Bb);return Y>0.008856?116*Math.cbrt(Y)-16:903.3*Y;};
+  const e=cam.matrixWorld.elements,nv=new T.Vector3(),sL=[[],[]],rL=[[],[]];let nTesta=0;const pb=new T.Vector3().copy(hp).addScaledVector(su,0.03*k).addScaledVector(fwd,0.09*k).project(cam),yb=pb.y;/* il «viso» sta sopra la bocca a schermo: il collo davanti sotto il mento guarda anche lui in avanti */
+  for(let i=0;i<A.length;i+=4){if(B[i]<8&&B[i+1]>247&&B[i+2]<8)continue;if(B[i]+B[i+1]+B[i+2]<6)continue;nTesta++;
+    const vx=B[i]/127.5-1,vy=B[i+1]/127.5-1,vz=B[i+2]/127.5-1;nv.set(e[0]*vx+e[4]*vy+e[8]*vz,e[1]*vx+e[5]*vy+e[9]*vz,e[2]*vx+e[6]*vy+e[10]*vz).normalize();
+    const du=nv.dot(su),df=nv.dot(fwd);let cl=-1;if(du<-0.35)cl=0;else if(df>0.7&&du>-0.15&&((y0+((i>>2)/N|0)+0.5)/Hd*2-1)>yb)cl=1;if(cl<0)continue;
+    if(!(C[i]>C[i+2]&&C[i]>40))continue;/* pelle del ritratto (non capelli/barba nera) */
+    sL[cl].push(Lab(A[i],A[i+1],A[i+2]));rL[cl].push(Lab(C[i],C[i+1],C[i+2]));}
+  const md=z=>{if(z.length<40)return null;z.sort((x,y)=>x-y);return +z[z.length>>1].toFixed(1);};
+  const o={nT:nTesta,nS:sL[0].length,nV:sL[1].length,sotto:md(sL[0]),viso:md(sL[1]),rSotto:md(rL[0]),rViso:md(rL[1])};o.dL=(o.sotto!=null&&o.viso!=null)?+(o.sotto-o.viso).toFixed(1):null;o.dLrit=(o.rSotto!=null&&o.rViso!=null)?+(o.rSotto-o.rViso).toFixed(1):null;r.b1056=o;
+  if(W.foto1056&&W.foto1056.length<(W.fotoMax1056||0)){try{const cv=document.createElement('canvas');cv.width=cv.height=N;const g2=cv.getContext('2d'),im=g2.createImageData(N,N);for(let y=0;y<N;y++)for(let x=0;x<N*4;x++)im.data[y*N*4+x]=(x%4===3)?255:A[(N-1-y)*N*4+x];g2.putImageData(im,0,0);W.foto1056.push({nome:r.nome,img:cv.toDataURL('image/jpeg',0.9)});}catch(_e){}}}
 function misuraPelle240(scena,renderer,scene,camera){try{if(typeof window==='undefined'||typeof THREE==='undefined')return;const W=window.__CPM_G240W;if(!W||!W.chiedi||!renderer||!scene)return;
   if(W.scena&&String(scena).indexOf(W.scena)!==0)return;W.chiedi=false;const T=THREE,per=new Map();
   scene.traverseVisible(o=>{if(!o.isSkinnedMesh||!o.skeleton||!o.skeleton.bones||!o.skeleton.bones.length)return;const k=o.skeleton.bones[0];let c=per.get(k);if(!c){c={ms:[],bs:o.skeleton.bones};per.set(k,c);}c.ms.push(o);});
@@ -3302,7 +3356,7 @@ function misuraPelle240(scena,renderer,scene,camera){try{if(typeof window==='und
       let k=1;if(B.foot_l){B.foot_l.getWorldPosition(a);const h=hp.y-a.y;if(h>0.6&&h<3)k=h/1.5;}
       /* il viso segue il collo: in corsa la testa e' piegata in avanti e un primo piano «orizzontale» inquadrava i capelli (misurato sull'eroe in gioco) */
       if(B.neck_01){B.neck_01.getWorldPosition(a);su.copy(hp).sub(a);if(su.lengthSq()>1e-6){su.normalize();fwd.addScaledVector(su,-fwd.dot(su));if(fwd.lengthSq()>1e-6)fwd.normalize();}else su.copy(up);}else su.copy(up);
-      face.copy(hp).addScaledVector(su,0.07*k).addScaledVector(fwd,0.09*k);cam2.up.copy(su);cam2.position.copy(face).addScaledVector(fwd,0.48*k);/* vicina: a 1,25 un compagno in fila finiva fra la camera e il viso (misurato: «viso» rosso maglia) */cam2.lookAt(face);cam2.updateMatrixWorld(true);
+      face.copy(hp).addScaledVector(su,0.07*k).addScaledVector(fwd,0.09*k);cam2.up.copy(su);cam2.position.copy(face).addScaledVector(fwd,0.48*k);/* vicina: a 1,25 un compagno in fila finiva fra la camera e il viso (misurato: «viso» rosso maglia) */cam2.lookAt(face);cam2.updateMatrixWorld(true);if(W.basso1056){_basso1056(renderer,scene,c,hp,fwd,su,k,r,W,per,ogg);out.corpi.push(r);return;}/* [giro 1056] ripresa dal basso (vedi _basso1056) */
       vic.length=0;for(const o of ogg){if(o.visible&&pw.setFromMatrixPosition(o.matrixWorld).distanceTo(hp)<2.2*k){o.visible=false;vic.push(o);}}
       /* gli ALTRI corpi non fanno parte di questo viso: nella festa i compagni si abbracciano e una maglia finiva davanti al primo piano (misurato: «viso» 247,104,92 = rosso maglia) */
       per.forEach(o2=>{if(o2!==c)for(const m of o2.ms){if(m.visible){m.visible=false;vic.push(m);}}});
