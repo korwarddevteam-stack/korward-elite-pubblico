@@ -1490,6 +1490,53 @@ function _cvWordmark(x,cx,cy,h,color,outline){
   return total;
 }
 
+/* [giro 1048 PO-1250 «Migliora esteticamente il tunnel», foto PO dell'ingresso in campo — rosso window.__CPM_NO_G1048: il tubo di prima]
+   IL TUNNEL A SOFFIETTO. Prima il tratto telescopico (tribuna arretrata, tutte le tipologie tranne borgo e arena) era tre scatole:
+   due pareti grigie piatte da 0,16, un tetto piatto e una fascia nel colore del club. Ora e' il tunnel retrattile degli stadi veri:
+   2-4 moduli che si allargano di qualche centimetro verso il campo (si vede l'innesto), ognuno con pareti e volta ribassata in lamiera
+   chiara sfumata (vertici piu' scuri in basso: contatto col prato senza ombre vere), zoccolo scuro, riga nel colore del club, costole
+   metalliche agli innesti; dentro una striscia luminosa in chiave di volta per modulo e due battiscopa a LED; sulla bocca un portale nel
+   colore del club con il bordo interno a LED. Vincoli misurati dai guardiani del tunnel: nessun pezzo oltre z della bocca (_mz) ne'
+   piu' largo di ±3,3 ne' piu' alto di 3,85 (tunnel-285, tunnel-485), e vicino alla bocca entro ±3,16 (l'uscita della sostituzione, tunnel-304); facce interne mai dentro ±2,90 (i corpi, tunnel-245); pareti,
+   zoccoli, costole e montanti etichettati `ost245` come prima. Peso: nessuna texture, 6 materiali, geometrie condivise per modulo,
+   ~10 mesh per modulo + 6 del portale. Testimone inerte window.__CPM_T1048. */
+function _grad1048(geo,lo,hi){/* colore per vertice dall'altezza: lo in basso, hi in alto (moltiplica il colore del materiale) */
+  geo.computeBoundingBox();const y0=geo.boundingBox.min.y,y1=geo.boundingBox.max.y,P=geo.attributes.position,c=new Float32Array(P.count*3);
+  for(let i=0;i<P.count;i++){const f=y1>y0?(P.getY(i)-y0)/(y1-y0):1,v=lo+(hi-lo)*Math.pow(f,0.7);c[i*3]=v;c[i*3+1]=v;c[i*3+2]=v*1.02;}
+  geo.setAttribute('color',new THREE.BufferAttribute(c,3));return geo;}
+function _volta1048(r,len,s,seg){/* mezza volta ribassata: asse lungo z, base a y 0, apice a r*s */
+  const g=new THREE.CylinderGeometry(r,r,len,seg||16,1,true,Math.PI/2,Math.PI);g.rotateX(Math.PI/2);g.scale(1,s,1);return g;}
+function _tunnel1048(o){const {scene,tx,fz,mz,L,w,h,homeHex,frM}=o;const out={moduli:0,mesh:0,maxX:0,maxY:0,maxZ:-1e9,minIn:1e9};
+  const add=(m,tag)=>{if(tag)m.userData.ost245=tag;m.userData.t1048=1;scene.add(m);out.mesh++;m.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(m);
+    out.maxX=Math.max(out.maxX,Math.abs(bb.max.x-tx),Math.abs(bb.min.x-tx));out.maxY=Math.max(out.maxY,bb.max.y);out.maxZ=Math.max(out.maxZ,bb.max.z);return m;};
+  const shM=new THREE.MeshLambertMaterial({color:0xb8bdc5,vertexColors:true,side:THREE.DoubleSide});
+  const plM=new THREE.MeshLambertMaterial({color:0x33373e}),ribM=new THREE.MeshLambertMaterial({color:0x6b717a});
+  const hc=new THREE.Color(homeHex),ledM=new THREE.MeshBasicMaterial({color:hc.clone().lerp(new THREE.Color(0xffffff),0.55)});
+  const lightM=new THREE.MeshBasicMaterial({color:0xfff0d2}),stripeM=frM;
+  const W2=w/2,nS=Math.max(2,Math.min(4,Math.round(L/1.7))),sl=L/nS,OFF=0.06,R_MAX=W2+OFF+0.10,S=0.8/R_MAX;
+  for(let k=0;k<nS;k++){const off=OFF*k/(nS-1),zc=fz+sl*(k+0.5),len=sl-0.02,xi=W2+off;/* xi = asse della parete; faccia interna xi-0,08 */
+    const wg=_grad1048(new THREE.BoxGeometry(0.16,h,len),0.62,1.0),pg=new THREE.BoxGeometry(0.18,0.32,len),stg=new THREE.BoxGeometry(0.03,0.2,len),
+      lg=new THREE.BoxGeometry(0.02,0.04,len*0.9);
+    [-1,1].forEach(sd=>{
+      const wa=new THREE.Mesh(wg,shM);wa.position.set(tx+sd*xi,h/2,zc);add(wa,'tunnel-parete');
+      const pl=new THREE.Mesh(pg,plM);pl.position.set(tx+sd*(xi+0.01),0.16,zc);add(pl,'tunnel-parete');
+      const st=new THREE.Mesh(stg,stripeM);st.position.set(tx+sd*(xi+0.085),1.55,zc);add(st);
+      const le=new THREE.Mesh(lg,ledM);le.position.set(tx+sd*(xi-0.09),0.42,zc);add(le);out.minIn=Math.min(out.minIn,xi-0.1);});
+    const r=xi+0.08,vo=new THREE.Mesh(_grad1048(_volta1048(r,len,S),0.86,1.0),shM);vo.position.set(tx,h,zc);add(vo);
+    const lp=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.03,len*0.62),lightM);lp.position.set(tx,h+r*S-0.07,zc);add(lp);
+    if(k<nS-1){const zr=fz+sl*(k+1);/* costola all'innesto col modulo successivo, piu' largo */
+      const rr=W2+OFF*(k+1)/(nS-1)+0.08+0.02,rb=new THREE.Mesh(_volta1048(rr,0.12,S,14),ribM);rb.position.set(tx,h,zr);add(rb);
+      const rbg=new THREE.BoxGeometry(0.1,h,0.12);[-1,1].forEach(sd=>{const m=new THREE.Mesh(rbg,ribM);m.position.set(tx+sd*(rr-0.05),h/2,zr);add(m,'tunnel-parete');});}
+    out.moduli++;}
+  /* il portale sulla bocca: dentro z <= mz, largo fino a ±3,16 (la sostituzione passa a 3,57 dal centro col corpo di raggio 0,35: tunnel-304) */
+  const xF=W2+OFF,pz=mz-0.16,pg=new THREE.BoxGeometry(0.18,h,0.32);
+  [-1,1].forEach(sd=>{const p=new THREE.Mesh(pg,frM);p.position.set(tx+sd*(xF+0.01),h/2,pz);add(p,'tunnel-pilastro');
+    const le=new THREE.Mesh(new THREE.BoxGeometry(0.03,h-0.25,0.06),ledM);le.position.set(tx+sd*(xF-0.08-0.015),(h-0.25)/2+0.12,mz-0.05);add(le);});
+  const ar=new THREE.Mesh(_volta1048(R_MAX,0.32,S),frM);ar.position.set(tx,h,pz);add(ar);
+  const al=new THREE.Mesh(_volta1048(xF-0.06,0.06,S,20),ledM);al.position.set(tx,h-0.02,mz-0.05);add(al);
+  out.maxZ=+out.maxZ.toFixed(3);out.maxX=+out.maxX.toFixed(3);out.maxY=+out.maxY.toFixed(3);out.minIn=+out.minIn.toFixed(3);out.mz=mz;
+  try{if(typeof window!=='undefined')window.__CPM_T1048=out;}catch(_e){}
+  return out;}
 function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   // Scale by prestige: XL(>88) / LG(>72) / MD(>55) / SM(<55)
   const p=typeof stadCfg==="number"?stadCfg:stadCfg.prestige||65;
@@ -2296,11 +2343,14 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       const can=new THREE.Mesh(new THREE.BoxGeometry(_w+1.2,0.14,2.4),new THREE.MeshLambertMaterial({color:0x2f5a36}));can.position.set(_tx,_h+0.5,_fz+1.1);can.rotation.x=-0.12;scene.add(can);}
     else if(_L>0.6){
       const _isA=K46==="arena";_stile=_isA?"vetro":"telescopico";
+      const _g1048=!_isA&&!(typeof window!=='undefined'&&window.__CPM_NO_G1048);
+      if(_g1048){_tunnel1048({scene,tx:_tx,fz:_fz,mz:_mz,L:_L,w:_w,h:_h,homeHex,frM:_frM});}
+      else{
       const wM=_isA?_plexiM:new THREE.MeshLambertMaterial({color:0x2a2f38});
       [-1,1].forEach(sd=>{const w=new THREE.Mesh(new THREE.BoxGeometry(0.16,_h,_L),wM);w.position.set(_tx+sd*_w/2,_h/2,_fz+_L/2);w.userData.ost245='tunnel-parete';scene.add(w);});
       const rf=new THREE.Mesh(new THREE.BoxGeometry(_w+0.5,0.3,_L),_isA?_roofDarkM:new THREE.MeshLambertMaterial({color:0x22262e}));rf.position.set(_tx,_h+0.15,_fz+_L/2);scene.add(rf);
       const band=new THREE.Mesh(new THREE.BoxGeometry(_w+0.6,0.32,0.3),_isA?new THREE.MeshBasicMaterial({color:new THREE.Color(homeHex).lerp(new THREE.Color(0xffffff),0.3)}):_frM);
-      band.position.set(_tx,_h+0.05,_mz-0.1);scene.add(band);}
+      band.position.set(_tx,_h+0.05,_mz-0.1);scene.add(band);}}
     /* [giro 411 PO-677 «Tunnel dei giocatori ancora da migliorare. Sembrano appiccicati al tunnel e piano piano si staccano. Non c'e' un
        effetto 3D realistico» — rosso __CPM_NO_G411: il piano nero sulla faccia del basamento]
        MISURATO prima (misura-411, corpi accesi, telefono e PC, notte): la bocca era un piano nero sulla faccia di un blocco pieno, profondita'
