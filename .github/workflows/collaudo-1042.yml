@@ -1,0 +1,35 @@
+name: Collaudo giro 1042 (partita-vera + career-critical)
+# [giro 1042, PO-1244] Collaudo di produzione sulle ultime versioni. Solo a mano, sola lettura. Esiti nei log dei job.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prova:
+    strategy:
+      fail-fast: false
+      matrix:
+        lavoro: [partita-vera, career-critical]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: tests/visual
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - name: Chromium
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Prova
+        run: npm run "${{ matrix.lavoro }}" 2>&1
