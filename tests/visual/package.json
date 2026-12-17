@@ -1227,6 +1227,7 @@
     "hocus-588": "node hocus-588.mjs",
     "provini-588": "node provini-588.mjs",
     "tunnel-529": "node tunnel-529.mjs && CPM_PROVA_ROSSO=1 node tunnel-529.mjs",
+    "tunnel-1048": "node tunnel-1048.mjs && CPM_PROVA_ROSSO=1 CPM_FOTO=0 node tunnel-1048.mjs",
     "confronto-531": "node confronto-531.mjs",
     "serata-535": "node serata-535.mjs",
     "difesa-582": "node difesa-582.mjs",
