@@ -609,6 +609,38 @@ function MISURA(W) {
       if (pieno) { R.nMarca++; if (R.marca.length < 6) R.marca.push((b.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40)); }
     });
   } catch (_e) {}
+  /* [giro 1058 · PO-1261] TESTI TAGLIATI e SCORRIMENTI ANNIDATI.
+     troncati: elementi visibili con testo il cui contenuto e' piu' largo (o, con line-clamp, piu' alto) del
+       riquadro che lo ritaglia (overflow hidden/clip) — si legge solo «Giocatore del me…». Distinti in
+       `ellissi` (voluto: text-overflow ellipsis / line-clamp) e `secchi` (tagliati senza puntini: il difetto vero).
+     annidati: contenitori con overflow-y auto/scroll che scorrono davvero (scrollHeight > clientHeight + 2)
+       dentro lo scorritore principale: due scorrimenti sovrapposti = il dito resta intrappolato. */
+  try {
+    const trs = []; const ann = [];
+    document.querySelectorAll('body *').forEach(e => {
+      const cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
+      const ox = cs.overflowX, oy = cs.overflowY;
+      const clipX = ox === 'hidden' || ox === 'clip', clipY = oy === 'hidden' || oy === 'clip';
+      const ha = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
+      if (ha && (clipX || clipY)) {
+        const dx = e.scrollWidth - e.clientWidth, dy = e.scrollHeight - e.clientHeight;
+        const clamp = cs.webkitLineClamp && cs.webkitLineClamp !== 'none';
+        const tagX = clipX && dx > 1 && cs.whiteSpace !== 'normal' ? dx : 0;
+        const tagY = (clipY && dy > 1) ? dy : 0;
+        if (tagX || (tagY && (clamp || cs.whiteSpace !== 'normal' || true))) {
+          const ell = cs.textOverflow === 'ellipsis' || !!clamp;
+          trs.push({ sel: sel(e), dx: tagX, dy: tagY, ell, t: (e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40), fs: Math.round(parseFloat(cs.fontSize)) });
+        }
+      }
+      if ((oy === 'auto' || oy === 'scroll') && e.scrollHeight > e.clientHeight + 2 && r.height > 40 && e !== document.scrollingElement) {
+        ann.push({ sel: sel(e), h: Math.round(r.height), sh: e.scrollHeight });
+      }
+    });
+    R.troncati = { n: trs.length, ellissi: trs.filter(x => x.ell).length, secchi: trs.filter(x => !x.ell).length, lista: trs.filter(x => !x.ell).slice(0, 12), listaEll: trs.filter(x => x.ell).slice(0, 12) };
+    R.annidati = { n: ann.length, lista: ann.slice(0, 8) };
+  } catch (_e) { R.troncati = { n: -1, ellissi: 0, secchi: 0, lista: [], listaEll: [] }; R.annidati = { n: -1, lista: [] }; }
   return R;
 }
 
@@ -646,7 +678,7 @@ async function congela(page) {
 /* ── apertura delle pagine ─────────────────────────────────────────────────────────────────── */
 
 async function apri(browser, port, taglia, initArg, query, errori) {
-  const page = await browser.newPage({ viewport: { width: taglia.w, height: taglia.h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  const page = await browser.newPage({ viewport: { width: taglia.w, height: taglia.h }, deviceScaleFactor: 1, isMobile: taglia.w < 900, hasTouch: taglia.w < 900 });
   page.on('pageerror', e => errori.push(`${taglia.w}px · ${String(e.message).slice(0, 120)}`));
   await installCdnRoutes(page);
   await page.addInitScript(INIT, initArg);
@@ -832,7 +864,7 @@ if (process.env.CPM_PROVA_TARDIVO === 'presto') setTimeout(() => { Promise.rejec
 /* ctx PARTITA (opt-in, CPM_PARTITA=1) — la strada delle sonde di gioco: nuova carriera -> provino -> partita viva,
    autoplay a seme fisso; si misura l'HUD in gioco (minuto >= 8) e, se arriva entro 150 s, l'HUD con la scelta dell'eroe. */
 if (PARTITA) {
-  const page = await browser.newPage({ viewport: { width: TAGLIE[0].w, height: TAGLIE[0].h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  const page = await browser.newPage({ viewport: { width: TAGLIE[0].w, height: TAGLIE[0].h }, deviceScaleFactor: 1, isMobile: TAGLIE[0].w < 900, hasTouch: TAGLIE[0].w < 900 });
   page.on('pageerror', e => errori.push(`partita · ${String(e.message).slice(0, 120)}`));
   await installCdnRoutes(page);
   await page.addInitScript(INIT, { seme: SEME, tema: TEMA, rossi: ROSSI, fisAperte: FIS_APERTE });
@@ -950,6 +982,9 @@ tab('3 · Testo reso sotto i 10 px — sotto/totale (minimo)', m => `${m.nPiccol
 tab('3-bis · Testo SOTTO IL PAVIMENTO DICHIARATO (11 px = FS.caption) — sotto/totale', m => `${m.nSottoPav}/${m.nTesto}`, w => somma(w, 'nSottoPav') + '/' + somma(w, 'nTesto'));
 tab('4 · Contrasto sotto soglia WCAG — sotto/misurati (fra parentesi: esclusi per gradiente · per glifo emoji)', m => `${m.nSotto}/${m.nMisurati} (${m.nGradiente} · ${m.nEmoji})`, w => somma(w, 'nSotto') + '/' + somma(w, 'nMisurati'));
 tab('5 · Bottoni pieni di marca (una sola azione primaria per vista)', m => `${m.nMarca}`, w => String(somma(w, 'nMarca')));
+/* [giro 1058] testi tagliati senza puntini · con puntini · scorrimenti annidati */
+tab('5-ter · TESTI TAGLIATI senza puntini (secchi) / con puntini o line-clamp (voluti)', m => m.troncati ? `${m.troncati.secchi} / ${m.troncati.ellissi}` : '-');
+tab('5-quater · SCORRIMENTI ANNIDATI dentro lo scorritore principale', m => m.annidati ? `${m.annidati.n}` : '-');
 
 /* [G1 · il censimento del reso] Non e' un guardiano e non ha una soglia: e' il TABELLONE su cui si
    misura, schermata per schermata, se la direzione grafica e' diventata un sistema o e' rimasta
