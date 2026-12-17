@@ -30,7 +30,7 @@ async function braccio(b, port, flags, nome) {
   await page.waitForFunction((m) => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing' && ((window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0) | 0) >= m, MINP, { timeout: 1200000 }).catch(() => {});
   console.log(`[${nome}] partenza al minuto ${await page.evaluate(() => (window.__CPM_CLOCK ? window.__CPM_CLOCK() : -1))}`);
   const casi = []; let saltati = 0;
-  for (let g = 0; g < GIRI && casi.length < MIN; g++) {
+  for (let g = 0; g < GIRI && (MINP > 3 || casi.length < MIN); g++) {
     await page.evaluate(() => { window.__CPM_FROZEN = false; window.__CPM_APRI653 = 0; });
     await forceSituation(page, 2, { settle: 900, choose: true }); await sleep(1200);
     await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_RESOLVE(0); }); await sleep(3500);
