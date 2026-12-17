@@ -2,7 +2,7 @@
 /* [giro 414 · PO-678] GUARDIANO dell'ATTACCATURA dei capelli: nei primi piani nessuna fascia chiara fra capelli e fronte.
    Gira la sonda misura-414 (ingresso in campo, GLB acceso, ora CONGELATA, 22 corpi con nome × 3 direzioni del viso) di NOTTE e di GIORNO,
    nel braccio verde e nel rosso (window.__CPM_NO_G414 = composizione della maschera del giro 240), due pagine alla volta.
-   Per ogni scatto: ECCESSO = quota di pixel chiari (L* oltre la mediana della pelle interna + 15) nella fascia di pelle a ridosso dei
+   Per ogni scatto: ECCESSO = quota di pixel chiari (L* oltre la mediana della pelle interna + 10, giro 1040: era +15) nella fascia di pelle a ridosso dei
    capelli MENO la stessa quota nella pelle lontana dai capelli (riflessi veri della fronte, luce di lato).
    SOGLIA DICHIARATA (giro 414, prima di scrivere il guardiano): nessuno scatto verde con eccesso > 5 punti; ogni ora con 66/66 scatti
    giudicati (uno non giudicato = rosso). Il ROSSO deve mostrare il difetto: almeno uno scatto con eccesso > 5 punti per ora, altrimenti

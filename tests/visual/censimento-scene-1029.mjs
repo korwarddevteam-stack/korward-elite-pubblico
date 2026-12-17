@@ -56,10 +56,11 @@ for (const nome of scelte) {
   if (mont === true) {
     await page.waitForFunction(() => window.__R1029 && window.__R1029.n > 3, null, { timeout: 90000 }).catch(() => {});
     const t0 = Date.now();
-    for (const t of [2, 5, 9]) {
+    for (const t of (process.env.CPM_FOTO || '2,5,9').split(',').map(Number)) { /* CPM_FOTO: secondi delle foto */
       const att = t * 1000 - (Date.now() - t0); if (att > 0) await sleep(att);
       const f = new URL(`${nome}-${t}s.jpg`, OUT).pathname; await page.screenshot({ path: f, type: 'jpeg', quality: 80 }); R.foto.push(f.split('/').pop());
     }
+    R.velo = await page.evaluate(() => window.__CPM_VELO1029 || null);
     R.costo = await page.evaluate(async () => {
       const W = window.__R1029, rr = W.ul || W.r[0]; if (!rr) return null;
       const n0 = W.n; await new Promise(r => setTimeout(r, 3000)); const fps = (W.n - n0) / 3;
