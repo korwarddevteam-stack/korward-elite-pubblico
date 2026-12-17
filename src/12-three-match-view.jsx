@@ -3087,6 +3087,7 @@ function ThreeMatchView(props){
        che entrano dalla bocca (proc + corpo disegnato, dentro/fuori, ritardo) proiettati in camera (petto, NDC), i veli fra il corpo e la
        bocca, se il corpo sta dentro l'ombra del sole. Nessuna scrittura sulla scena. Lo scivolamento si conta a ogni fotogramma nel ciclo dei
        corpi (`window.__CPM_W411`, armato dalla sonda). */
+    if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_CERT1050=()=>{try{return ceremonyT;}catch(_e){return -1;}};/* [giro 1050 PO-1253] solo collaudo: orologio di scena della cerimonia (festa-composta aspetta il TEMPO DI SCENA, non la parete: sul runner lento 5 s veri non bastavano ad arrivare alla posa) */
     if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_FESTAV=()=>{try{/* [voce nuova: festa composta] testimone solo collaudo: che cosa suona ogni corpo di casa in cerimonia */
       return ((typeof glbAvatars!=='undefined'&&glbAvatars)||[]).filter(a=>a&&a.root&&a.root.visible!==false&&a.proc&&a.proc.visible!==undefined).map(a=>{const acts=(a.mx&&a.mx._actions)||[];
         return {eroe:!!(a.proc&&a.proc._isHero),g:a._gName||null,gw:a._gAct?+a._gAct.getEffectiveWeight().toFixed(2):null,run:a.run?+a.run.getEffectiveWeight().toFixed(2):null,ts:a.run?+a.run.timeScale.toFixed(2):null,spS:a._spS!=null?+a._spS.toFixed(2):null,loco:a._locoName||null,
@@ -7441,7 +7442,12 @@ function ThreeMatchView(props){
                    respinta: MISURATO col testimone __CPM_W31 (gi54 «L'avversario passa») il post-arco `deflect` portava il pallone a 3-6 u dal
                    portatore che lo aveva appena tenuto, e a +2 s non era di nessuno. Il pallone resta suo. */
                 const _k31=!!(P.hlDef&&sr.current._post31&&sr.current._post31.k===(propsRef.current&&propsRef.current.hlSitKey)&&sr.current._post31.ok===false&&sr.current._post31.win);
-                if(!_k31){hlPostArcT=0;hlPostArcType="deflect";}
+                /* [giro 1050 PO-1253, rosso __CPM_NO_G1050F] SUL FALLO NIENTE RESPINTA: il giro 1022 lascia il pallone ai piedi di chi subisce
+                   il fallo, ma qui partiva ancora il post-arco `deflect` con la spinta di lato a caso: misurato (fallo-1022, gi31/128/137) il
+                   pallone rotolava di lato 3-4,5 u mentre l'avversario era a terra, e la distanza finale cambiava da una corsa all'altra
+                   (rosso sul runner 4,01-4,26 contro la soglia 4). Come per il vincitore del giro 31: il pallone resta suo. */
+                const _f1050=!!(P.hlDef&&P.hlDefTraj&&P.hlDefTraj.kind==='foul'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G1022H||window.__CPM_NO_G1050F)));
+                if(!_k31&&!_f1050){hlPostArcT=0;hlPostArcType="deflect";}
                 /* [7.514.0 R2/3 — LA RESPINTA NASCE DAL CONTATTO, NON DAL DADO: audit «le sue velocita' sono
                    estratte a caso» + «rimbalzi senza senso»] L'impulso della parata e' la RIFLESSIONE del volo
                    in arrivo, smorzata (k=0,28 orizzontale — la stessa famiglia di restituzione del deflect a

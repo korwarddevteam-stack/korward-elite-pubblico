@@ -12,7 +12,12 @@ const OUT = new URL('./out/ritiro-1029/', import.meta.url).pathname; fs.mkdirSyn
 const srv = await startServer(); const b = await launchBrowser();
 async function braccio(rosso) {
   const { ctx, page, err, ok } = await apriRitiro(b, srv.address().port, { __CPM_GLB: true, __CPM_TOD: 'day', ...(rosso ? { __CPM_NO_G1029R: 1 } : {}) }, { viewport: { width: 412, height: 838 } });
-  const s = await attendiPronta(page); await sleep(2500);
+  const s = await attendiPronta(page);
+  /* [giro 1050 PO-1253] dal velo dei volti (giro 1029, «scene 3D solo con volti caricati») la tela resta trasparente finche' le teste
+     cotte non sono pronte (tetto 10 s): la foto dopo 2,5 s fissi prendeva il velo (fascia senza un pixel verde, n=0 in entrambi i
+     bracci, sul runner e sul banco). Si aspetta la rivelazione, come le altre sonde delle scene velate. */
+  await page.waitForFunction(() => { const v = window.__CPM_VELO1029; return !v || v.rivelate >= v.velate; }, null, { timeout: 30000 }).catch(() => {});
+  await sleep(2500);
   await page.screenshot({ path: `${OUT}guardiano-${rosso ? 'rosso' : 'verde'}.jpg`, type: 'jpeg', quality: 80 });
   const png = PNG.sync.read(await page.screenshot({ clip: { x: 20, y: 200, width: 330, height: 70 } }));
   let sat = 0, n = 0; for (let i = 0; i < png.data.length; i += 4) { const r = png.data[i], g = png.data[i + 1], bl = png.data[i + 2]; if (g < r || g < bl) continue; const mx = Math.max(r, g, bl), mn = Math.min(r, g, bl); if (mx < 30) continue; sat += (mx - mn) / mx; n++; }

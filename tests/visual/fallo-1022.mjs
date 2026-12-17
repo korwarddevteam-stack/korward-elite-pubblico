@@ -3,7 +3,7 @@
    cartellino mentre in 3D l'avversario restava in piedi e ripartiva palla al piede. Corpi accesi, teatro e costruzione accesi, pagina
    nuova per scena: scene difensive con un'azione che, fallita, vale «foul» (Scivolata netta…), esito forzato «fail».
    Verde: in ogni scena un avversario di campo vicino al pallone suona la caduta (trip/fallen/standUp) e resta dove e' stato toccato
-   (spostamento a terra <= 0,3 u). Rosso (__CPM_NO_G1022H = il descrittore di prima): nessuna caduta. */
+   (spostamento a terra <= 0,3 u) e a 4,5 s di scena il pallone e' entro 2 u da lui (giro 1050). Rosso (__CPM_NO_G1022H = il descrittore di prima): nessuna caduta. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
@@ -37,8 +37,12 @@ async function braccio(flag) {
   }
   await page.close().catch(() => {}); return out;
 }
-const V = await braccio(''), R = await braccio('__CPM_NO_G1022H');
+/* [giro 1050 PO-1253] terzo braccio: col post-arco `deflect` di prima (__CPM_NO_G1050F) il pallone rotolava di lato 3-4,5 u a caso
+   (rosso sul runner 4,01-4,26 contro la soglia 4); ora resta a 1,2 u da chi subisce il fallo in ogni corsa, la soglia scende a 2 e
+   il braccio 1050F deve superarla in almeno una scena. */
+const V = await braccio(''), R = await braccio('__CPM_NO_G1022H'), F = await braccio('__CPM_NO_G1050F');
 await b.close(); srv.close();
-const okV = V.length > 0 && V.every(x => x.cade && x.sposta <= 0.3 && x.dPalla != null && x.dPalla <= 4), okR = R.length > 0 && R.every(x => !x.cade);
-console.log(okV && okR ? 'FALLO-1022 VERDE' : `FALLO-1022 ROSSO (verde ${okV} · rosso separa ${okR})`);
-process.exit(okV && okR ? 0 : 1);
+const okV = V.length > 0 && V.every(x => x.cade && x.sposta <= 0.3 && x.dPalla != null && x.dPalla <= 2), okR = R.length > 0 && R.every(x => !x.cade);
+const okF = F.length > 0 && F.some(x => x.dPalla == null || x.dPalla > 2);
+console.log(okV && okR && okF ? 'FALLO-1022 VERDE' : `FALLO-1022 ROSSO (verde ${okV} · rosso separa ${okR} · respinta di prima separa ${okF})`);
+process.exit(okV && okR && okF ? 0 : 1);

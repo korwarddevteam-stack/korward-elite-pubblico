@@ -12,8 +12,18 @@ const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 
 await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_REC = true; if (r) window.__CPM_NO_ESULTA31 = 1; }, RED);
 await openMatch(page, port, { name: 'Esulta31' }); await sleep(1400);
 const GIS = await page.evaluate(L => { const o = [], S = window.__CPM_SITS || []; for (let i = 0; i < S.length && o.length < L; i++) { const s = S[i]; if (s && s.actions && s.actions[0] && s.actions[0].rew === 'goal' && !s.def) o.push(i); } return o; }, +(process.env.CPM_GOALS || 4));
+/* [giro 1050 PO-1253] la scelta dell'esultanza dipende da dove stanno eroe e compagni al gol (seme da minuto e quota dell'eroe, spazio
+   verso i compagni): sul runner lento le 4 scene pescavano run_to_mates/contained/badge_tap/applause e nessuna braccia al cielo, sul banco
+   badge_tap/arms_up/applause. Il caso che il guardiano giudica si PROVOCA (PROCESSO.md): nella prima scena la scelta e' arms_up,
+   le altre restano quelle del gioco. */
+const forzato = await page.evaluate(() => { try { if (typeof pickCelebration !== 'function' || typeof CELEBRATIONS === 'undefined') return false;
+  const orig = pickCelebration, a = CELEBRATIONS.find(x => x.id === 'arms_up'); if (!a) return false;
+  window.pickCelebration = function (c, o) { if (window.__G1050_ARMS) { window.__G1050_ARMS = 0; return a; } return orig(c, o); };
+  return pickCelebration !== orig; } catch (e) { return 'errore ' + e; } });
+console.log('scelta provocata arms_up nella prima scena:', forzato);
 const righe = [];
 for (const gi of GIS) {
+  if (forzato === true && gi === GIS[0]) await page.evaluate(() => { window.__G1050_ARMS = 1; });
   await page.evaluate(g => { window.__CPM_ESULTA31 = null; window.__CPM_CELEB = null; window.__CPM_CELDONE84 = 0; window.__CPM_CELN = 0; window.__CPM_FORCE_SIT(g, true); }, gi);
   await sleep(700);
   await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; try { window.__CPM_RESOLVE(0); } catch (e) {} });
@@ -31,6 +41,7 @@ const conLift = righe.filter(r => /^(arms_up|jump_arms_up|run_to_crowd|run_wide)
 const sobrie = righe.filter(r => r.pick === 'contained');
 ok(sobrie.every(r => (r.clip | 0) >= 3 || (r.procedurale | 0) >= 3), `esultanza sobria: il gesto e' montato (${sobrie.map(r => (r.clip | 0) + '/' + (r.procedurale | 0)).join(', ') || 'nessuna'})`);
 ok(righe.length >= 2, `scene di gol osservate: ${righe.length}`);
+ok(forzato === true, `scelta arms_up provocata nella prima scena (${forzato})`);
 ok(conLift.length >= 1, `almeno un'esultanza che chiede le braccia al cielo (${conLift.map(r => r.pick).join(', ') || 'nessuna'})`);
 ok(conLift.length && conLift.every(r => r.maniSopraTesta >= 3), `in ogni esultanza con braccia al cielo le mani salgono sopra la testa (${conLift.map(r => r.maniSopraTesta).join(', ')} fotogrammi)`);
 if (err.length) { console.log('\nESULTANZA BRACCIA: FALLITO (' + err.length + ')' + (RED ? ' — atteso col rosso' : '')); process.exit(1); }
