@@ -52,3 +52,17 @@ Sonda in modalita carriera (CPM_CARRIERA1235=1) su Actions, corsa 49929109113. Q
 Causa del vuoto precedente: al 4o avvio la pagina era sulla scheda prepartita (canvas 0), difetto della sonda. Corretto: il punto pulito si misura solo con fase playing e almeno una tela.
 
 Punto pulito (agganci __CPM tolti a partita montata, Scene 1): heap dopo GC 301 MB, tele 41,8 Mpx, Object3D 13571, Skin 883, Mixer 109, Renderer 2. Prima partita (agganci accesi): heap 284 MB, tele 33,5 Mpx, Object3D 13665, Skin 869, Mixer 109. Quindi dopo 3 partite giocate: +17 MB di heap, +8,3 Mpx di tele, oggetti 3D e scheletri invariati. Con agganci accesi i numeri crescono a ogni partita (heap 284/669/1041/1636 MB): effetto dello strumento. Non confermabile ancora oltre la 4a partita: lanciate N=5,6,7.
+
+### PO-1235 (giro 1038): risultato sulle 6 partite di carriera (run 49969062512 e 49952870913)
+
+Punto pulito = agganci `__CPM*` tolti a partita montata (fase playing, scena 1), heap dopo GC. Salvataggio da professionista, partite di carriera giocate dall'autoplay.
+
+| Partite giocate prima del punto | Heap dopo GC | Tele | Object3D | Skin | Mixer |
+|---|---|---|---|---|---|
+| 0 (prima partita, agganci accesi) | 284 MB | 33,5 Mpx | 13665 | 869 | 109 |
+| 3 | 301 MB | 41,8 Mpx | 13571 | 883 | 109 |
+| 4 | 311 MB | 42,6 Mpx | 13833 | 883 | 109 |
+| 5 | 308 MB | 43,5 Mpx | 13814 | 883 | 109 |
+| 6 | 319 MB | 43,9 Mpx | 13925 | 883 | 109 |
+
+Lettura: dopo 6 partite l'heap e' +35 MB sulla prima e le tele +10 Mpx; oggetti 3D, scheletri e mixer sono stabili (nessuna scena trattenuta). Il tetto del guardiano memoria-938 e' 400 MB: 319 MB e' sotto. Gli stessi punti con gli agganci accesi crescono a ogni partita (284/669/1041/1636 MB): effetto dello strumento. Limiti: una sola serie per punto, solo partite di campionato, autoplay; non si misura il telefono reale. Il blocco alla 4a partita della prova di PO-1230 era un limite della sonda (solo 3 provini), non del gioco.
