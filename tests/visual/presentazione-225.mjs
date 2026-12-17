@@ -68,7 +68,9 @@ const fascia = (p) => p.evaluate(() => { const P = window.__CPM_PRES142, T = win
 const tifo = async (p) => { const leggi = () => p.evaluate(() => { const P = window.__CPM_PRES142; let n = 0, vis = false; P.scene.traverse(o => { if (o.name === 'folla129') { n += o.count; vis = o.visible; } });
     const W = window.__CPM_PRES225 || {}, F = window.__CPM_FOLLA129 || {}, D = window.__CPM_PRES192 || {}; return { sagome: n, visibili: vis, dens: n ? F.dens : null, uT: W.uT != null ? W.uT : null, modo: W.tifo || null, provaPx: W.provaPx != null ? W.provaPx : null, dipinti: D.dipinti || 0 }; });
   const a = await leggi(); await sleep(700); const c = await leggi(); return { ...c, anima: a.uT != null && c.uT != null && c.uT > a.uT }; };
-const zone = async (p, foto) => { await p.evaluate(() => { const P = window.__CPM_PRES142; window.__CPM3D = { scene: P.scene, camera: P.cam, renderer: P.renderer }; }); return (await misuraZone(p, 'tribuna', foto || null)).zone; };
+/* [giro 1051, PO-1254] dal giro 1029 la scena resta velata finche' i volti sono cotti (tetto 10 s) e sotto il velo la camera della scena
+   non disegna: la foto degli spalti presa sotto il velo era nera (resa 0, rosso falso sul runner e sul banco). Si misura a velo alzato. */
+const zone = async (p, foto) => { await p.waitForFunction(() => { const P = window.__CPM_PRES142; const V = P && P.renderer && P.renderer.__velo1029; return !V || V.fatto || !V.velato; }, null, { timeout: 15000, polling: 200 }).catch(() => {}); await p.evaluate(() => { const P = window.__CPM_PRES142; window.__CPM3D = { scene: P.scene, camera: P.cam, renderer: P.renderer }; }); return (await misuraZone(p, 'tribuna', foto || null)).zone; };
 /* B · figurina (DOM) contro corpo (materiali + pixel) per il chiamato del battito */
 const colori = (p) => p.evaluate(async () => { const P = window.__CPM_PRES142, T = window.THREE; const im = document.querySelector('[data-cpm="pres200-tv"] img'); if (!im || !im.src) return { errore: 'targhetta senza immagine' };
   if (!im.complete || !im.naturalWidth) await new Promise(r => { im.onload = r; im.onerror = r; setTimeout(r, 4000); });
