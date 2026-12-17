@@ -30,3 +30,39 @@ Un giro Sonnet: far arrivare `memoria-275.mjs` fino alla 6ª partita (capire per
 
 ## Cosa non è stato fatto
 Nessuna modifica al gioco. Nessun dato su telefoni veri: il rallentamento CPU/GL software di Actions non è un dispositivo.
+
+## Aggiunta: sonda del giro 1034 su 6 partite (fotogrammi, CPU rallentata 4×)
+Il lavoro `sonda6` è finito, ma ha giocato **solo 3 partite** (stesso limite: i provini sono tre). Fluidità in gioco fluido (`playing`), tempo per fotogramma con CPU rallentata 4× e grafica software di Actions (valori assoluti non confrontabili con un telefono):
+| partita | durata | fotogrammi | p50 ms | p90 ms | long task (n / ms) |
+|---|---|---|---|---|---|
+| 1 | 419 s | 879 | 183 | 233 | 111 / 15817 |
+| 2 | 613 s | 1080 | 183 | 217 | 89 / 14526 |
+| 3 | 723 s | 1075 | 167 | 217 | 60 / 7278 |
+Nelle prime 3 partite il tempo per fotogramma **non peggiora** (p50 183 → 183 → 167 ms) e i long task calano. Non dice nulla sulla 4ª-6ª.
+
+## Diagnosi del blocco alla 4ª partita (PO-1235)
+Misurato in locale: dopo la 3ª partita lo schermo mostra «PROVINO 3 DI 3 · COMPLETATO … VEDI LE OFFERTE DEI CLUB →». **Non è il gioco**: i provini iniziali sono tre, poi il gioco passa alle offerte. La sonda non entrava in una partita perché non ce n'era una montata (`__CPM_AUTOPLAY` non definito).
+
+## PO-1235 (giro 1038), stato parziale
+
+Sonda in modalita carriera (CPM_CARRIERA1235=1) su Actions, corsa 49929109113. Quattro partite giocate senza blocchi: il gioco non si ferma alla 4a. Con agganci accesi heap dopo GC all avvio 284/486/866/1241 MB e tele 33,9/53,4/96,4/142,7 Mpx (effetto strumento). Il punto pulito a agganci tolti risulta con scena 0 (heap 122 MB): misura non valida, da correggere togliendo gli agganci a partita montata. Corse N=5,6,7 ancora in corso.
+
+### PO-1235: punto pulito valido dopo 3 partite di carriera (run 49952870913, N=4)
+
+Causa del vuoto precedente: al 4o avvio la pagina era sulla scheda prepartita (canvas 0), difetto della sonda. Corretto: il punto pulito si misura solo con fase playing e almeno una tela.
+
+Punto pulito (agganci __CPM tolti a partita montata, Scene 1): heap dopo GC 301 MB, tele 41,8 Mpx, Object3D 13571, Skin 883, Mixer 109, Renderer 2. Prima partita (agganci accesi): heap 284 MB, tele 33,5 Mpx, Object3D 13665, Skin 869, Mixer 109. Quindi dopo 3 partite giocate: +17 MB di heap, +8,3 Mpx di tele, oggetti 3D e scheletri invariati. Con agganci accesi i numeri crescono a ogni partita (heap 284/669/1041/1636 MB): effetto dello strumento. Non confermabile ancora oltre la 4a partita: lanciate N=5,6,7.
+
+### PO-1235 (giro 1038): risultato sulle 6 partite di carriera (run 49969062512 e 49952870913)
+
+Punto pulito = agganci `__CPM*` tolti a partita montata (fase playing, scena 1), heap dopo GC. Salvataggio da professionista, partite di carriera giocate dall'autoplay.
+
+| Partite giocate prima del punto | Heap dopo GC | Tele | Object3D | Skin | Mixer |
+|---|---|---|---|---|---|
+| 0 (prima partita, agganci accesi) | 284 MB | 33,5 Mpx | 13665 | 869 | 109 |
+| 3 | 301 MB | 41,8 Mpx | 13571 | 883 | 109 |
+| 4 | 311 MB | 42,6 Mpx | 13833 | 883 | 109 |
+| 5 | 308 MB | 43,5 Mpx | 13814 | 883 | 109 |
+| 6 | 319 MB | 43,9 Mpx | 13925 | 883 | 109 |
+
+Lettura: dopo 6 partite l'heap e' +35 MB sulla prima e le tele +10 Mpx; oggetti 3D, scheletri e mixer sono stabili (nessuna scena trattenuta). Il tetto del guardiano memoria-938 e' 400 MB: 319 MB e' sotto. Gli stessi punti con gli agganci accesi crescono a ogni partita (284/669/1041/1636 MB): effetto dello strumento. Limiti: una sola serie per punto, solo partite di campionato, autoplay; non si misura il telefono reale. Il blocco alla 4a partita della prova di PO-1230 era un limite della sonda (solo 3 provini), non del gioco.

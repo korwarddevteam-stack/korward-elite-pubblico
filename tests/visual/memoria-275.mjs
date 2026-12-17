@@ -54,7 +54,35 @@ async function tappa(nome) {
 }
 const fase = () => page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null);
 const T = [];
+/* [giro 1038 · PO-1235] CPM_CARRIERA1235=1: dopo i tre provini il gioco passa alle offerte dei club (misurato: «PROVINO 3 DI 3 · COMPLETATO»), quindi oltre la 3ª partita
+   la sonda gioca PARTITE DI CARRIERA con un salvataggio da professionista (playMatch; senza giornata da giocare avanza la settimana). Stesso conto di memoria-275. */
+const CARRIERA = !!process.env.CPM_CARRIERA1235;
+const CLUB1235 = { id: 'liv', n: 'FC Merseyside', a: 'MER', p: 80, c: '#dc2626', c2: '#f5f5f5', nat: '🏴', lg: 'Premier Division' };
+function salva1235() { const s = 78; return { name: 'Memoria Carriera', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: 3, week: 8, weekLived: false, age: 25, ovr: s, tutorialDone: true, position: 'ATT',
+  club: CLUB1235, stats: { 'velocità': s, tecnica: s, fisico: s, 'mentalità': s, tiro: s, passaggio: s, dribbling: s, posizionamento: s }, form: 70, morale: 70, fatigue: 10, coachTrust: 70, teamChemistry: 60, popularity: 40,
+  contract: { duration: 3, wage: 9000, expiresAtSeason: 5 }, matchHistory: [], matches: 0, goals: 0, assists: 0, bankBalance: 80000, history: [], worldMemory: [], rival: null, totalMatches: 40, totalGoals: 15, log: [], diary: [], sagas: {},
+  campDone: true, presidentModalSeason: 3, jerseyNumSeason: 3, drawSeen: 3, mercatoSeen: 3, presentSeason: 3 }; }
+async function prossima1235() { /* entra nella prossima partita di carriera; ritorna l'ultimo esito (true = in partita) */
+  let r = null;
+  for (let k = 0; k < 40; k++) {
+    r = await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} try { window.__CPM_CAREER.resolveOpening(); } catch (e) {} try { return window.__CPM_CAREER.playMatch(); } catch (e) { return 'err:' + e.message; } });
+    if (r === true) { const ok = await page.waitForFunction(() => typeof window.__CPM_AUTOPLAY === 'function' && window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 90000 }).then(() => true).catch(() => false); if (ok) return true; }
+    if (r === 'nomatch') { await page.evaluate(() => { try { return window.__CPM_CAREER.avanza912(); } catch (e) {} }); }
+    await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null); const x = bs.find(b => /Continua|Ho letto|Chiudi|Salta|Vai al|Prossim/i.test(b.textContent || '')); if (x) x.click(); });
+    await sleep(2000);
+  }
+  console.log('DIAG1235 prossima partita non raggiunta, ultimo esito:', r, JSON.stringify(await page.evaluate(() => ({ fase: window.__CPM_PHASE && window.__CPM_PHASE(), bottoni: [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null).map(b => (b.textContent || '').trim().slice(0, 30)).slice(0, 15), testo: document.body.innerText.slice(0, 500) }))));
+  return false; }
+if (CARRIERA) {
+  await page.addInitScript(pl => { localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: pl })); }, salva1235());
+  await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
+  await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 60000 }); await sleep(1200);
+  try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
+  await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 25000 }); await sleep(1500);
+  if (!(await prossima1235())) { await b.close(); srv.close(); process.exit(3); }
+} else {
 await openMatch(page, port, { skipLoadAll: true, name: 'Memoria' });
+}
 T.push(await tappa('avvio-1'));
 if (process.env.CPM_SNAP1_275) { await page.evaluate(() => window.gc()); const ws = (await import('fs')).createWriteStream(process.env.CPM_SNAP1_275); /* [indagine degrado] istantanea di riferimento alla 1ª partita */
   const h = e => ws.write(e.chunk); cdp.on('HeapProfiler.addHeapSnapshotChunk', h); await cdp.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); cdp.off('HeapProfiler.addHeapSnapshotChunk', h); await new Promise(r => ws.end(r)); console.log('snapshot 1 scritto'); }
@@ -66,6 +94,7 @@ for (let g = 0; g < PARTITE; g++) {
   T.push(await tappa(`fine-${g + 1} (${p})`));
   if (g === PARTITE - 1) break;
   let ok = false;
+  if (CARRIERA) { ok = await prossima1235(); if (!ok) { T.push(await tappa(`avvio-${g + 2}-NON-RAGGIUNTO`)); break; } }
   for (let k = 0; k < 14 && !ok; k++) {
     await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null); const x = bs.find(b => /Risultati provino|Vai al Provino|Prossimo|Continua|Inizia il provino|Gioca/i.test(b.textContent || '')); if (x) x.click(); });
     await sleep(2500); const f = await fase(); if (f === 'playing' || f === 'walkout' || f === 'matchday') ok = true;
@@ -94,9 +123,19 @@ for (let g = 0; g < PARTITE; g++) {
         let k = 0; const nomi = []; for (const key of Object.getOwnPropertyNames(window)) { if (std.has(key) || !new RegExp(re).test(key)) continue; try { window[key] = null; delete window[key]; k++; nomi.push(key); } catch (e) {} } return { k, nomi: nomi.filter(x => !/^__CPM_/.test(x)).slice(0, 80) }; }, re);
       console.log('tolte', tag, n.k, JSON.stringify(n.nomi)); T.push(await tappa(`avvio-2-senza-${tag}`)); }
   }
+  if (CARRIERA && process.env.CPM_VIAHOOK275 && g + 2 === PARTITE) { /* [giro 1038] il punto pulito vale solo con la partita montata: fase 'playing' e almeno una tela. Se siamo ancora sulla scheda prepartita, si preme Gioca (con gli agganci ancora accesi) fino a montarla. */
+    for (let k = 0; k < 12; k++) { const st = await page.evaluate(() => ({ fase: window.__CPM_PHASE && window.__CPM_PHASE(), canvas: document.querySelectorAll('canvas').length }));
+      console.log('DIAG1235 prima-rimozione', k, JSON.stringify(st)); if (st.fase === 'playing' && st.canvas > 0) break;
+      console.log('DIAG1235 bottoni', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null).map(b => (b.textContent || '').trim().slice(0, 28)).slice(0, 14))));
+      await page.evaluate(s => { try { window.__CPM_AUTOPLAY(true, { seed: s, policy: 'seeded', tickMs: 300 }); } catch (e) {} }, 555 + g * 99); /* l'autoplay porta da solo la scheda prepartita e le formazioni fino al gioco */
+      await sleep(4000); }
+    await sleep(2000); }
   if (process.env.CPM_VIAHOOK275 && g + 2 === PARTITE) { /* [giro rallentamenti] solo all'avvio dell'ULTIMA partita: tolti gli agganci l'autoplay non c'e' piu' (con CPM_PARTITE275=3 la sonda moriva alla 2ª) */ /* tutti gli agganci di collaudo window.__CPM* (funzioni E oggetti): quello che resta e' produzione */
     const n = await page.evaluate(() => { let k = 0; for (const key of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(key)) { try { window[key] = null; delete window[key]; k++; } catch (e) {} } return k; });
-    console.log('agganci __CPM* tolti', n); T.push(await tappa(`avvio-${g + 2}-senza-__CPM`)); }
+    console.log('agganci __CPM* tolti', n);
+    if (CARRIERA) { /* [giro 1038] diagnosi: cosa c'e' sullo schermo subito dopo, e dopo 3 s (la partita e' ancora montata?) */
+      for (const w of [0, 3000]) { await sleep(w); const d = await page.evaluate(() => ({ canvas: document.querySelectorAll('canvas').length, testo: (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 260) })); console.log('DIAG1235 dopo-rimozione +' + w + 'ms', JSON.stringify(d)); } }
+    T.push(await tappa(`avvio-${g + 2}-senza-__CPM`)); }
   if (process.env.CPM_SNAP275 && g + 2 === PARTITE) { /* solo all'avvio dell'ultima, dopo aver tolto gli agganci */ await page.evaluate(() => window.gc()); const ws = (await import('fs')).createWriteStream(process.env.CPM_SNAP275);
     cdp.on('HeapProfiler.addHeapSnapshotChunk', e => ws.write(e.chunk)); await cdp.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); await new Promise(r => ws.end(r)); console.log('snapshot scritto', process.env.CPM_SNAP275); }
   if (process.env.CPM_STOP275) break;
