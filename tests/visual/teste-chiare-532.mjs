@@ -17,7 +17,7 @@ fs.mkdirSync('out/g532', { recursive: true });
 const SOGLIA_R = 4.5, SOGLIA_P = 4, MIN_R = 12, MIN_P = 4, SOLO = (process.env.CPM_SOLO || 'verde,rosso').split(',');
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); const out = {}, ko = [];
 const giro = async (nome, f) => { try { return await f(); } catch (e) { return { errore: String(e && e.message || e).slice(0, 200) }; } };
-if (SOLO.includes('verde')) { out.verdeR = await giro('ritiro', () => ritiro(b, port, 'day', [], 0)); out.verdeP = await giro('partita', () => partita(b, port, 'night', [], 0)); }
+if (SOLO.includes('verde')) { out.verdeR = await giro('ritiro', () => ritiro(b, port, 'day', [], 0)); out.verdeP = await giro('partita', () => partita(b, port, 'night', [], 0, { hl: true, min: 6 })); }
 if (SOLO.includes('rosso')) out.rossoR = await giro('ritiro', () => ritiro(b, port, 'day', ['__CPM_NO_G532'], 0));
 await b.close(); srv.close();
 fs.writeFileSync('out/g532/teste-chiare-532.json', JSON.stringify(out, null, 1));
