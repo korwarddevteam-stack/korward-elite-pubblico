@@ -26,7 +26,7 @@ const t0 = Date.now(); const fasi = {};
 const cotF = {}; let cot0 = 0;
 while (Date.now() - t0 < SEC * 1000) { await sleep(1000); const [f, cm] = await page.evaluate(() => [window.__CPM_PHASE && window.__CPM_PHASE(), (window.__CPM_COTTURA496 || {}).ms || 0]).catch(() => [null, 0]); fasi[f] = (fasi[f] | 0) + 1; if (cm >= cot0) { const k = /^hl_/.test(f || '') ? 'hl' : (f || '?'); cotF[k] = (cotF[k] | 0) + (cm - cot0); } cot0 = cm; }
 fasi.cotturaPerFase = cotF;
-const r = await page.evaluate(() => ({ c: window.__M1035.c, ms: Object.fromEntries(Object.entries(window.__M1035.ms).map(([k, v]) => [k, +v.toFixed(1)])), sz: window.__M1035.sz, rp: window.__M1035.rp, dif: window.__CPM_DIF520 ? { giri: window.__CPM_DIF520.giri, controlli: window.__CPM_DIF520.controlli, vivi: window.__CPM_DIF520.vivi1035 | 0, asc: window.__CPM_DIF520.asc1035 | 0, letti: window.__CPM_DIF520.letti1035 | 0, webgl2: !!(window.__CPM3D && window.__CPM3D.renderer && window.__CPM3D.renderer.capabilities.isWebGL2), gpuC: window.__CPM_DIF520.gpuC, perse: window.__CPM_DIF520.perse, campioni: window.__CPM_DIF520.campioni | 0, letteTela: window.__CPM_DIF520.letteTela1039 | 0, saltati: window.__CPM_DIF520.saltati1039 | 0, tele: (() => { let n = 0; try { for (const k in TESTE470.rit) { const R = TESTE470.rit[k]; if (R && R.tex && R.tex.image && R.tex.image.getContext) n++; } if (TESTE470.cv478) n++; } catch (_e) {} return n; })() } : null, resize74: window.__CPM_RESIZE74 | 0, cottura: window.__CPM_COTTURA496 || null }));
+const r = await page.evaluate(() => ({ let1041: window.__CPM_LET1041 || null, c: window.__M1035.c, ms: Object.fromEntries(Object.entries(window.__M1035.ms).map(([k, v]) => [k, +v.toFixed(1)])), sz: window.__M1035.sz, rp: window.__M1035.rp, dif: window.__CPM_DIF520 ? { giri: window.__CPM_DIF520.giri, controlli: window.__CPM_DIF520.controlli, vivi: window.__CPM_DIF520.vivi1035 | 0, asc: window.__CPM_DIF520.asc1035 | 0, letti: window.__CPM_DIF520.letti1035 | 0, webgl2: !!(window.__CPM3D && window.__CPM3D.renderer && window.__CPM3D.renderer.capabilities.isWebGL2), gpuC: window.__CPM_DIF520.gpuC, perse: window.__CPM_DIF520.perse, campioni: window.__CPM_DIF520.campioni | 0, letteTela: window.__CPM_DIF520.letteTela1039 | 0, saltati: window.__CPM_DIF520.saltati1039 | 0, tele: (() => { let n = 0; try { for (const k in TESTE470.rit) { const R = TESTE470.rit[k]; if (R && R.tex && R.tex.image && R.tex.image.getContext) n++; } if (TESTE470.cv478) n++; } catch (_e) {} return n; })() } : null, resize74: window.__CPM_RESIZE74 | 0, cottura: window.__CPM_COTTURA496 || null }));
 console.log('MISURA1035', JSON.stringify({ sec: SEC, flag: FLAG, fasi, ...r, pageerror: errs.length }));
 let esito = 0;
 if (process.argv.includes('--guardiano')) {
@@ -46,6 +46,12 @@ if (process.argv.includes('--guardiano')) {
     else if (!R9 && !(lt <= 2 * tele + 2 && r.dif.saltati >= 1)) v = ['ROSSO', `letture della tela ${lt} per ${tele} tele (tetto ${2 * tele + 2}), campioni saltati ${r.dif.saltati}`];
     else if (R9 && !(lt >= 2 * giri)) v = ['ROSSO', `il rosso del 1039 non si vede: letture della tela ${lt} in ${giri} giri`];
     else v[1] += ` · letture della tela ${lt} per ${tele} tele in ${giri} giri (saltati ${r.dif.saltati})`; }
+  /* [giro 1041 · PO-1243] i ritratti si leggono un fotogramma DOPO il disegno (verde: g vero su ogni lettura); rosso __CPM_NO_G1041 = lettura subito */
+  const R41 = FLAG.includes('__CPM_NO_G1041'), L41 = r.let1041;
+  if (/^VERDE/.test(v[0])) { if (!L41 || !L41.n) v = ['NON GIUDICATO', 'nessun ritratto letto'];
+    else if (!R41 && !L41.g) v = ['ROSSO', 'ritratti letti subito dopo il disegno'];
+    else if (R41 && L41.g) v = ['ROSSO', 'il rosso del 1041 non si vede'];
+    else v[1] += ` · ritratti ${L41.n} letti ${L41.g ? 'dopo un fotogramma' : 'subito'} (${L41.ms} ms, max ${L41.msMax})`; }
   if (errs.length) v = ['ROSSO', 'pageerror: ' + errs[0]];
   console.log(`difesa-1035 [${rosso ? 'rosso' : 'verde'}] ${v[0]} · ${v[1]}`); esito = /^VERDE/.test(v[0]) ? 0 : 1;
 }
