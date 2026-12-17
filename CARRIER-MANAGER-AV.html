@@ -57023,7 +57023,8 @@ function _chioma470(geo,M,kf){const S=TESTE470,T=THREE,n=geo.attributes.position
   if(_g596())_naso596(pos,nor,n);/* [giro 596] ali del naso: normali piegate verso il raggio della testa (vedi _naso596) */
   if(_g604())_orbite604(pos,nor,n);/* [giro 604] orbite e piega sotto le sopracciglia: stessa piega, facce rivolte in basso (vedi _orbite604) */
   if(_g627())_guance627(pos,nor,n);/* [giro 627] guance lontane dal sole: normali piegate verso il raggio della testa (vedi _guance627) */
-  g.setAttribute('normal',new T.BufferAttribute(nor,3));if(geo.boundingSphere)g.boundingSphere=geo.boundingSphere.clone();else g.computeBoundingSphere();g.boundingSphere.radius+=0.06;g.userData.mosso470=mosso;return g;}
+  g.setAttribute('normal',new T.BufferAttribute(nor,3));
+  if(_g1047()){const n47=new Float32Array(nor);_volto1047(pos,n47,n);g.setAttribute('n1047',new T.BufferAttribute(n47,3));}/* [giro 1047] seconda normale del viso, piegata in avanti: la usa lo shader solo col sole basso (vedi _volto1047) */if(geo.boundingSphere)g.boundingSphere=geo.boundingSphere.clone();else g.computeBoundingSphere();g.boundingSphere.radius+=0.06;g.userData.mosso470=mosso;return g;}
 /* [giro 596 · PO-760] LE ALI DEL NASO SCURE AL TRAMONTO. Sulla testa cotta le facce delle ali del naso guardano in BASSO (32-36 vertici su 85
    del naso con normale y < -0,3, minimo -0,99, sonda-596): non le prende ne' il sole ne' la luce del fotografo, solo il lato «terreno»
    dell'emisfero. Di giorno l'emisfero e' forte (cielo 0,85) e le ali restano leggibili; al tramonto la luce e' quasi tutta direzionale
@@ -57061,6 +57062,28 @@ function _g627(){return !(typeof window!=='undefined'&&window.__CPM_NO_G627);}
 function _guance627(pos,nor,n){const S=TESTE470,ss=_ss470,K=0.8;for(let i=0;i<n;i++){const x=pos[i*3]-S.CX,y=pos[i*3+1],z=pos[i*3+2],ax=Math.abs(x);if(z<0||y<1.52||y>1.65||ax<0.03||ax>0.095)continue;
   const k=K*ss(0.03,0.042,ax)*(1-ss(0.085,0.095,ax))*ss(1.52,1.535,y)*(1-ss(1.635,1.65,y))*ss(0,0.015,z);if(k<=0)continue;
   const dz=z-S.CZ,l=Math.hypot(x,dz)||1;let a=nor[i*3]*(1-k)+x/l*k,b=nor[i*3+1]*(1-k),c=nor[i*3+2]*(1-k)+dz/l*k;const q=Math.hypot(a,b,c)||1;nor[i*3]=a/q;nor[i*3+1]=b/q;nor[i*3+2]=c/q;}}
+/* [giro 1047 · PO-1249] LA CHIAZZA GRIGIA RESTAVA, FUORI DALLA ZONA DEL 627. Misura (sonda-1047.mjs, ritiro al tramonto, 6 volti per passata):
+   con _guance627 acceso le guance avevano ancora 2-23 % di pixel oltre 12 L* sotto il ritratto, e il numero cambiava da una passata
+   all'altra SULLA STESSA PAGINA (volto 3: 2,4 → 7,9 %) perche' la testa si muove e il sole basso del tramonto prende il viso a angoli
+   diversi. Le chiazze stavano dove il 627 non arriva: accanto alle ali del naso sul lato in ombra, all'angolo della bocca, all'angolo
+   esterno dell'occhio, sul bordo del viso; e dentro la zona il 20 % di normale originale bastava a riportare il bordo dei triangoli.
+   Allargare la piega radiale del 627 a tutto il viso non basta (volti 6,7 e 14,6 %): sul lato lontano dal sole il raggio orizzontale
+   guarda di lato e resta al buio. Il ritratto cotto ha gia' dipinta l'ombra del viso, quindi qui, su tutto il davanti della testa
+   (|x| < 0,09 dall'asse sfumato fino a 0,115, y 1,50-1,70, davanti), la normale si piega al 90 % verso la meta' fra il raggio
+   orizzontale e l'avanti: il viso prende la luce come la prende il ritratto, una faccia rivolta alla camera; sagoma e ombre dipinte
+   restano. Prima stesura (meta' raggio meta' avanti al 90 %): 0-0,3 % su 12 volti, ma una posa di 3/4 restava al 3 % (sonda-1047b a posa
+   ferma: sole spento → 0, maglie del corpo nascoste → uguale: sono le normali); ora tutto avanti (K 1, F 1): 0,03-0,08 %.
+   SOLO COL SOLE BASSO: nelle normali della geometria la piega schiariva i visi anche di giorno e nelle cerimonie (pelle-240 parata: un viso
+   a 13,3 dal ritratto contro 6,7; pelle-1043 autografi: eroe 11 contro 5,6). Quindi la normale piegata e' un SECONDO attributo (n1047)
+   e il materiale della testa cotta la usa solo nelle scene col sole basso del ritiro al tramonto (scena240 «-dusk»). Di giorno, di notte,
+   nelle cerimonie e in PARTITA il materiale resta quello di prima (stesso programma, stessa normale): in partita al tramonto la piega
+   schiariva i visi di +3,3 L* di mediana (misura-532: 4,6 contro 1,3) e li' le chiazze non sono misurate: resta aperto. Rosso
+   window.__CPM_NO_G1047 (niente attributo, niente shader: come prima). */
+function _g1047(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1047);}
+function _volto1047(pos,nor,n){const S=TESTE470,ss=_ss470,K=1,F=1;for(let i=0;i<n;i++){const x=pos[i*3]-S.CX,y=pos[i*3+1],z=pos[i*3+2],ax=Math.abs(x);if(z<-0.01||y<1.5||y>1.7||ax>0.115)continue;
+  const k=K*(1-ss(0.09,0.115,ax))*ss(1.5,1.53,y)*(1-ss(1.675,1.7,y))*ss(-0.01,0.02,z);if(k<=0)continue;
+  const dz=z-S.CZ,l=Math.hypot(x,dz)||1;let tx=x/l*(1-F),tz=dz/l*(1-F)+F;const tl=Math.hypot(tx,tz)||1;tx/=tl;tz/=tl;
+  let a=nor[i*3]*(1-k)+tx*k,b=nor[i*3+1]*(1-k),c=nor[i*3+2]*(1-k)+tz*k;const q=Math.hypot(a,b,c)||1;nor[i*3]=a/q;nor[i*3+1]=b/q;nor[i*3+2]=c/q;}}
 const _lin470=v=>{v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4);};
 /* il materiale: quello della testa gia' tinto dal giro 225/240 (stessa compensazione delle luci), con la trama cotta al posto di quella del pacchetto */
 /* [giro 532 · PO-730, decisione PO 02/12 «Rosso noto ora, correggi poi»] LE TESTE COTTE USCIVANO PIU' CHIARE DEL RITRATTO. La compensazione
@@ -57069,7 +57092,7 @@ const _lin470=v=>{v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)
    piu' slavata: ritiro di giorno 12 teste su 12, +8,1 L* di mediana; partita +3,0 di notte e +2,4 di giorno (misura-532.mjs). Un fattore
    per canale, per scena e ora, sulla sola PELLE delle teste cotte (fuori dalla chioma cotta, cov8): corpo, collo, capelli e riccioli non
    cambiano. Scene non misurate: 1. Tarato con le iterazioni di misura-532 (rapporto 532). Rosso window.__CPM_NO_G532 (fattore 1 ovunque). */
-const D532={'ritiro-day':_g556d()?[0.732,0.767,0.656]:[0.77,0.731,0.739],/* [giro 556] ritarato col terreno grigio sulla pelle (misura-532, rapporto 556) */'ritiro-dusk':[0.683,0.786,0.848],partita:_g556d()?{night:[0.926,0.97,0.935],day:[0.964,0.917,0.923],dusk:[0.95,0.912,0.925]}:{night:[0.947,0.97,0.964],day:[0.985,0.924,0.958],dusk:[0.95,0.912,0.925]}};/* [giro 556] notte e giorno ritarati come il ritiro di giorno; tramonto non ritarato (misura con un volto solo, rapporto 556) */
+const D532={'ritiro-day':_g556d()?[0.732,0.767,0.656]:[0.77,0.731,0.739],/* [giro 556] ritarato col terreno grigio sulla pelle (misura-532, rapporto 556) */'ritiro-dusk':_g1047()?[0.56,0.645,0.695]:[0.683,0.786,0.848],/* [giro 1047] col viso piegato in avanti la resa al tramonto saliva di +4,7 L* (misura-532: 5,3 contro 0,6); ×0,82 → dL 1,1-1,2, dE 4,6 (era 5,6) */partita:_g556d()?{night:[0.926,0.97,0.935],day:[0.964,0.917,0.923],dusk:[0.95,0.912,0.925]}:{night:[0.947,0.97,0.964],day:[0.985,0.924,0.958],dusk:[0.95,0.912,0.925]}};/* [giro 556] notte e giorno ritarati come il ritiro di giorno; tramonto non ritarato (misura con un volto solo, rapporto 556) */
 /* [giro 861 · PO-1088] LE TESTE DEFINITIVE NELLO SPOGLIATOIO. Il 26-28 del viso scuro (rapporto 858) era la testa PROVVISORIA misurata col
    metro vecchio: la sonda guardava a 8,5 s dall'apertura, quando la cottura (una figurina alla volta, _turno496) aveva finito solo il primo
    corpo, e leggeva il riquadro del 5% sulle labbra contro il riquadro della figurina. In partita le teste le prepara preparaTeste502 nelle
@@ -57103,8 +57126,10 @@ function _materiale470(base,U,av){const S=TESTE470,T=THREE,gia=S.fatti.get(base)
   const pm=u225?[fb(bs[0])*u225.x,fb(bs[1])*u225.y,fb(bs[2])*u225.z]:tg,K=new T.Vector3(pm[0]/Math.max(tg[0],1e-3),pm[1]/Math.max(tg[1],1e-3),pm[2]/Math.max(tg[2],1e-3));S.fatti.get(c).K=K;
   let mk496=null;if(_v496x('C')&&U.rit&&U.rit.cotta&&U.rit.cotta.cov8){const R=U.rit;if(!R.mk496){const t=new T.DataTexture(R.cotta.cov8,S.S,S.S,T.LuminanceFormat,T.UnsignedByteType);t.flipY=false;t.magFilter=T.LinearFilter;t.minFilter=T.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;R.mk496=t;}mk496=R.mk496;}
   const d532v=(sotto.userData&&sotto.userData.auto240)?(_D532P||(d532Partita('night'),_D532P)):(()=>{const sc=(av&&av.userData&&av.userData.scena240)||'',q=(sc==='spogliatoio'&&_g861())?_spog861(av.userData.chi240&&av.userData.chi240.ruolo,pg):_d532(sc);return new T.Vector3(q[0],q[1],q[2]);})();/* [giro 861] spogliatoio: fattore per viso (vedi SPOG861) */S.fatti.get(c).d532=d532v;/* [giro 532] */const c869v=(()=>{const q=_c869((av&&av.userData&&av.userData.scena240)||'');return new T.Vector3(q[0],q[1],q[2]);})();/* [giro 869] */
+  const w1047=(_g1047()&&!(sotto.userData&&sotto.userData.auto240)&&/-dusk$/.test((av&&av.userData&&av.userData.scena240)||''))?{value:1}:null;/* [giro 1047] solo col sole basso del ritiro al tramonto (la partita resta com'era, vedi _volto1047) */S.fatti.get(c).w1047=w1047;/* per le sonde: prima/dopo sulla stessa posa */
   const prima=sotto.onBeforeCompile,chiave=sotto.customProgramCacheKey?sotto.customProgramCacheKey():'';c.map=U.tex;const g556=true;_U556.value=(typeof window!=='undefined'&&window.__CPM_NO_G556)?0:1;if(c.color)c.color.set(0xffffff);
   c.onBeforeCompile=(sh,r)=>{try{if(prima)prima.call(sotto,sh,r);}catch(_e){}sh.uniforms.uK470={value:K};sh.uniforms.uResa470=sh.uniforms.uResa240||{value:new T.Vector3(1,1,1)};sh.uniforms.uD532={value:d532v};if(mk496)sh.uniforms.uMk532={value:mk496};sh.uniforms.uC869={value:c869v};
+    if(w1047&&sh.vertexShader.indexOf('#include <beginnormal_vertex>')>=0){sh.uniforms.uW1047=w1047;sh.vertexShader='attribute vec3 n1047;\nuniform float uW1047;\n'+sh.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nif(uW1047>0.0&&dot(n1047,n1047)>0.5)objectNormal=normalize(mix(objectNormal,n1047,uW1047));');}/* [giro 1047] la geometria senza n1047 (testa non ancora cotta) legge 0: resta la normale */
     sh.fragmentShader='uniform vec3 uK470;\nuniform vec3 uResa470;\nuniform vec3 uD532;\nuniform vec3 uC869;\n'+(mk496?'uniform sampler2D uMk532;\n':'')+sh.fragmentShader.replace('#include <color_fragment>','{vec3 t470=texture2D(map,vUv).rgb;diffuseColor.rgb=pow(t470,vec3(2.2))*uK470*uResa470*'+(mk496?'mix(uD532,uC869,texture2D(uMk532,vUv).r)':'uD532')+';diffuseColor.a=1.0;}\n#include <color_fragment>');
     /* [giro 496 · PO-713] IL VELO SUI CAPELLI SCURI. Misurato (misura-496-capelli.mjs): l'albedo della chioma a luce piatta e' gia' piu' scuro
        della figurina (×0,76), ma sotto le luci del giorno la chioma esce ×1,83: un velo ADDITIVO di +16-20 di luminanza, la speculare del
@@ -57120,7 +57145,7 @@ function _materiale470(base,U,av){const S=TESTE470,T=THREE,gia=S.fatti.get(base)
        (terreno grigio; tinta orizzontale su tutte le normali) spostavano la tinta di TUTTO il viso verso il rosso di 4-5 gradi. Corpo, capelli, teste non cotte: invariati. Rosso window.__CPM_NO_G556. */
     if(g556){const L=T.ShaderChunk.lights_pars_begin,a='vec3 irradiance = mix( hemiLight.groundColor, hemiLight.skyColor, hemiDiffuseWeight );';
       if(L&&L.indexOf(a)>=0&&sh.fragmentShader.indexOf('#include <lights_pars_begin>')>=0){sh.uniforms.uG556=_U556;sh.fragmentShader='uniform float uG556;\n'+sh.fragmentShader.replace('#include <lights_pars_begin>',L.replace(a,'vec3 g556=hemiLight.groundColor;g556=mix(g556,vec3(dot(g556,vec3(0.2126,0.7152,0.0722))),uG556'+(mk496?'*(1.0-texture2D(uMk532,vUv).r)':'')+');vec3 irradiance = mix( g556, hemiLight.skyColor, hemiDiffuseWeight );'));const F=S.fatti.get(c);if(F)F.g556=1;}}};
-  c.customProgramCacheKey=()=>chiave+'|t470'+(mk496?'|s496':'')+(g556?'|g556':'');c.needsUpdate=true;return c;}
+  c.customProgramCacheKey=()=>chiave+'|t470'+(mk496?'|s496':'')+(g556?'|g556':'')+(w1047?'|w1047':'');c.needsUpdate=true;return c;}
 function _veste470(av){try{const U=av&&av.userData&&av.userData.testa470;if(!U||!U.tex||!U.mod||typeof THREE==='undefined')return 0;const S=TESTE470;let fatti=0;
     av.traverse(m=>{if(!m.isMesh||!m.material)return;const src=Array.isArray(m.material)?m.material:[m.material];let testa=false;
       const nx=src.map(b=>{if(!b)return b;const nome=(b.userData&&b.userData.base225)||(/^KorwardNativeHair_/.test(b.name)?'Material.002':b.name);if(nome!=='Material.002')return b;testa=true;return _materiale470(b,U,av);});
