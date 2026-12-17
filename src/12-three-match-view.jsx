@@ -11015,8 +11015,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             const _ss405=P.stagedSpot&&P.stagedSpot.current,_src405=(P.allPlayers||[])[i];
             if(_ss405&&_src405&&_src405._taker402&&((typeof window!=='undefined'&&window.__CPM_NO_SPOT266)||_ss405.taker===i)){/* [giro 43 PO-266] solo il battitore piazzato per questa scena (src/15) */
               const _sx5=G2X(clamp(_ss405.x,2,98)),_sz5=G2Z(clamp(_ss405.y,2,98));
-              if(Math.hypot(_sx5-pp.mesh.position.x,_sz5-pp.mesh.position.z)>1.5){
-                if(_CPM_TEST)pp.mesh._w798='s5';pp.mesh.position.x=_sx5;pp.mesh.position.z=_sz5;pp.mesh._ctx=_sx5;pp.mesh._ctz=_sz5;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx5;pp.mesh._pz=_sz5;if(_g286)pp.mesh._frz685=null;continue;}
+              /* [giro 1051 PO-1254, portatore-286 rosso sulla mappa 7.999.421, rosso __CPM_NO_G1051P] NELLA FASE DI MOVIMENTO IL BATTITORE
+                 RESTA SUL PUNTO. Misurato (portatore-286 gi37, nome ProvaCv, corpi accesi, anche sulla 7.999.388): in hl_move il congelamento di
+                 lettura non vale, il driver lo portava via a ~3,5 u/s per 0,45 s e a 1,5 u la colla lo rimetteva sul pallone: 4,6 inversioni al
+                 secondo di scena, 1,65 u. In hl_move il battitore (mai l'eroe) e' tenuto sul punto a ogni fotogramma, come fa la colla. */
+              const _hold1051=!(typeof window!=='undefined'&&(window.__CPM_NO_G1051P||window.__CPM_NO_G286))&&P.matchPhase==='hl_move'&&pp.mesh!==hero;
+              if(_hold1051||Math.hypot(_sx5-pp.mesh.position.x,_sz5-pp.mesh.position.z)>1.5){
+                if(_CPM_TEST)pp.mesh._w798=_hold1051?'s1051':'s5';pp.mesh.position.x=_sx5;pp.mesh.position.z=_sz5;pp.mesh._ctx=_sx5;pp.mesh._ctz=_sz5;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx5;pp.mesh._pz=_sz5;if(_g286)pp.mesh._frz685=null;continue;}
               _tk286=true;}
             /* [giro 375 PO-637] LA BARRIERA E' SCHIERATA QUANDO SI LEGGE LA SCENA. Misurato (misura-375, teatro acceso, GLB): nelle fasi di
                lettura il congelamento tiene i corpi dove la scena li ha trovati, cioe' sulla linea difensiva (gi81: corpi a 15-30 m dal
