@@ -56269,17 +56269,7 @@ function _n470(x,y,z){const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z);l
     if(!(k[s*3]===ix&&k[s*3+1]===iy&&k[s*3+2]===iz)){const o=s*8;v[o]=_h470(ix,iy,iz);v[o+1]=_h470(ix+1,iy,iz);v[o+2]=_h470(ix,iy+1,iz);v[o+3]=_h470(ix+1,iy+1,iz);v[o+4]=_h470(ix,iy,iz+1);v[o+5]=_h470(ix+1,iy,iz+1);v[o+6]=_h470(ix,iy+1,iz+1);v[o+7]=_h470(ix+1,iy+1,iz+1);k[s*3]=ix;k[s*3+1]=iy;k[s*3+2]=iz;}
     const o=s*8;a=v[o];b=v[o+1];c=v[o+2];d=v[o+3];e=v[o+4];f=v[o+5];g=v[o+6];h=v[o+7];}
   return (a+(b-a)*fx)*(1-fy)*(1-fz)+(c+(d-c)*fx)*fy*(1-fz)+(e+(f-e)*fx)*(1-fy)*fz+(g+(h-g)*fx)*fy*fz;}
-/* [giro 1041 · PO-1243] LA LETTURA DEL RITRATTO NON ASPETTA LA SCHEDA. getImageData subito dopo drawImage, su una tela 2D accelerata,
-   aspettava che la scheda finisse TUTTO cio' che aveva in coda (fotogrammi della partita compresi) piu' la decodifica del ritratto:
-   ~4,4 s ogni 120 s sul runner, il resto delle attese dopo il giro 1039. Ora si disegna, si lascia passare un fotogramma (la scheda
-   smaltisce la coda e il disegno per conto suo) e solo dopo si legge: stesse operazioni sulla stessa tela, quindi stessi pixel
-   (willReadFrequently resta vietato: cambia i pixel sul runner, giro 1035). Rosso __CPM_NO_G1041 = lettura subito. */
-function _g1041(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1041);}catch(_e){return true;}}
-function _dopoFoto1041(f){let fatto=false;const va=()=>{if(fatto)return;fatto=true;f();};try{if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>setTimeout(va,0));}catch(_e){}setTimeout(va,120);/* pagina nascosta: niente fotogrammi, si legge dopo 120 ms */}
-const LET1041={n:0,ms:0,msMax:0};
-function _img470(url,lato){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=cv.height=lato;const g=cv.getContext('2d');g.drawImage(im,0,0,lato,lato);
-    const leggi=()=>{try{const t0=performance.now();const D=g.getImageData(0,0,lato,lato);const d=performance.now()-t0;LET1041.n++;LET1041.ms+=d;if(d>LET1041.msMax)LET1041.msMax=d;try{window.__CPM_LET1041={n:LET1041.n,ms:Math.round(LET1041.ms),msMax:Math.round(LET1041.msMax),g:_g1041()};}catch(_e){}ok(D);}catch(e){ko(e);}};
-    if(_g1041())_dopoFoto1041(leggi);else leggi();}catch(e){ko(e);}};im.onerror=()=>ko(new Error('immagine '+url));im.src=url;});}
+function _img470(url,lato){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=cv.height=lato;const g=cv.getContext('2d');g.drawImage(im,0,0,lato,lato);ok(g.getImageData(0,0,lato,lato));}catch(e){ko(e);}};im.onerror=()=>ko(new Error('immagine '+url));im.src=url;});}
 function _glb470(url){return new Promise((ok,ko)=>{try{new THREE.GLTFLoader().load(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e508){}/* [giro 508] registro dei GLB arrivati (giro 233): le teste lo saltavano e peso-403 le dava «chieste e mai caricate» */let m=null;g.scene.traverse(o=>{if(o.isMesh&&!m)m=o;});if(m&&_v488()&&m.geometry.attributes.uv2){/* [giro 488] seconda impaginazione: volto a 0,73 mm per texel invece di 1,00 (tools/teste-470.py, impagina488) */m.geometry.setAttribute('uvPrima',m.geometry.attributes.uv);m.geometry.setAttribute('uv',m.geometry.attributes.uv2);m.geometry.deleteAttribute('uv2');}m?ok(m.geometry):ko(new Error('maglia '+url));},undefined,ko);}catch(e){ko(e);}});}
 function _base470(){return (typeof window!=='undefined'&&window.__CPM_BASE470)||'./';}
 /* vertici doppi (bordo delle isole UV) → rappresentante: serve a ricalcolare normali SENZA cucitura dopo lo spostamento della chioma */
