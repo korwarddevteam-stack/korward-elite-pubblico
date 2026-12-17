@@ -1589,6 +1589,53 @@ function _pensilina1048(o){const {scene,tx,fz,w,h,homeHex,frM}=o;const out=_out1
   const by=0.5,bz=1.0,bl=Math.hypot(by,bz),bg=new THREE.BoxGeometry(0.07,bl,0.07),ag=new THREE.BoxGeometry(0.16,0.7,0.06);
   [-1,1].forEach(k=>{const t=M(bg,stM,k*(WW/2-0.05),-0.08-by/2,bz/2+0.03);t.rotation.x=Math.atan2(bz,by);M(ag,stM,k*(WW/2-0.05),-0.3,0.03);});
   add(g);return _fine1048(out,fz);}
+/* [giro 1055 PO-1258 «Migliora esteticamente il tunnel», seguito del giro 1048 — rosso window.__CPM_NO_G1055: i due pilastri e
+   l'architrave pieni di prima] IL PORTALE NELLA PARETE. Negli stadi con la tribuna a ridosso del campo (inglese e simili: nessun tratto
+   coperto, _L <= 0,6) la bocca era un rettangolo di tre blocchi pieni. Ora e' lo stesso linguaggio del soffietto: strombatura in lamiera
+   chiara sfumata che prosegue le pareti del corridoio (facce interne a ±2,72, come il corridoio del giro 411), zoccolo scuro e battiscopa
+   a LED, architrave con la luce in intradosso, cornice nel colore del club col bordo a LED, arco ribassato e lunetta luminosa nel colore
+   del club sopra l'apertura, piastra di fondo scura, zerbino di soglia con la riga del club. Vincoli: sotto 2,6 nessun pezzo oltre
+   ±3,16 (tunnel-304) ne' piu' avanti della cornice di prima (fz+0,475, tunnel-285: il varco parte 5 cm davanti alla cornice); niente
+   sopra 3,85 (tunnel-485). Peso: nessuna texture, geometrie piccole, ~24 mesh. Testimone inerte window.__CPM_T1055. */
+function _parete1055(o){const {scene,tx,fz,w,h,homeHex,frM}=o;const out=_out1048('parete');const add=_add1048(out,scene,tx);
+  const hc=new THREE.Color(homeHex),W2=w/2,XI=2.72,D=0.42,ZF=fz+0.46;
+  const shM=new THREE.MeshLambertMaterial({color:0xb8bdc5,vertexColors:true,side:THREE.DoubleSide});
+  const plM=new THREE.MeshLambertMaterial({color:0x33373e}),bkM=new THREE.MeshLambertMaterial({color:0x2a2e35});
+  const ledM=new THREE.MeshBasicMaterial({color:hc.clone().lerp(new THREE.Color(0xffffff),0.55)}),lightM=new THREE.MeshBasicMaterial({color:0xfff0d2});
+  const luM=new THREE.MeshBasicMaterial({color:new THREE.Color(0xe8dcc4).lerp(hc,0.18),side:THREE.DoubleSide});/* vetro retroilluminato caldo, appena tinto dal club (un club nero o bianco non lo spegne) */
+  const XO=Math.min(3.1,W2+0.1),R=XO,S=0.8/R,hl=2.75;
+  /* piastra di fondo scura dietro arco e lunetta, sopra l'apertura (y h..h+0,82) */
+  add((()=>{const m=new THREE.Mesh(new THREE.BoxGeometry(2*XO+0.1,0.84,0.06),bkM);m.position.set(tx,h+0.42,fz+0.03);return m;})());
+  /* strombatura: due spalle in lamiera sfumata, zoccolo, battiscopa a LED, riga del club sul fianco */
+  const jg=_grad1048(new THREE.BoxGeometry(0.18,hl,D),0.62,1.0),zg=new THREE.BoxGeometry(0.2,0.32,D),lg=new THREE.BoxGeometry(0.02,0.04,D*0.9);
+  [-1,1].forEach(sd=>{const xj=XI+0.09;
+    const j=new THREE.Mesh(jg,shM);j.position.set(tx+sd*xj,hl/2,fz+D/2);add(j,'tunnel-parete');
+    const z=new THREE.Mesh(zg,plM);z.position.set(tx+sd*(xj+0.01),0.16,fz+D/2);add(z,'tunnel-parete');
+    const le=new THREE.Mesh(lg,ledM);le.position.set(tx+sd*(XI-0.01),0.42,fz+D/2);add(le);out.minIn=Math.min(out.minIn,XI);});
+  /* architrave: soffitto della strombatura con la luce in intradosso, poi il traverso fra apertura e lunetta */
+  add((()=>{const m=new THREE.Mesh(_grad1048(new THREE.BoxGeometry(2*XI+0.36,h-hl,D),0.86,1.0),shM);m.position.set(tx,(hl+h)/2,fz+D/2);return m;})());
+  add((()=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.03,D*0.6),lightM);m.position.set(tx,hl-0.016,fz+D/2);return m;})());
+  add((()=>{const m=new THREE.Mesh(new THREE.BoxGeometry(2*XO,0.12,0.12),plM);m.position.set(tx,h+0.04,ZF-0.08);return m;})());
+  /* cornice nel colore del club: due montanti col bordo a LED */
+  const pg=new THREE.BoxGeometry(0.2,h,ZF-fz+0.02),eg=new THREE.BoxGeometry(0.03,h-0.25,0.03);
+  [-1,1].forEach(sd=>{const p=new THREE.Mesh(pg,frM);p.position.set(tx+sd*(XO-0.1),h/2,(fz-0.02+ZF)/2);add(p,'tunnel-pilastro');
+    const le=new THREE.Mesh(eg,ledM);le.position.set(tx+sd*(XO-0.215),(h-0.25)/2+0.12,ZF-0.02);add(le);});
+  /* arco ribassato nel colore del club, filo a LED, lunetta luminosa */
+  /* arco: un anello piatto a sezione piena (non una volta: la camera dell'ingresso sta in alto e una volta copriva la lunetta) */
+  const anello=(ro,ri,dep)=>{const sh=new THREE.Shape();sh.absarc(0,0,ro,0,Math.PI,false);sh.lineTo(-ri,0);sh.absarc(0,0,ri,Math.PI,0,true);sh.lineTo(ro,0);
+    const g=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false,curveSegments:20});g.scale(1,S,1);return g;};
+  add((()=>{const m=new THREE.Mesh(anello(R,R-0.24,0.3),frM);m.position.set(tx,h,ZF-0.3);return m;})());
+  add((()=>{const m=new THREE.Mesh(anello(R-0.24,R-0.28,0.02),ledM);m.position.set(tx,h,ZF-0.03);return m;})());
+  add((()=>{const sh=new THREE.Shape();sh.absarc(0,0,R-0.14,0,Math.PI,false);sh.lineTo(R-0.14,0);
+    const g=new THREE.ShapeGeometry(sh,20);g.scale(1,S,1);const m=new THREE.Mesh(g,luM);m.position.set(tx,h+0.04,fz+0.08);return m;})());
+  /* montanti a raggiera sulla lunetta (telaio del vetro) */
+  {const gr=new THREE.Group();gr.position.set(tx,h+0.04,fz+0.1);gr.scale.set(1,S,1);const mg=new THREE.BoxGeometry(0.06,R-0.2,0.03);
+   [30,60,90,120,150].forEach(a=>{const m=new THREE.Mesh(mg,plM),r=(R-0.2)/2,t=a*Math.PI/180;m.position.set(Math.cos(t)*r,Math.sin(t)*r,0);m.rotation.z=t-Math.PI/2;gr.add(m);});add(gr);}
+  /* zerbino di soglia con la riga del club */
+  add((()=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(2*XI,D),new THREE.MeshLambertMaterial({color:0x1d1f23}));m.rotation.x=-Math.PI/2;m.position.set(tx,0.011,fz+D/2);return m;})());
+  add((()=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(2*XI,0.06),frM);m.rotation.x=-Math.PI/2;m.position.set(tx,0.013,fz+D-0.05);return m;})());
+  _fine1048(out,fz);out.zMax=out.maxZ;out.zCornice=+(fz+0.475).toFixed(3);
+  try{if(typeof window!=='undefined'){window.__CPM_T1055=out;window.__CPM_T1048=null;}}catch(_e){}return out;}
 function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   // Scale by prestige: XL(>88) / LG(>72) / MD(>55) / SM(<55)
   const p=typeof stadCfg==="number"?stadCfg:stadCfg.prestige||65;
@@ -2391,8 +2438,13 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     /* [giro 1048, pezzo 2] nel borgo il portale e' in pietra chiara con la riga del club sull'architrave (prima: due pilastri e un
        architrave pieni nel colore del club, un blocco scuro sotto la pensilina). Rosso __CPM_NO_G1048. */
     const _pb1048=K46==="borgo"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1048),_pM=_pb1048?new THREE.MeshLambertMaterial({color:0x9a9388}):_frM;
+    /* [giro 1055 PO-1258] tribuna a ridosso del campo (nessun tratto coperto, non borgo): il portale nella parete al posto dei blocchi. Rosso __CPM_NO_G1055. */
+    const _p1055=K46!=="borgo"&&!(_L>0.6)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1055);
+    try{if(typeof window!=='undefined')window.__CPM_T1055=null;}catch(_e){}
+    if(_p1055)_parete1055({scene,tx:_tx,fz:_fz,w:_w,h:_h,homeHex,frM:_frM});
+    else{
     [-1,1].forEach(sd=>{const pl=new THREE.Mesh(new THREE.BoxGeometry(0.45,_h,0.5),_pM);pl.position.set(_tx+sd*(_w/2-0.1),_h/2,_fz+0.2);pl.userData.ost245='tunnel-pilastro';scene.add(pl);});
-    const lin=new THREE.Mesh(new THREE.BoxGeometry(_w+0.4,0.5,0.55),_pM);lin.position.set(_tx,_h+0.2,_fz+0.2);scene.add(lin);
+    const lin=new THREE.Mesh(new THREE.BoxGeometry(_w+0.4,0.5,0.55),_pM);lin.position.set(_tx,_h+0.2,_fz+0.2);scene.add(lin);}
     if(_pb1048){const rg=new THREE.Mesh(new THREE.BoxGeometry(_w+0.42,0.12,0.02),_frM);rg.position.set(_tx,_h+0.2,_fz+0.48);scene.add(rg);
       [-1,1].forEach(sd=>{const zc=new THREE.Mesh(new THREE.BoxGeometry(0.47,0.35,0.52),new THREE.MeshLambertMaterial({color:0x6d675e}));zc.position.set(_tx+sd*(_w/2-0.1),0.175,_fz+0.2);zc.userData.ost245='tunnel-pilastro';scene.add(zc);});}
     let _stile="cemento";
