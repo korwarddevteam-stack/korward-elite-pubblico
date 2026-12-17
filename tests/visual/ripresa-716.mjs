@@ -13,7 +13,7 @@
    Uso: node ripresa-716.mjs · CPM_SOLO=verde|rosso · CPM_GIRI=6 (si ferma appena ha 3 casi) */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, forceSituation, sleep } from './lib/harness.mjs';
 const MINP = process.env.CPM_INTERVALLO ? 36 : 3; /* [giro 1045] CPM_INTERVALLO=1: si parte al 44' per provocare le scene a cavallo dell'intervallo */
-const SOLO = process.env.CPM_SOLO || '', GIRI = +(process.env.CPM_GIRI || 6), MIN = 3;
+const SOLO = process.env.CPM_SOLO || '', GIRI = +(process.env.CPM_GIRI || 6), MIN = process.env.CPM_INTERVALLO ? 1 : 3; /* [giro 1045] in ripresa-1045 basta un caso: quello a cavallo dell'intervallo */
 async function braccio(b, port, flags, nome) {
   const ctx = await b.newContext({ viewport: { width: 800, height: 450 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const errori = []; page.on('pageerror', e => errori.push(String(e.message).slice(0, 160)));
