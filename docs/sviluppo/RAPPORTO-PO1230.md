@@ -46,3 +46,9 @@ Misurato in locale: dopo la 3ª partita lo schermo mostra «PROVINO 3 DI 3 · CO
 ## PO-1235 (giro 1038), stato parziale
 
 Sonda in modalita carriera (CPM_CARRIERA1235=1) su Actions, corsa 49929109113. Quattro partite giocate senza blocchi: il gioco non si ferma alla 4a. Con agganci accesi heap dopo GC all avvio 284/486/866/1241 MB e tele 33,9/53,4/96,4/142,7 Mpx (effetto strumento). Il punto pulito a agganci tolti risulta con scena 0 (heap 122 MB): misura non valida, da correggere togliendo gli agganci a partita montata. Corse N=5,6,7 ancora in corso.
+
+### PO-1235: punto pulito valido dopo 3 partite di carriera (run 49952870913, N=4)
+
+Causa del vuoto precedente: al 4o avvio la pagina era sulla scheda prepartita (canvas 0), difetto della sonda. Corretto: il punto pulito si misura solo con fase playing e almeno una tela.
+
+Punto pulito (agganci __CPM tolti a partita montata, Scene 1): heap dopo GC 301 MB, tele 41,8 Mpx, Object3D 13571, Skin 883, Mixer 109, Renderer 2. Prima partita (agganci accesi): heap 284 MB, tele 33,5 Mpx, Object3D 13665, Skin 869, Mixer 109. Quindi dopo 3 partite giocate: +17 MB di heap, +8,3 Mpx di tele, oggetti 3D e scheletri invariati. Con agganci accesi i numeri crescono a ogni partita (heap 284/669/1041/1636 MB): effetto dello strumento. Non confermabile ancora oltre la 4a partita: lanciate N=5,6,7.
