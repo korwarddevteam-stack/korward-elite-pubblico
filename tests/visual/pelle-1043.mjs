@@ -5,6 +5,8 @@
    (C) eroe degli autografi entro 10 (verde misurato 6,3-8,7 · rosso 13,5-16) e mediana dei bambini entro 11 (luce diversa lungo la fila); (D) ogni viso misurato entro 12 dal ritratto sugli stessi pixel, salvo i bambini
    degli autografi (luce diversa lungo la fila: si giudica la mediana, entro 12); (E) firma, ufficio, ospedale, beneficenza, infermeria, ritiro e spogliatoio senza fattore nuovo
    (D532 uguale al rosso); (F) nessun errore di pagina.
+   [giro 1054 · PO-1257] STABILE SOTTO CARICO: la sonda aspetta la cottura di ogni testa con un nome (il velo ha un tetto di 10 s) e tiene fermo il tempo di scena degli autografi
+   a mezza fila (S.pin): prima la misura cadeva in «fila» o in «foto» secondo il carico (verde da solo 7/7, con sei pagine in parallelo rosso 6/6; ora verde 6/6 e rosso separa 6/6). Teste non cotte entro 150 s = rosso.
    ROSSO window.__CPM_NO_G1043 (fattore 1): deve cadere B o C. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { SCENE, misuraScena } from './misura-1043.mjs';
@@ -20,6 +22,7 @@ function giudica(M) {
   const g = [];
   for (const k of K) { const R = M[k]; if (R.mont !== true) { g.push(`A ${k}: non montata ${R.mont}`); continue; } const V = (R.visi || []).filter(v => v.cotta && v.dFig != null);
     if (!V.length) { g.push(`A ${k}: nessuna testa cotta misurata`); continue; }
+    if (R.cottura && R.cottura.scaduta) g.push(`A ${k}: teste non cotte entro 150 s (${R.cottura.cotte}/${R.cottura.tot}): non giudicato = rosso`);
     if (R.pe.length) g.push(`F ${k}: ${R.pe.join(' | ')}`);
     const capo = V.find(v => v.r === 'mister' || v.r === 'eroe');
     if (k !== 'autografi-883') { if (!capo || capo.dFig > 6) g.push(`B ${k}: viso a ${capo && capo.dFig} dalla figurina (soglia 6)`); if (!capo || capo.dRit == null || capo.dRit > 8) g.push(`B ${k}: viso a ${capo && capo.dRit} dal ritratto (soglia 8)`); }
