@@ -768,6 +768,7 @@
     "compito-965": "node compito-965.mjs",
     "misura-261": "node misura-261.mjs",
     "pelle-240": "node pelle-240.mjs",
+    "pelle-1046": "node pelle-1046.mjs",
     "autografi-883": "node autografi-883.mjs",
     "autografi-1023": "node autografi-1023.mjs",
     "pelle-606": "CPM_SCENE=partita CPM_SOLO=verde,rosso606 node pelle-240.mjs",

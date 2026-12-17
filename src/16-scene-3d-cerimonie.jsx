@@ -2522,7 +2522,14 @@ let _D532P=null;/* partita: un vettore condiviso (come la compensazione viva del
 const C869={ufficio:[0.446,0.718,0.96]};
 function _c869(chiave){try{if(typeof window!=='undefined'&&window.__CPM_NO_G869)return [1,1,1];const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_C869)||null;const r=(t&&chiave==='ufficio')?t:C869[chiave];return Array.isArray(r)?r:[1,1,1];}catch(_e){return [1,1,1];}}
 function _d532(chiave,tod){try{const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_D532)||null;if(!_g532())return [1,1,1];const r=(t&&t[chiave])||D532[chiave];if(Array.isArray(r))return r;if(r&&typeof r==='object')return r[tod]||r.night||[1,1,1];return [1,1,1];}catch(_e){return [1,1,1];}}
-function d532Partita(tod){try{if(typeof THREE==='undefined')return;if(!_D532P)_D532P=new THREE.Vector3(1,1,1);const q=_d532('partita',tod);_D532P.set(q[0],q[1],q[2]);}catch(_e){}}
+/* [giro 1046 · PO-1248] INGRESSO IN CAMPO: nella fila del walkout le teste cotte uscivano piu' chiare del ritratto (misura-532 sulla fila,
+   26 corpi: dL +4,5 di notte e +4,6 di giorno, contro +1,2/+1,7 negli highlight con lo stesso fattore): le luci dell'ingresso prendono i visi
+   di fronte. Durante il walkout il fattore della partita si moltiplica per W1046 (sulla sola pelle della testa cotta, come D532); fuori dal
+   walkout nulla cambia. Lo stato lo scrive il ciclo di ThreeMatchView (src/12) al cambio di fase. Rosso __CPM_NO_G1046 = fattore di prima. */
+const W1046=[0.94,0.86,0.85];let _walk1046=false;
+function _g1046(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1046);}
+function walk1046(on){_walk1046=!!on;}
+function d532Partita(tod){try{if(typeof THREE==='undefined')return;if(!_D532P)_D532P=new THREE.Vector3(1,1,1);const q=_d532('partita',tod);const w=(_walk1046&&_g1046())?((typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_W1046)||W1046):[1,1,1];_D532P.set(q[0]*w[0],q[1]*w[1],q[2]*w[2]);try{if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_D1046={walk:_walk1046,v:[_D532P.x,_D532P.y,_D532P.z]};}catch(_e2){}}catch(_e){}}
 const _U556={value:1};/* [giro 556] interruttore condiviso (1 = correzione accesa; il rosso lo mette a 0 alla creazione del materiale; la sonda lo commuta sulla stessa pagina) */
 function _materiale470(base,U,av){const S=TESTE470,T=THREE,gia=S.fatti.get(base);if(gia&&gia.n===U.n)return base;const sotto=(gia&&gia.sotto)||base,c=sotto.clone();c.userData=Object.assign({},sotto.userData||{});S.fatti.set(c,{n:U.n,sotto});
   const pg=U.rit.pe,tg=[_lin470(pg[0]),_lin470(pg[1]),_lin470(pg[2])],u225=sotto.userData&&sotto.userData.u225,bs=[203,133,109],fb=(sotto.userData&&sotto.userData.lin240===false)?(v=>v/255):_lin470;
