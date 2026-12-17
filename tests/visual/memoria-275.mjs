@@ -125,7 +125,10 @@ for (let g = 0; g < PARTITE; g++) {
   }
   if (process.env.CPM_VIAHOOK275 && g + 2 === PARTITE) { /* [giro rallentamenti] solo all'avvio dell'ULTIMA partita: tolti gli agganci l'autoplay non c'e' piu' (con CPM_PARTITE275=3 la sonda moriva alla 2ª) */ /* tutti gli agganci di collaudo window.__CPM* (funzioni E oggetti): quello che resta e' produzione */
     const n = await page.evaluate(() => { let k = 0; for (const key of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(key)) { try { window[key] = null; delete window[key]; k++; } catch (e) {} } return k; });
-    console.log('agganci __CPM* tolti', n); T.push(await tappa(`avvio-${g + 2}-senza-__CPM`)); }
+    console.log('agganci __CPM* tolti', n);
+    if (CARRIERA) { /* [giro 1038] diagnosi: cosa c'e' sullo schermo subito dopo, e dopo 3 s (la partita e' ancora montata?) */
+      for (const w of [0, 3000]) { await sleep(w); const d = await page.evaluate(() => ({ canvas: document.querySelectorAll('canvas').length, testo: (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 260) })); console.log('DIAG1235 dopo-rimozione +' + w + 'ms', JSON.stringify(d)); } }
+    T.push(await tappa(`avvio-${g + 2}-senza-__CPM`)); }
   if (process.env.CPM_SNAP275 && g + 2 === PARTITE) { /* solo all'avvio dell'ultima, dopo aver tolto gli agganci */ await page.evaluate(() => window.gc()); const ws = (await import('fs')).createWriteStream(process.env.CPM_SNAP275);
     cdp.on('HeapProfiler.addHeapSnapshotChunk', e => ws.write(e.chunk)); await cdp.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); await new Promise(r => ws.end(r)); console.log('snapshot scritto', process.env.CPM_SNAP275); }
   if (process.env.CPM_STOP275) break;
