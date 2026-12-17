@@ -19,7 +19,7 @@ const valuta = (k, R) => { if (!R || R.errore) return { errore: R ? R.errore : '
   const v = (R.foto || []).map((f, i) => { if (FOTO) { fs.mkdirSync(FOTO, { recursive: true }); for (const t of ['resa', 'ritratto']) fs.writeFileSync(`${FOTO}/${k}-${i}-${t}.png`, Buffer.from(f[t].split(',')[1], 'base64')); } const m = guance(f.resa, f.ritratto, 12); return m ? m.guance : null; }).filter(x => x != null);
   return { v, err: R.err || [] }; };
 if (SOLO.includes('verde')) out.verde = valuta('verde', await giro(() => ritiro(b, port, 'dusk', [], 6)));
-if (SOLO.includes('rosso')) out.rosso = valuta('rosso', await giro(() => ritiro(b, port, 'dusk', ['__CPM_NO_G627'], 6)));
+if (SOLO.includes('rosso')) out.rosso = valuta('rosso', await giro(() => ritiro(b, port, 'dusk', ['__CPM_NO_G627', '__CPM_NO_G1047'/* [giro 1047] il viso piegato in avanti copre anche questa zona: il rosso spegne entrambe */], 6)));
 await b.close(); srv.close();
 fs.mkdirSync('out/g627', { recursive: true }); fs.writeFileSync('out/g627/guance-627.json', JSON.stringify(out, null, 1));
 for (const k in out) console.log(`${k}: ${out[k].errore || 'pixel scuri nelle guance % per volto ' + JSON.stringify(out[k].v)}`);
