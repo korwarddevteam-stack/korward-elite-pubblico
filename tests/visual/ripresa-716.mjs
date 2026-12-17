@@ -12,17 +12,25 @@
      Meno del minimo: NON GIUDICATO = rosso.
    Uso: node ripresa-716.mjs · CPM_SOLO=verde|rosso · CPM_GIRI=6 (si ferma appena ha 3 casi) */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, forceSituation, sleep } from './lib/harness.mjs';
-const MINP = process.env.CPM_INTERVALLO ? 44 : 3; /* [giro 1045] CPM_INTERVALLO=1: si parte al 44' per provocare le scene a cavallo dell'intervallo */
-const SOLO = process.env.CPM_SOLO || '', GIRI = +(process.env.CPM_GIRI || 6), MIN = 3;
+const MINP = process.env.CPM_INTERVALLO ? 36 : 3; /* [giro 1045] CPM_INTERVALLO=1: si parte al 44' per provocare le scene a cavallo dell'intervallo */
+const SOLO = process.env.CPM_SOLO || '', GIRI = +(process.env.CPM_GIRI || 6), MIN = process.env.CPM_INTERVALLO ? 1 : 3; /* [giro 1045] in ripresa-1045 basta un caso: quello a cavallo dell'intervallo */
 async function braccio(b, port, flags, nome) {
   const ctx = await b.newContext({ viewport: { width: 800, height: 450 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const errori = []; page.on('pageerror', e => errori.push(String(e.message).slice(0, 160)));
   await page.addInitScript((fl) => { window.__CPM_GLB = false; window.__CPM_REC = true; (fl || '').split(',').filter(Boolean).forEach(f => { window[f] = 1; }); }, flags);
   await openMatch(page, port, { name: nome, skipLoadAll: true });
+  if (MINP > 3) { /* [giro 1045] fino al minuto di partenza la partita si gioca da sola (autoplay come match-full): senza, ferma in hl_* (misurato su Actions: clock a 3-9' dopo 26 minuti) */
+    await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 1045, policy: 'seeded', tickMs: 300 }));
+    const t0 = Date.now();
+    while (Date.now() - t0 < 1500000) { await sleep(500);
+      const s = await page.evaluate(() => ({ ph: window.__CPM_PHASE && window.__CPM_PHASE(), ck: ((window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0) | 0) }));
+      if (s.ph === 'playing' && s.ck >= MINP) break; if (s.ph === 'ended' || s.ph === 'ceremony') break; }
+    await page.evaluate(() => window.__CPM_AUTOPLAY(false)); await sleep(1500);
+  } else
   await page.waitForFunction((m) => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing' && ((window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0) | 0) >= m, MINP, { timeout: 1200000 }).catch(() => {});
   console.log(`[${nome}] partenza al minuto ${await page.evaluate(() => (window.__CPM_CLOCK ? window.__CPM_CLOCK() : -1))}`);
   const casi = []; let saltati = 0;
-  for (let g = 0; g < GIRI && casi.length < MIN; g++) {
+  for (let g = 0; g < GIRI && (MINP > 3 || casi.length < MIN); g++) {
     await page.evaluate(() => { window.__CPM_FROZEN = false; window.__CPM_APRI653 = 0; });
     await forceSituation(page, 2, { settle: 900, choose: true }); await sleep(1200);
     await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_RESOLVE(0); }); await sleep(3500);
