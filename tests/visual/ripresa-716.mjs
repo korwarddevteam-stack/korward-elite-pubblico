@@ -19,6 +19,15 @@ async function braccio(b, port, flags, nome) {
   const errori = []; page.on('pageerror', e => errori.push(String(e.message).slice(0, 160)));
   await page.addInitScript((fl) => { window.__CPM_GLB = false; window.__CPM_REC = true; (fl || '').split(',').filter(Boolean).forEach(f => { window[f] = 1; }); }, flags);
   await openMatch(page, port, { name: nome, skipLoadAll: true });
+  if (MINP > 3) { /* [giro 1045] fino al 44' le scene che si aprono da sole si risolvono e si chiudono: senza, la partita resta ferma in hl_* (misurato: clock a 15' dopo 20 minuti) */
+    const t0 = Date.now(); let ultimo = -1;
+    while (Date.now() - t0 < 1500000) { await sleep(700);
+      const s = await page.evaluate(() => { const ph = window.__CPM_PHASE && window.__CPM_PHASE(); const ck = ((window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0) | 0);
+        if (ph === 'hl_choose') { try { window.__CPM_RESOLVE(0); } catch (e) {} }
+        if (ph === 'hl_result') { const b = document.querySelector('[data-cpm="continua-hl-v2"]') || document.querySelector('[data-cpm="esito"]'); if (b) b.click(); }
+        return { ph, ck }; });
+      ultimo = s.ck; if (s.ph === 'playing' && s.ck >= MINP) break; if (s.ph === 'ended' || s.ph === 'ceremony') break; }
+  } else
   await page.waitForFunction((m) => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing' && ((window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0) | 0) >= m, MINP, { timeout: 1200000 }).catch(() => {});
   console.log(`[${nome}] partenza al minuto ${await page.evaluate(() => (window.__CPM_CLOCK ? window.__CPM_CLOCK() : -1))}`);
   const casi = []; let saltati = 0;
