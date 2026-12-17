@@ -80,9 +80,17 @@ function giudica(r, rosso) {
     const dm = muro.map(q => Math.hypot(q.x - sp[0], q.z - sp[1]));
     if (muro.length !== 4 || dm.some(v => v < 7.7 || v > 9.7)) mot.push(`barriera ${muro.length} a ${dm.map(v => v.toFixed(2)).join('/')} u`);
     if (!pre.length || !pre.every(w => w.inq && w.inq.k)) mot.push(`eroe fuori quadro prima del calcio in ${pre.filter(w => !(w.inq && w.inq.k)).length}/${pre.length}`);
-    const kc = volo[0] && volo[0].km ? Math.hypot(volo[0].km.x - sp[0], volo[0].km.z - sp[1]) : null;
+    /* [giro 1040 · PO-1240] MISURATO su GitHub: il runner disegna 2-3 fotogrammi al secondo (11-17 per punizione, in locale 48-57) e la linea
+       del tempo della punizione va a orologio: il volo (fd ~0,3-0,6 s) cade fra due fotogrammi (battitore «n.d.») e la clip «kick», che
+       cresce col tempo di scena tagliato a 0,05 per fotogramma, arriva al peso 0,3 dopo la finestra. Il gioco e' sano (verde in locale e
+       sul telefono). Il battitore al calcio si legge sul PRIMO fotogramma dopo il calcio (resta li': lo controlla «dopo il calcio»); con
+       fotogrammi piu' radi di 0,25 s la clip vale se suona dopo l'inizio della rincorsa (la finestra stretta non e' giudicabile a quel
+       passo, e lo si dichiara). */
+    const post = W.filter(w => w.u >= 1.1); const passo = W.length > 1 ? (W[W.length - 1].u - W[0].u) / (W.length - 1) : 0; const rado = passo > 0.25;
+    const kc = (volo[0] || post[0]) && (volo[0] || post[0]).km ? Math.hypot((volo[0] || post[0]).km.x - sp[0], (volo[0] || post[0]).km.z - sp[1]) : null;
     if (kc == null || kc > 1.2) mot.push(`eroe al calcio a ${kc == null ? 'n.d.' : kc.toFixed(2)} u dal pallone`);
-    const clip = W.filter(w => w.u >= 0.6 && w.u <= 1.1 + w.fd + 0.2 && w.kg === 'kick' && w.kgw >= 0.3);
+    const clip = W.filter(w => w.u >= 0.6 && (rado || w.u <= 1.1 + w.fd + 0.2) && w.kg === 'kick' && w.kgw >= 0.3);
+    if (rado) righe.push(`⚪ ${nome}: fotogrammi radi (passo ${passo.toFixed(2)} s di linea del tempo): clip «kick» giudicata dopo la rincorsa, non nella finestra stretta`);
     if (!clip.length) mot.push(`clip «kick» dell'eroe mai vista (clip viste: ${[...new Set(W.map(w => w.kg))].join(',')})`);
     /* l'eroe resta dove ha calciato */
     const kDopo = dopo.filter(w => w.km).map(w => Math.hypot(w.km.x - sp[0], w.km.z - sp[1])); const kMax = kDopo.length ? Math.max(...kDopo) : null;

@@ -948,10 +948,15 @@ function _scegliGesto23(a,want,ai,chiave,lbl,lato){
    Testimone __CPM_GUANTI201 (facce guanto per corpo). Rosso __CPM_NO_GUANTI_PO201 (le divise non chiedono i guanti). */
 function _guanti201(visual,hex){try{if(!visual||!hex||typeof THREE==='undefined')return 0;let tot=0,tutte=0;
   const MANO=/^(?!ik_)(.*hand.*|.*(index|middle|ring|pinky|thumb).*)$/i;/* CGTrader (hand_l, index_01_l) e Mixamo (LeftHand, LeftHandIndex1); le ossa ik_ non hanno pesi */
+  /* [giro 1040 · PO-1239] il guardiano misurava la quota di facce-guanto sul corpo con un tetto (0,30) preso sul solo lod0 (0,281): sui
+     corpi leggeri lod1/lod2 (telefono) le mani hanno piu' facce in proporzione (0,342 · 0,374) anche se il guanto copre la sola mano.
+     Ora si misura cio' che il tetto voleva dire: FUORI = facce-guanto i cui tre vertici hanno peso delle ossa della mano sotto meta'
+     (guanto sul braccio). Prova del rosso solo-banco __CPM_PROVA_G1040B: la mano comprende anche l'avambraccio. */
+  const MANO1040=MANO,MANOP=(typeof window!=='undefined'&&window.__CPM_PROVA_G1040B)?/^(?!ik_)(.*hand.*|.*(index|middle|ring|pinky|thumb).*|.*(lowerarm|forearm).*)$/i:MANO;let fuori1040=0;
   visual.traverse(m=>{if(!m.isSkinnedMesh||!m.geometry||!m.skeleton||m.userData.guanti201)return;
     const mat0=Array.isArray(m.material)?m.material[0]:m.material;if(!mat0||/^Hyper/.test(mat0.name||''))return;
     const g0=m.geometry,ji=g0.getAttribute('skinIndex'),jw=g0.getAttribute('skinWeight');if(!ji||!jw)return;
-    const ossa=m.skeleton.bones.map(b=>MANO.test(b.name||''));
+    const ossa=m.skeleton.bones.map(b=>MANOP.test(b.name||'')),ossaV=m.skeleton.bones.map(b=>MANO1040.test(b.name||''));
     const _c4=(a,v,c)=>c===0?a.getX(v):c===1?a.getY(v):c===2?a.getZ(v):a.getW(v);/* three r128: BufferAttribute non ha getComponent */
     const vm=new Uint8Array(ji.count);for(let v=0;v<ji.count;v++){let best=-1,bw=-1;for(let c=0;c<4;c++){const w=_c4(jw,v,c);if(w>bw){bw=w;best=_c4(ji,v,c);}}vm[v]=ossa[best]?1:0;}
     const g=g0.clone();const idx=g.index?Array.from(g.index.array):Array.from({length:ji.count},(_,i)=>i);
@@ -960,7 +965,7 @@ function _guanti201(visual,hex){try{if(!visual||!hex||typeof THREE==='undefined'
       if(!_v1022g){((n===3)?guanto:pelle).push(a,b,c);continue;}
       /* le facce a cavallo del polso stanno in ENTRAMBI i gruppi: la pelle sotto, il guanto sopra (spinto avanti) che si ferma dove il
          peso delle ossa della mano scende sotto meta' — il bordo del polsino corre dentro la faccia, non lungo i suoi spigoli (a zig-zag) */
-      if(n<3)pelle.push(a,b,c);if(n>0)guanto.push(a,b,c);if(n===3)pieni++;}
+      if(n<3)pelle.push(a,b,c);if(n>0)guanto.push(a,b,c);if(n===3){pieni++;let man=0;for(const q of [a,b,c]){let w=0;for(let cc=0;cc<4;cc++)if(ossaV[_c4(ji,q,cc)])w+=_c4(jw,q,cc);if(w>=0.5)man++;}if(!man)fuori1040++;}}
     if(!guanto.length)return;
     g.setIndex(pelle.concat(guanto));g.clearGroups();g.addGroup(0,pelle.length,0);g.addGroup(pelle.length,guanto.length,1);
     const mg=new THREE.MeshStandardMaterial({color:new THREE.Color(hex),roughness:.7,metalness:0,skinning:true});
@@ -973,7 +978,7 @@ function _guanti201(visual,hex){try{if(!visual||!hex||typeof THREE==='undefined'
         sh.fragmentShader='varying float vM1022;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n\tif(vM1022<0.5)discard;\n\tdiffuseColor.rgb=diffuse*clamp(dot(texelColor.rgb,vec3(0.299,0.587,0.114))/0.30,0.55,1.25)*(1.0-0.35*(1.0-smoothstep(0.5,0.62,vM1022)));');};
       mg.customProgramCacheKey=()=>'guanto1022';}
     m.geometry=g;m.material=[mat0,mg];m.userData.guanti201=true;tot+=_v1022g?pieni:guanto.length/3;tutte+=_v1022g?idx.length/3:(pelle.length+guanto.length)/3;});/* [giro 1022] il testimone conta le facce tutte di mano e le facce del corpo una volta sola (quelle del polso stanno in due gruppi) */
-  try{if(typeof window!=='undefined'&&tot){(window.__CPM_GUANTI201=window.__CPM_GUANTI201||[]).push(tot);(window.__CPM_GUANTI201Q=window.__CPM_GUANTI201Q||[]).push(+(tot/Math.max(1,tutte)).toFixed(3));}}catch(_e){}
+  try{if(typeof window!=='undefined'&&tot){(window.__CPM_GUANTI201=window.__CPM_GUANTI201||[]).push(tot);(window.__CPM_GUANTI201Q=window.__CPM_GUANTI201Q||[]).push(+(tot/Math.max(1,tutte)).toFixed(3));(window.__CPM_GUANTI1040=window.__CPM_GUANTI1040||[]).push(fuori1040);}}catch(_e){}
   return tot;}catch(_e){return 0;}}
 /* [giro 142 PO-343 «nella presentazione della squadra sono tutti uguali»] L'ASPETTO DEL CORPO CGTRADER E' UNA FUNZIONE SOLA.
    Variante di capelli (le quattro teste del pacchetto) e corporatura vivevano come chiusure dentro ThreeMatchView: la serata di
@@ -14020,7 +14025,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(_u<0.6){_snap926(_km,W.sx,W.sz,Math.atan2(_ux,_uz));}
           else if(_u<1.1){const r=(_u-0.6)/0.5;const x=W.sx+(_ex-W.sx)*r,z=W.sz+(_ez-W.sz)*r;_km.position.x=x;_km.position.z=z;_km.rotation.y=Math.atan2(_ux,_uz);const a=_av926(_km);if(a&&a.root){a.root.position.x=x;a.root.position.z=z;a.lx=x;a.lz=z;a.root.rotation.y=_km.rotation.y;}
             if(!sr.current._p926Fx&&_u>=0.78){sr.current._p926Fx=true;sr.current._mateFx={mesh:_km,name:'kick',t:0.55};}}
-          else{const _f=Math.min((_u-1.1)/_fd,1);
+          else{if(!sr.current._p926Fx&&!(typeof window!=='undefined'&&window.__CPM_NO_G1040K)){sr.current._p926Fx=true;sr.current._mateFx={mesh:_km,name:'kick',t:0.55};}/* [giro 1040 · PO-1240] MISURATO (punizione-932 col banco rallentato come il runner, 2-3 fotogrammi al secondo): la clip del calcio partiva solo da un fotogramma con la linea del tempo fra 0,78 e 1,1; un fotogramma lungo che la salta (telefono che s'impunta, runner lento) lasciava la punizione SENZA gesto. Ora parte al primo fotogramma dopo, se non e' partita. Rosso __CPM_NO_G1040K */const _f=Math.min((_u-1.1)/_fd,1);
             const _cs=(_tz>=_bz?1:-1)*0.9*Math.sin(_f*Math.PI);/* l'effetto: il pallone gira verso l'esterno e rientra */
             _bp=[_bx+(_tx-_bx)*_f+_qx*_cs*0.4,_y0(_f,_H),_bz+(_tz-_bz)*_f-_qz*_cs*0.4];
             const _r=_u-1.1-_fd;
