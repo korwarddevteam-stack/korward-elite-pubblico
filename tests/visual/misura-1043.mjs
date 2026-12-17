@@ -15,7 +15,7 @@ export const SCENE = [
   { k: 'impegno-ospedale', comp: 'ImpegnoStage863', props: { tipo: 'ospedale', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, stagione: 6 } },
   { k: 'impegno-scuola', comp: 'ImpegnoStage863', props: { tipo: 'scuola', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, stagione: 6 } },
   { k: 'impegno-beneficenza', comp: 'ImpegnoStage863', props: { tipo: 'beneficenza', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, stagione: 6 } },
-  { k: 'autografi-883', comp: 'AutografiStage883', props: { nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, stagione: 6, gradino: 2 } },
+  { k: 'autografi-883', comp: 'AutografiStage883', props: { nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, stagione: 6, gradino: 2 }, pin: 2500 },
 ];
 const lab = ([r, g, bb]) => { const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const R = f(r), G = f(g), B = f(bb);
   let x = (R * .4124 + G * .3576 + B * .1805) / .95047, y = R * .2126 + G * .7152 + B * .0722, z = (R * .0193 + G * .1192 + B * .9505) / 1.08883; const t = v => v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116; x = t(x); y = t(y); z = t(z); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
@@ -55,8 +55,23 @@ export async function misuraScena(b, port, S, { rosso = false, d532 = null, foto
   R.mont = await page.evaluate(([S, CLUB]) => { try { document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el);
     ReactDOM.createRoot(el).render(React.createElement(window[S.comp] || eval(S.comp), Object.assign({ club: CLUB }, S.props))); return true; } catch (e) { return String(e && e.message || e); } }, [S, CLUB]);
   if (R.mont === true) {
+    /* [giro 1054 · PO-1257] FASE DI SCENA FISSATA: gli autografi hanno due tempi sull'orologio della pagina (fila 0-4,6 s, foto dopo: i bambini
+       cambiano posto, camera e luce relativa). La misura cadeva nell'uno o nell'altro secondo quanto la macchina era carica (da sola: fila,
+       bambini a 2-9 dal ritratto; con sei pagine in parallelo: foto, 14-19). Qui il tempo di scena e' tenuto fermo a mezza fila (S.pin ms)
+       con un accessorio su stato.t0: lo strumento giudica sempre lo stesso momento. Solo banco, solo per le scene che lo chiedono. */
+    if (S.pin) await page.evaluate(ms => { const mette = () => { const st = window.__CPM_AUT883; if (!st) return false; Object.defineProperty(st, 't0', { configurable: true, get: () => performance.now() - ms, set: () => {} }); return true; };
+      if (!mette()) { const iv = setInterval(() => { if (mette()) clearInterval(iv); }, 5); } }, S.pin);
     await page.waitForFunction(() => { const v = window.__CPM_VELO1029; return v && v.velate > 0 && v.rivelate >= v.velate; }, null, { timeout: 90000 }).catch(() => {});
     R.velo = await page.evaluate(() => window.__CPM_VELO1029 ? Object.assign({}, window.__CPM_VELO1029) : null);
+    /* [giro 1054 · PO-1257] ATTESA DELLA COTTURA: il velo ha un tetto di 10 s (giro 1029), quindi su una macchina carica si alza con le teste ancora
+       provvisorie e la misura non trova bambini cotti (0 su 8 con sei pagine in parallelo, 2 su 2 volte su 3 sul treno). Il volto non c'entra:
+       si aspetta che ogni testa con un nome e visibile sia cotta (stessa lettura del testimone di schermo), tetto 150 s; se non lo e' la misura
+       lo dichiara (R.cottura) e il guardiano resta ROSSO, mai verde per scarsita di campioni. */
+    R.cottura = await (async () => { const t0 = Date.now(); let ultimo = null;
+      while (Date.now() - t0 < 150000) { ultimo = await page.evaluate(async () => { const W = window.__S1043 = { chiedi: true, minPx: 412 * 600 }; for (let i = 0; i < 400 && !W.url && !window.__S1043E; i++) await new Promise(r => setTimeout(r, 50));
+          const v = (W.visi || []).filter(x => x.vis && x.c[2] < 1 && x.nome); return { tot: v.length, cotte: v.filter(x => x.cotta).length }; });
+        if (ultimo.tot > 0 && ultimo.cotte === ultimo.tot) return Object.assign({ ms: Date.now() - t0 }, ultimo); await sleep(1500); }
+      return Object.assign({ ms: Date.now() - t0, scaduta: true }, ultimo); })();
     await sleep(1200);
     if (foto) { fs.mkdirSync(foto, { recursive: true }); await page.screenshot({ path: `${foto}/${S.k}${rosso ? '-prima' : '-dopo'}.jpg`, type: 'jpeg', quality: 85 }); }
     R.schermo = await schermo(page);
