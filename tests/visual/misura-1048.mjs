@@ -29,6 +29,7 @@ export async function misura(b, port, nome, tod, init = {}, tag = 'verde', foto 
     if (out.walk) { const T = +(process.env.CPM_T || 2.0);
       const t0 = Date.now(); while (Date.now() - t0 < 300000) { const s = await page.evaluate(() => window.__CPM_T411 && window.__CPM_T411()).catch(() => null); if (s && s.t >= T) { out.t = s.t; out.tun = s.tun; break; } if ((await ph()) !== 'walkout') break; await sleep(80); }
       out.t1048 = await page.evaluate(() => window.__CPM_T1048 || null).catch(() => null);
+      out.t1055 = await page.evaluate(() => window.__CPM_T1055 || null).catch(() => null);/* [giro 1055] portale nella parete */
       if (foto) fs.writeFileSync(path.join(DIR, `${tag}-${nome}-${tod}.jpg`), await page.screenshot({ type: 'jpeg', quality: 82 })); }
   } catch (e) { out.errore = String(e.message).slice(0, 200); }
   out.errori = errs.slice(0, 3); await ctx.close(); return out; }
