@@ -294,3 +294,19 @@ Coordinatore 17/12: «bambini con l'ombra della barba non vanno».
 **Foto** a 412 px: `viso-bambino-primo-piano-prima-dopo.jpg`, `viso-bambino-scena-prima-dopo.jpg`.
 
 **Resta.** La forma del cranio e le pieghe modellate (fronte, palpebre) sono ancora quelle del modello adulto. Da vicino il viso resta quello di un ragazzo più che di un bimbo. Alla distanza della scena si legge come bambino. Un modello di testa da bambino vero sarebbe un asset nuovo con una licenza da verificare: non l'ho fatto.
+
+## Pezzo 25 — Parata: capelli a 1024, ~65 MB di scheda in meno
+
+Coordinatore 17/12: proseguire da solo, ricontrollare mani, fluidità e piedi, poi le scene non ancora toccate, ogni pezzo con foto e misura della memoria.
+
+**Ricontrollo.** `mani-1029`, `fluidita-1029` e `passi-1029` ora girano anche su ospedale e scuola, e sono stati rigirati su presentazione, parata, galà, spogliatoio, pullman, sorteggio e ufficio. Nessuna piega oltre 115°, nessun dito fuso, nessuno scatto. L'unico «sul posto» della scuola è l'eroe che palleggia. Il ritiro non si monta dal banco (noto: verificato dal percorso vero).
+
+**Misura.** Il censimento conferma la parata come scena più pesante: 28,1 Mpx di trame, di cui 16,8 sono le quattro trame dei capelli a 2048 (~22 MB l'una sulla scheda, con le mipmap). La testa con il collo più grande sullo schermo misura 115 px CSS (sonda della dimensione proiettata, 412x915).
+
+**Correzione (src/16, `_capelliRidotti1029`).** Nella sola parata ogni materiale dei capelli passa a una copia a 1024 della sua trama, una per colore. La copia entra prima del primo disegno, così la trama a 2048 resta in cache per le scene di primo piano e non sale mai sulla scheda della parata. Risultato: trame in scena 28,1 → 15,5 Mpx, trame a 2048 caricate sulla scheda 3-4 → 0, circa 65 MB di scheda grafica in meno. Le teste a confronto (crop a DSF 2) hanno la stessa resa.
+
+**Guardiano** `capelli-parata-1029` (riga MAPPA di src/16). Verde: 4 materiali, tutti a 1024, nessuna trama a 2048 sulla scheda. Rosso `__CPM_NO_G1029C`: B e C cadono. Non regressione verde: `parata-1029`, `tifosi-1029`, `dita-1029`, `scheletri-1029`, `volti-1029`, `mappa-unica`.
+
+**Foto:** `parata-capelli-1024-prima-dopo.jpg`, `parata-capelli-1024-teste.jpg`.
+
+Il censimento accetta ora `CPM_DSF`, `CPM_FLAGS` e `CPM_SUF` (foto a DSF 2 e bracci rossi).

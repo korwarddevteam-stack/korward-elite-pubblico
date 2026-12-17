@@ -4013,6 +4013,19 @@ function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,vel
 function _g1029k(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029K);}catch(_e){return true;}}
 function _g1029u(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029U);}catch(_e){return true;}}
 function _g1029g(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029G);}catch(_e){return true;}}
+/* [giro 1029 · PO-1219 «badando a prestazioni e memoria», coordinatore 17/12 «misura la memoria»] CAPELLI A 1024 NELLA PARATA.
+   MISURATO (censimento-scene-1029 + sonda della dimensione a schermo, 412x915): la parata porta in scheda le quattro trame dei capelli
+   a 2048 (16,8 Mpx: ~22 MB l'una con le mipmap), ma la testa+collo piu' grande sullo schermo misura 115 px CSS (~300 px veri a DPR
+   2,6) e il viso nella trama occupa circa un quarto del lato: a 1024 restano ~250 texel per ~100 px di viso disegnato. Qui ogni
+   materiale dei capelli della scena passa a una COPIA a 1024 della sua trama, una per colore, solo per questa scena (la trama a
+   2048 resta in cache per le scene di primo piano e non sale mai sulla scheda della parata). Rosso __CPM_NO_G1029C. */
+function _capelliRidotti1029(scene,cache,N){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1029C)return 0;let n=0;
+  scene.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;const m=o.material;if(!/^KorwardNativeHair_/.test(m.name||'')||/\|1029c$/.test(m.name))return;
+    const map=m.map,im=map&&map.image;if(!im||!(im.width>N))return;let m2=cache.get(m.uuid);
+    if(!m2){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,N,N);
+      const t=new THREE.CanvasTexture(c);t.flipY=map.flipY;t.encoding=map.encoding;t.wrapS=map.wrapS;t.wrapT=map.wrapT;t.anisotropy=map.anisotropy;t.needsUpdate=true;
+      m2=m.clone();m2.name=m.name+'|1029c';m2.map=t;m2.needsUpdate=true;cache.set(m.uuid,m2);}
+    o.material=m2;n++;});return n;}catch(_e){return 0;}}
 function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
   /* [7.949 — DIFETTO MIO DELLA 7.948, GIA' SPEDITO E QUI CORRETTO.] La sostituzione che ha aggiunto
      `!senzaCorpi` alle tre cerimonie ha toccato ANCHE questa, che pero' non aveva quel parametro: alla
@@ -4575,9 +4588,11 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
     const SHOT_T=7.5,BLEND=1.6;const _v23a=new THREE.Vector3(),_v23b=new THREE.Vector3();/* vettori riusati: zero allocazioni per fotogramma */
     let raf=0,alive=true,t0=performance.now(),tPrev=t0;
     const cpos=new THREE.Vector3(...SHOTS[0].p),caim=new THREE.Vector3(...SHOTS[0].a);
+    const CR1029=new Map();let _crN=0;/* [giro 1029] capelli a 1024 di questa scena */
     const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);
       const now=performance.now(),el2=(now-t0)/1000,dt=Math.min(0.06,(now-tPrev)/1000);tPrev=now;
       if(mixers.length)mixers.forEach(m=>m.update(dt));
+      if(el2<15||(_crN++)%30===0)_capelliRidotti1029(scene,CR1029,1024);/* ogni fotogramma finche' i corpi arrivano: la copia entra PRIMA del primo disegno, cosi' la trama a 2048 non sale mai sulla scheda */
       /* il mondo scorre incontro al bus, wrap invisibile sul periodo */
       /* [7.469.0 collaudo PO «il pullman cammina a marcia indietro»] IL MONDO SCORREVA DALLA PARTE
          SBAGLIATA. Il pullman e' costruito con la FACCIA a +z (parabrezza, fari e paraurti a z=+8) e la
