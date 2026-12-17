@@ -63526,6 +63526,16 @@ if(typeof RESA240!=='undefined'&&!RESA240.infermeria)RESA240.infermeria=[2.64,1.
    intera, uscendo chiara e slavata (CIE76 22,6 visita · 19,9 fisio, misurata a velo alzato col testimone di pelle-240). Come lo spogliatoio (giro 861) e il
    ritiro (giro 532): un fattore sulla sola pelle della testa cotta. Rosso window.__CPM_NO_G1029P (fattore 1). */
 if(typeof D532!=='undefined'&&!D532.infermeria&&!(typeof window!=='undefined'&&window.__CPM_NO_G1029P))D532.infermeria=[0.66,0.44,0.41];/* compensazione delle luci sul viso dell'eroe, MISURATA col guardiano infermeria-1018 (CPM_RESA): quella dell'ospedale [1,23 0,65 0,48] dava CIE76 23,3, questa 2,3 dalla figurina */
+/* [giro 1043 · PO-1245] LA PELLE DELLE TESTE COTTE IN FIRMA, UFFICIO, IMPEGNI E AUTOGRAFI. Stessa causa dell'infermeria (qui sopra) e dello
+   spogliatoio (giro 861): la compensazione delle luci della testa cotta e' la RESA240 della scena, tarata sulla testa del pacchetto. Misurata a velo
+   alzato (misura-1043.mjs: testimone di pelle-240, riquadro 0,18, CIE76 contro la figurina e contro il ritratto sugli stessi pixel), la pelle usciva
+   chiara negli autografi (eroe 13,5 dalla figurina · 11,6 dal ritratto, bambini mediana ~10) e in due impegni (spot 9,2/6,8 · scuola 10,1/9,6):
+   figurina e ritratto dicono lo stesso verso, e ingrandito sullo schermo il viso torna del colore di collo e braccia. Un fattore per scena sulla sola pelle della testa cotta, tarato verso la media
+   fra figurina e ritratto. NON toccate: firma (nella foto, dopo l'ultimo lampo, eroe 9,5 · presidente 11,6; un fattore unico migliora l'uno e
+   peggiora l'altro, la luce cambia fra primo piano e foto), ufficio (dal ritratto 7,3; i 17,5 dalla figurina sono i baffi del mister dentro il
+   riquadro, e sullo schermo il fattore che li «correggeva» sbiancava il viso), beneficenza (3,6). Corpo, collo, mani, capelli e le altre scene
+   non cambiano; ospedale (6,8/7,7) nemmeno: il fattore migliorava le due misure ma sullo schermo ingrigiva il viso. Rosso window.__CPM_NO_G1043 (fattore 1). */
+if(typeof D532!=='undefined'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1043))Object.assign(D532,{'impegno-spot':[1.16,0.94,0.92],'impegno-scuola':[1.10,0.89,0.87],'autografi-883':[0.95,0.81,0.86]});
 function infermeria1018(tipo){try{if(!_g1018()||!TITOLI1018[tipo]||typeof window==='undefined')return null;
   if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_INFERMERIA1018)return null;
   if(window.__CPM_GLB===false)return null;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test(window.location.search||''))return null;}catch(_e){}
