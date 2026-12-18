@@ -24,8 +24,12 @@ Interruttore `_g1060` (rosso `__CPM_NO_G1060` = com'era):
 ## Cosa NON cambia
 Offerte, trattative, rinnovo, chiamate, procuratore, mister, intervista scomoda, infortunio, momenti importanti (traguardi, presentazione, ritiro), partite chiave.
 
+## Pezzo 2 — partite chiave (scelta di Antonio 18/12 08:45, scheda: «Solo quelle decisive»)
+Le partite chiave erano l'80% delle fermate (12-15 a stagione). In `posta165` (src/08) non hanno piu' posta la «Sfida a una delle prime tre / alla capolista» (resta lo «Scontro al vertice», entrambe fra le prime tre) e lo «Scontro diretto in classifica». Restano: coppe, Nazionale, derby, ex club, rivale, rientro dall'infortunio, traguardi, contratto in bilico, corsa al titolo e salvezza decisive (giro 185), finale di stagione. La Primavera (`partitaChiave163`) non cambia. Rosso `__CPM_NO_G1060B` = com'era.
+Misura (misura-1060, FC Alanya, 2 stagioni): 28-30 → 14 fermate in tutto (partite chiave 25 → 9).
+`momento-165` riallineato alla scelta: lo scontro diretto a meta' classifica non ha piu' posta, almeno 3 fermate (erano 8) sulla stagione del club basso; verde, braccio rosso CPM_ROSSO165 ancora bocciato. Con la regola vecchia il controllo riallineato e' rosso (misurato prima della modifica alle attese). `bug-ovunque`, `momento-185`, `verdetto-deciso` verdi.
+
 ## Aperto
-- Le partite chiave sono ora l'80% delle fermate (12-15 a stagione: «Sfida a una delle prime tre», «Scontro diretto in classifica»...). Regole decise dal PO (giri 163/165/185): chiesto ad Antonio con una scheda se ridurle.
 - Una fermata «finestra finestra-corpo» (finestra col velo senza nome) vista una volta a W20 e non riprodotta: non posso dire quale finestra fosse.
 
 ## Controlli

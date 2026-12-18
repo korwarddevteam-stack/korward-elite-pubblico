@@ -131,7 +131,8 @@ try {
     ok(/50/.test(r.gol50 || ''), `49 gol → «${r.gol50}»`);
     ok(/contratto/i.test(r.contratto || '') && !/contratto/i.test(r.contrattoSereno || ''), `contratto in scadenza con fiducia 45 → «${r.contratto}»; con fiducia 80 → ${r.contrattoSereno}`);
     ok(r.derby && r.derby !== 'nessun derby' && r.derby !== null, `derby → «${r.derby}» (${r.der})`);
-    ok(/diretto|vertice|capolista/i.test(r.diretto || ''), `scontro diretto in classifica → «${r.diretto}» (${r.vicino})`);
+    /* [giro 1060 pezzo 2 · PO-1262, scelta di Antonio 18/12 «Solo quelle decisive»] lo scontro diretto a meta' classifica e la sfida alle prime tre non hanno piu' posta (resta lo scontro al vertice) */
+    ok(r.diretto === null || /vertice/i.test(r.diretto || ''), `scontro diretto a metà classifica: nessuna posta salvo il vertice → «${r.diretto}» (${r.vicino})`);
     ok(/finale/i.test(r.finale || ''), `settimana 38 → «${r.finale}»`);
     ok(/coppa/i.test(r.coppa || ''), `coppa → «${r.coppa}»`);
     ok(r.puro, 'la regola è pura: il salvataggio non cambia');
@@ -223,7 +224,7 @@ try {
   ok(fin.sim.length > 0 && fin.sim.every(x => x.pro), `il tasto ha simulato ${fin.sim.length} gare, tutte da professionista`);
   ok(simPosta.length === 0, `nessuna partita con posta simulata dal tasto (${simPosta.length}${simPosta.length ? ': ' + JSON.stringify(simPosta.slice(0, 3)) : ''})`);
   ok(chiaviAperte === chiaviOk, `ogni fermata «partita» lascia il prompt aperto e la gara non giocata (${chiaviOk}/${chiaviAperte})`);
-  ok(chiaviAperte >= 8, `almeno 8 fermate su partite con posta in una stagione da club basso (${chiaviAperte})`);
+  ok(chiaviAperte >= 3, `almeno 3 fermate su partite con posta in una stagione da club basso (${chiaviAperte}; erano >= 8 prima del giro 1060, scelta di Antonio «Solo quelle decisive»)`);
   ok(scelteAperte === scelteOk, `ogni fermata «scelta da fare» lascia davanti il riquadro con almeno due scelte (${scelteOk}/${scelteAperte})`);
   ok(fin.w > 38 && fin.s === 3, `stagione arrivata in fondo (S${fin.s} W${fin.w})`);
   ok(fin.lega === 34, `34 gare di lega nello storico (${fin.lega})`);
