@@ -997,6 +997,7 @@
     "ferma-salto": "node ferma-salto.mjs",
     "salto-1013": "node salto-1013.mjs",
     "salto-660": "node salto-660.mjs",
+    "salto-1060": "node salto-1060.mjs",
     "salto-323": "node salto-323.mjs",
     "resto-910": "node resto-910.mjs",
     "esordio-912": "node esordio-912.mjs",
