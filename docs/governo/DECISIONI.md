@@ -2652,3 +2652,6 @@ Antonio: «ok terminiamo i 6+1 lavori e poi fermiamoci fino a lunedì alle 13:00
 - Treno notturno (`treno-notte-330.yml`): Antonio 17/12 10:20 «magari fallo girare solo stanotte» → acceso solo per la notte 17-18/12, poi spento via API (`PUT .../disable`) la mattina del 18/12 dopo le 06:00 UTC. Lunedì 21/12 13:00 si riaccende con `PUT .../enable`.
 - Resta spento il rilascio automatico (RILASCIO-AUTO.json attivo=false).
 - Lunedì 21/12 13:00: riaccendere il treno notturno; le 28 idee parcheggiate (PO-381…447) si propongono ad Antonio una per una; PO-1175 (richiesta produzione Play) resta di Antonio.
+
+## 18/12 08:45 — Partite chiave: solo quelle decisive (PO-1262)
+Scheda di Antonio: «Solo quelle decisive». «Vai al prossimo momento» si ferma sulle partite chiave solo se decisive (misura: 25 → 9 in due stagioni). Giro 1060, versione 7.999.441.
