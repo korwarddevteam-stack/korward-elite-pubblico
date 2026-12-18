@@ -10786,9 +10786,10 @@ function posta165(p,md){try{
     if(wk>=25&&mp>=st.length-3)return "🆘 Lotta salvezza";}}
   let _fin=true;if(conPunti&&mp>=0){const _vf=verdettoDeciso(p,st,md.week||wk);if(_vf.titoloVinto||_vf.retroCerta)_fin=false;}
   if(wk>=37&&_fin)return "🏁 Finale di stagione";
-  if(k163&&_fin)return k163;/* [giro verdetto] a verdetto scritto la sfida al vertice non decide niente (il derby e' tornato sopra) *//* scontro al vertice, sfida alle prime tre */
+  const _g1060b=!(typeof window!=="undefined"&&window.__CPM_NO_G1060B);/* [giro 1060 pezzo 2 · PO-1262] solo le partite decisive: la sfida alle prime tre e lo scontro diretto a meta' classifica non fermano piu' (12-15 fermate a stagione, 80% della corsa) */
+  if(k163&&_fin&&(!_g1060b||/vertice/.test(k163)))return k163;/* [giro verdetto] a verdetto scritto la sfida al vertice non decide niente (il derby e' tornato sopra) *//* scontro al vertice, sfida alle prime tre */
   if(p.rival&&p.rival.club&&isOpp(p.rival.club.id,p.rival.club.n))return "⚔️ Il tuo rivale";
-  if(conPunti&&mp>=0&&op>=0&&wk>=8&&Math.abs(mp-op)<=2&&Math.abs((st[mp].pts||0)-(st[op].pts||0))<=3)return "📊 Scontro diretto in classifica";
+  if(!_g1060b)if(conPunti&&mp>=0&&op>=0&&wk>=8&&Math.abs(mp-op)<=2&&Math.abs((st[mp].pts||0)-(st[op].pts||0))<=3)return "📊 Scontro diretto in classifica";
   return null;
 }catch(_e){return null;}}
 /* ============================================================================
