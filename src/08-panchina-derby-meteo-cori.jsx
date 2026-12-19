@@ -1720,7 +1720,7 @@ function decisiva185(p,md,st,mp,op,wk){try{
   return null;}catch(_e){return null;}}
 const _TRAG165_PRES=[50,100,150,200,250,300,350,400,450,500];
 const _TRAG165_GOL=[50,100,150,200,250,300];
-function posta165(p,md){try{
+function posta165(p,md,opt){try{
   if(!p||!md)return null;
   const k163=partitaChiave163(p,md);
   if(k163&&md.type&&md.type!=="league")return k163;/* coppe, coppe europee, Nazionale */
@@ -1736,12 +1736,16 @@ function posta165(p,md){try{
     const last=mh[mh.length-1];
     if(!last||last.injured||((last.week||0)<(p.week||1)-1))return "🩹 Primo match dopo l'infortunio";}
   /* traguardi personali a un passo */
+  /* [giro 1060 pezzo 3 · PO-1262, Antonio 19/12 «di gol non deve fermare il vai al prossimo momento, che ci frega dei 50 gol, 100 gol» e «Nemmeno il numero di presenze!!»]
+     per la corsa di «Vai al prossimo momento» (opt.corsa1060) presenze, gol in carriera e record stagionale non danno piu' posta: «a un gol dai 50»
+     fermava OGNI partita finche' il gol non arrivava. Gli altri lettori (bottone dei momenti salienti, avvisi) restano come prima. Rosso __CPM_NO_G1060C = come prima. */
+  if(!(opt&&opt.corsa1060)||(typeof window!=="undefined"&&window.__CPM_NO_G1060C)){
   const tm=p.totalMatches||0;if(_TRAG165_PRES.indexOf(tm+1)>=0)return "🎖️ "+(tm+1)+"ª presenza in carriera";
   const tg=p.totalGoals||0;const gt=_TRAG165_GOL.find(x=>x>tg&&x-tg<=1);if(gt)return "🎯 A un gol dai "+gt+" in carriera";
   try{const lg=p.club&&p.club.lg;let rec=(typeof LEAGUE_RECORDS!=="undefined"&&lg)?((LEAGUE_RECORDS[lg]||(typeof _LR_DEFAULT!=="undefined"?_LR_DEFAULT:{})).seasonRecord):null;
     const ov=(p.leagueRecordOverrides||{})[lg];if(ov&&ov.goals>((rec&&rec.goals)||0))rec={goals:ov.goals};
     const lgG=(typeof leagueGoalsOf==="function")?leagueGoalsOf(p):(p.goals||0);
-    if(rec&&rec.goals&&lgG>=8&&rec.goals-lgG>=0&&rec.goals-lgG<=2)return "👑 Record stagionale a "+(rec.goals-lgG+1)+" gol";}catch(_e){}
+    if(rec&&rec.goals&&lgG>=8&&rec.goals-lgG>=0&&rec.goals-lgG<=2)return "👑 Record stagionale a "+(rec.goals-lgG+1)+" gol";}catch(_e){}}
   /* contratto in bilico */
   const wk=p.week||1;
   if((p.proStatus||"u18")==="pro"&&!p.loan&&!p.contractExpired&&((p.contract&&p.contract.duration)||2)<=1&&(p.renewalSeason||0)!==(p.season||1)&&wk>=28&&(p.coachTrust==null?60:p.coachTrust)<55)return "📋 Contratto in bilico";

@@ -36,3 +36,15 @@ Misura (misura-1060, FC Alanya, 2 stagioni): 28-30 → 14 fermate in tutto (part
 - `salto-1060` (nuovo): verde 6/6, rosso bocciato 4/4.
 - `salto-660` verde, `momento-165b` verde 22/22, `salta-163` verde 19/19 in 3 corse su 4 (la prima, con 3 controlli in parallelo, 3 rossi non riprodotti: instabile sotto carico).
 - Non girati qui: gate completo, catena carriera (al treno su GitHub Actions).
+
+## Pezzo 3 — più automatico (Antonio 19/12: «di gol non deve fermare», «Nemmeno il numero di presenze!!», «deve fare tutto da solo [...] fermarsi veramente quando ne vale la pena», «Mi risolvi a volo»)
+Dalle foto della 7.999.441: l'anteprima «stop alla partita chiave, sett. 30» e la fermata della sett. 31 erano lo stesso traguardo «🎯 A un gol dai 50 in carriera», che fermava OGNI partita finché il gol non arrivava (l'etichetta «🎯 Scontro diretto» della card Prossima è un'altra regola, solo grafica, non ferma niente).
+Cosa cambia (rosso `__CPM_NO_G1060C` = come il pezzo 2):
+- per la corsa (`posta165(p,md,{corsa1060:true})`, usata da corsa e anteprima) presenze, gol in carriera e record stagionale non hanno posta; il bottone dei momenti salienti e gli altri lettori restano come prima;
+- TUTTI gli impulsi della settimana (procuratore, mister, offerte, sponsor, mercato «di testo», primo anno, addio) li sceglie la corsa con l'estrazione seedata;
+- le interviste (tranne la presentazione al club nuovo) rispondono col tono abituale, come quella settimanale;
+- la festa di un traguardo si chiude da sola e va nel riepilogo;
+- una finestra col velo senza nome dice il suo testo nel testimone (la «finestra-corpo» vista due volte e mai riprodotta).
+Restano fermate: offerte di trasferimento e trattative, saga di mercato (una volta), rinnovo, chiamate, partite decisive, infortunio, presentazione e ritiro, finestre col velo (scelte del patto, spogliatoio, confronto col procuratore).
+Misura (misura-1060, 4 stagioni): primo anno da pro 15 → 7 fermate; FC Alanya 5 + 5; club forte con 48 gol 11 (Nazionale 4, corsa al titolo 4), nessuna fermata per traguardi.
+Controlli: salto-1060 (7 casi, procuratore e mister ora passano da soli) verde e rosso bocciato; salto-660 e momento-165 riallineati (giudicano la regola vecchia col flag / i traguardi nella corsa) verdi; momento-165b, 173, 185, 194, salta-163, gioca-188, rinnovo-354, agente-198, salto-1013, scena-pausa, verdetto-deciso, ferma-salto, infortunato-naz-941, interviste-211 verdi. rinnovo-238 verde 4 volte su 5: una corsa senza i due richiami del presidente, causa non trovata (non posso confermare che dipenda da questo pezzo; su main verde 1/1).
