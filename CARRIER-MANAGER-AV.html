@@ -76602,6 +76602,46 @@ const getThisWeekMatchday=()=>{
       diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"✈️",headline:`Ceduto al ${cs.o.club.n}`,body:`Nella notte del mercato il ${cs.cn} ha accettato ${_mln870(cs.fee)} per il tuo cartellino, e tu hai detto sì.`,color:TH.primary}]),
       log:[`✈️ Cessione accettata: il ${cs.cn} ti vende al ${cs.o.club.n} per ${_mln870(cs.fee)}. Il presidente ti saluta in buoni rapporti.`,...(p.log||[])].slice(0,60)}));
     acceptTransfer({...cs.o,cessione870:true});};
+  /* [giro 1061] LA SCHEDA DEL CLUB che offre e' UNA: l'offerta normale e la cessione «il presidente ha detto si» (giro 870) la chiamano entrambe
+     (posizione, punti, ultime 5, ruolo, allenatore). Rosso __CPM_NO_G1061 = la cessione senza scheda. */
+  const _schedaClub1061=(transferOffer)=>{try{const c=transferOffer.club||{};const lg=((player.leagueOverrides||{})[c.id])||c.lg;
+              const _ante212=!(typeof window!=='undefined'&&window.__CPM_NO_ANTE212)&&!(lg&&player.club&&lg===player.club.lg)?(()=>{try{return legaDopoTrasferimento212(player,c,player.leagueOverrides||{});}catch(_e){return null;}})():null;/* [7.999.134 PO-212] la classifica che troverai dopo la firma */
+              const rows=(lg&&player.club&&lg===player.club.lg)?(player.standings||[]):_ante212?_ante212.newStandings:(typeof calcWorldStandings==="function"?calcWorldStandings(lg,player.season||1,player.week||1,player.leagueOverrides||{}):[]);
+              try{if(typeof window!=='undefined'&&window.__CPM_REC){const _i=rows.findIndex(t=>t&&(t.id===c.id||t.n===c.n));window.__CPM_ANTE212={club:c.id,pos:_i+1,pts:_i>=0?(rows[_i].pts|0):null,giocate:_i>=0?(rows[_i].played|0):null,n:rows.length,fonte:_ante212?'trasferimento':'mondo',tab:rows.map(t=>(t&&(t.id||t.n))+':'+((t&&t.pts)|0)+':'+((t&&t.played)|0)).join(',')};}}catch(_e){}
+              const i=rows.findIndex(t=>t&&(t.id===c.id||t.n===c.n));if(i<0)return null;const t=rows[i];
+              return(<div data-cpm="club-situazione23" style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,marginBottom:_sb(SP.md)}}>
+                <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8,marginBottom:SP.sm}}>La situazione del club</div>
+                <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:SP.sm,textAlign:"center"}}>
+                  {[["Posizione",(i+1)+"ª su "+rows.length],["Punti",t.pts|0],["Giocate",t.played|0],["V · N · P",(t.wins|0)+" · "+(t.draws|0)+" · "+(t.losses|0)]].map(([l,v])=>(
+                    <div key={l}><div className="cpm-num" style={{fontSize:FS.body,fontWeight:FW.black,color:TH.text}}>{v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{l}</div></div>))}
+                </div>
+                <div style={{fontSize:FS.small,color:TH.muted,marginTop:SP.sm}}>{lg} · differenza reti {(t.gd!=null?t.gd:(t.gf|0)-(t.ga|0))>0?"+":""}{t.gd!=null?t.gd:(t.gf|0)-(t.ga|0)}</div>
+                {/* [24/09 POC — risposta PO al questionario] ultime 5, ruolo in rosa, allenatore. Rosso __CPM_NO_OFFERTA23 */}
+                {!(typeof window!=='undefined'&&window.__CPM_NO_OFFERTA23)&&(()=>{
+                  /* ULTIME 5: la classifica delle ALTRE leghe e' deterministica settimana per settimana, quindi la differenza fra due
+                     settimane consecutive dice esattamente com'e' finita quella giornata. Nella tua lega lo storico degli altri non c'e': niente pallini. */
+                  const _l5=[];const _stessa=!!(player.club&&lg===player.club.lg);
+                  if(!_stessa&&_ante212){const _id=_ante212.newClub.id;_ante212.newCalendarFull.filter(e=>!e.type&&_ante212.pastR[e.matchday]).sort((x,y)=>(x.matchday||0)-(y.matchday||0)).forEach(e=>{const r=_ante212.pastR[e.matchday];_l5.push(r.won?"V":r.drew?"N":"P");});}
+                  else if(!_stessa&&typeof calcWorldStandings==="function"){let prev=null;for(let w=Math.max(1,(player.week||1)-12);w<=(player.week||1);w++){const r2=calcWorldStandings(lg,player.season||1,w,player.leagueOverrides||{}).find(x=>x&&(x.id===c.id||x.n===c.n));
+                    if(r2&&prev&&(r2.played|0)>(prev.played|0)){_l5.push((r2.wins|0)>(prev.wins|0)?"V":(r2.draws|0)>(prev.draws|0)?"N":"P");}if(r2)prev=r2;}}
+                  const l5=_l5.slice(-5);
+                  const _min=+transferOffer.minutaggio||0;const _ruolo=_min>=70?"Titolare":_min>=45?"In rotazione":"Riserva";
+                  let _nRuolo=null;try{const R=generateTeamRoster(c,player.season||1);const _pos=String(player.position||"").toLowerCase();
+                    const _grp=/att|punta|centrav|ala/.test(_pos)?/Centravanti|Attaccante|Ala/:/centroc|mezz|trequart|mediano|regista/.test(_pos)?/Centrocampista|Mezzala|Trequartista|Mediano|Esterno/:/difens|terzin|centrale/.test(_pos)?/Difensore|Terzino/:null;
+                    if(_grp)_nRuolo=R.filter(x=>_grp.test(x.role)).length;}catch(_e){}
+                  const co=coachDiClub23(c,player.season||1,player);
+                  const _col={V:TH.winFg||"#166534",N:TH.drawFg||"#a16207",P:TH.lossFg||"#b91c1c"},_bg={V:TH.winBg,N:TH.drawBg,P:TH.lossBg};/* [7.999.49 parte A] V·N·P */
+                  return(<div data-cpm="offerta-dettagli23" style={{marginTop:SP.md,paddingTop:SP.sm,borderTop:"1px solid "+TH.divider,display:"flex",flexDirection:"column",gap:SP.sm}}>
+                    {l5.length>0&&<div style={{display:"flex",alignItems:"center",gap:SP.sm}}><span style={{fontSize:FS.caption,color:TH.muted,minWidth:88}}>Ultime {l5.length}</span>
+                      <div style={{display:"flex",gap:4}}>{l5.map((x,k)=>(<span key={k} className="cpm-num" style={{width:22,height:22,borderRadius:RAD.xs,background:_bg[x],color:_col[x],fontSize:FS.caption,fontWeight:FW.black,display:"flex",alignItems:"center",justifyContent:"center"}}>{x}</span>))}</div></div>}
+                    <div style={{display:"flex",alignItems:"center",gap:SP.sm}}><span style={{fontSize:FS.caption,color:TH.muted,minWidth:88}}>Il tuo ruolo</span>
+                      <span style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{_ruolo}</span>{_nRuolo!=null&&<span style={{fontSize:FS.caption,color:TH.muted}}>· {_nRuolo} nel tuo reparto</span>}</div>
+                    {co&&<div style={{display:"flex",alignItems:"center",gap:SP.sm}}>
+                      {(()=>{try{return <Figurina tipo="mister" chiave={co.name} larg={34}/>;}catch(_e){return null;}})()}
+                      <div style={{minWidth:0}}><div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{co.name} <span style={{fontWeight:FW.medium,color:TH.muted}}>· {co.style}</span></div>
+                        <div style={{fontSize:FS.caption,color:TH.muted}}>{co.desc}</div></div></div>}
+                  </div>);})()}
+              </div>);}catch(_e){return null;}};
   const _modale870=()=>{const cs=cess870;if(!cs||!_g870())return null;const cl=cs.o.club||{};
     return(
     <Modal open dismissable={false} width={420} cpm="cessione870" title="📞 Il presidente ha detto sì"
@@ -76617,6 +76657,7 @@ const getThisWeekMatchday=()=>{
           <div data-cpm="cessione870-cifra" className="cpm-num" style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{_mln870(cs.fee)} <span style={{fontWeight:FW.regular,color:TH.muted}}>· valore {_mln870(cs.val)}</span></div>
         </div>
       </div>
+      {!(typeof window!=='undefined'&&window.__CPM_NO_G1061)&&(<>{(cl.nat||cl.lg)&&<div data-cpm="cessione870-lega" style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{cl.nat} {cl.lg}</div>}{_schedaClub1061(cs.o)}</>)}
       <div style={{fontSize:FS.caption,color:TH.text,lineHeight:1.55,marginBottom:SP.sm}}>Hai detto no a tutti, ma il {cs.cn} ha ricevuto un'offerta che non voleva rifiutare, e il presidente l'ha accettata. Il {cl.n||"club"} ti offre un trasferimento definitivo{cs.o.wage>0?" a "+_fmtWageY133(cs.o.wage)+" l'anno":""}. Ora la decisione è tua.</div>
       <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5}}>Se fai muro resti, il mister è dalla tua parte, ma il presidente non dimentica e la settimana sarà tesa.</div>
     </Modal>);};
@@ -77503,44 +77544,7 @@ const getThisWeekMatchday=()=>{
                   <span className="cpm-num" data-cpm={meglio?"meglio-v2":undefined} style={{fontSize:FS.body,fontWeight:FW.bold,color:meglio?TH.success:TH.text}}>{b2}</span>
                 </div>))}
               </section>);})()}
-            {(()=>{try{const c=transferOffer.club||{};const lg=((player.leagueOverrides||{})[c.id])||c.lg;
-              const _ante212=!(typeof window!=='undefined'&&window.__CPM_NO_ANTE212)&&!(lg&&player.club&&lg===player.club.lg)?(()=>{try{return legaDopoTrasferimento212(player,c,player.leagueOverrides||{});}catch(_e){return null;}})():null;/* [7.999.134 PO-212] la classifica che troverai dopo la firma */
-              const rows=(lg&&player.club&&lg===player.club.lg)?(player.standings||[]):_ante212?_ante212.newStandings:(typeof calcWorldStandings==="function"?calcWorldStandings(lg,player.season||1,player.week||1,player.leagueOverrides||{}):[]);
-              try{if(typeof window!=='undefined'&&window.__CPM_REC){const _i=rows.findIndex(t=>t&&(t.id===c.id||t.n===c.n));window.__CPM_ANTE212={club:c.id,pos:_i+1,pts:_i>=0?(rows[_i].pts|0):null,giocate:_i>=0?(rows[_i].played|0):null,n:rows.length,fonte:_ante212?'trasferimento':'mondo',tab:rows.map(t=>(t&&(t.id||t.n))+':'+((t&&t.pts)|0)+':'+((t&&t.played)|0)).join(',')};}}catch(_e){}
-              const i=rows.findIndex(t=>t&&(t.id===c.id||t.n===c.n));if(i<0)return null;const t=rows[i];
-              return(<div data-cpm="club-situazione23" style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,marginBottom:_sb(SP.md)}}>
-                <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8,marginBottom:SP.sm}}>La situazione del club</div>
-                <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:SP.sm,textAlign:"center"}}>
-                  {[["Posizione",(i+1)+"ª su "+rows.length],["Punti",t.pts|0],["Giocate",t.played|0],["V · N · P",(t.wins|0)+" · "+(t.draws|0)+" · "+(t.losses|0)]].map(([l,v])=>(
-                    <div key={l}><div className="cpm-num" style={{fontSize:FS.body,fontWeight:FW.black,color:TH.text}}>{v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{l}</div></div>))}
-                </div>
-                <div style={{fontSize:FS.small,color:TH.muted,marginTop:SP.sm}}>{lg} · differenza reti {(t.gd!=null?t.gd:(t.gf|0)-(t.ga|0))>0?"+":""}{t.gd!=null?t.gd:(t.gf|0)-(t.ga|0)}</div>
-                {/* [24/09 POC — risposta PO al questionario] ultime 5, ruolo in rosa, allenatore. Rosso __CPM_NO_OFFERTA23 */}
-                {!(typeof window!=='undefined'&&window.__CPM_NO_OFFERTA23)&&(()=>{
-                  /* ULTIME 5: la classifica delle ALTRE leghe e' deterministica settimana per settimana, quindi la differenza fra due
-                     settimane consecutive dice esattamente com'e' finita quella giornata. Nella tua lega lo storico degli altri non c'e': niente pallini. */
-                  const _l5=[];const _stessa=!!(player.club&&lg===player.club.lg);
-                  if(!_stessa&&_ante212){const _id=_ante212.newClub.id;_ante212.newCalendarFull.filter(e=>!e.type&&_ante212.pastR[e.matchday]).sort((x,y)=>(x.matchday||0)-(y.matchday||0)).forEach(e=>{const r=_ante212.pastR[e.matchday];_l5.push(r.won?"V":r.drew?"N":"P");});}
-                  else if(!_stessa&&typeof calcWorldStandings==="function"){let prev=null;for(let w=Math.max(1,(player.week||1)-12);w<=(player.week||1);w++){const r2=calcWorldStandings(lg,player.season||1,w,player.leagueOverrides||{}).find(x=>x&&(x.id===c.id||x.n===c.n));
-                    if(r2&&prev&&(r2.played|0)>(prev.played|0)){_l5.push((r2.wins|0)>(prev.wins|0)?"V":(r2.draws|0)>(prev.draws|0)?"N":"P");}if(r2)prev=r2;}}
-                  const l5=_l5.slice(-5);
-                  const _min=+transferOffer.minutaggio||0;const _ruolo=_min>=70?"Titolare":_min>=45?"In rotazione":"Riserva";
-                  let _nRuolo=null;try{const R=generateTeamRoster(c,player.season||1);const _pos=String(player.position||"").toLowerCase();
-                    const _grp=/att|punta|centrav|ala/.test(_pos)?/Centravanti|Attaccante|Ala/:/centroc|mezz|trequart|mediano|regista/.test(_pos)?/Centrocampista|Mezzala|Trequartista|Mediano|Esterno/:/difens|terzin|centrale/.test(_pos)?/Difensore|Terzino/:null;
-                    if(_grp)_nRuolo=R.filter(x=>_grp.test(x.role)).length;}catch(_e){}
-                  const co=coachDiClub23(c,player.season||1,player);
-                  const _col={V:TH.winFg||"#166534",N:TH.drawFg||"#a16207",P:TH.lossFg||"#b91c1c"},_bg={V:TH.winBg,N:TH.drawBg,P:TH.lossBg};/* [7.999.49 parte A] V·N·P */
-                  return(<div data-cpm="offerta-dettagli23" style={{marginTop:SP.md,paddingTop:SP.sm,borderTop:"1px solid "+TH.divider,display:"flex",flexDirection:"column",gap:SP.sm}}>
-                    {l5.length>0&&<div style={{display:"flex",alignItems:"center",gap:SP.sm}}><span style={{fontSize:FS.caption,color:TH.muted,minWidth:88}}>Ultime {l5.length}</span>
-                      <div style={{display:"flex",gap:4}}>{l5.map((x,k)=>(<span key={k} className="cpm-num" style={{width:22,height:22,borderRadius:RAD.xs,background:_bg[x],color:_col[x],fontSize:FS.caption,fontWeight:FW.black,display:"flex",alignItems:"center",justifyContent:"center"}}>{x}</span>))}</div></div>}
-                    <div style={{display:"flex",alignItems:"center",gap:SP.sm}}><span style={{fontSize:FS.caption,color:TH.muted,minWidth:88}}>Il tuo ruolo</span>
-                      <span style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{_ruolo}</span>{_nRuolo!=null&&<span style={{fontSize:FS.caption,color:TH.muted}}>· {_nRuolo} nel tuo reparto</span>}</div>
-                    {co&&<div style={{display:"flex",alignItems:"center",gap:SP.sm}}>
-                      {(()=>{try{return <Figurina tipo="mister" chiave={co.name} larg={34}/>;}catch(_e){return null;}})()}
-                      <div style={{minWidth:0}}><div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{co.name} <span style={{fontWeight:FW.medium,color:TH.muted}}>· {co.style}</span></div>
-                        <div style={{fontSize:FS.caption,color:TH.muted}}>{co.desc}</div></div></div>}
-                  </div>);})()}
-              </div>);}catch(_e){return null;}})()}
+            {_schedaClub1061(transferOffer)}
             <Card style={{padding:"12px",marginBottom:_sb(SP.sm)}} shadow={false}>{/* [PO-302 tappa 2b] riquadro neutro: stipendio, durata e prestigio stanno nel confronto qui sopra */}
               <div style={{fontSize:FS.body,fontWeight:700,color:TH.text,marginBottom:4}}>📩 Offerta: {transferOffer.type==="prestito con obbligo"?"prestito con obbligo di riscatto":transferOffer.type==="prestito con opzione"?"prestito con diritto di riscatto":transferOffer.type}</div>
               <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.7}}>

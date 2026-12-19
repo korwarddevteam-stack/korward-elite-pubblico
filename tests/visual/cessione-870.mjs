@@ -68,8 +68,8 @@ try {
     { /* A · muro */
       const { page, errors } = await apriPagina(salva(NOMI.si), flag);
       await notteRifiutata(page);
-      R.modA = await conta(page, 'cessione870'); const s0 = await snap(page); R.csA = s0.cs; R.chA = (s0.n && s0.n.chiamate) || [];
-      if (FOTO && R.modA) await page.screenshot({ path: path.join(FOTO, `${braccio}-A-cessione.png`) });
+      R.modA = await conta(page, 'cessione870'); R.schedaA = await conta(page, 'club-situazione23'); /* [giro 1061] la scheda del club dentro la cessione */ const s0 = await snap(page); R.csA = s0.cs; R.chA = (s0.n && s0.n.chiamate) || [];
+      if (FOTO && R.modA) { await sleep(1200); } if (FOTO && R.modA) await page.screenshot({ path: path.join(FOTO, `${braccio}-A-cessione.png`) });
       console.log(`A ${braccio}: chiamate ${R.chA.map(x => x.h + ':00 ' + x.club + ' ' + x.stato).join(' | ')} · cessione a schermo ${R.modA} ${R.csA ? JSON.stringify(R.csA) : ''}`);
       if (braccio === 'rosso') { R.errA = errors.slice(0, 2); await page.close(); continue; }
       if (R.modA) { await c(page, 'cessione870-muro').click(); await sleep(1000); }
@@ -114,6 +114,7 @@ if (V) {
   const cs = V.csA || {}; const k = cs.fee / cs.val;
   ok(V.chA.length >= 1 && V.chA.every(x => x.stato !== 'aperta' || true), `verde A: la notte ha avuto chiamate (${V.chA.length})`);
   ok(V.modA === 1, `verde A: notte rifiutata → schermata della cessione (${V.modA})`);
+  ok(V.schedaA === 1, `verde A (giro 1061): la cessione mostra la situazione del club (${V.schedaA})`);
   ok(cs.tipo === 'trasferimento definitivo' && k >= 1.5 && k <= 1.81 && !V.chA.some(x => x.club === cs.club), `verde A: cessione al ${cs.club}, definitiva, ${cs.fee} mln = ${k && k.toFixed(2)}× il valore, club che non aveva chiamato`);
   ok(V.A && V.A.club === 'FC Merseyside' && V.A.ct === 74 && V.A.mor === 68, `verde A muro: resti (${V.A && V.A.club}), fiducia 70→${V.A && V.A.ct}, morale 72→${V.A && V.A.mor}`);
   ok(V.A && V.A.pres && V.A.pres.cid === 'liv' && V.A.pres.v === -15 && V.A.dich && V.A.dich.v === 'restare' && V.A.log.some(l => /muro/i.test(l)) && V.modAdopo === 0, `verde A muro: presidente -15 (${V.A && JSON.stringify(V.A.pres)}), procuratore «restare», riga nel registro, schermata chiusa`);
