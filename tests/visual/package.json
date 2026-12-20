@@ -463,6 +463,8 @@
     "primo-highlight": "node primo-highlight-test.mjs",
     "voto-volume": "node voto-volume-test.mjs",
     "maglie-numero": "node maglie-numero-test.mjs",
+    "sponsor-1090": "node sponsor-1090-test.mjs",
+    "sponsor-offerte-1091": "node sponsor-offerte-1091-test.mjs",
     "campo-striscia": "node campo-striscia-test.mjs",
     "rovesciata-spalle": "node rovesciata-spalle-test.mjs",
     "goleade": "node goleade-test.mjs",
