@@ -766,6 +766,7 @@
     "serata-314": "node serata-314.mjs",
     "ex-club-1017": "node ex-club-1017.mjs && (CPM_NO_G1017=1 node ex-club-1017.mjs; test $? -ne 0)",
     "ufficio-862": "node ufficio-862.mjs",
+    "ufficio-1311": "CPM_PROVA_ROSSO=1 node ufficio-1311.mjs",
     "impegni-863": "node impegni-863.mjs && CPM_ROSSO=1 node impegni-863.mjs && CPM_SOLO=spot CPM_ROSSO=P node impegni-863.mjs && CPM_SOLO=ospedale,scuola CPM_ROSSO=B node impegni-863.mjs && CPM_SOLO=ospedale,scuola CPM_ROSSO=C node impegni-863.mjs",
     "bordocampo-876": "node bordocampo-876.mjs",
     "compito-965": "node compito-965.mjs",
