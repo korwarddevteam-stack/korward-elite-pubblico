@@ -50,7 +50,7 @@ console.log(`errori console: ${errs.length ? '❌ ' + errs.slice(0, 4).join(' | 
    assets/cgtrader-clip-rohr.glb (src/16 _salutoClip240), quindi il file DEVE stare nel pacchetto (senza, la serata ripiega sulla posa
    del giro 225) e il sorgente deve davvero nominarlo: un file di terzi che nessuna riga carica non entra. Il peso si stampa. */
 const _rohrFile = path.join(DIST, 'assets', 'cgtrader-clip-rohr.glb');
-const _rohrC = fs.existsSync(_rohrFile), _rohrUsato = /cgtrader-clip-rohr\.glb/.test(fs.readFileSync(path.join(DIST, 'index.html'), 'utf8'));
+const _rohrC = fs.existsSync(_rohrFile), _rohrUsato = /cgtrader-clip-rohr\.glb/.test(fs.readdirSync(DIST).filter(f => f === 'index.html' || /^(app|lib)-[0-9a-f]{12}\.js$/.test(f)).map(f => fs.readFileSync(path.join(DIST, f), 'utf8')).join('\n'));/* [giro 1070] il gioco del sito sta in app-<impronta>.js */
 const rohrFuori = _rohrC === _rohrUsato && _rohrC;/* nome storico della variabile: vero = regola rispettata */
 console.log(`clip Rohr del saluto (PO-499) nel pacchetto: ${rohrFuori ? '✅ ' + (fs.statSync(_rohrFile).size / 1048576).toFixed(2) + ' MB' : '❌ file ' + (_rohrC ? 'presente' : 'assente') + ', il gioco ' + (_rohrUsato ? 'lo carica' : 'non lo carica')}`);
 console.log(WEB ? `flag build store (deve mancare nella build per il sito): ${storeFlag ? '❌ presente' : '✅ assente'}` : `flag build store (feature AI off, 1.6): ${storeFlag ? '✅ attivo' : '❌ assente'}`);

@@ -81,7 +81,28 @@ html = html.replace('<head>', _headInject);
 // ---- scrivi dist + copia assets/ e sw.js ----
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
-fs.writeFileSync(path.join(DIST, 'index.html'), html);
+/* [giro 1070 PO-1300, provvisori] AVVIO RAPIDO DEL SITO: le librerie e il gioco escono dalla pagina in due file a nome legato al
+   contenuto (lib-<impronta>.js, app-<impronta>.js). Misurato (sonda tests/visual/avvio-1070.mjs, CPU 4x, rete 10 Mbit/s, service
+   worker gia' installato, processo nuovo): avvio fino alla home 3,1 s -> 0,45 s, byte scaricati a ogni apertura 19,8 MB -> 0,5 MB.
+   Perche': uno script dentro la pagina si riscarica con la pagina (network-first, 9,9 MB) e si ricompila a ogni avvio; uno script
+   esterno a nome fisso lo serve il service worker dalla cache (sw.js, ramo 1070) e il browser ne tiene il codice gia' compilato.
+   Il nome cambia quando cambia il contenuto: una versione nuova non puo' mai prendere il file vecchio. Solo il sito (--web): la build
+   store resta una pagina sola. Rosso/ritirata: CPM_DIST_INLINE=1 (pagina unica come prima). */
+let htmlOut = html; const _esterni1070 = [];
+if (WEB && !BABEL_BROWSER && !process.env.CPM_DIST_INLINE) {
+  const _crypto = await import('node:crypto');
+  const _nome = (pref, code) => `${pref}-${_crypto.createHash('sha256').update(code).digest('hex').slice(0, 12)}.js`;
+  const libCode = [lib('react/umd/react.production.min.js'), lib('react-dom/umd/react-dom.production.min.js'), lib('three/build/three.min.js'),
+    lib('three/examples/js/loaders/GLTFLoader.js'), lib('three/examples/js/utils/SkeletonUtils.js')].join('\n;\n');
+  const nLib = _nome('lib', libCode), nApp = _nome('app', compiled);
+  const gTag = '<script>\n' + compiled + '\n</script>';
+  if (htmlOut.split(inlined).length !== 2 || htmlOut.split(gTag).length !== 2) { console.error('FATAL [1070]: blocchi da esternare non trovati una volta sola'); process.exit(3); }
+  htmlOut = htmlOut.replace(gTag, () => `<script src="./${nApp}"></script>`).replace(inlined, () => `<!-- [giro 1070] librerie in ${nLib} (offline, niente CDN). JSX precompilato in ${nApp}. -->\n<script src="./${nLib}"></script>`);
+  _esterni1070.push([nLib, libCode], [nApp, compiled]);
+}
+fs.writeFileSync(path.join(DIST, 'index.html'), htmlOut);
+for (const [n, c] of _esterni1070) fs.writeFileSync(path.join(DIST, n), c);
+if (_esterni1070.length) console.log(`[1070] script esterni: ${_esterni1070.map(([n, c]) => `${n} ${(Buffer.byteLength(c) / 1024) | 0}KB`).join(' · ')} · pagina ${(Buffer.byteLength(htmlOut) / 1024) | 0}KB`);
 const assetsSrc = path.join(ROOT, 'assets');
 /* [giro 39 — PO-171] il CH38 vero (footballer*.glb + anim-*.glb in radice di assets/, 11,3 MB) non lo carica piu' nessuna scena:
    resta nel repo per i varchi di prova (__CPM_NO_CH38_PREFETCH, __CPM_SETBODY907) ma non entra nel pacchetto store.

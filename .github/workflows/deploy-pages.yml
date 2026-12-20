@@ -88,6 +88,11 @@ jobs:
           # [7.999.11] radice e indirizzo storico servono la versione PRECOMPILATA (dist-web): stesso gioco, senza Babel nel browser
           cp dist-web/index.html _site/index.html
           cp dist-web/index.html _site/CARRIER-MANAGER-AV.html
+          # [giro 1070 PO-1300] librerie e gioco in file a nome d'impronta accanto alla pagina (avvio rapido, serviti dalla cache del service worker)
+          cp dist-web/lib-*.js dist-web/app-*.js _site/
+          for f in $(grep -o 'src="\./[a-z]*-[0-9a-f]\{12\}\.js"' _site/index.html | sed 's/src="\.\///;s/"//'); do
+            [ -s "_site/$f" ] || { echo "::error::manca _site/$f (script della pagina): il gioco non partirebbe"; exit 1; }
+          done
           # [giro 923 PO-636] la versione online, letta dall'avviso di aggiornamento della pagina gia' aperta (scritta da build-dist --web)
           cp dist-web/version.json _site/version.json
           touch _site/.nojekyll
