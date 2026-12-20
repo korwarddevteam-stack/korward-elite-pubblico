@@ -25,6 +25,8 @@ const GUSCIO = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', '.
 //   L'MP3 di riserva NON si precarica (serve solo ai browser senza Opus): lo mette in cache la strategia network-first al primo uso.
 const AUDIO149 = ['./assets/audio/sfx/ball/calcio-1.ogg','./assets/audio/sfx/ball/calcio-2.ogg','./assets/audio/sfx/ball/calcio-3.ogg','./assets/audio/sfx/ball/calcio-4.ogg','./assets/audio/sfx/ball/passaggio-1.ogg','./assets/audio/sfx/ball/passaggio-2.ogg','./assets/audio/sfx/ball/passaggio-3.ogg','./assets/audio/sfx/ball/testa-1.ogg','./assets/audio/sfx/ball/testa-2.ogg','./assets/audio/sfx/ball/palo-1.ogg','./assets/audio/sfx/ball/palo-2.ogg','./assets/audio/sfx/ball/rete-1.ogg','./assets/audio/sfx/ball/contrasto-1.ogg','./assets/audio/sfx/ball/contrasto-2.ogg','./assets/audio/sfx/ball/parata-1.ogg','./assets/audio/sfx/ball/parata-2.ogg','./assets/audio/sfx/referee/fischio-1.ogg','./assets/audio/sfx/referee/fischio-2.ogg','./assets/audio/sfx/referee/fischio-doppio.ogg','./assets/audio/sfx/referee/fischio-finale.ogg','./assets/audio/sfx/crowd/boato-1.ogg','./assets/audio/sfx/crowd/boato-2.ogg','./assets/audio/sfx/crowd/applausi-1.ogg','./assets/audio/sfx/crowd/applausi-2.ogg','./assets/audio/sfx/crowd/esulta-1.ogg','./assets/audio/sfx/crowd/fischi-1.ogg','./assets/audio/sfx/crowd/ohh-1.ogg','./assets/audio/sfx/ui/click-1.ogg','./assets/audio/sfx/ui/click-2.ogg','./assets/audio/sfx/ui/click-3.ogg','./assets/audio/sfx/ui/nav-1.ogg','./assets/audio/sfx/ui/indietro-1.ogg','./assets/audio/sfx/ui/conferma-1.ogg','./assets/audio/sfx/ui/errore-1.ogg','./assets/audio/sfx/ui/popup-1.ogg','./assets/audio/sfx/ui/chiudi-1.ogg','./assets/audio/sfx/notifications/positiva-1.ogg','./assets/audio/sfx/notifications/negativa-1.ogg','./assets/audio/sfx/notifications/info-1.ogg','./assets/audio/sfx/ui/settimana-1.ogg','./assets/audio/sfx/career/busta-1.ogg','./assets/audio/sfx/career/contratto-1.ogg','./assets/audio/sfx/career/rinnovo-1.ogg','./assets/audio/sfx/career/record-1.ogg','./assets/audio/sfx/career/convocazione-1.ogg','./assets/audio/sfx/career/traguardo-1.ogg','./assets/audio/sfx/career/livello-1.ogg','./assets/audio/sfx/career/retrocessione-1.ogg','./assets/audio/sfx/career/rivelazione-1.ogg','./assets/audio/music/awards/fanfara-1.ogg','./assets/audio/music/menu/spiaggia-loop.ogg','./assets/audio/music/career/avventura-loop.ogg','./assets/audio/music/awards/trionfo.ogg','./assets/audio/music/ceremony/il-mondo-e-nostro.ogg','./assets/audio/sfx/crowd/letto-1.ogg','./assets/audio/sfx/crowd/letto-2.ogg','./assets/audio/sfx/crowd/caldo-1.ogg','./assets/audio/sfx/crowd/caldo-2.ogg','./assets/audio/sfx/crowd/esulta-2.ogg','./assets/audio/sfx/crowd/fischi-2.ogg','./assets/audio/sfx/crowd/ohh-2.ogg','./assets/audio/sfx/ui/conferma-morbida.ogg','./assets/audio/sfx/ui/apri-morbida.ogg','./assets/audio/sfx/notifications/positiva-morbida.ogg','./assets/audio/sfx/notifications/negativa-morbida.ogg','./assets/audio/sfx/notifications/info-morbida.ogg','./assets/audio/sfx/ui/settimana-morbida.ogg'];
 
+const inCorso1070 = new Map();/* [giro 1070] url -> copia in cache non ancora finita */
+
 self.addEventListener('install', e => {
   if (!VERSIONE) { self.skipWaiting(); return; }
   e.waitUntil(
@@ -50,7 +52,7 @@ self.addEventListener('message', e => {
   if (!VERSIONE || !d || d.tipo !== 'cpm-cache' || !Array.isArray(d.urls)) return;
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(d.urls.slice(0, 400).map(u => {
     try { if (new URL(u).origin !== self.location.origin) return null; } catch (_e) { return null; }
-    return c.match(u).then(h => h || fetch(u).then(r => { if (r.ok) return c.put(u, r); }).catch(() => {}));
+    return (inCorso1070.get(u) || Promise.resolve()).then(() => c.match(u)).then(h => h || fetch(u).then(r => { if (r.ok) return c.put(u, r); }).catch(() => {}));
   }))).catch(() => {}));
 });
 
@@ -61,8 +63,20 @@ self.addEventListener('fetch', e => {
   //   dalla cache ne' copia in cache. Senza rete la pagina non deve credere a una versione vecchia, deve semplicemente non saperla.
   if (/\/version\.json(\?|$)/.test(url)) return;
   // documento principale (navigazione o HTML) → forza il fetch fresco, mai dalla cache HTTP
+  // [giro 1070 PO-1300, provvisori] librerie e gioco del sito (lib-<impronta>.js, app-<impronta>.js, tools/build-dist.mjs --web): il nome
+  //   cambia col contenuto, quindi CACHE-FIRST senza rischio di versione vecchia. Prima stavano dentro la pagina e ogni apertura
+  //   riscaricava 9,9 MB e ricompilava tutto (misura in build-dist.mjs). Senza `?v=` (rosso __CPM_NO_G120S) resta network-first.
+  if (VERSIONE && req.method === 'GET' && /\/(app|lib)-[0-9a-f]{12}\.js$/.test(new URL(url).pathname)) {
+    e.respondWith(caches.open(CACHE).then(c => c.match(req).then(h => h || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; })))
+      .catch(() => fetch(req)));
+    return;
+  }
   const isDoc = req.mode === 'navigate' || url.includes('CARRIER-MANAGER-AV.html') || url.endsWith('/');
-  const fetchReq = isDoc ? new Request(url, { cache: 'reload' }) : req;
+  // [giro 1070] la NAVIGAZIONE passa la richiesta del browser cosi' com'e' (cache 'no-cache': rivalida sempre, quindi resta network-first
+  //   e l'ultima versione si vede subito). Con una Request ricostruita (cache 'reload') il browser, che all'avvio del service worker
+  //   manda gia' in rete la navigazione in parallelo, non poteva riusarla: la pagina arrivava DUE volte (misurato con avvio-1070).
+  //   Rosso: __CPM_NO_G1070 non esiste nel service worker; la ritirata e' rimettere la riga di prima.
+  const fetchReq = isDoc ? (req.mode === 'navigate' ? new Request(req, { cache: 'no-cache' }) : new Request(url, { cache: 'reload' })) : req;
   e.respondWith(
     fetch(fetchReq)
       .then(r => {
@@ -72,7 +86,10 @@ self.addEventListener('fetch', e => {
         //   e vengono riservite identiche. Semantica network-first INVARIATA: la cache si usa solo nel .catch.
         if (req.method === 'GET' && (r.ok || r.type === 'opaque')) {
           const clone = r.clone();
-          caches.open(CACHE).then(c => c.put(req, clone));
+          // [giro 1070] la copia in corso si ricorda: l'elenco della pagina (messaggio cpm-cache) arriva spesso PRIMA che la put sia
+          //   finita, e il file si riscaricava per intero (misurato: la pagina scaricata due volte a ogni apertura).
+          const p = caches.open(CACHE).then(c => c.put(req, clone)).catch(() => {}).then(() => { inCorso1070.delete(req.url); });
+          inCorso1070.set(req.url, p);
         }
         return r;
       })
