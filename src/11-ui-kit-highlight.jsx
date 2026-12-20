@@ -1045,8 +1045,18 @@ function formaFolla499(){
   /* il contatore e' uno strumento di collaudo: in pubblico si vede solo con gli strumenti del PO sbloccati (gesto del giro 471) */
   if(localStorage.getItem('cpm-fps-collaudo')==='1'&&((typeof _CPM_TEST!=='undefined'&&_CPM_TEST)||(typeof strumentiPO471==='function'&&strumentiPO471())))window.__CPM_SHOW_FPS=1;}catch(_e){}})();
 let _F129_ATLAS=null;
+/* [giro 1082 · PO-1312] «Mancano i tifosi!» (Antonio 17/12, foto: sedili e sciarpe sui muretti, nessun tifoso; gia' il 13/12 a Istanbul).
+   L'atlante delle sagome e' UNA tela 2D tenuta per tutta la sessione. Sul telefono Chrome puo' perdere il contenuto delle tele 2D
+   (app in sottofondo, memoria della scheda grafica: evento «contextlost», la tela torna vuota e trasparente) e da li' ogni partita
+   successiva carica sulla scheda un atlante vuoto: con la folla a sagome (quella che il telefono usa dopo il declassamento del giro 499)
+   gli spalti restano vuoti. Sul banco non succede mai (nessun sottofondo). Ora prima di riusarlo si controllano due pixel noti
+   (uno pieno della prima figura, uno della maschera); se la tela e' persa o vuota l'atlante si ridisegna. Rosso __CPM_NO_G1312. */
+const _g1312=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1312);
+function _vivo1312(A){try{const x=A.cv.getContext('2d'),m=A.mk.getContext('2d');if((x.isContextLost&&x.isContextLost())||(m.isContextLost&&m.isContextLost()))return false;
+  if(!A.p1312)return true;return x.getImageData(A.p1312[0],A.p1312[1],1,1).data[3]>200&&m.getImageData(0,0,1,1).data[3]>200;}catch(_e){return true;}}
 function _folla129Atlas(){
-  if(_F129_ATLAS)return _F129_ATLAS;
+  if(_F129_ATLAS&&(!_g1312()||_vivo1312(_F129_ATLAS)))return _F129_ATLAS;
+  if(_F129_ATLAS)try{if(typeof window!=='undefined')window.__CPM_RIDISEGNI1312=(window.__CPM_RIDISEGNI1312|0)+1;}catch(_e){}
   const CW=64,CH=128,NV=32,NP=4,W=CW*NV,H=CH*NP;
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
   const mk=document.createElement("canvas");mk.width=W;mk.height=H;const m=mk.getContext("2d");
@@ -1115,7 +1125,8 @@ function _folla129Atlas(){
       x.fillStyle="rgba(255,255,255,0.22)";x.fillRect(cx-26,headY-7,54,1.2);}
     x.restore();m.restore();
   }
-  _F129_ATLAS={cv,mk,NV,NP,CW,CH};return _F129_ATLAS;
+  let p1312=null;try{const D=x.getImageData(0,0,CW,CH).data;for(let yy=CH>>1;yy<CH&&!p1312;yy++)for(let xx=0;xx<CW;xx++)if(D[4*(yy*CW+xx)+3]>250){p1312=[xx,yy];break;}}catch(_e){}/* [giro 1082] pixel testimone */
+  _F129_ATLAS={cv,mk,NV,NP,CW,CH,p1312};return _F129_ATLAS;
 }
 /* [giro 499 PO-716] IL CORPO DEL TIFOSO 3D, condiviso da tutte le istanze. Stessa impronta della sagoma (piedi a y -0,06, spalle a
    1,41, testa a 1,60, larghezza 0,42: 1 u = 64 px dell'atlante), di fronte verso +z (il campo). Attributi: aReg regione del colore
