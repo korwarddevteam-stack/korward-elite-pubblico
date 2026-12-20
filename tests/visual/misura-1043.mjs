@@ -34,11 +34,11 @@ export async function schermo(page) {
       let crop = null; try { const R = v.rad, x0 = Math.max(0, v.c[0] - 4 * R), y0 = Math.max(0, v.c[1] - 3 * R), w = Math.min(cv.width - x0, 8 * R), h = Math.min(cv.height - y0, 12 * R); const c2 = document.createElement('canvas'); c2.width = 240; c2.height = 360; c2.getContext('2d').drawImage(cv, x0, y0, w, h, 0, 0, 240, 360); crop = c2.toDataURL('image/jpeg', 0.9); } catch (e) {}
       return { r: v.ruolo, cotta: v.cotta, rad: +v.rad.toFixed(1), crop, viso: leggi(v.c, v.rad * 0.6), mano: ms.length ? ms.sort((a, b) => b.n - a.n)[0] : null, collo: v.collo ? leggi(v.collo.c, v.collo.rad) : null, fig: f && f.p }; }); });
 }
-export async function misuraScena(b, port, S, { rosso = false, d532 = null, foto = null, w = 412, h = 915, dsf = 1 } = {}) {
+export async function misuraScena(b, port, S, { rosso = false, d532 = null, foto = null, w = 412, h = 915, dsf = 1, flag = null } = {}) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, serviceWorkers: 'block' }); await installCdnRoutes(ctx); const page = await ctx.newPage();
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.addInitScript(o => { window.__CPM_GLB = true; window.__CPM_FIRMA1019 = 1; window.__CPM_INFERMERIA1018 = 1; window.__CPM_IMPEGNI863 = 1; window.__CPM_UFFICIO862 = 1; window.__CPM_AUTOGRAFI883 = 1;
-    if (o.rosso) window.__CPM_NO_G1043 = 1; if (o.d532) window.__CPM_D532 = o.d532;
+    if (o.rosso) window.__CPM_NO_G1043 = 1; if (o.d532) window.__CPM_D532 = o.d532; if (o.flag) for (const k of Object.keys(o.flag)) window[k] = o.flag[k];
     /* MISURA SULLO SCHERMO: nel disegno stesso della camera di scena (la tela piu' grande), viso e mani proiettati e letti dalla tela appena disegnata */
     window.__ARMA1043 = () => { const O = THREE.WebGLRenderer; if (O.__s1043) return; const N = function (op) { const r = new O(op); const R0 = r.render.bind(r); r.render = function (sc, cam) { const out = R0(sc, cam); try { const W = window.__S1043; const cv = r.domElement;
         if (W && W.chiedi && sc && sc.isScene && cam && cv.isConnected && cv.width * cv.height >= W.minPx) { const T = THREE, v = new T.Vector3(), up = new T.Vector3(), dx = new T.Vector3(); W.chiedi = false; const visi = [];
@@ -47,7 +47,7 @@ export async function misuraScena(b, port, S, { rosso = false, d532 = null, foto
             if (!H) return; o.updateMatrixWorld(true); const h = H.getWorldPosition(new T.Vector3()); up.set(0, 1, 0); const c = h.clone().addScaledVector(up, 0.09), r = c.clone().addScaledVector(dx, 0.075);
             const pc = pr(c), pq = pr(r); const vis = o.visible !== false; visi.push({ nome: u.chi240.nome, ruolo: u.chi240.ruolo, cotta: !!(u.testa470.tex && u.testa470.pronta), c: pc, rad: Math.hypot(pq[0] - pc[0], pq[1] - pc[1]), vis,
               collo: Nk ? (() => { const m = Nk.getWorldPosition(new T.Vector3()).lerp(h, 0.35); const pm = pr(m), pm2 = pr(m.clone().addScaledVector(dx, 0.035)); return { c: pm, rad: Math.hypot(pm2[0] - pm[0], pm2[1] - pm[1]) }; })() : null, mani: hs.map(b => { const m = b.getWorldPosition(new T.Vector3()); const pm = pr(m), pm2 = pr(m.clone().addScaledVector(dx, 0.04)); return { c: pm, rad: Math.hypot(pm2[0] - pm[0], pm2[1] - pm[1]) }; }) }); });
-          W.visi = visi; W.url = cv.toDataURL('image/png'); W.wh = [cv.width, cv.height]; } } catch (e) { window.__S1043E = String(e.message); } return out; }; return r; }; N.prototype = O.prototype; N.__s1043 = true; N.__v1029 = true; THREE.WebGLRenderer = N; }; }, { rosso, d532 });
+          W.visi = visi; W.url = cv.toDataURL('image/png'); W.wh = [cv.width, cv.height]; } } catch (e) { window.__S1043E = String(e.message); } return out; }; return r; }; N.prototype = O.prototype; N.__s1043 = true; N.__v1029 = true; THREE.WebGLRenderer = N; }; }, { rosso, d532, flag });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
   const R = { k: S.k, rosso };
@@ -83,7 +83,7 @@ export async function misuraScena(b, port, S, { rosso = false, d532 = null, foto
     const C = await page.evaluate(() => { const W = window.__CPM_G240W, e = W.esiti[0]; if (!e) return { errore: W.errore || 'nessun esito' };
       return e.corpi.filter(c => c.nome).map(c => { const f = window.__CPM_FIG240 ? window.__CPM_FIG240(c.nome) : null; return { r: c.ruolo, nome: c.nome, reso: c.reso, fig: f && f.p, cotta: !!c.cotta532, rif: c.rif532, reso532: c.reso532, px: c.px }; }); });
     const fz = await page.evaluate(() => window.__CPM_F1019 ? window.__CPM_F1019.fase + (window.__CPM_F1019.lampi ? '/l' + window.__CPM_F1019.lampi : '') : null);
-    if (Array.isArray(C)) R.visi.push(...C.map(c => ({ fase: fase ? fz : null, r: c.r, cotta: c.cotta, px: c.px, dFig: (c.reso && c.fig) ? de(c.reso, hex(c.fig)) : null, dRit: (c.rif && c.reso532) ? de(c.reso532, c.rif) : null, reso: c.reso, fig: c.fig, rif: c.rif })));
+    if (Array.isArray(C)) R.visi.push(...C.map(c => ({ fase: fase ? fz : null, r: c.r, cotta: c.cotta, px: c.px, dFig: (c.reso && c.fig) ? de(c.reso, hex(c.fig)) : null, dRit: (c.rif && c.reso532) ? de(c.reso532, c.rif) : null, reso: c.reso, reso532: c.reso532, fig: c.fig, rif: c.rif })));
     else R.errore = C.errore; }
     R.mem = await page.evaluate(() => performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null);
   }
