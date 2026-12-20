@@ -2202,8 +2202,16 @@ const getThisWeekMatchday=()=>{
      trattative, saga di mercato (una volta), rinnovo, chiamate, partite decisive, infortunio, presentazione e ritiro, finestre col velo.
      Rosso __CPM_NO_G1060C = come il pezzo 2. */
   const _g1060c=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1060C);
+  /* [giro 1100 · PO-1330, Antonio 20/12 «Ottimizza / migliora il vai al prossimo momento!»] sul telefono i riquadri della Home che chiedono
+     una scelta diventano FINESTRE (_pop224: vita privata, spogliatoio, «La tua storia», esonero, sponsor, mondo fuori) e ognuna fermava la
+     corsa: misurato 12-13 fermate a stagione (misura-1060 con __CPM_POP224), che la sonda sul banco non vedeva. Anche «Il mister ti cerca».
+     Ora le sceglie la corsa (tasto scelto col seme, come _pick660) e le scrive nel riepilogo; restano ferme quelle su procuratore,
+     contratto, rinnovo e mercato. Rosso __CPM_NO_G1100. */
+  const _g1100=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1100);
+  const _FERMA1100=/procurator|contratt|rinnov|trasferiment|offert[ae] di mercato|clausol/i;
   const _pick660=(ch,chiave)=>{const ok=(ch||[]).filter(c=>{try{return !sotto265(c,player.bankBalance);}catch(_e){return true;}});if(!ok.length)return null;
     const u=(Math.abs(hashStr("ps153|scelta|"+(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|"+chiave))%1000)/1000;return ok[Math.min(ok.length-1,Math.floor(u*ok.length))];};
+  const _fin1100=useRef({k:"",n:0});/* [giro 1100] una finestra che non si chiude al tocco dopo 3 tocchi ferma la corsa */
   const _rinnVisto165=useRef(0);/* la stagione in cui la card del rinnovo ha gia' fermato la corsa */
   const _pro165=(p)=>(p.proStatus||"u18")==="pro"&&!(typeof window!=='undefined'&&window.__CPM_NO_G165);
   const _chiave165=(p,md)=>((p.proStatus||"u18")==="pro"?posta165(p,md,{corsa1060:true}):partitaChiave163(p,md));/* [giro 1060 pezzo 3] la corsa non si ferma sui traguardi */
@@ -2384,11 +2392,19 @@ const getThisWeekMatchday=()=>{
          procuratore ferma una volta per settimana, e alla ripartenza la corsa proseguiva SOTTO la finestra. */
       if((_pro165(player)||((player.proStatus||"u18")==="u18"&&_g165b()))&&!weekLiveModal&&!showMatchPrompt&&typeof document!=='undefined'){const _v=document.querySelector('.cpm-velo150');
         if(_v){const _q=_v.getAttribute('data-cpm')?_v:_v.querySelector('[data-cpm]');let _c=(_q&&_q.getAttribute('data-cpm'))||"finestra";
-          if(/^finestra(-corpo)?$/.test(_c)){try{_c+=" «"+String(_v.innerText||"").replace(/\s+/g," ").trim().slice(0,48)+"»";}catch(_e){}}/* [giro 1060] una finestra senza nome dice il suo titolo nel testimone */
+          if(/^(finestra(-corpo)?|pop224)$/.test(_c)){try{_c+=" «"+String(_v.innerText||"").replace(/\s+/g," ").trim().slice(0,48)+"»";}catch(_e){}}/* [giro 1060] una finestra senza nome dice il suo titolo nel testimone */
           if(_g1060()&&_c==="giocatore-mese1015"){const _gm=(player.giocatoreMese1015||[]),_u=_gm[_gm.length-1];/* [giro 1060] card informativa: si chiude da sola e va nel riepilogo */
             if(_u){setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:player.season||1,w:player.week||1,txt:"Giocatore del mese"+(_u.month?" · "+_u.month:"")+": hai vinto tu"}]}:s);
               if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_G1060=window.__CPM_G1060||[]).push({tipo:"giocatore-mese",w:player.week||1});}catch(_e){}}
               setPlayer(q=>({...q,giocatoreMese1015:(q.giocatoreMese1015||[]).map(a=>a===_u||(a&&a.season===_u.season&&a.week===_u.week)?{...a,visto:true}:a)}));return;}}
+          if(_g1100()&&/^(pop224|finestra(-corpo)?)\b/.test(_c)){try{const _tx=String(_v.innerText||"").replace(/\s+/g," ").trim();
+            const _bs=[..._v.querySelectorAll('button')].filter(b=>!b.disabled&&!/^\s*(annulla|chiudi|✕|×)\s*$/i.test(String(b.innerText||"")));
+            const _ti0=Array.from(_tx).slice(0,40).join(""),_fr=_fin1100.current;if(_fr.k===_ti0)_fr.n++;else{_fr.k=_ti0;_fr.n=1;}
+            if(_bs.length&&_fr.n<=3&&!_FERMA1100.test(_tx)){const _ti=_ti0,_u=(Math.abs(hashStr("ps153|fin1100|"+(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|"+_ti))%1000)/1000;
+              const _b=/^finestra/.test(_c)?_bs[0]/* il colloquio col mister: il tono positivo, come le interviste */:_bs[Math.min(_bs.length-1,Math.floor(_u*_bs.length))],_bt=String(_b.innerText||"").replace(/\s+/g," ").replace(/→/g,"").trim();
+              setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:player.season||1,w:player.week||1,txt:Array.from(_ti.replace(/«[^»]*$/,"").trim()).slice(0,32).join("")+": "+Array.from(_bt).slice(0,40).join("")}]}:s);
+              if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_G1100=window.__CPM_G1100||[]).push({c:_c.slice(0,60),t:_bt.slice(0,40),w:player.week||1});}catch(_e){}}
+              _b.click();return;}}catch(_e){}}
           return _saltaStop163(/pop224|patto|spogliat/i.test(_c)?"scelta da fare":/confronto|procurat|agent/i.test(_c)?"mercato":"momento importante",{chi:"finestra "+_c});}}
       if(weekLiveModal){
         const ch=(weekLiveModal.choices||[]);

@@ -258,7 +258,7 @@ try {
     const L = await W.page.evaluate(() => { const A = window.__CPM_SALTA153 || []; const r0 = A.find(f => f.motivo === 'rinnovo'); return A.filter(f => !(f.motivo === 'rinnovo' && r0 && f.w !== r0.w)).map(f => f.motivo); });/* [giro 1060 pezzo 3] con meno fermate la seconda corsa arriva piu' avanti (richiamo del presidente, contratto scaduto): conta solo la fermata ripetuta nella STESSA settimana */ const LW = await W.page.evaluate(() => (window.__CPM_SALTA153 || []).map(f => f.motivo + "@w" + f.w + (f.chi ? "/" + f.chi : "")));/* [giro 1060 pezzo 3] con meno fermate la seconda corsa arriva a fine stagione, dove il contratto scade davvero: quel «rinnovo» e' un'altra cosa */
     /* [giro 231] la seconda corsa deve essere partita davvero e fermata su altro: con una sola fermata nell'elenco il controllo passava
        anche a corsa mai avviata (era il caso dal giro 198, quando il «chiudi» toccava «Vai al rinnovo →» e la Home spariva) */
-    ok(t2 && v2 && L.length >= 2 && L.filter(m => m === 'rinnovo').length === 1, `ripartendo, il rinnovo non riferma nella stessa stagione (seconda corsa avviata ${t2 && v2}, ${JSON.stringify(LW)})`);
+    ok(t2 && v2 && LW.length >= 2/* [giro 1100] la seconda corsa si e' fermata (anche sul richiamo del rinnovo di un'altra settimana) */ && L.filter(m => m === 'rinnovo').length === 1, `ripartendo, il rinnovo non riferma nella stessa stagione (seconda corsa avviata ${t2 && v2}, ${JSON.stringify(LW)})`);
     await W.page.close();
   }
   console.log('5) mercato');
