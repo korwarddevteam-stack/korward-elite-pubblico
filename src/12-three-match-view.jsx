@@ -3382,7 +3382,7 @@ function ThreeMatchView(props){
       // portieri: due colori distinti da entrambe le maglie (e tra loro) dal GK_POOL
       let _gkA='#facc15',_gkB='#1d1d1f',_gb=-1;GK_POOL.forEach(k=>{const m=Math.min(colorDist(_homeShirt,k),colorDist(_awayShirt,k));if(m>_gb){_gb=m;_gkA=k;}});
       {let _b2=-1;GK_POOL.forEach(k=>{const m=Math.min(colorDist(_homeShirt,k),colorDist(_awayShirt,k),colorDist(_gkA,k));if(m>_b2){_b2=m;_gkB=k;}});}
-      const _gkHomeKit=buildKit(_gkA),_gkAwayKit=buildKit(_gkB);
+      const _gkHomeKit=buildKit(_gkA),_gkAwayKit=buildKit(_gkB);try{_gkHomeKit.sponsor=sponsorMaglia1090(heroClub)||'';_gkAwayKit.sponsor=sponsorMaglia1090(oppClub)||'';}catch(_eg1090){}/* [giro 1090] anche i portieri portano il marchio del proprio club */
       /* [7.999.126 PO-201 collaudo PO 03/10 «I portieri non hanno i guanti»] i guanti: chiari su una divisa scura, scuri su una chiara
          (sempre distinti dalla pelle e dalla maglia). Rosso __CPM_NO_GUANTI_PO201. */
       if(!(typeof window!=='undefined'&&window.__CPM_NO_GUANTI_PO201)){const _g201=c=>hexLum(c)<0.45?'#e8edf2':'#1b1f2a';try{_gkHomeKit.guanti=_g201(_gkA);_gkAwayKit.guanti=_g201(_gkB);}catch(_e){}}

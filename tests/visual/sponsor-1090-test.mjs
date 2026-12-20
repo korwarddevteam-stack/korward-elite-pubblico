@@ -20,5 +20,5 @@ const con = m.filter(x => x.spons); const perCol = {}; for (const x of con) (per
 const doppi = Object.values(perCol).some(s => s.size > 1);
 console.log(`maglie disegnate ${m.length} · con marchio ${con.length} · colori ${Object.keys(perCol).length} · marchi ${JSON.stringify(Object.fromEntries(Object.entries(perCol).map(([k, v]) => [k, [...v]])))} · tele salvate ${tele.length} · errori pagina ${E.length}`);
 if (ROSSO) { const ok = con.length === 0; console.log(ok ? '✅ ROSSO come atteso: senza il 1090 nessun marchio' : '❌ il rosso non riproduce'); process.exit(ok ? 0 : 1); }
-const fails = []; if (con.length < 10 && con.length < m.length * 0.6) fails.push(`solo ${con.length} maglie su ${m.length} col marchio`); if (doppi) fails.push('piu marchi per lo stesso colore'); if (E.length) fails.push('errori pagina: ' + E[0]);
+const fails = []; if (con.length < 10 || con.length < m.length) fails.push(`solo ${con.length} maglie su ${m.length} col marchio`); if (doppi) fails.push('piu marchi per lo stesso colore'); if (E.length) fails.push('errori pagina: ' + E[0]);
 console.log(fails.length ? '❌ FAIL sponsor-1090\n  ' + fails.join('\n  ') : '✅ PASS sponsor-1090'); process.exit(fails.length ? 1 : 0);
