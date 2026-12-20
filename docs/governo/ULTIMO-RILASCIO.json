@@ -1,10 +1,10 @@
 {
- "versione": "7.999.447",
- "precedente": "7.999.446",
- "quando": "2026-12-21T01:00:00Z",
+ "versione": "7.999.448",
+ "precedente": "7.999.447",
+ "quando": "2026-12-21T01:20:00Z",
  "tag": null,
  "modo": "manuale-PO",
  "corsa_treno": "nessuna (rilascio a mano)",
- "nota": "Giro 1070: avvio app piu rapido (dist-web in lib-/app-).",
- "data": "2026-12-21T01:00:00Z"
+ "nota": "Giri 1070+1071+1081: avvio app, passo corsa, viso mister ufficio.",
+ "data": "2026-12-21T01:20:00Z"
 }
