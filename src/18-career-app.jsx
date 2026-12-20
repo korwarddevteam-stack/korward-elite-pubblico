@@ -388,7 +388,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      percorsi della settimana (giocata, simulata, avanzata) passano tutti da qui. allinea853 e' idempotente. */
   useEffect(()=>{setPlayer(p=>allinea853(p));},[player.matchHistory,player.popularity,player.club,player.season,player.contractExpired,player.transferListed,player.loan]);/* [giro 1059] scadenza, lista cessioni e prestito entrano nell'istantanea del saluto */
   const _pk853=(player.social&&player.social.pend)?(player.social.pend.sn+"|"+player.social.pend.wk+"|"+player.social.pend.opp):"";
-  useEffect(()=>{if(_pk853&&_g853())notify("📱 Partita importante: nel Profilo puoi scrivere un post per i tuoi seguaci.",TINTE.blu);},[_pk853]);
+  useEffect(()=>{if(_pk853&&_g853())notify((typeof window!=="undefined"&&window.__CPM_NO_G1310)?"📱 Partita importante: nel Profilo puoi scrivere un post per i tuoi seguaci.":"📱 Partita importante: scrivi un post per i tuoi seguaci, lo trovi qui nella Home sotto la Prossima partita.",TINTE.blu);},[_pk853]);/* [giro 1080 · PO-1310] l'avviso dice dove trovare il post */
   /* [giro 985 · PO-1098] avviso a W22: la cessione del senatore aspetta che tu apra il riquadro (src/09 avviso985). Un solo punto: i tre percorsi della settimana cambiano `week`. */
   useEffect(()=>{const _t=avviso985(player);if(_t){setTimeout(()=>notify(_t,"#fb923c"),500);try{cpmEv&&cpmEv("avviso985",{w:player.week});}catch(_e){}}},[player.week,player.season]);
   const[figAperta23,setFigAperta23]=useState(false);/* [23/09 POC] la figurina completa dell'eroe, aperta toccando la miniatura in testata */
@@ -10110,6 +10110,9 @@ const getThisWeekMatchday=()=>{
           </Card>
         );
       })()}
+      {/* [giro 1080 · PO-1310] il post da scrivere dopo la partita importante sta anche qui, subito sotto la Prossima partita (rosso __CPM_NO_G1310) */}
+      {tab==="dashboard"&&_g853()&&!(typeof window!=="undefined"&&window.__CPM_NO_G1310)&&postAperto853(player)&&(
+        <div style={{marginBottom:_sb(9)}}><SocialProfilo853 player={player} setPlayer={setPlayer} soloPost/></div>)}
       {/* [7.999.49 parte A] i numeri della stagione e Fiducia/Popolarita' salgono subito sotto la Prossima partita:
           prima arrivavano dopo sette card narrative (a 360 px alla terza schermata). */}
       {/* [6.59.0 collaudo PO «questo box va messo più su, sotto il box delle presenze/gol globale»] la card STAGIONE (stats stagionali + azioni) è ora subito SOTTO i totali di carriera, non in fondo al grid */}

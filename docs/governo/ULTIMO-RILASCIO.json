@@ -1,10 +1,10 @@
 {
- "versione": "7.999.444",
- "precedente": "7.999.443",
- "quando": "2026-12-20T23:35:00Z",
+ "versione": "7.999.445",
+ "precedente": "7.999.444",
+ "quando": "2026-12-21T00:10:00Z",
  "tag": null,
  "modo": "manuale-PO",
  "corsa_treno": "nessuna (rilascio a mano)",
- "nota": "Giro 1090: anche i portieri col marchio dello sponsor.",
- "data": "2026-12-20T23:35:00Z"
+ "nota": "Giro 1090 (portieri col marchio) + giro 1080 (post seguaci nella Home).",
+ "data": "2026-12-21T00:10:00Z"
 }
