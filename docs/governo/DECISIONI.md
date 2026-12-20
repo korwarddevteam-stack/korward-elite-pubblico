@@ -2655,3 +2655,6 @@ Antonio: «ok terminiamo i 6+1 lavori e poi fermiamoci fino a lunedì alle 13:00
 
 ## 18/12 08:45 — Partite chiave: solo quelle decisive (PO-1262)
 Scheda di Antonio: «Solo quelle decisive». «Vai al prossimo momento» si ferma sulle partite chiave solo se decisive (misura: 25 → 9 in due stagioni). Giro 1060, versione 7.999.441.
+
+## 19/12 — «Vai al prossimo momento» fa tutto da solo (PO-1262)
+Antonio 19/12 09:54: «di gol non deve fermare il vai al prossimo momento»; 09:54: «deve fare tutto da solo, fermarsi veramente quando ne vale la pena»; 13:51: «Nemmeno il numero di presenze!!»; 21:55: «Mi risolvi a volo il vai al prossimo momento?». Giro 1060 pezzo 3, versione 7.999.442: niente stop per gol e presenze, impulsi e interviste scelti in automatico.

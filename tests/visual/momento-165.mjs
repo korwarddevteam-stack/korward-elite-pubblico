@@ -112,6 +112,7 @@ try {
         rientro: q({ ...base, justRecovered: true, returnPenaltyWeeks: 3, matchHistory: [{ season: P0.season, week: 8, rating: 6.5 }] }, md(lontano)),
         rientroGiaGiocato: q({ ...base, justRecovered: true, returnPenaltyWeeks: 3, matchHistory: [{ season: P0.season, week: 11, rating: 6.5 }] }, md(lontano)),
         presenza100: q({ ...base, totalMatches: 99 }, md(lontano)),
+        presCorsa: C.posta165({ ...base, totalMatches: 99 }, md(lontano), { corsa1060: true }), golCorsa: C.posta165({ ...base, totalGoals: 49 }, md(lontano), { corsa1060: true }),
         gol50: q({ ...base, totalGoals: 49 }, md(lontano)),
         contratto: q({ ...base, week: 30, coachTrust: 45, contract: { duration: 1 }, renewalSeason: 0 }, md(lontano, { week: 30 })),
         contrattoSereno: q({ ...base, week: 30, coachTrust: 80, contract: { duration: 1 }, renewalSeason: 0 }, md(lontano, { week: 30 })),
@@ -128,6 +129,8 @@ try {
     ok(/ex club/i.test(r.exclub || ''), `ex club → «${r.exclub}»`);
     ok(/infortunio/i.test(r.rientro || '') && !/infortunio/i.test(r.rientroGiaGiocato || ''), `primo match dopo l'infortunio → «${r.rientro}»; con una gara già giocata dopo il rientro → ${r.rientroGiaGiocato}`);
     ok(/100/.test(r.presenza100 || ''), `99 presenze → «${r.presenza100}»`);
+    /* [giro 1060 pezzo 3 · Antonio 19/12 «Nemmeno il numero di presenze!!» e «che ci frega dei 50 gol»] per la corsa i traguardi non hanno posta */
+    ok(r.presCorsa === null && r.golCorsa === null, `traguardi nella corsa: nessuna posta (99 presenze ${r.presCorsa}, 49 gol ${r.golCorsa})`);
     ok(/50/.test(r.gol50 || ''), `49 gol → «${r.gol50}»`);
     ok(/contratto/i.test(r.contratto || '') && !/contratto/i.test(r.contrattoSereno || ''), `contratto in scadenza con fiducia 45 → «${r.contratto}»; con fiducia 80 → ${r.contrattoSereno}`);
     ok(r.derby && r.derby !== 'nessun derby' && r.derby !== null, `derby → «${r.derby}» (${r.der})`);
@@ -252,10 +255,10 @@ try {
     await sleep(300);
     const t2 = await clicca(W.page, '[data-cpm="salta163-tasto"]'); await sleep(500); const v2 = await clicca(W.page, '[data-cpm="salta163-vai"]');
     await aspettaFine(W.page, 120000); await sleep(400);
-    const L = await W.page.evaluate(() => (window.__CPM_SALTA153 || []).map(f => f.motivo));
+    const L = await W.page.evaluate(() => { const A = window.__CPM_SALTA153 || []; const r0 = A.find(f => f.motivo === 'rinnovo'); return A.filter(f => !(f.motivo === 'rinnovo' && r0 && f.w !== r0.w)).map(f => f.motivo); });/* [giro 1060 pezzo 3] con meno fermate la seconda corsa arriva piu' avanti (richiamo del presidente, contratto scaduto): conta solo la fermata ripetuta nella STESSA settimana */ const LW = await W.page.evaluate(() => (window.__CPM_SALTA153 || []).map(f => f.motivo + "@w" + f.w + (f.chi ? "/" + f.chi : "")));/* [giro 1060 pezzo 3] con meno fermate la seconda corsa arriva a fine stagione, dove il contratto scade davvero: quel «rinnovo» e' un'altra cosa */
     /* [giro 231] la seconda corsa deve essere partita davvero e fermata su altro: con una sola fermata nell'elenco il controllo passava
        anche a corsa mai avviata (era il caso dal giro 198, quando il «chiudi» toccava «Vai al rinnovo →» e la Home spariva) */
-    ok(t2 && v2 && L.length >= 2 && L.filter(m => m === 'rinnovo').length === 1, `ripartendo, il rinnovo non riferma nella stessa stagione (seconda corsa avviata ${t2 && v2}, ${JSON.stringify(L)})`);
+    ok(t2 && v2 && L.length >= 2 && L.filter(m => m === 'rinnovo').length === 1, `ripartendo, il rinnovo non riferma nella stessa stagione (seconda corsa avviata ${t2 && v2}, ${JSON.stringify(LW)})`);
     await W.page.close();
   }
   console.log('5) mercato');

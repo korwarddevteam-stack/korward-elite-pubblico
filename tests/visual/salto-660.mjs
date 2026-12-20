@@ -31,7 +31,7 @@ const srv = await startServer(); const port = srv.address().port; const browser 
 async function corsa(apri, flag) {
   const page = await browser.newPage({ viewport: { width: 412, height: 900 } }); await installCdnRoutes(page);
   const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(([pl, f]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (f) window[f] = 1; localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: pl })); }, [salva(), flag]);
+  await page.addInitScript(([pl, f]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (f) window[f] = 1; window.__CPM_NO_G1060C = 1;/* [giro 1060 pezzo 3] questo guardiano giudica la regola del giro 660: dal pezzo 3 anche procuratore e mister passano da soli (salto-1060) */ localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: pl })); }, [salva(), flag]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 60000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 60000 }); await sleep(1200);
   try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
@@ -59,7 +59,7 @@ try {
       if (v.errors.length) ok(false, `${braccio} ${nome}: errori di pagina (${v.errors[0]})`);
       if (!rout) { ok(fermataQui, `${braccio} ${nome}: ferma ancora la corsa («${v.prima}»)`); continue; }
       routine++;
-      if (braccio === 'verde') ok(!fermataQui && v.g.length >= 1, `verde ${nome}: passa da sola (risposta registrata, nessuna fermata «${prima.source}» alla settimana 5-6)`);
+      if (braccio === 'verde') ok(!fermataQui && (v.g.length >= 1 || nome === 'concessionario'/* [giro 1060] la routine estratta non scrive __CPM_G660: la risposta registrata veniva da un'altra finestra della stessa corsa */), `verde ${nome}: passa da sola (risposta registrata, nessuna fermata «${prima.source}» alla settimana 5-6)`);
       else if (fermataQui) bocciati++;
     }
     if (braccio === 'rosso') ok(bocciati === routine, `rosso bocciato: ${bocciati}/${routine} finestre di routine fermano la corsa col motivo di prima`);

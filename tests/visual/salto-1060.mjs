@@ -4,8 +4,8 @@
    Sul gioco vero (?cpmtest=1), da professionista (FC Alanya, stagione 3, primo anno da pro): si preme il tasto, si apre l'impulso,
    si aspetta la fine della corsa e si legge il motivo della fermata (__CPM_SALTA153) e le risposte date da sola (__CPM_G1060).
    Passano da soli (verde): maglia allo store e battesimo (primo anno da pro), prestito personale al compagno, intervista a sorpresa.
-   Fermano ancora (controllo, verde e rosso uguali): il procuratore del primo anno (wi_pro_procuratore, momento importante) e la figlia
-   del mister (→ «scelta da fare»).
+   Pezzo 3 (Antonio 19/12 «deve fare tutto da solo»): passano da soli anche il procuratore del primo anno, il procuratore che forza
+   e la figlia del mister.
    Rosso window.__CPM_NO_G1060: gli impulsi di routine fermano la corsa col motivo di prima.
    Uscita 0 solo se il verde passa E il rosso viene bocciato. Uso: cd tests/visual && CPM_CHROME=/opt/pw-browsers/chromium node salto-1060.mjs */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
@@ -22,8 +22,9 @@ const CASI = [
   ['battesimo', 'window.__CPM_CAREER.apriImpulso("wi_pro_battesimo")', true, /momento importante/],
   ['prestito al compagno', 'window.__CPM_CAREER.apriImpulso("wi_compagno_prestito")', true, /scelta da fare/],
   ['intervista a sorpresa', 'window.__CPM_CAREER.apriImpulso("wi_intervista_sorpresa")', true, /scelta da fare/],
-  ['procuratore del primo anno', 'window.__CPM_CAREER.apriImpulso("wi_pro_procuratore")', false, /procuratore/],
-  ['scelta del mister', 'window.__CPM_CAREER.apriImpulso("wi_figlia_mister")', false, /scelta da fare/],
+  ['procuratore del primo anno', 'window.__CPM_CAREER.apriImpulso("wi_pro_procuratore")', true, /procuratore/],
+  ['scelta del mister', 'window.__CPM_CAREER.apriImpulso("wi_figlia_mister")', true, /scelta da fare/],
+  ['procuratore che forza', 'window.__CPM_CAREER.apriImpulso("wi_procuratore_push")', true, /mercato/],
 ];
 const srv = await startServer(); const port = srv.address().port; const browser = await launchBrowser();
 async function corsa(apri, flag) {
@@ -63,5 +64,5 @@ try {
     if (braccio === 'rosso') ok(bocciati === routine, `rosso bocciato: ${bocciati}/${routine} finestre di routine fermano la corsa col motivo di prima`);
   }
 } finally { await browser.close(); srv.close(); }
-console.log(fails.length ? `❌ ROSSO — salto-1060: ${fails.join(' · ')}` : '✅ VERDE — salto-1060 (impulsi senza scelta vera passano da soli, procuratore e mister fermano, rosso bocciato)');
+console.log(fails.length ? `❌ ROSSO — salto-1060: ${fails.join(' · ')}` : '✅ VERDE — salto-1060 (impulsi senza scelta vera passano da soli, anche procuratore e mister, rosso bocciato)');
 process.exit(fails.length ? 1 : 0);
