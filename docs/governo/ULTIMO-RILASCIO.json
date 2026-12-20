@@ -1,10 +1,10 @@
 {
- "versione": "7.999.446",
- "precedente": "7.999.445",
- "quando": "2026-12-21T00:40:00Z",
+ "versione": "7.999.447",
+ "precedente": "7.999.446",
+ "quando": "2026-12-21T01:00:00Z",
  "tag": null,
  "modo": "manuale-PO",
  "corsa_treno": "nessuna (rilascio a mano)",
- "nota": "Giro 1091: sponsor di maglia con due offerte.",
- "data": "2026-12-21T00:40:00Z"
+ "nota": "Giro 1070: avvio app piu rapido (dist-web in lib-/app-).",
+ "data": "2026-12-21T01:00:00Z"
 }
