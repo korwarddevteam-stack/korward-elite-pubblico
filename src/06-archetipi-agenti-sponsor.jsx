@@ -855,6 +855,17 @@ function genClubSponsor(club,season,prestigeEff){
   const dur=2+(sd%3);// 2-4 stagioni
   return {name:CLUB_SPONSOR_POOL[sd%CLUB_SPONSOR_POOL.length],annual,since:season,until:season+dur,clubId:cid};
 }
+/* [giro 1090 · «valuta gli sponsor sulla maglia», 20/12] IL MARCHIO DELLO SPONSOR SUL PETTO. Lo sponsor di maglia del club (genClubSponsor)
+   era solo economia e testo nella scheda Club: in campo non si vedeva mai. Questo e' il nome da scrivere sul petto: per il club dell'eroe
+   quello VERO firmato (player.clubSponsor, pubblicato da CareerApp in window.__CPM_EROE23.sponsor), per gli altri club quello che
+   genClubSponsor darebbe a quella stagione. Primavera (isU18) senza marchio. Rosso window.__CPM_NO_G1090 = maglia pulita come prima. */
+function sponsorMaglia1090(club,stagione){try{
+  if(typeof window!=='undefined'&&window.__CPM_NO_G1090)return null;
+  if(!club||club.isU18)return null;
+  const cid=club.id||club.n;const E=(typeof window!=='undefined'&&window.__CPM_EROE23)||null;
+  if(E&&E.sponsor&&E.sponsor.clubId===cid&&E.sponsor.name)return String(E.sponsor.name);
+  return genClubSponsor(club,stagione||(E&&E.stagione)||1,club.p).name;
+}catch(_e){return null;}}
 /* [giro 913 · PO-466 «terza strada dello svincolato: fermati un anno» — rosso window.__CPM_NO_G913] Lo svincolato puo' scegliere
    di restare senza squadra per la stagione in corso (scelta nelle settimane 1-5, una volta per carriera, campo additivo
    player.pausa913={s,w}, nessun bump SAVE). Stato «ferma» (stessa stagione, ancora senza contratto): nessuna offerta (guardia qui,
