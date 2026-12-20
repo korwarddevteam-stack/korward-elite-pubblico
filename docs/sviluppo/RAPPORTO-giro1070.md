@@ -38,6 +38,11 @@ rapido e performante!». Misure sul banco della sessione con la CPU rallentata 4
 - audio-149 e dist-web-partita sono rossi identici anche sulla build di prima (licenza inno 8 MB e apertura partita sul banco): non
   dipendono da questi giri.
 
+## Partite successive (cache piena, sonda scatti-1072 con CPM_TMAX)
+- Dalla 2ª partita i tratti fra 0,9 e 2 s (anche all'ingresso degli highlight) sono per più di metà «(program)», cioè il disegno
+  della scheda grafica SOFTWARE del banco; il JavaScript del gioco in quei tratti pesa 50-120 ms a pezzo (cottura teste a fette).
+  Sul banco non c'è altro da togliere con sicurezza: il resto si giudica solo su un telefono vero (profilo remoto di Chrome).
+
 ## Restano (voci nuove proposte al treno)
 - Fotogramma di prova e compilazione dei programmi all'entrata in campo (`_provaA720`/`_prova16`, readPixels): sul banco 2,5 s ma è
   la scheda grafica software; va misurato sul telefono prima di toccarlo.

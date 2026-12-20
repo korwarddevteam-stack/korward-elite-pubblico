@@ -29,6 +29,7 @@ const byId = new Map(profile.nodes.map(n => [n.id, n])); const par = new Map(); 
 const dt = profile.timeDeltas; const tratti = []; let st = -1, acc = 0;
 profile.samples.forEach((id, i) => { const idle = byId.get(id).callFrame.functionName === '(idle)'; const d = (dt[i + 1] || 0) / 1000; if (!idle) { if (st < 0) { st = i; acc = 0; } acc += d; } else if (st >= 0) { tratti.push([acc, st, i - 1]); st = -1; } });
 tratti.sort((a, b) => b[0] - a[0]);
+if (process.env.CPM_TMAX) { const mx = +process.env.CPM_TMAX; for (let i = tratti.length - 1; i >= 0; i--) if (tratti[i][0] > mx) tratti.splice(i, 1); } /* solo i tratti sotto CPM_TMAX ms (es. gli scatti d'ingresso negli highlight) */
 const tot = {}; profile.samples.forEach((id, i) => { const cf = byId.get(id).callFrame; const k = `${cf.functionName || '(anon)'}:${cf.lineNumber + 1}`; tot[k] = (tot[k] || 0) + (dt[i + 1] || 0) / 1000; });
 out.push('tempo proprio totale (prime 15):'); for (const [k, v] of Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 15)) out.push(`  ${v.toFixed(0).padStart(6)} ms ${k}`);
 for (const [ms, a, z] of tratti.slice(0, N)) {
