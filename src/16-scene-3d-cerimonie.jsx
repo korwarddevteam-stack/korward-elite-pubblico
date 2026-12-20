@@ -8038,6 +8038,23 @@ try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){w
    Guardiano npm run pullman-1020. */
 function _g1020(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1020);}catch(_e){return true;}}
 const TEMPI1020={arrivo:5.2,fermo:8.2,fine:9.0};
+/* [giro 1085 · PO-1315, Antonio 18/12: lo stadio del pullman «sempre uguale» e gli «omini neri disegnati nel pullman»] LA FACCIATA E'
+   QUELLA DELL'IMPIANTO DELL'AVVERSARIO. Prima ogni trasferta mostrava la stessa facciata (pilastri e gallerie, alta 20, raggio 62), cambiava
+   solo il colore della fascia. Ora lo stile lo decide la scheda dello stadio vero della partita (stadiumConfigFor, src/10: tipologia, modernita',
+   capienza, torri dei fari): borgo (basso, intonaco, tralicci) · mattoni (storico, archi, torri d'angolo) · catino (cemento a costoloni, torri
+   alte) · arena (cuscini luminosi nel colore di casa, niente torri: luci sul tetto) · vetro (vetrata con montanti e fascia LED) · classico (quello
+   di prima). Altezza e raggio vengono dalla capienza. Nei finestrini del pullman niente piu' sagome nere: poggiatesta nel colore del club e
+   tendine, l'interno acceso; al posto dell'autista il sedile. Testimone G.facciata1315 / G.figure1315. Rosso window.__CPM_NO_G1315 = di prima.
+   Guardiano npm run pullman-1315. */
+function _g1315(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1315);}catch(_e){return true;}}
+function facciata1315(opp){let c=null;try{c=(opp&&typeof stadiumConfigFor==='function')?stadiumConfigFor(opp):null;}catch(_e){c=null;}
+  const cap=(c&&c.capacity)||30000,mod=c?c.modernity:0.5,k=c&&c.kind,tp=(c&&c.template)||"",tw=(c&&c.tower)||"perimetrali";
+  let stile=k==="borgo"?"borgo":k==="mattoni"?"mattoni":k==="catino"?"catino":k==="arena"?"arena":
+    (tp==="tedesco"||tp==="olandese")&&mod>0.7?"arena":mod>=0.72?"vetro":(tp==="inglese"||tp==="storico_it")&&mod<0.5?"mattoni":tp==="sudamericano"||mod<0.33?"catino":"classico";
+  if(stile==="arena"&&tw!=="tetto")stile="vetro";
+  const h=stile==="borgo"?11:Math.max(13,Math.min(26,9+cap/5500)),r=Math.max(52,Math.min(76,48+cap/3000));
+  const torri=stile==="arena"?"tetto":stile==="borgo"?"traliccio":(tw==="tetto"&&stile!=="vetro")?"perimetrali":tw==="tetto"?"tetto":tw;
+  return {stile,h:+h.toFixed(1),r:+r.toFixed(1),torri,cap,tpl:tp,kind:k||null};}
 /* quando: trasferta di club (campionato, coppa, coppa europea), da professionista, peso >= 6 o Coppa Europa; mai provino ne' Nazionale */
 function pullman1020(o){try{if(!_g1020())return false;o=o||{};const c=o.context||"career";
   if(c!=="career"&&c!=="cup"&&c!=="euro_group"&&c!=="euro_ko")return false;
@@ -8090,19 +8107,62 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
       /* la zona di sosta del pullman davanti all'ingresso: rettangolo giallo */
       const mG=new T.MeshStandardMaterial({color:0xf2c230,roughness:0.6});for(const [w,h,x,z] of [[15,0.2,0,-9.0],[15,0.2,0,-3.6],[0.2,5.6,-7.5,-6.3],[0.2,5.6,7.5,-6.3]]){const r=new T.Mesh(new T.PlaneGeometry(w,h),mG);r.rotation.x=-Math.PI/2;r.position.set(x,0.025,z);scene.add(r);}}
     /* ── la facciata dello stadio: un arco di 62 m di raggio, pilastri, galleria illuminata, fascia nel colore di casa, bordo del tetto acceso ── */
-    {const tf=tela(2048,256,g=>{g.fillStyle="#565c68";g.fillRect(0,0,2048,256);
+    {const F15=_g1315()?facciata1315(opp):{stile:"classico",h:20,r:62,torri:"perimetrali"};G.facciata1315=F15;
+      const FH=F15.h,FR=F15.r,FZ=-23-FR,A0=-Math.min(0.95,Math.asin(Math.min(0.99,60/FR))),A1=-2*A0;
+      if(!_g1315()||F15.stile==="classico"){const tf=tela(2048,256,g=>{g.fillStyle="#565c68";g.fillRect(0,0,2048,256);
         g.fillStyle=loro;g.fillRect(0,0,2048,26);g.fillStyle="#2a2f3a";g.fillRect(0,26,2048,8);
         for(let i=0;i<32;i++){const x=i*64;g.fillStyle="#6c7380";g.fillRect(x,34,14,222);/* pilastro */
           g.fillStyle="#1b2030";g.fillRect(x+16,60,46,64);g.fillStyle=R(i*3)<0.7?"#ffd88f":"#9fb6e0";g.fillRect(x+20,64,38,56);/* galleria accesa */
           g.fillStyle="#1b2030";g.fillRect(x+16,150,46,70);g.fillStyle=R(i*5+1)<0.5?"#f6c77a":"#28304a";g.fillRect(x+20,154,38,62);}
         g.fillStyle="#3a3f4a";g.fillRect(0,236,2048,20);});
       tf.wrapS=T.RepeatWrapping;tf.repeat.set(3,1);
-      const fac=new T.Mesh(new T.CylinderGeometry(62,62,20,96,1,true,-0.95,1.9),new T.MeshStandardMaterial({map:tf,emissive:0xffffff,emissiveMap:tf,emissiveIntensity:0.32,roughness:0.85,side:T.DoubleSide}));
-      fac.position.set(0,10,-85);scene.add(fac);
+      const fac=new T.Mesh(new T.CylinderGeometry(FR,FR,FH,96,1,true,A0,A1),new T.MeshStandardMaterial({map:tf,emissive:0xffffff,emissiveMap:tf,emissiveIntensity:0.32,roughness:0.85,side:T.DoubleSide}));
+      fac.position.set(0,FH/2,FZ);scene.add(fac);
       const tt=tela(1024,64,g=>{g.fillStyle="#9aa2ae";g.fillRect(0,0,1024,64);for(let i=0;i<64;i++){g.fillStyle=i%2?"#b6bdc8":"#8c94a1";g.fillRect(i*16,0,14,64);}g.fillStyle="#5d646f";g.fillRect(0,54,1024,10);});tt.wrapS=T.RepeatWrapping;tt.repeat.set(6,1);
-      const tet=new T.Mesh(new T.CylinderGeometry(66,63,4,96,1,true,-0.95,1.9),new T.MeshStandardMaterial({map:tt,roughness:0.6,metalness:0.2,side:T.DoubleSide}));tet.position.set(0,22,-85);scene.add(tet);
-      const bordo=new T.Mesh(new T.TorusGeometry(66,0.22,6,140,1.9),new T.MeshBasicMaterial({color:new T.Color(loro2==="#f8fafc"||luminoso(loro2)?"#fff1cf":loro2)}));
-      bordo.rotation.x=-Math.PI/2;bordo.rotation.z=Math.PI/2-0.95-1.9;bordo.position.set(0,24,-85);scene.add(bordo);
+      const tet=new T.Mesh(new T.CylinderGeometry(FR+4,FR+1,4,96,1,true,A0,A1),new T.MeshStandardMaterial({map:tt,roughness:0.6,metalness:0.2,side:T.DoubleSide}));tet.position.set(0,FH+2,FZ);scene.add(tet);
+      const bordo=new T.Mesh(new T.TorusGeometry(FR+4,0.22,6,140,A1),new T.MeshBasicMaterial({color:new T.Color(loro2==="#f8fafc"||luminoso(loro2)?"#fff1cf":loro2)}));
+      bordo.rotation.x=-Math.PI/2;bordo.rotation.z=Math.PI/2+A0-A1;bordo.position.set(0,FH+4,FZ);scene.add(bordo);
+      }else{
+        /* [giro 1085] le altre cinque facciate: una tela per stile, altezza della tela in proporzione all'altezza vera (niente archi schiacciati) */
+        const HC=Math.round(256*FH/20),st=F15.stile;let emI=0.32,rough=0.85,met=0;
+        const tf=tela(2048,HC,g=>{const Wc=2048;
+          if(st==="mattoni"){g.fillStyle="#7a3b2c";g.fillRect(0,0,Wc,HC);
+            for(let y=0;y<HC;y+=6)for(let x=((y/6)%2)*9;x<Wc;x+=18){const v=R(x*7+y)*24;g.fillStyle=`rgb(${110+v|0},${52+v*0.5|0},${38+v*0.4|0})`;g.fillRect(x,y,16,5);}
+            g.fillStyle="#e9e1d0";g.fillRect(0,0,Wc,10);g.fillRect(0,HC-14,Wc,14);
+            for(let i=0;i<16;i++){const x=i*128+24,w=80,t=34,b=HC-40;g.fillStyle="#e9e1d0";g.beginPath();g.moveTo(x-6,b+6);g.lineTo(x-6,t+w/2);g.arc(x+w/2,t+w/2,w/2+6,Math.PI,0);g.lineTo(x+w+6,b+6);g.fill();
+              g.fillStyle=R(i*11)<0.75?"#ffcf82":"#3a2a28";g.beginPath();g.moveTo(x,b);g.lineTo(x,t+w/2);g.arc(x+w/2,t+w/2,w/2,Math.PI,0);g.lineTo(x+w,b);g.fill();
+              g.fillStyle="rgba(60,30,20,0.55)";for(let k=1;k<4;k++)g.fillRect(x+k*w/4-1.5,t+6,3,b-t-6);}
+            g.fillStyle=loro;g.fillRect(0,HC-26,Wc,8);emI=0.26;}
+          else if(st==="catino"){g.fillStyle="#7c7f84";g.fillRect(0,0,Wc,HC);
+            for(let i=0;i<4000;i++){const v=100+R(i+3000)*40|0;g.fillStyle=`rgba(${v},${v},${v+4},0.35)`;g.fillRect(R(i+3100)*Wc,R(i+3200)*HC,3,3);}
+            for(let i=0;i<24;i++){const x=i*86;g.fillStyle="#5f6268";g.beginPath();g.moveTo(x,HC);g.lineTo(x+22,HC);g.lineTo(x+70,0);g.lineTo(x+48,0);g.fill();/* costolone inclinato */
+              g.fillStyle="#3f4248";g.fillRect(x+30,HC*0.55,40,6);/* rampa */}
+            for(let i=0;i<48;i++){if(R(i*13)<0.5)continue;g.fillStyle="#ffd590";g.fillRect(i*43+10,HC*0.3,14,10);}
+            g.fillStyle=loro;g.fillRect(0,0,Wc,12);emI=0.2;rough=0.95;}
+          else if(st==="arena"){g.fillStyle="#1c2230";g.fillRect(0,0,Wc,HC);const cs=46;
+            for(let y=-cs;y<HC+cs;y+=cs*0.62)for(let x=((Math.round(y/(cs*0.62))%2)?cs/2:0)-cs;x<Wc+cs;x+=cs){const v=R(x*3+y*5);g.fillStyle=v<0.82?loro:"#f4f4f8";g.globalAlpha=0.55+v*0.4;
+              g.beginPath();g.moveTo(x,y-cs*0.34);g.lineTo(x+cs*0.46,y);g.lineTo(x,y+cs*0.34);g.lineTo(x-cs*0.46,y);g.closePath();g.fill();}
+            g.globalAlpha=1;g.fillStyle="#d8dde6";g.fillRect(0,HC-16,Wc,16);emI=0.55;rough=0.45;met=0.2;}
+          else if(st==="vetro"){const gr=g.createLinearGradient(0,0,0,HC);gr.addColorStop(0,"#23344d");gr.addColorStop(0.6,"#355375");gr.addColorStop(1,"#5d6f85");g.fillStyle=gr;g.fillRect(0,0,Wc,HC);
+            for(let x=0;x<Wc;x+=48){g.fillStyle="#c9d2de";g.fillRect(x,0,4,HC);}for(let y=HC*0.25;y<HC;y+=HC*0.25){g.fillStyle="#c9d2de";g.fillRect(0,y,Wc,3);}
+            for(let i=0;i<42;i++){if(R(i*17)<0.45)continue;g.fillStyle="rgba(255,214,150,0.55)";g.fillRect(i*48+6,HC*0.52,40,HC*0.2);}
+            g.fillStyle="rgba(255,255,255,0.10)";for(let i=0;i<6;i++){g.beginPath();const x=i*360;g.moveTo(x,0);g.lineTo(x+120,0);g.lineTo(x+30,HC);g.lineTo(x-90,HC);g.fill();}
+            g.fillStyle=loro;g.fillRect(0,8,Wc,10);emI=0.42;rough=0.15;met=0.5;}
+          else{/* borgo: intonaco chiaro, una tribuna sola, poche finestre */g.fillStyle="#cbbfa8";g.fillRect(0,0,Wc,HC);
+            for(let i=0;i<3000;i++){g.fillStyle=`rgba(120,105,85,${0.08+R(i+4000)*0.12})`;g.fillRect(R(i+4100)*Wc,R(i+4200)*HC,4,4);}
+            g.fillStyle=loro;g.fillRect(0,0,Wc,16);g.fillStyle="#8a7d68";g.fillRect(0,HC-18,Wc,18);
+            for(let i=0;i<20;i++){const x=i*102+30;g.fillStyle="#4a4234";g.fillRect(x,HC*0.35,40,HC*0.3);g.fillStyle=R(i*19)<0.6?"#ffd48a":"#5a5040";g.fillRect(x+4,HC*0.35+4,32,HC*0.3-8);}emI=0.18;rough=0.95;}});
+        tf.wrapS=T.RepeatWrapping;tf.repeat.set(3,1);
+        const fac=new T.Mesh(new T.CylinderGeometry(FR,FR,FH,96,1,true,A0,A1),new T.MeshStandardMaterial({map:tf,emissive:0xffffff,emissiveMap:tf,emissiveIntensity:emI,roughness:rough,metalness:met,side:T.DoubleSide}));
+        fac.position.set(0,FH/2,FZ);scene.add(fac);
+        /* coronamento: cornice di pietra (mattoni), parapetto di cemento (catino, borgo), anello metallico acceso (arena, vetro) */
+        const cor=st==="mattoni"?0xe2d8c3:(st==="catino"||st==="borgo")?0x8d9096:0xb9c1cc;
+        const tet=new T.Mesh(new T.CylinderGeometry(FR+(st==="arena"||st==="vetro"?5:1.2),FR+0.6,st==="mattoni"?1.6:st==="borgo"?1.2:3,96,1,true,A0,A1),new T.MeshStandardMaterial({color:cor,roughness:0.6,metalness:st==="arena"||st==="vetro"?0.5:0,side:T.DoubleSide}));
+        tet.position.set(0,FH+(st==="mattoni"?0.8:1.5),FZ);scene.add(tet);
+        if(st==="arena"||st==="vetro"){const anel=new T.Mesh(new T.TorusGeometry(FR+5,st==="arena"?0.45:0.25,6,140,A1),new T.MeshBasicMaterial({color:st==="arena"?new T.Color(loro).lerp(new T.Color("#ffffff"),0.35):new T.Color("#e8f1ff")}));
+          anel.rotation.x=-Math.PI/2;anel.rotation.z=Math.PI/2+A0-A1;anel.position.set(0,FH+3,FZ);scene.add(anel);}
+        if(st==="mattoni"){/* frontone sopra l'ingresso */const fr=new T.Shape();fr.moveTo(-9,0);fr.lineTo(9,0);fr.lineTo(0,3.4);fr.closePath();
+          const fm=new T.Mesh(new T.ShapeGeometry(fr),new T.MeshStandardMaterial({color:0xe2d8c3,roughness:0.7}));fm.position.set(0,FH+1.6,-23.4);scene.add(fm);}}
       /* l'ingresso: portale acceso e, sopra, il nome dello stadio */
       const port=new T.Mesh(new T.PlaneGeometry(13,7),new T.MeshBasicMaterial({map:tela(512,276,g=>{const gr=g.createLinearGradient(0,0,0,276);gr.addColorStop(0,"#fff0c8");gr.addColorStop(1,"#c98b3e");g.fillStyle=gr;g.fillRect(0,0,512,276);
         g.fillStyle="rgba(40,30,20,0.55)";for(let i=0;i<6;i++)g.fillRect(14+i*84,20,8,256);g.fillStyle="#262a33";g.fillRect(0,0,512,14);})}));
@@ -8118,7 +8178,14 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
       insegna.position.set(0,9.4+(alt-3)/2,-22.75);scene.add(insegna);G.insegna=nomeStadio;G._ins=insegna;G._insW=larg;G._insH=alt;
       /* le torri dei fari dietro la facciata: pannello acceso e alone */
       const alone=tela(128,128,g=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,"rgba(255,250,230,1)");r.addColorStop(0.25,"rgba(255,240,200,0.55)");r.addColorStop(1,"rgba(255,240,200,0)");g.fillStyle=r;g.fillRect(0,0,128,128);});
-      for(const [x,z] of [[-42,-48],[42,-48]]){const pa=new T.Mesh(new T.CylinderGeometry(0.5,0.8,40,8),new T.MeshStandardMaterial({color:0x4a505c,roughness:0.7}));pa.position.set(x,20,z);scene.add(pa);
+      const TR15=G.facciata1315&&G.facciata1315.torri,P15=(!_g1315()||TR15==="perimetrali")?[[-42,-48],[42,-48]]:TR15==="angolari_alte"?[[-52,-52],[52,-52],[-30,-66],[30,-66]]:TR15==="traliccio"?[[-34,-40],[34,-40]]:TR15==="tetto"?[]:[[-42,-48],[42,-48]];
+      G.facciata1315&&(G.facciata1315.nTorri=P15.length);
+      if(_g1315()&&TR15==="traliccio")for(const [x,z] of P15){/* traliccio: quattro montanti e le traverse */const mT=new T.MeshStandardMaterial({color:0x5a5f68,roughness:0.6,metalness:0.5});
+        for(const [dx,dz] of [[-0.8,-0.8],[0.8,-0.8],[-0.8,0.8],[0.8,0.8]]){const m=new T.Mesh(new T.CylinderGeometry(0.08,0.12,26,5),mT);m.position.set(x+dx*(1-0.0),13,z+dz);scene.add(m);}
+        for(let y=2;y<26;y+=3){const t=new T.Mesh(new T.BoxGeometry(1.7,0.08,0.08),mT);t.position.set(x,y,z-0.8);scene.add(t);const t2=t.clone();t2.position.z=z+0.8;scene.add(t2);}
+        const pn=new T.Mesh(new T.BoxGeometry(4.5,2.4,0.5),new T.MeshBasicMaterial({color:0xfff6dc}));pn.position.set(x,27,z);pn.lookAt(0,20,0);scene.add(pn);
+        const sp=new T.Sprite(new T.SpriteMaterial({map:alone,blending:T.AdditiveBlending,depthWrite:false,transparent:true}));sp.scale.set(10,10,1);sp.position.set(x,27,z+1);scene.add(sp);}
+      else for(const [x,z] of P15){const pa=new T.Mesh(new T.CylinderGeometry(0.5,0.8,40,8),new T.MeshStandardMaterial({color:0x4a505c,roughness:0.7}));pa.position.set(x,20,z);scene.add(pa);
         const pn=new T.Mesh(new T.BoxGeometry(7,3.6,0.6),new T.MeshBasicMaterial({color:0xfff6dc}));pn.position.set(x,41,z);pn.lookAt(0,30,0);scene.add(pn);
         const sp=new T.Sprite(new T.SpriteMaterial({map:alone,blending:T.AdditiveBlending,depthWrite:false,transparent:true}));sp.scale.set(15,15,1);sp.position.set(x,41,z+1);scene.add(sp);}}
     const bandiere=[];
@@ -8201,9 +8268,13 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
           g.beginPath();const rr=14;g.moveTo(x0+rr,8);g.lineTo(x1-rr,8);g.quadraticCurveTo(x1,8,x1,8+rr);g.lineTo(x1,120-rr);g.quadraticCurveTo(x1,120,x1-rr,120);g.lineTo(x0+rr,120);g.quadraticCurveTo(x0,120,x0,120-rr);g.lineTo(x0,8+rr);g.quadraticCurveTo(x0,8,x0+rr,8);g.fill();};
         const N=8,w=1024/N;for(let i=0;i<N;i++)fr(i*w+7,(i+1)*w-7);
         g.fillStyle="rgba(255,214,150,0.18)";g.fillRect(0,96,1024,24);/* le luci di cortesia dentro */
-        for(let i=0;i<15;i++){const x=46+i*64+((lato>0?i:i+7)%3)*6;const h=R(i*7+(lato>0?1:2));if(h<0.12)continue;
+        if(_g1315()){/* [giro 1085] niente sagome: poggiatesta col coprisedile nel colore del club, tendine raccolte in alto, luci di cortesia */
+          for(let i=0;i<16;i++){const x=34+i*64;g.fillStyle=noi;g.globalAlpha=0.85;g.beginPath();g.moveTo(x-16,128);g.lineTo(x-16,86);g.quadraticCurveTo(x-16,72,x-2,72);g.lineTo(x+2,72);g.quadraticCurveTo(x+16,72,x+16,86);g.lineTo(x+16,128);g.fill();
+            g.globalAlpha=1;g.fillStyle=noi2;g.fillRect(x-12,80,24,4);}
+          for(let i=0;i<8;i++){const x0=i*128+7;g.fillStyle="rgba(210,200,180,0.55)";g.fillRect(x0+4,10,26,16);g.fillRect(x0+84,10,26,16);}
+        }else{let n15=0;        for(let i=0;i<15;i++){const x=46+i*64+((lato>0?i:i+7)%3)*6;const h=R(i*7+(lato>0?1:2));if(h<0.12)continue;n15++;
           g.fillStyle="rgba(8,9,13,0.9)";g.beginPath();g.ellipse(x,62,11,14,0,0,Math.PI*2);g.fill();g.beginPath();g.ellipse(x,104,24,22,0,Math.PI,0);g.fill();g.fillRect(x-24,104,48,24);
-          if(h>0.7){g.fillStyle="rgba(8,9,13,0.9)";g.fillRect(x-14,54,28,6);g.fillRect(x-15,54,4,16);g.fillRect(x+11,54,4,16);}/* le cuffie */}
+          if(h>0.7){g.fillStyle="rgba(8,9,13,0.9)";g.fillRect(x-14,54,28,6);g.fillRect(x-15,54,4,16);g.fillRect(x+11,54,4,16);}/* le cuffie */}G.figure1315=(G.figure1315||0)+n15;}
         g.fillStyle="rgba(255,255,255,0.10)";g.beginPath();g.moveTo(0,8);g.lineTo(260,8);g.lineTo(120,120);g.lineTo(0,120);g.fill();});
       for(const lato of [1,-1]){
         const lv=new T.Mesh(new T.PlaneGeometry(12.2,1.3),new T.MeshStandardMaterial({map:livrea(lato),transparent:true,alphaTest:0.5,roughness:0.38,metalness:0.25}));
@@ -8216,7 +8287,8 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
       const ang=Math.atan2(0.28,1.95);
       const pbT=tela(256,256,g=>{const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,"#0e1a26");gr.addColorStop(1,"#253445");g.fillStyle=gr;g.fillRect(0,0,256,256);
         g.fillStyle="rgba(255,255,255,0.13)";g.beginPath();g.moveTo(0,0);g.lineTo(110,0);g.lineTo(30,256);g.lineTo(0,256);g.fill();
-        g.fillStyle="rgba(8,9,13,0.85)";g.beginPath();g.ellipse(70,150,16,20,0,0,Math.PI*2);g.fill();g.fillRect(44,170,52,90);/* l'autista */});
+        if(!_g1315()){g.fillStyle="rgba(8,9,13,0.85)";g.beginPath();g.ellipse(70,150,16,20,0,0,Math.PI*2);g.fill();g.fillRect(44,170,52,90);/* l'autista */G.figure1315=(G.figure1315||0)+1;}
+        else{g.fillStyle="rgba(40,46,58,0.9)";g.fillRect(40,170,60,90);g.fillRect(46,140,48,34);/* [giro 1085] il sedile dell'autista, vuoto */}});
       const pb=new T.Mesh(new T.PlaneGeometry(Wd-0.1,1.98),new T.MeshStandardMaterial({map:pbT,roughness:0.06,metalness:0.6}));
       pb.position.set(HL-0.14+0.02,2.27,0);pb.rotation.set(0,Math.PI/2,0);pb.rotateX(-ang);bus.add(pb);
       const sigla=String((club&&club.a)||nomeClub.slice(0,3)).toUpperCase();
