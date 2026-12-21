@@ -157,6 +157,21 @@ Guardiano `npm run fallo-tattico-2112` (riga MAPPA di src/04): verde gi131 cadut
 rosso caduta no, riga «Ti getti sulla traiettoria». Rigiocati: esiti-96 (D2, B15, D6) verde, catalogo-022 verde, test:logic 57/0,
 mappa-unica verde. Foto `giro-hl2112/fallo-prima-dopo.jpg` (412 px, notte, corpi accesi).
 
+## Pezzo 9 — la rete della porta si vede (rosso `__CPM_NO_G2112I`)
+
+Difetto (censimento punizioni gi13/gi78/gi161, 412 px, notte): in nessun fotogramma si vedeva la rete, nemmeno col portiere a 3 u
+da lei; dietro la porta si leggeva il cartellone come se fosse vuota. Misura: le reti c'erano (4 piani per porta, visibili). La
+texture aveva 8 maglie per piastrella con la piastrella gia' da 35 cm: maglie da 4,4 cm, 168 su una porta di 290 px, mediate dal
+mipmap in una velatura invisibile.
+
+Correzione (`src/11`, `buildStadium`): una maglia per piastrella da 0,22 u, filo 3/32 texel, opacita' ×1,5 (tetto 0,85),
+texture 32×32 (meno memoria di prima). La rete avversaria ricorda la sua opacita' di riposo (`_op2112`) e il rigonfiamento del gol
+(`src/12`) torna a quella invece che a 0,42 fisso.
+
+Guardiano `npm run rete-2112` (riga MAPPA di src/11 e src/17): camera ferma davanti alla porta, due disegni nello stesso giro con e
+senza reti, differenza solo nella bocca. Verde: vicino 16,7% di pixel con filo visibile, lontano 13,7%, variazione media 2,9/2,0
+(nessuna lastra). Rosso: vicino 4,9%, lontano 0,1%. Di giorno: griglia leggera, nessuna lastra. Foto `giro-hl2112/rete-prima-dopo.jpg`.
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra

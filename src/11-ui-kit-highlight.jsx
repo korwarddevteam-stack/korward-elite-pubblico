@@ -2292,16 +2292,24 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   //   Ora è una MAGLIA VERA: texture canvas a griglia bianca su fondo trasparente (repeat per-piano ~35cm/cella)
   //   → lo specchio resta una cavità scura attraversata da una rete sottile, come una porta reale.
   const _mkNetTex=()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.clearRect(0,0,64,64);g.strokeStyle='rgba(255,255,255,0.9)';g.lineWidth=1.0;/* [7.15.0 collaudo PO: la porta leggeva come LASTRA lattiginosa] filo 1.5→1.0: alla minificazione (mipmap) la griglia media ~35% di bianco → slab; a ~23% resta una velatura da rete reale */for(let i=0;i<=64;i+=8){g.beginPath();g.moveTo(i+0.5,0);g.lineTo(i+0.5,64);g.stroke();g.beginPath();g.moveTo(0,i+0.5);g.lineTo(64,i+0.5);g.stroke();}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;};
-  const _netTex=_mkNetTex();
+  /* [giro hl2112, «rete e porta» · Antonio 21/12 «dettagli di qualita', credibili e realistici»] LA RETE SI VEDE. MISURATO (412 px,
+     notte, corpi accesi, gol su punizione gi78 col portiere a 3 u dalla rete): nessun filo visibile, si leggeva il cartellone dietro
+     come se la porta fosse vuota. Causa: la texture sopra ha 8 maglie per piastrella e la piastrella e' gia' di 35 cm (repeat
+     w/0,35), cioe' maglie da 4,4 cm: 168 maglie su 290 px di porta, meno di 2 px a maglia, e il mipmap le media in una velatura del 9%.
+     Ora UNA maglia per piastrella, piastrella da 0,22 u (maglia da 22 cm), filo da 3 su 32 texel: da vicino fili netti, da lontano
+     una velatura leggera (copertura ~18%, meno della «lastra» del 7.15 al 35%). Rosso __CPM_NO_G2112I (rete di prima). */
+  const _no2112i=(typeof window!=='undefined'&&window.__CPM_NO_G2112I);
+  const _mkNetTex2112=()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.clearRect(0,0,32,32);g.fillStyle='rgba(255,255,255,0.95)';g.fillRect(0,0,3,32);g.fillRect(0,0,32,3);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;};
+  const _netTex=_no2112i?_mkNetTex():_mkNetTex2112();
   const _netCol=new THREE.Color(homeHex||"#ffffff").lerp(new THREE.Color(0xffffff),0.42);/* [7.16.1 collaudo PO «la rete la farei dei colori del club»] maglia della rete TINTA col colore sociale di casa, schiarita per restare leggibile (bianco 42%) */
-  const _mkNetMat=(w,h,op)=>{const t=_netTex.clone();t.needsUpdate=true;t.repeat.set(Math.max(2,Math.round(w/0.35)),Math.max(2,Math.round(h/0.35)));return new THREE.MeshBasicMaterial({map:t,color:_netCol,transparent:true,opacity:(op!=null?op:0.5),side:THREE.DoubleSide,fog:false,depthWrite:false});};/* [7.13.1] opacità per-piano: i piani visti DI TAGLIO (tetto/lati) compattano la griglia in un pannello bianco → molto più trasparenti · [7.15.0] fondo 0.65→0.5 (anti-slab) */
+  const _mkNetMat=(w,h,op)=>{const t=_netTex.clone();t.needsUpdate=true;const _ps=_no2112i?0.35:0.22;t.repeat.set(Math.max(2,Math.round(w/_ps)),Math.max(2,Math.round(h/_ps)));const _op=(op!=null?op:0.5)*(_no2112i?1:1.5);return new THREE.MeshBasicMaterial({map:t,color:_netCol,transparent:true,opacity:Math.min(0.85,_op),side:THREE.DoubleSide,fog:false,depthWrite:false});};/* [7.13.1] opacità per-piano: i piani visti DI TAGLIO (tetto/lati) compattano la griglia in un pannello bianco → molto più trasparenti · [7.15.0] fondo 0.65→0.5 (anti-slab) */
   const netM=_mkNetMat(7.32,2.44);// materiale base (rete di fondo) — i piani laterali/tetto creano il proprio con la maglia alla stessa scala
   let awayGoalNet=null; // CINE-6: rete porta avversaria (+x) esposta per il pulse al gol
   [[-51,1],[ 51,-1]].forEach(([gx,sign])=>{
     // Back net — la porta avversaria (gx>0) usa un materiale dedicato per gonfiarsi al gol
     const back=new THREE.Mesh(new THREE.PlaneGeometry(7.32,2.44),gx>0?netM.clone():netM);
     back.rotation.y=Math.PI/2;back.position.set(gx+sign*1.6,1.22,0);scene.add(back);
-    if(gx>0){awayGoalNet=back;back._restX=back.position.x;}
+    if(gx>0){awayGoalNet=back;back._restX=back.position.x;back._op2112=back.material.opacity;/* [giro hl2112] opacita' di riposo della rete */}
     // Side nets
     [-3.66,3.66].forEach(gz=>{
       const side=new THREE.Mesh(new THREE.PlaneGeometry(2,2.44),_mkNetMat(2,2.44,0.28));/* [7.9.2] maglia alla stessa scala su ogni piano (repeat per-dimensione) · [7.15.0] 0.38→0.28 anti-slab */
