@@ -17285,7 +17285,10 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      quello davanti alla bocca (qui il pannello x -4,5..4,5; in src/12 il pannello LED centrale e i due segmenti centrali
      della striscia). */
   const _g245=!(typeof window!=='undefined'&&window.__CPM_NO_G245);
-  for(let i=-44;i<=44;i+=11){if(!(_tun46&&(_g245?(i===0):(i===-22||i===-33))))addAd(i,-35.2,9,1.3,0,idx);idx++;addAd(i,35.2,9,1.3,Math.PI,idx++);}
+  /* [giro hl2112 pezzo 18 — rosso __CPM_NO_G2112Q] davanti alle due panchine (x ±7,5..±20,5) la fila si apre anche qui: i pannelli a x ±11
+     coprivano seduta e panchinari dal campo (stesso varco del board LED e della striscia in src/12). */
+  const _pan2112=_tun46&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112Q);
+  for(let i=-44;i<=44;i+=11){if(!(_tun46&&(_g245?(i===0):(i===-22||i===-33)))&&!(_pan2112&&(i===-11||i===11)))addAd(i,-35.2,9,1.3,0,idx);idx++;addAd(i,35.2,9,1.3,Math.PI,idx++);}
   for(let i=-28;i<=28;i+=12){addAd(53.2,i,9,1.3,Math.PI/2,idx++);addAd(-53.2,i,9,1.3,-Math.PI/2,idx++);}
   if(_str1086.length){/* una mesh per lato; il lato del tunnel in due meta' (la scatola non deve coprire il varco: tunnel-285 la conta) */
     const gr={},mR=new THREE.MeshLambertMaterial({color:0x111111});_str1086.forEach(p=>{const e=p.m4.elements,ry=Math.round(Math.atan2(e[8],e[10])*100),x=e[12];const k=ry+'|'+(Math.abs(e[14])>30?Math.sign(e[14])+'|'+Math.sign(x):'f');(gr[k]=gr[k]||[]).push(p);});
@@ -23127,7 +23130,9 @@ function ThreeMatchView(props){
     const _segW=100/LED_SEG;
     const _mkLed=(z)=>{for(let i=0;i<LED_SEG;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(_segW*0.9,0.7,0.12),new THREE.MeshBasicMaterial({color:0xffffff}));m.position.set(-50+_segW*0.5+i*_segW,0.42,z);m.userData.ost245='striscia-led';scene.add(m);ledStrips.push(m);}};
     _mkLed(-34.4);_mkLed(34.4);
-    if(!(typeof window!=='undefined'&&window.__CPM_NO_G245)&&!(typeof window!=='undefined'&&window.__CPM_NO_STADI246)){ledStrips[10].visible=false;ledStrips[11].visible=false;}/* [giro 245 PO-510] la striscia LED del lato panchine era continua: le due file la attraversavano (misurato: ~300 corpi-fotogramma per ingresso). Varco davanti alla bocca del tunnel (misurato: x -4,77..4,77); i due segmenti restano nella lista, solo spenti */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G245)&&!(typeof window!=='undefined'&&window.__CPM_NO_STADI246)){ledStrips[10].visible=false;ledStrips[11].visible=false;}
+    /* [giro hl2112 pezzo 18] varco della striscia LED davanti alle due panchine (x ±9,1..±18): segmenti 7-8 e 13-14 del lato panchine spenti (9 e 12, accanto alla bocca del tunnel, restano: tunnel-285 li usa come controllo di vista); rosso __CPM_NO_G2112Q */
+    const _varco2112=!(typeof window!=='undefined'&&(window.__CPM_NO_G2112Q||window.__CPM_NO_STADI246));if(_varco2112)[7,8,13,14].forEach(i=>{ledStrips[i].visible=false;});/* [giro 245 PO-510] la striscia LED del lato panchine era continua: le due file la attraversavano (misurato: ~300 corpi-fotogramma per ingresso). Varco davanti alla bocca del tunnel (misurato: x -4,77..4,77); i due segmenti restano nella lista, solo spenti */
     // item 2 (5.49.12): CARTELLONI col LOGO DEL GIOCO — "ELEVORA" ben VISIBILE: DIETRO entrambe le porte (di fronte alla camera broadcast) + lungo le linee laterali. Look LED da bordo campo.
     /* [7.535.0 collaudo PO «cartelloni, striscioni, bandiere, sciarpe non ci sono più» — IL BUDGET DELLE
        TEXTURE] Censimento (hook __CPM_DECOR): 192 piani texturizzati per scena, **120 texture GPU distinte
@@ -23260,7 +23265,13 @@ function ThreeMatchView(props){
     // [7.129.0 collaudo PO «i cartelloni devono stare DIETRO la linea della rimessa laterale e dunque anche della
     //   bandierina»] erano a z=±33.2 = SULLA touchline (e alla stessa z delle bandierine d'angolo _TLZ) → ora a ±34.8,
     //   OLTRE il bordo del prato (34) → dietro la touchline e dietro le bandierine, sul perimetro come i board veri.
-    [-37.8,-25.2,-12.6,0,12.6,25.2,37.8].forEach((x,i)=>{if(!(i===((typeof window!=='undefined'&&window.__CPM_NO_G245)?1:3)&&!(typeof window!=='undefined'&&window.__CPM_NO_STADI246)))/* [giro 46 PO-071] varco del tunnel d'ingresso · [giro 245 PO-510] la bocca e' a meta' campo: il varco e' il pannello centrale (x -6,55..6,55), quello a x -25,2 torna */_mkAdBoard(x,-34.8-i*0.03,0,i,true,13.1);_mkAdBoard(x,34.8+i*0.03,Math.PI,i+4,true,13.1);});/* passo 12.6, w 13.1 (overlap 0.5), z-stagger anti-flicker → strip continua */
+    /* [giro hl2112 pezzo 18 — rosso __CPM_NO_G2112Q] le PANCHINE stavano DIETRO la fila dei cartelloni (seduta a z -38, cartelloni alti
+       1,85 a z -34,8 proprio davanti, a x ±12,6): dal campo dei panchinari si vedevano solo le teste sopra il board. In uno stadio vero
+       la fila dei cartelloni si apre davanti alle panchine e al tunnel. Sul lato panchine il board davanti a ogni panchina non c'e'
+       (quelli sul lato opposto restano); il nastro della competizione segue da solo (si costruisce sopra i board veri) e la striscia LED
+       a terra apre lo stesso varco (_varco2112 piu' sotto). */
+    const _pan2112=!(typeof window!=='undefined'&&(window.__CPM_NO_G2112Q||window.__CPM_NO_STADI246));
+    [-37.8,-25.2,-12.6,0,12.6,25.2,37.8].forEach((x,i)=>{const _sotto2112=_pan2112&&(i===2||i===4);if(!(i===((typeof window!=='undefined'&&window.__CPM_NO_G245)?1:3)&&!(typeof window!=='undefined'&&window.__CPM_NO_STADI246)))/* [giro 46 PO-071] varco del tunnel d'ingresso · [giro 245 PO-510] la bocca e' a meta' campo: il varco e' il pannello centrale (x -6,55..6,55), quello a x -25,2 torna */{if(_pan2112&&(i===1||i===5)){const _s=Math.sign(x);_mkAdBoard(_s*26.175,-34.8-i*0.03,0,i,true,11.15);}/* [pezzo 18] il board accanto alla panchina parte dove la panchina finisce (|x| 20,6) */else if(!_sotto2112)_mkAdBoard(x,-34.8-i*0.03,0,i,true,13.1);}_mkAdBoard(x,34.8+i*0.03,Math.PI,i+4,true,13.1);});/* passo 12.6, w 13.1 (overlap 0.5), z-stagger anti-flicker → strip continua */
     // [7.119.0 collaudo PO «i cartelloni si vedono su tutti i lati ma senza sponsor»] i board a BORDO CAMPO delle
     //   LINEE LATERALI (tribuna/distinti) sono di TAGLIO rispetto alla camera dietro la porta → leggono come strisce
     //   vuote. Solo la curva di fondo mostra sponsor leggibili. FIX: una fascia LED di sponsor RIALZATA e INCLINATA

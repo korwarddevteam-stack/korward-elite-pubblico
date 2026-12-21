@@ -2585,7 +2585,10 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      quello davanti alla bocca (qui il pannello x -4,5..4,5; in src/12 il pannello LED centrale e i due segmenti centrali
      della striscia). */
   const _g245=!(typeof window!=='undefined'&&window.__CPM_NO_G245);
-  for(let i=-44;i<=44;i+=11){if(!(_tun46&&(_g245?(i===0):(i===-22||i===-33))))addAd(i,-35.2,9,1.3,0,idx);idx++;addAd(i,35.2,9,1.3,Math.PI,idx++);}
+  /* [giro hl2112 pezzo 18 — rosso __CPM_NO_G2112Q] davanti alle due panchine (x ±7,5..±20,5) la fila si apre anche qui: i pannelli a x ±11
+     coprivano seduta e panchinari dal campo (stesso varco del board LED e della striscia in src/12). */
+  const _pan2112=_tun46&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112Q);
+  for(let i=-44;i<=44;i+=11){if(!(_tun46&&(_g245?(i===0):(i===-22||i===-33)))&&!(_pan2112&&(i===-11||i===11)))addAd(i,-35.2,9,1.3,0,idx);idx++;addAd(i,35.2,9,1.3,Math.PI,idx++);}
   for(let i=-28;i<=28;i+=12){addAd(53.2,i,9,1.3,Math.PI/2,idx++);addAd(-53.2,i,9,1.3,-Math.PI/2,idx++);}
   if(_str1086.length){/* una mesh per lato; il lato del tunnel in due meta' (la scatola non deve coprire il varco: tunnel-285 la conta) */
     const gr={},mR=new THREE.MeshLambertMaterial({color:0x111111});_str1086.forEach(p=>{const e=p.m4.elements,ry=Math.round(Math.atan2(e[8],e[10])*100),x=e[12];const k=ry+'|'+(Math.abs(e[14])>30?Math.sign(e[14])+'|'+Math.sign(x):'f');(gr[k]=gr[k]||[]).push(p);});

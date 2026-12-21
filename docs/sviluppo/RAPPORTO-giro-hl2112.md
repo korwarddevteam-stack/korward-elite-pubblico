@@ -281,6 +281,13 @@ sulla gradinata piu' alta). stadi-071 e stadi-70 verdi. Foto `angoli-chiusi-prim
 - **Correzione:** ogni segmento prende la trama di un pannello LED (cornice scura, griglia di punti, marchio di fantasia della lista dei cartelloni, 6 trame condivise). L'onda di colore resta: la tinta moltiplica la trama, la scritta prende il colore e il fondo resta scuro. Geometria, varco del tunnel e numero di mesh invariati.
 - **Guardiano:** `npm run led-2112` (provino, arena, borgo: 44/44 segmenti con trama in scena, almeno 2 marchi; rosso esce 1). Foto `led-prima-dopo.jpg` (sinistra prima, destra dopo; moderno e arena, 412 px, notte).
 
+## Pezzo 18 — panchine scoperte, la fila dei cartelloni si apre davanti (rosso `__CPM_NO_G2112Q`)
+
+- **Difetto:** le due panchine (x ±14, seduta a z -38) stavano dietro due file di cartelloni: il board LED di src/12 (z -34,8, alto 1,85, a x ±12,6) e i pannelli di `buildStadium` (z -35,2, a x ±11). Dal campo dei panchinari si vedevano solo le teste. Misura: 42 raggi su 42, dal campo verso i posti a sedere, fermati da un cartellone.
+- **Correzione:** sul lato panchine i board davanti alle due panchine non ci sono più, e quello accanto (x ±25,2) parte dove la panchina finisce (|x| 20,6). Anche i pannelli di `buildStadium` a x ±11 sono tolti, e la striscia LED spegne i segmenti 7-8 e 13-14. I segmenti 9 e 12, accanto alla bocca del tunnel, restano perché tunnel-285 li usa come controllo di vista. Il nastro della competizione segue da solo. Il lato opposto non cambia.
+- **Guardiano:** `npm run panchina-2112`, sugli stili provino, moderno, arena e borgo. Verde: 0 raggi coperti su 42. Rosso: 42 su 42, esce 1. Ripassati tunnel-285 (verde e rosso) e tunnel-245 (verde e rosso 245). Il rosso 255 non l'ho rifatto: riguarda lo schieramento, che questo pezzo non tocca.
+- **Foto:** `panchine-prima-dopo.jpg`, coi corpi accesi a 412 px. Prima c'erano solo cartelloni, dopo si vedono i panchinari seduti.
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
