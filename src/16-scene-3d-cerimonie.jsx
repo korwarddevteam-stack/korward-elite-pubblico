@@ -8899,6 +8899,76 @@ try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){w
 function _g1348(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1348);}catch(_e){return true;}}
 function aereo1348(o){try{if(!_g1348())return false;o=o||{};const c=o.context||"career";return (c==="euro_group"||c==="euro_ko")&&o.isHome===false;}catch(_e){return false;}}
 const TEMPI1348={arrivo:5.6,fermo:8.4,fine:9.2};
+/* [giro 1181 PO-1407] AEREO DELLA TRASFERTA EUROPEA: piu' dettagli, credibili (Antonio 21/12 14:27). Il piazzale (mezzo quadro) era cemento liscio
+   con le lastre tutte uguali: ora lastre coi giunti sigillati, tinte diverse, segni di gomme e macchie d'olio; sul piazzale la linea rossa di
+   sicurezza della piazzola, il numero della piazzola dipinto, i coni ai lati del muso e alle estremita' delle ali. Dietro l'aereo i mezzi di
+   rampa: trattorino coi carrelli e i contenitori dei bagagli, nastro di carico, autobotte del carburante, gruppo elettrogeno. In cielo nuvole
+   basse schiarite dalla citta', all'orizzonte colline con le luci dei paesi. Costo: le luci del raccordo
+   e della pista (sfere, riflessi sul bagnato) e i pezzi fermi del piazzale vengono UNITI (per finitura, e i riflessi per materiale), cosi' le
+   chiamate scendono. Rosso window.__CPM_NO_G1181 = di prima. Testimone window.__CPM_AEREO1181. Guardiano npm run aereo-1181. */
+function _g1181(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1181);}catch(_e){return true;}}
+function _aereo1181(o){const {T,scene,aereo,tela,R,cA,cB,suolo}=o;const W={piazzale:0,segni:0,coni:0,mezzi:0,nuvole:0,colline:0,pezzi:0,unite:0,chiamateUnite:0};
+  const ag=(m,p)=>{m.userData.s1181=1;(p||scene).add(m);W.pezzi++;return m;};const S=(c,r,me)=>new T.MeshStandardMaterial({color:c,roughness:r==null?0.6:r,metalness:me||0});
+  const t1=(w,h,f)=>{const t=tela(w,h,f);t.anisotropy=1;return t;};
+  /* 1. il piazzale: due lastre per lato (5 m) coi giunti sigillati, tinte diverse, inerti, segni di gomme, macchie d'olio */
+  if(suolo&&suolo.material){const tp=tela(512,512,g=>{for(let i=0;i<2;i++)for(let j=0;j<2;j++){const v=54+(R(i*2+j+7000)*14|0);g.fillStyle=`rgb(${v},${v+1},${v+4})`;g.fillRect(i*256,j*256,256,256);}
+      for(let i=0;i<5200;i++){const v=40+((R(i+7100)*42)|0);g.fillStyle=`rgba(${v},${v+1},${v+4},0.55)`;g.fillRect(R(i+7200)*512,R(i+7300)*512,2,2);}
+      for(let i=0;i<7;i++){g.strokeStyle=`rgba(14,14,16,${0.10+R(i+7400)*0.10})`;g.lineWidth=5+R(i+7500)*6;g.beginPath();const y=R(i+7600)*512;g.moveTo(-10,y);g.bezierCurveTo(170,y+R(i+7700)*60-30,340,y+R(i+7800)*60-30,522,y+R(i+7900)*40-20);g.stroke();}/* segni delle gomme */
+      for(let i=0;i<14;i++){const rg=g.createRadialGradient(0,0,0,0,0,1);rg.addColorStop(0,"rgba(8,8,10,0.38)");rg.addColorStop(0.7,"rgba(8,8,10,0.18)");rg.addColorStop(1,"rgba(8,8,10,0)");
+        g.save();g.translate(R(i+8000)*512,R(i+8100)*512);g.rotate(R(i+8200)*3);g.scale(10+R(i+8300)*26,6+R(i+8400)*14);g.fillStyle=rg;g.beginPath();g.arc(0,0,1,0,Math.PI*2);g.fill();g.restore();}/* olio */
+      g.fillStyle="#141518";g.fillRect(0,0,512,4);g.fillRect(0,254,512,4);g.fillRect(0,0,4,512);g.fillRect(254,0,4,512);/* i giunti sigillati */
+      g.fillStyle="rgba(255,255,255,0.06)";g.fillRect(0,4,512,2);g.fillRect(4,0,2,512);g.fillRect(0,258,512,2);g.fillRect(258,0,2,512);});
+    tp.wrapS=tp.wrapT=T.RepeatWrapping;tp.repeat.set(60,60);tp.anisotropy=2;const old=suolo.material.map;suolo.material.map=tp;suolo.material.needsUpdate=true;try{old&&old.dispose();}catch(_e){}W.piazzale=1;}
+  /* 2. segni dipinti: linea rossa di sicurezza della piazzola (tratteggio bianco accanto), numero della piazzola davanti alla camera */
+  {const mRo=S(0x7a1814,0.7),mBi=S(0xbdbbb3,0.7);const pl=(w,d,m,x,z)=>{const p=new T.Mesh(new T.PlaneGeometry(w,d),m);p.rotation.x=-Math.PI/2;p.position.set(x,0.024,z);ag(p);W.segni++;return p;};
+    pl(70,0.22,mRo,-5,13.2);pl(70,0.22,mRo,-5,-21.5);pl(0.22,34.7,mRo,-40,-4.15);
+    for(let x=-39;x<30;x+=2.4)pl(1.0,0.14,mBi,x,13.7);
+    const tn=t1(512,256,g=>{g.clearRect(0,0,512,256);g.fillStyle="#e8b82a";g.font="900 210px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText("E12",256,138);});
+    const num=new T.Mesh(new T.PlaneGeometry(6,3),new T.MeshStandardMaterial({map:tn,transparent:true,alphaTest:0.5,roughness:0.55}));num.rotation.x=-Math.PI/2;num.rotation.z=-0.73;num.position.set(-19,0.026,8.2);ag(num);W.segni++;}
+  /* 3. i coni: davanti al muso e alle estremita' delle ali, col finale del volo */
+  {const mO=S(0xff5a14,0.55),mB=S(0xf2f2f2,0.5),mBase=S(0x1a1b1f,0.8);for(const [x,z] of [[-14.2,1.6],[-14.2,-1.6],[6.2,18.4],[6.2,-18.4],[16.5,4.2],[16.5,-4.2]]){
+      const c=new T.Mesh(new T.ConeGeometry(0.2,0.72,12),mO);c.position.set(x,0.42,z);ag(c);const b=new T.Mesh(new T.CylinderGeometry(0.135,0.16,0.12,12),mB);b.position.set(x,0.46,z);ag(b);
+      const ba=new T.Mesh(new T.BoxGeometry(0.42,0.05,0.42),mBase);ba.position.set(x,0.025,z);ag(ba);W.coni++;}}
+  /* 4. i mezzi di rampa dietro l'aereo (lontani dai motori): trattorino coi carrelli dei bagagli, nastro di carico, autobotte, gruppo elettrogeno */
+  {const mGi=S(0xe8b82a,0.5,0.2),mBi=S(0xe3e5e8,0.45,0.2),mSc=S(0x23262c,0.7),mRu=S(0x111215,0.85),mAl=S(0xaab2bd,0.35,0.7),mVe=S(0x1a2433,0.1,0.5),mAr=S(0xff7a1a,0.5);
+    const bx=(w,h,d,m,x,y,z,p,rz)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),m);b.position.set(x,y,z);if(rz)b.rotation.z=rz;ag(b,p);return b;};
+    const ru=(x,z,r,p)=>{const c=new T.Mesh(new T.CylinderGeometry(r,r,0.22,12),mRu);c.rotation.x=Math.PI/2;c.position.set(x,r,z);ag(c,p);};
+    const gr=(x,z,ry)=>{const g=new T.Group();g.position.set(x,0,z);g.rotation.y=ry||0;scene.add(g);return g;};
+    {const g=gr(-24,-12.5,0.05);bx(2.4,0.9,1.4,mGi,0,0.8,0,g);bx(0.9,0.8,1.3,mVe,0.5,1.65,0,g);bx(1.0,0.08,1.4,mSc,0.5,2.08,0,g);ru(-0.8,-0.75,0.35,g);ru(-0.8,0.75,0.35,g);ru(0.8,-0.75,0.35,g);ru(0.8,0.75,0.35,g);W.mezzi++;
+      for(let k=0;k<3;k++){const x=3.2+k*2.4;bx(2.0,0.15,1.6,mSc,x,0.5,0,g);bx(1.6,1.5,1.5,k===1?mBi:mAl,x,1.33,0,g);bx(1.62,0.06,1.52,mSc,x,1.25,0,g);bx(0.4,0.06,0.06,mSc,x-1.2,0.5,0,g);ru(x-0.7,-0.7,0.2,g);ru(x-0.7,0.7,0.2,g);ru(x+0.7,-0.7,0.2,g);ru(x+0.7,0.7,0.2,g);W.mezzi++;}}
+    {const g=gr(2,-10.2,0.1);bx(6.2,0.7,1.8,mGi,0,0.75,0,g);bx(7.2,0.16,0.9,mSc,-0.4,2.1,0,g,0.38);for(const z of [-0.5,0.5])bx(7.2,0.25,0.06,mGi,-0.4,2.25,z,g,0.38);bx(1.2,1.1,1.6,mVe,2.4,1.55,0,g);ru(-2,-0.9,0.35,g);ru(-2,0.9,0.35,g);ru(2,-0.9,0.35,g);ru(2,0.9,0.35,g);W.mezzi++;}
+    {const g=gr(18,-13,-0.08);bx(2.3,2.0,2.4,mBi,4.2,1.5,0,g);bx(0.1,0.9,2.1,mVe,5.36,1.9,0,g);bx(7.5,0.4,2.3,mSc,0,0.6,0,g);const tk=new T.Mesh(new T.CylinderGeometry(1.1,1.1,6.2,18),mAl);tk.rotation.z=Math.PI/2;tk.position.set(-0.6,1.9,0);ag(tk,g);
+      bx(6.0,0.08,0.06,mAr,-0.6,1.7,1.12,g);for(const x of [3.6,-1.6,-3.0])for(const z of [-1.1,1.1])ru(x,z,0.5,g);W.mezzi++;}
+    {const g=gr(-6,-12,0.3);bx(2.2,1.2,1.3,mGi,0,0.9,0,g);bx(0.06,0.5,0.9,mSc,1.13,1.0,0,g);ru(-0.7,-0.65,0.28,g);ru(-0.7,0.65,0.28,g);ru(0.7,-0.65,0.28,g);ru(0.7,0.65,0.28,g);W.mezzi++;}}
+  /* 5. il cielo: nuvole basse schiarite dalla citta'; all'orizzonte le colline con le luci dei paesi */
+  {const tn=t1(512,128,g=>{g.clearRect(0,0,512,128);g.scale(0.5,0.5);for(let i=0;i<55;i++){const x=R(i+9000)*1024,y=40+R(i+9100)*190,rx=40+R(i+9200)*90,ry=22+R(i+9300)*40;
+        for(const dx of [-1024,0,1024]){const rg=g.createRadialGradient(0,0,0,0,0,1);const a=0.18+R(i+9400)*0.24;rg.addColorStop(0,`rgba(${104+(y/3|0)},${92+(y/5|0)},${120},${a})`);rg.addColorStop(1,"rgba(60,60,90,0)");
+          g.save();g.translate(x+dx,y);g.scale(rx,ry);g.fillStyle=rg;g.beginPath();g.arc(0,0,1,0,Math.PI*2);g.fill();g.restore();}}});
+    tn.wrapS=T.RepeatWrapping;const nv=new T.Mesh(new T.CylinderGeometry(330,330,150,48,1,true),new T.MeshBasicMaterial({map:tn,transparent:true,depthWrite:false,fog:false,side:T.BackSide}));nv.position.y=95;ag(nv);W.nuvole=1;
+    const tc=t1(2048,128,g=>{g.clearRect(0,0,2048,128);g.fillStyle="#0a0f1c";g.beginPath();g.moveTo(0,128);for(let x=0;x<=2048;x+=16){const y=52+30*Math.sin(x*0.004+1.3)+18*Math.sin(x*0.013)+8*R(x+9500);g.lineTo(x,y);}g.lineTo(2048,128);g.closePath();g.fill();
+      for(let i=0;i<900;i++){const x=R(i+9600)*2048,base=52+30*Math.sin(x*0.004+1.3)+18*Math.sin(x*0.013)+10;const y=base+R(i+9700)*(126-base);if(R(i+9800)<0.55&&R(x*0.01|0)<0.6){g.fillStyle=R(i+9900)<0.8?"rgba(255,196,120,0.9)":"rgba(220,230,255,0.8)";g.fillRect(x,y,2,2);}}});
+    tc.wrapS=T.RepeatWrapping;const col=new T.Mesh(new T.CylinderGeometry(360,360,56,64,1,true),new T.MeshBasicMaterial({map:tc,transparent:true,alphaTest:0.3,fog:false,side:T.BackSide}));col.position.y=25;ag(col);W.colline=1;
+}
+  /* 6. UNIONE dei pezzi fermi del piazzale (non l'aereo): Standard per finitura coi colori nei vertici, luci Basic in una, riflessi per materiale */
+  {scene.updateMatrixWorld(true);const no=new Set([aereo]);const per=new Map(),luci=[],perMat=new Map();const ob0=T.Material.prototype.onBeforeCompile;
+    const fuori=m=>{let p=m;while(p){if(no.has(p))return true;p=p.parent;}return false;};
+    scene.traverse(m=>{if(!m.isMesh||m.isSkinnedMesh||m.isInstancedMesh||Array.isArray(m.material)||fuori(m))return;const mt=m.material;
+      if(mt.onBeforeCompile&&mt.onBeforeCompile!==ob0)return;
+      if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();const sc=m.getWorldScale(new T.Vector3());if(m.geometry.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z)>5)return;
+      if(mt.transparent||mt.alphaTest>0||mt.map||mt.emissiveMap){if(mt.transparent&&mt.map&&!mt.emissiveMap&&mt.isMeshBasicMaterial){if(!perMat.has(mt))perMat.set(mt,[]);perMat.get(mt).push(m);}return;}
+      if(mt.vertexColors)return;
+      if(mt.isMeshBasicMaterial){luci.push(m);return;}
+      if(!mt.isMeshStandardMaterial||mt.isMeshPhysicalMaterial)return;
+      const k=mt.roughness.toFixed(2)+"|"+mt.metalness.toFixed(2)+"|"+mt.emissive.getHexString()+"|"+mt.side;if(!per.has(k))per.set(k,[]);per.get(k).push(m);});
+    const fondi=(Li,colori)=>{const P=[],N=[],U=[],C=[],c=new T.Color();Li.forEach(m=>{const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();g.applyMatrix4(m.matrixWorld);c.copy(m.material.color);
+        const p=g.attributes.position,nn=g.attributes.normal,uv=g.attributes.uv;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(nn.getX(i),nn.getY(i),nn.getZ(i));if(colori)C.push(c.r,c.g,c.b);else U.push(uv?uv.getX(i):0,uv?uv.getY(i):0);}g.dispose();
+        if(m.parent)m.parent.remove(m);W.unite++;});
+      const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));if(colori)G.setAttribute('color',new T.Float32BufferAttribute(C,3));else G.setAttribute('uv',new T.Float32BufferAttribute(U,2));return G;};
+    per.forEach(Li=>{if(Li.length<2)return;const s=Li[0].material;const m=new T.Mesh(fondi(Li,true),new T.MeshStandardMaterial({vertexColors:true,roughness:s.roughness,metalness:s.metalness,emissive:s.emissive.clone(),side:s.side}));m.userData.s1181u=1;scene.add(m);W.chiamateUnite++;});
+    if(luci.length>1){const m=new T.Mesh(fondi(luci,true),new T.MeshBasicMaterial({vertexColors:true}));m.userData.s1181u=1;scene.add(m);W.chiamateUnite++;}
+    perMat.forEach((Li,mt)=>{if(Li.length<2)return;const m=new T.Mesh(fondi(Li,false),mt);m.renderOrder=Li[0].renderOrder;m.userData.s1181u=1;scene.add(m);W.chiamateUnite++;});}
+  try{window.__CPM_AEREO1181=W;}catch(_e){}
+  return W;}
 function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
   const ref=React.useRef(null);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;const [nero,setNero]=React.useState(false);
   const nomeClub=(club&&(club.n||club.name))||"La squadra",nomeStadio=String(stadio||(opp&&((opp.n||opp.name)?"Stadio "+(opp.n||opp.name):""))||"Lo stadio");
@@ -8945,7 +9015,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
         g.strokeStyle="rgba(18,19,22,0.85)";g.lineWidth=3;g.strokeRect(1,1,254,254);g.beginPath();g.moveTo(128,0);g.lineTo(128,256);g.moveTo(0,128);g.lineTo(256,128);g.stroke();
         for(let i=0;i<10;i++){g.fillStyle="rgba(10,10,12,0.25)";g.beginPath();g.ellipse(R(i+40)*256,R(i+41)*256,18+R(i+42)*20,8,R(i+43)*3,0,Math.PI*2);g.fill();}/* macchie d'olio */});
       tp.wrapS=tp.wrapT=T.RepeatWrapping;tp.repeat.set(60,60);
-      const suolo=add(new T.Mesh(new T.PlaneGeometry(600,600),new T.MeshStandardMaterial({map:tp,color:0x878c95,roughness:0.4,metalness:0.2})));/* [moderna] cemento umido della notte: lucido, riflette le luci */suolo.rotation.x=-Math.PI/2;
+      const suolo=add(new T.Mesh(new T.PlaneGeometry(600,600),new T.MeshStandardMaterial({map:tp,color:0x878c95,roughness:0.4,metalness:0.2})));/* [moderna] cemento umido della notte: lucido, riflette le luci */suolo.rotation.x=-Math.PI/2;scene.userData._suolo1181=suolo;
       const mG=new T.MeshBasicMaterial({color:0xf2c230}),mGs=new T.MeshBasicMaterial({color:0x111111});
       const linea=add(new T.Mesh(new T.PlaneGeometry(160,0.32),mG));linea.rotation.x=-Math.PI/2;linea.position.set(40,0.02,0);
       for(const z of [-0.45,0.45]){const b=add(new T.Mesh(new T.PlaneGeometry(160,0.08),mGs));b.rotation.x=-Math.PI/2;b.position.set(40,0.021,z);}
@@ -9064,6 +9134,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
       const lampD=new T.SpotLight(0xffffff,1.0,24,0.5,0.7,1.5);lampD.position.set(-8,YF+2.5,0);const ldt=new T.Object3D();ldt.position.set(-16,YF+7,0);aereo.add(ldt);lampD.target=ldt;aereo.add(lampD);/* il faro che illumina la deriva */
       const ombraT=tela(128,64,g=>{const rg=g.createRadialGradient(64,32,4,64,32,64);rg.addColorStop(0,"rgba(0,0,0,0.7)");rg.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=rg;g.fillRect(0,0,128,64);});
       const ombra=add(new T.Mesh(new T.PlaneGeometry(38,30),new T.MeshBasicMaterial({map:ombraT,transparent:true,depthWrite:false})),aereo);ombra.rotation.x=-Math.PI/2;ombra.position.set(-2,0.03,0);}
+    if(_g1181()){try{_aereo1181({T,scene,aereo,tela,R,cA,cB,suolo:scene.userData._suolo1181});}catch(_e){console.warn('aereo1181',_e);}}
     aereo.rotation.y=Math.PI;scene.add(aereo);/* il muso guarda verso -x: il muso finisce sulla barra d'arresto (x -12,6 con l'aereo a 0) */
     const X0=95,XF=0;const posA=s=>{if(s<=0)return X0;if(s>=TEMPI1348.arrivo)return XF;const u=s/TEMPI1348.arrivo;return XF+(X0-XF)*Math.pow(1-u,2.1);};
     aereo.position.set(X0,0,0);
