@@ -11,6 +11,7 @@ const U = { name: 'Eroe Decennio', nation: 'Italia', avatarId: 0, proStatus: 'pr
   diary: [{ season: 5, type: 'hattrick', headline: 'Hat-trick!' }],
   club: { id: 'aug', n: 'FC Augusta', a: 'AGS', p: 66, c: '#16a34a', c2: '#ffffff', nat: '🇩🇪', lg: 'Deutsche Liga' }, contract: { duration: 3, wage: 3000, expiresAtSeason: 12 } };
 const { page, browser, srv, errors } = await apri(U);
+await page.evaluate(() => { window.__CPM_V447 = 1; });/* [giro 1165] sul banco la modale automatica si accende solo per questo guardiano */
 if (ROSSO) await page.evaluate(() => { window.__CPM_NO_G447 = 1; });
 const T = await page.evaluate((U) => {
   const o = {}; o.prima = passoDieciAnni447({ ...U, seasonClosedAt: 9 }) === null;
