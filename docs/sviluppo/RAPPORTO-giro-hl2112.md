@@ -339,6 +339,29 @@ sulla gradinata piu' alta). stadi-071 e stadi-70 verdi. Foto `angoli-chiusi-prim
   - Costo: 2 chiamate di disegno e ~130 matrici per fotogramma.
 - **Foto.** `ombre-prima-dopo.jpg`.
 
+## Pezzo 25 — sui calci piazzati l'arbitro c'e'
+
+- **Misura** (`__CPM_VOLA366`, punizione gi13, 412 px, corpi accesi): in ogni highlight senza fallo l'arbitro stava a x -90, fuori dallo
+  stadio (regola 3DV-10 «non bloccare l'azione»). Punizione, rigore e corner si giocavano senza arbitro.
+- **Correzione** (src/12, ramo `else if(isHL)` dell'arbitro): sui piazzati d'attacco ha il posto vero, lontano dalla traiettoria.
+  Punizione: 6,5 u verso la porta e 5 u di lato dalla retta pallone-porta, dal lato della linea laterale (accanto alla barriera, fuori dal
+  cono del tiro). Rigore: fra dischetto e limite, 7 u di lato. Corner: sul limite dell'area dal lato opposto alla bandierina. Entra col
+  taglio di scena, poi passo d'uomo (6 u/s). Nelle altre scene resta fuori come prima. Testimone `__CPM_ARB2112`. Rosso `__CPM_NO_G2112X`.
+- **Costo:** nessuno (una posizione).
+
+## Pezzo 26 — il rigore si batte dal dischetto
+
+- **Misura** (`__CPM_PPOS`, rigori gi5/gi58): la scena metteva l'eroe sul dischetto (89, 51), ma un passo dell'inseguimento del gioco
+  fluido (intervallo di `playing` in src/15), gia' in coda prima che React rendesse la fase della scena, lo riportava sulla linea del
+  reparto col tetto della difesa: eroe e pallone a (82, 53,5), sul limite dell'area, a 16 m dalla porta, sotto «Rigore! Sul dischetto».
+- **Correzione** (src/15): se la scena ha gia' messo in posizione l'eroe (`stagedRef45`, regola 7.999.45) quel passo non lo riscrive.
+  Rosso `__CPM_NO_G2112Y`. Vale per ogni piazzato messo in scena dal battito (sul banco anche per la punizione: pallone 27 → 28).
+- **Guardiano** `npm run arbitro-piazzati-2112` (pezzi 25 e 26 insieme, righe MAPPA src/12|13 e src/15): punizione gi13 = arbitro sul
+  posto (< 1 u), in campo, >= 3 u di lato e davanti al pallone; rigori gi5/gi58 = eroe a x >= 87 e arbitro in campo >= 4 u di lato.
+  Verde 3/3 (lato 5,0 · eroe 89/88 · lato 6,3); rosso 0/3 (arbitro a -90, eroe a 82) ed esce 1. `rigore-posti-2112` verde.
+- **Foto:** `arbitro-rigore-prima-dopo.jpg` (rigore: pallone dal limite al dischetto), `arbitro-punizione-prima-dopo.jpg` (arbitro accanto
+  alla barriera).
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
