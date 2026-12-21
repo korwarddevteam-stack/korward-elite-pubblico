@@ -288,6 +288,15 @@ sulla gradinata piu' alta). stadi-071 e stadi-70 verdi. Foto `angoli-chiusi-prim
 - **Guardiano:** `npm run panchina-2112`, sugli stili provino, moderno, arena e borgo. Verde: 0 raggi coperti su 42. Rosso: 42 su 42, esce 1. Ripassati tunnel-285 (verde e rosso) e tunnel-245 (verde e rosso 245). Il rosso 255 non l'ho rifatto: riguarda lo schieramento, che questo pezzo non tocca.
 - **Foto:** `panchine-prima-dopo.jpg`, coi corpi accesi a 412 px. Prima c'erano solo cartelloni, dopo si vedono i panchinari seduti.
 
+## Pezzo 19 — cognome sopra il numero sulle maglie (rosso `__CPM_NO_G2112R`)
+
+- **Mandato:** il coordinatore ha chiesto, il 21/12 alle 20:43, «giocatori da vicino: maglie con numero e nome».
+- **Difetto:** sulle maglie dei corpi CGTrader c'era solo il numero. La 7.132 aveva tolto il cognome perché, messo su un piano a parte di larghezza fissa, strasbordava.
+- **Correzione:** il cognome ora è dipinto nella stessa tela del numero (`_hyperShirtTex`), sopra il numero. Si rimpicciolisce fino a stare in 250/1024, senza scendere sotto 22 px; i nomi più lunghi vengono compressi da `fillText` con la larghezza massima. Il cognome arriva da `proc._name` per i compagni e da `hero._name` per l'eroe. Le chiavi delle cache includono il cognome: nessuna trama in più, perché era già una tela per numero.
+- **Decisione di Antonio:** chiesta sulla scheda. Il pezzo è fatto sull'opzione consigliata e si spegne col rosso.
+- **Guardiano:** `npm run nome-maglia-2112`. Verde: 22 maglie numerate su 22 con il cognome, eroe compreso. Rosso: 0, esce 1. Ripassati maglie-numero, sponsor-1090 e strisce-corpo: tutti verdi.
+- **Foto:** `cognome-prima-dopo.jpg`.
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
