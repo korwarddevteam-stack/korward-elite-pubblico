@@ -2066,6 +2066,106 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const homeMats=[..._sudStand.mats,..._ovStand.mats,..._esStand.mats];
   const awayMats=[..._nordStand.mats];
   // Corner sections — filled or open based on style
+  /* [giro hl2112 M — coordinatore 21/12 per il PO «niente blocco grigio, angoli rifiniti e realistici»] ANGOLI DEGLI STADI.
+     MISURATO in galleria (viste «angolo»/«angolo2», tutti gli stili): negli angoli pieni la gradinata era una rampa liscia senza
+     scale ne' parapetto, col basamento 24x24 NON girato: il suo spigolo sporgeva verso la bandierina come un blocco di cemento;
+     negli angoli aperti (provincia, comunale, inglese, francese, borgo, mattoni) fra le due tribune c'era il vuoto fino ai palazzi.
+     Ora: angolo pieno = parapetto col filo nel colore del club, due scale, un vomitorio, ringhiera in cima (e negli stadi grandi
+     coperti un maxischermo d'angolo su due angoli opposti); angolo aperto = muro di cinta col cancello e, secondo lo stile,
+     una tribunetta d'angolo (comunale, mattoni, provincia grande, legacy) o un maxischermo su traliccio (inglese, francese, due
+     angoli opposti; gli altri due una tribunetta). Il punto piu' avanzato si calcola sullo spazio libero fra le due tribune.
+     Geometrie e materiali condivisi; rosso window.__CPM_NO_G2112M (gli angoli di prima). Testimone __CPM_ANGOLI2112. */
+  const _G2112M=!(typeof window!=='undefined'&&window.__CPM_NO_G2112M);
+  const _ang2112n={pieni:0,aperti:0,scale:0,vomitori:0,parapetti:0,schermi:0,tribunette:0,muri:0,cancelli:0,front:[]};
+  let _sh2112=null;const _gr2112=[];
+  const _fondi2112=()=>{try{const lotti=new Map();
+    _gr2112.forEach(g=>{g.updateMatrixWorld(true);const via=[];g.traverse(o=>{if(o.isMesh&&o.userData.b2112)via.push(o);});
+      via.forEach(o=>{const k=o.geometry.uuid+'|'+o.material.uuid;let L=lotti.get(k);if(!L){L={geo:o.geometry,mat:o.material,m:[]};lotti.set(k,L);}L.m.push(o.matrixWorld.clone());o.parent.remove(o);});});
+    lotti.forEach(L=>{const im=new THREE.InstancedMesh(L.geo,L.mat,L.m.length);L.m.forEach((m,i)=>im.setMatrixAt(i,m));im.frustumCulled=false;im.userData.angolo2112="lotto";scene.add(im);});
+    _ang2112n.lotti=lotti.size;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_ANGOLI2112_ERR='fondi: '+String(_e&&_e.message||_e);}catch(_e2){}}};
+  const _shared2112=()=>{if(_sh2112)return _sh2112;
+    const clubM=new THREE.MeshLambertMaterial({color:new THREE.Color(homeHex)});
+    const railM=new THREE.MeshLambertMaterial({color:0xc9ced4});
+    const gateM=new THREE.MeshLambertMaterial({color:0x23272d});
+    let scrM=null;try{const cv=document.createElement('canvas');cv.width=256;cv.height=128;const c=cv.getContext('2d');
+      const hc=new THREE.Color(homeHex);const css='#'+hc.getHexString();const dk='#'+hc.clone().multiplyScalar(0.35).getHexString();
+      const gr=c.createLinearGradient(0,0,256,128);gr.addColorStop(0,'#05070c');gr.addColorStop(0.55,dk);gr.addColorStop(1,'#05070c');c.fillStyle=gr;c.fillRect(0,0,256,128);
+      c.fillStyle=css;c.fillRect(0,100,256,10);c.fillStyle='#ffffff';c.globalAlpha=0.9;c.fillRect(0,112,256,3);c.globalAlpha=1;
+      /* stemma stilizzato al centro: scudo nel colore del club con bordo bianco, niente scritte (stadi di ogni nazione) */
+      c.beginPath();c.moveTo(128,18);c.lineTo(156,28);c.lineTo(152,64);c.lineTo(128,86);c.lineTo(104,64);c.lineTo(100,28);c.closePath();
+      c.fillStyle=css;c.fill();c.lineWidth=5;c.strokeStyle='#ffffff';c.stroke();
+      c.fillStyle='rgba(255,255,255,0.85)';c.fillRect(112,44,32,6);
+      const t=new THREE.CanvasTexture(cv);t.anisotropy=2;scrM=new THREE.MeshBasicMaterial({map:t});}catch(_e){scrM=new THREE.MeshBasicMaterial({color:0x141a26});}
+    _sh2112={clubM,railM,gateM,scrM,
+      boxG:new THREE.BoxGeometry(1,1,1),
+      stairG:new THREE.PlaneGeometry(1,1),legG:new THREE.CylinderGeometry(0.28,0.34,1,8)};
+    return _sh2112;};
+  /* i pezzi piccoli nascono come mesh marcate (b2112) e a fine costruzione si fondono in UNA InstancedMesh per (geometria, materiale)
+     su tutto lo stadio (_fondi2112): ~10 draw call per gli otto-sedici dettagli di quattro angoli. */
+  const _pz2112=(g,geo,m)=>{const b=new THREE.Mesh(geo,m);b.userData.b2112=1;g.add(b);return b;};
+  const _box2112=(g,m,w,h,d,x,y,z)=>{const b=_pz2112(g,_shared2112().boxG,m);b.scale.set(w,h,d);b.position.set(x,y,z);return b;};
+  /* scala su una rampa: striscia chiara + gradini (InstancedMesh) dal piede (y0, zF) alla cima (y1, zB), locale x = ax */
+  const _scala2112=(g,ax,y0,zF,y1,zB,w)=>{const S=_shared2112();const dz=zB-zF,dy=y1-y0,L=Math.hypot(dz,dy),th=Math.atan2(dy,-dz);
+    const st=_pz2112(g,S.stairG,_aisleM437);st.scale.set(w,L*0.97,1);st.position.set(ax,(y0+y1)/2+0.07,(zF+zB)/2+0.02);st.rotation.x=-(Math.PI/2-th);
+    const n=Math.max(4,Math.round(L/1.1));
+    for(let i=0;i<n;i++){const f=(i+0.5)/n;_box2112(g,stM,w,0.1,0.1,ax,y0+dy*f+0.12,zF+dz*f+0.02);}/* gradini */
+    /* corrimano su un lato */
+    const r=_box2112(g,S.railM,L*0.95,0.12,0.12,ax+w/2+0.08,(y0+y1)/2+1.0,(zF+zB)/2);r.rotation.set(0,Math.PI/2,0);r.rotateZ(th);
+    _ang2112n.scale++;};
+  const _ringhiera2112=(g,w,y,z)=>{const S=_shared2112();_box2112(g,S.railM,w,0.12,0.12,0,y+1.0,z);
+    const n=Math.max(3,Math.round(w/2.4));for(let i=0;i<=n;i++)_box2112(g,S.railM,0.1,1,0.1,-w/2+i*w/n,y+0.5,z);};
+  const _schermo2112=(g,ux,zl,yb,W,H,legs)=>{const S=_shared2112();
+    const scr=_pz2112(g,S.stairG,S.scrM);scr.scale.set(W,H,1);scr.position.set(ux,yb+H/2,zl+0.33);
+    _box2112(g,_steelDark437,W+0.7,H+0.7,0.6,ux,yb+H/2,zl);/* cassa */
+    _box2112(g,S.clubM,W+0.7,0.28,0.66,ux,yb-0.2,zl);/* filo nel colore del club */
+    if(legs){[-1,1].forEach(sd=>{const lg=_pz2112(g,S.legG,_steelDark437);lg.scale.set(1,yb+H*0.6,1);lg.position.set(ux+sd*(W*0.36),(yb+H*0.6)/2,zl-0.6);});
+      _box2112(g,_steelDark437,W*0.8,0.35,0.35,ux,yb+H*0.35,zl-0.6);/* traverso */
+      _box2112(g,_steelDark437,W*0.8,0.35,0.35,ux,yb*0.45,zl-0.6);}
+    else{[-1,1].forEach(sd=>_box2112(g,_steelDark437,0.3,2.2,0.3,ux+sd*(W*0.3),yb-1.1,zl-0.2));}/* staffe sul muro */
+    _ang2112n.schermi++;};
+  /* tribunetta d'angolo: gradinata bassa larga W, profonda run, dal fronte zF verso l'esterno, alta rise */
+  const _tribunetta2112=(g,x,W,zF,run,rise,steel)=>{const y0=1.1,zB=zF-run,th=Math.atan2(rise,run),L=Math.hypot(run,rise);
+    const ramp=new THREE.Mesh(new THREE.PlaneGeometry(W,L),new THREE.MeshLambertMaterial({color:0xffffff,map:x>0?_sud.texFull:_nord.texFull}));
+    ramp.position.set(0,y0+rise/2,(zF+zB)/2);ramp.rotation.x=-(Math.PI/2-th);g.add(ramp);
+    if(_F129)_f129Planes.push({mesh:ramp,obj:x>0?_sud:_nord,band:"full",W,L});
+    const sideM=steel?_steelDark437:cM;
+    const sh=new THREE.Shape();sh.moveTo(zF,0);sh.lineTo(zB-0.5,0);sh.lineTo(zB-0.5,y0+rise+0.2);sh.lineTo(zF,y0);sh.lineTo(zF,0);
+    const sg=new THREE.ShapeGeometry(sh);[-W/2,W/2].forEach(sx=>{const sd=new THREE.Mesh(sg,new THREE.MeshLambertMaterial({color:sideM.color,side:THREE.DoubleSide}));sd.rotation.y=-Math.PI/2;sd.position.set(sx,0,0);g.add(sd);});
+    _box2112(g,sideM,W,y0+rise+0.2,0.5,0,(y0+rise+0.2)/2,zB-0.25);/* schiena */
+    _box2112(g,cM,W+0.4,y0+0.9,0.35,0,(y0+0.9)/2,zF+0.18);/* parapetto */
+    _box2112(g,_shared2112().clubM,W+0.42,0.22,0.37,0,y0+0.95,zF+0.18);
+    _scala2112(g,0,y0,zF,y0+rise,zB,1.0);
+    _ringhiera2112(g,W,y0+rise+0.2,zB);
+    if(steel){const n=Math.max(3,Math.round(W/3));
+      for(let i=0;i<n;i++){const xx=-W/2+(i+0.5)*W/n;[0.35,0.75].forEach(f=>{const h=y0+rise*f;const lg=_pz2112(g,_shared2112().legG,_steelDark437);lg.scale.set(0.5,h,0.5);lg.position.set(xx,h/2,zF-run*f);});}}
+    _ang2112n.tribunette++;_ang2112n.parapetti++;};
+  const _dett2112=(x,z,ry,cH,pieno,ci)=>{try{const S=_shared2112();const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;g.userData.angolo2112=pieno?"pieno":"aperto";
+    if(pieno){const y0=1.6,rise=Math.max(1,cH-y0);
+      /* parapetto al piede (nasconde il gradino di cemento), filo nel colore del club */
+      _box2112(g,cM,24,y0+1.0,0.4,0,(y0+1.0)/2,12.2);_box2112(g,S.clubM,24.05,0.26,0.44,0,y0+1.05,12.2);_ang2112n.parapetti++;
+      [-6.5,6.5].forEach(ax=>_scala2112(g,ax,y0,12,cH,-12,1.0));
+      /* vomitorio a meta' rampa: bocca scura con architrave */
+      const yv=y0+rise*0.5;_box2112(g,_vomM437,2.4,1.5,1.2,0,yv+0.55,0.0);_box2112(g,stM,3.0,0.3,1.3,0,yv+1.45,0.05);_ang2112n.vomitori++;
+      _ringhiera2112(g,24,cH,-12);
+      if(_lvl437>=2&&K46!=="arena"&&K46!=="catino"&&_roofT!=="none"&&(x*z<0)){/* con le torri di luce nell'angolo (spagnolo: pali perimetrali) lo schermo stava dietro il palo: si sposta di lato */_schermo2112(g,(_towerT==="tetto"&&_roofT!=="none")?0:6.2,-12.2,cH+1.6,9.6,5.4,false);}
+      _ang2112n.pieni++;}
+    else{/* spazio libero fra le due tribune (basamenti compresi): in locale +z guarda il centro, u = laterale */
+      const a=Math.abs(x)-(endW/2+1),b=Math.abs(z)-(sideW/2+1),k=Math.SQRT1_2;
+      const W=Math.max(8,Math.min(18,(Math.min(a,b)/k)*0.9));
+      const zMax=Math.min(a/k,b/k)-W/2-1;/* fronte massimo con larghezza W */
+      const big=_capB?_capB>=9000:(_lvl437>=1);
+      const zF=Math.max(-2,Math.min(8,zMax));_ang2112n.front.push(+zF.toFixed(1));
+      /* muro di cinta col cancello dietro all'angolo */
+      const zW=zF-(big?11:4);const wW=Math.max(W+10,26);
+      _box2112(g,cM,wW,3.4,0.6,0,1.7,zW);_box2112(g,S.clubM,wW+0.05,0.24,0.64,0,3.3,zW);_ang2112n.muri++;
+      _box2112(g,S.gateM,4.2,2.7,0.66,W/2+3,1.35,zW+0.02);_box2112(g,stM,4.6,0.25,0.7,W/2+3,2.8,zW+0.02);_ang2112n.cancelli++;
+      const schermo=(T&&(T.roof==="full")&&K46!=="mattoni"&&(ci===1||ci===2));/* inglese, francese: due angoli opposti col maxischermo su traliccio */
+      if(K46==="borgo"||(!big&&!schermo)){/* campo di paese: solo il muro col cancello */}
+      else if(schermo){/* varco stretto (inglese): le due tribune quasi si toccano e lo schermo basso restava dietro i loro fianchi: sale nella V */const yb=zMax<3?Math.max(6.2,Math.min(endH,sideH)*0.78):6.2;_schermo2112(g,0,zF-3,yb,10.5,5.9,true);/* piedi del traliccio su due plinti piccoli, non un blocco */[-1,1].forEach(sd=>_box2112(g,stM,1.3,0.5,1.3,sd*10.5*0.36,0.25,zF-3.6));}
+      else{const rise=Math.max(2.6,Math.min(5.2,endH*0.34)),run=Math.max(6,Math.min(10,zF-zW-1));
+        _tribunetta2112(g,x,W,zF,run,rise,_capB?_capB<12000:false);}
+      _ang2112n.aperti++;}
+    scene.add(g);_gr2112.push(g);}catch(_e){try{if(typeof window!=='undefined')window.__CPM_ANGOLI2112_ERR=String(_e&&_e.message||_e);}catch(_e2){}}};
   const hasCorners=T?(T.corner!=="open"):(style!==3); // [5.88.0 S2] template: open=angoli liberi · closed/curve=pieni · legacy: style 3 aperti
   if(hasCorners)[[-sideX,-endZ,Math.PI/4],[sideX,-endZ,-Math.PI/4],[-sideX,endZ,3*Math.PI/4],[sideX,endZ,-3*Math.PI/4]].forEach(([x,z,ry])=>{
     const cH=Math.round((endH+sideH)/2)*0.8;
@@ -2087,8 +2187,11 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     }else{
     const cm=new THREE.Mesh(new THREE.BoxGeometry(24,cH,24),new THREE.MeshLambertMaterial({color:0xffffff,map:x>0?_sud.texFull:_nord.texFull}));
     cm.position.set(x,cH/2,z);cm.rotation.y=ry;scene.add(cm);}
-    const cb=new THREE.Mesh(new THREE.BoxGeometry(24,2,24),cM);cb.position.set(x,1,z);scene.add(cb);
+    const cb=new THREE.Mesh(new THREE.BoxGeometry(24,2,24),cM);cb.position.set(x,1,z);if(_G2112M)cb.rotation.y=ry;/* [giro hl2112 M] il basamento girato con la gradinata: dritto, il suo spigolo sporgeva 5 u verso il campo davanti alla rampa (il «blocco grigio» al piede dell'angolo) */scene.add(cb);
+    if(_G2112M)_dett2112(x,z,ry,cH,true);
   });
+  if(!hasCorners&&_G2112M)[[-sideX,-endZ,Math.PI/4],[sideX,-endZ,-Math.PI/4],[-sideX,endZ,3*Math.PI/4],[sideX,endZ,-3*Math.PI/4]].forEach(([x,z,ry],ci)=>_dett2112(x,z,ry,0,false,ci));
+  if(_G2112M)_fondi2112();try{if(typeof window!=='undefined')window.__CPM_ANGOLI2112=_ang2112n;}catch(_e){}
 
   /* [giro 46 PO-071 fase 3] CORONAMENTO CONTINUO (catino) / CORONA LED con copertura anulare (arena): un anello che lega le
      quattro sommita' passando sopra gli angoli — la firma che separa queste due tipologie da tutte le altre. Otto segmenti in
