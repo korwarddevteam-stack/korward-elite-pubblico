@@ -1332,8 +1332,12 @@ function buildFolla129(scene,planes,o){
        sfera: three scarta quelli fuori dal quadro e i vertici dei tifosi che non si vedono non si calcolano. Accanto a ogni spicchio,
        se qualcuno li porta, gli accessori (mesh «folla499-acc», solo quei tifosi). Le mesh dei corpi si chiamano «folla129» (una
        istanza per tifoso: i guardiani contano la folla sommandole). */
-    const NB=24,bins=[];for(let b=0;b<NB;b++)bins.push([]);
-    for(let k=0;k<n;k++){const e=L[k];const a=Math.atan2(e.z,e.x)/(Math.PI*2)+0.5;bins[Math.min(NB-1,Math.max(0,(a*NB)|0))].push(k);}
+    /* [giro 1193 · PO-1419] una folla stesa lungo una VIA (parata) non sta attorno a un centro: gli spicchi d'angolo diventavano fette lunghe
+       fino all'orizzonte e il quadro ne disegnava 3 da 350-540 tifosi (120 mila triangoli). Con o.binZ la folla si divide a tratti di via per
+       lato (x<0 / x>=0): three scarta i tratti fuori dal quadro. Senza o.binZ: i 24 spicchi d'angolo di prima. */
+    const _bz=o.binZ>0?+o.binZ:0;let _z0=0,_nz=0;if(_bz){let a=1e9,b=-1e9;for(let k=0;k<n;k++){const z=L[k].z;if(z<a)a=z;if(z>b)b=z;}_z0=a;_nz=Math.max(1,Math.ceil((b-a+1e-6)/_bz));}
+    const NB=_bz?2*_nz:24,bins=[];for(let b=0;b<NB;b++)bins.push([]);
+    for(let k=0;k<n;k++){const e=L[k];if(_bz){bins[(e.x<0?0:_nz)+Math.min(_nz-1,Math.max(0,((e.z-_z0)/_bz)|0))].push(k);continue;}const a=Math.atan2(e.z,e.x)/(Math.PI*2)+0.5;bins[Math.min(NB-1,Math.max(0,(a*NB)|0))].push(k);}
     const G=new THREE.Group();G.name="folla499";G.userData.forma499="3d";
     const sub=(arr,st,ids,T)=>{const o2=new T(ids.length*st);for(let i=0;i<ids.length;i++)for(let c=0;c<st;c++)o2[i*st+c]=arr[ids[i]*st+c];return o2;};
     const mkSub=(bg,ids,nome)=>{const m=ids.length,geo=bg.clone();

@@ -4752,7 +4752,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
        come ripiego. Rosso window.__CPM_NO_G833 = la via di prima. Testimone __CPM_PARATA.g833. Guardiano npm run parata-833. */
     const folla833=[];let g833=null,g969=null;
     if(_g705&&!(typeof window!=='undefined'&&window.__CPM_NO_G833)&&typeof buildFolla129==='function'&&typeof makeCrowdTex==='function'){try{
-      const _fo=(typeof formaFolla499==='function')?formaFolla499().forma:'sagome',LEN=200,ZC=-60,RISE=0.9;
+      const _fo=(typeof formaFolla499==='function')?formaFolla499().forma:'sagome',LEN=200,ZC=-60,RISE=0.9;const _bz1193=(typeof window!=='undefined'&&window.__CPM_NO_G1193)?0:((typeof window!=='undefined'&&+window.__CPM_BZ1193)||8);/* [giro 1193 · PO-1419] folla a tratti di via da 8 u: si disegna solo il tratto inquadrato (rosso __CPM_NO_G1193 = spicchi d'angolo di prima) */
       const _pl=[];
       for(const side of [-1,1]){/* sinistra: la camera dal marciapiede (giro 705) sta a x -17,5, la folla comincia dietro di lei; destra: dal bordo del marciapiede. Fino ai palazzi (facciate da ~20,5) */
         const X0=side<0?18.4:14.4,DEP=side<0?2.6:5.0;
@@ -4765,7 +4765,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
         pm.rotation.order='YXZ';pm.rotation.y=side<0?Math.PI/2:-Math.PI/2;pm.rotation.x=-(Math.PI/2-Math.atan2(RISE,5));
         pm.position.set(side*(X0+DEP/2),0.25+RISE*DEP/5/2,ZC);scene.add(pm);pm.updateMatrixWorld(true);
         _pl.push({mesh:pm,obj:ob,band:'full',W:LEN,L:Math.hypot(DEP,RISE*DEP/5)});}
-      const fr=buildFolla129(scene,_pl,{dens:'vera',forma:_fo,isMobile:W()<700,meteo:'',capacity:null,fill:0.92,awayFill:0});
+      const fr=buildFolla129(scene,_pl,{dens:'vera',forma:_fo,isMobile:W()<700,meteo:'',capacity:null,fill:0.92,awayFill:0,binZ:_bz1193});
       _pl.forEach(P=>{scene.remove(P.mesh);worldGrp.add(P.mesh);});
       if(fr&&fr.mesh){scene.remove(fr.mesh);worldGrp.add(fr.mesh);fr.U.uGs.value=1;fr.U.uEx.value=0.6;
         /* i colori della folla (byte sRGB) lo shader li usa come lineari: sotto la luce x4 della parata (LUCE178.parata) il rosso del club
@@ -4799,7 +4799,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
         pm.rotation.order='YXZ';pm.rotation.y=Math.PI/2;pm.rotation.x=-(Math.PI/2-Math.atan2(RISE,5));
         pm.position.set(-(X0+DEP/2),0.25+RISE*DEP/5/2,ZC);scene.add(pm);pm.updateMatrixWorld(true);
         const P9={mesh:pm,obj:ob,band:'full',W:LEN,L:Math.hypot(DEP,RISE*DEP/5)};
-        const f9=buildFolla129(scene,[P9],{dens:'vera',forma:_fo,isMobile:W()<700,meteo:'',capacity:null,fill:0.92,awayFill:0});
+        const f9=buildFolla129(scene,[P9],{dens:'vera',forma:_fo,isMobile:W()<700,meteo:'',capacity:null,fill:0.92,awayFill:0,binZ:_bz1193});
         scene.remove(pm);pm.visible=false;pm.geometry.dispose();pm.material.dispose();/* la banchina: qui c'e' gia' il marciapiede */
         if(f9&&f9.mesh){scene.remove(f9.mesh);worldGrp.add(f9.mesh);f9.U.uGs.value=1;f9.U.uEx.value=0.6;
           try{const m=f9.mat;if(m){const pv=m.onBeforeCompile;m.onBeforeCompile=(sh,rr)=>{if(pv)pv(sh,rr);
