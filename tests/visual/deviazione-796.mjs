@@ -34,8 +34,8 @@ ok('A3 il 3D mostra il difensore del motore e non chiama onDev642 quando decide 
   /if\(M796\)\{if\(M796\.ii==null\)\{rec\(\{no:'motore'\}\);return;\}/.test(s12) && /typeof P\.onDev642==='function'&&!\(P\.hlDev796&&/.test(s12));
 
 /* ---------------- B. partite ---------------- */
-async function partita(init, glb, k) {
-  const A = await apriCarriera166({ init, nome: NOME, vel: '2', glb, reseed: 1000 + 77 * k });
+async function partita(init, glb, k, nome = NOME) {
+  const A = await apriCarriera166({ init, nome, vel: '2', glb, reseed: 1000 + 77 * k });
   let r = { ev: [] };
   try {
     if (!A.W) throw new Error('nessuna settimana con giornata di lega');
@@ -51,30 +51,37 @@ async function partita(init, glb, k) {
 const fino = x => { const j = x.findIndex(e => (e.min | 0) > CONFR); return j < 0 ? x : x.slice(0, j); };
 const diff = (a, b) => { const A = fino(a), B = fino(b); for (let i = 0; i < Math.max(A.length, B.length); i++) if (JSON.stringify(A[i]) !== JSON.stringify(B[i])) return { i, a: A[i] || null, b: B[i] || null }; return null; };
 const devM = p => p.w.filter(x => x.dev && (x.min | 0) <= CONFR).map(x => `${x.min}' ${x.es} ${x.dev.nome}`);
-async function braccio(rosso) {
+async function braccio(rosso, nome = NOME) {
   /* PROVOCATO, in entrambi i bracci: __CPM_DEV642_LARGO (solo collaudo, giro 642: chi sta sulla linea arriva comunque) e __CPM_NO_G757
      (niente tetto del piede): il 3D VORREBBE deviare ogni tiro che ha un avversario davanti. Misurato (sonda, rosso, corpi accesi): senza i due
      ganci il 3D non arriva mai entro il 70' («lontano»), con i due ganci devia al 54' (palo) e al 74' (gol). Nel verde non cambia la partita:
      decide il motore, il 3D sceglie solo quale corpo la mostra. __CPM_DEV628: testimone del 3D. */
-  const base = Object.assign({ __CPM_DEV642_LARGO: true, __CPM_NO_G757: true, __CPM_DEV628: [] }, rosso ? { __CPM_NO_G796: true } : {});
-  const P = await Promise.all([partita(base, false, 0), partita(base, true, 1)]);
+  const base = Object.assign({ __CPM_DEV642_LARGO: true, __CPM_NO_G757: true, __CPM_DEV628: [] }, process.env.CPM_NO_DTALT1127 ? {} : { __CPM_DTALT503: true }, rosso ? { __CPM_NO_G796: true } : {});
+  const P = await Promise.all([partita(base, false, 0, nome), partita(base, true, 1, nome)]);
   const giud = P.every(p => p.minMax >= FERMA && p.scene >= 3 && p.seq.length >= 100 && p.errs.length === 0);
   const dic = P.map(p => p.d642.filter(t => (parseInt(t) | 0) <= CONFR));/* le deviazioni che il GIOCO dichiara (cronaca, riquadro, ripresa) */
-  return { P, giud, d: diff(P[0].seq, P[1].seq), dev: P.map(devM), dic, dicUguali: JSON.stringify(dic[0]) === JSON.stringify(dic[1]), ign: P[1].w.filter(x => x.ignorata3d).length };
+  return { nome, P, giud, d: diff(P[0].seq, P[1].seq), dev: P.map(devM), dic, dicUguali: JSON.stringify(dic[0]) === JSON.stringify(dic[1]), ign: P[1].w.filter(x => x.ignorata3d).length };
 }
 const SOLO = process.env.CPM_G796_SOLO || '';
-const [V, R] = await Promise.all([SOLO === 'rosso' ? null : braccio(false), SOLO === 'verde' ? null : braccio(true)]);
+/* [giro 1127] il rosso su «Collaudo Salienti» poggiava su UNA deviazione decisa dal 3D (54', palo): sul runner non e' arrivata e il guardiano
+   e' uscito cieco. Il braccio rosso gioca anche «Collaudo Deviazioni» (sul banco: 2 deviazioni del 3D, libro mastro diverso al 40') e cade
+   se cade in almeno una delle due. Il verde resta su «Collaudo Salienti» (la sola con una deviazione decisa dal motore entro il 68'; su
+   «Collaudo Deviazioni» il verde e' identico, senza deviazioni). */
+/* [giro 1127] e i bracci girano col dt di scena alterno __CPM_DTALT503 (1/60 · 0,1, come un runner conteso, uguale su ogni macchina):
+   con 6 pagine in parallelo e il dt reale la deviazione del 3D su «Collaudo Deviazioni» non arrivava. Ritirata CPM_NO_DTALT1127=1. */
+const NOME_R2 = process.env.CPM_G796_NOME_R2 || 'Collaudo Deviazioni';
+const [V, R, R2] = await Promise.all([SOLO === 'rosso' ? null : braccio(false), SOLO === 'verde' ? null : braccio(true), SOLO === 'verde' ? null : braccio(true, NOME_R2)]);
 const riga = b => b.P.map(p => `${p.glb ? 'corpi accesi' : 'corpi spenti'} ${p.seq.length}v ${p.minMax}' ${p.scene}sc${p.errs.length ? ' errori ' + p.errs.join(' ') : ''}${p.note.length ? ' ' + p.note.join(' ') : ''}`).join(' · ') +
   (b.d ? ` · prima differenza alla voce ${b.d.i}: ${JSON.stringify(b.d.a).slice(0, 110)} ≠ ${JSON.stringify(b.d.b).slice(0, 110)}` : ' · identiche');
 console.log('A. STATICO'); for (const x of st) console.log(`  ${x.ok ? '✓' : '✗'} ${x.n}${x.i ? ' — ' + x.i : ''}`);
 if (V) console.log(`B. VERDE — «${NOME}» 2×, corpi spenti e accesi (fino al ${CONFR}')\n  ${riga(V)}\n  deviazioni del motore: spenti ${JSON.stringify(V.dev[0])} · accesi ${JSON.stringify(V.dev[1])} · tocchi 3D ignorati ${V.ign} · mostrate dal 3D (corpi accesi) ${JSON.stringify(V.P[1].v)}`);
 if (V) console.log(`  deviazioni dichiarate dal gioco: spenti ${JSON.stringify(V.dic[0])} · accesi ${JSON.stringify(V.dic[1])}`);
-if (R) console.log(`B. ROSSO (__CPM_NO_G796) — stesse due partite\n  ${riga(R)}\n  deviazioni dichiarate dal gioco: spenti ${JSON.stringify(R.dic[0])} · accesi ${JSON.stringify(R.dic[1])}`);
+for (const X of [R, R2]) if (X) console.log(`B. ROSSO (__CPM_NO_G796) — «${X.nome}»\n  ${riga(X)}\n  deviazioni dichiarate dal gioco: spenti ${JSON.stringify(X.dic[0])} · accesi ${JSON.stringify(X.dic[1])}`);
 const statico = st.every(x => x.ok);
 const passaVerde = !!V && statico && V.giud && !V.d && V.dev[0].length >= 1 && JSON.stringify(V.dev[0]) === JSON.stringify(V.dev[1]) && V.dicUguali && V.dic[0].length >= 1;
-const cadeRosso = !!R && R.giud && (!!R.d || !R.dicUguali);
+const cade = X => !!X && X.giud && (!!X.d || !X.dicUguali); const cadeRosso = cade(R) || cade(R2);
 const esito = b => b ? (b.giud ? (b.d ? 'libro mastro diverso alla voce ' + b.d.i : 'libro mastro identico') + (b.dicUguali ? ', deviazioni uguali' : ', deviazioni DIVERSE') : 'NON GIUDICATO') : '—';
-console.log(`MISURA — verde: ${esito(V)} · rosso: ${esito(R)}`);
+console.log(`MISURA — verde: ${esito(V)} · rosso: ${esito(R)} · rosso «${NOME_R2}»: ${esito(R2)}`);
 console.log(`VERDE: ${passaVerde ? 'PASSA' : 'NON PASSA'}`);
 console.log(`ROSSO: ${cadeRosso ? 'CADE (come deve): se decide il 3D la partita coi corpi accesi e\' un\'altra' : 'NON CADE come deve — il guardiano e\' cieco'}`);
 process.exit(passaVerde && cadeRosso ? 0 : 1);
