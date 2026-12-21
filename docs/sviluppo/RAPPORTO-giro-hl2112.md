@@ -25,3 +25,26 @@ esultanza-656, test:logic, mappa-unica. Non girati qui (pesanti, al treno): gate
 ## Volti «ustionati» nell'esultanza
 Guardati da vicino (densità 2,6, giorno/tramonto/notte, due esultanze ciascuna): **non riprodotti**. Visti invece puntini chiari sulle
 cuciture di maglia e braccia dei compagni a distanza ravvicinata: in elenco per il prossimo pezzo.
+
+## Pezzo 2 — il tiro fuori si racconta da dove esce
+
+**Visto in partita vera** (tramonto, seme 2021, 66', «Controllo e tiro fermo»): il pallone passa basso a fianco del palo destro, la riga
+dell'esito dice «💨 Sopra la traversa — che rimpianto!».
+
+**Causa misurata.** Nel 3D il tiro «fuori» dell'eroe esce sempre di lato (bersaglio oltre il palo, src/12 giri 223/367/393/746). Misurato
+con misura-367 su tutte le 23 scene delle sue famiglie (tiro da fuori, potenza, di prima, a giro, uno contro uno, pallonetto, volée, testa,
+punizione, rigore): **23 tiri su 23 sotto la traversa**, `sopra` 0 ovunque. La riga invece pescava dal sotto-pool `_MISS_TX.wide` (src/05),
+dove una frase su tre era «Sopra la traversa»: col seme del riquadro 2 tiri su 23 la dicevano.
+
+**Correzione.** `_WIDE_TX2112` (src/05): le stesse tre righe, con la seconda che dice il lato («A lato del palo di un soffio»); src/15 la usa
+per l'esito `wide` con lo stesso indice del sorteggio. Nient'altro cambia (riquadro, 3D, cronaca di sottofondo).
+
+**Guardiano** `npm run testo-fuori-2112` (riusa `tiro()` di misura-367, che ora restituisce anche la riga a schermo e accetta una
+`bandiera`): 8 scene, pagina nuova per tiro, corpi accesi.
+- verde: 8 giudicati, 8 sotto la traversa, riga «traversa» su tiro basso **0**, riga «a lato» 2 (gi8, gi169);
+- rosso `__CPM_NO_G2112B`: riga «traversa» su tiro basso **2** (gi8, gi169).
+
+Altri controlli: parate-1351 verde + rosso (stessa riga di codice), test:logic verde. Foto 412 px prima/dopo:
+`docs/sviluppo/giro-hl2112/tiro-fuori-prima-dopo.jpg`.
+
+**Visto e non ancora misurato:** sullo stesso tiro il portiere si tuffa e finisce steso oltre il palo, fuori dalla porta (tiro largo).
