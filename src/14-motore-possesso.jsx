@@ -1811,6 +1811,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
       v+=_vt16?Math.max(-0.8,Math.min(0.6,_pa16))+Math.min(0.3,_ri16):_pa16+_ri16;
       v+=(_vt16?Math.min(0.6,_di16):_di16)+q.spazzate*0.04;}
       v-=q.falli*0.08+q.amm*0.25+q.esp*1.40;if(_vt16)v-=(q.sprechi|0)*0.5;/* [7.999.17] «gol clamorosamente sprecato»: prima valeva quanto un tiro fuori (-0,04) */
+      if(p.eroe&&S.bonus381)v+=S.bonus381;/* [PO-381] il piano del mister rispettato: +0,1/+0,2 (lo scrive LiveMatch dopo ogni scena giudicata; 0 col rosso __CPM_NO_PIANO381) */
       v=Math.max(4,Math.min((_v29&&(q.gol|0)>=4)?10:9.5,Math.round(v*10)/10));
       out.push({i:i,team:p.team,gk:!!p.gk,eroe:!!p.eroe,rl:p.rl||"",rep:r,nome:p.name||"",voto:v,
         gol:q.gol,assist:q.assist,tiri:q.tiri,inPorta:q.inPorta,passaggi:q.passaggi,passOk:q.passOk,

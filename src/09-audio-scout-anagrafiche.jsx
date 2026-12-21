@@ -877,6 +877,50 @@ function scoutActionMod(action,prof){
   if(prof.solid&&prof.solid.rx.test(s))return{mod:-0.05,cause:"🛡️ Hai attaccato il loro reparto più forte"};
   return{mod:0,cause:null};
 }
+/* [PO-381, scelta di Antonio 21/12 «Sì, falla»: IL PIANO DEL MISTER COME SFIDA DI PARTITA. Rosso window.__CPM_NO_PIANO381 = niente piano]
+   Prima della partita il mister da' UNA indicazione di gioco, ricavata dall'analisi dell'avversario (lo stesso profilo tattico seedato):
+   attacca la profondita', punta l'uomo, allarga e metti in mezzo, oppure palla a terra contro chi pressa alto. In partita conta solo
+   quando la scelta c'e' davvero (nella scena almeno una giocata del piano e almeno una che non lo e'): se scegli quella del piano lo
+   segui, altrimenti no. Se l'esito riesce o no non conta: il mister giudica la scelta. A fine partita:
+     · rispettato (almeno una seguita e non meno seguite che ignorate) → fiducia +2 (+3 da tre seguite), voto +0,1 (+0,2 da due);
+     · ignorato (nessuna seguita su almeno due occasioni) → fiducia −1;
+     · altrimenti nessun effetto; mai messo alla prova → nessun effetto, e il mister lo dice.
+   Il bonus sta sotto il compito del big match (fiducia +4, giro 965): con un compito attivo il piano non si da' (una consegna alla volta).
+   Solo partite di club (campionato, coppa, coppe europee); non provino ne' Nazionale. Funzioni pure, provate in test/logic. */
+const _noPiano381=()=>{try{return typeof window!=='undefined'&&!!window.__CPM_NO_PIANO381;}catch(_e){return false;}};
+const PIANI381={
+  profondita:{txt:"Attacca la profondità",parole:"Appena puoi, gioca dietro la loro linea: in profondità li facciamo male.",sfida:"Quando c'è, scegli la giocata in profondità",
+    rx:/filtrant|vertical|profondit|imbucat|lancio|dietro la linea|scatt|taglio|brucia|in velocit|attacca lo spazio|alle spalle|sprint/i},
+  uomo:{txt:"Punta l'uomo",parole:"Quando hai l'uomo davanti, puntalo: nell'uno contro uno soffrono.",sfida:"Quando c'è, scegli il dribbling",
+    rx:/dribbl|salta|punta|finta|1v1|uno contro uno|sterzat|elude|doppio passo|veronica|tunnel|sombrero|serpentin/i},
+  fasce:{txt:"Allarga e metti in mezzo",parole:"Andiamo sugli esterni e mettiamo palloni in area: lì dentro li battiamo.",sfida:"Quando c'è, scegli il cross",
+    rx:/cross|traversone|dal fondo|pennell|in mezzo|crossa|secondo palo|primo palo|allarga/i},
+  corto:{txt:"Palla a terra, gioco corto",parole:"Pressano alto: non buttarla. Uno-due, scarico, triangolo e li saltiamo.",sfida:"Quando c'è, scegli il passaggio corto",
+    rx:/uno-?due|triangol|scaric|appoggio|sponda|parete|corto|dai e vai|combina/i},
+};
+const PREMIO381={ok:2,ok3:3,ko:-1,voto1:0.1,voto2:0.2};
+const CONTESTI381=["career","cup","euro","euro_group","euro_ko"];
+function pianoMister381(prof,player,opp,context){try{if(_noPiano381()||!prof||!player)return null;
+  if(context&&CONTESTI381.indexOf(context)<0)return null;
+  const c=player.compito876;if(c&&!c.esito&&c.s===(player.season||1)&&c.w===(player.week||1)&&(!context||context==="career"))return null;/* una consegna alla volta */
+  const seme=Math.abs(hashStr((player.season||1)+"|"+(player.week||1)+"|"+((opp&&(opp.id||opp.n))||"x")+"|p381"));
+  const k=prof.defWeak&&prof.defWeak.key;let key=k==="through"?"profondita":k==="dribble"?"uomo":"fasce";
+  if(prof.solid&&prof.solid.key==="press"&&seme%2===0)key="corto";
+  return {key,...PIANI381[key]};}catch(_e){return null;}}
+function inLinea381(piano,label){return !!(piano&&piano.rx&&piano.rx.test(String(label||"")));}
+/* la scena mette alla prova il piano? (almeno una giocata del piano e almeno una che non lo e', fra quelle MOSTRATE) */
+function prova381(piano,actions){if(!piano||!Array.isArray(actions))return false;const n=actions.filter(a=>a&&inLinea381(piano,a.label)).length;return n>0&&n<actions.length;}
+/* il giudizio: log = [true se seguita, false se no] per ogni scena che lo metteva alla prova */
+function giudica381(log){const L=Array.isArray(log)?log:[];const n=L.length,s=L.filter(Boolean).length,i=n-s;
+  if(n===0)return {esito:"nonprovato",seguite:0,occasioni:0,dT:0,dV:0};
+  if(s>=1&&s>=i)return {esito:"rispettato",seguite:s,occasioni:n,dT:s>=3?PREMIO381.ok3:PREMIO381.ok,dV:s>=2?PREMIO381.voto2:PREMIO381.voto1};
+  if(s===0&&i>=2)return {esito:"ignorato",seguite:0,occasioni:n,dT:PREMIO381.ko,dV:0};
+  return {esito:"parziale",seguite:s,occasioni:n,dT:0,dV:0};}
+function testo381(piano,g){const t=(piano&&piano.txt)||"il piano";const v=(x)=>String(x.toFixed(1)).replace(".",",");
+  if(!g||g.esito==="nonprovato")return {titolo:"Piano del mister non messo alla prova",riga:`«${t}»: in partita non è capitata la giocata giusta. Nessun effetto.`};
+  if(g.esito==="rispettato")return {titolo:"Piano del mister rispettato",riga:`«${t}»: seguito ${g.seguite} ${g.seguite===1?"volta":"volte"} su ${g.occasioni}. Fiducia del mister +${g.dT}, voto +${v(g.dV)}.`};
+  if(g.esito==="ignorato")return {titolo:"Piano del mister ignorato",riga:`«${t}»: mai seguito in ${g.occasioni} occasioni. Fiducia del mister −${Math.abs(g.dT)}.`};
+  return {titolo:"Piano del mister seguito a metà",riga:`«${t}»: seguito ${g.seguite} ${g.seguite===1?"volta":"volte"} su ${g.occasioni}. Nessun effetto.`};}
 function generateLocalScoutReport(opponentClub,playerStats,recentMatches,player){
   const p=opponentClub.p||65;
   const name=opponentClub.n||"Avversario";
