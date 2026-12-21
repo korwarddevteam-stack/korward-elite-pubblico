@@ -362,6 +362,20 @@ sulla gradinata piu' alta). stadi-071 e stadi-70 verdi. Foto `angoli-chiusi-prim
 - **Foto:** `arbitro-rigore-prima-dopo.jpg` (rigore: pallone dal limite al dischetto), `arbitro-punizione-prima-dopo.jpg` (arbitro accanto
   alla barriera).
 
+## Stabilità (giro 1165 / PO-1391) — tre rossi della carriera erano del banco, non del gioco
+
+- **Misura:** toast-intervista-247 rosso anche su main (3a3ab311): nessun toast dopo l'intervista. La foto del controllo mostra la modale
+  «Dieci anni di te» (giro 1137, PO-447) aperta sopra tutto: il salvataggio di prova `save-190-s12-ovr93.json` (usato da 236 guardiani) e'
+  alla stagione 12 con `seasonClosedAt` 11, quindi il riassunto nasce all'avvio e la modale ferma la coda dei toast (regola giro 26).
+  Nel gioco e' giusto (un salvataggio vecchio la vede una volta); sul banco copriva ogni schermata.
+- **Correzione (src/18):** come «Bentornato» (giro 1138) la modale che appare da sola resta spenta sotto `?cpmtest=1` salvo
+  `__CPM_V447`; il riassunto nasce lo stesso e «Rivedi» dal Profilo funziona. `dieci-anni-447` accende `__CPM_V447` (verde, rosso esce 1).
+- **toast-256:** chiusa la modale, gli avvisi delle sfide da grande (PO-390, giro 1137) accodati all'avvio escono prima di quello del
+  caso; il controllo ora aspetta fino a 12 s l'avviso dell'investimento invece del primo toast che passa. Verde a 412 e 360, rosso visibile.
+- **intervista-231:** verde (club e Nazionale, i due rossi si vedono). toast-intervista-247 verde, rosso visibile.
+- **Ombre sul telefono (pezzo 24):** corsa Actions 50917489426 con memoria-938, fps-249, ombre-2112, volano-366, tunnel-285 tutti verdi:
+  nulla da alleggerire.
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
