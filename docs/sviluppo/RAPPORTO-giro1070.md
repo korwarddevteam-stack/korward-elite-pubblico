@@ -88,4 +88,7 @@ Guardiano `npm run memoria-1076`: scena autografi montata e smontata, agganci to
 Verde: 4 voci, 0 corpi vivi. Rosso: 4 voci, 4 corpi vivi. Ripassati volti-1073 (verde + rosso), mappa-unica, test logici 51/51.
 
 Nota sulla sonda: oltre la 3ª partita memoria-275 va lanciata con `CPM_CARRIERA1235=1` (i provini sono tre); il workflow lo fa da solo.
-La misura a 6 partite dopo la correzione è nella sezione seguente.
+**Dopo la correzione (Actions, corsa 50725233451, commit 9521961, stesse condizioni):** a agganci `__CPM` tolti alla 6ª partita
+heap dopo GC **302 MB** (prima 2.251), Object3D 13.852 (prima 163.332), scene **1** (prima 12), tele 44,4 Mpx (prima 289). memoria-938 **verde** (budget 400).
+È in linea col giro 1038 (319 MB dopo 6 partite). Con gli agganci accesi i numeri crescono ancora a ogni partita: è lo strumento di collaudo
+(già misurato nel giro 1038), non il gioco.
