@@ -11,7 +11,7 @@
    Uso: node parata-838.mjs   (CPM_FOTO=<cartella> salva le foto della regia; CPM_SOLO=verde|rosso|rossoC) */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 process.env.CPM_CHROME ||= '/opt/pw-browsers/chromium';
-const S = { primo: 0.22, quotaPrimo: 0.12, yaw: 0.5, corr: 0.6, clip: 5, mosse: 0.05, sopra: 0 };
+const S = { primo: 0.22, quotaPrimo: 0.16 /* [giro 1168] era 0,12: il primo piano di prima stava a 0,09-0,13, in mezzo al rumore; ora 0,20-0,23 */, yaw: 0.5, corr: 0.6, clip: 5, mosse: 0.05, sopra: 0 };
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const club = { id: 'mer', n: 'FC Merseyside', a: 'MER', p: 90, c: '#d0121b', c2: '#ffffff', nat: '🏴', lg: 'Lega A' };
 async function braccio(nome, flags, segno) {
@@ -74,7 +74,7 @@ function giudica(r) { if (!r.giudicato) return { A: ['non giudicato'], B: ['non 
   if (!r.C.ok) C.push(r.C.motivo); else if (r.C.davanti.length) C.push('maglie davanti alla scritta: ' + r.C.davanti.join(' · '));
   if (r.err.length) A.push('errori pagina: ' + r.err.slice(0, 2).join(' | '));
   return { A, B, C, m }; }
-const BR = { verde: [[], false], rosso: [['__CPM_NO_G838'], false], rossoC: [[], true] };
+const BR = { verde: [[], false], rosso: [['__CPM_NO_G838'], false], rossoC: [[], true], rossoA: [['__CPM_NO_G1168'], false] }; /* [giro 1168] rossoA: il primo piano di prima (eroe sopra 0,22 solo ~10% del ciclo) */
 const solo = process.env.CPM_SOLO; let ok = true;
 for (const [nome, [fl, sg]] of Object.entries(BR)) { if (solo && solo !== nome) continue;
   const r = await braccio(nome, fl, sg); const g = giudica(r);
