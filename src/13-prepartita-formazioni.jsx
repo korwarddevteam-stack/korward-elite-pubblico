@@ -979,7 +979,7 @@ function rosterRows(roster){
 }
 
 /* FORMATION VIEW */
-function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinue,onSkip,onBack=null,oppTactic,oppTacticLoading,homeKitCol,awayKitCol,competition=null,euroRound=null,contextLabel=null,rig257=null,rigLato257=null}){/* [giro 257] rig257: nome del rigorista (src/14 rigorista257) · rigLato257: "home"/"away", la squadra dell'eroe */
+function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinue,onSkip,onBack=null,oppTactic,oppTacticLoading,homeKitCol,awayKitCol,competition=null,euroRound=null,contextLabel=null,rig257=null,rigLato257=null,tinta1120=null}){/* [giro 1120] tinta1120: in Nazionale il colore della squadra per cui si gioca, per «Ingresso in campo» *//* [giro 257] rig257: nome del rigorista (src/14 rigorista257) · rigLato257: "home"/"away", la squadra dell'eroe */
   useEffect(()=>{
     const h=e=>{if(_scrive386(e))return;if(e.key==="Enter"||e.key===" "){e.preventDefault();onContinue();}};
     window.addEventListener("keydown",h);return()=>window.removeEventListener("keydown",h);
@@ -1134,7 +1134,7 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
       <Pannello team={awayTeam} rr={_awayNums} kit={awayKitCol}/>
       {_c24?(<div style={{display:"flex",gap:SP.sm}}>
         <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ onClick={onSkip} v="ghost" style={{flex:"0 0 auto"}}>Salta l'ingresso</Btn>
-        <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ onClick={onContinue} v="primary" size="lg" style={{flex:1}}>Ingresso in campo</Btn></div>):(<>
+        <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ tinta235={(typeof tinta1120==="string"&&tinta1120[0]==="#")?tinta1120:null} onClick={onContinue} v="primary" size="lg" style={{flex:1}}>Ingresso in campo</Btn></div>):(<>
       <Card style={{padding:`${SP.md}px ${SP.lg}px`}}>
         {/* [23/09 POC — collaudo PO «il modulo e' ridondante sotto»] il modulo e' gia' nella testata della formazione: qui resta il pressing */}
         {(oppTacticLoading||!oppTactic)?<Skeleton h={22}/>:(
@@ -1145,7 +1145,7 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
             </div>
           </div>)}
       </Card>
-      <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ onClick={onContinue} v="primary" size="lg" fw>Ingresso in campo</Btn>
+      <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ tinta235={(typeof tinta1120==="string"&&tinta1120[0]==="#")?tinta1120:null} onClick={onContinue} v="primary" size="lg" fw>Ingresso in campo</Btn>
       <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ onClick={onSkip} v="ghost" fw>Salta l'ingresso</Btn></>)}
     </div>);
   }
