@@ -1,3 +1,5 @@
+> Numero assegnato dal treno: giro 1153, PO-1379 (nel ramo provvisorio 1147, PO-1373: il 1147 è il medico).
+
 # Giro 1147 (PO-1373, numeri provvisori: li conferma il treno) · punizione-926
 
 Fonte: giro 1133 sez. D; runner (parte 0x, build 7.999.455): tutte le 6 scene del banco ✗ «battitore al calcio a 1,4-1,9 u dal pallone»
