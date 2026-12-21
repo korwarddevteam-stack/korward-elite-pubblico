@@ -1,3 +1,5 @@
+> Numero assegnato dal treno: giro 1146, PO-1372 (nel ramo provvisorio 1144, PO-1370: il 1144 è il soffitto dello spogliatoio).
+
 # Giro 1144 (PO-1370) · testo-grande-400: due difetti veri con testo grande
 
 Fonte: giro 1133 sez. D (runner, build 7.999.455: 4 difetti nuovi). Rifatto sul banco su 7.999.468: 2 restano.
