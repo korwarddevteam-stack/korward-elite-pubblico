@@ -186,6 +186,14 @@ Guardiano `npm run arbitro-2112` (riga MAPPA di src/12): verde gi131 (fallo tatt
 57 fotogrammi, arbitro a 3,6 u, braccio verso -x 0,99, nel quadro sopra il pannello 100%. Rosso: braccio 0 in entrambe. Rigiocati
 cartellino (verde) e fallo-1022 (verde). Foto `giro-hl2112/arbitro-prima-dopo.jpg`.
 
+## Pezzo 11 — il rigore si batte con l'area vuota
+
+- **Difetto misurato** (sonda area, gi5 e gi58, corpi accesi, fase di scelta, posizioni dei corpi): due avversari DENTRO l'area disegnata a 6 m dal dischetto, nessuno dei nostri vicino al limite (tutti a x <= 58).
+- **Correzione** (src/12, `_rig2112` accanto a `_ang2112`, rosso `__CPM_NO_G2112K`): sul rigore in partita (non sulla lotteria, non sul rigore contro) ogni corpo che non e' eroe ne' portiere ha un posto fuori dall'area disegnata (fronte a 81,2, lati oltre 29,65) e almeno a 9,5 m dal pallone vero; squadre alternate sul limite e nella lunetta, da noi due difensori a meta' campo e uno sulla trequarti, da loro uno resta alto. Alla prima lettura ognuno e' gia' al suo posto.
+- **Guardiano** `npm run rigore-posti-2112`: verde gi5/gi58 area 0, sul limite 15, distanza minima 10,6 e 9,3 · rosso area 2, sul limite 0, distanza 6,1-6,2. Riga MAPPA src/12.
+- Controlli vicini: `rigori-dischetto` verde col suo rosso, `mappa-unica` verde.
+- Foto `giro-hl2112/rigore-prima-dopo.jpg` (prima · dopo in scelta · dopo il gol).
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra

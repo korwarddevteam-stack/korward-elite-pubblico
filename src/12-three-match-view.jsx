@@ -10495,6 +10495,27 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               else{const c=CA[Math.min(ka++,CA.length-1)];M.m[j]={x:c[0],y:50+cs*c[1]};}}
             if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{window.__CPM_A2112={k:String(P.hlSitKey),n:Object.keys(M.m).length};}catch(_e){}}}
           return M.m[i]||null;};
+        /* [giro hl2112 pezzo 11, rosso __CPM_NO_G2112K] IL RIGORE SI BATTE CON L'AREA VUOTA. MISURATO (sonda area, gi5/58, teatro acceso, fase
+           di scelta, posizioni dei corpi): due avversari DENTRO l'area a 4-12 m dal dischetto e tutti i nostri a x <= 58, lontani dal limite.
+           Al rigore la regola vuole tutti fuori dall'area e a 9,15 m dal pallone: qui ognuno ha il suo posto sul limite (fronte dell'area fuori
+           dalla lunetta, e i due lati), squadre alternate; da noi due difensori a meta' campo e uno sulla trequarti, da loro uno resta alto
+           per il contropiede. Eroe (battitore) e portieri restano ai loro canali. */
+        const _rig2112=(i)=>{if(typeof window!=='undefined'&&window.__CPM_NO_G2112K)return null;
+          if(!isHL||P.hlDef||P.shootout||!(P.hlType==="penalty"||P.hlSetPiece==="penalty"||P.hlPattern==="PENALTY"))return null;
+          let M=sr.current._r2112;
+          if(!M||M.k!==P.hlSitKey){M=sr.current._r2112={k:P.hlSitKey,m:{}};
+            /* area DISEGNATA (giro 343): avanzamento >= 82,1 e |y-50| <= 29,65; fronte a 81,2, lati oltre 29,65, poi spinta a 9,5 m dal pallone vero */
+            const E=[[81.2,39.5],[81.2,60.5],[81.2,35.5],[81.2,64.5],[86,18.6],[86,81.4],[81.2,31],[81.2,69],[90.5,18.6],[90.5,81.4],[81.2,26.5],[81.2,73.5],[77.5,50],[78,43],[78,57]];
+            const _bx=ball.position.x,_bz=ball.position.z;
+            let ke=0,ka=0;
+            for(let j=0;j<all.length;j++){const q=all[j];if(!q||q.gk||(hero&&_players[j]&&_players[j].mesh===hero))continue;
+              if(j<10&&(j===1||j===2)){M.m[j]={x:52,y:j===1?38:62};continue;}
+              if(j<10&&j===3){M.m[j]={x:70,y:50};continue;}
+              if(j>=10&&ka++===0){M.m[j]={x:62,y:48};continue;}
+              const c=E[Math.min(ke++,E.length-1)];let wx=G2X(c[0]),wz=G2Z(c[1]);const dx=wx-_bx,dz=wz-_bz,dd=Math.hypot(dx,dz);
+              if(dd<9.5&&dd>0.01){wx=_bx+dx/dd*9.5;wz=_bz+dz/dd*9.5;}M.m[j]={x:wx+50,y:wz/0.68+50};}
+            if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{window.__CPM_R2112={k:String(P.hlSitKey),n:Object.keys(M.m).length};}catch(_e){}}}
+          return M.m[i]||null;};
         for(let i=0;i<_players.length;i++){
           const src=all[i];
           if(!src){_tg.push(null);continue;}
@@ -10700,6 +10721,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              limite), da noi due difensori a meta' campo, uno sulla trequarti, gli altri in area su primo palo, centro e secondo palo. Il
              battitore, l'eroe, i portieri e il marcatore nominato dal motore restano ai loro canali. */
           {const _a2112=_ang2112(i);if(_a2112){tx=_a2112.x;ty=_a2112.y;}}
+          {const _r2=_rig2112(i);if(_r2){tx=_r2.x;ty=_r2.y;}}
           {const _ob=_tgPool[_tgN]||(_tgPool[_tgN]={});_tgN++;_ob.x=tx;_ob.y=ty;_ob.gk=false;_ob.hm=_hm;_ob.li=_li;_ob.att=_li>=8;_ob.def=_li>=1&&_li<=4;_ob.mur72=!(typeof window!=='undefined'&&window.__CPM_NO_MURO72)&&!_hm&&_li>=1&&_li<=4&&(P.hlType==="freekick"||P.hlSetPiece==="freekick");/* [7.999.73 collaudo Codex 001 gi81 «muro a 9 metri» ma difensori sparsi] i quattro della barriera: esenti dalla repulsione FRA DI LORO */_ob.m706=_m706f;_ob.b592=_b592;_ob.a592=_a592;_ob.r592=_r592;_ob.c592=tx;_tg.push(_ob);}
         }
         // HL STAGING (#1/#3) — PRIMO POSIZIONAMENTO coerente: all'avvio di un highlight la scena deve MOSTRARE i giocatori
@@ -11169,7 +11191,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                stacco di scena), poi l'attesa attiva riparte da li' */
             {const M=sr.current._a2112,_a2112=(M&&M.k===P.hlSitKey&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112G))?M.m[i]:null;
               if(_a2112&&!(M.p||(M.p={}))[i]&&pp.mesh!==hero){M.p[i]=1;const _sx=G2X(_a2112.x),_sz=G2Z(_a2112.y);
-                if(_CPM_TEST)pp.mesh._w798='s2112';pp.mesh.position.x=_sx;pp.mesh.position.z=_sz;pp.mesh._ctx=_sx;pp.mesh._ctz=_sz;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx;pp.mesh._pz=_sz;pp.mesh._frz685=null;}}}
+                if(_CPM_TEST)pp.mesh._w798='s2112';pp.mesh.position.x=_sx;pp.mesh.position.z=_sz;pp.mesh._ctx=_sx;pp.mesh._ctz=_sz;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx;pp.mesh._pz=_sz;pp.mesh._frz685=null;}}
+            /* [giro hl2112 pezzo 11] rigore: alla prima lettura ognuno e' gia' sul limite dell'area */
+            {const M=sr.current._r2112,_r2=(M&&M.k===P.hlSitKey&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112K))?M.m[i]:null;
+              if(_r2&&!(M.p||(M.p={}))[i]&&pp.mesh!==hero){M.p[i]=1;const _sx=G2X(_r2.x),_sz=G2Z(_r2.y);
+                if(_CPM_TEST)pp.mesh._w798='s2112r';pp.mesh.position.x=_sx;pp.mesh.position.z=_sz;pp.mesh._ctx=_sx;pp.mesh._ctz=_sz;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx;pp.mesh._pz=_sz;pp.mesh._frz685=null;}}}
           if(pp.mesh._mIdx==null)pp.mesh._mIdx=i;/* [7.198.0 S5] indice stabile: da qui derivano punta/spunto/prontezza del singolo giocatore */
           const _i143=(_sw219&&_sw219[i]!=null)?_sw219[i]:i;/* [giro 17 PO-123] l'indice logico dietro questa mesh (lo scambio _sw219 mette in scena il difensore nominato) */
           /* [giro 17 PO-123/PO-143 «difensori che pressano». Rosso __CPM_NO_MARCA143] MISURATO (sonda pressing-143-flusso, teatro acceso): il motore

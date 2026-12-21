@@ -123,6 +123,7 @@
     "fallo-tattico-2112": "node fallo-tattico-2112.mjs",
     "rete-2112": "node rete-2112.mjs",
     "arbitro-2112": "node arbitro-2112.mjs",
+    "rigore-posti-2112": "node rigore-posti-2112.mjs",
     "portiere-410": "node portiere-410.mjs",
     "portiere-525": "node portiere-525.mjs",
     "portiere-702": "node portiere-702.mjs",
