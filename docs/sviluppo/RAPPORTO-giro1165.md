@@ -328,6 +328,40 @@ sulla gradinata piu' alta). stadi-071 e stadi-70 verdi. Foto `angoli-chiusi-prim
 - **Misura.** Guardiano `nebbia-2112`. Spalti più vicini nel quadro a 60,6 u: quota 0,33 (soglia ≥ 0,25). Porta a 48,3 u: 0,22 (soglia ≤ 0,45, resta leggibile come chiede FOG-1). Colore: luminanza 0,326, saturazione 0,11. Notte asciutta invariata (near 95). Il rosso dà quota 0 e il colore blu, ed esce 1. Costo nullo: cambiano solo due numeri e un colore.
 - **Foto.** `nebbia-prima-dopo.jpg` (highlight e vista larga). Nella vista larga di sera la curva lontana sfuma nel grigio: è voluto, perché è nebbia.
 
+## Pezzo 24 — sul telefono i giocatori hanno l'ombra, e di notte quella dei quattro riflettori
+
+- **Difetto misurato.** In un highlight a 412 px c'erano 766 maglie dei corpi, nessuna con castShadow: sul telefono le ombre vere dei corpi sono spente per costo. Nessun disco d'ombra: quello del 7.529 sta nella fabbrica CH38 e i corpi CGTrader nascono altrove. Da vicino l'eroe galleggiava sul prato, mentre il pallone l'ombra ce l'ha.
+- **Correzione (src/12, rosso `__CPM_NO_G2112W`).** Solo sul telefono, due InstancedMesh (`ombre2112`). La prima è un'ombra di contatto fra i piedi di ogni corpo visibile. La seconda è un'ombra a sagoma umana per ogni luce, dalla parte opposta: di notte una per ognuna delle quattro SpotLight dei riflettori (la stella d'ombra della TV), di giorno e al tramonto una dal sole. La lunghezza è 1,8 u diviso la tangente dell'elevazione della luce, fra 0,7 e 3,6 u: più lunga sembrava una stella nera. Quando il corpo salta, l'ombra si stringe. Sul PC restano le ombre vere. Testimone `__CPM_OMBRE2112`.
+- **Misura.** Guardiano `ombre-2112`, con camera ortografica a piombo sull'eroe e corpi nascosti, render con e senza ombre.
+  - Notte: 5 corpi, 5 ombre di contatto e 20 ombre lunghe; scurimento entro 0,4 u dai piedi 0,18-0,22; 4 bracci d'ombra fra 1 e 2 u.
+  - Giorno: 5 ombre di contatto e 5 ombre lunghe; scurimento 0,12.
+  - Il rosso dà 0 ed esce 1. tunnel-285 è verde: le ombre non sono superfici ferme.
+  - Costo: 2 chiamate di disegno e ~130 matrici per fotogramma.
+- **Foto.** `ombre-prima-dopo.jpg`.
+
+## Pezzo 25 — sui calci piazzati l'arbitro c'e'
+
+- **Misura** (`__CPM_VOLA366`, punizione gi13, 412 px, corpi accesi): in ogni highlight senza fallo l'arbitro stava a x -90, fuori dallo
+  stadio (regola 3DV-10 «non bloccare l'azione»). Punizione, rigore e corner si giocavano senza arbitro.
+- **Correzione** (src/12, ramo `else if(isHL)` dell'arbitro): sui piazzati d'attacco ha il posto vero, lontano dalla traiettoria.
+  Punizione: 6,5 u verso la porta e 5 u di lato dalla retta pallone-porta, dal lato della linea laterale (accanto alla barriera, fuori dal
+  cono del tiro). Rigore: fra dischetto e limite, 7 u di lato. Corner: sul limite dell'area dal lato opposto alla bandierina. Entra col
+  taglio di scena, poi passo d'uomo (6 u/s). Nelle altre scene resta fuori come prima. Testimone `__CPM_ARB2112`. Rosso `__CPM_NO_G2112X`.
+- **Costo:** nessuno (una posizione).
+
+## Pezzo 26 — il rigore si batte dal dischetto
+
+- **Misura** (`__CPM_PPOS`, rigori gi5/gi58): la scena metteva l'eroe sul dischetto (89, 51), ma un passo dell'inseguimento del gioco
+  fluido (intervallo di `playing` in src/15), gia' in coda prima che React rendesse la fase della scena, lo riportava sulla linea del
+  reparto col tetto della difesa: eroe e pallone a (82, 53,5), sul limite dell'area, a 16 m dalla porta, sotto «Rigore! Sul dischetto».
+- **Correzione** (src/15): se la scena ha gia' messo in posizione l'eroe (`stagedRef45`, regola 7.999.45) quel passo non lo riscrive.
+  Rosso `__CPM_NO_G2112Y`. Vale per ogni piazzato messo in scena dal battito (sul banco anche per la punizione: pallone 27 → 28).
+- **Guardiano** `npm run arbitro-piazzati-2112` (pezzi 25 e 26 insieme, righe MAPPA src/12|13 e src/15): punizione gi13 = arbitro sul
+  posto (< 1 u), in campo, >= 3 u di lato e davanti al pallone; rigori gi5/gi58 = eroe a x >= 87 e arbitro in campo >= 4 u di lato.
+  Verde 3/3 (lato 5,0 · eroe 89/88 · lato 6,3); rosso 0/3 (arbitro a -90, eroe a 82) ed esce 1. `rigore-posti-2112` verde.
+- **Foto:** `arbitro-rigore-prima-dopo.jpg` (rigore: pallone dal limite al dischetto), `arbitro-punizione-prima-dopo.jpg` (arbitro accanto
+  alla barriera).
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra

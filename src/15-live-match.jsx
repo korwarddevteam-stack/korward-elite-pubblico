@@ -3696,6 +3696,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const _chk196=(fase)=>{try{if(avviso209Ref.current)return 'avviso';/* [giro 209] sotto l'avviso non si controlla piu': decide il giocatore */const r=window.__CPM_PRONTI196();const c=att196Ref.current;
     if(r.pronti){if(c.t){try{cpmEv("attesa196",{ms:Date.now()-c.t,fase});}catch(_e){}}c.t=0;_att196(null);return 'pronti';}
     if(!c.t)c.t=Date.now();
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G1200B)&&!r.fallito&&(c.via1200||((r.pct||0)>=0.85&&Date.now()-c.t>(+window.__CPM_CAP1200||20000)))){try{if(!c.via1200){c.via1200=1;cpmEv("attesa196-via",{ms:Date.now()-c.t,fase,motivo:r.motivo,chi:r.chi});}}catch(_e){}c.t=0;_att196(null);return 'pronti';}/* [giro 1200 provvisorio] i modelli sono gia' arrivati (85-95%): oltre 20 s di «ultimi ritocchi» si parte comunque, mai un'attesa senza fine (rosso __CPM_NO_G1200B) */
     if(r.fallito||Date.now()-c.t>(+window.__CPM_CAP196||120000)){_vai2D196(r.fallito?'fallito':'tetto');return (avviso209Ref.current&&!(typeof window!=='undefined'&&window.__CPM_NO_G215))?'avviso':'2d';}/* [giro 215, rosso __CPM_NO_G215] aperto l'avviso (non il 2D) si risponde 'avviso': rispondendo '2d' la trattenuta dei corpi si toglieva e a meta' gara il cronometro correva sotto l'avviso (misurato 20'→22' in 4 s) */
     _att196(r);return 'attesa';}catch(_e){return 'attesa';}};
   useEffect(()=>{try{window.__CPM_2D196=false;window.__CPM_ATT196=false;window.__CPM_AVV209=null;}catch(_e){}return()=>{try{window.__CPM_ATT196=false;}catch(_e){}};},[]);
@@ -10694,6 +10695,13 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     const isMid=["CC","CEN","MED","MID","TC","Centrocampista","Mediano","Trequartista"].includes(pos);
     const iv=setInterval(()=>{
       setPPos(p=>{
+        /* [giro hl2112, pezzo 26 · Antonio 21/12 «credibili e realistici»] IL RIGORE SI BATTE DAL DISCHETTO. MISURATO (__CPM_PPOS, rigore
+           gi5/gi58, 412 px): la scena metteva l'eroe sul dischetto (89,51) ma un passo di questo inseguimento del gioco fluido, gia' in coda
+           prima che React rendesse la fase della scena, lo riportava sulla linea del reparto con il tetto della difesa: eroe e pallone a
+           (82, 53,5), cioe' sul limite dell'area, a 16 m dalla porta, sotto la scritta «Rigore! Sul dischetto». Stesso rischio per ogni
+           piazzato messo in scena dal battito. Ora, se la scena ha gia' messo in posizione l'eroe (stagedRef45, regola 7.999.45), questo
+           passo non lo riscrive. Rosso __CPM_NO_G2112Y. */
+        if(stagedRef45.current&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112Y))return p;
         const dt=driftTargetsRef.current;
         let nx,ny;
         if(dt){

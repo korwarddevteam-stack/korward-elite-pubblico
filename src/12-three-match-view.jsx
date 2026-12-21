@@ -4776,6 +4776,31 @@ function ThreeMatchView(props){
       const _bp=new THREE.Mesh(new THREE.PlaneGeometry(_GRL,_GRW),_bm);_bp.rotation.x=-Math.PI/2;_bp.position.y=0.02;_bp.name='bagnato2112';_bp.renderOrder=-1;scene.add(_bp);
       try{if(typeof window!=='undefined')window.__CPM_BAGNATO2112={meteo:wfx,luci:_nL,tod};}catch(_e){}
     }catch(_e2112u){}}
+    /* [giro hl2112 pezzo 24 — rosso __CPM_NO_G2112W] SUL TELEFONO I GIOCATORI NON AVEVANO OMBRA. Misurato in un highlight a 412 px:
+       766 maglie dei corpi, nessuna con castShadow (sul telefono le ombre vere dei corpi sono spente per costo) e nessun disco d'ombra
+       (il disco del 7.529 stava nella fabbrica dei corpi CH38, i corpi CGTrader nascono altrove): l'eroe da vicino galleggiava sul prato,
+       mentre il pallone l'ombra ce l'ha. Ora ogni corpo ha ombre finte a costo quasi nullo, TUTTE in una InstancedMesh (una chiamata di
+       disegno): un'ombra di contatto sotto i piedi e, per ogni luce che lo illumina, un'ombra allungata dalla parte opposta — di NOTTE
+       quattro ombre lunghe e leggere, una per riflettore (le SpotLight vere di torri o tetto), come in TV; di giorno e al tramonto una
+       sola, dal sole. La lunghezza viene dall'altezza della luce (1,8 u / tangente dell'elevazione, fra 0,7 e 3,6 u: piu' lunga pesava come una stella nera); quando il corpo salta
+       l'ombra si stringe. Sul PC le ombre vere restano e questo non c'e'. Testimone __CPM_OMBRE2112. */
+    const _omb2112=(()=>{if(isDesktop||(typeof window!=='undefined'&&window.__CPM_NO_G2112W))return null;try{
+      const lights=[];scene.updateMatrixWorld(true);const w=new THREE.Vector3();
+      if(tod==="night"){scene.traverse(o=>{if(lights.length<4&&o.isSpotLight){o.getWorldPosition(w);if(!lights.some(q=>q.distanceTo(w)<6))lights.push(w.clone());}});}
+      if(!lights.length)lights.push(sun.position.clone().multiplyScalar(10));/* il sole: lontano, quindi direzione fissa */
+      const night=tod==="night"&&lights.length>1;
+      const mk=(W,H,draw)=>{const c=document.createElement('canvas');c.width=W;c.height=H;draw(c.getContext('2d'),W,H);const t=new THREE.CanvasTexture(c);return t;};
+      /* ombra lunga: piu' scura al piede (v=0), sfuma verso la punta; bordo laterale morbido */
+      const tL=mk(64,128,(x,W,H)=>{for(let j=0;j<H;j++){const v=j/H,a=Math.pow(1-v,1.3)*0.9,hw=W*0.5*(0.32+0.68*Math.sin(Math.PI*Math.min(1,0.12+v*1.05)));/* sagoma: stretta ai piedi, larga alle spalle, si chiude sulla testa */
+        const g=x.createLinearGradient(W/2-hw,0,W/2+hw,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.5,`rgba(0,0,0,${a.toFixed(3)})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(W/2-hw,H-1-j,2*hw,1);}});
+      const tC=mk(64,64,(x)=>{const g=x.createRadialGradient(32,32,2,32,32,31);g.addColorStop(0,'rgba(0,0,0,0.9)');g.addColorStop(0.6,'rgba(0,0,0,0.4)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);});
+      const gL=new THREE.PlaneGeometry(1,1);gL.translate(0,0.5,0);gL.rotateX(-Math.PI/2);/* piede all'origine, punta verso -z locale ruotato poi */
+      const gC=new THREE.PlaneGeometry(1,1);gC.rotateX(-Math.PI/2);
+      const NA=26,nl=lights.length;
+      const mL=new THREE.InstancedMesh(gL,new THREE.MeshBasicMaterial({map:tL,transparent:true,depthWrite:false,opacity:night?0.3:0.55,toneMapped:false}),NA*nl);
+      const mC=new THREE.InstancedMesh(gC,new THREE.MeshBasicMaterial({map:tC,transparent:true,depthWrite:false,opacity:night?0.62:0.55,toneMapped:false}),NA);
+      for(const m of[mL,mC]){m.frustumCulled=false;m.renderOrder=1;m.count=0;m.name='ombre2112';scene.add(m);}
+      return {mL,mC,lights,nl,night,NA,o:new THREE.Object3D(),v:new THREE.Vector3(),v2:new THREE.Vector3()};}catch(_e){return null;}})();
     if(wfx==="storm"){flashLight=new THREE.PointLight(0xbfe4ff,0,420);flashLight.position.set(0,130,0);scene.add(flashLight);flashLight.userData.t=0;}
 
     // Sprint 3D-G2: Stadio vivo — arbitro, guardalinee, panchine
@@ -12645,7 +12670,28 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(!_F.on){refMesh.position.x=_vp.x+_ox*11;refMesh.position.z=_vp.z+_oz*11;_F.on=true;}
           _F.t+=aDt;let _dxF=_gx-refMesh.position.x,_dzF=_gz-refMesh.position.z;const _dlF=Math.hypot(_dxF,_dzF),_mxF=7*aDt;if(_dlF>_mxF){_dxF*=_mxF/_dlF;_dzF*=_mxF/_dlF;}
           refMesh.position.x+=_dxF;refMesh.position.z+=_dzF;if(_F.ta<0&&_dlF<0.5)_F.ta=_F.t;}
-        else if(isHL){sr.current._fis2112=null;refMesh.position.x+=(-90-refMesh.position.x)*Math.min(aDt*10,1);}
+        else if(isHL){sr.current._fis2112=null;
+          /* [giro hl2112, pezzo 25 · Antonio 21/12 «dettagli di qualita', credibili e realistici»] L'ARBITRO C'E' SUI CALCI PIAZZATI. MISURATO
+             (__CPM_VOLA366, punizione gi13, 412 px): in ogni highlight senza fallo l'arbitro stava a x -90, fuori dallo stadio (regola 3DV-10
+             «non bloccare l'azione»); su punizione, rigore e corner la scena era senza arbitro. Ora sui calci piazzati d'attacco ha il posto
+             vero, lontano dalla traiettoria: punizione = di lato alla barriera (8,5 u verso la porta, 5 u fuori dalla linea pallone-porta,
+             dal lato della linea laterale); rigore = fra dischetto e limite, 7 u di lato; corner = sul limite dell'area dal lato opposto
+             alla bandierina. Entra col taglio di scena (scatto se e' lontano), poi passo d'uomo. Nelle altre scene resta fuori come prima.
+             Rosso __CPM_NO_G2112X. */
+          let _ax=null,_az=0,_at='';
+          if(!P.hlDef&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112X)){const _ss=P.stagedSpot&&P.stagedSpot.current;
+            if(P.hlType==="penalty"||P.hlSetPiece==="penalty"||P.hlPattern==="PENALTY"){_ax=35.5;_az=7;_at='rigore';}
+            else if(_ss&&_ss.at==="corner"){_ax=31;_az=(_ss.y<50?1:-1)*15;_at='angolo';}
+            else if(P.hlType==="freekick"||P.hlSetPiece==="freekick"){let _A=sr.current._arb2112;
+              if(!_A||_A.k!==P.hlSitKey||!isResult){const _bx=ball.position.x,_bz=ball.position.z;let ux=48.6-_bx,uz=-_bz;const ul=Math.hypot(ux,uz)||1;ux/=ul;uz/=ul;
+                let nx=-uz,nz=ux;const _sg=(Math.abs(_bz)<0.5?1:Math.sign(_bz))*(nz>=0?1:-1);nx*=_sg;nz*=_sg;
+                _A=sr.current._arb2112={k:P.hlSitKey,x:_bx+ux*6.5+nx*5,z:_bz+uz*6.5+nz*5};}
+              _ax=Math.min(_A.x,44);_az=clamp(_A.z,-30,30);_at='punizione';}}
+          if(_ax!=null){let _dxA=_ax-refMesh.position.x,_dzA=_az-refMesh.position.z;const _dlA=Math.hypot(_dxA,_dzA);
+            if(_dlA>25){refMesh.position.x=_ax;refMesh.position.z=_az;}
+            else{const _mxA=6*aDt;if(_dlA>_mxA){_dxA*=_mxA/_dlA;_dzA*=_mxA/_dlA;}refMesh.position.x+=_dxA;refMesh.position.z+=_dzA;}
+            if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{window.__CPM_ARB2112={tipo:_at,tx:+_ax.toFixed(2),tz:+_az.toFixed(2),x:+refMesh.position.x.toFixed(2),z:+refMesh.position.z.toFixed(2),bx:+ball.position.x.toFixed(2),bz:+ball.position.z.toFixed(2)};}catch(_e){}}}
+          else refMesh.position.x+=(-90-refMesh.position.x)*Math.min(aDt*10,1);}
         else{
           /* [7.303.0 collaudo PO «l'arbitro durante la cronaca è una scheggia impazzita, riduci i movimenti»]
              il lato su cui si teneva era `bz>=0?1:-1`: bastava che il pallone sfiorasse la mediana perché il
@@ -16476,6 +16522,15 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             for(let i=0;i<wp.N;i++){P.set(arr[i*3],arr[i*3+1],arr[i*3+2]);const d=P.distanceTo(camera.position);P.project(camera);if(P.z<1&&Math.abs(P.x)<=1&&Math.abs(P.y)<=1&&d<25)nl++;}
             window.__CPM_VEL2112={meteo:wp.snow?'snow':'rain',M:v.M,inQuadro:n,lontane:nl};}catch(_e){}}}
       }
+      if(_omb2112&&glbAvatars){const O=_omb2112,o=O.o,v=O.v,v2=O.v2;let k=0,c=0,vis=0;
+        for(const a of glbAvatars){if(!a||!a.root||c>=O.NA)continue;let on=true;for(let x=a.root;x;x=x.parent)if(!x.visible){on=false;break;}if(!on)continue;
+          let fy=0;if(a._footL&&a._footR){a._footL.getWorldPosition(v);a._footR.getWorldPosition(v2);fy=Math.min(v.y,v2.y);v.add(v2).multiplyScalar(0.5);}else a.root.getWorldPosition(v);
+          const kz=Math.max(0,Math.min(1,1-(fy-0.12)/1.4));if(kz<=0.02)continue;vis++;
+          o.position.set(v.x,0.033,v.z);o.rotation.set(0,0,0);o.scale.set(0.95*kz,1,0.75*kz);o.updateMatrix();O.mC.setMatrixAt(c++,o.matrix);
+          for(const L of O.lights){const dx=v.x-L.x,dz=v.z-L.z,hd=Math.hypot(dx,dz)||1,el=Math.atan2(Math.max(L.y,1),hd);
+            const len=Math.min(3.6,Math.max(0.7,1.8/Math.tan(el)))*kz;o.position.set(v.x,0.031+0.0004*(k%4),v.z);o.rotation.set(0,Math.atan2(-dx,-dz),0);o.scale.set(0.75*kz,1,len);o.updateMatrix();O.mL.setMatrixAt(k++,o.matrix);}}
+        O.mC.count=c;O.mL.count=k;O.mC.instanceMatrix.needsUpdate=true;O.mL.instanceMatrix.needsUpdate=true;
+        if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_OMBRE2112={corpi:vis,contatto:c,lunghe:k,luci:O.nl,notte:O.night};}
       if(flashLight){
         if(flashLight.userData.t<=0&&Math.random()<0.004)flashLight.userData.t=0.2;
         if(flashLight.userData.t>0){flashLight.intensity=7;flashLight.userData.t-=dt;}else flashLight.intensity=0;
