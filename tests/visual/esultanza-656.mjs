@@ -33,7 +33,7 @@ async function braccio(rosso) {
 async function braccio1(rosso, solo) {
   const CASI1 = [solo];
   const page = await b.newPage({ viewport: { width: 412, height: 600 } }); await installCdnRoutes(page);
-  await page.addInitScript(([r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'day'; window.__CPM_G637W = {}; window.__CPM_G651W = {}; window.__CPM_G656W = {}; if (r) window.__CPM_NO_G656 = 1; }, [rosso]);
+  await page.addInitScript(([r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'day'; window.__CPM_G637W = {}; window.__CPM_G651W = {}; window.__CPM_G656W = {}; if (r) { window.__CPM_NO_G656 = 1; window.__CPM_NO_G2112A = 1; } }, [rosso]);/* [hl-credibili 21/12] il rosso e' il giro 651 intero: anche l'abbraccio di prima (col coro stretto attorno all'eroe la camera non frusta piu' all'uscita neanche senza dissolvenza: misurato picco 19-33 gradi/s) */
   const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 140)));
   await openMatch(page, port, { name: rosso ? 'Esulta656r' : 'Esulta656' }); await sleep(1400);
   await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 60000 }).catch(() => {});

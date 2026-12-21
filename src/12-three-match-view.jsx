@@ -383,6 +383,14 @@ const CHIAVI577={
     {u:0.35,o:{upperarm_l:{R:40,F:8},upperarm_r:{R:40,F:-8},lowerarm_l:{R:30,U:-10},lowerarm_r:{R:30,U:10}}},
     {u:1.00,o:{upperarm_l:{R:58,F:10},upperarm_r:{R:58,F:-10},lowerarm_l:{R:34,U:-18},lowerarm_r:{R:34,U:18},spine_02:{R:-4}}}]};
 const _festaComposta=()=>!(typeof window!=='undefined'&&window.__CPM_NO_FESTA_COMPOSTA);/* rosso: festa e passaggio di prima */
+/* [giro hl-credibili 21/12, numero dal treno · Antonio 21/12 «credibilita' degli highlights e scene 3D»] L'ABBRACCIO DEL CORO SI
+   CHIUDE DAVVERO. MISURATO (sonda misura-volti-esultanza, gol decisivo forzato, giorno/tramonto/notte, 412 px): i quattro del coro si
+   fermavano a 2,6 u dal marcatore e tenevano abbraccio577 (braccia tese avanti all'altezza delle spalle): sei-sette corpi a braccia tese
+   verso il vuoto, «zombie», e l'eroe faceva lo stesso. Ora ognuno prende un posto ATTORNO al marcatore (0,48 u, ai lati e dietro rispetto
+   alla camera: mai sulla linea camera-eroe, regola del 651), lo guarda e le mani vanno sulla sua schiena con l'IK dell'abbraccio dello
+   scambio di maglia (_abbraccio1025); il marcatore, abbracciato, alza le braccia al cielo. Rosso __CPM_NO_G2112A (tutto come prima). */
+const _g2112a=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2112A);
+const _POSTI2112=[1.75,-1.75,2.62,-2.62];/* radianti dalla direzione eroe->camera: +-100 e +-150 gradi (un po' dietro: la regia del 656 non vuole nessuno davanti all'eroe) */
 const EROE577=['aereo577','orecchie577','petto577','applauso577','pugni577'],COMPAGNI577=['abbraccio577','cinque577'];
 const _esu577=n=>!!n&&typeof n==='string'&&(n.slice(-3)==='577'||(n.slice(-3)==='868'&&_g868()));/* [giro 868] anche i gesti dello scambio di maglia */
 /* SCAMBIO868-INIZIO */
@@ -11389,7 +11397,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         //   che pone i giocatori di proposito). Gate-safe (posizioni off-ball fuori dalla firma golden).
         __w266c('P');
         if(!_readFreeze&&!_doSnap&&!P.ceremony&&!P.shootout){const _MINSEP=1.7;
-          const _skipSep=(m)=>!m||m.gk||m.mesh===passTargetMesh||(m.mesh._rcvT!=null&&m.mesh._rcvT>=0)||(m.mesh._failRunT!=null&&m.mesh._failRunT>=0)||m.mesh._carry526!=null||(sr.current._pkCol415&&m.mesh===sr.current._pkCol415.m)||(sr.current._sep585&&m.mesh===sr.current._sep585.m&&sr.current._sep585.k===P.hlSitKey&&sr.current._fatto585!==P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G585));/* [7.618.0] idem per la separazione *//* [giro 585] il difensore del tunnel resta piantato: la separazione dei corpi (1,7 u) lo spingeva di lato proprio davanti all'eroe *//* [7.523.0] il portatore non si sballotta *//* [6.45.0 RC] non spingere chi riceve (_rcvT) o corre a vuoto (_failRunT): animOne li congela di proposito → venivano sballottati a metà ricezione */
+          const _skipSep=(m)=>!m||m.gk||(celebT>=0&&m.mesh&&m.mesh._slot2112!=null&&_g2112a())/* [hl-credibili] chi abbraccia il marcatore sta al suo posto attorno a lui */||m.mesh===passTargetMesh||(m.mesh._rcvT!=null&&m.mesh._rcvT>=0)||(m.mesh._failRunT!=null&&m.mesh._failRunT>=0)||m.mesh._carry526!=null||(sr.current._pkCol415&&m.mesh===sr.current._pkCol415.m)||(sr.current._sep585&&m.mesh===sr.current._sep585.m&&sr.current._sep585.k===P.hlSitKey&&sr.current._fatto585!==P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G585));/* [7.618.0] idem per la separazione *//* [giro 585] il difensore del tunnel resta piantato: la separazione dei corpi (1,7 u) lo spingeva di lato proprio davanti all'eroe *//* [7.523.0] il portatore non si sballotta *//* [6.45.0 RC] non spingere chi riceve (_rcvT) o corre a vuoto (_failRunT): animOne li congela di proposito → venivano sballottati a metà ricezione */
           for(let i=0;i<_players.length;i++){const pi=_players[i];if(!pi||!pi.mesh||_skipSep(pi))continue;
             for(let j=i+1;j<_players.length;j++){const pj=_players[j];if(!pj||!pj.mesh||_skipSep(pj))continue;
               if(_tg[i]&&_tg[j]&&_tg[i].mur72&&_tg[j].mur72)continue;/* [7.999.73] barriera spalla a spalla */
@@ -13153,7 +13161,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           _PUGNO32=!!(_pl&&_pl.quiet);sr.current._g577=(_act&&_pl&&_esu577(_pl.gesto)&&!_scorer373&&!(typeof window!=='undefined'&&window.__CPM_NO_G577))?_pl.gesto:null;/* [giro 577] la clip fatta da noi chiesta dal piano */
           /* [giro 637 PO-820] L'ABBRACCIO CHIUDE L'ESULTANZA CORALE: passata meta' esultanza, con almeno due compagni arrivati accanto
              (entro 3,4 u, gli stessi che suonano l'abbraccio), anche l'eroe passa all'abbraccio. Rosso __CPM_NO_G637. */
-          if(sr.current._g577&&_pl&&_pl.coro&&_cu>=0.55&&((sr.current._arr637&&sr.current._arr637.k===_pl.key)?sr.current._arr637.n:0)>=2&&!(typeof window!=='undefined'&&window.__CPM_NO_G637))sr.current._g577='abbraccio577';sr.current._celLift371=(_act&&_pl&&_pl.clip==="lift"&&!_scorer373&&_cu<((_pl&&_pl.quiet)?0.70:0.94))?1:0;/* [7.373.0] col gol del compagno le braccia al cielo sono SUE: l'eroe corre a raggiungerlo *//* [7.372.0] la versione SOBRIA tiene le braccia al cielo per meno tempo: con una sola clip di gioia la differenza fra esultare e contenersi la fanno durata e immobilita', non l'assenza del gesto */
+          if(sr.current._g577&&_pl&&_pl.coro&&_cu>=0.55&&((sr.current._arr637&&sr.current._arr637.k===_pl.key)?sr.current._arr637.n:0)>=2&&!(typeof window!=='undefined'&&window.__CPM_NO_G637))sr.current._g577=_g2112a()?'cielo577':'abbraccio577';/* [hl-credibili] abbracciato dal coro, il marcatore alza le braccia al cielo: mai braccia tese nel vuoto */sr.current._celLift371=(_act&&_pl&&_pl.clip==="lift"&&!_scorer373&&_cu<((_pl&&_pl.quiet)?0.70:0.94))?1:0;/* [7.373.0] col gol del compagno le braccia al cielo sono SUE: l'eroe corre a raggiungerlo *//* [7.372.0] la versione SOBRIA tiene le braccia al cielo per meno tempo: con una sola clip di gioia la differenza fra esultare e contenersi la fanno durata e immobilita', non l'assenza del gesto */
           /* (b) CORSA verso la curva / i compagni / la bandierina. Il bersaglio resta DENTRO il campo e
                  lontano dai pali: una corsa non deve mai finire dentro la porta (§11). */
           let _tgt152=null;
@@ -13230,7 +13238,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(_coro637&&(!sr.current._coro637||sr.current._coro637.k!==_pl.key)){const _L=[];
             sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||src.team!=="home"||src.gk||!pp.mesh||pp.mesh===hero)return;
               const _d=Math.hypot(hero.position.x-pp.mesh.position.x,hero.position.z-pp.mesh.position.z);if(_d<=40)_L.push([_d,pp.mesh]);});
-            _L.sort((a,b)=>a[0]-b[0]);sr.current._coro637={k:_pl.key,run:_L.slice(0,4).map(x=>x[1])};sr.current._arr637={k:_pl.key,n:0};}
+            _L.sort((a,b)=>a[0]-b[0]);sr.current._coro637={k:_pl.key,run:_L.slice(0,4).map(x=>x[1])};sr.current._arr637={k:_pl.key,n:0};
+            if(_g2112a()){const _a0=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z),_lib=_POSTI2112.map(x=>_a0+x);/* [hl-credibili] i posti dell'abbraccio, assegnati una volta: al piu' vicino quello piu' vicino alla sua direzione d'arrivo */
+              sr.current._coro637.run.forEach(m=>{m._w2112=0;const _am=Math.atan2(m.position.x-hero.position.x,m.position.z-hero.position.z);let _bi=0,_bd=9;_lib.forEach((a,i)=>{if(a==null)return;const _dd=Math.abs(((a-_am+Math.PI*3)%(Math.PI*2))-Math.PI);if(_dd<_bd){_bd=_dd;_bi=i;}});m._slot2112=_lib[_bi];m._slotI2112=_bi;_lib[_bi]=null;});}}
           if(_coro637&&sr.current._arr637)sr.current._arr637.n=0;
           if(_act&&_pl&&_pl.heat>=1){
             sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];
@@ -13249,12 +13259,21 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 _m._cel577=(_cu<0.95&&celebT>=_cdel+0.3&&_m._v577<1.5&&(_vic||_fermati577))?(_vic?(_cr637===1?'abbraccio577':COMPAGNI577[_kk%2]):['cinque577','applauso577'][_kk%2]):null;/* [giro 637] chi arriva nel coro abbraccia */
                 if(typeof window!=='undefined'&&window.__CPM_G577D){const D=window.__CPM_G577D;D.n=(D.n|0)+1;D.min=Math.min(D.min==null?1e9:D.min,_d);if(_fermati577){D.f=(D.f|0)+1;D.vmin=Math.min(D.vmin==null?1e9:D.vmin,_m._v577);}if(_m._cel577)D.g=(D.g|0)+1;}}
               if(_fermati577){const _m=pp.mesh;if(!_m._stop577)_m._stop577=[_m.position.x+(hero.position.x-_m.position.x)*0.12,_m.position.z+(hero.position.z-_m.position.z)*0.12];_m._celT371=1;animOne(_m,_m._stop577[0],_m._stop577[1],aDt,ak,hero.position.x,hero.position.z);return;}/* rallenta sul posto, guardando il marcatore */
-              if(_d<3)return;
+              const _h2112=_g2112a()&&_cr637===1&&pp.mesh._slot2112!=null;/* [hl-credibili] chi abbraccia arriva fino al suo posto */
+              if(_d<3&&!_h2112)return;
               const _start=_cr637===1?(_cdel+0.12+_d*0.012):(_cdel+0.12+_d*0.035);/* scaglionamento per distanza · [giro 637] i quattro del coro partono quasi subito */
               if(celebT<_start||_cu>=0.95)return;
               const _k=Math.max(0,(_d-2.6))/Math.max(0.1,_d);/* si fermano ATTORNO, non dentro il marcatore */
-              const _tx=pp.mesh.position.x+_dx*_k,_tz=pp.mesh.position.z+_dz*_k;
-              pp.mesh._celT371=1;animOne(pp.mesh,_tx,_tz,aDt,ak,_tx,_tz);});}
+              let _tx=pp.mesh.position.x+_dx*_k,_tz=pp.mesh.position.z+_dz*_k;
+              if(_h2112){const _a0=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z),_sa=_a0+_POSTI2112[pp.mesh._slotI2112|0];/* il posto segue la camera di oggi: la regia si muove con l'esultanza e nessuno deve finirle davanti */_tx=hero.position.x+0.48*Math.sin(_sa);_tz=hero.position.z+0.48*Math.cos(_sa);
+                {const _vx=Math.sin(_a0),_vz=Math.cos(_a0),_rx=pp.mesh.position.x-hero.position.x,_rz=pp.mesh.position.z-hero.position.z,_al=_rx*_vx+_rz*_vz,_lt=_rx*_vz-_rz*_vx,_sl=Math.sign(Math.sin(_POSTI2112[pp.mesh._slotI2112|0]))||1;
+                  if(_al>0.3&&Math.abs(_lt)<1.1&&_d>0.9){_tx=hero.position.x+_vz*_sl*1.4-_vx*0.3;_tz=hero.position.z-_vx*_sl*1.4-_vz*0.3;}}/* chi arriva dal lato della camera gira attorno, non passa davanti all'eroe */}
+              pp.mesh._celT371=1;animOne(pp.mesh,_tx,_tz,aDt,ak,_h2112?hero.position.x:_tx,_h2112?hero.position.z:_tz);
+              if(_h2112){const _m=pp.mesh;{const _ex=_tx-_m.position.x,_ez=_tz-_m.position.z,_el=Math.hypot(_ex,_ez);if(_el<1.6){const _st=Math.min(_el,2.4*aDt);if(_el>1e-4){_m.position.x+=_ex/_el*_st;_m.position.z+=_ez/_el*_st;}_m._vx=0;_m._vz=0;}}/* ultimo metro e mezzo: al passo, dritto al posto (il modello a inerzia lo mancava di 0,3 u o lo superava) */
+                const _d2=Math.hypot(hero.position.x-_m.position.x,hero.position.z-_m.position.z);
+                if(_d2<1.4){const _ry=Math.atan2(hero.position.x-_m.position.x,hero.position.z-_m.position.z),_da=((_ry-_m.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;_m.rotation.y+=_da*Math.min(1,aDt*7);
+                  try{const _av=(glbAvatars||[]).find(a=>a&&a.proc===_m);if(_av&&_av.root)_av.root.rotation.y=_m.rotation.y;}catch(_e2112){}}
+                const _wt=(_d2<0.85&&(_m._v577==null||_m._v577<2.2)&&_cu<0.9)?1:0;_m._w2112=(_m._w2112||0)+(_wt-(_m._w2112||0))*Math.min(1,aDt*(_wt?3.5:2.5));}});}
           /* [giro 651 PO-824] l'esultanza corale DICHIARA alla regia chi forma l'abbraccio (i quattro del coro) e da quanto e' attiva:
              la camera (posizione prima del lerp, sguardo prima dell'arbitro d'inerzia) stringe su eroe e abbraccio. Rosso __CPM_NO_G651. */
           if(_coro637&&sr.current._coro637&&sr.current._coro637.k===_pl.key){const _c651=sr.current._c651||(sr.current._c651={k:null,t:0});if(_c651.k!==_pl.key){_c651.k=_pl.key;_c651.t=0;}_c651.t+=aDt;sr.current._cel651={k:_pl.key,t:_c651.t,cu:_cu,run:sr.current._coro637.run};}
@@ -13262,10 +13281,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(!W.e||W.e.k!==_pl.key)W.e={k:_pl.key,id:_pl.id,dur:_cdur,coro:!!_pl.coro,arr:0,t:0,dmin:1e9};const e=W.e;e.t+=aDt;
             const _n=(sr.current._arr637&&sr.current._arr637.k===_pl.key)?sr.current._arr637.n:0;
             let _c=0,_dm=1e9;sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||src.team!=="home"||src.gk||!pp.mesh||pp.mesh===hero)return;const _d=Math.hypot(hero.position.x-pp.mesh.position.x,hero.position.z-pp.mesh.position.z);if(_d<3.4)_c++;if(_d<_dm)_dm=_d;});
-            e.arr=Math.max(e.arr,_c,_n);if(_c>=2&&e.tA==null)e.tA=+(_cu).toFixed(2);if(_n>=2&&e.tN==null)e.tN=+(_cu).toFixed(2);if(sr.current._g577==='abbraccio577')e.abb=(e.abb|0)+1;if(_cu>=0.55){e.l55=(e.l55|0)+(sr.current._celLift371===1?1:0);e.v55=Math.max(e.v55||0,+(sr.current._cv152||0).toFixed(2));}e.dmin=Math.min(e.dmin,_dm);}catch(_e637){}}
+            e.arr=Math.max(e.arr,_c,_n);if(_c>=2&&e.tA==null)e.tA=+(_cu).toFixed(2);if(_n>=2&&e.tN==null)e.tN=+(_cu).toFixed(2);if(sr.current._g577==='abbraccio577'||(sr.current._g577==='cielo577'&&_g2112a()))e.abb=(e.abb|0)+1;/* [hl-credibili] abbracciato dal coro chiude a braccia al cielo */if(_cu>=0.55){e.l55=(e.l55|0)+(sr.current._celLift371===1?1:0);e.v55=Math.max(e.v55||0,+(sr.current._cv152||0).toFixed(2));}e.dmin=Math.min(e.dmin,_dm);}catch(_e637){}}
           if(_cu>=1&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{window.__CPM_CELDONE84=1;}catch(_e84){}}/* [7.384.0] il gioco DICHIARA la fine dell'esultanza: una sonda che aspetta a orologio non sa quanto tempo-scena abbia comprato */
           if(_cu>=1){celebT=-1;hero.position.y=0;sr.current._celPlan393=null;sr.current._pv152=null;sr.current._cv152=0;hero._aL.rotation.x=0;hero._aR.rotation.x=0;hero._aL.rotation.z=0;hero._aR.rotation.z=0;sr.current._celLift371=0;
-            sr.current.players.forEach(pp=>{if(pp.mesh){pp.mesh._celT371=0;pp.mesh._cel577=null;pp.mesh._stop577=null;}});sr.current._g577=null;}// [6.76.0 LMV-A4] assegnamenti assoluti → cleanup esplicito
+            sr.current.players.forEach(pp=>{if(pp.mesh){pp.mesh._celT371=0;pp.mesh._cel577=null;pp.mesh._stop577=null;pp.mesh._slot2112=null;}});sr.current._g577=null;}// [6.76.0 LMV-A4] assegnamenti assoluti → cleanup esplicito
           if(!_h342)actType=null;/* [giro 342] col colpo di testa vivo il gesto non si spegne: MISURATO col solo cronometro trattenuto, l'esultanza azzerava
              comunque il gesto a ogni fotogramma e l'eroe restava appeso a mezz'aria 0,4 s, poi cadeva di colpo (28 u/s) */}
         // 5.49.23: CERIMONIA TROFEO sul campo — eroe alza il trofeo, coriandoli su tutto il campo, fuochi d'artificio, compagni in festa
@@ -16759,7 +16778,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                _e.n++;if(_e.gesti.length<8)_e.gesti.push(String(_want));
                const _t582=String(actType||'-');if(_e.tipi[_e.tipi.length-1]!==_t582)_e.tipi.push(_t582);
              }catch(_e582){}}
-             if(_ai===0&&_want&&_want!=='lift'&&!(sr.current._porgeE&&_want===sr.current._porgeE)&&!(sr.current._g868&&_want===sr.current._g868)/* [giro 868] stretta, scambio, abbraccio: tre gesti in una scena */&&!(_want==='abbraccio577'&&sr.current._g577==='abbraccio577'&&!(typeof window!=='undefined'&&window.__CPM_NO_G637))/* [giro 637] l'abbraccio corale segue il gesto d'esultanza nella stessa scena */&&!(_cad8&&_want===_cad8&&!(typeof window!=='undefined'&&window.__CPM_NO_G664))/* [giro 664 PO-848] la caduta e' UNA azione in tre clip (inciampo, a terra, rialzarsi): misurato, la guardia «un gesto per azione» scartava «a terra» e «rialzarsi» e a 1,45 s l'eroe tornava in piedi sulla posa ferma. Rosso __CPM_NO_G664 */&&_a._gKey396===_gk396&&_a._gName!==_want)_want=null;
+             if(_ai===0&&_want&&_want!=='lift'&&!(sr.current._porgeE&&_want===sr.current._porgeE)&&!(sr.current._g868&&_want===sr.current._g868)/* [giro 868] stretta, scambio, abbraccio: tre gesti in una scena */&&!(_want==='abbraccio577'&&sr.current._g577==='abbraccio577'&&!(typeof window!=='undefined'&&window.__CPM_NO_G637))&&!(_want==='cielo577'&&sr.current._g577==='cielo577'&&sr.current._celPlan393&&_g2112a())/* [hl-credibili] abbracciato dal coro: braccia al cielo, secondo gesto della stessa esultanza *//* [giro 637] l'abbraccio corale segue il gesto d'esultanza nella stessa scena */&&!(_cad8&&_want===_cad8&&!(typeof window!=='undefined'&&window.__CPM_NO_G664))/* [giro 664 PO-848] la caduta e' UNA azione in tre clip (inciampo, a terra, rialzarsi): misurato, la guardia «un gesto per azione» scartava «a terra» e «rialzarsi» e a 1,45 s l'eroe tornava in piedi sulla posa ferma. Rosso __CPM_NO_G664 */&&_a._gKey396===_gk396&&_a._gName!==_want)_want=null;
              if(_ai===0&&_want&&_a._gName!==_want)_a._gKey396=_gk396;}/* [7.247.0 gi33 «sembra uno zombie che vola»] una clip BREVE finita (kick 0.54s) restava CLAMPATA sull'ultimo frame per il resto della finestra actType (fino a 1.2s) mentre il corpo continuava a muoversi = statua che plana. A clip conclusa il gesto si rilascia (fade 0.22s) e la locomozione riprende; la scivolata (tackle, riscalata 1.75x per riempire la finestra) tiene la sua posa */
             /* [7.372.0] CONTATORE STICKY del gesto d'esultanza (test-only). Campionare __CPM_GST da
                node non basta: GLB-ON headless gira a ~0,3 fps e una celebrazione da 2,2s di tempo-scena
@@ -17093,6 +17112,13 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                 W.manoSopraTesta=Math.max(W.manoSopraTesta||-9,hp?+(v.a.y-hp.y).toFixed(2):-9);W.cartaVista=(W.cartaVista|0)+1;W.colore=_c9.col;{const _ca9=glbAvatars.find(a=>a&&_c9.m&&a.proc===_c9.m);W.colpevoleDisegnato=_ca9?(_ca9.root.visible?1:0):-1;W.colpVis=(W.colpVis|0)+(_ca9&&_ca9.root.visible?1:0);}W.ossa=[B.u.name,B.l.name,B.h.name];B.u.getWorldPosition(v.b);B.l.getWorldPosition(v.d);W.omeroSu=+(v.d.clone().sub(v.b).normalize().y).toFixed(2);W.spalla=hp?+(v.b.y-hp.y).toFixed(2):null;W.lung=+v.d.distanceTo(v.b).toFixed(3);}catch(_eW){}}}
             else _cm.visible=false;}catch(_e9){_cm.visible=false;}}
           else _cm.visible=false;}}
+        /* [hl-credibili] LE MANI DEL CORO SULLA SCHIENA DEL MARCATORE, dopo clip e postura (come l'abbraccio dello scambio): si disfa in
+           testa e si riscrive a ogni fotogramma col peso _w2112 (rampa d'arrivo e di congedo). */
+        if(sr.current._coro637&&sr.current._coro637.run){try{const _on2112=_g2112a();const _hA=(glbAvatars||[]).find(a=>a&&a.proc===hero),_rh=_hA&&(_hA.visualRoot||_hA.root);let _n2112=0;
+          sr.current._coro637.run.forEach(m=>{if(!m)return;if(_on2112&&celebT>=0&&m._slot2112!=null){const _qx=m.position.x-hero.position.x,_qz=m.position.z-hero.position.z,_ql=Math.hypot(_qx,_qz);if(_ql<0.44&&_ql>1e-4){m.position.x=hero.position.x+_qx/_ql*0.44;m.position.z=hero.position.z+_qz/_ql*0.44;{const a0=(glbAvatars||[]).find(x=>x&&x.proc===m);if(a0&&a0.root){a0.root.position.x=m.position.x;a0.root.position.z=m.position.z;}}}}/* mai dentro il marcatore, anche se e' lui a muoversi */const a=(glbAvatars||[]).find(x=>x&&x.proc===m),r=a&&(a.visualRoot||a.root);if(!r)return;
+            if(m._ik2112){_dis1025(r);m._ik2112=0;}const w=(celebT>=0&&_on2112)?(m._w2112||0):0;if(w>0.02&&_rh&&r.visible!==false){m._ik2112=_abbraccio1025(r,_rh,Math.min(1,w),0,m.rotation.y)||0;if(m._ik2112)_n2112++;}});
+          if(celebT>=0&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&window.__CPM_G2112){const W=window.__CPM_G2112;W.f=(W.f|0)+1;W.ik=Math.max(W.ik|0,_n2112);if(_n2112>=2)W.f2=(W.f2|0)+1;{let _c07=0;sr.current._coro637.run.forEach(m=>{if(m&&Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z)<0.7)_c07++;});if(_c07>=2)W.v2=(W.v2|0)+1;}/* testimone in entrambi i bracci: fotogrammi con due compagni stretti attorno al marcatore */
+            const _ds=sr.current._coro637.run.map(m=>m?Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z):99);W.dmin=Math.min(W.dmin==null?99:W.dmin,..._ds);if(W.f%8===0){(W.h=W.h||[]).push([+celebT.toFixed(2),..._ds.map(x=>+x.toFixed(2)),...sr.current._coro637.run.map(m=>m?+(m._w2112||0).toFixed(2):0)]);}}}catch(_e2112){}}
         /* [giro 874] LA PRESA DELLA STRETTA DI MANO, dopo che tutti i corpi hanno avuto clip e postura (le due mani si cercano nello stesso
            fotogramma). Il testimone legge le ossa dei due corpi disegnati, anche col rosso. */
         /* [scambio vero] LE MAGLIE IN MANO, dopo clip e postura: ognuna ha il bordo alto fra le due mani di chi la tiene; fra passa0 e passa1
