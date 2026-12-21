@@ -100,7 +100,7 @@ export async function scenaIntro(browser, port, vp, rosso, tag) {
   } catch (e) { S.push({ errore: 'intro: ' + String(e.message || e).slice(0, 140) }); }
   await page._ctx.close(); return S.map(x => ({ scena: 'intro', ...x }));
 }
-export async function scenaPresentazione(browser, port, vp, rosso, tag) {
+export async function scenaPresentazione(browser, port, vp, rosso, tag, nk = 3) {/* [giro 1197] nk = momenti misurati (serata-261 ne chiede 9: la nuca oscilla col respiro, 3 momenti davano verde o rosso a caso) */
   const page = await pagina(browser, vp, rosso, SAVE); const S = [];
   try {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'domcontentloaded', timeout: 90000 });
@@ -110,7 +110,7 @@ export async function scenaPresentazione(browser, port, vp, rosso, tag) {
     try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
     await page.evaluate(() => window.__CPM_CAREER.apriPresentazione(1));
     await page.waitForFunction(() => window.__CPM_PRES142 && window.__CPM_PRES142.men && window.__CPM_PRES142.men.length >= 2, null, { timeout: 60000 }); await sleep(2500);
-    for (let k = 0; k < 3; k++) { const r = await page.evaluate(() => { const P = window.__CPM_PRES142; return P.men.map((m, i) => ({ chi: i === P.HERO ? 'eroe' : 'm' + i, ...window.__misura146(m) })); });
+    for (let k = 0; k < nk; k++) { const r = await page.evaluate(() => { const P = window.__CPM_PRES142; return P.men.map((m, i) => ({ chi: i === P.HERO ? 'eroe' : 'm' + i, ...window.__misura146(m) })); });
       S.push(...r.map(x => ({ ...x, fase: 'pres' + k }))); if (k === 0) { await foto(page, `${tag}-presentazione`); await provino(page, 'window.__CPM_PRES142.men[window.__CPM_PRES142.HERO]', `${tag}-presentazione`); } await sleep(1200); }
   } catch (e) { S.push({ errore: 'presentazione: ' + String(e.message || e).slice(0, 140) }); }
   await page._ctx.close(); return S.map(x => ({ scena: 'presentazione', ...x }));

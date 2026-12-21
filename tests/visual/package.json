@@ -822,6 +822,7 @@
     "presentazione-200": "node presentazione-200.mjs",
     "presentazione-225": "node presentazione-225.mjs",
     "serata-261": "node serata-261.mjs",
+    "collo-1197": "node collo-1197.mjs",
     "braccio-908": "node braccio-908.mjs",
     "serata-314": "node serata-314.mjs",
     "ex-club-1017": "node ex-club-1017.mjs && (CPM_NO_G1017=1 node ex-club-1017.mjs; test $? -ne 0)",
