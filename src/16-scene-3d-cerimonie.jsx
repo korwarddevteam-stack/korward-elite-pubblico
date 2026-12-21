@@ -872,7 +872,7 @@ function InterviewStage3D({avatarId=0,club=null,ctx="win",seed=7,jName=null,senz
     raf=requestAnimationFrame(tick);
     return()=>{disposed=true;if(raf)cancelAnimationFrame(raf);
       try{_glbRoots.forEach(r=>{try{scene.remove(r);}catch(_e){}});/* geometrie GLB condivise con _glbCache → fuori dalla scena PRIMA del dispose */
-        scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.map)m.map.dispose();m.dispose();});}});renderer.dispose();host.removeChild(renderer.domElement);}catch(_e){}};
+        scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.map)m.map.dispose();m.dispose();});}});renderer.dispose();chiudiContestoMF(renderer);host.removeChild(renderer.domElement);}catch(_e){}};
   },[]);
   /* [7.302.0] host OPACO (come PresentationStage3D): se il canvas manca o è più corto, l'area resta
      scura invece di lasciar vedere la pagina sotto. */
@@ -1375,6 +1375,13 @@ function _maschera240(){try{const T=THREE;if(!_MASC240.u.value){const t=new T.Da
    contesto WebGL → tela → ascoltatori della tela → scena della partita finita (misurato con l'istantanea dell'heap: 2 scene, 3 renderer,
    corpi animati 869→1846 all'avvio della seconda partita). Stessa classe dei due trattenitori del giro 53 (_glbCache, _kitTexCache).
    Allo smontaggio la texture si libera: il suo 'dispose' toglie l'ascoltatore; l'immagine resta e il renderer successivo la ricarica al primo uso. */
+/* [molte partite · numero dal treno] UNA SCENA FUORI PARTITA CHIUSA SPEGNE ANCHE IL SUO CONTESTO 3D. renderer.dispose() libera geometrie e
+   programmi ma NON il contesto WebGL (nota 5.69.3): misurato con la sonda tests/visual/misura-scene-memoria.mjs (15 scene montate e smontate
+   due volte, GC forzato) i contesti ATTIVI crescevano di uno a ogni spogliatoio, ufficio, infermeria, firma, galà, intervista, parata,
+   ritiro, autografi, bordo campo, impegno e presentazione: 2 -> 16, e il browser avvisava «Too many active WebGL contexts» e spegneva il
+   PIU' VECCHIO (che puo' essere quello della scena in corso o delle teste). Pullman, aereo e sorteggio lo facevano gia'. La perdita forzata
+   parte nel compito DOPO lo smontaggio (giro 219: dentro il tocco costava fino a 1,2 s). Guardiano npm run contesti-mf, rosso __CPM_NO_GMF1. */
+function chiudiContestoMF(r){try{if(!r||(typeof window!=='undefined'&&window.__CPM_NO_GMF1))return false;setTimeout(()=>{try{if(r.forceContextLoss)r.forceContextLoss();}catch(_e){}},0);return true;}catch(_e){return false;}}
 function _rilascia276(){try{if(typeof window!=='undefined'&&window.__CPM_NO_G276)return 0;const t=_MASC240.u.value;if(t&&t.isTexture){t.dispose();return 1;}return 0;}catch(_e){return 0;}}
 const _g414=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G414);
 function _pelle225(av,hex,lineare0,resa,uscitaLin,esp,k433){try{if(!av||!hex||typeof THREE==='undefined')return 0;const T=THREE,n=parseInt(hex,16),tg=[(n>>16)&255,(n>>8)&255,n&255],auto240=lineare0==='auto';
@@ -3947,7 +3954,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
     return()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();
         if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
-      try{renderer.dispose();}catch(_e){}
+      try{renderer.dispose();chiudiContestoMF(renderer);}catch(_e){}
       try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}};
   },[]);
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden",background:"#050810"}}/>;
@@ -4906,7 +4913,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
     window.addEventListener('resize',onR);
     return()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
-      try{renderer.dispose();}catch(_e){}
+      try{renderer.dispose();chiudiContestoMF(renderer);}catch(_e){}
       try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}};
   },[]);
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden",background:"#070a16"}}/>;
@@ -5334,7 +5341,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
     window.addEventListener('resize',onRs);
     return ()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',onRs);_vivoG.morto=true;_tint948.forEach(x=>{try{x.dispose();}catch(_e){}});
       try{_glbRootsG.forEach(r=>{try{scene.remove(r);}catch(_e){}});
-        scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.map)m.map.dispose();m.dispose();});}});renderer.dispose();host.removeChild(renderer.domElement);}catch(_e){}};
+        scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.map)m.map.dispose();m.dispose();});}});renderer.dispose();chiudiContestoMF(renderer);host.removeChild(renderer.domElement);}catch(_e){}};
   },[]);
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden"}}/>;
 }
@@ -7043,7 +7050,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
       try{uomini.forEach(u=>{try{u.mx.stopAllAction();}catch(_e){}});}catch(_e){}
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();
         if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
-      try{renderer.dispose();}catch(_e){}
+      try{renderer.dispose();chiudiContestoMF(renderer);}catch(_e){}
       try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
       try{if(window.__CPM_R481===stato)window.__CPM_R481=null;}catch(_e){}};
   },[idea]);
@@ -8101,7 +8108,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     return()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);try{if(F)AudioMgr.festa882(false);}catch(_e){}
       try{uomini.forEach(u=>{try{u.mx.stopAllAction();}catch(_e){}});}catch(_e){}
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
-      try{renderer.dispose();}catch(_e){}try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}};
+      try{renderer.dispose();chiudiContestoMF(renderer);}catch(_e){}try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}};
   },[]);
   const nero=beat>=4;
   if(F){/* [giro 882] la festa: titolo, una riga per momento, la foto in polaroid, «Salta» sempre visibile */
@@ -9190,7 +9197,7 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
       try{if(mx)mx.stopAllAction();}catch(_e){}
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();
         if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
-      try{renderer.dispose();}catch(_e){}
+      try{renderer.dispose();chiudiContestoMF(renderer);}catch(_e){}
       try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
       try{if(window.__CPM_UFF862===stato)window.__CPM_UFF862=null;}catch(_e){}};
   },[tema,coachName]);
@@ -9638,7 +9645,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
     const onRs=()=>{try{renderer.setSize(W(),H());cam.aspect=W()/H();_fov();}catch(_e){}};window.addEventListener('resize',onRs);
     return ()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onRs);
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.map)m.map.dispose();m.dispose&&m.dispose();});}});}catch(_e){}
-      try{renderer.dispose();if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
+      try{renderer.dispose();chiudiContestoMF(renderer);if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
       try{stato.chiusa=performance.now();}catch(_e){}};
   },[tipo]);
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden",background:"#0d1220"}}/>;
@@ -9964,7 +9971,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
     return ()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onRs);
       try{if(mxM)mxM.stopAllAction();}catch(_e){}
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.map)m.map.dispose();m.dispose&&m.dispose();});}});}catch(_e){}
-      try{renderer.dispose();if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
+      try{renderer.dispose();chiudiContestoMF(renderer);if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
       try{stato.chiusa=performance.now();}catch(_e){}};
   },[tipo]);
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden",background:"#dfe8ec"}}/>;
@@ -10281,7 +10288,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
     window.addEventListener('resize',onR);let ro=null;try{if(typeof ResizeObserver!=='undefined'){ro=new ResizeObserver(onR);ro.observe(host);}}catch(_e){}
     return()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);try{if(ro)ro.disconnect();}catch(_e){}
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
-      try{renderer.dispose();}catch(_e){}
+      try{renderer.dispose();chiudiContestoMF(renderer);}catch(_e){}
       try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}};
   },[]);
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden",background:"#16181d"}}/>;
@@ -10523,7 +10530,7 @@ function BordoCampoStage876({club=null,coachName="mister"}){
       try{if(mx)mx.stopAllAction();}catch(_e){}
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();
         if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
-      try{renderer.dispose();}catch(_e){}
+      try{renderer.dispose();chiudiContestoMF(renderer);}catch(_e){}
       try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
       try{if(window.__CPM_BC876W===stato)window.__CPM_BC876W=null;}catch(_e){}};
   },[coachName]);
@@ -10759,7 +10766,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const onRs=()=>{try{renderer.setSize(W(),H());cam.aspect=W()/H();_fov();}catch(_e){}};window.addEventListener('resize',onRs);
     return ()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onRs);
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.map)m.map.dispose();m.dispose&&m.dispose();});}});}catch(_e){}
-      try{renderer.dispose();if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
+      try{renderer.dispose();chiudiContestoMF(renderer);if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
       try{stato.chiusa=performance.now();}catch(_e){}};
   },[]);
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden",background:"#a9d3ee"}}/>;
