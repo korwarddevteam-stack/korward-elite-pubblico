@@ -1,3 +1,5 @@
+Numero assegnato dal treno: giri 1189 e 1190, PO-1415 e PO-1416 (erano 1101-1102, PO-1331-1332 provvisori).
+
 # Rapporto giri 1101-1102 · PO-1331/1332 (numeri provvisori)
 
 Antonio 21/12 20:36: «sicuramente toglierei il rivale … E quella dopo l'infortunio» e «Le ultime giornate le devi bloccare solo
