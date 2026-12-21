@@ -13141,6 +13141,15 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            if(_dd>1.2&&!_q31.pres){_q31.tx=ball.position.x-_vx*0.6;_q31.tz=ball.position.z-_vz*0.6;}
            else{const _pr998=!_q31.pres;_q31.pres=1;/* palla al piede: davanti al vincitore nel suo verso (noi: lontano dal portatore battuto; loro: verso la nostra porta), il corpo avanza a passo di conduzione */
              _q31.tx=clamp(_wm.position.x+_vx*3,-47,47);_q31.tz=clamp(_wm.position.z+_vz*3,-31,31);
+             /* [giro hl2112 pezzo 12, rosso __CPM_NO_G2112L] CHI TI HA SALTATO NON VA DA SOLO FINO ALLA LINEA DI FONDO. MISURATO (gi137
+                «Tackle in corsa» perso, esito beaten, attesa vera, scrittore «vincitore» nel testimone dell'anello): l'avversario che vince il
+                duello conduceva il pallone a passo costante per tutto l'esito, da x 45 a x 3 logici — quaranta metri in solitudine fino alla
+                nostra linea di fondo, attraverso l'area, mentre la camera restava sull'eroe battuto. Ora un vincitore che non e' l'eroe conduce
+                al piu' 12 u dalla presa e mai dentro l'area che difende (|x| <= 30): poi rallenta e si ferma col pallone al piede, testa alta. */
+             if(_wm!==hero&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112L)){if(_q31.p0x==null){_q31.p0x=_wm.position.x;_q31.p0z=_wm.position.z;}
+               const _st2112=Math.hypot(_wm.position.x-_q31.p0x,_wm.position.z-_q31.p0z)>=12||Math.abs(_wm.position.x)>=30;
+               if(_st2112||_q31.f2112){_q31.f2112=1;_q31.tx=_wm.position.x+_vx*0.3;_q31.tz=_wm.position.z+_vz*0.3;}
+               if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{window.__CPM_VIN2112={k:String(_q31.k),corsa:+Math.hypot(_wm.position.x-_q31.p0x,_wm.position.z-_q31.p0z).toFixed(1),x:+_wm.position.x.toFixed(1),bx:+ball.position.x.toFixed(1),fermo:_q31.f2112?1:0};}catch(_e){}}}
              /* [giro 998 PO-1193, rosso __CPM_NO_G998] LA PRESA NON E' UN TELETRASPORTO. La presa scatta col pallone a 1,2 u dal corpo, ma il
                 punto del piede sta 0,6 u DAVANTI nel verso di conduzione: se il vincitore arriva dal lato sbagliato il pallone gli sta dietro e
                 il vecchio aggancio lo spostava in un fotogramma fino a 1,2+0,6 = 1,8 u (36 u/s a 0,05 s: il picco del censimento del giro 994,

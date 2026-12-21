@@ -194,6 +194,14 @@ cartellino (verde) e fallo-1022 (verde). Foto `giro-hl2112/arbitro-prima-dopo.jp
 - Controlli vicini: `rigori-dischetto` verde col suo rosso, `mappa-unica` verde.
 - Foto `giro-hl2112/rigore-prima-dopo.jpg` (prima · dopo in scelta · dopo il gol).
 
+## Pezzo 12 — chi salta l'eroe non va da solo fino alla linea di fondo
+
+- **Difetto misurato** (gi137 «Tackle in corsa», azione 2 persa, esito beaten, attesa vera; scrittore del pallone letto dall'anello: «vincitore»): l'avversario che vince il duello conduceva il pallone a passo costante per tutto l'esito, da x 45 a x 3 logici, quaranta metri da solo attraverso la nostra area, mentre la camera restava sull'eroe battuto e il quadro finiva sul prato vuoto.
+- **Correzione** (src/12, blocco del vincitore del giro 31, rosso `__CPM_NO_G2112L`): un vincitore che non e' l'eroe conduce al piu' 12 u dalla presa e mai oltre |x| 30 (fuori dall'area che difende), poi rallenta e si ferma col pallone al piede. Testimone `__CPM_VIN2112` (solo banco).
+- **Guardiano** `npm run vincitore-2112`: verde x minimo del pallone 24,3, corsa 14,1 u con la frenata, fermo · rosso pallone fino a x 3. Riga MAPPA src/12.
+- Controlli vicini: `presa-998` verde col suo rosso; `fine-arco-711` verde (una prima corsa e' uscita «cieca» su esito:deflect mentre girava insieme a un'altra copia del controllo; gi1 da sola ha 15 fotogrammi deflect con e senza il pezzo, la corsa intera rifatta da sola e' verde: vincitore 371, deflect 22, max 11,9 u/s).
+- Foto `giro-hl2112/vincitore-prima-dopo.jpg` (prima: due fotogrammi dell'esito sul prato vuoto · dopo: l'attaccante si ferma e i nostri chiudono, tutto nel quadro).
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
