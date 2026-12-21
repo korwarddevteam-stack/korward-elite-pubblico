@@ -338,6 +338,7 @@
     "chioma-bordocampo-1029": "node chioma-bordocampo-1029.mjs",
     "rete-sf1": "node rete-sf1.mjs",
     "soffitto-sf2": "node soffitto-sf2.mjs",
+    "braccia-sf3": "node braccia-sf3.mjs",
     "scheletri-1029": "node scheletri-1029.mjs",
     "volti-1029": "node volti-1029.mjs",
     "eroe-gambe-1029": "node sonda-eroe-gambe-1029.mjs 330 && CPM_ROSSOE=1 node sonda-eroe-gambe-1029.mjs 330",
