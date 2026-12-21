@@ -65846,6 +65846,7 @@ function _chioma1029(T,g,amp){const rr=n=>{const v=Math.sin(n*12.9898+78.233)*43
    a facce piatte ben visibile quando l'albero e' in primo piano dietro al mister. Ora come il ritiro (_chioma1029): normali dal centro e un passo di
    suddivisione in piu' (180 triangoli per ciuffo invece di 80, +4.200 sui 42 ciuffi). Rosso __CPM_NO_G1029T */
 function _g1029t(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029T);}catch(_e){return true;}}
+function _gSF1(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_GSF1);}catch(_e){return true;}}/* [scene fuori partita · pezzo SF1] la rete del centro sportivo */
 function _g1029b(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029B);}catch(_e){return true;}}
 function BordoCampoStage876({club=null,coachName="mister"}){
   const ref=React.useRef(null);
@@ -65885,8 +65886,20 @@ function BordoCampoStage876({club=null,coachName="mister"}){
         const gm=new T.Mesh(new T.BoxGeometry(0.06,0.46,0.06),telaio);gm.position.set(x,0.25,-0.22);g.add(gm);}
       stato.panchina=true;}
     /* ── la recinzione, gli alberi e la palazzina del centro sportivo sullo sfondo ── */
-    {const rete=tela(64,64,(g)=>{g.strokeStyle="rgba(60,70,60,0.9)";g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(64,64);g.moveTo(64,0);g.lineTo(0,64);g.stroke();});rete.wrapS=rete.wrapT=T.RepeatWrapping;rete.repeat.set(40,2);
-      const rec=new T.Mesh(new T.PlaneGeometry(80,2.4),new T.MeshBasicMaterial({map:rete,transparent:true,opacity:0.7,depthWrite:false}));rec.position.set(0,1.2,-7);scene.add(rec);
+    {/* [scene fuori partita · pezzo SF1, Antonio 21/12 «credibilita' delle scene 3D»] LA RETE DEL CENTRO SPORTIVO. Era una tela da 64 px con una X
+        ripetuta 40x2 su 80x2,4 m: maglie da 2 m, cioe' due fili giganti a X dietro al mister (si vedevano su ogni foto). Ora maglia romboidale da
+        12 cm come una recinzione vera (a 7-10 m diventa un velo grigio, che e' cio' che l'occhio vede di una rete) + pali ogni 2,5 m e corrimano
+        in alto, tutti in DUE InstancedMesh (2 chiamate di disegno in piu'). Rosso __CPM_NO_GSF1 = la rete di prima. Testimone __CPM_RETESF1. */
+      const _sf1=_gSF1();
+      const rete=_sf1?tela(64,64,(g)=>{g.strokeStyle="rgba(74,82,78,0.95)";g.lineWidth=5;g.lineJoin="round";g.beginPath();g.moveTo(32,0);g.lineTo(64,32);g.lineTo(32,64);g.lineTo(0,32);g.closePath();g.stroke();})
+        :tela(64,64,(g)=>{g.strokeStyle="rgba(60,70,60,0.9)";g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(64,64);g.moveTo(64,0);g.lineTo(0,64);g.stroke();});
+      const MAGLIA=_sf1?0.12:2;rete.wrapS=rete.wrapT=T.RepeatWrapping;rete.repeat.set(Math.round(80/MAGLIA),Math.round(2.4/(_sf1?MAGLIA:1.2)));
+      const rec=new T.Mesh(new T.PlaneGeometry(80,2.4),new T.MeshBasicMaterial({map:rete,transparent:true,opacity:_sf1?0.8:0.7,depthWrite:false}));rec.position.set(0,1.2,-7);scene.add(rec);
+      let pali=0;if(_sf1){const ferro=new T.MeshStandardMaterial({color:0x6b7470,roughness:0.55,metalness:0.6});const N=33;
+        const pm=new T.InstancedMesh(new T.CylinderGeometry(0.035,0.04,2.55,8),ferro,N),M4=new T.Matrix4();
+        for(let i=0;i<N;i++){M4.makeTranslation(-40+i*2.5,1.275,-7.02);pm.setMatrixAt(i,M4);}pm.instanceMatrix.needsUpdate=true;pm.frustumCulled=false;scene.add(pm);pali=N;
+        const cr=new T.Mesh(new T.CylinderGeometry(0.025,0.025,80,6),ferro);cr.rotation.z=Math.PI/2;cr.position.set(0,2.42,-7.02);scene.add(cr);}
+      try{window.__CPM_RETESF1={maglia:MAGLIA,pali,corrimano:_sf1};}catch(_e){}
       const fascia=box(80,0.5,0.05,new T.MeshStandardMaterial({color:homeHex,roughness:0.8}),0,0.25,-6.95);fascia.material.color.multiplyScalar(0.85);
       const verde=new T.MeshStandardMaterial({color:0x2f5d2a,roughness:1}),tronco=new T.MeshStandardMaterial({color:0x5a4030,roughness:1});
       if(_g1029b()){/* [giro 1029 · PO-1219] alberi credibili: chioma di tre ciuffi irregolari in tre verdi (non piu' una palla liscia su uno stecco), tronco
