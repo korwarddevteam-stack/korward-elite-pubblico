@@ -275,6 +275,12 @@ gronda e travi, e il maxischermo d'angolo pende sotto il filo della falda, sopra
 alzato dove non e' chiuso); rosso M+N+O esce 1. Costo complessivo **+5,3%** (tedesco +12,4%, moderno +11,8%: piu' tifosi
 sulla gradinata piu' alta). stadi-071 e stadi-70 verdi. Foto `angoli-chiusi-prima-dopo.jpg` (notte: angolo, dall'alto, cross).
 
+## Pezzo 17 — striscia LED a bordo campo con pannelli veri (rosso `__CPM_NO_G2112P`)
+
+- **Difetto:** la striscia LED a terra davanti ai cartelloni (src/12, `_mkLed`, 44 segmenti) era fatta di scatole a tinta unita. Nelle viste da vicino degli highlight si leggevano come lastre colorate (oliva, granata, grigio) senza niente sopra.
+- **Correzione:** ogni segmento prende la trama di un pannello LED (cornice scura, griglia di punti, marchio di fantasia della lista dei cartelloni, 6 trame condivise). L'onda di colore resta: la tinta moltiplica la trama, la scritta prende il colore e il fondo resta scuro. Geometria, varco del tunnel e numero di mesh invariati.
+- **Guardiano:** `npm run led-2112` (provino, arena, borgo: 44/44 segmenti con trama in scena, almeno 2 marchi; rosso esce 1). Foto `led-prima-dopo.jpg` (sinistra prima, destra dopo; moderno e arena, 412 px, notte).
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
