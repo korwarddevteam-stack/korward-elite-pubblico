@@ -2698,16 +2698,31 @@ function ThreeMatchView(props){
     /* [giro 366] LA SUOLA: il vertice piu' basso della pelle dei PIEDI (vertici pesati sulle ossa foot_ e ball_) delle sole maglie
        davvero disegnate (visibili con tutti gli antenati), con le ossa come stanno ora. E' la quota a cui il corpo tocca il prato. */
     const _w366=new THREE.Vector3();
+    const _bm1072=new THREE.Matrix4(),_pm1072=new THREE.Matrix4();let _st1072=new Int32Array(0),_ry1072=new Float64Array(0),_giro1072=0;
     const _suola366=(radice,tutto)=>{let lo=null,n=0,m=0;radice.traverse(o=>{if(!o.isSkinnedMesh||!o.geometry||!o.skeleton)return;for(let q=o;q&&q!==radice.parent;q=q.parent)if(!q.visible)return;
       const g=o.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight;if(!si||!sw)return;
       if(!g._piedi366){const ok=o.skeleton.bones.map(b=>/^(?:foot|ball)[._][lr]/i.test(b.name||''));const L=[];for(let i=0;i<si.count;i++){const w=(ok[si.getX(i)]?sw.getX(i):0)+(ok[si.getY(i)]?sw.getY(i):0)+(ok[si.getZ(i)]?sw.getZ(i):0)+(ok[si.getW(i)]?sw.getW(i):0);if(w>0.5)L.push(i);}
         const st=Math.max(1,Math.floor(L.length/400));g._piedi366=L.filter((_,j)=>j%st===0);}
       if(tutto&&!g._tutti366){const st=Math.max(1,Math.floor(si.count/1500));g._tutti366=[];for(let i=0;i<si.count;i+=st)g._tutti366.push(i);}
-      m++;for(const i of (tutto?g._tutti366:g._piedi366)){o.boneTransform(i,_w366);_w366.applyMatrix4(o.matrixWorld);if(lo==null||_w366.y<lo)lo=_w366.y;n++;}});return {y:lo,n,m};};
+      m++;const _L=tutto?g._tutti366:g._piedi366;if(_lento1072()){for(const i of _L){o.boneTransform(i,_w366);_w366.applyMatrix4(o.matrixWorld);if(lo==null||_w366.y<lo)lo=_w366.y;n++;}return;}
+      /* [giro 1072 PO-1302, provvisori — rosso __CPM_NO_G1072, guardiano suola-1072] serve SOLO la quota del punto piu' basso: per ogni
+         osso si fa una volta per lettura la matrice intera (maglia x legame inverso x osso x inversa x legame) e se ne tiene la riga della
+         quota; il vertice costa 4 moltiplicazioni per peso invece di quattro applyMatrix4. Le ossa sono affini (w = 1): stesso numero salvo
+         l'arrotondamento dell'ultima cifra. MISURATO alla prima partita del telefono (cache 703 vuota): era il blocco piu' lungo dell'entrata
+         in campo. Dati del vertice (posizione, ossa, pesi) letti una volta per geometria. */
+      const B=o.skeleton.bones,I=o.skeleton.boneInverses,pos=g.attributes.position,ch=tutto?'_d1072t':'_d1072p';_giro1072++;if(_st1072.length<B.length){_st1072=new Int32Array(B.length+16);_ry1072=new Float64Array(4*(B.length+16));}
+      let D=g[ch];if(!D||D.length!==11*_L.length){D=g[ch]=new Float64Array(11*_L.length);let j=0;for(const i of _L){D[j]=pos.getX(i);D[j+1]=pos.getY(i);D[j+2]=pos.getZ(i);D[j+3]=si.getX(i);D[j+4]=si.getY(i);D[j+5]=si.getZ(i);D[j+6]=si.getW(i);D[j+7]=sw.getX(i);D[j+8]=sw.getY(i);D[j+9]=sw.getZ(i);D[j+10]=sw.getW(i);j+=11;}}
+      _pm1072.multiplyMatrices(o.matrixWorld,o.bindMatrixInverse);const _pe=_pm1072.elements,ty=_pe[13];_pe[12]=_pe[13]=_pe[14]=0;/* la traslazione della maglia si somma una volta (pesi che non fanno 1: stesso conto di boneTransform) */const R=_ry1072,st=_st1072,gi=_giro1072;
+      for(let j=0;j<D.length;j+=11){const x=D[j],y=D[j+1],z=D[j+2];let q=0;
+        for(let c=0;c<4;c++){const w=D[j+7+c];if(w===0)continue;const b=D[j+3+c];const r=4*b;if(st[b]!==gi){st[b]=gi;_bm1072.multiplyMatrices(B[b].matrixWorld,I[b]);_bm1072.premultiply(_pm1072);_bm1072.multiply(o.bindMatrix);const e=_bm1072.elements;R[r]=e[1];R[r+1]=e[5];R[r+2]=e[9];R[r+3]=e[13];}
+          q+=w*(R[r]*x+R[r+1]*y+R[r+2]*z+R[r+3]);}
+        q+=ty;if(lo==null||q<lo)lo=q;n++;}});return {y:lo,n,m};};
+    const _lento1072=()=>{try{return typeof window!=='undefined'&&!!window.__CPM_NO_G1072;}catch(_e){return false;}};
     /* [giro 366] quanto una clip ALZA I PIEDI a radice ferma: su un clone fuori scena si suona la clip e a ogni istante si legge la quota
        della suola (_suola366) rispetto a quella della posa ferma (`idle` a t 0). Restituisce i campioni nello spazio
        del clone, il fattore che porta la quota del bacino (traccia pelvis.position, indice 1) in quota di mondo del clone, e l'altezza. */
-    const _alza366=(av,clip,tempi,anche)=>{const src=av.visualRoot||av.root;const c=THREE.SkeletonUtils.clone(src);c.position.set(0,0,0);c.rotation.set(0,0,0);c.updateMatrixWorld(true);
+    const _alza366=(av,clip,tempi,anche)=>{const _t1072=performance.now();try{return _alza366x(av,clip,tempi,anche);}finally{try{const W=(window.__CPM_T1072=window.__CPM_T1072||{ms:0,n:0});W.ms+=performance.now()-_t1072;W.n++;}catch(_e){}}};/* [giro 1072] testimone del costo (ms totali delle misure delle clip) */
+    const _alza366x=(av,clip,tempi,anche)=>{const src=av.visualRoot||av.root;const c=THREE.SkeletonUtils.clone(src);c.position.set(0,0,0);c.rotation.set(0,0,0);c.updateMatrixWorld(true);
       const bl=_findBone904(c,/^(?:ball\.l_|ball_l)$/i),br=_findBone904(c,/^(?:ball\.r_|ball_r)$/i),pv=_findBone904(c,/^pelvis$/i),hd=_findBone904(c,/head$/i);if(!bl||!br||!pv||!pv.parent)return null;
       const v=new THREE.Vector3();const basso=()=>{c.updateMatrixWorld(true);const u=_suola366(c);if(u.y!=null)return u.y;v.setFromMatrixPosition(bl.matrixWorld);const l=v.y;v.setFromMatrixPosition(br.matrixWorld);return Math.min(l,v.y);};
       const mx=new THREE.AnimationMixer(c);let f0=null,alt=1;

@@ -1591,5 +1591,42 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
     document.addEventListener('visibilitychange',leggi);
   }catch(_e){}
 })();
+/* [giro 1075 · PO-1305, provvisori — guardiano misura-1075] LA MISURA SUL TELEFONO VERO. Sul banco la scheda grafica e' software: gli
+   scatti della grafica si giudicano solo su un telefono. Aprendo il sito con ?misura=1 (una volta: resta acceso; ?misura=0 lo spegne)
+   il gioco registra da solo, mentre si gioca normalmente: durata dei fotogrammi per momento (menu, scena 3D, partita in gioco fluido,
+   highlight), compiti lunghi del filo principale, memoria JS (dove il browser la dice) e i dati del telefono. Un tasto «📊» in basso a
+   sinistra apre il riepilogo con «Copia» (testo da incollare in chat) e «Azzera». Spento, non esiste: nessun ciclo, nessun tasto. */
+(function misura1075(){try{if(typeof window==='undefined'||typeof document==='undefined')return;const q=new URLSearchParams(location.search||'');
+  const v=q.get('misura');if(v==='1')localStorage.setItem('cpm-misura1075','1');else if(v==='0')localStorage.removeItem('cpm-misura1075');
+  if(localStorage.getItem('cpm-misura1075')!=='1')return;
+  const M=window.__CPM_M1075={t0:performance.now(),k:{},mem:0,ultimo3d:-1e9,v:(typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?')};
+  try{const O=THREE&&THREE.WebGLRenderer;if(O&&!O.__m1075){const N=function(o){const r=new O(o);const R=r.render;r.render=function(sc,c){if(sc&&sc.isScene)M.ultimo3d=performance.now();return R.apply(this,arguments);};return r;};N.prototype=O.prototype;N.__m1075=true;Object.keys(O).forEach(k=>{try{N[k]=O[k];}catch(_e){}});THREE.WebGLRenderer=N;}}catch(_e){}
+  const chiave=()=>{let f='';try{f=String(window.__CPM_FASE496||'');}catch(_e){}const tre=performance.now()-M.ultimo3d<250;
+    if(f==='playing')return 'partita · gioco fluido';if(/^hl_/.test(f))return 'partita · highlight';if(f)return 'partita · '+f;return tre?'scena 3D':'menu';};
+  const voce=k=>M.k[k]||(M.k[k]={n:0,ms:0,b:[0,0,0,0],lt:0,ltMs:0,ltMax:0});/* b: >33 · >50 · >100 · >250 ms */
+  let tp=performance.now();const f=now=>{const d=now-tp;tp=now;if(d>0&&d<5000&&!document.hidden){const e=voce(chiave());e.n++;e.ms+=d;if(d>33)e.b[0]++;if(d>50)e.b[1]++;if(d>100)e.b[2]++;if(d>250)e.b[3]++;}requestAnimationFrame(f);};requestAnimationFrame(f);
+  try{new PerformanceObserver(l=>{for(const x of l.getEntries()){const e=voce(chiave());e.lt++;e.ltMs+=x.duration;if(x.duration>e.ltMax)e.ltMax=x.duration;}}).observe({type:'longtask',buffered:false});}catch(_e){}
+  setInterval(()=>{try{const m=performance.memory&&performance.memory.usedJSHeapSize;if(m&&m>M.mem)M.mem=m;}catch(_e){}},5000);
+  const testo=()=>{const r=[];const n=navigator;r.push('Korward Elite '+M.v+' · misura giro 1075');
+    r.push('telefono: '+(n.userAgent||'').replace(/^Mozilla\/5\.0 \(/,'').slice(0,90));
+    r.push('schermo '+screen.width+'x'+screen.height+' · DPR '+(window.devicePixelRatio||1)+' · CPU '+(n.hardwareConcurrency||'?')+' · RAM '+(n.deviceMemory||'?')+' GB · memoria JS max '+(M.mem?Math.round(M.mem/1048576)+' MB':'n.d.'));
+    r.push('minuti registrati: '+((performance.now()-M.t0)/60000).toFixed(1));
+    for(const [k,e] of Object.entries(M.k)){if(!e.n)continue;const p=x=>(100*x/e.n).toFixed(0)+'%';
+      r.push(k+': '+e.n+' fot · media '+(e.ms/e.n).toFixed(0)+' ms ('+(1000*e.n/e.ms).toFixed(0)+' fps) · lenti >50 '+p(e.b[1])+' >100 '+p(e.b[2])+' >250 '+p(e.b[3])+' · blocchi '+e.lt+' ('+(e.ltMs/1000).toFixed(1)+' s, max '+Math.round(e.ltMax)+' ms)');}
+    return r.join('\n');};
+  M.testo=testo;
+  const monta=()=>{if(!document.body||document.getElementById('m1075b'))return;const b=document.createElement('button');b.id='m1075b';b.type='button';b.textContent='📊';b.setAttribute('aria-label','Misura delle prestazioni');
+    b.style.cssText='position:fixed;left:6px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:2147483000;width:40px;height:40px;font-size:20px;background:rgba(5,8,16,.75);color:#fff;border:1px solid rgba(255,255,255,.35);opacity:.7';
+    b.onclick=()=>{let pn=document.getElementById('m1075p');if(pn){pn.remove();return;}pn=document.createElement('div');pn.id='m1075p';
+      pn.style.cssText='position:fixed;left:6px;right:6px;bottom:calc(52px + env(safe-area-inset-bottom));z-index:2147483000;max-height:60vh;overflow:auto;background:rgba(5,8,16,.94);color:#e5e7eb;border:1px solid rgba(255,255,255,.3);padding:10px;font:12px/1.4 monospace;white-space:pre-wrap';
+      const pre=document.createElement('div');pre.textContent=testo();pn.appendChild(pre);
+      const riga=document.createElement('div');riga.style.cssText='display:flex;gap:8px;margin-top:8px';
+      const t=(lab,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=lab;x.style.cssText='flex:1;min-height:44px;font-size:15px;background:#1f2937;color:#fff;border:1px solid rgba(255,255,255,.35)';x.onclick=fn;riga.appendChild(x);};
+      t('Copia',()=>{const s=testo();const ok=()=>{pre.textContent=s+'\n\n✔ copiato: incollalo in chat';};try{navigator.clipboard.writeText(s).then(ok,()=>{pre.textContent=s+'\n\n(tieni premuto sul testo per copiarlo)';});}catch(_e){}});
+      t('Azzera',()=>{M.k={};M.mem=0;M.t0=performance.now();pre.textContent=testo();});t('Chiudi',()=>pn.remove());
+      pn.appendChild(riga);document.body.appendChild(pn);};
+    document.body.appendChild(b);};
+  if(document.body)monta();else document.addEventListener('DOMContentLoaded',monta);setInterval(monta,3000);
+}catch(_e){}})();
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(RootErrorBoundary,null,React.createElement(App)));
 requestAnimationFrame(window._hide);

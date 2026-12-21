@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       partite:
-        description: 'partite di fila nel lavoro A'
+        description: 'partite di fila nei lavori A e B'
         default: '3'
       throttle:
         description: 'rallentamento CPU (4 = telefono medio)'
@@ -50,7 +50,7 @@ jobs:
           mkdir -p ../../esito
           case "${{ matrix.lavoro }}" in
             A-partite) CPM_PARTITE="${{ inputs.partite || '3' }}" CPM_THROTTLE="${{ inputs.throttle || '4' }}" CPM_OUT=../../esito/misura.json node misura-produzione-1034.mjs 2>&1 | tee ../../esito/A.log ;;
-            B-memoria-938) npm run memoria-938 2>&1 | tee ../../esito/B.log ;;
+            B-memoria-938) CPM_MB938=400 CPM_PARTITE275="${{ inputs.partite || '3' }}" CPM_VIAHOOK275=1 CPM_CARRIERA1235="$( [ "${{ inputs.partite || '3' }}" -gt 3 ] && echo 1 )" node memoria-275.mjs --guardiano 2>&1 | tee ../../esito/B.log ;; # [giro 1075] stesse partite del lavoro A (3 = memoria-938); oltre 3 i provini finiscono: partite di carriera (giro 1038)
             C-scene) node censimento-scene-1029.mjs 2>&1 | tee ../../esito/C.log; cp out/censimento-1029/censimento.json ../../esito/ 2>/dev/null || true ;;
           esac
       - uses: actions/upload-artifact@v4

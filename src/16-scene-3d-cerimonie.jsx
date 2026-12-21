@@ -1519,6 +1519,7 @@ function _veste467(av){try{const U=av&&av.userData&&av.userData.testa467;if(!U||
 /* testa467(corpo, figurina, pelle): figurina = {n, file, p} (aspettoFigurina225) oppure il numero. Asincrona: veste quando dati e ritratto ci sono. */
 function testa467(av,fig,opz){try{if(!av||!fig||typeof THREE==='undefined')return false;const n=typeof fig==='object'?fig.n:fig;if(n==null)return false;
     if(av.userData.testa467&&av.userData.testa467.n===n){_veste467(av);return true;}
+    _AR1073.sempre=true;/* [giro 1073] la testa 467 (solo collaudo) si copia coi cloni: per lei si cerca sempre come prima */
     av.userData.testa467={n,pelle:(opz&&opz.pelle)||(typeof fig==='object'&&fig.p)||null,mis:null,tex:null};
     _dati467(j=>{const r=j.t[n+''],U=av.userData.testa467;if(!r||!U||U.n!==n)return;U.mis=_misure467(r);
       const file=(typeof fig==='object'&&fig.file)||(opz&&opz.file);if(!file)return;
@@ -2758,7 +2759,7 @@ function _tenda624(av,sm,U,lod){try{const S=TESTE470,T=THREE,M=U.mod;if(!sm.isSk
 /* testa470(corpo, figurina, opzioni): figurina = {n, file, p} (aspettoFigurina225) oppure {n, file, p} dato a mano (banco). Asincrona. */
 function testa470(av,fig,opz){try{if(!av||!fig||typeof THREE==='undefined'||typeof document==='undefined')return false;const n=typeof fig==='object'?fig.n:fig;if(n==null)return false;
     const gia=av.userData.testa470;if(gia&&gia.n===n){_veste470(av);return true;}
-    const U=_nasc508(av.userData,'testa470',{n,pelle:(opz&&opz.pelle)||(typeof fig==='object'&&fig.p)||null,tex:null,mod:null,rit:null}),file=(()=>{/* [giro 511] unione 502+508: la voce e' NON enumerabile (508, C1) e la testa non si serializza comunque (502, toJSON): due difese, la stessa causa */
+    const U=_nasc508(av.userData,'testa470',{n,pelle:(opz&&opz.pelle)||(typeof fig==='object'&&fig.p)||null,tex:null,mod:null,rit:null}),_r1073=_arrivo1073(U,av,'testa470'),file=(()=>{/* [giro 511] unione 502+508: la voce e' NON enumerabile (508, C1) e la testa non si serializza comunque (502, toJSON): due difese, la stessa causa */
       /* [giro 502] la testa NON si serializza: three.js clona un corpo copiando userData con JSON, e la testa e' circolare (R.mod.R). Misurato in
          partita: col corpo gia' vestito ogni SkeletonUtils.clone falliva, _passoNaturale7 (src/12) non memorizzava la cadenza e riclonava il corpo
          A OGNI FOTOGRAMMA (80 % della CPU dell'ingresso, fotogrammi da 0,2 a 1,5 s). Il clone ora riesce e nasce senza testa. */
@@ -4174,7 +4175,23 @@ function _veloMs1029(){return _VT1029.ms+(_VELATI1029>0?performance.now()-_VT102
    che si somma) non avevano campioni: il guardiano giudicava la macchina, non la scena. Fuori dal banco non esiste. */
 function _passo1040(){try{return (typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_PASSO854>0)?Math.min(0.05,+window.__CPM_PASSO854):0;}catch(_e){return 0;}}
 function _fermoVelo1029(o){const m=_veloMs1029();const d=o.u!=null?m-o.u:0;o.u=m;if(d>0)o.ms=(o.ms||0)+d;return d;}
-function _voltiInArrivo1029(s){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});return n;}
+/* [giro 1073 PO-1303, provvisori — rosso __CPM_NO_G1073, guardiano volti-1073] I VOLTI IN ARRIVO SI CERCANO SOLO SE CE NE SONO.
+   MISURATO (sonda costo-scene-1073, parata, 18 s dopo il montaggio): senza volti in cottura il velo non scatta mai, quindi il controllo
+   qui sotto girava a OGNI fotogramma per tutta la scena, una visita di tutti gli oggetti (7.203 nella parata): 1,7 ms su 11 di
+   JavaScript per fotogramma sul banco a CPU piena. Ogni testa 470 nasce iscritta qui (corpo e voce); quando nessuna iscritta e' ancora
+   in cottura (pronta, sostituita da un'altra testa sullo stesso corpo o nata da oltre 2 minuti) la risposta e' 0 senza visitare la scena.
+   Con almeno una in cottura si visita come prima: la risposta non cambia. */
+const _AR1073={m:new Map(),sempre:false,n:0};
+/* [giro 1076 · PO-1306 provvisorio] la tabella dei volti in arrivo NON trattiene i corpi: testa470 la riempie anche in partita (src/12, _pelleFig240) e la
+   pulizia gira solo nelle cerimonie, quindi con riferimenti forti ogni partita restava in memoria con tutta la sua scena (misurato su Actions, 6 partite di
+   carriera: heap dopo GC 278 -> 2251 MB, Object3D 13.691 -> 163.332, agganci __CPM tolti). Ora chiave e corpo sono WeakRef: il GC li libera, la pulizia
+   scarta le voci vuote. Senza WeakRef si torna alla visita di sempre. Rosso __CPM_NO_G1076 = riferimenti forti (comportamento del giro 1073). */
+function _arrivo1073(U,av,k){try{const forte=typeof window!=='undefined'&&window.__CPM_NO_G1076;if(!forte&&typeof WeakRef!=='function'){_AR1073.sempre=true;return 0;}
+  const id=++_AR1073.n;_AR1073.m.set(id,forte?{u:{deref:()=>U},a:{deref:()=>av},k,t:Date.now()}:{u:new WeakRef(U),a:new WeakRef(av),k,t:Date.now()});}catch(_e){}return 0;}
+function _nessunoInArrivo1073(){try{if(_AR1073.sempre||(typeof window!=='undefined'&&(window.__CPM_NO_G1073||window.__CPM_NO_G508C)))return false;const now=Date.now();
+  for(const [id,e] of _AR1073.m){const U=e.u.deref(),av=e.a.deref();if(!U||U.pronta||!av||!av.userData||av.userData[e.k]!==U||now-e.t>120000)_AR1073.m.delete(id);}return _AR1073.m.size===0;}catch(_e){return false;}}
+function _voltiInArrivo1029(s){if(_nessunoInArrivo1073()){try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.salti++;if(window.__CPM_VER1073){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});if(n>0)W.errori=(W.errori|0)+1;}/* collaudo: la visita di prima avrebbe detto 0? */}}catch(_e){}return 0;}
+  try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.visite++;}}catch(_e){}let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});return n;}
 /* mentre la tela e' velata, al centro un segno discreto di attesa (tre punti che pulsano), sotto ai testi e a «Salta» della scena */
 function _attesa1029(cv){try{const host=cv&&cv.parentElement;if(!host)return null;if(!document.getElementById('st1029v')){const st=document.createElement('style');st.id='st1029v';
     st.textContent='@keyframes p1029v{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}.a1029v{position:fixed;transform:translate(-50%,-50%);display:flex;gap:10px;pointer-events:none;z-index:9999}.a1029v i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.85);animation:p1029v 1.1s infinite ease-in-out}.a1029v i:nth-child(2){animation-delay:.18s}.a1029v i:nth-child(3){animation-delay:.36s}@media (prefers-reduced-motion:reduce){.a1029v i{animation:none;opacity:.7}}';document.head.appendChild(st);}
@@ -4215,6 +4232,14 @@ function _capelliRidotti1029(scene,cache,N){try{if(typeof window!=='undefined'&&
       const t=new THREE.CanvasTexture(c);t.flipY=map.flipY;t.encoding=map.encoding;t.wrapS=map.wrapS;t.wrapT=map.wrapT;t.anisotropy=map.anisotropy;t.needsUpdate=true;
       m2=m.clone();m2.name=m.name+'|1029c';m2.map=t;m2.needsUpdate=true;cache.set(m.uuid,m2);}
     o.material=m2;n++;});return n;}catch(_e){return 0;}}
+/* [giro 1074 PO-1304, provvisori — rosso __CPM_NO_G1074, guardiano parata-1074] UN TIFOSO SPENTO NON SI RICALCOLA.
+   MISURATO (parata, 18 s dopo il montaggio): dei 7.203 oggetti della scena 5.150 sono spenti, quasi tutti i tifosi fuori dal quadro
+   (giro 1040: visible=false) con le loro 84 ossa; three r128 ricalcola comunque la matrice di mondo di ogni figlio a ogni fotogramma.
+   Qui il corpo spento salta il ricalcolo del suo ramo e al primo fotogramma in cui si riaccende lo ricalcola tutto (forzato): cio'
+   che si disegna e' identico, perche' un ramo spento non si disegna. */
+function _spento1074(o){try{if(!o||o._umw1074)return;const orig=o.updateMatrixWorld;o._umw1074=1;
+  o.updateMatrixWorld=function(force){if(!this.visible&&!(typeof window!=='undefined'&&window.__CPM_NO_G1074)){this._vecchio1074=true;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_P1074||(window.__CPM_P1074={salti:0,ripresi:0});W.salti++;}}catch(_e){}return;}
+    if(this._vecchio1074){this._vecchio1074=false;force=true;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_P1074||(window.__CPM_P1074={salti:0,ripresi:0});W.ripresi++;}}catch(_e){}}return orig.call(this,force);};}catch(_e){}}
 function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
   /* [7.949 — DIFETTO MIO DELLA 7.948, GIA' SPEDITO E QUI CORRETTO.] La sostituzione che ha aggiunto
      `!senzaCorpi` alle tre cerimonie ha toccato ANCHE questa, che pero' non aveva quel parametro: alla
@@ -4695,7 +4720,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
               av.position.set(side*(row?13.0:10.8)+(R(k*5)-0.5)*0.5,row?0.25:0,-54+((i+R(k*3)*0.8)/NL)*96);av.rotation.y=(side<0?1:-1)*Math.PI/2+(R(k*13)-0.5)*0.7;
               const mx=new THREE.AnimationMixer(av),nm=TIFO705[Math.floor(R(k*19)*TIFO705.length)],c=(rohr705.animations||[]).find(a=>a&&a.name===nm);if(c){const a=mx.clipAction(c);a.play();a.time=R(k*29)*c.duration;a.timeScale=0.78+R(k*31)*0.4;mx.update(0);}
               av.traverse(o=>{if(!o.isMesh||!o.geometry)return;const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();if(g.boundingSphere&&!g.userData.bs705){g.userData.bs705=1;g.boundingSphere.radius*=1.4;}o.frustumCulled=true;});
-              av.userData.tifoso705=1;scene.add(av);tif705.push({av,mx,s0:av.scale.clone(),k:1,acc:0});}catch(_e){}}
+              av.userData.tifoso705=1;_spento1074(av);scene.add(av);tif705.push({av,mx,s0:av.scale.clone(),k:1,acc:0});}catch(_e){}}
             if(tif705.length)pannelli705.forEach(p=>{p.visible=false;});
             try{if(window.__CPM_PARATA&&window.__CPM_PARATA.g705)Object.assign(window.__CPM_PARATA.g705,{pronta:true,tifosi:tif705.length,pannelli:pannelli705.filter(p=>p.visible).length});}catch(_e){}});}
         else{try{if(window.__CPM_PARATA&&window.__CPM_PARATA.g705)window.__CPM_PARATA.g705.pronta=true;}catch(_e){}}
