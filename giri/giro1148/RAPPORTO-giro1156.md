@@ -1,3 +1,5 @@
+> Numero assegnato dal treno: giro 1156, PO-1382 (nel ramo provvisorio 1148, PO-1374: il 1148 è il cognome del vivaio coreano). Solo sonda, nessuna nuova versione.
+
 # Giro 1148 (PO-1374, numeri provvisori: li conferma il treno) · lunge-845 rosso sul runner: strumento
 
 Fonte: giro 1133 sez. D, runner: «contatto riuscito 0,668 u» (soglia 0,6) con 22 fotogrammi a scena (banco: 0,20 con 50-300).
