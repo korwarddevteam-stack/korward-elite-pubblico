@@ -10,7 +10,9 @@ const COLL = ((txt.match(/const GESTI_COLLEGATI=\{([^}]*)\}/) || [])[1] || '').s
 /* [giro 588 PO-759] una voce aggiunta a parte (GESTI_COLLEGATI.hocus_pocus=...) conta come collegata; hocus_pocus ammette la parola «hocus». */
 for (const m of txt.matchAll(/GESTI_COLLEGATI\.(\w+)=/g)) COLL.push(m[1]); if (COLL.includes('hocus_pocus')) COLL.push('hocus');
 const PAROLE = ['elastico', 'tunnel', 'hocus', 'rabona', 'tacco'].filter(w => !COLL.includes(w));
-const VIETATE = new RegExp('\\b(' + PAROLE.join('|') + ')\\b' + (COLL.includes('tunnel') ? '' : '|(tra|fra|in mezzo al)le gambe'), 'i');/* anche il tunnel detto a parole («Scatto tra le gambe», #166) */
+const _ALT1133 = '\\b(' + PAROLE.join('|') + ')\\b' + (COLL.includes('tunnel') ? '' : '|(tra|fra|in mezzo al)le gambe');
+/* [giro 1133] con tutti i gesti collegati l'elenco e' vuoto e «\\b()\\b» combacia con OGNI testo (809 «promesse» false, KO nel treno 50747062372): nessuna parola vietata = nessun rosso */
+const VIETATE = PAROLE.length || !COLL.includes('tunnel') ? new RegExp(_ALT1133, 'i') : /(?!)/;/* anche il tunnel detto a parole («Scatto tra le gambe», #166) */
 console.log(`gesti collegati: ${COLL.join(', ') || 'nessuno'} · parole vietate: ${PAROLE.join(', ')}`);
 const titoli = [...txt.matchAll(/S\("([^"]+)"/g)].map(m => m[1]);
 const azioni = [...txt.matchAll(/A\("([^"]+)"/g)].map(m => m[1]);

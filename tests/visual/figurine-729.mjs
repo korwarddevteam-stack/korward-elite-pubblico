@@ -18,6 +18,7 @@ const PY_ROSSO = `
 import sys, os, importlib.util
 base = sys.argv[1]; sys.argv = ['teste-470-figurine.py', '--controlla']
 sp = importlib.util.spec_from_file_location('fig', os.path.join(base, 'tools', 'teste-470-figurine.py')); fig = importlib.util.module_from_spec(sp); sp.loader.exec_module(fig)
+sys.modules['scipy_lite776'] = None  # [giro 1133] dal giro 776 teste-470.py ripiega su scipy_lite776: senza questo il braccio rosso non cade piu' (era cieco, uscita 1 nel treno)
 sp = importlib.util.spec_from_file_location('t470', os.path.join(base, 'tools', 'teste-470.py')); t470 = importlib.util.module_from_spec(sp); sp.loader.exec_module(t470)
 fig.attaccatura = lambda: (t470.ATT_AZ, t470.ATT_Y)
 fig.main()

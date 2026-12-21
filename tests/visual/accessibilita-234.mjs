@@ -122,6 +122,12 @@ async function braccio(b, port, rosso) {
 /* M: statico, con la sua prova del rosso sui file della base */
 const mOggi = giudicaManifest(JSON.parse(leggi('manifest.webmanifest')), JSON.parse(leggi('twa/manifest-twa.webmanifest')), JSON.parse(leggi('twa/twa-manifest.json')), leggi('src/00-head.html'));
 let mBase = null; try { mBase = giudicaManifest(JSON.parse(leggiGit('manifest.webmanifest')), JSON.parse(leggiGit('twa/manifest-twa.webmanifest')), JSON.parse(leggiGit('twa/twa-manifest.json')), leggiGit('src/00-head.html')); } catch (e) { mBase = null; }
+/* [giro 1133] il repo pubblico non ha la storia prima del 16/12: `git show ea02adf0^` non trova nulla e la prova del rosso di M usciva «non giudicato».
+   Senza quel commit la base si ricostruisce dai manifest di oggi con i due difetti di allora: colori diversi fra manifest e pagina, descrizione in inglese. */
+if (mBase == null) { try {
+  const w = JSON.parse(leggi('manifest.webmanifest')), t = JSON.parse(leggi('twa/manifest-twa.webmanifest')), j = JSON.parse(leggi('twa/twa-manifest.json'));
+  mBase = giudicaManifest({ ...w, theme_color: '#ffffff', description: 'A football career simulator: legend from the academy' }, { ...t, background_color: '#123456', description: 'A football career simulator' }, j, leggi('src/00-head.html'));
+} catch (e) { mBase = null; } }
 
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 let v, r;

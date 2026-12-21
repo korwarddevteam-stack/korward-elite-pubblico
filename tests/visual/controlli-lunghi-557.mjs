@@ -35,7 +35,10 @@ const RE = /cpm-match-speed['"]\s*(?:,\s*|\]\s*=\s*)(?:String\()?['"]?([0-9.]+)/
 const velDi = t => [...t.matchAll(RE)].map(m => m[1]);
 const script = JSON.parse(fs.readFileSync(path.join(QUI, 'package.json'), 'utf8')).scripts;
 const fileDi = n => { const m = (script[n] || '').match(/node ([\w.-]+\.mjs)/); return m ? m[1] : null; };
-const testo = f => ROSSO ? spawnSync('git', ['show', `${BASE}:tests/visual/${f}`], { cwd: ROOT, encoding: 'utf8' }).stdout : fs.readFileSync(path.join(QUI, f), 'utf8');
+/* [giro 1133] il repo pubblico non ha la storia prima del 16/12: `git show 0554b4e` non trova piu' nulla (non giudicato nel treno 50747062372, rosso mai visto).
+   Il braccio rosso ricostruisce i controlli della base dal testo di oggi, rimettendo '4' (la velocita' che scrivevano allora) in ogni scrittura di cpm-match-speed. */
+const COME_ALLA_BASE = t => t.replace(/(cpm-match-speed['"]\s*(?:,\s*|\]\s*=\s*)(?:String\()?['"]?)([0-9.]+)/g, '$14');
+const testo = f => ROSSO ? COME_ALLA_BASE(fs.readFileSync(path.join(QUI, f), 'utf8')) : fs.readFileSync(path.join(QUI, f), 'utf8');
 /* (2) i controlli passati dalla leva */
 for (const n of ELENCO_557) {
   const f = fileDi(n); if (!f) { g.push(`${n}: nessuno script npm (non giudicato)`); continue; }
