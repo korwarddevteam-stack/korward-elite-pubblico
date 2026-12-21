@@ -27,6 +27,7 @@ Il ritiro non si disegna se lo si monta da solo. Il guardiano `ritiro-1029` fatt
 | SF5 | ec04b0e | dita del mister seduto in ufficio accostate e pollice verso l'indice (`_ditaSF5`, una volta sulla posa ferma) | `npm run dita-sf5` | `__CPM_NO_GSF5` | ventaglio 12° contro 29,5°, pelle sopra il piano |
 | SF6 | — | braccia del personale in autografi e ospedale: misurato, nessun adulto in posa ferma (16-24° erano applausi dei tifosi, eroe, bambini). Niente da correggere | — | — | — |
 | SF7 | 789cb86 | galà, proclamazione: pavimento del palco satinato (il flash dei fotografi faceva una banda bianca su tutto il fondo) | `npm run pavimento-sf7` | `__CPM_NO_GSF7` | luminanza del fondo 53 contro 114 |
+| SF8 | e3af0a8 | palleggio di spot e scuola calcio: il pallone esce in avanti dai tratti della gamba dopo la fisica (`_pallaFuoriSF8`) | `npm run palleggio-sf8` | `__CPM_NO_GSF8` | 0 fotogrammi compenetrati contro 9-12% (fino a 8,9-11,6 cm) |
 
 Ho fatto girare questi guardiani e sono verdi: test:logic, bordocampo-876, bordocampo-1029, chioma-bordocampo-1029, spogliatoio-854, spogliatoio-1026, spalle-scene, infermeria-1018, infermeria-1029, scambio-1031 e ritiro-1029.
 Non ho fatto girare né la catena completa né la mappa: è compito del treno.
@@ -35,5 +36,6 @@ Il costo è minimo: SF1 aggiunge 2 chiamate di disegno e SF2 aggiunge 1 tela da 
 Foto prima e dopo, a 412 px, in project-files `giri/scene-fuori-partita/`.
 
 ## Candidati successivi
-- (SF5 e SF7 fatti; SF6 senza difetto.) Verdi anche dita-sf5, pavimento-sf7, gala-1029, gala-3d.
+- (SF5, SF7, SF8 fatti; SF6 senza difetto.) Verdi anche dita-sf5, pavimento-sf7, palleggio-sf8, gala-1029, gala-3d, impegni-863.
+- Mani in primo piano (firma, infermeria, spot, spogliatoio, bordo campo): nessun difetto grave; l'eroe dello spot tiene le dita un po' chiuse ad anello (clip), lieve.
 - Intervista 3D: eroe a manichino bianco in posa a T, ma la scena e' codice morto (si monta solo col rosso `__CPM_NO963`): non toccata.
