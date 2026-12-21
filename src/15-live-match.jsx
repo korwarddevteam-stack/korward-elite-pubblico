@@ -398,6 +398,9 @@ const INTX669=[
  {id:"ex_gol",ev:1,fam:"EROE",cond:c=>!!c.exClub&&c.eroeGolDaPoco,
   txt:c=>"⚽ Gol al "+c.exNome+"! "+c.eroe+" si ferma un attimo: davanti a lui c'è la curva che per anni ha cantato il suo nome.",cons:{},
   sc:[{et:"Esulto con i compagni",es:c=>c.eroe+" corre ad abbracciare la squadra: oggi la maglia è un'altra. "+(c.exFischi?"I fischi della curva salgono.":"Dalla curva arriva qualche applauso, ma meno di prima."),cons:{intesa:1,affetto:-2}},{et:"Non esulto, alzo una mano alla curva",es:c=>c.eroe+" resta immobile e alza una mano verso i suoi vecchi tifosi: un gesto di rispetto che la curva ricorda.",cons:{fiducia:1,affetto:2}},{et:"Chiedo scusa ai vecchi tifosi",es:c=>c.eroe+" si porta le mani al petto verso la curva e poi torna a centrocampo: i compagni lo capiscono.",cons:{coinv:1,affetto:1}}]},
+ {id:"ex_compagno",fam:"COMPAGNI",cond:c=>!!c.exComp&&c.mn>=4&&c.mn<=38,/* [PO-437] l'ex compagno ceduto, oggi avversario */
+  txt:c=>"🤝 Di fronte c'è "+c.exComp+": per anni ha diviso lo spogliatoio con "+c.eroe+(c.exCompArch==="amico"?", e fuori dal campo erano inseparabili":"")+". Al primo contrasto si guardano e per un attimo sorridono tutti e due.",cons:{},
+  sc:[{et:"Gli batto la mano e torno a giocare",es:c=>c.eroe+" gli dà una pacca sulla spalla: «Dopo ti offro la cena. Adesso però perdi.»",cons:{fiducia:1}},{et:"Nessuno sconto: il duello è vero",es:c=>c.eroe+" lo affronta a ogni pallone come un avversario qualsiasi: "+c.exComp+" ride, ma non molla un centimetro.",cons:{coinv:2}},{et:"Lo provoco come ai vecchi tempi",es:c=>c.eroe+" gli ricorda quella volta in allenamento: "+c.exComp+" scuote la testa e lo indica. Il pubblico non capisce, loro due sì.",cons:{coinv:1,intesa:1}}]},
  {id:"co_gol",ev:1,fam:"COMPAGNI",cond:c=>c.golFattoDaPoco&&!c.eroeGolDaPoco,
   txt:c=>"🤝 Gol della squadra: "+c.compagno+" esce dal mucchio dell'esultanza e va a cercare "+c.eroe+". «Adesso ne facciamo un altro, e lo fai tu.»",cons:{intesa:1},
   sc:[{et:"«Portamela, ci penso io»",es:c=>c.eroe+" gli risponde battendo la mano sul petto: da adesso "+c.compagno+" lo cercherà per primo.",cons:{coinv:2,intesa:1}},{et:"«Prima la teniamo»",es:c=>c.eroe+" gli chiede calma: il vantaggio si gestisce, il secondo gol si cerca senza scoprirsi.",cons:{fiducia:1,intesa:1}},{et:"Esulto e basta",es:c=>c.eroe+" ride e corre al centro: nessuna promessa, solo la voglia di ricominciare.",cons:{fiducia:1}}]},
@@ -3221,7 +3224,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      compagni ed avversari zero». Questo e' lo STATO NARRATIVO della proposta (docs/PROPOSTA-EROE-
      PROTAGONISTA.md §1), tenuto leggero: quel che serve per scegliere con criterio e non ripetersi.
      Nessun campo tocca il punteggio: il microsim resta l'unica autorita' del risultato. */
-  const ex1017Ref=useRef(null);ex1017Ref.current=exAvv1017(player,opponent);/* [giro 1017 PO-1206] il club ex dell'avversario, se c'e' */
+  const ex1017Ref=useRef(null);ex1017Ref.current=exAvv1017(player,opponent);const exComp437Ref=useRef(null);exComp437Ref.current=(typeof exCompagno437==="function"&&!/^(national|euroMondiale)/.test(String(context||"")))?exCompagno437(player,opponent):null;/* [PO-437] l'ex compagno ceduto che gioca nell'avversario *//* [giro 1017 PO-1206] il club ex dell'avversario, se c'e' */
   const narrRef669=useRef({duelliV:0,duelliP:0,occFallite:0,giocate:0,golSub:0,golFatti:0,
     ultima:-99,fatte:[],marcatura:0,intesa:0});
   /* [7.681.0] LA SCELTA IN SOSPESO: quale scheda ha appena parlato, con che opzioni e con quale
@@ -8018,7 +8021,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
                quando la panchina se ne accorge. E' cio' che trasforma tre momenti sparsi in un filo. */
             const _c669={mn:nx,diff:_mio-_suo,duelliV:_N.duelliV,duelliP:_N.duelliP,occFallite:_N.occFallite,
               giocate:_N.giocate,marcatura:_N.marcatura,golSubDaPoco:(_N.golSub>0&&(nx-(_N.golSubMn|0))<=6),eroe:"",compagno:"",
-              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0,/* [7.721.0] il tabellone nel contesto delle schede */
+              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exComp:(exComp437Ref.current?exComp437Ref.current.nome:""),exCompArch:(exComp437Ref.current?exComp437Ref.current.arch:""),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0,/* [7.721.0] il tabellone nel contesto delle schede */
               fatte:(_N.fatte||[]),scelte:(_N.scelte||[]),
               scelto:(id,ramo)=>{try{return (_N.scelte||[]).indexOf(id+"#"+ramo)>=0;}catch(_e){return false;}},
               haFatto:(id)=>{try{return (_N.fatte||[]).indexOf(id)>=0;}catch(_e){return false;}},
@@ -8048,7 +8051,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
               if(_fresche.length)_el=_fresche;
             }
             if(_ev722){const _ee=_el.filter(k=>k.ev);if(_ee.length)_el=_ee;}/* [7.722.0] evento fresco: prima le schede che lo raccontano */
-            {const _xe=_el.filter(k=>k.id==='ex_ritorno'||k.id==='ex_gol');if(_xe.length)_el=_xe;}/* [giro 1017 PO-1206] contro un ex club le due schede dell'ex passano avanti (esistono solo se l'avversario e' un ex) */
+            {const _xe=_el.filter(k=>k.id==='ex_ritorno'||k.id==='ex_gol'||k.id==='ex_compagno');if(_xe.length)_el=_xe;}/* [giro 1017 PO-1206] contro un ex club le due schede dell'ex passano avanti (esistono solo se l'avversario e' un ex) */
             if(_el.length){_intxK669=_el[Math.floor(_rndM()*_el.length)];
               if(!_no722){if(nx<46)_N.pt722=(_N.pt722|0)+1;if(_ev722&&_N.fatte.length>=4)_N.evExtra722=1;}}
           }
@@ -8595,7 +8598,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             const _ctx={mn:nx,diff:_mio-_suo,eroe:_eroe,compagno:_cmp,duelliV:_N.duelliV,duelliP:_N.duelliP,finK:(_intxK669&&_intxK669.finK)||null,
               occFallite:_N.occFallite,giocate:_N.giocate,marcatura:_N.marcatura,
               golSubDaPoco:(_N.golSub>0&&(nx-(_N.golSubMn|0))<=6),
-              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0};/* [7.721.0] stessi campi del contesto di selezione, cosi' txt/es non divergono */
+              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exComp:(exComp437Ref.current?exComp437Ref.current.nome:""),exCompArch:(exComp437Ref.current?exComp437Ref.current.arch:""),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0};/* [7.721.0] stessi campi del contesto di selezione, cosi' txt/es non divergono */
             try{intxCtxRef681.current=_ctx;}catch(_e681){}
             let _t=null;try{_t=_intxK669.txt(_ctx);}catch(_e){_t=null;}
             if(_t){

@@ -1759,6 +1759,13 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
         <p style={{fontSize:FS.caption,color:TH.text,lineHeight:1.6,margin:0}}>{bio}</p>
       </Card></Fisarmonica>
 
+      {(()=>{/* [PO-438] «Un anno dopo»: la pagina la scrive la scelta del dopo fatta nella stagione d'addio */const d=(typeof paginaDopo438==="function")?paginaDopo438(p):null;if(!d)return null;
+        return(<Card data-cpm="annodopo-438" style={{marginBottom:12,padding:"12px 14px"}}>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:4}}>Un anno dopo</div>
+          <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text,marginBottom:4}}>{d.e} {d.t} · {d.dove}</div>
+          <p style={{fontSize:FS.small,color:TH.text,lineHeight:1.5,margin:0}}>{d.testo}</p>
+        </Card>);})()}
+
       {/* Actions */}
       <Btn onClick={()=>{const txt=buildCareerCard(p);if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>alert("📋 Riepilogo copiato negli appunti!")).catch(()=>alert(txt));}else{alert(txt);}}}/* [6.45.0 RC] .catch: una clipboard bloccata non deve generare una promise rejection non gestita → fallback al testo */ v="ghost" fw style={{padding:"12px",fontSize:FS.body,marginBottom:8}}>
         📋 Copia Riepilogo Carriera

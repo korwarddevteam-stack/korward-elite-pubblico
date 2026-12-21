@@ -6703,6 +6703,101 @@ function puoFermarsi913(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G
   return !!(p&&p.contractExpired&&(p.proStatus||"u18")==="pro"&&!p.loan&&!p.retired&&!p.pausa913&&(p.week||1)<=PAUSA913.ultimaSett);}catch(_e){return false;}}
 if(typeof window!=='undefined'){window.PAUSA913=PAUSA913;window.statoPausa913=statoPausa913;window.puoFermarsi913=puoFermarsi913;}
 // generate transfer offer based on player OVR and prestige match
+/* [PO-438 · decisione di Antonio 21/12 09:10, «Sì, falla»] L'ULTIMO CONTRATTO. Dai 32 anni le offerte si accorciano (al massimo 2 anni, dai 34 uno
+   solo: rinnovo e mercato, al chokepoint generateTransferOffer e in openNegoModal). Con l'ultimo anno di contratto (dalla 28ª settimana) o da
+   svincolato, la card «L'ultimo contratto» offre tre strade con un club VERO dietro ciascuna: chiudere nel club del cuore (quello delle tue
+   stagioni piu' lunghe), un'avventura all'estero (un club di un altro paese, stipendio piu' alto), tornare a casa (un club della tua nazione,
+   il primo da professionista se e' li'). Da svincolato l'offerta arriva subito; sotto contratto la scelta resta e l'offerta arriva quando il
+   contratto scade. Nella stagione d'addio (retireAnnounced) arriva l'offerta per il DOPO: allenatore delle giovanili, dirigente, opinionista
+   TV; la scelta scrive la pagina «Un anno dopo» del fine carriera. Salvato: p.ultimo438={s,strada,club,attesa}, p.dopo438={ruolo,dove,s}
+   (facoltativi). Rosso window.__CPM_NO_G438: durate, card e pagina di prima. */
+function _no438(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G438;}catch(_e){return false;}}
+function durata438(p,d){if(_no438()||!p||(p.proStatus||"u18")!=="pro")return d;const a=p.age||18;if(a>=34)return 1;if(a>=32)return Math.min(d,2);return d;}
+function ultimo438Aperto(p){try{if(_no438()||!p||(p.proStatus||"u18")!=="pro"||(p.age||18)<32||p.loan||p.retired||p.retireAnnounced===(p.season||1))return false;
+  const u=p.ultimo438;if(u&&u.s===(p.season||1)&&!u.attesa)return false;
+  return !!p.contractExpired||(((p.contract&&p.contract.duration)||2)<=1&&(p.week||1)>=28);}catch(_e){return false;}}
+function _clubV438(c){return c&&!c.isU18&&!/-nt$/.test(String(c.id||""))&&c.id;}
+function strade438(p){
+  const sn=p.season||1,cur=p.club||{},cp=cur.p||65,nome=p.name||"x";
+  const f0=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[p.nation]&&NAT_CLUB_DATA[p.nation].nat)||null;
+  const by={};(p.history||[]).forEach(h=>{if(!h||!h.clubId||/Primavera|U18/i.test(String(h.league||"")+String(h.club||"")))return;by[h.clubId]=by[h.clubId]||{n:0,g:0};by[h.clubId].n++;by[h.clubId].g+=(h.goals||0);});
+  if(_clubV438(cur)){by[cur.id]=by[cur.id]||{n:0,g:0};by[cur.id].n++;}
+  const cuoreId=Object.keys(by).sort((a,b)=>(by[b].n-by[a].n)||(by[b].g-by[a].g)||(a<b?-1:1))[0];
+  const cuore=CLUBS.find(c=>c.id===cuoreId)||(_clubV438(cur)?cur:null);
+  const scegli=(L,k)=>L.length?L[_mix871(hashStr(nome+"|438|"+k+"|"+sn))%L.length]:null;
+  const vic=(L,lo,hi)=>{const a=L.filter(c=>(c.p||60)>=lo&&(c.p||60)<=hi);return a.length?a:L;};
+  const estL=CLUBS.filter(c=>_clubV438(c)&&c.nat&&c.nat!==f0&&c.nat!==cur.nat&&c.id!==(cuore&&cuore.id));
+  const estero=scegli(vic(estL,cp-12,cp+3),"estero");
+  const casaL=CLUBS.filter(c=>_clubV438(c)&&f0&&c.nat===f0&&c.id!==(cuore&&cuore.id)&&c.id!==cur.id);
+  const primo=(p.history||[]).find(h=>h&&h.clubId&&!/Primavera|U18/i.test(String(h.league||"")+String(h.club||"")));
+  const primoC=primo&&casaL.find(c=>c.id===primo.clubId);
+  const casa=primoC||scegli(vic(casaL,cp-10,cp+2),"casa");
+  return[
+    {id:"cuore",e:"❤️",t:"Chiudere nel club del cuore",club:cuore,d:cuore?(cuore.id===cur.id?"Resti nel club dove hai giocato più stagioni: un rinnovo breve per chiudere lì.":"Torni dove hai lasciato il cuore: lì ti aspettano da anni."):"Non hai ancora un club del cuore."},
+    {id:"estero",e:"✈️",t:"Un'avventura all'estero",club:estero,d:estero?("Un campionato nuovo, una lingua nuova: il "+estero.n+" ti offre un ingaggio più alto."):"Nessun club all'estero ti cerca."},
+    {id:"casa",e:"🏠",t:"Tornare a casa",club:casa,d:casa?(primoC?"Il club dove hai cominciato da professionista ti rivuole.":"Un club del tuo paese, vicino alla famiglia: il "+casa.n+"."):"Nessun club del tuo paese ti cerca."}];
+}
+/* l'offerta della strada scelta (null se la strada e' il rinnovo col club attuale: lo gestisce la trattativa) */
+function offerta438(p,strada){try{const S=strade438(p).find(x=>x.id===strada);if(!S||!S.club)return null;
+  if(strada==="cuore"&&p.club&&S.club.id===p.club.id)return null;/* il club attuale: rinnovo, non trasferimento */
+  const o=generateTransferOffer({...p,retireAnnounced:null},{mode:"club",clubId:S.club.id,forza:true});if(!o)return null;
+  const m=strada==="estero"?1.2:strada==="casa"?0.9:1;
+  return{...o,type:"trasferimento definitivo",wage:Math.round((o.wage||1000)*m),duration:durata438(p,strada==="estero"?2:1),minutaggio:Math.max(o.minutaggio||60,65),strada438:strada};}catch(_e){return null;}}
+const DOPO438=[
+  {id:"giovanili",e:"🧢",t:"Allenatore delle giovanili",dove:p=>{const S=strade438(p)[0];return (S.club&&S.club.n)||((p.club&&p.club.n)||"il tuo club");},
+   pagina:(d,p)=>"Un anno dopo sei in panchina con i ragazzi del "+d.dove+". Al primo allenamento ti chiedono di rifare il tuo gol più bello: lo rifai, e capisci che il calcio non è finito."},
+  {id:"dirigente",e:"🏛️",t:"Dirigente del club",dove:p=>(p.club&&p.club.n)||"il tuo club",
+   pagina:(d,p)=>"Un anno dopo hai un ufficio al "+d.dove+" e una scrivania piena di contratti. Il primo che firmi è quello di un ragazzo che gioca nel tuo vecchio ruolo."},
+  {id:"tv",e:"🎙️",t:"Opinionista TV",dove:p=>{try{const L=(typeof TELECRONISTI!=="undefined"&&TELECRONISTI)||[];return L.length?L[Math.abs(hashStr(String(p.name||"x")+"|tv438"))%L.length].em:"Korward Sport";}catch(_e){return "Korward Sport";}},
+   pagina:(d,p)=>"Un anno dopo sei in studio a "+d.dove+" ogni domenica sera. I tuoi ex compagni ti scrivono dopo ogni puntata: qualcuno ride, qualcuno non è d'accordo."}];
+function dopo438Aperto(p){return !_no438()&&!!p&&(p.proStatus||"u18")==="pro"&&p.retireAnnounced===(p.season||1)&&(p.week||1)>=8&&!p.dopo438&&!p.retired;}
+function paginaDopo438(p){try{if(_no438()||!p||!p.dopo438)return null;const D=DOPO438.find(x=>x.id===p.dopo438.ruolo);return D?{e:D.e,t:D.t,dove:p.dopo438.dove,testo:D.pagina(p.dopo438,p)}:null;}catch(_e){return null;}}
+function CardUltimo438({player,onScegli}){
+  if(!ultimo438Aperto(player))return null;const S=strade438(player);const att=player.ultimo438&&player.ultimo438.attesa&&player.ultimo438.s===(player.season||1)?player.ultimo438:null;
+  return(<Card data-cpm="ultimo-438" style={{padding:"12px 14px",marginBottom:8}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>L'ultimo contratto</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:8,lineHeight:1.4}}>{player.age} anni{player.contractExpired?" · sei svincolato":" · ultimo anno di contratto"}. Ogni offerta adesso dura al massimo {(player.age||18)>=34?"un anno":"due anni"}: scegli come vuoi chiudere.</div>
+    {S.map(x=>(<button key={x.id} data-strada438={x.id} data-club438={x.club?x.club.n:""} disabled={!x.club} onClick={()=>x.club&&onScegli(x.id)} className={x.club?"cpm-press":""}
+      style={{display:"block",width:"100%",textAlign:"left",padding:"10px 12px",marginTop:6,borderRadius:RAD.md,border:"1px solid "+(att&&att.strada===x.id?TH.primary:TH.cardBorder),background:att&&att.strada===x.id?TH.primaryTint:TH.surface2,color:TH.text,cursor:x.club?"pointer":"not-allowed",opacity:x.club?1:0.55}}>
+      <div style={{fontSize:FS.small,fontWeight:FW.bold}}>{x.e} {x.t}{x.club?<span style={{fontWeight:FW.medium,color:TH.muted}}>{" · "+x.club.n}</span>:null}</div>
+      <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2,lineHeight:1.35}}>{x.d}</div></button>))}
+    {att&&<div data-cpm="attesa438" style={{fontSize:FS.caption,color:TH.faint,marginTop:8}}>Hai scelto: a fine contratto parlerai solo con il {att.club}.</div>}
+  </Card>);}
+function CardDopo438({player,onScegli}){
+  if(!dopo438Aperto(player))return null;
+  return(<Card data-cpm="dopo-438" style={{padding:"12px 14px",marginBottom:8}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>Il dopo</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:8,lineHeight:1.4}}>Hai annunciato l'addio e il telefono non smette di suonare: tre proposte per quando appenderai le scarpe.</div>
+    {DOPO438.map(x=>(<button key={x.id} data-dopo438={x.id} onClick={()=>onScegli(x.id,x.dove(player))} className="cpm-press"
+      style={{display:"block",width:"100%",textAlign:"left",padding:"10px 12px",marginTop:6,borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer"}}>
+      <div style={{fontSize:FS.small,fontWeight:FW.bold}}>{x.e} {x.t}</div>
+      <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{x.dove(player)}</div></button>))}
+  </Card>);}
+/* [PO-439 · decisione di Antonio 21/12 09:10, «Sì, falla»] LA TUA STAGIONE FISICA. Dai 30 anni, nelle prime 4 settimane, la card in Home chiede come
+   preparare la stagione. Effetti dichiarati sul tasto e applicati nei due punti che gia' decidono corpo e infortuni (nessun nuovo sorteggio):
+   · preparazione intensa: calo fisico settimanale x0,55, rischio d'infortunio x1,35;
+   · gestione dei minuti: calo x0,85, rischio x0,65, 4 di stanchezza in meno a settimana;
+   · lavoro sulla tecnica: calo invariato ma solo su velocita'/fisico (la tecnica non scende) e a volte +1 su tecnica o passaggio; rischio x1.
+   Moltiplica la probabilita' del calo di weeklyGrowthFields (31+) e il fattore _fx24 dei due rischi d'infortunio dell'eroe (simulata e dal
+   vivo); i compagni (passoRosa914) non ne sono toccati. Salvato p.fisico439={s,piano} (facoltativo). Rosso window.__CPM_NO_G439. */
+function _no439(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G439;}catch(_e){return false;}}
+const PIANI439=[
+  {id:"intensa",e:"🏋️",t:"Preparazione intensa",d:"Il corpo regge meglio: calo fisico quasi dimezzato. Più carichi, più rischio d'infortunio (+35%).",decl:0.55,inf:1.35,fat:0},
+  {id:"minuti",e:"⏱️",t:"Gestione dei minuti",d:"Riposo e turnover: infortuni −35%, recuperi più veloci. Il calo fisico rallenta poco.",decl:0.85,inf:0.65,fat:-4},
+  {id:"tecnica",e:"🎯",t:"Lavoro sulla tecnica",d:"Le gambe calano come sempre, ma tecnica e tiro restano: ogni tanto +1 su tecnica o passaggio.",decl:1,inf:1,fat:0,soloFisico:true,piu:0.08}];
+function fisico439(p){const N={decl:1,inf:1,fat:0,soloFisico:false,piu:0,id:null};try{if(_no439()||!p||(p.age||18)<30)return N;const f=p.fisico439;if(!f||f.s!==(p.season||1))return N;
+  const P=PIANI439.find(x=>x.id===f.piano);return P?{...N,...P}:N;}catch(_e){return N;}}
+function fisico439Aperto(p){return !_no439()&&!!p&&(p.proStatus||"u18")==="pro"&&(p.age||18)>=30&&(p.week||1)<=4&&!p.retired&&!(p.fisico439&&p.fisico439.s===(p.season||1));}
+function CardFisico439({player,onScegli}){
+  if(!fisico439Aperto(player))return null;
+  return(<Card data-cpm="fisico-439" style={{padding:"12px 14px",marginBottom:8}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>La tua stagione fisica</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:8,lineHeight:1.4}}>{player.age} anni. Lo staff ti chiede come preparare la stagione: la scelta vale fino all'estate.</div>
+    {PIANI439.map(x=>(<button key={x.id} data-piano439={x.id} onClick={()=>onScegli(x.id)} className="cpm-press"
+      style={{display:"block",width:"100%",textAlign:"left",padding:"10px 12px",marginTop:6,borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer"}}>
+      <div style={{fontSize:FS.small,fontWeight:FW.bold}}>{x.e} {x.t}</div>
+      <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2,lineHeight:1.35}}>{x.d}</div></button>))}
+  </Card>);}
 function generateTransferOffer(player,pref){
   // [6.34.0 STAB-9] niente offerte di trasferimento mentre sei in PRESTITO — guardia al CHOKEPOINT unico
   //   (prima solo 1 dei 3 call-site controllava !p.loan: il mercato invernale e il bottone «genera offerta»
@@ -6787,7 +6882,7 @@ function generateTransferOffer(player,pref){
   const _minMatches=isLoanObl?10:null;
   const _baseWage=_ovrToWageWeekly133(pOvr,club.p);
   let wage=Math.round(_baseWage*(1+rngF(-0.1,0.1))*(player.hasAgent?1.15:1.0));
-  const duration=isPrestito?1:rng(2,4);
+  const duration=isPrestito?1:durata438(player,rng(2,4));/* [PO-438] dai 32 anni al massimo 2, dai 34 uno */
   let minutaggio=isPrestito?rng(30,70):rng(50,90),moralBonus=rng(5,20),growthBonus=rng(5,15);
   if(_g351){/* [giro 351] vedi sopra */
     const _fl=_verso351==="su"?30:_verso351==="pari"?(_rNow351>=2?70:45):(_rNow351>=3?75:_rNow351===2?70:45);
@@ -9936,6 +10031,87 @@ function syncTeammateNames(player){
    mondo fuori pesca solo da li'. Storico vecchio senza `mates`: resta la ricostruzione di prima. Rosso __CPM_NO_GEXV. */
 function matesVeri_ex(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_GEXV)return undefined;
   const a=(p&&p.teammates||[]).map(t=>t&&t.name).filter(n=>n&&n!=="Compagno");return a.length?a.slice(0,3):undefined;}catch(_e){return undefined;}}
+/* [PO-437 · decisione di Antonio 21/12 09:10, «Sì, falla»] COMPAGNI CON UN'ETA'. La rosa non portava l'eta' del singolo: ora ogni slot ne ha una,
+   derivata dalla stessa regola della rosa (nessun campo salvato): eta' d'arrivo seminata su club+slot+generazione (titolari 23-29, panchina 20-27,
+   portieri +1, Under-21 sempre sotto i 21) piu' gli anni nel club (anniClub871). Chi c'e' da 7 anni ne ha 6 in piu' di quando e' arrivato.
+   A fine stagione, se uno dei tre dello spogliatoio non e' piu' nella rosa della stagione nuova (il suo slot cambia generazione, giro 7.8.16),
+   non sparisce in silenzio: il veterano (mentore/capitano da 31 anni, gli altri da 33) SI RITIRA e saluta; il piu' giovane e' CEDUTO a un club
+   della stessa lega e da li' puo' tornare da avversario (riga nella «Prossima» e scheda in partita, accanto al ritorno da ex del giro 1017).
+   Salvato solo: p.saluti437={s,list,letto} e p.exCompagni437=[{nome,arch,eta,tipo,s,clubId,club,da}] (facoltativi). Rosso window.__CPM_NO_G437. */
+function _no437(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G437;}catch(_e){return false;}}
+function etaRosa437(club,season,i){
+  if(_no437())return null;
+  const ss=Math.max(1,season||1),cid=(club&&(club.id||club.n))||"x";
+  const ph=Math.abs(hashStr(cid+"_ph_"+i))%7,gen=Math.floor((ss+ph)/7);
+  const h=_mix871(hashStr(cid+"|eta437|"+i+"|"+gen));
+  const anni=anniClub871(club,ss,i);
+  if(i===22)return 17+((h>>>4)%2)+Math.min(2,anni-1);/* Under-21: resta sotto i 21 */
+  let arr=(i>=1&&i<=10)?23+(h%7):20+(h%8);if(i===0||i===11)arr+=1;
+  return arr+anni-1;
+}
+/* eta' di un compagno per nome nella rosa del club (null se non c'e' o col rosso) */
+function etaCompagno437(p,nome){try{if(_no437()||!p||!p.club||!nome)return null;const R=generateTeamRoster(p.club,p.season||1)||[];
+  const i=R.findIndex(q=>q&&q.name===nome);return i<0?null:etaRosa437(p.club,p.season||1,i);}catch(_e){return null;}}
+function _dest437(club,nome,s){try{const lg=club&&club.lg,cid=club&&club.id;
+  let pool=CLUBS.filter(c=>c&&!c.isU18&&c.id!==cid&&c.lg===lg&&!/-nt$/.test(String(c.id||"")));
+  if(!pool.length)pool=CLUBS.filter(c=>c&&!c.isU18&&c.id!==cid&&c.nat===(club&&club.nat)&&!/-nt$/.test(String(c.id||"")));
+  if(!pool.length)return null;const c=pool[_mix871(hashStr(nome+"|dest437|"+s))%pool.length];return{id:c.id,n:c.n};}catch(_e){return null;}}
+/* chi dei tre dello spogliatoio lascia il club fra la stagione p.season e newSeason. Funzione pura dei dati. */
+function partenze437(p,newSeason){
+  try{
+    if(_no437()||!p||(p.proStatus||"u18")!=="pro"||!p.club)return[];
+    const sn=p.season||1,club=p.club;
+    const old=generateTeamRoster(club,sn)||[],nu=new Set((generateTeamRoster(club,newSeason)||[]).map(q=>q&&q.name));
+    const out=[];
+    for(const t of (p.teammates||[])){
+      if(!t||!t.name||t.name==="Compagno"||nu.has(t.name))continue;
+      const i=old.findIndex(q=>q&&q.name===t.name);if(i<0)continue;
+      const eta=etaRosa437(club,sn,i);if(eta==null)continue;
+      const vet=(t.archetype==="mentore"||t.archetype==="capitano"||t.archetype==="ex_capitano")?31:33;
+      const d=eta>=vet?null:_dest437(club,t.name,sn);
+      out.push({nome:t.name,arch:t.archetype,eta,tipo:d?"ceduto":"ritiro",s:sn,da:club.n||club.name||"",clubId:d?d.id:null,club:d?d.n:null,bond:t.bond!=null?t.bond:40});
+    }
+    return out;
+  }catch(_e){return[];}
+}
+const SALUTO437={
+  ritiro:{mentore:"«Ho appeso le scarpe al chiodo. L'ultima cosa che ti chiedo: quello che ti ho insegnato, un giorno insegnalo a un ragazzo.»",
+    capitano:"«Lascio il calcio e lascio a voi lo spogliatoio. Tienilo unito: adesso tocca a te dare l'esempio.»",
+    ex_capitano:"«Ho dato tutto a questa maglia. Smetto sereno, perché resta in buone mani.»",
+    amico:"«Il fisico non mi segue più: smetto. Ma al tuo prossimo gol voglio vederti esultare verso la tribuna, io ci sarò.»",
+    conflittuale:"«Ci siamo contesi il posto per anni. Smetto, e ti dico la verità: mi hai reso migliore.»"},
+  ceduto:{mentore:"«Vado al {club}. Ti ho insegnato tutto quello che sapevo: adesso ci vediamo da avversari.»",
+    capitano:"«Il {club} mi ha voluto e ho detto sì. Quando ci affrontiamo, niente sconti.»",
+    ex_capitano:"«Riparto dal {club}. Ci vediamo in campo, ex compagno.»",
+    amico:"«Mi hanno ceduto al {club}. Ci sentiamo tutti i giorni, ma quando ci affrontiamo non aspettarti regali.»",
+    conflittuale:"«Vado al {club}: lì il posto è mio. Quando ci affrontiamo vedremo chi aveva ragione.»"}};
+function saluto437(x){const T=(SALUTO437[x.tipo]||{})[x.arch]||(x.tipo==="ritiro"?"«Smetto. È stato un onore giocare con te.»":"«Vado al {club}. Ci vediamo in campo.»");return T.replace("{club}",x.club||"nuovo club");}
+/* l'ex compagno ceduto che gioca nella squadra che stai per affrontare (il piu' recente), o null */
+function exCompagno437(p,opp){try{if(_no437()||!p||!opp)return null;const oid=opp.id||opp.opponentId,on=opp.n||opp.name||opp.opponentName;
+  const L=(p.exCompagni437||[]).filter(x=>x&&x.tipo==="ceduto"&&((oid&&x.clubId===oid)||(on&&x.club===on)));
+  if(!L.length)return null;const x=L[L.length-1];return{...x,eta:(x.eta||0)+Math.max(0,(p.season||1)-(x.s||1)-1)};}catch(_e){return null;}}
+/* lo stato da salvare al passaggio di stagione: saluti da mostrare, registro degli ex, diario; i nuovi titolari di un ruolo non ereditano il legame di chi e' partito */
+function applicaPartenze437(p,newSeason,newTeammates){
+  const L=partenze437(p,newSeason);if(!L.length)return{teammates:newTeammates};
+  const tms=(newTeammates||[]).map(n=>{const o=L.find(x=>x.arch===n.archetype&&x.nome!==n.name);return o?{...n,bond:40,bondMilestones:[]}:n;});
+  const diario=L.map(x=>({season:p.season||1,week:38,type:"story",e:x.tipo==="ritiro"?"👋":"✈️",headline:x.tipo==="ritiro"?(x.nome+" si ritira a "+x.eta+" anni"):(x.nome+" passa al "+x.club),body:saluto437(x),color:"#0891b2"}));
+  return{teammates:tms,saluti437:{s:newSeason,list:L,letto:false},exCompagni437:[...(p.exCompagni437||[]),...L].slice(-12),diario};
+}
+/* [PO-437] i saluti di inizio stagione: chi si e' ritirato e chi e' stato ceduto, con le sue parole. Un tocco e la card si chiude (morale +2). */
+function CardSaluti437({player,onChiudi}){
+  const S=player&&player.saluti437;if(_no437()||!S||S.letto||S.s!==(player.season||1)||(player.week||1)>6||!(S.list||[]).length)return null;
+  return(<Card data-cpm="saluti-437" style={{padding:"12px 14px",marginBottom:8}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>Lo spogliatoio cambia</div>
+    {S.list.map(x=>{const ar=(typeof TEAMMATE_ARCHETYPES!=="undefined"&&TEAMMATE_ARCHETYPES.find(z=>z.id===x.arch))||{};
+      return(<div key={x.nome} data-saluto437={x.tipo} style={{display:"flex",gap:10,alignItems:"flex-start",padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
+        <div style={{flexShrink:0}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={x.nome} larg={40}/>;}catch(_e){return null;}})()}</div>
+        <div style={{flex:1,minWidth:0}}>
+          <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{x.tipo==="ritiro"?"👋 ":"✈️ "}{x.nome} <span style={{fontSize:FS.caption,color:TH.muted,fontWeight:FW.medium}}>· {ar.name||"Compagno"} · {x.eta} anni</span></div>
+          <div style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>{x.tipo==="ritiro"?"Si ritira dopo l'ultima stagione al "+x.da+".":"Ceduto al "+x.club+": lo ritroverai da avversario."}</div>
+          <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.4,marginTop:4,fontStyle:"italic"}}>{saluto437(x)}</div>
+        </div></div>);})}
+    <Btn v="outline" fw onClick={onChiudi} style={{marginTop:8}}>Ricambia il saluto</Btn>
+  </Card>);}
 // Sprint 24 — pick 3 journalists (seeded random selection from pool)
 function generateJournalists(){
   const pool=shuffle([...JOURNALIST_POOL]);
@@ -41060,6 +41236,9 @@ const INTX669=[
  {id:"ex_gol",ev:1,fam:"EROE",cond:c=>!!c.exClub&&c.eroeGolDaPoco,
   txt:c=>"⚽ Gol al "+c.exNome+"! "+c.eroe+" si ferma un attimo: davanti a lui c'è la curva che per anni ha cantato il suo nome.",cons:{},
   sc:[{et:"Esulto con i compagni",es:c=>c.eroe+" corre ad abbracciare la squadra: oggi la maglia è un'altra. "+(c.exFischi?"I fischi della curva salgono.":"Dalla curva arriva qualche applauso, ma meno di prima."),cons:{intesa:1,affetto:-2}},{et:"Non esulto, alzo una mano alla curva",es:c=>c.eroe+" resta immobile e alza una mano verso i suoi vecchi tifosi: un gesto di rispetto che la curva ricorda.",cons:{fiducia:1,affetto:2}},{et:"Chiedo scusa ai vecchi tifosi",es:c=>c.eroe+" si porta le mani al petto verso la curva e poi torna a centrocampo: i compagni lo capiscono.",cons:{coinv:1,affetto:1}}]},
+ {id:"ex_compagno",fam:"COMPAGNI",cond:c=>!!c.exComp&&c.mn>=4&&c.mn<=38,/* [PO-437] l'ex compagno ceduto, oggi avversario */
+  txt:c=>"🤝 Di fronte c'è "+c.exComp+": per anni ha diviso lo spogliatoio con "+c.eroe+(c.exCompArch==="amico"?", e fuori dal campo erano inseparabili":"")+". Al primo contrasto si guardano e per un attimo sorridono tutti e due.",cons:{},
+  sc:[{et:"Gli batto la mano e torno a giocare",es:c=>c.eroe+" gli dà una pacca sulla spalla: «Dopo ti offro la cena. Adesso però perdi.»",cons:{fiducia:1}},{et:"Nessuno sconto: il duello è vero",es:c=>c.eroe+" lo affronta a ogni pallone come un avversario qualsiasi: "+c.exComp+" ride, ma non molla un centimetro.",cons:{coinv:2}},{et:"Lo provoco come ai vecchi tempi",es:c=>c.eroe+" gli ricorda quella volta in allenamento: "+c.exComp+" scuote la testa e lo indica. Il pubblico non capisce, loro due sì.",cons:{coinv:1,intesa:1}}]},
  {id:"co_gol",ev:1,fam:"COMPAGNI",cond:c=>c.golFattoDaPoco&&!c.eroeGolDaPoco,
   txt:c=>"🤝 Gol della squadra: "+c.compagno+" esce dal mucchio dell'esultanza e va a cercare "+c.eroe+". «Adesso ne facciamo un altro, e lo fai tu.»",cons:{intesa:1},
   sc:[{et:"«Portamela, ci penso io»",es:c=>c.eroe+" gli risponde battendo la mano sul petto: da adesso "+c.compagno+" lo cercherà per primo.",cons:{coinv:2,intesa:1}},{et:"«Prima la teniamo»",es:c=>c.eroe+" gli chiede calma: il vantaggio si gestisce, il secondo gol si cerca senza scoprirsi.",cons:{fiducia:1,intesa:1}},{et:"Esulto e basta",es:c=>c.eroe+" ride e corre al centro: nessuna promessa, solo la voglia di ricominciare.",cons:{fiducia:1}}]},
@@ -43883,7 +44062,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      compagni ed avversari zero». Questo e' lo STATO NARRATIVO della proposta (docs/PROPOSTA-EROE-
      PROTAGONISTA.md §1), tenuto leggero: quel che serve per scegliere con criterio e non ripetersi.
      Nessun campo tocca il punteggio: il microsim resta l'unica autorita' del risultato. */
-  const ex1017Ref=useRef(null);ex1017Ref.current=exAvv1017(player,opponent);/* [giro 1017 PO-1206] il club ex dell'avversario, se c'e' */
+  const ex1017Ref=useRef(null);ex1017Ref.current=exAvv1017(player,opponent);const exComp437Ref=useRef(null);exComp437Ref.current=(typeof exCompagno437==="function"&&!/^(national|euroMondiale)/.test(String(context||"")))?exCompagno437(player,opponent):null;/* [PO-437] l'ex compagno ceduto che gioca nell'avversario *//* [giro 1017 PO-1206] il club ex dell'avversario, se c'e' */
   const narrRef669=useRef({duelliV:0,duelliP:0,occFallite:0,giocate:0,golSub:0,golFatti:0,
     ultima:-99,fatte:[],marcatura:0,intesa:0});
   /* [7.681.0] LA SCELTA IN SOSPESO: quale scheda ha appena parlato, con che opzioni e con quale
@@ -48680,7 +48859,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
                quando la panchina se ne accorge. E' cio' che trasforma tre momenti sparsi in un filo. */
             const _c669={mn:nx,diff:_mio-_suo,duelliV:_N.duelliV,duelliP:_N.duelliP,occFallite:_N.occFallite,
               giocate:_N.giocate,marcatura:_N.marcatura,golSubDaPoco:(_N.golSub>0&&(nx-(_N.golSubMn|0))<=6),eroe:"",compagno:"",
-              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0,/* [7.721.0] il tabellone nel contesto delle schede */
+              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exComp:(exComp437Ref.current?exComp437Ref.current.nome:""),exCompArch:(exComp437Ref.current?exComp437Ref.current.arch:""),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0,/* [7.721.0] il tabellone nel contesto delle schede */
               fatte:(_N.fatte||[]),scelte:(_N.scelte||[]),
               scelto:(id,ramo)=>{try{return (_N.scelte||[]).indexOf(id+"#"+ramo)>=0;}catch(_e){return false;}},
               haFatto:(id)=>{try{return (_N.fatte||[]).indexOf(id)>=0;}catch(_e){return false;}},
@@ -48710,7 +48889,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
               if(_fresche.length)_el=_fresche;
             }
             if(_ev722){const _ee=_el.filter(k=>k.ev);if(_ee.length)_el=_ee;}/* [7.722.0] evento fresco: prima le schede che lo raccontano */
-            {const _xe=_el.filter(k=>k.id==='ex_ritorno'||k.id==='ex_gol');if(_xe.length)_el=_xe;}/* [giro 1017 PO-1206] contro un ex club le due schede dell'ex passano avanti (esistono solo se l'avversario e' un ex) */
+            {const _xe=_el.filter(k=>k.id==='ex_ritorno'||k.id==='ex_gol'||k.id==='ex_compagno');if(_xe.length)_el=_xe;}/* [giro 1017 PO-1206] contro un ex club le due schede dell'ex passano avanti (esistono solo se l'avversario e' un ex) */
             if(_el.length){_intxK669=_el[Math.floor(_rndM()*_el.length)];
               if(!_no722){if(nx<46)_N.pt722=(_N.pt722|0)+1;if(_ev722&&_N.fatte.length>=4)_N.evExtra722=1;}}
           }
@@ -49257,7 +49436,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             const _ctx={mn:nx,diff:_mio-_suo,eroe:_eroe,compagno:_cmp,duelliV:_N.duelliV,duelliP:_N.duelliP,finK:(_intxK669&&_intxK669.finK)||null,
               occFallite:_N.occFallite,giocate:_N.giocate,marcatura:_N.marcatura,
               golSubDaPoco:(_N.golSub>0&&(nx-(_N.golSubMn|0))<=6),
-              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0};/* [7.721.0] stessi campi del contesto di selezione, cosi' txt/es non divergono */
+              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exComp:(exComp437Ref.current?exComp437Ref.current.nome:""),exCompArch:(exComp437Ref.current?exComp437Ref.current.arch:""),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0};/* [7.721.0] stessi campi del contesto di selezione, cosi' txt/es non divergono */
             try{intxCtxRef681.current=_ctx;}catch(_e681){}
             let _t=null;try{_t=_intxK669.txt(_ctx);}catch(_e){_t=null;}
             if(_t){
@@ -67584,6 +67763,13 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
         <p style={{fontSize:FS.caption,color:TH.text,lineHeight:1.6,margin:0}}>{bio}</p>
       </Card></Fisarmonica>
 
+      {(()=>{/* [PO-438] «Un anno dopo»: la pagina la scrive la scelta del dopo fatta nella stagione d'addio */const d=(typeof paginaDopo438==="function")?paginaDopo438(p):null;if(!d)return null;
+        return(<Card data-cpm="annodopo-438" style={{marginBottom:12,padding:"12px 14px"}}>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:4}}>Un anno dopo</div>
+          <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text,marginBottom:4}}>{d.e} {d.t} · {d.dove}</div>
+          <p style={{fontSize:FS.small,color:TH.text,lineHeight:1.5,margin:0}}>{d.testo}</p>
+        </Card>);})()}
+
       {/* Actions */}
       <Btn onClick={()=>{const txt=buildCareerCard(p);if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>alert("📋 Riepilogo copiato negli appunti!")).catch(()=>alert(txt));}else{alert(txt);}}}/* [6.45.0 RC] .catch: una clipboard bloccata non deve generare una promise rejection non gestita → fallback al testo */ v="ghost" fw style={{padding:"12px",fontSize:FS.body,marginBottom:8}}>
         📋 Copia Riepilogo Carriera
@@ -72430,7 +72616,7 @@ const getThisWeekMatchday=()=>{
     const r=seededRng(((seed>>>0)||1));
     const matchFat=clamp((p.fatigue||0)+12+Math.round(r()*10),0,100);
     const roll=r();
-    const _fx24=(typeof window!=='undefined'&&window.__CPM_NO_STAFF24)?1:1-0.08*prepInfLv281(p);/* [7.989.0 F1] fisioterapista · [PO-281] ora preparatore atletico */
+    const _fx24=((typeof window!=='undefined'&&window.__CPM_NO_STAFF24)?1:1-0.08*prepInfLv281(p))*fisico439(p).inf;/* [PO-439] la stagione fisica scelta *//* [7.989.0 F1] fisioterapista · [PO-281] ora preparatore atletico */
     if(_g310D()){if(!(roll<rischio310(matchFat,_fx24,quota)))return {};}
     else if(!((matchFat>82&&roll<0.07*_fx24)||(matchFat>68&&roll<0.03*_fx24)))return {};
     const sev=r();
@@ -72484,10 +72670,12 @@ const getThisWeekMatchday=()=>{
       });
     }
     stats=trainerPiano281(p,stats);/* [PO-281] piano del personal trainer: +1 deterministico sull'attributo scelto */
+    {const _f=fisico439(p);if(_f.piu&&Math.random()<_f.piu){const _k=Math.random()<0.5?'tecnica':'passaggio';stats[_k]=clamp((stats[_k]||60)+1,1,99);}if(_f.fat)fatigueDelta+=_f.fat;}/* [PO-439] lavoro sulla tecnica / gestione dei minuti */
     if((p.age||18)>=31){
       const _dp=(typeof window!=='undefined'&&window.__CPM_NO_156)?((p.age||18)>=35?0.20:(p.age||18)>=33?0.14:0.08):((p.age||18)>=35?0.35:(p.age||18)>=33?0.30:0.22);/* [giro 69 PO-156 «A — Curva netta»] declino fisico vero: misurato, a 31+ l'OVR restava quello dell'elite (81,0 contro 81,8, banco L6-bis) — probabilita' settimanale di perdere un punto 0,08/0,14/0,20 → 0,22/0,30/0,35 (rosso __CPM_NO_156) */
-      if(Math.random()<_dp){
-        const _dk=Math.random()<0.7?pick(['velocità','fisico']):pick(['tiro','tecnica','dribbling','posizionamento']);
+      const _f439=fisico439(p);/* [PO-439] la stagione fisica scelta: probabilita' del calo e attributi toccati */
+      if(Math.random()<_dp*_f439.decl){
+        const _dk=(_f439.soloFisico||Math.random()<0.7)?pick(['velocità','fisico']):pick(['tiro','tecnica','dribbling','posizionamento']);
         stats[_dk]=clamp((stats[_dk]||60)-1,1,99);
       }
     }
@@ -74764,7 +74952,7 @@ const getThisWeekMatchday=()=>{
     const _minF=result&&result.minutesPlayed!=null?clamp(result.minutesPlayed/90,0.35,1):1;/* [7.163.0 super-test LIVE-F6] la fatica scala coi MINUTI VERI (entrare al 78' o uscire al 58' non costa come 90') — la Sezione 8 lo prometteva, matchHistory li aveva già */
     const postFatigue=prepFatica281(player,player.fatigue||0,clamp((player.fatigue||0)+Math.round(rng(8,14)*_minF),0,100));/* [PO-281] gare ravvicinate: il preparatore atletico toglie 3-5 punti *//* [7.152.0 collaudo PO] costo-fatica di una partita ridotto (12-22 → 8-14): con una settimana di recupero una singola gara non deve lasciare uno strascico ingestibile */
     const injRoll=Math.random();
-    const _fx24=(typeof window!=='undefined'&&window.__CPM_NO_STAFF24)?1:1-0.08*prepInfLv281(player);/* [7.989.0 F1] fisioterapista · [PO-281] ora preparatore atletico */
+    const _fx24=((typeof window!=='undefined'&&window.__CPM_NO_STAFF24)?1:1-0.08*prepInfLv281(player))*fisico439(player).inf;/* [PO-439] *//* [7.989.0 F1] fisioterapista · [PO-281] ora preparatore atletico */
     const _min310=result&&result.minutesPlayed!=null?+result.minutesPlayed:null;/* [giro 310] chi non e' sceso in campo non si infortuna (PO-263) */
     const newInjured=!player.injured&&(_g310D()?(!(_min310!=null&&_min310<=0)&&injRoll<rischio310(postFatigue,_fx24,_min310!=null?clamp(_min310/90,0.35,1):1)):((postFatigue>82&&injRoll<0.07*_fx24)||(postFatigue>68&&injRoll<0.03*_fx24)));
     // §9.6: bande di recupero realistiche — lieve 1-2 sett. (comune), medio 3-5, grave 6-12 (frattura/trauma osseo, raro e solo con fatica alta)
@@ -76499,6 +76687,7 @@ const getThisWeekMatchday=()=>{
       const stadiumEvoLog=(playerClubPromoted&&typeof stadiumConfigFor==="function")?(function(){try{const _c=stadiumConfigFor(p.club,{promoted:true});return `🏟️ Il club amplia lo stadio: nuova capienza ~${Math.round(_c.capacity/1000)}.000 posti!`;}catch(_e){return null;}})():null;
       const gbLog=isGB?`🏆 Miglior Giovane d'Europa Stagione ${p.season||1}! Riconoscimento continentale.`:null;
       const newTeammates=portaLegame(p.teammates,generateTeammates({...p,season:newSeason}),1);/* [legame compagni di lunga data] il legame sopravvive al rollover (+7 a stagione insieme) */
+      const _p437=(typeof applicaPartenze437==="function")?applicaPartenze437(p,newSeason,newTeammates):{teammates:newTeammates};/* [PO-437] chi dei tre lascia il club: si ritira o e' ceduto, e saluta */
       const newJournalists=generateJournalists();
       // Sprint 25B: fanLegend — increment seasons for current club
       let updFanLegend=[...(p.fanLegend||[])];
@@ -76526,7 +76715,7 @@ const getThisWeekMatchday=()=>{
         // lockout permanente di Europei/Mondiali. La voce resta per display/albo; worldMemory tiene il record.
         euroMondiale:p.euroMondiale?{...p.euroMondiale,active:false}:p.euroMondiale,
         nationsCupQueue:p.nationsCupQueue?{...p.nationsCupQueue,active:false,done:true}:p.nationsCupQueue,
-        coach:newCoach,goldenBoys:gbSeasons,records:newRecords,teammates:newTeammates,journalists:newJournalists,fanLegend:updFanLegend,leagueArchive:newLeagueArchive,...(_euroDiary662?{diary:capDiary([...(p.diary||[]),_euroDiary662])}:{})/* [giro 662 PO-853] */,...(function(){/* [giro 340 PO-569/570] almanacco di TUTTE le leghe e delle coppe della stagione che si chiude (campi facoltativi, ultime 30 stagioni) */const _s=p.season||1,_keep=x=>x&&(+x.s||0)>_s-30;const _l=fotoLeghe340(p,sortedForShifts);const _c=fotoCoppe340(p);return{albo340:[...(p.albo340||[]).filter(x=>_keep(x)&&x.s!==_s),..._l],alboCoppe340:[...(p.alboCoppe340||[]).filter(x=>_keep(x)&&x.s!==_s),...(_c?[_c]:[])]};})(),coachHistory:newCoachHistory,jerseyNumSeason:0,yellAccum:0,isSuspended:false,seasonCards:{y:0,r:0},lastLeagueShift:_lastShiftPre,campDone:false,sessionsThisWeek:0,sessionLog:[],weeklyFocusType:null,/* [7.114.0 audit carriera · fix PROG-2] reset dello stato training-settimana al rollover: se la stagione finiva con sessionsThisWeek=3 la W1 nuova restava con l'auto-training congelato (guardia <3 + allDone), stessa classe del fix live 7.8.28 */...(captainReset?{isCaptain:false}:{})}; return chiudiInvestimenti281(academySeason24(_ret24,p),p);/* [7.991.0 F3] e chiude l'investimento della stagione *//* [7.990.0 Patrimonio F2] il vivaio col tuo nome consegna il suo ragazzo */ // Sprint 84 + E-3: club+loan updated · Sprint C: reset ritiro
+        coach:newCoach,goldenBoys:gbSeasons,records:newRecords,teammates:_p437.teammates,...(_p437.saluti437?{saluti437:_p437.saluti437,exCompagni437:_p437.exCompagni437}:{}),journalists:newJournalists,fanLegend:updFanLegend,leagueArchive:newLeagueArchive,...((_euroDiary662||(_p437.diario&&_p437.diario.length))?{diary:capDiary([...(p.diary||[]),...(_euroDiary662?[_euroDiary662]:[]),...(_p437.diario||[])])}:{})/* [giro 662 PO-853] */,...(function(){/* [giro 340 PO-569/570] almanacco di TUTTE le leghe e delle coppe della stagione che si chiude (campi facoltativi, ultime 30 stagioni) */const _s=p.season||1,_keep=x=>x&&(+x.s||0)>_s-30;const _l=fotoLeghe340(p,sortedForShifts);const _c=fotoCoppe340(p);return{albo340:[...(p.albo340||[]).filter(x=>_keep(x)&&x.s!==_s),..._l],alboCoppe340:[...(p.alboCoppe340||[]).filter(x=>_keep(x)&&x.s!==_s),...(_c?[_c]:[])]};})(),coachHistory:newCoachHistory,jerseyNumSeason:0,yellAccum:0,isSuspended:false,seasonCards:{y:0,r:0},lastLeagueShift:_lastShiftPre,campDone:false,sessionsThisWeek:0,sessionLog:[],weeklyFocusType:null,/* [7.114.0 audit carriera · fix PROG-2] reset dello stato training-settimana al rollover: se la stagione finiva con sessionsThisWeek=3 la W1 nuova restava con l'auto-training congelato (guardia <3 + allDone), stessa classe del fix live 7.8.28 */...(captainReset?{isCaptain:false}:{})}; return chiudiInvestimenti281(academySeason24(_ret24,p),p);/* [7.991.0 F3] e chiude l'investimento della stagione *//* [7.990.0 Patrimonio F2] il vivaio col tuo nome consegna il suo ragazzo */ // Sprint 84 + E-3: club+loan updated · Sprint C: reset ritiro
     });
     // S41: double achievement — won league + cup same season
     {const _sd=ordinaClassifica259(player.standings||[],(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf);const _ch=_sd[0];const _pid=player.club?.id||player.club?.n;if(player.cup?.champion&&_ch&&(_ch.id===_pid||_ch.n===player.club?.n)&&!(player.achievements||[]).includes("double")){setTimeout(()=>{setPlayer(p=>({...p,achievements:[...(p.achievements||[]),"double"]}));notify("🏆🏆🏆 DOPPIO! Campionato + Coppa nella stessa stagione! Leggendario!","#f59e0b");},1200);}}
@@ -76708,6 +76897,14 @@ const getThisWeekMatchday=()=>{
     onMatchEnd({goals:_ps.goals,assists:_ps.assists,homeScore:sim.homeScore,awayScore:sim.awayScore,won:sim.won,drew:sim.drew,opponent:oppName,oppAbbr:nd.a,oppCol:nd.c,rating,context:"nationsCup",simulated:true,oppTactic:null,scoutReport:null});
   };
 
+  /* [PO-438] la strada dell'ultimo contratto: da svincolato l'offerta arriva subito; il club del cuore che e' il tuo apre il rinnovo; sotto
+     contratto la scelta resta in attesa e l'offerta arriva quando il contratto scade (effetto qui sotto) */
+  const sceltaUltimo438=(strada)=>{try{const S=strade438(player).find(x=>x.id===strada);if(!S||!S.club)return;
+    if(strada==="cuore"&&player.club&&S.club.id===player.club.id){setPlayer(p=>({...p,ultimo438:{s:p.season||1,strada,club:S.club.n,attesa:false}}));openNegoModal();return;}
+    if(player.contractExpired){const o=offerta438(player,strada);if(o){setPlayer(p=>({...p,ultimo438:{s:p.season||1,strada,club:S.club.n,attesa:false}}));setTransferOffer(o);}else notify("📵 "+S.club.n+" non risponde: prova un'altra strada.",TH.warning);return;}
+    setPlayer(p=>({...p,ultimo438:{s:p.season||1,strada,club:S.club.n,attesa:true}}));notify("🤝 Deciso: a fine contratto parlerai solo con il "+S.club.n+".",TH.accentText);}catch(_e438){}};
+  useEffect(()=>{try{const u=player.ultimo438;if(!u||!u.attesa||!player.contractExpired||transferOffer||_no438())return;
+    const o=offerta438(player,u.strada);setPlayer(p=>({...p,ultimo438:{...p.ultimo438,s:p.season||1,attesa:false}}));if(o)setTimeout(()=>setTransferOffer(o),600);}catch(_e){}},[player.contractExpired,player.season]);// eslint-disable-line
   // Sprint 54: Contract negotiation helpers
   const openNegoModal=()=>{
     if(player.loan){notify("📋 Sei in prestito: il contratto si discute col club proprietario a fine stagione.",TH.warning);return;}/* [5.98.0 A4] */
@@ -76726,7 +76923,7 @@ const getThisWeekMatchday=()=>{
     const rawWage=Math.round((player.contract?.wage||577)*growthMult);
     const ovrCap=_ovrToWageWeekly133(player.ovr||65,player.club?.p||60)*1.25; // Sprint 133
     const baseWage=Math.round(clamp(rawWage,500,ovrCap)*stipendio1008(player));/* [giro 1008] ±8% dal rapporto col presidente, dichiarato nel riquadro */
-    const baseDur=1+(Math.abs(hashStr((player.name||"x")+"|nego|"+(player.season||1)))%3);// [5.95.0 QW audit EC-2] durata deterministica per stagione: niente reroll annulla/riapri
+    const baseDur=durata438(player,1+(Math.abs(hashStr((player.name||"x")+"|nego|"+(player.season||1)))%3));/* [PO-438] */// [5.95.0 QW audit EC-2] durata deterministica per stagione: niente reroll annulla/riapri
     setNegoModal({baseWage,baseDuration:baseDur,step:"choose",playerAsk:null,clubFinalWage:null,clubFinalDuration:null});
   };
   const _evalNego=(askWage,baseWage)=>{
@@ -78698,8 +78895,8 @@ const getThisWeekMatchday=()=>{
             {player.hasAgent&&!transferOffer.isRenewal&&!transferOffer._counter&&(
               <div style={{background:TH.bgBlue,borderRadius:_g299()?RAGGI299.annidato:RAD.sm/* [giro 299 PO-564] il riquadro (8) conteneva un tasto piu' tondo di lui (12): regola 1, il figlio non supera il padre */,padding:"9px 12px",marginBottom:8,border:"1px solid "+TH.bdBlue}}>
                 <div style={{fontSize:FS.caption,color:TH.brandText,fontWeight:700,marginBottom:4}}>🤵 Il tuo procuratore propone una controproposta:</div>
-                <div style={{fontSize:FS.caption,color:TH.text}}>Stipendio: <strong>{_fmtWageY133(Math.round((transferOffer.wage||577)*1.20))}/anno</strong> · Durata: <strong>{(transferOffer.duration||2)+1} stagioni</strong></div>
-                <button onClick={()=>setTransferOffer(o=>{if(!no249()&&(!o||o._counter))return o;/* [giro 249, dubbio 7 del 238 — rosso __CPM_NO_G249] l'offerta chiusa nello stesso fotogramma (o gia' rilanciata da un secondo tocco) resta com'e': prima o era null e CareerApp andava in crash (TypeError su o.club) */const _okC=seededRng((Math.abs(hashStr((o.club?.id||"x")+"|counter|"+(player.season||1)))>>>0)||1)()<0.62;/* [5.98.0 EC-7] il club può DIRE NO */return _okC?{...o,wage:Math.round((o.wage||500)*1.20),duration:(o.duration||2)+1,_counter:true}:{...o,_counter:"rejected"};})} data-cpm="controproposta-v2" style={{marginTop:8,minHeight:44,padding:"8px 14px",borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TINTE.tasto,color:TH.text,fontSize:FS.small,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}/* [PO-302 tappa 2b] era bianco con testo rosa chiaro (2,13:1) e alto 27 px: tasto secondario V2, 44 px */>Fai la controproposta →</button>
+                <div style={{fontSize:FS.caption,color:TH.text}}>Stipendio: <strong>{_fmtWageY133(Math.round((transferOffer.wage||577)*1.20))}/anno</strong> · Durata: <strong>{durata438(player,(transferOffer.duration||2)+1)} stagion{durata438(player,(transferOffer.duration||2)+1)===1?"e":"i"}</strong>{/* [PO-438] dai 32 anni il rilancio non allunga oltre il tetto */}</div>
+                <button onClick={()=>setTransferOffer(o=>{if(!no249()&&(!o||o._counter))return o;/* [giro 249, dubbio 7 del 238 — rosso __CPM_NO_G249] l'offerta chiusa nello stesso fotogramma (o gia' rilanciata da un secondo tocco) resta com'e': prima o era null e CareerApp andava in crash (TypeError su o.club) */const _okC=seededRng((Math.abs(hashStr((o.club?.id||"x")+"|counter|"+(player.season||1)))>>>0)||1)()<0.62;/* [5.98.0 EC-7] il club può DIRE NO */return _okC?{...o,wage:Math.round((o.wage||500)*1.20),duration:durata438(player,(o.duration||2)+1),_counter:true}:{...o,_counter:"rejected"};})} data-cpm="controproposta-v2" style={{marginTop:8,minHeight:44,padding:"8px 14px",borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TINTE.tasto,color:TH.text,fontSize:FS.small,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}/* [PO-302 tappa 2b] era bianco con testo rosa chiaro (2,13:1) e alto 27 px: tasto secondario V2, 44 px */>Fai la controproposta →</button>
               </div>
             )}
             {transferOffer._counter===true&&<div style={{fontSize:FS.small,color:TH.txGreen,fontWeight:700,marginBottom:8,textAlign:"center"}}>✅ Controproposta accettata dal club! Stipendio e durata aggiornati.</div>}{transferOffer._counter==="rejected"&&<div style={{fontSize:FS.small,color:TH.txRed,fontWeight:700,marginBottom:8,textAlign:"center"}}>❌ Il club non rilancia: restano i termini originali.</div>}
@@ -79556,6 +79753,8 @@ const getThisWeekMatchday=()=>{
               {_poi&&<div data-cpm="poi131" className="cpm-num" style={{textAlign:"center",fontSize:FS.small,fontWeight:FW.semibold,color:_v(0.85),marginTop:-6}}>{"Poi: "+(_poi.opponentName||"club")+" · sett. "+_poi.week+" · "+(_poi.isHome!==false?"casa":"trasferta")}</div>}
               {(_inf.length||_imp)&&<div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"4px 10px",fontSize:FS.small,fontWeight:FW.semibold,color:_v(0.85)}}>
                 {_inf.map((t,i)=><span key={i} className="cpm-num">{t}</span>)}{_imp&&<span data-cpm="peso106" style={{color:_ink,fontWeight:FW.bold,...((typeof window!=="undefined"&&window.__CPM_NO_G106D)?{}:{flexBasis:"100%",textAlign:"center"})}}>{_imp}</span>}</div>}
+              {(()=>{/* [PO-437] l'ex compagno ceduto gioca nella squadra che affronti */const x=(!_naz35&&typeof exCompagno437==="function")?exCompagno437(player,{id:opp.id||md.opponentId,n:opp.n||md.opponentName}):null;if(!x)return null;
+                return <div data-cpm="excompagno437" style={{textAlign:"center",fontSize:FS.small,fontWeight:FW.semibold,color:_ink,lineHeight:1.4}}>{"🤝 Ritrovi "+x.nome+", "+({mentore:"il tuo vecchio mentore",capitano:"il tuo ex capitano",ex_capitano:"il tuo ex capitano",amico:"il tuo amico ed ex compagno",conflittuale:"il tuo ex rivale di spogliatoio"}[x.arch]||"il tuo ex compagno")+": adesso gioca con loro."}</div>;})()}
               {(()=>{/* [PO-302 tappa 2 · decisione PO 02/11] GIOCA + SIMULA. Simula non salta le regole: apre lo stesso prompt (decisione del
                   mister, squalifica, infortunio) con la scelta gia' fatta. Quando non e' possibile resta spento e dice perche'. */
                 const _nq=player.nationsCupQueue,_em=player.euroMondiale;
@@ -80323,6 +80522,10 @@ const getThisWeekMatchday=()=>{
           </Card>
         );
       })()}
+      {tab==="dashboard"&&typeof CardFisico439==="function"&&<CardFisico439 player={player} onScegli={(id)=>{const P=PIANI439.find(x=>x.id===id)||{};setPlayer(p=>({...p,fisico439:{s:p.season||1,piano:id},diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:P.e||"🏋️",headline:"La stagione fisica: "+(P.t||id),body:P.d||"",color:TH.accentText}])}));notify((P.e||"🏋️")+" "+(P.t||id)+": lo staff prepara il piano.",TH.accentText);}}/>}{/* [PO-439] */}
+      {tab==="dashboard"&&typeof CardUltimo438==="function"&&<CardUltimo438 player={player} onScegli={sceltaUltimo438}/>}{/* [PO-438] */}
+      {tab==="dashboard"&&typeof CardDopo438==="function"&&<CardDopo438 player={player} onScegli={(r,dove)=>{setPlayer(p=>({...p,dopo438:{ruolo:r,dove,s:p.season||1},diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"📝",headline:"Il dopo è deciso",body:"Quando appenderai le scarpe: "+((DOPO438.find(x=>x.id===r)||{}).t||r)+" · "+dove+".",color:TH.accentText}])}));notify("📝 Il dopo è deciso: "+((DOPO438.find(x=>x.id===r)||{}).t||r)+".",TH.accentText);}}/>}
+      {tab==="dashboard"&&typeof CardSaluti437==="function"&&<CardSaluti437 player={player} onChiudi={()=>setPlayer(p=>p.saluti437?{...p,saluti437:{...p.saluti437,letto:true},morale:clamp((p.morale||70)+2,0,100)}:p)}/>}{/* [PO-437] */}
       {/* [7.83.0 collaudo PO «ridondante! elimina»] griglia totali di carriera (Gol/Presenze/Trofei/Stagioni) RIMOSSA dal dashboard: è già nel Tab Carriera. Resta il badge fase-carriera (età/fase, non duplicato). */}
       {tab==="dashboard"&&(player.totalMatches||0)>0&&(
         <div style={{marginBottom:8}}>
@@ -81901,6 +82104,7 @@ const getThisWeekMatchday=()=>{
               const _rig257=(typeof rigorista257==="function")?rigorista257(player,"career",roster.slice(0,11)):null;/* [giro 257 PO-496 seguito, decisione PO 17/11 «Sì, segnato nella Rosa» — rosso window.__CPM_NO_G257] il rigorista del club (o l'eroe col premio): stessa regola della partita */
               const _pun=(typeof punizionista==="function")?punizionista(player,"career",roster.slice(0,11)):null;const _G416=(typeof gerarchia416==="function")?gerarchia416(player,"career",roster.slice(0,11)):null;/* [PO-416] la gerarchia dei tiratori *//* [giro PUN — rosso window.__CPM_NO_GPUN] il punizionista: stessa regola della partita */
               const _fa299=fascia299(player,roster);/* [giro 299 PO-563] capitano e vice della rosa mostrata */
+              const _eta437={};try{if(typeof etaRosa437==="function")_rosterRaw.forEach((q,k)=>{if(q&&q.name){const e=etaRosa437(club,player.season||1,k);if(e!=null)_eta437[q.name]=e;}});}catch(_e437){}/* [PO-437] l'eta' di ogni compagno */
               const renderRow=(pl,i,offset=0)=>{
                 const isMe=pl.name===(player.name||"");
                 const _cp49=_campo49(pl);const _rc=_roleCat(_cp49.r||"");
@@ -81916,7 +82120,7 @@ const getThisWeekMatchday=()=>{
                     <span style={{fontSize:FS.caption,fontWeight:FW.black,color:inkSu945(_rc[1]),background:_rc[1],borderRadius:RAD.xs,padding:"2px 0",width:17,textAlign:"center",flexShrink:0,letterSpacing:.3}}>{_rc[0]}</span>
                     <span style={{flex:1,minWidth:0,fontSize:FS.small,color:isMe?TH.brandText:TH.text,fontWeight:isMe?FW.bold:FW.regular,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{isMe?"★ ":""}{pl.name}</span>{!isMe&&(()=>{try{const _st=player.statoRosa911,_v=_st&&_st.g&&_st.g[pl.name];if(!_v||!_v.i||!(_v.i.sett>0)||typeof _no914!=="function"||_no914())return null;return <span data-cpm="inf914" title={"Infortunato: fuori "+_v.i.sett+" sett."} style={{fontSize:FS.small,whiteSpace:"nowrap"}}>🚑{_v.i.sett}</span>;}catch(_e){return null;}})()/* [giro 914 PO-598] infortunato: settimane che mancano */}{_rig257&&offset===0&&pl.name===_rig257.nome&&<SegnoR257/>/* [giro 257] «R» nella riga, fuori dal nome che va coi puntini */}{_pun&&offset===0&&pl.name===_pun.nome&&<SegnoPun/>/* [giro PUN] «PU» accanto alla «R» */}{_fa299&&pl.name===_fa299.cap&&<SegnoFascia299 sigla="C"/>}{_fa299&&pl.name===_fa299.vice&&<SegnoFascia299 sigla="VC"/>/* [giro 299 PO-563] «C» e «VC» come la «R», accanto al ruolo */}
                     {/* [giro 228 PO-493] ruolo in sigla a tre lettere (siglaRuolo228), ruolo intero in title/aria-label; rosso __CPM_NO_G228 */}<SiglaRuolo239 testo={_cp49.r+(_cp49.tag?" · "+_cp49.tag:"")}/* [giro 239 PO-507a] fumetto al tocco */ data-cpm="rosa-ruolo228" title={_no228()?undefined:(_cp49.r+(_cp49.tag?" · "+_cp49.tag:""))} aria-label={_no228()?undefined:("Ruolo: "+_cp49.r+(_cp49.tag?" · "+_cp49.tag:""))} style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:.3,whiteSpace:"nowrap",...(_no228()?{}:{flexShrink:0})}}>{_no228()?_cp49.r:siglaRuolo228(_cp49.r)}{_cp49.tag?<span style={{marginLeft:4,padding:"0 4px",borderRadius:RAD.xs,background:TH.surface2,color:TH.muted,textTransform:"none"}}>{_cp49.tag}</span>:null}</SiglaRuolo239>
-                    <span className="cpm-num" data-cpm={ov>=85?"ovr-oro-v2":undefined} style={{fontSize:FS.body,fontWeight:FW.black,color:(ov>=85?TINTE.bg:TINTE.testo),minWidth:22,textAlign:"right",background:ov>=85?TINTE.oro:TINTE.tasto,borderRadius:RAD.xs,padding:"2px 6px",fontFamily:FONT_TV}}>{ov}</span>{/* [PO-302 tappa 2 · V2Club] OVR su piastrella, in oro da 85 */}
+                    {!isMe&&_eta437[pl.name]!=null&&<span data-cpm="rosa-eta437" className="cpm-num" title="Età" style={{fontSize:FS.caption,color:TH.faint,whiteSpace:"nowrap",flexShrink:0}}>{_eta437[pl.name]+"a"}</span>}<span className="cpm-num" data-cpm={ov>=85?"ovr-oro-v2":undefined} style={{fontSize:FS.body,fontWeight:FW.black,color:(ov>=85?TINTE.bg:TINTE.testo),minWidth:22,textAlign:"right",background:ov>=85?TINTE.oro:TINTE.tasto,borderRadius:RAD.xs,padding:"2px 6px",fontFamily:FONT_TV}}>{ov}</span>{/* [PO-302 tappa 2 · V2Club] OVR su piastrella, in oro da 85 */}
                   </div>
                 );
               };
@@ -82028,7 +82232,7 @@ const getThisWeekMatchday=()=>{
                       <div style={{display:"flex",alignItems:"center",gap:8}}>
                         <div style={{flexShrink:0}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={tm.name} larg={36}/>;}catch(_e){return null;}})()}</div>
                         <div style={{flex:1}}>
-                          <div style={{fontSize:FS.small,fontWeight:800,color:TH.text}}>{tm.name}</div>
+                          <div style={{fontSize:FS.small,fontWeight:800,color:TH.text}}>{tm.name}{(()=>{const e=(typeof etaCompagno437==="function")?etaCompagno437(player,tm.name):null;return e?<span data-cpm="eta437" style={{fontWeight:FW.medium,color:TH.muted}}>{" · "+e+" anni"}</span>:null;})()}</div>
                           <div style={{fontSize:FS.caption,color:TH.muted}}>{arc?.name||"Compagno"} · <span style={{color:TH.text}}>{bondState(bond).e} {bondState(bond).l}</span>{/* [7.27.0 ONDA 2 §S3] stato leggibile del legame */}</div>
                         </div>
                         <div style={{textAlign:"right"}}>

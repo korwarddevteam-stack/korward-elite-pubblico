@@ -829,6 +829,87 @@ function syncTeammateNames(player){
    mondo fuori pesca solo da li'. Storico vecchio senza `mates`: resta la ricostruzione di prima. Rosso __CPM_NO_GEXV. */
 function matesVeri_ex(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_GEXV)return undefined;
   const a=(p&&p.teammates||[]).map(t=>t&&t.name).filter(n=>n&&n!=="Compagno");return a.length?a.slice(0,3):undefined;}catch(_e){return undefined;}}
+/* [PO-437 · decisione di Antonio 21/12 09:10, «Sì, falla»] COMPAGNI CON UN'ETA'. La rosa non portava l'eta' del singolo: ora ogni slot ne ha una,
+   derivata dalla stessa regola della rosa (nessun campo salvato): eta' d'arrivo seminata su club+slot+generazione (titolari 23-29, panchina 20-27,
+   portieri +1, Under-21 sempre sotto i 21) piu' gli anni nel club (anniClub871). Chi c'e' da 7 anni ne ha 6 in piu' di quando e' arrivato.
+   A fine stagione, se uno dei tre dello spogliatoio non e' piu' nella rosa della stagione nuova (il suo slot cambia generazione, giro 7.8.16),
+   non sparisce in silenzio: il veterano (mentore/capitano da 31 anni, gli altri da 33) SI RITIRA e saluta; il piu' giovane e' CEDUTO a un club
+   della stessa lega e da li' puo' tornare da avversario (riga nella «Prossima» e scheda in partita, accanto al ritorno da ex del giro 1017).
+   Salvato solo: p.saluti437={s,list,letto} e p.exCompagni437=[{nome,arch,eta,tipo,s,clubId,club,da}] (facoltativi). Rosso window.__CPM_NO_G437. */
+function _no437(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G437;}catch(_e){return false;}}
+function etaRosa437(club,season,i){
+  if(_no437())return null;
+  const ss=Math.max(1,season||1),cid=(club&&(club.id||club.n))||"x";
+  const ph=Math.abs(hashStr(cid+"_ph_"+i))%7,gen=Math.floor((ss+ph)/7);
+  const h=_mix871(hashStr(cid+"|eta437|"+i+"|"+gen));
+  const anni=anniClub871(club,ss,i);
+  if(i===22)return 17+((h>>>4)%2)+Math.min(2,anni-1);/* Under-21: resta sotto i 21 */
+  let arr=(i>=1&&i<=10)?23+(h%7):20+(h%8);if(i===0||i===11)arr+=1;
+  return arr+anni-1;
+}
+/* eta' di un compagno per nome nella rosa del club (null se non c'e' o col rosso) */
+function etaCompagno437(p,nome){try{if(_no437()||!p||!p.club||!nome)return null;const R=generateTeamRoster(p.club,p.season||1)||[];
+  const i=R.findIndex(q=>q&&q.name===nome);return i<0?null:etaRosa437(p.club,p.season||1,i);}catch(_e){return null;}}
+function _dest437(club,nome,s){try{const lg=club&&club.lg,cid=club&&club.id;
+  let pool=CLUBS.filter(c=>c&&!c.isU18&&c.id!==cid&&c.lg===lg&&!/-nt$/.test(String(c.id||"")));
+  if(!pool.length)pool=CLUBS.filter(c=>c&&!c.isU18&&c.id!==cid&&c.nat===(club&&club.nat)&&!/-nt$/.test(String(c.id||"")));
+  if(!pool.length)return null;const c=pool[_mix871(hashStr(nome+"|dest437|"+s))%pool.length];return{id:c.id,n:c.n};}catch(_e){return null;}}
+/* chi dei tre dello spogliatoio lascia il club fra la stagione p.season e newSeason. Funzione pura dei dati. */
+function partenze437(p,newSeason){
+  try{
+    if(_no437()||!p||(p.proStatus||"u18")!=="pro"||!p.club)return[];
+    const sn=p.season||1,club=p.club;
+    const old=generateTeamRoster(club,sn)||[],nu=new Set((generateTeamRoster(club,newSeason)||[]).map(q=>q&&q.name));
+    const out=[];
+    for(const t of (p.teammates||[])){
+      if(!t||!t.name||t.name==="Compagno"||nu.has(t.name))continue;
+      const i=old.findIndex(q=>q&&q.name===t.name);if(i<0)continue;
+      const eta=etaRosa437(club,sn,i);if(eta==null)continue;
+      const vet=(t.archetype==="mentore"||t.archetype==="capitano"||t.archetype==="ex_capitano")?31:33;
+      const d=eta>=vet?null:_dest437(club,t.name,sn);
+      out.push({nome:t.name,arch:t.archetype,eta,tipo:d?"ceduto":"ritiro",s:sn,da:club.n||club.name||"",clubId:d?d.id:null,club:d?d.n:null,bond:t.bond!=null?t.bond:40});
+    }
+    return out;
+  }catch(_e){return[];}
+}
+const SALUTO437={
+  ritiro:{mentore:"«Ho appeso le scarpe al chiodo. L'ultima cosa che ti chiedo: quello che ti ho insegnato, un giorno insegnalo a un ragazzo.»",
+    capitano:"«Lascio il calcio e lascio a voi lo spogliatoio. Tienilo unito: adesso tocca a te dare l'esempio.»",
+    ex_capitano:"«Ho dato tutto a questa maglia. Smetto sereno, perché resta in buone mani.»",
+    amico:"«Il fisico non mi segue più: smetto. Ma al tuo prossimo gol voglio vederti esultare verso la tribuna, io ci sarò.»",
+    conflittuale:"«Ci siamo contesi il posto per anni. Smetto, e ti dico la verità: mi hai reso migliore.»"},
+  ceduto:{mentore:"«Vado al {club}. Ti ho insegnato tutto quello che sapevo: adesso ci vediamo da avversari.»",
+    capitano:"«Il {club} mi ha voluto e ho detto sì. Quando ci affrontiamo, niente sconti.»",
+    ex_capitano:"«Riparto dal {club}. Ci vediamo in campo, ex compagno.»",
+    amico:"«Mi hanno ceduto al {club}. Ci sentiamo tutti i giorni, ma quando ci affrontiamo non aspettarti regali.»",
+    conflittuale:"«Vado al {club}: lì il posto è mio. Quando ci affrontiamo vedremo chi aveva ragione.»"}};
+function saluto437(x){const T=(SALUTO437[x.tipo]||{})[x.arch]||(x.tipo==="ritiro"?"«Smetto. È stato un onore giocare con te.»":"«Vado al {club}. Ci vediamo in campo.»");return T.replace("{club}",x.club||"nuovo club");}
+/* l'ex compagno ceduto che gioca nella squadra che stai per affrontare (il piu' recente), o null */
+function exCompagno437(p,opp){try{if(_no437()||!p||!opp)return null;const oid=opp.id||opp.opponentId,on=opp.n||opp.name||opp.opponentName;
+  const L=(p.exCompagni437||[]).filter(x=>x&&x.tipo==="ceduto"&&((oid&&x.clubId===oid)||(on&&x.club===on)));
+  if(!L.length)return null;const x=L[L.length-1];return{...x,eta:(x.eta||0)+Math.max(0,(p.season||1)-(x.s||1)-1)};}catch(_e){return null;}}
+/* lo stato da salvare al passaggio di stagione: saluti da mostrare, registro degli ex, diario; i nuovi titolari di un ruolo non ereditano il legame di chi e' partito */
+function applicaPartenze437(p,newSeason,newTeammates){
+  const L=partenze437(p,newSeason);if(!L.length)return{teammates:newTeammates};
+  const tms=(newTeammates||[]).map(n=>{const o=L.find(x=>x.arch===n.archetype&&x.nome!==n.name);return o?{...n,bond:40,bondMilestones:[]}:n;});
+  const diario=L.map(x=>({season:p.season||1,week:38,type:"story",e:x.tipo==="ritiro"?"👋":"✈️",headline:x.tipo==="ritiro"?(x.nome+" si ritira a "+x.eta+" anni"):(x.nome+" passa al "+x.club),body:saluto437(x),color:"#0891b2"}));
+  return{teammates:tms,saluti437:{s:newSeason,list:L,letto:false},exCompagni437:[...(p.exCompagni437||[]),...L].slice(-12),diario};
+}
+/* [PO-437] i saluti di inizio stagione: chi si e' ritirato e chi e' stato ceduto, con le sue parole. Un tocco e la card si chiude (morale +2). */
+function CardSaluti437({player,onChiudi}){
+  const S=player&&player.saluti437;if(_no437()||!S||S.letto||S.s!==(player.season||1)||(player.week||1)>6||!(S.list||[]).length)return null;
+  return(<Card data-cpm="saluti-437" style={{padding:"12px 14px",marginBottom:8}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>Lo spogliatoio cambia</div>
+    {S.list.map(x=>{const ar=(typeof TEAMMATE_ARCHETYPES!=="undefined"&&TEAMMATE_ARCHETYPES.find(z=>z.id===x.arch))||{};
+      return(<div key={x.nome} data-saluto437={x.tipo} style={{display:"flex",gap:10,alignItems:"flex-start",padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
+        <div style={{flexShrink:0}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={x.nome} larg={40}/>;}catch(_e){return null;}})()}</div>
+        <div style={{flex:1,minWidth:0}}>
+          <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{x.tipo==="ritiro"?"👋 ":"✈️ "}{x.nome} <span style={{fontSize:FS.caption,color:TH.muted,fontWeight:FW.medium}}>· {ar.name||"Compagno"} · {x.eta} anni</span></div>
+          <div style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>{x.tipo==="ritiro"?"Si ritira dopo l'ultima stagione al "+x.da+".":"Ceduto al "+x.club+": lo ritroverai da avversario."}</div>
+          <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.4,marginTop:4,fontStyle:"italic"}}>{saluto437(x)}</div>
+        </div></div>);})}
+    <Btn v="outline" fw onClick={onChiudi} style={{marginTop:8}}>Ricambia il saluto</Btn>
+  </Card>);}
 // Sprint 24 — pick 3 journalists (seeded random selection from pool)
 function generateJournalists(){
   const pool=shuffle([...JOURNALIST_POOL]);
