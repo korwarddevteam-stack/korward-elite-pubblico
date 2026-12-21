@@ -27,6 +27,7 @@ const SCENE = {
   infermeria: ['InfermeriaStage1018', { tipo: 'visita', club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9 }],
   firma: ['FirmaStage1019', { club: CLUB, tipo: 'trasferimento', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9 }],
   bordocampo: ['BordoCampoStage876', { club: CLUB, coachName: 'Rinaldi' }],
+  aereo: ['Aereo1348', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }],/* [giro scene fuori partita] */
   autografi: ['AutografiStage883', { club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 }],
 };
 const scelte = process.argv[2] ? process.argv[2].split(',') : Object.keys(SCENE);
@@ -40,7 +41,7 @@ for (const nome of scelte) {
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
   const heap0 = await page.evaluate(() => performance.memory ? performance.memory.usedJSHeapSize : 0);
-  const mont = await page.evaluate(([comp, props]) => {
+  const mont = await page.evaluate(([comp, props, alto]) => {
     try {
       const C = window[comp] || (typeof eval(comp) === 'function' ? eval(comp) : null); if (!C) return 'manca ' + comp;
       const W = window.__R1029 = { r: [], n: 0, sc: null };
@@ -48,10 +49,10 @@ for (const nome of scelte) {
       const Nuovo = function (o) { const rr = new Orig(o); W.r.push(rr); const Or = rr.render.bind(rr); rr.render = function (s, c) { W.n++; if (s && s.isScene) { W.sc = s; W.ul = rr; } return Or(s, c); }; return rr; };
       Nuovo.prototype = Orig.prototype; try { THREE.WebGLRenderer = Nuovo; } catch (e) { return 'THREE bloccato'; } if (THREE.WebGLRenderer !== Nuovo) return 'THREE non scrivibile';
       document.getElementById('root').style.display = 'none';
-      const el = document.createElement('div'); el.id = 'banco1029'; el.style.cssText = 'position:fixed;inset:0;background:#000;overflow:hidden';
+      const el = document.createElement('div'); el.id = 'banco1029'; el.style.cssText = 'position:fixed;inset:0;background:#000;overflow:hidden' + (alto ? ';bottom:auto;height:' + alto + 'px' : '');/* CPM_ALTO: altezza del riquadro vero della scena (es. bordocampo 46%) */
       document.body.appendChild(el); const r = ReactDOM.createRoot(el); r.render(React.createElement(C, props)); return true;
     } catch (e) { return String(e && e.message || e); }
-  }, [comp, props]);
+  }, [comp, props, +(process.env.CPM_ALTO || 0)]);
   const R = { comp, mont, foto: [] };
   if (mont === true) {
     await page.waitForFunction(() => window.__R1029 && window.__R1029.n > 3, null, { timeout: 90000 }).catch(() => {});
