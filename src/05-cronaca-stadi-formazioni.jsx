@@ -372,6 +372,7 @@ const _MISS_OVL={
   foul:["Conquista una punizione","Subisce il fallo","Guadagna un calcio piazzato","Steso — punizione"],
   offside:["In fuorigioco!","La bandierina è alzata","Oltre la linea — offside","Fuorigioco di un soffio"],
 };
+const _OVL_COMODO2112=["Il portiere blocca","Parata senza affanni","Tiro centrale, la prende lui"];/* [giro hl2112 pezzo 4] riquadro della parata comoda */
 const _MISS_OVL_PASS={wide:["Passaggio fuori misura","Palla troppo lunga","Il compagno non ci arriva"],blocked:["Passaggio respinto","Il difensore si mette in mezzo"],saved:["Il portiere esce e la prende","Anticipato dal portiere"]};/* [7.999.154 PO-218] */
 const _MISS_OVL_CROSS={wide:["Cross troppo lungo","Il cross esce sul fondo","Nessuno ci arriva"],blocked:["Cross respinto","Il difensore respinge il cross"],saved:["Il portiere esce e blocca il cross","Presa alta del portiere"]};/* [giro 11 PO-218 cross] */
 const _MISS_TX_CROSS={wide:["💨 Cross troppo lungo: esce sul fondo.","😬 Nessuno ci arriva, il cross finisce fuori."],blocked:["🧱 Il difensore respinge il cross."],saved:["🧤 Il portiere esce e blocca il cross."]};/* [giro 11 PO-218 cross] */

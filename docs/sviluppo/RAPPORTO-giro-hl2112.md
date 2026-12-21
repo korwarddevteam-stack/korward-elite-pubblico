@@ -80,3 +80,11 @@ spento, CLAUDE.md giro 265).
 
 **Visto, da sistemare a parte:** il riquadro dice «Grande parata del portiere» sopra la riga «Tiro debole, para comodo» (due sorteggi
 indipendenti).
+
+## Pezzo 4 — il riquadro della parata comoda non dice «Grande parata»
+
+- **Difetto (visto sul banco, gi62 a1 e gi169 a1):** il riquadro grande diceva «Grande parata del portiere» o «Il gol sembrava fatto» sopra la riga «Tiro centrale — parata facile» / «Tiro debole, para comodo», mentre il 3D (pezzo 3) mostra una presa al petto. Causa: il riquadro pescava dal sotto-pool `saved` di `_MISS_OVL` senza guardare la riga scelta.
+- **Correzione:** src/15, dopo `hlOverlay`: se la riga dell'esito dice «comodo / parata facile» e il riquadro è enfatico, si pesca da `_OVL_COMODO2112` (src/05: «Il portiere blocca», «Parata senza affanni», «Tiro centrale, la prende lui»). Testimone `__CPM_O2112 {ovl,txt}`.
+- **Guardiano** `npm run riquadro-parata-2112` (otto scene di presa-2112, testimone letto dove nasce): verde 8 righe comode, 0 riquadri enfatici; rosso `__CPM_NO_G2112D` 4 riquadri enfatici su 8. In MAPPA nella riga src/05|src/09.
+- **Foto** `giro-hl2112/riquadro-parata-prima-dopo.jpg` (412 px, gi62 a1: prima «Grande parata del portiere», dopo «Tiro centrale, la prende lui»).
+- **Cuciture chiare sulle maglie:** a 412 px, notte, esultanza, con e senza i pezzi di pelle nascosti, non si vede nessun puntino: lasciato (i puntini visti prima erano in primi piani ingranditi).
