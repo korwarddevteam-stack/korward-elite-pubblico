@@ -517,6 +517,48 @@ function verdettoDeciso(p,standings,week){try{
   out.retroCerta=others.filter(o=>(o.pts||0)>maxMy).length>=n-3;
   return out;}catch(_e){return {titoloVinto:false,titoloPerso:false,salvezzaCerta:false,retroCerta:false,R:null};}}
 try{if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_VERD=verdettoDeciso;}catch(_e){}
+/* [PO-394] LA LOTTA PER NON RETROCEDERE E' UNA STORIA (Antonio 21/12 09:05, «Sì, falla»). Funzione pura che dice se il club
+   dell'eroe e' dentro la lotta salvezza: solo da professionista, in una prima divisione che retrocede (lato alto di LEAGUE_PAIRS,
+   piu' di 6 squadre, ultime 3 giu': le stesse regole di ambizione337 e del rollover), con almeno 6 giornate giocate e il verdetto
+   non ancora scritto (verdettoDeciso). Dentro = in zona retrocessione, oppure a due posti e quattro punti dalla zona.
+   L'umore della piazza: «contestazione» in zona con 3+ punti dalla salvezza, «preoccupati» in zona, «fiato sospeso» appena sopra.
+   La leggono: calendario (etichetta «Dentro o fuori»), notizie dei tifosi, domande della conferenza, Home (scena della salvezza).
+   Rosso __CPM_NO_G394 = nessuna lotta (il gioco di prima). Guardiano `npm run salvezza-394`. */
+function _g394(){return !(typeof window!=="undefined"&&window.__CPM_NO_G394);}
+function lottaSalvezza394(p,week){try{
+  if(!_g394()||!p||(p.proStatus||"u18")!=="pro")return null;
+  const lg=(p.club&&p.club.lg)||"";if(/^Primavera/i.test(lg))return null;
+  if(!(typeof LEAGUE_PAIRS!=="undefined"&&LEAGUE_PAIRS.some(([u])=>u===lg)))return null;
+  const st=[...(p.standings||[])].filter(Boolean).sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));
+  const n=st.length;if(n<=6)return null;
+  const cid=p.club&&p.club.id,cn=p.club&&(p.club.n||p.club.name);
+  const mi=st.findIndex(t=>t.id===cid||(cn&&(t.n||t.name)===cn));if(mi<0)return null;
+  const me=st[mi];if((me.played||0)<6)return null;
+  const nR=3,pos=mi+1,salvoPts=st[n-nR-1].pts||0,zonaPts=st[n-nR].pts||0,my=me.pts||0;
+  const inZona=pos>n-nR;
+  const distanza=inZona?salvoPts-my:my-zonaPts;/* in zona: punti dalla salvezza; fuori: punti di vantaggio sulla zona */
+  const v=verdettoDeciso(p,p.standings,week||p.week);
+  const R=v&&v.R!=null?v.R:null;
+  const vicino=!inZona&&pos>=n-nR-2&&distanza<=4;
+  const deciso=!!(v&&(v.salvezzaCerta||v.retroCerta));
+  const attiva=!deciso&&(inZona||vicino);
+  const umore=!attiva?null:inZona?(distanza>=3?"contestazione":"preoccupati"):"fiato sospeso";
+  return {attiva,inZona,vicino,pos,n,nR,distanza,R,umore,salvezzaCerta:!!(v&&v.salvezzaCerta),retroCerta:!!(v&&v.retroCerta)};
+}catch(_e){return null;}}
+/* [PO-394] Partita «dentro o fuori» per il calendario: con la lotta attiva, contro una squadra anch'essa in fondo (dal terzultimo
+   posto salvo in giu') e' lo scontro diretto; nelle ultime tre giornate lo e' ogni partita di campionato. */
+function dentroOFuori394(p,md,week){try{
+  if(!md||md.played||(md.type&&md.type!=="league"))return null;
+  const L=lottaSalvezza394(p,week);if(!L||!L.attiva)return null;
+  const st=[...(p.standings||[])].filter(Boolean).sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));
+  const oi=st.findIndex(t=>t.id===md.opponentId||(md.opponentName&&(t.n||t.name)===md.opponentName));
+  const wk=week||p.week||1;
+  const rimaste=(p.calendar||[]).filter(m=>m&&(!m.type||m.type==="league")&&!m.played&&(m.week||0)>=wk);
+  const idx=rimaste.findIndex(m=>m===md||(m.week===md.week&&m.opponentId===md.opponentId));
+  if(oi>=0&&oi+1>=L.n-L.nR-2)return "scontro";
+  if(idx>=0&&rimaste.length-idx<=3)return "ultime";
+  return null;}catch(_e){return null;}}
+try{if(typeof window!=='undefined'&&_CPM_TEST){window.__CPM_L394=lottaSalvezza394;window.__CPM_DOF394=dentroOFuori394;}}catch(_e){}
 function calcMatchWeight(player,opponentId,standings,week){
   /* [giro 684 · PO-745] difetto provocato SOLO col banco (?cpmtest=1): peso sempre 1, come se il big match non esistesse. Guardiano npm run big-match-684. */
   if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_NO_G684)return 1;

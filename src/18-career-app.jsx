@@ -303,6 +303,55 @@ function fascia299(p,rosa){try{if((typeof window!=="undefined"&&window.__CPM_NO_
   else{const v=tit.find(n=>n!==cap);if(v){vice=v;viceF=_F302;}}
   return {cap,capF,vice,viceF};}catch(_e){return null;}}
 if(typeof window!=="undefined")window.__CPM_FASCIA299=fascia299;
+/* [PO-434] IL CAPITANO PER MERITO (Antonio 21/12 09:09 sul questionario, «Sì, falla»): anni nel club, presenze, voti e rapporto coi
+   compagni fanno salire l'eroe nella gerarchia della fascia; quando supera il capitano in carica, la fascia passa a lui con la
+   consegna nello spogliatoio (scena 3D, src/16). Funzione pura, nessun campo nel salvataggio per la gerarchia.
+   MERITO dell'eroe (numeri dal salvataggio): stagioni nel club (anniClub352 + la corrente) ×8 fino a 7 · presenze col club ×0,12
+   fino a 18 · media degli ultimi 8 voti (6,4 = zero) ×12 fra −6 e 14, pesata se le partite sono poche · spogliatoio (teamChemistry)
+   e mister (coachTrust) · eta' (dai 24 anni, ×2 fino a 20).
+   MERITO di un compagno (non ha voti ne' presenze nel gioco): stesse stagioni ed eta' di eta302 (la regola del capitano di
+   riserva, giro 302), presenze stimate dalle stagioni, voto medio di un titolare (6,9), attitudine257; il capitano in carica ha +6.
+   Capitano e vice restano quelli di fascia299 (la scheda Club non cambia chi porta la fascia); la gerarchia ordina gli altri e dice
+   a che punto e' l'eroe. La fascia passa all'eroe (promozione434) quando il suo merito supera quello del capitano, da almeno due
+   stagioni chiuse nel club, da professionista, non in prestito, non sul mercato, con la fiducia del mister ≥ 55.
+   Rosso window.__CPM_NO_G434 = la regola di prima (10% a caso sopra le soglie del 7.5.0), nessuna gerarchia. Guardiano npm run fascia-434. */
+function _g434(){return !(typeof window!=="undefined"&&window.__CPM_NO_G434);}
+function meritoEroe434(p){try{const cl=p&&p.club;if(!cl)return null;const h=(p.history)||[];
+  const anni=(typeof anniClub352==="function")?anniClub352(p):0;let pres=(p.matches|0);
+  for(let i=h.length-1,k=0;i>=0&&k<anni;i--,k++){const x=h[i];pres+=(x&&x.matches|0);}
+  const rv=(p.matchHistory||[]).filter(m=>m&&typeof m.rating==="number"&&m.rating>0).slice(-8),n=rv.length,media=n?rv.reduce((a,m)=>a+m.rating,0)/n:null;
+  const cl_=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const pz={anni:8*Math.min(7,anni+1),pres:Math.min(18,pres*0.12),voti:media==null?0:cl_((media-6.4)*12,-6,14)*Math.min(1,n/3),
+    spog:cl_(((p.teamChemistry==null?50:p.teamChemistry)-50)*0.25,-6,10),mister:cl_(((p.coachTrust==null?60:p.coachTrust)-60)*0.15,-4,6),eta:cl_(((p.age||18)-24)*2,0,20)};
+  const tot=Object.values(pz).reduce((a,v)=>a+v,0);
+  return {tot:Math.round(tot*10)/10,anni:anni+1,pres,media:media==null?null:Math.round(media*100)/100,pz};}catch(_e){return null;}}
+function meritoCompagno434(p,slot,nome,inCarica){try{const e=eta302(p,slot,nome),a=Math.max(0,e.anni|0);
+  const att=(typeof attitudine257==="function")?attitudine257(String(nome)+"|fascia299"):0;
+  const tot=8*Math.min(7,a+1)+Math.min(18,a*34*0.1)+Math.max(0,Math.min(20,(e.eta-24)*2))+6+att+(inCarica?6:0);
+  return {tot:Math.round(tot*10)/10,anni:a+1,eta:e.eta};}catch(_e){return {tot:0,anni:1,eta:0};}}
+function scalaFascia434(p,rosa){try{if(!_g434()||!p||!rosa||!rosa.length||(p.proStatus||"u18")!=="pro")return null;
+  const F=fascia299(p,rosa);if(!F)return null;const io=p.name||"";
+  const mE=meritoEroe434(p);if(!mE)return null;
+  const tit=rosa.slice(0,11).map((x,i)=>({x,i})).filter(o=>o.x&&o.x.name&&o.x.name!==io&&(o.x.name===F.cap||!/portiere|^(GK|POR)$/i.test(String(o.x.role||""))));
+  const mC={};tit.forEach(o=>{mC[o.x.name]=meritoCompagno434(p,o.i,o.x.name,o.x.name===F.cap);});
+  if(F.cap&&F.cap!==io&&!mC[F.cap]){const j=rosa.findIndex(x=>x&&x.name===F.cap);mC[F.cap]=meritoCompagno434(p,j<0?0:j,F.cap,true);}
+  const altri=Object.keys(mC).filter(n=>n!==F.cap&&n!==F.vice).sort((a,b)=>(mC[b].tot-mC[a].tot)||(a<b?-1:1));
+  let pos;if(F.cap===io)pos=1;else if(F.vice===io)pos=2;else pos=3+altri.filter(n=>mC[n].tot>mE.tot).length;
+  const capM=F.cap&&F.cap!==io?mC[F.cap].tot:null;
+  const manca=capM==null?0:Math.max(0,Math.round((capM-mE.tot)*10)/10);
+  const fase=F.cap===io?"capitano":manca<=6?"ci sei quasi":manca<=20?"serve ancora un passo":"la strada è lunga";
+  return {cap:F.cap,vice:F.vice,capF:F.capF,io:mE,capM,manca,pos,fase,ordine:[F.cap,F.vice,...altri].filter(Boolean)};}catch(_e){return null;}}
+function promozione434(p,rosa){try{if(!_g434()||!p||p.isCaptain===true||(p.proStatus||"u18")!=="pro"||p.loan||p.transferListed)return null;
+  if(((typeof anniClub352==="function")?anniClub352(p):0)<2||(p.coachTrust==null?60:p.coachTrust)<55)return null;
+  const S=scalaFascia434(p,rosa);if(!S||!S.cap||S.cap===p.name||S.capM==null||!(S.io.tot>S.capM))return null;
+  const j=rosa.findIndex(x=>x&&x.name===S.cap);
+  return {ex:S.cap,exNum:j>=0&&rosa[j].jerseyNum!=null?rosa[j].jerseyNum:null,merito:S.io.tot,capM:S.capM};}catch(_e){return null;}}
+/* la rosa della scheda Club (eroe nello slot 10, numeri di maglie600): la stessa che la scheda mostra */
+function rosaClub434(p){try{const club=p.club||{};const raw=generateTeamRoster(club,p.season||1)||[];const jn=p.jerseyNum||10;
+  const M=(typeof maglie600==="function")?maglie600(club,p.season||1,jn):null;const pool=[];for(let n=1;n<=23;n++)if(n!==jn)pool.push(n);let k=0;
+  const r=raw.map((pl,i)=>i===10?{...pl,name:p.name,role:p.position||pl.role,jerseyNum:jn}:{...pl,jerseyNum:M?M[i]:(pool[k++]||i+1)});
+  if(raw[10])r.push({...raw[10],jerseyNum:M?M[10]:(pool[k++]||24)});return r;}catch(_e){return [];}}
+if(typeof window!=="undefined"&&typeof _CPM_TEST!=="undefined"&&_CPM_TEST)window.__CPM_434={rosa:rosaClub434,scala:scalaFascia434,promo:promozione434,eroe:meritoEroe434,comp:meritoCompagno434};
 /* [giro 249] rosso del giro: A (rigorista, src/14-15), C (controproposta su un'offerta gia' chiusa), D (motivo del tasto della corsa
    con «Il mister ti cerca» aperto) tornano come nel giro 238. */
 function no249(){return typeof window!=="undefined"&&!!window.__CPM_NO_G249;}
@@ -392,6 +441,21 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   /* [giro 985 · PO-1098] avviso a W22: la cessione del senatore aspetta che tu apra il riquadro (src/09 avviso985). Un solo punto: i tre percorsi della settimana cambiano `week`. */
   useEffect(()=>{const _t=avviso985(player);if(_t){setTimeout(()=>notify(_t,"#fb923c"),500);try{cpmEv&&cpmEv("avviso985",{w:player.week});}catch(_e){}}},[player.week,player.season]);
   const[festa387,setFesta387]=useState(null);/* [PO-387] la festa del titolo nello spogliatoio: {festa,rosa,mister,applica} finche' la scena e' aperta */
+  const[fascia434,setFascia434]=useState(null);/* [PO-434] la consegna della fascia nello spogliatoio: {fascia,rosa,mister} finche' la scena e' aperta */
+  /* [PO-434] la fascia per merito si controlla a ogni settimana (i tre percorsi della settimana cambiano `week`): quando il merito
+     dell'eroe supera quello del capitano, la fascia passa a lui (isCaptain, captainSince) e il vecchio capitano diventa l'ex capitano;
+     fascia434 {s,w,ex,exNum,vista:false} fa comparire in Home il riquadro «Il mister ti aspetta nello spogliatoio». */
+  useEffect(()=>{try{if(typeof promozione434!=="function"||!_g434())return;const ro=rosaClub434(player);const pr=promozione434(player,ro);if(!pr)return;
+    setPlayer(p=>{if(p.isCaptain===true)return p;const _tms=(p.teammates||[]).map(t=>t&&t.archetype==="capitano"?{...t,archetype:"ex_capitano",icon:"🎖️"}:t);
+      return {...p,isCaptain:true,captainSince:p.season||1,teammates:_tms,fascia434:{s:p.season||1,w:p.week||1,ex:pr.ex,exNum:pr.exNum,club:(p.club&&p.club.id)||null,vista:false},
+        log:[`🎖️ ${pr.ex} ti cede la fascia: sei il nuovo capitano!`,...(p.log||[])].slice(0,60)};});
+    setTimeout(()=>notify(`🎖️ Il mister ti aspetta nello spogliatoio: ${pr.ex} ha qualcosa per te.`,TH.accent),500);}catch(_e){}},[player.week,player.season]);
+  /* [PO-394] la salvezza «all'ultima giornata» si riconosce cosi': prima dell'ultima giornata di campionato la lotta era ancora aperta
+     (lottaSalvezza394 attiva con una sola partita da giocare). Lo segna un campo pigro del salvataggio (salv394 {s,w}, nessun bump);
+     a campionato finito e fuori dalla zona, la Home mostra il riquadro della salvezza con la festa nello spogliatoio. */
+  useEffect(()=>{try{if(typeof lottaSalvezza394!=="function")return;const L=lottaSalvezza394(player);
+    if(L&&L.attiva&&L.R!=null&&L.R<=1&&L.R>0&&!(player.salv394&&player.salv394.s===(player.season||1)))
+      setPlayer(p=>(p.salv394&&p.salv394.s===(p.season||1))?p:{...p,salv394:{s:p.season||1,w:p.week||1}});}catch(_e){}},[player.week,player.season,player.standings]);
   const[figAperta23,setFigAperta23]=useState(false);/* [23/09 POC] la figurina completa dell'eroe, aperta toccando la miniatura in testata */
   /* [23/09 POC — FIGURINE] l'eroe pubblica chi e' e quale volto ha: tutte le schermate che lo chiamano per nome, «eroe-N» o
      «avatar-N» portano allo stesso volto, che nessun altro attore puo' ricevere. */
@@ -6480,7 +6544,7 @@ const getThisWeekMatchday=()=>{
       &&(player.coachTrust||60)>=90&&(player.ovr||60)>=80
       &&(player.ovr||60)>=((player.club?.prestige||player.club?.p||65)-2)
       &&(player.popularity||20)>=58;
-    if(_capElig&&Math.random()<0.10){
+    if(!_g434()&&_capElig&&Math.random()<0.10){/* [PO-434] la fascia ora si guadagna per merito (effetto su cambio settimana): questa regola resta solo col rosso */
       setTimeout(()=>{
         setPlayer(p=>{
           const _old=(p.teammates||[]).find(t=>t.archetype==="capitano");
@@ -9900,6 +9964,47 @@ const getThisWeekMatchday=()=>{
             <Btn v="outline" fw onClick={_festeggia} style={{background:_n30("rgba(0,0,0,0.32)","transparent"),border:`1px solid ${_n30(_oro[2],_oro[1])}`,color:_n30("#fff",TH.text),fontWeight:800}}>🎉 Festeggia con la squadra</Btn>
           </Card>
         </>);})()}
+      {fascia434&&<Spogliatoio854 tipo="fascia" fascia={fascia434.fascia} club={player.club||null} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={fascia434.rosa} mister={fascia434.mister}
+        onFine={(come)=>{const f=fascia434;setFascia434(null);try{window.__CPM_FINE434={come};}catch(_e){}try{f.applica();}catch(_e){}}}/>}{/* [PO-434] la consegna della fascia nello spogliatoio */}
+      {tab==="dashboard"&&(()=>{/* [PO-434] IL MISTER TI ASPETTA NELLO SPOGLIATOIO: la fascia appena guadagnata, con la consegna in 3D */
+        if(typeof _g434!=="function"||!_g434())return null;const fa=player.fascia434;
+        if(!fa||fa.vista||fa.s!==(player.season||1)||player.isCaptain!==true||(fa.club&&player.club&&fa.club!==player.club.id))return null;
+        const _cn=player.club?.n||"il club";
+        const _applica434=()=>setPlayer(p=>({...p,fascia434:{...(p.fascia434||{}),vista:true},morale:clamp((p.morale||70)+4,0,100),
+          diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🎖️",headline:`Capitano del ${_cn}`,body:`${fa.ex||"Il capitano"} ti consegna la fascia davanti a tutto lo spogliatoio. Te la sei presa con gli anni, le partite e il rispetto dei compagni.`,color:TH.goldText}])}));
+        const _vai=()=>{if(fascia434)return;let ok=false;try{ok=typeof THREE!=='undefined'&&(!_CPM_TEST||!!window.__CPM_FASCIA434);}catch(_e){ok=false;}
+          if(ok){try{const rosa=rosaClub434(player).filter(x=>x&&x.name&&x.name!==player.name).map(x=>({...x,num:x.jerseyNum}));
+            setFascia434({fascia:datiFascia434(player,fa.ex,fa.exNum),rosa,mister:player.coach||null,applica:_applica434});return;}catch(_e){}}
+          _applica434();};
+        return(<Card data-cpm="fascia434-card" style={{marginBottom:8,padding:"16px 16px 14px",background:TH.card,border:"1px solid "+TH.goldText,textAlign:"center"}}>
+          <div style={{fontSize:34,lineHeight:1,marginBottom:4}}>🎖️</div>
+          <div style={{fontSize:FS.caption,color:TH.goldText,fontWeight:800,textTransform:"uppercase",letterSpacing:2,marginBottom:4}}>La fascia è tua</div>
+          <div style={{fontSize:FS.title,fontWeight:900,color:TH.text,letterSpacing:.4,marginBottom:6}}>NUOVO CAPITANO</div>
+          <div style={{fontSize:FS.body,color:TH.text,lineHeight:1.55,marginBottom:10}}>Anni nel club, presenze, voti e rapporto coi compagni: nessuno lo merita più di te. <strong>{fa.ex||"Il capitano"}</strong> ti aspetta nello spogliatoio per consegnarti la fascia.</div>
+          <Btn v="outline" fw onClick={_vai} style={{border:"1px solid "+TH.goldText,color:TH.text,fontWeight:800}}>🚪 Vai nello spogliatoio</Btn>
+        </Card>);})()}
+      {tab==="dashboard"&&(()=>{/* [PO-394] SALVI ALL'ULTIMA GIORNATA: riquadro in cima alla Home e festa nello spogliatoio (stessa strada del titolo, PO-387) */
+        if(typeof lottaSalvezza394!=="function"||!_g394())return null;
+        const sv=player.salv394;if(!sv||sv.s!==(player.season||1)||sv.festa)return null;
+        const L=lottaSalvezza394(player);if(!L||L.R!==0||L.inZona)return null;
+        const _cn=player.club?.n||"il club",_pt=L.distanza;
+        const _applica394=(foto)=>setPlayer(p=>({...p,salv394:{...(p.salv394||{}),festa:true},
+          morale:clamp((p.morale||70)+6,0,100),popularity:clamp((p.popularity||20)+2,0,100),
+          diary:capFoto882(capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🫂",
+            headline:`Salvi all'ultima giornata!`,body:`${_cn} chiude al ${L.pos}° posto${_pt>0?`, ${_pt===1?"un punto":_pt+" punti"} sopra la zona retrocessione`:", davanti alla zona retrocessione per un soffio"}. Una stagione sofferta fino all'ultimo minuto.`,
+            color:TH.txGreen,...((typeof foto==="string"&&foto.indexOf("data:image/")===0)?{foto}:{})}])),
+          log:[`🫂 SALVEZZA ALL'ULTIMA GIORNATA! ${_cn} resta in ${player.club?.lg||"categoria"}.`,...(p.log||[])].slice(0,60)}));
+        const _festeggia=()=>{if(festa387)return;let ok=false;try{ok=typeof _g387==='function'&&_g387()&&typeof THREE!=='undefined'&&(!_CPM_TEST||!!window.__CPM_FESTA387);}catch(_e){ok=false;}
+          if(ok){try{const rosa=(generateTeamRoster(player.club||{},player.season||1)||[]).filter(x=>x&&x.name&&x.name!==player.name);const mi=player.coach||null;
+            setFesta387({festa:datiFestaSalvezza394(player,mi&&mi.name),rosa,mister:mi,applica:_applica394});try{window.__CPM_SC387={tipo:"salvezza"};}catch(_e){}return;}catch(_e){}}
+          _applica394(null);};
+        return(<Card data-cpm="salvi394" style={{marginBottom:8,padding:"16px 16px 14px",background:TH.card,border:"1px solid "+TH.success,textAlign:"center"}}>
+          <div style={{fontSize:34,lineHeight:1,marginBottom:4}}>🫂</div>
+          <div style={{fontSize:FS.caption,color:TH.txGreen,fontWeight:800,textTransform:"uppercase",letterSpacing:2,marginBottom:4}}>All'ultima giornata</div>
+          <div style={{fontSize:FS.title,fontWeight:900,color:TH.text,letterSpacing:.4,marginBottom:6}}>SALVI!</div>
+          <div style={{fontSize:FS.body,color:TH.text,lineHeight:1.55,marginBottom:10}}><strong>{_cn}</strong> resta in {player.club?.lg||"categoria"}: {L.pos}° posto{_pt>0?<>, <strong>{_pt===1?"un punto":_pt+" punti"}</strong> sopra la zona retrocessione</>:<>, a pari punti con la terzultima, davanti per i gol</>}. Dopo settimane di paura, lo spogliatoio esplode.</div>
+          <Btn v="outline" fw onClick={_festeggia} style={{border:"1px solid "+TH.success,color:TH.text,fontWeight:800}}>🎉 Festeggia con la squadra</Btn>
+        </Card>);})()}
       {!_g335()&&_cima335}{/* [giro 335 · PO-615] «Sei svincolato» e «Da decidere» stanno sopra i tasti (rosso __CPM_NO_G335: qui, come prima) */}
       {/* [giro 163 · PO-356 F + idea 3] CORSA ALLA PRIMA SQUADRA: la barra dell'Indice Primavera (5 tacche, mai il numero; rosso
           __CPM_NO_IP153 = barra assente) e il tasto «Vai al prossimo momento importante» (rosso __CPM_NO_SALTA153 = tasto assente).
@@ -11515,6 +11620,7 @@ const getThisWeekMatchday=()=>{
                           {md.type==="cup"&&<TagV2 t={"Coppa · "+(md.cupRoundName||"Turno")} c={TH.goldText}/>}
                           {md.type==="national"&&<TagV2 cpm={_nat247?"naz247":undefined} t="🏳️ Nazionale" c={TH.txBlue}/>}
                           {_isEuro&&<TagV2 t={_euroComp} c={TH.accentText}/>}
+                          {(()=>{const _d394=typeof dentroOFuori394==="function"?dentroOFuori394(player,md,week):null;return _d394?<TagV2 cpm="dof394" t={_d394==="scontro"?"🆘 Dentro o fuori · scontro diretto":"🆘 Dentro o fuori"} c={TH.danger}/>:null;})()}{/* [PO-394] la lotta salvezza si vede nel calendario */}
                           <span>{_compLabel} · sett. {md.week}</span></div>
                       </div>
                       {isCur&&(_srv===null||_srv===(md.matchday+"|"+md.week))
@@ -12526,6 +12632,21 @@ const getThisWeekMatchday=()=>{
                       <div style={{display:"flex",alignItems:"center",gap:6,fontSize:FS.small,color:TH.text,minWidth:0}}><SegnoR257 dc="tiratori-r"/><span style={{color:TH.muted}}>Rigori</span><span data-cpm="tiratore-rigori" style={{flex:1,minWidth:0,fontWeight:FW.bold,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{_chi(_rig257)}</span></div>
                       <div style={{display:"flex",alignItems:"center",gap:6,fontSize:FS.small,color:TH.text,minWidth:0}}><SegnoPun dc="tiratori-pu"/><span style={{color:TH.muted}}>Punizioni</span><span data-cpm="tiratore-punizioni" style={{flex:1,minWidth:0,fontWeight:FW.bold,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{_chi(_pun)}</span></div>
                       {!_tuoi&&<div style={{fontSize:FS.caption,color:TH.faint}}>Per calciarli tu, guadagnatelo con un patto col mister.</div>}
+                    </div>;})()}
+                  {(()=>{/* [PO-434 — rosso window.__CPM_NO_G434] LA GERARCHIA DELLA FASCIA: capitano, vice, dove sta l'eroe e con quali numeri sale */
+                    const S=(typeof scalaFascia434==="function")?scalaFascia434(player,roster):null;if(!S)return null;
+                    const _me=player.name||"",_nm=n=>n?(n===_me?"Tu":n):"—",_st=n=>({fontWeight:n===_me?FW.black:FW.bold,color:n===_me?TH.brandText:TH.text});
+                    const E=S.io,_ch=(t,v,k)=><span key={k} data-cpm={"fascia434-"+k} style={{display:"inline-flex",gap:4,alignItems:"baseline",padding:"1px 6px",borderRadius:RAD.xs,background:TH.card,border:"1px solid "+TH.cardBorder,fontSize:FS.caption,color:TH.muted,whiteSpace:"nowrap"}}>{t}<b className="cpm-num" style={{color:TH.text}}>{v}</b></span>;
+                    const _sp=player.teamChemistry==null?50:player.teamChemistry;
+                    const _t=S.pos===1?("La fascia la porti tu"+(player.captainSince?" dalla stagione "+player.captainSince:"")+".")
+                      :(S.pos===2?"Sei il vice: ":"Sei "+S.pos+"° nella gerarchia della fascia: ")+S.fase+". Si sale con gli anni nel club, le presenze, i voti e il rapporto coi compagni.";
+                    return <div data-cpm="fascia434" data-pos={S.pos} data-fase={S.fase} style={{display:"flex",flexDirection:"column",gap:3,padding:"6px 8px",marginTop:2,marginBottom:8,borderRadius:RAD.sm,background:TH.surface2}}>
+                      <div style={{fontSize:FS.caption,color:TH.brandText,fontWeight:700,textTransform:"uppercase",letterSpacing:1}}>Fascia</div>
+                      <div style={{display:"flex",alignItems:"center",gap:6,fontSize:FS.small,color:TH.text,minWidth:0}}><span aria-hidden="true" style={{flexShrink:0,fontSize:FS.caption,fontWeight:FW.black,color:"#1a1a1a",background:"#facc15",borderRadius:RAD.xs,padding:"0 5px"}}>C</span><span style={{color:TH.muted,flexShrink:0}}>Capitano</span>
+                        <span data-cpm="fascia434-cap" style={{minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",..._st(S.cap)}}>{_nm(S.cap)}</span>
+                        <span style={{color:TH.faint,fontSize:FS.caption,flexShrink:0}}>Vice</span><span data-cpm="fascia434-vice" style={{flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",fontSize:FS.caption,fontWeight:S.vice===_me?FW.black:FW.regular,color:S.vice===_me?TH.brandText:TH.muted}}>{_nm(S.vice)}</span></div>
+                      <div style={{display:"flex",flexWrap:"wrap",gap:4}}>{[_ch("Anni",E.anni,"anni"),_ch("Presenze",E.pres,"pres"),_ch("Voti",E.media==null?"—":E.media.toFixed(2).replace(".",","),"voti"),_ch("Spogliatoio",_sp,"spog")]}</div>
+                      <div data-cpm="fascia434-eroe" style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.35}}>{_t}</div>
                     </div>;})()}
                   <div style={{fontSize:FS.caption,color:TH.brandText,fontWeight:700,textTransform:"uppercase",letterSpacing:1,marginBottom:4,marginTop:2}}>Titolari</div>
                   <div style={{display:"flex",flexDirection:"column",gap:2,marginBottom:8}}>
