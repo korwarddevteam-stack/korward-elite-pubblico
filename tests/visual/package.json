@@ -813,6 +813,7 @@
     "ufficio-1169": "node ufficio-1169.mjs",
     "ospedale-1170": "node ospedale-1170.mjs",
     "spot-1171": "node spot-1171.mjs",
+    "scuola-1172": "node scuola-1172.mjs",
     "ingresso-1121": "node ingresso-1121.mjs",
     "aereo-1348": "node aereo-1348.mjs",
     "tiro-murato-1349": "node tiro-murato-1349.mjs",
