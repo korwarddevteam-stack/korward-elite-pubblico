@@ -7469,6 +7469,7 @@ const FRASI434=["Il mister me l'ha detto stamattina. Da oggi questa la porti tu:
 function _g434s(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G434);}catch(_e){return true;}}
 function datiFascia434(player,ex,exNum){const io=String((player&&player.name)||"");const h=Math.abs(hashStr(io+"|434|"+((player&&player.season)||1)+"|"+String(ex||"")));
   return {f434:true,capNome:ex||null,capNum:exNum!=null?exNum:null,capRuolo:"Il capitano",frase:FRASI434[h%FRASI434.length],club:String((player&&player.club&&(player.club.n||player.club.name))||""),seme:h};}
+function _gSF2(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_GSF2);}catch(_e){return true;}}/* [scene fuori partita · pezzo SF2] il soffitto dello spogliatoio */
 function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[],mister=null,tipo="derby",onFine=null,dopo=null,festa=null,cap854=null,fascia=null}){
   const ref=React.useRef(null);const [beat,setBeat]=React.useState(0);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;
   const [scelta,setScelta]=React.useState(null);const sceltaRef=React.useRef(null);const D=(fascia&&fascia.f434&&_g434s())?fascia:_g879()?dopo:null;/* [PO-434] la fascia usa lo scheletro della scena 879 *//* [giro 879] la scena dopo la sconfitta pesante */const F=(!D&&_g882())?festa:null;const fotoRef=React.useRef(null);const [foto882,setFoto882]=React.useState(null);/* [giro 882] la festa dopo la vittoria in coppa o nel derby */
@@ -7525,8 +7526,21 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       const muro=(w,h,x,z,ry,m)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),m||mP);o.position.set(x,h/2,z);o.rotation.y=ry;scene.add(o);return o;};
       muro(12,3.1,0,-3.3,0);muro(8,3.1,-5.8,0,Math.PI/2);muro(8,3.1,5.8,0,-Math.PI/2);muro(12,3.1,0,3.6,Math.PI);
       const fascia=new T.Mesh(new T.BoxGeometry(12,0.5,0.04),new T.MeshStandardMaterial({color:new T.Color(homeHex),roughness:0.7}));fascia.position.set(0,2.75,-3.27);scene.add(fascia);/* la fascia del colore del club sopra gli armadietti */
-      const sof=new T.Mesh(new T.PlaneGeometry(12,8),mS);sof.rotation.x=Math.PI/2;sof.position.y=3.1;scene.add(sof);
+      /* [scene fuori partita · pezzo SF2, Antonio 21/12 «credibilita' delle scene 3D»] IL SOFFITTO. Era un piano grigio scuro (0x4a515c) che le
+         plafoniere, appese 25 cm sotto, non illuminavano: in foto un vuoto nero con una tavola chiara sospesa (la plafoniera). Ora controsoffitto a
+         pannelli da 60 cm, chiaro, con un minimo di luce propria (lo illuminerebbe la luce rimbalzata dal pavimento, che qui non c'e') e plafoniere
+         incassate con la cornice. Rosso __CPM_NO_GSF2 = soffitto di prima. Testimone __CPM_SOFSF2. */
+      const _sf2=_gSF2();
+      if(_sf2){const ts=tela(128,128,g=>{g.fillStyle="#c9ccd0";g.fillRect(0,0,128,128);g.fillStyle="#b9bdc2";for(let i=0;i<220;i++){g.fillRect((i*53)%128,(i*97)%128,2,2);}g.strokeStyle="#8d939b";g.lineWidth=4;g.strokeRect(0,0,128,128);});
+        ts.wrapS=ts.wrapT=T.RepeatWrapping;ts.repeat.set(20,13.33);ts.anisotropy=4;
+        const mS2=new T.MeshStandardMaterial({map:ts,roughness:0.95,emissive:new T.Color(0x3a3d42),emissiveIntensity:1});
+        const sof=new T.Mesh(new T.PlaneGeometry(12,8),mS2);sof.rotation.x=Math.PI/2;sof.position.y=3.1;scene.add(sof);
+        const mC=new T.MeshStandardMaterial({color:0xd9dcdf,roughness:0.6,metalness:0.2}),mL=new T.MeshBasicMaterial({color:0xfff6e6});
+        [-3.2,0,3.2].forEach(x=>{const c=new T.Mesh(new T.BoxGeometry(1.72,0.03,0.34),mC);c.position.set(x,3.085,-0.6);scene.add(c);const l=new T.Mesh(new T.BoxGeometry(1.6,0.02,0.24),mL);l.position.set(x,3.068,-0.6);scene.add(l);});
+        try{window.__CPM_SOFSF2={pannello:0.6,chiaro:true,cornici:3};}catch(_e){}}
+      else{const sof=new T.Mesh(new T.PlaneGeometry(12,8),mS);sof.rotation.x=Math.PI/2;sof.position.y=3.1;scene.add(sof);
       const mL=new T.MeshBasicMaterial({color:0xfff3dc});[-3.2,0,3.2].forEach(x=>{const l=new T.Mesh(new T.BoxGeometry(1.6,0.04,0.22),mL);l.position.set(x,3.07,-0.6);scene.add(l);});
+        try{window.__CPM_SOFSF2={pannello:0,chiaro:false,cornici:0};}catch(_e){}}
       /* la lavagna tattica e la porta verso il tunnel, sul muro davanti alla panca (lo sfondo del mister) */
       const lav=new T.Mesh(new T.PlaneGeometry(2.4,1.4),new T.MeshStandardMaterial({roughness:0.6,map:tela(480,280,g=>{g.fillStyle="#f4f5f2";g.fillRect(0,0,480,280);g.strokeStyle="#2e6b3a";g.lineWidth=4;g.strokeRect(20,20,440,240);g.beginPath();g.moveTo(240,20);g.lineTo(240,260);g.stroke();g.beginPath();g.arc(240,140,36,0,Math.PI*2);g.stroke();
         g.strokeRect(20,80,56,120);g.strokeRect(404,80,56,120);g.fillStyle="#1f4fbf";[[120,70],[120,210],[180,140],[300,100],[300,180],[360,140]].forEach(p=>{g.beginPath();g.arc(p[0],p[1],9,0,Math.PI*2);g.fill();});
