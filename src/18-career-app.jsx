@@ -2458,6 +2458,7 @@ const getThisWeekMatchday=()=>{
   //   handler veri del gioco. Registrato a ogni render → closure sempre fresche.
   useEffect(()=>{if(_CPM_TEST&&typeof window!=='undefined'){
     window.__CPM_CAREER={
+      vita395:(id)=>{try{const ev=VITA_EVENTS.find(e=>e.id===id);if(!ev)return "error:no";const ef=ev.ef||{};const tx=typeof ev.txt==="function"?ev.txt(player):ev.txt;setWeekLiveModal({event:{...ev,txt:tx},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:null});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro PO-395/436] mostra una voce vita nel modale vero (foto a 412 px) */
       nego1008:()=>{try{openNegoModal();return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 1008] apre la trattativa vera del rinnovo (guardiano presidente-1008) */
       worldTouch709:(q)=>{try{return worldTouch(q||player);}catch(e){return "error:"+(e&&e.message);}},/* [giro 709 PO-918] il «mondo fuori» VERO su un eroe qualsiasi (guardiano chiamanti-709) */
       bond659:(q)=>{try{return bondEvent(q||player);}catch(e){return "error:"+(e&&e.message);}},/* [giro 659] episodio dello spogliatoio VERO su un eroe qualsiasi */
@@ -4026,6 +4027,12 @@ const getThisWeekMatchday=()=>{
       out.push({k:"addioPremio",e:"🎖️",t:"Premio alla carriera",
         d:`La Lega lo annuncia in conferenza: alla cerimonia di fine stagione riceverai il PREMIO ALLA CARRIERA. Sarai il primo a riceverlo ancora in attività — di solito lo consegnano a chi ha smesso da dieci anni e non corre più il rischio di segnare alla squadra del presidente.`,
         fx:(q)=>({morale:clamp((q.morale||70)+5,0,100),popularity:clamp((q.popularity||20)+4,0,100),diary:capDiary([...(q.diary||[]),{season:sn,week:q.week||1,type:"addio",e:"🎖️",headline:"Premio alla carriera",body:`La Lega ti premia da giocatore in attività: primo nella storia · S.${sn}`,color:"#92400e"}])})});
+    }
+    /* [giro PO-395] il filo del paese arriva fino all'ultima stagione: la festa in paese per l'addio (rosso __CPM_NO_G395) */
+    if(p.retireAnnounced===sn&&seen.indexOf("addioPaese")<0&&wk>=12&&!(typeof window!=="undefined"&&window.__CPM_NO_G395)){
+      out.push({k:"addioPaese",e:"🎺",t:"Il paese ti aspetta",
+        d:`Il sindaco ha scritto al club: a fine stagione il paese vuole fare festa per te. Piazza chiusa al traffico, la banda, il bar con la tua maglia incorniciata accanto alla squadra dell'82. Tua madre ha già deciso il menù.`,
+        fx:(q)=>({morale:clamp((q.morale||70)+5,0,100),popularity:clamp((q.popularity||20)+3,0,100),diary:capDiary([...(q.diary||[]),{season:sn,week:q.week||1,type:"addio",e:"🎺",headline:"Il paese ti aspetta",body:`Festa in piazza per il tuo addio, con banda e sindaco · S.${sn}`,color:"#92400e"}])})});
     }
     if(p.retireAnnounced===sn&&seen.indexOf("addioTour")<0){
       const _TA=[
