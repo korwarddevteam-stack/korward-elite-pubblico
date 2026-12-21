@@ -202,6 +202,14 @@ cartellino (verde) e fallo-1022 (verde). Foto `giro-hl2112/arbitro-prima-dopo.jp
 - Controlli vicini: `presa-998` verde col suo rosso; `fine-arco-711` verde (una prima corsa e' uscita «cieca» su esito:deflect mentre girava insieme a un'altra copia del controllo; gi1 da sola ha 15 fotogrammi deflect con e senza il pezzo, la corsa intera rifatta da sola e' verde: vincitore 371, deflect 22, max 11,9 u/s).
 - Foto `giro-hl2112/vincitore-prima-dopo.jpg` (prima: due fotogrammi dell'esito sul prato vuoto · dopo: l'attaccante si ferma e i nostri chiudono, tutto nel quadro).
 
+## Pezzo 13 — l'eroe che vince il duello non fa una cavalcata di 45 m da solo
+
+- **Difetto misurato** (gi31 «Chiusura» riuscita, attesa vera): l'eroe che recupera il pallone a x 46 lo conduceva fino a x 92, dentro l'area avversaria, senza nessuno addosso e sul bordo del quadro (ndc x -0,8).
+- **Correzione**: la regola del pezzo 12 vale anche per l'eroe vincitore (12 u dalla presa, mai oltre x 30 nel suo verso, punto d'arresto fissato una volta: riscritto ogni fotogramma davanti al corpo lo faceva strisciare avanti). L'area che conta e' quella verso cui si conduce: chi riparte dalla propria area (gi36, x -40) non si ferma subito.
+- **Guardiano** `vincitore-2112` esteso a gi31: verde pallone fino a x 45, corsa 12,5, fermo · rosso fino a x 98.
+- **Controlli vicini**: `intercetto-291` verde 10 su 10 avanti in 5 famiglie (rosso 10 su 10 sbagliata). Corretto anche un rosso introdotto dal pezzo 8: il fallo tattico riuscito (gi131) e' un fallo e l'eroe non porta il pallone, la sonda ora lo conta come «non portata». `fine-arco-711` verde col suo rosso.
+- Foto `giro-hl2112/ripartenza-prima-dopo.jpg` (prima: eroe solo sul bordo del quadro verso l'area · dopo: si ferma col pallone e gli avversari lo chiudono).
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra

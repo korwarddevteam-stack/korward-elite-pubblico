@@ -13145,10 +13145,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 «Tackle in corsa» perso, esito beaten, attesa vera, scrittore «vincitore» nel testimone dell'anello): l'avversario che vince il
                 duello conduceva il pallone a passo costante per tutto l'esito, da x 45 a x 3 logici — quaranta metri in solitudine fino alla
                 nostra linea di fondo, attraverso l'area, mentre la camera restava sull'eroe battuto. Ora un vincitore che non e' l'eroe conduce
-                al piu' 12 u dalla presa e mai dentro l'area che difende (|x| <= 30): poi rallenta e si ferma col pallone al piede, testa alta. */
-             if(_wm!==hero&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112L)){if(_q31.p0x==null){_q31.p0x=_wm.position.x;_q31.p0z=_wm.position.z;}
-               const _st2112=Math.hypot(_wm.position.x-_q31.p0x,_wm.position.z-_q31.p0z)>=12||Math.abs(_wm.position.x)>=30;
-               if(_st2112||_q31.f2112){_q31.f2112=1;_q31.tx=_wm.position.x+_vx*0.3;_q31.tz=_wm.position.z+_vz*0.3;}
+                al piu' 12 u dalla presa e mai dentro l'area verso cui conduce (x nel suo verso <= 30): poi rallenta e si ferma col pallone al piede, testa alta. Vale anche per
+                l'eroe vincitore: la ripartenza del giro 291 resta verso la porta, ma non e' piu' una cavalcata solitaria di 45 m. */
+             if(!(typeof window!=='undefined'&&window.__CPM_NO_G2112L)){/* anche l'eroe che vince il duello (gi31: da x 46 a x 92, dentro l'area avversaria, solo e sul bordo del quadro) */if(_q31.p0x==null){_q31.p0x=_wm.position.x;_q31.p0z=_wm.position.z;}
+               const _st2112=Math.hypot(_wm.position.x-_q31.p0x,_wm.position.z-_q31.p0z)>=12||_wm.position.x*(_q31.dir||1)>=30;/* solo l'area verso cui conduce: chi riparte dalla propria area (gi36, x -40) non si ferma subito */
+               if(_st2112||_q31.f2112){if(!_q31.f2112){_q31.f2112=1;_q31.fx2112=_wm.position.x+_vx*0.3;_q31.fz2112=_wm.position.z+_vz*0.3;}_q31.tx=_q31.fx2112;_q31.tz=_q31.fz2112;}/* il punto d'arresto si fissa una volta: riscritto ogni fotogramma davanti al corpo lo faceva strisciare avanti */
                if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{window.__CPM_VIN2112={k:String(_q31.k),corsa:+Math.hypot(_wm.position.x-_q31.p0x,_wm.position.z-_q31.p0z).toFixed(1),x:+_wm.position.x.toFixed(1),bx:+ball.position.x.toFixed(1),fermo:_q31.f2112?1:0};}catch(_e){}}}
              /* [giro 998 PO-1193, rosso __CPM_NO_G998] LA PRESA NON E' UN TELETRASPORTO. La presa scatta col pallone a 1,2 u dal corpo, ma il
                 punto del piede sta 0,6 u DAVANTI nel verso di conduzione: se il vincitore arriva dal lato sbagliato il pallone gli sta dietro e
