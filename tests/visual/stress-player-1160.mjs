@@ -80,6 +80,9 @@ async function partita(giocata) {
   const t0 = Date.now(); let ph = null;
   while (Date.now() - t0 < 240000) { await sleep(1500); ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (ph === 'ended' || ph === 'ceremony') break; if ((await ping(6000)) < 0) { nota('blocchi', { ctx: 'in-partita', fase: ph }); break; } }
   if (ph !== 'ended' && ph !== 'ceremony') nota('blocchi', { ctx: 'partita-non-finita-240s', fase: ph });
+  /* gli agganci di collaudo __CPM della partita finita trattengono la scena 3D (misurato dal thread «molte partite»: +200 MB a partita con, 282->305 MB in 11 partite senza):
+     si tolgono subito, come CPM_PULISCI_OGNI275 di memoria-275. Si salvano solo quelli che servono alla sonda. CPM_AGGANCI=1 li lascia (misura vecchia). */
+  if (!process.env.CPM_AGGANCI) await page.evaluate(() => { for (const k of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(k) && !/^__CPM_(CAREER|GLB|PRESENT|PHASE|AUTOPLAY|SIM_NAT)$/.test(k)) { try { window[k] = null; delete window[k]; } catch (e) {} } }).catch(() => {});
   for (let k = 0; k < 10; k++) { const sc = await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null); const x = bs.find(b => /Continua|Prossimo|Chiudi|Torna|Ok\b|Avanti/i.test(b.textContent || '')); if (x) { x.click(); return true; } return false; }).catch(() => false); await sleep(900); const p2 = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (!sc || (p2 !== 'ended' && p2 !== 'ceremony')) break; }
   return ph;
 }
