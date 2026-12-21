@@ -800,6 +800,30 @@ function portaLegame(vecchi,nuovi,stagioni){
       return {...n,bond:b,...(o.bondMilestones?{bondMilestones:o.bondMilestones}:{})};});
   }catch(e){return nuovi;}
 }
+/* [giro 1162 · PO-1388, Antonio 21/12 «2 su 3. Boh.» sulla foto dello Spogliatoio: chimica di squadra 100/100, Capitano e Mentore fermi al 40%]
+   MISURATO nel codice: il legame cresceva SOLO con gli episodi (momento dello spogliatoio al 12% delle settimane con partita, su un compagno
+   a caso fra tre; episodio «cena/sostegno/asse» al massimo tre volte a stagione, quasi sempre al compagno d'attacco) e +7 al cambio di stagione.
+   La chimica invece sale di 2 a ogni vittoria: a chimica piena due compagni su tre potevano restare al valore di partenza (40) per mezza stagione.
+   Ora ogni vittoria giocata con la squadra unita (chimica >= 60) avvicina +1 a ognuno dei compagni dello spogliatoio; il traguardo 50/75
+   raggiunto cosi' da' il suo bonus una volta, come quello degli episodi, e lo scrive nel diario. Rosso __CPM_NO_G1162. */
+function legameVittoria1162(p,won){
+  try{
+    if(!won||(typeof window!=='undefined'&&window.__CPM_NO_G1162))return null;
+    if((p.teamChemistry!=null?p.teamChemistry:60)<60)return null;
+    const tms=p.teammates||[];if(!tms.length)return null;
+    const ef={morale:0,form:0,fatigue:0,coachTrust:0},diario=[];
+    const nuovi=tms.map(t=>{if(!t)return t;const o=t.bond!=null?t.bond:40,n=Math.min(100,o+1),gia=t.bondMilestones||[];
+      const cr=[50,75].filter(m=>o<m&&n>=m&&gia.indexOf(m)<0);if(!cr.length)return {...t,bond:n};
+      const ms=Math.max(...cr),arc=(typeof TEAMMATE_ARCHETYPES!=='undefined'?TEAMMATE_ARCHETYPES:[]).find(a=>a.id===t.archetype),bb=(arc&&arc.bond_bonus)||{};
+      for(const k of Object.keys(ef))ef[k]+=bb[k]||0;
+      diario.push({season:p.season||1,week:p.week||1,type:"milestone",e:t.icon||"👥",headline:`Legame ${ms}% con ${t.name}`,body:`Vittoria dopo vittoria il rapporto con ${t.name} ha raggiunto il ${ms}% — bonus attivato · S.${p.season||1}`,color:ms>=75?"#b45309":"#2563eb"});
+      return {...t,bond:n,bondMilestones:[...gia,...cr]};});
+    return {teammates:nuovi,ef,diario};
+  }catch(_e){return null;}
+}
+/* applica legameVittoria1162 allo stato GIA' calcolato della partita (q): i bonus dei traguardi si sommano ai valori finali */
+function legameVittoria1162Su(p,won,q){try{const L=legameVittoria1162(p,won);if(!L)return q;const c=(v,a,b)=>Math.max(a,Math.min(b,v));
+  return {...q,teammates:L.teammates,...(L.diario.length?{diary:capDiary([...(q.diary||[]),...L.diario]),morale:c((q.morale!=null?q.morale:70)+L.ef.morale,0,100),form:c((q.form!=null?q.form:70)+L.ef.form,30,95),fatigue:c((q.fatigue||0)+L.ef.fatigue,0,100),coachTrust:c((q.coachTrust!=null?q.coachTrust:60)+L.ef.coachTrust,0,100)}:{})};}catch(_e){return q;}}
 /* [giro 1036 · PO-1232, «Il mentore giovane e panchinaro??»] il ruolo si sceglie dalla rosa, non dal sorteggio: il Mentore e' il titolare (slot 1-10)
    con piu' anni nel club, il Capitano un altro titolare anziano, il Rivale interno uno della panchina (non U21, non portiere), l'Amico chi resta
    (U21 compresi). Gli anni sono quelli dello slot (anniClub871): la rosa non porta l'eta' del singolo. Rosso __CPM_NO_G1036 = sorteggio di prima. */

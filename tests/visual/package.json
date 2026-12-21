@@ -695,6 +695,7 @@
     "premiazione-palco-191": "node premiazione-palco-191.mjs",
     "coppa-mani-191": "node coppa-mani-191.mjs",
     "coppe-1161": "node coppe-1161.mjs",
+    "legame-1162": "node legame-1162.mjs && CPM_PROVA_ROSSO=1 node legame-1162.mjs",
     "posa-sollevamento-191": "node posa-sollevamento-191.mjs",
     "palco-corpi-191": "node palco-corpi-191.mjs",
     "passaggio-coppa-137": "node passaggio-coppa-137.mjs",
