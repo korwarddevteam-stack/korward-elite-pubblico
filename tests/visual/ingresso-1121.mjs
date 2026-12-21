@@ -2,7 +2,7 @@
 /* [giro 1121 · Antonio 21/12 «Pulsante ingresso in campo con colore sbagliato» · «Layout sballato»] GUARDIANO NON-gate ingresso-1121:
    formazioni della Coppa delle Nazioni (Italia-Portogallo, giornata 2) a 412 px, telefono emulato.
    VERDE: «Ingresso in campo» nel colore della squadra per cui si gioca (= «Gioca la partita») e NESSUNO sforamento orizzontale
-   (scrollWidth = larghezza, nessun elemento oltre il bordo destro). ROSSO __CPM_NO_G1121: il tasto torna al colore del club.
+   (scrollWidth = larghezza, nessun elemento oltre il bordo destro). ROSSO __CPM_NO_G1121 + __CPM_NO_G1123: «Ingresso in campo» e «Scegli» (giro 1123) tornano al colore del club.
    Uscita 0 solo con verde VERDE e rosso ROSSO. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -15,7 +15,7 @@ async function click(p,t,ms=15000){const end=Date.now()+ms;while(Date.now()<end)
 const srv=await H.startServer(),port=srv.address().port,b=await H.launchBrowser();
 const ctx=await b.newContext({viewport:{width:412,height:915},isMobile:true,hasTouch:true,deviceScaleFactor:1});const p=await ctx.newPage();await H.installCdnRoutes(p);
 const errs=[];p.on('pageerror',e=>errs.push('PE '+e.message.slice(0,300)));
-await p.addInitScript(({s,r})=>{window.__CPM_GLB=false;if(r)window.__CPM_NO_G1121=1;localStorage.setItem('cpm-intro-seen','1');if(!sessionStorage.getItem('g')){sessionStorage.setItem('g','1');localStorage.setItem('cpm-v3',JSON.stringify(s));}},{s:save,r:ROSSO});
+await p.addInitScript(({s,r})=>{window.__CPM_GLB=false;if(r){window.__CPM_NO_G1121=1;window.__CPM_NO_G1123=1;}localStorage.setItem('cpm-intro-seen','1');if(!sessionStorage.getItem('g')){sessionStorage.setItem('g','1');localStorage.setItem('cpm-v3',JSON.stringify(s));}},{s:save,r:ROSSO});
 await p.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`,{waitUntil:'load',timeout:120000});await sleep(3000);
 await p.getByText('CONTINUA',{exact:false}).first().click({timeout:8000}).catch(()=>{});
 await p.waitForFunction(()=>!!window.__CPM_CAREER,null,{timeout:60000});await sleep(800);
@@ -29,10 +29,13 @@ const gioca=await p.evaluate(()=>{const e=[...document.querySelectorAll('button'
 await click(p,'GIOCA LA PARTITA',8000);
 await p.waitForFunction(()=>[...document.querySelectorAll('button')].some(x=>/INGRESSO IN CAMPO/i.test(x.innerText)),null,{timeout:30000}).catch(()=>{});
 const ingr=await p.evaluate(()=>{const e=[...document.querySelectorAll('button')].find(x=>/INGRESSO IN CAMPO/i.test(x.innerText));return e&&getComputedStyle(e).backgroundColor;});
-const ov=await p.evaluate(()=>{const W=document.documentElement.clientWidth;const big=[...document.querySelectorAll('body *')].map(e=>({e,r:e.getBoundingClientRect()})).filter(x=>x.r.right>W+1&&x.r.width>0).sort((a,b)=>a.r.width-b.r.width).slice(0,6).map(x=>x.e.tagName+'.'+(x.e.getAttribute('data-cpm')||'')+' w'+Math.round(x.r.width)+' R'+Math.round(x.r.right)+' '+(x.e.innerText||'').slice(0,30).replace(/\n/g,' '));return {W,sw:document.documentElement.scrollWidth,big};});await b.close();srv.close();return {gioca,ingr,ov,errs};}
+const ov=await p.evaluate(()=>{const W=document.documentElement.clientWidth;const big=[...document.querySelectorAll('body *')].map(e=>({e,r:e.getBoundingClientRect()})).filter(x=>x.r.right>W+1&&x.r.width>0).sort((a,b)=>a.r.width-b.r.width).slice(0,6).map(x=>x.e.tagName+'.'+(x.e.getAttribute('data-cpm')||'')+' w'+Math.round(x.r.width)+' R'+Math.round(x.r.right)+' '+(x.e.innerText||'').slice(0,30).replace(/\n/g,' '));return {W,sw:document.documentElement.scrollWidth,big};});/* [giro 1123] dentro la partita: il tasto «Scegli» degli highlight nello stesso colore */
+await click(p,"Salta l'ingresso",8000);
+const scegli=await p.waitForFunction(()=>{const e=[...document.querySelectorAll('[data-cpm="scegli"]')].find(x=>x.offsetParent);return e?getComputedStyle(e).backgroundColor:null;},null,{timeout:150000,polling:300}).then(h=>h.jsonValue()).catch(()=>null);
+await b.close();srv.close();return {gioca,ingr,scegli,ov,errs};}
 const V=await braccio(false),R=await braccio(true);
-console.log('verde:',JSON.stringify(V));console.log('rosso:',JSON.stringify({gioca:R.gioca,ingr:R.ingr}));
-const m=[];if(!V.ingr)m.push('tasto non trovato');else if(V.ingr!==V.gioca)m.push(`colore ${V.ingr} diverso da «Gioca la partita» ${V.gioca}`);
+console.log('verde:',JSON.stringify(V));console.log('rosso:',JSON.stringify({gioca:R.gioca,ingr:R.ingr,scegli:R.scegli}));
+const m=[];if(!V.ingr)m.push('tasto non trovato');if(!V.scegli)m.push('«Scegli» non giudicato (highlight non arrivato)');else if(V.scegli!==V.gioca)m.push(`«Scegli» ${V.scegli} diverso da «Gioca la partita» ${V.gioca}`);else if(V.ingr!==V.gioca)m.push(`colore ${V.ingr} diverso da «Gioca la partita» ${V.gioca}`);
 if(!V.ov||V.ov.sw>V.ov.W||V.ov.big.length)m.push('sforamento: '+JSON.stringify(V.ov));if(V.errs.length)m.push('errori: '+V.errs[0]);
-const rossoOk=!!R.ingr&&R.ingr!==R.gioca;
+const rossoOk=!!R.ingr&&R.ingr!==R.gioca&&!!R.scegli&&R.scegli!==R.gioca;
 console.log(`ROSSO (__CPM_NO_G1121): ${rossoOk?'ROSSO come atteso':'NON rosso'}`);console.log(`VERDE: ${m.length?'ROSSO — '+m.join(' · '):'VERDE'}`);process.exit(!m.length&&rossoOk?0:1);
