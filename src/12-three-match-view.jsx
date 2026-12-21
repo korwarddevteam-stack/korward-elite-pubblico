@@ -4752,14 +4752,14 @@ function ThreeMatchView(props){
     /* [giro hl2112 pezzo 22 — rosso __CPM_NO_G2112U] IL PRATO BAGNATO NON LUCCICAVA. Sotto la pioggia il prato era solo piu' scuro
        (x0,80): il materiale dell'erba e' Lambert, senza riflesso, quindi il bagnato non si leggeva — in TV il campo bagnato di sera
        specchia i riflettori in strisce lucide verso le torri e luccica di taglio. Ora, con pioggia o temporale, un velo sottile sopra
-       il prato (sotto le righe: y 0,02) SOMMA luce: per ogni testata di riflettore il riflesso speculare del suo punto (stretto di lato,
+       il prato (sotto le righe: y 0,02) SOMMA luce: per ogni riflettore (testata di torre o banco sul tetto) il riflesso speculare del suo punto (stretto di lato,
        lungo in profondita': la striscia verso la torre come sull'acqua), piu' una lucentezza di taglio (Fresnel) e chiazze morbide dove ristagna l'acqua; i riflessi nascono oltre 14-34 u dalla camera (piu' vicino
        sarebbero aloni, non riflessi).
        Di giorno niente lobi (il sole e' coperto): solo la lucentezza di taglio col colore del cielo. Un piano, una chiamata di disegno,
        nessuna trama, niente nebbia nel materiale (si spegne con la distanza dalla camera). Testimone __CPM_BAGNATO2112. */
     if((wfx==="rain"||wfx==="storm")&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112U)){try{
       const _L=[];scene.updateMatrixWorld(true);const _w=new THREE.Vector3();
-      scene.traverse(o=>{if(_L.length<8&&o.userData&&o.userData.faro492==="testa"){o.getWorldPosition(_w);if(!_L.some(q=>q.distanceTo(_w)<6))_L.push(_w.clone());}});
+      scene.traverse(o=>{if(_L.length<8&&o.isSpotLight){o.getWorldPosition(_w);if(!_L.some(q=>q.distanceTo(_w)<6))_L.push(_w.clone());}});/* i riflettori veri: le SpotLight delle torri e dei banchi sul tetto */
       if(!_L.length&&tod!=="day")for(const sx of[-1,1])for(const sz of[-1,1])_L.push(new THREE.Vector3(sx*46,30,sz*38));/* stadio senza torri: luci sul bordo del tetto */
       const _night=tod!=="day",_nL=_night?_L.length:0;while(_L.length<8)_L.push(new THREE.Vector3(0,-100,0));
       const _bm=new THREE.ShaderMaterial({uniforms:{uL:{value:_L},uN:{value:_nL},uCol:{value:new THREE.Color(_night?pal.flood:0xaab6c2)},uI:{value:wfx==="storm"?1.15:1.0},uFr:{value:_night?0.05:0.09}},
@@ -4768,7 +4768,7 @@ function ThreeMatchView(props){
           "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}"+
           "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}"+
           "void main(){vec3 V=normalize(cameraPosition-vW);vec3 R=reflect(-V,vec3(0.0,1.0,0.0));float s=0.0;"+
-          "for(int i=0;i<8;i++){if(i>=uN)break;vec3 L=normalize(uL[i]-vW);float d=max(dot(R,L),0.0);float az=max(dot(normalize(R.xz),normalize(L.xz)),0.0);float de=R.y-L.y;s+=pow(az,2500.0)*exp(-de*de*30.0)*0.75;}"+
+          "for(int i=0;i<8;i++){if(i>=uN)break;vec3 L=normalize(uL[i]-vW);float d=max(dot(R,L),0.0);float az=max(dot(normalize(R.xz),normalize(L.xz)),0.0);float de=R.y-L.y;s+=pow(az,2500.0)*exp(-de*de*30.0)*0.6;}"+
           "float pz=0.15+1.6*smoothstep(0.3,0.62,n(vW.xz*0.13)*0.6+n(vW.xz*0.9+7.0)*0.4);float fr=pow(1.0-max(V.y,0.0),4.0)*uFr;"+
           "float dc=length(cameraPosition-vW);float fd=1.0-smoothstep(70.0,140.0,dc);"+
           "float fn=smoothstep(14.0,34.0,dc);gl_FragColor=vec4(uCol*((s*pz*fn+fr*(0.6+0.5*pz))*uI*fd),1.0);}",
