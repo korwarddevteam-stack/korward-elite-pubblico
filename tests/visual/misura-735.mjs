@@ -30,7 +30,7 @@ async function gioca(sd) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd;
   await page.addInitScript(([s, f, g]) => { window.__CPM_GLB = g; window.__CPM_REC = true; window.__CPM_REC710 = 1; window.__CPM_PRESENT = 1; window.__CPM_REALWAIT = 1;
-    (f || '').split(',').forEach(k => { if (k) window[k] = 1; }); localStorage.setItem('cpm-match-speed', '2');
+    (f || '').split(',').forEach(k => { if (!k) return; const q = k.indexOf('='); if (q > 0) window[k.slice(0, q)] = k.slice(q + 1); else window[k] = 1; });/* [giro 1125] anche NOME=valore (es. __CPM_TIPO_OCC=fascia) */ localStorage.setItem('cpm-match-speed', '2');
     if (!sessionStorage.getItem('__p735')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p735', '1'); } }, [sv, process.env.CPM_FLAG || '', GLB]);
   if (ESITO) await page.addInitScript((E) => { window.__P726 = 0; const ROT = ['wide', 'post', 'blocked'];
     setInterval(() => { try { const M = window.__CPM_MOTORE_OBJ && window.__CPM_MOTORE_OBJ(); if (!M || M.__p735 || typeof M.giocaScena !== 'function') return; const f = M.giocaScena;

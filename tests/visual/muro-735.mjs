@@ -9,7 +9,7 @@
 import { spawn } from 'node:child_process';
 const ARMI = (process.env.CPM_ARMI || 'verde,rosso').split(',');
 const corri = (arm) => new Promise((res) => {
-  const env = { ...process.env, CPM_GLB: '1', CPM_ESITO: 'blocked', CPM_SEMI: process.env.CPM_SEMI || '7,2021', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G735,__CPM_NO_G735B' : '' };
+  const env = { ...process.env, CPM_GLB: '1', CPM_ESITO: 'blocked', CPM_SEMI: process.env.CPM_SEMI || '7,2021', CPM_FLAG: (arm === 'rosso' ? '__CPM_NO_G735,__CPM_NO_G735B,' : '') + (process.env.CPM_NO_FASCIA1125 ? '' : '__CPM_TIPO_OCC=fascia') };/* [giro 1125] il tuffo T3 vale per il colpo di testa del compagno su cross: con le occasioni a rotazione le due partite ne davano 1-2 (runner: rosso «1 su 6»), con le occasioni di fascia 5 su 7 come al giro 735. Stesse azioni nei due bracci; ritirata CPM_NO_FASCIA1125=1 */
   const p = spawn(process.execPath, [new URL('./misura-735.mjs', import.meta.url).pathname], { env }); let out = '', err = '';
   p.stdout.on('data', d => out += d); p.stderr.on('data', d => err += d); p.on('close', (c) => res({ arm, c, out, err }));
 });
