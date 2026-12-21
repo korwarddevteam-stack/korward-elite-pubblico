@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "mento-1107": "node mento-1107.mjs",
+    "bimbo-1108": "node bimbo-1108.mjs && CPM_ROSSO=1 node bimbo-1108.mjs && CPM_ROSSO=T node bimbo-1108.mjs",
     "tuta-1106": "node tuta-1106.mjs",
     "polsini-1105": "node polsini-1105.mjs",
     "controlli-lunghi-541": "node controlli-lunghi-541.mjs",

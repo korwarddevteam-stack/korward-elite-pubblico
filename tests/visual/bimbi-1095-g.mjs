@@ -17,7 +17,9 @@ const SAVE = { phase: 'career', player: { name: 'Marco Ferrante', nation: 'Itali
   club: { id: 'juve', n: 'Torino Athletic', a: 'TAT', p: 95, c: '#f5f5f5', c2: '#0f0f0f', nat: '🇮🇹', lg: 'Lega A' },
   stats: { 'velocità': 78, tecnica: 77, fisico: 76, 'mentalità': 78, tiro: 80, passaggio: 77, dribbling: 79, posizionamento: 78 },
   form: 75, morale: 60, fatigue: 20, contract: { duration: 3, wage: 20000, expiresAtSeason: 9 } } };
-const W = Object.assign({ __CPM_GLB: true, __CPM_IMPEGNI863: 1, __CPM_TIENI1095: 1, __CPM_G1234W: 1 }, ROSSO ? { __CPM_NO_G1095: true } : {});
+/* [giro 1108] il bambino vero (modello RenderHub) lo guarda bimbo-1108: qui si guarda il percorso di riserva (corpo adulto rimpicciolito
+   con la testa della figurina), che resta quando il modello non c'e' */
+const W = Object.assign({ __CPM_GLB: true, __CPM_IMPEGNI863: 1, __CPM_TIENI1095: 1, __CPM_G1234W: 1, __CPM_NO_G1108: true }, ROSSO ? { __CPM_NO_G1095: true } : {});
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const esiti = [];
 await Promise.all(CASI.map(async ([id, tipo, nb]) => {
