@@ -1,3 +1,5 @@
+> Numero assegnato dal treno: giro 1139, PO-1365 (nel ramo provvisorio 1130, PO-1361; i marcatori nel codice restano 1130).
+
 # Giro 1130 (PO-1361) — agent-lifecycle: DIFETTO VERO, finestre che si aspettano in cerchio
 
 **Segnalato** (RAPPORTO-giro1133, sez. D): «il confronto compare ma non e' rispondibile: nessuna risposta proposta».
