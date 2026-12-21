@@ -41,7 +41,7 @@ async function braccio(nome, flags, segno) {
       const alt = av => { const B = ossa(av); const sc = new V(); av.getWorldScale(sc); const t = W(B.head).addScaledVector(new V(0, 1, 0), 0.12 * sc.y); const fs = ['foot_l', 'foot_r'].filter(n => B[n]).map(n => W(B[n]));
         const f = fs.length ? fs.reduce((a, c) => a.y < c.y ? a : c) : W(av); const pt = t.clone().project(cam), pf = f.clone().project(cam);
         const dentro = Math.abs(pt.x) < 1 && Math.abs(pf.x) < 1 && pt.y < 1 && pt.z < 1 && pf.z < 1; return { h: (pt.y - pf.y) / 2, dentro }; };
-      const men = bus.children.filter(av => av._cg23); const he = alt(e); let mx = 0; for (const m of men) if (m !== e) { const a = alt(m); if (a.dentro) mx = Math.max(mx, a.h); }
+      const men = bus.children.filter(av => av._cg23 && !(av.userData && av.userData.mister1163)); /* [giro 1163] il mister applaude: non e' un compagno che saluta */ const he = alt(e); let mx = 0; for (const m of men) if (m !== e) { const a = alt(m); if (a.dentro) mx = Math.max(mx, a.h); }
       const fw = new V(0, 0, 1).transformDirection(e.matrixWorld); const yaw = Math.atan2(fw.x, fw.z);
       const mani = men.filter(m => m !== e).map(m => { const B = ossa(m); const sc = new V(); m.getWorldScale(sc); const f = new V(0, 0, 1).transformDirection(m.matrixWorld);
         return { clip: m._cg23.clip705 || 'throwin', lato: Math.sign(f.x), hr: (W(B.hand_r).y - W(B.head).y) / sc.y, hl: (W(B.hand_l).y - W(B.head).y) / sc.y, v: [...W(B.hand_r).sub(W(B.head)).divideScalar(sc.y).toArray(), ...W(B.hand_l).sub(W(B.head)).divideScalar(sc.y).toArray()] }; });
