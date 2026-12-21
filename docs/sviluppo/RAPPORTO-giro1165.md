@@ -304,6 +304,14 @@ sulla gradinata piu' alta). stadi-071 e stadi-70 verdi. Foto `angoli-chiusi-prim
 - **Guardiano:** `npm run calze-2112`, sul testimone `__CPM_SOCKS061.oro`, che conta i pixel di tinta lontana dal contrasto. Verde: 12 trame, massimo 0. Rosso: 2.268, esce 1. Ripassato kit-061: verde.
 - **Foto:** `calzettoni-prima-dopo.jpg`.
 
+## Pezzo 21 — pioggia e neve si vedono negli highlight
+
+- **Difetto misurato.** Le gocce stavano sparse su tutto il volume dello stadio (650 su 132×64×92 u, una ogni 1.200 u³). Nel quadro di un highlight (punizione, notte, camera a ~8 u d'altezza), entro 25 u dalla camera, cadevano 1-2 gocce di pioggia e 0-2 fiocchi: da vicino la scena era asciutta.
+- **Correzione (src/12, rosso `__CPM_NO_G2112T`).** Una cortina di gocce segue la camera: cubo 24×13×24 centrato 8 u davanti all'obiettivo, gocce che rientrano dall'altro lato quando la camera si muove, stessa velocità di caduta delle altre, mai a meno di 2,5 u dall'obiettivo. Pioggia: 700 righe sottili (trama 32 px) in somma di luce, che si leggono anche sul prato chiaro; neve: 400 fiocchi piccoli. Una chiamata di disegno in più, nessuna allocazione per fotogramma. Testimone `__CPM_VEL2112`.
+- **Misura.** Guardiano `pioggia-2112` (scena disegnata, particelle `userData.meteo2112` nel quadro entro 25 u, tre letture): verde pioggia 70/86/96, neve 31/32/36, nessuna sotto 2 u; rosso 1/1/2 e 0/0/2, esce 1. Render mediano 7,8-8,4 ms col verde contro 8,3-10,2 col rosso: costo non misurabile.
+- **Foto.** `pioggia-prima-dopo.jpg` (412 px, corpi accesi, notte).
+- **Resta.** Prato bagnato senza riflesso dei riflettori e nebbia poco visibile: prossimi candidati.
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
