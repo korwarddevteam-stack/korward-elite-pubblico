@@ -1045,8 +1045,18 @@ function formaFolla499(){
   /* il contatore e' uno strumento di collaudo: in pubblico si vede solo con gli strumenti del PO sbloccati (gesto del giro 471) */
   if(localStorage.getItem('cpm-fps-collaudo')==='1'&&((typeof _CPM_TEST!=='undefined'&&_CPM_TEST)||(typeof strumentiPO471==='function'&&strumentiPO471())))window.__CPM_SHOW_FPS=1;}catch(_e){}})();
 let _F129_ATLAS=null;
+/* [giro 1082 · PO-1312] «Mancano i tifosi!» (Antonio 17/12, foto: sedili e sciarpe sui muretti, nessun tifoso; gia' il 13/12 a Istanbul).
+   L'atlante delle sagome e' UNA tela 2D tenuta per tutta la sessione. Sul telefono Chrome puo' perdere il contenuto delle tele 2D
+   (app in sottofondo, memoria della scheda grafica: evento «contextlost», la tela torna vuota e trasparente) e da li' ogni partita
+   successiva carica sulla scheda un atlante vuoto: con la folla a sagome (quella che il telefono usa dopo il declassamento del giro 499)
+   gli spalti restano vuoti. Sul banco non succede mai (nessun sottofondo). Ora prima di riusarlo si controllano due pixel noti
+   (uno pieno della prima figura, uno della maschera); se la tela e' persa o vuota l'atlante si ridisegna. Rosso __CPM_NO_G1312. */
+const _g1312=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1312);
+function _vivo1312(A){try{const x=A.cv.getContext('2d'),m=A.mk.getContext('2d');if((x.isContextLost&&x.isContextLost())||(m.isContextLost&&m.isContextLost()))return false;
+  if(!A.p1312)return true;return x.getImageData(A.p1312[0],A.p1312[1],1,1).data[3]>200&&m.getImageData(0,0,1,1).data[3]>200;}catch(_e){return true;}}
 function _folla129Atlas(){
-  if(_F129_ATLAS)return _F129_ATLAS;
+  if(_F129_ATLAS&&(!_g1312()||_vivo1312(_F129_ATLAS)))return _F129_ATLAS;
+  if(_F129_ATLAS)try{if(typeof window!=='undefined')window.__CPM_RIDISEGNI1312=(window.__CPM_RIDISEGNI1312|0)+1;}catch(_e){}
   const CW=64,CH=128,NV=32,NP=4,W=CW*NV,H=CH*NP;
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
   const mk=document.createElement("canvas");mk.width=W;mk.height=H;const m=mk.getContext("2d");
@@ -1115,7 +1125,8 @@ function _folla129Atlas(){
       x.fillStyle="rgba(255,255,255,0.22)";x.fillRect(cx-26,headY-7,54,1.2);}
     x.restore();m.restore();
   }
-  _F129_ATLAS={cv,mk,NV,NP,CW,CH};return _F129_ATLAS;
+  let p1312=null;try{const D=x.getImageData(0,0,CW,CH).data;for(let yy=CH>>1;yy<CH&&!p1312;yy++)for(let xx=0;xx<CW;xx++)if(D[4*(yy*CW+xx)+3]>250){p1312=[xx,yy];break;}}catch(_e){}/* [giro 1082] pixel testimone */
+  _F129_ATLAS={cv,mk,NV,NP,CW,CH,p1312};return _F129_ATLAS;
 }
 /* [giro 499 PO-716] IL CORPO DEL TIFOSO 3D, condiviso da tutte le istanze. Stessa impronta della sagoma (piedi a y -0,06, spalle a
    1,41, testa a 1,60, larghezza 0,42: 1 u = 64 px dell'atlante), di fronte verso +z (il campo). Attributi: aReg regione del colore
@@ -1500,17 +1511,32 @@ function _cvWordmark(x,cx,cy,h,color,outline){
    piu' largo di ±3,3 ne' piu' alto di 3,85 (tunnel-285, tunnel-485), e vicino alla bocca entro ±3,16 (l'uscita della sostituzione, tunnel-304); facce interne mai dentro ±2,90 (i corpi, tunnel-245); pareti,
    zoccoli, costole e montanti etichettati `ost245` come prima. Peso: nessuna texture, 6 materiali, geometrie condivise per modulo,
    ~10 mesh per modulo + 6 del portale. Testimone inerte window.__CPM_T1048. */
+/* [giro 1086 · PO-1317 provv., rosso del collaudo 1057 «stadi-071: arena 328 mesh oltre il tetto 300»] PEZZI UGUALI, UNA MESH SOLA.
+   Misurato: l'arena era a 296 mesh prima del tubo di vetro del giro 1048, che ne ha portate 36 (prima 4): 16 montanti e traversi e 6 centine
+   d'acciaio, ognuno una mesh. Inoltre le 27 righe scure sopra i cartelloni erano 27 mesh col loro materiale. Ora pezzi con lo stesso materiale
+   e fermi si fondono in una geometria sola (posizioni gia' nel mondo): stesso aspetto, meno mesh e meno draw call. Le parti etichettate
+   `ost245` (pareti del tunnel) si fondono SOLO lato per lato, cosi' la scatola che misurano tunnel-245/285 resta quella della parete.
+   Testimone __CPM_STADI246.tun1086 (mesh del tunnel). Rosso window.__CPM_NO_G1086 = una mesh per pezzo come prima. */
+function _g1086(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1086);}catch(_e){return true;}}
+function _unisci1086(pezzi){/* pezzi: [{geo, m4}] -> una BufferGeometry non indicizzata con position/normal (uv se tutti l'hanno) */
+  const L=pezzi.map(p=>{let g=p.geo.index?p.geo.toNonIndexed():p.geo.clone();g.applyMatrix4(p.m4);return g;});
+  const n=L.reduce((a,g)=>a+g.attributes.position.count,0),uv=L.every(g=>g.attributes.uv),col=L.every(g=>g.attributes.color);
+  const P=new Float32Array(n*3),N=new Float32Array(n*3),U=uv?new Float32Array(n*2):null,C=col?new Float32Array(n*3):null;let o=0;
+  L.forEach(g=>{P.set(g.attributes.position.array,o*3);N.set(g.attributes.normal.array,o*3);if(U)U.set(g.attributes.uv.array,o*2);if(C)C.set(g.attributes.color.array,o*3);o+=g.attributes.position.count;g.dispose();});
+  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('normal',new THREE.BufferAttribute(N,3));if(U)G.setAttribute('uv',new THREE.BufferAttribute(U,2));if(C)G.setAttribute('color',new THREE.BufferAttribute(C,3));
+  G.computeBoundingBox();G.computeBoundingSphere();G.userData.pezzi1086=pezzi.length;return G;}
+function _m4_1086(x,y,z,ry){const m=new THREE.Matrix4();m.makeRotationY(ry||0);m.setPosition(x,y,z);return m;}
 function _grad1048(geo,lo,hi){/* colore per vertice dall'altezza: lo in basso, hi in alto (moltiplica il colore del materiale) */
   geo.computeBoundingBox();const y0=geo.boundingBox.min.y,y1=geo.boundingBox.max.y,P=geo.attributes.position,c=new Float32Array(P.count*3);
   for(let i=0;i<P.count;i++){const f=y1>y0?(P.getY(i)-y0)/(y1-y0):1,v=lo+(hi-lo)*Math.pow(f,0.7);c[i*3]=v;c[i*3+1]=v;c[i*3+2]=v*1.02;}
   geo.setAttribute('color',new THREE.BufferAttribute(c,3));return geo;}
 function _volta1048(r,len,s,seg){/* mezza volta ribassata: asse lungo z, base a y 0, apice a r*s */
   const g=new THREE.CylinderGeometry(r,r,len,seg||16,1,true,Math.PI/2,Math.PI);g.rotateX(Math.PI/2);g.scale(1,s,1);return g;}
-function _out1048(stile){return {stile,moduli:0,mesh:0,maxX:0,maxY:0,maxZ:-1e9,minIn:1e9};}
+function _out1048(stile){return {stile,moduli:0,mesh:0,pezzi:0,maxX:0,maxY:0,maxZ:-1e9,minIn:1e9};}/* [giro 1086] pezzi = parti disegnate (una mesh fusa ne conta piu' d'una); mesh = oggetti nella scena */
 /* registra un pezzo (mesh o gruppo) nella scena e nel testimone: maxX/maxZ contano SOLO i pezzi che scendono sotto 2,6 (corpi, varco di
    tunnel-285, uscita della sostituzione di tunnel-304); maxY conta tutto */
 function _add1048(out,scene,tx){return (m,tag)=>{if(tag)m.userData.ost245=tag;m.userData.t1048=1;scene.add(m);m.updateMatrixWorld(true);const bb=new THREE.Box3();
-  m.traverse(c=>{if(!c.isMesh)return;out.mesh++;bb.setFromObject(c);out.maxY=Math.max(out.maxY,bb.max.y);
+  m.traverse(c=>{if(!c.isMesh)return;out.mesh++;out.pezzi+=(c.geometry&&c.geometry.userData&&c.geometry.userData.pezzi1086)||1;bb.setFromObject(c);out.maxY=Math.max(out.maxY,bb.max.y);
     if(bb.min.y<2.6){out.maxX=Math.max(out.maxX,Math.abs(bb.max.x-tx),Math.abs(bb.min.x-tx));out.maxZ=Math.max(out.maxZ,bb.max.z);}});return m;};}
 function _fine1048(out,mz){out.maxZ=out.maxZ>-1e8?+out.maxZ.toFixed(3):null;out.maxX=+out.maxX.toFixed(3);out.maxY=+out.maxY.toFixed(3);out.minIn=out.minIn<1e8?+out.minIn.toFixed(3):null;out.mz=mz;
   try{if(typeof window!=='undefined')window.__CPM_T1048=out;}catch(_e){}return out;}
@@ -1556,14 +1582,18 @@ function _vetro1048(o){const {scene,tx,fz,mz,L,w,h,homeHex,frM}=o;const out=_out
     lg=new THREE.BoxGeometry(0.04,0.04,L),mg=new THREE.BoxGeometry(0.12,h,0.1);
   [-1,1].forEach(sd=>{
     const gl=new THREE.Mesh(gg,glM);gl.position.set(tx+sd*W2,h/2,zc);add(gl,'tunnel-parete');
-    const rl=new THREE.Mesh(rlg,mulM);rl.position.set(tx+sd*(W2+0.01),0.09,zc);add(rl,'tunnel-parete');
-    const rt=new THREE.Mesh(rtg,mulM);rt.position.set(tx+sd*(W2+0.01),h-0.06,zc);add(rt,'tunnel-parete');
+    if(_g1086()){/* [giro 1086] traverso a terra, traverso in alto e montanti di questo lato: una mesh sola, sempre etichettata parete */
+      const pz=[{geo:rlg,m4:_m4_1086(tx+sd*(W2+0.01),0.09,zc)},{geo:rtg,m4:_m4_1086(tx+sd*(W2+0.01),h-0.06,zc)}];
+      for(let i=1;i<n;i++)pz.push({geo:mg,m4:_m4_1086(tx+sd*(W2+0.02),h/2,fz+L*i/n)});add(new THREE.Mesh(_unisci1086(pz),mulM),'tunnel-parete');}
+    else{const rl=new THREE.Mesh(rlg,mulM);rl.position.set(tx+sd*(W2+0.01),0.09,zc);add(rl,'tunnel-parete');
+    const rt=new THREE.Mesh(rtg,mulM);rt.position.set(tx+sd*(W2+0.01),h-0.06,zc);add(rt,'tunnel-parete');}
     const st=new THREE.Mesh(sg,satM);st.position.set(tx+sd*W2,1.15,zc);add(st);
     const le=new THREE.Mesh(lg,ledM);le.position.set(tx+sd*(W2+0.05),h+0.03,zc);add(le);
-    for(let i=1;i<n;i++){const m=new THREE.Mesh(mg,mulM);m.position.set(tx+sd*(W2+0.02),h/2,fz+L*i/n);add(m,'tunnel-parete');}});
+    if(!_g1086())for(let i=1;i<n;i++){const m=new THREE.Mesh(mg,mulM);m.position.set(tx+sd*(W2+0.02),h/2,fz+L*i/n);add(m,'tunnel-parete');}});
   out.minIn=W2-0.07;
   add((()=>{const m=new THREE.Mesh(_volta1048(R0,L,S,18),glM);m.position.set(tx,h,zc);return m;})());
-  const cg=_volta1048(R0+0.03,0.08,S,14);for(let i=1;i<n;i++){const m=new THREE.Mesh(cg,mulM);m.position.set(tx,h,fz+L*i/n);add(m);}
+  const cg=_volta1048(R0+0.03,0.08,S,14);if(_g1086()){const pz=[];for(let i=1;i<n;i++)pz.push({geo:cg,m4:_m4_1086(tx,h,fz+L*i/n)});add(new THREE.Mesh(_unisci1086(pz),mulM));}/* [giro 1086] le centine: una mesh */
+  else for(let i=1;i<n;i++){const m=new THREE.Mesh(cg,mulM);m.position.set(tx,h,fz+L*i/n);add(m);}
   add((()=>{const m=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.03,L*0.9),lightM);m.position.set(tx,h+R0*S-0.06,zc);return m;})());
   const pz=mz-0.16,pg=new THREE.BoxGeometry(0.18,h,0.32);
   [-1,1].forEach(sd=>{const p=new THREE.Mesh(pg,frM);p.position.set(tx+sd*(W2+0.07),h/2,pz);add(p,'tunnel-pilastro');
@@ -2382,11 +2412,13 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   /* [giro 46] cartelloni coerenti con la tipologia: nel borgo tavole dipinte degli sponsor di paese (crema, verde, ruggine,
      colore del club); nell'arena e nel catino i pannelli restano quelli del club (LED dove l'impianto e' moderno). */
   const _BORGO46=[new THREE.Color(0xd8ccb0),_hC,new THREE.Color(0x2f5a36),new THREE.Color(0x9a4a2a)];
+  const _str1086=[];
   const addAd=(ax,az,aw,ah,rotY,idx)=>{
     const col=K46==="borgo"?_BORGO46[idx%4]:idx%3===0?_hC:idx%3===1?hLight:hDark;
     const m=new THREE.Mesh(new THREE.BoxGeometry(aw,ah,0.22),stadCfg&&stadCfg.sponsor?_spMat(col,(idx>>1)%2?"k":"s"):(_led?new THREE.MeshBasicMaterial({color:col}):new THREE.MeshLambertMaterial({color:col})));
     m.position.set(ax,ah/2,az);m.rotation.y=rotY;m.userData.ost245='cartellone-stadio';/* [giro 245] etichetta inerte per il testimone tunnel-245 */scene.add(m);
     // Small text-like stripe on top
+    if(_g1086()){_str1086.push({geo:new THREE.BoxGeometry(aw,0.15,0.24),m4:_m4_1086(ax,ah+0.075,az,rotY)});return;}/* [giro 1086] le righe si fondono dopo l'ultimo cartellone */
     const stripe=new THREE.Mesh(new THREE.BoxGeometry(aw,0.15,0.24),new THREE.MeshLambertMaterial({color:0x111111}));
     stripe.position.set(ax,ah+0.075,az);stripe.rotation.y=rotY;scene.add(stripe);
   };
@@ -2407,6 +2439,9 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _g245=!(typeof window!=='undefined'&&window.__CPM_NO_G245);
   for(let i=-44;i<=44;i+=11){if(!(_tun46&&(_g245?(i===0):(i===-22||i===-33))))addAd(i,-35.2,9,1.3,0,idx);idx++;addAd(i,35.2,9,1.3,Math.PI,idx++);}
   for(let i=-28;i<=28;i+=12){addAd(53.2,i,9,1.3,Math.PI/2,idx++);addAd(-53.2,i,9,1.3,-Math.PI/2,idx++);}
+  if(_str1086.length){/* una mesh per lato; il lato del tunnel in due meta' (la scatola non deve coprire il varco: tunnel-285 la conta) */
+    const gr={},mR=new THREE.MeshLambertMaterial({color:0x111111});_str1086.forEach(p=>{const e=p.m4.elements,ry=Math.round(Math.atan2(e[8],e[10])*100),x=e[12];const k=ry+'|'+(Math.abs(e[14])>30?Math.sign(e[14])+'|'+Math.sign(x):'f');(gr[k]=gr[k]||[]).push(p);});
+    Object.values(gr).forEach(L=>{const m=new THREE.Mesh(_unisci1086(L),mR);m.userData.k1086='righe-cartelloni';scene.add(m);L.forEach(p=>p.geo.dispose());});}
 
   /* [7.184.2 collaudo PO «le linee del fallo laterale non sono allineate con le bandierine!»] RIMOSSE le bandierine
      LEGACY di buildStadium a (±50,±30): stavano FUORI dalla linea di porta (48.6) e DENTRO la touchline (33.2) —
@@ -2557,8 +2592,8 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     return {h:+_sudH.toFixed(2),tiers:nt,baseX:+(sideX-(D+3)/2).toFixed(2),frontX:+(sideX-D/2+0.6).toFixed(2),top:+top.toFixed(2),topX:+topX.toFixed(2),roofTop:roofTop==null?null:+roofTop.toFixed(2),roofFrontX:roofFrontX==null?null:+roofFrontX.toFixed(2)};}catch(_e){return null;}})();
   const _curveGeo={sideX,sideW,depthHome:(_sudH>sideH?sideD*1.15:sideD),depthAway:sideD,hHome:_sudH,hAway:sideH,tiers:_tiers,endZ,depthEnd:endD,hEnd:endH,roofEnd:_roofEnd,sud:_sudGeo};/* [7.189.0] + tribune Est/Ovest: servono per appoggiare gli striscioni al loro MURO */
   try{if(typeof window!=='undefined'){/* [giro 46] testimone: tipologia e costo dell'impianto (mesh = tetto dei draw call, indipendente dalla camera) */
-    let nM=0,tri=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){nM++;const g=o.geometry,c=((g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3);tri+=o.isInstancedMesh?c*o.count:c;}});
-    const w=(window.__CPM_STADI246=window.__CPM_STADI246||{});w.kind=K46;w.tpl=(T&&T.template)||null;w.cap=_capB;w.crown=_crown46;w.meshes=nM;w.tri=Math.round(tri);w.light=lightColor;}}catch(_e){}
+    let nM=0,tri=0,nT=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){nM++;if(o.userData&&o.userData.t1048)nT++;const g=o.geometry,c=((g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3);tri+=o.isInstancedMesh?c*o.count:c;}});
+    const w=(window.__CPM_STADI246=window.__CPM_STADI246||{});w.kind=K46;w.tpl=(T&&T.template)||null;w.cap=_capB;w.crown=_crown46;w.meshes=nM;w.tun1086=nT;w.tri=Math.round(tri);w.light=lightColor;}}catch(_e){}
   let _folla129=null;
   if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,fill:crowd.fill,awayFill:crowd.awayFill});}
     catch(e){try{if(typeof window!=='undefined')window.__CPM_FOLLA129_ERR=String(e&&e.message||e);}catch(_e){}}}

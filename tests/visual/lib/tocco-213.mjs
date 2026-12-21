@@ -25,6 +25,10 @@ export const PREPARA = () => {
 /* arma la misura sul tasto trovato da `trova` (corpo di funzione che ritorna l'elemento) */
 export const ARMA = ({ trova, effetto, finestra, noG743 }) => {
   const T = window.__T213; let el = (new Function(trova))(); if (!el) return null;
+  /* [giro 1088 · PO-1319 provv.] un tasto sotto il bordo dello schermo (la terza offerta dei club sul telefono 375x667 sta a y 672) non
+     si puo' toccare: prima lo si porta in vista, come farebbe il dito scorrendo. Senza, nessun punto dell'area colpisce il tasto e il
+     tocco cade fuori schermo («ritardo>100 SENZA riscontro»). */
+  { const R = el.getBoundingClientRect(); if (R.top < 0 || R.bottom > innerHeight || R.left < 0 || R.right > innerWidth) el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }); }
   const vis = () => { const c = getComputedStyle(el); return [c.transform, c.filter, c.boxShadow, c.backgroundColor, c.opacity, c.outlineStyle + c.outlineColor, c.scale || ''].join('|'); };
   const lay = () => [el.offsetWidth, el.offsetHeight, el.offsetLeft, el.offsetTop].join(',');
   const par = el.parentElement; const pr = () => { if (!par) return ''; const r = par.getBoundingClientRect(); return [r.width, r.height, r.left, r.top].map(Math.round).join(','); };

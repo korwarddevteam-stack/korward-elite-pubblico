@@ -167,7 +167,12 @@ if (cmd === 'piano') {
 } else if (cmd === 'esegui') {
   const nomi = (process.argv[3] || '').split(/\s+/).filter(Boolean);
   const OUT = process.env.CPM_PARTE_OUT || path.join(QUI, 'out/ci-parte');/* [giro 330] cartella propria per il guardiano treno-330 */ fs.mkdirSync(OUT, { recursive: true });
-  const env = { ...process.env, VISION_PROVIDER: process.env.VISION_PROVIDER || 'none' };
+  /* [giro 1112 · PO-1343 provv.] CPM_PARTE e' il nome della parte del treno (il workflow lo mette per `esegui`, «parte 18 di 63 …»), ma per
+     una trentina di guardiani CPM_PARTE e' il filtro dei LORO pezzi (avvio-233: «1|2|3», altri: «tutto» di default). Passato ai figli, sul
+     runner avvio-233 usciva subito «solo la parte parte 18 di 63 …: NON GIUDICATO» (1 s) e gli altri giravano un pezzo che non esiste.
+     Il nome della parte resta a questo processo (record `parte`), i guardiani non lo ereditano. Rosso CPM_NO_G1112=1. */
+  const { CPM_PARTE: _parte1112, ...envBase1112 } = process.env;
+  const env = { ...(process.env.CPM_NO_G1112 === '1' ? process.env : envBase1112), VISION_PROVIDER: process.env.VISION_PROVIDER || 'none' };
   const BIL = (+process.env.CPM_TRENO_BILANCIO_S || 6600) * 1000, T0 = Date.now();
   /* [giro 358] SCADENZA DEL JOB. Il bilancio contava dall'inizio di questo passo, non del job: checkout + npm + Chromium (1,5 min nella
      corsa 45509361966) e il caricamento stavano fuori dal conto. Il workflow scrive CPM_JOB_T0 (inizio del job, secondi) e

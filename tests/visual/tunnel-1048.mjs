@@ -25,7 +25,8 @@ for (const n of SCEN) { const o = await misura(b, port, n, 'night', ROSSO ? { __
   if (ROSSO) { if (T) brutti.push(`${n}: col rosso c'e' ancora il tunnel nuovo (${T.stile})`); continue; }
   if (!T || T.stile !== NUOVO[st]) { brutti.push(`${n}: tunnel nuovo assente o sbagliato (${T && T.stile})`); continue; }
   if (T.stile === 'pensilina') { if (T.mesh < 10) brutti.push(`${n}: pensilina di ${T.mesh} pezzi`); if (T.maxZ != null) brutti.push(`${n}: un pezzo della pensilina scende sotto 2,6 nel varco`); if (T.maxY > 4.2) brutti.push(`${n}: pensilina alta ${T.maxY}`); continue; }
-  if (T.moduli < 2 || T.mesh < 30) brutti.push(`${n}: moduli ${T.moduli}, pezzi ${T.mesh}`);
+  /* [giro 1086] i pezzi sono le parti disegnate: dal giro 1086 montanti e centine dello stesso lato sono una mesh sola (T.pezzi le conta una per una) */
+  if (T.moduli < 2 || (T.pezzi ?? T.mesh) < 30) brutti.push(`${n}: moduli ${T.moduli}, pezzi ${T.pezzi ?? T.mesh}`);
   if (T.maxZ > T.mz + 1e-3) brutti.push(`${n}: un pezzo oltre la bocca (z ${T.maxZ} > ${T.mz})`);
   if (T.maxX > 3.16 + 1e-3) brutti.push(`${n}: largo ${T.maxX} > 3,16 (vicino alla bocca passa la sostituzione, tunnel-304)`);
   if (T.maxY > 3.85) brutti.push(`${n}: alto ${T.maxY} > 3,85`);
