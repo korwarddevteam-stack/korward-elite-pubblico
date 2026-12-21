@@ -239,6 +239,7 @@
     "primavera-valore-1136": "node primavera-valore-1136.mjs && CPM_NO_G1136=1 node primavera-valore-1136.mjs; test $? -eq 1",
     "primavera-ufficio-1134": "node primavera-ufficio-1134.mjs && CPM_NO_G1134=1 node primavera-ufficio-1134.mjs; test $? -eq 1",
     "leggende-382": "node leggende-382.mjs && CPM_NO_G382=1 node leggende-382.mjs; test $? -eq 1",
+    "bentornato-383": "node bentornato-383.mjs && CPM_NO_G383=1 node bentornato-383.mjs; test $? -eq 1",
     "dieci-anni-447": "node dieci-anni-447.mjs && CPM_NO_G447=1 node dieci-anni-447.mjs; test $? -eq 1",
     "gol-tappe-435": "node gol-tappe-435.mjs && CPM_NO_G435=1 node gol-tappe-435.mjs; test $? -eq 1",
     "sfide-390": "node sfide-390.mjs && CPM_NO_G390=1 node sfide-390.mjs; test $? -eq 1",

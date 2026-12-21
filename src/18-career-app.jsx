@@ -702,6 +702,20 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[weekEvent,setWeekEvent]=useState(null);
   const[transferOffer,setTransferOffer]=useState(null);
   const _off635Ref=useRef(null);_off635Ref.current=transferOffer;/* [giro 635] la sonda legge l'offerta del render corrente, non quella dell'ultimo effetto */
+  const[bent383,setBent383]=useState(null);/* [giro 1138 · PO-383] «Bentornato» dopo >=2 giorni */
+  useEffect(()=>{/* [giro 1138 · PO-383] Bentornato: legge l'ultima visita, poi la aggiorna ogni minuto e quando la pagina si nasconde */
+    if(typeof window==="undefined"||window.__CPM_NO_G383||(_CPM_TEST&&!window.__CPM_V383))return;
+    const g=bentornatoGiorni383();if(g>=2&&player&&!player.retired)setBent383({giorni:g});
+    bentornatoSegna383();const t=setInterval(bentornatoSegna383,60000);const h=()=>bentornatoSegna383();
+    document.addEventListener("visibilitychange",h);window.addEventListener("pagehide",h);
+    return()=>{clearInterval(t);document.removeEventListener("visibilitychange",h);window.removeEventListener("pagehide",h);};},[]);
+  useEffect(()=>{/* [giro 1138 · PO-383] cartolina della stagione appena chiusa (un solo punto, qualunque percorso di rollover) */
+    if(typeof window!=="undefined"&&(window.__CPM_NO_G383||(_CPM_TEST&&!window.__CPM_V383)))return;
+    const sn=(player&&player.season)||1;if(sn<2||!player||player.retired)return;if((player.cartoline383||[]).some(c=>c&&c.s===sn-1))return;
+    const c=cartolina383(player,sn-1);if(!c)return;
+    setPlayer(p=>({...p,cartoline383:[...(p.cartoline383||[]).filter(x=>x&&x.s!==sn-1),c].slice(-40)}));
+    setTimeout(()=>notify("📮 La cartolina della stagione "+(sn-1)+" è nel Profilo.",TH.primary),600);
+  },[player&&player.season]);
   const[rivediDA447,setRivediDA447]=useState(null);/* [giro 1137 · PO-447] riassunto «Dieci anni di te» riaperto dal Profilo */
   const[milestoneModal,setMilestoneModal]=useState(null); // Sprint 217: big milestone celebration
   const[negoModal,setNegoModal]=useState(null); // Sprint 54: contract negotiation
@@ -8512,6 +8526,8 @@ const getThisWeekMatchday=()=>{
       {/* Sprint 217 — Milestone celebration modal */}
       {milestoneModal&&!_att354()&&<MilestoneCelebrationModal milestone={milestoneModal} onDismiss={()=>setMilestoneModal(null)}/>}
       {/* [giro 1015 · PO-1204] la card del Giocatore del mese: compare una volta, solo se hai vinto, e non sopra un'altra finestra */}
+      {bent383&&(()=>{let _md=null;try{_md=getThisWeekMatchday();}catch(_e){}const _chiudi=()=>setBent383(null);
+        return(<Modal z={9990} cpm="bentornato-383" title={"👋 Bentornato, "+((player.name||"").split(" ")[0]||"campione")+"!"} onClose={_chiudi} footer={<Btn onClick={_chiudi} fw>Riprendi da qui</Btn>}><BentornatoCorpo383 player={player} md={_md} giorni={bent383.giorni}/></Modal>);})()}{/* [giro 1138 · PO-383] */}
       {(()=>{/* [giro 1137 · PO-447] «Dieci anni di te»: appare da solo la prima volta (dopo traguardi e momenti di carriera), poi si rivede dal Profilo */
         const _dv=(player.dieciAnni447||[]);const _du=_dv.find(x=>!x.visto);const _r=rivediDA447||((!milestoneModal&&!careerMomentModal&&!_att354())?_du:null);if(!_r||(typeof window!=="undefined"&&window.__CPM_NO_G447))return null;
         const _chiudi=()=>{setRivediDA447(null);if(!_r.visto)setPlayer(q=>({...q,dieciAnni447:(q.dieciAnni447||[]).map(a=>a.season===_r.season?{...a,visto:true}:a)}));};
@@ -12565,6 +12581,7 @@ const getThisWeekMatchday=()=>{
       {tab==="profile"&&(
         <div style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
           {typeof CardGolTappe435==="function"&&<CardGolTappe435 player={player}/>}
+          <CardCartoline383 player={player}/>{/* [giro 1138 · PO-383] */}
           {typeof CardDieciAnni447==="function"&&<CardDieciAnni447 player={player} onApri={u=>setRivediDA447(u)}/>}{/* [giro 1137 · PO-447] */}{/* [giro 1137 · PO-435] */}
           {typeof CardSfide390==="function"&&<CardSfide390 player={player}/>}{/* [giro 1137 · PO-390] */}
           {(()=>{/* [giro 1135 · PO-422] La Primavera saluta: foto di gruppo (figurine dei compagni) + messaggi. Solo lettura. */

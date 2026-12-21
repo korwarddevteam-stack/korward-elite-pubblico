@@ -1425,6 +1425,40 @@ function LeggendeCorpo382({lista}){const[sel,setSel]=useState([]);const ord=[...
 function BottoneLeggende382({style}){const[ap,setAp]=useState(false);const lista=leggendeLeggi382();if(!lista.length)return null;
   return(<><Btn data-cpm="leggende-382-apri" onClick={()=>setAp(true)} v="secondary" fw style={style}>🏛️ Le tue leggende ({lista.length})</Btn>
     {ap&&<Modal z={9996} cpm="leggende-382" title="🏛️ Le tue leggende" onClose={()=>setAp(false)} footer={<Btn onClick={()=>setAp(false)} fw>Chiudi</Btn>}><LeggendeCorpo382 lista={lista}/></Modal>}</>);}
+/* [giro 1138 · PO-383, «Sì, falla» di Antonio 21/12 09:08] «BENTORNATO» e CARTOLINA DI FINE STAGIONE.
+   Bentornato: se riapri il gioco dopo almeno 2 giorni un riquadro ti ricorda dove eri (stagione, prossima partita, classifica). L'ultima visita sta in
+   localStorage `cpm-ultima-visita` (fuori dal salvataggio). Cartolina: alla chiusura di ogni stagione (effect su player.season, un solo punto per tutti i
+   percorsi di rollover) si scrive in player.cartoline383 (campo FACOLTATIVO, nessun SAVE bump, ultime 40) un riassunto con gol, assist, presenze, trofei,
+   momento migliore e compagni; resta nel Profilo. La «foto di squadra» e' lo stemma + i compagni noti: le immagini non entrano nel salvataggio.
+   Rosso __CPM_NO_G383 = niente Bentornato ne' cartoline. Guardiano bentornato-383. */
+const BENT383_KEY="cpm-ultima-visita";
+function bentornatoGiorni383(){try{const prev=+(safeLS.get(BENT383_KEY)||0);return prev>0?Math.floor((Date.now()-prev)/86400000):0;}catch(_e){return 0;}}
+function bentornatoSegna383(){try{safeLS.set(BENT383_KEY,String(Date.now()));}catch(_e){}}
+function BentornatoCorpo383({player,md,giorni}){const st=ordinaClassifica259(player.standings||[],null);const nome=player.club&&player.club.n;const pos=st.findIndex(t=>t&&(t.n===nome||t.name===nome||t.id===(player.club&&player.club.id)));const me=pos>=0?st[pos]:null;
+  return(<div data-cpm="bentornato-383-corpo" style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
+    <div style={{fontSize:FS.body,color:TH.text}}>Eri via da {giorni} giorni. Ti ricordi dove eravamo rimasti:</div>
+    <div style={{fontSize:FS.small,color:TH.muted}}>📍 Stagione {player.season||1} · settimana {player.week||1}/38 · {nome||"il tuo club"}</div>
+    <div data-cpm="bentornato-383-prossima" style={{fontSize:FS.small,color:TH.text}}>{md?("⚽ Prossima partita: "+(md.isHome?"in casa contro ":"in trasferta contro ")+(md.opponentName||"l'avversario")):"⚽ Questa settimana non c'è una partita da giocare."}</div>
+    <div data-cpm="bentornato-383-classifica" style={{fontSize:FS.small,color:TH.text}}>{me&&me.played>0?("📊 Classifica: "+(pos+1)+"° posto con "+(me.pts||0)+" punti"):"📊 Il campionato deve ancora cominciare."}</div>
+  </div>);}
+function cartolina383(p,s){const h=(p.history||[]).find(x=>x&&x.season===s);if(!h)return null;
+  const tr=(p.trophies||[]).filter(t=>t&&t.season===s).map(t=>t.league||t.type||"Trofeo");
+  const d=(p.diary||[]).filter(e=>e&&e.season===s&&(e.type==="milestone"||e.type==="story"||e.type==="award"));const m=d[d.length-1];
+  return{s,club:h.club||"",clubId:h.clubId||"",gol:h.goals||0,ast:h.assists||0,pres:h.matches||0,ovr:h.ovr||0,trofei:tr.slice(0,4),
+    momento:m?(m.headline||""):"",compagni:(p.teammates||[]).slice(0,4).map(t=>t&&(t.name||t.n)).filter(Boolean)};}
+function CardCartoline383({player}){const v=(player.cartoline383||[]);if(!v.length||(typeof window!=="undefined"&&window.__CPM_NO_G383))return null;
+  return(<Card data-cpm="cartoline-383" style={{padding:"12px 14px"}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:SP.sm}}>📮 Cartoline di fine stagione</div>
+    {v.slice().reverse().slice(0,6).map(c=>(<div key={c.s} data-cartolina={c.s} style={{padding:"9px 0",borderTop:"1px solid "+TH.cardBorder}}>
+      <div style={{display:"flex",gap:SP.md,alignItems:"center"}}>
+        <TeamBadge team={[...CLUBS,...U18_CLUBS,...U18_CLUBS_P2].find(x=>x.id===c.clubId||x.n===c.club)||{n:c.club,a:"",c:"#475569",c2:"#fff"}} size={30}/>
+        <div style={{flex:1,minWidth:0}}><div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>Stagione {c.s} · {c.club}</div>
+          <div style={{fontSize:FS.caption,color:TH.muted}}>{c.gol} gol · {c.ast} assist · {c.pres} presenze · OVR {c.ovr}</div></div></div>
+      {c.trofei.length>0&&<div style={{fontSize:FS.caption,color:TH.goldText,marginTop:3}}>🏆 {c.trofei.join(" · ")}</div>}
+      {c.momento&&<div style={{fontSize:FS.caption,color:TH.text,marginTop:3}}>⭐ {c.momento}</div>}
+      {c.compagni.length>0&&<div style={{fontSize:FS.caption,color:TH.muted,marginTop:3}}>📸 In squadra con {c.compagni.join(", ")}</div>}
+    </div>))}
+  </Card>);}
 function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
   const{player:p,legacyScore}=retData;
   const grade=getLegacyGrade(legacyScore);
