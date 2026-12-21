@@ -42,7 +42,9 @@ const cdp = await ctx.newCDPSession(page);
 const gc = async () => { for (let i = 0; i < 3; i++) { await cdp.send('HeapProfiler.collectGarbage'); await sleep(400); } };
 const contesti = async () => { let n = 0; for (const pr of ['WebGL2RenderingContext', 'WebGLRenderingContext']) { const { result } = await cdp.send('Runtime.evaluate', { expression: pr + '.prototype', objectGroup: 'ms' }); const q = await cdp.send('Runtime.queryObjects', { prototypeObjectId: result.objectId, objectGroup: 'ms' });
   const { result: l } = await cdp.send('Runtime.callFunctionOn', { objectId: q.objects.objectId, functionDeclaration: 'function(){return this.filter(c=>{try{return !c.isContextLost()}catch(e){return false}}).length}', returnByValue: true }); n += l.value; await cdp.send('Runtime.releaseObjectGroup', { objectGroup: 'ms' }); } return n; }; /* il gruppo si rilascia: senza, la sonda stessa trattiene i contesti (misurato: +1 a ogni giro) */
-const stato = async () => ({ ...(await stato0()), ctx: await contesti() });
+const contaP = async expr => { const { result } = await cdp.send('Runtime.evaluate', { expression: expr, objectGroup: 'ms2' }); const q = await cdp.send('Runtime.queryObjects', { prototypeObjectId: result.objectId, objectGroup: 'ms2' });
+  const { result: l } = await cdp.send('Runtime.callFunctionOn', { objectId: q.objects.objectId, functionDeclaration: 'function(){return this.length}', returnByValue: true }); await cdp.send('Runtime.releaseObjectGroup', { objectGroup: 'ms2' }); return l.value; };
+const stato = async () => ({ ...(await stato0()), ctx: process.env.CPM_NOCTX ? -1 : await contesti(), tex: await contaP('THREE.Texture.prototype'), geo: await contaP('THREE.BufferGeometry.prototype'), o3d: await contaP('THREE.Object3D.prototype'), cv: await contaP('HTMLCanvasElement.prototype') });
 const stato0 = () => page.evaluate(() => { const W = window.__MS; const vivi = l => l.filter(e => e.w.deref()); const per = l => { const m = {}; for (const e of vivi(l)) m[e.t] = (m[e.t] || 0) + 1; return m; };
   return { heap: Math.round(performance.memory.usedJSHeapSize / 1048576), scene: per(W.sc), tele: document.querySelectorAll('canvas').length }; });
 await gc(); const base = await stato(); console.log('base', JSON.stringify(base));
@@ -57,7 +59,7 @@ for (const nome of scelte) {
     await sleep(MS);
     await page.evaluate(() => { window.__MSR.unmount(); window.__MSR = null; document.getElementById('ms').remove(); window.__MSTAG = '?'; if (!window.__MSHOOK) for (const k of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(k) && k !== '__CPM_GLB') { try { window[k] = null; delete window[k]; } catch (e) {} } });
     await sleep(2500); await gc(); const s = await stato(); heaps.push(s.heap);
-    console.log(`${nome} giro ${g + 1}: avvisi «troppi contesti» ${troppi} · heap ${s.heap} MB · scene vive ${JSON.stringify(s.scene)} · contesti WebGL ATTIVI ${s.ctx} · tele ${s.tele}`);
+    console.log(`${nome} giro ${g + 1}: avvisi «troppi contesti» ${troppi} · heap ${s.heap} MB · scene vive ${JSON.stringify(s.scene)} · contesti WebGL ATTIVI ${s.ctx} · tele DOM ${s.tele} · Texture ${s.tex} · Geometrie ${s.geo} · Object3D ${s.o3d} · tele vive ${s.cv}`);
   }
   righe.push(`${nome}: heap ${heaps.join(' → ')}`);
 }

@@ -1,0 +1,42 @@
+name: Misura memoria su 5 partite con le scene in mezzo (molte partite)
+# Misura SOLA, nessuna scrittura nel repo. Carriera vera (CPM_CARRIERA1235), fra una partita e l'altra le scene 3D fuori partita
+# (CPM_SCENE275, memoria-275.mjs). Braccio «senza» = solo partite, per separare il peso delle scene. Esiti nei log dei job.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/misura-memoria-mf.yml']
+permissions:
+  contents: read
+jobs:
+  misura:
+    strategy:
+      fail-fast: false
+      matrix:
+        braccio: [scene, senza]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze
+        working-directory: tests/visual
+        run: npm install --no-audit --no-fund
+      - name: Chromium
+        working-directory: tests/visual
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Misura
+        working-directory: tests/visual
+        run: |
+          if [ "${{ matrix.braccio }}" = scene ]; then export CPM_SCENE275=Spogliatoio854,Pullman1020,UfficioStage862,InfermeriaStage1018,ImpegnoStage863,AutografiStage883,InterviewStage3D,Aereo1348,GalaStage3D,ParataCompleta198,FirmaStage1019,BordoCampoStage876; fi
+          CPM_CARRIERA1235=1 CPM_PARTITE275=6 CPM_VIAHOOK275=1 CPM_MB938=9999 node memoria-275.mjs --guardiano 2>&1 | tail -80

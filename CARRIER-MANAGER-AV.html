@@ -56976,7 +56976,20 @@ function _maschera240(){try{const T=THREE;if(!_MASC240.u.value){const t=new T.Da
    ritiro, autografi, bordo campo, impegno e presentazione: 2 -> 16, e il browser avvisava «Too many active WebGL contexts» e spegneva il
    PIU' VECCHIO (che puo' essere quello della scena in corso o delle teste). Pullman, aereo e sorteggio lo facevano gia'. La perdita forzata
    parte nel compito DOPO lo smontaggio (giro 219: dentro il tocco costava fino a 1,2 s). Guardiano npm run contesti-mf, rosso __CPM_NO_GMF1. */
-function chiudiContestoMF(r){try{if(!r||(typeof window!=='undefined'&&window.__CPM_NO_GMF1))return false;setTimeout(()=>{try{if(r.forceContextLoss)r.forceContextLoss();}catch(_e){}},0);return true;}catch(_e){return false;}}
+/* [molte partite · numero dal treno] PEZZO 2: IL RENDERER CHIUSO NON RESTA APPESO AGLI OGGETTI CONDIVISI. Three registra un ascoltatore 'dispose'
+   su ogni texture/geometria/materiale che disegna; renderer.dispose() NON lo toglie. Sugli oggetti delle cache condivise (capelli _cgCapTex142,
+   modelli in cache, maglie) che non si rilasciano mai, ogni scena chiusa lasciava cosi' il suo ascoltatore e con lui renderer, contesto e tela
+   intera (misurato: una tela 412x915 in piu' a ogni ufficio/spogliatoio/infermeria/firma/galà/intervista; catena dall'istantanea dell'heap
+   _cgCapTex142 -> Texture._listeners.dispose -> chiusura del renderer -> WebGL2RenderingContext). Qui ogni renderer annota gli ascoltatori che
+   registra mentre disegna (render/compile/setRenderTarget/initTexture) e chiudiContestoMF li toglie. Rosso __CPM_NO_GMF2. */
+let _rCorrMF=null;
+(function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__mf2)return;const ED=THREE.EventDispatcher.prototype,add=ED.addEventListener;
+  ED.addEventListener=function(t,f){try{const r=_rCorrMF;if(t==='dispose'&&r&&r.__regMF){const L=r.__regMF;L.push([new WeakRef(this),f]);if(L.length>4000)r.__regMF=L.filter(e=>e[0].deref());}}catch(_e){}return add.call(this,t,f);};
+  const O=THREE.WebGLRenderer;const N=function(o){const r=new O(o);try{r.__regMF=[];for(const k of ['render','compile','setRenderTarget','initTexture']){const F=r[k];if(typeof F!=='function')continue;
+    r[k]=function(){const pr=_rCorrMF;_rCorrMF=r;try{return F.apply(this,arguments);}finally{_rCorrMF=pr;}};}}catch(_e){}return r;};
+  N.prototype=O.prototype;for(const k of Object.keys(O))N[k]=O[k];N.__mf2=true;THREE.WebGLRenderer=N;}catch(_e){}})();
+function staccaRendererMF(r){try{if(!r||!r.__regMF||(typeof window!=='undefined'&&window.__CPM_NO_GMF2))return 0;let n=0;for(const [w,f] of r.__regMF){const o=w.deref();if(o){try{o.removeEventListener('dispose',f);n++;}catch(_e){}}}r.__regMF=[];return n;}catch(_e){return 0;}}
+function chiudiContestoMF(r){try{staccaRendererMF(r);if(!r||(typeof window!=='undefined'&&window.__CPM_NO_GMF1))return false;setTimeout(()=>{try{if(r.forceContextLoss)r.forceContextLoss();}catch(_e){}},0);return true;}catch(_e){return false;}}
 function _rilascia276(){try{if(typeof window!=='undefined'&&window.__CPM_NO_G276)return 0;const t=_MASC240.u.value;if(t&&t.isTexture){t.dispose();return 1;}return 0;}catch(_e){return 0;}}
 const _g414=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G414);
 function _pelle225(av,hex,lineare0,resa,uscitaLin,esp,k433){try{if(!av||!hex||typeof THREE==='undefined')return 0;const T=THREE,n=parseInt(hex,16),tg=[(n>>16)&255,(n>>8)&255,n&255],auto240=lineare0==='auto';
