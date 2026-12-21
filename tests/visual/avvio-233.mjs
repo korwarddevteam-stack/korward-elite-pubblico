@@ -4,6 +4,8 @@
        dal protocollo del browser (sonda misura-233, server che comprime i testi come un sito statico). Soglie DICHIARATE:
          · sul filo ≤ 3,5 MB (misurato 2,62: pagina 2,5 MB compressa + icona + indice dei volti; prima 52,1)
          · file ≤ 8,5 MB (misurato 7,4: la pagina non compressa pesa 7,3; prima 57,0)
+         [giro 1130] misura sul SITO costruito (dist-web, come il deploy): 2,12 MB sul filo · 6,91 MB di file (pagina 0,26 +
+         lib 0,81 + app 5,79, codice compatto). Il sorgente di sviluppo era 3,54 / 10,1 (nessun giocatore lo scarica dal giro 237).
          · modelli 3D (.glb) e capelli richiesti prima che il giocatore tocchi qualcosa: 0 (prima 33 richieste, 49,5 MB)
    (2) INTRO (prima scena 3D di chi comincia; senza ?cpmtest, rete dei modelli rallentata): alla schermata di creazione compare
        la pillola d'avanzamento (data-cpm="avanzamento233"); nel video, finche' il corpo non c'e', la scena e' coperta dalla
