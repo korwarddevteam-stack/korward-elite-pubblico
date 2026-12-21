@@ -179,6 +179,11 @@ if (process.env.CPM_RET275) { /* [molte partite, numero dal treno] chi sono le t
       const at=[...c.attributes].map(a=>a.name+'='+String(a.value).slice(0,60)).join(' ');const k=Object.keys(c).concat(Object.getOwnPropertyNames(c)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,20).join(',');
       return {conn:c.isConnected,par:c.parentNode?c.parentNode.nodeName:null,at,k,tipo};})}` });
     console.log('RET275 tele', JSON.stringify(r.result.value, null, 0)); await cdp.send('Runtime.releaseObjectGroup', { objectGroup: 'r275' });
+    await page.evaluate(() => { for (let i = 0; i < 3; i++) window.gc(); });
+    const fs = await import('fs'); const f = '/tmp/ret275.heapsnapshot'; const ws = fs.createWriteStream(f); const h = e => ws.write(e.chunk);
+    cdp.on('HeapProfiler.addHeapSnapshotChunk', h); await cdp.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); cdp.off('HeapProfiler.addHeapSnapshotChunk', h); await new Promise(r2 => ws.end(r2));
+    const { catene } = await import('./lib/heap-catena.mjs'); const c = catene(f, new RegExp(`^<canvas[^>]*(width="${W}"[^>]*height="${H}"|height="${H}"[^>]*width="${W}")`), 3);
+    console.log('RET275 bersagli nell\'istantanea', c.bersagli); for (const p2 of c.catene) console.log('RET275 via:\n   ' + p2.slice(-14).join('\n   '));
   } catch (e) { console.log('RET275 errore', String(e).slice(0, 200)); }
 }
 if (process.argv.includes('--guardiano')) {

@@ -39,5 +39,5 @@ jobs:
         working-directory: tests/visual
         run: |
           if [ "${{ matrix.braccio }}" = scene ]; then export CPM_SCENE275=Spogliatoio854,UfficioStage862,InfermeriaStage1018,AutografiStage883,InterviewStage3D,GalaStage3D,FirmaStage1019; fi
-          if [ "${{ matrix.braccio }}" = trattiene ]; then export CPM_RET275=410x810; fi
+          if [ "${{ matrix.braccio }}" = trattiene ]; then export CPM_RET275=410x810 NODE_OPTIONS=--max-old-space-size=6000; fi
           CPM_PULISCI_OGNI275=1 CPM_CARRIERA1235=1 CPM_PARTITE275=12 CPM_VIAHOOK275=1 CPM_MB938=9999 node memoria-275.mjs --guardiano 2>&1 | grep -v '^\s*$' | tail -120
