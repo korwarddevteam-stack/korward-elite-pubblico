@@ -578,8 +578,11 @@ function leagueFlagBg(nat){const code=_flagCode(nat);return (code&&_FLAG_BG[code
 /* [giro 917 · PO-1116] testi della pre-partita: da titolare «tutti i 90 minuti», dalla panchina si dice che si entra a partita in corso. Il MINUTO non si scrive:
    decisione PO 7.140.0 «non indicare da nessuna parte il minuto in cui entrerà l'eroe dalla panchina» (resta «il mister ti chiamerà»). */
 function _testi917(dallaPanchina){
+  if(typeof window!=="undefined"&&window.__CPM_NO_G1160P){/* [stress da player] testi lunghi di prima (rosso) */
   if(!dallaPanchina)return{gioca:"Vedi le formazioni, entri in campo e giochi tutti i 90 minuti.",solo:"Giochi solo le tue azioni, il resto della partita scorre veloce. Il risultato lo decide la stessa partita."};
   return{gioca:"Parti dalla panchina: vedi le formazioni, guardi la gara e giochi dal momento in cui il mister ti chiama in campo.",solo:"Parti dalla panchina: la gara scorre veloce fino al tuo ingresso, poi giochi solo le tue azioni. Il risultato lo decide la stessa partita."};}
+  if(!dallaPanchina)return{gioca:"Formazioni, ingresso in campo e tutti i 90 minuti.",solo:"Solo le tue azioni, il resto scorre veloce: stesso risultato."};
+  return{gioca:"Dalla panchina: entri quando il mister ti chiama.",solo:"Gara veloce fino al tuo ingresso, poi solo le tue azioni."};}
 function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,league,onContinue,onSkip,scoutReport,scoutLoading,onShowScout,matchWeight=1,matchContext,weatherObj=null,kickoffHour=null,onBack=null,onSimulate=null,roundLabel=null,exClub=null,mySide=null,onSolo243=null,padre852=null,benchMin=null}){/* [giro 852] padre852: {nome,consiglio,tribuna} il consiglio del padre nei momenti chiave */const _T917=_testi917(!!benchMin);/* [giro 243 PO-508] onSolo243: «Gioca solo i momenti salienti» da titolare in ogni gara (LiveMatch decide quando) *//* [7.999.49 parte A] mySide: quale delle due e' la squadra del giocatore *//* [7.313.0] exClub: l'avversario e' una EX squadra dell'eroe *//* [7.32.7 collaudo PO] roundLabel: giornata/turno della competizione *//* [7.14.0 collaudo PO «non posso simulare!»] onSimulate: le gare di NAZIONALE entrate dal CTA finivano su questa schermata SENZA uscita né Simula (6.80 vieta l'abbandono) → ora il bottone c'è qui *//* [6.77.0 collaudo PO] onBack: ritorno alla dashboard in caso di cambio idea (prima solo ESC da desktop) */
   /* [6.3.3 BUG-WX] meteo/orario REALI (seedati) della partita, passati da LiveMatch → niente più valori
      casuali che cambiavano entrando in campo e a ogni reload. Fallback ai vecchi pick() se assenti. */
@@ -602,7 +605,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
   const _c876=(arguments[0]&&arguments[0].compito876)||null;
   const _p381=(arguments[0]&&arguments[0].piano381)||null;
   const _s392=(arguments[0]&&arguments[0].studio392)||null;/* [PO-392] {fatto}: studio gia' fatto in settimana o analisi aperta */
-  const _n392=_s392?<div data-cpm="studio392-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,padding:`0 ${SP.md}px`,textAlign:"center"}}>{_s392.fatto?"🔎 Avversario studiato: in partita, in una o due azioni, avrai un suggerimento che vale di più.":"🔎 Apri l'analisi dell'avversario: in partita avrai un suggerimento in una o due azioni."}</div>:null;/* [PO-381] il piano del mister per questa gara (letto senza toccare la firma del componente) *//* [giro 876 · PO-1007] il compito del mister per questa gara (letto senza toccare la firma del componente) */
+  const _n392=_s392?<div data-cpm="studio392-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,padding:`0 ${SP.md}px`,textAlign:"center"}}>{_s392.fatto?((!(typeof window!=="undefined"&&window.__CPM_NO_G1160P))?"🔎 Avversario studiato: in partita un suggerimento che vale di più.":"🔎 Avversario studiato: in partita avrai un suggerimento che vale di più."):((!(typeof window!=="undefined"&&window.__CPM_NO_G1160P))?"🔎 Apri l'analisi: in partita avrai un suggerimento.":"🔎 Apri l'analisi dell'avversario: in partita avrai un suggerimento in una o due azioni.")}</div>:null;/* [PO-381] il piano del mister per questa gara (letto senza toccare la firma del componente) *//* [giro 876 · PO-1007] il compito del mister per questa gara (letto senza toccare la firma del componente) */
   const isEpic=matchWeight>=8;
   /* [23/09 POC — collaudo PO «migliora standardizza ed uniforma la grafica» sul pre-partita]
      Una sola Card come testata (competizione in una pillola col suo colore, giornata, i due stemmi, stadio,
@@ -647,7 +650,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
       <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:SP.xs,lineHeight:1.25}}>{t?.name||t?.n}</div>
       <div style={{fontSize:FS.caption,color:mySide===lato?TH.brandText:TH.muted,fontWeight:mySide===lato?FW.bold:FW.regular}}>{(mySide===lato?"La tua squadra · ":"")+(lato==="home"?"Casa":"Ospite")}</div>
       {exClub&&exClub.side===lato&&<div style={{marginTop:4}}><Badge tone="warn" size="sm">Ex squadra</Badge></div>}
-      {(mySide?lato!==mySide:lato==="away")&&(()=>{const p=getClubPersona(t);return p?<div style={{fontSize:FS.caption,color:TH.muted,background:TH.surface2,borderRadius:RAD.pill,padding:"2px 8px",marginTop:4,display:"inline-block"}}>{p.e} Gioca: {p.desc.toLowerCase()}</div>:null;})()}{/* [7.999.49 parte A] lo stile spiegato (desc), non il solo nome */}
+      {(mySide?lato!==mySide:lato==="away")&&(()=>{const p=getClubPersona(t);return p?<div style={{fontSize:FS.caption,color:TH.muted,background:TH.surface2,borderRadius:RAD.pill,padding:"2px 8px",marginTop:4,display:"inline-block"}}>{p.e} {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"":"Gioca: "}{p.desc.toLowerCase()}</div>:null;})()}{/* [7.999.49 parte A] lo stile spiegato (desc), non il solo nome */}
     </div>);
     return(
     <div data-cpm="prepartita23" style={{width:"100%",display:"flex",flexDirection:"column",gap:_sb(SP.md),...(_g114()?{flex:"1 0 auto"}:{})/* [giro 114 G184-01] schermata piena */}}>
@@ -665,9 +668,9 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
           <div style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.faint,marginTop:_cz509?14:18}}>VS</div>
           <Squadra t={awayTeam} lato="away"/>
         </div>
-        <div data-cpm={_g287()?"pp-info287":undefined} style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:_cz509?`${SP.xs}px ${SP.sm}px`:SP.sm,borderTop:"1px solid "+TH.divider,paddingTop:_cz509?SP.sm:SP.md}}>
+        <div data-cpm={_g287()?"pp-info287":undefined} style={{display:"grid",gridTemplateColumns:!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"1fr 1fr 1fr":"1fr 1fr",gap:_cz509?`${SP.xs}px ${SP.sm}px`:SP.sm,borderTop:"1px solid "+TH.divider,paddingTop:_cz509?SP.sm:SP.md}}>
           {[{l:"Stadio",v:stadium||"–",s:(typeof stadiumKindLabel==="function")?stadiumKindLabel(stadiumKind):null},{l:"Spettatori",v:(attendance||0).toLocaleString("it-IT")},{l:"Meteo",v:weather},{l:"Orario",v:time}].map(x=>(
-            <div key={x.l} style={{minWidth:0}}>
+            <div key={x.l} style={{minWidth:0,...(x.l==="Stadio"&&!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?{gridColumn:"1 / -1"}:{})}}>
               <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:.8}}>{x.l}</div>
               <div className="cpm-num" style={{fontSize:FS.small,fontWeight:FW.semibold,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.v}</div>
               {x.s&&<div data-cpm="tipo-stadio" style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.s}</div>}{/* [giro 64 PO-071] tipologia dell'impianto */}
@@ -678,10 +681,10 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
         <Card style={{padding:_cz509?`${SP.sm}px ${SP.md}px`:`${SP.md}px ${SP.lg}px`}}>
           <SectionHeader>Il mister · come vincerla</SectionHeader>
           {_p381&&<div data-cpm="piano381" style={{margin:`${SP.xs}px 0 ${SP.sm}px`,padding:_cz509?`${SP.xs}px ${SP.sm}px`:`${SP.sm}px ${SP.md}px`,borderRadius:RAD.md,background:TH.surface2,border:`1px solid ${TH.border}`}}>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:FW.bold}}>Il piano · la sfida</div>
-            <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:2}}>📋 {_p381.txt}</div>
+            {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?<div style={{display:"flex",flexWrap:"wrap",alignItems:"baseline",gap:"0 8px"}}><span style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:FW.bold}}>Il piano</span><span style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>📋 {_p381.txt}</span></div>:<><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:FW.bold}}>Il piano · la sfida</div>
+            <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:2}}>📋 {_p381.txt}</div></>}
             <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.45,marginTop:2}}>«{_p381.parole}»</div>
-            <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginTop:2}}>{_p381.sfida}: se lo segui, a fine partita più fiducia del mister e voto in più.</div>
+            <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginTop:2}}>{_p381.sfida}: {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"più fiducia e voto in più.":"se lo segui, a fine partita più fiducia del mister e voto in più."}</div>
           </div>}
           {scoutReport&&scoutReport.exploits&&<>
           {scoutReport.exploits.map((e,i)=>(
@@ -746,7 +749,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
         <div data-cpm="piano381" style={{marginBottom:9,padding:"8px 12px",borderRadius:RAD.md,background:TH.surface2,border:`1px solid ${TH.border}`}}>
           <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:FW.bold}}>Il piano del mister · la sfida</div>
           <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:2}}>📋 {_p381.txt}</div>
-          <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginTop:2}}>{_p381.sfida}: se lo segui, a fine partita più fiducia del mister e voto in più.</div>
+          <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginTop:2}}>{_p381.sfida}: {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"più fiducia e voto in più.":"se lo segui, a fine partita più fiducia del mister e voto in più."}</div>
         </div>
       )}
       {/* [7.313.0 collaudo PO «dovrebbe specificare per dare maggiore pathos che e' contro la ex squadra»]

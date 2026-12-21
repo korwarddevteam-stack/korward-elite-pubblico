@@ -31,6 +31,9 @@ const DT_CAP = 0.3;
 export function analizza(sc) {
   const F = (sc.frames || []).filter(f => f.ph === 'hl_result'); const o = { id: sc.id, gi: sc.gi, fam: sc.fam || FAM[sc.gi] || '?', ok: sc.ok, key: sc.outKey || null, meta: sc.tempo || null };
   if (sc.errore) { o.verdetto = 'non giudicata'; o.perche = sc.errore; return o; }
+  /* [giro hl2112 pezzo 8] il fallo tattico riuscito («Fallo intelligente/tattico») e' un fallo: chi conduceva cade e il pallone resta li' per
+     la punizione, l'eroe non lo porta. Non e' un recupero da giudicare qui. */
+  if (/fallo (intelligente|tattico)/i.test(sc.lbl || '') && !/senza fallo/i.test(sc.lbl || '')) { o.verdetto = 'non portata'; o.perche = 'fallo tattico'; return o; }
   if (F.length < 6) { o.verdetto = 'non giudicata'; o.perche = `solo ${F.length} fotogrammi di esito`; return o; }
   let t = 0; const T = F.map((f, i) => { if (i) t += Math.min(DT_CAP, Math.max(0, (f.t - F[i - 1].t) / 1000)); return t; });
   o.durata = +t.toFixed(2); o.n = F.length;
