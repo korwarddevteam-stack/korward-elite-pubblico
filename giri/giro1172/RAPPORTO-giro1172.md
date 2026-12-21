@@ -35,3 +35,21 @@ nello spazio lineare (con `sviluppoColore178` uscivano slavati).
 
 ## Guardiani vicini
 `impegni-863` verde (cinque bracci) · `bimbi-1095` verde · `pelle-1043` verde (scuola: eroe 2,3/0,9) · `test:logic` 81/81 · `mappa-unica` verde.
+
+## 1172b — Fotogrammi recuperati (coordinatore 21/12 16:44: «costo di ogni scena sotto circa il 15%»)
+Misurato sul banco a corpi spenti, pezzo per pezzo: il costo non stava nei pixel (a 0,4 di risoluzione restava metà) ma in ogni
+oggetto in più e nel cielo, che con la sfera intera si dipingeva anche sotto il prato.
+- Cielo: il cielo alto è il colore di fondo (costa zero); la sfumatura è una fascia sull'orizzonte coi colori nei vertici.
+  Il fondo non passa dallo sviluppo del colore: 0x3275ac è come esce a schermo il bordo alto della fascia (misurato sulla foto).
+- Nuvole: tre piani in una sola geometria. Fila di alberi lontana tolta (costava quanto quella vicina); tre alberi dietro la casetta.
+- Materiali Lambert (luce per vertice) per prato, rete, casetta e attrezzi; casetta e fari con un materiale solo (le scatole a sei
+  materiali erano sei chiamate).
+- Geometrie unite: pali, corrimano, tronchi, fari, tetto, attrezzi, panchina, borracce diventano una maglia coi colori nei vertici;
+  i palloni un'altra. Rete metallica con la maglia già disegnata alla scala del quadro (prima la trama si rimpiccioliva di 60 volte).
+- Guardiano più severo e più stabile: fotogrammi verde >= 0,85 x rosso, il migliore di quattro finestre da 3 s per braccio.
+| | prima (1172) | dopo (1172b) |
+|---|---|---|
+| fotogrammi/s verde vs rosso | 9-10,3 vs 14-14,3 (−28/−36%) | 12,7-13 vs 12,7-14,7 (−14% … +2%) |
+| chiamate di disegno (censimento) | 128 | 85 (rosso 83) |
+| texture | 9,24 Mpx | 9,26 Mpx |
+Foto: `docs/sviluppo/giro1172/scuola-dopo-b.jpg`, affiancata `scuola-prima-dopo-b.jpg`.

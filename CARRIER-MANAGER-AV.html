@@ -65351,19 +65351,22 @@ function _pallaFuoriSF8(av,p,n){const T=THREE,S=_SF8;if(!S.a){S.a=new T.Vector3(
    legno di scena. Procedurale, nessuna luce in piu' (la pelle dello spot e' tarata: D532
    'impegno-spot'). Rosso __CPM_NO_G1171: il fondale di prima. Testimone __CPM_IMP863.studio1171. */
 function _g1172(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1172);}
-function _scuola1172(o){const {T,scene,R,homeHex,awayHex,terra,campo,rec,pallaTex}=o;let n=0;const ag=m=>{m.userData.s1172=1;scene.add(m);n++;return m;};
+function _scuola1172(o){const {T,scene,R,homeHex,awayHex,terra,campo,rec,pallaTex}=o;let n=0;const radici=[];const ag=m=>{m.userData.s1172=1;scene.add(m);radici.push(m);n++;return m;};
   const tela=(w,h,f,obl)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=obl?4:1;return t;};
   let q=((R(1172)*4294967296)>>>0)||7;const rn=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};
-  const M=(col,opz)=>new T.MeshStandardMaterial(Object.assign({color:col,roughness:0.75},opz||{}));
+  const M=(col,opz)=>{const q=Object.assign({color:col},opz||{});delete q.roughness;delete q.metalness;delete q.flatShading;return new T.MeshLambertMaterial(q);};/* Lambert: la luce per vertice costa una frazione per pixel, e su legno, intonaco e plastica opachi non si vede differenza */
   const bx=(w,h,d,mat,x,y,z,ry)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);if(ry)m.rotation.y=ry;return ag(m);};
   /* il cielo: sfumato dall'azzurro pieno in alto al chiaro dell'orizzonte, con qualche nuvola lontana */
-  scene.background=new T.Color(0xcfe3f1);
-  {const t=tela(16,256,(g,w,h)=>{const s=g.createLinearGradient(0,0,0,h);s.addColorStop(0,'#1d5cab');s.addColorStop(0.32,'#4a90d6');s.addColorStop(0.45,'#93c3ea');s.addColorStop(0.5,'#d6e8f3');s.addColorStop(1,'#d6e8f3');g.fillStyle=s;g.fillRect(0,0,w,h);});
-    const c=new T.Mesh(new T.SphereGeometry(95,16,16,Math.PI,Math.PI),new T.MeshBasicMaterial({map:t,side:T.BackSide,depthWrite:false,fog:false}));c.renderOrder=-3;ag(c);}/* mezza volta, quella davanti alla camera */
+  scene.background=new T.Color(0x3275ac);/* il cielo alto e' il fondo (costa zero); la sfumatura vera sta nella fascia sull'orizzonte. Il fondo non passa dallo sviluppo del colore: 0x3275ac e' come esce a schermo il bordo alto della fascia (misurato sulla foto) */
+  {const sg=new T.SphereGeometry(95,12,4,Math.PI,Math.PI,Math.PI*0.4,Math.PI*0.13),p=sg.attributes.position,C=[],c=new T.Color(),st=[[0,0x4f93d6],[0.45,0x93c3ea],[0.78,0xd6e8f3],[1,0xd6e8f3]],a=new T.Color(),b=new T.Color();
+    for(let i=0;i<p.count;i++){const f=(Math.acos(Math.max(-1,Math.min(1,p.getY(i)/95)))-Math.PI*0.4)/(Math.PI*0.13);let j=0;while(j<st.length-2&&f>st[j+1][0])j++;const u=Math.max(0,Math.min(1,(f-st[j][0])/(st[j+1][0]-st[j][0])));a.set(st[j][1]);b.set(st[j+1][1]);c.copy(a).lerp(b,u);C.push(c.r,c.g,c.b);}
+    sg.setAttribute('color',new T.Float32BufferAttribute(C,3));
+    const c2=new T.Mesh(sg,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide,depthWrite:false,fog:false}));c2.renderOrder=-3;ag(c2);}/* un quarto di sfera davanti alla camera e sopra l'orizzonte, coi colori nei vertici (niente trama): la meta' sotto copriva tutto il prato e si dipingeva per niente */
   {const tn=tela(256,128,(g,w,h)=>{for(let i=0;i<46;i++){const x=w*(0.12+rn()*0.76),y=h*(0.42+rn()*0.3)-(Math.abs(x/w-0.5)<0.25?h*0.12*rn():0),r=10+rn()*26;const s=g.createRadialGradient(x,y,0,x,y,r);s.addColorStop(0,'rgba(255,255,255,0.55)');s.addColorStop(0.6,'rgba(250,252,255,0.25)');s.addColorStop(1,'rgba(240,246,252,0)');g.fillStyle=s;g.fillRect(x-r,y-r,2*r,2*r);}
       const s=g.createLinearGradient(0,h*0.5,0,h);s.addColorStop(0,'rgba(170,185,205,0)');s.addColorStop(1,'rgba(170,185,205,0.35)');g.globalCompositeOperation='source-atop';g.fillStyle=s;g.fillRect(0,0,w,h);});
     const mn=new T.MeshBasicMaterial({map:tn,transparent:true,depthWrite:false,fog:false});/* tre nuvole nel quadro del telefono (a 78 m il quadro e' largo +-24 m) */
-    [[-12,30,30],[16,21,22],[-1,15,15]].forEach(([x,y,s])=>{const m=new T.Mesh(new T.PlaneGeometry(s,s*0.5),mn);m.position.set(x,y,-78);m.renderOrder=-2;ag(m);});}
+    {const P=[],U=[];[[-12,30,30],[16,21,22],[-1,15,15]].forEach(([x,y,s])=>{const w=s/2,h=s/4;[[-w,-h,0,0],[w,-h,1,0],[w,h,1,1],[-w,-h,0,0],[w,h,1,1],[-w,h,0,1]].forEach(([dx,dy,u,v])=>{P.push(x+dx,y+dy,-78);U.push(u,v);});});
+      const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));const m=new T.Mesh(g,mn);m.renderOrder=-2;ag(m);}}
   /* il prato: righe del tosaerba, chiazze, l'erba consumata davanti alla porticina e al centro, linee gessate */
   if(campo){const t=tela(512,512,(g,w,h)=>{for(let k=0;k<8;k++){g.fillStyle=k%2?"#3b8429":"#4c9e33";g.fillRect(0,k*64,w,64);}
       for(let i=0;i<60;i++){const x=rn()*w,y=rn()*h,r=20+rn()*60;const s=g.createRadialGradient(x,y,0,x,y,r);const c=rn()<0.5?'40,80,20':'120,170,60';s.addColorStop(0,'rgba('+c+',0.12)');s.addColorStop(1,'rgba('+c+',0)');g.fillStyle=s;g.fillRect(x-r,y-r,2*r,2*r);}
@@ -65375,45 +65378,47 @@ function _scuola1172(o){const {T,scene,R,homeHex,awayHex,terra,campo,rec,pallaTe
     const tf=tela(256,256,(g,w,h)=>{g.fillStyle='#e0e0e0';g.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const x=rn()*w,y=rn()*h,a=rn()*Math.PI*2,l=1.5+rn()*4;g.strokeStyle=rn()<0.55?'rgba(18,52,12,0.42)':'rgba(170,215,110,0.32)';g.lineWidth=0.8+rn()*0.8;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}});/* niente anisotropia sulla trama fine: lontano si spegne da sola, e sul banco costava un terzo dei fotogrammi */
     tf.wrapS=tf.wrapT=T.RepeatWrapping;tf.repeat.set(26,26);
     /* un solo materiale: la trama fine fa da mappa ripetuta e il disegno del campo la moltiplica (niente secondo strato trasparente a mezzo schermo) */
-    const cm=campo.material;cm.map=tf;if(typeof _linMat178==='function'){try{_linMat178(cm);}catch(_e){}}t.encoding=T.sRGBEncoding;
+    const cm=campo.material=new T.MeshLambertMaterial({map:tf});if(typeof _linMat178==='function'){try{_linMat178(cm);}catch(_e){}}t.encoding=T.sRGBEncoding;
     cm.onBeforeCompile=sh=>{sh.uniforms.macro1172={value:t};sh.fragmentShader='uniform sampler2D macro1172;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n\tdiffuseColor.rgb*=sRGBToLinear(texture2D(macro1172,vUv/26.0)).rgb*1.35;');};cm.needsUpdate=true;n++;}
-  if(terra){const t=tela(256,256,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);for(let i=0;i<3000;i++){g.fillStyle=rn()<0.5?'rgba(0,30,0,0.18)':'rgba(255,255,220,0.2)';g.fillRect(rn()*w,rn()*h,1+rn()*2,1+rn()*2);}});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(40,40);terra.material.map=t;terra.material.needsUpdate=true;}
+  if(terra){const t=tela(256,256,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);for(let i=0;i<3000;i++){g.fillStyle=rn()<0.5?'rgba(0,30,0,0.18)':'rgba(255,255,220,0.2)';g.fillRect(rn()*w,rn()*h,1+rn()*2,1+rn()*2);}});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(40,40);terra.material=new T.MeshLambertMaterial({color:0x4b8a35,map:t});}
   /* la recinzione: rete metallica a maglie, pali e corrimano verdi; lo striscione resta appeso alla rete */
   if(rec)rec.visible=false;
-  {const t=tela(64,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='rgba(150,160,158,0.9)';g.lineWidth=3;g.beginPath();g.moveTo(0,h/2);g.lineTo(w/2,0);g.lineTo(w,h/2);g.lineTo(w/2,h);g.closePath();g.stroke();});
-    t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(34/0.12,2.2/0.12);
-    const r=new T.Mesh(new T.PlaneGeometry(34,2.2),new T.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,side:T.DoubleSide,roughness:0.5,metalness:0.4}));r.position.set(0,1.1,-9.35);ag(r);
+  {const t=tela(256,128,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='rgba(150,160,158,0.85)';g.lineWidth=1.2;for(let i=-h;i<w+h;i+=8){g.beginPath();g.moveTo(i,0);g.lineTo(i+h,h);g.stroke();g.beginPath();g.moveTo(i+h,0);g.lineTo(i,h);g.stroke();}});
+    t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(16,1);/* maglie di 6-7 cm disegnate gia' alla scala del quadro: la trama non si rimpicciolisce di 60 volte (costava sul banco) */
+    const r=new T.Mesh(new T.PlaneGeometry(34,2.2),new T.MeshLambertMaterial({map:t,transparent:true,depthWrite:false,side:T.DoubleSide}));r.position.set(0,1.1,-9.35);ag(r);
     const vp=M(0x1f4a32,{roughness:0.5,metalness:0.3});const pali=new T.InstancedMesh(new T.CylinderGeometry(0.035,0.035,2.3,8),vp,15);const mm=new T.Matrix4();for(let i=0;i<15;i++){mm.makeTranslation(-17+i*2.43,1.15,-9.32);pali.setMatrixAt(i,mm);}ag(pali);
     for(const y of [2.2,0.08]){const c=new T.Mesh(new T.CylinderGeometry(0.028,0.028,34,8),vp);c.rotation.z=Math.PI/2;c.position.set(0,y,-9.32);ag(c);}}
   /* la siepe dietro la rete */
   const tF0=tela(64,64,(g,w,h)=>{g.fillStyle='#d8d8d8';g.fillRect(0,0,w,h);for(let i=0;i<260;i++){g.fillStyle=rn()<0.5?'rgba(10,20,5,0.45)':'rgba(255,255,230,0.3)';g.fillRect(rn()*w,rn()*h,1+rn()*3,1+rn()*2);}});
-  {const gs=new T.IcosahedronGeometry(1,1);const ms=new T.MeshLambertMaterial({color:0xffffff,map:tF0});const N=36,s=new T.InstancedMesh(gs,ms,N);const o3=new T.Object3D(),col=new T.Color();
+  {const gs=new T.IcosahedronGeometry(1,0);const ms=new T.MeshLambertMaterial({color:0xffffff,map:tF0});const N=36,s=new T.InstancedMesh(gs,ms,N);const o3=new T.Object3D(),col=new T.Color();
     for(let i=0;i<N;i++){o3.position.set(-17.5+i+rn()*0.4,0.55+rn()*0.15,-10.1-rn()*0.4);o3.scale.set(0.75+rn()*0.3,0.6+rn()*0.25,0.6);o3.rotation.set(rn()*3,rn()*3,0);o3.updateMatrix();s.setMatrixAt(i,o3.matrix);col.setHSL(0.27+rn()*0.04,0.45,0.11+rn()*0.05);s.setColorAt(i,col);}ag(s);}
   /* gli alberi veri: tronco e chioma a ciuffi, con colori diversi; una seconda fila lontana piu' azzurrina */
   {const gc=new T.IcosahedronGeometry(1,1);{const p=gc.attributes.position,v=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const k=1+0.16*Math.sin(v.x*5.3+v.y*3.1)*Math.cos(v.z*4.7-v.y*2.3)+0.07*Math.sin(v.x*11+v.z*9);p.setXYZ(i,v.x*k,v.y*k*0.92,v.z*k);}gc.computeVertexNormals();}
     const gt=new T.CylinderGeometry(0.11,0.2,1,7);gt.translate(0,0.5,0);
     const alberi=[];const casaX=-5.6;
     for(let i=0;i<14;i++){const x=-14+i*2.2+(rn()-0.5)*0.8;if(Math.abs(x-casaX)<3.4)continue;alberi.push([x,-13-R(40+i)*4,0.75+rn()*0.35,0]);}
-    for(let i=0;i<13;i++)alberi.push([-24+i*4+(rn()-0.5)*1.5,-26-rn()*5,1.2+rn()*0.5,1]);
+    for(let i=0;i<3;i++)alberi.push([casaX-3+i*3+(rn()-0.5)*0.6,-19.5-rn(),0.95+rn()*0.3,0]);/* dietro la casetta */
+    /* la fila lontana e' tolta (giro 1172b): costava quanto quella vicina e fra i ciuffi si vede gia' il cielo */
     const tF=tela(128,128,(g,w,h)=>{g.fillStyle='#d8d8d8';g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){const v=rn();g.fillStyle=v<0.5?'rgba(20,35,10,'+(0.12+rn()*0.18)+')':'rgba(255,255,230,'+(0.1+rn()*0.15)+')';g.beginPath();g.ellipse(rn()*w,rn()*h,1+rn()*1.6,0.7+rn()*1.1,rn()*3,0,Math.PI*2);g.fill();}});tF.wrapS=tF.wrapT=T.RepeatWrapping;tF.repeat.set(4,4);
-    const NC=alberi.reduce((a,t)=>a+(t[3]?5:8),0),tr=new T.InstancedMesh(gt,M(0x4a3a2c,{roughness:0.95}),alberi.length),ch=new T.InstancedMesh(gc,new T.MeshLambertMaterial({color:0xffffff,map:tF}),NC);
+    const mC=new T.MeshLambertMaterial({color:0xffffff,map:tF}),NV=alberi.filter(t=>!t[3]).length,NL=alberi.length-NV;/* la fila lontana con ciuffi da 20 facce: a 30 m non si distinguono da quelli da 80 */
+    const tr=new T.InstancedMesh(gt,M(0x4a3a2c,{roughness:0.95}),alberi.length),ch=new T.InstancedMesh(gc,mC,NV*6),chL=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),mC,NL*4);let kL=0;
     const o3=new T.Object3D(),col=new T.Color();let k=0;
     alberi.forEach(([x,z,s,lon],i)=>{const hT=(2.0+rn()*0.8)*s;o3.position.set(x,0,z);o3.rotation.set(0,rn()*6,0);o3.scale.set(s,hT,s);o3.updateMatrix();tr.setMatrixAt(i,o3.matrix);
-      for(let j=0;j<(lon?5:8);j++){const a=j*0.85+rn(),rr=j?(0.75+rn()*0.35)*s:0;const r=(j?0.7+rn()*0.35:1.25)*s;o3.position.set(x+Math.cos(a)*rr,hT+(j?0.3+rn()*1.5:1.0)*s,z+Math.sin(a)*rr*0.7);o3.rotation.set(rn()*3,rn()*3,rn()*3);o3.scale.set(r,r*(0.85+rn()*0.25),r);o3.updateMatrix();ch.setMatrixAt(k,o3.matrix);
-        if(lon)col.setHSL(0.31+rn()*0.04,0.22,0.17+rn()*0.04);else col.setHSL(0.24+rn()*0.08,0.4+rn()*0.15,0.1+rn()*0.06+(j>4?0.03:0));ch.setColorAt(k,col);k++;}});
-    ag(tr);ag(ch);}
+      for(let j=0;j<(lon?4:6);j++){const a=j*1.15+rn(),rr=j?(0.8+rn()*0.35)*s:0;const r=(j?0.8+rn()*0.35:1.3)*s;o3.position.set(x+Math.cos(a)*rr,hT+(j?0.3+rn()*1.5:1.0)*s,z+Math.sin(a)*rr*0.7);o3.rotation.set(rn()*3,rn()*3,rn()*3);o3.scale.set(r,r*(0.85+rn()*0.25),r);o3.updateMatrix();
+        if(lon){col.setHSL(0.31+rn()*0.04,0.22,0.17+rn()*0.04);chL.setMatrixAt(kL,o3.matrix);chL.setColorAt(kL,col);kL++;}else{col.setHSL(0.24+rn()*0.08,0.4+rn()*0.15,0.1+rn()*0.06+(j>3?0.03:0));ch.setMatrixAt(k,o3.matrix);ch.setColorAt(k,col);k++;}}});
+    ag(tr);ag(ch);if(NL)ag(chL);}
   /* la casetta della scuola calcio: intonaco, finestre, porta, fascia col colore del club */
   {const t=tela(256,128,(g,w,h)=>{g.fillStyle='#e6dccb';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle='rgba(120,100,80,'+(rn()*0.08)+')';g.fillRect(rn()*w,rn()*h,2,2);}
       g.fillStyle=homeHex;g.fillRect(0,h*0.14,w,h*0.09);g.fillStyle='#8f8476';g.fillRect(0,h*0.9,w,h*0.1);
       [[20,46],[78,46],[176,46],[222,46]].forEach(([x,y])=>{g.fillStyle='#f4f4f2';g.fillRect(x-2,y-2,36,32);const s=g.createLinearGradient(x,y,x+32,y+28);s.addColorStop(0,'#5d7f9c');s.addColorStop(1,'#25384a');g.fillStyle=s;g.fillRect(x,y,32,28);g.fillStyle='#f4f4f2';g.fillRect(x+15,y,2,28);g.fillRect(x,y+13,32,2);});
       g.fillStyle='#f4f4f2';g.fillRect(124,48,34,66);g.fillStyle='#3d4a55';g.fillRect(127,51,28,63);g.fillStyle='#c9b27a';g.fillRect(150,82,3,3);});
     const c=M(0xffffff,{map:t,roughness:0.9});const g=new T.Group();g.position.set(-5.6,0,-14.2);g.rotation.y=0.18;ag(g);
-    const b=new T.Mesh(new T.BoxGeometry(6.4,2.9,3.6),[M(0xe2d8c7),M(0xe2d8c7),c,c,c,c]);b.position.y=1.45;g.add(b);
+    const b=new T.Mesh(new T.BoxGeometry(6.4,2.9,3.6),c);/* un materiale solo: con sei la scatola erano sei chiamate */b.position.y=1.45;g.add(b);
     const tet=new T.Mesh(new T.BoxGeometry(6.9,0.22,4.1),M(0x5b5f63,{roughness:0.8}));tet.position.y=3.0;g.add(tet);
     const tend=new T.Mesh(new T.BoxGeometry(2.2,0.06,1.0),M(homeHex,{roughness:0.7}));tend.position.set(0.2,2.45,2.25);tend.rotation.x=0.25;g.add(tend);}
   /* i fari del campetto: due pali alti con la batteria di lampade (spente, e' giorno) */
   {const pm=M(0x9aa3aa,{metalness:0.6,roughness:0.4}),lt=tela(64,32,(g,w,h)=>{g.fillStyle='#2b2f34';g.fillRect(0,0,w,h);for(let i=0;i<4;i++)for(let j=0;j<2;j++){g.fillStyle='#d9dde0';g.fillRect(3+i*15,3+j*15,12,12);g.fillStyle='rgba(255,255,255,0.6)';g.fillRect(5+i*15,5+j*15,4,4);}});
-    [[-7.2,-11.5],[7.6,-11.8]].forEach(([x,z])=>{const p=new T.Mesh(new T.CylinderGeometry(0.09,0.16,10,10),pm);p.position.set(x,5,z);ag(p);const hd=new T.Mesh(new T.BoxGeometry(1.5,0.8,0.18),[pm,pm,pm,pm,M(0xffffff,{map:lt,roughness:0.4}),pm]);hd.position.set(x,10.1,z+0.1);hd.rotation.x=0.35;hd.rotation.y=-x*0.03;ag(hd);});}
+    const mlt=M(0xc9cdd1);void lt;[[-7.2,-11.5],[7.6,-11.8]].forEach(([x,z])=>{const p=new T.Mesh(new T.CylinderGeometry(0.09,0.16,10,10),pm);p.position.set(x,5,z);ag(p);const hd=new T.Mesh(new T.BoxGeometry(1.5,0.8,0.18),mlt);/* tinta unita: a 17 m la griglia delle lampade non si leggeva, e cosi' entra nella maglia unita */hd.position.set(x,10.1,z+0.1);hd.rotation.x=0.35;hd.rotation.y=-x*0.03;ag(hd);});}
   /* gli attrezzi dell'allenamento: scaletta a terra, ostacolini, paletti dello slalom, dischetti, sacca dei palloni, panchina con le borse */
   {const giallo=0xf2d21b,ross=0xe0441c,IB=[],IC=[];const o3=new T.Object3D(),col=new T.Color();
     const met=(L,x,y,z,sx,sy,sz,ry,c)=>L.push([x,y,z,sx,sy,sz,ry||0,c]);
@@ -65428,16 +65433,28 @@ function _scuola1172(o){const {T,scene,R,homeHex,awayHex,terra,campo,rec,pallaTe
     for(let i=0;i<5;i++){const x=2.3+(i%2)*0.25,z=-1.4-i*0.85;met(IC,x,0.8,z,0.032,1.6,0.032,0,i%2?ross:giallo);met(IC,x,0.025,z,0.24,0.05,0.24,0,0x2a2d33);}
     const mk=(geo,L)=>{const im=new T.InstancedMesh(geo,M(0xffffff,{roughness:0.6}),L.length);L.forEach(([x,y,z,sx,sy,sz,ry,c],i)=>{o3.position.set(x,y,z);o3.rotation.set(0,ry,0);o3.scale.set(sx,sy,sz);o3.updateMatrix();im.setMatrixAt(i,o3.matrix);col.set(c).convertSRGBToLinear();im.setColorAt(i,col);});ag(im);};
     mk(new T.BoxGeometry(1,1,1),IB);mk(new T.CylinderGeometry(0.5,0.5,1,12),IC);
-    const mp=new T.MeshStandardMaterial({map:pallaTex,roughness:0.55});const sg=new T.SphereGeometry(0.11,16,12);
+    const mp=new T.MeshLambertMaterial({map:pallaTex});const sg=new T.SphereGeometry(0.11,16,12);
     {const g=new T.Group();g.position.set(-0.72,0,2.5);ag(g);[[0,0.12,0],[0.2,0.12,0.04],[0.1,0.12,-0.17],[-0.08,0.12,0.17],[0.09,0.31,0.02],[-0.02,0.3,-0.08]].forEach(([x,y,z])=>{const b=new T.Mesh(sg,mp);b.position.set(x,y,z);b.rotation.set(x*9,z*7,y*5);g.add(b);});
       const tn=tela(64,64,(c,w,h)=>{c.clearRect(0,0,w,h);c.strokeStyle='rgba(225,228,232,0.85)';c.lineWidth=1.2;for(let i=-w;i<w*2;i+=14){c.beginPath();c.moveTo(i,0);c.lineTo(i+h,h);c.stroke();c.beginPath();c.moveTo(i,h);c.lineTo(i+h,0);c.stroke();}});tn.wrapS=tn.wrapT=T.RepeatWrapping;tn.repeat.set(3,2);
-      const net=new T.Mesh(new T.SphereGeometry(0.3,14,10),new T.MeshStandardMaterial({map:tn,transparent:true,depthWrite:false,roughness:0.8}));net.position.set(0.06,0.22,0);net.scale.set(1,0.9,1);g.add(net);
+      const net=new T.Mesh(new T.SphereGeometry(0.3,14,10),new T.MeshLambertMaterial({map:tn,transparent:true,depthWrite:false}));net.position.set(0.06,0.22,0);net.scale.set(1,0.9,1);g.add(net);
       const cor=new T.Mesh(new T.TorusGeometry(0.09,0.012,6,14),M(0x1e1e22));cor.rotation.x=Math.PI/2;cor.position.set(0.06,0.49,0);g.add(cor);}
     [[-0.12,3.85],[1.05,1.9]].forEach(([x,z])=>{const b=new T.Mesh(sg,mp);b.position.set(x,0.11,z);b.rotation.set(x*3,z*2,1);ag(b);});
     {const g=new T.Group();g.position.set(3.4,0,-8.4);g.rotation.y=-0.08;ag(g);const leg=M(0x9b7a52,{roughness:0.85}),fe=M(0x30343a,{metalness:0.5,roughness:0.5});
       const s=new T.Mesh(new T.BoxGeometry(2.2,0.05,0.38),leg);s.position.y=0.45;g.add(s);const sc=new T.Mesh(new T.BoxGeometry(2.2,0.32,0.04),leg);sc.position.set(0,0.75,-0.17);g.add(sc);for(const x of [-0.95,0.95]){const l=new T.Mesh(new T.BoxGeometry(0.05,0.45,0.34),fe);l.position.set(x,0.22,0);g.add(l);}
       [[-0.55,homeHex],[0.3,'#2b2f36']].forEach(([x,c])=>{const b=new T.Mesh(new T.CylinderGeometry(0.16,0.16,0.55,12),M(c,{roughness:0.7}));b.rotation.z=Math.PI/2;b.position.set(x,0.64,0);g.add(b);});
       const cas=new T.Mesh(new T.BoxGeometry(0.4,0.22,0.3),M(0x2266aa,{roughness:0.6}));cas.position.set(-1.45,0.11,0.25);g.add(cas);for(let i=0;i<4;i++){const bt=new T.Mesh(new T.CylinderGeometry(0.035,0.035,0.22,8),M(i%2?0xf0f0f0:0xff8a1a,{roughness:0.4}));bt.position.set(-1.58+(i%2)*0.13,0.33,0.18+Math.floor(i/2)*0.13);g.add(bt);}}}
+  /* GEOMETRIE UNITE: i pezzi fermi a tinta unita (panchina, borracce, pali dei fari, tetto, corrimano, cordino...) diventano UNA maglia
+     coi colori nei vertici, e i palloni un'altra: una chiamata di disegno invece di una trentina (sul banco ogni chiamata costa) */
+  {scene.updateMatrixWorld(true);const tinta=[],perMat=new Map();
+    radici.forEach(r=>r.traverse(m=>{if(!m.isMesh||(m.isInstancedMesh&&m.material.map)||Array.isArray(m.material)||m.material.transparent||!m.material.isMeshLambertMaterial)return;if(m.material.map){if(!perMat.has(m.material))perMat.set(m.material,[]);perMat.get(m.material).push(m);}else tinta.push(m);}));
+    const fondi=(L,colori)=>{const P=[],N=[],U=[],C=[],c=new T.Color(),mi=new T.Matrix4(),mw=new T.Matrix4();L.forEach(m=>{const base=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();
+        const K=m.isInstancedMesh?m.count:1;/* un'istanza senza trama diventa geometria vera: pali, tronchi, attrezzi entrano nella stessa maglia */
+        for(let q=0;q<K;q++){const g=base.clone();if(m.isInstancedMesh){m.getMatrixAt(q,mi);mw.multiplyMatrices(m.matrixWorld,mi);g.applyMatrix4(mw);if(colori){if(m.instanceColor)m.getColorAt(q,c);else c.copy(m.material.color);}}else{g.applyMatrix4(m.matrixWorld);if(colori)c.copy(m.material.color);}
+          const p=g.attributes.position,nn=g.attributes.normal,uv=g.attributes.uv;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(nn.getX(i),nn.getY(i),nn.getZ(i));if(colori)C.push(c.r,c.g,c.b);else U.push(uv?uv.getX(i):0,uv?uv.getY(i):0);}g.dispose();}
+        base.dispose();if(m.parent)m.parent.remove(m);});
+      const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));if(colori)G.setAttribute('color',new T.Float32BufferAttribute(C,3));else G.setAttribute('uv',new T.Float32BufferAttribute(U,2));return G;};
+    if(tinta.length>1){const m=new T.Mesh(fondi(tinta,true),new T.MeshLambertMaterial({vertexColors:true}));m.userData.s1172=1;scene.add(m);}
+    perMat.forEach((L,mat)=>{if(L.length<2)return;const m=new T.Mesh(fondi(L,false),mat);m.userData.s1172=1;scene.add(m);});}
   return {n};}
 function _g1171(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1171);}
 function _studio1171(o){const {T,scene,homeHex,lim,pav,mc}=o;let n=0;const ag=m=>{scene.add(m);n++;return m;};
