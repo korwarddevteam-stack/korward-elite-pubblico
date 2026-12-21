@@ -97,3 +97,9 @@ indipendenti).
 - **Controlli vicini:** `rigore-69` (rosso a x 95 contro la soglia < 95) e `gesto-177` (rosso non visto su gi5) sono rossi **anche sulla base senza la modifica**: già così, non per questo pezzo.
 - **Foto** `giro-hl2112/rigore-presa-prima-dopo.jpg` (412 px).
 - **Nota di metodo:** `misura-367` accetta ora più bandiere separate da virgola (`bandiera: '__CPM_PRESENT,__CPM_NO_G2112E'`).
+
+## Censimento rimessa (non corretto)
+
+- «↗️ Ricevi la rimessa del compagno!» (gi83) e «⚡ Rimessa rapida del compagno — sorpresa!» (gi149): la scena nasce col pallone ai piedi dell'eroe (68,23 / 55,21) e nessuno batte dalla linea. `ballAt` vale `throw` solo con «rimessa laterale / fallo laterale / rimessa dalla linea», e nessuna situazione oggi lo dice.
+- Prova: allargando la regola a «rimessa (rapida) del compagno» il pallone nasce sulla linea (62,1,5 · 49,1,5) ma A TERRA, senza un battitore visibile con le mani sopra la testa: peggio di prima, tolta. Serve una messa in scena vera della rimessa (battitore sulla linea con la clip `throwin`, pallone in mano, lancio verso l'eroe): pezzo da fare a parte.
+- L'inquadratura d'apertura (tribune su ~40% dello schermo, eroe in basso dietro al pannello delle scelte) è la stessa sulle scene di tiro (gi8): non è della rimessa.
