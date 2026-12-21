@@ -1628,5 +1628,18 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
     document.body.appendChild(b);};
   if(document.body)monta();else document.addEventListener('DOMContentLoaded',monta);setInterval(monta,3000);
 }catch(_e){}})();
+/* [stress da player] UNA FINESTRA ALLA VOLTA (arbitro sul DOM, vale per TUTTI i veli .cpm-velo150: Modal, finestre-impulso, momento, intervista).
+   Si vede solo il velo col z-index piu' alto (a parita' l'ultimo nel DOM); gli altri restano montati (stato intatto) con data-nascosto1160 e
+   tornano quando quello sopra si chiude. Prima a stagione 16 si sovrapponevano 3-4 schede. Non osserva gli attributi (niente anelli). Rosso __CPM_NO_G1160. */
+(function arbitro1160(){try{
+  const st=document.createElement('style');st.textContent='[data-nascosto1160]{visibility:hidden!important;pointer-events:none!important}';document.head.appendChild(st);
+  let att=false;
+  const giro=()=>{att=false;if(window.__CPM_NO_G1160){document.querySelectorAll('[data-nascosto1160]').forEach(e=>e.removeAttribute('data-nascosto1160'));return;}
+    const v=[...document.querySelectorAll('.cpm-velo150')];let top=null,tz=-Infinity;
+    for(const e of v){const z=+getComputedStyle(e).zIndex||0;if(z>=tz){tz=z;top=e;}}
+    for(const e of v){if(e===top){if(e.hasAttribute('data-nascosto1160'))e.removeAttribute('data-nascosto1160');}else if(!e.hasAttribute('data-nascosto1160'))e.setAttribute('data-nascosto1160','1');}};
+  const pianifica=()=>{if(!att){att=true;requestAnimationFrame(giro);}};
+  new MutationObserver(m=>{for(const r of m){if(r.addedNodes.length||r.removedNodes.length){pianifica();return;}}}).observe(document.body,{childList:true,subtree:true});
+}catch(_e){}})();
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(RootErrorBoundary,null,React.createElement(App)));
 requestAnimationFrame(window._hide);

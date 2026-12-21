@@ -640,7 +640,7 @@ function ModalPannello({children,title,footer,onClose,dismissable=true,width=440
         {dismissable&&onClose&&<button onClick={onClose} aria-label={g?"Chiudi":undefined} className="cpm-press cpm-focus cpm-t40" style={{background:"none",border:"none",fontSize:FS.title,color:TH.faint,cursor:"pointer",lineHeight:1,padding:4,...(_tocco292()?{minWidth:44,minHeight:44}:{})}}>×</button>}
       </div>}
       <div data-cpm="finestra-corpo" style={{padding:`${SP.xl}px`}}>{children}</div>
-      {footer!=null&&<div data-cpm="finestra-piede" style={{padding:`${SP.md}px ${SP.xl}px`,borderTop:`1px solid ${TH.divider}`,display:"flex",gap:SP.sm,justifyContent:"flex-end"}}>{footer}</div>}
+      {footer!=null&&<div data-cpm="finestra-piede" style={{padding:`${SP.md}px ${SP.xl}px`,borderTop:`1px solid ${TH.divider}`,display:"flex",gap:SP.sm,justifyContent:"flex-end",...(!(typeof window!=='undefined'&&window.__CPM_NO_G1160)?{position:"sticky",bottom:0,background:"inherit",borderRadius:`0 0 ${RAD.xl}px ${RAD.xl}px`}:{})/* [stress da player] il piede (Chiudi / azione) resta sempre in vista anche se il corpo e' piu' alto dello schermo (412x915: «Quindici anni di te» lo teneva sotto la piega). Rosso __CPM_NO_G1160 */}}>{footer}</div>}
     </div>);
 }
 /* z = livello dello scrim (le finestre-impulso stanno a 9997, sotto i dialoghi bloccanti); cpm/pannelloCpm = data-cpm di scrim e pannello. */

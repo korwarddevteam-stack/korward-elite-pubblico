@@ -271,6 +271,7 @@
     "seguiti-159": "node seguiti-159-test.mjs",
     "seguiti-159b": "node seguiti-159b-test.mjs",
     "stress": "node run-stress.mjs",
+    "modali-1160": "node modali-1160.mjs",
     "replay": "node run-replay.mjs",
     "replay-739": "node replay-739.mjs",
     "estratti-808": "node estratti-808.mjs",
