@@ -1073,7 +1073,7 @@
     "clip-180-foto": "node clip-180-foto.mjs",
     "licenze-184": "node licenze-184.mjs && CPM_PROVA_ROSSO=1 node licenze-184.mjs",
     "store-236": "node store-236.mjs && CPM_PROVA_ROSSO=1 node store-236.mjs",
-    "avviso-923": "node avviso-923.mjs && CPM_AVVISO923_NOBUILD=1 CPM_PROVA_ROSSO=1 node avviso-923.mjs",
+    "avviso-923": "node avviso-923.mjs && CPM_AVVISO923_NOBUILD=1 CPM_PROVA_ROSSO=1 node avviso-923.mjs && ! CPM_AVVISO923_NOBUILD=1 CPM_NO1200U=1 node avviso-923.mjs",
     "web-237": "node web-237.mjs && CPM_PROVA_ROSSO=1 node web-237.mjs",
     "passo-1071": "node passo-1071.mjs && CPM_PROVA_ROSSO=1 node passo-1071.mjs",
     "avvio-1070": "node avvio-1070.mjs && CPM_PROVA_ROSSO=1 node avvio-1070.mjs",
