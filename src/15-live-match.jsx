@@ -2541,11 +2541,15 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   /* [giro 257 PO-496 seguito — rosso window.__CPM_NO_G257] il rigorista della partita (rigorista257, src/14): lo stesso della Rosa, segnato
      nelle formazioni; al motore va l'indice nei ventidue (i compagni 0..9 sono i titolari 0..9 della rosa) col cognome che porta in campo. */
   const rig257=(typeof rigorista257==='function')?rigorista257(player,context,_heroSideRoster):null;
-  const rig257Motore=()=>{try{if(!rig257)return null;if(rig257.eroe)return {eroe:true};const mp=(matchPlayersRef.current||[]);const q=mp[rig257.i];
-    return (q&&q.team==="home")?{i:rig257.i,cog:String(q.name||"")}:null;}catch(_e){return null;}};
+  const rig257Motore=()=>{try{if(!rig257)return null;const mp=(matchPlayersRef.current||[]);
+    /* [PO-416] la gerarchia arriva al motore col secondo rigorista (eroe o compagno, col cognome che porta in campo) */
+    const _sec=(v)=>{if(!v)return null;if(v.eroe)return {eroe:true};const q2=mp[v.i];return (q2&&q2.team==="home")?{i:v.i,cog:String(q2.name||"")}:null;};
+    const _x={};if(rig257.g416){_x.g416=true;_x.sec=_sec(rig257.sec);}
+    if(rig257.eroe)return Object.assign({eroe:true},_x);const q=mp[rig257.i];
+    return (q&&q.team==="home")?Object.assign({i:rig257.i,cog:String(q.name||"")},_x):null;}catch(_e){return null;}};
   /* [giro PUN — rosso window.__CPM_NO_GPUN] il punizionista della partita (punizionista, src/14): lo stesso della Rosa, con la regola del rigorista */
   const pun=(typeof punizionista==='function')?punizionista(player,context,_heroSideRoster):null;
-  const punMotore=()=>{try{if(!pun)return null;if(pun.eroe)return {eroe:true};const mp=(matchPlayersRef.current||[]);const q=mp[pun.i];
+  const punMotore=()=>{try{if(!pun)return null;if(pun.eroe)return pun.g416?{eroe:true,g416:true}:{eroe:true};/* [PO-416] l'eroe primo nella gerarchia delle punizioni */const mp=(matchPlayersRef.current||[]);const q=mp[pun.i];
     return (q&&q.team==="home")?{i:pun.i,cog:String(q.name||"")}:null;}catch(_e){return null;}};
   /* [7.825.0 — L'ASSIST LO FA UNO CHE E' IN CAMPO. Rosso __CPM_NO825] Playtest n°6: «Moretti segna su assist di Landi! 1-0.» e al 28' «Moretti corre ad abbracciare Scotti: il gol e' di tutti e due». Landi non gioca: i compagni dell'assist venivano da `player.teammates` (la rosa di carriera), non dall'undici in campo. Ora dall'undici; l'archetipo della carriera si recupera per nome quando c'e'. */
   const _matePool=(_isNatCtx||!(typeof window!=='undefined'&&window.__CPM_NO825))?_heroSideRoster.filter(r=>r&&r.name&&r.name!==player.name&&!/^(POR|GK|Portiere)$/i.test(String(r.pos||r.role||""))).map(r=>{const _tm=(player.teammates||[]).find(q=>q&&q.name===r.name);return {name:r.name,archetype:(_tm&&_tm.archetype)||null};}):(player.teammates||[]);// compagni per assist-link: nazionali in nat-ctx, club altrimenti
@@ -3104,7 +3108,16 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       const _hLast=seq.filter(k=>k.side==="H").length-1;
       let hi=0,ai=0,hIx=0;
       const _heroOut178=!!(heroRedRef.current||subbedOffRef.current);/* [7.178.0 RC-16] espulso/sostituito ⇒ NON calcia la serie (regolamento: solo chi è in campo al 120) */
-      seq.forEach(k=>{if(k.side==="H"){k.hero=(hIx===_hLast)&&!_heroOut178;k.kicker=k.hero?(player.name||"Tu"):(_nH[hi++]||("Compagno "+(hi+1)));hIx++;}else{k.kicker=_nA[ai++]||("Avversario "+(ai+1));}});
+      /* [PO-416 — rosso window.__CPM_NO_G416] LA SERIE DEI RIGORI SEGUE LA GERARCHIA della scheda Club: calciano gli undici in campo (non
+         piu' gli ultimi nove della rosa, che erano quasi tutti panchinari) nell'ordine della gerarchia dei rigoristi. L'eroe primo o secondo
+         calcia il primo o il secondo rigore; piu' in basso tiene il posto di sempre, l'ultimo della sua serie. Esiti e sequenza invariati. */
+      let _ord416=null,_hIx416=-1;
+      try{if(typeof gerarchia416==="function"&&!(typeof window!=='undefined'&&window.__CPM_NO_G416)){const _xi416=(typeof rosaInCampo914==="function")?rosaInCampo914(_rosH||[],player):(_rosH||[]);
+        const _G416=gerarchia416(player,context,_xi416||[]);if(_G416){_ord416=_G416.rig.filter(v=>!v.eroe).map(v=>v.nome);if(_G416.eroeRig<=2)_hIx416=_G416.eroeRig-1;
+          if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO416={ordine:_G416.rig.map(v=>v.eroe?"*EROE*":v.nome),eroeRig:_G416.eroeRig};}}}catch(_e416){}
+      const _nH416=_ord416||_nH;
+      seq.forEach(k=>{if(k.side==="H"){k.hero=(_hIx416>=0?hIx===_hIx416:hIx===_hLast)&&!_heroOut178;k.kicker=k.hero?(player.name||"Tu"):(_nH416[hi++]||("Compagno "+(hi+1)));hIx++;}else{k.kicker=_nA[ai++]||("Avversario "+(ai+1));}});
+      if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO416K=seq.filter(k=>k.side==="H").map(k=>k.hero?"*EROE*":k.kicker);
       soDoneRef.current=false;
       setSoState({seq,won,step:-2,hs:0,as:0,cur:null,done:false});
       setSoFx(null);

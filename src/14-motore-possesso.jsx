@@ -244,6 +244,8 @@ function rigoristaEroe257(context){return /^(national|nationsCup|euroMondiale|tr
 /* -> {eroe:true} oppure {eroe:false,i,nome} (nome intero della rosa) oppure null (rosso o dati mancanti) */
 function rigorista257(player,context,xi){if(no257()||!player)return null;
   if(rigoristaEroe257(context))return {eroe:true,nome:player.name||""};
+  {const G=(typeof gerarchia416==="function")?gerarchia416(player,context,xi):null;/* [PO-416] la gerarchia: primo e secondo rigorista */
+   if(G){const a=voce416(G.rig[0],player),b=voce416(G.rig[1],player);return Object.assign(a,{g416:true,sec:b});}}
   try{const pr=(typeof premiMotore238==="function")?premiMotore238(player,context):null;if(pr&&pr.rig)return {eroe:true,nome:player.name||""};}catch(_e){}
   const k=rigoristaXI257(xi);return k>=0?{eroe:false,i:k,nome:String(xi[k].name||"")}:null;}
 if(typeof window!=='undefined')window.__CPM_RIG257={rigorista:rigorista257,xi:rigoristaXI257,att:attitudine257};
@@ -260,9 +262,50 @@ function punizionistaXI(xi){let best=-1,bs=-1e9;(xi||[]).slice(0,10).forEach((p,
 /* -> {eroe:true} oppure {eroe:false,i,nome} oppure null (rosso o dati mancanti: torna la regola di prima, l'eroe dal limite) */
 function punizionista(player,context,xi){if(noPun()||!player)return null;
   if(rigoristaEroe257(context))return {eroe:true,nome:player.name||""};
+  {const G=(typeof gerarchia416==="function")?gerarchia416(player,context,xi):null;/* [PO-416] il battitore delle punizioni dalla gerarchia */
+   if(G){const a=voce416(G.pun[0],player),b=voce416(G.pun[1],player);return Object.assign(a,{g416:true,sec:b});}}
   try{const pr=(typeof premiMotore238==="function")?premiMotore238(player,context):null;if(pr&&pr.piaz)return {eroe:true,nome:player.name||""};}catch(_e){}
   const k=punizionistaXI(xi);return k>=0?{eroe:false,i:k,nome:String(xi[k].name||"")}:null;}
 if(typeof window!=='undefined')window.__CPM_PUN={punizionista,xi:punizionistaXI,att:attitudinePun};
+/* [PO-416, idea approvata da Antonio 21/12 09:01 sul questionario: «Sì, falla» — rosso window.__CPM_NO_G416] LA GERARCHIA DEI TIRATORI.
+   Nel club il rigorista e il punizionista non sono piu' «un compagno, oppure tu col patto»: c'e' una GERARCHIA (primo e secondo rigorista,
+   battitore delle punizioni) che si vede nella scheda Club e che la partita segue. L'eroe ci sta dentro come un compagno qualsiasi e la
+   SCALA con le prestazioni: il suo punteggio viene dal tiro (dalla tecnica per le punizioni), dalla mentalita', dalla media voto delle
+   ultime 8 partite, dalla fiducia del mister e dalla forma. Quando e' primo, tira lui (come col premio del patto, che resta e lo mette
+   primo comunque). I compagni hanno lo stesso punteggio di prima (giro 257 / giro PUN: attaccante +10, attitudine fissa dal nome 0..4),
+   quindi il primo compagno NON cambia: cambia solo dove sta l'eroe. A parita' resta davanti il compagno (il posto si toglie a chi ce l'ha).
+   Scala tarata sui numeri del gioco (guardiano rigoristi-416, 252 club): compagni attaccanti 10..14; l'eroe appena arrivato (tiro 60-74)
+   sta intorno a 4-7, un buon titolare (tiro 84, voti 7,1) intorno a 11, un campione (tiro 90, voti 7,5) a 14-15. Nessun campo nel salvataggio: tutto si ricava dal giocatore. In Nazionale e nel provino nulla cambia. */
+function no416(){return typeof window!=='undefined'&&!!window.__CPM_NO_G416;}
+function prestazioni416(p){try{const mh=(p&&Array.isArray(p.matchHistory))?p.matchHistory:[];const v=[];
+  for(let k=mh.length-1;k>=0&&v.length<8;k--){const m=mh[k];if(m&&typeof m.rating==="number"&&isFinite(m.rating))v.push(m.rating);}
+  const med=v.length?v.reduce((a,b)=>a+b,0)/v.length:null;
+  const voto=med==null?0:Math.max(-2,Math.min(3.5,(med-6.6)*2.5))*Math.min(1,v.length/3);/* chi ha giocato poco pesa poco */
+  const fid=Math.max(-1,Math.min(1,(((p&&p.coachTrust!=null)?+p.coachTrust:60)-60)*0.04));
+  const forma=Math.max(-0.6,Math.min(0.6,(((p&&p.form!=null)?+p.form:70)-70)*0.03));
+  return {voto,fid,forma,media:med,n:v.length,tot:voto+fid+forma};}catch(_e){return {voto:0,fid:0,forma:0,media:null,n:0,tot:0};}}
+function punteggiEroe416(p){const st=(p&&p.stats)||{};const n=(k,d)=>{const x=+st[k];return isFinite(x)?x:d;};
+  const pr=prestazioni416(p);const ruolo=/difens|terzin|centrale|portiere/i.test(String((p&&p.position)||""))?-3:0;
+  return {rig:2+(n("tiro",60)-50)*0.17+(n("mentalità",60)-50)*0.06+pr.tot+ruolo,
+          pun:2.5+(n("tecnica",60)-50)*0.12+(n("tiro",60)-50)*0.06+pr.tot+ruolo,pr};}
+/* -> null (rosso, Nazionale/provino, dati mancanti) oppure {rig:[...],pun:[...],eroeRig,eroePun,gapRig,gapPun,patto:{rig,piaz}}
+   ogni voce {eroe,i,nome,sc}; eroeRig/eroePun = posto dell'eroe (1 = primo); gap = punti che mancano all'eroe per il primo posto */
+function gerarchia416(player,context,xi){if(no416()||!player||rigoristaEroe257(context))return null;
+  try{const E=punteggiEroe416(player);let pt=null;try{pt=(typeof premiMotore238==="function")?premiMotore238(player,context):null;}catch(_e){}
+    const lista=(kind)=>{const L=[];(xi||[]).slice(0,10).forEach((q,i)=>{if(!q||!q.name||q.name===player.name)return;const r=String(q.role||"");if(/portiere|^(GK|POR)$/i.test(r))return;
+        const sc=kind==="rig"?((/trequartista|ala|centravanti|attaccante|punta|^ATT?$/i.test(r)?10:0)+attitudine257(q.name)):((/difensore|terzino|centrale|^DF$/i.test(r)?0:10)+attitudinePun(q.name));
+        L.push({eroe:false,i,nome:String(q.name),sc});});
+      if(!L.length)return null;
+      const forz=kind==="rig"?!!(pt&&pt.rig):!!(pt&&pt.piaz);
+      L.sort((a,b)=>b.sc-a.sc||a.i-b.i);
+      const e={eroe:true,i:10,nome:player.name||"",sc:E[kind],patto:forz};
+      let k=forz?0:L.findIndex(q=>e.sc>q.sc);if(k<0)k=L.length;L.splice(k,0,e);return L;};
+    const rig=lista("rig"),pun=lista("pun");if(!rig||!pun)return null;
+    const pos=(L)=>L.findIndex(q=>q.eroe)+1;const gap=(L)=>{const a=L.find(q=>!q.eroe);const e=L.find(q=>q.eroe);return (L[0].eroe||!a)?0:Math.max(0,a.sc-e.sc);};
+    return {rig,pun,eroeRig:pos(rig),eroePun:pos(pun),gapRig:gap(rig),gapPun:gap(pun),eroe:E,patto:{rig:!!(pt&&pt.rig),piaz:!!(pt&&pt.piaz)}};}catch(_e){return null;}}
+/* voce della gerarchia -> forma che usano rigorista257/punizionista e il live */
+function voce416(v,player){return v?(v.eroe?{eroe:true,nome:player.name||""}:{eroe:false,i:v.i,nome:v.nome}):null;}
+if(typeof window!=='undefined')window.__CPM_G416={gerarchia:gerarchia416,eroe:punteggiEroe416,prestazioni:prestazioni416};
 /* [giro 343 PO-611 — rosso __CPM_NO_G343] LA PUNIZIONE SI BATTE FUORI DALL'AREA. PO (foto 200-punizione-in-area): «punizione in area!».
    L'area DISEGNATA dal 3D (src/12: linea di porta 48,6, profondita' 16,5, mezza larghezza 20,16 di mondo) in unita' di gioco e'
    avanzamento >= 82,1 e |y-50| <= 29,65; la regola del rigore del motore (fallo()) e' piu' stretta: avanzamento >= 84 e |y-50| <= 20.
@@ -377,6 +420,13 @@ function creaMotorePossesso(cfg){
     if(!D){let bs=-1e9;for(const q of g){if(!q||!mio(q,l)||q.gk||q.eroe||!attivo(q))continue;const sc=(q.rl==="DF"?0:10)+attitudinePun(q.name);if(sc>bs){bs=sc;D=q;}}}
     return D||null;};
   const _des257=(q)=>!!(_R257&&!_R257.eroe&&q.i===(_R257.i|0)&&String(q.name||"")===String(_R257.cog||""));
+  /* [PO-416 — rosso window.__CPM_NO_G416] la GERARCHIA dei rigoristi: col primo fuori dal campo (cambio, espulsione) tira il SECONDO, che
+     puo' essere l'eroe; con l'eroe primo in gerarchia (g416) tira l'eroe se e' in campo, come col premio del patto. Solo la squadra dell'eroe;
+     nessun sorteggio in piu' (il rnd del 249 si consuma comunque). */
+  const _g416m=()=>!!(_R257&&_R257.g416)&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G416);
+  const _sec416=(q)=>{if(!_g416m()||!_R257.sec)return false;const s2=_R257.sec;return s2.eroe?!!q.eroe:(!q.eroe&&q.i===(s2.i|0)&&String(q.name||"")===String(s2.cog||""));};
+  const _eroePrimo416=()=>_g416m()&&!!_R257.eroe;
+  const _P416=()=>!!(_P_PUN&&_P_PUN.g416&&_P_PUN.eroe)&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G416);/* l'eroe primo nelle punizioni */
   const _pr238=(k)=>!!(cfg.eroe&&cfg.eroe.premi&&cfg.eroe.premi[k])&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G238);
   const BONUS_EROE=(()=>{const e=cfg.eroe||{};if(e.fiducia==null&&e.forma==null)return 2;const fi=clamp(+(e.fiducia!=null?e.fiducia:60),0,100),fo=clamp(+(e.forma!=null?e.forma:70),0,100);return clamp(2+5*(fi-50)/50+3*(fo-60)/40,-2,9);})();
   /* [7.999.130 PO-202, decisione PO 04/10 «alzare il tetto a 99»] Il tetto a 95 rendeva identici in campo tutti i club fra 95 e 99
@@ -583,9 +633,9 @@ function creaMotorePossesso(cfg){
        di palla ferma non erano rimesse ma punizioni. Vicino all'area (avanzamento >= 70) restano due tick. */
     const _advF=(kind==="foul")?(lato===HOME?clamp(x,0,100):100-clamp(x,0,100)):0;
     const tot=kind==="corner"?3:kind==="pen"?3:(kind==="throw"||kind==="goal_kick")?1:(kind==="foul"&&_advF<70)?1:2;S.fermo={kind,lato,x:clamp(x,0,100),y:clamp(y,0,100),t:0,tot,batt:null};S.cond=null;
-    {let B=null;if(kind==="goal_kick")B=portiereDi(lato);else if(kind==="pen"){let bs=-1e9;const _c249=_senzaEroe257(lato);/* solo la squadra dell'eroe: gli avversari scelgono come prima */for(const q of g){if(!mio(q,lato)||q.gk)continue;const _r=rnd()*4;/* [giro 249] il sorteggio si consuma comunque: stesso flusso di sorteggi in entrambi i bracci */const sc=_c249?((q.eroe?-1000:0)+(attivo(q)?0:-500)/* in campo: un espulso non calcia */+(q.rl==="AT"?10:0)+_att249(q)+(_des257(q)?50:0)/* [giro 257] il rigorista segnato nella Rosa */):(q.rl==="AT"?10:0)+(q.eroe?6+(_pr238("rig")?100:0):0)+_r;if(sc>bs){bs=sc;B=q;}}if(_c249&&B&&!B.eroe)S.conta.rig249=(S.conta.rig249|0)+1;}else{const T=piuVicino(S.fermo.x,S.fermo.y,lato,{noGk:true});B=T?T.p:null;
+    {let B=null;if(kind==="goal_kick")B=portiereDi(lato);else if(kind==="pen"){let bs=-1e9;const _c249=_senzaEroe257(lato)||(_eroePrimo416()&&lato===HOME&&_g249());/* solo la squadra dell'eroe: gli avversari scelgono come prima */for(const q of g){if(!mio(q,lato)||q.gk)continue;const _r=rnd()*4;/* [giro 249] il sorteggio si consuma comunque: stesso flusso di sorteggi in entrambi i bracci */const sc=_c249?((q.eroe?(_eroePrimo416()?60:_sec416(q)?25:-1000):(_sec416(q)?25:0))/* [PO-416] primo (60, o il +50 del compagno designato) e secondo (25: sopra ogni altro, 10+4 al massimo, sotto il primo) */+(attivo(q)?0:-500)/* in campo: un espulso non calcia */+(q.rl==="AT"?10:0)+_att249(q)+(_des257(q)?50:0)/* [giro 257] il rigorista segnato nella Rosa */):(q.rl==="AT"?10:0)+(q.eroe?6+(_pr238("rig")?100:0):0)+_r;if(sc>bs){bs=sc;B=q;}}if(_c249&&B&&!B.eroe)S.conta.rig249=(S.conta.rig249|0)+1;}else{const T=piuVicino(S.fermo.x,S.fermo.y,lato,{noGk:true});B=T?T.p:null;
         if(kind==="foul"){const _dP=_battPun(S.fermo.x,S.fermo.y,lato);if(_dP)B=_dP;}/* [giro PUN] il punizionista va sul punto: il tempo per arrivarci lo da' il 7.938 qui sotto */
-        if(kind==="foul"&&advDi(S.fermo.x,lato)>=70&&_pr238("piaz")&&mio(g[HERO],lato)&&eroeAttivo)B=g[HERO];}S.fermo.batt=B?B.i:null;/* [giro 238 PO-496] il battitore designato dal patto (nessun sorteggio in piu': il numero e il seme dei piazzati non cambiano) */
+        if(kind==="foul"&&advDi(S.fermo.x,lato)>=70&&(_pr238("piaz")||_P416())&&mio(g[HERO],lato)&&eroeAttivo)B=g[HERO];/* [PO-416] anche l'eroe primo nella gerarchia delle punizioni */}S.fermo.batt=B?B.i:null;/* [giro 238 PO-496] il battitore designato dal patto (nessun sorteggio in piu': il numero e il seme dei piazzati non cambiano) */
       /* [7.938] e se il battitore e' lontano, gli si da' il TEMPO di arrivarci invece di teletrasportarlo:
          un battito copre al massimo 11 unita'. Nel calcio vero e' cosi' — una punizione a meta' campo si
          batte piu' tardi di una sulla trequarti, perche' qualcuno ci deve andare. */
@@ -1353,7 +1403,7 @@ function creaMotorePossesso(cfg){
     if(f.kind==="throw"){const T=(B0&&attivo(B0))?{p:B0}:piuVicino(f.x,f.y,l,{noGk:true});if(!T){libero(f.x,f.y);return;}T.p.x=f.x;T.p.y=clamp(f.y,2,98);S.fermo=null;const R=scegliRicevente(T.p,{})||(piuVicino(f.x,f.y,l,{noGk:true,escl:T.p.i})||{}).p;ev("battuta",{kind:"throw",chi:chi(T.p)});if(R){S.palla.x=f.x;S.palla.y=f.y;passa(T.p,R,{sicuro:true,kind:"corto"});}else tenuta(T.p,null);return;}
     if(f.kind==="goal_kick"){const gk=portiereDi(l);gk.x=f.x;gk.y=f.y;S.fermo=null;ev("battuta",{kind:"goal_kick",chi:chi(gk)});S.palla.x=f.x;S.palla.y=f.y;const R=scegliRicevente(gk,{});if(R)passa(gk,R,{sicuro:true,kind:hyp(R.x,R.y,gk.x,gk.y)>26?"lancio":"corto"});else tenuta(gk,null);return;}
     if(f.kind==="corner"){const T=(B0&&attivo(B0))?{p:B0}:piuVicino(f.x,f.y,l,{noGk:true});if(!T){libero(f.x,f.y);return;}T.p.x=f.x;T.p.y=f.y;S.fermo=null;S.palla.x=f.x;S.palla.y=f.y;let R=null,bs=-1e9;for(const q of g){if(!mio(q,l)||q.i===T.p.i||q.gk)continue;const sc=advDi(q.x,l)-Math.abs(q.y-50)*0.5+(q.eroe?3:0)+_bonusCross26(q,l)+rnd()*5;if(sc>bs){bs=sc;R=q;}}ev("battuta",{kind:"corner",chi:chi(T.p)});cross(T.p,R,{corner:true});return;}
-    if(f.kind==="pen"){const T=(B0&&attivo(B0))?B0:null;if(!T){libero(f.x,f.y);return;}if(T.eroe&&S.noPiaz94!=null&&(S.min|0)<S.noPiaz94&&!(typeof window!=="undefined"&&window&&window.__CPM_NO_C3D2)){S.fermo=null;const K94=portiereDi(altro(l));if(K94){S.palla.x=K94.x;S.palla.y=K94.y;tenuta(K94,null);}return;}/* [giro 94 D2] niente secondo rigore dell'eroe dopo quello giocato in scena */if(_piaz27(f,T,"rigore"))return;if(T.eroe&&_g154()){const _c154=piuVicino(f.x,f.y,l,{noGk:true,escl:T.i});if(_c154){S.conta.g154=(S.conta.g154|0)+1;return _rig154(f,_c154.p,l);}}/* [giro 154] fuori scena il rigore lo batte un compagno */T.x=f.x-dirDi(l)*1.5;T.y=f.y;S.fermo=null;S.palla.x=f.x;S.palla.y=f.y;ev("battuta",{kind:"pen",chi:chi(T)});tira(T,{intent:"penalty"});return;}
+    if(f.kind==="pen"){const T=(B0&&attivo(B0))?B0:null;if(!T){libero(f.x,f.y);return;}if(T.eroe&&S.noPiaz94!=null&&(S.min|0)<S.noPiaz94&&!(typeof window!=="undefined"&&window&&window.__CPM_NO_C3D2)){S.fermo=null;const K94=portiereDi(altro(l));if(K94){S.palla.x=K94.x;S.palla.y=K94.y;tenuta(K94,null);}return;}/* [giro 94 D2] niente secondo rigore dell'eroe dopo quello giocato in scena */if(_piaz27(f,T,"rigore"))return;if(T.eroe&&_g154()){const _s416=(_g416m()&&_R257.sec&&!_R257.sec.eroe)?g.find(q=>_sec416(q)&&mio(q,l)&&attivo(q)&&!q.gk):null;/* [PO-416] fuori scena tira il SECONDO della gerarchia, non il piu' vicino */const _c154=_s416?{p:_s416}:piuVicino(f.x,f.y,l,{noGk:true,escl:T.i});if(_c154){S.conta.g154=(S.conta.g154|0)+1;return _rig154(f,_c154.p,l);}}/* [giro 154] fuori scena il rigore lo batte un compagno */T.x=f.x-dirDi(l)*1.5;T.y=f.y;S.fermo=null;S.palla.x=f.x;S.palla.y=f.y;ev("battuta",{kind:"pen",chi:chi(T)});tira(T,{intent:"penalty"});return;}
     /* punizione */
     const _tir27=advDi(f.x,l)>=78&&Math.abs(f.y-50)<=18;const _dPun=_battPun(f.x,f.y,l);if(_dPun)S.conta.pun=(S.conta.pun|0)+1;/* [giro PUN] senza il premio la punizione vicino all'area la batte il punizionista */const _H27=_tir27&&!_dPun&&S.richieste.piazzati&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_PIAZ27)?g.find(q=>q.eroe&&q.team===l&&attivo(q)):null;/* [7.999.27] dal limite, tirabile: la batte l'eroe */
     const T=(_dPun?{p:_dPun}:null)||(_H27?{p:_H27}:null)||((B0&&attivo(B0))?{p:B0}:piuVicino(f.x,f.y,l,{noGk:true}));if(!T){libero(f.x,f.y);return;}if(_tir27&&_piaz27(f,T.p,"punizione"))return;if(_tir27&&T.p.eroe&&_g154()){const _c154=piuVicino(f.x,f.y,l,{noGk:true,escl:T.p.i});if(_c154){S.conta.g154=(S.conta.g154|0)+1;T.p=_c154.p;}}/* [giro 154] fuori scena la punizione dal limite la batte un compagno */T.p.x=f.x-dirDi(l)*1.2;T.p.y=f.y;S.fermo=null;S.palla.x=f.x;S.palla.y=f.y;

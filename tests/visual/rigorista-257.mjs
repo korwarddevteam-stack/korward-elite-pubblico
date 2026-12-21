@@ -41,7 +41,9 @@ const gioca = (nome, env) => new Promise((fine) => { const f = `${OUT}/rigorista
   const p = spawn('node', ['sonda-rigore-139.mjs'], { env: { ...process.env, CPM_NOMI: 'r257-c2', CPM_SEMI: '12', CPM_PROD: '1', CPM_SENZA_PREMIO: '1', CPM_PROVOCA: '30', CPM_OUT: f, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; p.stdout.on('data', d => { log += d; }); p.stderr.on('data', d => { log += d; });
   p.on('close', () => { let J = null; try { J = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) {} fine({ nome, J, log }); }); });
-const pC2 = Promise.all([gioca('verde', {}), gioca('rosso', { CPM_ROSSO257: '1' })]);
+/* [PO-416] l'eroe del salvataggio S12 (ovr 93) e' PRIMO nella gerarchia dei tiratori e il rigore lo calcia lui (lo giudica rigoristi-416, parte C):
+   qui si giudica la regola del 257 senza gerarchia, quindi CPM_NO416 in entrambi i bracci. */
+const pC2 = Promise.all([gioca('verde', { CPM_NO416: '1' }), gioca('rosso', { CPM_ROSSO257: '1', CPM_NO416: '1' })]);
 
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 
