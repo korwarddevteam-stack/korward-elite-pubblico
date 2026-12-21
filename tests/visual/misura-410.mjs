@@ -39,7 +39,7 @@ export async function misura410(b, port, sc, dz, flag, foto) {
     /* contatto: primo fotogramma con l'arco vivo e il pallone sul piano del portiere */
     let iA = G.findIndex(f => f.arcT > 0.01); if (iA < 0) { o.err = 'arco mai partito'; return o; }
     if (G[iA].bx >= G[iA].gx - 0.25) { o.err = 'il pallone parte gia\' sul piano del portiere (portiere uscito)'; return o; }
-    let iC = -1; for (let i = iA; i < G.length; i++) { const f = G[i]; if (f.bx >= f.gx - 0.25) { iC = i; break; } if (i > iA + 1 && Math.abs(f.arcT - G[i - 1].arcT) < 1e-3) { iC = i - 1; o.cFine = 1; break; } }
+    let iC = -1; for (let i = iA; i < G.length; i++) { const f = G[i]; if (f.bx >= f.gx - 0.25) { iC = i; break; } if (i > iA + 1 && Math.abs(f.arcT - G[i - 1].arcT) < 1e-3 && (window410fermo(f, G[i - 1]) || process.env.CPM_NO_M1124)) { iC = i - 1; o.cFine = 1; break; } }
     if (iC < 0) { o.err = 'contatto non trovato'; return o; }
     const C = G[iC]; o.arcD = C.arcD; o.tC = C.arcT;
     const iS = G.findIndex((f, i) => i >= iA - 30 && f.cur === 'dive' && f.ct != null && f.ct >= 0.8);
@@ -54,6 +54,10 @@ export async function misura410(b, port, sc, dz, flag, foto) {
   } catch (e) { try { await page.close(); } catch (_e) {} o.err = 'errore: ' + String(e.message || e).slice(0, 120); }
   return o;
 }
+/* [giro 1124] fine arco = arcT fermo E pallone fermo. Il registro arrotonda arcT a 2 decimali: su un fotogramma breve col rallentatore
+   d'esito (1/60 x 0,28 = 0,005 s) arcT non cambia ma il pallone si muove, e sul runner conteso questo dava un falso «contatto a fine
+   arco» a 0,09 s (pallone a 2,9 u dal portiere). Rosso dello strumento: CPM_NO_M1124=1. */
+function window410fermo(a, b) { return Math.abs(a.bx - b.bx) < 0.05 && Math.abs(a.bz - b.bz) < 0.05 && Math.abs((a.by || 0) - (b.by || 0)) < 0.05; }
 export const riga410 = o => o.err ? `gi${o.sc.gi} a${o.sc.ai} dz ${o.dz}: NON MISURATO (${o.err}) gesto ${o.act}` :
   `gi${o.sc.gi} a${o.sc.ai} dz ${o.dz}: lato stimato ${o.lat} · tipo ${o.t} testo-tuffo ${o.tt} · gesto armato ${o.act} (clip ${o.gesti || '-'}) · contatto a ${o.tC}/${o.arcD} s d'arco${o.cFine ? ' (fine arco)' : ''} · stacco ${o.tS} · terra ${o.tL} · anticipo stacco→contatto ${o.anticipo} s · al contatto clip ${o.ctC} ${o.ctT} pallone a quota ${o.by}${o.terra ? ' A TERRA' : ''} · pallone a ${o.bzgz} u di lato dal corpo procedurale, a ${o.vis} dal BACINO VISIBILE (quota ${o.vy}, clip ${o.cn}, spinta propria della clip ${o.rm}) · minimo pallone-bacino visibile fino al contatto ${o.minVis} · corpo spostato ${o.spost} u`;
 if (import.meta.url === `file://${process.argv[1]}`) {
