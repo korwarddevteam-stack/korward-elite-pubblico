@@ -12379,7 +12379,7 @@ const getThisWeekMatchday=()=>{
               const titolari=roster.slice(0,11).sort((a,b)=>((_ord49[_roleCat(_campo49(a).r)[0]]??4)-(_ord49[_roleCat(_campo49(b).r)[0]]??4))||((a.jerseyNum||0)-(b.jerseyNum||0)));
               const panchina=roster.slice(11);
               const _rig257=(typeof rigorista257==="function")?rigorista257(player,"career",roster.slice(0,11)):null;/* [giro 257 PO-496 seguito, decisione PO 17/11 «Sì, segnato nella Rosa» — rosso window.__CPM_NO_G257] il rigorista del club (o l'eroe col premio): stessa regola della partita */
-              const _pun=(typeof punizionista==="function")?punizionista(player,"career",roster.slice(0,11)):null;/* [giro PUN — rosso window.__CPM_NO_GPUN] il punizionista: stessa regola della partita */
+              const _pun=(typeof punizionista==="function")?punizionista(player,"career",roster.slice(0,11)):null;const _G416=(typeof gerarchia416==="function")?gerarchia416(player,"career",roster.slice(0,11)):null;/* [PO-416] la gerarchia dei tiratori *//* [giro PUN — rosso window.__CPM_NO_GPUN] il punizionista: stessa regola della partita */
               const _fa299=fascia299(player,roster);/* [giro 299 PO-563] capitano e vice della rosa mostrata */
               const renderRow=(pl,i,offset=0)=>{
                 const isMe=pl.name===(player.name||"");
@@ -12403,7 +12403,24 @@ const getThisWeekMatchday=()=>{
               return(
               <Fisarmonica id="club-rosa" titolo="Rosa" quante={roster.length}>
                 <Card style={{padding:"7px 12px"}}>
-                  {(_rig257||_pun)&&(()=>{const _me=player.name||"";const _chi=t=>t?(t.nome===_me?"Tu":t.nome):"—";const _tuoi=(_rig257&&_rig257.nome===_me)&&(_pun&&_pun.nome===_me);
+                  {_G416&&(()=>{/* [PO-416 — rosso window.__CPM_NO_G416] LA GERARCHIA DEI TIRATORI: primo e secondo rigorista, battitore delle punizioni, e dove sta l'eroe */
+                    const _me=player.name||"";const _nm=v=>v?(v.eroe?"Tu":v.nome):"—";const _st=v=>({fontWeight:v&&v.eroe?FW.black:FW.bold,color:v&&v.eroe?TH.brandText:TH.text});
+                    const _q2=g=>g<1.5?"ci sei quasi":g<4?"serve ancora un passo":"la strada è lunga";
+                    const _testo=(()=>{const G=_G416,a=G.eroeRig===1,b=G.eroePun===1;let t;
+                      if(a&&b)t="Rigori e punizioni li calci tu.";else if(a)t="I rigori li calci tu. Nelle punizioni sei "+G.eroePun+"°: "+_q2(G.gapPun)+".";
+                      else if(b)t="Le punizioni le calci tu. Nei rigori sei "+G.eroeRig+"°: "+_q2(G.gapRig)+".";
+                      else t="Nei rigori sei "+G.eroeRig+"°: "+_q2(G.gapRig)+". Nelle punizioni sei "+G.eroePun+"°.";
+                      if(G.patto.rig||G.patto.piaz)t+=" Il patto col mister ti tiene davanti.";else if(!(a&&b))t+=" Si sale con tiro, voti e fiducia del mister.";return t;})();
+                    const r1=_G416.rig[0],r2=_G416.rig[1],p1=_G416.pun[0];
+                    return <div data-cpm="tiratori" data-g416="1" data-eroe-rig={_G416.eroeRig} data-eroe-pun={_G416.eroePun} style={{display:"flex",flexDirection:"column",gap:3,padding:"6px 8px",marginTop:2,marginBottom:8,borderRadius:RAD.sm,background:TH.surface2}}>
+                      <div style={{fontSize:FS.caption,color:TH.brandText,fontWeight:700,textTransform:"uppercase",letterSpacing:1}}>Tiratori</div>
+                      <div style={{display:"flex",alignItems:"center",gap:6,fontSize:FS.small,color:TH.text,minWidth:0}}><SegnoR257 dc="tiratori-r"/><span style={{color:TH.muted,flexShrink:0}}>Rigori</span>
+                        <span style={{color:TH.faint,fontSize:FS.caption,flexShrink:0}}>1°</span><span data-cpm="tiratore-rigori" style={{minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",..._st(r1)}}>{_nm(r1)}</span>
+                        <span style={{color:TH.faint,fontSize:FS.caption,flexShrink:0}}>2°</span><span data-cpm="tiratore-rigori-2" style={{flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",fontSize:FS.caption,fontWeight:r2&&r2.eroe?FW.black:FW.regular,color:r2&&r2.eroe?TH.brandText:TH.muted}}>{_nm(r2)}</span></div>
+                      <div style={{display:"flex",alignItems:"center",gap:6,fontSize:FS.small,color:TH.text,minWidth:0}}><SegnoPun dc="tiratori-pu"/><span style={{color:TH.muted,flexShrink:0}}>Punizioni</span><span data-cpm="tiratore-punizioni" style={{flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",..._st(p1)}}>{_nm(p1)}</span></div>
+                      <div data-cpm="tiratori-eroe416" style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.35}}>{_testo}</div>
+                    </div>;})()}
+                  {!_G416&&(_rig257||_pun)&&(()=>{const _me=player.name||"";const _chi=t=>t?(t.nome===_me?"Tu":t.nome):"—";const _tuoi=(_rig257&&_rig257.nome===_me)&&(_pun&&_pun.nome===_me);
                     return <div data-cpm="tiratori" style={{display:"flex",flexDirection:"column",gap:3,padding:"6px 8px",marginTop:2,marginBottom:8,borderRadius:RAD.sm,background:TH.surface2}}>
                       <div style={{fontSize:FS.caption,color:TH.brandText,fontWeight:700,textTransform:"uppercase",letterSpacing:1}}>Tiratori</div>
                       <div style={{display:"flex",alignItems:"center",gap:6,fontSize:FS.small,color:TH.text,minWidth:0}}><SegnoR257 dc="tiratori-r"/><span style={{color:TH.muted}}>Rigori</span><span data-cpm="tiratore-rigori" style={{flex:1,minWidth:0,fontWeight:FW.bold,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{_chi(_rig257)}</span></div>
