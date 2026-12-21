@@ -7469,6 +7469,25 @@ const FRASI434=["Il mister me l'ha detto stamattina. Da oggi questa la porti tu:
 function _g434s(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G434);}catch(_e){return true;}}
 function datiFascia434(player,ex,exNum){const io=String((player&&player.name)||"");const h=Math.abs(hashStr(io+"|434|"+((player&&player.season)||1)+"|"+String(ex||"")));
   return {f434:true,capNome:ex||null,capNum:exNum!=null?exNum:null,capRuolo:"Il capitano",frase:FRASI434[h%FRASI434.length],club:String((player&&player.club&&(player.club.n||player.club.name))||""),seme:h};}
+function _gSF3(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_GSF3);}catch(_e){return true;}}
+/* [scene fuori partita · pezzo SF3, Antonio 21/12 «credibilita' delle scene 3D» · 16/12 «occhio alle mani … migliora tutto cio' che e' migliorabile»]
+   BRACCIA A RIPOSO. La clip «idle» del pacchetto dei corpi tiene il braccio a 25-33 gradi dalla verticale (misurato sul mister a bordo campo e
+   nello spogliatoio): una posa ad A da manichino. Una persona in piedi ferma tiene il braccio a 8-14 gradi (i presentatori del gioco: 6-12).
+   Dopo il mixer e PRIMA di _spalle146, il braccio che pende (fra TARGET e 45 gradi) ruota verso la verticale fino a TARGET; fra 45 e 60 gradi
+   la correzione sfuma a zero, sopra 60 (applauso, braccia alzate, gesti) non si tocca niente. Si scrive in assoluto sopra quello che il mixer ha
+   appena scritto (clip in corsa): nessun accumulo. Rosso __CPM_NO_GSF3. Ritorna gli angoli [prima,dopo] per lato (testimone). */
+const _SF3={v:null,w:null,q:null,qp:null,qd:null,ax:null,giu:null};
+function braccia_SF3(av,target){if(!_gSF3()||!av||typeof THREE==='undefined')return null;const T=THREE;const S=_SF3;if(!S.v){S.v=new T.Vector3();S.w=new T.Vector3();S.q=new T.Quaternion();S.qp=new T.Quaternion();S.qd=new T.Quaternion();S.ax=new T.Vector3();S.giu=new T.Vector3(0,-1,0);}
+  const B=(typeof _ossa23==='function')?_ossa23(av):null;if(!B)return null;const tg=(target==null?12:target)*Math.PI/180;const out=[];av.updateMatrixWorld(true);
+  for(const sd of ['l','r']){const ua=B['upperarm_'+sd],la=B['lowerarm_'+sd];if(!ua||!la||!ua.parent){out.push(null);continue;}
+    ua.getWorldPosition(S.v);la.getWorldPosition(S.w);S.w.sub(S.v);const L=S.w.length();if(!(L>1e-4)){out.push(null);continue;}S.w.multiplyScalar(1/L);
+    const a=Math.acos(Math.max(-1,Math.min(1,S.w.dot(S.giu))));const A=a*180/Math.PI;const k=A<=45?1:A>=60?0:(60-A)/15;const d=(a-tg)*k;
+    if(!(d>0.004)){out.push([+A.toFixed(0),+A.toFixed(0)]);continue;}
+    S.ax.crossVectors(S.w,S.giu);if(S.ax.lengthSq()<1e-8){out.push(null);continue;}S.ax.normalize();
+    S.qd.setFromAxisAngle(S.ax,d);ua.getWorldQuaternion(S.q);S.q.premultiply(S.qd);ua.parent.getWorldQuaternion(S.qp);S.qp.invert();ua.quaternion.copy(S.qp.multiply(S.q));ua.updateMatrixWorld(true);
+    out.push([+A.toFixed(0),+(A-d*180/Math.PI).toFixed(0)]);}
+  return out;}
+function _gSF2(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_GSF2);}catch(_e){return true;}}/* [scene fuori partita · pezzo SF2] il soffitto dello spogliatoio */
 function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[],mister=null,tipo="derby",onFine=null,dopo=null,festa=null,cap854=null,fascia=null}){
   const ref=React.useRef(null);const [beat,setBeat]=React.useState(0);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;
   const [scelta,setScelta]=React.useState(null);const sceltaRef=React.useRef(null);const D=(fascia&&fascia.f434&&_g434s())?fascia:_g879()?dopo:null;/* [PO-434] la fascia usa lo scheletro della scena 879 *//* [giro 879] la scena dopo la sconfitta pesante */const F=(!D&&_g882())?festa:null;const fotoRef=React.useRef(null);const [foto882,setFoto882]=React.useState(null);/* [giro 882] la festa dopo la vittoria in coppa o nel derby */
@@ -7525,8 +7544,21 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       const muro=(w,h,x,z,ry,m)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),m||mP);o.position.set(x,h/2,z);o.rotation.y=ry;scene.add(o);return o;};
       muro(12,3.1,0,-3.3,0);muro(8,3.1,-5.8,0,Math.PI/2);muro(8,3.1,5.8,0,-Math.PI/2);muro(12,3.1,0,3.6,Math.PI);
       const fascia=new T.Mesh(new T.BoxGeometry(12,0.5,0.04),new T.MeshStandardMaterial({color:new T.Color(homeHex),roughness:0.7}));fascia.position.set(0,2.75,-3.27);scene.add(fascia);/* la fascia del colore del club sopra gli armadietti */
-      const sof=new T.Mesh(new T.PlaneGeometry(12,8),mS);sof.rotation.x=Math.PI/2;sof.position.y=3.1;scene.add(sof);
+      /* [scene fuori partita · pezzo SF2, Antonio 21/12 «credibilita' delle scene 3D»] IL SOFFITTO. Era un piano grigio scuro (0x4a515c) che le
+         plafoniere, appese 25 cm sotto, non illuminavano: in foto un vuoto nero con una tavola chiara sospesa (la plafoniera). Ora controsoffitto a
+         pannelli da 60 cm, chiaro, con un minimo di luce propria (lo illuminerebbe la luce rimbalzata dal pavimento, che qui non c'e') e plafoniere
+         incassate con la cornice. Rosso __CPM_NO_GSF2 = soffitto di prima. Testimone __CPM_SOFSF2. */
+      const _sf2=_gSF2();
+      if(_sf2){const ts=tela(128,128,g=>{g.fillStyle="#c9ccd0";g.fillRect(0,0,128,128);g.fillStyle="#b9bdc2";for(let i=0;i<220;i++){g.fillRect((i*53)%128,(i*97)%128,2,2);}g.strokeStyle="#8d939b";g.lineWidth=4;g.strokeRect(0,0,128,128);});
+        ts.wrapS=ts.wrapT=T.RepeatWrapping;ts.repeat.set(20,13.33);ts.anisotropy=4;
+        const mS2=new T.MeshStandardMaterial({map:ts,roughness:0.95,emissive:new T.Color(0x3a3d42),emissiveIntensity:1});
+        const sof=new T.Mesh(new T.PlaneGeometry(12,8),mS2);sof.rotation.x=Math.PI/2;sof.position.y=3.1;scene.add(sof);
+        const mC=new T.MeshStandardMaterial({color:0xd9dcdf,roughness:0.6,metalness:0.2}),mL=new T.MeshBasicMaterial({color:0xfff6e6});
+        [-3.2,0,3.2].forEach(x=>{const c=new T.Mesh(new T.BoxGeometry(1.72,0.03,0.34),mC);c.position.set(x,3.085,-0.6);scene.add(c);const l=new T.Mesh(new T.BoxGeometry(1.6,0.02,0.24),mL);l.position.set(x,3.068,-0.6);scene.add(l);});
+        try{window.__CPM_SOFSF2={pannello:0.6,chiaro:true,cornici:3};}catch(_e){}}
+      else{const sof=new T.Mesh(new T.PlaneGeometry(12,8),mS);sof.rotation.x=Math.PI/2;sof.position.y=3.1;scene.add(sof);
       const mL=new T.MeshBasicMaterial({color:0xfff3dc});[-3.2,0,3.2].forEach(x=>{const l=new T.Mesh(new T.BoxGeometry(1.6,0.04,0.22),mL);l.position.set(x,3.07,-0.6);scene.add(l);});
+        try{window.__CPM_SOFSF2={pannello:0,chiaro:false,cornici:0};}catch(_e){}}
       /* la lavagna tattica e la porta verso il tunnel, sul muro davanti alla panca (lo sfondo del mister) */
       const lav=new T.Mesh(new T.PlaneGeometry(2.4,1.4),new T.MeshStandardMaterial({roughness:0.6,map:tela(480,280,g=>{g.fillStyle="#f4f5f2";g.fillRect(0,0,480,280);g.strokeStyle="#2e6b3a";g.lineWidth=4;g.strokeRect(20,20,440,240);g.beginPath();g.moveTo(240,20);g.lineTo(240,260);g.stroke();g.beginPath();g.arc(240,140,36,0,Math.PI*2);g.stroke();
         g.strokeRect(20,80,56,120);g.strokeRect(404,80,56,120);g.fillStyle="#1f4fbf";[[120,70],[120,210],[180,140],[300,100],[300,180],[360,140]].forEach(p=>{g.beginPath();g.arc(p[0],p[1],9,0,Math.PI*2);g.fill();});
@@ -8018,6 +8050,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         if(F){if(scF==='cerchio'||scF==='selfie')festaVar(s,dt);else festa882Fot(s,dt);}
         if(D&&S.cap){const a=S.cap.av,cx=S.cap.casa434?S.cap.casa434.x:-1.6,cz=S.cap.casa434?S.cap.casa434.z:0.6;if(G.capDeriva==null)G.capDeriva=0;G.capDeriva=Math.max(G.capDeriva,+Math.hypot(a.position.x-cx,a.position.z-cz).toFixed(2));a.position.x=cx;a.position.z=cz;/* [PO-434] dopo lo stacco il capitano uscente sta accanto a te */G.capQuota=Math.max(G.capQuota||0,+Math.abs(a.position.y).toFixed(3));}PARLA884();SGUARDO891();/* [giro 891] lo sguardo dopo le braccia *//* [giro 884] G.capQuota: quota del capitano (|y| dopo la suola del fotogramma prima), in tutti e due i bracci *//* [giro 879] il capitano resta sul suo punto anche se una clip porta la radice a spasso. Testimone G.capDeriva (prima del ritorno) */
         for(const u of uomini){if(u.chino){alza858(u);china(u);}terra(u);u.om.position.set(u.av.position.x,0.012,u.av.position.z+0.15);}
+        for(const u of uomini){try{if(u.cur&&/^idle(-sopra1026)?$/.test(u.cur.getClip().name)){const r=braccia_SF3(u.av,12);if(r&&u===S.mister)G.bracciaSF3=r;}}catch(_e){}}/* [SF3] braccia a riposo di chi sta in piedi fermo, prima della regola delle spalle */
         if(typeof _spalle146==='function'&&typeof _ossa23==='function')for(const u of uomini){try{if(_spalle146(_ossa23(u.av)))G.spalle++;}catch(_e){}}
         if(D&&D.f434)fascia434Dopo(s);/* [PO-434] la fascia sull'osso vero, dopo spalle e suola */
         if(F&&_g887())gav887Dopo(s,dt);if(F&&S.tel)telVar(s);/* [giro 887] il secchio fra le mani vere, dopo spalle e suola */
@@ -10440,6 +10473,7 @@ function BordoCampoStage876({club=null,coachName="mister"}){
       const k=Math.min(1,el/7),e=k*k*(3-2*k);cam.position.set(1.6-0.7*e,1.6-0.05*e,4.9-1.35*e);cam.lookAt(guarda);if(k>=1)stato.fine=true;
       if(corpo){for(const q in base)base[q].b.quaternion.copy(base[q].q);}/* invariante 261: collo e testa si riscrivono in assoluto a ogni fotogramma */
       if(mx)mx.update(dt);
+      if(corpo){try{const r=braccia_SF3(corpo,12);if(r)stato.bracciaSF3=r;}catch(_e){}}/* [SF3] braccia a riposo, prima della regola delle spalle */
       if(corpo&&typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(corpo));}catch(_e){}}
       if(corpo&&!SQ.off){try{/* [giro 992 · PO-1105] lo sguardo agli occhi del giocatore (la camera), di lato e in alto: _sguardo891 al posto della sola alzata di testa */
         if(!SQ.f){SQ.f=_sguardo891(corpo);if(!SQ.f)SQ.off=true;}
