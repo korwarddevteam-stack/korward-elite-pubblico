@@ -33,3 +33,11 @@ colori della divisa); `CPM_ROSSO=1` (niente bimbi) ROSSO 7/7; `CPM_ROSSO=L` ROSS
 ## Limiti
 - Maglia a tinta unita: il disegno della divisa (metà, righe, fasce) non c'è ancora sul bimbo; niente calzettoni. Prossimo pezzo.
 - Foto: project-files giri/giro1109/mascotte-prima-dopo.jpg (sopra prima, sotto dopo).
+
+## Pezzo b — disegno della divisa e calzettoni (`_divisa1109`, src/16)
+Il modello non ha trame dei vestiti: maglia e gambe ricevono una proiezione piana di fronte (x,y a riposo, cm) e una trama piccola
+disegnata dal kit (maglia 128x128 con meta'/righe/righe larghe/cerchi/fascia/maniche/banda verticale/banda; gamba 4x64 con
+calzettone fino a 38 cm, in reparto il pantalone del pigiama fino a 54 cm). Una trama e una geometria per kit e pelle, nella
+cache del modello (liberate con lui). Rosso `__CPM_NO_G1109D` (nel braccio L del guardiano). Prova G del guardiano: maglia bianca
+con trama che contiene colore e secondo colore della divisa, gamba con il colore dei calzettoni. Verde 7/7 (disegni visti: halves,
+solid), braccio L rosso su F e G; bimbo-1108 14/14, bimbi-1095-g verde. Foto giri/giro1109/mascotte-divisa.jpg e ospedale-pigiama.jpg.
