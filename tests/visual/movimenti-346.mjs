@@ -16,7 +16,11 @@ export async function banco({ rosso = false, stati = +(process.env.CPM_STATI || 
   const p = await b.newPage(); await installCdnRoutes(p);
   await p.addInitScript(([r, K]) => { if (r) window.__CPM_NO_G346B = 1; if (K) window.__CPM_K346 = K; }, [rosso, K]);
   let out = null;
-  try { await openMatch(p, port, { skipLoadAll: true, name: 'Giro346' }); await sleep(1500);
+  try { await openMatch(p, port, { skipLoadAll: true, name: 'Giro346' });
+    /* [giro 1089 · PO-1340 provv.] il motore del possesso nasce al primo battito di `playing` utile: sul banco di oggi dopo ~13 s,
+       non 1,5 (misurato con _p346). Si aspetta l'evento «motore nato», mai un tempo fisso; dopo 90 s resta «motore assente». */
+    await p.waitForFunction(() => { const M = window.__CPM_MOTORE_OBJ && window.__CPM_MOTORE_OBJ(); return !!(M && M.giocaScena); }, null, { timeout: 90000, polling: 500 }).catch(() => {});
+    await sleep(500);
     out = await p.evaluate(([stati, rep, liv, BR]) => { const M = window.__CPM_MOTORE_OBJ && window.__CPM_MOTORE_OBJ(); if (!M || !M.giocaScena) return { err: 'motore assente' };
       const st = { tiro: liv, tecnica: liv, passaggio: liv, dribbling: liv, 'velocità': liv, fisico: liv, 'mentalità': liv, posizionamento: liv };
       const casi = [];
