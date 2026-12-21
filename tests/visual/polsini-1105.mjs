@@ -30,15 +30,15 @@ const SCENE = {
 };
 const SCELTE = ['firma', 'bordocampo', 'infermeria', 'autografi'], MIN = 4; /* MIN corpi con entrambi i polsi misurati */
 const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser();
-async function braccio(rosso) { const denti = [], pe = [];
+async function braccio(rosso) { const denti = [], pe = [], morb = [];
   for (const nome of SCELTE) { const [comp, props] = SCENE[nome];
     const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page); page.on('pageerror', e => pe.push(nome + ': ' + String(e.message).slice(0, 140)));
-    await page.addInitScript(r => { window.__CPM_FIRMA1019 = 1; window.__CPM_INFERMERIA1018 = 1; window.__CPM_T1105 = 1; if (r) window.__CPM_NO_G1105 = 1; }, rosso);
+    await page.addInitScript(r => { window.__CPM_FIRMA1019 = 1; window.__CPM_INFERMERIA1018 = 1; window.__CPM_T1105 = 1; if (r === 1) window.__CPM_NO_G1105 = 1; if (r === 2) window.__CPM_NO_G1105B = 1; }, rosso);
     await page.goto(url, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
     await page.evaluate(([comp, props]) => { const O = THREE.WebGLRenderer; const N = function (o) { const r = new O(o); const R = r.render.bind(r); r.render = (s, cm) => { window.__S1105 = s; return R(s, cm); }; return r; }; N.prototype = O.prototype; THREE.WebGLRenderer = N;
       const C = window[comp] || eval(comp); document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(C, props)); }, [comp, props]);
     await sleep(9000);
-    const r = await page.evaluate(() => { const out = [], visti = new Set(); const S0 = window.__S1105; if (!S0) return out; const gt = ['getX', 'getY', 'getZ', 'getW'];
+    let r = await page.evaluate(() => { const out = [], visti = new Set(); const S0 = window.__S1105; if (!S0) return out; out.mb = [0, 0]; const gt = ['getX', 'getY', 'getZ', 'getW'];
       S0.traverse(m => { if (!m.isSkinnedMesh || !m.skeleton) return; const mats = Array.isArray(m.material) ? m.material : [m.material]; const T = mats.map(x => x && x.map && x.map.userData && x.map.userData.mano1105).find(Boolean); if (!T || visti.has(m.geometry.uuid + T.S)) return; visti.add(m.geometry.uuid + T.S);
         const G = m.geometry, uv = G.attributes.uv, si = G.attributes.skinIndex, sw = G.attributes.skinWeight, pos = G.attributes.position, ix = G.index, B = m.skeleton.bones, S = T.S, M = T.M;
         const ax = {}; ['l', 'r'].forEach(sd => { const iH = B.findIndex(x => x.name === 'hand_' + sd), iE = B.findIndex(x => x.name === 'lowerarm_' + sd); if (iH < 0 || iE < 0) return; const H = new THREE.Vector3().setFromMatrixPosition(m.skeleton.boneInverses[iH].clone().invert()), E = new THREE.Vector3().setFromMatrixPosition(m.skeleton.boneInverses[iE].clone().invert()); const L = H.distanceTo(E); ax[sd] = { H, L, u: H.clone().sub(E).divideScalar(L) }; });
@@ -49,18 +49,23 @@ async function braccio(rosso) { const denti = [], pe = [];
           const axx = uv.getX(a) * S, ayy = uv.getY(a) * S, bx = uv.getX(b2) * S, by = uv.getY(b2) * S, cx = uv.getX(c) * S, cy = uv.getY(c) * S, den = (by - cy) * (axx - cx) + (cx - bx) * (ayy - cy); if (Math.abs(den) < 1e-6) continue;
           for (let yy = Math.max(1, Math.floor(Math.min(ayy, by, cy))); yy <= Math.min(S - 2, Math.ceil(Math.max(ayy, by, cy))); yy++) for (let xx = Math.max(1, Math.floor(Math.min(axx, bx, cx))); xx <= Math.min(S - 2, Math.ceil(Math.max(axx, bx, cx))); xx++) {
             const X = xx + 0.5, Y = yy + 0.5, l1 = ((by - cy) * (X - cx) + (cx - bx) * (Y - cy)) / den, l2 = ((cy - ayy) * (X - cx) + (axx - cx) * (Y - cy)) / den, l3 = 1 - l1 - l2; if (l1 < 0 || l2 < 0 || l3 < 0) continue;
-            const q = yy * S + xx, k0 = M[q]; if (M[q - 1] === k0 && M[q + 1] === k0 && M[q - S] === k0 && M[q + S] === k0) continue; per[sd].push(l1 * tv[a] + l2 * tv[b2] + l3 * tv[c]); } }
-        per.forEach((p, sd) => { if (p.length < 20) return; p.sort((x, y) => x - y); const q = f => p[Math.floor(f * (p.length - 1))]; out.push({ lato: sd ? 'r' : 'l', d: q(0.9) - q(0.1) }); }); }); return out; });
+            const q = yy * S + xx, k0 = M[q]; if (M[q - 1] === k0 && M[q + 1] === k0 && M[q - S] === k0 && M[q + S] === k0) continue; out.mb[1]++; if (T.F && T.F[q]) out.mb[0]++; per[sd].push(l1 * tv[a] + l2 * tv[b2] + l3 * tv[c]); } }
+        per.forEach((p, sd) => { if (p.length < 20) return; p.sort((x, y) => x - y); const q = f => p[Math.floor(f * (p.length - 1))]; out.push({ lato: sd ? 'r' : 'l', d: q(0.9) - q(0.1) }); }); }); return { out, mb: out.mb || [0, 0] }; });
+    const mb = r.mb; morb.push({ scena: nome, q: mb[1] ? +(mb[0] / mb[1]).toFixed(3) : null }); { const r0 = r; r = r0.out; }
     { const L = r.filter(x => x.lato === 'l'), R2 = r.filter(x => x.lato === 'r'); /* le braccia sono due maglie separate: si appaiano per scena */ for (let k = 0; k < Math.min(L.length, R2.length); k++) denti.push({ scena: nome, l: +L[k].d.toFixed(3), r: +R2[k].d.toFixed(3), denti: +((L[k].d + R2[k].d) / 2).toFixed(3) }); } await ctx.close(); }
-  return { denti, pe }; }
+  return { denti, pe, morb }; }
 /* SOGLIE fissate DOPO la prima misura (lo dico): verde braccia 0,012 (sinistro) e 0,057 (destro), rosso 0,054 e 0,092. Per braccio i due
    bracci si toccano (0,057 contro 0,054), quindi si giudica la media dei due polsi dello stesso corpo: prima stesura verde 0,035, rosso 0,073; con il piano oltre il polso (c 0,04 L) verde 0,013 (0,012/0,013), rosso 0,073.
    Soglie a meta' strada circa: verde <= 0,045, rosso >= 0,06. */
 const SOGLIA_V = 0.045, SOGLIA_R = 0.06;
-const V = await braccio(false), R = await braccio(true); await b.close(); srv.close();
+const V = await braccio(0), R = await braccio(1), RB = await braccio(2); await b.close(); srv.close();
 const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[s.length >> 1] : null; };
 const riga = (n, x) => console.log(`${n}: corpi ${x.denti.length} · denti ${x.denti.map(d => d.scena + ' ' + d.denti + ' (' + d.l + '/' + d.r + ')').join(' · ')} · mediana ${med(x.denti.map(d => d.denti))}${x.pe.length ? ' · errori ' + x.pe.join(' | ') : ''}`);
 riga('verde', V); riga('rosso', R); const ko = [];
+/* [giro 1105 b] BORDO MORBIDO: quota dei texel di bordo del polsino che sfumano manica e pelle (FR1105). Prima misura (lo dico): verde 0,422 (stesso corpo nelle 4 scene), rosso __CPM_NO_G1105B 0. Soglia 0,3. */
+const qm = x => { const a = x.morb.map(m => m.q).filter(v => v != null); return a.length ? +(a.reduce((s, v) => s + v, 0) / a.length).toFixed(3) : null; };
+console.log(`bordo morbido: verde ${qm(V)} (${V.morb.map(m => m.scena + ' ' + m.q).join(' · ')}) · rosso B ${qm(RB)}`);
+if (!(qm(V) >= 0.3)) ko.push(`verde: bordo morbido ${qm(V)} < 0,3`); if (!(qm(RB) < 0.05)) ko.push(`rosso B: bordo morbido ${qm(RB)} >= 0,05: la misura e' cieca`);
 if (V.denti.length < MIN) ko.push(`verde: corpi misurati ${V.denti.length} < ${MIN}`); V.denti.filter(d => d.denti > SOGLIA_V).forEach(d => ko.push(`verde: ${d.scena} denti ${d.denti} > ${SOGLIA_V}`)); if (V.pe.length) ko.push('verde: errori di pagina');
 if (!(med(R.denti.map(d => d.denti)) >= SOGLIA_R)) ko.push(`rosso: mediana dei denti ${med(R.denti.map(d => d.denti))} < ${SOGLIA_R}: la misura e' cieca`);
 console.log(ko.length ? '❌ polsini-1105\n  · ' + ko.join('\n  · ') : '✅ polsini-1105 verde (polsini dritti, il rosso vede i denti)'); process.exit(ko.length ? 1 : 0);

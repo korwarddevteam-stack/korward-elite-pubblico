@@ -17,3 +17,14 @@ Mandato (coordinatore 21/12, regole di Antonio 16/12 «Occhio sempre nelle scene
 - Guardiano `npm run polsini-1105` (firma, bordocampo, infermeria, autografi): DENTI = p90-p10 della distanza assiale dei texel di bordo / lunghezza avambraccio, media dei due polsi. **Verde 0,013** (0,012/0,013), **rosso `__CPM_NO_G1105` 0,073**. Soglie 0,045 / 0,06.
 - Rigiocati: `infermiera-1049` verde, `abito-573` verde.
 - Foto prima/dopo: `polsini-prima-dopo.png` (project-files giri/giro1105/).
+
+## Unghie con l'orlo chiaro: lasciate
+- Provato sui primi piani dell'ufficio: senza mipmap, senza ritaglio della trasparenza l'orlo resta identico. È dipinto nella trama del modello (isole delle unghie di ~40 px su 2048, con la lunetta chiara): non è un difetto del disegno. Cambiarlo vorrebbe dire ritoccare la trama del modello (repo degli asset).
+
+## Pezzo 2: bordo del polsino morbido
+- Dopo il pezzo 1 il polsino era dritto, ma a 0,55 m dalla mano la scala dei texel della trama a 512 si leggeva come piccoli strappi.
+- Ora ogni texel del bordo prende 4×4 campioni del peso: la quota di pelle (FR1105) sfuma manica e pelle su un texel; il filtro della trama fa il resto. Una volta al caricamento della trama, nessuna memoria in più sulla scheda.
+- Guardiano `polsini-1105` con un terzo braccio: quota dei texel di bordo sfumati **verde 0,422**, **rosso `__CPM_NO_G1105B` 0**; soglia 0,3. Denti invariati (0,013 / 0,073).
+- Rigiocati `infermiera-1049` e `abito-573`: verdi.
+- Resta: dove il polso attraversa una cucitura della trama (firma, lato del medico) qualche texel di cucitura resta a gradino.
+- Foto `polsini-morbidi-prima-dopo.png` (sopra prima del giro, sotto dopo).
