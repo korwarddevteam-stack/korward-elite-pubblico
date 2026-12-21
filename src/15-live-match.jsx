@@ -12448,7 +12448,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       return `Giornata ${cur.matchday} di ${lg.length}${_diag49?_sp:""}`;}
     if(context==="trial")return null;
     if(context==="national")return"Amichevole internazionale";/* [7.72.2] nationsCup: cade su _tvComp.phase (13798) → «Fase a gironi · Giornata N/3» o «Finale» (prima leggeva player.nationsCup inesistente → sempre «Giornata 1 di 3») */
-    return(_tvComp&&_tvComp.phase&&_tvComp.phase!==_compLabel)?_tvComp.phase:null;
+    return(_tvComp&&_tvComp.phase&&_tvComp.phase!==_compLabel)?((typeof window!=="undefined"&&window.__CPM_NO_G1120)?_tvComp.phase:String(_tvComp.phase).replace(/Giornata (\d+)\/(\d+)$/,"Giornata $1 di $2")/* [giro 1120 · PO-1350] come il club: «Giornata 1 di 3», non «1/3». Rosso __CPM_NO_G1120 */):null;
   }catch(_e){return null;}})();
 
   /* [giro 92 PO-297 C, decisione PO: SQUADRE FISSE COME IN TV] la squadra di casa resta a sinistra nell'intestazione per tutta la partita,
