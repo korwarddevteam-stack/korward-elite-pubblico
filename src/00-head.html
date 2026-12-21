@@ -36,7 +36,11 @@
      la preferenza di sistema, cosi' valgono anche i punti che la leggono da script. -->
 <script>(function(){try{var w=window,d=document,h=d.documentElement,m=d.querySelector('meta[name=viewport]');
 var B='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
-w.__CPM_VP234={libero:m.content,bloccato:B,blocca:function(on){try{if(!w.__CPM_NO_G234)h.classList.toggle('cpm-partita234',!!on);}catch(e){}}};
+/* [giro 1122 · Antonio 21/12 «Togli ingrandimento»] lo zoom con due dita e il doppio tocco sono bloccati in TUTTO il gioco, non solo in partita
+   (decisione che supera la parte «libero nelle schede» del giro 234): meta bloccato prima del primo disegno e touch-action pan-x pan-y sempre.
+   Rosso __CPM_NO_G1122 = comportamento del giro 234 (libero nelle schede, bloccato in partita). */
+var Z1122=!w.__CPM_NO_G1122&&!w.__CPM_NO_G234;if(Z1122){m.content=B;h.classList.add('cpm-partita234');}
+w.__CPM_VP234={libero:m.content,bloccato:B,z1122:Z1122,blocca:function(on){try{if(!w.__CPM_NO_G234)h.classList.toggle('cpm-partita234',!!on||Z1122);}catch(e){}}};
 if(w.__CPM_NO_G234){m.content=B;return;}
 h.classList.add('cpm-g234');
 var r=false;try{r=localStorage.getItem('cpm-riduci-anim')==='1';}catch(e){}

@@ -47,7 +47,7 @@ async function braccio(b, port, rosso) {
   /* pagina 1: 375, carriera normale */
   const a = await apri(b, port, 375, { flags });
   try {
-    const z = await zoom(a.page, a.cdp); num.zoomCarriera = z.scala; if (!(z.scala > 1.5)) ko.push(`Z zoom in carriera bloccato (scala ${z.scala}, meta «${z.meta}»)`);
+    const z = await zoom(a.page, a.cdp); num.zoomCarriera = z.scala; if (!(z.scala <= 1.05)) ko.push(`Z zoom in carriera libero (scala ${z.scala}, meta «${z.meta}»): dal giro 1122 (Antonio 21/12 «Togli ingrandimento») e' bloccato ovunque`);
     const L = await lettore(a.page, a.cdp, SCHEDE);
     const senzaTitolo = SCHEDE.filter(t => !L[t] || !L[t].titoli.length); if (senzaTitolo.length) ko.push('N schede senza titolo: ' + senzaTitolo.join(','));
     const senzaAttiva = SCHEDE.filter(t => !L[t] || !L[t].attiva.length); if (senzaAttiva.length) ko.push('N voce attiva non dichiarata: ' + senzaAttiva.join(','));
@@ -125,11 +125,16 @@ let mBase = null; try { mBase = giudicaManifest(JSON.parse(leggiGit('manifest.we
 
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 let v, r;
-try { v = await braccio(b, port, false); r = await braccio(b, port, true); }
+let z1122 = null;
+try { v = await braccio(b, port, false); r = await braccio(b, port, true);
+  /* [giro 1122] rosso __CPM_NO_G1122: il giro 234 com'era, zoom libero in carriera */
+  try { const a = await apri(b, port, 375, { flags: ['__CPM_NO_G1122'] }); try { z1122 = (await zoom(a.page, a.cdp)).scala; } finally { await a.page.context().close().catch(() => {}); } } catch (e) { z1122 = null; } }
 finally { await b.close(); srv.close(); }
 const mOk = mOggi.length === 0, mRossoOk = !!(mBase && mBase.length);
 console.log(`M manifest oggi: ${mOk ? '✓' : '✗ ' + mOggi.join(' | ')} · sulla base prima del giro 234 (ea02adf0^): ${mBase == null ? '✗ non giudicato (git)' : mBase.length ? '✓ bocciata (' + mBase.length + ' motivi)' : '✗ passa'}`);
-const ok = v.ok && mOk && !r.ok && mRossoOk;
+const r1122Ok = z1122 != null && z1122 > 1.5;
+console.log(`ROSSO __CPM_NO_G1122 (zoom libero in carriera come nel giro 234): ${r1122Ok ? '✓ scala ' + z1122 : '✗ ' + z1122}`);
+const ok = v.ok && mOk && !r.ok && mRossoOk && r1122Ok;
 console.log(`VERDE: ${v.ok ? '✓' : '✗'} ${JSON.stringify(v.num)}${v.ko.length ? ' · ' + v.ko.join(' | ') : ''}`);
 console.log(`ROSSO __CPM_NO_G234: ${!r.ok ? '✓ bocciato' : '✗ passa'} (${r.ko.length} motivi) ${r.ko.join(' | ')}`);
 console.log(ok ? '✓ accessibilita-234 VERDE' : '✗ accessibilita-234 ROSSO');
