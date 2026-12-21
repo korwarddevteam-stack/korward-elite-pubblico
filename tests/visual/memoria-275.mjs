@@ -171,6 +171,28 @@ if (a1 && a2) console.log(`RESIDUO dopo GC: avvio-1 ${a1.post} MB → avvio-2 ${
 /* GIUDIZIO (giro 53): si giudica la tappa «avvio-2-senza-__CPM» — tolti gli agganci di collaudo window.__CPM*, che sotto ?cpmtest=1
    trattengono da soli la partita vecchia (misurato: ~40 chiusure a GLB acceso) e in produzione non esistono. Verde = all'avvio della
    2ª partita vive UNA scena e lo stesso numero di corpi animati della 1ª. Rosso (__CPM_NO_MEM275) = la scena vecchia resta. */
+if (process.env.CPM_RET275) { /* [molte partite, numero dal treno] chi trattiene le tele di una misura (es. 410x810): istantanea dell'heap e catena dei
+     trattenitori dalla radice (archi deboli esclusi). Solo misura. */
+  try { await page.evaluate(() => { for (let i = 0; i < 3; i++) window.gc(); });
+    const fs = await import('fs'); const f = '/tmp/ret275.heapsnapshot'; const ws = fs.createWriteStream(f); const h = e => ws.write(e.chunk);
+    cdp.on('HeapProfiler.addHeapSnapshotChunk', h); await cdp.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); cdp.off('HeapProfiler.addHeapSnapshotChunk', h); await new Promise(r => ws.end(r));
+    await b.close(); srv.close();
+    const snap = JSON.parse(fs.readFileSync(f, 'utf8')); const m = snap.snapshot.meta; const NF = m.node_fields.length, EF = m.edge_fields.length;
+    const nodes = snap.nodes, edges = snap.edges, strs = snap.strings, ntypes = m.node_types[0], etypes = m.edge_types[0]; const N = nodes.length / NF;
+    const fe = new Uint32Array(N + 1); for (let i = 0, e = 0; i < N; i++) { fe[i] = e; e += nodes[i * NF + 4] * EF; } fe[N] = edges.length;
+    const name = i => strs[nodes[i * NF + 1]], type = i => ntypes[nodes[i * NF]];
+    const [W, H] = process.env.CPM_RET275.split('x'); const re = new RegExp(`<canvas[^>]*width="${W}"[^>]*height="${H}"|<canvas[^>]*height="${H}"[^>]*width="${W}"`);
+    const tg = []; for (let i = 0; i < N; i++) if (re.test(name(i))) tg.push(i); console.log('RET275 bersagli', tg.length);
+    const rev = new Map(); const want = new Set(tg); // indice inverso completo (serve per la BFS)
+    const rh = new Int32Array(N).fill(-1), rn = []; for (let i = 0; i < N; i++) for (let e = fe[i]; e < fe[i + 1]; e += EF) { if (etypes[edges[e]] === 'weak') continue; const to = edges[e + 2] / NF; rn.push(i, e, rh[to]); rh[to] = rn.length - 3; }
+    for (const t of tg.slice(0, 4)) { const prev = new Map([[t, null]]); const q = [t]; let found = null;
+      while (q.length && found == null) { const x = q.shift(); for (let k = rh[x]; k >= 0; k = rn[k + 2]) { const from = rn[k], e = rn[k + 1]; if (prev.has(from)) continue; const et = etypes[edges[e]];
+          prev.set(from, [x, (et === 'element' || et === 'hidden') ? '[' + edges[e + 1] + ']' : strs[edges[e + 1]]]); if (from === 0) { found = 0; break; } q.push(from); } }
+      const path = []; let x = found; while (x != null && x !== t) { const [nx, en] = prev.get(x); path.push(`${type(x)}:${name(x).replace(/\s+/g, ' ').slice(0, 70)} -[${en}]->`); x = nx; }
+      console.log('RET275 via:\n   ' + path.slice(-16).join('\n   ')); }
+  } catch (e) { console.log('RET275 errore', String(e).slice(0, 200)); }
+  process.exit(0);
+}
 if (process.argv.includes('--guardiano')) {
   const g = T.find(t => t.nome === `avvio-${PARTITE}-senza-__CPM`);
   if (!a1 || !g) { console.log('❌ sonda cieca: tappa senza agganci non raggiunta (serve CPM_VIAHOOK275=1)'); await b.close(); srv.close(); process.exit(2); }
