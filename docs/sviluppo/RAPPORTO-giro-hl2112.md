@@ -328,6 +328,17 @@ sulla gradinata piu' alta). stadi-071 e stadi-70 verdi. Foto `angoli-chiusi-prim
 - **Misura.** Guardiano `nebbia-2112`. Spalti più vicini nel quadro a 60,6 u: quota 0,33 (soglia ≥ 0,25). Porta a 48,3 u: 0,22 (soglia ≤ 0,45, resta leggibile come chiede FOG-1). Colore: luminanza 0,326, saturazione 0,11. Notte asciutta invariata (near 95). Il rosso dà quota 0 e il colore blu, ed esce 1. Costo nullo: cambiano solo due numeri e un colore.
 - **Foto.** `nebbia-prima-dopo.jpg` (highlight e vista larga). Nella vista larga di sera la curva lontana sfuma nel grigio: è voluto, perché è nebbia.
 
+## Pezzo 24 — sul telefono i giocatori hanno l'ombra, e di notte quella dei quattro riflettori
+
+- **Difetto misurato.** In un highlight a 412 px c'erano 766 maglie dei corpi, nessuna con castShadow: sul telefono le ombre vere dei corpi sono spente per costo. Nessun disco d'ombra: quello del 7.529 sta nella fabbrica CH38 e i corpi CGTrader nascono altrove. Da vicino l'eroe galleggiava sul prato, mentre il pallone l'ombra ce l'ha.
+- **Correzione (src/12, rosso `__CPM_NO_G2112W`).** Solo sul telefono, due InstancedMesh (`ombre2112`). La prima è un'ombra di contatto fra i piedi di ogni corpo visibile. La seconda è un'ombra a sagoma umana per ogni luce, dalla parte opposta: di notte una per ognuna delle quattro SpotLight dei riflettori (la stella d'ombra della TV), di giorno e al tramonto una dal sole. La lunghezza è 1,8 u diviso la tangente dell'elevazione della luce, fra 0,7 e 3,6 u: più lunga sembrava una stella nera. Quando il corpo salta, l'ombra si stringe. Sul PC restano le ombre vere. Testimone `__CPM_OMBRE2112`.
+- **Misura.** Guardiano `ombre-2112`, con camera ortografica a piombo sull'eroe e corpi nascosti, render con e senza ombre.
+  - Notte: 5 corpi, 5 ombre di contatto e 20 ombre lunghe; scurimento entro 0,4 u dai piedi 0,18-0,22; 4 bracci d'ombra fra 1 e 2 u.
+  - Giorno: 5 ombre di contatto e 5 ombre lunghe; scurimento 0,12.
+  - Il rosso dà 0 ed esce 1. tunnel-285 è verde: le ombre non sono superfici ferme.
+  - Costo: 2 chiamate di disegno e ~130 matrici per fotogramma.
+- **Foto.** `ombre-prima-dopo.jpg`.
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
