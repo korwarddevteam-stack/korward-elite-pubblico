@@ -9,6 +9,7 @@
    di club diversi: deve aprirsi il fumetto (data-cpm fumetto239) col ruolo intero = l'aria-label senza «Ruolo: », sopra la sigla e
    dentro lo schermo; un secondo tocco altrove lo chiude; il testo della riga resta la sigla. Convive con la «R» del rigorista (giro
    257): il fumetto non la tocca. ROSSO window.__CPM_NO_G239: nessun fumetto → DEVE essere bocciato.
+   [giro 1146] un nome corto con due o piu' segni (R, PU, C/VC) va su due righe invece di tagliarsi; ROSSO window.__CPM_NO_G1146 deve essere bocciato.
    Uso: cd tests/visual && CPM_CHROME=/opt/pw-browsers/chromium node rosa-228.mjs   (CPM_N228R=<club>, default 24) */
 import { startServer, launchBrowser, sleep } from './lib/harness.mjs';
 import { salva, apri } from './misura-199.mjs';
@@ -34,8 +35,8 @@ async function fumetti(page) {
   }
   return out;
 }
-async function braccio(browser, port, rosso, rosso239) {
-  const a = await apri(browser, port, salva({ position: 'Centrocampista' }), ['__CPM_FIS_APERTE', ...(rosso ? ['__CPM_NO_G228'] : []), ...(rosso239 ? ['__CPM_NO_G239'] : [])], W, 800);
+async function braccio(browser, port, rosso, rosso239, rosso1146) {
+  const a = await apri(browser, port, salva({ position: 'Centrocampista' }), ['__CPM_FIS_APERTE', ...(rosso ? ['__CPM_NO_G228'] : []), ...(rosso239 ? ['__CPM_NO_G239'] : []), ...(rosso1146 ? ['__CPM_NO_G1146'] : [])], W, 800);
   try {
     const clubs = await a.page.evaluate(() => window.__CPM_CLUBS || []);
     const step = Math.max(1, Math.floor(clubs.length / N)); const R = { club: 0, righe: 0, nonSigla: 0, senzaTitolo: 0, tagliatiCorti: 0, tagliatiLunghi: 0, esempi: [] };
@@ -51,7 +52,7 @@ async function braccio(browser, port, rosso, rosso239) {
       }
     }
     if (rosso239) { const F = await fumetti(a.page); return [F.provati >= 5 && F.aperti === F.provati && F.giusti === F.provati, `fumetti ${F.aperti}/${F.provati} aperti (giudicato ${F.provati >= 5})`]; }
-    const F = rosso ? null : await fumetti(a.page);
+    const F = (rosso || rosso1146) ? null : await fumetti(a.page);
     if (F) R.fum = F;
     if (a.errors.length) return [false, 'errori di pagina: ' + a.errors.join(' / ')];
     if (R.righe < MIN_RIGHE) return [false, `non giudicato: ${R.righe} righe < ${MIN_RIGHE} (${R.club} club)`];
@@ -62,12 +63,13 @@ async function braccio(browser, port, rosso, rosso239) {
   finally { await a.page.close(); }
 }
 const srv = await startServer(); const port = srv.address().port; const browser = await launchBrowser();
-let v, r, r239;
-try { v = await braccio(browser, port, false); r = await braccio(browser, port, true); r239 = await braccio(browser, port, false, true); }
+let v, r, r239, r1146;
+try { v = await braccio(browser, port, false); r = await braccio(browser, port, true); r239 = await braccio(browser, port, false, true); r1146 = await braccio(browser, port, false, false, true); }
 finally { await browser.close(); srv.close(); }
-const ok = v[0] && !r[0] && !r239[0];
+const ok = v[0] && !r[0] && !r239[0] && !r1146[0];
 console.log(`VERDE: ${v[0] ? '✓' : '✗'} ${v[1]}`);
 console.log(`ROSSO __CPM_NO_G228: ${!r[0] ? '✓ bocciato' : '✗ passa'} ${r[1]}`);
 console.log(`ROSSO __CPM_NO_G239: ${!r239[0] ? '✓ bocciato' : '✗ passa'} ${r239[1]}`);
+console.log(`ROSSO __CPM_NO_G1146 (nome su una riga anche con due o piu' segni): ${!r1146[0] ? '✓ bocciato' : '✗ passa'} ${r1146[1]}`);
 console.log(ok ? '✓ rosa-228 VERDE' : '✗ rosa-228 ROSSO');
 process.exit(ok ? 0 : 1);
