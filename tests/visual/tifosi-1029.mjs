@@ -3,14 +3,14 @@
    vestiti in tuta (_vesti573) prendono una trama ricolorata a 512 px per ogni coppia maglia/pantaloni. Coi pantaloni sorteggiati a parte
    le coppie erano ~20 (50 immagini 512, 13,1 Mpx); coi pantaloni legati alla maglia sono 6.
    verde: A immagini 512 dei tifosi (maglia + gambe) <= 14; B i tifosi sono 72; C almeno 4 maglie diverse (la varieta' resta); D nessun errore.
-   rosso (__CPM_NO_G1029K): >= 30 immagini. Uso: node tifosi-1029.mjs */
+   rosso (__CPM_NO_G1029K): >= 30 immagini; rosso (__CPM_NO_G1087, gambe una trama a testa): > 14. Uso: node tifosi-1029.mjs */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const CLUB = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' };
 const srv = await startServer(); const b = await launchBrowser();
-async function braccio(rosso) {
+async function braccio(rosso, flag = '__CPM_NO_G1029K') {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
-  if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1029K = 1; });
+  if (rosso) await page.addInitScript(f => { window[f] = 1; }, flag);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 });
   await page.evaluate(club => { const O = THREE.WebGLRenderer; const N = function (o) { const r = new O(o); const R = r.render.bind(r); r.render = (s, cm) => { window.__SC = s; return R(s, cm); }; return r; }; N.prototype = O.prototype; THREE.WebGLRenderer = N;
@@ -25,14 +25,17 @@ async function braccio(rosso) {
     return { immagini: imm.size, tifosi: corpi.size, maglie: maglie.size }; });
   r.pe = pe; await ctx.close(); return r;
 }
-const V = await braccio(false), R = await braccio(true);
-console.log('verde', JSON.stringify(V)); console.log('rosso', JSON.stringify(R));
+const V = await braccio(false), R = await braccio(true), R2 = await braccio(true, '__CPM_NO_G1087');
+console.log('verde', JSON.stringify(V)); console.log('rosso', JSON.stringify(R)); console.log('rosso1087', JSON.stringify(R2));
 const e = [];
 if (!(V.immagini <= 14)) e.push(`A immagini ${V.immagini} > 14`);
 if (V.tifosi !== 72) e.push(`B tifosi ${V.tifosi}`);
 if (!(V.maglie >= 4)) e.push(`C maglie diverse ${V.maglie}`);
 if (V.pe.length) e.push('D ' + V.pe[0]);
 if (!(R.immagini >= 30)) e.push(`rosso: ${R.immagini} immagini, il guardiano non vede la differenza`);
+/* [giro 1087 · PO-1318 provv.] dal giro 1049 le scarpe vengono dalle ossa del piede e la trama delle gambe era una per gamba (18 immagini):
+   ora le due gambe ne condividono una. Rosso __CPM_NO_G1087: torna a 18 (> 14). */
+if (!(R2.immagini > 14)) e.push(`rosso 1087: ${R2.immagini} immagini, il guardiano non vede la gamba per gamba`);
 await b.close(); srv.close();
 if (e.length) { console.log('❌ tifosi-1029:\n - ' + e.join('\n - ')); process.exit(1); }
-console.log(`✅ tifosi-1029: ${V.immagini} trame per 72 tifosi (${V.maglie} maglie), rosso ${R.immagini}`);
+console.log(`✅ tifosi-1029: ${V.immagini} trame per 72 tifosi (${V.maglie} maglie), rosso ${R.immagini}, rosso 1087 ${R2.immagini}`);
