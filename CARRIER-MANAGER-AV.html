@@ -648,6 +648,7 @@ const _scorri341=(h)=>_g341()?{}:{maxHeight:h,overflowY:"auto",WebkitOverflowScr
 /* [giro 260 · decisioni PO 17/11 B C D] interruttore del giro: rosso window.__CPM_NO_G260 = come prima (Sostieni anche nell'app, titolo
    grande nel contenuto di Stagione/Agente/Ufficio, «Under 18»/«U18» a schermo). */
 const _g260=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G260);
+const _g1134=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1134);/* [giro 1134 · PO-386] Ufficio in Primavera con contenuti */
 function livelloTesto235(){try{const v=localStorage.getItem('cpm-testo-grande');if(v==='15')return _g235()?15:30;if(v==='1'||v==='30')return 30;return 0;}catch(_e){return 0;}}
 function testoGrande234(){return livelloTesto235()>0;}
 /* [giro 909 PO-574] RIDUCI SCOSSA E LAMPI IN PARTITA: preferenza del DISPOSITIVO (localStorage cpm-riduci-scossa, non il salvataggio:
@@ -5876,8 +5877,15 @@ function calcMarketValue(p){
   const _wk=Math.max(6,(p&&p.week)||38);
   const _ga38=(((p&&p.goals)||0)+0.5*((p&&p.assists)||0))*(38/_wk);
   const prodM=clamp(0.9+_ga38*0.014,0.85,1.5);
-  return Math.max(0.15,Math.round(base*ageM*formM*popM*prodM*100)/100);
+  /* [giro 1136 · PO-424] IN PRIMAVERA il valore e' basso e credibile (centinaia di migliaia di euro): la curva dei
+     professionisti (OVR 65 a 17 anni = ~3M) non vale per un ragazzo che gioca fra i giovani. Si scala a ~20-35% in base a
+     gol+assist stagionali, con un tetto per eta' (16 anni 0,9M · 17 1,2M · 18 1,6M · 19+ 2,0M). Alla promozione il valore
+     sale (+0,5M, rinnovato al professionista) e la curva piena riprende da sola. Rosso __CPM_NO_G1136 = curva di prima. */
+  const _v=Math.max(0.15,Math.round(base*ageM*formM*popM*prodM*100)/100);
+  if(p&&(p.proStatus||"u18")==="u18"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1136))return valorePrimavera1136(p,_v,_ga38);
+  return _v;
 }
+function valorePrimavera1136(p,v,ga38){const age=(p&&p.age)||17;const tetto=age<=16?0.9:age<=17?1.2:age<=18?1.6:2.0;const q=0.2+clamp((ga38||0)*0.006,0,0.15);return Math.max(0.2,Math.min(tetto,Math.round(v*q*100)/100));}
 // opponent strength affects goal probability in background events
 // [5.77.0 MOT-1] oppGoalProb RIMOSSA: era dead code (mai chiamata) — la sua missione (gol avversari legati
 //   alla forza delle squadre) è ora svolta davvero da bgMicroTick (~6311), seedato e attuato nel tick di playing.
@@ -9851,6 +9859,20 @@ function assegnaRuoli1036(club,season,ids){
   }catch(_e){return {};}
 }
 // Sprint 24 — generate 3 teammates from the actual squad roster (seeded by club+season)
+/* [giro 1135 · PO-422] «La Primavera saluta» (Antonio 21/12: «Solo testo e foto»): al passaggio in prima squadra i compagni di spogliatoio
+   della Primavera (mentore, rivale, amico, capitano: nomi VERI della rosa) lasciano un messaggio, e la squadra resta nel Profilo con la sua
+   foto di gruppo (le figurine dei compagni). Deterministico (nessun random), campo opzionale: salvataggi vecchi = assente. Rosso __CPM_NO_G1135. */
+function salutoPrimavera1135(p){
+  const club=(p&&p.club)||{};const tm=((p&&p.teammates)||[]).filter(t=>t&&t.name);
+  const T={
+    mentore:"«Ti ho insegnato quel poco che so. Adesso vai a prenderti la prima squadra: te la sei meritata.»",
+    conflittuale:"«Per un anno ci siamo contesi il posto. Mi hai reso migliore. Fai vedere a tutti chi sei.»",
+    amico:"«Abbiamo riso e sofferto insieme. Il giorno in cui segni fra i grandi, io sono in tribuna a urlare.»",
+    capitano:"«Hai portato la maglia con rispetto. In Primavera ti consideriamo uno di noi, per sempre.»",
+    ex_capitano:"«La fascia l'hai onorata. Ora è il momento di fare il salto.»"};
+  const msgs=["mentore","conflittuale","amico","capitano","ex_capitano"].map(a=>{const t=tm.find(x=>x.archetype===a);if(!t)return null;const ar=(typeof TEAMMATE_ARCHETYPES!=="undefined"&&TEAMMATE_ARCHETYPES.find(z=>z.id===a))||{};return{name:t.name,ruolo:ar.name||"Compagno",icon:ar.icon||"👤",testo:T[a]};}).filter(Boolean);
+  return{season:p.season||1,club:club.n||club.name||"Primavera",clubId:club.id||null,mates:tm.map(t=>t.name),msgs};
+}
 function generateTeammates(player,keepBond){
   // [7.106.3 collaudo PO «Nino non lo vedo in rosa»] archetipi/SLOT stabili dal SOLO club (non cambiano ogni stagione),
   //   ma i NOMI vengono dalla rosa CORRENTE (season-aware, stesso pool di generateTeamRoster) → i compagni «Nello
@@ -66100,7 +66122,7 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
     const age=17;
     const challenge=challengeId?CHALLENGES.find(c=>c.id===challengeId):null;
     if(onClearLegacy)onClearLegacy();
-    const newPlayerBase={...(_pad850?{famiglia:legacyBonus.famiglia}:{}),name:_nomeIntero850,nation:_pad850?_pad850.nation:nation,avatarId,voltoEroe:voltoScelto,foot:_piede369,...(_no369?{}:{altezzaCm:_fis369.cm,pesoKg:_fis369.kg}),archetype:arc,tratti:{enfant:!_unico75&&!!enfant67},position:"Attaccante",age,stats,ovr:calcOvr(stats),club:null,trialsDone:0,trialStats:[],season:1,week:1,weekLived:false,u18Seasons:0,isU18:true,proStatus:"u18",goals:0,assists:0,matches:0,totalGoals:0,totalAssists:0,totalMatches:0,morale:legacyBonus?clamp(70+(legacyBonus.moraleBoost||0),0,100):70,fatigue:0,popularity:20,skillPoints:2,log:[],history:[],matchHistory:[],value:0.8,coachTrust:60,form:70,transferOffers:[],offerHistory:[],contract:{duration:1,wage:577,expiresAtSeason:2},aiData:{lastOpponentTactic:null,scoutReports:{},pressReports:{}},dreamClub:dreamClub||null,worldMemory:[],rival:null,saveVersion:SAVE_VERSION,...(legacyBonus?{legacyBonusLabel:legacyBonus.label}:{}),...(challenge?{challenge:{id:challenge.id,completed:false,failed:false}}:{})};
+    const newPlayerBase={...(_pad850?{famiglia:legacyBonus.famiglia}:{}),name:_nomeIntero850,nation:_pad850?_pad850.nation:nation,avatarId,voltoEroe:voltoScelto,foot:_piede369,...(_no369?{}:{altezzaCm:_fis369.cm,pesoKg:_fis369.kg}),archetype:arc,tratti:{enfant:!_unico75&&!!enfant67},position:"Attaccante",age,stats,ovr:calcOvr(stats),club:null,trialsDone:0,trialStats:[],season:1,week:1,weekLived:false,u18Seasons:0,isU18:true,proStatus:"u18",goals:0,assists:0,matches:0,totalGoals:0,totalAssists:0,totalMatches:0,morale:legacyBonus?clamp(70+(legacyBonus.moraleBoost||0),0,100):70,fatigue:0,popularity:20,skillPoints:2,log:[],history:[],matchHistory:[],value:(typeof window!=='undefined'&&window.__CPM_NO_G1136)?0.8:0.3/* [giro 1136 · PO-424] si parte da 300.000 € in Primavera */,coachTrust:60,form:70,transferOffers:[],offerHistory:[],contract:{duration:1,wage:577,expiresAtSeason:2},aiData:{lastOpponentTactic:null,scoutReports:{},pressReports:{}},dreamClub:dreamClub||null,worldMemory:[],rival:null,saveVersion:SAVE_VERSION,...(legacyBonus?{legacyBonusLabel:legacyBonus.label}:{}),...(challenge?{challenge:{id:challenge.id,completed:false,failed:false}}:{})};
     onCreate({...newPlayerBase,teammates:generateTeammates(newPlayerBase),journalists:generateJournalists()});
   };
   const _nome401=(
@@ -75965,7 +75987,7 @@ const getThisWeekMatchday=()=>{
       const _ch70={name:p.coach?.name||"Il Mister",style:p.coach?.style||"Bilanciato",season:p.season||1,club:p.club?.n||p.club?.name||null,/* [7.999.135 PO-215] il club: due mister con lo stesso cognome si distinguono */goals:Math.max(0,(p.goals||0)-quota1014(p).goals),assists:Math.max(0,(p.assists||0)-quota1014(p).assists),matches:Math.max(0,(p.matches||0)-quota1014(p).matches),/* [giro 1014] dopo un esonero i numeri fino all'esonero restano al mister cacciato */ovr:p.ovr||60,coachTrust:p.coachTrust||60,coachChanged};
       _fx61={objLogs,willContractExpire,coachChanged,newCoach,isPhenomSeason,isGB,isNewGoalRecord,isNewAssistRecord,_willEuroPre,_euroCompPre,_playerNextLgPre,_pairPre,_nextClubPre,_g662,_euroFin662:newEuro?.competition||null,_euroVia662};/* [giro 662] l'avviso legge la coppa VERA del rollover (classifica, campione in carica o Coppa Nazionale) *//* [6.1.0] pacchetto per le notifiche post-rollover */
       const newCoachHistory=[...(p.coachHistory||[]),_ch70].slice(-20);
-      const _rin1091=sponsorRinnovo1091(p,newSeason,nextClub84||p.club);const _rinP1091=(()=>{const{_sponsorLog1091:_x,..._r}=_rin1091;return _r;})();const _ret24={...p,season:newSeason,age:newAge,week:1,..._rinP1091,weekLived:false,estate955:newSeason,/* [giro 851] apre «La tua estate» nel wizard */windowOfferUsed:false,agentPlan:p.hasAgent?agentPlanFor({...p,age:newAge},newSeason):null,/* [7.40.0 §9.7] piano procuratore a baseline di stagione (solo con agente) */...((p.investmentPending&&typeof window!=='undefined'&&window.__CPM_NO_INV281)?{bankBalance:Math.round((p.bankBalance||0)+(invLegacy223(p)?55000:invEsiti223(p).reduce((a,e)=>a+e.ret,0))),investmentPending:false,investimenti223:[]}:{}),/* [PO-281] senza rosso la chiude chiudiInvestimenti281, insieme a quella dell'Ufficio *//* [PO-223] resa = puntata × esito seedato (era 55.000 fissi) */goals:0,assists:0,matches:0,fatigue:0,skillPoints:0,stats:agedStats,ovr:newOvr,contract:newContract,contractExpired,club:nextClub84||p.club,loan:_loanE3,leagueOverrides:_newOvPre,morale:clamp((p.morale||70)+bonM+(playerClubRelegated?-10:playerClubPromoted?8:0)+(isGB?15:0),0,100),coachTrust:clamp((p.coachTrust||60)+bonCT+(playerClubRelegated?-8:playerClubPromoted?5:0)+(coachChanged?newCoach.trustMod:0)+_promiseTrustDelta,0,100),coachPromise:null,popularity:clamp((p.popularity||20)+(_g993()?bonPop+(isGB?25:0):popGain(p,bonPop+(isGB?25:0))),0,100)/* [giro 993 · PO-841] obiettivi e premio di fine stagione passano dal freno */,value:Math.max(0.5,(p.value||0.8)+bonVal+(playerClubRelegated?-0.3:playerClubPromoted?0.15:0)+(isGB?0.8:0)),log:[agingLog,...objLogs,...[_euroQualLog83,_growthLog102,gbLog,coachLog,phenomLog,relegLog,stadiumEvoLog,_stadEvoLog,_spBonusLog,_rin1091._sponsorLog1091].filter(Boolean),...(p.log||[])].slice(0,60),standings:newStandings,calendar:newCalendar,matchHistory:[],seasonObjectives:newObjectives,history:((p.history||[]).some(h=>h.season===p.season)?(p.history||[]):[...(p.history||[]),prevHist]).slice(-50),/* [6.74.0 QA-4] il blocco di fine stagione ha già pushato la entry → niente doppione in Timeline Stagioni */...(function(){const _chg325=nextClub84&&p.club&&((nextClub84.id||nextClub84.n)!==(p.club.id||p.club.n));return _chg325?{fitnessCoachRel:50,assistantCoachRel:50,teamChemistry:48}:{};})(),/* [7.325.0] rientro dal prestito / cambio club al rollover = spogliatoio nuovo: i rapporti non viaggiano col giocatore (48 e non 42: il club madre lo conosci gia') */clubPrestigeShifts:updatedShifts,promo310:_promo310,posti722:((p.proStatus||"u18")==="pro"&&p.club&&sortedForShifts.length)?{s:newSeason,lg:p.club.lg,ids:sortedForShifts.map(t=>t.id||t.n),ov:p.leagueOverrides||{}}:null,/* [giro 722 · PO-952] la classifica VERA appena chiusa (ordine dei club) e le leghe della stagione finita: il mercato estivo la legge per dare al club nuovo la coppa del SUO piazzamento */clubEvo:newClubEvo,clubSponsor:(function(){/* [7.131.0] rinnova lo sponsor a scadenza o al cambio club, sennò mantiene */const _sp=p.clubSponsor,_nc=nextClub84||p.club,_ncid=_nc&&(_nc.id||_nc.n);if(_sp&&_sp.clubId===_ncid&&_sp.until>newSeason)return _sp;return genClubSponsor(_nc,newSeason,((updatedShifts||{})[_ncid]||0)+((_nc&&_nc.p)||60));})(),cup:newCup,euro:newEuro,
+      const _rin1091=sponsorRinnovo1091(p,newSeason,nextClub84||p.club);const _rinP1091=(()=>{const{_sponsorLog1091:_x,..._r}=_rin1091;return _r;})();const _ret24={...p,season:newSeason,age:newAge,week:1,..._rinP1091,weekLived:false,estate955:newSeason,/* [giro 851] apre «La tua estate» nel wizard */windowOfferUsed:false,agentPlan:p.hasAgent?agentPlanFor({...p,age:newAge},newSeason):null,/* [7.40.0 §9.7] piano procuratore a baseline di stagione (solo con agente) */...((p.investmentPending&&typeof window!=='undefined'&&window.__CPM_NO_INV281)?{bankBalance:Math.round((p.bankBalance||0)+(invLegacy223(p)?55000:invEsiti223(p).reduce((a,e)=>a+e.ret,0))),investmentPending:false,investimenti223:[]}:{}),/* [PO-281] senza rosso la chiude chiudiInvestimenti281, insieme a quella dell'Ufficio *//* [PO-223] resa = puntata × esito seedato (era 55.000 fissi) */goals:0,assists:0,matches:0,fatigue:0,skillPoints:0,stats:agedStats,ovr:newOvr,contract:newContract,contractExpired,club:nextClub84||p.club,loan:_loanE3,leagueOverrides:_newOvPre,morale:clamp((p.morale||70)+bonM+(playerClubRelegated?-10:playerClubPromoted?8:0)+(isGB?15:0),0,100),coachTrust:clamp((p.coachTrust||60)+bonCT+(playerClubRelegated?-8:playerClubPromoted?5:0)+(coachChanged?newCoach.trustMod:0)+_promiseTrustDelta,0,100),coachPromise:null,popularity:clamp((p.popularity||20)+(_g993()?bonPop+(isGB?25:0):popGain(p,bonPop+(isGB?25:0))),0,100)/* [giro 993 · PO-841] obiettivi e premio di fine stagione passano dal freno */,value:(function(){const v=(p.value||0.8)+bonVal+(playerClubRelegated?-0.3:playerClubPromoted?0.15:0)+(isGB?0.8:0);if((p.proStatus||"u18")==='u18'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1136)){const t=newAge<=16?0.9:newAge<=17?1.2:newAge<=18?1.6:2.0;return Math.round(clamp(v,0.2,t)*100)/100;}return Math.max(0.5,v);})()/* [giro 1136 · PO-424] in Primavera il valore resta sotto il tetto d'eta' */,log:[agingLog,...objLogs,...[_euroQualLog83,_growthLog102,gbLog,coachLog,phenomLog,relegLog,stadiumEvoLog,_stadEvoLog,_spBonusLog,_rin1091._sponsorLog1091].filter(Boolean),...(p.log||[])].slice(0,60),standings:newStandings,calendar:newCalendar,matchHistory:[],seasonObjectives:newObjectives,history:((p.history||[]).some(h=>h.season===p.season)?(p.history||[]):[...(p.history||[]),prevHist]).slice(-50),/* [6.74.0 QA-4] il blocco di fine stagione ha già pushato la entry → niente doppione in Timeline Stagioni */...(function(){const _chg325=nextClub84&&p.club&&((nextClub84.id||nextClub84.n)!==(p.club.id||p.club.n));return _chg325?{fitnessCoachRel:50,assistantCoachRel:50,teamChemistry:48}:{};})(),/* [7.325.0] rientro dal prestito / cambio club al rollover = spogliatoio nuovo: i rapporti non viaggiano col giocatore (48 e non 42: il club madre lo conosci gia') */clubPrestigeShifts:updatedShifts,promo310:_promo310,posti722:((p.proStatus||"u18")==="pro"&&p.club&&sortedForShifts.length)?{s:newSeason,lg:p.club.lg,ids:sortedForShifts.map(t=>t.id||t.n),ov:p.leagueOverrides||{}}:null,/* [giro 722 · PO-952] la classifica VERA appena chiusa (ordine dei club) e le leghe della stagione finita: il mercato estivo la legge per dare al club nuovo la coppa del SUO piazzamento */clubEvo:newClubEvo,clubSponsor:(function(){/* [7.131.0] rinnova lo sponsor a scadenza o al cambio club, sennò mantiene */const _sp=p.clubSponsor,_nc=nextClub84||p.club,_ncid=_nc&&(_nc.id||_nc.n);if(_sp&&_sp.clubId===_ncid&&_sp.until>newSeason)return _sp;return genClubSponsor(_nc,newSeason,((updatedShifts||{})[_ncid]||0)+((_nc&&_nc.p)||60));})(),cup:newCup,euro:newEuro,
         // [6.33.0 STAB-3] i tornei Nazionali durano DENTRO la stagione (W20-34) → al rollover sono finiti:
         // DEVO deattivarli, altrimenti un euroMondiale rimasto {active:true,done:true} (rami W24/W27 che
         // settavano done senza active:false) BLOCCA il trigger 4 stagioni dopo (!p.euroMondiale?.active) →
@@ -76043,7 +76065,7 @@ const getThisWeekMatchday=()=>{
       const _base176={...base,club:offer.club,proStatus:"pro"};
       const _riv176=(_pro176&&!p.rival&&offer.club&&typeof generateRival==="function")?{rival:generateRival(_base176)}:{};
       const _sp176=(_pro176&&offer.club&&typeof genClubSponsor==="function"&&!(p.clubSponsor&&p.clubSponsor.clubId===(offer.club.id||offer.club.n)))?{clubSponsor:genClubSponsor(offer.club,base.season||p.season||1,((p.clubPrestigeShifts||{})[offer.club.id||offer.club.n]||0)+(offer.club.p||60))}:{};
-      return{...base,..._riv176,..._sp176,club:offer.club,isU18:false,proStatus:"pro",...( (p.proStatus||"u18")!=="pro"?{proSeason:(p.season||1)}:{} ),/* [7.435.0] l'anno del salto: gli impulsi del primo anno da pro leggono questo */teammates:_proTeammates,coach:_proCoach,fitnessCoachRel:50,assistantCoachRel:50,teamChemistry:45,/* [7.325.0] primo spogliatoio da pro: i rapporti della Primavera non ti seguono */...(_cupPro?{cup:_cupPro,calendar:_calPro}:{}),value:Math.max(0.5,(p.value||0.8)+0.5),popularity:clamp((p.popularity||20)+popGain(p,15),0,100),log:[`🎓 PROFESSIONISTA! ${offer.contractType} con ${offer.club?.n||offer.club?.name}!`,...(p.log||[])].slice(0,60)};
+      return{...base,..._riv176,..._sp176,club:offer.club,isU18:false,proStatus:"pro",...( (p.proStatus||"u18")!=="pro"?{proSeason:(p.season||1)}:{} ),...((p.proStatus||"u18")!=="pro"&&!(typeof window!=="undefined"&&window.__CPM_NO_G1135)?{primaveraSaluta1135:salutoPrimavera1135(p)}:{}),/* [giro 1135 · PO-422] «La Primavera saluta»: testi e foto, niente scena 3D *//* [7.435.0] l'anno del salto: gli impulsi del primo anno da pro leggono questo */teammates:_proTeammates,coach:_proCoach,fitnessCoachRel:50,assistantCoachRel:50,teamChemistry:45,/* [7.325.0] primo spogliatoio da pro: i rapporti della Primavera non ti seguono */...(_cupPro?{cup:_cupPro,calendar:_calPro}:{}),value:Math.max(0.5,(p.value||0.8)+0.5),popularity:clamp((p.popularity||20)+popGain(p,15),0,100),log:[`🎓 PROFESSIONISTA! ${offer.contractType} con ${offer.club?.n||offer.club?.name}!`,...(p.log||[])].slice(0,60)};
     });
     if(offer.isStayU18){setScreen("dashboard");setTab("dashboard");notify(_g260()?"🔄 Resti in Primavera!":"🔄 Resti in Under 18!",TH.warning);return;}
     setPresentationData({club:offer.club,contractType:offer.contractType||"Primo contratto professionistico",playerName:player.name});
@@ -76583,7 +76605,7 @@ const getThisWeekMatchday=()=>{
       const _newWage98=tc.wage||Math.round((p.ovr||65)*50);
       const _newDur98=tc.duration||2;
       const _newContract98={...((_g159b()&&(p.week||1)<=5)?{duration:Math.max(1,_newDur98||1),expiresAtSeason:(p.season||1)+Math.max(1,_newDur98||1)}/* [giro 159b] rosso: finestra estiva come la 7.999.190 */:contrattoFirma159(p.season||1,_newDur98,(p.week||1)>5))/* [giro 159 B4] fuori dalla finestra estiva W1-5 si firma a meta' stagione */,wage:_newWage98};
-      const _r950=(()=>{return{...p,club:newClub,isU18:false,proStatus:"pro",...( (p.proStatus||"u18")!=="pro"?{proSeason:(p.season||1)}:{} ),/* [7.435.0] idem: salto a pro via trasferimento */contractExpired:false,transferListed:false,transferRequest:null,/* [7.282.0] cambiando maglia la vecchia richiesta di cessione decade: restava lì, respinta, anche due club dopo */isCaptain:false,seasonObjectives:(function(){/* [7.294.0 direttiva PO «anche obiettivo seconda squadra»] il club che ti prende a
+      const _r950=(()=>{return{...p,club:newClub,isU18:false,proStatus:"pro",...( (p.proStatus||"u18")!=="pro"?{proSeason:(p.season||1)}:{} ),...((p.proStatus||"u18")!=="pro"&&!(typeof window!=="undefined"&&window.__CPM_NO_G1135)?{primaveraSaluta1135:salutoPrimavera1135(p)}:{}),/* [giro 1135 · PO-422] «La Primavera saluta»: testi e foto, niente scena 3D *//* [7.435.0] idem: salto a pro via trasferimento */contractExpired:false,transferListed:false,transferRequest:null,/* [7.282.0] cambiando maglia la vecchia richiesta di cessione decade: restava lì, respinta, anche due club dopo */isCaptain:false,seasonObjectives:(function(){/* [7.294.0 direttiva PO «anche obiettivo seconda squadra»] il club che ti prende a
         stagione in corso non puo' chiederti il bottino di un anno intero (ne' vederselo gia' pagato dai gol fatti
         altrove): il bersaglio si riscala sulle giornate che restano e il conto riparte da questa maglia. */
         const _rem=clamp((38-(p.week||1))/38,0.2,1);
@@ -81451,6 +81473,20 @@ const getThisWeekMatchday=()=>{
       {/* PROFILE  (req #12 – avatar/colori) */}
       {tab==="profile"&&(
         <div style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
+          {(()=>{/* [giro 1135 · PO-422] La Primavera saluta: foto di gruppo (figurine dei compagni) + messaggi. Solo lettura. */
+            const _s=player.primaveraSaluta1135;if(!_s||(typeof window!=='undefined'&&window.__CPM_NO_G1135))return null;
+            return(<Card data-cpm="primavera-saluta-1135" style={{padding:"12px 14px"}}>
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>La Primavera ti saluta</div>
+              <div style={{fontSize:FS.small,color:TH.muted,marginBottom:10}}>{_s.club} · stagione {_s.season}</div>
+              <div style={{display:"flex",justifyContent:"center",alignItems:"flex-end",gap:0,marginBottom:6,paddingLeft:8}}>
+                {[..._s.mates.slice(0,3),player.name,..._s.mates.slice(3,5)].filter(Boolean).slice(0,6).map((n,i)=>(<div key={n+i} style={{marginLeft:-8,position:"relative",zIndex:n===player.name?3:2-(i%2)}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={n} larg={n===player.name?54:46}/>;}catch(_e){return null;}})()}</div>))}
+              </div>
+              <div style={{fontSize:FS.caption,color:TH.faint,textAlign:"center",marginBottom:8}}>La tua squadra Primavera</div>
+              {(_s.msgs||[]).map((m,i)=>(<div key={m.name} style={{padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
+                <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{m.icon} {m.name} <span style={{fontSize:FS.caption,color:TH.muted,fontWeight:FW.medium}}>· {m.ruolo}</span></div>
+                <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.4,marginTop:2,fontStyle:"italic"}}>{m.testo}</div></div>))}
+            </Card>);
+          })()}
           {(()=>{/* [PO-302 · grafica V2, V2Carriera/V2CarrieraPC] la figurina grande con cornice (oro da OVR 85, argento sotto),
               i sei attributi sulla carta, i totali di carriera e i gol per stagione dallo storico vero (il record in oro). Solo lettura. */
             const _rl={primavera:"Primavera",riserva:"riserva",rotazione:"in rotazione",titolare:"titolare",leader:"leader dello spogliatoio"}[player.squadRole||"riserva"]||"";
@@ -82684,7 +82720,31 @@ const getThisWeekMatchday=()=>{
                 })()}
               </Card></Fisarmonica></>
             )}
-            {(_uff13&&tab==="ufficio")?((player.proStatus||"u18")==="u18"?<Card style={{padding:"20px",textAlign:"center",fontSize:FS.small,color:TH.muted}}>L'ufficio si apre col primo contratto da professionista: qui gestirai patrimonio, staff privato e investimenti.</Card>:null):!player.hasAgent?(
+            {(_uff13&&tab==="ufficio")?((player.proStatus||"u18")==="u18"?(_g1134()?(()=>{/* [giro 1134 · PO-386] in Primavera l'Ufficio non e' una scheda vuota: classifica giovanile, compagni, primi traguardi. Rosso __CPM_NO_G1134 = la riga di prima. */
+              const _cl=player.club||{};const _st=[...(player.standings||[])].sort((a,b)=>(b.pts-a.pts)||((b.gd||0)-(a.gd||0))||((b.gf||0)-(a.gf||0)));const _ix=_st.findIndex(t=>t&&(t.id===_cl.id));const _me=_ix>=0?_st[_ix]:null;
+              const _tm=(player.teammates||[]).filter(t=>t&&t.name).slice(0,4);const _tg=player.totalGoals||0,_ta=player.totalAssists||0,_tp=player.totalMatches||0;
+              const _trag=[{k:"pres1",e:"🎽",t:"Prima presenza",ok:_tp>=1},{k:"gol1",e:"⚽",t:"Primo gol",ok:_tg>=1},{k:"ass1",e:"🎯",t:"Primo assist",ok:_ta>=1},{k:"pres10",e:"📅",t:"10 presenze",ok:_tp>=10,sub:Math.min(_tp,10)+"/10"},{k:"gol5",e:"🔥",t:"5 gol in Primavera",ok:_tg>=5,sub:Math.min(_tg,5)+"/5"}];
+              return(<div data-cpm="ufficio-primavera-1134" style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
+                <Card style={{padding:"12px 14px"}}>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>Classifica Primavera</div>
+                  {_me?<div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:10}}>
+                    <div style={{fontSize:FS.title,fontWeight:FW.bold,color:TH.text}}>{_ix+1}° <span style={{fontSize:FS.small,color:TH.muted,fontWeight:FW.medium}}>su {_st.length}</span></div>
+                    <div className="cpm-num" style={{fontSize:FS.small,color:TH.muted}}>{_me.pts} pt · {_me.wins}V {_me.draws}N {_me.losses}P · gol {_me.gf}-{_me.ga}</div>
+                  </div>:<div style={{fontSize:FS.small,color:TH.muted}}>La classifica parte con la prima giornata.</div>}
+                </Card>
+                <Card style={{padding:"12px 14px"}}>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>I tuoi primi traguardi</div>
+                  {_trag.map((x,i)=><div key={x.k} style={{display:"flex",alignItems:"center",gap:10,padding:"6px 0",borderTop:i>0?"1px solid "+TH.cardBorder:"none",opacity:x.ok?1:0.62}}>
+                    <span style={{fontSize:FS.bodyLg}}>{x.e}</span><span style={{flex:1,fontSize:FS.small,color:TH.text,fontWeight:x.ok?FW.bold:FW.medium}}>{x.t}</span>
+                    <span className="cpm-num" style={{fontSize:FS.caption,color:x.ok?TH.txGreen:TH.muted}}>{x.ok?"✓ fatto":(x.sub||"da fare")}</span></div>)}
+                </Card>
+                {_tm.length>0&&<Card style={{padding:"12px 14px"}}>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>I tuoi compagni</div>
+                  {_tm.map((t,i)=><div key={t.name} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,padding:"6px 0",borderTop:i>0?"1px solid "+TH.cardBorder:"none"}}>
+                    <span style={{fontSize:FS.small,color:TH.text,fontWeight:FW.bold}}>{t.name}</span><span style={{fontSize:FS.caption,color:TH.muted}}>{((TEAMMATE_ARCHETYPES.find(a=>a.id===t.archetype)||{}).name)||"Compagno"}{t.bond!=null?" · legame "+t.bond+"%":""}</span></div>)}
+                </Card>}
+                <div style={{fontSize:FS.caption,color:TH.faint,textAlign:"center",lineHeight:1.4,padding:"2px 8px"}}>L'ufficio completo (patrimonio, staff privato, investimenti) si apre col primo contratto da professionista.</div>
+              </div>);})():<Card style={{padding:"20px",textAlign:"center",fontSize:FS.small,color:TH.muted}}>L'ufficio si apre col primo contratto da professionista: qui gestirai patrimonio, staff privato e investimenti.</Card>):null):!player.hasAgent?(
               <Card style={{padding:"20px",textAlign:"center"}}>
                 <div style={{marginBottom:8,display:"flex",justifyContent:"center",opacity:0.9}}><Figurina tipo="procuratore" chiave="procuratore-libero" larg={40}/></div>
                 <div style={{fontSize:FS.body,fontWeight:900,color:TH.text,marginBottom:6}}>Nessun procuratore</div>
