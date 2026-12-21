@@ -11863,7 +11863,7 @@ const getThisWeekMatchday=()=>{
         return(
           <Card momento="Albo d'oro — storico campioni" style={{marginTop:8,padding:"9px 12px"}}>
             <div data-cpm="albo340" data-lega={lg}>
-              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Albo d'oro — {lg}</div>
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Albo d'oro — {lg}</div><BottoneLeggende382 style={{marginBottom:8}}/>{/* [giro 1138 · PO-382] */}
               {top.length>0&&<div data-cpm="albo340-etichette" style={{display:"flex",gap:6,marginBottom:8,flexWrap:"wrap"}}>
                 {top.map(([club,n],i)=>(
                   <div key={club} style={{display:"flex",alignItems:"center",gap:4,padding:"3px 9px",borderRadius:RAD.pill,background:i===0?TH.bgAmber:TH.surface2,border:"1px solid "+(i===0?TH.bdAmber:TH.divider),fontSize:FS.caption}}>
