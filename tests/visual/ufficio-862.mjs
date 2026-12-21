@@ -75,7 +75,8 @@ async function braccio(rosso, r869, rSed) {
   /* B · Salta */
   if (R.A.ufficio) { await page.click('[data-cpm="ufficio862-salta"]'); await sleep(900); }
   R.B = await vista();
-  R.B.dialog = await page.evaluate(() => { const d = document.querySelector('[role="dialog"]'); return d ? { domanda: /mi aspettavo di più/.test(d.innerText), risposte: [...d.querySelectorAll('button')].filter(x => (x.textContent || '').length > 8 && !/Annulla/.test(x.textContent)).length } : null; });
+  R.B.dialog = await page.evaluate(() => { /* [giro 1176 · PO-1402] la finestra che il giocatore VEDE: quella in cima nel punto centrale. Il salvataggio S12 apre anche «Dieci anni di te» (giro 447) sotto il colloquio, e la prima [role=dialog] del documento era quella: la domanda c'era, il guardiano guardava la finestra sbagliata */
+    const d = [...document.querySelectorAll('[role="dialog"]')].find(q => { const r = q.getBoundingClientRect(); const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return el && q.contains(el); }) || null; return d ? { domanda: /mi aspettavo di più/.test(d.innerText), risposte: [...d.querySelectorAll('button')].filter(x => (x.textContent || '').length > 8 && !/Annulla/.test(x.textContent)).length } : null; });
   await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(q => /^Annulla$/.test((q.textContent || '').trim())); if (x) x.click(); }); await sleep(700);
   /* C · colloquio senza tema */
   R.qC = await page.evaluate(() => window.__CPM_CAREER.misterUfficio862(null)); await sleep(1500);
