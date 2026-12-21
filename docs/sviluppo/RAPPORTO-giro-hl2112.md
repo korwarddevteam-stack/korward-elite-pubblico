@@ -140,6 +140,23 @@ portieri e marcatore nominato restano ai loro canali. Il posto vale anche nell'e
 - Guardiano `npm run angolo-2112`: verde gi6/76/77 compagni 4-6, avversari 9; rosso compagni 0-2, avversari 2.
 - `spot-266` e `portatore-286` verdi (anche i rossi si vedono). Foto `giro-hl2112/angolo-prima-dopo.jpg`.
 
+## Pezzo 8 — il fallo tattico riuscito e' un fallo (rosso `__CPM_NO_G2112H`)
+
+Difetto (gi131 «Fallo tattico — ferma il contropiede!», azione «Fallo intelligente in zona», premio `save`): riuscita, la scena
+diceva «Risposta da campione! · Ti getti sulla traiettoria — salvataggio!» e in 3D nessuno cadeva: il pallone ripartiva come dopo un
+intervento qualunque.
+
+Correzione:
+- `src/04` (fabbrica `S()`): flag `falloTattico` congelato sulle azioni difensive «fallo intelligente/tattico» (mai «senza fallo»).
+- `src/15`: con l'azione riuscita il descrittore difensivo diventa il fallo del giro 1022 (chi conduce cade, il pallone resta da lui)
+  e la riga dell'esito ne ha tre sue («Fallo tattico: il contropiede muore lì. Punizione per loro.» …), senza promettere cartellini.
+- `src/05`: titolo suo (`fallo_tattico`: «Fallo tattico!» / «Ripartenza fermata!» / «Contropiede spezzato!»).
+- Il motore non cambia: premio e voto restano quelli di prima.
+
+Guardiano `npm run fallo-tattico-2112` (riga MAPPA di src/04): verde gi131 caduta sì, pallone a 1,11 u da chi cade, riga di fallo;
+rosso caduta no, riga «Ti getti sulla traiettoria». Rigiocati: esiti-96 (D2, B15, D6) verde, catalogo-022 verde, test:logic 57/0,
+mappa-unica verde. Foto `giro-hl2112/fallo-prima-dopo.jpg` (412 px, notte, corpi accesi).
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra

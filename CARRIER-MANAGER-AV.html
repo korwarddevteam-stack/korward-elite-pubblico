@@ -3941,6 +3941,10 @@ const S=(text,zones,mz,sz,actions,lock=false,mm=-1,intro="",type="off",ctx=null,
      direzione sbagliata e 000 gesto scoordinato] L'azione che PROMETTE il fallo subito («Dribbling provocatorio — il fallo c'e'!»)
      ha premio `assist`: il gioco la rendeva come un passaggio a un compagno (regole 7.784/7.798) e il pallone andava indietro a un
      compagno e tornava, mentre il fallo non si vedeva mai. Il flag si congela qui, come gkCall: la regex vive solo in factory. */
+  /* [giro hl2112] il FALLO TATTICO dell'eroe riuscito («Fallo intelligente in zona») e' un fallo voluto: il 3D lo mostra come fallo
+     (chi conduce cade, il pallone resta li') e la riga lo dice, invece di un «salvataggio sulla traiettoria» con l'eroe che riparte
+     palla al piede. Flag congelato qui come falloCercato; rosso __CPM_NO_G2112H. */
+  if(type==="def")actions.forEach(a=>{if(a&&/fallo (intelligente|tattico)/i.test(a.label||"")&&!/senza fallo/i.test(a.label||""))a.falloTattico=true;});
   if(type!=="def")actions.forEach(a=>{if(a&&/il fallo c'è|provocator|guadagna\w* (il |la |un |una )?(fallo|punizione)|cerca\w* il fallo|si lascia cadere/i.test(a.label||""))a.falloCercato=true;});
   /* [7.245.0 batch PO gi36 «Guida i compagni» RIUSCITO «Non c'è alcuna parata»] su palla AEREA avversaria,
      l'azione di ORGANIZZAZIONE (guida/organizza) che promette una PARATA (rew save) si risolve col portiere
@@ -5512,6 +5516,7 @@ const HL_OVERLAY_POOLS={
   nothing:["Scelta conservativa","Azione non sfruttata","Si poteva osare di più","Momento sprecato","Gioco sul sicuro"],
   conceded:["Gol subito","Disastro difensivo","Buco in copertura","Lasciato solo l'attaccante","Retroguardia in bambola"],
   foul:["Fallo!","Ammonito","Intervento falloso","Punizione concessa","Entrata in ritardo"],
+  fallo_tattico:["Fallo tattico!","Ripartenza fermata!","Contropiede spezzato!"],/* [giro hl2112] */
   save_hero:(typeof window!=="undefined"&&window.__CPM_NO_SALVA84)?["Che parata!","Il portiere dice no!","Miracolo tra i pali!","Riflesso felino!","Serranda abbassata!","Risposta da campione!"]:["Che intervento!","Salvataggio decisivo!","Porta salvata!","Chiusura provvidenziale!","Serranda abbassata!","Risposta da campione!"],/* [7.999.84 PO-151] «Il portiere dice no!» sopra un muro dell'eroe a centrocampo era il codice 003 del collaudo Codex */
 };
 // ── M1 · UNIFIED OUTCOME MODEL (coerenza overlay↔3D↔cronaca) ──────────────────
@@ -5581,6 +5586,7 @@ function _hlOvlCat(outKey,ok,actionLabel){
   if(outKey==="goal")return"goal";
   if(outKey==="assist")return"assist";
   if(outKey==="chance")return"chance";// [5.78.0 SIT-4] occasione creata (palla buona, conclusione da giocare)
+  if(outKey==="save"&&ok&&/fallo (intelligente|tattico)/.test(L)&&!/senza fallo/.test(L)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2112H))return"fallo_tattico";/* [giro hl2112] il fallo tattico riuscito ha un titolo suo */
   if(outKey==="save")return"save_hero";
   if(outKey==="foul")return"foul";
   if(outKey==="goal_against")return"conceded";
@@ -5614,7 +5620,7 @@ function hlOverlay(outKey,ok,actionLabel,heroFirst,seed,outKind,wood){
   const _crx218=_pas218&&!(typeof window!=='undefined'&&window.__CPM_NO_CROSS218)&&/cross|traverson|pennell|fendente|mette in mezzo|suggerimento dal/i.test(String(actionLabel||""))&&_MISS_OVL_CROSS[_nk];/* [giro 11 PO-218 cross] il cross ha parole sue */
   const pool=_crx218?_MISS_OVL_CROSS[_nk]:_pas218?_MISS_OVL_PASS[_nk]:(_nk==="post"&&wood==="bar")?_BAR_OVL:((_nk&&_MISS_OVL[_nk])||HL_OVERLAY_POOLS[cat]||HL_OVERLAY_POOLS.nothing);/* [7.217.0] stessa famiglia, parole del legno REALMENTE colpito */
   const i=(((seed|0)%pool.length)+pool.length)%pool.length;
-  const good=["goal","assist","chance","pass","cross","dribble","recovery","tackle","save_hero"];
+  const good=["goal","assist","chance","pass","cross","dribble","recovery","tackle","save_hero","fallo_tattico"];
   // [7.136.0 collaudo PO «ogni messaggio esito azione deve avere la sua iconcina, come la catena, il gol ecc.»]
   //   iconcina per FAMIGLIA d'esito → prefissata al titolo dell'overlay (rende ogni esito riconoscibile a colpo d'occhio).
   const icon=(_nk&&_OVL_FAM_ICON[_nk])||_OVL_CAT_ICON[cat]||"⚽";
@@ -5640,7 +5646,7 @@ function _ovlSpreca298(es,label,ric,seed){const P=_SPRECA_OVL298[es]||_SPRECA_OV
   return {text:P[i].replace(/\{G\}/g,_giocata298(label)).replace(/\{C\}/g,ric||"il compagno"),tone:"partial",cat:"spreca",fam:null,icon:"🅰️"};}
 function _txSpreca298(es,label,ric,seed){const P=_SPRECA_TX298[es]||_SPRECA_TX298.saved;const i=(((seed|0)%P.length)+P.length)%P.length;return P[i].replace(/\{C\}/g,ric||"il compagno");}
 // [7.136.0] mappe iconcina esito — per categoria (cat) e per famiglia granulare del "miss" (fam)
-const _OVL_CAT_ICON={goal:"⚽",assist:"🅰️",chance:"✨",pass:"🎯",cross:"↗️",dribble:"🌀",recovery:"🔄",tackle:"🛡️",save_hero:(typeof window!=="undefined"&&window.__CPM_NO_SALVA84)?"🧤":"🛡️",miss:"❌",miss_big:"😱",pass_fail:"✂️",dribble_fail:"🚫",def_fail:"⚠️",nothing:"😐",conceded:"🥅",foul:"🟨"};
+const _OVL_CAT_ICON={fallo_tattico:"🛡️",goal:"⚽",assist:"🅰️",chance:"✨",pass:"🎯",cross:"↗️",dribble:"🌀",recovery:"🔄",tackle:"🛡️",save_hero:(typeof window!=="undefined"&&window.__CPM_NO_SALVA84)?"🧤":"🛡️",miss:"❌",miss_big:"😱",pass_fail:"✂️",dribble_fail:"🚫",def_fail:"⚠️",nothing:"😐",conceded:"🥅",foul:"🟨"};
 const _OVL_FAM_ICON={post:"🎯",saved:"🧤",blocked:"🧱",intercepted:"✂️",wide:"💨",corner:"🚩",foul:"🟢",offside:"🚩"};
 // Sprint 82 — ~100 stadium names across 6 tiers + U18 pool
 const STADIUMS=["Stadio Olimpico Giovanile","Arena Primavera","Centro Sportivo Terre Rosse","Stadio Accademia del Borgo","Arena della Gioventù","Campo Sportivo Lambro","Stadio Bertolotti","Arena Giovanile Sismondi","Centro Federale Valdarno","Stadio del Settore Giovanile","Campo dei Tigli","Arena Academy Nord"];// [5.96.0 CR-1] bonifica: via Coverciano/Braglia/Vismara/Galli (riferimenti reali)
@@ -51890,6 +51896,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
        piedi e ripartiva palla al piede. Ora il 3D riceve un fallo: chi aveva il pallone cade, il pallone resta li' (punizione).
        Rosso __CPM_NO_G1022H. */
     if(!ok&&key==="foul"&&_isDefHL76&&!(typeof window!=='undefined'&&window.__CPM_NO_G1022H))_defTraj={kind:"foul",poss:"opp",arcH:0.12,arcDur:0.45,side:_defTraj&&_defTraj.side};
+    const _tat2112=!!(ok&&action&&action.falloTattico&&_isDefHL76&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112H));/* [giro hl2112] fallo tattico riuscito = fallo vero in 3D */
+    if(_tat2112)_defTraj={kind:"foul",poss:"opp",arcH:0.12,arcDur:0.45,side:_defTraj&&_defTraj.side,tattico:true};
     /* [7.239.0 #55 batch PO gi45 «Non si vede la parata/il tackle» + cluster storico gi31-36] LA SCENA
        DIFENSIVA HA UN PRIMA: finora la minaccia era implicita (la palla nasceva accanto all'eroe e si
        spostava di 4u) e l'intervento non aveva nulla contro cui leggersi. Due famiglie STRUTTURALI
@@ -51925,7 +51933,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     const _dr112=(!ok&&!_du98&&!_fc98&&action&&action.drb95&&key==="intercept"&&!(typeof window!=='undefined'&&window.__CPM_NO_G95D2));
     if(_du98||_fc98||_dr112)_outKind="dispossessed";
     const _du98tx=_dr112?["🌀 La finta non inganna il difensore: legge il cambio di passo e ti porta via il pallone.","🛡️ Il marcatore non abbocca alla finta e chiude: palla persa nel duello."]:_fc98?["😤 Resisti alla carica, ma l'arbitro lascia correre: il difensore ti porta via il pallone.","🛡️ Niente fallo: il marcatore entra pulito e recupera il pallone."]:_du98?["💪 Il marcatore vince il corpo a corpo e ti porta via il pallone.","😤 Spinto via dal difensore: palla persa prima dello scarico.","🛡️ Provi a coprirla col corpo, ma il marcatore la sporca e la recupera."]:null;
-    const txt=_du98tx?_du98tx[(((_seedOvl|0)%_du98tx.length)+_du98tx.length)%_du98tx.length]:_sp298?_txSpreca298(_sp298,action.label,_ricNome298(castBrainRef.current),_seedOvl):_ch241?_ch241[_seedOvl%_ch241.length]:_cond70?_COND70[_seedOvl%_COND70.length]:_woodTx?_woodTx[_seedOvl%_woodTx.length]:_txP218?_txP218[_seedOvl%_txP218.length]:(_nkTx&&_MISS_TX[_nkTx])?((_nkTx==="wide"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112B))?_WIDE_TX2112:_MISS_TX[_nkTx])[((_nkTx==="saved"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1351))?hashStr("parata1351|"+_seedOvl):_seedOvl)%_MISS_TX[_nkTx].length]/* [giro hl2112] tiro fuori: la riga dice il lato, come il 3D *//* [giro 1120 PO-1351] la frase della parata si rimescola: in partita col solo _seedOvl uscivano sempre le prime tre (0 tuffi su 7) */:(_reb840?_reb840[_seedOvl%_reb840.length]:(_chanceDrb?OUTCOME_TX.chance_dribble[_seedOvl%OUTCOME_TX.chance_dribble.length]:((typeof window!=='undefined'&&window.__CPM_OUTTX_FORZA&&OUTCOME_TX[key]&&OUTCOME_TX[key].find(x=>x.indexOf(window.__CPM_OUTTX_FORZA)>=0))||pick(OUTCOME_TX[key]||["Azione completata."]))));/* __CPM_OUTTX_FORZA: solo sonde, impone la frase che contiene il testo dato */// [5.90.0] cronaca dedicata all'uomo saltato
+    const _TAT2112=["⚠️ Fallo tattico: il contropiede muore lì. Punizione per loro.","🛡️ Lo fermi con le cattive a metà campo: azione spezzata.","🧠 Fallo intelligente — la ripartenza è fermata sul nascere."];
+    const txt=_tat2112?_TAT2112[_seedOvl%_TAT2112.length]:_du98tx?_du98tx[(((_seedOvl|0)%_du98tx.length)+_du98tx.length)%_du98tx.length]:_sp298?_txSpreca298(_sp298,action.label,_ricNome298(castBrainRef.current),_seedOvl):_ch241?_ch241[_seedOvl%_ch241.length]:_cond70?_COND70[_seedOvl%_COND70.length]:_woodTx?_woodTx[_seedOvl%_woodTx.length]:_txP218?_txP218[_seedOvl%_txP218.length]:(_nkTx&&_MISS_TX[_nkTx])?((_nkTx==="wide"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112B))?_WIDE_TX2112:_MISS_TX[_nkTx])[((_nkTx==="saved"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1351))?hashStr("parata1351|"+_seedOvl):_seedOvl)%_MISS_TX[_nkTx].length]/* [giro hl2112] tiro fuori: la riga dice il lato, come il 3D *//* [giro 1120 PO-1351] la frase della parata si rimescola: in partita col solo _seedOvl uscivano sempre le prime tre (0 tuffi su 7) */:(_reb840?_reb840[_seedOvl%_reb840.length]:(_chanceDrb?OUTCOME_TX.chance_dribble[_seedOvl%OUTCOME_TX.chance_dribble.length]:((typeof window!=='undefined'&&window.__CPM_OUTTX_FORZA&&OUTCOME_TX[key]&&OUTCOME_TX[key].find(x=>x.indexOf(window.__CPM_OUTTX_FORZA)>=0))||pick(OUTCOME_TX[key]||["Azione completata."]))));/* __CPM_OUTTX_FORZA: solo sonde, impone la frase che contiene il testo dato */// [5.90.0] cronaca dedicata all'uomo saltato
     if(typeof window!=='undefined'&&window.__CPM_REC){try{(window.__CPM_CRO802=window.__CPM_CRO802||[]).push({t:clockRef.current|0,txt:"▶ scelta: "+String((action&&action.label)||"")+" → "+String(key||"")+(ok?" riuscito":" fallito"),intro:1});}catch(_e838){}}/* [7.838 strumento, AC] anche la SCELTA del player entra nel diario: e' l'azione che lui ha fatto prima dell'esito */
     const _ovl=_sp298?_ovlSpreca298(_sp298,action.label,_ricNome298(castBrainRef.current),_seedOvl):hlOverlay(key,ok,action.label,(player.name||"").split(" ")[0],_seedOvl,_isDefHL76?null:_outKind,_isDefHL76?null:_wood);/* [7.113.0 audit massivo · fix D1] HL DIFENSIVO fallito: l'overlay NON usa più l'esito OFFENSIVO del motore (_outKind da decideExecution('intercept') → mappato a «parata/fuori») ma il pool def_fail coerente («L'avversario passa») — allineato al gate del `!_isDefHL76` che già escludeva cronaca/memoria/CoherenceCheck. Prima l'overlay diceva «Grande parata del portiere» su un contrasto perso, senza portiere in scena */
     /* [giro hl2112 pezzo 4] la PARATA COMODA non e' una «Grande parata»: la riga sotto dice «para comodo / parata facile» e il 3D (pezzo 3)
