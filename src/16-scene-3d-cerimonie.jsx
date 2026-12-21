@@ -8483,6 +8483,106 @@ function pullman1020(o){try{if(!_g1020())return false;o=o||{};const c=o.context|
   if(o.isHome!==false)return false;const p=o.player||{};if((p.proStatus||"u18")!=="pro")return false;
   if(c==="euro_group"||c==="euro_ko")return true;
   return (+o.peso||0)>=6;}catch(_e){return false;}}
+/* [giro 1180 PO-1406] PULLMAN IN ARRIVO: piu' dettagli, credibili (Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli... credibili e
+   realistici»). Il marciapiede in primo piano (mezzo quadro) era una griglia di quadrotti tutti uguali: ora masselli a corsi sfalsati con tinte,
+   smussi, giunti e macchie, il bordo in granito; sulla strada le strisce pedonali, le caditoie lungo il cordolo, due tombini e qualche pozzanghera
+   lucida; sul marciapiede cestini, panchine, fioriere con le siepi e una rastrelliera. Nel cielo nuvole basse accese dalla citta' e, all'orizzonte,
+   lo skyline con le finestre. Il pullman: luci di ingombro arancioni sulla fiancata, sportelli del bagagliaio coi maniglioni, tergicristalli,
+   targa, botole sul tetto, paraspruzzi. Costo: i pezzi piccoli fermi del piazzale (paletti, lampioni, tornelli, strisce) vengono UNITI per finitura
+   (Standard coi colori nei vertici: il metallo resta metallo), cosi' le chiamate scendono. Rosso window.__CPM_NO_G1180 = di prima.
+   Testimone window.__CPM_PULL1180. Guardiano npm run pullman-1180. */
+function _g1180(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1180);}catch(_e){return true;}}
+function _pullman1180(o){const {T,scene,bus,tela,R,noi,noi2,loro,mv,escludi}=o;const W={pavimento:0,pozzanghere:0,arredi:0,strisce:0,bus:0,nuvole:0,skyline:0,pezzi:0,unite:0,chiamateUnite:0};
+  const ag=m=>{m.userData.s1180=1;scene.add(m);W.pezzi++;return m;};const S=(c,r,me)=>new T.MeshStandardMaterial({color:c,roughness:r==null?0.7:r,metalness:me||0});
+  const t1=(w,h,f)=>{const t=tela(w,h,f);t.anisotropy=1;return t;};
+  /* 1. il marciapiede: masselli 30x15 a corsi sfalsati (una tela = 2,4 m), tinte diverse, smusso chiaro, giunto scuro, macchie */
+  if(mv&&mv.material){const tp=tela(512,512,g=>{g.fillStyle="#26282d";g.fillRect(0,0,512,512);
+      for(let r=0;r<16;r++)for(let c=-1;c<8;c++){const x=c*64+((r%2)?32:0),y=r*32;const v=R(r*31+c*7+3000);const b=58+(v*22|0),w=R(r*17+c*5+3100)<0.06;
+        g.fillStyle=w?`rgb(${b+18},${b+17},${b+14})`:`rgb(${b},${b+2},${b+6})`;g.fillRect(x+2,y+2,60,28);
+        g.fillStyle="rgba(255,255,255,0.09)";g.fillRect(x+2,y+2,60,2);g.fillRect(x+2,y+2,2,28);g.fillStyle="rgba(0,0,0,0.22)";g.fillRect(x+2,y+28,60,2);g.fillRect(x+60,y+2,2,28);}
+      for(let i=0;i<26;i++){const rg=g.createRadialGradient(0,0,0,0,0,1);rg.addColorStop(0,"rgba(10,12,16,0.32)");rg.addColorStop(1,"rgba(10,12,16,0)");
+        g.save();g.translate(R(i+3200)*512,R(i+3300)*512);g.scale(12+R(i+3400)*40,8+R(i+3500)*22);g.fillStyle=rg;g.beginPath();g.arc(0,0,1,0,Math.PI*2);g.fill();g.restore();}
+      for(let i=0;i<500;i++){const v=R(i+3600)<0.5?255:0;g.fillStyle=`rgba(${v},${v},${v},0.06)`;g.fillRect(R(i+3700)*512,R(i+3800)*512,2,2);}});
+    tp.wrapS=tp.wrapT=T.RepeatWrapping;tp.repeat.set(200/2.4,10/2.4);tp.anisotropy=2;const old=mv.material.map;mv.material.map=tp;mv.material.needsUpdate=true;try{old&&old.dispose();}catch(_e){}W.pavimento=1;
+    /* il bordo in granito chiaro accanto al cordolo */const gr=new T.Mesh(new T.BoxGeometry(200,0.02,0.5),S(0x868a91,0.75));gr.position.set(0,0.17,1.0);ag(gr);}
+  /* 2. la strada: strisce pedonali a sinistra della sosta, caditoie lungo il cordolo, tombini */
+  {const mW=S(0xe6e2d4,0.6);for(let k=0;k<8;k++){const st=new T.Mesh(new T.PlaneGeometry(3.0,0.5),mW);st.rotation.x=-Math.PI/2;st.position.set(-12,0.022,-1.6-k*1.0);ag(st);W.strisce++;}
+    const tg=t1(128,64,g=>{g.fillStyle="#3a3d42";g.fillRect(0,0,128,64);g.fillStyle="#0b0c0e";for(let i=0;i<9;i++)g.fillRect(10+i*12,10,6,44);g.strokeStyle="#55595f";g.lineWidth=4;g.strokeRect(2,2,124,60);});
+    const mG=new T.MeshStandardMaterial({map:tg,roughness:0.45,metalness:0.6});
+    for(let x=-50;x<=50;x+=12.5){const c=new T.Mesh(new T.PlaneGeometry(0.9,0.42),mG);c.rotation.x=-Math.PI/2;c.position.set(x+3,0.024,-1.3);ag(c);const c2=c.clone();c2.position.set(x-2,0.024,-9.1);ag(c2);}
+    const tt=t1(128,128,g=>{g.fillStyle="#2c2e33";g.fillRect(0,0,128,128);g.strokeStyle="#4b4f56";g.lineWidth=6;g.beginPath();g.arc(64,64,58,0,Math.PI*2);g.stroke();
+      g.strokeStyle="#3d4046";g.lineWidth=3;for(let i=-4;i<=4;i++){g.beginPath();g.moveTo(14,64+i*11);g.lineTo(114,64+i*11);g.stroke();}
+      g.fillStyle="#1d1f23";g.font="bold 14px Arial";g.textAlign="center";g.fillText("FOGNATURA",64,70);});
+    const mT=new T.MeshStandardMaterial({map:tt,roughness:0.5,metalness:0.5,transparent:false});
+    for(const [x,z] of [[-22,-5.2],[18,-4.6]]){const tb=new T.Mesh(new T.CircleGeometry(0.42,20),mT);tb.rotation.x=-Math.PI/2;tb.position.set(x,0.023,z);ag(tb);}}
+  /* 3. qualche pozzanghera lucida (asfalto bagnato): riflette le luci del piazzale */
+  {const ta=t1(128,128,g=>{const rg=g.createRadialGradient(64,64,8,64,64,64);rg.addColorStop(0,"rgba(255,255,255,1)");rg.addColorStop(0.65,"rgba(255,255,255,0.85)");rg.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=rg;g.fillRect(0,0,128,128);});
+    const mP=new T.MeshStandardMaterial({color:0x1a1f29,opacity:0.8,alphaMap:ta,transparent:true,depthWrite:false,roughness:0.06,metalness:0.35,polygonOffset:true,polygonOffsetFactor:-2});
+    const geo=[];for(const [x,z,w,d] of [[-16,-2.4,3.4,1.6],[-7,-8.2,2.6,1.2],[12,-2.0,4.2,1.8],[-26,-7.4,3.0,1.4],[24,-8.0,3.6,1.3],[-3,-5.0,2.0,0.9]]){
+      const pg=new T.PlaneGeometry(w,d);pg.rotateX(-Math.PI/2);pg.translate(x,z>0?0.172:0.026,z);geo.push(pg);W.pozzanghere++;}
+    const P=[],N=[],U=[];geo.forEach(g0=>{const g=g0.toNonIndexed();for(let i=0;i<g.attributes.position.count;i++){P.push(g.attributes.position.getX(i),g.attributes.position.getY(i),g.attributes.position.getZ(i));N.push(0,1,0);U.push(g.attributes.uv.getX(i),g.attributes.uv.getY(i));}g.dispose();g0.dispose();});
+    const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));G.setAttribute('uv',new T.Float32BufferAttribute(U,2));
+    const pz=new T.Mesh(G,mP);pz.renderOrder=1;ag(pz);}
+  /* 4. il marciapiede vicino: cestini, panchine, fioriere con la siepe, una rastrelliera (tutto basso: non copre mai il pullman) */
+  {const mVer=S(0x24392c,0.55,0.4),mLeg=S(0x6b4a2e,0.8),mFe=S(0x30343b,0.45,0.6),mCem=S(0x9b9890,0.9),mFo=S(0x2e4a26,0.95),mFo2=S(0x3b5a2c,0.95),mCr=S(0xb8bec7,0.3,0.8);
+    const bx=(w,h,d,m,x,y,z,ry)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),m);b.position.set(x,y,z);if(ry)b.rotation.y=ry;ag(b);return b;};
+    const cy=(r1,r2,h,m,x,y,z,s)=>{const c=new T.Mesh(new T.CylinderGeometry(r1,r2,h,s||12),m);c.position.set(x,y,z);ag(c);return c;};
+    for(const x of [-30,-8.5,14,33]){cy(0.26,0.24,0.85,mVer,x,0.585,2.0);cy(0.29,0.29,0.06,mFe,x,1.03,2.0);W.arredi++;}
+    for(const x of [-24,-11.5,26]){for(let k=0;k<4;k++)bx(1.8,0.05,0.1,mLeg,x,0.62,3.1+k*0.13);for(let k=0;k<3;k++)bx(1.8,0.1,0.05,mLeg,x,0.78+k*0.12,3.6);
+      for(const dx of [-0.75,0.75]){bx(0.06,0.46,0.5,mFe,x+dx,0.39,3.3);bx(0.06,0.42,0.06,mFe,x+dx,0.84,3.62);}W.arredi++;}
+    for(const [x,zf] of [[-36,6.8],[-13.6,4.4],[-5.5,4.6],[20,6.8],[40,6.8]]){cy(0.75,0.68,0.55,mCem,x,0.435,zf,16);const s=new T.Mesh(new T.IcosahedronGeometry(0.7,2),R(x+4000)<0.5?mFo:mFo2);s.scale.set(1,0.7,1);s.position.set(x,0.95,zf);ag(s);W.arredi++;}
+    for(let k=0;k<5;k++){const a=new T.Mesh(new T.TorusGeometry(0.38,0.03,6,14,Math.PI),mCr);a.position.set(-10.4+k*0.7,0.16,6.3);ag(a);}W.arredi++;}
+  /* 5. il pullman: luci di ingombro, sportelli del bagagliaio coi maniglioni, tergicristalli, targa, botole, paraspruzzi (coordinate del pullman) */
+  if(bus){const HL=6.2,Z=1.275;const add=(geo,m,x,y,z,ry)=>{const ms=new T.Mesh(geo,m);ms.position.set(x,y,z);if(ry)ms.rotation.y=ry;ms.userData.s1180=1;bus.add(ms);W.bus++;return ms;};
+    const mAmb=new T.MeshBasicMaterial({color:0xffa53a}),mSc=S(0x111318,0.5),mCr=S(0xcfd5de,0.25,0.85),mGo=S(0x15171b,0.85);
+    for(const lato of [1,-1]){for(let i=0;i<6;i++)add(new T.BoxGeometry(0.16,0.07,0.03),mAmb,-5.2+i*2.05,0.5,lato*(Z+0.03));
+      for(const x of [-2.25,-0.75,0.75,2.25]){add(new T.BoxGeometry(0.025,0.82,0.02),mSc,x,0.92,lato*(Z+0.02));add(new T.BoxGeometry(0.34,0.04,0.04),mCr,x+0.5,1.12,lato*(Z+0.035));}
+      add(new T.BoxGeometry(4.5,0.025,0.02),mSc,0,1.34,lato*(Z+0.02));
+      for(const x of [4.1,-3.0,-4.3])add(new T.BoxGeometry(0.5,0.32,0.02),mGo,x+(x>0?-0.7:0.7),0.3,lato*(Z-0.05));}
+    for(const z of [-0.55,0.55]){const w=add(new T.BoxGeometry(0.03,0.03,0.95),mSc,HL+0.02,1.38,z);w.rotation.x=z>0?0.5:-0.5;}
+    const tg=t1(256,64,g=>{g.fillStyle="#f4f4f0";g.fillRect(0,0,256,64);g.fillStyle="#1d4ed8";g.fillRect(0,0,26,64);g.fillRect(230,0,26,64);g.fillStyle="#111";g.font="bold 40px Arial";g.textAlign="center";g.textBaseline="middle";g.fillText("FX 120 KE",128,34);});
+    for(const [x,ry] of [[HL+0.15,Math.PI/2],[-HL-0.15,-Math.PI/2]])add(new T.PlaneGeometry(0.52,0.13),new T.MeshStandardMaterial({map:tg,roughness:0.5}),x,0.58,0,ry);
+    for(const x of [1.6,-1.8]){add(new T.BoxGeometry(0.9,0.1,0.7),S(0xcfd3da,0.4),x,3.72,0);}
+    for(const z of [-1.05,1.05])add(new T.BoxGeometry(0.12,0.12,0.12),mAmb,HL-0.85,3.62,z);
+    /* unione dei pezzi aggiunti nel pullman, per finitura (coordinate locali del pullman) */
+    {bus.updateMatrix();const inv=new T.Matrix4();const per=new Map();bus.children.forEach(m=>{if(!m.userData.s1180||!m.isMesh||m.material.map)return;const mt=m.material;const k=mt.isMeshBasicMaterial?"B":(mt.roughness.toFixed(2)+"|"+mt.metalness.toFixed(2));if(!per.has(k))per.set(k,[]);per.get(k).push(m);});
+      per.forEach((Li,k)=>{if(Li.length<2)return;const P=[],N=[],C=[],c=new T.Color();Li.forEach(m=>{m.updateMatrix();const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();g.applyMatrix4(m.matrix);c.copy(m.material.color);
+          const p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(n.getX(i),n.getY(i),n.getZ(i));C.push(c.r,c.g,c.b);}g.dispose();bus.remove(m);W.unite++;});
+        const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));G.setAttribute('color',new T.Float32BufferAttribute(C,3));
+        const s=Li[0].material;const mt=k==="B"?new T.MeshBasicMaterial({vertexColors:true}):new T.MeshStandardMaterial({vertexColors:true,roughness:s.roughness,metalness:s.metalness});
+        const mm=new T.Mesh(G,mt);mm.userData.s1180u=1;bus.add(mm);W.chiamateUnite++;});}}
+  /* 6. il cielo: nuvole basse accese dal basso dalla citta' e skyline all'orizzonte (senza nebbia) */
+  {const tn=t1(512,128,g=>{g.clearRect(0,0,512,128);g.scale(0.5,0.5);for(let i=0;i<70;i++){const x=R(i+5000)*1024,y=60+R(i+5100)*150,rx=60+R(i+5200)*140,ry=14+R(i+5300)*26;
+        for(const dx of [-1024,0,1024]){const rg=g.createRadialGradient(0,0,0,0,0,1);const a=0.3+R(i+5400)*0.28;rg.addColorStop(0,`rgba(${110+(y/3|0)},${96+(y/5|0)},${124},${a})`);rg.addColorStop(1,"rgba(60,60,90,0)");
+          g.save();g.translate(x+dx,y);g.scale(rx,ry);g.fillStyle=rg;g.beginPath();g.arc(0,0,1,0,Math.PI*2);g.fill();g.restore();}}});
+    tn.wrapS=T.RepeatWrapping;const nv=new T.Mesh(new T.CylinderGeometry(250,250,120,48,1,true),new T.MeshBasicMaterial({map:tn,transparent:true,depthWrite:false,fog:false,side:T.BackSide}));nv.position.y=70;nv.renderOrder=-1;ag(nv);W.nuvole=1;
+    const ts=t1(2048,256,g=>{g.clearRect(0,0,2048,256);let x=0,i=0;while(x<2048){const w=18+R(i+6000)*46,h=24+R(i+6100)*(R(i+6200)<0.18?210:70);g.fillStyle="#0a0f1d";g.fillRect(x,256-h,w,h);
+        for(let yy=256-h+5;yy<252;yy+=7)for(let xx=x+3;xx<x+w-4;xx+=6)if(R(i*97+yy*13+xx)<0.22){g.fillStyle=R(xx+yy)<0.7?"rgba(255,206,140,0.85)":"rgba(170,200,255,0.7)";g.fillRect(xx,yy,3,3);}
+        if(h>150){g.fillStyle="#ff3b2a";g.fillRect(x+w/2-1,256-h-4,3,3);}x+=w+R(i+6300)*8;i++;}
+      /* il centro della citta' nella direzione dello sguardo (u 0,64-0,85 della tela): qualche torre che spunta oltre la facciata */
+      let xk=1290;for(let k=0;k<8;k++){const w=14+R(k+6600)*20,h=50+R(k+6700)*(k%3===1?140:90),x=xk;xk+=w+14+R(k+6500)*44;g.fillStyle="#0b1020";g.fillRect(x,256-h,w,h);
+        for(let yy=256-h+6;yy<252;yy+=6)for(let xx=x+3;xx<x+w-4;xx+=5)if(R(k*131+yy*7+xx*3)<0.26){g.fillStyle=R(xx*5+yy)<0.75?"rgba(255,206,140,0.9)":"rgba(170,200,255,0.75)";g.fillRect(xx,yy,2,3);}
+        if(h>120){g.fillStyle="#ff3b2a";g.fillRect(x+w/2-2,256-h-5,4,4);}}});
+    ts.wrapS=T.RepeatWrapping;ts.repeat.set(2,1);const sk=new T.Mesh(new T.CylinderGeometry(200,200,110,64,1,true),new T.MeshBasicMaterial({map:ts,transparent:true,alphaTest:0.4,fog:false,side:T.BackSide}));sk.position.y=53;ag(sk);W.skyline=1;}
+  /* 7. UNIONE dei pezzi piccoli fermi del piazzale (paletti, lampioni, tornelli, strisce, arredi): Standard coi colori nei vertici per finitura */
+  {scene.updateMatrixWorld(true);const no=new Set(escludi||[]);const per=new Map(),luci=[],perMap=new Map();const ob0=T.Material.prototype.onBeforeCompile;
+    const fuori=m=>{let p=m;while(p){if(no.has(p))return true;p=p.parent;}return false;};
+    scene.traverse(m=>{if(!m.isMesh||m.isSkinnedMesh||m.isInstancedMesh||Array.isArray(m.material)||fuori(m))return;const mt=m.material;
+      if(mt.transparent||mt.vertexColors||mt.alphaTest>0||mt.alphaMap||mt.emissiveMap||(mt.onBeforeCompile&&mt.onBeforeCompile!==ob0))return;
+      if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();const sc=m.getWorldScale(new T.Vector3());if(m.geometry.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z)>4.5)return;
+      if(mt.isMeshBasicMaterial){if(!mt.map)luci.push(m);return;}
+      if(!mt.isMeshStandardMaterial)return;
+      if(mt.map){if(!perMap.has(mt))perMap.set(mt,[]);perMap.get(mt).push(m);return;}
+      const k=mt.roughness.toFixed(2)+"|"+mt.metalness.toFixed(2)+"|"+mt.emissive.getHexString()+"|"+mt.side;if(!per.has(k))per.set(k,[]);per.get(k).push(m);});
+    const fondi=(Li,colori)=>{const P=[],N=[],U=[],C=[],c=new T.Color();Li.forEach(m=>{const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();g.applyMatrix4(m.matrixWorld);c.copy(m.material.color);
+        const p=g.attributes.position,nn=g.attributes.normal,uv=g.attributes.uv;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(nn.getX(i),nn.getY(i),nn.getZ(i));if(colori)C.push(c.r,c.g,c.b);else U.push(uv?uv.getX(i):0,uv?uv.getY(i):0);}g.dispose();
+        if(m.parent)m.parent.remove(m);W.unite++;});
+      const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));if(colori)G.setAttribute('color',new T.Float32BufferAttribute(C,3));else G.setAttribute('uv',new T.Float32BufferAttribute(U,2));return G;};
+    per.forEach(Li=>{if(Li.length<2)return;const s=Li[0].material;const m=new T.Mesh(fondi(Li,true),new T.MeshStandardMaterial({vertexColors:true,roughness:s.roughness,metalness:s.metalness,emissive:s.emissive.clone(),side:s.side}));m.userData.s1180u=1;scene.add(m);W.chiamateUnite++;});
+    if(luci.length>1){const m=new T.Mesh(fondi(luci,true),new T.MeshBasicMaterial({vertexColors:true}));m.userData.s1180u=1;scene.add(m);W.chiamateUnite++;}
+    perMap.forEach((Li,mt)=>{if(Li.length<2)return;const m=new T.Mesh(fondi(Li,false),mt);m.userData.s1180u=1;scene.add(m);W.chiamateUnite++;});}
+  try{window.__CPM_PULL1180=W;}catch(_e){}
+  return W;}
 function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
   const ref=React.useRef(null);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;const [nero,setNero]=React.useState(false);
   const nomeClub=(club&&(club.n||club.name))||"La squadra",nomeStadio=String(stadio||(opp&&((opp.n||opp.name)?"Stadio "+(opp.n||opp.name):""))||"Lo stadio");
@@ -8614,7 +8714,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
     /* ── dettagli del piazzale: marciapiede vicino con cordolo, lampioni accesi, paletti; all'ingresso la pensilina e le bandiere del club di casa ── */
     {const mCord=new T.MeshStandardMaterial({color:0x6a6e76,roughness:0.8}),mMar=new T.MeshStandardMaterial({color:0x44474e,roughness:0.95});
       const tm=tela(256,256,g=>{g.fillStyle="#43464c";g.fillRect(0,0,256,256);for(let i=0;i<8;i++)for(let j=0;j<8;j++){const v=52+((R(i*8+j+500)*8)|0);g.fillStyle=`rgb(${v},${v+2},${v+6})`;g.fillRect(i*32+1,j*32+1,30,30);}});tm.wrapS=tm.wrapT=T.RepeatWrapping;tm.repeat.set(160,8);
-      const mv=new T.Mesh(new T.BoxGeometry(200,0.16,10),new T.MeshStandardMaterial({map:tm,roughness:0.9}));mv.position.set(0,0.08,5.6);scene.add(mv);
+      const mv=new T.Mesh(new T.BoxGeometry(200,0.16,10),new T.MeshStandardMaterial({map:tm,roughness:0.9}));mv.position.set(0,0.08,5.6);scene.add(mv);scene.userData._mv1180=mv;
       const cd=new T.Mesh(new T.BoxGeometry(200,0.2,0.3),mCord);cd.position.set(0,0.1,0.6);scene.add(cd);const cd2=cd.clone();cd2.position.z=-9.85;scene.add(cd2);
       const alone2=tela(64,64,g=>{const rg=g.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,"rgba(255,226,170,1)");rg.addColorStop(0.35,"rgba(255,210,140,0.45)");rg.addColorStop(1,"rgba(255,210,140,0)");g.fillStyle=rg;g.fillRect(0,0,64,64);});
       const mPal=new T.MeshStandardMaterial({color:0x2e323b,roughness:0.5,metalness:0.6});
@@ -8736,6 +8836,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
         bus.add(rr);ruote.push(rr);}
       const ombraT=tela(128,64,g=>{const rg=g.createRadialGradient(64,32,4,64,32,64);rg.addColorStop(0,"rgba(0,0,0,0.75)");rg.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=rg;g.fillRect(0,0,128,64);});
       const ombra=new T.Mesh(new T.PlaneGeometry(L+3,Wd+2.4),new T.MeshBasicMaterial({map:ombraT,transparent:true,depthWrite:false}));ombra.rotation.x=-Math.PI/2;ombra.position.y=0.03;bus.add(ombra);}
+    if(_g1180()){try{_pullman1180({T,scene,bus,tela,R,noi,noi2,loro,mv:scene.userData._mv1180,escludi:[bus,...bandiere]});}catch(_e){console.warn('pullman1180',_e);}}
     bus.rotation.y=Math.PI;/* il muso guarda verso -x: arriva da destra e si ferma davanti all'ingresso */
     const X0=62,XF=0,ZB=-6.3;const posBus=s=>{if(s<=0)return X0;if(s>=TEMPI1020.arrivo)return XF;const u=s/TEMPI1020.arrivo;return XF+(X0-XF)*Math.pow(1-u,2.2);};
     bus.position.set(X0,0,ZB);
