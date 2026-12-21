@@ -11,6 +11,7 @@ import { startServer, installCdnRoutes, sleep } from './lib/harness.mjs';
 import { conPrivacy542 } from './lib/privacy-542.mjs';
 
 const MIN = +(process.env.CPM_MIN || 5), SEED = +(process.env.CPM_SEED || 1), RATE = +(process.env.CPM_THROTTLE || 1), GLB = process.env.CPM_GLB === '1';
+const LUNGO = process.env.CPM_MODE === 'lungo'; /* carriera lunga: quasi solo avanzamento, niente partite giocate */
 const OUT = new URL(process.env.CPM_OUT || './out/stress-player/r.json', import.meta.url); fs.mkdirSync(new URL('./', OUT), { recursive: true });
 const SHOT = new URL('./', OUT);
 let s = SEED >>> 0; const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); const pick = a => a[Math.floor(rnd() * a.length)];
@@ -71,6 +72,7 @@ async function ripresa() {
 }
 async function partita(giocata) {
   const ok = await page.evaluate(() => { try { return window.__CPM_CAREER.playMatch(); } catch (e) { return 'error:' + e.message; } }).catch(e => 'error:' + e.message);
+  if (ok === 'opening') { await page.evaluate(() => window.__CPM_CAREER.resolveOpening()).catch(() => {}); return 'no:opening'; }
   if (ok !== true) return 'no:' + ok;
   await sleep(1200);
   const on = await page.evaluate(() => typeof window.__CPM_AUTOPLAY === 'function' ? (window.__CPM_AUTOPLAY(true, { seed: 7, policy: 'seeded', tickMs: 300 }), true) : false).catch(() => false);
@@ -85,7 +87,7 @@ const T0 = Date.now(); const FINE = T0 + MIN * 60000;
 await carica(); await memoria('avvio');
 let it = 0, ultimoProg = Date.now(), prev = await snap(), fermo = 0, nextMem = Date.now() + 45000;
 while (Date.now() < FINE) {
-  it++; const r = rnd(); const t0 = Date.now();
+  it++; let r = rnd(); if (LUNGO) r = r < 0.72 ? r * 0.34 / 0.72 : 0.34 + (r - 0.72) / 0.28 * 0.66; /* 72% step, il resto come prima */ const t0 = Date.now();
   let az; ctxLabel = 'it' + it;
   try {
     if (r < 0.34) { az = 'step'; const n = 1 + Math.floor(rnd() * 6); for (let i = 0; i < n; i++) { ctxLabel = 'step'; const x = await page.evaluate(() => { const C = window.__CPM_CAREER; const res = C.step(); return res; }).catch(e => 'error:' + e.message);
@@ -95,7 +97,7 @@ while (Date.now() < FINE) {
         if (rnd() < 0.6) await page.evaluate(() => window.__CPM_CAREER.dismiss()).catch(() => {}); } }
     else if (r < 0.66) { az = 'monkey'; await monkey(4 + Math.floor(rnd() * 14)); }
     else if (r < 0.76) { az = 'tab'; for (const tb of ['dashboard', 'calendar', 'standings', 'training', 'profile', 'dashboard']) { ctxLabel = 'tab:' + tb; await page.evaluate(t => window.__CPM_CAREER.goTab(t), tb).catch(() => {}); await sleep(rnd() < 0.5 ? 0 : 80); } }
-    else if (r < 0.84) { az = 'partita'; ctxLabel = 'partita'; const e = await partita(); if (/^no/.test(String(e))) az = 'partita-non-avviata'; }
+    else if (r < 0.84 && !LUNGO) { az = 'partita'; ctxLabel = 'partita'; const e = await partita(); if (/^no/.test(String(e))) az = 'partita-non-avviata:' + String(e).slice(3, 30); }
     else if (r < 0.90) { az = 'background'; ctxLabel = 'background'; await ripresa(); }
     else if (r < 0.95) { az = 'ricarica'; ctxLabel = 'ricarica'; const a = await ident(); await sleep(700); await carica(); const d = await ident();
       const ok = a && d && a.name === d.name && a.club === d.club && (d.season > a.season || (d.season === a.season && d.week >= a.week - 0)) ; nota('ricariche', { prima: a, dopo: d, ok: !!ok }); if (!ok) nota('blocchi', { ctx: 'salvataggio-diverso', a, d }); }

@@ -1,5 +1,5 @@
 name: Stress da player
-# Sonda sola, nessuna scrittura nel repo. Parte a mano o quando cambia QUESTO file su un ramo claude/**.
+# Sonda sola, nessuna scrittura nel repo. Parte solo a mano (regola del treno).
 # Un giocatore simulato a 412x915 gioca stagioni di fila con tocchi a raffica, Simula/Avanza, partite, background, ricarica.
 on:
   workflow_dispatch:
@@ -7,9 +7,6 @@ on:
       minuti:
         description: 'minuti per ogni lavoro'
         default: '40'
-  push:
-    branches: ['claude/**']
-    paths: ['.github/workflows/stress-player-1160.yml']
 permissions:
   contents: read
 jobs:
@@ -18,9 +15,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { nome: seme1-veloce, seed: 1, throttle: 1, glb: 0 }
-          - { nome: seme2-cpu4, seed: 2, throttle: 4, glb: 0 }
-          - { nome: seme3-3d, seed: 3, throttle: 2, glb: 1 }
+          - { nome: seme1-veloce, seed: 1, throttle: 1, glb: 0, modo: '' }
+          - { nome: seme2-cpu4, seed: 2, throttle: 4, glb: 0, modo: '' }
+          - { nome: lungo-a, seed: 11, throttle: 1, glb: 0, modo: lungo }
+          - { nome: lungo-b, seed: 12, throttle: 2, glb: 0, modo: lungo }
+          - { nome: seme3-3d, seed: 3, throttle: 2, glb: 1, modo: '' }
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -45,7 +44,7 @@ jobs:
       - name: Stress
         working-directory: tests/visual
         run: |
-          CPM_MIN="${{ inputs.minuti || '40' }}" CPM_SEED=${{ matrix.seed }} CPM_THROTTLE=${{ matrix.throttle }} CPM_GLB=${{ matrix.glb }} CPM_OUT=out/stress-player/r.json node stress-player-1160.mjs 2>&1 | tee ../../stress.log
+          CPM_MODE="${{ matrix.modo }}" CPM_MIN="${{ inputs.minuti || '40' }}" CPM_SEED=${{ matrix.seed }} CPM_THROTTLE=${{ matrix.throttle }} CPM_GLB=${{ matrix.glb }} CPM_OUT=out/stress-player/r.json node stress-player-1160.mjs 2>&1 | tee ../../stress.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
