@@ -2238,6 +2238,13 @@ const generateLeagueNews=(player)=>{
   if(!items.length)return[];
   const s0=Math.abs(hashStr(`${player.season||1}_${wk}_ln731`));
   const out=[];for(let i=0;i<Math.min(3,items.length);i++)out.push(items[(s0+i*2)%items.length]);
+  /* [PO-394] con la lotta salvezza aperta la prima notizia e' della piazza: tifosi in ansia o in contestazione, con i punti veri */
+  try{const L=typeof lottaSalvezza394==="function"?lottaSalvezza394(player,wk):null;
+    if(L&&L.attiva){const club=player.club?.n||"la squadra",d=L.distanza,pt=x=>x===1?"un punto":x+" punti";
+      const TIF={contestazione:[`Contestazione sotto la sede: i tifosi del ${club} chiedono «tirate fuori gli attributi», la salvezza è a ${pt(d)}.`,`Striscione al campo d'allenamento: «Questa maglia non si retrocede». Il ${club} è a ${pt(d)} dalla salvezza.`],
+        preoccupati:[`Piazza in ansia: il ${club} è in zona retrocessione${d>0?", a "+pt(d)+" dalla salvezza":" a pari punti con chi si salva"}. Allenamento a porte aperte per il sostegno dei tifosi.`,`I tifosi del ${club} scrivono alla squadra: «Ci crediamo fino all'ultima giornata». Si è al ${L.pos}° posto, in zona retrocessione.`],
+        "fiato sospeso":[`Fiato sospeso in città: il ${club} è appena sopra la zona retrocessione${d>0?", con "+pt(d)+" di margine":", a pari punti"}.`,`Radio locali in fermento: «Ogni partita ora è una finale». Il ${club} ${d>0?"ha "+pt(d)+" sulla terzultima":"è a pari punti con la terzultima"}.`]}[L.umore]||[];
+      if(TIF.length){out.unshift({e:L.umore==="contestazione"?"📢":"🆘",txt:TIF[s0%TIF.length],k:"tifosi394"});out.length=Math.min(out.length,3);}}}catch(_e){}
   return out.filter((x,i)=>out.findIndex(y=>y.txt===x.txt)===i);
 };
 /* Sprint 128 — Risultati Internazionali (altri campionati, seeded) */

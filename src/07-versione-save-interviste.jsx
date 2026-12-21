@@ -1512,6 +1512,27 @@ const IV_FATTI183=[
   {tone:"diretto",txt:"Chi dice di non avere paura mente. Ma la paura va trasformata in rabbia.",ef:{m:-1,p:5,t:-1}},
   {tone:"umile",txt:"Penso solo a lavorare di più. Le chiacchiere non ci tirano fuori.",ef:{m:1,p:2,t:8}},
 ]},
+/* [PO-394] la lotta salvezza in sala stampa: domande tese, tifosi e spogliatoio sotto pressione */
+{ctx:["f_salvezza"],r:["loss"],y:1,q:"Fuori dallo stadio c'erano fischi e cori contro la squadra. Cosa dici ai tifosi?",a:[
+  {tone:"diplomatico",txt:"Hanno ragione a essere arrabbiati. Chiedo solo di starci vicino: da soli non ne usciamo.",ef:{m:1,p:4,t:6}},
+  {tone:"diretto",txt:"Ci meritiamo i fischi. La risposta la diamo in campo, non qui davanti ai microfoni.",ef:{m:-1,p:6,t:0}},
+  {tone:"umile",txt:"Chiedo scusa io per primo. Lavoreremo il doppio per rimettere a posto le cose.",ef:{m:2,p:3,t:8}},
+]},
+{ctx:["f_salvezza"],r:["draw"],y:1,q:"Un punto che muove poco la classifica. Basta per salvarsi?",a:[
+  {tone:"diplomatico",txt:"Ogni punto conta, lo vedremo a fine stagione. Intanto non abbiamo perso.",ef:{m:3,p:2,t:6}},
+  {tone:"diretto",txt:"No, non basta. Da qui in avanti dobbiamo vincere, e lo sappiamo tutti.",ef:{m:4,p:5,t:-1}},
+  {tone:"umile",txt:"Prendiamo quello che c'è. La prossima settimana si riparte da capo.",ef:{m:2,p:2,t:7}},
+]},
+{ctx:["f_salvezza"],y:1,q:"Si parla di ritiro punitivo e di mister a rischio. Lo spogliatoio regge la pressione?",a:[
+  {tone:"diplomatico",txt:"Siamo un gruppo unito e stiamo tutti col mister. Le voci le lasciamo fuori.",ef:{m:2,p:3,t:7}},
+  {tone:"diretto",txt:"La pressione c'è ed è giusto così: chi gioca qui sa che deve salvarla, questa maglia.",ef:{m:3,p:5,t:0}},
+  {tone:"umile",txt:"Io penso a dare tutto in allenamento. Il resto lo decide la società.",ef:{m:1,p:2,t:6}},
+]},
+{ctx:["f_salvezza"],r:["win"],y:1,q:"La città ha fatto festa come per un trofeo. È questa la partita della svolta?",a:[
+  {tone:"diplomatico",txt:"Lo spero. Vedere la gente così ci dà forza, ma ora serve continuità.",ef:{m:6,p:4,t:5}},
+  {tone:"diretto",txt:"Sì. Da oggi gli altri devono guardarsi le spalle, noi non molliamo più.",ef:{m:8,p:6,t:-1}},
+  {tone:"umile",txt:"Una vittoria non salva nessuno. Godiamocela stasera, domani si lavora.",ef:{m:4,p:3,t:8}},
+]},
 {ctx:["f_scontro"],y:1,q:"Era uno scontro diretto in classifica. Quanto pesa questo risultato?",a:[
   {tone:"diplomatico",txt:"Pesa, perché eravamo vicini. Ma la stagione si decide sulla lunga distanza.",ef:{m:3,p:3,t:6}},
   {tone:"diretto",txt:"Questi sono i punti che contano doppio. Lo sapevamo tutti nello spogliatoio.",ef:{m:5,p:5,t:-1}},
@@ -1735,6 +1756,7 @@ function fatti183(p,r,posta){
   if(/vertice|capolista/.test(L))f.add("f_vertice");
   if(/Corsa al titolo/.test(L))f.add("f_titolo");
   if(/salvezza/i.test(L))f.add("f_salvezza");
+  try{if(!f.has("f_salvezza")&&!/^(national|nationsCup|euroMondiale|euro|cup)/.test(c)&&typeof lottaSalvezza394==="function"){const _l394=lottaSalvezza394(p);if(_l394&&_l394.attiva)f.add("f_salvezza");}}catch(_e){}/* [PO-394] in piena lotta salvezza la conferenza ne parla anche senza etichetta di posta */
   if(/Scontro diretto/.test(L))f.add("f_scontro");
   if(/Finale di stagione/.test(L))f.add("f_finale");
   if(/presenza in carriera/.test(L))f.add("f_presenze");

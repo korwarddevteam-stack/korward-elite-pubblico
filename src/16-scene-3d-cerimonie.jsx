@@ -7446,6 +7446,14 @@ function datiFestaTitolo387(player,tc,misterNome){const tit=!!tc&&tc.kind==="tit
   const h=Math.abs(hashStr(io+"|387|"+((player&&player.season)||1)+"|"+nome));const L=tit?RISATE387.title:RISATE387.promo;
   return {io:null,lo:null,titolo:true,tipo:tit?"titolo":"promozione",etichetta:tit?"Campioni di "+nome:"Promossi in "+nome,marcEroe:true,marcNome:io,marcNum:null,marcInRosa:true,
     minuto:null,misterNome:misterNome||"Il mister",risata:L[h%L.length],avv:"",seme:h,scena:'cerchio'};}
+/* [PO-394] LA SALVEZZA ALL'ULTIMA GIORNATA (Antonio 21/12 09:05: «se la salvezza arriva all'ultima giornata, una scena speciale»).
+   Stessa festa del titolo (Spogliatoio854 con `festa`, scena «cerchio», corpi/mani/spalle gia' collaudati dai giri 882 e 387),
+   con la sua testata, le sue righe (sollievo, abbracci) e le parole del mister. Rosso window.__CPM_NO_G394: nessun riquadro. */
+const RISATE394=["Ci davano per morti a marzo. Guardateci adesso!","Stanotte dormite, ragazzi: ve lo siete guadagnato.","Questa salvezza vale come un trofeo. Ricordatevela.","Avete sofferto fino all'ultimo minuto: questa e' una squadra vera."];
+function datiFestaSalvezza394(player,misterNome){const io=String((player&&player.name)||"");const club=String((player&&player.club&&(player.club.n||player.club.name))||"");
+  const h=Math.abs(hashStr(io+"|394|"+((player&&player.season)||1)+"|"+club));
+  return {io:null,lo:null,titolo:true,salvezza:true,tipo:"salvezza",etichetta:"Salvi all'ultima giornata",marcEroe:true,marcNome:io,marcNum:null,marcInRosa:true,
+    minuto:null,misterNome:misterNome||"Il mister",risata:RISATE394[h%RISATE394.length],avv:"",seme:h,scena:'cerchio'};}
 /* le foto pesano nel salvataggio: restano solo sulle 4 feste piu' recenti (la voce resta, la foto no) */
 function capFoto882(a){try{if(!Array.isArray(a))return a;let n=0;const out=a.slice();for(let i=out.length-1;i>=0;i--){const e=out[i];if(e&&e.foto){n++;if(n>4){const c={...e};delete c.foto;out[i]=c;}}}return out;}catch(_e){return a;}}
 function _cognome854(n){const s=String(n||"").trim().split(/\s+/);return (s.length>1?s.slice(1).join(" "):s[0]||"").toUpperCase();}
@@ -8016,7 +8024,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
   },[]);
   const nero=beat>=4;
   if(F){/* [giro 882] la festa: titolo, una riga per momento, la foto in polaroid, «Salta» sempre visibile */
-    const riga=beat===0?(F.titolo?<>🎶 {F.etichetta}! Musica a tutto volume: si balla!</>:<>🎶 Musica a tutto volume: si balla!</>):beat===1&&V.fe==='cerchio'?<>🙌 Tutti in cerchio intorno {F.marcEroe?<>a <b>te</b></>:F.marcNome?<>a <b>{F.marcNome}</b></>:"al marcatore"}: si salta e si canta!</>:beat===1&&V.fe==='selfie'?<>🤳 Selfie di gruppo con {F.marcEroe?<b>te</b>:F.marcNome?<b>{F.marcNome}</b>:"il marcatore"}: tutti dentro!</>:beat===1?<>💦 Gavettone {F.marcEroe?<>a <b>te</b></>:F.marcNome?<>a <b>{F.marcNome}</b></>:"al marcatore"}{F.minuto?<> · gol decisivo al {F.minuto}'</>:null}</>:beat===2?<>😂 {F.misterNome} ride: «{F.risata}»</>:null;
+    const riga=beat===0?(F.titolo?<>🎶 {F.etichetta}! Musica a tutto volume: si balla!</>:<>🎶 Musica a tutto volume: si balla!</>):beat===1&&V.fe==='cerchio'&&F.salvezza?<>🫂 Salvezza! Abbracci e lacrime: tutti in cerchio intorno a <b>te</b></>:beat===1&&V.fe==='cerchio'?<>🙌 Tutti in cerchio intorno {F.marcEroe?<>a <b>te</b></>:F.marcNome?<>a <b>{F.marcNome}</b></>:"al marcatore"}: si salta e si canta!</>:beat===1&&V.fe==='selfie'?<>🤳 Selfie di gruppo con {F.marcEroe?<b>te</b>:F.marcNome?<b>{F.marcNome}</b>:"il marcatore"}: tutti dentro!</>:beat===1?<>💦 Gavettone {F.marcEroe?<>a <b>te</b></>:F.marcNome?<>a <b>{F.marcNome}</b></>:"al marcatore"}{F.minuto?<> · gol decisivo al {F.minuto}'</>:null}</>:beat===2?<>😂 {F.misterNome} ride: «{F.risata}»</>:null;
     return <div data-cpm="spogliatoio854" data-festa882="1" style={{position:"fixed",inset:0,zIndex:1000,background:"#0b0d12",overflow:"hidden"}}>
     <style>{"@keyframes flash882{0%{opacity:.92}100%{opacity:0}}"}</style>
     <div ref={ref} style={{position:"absolute",inset:0}}/>
@@ -8076,7 +8084,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
   </div>;
 }
 /* banco di prova: monta la scena da sola in un contenitore (solo ?cpmtest=1) */
-try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_387={dati:datiFestaTitolo387,on:_g387};}catch(_e387){}/* [PO-387] solo banco */
+try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_387={dati:datiFestaTitolo387,on:_g387};window.__CPM_394F=datiFestaSalvezza394;}catch(_e387){}/* [PO-387] solo banco */
 try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){window.__CPM_CONTA854=contaSpogliatoio854;window.__CPM_879={conta:contaSconfitta879,settimana:settimana879,esito:esito879,dati:datiSconfitta879,SPOG879};window.__CPM_882={conta:contaFesta882,gol:golDecisivo882,dati:datiFesta882,voce:vocefesta882,capFoto:capFoto882,T:TEMPI882,TF:TEMPI_FESTA,varia:scenaVaria};window.__CPM_APRI854=(p)=>{try{if(!_g854())return null;let el=document.getElementById('banco854');if(el){try{el._r.unmount();}catch(_e){}el.remove();}
   el=document.createElement('div');el.id='banco854';document.body.appendChild(el);const r=ReactDOM.createRoot(el);el._r=r;r.render(React.createElement(Spogliatoio854,Object.assign({},p,{onFine:(come)=>{try{window.__CPM_FINE854=come;}catch(_e){}}})));return true;}catch(e){return String(e&&e.message||e);}};}}catch(_e854){}
 /* [giro 1020 · PO-1209 «Il viaggio di trasferta», versione PICCOLA scelta dal PO sulla scheda del 15/12 («Fai più piccola»)]

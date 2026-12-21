@@ -392,6 +392,12 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   /* [giro 985 · PO-1098] avviso a W22: la cessione del senatore aspetta che tu apra il riquadro (src/09 avviso985). Un solo punto: i tre percorsi della settimana cambiano `week`. */
   useEffect(()=>{const _t=avviso985(player);if(_t){setTimeout(()=>notify(_t,"#fb923c"),500);try{cpmEv&&cpmEv("avviso985",{w:player.week});}catch(_e){}}},[player.week,player.season]);
   const[festa387,setFesta387]=useState(null);/* [PO-387] la festa del titolo nello spogliatoio: {festa,rosa,mister,applica} finche' la scena e' aperta */
+  /* [PO-394] la salvezza «all'ultima giornata» si riconosce cosi': prima dell'ultima giornata di campionato la lotta era ancora aperta
+     (lottaSalvezza394 attiva con una sola partita da giocare). Lo segna un campo pigro del salvataggio (salv394 {s,w}, nessun bump);
+     a campionato finito e fuori dalla zona, la Home mostra il riquadro della salvezza con la festa nello spogliatoio. */
+  useEffect(()=>{try{if(typeof lottaSalvezza394!=="function")return;const L=lottaSalvezza394(player);
+    if(L&&L.attiva&&L.R!=null&&L.R<=1&&L.R>0&&!(player.salv394&&player.salv394.s===(player.season||1)))
+      setPlayer(p=>(p.salv394&&p.salv394.s===(p.season||1))?p:{...p,salv394:{s:p.season||1,w:p.week||1}});}catch(_e){}},[player.week,player.season,player.standings]);
   const[figAperta23,setFigAperta23]=useState(false);/* [23/09 POC] la figurina completa dell'eroe, aperta toccando la miniatura in testata */
   /* [23/09 POC — FIGURINE] l'eroe pubblica chi e' e quale volto ha: tutte le schermate che lo chiamano per nome, «eroe-N» o
      «avatar-N» portano allo stesso volto, che nessun altro attore puo' ricevere. */
@@ -9833,6 +9839,28 @@ const getThisWeekMatchday=()=>{
             <Btn v="outline" fw onClick={_festeggia} style={{background:_n30("rgba(0,0,0,0.32)","transparent"),border:`1px solid ${_n30(_oro[2],_oro[1])}`,color:_n30("#fff",TH.text),fontWeight:800}}>🎉 Festeggia con la squadra</Btn>
           </Card>
         </>);})()}
+      {tab==="dashboard"&&(()=>{/* [PO-394] SALVI ALL'ULTIMA GIORNATA: riquadro in cima alla Home e festa nello spogliatoio (stessa strada del titolo, PO-387) */
+        if(typeof lottaSalvezza394!=="function"||!_g394())return null;
+        const sv=player.salv394;if(!sv||sv.s!==(player.season||1)||sv.festa)return null;
+        const L=lottaSalvezza394(player);if(!L||L.R!==0||L.inZona)return null;
+        const _cn=player.club?.n||"il club",_pt=L.distanza;
+        const _applica394=(foto)=>setPlayer(p=>({...p,salv394:{...(p.salv394||{}),festa:true},
+          morale:clamp((p.morale||70)+6,0,100),popularity:clamp((p.popularity||20)+2,0,100),
+          diary:capFoto882(capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🫂",
+            headline:`Salvi all'ultima giornata!`,body:`${_cn} chiude al ${L.pos}° posto${_pt>0?`, ${_pt===1?"un punto":_pt+" punti"} sopra la zona retrocessione`:", davanti alla zona retrocessione per un soffio"}. Una stagione sofferta fino all'ultimo minuto.`,
+            color:TH.txGreen,...((typeof foto==="string"&&foto.indexOf("data:image/")===0)?{foto}:{})}])),
+          log:[`🫂 SALVEZZA ALL'ULTIMA GIORNATA! ${_cn} resta in ${player.club?.lg||"categoria"}.`,...(p.log||[])].slice(0,60)}));
+        const _festeggia=()=>{if(festa387)return;let ok=false;try{ok=typeof _g387==='function'&&_g387()&&typeof THREE!=='undefined'&&(!_CPM_TEST||!!window.__CPM_FESTA387);}catch(_e){ok=false;}
+          if(ok){try{const rosa=(generateTeamRoster(player.club||{},player.season||1)||[]).filter(x=>x&&x.name&&x.name!==player.name);const mi=player.coach||null;
+            setFesta387({festa:datiFestaSalvezza394(player,mi&&mi.name),rosa,mister:mi,applica:_applica394});try{window.__CPM_SC387={tipo:"salvezza"};}catch(_e){}return;}catch(_e){}}
+          _applica394(null);};
+        return(<Card data-cpm="salvi394" style={{marginBottom:8,padding:"16px 16px 14px",background:TH.card,border:"1px solid "+TH.success,textAlign:"center"}}>
+          <div style={{fontSize:34,lineHeight:1,marginBottom:4}}>🫂</div>
+          <div style={{fontSize:FS.caption,color:TH.txGreen,fontWeight:800,textTransform:"uppercase",letterSpacing:2,marginBottom:4}}>All'ultima giornata</div>
+          <div style={{fontSize:FS.title,fontWeight:900,color:TH.text,letterSpacing:.4,marginBottom:6}}>SALVI!</div>
+          <div style={{fontSize:FS.body,color:TH.text,lineHeight:1.55,marginBottom:10}}><strong>{_cn}</strong> resta in {player.club?.lg||"categoria"}: {L.pos}° posto{_pt>0?<>, <strong>{_pt===1?"un punto":_pt+" punti"}</strong> sopra la zona retrocessione</>:<>, a pari punti con la terzultima, davanti per i gol</>}. Dopo settimane di paura, lo spogliatoio esplode.</div>
+          <Btn v="outline" fw onClick={_festeggia} style={{border:"1px solid "+TH.success,color:TH.text,fontWeight:800}}>🎉 Festeggia con la squadra</Btn>
+        </Card>);})()}
       {!_g335()&&_cima335}{/* [giro 335 · PO-615] «Sei svincolato» e «Da decidere» stanno sopra i tasti (rosso __CPM_NO_G335: qui, come prima) */}
       {/* [giro 163 · PO-356 F + idea 3] CORSA ALLA PRIMA SQUADRA: la barra dell'Indice Primavera (5 tacche, mai il numero; rosso
           __CPM_NO_IP153 = barra assente) e il tasto «Vai al prossimo momento importante» (rosso __CPM_NO_SALTA153 = tasto assente).
@@ -11442,6 +11470,7 @@ const getThisWeekMatchday=()=>{
                           {md.type==="cup"&&<TagV2 t={"Coppa · "+(md.cupRoundName||"Turno")} c={TH.goldText}/>}
                           {md.type==="national"&&<TagV2 cpm={_nat247?"naz247":undefined} t="🏳️ Nazionale" c={TH.txBlue}/>}
                           {_isEuro&&<TagV2 t={_euroComp} c={TH.accentText}/>}
+                          {(()=>{const _d394=typeof dentroOFuori394==="function"?dentroOFuori394(player,md,week):null;return _d394?<TagV2 cpm="dof394" t={_d394==="scontro"?"🆘 Dentro o fuori · scontro diretto":"🆘 Dentro o fuori"} c={TH.danger}/>:null;})()}{/* [PO-394] la lotta salvezza si vede nel calendario */}
                           <span>{_compLabel} · sett. {md.week}</span></div>
                       </div>
                       {isCur&&(_srv===null||_srv===(md.matchday+"|"+md.week))
