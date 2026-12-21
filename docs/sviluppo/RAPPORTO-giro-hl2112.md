@@ -297,6 +297,13 @@ sulla gradinata piu' alta). stadi-071 e stadi-70 verdi. Foto `angoli-chiusi-prim
 - **Guardiano:** `npm run nome-maglia-2112`. Verde: 22 maglie numerate su 22 con il cognome, eroe compreso. Rosso: 0, esce 1. Ripassati maglie-numero, sponsor-1090 e strisce-corpo: tutti verdi.
 - **Foto:** `cognome-prima-dopo.jpg`.
 
+## Pezzo 20 — righine dei calzettoni intere (rosso `__CPM_NO_G2112S`)
+
+- **Difetto:** nella trama delle gambe le righine dei calzettoni sono oro. La ricolorazione del giro 48 (`_socksTex061`) le portava al colore di contrasto solo dove l'oro era saturo (b<g·0,70). Il centro e il bordo più chiari, per esempio (204,180,142), restavano oro, e da vicino ogni righina appariva a chiazze. Misura: 1.700-2.270 pixel oro rimasti per trama.
+- **Correzione:** l'oro ora si separa dalla pelle per la tinta. Nell'oro il salto verde→blu supera quello rosso→verde, nella pelle succede il contrario. La regola vale nella fascia 0,40-0,58, a destra di 0,30. Risultato: 0 pixel oro rimasti, pelle invariata.
+- **Guardiano:** `npm run calze-2112`, sul testimone `__CPM_SOCKS061.oro`, che conta i pixel di tinta lontana dal contrasto. Verde: 12 trame, massimo 0. Rosso: 2.268, esce 1. Ripassato kit-061: verde.
+- **Foto:** `calzettoni-prima-dopo.jpg`.
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
