@@ -1,10 +1,10 @@
 {
- "versione": "7.999.511",
- "precedente": "7.999.510",
+ "versione": "7.999.512",
+ "precedente": "7.999.511",
  "quando": "2026-12-21T12:10:00Z",
  "tag": null,
  "modo": "manuale-PO",
  "corsa_treno": "trenino del giro sul ramo",
- "nota": "Vai al prossimo momento: meno fermate inutili (1189-1190).",
+ "nota": "Cognome sulle maglie dei corpi 3D (1165).",
  "data": "2026-12-21T12:10:00Z"
 }
