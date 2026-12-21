@@ -98,7 +98,27 @@ indipendenti).
 - **Foto** `giro-hl2112/rigore-presa-prima-dopo.jpg` (412 px).
 - **Nota di metodo:** `misura-367` accetta ora più bandiere separate da virgola (`bandiera: '__CPM_PRESENT,__CPM_NO_G2112E'`).
 
-## Censimento rimessa (non corretto)
+## Pezzo 6 — la rimessa del compagno si vede (rosso `__CPM_NO_G2112F`)
+
+Scene gi83 «Ricevi la rimessa del compagno!» e gi149 «Rimessa rapida del compagno — sorpresa!». Prima: il pallone nasceva ai piedi
+dell'eroe e il compagno che doveva batterla stava in mezzo al campo, nessun lancio (foto `giro-hl2112/rimessa-prima-dopo.jpg`, riga
+PRIMA). Ora:
+- src/04: le due righe «rimessa (rapida) del compagno» dichiarano `ballAt:"throw"` (battitore messo in scena sulla linea).
+- src/15: la battuta della rimessa non parte sotto il velo dell'intro ma dopo (hl_move/hl_choose), 0,9 s; segna l'istante del lancio.
+- src/12, blocco `_thr2112` (scrittore 36 `rimessa2112`, nome anche in src/10): il compagno tiene il pallone sopra la testa con le due
+  mani (IK a due ossa, mani a 0,12-0,14 u dal pallone), lo spinge avanti in 0,25 s, il pallone vola a parabola (apice ~3,1 u)
+  fino al petto dell'eroe e scende ai piedi. Se la scena si apre senza intro il pallone sta fra le mani mentre salgono.
+- src/12 camera: controcampo alle spalle dell'eroe, sul prato (alle spalle del battitore si finiva dentro la tribuna), posizione
+  scritta prima del lerp di posizione, sguardo 65% battitore. Sotto il velo dell'intro camera e sguardo vanno subito in posto
+  (col solo lerp arrivavano a pallone già in volo). Misurato a 412x915: battitore nel quadro sopra il pannello delle scelte
+  13-16 campioni su 13-16 (prima −1,15/−1,86 in ndc x, fuori).
+- Guardiano `npm run rimessa-2112` (partita vera, corpi accesi, intro vera, teatro acceso): verde 2/2 scene (mani max 0,138 ·
+  pallone in mano ≥1,88 · apice 3,11 · arrivo 0 · battitore 15/16 e 16/16); rosso 2/2 senza lancio.
+- Firme golden di 82/83/84/149/150 identiche alla base; `spot-266` verde (e rosso visibile); `nomi-scrittori-696` verde.
+- `delivery-origin` (sonda fuori mappa) è rossa già prima e non conosce le rimesse: 14/42 consegne «dai piedi dell'eroe» su scene
+  diverse da queste (gi60, 66, 118…). Non toccata.
+
+## Censimento rimessa (prima del pezzo 6)
 
 - «↗️ Ricevi la rimessa del compagno!» (gi83) e «⚡ Rimessa rapida del compagno — sorpresa!» (gi149): la scena nasce col pallone ai piedi dell'eroe (68,23 / 55,21) e nessuno batte dalla linea. `ballAt` vale `throw` solo con «rimessa laterale / fallo laterale / rimessa dalla linea», e nessuna situazione oggi lo dice.
 - Prova: allargando la regola a «rimessa (rapida) del compagno» il pallone nasce sulla linea (62,1,5 · 49,1,5) ma A TERRA, senza un battitore visibile con le mani sopra la testa: peggio di prima, tolta. Nel flusso vero (con `hl_intro`, `__CPM_FORCE_INTRO`) la battuta del 7.538 (`_bat554`) parte: un compagno va sulla linea e il pallone arriva all'eroe rasoterra (quota 0,22 per tutto il volo), ma accade sotto il velo dell'introduzione («Tocca per iniziare»): il giocatore non la vede. Serve una messa in scena vera della rimessa (battitore sulla linea con la clip `throwin`, pallone in mano, lancio verso l'eroe): pezzo da fare a parte.

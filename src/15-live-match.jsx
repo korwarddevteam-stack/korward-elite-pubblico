@@ -10551,8 +10551,12 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
            parte dalla bandierina e vola sull'eroe, che e' esattamente cio' che la scena promette. Origine
            FISSA (la bandierina), quindi niente cassetta postale del 7.383 — quella serve a trovare un
            compagno d'appoggio, e su un corner l'appoggio e' la bandierina stessa. */
-        if(phase==="hl_intro"&&_bat554){
-          if(_batRef.current.arm!==_kb554){
+        /* [giro hl2112 pezzo 6, rosso __CPM_NO_G2112F] la RIMESSA si batte a scena VISIBILE: sotto il velo dell'introduzione («Tocca per
+           iniziare») il lancio non lo vedeva nessuno. Si arma all'uscita dall'intro e parte 0,9 s dopo (il battitore si vede col pallone fra le
+           mani sopra la testa, src/12); l'orario del lancio va sul punto dello staging (lancio2112), da cui il 3D disegna il volo. */
+        const _thr2112=_sp.at==="throw"&&!(typeof window!=="undefined"&&window.__CPM_NO_G2112F);
+        if(_bat554&&(phase==="hl_intro"||(_thr2112&&(phase==="hl_move"||phase==="hl_choose")))){
+          if(!(_thr2112&&phase==="hl_intro")&&_batRef.current.arm!==_kb554){
             _batRef.current.arm=_kb554;
             const _tb554=setTimeout(()=>{try{
               /* ⚠️ NIENTE CLEANUP RESTITUITA. Questo effetto dipende da `pPos` e si ri-esegue di continuo:
@@ -10562,6 +10566,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                  della pulizia, il timer verifica DA SOLO di appartenere ancora alla scena corrente. */
               if(hlIdx+(_forceSeqRef.current||0)*10000!==_kb554)return;
               _batRef.current.done=_kb554;
+              if(_thr2112){try{const _ss=_stagedSpotRef.current;if(_ss&&_ss.sit===_s)_ss.lancio2112=performance.now();}catch(_e2112){}}
               /* DOVE ARRIVA IL CROSS: la mesh dell'eroe e' la sorgente giusta (e' quella che l'utente vede,
                  lezione 7.322/7.428) MA solo quando ha finito di raggiungere il suo posto — a 620 ms dallo
                  stacco di scena puo' ancora venire da dove stava nella scena precedente. MISURATO su gi6:
@@ -10574,7 +10579,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               if(!_d554)_d554={x:_pl554.x,y:_pl554.y};
               ballTargetRef.current=_d554;setBallPos(_d554);
               if(typeof window!=="undefined"&&window.__CPM_BAT554)window.__CPM_BAT554.push({k:_kb554,at:_sp.at,fx:+_sp.x.toFixed(1),fy:+_sp.y.toFixed(1),tx:+_d554.x.toFixed(1),ty:+_d554.y.toFixed(1)});
-            }catch(_e){}},620);
+            }catch(_e){}},_thr2112?900:620);
           }
         }
       }

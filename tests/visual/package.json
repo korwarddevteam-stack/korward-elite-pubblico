@@ -1250,6 +1250,7 @@
     "assets-731": "node assets-731.mjs && ! CPM_NO_G731A=1 node assets-731.mjs && ! CPM_NO_G731B=1 node assets-731.mjs",
     "via-poc-338": "node via-poc-338.mjs",
     "nomi-scrittori-696": "node nomi-scrittori-696.mjs",
+    "rimessa-2112": "node rimessa-2112.mjs",
     "albo-mix": "node albo-mix.mjs && ! CPM_ROSSO=1 node albo-mix.mjs",
     "deploy-326": "node deploy-326.mjs",
     "giro-671": "node giro-671.mjs",
