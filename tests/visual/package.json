@@ -1331,7 +1331,8 @@
     "capelli-1035": "node capelli-1035.mjs",
     "piano-381": "node piano-381.mjs && (CPM_ROSSO=1 node piano-381.mjs; test $? -ne 0)",
     "studio-392": "node studio-392.mjs && (CPM_ROSSO=1 node studio-392.mjs; test $? -ne 0)",
-    "dita-sf5": "node dita-sf5.mjs"
+    "dita-sf5": "node dita-sf5.mjs",
+    "pavimento-sf7": "node pavimento-sf7.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
