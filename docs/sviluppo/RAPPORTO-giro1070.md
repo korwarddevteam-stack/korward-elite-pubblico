@@ -1,4 +1,4 @@
-# Rapporto giri 1070-1072 · PO-1300-1302 (numeri PROVVISORI, da confermare dal treno)
+# Rapporto giri 1070-1075 · PO-1300-1305 (numeri PROVVISORI, da confermare dal treno)
 
 Ramo `claude/project-thread-tgk881` (korward-elite-pubblico). Richiesta di Antonio, 20/12 sera: «Rendiamo questo gioco meraviglioso,
 rapido e performante!». Misure sul banco della sessione con la CPU rallentata 4 volte (simile a un telefono medio) salvo dove detto.
@@ -28,6 +28,27 @@ rapido e performante!». Misure sul banco della sessione con la CPU rallentata 4
   Tracce riparate IDENTICHE bit per bit; misure 4,1 s → 1,2 s sul banco (x3,4). Dopo, quel tratto non compare più fra i primi.
 - Guardiano `suola-1072` (verde + rosso `__CPM_NO_G1072`). Verdi volano-366, avvio-703, test:logic 51/51. scivolate-381: il braccio
   verde ha dato i numeri attesi (dopo mediana 0,000) ma la corsa intera supera i 10 minuti della sessione: la giudica il treno.
+
+
+## Pezzo 4 · giro 1073 / PO-1303 · le scene 3D non cercano i volti a ogni fotogramma (commit 578dfe2)
+- Misura (sonda nuova `costo-scene-1073`: JavaScript per fotogramma, l'unico numero che vale anche per il telefono): parata ~13 ms,
+  autografi 3,8 ms a scena ferma (22,7 mentre cuoce i volti), firma 3,0, spogliatoio 3,3 (CPU piena del banco).
+- Causa: nelle scene dove il velo non scatta (parata) il controllo «volti in arrivo» visitava tutti i 7.203 oggetti a ogni fotogramma
+  per sempre (1,6 ms). Ora ogni testa nasce iscritta e la visita si fa solo se una è ancora in cottura. Velo identico (volti-1029 verde).
+- Guadagno netto misurato piccolo e rumoroso (~0,7 ms/fotogramma, 4 corse per braccio). Guardiano `volti-1073` (verde + rosso).
+
+## Pezzo 5 · giro 1074 / PO-1304 · nella parata i tifosi fuori quadro non si ricalcolano (commit d4317ea)
+- Misura: 5.150 dei 7.203 oggetti della parata sono tifosi spenti fuori quadro (giro 1040) con 84 ossa l'uno; three li ricalcolava
+  comunque. Ora il ramo spento salta il ricalcolo e si ricalcola forzato quando si riaccende.
+- JavaScript per fotogramma 12,3 → 10,7 ms (2 corse per braccio). Matrici dei tifosi accesi identiche (scarto 0 su 400), parata-1029
+  verde. Guardiano `parata-1074` (verde + rosso).
+
+## Pezzo 6 · giro 1075 / PO-1305 · misura sul telefono vero (commit 2b292aa)
+- Aprendo il sito con `?misura=1` (una volta, poi resta acceso; `?misura=0` lo spegne) il gioco registra da solo: fotogrammi lenti,
+  blocchi e memoria per momento (menu, scena 3D, gioco fluido, highlight). Il tasto 📊 in basso a sinistra mostra il riepilogo con
+  «Copia» da incollare in chat. Spento non esiste. Guardiano `misura-1075` (verde + rosso).
+- tocco-213 è rosso anche senza questa modifica («offerta scegli club» non trovata): da guardare a parte.
+- Salvataggio: già misurato (RAPPORTO-salvataggio-ripresa): ~1 ms a salvataggio, non è un collo.
 
 ## Misure su GitHub Actions (misura-produzione-1034, corsa 50693345407)
 - memoria-938: 343 MB alla 3ª partita (budget 400; giro 1034: 327).
