@@ -57639,6 +57639,17 @@ function _posa142(av,mx,act,clip,seme){try{if(!av||!mx||!act||!clip||typeof THRE
   /* (2) collo e testa in asse col busto, come a riposo */
   const metti=(b,qW)=>{b.parent.updateMatrixWorld(true);b.parent.getWorldQuaternion(qa);b.quaternion.copy(qa.invert().multiply(qW));b.updateMatrixWorld(true);};
   wq(B.spine_03,qb);metti(B.neck_01,qb.clone().multiply(rN));wq(B.spine_03,qb);metti(B.head,qb.clone().multiply(rH));
+  /* [giro 1197 · PO-1423] IL COLLO UN FILO PIU' DRITTO. La nuca dell'eroe (base della testa davanti alle teste degli omeri, frazione di H, metro di
+     spalle-146) stava in media a +0,0049 con l'oscillazione del respiro fra +0,0035 e +0,0062: sopra la soglia 0,005 del giro 146b meta' del
+     tempo (giro 1194, presente gia' dalla 7.999.413). Il collo ruota all'indietro di pochi gradi intorno all'asse delle spalle e la testa
+     riprende il suo orientamento nel mondo (il viso guarda dove guardava): la testa torna sopra le spalle, non alza il mento. Il verso si sceglie
+     misurando (avanti = dai talloni alle punte). Rosso __CPM_NO_G1197; __CPM_COLLO1197 = gradi, solo per la misura. */
+  {const _w1197=(typeof window!=='undefined')?window:{};const _g1197=_w1197.__CPM_NO_G1197?0:(_w1197.__CPM_COLLO1197!=null?+_w1197.__CPM_COLLO1197:4)*Math.PI/180;
+   if(_g1197&&B.upperarm_l&&B.upperarm_r){av.updateMatrixWorld(true);const lat=wp(B.upperarm_l,new T.Vector3()).sub(wp(B.upperarm_r,new T.Vector3())).normalize();
+     const fw=wp(B.ball_l,new T.Vector3()).sub(wp(B.foot_l,new T.Vector3())).add(wp(B.ball_r,new T.Vector3()).sub(wp(B.foot_r,new T.Vector3())));fw.y=0;fw.normalize();
+     const h0=wp(B.head,new T.Vector3()),q0=B.neck_01.quaternion.clone();
+     const prova=a=>{B.neck_01.quaternion.copy(q0);B.neck_01.parent.getWorldQuaternion(qa);const qw=qa.clone().multiply(q0);qw.premultiply(new T.Quaternion().setFromAxisAngle(lat,a));B.neck_01.quaternion.copy(qa.invert().multiply(qw));B.neck_01.updateMatrixWorld(true);return wp(B.head,new T.Vector3()).sub(h0).dot(fw);};
+     if(prova(_g1197)>0)prova(-_g1197);wq(B.spine_03,qb);metti(B.head,qb.clone().multiply(rH));}}
   /* (3) piede: la punta riprende l'inclinazione di riposo */
   [[B.foot_l,B.ball_l,pL],[B.foot_r,B.ball_r,pR]].forEach(([f,p,pr])=>{wp(f,va);wp(p,vb);const d=vb.clone().sub(va),L=d.length(),h=Math.hypot(d.x,d.z)||1e-6;
     const tgt=new T.Vector3(d.x/h*Math.cos(pr),Math.sin(pr),d.z/h*Math.cos(pr));const dq=new T.Quaternion().setFromUnitVectors(d.normalize(),tgt);
