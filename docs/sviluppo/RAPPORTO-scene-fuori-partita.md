@@ -24,6 +24,9 @@ Il ritiro non si disegna se lo si monta da solo. Il guardiano `ritiro-1029` fatt
 | SF2 | 9b03491 | controsoffitto a pannelli da 60 cm, chiaro, plafoniere incassate | `npm run soffitto-sf2` | `__CPM_NO_GSF2` | luminanza in alto 167 contro 50 |
 | SF3 | 478ea00 | `braccia_SF3` (src/16): braccio che pende portato a 12°, dopo il mixer e prima di `_spalle146`; gesti sopra 60° intatti | `npm run braccia-sf3` | `__CPM_NO_GSF3` | 8-9° contro 25-31° |
 | SF4 | f923046 | lo stesso per il medico dell'infermeria | `braccia-sf3` (braccio inf) | `__CPM_NO_GSF3` | 12° contro 29-33° |
+| SF5 | ec04b0e | dita del mister seduto in ufficio accostate e pollice verso l'indice (`_ditaSF5`, una volta sulla posa ferma) | `npm run dita-sf5` | `__CPM_NO_GSF5` | ventaglio 12° contro 29,5°, pelle sopra il piano |
+| SF6 | — | braccia del personale in autografi e ospedale: misurato, nessun adulto in posa ferma (16-24° erano applausi dei tifosi, eroe, bambini). Niente da correggere | — | — | — |
+| SF7 | 789cb86 | galà, proclamazione: pavimento del palco satinato (il flash dei fotografi faceva una banda bianca su tutto il fondo) | `npm run pavimento-sf7` | `__CPM_NO_GSF7` | luminanza del fondo 53 contro 114 |
 
 Ho fatto girare questi guardiani e sono verdi: test:logic, bordocampo-876, bordocampo-1029, chioma-bordocampo-1029, spogliatoio-854, spogliatoio-1026, spalle-scene, infermeria-1018, infermeria-1029, scambio-1031 e ritiro-1029.
 Non ho fatto girare né la catena completa né la mappa: è compito del treno.
@@ -32,5 +35,5 @@ Il costo è minimo: SF1 aggiunge 2 chiamate di disegno e SF2 aggiunge 1 tela da 
 Foto prima e dopo, a 412 px, in project-files `giri/scene-fuori-partita/`.
 
 ## Candidati successivi
-- Personale in piedi con braccia a 16-24° in autografi e ospedale: lieve, da valutare insieme al thread dei bambini.
-- Mani del mister appoggiate sulla scrivania dell'ufficio, con le dita molto aperte.
+- (SF5 e SF7 fatti; SF6 senza difetto.) Verdi anche dita-sf5, pavimento-sf7, gala-1029, gala-3d.
+- Intervista 3D: eroe a manichino bianco in posa a T, ma la scena e' codice morto (si monta solo col rosso `__CPM_NO963`): non toccata.

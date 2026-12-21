@@ -9464,6 +9464,19 @@ function calzoncini863(av,aderenti){try{if(!av||(typeof window!=='undefined'&&wi
   if(!aderenti)_pelle957(L);
   SI.needsUpdate=true;SW.needsUpdate=true;P.needsUpdate=true;const _c1=_GEO_V863.get(G0)||{};_c1[_ck]=G;_GEO_V863.set(G0,_c1);S.userData.geoV863=G0;S.geometry=G;return mossi;}catch(_e){return 0;}}
 function marchio863(nome){let h=0;const k=String(nome||'eroe');for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return MARCHI863[Math.abs(h)%MARCHI863.length];}
+/* [scene fuori partita · pezzo SF8, Antonio 16/12 «compenetrazioni»] nel palleggio dello spot e della scuola calcio il pallone sale dal piede
+   piu' alto in verticale e attraversava coscia e polpaccio (11% dei fotogrammi, fino a 8,8 cm dentro la gamba, misurato). Qui, dopo la fisica del
+   palleggio: se il pallone e' piu' vicino di raggio+gamba a un tratto della gamba (coscia, polpaccio), esce IN AVANTI (verso dove guarda l'eroe)
+   di quanto manca. Rosso window.__CPM_NO_GSF8. Ritorna quante volte ha dovuto spingere (testimone). */
+function _gSF8(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_GSF8);}catch(_e){return true;}}
+const _SF8={};
+function _pallaFuoriSF8(av,p,n){const T=THREE,S=_SF8;if(!S.a){S.a=new T.Vector3();S.b=new T.Vector3();S.f=new T.Vector3();S.q=new T.Vector3();}
+  let G=av.userData._g8;if(!G){G=[];const B={};av.traverse(o=>{if(o.isBone)B[o.name]=o;});for(const l of ['l','r']){if(B['thigh_'+l]&&B['calf_'+l])G.push([B['thigh_'+l],B['calf_'+l],0.085]);if(B['calf_'+l]&&B['foot_'+l])G.push([B['calf_'+l],B['foot_'+l],0.06]);}av.userData._g8=G;}
+  S.f.set(Math.sin(av.rotation.y),0,Math.cos(av.rotation.y));let k=n|0;
+  for(let it=0;it<3;it++){let spinto=false;for(const [a,b,r] of G){a.getWorldPosition(S.a);b.getWorldPosition(S.b);S.b.sub(S.a);const L2=S.b.lengthSq();if(L2<1e-8)continue;
+      const t=Math.max(0,Math.min(1,S.q.copy(p).sub(S.a).dot(S.b)/L2));S.q.copy(S.a).addScaledVector(S.b,t);const d=S.q.distanceTo(p),R=0.11+r;
+      if(d<R){p.addScaledVector(S.f,R-d+0.004);spinto=true;}}if(!spinto)break;if(it===0)k++;}
+  return k;}
 function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,stagione=1}){
   const ref=React.useRef(null);
   React.useEffect(()=>{
@@ -9625,6 +9638,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
         const p=palla.position;let vy=palla.userData.vy-9.8*dt;p.y+=vy*dt;const pianoPiede=best.y+0.13;
         p.x+=(best.x-p.x)*Math.min(1,dt*6);p.z+=((best.z+0.08)-p.z)*Math.min(1,dt*6);
         if(p.y<=pianoPiede&&vy<0){p.y=pianoPiede;vy=2.9+((stato.palla.tocchi%3)===2?0.7:0);stato.palla.tocchi++;}
+        if(_gSF8())try{stato.compSF8=_pallaFuoriSF8(eroe.av,p,stato.compSF8);}catch(_e){}
         palla.userData.vy=vy;palla.rotation.x+=dt*5;stato.palla.maxY=Math.max(stato.palla.maxY,+p.y.toFixed(2));}
       if(stato._rec)stato._rec.visible=(Math.floor(now/500)%2)===0;
       const k=Math.min(1,(now-stato.t0)/DURATA863),e=k*k*(3-2*k);
