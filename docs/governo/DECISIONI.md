@@ -2658,3 +2658,10 @@ Scheda di Antonio: «Solo quelle decisive». «Vai al prossimo momento» si ferm
 
 ## 19/12 — «Vai al prossimo momento» fa tutto da solo (PO-1262)
 Antonio 19/12 09:54: «di gol non deve fermare il vai al prossimo momento»; 09:54: «deve fare tutto da solo, fermarsi veramente quando ne vale la pena»; 13:51: «Nemmeno il numero di presenze!!»; 21:55: «Mi risolvi a volo il vai al prossimo momento?». Giro 1060 pezzo 3, versione 7.999.442: niente stop per gol e presenze, impulsi e interviste scelti in automatico.
+
+## 21/12 — Le 28 idee parcheggiate: scelte di Antonio (schede del questionario, 08:50-09:11 Roma)
+Antonio 21/12 07:50 UTC: «Non ricordo le idee, proponi una ad una»; le risposte sulle schede valgono come prova scritta (regola del 5/12).
+- **Sì, falla:** PO-386, 424, 387 (scena 3D), 415, 416 (anche in partita), 381, 389, 390, 392, 394 (completa con la scena della salvezza), 395, 436, 382, 383, 425, 447, 434 (con la consegna della fascia), 435, 437, 438, 439, 440, 441.
+- **In forma ridotta:** PO-422 «Solo testo e foto»; PO-388 «Solo premi speciali».
+- **Scartate:** PO-413, PO-426. **Più avanti:** PO-429.
+- I thread partono man mano, al massimo 4 insieme; giro e numero li assegna il treno quando passano i rami.

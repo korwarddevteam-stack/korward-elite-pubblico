@@ -1315,3 +1315,7 @@ Orari in UTC, presi dal transcript della sessione.
 
 **Regole di stato.** FATTO solo se il registro della roadmap o il git log nomina la release che chiude la richiesta. PARZIALE se una release ne chiude una parte e la roadmap dichiara aperto il resto. APERTO se nessuna release ne parla. SOSPESO se il PO l'ha fermata o sostituita. IN ATTESA PO se serve una decisione o un collaudo del PO. «Non posso confermarlo» se la richiesta non si collega con certezza a nessun rilascio.
 **Guardiano:** nome della sonda o dello script `npm run` citato nella riga della roadmap. Tra parentesi il flag rosso `__CPM_NO_*` quando è l'unica prova registrata.
+
+
+## Idee parcheggiate, scelte del 21/12
+Si fanno: PO-386, 424, 387, 415, 416, 381, 389, 390, 392, 394, 395, 436, 382, 383, 425, 447, 434, 435, 437, 438, 439, 440, 441. Ridotte: PO-422 (solo testo e foto), PO-388 (solo premi speciali). Scartate: PO-413, PO-426. Piu' avanti: PO-429. Dettagli in DECISIONI.md.
