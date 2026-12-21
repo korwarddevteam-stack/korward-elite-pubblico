@@ -41,3 +41,10 @@ Vicini: `intervista-2d` verde (bandiera spenta: la sala disegnata è intatta), t
 
 ## Foto
 `docs/sviluppo/giro1187/intervista-prima-dopo.jpg`: oggi (2D) e la nuova scena in quattro inquadrature, più la schermata intera.
+
+## 1187b — accesa per tutti (Antonio 21/12 22:03, scheda «Sì, usa la 3D»)
+- `_g1187()` ora vera di default; il rosso `__CPM_NO_G1187` rimette la sala disegnata (resta la ritirata, per esempio senza THREE).
+- I guardiani della sala disegnata (intervista-2d, cartellone-987, stampa-144-foto, intervista-pc-416) alzano `__CPM_NO_G1187`: continuano a misurare la ritirata.
+- sala-1187: il verde non alza più bandiere (prova che è accesa di default). VERDE.
+- Vista da PC misurata con `CPM_SALA3D416=1 node intervista-pc-416.mjs` (bracci verde, sola misura): a 1920×1080, 1895×950 e 1366×768 la sala 3D copre 39-45% dello schermo, proporzioni 1,49, home coperta (0/160 punti), domanda affiancata a 8 px e composizione centrata (scarti 1/0 px). S3 e S6 non si applicano (tavolo e marchi sono quelli SVG della sala disegnata).
+- Verdi: sala-1187, intervista-2d, cartellone-987, stampa-144-foto (scena trovata a 412 e 1440). toast-intervista-247 è rosso anche con la sala disegnata (`__CPM_NO_G1187`): non dipende da questo giro, segnalato. intervista-231 (quattro partite intere) non finisce in 10 minuti sul banco: lasciato al treno.

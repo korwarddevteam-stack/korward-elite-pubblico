@@ -408,7 +408,7 @@ function InterviewScena2D({avatarId=0,club=null,ctx="win",seed=7,jName=null,part
    che ha fatto la domanda in platea. Regia a tre inquadrature con stacchi netti (largo dalla platea, mezzo busto frontale, tre quarti), lampi
    dei fotografi. Domanda e risposte restano nella finestra 2D di sempre; sopra la scena solo la grafica TV (LIVE, risultato, sottopancia).
    Testimone window.__CPM_SALA1187. Si accende SOLO con window.__CPM_SI1187 finche' Antonio non approva le foto; rosso __CPM_NO_G1187. */
-function _g1187(){try{if(typeof window==='undefined'||typeof THREE==='undefined')return false;if(window.__CPM_NO_G1187)return false;return !!window.__CPM_SI1187;}catch(_e){return false;}}
+function _g1187(){try{if(typeof window==='undefined'||typeof THREE==='undefined')return false;return !window.__CPM_NO_G1187;}/* [giro 1187b] Antonio 21/12 22:03 sulla scheda «Sì, usa la 3D»: accesa per tutti (prima solo con __CPM_SI1187) */catch(_e){return false;}}
 const EMITTENTI_1187=[{s:"KS",n:"Korward Sport",c:"#1d4ed8"},{s:"RE",n:"Rete Elite",c:"#b91c1c"},{s:"CN",n:"Canale Nord",c:"#047857"},{s:"RG",n:"Radio Gol",c:"#d97706"},{s:"TS",n:"TeleStadio",c:"#6d28d9"},{s:"SP24",n:"Sport 24",c:"#0e7490"}];
 function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,opp=null,eroe="",testate=[],scala416=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);

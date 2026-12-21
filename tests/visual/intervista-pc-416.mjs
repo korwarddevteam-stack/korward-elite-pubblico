@@ -32,7 +32,7 @@ const S1 = 0.30, S2 = [1.3, 1.7], S3_TARGA = 16, S3_TAVOLO = 0.60, S4_COPRI = 0.
 
 function MISURA() {
   const W = innerWidth, H = innerHeight; const ov = document.querySelector('[data-cpm="intervista231"]');
-  const sc = document.querySelector('[data-cpm-scena="intervista2d"]'); const card = ov && ov.querySelector('.cpm-pan150');
+  const sc = document.querySelector('[data-cpm-scena="' + (window.__CPM_SCENA416 || 'intervista2d') + '"]'); const card = ov && ov.querySelector('.cpm-pan150');
   if (!ov || !sc || !card) return { err: 'manca ' + (!ov ? 'intervista' : !sc ? 'scena' : 'finestra') };
   const R = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
   const clip = (a, b) => ({ l: Math.max(a.l, b.l), t: Math.max(a.t, b.t), r: Math.min(a.r, b.r), b: Math.min(a.b, b.b) });
@@ -82,7 +82,7 @@ for (const br of BRACCI) {
     const opt = { viewport: { width: f.w, height: f.h }, deviceScaleFactor: f.pc ? 1 : 2 }; if (!f.pc) { opt.isMobile = true; opt.hasTouch = true; }
     const ctx = await b.newContext(opt); const page = await ctx.newPage(); await installCdnRoutes(page); const errs = [];
     page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-    await page.addInitScript(([s, rosso]) => { window.__CPM_GLB = true;/* verifiche percettive a corpi accesi */ if (rosso) window.__CPM_NO_G416 = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, br === 'rosso']);
+    await page.addInitScript(([s, rosso, SC3D]) => { window.__CPM_GLB = true;/* verifiche percettive a corpi accesi */ if (rosso) window.__CPM_NO_G416 = 1; if (SC3D) window.__CPM_SCENA416 = 'intervista1187'; else window.__CPM_NO_G1187 = 1;/* [giro 1187b] questo guardiano misura la sala 2D (la ritirata); con CPM_SALA3D416=1 misura la sala 3D */ localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, br === 'rosso', !!process.env.CPM_SALA3D416]);
     let m = null, motivo = [];
     try {
       await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });

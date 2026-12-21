@@ -1,6 +1,6 @@
 /* GUARDIANO sala-1187 (giro 1187 · PO-1413, Antonio 21/12 20:32 «La scena dell'intervista in 3D manca... fallo davvero bello»).
    La sala stampa in 3D al posto della sala disegnata, aperta dal percorso vero (forceInterview('win'), telefono 412x915):
-   - VERDE (window.__CPM_SI1187, finche' Antonio non approva; poi senza bandiera): la scena 3D c'e' (tela dentro
+   - VERDE (senza bandiere: dal giro 1187b, Antonio 21/12 «Sì, usa la 3D», e' la sala di tutti): la scena 3D c'e' (tela dentro
      [data-cpm-scena="intervista1187"]), l'eroe e' seduto col VOLTO della figurina (figurina240), le mani sul piano, lo sguardo
      va al giornalista (errore < 5 gradi), la regia stacca almeno due volte in 12 s, il costo resta sotto il tetto (chiamate <= 70);
      nessun errore di pagina.
@@ -13,7 +13,7 @@ async function braccio(rosso){
   const ctx = await browser.newContext({ viewport:{width:412,height:915}, deviceScaleFactor:1 });
   await installCdnRoutes(ctx);
   const page = await ctx.newPage();const err=[]; page.on('pageerror',e=>err.push(String(e).slice(0,160)));
-  await page.addInitScript((rosso)=>{ window.__CPM_SI1187=true; if(rosso) window.__CPM_NO_G1187=true;
+  await page.addInitScript((rosso)=>{ /* [giro 1187b] accesa di default: il verde non alza bandiere */ if(rosso) window.__CPM_NO_G1187=true;
     const save={phase:'career',player:{name:'Carrascito',nation:'Italia',avatarId:3,proStatus:'pro',season:11,week:20,age:28,ovr:93,
       club:{id:'mer',n:'FC Merseyside',a:'MER',p:88,c:'#8e1f33',c2:'#f0b33a',nat:'🏴',lg:'Premier Division'},
       stats:{'velocità':92,tecnica:93,fisico:88,'mentalità':92,tiro:94,passaggio:90,dribbling:92,posizionamento:93},
