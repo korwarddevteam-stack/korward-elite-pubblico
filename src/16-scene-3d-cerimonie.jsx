@@ -320,6 +320,7 @@ function InterviewScena2D({avatarId=0,club=null,ctx="win",seed=7,jName=null,part
      TRE per riga a 412 px: con cinque si tagliavano sul bordo (misurato sullo scatto della v1). */
   const _rid=React.useMemo(()=>{const a=[];for(let r=0;r<6;r++){const n=(r%2)?2:3;const q=[];
     for(let k=0;k<n;k++)q.push(((r+k)%2)===0);a.push(q);}return a;},[]);
+  if(_g1187())return(<SalaStampa1187 avatarId={avatarId} club={club} ctx={ctx} jName={jName} partita={partita} opp={opp} eroe={eroe} testate={testate} scala416={scala416}/>);/* [giro 1187] la sala stampa in 3D (solo con __CPM_SI1187 finche' Antonio non approva) */
   return(
     <div aria-hidden="true" data-cpm-scena="intervista2d" style={{position:"absolute",...(scala416?{left:0,top:0,width:SCATOLA416.w,height:SCATOLA416.h,transform:"scale("+scala416+")",transformOrigin:"top left"}/* [giro 416] su PC la scatola del telefono, ingrandita intera */:(_v24&&!(typeof window!=='undefined'&&window.__CPM_NO_IV25))?((typeof window!=="undefined"&&window.__CPM_NO_IV12)?{left:0,right:0,top:0,height:"40%"}:{left:"-14.5%",width:"129%",top:0,height:"40%",transform:"scale(0.775)",transformOrigin:"top center"})/* [7.999.12 collaudo PO «schermata scrollabile, rimpicciolisci qualcosa»] la scena resta com'e' ma in scala: occupa il 31% invece del 40%, senza deformarsi */:{inset:0}),/* [7.998.0 PO «schermata tagliata»] la scena sta nel 40% alto: le risposte hanno lo spazio che serve */overflow:"hidden",pointerEvents:"none",
       background:_n108?"linear-gradient(180deg,"+TINTE.sup+" 0%,"+TINTE.inc+" 44%,"+TINTE.bg+" 100%)":"linear-gradient(180deg,#eceff5 0%,#e6eaf2 44%,#dde2ec 100%)"}}>
@@ -394,6 +395,276 @@ function InterviewScena2D({avatarId=0,club=null,ctx="win",seed=7,jName=null,part
         {[["18%","12%",".1s"],["74%","20%",".45s"],["44%","8%",".8s"]].map((f,i)=>(<span key={i} className="cpm-flash24" style={{position:"absolute",left:f[0],top:f[1],width:120,height:120,marginLeft:-60,marginTop:-60,borderRadius:"50%",
           background:"radial-gradient(circle,rgba(255,255,255,0.95) 0%,rgba(255,255,255,0) 70%)",opacity:0,animation:"cpmFlash24 .7s ease-out "+f[2]+" 1 both"}}/>))}</>)}
     </div>);
+}
+/* ══ [giro 1187 · PO-1413, Antonio 21/12 20:32 «La scena dell'intervista in 3D manca. Se riesce a farla davvero bella, sostituiamo l'attuale
+   template dell'intervista, altrimenti lasciamo quello... Fallo davvero bello, un po' come il sorteggio alle urne della Champions League»] ══
+   LA SALA STAMPA IN 3D, RIFATTA DA ZERO (non parte da InterviewStage3D, che resta codice morto col rosso __CPM_NO963).
+   Lo stesso linguaggio del sorteggio (giro 1021): studio televisivo di notte, americana con i fari e i coni di luce, pulviscolo, la platea in
+   controluce. Sul fondo il pannello «step and repeat» coi colori del club (stemma vero di TeamBadge, marchio del gioco, nome del club, sponsor
+   di sponsorDi947) in cornice LED; la pedana, il tavolo col pannello frontale, la targhetta col nome, la bottiglietta del club e il grappolo di
+   microfoni con i cubi delle emittenti (TELECRONISTI) e delle testate dei tuoi giornalisti. L'EROE E' VERO: corpo CGTrader seduto (la posa
+   dell'ufficio 862: primo fotogramma di sit-to-stand riscritto in assoluto, mani sul piano con _maniScrivaniaUff), viso dalla figurina
+   (figurina240, sotto il velo 1029 finche' la testa non e' cotta), tuta di rappresentanza del club, sguardo (_sguardo891) verso il giornalista
+   che ha fatto la domanda in platea. Regia a tre inquadrature con stacchi netti (largo dalla platea, mezzo busto frontale, tre quarti), lampi
+   dei fotografi. Domanda e risposte restano nella finestra 2D di sempre; sopra la scena solo la grafica TV (LIVE, risultato, sottopancia).
+   Testimone window.__CPM_SALA1187. Si accende SOLO con window.__CPM_SI1187 finche' Antonio non approva le foto; rosso __CPM_NO_G1187. */
+function _g1187(){try{if(typeof window==='undefined'||typeof THREE==='undefined')return false;if(window.__CPM_NO_G1187)return false;return !!window.__CPM_SI1187;}catch(_e){return false;}}
+const EMITTENTI_1187=[{s:"KS",n:"Korward Sport",c:"#1d4ed8"},{s:"RE",n:"Rete Elite",c:"#b91c1c"},{s:"CN",n:"Canale Nord",c:"#047857"},{s:"RG",n:"Radio Gol",c:"#d97706"},{s:"TS",n:"TeleStadio",c:"#6d28d9"},{s:"SP24",n:"Sport 24",c:"#0e7490"}];
+function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,opp=null,eroe="",testate=[],scala416=null}){
+  const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
+  React.useEffect(()=>{
+    const host=ref.current;if(!host||typeof THREE==='undefined')return;
+    const T=THREE;let alive=true,raf=0;
+    let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){return;}
+    const W=()=>host.clientWidth||412,H=()=>host.clientHeight||284;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W(),H());
+    host.appendChild(renderer.domElement);renderer.domElement.style.cssText="position:absolute;inset:0;width:100%;height:100%;";
+    const stato={pronta:false,corpi:0,figurina:false,t:0,fot:0,inq:null,stacchi:0,lampi:0,stemma:false,errore:null,mani:null,sguardo:null,pezzi:0,unite:0,chiamateUnite:0};
+    try{window.__CPM_SALA1187=stato;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__R1187=renderer;}catch(_e){}
+    const scene=new T.Scene();scene.background=new T.Color(0x06080d);scene.fog=new T.Fog(0x06080d,9,22);
+    if(typeof sviluppoColore178==='function')sviluppoColore178(renderer,scene,{luce:1,nome:'sala1187'});
+    const cam=new T.PerspectiveCamera(32,W()/H(),0.05,40);
+    const c1=(club&&club.c)||"#8e1f33",c2=(club&&club.c2)||"#f0b33a";const nomeClub=String((club&&(club.n||club.name))||"Il club");
+    const spons=(typeof sponsorDi947==='function')?sponsorDi947(club):"Marelluce";
+    const cC=new T.Color(c1),cScuro=new T.Color(0x0b1020).lerp(cC,0.22);
+    const lumH=(h)=>{const n=parseInt(String(h||"#888888").slice(1,7),16);return(((n>>16)&255)*0.299+((n>>8)&255)*0.587+(n&255)*0.114)/255;};
+    const cLuce=lumH(c1)<0.35?(lumH(c2)>0.35?c2:"#e2e8f0"):c1;/* il colore del club che si legge sul fondo scuro */
+    const FONT="'Barlow Condensed','Barlow',Arial,sans-serif";
+    const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h,c);const t=new T.CanvasTexture(c);t.anisotropy=2;return t;};
+    const fit=(g,tx,maxW,px,peso)=>{let f=px;g.font=(peso||"900")+" "+f+"px "+FONT;while(g.measureText(tx).width>maxW&&f>10){f-=2;g.font=(peso||"900")+" "+f+"px "+FONT;}return f;};
+    const S=(c,r,me)=>new T.MeshStandardMaterial({color:c,roughness:r==null?0.6:r,metalness:me||0});
+    const ag=(m,p)=>{(p||scene).add(m);stato.pezzi++;return m;};
+    const box=(w,h,d,mt,x,y,z,p)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mt);m.position.set(x,y,z);return ag(m,p);};
+    const cil=(rt,rb,h,mt,x,y,z,seg,p)=>{const m=new T.Mesh(new T.CylinderGeometry(rt,rb,h,seg||14),mt);m.position.set(x,y,z);return ag(m,p);};
+    const PY=0.16;/* la pedana: tavolo, sedia ed eroe stanno 16 cm sopra il pavimento della sala */
+    const DY=0.785+PY,ZE=-0.62;/* piano del tavolo e bacino dell'eroe: la stessa geometria dell'ufficio 862 (mani misurate dal giro 1026) */
+    /* ── il marchio del gioco: «K·rward Elite» con la o ad anello, come sul pannello 2D (giro 144) ── */
+    const marchio=(g,cx,cy,px,col)=>{g.save();g.textBaseline="middle";g.font="900 "+px+"px "+FONT;const a="K",b="rward",e=" Elite";
+      g.font="900 "+px+"px "+FONT;const wa=g.measureText(a).width,wo=px*0.5,wb=g.measureText(b).width;g.font="700 italic "+px+"px "+FONT;const we=g.measureText(e).width;
+      let x=cx-(wa+wo+wb+we)/2;g.fillStyle=col||"#f4f6fb";g.font="900 "+px+"px "+FONT;g.textAlign="left";g.fillText(a,x,cy);x+=wa;
+      g.lineWidth=px*0.11;g.strokeStyle=col||"#f4f6fb";g.beginPath();g.arc(x+wo/2,cy+px*0.06,px*0.2,0,Math.PI*2);g.stroke();x+=wo;g.fillText(b,x,cy);x+=wb;
+      g.fillStyle=(typeof TINTE!=='undefined'&&TINTE.oro)||"#e8c25a";g.font="700 italic "+px+"px "+FONT;g.fillText(e,x,cy);g.restore();};
+    /* ── la parete di fondo: una tessera dello step-and-repeat ripetuta; lo stemma vero arriva da TeamBadge e si ridisegna ── */
+    let stemmaImg=null;const TW=512,TH2=352;
+    const disegnaTessera=(g)=>{g.fillStyle="#"+cScuro.getHexString();g.fillRect(0,0,TW,TH2);
+      g.fillStyle="rgba(255,255,255,0.035)";for(let x=0;x<TW;x+=8)g.fillRect(x,0,1,TH2);
+      const st=(cx,cy,s)=>{if(stemmaImg){g.drawImage(stemmaImg,cx-s/2,cy-s*0.55,s,s*1.1);}else{g.fillStyle=c1;g.beginPath();g.arc(cx,cy,s*0.42,0,Math.PI*2);g.fill();g.lineWidth=4;g.strokeStyle="rgba(255,255,255,0.8)";g.stroke();
+        g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.font="900 "+Math.round(s*0.26)+"px "+FONT;g.fillText(String((club&&club.a)||"").slice(0,3).toUpperCase(),cx,cy);}};
+      st(128,88,112);marchio(g,384,88,46,"#f4f6fb");
+      const nm=nomeClub.toUpperCase();g.textAlign="center";g.textBaseline="middle";g.fillStyle=cLuce;const f=fit(g,nm,232,44);g.font="900 "+f+"px "+FONT;g.fillText(nm,256,264);
+      g.fillStyle="rgba(226,232,240,0.86)";const f2=fit(g,spons,200,40,"700");for(const x of [0,TW]){g.font="700 italic "+f2+"px "+FONT;g.fillText(spons,x,264);}};
+    const tessT=tela(TW,TH2,(g)=>disegnaTessera(g));tessT.wrapS=tessT.wrapT=T.RepeatWrapping;tessT.anisotropy=4;
+    const PW=7.2,PH=3.5,PZ=-1.75,TPW=1.05,TPH=0.72;tessT.repeat.set(PW/TPW,PH/TPH);tessT.offset.set(0.5-((PW/TPW)%1)/2,0.18);/* una tessera = 1,05 x 0,72 m: marchi da 25-45 cm, come i pannelli veri */
+    const pann=new T.Mesh(new T.PlaneGeometry(PW,PH),new T.MeshStandardMaterial({map:tessT,emissiveMap:tessT,emissive:0xffffff,emissiveIntensity:0.36,roughness:0.5,metalness:0.1}));
+    pann.position.set(0,PY+PH/2,PZ);ag(pann);
+    try{if(typeof stemmaTela1021==='function'&&club){const t=stemmaTela1021(club,T,256,()=>{try{if(!alive)return;stemmaImg=t.image;const g=tessT.image.getContext("2d");disegnaTessera(g);tessT.needsUpdate=true;stato.stemma=true;
+        if(gonna){disegnaGonna(gonna.image.getContext("2d"));gonna.needsUpdate=true;}}catch(_e){}});stato._st=t;}}catch(_e){}
+    /* l'alone dietro l'eroe (luce di controcampo sul pannello) e la cornice LED */
+    const aloneT=tela(128,128,g=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(0.35,"rgba(255,255,255,0.4)");r.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=r;g.fillRect(0,0,128,128);});
+    const alone=new T.Mesh(new T.PlaneGeometry(3.6,2.4),new T.MeshBasicMaterial({map:aloneT,color:new T.Color(0xffffff).lerp(cC,0.25),transparent:true,opacity:0.3,depthWrite:false,blending:T.AdditiveBlending}));alone.position.set(0,PY+1.5,PZ+0.02);ag(alone);
+    /* la luce sul pannello cade a pozza dietro l'eroe e muore verso i bordi e in alto (una velatura scura, un solo disegno) */
+    {const vT=tela(256,128,(g,w,h)=>{const r=g.createRadialGradient(w*0.5,h*0.58,h*0.12,w*0.5,h*0.58,w*0.62);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(0.45,'rgba(0,0,0,0.18)');r.addColorStop(1,'rgba(0,0,0,0.78)');g.fillStyle=r;g.fillRect(0,0,w,h);});
+      const vg=new T.Mesh(new T.PlaneGeometry(PW,PH),new T.MeshBasicMaterial({map:vT,transparent:true,depthWrite:false}));vg.position.set(0,PY+PH/2,PZ+0.015);ag(vg);}
+    const mLed=new T.MeshBasicMaterial({color:new T.Color(cLuce).lerp(new T.Color(0xffffff),0.25)});
+    box(PW+0.12,0.05,0.05,mLed,0,PY+PH+0.02,PZ+0.03);box(PW+0.12,0.035,0.05,mLed,0,PY+0.02,PZ+0.03);for(const s of [-1,1])box(0.05,PH,0.05,mLed,s*(PW/2+0.03),PY+PH/2,PZ+0.03);
+    /* le pareti della sala oltre il pannello: scure, con due lame LED verticali */
+    const mMuro=S(0x0d1017,0.9);box(12,5,0.1,mMuro,0,2.5,PZ-0.08);for(const s of [-1,1]){box(0.1,5,9,mMuro,s*5.2,2.5,2.4);box(0.06,3.2,0.06,mLed,s*5.12,1.9,0.2);}
+    /* ── pavimento lucido, pedana con moquette nel colore del club e filo LED sul bordo ── */
+    const pavT=tela(256,256,g=>{g.fillStyle="#0b0e14";g.fillRect(0,0,256,256);g.strokeStyle="#161b25";g.lineWidth=2;for(let k=0;k<=4;k++){g.beginPath();g.moveTo(k*64,0);g.lineTo(k*64,256);g.stroke();g.beginPath();g.moveTo(0,k*64);g.lineTo(256,k*64);g.stroke();}});
+    pavT.wrapS=pavT.wrapT=T.RepeatWrapping;pavT.repeat.set(9,9);
+    const pav=new T.Mesh(new T.PlaneGeometry(14,14),new T.MeshStandardMaterial({map:pavT,roughness:0.28,metalness:0.6,color:0x9aa3b4}));pav.rotation.x=-Math.PI/2;pav.position.z=2;ag(pav);
+    const moqT=tela(128,128,g=>{g.fillStyle="#"+new T.Color(0x14161c).lerp(cC,0.45).getHexString();g.fillRect(0,0,128,128);for(let i=0;i<900;i++){const v=(Math.sin(i*12.9898)*43758.5453)%1;g.fillStyle=v>0?"rgba(255,255,255,0.05)":"rgba(0,0,0,0.12)";g.fillRect((i*37)%128,(i*71)%128,1,1);}});
+    moqT.wrapS=moqT.wrapT=T.RepeatWrapping;moqT.repeat.set(8,4);
+    const ped=new T.Mesh(new T.BoxGeometry(6.6,PY,2.6),[S(0x101319,0.5),S(0x101319,0.5),new T.MeshStandardMaterial({map:moqT,roughness:0.95}),S(0x101319,0.5),S(0x101319,0.5),S(0x101319,0.5)]);ped.position.set(0,PY/2,PZ+1.3);ag(ped);
+    box(6.6,0.02,0.02,mLed,0,PY-0.012,PZ+2.61);
+    /* ── il tavolo: piano scuro lucido, pannello frontale stampato (stemma, nome, marchio, sponsor), fianchi ── */
+    const mPiano=S(0x15181f,0.32,0.35);box(2.9,0.045,0.86,mPiano,0,DY-0.022,0.05);
+    const disegnaGonna=(g)=>{const w=1024,h=272;const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#151a26");gr.addColorStop(1,"#090b11");g.fillStyle=gr;g.fillRect(0,0,w,h);
+      g.fillStyle=c1;g.fillRect(0,0,w,14);g.fillStyle=c2;g.fillRect(0,14,w,4);
+      if(stemmaImg)g.drawImage(stemmaImg,w/2-62,46,124,136);else{g.fillStyle=c1;g.beginPath();g.arc(w/2,112,58,0,Math.PI*2);g.fill();}
+      g.textAlign="center";g.textBaseline="middle";g.fillStyle="#f4f6fb";const nm=nomeClub.toUpperCase();const f=fit(g,nm,360,40);g.font="900 "+f+"px "+FONT;g.fillText(nm,w/2,216);
+      marchio(g,w*0.19,128,54,"#f4f6fb");g.fillStyle="rgba(226,232,240,0.9)";const f2=fit(g,spons,300,48,"700");g.font="700 italic "+f2+"px "+FONT;g.fillText(spons,w*0.81,128);
+      g.fillStyle="rgba(255,255,255,0.04)";for(let x=0;x<w;x+=6)g.fillRect(x,0,1,h);};
+    const gonna=tela(1024,272,(g)=>disegnaGonna(g));
+    {const gm=new T.Mesh(new T.PlaneGeometry(2.9,DY-PY-0.05),new T.MeshStandardMaterial({map:gonna,emissiveMap:gonna,emissive:0xffffff,emissiveIntensity:0.22,roughness:0.55}));gm.position.set(0,PY+(DY-PY-0.05)/2,0.482);ag(gm);
+      box(2.9,DY-PY-0.05,0.02,S(0x0c0e13,0.6),0,PY+(DY-PY-0.05)/2,0.47);for(const s of [-1,1])box(0.03,DY-PY-0.05,0.86,S(0x0c0e13,0.6),s*1.435,PY+(DY-PY-0.05)/2,0.05);}
+    /* la targhetta col nome, la bottiglietta col tappo e l'etichetta del club, il bicchiere */
+    {const nm=String(eroe||"").toUpperCase()||"CAPITANO";const tg=tela(256,72,(g,w,h)=>{g.fillStyle="#f4f5f7";g.fillRect(0,0,w,h);g.fillStyle=c1;g.fillRect(0,h-8,w,8);g.fillStyle="#111827";g.textAlign="center";g.textBaseline="middle";const f=fit(g,nm,w-24,40);g.font="900 "+f+"px "+FONT;g.fillText(nm,w/2,h/2-3);});
+      const tm=new T.Mesh(new T.PlaneGeometry(0.34,0.095),new T.MeshStandardMaterial({map:tg,roughness:0.6}));tm.position.set(-0.62,DY+0.045,0.34);tm.rotation.x=-0.42;ag(tm);
+      const dorso=box(0.34,0.1,0.004,S(0xe9eaee,0.7),-0.62,DY+0.045,0.30);dorso.rotation.x=0.42;}
+    {const bt=new T.Group();bt.position.set(0.66,DY,0.18);scene.add(bt);
+      const vetro=new T.MeshStandardMaterial({color:0xcfe3ef,roughness:0.08,metalness:0.1,transparent:true,opacity:0.5,depthWrite:false});
+      const corpoB=cil(0.032,0.033,0.2,vetro,0,0.1,0,16,bt);corpoB.renderOrder=2;cil(0.014,0.03,0.035,vetro,0,0.215,0,16,bt).renderOrder=2;cil(0.0145,0.0145,0.018,S(c2,0.4),0,0.24,0,12,bt);
+      const etT=tela(128,48,(g,w,h)=>{g.fillStyle=c1;g.fillRect(0,0,w,h);g.fillStyle=c2;g.fillRect(0,h*0.72,w,h*0.12);g.fillStyle="#fff";g.font="900 22px "+FONT;g.textAlign="center";g.textBaseline="middle";g.fillText(String((club&&club.a)||"").toUpperCase(),w/2,h*0.4);});
+      cil(0.0335,0.0335,0.07,new T.MeshStandardMaterial({map:etT,roughness:0.5}),0,0.09,0,16,bt);
+      const bic=cil(0.03,0.025,0.1,vetro,-0.12,0.05,0.05,14,bt);bic.renderOrder=2;}
+    /* ── i microfoni: sei aste che convergono verso la bocca dell'eroe, cubi con le sigle (atlante 4x2) ── */
+    const sigle=[...((testate||[]).slice(0,2).map(t=>({s:String(t.s||"").slice(0,3),c:t.c||"#475569"}))),...EMITTENTI_1187].slice(0,6);
+    const atl=tela(512,256,(g)=>{sigle.forEach((e,i)=>{const x=(i%4)*128,y=Math.floor(i/4)*128;g.fillStyle=e.c;g.fillRect(x,y,128,128);g.fillStyle="rgba(255,255,255,0.14)";g.fillRect(x,y,128,30);
+      g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";const f=fit(g,e.s,108,64);g.font="900 "+f+"px "+FONT;g.fillText(e.s,x+64,y+70);g.fillStyle="rgba(255,255,255,0.8)";g.fillRect(x+30,y+104,68,5);});});
+    const microfoni=[];
+    {const ug=(geo,i)=>{const uv=geo.attributes.uv;const x0=(i%4)/4,y0=1-(Math.floor(i/4)+1)/2;for(let k=0;k<uv.count;k++){const f=Math.floor(k/4);let u=uv.getX(k),v=uv.getY(k);
+        if(f===2||f===3){u=0.45+u*0.1;v=0.45+v*0.1;}/* sopra e sotto: il colore pieno della tessera */uv.setXY(k,x0+u*0.25,y0+v*0.5);}uv.needsUpdate=true;};
+      const mAtl=new T.MeshStandardMaterial({map:atl,roughness:0.45});const mFer=S(0x2a2e36,0.35,0.7),mSch=S(0x15171c,0.9);
+      const bocca=new T.Vector3(0,PY+1.24,ZE+0.14);
+      const P=[[-0.2,0.2,0],[-0.08,0.27,1],[0.06,0.24,2],[0.19,0.19,3],[-0.13,0.12,4],[0.12,0.11,5]];
+      P.forEach(([x,z,i],k)=>{const base=new T.Vector3(x,DY,z);const testa=bocca.clone().add(new T.Vector3(x*0.8,-0.2-(k%3)*0.028,0.22+(k%2)*0.05));/* sotto il mento e larghi: il viso resta libero in ogni inquadratura */
+        cil(0.042,0.046,0.016,mFer,base.x,DY+0.008,base.z,16);
+        const d=testa.clone().sub(base),L=d.length();const asta=new T.Mesh(new T.CylinderGeometry(0.006,0.007,L,8),mFer);asta.position.copy(base).addScaledVector(d,0.5);asta.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());ag(asta);
+        const dir=d.clone().normalize();const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),dir);
+        const cubo=new T.Mesh(new T.BoxGeometry(0.068,0.052,0.068),mAtl);ug(cubo.geometry,i%sigle.length);cubo.position.copy(testa).addScaledVector(dir,-0.085);cubo.rotation.y=Math.atan2(-cubo.position.x*0.6,1);ag(cubo);
+        const capsula=new T.Mesh(new T.CylinderGeometry(0.019,0.016,0.075,12),mFer);capsula.position.copy(testa).addScaledVector(dir,-0.02);capsula.quaternion.copy(q);ag(capsula);
+        const spugna=new T.Mesh(new T.SphereGeometry(0.026,14,10),mSch);spugna.position.copy(testa).addScaledVector(dir,0.022);spugna.scale.set(1,1.25,1);spugna.quaternion.copy(q);ag(spugna);
+        microfoni.push(testa);});}
+    /* ── la sedia dell'eroe e, accanto, quella vuota dell'addetto stampa ── */
+    const mSed=S(0x17191f,0.55);let sedile=null,schienale=null;
+    sedile=box(0.52,0.08,0.5,mSed,0,PY+0.5,ZE-0.1);schienale=box(0.46,0.5,0.07,mSed,0,PY+0.8,ZE-0.38);
+    {const s2=box(0.5,0.08,0.48,mSed,1.05,PY+0.5,ZE-0.05);box(0.46,0.5,0.07,mSed,1.05,PY+0.81,ZE-0.32);cil(0.025,0.025,0.42,S(0x2a2e36,0.3,0.8),1.05,PY+0.24,ZE-0.05,8);}
+    /* la cartellina e il telefono posati dall'addetto stampa */
+    {const cart=box(0.24,0.012,0.32,S(c1,0.7),0.98,DY+0.006,0.08);cart.rotation.y=0.18;const tel=box(0.075,0.008,0.155,S(0x0b0c10,0.25,0.4),1.18,DY+0.004,0.18);tel.rotation.y=-0.3;}
+    /* ── l'americana con i fari e i coni, il pulviscolo ── */
+    const mTr=S(0x2a2f3a,0.4,0.8);const truss=new T.Group();truss.position.set(0,3.55,0.6);scene.add(truss);
+    for(const [y,z] of [[0,0],[0,0.4],[0.4,0],[0.4,0.4]]){const b=new T.Mesh(new T.CylinderGeometry(0.03,0.03,9,6),mTr);b.rotation.z=Math.PI/2;b.position.set(0,y,z);truss.add(b);stato.pezzi++;}
+    for(let x=-4.4;x<=4.4;x+=0.4){const d=new T.Mesh(new T.CylinderGeometry(0.014,0.014,0.56,4),mTr);d.position.set(x,0.2,0.2);d.rotation.x=(Math.round(x/0.4)%2?1:-1)*Math.PI/4;truss.add(d);stato.pezzi++;}
+    const conoT=tela(32,256,g=>{const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,"rgba(255,255,255,0.8)");gr.addColorStop(0.55,"rgba(255,255,255,0.14)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,32,256);});
+    const fari=[];
+    [[-2.2,-0.5,0.12],[-0.8,-0.2,0],[0.8,-0.2,0],[2.2,-0.5,-0.12]].forEach(([x,rx,rz],i)=>{const h=new T.Group();h.position.set(x,-0.15,0.2);h.rotation.set(rx,0,rz);truss.add(h);
+      const corpo=new T.Mesh(new T.CylinderGeometry(0.13,0.17,0.32,14),S(0x14171d,0.5,0.6));corpo.position.y=-0.16;h.add(corpo);
+      const lente=new T.Mesh(new T.CircleGeometry(0.12,16),new T.MeshBasicMaterial({color:i%3?0xfff1d6:new T.Color(cLuce).lerp(new T.Color(0xffffff),0.5)}));lente.position.y=-0.33;lente.rotation.x=Math.PI/2;h.add(lente);
+      const cono=new T.Mesh(new T.CylinderGeometry(0.11,1.15,3.4,20,1,true),new T.MeshBasicMaterial({map:conoT,color:i%3?0xfff3dc:new T.Color(cLuce).lerp(new T.Color(0xffffff),0.4),transparent:true,opacity:0.075,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}));cono.position.y=-2.0;h.add(cono);
+      fari.push({h,rx,ph:i*1.7});stato.pezzi+=3;});
+    let sd=Math.abs((typeof hashStr==='function')?hashStr(nomeClub+"|sala|"+(eroe||"")):7)||7;const rn=()=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return sd/4294967296;};
+    const NP=140,pp=new Float32Array(NP*3),pv=new Float32Array(NP);for(let i=0;i<NP;i++){pp[i*3]=(rn()-0.5)*6;pp[i*3+1]=PY+rn()*3.2;pp[i*3+2]=-1.4+rn()*3.2;pv[i]=0.02+rn()*0.05;}
+    const pg=new T.BufferGeometry();pg.setAttribute("position",new T.BufferAttribute(pp,3));
+    ag(new T.Points(pg,new T.PointsMaterial({map:aloneT,size:0.035,color:0xe6ebff,transparent:true,opacity:0.5,depthWrite:false,blending:T.AdditiveBlending,sizeAttenuation:true})));
+    /* ── la platea: due file di giornalisti seduti di spalle (sedie, giacche, nuche), qualche telefono alzato, la telecamera sul treppiede ── */
+    const lampiP=[];
+    {const xs=[];for(let fila=0;fila<2;fila++)for(let x=-2.55;x<=2.56;x+=0.6){if(Math.abs(x+fila*0.3)<0.5)continue;xs.push([x+fila*0.3,2.0+fila*0.85,fila]);}
+      const n=xs.length;const giac=new T.InstancedMesh(new T.CylinderGeometry(0.17,0.21,0.58,12),S(0xffffff,0.85),n),nuca=new T.InstancedMesh(new T.SphereGeometry(0.095,14,10),S(0xffffff,0.75),n),
+        spal=new T.InstancedMesh(new T.SphereGeometry(0.2,12,8),S(0xffffff,0.85),n),sch=new T.InstancedMesh(new T.BoxGeometry(0.46,0.5,0.05),S(0x1b1e26,0.6),n),sed2=new T.InstancedMesh(new T.BoxGeometry(0.46,0.06,0.44),S(0x1b1e26,0.6),n);
+      const m=new T.Matrix4(),q=new T.Quaternion(),sc=new T.Vector3(),ps=new T.Vector3(),col=new T.Color();
+      const GIA=["#1f2533","#2b2f38","#3a3226","#1d2a3a","#30343c","#40291f","#232a24"],CAP=["#16110d","#22190f","#2e2116","#3d2e1f","#5c5853","#101010","#4a3820"];/* colori per istanza: in lineare (lezione 1172) */
+      xs.forEach(([x,z,fila],i)=>{const dx=(rn()-0.5)*0.12,ay=(rn()-0.5)*0.35;q.setFromEuler(new T.Euler(0,ay,0));
+        sc.set(1,1,0.72);ps.set(x+dx,0.76,z);m.compose(ps,q,sc);giac.setMatrixAt(i,m);col.set(GIA[Math.floor(rn()*GIA.length)]).convertSRGBToLinear();giac.setColorAt(i,col);
+        sc.set(1.02,0.42,0.7);ps.set(x+dx,1.02,z);m.compose(ps,q,sc);spal.setMatrixAt(i,m);spal.setColorAt(i,col);
+        const hh=1.24+(rn()-0.5)*0.06;sc.set(1,1.12,1.05);ps.set(x+dx+(rn()-0.5)*0.03,hh,z-0.01);m.compose(ps,q,sc);nuca.setMatrixAt(i,m);col.set(CAP[Math.floor(rn()*CAP.length)]).convertSRGBToLinear();nuca.setColorAt(i,col);
+        sc.set(1,1,1);ps.set(x,0.78,z+0.27);m.compose(ps,q.identity(),sc);sch.setMatrixAt(i,m);ps.set(x,0.47,z+0.02);m.compose(ps,q,sc);sed2.setMatrixAt(i,m);
+        if(rn()<0.32&&Math.abs(x)>0.9){const tel=new T.Mesh(new T.PlaneGeometry(0.075,0.14),new T.MeshBasicMaterial({color:0xcfe0ff}));tel.position.set(x+dx+(rn()<0.5?-0.16:0.16),hh+0.12+rn()*0.12,z-0.22);tel.rotation.y=Math.PI;ag(tel);/* lo schermo guarda il palco; verso la platea il dorso scuro */
+          const fr=new T.Mesh(new T.PlaneGeometry(0.08,0.146),S(0x16181e,0.35,0.3));fr.position.copy(tel.position);fr.position.z+=0.004;ag(fr);lampiP.push(tel.position.clone());}});
+      for(const im of [giac,nuca,spal])if(im.instanceColor)im.instanceColor.needsUpdate=true;
+      giac.userData.noU1187=nuca.userData.noU1187=spal.userData.noU1187=sch.userData.noU1187=sed2.userData.noU1187=1;scene.add(giac,nuca,spal,sch,sed2);stato.giornalisti=n;}
+    {const tc=new T.Group();tc.position.set(2.45,0,1.7);tc.rotation.y=-0.55;scene.add(tc);const mF=S(0x1b1e24,0.4,0.6);
+      for(let k=0;k<3;k++){const a=k*2.094;const g=new T.Mesh(new T.CylinderGeometry(0.014,0.018,1.45,6),mF);g.position.set(Math.sin(a)*0.22,0.68,Math.cos(a)*0.22);g.rotation.set(Math.cos(a)*0.16,0,-Math.sin(a)*0.16);tc.add(g);}
+      const corpoT=new T.Mesh(new T.BoxGeometry(0.2,0.24,0.46),S(0x22252c,0.45,0.4));corpoT.position.set(0,1.53,0);tc.add(corpoT);
+      const ob=new T.Mesh(new T.CylinderGeometry(0.075,0.085,0.26,16),S(0x0c0d10,0.3,0.5));ob.rotation.x=Math.PI/2;ob.position.set(0,1.55,-0.33);tc.add(ob);
+      const logo=new T.Mesh(new T.PlaneGeometry(0.3,0.12),new T.MeshBasicMaterial({map:tela(128,52,(g,w,h)=>{g.fillStyle=EMITTENTI_1187[0].c;g.fillRect(0,0,w,h);g.fillStyle="#fff";g.font="900 30px "+FONT;g.textAlign="center";g.textBaseline="middle";g.fillText("KORWARD SPORT",w/2,h/2,w-10);})}));
+      logo.position.set(0.101,1.55,0.02);logo.rotation.y=Math.PI/2;tc.add(logo);const tally=new T.Mesh(new T.SphereGeometry(0.018,8,6),new T.MeshBasicMaterial({color:0xff2b2b}));tally.position.set(0,1.67,-0.2);tc.add(tally);stato.pezzi+=8;}
+    /* ── luci: chiave calda dall'alto davanti, riempimento freddo, due controluce nel colore del club, il lampo dei fotografi ── */
+    scene.add(new T.AmbientLight(0xb8c0d0,0.32));scene.add(new T.HemisphereLight(0x9fb4e8,0x14110e,0.3));
+    const chiave=new T.SpotLight(0xfff2e2,1.55,14,0.42,0.6,1.2);chiave.position.set(-1.2,3.4,2.6);chiave.target.position.set(0,PY+1.1,ZE);scene.add(chiave,chiave.target);
+    const riemp=new T.DirectionalLight(0xdfe8ff,0.42);riemp.position.set(2.2,2.0,3.0);scene.add(riemp);
+    for(const s of [-1,1]){const p=new T.PointLight(new T.Color(cLuce).lerp(new T.Color(0xffffff),0.45).getHex(),0.85,4.2,2);p.position.set(s*0.95,PY+2.0,ZE-0.9);scene.add(p);}
+    const lampo=new T.PointLight(0xffffff,0,9,2);lampo.position.set(-0.6,1.5,1.9);scene.add(lampo);
+    const flareM=new T.MeshBasicMaterial({map:aloneT,color:0xffffff,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});const flare=new T.Mesh(new T.PlaneGeometry(0.7,0.7),flareM);scene.add(flare);
+    /* ── unione dei pezzi fermi (stessa regola del giro 1184: solo pezzi pieni senza mappa, per finitura) ── */
+    const unisci=()=>{const per=new Map(),luci=[];scene.updateMatrixWorld(true);
+      scene.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||o.userData.noU1187)return;if(o.parent!==scene)return;const mt=o.material;if(!mt||Array.isArray(mt))return;
+        if(mt.transparent||mt.map||mt.vertexColors)return;if(mt.isMeshBasicMaterial){luci.push(o);return;}if(!mt.isMeshStandardMaterial)return;
+        const k=mt.roughness.toFixed(2)+"|"+mt.metalness.toFixed(2);if(!per.has(k))per.set(k,[]);per.get(k).push(o);});
+      const fondi=Li=>{const P=[],N=[],C=[],c=new T.Color();Li.forEach(m=>{const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();g.applyMatrix4(m.matrixWorld);c.copy(m.material.color);
+          const p=g.attributes.position,nn=g.attributes.normal;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(nn.getX(i),nn.getY(i),nn.getZ(i));C.push(c.r,c.g,c.b);}g.dispose();scene.remove(m);stato.unite++;});
+        const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(P,3));g.setAttribute("normal",new T.Float32BufferAttribute(N,3));g.setAttribute("color",new T.Float32BufferAttribute(C,3));return g;};
+      per.forEach(Li=>{if(Li.length<2)return;const s=Li[0].material;scene.add(new T.Mesh(fondi(Li),new T.MeshStandardMaterial({vertexColors:true,roughness:s.roughness,metalness:s.metalness})));stato.chiamateUnite++;});
+      if(luci.length>1){scene.add(new T.Mesh(fondi(luci),new T.MeshBasicMaterial({vertexColors:true})));stato.chiamateUnite++;}};
+    const _sedili=[sedile,schienale];
+    try{if(!(typeof window!=='undefined'&&window.__CPM_NO_U1187)){sedile.userData.noU1187=schienale.userData.noU1187=1;unisci();}}catch(_e){stato.errore='unisci: '+String(_e&&_e.message||_e).slice(0,80);}
+    const _omb=(typeof _ombre1029==='function')?_ombre1029(scene,[ped,pav]):null;
+    /* ── le inquadrature: A mezzo busto frontale (la camera fra le teste della platea), B largo dalla platea, C tre quarti da destra ── */
+    const INQ={B:{p:[-1.55,2.05,3.75],p2:[-1.3,1.98,3.45],g:[0.1,PY+1.0,ZE],f:33},A:{p:[0.16,PY+1.42,1.62],p2:[0.1,PY+1.39,1.34],g:[0,PY+1.18,ZE],f:30},
+      C:{p:[1.42,PY+1.36,1.18],p2:[1.3,PY+1.34,1.02],g:[-0.05,PY+1.15,ZE],f:29},A2:{p:[-0.12,PY+1.4,1.28],p2:[-0.06,PY+1.38,1.12],g:[0,PY+1.24,ZE],f:27}};
+    const SEQ=[["B",0,3.6],["A",3.6,9.2],["C",9.2,13.4],["A2",13.4,18.5],["B",18.5,22]];const SEQL=22;
+    const inq=(t)=>{const tt=t%SEQL;for(const s of SEQ)if(tt>=s[1]&&tt<s[2])return [s[0],(tt-s[1])/(s[2]-s[1])];return ["A",0];};
+    const metti=(k,u)=>{const s=INQ[k];const e=u*u*(3-2*u)*0.6+u*0.4;cam.position.set(s.p[0]+(s.p2[0]-s.p[0])*e,s.p[1]+(s.p2[1]-s.p[1])*e,s.p[2]+(s.p2[2]-s.p[2])*e);cam.lookAt(s.g[0],s.g[1],s.g[2]);
+      if(cam.fov!==s.f){cam.fov=s.f;cam.updateProjectionMatrix();}};
+    metti("B",0);
+    /* ── l'eroe ── */
+    let corpo=null,baseSed=null,SQ=null;const _v=new T.Vector3();
+    const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null):Promise.resolve(null);
+    Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!alive)return;if(!pkg){stato.errore='pacchetto';stato.pronta=true;return;}
+      try{const clipSed=(pkg.animations||[]).find(c=>c&&c.name==='sit-to-stand');
+        const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};const alt=Math.min(1.95,ce.height||1.86);
+        const kitCasa=(typeof buildKit==='function')?buildKit(c1):{shirt:c1,shorts:c2,socks:c1,shoes:'#141418'};
+        const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:alt});if(!av){stato.errore='corpo';stato.pronta=true;return;}
+        const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
+        try{if(K)K._applyHyperKit(av,kitCasa,null);}catch(_e){}try{if(K&&K._vesti573)K._vesti573(av,'tuta',kitCasa);}catch(_e){}
+        try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
+        const fg=(typeof figurina240==='function')?figurina240(av,eroe||'eroe','sala1187','eroe'):null;if(fg)stato.figurina=true;
+        av.position.set(0,0,ZE);av.rotation.y=0;scene.add(av);corpo=av;stato.corpi=1;
+        if(clipSed){const mx=new T.AnimationMixer(av);const a=mx.clipAction(clipSed);a.play();a.time=0.02;a.paused=true;mx.update(0);
+          const fot0=[];av.traverse(o=>{if(o.isBone)fot0.push([o,o.quaternion.clone(),o.position.clone()]);});try{mx.stopAllAction();mx.uncacheRoot(av);}catch(_e){}for(const e of fot0){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}
+          const B={};av.traverse(o=>{if(o.isBone)B[o.name]=o;});av.updateMatrixWorld(true);
+          const yp=Math.min(B.foot_l?B.foot_l.getWorldPosition(_v).y:0,B.foot_r?B.foot_r.getWorldPosition(_v).y:0);av.position.y+=0.126*alt/1.8-yp+PY;av.updateMatrixWorld(true);
+          const pv=B.pelvis?B.pelvis.getWorldPosition(new T.Vector3()):new T.Vector3(0,PY+0.55,ZE);
+          sedile.position.set(pv.x,pv.y-0.07-0.04,pv.z-0.04);schienale.position.set(pv.x,pv.y-0.07+0.26,pv.z-0.3);/* schienale basso: dietro la testa resta il pannello */
+          try{stato.mani=_maniScrivaniaUff(av,DY,-0.2);}catch(_e){stato.mani={errore:String(_e&&_e.message||_e).slice(0,80)};}
+          baseSed=[];av.traverse(o=>{if(o.isBone)baseSed.push([o,o.quaternion.clone(),o.position.clone()]);});stato.seduto={bacino:+pv.y.toFixed(3)};}
+        SQ=(typeof _sguardo891==='function')?_sguardo891(av):null;
+        stato.pronta=true;}catch(_e){stato.errore=String(_e&&_e.message||_e).slice(0,120);stato.pronta=true;try{console.warn('[CPM-1187]',_e);}catch(_ee){}}});
+    /* ── il tempo: la regia parte quando il velo si alza (1029); lo sguardo va al giornalista che ha chiesto, poi a un altro, poi in camera ── */
+    const gz=new T.Vector3(-0.55,1.2,2.4),gzT=new T.Vector3(),GZ=[[-0.55,1.2,2.4],[0.9,1.2,2.2],[-0.2,1.3,3.0],[-1.2,1.15,2.0]];
+    const tLampi=[];{let t=1.6;while(t<60){tLampi.push(t);t+=1.1+rn()*2.6;}}
+    const clock=new T.Clock();let el=0,t0=null,fot=0,qPrec=null,lt0=false,iL=0,tL=-9;const VL={};
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());fot++;stato.fot=fot;
+      if(typeof _fermoVelo1029==='function')_fermoVelo1029(VL);
+      const velo=(typeof _veloAttivo1029==='function')&&_veloAttivo1029();if(stato.pronta&&!velo&&t0==null)t0=0;
+      if(t0!=null){el+=dt;}stato.t=+el.toFixed(2);
+      const [k,u]=inq(el);metti(k,u);if(k!==qPrec){if(qPrec)stato.stacchi++;qPrec=k;stato.inq=k;}
+      {const v=el>4.2&&el<9.6;if(v!==lt0){lt0=v;setLt(v);}}/* il sottopancia entra col primo mezzo busto ed esce prima del tre quarti */
+      if(corpo&&baseSed){for(const e of baseSed){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}}
+      if(corpo&&typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(corpo));}catch(_e){}}
+      if(corpo&&SQ){try{const g=GZ[Math.floor(el/4.3)%GZ.length];gzT.set(g[0],g[1],g[2]);gz.lerp(gzT,Math.min(1,dt*2.2));const r=SQ(1,gz);if(r&&(fot%15)===0)stato.sguardo={err:r.err,yaw:r.yaw,giu:r.giu};}catch(_e){}}
+      /* i fari respirano appena, il pulviscolo sale */
+      for(const f of fari)f.h.rotation.x=f.rx+Math.sin(el*0.35+f.ph)*0.05;
+      {const pa=pg.attributes.position;for(let i=0;i<NP;i++){let y=pa.getY(i)+pv[i]*dt;if(y>PY+3.3)y=PY;pa.setY(i,y);}pa.needsUpdate=true;}
+      /* i lampi: un telefono o una macchina in platea, mezzo secondo di luce */
+      if(t0!=null&&iL<tLampi.length&&el>=tLampi[iL]){iL++;tL=el;stato.lampi++;const p=lampiP.length?lampiP[Math.floor(rn()*lampiP.length)]:new T.Vector3(-0.6,1.5,1.9);lampo.position.copy(p);lampo.position.z-=0.1;flare.position.copy(p);flare.position.z-=0.02;}
+      {const d=el-tL;const a=d>=0&&d<0.22?1-d/0.22:0;lampo.intensity=2.6*a;flareM.opacity=0.9*a;flare.quaternion.copy(cam.quaternion);}
+      if(_omb)try{_omb.agg();}catch(_e){}
+      renderer.render(scene,cam);
+      try{if(window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('sala1187',renderer,scene,cam);}catch(_e){}
+      if(corpo&&((fot%20)===0||fot<90)&&typeof rifaiPelle240==='function'){try{rifaiPelle240(corpo);}catch(_e){}}};
+    tick();
+    const onR=()=>{try{cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};
+    window.addEventListener('resize',onR);let ro=null;try{if(typeof ResizeObserver!=='undefined'){ro=new ResizeObserver(onR);ro.observe(host);}}catch(_e){}
+    return()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);try{if(ro)ro.disconnect();}catch(_e){}
+      try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();if(x.emissiveMap)x.emissiveMap.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
+      try{if(stato._st)stato._st.dispose();}catch(_e){}
+      try{renderer.dispose();if(typeof chiudiContestoMF==='function')chiudiContestoMF(renderer);}catch(_e){}
+      try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
+      try{if(window.__CPM_SALA1187===stato)window.__CPM_SALA1187=null;}catch(_e){}};
+  },[]);
+  /* la grafica TV sopra la scena: LIVE, il risultato, il sottopancia col nome */
+  const sigla=String((club&&(club.a||club.n))||"").slice(0,3).toUpperCase();
+  const sOpp=(()=>{try{const o=String(opp||"");const v=(typeof CLUBS!=='undefined')?CLUBS.find(c=>c&&(c.n===o||c.name===o)):null;if(v&&v.a)return String(v.a).toUpperCase();
+    const w=o.split(/\s+/).filter(x=>x&&!/^(fc|ac|as|sc|cf|ssc|us|afc|cd|sv|fk|sk|rc|real)$/i.test(x));return (w[0]||o).slice(0,3).toUpperCase();}catch(_e){return "";}})();
+  const ris=partita&&partita.hs!=null?(partita.hs+"–"+partita.as):null;
+  const stileBox=scala416?{position:"absolute",inset:0}:{position:"absolute",left:0,right:0,top:0,height:"31%"};
+  return(<div aria-hidden="true" data-cpm-scena="intervista1187" style={{...stileBox,overflow:"hidden",background:"#06080d"}}>
+    <div ref={ref} style={{position:"absolute",inset:0}}/>
+    <div style={{position:"absolute",left:10,top:9,display:"flex",alignItems:"center",gap:6,pointerEvents:"none"}}>
+      <span style={{display:"inline-flex",alignItems:"center",gap:5,padding:"2px 8px",borderRadius:4,background:"#d61f2c",color:"#fff",fontFamily:FONT_TV,fontWeight:700,fontSize:12,letterSpacing:1}}>
+        <span style={{width:6,height:6,borderRadius:"50%",background:"#fff"}}/>LIVE</span>
+      <span style={{padding:"2px 8px",borderRadius:4,background:"rgba(6,8,13,0.72)",color:"#e8edf6",fontFamily:FONT_TV,fontWeight:700,fontSize:12,letterSpacing:1,textTransform:"uppercase"}}>{ctx==="presentazione"?"Presentazione":"Conferenza stampa"}</span></div>
+    {ris&&<div style={{position:"absolute",right:10,top:9,display:"flex",alignItems:"stretch",borderRadius:4,overflow:"hidden",fontFamily:FONT_TV,fontWeight:700,fontSize:13,pointerEvents:"none",boxShadow:"0 2px 8px rgba(0,0,0,0.5)"}}>
+      <span style={{padding:"2px 7px",background:(club&&club.c)||"#334155",color:"#fff"}}>{sigla}</span>
+      <span style={{padding:"2px 8px",background:"#f4f6fb",color:"#0b1020",fontVariantNumeric:"tabular-nums"}}>{ris}</span>
+      <span style={{padding:"2px 7px",background:"#1f2937",color:"#fff"}}>{sOpp||"AVV"}</span></div>}
+    <div style={{position:"absolute",left:10,bottom:10,display:"flex",alignItems:"stretch",pointerEvents:"none",transform:lt?"translateX(0)":"translateX(-115%)",opacity:lt?1:0,transition:"transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s"}}>
+      <span style={{width:5,background:(club&&club.c2)||"#f0b33a"}}/>
+      <span style={{display:"flex",flexDirection:"column",justifyContent:"center",padding:"3px 10px 4px",background:"linear-gradient(90deg,rgba(6,8,13,0.92),rgba(6,8,13,0.72))"}}>
+        <span style={{color:"#fff",fontFamily:FONT_TV,fontWeight:700,fontSize:15,lineHeight:1.05,letterSpacing:0.5,textTransform:"uppercase"}}>{eroe||"Il tuo giocatore"}</span>
+        <span style={{color:"#b9c3d6",fontFamily:FONT_TV,fontWeight:600,fontSize:11,lineHeight:1.1,letterSpacing:0.6,textTransform:"uppercase"}}>{((club&&(club.n||club.name))||"")+(jName?" · domanda di "+jName:"")}</span></span></div>
+  </div>);
 }
 function InterviewStage3D({avatarId=0,club=null,ctx="win",seed=7,jName=null,senzaCorpi=false}){
   const ref=React.useRef(null);
