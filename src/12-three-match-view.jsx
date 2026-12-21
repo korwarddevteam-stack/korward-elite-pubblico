@@ -1018,11 +1018,19 @@ function _unoScheletro1029(av){try{if(!_g1029q())return 0;const sk=[];let n=0;av
    SkeletonUtils.clone si avvolge una volta sola; lo stesso rosso __CPM_NO_G1029Q la spegne. */
 (function(){try{const SU=(typeof THREE!=='undefined')&&THREE.SkeletonUtils;if(!SU||SU.__c1029)return;const c0=SU.clone;
   SU.clone=function(){const c=c0.apply(this,arguments);try{if(c)_unoScheletro1029(c);}catch(_e){}return c;};SU.__c1029=1;}catch(_e){}})();
-function corpoCG23(pkg,{shirt,shorts,socks,shoes,altezza}){try{
+function _g1096(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1096);}catch(_e){return true;}}
+function corpoCG23(pkg,{shirt,shorts,socks,shoes,altezza,ossa1096}){try{
   if(!pkg||!pkg.scene||!(THREE.SkeletonUtils&&THREE.SkeletonUtils.clone))return null;
   const av=THREE.SkeletonUtils.clone(pkg.scene);_unoScheletro1029(av);av.updateMatrixWorld(true);
   let lo=Infinity,hi=-Infinity;const v=new THREE.Vector3();av.traverse(b=>{if(!b.isBone)return;b.getWorldPosition(v);lo=Math.min(lo,v.y);hi=Math.max(hi,v.y);});
-  const hh=(hi-lo)>0.5?(hi-lo):1.8;av.scale.setScalar((altezza||1.82)/hh);av.updateMatrixWorld(true);av.userData.alt431={h:altezza||1.82};/* [giro 431] statura dichiarata (testimone) */
+  /* [giro 1096 · PO-1326] LA STATURA E' FINO ALLA CIMA DELLA TESTA, NON ALL'OSSO DELLA TESTA. Le ossa vanno da ik_foot_root (0) all'osso
+     head (1,561 sul modello), che sta alla base del cranio: la testa arriva a 1,758. Scalare l'estensione delle ossa sulla statura dichiarata
+     faceva ogni corpo 1,126 volte piu' alto (un 1,86 misurava 2,09 m sui vertici, bambini accanto alti come a meta' dell'eroe). Qui il metro
+     e' il riquadro della posa di legame (cima della testa), tenuto fra 1,0 e 1,2 volte le ossa. La partita (src/12, _skeletonWorldHeight x 0,9
+     del giro 21) NON passa di qui: li' 0,9 x 1,126 = 1,01 e la statura e' gia' giusta. Rosso __CPM_NO_G1096 (statura alle ossa). Una scena non ancora rimisurata passa ossa1096:true e resta al metro di prima
+     (spogliatoio: bacino, teste chine, mira della testa e pelle tarati sui corpi alti). */
+  let hh=(hi-lo)>0.5?(hi-lo):1.8;if(_g1096()&&!ossa1096){try{const bx=new THREE.Box3().setFromObject(av);const k=(bx.max.y-lo)/hh;hh*=(k>=1&&k<=1.2)?k:1.126;av.userData.cima1096=+k.toFixed(3);}catch(_e){hh*=1.126;}}
+  av.scale.setScalar((altezza||1.82)/hh);av.updateMatrixWorld(true);av.userData.alt431={h:altezza||1.82};/* [giro 431] statura dichiarata (testimone) */
   const col={HyperShirt:shirt,HyperShorts:shorts,HyperSocks:socks||shirt,HyperBoots:shoes||'#15161a'};
   av.traverse(m=>{if(!m.isMesh||!m.material)return;m.frustumCulled=false;const pm=(m.name||'').match(/^HyperShirtPattern-([a-z]+)/);if(pm)m.visible=pm[1]==='solid';
     const src=Array.isArray(m.material)?m.material:[m.material];const nx=src.map(b=>{const hex=b&&col[b.name];if(hex==null)return b;const c=b.clone();c.map=null;c.color=new THREE.Color(hex);if('emissive' in c)c.emissive=new THREE.Color(hex).multiplyScalar(0.035);if('roughness' in c)c.roughness=.82;if(c.transparent){c.transparent=false;c.depthWrite=true;c.alphaTest=.5;}c.needsUpdate=true;return c;});
@@ -1067,7 +1075,7 @@ function misuraCorpi212(scena,scene,camera,chi){try{if(typeof window==='undefine
     const pel=via[Math.floor(via.length/2)]||bs[0];pel.getWorldPosition(V.a);o.getWorldScale(V.s);
     let c=null;try{c=chi?chi(o):null;}catch(_e){}
     const cat=[];for(let x=o.parent,k=0;x&&k<7;x=x.parent,k++)cat.push((x.name||x.type||'').slice(0,14)+(x.scale&&Math.abs(x.scale.y-1)>0.001?'*'+x.scale.y.toFixed(3):''));
-    out.corpi.push({ix:c&&c.ix!=null?c.ix:-1,ruolo:(c&&c.ruolo)||'sconosciuto',nome:(o.name||'').slice(0,20),cat:cat.join('<'),hU:+(L*R).toFixed(3),hM:+(L*R).toFixed(2),scala:+V.s.y.toFixed(4),
+    out.corpi.push({ix:c&&c.ix!=null?c.ix:-1,ruolo:(c&&c.ruolo)||'sconosciuto',nome:(o.name||'').slice(0,20),cat:cat.join('<'),hU:+(L*R).toFixed(3),hM:+(L*R*(()=>{/* [giro 1096] corpo scalato alla cima della testa: la statura e' ossa x cima/osso head */for(let x=o,k=0;x&&k<12;x=x.parent,k++)if(x.userData&&x.userData.cima1096)return (x.userData.cima1096>=1&&x.userData.cima1096<=1.2)?x.userData.cima1096:1.126;return 1;})()).toFixed(2),scala:+V.s.y.toFixed(4),
       d:+V.a.distanceTo(cp).toFixed(2),dmin:+dmin.toFixed(2),pos:[+V.a.x.toFixed(1),+V.a.y.toFixed(1),+V.a.z.toFixed(1)],yMin:+yMin.toFixed(2),quota:+quota.toFixed(3),hScr:+((cy1-cy0)/2).toFixed(3),dentroNear,dietro,cg:!!(o.userData&&o.userData.cg196)});});
   W.push(out);}catch(_e){}}
 function _scalaCorpo21(){try{return(typeof window!=='undefined'&&window.__CPM_NO_SCALA21)?1:0.9;}catch(_e){return 0.9;}}

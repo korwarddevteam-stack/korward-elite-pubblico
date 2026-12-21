@@ -7503,7 +7503,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr&&(rohr.animations||[]).find(c=>c&&c.name===n))||(po&&(po.animations||[]).find(c=>c&&c.name===n))||null;
       const fai=(o)=>{const mi=!!o.mister;const f412=(!o.eroe&&!mi&&o.nome&&typeof corpoFigurina489==='function')?corpoFigurina489(o.nome):null;
         const alt=o.eroe?Math.min(1.95,ce431.height||1.86):(f412?f412.h:1.8);const kit=mi?kitMi:kitCasa;
-        const av=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;
+        const av=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt,ossa1096:true}/* [giro 1096] spogliatoio ancora al metro delle ossa: da rimisurare */);if(!av)return null;
         try{if(K)K._applyHyperKit(av,kit,null,mi?undefined:(o.num!=null?o.num:undefined));}catch(_e){}
         if(mi){try{if(K&&K._vesti573)K._vesti573(av,(typeof abitoMister==='function')?abitoMister('giacca'):'giacca',kitCasa);}catch(_e){}}/* [mister in tuta 09/12] *//* il mister del giorno di partita in giacca, come in panchina (giro 573) */
         const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(mi?('mister/'+_slugVolto(o.nome||'mister')):('giocatore/'+_slugVolto(o.nome||('s854_'+o.slot))))):null;
@@ -8980,7 +8980,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
          sta a 1,758: ogni corpo esce 1,126 volte la statura dichiarata (eroe da 1,86 misurato 2,06 m sui vertici, bambini accanto alti come
          a meta' della sua statura). Qui l'eroe torna alla sua statura vera e i bambini crescono di 1,08 (dopo SCALE1234: 1,15-1,27 m).
          Rosso __CPM_NO_G1095. */
-      const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:Math.min(1.95,ce.height||1.86)/(_g1095()?CIMA1095:1)});
+      const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:Math.min(1.95,ce.height||1.86)/(_g1095()&&!(typeof _g1096==='function'&&_g1096())?CIMA1095:1)});/* [giro 1096] la cima della testa ora la misura corpoCG23 */
       if(av){try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined);}catch(_e){}
         try{if(K&&K._vesti573&&(tipo==="ospedale"||tipo==="beneficenza"))K._vesti573(av,(tipo==="beneficenza"&&typeof window!=='undefined'&&window.__CPM_NO_GV863)?'giacca':'tuta',kitCasa);}catch(_e){}/* [vestito eroe 14/12] sul palco della fondazione niente abito: la giacca del pacchetto (la stessa del mister, «terribile», sostituita dalla tuta il 09/12) diventa la tuta di rappresentanza del club, come in ospedale. Rosso __CPM_NO_GV863 */
         stato.abito=(av.userData&&av.userData.abito573&&av.userData.abito573.abito)||'kit';stato.calzoncini=calzoncini863(av,stato.abito==='tuta');
@@ -9001,7 +9001,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       const clipB=['rohr-standing-clapping','rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-standing-clapping'];
       const _b1234=_g1234();const _osp1234=_b1234&&tipo==="ospedale";stato.bimbi1234=[];
       for(let i=0;i<NB;i++){const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('impegno863/'+tipo+'/'+seme+'/'+i)):null;if(ap&&_b1234)ap.bald=false;/* un bambino non e' calvo */
-        const altB=(_b1234?(1.08+R(60+i)*0.2):(1.18+R(60+i)*0.22))*(_g1095()?1.08:1);
+        const altB=(_b1234?(1.08+R(60+i)*0.2):(1.18+R(60+i)*0.22))*(_g1095()?1.08:1);/* [giro 1096] i bambini li riscala _bimbo1234 sulle ossa: la statura di corpoCG23 non li tocca */
         const kitB=_osp1234?Object.assign({},kitCasa,PIGIAMI1234[(seme+i)%PIGIAMI1234.length],_g1095()?{lisce1095:true}:{}):kitCasa;/* in reparto: la maglia del club (il regalo) sopra il pigiama, ciabatte */
         const b=corpoCG23(pkg,{shirt:kitB.shirt,shorts:kitB.shorts,socks:kitB.socks,shoes:kitB.shoes,altezza:altB});if(!b)continue;
         try{if(K)K._applyHyperKit(b,kitB,null,undefined);}catch(_e){}
