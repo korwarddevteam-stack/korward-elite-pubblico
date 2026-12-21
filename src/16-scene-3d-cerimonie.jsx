@@ -9287,6 +9287,8 @@ const DIR1108=(()=>{const d={spine_01:'spine_03',spine_03:'neck_01',neck_01:'hea
 function _g1108(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1108);}catch(_e){return false;}}
 const PELLI1108=['#ecc7ab','#e4b898','#d8a684','#c89170','#ad7653','#8f5c3e','#6e442d'];
 const URL_BIMBO1108='./assets/bimbo-renderhub/bimbo.glb';
+/* [giro 1109] il bimbo leggero per le mascotte dell'ingresso (visti da lontano, 22 alla volta): 4.120 triangoli invece di 15.286, senza unghie, ciglia, cornee e mappe dei rilievi. Ospedale e scuola, coi primi piani, tengono quello pieno. */
+const URL_BIMBO_LOD1109='./assets/bimbo-renderhub/bimbo-lod.glb';
 function _rig1108(drv,kid){const T=THREE;drv.updateMatrixWorld(true);kid.updateMatrixWorld(true);
   const S={},K={},inv={};drv.traverse(o=>{if(o.isBone&&!S[o.name])S[o.name]=o;});kid.traverse(o=>{if(o.isBone&&!K[o.name])K[o.name]=o;});for(const k in MAPPA1108)inv[MAPPA1108[k]]=k;
   const qi=new T.Quaternion(),qr=new T.Quaternion(),q=new T.Quaternion(),a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),e=new T.Vector3();
@@ -9298,11 +9300,20 @@ function _rig1108(drv,kid){const T=THREE;drv.updateMatrixWorld(true);kid.updateM
     q.setFromUnitVectors(c,a);const qw=qk.clone().multiply(q).multiply(qki);p.t.getWorldQuaternion(qr);qr.premultiply(qw);p.t.parent.getWorldQuaternion(qi).invert();p.t.quaternion.copy(qi.multiply(qr));p.t.updateMatrixWorld(true);}
   for(const p of coppie){p.rt=p.t.getWorldQuaternion(new T.Quaternion()).premultiply(qki);p.rsi=p.s.getWorldQuaternion(new T.Quaternion()).premultiply(qd).invert();}
   const pel=S.pelvis,hip=K.Hip;if(!pel||!hip)return null;const p0=new T.Vector3();pel.getWorldPosition(p0);drv.worldToLocal(p0);const hW=new T.Vector3();hip.getWorldPosition(hW);kid.worldToLocal(hW);
-  return {coppie,pel,hip,p0,hW,k:hW.y/Math.max(0.1,p0.y),drv,kid,q:new T.Quaternion(),q2:new T.Quaternion(),q3:new T.Quaternion(),v:new T.Vector3()};}
+  const mappati=new Set(coppie.map(p=>p.t));for(const p of coppie){const c=[];let o=p.t.parent;while(o&&o!==kid&&!mappati.has(o)){c.unshift(o);o=o.parent;}p.catena=c;}/* le ossa non mappate fra un osso mappato e il precedente */
+  return {coppie,pel,hip,p0,hW,k:hW.y/Math.max(0.1,p0.y),drv,kid,q:new T.Quaternion(),q2:new T.Quaternion(),q3:new T.Quaternion(),v:new T.Vector3(),m4:new T.Matrix4()};}
 /* a ogni fotogramma, DOPO la clip e le regole del pilota (spalle 146, scale 1234) */
-function _tieni1108(R){try{const {q,q2,q3,v}=R;for(const m of R.mesh)if(m.visible){m.visible=false;R.riaccesi++;}/* il pilota resta nascosto anche se una regola successiva (kit, capelli) lo riaccende */R.drv.updateMatrixWorld(true);R.drv.getWorldPosition(v);R.kid.position.copy(v);R.drv.getWorldQuaternion(q3);R.kid.quaternion.copy(q3);R.kid.updateMatrixWorld(true);if(typeof window!=='undefined'&&window.__CPM_PROVA1108T)return;/* solo banco: bimbo fermo a T (braccio rosso C del guardiano) */
-  q3.invert();R.pel.getWorldPosition(v);R.drv.worldToLocal(v);v.sub(R.p0).multiplyScalar(R.k).add(R.hW);R.kid.localToWorld(v);R.hip.parent.worldToLocal(v);R.hip.position.copy(v);R.hip.updateMatrixWorld(true);
-  const qk=R.kid.quaternion;for(const p of R.coppie){p.s.getWorldQuaternion(q).premultiply(q3).multiply(p.rsi).multiply(p.rt).premultiply(qk);p.t.parent.getWorldQuaternion(q2).invert();p.t.quaternion.copy(q2.multiply(q));p.t.updateMatrixWorld(true);}}catch(_e){}}
+function _tieni1108(R){try{const {q,q2,q3,v,m4}=R;for(const m of R.mesh)if(m.visible){m.visible=false;R.riaccesi++;}/* il pilota resta nascosto anche se una regola successiva (kit, capelli) lo riaccende */
+  /* [costo] un solo aggiornamento delle matrici del pilota e del bimbo; le rotazioni di mondo si leggono dalle matrici (niente getWorldQuaternion, che risale la catena a ogni chiamata) */
+  const rq=(o,qq)=>qq.setFromRotationMatrix(m4.extractRotation(o.matrixWorld));
+  R.drv.updateMatrixWorld(true);v.setFromMatrixPosition(R.drv.matrixWorld);rq(R.drv,q3);const K=R.kid,Pk=K.parent;
+  if(Pk&&Pk.isScene){K.position.copy(v);K.quaternion.copy(q3);}else if(Pk){Pk.updateWorldMatrix(true,false);Pk.worldToLocal(K.position.copy(v));rq(Pk,q2).invert();K.quaternion.copy(q2.multiply(q3));}
+  K.updateMatrixWorld(true);if(typeof window!=='undefined'&&window.__CPM_PROVA1108T)return;/* solo banco: bimbo fermo a T (braccio rosso C del guardiano) */
+  q3.invert();v.setFromMatrixPosition(R.pel.matrixWorld);R.drv.worldToLocal(v);v.sub(R.p0).multiplyScalar(R.k).add(R.hW);K.localToWorld(v);R.hip.parent.worldToLocal(v);R.hip.position.copy(v);
+  const qk=rq(K,R.qk||(R.qk=new THREE.Quaternion()));
+  for(const p of R.coppie){for(const c of p.catena){c.updateMatrix();c.matrixWorld.multiplyMatrices(c.parent.matrixWorld,c.matrix);}
+    rq(p.s,q).premultiply(q3).multiply(p.rsi).multiply(p.rt).premultiply(qk);rq(p.t.parent,q2).invert();p.t.quaternion.copy(q2.multiply(q));p.t.updateMatrix();p.t.matrixWorld.multiplyMatrices(p.t.parent.matrixWorld,p.t.matrix);}
+  K.updateMatrixWorld(true);}catch(_e){}}
 /* la pelle sotto i vestiti (posa di legame) bucava maglia e pantaloncini in movimento (punti scuri sui bambini di pelle scura): si tolgono i
    triangoli coperti, con un margine di due anelli all'orlo perche' la gamba sotto i pantaloncini non si apra. Una volta per modello. */
 function _sottoVestiti1108(root,COP,SOT){COP=COP||/Shirt|Shorts/;SOT=SOT||/Skin_(Arm|Leg|Head)/;const T=THREE;root.updateMatrixWorld(true);const C=[],N=[];const v=new T.Vector3(),n=new T.Vector3();const nm=new T.Matrix3();
@@ -9324,13 +9335,19 @@ function testimone1108(R,cam){try{const T=THREE,v=new T.Vector3(),P=new T.Vector
   let sc=0;const coppie=[['hand_l','L_Hand'],['hand_r','R_Hand'],['foot_l','L_Foot'],['foot_r','R_Foot'],['head','Head']];for(const[a,b]of coppie){const d=rel(S,a,'pelvis',qd).divideScalar(Math.max(0.05,hd)),k=rel(K,b,'Hip',qk).divideScalar(Math.max(0.05,hk));sc=Math.max(sc,d.distanceTo(k));}
   K.Head.getWorldPosition(v);const testa=v.y-R.kid.getWorldPosition(new T.Vector3()).y;const ndc=cam?v.clone().project(cam):null;let vis=0;R.mesh.forEach(m=>{if(m.visible)vis++;});
   return {scarto:+sc.toFixed(3),testa:+testa.toFixed(3),pilotaVisibile:vis,riaccesi:R.riaccesi,ndc:ndc?[+ndc.x.toFixed(2),+ndc.y.toFixed(2)]:null,kid:!!R.kid.parent};}catch(_e){return {err:String(_e&&_e.message||_e)};}}
+/* [giro 1109] finito l'ingresso le mascotte non tornano: i bimbi si staccano e si liberano (materiali tinti, geometrie del modello
+   leggero e il modello nella cache: alla partita dopo si riscarica, 299 KB), i piloti tornano visibili sotto il loro root nascosto.
+   Testimone __CPM_LIBERI1109. */
+function libera1109(avs,url){let n=0;try{for(const a of (avs||[])){const R=a&&a.rig1108;if(!R)continue;a.rig1108=null;try{if(R.kid.parent)R.kid.parent.remove(R.kid);R.kid.traverse(o=>{if(!o.isMesh)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{try{m.dispose();}catch(_e){}});try{o.geometry.dispose();}catch(_e){}});
+    (R.mesh||[]).forEach(o=>{o.visible=true;});if(R.drv&&R.drv.userData)delete R.drv.userData.rig1108;}catch(_e){}n++;}
+  if(n&&url&&typeof _glbCache!=='undefined')delete _glbCache[url];window.__CPM_LIBERI1109=(window.__CPM_LIBERI1109||0)+n;}catch(_e){}return n;}
 /* il bimbo per un pilota gia' costruito: tinte dal kit e dall'aspetto, pilota nascosto. Ritorna il rig (null = resta il pilota visibile) */
 function bimbo1108(scene,pkgB,drv,kit,ap,alt){try{if(!pkgB||!pkgB.scene||!(THREE.SkeletonUtils&&THREE.SkeletonUtils.clone))return null;const T=THREE;
   if(!pkgB.userData1108){pkgB.userData1108=Object.assign(_sottoVestiti1108(pkgB.scene),_sottoVestiti1108(pkgB.scene,/Shirt/,/Shorts/));}/* e i pantaloncini sotto la maglia */const kid=THREE.SkeletonUtils.clone(pkgB.scene);kid.scale.setScalar(alt/1.55);kid.updateMatrixWorld(true);
   /* i toni di appearanceFromSeed MOLTIPLICANO una trama (vicini al bianco): qui il materiale non ha trama, serve l'incarnato vero, stesso indice */
   const _ip=Math.max(0,(typeof SKIN_TONES!=='undefined'&&ap)?SKIN_TONES.indexOf(ap.skin):2);const pelle=new T.Color(PELLI1108[Math.min(PELLI1108.length-1,_ip)]),capelli=new T.Color((ap&&ap.hair)||'#3a2614');
   const tinta=(n)=>/Skin|Nails/.test(n)?pelle:/Shirt/.test(n)?new T.Color((kit&&kit.shirt)||'#cccccc'):/Shorts/.test(n)?new T.Color((kit&&kit.shorts)||'#ffffff'):/Shoes/.test(n)?new T.Color((kit&&kit.shoes)||'#222222'):/Scalp/.test(n)?capelli:null;
-  kid.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=false;o.castShadow=false;const tinge=m=>{const t=tinta(m.name||'');if(!t)return m;const m2=m.clone();m2.color.copy(t);if(/Shirt|Shorts/.test(m.name||'')&&!(typeof window!=='undefined'&&window.__CPM_PROVA1108N)){m2.normalMap=null;const sh=/Shirt/.test(m.name);m2.polygonOffset=true;m2.polygonOffsetFactor=sh?-3:-1;m2.polygonOffsetUnits=sh?-12:-3;/* la maglia sta sopra i pantaloncini, entrambi sopra la pelle */}/* la mappa dei rilievi dei vestiti, dopo l'alleggerimento, punteggiava di nero il bianco */return m2;};o.material=Array.isArray(o.material)?o.material.map(tinge):tinge(o.material);});
+  kid.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=false;o.castShadow=false;const tinge=m=>{const t=tinta(m.name||'');if(!t)return m;const m2=m.clone();m2.color.copy(t);if(/Shirt|Shorts|Shoes/.test(m.name||'')&&!(typeof window!=='undefined'&&window.__CPM_NO_G1109C)){m2.color.convertSRGBToLinear();m2.emissive=t.clone().convertSRGBToLinear().multiplyScalar(0.035);m2.roughness=.82;}/* [giro 1109] i colori della divisa come sulle maglie dei calciatori (la loro e' una trama sRGB): senza conversione il nero usciva grigio */if(/Shirt|Shorts/.test(m.name||'')&&!(typeof window!=='undefined'&&window.__CPM_PROVA1108N)){m2.normalMap=null;const sh=/Shirt/.test(m.name);m2.polygonOffset=true;m2.polygonOffsetFactor=sh?-3:-1;m2.polygonOffsetUnits=sh?-12:-3;/* la maglia sta sopra i pantaloncini, entrambi sopra la pelle */}/* la mappa dei rilievi dei vestiti, dopo l'alleggerimento, punteggiava di nero il bianco */return m2;};o.material=Array.isArray(o.material)?o.material.map(tinge):tinge(o.material);});
   drv.updateMatrixWorld(true);const v=new T.Vector3();drv.getWorldPosition(v);kid.position.copy(v);kid.quaternion.copy(drv.getWorldQuaternion(new T.Quaternion()));scene.add(kid);kid.updateMatrixWorld(true);
   const R=_rig1108(drv,kid);if(!R){scene.remove(kid);return null;}R.mesh=[];R.riaccesi=0;drv.traverse(o=>{if(o.isMesh){o.visible=false;R.mesh.push(o);}});drv.userData.rig1108=R;kid.userData.bimbo1108={alt:+alt.toFixed(2)};_tieni1108(R);return R;}catch(_e){return null;}}
 function _bimboTieni1234(av){try{av.traverse(o=>{if(o.isBone&&o.userData.s1234)o.scale.copy(o.userData.s1234);});}catch(_e){}}

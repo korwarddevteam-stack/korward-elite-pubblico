@@ -3931,9 +3931,15 @@ function ThreeMatchView(props){
           const mx=new THREE.AnimationMixer(visual),idle=mx.clipAction(idleClip),run=mx.clipAction(runClip);idle.play();run.play();run.weight=0;run.timeScale=0.5;mx.setTime((index%7)*0.12);
           const _wkc245=_clip('walk');const walk245=_wkc245?mx.clipAction(_wkc245):null;if(walk245){walk245.play();walk245.weight=0;}/* [giro 23 PO-245] il bambino cammina col suo calciatore */
           root.visible=false;scene.add(root);mascot.c.visible=false;
-          const avatar={root,visualRoot:visual,mx,idle,run,walk245,proc:mascot.c,_hyper:true,_hyperChild:true};mascot.glb911=avatar;made.push(avatar);
+          const avatar={root,visualRoot:visual,mx,idle,run,walk245,proc:mascot.c,_hyper:true,_hyperChild:true,kit1108:mascot.casa?_awayKit:_homeKit,ap1108:appr};mascot.glb911=avatar;made.push(avatar);
         });
         mascotGlbAvatars=made;
+        /* [giro 1109 · PO-1339] i bambini dell'ingresso diventano il bambino vero (modello RenderHub del repo privato, come in reparto e alla
+           scuola calcio, giro 1108): il corpo di prima resta pilota invisibile e muove il bimbo (_rig1108/_tieni1108, src/16), figlio del suo
+           root (visibilita' e posizione seguono il root). Il modello si carica qui, la prima volta che servono i bambini, non a inizio partita. Rosso __CPM_NO_G1108. */
+        try{if(made.length&&typeof _g1108==='function'&&_g1108()&&typeof loadGLB==='function'&&typeof bimbo1108==='function'){loadGLB(URL_BIMBO_LOD1109).then(pB=>{if(!pB)return;let n=0;
+          for(const a of made){if(a.rig1108||!a.visualRoot||!a.root)continue;a.rig1108=bimbo1108(a.root,pB,a.visualRoot,a.kit1108,a.ap1108,1.25);if(a.rig1108)n++;}
+          try{window.__CPM_MASCOT1108=(window.__CPM_MASCOT1108||0)+n;}catch(_e){}}).catch(()=>{});}}catch(_e){}
         try{window.__CPM_HYPER_MASCOTS={avatars:made.length,legacyVisible:mascots.filter(m=>m&&m.c&&m.c.visible).length};}catch(_e){}
         return made;
       };
@@ -10143,7 +10149,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           else if(_cm._frDirty){for(const fr of _frs){for(let i=0;i<fr.n;i++){fr.body.setMatrixAt(i,fr.bases[i]);fr.head.setMatrixAt(i,fr.headBases[i]);}
             fr.body.instanceMatrix.needsUpdate=true;fr.head.instanceMatrix.needsUpdate=true;}_cm._frDirty=false;}}}
       // item 9: la cerimonia (tappeto-logo + mascotte) vive SOLO nella walkout → nascondi appena si esce (guard sul flag → lavoro una sola volta)
-      if(!isWalk&&_ceremonyCarpet&&_ceremonyCarpet.visible){_ceremonyCarpet.visible=false;for(const m of _mascots){m.c.visible=false;m._s294=null;m._snap294=false;if(m._f294!=null){m._f294=null;if(m.glb911&&m.glb911.idle)m.glb911.idle.timeScale=1;}if(m.glb911&&m.glb911.root)m.glb911.root.visible=false;}}
+      if(!isWalk&&_ceremonyCarpet&&_ceremonyCarpet.visible){_ceremonyCarpet.visible=false;for(const m of _mascots){m.c.visible=false;m._s294=null;m._snap294=false;if(m._f294!=null){m._f294=null;if(m.glb911&&m.glb911.idle)m.glb911.idle.timeScale=1;}if(m.glb911&&m.glb911.root)m.glb911.root.visible=false;}
+        if(mascotGlbAvatars&&typeof libera1109==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1109))libera1109(mascotGlbAvatars,URL_BIMBO_LOD1109);/* [giro 1109] i bimbi delle mascotte si liberano a ingresso finito */}
       // [6.28.0] INIZIO fase walkout (transizione matchday/formations → walkout): riporta TUTTI i mesh alla
       //   bocca del tunnel e riavvia il timer d'ingresso → l'ingresso scaglionato in due file si vede SEMPRE,
       //   non solo se il componente montava già in walkout. Escluso sotto ?cpmtest=1 (il gate salta la walkout).
@@ -10277,7 +10284,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(_on294&&_fermo294&&_av911.idle&&(m._sp227||0)<0.3){m._f294=(m._f294==null?(_mascots.indexOf(m)*0.7):m._f294)+dt*1.4;_av911.idle.timeScale=0;_av911.idle.time=0.5-0.5*Math.cos(m._f294);}/* [giro 88 PO-294] fermo sul posto: idle nella finestra calma 0-1 s, come i giocatori (PO-206) */
             else if(m._f294!=null&&_av911.idle){m._f294=null;_av911.idle.timeScale=1;}
             if(_av911.mx){_av911.mx.update(dt);{const _o1095=_av911.visualRoot&&_av911.visualRoot.userData.o1095;if(_o1095)for(let _i=0;_i<_o1095.length;_i++)_o1095[_i].scale.copy(_o1095[_i].userData.s1234);}/* [giro 1095] proporzioni da bambino dopo il mixer *//* [giro spalle-scene] i bambini dell'ingresso: spalle/anche 1,84-1,87 senza regola; ora la regola con la fascia del bambino. Rosso __CPM_NO_GSPALLE2 */
-              if(!(typeof window!=='undefined'&&window.__CPM_NO_GSPALLE2)&&_av911.root.visible){try{_spalle146(_ossa23(_av911.visualRoot||_av911.root),_SPALLE_BIMBO);}catch(_e){}}}}}
+              if(!(typeof window!=='undefined'&&window.__CPM_NO_GSPALLE2)&&_av911.root.visible){try{_spalle146(_ossa23(_av911.visualRoot||_av911.root),_SPALLE_BIMBO);}catch(_e){}}
+              if(_av911.rig1108&&_av911.root.visible)_tieni1108(_av911.rig1108);/* [giro 1109] il bambino vero segue il pilota, dopo spalle e scale */}}}
         if(walkT>=WALK_DUR&&!walkDone){walkDone=true;const cb=propsRef.current.onWalkoutDone;if(cb)cb();}
       } else {
         // Sprint 3D-9: movimenti collettivi (puramente visivi — offset sul target del lerp, stato di gioco intatto).
