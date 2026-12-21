@@ -882,7 +882,7 @@ function sponsorRinnovo1091(p,newSeason,clubNew){try{
   const cid=clubNew.id||clubNew.n;const cs=p.clubSponsor;if(cs.clubId!==cid)return {};
   const pend=p.clubSponsorOffers;
   if(pend&&pend.clubId===cid&&Array.isArray(pend.offers)&&pend.offers[0]){const a={...pend.offers[0],since:newSeason,until:newSeason+4};return {clubSponsor:a,clubSponsorOffers:null,_sponsorLog1091:"🤝 Nessuna scelta sullo sponsor di maglia: il club firma l'offerta sicura con "+a.name+"."};}
-  if(newSeason>(cs.until||0)){const off=sponsorOfferte1091(clubNew,newSeason,(clubNew.p||60));return {clubSponsorOffers:{clubId:cid,season:newSeason,offers:off}};}
+  if(newSeason>(cs.until||0)){/* [giro 1091 rivisto, Antonio 21/12] lo sponsor del club lo sceglie il CLUB, l'eroe non ha voce in capitolo: rinnovo diretto, senza scelta */const a=sponsorOfferte1091(clubNew,newSeason,(clubNew.p||60))[0];return {clubSponsor:a,clubSponsorOffers:null,_sponsorLog1091:"🤝 Il club rinnova lo sponsor di maglia: "+a.name+", fino a fine stagione "+a.until+"."};}
   return {};}catch(_e){return {};}}
 function sponsorMaglia1090(club,stagione){try{
   if(typeof window!=='undefined'&&window.__CPM_NO_G1090)return null;

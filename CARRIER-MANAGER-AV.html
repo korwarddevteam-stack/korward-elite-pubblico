@@ -6693,7 +6693,7 @@ function sponsorRinnovo1091(p,newSeason,clubNew){try{
   const cid=clubNew.id||clubNew.n;const cs=p.clubSponsor;if(cs.clubId!==cid)return {};
   const pend=p.clubSponsorOffers;
   if(pend&&pend.clubId===cid&&Array.isArray(pend.offers)&&pend.offers[0]){const a={...pend.offers[0],since:newSeason,until:newSeason+4};return {clubSponsor:a,clubSponsorOffers:null,_sponsorLog1091:"🤝 Nessuna scelta sullo sponsor di maglia: il club firma l'offerta sicura con "+a.name+"."};}
-  if(newSeason>(cs.until||0)){const off=sponsorOfferte1091(clubNew,newSeason,(clubNew.p||60));return {clubSponsorOffers:{clubId:cid,season:newSeason,offers:off}};}
+  if(newSeason>(cs.until||0)){/* [giro 1091 rivisto, Antonio 21/12] lo sponsor del club lo sceglie il CLUB, l'eroe non ha voce in capitolo: rinnovo diretto, senza scelta */const a=sponsorOfferte1091(clubNew,newSeason,(clubNew.p||60))[0];return {clubSponsor:a,clubSponsorOffers:null,_sponsorLog1091:"🤝 Il club rinnova lo sponsor di maglia: "+a.name+", fino a fine stagione "+a.until+"."};}
   return {};}catch(_e){return {};}}
 function sponsorMaglia1090(club,stagione){try{
   if(typeof window!=='undefined'&&window.__CPM_NO_G1090)return null;
@@ -84580,16 +84580,7 @@ const getThisWeekMatchday=()=>{
                     <div style={{fontSize:FS.caption,color:TH.faint}}>l'anno al club</div></div>
                 </div>
                 <div style={{fontSize:FS.caption,color:TH.faint,marginTop:6,lineHeight:1.4}}>Porta {_fmtM(_sp.annual)} l'anno al mercato del club, più un bonus per promozione o alta classifica.</div>{/* [7.999.49 parte A] testo corto, niente maiuscolo gridato */}
-                {(()=>{const _of=player.clubSponsorOffers;if(!_of||_of.clubId!==(club.id||club.n)||!Array.isArray(_of.offers)||(typeof window!=='undefined'&&window.__CPM_NO_G1091))return null;/* [giro 1091 · PO-1321] due offerte: si sceglie qui */
-                  return(<div data-cpm="sponsor-offerte-1091" style={{marginTop:8,paddingTop:8,borderTop:"1px solid "+TH.divider}}>
-                    <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.text,marginBottom:6}}>Il contratto è scaduto: scegli il nuovo sponsor</div>
-                    {_of.offers.map((o,i)=>(<div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:6}}>
-                      <div style={{minWidth:0}}><div style={{fontSize:FS.body,fontWeight:FW.black,color:TH.text}}>{o.name}</div>
-                        <div style={{fontSize:FS.caption,color:TH.faint}}>{o.kind==="ricco"?"Ricco":"Sicuro"} · {_fmtM(o.annual)} l'anno · {o.until-o.since} {(o.until-o.since)===1?"stagione":"stagioni"}</div></div>
-                      <Btn v={o.kind==="ricco"?"outline":"primary"} onClick={()=>setPlayer(p=>{const cur=p.clubSponsorOffers;if(!cur||!cur.offers||!cur.offers[i])return p;const ns={...cur.offers[i],since:p.season||1};return {...p,clubSponsor:ns,clubSponsorOffers:null,log:["🤝 Nuovo sponsor di maglia: "+ns.name+", "+_fmtM(ns.annual)+" l'anno fino a fine stagione "+ns.until+".",...(p.log||[])].slice(0,60)};})}>Scegli</Btn>
-                    </div>))}
-                    <div style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.4}}>Se non scegli entro la stagione, il club firma l'offerta sicura.</div>
-                  </div>);})()}
+                {/* [giro 1091 rivisto] nessuna scelta dell'eroe sullo sponsor del club: lo assegna il club al rinnovo */}
               </Card></Fisarmonica>);})()}
 
             {/* [7.36.0 collaudo PO «nel Tab Club metterei anche lo storico dei piazzamenti nelle varie competizioni»]
