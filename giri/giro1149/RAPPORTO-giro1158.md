@@ -1,3 +1,5 @@
+> Numero assegnato dal treno: giro 1158, PO-1384 (nel ramo provvisorio 1149, PO-1375: il 1149 è la Rosa). Solo sonda, nessuna nuova versione.
+
 # Giro 1149 (PO-1375, numeri provvisori: li conferma il treno) · passaggio-795 rosso sul runner: strumento
 
 Fonte: giro 1133 sez. D, runner: «(F3) ricevente di gi38 uguale NO (9/8/8)» → «il bersaglio del passaggio cambia fra due corse».
