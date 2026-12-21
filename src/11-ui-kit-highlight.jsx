@@ -2630,6 +2630,8 @@ const _glbCache={};
    stringono i manici (base = mani - presa) e il VOLTO (mento = sommita' - 0,30 .. sommita') non si copre mai: mani alte -> coppa sopra la
    testa, mani basse -> coppa sotto il mento. Era la regola del podio (7.997, _ALZA24); la parata non l'aveva. Tutte le quote nello stesso
    riferimento verticale; basso/alto = punto piu' basso/alto del trofeo rispetto alla sua base. */
+/* [giro 1161 · PO-1387] fattore delle coppe in mano nella premiazione in campo (la parata e' gia' a 0,31 dell'eroe, sotto la scala vera): 0,78 = coppe a scala vera. Rosso __CPM_NO_G1161 = 1 */
+function _K1161(){return (typeof window!=='undefined'&&window.__CPM_NO_G1161)?1:0.78;}
 function presaCoppa192(o){let b=o.mani-o.presa;const mento=o.testa-0.30;
   if(b+o.alto>mento&&b+o.basso<o.testa){if(o.mani>=o.testa-0.35)b=o.testa+0.03-o.basso;else b=mento-o.alto;}return b;}
 const SVIL178={expo:0.52};

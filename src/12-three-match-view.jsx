@@ -5416,7 +5416,11 @@ function ThreeMatchView(props){
     /* [7.474.0 collaudo PO «la coppa non e' disegnata bene, ha le orecchie separate»] LE ORECCHIE ERANO STACCATE, E IL DISTACCO SI CALCOLA. L'attacco del manico stava piu' in fuori del bordo della coppa in TUTTI E TRE i trofei: 0,10-0,15u sul trofeo base, 0,30u sulle orecchie larghe internazionali (con l'estremo superiore addirittura sopra il bordo, dove la coppa non c'e' piu'), 0,24-0,47u su quello della parata. Non era una questione di stile: era un manico che galleggia accanto alla coppa. Ora il centro del toro sta dove il PROFILO della coppa passa, cosi' gli estremi dell'arco nascono dalla superficie invece di sfiorarla — numeri ricavati dal profilo stesso (cono r(y) per il trofeo, sfera per quello della parata), non scelti a occhio. */
     {const _hL=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.04,8,16,Math.PI),_goldMat);_hL.position.set(-0.26,0.95,0);_hL.rotation.z=Math.PI/2;trophyGrp.add(_hL);
      const _hR=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.04,8,16,Math.PI),_goldMat);_hR.position.set(0.26,0.95,0);_hR.rotation.z=-Math.PI/2;trophyGrp.add(_hR);}
-    trophyGrp.scale.setScalar(0.62);trophyGrp.visible=false;trophyGrp.position.y=-50;scene.add(trophyGrp);
+    /* [giro 1161 · PO-1387, Antonio 21/12 «La coppe ed i trofei sono giganti rispetto all'eroe»] MISURATO (sonda a 412 px, corpi accesi): in
+       premiazione la coppa era alta 0,71 m e LARGA 0,73 (coppa panciuta, una spalla intera), l'internazionale 0,83 x 0,80, il piatto 0,61:
+       in mano al compagno davanti alla camera copriva il busto. Le coppe vere stanno fra 0,5 e 0,75 m e sono molto piu' strette. Ora tutte
+       x0,78: coppa 0,56 m (0,30 dell'eroe), internazionale 0,65, piatto 0,47. Presa, mani e fondo si leggono gia' dalla scala. Rosso __CPM_NO_G1161. */
+    trophyGrp.scale.setScalar(0.62*_K1161());trophyGrp.visible=false;trophyGrp.position.y=-50;scene.add(trophyGrp);
     /* [giro 376 PO-647] base del trofeo = vertice visibile piu' basso, nel riferimento del gruppo senza scala (una volta per tipo di trofeo).
        _low376: lo stesso punto nel mondo, solo per il testimone del collaudo. */
     const _vis376=(o,root)=>{for(let q=o;q&&q!==root;q=q.parent)if(!q.visible)return false;return true;};
@@ -13480,8 +13484,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                promozione festeggia SENZA coppa (il premio e' la categoria) */
             try{if(trophyGrp._extra425){trophyGrp.remove(trophyGrp._extra425);}
               const _ex=new THREE.Group();trophyGrp._extra425=_ex;trophyGrp.add(_ex);
-              trophyGrp.children.forEach(ch=>{if(ch!==_ex)ch.visible=true;});trophyGrp.scale.setScalar(0.62);trophyGrp._kind24=_ck422;sr.current._hh24=null;
-              if(_ck422==="league"){trophyGrp.children.forEach(ch=>{if(ch!==_ex)ch.visible=false;});if(!(typeof window!=='undefined'&&window.__CPM_NO_ALZA24))trophyGrp.scale.setScalar(0.51);/* [7.997.0] il piatto era 0,46x l'eroe: ora ~0,38x, nella fascia delle coppe vere */
+              trophyGrp.children.forEach(ch=>{if(ch!==_ex)ch.visible=true;});trophyGrp.scale.setScalar(0.62*_K1161());trophyGrp._kind24=_ck422;sr.current._hh24=null;
+              if(_ck422==="league"){trophyGrp.children.forEach(ch=>{if(ch!==_ex)ch.visible=false;});if(!(typeof window!=='undefined'&&window.__CPM_NO_ALZA24))trophyGrp.scale.setScalar(0.51*_K1161());/* [7.997.0] il piatto era 0,46x l'eroe: ora ~0,38x, nella fascia delle coppe vere */
                 /* [7.429.0 collaudo PO «scudetto e trofeo non bene impugnato»] la targa stava a y=1.0
                    LOCALE (la quota del corpo della coppa): con l'aggancio alle mani vere (7.24.2) il
                    gruppo sta alle mani ma la targa fluttuava un metro sopra la testa — lo screenshot del
@@ -13489,7 +13493,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 const _pl=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.07,24),_goldMat);_pl.rotation.x=Math.PI/2;_pl.position.y=0.14;_ex.add(_pl);
                 const _rim=new THREE.Mesh(new THREE.TorusGeometry(0.55,0.05,10,26),_goldMat);_rim.position.y=0.14;_ex.add(_rim);
                 const _hub=new THREE.Mesh(new THREE.SphereGeometry(0.16,12,9),_goldMat);_hub.position.set(0,0.14,0.06);_ex.add(_hub);}
-              else if(_ck422==="int"){trophyGrp.scale.setScalar(0.68);/* [collaudo PO nazionale «la coppa e' enorme»] 0,8 era il trofeo piu' grosso di tutti: resta il maggiore (0,62 standard) ma da sollevare, non da abitare */
+              else if(_ck422==="int"){trophyGrp.scale.setScalar(0.68*_K1161());/* [collaudo PO nazionale «la coppa e' enorme»] 0,8 era il trofeo piu' grosso di tutti: resta il maggiore (0,62 standard) ma da sollevare, non da abitare */
                 /* [7.474.0] l'estremo superiore di queste orecchie stava a y=1,35, cioe' SOPRA il bordo della coppa (1,25): un manico agganciato al vuoto. Rientrate sul profilo, silhouette larga conservata. */
                 const _earL=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.06,10,18,Math.PI),_goldMat);_earL.position.set(-0.30,0.98,0);_earL.rotation.z=Math.PI/2;_ex.add(_earL);
                 const _earR=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.06,10,18,Math.PI),_goldMat);_earR.position.set(0.30,0.98,0);_earR.rotation.z=-Math.PI/2;_ex.add(_earR);}
@@ -13757,7 +13761,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               if(_co2){_co2._px476=_co2.position.x;_co2._pz476=_co2.position.z;}
               const _mates191=_pod?(sr.current.players||[]).map(pp=>pp&&pp.mesh&&pp.mesh.visible!==false?+Math.hypot(pp.mesh.position.x-_pod.x,pp.mesh.position.z-_pod.z).toFixed(2):null).filter(v=>v!=null):[];/* [7.999.115 PO-191] distanza di ogni corpo dal centro del podio */
               let _mani191=null;try{const _hA=(glbAvatars&&glbAvatars[0]&&glbAvatars[0].proc===hero)?glbAvatars[0]:null;if(_hA&&_hA._handL&&_hA._handR){const _l=new THREE.Vector3().setFromMatrixPosition(_hA._handL.matrixWorld),_r=new THREE.Vector3().setFromMatrixPosition(_hA._handR.matrixWorld),_tp=trophyGrp.position;
-                _mani191={dL:+_l.distanceTo(_tp).toFixed(2),dR:+_r.distanceTo(_tp).toFixed(2),apert:+_l.distanceTo(_r).toFixed(2),lY:+_l.y.toFixed(2),rY:+_r.y.toFixed(2),tY:+_tp.y.toFixed(2),testaY:+(hero.position.y+1.75).toFixed(2)};try{const _c443=corpoEroe431(avatarId);_mani191.h443=_c443.height;_mani191.seme443=_c443.seme;}catch(_e443){}/* [giro 443] statura dichiarata e seme nello stesso record: le quote si giudicano in proporzione */if(_hA._footL&&_hA._footR){const _fl=new THREE.Vector3().setFromMatrixPosition(_hA._footL.matrixWorld),_fr=new THREE.Vector3().setFromMatrixPosition(_hA._footR.matrixWorld);_mani191.pL=+(_fl.y-hero.position.y).toFixed(2);_mani191.pR=+(_fr.y-hero.position.y).toFixed(2);_mani191.clipT=_hA._gAct?+((_hA._gAct.time||0)/((_hA._gAct.getClip&&_hA._gAct.getClip().duration)||1)).toFixed(3):null;}}}catch(_e191){}/* [7.999.117 PO-191] coppa e mani nello stesso fotogramma */
+                _mani191={dL:+_l.distanceTo(_tp).toFixed(2),dR:+_r.distanceTo(_tp).toFixed(2),apert:+_l.distanceTo(_r).toFixed(2),lY:+_l.y.toFixed(2),rY:+_r.y.toFixed(2),tY:+_tp.y.toFixed(2),testaY:+(hero.position.y+1.75).toFixed(2),sc:+trophyGrp.scale.y.toFixed(3)/* [giro 1161] la scala vera della coppa */};try{const _c443=corpoEroe431(avatarId);_mani191.h443=_c443.height;_mani191.seme443=_c443.seme;}catch(_e443){}/* [giro 443] statura dichiarata e seme nello stesso record: le quote si giudicano in proporzione */if(_hA._footL&&_hA._footR){const _fl=new THREE.Vector3().setFromMatrixPosition(_hA._footL.matrixWorld),_fr=new THREE.Vector3().setFromMatrixPosition(_hA._footR.matrixWorld);_mani191.pL=+(_fl.y-hero.position.y).toFixed(2);_mani191.pR=+(_fr.y-hero.position.y).toFixed(2);_mani191.clipT=_hA._gAct?+((_hA._gAct.time||0)/((_hA._gAct.getClip&&_hA._gAct.getClip().duration)||1)).toFixed(3):null;}}}catch(_e191){}/* [7.999.117 PO-191] coppa e mani nello stesso fotogramma */
               let _corpi191=null;if(_pod&&podiumGrp._rett24){const _c=Math.cos(podiumGrp.rotation.y),_s=Math.sin(podiumGrp.rotation.y);_corpi191=(sr.current.players||[]).filter(pp=>pp&&pp.mesh&&pp.mesh.visible!==false).map(pp=>{const dx=pp.mesh.position.x-_pod.x,dz=pp.mesh.position.z-_pod.z;return [pp.team==='home'?'c':'o',+(dx*_c-dz*_s).toFixed(2),+(dx*_s+dz*_c).toFixed(2),+pp.mesh.position.y.toFixed(2)];});}/* [7.999.119 PO-191] ogni corpo nel riferimento del palco: squadra, lx, lz, quota */
               _cw.push({t:+_ct.toFixed(2),beat:_bk,mates:_mates191,mani:_mani191,corpi:_corpi191,
                 hero:{x:+hero.position.x.toFixed(2),z:+hero.position.z.toFixed(2),y:+hero.position.y.toFixed(2),clip:(hero._gName||null),h:+_hh.toFixed(2)},
@@ -13947,7 +13951,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                trofeo: misurato sulle mesh, la coppa standard affondava 0,09 nel piano, quella internazionale 0,10 e il piatto di campionato 0,36
                (il disco sta in piedi sul bordo, centrato a y 0,14 locale). Ora la base e' il punto piu' basso della geometria VISIBILE del
                trofeo (vertici veri, nel riferimento del gruppo, una volta per tipo: la rotazione attorno a y non la cambia) e il trofeo ci si posa. */
-            const _ry0=(typeof window!=='undefined'&&window.__CPM_NO_G376)?_top-0.25*(trophyGrp.scale.y||0.62):_top-_base376(trophyGrp)*(trophyGrp.scale.y||0.62);
+            const _ry0=(typeof window!=='undefined'&&window.__CPM_NO_G376)?_top-0.25*(trophyGrp.scale.y||0.62*_K1161()):_top-_base376(trophyGrp)*(trophyGrp.scale.y||0.62*_K1161());
             if(!sr.current._ped192){const _pg=new THREE.Group();const _pm=new THREE.MeshLambertMaterial({color:0x1d1a28});
               const _col=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.26,_top-0.06,16),_pm);_col.position.y=(_top-0.06)/2;_pg.add(_col);
               const _tp=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.06,20),_goldMat);_tp.position.y=_top-0.03;_pg.add(_tp);

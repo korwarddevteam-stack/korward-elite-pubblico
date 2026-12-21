@@ -1,0 +1,112 @@
+{
+ "cup-captain": {
+  "trofeo": true,
+  "scala": 0.484,
+  "hT": 0.556,
+  "largo": 0.569,
+  "hE": null,
+  "schermoT": 0.086,
+  "schermoE": null,
+  "kind": "cup"
+ },
+ "cup-present": {
+  "trofeo": true,
+  "scala": 0.484,
+  "hT": 0.556,
+  "largo": 0.561,
+  "hE": null,
+  "schermoT": 0.095,
+  "schermoE": null,
+  "kind": "cup"
+ },
+ "cup-lift": {
+  "trofeo": true,
+  "scala": 0.484,
+  "hT": 0.556,
+  "largo": 0.567,
+  "hE": null,
+  "schermoT": 0.057,
+  "schermoE": null,
+  "kind": "cup"
+ },
+ "league-captain": {
+  "trofeo": true,
+  "scala": 0.398,
+  "hT": 0.474,
+  "largo": 0.378,
+  "hE": null,
+  "schermoT": 0.072,
+  "schermoE": null,
+  "kind": "league"
+ },
+ "league-present": {
+  "trofeo": true,
+  "scala": 0.398,
+  "hT": 0.474,
+  "largo": 0.412,
+  "hE": null,
+  "schermoT": 0.077,
+  "schermoE": null,
+  "kind": "league"
+ },
+ "league-lift": {
+  "trofeo": true,
+  "scala": 0.398,
+  "hT": 0.474,
+  "largo": 0.328,
+  "hE": null,
+  "schermoT": 0.047,
+  "schermoE": null,
+  "kind": "league"
+ },
+ "league-fest": {
+  "trofeo": true,
+  "scala": 0.398,
+  "hT": 0.474,
+  "largo": 0.328,
+  "hE": null,
+  "schermoT": 0.047,
+  "schermoE": null,
+  "kind": "league"
+ },
+ "int-captain": {
+  "trofeo": true,
+  "scala": 0.53,
+  "hT": 0.647,
+  "largo": 0.624,
+  "hE": null,
+  "schermoT": 0.099,
+  "schermoE": null,
+  "kind": "int"
+ },
+ "int-present": {
+  "trofeo": true,
+  "scala": 0.53,
+  "hT": 0.647,
+  "largo": 0.622,
+  "hE": null,
+  "schermoT": 0.108,
+  "schermoE": null,
+  "kind": "int"
+ },
+ "int-lift": {
+  "trofeo": true,
+  "scala": 0.53,
+  "hT": 0.647,
+  "largo": 0.622,
+  "hE": null,
+  "schermoT": 0.066,
+  "schermoE": null,
+  "kind": "int"
+ },
+ "int-fest": {
+  "trofeo": true,
+  "scala": 0.53,
+  "hT": 0.647,
+  "largo": 0.622,
+  "hE": null,
+  "schermoT": 0.065,
+  "schermoE": null,
+  "kind": "int"
+ }
+}
