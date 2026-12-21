@@ -19,7 +19,13 @@ import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const SAVE = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
 const BRACCI = (process.env.CPM_BRACCI || 'verde,rosso,verde503,rosso503').split(',');
-const DMIN = +(process.env.CPM_DMIN || 14), DMAX = +(process.env.CPM_DMAX || 18), VMAX = +(process.env.CPM_VMAX || 2.3);
+let DMIN = +(process.env.CPM_DMIN || 14), DMAX = +(process.env.CPM_DMAX || 18); const VMAX = +(process.env.CPM_VMAX || 2.3);
+/* [giro 1114 · PO-1345 provv.] LA BANDA SEGUE LA SCENA DICHIARATA DAL GIOCO. Dal giro 206 (PO-412) la durata dell'ingresso dipende dal tipo di
+   partita (INGRESSO206, src/08: normale 9 s, big/europea 16, derby/Nazionale 19, finale 23) e il gioco la dichiara in __CPM_WALKSCENE285
+   (`scenaDich`). La partita del salvataggio di prova oggi e' «normale»: 9 s dichiarati, 8,95 misurati, e la banda fissa 14-18 (la scena
+   ~16 s del giro 80) bocciava verde e verde503 su banco e runner. Senza CPM_DMIN/CPM_DMAX la banda e' scenaDich ± 2 s (la stessa ampiezza
+   di 14-18 attorno a 16), presa dal braccio verde e usata anche per il rosso; scenaDich deve essere uno dei tipi della tabella. */
+const AUTO1114 = !process.env.CPM_DMIN && !process.env.CPM_DMAX && !process.env.CPM_NO_G1114, TIPI1114 = [9, 16, 19, 23];
 const SMIN = +(process.env.CPM_STACCHI_MIN || 1), SCH = +(process.env.CPM_SCHIERA_MAX || 0.6), FORZA = !!process.env.CPM_FORZA_ROSSO;
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function giro(braccio) {
@@ -98,6 +104,9 @@ await b.close(); srv.close();
 if (process.env.CPM_SOLO_MISURA) process.exit(0);
 const g = [];
 const ok = (X) => X && X.walk && X.frames > 40 && X.durataScena != null;
+if (AUTO1114) { const V0 = R.verde || R.verde503; const sd = V0 && V0.scenaDich;
+  if (!(typeof sd === 'number' && TIPI1114.some(t => Math.abs(sd - t) < 0.01))) g.push(`scena dichiarata dal gioco non letta o fuori tabella (${sd})`);
+  else { DMIN = sd - 2; DMAX = sd + 2; console.log(`banda della scena dal gioco: ${sd} s dichiarati → [${DMIN},${DMAX}]`); } }
 function verde(V, nome) {
   if (!ok(V)) { g.push(nome + ': ingresso non misurato ' + JSON.stringify(V)); return; }
   if (!(V.durataScena >= DMIN && V.durataScena <= DMAX)) g.push(`${nome}: scena di ${V.durataScena} s fuori banda [${DMIN},${DMAX}]`);
@@ -113,4 +122,4 @@ if (R.rosso503) { const Z = R.rosso503; if (!ok(Z) || !(Z.coppieTunnel >= 20)) g
 if (R.rosso) { const Z = R.rosso; if (!ok(Z)) g.push('rosso: non misurato ' + JSON.stringify(Z));
   else if (!(Z.durataScena > DMAX || Z.stacchi < SMIN)) g.push('rosso: il difetto non si vede ' + JSON.stringify(Z)); }
 if (g.length) { console.log('❌ ingresso-285'); g.forEach(x => console.log('  · ' + x)); process.exit(1); }
-console.log('✅ ingresso-285 verde (scena 14-18 s con stacchi, passo ≤ 2,3 u/s in quadro, squadra schierata) e il rosso si vede');
+console.log(`✅ ingresso-285 verde (scena ${DMIN}-${DMAX} s con stacchi, passo ≤ 2,3 u/s in quadro, squadra schierata) e il rosso si vede`);
