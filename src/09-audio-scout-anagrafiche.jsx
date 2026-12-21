@@ -877,6 +877,44 @@ function scoutActionMod(action,prof){
   if(prof.solid&&prof.solid.rx.test(s))return{mod:-0.05,cause:"🛡️ Hai attaccato il loro reparto più forte"};
   return{mod:0,cause:null};
 }
+/* [PO-392, scelta di Antonio 21/12 «Sì, falla»: LO STUDIO DELL'AVVERSARIO CHE PAGA. Rosso window.__CPM_NO_STUDIO392 = come prima]
+   Prima il +9% del punto debole valeva SEMPRE, anche senza aver mai aperto l'analisi: studiare non cambiava niente. Ora il punto debole
+   colpito vale +4% (la debolezza c'e' comunque); se in settimana hai STUDIATO l'avversario (l'«Analisi dell'avversario» aperta prima della
+   partita, o la scelta «Studi il video dell'avversario» nella settimana) in UNA o DUE azioni compare un suggerimento concreto
+   («il terzino che hai davanti e' lento sul primo passo: puntalo») e la giocata suggerita vale +10%. Il reparto forte resta −5%.
+   Funzioni pure: le legge handleAction (src/15) e la scheda delle scelte. */
+const _noStudio392=()=>{try{return typeof window!=='undefined'&&!!window.__CPM_NO_STUDIO392;}catch(_e){return false;}};
+const STUDIO392={base:0.04,suggerito:0.10,max:2};
+const FRASI392={
+  through:["il loro centrale si gira tardi: mettila alle sue spalle.","la loro linea sale male: un pallone in profondità e sei dentro."],
+  dribble:["il terzino che hai davanti è lento sul primo passo: puntalo.","il loro esterno basso si fa saltare se gli vai addosso: puntalo."],
+  cross:["sul secondo palo perdono l'uomo: mettila tesa in mezzo.","il loro terzino non chiude il cross: appena arrivi sul fondo, mettila dentro."],
+  header:["in area perdono i duelli aerei: attacca il pallone di testa.","il loro centrale salta male: sul cross vai di testa."],
+  power:["il portiere respinge male i tiri forti: calcia forte e teso.","il portiere non trattiene i tiri potenti: carica il tiro."],
+  finesse:["il portiere esce presto: puniscilo col tiro piazzato o a giro.","il portiere si butta in anticipo: piazzala nell'angolo."],
+};
+/* lo studio vale per la partita della SETTIMANA in cui l'hai fatto (stessa stagione e settimana) */
+function studiato392(player,apertaAnalisi){if(_noStudio392())return false;if(apertaAnalisi)return true;
+  const st=player&&player.studio392;return !!(st&&st.s===(player.season||1)&&st.w===(player.week||1));}
+/* l'esploit che una lista di azioni MOSTRATE permette di colpire (prima la difesa, poi il portiere), solo se c'e' una scelta vera */
+function esploitDi392(actions,prof){if(!prof||!Array.isArray(actions)||actions.length<2)return null;
+  for(const e of [prof.defWeak,prof.gkWeak]){if(!e)continue;const hit=actions.filter(a=>a&&e.rx.test((a.label||"")+" "+(a.rew||"")));
+    if(hit.length>0&&hit.length<actions.length)return {e,label:hit[0].label};}
+  return null;}
+/* il suggerimento per la scena: si decide una volta per scena (mappa per indice d'highlight), al massimo due a partita */
+function suggerimento392(mappa,hlIdx,actions,prof,studiato,seme){if(_noStudio392()||!studiato||!mappa)return null;
+  if(Object.prototype.hasOwnProperty.call(mappa,hlIdx))return mappa[hlIdx];
+  const dati=Object.keys(mappa).filter(k=>mappa[k]).length;if(dati>=STUDIO392.max)return null;
+  const x=esploitDi392(actions,prof);if(!x){return null;}
+  const fr=FRASI392[x.e.key]||[x.e.tip];const t=fr[Math.abs((seme|0)+(hlIdx|0))%fr.length];
+  mappa[hlIdx]={key:x.e.key,label:x.label,testo:"Dallo studio: "+t};return mappa[hlIdx];}
+/* il modificatore della scelta: sostituisce scoutActionMod quando lo studio e' acceso */
+function scoutMod392(action,prof,sugg){if(_noStudio392())return scoutActionMod(action,prof);
+  if(!prof||!action)return{mod:0,cause:null};const s=((action.label||"")+" "+(action.rew||""));
+  if(sugg&&sugg.key&&action.label===sugg.label){const e=[prof.defWeak,prof.gkWeak].find(x=>x&&x.key===sugg.key);if(e&&e.rx.test(s))return{mod:STUDIO392.suggerito,cause:"🔎 Lo studio dell'avversario ha pagato",studio:true};}
+  if((prof.defWeak&&prof.defWeak.rx.test(s))||(prof.gkWeak&&prof.gkWeak.rx.test(s)))return{mod:STUDIO392.base,cause:"🎯 Punto debole avversario colpito"};
+  if(prof.solid&&prof.solid.rx.test(s))return{mod:-0.05,cause:"🛡️ Hai attaccato il loro reparto più forte"};
+  return{mod:0,cause:null};}
 /* [PO-381, scelta di Antonio 21/12 «Sì, falla»: IL PIANO DEL MISTER COME SFIDA DI PARTITA. Rosso window.__CPM_NO_PIANO381 = niente piano]
    Prima della partita il mister da' UNA indicazione di gioco, ricavata dall'analisi dell'avversario (lo stesso profilo tattico seedato):
    attacca la profondita', punta l'uomo, allarga e metti in mezzo, oppure palla a terra contro chi pressa alto. In partita conta solo
