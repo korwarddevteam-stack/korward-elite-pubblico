@@ -1,10 +1,10 @@
 {
- "versione": "7.999.504",
- "precedente": "7.999.503",
+ "versione": "7.999.505",
+ "precedente": "7.999.504",
  "quando": "2026-12-21T12:10:00Z",
  "tag": null,
  "modo": "manuale-PO",
  "corsa_treno": "trenino del giro sul ramo",
- "nota": "Testate delle tribune e angoli chiusi (1165).",
+ "nota": "Striscia LED a pannelli (1165).",
  "data": "2026-12-21T12:10:00Z"
 }
