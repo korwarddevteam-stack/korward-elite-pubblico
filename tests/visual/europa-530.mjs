@@ -18,7 +18,7 @@ const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-c177-s5w20.json
 const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
 const difetti = []; const visti = { A: 0, B: 0, C: 0 }; const no = (k, m) => difetti.push(`[${k}] ${m}`);
 
-/* statico: il rollover legge la regola unica (giro 1141: dal giro 717 il secondo punto legge il club di fine stagione _euC717, che al rientro dal prestito e' il club d'origine) */
+/* statico: il rollover legge la regola unica (giro 1142: dal giro 717 il secondo punto legge il club di fine stagione _euC717, che al rientro dal prestito e' il club d'origine) */
 { const src = fs.readFileSync(new URL('../../src/18-career-app.jsx', import.meta.url), 'utf8');
   const n = (src.match(/postiEuropa530\((_myLgPre|p\.club\?\.lg|_euC717\?\.lg)\)-1/g) || []).length;
   if (n !== 2) no('A', `il rollover legge postiEuropa530 in ${n} punti su 2`); }
