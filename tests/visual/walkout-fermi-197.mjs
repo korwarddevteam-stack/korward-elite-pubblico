@@ -7,7 +7,7 @@
    prima stesura coprivano ~2 s di un ingresso da 38,5 s: nessuno era ancora arrivato, verde e rosso davano entrambi 0 e il guardiano
    era rosso per cecita'. Ora un campione ogni 0,5 s di SCENA per tutto l'ingresso (fino a WALK_DUR, __CPM_WALKDUR245), i due bracci
    in parallelo; vale per qualunque durata dell'ingresso (38,5 s sulla base, 24 s col giro 54). Copertura < 90% = cieco = rosso.
-   VERDE → somma ≤ 1/3 del rosso e al massimo 2 per campione. ROSSO (__CPM_NO_FERMI197) → somma ≥ SOGLIA_ROSSO.
+   VERDE → somma ≤ 1/3 del rosso e al massimo 2 per campione. ROSSO (__CPM_NO_FERMI197) → somma ≥ SOGLIA_ROSSO (dal giro 1123: almeno 20 corpi che corrono da fermo; dt di scena alterno __CPM_DTALT503).
    [giro 331 · PO-620] LA MISURA E' SU TUTTI I FOTOGRAMMI, non su un campione ogni 0,5 s. MISURATO (registratore in pagina, 320 fotogrammi
    di ingresso): nel verde NON ci sono «due corpi che corrono da fermi per 1,5 s»: ogni corpo corre da fermo per 0,10 s (due fotogrammi)
    quando arriva al posto, e i ventuno arrivi sono sfalsati fra 18,9 e 21,3 s. Un campione ogni 0,5 s ne pescava 0 o 2 a seconda del
@@ -24,7 +24,7 @@ const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-194-primavera-w
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(rosso) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_WALK197 = {}; window.__CPM_WALK245 = []; window.__CPM_WALKTEST74 = 1; if (r) window.__CPM_NO_FERMI197 = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso]);
+  await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_WALK197 = {}; window.__CPM_WALK245 = []; window.__CPM_WALKTEST74 = 1; if (!window.__CPM_NO_DTALT1123) window.__CPM_DTALT503 = true; if (r) window.__CPM_NO_FERMI197 = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 60000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
@@ -61,13 +61,17 @@ async function braccio(rosso) {
   let picco = 0, piccoT = null; for (let i = 0, j = 0, acc = 0; i < F.length; i++) { acc += F[i][2] * F[i][1]; while (F[j][0] <= F[i][0] - PASSO) { acc -= F[j][2] * F[j][1]; j++; } const m = acc / PASSO; if (m > picco) { picco = m; piccoT = F[i][0]; } }
   /* `somma` resta la grandezza di sempre («corpi che corrono da fermo», contati ogni PASSO secondi di scena): ora e' l'integrale su tutti i
      fotogrammi diviso per PASSO, cioe' la stessa conta senza la fase del campionamento (prima un campione in piu' o in meno valeva 2) */
-  return { pm, dur, scena: +wt.toFixed(1), copertura: +copertura.toFixed(2), reale_s: Math.round((Date.now() - t0) / 1000), uscita, fotogrammi: R.n, stacchi: R.stacchi, corpi: R.corpi, secondi: +sec.toFixed(2), somma: +(sec / PASSO).toFixed(1), picco: +picco.toFixed(2), piccoT: piccoT == null ? null : +piccoT.toFixed(2), piccoFotogramma: R.picco, serie, per };
+  return { pm, dur, scena: +wt.toFixed(1), copertura: +copertura.toFixed(2), reale_s: Math.round((Date.now() - t0) / 1000), uscita, fotogrammi: R.n, stacchi: R.stacchi, corpi: R.corpi, secondi: +sec.toFixed(2), nCorpi: Object.values(R.fermo).filter(x => x > 0.05).length, somma: +(sec / PASSO).toFixed(1), picco: +picco.toFixed(2), piccoT: piccoT == null ? null : +piccoT.toFixed(2), piccoFotogramma: R.picco, serie, per };
 }
 const [v, r] = await Promise.all([braccio(false), braccio(true)]);
 console.log('VERDE:', JSON.stringify(v)); console.log('ROSSO (__CPM_NO_FERMI197):', JSON.stringify(r));
-const cieco = [v, r].some(x => x.copertura < 0.9 || x.corpi < 20 || x.fotogrammi < 200);/* [giro 331] almeno 200 fotogrammi di ingresso misurati */
-const ok = !cieco && r.somma >= SOGLIA_ROSSO && v.somma <= r.somma / 3 && v.picco <= 2;
+const cieco = [v, r].some(x => x.copertura < 0.9 || x.corpi < 20 || x.fotogrammi < Math.ceil(2 * x.scena / PASSO));/* [giro 331] fotogrammi minimi; [giro 1123] non piu' 200 fissi (dipendevano dalla macchina: 199 sul runner): col dt di scena alterno __CPM_DTALT503 la registrazione e' identica a CPU normale e x3 (155 fotogrammi su 23,1 s) e si chiede una densita', almeno 2 fotogrammi per finestra di PASSO secondi di scena */
+/* [giro 1123] il braccio rosso si giudica sui CORPI (almeno 20 dei 23 corrono da fermo oltre 0,05 s), non piu' sulla somma assoluta >= 15:
+   la somma dipende da quanta parte dell'ingresso resta dopo lo stacco di montaggio (giro 331: 320 fotogrammi, rosso 18,6; oggi la registrazione
+   parte a ~18,7 s e il rosso vale 8,1 col dt alterno). Le due condizioni sul verde restano identiche (<= un terzo del rosso, picco <= 2). */
+const ROSSO_CORPI = 20;
+const ok = !cieco && r.nCorpi >= ROSSO_CORPI && v.somma <= r.somma / 3 && v.picco <= 2;
 await b.close(); srv.close();
 const perche = cieco ? 'non giudicato: ' + [v, r].map((x, i) => `${i ? 'rosso' : 'verde'} copertura ${x.copertura}, corpi ${x.corpi}, fotogrammi ${x.fotogrammi}`).join(' · ')
-  : [r.somma >= SOGLIA_ROSSO ? null : `braccio rosso: somma ${r.somma} < ${SOGLIA_ROSSO} (il difetto non si vede)`, v.somma <= r.somma / 3 ? null : `braccio verde: somma ${v.somma} > un terzo del rosso (${(r.somma / 3).toFixed(1)})`, v.picco <= 2 ? null : `braccio verde: picco ${v.picco} > 2 a ${v.piccoT} s`].filter(Boolean).join(' · ');
+  : [r.nCorpi >= ROSSO_CORPI ? null : `braccio rosso: ${r.nCorpi} corpi < ${ROSSO_CORPI} (il difetto non si vede)`, v.somma <= r.somma / 3 ? null : `braccio verde: somma ${v.somma} > un terzo del rosso (${(r.somma / 3).toFixed(1)})`, v.picco <= 2 ? null : `braccio verde: picco ${v.picco} > 2 a ${v.piccoT} s`].filter(Boolean).join(' · ');
 console.log(ok ? `✅ walkout-fermi-197 verde (verde somma ${v.somma}, picco ${v.picco}; rosso somma ${r.somma}, picco ${r.picco})` : `❌ walkout-fermi-197 ${cieco ? 'CIECO' : 'ROSSO'} — ${perche}`); process.exit(ok ? 0 : 1);
