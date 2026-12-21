@@ -69,3 +69,23 @@ rapido e performante!». Misure sul banco della sessione con la CPU rallentata 4
   la scheda grafica software; va misurato sul telefono prima di toccarlo.
 - Cottura delle teste (`_cuoci470g`, ~2,4 s a CPU x4 alla prima partita) senza Worker né cache 48→28 (esclusi da Antonio).
 - Scena della parata (318k triangoli, 560 corpi).
+
+## Pezzo 7 · giro 1076 / PO-1306 (provvisori) · la memoria non cresce più a ogni partita
+
+**Misura (GitHub Actions, corsa 50707319768, 6 partite di carriera, CPU ×4, memoria-275 con agganci di collaudo tolti all'ultimo avvio).**
+Heap dopo GC all'avvio di ogni partita: 278 → 639 → 988 → 1.353 → 1.700 → 2.271 MB; a agganci `__CPM` tolti 2.251 MB (budget 400: **rosso**).
+Object3D 13.691 → 163.332, scene in memoria 1 → 12, tele 34,9 → 289 Mpx. Ogni partita restava in memoria per intero.
+Sul banco, stessa sonda: 268 → 460 → 818 MB, scene 1 → 2 → 4.
+
+Prima di questo giro (giro 1038, PO-1235) lo stesso punto pulito dopo 6 partite era 319 MB con scene stabili: la crescita è nata col **giro 1073** (pezzo 4).
+Causa: la tabella dei volti in arrivo `_AR1073` teneva un riferimento forte a ogni corpo con un volto cotto. `testa470` la riempie anche in partita
+(src/12, `_pelleFig240`), ma la pulizia gira solo nelle scene di cerimonia: in campionato nessuno la svuotava, e ogni corpo teneva viva la sua scena.
+
+Correzione (src/16): chiave e corpo sono `WeakRef` (senza `WeakRef` si torna alla visita di sempre). Il risparmio del giro 1073 resta.
+Rosso `__CPM_NO_G1076` = riferimenti forti.
+
+Guardiano `npm run memoria-1076`: scena autografi montata e smontata, agganci tolti, GC forzato, poi si contano i corpi ancora vivi nella tabella.
+Verde: 4 voci, 0 corpi vivi. Rosso: 4 voci, 4 corpi vivi. Ripassati volti-1073 (verde + rosso), mappa-unica, test logici 51/51.
+
+Nota sulla sonda: oltre la 3ª partita memoria-275 va lanciata con `CPM_CARRIERA1235=1` (i provini sono tre); il workflow lo fa da solo.
+La misura a 6 partite dopo la correzione è nella sezione seguente.

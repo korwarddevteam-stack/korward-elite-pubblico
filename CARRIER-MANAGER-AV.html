@@ -59009,10 +59009,15 @@ function _fermoVelo1029(o){const m=_veloMs1029();const d=o.u!=null?m-o.u:0;o.u=m
    JavaScript per fotogramma sul banco a CPU piena. Ogni testa 470 nasce iscritta qui (corpo e voce); quando nessuna iscritta e' ancora
    in cottura (pronta, sostituita da un'altra testa sullo stesso corpo o nata da oltre 2 minuti) la risposta e' 0 senza visitare la scena.
    Con almeno una in cottura si visita come prima: la risposta non cambia. */
-const _AR1073={m:new Map(),sempre:false};
-function _arrivo1073(U,av,k){try{_AR1073.m.set(U,{av,k,t:Date.now()});}catch(_e){}return 0;}
+const _AR1073={m:new Map(),sempre:false,n:0};
+/* [giro 1076 · PO-1306 provvisorio] la tabella dei volti in arrivo NON trattiene i corpi: testa470 la riempie anche in partita (src/12, _pelleFig240) e la
+   pulizia gira solo nelle cerimonie, quindi con riferimenti forti ogni partita restava in memoria con tutta la sua scena (misurato su Actions, 6 partite di
+   carriera: heap dopo GC 278 -> 2251 MB, Object3D 13.691 -> 163.332, agganci __CPM tolti). Ora chiave e corpo sono WeakRef: il GC li libera, la pulizia
+   scarta le voci vuote. Senza WeakRef si torna alla visita di sempre. Rosso __CPM_NO_G1076 = riferimenti forti (comportamento del giro 1073). */
+function _arrivo1073(U,av,k){try{const forte=typeof window!=='undefined'&&window.__CPM_NO_G1076;if(!forte&&typeof WeakRef!=='function'){_AR1073.sempre=true;return 0;}
+  const id=++_AR1073.n;_AR1073.m.set(id,forte?{u:{deref:()=>U},a:{deref:()=>av},k,t:Date.now()}:{u:new WeakRef(U),a:new WeakRef(av),k,t:Date.now()});}catch(_e){}return 0;}
 function _nessunoInArrivo1073(){try{if(_AR1073.sempre||(typeof window!=='undefined'&&(window.__CPM_NO_G1073||window.__CPM_NO_G508C)))return false;const now=Date.now();
-  for(const [U,e] of _AR1073.m){if(U.pronta||!e.av||!e.av.userData||e.av.userData[e.k]!==U||now-e.t>120000)_AR1073.m.delete(U);}return _AR1073.m.size===0;}catch(_e){return false;}}
+  for(const [id,e] of _AR1073.m){const U=e.u.deref(),av=e.a.deref();if(!U||U.pronta||!av||!av.userData||av.userData[e.k]!==U||now-e.t>120000)_AR1073.m.delete(id);}return _AR1073.m.size===0;}catch(_e){return false;}}
 function _voltiInArrivo1029(s){if(_nessunoInArrivo1073()){try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.salti++;if(window.__CPM_VER1073){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});if(n>0)W.errori=(W.errori|0)+1;}/* collaudo: la visita di prima avrebbe detto 0? */}}catch(_e){}return 0;}
   try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.visite++;}}catch(_e){}let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});return n;}
 /* mentre la tela e' velata, al centro un segno discreto di attesa (tre punti che pulsano), sotto ai testi e a «Salta» della scena */
