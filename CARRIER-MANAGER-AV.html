@@ -13158,7 +13158,38 @@ function generateSeasonAwards(player, finalStandings){
   const rival=player.rival;
   const rivalGoals=rivalSeasonGoals(player);/* [7.285.0] era `rival.goals` = il totale della stagione PRECEDENTE, confrontato coi gol di questa */
 
+  /* [giro 1138 · PO-388, scelta PO 21/12 09:00 «Solo premi speciali»] IL PREMIO A SORPRESA DEL GALA'. Ogni tanto (circa una stagione su tre,
+     seme lega+stagione: stessa risposta a ogni rientro) la serata ha un premio speciale che nessuno aspettava: «Gol dell'anno» (voto dei
+     tifosi), «Miglior assistman», «Rivelazione della stagione» (un U21 che non sei tu), «Premio Fair play». Niente ospiti sul palco, niente
+     personaggi nuovi: e' un atto in piu' della stessa cerimonia. Il vincitore e' sempre qualcuno che esiste: il nome viene dal roster VERO di
+     un club della classifica finale (stesso generatore dei premi di lega). L'eroe vince solo «Miglior assistman», e solo se i suoi assist di
+     lega battono quelli del rivale (10-15): nessun premio regalato. Rosso __CPM_NO_G388 = nessun premio speciale. Guardiano premio-sorpresa-388. */
+  let special388=null;
+  if(!(typeof window!=="undefined"&&window.__CPM_NO_G388)&&_h(388)<34){
+    const _kinds=["gol","assist","rivelazione","fairplay"];
+    const _k=_kinds[_h(389)%_kinds.length];
+    const _pool=(finalStandings||[]).filter(c=>c&&c.id!==player.club?.id&&c.n!==player.club?.n);
+    const _cl=_pool.length?_pool[_h(390)%Math.min(8,_pool.length)]:null;
+    const _nm=(seed)=>{const n=_clubFwd(_cl,seed);return(n&&n!==player.name)?n:null;};
+    if(_k==="assist"){
+      const ass=10+_h(391)%6,nm=_nm(`sp388a_${season}`);
+      const eroe=myAssists>ass;
+      if(eroe||nm)special388={kind:"assist",e:"🎯",title:"Miglior assistman",sub:`Chi ha fatto segnare di più in ${lg}`,playerWins:eroe,
+        winner:eroe?{name:player.name,club:player.club?.n,assists:myAssists,isPlayer:true}:{name:nm,club:_cl&&_cl.n,assists:ass},rivalAssists:ass};
+    }else if(_k==="rivelazione"&&!isYoung){
+      const nm=(()=>{const n=_clubYoung(_cl,`sp388r_${season}`);return(n&&n!==player.name)?n:null;})();
+      if(nm)special388={kind:"rivelazione",e:"🌟",title:"Rivelazione della stagione",sub:`Il giovane che nessuno si aspettava, in ${lg}`,playerWins:false,winner:{name:nm,club:_cl&&_cl.n}};
+    }else if(_k==="fairplay"){
+      const nm=_nm(`sp388f_${season}`);
+      if(nm)special388={kind:"fairplay",e:"🤝",title:"Premio Fair play",sub:`Il più corretto della ${lg}`,playerWins:false,winner:{name:nm,club:_cl&&_cl.n}};
+    }else{
+      const nm=_nm(`sp388g_${season}`);
+      if(nm)special388={kind:"gol",e:"🥅",title:"Gol dell'anno",sub:`Votato dai tifosi della ${lg}`,playerWins:false,winner:{name:nm,club:_cl&&_cl.n}};
+    }
+  }
+
   return{
+    special:special388,
     // Europei
     palloneOro:{winner:allEuPal[0],playerWins:playerWinsPalloneOro,top3:allEuPal.slice(0,3)},
     scarpaOro:{winner:allEuScorers[0],playerWins:playerWinsScarpaOro,top3:allEuScorers.slice(0,3),playerPos:euScorerPos,playerGoals:myEuGoals},/* [7.289.0] il numero mostrato dev'essere QUELLO su cui si fa la classifica (gol di lega): la riga stampava `player.goals` di TUTTE le competizioni, quindi si leggeva «5ª con 48 gol» sotto un podio che partiva da 39 */
@@ -60340,7 +60371,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden"}}/>;
 }
 function SeasonAwardsScreen({awards,player,season,club,onContinue}){
-  const{palloneOro,scarpaOro,leagueMvp,leagueTopScorer,leagueYoung,leagueTeamOfYear,youngPlayer,seasonRecord,allTime,rival}=awards;
+  const{palloneOro,scarpaOro,leagueMvp,leagueTopScorer,leagueYoung,leagueTeamOfYear,youngPlayer,seasonRecord,allTime,rival,special}=awards;
   const lg=club?.lg||"Pro";
   const pWinsBoth=palloneOro.playerWins&&scarpaOro.playerWins;
   /* [7.999.49 parte A] «Stagione straordinaria» solo con un premio INDIVIDUALE vinto (capocannoniere, MVP, giovane dell'anno,
@@ -60410,6 +60441,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
   const _galaSeq=React.useMemo(()=>{try{const seq=[];
     const _t3=(o)=>(o&&Array.isArray(o.top3)&&o.top3.length===3)?o.top3.slice(0,3):null;
     if(leagueYoung&&leagueYoung.winner&&leagueYoung.isYoungEligible)seq.push({key:"young",e:"💎",title:"Giovane dell'Anno",sub:`Il talento U23 della ${lg}`,rows:[leagueYoung.winner],single:true});
+    if(special&&special.winner&&special.winner.name&&!(typeof window!=="undefined"&&window.__CPM_NO_G388))seq.push({key:"special",e:special.e,title:special.title,sub:special.sub,rows:[special.winner],single:true});/* [giro 1138 PO-388] premio a sorpresa: un atto della stessa serata */
     const _ts=_t3(leagueTopScorer);if(_ts)seq.push({key:"capo",e:"⚽",title:"Capocannoniere",sub:`I migliori marcatori della ${lg}`,rows:_ts});
     const _mv=_t3(leagueMvp);if(_mv)seq.push({key:"mvp",e:"🏅",title:"MVP della stagione",sub:`Miglior giocatore della ${lg}`,rows:_mv});
     const _sc=_t3(scarpaOro);if(_sc)seq.push({key:"scarpa",e:"👟",title:"Re dei Bomber",sub:"I migliori marcatori dei campionati europei",rows:_sc});
@@ -60655,6 +60687,18 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
           <Podio23 righe={leagueMvp?.top3} label="gol" extra={c=>`${c.assists||0} assist · ${c.club||""}`} club260={c=>c.club||""} dati260={c=>`${c.assists||0} assist`}/>
           {leagueMvp?.playerWins&&<div style={{marginTop:4,padding:"6px 10px",background:TH.bgAmber,borderRadius:RAD.sm,fontSize:FS.caption,fontWeight:800,color:TH.txAmber}}>🏆 Miglior calciatore della {lg}!</div>}
         </div>
+
+        {/* [giro 1138 PO-388] premio speciale a sorpresa, quando c'e' */}
+        {special&&special.winner&&special.winner.name&&!(typeof window!=="undefined"&&window.__CPM_NO_G388)&&(
+          <div data-cpm="premio-sorpresa388" style={{display:"flex",alignItems:"center",gap:10,background:special.playerWins?TH.bgAmber:TH.surface2,borderRadius:RAD.sm,padding:"8px 10px",marginBottom:8,border:"1px solid "+(special.playerWins?TH.primary:TH.cardBorder)}}>
+            <span style={{fontSize:22}}>{special.e}</span>
+            <div style={{minWidth:0}}>
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2}}>Premio a sorpresa · {special.title}</div>
+              <div style={{fontSize:FS.small,fontWeight:700,color:special.playerWins?TH.txAmber:TH.text}}>{special.playerWins?"Il premio è tuo!":special.winner.name}</div>
+              <div style={{fontSize:FS.caption,color:TH.muted}}>{special.winner.club||""}{special.winner.assists!=null?` · ${special.winner.assists} assist`:""}</div>
+            </div>
+          </div>
+        )}
 
         {/* Giovane dell'Anno + Squadra dell'Anno */}
         <div style={{display:"flex",gap:8,borderTop:"1px solid "+TH.cardBorder,paddingTop:10}}>
@@ -74927,7 +74971,7 @@ const getThisWeekMatchday=()=>{
         const _aw=_awards;/* [7.24.4] UNICA generazione: stesso oggetto del gala/schermata (prima: seconda chiamata su p mutabile) */
         // Sprint 57: rival earns awards when they outperform the player
         if(rivalUpdate.rival){const _rAws={palloneOros:[...(rivalUpdate.rival.awards?.palloneOros||[])],scarpaOros:[...(rivalUpdate.rival.awards?.scarpaOros||[])]};if(rivalUpdate.rival.goals>=(p.goals||0)&&rivalUpdate.rival.goals>=16&&!_aw.palloneOro.playerWins)_rAws.palloneOros=[..._rAws.palloneOros,p.season||1];if(rivalUpdate.rival.goals>=(p.goals||0)&&rivalUpdate.rival.goals>=13&&!_aw.scarpaOro.playerWins)_rAws.scarpaOros=[..._rAws.scarpaOros,p.season||1];rivalUpdate={rival:{...rivalUpdate.rival,awards:_rAws}};}
-        const _awMorale=(_aw.palloneOro.playerWins?20:0)+(_aw.scarpaOro.playerWins?15:0)+(_aw.leagueMvp?.playerWins?10:0)+(_aw.leagueTopScorer?.playerWins?8:0)+(_aw.youngPlayer.playerWins?6:0)+(_aw.leagueTeamOfYear?4:0)+(_aw.seasonRecord.beaten?12:0)-(_aw.rival&&!_aw.rival.playerWins?4:0);
+        const _awMorale=(_aw.palloneOro.playerWins?20:0)+(_aw.scarpaOro.playerWins?15:0)+(_aw.leagueMvp?.playerWins?10:0)+(_aw.leagueTopScorer?.playerWins?8:0)+(_aw.youngPlayer.playerWins?6:0)+(_aw.leagueTeamOfYear?4:0)+(_aw.seasonRecord.beaten?12:0)-(_aw.rival&&!_aw.rival.playerWins?4:0)+(_aw.special&&_aw.special.playerWins?5:0);
         const _awPop=(_aw.palloneOro.playerWins?18:0)+(_aw.scarpaOro.playerWins?12:0)+(_aw.leagueMvp?.playerWins?8:0)+(_aw.leagueTopScorer?.playerWins?6:0)+(_aw.youngPlayer.playerWins?5:0)+(_aw.leagueTeamOfYear?3:0);
         const prevAwards=p.playerAwards||{palloneOros:[],scarpaOros:[],youngYears:[],seasonRecords:[]};
         const newPlayerAwards={

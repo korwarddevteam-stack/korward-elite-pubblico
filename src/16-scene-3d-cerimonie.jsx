@@ -5334,7 +5334,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden"}}/>;
 }
 function SeasonAwardsScreen({awards,player,season,club,onContinue}){
-  const{palloneOro,scarpaOro,leagueMvp,leagueTopScorer,leagueYoung,leagueTeamOfYear,youngPlayer,seasonRecord,allTime,rival}=awards;
+  const{palloneOro,scarpaOro,leagueMvp,leagueTopScorer,leagueYoung,leagueTeamOfYear,youngPlayer,seasonRecord,allTime,rival,special}=awards;
   const lg=club?.lg||"Pro";
   const pWinsBoth=palloneOro.playerWins&&scarpaOro.playerWins;
   /* [7.999.49 parte A] «Stagione straordinaria» solo con un premio INDIVIDUALE vinto (capocannoniere, MVP, giovane dell'anno,
@@ -5404,6 +5404,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
   const _galaSeq=React.useMemo(()=>{try{const seq=[];
     const _t3=(o)=>(o&&Array.isArray(o.top3)&&o.top3.length===3)?o.top3.slice(0,3):null;
     if(leagueYoung&&leagueYoung.winner&&leagueYoung.isYoungEligible)seq.push({key:"young",e:"💎",title:"Giovane dell'Anno",sub:`Il talento U23 della ${lg}`,rows:[leagueYoung.winner],single:true});
+    if(special&&special.winner&&special.winner.name&&!(typeof window!=="undefined"&&window.__CPM_NO_G388))seq.push({key:"special",e:special.e,title:special.title,sub:special.sub,rows:[special.winner],single:true});/* [giro 1138 PO-388] premio a sorpresa: un atto della stessa serata */
     const _ts=_t3(leagueTopScorer);if(_ts)seq.push({key:"capo",e:"⚽",title:"Capocannoniere",sub:`I migliori marcatori della ${lg}`,rows:_ts});
     const _mv=_t3(leagueMvp);if(_mv)seq.push({key:"mvp",e:"🏅",title:"MVP della stagione",sub:`Miglior giocatore della ${lg}`,rows:_mv});
     const _sc=_t3(scarpaOro);if(_sc)seq.push({key:"scarpa",e:"👟",title:"Re dei Bomber",sub:"I migliori marcatori dei campionati europei",rows:_sc});
@@ -5649,6 +5650,18 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
           <Podio23 righe={leagueMvp?.top3} label="gol" extra={c=>`${c.assists||0} assist · ${c.club||""}`} club260={c=>c.club||""} dati260={c=>`${c.assists||0} assist`}/>
           {leagueMvp?.playerWins&&<div style={{marginTop:4,padding:"6px 10px",background:TH.bgAmber,borderRadius:RAD.sm,fontSize:FS.caption,fontWeight:800,color:TH.txAmber}}>🏆 Miglior calciatore della {lg}!</div>}
         </div>
+
+        {/* [giro 1138 PO-388] premio speciale a sorpresa, quando c'e' */}
+        {special&&special.winner&&special.winner.name&&!(typeof window!=="undefined"&&window.__CPM_NO_G388)&&(
+          <div data-cpm="premio-sorpresa388" style={{display:"flex",alignItems:"center",gap:10,background:special.playerWins?TH.bgAmber:TH.surface2,borderRadius:RAD.sm,padding:"8px 10px",marginBottom:8,border:"1px solid "+(special.playerWins?TH.primary:TH.cardBorder)}}>
+            <span style={{fontSize:22}}>{special.e}</span>
+            <div style={{minWidth:0}}>
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2}}>Premio a sorpresa · {special.title}</div>
+              <div style={{fontSize:FS.small,fontWeight:700,color:special.playerWins?TH.txAmber:TH.text}}>{special.playerWins?"Il premio è tuo!":special.winner.name}</div>
+              <div style={{fontSize:FS.caption,color:TH.muted}}>{special.winner.club||""}{special.winner.assists!=null?` · ${special.winner.assists} assist`:""}</div>
+            </div>
+          </div>
+        )}
 
         {/* Giovane dell'Anno + Squadra dell'Anno */}
         <div style={{display:"flex",gap:8,borderTop:"1px solid "+TH.cardBorder,paddingTop:10}}>

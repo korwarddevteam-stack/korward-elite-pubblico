@@ -2338,7 +2338,38 @@ function generateSeasonAwards(player, finalStandings){
   const rival=player.rival;
   const rivalGoals=rivalSeasonGoals(player);/* [7.285.0] era `rival.goals` = il totale della stagione PRECEDENTE, confrontato coi gol di questa */
 
+  /* [giro 1138 · PO-388, scelta PO 21/12 09:00 «Solo premi speciali»] IL PREMIO A SORPRESA DEL GALA'. Ogni tanto (circa una stagione su tre,
+     seme lega+stagione: stessa risposta a ogni rientro) la serata ha un premio speciale che nessuno aspettava: «Gol dell'anno» (voto dei
+     tifosi), «Miglior assistman», «Rivelazione della stagione» (un U21 che non sei tu), «Premio Fair play». Niente ospiti sul palco, niente
+     personaggi nuovi: e' un atto in piu' della stessa cerimonia. Il vincitore e' sempre qualcuno che esiste: il nome viene dal roster VERO di
+     un club della classifica finale (stesso generatore dei premi di lega). L'eroe vince solo «Miglior assistman», e solo se i suoi assist di
+     lega battono quelli del rivale (10-15): nessun premio regalato. Rosso __CPM_NO_G388 = nessun premio speciale. Guardiano premio-sorpresa-388. */
+  let special388=null;
+  if(!(typeof window!=="undefined"&&window.__CPM_NO_G388)&&_h(388)<34){
+    const _kinds=["gol","assist","rivelazione","fairplay"];
+    const _k=_kinds[_h(389)%_kinds.length];
+    const _pool=(finalStandings||[]).filter(c=>c&&c.id!==player.club?.id&&c.n!==player.club?.n);
+    const _cl=_pool.length?_pool[_h(390)%Math.min(8,_pool.length)]:null;
+    const _nm=(seed)=>{const n=_clubFwd(_cl,seed);return(n&&n!==player.name)?n:null;};
+    if(_k==="assist"){
+      const ass=10+_h(391)%6,nm=_nm(`sp388a_${season}`);
+      const eroe=myAssists>ass;
+      if(eroe||nm)special388={kind:"assist",e:"🎯",title:"Miglior assistman",sub:`Chi ha fatto segnare di più in ${lg}`,playerWins:eroe,
+        winner:eroe?{name:player.name,club:player.club?.n,assists:myAssists,isPlayer:true}:{name:nm,club:_cl&&_cl.n,assists:ass},rivalAssists:ass};
+    }else if(_k==="rivelazione"&&!isYoung){
+      const nm=(()=>{const n=_clubYoung(_cl,`sp388r_${season}`);return(n&&n!==player.name)?n:null;})();
+      if(nm)special388={kind:"rivelazione",e:"🌟",title:"Rivelazione della stagione",sub:`Il giovane che nessuno si aspettava, in ${lg}`,playerWins:false,winner:{name:nm,club:_cl&&_cl.n}};
+    }else if(_k==="fairplay"){
+      const nm=_nm(`sp388f_${season}`);
+      if(nm)special388={kind:"fairplay",e:"🤝",title:"Premio Fair play",sub:`Il più corretto della ${lg}`,playerWins:false,winner:{name:nm,club:_cl&&_cl.n}};
+    }else{
+      const nm=_nm(`sp388g_${season}`);
+      if(nm)special388={kind:"gol",e:"🥅",title:"Gol dell'anno",sub:`Votato dai tifosi della ${lg}`,playerWins:false,winner:{name:nm,club:_cl&&_cl.n}};
+    }
+  }
+
   return{
+    special:special388,
     // Europei
     palloneOro:{winner:allEuPal[0],playerWins:playerWinsPalloneOro,top3:allEuPal.slice(0,3)},
     scarpaOro:{winner:allEuScorers[0],playerWins:playerWinsScarpaOro,top3:allEuScorers.slice(0,3),playerPos:euScorerPos,playerGoals:myEuGoals},/* [7.289.0] il numero mostrato dev'essere QUELLO su cui si fa la classifica (gol di lega): la riga stampava `player.goals` di TUTTE le competizioni, quindi si leggeva «5ª con 48 gol» sotto un podio che partiva da 39 */

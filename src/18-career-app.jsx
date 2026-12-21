@@ -5997,7 +5997,7 @@ const getThisWeekMatchday=()=>{
         const _aw=_awards;/* [7.24.4] UNICA generazione: stesso oggetto del gala/schermata (prima: seconda chiamata su p mutabile) */
         // Sprint 57: rival earns awards when they outperform the player
         if(rivalUpdate.rival){const _rAws={palloneOros:[...(rivalUpdate.rival.awards?.palloneOros||[])],scarpaOros:[...(rivalUpdate.rival.awards?.scarpaOros||[])]};if(rivalUpdate.rival.goals>=(p.goals||0)&&rivalUpdate.rival.goals>=16&&!_aw.palloneOro.playerWins)_rAws.palloneOros=[..._rAws.palloneOros,p.season||1];if(rivalUpdate.rival.goals>=(p.goals||0)&&rivalUpdate.rival.goals>=13&&!_aw.scarpaOro.playerWins)_rAws.scarpaOros=[..._rAws.scarpaOros,p.season||1];rivalUpdate={rival:{...rivalUpdate.rival,awards:_rAws}};}
-        const _awMorale=(_aw.palloneOro.playerWins?20:0)+(_aw.scarpaOro.playerWins?15:0)+(_aw.leagueMvp?.playerWins?10:0)+(_aw.leagueTopScorer?.playerWins?8:0)+(_aw.youngPlayer.playerWins?6:0)+(_aw.leagueTeamOfYear?4:0)+(_aw.seasonRecord.beaten?12:0)-(_aw.rival&&!_aw.rival.playerWins?4:0);
+        const _awMorale=(_aw.palloneOro.playerWins?20:0)+(_aw.scarpaOro.playerWins?15:0)+(_aw.leagueMvp?.playerWins?10:0)+(_aw.leagueTopScorer?.playerWins?8:0)+(_aw.youngPlayer.playerWins?6:0)+(_aw.leagueTeamOfYear?4:0)+(_aw.seasonRecord.beaten?12:0)-(_aw.rival&&!_aw.rival.playerWins?4:0)+(_aw.special&&_aw.special.playerWins?5:0);
         const _awPop=(_aw.palloneOro.playerWins?18:0)+(_aw.scarpaOro.playerWins?12:0)+(_aw.leagueMvp?.playerWins?8:0)+(_aw.leagueTopScorer?.playerWins?6:0)+(_aw.youngPlayer.playerWins?5:0)+(_aw.leagueTeamOfYear?3:0);
         const prevAwards=p.playerAwards||{palloneOros:[],scarpaOros:[],youngYears:[],seasonRecords:[]};
         const newPlayerAwards={
