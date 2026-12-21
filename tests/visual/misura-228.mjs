@@ -15,10 +15,12 @@ export async function misuraRosa(page) {
     const out = [];
     for (const s of fis.querySelectorAll('span')) {
       const st = s.style; if (st.textOverflow !== 'ellipsis' || st.flexGrow !== '1') continue;
+      /* [giro 1146] i riquadri «Tiratori» (giro 416) e «Fascia» (giro 434) stanno dentro la fisarmonica Rosa ma non sono righe di giocatori */
+      if (s.closest('[data-cpm="tiratori"],[data-cpm="fascia434"]')) continue;
       const row = s.parentElement; const sp = [...row.children];
       /* [giro 268] la «R» del rigorista (SegnoR257, giro 257, decisione PO-496 «Sì, segnato nella Rosa») sta fra nome e ruolo: si salta */
       /* [giro 299] anche «C» e «VC» (SegnoFascia299, PO-563 «C e VC come la R») stanno fra nome e ruolo: si saltano come la «R» */
-      const ruolo = sp.slice(sp.indexOf(s) + 1).find(e => e.getAttribute('data-cpm') !== 'rigorista257' && e.getAttribute('data-cpm') !== 'fascia299');
+      const ruolo = sp.slice(sp.indexOf(s) + 1).find(e => e.getAttribute('data-cpm') !== 'rigorista257' && e.getAttribute('data-cpm') !== 'fascia299' && e.getAttribute('data-cpm') !== 'punizionista'/* [giro 1146] la «PU» del punizionista sta fra nome e ruolo come la «R» */);
       out.push({ nome: (s.innerText || '').replace(/^★ /, ''), tagliato: s.scrollWidth > s.clientWidth + 0.5, w: s.clientWidth, sw: s.scrollWidth,
         ruolo: ruolo ? (ruolo.innerText || '').replace(/\s+/g, ' ').trim() : null, ruoloTitolo: ruolo ? ruolo.getAttribute("aria-label") : null, ruoloTitle: ruolo ? ruolo.getAttribute("title") : null,
         rigaOk: row.scrollWidth <= row.clientWidth + 1 });
