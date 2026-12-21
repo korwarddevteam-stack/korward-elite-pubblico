@@ -103,6 +103,7 @@ const S=(text,zones,mz,sz,actions,lock=false,mm=-1,intro="",type="off",ctx=null,
     const t=String(text||"");
     if(/\bcorner\b|calcio d.angolo|dalla bandierina/i.test(t))return "corner";
     if(/rimessa laterale|fallo laterale|rimessa dalla linea/i.test(t))return "throw";
+    if(/rimessa (rapida )?del compagno/i.test(t)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2112F))return "throw";/* [giro hl2112 pezzo 6] «Ricevi la rimessa del compagno» (gi83) e «Rimessa rapida del compagno» (gi149) nascevano col pallone ai piedi dell'eroe, nessuno sulla linea: ora il compagno batte la rimessa (battitore piazzato giro 43, lancio in src/12). Rosso __CPM_NO_G2112F */
     if(/rinvio|rilancio del portiere|il portiere rilancia|costruzione dal basso|dal portiere/i.test(t))return "gk";
     /* ⚠️ LE CONSEGNE AEREE (cross dalla fascia, inserimento su lancio) RESTANO PER ORA SUI PIEDI DELL'EROE.
        Portarle sul crossatore è corretto e già scritto (bastava restituire "wing"/"mate" qui), ma il Live Match
