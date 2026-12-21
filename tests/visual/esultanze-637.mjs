@@ -38,7 +38,7 @@ async function braccio(rosso) {
     await page.waitForFunction(() => window.__CPM_CELDONE84 === 1, null, { timeout: 200000 }).catch(() => {});
     const W = await page.evaluate(() => ({ c: window.__CPM_CELEB, e: window.__CPM_G637W && window.__CPM_G637W.e, g: window.__CPM_G577W, fine: window.__CPM_CELDONE84 === 1 }));
     const r = { ...C, gi: gis[k], fine: W.fine, dur: W.c && W.c.dur, coro: !!(W.c && W.c.coro), gesto: W.c && W.c.gesto, arr: W.e ? W.e.arr : null, dmin: W.e ? +W.e.dmin.toFixed(2) : null, t: W.e ? +W.e.t.toFixed(2) : null,
-      abbEroe: (W.g && W.g['eroe:abbraccio577']) | 0, gestoEroe: W.c && W.c.gesto ? ((W.g && W.g['eroe:' + W.c.gesto]) | 0) : 0, w637: W.e, comp: Object.entries(W.g || {}).filter(([k]) => /^comp:/.test(k)).reduce((s, [, v]) => s + v, 0) };
+      abbEroe: ((W.g && W.g['eroe:abbraccio577']) | 0) + ((W.g && W.g['eroe:cielo577']) | 0), /* [hl-credibili 21/12] abbracciato dal coro l'eroe chiude a braccia al cielo (rosso __CPM_NO_G2112A: abbraccio577) */ gestoEroe: W.c && W.c.gesto ? ((W.g && W.g['eroe:' + W.c.gesto]) | 0) : 0, w637: W.e, comp: Object.entries(W.g || {}).filter(([k]) => /^comp:/.test(k)).reduce((s, [, v]) => s + v, 0) };
     ris.push(r); console.log(`  ${rosso ? 'rosso' : 'verde'} ${JSON.stringify(r)}`);
   }
   await page.close();
