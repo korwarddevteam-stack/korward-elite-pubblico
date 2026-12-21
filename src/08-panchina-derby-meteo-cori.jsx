@@ -778,6 +778,20 @@ function assegnaRuoli1036(club,season,ids){
   }catch(_e){return {};}
 }
 // Sprint 24 — generate 3 teammates from the actual squad roster (seeded by club+season)
+/* [giro 1135 · PO-422] «La Primavera saluta» (Antonio 21/12: «Solo testo e foto»): al passaggio in prima squadra i compagni di spogliatoio
+   della Primavera (mentore, rivale, amico, capitano: nomi VERI della rosa) lasciano un messaggio, e la squadra resta nel Profilo con la sua
+   foto di gruppo (le figurine dei compagni). Deterministico (nessun random), campo opzionale: salvataggi vecchi = assente. Rosso __CPM_NO_G1135. */
+function salutoPrimavera1135(p){
+  const club=(p&&p.club)||{};const tm=((p&&p.teammates)||[]).filter(t=>t&&t.name);
+  const T={
+    mentore:"«Ti ho insegnato quel poco che so. Adesso vai a prenderti la prima squadra: te la sei meritata.»",
+    conflittuale:"«Per un anno ci siamo contesi il posto. Mi hai reso migliore. Fai vedere a tutti chi sei.»",
+    amico:"«Abbiamo riso e sofferto insieme. Il giorno in cui segni fra i grandi, io sono in tribuna a urlare.»",
+    capitano:"«Hai portato la maglia con rispetto. In Primavera ti consideriamo uno di noi, per sempre.»",
+    ex_capitano:"«La fascia l'hai onorata. Ora è il momento di fare il salto.»"};
+  const msgs=["mentore","conflittuale","amico","capitano","ex_capitano"].map(a=>{const t=tm.find(x=>x.archetype===a);if(!t)return null;const ar=(typeof TEAMMATE_ARCHETYPES!=="undefined"&&TEAMMATE_ARCHETYPES.find(z=>z.id===a))||{};return{name:t.name,ruolo:ar.name||"Compagno",icon:ar.icon||"👤",testo:T[a]};}).filter(Boolean);
+  return{season:p.season||1,club:club.n||club.name||"Primavera",clubId:club.id||null,mates:tm.map(t=>t.name),msgs};
+}
 function generateTeammates(player,keepBond){
   // [7.106.3 collaudo PO «Nino non lo vedo in rosa»] archetipi/SLOT stabili dal SOLO club (non cambiano ogni stagione),
   //   ma i NOMI vengono dalla rosa CORRENTE (season-aware, stesso pool di generateTeamRoster) → i compagni «Nello
