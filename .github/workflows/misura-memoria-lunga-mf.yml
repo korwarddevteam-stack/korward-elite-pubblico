@@ -1,0 +1,42 @@
+name: Misura memoria su 11 partite senza agganci (molte partite)
+# Misura SOLA. Verifica dello stress test da giocatore (+~200 MB a partita col 3D): carriera vera, gli agganci di collaudo tolti dopo ogni partita
+# (CPM_PULISCI_OGNI275), una tappa «fine-N-senza-agganci» per partita. Braccio scene: le scene fuori partita in mezzo. Esiti nei log dei job.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/misura-memoria-lunga-mf.yml']
+permissions:
+  contents: read
+jobs:
+  misura:
+    strategy:
+      fail-fast: false
+      matrix:
+        braccio: [scene, senza]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze
+        working-directory: tests/visual
+        run: npm install --no-audit --no-fund
+      - name: Chromium
+        working-directory: tests/visual
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Misura
+        working-directory: tests/visual
+        run: |
+          if [ "${{ matrix.braccio }}" = scene ]; then export CPM_SCENE275=Spogliatoio854,UfficioStage862,InfermeriaStage1018,AutografiStage883,InterviewStage3D,GalaStage3D,FirmaStage1019; fi
+          CPM_PULISCI_OGNI275=1 CPM_CARRIERA1235=1 CPM_PARTITE275=12 CPM_VIAHOOK275=1 CPM_MB938=9999 node memoria-275.mjs --guardiano 2>&1 | grep -v '^\s*$' | tail -120

@@ -112,6 +112,12 @@ for (let g = 0; g < PARTITE; g++) {
     T.push(await tappa(`scene-dopo-${g + 1}`));
   }
   if (g === PARTITE - 1) break;
+  if (process.env.CPM_PULISCI_OGNI275) { /* [molte partite, numero dal treno] gli agganci di collaudo della partita finita si tolgono SUBITO (la partita dopo
+     li rimette montando): misurato su Actions, con gli agganci il residuo cresce ~190 MB a partita (2.371 MB alla 6ª), senza torna a 309. Cosi' si
+     giudicano 10 e piu' partite, ognuna sul suo punto pulito. Resta solo __CPM_CAREER (serve per entrare nella prossima). */
+    await page.evaluate(() => { for (const k of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(k) && !/^__CPM_(CAREER|GLB|PRESENT)$/.test(k)) { try { window[k] = null; delete window[k]; } catch (e) {} } });
+    T.push(await tappa(`fine-${g + 1}-senza-agganci`));
+  }
   let ok = false;
   if (CARRIERA) { ok = await prossima1235(); if (!ok) { T.push(await tappa(`avvio-${g + 2}-NON-RAGGIUNTO`)); break; } }
   for (let k = 0; k < 14 && !ok; k++) {
