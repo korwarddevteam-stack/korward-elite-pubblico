@@ -9609,6 +9609,47 @@ function _pallaFuoriSF8(av,p,n){const T=THREE,S=_SF8;if(!S.a){S.a=new T.Vector3(
    piastrelle con la grana, un tappeto da gioco tondo, disegni a pastello coi colori del club attaccati con lo scotch, testiera e
    sponde del letto, asta della flebo, monitor a braccio, scaffale coi giochi. Procedurale (tele 2D), nessun file nuovo, nessuna luce
    in piu' (la pelle dell'impegno e' tarata). Rosso __CPM_NO_G1170: la stanza di prima. Testimone __CPM_IMP863.reparto1170. */
+/* ══ [giro 1171 · PO-1397 «alle scene 3D aumenta e migliora i dettagli: qualità, credibili e realistici» (Antonio 21/12 14:27)] ══
+   Lo spot del marchio a tutto schermo: un fondale bianco piatto con lo SPIGOLO netto fra pavimento e muro a meta' quadro, luce uguale
+   dappertutto, nient'altro (softbox e telecamera stanno fuori dal quadro verticale). Qui un set fotografico vero: il fondale «limbo»
+   con la curva fra pavimento e muro (un tornio sul profilo, nessuno spigolo), la luce che cade verso i bordi come sotto i softbox,
+   la pozza di luce sotto l'eroe, le croci di nastro sul pavimento, il traliccio coi fari in alto, i cavi a terra, le cassette di
+   legno di scena. Procedurale, nessuna luce in piu' (la pelle dello spot e' tarata: D532
+   'impegno-spot'). Rosso __CPM_NO_G1171: il fondale di prima. Testimone __CPM_IMP863.studio1171. */
+function _g1171(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1171);}
+function _studio1171(o){const {T,scene,homeHex,lim,pav,mc}=o;let n=0;const ag=m=>{scene.add(m);n++;return m;};
+  const tela=(w,h,f,obl)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=obl?4:1;return t;};
+  const M=(col,opz)=>new T.MeshStandardMaterial(Object.assign({color:col,roughness:0.6},opz||{}));
+  if(lim)lim.visible=false;if(pav){pav.material.color.set(0xf1f1ef);pav.material.needsUpdate=true;}/* il pavimento piatto resta (davanti alla camera), il tornio parte dall'inizio della curva */
+  /* il limbo: profilo pavimento → curva di 1,6 m → muro, girato al tornio sullo stesso arco del fondale di prima (R 6, centro z 1,2) */
+  const RR=6,RC=1.6,P=[];P.push(new T.Vector2(RR-RC-0.6,0.001));P.push(new T.Vector2(RR-RC,0.001));
+  for(let i=1;i<=10;i++){const a=i/10*Math.PI/2;P.push(new T.Vector2(RR-RC+Math.sin(a)*RC,RC-Math.cos(a)*RC));}for(let i=1;i<=4;i++)P.push(new T.Vector2(RR,RC+(6-RC)*i/4));
+  /* la luce dei softbox: chiara dietro l'eroe e sul pavimento davanti, piu' grigia verso i bordi e in alto (u = giro, v = profilo) */
+  const tLim=tela(512,512,(g,w,h)=>{const im=g.createImageData(w,h),d=im.data;for(let y=0;y<h;y++){const v=y/h;for(let x=0;x<w;x++){const u=x/w,du=Math.abs(u-0.5)*2;
+      let L=246-34*Math.pow(du,1.6)-(v>0.72?(v-0.72)*70:0)-(v<0.25?(0.25-v)*14:0);L+=((x*7+y*13)%5)-2;const i=(y*w+x)*4;d[i]=L;d[i+1]=L;d[i+2]=Math.min(255,L+3);d[i+3]=255;}}g.putImageData(im,0,0);});
+  const lt=new T.LatheGeometry(P,48,Math.PI*0.6,Math.PI*0.8);
+  {const uv=lt.attributes.uv,pos=lt.attributes.position;/* v sul profilo per lunghezza d'arco (il tornio lo da' per indice) */const np=P.length,L=[0];for(let j=1;j<np;j++)L.push(L[j-1]+P[j].distanceTo(P[j-1]));for(let k=0;k<uv.count;k++){const j=k%np;uv.setY(k,L[j]/L[np-1]);}uv.needsUpdate=true;void pos;}
+  const cyc=new T.Mesh(lt,new T.MeshStandardMaterial({map:tLim,roughness:0.92,side:T.DoubleSide}));cyc.position.set(0,0,1.2);ag(cyc);
+  /* la pozza di luce sotto l'eroe (un disco con la sfumatura, in somma) */
+  {const tp=tela(256,256,(g,w,h)=>{const s=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);s.addColorStop(0,'rgba(255,250,238,0.55)');s.addColorStop(0.6,'rgba(255,250,238,0.18)');s.addColorStop(1,'rgba(255,250,238,0)');g.fillStyle=s;g.fillRect(0,0,w,h);});
+    const m=new T.Mesh(new T.CircleGeometry(2.2,40),new T.MeshBasicMaterial({map:tp,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));m.rotation.x=-Math.PI/2;m.position.set(0,0.004,0.1);m.renderOrder=-1;ag(m);}/* prima dell'ombra dell'eroe: non la schiarisce */
+  /* le croci di nastro: dove sta l'eroe e due segni per la telecamera */
+  const nastro=M(homeHex,{roughness:0.5});[[0.55,0.55],[-0.9,0.9],[1.1,1.4]].forEach(([x,z],i)=>{const k=i?0.7:1;for(const r of [0.6,-0.6]){const t=new T.Mesh(new T.BoxGeometry(0.34*k,0.004,0.05*k),nastro);t.position.set(x,0.006,z);t.rotation.y=r;ag(t);}});
+  /* i cavi a terra che vanno verso i cavalletti */
+  {const cav=M(0x15171b,{roughness:0.5});const giro=(pts)=>{const cu=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(p[0],0.012,p[1])));ag(new T.Mesh(new T.TubeGeometry(cu,40,0.012,5,false),cav));};
+    giro([[-2.6,0.8],[-2.1,1.6],[-1.4,2.2],[-0.6,2.9],[0.2,3.6]]);giro([[2.6,0.8],[2.3,1.9],[1.7,2.6],[1.9,3.5]]);}
+  /* le cassette di legno di scena («apple box») impilate a sinistra */
+  {const tl=tela(128,64,(g,w,h)=>{g.fillStyle='#c79a5e';g.fillRect(0,0,w,h);for(let i=0;i<40;i++){g.strokeStyle='rgba(110,70,30,0.25)';g.beginPath();const y=Math.random()*h;g.moveTo(0,y);g.lineTo(w,y+(Math.random()-0.5)*6);g.stroke();}
+      g.fillStyle='#3b2a1a';g.beginPath();g.ellipse(w*0.5,h*0.5,w*0.14,h*0.13,0,0,Math.PI*2);g.fill();});
+    const mt=M(0xffffff,{map:tl,roughness:0.8});[[-1.65,0.1,-0.4,0.1],[-1.62,0.3,-0.42,-0.05],[-1.2,0.1,-0.75,0.5]].forEach(([x,y,z,r])=>{const b=new T.Mesh(new T.BoxGeometry(0.5,0.2,0.3),mt);b.position.set(x,y,z);b.rotation.y=r;ag(b);});}
+  /* il traliccio in alto con tre fari puntati sull'eroe (lenti accese, nessuna luce vera) */
+  {const al=M(0xb7bcc3,{metalness:0.8,roughness:0.35}),nero=M(0x16181c,{roughness:0.5});const tz=-1.2,ty=2.95;
+    for(const dy of [0,0.3])for(const dz of [0,0.3]){const b=new T.Mesh(new T.CylinderGeometry(0.02,0.02,7,6),al);b.rotation.z=Math.PI/2;b.position.set(0,ty+dy,tz+dz);ag(b);}
+    for(let x=-3.3;x<=3.3;x+=0.55){const s=new T.Mesh(new T.CylinderGeometry(0.01,0.01,0.42,4),al);s.position.set(x,ty+0.15,tz+0.15);s.rotation.x=Math.PI/4;s.rotation.z=(Math.round(x/0.55)%2)?0.6:-0.6;ag(s);}
+    [-1.7,0,1.7].forEach(x=>{const g=new T.Group();g.position.set(x,ty-0.05,tz+0.15);ag(g);const c=new T.Mesh(new T.CylinderGeometry(0.15,0.12,0.38,16),nero);c.rotation.x=-0.9;c.position.y=-0.22;g.add(c);
+      const le=new T.Mesh(new T.CircleGeometry(0.13,16),new T.MeshBasicMaterial({color:0xfff2d6}));le.position.set(0,-0.36,0.15);le.rotation.x=-0.9+Math.PI/2;le.rotation.x=0.65;g.add(le);
+      const f=new T.Mesh(new T.BoxGeometry(0.02,0.25,0.02),nero);f.position.y=0.02;g.add(f);});}
+  return {n};}
 function _g1170(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1170);}
 function _reparto1170(o){const {T,scene,R,homeHex,awayHex,pav,muro,LX,dL}=o;let n=0;const ag=m=>{scene.add(m);n++;return m;};
   const tela=(w,h,f,obl)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=obl?4:1;return t;};
@@ -9732,6 +9773,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       const corpo=new T.Mesh(new T.BoxGeometry(0.28,0.24,0.46),new T.MeshStandardMaterial({color:0x202329,roughness:0.5}));corpo.position.y=1.38;tc.add(corpo);
       const ob=new T.Mesh(new T.CylinderGeometry(0.08,0.09,0.22,14),new T.MeshStandardMaterial({color:0x0b0c0f,roughness:0.3,metalness:0.4}));ob.rotation.x=Math.PI/2;ob.position.set(0,1.38,-0.33);tc.add(ob);
       const rec=new T.Mesh(new T.SphereGeometry(0.025,8,6),new T.MeshBasicMaterial({color:0xff2020}));rec.position.set(0.1,1.53,-0.12);tc.add(rec);stato._rec=rec;
+      if(_g1171()){try{const r=_studio1171({T,scene,homeHex,lim,pav,mc});stato.studio1171=r.n;}catch(_e){stato.studio1171={errore:String(_e&&_e.message||_e).slice(0,80)};}}else stato.studio1171=0;/* [giro 1171] */
       camA=[0.2,1.45,6.2];camB=[0.45,1.3,3.3];guarda=[0,1.0,0];}
     else if(tipo==="ospedale"){scene.background=new T.Color(0xdfe9ee);
       const pav=new T.Mesh(new T.PlaneGeometry(12,10),new T.MeshStandardMaterial({color:0xcfd8dc,roughness:0.6}));pav.rotation.x=-Math.PI/2;scene.add(pav);
