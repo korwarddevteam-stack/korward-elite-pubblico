@@ -30,6 +30,72 @@
    stessa fase ma calcia col destro: varieta' senza toccare la sincronia. Per ogni istante: rotazione mondiale di ogni osso, la sua
    variazione dal riposo si riflette sul piano sagittale e si applica all'osso gemello (_l <-> _r); gli spostamenti (bacino) si
    riflettono allo stesso modo. Autoverifica: posizione dei piedi specchiati contro i piedi originali riflessi (errore massimo, m). */
+/* [giro 1186 · PO-1412, Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli, devono essere di qualità, credibili e realistici»]
+   LA PREMIAZIONE COME IN TV. Prima il palco era un parallelepipedo blu con una lastra d'oro piatta sopra, il piedistallo un cilindro grigio,
+   i coriandoli quadrati da 70 cm e la freccia dell'eroe galleggiava nel cielo dietro la squadra. Ora:
+   · palco vestito: fascia LED col nome della competizione davanti e dietro, fianchi con le stelle, moquette scura col bordo e lo stemma
+     d'oro sul piano (la lastra resta la stessa geometria: quote e misure del giro 191 invariate), gradino con la riga d'oro;
+   · quattro fontane di scintille fredde agli angoli del palco al sollevamento e nella festa (vertex shader, una chiamata);
+   · pioggia di nastrini di carta attorno al palco (strisce che girano e svolazzano, colori della competizione) al posto dei quadrati;
+   · piedistallo nero lucido con anelli d'oro; niente freccia dell'eroe durante la premiazione.
+   Rosso __CPM_NO_G1186 (= premiazione di prima), testimone __CPM_PREM1186, guardiano premiazione-1186. */
+function _g1186(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1186);}catch(_e){return true;}}
+function _premia1186(T,podiumGrp,goldMat,podMat){try{if(!podiumGrp||!podiumGrp._rett24)return null;
+  const W={led:0,scintille:0,nastrini:0,chiave:null,kind:null};
+  const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const t=new T.CanvasTexture(c);t.anisotropy=1;const r={c,t,g:c.getContext('2d'),w,h,f};r.disegna=(...a)=>{f(r.g,w,h,...a);t.needsUpdate=true;};return r;};
+  const stella=(g,cx,cy,r)=>{g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.45:r;g.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);}g.closePath();g.fill();};
+  /* la fascia LED: fondo scuro a puntini, due righe d'oro, il nome della competizione fra le stelle */
+  const led=tela(1024,160,(g,w,h,tx,col)=>{const s=g.createLinearGradient(0,0,0,h);s.addColorStop(0,'#141a2c');s.addColorStop(0.5,'#0a0e1a');s.addColorStop(1,'#141a2c');g.fillStyle=s;g.fillRect(0,0,w,h);
+    g.fillStyle='rgba(255,255,255,0.05)';for(let y=6;y<h;y+=6)for(let x=(y/6%2)*3;x<w;x+=6)g.fillRect(x,y,2,2);
+    g.fillStyle='#d4a017';g.fillRect(0,10,w,5);g.fillRect(0,h-15,w,5);g.fillStyle='rgba(253,230,138,0.55)';g.fillRect(0,18,w,1);g.fillRect(0,h-19,w,1);
+    const t=String(tx||'CAMPIONI').toUpperCase();let f=64;g.font='900 '+f+'px Barlow, Arial, sans-serif';while(f>30&&g.measureText(t).width>700){f-=3;g.font='900 '+f+'px Barlow, Arial, sans-serif';}
+    g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(253,200,80,0.9)';g.shadowBlur=14;g.fillStyle='#fde68a';g.fillText(t,w/2,h/2+3);g.shadowBlur=0;
+    const lw=g.measureText(t).width/2;g.fillStyle=col||'#fde68a';[-1,1].forEach(sg=>{stella(g,w/2+sg*(lw+46),h/2,18);stella(g,w/2+sg*(lw+96),h/2,11);stella(g,w/2+sg*(lw+136),h/2,7);});});
+  const fianco=tela(448,160,(g,w,h)=>{g.fillStyle='#0c1120';g.fillRect(0,0,w,h);g.fillStyle='#d4a017';g.fillRect(0,10,w,5);g.fillRect(0,h-15,w,5);g.fillStyle='#fde68a';for(let k=0;k<5;k++)stella(g,64+k*80,h/2,k%2?10:16);});
+  /* la moquette del palco: blu notte, grana fine, bordo d'oro e lo stemma (alloro e tre stelle) al centro */
+  const moq=tela(512,228,(g,w,h)=>{g.fillStyle='#151b2e';g.fillRect(0,0,w,h);for(let k=0;k<6000;k++){const x=(k*97)%w,y=(k*61+k*k*3)%h,a=((k*29)%7)/100;g.fillStyle=(k%2)?`rgba(255,255,255,${a})`:`rgba(0,0,0,${a+0.03})`;g.fillRect(x,y,1,1);}
+    g.strokeStyle='#d4a017';g.lineWidth=6;g.strokeRect(10,10,w-20,h-20);g.lineWidth=2;g.strokeStyle='rgba(253,230,138,0.7)';g.strokeRect(22,22,w-44,h-44);
+    g.strokeStyle='#d4a017';g.lineWidth=4;g.beginPath();g.arc(w/2,h/2,62,Math.PI*0.62,Math.PI*1.38);g.stroke();g.beginPath();g.arc(w/2,h/2,62,-Math.PI*0.38,Math.PI*0.38);g.stroke();
+    g.fillStyle='#d4a017';for(let k=0;k<7;k++){const a1=Math.PI*0.68+k*0.1,a2=-Math.PI*0.32+k*0.1;[[a1,-1],[a2,1]].forEach(([a])=>{g.beginPath();g.ellipse(w/2+Math.cos(a)*62,h/2+Math.sin(a)*62,9,4,a+Math.PI/2,0,Math.PI*2);g.fill();});}
+    stella(g,w/2,h/2-8,22);stella(g,w/2-34,h/2+14,12);stella(g,w/2+34,h/2+14,12);});
+  const grad=tela(512,263,(g,w,h)=>{g.fillStyle='#1a2034';g.fillRect(0,0,w,h);for(let k=0;k<4000;k++){const x=(k*97)%w,y=(k*61+k*k*3)%h;g.fillStyle=`rgba(0,0,0,${((k*29)%7)/100+0.03})`;g.fillRect(x,y,1,1);}g.strokeStyle='#d4a017';g.lineWidth=5;g.strokeRect(4,4,w-8,h-8);});
+  led.disegna('CAMPIONI');fianco.disegna();moq.disegna();grad.disegna();[led,fianco,moq,grad].forEach(q=>{q.t.encoding=T.sRGBEncoding;});/* trame disegnate in sRGB: lette come lineari la moquette blu notte usciva grigio lavanda */
+  const mLed=new T.MeshBasicMaterial({map:led.t}),mFia=new T.MeshBasicMaterial({map:fianco.t}),mMoq=new T.MeshStandardMaterial({map:moq.t,color:0x6a6f80,roughness:0.95,metalness:0}),mGra=new T.MeshStandardMaterial({map:grad.t,roughness:0.9,metalness:0});
+  const [body,trim,step]=podiumGrp.children;/* l'ordine di costruzione del palco rettangolare: corpo, lastra, gradino */
+  if(body&&body.isMesh)body.material=[mFia,mFia,podMat,podMat,mLed,mLed];
+  if(trim&&trim.isMesh)trim.material=[goldMat,goldMat,mMoq,goldMat,goldMat,goldMat];
+  if(step&&step.isMesh)step.material=[podMat,podMat,mGra,podMat,podMat,podMat];
+  W.led=1;
+  /* le fontane di scintille: quattro punti di partenza agli angoli del palco, 90 scintille l'una, tutto nel vertex shader */
+  const NF=4,NS=90,base=[[-3.45,0.02,-2.1],[3.45,0.02,-2.1],[-3.45,0.02,2.1],[3.45,0.02,2.1]];
+  const pos=new Float32Array(NF*NS*3),sd=new Float32Array(NF*NS*3);
+  for(let f=0;f<NF;f++)for(let i=0;i<NS;i++){const k=f*NS+i;pos[k*3]=base[f][0];pos[k*3+1]=base[f][1];pos[k*3+2]=base[f][2];const h1=Math.sin((k+1)*12.9898)*43758.5453,h2=Math.sin((k+1)*78.233)*24634.63,h3=Math.sin((k+1)*39.425)*15327.7;sd[k*3]=h1-Math.floor(h1);sd[k*3+1]=h2-Math.floor(h2);sd[k*3+2]=h3-Math.floor(h3);}
+  const gS=new T.BufferGeometry();gS.setAttribute('position',new T.BufferAttribute(pos,3));gS.setAttribute('aSd',new T.BufferAttribute(sd,3));
+  const US={uT:{value:0},uSz:{value:300},uA:{value:0}};
+  const mS=new T.ShaderMaterial({uniforms:US,transparent:true,depthWrite:false,/* fusione normale: in somma sul prato le scintille uscivano verdi */
+    vertexShader:'attribute vec3 aSd;uniform float uT;uniform float uSz;varying float vL;void main(){float l=fract(uT*0.85+aSd.x);float tt=l*1.15;float an=aSd.y*6.2832;vec3 v=vec3(cos(an)*0.5*aSd.z,4.6+aSd.z*1.6,sin(an)*0.5*aSd.z);vec3 p=position+v*tt+vec3(0.0,-4.9*tt*tt,0.0);p.y=max(p.y,position.y);vL=l;vec4 mv=modelViewMatrix*vec4(p,1.0);gl_Position=projectionMatrix*mv;gl_PointSize=min(uSz*0.035,uSz*(0.1+0.07*(1.0-l))*projectionMatrix[1][1]/max(0.5,-mv.z));vL=mix(1.0,l,smoothstep(2.5,5.0,-mv.z));}/* vicino alla camera: niente dischi giganti, si spengono */',
+    fragmentShader:'uniform float uA;varying float vL;void main(){vec2 q=gl_PointCoord-0.5;float d=length(q);if(d>0.5)discard;float a=min(1.0,1.7*smoothstep(0.5,0.05,d)*(1.0-vL*0.8))*uA;vec3 c=mix(vec3(1.0,0.97,0.84),vec3(1.0,0.6,0.15),vL);gl_FragColor=vec4(c,a);}'});
+  const sc=new T.Points(gS,mS);sc.frustumCulled=false;sc.visible=false;const t0=performance.now();
+  sc.onBeforeRender=(r,_s,cam)=>{US.uT.value=(performance.now()-t0)/1000;W.disegni=(W.disegni|0)+1;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_CAM1186=cam;}catch(_e){}try{const v=new T.Vector2();r.getDrawingBufferSize(v);US.uSz.value=v.y*0.5;}catch(_e){}};
+  podiumGrp.add(sc);W.scintille=NF*NS;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_SC1186=sc;}catch(_e){}
+  /* i nastrini: strisce di carta che cadono girando, attorno al palco (coordinate del palco) */
+  const NN=520,gN=new T.PlaneGeometry(0.13,0.028);const an=new Float32Array(NN*4);for(let i=0;i<NN;i++){const r1=Math.sin((i+3)*91.7)*43758.5,r2=Math.sin((i+5)*17.3)*24634.6,r3=Math.sin((i+7)*53.1)*15327.7,r4=Math.sin((i+9)*29.9)*31337.1;
+    an[i*4]=((r1-Math.floor(r1))-0.5)*19;an[i*4+1]=((r2-Math.floor(r2))-0.5)*14;an[i*4+2]=r3-Math.floor(r3);an[i*4+3]=0.7+(r4-Math.floor(r4))*0.6;}
+  gN.setAttribute('aSd',new T.InstancedBufferAttribute(an,4));
+  const UN={uT:{value:0}};const mN=new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide});
+  mN.onBeforeCompile=sh=>{sh.uniforms.uT=UN.uT;sh.vertexShader='attribute vec4 aSd;\nuniform float uT;\nvarying float vSh1186;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\nfloat ph=aSd.z*6.2832;float a1=uT*(2.2+aSd.z*2.5)+ph;float c1=cos(a1),s1=sin(a1);transformed=vec3(transformed.x,transformed.y*c1,transformed.y*s1);float a2=a1*0.6+ph;float c2=cos(a2),s2=sin(a2);transformed=vec3(transformed.x*c2+transformed.z*s2,transformed.y,-transformed.x*s2+transformed.z*c2);vSh1186=0.5+0.5*abs(c1);\nfloat yy=11.0-mod(uT*aSd.w+aSd.z*11.0,11.0);transformed+=vec3(aSd.x+0.35*sin(uT*1.3+ph),yy,aSd.y+0.25*cos(uT*1.1+ph));');
+    sh.fragmentShader='varying float vSh1186;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=vSh1186;');};
+  mN.customProgramCacheKey=()=>'nastrini1186';
+  const nas=new T.InstancedMesh(gN,mN,NN);const id=new T.Matrix4(),cW=new T.Color(1,1,1);for(let i=0;i<NN;i++){nas.setMatrixAt(i,id);nas.setColorAt(i,cW);}
+  nas.instanceMatrix.needsUpdate=true;nas.frustumCulled=false;nas.visible=false;const t1=performance.now();nas.onBeforeRender=()=>{UN.uT.value=(performance.now()-t1)/1000;};podiumGrp.add(nas);W.nastrini=NN;
+  const colori=(kind,club)=>{const L=c=>new T.Color(c).convertSRGBToLinear();
+    if(kind==='euro')return [L('#f2c94c'),L('#fde68a'),L('#d4a017'),L('#ffffff')];if(kind==='cup')return [L('#f2c94c'),L('#ffffff'),L('#e5e7eb'),L('#d4a017')];
+    if(kind==='int')return [L('#3b82f6'),L('#ffffff'),L('#93c5fd'),L('#f2c94c')];return [L(club||'#dc2626'),L('#ffffff'),L('#f2c94c'),L(club||'#dc2626')];};
+  const O={W,tick(bk,kind,nome,club,stagione){const ch=(nome||'')+'|'+(kind||'')+'|'+(club||'');if(W.chiave!==ch){W.chiave=ch;W.kind=kind;
+      led.disegna(String(nome||'CAMPIONI'));const cs=colori(kind,club);for(let i=0;i<NN;i++)nas.setColorAt(i,cs[i%cs.length]);if(nas.instanceColor)nas.instanceColor.needsUpdate=true;}
+    const su=bk==='lift'||bk==='fest';sc.visible=su;US.uA.value=su?1:0;nas.visible=true;W.su=su;try{if(typeof window!=='undefined')window.__CPM_PREM1186=W;}catch(_e){}}};
+  return O;}catch(_e){try{console.warn('premia1186',_e);}catch(_e2){}return null;}}
 function _specchiaClip23(clip,root,nome){try{
   if(!clip||!root)return null;const B={};root.traverse(o=>{if(o.isBone&&!B[o.name])B[o.name]=o;});
   if(!B.thigh_l||!B.thigh_r)return null;const N=Object.keys(B);
@@ -5477,6 +5543,7 @@ function ThreeMatchView(props){
      const _podTrim=new THREE.Mesh(new THREE.CylinderGeometry(1.78,1.78,0.14,22),_goldMat);_podTrim.position.y=1.0;podiumGrp.add(_podTrim);
      const _podStep=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.5,0.28,22),_podMat);_podStep.position.y=0.14;podiumGrp.add(_podStep);}}
     podiumGrp.visible=false;podiumGrp.position.set(0,0,0);scene.add(podiumGrp);
+    if(_g1186()){const _pm1186=podiumGrp.children[0]&&podiumGrp.children[0].material;podiumGrp._p1186=_premia1186(THREE,podiumGrp,_goldMat,_pm1186);}/* [giro 1186] palco vestito, scintille, nastrini */
     let ceremonyT=-1,ceremonyFwT=0,_cerHx0=0,_cerHz0=0;// [7.2.0] _cerHx0/z0: posizione di raduno dell'eroe al fischio finale (partenza del giro di campo)
     const FW_N=60,fwPos=new Float32Array(FW_N*3),fwVel=new Float32Array(FW_N*3);
     const fwGeo=new THREE.BufferGeometry();fwGeo.setAttribute('position',new THREE.BufferAttribute(fwPos,3));
@@ -13719,7 +13786,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               for(let pi=0;pi<_pn;pi++){const _r1=Math.sin(pi*12.9898)*43758.5453,_f1=_r1-Math.floor(_r1);const _r2=Math.sin(pi*78.233)*12543.21,_f2=_r2-Math.floor(_r2);
                 _pp[pi*3]=0;_pp[pi*3+1]=4.5+_f1*12;_pp[pi*3+2]=(_f2-0.5)*56;}
               const _pg=new THREE.BufferGeometry();_pg.setAttribute('position',new THREE.BufferAttribute(_pp,3));
-              const _pm=new THREE.PointsMaterial({color:0xcfe8ff,size:0.5,transparent:true,opacity:0.85,sizeAttenuation:true,depthWrite:false});
+              const _pm=new THREE.PointsMaterial({color:0xcfe8ff,size:0.5,transparent:true,opacity:0.85,sizeAttenuation:true,depthWrite:false});if(_g1186()){try{const _cv=document.createElement('canvas');_cv.width=_cv.height=32;const _g=_cv.getContext('2d');const _rg=_g.createRadialGradient(16,16,1,16,16,15);_rg.addColorStop(0,'rgba(255,255,255,1)');_rg.addColorStop(0.35,'rgba(255,255,255,0.8)');_rg.addColorStop(1,'rgba(255,255,255,0)');_g.fillStyle=_rg;_g.fillRect(0,0,32,32);_pm.map=new THREE.CanvasTexture(_cv);_pm.size=0.32;}catch(_e){}}/* [giro 1186] le torce dei telefoni: punti di luce tondi, non quadrati bianchi da mezzo metro */
               const _pt=new THREE.Points(_pg,_pm);_pt.visible=false;scene.add(_pt);sr.current._cerPhones429=_pt;}catch(_e){}}
             if(sr.current._cerPhones429){const _pt=sr.current._cerPhones429;_pt.visible=true;_pt.position.set(_cSgn*(AWAY_GOAL_X+3.2),0,0);}
             if(typeof window!=="undefined"&&(_CPM_TEST||_SIT_TEST)){try{window.__CPM_CER425={kind:_ck422,beats:_bs.map(b=>b.k),beatsD:_bs.map(b=>+(b.d||0).toFixed(2)),coach:!!sr.current._cerCoachGrp};}catch(_e){}}/* [7.429.0] +beatsD (durate): la sonda del collaudo deve poter centrare la META' di ogni beat — coi soli nomi scattava alla cieca */
@@ -13734,6 +13801,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           else if(_bk==="present"||_bk==="captain"||_bk==="pass"){_htx=-_cSgn*2.3;_htz=1.4;podiumGrp.visible=true;}/* [7.429.0 collaudo PO «eroe che sprofonda nel palco»] alla consegna si sta ACCANTO al podio (il bersaglio (0,0) lo piantava DENTRO il cilindro); ci si sale solo al sollevamento */
           else if(_bk==="lift"||(_bk==="fest"&&_team23&&!(typeof window!=='undefined'&&window.__CPM_NO_FESTA137))){_htx=0;_htz=0;_onPodium=true;podiumGrp.visible=true;}/* [giro 47 · PO-137] MISURATO nei provini: nella festa di squadra il bersaglio (0,0) senza «sul palco» faceva spingere l'eroe dal solido fino a (1,8;-1,1), DIETRO il palco e dentro le file — sparito con la coppa nella foto finale. Nella festa di squadra resta sul palco. Rosso __CPM_NO_FESTA137 */
           else{_htx=(_ck422==="promo"?CURVA_X*0.7:0);_htz=0;}/* fest: la promozione resta coi tifosi */
+          if(podiumGrp._p1186){try{podiumGrp._p1186.tick(_bk,_ck422,P.ceremony.name,(typeof heroKitCol!=="undefined"&&heroKitCol)||(typeof homeCol!=="undefined"&&homeCol)||null);}catch(_e){}}/* [giro 1186] */
           animOne(hero,_htx,_htz,aDt,ak,_htx,_htz);// muove l'eroe (gambe animate quando cammina)
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&window.__CPM_G434W){try{const W=window.__CPM_G434W;let e=W.__e;if(!e){e=W.__e={casa:_sgnCasa434>0,half:P.half||1,rot:sr.current.stadiumRoot?+sr.current.stadiumRoot.rotation.y.toFixed(3):null,tif:sr.current._tif434,festa:_cSgn,curvaX:+CURVA_X.toFixed(1),beats:[],xMin:1e9,xMax:-1e9,xCurva:null,cam:{propria:0,avversaria:0,tribuna:0},n:0};W.push(e);}if(e.beats[e.beats.length-1]!==_bk)e.beats.push(_bk);const _x=hero.position.x;if(_x<e.xMin)e.xMin=+_x.toFixed(2);if(_x>e.xMax)e.xMax=+_x.toFixed(2);if(sr.current._cerFlags426&&sr.current._cerFlags426.children[0])e.bandiere=+sr.current._cerFlags426.children[0].position.x.toFixed(1);if(sr.current._cerPhones429)e.telefoni=+sr.current._cerPhones429.position.x.toFixed(1);if(_bk==='curva'||_bk==='lap'){if(e.xC0==null)e.xC0=+_x.toFixed(2);e.xCurva=+_x.toFixed(2);}{const _fw=sr.current._fw434||(sr.current._fw434=new THREE.Vector3());camera.getWorldDirection(_fw);const _cx=camera.position.x,_cz=camera.position.z;const _tx=Math.abs(_fw.x)>1e-4?((_fw.x>0?60:-60)-_cx)/_fw.x:1e9,_tz=Math.abs(_fw.z)>1e-4?((_fw.z>0?42:-42)-_cz)/_fw.z:1e9;if(_tx<_tz)e.cam[((_fw.x>0?1:-1)===sr.current._tif434)?'propria':'avversaria']++;else e.cam.tribuna++;e.n++;}}catch(_e434){}}/* [giro 434] testimone solo collaudo: dove stanno i tifosi dell'eroe (tif), dove va la festa (festa, x della curva), quale settore ha davanti la camera nel giro di campo e sotto la curva */
           /* [7.476.0 collaudo PO «entrano nel palco»] IL PODIO E' UN SOLIDO, NON UN DISEGNO SUL PRATO.
@@ -14074,6 +14142,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(!sr.current._ped192){const _pg=new THREE.Group();const _pm=new THREE.MeshLambertMaterial({color:0x1d1a28});
               const _col=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.26,_top-0.06,16),_pm);_col.position.y=(_top-0.06)/2;_pg.add(_col);
               const _tp=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.06,20),_goldMat);_tp.position.y=_top-0.03;_pg.add(_tp);
+              if(_g1186()){_col.material=new THREE.MeshStandardMaterial({color:0x0d0e14,roughness:0.28,metalness:0.35});/* [giro 1186] piedistallo nero lucido con gli anelli d'oro (prima un cilindro grigio) */
+                const _bs1186=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.38,0.08,24),_goldMat);_bs1186.position.y=0.04;_pg.add(_bs1186);
+                const _zc=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.34,0.06,24),_col.material);_zc.position.y=0.11;_pg.add(_zc);
+                [0.34,_top-0.2].forEach(y=>{const _an=new THREE.Mesh(new THREE.CylinderGeometry(0.235,0.235,0.035,24),_goldMat);_an.position.y=y;_pg.add(_an);});
+                const _cp=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.27,0.05,24),_col.material);_cp.position.y=_top-0.085;_pg.add(_cp);}
               scene.add(_pg);sr.current._ped192=_pg;}
             sr.current._ped192.visible=true;sr.current._ped192.position.set(_R.x,0,_R.z);sr.current._ped192._on=_SC;
             const _who=_cap23||hero;let _M=null;const _wA=(glbAvatars||[]).find(a=>a&&a.proc===_who);
@@ -16388,6 +16461,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
       // 3DV-7: scorrimento banner competizione LED (UV offset su RepeatWrapping)
       {const _bs=now*0.000032;compBanner1.material.map.offset.x=_bs;compBanner2.material.map.offset.x=-_bs;}
       heroMark.position.set(hero.position.x,3.0+Math.sin(now*0.004)*0.12,hero.position.z);
+      if(podiumGrp._p1186){const _c1186=!!P.ceremony&&P.ceremony.kind!=="maglia";heroMark.visible=!_c1186;confPts.visible=!_c1186;}/* [giro 1186] in premiazione niente freccia nel cielo e niente quadrati da 70 cm: ci sono i nastrini */
       heroMark.rotation.y+=dt*1.1;
       heroMark.material.opacity=isHL?0.85+Math.sin(now*0.012)*0.15:0.62;
       heroMark.scale.setScalar(isHL?1.0+Math.sin(now*0.012)*0.08:0.9);
