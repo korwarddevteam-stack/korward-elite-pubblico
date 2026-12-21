@@ -66383,6 +66383,106 @@ function _chioma1029(T,g,amp){const rr=n=>{const v=Math.sin(n*12.9898+78.233)*43
 function _g1029t(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029T);}catch(_e){return true;}}
 function _gSF1(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_GSF1);}catch(_e){return true;}}/* [scene fuori partita · pezzo SF1] la rete del centro sportivo */
 function _g1029b(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029B);}catch(_e){return true;}}
+function _g1173(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1173);}catch(_e){return true;}}
+/* [giro 1173 · PO-1399, Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli, devono essere di qualita', credibili e realistici»;
+   coordinatore 16:44 «tieni il costo di ogni scena sotto circa il 15%»] IL BORDO CAMPO DEL CENTRO SPORTIVO. Prima: sedili a scatole piatte
+   rosa dietro un vetro lattiginoso senza telaio, prato a macchie di pixel ingranditi, sacca a palla nera, palazzina a scatola con cinque
+   lastre blu, cielo su una sfera intera. Ora: sedili stampati a guscio (profilo curvo estruso, bordi arrotondati, plastica lucida) su una
+   trave con piantoni, guscio in policarbonato chiaro con profili d'alluminio, fascia del club sul tetto, pavimento in gomma, borracce e
+   asciugamano; prato con fili d'erba veri vicino alla camera nello stesso materiale delle righe del tosaerba; sacca da allenamento con
+   maniglie e bande del club; palazzina con intonaco, finestre, porta a vetri e fascia del club in UNA trama; chiome con trama di foglie.
+   Il costo: materiali Lambert, cielo solo come fascia d'orizzonte sopra il fondo, e alla fine i pezzi fermi a tinta unita diventano UNA
+   maglia coi colori nei vertici (stesso metodo della scuola calcio 1172b). Rosso __CPM_NO_G1173 = la scena di prima. Testimone stato.bordo1173. */
+function _bordo1173(o){const {T,scene,homeHex,prato,chiome}=o;const W={pezzi:0,sedili:0,unite:0,chiamateUnite:0};
+  let q=1173;const rn=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};
+  const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=1;return t;};
+  const L=(col,opz)=>new T.MeshLambertMaterial(Object.assign({color:col},opz||{}));
+  const ag=(m,par)=>{(par||scene).add(m);W.pezzi++;return m;};
+  const bx=(w,h,d,mat,x,y,z,par)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);return ag(m,par);};
+  /* il cielo: fondo pieno (costa zero) e la sfumatura solo nella fascia sull'orizzonte davanti alla camera */
+  scene.background=new T.Color(0x3275ac);
+  {const sg=new T.SphereGeometry(95,12,4,Math.PI,Math.PI,Math.PI*0.4,Math.PI*0.13),p=sg.attributes.position,C=[],c=new T.Color(),st=[[0,0x4f93d6],[0.45,0x93c3ea],[0.78,0xd6e8f3],[1,0xd6e8f3]],a=new T.Color(),b=new T.Color();
+    for(let i=0;i<p.count;i++){const f=(Math.acos(Math.max(-1,Math.min(1,p.getY(i)/95)))-Math.PI*0.4)/(Math.PI*0.13);let j=0;while(j<st.length-2&&f>st[j+1][0])j++;const u=Math.max(0,Math.min(1,(f-st[j][0])/(st[j+1][0]-st[j][0])));a.set(st[j][1]);b.set(st[j+1][1]);c.copy(a).lerp(b,u);C.push(c.r,c.g,c.b);}
+    sg.setAttribute('color',new T.Float32BufferAttribute(C,3));const m=new T.Mesh(sg,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide,depthWrite:false,fog:false}));m.renderOrder=-3;ag(m);}
+  /* il prato: la trama fine dei fili d'erba fa da mappa ripetuta (piastrella di 50 cm), il disegno largo (righe del tosaerba, chiazze morbide) la moltiplica nello stesso materiale */
+  if(prato){const t=tela(512,512,(g,w,h)=>{for(let k=0;k<8;k++){g.fillStyle=k%2?"#3d8a2b":"#4b9b31";g.fillRect(k*64,0,64,h);}
+      for(let i=0;i<70;i++){const x=rn()*w,y=rn()*h,r=18+rn()*55;const s=g.createRadialGradient(x,y,0,x,y,r);const c=rn()<0.5?'38,76,20':'125,170,62';s.addColorStop(0,'rgba('+c+',0.13)');s.addColorStop(1,'rgba('+c+',0)');g.fillStyle=s;g.fillRect(x-r,y-r,2*r,2*r);}
+      const im=g.getImageData(0,0,w,h),d=im.data;for(let i=0;i<d.length;i+=4){const v=(rn()-0.5)*14;d[i]+=v*0.6;d[i+1]+=v;d[i+2]+=v*0.4;}g.putImageData(im,0,0);});
+    t.wrapS=t.wrapT=T.RepeatWrapping;
+    const tf=tela(256,256,(g,w,h)=>{g.fillStyle='#e0e0e0';g.fillRect(0,0,w,h);for(let i=0;i<5600;i++){const x=rn()*w,y=rn()*h,a=-Math.PI/2+(rn()-0.5)*1.6,l=2+rn()*5;g.strokeStyle=rn()<0.55?'rgba(18,52,12,0.4)':'rgba(175,220,110,0.32)';g.lineWidth=0.8+rn()*0.9;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}
+      for(let i=0;i<60;i++){g.fillStyle='rgba(90,70,40,'+(0.08+rn()*0.1)+')';g.beginPath();g.ellipse(rn()*w,rn()*h,1.5+rn()*3,1+rn()*2,rn()*3,0,Math.PI*2);g.fill();}});
+    tf.wrapS=tf.wrapT=T.RepeatWrapping;tf.repeat.set(320,320);
+    const cm=prato.material=new T.MeshLambertMaterial({map:tf});if(typeof _linMat178==='function'){try{_linMat178(cm);}catch(_e){}}t.encoding=T.sRGBEncoding;
+    cm.onBeforeCompile=sh=>{sh.uniforms.macro1173={value:t};sh.fragmentShader='uniform sampler2D macro1173;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n\tdiffuseColor.rgb*=sRGBToLinear(texture2D(macro1173,vUv/32.0)).rgb*1.35;');};cm.needsUpdate=true;}
+  /* le chiome: trama di foglie (nello stesso disegno, nessuna chiamata in piu') */
+  if(chiome){const tF=tela(128,128,(g,w,h)=>{g.fillStyle='#d8d8d8';g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){const v=rn();g.fillStyle=v<0.5?'rgba(20,35,10,'+(0.12+rn()*0.18)+')':'rgba(255,255,230,'+(0.1+rn()*0.15)+')';g.beginPath();g.ellipse(rn()*w,rn()*h,1+rn()*1.6,0.7+rn()*1.1,rn()*3,0,Math.PI*2);g.fill();}});
+    tF.wrapS=tF.wrapT=T.RepeatWrapping;tF.repeat.set(4,4);chiome.material=new T.MeshLambertMaterial({color:0xffffff,map:tF});}
+  /* LA PANCHINA */
+  {const g=new T.Group();g.position.set(1.2,0,-1.9);ag(g);
+    const vetro=L(0xc4d3de,{transparent:true,opacity:0.2,depthWrite:false,side:T.DoubleSide}),alu=L(0xb9bfc6),scuro=L(0x2b2f36);
+    /* il guscio come quelli veri: fianchi pieni col profilo del tetto, tetto curvo che sporge e finisce all'altezza della testa (prima scendeva
+       fino alle ginocchia davanti ai sedili), profili d'alluminio su ogni bordo */
+    const A0=0.75,A1=1.25,cy=0.62,cz=0.05,RR=1.25,yF=cy+RR*Math.sin(A0),zF=cz+RR*Math.cos(A0),yT=cy+RR*Math.sin(A1),zT=cz+RR*Math.cos(A1);
+    const dietro=new T.Mesh(new T.PlaneGeometry(4.2,1.72),vetro);dietro.position.set(0,0.94,-0.55);ag(dietro,g);
+    const tetto=new T.Mesh(new T.CylinderGeometry(RR,RR,4.2,14,1,true,A0,A1-A0),vetro);tetto.rotation.z=Math.PI/2;tetto.position.set(0,cy,cz);ag(tetto,g);
+    const piano=new T.Mesh(new T.PlaneGeometry(4.2,zT+0.55),vetro);piano.rotation.x=-Math.PI/2;piano.position.set(0,yT,(zT-0.55)/2);ag(piano,g);
+    const prof=[[-0.55,0.08],[zF,0.08],[zF,yF]];for(let i=1;i<=6;i++){const a=A0+(A1-A0)*i/6;prof.push([cz+RR*Math.cos(a),cy+RR*Math.sin(a)]);}prof.push([-0.55,yT]);
+    [-2.1,2.1].forEach(x=>{const sg=new T.ShapeGeometry(new T.Shape(prof.map(([z,y])=>new T.Vector2(z,y))));sg.rotateY(-Math.PI/2);sg.translate(x,0,0);ag(new T.Mesh(sg,vetro),g);
+      [[-0.55,1.82],[zF,yF]].forEach(([z,h])=>{const p=new T.Mesh(new T.CylinderGeometry(0.035,0.035,h,8),alu);p.position.set(x,h/2,z);ag(p,g);});
+      const ar=new T.TorusGeometry(RR,0.026,6,10,A1-A0);ar.rotateZ(A0);ar.rotateY(-Math.PI/2);ar.translate(x,cy,cz);ag(new T.Mesh(ar,alu),g);
+      const st=new T.Mesh(new T.CylinderGeometry(0.026,0.026,zT+0.55,6),alu);st.rotation.x=Math.PI/2;st.position.set(x,yT,(zT-0.55)/2);ag(st,g);
+      const bs=new T.Mesh(new T.CylinderGeometry(0.026,0.026,zF+0.55,6),alu);bs.rotation.x=Math.PI/2;bs.position.set(x,0.08,(zF-0.55)/2);ag(bs,g);});
+    const barra=(y,z,r)=>{const c=new T.Mesh(new T.CylinderGeometry(r||0.028,r||0.028,4.24,8),alu);c.rotation.z=Math.PI/2;c.position.set(0,y,z);return ag(c,g);};
+    barra(yF,zF,0.034);barra(yT,-0.55);barra(0.08,-0.55);
+    bx(4.24,0.1,0.05,L(homeHex),0,yF+0.06,zF-0.02,g).rotation.x=-(Math.PI/2-A0);/* la fascia del club sul bordo del tetto */
+    bx(4.12,0.05,1.3,L(0x4a4e54),0,0.025,0.05,g);/* il pavimento in gomma */
+    bx(4.0,0.05,0.06,scuro,0,0.34,-0.22,g);/* la trave dei sedili */
+    /* i sedili stampati a guscio: un profilo curvo (seduta che scende, schienale che sale e si piega) estruso con i bordi arrotondati */
+    const cc=new T.CatmullRomCurve3([[0.23,0.47],[0.19,0.452],[0.08,0.438],[-0.07,0.444],[-0.16,0.472],[-0.205,0.535],[-0.225,0.64],[-0.245,0.78],[-0.258,0.9],[-0.25,0.935]].map(([z,y])=>new T.Vector3(z,y,0)));
+    const C=cc.getPoints(26),sp=0.016,est=[],int=[];for(let i=0;i<C.length;i++){const a=C[Math.max(0,i-1)],b=C[Math.min(C.length-1,i+1)];const tx=b.x-a.x,ty=b.y-a.y,l=Math.hypot(tx,ty)||1,nx=-ty/l,ny=tx/l;est.push(new T.Vector2(C[i].x+nx*sp,C[i].y+ny*sp));int.push(new T.Vector2(C[i].x-nx*sp,C[i].y-ny*sp));}
+    const sh=new T.Shape(est.concat(int.reverse()));const gS=new T.ExtrudeGeometry(sh,{depth:0.4,bevelEnabled:true,bevelThickness:0.02,bevelSize:0.012,bevelSegments:2,steps:1});
+    gS.rotateY(-Math.PI/2);gS.translate(0.2,0,-0.2);
+    const P=[],N=[];for(let i=0;i<6;i++){const x=-1.7+i*0.68,gi=gS.index?gS.toNonIndexed():gS.clone();gi.translate(x,0,0);const p=gi.attributes.position,n=gi.attributes.normal;for(let k=0;k<p.count;k++){P.push(p.getX(k),p.getY(k),p.getZ(k));N.push(n.getX(k),n.getY(k),n.getZ(k));}gi.dispose();
+      const pi=new T.Mesh(new T.CylinderGeometry(0.025,0.03,0.1,8),scuro);pi.position.set(x,0.4,-0.2);ag(pi,g);}
+    gS.dispose();const GS=new T.BufferGeometry();GS.setAttribute('position',new T.Float32BufferAttribute(P,3));GS.setAttribute('normal',new T.Float32BufferAttribute(N,3));
+    ag(new T.Mesh(GS,new T.MeshPhongMaterial({color:homeHex,shininess:22,specular:0x161616})),g);W.sedili=6;/* plastica lucida: il riflesso sul guscio e' cio' che lo fa leggere come sedile */
+    for(let i=0;i<7;i++){const x=-2.04+i*0.68;const p=new T.Mesh(new T.CylinderGeometry(0.03,0.04,0.34,8),scuro);p.position.set(x,0.17,-0.22);ag(p,g);}
+    /* l'asciugamano piegato su un sedile e le borracce sul pavimento */
+    {const a=bx(0.32,0.035,0.24,L(0xf2f2ef),-1.02,0.47,-0.02,g);a.rotation.y=0.12;bx(0.322,0.037,0.04,L(homeHex),-1.02,0.471,0.06,g).rotation.y=0.12;
+}
+    [[-0.3,0.5,homeHex],[-0.19,0.56,0xf2f2f2],[0.62,0.48,homeHex],[1.7,0.54,0xf2f2f2]].forEach(([x,z,c])=>{const b=new T.Mesh(new T.CylinderGeometry(0.036,0.036,0.2,10),L(c));b.position.set(x,0.16,z);ag(b,g);const t=new T.Mesh(new T.CylinderGeometry(0.018,0.026,0.045,8),L(0x22252a));t.position.set(x,0.282,z);ag(t,g);});}
+  /* la sacca da allenamento: corpo a cilindro schiacciato coi fondi tondi, bande del club, maniglie e cerniera */
+  {const g=new T.Group();g.position.set(-1.08,0,-1.15);g.rotation.y=0.45;ag(g);const nero=L(0x1d232c),club=L(homeHex);
+    const c=new T.Mesh(new T.CylinderGeometry(0.17,0.17,0.58,16),nero);c.rotation.z=Math.PI/2;c.scale.set(1,1,0.82);c.position.y=0.15;ag(c,g);
+    [-0.29,0.29].forEach(x=>{const s=new T.Mesh(new T.SphereGeometry(0.17,14,10),nero);s.scale.set(0.22,1,0.82);s.position.set(x,0.15,0);ag(s,g);
+      const bd=new T.Mesh(new T.CylinderGeometry(0.173,0.173,0.05,16),club);bd.rotation.z=Math.PI/2;bd.scale.set(1,1,0.82);bd.position.set(x*0.68,0.15,0);ag(bd,g);});
+    [-0.09,0.09].forEach(x=>{const h=new T.Mesh(new T.TorusGeometry(0.075,0.011,6,12,Math.PI),L(0x2c333d));h.position.set(x,0.3,0);h.rotation.y=Math.PI/2;ag(h,g);});
+    bx(0.5,0.012,0.018,L(0x9aa0a6),0,0.318,0,g);}
+  /* la palazzina del centro sportivo: intonaco, fascia del club, finestre col telaio, porta a vetri, zoccolo; UNA scatola con UNA trama */
+  {const t=tela(512,160,(g,w,h)=>{g.fillStyle='#e7e1d4';g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){g.fillStyle='rgba(120,100,80,'+(rn()*0.07)+')';g.fillRect(rn()*w,rn()*h,2,2);}
+      g.fillStyle=homeHex;g.fillRect(0,h*0.06,w,h*0.07);g.fillStyle='#8c8679';g.fillRect(0,h*0.9,w,h*0.1);
+      for(let i=0;i<7;i++){const x=14+i*70,y=50;if(i===3)continue;g.fillStyle='#f6f6f3';g.fillRect(x-3,y-3,50,48);const s=g.createLinearGradient(x,y,x+44,y+42);s.addColorStop(0,'#7da0bd');s.addColorStop(0.55,'#3a5268');s.addColorStop(1,'#22313f');g.fillStyle=s;g.fillRect(x,y,44,42);g.fillStyle='#f6f6f3';g.fillRect(x+21,y,2,42);g.fillStyle='rgba(255,255,255,0.18)';g.beginPath();g.moveTo(x+4,y+40);g.lineTo(x+14,y);g.lineTo(x+20,y);g.lineTo(x+10,y+40);g.fill();g.fillStyle='#bdb6a8';g.fillRect(x-5,y+45,54,4);}
+      {const x=226,y=48;g.fillStyle='#4a5058';g.fillRect(x-4,y-4,68,100);const s=g.createLinearGradient(x,y,x,y+92);s.addColorStop(0,'#6f8ea8');s.addColorStop(1,'#2b3a48');g.fillStyle=s;g.fillRect(x,y,60,92);g.fillStyle='#4a5058';g.fillRect(x+29,y,3,92);g.fillStyle='#d9d9d6';g.fillRect(x+22,y+44,3,14);g.fillRect(x+36,y+44,3,14);
+        g.fillStyle=homeHex;g.fillRect(x-14,y-18,88,10);}});
+    const mt=L(0xffffff,{map:t});const p=new T.Mesh(new T.BoxGeometry(14,4.2,5),mt);p.position.set(-10,2.1,-16);ag(p);
+    bx(14.3,0.28,5.3,L(0x6b6f74),-10,4.34,-16);bx(14.32,0.1,5.32,L(homeHex),-10,4.17,-16);}
+  /* MATERIALI LEGGERI e GEOMETRIE UNITE: ogni Standard opaco diventa Lambert (stessi colori e trame), poi i pezzi fermi a tinta unita diventano UNA
+     maglia coi colori nei vertici e quelli che dividono una trama (i palloni) un'altra */
+  {const via=[];scene.traverse(m=>{if(!m.isMesh||!m.material||Array.isArray(m.material))return;const s=m.material;if(!s.isMeshStandardMaterial)return;
+      const n=new T.MeshLambertMaterial({color:s.color.clone(),map:s.map||null,transparent:s.transparent,opacity:s.opacity,depthWrite:s.depthWrite,side:s.side});via.push([m,s,n]);});
+    const doppi=new Map();via.forEach(([m,s,n])=>{if(!doppi.has(s))doppi.set(s,n);m.material=doppi.get(s);});
+    scene.updateMatrixWorld(true);const tinta=[],perMat=new Map();
+    scene.traverse(m=>{if(!m.isMesh||m.isSkinnedMesh||(m.isInstancedMesh&&m.material.map)||Array.isArray(m.material)||m.material.transparent||!m.material.isMeshLambertMaterial||m===prato||m.material.vertexColors)return;
+      if(m.material.map){if(!perMat.has(m.material))perMat.set(m.material,[]);perMat.get(m.material).push(m);}else tinta.push(m);});
+    const fondi=(Li,colori)=>{const P=[],N=[],U=[],C=[],c=new T.Color(),mi=new T.Matrix4(),mw=new T.Matrix4();Li.forEach(m=>{const base=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();
+        const K=m.isInstancedMesh?m.count:1;
+        for(let k=0;k<K;k++){const g=base.clone();if(m.isInstancedMesh){m.getMatrixAt(k,mi);mw.multiplyMatrices(m.matrixWorld,mi);g.applyMatrix4(mw);if(colori){if(m.instanceColor)m.getColorAt(k,c);else c.copy(m.material.color);}}else{g.applyMatrix4(m.matrixWorld);if(colori)c.copy(m.material.color);}
+          const p=g.attributes.position,nn=g.attributes.normal,uv=g.attributes.uv;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(nn.getX(i),nn.getY(i),nn.getZ(i));if(colori)C.push(c.r,c.g,c.b);else U.push(uv?uv.getX(i):0,uv?uv.getY(i):0);}g.dispose();}
+        base.dispose();if(m.parent)m.parent.remove(m);W.unite+=K;});
+      const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));if(colori)G.setAttribute('color',new T.Float32BufferAttribute(C,3));else G.setAttribute('uv',new T.Float32BufferAttribute(U,2));return G;};
+    if(tinta.length>1){const m=new T.Mesh(fondi(tinta,true),new T.MeshLambertMaterial({vertexColors:true}));m.frustumCulled=false;scene.add(m);W.chiamateUnite++;}
+    perMat.forEach((Li,mat)=>{if(Li.length<2)return;const m=new T.Mesh(fondi(Li,false),mat);m.frustumCulled=false;scene.add(m);W.chiamateUnite++;});}
+  return W;}
 function BordoCampoStage876({club=null,coachName="mister"}){
   const ref=React.useRef(null);
   React.useEffect(()=>{
@@ -66399,17 +66499,19 @@ function BordoCampoStage876({club=null,coachName="mister"}){
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
     const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=4;return t;};
     const box=(w,h,d,mat,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);return m;};
+    const _v1173=_g1173();let _pr1173=null,_ch1173=null;/* [giro 1173] bordo campo piu' dettagliato e piu' leggero (vedi _bordo1173) */
     /* ── cielo di giorno (come il ritiro) ── */
-    {const t=tela(4,256,(g)=>{const gr=g.createLinearGradient(0,0,0,256);[[0,"#2b78cc"],[0.4,"#86c0ec"],[0.5,"#dcefff"],[1,"#dcefff"]].forEach(s=>gr.addColorStop(s[0],s[1]));g.fillStyle=gr;g.fillRect(0,0,4,256);});
+    if(!_v1173){const t=tela(4,256,(g)=>{const gr=g.createLinearGradient(0,0,0,256);[[0,"#2b78cc"],[0.4,"#86c0ec"],[0.5,"#dcefff"],[1,"#dcefff"]].forEach(s=>gr.addColorStop(s[0],s[1]));g.fillStyle=gr;g.fillRect(0,0,4,256);});
       scene.add(new T.Mesh(new T.SphereGeometry(200,24,16),new T.MeshBasicMaterial({map:t,side:T.BackSide,fog:false,depthWrite:false})));}
     /* ── il prato a strisce e la linea laterale (il giocatore sta in campo, il mister appena fuori, davanti alla panchina) ── */
     {const t=tela(512,512,(g,w,h)=>{for(let k=0;k<8;k++){g.fillStyle=k%2?"#3f8a2c":"#48992f";g.fillRect(k*64,0,64,h);}
         let q=12345;const rn=()=>{q=(q*1103515245+12345)>>>0;return q/4294967296;};for(let i=0;i<4000;i++){g.fillStyle=rn()<0.5?"rgba(24,58,18,0.2)":"rgba(160,210,110,0.14)";g.fillRect(rn()*w,rn()*h,1+rn()*1.5,2+rn()*3);}});
       t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(10,10);
-      const pr=new T.Mesh(new T.PlaneGeometry(160,160),new T.MeshStandardMaterial({map:t,roughness:0.97}));pr.rotation.x=-Math.PI/2;scene.add(pr);scene.userData.omb1029=_ombre1029(scene,[pr]);/* [giro 1029 PO-1219] ombre di contatto */
+      const pr=new T.Mesh(new T.PlaneGeometry(160,160),new T.MeshStandardMaterial({map:t,roughness:0.97}));pr.rotation.x=-Math.PI/2;scene.add(pr);_pr1173=pr;scene.userData.omb1029=_ombre1029(scene,[pr]);/* [giro 1029 PO-1219] ombre di contatto */
       const linea=new T.Mesh(new T.PlaneGeometry(80,0.12),new T.MeshStandardMaterial({color:0xf2f6f8,roughness:0.9}));linea.rotation.x=-Math.PI/2;linea.position.set(0,0.006,0.75);scene.add(linea);stato.campo=true;}
     /* ── la panchina: guscio trasparente, tetto curvo, sedili nel colore del club ── */
-    {const g=new T.Group();g.position.set(1.2,0,-1.9);scene.add(g);
+    if(_v1173)stato.panchina=true;/* [giro 1173] la panchina nuova la costruisce _bordo1173 */
+    else{const g=new T.Group();g.position.set(1.2,0,-1.9);scene.add(g);
       const vetro=new T.MeshStandardMaterial({color:0x9fb4c4,roughness:0.15,metalness:0.1,transparent:true,opacity:0.38,depthWrite:false});
       const telaio=new T.MeshStandardMaterial({color:0x2b2f36,roughness:0.5,metalness:0.5});
       const dietro=new T.Mesh(new T.BoxGeometry(4.2,1.7,0.04),vetro);dietro.position.set(0,0.95,-0.55);g.add(dietro);
@@ -66447,20 +66549,21 @@ function BordoCampoStage876({club=null,coachName="mister"}){
           P.set(x,(yc-0.2)/2,z);S.set(1,yc-0.2,1);M4.compose(P,Q.set(0,0,0,1),S);tronchi.setMatrixAt(i,M4);
           for(let k=0;k<3;k++){const a=rr(i*7+k)*6.283,d=k?r*0.45:0;P.set(x+Math.cos(a)*d,yc+(k?-r*0.15+rr(i*11+k)*r*0.35:r*0.15),z+Math.sin(a)*d*0.6);
             const sc=r*(k?0.72:0.9);S.set(sc,sc*(1.05+rr(i*5+k)*0.2),sc);E.set(0,rr(i*3+k)*6.283,0);M4.compose(P,Q.setFromEuler(E),S);chiome.setMatrixAt(ci,M4);chiome.setColorAt(ci,CV[(i+k)%3]);ci++;}}
-        chiome.instanceMatrix.needsUpdate=true;if(chiome.instanceColor)chiome.instanceColor.needsUpdate=true;tronchi.instanceMatrix.needsUpdate=true;chiome.frustumCulled=false;tronchi.frustumCulled=false;/* r128: l'istanza non ha sfera propria, si taglierebbe sulla sfera della forma all'origine */scene.add(chiome);scene.add(tronchi);
+        chiome.instanceMatrix.needsUpdate=true;if(chiome.instanceColor)chiome.instanceColor.needsUpdate=true;tronchi.instanceMatrix.needsUpdate=true;chiome.frustumCulled=false;tronchi.frustumCulled=false;/* r128: l'istanza non ha sfera propria, si taglierebbe sulla sfera della forma all'origine */scene.add(chiome);scene.add(tronchi);_ch1173=chiome;
         try{window.__CPM_BC1029={alberi:14,ciuffi:ci};}catch(_e){}void verde;}
       else for(let i=0;i<14;i++){const x=-26+i*4+((i*37)%5)*0.4,z=-11-((i*53)%4),h=4+((i*29)%3);const tr=new T.Mesh(new T.CylinderGeometry(0.15,0.2,1.6,6),tronco);tr.position.set(x,0.8,z);scene.add(tr);
         const ch=new T.Mesh(new T.SphereGeometry(1.6+((i*17)%3)*0.3,10,8),verde);ch.position.set(x,1.6+h*0.45,z);ch.scale.y=1.25;scene.add(ch);}
-      const pal=box(14,4.2,5,new T.MeshStandardMaterial({color:0xe6e1d6,roughness:0.9}),-10,2.1,-16);
+      if(!_v1173){const pal=box(14,4.2,5,new T.MeshStandardMaterial({color:0xe6e1d6,roughness:0.9}),-10,2.1,-16);
       box(14.2,0.3,5.2,new T.MeshStandardMaterial({color:homeHex,roughness:0.7}),-10,4.3,-16);
-      const fin=new T.MeshStandardMaterial({color:0x6c8aa3,roughness:0.2,metalness:0.3});for(let i=0;i<5;i++)box(1.6,1.1,0.05,fin,-15.5+i*2.75,2.6,-13.47);void pal;}
+      const fin=new T.MeshStandardMaterial({color:0x6c8aa3,roughness:0.2,metalness:0.3});for(let i=0;i<5;i++)box(1.6,1.1,0.05,fin,-15.5+i*2.75,2.6,-13.47);void pal;}}
     /* ── materiale d'allenamento: coni, palloni, una sacca ── */
     {const cono=new T.MeshStandardMaterial({color:0xf97316,roughness:0.6});
       [[-2.6,1.6],[-3.4,0.6],[-1.8,3.2],[-4.4,2.4],[3.4,2.6],[4.6,1.2]].forEach(([x,z])=>{const c=new T.Mesh(new T.ConeGeometry(0.11,0.24,12),cono);c.position.set(x,0.12,z);scene.add(c);});
       const pt=tela(64,32,(g)=>{g.fillStyle="#f4f4f4";g.fillRect(0,0,64,32);g.fillStyle="#1d1d1d";[[10,8],[32,16],[52,8],[22,26],[44,26]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,4.5,0,Math.PI*2);g.fill();});});
       const pm=new T.MeshStandardMaterial({map:pt,roughness:0.5});
       [[-1.3,0.2],[-0.9,-0.5],[2.9,0.9],[-2.2,-0.9]].forEach(([x,z])=>{const b=new T.Mesh(new T.SphereGeometry(0.11,16,12),pm);b.position.set(x,0.11,z);scene.add(b);});
-      const sac=new T.Mesh(new T.SphereGeometry(0.32,12,10),new T.MeshStandardMaterial({color:0x1f2937,roughness:0.9}));sac.scale.set(1,0.7,1);sac.position.set(-1.6,0.22,-0.9);scene.add(sac);}
+      if(!_v1173){const sac=new T.Mesh(new T.SphereGeometry(0.32,12,10),new T.MeshStandardMaterial({color:0x1f2937,roughness:0.9}));sac.scale.set(1,0.7,1);sac.position.set(-1.6,0.22,-0.9);scene.add(sac);}}
+    if(_v1173){try{stato.bordo1173=_bordo1173({T,scene,homeHex,prato:_pr1173,chiome:_ch1173});}catch(_e){try{console.warn('[CPM-1173]',_e&&_e.message);}catch(_ee){}}}
     /* ── luci: le stesse del campo del ritiro di giorno (giro 489: cielo, sole, pannello dal lato della camera) ── */
     scene.add(new T.HemisphereLight(0xd8ecff,0x4f8038,0.85));
     {const s1=new T.DirectionalLight(0xfff3dc,0.95);s1.position.set(18,38,26);scene.add(s1);const f=new T.DirectionalLight(0xffffff,0.75);f.position.set(2,7,30);scene.add(f);}
