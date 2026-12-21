@@ -83,6 +83,7 @@ const atteso = { wide: 'fuori', post: 'palo', blocked: 'murato', saved: 'parata'
 const sprechi = righe.filter(r => /^(wide|post|blocked)$/.test(r.m298));
 const RIEP = { motore: es, riquadro: sp, scena: tab, provocati: out.reduce((a, o) => a + (o.P || 0), 0), sprechiInScena: sprechi.length, sprechiVisti: sprechi.filter(r => r.v === atteso[r.m298]).length,
   perEsito: Object.fromEntries(['wide', 'post', 'blocked'].map(e => [e, { n: righe.filter(r => r.m298 === e).length, visti: righe.filter(r => r.m298 === e && r.v === atteso[e]).length }])),
-  nessunEsito: righe.filter(r => r.m298 === '(nessuno)').length, tiriInScena: righe.length };
+  nessunEsito: righe.filter(r => r.m298 === '(nessuno)').length, tiriInScena: righe.length,
+  oltreFondo: { n: righe.filter(r => r.m298 === 'wide').length, oltre: righe.filter(r => r.m298 === 'wide' && r.maxX >= 48.6).length }/* [giro 1126] tiri fuori del compagno col pallone oltre la linea di fondo (_GLX 48,6) */ };
 console.log('SCENA (esito ricevuto -> mostrato) ' + JSON.stringify(tab));
 console.log('RIEPILOGO ' + JSON.stringify(RIEP));
