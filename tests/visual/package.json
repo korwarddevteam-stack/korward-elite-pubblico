@@ -1277,6 +1277,7 @@
     "cronaca-nomi-190": "node cronaca-nomi-190.mjs",
     "rosa-angoli-299": "node rosa-angoli-299.mjs",
     "ritocchi-302": "node ritocchi-302.mjs",
+    "attesa-1175a": "node attesa-1175.mjs && ! node attesa-1175.mjs --rosso",
     "rosa-angoli-299-censimento": "CPM_CENSIMENTO=1 node rosa-angoli-299.mjs",
     "mappa-unica": "node mappa-unica-308.mjs",
     "difetti-373": "node difetti-373.mjs && (CPM_ROSSO373=1 node difetti-373.mjs; test $? -eq 1)",
