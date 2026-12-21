@@ -312,6 +312,14 @@ sulla gradinata piu' alta). stadi-071 e stadi-70 verdi. Foto `angoli-chiusi-prim
 - **Foto.** `pioggia-prima-dopo.jpg` (412 px, corpi accesi, notte).
 - **Resta.** Prato bagnato senza riflesso dei riflettori e nebbia poco visibile: prossimi candidati.
 
+## Pezzo 22 — il prato bagnato specchia i riflettori
+
+- **Difetto.** Sotto la pioggia il prato era solo più scuro (×0,80): l'erba è Lambert, senza riflesso, e il bagnato non si leggeva. In TV un campo bagnato di sera specchia i riflettori in strisce lucide.
+- **Correzione (src/12, rosso `__CPM_NO_G2112U`).** Con pioggia o temporale c'è un velo additivo sul prato (`bagnato2112`, y 0,02, sotto le righe). Per ogni testata di riflettore (`faro492`, al più 8) disegna una striscia di riflesso stretta di lato e lunga in profondità, spezzata a chiazze dove ristagna l'acqua, che nasce oltre 14-34 u dalla camera, più una lucentezza di taglio debole. Di giorno disegna solo la lucentezza col colore del cielo. Un piano, una chiamata di disegno, nessuna trama.
+- **Misura.** Guardiano `bagnato-2112`: stessa camera, render con e senza velo, 4 camere di notte con pioggia. Il 99,9° percentile della differenza va da 8,7 a 154,3 (soglia: almeno una camera ≥ 25), la media resta fra 1,6 e 4,4 (soglia ≤ 6 in ogni camera: niente foschia). Notte asciutta: nessun velo. Il rosso esce 1. Render mediano a 7,4 ms con pioggia e velo, contro 7,8-8,4 senza: costo non misurabile.
+- **Taratura scartata.** Lobo largo e Fresnel 0,16: il campo diventava una foschia chiara. Lobo medio: aloni verdi vicino alla camera, che sembravano nebbia.
+- **Foto.** `bagnato-prima-dopo.jpg`.
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
