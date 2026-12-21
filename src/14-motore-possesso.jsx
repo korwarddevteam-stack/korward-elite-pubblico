@@ -452,7 +452,7 @@ function creaMotorePossesso(cfg){
      verita': qui il voto si costruisce SOLO da cio' che il giocatore ha fatto, perche' ogni evento del motore
      porta gia' il suo autore (`e.chi.i`). Il conto e' incrementale — un tick, un evento, nessuna passata sui
      ventimila eventi della partita. */
-  const _PAG0=()=>({g228:0,g228ok:0,r228:0,passaggi:0,passOk:0,ricezioni:0,tiri:0,inPorta:0,gol:0,assist:0,contrasti:0,intercetti:0,spazzate:0,parate:0,falli:0,amm:0,esp:0,subiti:0,tocchi:0,sprechi:0});
+  const _PAG0=()=>({g228:0,g228ok:0,r228:0,passaggi:0,passOk:0,ricezioni:0,tiri:0,inPorta:0,gol:0,assist:0,contrasti:0,intercetti:0,spazzate:0,parate:0,falli:0,amm:0,esp:0,subiti:0,tocchi:0,sprechi:0,filtranti:0});
   S.pag={};
   const _pag=(i)=>{if(i==null||i<0||i>=g.length)return null;if(!S.pag[i])S.pag[i]=_PAG0();return S.pag[i];};
   const _XG914=(e)=>{const z=e.zona||'fuori';const b=z==='areaPiccola'?0.34:z==='area'?0.14:z==='limite'?0.06:0.03;const pr=typeof e.press==='number'?e.press:4;return Math.min(0.9,b*(pr<2?1.35:pr<4?1.0:0.72));};
@@ -496,7 +496,7 @@ function creaMotorePossesso(cfg){
     const P=_pag(_aut);
     if(P){P.tocchi++;
       switch(e.t){
-        case 'passaggio': P.passaggi++;if(!e.fuori)P.passOk++;if(e.circ228){P.g228++;if(!e.fuori)P.g228ok++;}break;
+        case 'passaggio': P.passaggi++;if(!e.fuori)P.passOk++;if(e.circ228){P.g228++;if(!e.fuori)P.g228ok++;}if(e.chiave415)P.filtranti++;/* [giro 1138 PO-415] il filtrante che mette un compagno davanti alla porta */break;
         case 'cross': P.passaggi++;P.passOk++;break;
         case 'tiro': P.tiri++;if(e.esito==='goal'||e.esito==='saved')P.inPorta++;break;
         case 'gol': P.gol++;break;
@@ -1811,11 +1811,15 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
       v+=_vt16?Math.max(-0.8,Math.min(0.6,_pa16))+Math.min(0.3,_ri16):_pa16+_ri16;
       v+=(_vt16?Math.min(0.6,_di16):_di16)+q.spazzate*0.04;}
       v-=q.falli*0.08+q.amm*0.25+q.esp*1.40;if(_vt16)v-=(q.sprechi|0)*0.5;/* [7.999.17] «gol clamorosamente sprecato»: prima valeva quanto un tiro fuori (-0,04) */
+      /* [giro 1138 · PO-415, scelta PO 21/12 «Sì, falla»] IL PASSAGGIO CHE CONTA. Un filtrante riuscito che mette un compagno davanti
+         alla porta vale +0,20 sul voto di chi l'ha dato (tetto +0,40) anche se il compagno poi sbaglia: l'assist vero ha gia' il suo
+         peso e non si somma (il filtrante e' marcato solo quando il compagno non segna). Rosso __CPM_NO_G415. */
+      if(!(typeof window!=='undefined'&&window&&window.__CPM_NO_G415))v+=Math.min(0.4,0.2*(q.filtranti|0));
       v=Math.max(4,Math.min((_v29&&(q.gol|0)>=4)?10:9.5,Math.round(v*10)/10));
       out.push({i:i,team:p.team,gk:!!p.gk,eroe:!!p.eroe,rl:p.rl||"",rep:r,nome:p.name||"",voto:v,
         gol:q.gol,assist:q.assist,tiri:q.tiri,inPorta:q.inPorta,passaggi:q.passaggi,passOk:q.passOk,
         ricezioni:q.ricezioni,contrasti:q.contrasti,intercetti:q.intercetti,spazzate:q.spazzate,parate:q.parate,
-        falli:q.falli,amm:q.amm,esp:q.esp,subiti:q.subiti,tocchi:q.tocchi});}
+        falli:q.falli,amm:q.amm,esp:q.esp,subiti:q.subiti,tocchi:q.tocchi,filtranti:q.filtranti|0});}
     return out;};
   /* [23/09 POC — B2: IL BRAIN RISOLVE LA SCELTA DELL'EROE. Direttiva PO «il brain deve essere il motore unico» + carta bianca
      sulle situazioni.] Prima l'esito della scena lo tirava un dado a parte in LiveMatch (seme dal testo della scheda) e il motore
@@ -1895,7 +1899,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
       const _sp298=(d.spreca298&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_ASSIST298))?String(d.spreca298):null;
       const Rs=_sp298?(R0||(()=>{const w=piuVicino(H.x,H.y,H.team,{noGk:true,escl:HERO});return w&&w.p?w.p:null;})()):null;
       if(_sp298&&Rs){
-        E(_crx218?'cross':'passaggio',{da:chi(H),a:chi(Rs),kind:'corto',from:da(H),to:da(Rs),fuori:false});
+        E(_crx218?'cross':'passaggio',{da:chi(H),a:chi(Rs),kind:'corto',from:da(H),to:da(Rs),fuori:false,chiave415:!!d.filtr415&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G415)});
         const es=_sp298==='wide'?'fuori':_sp298;const to=es==='blocked'?null:porta(es);
         if(K&&es!=='blocked'&&es!=='saved'&&to&&Math.abs(to.y-50)<=12)E('tuffo',{gk:chi(K)});
         E('tiro',{chi:chi(Rs),from:da(Rs),intent:_crx218?'header':null,to,esito:es});

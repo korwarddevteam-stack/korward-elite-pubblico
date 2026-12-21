@@ -706,6 +706,7 @@
     "trofeo-376": "node trofeo-376.mjs",
     "trofeo-oro": "node trofeo-oro.mjs",
     "premio-sorpresa-388": "node premio-sorpresa-388.mjs",
+    "filtrante-415": "node filtrante-415.mjs",
     "voto-79": "node voto-79.mjs",
     "livello-79": "node livello-79.mjs",
     "quota-190-vivo": "node quota-190-vivo.mjs",
