@@ -13754,7 +13754,31 @@ const getThisWeekMatchday=()=>{
                 })()}
               </Card></Fisarmonica></>
             )}
-            {(_uff13&&tab==="ufficio")?((player.proStatus||"u18")==="u18"?<Card style={{padding:"20px",textAlign:"center",fontSize:FS.small,color:TH.muted}}>L'ufficio si apre col primo contratto da professionista: qui gestirai patrimonio, staff privato e investimenti.</Card>:null):!player.hasAgent?(
+            {(_uff13&&tab==="ufficio")?((player.proStatus||"u18")==="u18"?(_g1134()?(()=>{/* [giro 1134 · PO-386] in Primavera l'Ufficio non e' una scheda vuota: classifica giovanile, compagni, primi traguardi. Rosso __CPM_NO_G1134 = la riga di prima. */
+              const _cl=player.club||{};const _st=[...(player.standings||[])].sort((a,b)=>(b.pts-a.pts)||((b.gd||0)-(a.gd||0))||((b.gf||0)-(a.gf||0)));const _ix=_st.findIndex(t=>t&&(t.id===_cl.id));const _me=_ix>=0?_st[_ix]:null;
+              const _tm=(player.teammates||[]).filter(t=>t&&t.name).slice(0,4);const _tg=player.totalGoals||0,_ta=player.totalAssists||0,_tp=player.totalMatches||0;
+              const _trag=[{k:"pres1",e:"🎽",t:"Prima presenza",ok:_tp>=1},{k:"gol1",e:"⚽",t:"Primo gol",ok:_tg>=1},{k:"ass1",e:"🎯",t:"Primo assist",ok:_ta>=1},{k:"pres10",e:"📅",t:"10 presenze",ok:_tp>=10,sub:Math.min(_tp,10)+"/10"},{k:"gol5",e:"🔥",t:"5 gol in Primavera",ok:_tg>=5,sub:Math.min(_tg,5)+"/5"}];
+              return(<div data-cpm="ufficio-primavera-1134" style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
+                <Card style={{padding:"12px 14px"}}>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>Classifica Primavera</div>
+                  {_me?<div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:10}}>
+                    <div style={{fontSize:FS.title,fontWeight:FW.bold,color:TH.text}}>{_ix+1}° <span style={{fontSize:FS.small,color:TH.muted,fontWeight:FW.medium}}>su {_st.length}</span></div>
+                    <div className="cpm-num" style={{fontSize:FS.small,color:TH.muted}}>{_me.pts} pt · {_me.wins}V {_me.draws}N {_me.losses}P · gol {_me.gf}-{_me.ga}</div>
+                  </div>:<div style={{fontSize:FS.small,color:TH.muted}}>La classifica parte con la prima giornata.</div>}
+                </Card>
+                <Card style={{padding:"12px 14px"}}>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>I tuoi primi traguardi</div>
+                  {_trag.map((x,i)=><div key={x.k} style={{display:"flex",alignItems:"center",gap:10,padding:"6px 0",borderTop:i>0?"1px solid "+TH.cardBorder:"none",opacity:x.ok?1:0.62}}>
+                    <span style={{fontSize:FS.bodyLg}}>{x.e}</span><span style={{flex:1,fontSize:FS.small,color:TH.text,fontWeight:x.ok?FW.bold:FW.medium}}>{x.t}</span>
+                    <span className="cpm-num" style={{fontSize:FS.caption,color:x.ok?TH.txGreen:TH.muted}}>{x.ok?"✓ fatto":(x.sub||"da fare")}</span></div>)}
+                </Card>
+                {_tm.length>0&&<Card style={{padding:"12px 14px"}}>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>I tuoi compagni</div>
+                  {_tm.map((t,i)=><div key={t.name} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,padding:"6px 0",borderTop:i>0?"1px solid "+TH.cardBorder:"none"}}>
+                    <span style={{fontSize:FS.small,color:TH.text,fontWeight:FW.bold}}>{t.name}</span><span style={{fontSize:FS.caption,color:TH.muted}}>{((TEAMMATE_ARCHETYPES.find(a=>a.id===t.archetype)||{}).name)||"Compagno"}{t.bond!=null?" · legame "+t.bond+"%":""}</span></div>)}
+                </Card>}
+                <div style={{fontSize:FS.caption,color:TH.faint,textAlign:"center",lineHeight:1.4,padding:"2px 8px"}}>L'ufficio completo (patrimonio, staff privato, investimenti) si apre col primo contratto da professionista.</div>
+              </div>);})():<Card style={{padding:"20px",textAlign:"center",fontSize:FS.small,color:TH.muted}}>L'ufficio si apre col primo contratto da professionista: qui gestirai patrimonio, staff privato e investimenti.</Card>):null):!player.hasAgent?(
               <Card style={{padding:"20px",textAlign:"center"}}>
                 <div style={{marginBottom:8,display:"flex",justifyContent:"center",opacity:0.9}}><Figurina tipo="procuratore" chiave="procuratore-libero" larg={40}/></div>
                 <div style={{fontSize:FS.body,fontWeight:900,color:TH.text,marginBottom:6}}>Nessun procuratore</div>

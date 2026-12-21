@@ -287,6 +287,7 @@ const _scorri341=(h)=>_g341()?{}:{maxHeight:h,overflowY:"auto",WebkitOverflowScr
 /* [giro 260 · decisioni PO 17/11 B C D] interruttore del giro: rosso window.__CPM_NO_G260 = come prima (Sostieni anche nell'app, titolo
    grande nel contenuto di Stagione/Agente/Ufficio, «Under 18»/«U18» a schermo). */
 const _g260=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G260);
+const _g1134=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1134);/* [giro 1134 · PO-386] Ufficio in Primavera con contenuti */
 function livelloTesto235(){try{const v=localStorage.getItem('cpm-testo-grande');if(v==='15')return _g235()?15:30;if(v==='1'||v==='30')return 30;return 0;}catch(_e){return 0;}}
 function testoGrande234(){return livelloTesto235()>0;}
 /* [giro 909 PO-574] RIDUCI SCOSSA E LAMPI IN PARTITA: preferenza del DISPOSITIVO (localStorage cpm-riduci-scossa, non il salvataggio:
