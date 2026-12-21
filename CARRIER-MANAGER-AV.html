@@ -31853,7 +31853,28 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(!_F.on){refMesh.position.x=_vp.x+_ox*11;refMesh.position.z=_vp.z+_oz*11;_F.on=true;}
           _F.t+=aDt;let _dxF=_gx-refMesh.position.x,_dzF=_gz-refMesh.position.z;const _dlF=Math.hypot(_dxF,_dzF),_mxF=7*aDt;if(_dlF>_mxF){_dxF*=_mxF/_dlF;_dzF*=_mxF/_dlF;}
           refMesh.position.x+=_dxF;refMesh.position.z+=_dzF;if(_F.ta<0&&_dlF<0.5)_F.ta=_F.t;}
-        else if(isHL){sr.current._fis2112=null;refMesh.position.x+=(-90-refMesh.position.x)*Math.min(aDt*10,1);}
+        else if(isHL){sr.current._fis2112=null;
+          /* [giro hl2112, pezzo 25 · Antonio 21/12 «dettagli di qualita', credibili e realistici»] L'ARBITRO C'E' SUI CALCI PIAZZATI. MISURATO
+             (__CPM_VOLA366, punizione gi13, 412 px): in ogni highlight senza fallo l'arbitro stava a x -90, fuori dallo stadio (regola 3DV-10
+             «non bloccare l'azione»); su punizione, rigore e corner la scena era senza arbitro. Ora sui calci piazzati d'attacco ha il posto
+             vero, lontano dalla traiettoria: punizione = di lato alla barriera (8,5 u verso la porta, 5 u fuori dalla linea pallone-porta,
+             dal lato della linea laterale); rigore = fra dischetto e limite, 7 u di lato; corner = sul limite dell'area dal lato opposto
+             alla bandierina. Entra col taglio di scena (scatto se e' lontano), poi passo d'uomo. Nelle altre scene resta fuori come prima.
+             Rosso __CPM_NO_G2112X. */
+          let _ax=null,_az=0,_at='';
+          if(!P.hlDef&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112X)){const _ss=P.stagedSpot&&P.stagedSpot.current;
+            if(P.hlType==="penalty"||P.hlSetPiece==="penalty"||P.hlPattern==="PENALTY"){_ax=35.5;_az=7;_at='rigore';}
+            else if(_ss&&_ss.at==="corner"){_ax=31;_az=(_ss.y<50?1:-1)*15;_at='angolo';}
+            else if(P.hlType==="freekick"||P.hlSetPiece==="freekick"){let _A=sr.current._arb2112;
+              if(!_A||_A.k!==P.hlSitKey||!isResult){const _bx=ball.position.x,_bz=ball.position.z;let ux=48.6-_bx,uz=-_bz;const ul=Math.hypot(ux,uz)||1;ux/=ul;uz/=ul;
+                let nx=-uz,nz=ux;const _sg=(Math.abs(_bz)<0.5?1:Math.sign(_bz))*(nz>=0?1:-1);nx*=_sg;nz*=_sg;
+                _A=sr.current._arb2112={k:P.hlSitKey,x:_bx+ux*6.5+nx*5,z:_bz+uz*6.5+nz*5};}
+              _ax=Math.min(_A.x,44);_az=clamp(_A.z,-30,30);_at='punizione';}}
+          if(_ax!=null){let _dxA=_ax-refMesh.position.x,_dzA=_az-refMesh.position.z;const _dlA=Math.hypot(_dxA,_dzA);
+            if(_dlA>25){refMesh.position.x=_ax;refMesh.position.z=_az;}
+            else{const _mxA=6*aDt;if(_dlA>_mxA){_dxA*=_mxA/_dlA;_dzA*=_mxA/_dlA;}refMesh.position.x+=_dxA;refMesh.position.z+=_dzA;}
+            if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{window.__CPM_ARB2112={tipo:_at,tx:+_ax.toFixed(2),tz:+_az.toFixed(2),x:+refMesh.position.x.toFixed(2),z:+refMesh.position.z.toFixed(2),bx:+ball.position.x.toFixed(2),bz:+ball.position.z.toFixed(2)};}catch(_e){}}}
+          else refMesh.position.x+=(-90-refMesh.position.x)*Math.min(aDt*10,1);}
         else{
           /* [7.303.0 collaudo PO «l'arbitro durante la cronaca è una scheggia impazzita, riduci i movimenti»]
              il lato su cui si teneva era `bz>=0?1:-1`: bastava che il pallone sfiorasse la mediana perché il
@@ -52224,6 +52245,13 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     const isMid=["CC","CEN","MED","MID","TC","Centrocampista","Mediano","Trequartista"].includes(pos);
     const iv=setInterval(()=>{
       setPPos(p=>{
+        /* [giro hl2112, pezzo 26 · Antonio 21/12 «credibili e realistici»] IL RIGORE SI BATTE DAL DISCHETTO. MISURATO (__CPM_PPOS, rigore
+           gi5/gi58, 412 px): la scena metteva l'eroe sul dischetto (89,51) ma un passo di questo inseguimento del gioco fluido, gia' in coda
+           prima che React rendesse la fase della scena, lo riportava sulla linea del reparto con il tetto della difesa: eroe e pallone a
+           (82, 53,5), cioe' sul limite dell'area, a 16 m dalla porta, sotto la scritta «Rigore! Sul dischetto». Stesso rischio per ogni
+           piazzato messo in scena dal battito. Ora, se la scena ha gia' messo in posizione l'eroe (stagedRef45, regola 7.999.45), questo
+           passo non lo riscrive. Rosso __CPM_NO_G2112Y. */
+        if(stagedRef45.current&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112Y))return p;
         const dt=driftTargetsRef.current;
         let nx,ny;
         if(dt){

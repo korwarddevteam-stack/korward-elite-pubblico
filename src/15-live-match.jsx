@@ -10694,6 +10694,13 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     const isMid=["CC","CEN","MED","MID","TC","Centrocampista","Mediano","Trequartista"].includes(pos);
     const iv=setInterval(()=>{
       setPPos(p=>{
+        /* [giro hl2112, pezzo 26 · Antonio 21/12 «credibili e realistici»] IL RIGORE SI BATTE DAL DISCHETTO. MISURATO (__CPM_PPOS, rigore
+           gi5/gi58, 412 px): la scena metteva l'eroe sul dischetto (89,51) ma un passo di questo inseguimento del gioco fluido, gia' in coda
+           prima che React rendesse la fase della scena, lo riportava sulla linea del reparto con il tetto della difesa: eroe e pallone a
+           (82, 53,5), cioe' sul limite dell'area, a 16 m dalla porta, sotto la scritta «Rigore! Sul dischetto». Stesso rischio per ogni
+           piazzato messo in scena dal battito. Ora, se la scena ha gia' messo in posizione l'eroe (stagedRef45, regola 7.999.45), questo
+           passo non lo riscrive. Rosso __CPM_NO_G2112Y. */
+        if(stagedRef45.current&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112Y))return p;
         const dt=driftTargetsRef.current;
         let nx,ny;
         if(dt){
