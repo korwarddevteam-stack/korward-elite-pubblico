@@ -25,8 +25,8 @@ export function serverGzip(root = ROOT) { return new Promise(res => { const s = 
     if (GZ.has(ext) && /gzip/.test(req.headers['accept-encoding'] || '')) { const k = fp + ':' + d.length; d = gzCache[k] || (gzCache[k] = zlib.gzipSync(d)); h['content-encoding'] = 'gzip'; }
     h['content-length'] = d.length; rs.writeHead(200, h); rs.end(d); }); }); s.listen(0, () => res(s)); }); }
 
-export async function misura({ percorso = PERCORSO, rete = RETE, ozio = OZIO, flags = FLAGS, file = FILE, fino = 'partita' } = {}) {
-  const srv = await serverGzip(); const port = srv.address().port; const browser = await launchBrowser();
+export async function misura({ percorso = PERCORSO, rete = RETE, ozio = OZIO, flags = FLAGS, file = FILE, fino = 'partita', root } = {}) {
+  const srv = await serverGzip(root);/* [giro 1130] root: la cartella servita (default il repo; avvio-233 (1) serve dist-web, cio' che il sito pubblica) */ const port = srv.address().port; const browser = await launchBrowser();
   const ctx = await browser.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
   const pg = await ctx.newPage(); await installCdnRoutes(pg);
   const cdp = await ctx.newCDPSession(pg); await cdp.send('Network.enable');
