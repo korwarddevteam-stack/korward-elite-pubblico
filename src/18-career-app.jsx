@@ -746,6 +746,17 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     if(nato)setTimeout(()=>notify(`🌍 Girone di qualificazione ${x.tipo==="Mondiale"?"al Mondiale":"all'Europeo"}: ${x.squadre.slice(1).join(", ")}. Passano le prime due.`,TH.accent),900);
     if(chiuso&&x.esito)setTimeout(()=>notify(x.esito.q?`🌍 ${x.nation} qualificata ${x.tipo==="Mondiale"?"al Mondiale":"all'Europeo"}!`:`😔 ${x.nation} fuori: ${x.esito.pos}ª nel girone.`,x.esito.q?TH.success:TH.danger),900);
   }catch(_e){}},[player]);// eslint-disable-line
+  /* [PO-441] TRAGUARDI IN NAZIONALE: un controllo solo, a ogni cambio del giocatore (da qualunque percorso; la migrazione al montaggio riscrive lo stato, quindi non basta guardare presenze e gol). */
+  useEffect(()=>{try{
+    const r=nuoviTraguardi441(player);if(!r)return;
+    const s=player.season||1,w=player.week||1,prev=player.trag441||null;
+    const add=r.nuovi.map(t=>({id:t.id,s,w,caps:player.nationalCaps|0,gol:player.nationalGoals|0}));
+    const grandi=r.silenzio?[]:r.nuovi.filter(t=>t.grande);const g=grandi[grandi.length-1]||null;
+    setPlayer(p=>{if((p.trag441||null)!==prev)return p;
+      const dia=grandi.map(t=>({season:s,week:w,type:"trag441",e:t.e,headline:t.t,body:`${p.nationalCaps|0} presenze · ${p.nationalGoals|0} gol con la Nazionale`,color:TH.success}));
+      return{...p,trag441:[...(p.trag441||[]),...add],...(g?{trag441Nuovo:g.id}:{}),...(dia.length?{diary:capDiary([...(p.diary||[]),...dia]),log:[...grandi.map(t=>`${t.e} Nazionale: ${t.t}.`),...(p.log||[])].slice(0,60)}:{})};});
+    if(g)setTimeout(()=>notify(`${g.e} ${g.t}!`,TH.success),800);
+  }catch(_e){}},[player]);// eslint-disable-line
   const _playingMdRef=useRef(null);
   /* [P0 #4 · audit forense] UNA SOLA INTENZIONE DELL'UTENTE = UNA SOLA APPLICAZIONE.
      Due tocchi ravvicinati sullo stesso bottone eseguivano l'handler DUE volte: prima che React
@@ -2851,6 +2862,7 @@ const getThisWeekMatchday=()=>{
     const _e723=_g723();/* [giro 723 · PO-961] prima: solo alla W.20. Ora l'Europeo/Mondiale apre le qualificazioni alle soste che restano
        (dalla W.8, una gara per sosta), la Coppa delle Nazioni parte all'arrivo dell'estate (chiusura della W.38) */
     if(inU18||(!_e723&&wk!==20))return null;
+    if(p.addioNaz441&&!_no441())return null;/* [PO-441] niente tornei dopo l'addio alla Nazionale */
     const season=p.season||1;
     const _qw723=_e723?SOSTE723.filter(x=>x>wk):null;
     const mkRng=(s)=>{let sr=hashStr(s);return ()=>{sr=((sr*1664525+1013904223)&0xffffffff)>>>0;return sr/0xffffffff;};};
@@ -5969,7 +5981,8 @@ const getThisWeekMatchday=()=>{
        valori, cosi' la diagnosi la fa la misura e non il ragionamento. */
     if(typeof window!=='undefined'&&window.__CPM_CALLUP!==undefined){try{const _w=window.__CPM_CALLUP;
       if(_w.length<400)_w.push({s:player.season||1,w:weekVal,fin:!!fin,sv:!!player.contractExpired,u18:!!isInU18,busy:!!_callupBusyWk,inj:!!player.injured,ovr:player.ovr||0,caps:player.nationalCaps||0,nst:(player.natHistory||[]).filter(h=>h&&(h.season||0)===(player.season||1)).length});}catch(_e){}}
-    if(!isInU18&&!_callupBusyWk&&!player.injured&&!_sv155){
+    const _addio441=!!player.addioNaz441&&!_no441();/* [PO-441] chi ha lasciato la Nazionale non viene piu' convocato */
+    if(!isInU18&&!_callupBusyWk&&!player.injured&&!_sv155&&!_addio441){
       const caps=player.nationalCaps||0;
       const lastNat=player.lastNationalSeason||0;
       const curSeas=player.season||1;
@@ -11057,6 +11070,8 @@ const getThisWeekMatchday=()=>{
       {tab==="dashboard"&&typeof CardFisico439==="function"&&<CardFisico439 player={player} onScegli={(id)=>{const P=PIANI439.find(x=>x.id===id)||{};setPlayer(p=>({...p,fisico439:{s:p.season||1,piano:id},diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:P.e||"🏋️",headline:"La stagione fisica: "+(P.t||id),body:P.d||"",color:TH.accentText}])}));notify((P.e||"🏋️")+" "+(P.t||id)+": lo staff prepara il piano.",TH.accentText);}}/>}{/* [PO-439] */}
       {tab==="dashboard"&&typeof CardUltimo438==="function"&&<CardUltimo438 player={player} onScegli={sceltaUltimo438}/>}{/* [PO-438] */}
       {tab==="dashboard"&&typeof CardDopo438==="function"&&<CardDopo438 player={player} onScegli={(r,dove)=>{setPlayer(p=>({...p,dopo438:{ruolo:r,dove,s:p.season||1},diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"📝",headline:"Il dopo è deciso",body:"Quando appenderai le scarpe: "+((DOPO438.find(x=>x.id===r)||{}).t||r)+" · "+dove+".",color:TH.accentText}])}));notify("📝 Il dopo è deciso: "+((DOPO438.find(x=>x.id===r)||{}).t||r)+".",TH.accentText);}}/>}
+      {tab==="dashboard"&&typeof CardTraguardo441==="function"&&<CardTraguardo441 player={player} onChiudi={()=>setPlayer(p=>({...p,trag441Nuovo:null,morale:clamp((p.morale||60)+3,0,100)}))}/>}{/* [PO-441] */}
+      {tab==="dashboard"&&typeof CardAddio441==="function"&&<CardAddio441 player={player} onScelta={(k)=>{setPlayer(p=>k==="lascio"?{...p,addioNaz441:{s:p.season||1,caps:p.nationalCaps|0,gol:p.nationalGoals|0},diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"addio441",e:"🏳️",headline:"Lasci la Nazionale",body:`${p.nationalCaps|0} presenze e ${p.nationalGoals|0} gol: grazie di tutto.`,color:TH.accent}]),log:[`🏳️ Hai lasciato la Nazionale dopo ${p.nationalCaps|0} presenze e ${p.nationalGoals|0} gol.`,...(p.log||[])].slice(0,60)}:{...p,addioChiesto441:p.season||1});notify(k==="lascio"?"🏳️ Hai lasciato la Nazionale. Il CT ti ringrazia.":"🏳️ Si continua: il CT conta ancora su di te.",TH.accent);}}/>}{/* [PO-441] */}
       {tab==="dashboard"&&typeof CardCammino440==="function"&&<CardCammino440 player={player} onChiudi={()=>setPlayer(p=>p.cammino440?{...p,cammino440:{...p.cammino440,visto:true}}:p)}/>}{/* [PO-440] */}
       {tab==="dashboard"&&typeof CardSaluti437==="function"&&<CardSaluti437 player={player} onChiudi={()=>setPlayer(p=>p.saluti437?{...p,saluti437:{...p.saluti437,letto:true},morale:clamp((p.morale||70)+2,0,100)}:p)}/>}{/* [PO-437] */}
       {/* [7.83.0 collaudo PO «ridondante! elimina»] griglia totali di carriera (Gol/Presenze/Trofei/Stagioni) RIMOSSA dal dashboard: è già nel Tab Carriera. Resta il badge fase-carriera (età/fase, non duplicato). */}
@@ -14805,7 +14820,8 @@ const getThisWeekMatchday=()=>{
               </Card></Fisarmonica>
             )}
 
-            {_isPro&&typeof CardCammino440==="function"&&player.cammino440&&<CardCammino440 player={player} sempre={true}/>}{/* [PO-440] il girone di qualificazione, sempre visibile qui */}
+            {_isPro&&typeof CardCammino440==="function"&&player.cammino440&&<CardCammino440 player={player} sempre={true}/>}
+            {_isPro&&typeof CardAlbo441==="function"&&<CardAlbo441 player={player}/>}{/* [PO-441] traguardi e albo della Nazionale */}{/* [PO-440] il girone di qualificazione, sempre visibile qui */}
             {/* Europeo / Mondiale */}
             {em&&em.active&&(
               <Card style={{padding:"14px",border:"1px solid #a5f3fc",background:"#ecfeff0a"}}>

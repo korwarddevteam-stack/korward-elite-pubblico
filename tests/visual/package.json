@@ -250,6 +250,7 @@
     "contratto-438": "node contratto-438.mjs && CPM_NO_G438=1 node contratto-438.mjs; test $? -eq 1",
     "fisico-439": "node fisico-439.mjs && CPM_NO_G439=1 node fisico-439.mjs; test $? -eq 1",
     "cammino-440": "node cammino-440.mjs && CPM_NO_G440=1 node cammino-440.mjs; test $? -eq 1",
+    "traguardi-441": "node traguardi-441.mjs && CPM_NO_G441=1 node traguardi-441.mjs; test $? -eq 1",
     "primavera-saluta-1135": "node primavera-saluta-1135.mjs && CPM_NO_G1135=1 node primavera-saluta-1135.mjs; test $? -eq 1",
     "primavera-989": "node primavera-989.mjs && CPM_NO_G989=1 node primavera-989.mjs; test $? -eq 1",
     "test:logic:update-baseline": "CPM_UPDATE_BASELINE=1 node --test test/logic/*.test.mjs",

@@ -1227,6 +1227,79 @@ function CardCammino440({player,onChiudi,sempre}){
     {fatto&&<Btn data-cpm="cammino440-ok" size="sm" onClick={onChiudi} style={{marginTop:8}}>{q?"Che festa!":"Si riparte"}</Btn>}
   </Card>;
 }
+/* [PO-441 · con PO-635] TRAGUARDI IN NAZIONALE. Prima la carriera in Nazionale lasciava due righe (debutto, primo gol) e un numero:
+   nessuna fascia, nessun record, nessun addio. Ora: prima convocazione, primo gol, 50 e 100 presenze, la fascia di capitano
+   (dalle 55 presenze e dai 27 anni), il record di presenze e quello dei gol di sempre (detentori INVENTATI, nomi dalle anagrafi
+   del gioco con seme fisso per nazione: niente giocatori veri, audit-copyright), e dai 32 anni la scelta «lascio la Nazionale».
+   I traguardi grandi sono un momento (card in Home), tutti vanno nel diario e nella voce «La tua Nazionale» del pannello Nazione,
+   con l'albo di presenze e gol di sempre. Rosso __CPM_NO_G441. */
+const _no441=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G441;
+const _albo441={};
+function albo441(nation){const n=nation||"Italia";if(!_albo441[n])_albo441[n]=_albo441c(n);return _albo441[n];}
+function _albo441c(n){const d=NAT_CLUB_DATA[n]||{};const nb=(typeof nomiNazione713==="function"&&nomiNazione713(d.nat))||NAME_BY_NAT[d.nat]||NAME_BY_NAT["🇮🇹"];
+  const F=nb.first||[],L=nb.last||nb.l||[];const r=_rng440(n+"|albo441");const usati=new Set();
+  const nome=()=>{for(let k=0;k<20;k++){const x=(F[Math.floor(r()*F.length)]||"")+" "+(L[Math.floor(r()*L.length)]||"");if(!usati.has(x)){usati.add(x);return x.trim();}}return"—";};
+  const f=Math.max(0,Math.min(1,((d.p||75)-70)/22));/* le nazionali forti giocano di piu' e hanno record piu' alti */
+  const pres=[0,1,2].map(i=>({nome:nome(),n:Math.round((118+f*42)*(1-i*0.07)+r()*6),anni:`anni '${String(1960+Math.floor(r()*40)).slice(2,3)}0`}));
+  const gol=[0,1,2].map(i=>({nome:nome(),n:Math.round((44+f*30)*(1-i*0.12)+r()*4),anni:`anni '${String(1955+Math.floor(r()*45)).slice(2,3)}0`}));
+  pres.sort((a,b)=>b.n-a.n);gol.sort((a,b)=>b.n-a.n);
+  return{pres,gol};
+}
+const TRAG441=[
+  {id:"debutto",e:"🏳️",t:"Prima convocazione",ok:(p,a)=>(p.nationalCaps|0)>=1,grande:false},
+  {id:"primoGol",e:"⚽",t:"Primo gol in Nazionale",ok:(p,a)=>(p.nationalGoals|0)>=1,grande:false},
+  {id:"pres50",e:"🎖️",t:"50 presenze in Nazionale",ok:(p,a)=>(p.nationalCaps|0)>=50,grande:true,d:"Cinquanta volte con la maglia della Nazionale: il CT ti consegna la maglia celebrativa prima della partita."},
+  {id:"capitano",e:"©️",t:"Capitano della Nazionale",ok:(p,a)=>(p.nationalCaps|0)>=55&&(p.age|0)>=27,grande:true,d:"Il CT ti chiama da parte: «Da oggi la fascia la porti tu». Il capitano di prima te la allaccia al braccio."},
+  {id:"pres100",e:"💯",t:"100 presenze in Nazionale",ok:(p,a)=>(p.nationalCaps|0)>=100,grande:true,d:"Cento presenze: lo stadio si alza in piedi prima del fischio d'inizio, la federazione ti premia in campo."},
+  {id:"recPres",e:"👑",t:"Record di presenze",ok:(p,a)=>(p.nationalCaps|0)>a.pres[0].n,grande:true,d:"Nessuno ha mai giocato tante partite con questa maglia."},
+  {id:"recGol",e:"🏆",t:"Miglior marcatore di sempre",ok:(p,a)=>(p.nationalGoals|0)>a.gol[0].n,grande:true,d:"Nessuno ha mai segnato tanto con questa maglia."},
+];
+/* i traguardi nuovi rispetto a p.trag441 (la prima volta si registrano in silenzio: un salvataggio vecchio non riceve dieci momenti) */
+function nuoviTraguardi441(p){
+  if(_no441()||!p||(p.proStatus||"u18")!=="pro")return null;const a=albo441(p.nation);
+  const gia=new Set((p.trag441||[]).map(x=>x.id));const nuovi=TRAG441.filter(t=>!gia.has(t.id)&&t.ok(p,a));
+  if(!nuovi.length&&p.trag441)return null;
+  return{nuovi,silenzio:!p.trag441,a};
+}
+function addioAperto441(p){return !_no441()&&!!p&&(p.proStatus||"u18")==="pro"&&(p.age|0)>=32&&(p.nationalCaps|0)>=20&&!p.addioNaz441&&(p.week||1)<=6&&!(p.addioChiesto441===(p.season||1));}
+function CardTraguardo441({player,onChiudi}){
+  if(_no441())return null;const id=player&&player.trag441Nuovo;const t=id&&TRAG441.find(x=>x.id===id);if(!t)return null;
+  const a=albo441(player.nation);const flag=(NAT_CLUB_DATA[player.nation]||{}).nat||"🏳";
+  const extra=id==="recPres"?`Superato ${a.pres[0].nome} (${a.pres[0].n}).`:id==="recGol"?`Superato ${a.gol[0].nome} (${a.gol[0].n} gol).`:"";
+  return <Card data-cpm="traguardo-441" data-trag441={id} style={{marginBottom:12,border:"1px solid "+TH.bdGreen}}>
+    <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.txGreen,textTransform:"uppercase",letterSpacing:.5,marginBottom:4}}>{flag} Nazionale · traguardo</div>
+    <div style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.text,marginBottom:4}}>{t.e} {t.t}</div>
+    <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.45}}>{t.d} {extra}</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,marginTop:6}}>{player.nationalCaps|0} presenze · {player.nationalGoals|0} gol con la Nazionale</div>
+    <Btn data-cpm="traguardo441-ok" size="sm" onClick={onChiudi} style={{marginTop:8}}>Grazie, mister</Btn>
+  </Card>;
+}
+function CardAddio441({player,onScelta}){
+  if(!addioAperto441(player))return null;
+  return <Card data-cpm="addio-441" style={{marginBottom:12}}>
+    <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.txBlue,textTransform:"uppercase",letterSpacing:.5,marginBottom:4}}>🏳️ La Nazionale</div>
+    <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginBottom:4}}>{player.age} anni e {player.nationalCaps|0} presenze. Continui con la Nazionale?</div>
+    <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginBottom:8}}>Lasciare la Nazionale toglie le soste: meno partite, più energie per il club. È una scelta per sempre.</div>
+    <div style={{display:"flex",gap:8}}>
+      <Btn data-addio441="continuo" size="sm" onClick={()=>onScelta("continuo")}>Continuo</Btn>
+      <Btn data-addio441="lascio" size="sm" v="ghost" onClick={()=>onScelta("lascio")}>Lascio la Nazionale</Btn>
+    </div>
+  </Card>;
+}
+function CardAlbo441({player}){
+  if(_no441()||!player)return null;const a=albo441(player.nation);const io=player.name||"Tu";
+  const fatti=player.trag441||[];
+  const riga=(lista,mio,lbl)=>{const r=[...lista.map(x=>({...x,io:false})),{nome:io,n:mio,anni:player.addioNaz441?`fino alla stagione ${player.addioNaz441.s}`:"in attività",io:true}].sort((x,y)=>y.n-x.n);
+    return <div style={{marginTop:6}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:.5,marginBottom:2}}>{lbl}</div>
+      {r.map((x,i)=><div key={i} data-albo441={x.io?"io":"altro"} style={{display:"flex",justifyContent:"space-between",fontSize:FS.small,color:x.io?TH.text:TH.muted,fontWeight:x.io?FW.bold:400,padding:"1px 0"}}><span>{i+1}. {x.nome} <span style={{fontSize:FS.caption,color:TH.muted,fontWeight:400}}>{x.anni}</span></span><span className="cpm-num">{x.n}</span></div>)}</div>;};
+  return <Card data-cpm="albo-441" style={{padding:"12px 14px"}}>
+    <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.txBlue,textTransform:"uppercase",letterSpacing:.5}}>La tua Nazionale · traguardi e albo</div>
+    <div style={{display:"flex",flexWrap:"wrap",gap:6,marginTop:6}}>{TRAG441.map(t=>{const f=fatti.find(x=>x.id===t.id);return <span key={t.id} data-t441={t.id} data-fatto441={f?"1":"0"} style={{fontSize:FS.caption,padding:"3px 8px",borderRadius:RAD.xl,background:f?TH.winBg:TH.card,color:f?TH.winFg:TH.muted,border:"1px solid "+(f?TH.bdGreen:TH.border)}}>{t.e} {t.t}{f?` · S.${f.s}`:""}</span>;})}</div>
+    {player.addioNaz441&&<div data-cpm="addio441-fatto" style={{fontSize:FS.small,color:TH.muted,marginTop:6}}>Hai lasciato la Nazionale nella stagione {player.addioNaz441.s}.</div>}
+    {riga(a.pres,player.nationalCaps|0,"Presenze di sempre")}
+    {riga(a.gol,player.nationalGoals|0,"Gol di sempre")}
+  </Card>;
+}
 /* [PO-235, 14/10 «Schermata fuori standard» — rosso __CPM_NO_235] LA CONVOCAZIONE IN NAZIONALE NEL KIT DEL GIOCO. Era l'unica
    schermata pre-partita fatta a mano: fondo a gradiente scuro dal colore della nazionale (il titolo bianco ci stava sopra, il
    sottotitolo a 2,95:1), card bianche sul nero, bottone VERDE con l'emoji dello stadio. Ora e' come il pre-partita del kit
