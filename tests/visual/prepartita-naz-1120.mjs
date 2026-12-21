@@ -46,6 +46,10 @@ async function braccio(rosso) {
     await page.evaluate(() => String(window.__CPM_CAREER.apriNaz55())); await sleep(1500);
     for (let i = 0; i < 40; i++) { const l = await leggi(page); if (l) { R.naz = l; break; } try { await page.locator('[data-cpm="festa942"]').click({ timeout: 800 }); } catch (e) {} await sleep(500); }
     await sleep(800); if (R.naz) await page.screenshot({ path: path.join(FOTO, 'naz-' + (rosso ? 'rosso' : 'dopo') + '.png') });
+    /* formazioni: «Ingresso in campo» */
+    if (R.naz) { await page.evaluate(() => document.querySelector('[data-cpm="gioca-336"]').click());
+      for (let i = 0; i < 40; i++) { const b = await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => /^Ingresso in campo/.test((b.textContent || '').trim())); return x ? getComputedStyle(x).backgroundColor : null; }); if (b) { R.nazIng = b; break; } await sleep(400); }
+      await sleep(600); if (R.nazIng) await page.screenshot({ path: path.join(FOTO, 'formazioni-naz-' + (rosso ? 'rosso' : 'dopo') + '.png') }); }
   }
   await ctx.close();
   /* CLUB: pagina nuova, prima gara di campionato dalla Home */
@@ -58,8 +62,8 @@ async function braccio(rosso) {
 const rgb = s => (String(s).match(/\d+/g) || []).slice(0, 3).map(Number);
 const vicino = (a, b) => { const x = rgb(a), y = rgb(b); return x.length === 3 && y.length === 3 && x.every((v, i) => Math.abs(v - y[i]) < 6); };
 const giudica = R => { if (!R.naz || !R.club) return { ok: false, perche: 'non giudicato (naz ' + !!R.naz + ', club ' + !!R.club + ')' };
-  const uguale = vicino(R.club.bg, R.naz.bg);
-  return { ok: !uguale, perche: `club ${R.club.bg} · nazionale ${R.naz.bg} (uguale al colore del club: ${uguale})` }; };
+  const uguale = vicino(R.club.bg, R.naz.bg); const ugIng = !R.nazIng || vicino(R.club.bg, R.nazIng);
+  return { ok: !uguale && !ugIng, perche: `club ${R.club.bg} · nazionale ${R.naz.bg} (uguale al club: ${uguale}) · ingresso in campo ${R.nazIng} (uguale al club o assente: ${ugIng})` }; };
 let ko = 0;
 if (PARTE !== 'rosso') { const v = giudica(await braccio(false)); console.log('VERDE:', v.ok ? 'OK' : 'KO', v.perche); if (!v.ok) ko++; }
 if (PARTE !== 'verde') { const r = giudica(await braccio(true)); console.log('ROSSO (deve bocciare):', r.ok ? 'NON BOCCIA' : 'boccia', r.perche); if (r.ok) ko++; }
