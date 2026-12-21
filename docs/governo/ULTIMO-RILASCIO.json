@@ -1,10 +1,10 @@
 {
- "versione": "7.999.453",
- "precedente": "7.999.452",
- "quando": "2026-12-21T06:15:00Z",
+ "versione": "7.999.455",
+ "precedente": "7.999.454",
+ "quando": "2026-12-21T06:50:00Z",
  "tag": null,
  "modo": "manuale-PO",
  "corsa_treno": "nessuna (rilascio a mano)",
- "nota": "Giro 1121: tasto Ingresso in campo nel colore della squadra per cui si gioca.",
- "data": "2026-12-21T06:15:00Z"
+ "nota": "Giri 1122-1123: zoom bloccato, tasto Scegli nel colore della Nazionale.",
+ "data": "2026-12-21T06:50:00Z"
 }
