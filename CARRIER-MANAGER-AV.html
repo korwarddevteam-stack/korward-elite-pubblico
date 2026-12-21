@@ -66122,6 +66122,76 @@ function infermeria1018(tipo){try{if(!_g1018()||!TITOLI1018[tipo]||typeof window
   if(window.__CPM_GLB===false)return null;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test(window.location.search||''))return null;}catch(_e){}
   return tipo;}catch(_e){return null;}}
 function _g1029i(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029I);}catch(_e){return true;}}
+function _g1183(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1183);}catch(_e){return true;}}
+/* [giro 1183 · PO-1409, Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli, devono essere di qualita', credibili e realistici»;
+   coordinatore 17:43 «stesso metodo e stesso tetto di costo»] L'INFERMERIA. Prima: il pavimento (quasi meta' del quadro) era una griglia
+   di piastrelle tutte uguali dello stesso grigio, il controsoffitto pannelli lisci, il lettino un parallelepipedo blu senza cuciture.
+   Ora: pavimento in vinile sanitario a scaglie con le saldature dei teli, qualche segno di ruote e un lucido leggero; pannelli del
+   controsoffitto in fibra minerale con la griglia a T, una bocchetta dell'aria e il rilevatore di fumo; l'imbottitura del lettino in
+   similpelle con le cuciture; a parete il dispenser del gel, le prese e il foglio delle visite; per terra la bilancia (visite) o il
+   tappetino e il rullo (fisioterapia) e la borsa medica. I pezzi piccoli fermi della stanza si uniscono per finitura (meno chiamate),
+   esclusi quelli che il testimone misura (solidi), il lettino e il carrello. Rosso __CPM_NO_G1183 = l'infermeria di prima. Testimone
+   window.__CPM_INF1183. */
+function _inf1183(o){const {T,scene,pav,sof,lettino,carrello,solidi,tipo,homeHex}=o;const W={pavimento:0,soffitto:0,lettino:0,parete:0,terra:0,pezzi:0,unite:0,chiamateUnite:0};
+  let sd=1183;const rn=()=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return sd/4294967296;};
+  const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=1;return t;};
+  const ag=(m,p)=>{m.userData.s1183=1;(p||scene).add(m);W.pezzi++;return m;};const S=(c,r,me)=>new T.MeshStandardMaterial({color:c,roughness:r==null?0.6:r,metalness:me||0});
+  /* 1. il pavimento: vinile sanitario a scaglie, teli larghi 2 m saldati, nuvole di tinta, segni di ruote e di suole; un filo di lucido */
+  if(pav&&pav.material){const t=tela(512,512,(g,w,h)=>{g.fillStyle='#d7dfe2';g.fillRect(0,0,w,h);
+      for(let i=0;i<26;i++){const rg=g.createRadialGradient(0,0,0,0,0,1);const v=rn()<0.5?'rgba(170,185,192,':'rgba(240,246,248,';rg.addColorStop(0,v+'0.22)');rg.addColorStop(1,v+'0)');g.save();g.translate(rn()*w,rn()*h);g.scale(40+rn()*90,30+rn()*70);g.fillStyle=rg;g.beginPath();g.arc(0,0,1,0,Math.PI*2);g.fill();g.restore();}
+      const sc=['#8fa0a8','#b8c4c9','#f4f7f8','#6f8088','#c9d3d6'];for(let i=0;i<5200;i++){g.fillStyle=sc[(rn()*sc.length)|0];g.globalAlpha=0.35+rn()*0.45;g.fillRect(rn()*w,rn()*h,1+rn()*2.2,1+rn()*1.6);}g.globalAlpha=1;
+      g.strokeStyle='rgba(110,125,132,0.55)';g.lineWidth=2;g.beginPath();g.moveTo(0,1);g.lineTo(w,1);g.stroke();/* la saldatura dei teli */
+      for(let i=0;i<7;i++){g.strokeStyle=`rgba(60,66,72,${(0.06+rn()*0.07).toFixed(3)})`;g.lineWidth=2+rn()*3;g.beginPath();const y=rn()*h,x=rn()*w;g.moveTo(x,y);g.bezierCurveTo(x+60,y+rn()*40-20,x+140,y+rn()*40-20,x+200+rn()*80,y+rn()*30-15);g.stroke();}/* segni delle ruote */});
+    t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(6,5);t.anisotropy=2;if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;const old=pav.material.map;pav.material.map=t;pav.material.roughness=0.38;pav.material.needsUpdate=true;try{old&&old.dispose();}catch(_e){}W.pavimento=1;}
+  /* 2. il controsoffitto: pannelli in fibra minerale (forellini e fessure) dentro la griglia a T; bocchetta dell'aria e rilevatore di fumo */
+  if(sof&&sof.material){const t=tela(256,256,(g,w,h)=>{g.fillStyle='#e6e7e3';g.fillRect(0,0,w,h);
+      for(let i=0;i<2600;i++){g.fillStyle=`rgba(120,122,116,${(0.18+rn()*0.3).toFixed(2)})`;const x=rn()*w,y=rn()*h;if(rn()<0.7)g.fillRect(x,y,1.2,1.2);else{g.save();g.translate(x,y);g.rotate(rn()*3);g.fillRect(0,0,3+rn()*5,1);g.restore();}}
+      g.fillStyle='#f3f3f0';g.fillRect(0,0,w,5);g.fillRect(0,0,5,h);g.fillStyle='#a9aca6';g.fillRect(0,5,w,1);g.fillRect(5,0,1,h);});
+    t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(10,8);if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;const old=sof.material.map;sof.material.map=t;sof.material.needsUpdate=true;try{old&&old.dispose();}catch(_e){}
+    const tg=tela(128,128,(g,w,h)=>{g.fillStyle='#eceeea';g.fillRect(0,0,w,h);g.strokeStyle='#9da19b';g.lineWidth=3;g.strokeRect(4,4,w-8,h-8);for(let k=0;k<4;k++){g.strokeRect(16+k*12,16+k*12,w-32-k*24,h-32-k*24);}g.fillStyle='rgba(40,44,40,0.5)';g.fillRect(w/2-2,8,4,h-16);g.fillRect(8,h/2-2,w-16,4);});
+    const bo=ag(new T.Mesh(new T.PlaneGeometry(0.6,0.6),new T.MeshStandardMaterial({map:tg,roughness:0.7})));bo.rotation.x=Math.PI/2;bo.position.set(-0.4,2.985,1.2);
+    const fu=ag(new T.Mesh(new T.CylinderGeometry(0.07,0.075,0.04,20),S(0xf2f2ee,0.5)));fu.position.set(0.55,2.975,1.0);
+    const fl=ag(new T.Mesh(new T.CylinderGeometry(0.012,0.012,0.012,8),S(0xd62828,0.4)));fl.position.set(0.55,2.95,1.03);W.soffitto=1;}
+  /* 3. l'imbottitura del lettino: similpelle con le cuciture lungo i bordi e fra schienale e seduta */
+  {let imb=null;lettino&&lettino.traverse(m=>{if(m.userData&&m.userData.n1018==='lettino')imb=m;});
+    if(imb){const t=tela(512,192,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){g.fillStyle=`rgba(0,20,40,${(rn()*0.06).toFixed(3)})`;g.fillRect(rn()*w,rn()*h,2+rn()*3,1+rn()*2);}
+        g.strokeStyle='rgba(10,30,50,0.55)';g.lineWidth=2;g.setLineDash([7,5]);g.strokeRect(10,10,w-20,h-20);g.beginPath();g.moveTo(150,10);g.lineTo(150,h-10);g.stroke();g.setLineDash([]);
+        const rg=g.createLinearGradient(0,0,0,h);rg.addColorStop(0,'rgba(255,255,255,0.18)');rg.addColorStop(0.5,'rgba(255,255,255,0)');rg.addColorStop(1,'rgba(0,0,0,0.10)');g.fillStyle=rg;g.fillRect(0,0,w,h);});
+      if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;imb.material.map=t;imb.material.roughness=0.45;imb.material.needsUpdate=true;W.lettino=1;}}
+  /* 4. a parete: dispenser del gel, due prese elettriche sulle piastrelle, il foglio delle visite fissato col nastro */
+  {const di=ag(new T.Mesh(new T.BoxGeometry(0.11,0.2,0.08),S(0xf6f7f7,0.35)));di.position.set(-0.2,1.45,-2.36);
+    const fi=ag(new T.Mesh(new T.BoxGeometry(0.1,0.06,0.03),S(0x9ad1e6,0.2)));fi.position.set(-0.2,1.4,-2.315);
+    const lv=ag(new T.Mesh(new T.BoxGeometry(0.07,0.02,0.05),S(0x9aa3aa,0.4,0.4)));lv.position.set(-0.2,1.35,-2.33);
+    [0.55,0.72].forEach(x=>{const p=ag(new T.Mesh(new T.BoxGeometry(0.08,0.08,0.012),S(0xf8f8f6,0.4)));p.position.set(x,0.38,-2.39);const f=ag(new T.Mesh(new T.BoxGeometry(0.03,0.03,0.004),S(0x6b7280,0.5)));f.position.set(x,0.38,-2.383);});
+    const tf=tela(128,180,(g,w,h)=>{g.fillStyle='#fdfdfb';g.fillRect(0,0,w,h);g.fillStyle=homeHex;g.fillRect(0,0,w,18);g.fillStyle='#374151';for(let r=0;r<11;r++){g.fillRect(10,28+r*13,20+((r*37)%60),3);g.fillRect(w-34,28+r*13,24,3);}g.fillStyle='rgba(240,230,170,0.75)';g.fillRect(w/2-16,0,32,8);});
+    const fo=ag(new T.Mesh(new T.PlaneGeometry(0.21,0.297),new T.MeshStandardMaterial({map:tf,roughness:0.9})));fo.position.set(0.0,1.72,-2.372);fo.rotation.z=0.03;W.parete=1;}
+  /* 5. per terra: la bilancia pesapersone (visite) o tappetino e rullo (fisioterapia), la borsa medica rossa accanto al medico */
+  {if(tipo==="visita"){const b=ag(new T.Mesh(new T.BoxGeometry(0.34,0.05,0.38),S(0xe5e7eb,0.35)));b.position.set(-0.05,0.025,0.95);b.rotation.y=0.25;
+      const pd=ag(new T.Mesh(new T.BoxGeometry(0.3,0.006,0.25),S(0x4b5563,0.8)));pd.position.set(-0.05,0.053,0.985);pd.rotation.y=0.25;
+      const dsp=ag(new T.Mesh(new T.PlaneGeometry(0.09,0.035),new T.MeshBasicMaterial({color:0x7ee0a8})));dsp.rotation.x=-Math.PI/2;dsp.rotation.z=-0.25;dsp.position.set(-0.08,0.0515,0.83);}
+    else{const tp=ag(new T.Mesh(new T.BoxGeometry(0.62,0.012,1.4),S(0x334155,0.9)));tp.position.set(0.05,0.006,1.05);tp.rotation.y=0.3;
+      const ru=ag(new T.Mesh(new T.CylinderGeometry(0.075,0.075,0.5,18),S(homeHex,0.85)));ru.rotation.z=Math.PI/2;ru.rotation.y=0.3;ru.position.set(0.1,0.087,1.25);}
+    const bg=new T.Group();bg.position.set(1.0,0,0.72);bg.rotation.y=-0.65;ag(bg);const rosso=S(0x8f1d1d,0.62);
+    const corpo=new T.Mesh(new T.BoxGeometry(0.34,0.2,0.18),rosso);corpo.position.y=0.1;bg.add(corpo);
+    const cop=new T.Mesh(new T.BoxGeometry(0.36,0.04,0.2),S(0x7a1818,0.6));cop.position.y=0.215;bg.add(cop);
+    const bo=new T.Mesh(new T.BoxGeometry(0.35,0.012,0.185),S(0x2b2f36,0.5));bo.position.y=0.188;bg.add(bo);/* la cerniera */
+    const ma=new T.Mesh(new T.TorusGeometry(0.055,0.01,6,14,Math.PI),S(0x1f2937,0.5));ma.position.y=0.235;bg.add(ma);
+    const cr=tela(64,64,(g,w,h)=>{g.fillStyle='#8f1d1d';g.fillRect(0,0,w,h);g.fillStyle='#f4f4f4';g.fillRect(25,12,14,40);g.fillRect(12,25,40,14);});
+    const cx=new T.Mesh(new T.PlaneGeometry(0.09,0.09),new T.MeshStandardMaterial({map:cr,roughness:0.6}));cx.position.set(0,0.1,0.091);bg.add(cx);W.terra=1;}
+  /* 6. UNIONE dei pezzi piccoli fermi della stanza per finitura (Standard coi colori nei vertici): fuori i solidi del testimone, lettino e carrello */
+  {scene.updateMatrixWorld(true);const no=new Set([lettino,carrello]);const sol=new Set(solidi||[]);const per=new Map(),luci=[];const ob0=T.Material.prototype.onBeforeCompile;
+    const fuori=m=>{let p=m;while(p){if(no.has(p))return true;p=p.parent;}return false;};
+    scene.traverse(m=>{if(!m.isMesh||m.isSkinnedMesh||m.isInstancedMesh||Array.isArray(m.material)||sol.has(m)||fuori(m))return;const mt=m.material;
+      if(mt.transparent||mt.vertexColors||mt.alphaTest>0||mt.alphaMap||mt.map||mt.emissiveMap||mt.isMeshPhysicalMaterial||(mt.onBeforeCompile&&mt.onBeforeCompile!==ob0))return;
+      if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();const s=m.getWorldScale(new T.Vector3());if(m.geometry.boundingSphere.radius*Math.max(s.x,s.y,s.z)>1.2)return;
+      if(mt.isMeshBasicMaterial){luci.push(m);return;}if(!mt.isMeshStandardMaterial)return;
+      const k=mt.roughness.toFixed(2)+"|"+mt.metalness.toFixed(2)+"|"+mt.emissive.getHexString()+"|"+mt.side;if(!per.has(k))per.set(k,[]);per.get(k).push(m);});
+    const fondi=Li=>{const P=[],N=[],C=[],c=new T.Color();Li.forEach(m=>{const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();g.applyMatrix4(m.matrixWorld);c.copy(m.material.color);
+        const p=g.attributes.position,nn=g.attributes.normal;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(nn.getX(i),nn.getY(i),nn.getZ(i));C.push(c.r,c.g,c.b);}g.dispose();if(m.parent)m.parent.remove(m);W.unite++;});
+      const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));G.setAttribute('color',new T.Float32BufferAttribute(C,3));return G;};
+    per.forEach(Li=>{if(Li.length<2)return;const s=Li[0].material;const m=new T.Mesh(fondi(Li),new T.MeshStandardMaterial({vertexColors:true,roughness:s.roughness,metalness:s.metalness,emissive:s.emissive.clone(),side:s.side}));m.userData.s1183u=1;scene.add(m);W.chiamateUnite++;});
+    if(luci.length>1){const m=new T.Mesh(fondi(luci),new T.MeshBasicMaterial({vertexColors:true}));m.userData.s1183u=1;scene.add(m);W.chiamateUnite++;}}
+  try{window.__CPM_INF1183=W;}catch(_e){}return W;}
 function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum=0}){
   const ref=React.useRef(null);
   React.useEffect(()=>{
@@ -66162,7 +66232,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
       const pl=new T.Mesh(new T.PlaneGeometry(10,1.2),piast.clone());pl.material.map=piast.map.clone();pl.material.map.repeat.set(10,1.2);pl.material.map.needsUpdate=true;pl.rotation.y=Math.PI/2;pl.position.set(-3.395,0.6,1.6);scene.add(pl);
       const bat=new T.MeshStandardMaterial({color:0x5d6b70,roughness:0.6});{const b1=new T.Mesh(new T.BoxGeometry(14,0.1,0.02),bat);b1.position.set(0,0.05,-2.385);scene.add(b1);const b2=new T.Mesh(new T.BoxGeometry(0.02,0.1,10),bat);b2.position.set(-3.385,0.05,1.6);scene.add(b2);}
       {const b3=new T.Mesh(new T.BoxGeometry(14,0.04,0.03),bat);b3.position.set(0,1.21,-2.38);scene.add(b3);}
-      const sof=new T.Mesh(new T.PlaneGeometry(14,10),new T.MeshStandardMaterial({roughness:0.9,map:tex(256,256,(g,w,h)=>{g.fillStyle="#e4e6e3";g.fillRect(0,0,w,h);g.strokeStyle="#b9bdb8";g.lineWidth=3;g.strokeRect(1,1,w-2,h-2);},10,8)}));sof.rotation.x=Math.PI/2;sof.position.set(0,3.0,2.6);scene.add(sof);
+      const sof=new T.Mesh(new T.PlaneGeometry(14,10),new T.MeshStandardMaterial({roughness:0.9,map:tex(256,256,(g,w,h)=>{g.fillStyle="#e4e6e3";g.fillRect(0,0,w,h);g.strokeStyle="#b9bdb8";g.lineWidth=3;g.strokeRect(1,1,w-2,h-2);},10,8)}));sof.rotation.x=Math.PI/2;sof.position.set(0,3.0,2.6);scene.add(sof);scene.userData._sof1183=sof;
       const lampM=new T.MeshBasicMaterial({color:0xfdfcf4});[[-1.2,0.4],[1.4,0.4],[0.1,2.6]].forEach(([x,z])=>{const l=new T.Mesh(new T.PlaneGeometry(1.2,0.6),lampM);l.rotation.x=Math.PI/2;l.position.set(x,2.99,z);scene.add(l);});
       try{stato.stanza1029=true;}catch(_e){}}
     box(12,0.12,0.02,homeHex,0,1.02,-2.38);/* la fascia nel colore del club */
@@ -66285,6 +66355,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
       /* il pavimento a piastrelle e la plafoniera */
       pav.material.map=tela(256,256,(g,w,h)=>{g.fillStyle="#d3dde1";g.fillRect(0,0,w,h);g.strokeStyle="rgba(120,140,150,0.35)";g.lineWidth=2;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64,h);g.stroke();g.beginPath();g.moveTo(0,i*64);g.lineTo(w,i*64);g.stroke();}
         for(let i=0;i<40;i++){g.fillStyle="rgba(255,255,255,0.12)";g.fillRect((i*53)%w,(i*97)%h,3,3);}});pav.material.map.wrapS=pav.material.map.wrapT=T.RepeatWrapping;pav.material.map.repeat.set(12,10);if(pav.userData.tinta1029)pav.material.color.setHex(pav.userData.tinta1029);pav.material.needsUpdate=true;}
+    if(_g1183()){try{_inf1183({T,scene,pav,sof:scene.userData._sof1183,lettino,carrello,solidi,tipo,homeHex});}catch(_e){console.warn('inf1183',_e);}}
     let camA=[1.0,1.5,3.9],camB=[0.7,1.35,2.75],guarda=[0.05,1.0,-0.1];
     cam.position.set(camA[0],camA[1],camA[2]);cam.lookAt(guarda[0],guarda[1],guarda[2]);
     /* ── i corpi ── */
