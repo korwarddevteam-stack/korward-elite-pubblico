@@ -1,5 +1,6 @@
 name: Misura memoria su 5 partite con le scene in mezzo (molte partite)
 # Misura SOLA, nessuna scrittura nel repo. Carriera vera (CPM_CARRIERA1235), fra una partita e l'altra le scene 3D fuori partita
+# Seconda corsa dopo il pezzo 2 (311148d): stessa misura.
 # (CPM_SCENE275, memoria-275.mjs). Braccio «senza» = solo partite, per separare il peso delle scene. Esiti nei log dei job.
 on:
   workflow_dispatch:
