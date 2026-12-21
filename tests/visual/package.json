@@ -236,6 +236,7 @@
     "test:logic": "node --test test/logic/*.test.mjs",
     "primavera-valore-1136": "node primavera-valore-1136.mjs && CPM_NO_G1136=1 node primavera-valore-1136.mjs; test $? -eq 1",
     "primavera-ufficio-1134": "node primavera-ufficio-1134.mjs && CPM_NO_G1134=1 node primavera-ufficio-1134.mjs; test $? -eq 1",
+    "dieci-anni-447": "node dieci-anni-447.mjs && CPM_NO_G447=1 node dieci-anni-447.mjs; test $? -eq 1",
     "gol-tappe-435": "node gol-tappe-435.mjs && CPM_NO_G435=1 node gol-tappe-435.mjs; test $? -eq 1",
     "sfide-390": "node sfide-390.mjs && CPM_NO_G390=1 node sfide-390.mjs; test $? -eq 1",
     "primavera-saluta-1135": "node primavera-saluta-1135.mjs && CPM_NO_G1135=1 node primavera-saluta-1135.mjs; test $? -eq 1",

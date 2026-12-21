@@ -1958,6 +1958,42 @@ function CardGolTappe435({player}){const v=(player.golTappe435||[]);if(!v.length
       <div style={{minWidth:0}}><div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{t.gol} gol · S.{t.season}</div>
         <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginTop:2}}>{t.msg||t.club}</div></div></div>))}
   </Card>);}
+/* [giro 1137 · PO-447] «DIECI ANNI DI TE» (decisione di Antonio 21/12, «Si, falla»). Alla chiusura della 10ª e della 15ª stagione un riassunto con
+   i numeri del decennio (da p.history: gol/assist/presenze/club), le stagioni migliori, i trofei, i compagni piu' importanti (legame piu' alto) e un
+   messaggio del club e dei tifosi. Salvato p.dieciAnni447=[{season,...,visto}] (facoltativo). Le «stagioni migliori» sono per gol di stagione:
+   il gioco non registra ogni singolo gol, quindi non si inventano gol «piu' belli». Rosso: __CPM_NO_G447. */
+const MSG_CLUB447=["{n}, in {k} anni sei diventato una parte di questa storia. Grazie da tutto il club: porta aperta, sempre.","Il presidente: «{k} anni di {n}. Dire grazie e' poco: qui sarai sempre di casa.»","{k} stagioni, {g} gol: il club ti dedica questo riconoscimento. Orgogliosi di averti avuto."];
+const MSG_TIFOSI447=["La curva: «{n}, {k} anni di emozioni. Ti abbiamo cantato nei giorni belli e brutti, e continueremo.»","I tifosi ti scrivono: «Grazie per ogni gol, ogni corsa, ogni sorriso. {k} anni insieme non si scordano.»","Uno striscione in curva: «{k} ANNI DI TE». Sotto, migliaia di firme."];
+const riassuntoDecennio447=(p,k)=>{const H=(p.history||[]).filter(h=>h&&(h.season|0)<=k);if(!H.length)return null;
+  const somma=c=>H.reduce((x,h)=>x+(h[c]|0),0),gol=somma("goals"),ast=somma("assists"),pr=somma("matches");
+  const migliori=H.slice().sort((a,b)=>(b.goals|0)-(a.goals|0)||(a.season|0)-(b.season|0)).slice(0,3).map(h=>({season:h.season|0,club:h.club||"",goals:h.goals|0,assists:h.assists|0}));
+  const club=[];H.forEach(h=>{if(h.club&&!club.includes(h.club))club.push(h.club);});
+  const tr=(p.trophies||[]).filter(t=>t&&(t.season|0)<=k).map(t=>({season:t.season|0,club:t.club||"",league:t.league||"",type:t.type||"lega"}));
+  const comp=(p.teammates||[]).slice().sort((a,b)=>(b.bond||0)-(a.bond||0)).slice(0,3).map(t=>({name:t.name,archetype:t.archetype||"",bond:t.bond||0}));
+  const hat=(p.diary||[]).filter(d=>d&&d.type==="hattrick"&&(d.season|0)<=k).length;
+  const sd=hashStr(String(p.name||"")+"|447|"+k),sub=m=>m.replace(/\{n\}/g,p.name||"").replace(/\{k\}/g,String(k)).replace(/\{g\}/g,String(gol));
+  return{season:k,gol,ast,pr,stagioni:H.length,migliori,club,trofei:tr,compagni:comp,hattrick:hat,striscia:p.bestGoalStreak|0,
+    msgClub:sub(MSG_CLUB447[sd%MSG_CLUB447.length]),msgTifosi:sub(MSG_TIFOSI447[(sd>>>3)%MSG_TIFOSI447.length]),visto:false};};
+/* UN passo: alla chiusura della stagione 10/15 scrive il riassunto (una volta). Ritorna il player nuovo o null. */
+const passoDieciAnni447=p=>{if(typeof window!=="undefined"&&window.__CPM_NO_G447)return null;const sc=p.seasonClosedAt|0,fatte=p.dieciAnni447||[];
+  const k=[10,15].find(x=>x<=sc&&!fatte.some(f=>f.season===x));if(!k)return null;const r=riassuntoDecennio447(p,k);if(!r)return null;
+  return{...p,dieciAnni447:[...fatte,r],diary:capDiary([...(p.diary||[]),{season:p.season||1,week:38,type:"story",e:"🎞️",headline:"Dieci anni di te".replace("Dieci",k===15?"Quindici":"Dieci"),body:r.gol+" gol, "+r.ast+" assist, "+r.pr+" presenze in "+r.stagioni+" stagioni.",color:TH.goldText}])};};
+function DieciAnniCorpo447({r}){const R=r;const riga=(l,v)=>(<div style={{display:"flex",justifyContent:"space-between",gap:SP.sm,fontSize:FS.small,padding:"4px 0"}}><span style={{color:TH.muted}}>{l}</span><span style={{color:TH.text,fontWeight:FW.bold,textAlign:"right"}}>{v}</span></div>);
+  const T=R.trofei.length;return(<div data-cpm="dieci-anni-corpo-447">
+    <div style={{display:"flex",gap:SP.sm,marginBottom:SP.sm}}>{[[R.gol,"gol"],[R.ast,"assist"],[R.pr,"presenze"]].map(([v,l])=>(<div key={l} style={{flex:1,textAlign:"center",background:TH.cardBorder,borderRadius:RAD.md,padding:"8px 4px"}}><div style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text}}>{v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{l}</div></div>))}</div>
+    {riga("Stagioni",R.stagioni+(R.club.length?" · "+R.club.length+" club":""))}
+    {R.striscia>0&&riga("Serie di gol piu' lunga",R.striscia+" partite")}{R.hattrick>0&&riga("Triplette",R.hattrick)}
+    {R.migliori.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Le stagioni migliori</div>{R.migliori.map(m=>riga("S."+m.season+" · "+m.club,m.goals+" gol · "+m.assists+" assist"))}</div>}
+    <div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Trofei ({T})</div>
+      {T?R.trofei.slice(-6).map((t,i)=>riga("S."+t.season+" · "+t.club,t.league)):<div style={{fontSize:FS.small,color:TH.muted}}>Nessun trofeo ancora: il meglio puo' venire.</div>}</div>
+    {R.compagni.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>I compagni piu' importanti</div>{R.compagni.map(c=>riga(c.name,"legame "+c.bond+"%"))}</div>}
+    <div style={{marginTop:SP.md,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🏟️ {R.msgClub}</div>
+    <div style={{marginTop:SP.sm,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🎺 {R.msgTifosi}</div></div>);}
+function CardDieciAnni447({player,onApri}){const v=(player.dieciAnni447||[]);if(!v.length||(typeof window!=="undefined"&&window.__CPM_NO_G447))return null;const u=v[v.length-1];
+  return(<Card data-cpm="dieci-anni-447" style={{padding:"12px 14px"}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>{u.season===15?"Quindici":"Dieci"} anni di te</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{u.gol} gol · {u.ast} assist · {u.pr} presenze · {u.trofei.length} trofei</div>
+    <Btn v="outline" fw onClick={()=>onApri&&onApri(u)}>Rivedi il riassunto</Btn></Card>);}
 /* Sprint 59 — Classifica Marcatori Live (Sprint 81: fix week guard + name dedup) */
 const generateLeagueScorers=(player,opts)=>{
   const week=Math.min((opts&&opts.week)||player.week||1,38);/* [7.9.2 collaudo PO] opts.week → i PREMI leggono la classifica a W38 */
