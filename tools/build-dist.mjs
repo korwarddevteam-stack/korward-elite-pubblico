@@ -45,7 +45,10 @@ const jsx = html.slice(contentStart, bClose);
 console.log(`JSX estratto: ${(Buffer.byteLength(jsx) / 1024) | 0} KB → transpilazione...`);
 let compiled;
 if (BABEL_BROWSER) { compiled = null; console.log('--babel-browser: JSX NON tradotto (ritirata dichiarata, giro 237)'); }
-else try { compiled = Babel.transform(jsx, { presets: ['react'], compact: false, comments: false, sourceMaps: false }).code; }
+/* [giro 1130 PO-1360] codice COMPATTO (solo spazi e a capo tolti: nomi e logica identici). Misurato sulla 7.999.453: app 8,43 → 5,77 MB,
+   sul filo 1,93 → 1,68 MB; la pagina del sito passa da ~9,5 a ~6,9 MB da leggere e analizzare al primo avvio. Guardiano avvio-233 parte (1),
+   che misura il sito costruito. Ritirata: CPM_DIST_LARGO=1 (codice indentato come prima). */
+else try { compiled = Babel.transform(jsx, { presets: ['react'], compact: !process.env.CPM_DIST_LARGO, comments: false, sourceMaps: false }).code; }
 catch (e) { console.error('FATAL: transpilazione Babel fallita:', e.message); process.exit(1); }
 if (compiled != null) console.log(`JSX transpilato: ${(Buffer.byteLength(compiled) / 1024) | 0} KB`);
 

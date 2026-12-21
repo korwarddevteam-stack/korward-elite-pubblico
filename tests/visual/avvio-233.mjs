@@ -4,6 +4,8 @@
        dal protocollo del browser (sonda misura-233, server che comprime i testi come un sito statico). Soglie DICHIARATE:
          · sul filo ≤ 3,5 MB (misurato 2,62: pagina 2,5 MB compressa + icona + indice dei volti; prima 52,1)
          · file ≤ 8,5 MB (misurato 7,4: la pagina non compressa pesa 7,3; prima 57,0)
+         [giro 1130] misura sul SITO costruito (dist-web, come il deploy): 2,12 MB sul filo · 6,91 MB di file (pagina 0,26 +
+         lib 0,81 + app 5,79, codice compatto). Il sorgente di sviluppo era 3,54 / 10,1 (nessun giocatore lo scarica dal giro 237).
          · modelli 3D (.glb) e capelli richiesti prima che il giocatore tocchi qualcosa: 0 (prima 33 richieste, 49,5 MB)
    (2) INTRO (prima scena 3D di chi comincia; senza ?cpmtest, rete dei modelli rallentata): alla schermata di creazione compare
        la pillola d'avanzamento (data-cpm="avanzamento233"); nel video, finche' il corpo non c'e', la scena e' coperta dalla
@@ -36,10 +38,17 @@ const eModello = u => /\.glb(\?|$)|HEAD_hair_/.test(u);
 
 /* ---------- (1) byte prima del menu ---------- */
 if (!PARTE || PARTE === '1') {
-  const o = await misura({ percorso: 'nuovo', rete: 'libera', ozio: 12000, flags: FLAGS, fino: 'menu', file: '/CARRIER-MANAGER-AV.html' });
+  /* [giro 1130 PO-1360] la misura (1) guarda la pagina che il telefono scarica DAVVERO: dal giro 237 il sito pubblica dist-web
+     (JSX gia' tradotto, dal giro 1070 diviso in lib-/app-<impronta>.js) anche all'indirizzo CARRIER-MANAGER-AV.html; il sorgente
+     di sviluppo (10,6 MB coi commenti) non lo scarica nessun giocatore. Si costruisce la cartella come il deploy e la si serve com'e'
+     (index.html all'indirizzo storico). Soglie invariate. CPM_DIST_LARGO=1 = codice indentato di prima (file ~9,5 MB: rosso). */
+  const { execFileSync } = await import('node:child_process'); const path = await import('node:path');
+  const RADICE = path.resolve('../..'); execFileSync('node', [path.join(RADICE, 'tools/build-dist.mjs'), '--web'], { stdio: 'ignore', env: process.env });
+  const DIST = path.join(RADICE, 'dist-web'); fs.copyFileSync(path.join(DIST, 'index.html'), path.join(DIST, 'CARRIER-MANAGER-AV.html'));
+  const o = await misura({ percorso: 'nuovo', rete: 'libera', ozio: 12000, flags: FLAGS, fino: 'menu', file: '/CARRIER-MANAGER-AV.html', root: DIST });
   const R = o.richieste; const filo = R.reduce((s, r) => s + r.filo, 0), file = R.reduce((s, r) => s + r.corpo, 0); const M = R.filter(r => eModello(r.url));
-  console.log(`  menu dopo ${(o.T.menu / 1000).toFixed(1)} s · ${R.length} richieste nei primi ${((o.T.menuOzio) / 1000).toFixed(0)} s`);
-  g(1, R.length >= 2 && R.some(r => /CARRIER-MANAGER-AV\.html/.test(r.url) && r.corpo > 1e6), `misura valida: la pagina e' stata vista dal protocollo (${R.length} richieste)`);
+  console.log(`  menu dopo ${(o.T.menu / 1000).toFixed(1)} s · ${R.length} richieste nei primi ${((o.T.menuOzio) / 1000).toFixed(0)} s · ${R.filter(r => /\.(html|js)(\?|$)/.test(r.url)).map(r => r.url.split('/').pop() + ' ' + MB(r.corpo) + '/' + MB(r.filo)).join(' · ')}`);
+  g(1, R.length >= 2 && R.some(r => /CARRIER-MANAGER-AV\.html/.test(r.url) && r.corpo > 1e5) && R.some(r => /\/app-[0-9a-f]+\.js/.test(r.url) && r.corpo > 1e6), `misura valida: la pagina del sito e il codice del gioco (app-<impronta>.js) visti dal protocollo (${R.length} richieste)`);
   g(1, filo <= SOGLIA_FILO, `byte sul filo prima del menu + 12 s: ${MB(filo)} MB (soglia ${MB(SOGLIA_FILO)})`);
   g(1, file <= SOGLIA_FILE, `byte di file prima del menu + 12 s: ${MB(file)} MB (soglia ${MB(SOGLIA_FILE)})`);
   g(1, M.length === 0, `modelli 3D e capelli chiesti senza che il giocatore tocchi nulla: ${M.length} richieste, ${MB(M.reduce((s, r) => s + r.corpo, 0))} MB${M.length ? ' · primo a +' + M[0].t + ' ms: ' + M[0].url : ''}`);
