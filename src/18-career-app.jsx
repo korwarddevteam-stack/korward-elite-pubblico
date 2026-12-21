@@ -680,6 +680,10 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      avanzare (Simula, Avanza, partita dal vivo) -> stesso esito per costruzione. Stesso rischio dell'eroe (rischio310). Rosso __CPM_NO_G914 */
   useEffect(()=>{try{setPlayer(p=>{const _r=passoRosa914(p,rischio310);if(!_r)return p;
     return {...p,statoRosa911:_r.statoRosa911,...(_r.diario.length?{diary:capDiary([...(p.diary||[]),..._r.diario])}:{})};});}catch(_e914){}},[player.club&&player.club.id,player.season,player.week]);// eslint-disable-line
+  /* [giro 1137 · PO-447] «Dieci anni di te»: alla chiusura della stagione 10 e 15 scrive il riassunto (una volta) */
+  useEffect(()=>{try{setPlayer(p=>passoDieciAnni447(p)||p);}catch(_e447){}},[player.seasonClosedAt]);// eslint-disable-line
+  /* [giro 1137 · PO-390] sfide da grande: un passo quando cambiano stagione, trofei, fascia o presenze in Nazionale */
+  useEffect(()=>{try{const r=passoSfide390(player);if(!r)return;setPlayer(p=>{const x=passoSfide390(p);return x?x.p:p;});r.msgs.forEach((m,i)=>setTimeout(()=>notify(m,TH.goldText),700+i*2400));}catch(_e390){}},[player.season,player.proStatus,(player.trophies||[]).length,player.nationalCaps,player.isCaptain]);// eslint-disable-line
   /* [7.55.0 ONDA 7] SEED SILENZIOSO del baseline stanceSeen (puro-lazy, no bump/migration): al mount e ad ogni
      cambio club fissa la stance CORRENTE come riferimento → stanceShift fira SOLO le transizioni successive
      (mai un burst spurio su save esistenti né al trasferimento). La guardia (cid uguale) rende l'effect idempotente. */
@@ -698,6 +702,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[weekEvent,setWeekEvent]=useState(null);
   const[transferOffer,setTransferOffer]=useState(null);
   const _off635Ref=useRef(null);_off635Ref.current=transferOffer;/* [giro 635] la sonda legge l'offerta del render corrente, non quella dell'ultimo effetto */
+  const[rivediDA447,setRivediDA447]=useState(null);/* [giro 1137 · PO-447] riassunto «Dieci anni di te» riaperto dal Profilo */
   const[milestoneModal,setMilestoneModal]=useState(null); // Sprint 217: big milestone celebration
   const[negoModal,setNegoModal]=useState(null); // Sprint 54: contract negotiation
   const[weekLiveModal,setWeekLiveModal]=useState(null);   // {event, changes}
@@ -5434,7 +5439,8 @@ const getThisWeekMatchday=()=>{
     if(_redCard75)setTimeout(()=>notify("🔴 ESPULSIONE! Salta la prossima partita.","#dc2626"),1600);
     setScreen("dashboard");setTab("dashboard");/*[7.95.0] via la 2ª schermata post-partita redondante: il riepilogo ended (ora in stile giornale) e l unico post-partita*/
     if(newInjured){const iT=INJURY_TYPES_META[injuryType]||{label:"Infortunio",icon:"🩹"};notify(`${iT.icon} ${iT.label}! Stop: ${injuryWeeks} settiman${injuryWeeks===1?"a":"e"}.`,TH.danger);}
-    triggeredMilestones.forEach((m,i)=>setTimeout(()=>{if(m.big)setMilestoneModal(m);else notify(m.txt,m.color);},1200+i*2400));
+    triggeredMilestones.forEach((m,i)=>setTimeout(()=>{if(m.big)setMilestoneModal(m.gol?{...m,festa:festaMsg435(player,m.gol),maglia:player.club?{c:player.club.c,c2:player.club.c2}:null}:m);else notify(m.txt,m.color);},1200+i*2400));
+    triggeredMilestones.filter(m=>m.gol).forEach(m=>setPlayer(q=>aggiungiTappa435(q,m)));/* [giro 1137 · PO-435] albo + maglia celebrativa + festa dei tifosi */
     // S41: cup match result notification (played interactively)
     if(cupCalEntry){
       const _cr=player.cup?.round||1;const _rn=["","Ottavi di Finale","Quarti di Finale","Semifinale","FINALE"][_cr]||`Turno ${_cr}`;
@@ -8499,6 +8505,10 @@ const getThisWeekMatchday=()=>{
       {/* Sprint 217 — Milestone celebration modal */}
       {milestoneModal&&!_att354()&&<MilestoneCelebrationModal milestone={milestoneModal} onDismiss={()=>setMilestoneModal(null)}/>}
       {/* [giro 1015 · PO-1204] la card del Giocatore del mese: compare una volta, solo se hai vinto, e non sopra un'altra finestra */}
+      {(()=>{/* [giro 1137 · PO-447] «Dieci anni di te»: appare da solo la prima volta (dopo traguardi e momenti di carriera), poi si rivede dal Profilo */
+        const _dv=(player.dieciAnni447||[]);const _du=_dv.find(x=>!x.visto);const _r=rivediDA447||((!milestoneModal&&!careerMomentModal&&!_att354())?_du:null);if(!_r||(typeof window!=="undefined"&&window.__CPM_NO_G447))return null;
+        const _chiudi=()=>{setRivediDA447(null);if(!_r.visto)setPlayer(q=>({...q,dieciAnni447:(q.dieciAnni447||[]).map(a=>a.season===_r.season?{...a,visto:true}:a)}));};
+        return(<Modal z={9997} cpm="dieci-anni-447" title={"🎞️ "+(_r.season===15?"Quindici":"Dieci")+" anni di te"} onClose={_chiudi} dismissable={false} footer={<Btn onClick={_chiudi} fw>Che viaggio!</Btn>}><DieciAnniCorpo447 r={_r}/></Modal>);})()}
       {(()=>{const _gm=(player.giocatoreMese1015||[]);const _u=_gm[_gm.length-1];if(!_u||!_u.won||_u.visto||milestoneModal||careerMomentModal||_g1015())return null;
         const _chiudi=()=>setPlayer(q=>({...q,giocatoreMese1015:(q.giocatoreMese1015||[]).map(a=>a===_u||(a&&a.season===_u.season&&a.week===_u.week)?{...a,visto:true}:a)}));
         return(<Modal z={9996} cpm="giocatore-mese1015" title={"⭐ Giocatore del mese · "+_u.month} onClose={_chiudi} dismissable={false} footer={<Btn onClick={_chiudi} fw>Grande!</Btn>}>
@@ -12547,6 +12557,9 @@ const getThisWeekMatchday=()=>{
       {/* PROFILE  (req #12 – avatar/colori) */}
       {tab==="profile"&&(
         <div style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
+          {typeof CardGolTappe435==="function"&&<CardGolTappe435 player={player}/>}
+          {typeof CardDieciAnni447==="function"&&<CardDieciAnni447 player={player} onApri={u=>setRivediDA447(u)}/>}{/* [giro 1137 · PO-447] */}{/* [giro 1137 · PO-435] */}
+          {typeof CardSfide390==="function"&&<CardSfide390 player={player}/>}{/* [giro 1137 · PO-390] */}
           {(()=>{/* [giro 1135 · PO-422] La Primavera saluta: foto di gruppo (figurine dei compagni) + messaggi. Solo lettura. */
             const _s=player.primaveraSaluta1135;if(!_s||(typeof window!=='undefined'&&window.__CPM_NO_G1135))return null;
             return(<Card data-cpm="primavera-saluta-1135" style={{padding:"12px 14px"}}>
