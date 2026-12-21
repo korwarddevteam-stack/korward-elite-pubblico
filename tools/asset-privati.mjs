@@ -28,6 +28,7 @@ const REGOLE = [
   /^assets\/hair-colors\//,
   /^assets\/teste470\/pelle\.webp$/,
   /^assets\/cgtrader-/,
+  /^assets\/bimbo-renderhub\//,/* 21/12: il bimbo (RenderHub, Extended Use: va bene nel gioco, non si ridistribuisce il file) e la sua licenza stanno solo nel repo privato */
 ];
 export const privato = (rel) => REGOLE.some((r) => r.test(rel.split(path.sep).join('/')));
 
