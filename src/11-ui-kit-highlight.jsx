@@ -3895,6 +3895,28 @@ function intentLabelDedup(lbl,idx,arr){
   if(arr)for(let j=0;j<idx;j++){if(arr[j]&&intentLabel(arr[j].label)===l)return lbl;}
   return l;
 }
+/* [giro 1138 · PO-389, scelta PO 21/12 «Sì, falla»] OGNI OPZIONE DICE RISCHIO E VANTAGGIO. Le etichette mostrate sono poche e generiche
+   («Conclusione precisa» per dieci azioni diverse): il giocatore sceglieva senza sapere cosa cambiava. Sotto il nome della giocata ora
+   c'e' una riga costruita SOLO da dati veri dell'azione, mai scritta a mano: il rischio dal bonus di difficolta' (`bon`, lo stesso che
+   entra in succRate) confrontato con le altre opzioni della stessa scena (piu' sicura · piu' rischiosa), il vantaggio dal premio (`rew`),
+   la conseguenza dell'errore da `fail`, e «stanca di piu'» quando costa energia (`nrg` >= 16). Esempio: «Piu' rischiosa · punti al gol ·
+   se sbagli: occasione sprecata». Solo testo mostrato: act.label, deriveHL e i guardiani delle etichette non cambiano.
+   Rosso window.__CPM_NO_G389 = nessuna riga. Guardiano opzioni-389. */
+const _VANT389={goal:"punti al gol",assist:"servi un compagno",recovery:"recuperi palla",save:"chiudi il tiro",possession:"tieni palla"};
+const _ERR389={miss_easy:"occasione sprecata",miss:"tiro fuori",intercept:"palla persa",nothing:"niente di grave",foul:"fallo",through:"ti superano",goal_against:"gol subito",loose:"palla vagante"};
+function rischioVantaggio389(a,arr){
+  if(!a||(typeof window!=='undefined'&&window.__CPM_NO_G389))return "";
+  const bons=(arr||[]).map(x=>(x&&typeof x.bon==="number")?x.bon:0),b=(typeof a.bon==="number")?a.bon:0;
+  const mx=bons.length?Math.max(...bons):b,mn=bons.length?Math.min(...bons):b;
+  let r;
+  if(bons.length>=2&&mx-mn>=4)r=b===mx?"Più sicura":b===mn?"Più rischiosa":"Rischio medio";
+  else r=b>=8?"Sicura":b<=-4?"Rischiosa":"Rischio medio";
+  const _base=(x,rr)=>[rr,_VANT389[x.rew]||"",_ERR389[x.fail]?"se sbagli: "+_ERR389[x.fail]:"",(x.nrg|0)>=16?"stanca di più":""].filter(Boolean).join(" · ");
+  const me=_base(a,r);
+  /* se un'altra opzione della scena ha gli stessi numeri, si aggiunge cio' che le distingue davvero: la dote che decide l'esito (a.stat) */
+  const gemella=(arr||[]).some(x=>{if(!x||x===a)return false;const bx=(typeof x.bon==="number")?x.bon:0;const rx=(bons.length>=2&&mx-mn>=4)?(bx===mx?"Più sicura":bx===mn?"Più rischiosa":"Rischio medio"):(bx>=8?"Sicura":bx<=-4?"Rischiosa":"Rischio medio");return _base(x,rx)===me;});
+  return gemella&&a.stat?me+" · conta: "+a.stat:me;
+}
 // ── [5.77.0 MOT-1] MICRO-SIMULATORE DI SFONDO ────────────────────────────────────
 //   La partita ATTORNO all'eroe è simulata, non un roll fisso: per ogni minuto di clock ogni squadra ha
 //   una probabilità di GOL derivata da prestigio, OVR dell'eroe, momentum e possesso (finalmente ATTUATORI
