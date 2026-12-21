@@ -261,6 +261,20 @@ relative al gruppo dello stadio (che gira alla ripresa, 7.732).
 angoli + testate **+5,0%** (inglese misurato tre volte: +20,8 / +2,2 / -2,1, rumore). stadi-071 verde (arena 297 mesh sul
 tetto di 300: quasi pieno), stadi-70, folla-499, serata-314 verdi. Foto `testate-prima-dopo.jpg`.
 
+## Pezzo 16 — angoli chiusi alti fino al colmo e coperti (rosso `__CPM_NO_G2112O`)
+
+**Misura (cross gi50 di notte, camera alta, moderno/tedesco).** Negli stadi ad angoli chiusi la gradinata d'angolo era alta
+l'80% della media delle due tribune: fra le due restava una tacca di cielo nero coi palazzi illuminati, e la copertura
+completa si interrompeva sull'angolo.
+
+**Correzione (src/11).** Con `corner:"closed"` (moderno, tedesco, spagnolo, olandese; non l'arena, che ha la corona) la
+gradinata d'angolo sale al colmo delle tribune che unisce; con copertura completa ha la sua falda inclinata con filo di
+gronda e travi, e il maxischermo d'angolo pende sotto il filo della falda, sopra i gradoni. Curve e angoli aperti invariati.
+
+**Guardiano** `angoli-2112` esteso (alti 4 e coperti 4 su moderno/tedesco/olandese, alti 4 sullo spagnolo, nessun angolo
+alzato dove non e' chiuso); rosso M+N+O esce 1. Costo complessivo **+5,3%** (tedesco +12,4%, moderno +11,8%: piu' tifosi
+sulla gradinata piu' alta). stadi-071 e stadi-70 verdi. Foto `angoli-chiusi-prima-dopo.jpg` (notte: angolo, dall'alto, cross).
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
