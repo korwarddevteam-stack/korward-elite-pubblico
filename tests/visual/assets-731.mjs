@@ -20,7 +20,7 @@ let ko = 0; const no = m => { ko++; console.log('❌ ' + m); }, si = m => consol
 /* 1. ogni file di assets/ ha una riga, uno per volta */
 const assets = ls('assets'), scoperti = assets.filter(f => !mappa.MAPPA.some(([re]) => re.test(f)));
 scoperti.length ? no(`${scoperti.length} file di assets/ senza riga di mappa (es. ${scoperti.slice(0, 3).join(', ')})`) : si(`${assets.length} file di assets/ tutti con una riga di mappa`);
-const fam = { 'assets/footballer.glb': ['d7-corpi', 'sw-cache-120', 'mister-77'], 'assets/anim-kick.glb': ['clip-180'], [assets.find(f => f.startsWith('assets/portraits/'))]: ['ritratto-171-72', 'teste-488'], 'assets/audio/x.ogg': ['audio-149', 'brusio-238'] };
+const fam = { 'assets/footballer.glb': ['avvio-233', 'sw-cache-120', 'mister-77']/* [giro 1133] d7-corpi non sta piu' in nessuna riga della mappa */, 'assets/anim-kick.glb': ['clip-180'], [assets.find(f => f.startsWith('assets/portraits/'))]: ['ritratto-171-72', 'teste-488'], 'assets/audio/x.ogg': ['audio-149', 'brusio-238'] };
 for (const [f, g] of Object.entries(fam)) {
   const s = dir([f]);
   s.tipo === 'trenino' && g.every(n => s.perFile[f].includes(n)) && s.perFile[f].length < 25 ? si(`${f}: trenino di ${s.perFile[f].length} guardiani, con ${g.join(', ')}`) : no(`${f}: ${s.tipo} ${JSON.stringify(s.scoperti)}`);

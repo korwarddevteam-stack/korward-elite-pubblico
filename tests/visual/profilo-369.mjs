@@ -30,8 +30,8 @@ async function creaDavvero(browser, port, prova, flags) {
   await page.addInitScript((fl) => { window.__CPM_GLB = false; for (const f of fl) window[f] = 1; try { localStorage.setItem('cpm-intro-seen', '1'); } catch (e) {} }, flags);
   try {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
-    await page.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /^\s*Nuova carriera\s*$/.test(x.textContent || '')), null, { timeout: 90000 });
-    await page.evaluate(() => [...document.querySelectorAll('button')].find(x => /^\s*Nuova carriera\s*$/.test(x.textContent || '')).click());
+    await page.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /^[^A-Za-z]*Nuova carriera[^A-Za-z]*$/i/* [giro 1133] il tasto della home scrive «⚽Nuova carriera→»: il testo non e' piu' nudo */.test(x.textContent || '')), null, { timeout: 90000 });
+    await page.evaluate(() => [...document.querySelectorAll('button')].find(x => /^[^A-Za-z]*Nuova carriera[^A-Za-z]*$/i/* [giro 1133] il tasto della home scrive «⚽Nuova carriera→»: il testo non e' piu' nudo */.test(x.textContent || '')).click());
     await page.waitForFunction(() => /Crea il tuo calciatore/i.test(document.body.innerText), null, { timeout: 20000 });
     await page.evaluate((id) => { const lbl = AVATARS[id].label; const b = [...document.querySelectorAll('.cpm-create button[title]')].find(x => x.getAttribute('title') === lbl); if (b) b.click(); }, prova.avatarId);
     await page.fill('input[name="cpm-hero-name"]', prova.name); await page.selectOption('[data-cpm="crea-nazione"]', prova.nation).catch(() => {});

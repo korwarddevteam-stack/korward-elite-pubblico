@@ -175,6 +175,11 @@ jobs:
         run: |
           python3 -c "import numpy, PIL" 2>/dev/null || python3 -m pip install --quiet --user --break-system-packages numpy pillow || sudo apt-get install -y -q python3-numpy python3-pil
           python3 -c "import numpy, PIL; print('numpy', numpy.__version__, 'Pillow', PIL.__version__)"
+      - name: ffmpeg di sistema (giro 1133)
+        # [giro 1133, PO-1363] audio-172/149/161 e le sonde del suono lanciano `ffmpeg` dal PATH: sul runner non c'e' (FileNotFoundError nel treno 50747062372).
+        run: |
+          command -v ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg
+          ffmpeg -version | head -1
       - name: Chromium (Playwright, nel runner)
         run: |
           t0=$(date +%s)

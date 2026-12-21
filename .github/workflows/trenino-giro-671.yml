@@ -131,6 +131,8 @@ jobs:
       - name: Python con numpy e Pillow
         run: |
           python3 -c "import numpy, PIL" 2>/dev/null || python3 -m pip install --quiet --user --break-system-packages numpy pillow || sudo apt-get install -y -q python3-numpy python3-pil
+      - name: ffmpeg di sistema (giro 1133)
+        run: command -v ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg
       - name: Chromium (Playwright, nel runner)
         run: |
           npx playwright install --with-deps chromium

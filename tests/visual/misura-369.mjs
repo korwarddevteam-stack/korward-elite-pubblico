@@ -34,7 +34,7 @@ async function nuovaPagina(browser, port, flags, init) {
 export async function misuraCreazione(browser, port, prova, flags = [], foto = null) {
   const { page, errors } = await nuovaPagina(browser, port, flags, null);
   try {
-    await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /^\s*Nuova carriera\s*$/.test(x.textContent || '')); if (b) b.click(); });
+    await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /^[^A-Za-z]*Nuova carriera[^A-Za-z]*$/i/* [giro 1133] il tasto della home scrive «⚽Nuova carriera→»: il testo non e' piu' nudo */.test(x.textContent || '')); if (b) b.click(); });
     await page.waitForFunction(() => /Crea il tuo calciatore/i.test(document.body.innerText), null, { timeout: 20000 });
     await sleep(500);
     await page.evaluate((id) => { const lbl = (typeof AVATARS !== 'undefined' && AVATARS[id]) ? AVATARS[id].label : null;

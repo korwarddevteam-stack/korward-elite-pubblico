@@ -92,13 +92,13 @@ async function percorso(w, h, rosso, avvio) {
   try {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 90000 });
     await scr(page, 'home');
-    await page.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /^\s*Nuova carriera\s*$/.test(x.textContent || '')), null, { timeout: 90000 });
+    await page.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /^[^A-Za-z]*Nuova carriera[^A-Za-z]*$/i/* [giro 1133] il tasto della home scrive «⚽Nuova carriera→»: il testo non e' piu' nudo */.test(x.textContent || '')), null, { timeout: 90000 });
     await sleep(1500); await foto('1-home');
     const s0 = await stato(page);
     righe.push(`prima del primo tocco: contesti ${s0.ctx} · sorgenti ${s0.nSrc}`);
     if (s0.nSrc > 0) ko.push(`${tag}: ${s0.nSrc} suoni partiti prima del primo tocco`);
     await giudicaTasto('home', { muto: avvio === 'muto' });
-    await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /^\s*Nuova carriera\s*$/.test(x.textContent || '')); b.setAttribute('data-p427', 'home'); });
+    await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /^[^A-Za-z]*Nuova carriera[^A-Za-z]*$/i/* [giro 1133] il tasto della home scrive «⚽Nuova carriera→»: il testo non e' piu' nudo */.test(x.textContent || '')); b.setAttribute('data-p427', 'home'); });
     await page.click('[data-p427="home"]');
     await scr(page, 'crea');
     await page.waitForSelector('[data-cpm="crea-avanti-v2"]', { timeout: 30000 }); await sleep(2500); await foto('2-crea');
@@ -169,8 +169,8 @@ async function muto(w, h) {
   const ko = [], righe = [], tag = `muto-dal-primo-suono ${w}px`;
   try {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 90000 }); await scr(page, 'home');
-    await page.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /^\s*Nuova carriera\s*$/.test(x.textContent || '')), null, { timeout: 90000 });
-    await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /^\s*Nuova carriera\s*$/.test(x.textContent || '')); b.setAttribute('data-p427', 'home'); });
+    await page.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /^[^A-Za-z]*Nuova carriera[^A-Za-z]*$/i/* [giro 1133] il tasto della home scrive «⚽Nuova carriera→»: il testo non e' piu' nudo */.test(x.textContent || '')), null, { timeout: 90000 });
+    await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /^[^A-Za-z]*Nuova carriera[^A-Za-z]*$/i/* [giro 1133] il tasto della home scrive «⚽Nuova carriera→»: il testo non e' piu' nudo */.test(x.textContent || '')); b.setAttribute('data-p427', 'home'); });
     await page.click('[data-p427="home"]'); await scr(page, 'crea');
     await page.waitForSelector('[data-cpm="crea-avanti-v2"]', { timeout: 30000 }); await sleep(2000);
     await page.fill('input[name="cpm-hero-name"]', 'Luca Sereni'); await page.click('[data-cpm="crea-avanti-v2"]'); await scr(page, 'intro');

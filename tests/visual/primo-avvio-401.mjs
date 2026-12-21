@@ -74,9 +74,9 @@ async function percorso(w, h, rosso) {
   try {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 90000 });
     /* 1 Home */
-    await page.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /^\s*Nuova carriera\s*$/.test(x.textContent || '')), null, { timeout: 90000 });
+    await page.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /^[^A-Za-z]*Nuova carriera[^A-Za-z]*$/i/* [giro 1133] il tasto della home scrive «⚽Nuova carriera→»: il testo non e' piu' nudo */.test(x.textContent || '')), null, { timeout: 90000 });
     await sleep(700); await foto('1-home');
-    const eHome = await esame(page, 'button'); const az1 = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /^\s*Nuova carriera\s*$/.test(x.textContent || '')); if (!b) return null; b.setAttribute('data-p401', 'home'); return 1; });
+    const eHome = await esame(page, 'button'); const az1 = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /^[^A-Za-z]*Nuova carriera[^A-Za-z]*$/i/* [giro 1133] il tasto della home scrive «⚽Nuova carriera→»: il testo non e' piu' nudo */.test(x.textContent || '')); if (!b) return null; b.setAttribute('data-p401', 'home'); return 1; });
     giudica('home', { ...eHome, ...(await esame(page, '[data-p401="home"]')) });
     const spiega = await page.evaluate(() => /provin/i.test(document.body.innerText) && /club/i.test(document.body.innerText));
     if (!spiega) ko.push(`${w}px home: non spiega in poche parole cosa si fa (provini, club)`);

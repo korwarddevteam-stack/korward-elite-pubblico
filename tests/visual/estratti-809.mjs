@@ -156,6 +156,11 @@ voce('conferenza-192.mjs', ["const a = S7.indexOf('const INTERVIEW_QS=['", "cons
   const m = S18.match(/const _no192=([^;]+);\s*const _pool=INTERVIEW_QS\.filter\((q=>.+?)\);\n/); if (!m) throw new Error('filtro _no192 non trovato in src/18');
   return [['INTERVIEW_QS', avvolgi([...nomi, ...stub], 'return ' + corpo), {}], ['_no192', avvolgi(['window'], 'return ' + m[1]), {}], ['filtro pool', avvolgi(['_no192', 'player', 'derby'], 'return ' + m[2]), {}]];
 });
+/* [giro 1133] passo-1071 valuta in node la sola espressione del ritardo della corsa, estratta da src/18 con la stessa regex della sonda */
+voce('passo-1071.mjs', ['return eval(m[1])'], 'nodo', () => {
+  const m = SRC('18-career-app.jsx').match(/setTimeout\(\(\)=>setSaltaTick163\(x=>x\+1\),(.+?)\);(?:\/\*|return)/); if (!m) throw new Error('ritardo della corsa non trovato');
+  return [['ritardo corsa (src/18)', avvolgi(['window', '_CPM_TEST'], 'return ' + m[1]), {}]];
+});
 voce('npd-756.mjs', ["new Function('return ' + m[0]"], 'nodo', () => {
   const m = SONDA('lib/partita-166.mjs').match(/export function seq166\(ev\) \{[^\n]*/); if (!m) throw new Error('seq166 non trovata');
   return [['seq166', avvolgi([], 'return ' + m[0].replace(/^export /, '').replace(/^function seq166/, 'function')), {}]];
@@ -253,6 +258,9 @@ for (const f of ['archivio/_festa47-foto.mjs', 'archivio/_gala-foto.mjs', 'archi
   COSTRUZIONE[f] = 'il testo e\' CPM_INIT, scritto da chi lancia la sonda (new Function(process.env.CPM_INIT) per addInitScript): niente estratto dal gioco';
 /* [giro 1033 · PO-1237] `eval(comp)`: `comp` e' il NOME di un componente del gioco (es. 'ModalePartita') risolto nella pagina del gioco: niente testo estratto */
 for (const f of ['censimento-scene-1029.mjs', 'fluidita-1029.mjs', 'mani-1029.mjs', 'ombre-1029.mjs', 'passi-1029.mjs', 'volti-1029.mjs'])
+  COSTRUZIONE[f] = "eval(<nome di componente>) nella pagina del gioco: il nome lo passa la sonda, non c'e' testo estratto";
+/* [giro 1133] stessa famiglia del giro 1033: `eval(comp)` risolve il NOME di un componente nella pagina del gioco, nessun testo estratto */
+for (const f of ['capelli-parata-1029.mjs', 'costo-scene-1073.mjs', 'mani-primo-piano-1105.mjs', 'misura-1043.mjs', 'polsini-1105.mjs', 'statura-1096.mjs', 'tuta-1106.mjs', 'volti-1073.mjs'])
   COSTRUZIONE[f] = "eval(<nome di componente>) nella pagina del gioco: il nome lo passa la sonda, non c'e' testo estratto";
 COSTRUZIONE['clip-180.mjs'] = 'valuta GLTFLoader.js da node_modules/three (libreria di terzi, non estratto dal gioco)';
 
