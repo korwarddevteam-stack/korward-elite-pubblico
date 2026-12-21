@@ -218,6 +218,34 @@ cartellino (verde) e fallo-1022 (verde). Foto `giro-hl2112/arbitro-prima-dopo.jp
 - Angoli dello stadio del provino: gli angoli sono aperti fra le tribune e dietro si vede un volume grigio pieno. Non l'ho toccato: lo stadio ha i suoi guardiani (stadi-064, stadi-071) e servirebbe una scelta di stile.
 - Esultanze in trasferta: le sorveglia gia' `esultanza-420` (corsa verso i propri tifosi, in casa e fuori).
 
+## Pezzo 14 — angoli degli stadi rifiniti in ogni stile (rosso `__CPM_NO_G2112M`)
+
+Richiesta (coordinatore 21/12, per il PO «alle scene 3D aumenta e migliora i dettagli»): niente blocco grigio, angoli rifiniti
+e realistici secondo lo stile, tutti gli stili, costo sotto il 15% dei fotogrammi.
+
+**Misura (galleria, viste nuove «angolo»/«angolo2», 18 casi, giorno).** Angoli pieni (moderno, tedesco, spagnolo, olandese,
+arena, storico, sudamericano, catino, provino): rampa liscia senza scale ne' parapetto; il basamento 24x24 NON era girato con la
+rampa e il suo spigolo sporgeva circa 5 u verso la bandierina (il «blocco grigio» al piede dell'angolo). Angoli aperti
+(provincia, comunale, inglese, francese, borgo, mattoni): fra le due tribune il vuoto fino ai palazzi del fondale.
+
+**Correzione (src/11, `_dett2112` accanto ai settori d'angolo).**
+- Pieno: basamento girato con la rampa; parapetto al piede col filo nel colore del club; due scale con gradini e corrimano;
+  un vomitorio a meta' rampa; ringhiera in cima; negli stadi grandi coperti (livello >= 2, non arena/catino) un maxischermo
+  d'angolo su due angoli opposti, spostato di lato quando nell'angolo c'e' una torre di luce (spagnolo).
+- Aperto: muro di cinta col filo del club e un cancello; tribunetta d'angolo (comunale, mattoni, provincia grande, legacy;
+  in acciaio sotto i 12.000 posti) con parapetto, scala e ringhiera; inglese/francese: maxischermo su traliccio in due angoli
+  opposti (nel varco stretto dell'inglese sale nella V fra le tribune) e tribunetta negli altri due; borgo: solo muro e cancello.
+- Il fronte si calcola sullo spazio libero fra i basamenti delle due tribune. I pezzi piccoli si fondono a fine costruzione in
+  una InstancedMesh per (geometria, materiale) su tutto lo stadio.
+
+**Guardiano `npm run angoli-2112`** (9 stili, verde + rosso): conteggi per stile dal testimone `__CPM_ANGOLI2112` e costo
+(mediana fra due fotogrammi, viste angolo + TV) contro gli angoli di prima sullo stesso stile.
+Verde: tutti gli stili trattati, costo complessivo **+2,5%** (per stile da -2,1% a +7,5%); mesh dell'impianto +4..+18.
+Rosso: angoli trattati 0 su 4, il guardiano esce 1. Anche verdi: stadi-071 (tetto mesh 300: mattoni 260, arena 295),
+stadi-70, stadi-064, tunnel-285, folla-499.
+
+Foto: `angoli-prima-dopo.jpg` (comunale aperto, provino pieno, francese aperto; 412 px, giorno).
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
