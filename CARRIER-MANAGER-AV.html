@@ -31117,7 +31117,19 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           let _dx9=_gx-refMesh.position.x,_dz9=_gz-refMesh.position.z;const _dl9=Math.hypot(_dx9,_dz9),_mx9=8*aDt;if(_dl9>_mx9){_dx9*=_mx9/_dl9;_dz9*=_mx9/_dl9;}
           refMesh.position.x+=_dx9;refMesh.position.z+=_dz9;
           if(typeof window!=='undefined'&&window.__CPM_CARTA9_REC){try{const W=(window.__CPM_CARTA9=window.__CPM_CARTA9||{fotogrammi:0});W.fotogrammi++;W.col=_c9.col;W.idx=_c9.idx;if(W.tx0==null){W.dalContrasto=!!_c9.dalContrasto;W.opp=oppActType||null;W.oppUguale=oppMesh===_c9m;W.oppDaEroe=oppMesh?+Math.hypot(oppMesh.position.x-hero.position.x,oppMesh.position.z-hero.position.z).toFixed(1):null;W.colpDaEroe=+Math.hypot(_c9m.position.x-hero.position.x,_c9m.position.z-hero.position.z).toFixed(1);W.tx0=+_c9m.position.x.toFixed(1);W.tz0=+_c9m.position.z.toFixed(1);}W.tx=+_c9m.position.x.toFixed(1);W.tz=+_c9m.position.z.toFixed(1);W.rx=+refMesh.position.x.toFixed(1);W.rz=+refMesh.position.z.toFixed(1);W.hx=+hero.position.x.toFixed(1);W.hz=+hero.position.z.toFixed(1);W.dist=+Math.hypot(refMesh.position.x-_c9m.position.x,refMesh.position.z-_c9m.position.z).toFixed(2);W.t=+_c9.t.toFixed(2);}catch(_e9){}}}
-        else if(isHL){refMesh.position.x+=(-90-refMesh.position.x)*Math.min(aDt*10,1);}
+        else if(isHL&&isResult&&sr.current._vit1022&&sr.current._vit1022.mesh&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112J)){/* [giro hl2112, pezzo 10 · Antonio 21/12
+             «dettagli di qualita', credibili e realistici»] L'ARBITRO FISCHIA IL FALLO. MISURATO (censimento falli gi131/gi137, 412 px): su un fallo
+             senza cartellino l'arbitro restava fuori campo (x -90, regola 3DV-10 degli highlight): chi cadeva a terra, la riga diceva «punizione»
+             e nessuno la dava. Ora arriva di corsa dal lato della camera (80 gradi, come il cartellino) a 3,6 u dal punto del fallo, si ferma e
+             col braccio teso indica la direzione della punizione. Rosso __CPM_NO_G2112J (fuori campo come prima). */
+          const _V=sr.current._vit1022,_vp=_V.p;let _F=sr.current._fis2112;if(!_F||_F.k!==_V.k)_F=sr.current._fis2112={k:_V.k,t:0,ta:-1,on:false};
+          let _vx=camera.position.x-_vp.x,_vz=camera.position.z-_vp.z;const _vl=Math.hypot(_vx,_vz)||1;_vx/=_vl;_vz/=_vl;
+          const _ca=Math.cos(1.4),_sa=Math.sin(1.4);const _ox=_vx*_ca-_vz*_sa,_oz=_vx*_sa+_vz*_ca;
+          const _gx=_vp.x+_ox*3.6,_gz=_vp.z+_oz*3.6;
+          if(!_F.on){refMesh.position.x=_vp.x+_ox*11;refMesh.position.z=_vp.z+_oz*11;_F.on=true;}
+          _F.t+=aDt;let _dxF=_gx-refMesh.position.x,_dzF=_gz-refMesh.position.z;const _dlF=Math.hypot(_dxF,_dzF),_mxF=7*aDt;if(_dlF>_mxF){_dxF*=_mxF/_dlF;_dzF*=_mxF/_dlF;}
+          refMesh.position.x+=_dxF;refMesh.position.z+=_dzF;if(_F.ta<0&&_dlF<0.5)_F.ta=_F.t;}
+        else if(isHL){sr.current._fis2112=null;refMesh.position.x+=(-90-refMesh.position.x)*Math.min(aDt*10,1);}
         else{
           /* [7.303.0 collaudo PO «l'arbitro durante la cronaca è una scheggia impazzita, riduci i movimenti»]
              il lato su cui si teneva era `bz>=0?1:-1`: bastava che il pallone sfiorasse la mediana perché il
@@ -35834,7 +35846,22 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               if(typeof window!=='undefined'&&window.__CPM_CARTA9_REC){try{const W=(window.__CPM_CARTA9=window.__CPM_CARTA9||{});R.updateMatrixWorld(true);const hd=_findBone904(R,/Head$/i);const hp=hd?hd.getWorldPosition(new THREE.Vector3()):null;
                 W.manoSopraTesta=Math.max(W.manoSopraTesta||-9,hp?+(v.a.y-hp.y).toFixed(2):-9);W.cartaVista=(W.cartaVista|0)+1;W.colore=_c9.col;{const _ca9=glbAvatars.find(a=>a&&_c9.m&&a.proc===_c9.m);W.colpevoleDisegnato=_ca9?(_ca9.root.visible?1:0):-1;W.colpVis=(W.colpVis|0)+(_ca9&&_ca9.root.visible?1:0);}W.ossa=[B.u.name,B.l.name,B.h.name];B.u.getWorldPosition(v.b);B.l.getWorldPosition(v.d);W.omeroSu=+(v.d.clone().sub(v.b).normalize().y).toFixed(2);W.spalla=hp?+(v.b.y-hp.y).toFixed(2):null;W.lung=+v.d.distanceTo(v.b).toFixed(3);}catch(_eW){}}}
             else _cm.visible=false;}catch(_e9){_cm.visible=false;}}
-          else _cm.visible=false;}}
+          else _cm.visible=false;
+          /* [giro hl2112, pezzo 10] senza cartellino, sul fallo fischiato: braccio destro teso verso la porta di chi batte la punizione
+             (la nostra, -x), un poco sopra la spalla; rampa d'arrivo 0,3 s da quando l'arbitro e' fermo sul suo punto. */
+          const _F=sr.current._fis2112;const _kF=(!_c9&&_F&&_F.ta>=0)?Math.min(1,Math.max(0,(_F.t-_F.ta)/0.3)):0;
+          if(_kF>0.01){try{const R=_ra.visualRoot||_ra.root;
+            if(_ra._b9===undefined){const f=re=>_findBone904(R,re);const u=f(/^(upperarm_r|(mixamorig:?)?RightArm)$/i),l=f(/^(lowerarm_r|(mixamorig:?)?RightForeArm)$/i),h=f(/^(hand_r|(mixamorig:?)?RightHand)$/i);_ra._b9=(u&&l&&h)?{u,l,h}:null;_ra._h9=_altezza7(_ra)||1.8;}
+            const B=_ra._b9;if(B){const v=sr.current._v9||(sr.current._v9={a:new THREE.Vector3(),b:new THREE.Vector3(),d:new THREE.Vector3(),t:new THREE.Vector3(),q:new THREE.Quaternion(),pw:new THREE.Quaternion()});
+              v.t.set(-1,0.38,0).normalize();
+              const aim=(bone,child)=>{bone.updateMatrixWorld(true);bone.getWorldPosition(v.a);child.getWorldPosition(v.b);v.d.subVectors(v.b,v.a).normalize();
+                const dir=v.d.clone().lerp(v.t,_kF).normalize();v.q.setFromUnitVectors(v.d,dir);bone.parent.updateMatrixWorld(true);bone.parent.getWorldQuaternion(v.pw);
+                bone.quaternion.copy(v.pw.clone().invert().multiply(v.q).multiply(v.pw).multiply(bone.quaternion.clone()));bone.updateMatrixWorld(true);};
+              R.updateMatrixWorld(true);aim(B.u,B.l);aim(B.l,B.h);
+              if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_FIS2112=window.__CPM_FIS2112||{f:0});W.f++;B.u.getWorldPosition(v.a);B.h.getWorldPosition(v.b);v.d.subVectors(v.b,v.a).normalize();W.dir=Math.max(W.dir||-1,+(-v.d.x).toFixed(2));
+                const _Vv=sr.current._vit1022;W.dist=_Vv?+Math.hypot(refMesh.position.x-_Vv.p.x,refMesh.position.z-_Vv.p.z).toFixed(2):null;
+                const _pp=refMesh.position.clone();_pp.y=1.2;_pp.project(camera);if(Math.abs(_pp.x)<=1&&_pp.y>-0.45&&_pp.y<=1&&_pp.z<1)W.inQuadro=(W.inQuadro|0)+1;W.vis=_ra.root.visible?1:0;}catch(_e){}}}
+          }catch(_eF){}}}}
         /* [hl-credibili] LE MANI DEL CORO SULLA SCHIENA DEL MARCATORE, dopo clip e postura (come l'abbraccio dello scambio): si disfa in
            testa e si riscrive a ogni fotogramma col peso _w2112 (rampa d'arrivo e di congedo). */
         if(sr.current._coro637&&sr.current._coro637.run){try{const _on2112=_g2112a();const _hA=(glbAvatars||[]).find(a=>a&&a.proc===hero),_rh=_hA&&(_hA.visualRoot||_hA.root);let _n2112=0;

@@ -172,6 +172,20 @@ Guardiano `npm run rete-2112` (riga MAPPA di src/11 e src/17): camera ferma dava
 senza reti, differenza solo nella bocca. Verde: vicino 16,7% di pixel con filo visibile, lontano 13,7%, variazione media 2,9/2,0
 (nessuna lastra). Rosso: vicino 4,9%, lontano 0,1%. Di giorno: griglia leggera, nessuna lastra. Foto `giro-hl2112/rete-prima-dopo.jpg`.
 
+## Pezzo 10 — l'arbitro fischia il fallo (rosso `__CPM_NO_G2112J`)
+
+Difetto (censimento falli gi131/gi137, 412 px): su un fallo dell'eroe senza cartellino l'arbitro restava fuori campo per tutto
+l'esito (regola 3DV-10: negli highlight esce a x -90). Chi subiva cadeva e la riga diceva «punizione», ma nessuno la dava.
+
+Correzione (`src/12`): nell'esito, se c'e' un fallo dell'eroe (canale `_vit1022`) e nessun cartellino, l'arbitro entra a 11 u dal
+punto del fallo dal lato della camera (80 gradi, come il cartellino 7.999.9). Corre a 7 u/s fino a 3,6 u, si ferma e col braccio
+destro teso indica la porta di chi batte la punizione (stessa tecnica del braccio del cartellino, rampa 0,3 s). Con il cartellino
+comanda il cartellino.
+
+Guardiano `npm run arbitro-2112` (riga MAPPA di src/12): verde gi131 (fallo tattico riuscito) e gi31 (fallo da esito fallito), braccio
+57 fotogrammi, arbitro a 3,6 u, braccio verso -x 0,99, nel quadro sopra il pannello 100%. Rosso: braccio 0 in entrambe. Rigiocati
+cartellino (verde) e fallo-1022 (verde). Foto `giro-hl2112/arbitro-prima-dopo.jpg`.
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
