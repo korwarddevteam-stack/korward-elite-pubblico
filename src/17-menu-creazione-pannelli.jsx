@@ -1881,13 +1881,119 @@ const CAREER_MILESTONES=[
   {id:"ovr80",check:p=>(p.ovr||60)>=80,txt:"🌟 Livello 80 — TOP PLAYER!",color:TH.txAmber},
   {id:"ovr90",big:true,check:p=>(p.ovr||60)>=90,txt:"✨ Livello 90 — FUORICLASSE assoluto!",color:TH.accentText,sub:"Hai raggiunto la vetta del calcio mondiale. Rispettato da tutti."},
   // [7.8.21 collaudo tester «crea nuove milestone»] tier superiori + assist
-  {id:"g150",big:true,check:p=>(p.totalGoals||0)>=150,txt:"🔱 CENTOCINQUANTA GOL! Bomber leggendario.",color:"#be123c",sub:"Un totale che ti mette tra i più grandi realizzatori di sempre."},
+  {id:"g150",gol:150,big:true,check:p=>(p.totalGoals||0)>=150,txt:"🔱 CENTOCINQUANTA GOL! Bomber leggendario.",color:"#be123c",sub:"Un totale che ti mette tra i più grandi realizzatori di sempre."},
+  /* [giro 1137 · PO-435] tappe fino a 500 gol: messaggio, maglia celebrativa, voce nell'albo del Profilo, festa dei tifosi (vedi aggiungiTappa435) */
+  {id:"g200",gol:200,big:true,check:p=>(p.totalGoals||0)>=200,txt:"🎽 DUECENTO GOL! Una bandiera del gol.",color:"#be123c",sub:"Duecento volte hai fatto alzare lo stadio."},
+  {id:"g300",gol:300,big:true,check:p=>(p.totalGoals||0)>=300,txt:"🏅 TRECENTO GOL! Entri tra i grandissimi.",color:TH.accentText,sub:"Trecento reti: i numeri di un campione che resta."},
+  {id:"g400",gol:400,big:true,check:p=>(p.totalGoals||0)>=400,txt:"🌟 QUATTROCENTO GOL! Quasi irraggiungibile.",color:TH.goldText,sub:"Pochissimi nella storia del calcio sono arrivati fin qui."},
+  {id:"g500",gol:500,big:true,check:p=>(p.totalGoals||0)>=500,txt:"👑 CINQUECENTO GOL! Sei una leggenda.",color:TH.goldText,sub:"Cinquecento gol. Il tuo nome resta scritto per sempre."},
   {id:"m200",big:true,check:p=>(p.totalMatches||0)>=200,txt:"🏛️ 200 PRESENZE! Una carriera monumentale.",color:TH.accentText,sub:"Duecento partite di dedizione. Una bandiera vivente."},
   {id:"a10",check:p=>(p.totalAssists||0)>=10,txt:"🎯 10 assist in carriera — sai far giocare la squadra!",color:"#0891b2"},
   {id:"a25",check:p=>(p.totalAssists||0)>=25,txt:"🎨 25 assist in carriera! Rifinitore di classe.",color:TH.goldText},
   {id:"a50",big:true,check:p=>(p.totalAssists||0)>=50,txt:"🖌️ CINQUANTA ASSIST! Un regista offensivo raro.",color:TH.accentText,sub:"Non solo gol: illumini il gioco per i tuoi compagni."},
   {id:"ovr95",big:true,check:p=>(p.ovr||60)>=95,txt:"🚀 Livello 95 — TRA I MIGLIORI DI SEMPRE!",color:"#be123c",sub:"Pochissimi hanno mai toccato questa vetta. Sei tra loro."},
 ];
+/* [giro 1137 · PO-390] SFIDE DA GRANDE. Dalla 5ª stagione da professionista arrivano quattro sfide piu' grandi di quelle d'inizio carriera
+   (decisione di Antonio 21/12, «Si, falla»). Nessun contatore nuovo: ogni sfida si LEGGE dai dati che il gioco ha gia' (trofei, fascia,
+   presenze in Nazionale, club di partenza). Salvato solo p.sfide390={aperte:stagione,fatte:[{id,season}]} (facoltativo: assente = niente).
+   «Estero» = titolo di campionato vinto con un club di una nazione (bandiera) diversa da quella del primo club da professionista.
+   «Club piccolo» = prestigio <=72. Rosso: window.__CPM_NO_G390 (nessuna sfida, nessuna card). */
+const SFIDE390=[
+  {id:"estero",e:"🌍",t:"Vincere un campionato all'estero",d:"Un titolo di lega con un club di un altro paese.",premio:{pop:6,mor:6},
+   prog:p=>{const o=_origine390(p);if(!o)return{v:0,m:1};return{v:(p.trophies||[]).some(t=>t&&!t.type&&_natClub390(t.club)&&_natClub390(t.club)!==o)?1:0,m:1};}},
+  {id:"capitano",e:"🎖️",t:"Diventare capitano",d:"La fascia al braccio, per merito.",premio:{pop:5,mor:6},
+   prog:p=>({v:p.isCaptain===true?1:0,m:1})},
+  {id:"coppa_piccolo",e:"⭐",t:"Vincere una coppa europea con un club piccolo",d:"Una coppa europea con un club di prestigio 72 o meno.",premio:{pop:8,mor:7},
+   prog:p=>({v:(p.trophies||[]).some(t=>{if(!t||t.type!=="euro")return false;const c=CLUBS.find(x=>x.n===t.club);return !!c&&(c.p||99)<=72;})?1:0,m:1})},
+  {id:"caps100",e:"🛡️",t:"100 presenze in Nazionale",d:"Cento volte con la maglia della tua Nazionale.",premio:{pop:7,mor:6},
+   prog:p=>({v:Math.min(100,p.nationalCaps||0),m:100})}
+];
+const _natClub390=n=>{const c=CLUBS.find(x=>x.n===n);return c?c.nat:null;};
+const _origine390=p=>{const h=(p.history||[]).find(x=>x&&!/Primavera/i.test(String(x.league||""))&&x.clubId);const c=h?CLUBS.find(x=>x.id===h.clubId):null;return c?c.nat:(p.club&&_natClub390(p.club.n))||null;};
+const sfide390Attive=p=>{if(typeof window!=="undefined"&&window.__CPM_NO_G390)return[];if((p.proStatus||"u18")!=="pro"||(p.season||1)<5)return[];
+  const f=((p.sfide390&&p.sfide390.fatte)||[]);return SFIDE390.map(d=>{const g=f.find(x=>x.id===d.id),r=d.prog(p);return{...d,fatta:!!g||r.v>=r.m,season:g&&g.season,v:r.v,m:r.m};});};
+/* UN passo: apre le sfide alla 5ª stagione e chiude quelle compiute (premio: popolarita', morale, voce nel diario). Ritorna {p,msgs} o null se nulla cambia. */
+const passoSfide390=p=>{const at=sfide390Attive(p);if(!at.length)return null;const s0=p.sfide390||{aperte:0,fatte:[]};const msgs=[];let q=p,fatte=s0.fatte||[];let aperte=s0.aperte||0;
+  if(!aperte){aperte=p.season||5;msgs.push("🎯 Nuove sfide da grande: apri il Profilo.");q={...q,diary:capDiary([...(q.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🎯",headline:"Nuove sfide da grande",body:"Dopo anni di carriera ti aspettano quattro imprese piu' grandi: titolo all'estero, la fascia, una coppa europea con un club piccolo, cento presenze in Nazionale.",color:TH.goldText}])};}
+  at.forEach(a=>{if(a.fatta&&!fatte.some(x=>x.id===a.id)){fatte=[...fatte,{id:a.id,season:p.season||1}];msgs.push(a.e+" Sfida compiuta: "+a.t+"!");
+    q={...q,popularity:clamp((q.popularity||20)+a.premio.pop,0,100),morale:clamp((q.morale||70)+a.premio.mor,0,100),diary:capDiary([...(q.diary||[]),{season:p.season||1,week:p.week||1,type:"milestone",e:a.e,headline:"Sfida compiuta: "+a.t,body:"S."+(p.season||1)+" · "+a.d,color:TH.goldText}])};}});
+  if(aperte===s0.aperte&&fatte.length===(s0.fatte||[]).length)return null;
+  return{p:{...q,sfide390:{aperte,fatte}},msgs};};
+function CardSfide390({player}){const at=sfide390Attive(player);if(!at.length)return null;const n=at.filter(a=>a.fatta).length;
+  return(<Card data-cpm="sfide-390" style={{padding:"12px 14px"}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>Sfide da grande</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{n} su {at.length} compiute · aperte dalla stagione 5</div>
+    {at.map(a=>(<div key={a.id} data-sfida={a.id+(a.fatta?":ok":"")} style={{padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
+      <div style={{fontSize:FS.small,fontWeight:FW.bold,color:a.fatta?TH.txGreen:TH.text}}>{a.e} {a.t}{a.fatta?" ✓":""}</div>
+      <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{a.d}{a.m>1&&!a.fatta?" · "+a.v+"/"+a.m:""}{a.fatta&&a.season?" · compiuta nella stagione "+a.season:""}</div>
+      {a.m>1&&!a.fatta&&<div style={{height:4,borderRadius:RAD.pill,background:TH.cardBorder,marginTop:6}}><div style={{width:Math.round(100*a.v/a.m)+"%",height:4,borderRadius:RAD.pill,background:TH.accentText}}/></div>}
+    </div>))}
+  </Card>);}
+/* [giro 1137 · PO-435] TRAGUARDI DI GOL FINO A 500 (decisione di Antonio 21/12, «Si, falla»). A 150/200/300/400/500 gol di carriera:
+   messaggio (modale del traguardo), MAGLIA CELEBRATIVA nei colori del club del momento, VOCE NELL'ALBO (card del Profilo + diario) e FESTA DEI TIFOSI
+   (popolarita' e morale). Salvato p.golTappe435=[{gol,season,week,club,c,c2,msg}] (facoltativo; idempotente per gol). Rosso: __CPM_NO_G435. */
+const FESTA435={150:["{c}: lo stadio canta il tuo nome. Centocinquanta gol, e la curva non smette piu'.","Centocinquanta reti con questa maglia: i tifosi di {c} ti aspettano fuori per ringraziarti."],
+ 200:["Duecento gol! Lo stadio di {c} si ferma per applaudirti e la curva srotola uno striscione solo per te.","I tifosi di {c} accendono i fumogeni colorati: sono duecento gol e ognuno e' una festa."],
+ 300:["Trecento gol: la citta' ti dedica un coro nuovo e {c} ti consegna la maglia celebrativa davanti a tutto lo stadio.","Lo stadio di {c} si ferma. Trecento gol e un boato che non finisce piu'."],
+ 400:["Quattrocento gol! I tifosi di {c} riempiono il campo di sciarpe e ti portano in trionfo.","{c} ti dedica un murale: quattrocento gol sono storia, non statistica."],
+ 500:["Cinquecento gol! {c} e tutta la citta' in piazza per te: e' la festa piu' grande che si ricordi.","Mezzo migliaio di gol. {c} ti consegna la maglia d'oro, e i tifosi cantano fino a notte."]};
+const festaMsg435=(p,gol)=>{if(typeof window!=="undefined"&&window.__CPM_NO_G435)return"";const L=FESTA435[gol];if(!L)return"";const cl=(p.club&&(p.club.n||p.club.name))||"club";return L[hashStr(String(p.name||"")+"|"+gol)%L.length].replace("{c}",cl);};
+function Maglia435({c="#16a34a",c2="#ffffff",gol,size=64}){return(<svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={"Maglia celebrativa dei "+gol+" gol"}>
+  <path d="M30 8 L8 24 L19 43 L28 37 L28 92 L72 92 L72 37 L81 43 L92 24 L70 8 Q50 24 30 8Z" fill={c} stroke={c2} strokeWidth="2.5" strokeLinejoin="round"/>
+  <path d="M28 52 H72 V62 H28Z" fill={c2} opacity="0.35"/>
+  <path d="M38 8 Q50 20 62 8" fill="none" stroke={c2} strokeWidth="3"/>
+  <text x="50" y="50" textAnchor="middle" fontSize="20" fontWeight="800" fill={c2} fontFamily="inherit">{gol}</text>
+  <circle cx="50" cy="76" r="6" fill="#d4af37"/></svg>);}
+/* aggiunge UNA tappa all'albo (idempotente) e dà la festa: popolarita', morale, voce nel diario. p -> p */
+const aggiungiTappa435=(p,m)=>{if(typeof window!=="undefined"&&window.__CPM_NO_G435)return p;const gol=(m&&m.gol)|0;if(!gol)return p;const v=p.golTappe435||[];if(v.some(t=>t.gol===gol))return p;
+  const cl=p.club||{},msg=festaMsg435(p,gol),t={gol,season:p.season||1,week:p.week||1,club:cl.n||cl.name||"",c:cl.c||"#16a34a",c2:cl.c2||"#ffffff",msg};
+  return{...p,golTappe435:[...v,t],popularity:clamp((p.popularity||20)+(gol>=400?8:gol>=300?6:4),0,100),morale:clamp((p.morale||70)+6,0,100),
+    diary:capDiary([...(p.diary||[]),{season:t.season,week:t.week,type:"milestone",e:"🎽",headline:"Maglia dei "+gol+" gol",body:msg,color:TH.goldText}])};};
+function CardGolTappe435({player}){const v=(player.golTappe435||[]);if(!v.length||(typeof window!=="undefined"&&window.__CPM_NO_G435))return null;
+  return(<Card data-cpm="gol-tappe-435" style={{padding:"12px 14px"}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>Albo dei gol</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{player.totalGoals||0} gol in carriera · {v.length} maglie celebrative</div>
+    {v.slice().reverse().map(t=>(<div key={t.gol} data-tappa={t.gol} style={{display:"flex",gap:SP.md,alignItems:"center",padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
+      <div style={{flex:"0 0 56px"}}><Maglia435 c={t.c} c2={t.c2} gol={t.gol} size={56}/></div>
+      <div style={{minWidth:0}}><div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{t.gol} gol · S.{t.season}</div>
+        <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginTop:2}}>{t.msg||t.club}</div></div></div>))}
+  </Card>);}
+/* [giro 1137 · PO-447] «DIECI ANNI DI TE» (decisione di Antonio 21/12, «Si, falla»). Alla chiusura della 10ª e della 15ª stagione un riassunto con
+   i numeri del decennio (da p.history: gol/assist/presenze/club), le stagioni migliori, i trofei, i compagni piu' importanti (legame piu' alto) e un
+   messaggio del club e dei tifosi. Salvato p.dieciAnni447=[{season,...,visto}] (facoltativo). Le «stagioni migliori» sono per gol di stagione:
+   il gioco non registra ogni singolo gol, quindi non si inventano gol «piu' belli». Rosso: __CPM_NO_G447. */
+const MSG_CLUB447=["{n}, in {k} anni sei diventato una parte di questa storia. Grazie da tutto il club: porta aperta, sempre.","Il presidente: «{k} anni di {n}. Dire grazie e' poco: qui sarai sempre di casa.»","{k} stagioni, {g} gol: il club ti dedica questo riconoscimento. Orgogliosi di averti avuto."];
+const MSG_TIFOSI447=["La curva: «{n}, {k} anni di emozioni. Ti abbiamo cantato nei giorni belli e brutti, e continueremo.»","I tifosi ti scrivono: «Grazie per ogni gol, ogni corsa, ogni sorriso. {k} anni insieme non si scordano.»","Uno striscione in curva: «{k} ANNI DI TE». Sotto, migliaia di firme."];
+const riassuntoDecennio447=(p,k)=>{const H=(p.history||[]).filter(h=>h&&(h.season|0)<=k);if(!H.length)return null;
+  const somma=c=>H.reduce((x,h)=>x+(h[c]|0),0),gol=somma("goals"),ast=somma("assists"),pr=somma("matches");
+  const migliori=H.slice().sort((a,b)=>(b.goals|0)-(a.goals|0)||(a.season|0)-(b.season|0)).slice(0,3).map(h=>({season:h.season|0,club:h.club||"",goals:h.goals|0,assists:h.assists|0}));
+  const club=[];H.forEach(h=>{if(h.club&&!club.includes(h.club))club.push(h.club);});
+  const tr=(p.trophies||[]).filter(t=>t&&(t.season|0)<=k).map(t=>({season:t.season|0,club:t.club||"",league:t.league||"",type:t.type||"lega"}));
+  const comp=(p.teammates||[]).slice().sort((a,b)=>(b.bond||0)-(a.bond||0)).slice(0,3).map(t=>({name:t.name,archetype:t.archetype||"",bond:t.bond||0}));
+  const hat=(p.diary||[]).filter(d=>d&&d.type==="hattrick"&&(d.season|0)<=k).length;
+  const sd=hashStr(String(p.name||"")+"|447|"+k),sub=m=>m.replace(/\{n\}/g,p.name||"").replace(/\{k\}/g,String(k)).replace(/\{g\}/g,String(gol));
+  return{season:k,gol,ast,pr,stagioni:H.length,migliori,club,trofei:tr,compagni:comp,hattrick:hat,striscia:p.bestGoalStreak|0,
+    msgClub:sub(MSG_CLUB447[sd%MSG_CLUB447.length]),msgTifosi:sub(MSG_TIFOSI447[(sd>>>3)%MSG_TIFOSI447.length]),visto:false};};
+/* UN passo: alla chiusura della stagione 10/15 scrive il riassunto (una volta). Ritorna il player nuovo o null. */
+const passoDieciAnni447=p=>{if(typeof window!=="undefined"&&window.__CPM_NO_G447)return null;const sc=p.seasonClosedAt|0,fatte=p.dieciAnni447||[];
+  const k=[10,15].find(x=>x<=sc&&!fatte.some(f=>f.season===x));if(!k)return null;const r=riassuntoDecennio447(p,k);if(!r)return null;
+  return{...p,dieciAnni447:[...fatte,r],diary:capDiary([...(p.diary||[]),{season:p.season||1,week:38,type:"story",e:"🎞️",headline:"Dieci anni di te".replace("Dieci",k===15?"Quindici":"Dieci"),body:r.gol+" gol, "+r.ast+" assist, "+r.pr+" presenze in "+r.stagioni+" stagioni.",color:TH.goldText}])};};
+function DieciAnniCorpo447({r}){const R=r;const riga=(l,v)=>(<div style={{display:"flex",justifyContent:"space-between",gap:SP.sm,fontSize:FS.small,padding:"4px 0"}}><span style={{color:TH.muted}}>{l}</span><span style={{color:TH.text,fontWeight:FW.bold,textAlign:"right"}}>{v}</span></div>);
+  const T=R.trofei.length;return(<div data-cpm="dieci-anni-corpo-447">
+    <div style={{display:"flex",gap:SP.sm,marginBottom:SP.sm}}>{[[R.gol,"gol"],[R.ast,"assist"],[R.pr,"presenze"]].map(([v,l])=>(<div key={l} style={{flex:1,textAlign:"center",background:TH.cardBorder,borderRadius:RAD.md,padding:"8px 4px"}}><div style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text}}>{v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{l}</div></div>))}</div>
+    {riga("Stagioni",R.stagioni+(R.club.length?" · "+R.club.length+" club":""))}
+    {R.striscia>0&&riga("Serie di gol piu' lunga",R.striscia+" partite")}{R.hattrick>0&&riga("Triplette",R.hattrick)}
+    {R.migliori.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Le stagioni migliori</div>{R.migliori.map(m=>riga("S."+m.season+" · "+m.club,m.goals+" gol · "+m.assists+" assist"))}</div>}
+    <div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Trofei ({T})</div>
+      {T?R.trofei.slice(-6).map((t,i)=>riga("S."+t.season+" · "+t.club,t.league)):<div style={{fontSize:FS.small,color:TH.muted}}>Nessun trofeo ancora: il meglio puo' venire.</div>}</div>
+    {R.compagni.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>I compagni piu' importanti</div>{R.compagni.map(c=>riga(c.name,"legame "+c.bond+"%"))}</div>}
+    <div style={{marginTop:SP.md,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🏟️ {R.msgClub}</div>
+    <div style={{marginTop:SP.sm,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🎺 {R.msgTifosi}</div></div>);}
+function CardDieciAnni447({player,onApri}){const v=(player.dieciAnni447||[]);if(!v.length||(typeof window!=="undefined"&&window.__CPM_NO_G447))return null;const u=v[v.length-1];
+  return(<Card data-cpm="dieci-anni-447" style={{padding:"12px 14px"}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>{u.season===15?"Quindici":"Dieci"} anni di te</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{u.gol} gol · {u.ast} assist · {u.pr} presenze · {u.trofei.length} trofei</div>
+    <Btn v="outline" fw onClick={()=>onApri&&onApri(u)}>Rivedi il riassunto</Btn></Card>);}
 /* Sprint 59 — Classifica Marcatori Live (Sprint 81: fix week guard + name dedup) */
 const generateLeagueScorers=(player,opts)=>{
   const week=Math.min((opts&&opts.week)||player.week||1,38);/* [7.9.2 collaudo PO] opts.week → i PREMI leggono la classifica a W38 */
@@ -2554,6 +2660,9 @@ function MilestoneCelebrationModal({milestone,onDismiss}){
         <div style={{fontSize:68,marginBottom:8,filter:`drop-shadow(0 0 18px ${milestone.color}aa)`}}>{icon}</div>
         <div style={{fontSize:FS.title,fontWeight:900,color:"#fff",marginBottom:8,lineHeight:1.25,textShadow:`0 2px 20px ${milestone.color}`}}>{title}</div>
         {milestone.sub&&<div style={{fontSize:FS.body,color:"rgba(255,255,255,0.72)",marginBottom:20,lineHeight:1.6,padding:"0 8px"}}>{milestone.sub}</div>}
+        {milestone.festa&&<div data-cpm="festa-435" style={{display:"flex",gap:SP.md,alignItems:"center",textAlign:"left",background:"rgba(255,255,255,0.08)",borderRadius:RAD.md,padding:"10px 12px",marginBottom:20}}>
+          {milestone.maglia&&<div style={{flex:"0 0 56px"}}><Maglia435 c={milestone.maglia.c} c2={milestone.maglia.c2} gol={milestone.gol} size={56}/></div>}
+          <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.85)",lineHeight:1.45}}>🎆 {milestone.festa}</div></div>}
         <div style={{width:72,height:3,background:milestone.color,borderRadius:RAD.pill,margin:"0 auto 20px",boxShadow:`0 0 14px ${milestone.color}`}}/>
         <button onClick={onDismiss} style={{background:milestone.color,color:"#fff",border:"none",borderRadius:RAD.md,padding:"13px 32px",fontWeight:800,fontSize:FS.bodyLg,cursor:"pointer",letterSpacing:"0.02em",fontFamily:"inherit"}}>🎉 Fantastico!</button>
         <div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.35)",marginTop:10}}>Tocca per chiudere</div>
