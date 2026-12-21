@@ -1060,6 +1060,8 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
        (maglie 34 -> 28 px, righe e margini stretti), i due bottoni affiancati: tutto entra in uno schermo da
        telefono. Sonda formazioni24.mjs. Rosso __CPM_NO_FORMAZ24. */
     const _c24=!(typeof window!=='undefined'&&window.__CPM_NO_FORMAZ24),_js24=_c24?28:34;
+    /* [giro 1121 · Antonio 21/12 «Pulsante ingresso in campo con colore sbagliato»] come il «Gioca la partita» del giro 1120: quando si gioca per una squadra che NON e' il club del giocatore (Nazionale), il tasto prende il colore di quella squadra. Rosso __CPM_NO_G1121 */
+    const _sq1121=(rigLato257==="away"?awayTeam:homeTeam)||{};const _t1121=(!(typeof window!=='undefined'&&window.__CPM_NO_G1121)&&player&&player.club&&_sq1121.id&&_sq1121.id!==player.club.id&&typeof _sq1121.c==="string"&&_sq1121.c[0]==="#")?_sq1121.c:null;
     /* [7.999.126 PO-204 collaudo PO 03/10 22:49 «Prenditi più spazio verticale per il disegno delle formazioni»] La 7.999.24 aveva
        compattato i campetti perche' la schermata sforava; sul telefono del PO ora sotto i bottoni restava ~1/5 dello schermo vuoto.
        Si misura UNA volta lo spazio libero sotto la schermata e lo si divide fra le linee dei due campetti (tetto 36 px a linea):
@@ -1134,7 +1136,7 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
       <Pannello team={awayTeam} rr={_awayNums} kit={awayKitCol}/>
       {_c24?(<div style={{display:"flex",gap:SP.sm}}>
         <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ onClick={onSkip} v="ghost" style={{flex:"0 0 auto"}}>Salta l'ingresso</Btn>
-        <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ onClick={onContinue} v="primary" size="lg" style={{flex:1}}>Ingresso in campo</Btn></div>):(<>
+        <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ onClick={onContinue} v="primary" tinta235={_t1121} size="lg" style={{flex:1}}>Ingresso in campo</Btn></div>):(<>
       <Card style={{padding:`${SP.md}px ${SP.lg}px`}}>
         {/* [23/09 POC — collaudo PO «il modulo e' ridondante sotto»] il modulo e' gia' nella testata della formazione: qui resta il pressing */}
         {(oppTacticLoading||!oppTactic)?<Skeleton h={22}/>:(
@@ -1145,7 +1147,7 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
             </div>
           </div>)}
       </Card>
-      <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ onClick={onContinue} v="primary" size="lg" fw>Ingresso in campo</Btn>
+      <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ onClick={onContinue} v="primary" tinta235={_t1121} size="lg" fw>Ingresso in campo</Btn>
       <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ onClick={onSkip} v="ghost" fw>Salta l'ingresso</Btn></>)}
     </div>);
   }
