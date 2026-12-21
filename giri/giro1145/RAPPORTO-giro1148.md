@@ -1,3 +1,5 @@
+> Numero assegnato dal treno: giro 1148, PO-1374 (nel ramo provvisorio 1145, PO-1371: il 1145 sono le braccia del mister).
+
 # Giro 1145 (PO-1371, numeri provvisori: li conferma il treno) · nomi-368: cognome «Ha»
 
 Fonte: giro 1133 sez. D; log del runner (corsa 50747062372, parte 04): unico ✗ del braccio verde
