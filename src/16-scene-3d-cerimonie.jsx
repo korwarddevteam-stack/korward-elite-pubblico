@@ -3448,6 +3448,40 @@ function misuraSaluto240(av){try{const T=THREE,B=av.userData._bm240||(av.userDat
   const o={mani:+palmo('l').distanceTo(palmo('r')).toFixed(3),polsi:+P('hand_l').distanceTo(P('hand_r')).toFixed(3)};
   for(const k of ['l','r']){const H=P('hand_'+k),E=P('lowerarm_'+k),S=P('upperarm_'+k);o['busto_'+k]=+Math.min(dist(H),dist(E)).toFixed(3);o['testa_'+k]=+Math.min(H.distanceTo(hd),E.distanceTo(hd)).toFixed(3);o['su_'+k]=+(H.y-S.y).toFixed(3);}
   return o;}catch(_e){return null;}}
+function _g1179(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1179);}catch(_e){return true;}}
+/* [giro 1179 · PO-1405, Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli, devono essere di qualita', credibili e realistici»;
+   coordinatore 17:43 «stesso metodo e stesso tetto di costo»] LA SERATA DI PRESENTAZIONE. Prima: meta' del quadro era prato a strisce
+   lisce (da vicino un verde piatto, senza un filo d'erba), sopra il tetto della tribuna un nero pieno, il cerchio di centrocampo vuoto.
+   Ora: fili d'erba veri nello stesso materiale del prato (trama fine ripetuta ogni 50 cm, moltiplicata nel disegno largo: nessuna
+   chiamata in piu'), taglio a quadri del tosaerba incrociato alle strisce, lo stemma del club dipinto nel cerchio di centrocampo, sopra
+   gli spalti il cielo di notte schiarito dal bagliore dei fari e qualche stella. Rosso __CPM_NO_G1179 = la serata di prima. Testimone
+   window.__CPM_PRES1179. */
+function _pres1179(o){const {T,scene,pitch,homeHex,awayHex,club}=o;const W={erba:false,stemma:false,cielo:false,stelle:0};
+  let sd=1179;const rn=()=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return sd/4294967296;};
+  const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=1;return t;};
+  const sig=String((club&&club.a)||String((club&&club.n)||"").slice(0,3)).toUpperCase(),nome=String((club&&club.n)||"").toUpperCase();
+  /* l'erba: la trama fine (fili, qualche zolla) moltiplica il disegno largo; il taglio a quadri incrocia le strisce gia' dipinte */
+  const pm=pitch&&pitch.material;if(pm&&pm.map){const tf=tela(256,256,(g,w,h)=>{g.fillStyle='#e0e0e0';g.fillRect(0,0,w,h);
+      for(let i=0;i<5200;i++){const x=rn()*w,y=rn()*h,a=-Math.PI/2+(rn()-0.5)*1.6,l=2+rn()*5;g.strokeStyle=rn()<0.55?'rgba(18,52,12,0.42)':'rgba(175,220,110,0.30)';g.lineWidth=0.8+rn()*0.9;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}
+      for(let i=0;i<40;i++){g.fillStyle='rgba(90,70,40,'+(0.06+rn()*0.08)+')';g.beginPath();g.ellipse(rn()*w,rn()*h,1.5+rn()*3,1+rn()*2,rn()*3,0,Math.PI*2);g.fill();}});
+    tf.wrapS=tf.wrapT=T.RepeatWrapping;tf.encoding=T.sRGBEncoding;if(typeof _linMat178==='function'){try{_linMat178(pm);}catch(_e){}}
+    pm.onBeforeCompile=sh=>{sh.uniforms.fili1179={value:tf};sh.fragmentShader='uniform sampler2D fili1179;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n\t{vec3 f1179=sRGBToLinear(texture2D(fili1179,vUv*vec2(208.0,136.0))).rgb*1.33;float q1179=mod(floor(vUv.y*13.6),2.0);diffuseColor.rgb*=f1179*(0.95+0.1*q1179);}');};
+    pm.customProgramCacheKey=()=>'fili1179';pm.needsUpdate=true;W.erba=true;}
+  /* lo stemma del club dipinto nel cerchio di centrocampo (l'erba sotto si vede: e' vernice, non un telo) */
+  {const t=tela(512,512,(g,w,h)=>{g.clearRect(0,0,w,h);const cx=w/2,cy=h/2;g.globalAlpha=0.88;
+      g.fillStyle=homeHex;g.beginPath();g.moveTo(cx-120,cy-150);g.lineTo(cx+120,cy-150);g.lineTo(cx+120,cy-10);g.quadraticCurveTo(cx+120,cy+110,cx,cy+170);g.quadraticCurveTo(cx-120,cy+110,cx-120,cy-10);g.closePath();g.fill();
+      g.lineWidth=18;g.strokeStyle=awayHex;g.stroke();g.fillStyle=awayHex;g.font="900 112px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(sig.slice(0,3),cx,cy-14);
+      g.font="800 34px 'Barlow Condensed',Arial,sans-serif";if(nome)g.fillText(nome.slice(0,20),cx,cy+92,200);
+      g.globalCompositeOperation='destination-out';for(let i=0;i<2600;i++){g.fillStyle='rgba(0,0,0,'+(0.15+rn()*0.35)+')';g.fillRect(rn()*w,rn()*h,1+rn()*2,2+rn()*3);}});
+    const m=new T.Mesh(new T.PlaneGeometry(16,16),new T.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:0.95,polygonOffset:true,polygonOffsetFactor:-2}));
+    m.rotation.x=-Math.PI/2;/* letto dalle camere della serata, che guardano verso -z */m.position.set(0,0.012,0);m.renderOrder=1;scene.add(m);W.stemma=true;}
+  /* il cielo di notte: sopra gli spalti il bagliore dei fari, poi blu notte; poche stelle in alto */
+  {const R=260,sg=new T.SphereGeometry(R,24,8,0,Math.PI*2,Math.PI*0.25,Math.PI*0.27),p=sg.attributes.position,C=[],a=new T.Color(0x0b1226),b=new T.Color(0x3a4c78),c=new T.Color();
+    for(let i=0;i<p.count;i++){const f=Math.max(0,Math.min(1,(Math.acos(Math.max(-1,Math.min(1,p.getY(i)/R)))-Math.PI*0.25)/(Math.PI*0.27)));c.copy(a).lerp(b,Math.pow(f,1.6));C.push(c.r,c.g,c.b);}
+    sg.setAttribute('color',new T.Float32BufferAttribute(C,3));const m=new T.Mesh(sg,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide,depthWrite:false,fog:false}));m.renderOrder=-3;scene.add(m);W.cielo=true;
+    const P=[];for(let i=0;i<180;i++){const az=rn()*Math.PI*2,el=0.35+rn()*0.9;P.push(Math.cos(el)*Math.cos(az)*250,Math.sin(el)*250,Math.cos(el)*Math.sin(az)*250);}
+    const sgS=new T.BufferGeometry();sgS.setAttribute('position',new T.Float32BufferAttribute(P,3));const st=new T.Points(sgS,new T.PointsMaterial({color:0xcfd8ff,size:1.6,sizeAttenuation:false,fog:false,transparent:true,opacity:0.7,depthWrite:false}));st.renderOrder=-2;scene.add(st);W.stelle=180;}
+  try{window.__CPM_PRES1179=W;}catch(_e){}return W;}
 function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,heroNum=0,gkIdx=[],senzaCorpi=false,nomi=null}){
   /* [7.947 v3 — direttiva PO: «come scenografia puoi usare lo stadio cosi' com'e' nell'as is con
      sovrapposizione delle schermate 2D». Lo stadio non era il problema: lo erano i CH38. Con senzaCorpi
@@ -3551,6 +3585,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
     scene.add(new THREE.AmbientLight(0xd0e4ff,0.30));
     const sun=new THREE.DirectionalLight(0xfff2d8,0.34);sun.position.set(30,85,-24);scene.add(sun);
     scene.add(new THREE.HemisphereLight(0x0c2050,0x1e4a0a,0.22));
+    if(_g1179()&&_prato23){try{_pres1179({T:THREE,scene,pitch,homeHex,awayHex,club});}catch(_e){try{console.warn('pres1179',_e);}catch(_e2){}}}
     /* La fila della squadra a centrocampo, rivolta alla tribuna principale. Sono CH38 clonati e NON esiste una
        controfigura procedurale: la direttiva PO e' «mai burattini in campo» (task #80) — senza modello la scena
        resta lo stadio illuminato, che con la voce dello speaker regge lo stesso.
