@@ -27,7 +27,10 @@ const s15 = fs.readFileSync(path.join(ROOT, 'src/15-live-match.jsx'), 'utf8');
 const st = []; const ok = (n, c) => st.push({ n, ok: !!c });
 ok('A1 un interruttore', (s15.match(/const _g187=!\(typeof window!=='undefined'&&window\.__CPM_NO_G187\);/g) || []).length === 1);
 ok('A2 setTurn616 annota il minuto del passo (libro mastro e memoria)', /const _min187=\(_g187&&minPasso187Ref\.current!=null\)\?\(minPasso187Ref\.current\|0\):\(clockRef\.current\|0\);/.test(s15) && /cpmEv\("turn",\{min:_min187,/.test(s15) && /_mm\.push\(\{min:_min187,ev:"turn"/.test(s15));
-ok('A3 il sotto-tick dichiara il suo minuto e lo ritira dopo gli specchi', /minPasso187Ref\.current=_mSub187;const _ev=_M\.tick\(\{min:_mSub187,/.test(s15) && /try\{if\(_vivo966\)_specchi898\(_st,_ev\);\}finally\{minPasso187Ref\.current=null;/.test(s15));
+/* [giro 1132 PO-1362] fra la dichiarazione del minuto e il passo del motore il giro 764 ha messo il contatore di prova __CPM_PASSI959
+   (solo sonda, non tocca il motore): A3 accetta codice in mezzo purche' nessuno riscriva minPasso187Ref ne' _mSub187 prima del passo. */
+const _a3 = /minPasso187Ref\.current=_mSub187;([\s\S]{0,3000}?)const _ev=_M\.tick\(\{min:_mSub187,/.exec(s15);
+ok('A3 il sotto-tick dichiara il suo minuto e lo ritira dopo gli specchi', !!_a3 && !/minPasso187Ref\.current=|_mSub187=/.test(_a3[1]) && /try\{if\(_vivo966\)_specchi898\(_st,_ev\);\}finally\{minPasso187Ref\.current=null;/.test(s15));
 ok('A4 la finestra provocata vive solo sotto ?cpmtest e si richiude dopo il passo', /if\(_CPM_TEST&&\(window\.__CPM_FINESTRA187\|0\)>0&&/.test(s15) && /if\(pend187Ref\.current!=null\)\{clockRef\.current=pend187Ref\.current;pend187Ref\.current=null;\}/.test(s15));
 
 async function partita(nome, init, k) {
