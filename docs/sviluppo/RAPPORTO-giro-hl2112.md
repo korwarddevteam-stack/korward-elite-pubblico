@@ -103,3 +103,7 @@ indipendenti).
 - «↗️ Ricevi la rimessa del compagno!» (gi83) e «⚡ Rimessa rapida del compagno — sorpresa!» (gi149): la scena nasce col pallone ai piedi dell'eroe (68,23 / 55,21) e nessuno batte dalla linea. `ballAt` vale `throw` solo con «rimessa laterale / fallo laterale / rimessa dalla linea», e nessuna situazione oggi lo dice.
 - Prova: allargando la regola a «rimessa (rapida) del compagno» il pallone nasce sulla linea (62,1,5 · 49,1,5) ma A TERRA, senza un battitore visibile con le mani sopra la testa: peggio di prima, tolta. Nel flusso vero (con `hl_intro`, `__CPM_FORCE_INTRO`) la battuta del 7.538 (`_bat554`) parte: un compagno va sulla linea e il pallone arriva all'eroe rasoterra (quota 0,22 per tutto il volo), ma accade sotto il velo dell'introduzione («Tocca per iniziare»): il giocatore non la vede. Serve una messa in scena vera della rimessa (battitore sulla linea con la clip `throwin`, pallone in mano, lancio verso l'eroe): pezzo da fare a parte.
 - L'inquadratura d'apertura (tribune su ~40% dello schermo, eroe in basso dietro al pannello delle scelte) è la stessa sulle scene di tiro (gi8): non è della rimessa.
+
+## Censimento Nazionale (nessun difetto nuovo)
+
+- Sonda `misura-credibili.mjs` con `CPM_NAZ=1` (amichevole Spagna-Francia, notte, esiti riusciti, seme 77, 4 highlight: uno-due, contrasto, lancio smarcante, testa murata): maglie distinte, stadio e tifo della Nazionale, nessuna scena incoerente a 412 px. Foglio `giro-hl2112/nazionale-notte.jpg` (il «77 77» sull'eroe è il nome della sonda, non del gioco).
