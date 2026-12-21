@@ -25,16 +25,22 @@ for (const rosso of [false, true]) for (const gi of DOPO) {
   let bat = 0; for (let k = 0; k < 6; k++) { bat = Math.max(bat, await page.evaluate(() => { const st = window.__CPM_STATE(); return (st.players || []).filter(p => p.team === 'home' && !p.gk && Math.hypot(p.x - 97, Math.min(Math.abs(p.y - 2.5), Math.abs(p.y - 97.5))) < 6).length; })); await sleep(150); }
   await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(0); });
   await attendi(page, f => f === 'hl_result', 15000); await sleep(1500);
-  await page.evaluate(g => { window.__CPM_FORCE_SIT(g, false); window.__CPM_FROZEN = false; }, gi);
+  const tk = await page.evaluate(() => { const s = window.__CPM_SPOT073 && window.__CPM_SPOT073(); return s && s.spot && s.spot.taker != null ? s.spot.taker : -1; });
+  await page.evaluate(g => { window.__CPM_COLLA1128 = { n: 0, chi: {} }; window.__CPM_FORCE_SIT(g, false); window.__CPM_FROZEN = false; }, gi);
   await attendi(page, f => f === 'hl_choose', 30000);
-  await page.evaluate(() => new Promise(r => { let n = 0; const f = () => (++n >= 3 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }));/* [giro 50] lo snap di scena gira al fotogramma DOPO il cambio di chiave */
-  let max = 0; for (let k = 0; k < 6; k++) { const n = await page.evaluate(() => { const st = window.__CPM_STATE(); return (st.players || []).filter(p => p.team === 'home' && !p.gk && Math.hypot(p.x - 97, Math.min(Math.abs(p.y - 2.5), Math.abs(p.y - 97.5))) < 3).length; }); max = Math.max(max, n); await sleep(150); }
-  const r = { gi, battitoreAllAngolo: bat, incollatiDopo: max }; esito[rosso ? 'rosso' : 'verde'].push(r); console.log((rosso ? 'rosso ' : 'verde ') + JSON.stringify(r)); await page.close();
+  /* [giro 1128 PO-1359] si giudica a FOTOGRAMMI, non a tempo di parete: 12 fotogrammi della scena nuova in scelta */
+  await page.evaluate(() => new Promise(r => { let n = 0; const f = () => (++n >= 12 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
+  let max = 0; for (let k = 0; k < 3; k++) { const n = await page.evaluate(() => { const st = window.__CPM_STATE(); return (st.players || []).filter(p => p.team === 'home' && !p.gk && Math.hypot(p.x - 97, Math.min(Math.abs(p.y - 2.5), Math.abs(p.y - 97.5))) < 3).length; }); max = Math.max(max, n); await sleep(150); }
+  const colla = await page.evaluate(i => { const c = window.__CPM_COLLA1128 || { n: 0, chi: {} }; return { n: c.n, sulBattitore: i >= 0 ? (c.chi[i] | 0) : c.n }; }, tk);
+  const r = { gi, battitoreAllAngolo: bat, battitore: tk, collaDopo: colla.sulBattitore, incollatiDopo: max }; esito[rosso ? 'rosso' : 'verde'].push(r); console.log((rosso ? 'rosso ' : 'verde ') + JSON.stringify(r)); await page.close();
 }
 await b.close(); srv.close();
 const g = [];
 if (!esito.verde.concat(esito.rosso).some(x => x.battitoreAllAngolo >= 1)) g.push('cieco: nessun battitore alla bandierina nella scena d\'angolo ' + JSON.stringify(esito.verde));
-if (!esito.verde.every(x => x.incollatiDopo === 0)) g.push('verde: compagno incollato alla bandierina nella scena dopo ' + JSON.stringify(esito.verde));
-if (!esito.rosso.some(x => x.incollatiDopo >= 1)) g.push('rosso: il difetto non si vede spento ' + JSON.stringify(esito.rosso));
+if (esito.verde.concat(esito.rosso).some(x => x.battitore < 0)) g.push('cieco: battitore dell\'angolo non dichiarato ' + JSON.stringify(esito));
+/* [giro 1128 PO-1359] il giudice e' la COLLA (chi tiene il battitore sul punto nella scena dopo), non la distanza dalla bandierina a tempo di
+   parete: sul runner conteso il battitore non aveva ancora avuto tempo di scena per allontanarsi (1 su 4 in parallelo, colla 0). */
+if (!esito.verde.every(x => x.collaDopo === 0)) g.push('verde: la colla tiene ancora il battitore dell\'angolo nella scena dopo ' + JSON.stringify(esito.verde));
+if (!esito.rosso.some(x => x.collaDopo >= 1)) g.push('rosso: il difetto non si vede spento ' + JSON.stringify(esito.rosso));
 if (g.length) { console.log('❌ spot-266'); g.forEach(x => console.log('  · ' + x)); process.exit(1); }
 console.log('✅ spot-266 verde (e il rosso si vede)');

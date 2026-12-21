@@ -11113,7 +11113,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                  secondo di scena, 1,65 u. In hl_move il battitore (mai l'eroe) e' tenuto sul punto a ogni fotogramma, come fa la colla. */
               const _hold1051=!(typeof window!=='undefined'&&(window.__CPM_NO_G1051P||window.__CPM_NO_G286))&&P.matchPhase==='hl_move'&&pp.mesh!==hero;
               if(_hold1051||Math.hypot(_sx5-pp.mesh.position.x,_sz5-pp.mesh.position.z)>1.5){
-                if(_CPM_TEST)pp.mesh._w798=_hold1051?'s1051':'s5';pp.mesh.position.x=_sx5;pp.mesh.position.z=_sz5;pp.mesh._ctx=_sx5;pp.mesh._ctz=_sz5;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx5;pp.mesh._pz=_sz5;if(_g286)pp.mesh._frz685=null;continue;}
+                if(_CPM_TEST){pp.mesh._w798=_hold1051?'s1051':'s5';if(typeof window!=='undefined'){const _c1128=(window.__CPM_COLLA1128=window.__CPM_COLLA1128||{n:0,chi:{}});_c1128.n++;_c1128.chi[i]=(_c1128.chi[i]|0)+1;}}/* [giro 1128 PO-1359] testimone solo-collaudo: quante volte la colla del battitore scrive, e su chi (spot-266) */pp.mesh.position.x=_sx5;pp.mesh.position.z=_sz5;pp.mesh._ctx=_sx5;pp.mesh._ctz=_sz5;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx5;pp.mesh._pz=_sz5;if(_g286)pp.mesh._frz685=null;continue;}
               _tk286=true;}
             /* [giro 375 PO-637] LA BARRIERA E' SCHIERATA QUANDO SI LEGGE LA SCENA. Misurato (misura-375, teatro acceso, GLB): nelle fasi di
                lettura il congelamento tiene i corpi dove la scena li ha trovati, cioe' sulla linea difensiva (gi81: corpi a 15-30 m dal
