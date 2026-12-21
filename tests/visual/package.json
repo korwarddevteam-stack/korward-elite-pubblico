@@ -771,6 +771,7 @@
     "ex-club-1017": "node ex-club-1017.mjs && (CPM_NO_G1017=1 node ex-club-1017.mjs; test $? -ne 0)",
     "ufficio-862": "node ufficio-862.mjs",
     "aereo-1348": "node aereo-1348.mjs",
+    "tiro-murato-1349": "node tiro-murato-1349.mjs",
     "pullman-1315": "CPM_PROVA_ROSSO=1 node pullman-1315.mjs",
     "ufficio-1311": "CPM_PROVA_ROSSO=1 node ufficio-1311.mjs",
     "impegni-863": "node impegni-863.mjs && CPM_ROSSO=1 node impegni-863.mjs && CPM_SOLO=spot CPM_ROSSO=P node impegni-863.mjs && CPM_SOLO=ospedale,scuola CPM_ROSSO=B node impegni-863.mjs && CPM_SOLO=ospedale,scuola CPM_ROSSO=C node impegni-863.mjs",

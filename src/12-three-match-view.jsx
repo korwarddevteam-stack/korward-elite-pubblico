@@ -8899,6 +8899,20 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              mutuamente esclusivi), e pass/tackle/build entrano per la prima volta — la loro durata
              autorata sopravvive come FORMA (rapporto sulla nominale 0,80), il tempo di volo e' distanza su
              velocita' di famiglia. __CPM_NO512 = rosso: le famiglie nuove tornano alle durate costanti. */
+          /* [giro 1118 · PO-1349, rosso __CPM_NO_G1349 — richiesta PO 21/12 «i tiri sbagliati sono sbilenchi», negli highlight 3D]
+             IL TIRO MURATO PARTE DAL PALLONE VERO. Il bersaglio del muro (7.197, dentro il blocco dell'arco) e' calcolato dalla posizione
+             LOGICA dell'eroe (P.playerX/Y): quando corpo e pallone stanno altrove la conclusione murata volava INDIETRO e di lato (misurato in
+             partite vere con _p1348: gi33 da 27,6 · 8,9 a 23,9 · 13,9). Qui lo stesso spostamento (taglio verso la porta + rimbalzo) si
+             riattacca al pallone, sempre in avanti; il muro del giro 41 (sotto) cerca poi l'uomo sul punto giusto. */
+          if(ballArcActive&&!P.hlDef&&(P.hlOutcomeKind==="blocked"||P.hlOutcomeKind==="wall_blocked"||P.hlOutcomeKind==="intercepted")&&(t==="shot"||t==="freekick"||t==="header")&&typeof ball!=='undefined'&&ball&&ball.position){
+            /* solo banco: il guardiano PROVOCA il pallone lontano dal punto logico (in partita succede da solo, sul banco quasi mai) */
+            if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_SPOSTA1349)ball.position.z=clamp(ball.position.z+(+window.__CPM_SPOSTA1349),-30,30);
+            const _p1349={x:ballArcTgtX,z:ballArcTgtZ};
+            if(!(typeof window!=='undefined'&&window.__CPM_NO_G1349)){
+              const _lx=(P.playerX||50)-50,_lz=((P.playerY||50)-50)*0.68;let _dx=ballArcTgtX-_lx;const _dz=ballArcTgtZ-_lz;
+              if(_dx<1.6)_dx=1.6+Math.abs(_dx)*0.3;
+              ballArcTgtX=Math.min(47.6,ball.position.x+_dx);ballArcTgtZ=clamp(ball.position.z+_dz,-30,30);}
+            if(_CPM_TEST||_SIT_TEST){try{(window.__CPM_G1349=window.__CPM_G1349||[]).push({k:P.hlSitKey,t,bx:+ball.position.x.toFixed(2),bz:+ball.position.z.toFixed(2),prima:[+_p1349.x.toFixed(2),+_p1349.z.toFixed(2)],dopo:[+ballArcTgtX.toFixed(2),+ballArcTgtZ.toFixed(2)]});}catch(_e){}}}
           /* [7.999.79 taccuino PO SIT #151 «Ribattuta libera in area» (005 biliardo · 009 direzione sbagliata · «l'eroe
              entra troppo nella porta»)] MISURATO: l'eroe nasce sulla linea di fondo accanto al palo (x 47,6) e il
              bersaglio del tiro e' un x CASUALE fra 43 e 47 (AWAY_GOAL_X-3+rand*4): il tiro tornava INDIETRO di 3,6u
