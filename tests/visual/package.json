@@ -1251,6 +1251,7 @@
     "via-poc-338": "node via-poc-338.mjs",
     "nomi-scrittori-696": "node nomi-scrittori-696.mjs",
     "rimessa-2112": "node rimessa-2112.mjs",
+    "angolo-2112": "node angolo-2112.mjs",
     "albo-mix": "node albo-mix.mjs && ! CPM_ROSSO=1 node albo-mix.mjs",
     "deploy-326": "node deploy-326.mjs",
     "giro-671": "node giro-671.mjs",

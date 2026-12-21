@@ -128,6 +128,18 @@ PRIMA). Ora:
 
 - Sonda `misura-credibili.mjs` con `CPM_NAZ=1` (amichevole Spagna-Francia, notte, esiti riusciti, seme 77, 4 highlight: uno-due, contrasto, lancio smarcante, testa murata): maglie distinte, stadio e tifo della Nazionale, nessuna scena incoerente a 412 px. Foglio `giro-hl2112/nazionale-notte.jpg` (il «77 77» sull'eroe è il nome della sonda, non del gioco).
 
+## Pezzo 7 — il calcio d'angolo si batte con l'area piena (rosso `__CPM_NO_G2112G`)
+
+Misurato (sonda area: gi6/50/76/77, teatro acceso, anche col banco fedele del motore, posizioni dei CORPI in fase di scelta): in area
+avversaria 0-2 compagni e 2 avversari; i nostri difensori a x 14-19 nella nostra metà campo, gli avversari sparsi fino a metà campo.
+Il motore ha uno schieramento da corner, ma i corpi in highlight seguono i bersagli del 3D. Ora in src/12 (`_ang2112`, solo 3D:
+`matchPlayers` e motore non cambiano) ogni corpo ha il suo posto per la scena: avversari in area (due sui pali, sei fra area
+piccola e dischetto, uno al limite), da noi due difensori a metà campo, uno sulla trequarti, gli altri in area. Battitore, eroe,
+portieri e marcatore nominato restano ai loro canali. Il posto vale anche nell'esito. Alla prima lettura ognuno è già al suo posto
+(sotto il velo dell'intro o nello stacco di scena).
+- Guardiano `npm run angolo-2112`: verde gi6/76/77 compagni 4-6, avversari 9; rosso compagni 0-2, avversari 2.
+- `spot-266` e `portatore-286` verdi (anche i rossi si vedono). Foto `giro-hl2112/angolo-prima-dopo.jpg`.
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra

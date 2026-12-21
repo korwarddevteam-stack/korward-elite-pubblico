@@ -10483,6 +10483,18 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(_ds&&!_ds.gk&&((_di<10)!==_homeBall)){const _dd=Math.hypot(_bGX-_ds.x,_bGY-_ds.y);if(_dd<30){_pr2=_pr1;_prd2=_prd1;_pr1=_di;_prd1=_dd;sr.current._prPrev=_pr1;}}}
         }catch(_eP){}}
         // PASS 1 — target pre-repulsione per ogni giocatore (coordinate di gioco 0..100)
+        /* [giro hl2112 pezzo 7] i posti dell'angolo, calcolati una volta per scena (chiave di scena) dalle posizioni logiche */
+        const _ang2112=(i)=>{if(typeof window!=='undefined'&&window.__CPM_NO_G2112G)return null;const _ss=P.stagedSpot&&P.stagedSpot.current;
+          if(!isHL||P.hlDef||!_ss||_ss.at!=="corner")return null;/* anche nell'esito: dopo il colpo di testa l'area non si svuota di colpo */
+          let M=sr.current._a2112;
+          if(!M||M.k!==P.hlSitKey){M=sr.current._a2112={k:P.hlSitKey,m:{}};const cs=_ss.y<50?-1:1;
+            const CA=[[98,4.5],[98,-4.5],[95.5,7.5],[94,0],[91,5],[91,-5.5],[89,12],[88.5,-12],[86.5,2],[81,-4]],CH=[[90.5,3],[92,-6.5],[88,-13],[86,10],[80,8],[84,-2]];
+            const mk=P.marca143&&P.marca143.i;let ka=0,kh=0;
+            for(let j=0;j<all.length;j++){const q=all[j];if(!q||q.gk||j===_ss.taker||(mk!=null&&j===mk))continue;
+              if(j<10){if(j===1||j===2)M.m[j]={x:52+j*2,y:50+(j===1?-12:12)};else if(j===3)M.m[j]={x:74,y:50-cs*14};else{const c=CH[kh++%CH.length];M.m[j]={x:c[0],y:50+cs*c[1]};}}
+              else{const c=CA[Math.min(ka++,CA.length-1)];M.m[j]={x:c[0],y:50+cs*c[1]};}}
+            if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{window.__CPM_A2112={k:String(P.hlSitKey),n:Object.keys(M.m).length};}catch(_e){}}}
+          return M.m[i]||null;};
         for(let i=0;i<_players.length;i++){
           const src=all[i];
           if(!src){_tg.push(null);continue;}
@@ -10681,6 +10693,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           }
           const _m706f=!!(src&&src._m706)&&!(typeof window!=='undefined'&&window.__CPM_NO706);
           if(_m706f){tx=src.x;ty=src.y;}/* [7.706.0] L'ELETTO ALLA CONTESA NON SI RIVESTE. MISURATO (arrivi-705 v6): i tre difensori eletti stanno a 2-8u dal pallone in LOGICA, ma entro 6u di MESH la mediana e' 0 — corsie, scarto di possesso e richiami di questo builder tiravano il bersaglio via dalla mischia. Per l'eletto il bersaglio e' la posizione logica pura, che il deployment ha gia' messo sull'anello goal-side. */
+          /* [giro hl2112 pezzo 7, rosso __CPM_NO_G2112G] L'ANGOLO SI BATTE CON L'AREA PIENA. MISURATO (sonda area, gi6/50/76/77, teatro acceso,
+             banco fedele col motore compreso, fase di scelta, posizioni dei CORPI): in area avversaria 0-1 compagni e 1-2 avversari, i nostri
+             difensori a x 14-19 nella nostra meta' campo, gli avversari sparsi fino a x 50 — un calcio d'angolo con l'area vuota. Ora sul
+             corner offensivo ogni corpo ha il suo posto (_ang2112): avversari in area (due sui pali, sei fra area piccola e dischetto, uno al
+             limite), da noi due difensori a meta' campo, uno sulla trequarti, gli altri in area su primo palo, centro e secondo palo. Il
+             battitore, l'eroe, i portieri e il marcatore nominato dal motore restano ai loro canali. */
+          {const _a2112=_ang2112(i);if(_a2112){tx=_a2112.x;ty=_a2112.y;}}
           {const _ob=_tgPool[_tgN]||(_tgPool[_tgN]={});_tgN++;_ob.x=tx;_ob.y=ty;_ob.gk=false;_ob.hm=_hm;_ob.li=_li;_ob.att=_li>=8;_ob.def=_li>=1&&_li<=4;_ob.mur72=!(typeof window!=='undefined'&&window.__CPM_NO_MURO72)&&!_hm&&_li>=1&&_li<=4&&(P.hlType==="freekick"||P.hlSetPiece==="freekick");/* [7.999.73 collaudo Codex 001 gi81 «muro a 9 metri» ma difensori sparsi] i quattro della barriera: esenti dalla repulsione FRA DI LORO */_ob.m706=_m706f;_ob.b592=_b592;_ob.a592=_a592;_ob.r592=_r592;_ob.c592=tx;_tg.push(_ob);}
         }
         // HL STAGING (#1/#3) — PRIMO POSIZIONAMENTO coerente: all'avvio di un highlight la scena deve MOSTRARE i giocatori
@@ -11145,7 +11164,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               if(!(typeof window!=='undefined'&&window.__CPM_NO_G375)&&_w375&&_w375.k===P.hlSitKey&&_t375&&_t375.mur72&&(P.hlType==="freekick"||P.hlSetPiece==="freekick")){
                 const _sx375=G2X(_w375.x),_sz375=G2Z(_w375.y);_tk286=true;
                 if(Math.hypot(_sx375-pp.mesh.position.x,_sz375-pp.mesh.position.z)>0.3){
-                  if(_CPM_TEST)pp.mesh._w798='s375';pp.mesh.position.x=_sx375;pp.mesh.position.z=_sz375;pp.mesh._ctx=_sx375;pp.mesh._ctz=_sz375;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx375;pp.mesh._pz=_sz375;pp.mesh._frz685=null;}}}}
+                  if(_CPM_TEST)pp.mesh._w798='s375';pp.mesh.position.x=_sx375;pp.mesh.position.z=_sz375;pp.mesh._ctx=_sx375;pp.mesh._ctz=_sz375;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx375;pp.mesh._pz=_sz375;pp.mesh._frz685=null;}}}
+            /* [giro hl2112 pezzo 7] corner: alla prima lettura della scena ognuno e' gia' al suo posto in area (sotto il velo dell'intro, o nello
+               stacco di scena), poi l'attesa attiva riparte da li' */
+            {const M=sr.current._a2112,_a2112=(M&&M.k===P.hlSitKey&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112G))?M.m[i]:null;
+              if(_a2112&&!(M.p||(M.p={}))[i]&&pp.mesh!==hero){M.p[i]=1;const _sx=G2X(_a2112.x),_sz=G2Z(_a2112.y);
+                if(_CPM_TEST)pp.mesh._w798='s2112';pp.mesh.position.x=_sx;pp.mesh.position.z=_sz;pp.mesh._ctx=_sx;pp.mesh._ctz=_sz;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx;pp.mesh._pz=_sz;pp.mesh._frz685=null;}}}
           if(pp.mesh._mIdx==null)pp.mesh._mIdx=i;/* [7.198.0 S5] indice stabile: da qui derivano punta/spunto/prontezza del singolo giocatore */
           const _i143=(_sw219&&_sw219[i]!=null)?_sw219[i]:i;/* [giro 17 PO-123] l'indice logico dietro questa mesh (lo scambio _sw219 mette in scena il difensore nominato) */
           /* [giro 17 PO-123/PO-143 «difensori che pressano». Rosso __CPM_NO_MARCA143] MISURATO (sonda pressing-143-flusso, teatro acceso): il motore
