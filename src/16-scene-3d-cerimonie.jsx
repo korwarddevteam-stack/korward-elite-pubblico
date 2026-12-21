@@ -9205,7 +9205,7 @@ function _visoBimbo1234(av,maglia){try{av.updateMatrixWorld(true);const out={ver
 function _bimbo1234(av,alt){try{av.traverse(o=>{if(o.isBone&&SCALE1234[o.name]){o.scale.multiplyScalar(SCALE1234[o.name]);o.userData.s1234=o.scale.clone();}});
   av.updateMatrixWorld(true);let lo=Infinity,hi=-Infinity;const v=new THREE.Vector3();av.traverse(b=>{if(!b.isBone)return;b.getWorldPosition(v);lo=Math.min(lo,v.y);hi=Math.max(hi,v.y);});
   if(hi-lo>0.2)av.scale.multiplyScalar(alt*0.9/(hi-lo));/* l'osso piu' alto (testa, alla base del cranio) sta a circa il 90% della statura di un bambino */av.updateMatrixWorld(true);
-  const vb=(typeof window!=='undefined'&&window.__CPM_NO_G1234V)?null:_visoBimbo1234(av);return {alt:+alt.toFixed(2),viso:vb};}catch(_e){return null;}}
+  const vb=((typeof window!=='undefined'&&window.__CPM_NO_G1234V)||av.userData.rig1108)?null:_visoBimbo1234(av);/* [giro 1108] pilota nascosto: niente viso da rifare */return {alt:+alt.toFixed(2),viso:vb};}catch(_e){return null;}}
 /* testimone (solo lettura, una volta): quota della testa sulla statura, sui vertici veri del corpo (pelle applicata alle ossa).
    Testa = vertici il cui osso piu' pesante e' «head». Adulto ~0,13; bambino di 6-8 anni ~0,17-0,19. */
 function _proporzioni1234(av){try{av.updateMatrixWorld(true);let y0=Infinity,y1=-Infinity,h0=Infinity,h1=-Infinity;const v=new THREE.Vector3();
@@ -9271,6 +9271,68 @@ function _inquadra1095(P,camA,camB,g,asp,fov){try{const th=Math.tan(Math.atan(Ma
     let D=D0;for(const p of P){const dx=p[0]-g[0],dz=p[1]-g[2];const lat=Math.abs(dx*rx+dz*rz),dep=dx*ux+dz*uz;D=Math.max(D,(lat+0.32)/th+dep);}
     if(k===0)D=Math.max(D,(out.B||D0)*1.3);const s=D/D0;c[0]=g[0]+ux*D;c[2]=g[2]+uz*D;c[1]=g[1]+uy0;/* stessa quota: allontanandosi non si guarda il pavimento */if(k===1)out.B=D;out[k?'dB':'dA']=+D.toFixed(2);});
   return out;}catch(_e){return null;}}
+/* [giro 1108 · PO-1339] IL BAMBINO VERO. Il corpo da bambino era il corpo adulto rimpicciolito (testa piu' grande, viso schiacciato): da vicino
+   restava un ometto. Ora il bambino e' il modello «Free Rigged 3D Boy» (khaloui, RenderHub, licenza Extended Use: nel repo PRIVATO degli asset,
+   assets/bimbo-renderhub/bimbo.glb, 1,1 MB, 15.286 triangoli, scheletro CC a 101 ossa, braccia a T, guarda +z, alto 1,55). Non ha clip sue:
+   lo muove il corpo CGTrader di prima, che resta in scena INVISIBILE come pilota (le clip rohr/mixamo lo conoscono gia'), e a ogni fotogramma
+   ogni osso mappato del bimbo prende la stessa rotazione di mondo del pilota rispetto al proprio riposo (delta di mondo). Il riposo del bimbo
+   viene prima allineato alle direzioni delle ossa del pilota (A contro T, dita dritte contro dita piegate), cosi' la clip non porta storture.
+   Il bacino segue lo spostamento del bacino del pilota, scalato sulle altezze. Pelle, capelli e vestiti sono tinte del materiale (il modello
+   non ha trame di colore). Rosso __CPM_NO_G1108 (il corpo adulto rimpicciolito di prima). Guardiano bimbo-1108. */
+const MAPPA1108=(()=>{const m={pelvis:'Hip',spine_01:'Spine01',spine_03:'Spine02',neck_01:'NeckTwist01',head:'Head'};
+  for(const[s,L]of[['_l','L_'],['_r','R_']]){Object.assign(m,{['clavicle'+s]:L+'Clavicle',['upperarm'+s]:L+'Upperarm',['lowerarm'+s]:L+'Forearm',['hand'+s]:L+'Hand',['thigh'+s]:L+'Thigh',['calf'+s]:L+'Calf',['foot'+s]:L+'Foot',['ball'+s]:L+'ToeBase'});
+    for(const[a,b]of[['thumb','Thumb'],['index','Index'],['middle','Mid'],['ring','Ring'],['pinky','Pinky']])for(let k=1;k<=3;k++)m[a+'_0'+k+s]=L+b+k;}return m;})();
+const DIR1108=(()=>{const d={spine_01:'spine_03',spine_03:'neck_01',neck_01:'head'};for(const s of['_l','_r']){Object.assign(d,{['clavicle'+s]:'upperarm'+s,['upperarm'+s]:'lowerarm'+s,['lowerarm'+s]:'hand'+s,['hand'+s]:'middle_01'+s,['thigh'+s]:'calf'+s,['calf'+s]:'foot'+s,['foot'+s]:'ball'+s});
+  for(const a of['thumb','index','middle','ring','pinky']){d[a+'_01'+s]=a+'_02'+s;d[a+'_02'+s]=a+'_03'+s;}}return d;})();
+function _g1108(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1108);}catch(_e){return false;}}
+const PELLI1108=['#ecc7ab','#e4b898','#d8a684','#c89170','#ad7653','#8f5c3e','#6e442d'];
+const URL_BIMBO1108='./assets/bimbo-renderhub/bimbo.glb';
+function _rig1108(drv,kid){const T=THREE;drv.updateMatrixWorld(true);kid.updateMatrixWorld(true);
+  const S={},K={},inv={};drv.traverse(o=>{if(o.isBone&&!S[o.name])S[o.name]=o;});kid.traverse(o=>{if(o.isBone&&!K[o.name])K[o.name]=o;});for(const k in MAPPA1108)inv[MAPPA1108[k]]=k;
+  const qi=new T.Quaternion(),qr=new T.Quaternion(),q=new T.Quaternion(),a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),e=new T.Vector3();
+  const qd=drv.getWorldQuaternion(new T.Quaternion()).invert(),qk=kid.getWorldQuaternion(new T.Quaternion()),qki=qk.clone().invert();
+  const coppie=[];kid.traverse(o=>{if(!o.isBone)return;const sn=inv[o.name];if(sn&&S[sn])coppie.push({s:S[sn],t:o,sn});});/* in ordine di gerarchia del bimbo */
+  for(const p of coppie){const dn=DIR1108[p.sn];if(!dn||!S[dn]||!K[MAPPA1108[dn]])continue;/* riposo del bimbo sulle direzioni del pilota */
+    S[p.sn].getWorldPosition(a);S[dn].getWorldPosition(b);a.subVectors(b,a).applyQuaternion(qd).normalize();
+    p.t.getWorldPosition(c);K[MAPPA1108[dn]].getWorldPosition(e);c.subVectors(e,c).applyQuaternion(qki).normalize();if(a.lengthSq()<0.5||c.lengthSq()<0.5)continue;
+    q.setFromUnitVectors(c,a);const qw=qk.clone().multiply(q).multiply(qki);p.t.getWorldQuaternion(qr);qr.premultiply(qw);p.t.parent.getWorldQuaternion(qi).invert();p.t.quaternion.copy(qi.multiply(qr));p.t.updateMatrixWorld(true);}
+  for(const p of coppie){p.rt=p.t.getWorldQuaternion(new T.Quaternion()).premultiply(qki);p.rsi=p.s.getWorldQuaternion(new T.Quaternion()).premultiply(qd).invert();}
+  const pel=S.pelvis,hip=K.Hip;if(!pel||!hip)return null;const p0=new T.Vector3();pel.getWorldPosition(p0);drv.worldToLocal(p0);const hW=new T.Vector3();hip.getWorldPosition(hW);kid.worldToLocal(hW);
+  return {coppie,pel,hip,p0,hW,k:hW.y/Math.max(0.1,p0.y),drv,kid,q:new T.Quaternion(),q2:new T.Quaternion(),q3:new T.Quaternion(),v:new T.Vector3()};}
+/* a ogni fotogramma, DOPO la clip e le regole del pilota (spalle 146, scale 1234) */
+function _tieni1108(R){try{const {q,q2,q3,v}=R;for(const m of R.mesh)if(m.visible){m.visible=false;R.riaccesi++;}/* il pilota resta nascosto anche se una regola successiva (kit, capelli) lo riaccende */R.drv.updateMatrixWorld(true);R.drv.getWorldPosition(v);R.kid.position.copy(v);R.drv.getWorldQuaternion(q3);R.kid.quaternion.copy(q3);R.kid.updateMatrixWorld(true);if(typeof window!=='undefined'&&window.__CPM_PROVA1108T)return;/* solo banco: bimbo fermo a T (braccio rosso C del guardiano) */
+  q3.invert();R.pel.getWorldPosition(v);R.drv.worldToLocal(v);v.sub(R.p0).multiplyScalar(R.k).add(R.hW);R.kid.localToWorld(v);R.hip.parent.worldToLocal(v);R.hip.position.copy(v);R.hip.updateMatrixWorld(true);
+  const qk=R.kid.quaternion;for(const p of R.coppie){p.s.getWorldQuaternion(q).premultiply(q3).multiply(p.rsi).multiply(p.rt).premultiply(qk);p.t.parent.getWorldQuaternion(q2).invert();p.t.quaternion.copy(q2.multiply(q));p.t.updateMatrixWorld(true);}}catch(_e){}}
+/* la pelle sotto i vestiti (posa di legame) bucava maglia e pantaloncini in movimento (punti scuri sui bambini di pelle scura): si tolgono i
+   triangoli coperti, con un margine di due anelli all'orlo perche' la gamba sotto i pantaloncini non si apra. Una volta per modello. */
+function _sottoVestiti1108(root,COP,SOT){COP=COP||/Shirt|Shorts/;SOT=SOT||/Skin_(Arm|Leg|Head)/;const T=THREE;root.updateMatrixWorld(true);const C=[],N=[];const v=new T.Vector3(),n=new T.Vector3();const nm=new T.Matrix3();
+  root.traverse(o=>{if(!o.isMesh)return;const mn=[].concat(o.material).map(m=>m.name).join();if(!COP.test(mn))return;const P=o.geometry.attributes.position,Nn=o.geometry.attributes.normal;nm.getNormalMatrix(o.matrixWorld);
+    for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);n.fromBufferAttribute(Nn,i).applyMatrix3(nm).normalize();C.push(v.x,v.y,v.z);N.push(n.x,n.y,n.z);}});
+  const G=0.03,grid=new Map(),key=(x,y,z)=>Math.floor(x/G)+','+Math.floor(y/G)+','+Math.floor(z/G);
+  for(let i=0;i<C.length/3;i++){const k=key(C[3*i],C[3*i+1],C[3*i+2]);let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push(i);}
+  const coperto=(x,y,z)=>{let best=-1,bd=1e9;const gx=Math.floor(x/G),gy=Math.floor(y/G),gz=Math.floor(z/G);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){const L=grid.get((gx+a)+','+(gy+b)+','+(gz+c));if(!L)continue;for(const i of L){const d=(C[3*i]-x)**2+(C[3*i+1]-y)**2+(C[3*i+2]-z)**2;if(d<bd){bd=d;best=i;}}}
+    if(best<0||bd>0.045*0.045)return false;return ((C[3*best]-x)*N[3*best]+(C[3*best+1]-y)*N[3*best+1]+(C[3*best+2]-z)*N[3*best+2])>-0.002;};
+  const out={};root.traverse(o=>{if(!o.isMesh)return;const mn=[].concat(o.material).map(m=>m.name).join();if(!SOT.test(mn))return;const P=o.geometry.attributes.position,I=o.geometry.index;if(!I)return;
+    const cov=new Uint8Array(P.count);for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);cov[i]=coperto(v.x,v.y,v.z)?1:0;}
+    const a=I.array;for(let pass=0;pass<2;pass++){const c2=cov.slice();for(let t=0;t<a.length;t+=3){const x=a[t],y=a[t+1],z=a[t+2];if(!(cov[x]&&cov[y]&&cov[z])){c2[x]=c2[y]=c2[z]=0;}}cov.set(c2);}/* margine di due anelli all'orlo */
+    const keep=[];for(let t=0;t<a.length;t+=3)if(!(cov[a[t]]&&cov[a[t+1]]&&cov[a[t+2]]))keep.push(a[t],a[t+1],a[t+2]);out[mn]=[a.length/3,keep.length/3];const g2=o.geometry.clone();g2.setIndex(keep);o.geometry=g2;});return out;}
+/* testimone (solo lettura): per ogni bambino vero, mani/piedi/testa rispetto al bacino, normalizzati sull'altezza del bacino, nel pilota e
+   nel bimbo (stessa posa = scarto piccolo), quota della testa, pilota nascosto, quadro della camera. Lo legge il guardiano bimbo-1108. */
+function testimone1108(R,cam){try{const T=THREE,v=new T.Vector3(),P=new T.Vector3();const S={},K={};R.drv.traverse(o=>{if(o.isBone&&!S[o.name])S[o.name]=o;});R.kid.traverse(o=>{if(o.isBone&&!K[o.name])K[o.name]=o;});
+  R.drv.updateMatrixWorld(true);R.kid.updateMatrixWorld(true);const rel=(B,b,pel,qi)=>{B[pel].getWorldPosition(P);B[b].getWorldPosition(v);return v.clone().sub(P).applyQuaternion(qi);};
+  const qd=R.drv.getWorldQuaternion(new T.Quaternion()).invert(),qk=R.kid.getWorldQuaternion(new T.Quaternion()).invert();const hd=S.pelvis.getWorldPosition(new T.Vector3()).y-R.drv.getWorldPosition(new T.Vector3()).y,hk=K.Hip.getWorldPosition(new T.Vector3()).y-R.kid.getWorldPosition(new T.Vector3()).y;
+  let sc=0;const coppie=[['hand_l','L_Hand'],['hand_r','R_Hand'],['foot_l','L_Foot'],['foot_r','R_Foot'],['head','Head']];for(const[a,b]of coppie){const d=rel(S,a,'pelvis',qd).divideScalar(Math.max(0.05,hd)),k=rel(K,b,'Hip',qk).divideScalar(Math.max(0.05,hk));sc=Math.max(sc,d.distanceTo(k));}
+  K.Head.getWorldPosition(v);const testa=v.y-R.kid.getWorldPosition(new T.Vector3()).y;const ndc=cam?v.clone().project(cam):null;let vis=0;R.mesh.forEach(m=>{if(m.visible)vis++;});
+  return {scarto:+sc.toFixed(3),testa:+testa.toFixed(3),pilotaVisibile:vis,riaccesi:R.riaccesi,ndc:ndc?[+ndc.x.toFixed(2),+ndc.y.toFixed(2)]:null,kid:!!R.kid.parent};}catch(_e){return {err:String(_e&&_e.message||_e)};}}
+/* il bimbo per un pilota gia' costruito: tinte dal kit e dall'aspetto, pilota nascosto. Ritorna il rig (null = resta il pilota visibile) */
+function bimbo1108(scene,pkgB,drv,kit,ap,alt){try{if(!pkgB||!pkgB.scene||!(THREE.SkeletonUtils&&THREE.SkeletonUtils.clone))return null;const T=THREE;
+  if(!pkgB.userData1108){pkgB.userData1108=Object.assign(_sottoVestiti1108(pkgB.scene),_sottoVestiti1108(pkgB.scene,/Shirt/,/Shorts/));}/* e i pantaloncini sotto la maglia */const kid=THREE.SkeletonUtils.clone(pkgB.scene);kid.scale.setScalar(alt/1.55);kid.updateMatrixWorld(true);
+  /* i toni di appearanceFromSeed MOLTIPLICANO una trama (vicini al bianco): qui il materiale non ha trama, serve l'incarnato vero, stesso indice */
+  const _ip=Math.max(0,(typeof SKIN_TONES!=='undefined'&&ap)?SKIN_TONES.indexOf(ap.skin):2);const pelle=new T.Color(PELLI1108[Math.min(PELLI1108.length-1,_ip)]),capelli=new T.Color((ap&&ap.hair)||'#3a2614');
+  const tinta=(n)=>/Skin|Nails/.test(n)?pelle:/Shirt/.test(n)?new T.Color((kit&&kit.shirt)||'#cccccc'):/Shorts/.test(n)?new T.Color((kit&&kit.shorts)||'#ffffff'):/Shoes/.test(n)?new T.Color((kit&&kit.shoes)||'#222222'):/Scalp/.test(n)?capelli:null;
+  kid.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=false;o.castShadow=false;const tinge=m=>{const t=tinta(m.name||'');if(!t)return m;const m2=m.clone();m2.color.copy(t);if(/Shirt|Shorts/.test(m.name||'')&&!(typeof window!=='undefined'&&window.__CPM_PROVA1108N)){m2.normalMap=null;const sh=/Shirt/.test(m.name);m2.polygonOffset=true;m2.polygonOffsetFactor=sh?-3:-1;m2.polygonOffsetUnits=sh?-12:-3;/* la maglia sta sopra i pantaloncini, entrambi sopra la pelle */}/* la mappa dei rilievi dei vestiti, dopo l'alleggerimento, punteggiava di nero il bianco */return m2;};o.material=Array.isArray(o.material)?o.material.map(tinge):tinge(o.material);});
+  drv.updateMatrixWorld(true);const v=new T.Vector3();drv.getWorldPosition(v);kid.position.copy(v);kid.quaternion.copy(drv.getWorldQuaternion(new T.Quaternion()));scene.add(kid);kid.updateMatrixWorld(true);
+  const R=_rig1108(drv,kid);if(!R){scene.remove(kid);return null;}R.mesh=[];R.riaccesi=0;drv.traverse(o=>{if(o.isMesh){o.visible=false;R.mesh.push(o);}});drv.userData.rig1108=R;kid.userData.bimbo1108={alt:+alt.toFixed(2)};_tieni1108(R);return R;}catch(_e){return null;}}
 function _bimboTieni1234(av){try{av.traverse(o=>{if(o.isBone&&o.userData.s1234)o.scale.copy(o.userData.s1234);});}catch(_e){}}
 const TITOLI863={spot:"Sul set dello spot",ospedale:"In visita al reparto pediatrico",scuola:"Alla scuola calcio",beneficenza:"Sul palco della fondazione"};
 function impegno863(id,i){try{if(!_g863()||!id)return null;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_IMPEGNI863))return null;const m=IMPEGNI863[id];return (m&&m[i])||null;}catch(_e){return null;}}
@@ -9404,7 +9466,8 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
     const uomini=[];let eroe=null,palla=null,piedi=null;const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
     const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null):Promise.resolve(null);
     const _pr2=(typeof loadGLB==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-clip-rohr.glb').catch(()=>null):Promise.resolve(null);
-    Promise.all([_pr,_pr2,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg,rohr])=>{if(!pkg||!alive)return;
+    const _pr1108=((tipo==="scuola"||tipo==="ospedale")&&_g1108()&&typeof loadGLB==='function'&&window.__CPM_GLB!==false)?loadGLB(URL_BIMBO1108).catch(()=>null):Promise.resolve(null);/* [giro 1108] il bambino vero */
+    Promise.all([_pr,_pr2,(typeof voltiPronti225==='function')?voltiPronti225(4000):null,_pr1108]).then(([pkg,rohr,_v,pkgB])=>{if(!pkg||!alive)return;
       const clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr&&(rohr.animations||[]).find(c=>c&&c.name===n))||null;
       const suona=(u,n,vel,t)=>{const c=clipDi(n)||clipDi('idle');if(!c)return null;const a=u.mx.clipAction(c);a.play();a.timeScale=vel||1;a.time=t||0;u.clip=c.name;return a;};
       const metti=(av,x,z,ry,clip,vel,t)=>{av.position.set(x,0,z);av.rotation.y=ry||0;scene.add(av);const u={av,mx:new T.AnimationMixer(av),om:ombra(x,z,1)};suona(u,clip,vel,t);uomini.push(u);return u;};
@@ -9439,8 +9502,9 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
         const kitB=_osp1234?Object.assign({},kitCasa,PIGIAMI1234[(seme+i)%PIGIAMI1234.length],_g1095()?{lisce1095:true}:{}):kitCasa;/* in reparto: la maglia del club (il regalo) sopra il pigiama, ciabatte */
         const b=corpoCG23(pkg,{shirt:kitB.shirt,shorts:kitB.shorts,socks:kitB.socks,shoes:kitB.shoes,altezza:altB});if(!b)continue;
         try{if(K)K._applyHyperKit(b,kitB,null,undefined);}catch(_e){}
-        const fb1095=_g1095()?figurina240(b,'bimbo-'+((hashStr('impegno1095/'+tipo+'/'+seme)%997)+i),'impegno-'+tipo,'bambino','bambino'):null;/* [giro 1095] un volto vero e giovane (testa cotta dalla figurina), diverso per ogni bambino */
-        if(!fb1095){try{if(ap){cgCapelli142(b,ap);}}catch(_e){}b.userData.chi240={nome:null,ruolo:'bambino'};}
+        const rig1108=pkgB?bimbo1108(scene,pkgB,b,kitB,ap,altB):null;if(rig1108){stato.bimbi1108=(stato.bimbi1108||0)+1;(stato.rigs1108=stato.rigs1108||[]).push(rig1108);b.userData.chi240={nome:null,ruolo:'bambino'};}/* [giro 1108] col bambino vero la testa cotta del pilota non serve: e' nascosto */
+        const fb1095=(_g1095()&&!rig1108)?figurina240(b,'bimbo-'+((hashStr('impegno1095/'+tipo+'/'+seme)%997)+i),'impegno-'+tipo,'bambino','bambino'):null;/* [giro 1095] un volto vero e giovane (testa cotta dalla figurina), diverso per ogni bambino */
+        if(!fb1095&&!rig1108){try{if(ap){cgCapelli142(b,ap);}}catch(_e){}b.userData.chi240={nome:null,ruolo:'bambino'};}
         if(_b1234)stato.bimbi1234.push(_bimbo1234(b,altB));else b.traverse(o=>{if(o.isBone&&o.name==='head')o.scale.setScalar(1.14);});/* proporzioni da bambino: la testa conta di piu' sul corpo */
         const p=posB[i];
         if(_osp1234&&i===2){/* il piccolo paziente resta sul letto: seduto sul bordo ai piedi del letto, gambe a penzoloni, applaude */
@@ -9452,13 +9516,13 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       if(NB&&typeof window!=='undefined'&&window.__CPM_G1234W){try{stato.prop1234=uomini.map(u=>Object.assign({bimbo:!!(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'),clip:u.clip},_proporzioni1234(u.av)||{}));}catch(_e){}}/* [PO-1234] testimone, solo se una sonda lo chiede */
       stato.corpi=uomini.length;stato.pronta=true;stato.tPronta=performance.now();
       /* [giro 1095 · PO-1325] testimone (sola lettura): dove sta la testa di ogni corpo, per i primi piani della sonda bimbi-1095 */
-      stato._teste1095=()=>uomini.map(u=>{let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});const v=new T.Vector3();if(h){u.av.updateMatrixWorld(true);h.getWorldPosition(v);}const f=u.av.userData.fig240,pr=w=>{const q=w.clone().project(cam);return [+q.x.toFixed(3),+q.y.toFixed(3)];};cam.updateMatrixWorld(true);return {bimbo:!!(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'),p:[+v.x.toFixed(3),+v.y.toFixed(3),+v.z.toFixed(3)],ry:+u.av.rotation.y.toFixed(3),clip:u.clip,volto:f?f.n:null,eta:f?f.e:null,ndcTesta:h?pr(v):null,ndcPiedi:pr(u.av.position),camVerso:(()=>{const dx=cam.position.x-u.av.position.x,dz=cam.position.z-u.av.position.z;let a=Math.atan2(dx,dz)-u.av.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));return +Math.abs(a*180/Math.PI).toFixed(1);})()};});
+      stato._bimbi1108=()=>(stato.rigs1108||[]).map(R=>testimone1108(R,cam));stato._teste1095=()=>uomini.map(u=>{let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});const v=new T.Vector3();if(h){u.av.updateMatrixWorld(true);h.getWorldPosition(v);}const f=u.av.userData.fig240,pr=w=>{const q=w.clone().project(cam);return [+q.x.toFixed(3),+q.y.toFixed(3)];};cam.updateMatrixWorld(true);return {bimbo:!!(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'),p:[+v.x.toFixed(3),+v.y.toFixed(3),+v.z.toFixed(3)],ry:+u.av.rotation.y.toFixed(3),clip:u.clip,volto:f?f.n:null,eta:f?f.e:null,ndcTesta:h?pr(v):null,ndcPiedi:pr(u.av.position),camVerso:(()=>{const dx=cam.position.x-u.av.position.x,dz=cam.position.z-u.av.position.z;let a=Math.atan2(dx,dz)-u.av.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));return +Math.abs(a*180/Math.PI).toFixed(1);})()};});
     }).catch(()=>{});
     /* ── il ciclo: clip, regola delle spalle (giro 146), palleggio, carrellata della camera ── */
     let tPrev=performance.now(),fot=0;const vP=new T.Vector3();
     const PUL1234=new Map(),_pul1234=_g1234P();/* [PO-1234] trame del viso da bambino di questa scena: muoiono con lei */
     const VL1029={};const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);/* [giro 1029] la carrellata parte quando il velo si alza */
-      for(const u of uomini){u.mx.update(dt);if(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){_bimboTieni1234(u.av);_bimboCotto1095(u.av,stato);}if(_pul1234&&!u.av.userData.pul1234&&!u.av.userData.fig240&&u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){const r=_visoPulito1234(u.av,PUL1234);if(r)stato.pulito1234=(stato.pulito1234||[]).concat([r]);}if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}}
+      for(const u of uomini){u.mx.update(dt);if(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){_bimboTieni1234(u.av);_bimboCotto1095(u.av,stato);}if(_pul1234&&!u.av.userData.rig1108&&!u.av.userData.pul1234&&!u.av.userData.fig240&&u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){const r=_visoPulito1234(u.av,PUL1234);if(r)stato.pulito1234=(stato.pulito1234||[]).concat([r]);}if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}if(u.av.userData.rig1108)_tieni1108(u.av.userData.rig1108);}
       if(palla&&eroe&&piedi&&piedi.length){/* il pallone salta sul piede piu' alto: fisica semplice, nessun punto fisso */
         eroe.av.updateMatrixWorld(true);let best=null;for(const pb of piedi){pb.getWorldPosition(vP);if(!best||vP.y>best.y)best=vP.clone();}
         const p=palla.position;let vy=palla.userData.vy-9.8*dt;p.y+=vy*dt;const pianoPiede=best.y+0.13;
