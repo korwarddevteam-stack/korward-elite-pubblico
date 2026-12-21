@@ -386,6 +386,11 @@ const _MISS_TX={
   foul:["🟢 Fallo subito — punizione per noi!","🎯 Conquista una punizione in zona interessante.","🟢 Steso da un avversario: calcio piazzato."],
   offside:["🚩 Fuorigioco! L assistente alza la bandierina.","🏳️ In posizione irregolare — offside.","🚩 Oltre la linea di un soffio: fuorigioco."],
 };
+/* [giro highlights credibili 21/12, numero dal treno] IL TIRO FUORI SI RACCONTA DA DOVE ESCE. Nel 3D il tiro «fuori» dell'eroe esce
+   SEMPRE di lato (bersaglio oltre il palo, src/12 giri 223/367/393/746: misura-367 «sopra» 0 su ogni famiglia), mentre la riga pescava
+   «Sopra la traversa» una volta su tre: in partita vera (tramonto, seme 2021, 66') il pallone passa basso a fianco del palo e la riga dice
+   traversa. Qui le stesse tre righe con la seconda che dice il lato; la scelta resta quella del seme (stesso indice). Rosso __CPM_NO_G2112B. */
+const _WIDE_TX2112=["😬 Tiro fuori!","💨 A lato del palo di un soffio — che rimpianto!","😔 Non trova lo specchio."];
 /* [7.217.0 revisione PO «rendere più nitida la parata / traversa / palo»] IL LEGNO COLPITO E QUELLO DETTO.
    Il pool del palo mescolava «Palo!» e «Traversa!» pescando a caso, mentre il 3D mostrava SEMPRE un palo
    laterale: la parola e l'immagine si contraddicevano una volta su due. Dal 7.215.0 la traversa esiste davvero,
