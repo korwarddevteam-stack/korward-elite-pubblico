@@ -1076,6 +1076,7 @@
     "salto-660": "node salto-660.mjs",
     "salto-1060": "node salto-1060.mjs",
     "salto-1100": "node salto-1100.mjs",
+    "salto-1101": "node salto-1101.mjs",
     "salto-323": "node salto-323.mjs",
     "resto-910": "node resto-910.mjs",
     "esordio-912": "node esordio-912.mjs",
