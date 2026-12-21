@@ -59055,6 +59055,14 @@ function _capelliRidotti1029(scene,cache,N){try{if(typeof window!=='undefined'&&
       const t=new THREE.CanvasTexture(c);t.flipY=map.flipY;t.encoding=map.encoding;t.wrapS=map.wrapS;t.wrapT=map.wrapT;t.anisotropy=map.anisotropy;t.needsUpdate=true;
       m2=m.clone();m2.name=m.name+'|1029c';m2.map=t;m2.needsUpdate=true;cache.set(m.uuid,m2);}
     o.material=m2;n++;});return n;}catch(_e){return 0;}}
+/* [giro 1074 PO-1304, provvisori — rosso __CPM_NO_G1074, guardiano parata-1074] UN TIFOSO SPENTO NON SI RICALCOLA.
+   MISURATO (parata, 18 s dopo il montaggio): dei 7.203 oggetti della scena 5.150 sono spenti, quasi tutti i tifosi fuori dal quadro
+   (giro 1040: visible=false) con le loro 84 ossa; three r128 ricalcola comunque la matrice di mondo di ogni figlio a ogni fotogramma.
+   Qui il corpo spento salta il ricalcolo del suo ramo e al primo fotogramma in cui si riaccende lo ricalcola tutto (forzato): cio'
+   che si disegna e' identico, perche' un ramo spento non si disegna. */
+function _spento1074(o){try{if(!o||o._umw1074)return;const orig=o.updateMatrixWorld;o._umw1074=1;
+  o.updateMatrixWorld=function(force){if(!this.visible&&!(typeof window!=='undefined'&&window.__CPM_NO_G1074)){this._vecchio1074=true;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_P1074||(window.__CPM_P1074={salti:0,ripresi:0});W.salti++;}}catch(_e){}return;}
+    if(this._vecchio1074){this._vecchio1074=false;force=true;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_P1074||(window.__CPM_P1074={salti:0,ripresi:0});W.ripresi++;}}catch(_e){}}return orig.call(this,force);};}catch(_e){}}
 function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
   /* [7.949 — DIFETTO MIO DELLA 7.948, GIA' SPEDITO E QUI CORRETTO.] La sostituzione che ha aggiunto
      `!senzaCorpi` alle tre cerimonie ha toccato ANCHE questa, che pero' non aveva quel parametro: alla
@@ -59535,7 +59543,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false}){
               av.position.set(side*(row?13.0:10.8)+(R(k*5)-0.5)*0.5,row?0.25:0,-54+((i+R(k*3)*0.8)/NL)*96);av.rotation.y=(side<0?1:-1)*Math.PI/2+(R(k*13)-0.5)*0.7;
               const mx=new THREE.AnimationMixer(av),nm=TIFO705[Math.floor(R(k*19)*TIFO705.length)],c=(rohr705.animations||[]).find(a=>a&&a.name===nm);if(c){const a=mx.clipAction(c);a.play();a.time=R(k*29)*c.duration;a.timeScale=0.78+R(k*31)*0.4;mx.update(0);}
               av.traverse(o=>{if(!o.isMesh||!o.geometry)return;const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();if(g.boundingSphere&&!g.userData.bs705){g.userData.bs705=1;g.boundingSphere.radius*=1.4;}o.frustumCulled=true;});
-              av.userData.tifoso705=1;scene.add(av);tif705.push({av,mx,s0:av.scale.clone(),k:1,acc:0});}catch(_e){}}
+              av.userData.tifoso705=1;_spento1074(av);scene.add(av);tif705.push({av,mx,s0:av.scale.clone(),k:1,acc:0});}catch(_e){}}
             if(tif705.length)pannelli705.forEach(p=>{p.visible=false;});
             try{if(window.__CPM_PARATA&&window.__CPM_PARATA.g705)Object.assign(window.__CPM_PARATA.g705,{pronta:true,tifosi:tif705.length,pannelli:pannelli705.filter(p=>p.visible).length});}catch(_e){}});}
         else{try{if(window.__CPM_PARATA&&window.__CPM_PARATA.g705)window.__CPM_PARATA.g705.pronta=true;}catch(_e){}}

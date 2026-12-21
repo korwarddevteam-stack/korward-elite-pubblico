@@ -130,6 +130,7 @@
     "volano-366": "node volano-366.mjs",
     "suola-1072": "node suola-1072.mjs && CPM_PROVA_ROSSO=1 node suola-1072.mjs",
     "volti-1073": "node volti-1073.mjs && CPM_PROVA_ROSSO=1 node volti-1073.mjs",
+    "parata-1074": "node parata-1074.mjs && CPM_PROVA_ROSSO=1 node parata-1074.mjs",
     "piede-700": "node piede-700.mjs && { CPM_NO_G700=1 node piede-700.mjs; test $? -eq 1; }",
     "salto-scena-758": "node misura-758.mjs && { CPM_NO_G758=1 node misura-758.mjs; test $? -eq 1; }",
     "stacco-807": "CPM_CORSE=4 CPM_PROVOCA=1 node misura-807.mjs && { CPM_CORSE=4 CPM_PROVOCA=1 CPM_NO_G807=1 node misura-807.mjs; test $? -eq 1; }",
