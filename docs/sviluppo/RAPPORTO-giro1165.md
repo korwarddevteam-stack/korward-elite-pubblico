@@ -128,6 +128,96 @@ PRIMA). Ora:
 
 - Sonda `misura-credibili.mjs` con `CPM_NAZ=1` (amichevole Spagna-Francia, notte, esiti riusciti, seme 77, 4 highlight: uno-due, contrasto, lancio smarcante, testa murata): maglie distinte, stadio e tifo della Nazionale, nessuna scena incoerente a 412 px. Foglio `giro-hl2112/nazionale-notte.jpg` (il «77 77» sull'eroe è il nome della sonda, non del gioco).
 
+## Pezzo 7 — il calcio d'angolo si batte con l'area piena (rosso `__CPM_NO_G2112G`)
+
+Misurato (sonda area: gi6/50/76/77, teatro acceso, anche col banco fedele del motore, posizioni dei CORPI in fase di scelta): in area
+avversaria 0-2 compagni e 2 avversari; i nostri difensori a x 14-19 nella nostra metà campo, gli avversari sparsi fino a metà campo.
+Il motore ha uno schieramento da corner, ma i corpi in highlight seguono i bersagli del 3D. Ora in src/12 (`_ang2112`, solo 3D:
+`matchPlayers` e motore non cambiano) ogni corpo ha il suo posto per la scena: avversari in area (due sui pali, sei fra area
+piccola e dischetto, uno al limite), da noi due difensori a metà campo, uno sulla trequarti, gli altri in area. Battitore, eroe,
+portieri e marcatore nominato restano ai loro canali. Il posto vale anche nell'esito. Alla prima lettura ognuno è già al suo posto
+(sotto il velo dell'intro o nello stacco di scena).
+- Guardiano `npm run angolo-2112`: verde gi6/76/77 compagni 4-6, avversari 9; rosso compagni 0-2, avversari 2.
+- `spot-266` e `portatore-286` verdi (anche i rossi si vedono). Foto `giro-hl2112/angolo-prima-dopo.jpg`.
+
+## Pezzo 8 — il fallo tattico riuscito e' un fallo (rosso `__CPM_NO_G2112H`)
+
+Difetto (gi131 «Fallo tattico — ferma il contropiede!», azione «Fallo intelligente in zona», premio `save`): riuscita, la scena
+diceva «Risposta da campione! · Ti getti sulla traiettoria — salvataggio!» e in 3D nessuno cadeva: il pallone ripartiva come dopo un
+intervento qualunque.
+
+Correzione:
+- `src/04` (fabbrica `S()`): flag `falloTattico` congelato sulle azioni difensive «fallo intelligente/tattico» (mai «senza fallo»).
+- `src/15`: con l'azione riuscita il descrittore difensivo diventa il fallo del giro 1022 (chi conduce cade, il pallone resta da lui)
+  e la riga dell'esito ne ha tre sue («Fallo tattico: il contropiede muore lì. Punizione per loro.» …), senza promettere cartellini.
+- `src/05`: titolo suo (`fallo_tattico`: «Fallo tattico!» / «Ripartenza fermata!» / «Contropiede spezzato!»).
+- Il motore non cambia: premio e voto restano quelli di prima.
+
+Guardiano `npm run fallo-tattico-2112` (riga MAPPA di src/04): verde gi131 caduta sì, pallone a 1,11 u da chi cade, riga di fallo;
+rosso caduta no, riga «Ti getti sulla traiettoria». Rigiocati: esiti-96 (D2, B15, D6) verde, catalogo-022 verde, test:logic 57/0,
+mappa-unica verde. Foto `giro-hl2112/fallo-prima-dopo.jpg` (412 px, notte, corpi accesi).
+
+## Pezzo 9 — la rete della porta si vede (rosso `__CPM_NO_G2112I`)
+
+Difetto (censimento punizioni gi13/gi78/gi161, 412 px, notte): in nessun fotogramma si vedeva la rete, nemmeno col portiere a 3 u
+da lei; dietro la porta si leggeva il cartellone come se fosse vuota. Misura: le reti c'erano (4 piani per porta, visibili). La
+texture aveva 8 maglie per piastrella con la piastrella gia' da 35 cm: maglie da 4,4 cm, 168 su una porta di 290 px, mediate dal
+mipmap in una velatura invisibile.
+
+Correzione (`src/11`, `buildStadium`): una maglia per piastrella da 0,22 u, filo 3/32 texel, opacita' ×1,5 (tetto 0,85),
+texture 32×32 (meno memoria di prima). La rete avversaria ricorda la sua opacita' di riposo (`_op2112`) e il rigonfiamento del gol
+(`src/12`) torna a quella invece che a 0,42 fisso.
+
+Guardiano `npm run rete-2112` (riga MAPPA di src/11 e src/17): camera ferma davanti alla porta, due disegni nello stesso giro con e
+senza reti, differenza solo nella bocca. Verde: vicino 16,7% di pixel con filo visibile, lontano 13,7%, variazione media 2,9/2,0
+(nessuna lastra). Rosso: vicino 4,9%, lontano 0,1%. Di giorno: griglia leggera, nessuna lastra. Foto `giro-hl2112/rete-prima-dopo.jpg`.
+
+## Pezzo 10 — l'arbitro fischia il fallo (rosso `__CPM_NO_G2112J`)
+
+Difetto (censimento falli gi131/gi137, 412 px): su un fallo dell'eroe senza cartellino l'arbitro restava fuori campo per tutto
+l'esito (regola 3DV-10: negli highlight esce a x -90). Chi subiva cadeva e la riga diceva «punizione», ma nessuno la dava.
+
+Correzione (`src/12`): nell'esito, se c'e' un fallo dell'eroe (canale `_vit1022`) e nessun cartellino, l'arbitro entra a 11 u dal
+punto del fallo dal lato della camera (80 gradi, come il cartellino 7.999.9). Corre a 7 u/s fino a 3,6 u, si ferma e col braccio
+destro teso indica la porta di chi batte la punizione (stessa tecnica del braccio del cartellino, rampa 0,3 s). Con il cartellino
+comanda il cartellino.
+
+Guardiano `npm run arbitro-2112` (riga MAPPA di src/12): verde gi131 (fallo tattico riuscito) e gi31 (fallo da esito fallito), braccio
+57 fotogrammi, arbitro a 3,6 u, braccio verso -x 0,99, nel quadro sopra il pannello 100%. Rosso: braccio 0 in entrambe. Rigiocati
+cartellino (verde) e fallo-1022 (verde). Foto `giro-hl2112/arbitro-prima-dopo.jpg`.
+
+## Pezzo 11 — il rigore si batte con l'area vuota
+
+- **Difetto misurato** (sonda area, gi5 e gi58, corpi accesi, fase di scelta, posizioni dei corpi): due avversari DENTRO l'area disegnata a 6 m dal dischetto, nessuno dei nostri vicino al limite (tutti a x <= 58).
+- **Correzione** (src/12, `_rig2112` accanto a `_ang2112`, rosso `__CPM_NO_G2112K`): sul rigore in partita (non sulla lotteria, non sul rigore contro) ogni corpo che non e' eroe ne' portiere ha un posto fuori dall'area disegnata (fronte a 81,2, lati oltre 29,65) e almeno a 9,5 m dal pallone vero; squadre alternate sul limite e nella lunetta, da noi due difensori a meta' campo e uno sulla trequarti, da loro uno resta alto. Alla prima lettura ognuno e' gia' al suo posto.
+- **Guardiano** `npm run rigore-posti-2112`: verde gi5/gi58 area 0, sul limite 15, distanza minima 10,6 e 9,3 · rosso area 2, sul limite 0, distanza 6,1-6,2. Riga MAPPA src/12.
+- Controlli vicini: `rigori-dischetto` verde col suo rosso, `mappa-unica` verde.
+- Foto `giro-hl2112/rigore-prima-dopo.jpg` (prima · dopo in scelta · dopo il gol).
+
+## Pezzo 12 — chi salta l'eroe non va da solo fino alla linea di fondo
+
+- **Difetto misurato** (gi137 «Tackle in corsa», azione 2 persa, esito beaten, attesa vera; scrittore del pallone letto dall'anello: «vincitore»): l'avversario che vince il duello conduceva il pallone a passo costante per tutto l'esito, da x 45 a x 3 logici, quaranta metri da solo attraverso la nostra area, mentre la camera restava sull'eroe battuto e il quadro finiva sul prato vuoto.
+- **Correzione** (src/12, blocco del vincitore del giro 31, rosso `__CPM_NO_G2112L`): un vincitore che non e' l'eroe conduce al piu' 12 u dalla presa e mai oltre |x| 30 (fuori dall'area che difende), poi rallenta e si ferma col pallone al piede. Testimone `__CPM_VIN2112` (solo banco).
+- **Guardiano** `npm run vincitore-2112`: verde x minimo del pallone 24,3, corsa 14,1 u con la frenata, fermo · rosso pallone fino a x 3. Riga MAPPA src/12.
+- Controlli vicini: `presa-998` verde col suo rosso; `fine-arco-711` verde (una prima corsa e' uscita «cieca» su esito:deflect mentre girava insieme a un'altra copia del controllo; gi1 da sola ha 15 fotogrammi deflect con e senza il pezzo, la corsa intera rifatta da sola e' verde: vincitore 371, deflect 22, max 11,9 u/s).
+- Foto `giro-hl2112/vincitore-prima-dopo.jpg` (prima: due fotogrammi dell'esito sul prato vuoto · dopo: l'attaccante si ferma e i nostri chiudono, tutto nel quadro).
+
+## Pezzo 13 — l'eroe che vince il duello non fa una cavalcata di 45 m da solo
+
+- **Difetto misurato** (gi31 «Chiusura» riuscita, attesa vera): l'eroe che recupera il pallone a x 46 lo conduceva fino a x 92, dentro l'area avversaria, senza nessuno addosso e sul bordo del quadro (ndc x -0,8).
+- **Correzione**: la regola del pezzo 12 vale anche per l'eroe vincitore (12 u dalla presa, mai oltre x 30 nel suo verso, punto d'arresto fissato una volta: riscritto ogni fotogramma davanti al corpo lo faceva strisciare avanti). L'area che conta e' quella verso cui si conduce: chi riparte dalla propria area (gi36, x -40) non si ferma subito.
+- **Guardiano** `vincitore-2112` esteso a gi31: verde pallone fino a x 45, corsa 12,5, fermo · rosso fino a x 98.
+- **Controlli vicini**: `intercetto-291` verde 10 su 10 avanti in 5 famiglie (rosso 10 su 10 sbagliata). Corretto anche un rosso introdotto dal pezzo 8: il fallo tattico riuscito (gi131) e' un fallo e l'eroe non porta il pallone, la sonda ora lo conta come «non portata». `fine-arco-711` verde col suo rosso.
+- Foto `giro-hl2112/ripartenza-prima-dopo.jpg` (prima: eroe solo sul bordo del quadro verso l'area · dopo: si ferma col pallone e gli avversari lo chiudono).
+
+## Censimento dopo il pezzo 13 (nessun difetto nuovo da correggere)
+
+- Tiro largo forzato (gi50, gi55, gi61, tramonto): il portiere si tuffa e si rialza, il pallone esce sul fondo.
+- Rimesse vicino al tunnel (gi83, gi149, giorno): guardalinee sulla linea, battitore davanti ai cartelloni.
+- Prato e linee a 412 px (giorno e notte): righe nette, lunetta e area corrette, nessuna macchia.
+- Angoli dello stadio del provino: gli angoli sono aperti fra le tribune e dietro si vede un volume grigio pieno. Non l'ho toccato: lo stadio ha i suoi guardiani (stadi-064, stadi-071) e servirebbe una scelta di stile.
+- Esultanze in trasferta: le sorveglia gia' `esultanza-420` (corsa verso i propri tifosi, in casa e fuori).
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
