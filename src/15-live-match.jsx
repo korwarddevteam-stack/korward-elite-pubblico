@@ -10566,8 +10566,12 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
            parte dalla bandierina e vola sull'eroe, che e' esattamente cio' che la scena promette. Origine
            FISSA (la bandierina), quindi niente cassetta postale del 7.383 — quella serve a trovare un
            compagno d'appoggio, e su un corner l'appoggio e' la bandierina stessa. */
-        if(phase==="hl_intro"&&_bat554){
-          if(_batRef.current.arm!==_kb554){
+        /* [giro hl2112 pezzo 6, rosso __CPM_NO_G2112F] la RIMESSA si batte a scena VISIBILE: sotto il velo dell'introduzione («Tocca per
+           iniziare») il lancio non lo vedeva nessuno. Si arma all'uscita dall'intro e parte 0,9 s dopo (il battitore si vede col pallone fra le
+           mani sopra la testa, src/12); l'orario del lancio va sul punto dello staging (lancio2112), da cui il 3D disegna il volo. */
+        const _thr2112=_sp.at==="throw"&&!(typeof window!=="undefined"&&window.__CPM_NO_G2112F);
+        if(_bat554&&(phase==="hl_intro"||(_thr2112&&(phase==="hl_move"||phase==="hl_choose")))){
+          if(!(_thr2112&&phase==="hl_intro")&&_batRef.current.arm!==_kb554){
             _batRef.current.arm=_kb554;
             const _tb554=setTimeout(()=>{try{
               /* ⚠️ NIENTE CLEANUP RESTITUITA. Questo effetto dipende da `pPos` e si ri-esegue di continuo:
@@ -10577,6 +10581,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                  della pulizia, il timer verifica DA SOLO di appartenere ancora alla scena corrente. */
               if(hlIdx+(_forceSeqRef.current||0)*10000!==_kb554)return;
               _batRef.current.done=_kb554;
+              if(_thr2112){try{const _ss=_stagedSpotRef.current;if(_ss&&_ss.sit===_s)_ss.lancio2112=performance.now();}catch(_e2112){}}
               /* DOVE ARRIVA IL CROSS: la mesh dell'eroe e' la sorgente giusta (e' quella che l'utente vede,
                  lezione 7.322/7.428) MA solo quando ha finito di raggiungere il suo posto — a 620 ms dallo
                  stacco di scena puo' ancora venire da dove stava nella scena precedente. MISURATO su gi6:
@@ -10589,7 +10594,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               if(!_d554)_d554={x:_pl554.x,y:_pl554.y};
               ballTargetRef.current=_d554;setBallPos(_d554);
               if(typeof window!=="undefined"&&window.__CPM_BAT554)window.__CPM_BAT554.push({k:_kb554,at:_sp.at,fx:+_sp.x.toFixed(1),fy:+_sp.y.toFixed(1),tx:+_d554.x.toFixed(1),ty:+_d554.y.toFixed(1)});
-            }catch(_e){}},620);
+            }catch(_e){}},_thr2112?900:620);
           }
         }
       }
@@ -11235,6 +11240,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     const txt=_du98tx?_du98tx[(((_seedOvl|0)%_du98tx.length)+_du98tx.length)%_du98tx.length]:_sp298?_txSpreca298(_sp298,action.label,_ricNome298(castBrainRef.current),_seedOvl):_ch241?_ch241[_seedOvl%_ch241.length]:_cond70?_COND70[_seedOvl%_COND70.length]:_woodTx?_woodTx[_seedOvl%_woodTx.length]:_txP218?_txP218[_seedOvl%_txP218.length]:(_nkTx&&_MISS_TX[_nkTx])?((_nkTx==="wide"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112B))?_WIDE_TX2112:_MISS_TX[_nkTx])[((_nkTx==="saved"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1351))?hashStr("parata1351|"+_seedOvl):_seedOvl)%_MISS_TX[_nkTx].length]/* [giro hl2112] tiro fuori: la riga dice il lato, come il 3D *//* [giro 1120 PO-1351] la frase della parata si rimescola: in partita col solo _seedOvl uscivano sempre le prime tre (0 tuffi su 7) */:(_reb840?_reb840[_seedOvl%_reb840.length]:(_chanceDrb?OUTCOME_TX.chance_dribble[_seedOvl%OUTCOME_TX.chance_dribble.length]:((typeof window!=='undefined'&&window.__CPM_OUTTX_FORZA&&OUTCOME_TX[key]&&OUTCOME_TX[key].find(x=>x.indexOf(window.__CPM_OUTTX_FORZA)>=0))||pick(OUTCOME_TX[key]||["Azione completata."]))));/* __CPM_OUTTX_FORZA: solo sonde, impone la frase che contiene il testo dato */// [5.90.0] cronaca dedicata all'uomo saltato
     if(typeof window!=='undefined'&&window.__CPM_REC){try{(window.__CPM_CRO802=window.__CPM_CRO802||[]).push({t:clockRef.current|0,txt:"▶ scelta: "+String((action&&action.label)||"")+" → "+String(key||"")+(ok?" riuscito":" fallito"),intro:1});}catch(_e838){}}/* [7.838 strumento, AC] anche la SCELTA del player entra nel diario: e' l'azione che lui ha fatto prima dell'esito */
     const _ovl=_sp298?_ovlSpreca298(_sp298,action.label,_ricNome298(castBrainRef.current),_seedOvl):hlOverlay(key,ok,action.label,(player.name||"").split(" ")[0],_seedOvl,_isDefHL76?null:_outKind,_isDefHL76?null:_wood);/* [7.113.0 audit massivo · fix D1] HL DIFENSIVO fallito: l'overlay NON usa più l'esito OFFENSIVO del motore (_outKind da decideExecution('intercept') → mappato a «parata/fuori») ma il pool def_fail coerente («L'avversario passa») — allineato al gate del `!_isDefHL76` che già escludeva cronaca/memoria/CoherenceCheck. Prima l'overlay diceva «Grande parata del portiere» su un contrasto perso, senza portiere in scena */
+    /* [giro hl2112 pezzo 4] la PARATA COMODA non e' una «Grande parata»: la riga sotto dice «para comodo / parata facile» e il 3D (pezzo 3)
+       mostra una presa al petto; il riquadro pescava dallo stesso sotto-pool saved («Grande parata del portiere», «Il gol sembrava fatto»).
+       Rosso __CPM_NO_G2112D. Testimone __CPM_O2112 {ovl,txt}. */
+    if(_ovl&&!ok&&/comodo|parata facile/i.test(String(txt||''))&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112D)){try{if(/Grande parata|gol sembrava fatto/i.test(String(_ovl.text||''))){const _pc=_OVL_COMODO2112;_ovl.text=_pc[(((_seedOvl|0)%_pc.length)+_pc.length)%_pc.length];}}catch(_e2112){}}
+    if(typeof window!=='undefined'&&_ovl){try{(window.__CPM_O2112=window.__CPM_O2112||[]).push({ovl:String(_ovl.text||''),txt:String(txt||'')});}catch(_e2112b){}}
     if((_du98||_fc98||_dr112)&&_ovl){try{const _pd=_dr112?["Il difensore non abbocca","Finta letta, palla persa","Perso il duello"]:["Ti portano via il pallone","Perso il duello","Il marcatore vince il contrasto"];_ovl.text=_pd[(((_seedOvl|0)%_pd.length)+_pd.length)%_pd.length];_ovl.cat="dribble_fail";_ovl.icon=(typeof _OVL_CAT_ICON!=='undefined'&&_OVL_CAT_ICON.dribble_fail)||_ovl.icon;}catch(_e98){}}/* [giro 98 D3-bis] */
     if(ok&&key==="chance"&&action&&action.drb95&&_ovl&&!(typeof window!=='undefined'&&window.__CPM_NO_G95D2)){try{const _pd=HL_OVERLAY_POOLS.dribble;_ovl.text=_pd[(((_seedOvl|0)%_pd.length)+_pd.length)%_pd.length];_ovl.cat="dribble";_ovl.icon=(typeof _OVL_CAT_ICON!=='undefined'&&_OVL_CAT_ICON.dribble)||_ovl.icon;}catch(_e95){}}/* [giro 95 D2] la finta riuscita si racconta da dribbling («Salta l'uomo!»), non da occasione creata */
     // [7.137.0 collaudo PO «la squalifica per espulsione deve essere REALE, dalla partita, non randomica»] CARTELLINO REALE:

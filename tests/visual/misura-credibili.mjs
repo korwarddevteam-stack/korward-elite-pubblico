@@ -3,6 +3,7 @@
    su partite vere (salvataggio S12, pilota automatico, corpi accesi, teatro acceso, costruzione accesa), schermo 412x915 a ORA
    CONGELATA (CPM_TOD=day|dusk|night). Fotografa le fasi hl_* (JPEG) e annota per fotogramma fase, azione, esito e testo della scena.
    CPM_ESITO=success|fail forza l'esito delle scelte (success = gol ed esultanze da guardare da vicino).
+   CPM_NAZ=1: la giornata di lega diventa un'amichevole della Nazionale (Francia), partita giocata da playMatch.
    Uso: CPM_TOD=night CPM_ESITO=success node misura-credibili.mjs  (CPM_SEMI=1,2 · CPM_POLITICA=shot|assist · CPM_OUT · CPM_DSF=2) */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -26,6 +27,13 @@ async function gioca(sd) {
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
   await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 20000 }); await sleep(1500);
   try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
+  if (process.env.CPM_NAZ) { /* [hl2112] partita della NAZIONALE: la giornata di lega della settimana diventa un'amichevole con la Francia (come festa-848) */
+    await page.evaluate(() => { const C = window.__CPM_CAREER, p = C.snapshot(); const o = (p.calendar || []).find(m => !m.played && !m.type); if (!o) return;
+      const md = { ...o, matchday: 996, played: false, result: null, type: 'national', opponentName: 'Francia', opponentId: 'nat_francia' };
+      C.patch({ week: o.week, weekLived: false, nationsCupQueue: null, euroMondiale: null, nationalCaps: 3, convocazioni848: { prima: true, tornei: [] }, calendar: [...(p.calendar || []).filter(m => m.week !== o.week), md] }); });
+    await sleep(1500);
+    try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
+  }
   await page.evaluate(() => window.__CPM_CAREER.playMatch());
   await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 90000 }).catch(() => {});
   await page.evaluate(([s, p]) => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: s, policy: p, tickMs: 150 }), [sd, process.env.CPM_POLITICA || 'shot']);

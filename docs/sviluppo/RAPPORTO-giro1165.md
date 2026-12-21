@@ -1,0 +1,144 @@
+# Giro «highlights credibili» (21/12, numero dal treno) — Antonio: «Mi raccomando alla credibilità del gioco e soprattutto degli highlights e scene 3D»
+
+Sonde nuove (non guardiani): `tests/visual/misura-credibili.mjs` (partite vere a ora congelata, `CPM_TOD`, esito forzato `CPM_ESITO`,
+foto delle fasi hl_*) e `tests/visual/misura-volti-esultanza.mjs` (gol decisivo con esultanza corale, 412x915 a densità da telefono,
+giorno/tramonto/notte).
+
+## Pezzo 1 — l'abbraccio del coro si chiude davvero (rosso `__CPM_NO_G2112A`)
+**Visto** (esultanza corale, giorno/tramonto/notte): i quattro compagni del coro si fermavano a **2,6 u** dal marcatore e tenevano
+`abbraccio577` (braccia tese in avanti all'altezza delle spalle) verso il vuoto; l'eroe, a metà esultanza, faceva lo stesso. Sei-sette
+corpi «a braccia tese», nessuno che tocca nessuno.
+**Causa misurata**: (1) bersaglio di corsa a 2,6 u e `if(_d<3)return`; (2) la separazione morbida dei corpi (`_MINSEP` 1,7 u) li
+respingeva anche quando arrivavano; (3) il modello a inerzia mancava il punto di 0,3 u o lo superava.
+**Correzione** (src/12): ogni compagno del coro prende un posto attorno al marcatore a 0,48 u (±100° e ±150° dalla direzione
+eroe→camera, ricalcolata ogni fotogramma: mai davanti all'eroe), l'ultimo metro e mezzo lo fa al passo dritto al posto, è escluso dalla
+separazione durante l'esultanza, chi arriva dal lato della camera gira attorno; arrivato si gira verso il marcatore e le mani vanno sulla
+sua schiena con l'IK dell'abbraccio dello scambio di maglia (`_abbraccio1025`, disfatto e riscritto a ogni fotogramma). Il marcatore,
+abbracciato, alza le braccia al cielo (`cielo577`) invece di tendere le braccia.
+**Misura**: due compagni entro 0,7 u 43-80 fotogrammi su 133-140 (prima 0); distanza minima 0,44-0,48 u (nessun corpo dentro l'altro);
+compagno davanti all'eroe 0-0,12 (651) e 0 (656). Foto `giro-hl2112/abbraccio-prima-dopo.jpg` (412 px, notte).
+**Guardiano** `npm run abbraccio-2112` (verde + rosso, riga src/12-13 della MAPPA). Riallineati: `esultanze-637` (la chiusura
+dell'eroe è anche `cielo577`), `esultanza-656` (il suo rosso spegne anche l'abbraccio nuovo: col gruppo stretto la camera non frusta più
+all'uscita neanche senza dissolvenza, picco 19-33 °/s). Verdi qui: abbraccio-2112, esultanze-577, esultanze-637, esultanza-651,
+esultanza-656, test:logic, mappa-unica. Non girati qui (pesanti, al treno): gate, partita-vera, replay, career-critical.
+
+## Volti «ustionati» nell'esultanza
+Guardati da vicino (densità 2,6, giorno/tramonto/notte, due esultanze ciascuna): **non riprodotti**. Visti invece puntini chiari sulle
+cuciture di maglia e braccia dei compagni a distanza ravvicinata: in elenco per il prossimo pezzo.
+
+## Pezzo 2 — il tiro fuori si racconta da dove esce
+
+**Visto in partita vera** (tramonto, seme 2021, 66', «Controllo e tiro fermo»): il pallone passa basso a fianco del palo destro, la riga
+dell'esito dice «💨 Sopra la traversa — che rimpianto!».
+
+**Causa misurata.** Nel 3D il tiro «fuori» dell'eroe esce sempre di lato (bersaglio oltre il palo, src/12 giri 223/367/393/746). Misurato
+con misura-367 su tutte le 23 scene delle sue famiglie (tiro da fuori, potenza, di prima, a giro, uno contro uno, pallonetto, volée, testa,
+punizione, rigore): **23 tiri su 23 sotto la traversa**, `sopra` 0 ovunque. La riga invece pescava dal sotto-pool `_MISS_TX.wide` (src/05),
+dove una frase su tre era «Sopra la traversa»: col seme del riquadro 2 tiri su 23 la dicevano.
+
+**Correzione.** `_WIDE_TX2112` (src/05): le stesse tre righe, con la seconda che dice il lato («A lato del palo di un soffio»); src/15 la usa
+per l'esito `wide` con lo stesso indice del sorteggio. Nient'altro cambia (riquadro, 3D, cronaca di sottofondo).
+
+**Guardiano** `npm run testo-fuori-2112` (riusa `tiro()` di misura-367, che ora restituisce anche la riga a schermo e accetta una
+`bandiera`): 8 scene, pagina nuova per tiro, corpi accesi.
+- verde: 8 giudicati, 8 sotto la traversa, riga «traversa» su tiro basso **0**, riga «a lato» 2 (gi8, gi169);
+- rosso `__CPM_NO_G2112B`: riga «traversa» su tiro basso **2** (gi8, gi169).
+
+Altri controlli: parate-1351 verde + rosso (stessa riga di codice), test:logic verde. Foto 412 px prima/dopo:
+`docs/sviluppo/giro-hl2112/tiro-fuori-prima-dopo.jpg`.
+
+**Visto e non ancora misurato:** sullo stesso tiro il portiere si tuffa e finisce steso oltre il palo, fuori dalla porta (tiro largo).
+
+## Pezzo 3 — la parata comoda è una presa
+
+**Visto in partita vera** (notte, seme 555, 15', «Conduci palla al piede e tira»): riga «Tiro debole, para comodo», il portiere fa il
+riflesso col corpo e il pallone rotola a ~6 u davanti a lui, fermo per tutta la scena.
+
+**Misurato** (presa-2112, 14 scene di tiro di misura-367, esito «parato» forzato, corpi accesi, pagina nuova): 8 righe «para comodo» /
+«parata facile» su 14, e su **tutte e 8** il pallone a fine scena a **3,7-6,4 u** dal portiere, a terra. Cause: (1) con il pallone a 2-4 u
+di lato partiva il tuffo, con la riga che parlava di tiro centrale; (2) sul riflesso col corpo la respinta 7.514 lo rimandava in campo.
+Dopo la prima correzione (presa delle mani del giro 1022) il pallone restava a 0,73 davanti alla pancia con le braccia lungo i fianchi
+(la clip della presa alta finisce a mani aperte) e l'ombra ambra del pallone si disegnava sulle gambe del portiere.
+
+**Correzione** (src/12): tiro parato con riga «comodo»/«parata facile» (mai sul testo di tuffo) → il pallone va al portiere (z entro
+0,8 u dal suo punto, all'altezza del petto), il gesto è la presa del giro 1022 (convergenza sulle mani, niente respinta, pallone che resta
+in mano); per il resto della scena il pallone sta 0,24 u davanti allo spine_03 e le due mani lo prendono ai lati con l'IK a due ossa del
+giro 1025 (rampa 0,25 s, si disfa in testa al fotogramma); l'ombra del pallone si spegne finché lo tiene. Esclusa dai bracci rossi di 252
+e 410 (il portiere di prima) e dal banco `__CPM_SVZ410` (chiede il pallone a dz dal portiere). Rosso `__CPM_NO_G2112C`.
+
+**Guardiano** `npm run presa-2112` (8 scene con riga comoda):
+- verde: 8/8 in mano (0,32 u dal portiere, quota 0,73-0,9), **8/8 con le due mani** entro 0,2 u (0,11/0,12), 0 errori;
+- rosso: 0/8 in mano, 8/8 a più di 2 u.
+
+**Altri controlli:** presa-1022 verde (3/3 in mano), parate-1351 verde + rosso, **portiere-410 verde + rosso** (è in ROSSI-DICHIARATI:
+con questa base passa — da dire al treno), mappa-unica verde. **portiere-252 rosso, e non per questa modifica:** al primo giro verde 0 KO
+e rosso «non visto» (0 KO, braccio intermittente); al secondo, con la presa spenta nel braccio rosso, verde 1 KO su gi67 *success* (un
+gol, che la modifica non tocca) e rosso ancora 0 KO. Instabile, da guardare a parte.
+
+Foto 412 px prima/dopo: `docs/sviluppo/giro-hl2112/presa-prima-dopo.jpg` (banco: portiere fuori posto perché sul banco lo stacco di scena è
+spento, CLAUDE.md giro 265).
+
+**Visto, da sistemare a parte:** il riquadro dice «Grande parata del portiere» sopra la riga «Tiro debole, para comodo» (due sorteggi
+indipendenti).
+
+## Pezzo 4 — il riquadro della parata comoda non dice «Grande parata»
+
+- **Difetto (visto sul banco, gi62 a1 e gi169 a1):** il riquadro grande diceva «Grande parata del portiere» o «Il gol sembrava fatto» sopra la riga «Tiro centrale — parata facile» / «Tiro debole, para comodo», mentre il 3D (pezzo 3) mostra una presa al petto. Causa: il riquadro pescava dal sotto-pool `saved` di `_MISS_OVL` senza guardare la riga scelta.
+- **Correzione:** src/15, dopo `hlOverlay`: se la riga dell'esito dice «comodo / parata facile» e il riquadro è enfatico, si pesca da `_OVL_COMODO2112` (src/05: «Il portiere blocca», «Parata senza affanni», «Tiro centrale, la prende lui»). Testimone `__CPM_O2112 {ovl,txt}`.
+- **Guardiano** `npm run riquadro-parata-2112` (otto scene di presa-2112, testimone letto dove nasce): verde 8 righe comode, 0 riquadri enfatici; rosso `__CPM_NO_G2112D` 4 riquadri enfatici su 8. In MAPPA nella riga src/05|src/09.
+- **Foto** `giro-hl2112/riquadro-parata-prima-dopo.jpg` (412 px, gi62 a1: prima «Grande parata del portiere», dopo «Tiro centrale, la prende lui»).
+- **Cuciture chiare sulle maglie:** a 412 px, notte, esultanza, con e senza i pezzi di pelle nascosti, non si vede nessun puntino: lasciato (i puntini visti prima erano in primi piani ingranditi).
+
+## Pezzo 5 — il rigore parato «comodo» è una presa
+
+- **Difetto (gi58, «Tiro centrale — parata facile» / «Tiro debole, para comodo», portiere sulla linea):** il pallone arrivava al portiere e tornava indietro di 9-10 u, fin quasi al dischetto, dove un difensore lo spazzava. La presa del pezzo 3 valeva solo per `t==="shot"`.
+- **Correzione:** src/12, la presa del pezzo 3 vale anche per `t==="penalty"` (rosso proprio `__CPM_NO_G2112E`, oltre a `__CPM_NO_G2112C` che spegne tutta la presa). Punizione ancora esclusa.
+- **Guardiano** `presa-2112` esteso con due rigori comodi (gi58 a2 e a1, con `__CPM_PRESENT` perché sul banco, a teatro spento, il portiere del rigore arriva in viaggio dalla scena prima e sta a x 42 invece che sulla linea): verde 10/10 in mano con le due mani, rosso 10/10 a più di 2 u (rigori a 9,5-9,9 u).
+- **Controlli vicini:** `rigore-69` (rosso a x 95 contro la soglia < 95) e `gesto-177` (rosso non visto su gi5) sono rossi **anche sulla base senza la modifica**: già così, non per questo pezzo.
+- **Foto** `giro-hl2112/rigore-presa-prima-dopo.jpg` (412 px).
+- **Nota di metodo:** `misura-367` accetta ora più bandiere separate da virgola (`bandiera: '__CPM_PRESENT,__CPM_NO_G2112E'`).
+
+## Pezzo 6 — la rimessa del compagno si vede (rosso `__CPM_NO_G2112F`)
+
+Scene gi83 «Ricevi la rimessa del compagno!» e gi149 «Rimessa rapida del compagno — sorpresa!». Prima: il pallone nasceva ai piedi
+dell'eroe e il compagno che doveva batterla stava in mezzo al campo, nessun lancio (foto `giro-hl2112/rimessa-prima-dopo.jpg`, riga
+PRIMA). Ora:
+- src/04: le due righe «rimessa (rapida) del compagno» dichiarano `ballAt:"throw"` (battitore messo in scena sulla linea).
+- src/15: la battuta della rimessa non parte sotto il velo dell'intro ma dopo (hl_move/hl_choose), 0,9 s; segna l'istante del lancio.
+- src/12, blocco `_thr2112` (scrittore 36 `rimessa2112`, nome anche in src/10): il compagno tiene il pallone sopra la testa con le due
+  mani (IK a due ossa, mani a 0,12-0,14 u dal pallone), lo spinge avanti in 0,25 s, il pallone vola a parabola (apice ~3,1 u)
+  fino al petto dell'eroe e scende ai piedi. Se la scena si apre senza intro il pallone sta fra le mani mentre salgono.
+- src/12 camera: controcampo alle spalle dell'eroe, sul prato (alle spalle del battitore si finiva dentro la tribuna), posizione
+  scritta prima del lerp di posizione, sguardo 65% battitore. Sotto il velo dell'intro camera e sguardo vanno subito in posto
+  (col solo lerp arrivavano a pallone già in volo). Misurato a 412x915: battitore nel quadro sopra il pannello delle scelte
+  13-16 campioni su 13-16 (prima −1,15/−1,86 in ndc x, fuori).
+- Guardiano `npm run rimessa-2112` (partita vera, corpi accesi, intro vera, teatro acceso): verde 2/2 scene (mani max 0,138 ·
+  pallone in mano ≥1,88 · apice 3,11 · arrivo 0 · battitore 15/16 e 16/16); rosso 2/2 senza lancio.
+- Firme golden di 82/83/84/149/150 identiche alla base; `spot-266` verde (e rosso visibile); `nomi-scrittori-696` verde.
+- `delivery-origin` (sonda fuori mappa) è rossa già prima e non conosce le rimesse: 14/42 consegne «dai piedi dell'eroe» su scene
+  diverse da queste (gi60, 66, 118…). Non toccata.
+
+## Censimento rimessa (prima del pezzo 6)
+
+- «↗️ Ricevi la rimessa del compagno!» (gi83) e «⚡ Rimessa rapida del compagno — sorpresa!» (gi149): la scena nasce col pallone ai piedi dell'eroe (68,23 / 55,21) e nessuno batte dalla linea. `ballAt` vale `throw` solo con «rimessa laterale / fallo laterale / rimessa dalla linea», e nessuna situazione oggi lo dice.
+- Prova: allargando la regola a «rimessa (rapida) del compagno» il pallone nasce sulla linea (62,1,5 · 49,1,5) ma A TERRA, senza un battitore visibile con le mani sopra la testa: peggio di prima, tolta. Nel flusso vero (con `hl_intro`, `__CPM_FORCE_INTRO`) la battuta del 7.538 (`_bat554`) parte: un compagno va sulla linea e il pallone arriva all'eroe rasoterra (quota 0,22 per tutto il volo), ma accade sotto il velo dell'introduzione («Tocca per iniziare»): il giocatore non la vede. Serve una messa in scena vera della rimessa (battitore sulla linea con la clip `throwin`, pallone in mano, lancio verso l'eroe): pezzo da fare a parte.
+- L'inquadratura d'apertura (tribune su ~40% dello schermo, eroe in basso dietro al pannello delle scelte) è la stessa sulle scene di tiro (gi8): non è della rimessa.
+
+## Censimento Nazionale (nessun difetto nuovo)
+
+- Sonda `misura-credibili.mjs` con `CPM_NAZ=1` (amichevole Spagna-Francia, notte, esiti riusciti, seme 77, 4 highlight: uno-due, contrasto, lancio smarcante, testa murata): maglie distinte, stadio e tifo della Nazionale, nessuna scena incoerente a 412 px. Foglio `giro-hl2112/nazionale-notte.jpg` (il «77 77» sull'eroe è il nome della sonda, non del gioco).
+
+## Candidato scartato — portiere steso oltre il palo sul tiro largo
+
+Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
+e atterra appena fuori dal palo, poi si rialza. È la «parata mancata convincente» voluta (5.47.10), non un salto. Sul banco
+(misura-367 con teatro acceso, sei tiri fuori) il portiere non scavalca mai il punto d'uscita del pallone. Nessuna correzione.
+Rivisto anche il foglio del tramonto con esiti falliti (seme 31): primo piano del portiere sulla presa ai piedi e rinvio lungo,
+nessun difetto nuovo.
+
+## Stato del giro
+
+Sei pezzi sul ramo `claude/project-thread-gyn9z4` (bdcc1a3, 399ee11, ad4b066, 81d3568, fae8fec, 6e62739), ognuno col suo guardiano
+verde + rosso (abbraccio-2112, testo-fuori-2112, presa-2112, riquadro-parata-2112, rimessa-2112) e la sua riga nella MAPPA.
+Pronto per il treno.
+
