@@ -64544,6 +64544,24 @@ const _sedutoUff=()=>!(typeof window!=='undefined'&&window.__CPM_NO_SEDUTO_UFF);
 /* le mani del mister seduto sulla scrivania: IK a due ossa (omero, avambraccio) col gomito in fuori e in basso, poi la mano col palmo in giu'
    e le dita verso chi gli sta davanti. Le ossa dallo scheletro della maglia DISEGNATA (come _ossa874). Si fa UNA volta sulla posa ferma, prima
    di fissarla: a ogni fotogramma la regola delle spalle tiene le mani dove sono. Ritorna, per lato, dove e' finito il polso. */
+/* [scene fuori partita · pezzo SF5, Antonio 16/12 «occhio alle mani, al numero di dita»] le dita del mister seduto sulla scrivania: la posa di
+   riposo dello scheletro (giro 1026) le lascia aperte a ventaglio (indice-mignolo 29,5 gradi, misurato) e la mano sembra un artiglio. Qui, una volta
+   sulla posa ferma e dopo il riposo: ogni dito ruota attorno alla normale del palmo verso il medio (si chiude il ventaglio) e il pollice si accosta
+   all'indice. Nessuna piega in piu' verso il basso: le punte restano dove le ha messe il giro 1026 (sopra il piano). Rosso window.__CPM_NO_GSF5. */
+function _gSF5(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_GSF5);}catch(_e){return true;}}
+function _ditaSF5(nb,l){const T=THREE,K=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_DITA_SF5)||[0.6,0.3];
+  const H=nb['hand_'+l],M1=nb['middle_01_'+l],M2=nb['middle_02_'+l],I1=nb['index_01_'+l],P1=nb['pinky_01_'+l];if(!H||!M1||!M2||!I1||!P1)return null;
+  const v=()=>new T.Vector3(),h=v(),m=v(),x=v(),y=v(),n=v(),d=v(),q=new T.Quaternion(),bw=new T.Quaternion(),pw=new T.Quaternion();
+  const ruota=(b,ax,ang)=>{q.setFromAxisAngle(ax,ang);b.getWorldQuaternion(bw);b.parent.getWorldQuaternion(pw);b.quaternion.copy(pw.invert().multiply(q).multiply(bw));b.updateMatrixWorld(true);};
+  M1.getWorldPosition(m);M2.getWorldPosition(x);const dm=v().subVectors(x,m).normalize();/* la direzione del medio */
+  I1.getWorldPosition(x);P1.getWorldPosition(y);n.subVectors(x,y).cross(dm).normalize();/* normale del palmo */
+  const fuori=[];
+  for(const f of ['index','ring','pinky']){const b1=nb[f+'_01_'+l],b2=nb[f+'_02_'+l];if(!b1||!b2)continue;b1.getWorldPosition(x);b2.getWorldPosition(y);d.subVectors(y,x);d.addScaledVector(n,-d.dot(n)).normalize();
+    const dm2=v().copy(dm).addScaledVector(n,-dm.dot(n)).normalize();const a=Math.atan2(v().crossVectors(d,dm2).dot(n),d.dot(dm2));ruota(b1,n,a*K[0]);fuori.push(+(a*57.3).toFixed(1));}
+  const t1=nb['thumb_01_'+l],t3=nb['thumb_03_'+l];if(t1&&t3&&K[1]){t1.getWorldPosition(x);t3.getWorldPosition(y);d.subVectors(y,x);d.addScaledVector(n,-d.dot(n)).normalize();
+    I1.getWorldPosition(x);nb['index_03_'+l].getWorldPosition(y);const di=v().subVectors(y,x);di.addScaledVector(n,-di.dot(n)).normalize();
+    const a=Math.atan2(v().crossVectors(d,di).dot(n),d.dot(di));ruota(t1,n,a*K[1]);fuori.push(+(a*57.3).toFixed(1));}
+  H.updateMatrixWorld(true);return fuori;}
 function _maniScrivaniaUff(av,yPiano,zMani){const T=THREE,R={};let sk=null;av.traverse(o=>{if(!sk&&o.isSkinnedMesh&&o.visible&&o.skeleton)sk=o.skeleton;});if(!sk)return null;
   const nb={};for(const b of sk.bones)nb[b.name]=b;av.updateMatrixWorld(true);const cx=av.position.x;
   const v=()=>new T.Vector3(),S=v(),E=v(),H=v(),D=v(),P=v(),e=v(),t=v(),a=v(),c=v(),q=new T.Quaternion(),pw=new T.Quaternion(),bw=new T.Quaternion(),m0=new T.Matrix4(),m1=new T.Matrix4(),q0=new T.Quaternion(),q1=new T.Quaternion();
@@ -64568,7 +64586,8 @@ function _maniScrivaniaUff(av,yPiano,zMani){const T=THREE,R={};let sk=null;av.tr
     if(K6[2]!==0&&_g1026()){/* [giro 1026] le dita distese sul piano (posa di riposo dello scheletro): piegate dalla clip seduta entravano nel legno (pelle 6,5 cm sotto il piano, misurata) */
       try{const idx=new Map();sk.bones.forEach((b,k)=>idx.set(b,k));const mm=new T.Matrix4(),pp=v(),ss=v(),qd=new T.Quaternion();
         sk.bones.forEach((b,k)=>{if(!new RegExp('^(index|middle|ring|pinky'+(K6[2]===2?'':'|thumb')+')_0[1-3]_'+l+'$').test(b.name))return;const kp=idx.get(b.parent);if(kp==null)return;
-          mm.copy(sk.boneInverses[kp]).multiply(m0.copy(sk.boneInverses[k]).invert());mm.decompose(pp,qd,ss);b.quaternion.copy(qd);});Hd.updateMatrixWorld(true);}catch(_e){}}
+          mm.copy(sk.boneInverses[kp]).multiply(m0.copy(sk.boneInverses[k]).invert());mm.decompose(pp,qd,ss);b.quaternion.copy(qd);});Hd.updateMatrixWorld(true);}catch(_e){}
+      if(_gSF5())try{R['sf5'+l]=_ditaSF5(nb,l);}catch(_e){}}
     Hd.getWorldPosition(H);M.getWorldPosition(a);R[l]={y:+H.y.toFixed(3),z:+H.z.toFixed(3),dita:+a.y.toFixed(3),scarto:+H.distanceTo(t).toFixed(3)};}
   return R;}
 function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
