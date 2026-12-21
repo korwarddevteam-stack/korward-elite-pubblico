@@ -4020,6 +4020,10 @@ function _ruotaAlz(b,q){b.parent.getWorldQuaternion(_AZ.pw).normalize();const pi
 function _puntaAlz(b,figlio,dir){const p=b.getWorldPosition(new THREE.Vector3()),c=figlio.getWorldPosition(new THREE.Vector3()).sub(p);if(c.lengthSq()<1e-10)return;
   _ruotaAlz(b,new THREE.Quaternion().setFromUnitVectors(c.normalize(),dir.clone().normalize()));}
 /* o: {cup (gruppo nel pullman), spin (gruppo scalato del trofeo), bus, euro} -> testimone */
+/* [giro 1159 · PO-1385] il piede della coppa NON scende sotto la sommita' della testa: con -0,03 («puo' sfiorare i capelli») la presa
+   unica del giro 192 (presaCoppa192, +0,03) e l'alzata si contraddicevano di 6 cm e cerimonie-192 braccio D misurava il viso coperto
+   (0,001 sulla parata). Ora +0,005: il piede resta appena sopra la testa. Rosso __CPM_NO_G1159 = -0,03 di prima. */
+function _PIEDE1159(){return (typeof window!=='undefined'&&(window.__CPM_NO_G1159||window.__CPM_NO_G192D))?-0.03:0.005;}/* anche il rosso del 192 torna com'era */
 function alzataTrofeo(av,o){if(typeof window!=='undefined'&&window.__CPM_NO_ALZATA)return null;try{
   const z=_ossaAlz(av);if(!z.ok)return null;const V=THREE.Vector3;
   av.updateMatrixWorld(true);z.salvate=z.tutte.map(b=>b.quaternion.clone());
@@ -4050,7 +4054,7 @@ function alzataTrofeo(av,o){if(typeof window!=='undefined'&&window.__CPM_NO_ALZA
   /* viso libero: il punto piu' basso del trofeo sopra la sommita' della testa */
   const top=z.testa.getWorldPosition(new V()).y+0.16*k;
   if(o.cup.userData.minAlz==null){const bx=new THREE.Box3().setFromObject(o.spin);o.cup.updateMatrixWorld(true);o.cup.userData.minAlz=bx.min.y-mid.y;}
-  const basso=M.y+o.cup.userData.minAlz,lim=top+(g.cen?0.02:-0.03)*k;if(basso<lim)M.y+=lim-basso;/* coppa: il piede puo' sfiorare i capelli, il viso resta libero */
+  const basso=M.y+o.cup.userData.minAlz,lim=top+(g.cen?0.02:_PIEDE1159())*k;if(basso<lim)M.y+=lim-basso;/* coppa: il piede puo' sfiorare i capelli, il viso resta libero */
   const cw=o.cup.getWorldPosition(new V()).add(M.clone().sub(mid));o.cup.position.copy(o.cup.parent.worldToLocal(cw));
   g=prese();if(!g)return null;
   /* direzioni della mano: dita lungo il bordo verso l'alto, palmo verso il bordo (dentro e un poco indietro); polso = palmo - dita */
@@ -4064,7 +4068,7 @@ function alzataTrofeo(av,o){if(typeof window!=='undefined'&&window.__CPM_NO_ALZA
   for(let it=0;it<3;it++){let e=0;for(const [lt,s,l] of [['L',z.L,lL],['R',z.R,lR]]){const S=s.ua.getWorldPosition(new V()),T=mano(g[lt],l).T,d=T.clone().sub(S),want=KR*(l.L1+l.L2);
       const hz=Math.hypot(d.x,d.z);e+=(Math.sqrt(Math.max(0,want*want-hz*hz))-d.y)/2;}
     if(Math.abs(e)<1e-4)break;const cw2=o.cup.getWorldPosition(new V());cw2.y+=e;o.cup.position.copy(o.cup.parent.worldToLocal(cw2));g=prese();if(!g)return null;}
-  {const bx0=new THREE.Box3().setFromObject(o.spin),lim=top+(g.cen?0.02:-0.03)*k;if(bx0.min.y<lim){const cw2=o.cup.getWorldPosition(new V());cw2.y+=lim-bx0.min.y;o.cup.position.copy(o.cup.parent.worldToLocal(cw2));g=prese();if(!g)return null;}}
+  {const bx0=new THREE.Box3().setFromObject(o.spin),lim=top+(g.cen?0.02:_PIEDE1159())*k;if(bx0.min.y<lim){const cw2=o.cup.getWorldPosition(new V());cw2.y+=lim-bx0.min.y;o.cup.position.copy(o.cup.parent.worldToLocal(cw2));g=prese();if(!g)return null;}}
   const wit={};
   for(const [lt,s,l] of [['L',z.L,lL],['R',z.R,lR]]){const G=g[lt];
     const {dita,palmo,T}=mano(G,l);
