@@ -1,3 +1,5 @@
+> Numero assegnato dal treno: giro 1149, PO-1375 (nel ramo provvisorio 1146, PO-1372: il 1146 è il testo grande).
+
 # Giro 1146 (PO-1372, numeri provvisori: li conferma il treno) · rosa-228
 
 Fonte: giro 1133 sez. D; runner e banco (7.999.468): ✗ verde «ruoli non in sigla 72/96, nomi <18 tagliati».
