@@ -859,6 +859,24 @@ function genClubSponsor(club,season,prestigeEff){
    era solo economia e testo nella scheda Club: in campo non si vedeva mai. Questo e' il nome da scrivere sul petto: per il club dell'eroe
    quello VERO firmato (player.clubSponsor, pubblicato da CareerApp in window.__CPM_EROE23.sponsor), per gli altri club quello che
    genClubSponsor darebbe a quella stagione. Primavera (isU18) senza marchio. Rosso window.__CPM_NO_G1090 = maglia pulita come prima. */
+/* [giro 1091 · PO-1321 «gestire gli sponsor sulla maglia», scelta fra due offerte] Lo sponsor di maglia non si rinnovava mai: dopo l'ultima stagione del
+   contratto il club continuava a incassare per sempre la stessa cifra. Ora, al rollover in cui il contratto e' scaduto (stesso club), il Club propone DUE
+   offerte: «Sicuro» (annuo -10%, 4 stagioni) e «Ricco» (annuo +25%, 2 stagioni, altro marchio). Si sceglie dalla scheda «Sponsor di maglia» del tab Club;
+   se la stagione passa senza scegliere, entra il «Sicuro». Campi additivi del giocatore (clubSponsorOffers), nessun bump SAVE. Rosso window.__CPM_NO_G1091 =
+   come prima (nessun rinnovo). Funzioni pure, testabili in node. */
+function sponsorOfferte1091(club,season,prestigeEff){
+  const b=genClubSponsor(club,season,prestigeEff);const ix=CLUB_SPONSOR_POOL.indexOf(b.name);
+  const sic={name:b.name,annual:Math.round(b.annual*0.9/1000)*1000,since:season,until:season+4,clubId:b.clubId,kind:"sicuro"};
+  const ric={name:CLUB_SPONSOR_POOL[(ix+5)%CLUB_SPONSOR_POOL.length],annual:Math.round(b.annual*1.25/1000)*1000,since:season,until:season+2,clubId:b.clubId,kind:"ricco"};
+  return [sic,ric];}
+function sponsorRinnovo1091(p,newSeason,clubNew){try{
+  if(typeof window!=='undefined'&&window.__CPM_NO_G1091)return {};
+  if(!p||(p.proStatus||"u18")!=="pro"||!p.clubSponsor||!clubNew)return {};
+  const cid=clubNew.id||clubNew.n;const cs=p.clubSponsor;if(cs.clubId!==cid)return {};
+  const pend=p.clubSponsorOffers;
+  if(pend&&pend.clubId===cid&&Array.isArray(pend.offers)&&pend.offers[0]){const a={...pend.offers[0],since:newSeason,until:newSeason+4};return {clubSponsor:a,clubSponsorOffers:null,_sponsorLog1091:"🤝 Nessuna scelta sullo sponsor di maglia: il club firma l'offerta sicura con "+a.name+"."};}
+  if(newSeason>(cs.until||0)){const off=sponsorOfferte1091(clubNew,newSeason,(clubNew.p||60));return {clubSponsorOffers:{clubId:cid,season:newSeason,offers:off}};}
+  return {};}catch(_e){return {};}}
 function sponsorMaglia1090(club,stagione){try{
   if(typeof window!=='undefined'&&window.__CPM_NO_G1090)return null;
   if(!club||club.isU18)return null;
