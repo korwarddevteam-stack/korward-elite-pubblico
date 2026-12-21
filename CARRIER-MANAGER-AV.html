@@ -63625,6 +63625,74 @@ function braccia_SF3(av,target){if(!_gSF3()||!av||typeof THREE==='undefined')ret
     out.push([+A.toFixed(0),+(A-d*180/Math.PI).toFixed(0)]);}
   return out;}
 function _gSF2(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_GSF2);}catch(_e){return true;}}/* [scene fuori partita · pezzo SF2] il soffitto dello spogliatoio */
+/* [giro 1185 · PO-1411, Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli, devono essere di qualità, credibili e realistici»]
+   LA FESTA NELLO SPOGLIATOIO SEMBRA UNA FESTA. Prima la stanza era quella di un giorno qualunque: nessuna bottiglia, nessun coriandolo.
+   Ora: spumante aperto sulla panca e per terra (due bottiglie rovesciate), bicchieri di plastica e lattine, la cassa della musica, il secchio del
+   ghiaccio, sciarpe del club appese agli armadietti, stelle filanti che pendono dalla luce sotto il tetto, coriandoli per terra e coriandoli in volo.
+   I pezzi fermi sono chiamati PRIMA di _spogliatoio1177 e finiscono nelle sue maglie unite (nessuna chiamata in piu'); le sciarpe sono una
+   maglia (una trama), i coriandoli due InstancedMesh (il volo e' calcolato nel vertex shader: zero lavoro per fotogramma in JS).
+   Testimone __CPM_FESTA1185, guardiano festa-1185, rosso __CPM_NO_G1185 (= la festa di prima). */
+function _g1185(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1185);}catch(_e){return true;}}
+function _festa1185(o){const {T,scene,homeHex,awayHex,posti,tipo}=o;const R=n=>{let x=Math.sin(n*12.9898+78.233)*43758.5453;x-=Math.floor(x);x=Math.sin(x*91.17+n*0.731)*24634.6345;return x-Math.floor(x);};/* un caso suo: R della scena su semi vicini dava coriandoli in fila */const W={bottiglie:0,bicchieri:0,lattine:0,sciarpe:0,filanti:0,terra:0,volo:0};
+  const L=c=>new T.MeshLambertMaterial({color:new T.Color(c)});
+  const ag=(m,par)=>{(par||scene).add(m);return m;};
+  const cy=(r0,r1,h,n,m,x,y,z,par)=>{const q=new T.Mesh(new T.CylinderGeometry(r0,r1,h,n),m);q.position.set(x,y,z);return ag(q,par);};
+  const bx=(w,h,d,m,x,y,z,par)=>{const q=new T.Mesh(new T.BoxGeometry(w,h,d),m);q.position.set(x,y,z);return ag(q,par);};
+  const mVet=L(0x1f4a2c),mVet2=L(0x2c5d1f),mOro=L(0xd4ae4a),mEti=L(0xf1ead3),mBic=L(0xf5f5f2),mRos=L(0xc8202f),mLat=L(0xb9c1c9),mLat2=L(homeHex),mNer=L(0x15171b),mGri=L(0x3b4048),mAcc=L(0xc9ced4);
+  /* la bottiglia di spumante: vetro verde scuro, etichetta chiara, collo d'oro (aperta: senza tappo) */
+  const bott=(x,y,z,rx,ry,rz,aperta,k)=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.set(rx||0,ry||0,rz||0);scene.add(g);const mv=k%2?mVet2:mVet;
+    cy(0.037,0.037,0.2,10,mv,0,0.1,0,g);cy(0.0372,0.0372,0.075,10,mEti,0,0.09,0,g);cy(0.015,0.037,0.06,10,mv,0,0.23,0,g);cy(0.014,0.015,0.07,8,mv,0,0.295,0,g);
+    cy(0.0165,0.0155,aperta?0.035:0.06,8,mOro,0,aperta?0.315:0.33,0,g);if(!aperta)cy(0.018,0.016,0.025,8,L(0xe8dcc0),0,0.37,0,g);W.bottiglie++;return g;};
+  /* sulla panca (alta 0,45) e per terra davanti agli armadietti */
+  const panca=0.452;
+  [[-3.85,0,1],[-1.6,0,1],[0.95,0,0],[2.55,0,1],[3.7,0,1]].forEach((q,k)=>bott(q[0],panca,-2.36+(R(1185+k)-0.5)*0.08,0,R(1190+k)*6,0,!!q[2],k));
+  bott(-0.95,0.037,-1.9,0,0.4,Math.PI/2,true,1);bott(1.9,0.037,-1.75,0,-1.1,Math.PI/2,true,2);/* due bottiglie rovesciate per terra */
+  bott(-2.55,0,-2.0,0,1.2,0,true,3);bott(3.15,0,-1.95,0,2.1,0,true,4);
+  /* bicchieri di plastica: qualcuno in piedi, qualcuno rovesciato */
+  [[-3.6,panca,-2.3],[-3.5,panca,-2.42],[0.75,panca,-2.3],[2.8,panca,-2.4],[-1.25,0,-1.6],[0.6,0,-1.05],[2.3,0,-1.3],[-2.1,0,-1.2],[1.35,0,-2.05],[-0.35,0,-2.05],[3.5,0,-1.5],[-3.2,0,-1.7]].forEach((q,k)=>{
+    const g=new T.Group();g.position.set(q[0],q[1],q[2]);scene.add(g);const giu=q[1]===0&&k%3===1;if(giu){g.rotation.z=Math.PI/2;g.rotation.y=R(1200+k)*6;g.position.y=0.035;}
+    cy(0.036,0.026,0.1,10,k%4===2?mRos:mBic,0,giu?0:0.05,0,g);W.bicchieri++;});
+  /* lattine */
+  [[-2.3,panca,-2.3],[1.4,panca,-2.38],[-1.8,0,-1.75],[2.7,0,-1.7],[0.2,0,-1.95],[-3.9,0,-1.6]].forEach((q,k)=>{const g=new T.Group();g.position.set(q[0],q[1],q[2]);scene.add(g);
+    if(q[1]===0&&k%2){g.rotation.z=Math.PI/2;g.rotation.y=R(1210+k)*6;g.position.y=0.033;}cy(0.033,0.033,0.12,10,k%2?mLat2:mLat,0,k%2&&q[1]===0?0:0.06,0,g);W.lattine++;});
+  /* la cassa della musica sulla panca, col frontale scuro e due coni */
+  {const g=new T.Group();g.position.set(-0.55,panca,-2.34);g.rotation.y=0.18;scene.add(g);bx(0.42,0.24,0.18,mGri,0,0.12,0,g);bx(0.38,0.2,0.01,mNer,0,0.12,0.092,g);
+    [-0.1,0.1].forEach(x=>{const c=cy(0.062,0.062,0.012,14,L(0x22252b),x,0.12,0.098,g);c.rotation.x=Math.PI/2;const d=cy(0.022,0.022,0.016,10,mAcc,x,0.12,0.1,g);d.rotation.x=Math.PI/2;});
+    bx(0.3,0.02,0.04,mNer,0,0.25,0,g);}
+  /* il secchio del ghiaccio con tre colli di bottiglia, vicino alla panca */
+  {const g=new T.Group();g.position.set(-4.75,0,-1.85);scene.add(g);cy(0.17,0.13,0.3,14,mAcc,0,0.15,0,g);cy(0.172,0.172,0.03,14,L(0xe6e9ec),0,0.29,0,g);cy(0.16,0.16,0.02,12,L(0xe8f3f8),0,0.27,0,g);
+    [[0.05,0.03,0.2],[-0.06,0.04,-0.2],[0.0,-0.07,0.05]].forEach((q,k)=>{const b=bott(q[0],0.12,q[1],q[2],k,0,k>0,k);g.add(b);});}
+  /* le sciarpe del club appese al bordo degli armadietti (una trama a righe, frange) */
+  {const c=document.createElement("canvas");c.width=32;c.height=256;const x=c.getContext("2d");for(let k=0;k<8;k++){x.fillStyle=k%2?awayHex:homeHex;x.fillRect(0,k*32,32,32);}
+    x.fillStyle="rgba(255,255,255,0.16)";for(let k=0;k<256;k+=4)x.fillRect(0,k,32,1);x.fillStyle=homeHex;x.fillRect(0,0,32,10);x.fillRect(0,246,32,10);
+    const t=new T.CanvasTexture(c);const mS=new T.MeshLambertMaterial({map:t});
+    [1,4,7].forEach((i,k)=>{const p=posti[i];if(!p)return;const g=new T.Group();g.position.set(p.x,0,p.z);g.rotation.y=p.ry;scene.add(g);
+      const s=new T.Mesh(new T.BoxGeometry(0.15,0.95,0.012),mS);s.position.set(k===1?0.38:-0.38,1.55,0.24);s.rotation.z=(k-1)*0.05;ag(s,g);
+      const s2=new T.Mesh(new T.BoxGeometry(0.15,0.3,0.012),mS);s2.position.set(k===1?0.38:-0.38,2.0,0.25);s2.rotation.x=-0.35;ag(s2,g);W.sciarpe++;});
+    /* una sciarpa buttata sulla panca */
+    {const s=new T.Mesh(new T.BoxGeometry(0.85,0.012,0.15),mS);s.position.set(1.85,panca+0.006,-2.32);s.rotation.y=0.22;ag(s);W.sciarpe++;}}
+  /* stelle filanti: spirali sottili che pendono dalla luce sotto il tetto degli armadietti */
+  {const cols=[homeHex,awayHex,"#f2c94c","#ffffff","#e2554b"];
+    for(let k=0;k<14;k++){const p=posti[k%9];const lx=(R(1220+k)-0.5)*0.8,len=0.35+R(1240+k)*0.55,rr=0.018+R(1260+k)*0.012,giri=3+R(1280+k)*3;
+      const pts=[];for(let j=0;j<=40;j++){const u=j/40,a=u*giri*Math.PI*2;pts.push(new T.Vector3(Math.cos(a)*rr,-u*len,Math.sin(a)*rr));}
+      const tb=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),60,0.0045,3,false),L(cols[k%cols.length]));tb.position.set(p.x+lx,2.05,p.z+0.215);scene.add(tb);W.filanti++;}}
+  /* coriandoli per terra: una InstancedMesh, piu' fitti al centro dove si balla */
+  const cc=[new T.Color(homeHex),new T.Color(awayHex),new T.Color(0xf2c94c),new T.Color(0xffffff),new T.Color(0xd9dde2)].map(c=>c.convertSRGBToLinear());
+  {const N=900,g=new T.PlaneGeometry(0.04,0.026);g.rotateX(-Math.PI/2);const m=new T.InstancedMesh(g,new T.MeshLambertMaterial({color:0xffffff,side:T.DoubleSide}),N);
+    const d=new T.Object3D();for(let i=0;i<N;i++){const a=R(3000+i)*Math.PI*2,rag=Math.pow(R(4000+i),0.7)*4.6;let x=0.15+Math.cos(a)*rag*1.05,z=-0.6+Math.sin(a)*rag*0.55;x=Math.max(-5.3,Math.min(5.3,x));z=Math.max(-2.55,Math.min(3.2,z));
+      d.position.set(x,0.017+R(5000+i)*0.003,z);d.rotation.set((R(6000+i)-0.5)*0.3,R(7000+i)*6.28,0);d.updateMatrix();m.setMatrixAt(i,d.matrix);m.setColorAt(i,cc[i%cc.length]);}
+    m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.frustumCulled=false;scene.add(m);W.terra=N;}
+  /* coriandoli in volo: la caduta e lo svolazzo li calcola il vertex shader dal tempo (nessun ciclo per fotogramma in JS) */
+  {const N=240,g=new T.PlaneGeometry(0.045,0.03);const sd=new Float32Array(N*4);for(let i=0;i<N;i++){sd[i*4]=(R(8000+i)-0.5)*7.6;sd[i*4+1]=-2.4+R(8500+i)*4.6;sd[i*4+2]=R(9000+i);sd[i*4+3]=0.32+R(9500+i)*0.3;}
+    g.setAttribute('aSd',new T.InstancedBufferAttribute(sd,4));
+    const mt=new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide});const U={uT:{value:0}};
+    mt.onBeforeCompile=sh=>{sh.uniforms.uT=U.uT;sh.vertexShader='attribute vec4 aSd;\nuniform float uT;\nvarying float vSh1185;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nfloat ph=aSd.z*6.2832;float an=uT*(2.0+aSd.z*3.0)+ph;float ca=cos(an),sa=sin(an);transformed=vec3(transformed.x,transformed.y*ca,transformed.y*sa);float bn=an*0.7;float cb=cos(bn),sb=sin(bn);transformed=vec3(transformed.x*cb+transformed.z*sb,transformed.y,-transformed.x*sb+transformed.z*cb);vSh1185=0.55+0.45*abs(ca);\nfloat yy=3.0-mod(uT*aSd.w+aSd.z*3.0,3.0);transformed+=vec3(aSd.x+0.16*sin(uT*1.7+ph),yy,aSd.y+0.1*cos(uT*1.3+ph));');
+      sh.fragmentShader='varying float vSh1185;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=vSh1185;');};
+    mt.customProgramCacheKey=()=>'coriandoli1185';
+    const m=new T.InstancedMesh(g,mt,N);const id=new T.Matrix4();for(let i=0;i<N;i++){m.setMatrixAt(i,id);m.setColorAt(i,cc[(i+2)%cc.length]);}
+    m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.frustumCulled=false;const t0=performance.now();m.onBeforeRender=()=>{U.uT.value=(performance.now()-t0)/1000;};scene.add(m);W.volo=N;}
+  W.tipo=tipo||null;try{window.__CPM_FESTA1185=W;}catch(_e){}return W;}
 function _g1177(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1177);}catch(_e){return true;}}
 /* [giro 1177 · PO-1403, Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli, devono essere di qualita', credibili e realistici»;
    coordinatore 17:43 «stesso metodo e stesso tetto di costo»] LO SPOGLIATOIO. Prima: meta' del quadro era un pavimento a scacchi grigi lisci,
@@ -63831,6 +63899,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     /* ombre morbide sotto i corpi (niente shadow map) */
     const shT=tela(64,64,g=>{const s=g.createRadialGradient(32,32,4,32,32,30);s.addColorStop(0,'rgba(0,0,0,0.5)');s.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=s;g.fillRect(0,0,64,64);});
     const ombra=(x,z)=>{const m=new T.Mesh(new T.PlaneGeometry(0.9,0.7),new T.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,0.012,z);scene.add(m);return m;};
+    if(F&&_g1185()){try{_festa1185({T,scene,homeHex,awayHex,posti,R,tipo:F.tipo});}catch(_e){try{console.warn('festa1185',_e);}catch(_e2){}}}/* [giro 1185] prima dell'unione del 1177: i pezzi fermi finiscono nelle sue maglie */
     if(_g1177()){try{_spogliatoio1177({T,scene,homeHex,awayHex,club,posti,SEDE,sf2:_gSF2(),R});}catch(_e){try{console.warn('spogliatoio1177',_e);}catch(_e2){}}}
     /* ── i corpi ── */
     const uomini=[];let clipDi=()=>null;const S={};
