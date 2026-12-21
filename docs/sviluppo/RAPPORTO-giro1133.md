@@ -37,6 +37,8 @@ giovane-anno-leggibile (0b8071b), nomi-scrittori-696 (5b8061b8), notte-333 (d681
 rilascio-312 (406263a9, 4fdd468b), treno-330 (55a500d5), treno-tempo-358 (cfbb772), via-poc-338 (5b8061b8, d681977), ci-runner.mjs (2f2c1c2b, ea02adf0).
 Un lavoro dedicato (Sonnet) puo' fare per ognuno quello che qui si e' fatto per i due: ricostruire la base dal testo di oggi.
 
+**Seconda fase (21/12, su decisione del coordinatore):** notte-333, notte-359 e notte-519 ora ricostruiscono la mappa di `ci-runner.mjs` da oggi quando la base git manca: braccio rosso cade con 20/18/16 controlli, verde ok (provati in locale). Ancora senza base e **non ricostruiti** perche' il rosso dipende dal testo vecchio di un file specifico: nomi-scrittori-696 (src prima del giro 696), treno-tempo-358 (`ci-treno-308.mjs` della base), audio-161b (lista degli asset della base), giovane-anno-leggibile e esultanza-420 (src di prima del loro giro). macchina-755 dichiarato `solo_runner` in `ROSSI-DICHIARATI.json`.
+
 ## C. Strumento ma non sistemato (serve un giro dedicato)
 
 - **Famiglia «scena lenta / non giudicato»** — la sonda aspetta eventi che a 2-11 fps del runner non arrivano nel tempo concesso:

@@ -23,7 +23,7 @@ const NO = process.env.CPM_NO_G519 === '1', BASE = process.env.CPM_G519_BASE || 
 let fall = 0; const ok = (c, m) => { console.log(`${c ? '✅' : '❌'} ${m}`); if (!c) fall++; };
 if (NO) console.log(`(CPM_NO_G519=1: correzioni del giro 519 spente, workflow e mappa letti da ${BASE} — il guardiano deve uscire rosso)`);
 const leggi = rel => { if (!NO) { try { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); } catch { return ''; } }
-  try { return execFileSync('git', ['show', `${BASE}:${rel}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return ''; } };
+  try { return execFileSync('git', ['show', `${BASE}:${rel}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { /* [giro 1133] il repo pubblico non ha la base: la sola mappa di ci-runner si legge da oggi (la forma e' la stessa), il resto manca come mancava alla base */ if (rel === 'tests/visual/ci-runner.mjs') { try { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); } catch {} } return ''; } };
 const N = await import(path.join(ROOT, 'tools/notte-333.mjs'));
 const S = await import(path.join(ROOT, 'tools/sveglia-359.mjs'));
 const T = await import(path.join(ROOT, 'tools/trenino-317.mjs'));
