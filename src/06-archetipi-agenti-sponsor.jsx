@@ -975,6 +975,31 @@ function CardDopo438({player,onScegli}){
       <div style={{fontSize:FS.small,fontWeight:FW.bold}}>{x.e} {x.t}</div>
       <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{x.dove(player)}</div></button>))}
   </Card>);}
+/* [PO-439 · decisione di Antonio 21/12 09:10, «Sì, falla»] LA TUA STAGIONE FISICA. Dai 30 anni, nelle prime 4 settimane, la card in Home chiede come
+   preparare la stagione. Effetti dichiarati sul tasto e applicati nei due punti che gia' decidono corpo e infortuni (nessun nuovo sorteggio):
+   · preparazione intensa: calo fisico settimanale x0,55, rischio d'infortunio x1,35;
+   · gestione dei minuti: calo x0,85, rischio x0,65, 4 di stanchezza in meno a settimana;
+   · lavoro sulla tecnica: calo invariato ma solo su velocita'/fisico (la tecnica non scende) e a volte +1 su tecnica o passaggio; rischio x1.
+   Moltiplica la probabilita' del calo di weeklyGrowthFields (31+) e il fattore _fx24 dei due rischi d'infortunio dell'eroe (simulata e dal
+   vivo); i compagni (passoRosa914) non ne sono toccati. Salvato p.fisico439={s,piano} (facoltativo). Rosso window.__CPM_NO_G439. */
+function _no439(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G439;}catch(_e){return false;}}
+const PIANI439=[
+  {id:"intensa",e:"🏋️",t:"Preparazione intensa",d:"Il corpo regge meglio: calo fisico quasi dimezzato. Più carichi, più rischio d'infortunio (+35%).",decl:0.55,inf:1.35,fat:0},
+  {id:"minuti",e:"⏱️",t:"Gestione dei minuti",d:"Riposo e turnover: infortuni −35%, recuperi più veloci. Il calo fisico rallenta poco.",decl:0.85,inf:0.65,fat:-4},
+  {id:"tecnica",e:"🎯",t:"Lavoro sulla tecnica",d:"Le gambe calano come sempre, ma tecnica e tiro restano: ogni tanto +1 su tecnica o passaggio.",decl:1,inf:1,fat:0,soloFisico:true,piu:0.08}];
+function fisico439(p){const N={decl:1,inf:1,fat:0,soloFisico:false,piu:0,id:null};try{if(_no439()||!p||(p.age||18)<30)return N;const f=p.fisico439;if(!f||f.s!==(p.season||1))return N;
+  const P=PIANI439.find(x=>x.id===f.piano);return P?{...N,...P}:N;}catch(_e){return N;}}
+function fisico439Aperto(p){return !_no439()&&!!p&&(p.proStatus||"u18")==="pro"&&(p.age||18)>=30&&(p.week||1)<=4&&!p.retired&&!(p.fisico439&&p.fisico439.s===(p.season||1));}
+function CardFisico439({player,onScegli}){
+  if(!fisico439Aperto(player))return null;
+  return(<Card data-cpm="fisico-439" style={{padding:"12px 14px",marginBottom:8}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>La tua stagione fisica</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:8,lineHeight:1.4}}>{player.age} anni. Lo staff ti chiede come preparare la stagione: la scelta vale fino all'estate.</div>
+    {PIANI439.map(x=>(<button key={x.id} data-piano439={x.id} onClick={()=>onScegli(x.id)} className="cpm-press"
+      style={{display:"block",width:"100%",textAlign:"left",padding:"10px 12px",marginTop:6,borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer"}}>
+      <div style={{fontSize:FS.small,fontWeight:FW.bold}}>{x.e} {x.t}</div>
+      <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2,lineHeight:1.35}}>{x.d}</div></button>))}
+  </Card>);}
 function generateTransferOffer(player,pref){
   // [6.34.0 STAB-9] niente offerte di trasferimento mentre sei in PRESTITO — guardia al CHOKEPOINT unico
   //   (prima solo 1 dei 3 call-site controllava !p.loan: il mercato invernale e il bottone «genera offerta»

@@ -2992,7 +2992,7 @@ const getThisWeekMatchday=()=>{
     const r=seededRng(((seed>>>0)||1));
     const matchFat=clamp((p.fatigue||0)+12+Math.round(r()*10),0,100);
     const roll=r();
-    const _fx24=(typeof window!=='undefined'&&window.__CPM_NO_STAFF24)?1:1-0.08*prepInfLv281(p);/* [7.989.0 F1] fisioterapista · [PO-281] ora preparatore atletico */
+    const _fx24=((typeof window!=='undefined'&&window.__CPM_NO_STAFF24)?1:1-0.08*prepInfLv281(p))*fisico439(p).inf;/* [PO-439] la stagione fisica scelta *//* [7.989.0 F1] fisioterapista · [PO-281] ora preparatore atletico */
     if(_g310D()){if(!(roll<rischio310(matchFat,_fx24,quota)))return {};}
     else if(!((matchFat>82&&roll<0.07*_fx24)||(matchFat>68&&roll<0.03*_fx24)))return {};
     const sev=r();
@@ -3046,10 +3046,12 @@ const getThisWeekMatchday=()=>{
       });
     }
     stats=trainerPiano281(p,stats);/* [PO-281] piano del personal trainer: +1 deterministico sull'attributo scelto */
+    {const _f=fisico439(p);if(_f.piu&&Math.random()<_f.piu){const _k=Math.random()<0.5?'tecnica':'passaggio';stats[_k]=clamp((stats[_k]||60)+1,1,99);}if(_f.fat)fatigueDelta+=_f.fat;}/* [PO-439] lavoro sulla tecnica / gestione dei minuti */
     if((p.age||18)>=31){
       const _dp=(typeof window!=='undefined'&&window.__CPM_NO_156)?((p.age||18)>=35?0.20:(p.age||18)>=33?0.14:0.08):((p.age||18)>=35?0.35:(p.age||18)>=33?0.30:0.22);/* [giro 69 PO-156 «A — Curva netta»] declino fisico vero: misurato, a 31+ l'OVR restava quello dell'elite (81,0 contro 81,8, banco L6-bis) — probabilita' settimanale di perdere un punto 0,08/0,14/0,20 → 0,22/0,30/0,35 (rosso __CPM_NO_156) */
-      if(Math.random()<_dp){
-        const _dk=Math.random()<0.7?pick(['velocità','fisico']):pick(['tiro','tecnica','dribbling','posizionamento']);
+      const _f439=fisico439(p);/* [PO-439] la stagione fisica scelta: probabilita' del calo e attributi toccati */
+      if(Math.random()<_dp*_f439.decl){
+        const _dk=(_f439.soloFisico||Math.random()<0.7)?pick(['velocità','fisico']):pick(['tiro','tecnica','dribbling','posizionamento']);
         stats[_dk]=clamp((stats[_dk]||60)-1,1,99);
       }
     }
@@ -5318,7 +5320,7 @@ const getThisWeekMatchday=()=>{
     const _minF=result&&result.minutesPlayed!=null?clamp(result.minutesPlayed/90,0.35,1):1;/* [7.163.0 super-test LIVE-F6] la fatica scala coi MINUTI VERI (entrare al 78' o uscire al 58' non costa come 90') — la Sezione 8 lo prometteva, matchHistory li aveva già */
     const postFatigue=prepFatica281(player,player.fatigue||0,clamp((player.fatigue||0)+Math.round(rng(8,14)*_minF),0,100));/* [PO-281] gare ravvicinate: il preparatore atletico toglie 3-5 punti *//* [7.152.0 collaudo PO] costo-fatica di una partita ridotto (12-22 → 8-14): con una settimana di recupero una singola gara non deve lasciare uno strascico ingestibile */
     const injRoll=Math.random();
-    const _fx24=(typeof window!=='undefined'&&window.__CPM_NO_STAFF24)?1:1-0.08*prepInfLv281(player);/* [7.989.0 F1] fisioterapista · [PO-281] ora preparatore atletico */
+    const _fx24=((typeof window!=='undefined'&&window.__CPM_NO_STAFF24)?1:1-0.08*prepInfLv281(player))*fisico439(player).inf;/* [PO-439] *//* [7.989.0 F1] fisioterapista · [PO-281] ora preparatore atletico */
     const _min310=result&&result.minutesPlayed!=null?+result.minutesPlayed:null;/* [giro 310] chi non e' sceso in campo non si infortuna (PO-263) */
     const newInjured=!player.injured&&(_g310D()?(!(_min310!=null&&_min310<=0)&&injRoll<rischio310(postFatigue,_fx24,_min310!=null?clamp(_min310/90,0.35,1):1)):((postFatigue>82&&injRoll<0.07*_fx24)||(postFatigue>68&&injRoll<0.03*_fx24)));
     // §9.6: bande di recupero realistiche — lieve 1-2 sett. (comune), medio 3-5, grave 6-12 (frattura/trauma osseo, raro e solo con fatica alta)
@@ -10886,6 +10888,7 @@ const getThisWeekMatchday=()=>{
           </Card>
         );
       })()}
+      {tab==="dashboard"&&typeof CardFisico439==="function"&&<CardFisico439 player={player} onScegli={(id)=>{const P=PIANI439.find(x=>x.id===id)||{};setPlayer(p=>({...p,fisico439:{s:p.season||1,piano:id},diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:P.e||"🏋️",headline:"La stagione fisica: "+(P.t||id),body:P.d||"",color:TH.accentText}])}));notify((P.e||"🏋️")+" "+(P.t||id)+": lo staff prepara il piano.",TH.accentText);}}/>}{/* [PO-439] */}
       {tab==="dashboard"&&typeof CardUltimo438==="function"&&<CardUltimo438 player={player} onScegli={sceltaUltimo438}/>}{/* [PO-438] */}
       {tab==="dashboard"&&typeof CardDopo438==="function"&&<CardDopo438 player={player} onScegli={(r,dove)=>{setPlayer(p=>({...p,dopo438:{ruolo:r,dove,s:p.season||1},diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"📝",headline:"Il dopo è deciso",body:"Quando appenderai le scarpe: "+((DOPO438.find(x=>x.id===r)||{}).t||r)+" · "+dove+".",color:TH.accentText}])}));notify("📝 Il dopo è deciso: "+((DOPO438.find(x=>x.id===r)||{}).t||r)+".",TH.accentText);}}/>}
       {tab==="dashboard"&&typeof CardSaluti437==="function"&&<CardSaluti437 player={player} onChiudi={()=>setPlayer(p=>p.saluti437?{...p,saluti437:{...p.saluti437,letto:true},morale:clamp((p.morale||70)+2,0,100)}:p)}/>}{/* [PO-437] */}
