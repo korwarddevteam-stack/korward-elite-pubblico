@@ -105,8 +105,15 @@ function calcMarketValue(p){
   const _wk=Math.max(6,(p&&p.week)||38);
   const _ga38=(((p&&p.goals)||0)+0.5*((p&&p.assists)||0))*(38/_wk);
   const prodM=clamp(0.9+_ga38*0.014,0.85,1.5);
-  return Math.max(0.15,Math.round(base*ageM*formM*popM*prodM*100)/100);
+  /* [giro 1136 · PO-424] IN PRIMAVERA il valore e' basso e credibile (centinaia di migliaia di euro): la curva dei
+     professionisti (OVR 65 a 17 anni = ~3M) non vale per un ragazzo che gioca fra i giovani. Si scala a ~20-35% in base a
+     gol+assist stagionali, con un tetto per eta' (16 anni 0,9M · 17 1,2M · 18 1,6M · 19+ 2,0M). Alla promozione il valore
+     sale (+0,5M, rinnovato al professionista) e la curva piena riprende da sola. Rosso __CPM_NO_G1136 = curva di prima. */
+  const _v=Math.max(0.15,Math.round(base*ageM*formM*popM*prodM*100)/100);
+  if(p&&(p.proStatus||"u18")==="u18"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1136))return valorePrimavera1136(p,_v,_ga38);
+  return _v;
 }
+function valorePrimavera1136(p,v,ga38){const age=(p&&p.age)||17;const tetto=age<=16?0.9:age<=17?1.2:age<=18?1.6:2.0;const q=0.2+clamp((ga38||0)*0.006,0,0.15);return Math.max(0.2,Math.min(tetto,Math.round(v*q*100)/100));}
 // opponent strength affects goal probability in background events
 // [5.77.0 MOT-1] oppGoalProb RIMOSSA: era dead code (mai chiamata) — la sua missione (gol avversari legati
 //   alla forza delle squadre) è ora svolta davvero da bgMicroTick (~6311), seedato e attuato nel tick di playing.
