@@ -63840,9 +63840,32 @@ function testimone1108(R,cam){try{const T=THREE,v=new T.Vector3(),P=new T.Vector
 /* [giro 1109] finito l'ingresso le mascotte non tornano: i bimbi si staccano e si liberano (materiali tinti, geometrie del modello
    leggero e il modello nella cache: alla partita dopo si riscarica, 299 KB), i piloti tornano visibili sotto il loro root nascosto.
    Testimone __CPM_LIBERI1109. */
-function libera1109(avs,url){let n=0;try{for(const a of (avs||[])){const R=a&&a.rig1108;if(!R)continue;a.rig1108=null;try{if(R.kid.parent)R.kid.parent.remove(R.kid);R.kid.traverse(o=>{if(!o.isMesh)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{try{m.dispose();}catch(_e){}});try{o.geometry.dispose();}catch(_e){}});
+function libera1109(avs,url){let n=0;try{for(const a of (avs||[])){const R=a&&a.rig1108;if(!R)continue;a.rig1108=null;try{if(R.kid.parent)R.kid.parent.remove(R.kid);R.kid.traverse(o=>{if(!o.isMesh)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{try{if(m.map&&m.map.isCanvasTexture)m.map.dispose();m.dispose();}catch(_e){}});try{o.geometry.dispose();}catch(_e){}});
     (R.mesh||[]).forEach(o=>{o.visible=true;});if(R.drv&&R.drv.userData)delete R.drv.userData.rig1108;}catch(_e){}n++;}
   if(n&&url&&typeof _glbCache!=='undefined')delete _glbCache[url];window.__CPM_LIBERI1109=(window.__CPM_LIBERI1109||0)+n;}catch(_e){}return n;}
+/* [giro 1109b · PO-1339] la DIVISA del bimbo: il disegno della maglia (meta', righe, fasce, maniche) e i calzettoni. Il modello non ha
+   trame dei vestiti: si da' a maglia e gambe una proiezione piana di fronte (x,y del modello a riposo, in cm) e una trama piccola
+   disegnata col kit. Una per kit e tono di pelle, nella cache del modello (si libera con lui, libera1109). Rosso __CPM_NO_G1109D. */
+const _X1109=[-44,44],_Y1109=[45,135],_GIN1109=38;/* finestra della maglia in cm; i calzettoni arrivano sotto al ginocchio */
+function _trama1109(w,h,disegna){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');disegna(x,w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.flipY=false;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t;}
+function _uvPiana1109(g,fx,fy){const q=g.clone(),P=q.attributes.position,uv=new Float32Array(P.count*2);for(let i=0;i<P.count;i++){uv[2*i]=fx(P.getX(i));uv[2*i+1]=fy(P.getY(i));}q.setAttribute('uv',new THREE.BufferAttribute(uv,2));return q;}
+function _maglia1109(x,w,h,k){const s=k.shirt||'#cccccc',c2=k.c2||'#f0f0f0',p=k.pattern||'solid',X=v=>(v-_X1109[0])/(_X1109[1]-_X1109[0])*w,Y=v=>(v-_Y1109[0])/(_Y1109[1]-_Y1109[0])*h;
+  x.fillStyle=s;x.fillRect(0,0,w,h);x.fillStyle=c2;
+  if(p==='halves')x.fillRect(X(0),0,w-X(0),h);
+  else if(p==='stripes'||p==='stripesw'){const L=p==='stripes'?4.5:9;for(let v=-L/2+L;v<_X1109[1];v+=2*L){x.fillRect(X(v),0,X(v+L)-X(v),h);x.fillRect(X(-v-L),0,X(v+L)-X(v),h);}}
+  else if(p==='hoops'){const L=6;for(let v=_Y1109[0]+L;v<_Y1109[1];v+=2*L)x.fillRect(0,Y(v),w,Y(v+L)-Y(v));}
+  else if(p==='sash'){x.beginPath();x.moveTo(X(-16),Y(80));x.lineTo(X(-8),Y(80));x.lineTo(X(16),Y(126));x.lineTo(X(8),Y(126));x.closePath();x.fill();}
+  else if(p==='sleeves'){x.fillRect(0,0,X(-17),h);x.fillRect(X(17),0,w-X(17),h);}
+  else if(p==='vband')x.fillRect(X(-5),0,X(5)-X(-5),h);
+  else if(p==='band')x.fillRect(0,Y(104),w,Y(114)-Y(104));}
+function _divisa1109(kid,pkgB,kit,pelle){try{const k=kit||{},C=pkgB.userData1109=pkgB.userData1109||new Map();const socks=k.socks||k.shirt||'#ffffff',pel='#'+pelle.clone().convertLinearToSRGB().getHexString();
+  const chiave=n=>n+'|'+(n==='m'?[k.shirt,k.c2,k.pattern].join(','):[socks,pel,k.lisce1095?'L':''].join(','));
+  kid.traverse(o=>{if(!o.isMesh)return;const mats=Array.isArray(o.material)?o.material:[o.material];const nome=(mats[0]&&mats[0].name)||'';const m=/MainShirt/.test(nome)?'m':/Std_Skin_Leg/.test(nome)?'g':null;if(!m)return;
+    const key=chiave(m)+'|'+o.geometry.uuid;let e=C.get(key);
+    if(!e){e={g:m==='m'?_uvPiana1109(o.geometry,v=>(v-_X1109[0])/(_X1109[1]-_X1109[0]),v=>(v-_Y1109[0])/(_Y1109[1]-_Y1109[0])):_uvPiana1109(o.geometry,()=>0.5,v=>v/70),
+      t:m==='m'?_trama1109(128,128,(x,w,h)=>_maglia1109(x,w,h,k)):_trama1109(4,64,(x,w,h)=>{x.fillStyle=pel;x.fillRect(0,0,w,h);x.fillStyle=socks;x.fillRect(0,0,w,Math.round((k.lisce1095?54:_GIN1109)/70*h));})};/* in reparto (pigiama, lisce1095) la gamba e' il pantalone lungo del pigiama, fin sotto i pantaloncini */C.set(key,e);}
+    o.geometry=e.g;const mm=mats[0];mm.map=e.t;mm.color.set(0xffffff);mm.needsUpdate=true;});
+  kid.userData.divisa1109=true;}catch(_e){}}
 /* il bimbo per un pilota gia' costruito: tinte dal kit e dall'aspetto, pilota nascosto. Ritorna il rig (null = resta il pilota visibile) */
 function bimbo1108(scene,pkgB,drv,kit,ap,alt){try{if(!pkgB||!pkgB.scene||!(THREE.SkeletonUtils&&THREE.SkeletonUtils.clone))return null;const T=THREE;
   if(!pkgB.userData1108){pkgB.userData1108=Object.assign(_sottoVestiti1108(pkgB.scene),_sottoVestiti1108(pkgB.scene,/Shirt/,/Shorts/));}/* e i pantaloncini sotto la maglia */const kid=THREE.SkeletonUtils.clone(pkgB.scene);kid.scale.setScalar(alt/1.55);kid.updateMatrixWorld(true);
@@ -63850,7 +63873,7 @@ function bimbo1108(scene,pkgB,drv,kit,ap,alt){try{if(!pkgB||!pkgB.scene||!(THREE
   const _ip=Math.max(0,(typeof SKIN_TONES!=='undefined'&&ap)?SKIN_TONES.indexOf(ap.skin):2);const pelle=new T.Color(PELLI1108[Math.min(PELLI1108.length-1,_ip)]),capelli=new T.Color((ap&&ap.hair)||'#3a2614');
   const tinta=(n)=>/Skin|Nails/.test(n)?pelle:/Shirt/.test(n)?new T.Color((kit&&kit.shirt)||'#cccccc'):/Shorts/.test(n)?new T.Color((kit&&kit.shorts)||'#ffffff'):/Shoes/.test(n)?new T.Color((kit&&kit.shoes)||'#222222'):/Scalp/.test(n)?capelli:null;
   kid.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=false;o.castShadow=false;const tinge=m=>{const t=tinta(m.name||'');if(!t)return m;const m2=m.clone();m2.color.copy(t);if(/Shirt|Shorts|Shoes/.test(m.name||'')&&!(typeof window!=='undefined'&&window.__CPM_NO_G1109C)){m2.color.convertSRGBToLinear();m2.emissive=t.clone().convertSRGBToLinear().multiplyScalar(0.035);m2.roughness=.82;}/* [giro 1109] i colori della divisa come sulle maglie dei calciatori (la loro e' una trama sRGB): senza conversione il nero usciva grigio */if(/Shirt|Shorts/.test(m.name||'')&&!(typeof window!=='undefined'&&window.__CPM_PROVA1108N)){m2.normalMap=null;const sh=/Shirt/.test(m.name);m2.polygonOffset=true;m2.polygonOffsetFactor=sh?-3:-1;m2.polygonOffsetUnits=sh?-12:-3;/* la maglia sta sopra i pantaloncini, entrambi sopra la pelle */}/* la mappa dei rilievi dei vestiti, dopo l'alleggerimento, punteggiava di nero il bianco */return m2;};o.material=Array.isArray(o.material)?o.material.map(tinge):tinge(o.material);});
-  drv.updateMatrixWorld(true);const v=new T.Vector3();drv.getWorldPosition(v);kid.position.copy(v);kid.quaternion.copy(drv.getWorldQuaternion(new T.Quaternion()));scene.add(kid);kid.updateMatrixWorld(true);
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1109D))_divisa1109(kid,pkgB,kit,pelle);drv.updateMatrixWorld(true);const v=new T.Vector3();drv.getWorldPosition(v);kid.position.copy(v);kid.quaternion.copy(drv.getWorldQuaternion(new T.Quaternion()));scene.add(kid);kid.updateMatrixWorld(true);
   const R=_rig1108(drv,kid);if(!R){scene.remove(kid);return null;}R.mesh=[];R.riaccesi=0;drv.traverse(o=>{if(o.isMesh){o.visible=false;R.mesh.push(o);}});drv.userData.rig1108=R;kid.userData.bimbo1108={alt:+alt.toFixed(2)};_tieni1108(R);return R;}catch(_e){return null;}}
 function _bimboTieni1234(av){try{av.traverse(o=>{if(o.isBone&&o.userData.s1234)o.scale.copy(o.userData.s1234);});}catch(_e){}}
 const TITOLI863={spot:"Sul set dello spot",ospedale:"In visita al reparto pediatrico",scuola:"Alla scuola calcio",beneficenza:"Sul palco della fondazione"};
