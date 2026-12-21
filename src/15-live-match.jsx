@@ -14275,7 +14275,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               if(!(typeof window!=='undefined'&&window.__CPM_NO_POSS209)){try{const _T=motoreRef.current&&motoreRef.current.tabellino?motoreRef.current.tabellino():null;if(_T&&_T.home&&_T.away){const _v=latiTabellino10(_T,isMatchHome).mine.possesso;if(_v!=null)return _v;}}catch(_e){}}
               return Math.round(possession);})())+'%',e:"🔵",c:TH.success}].map(s=>(
               <Card key={s.l} style={{padding:"8px 4px",textAlign:"center"}}>
-                <div style={{fontSize:FS.body,marginBottom:1}}>{s.e}</div><div className="cpm-num" style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text,lineHeight:1}}>{s.v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{s.l}</div>
+                <div style={{fontSize:FS.body,marginBottom:1}}>{s.e}</div><div className="cpm-num" style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text,lineHeight:1,whiteSpace:"nowrap"}}>{(typeof s.v==="string"&&/%$/.test(s.v)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1144))?<>{s.v.slice(0,-1)}<span style={{fontSize:"0.6em"}}>%</span></>:s.v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{s.l}</div>
               </Card>
             ))}
           </div>
