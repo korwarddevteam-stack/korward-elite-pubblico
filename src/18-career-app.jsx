@@ -391,6 +391,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   useEffect(()=>{if(_pk853&&_g853())notify((typeof window!=="undefined"&&window.__CPM_NO_G1310)?"📱 Partita importante: nel Profilo puoi scrivere un post per i tuoi seguaci.":"📱 Partita importante: scrivi un post per i tuoi seguaci, lo trovi qui nella Home sotto la Prossima partita.",TINTE.blu);},[_pk853]);/* [giro 1080 · PO-1310] l'avviso dice dove trovare il post */
   /* [giro 985 · PO-1098] avviso a W22: la cessione del senatore aspetta che tu apra il riquadro (src/09 avviso985). Un solo punto: i tre percorsi della settimana cambiano `week`. */
   useEffect(()=>{const _t=avviso985(player);if(_t){setTimeout(()=>notify(_t,"#fb923c"),500);try{cpmEv&&cpmEv("avviso985",{w:player.week});}catch(_e){}}},[player.week,player.season]);
+  const[festa387,setFesta387]=useState(null);/* [PO-387] la festa del titolo nello spogliatoio: {festa,rosa,mister,applica} finche' la scena e' aperta */
   const[figAperta23,setFigAperta23]=useState(false);/* [23/09 POC] la figurina completa dell'eroe, aperta toccando la miniatura in testata */
   /* [23/09 POC — FIGURINE] l'eroe pubblica chi e' e quale volto ha: tutte le schermate che lo chiamano per nome, «eroe-N» o
      «avatar-N» portano allo stesso volto, che nessun altro attore puo' ricevere. */
@@ -9777,18 +9778,26 @@ const getThisWeekMatchday=()=>{
           e player.standings/goals/assists/matchHistory come gia' fanno le card sotto; il bottone chiama handleContinua(),
           la stessa strada del CTA. Nessuna logica nuova. Se non c'e' una partita servita, la card non compare. */}
       {/* [7.288.0] LA FESTA DEL TITOLO — 2D, sulla dashboard, su OGNI percorso (live/simula/avanza) · [7.999.110 collaudo PO 02/10 «deve comparire sopra e deve essere più leggibile»] in CIMA alla home, subito sotto il pulsante principale; sul fondo chiaro della grafica uniforme i testi crema (#fef3c7) erano illeggibili: ora oro scuro / testo pieno */}
+      {festa387&&<Spogliatoio854 tipo="festa" festa={festa387.festa} club={player.club||null} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={festa387.rosa} mister={festa387.mister}
+        onFine={(come,_k,foto)=>{const f=festa387;setFesta387(null);try{window.__CPM_FINE387={come,foto:!!foto};}catch(_e){}try{f.applica(foto||null);}catch(_e){}}}/>}{/* [PO-387] la festa del titolo nello spogliatoio */}
       {tab==="dashboard"&&(()=>{
         const tc=titleClinchedNow(player);if(!tc)return null;
         if((player.titleCelebSeason||0)===(player.season||1))return null;
         const _tit=tc.kind==="title",_cn=player.club?.n||"il club";const _l110=!(typeof window!=="undefined"&&window.__CPM_NO_TITOLO110);/* rosso: colori di prima */
         const _oro=_tit?["#78350f","#f59e0b","#fef3c7"]:["#064e3b","#22c55e","#dcfce7"];
-        const _festeggia=()=>setPlayer(p=>({...p,titleCelebSeason:p.season||1,
+        const _applica387=(foto)=>setPlayer(p=>({...p,titleCelebSeason:p.season||1,
           morale:clamp((p.morale||70)+5,0,100),popularity:clamp((p.popularity||20)+3,0,100),
-          diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:_tit?"🏆":"⬆️",
+          diary:capFoto882(capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:_tit?"🏆":"⬆️",
             headline:_tit?(tc.promoTo?`Campioni di ${tc.name} — promossi in ${tc.promoTo}!`:`Campioni di ${tc.name}!`):`Promossi in ${tc.name}!`,
             body:_tit?`Con ${tc.rem} giornat${tc.rem===1?"a":"e"} d'anticipo e ${tc.gap} punti di vantaggio: la matematica dice ${_cn}.`:`${_cn} torna dove merita: promozione aritmetica.`,
-            color:_tit?TH.goldText:TH.txGreen}]),
+            color:_tit?TH.goldText:TH.txGreen,...((typeof foto==="string"&&foto.indexOf("data:image/")===0)?{foto}:{})/* [PO-387] lo scatto della festa */}])),
           log:[_tit?`🏆 MATEMATICAMENTE CAMPIONI! ${_cn} vince ${tc.name}${tc.rem>0?` con ${tc.rem} giornat${tc.rem===1?"a":"e"} d'anticipo`:""}.`:`⬆️ PROMOZIONE ARITMETICA! ${_cn} sale in ${tc.name}.`,...(p.log||[])].slice(0,60)}));
+        /* [PO-387 «"Festeggia con la squadra" mostra davvero una festa»] il tasto apre la festa nello spogliatoio (src/16 datiFestaTitolo387 +
+           Spogliatoio854): gli effetti partono alla fine della scena (o a «Salta»), con la foto nel diario. Rosso __CPM_NO_G387 = subito, senza scena. */
+        const _festeggia=()=>{if(festa387)return;let ok=false;try{ok=typeof _g387==='function'&&_g387()&&typeof THREE!=='undefined'&&(!_CPM_TEST||!!window.__CPM_FESTA387);}catch(_e){ok=false;}
+          if(ok){try{const rosa=(generateTeamRoster(player.club||{},player.season||1)||[]).filter(x=>x&&x.name&&x.name!==player.name);const mi=player.coach||null;
+            setFesta387({festa:datiFestaTitolo387(player,tc,mi&&mi.name),rosa,mister:mi,applica:_applica387});try{window.__CPM_SC387={tipo:_tit?"titolo":"promozione"};}catch(_e){}return;}catch(_e){}}
+          _applica387(null);};
         return(<>
           {/* coriandoli: stessi keyframes della schermata di fine stagione, flash-safe */}
           <div style={{position:"fixed",inset:0,pointerEvents:"none",overflow:"hidden",zIndex:60}}>
