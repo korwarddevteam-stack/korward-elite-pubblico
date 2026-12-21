@@ -24,7 +24,7 @@ export function esiti845(righe) {
 const srv = await startServer(); const port = srv.address().port;
 const bracci = (process.env.CPM_SOLO ? [process.env.CPM_SOLO] : ['verde', 'rosso']);
 const ris = await Promise.all(bracci.map(async (br) => { const b = await launchBrowser();
-  try { const R = await scene650(b, port, { flags: br === 'rosso' ? '__CPM_NO_G845' : '', scene: [136], nome: 'Allungo845' }); return { br, R, E: esiti845(R.righe) }; }
+  try { const R = await scene650(b, port, { flags: br === 'rosso' ? '__CPM_NO_G845' : '', scene: [136], nome: 'Allungo845', attesa: process.env.CPM_NO_ATTESA1148 ? 9000 : 45000 }); return { br, R, E: esiti845(R.righe) }; }
   finally { await Promise.race([b.close(), new Promise(r => setTimeout(r, 5000))]); } }));
 let ok = true;
 for (const { br, R, E } of ris) {
