@@ -711,6 +711,41 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
         :{...p,worldMemory:[...(p.worldMemory||[]),{type:"euro_mondiale",season:p.season||1,type_em:e.type,won:false}].slice(-40),euroMondiale:{...e,phase:"done",done:true,eliminated:true,active:false}};});
     setTimeout(()=>notify(_q?(_g723()?`🌍 ${em.type||"Torneo"} — Qualificati! La fase finale si gioca in estate, dopo il campionato.`:`🌍 ${em.type||"Torneo"} — Qualificati! Il torneo comincia. Gioca i gironi dal pannello Nazione.`):`😔 ${em.type||"Torneo"} — Non qualificati. Riprova tra 4 stagioni.`,_q?TH.success:TH.danger),500);
   }catch(_e){}},[player]);// eslint-disable-line
+  /* [PO-440] IL CAMMINO VERSO IL TORNEO, da qualunque percorso (Avanza, Simula, partita giocata): nasce nella stagione prima del
+     torneo (o a inizio stagione del torneo, se manca), e ogni giornata passata senza la tua gara si gioca senza di te. Una giornata
+     che aspetta la tua gara (convocazione dell'andata o qualificazione del ritorno) aspetta: la chiude chi la gioca, o la rete di
+     sicurezza della W.38. Idempotente: registra440 non riscrive una giornata gia' giocata. */
+  useEffect(()=>{try{
+    if(_no440()||(player.proStatus||"u18")!=="pro")return;
+    const s=player.season||1,w=player.week||1;
+    const t=torneo440(s,player.nation);let c=player.cammino440;
+    if(t&&(!c||c.sT!==t.sT||c.tipo!==t.tipo)){
+      const em=player.euroMondiale;const avviate=!!(em&&em.season===t.sT&&em.type===t.tipo);
+      if(t.leg===1||(w<=8&&!avviate))c=creaCammino440(player.nation,t.tipo,t.sT);else c=null;
+    }
+    if(!c||c.fatto&&c===player.cammino440)return;
+    const em=player.euroMondiale;const emQ=!!(em&&em.active&&!em.done&&em.phase==="qualificazioni"&&!em.qualDone&&em.season===c.sT&&em.type===c.tipo);
+    let x=c;const righe=[];
+    for(const tr of c.turni){if(tr.ris)continue;if(tr.s>s)break;
+      const cal=(player.calendar||[]).find(m=>m&&m.type==="national"&&m.q440===tr.r&&m.s440===c.sT);
+      if(tr.s===s&&(cal?cal.week:tr.w)>=w)break;
+      if(emQ&&tr.s===c.sT){const qi=(em.qualWeeks||[]).indexOf(tr.w);if(qi>=0&&qi>=(em.qualMatchIdx|0))break;}
+      const _r=cal&&cal.played&&cal.result;
+      x=registra440(x,tr.r,_r?_r.homeScore:null,_r?_r.awayScore:null,!!_r);
+      const u=x.turni.find(q=>q.r===tr.r);if(u&&u.ris)righe.push(`giornata ${u.r}: ${x.nation} ${u.ris[0]}-${u.ris[1]} ${u.avv}${_r?"":" (senza di te)"}`);
+    }
+    if(!emQ)x=chiudi440(x);
+    if(x===player.cammino440)return;
+    const chiuso=x.fatto&&!(player.cammino440&&player.cammino440.fatto);
+    const nato=!player.cammino440||player.cammino440.sT!==x.sT;
+    const prev=player.cammino440;
+    setPlayer(p=>{if(p.cammino440!==prev)return p;
+      const log=[...(righe.length?[`🌍 Qualificazioni ${x.tipo}, ${righe.join(" · ")}.`]:[]),...(nato?[`🌍 Sorteggiato il girone di qualificazione ${x.tipo==="Mondiale"?"al Mondiale":"all'Europeo"}: ${x.squadre.join(", ")}. Otto giornate nelle soste, passano le prime due.`]:[])];
+      const dia=chiuso&&x.esito?[{season:p.season||1,week:p.week||1,type:"cammino440",e:x.esito.q?"🌍":"😔",headline:x.esito.q?`${x.nation} qualificata ${x.tipo==="Mondiale"?"al Mondiale":"all'Europeo"}`:`${x.nation} fuori ${x.tipo==="Mondiale"?"dal Mondiale":"dall'Europeo"}`,body:`${x.esito.pos}ª nel girone con ${x.esito.pt} punti.`,color:x.esito.q?TH.success:TH.danger}]:[];
+      return{...p,cammino440:x,...(log.length?{log:[...log,...(p.log||[])].slice(0,60)}:{}),...(dia.length?{diary:capDiary([...(p.diary||[]),...dia])}:{})};});
+    if(nato)setTimeout(()=>notify(`🌍 Girone di qualificazione ${x.tipo==="Mondiale"?"al Mondiale":"all'Europeo"}: ${x.squadre.slice(1).join(", ")}. Passano le prime due.`,TH.accent),900);
+    if(chiuso&&x.esito)setTimeout(()=>notify(x.esito.q?`🌍 ${x.nation} qualificata ${x.tipo==="Mondiale"?"al Mondiale":"all'Europeo"}!`:`😔 ${x.nation} fuori: ${x.esito.pos}ª nel girone.`,x.esito.q?TH.success:TH.danger),900);
+  }catch(_e){}},[player]);// eslint-disable-line
   const _playingMdRef=useRef(null);
   /* [P0 #4 · audit forense] UNA SOLA INTENZIONE DELL'UTENTE = UNA SOLA APPLICAZIONE.
      Due tocchi ravvicinati sullo stesso bottone eseguivano l'handler DUE volte: prima che React
@@ -2838,12 +2873,18 @@ const getThisWeekMatchday=()=>{
       const shuffled=[...natOppPool(emType).filter(n=>n!==(p.nation||"Italia"))].sort(()=>rng()-.5);/* [6.46.0] Europeo→europee, Mondiale→mondiali */
       const _hostPool41=natOppPool10(emType);/* [giro 713] l'ospitante resta fra le 10 (stadi e seme di sempre) */
       const _host41=_hostPool41[hashStr((p.nation||"Italia")+emType+season+"|host")%Math.max(1,_hostPool41.length)]||"Italia";/* [7.41.0 Sprint 4] il torneo ha una NAZIONE OSPITANTE seedata (può essere anche la tua: torneo in casa!) — le gare si giocano nel suo stadio */
-      const _nq723=_e723?_qw723.length:2;/* [giro 723] una qualificazione per sosta rimasta (4 se il torneo si apre prima della W.9) */
+      let _nq723=_e723?_qw723.length:2;/* [giro 723] una qualificazione per sosta rimasta (4 se il torneo si apre prima della W.9) */
+      /* [PO-440] col cammino le gare di qualificazione sono le giornate di ritorno ancora da giocare, il girone finale pesca fuori dal girone di qualificazione */
+      const _c440t=(!_no440()&&p.cammino440&&p.cammino440.sT===season&&p.cammino440.tipo===emType)?p.cammino440:null;
+      if(_c440t&&_c440t.fatto&&!(_c440t.esito&&_c440t.esito.q))return null;
+      let _qo440=shuffled.slice(0,_nq723),_qw440=_qw723,_go440=shuffled.slice(_nq723,_nq723+3),_x440={};
+      if(_c440t){const _rr=_c440t.turni.filter(t=>t.s===season&&!t.ris&&t.w>wk);_qo440=_rr.map(t=>t.avv);_qw440=_rr.map(t=>t.w);_nq723=_rr.length;
+        _go440=shuffled.filter(n=>!_c440t.squadre.includes(n)).slice(0,3);if(!_nq723){if(!_c440t.fatto)return null;_x440={qualDone:true,qualQualified:true};}}
       return {patch:{euroMondiale:{active:true,type:emType,season,phase:"qualificazioni",host:_host41,
-        qualOpponents:shuffled.slice(0,_nq723),qualMatchIdx:0,qualPts:0,qualDone:false,qualQualified:false,...(_e723?{qualWeeks:_qw723}:{}),
-        groupOpponents:shuffled.slice(_nq723,_nq723+3),groupMatchIdx:0,groupPts:0,groupMatches:[],
+        qualOpponents:_qo440,qualMatchIdx:0,qualPts:0,qualDone:false,qualQualified:false,...(_e723?{qualWeeks:_qw440}:{}),..._x440,
+        groupOpponents:_go440,groupMatchIdx:0,groupPts:0,groupMatches:[],
         koPhase:null,koOpponent:null,koResults:[],qualified:false,champion:false,eliminated:false,done:false}},
-        notif:{msg:_e723?`🌍 ${emType} — Qualificazioni! ${_nq723} ${_nq723===1?"partita":"partite"}, una per sosta della Nazionale (sett. ${_qw723.join(", ")}). La fase finale si gioca in estate, dopo il campionato.`:`🌍 ${emType} — Qualificazioni! 2 partite per staccare il pass. Gioca dal pannello Nazione.`,col:TH.accent,delay:600}};
+        notif:{msg:_c440t?(_nq723?`🌍 ${emType} — Il ritorno del girone di qualificazione: ${_nq723} ${_nq723===1?"partita":"partite"} nelle soste (sett. ${_qw440.join(", ")}). Passano le prime due.`:`🌍 ${emType} — La Nazionale è qualificata e il CT ti vuole nel gruppo: la fase finale si gioca in estate.`):_e723?`🌍 ${emType} — Qualificazioni! ${_nq723} ${_nq723===1?"partita":"partite"}, una per sosta della Nazionale (sett. ${_qw723.join(", ")}). La fase finale si gioca in estate, dopo il campionato.`:`🌍 ${emType} — Qualificazioni! 2 partite per staccare il pass. Gioca dal pannello Nazione.`,col:TH.accent,delay:600}};
     }
     return null;
   };
@@ -5165,19 +5206,24 @@ const getThisWeekMatchday=()=>{
       const _qIdx=(_emQ.qualMatchIdx||0)+1;
       const _qPts=(_emQ.qualPts||0)+(result.won?3:result.drew?1:0);
       const _qAllDone=_qIdx>=(_emQ.qualOpponents||[]).length;
-      const _qQualified=_qAllDone&&_qPts>=(_g723()?Math.max(3,Math.ceil((_emQ.qualOpponents||[]).length*1.5)):3);/* [giro 723] la meta' dei punti in palio (3 su 2 gare come prima, 6 su 4) */
+      /* [PO-440] col cammino decide la classifica del girone (passano le prime due), non la meta' dei punti */
+      const _c440q=camminoDi440(player,_emQ);let _c440n=null;
+      if(_c440q){const _qw440=(_emQ.qualWeeks||[])[_qIdx-1];const _tr440=_c440q.turni.find(t=>t.s===_c440q.sT&&t.w===_qw440&&!t.ris)||_c440q.turni.find(t=>!t.ris);
+        _c440n=_tr440?registra440(_c440q,_tr440.r,result.isHome!==false?result.homeScore:result.awayScore,result.isHome!==false?result.awayScore:result.homeScore,true):_c440q;if(_qAllDone)_c440n=riempi440(_c440n);}
+      const _qQualified=(_c440n&&_qAllDone)?!!(_c440n.esito&&_c440n.esito.q):(_qAllDone&&_qPts>=(_g723()?Math.max(3,Math.ceil((_emQ.qualOpponents||[]).length*1.5)):3));/* [giro 723] la meta' dei punti in palio (3 su 2 gare come prima, 6 su 4) */
       const _qNext723=_g723()&&_emQ.qualWeeks?_emQ.qualWeeks[_qIdx]:null;
       setPlayer(p=>{
         const em=p.euroMondiale||{};
         return{...p,fatigue:clamp((p.fatigue||0)+(result.simulated?0:rng(6,12)),0,100),/* [7.164.0 deferito LIVE-F6b] anche le gare euro/nazionale LIVE costano fatica (prima: semifinale UCL dal vivo = 0; il sim resta senza costo come il sim di lega, design 7.9.0) */...natHistPush(p,{comp:"Qualif. "+(em.type||"Europeo"),opp:result.opponent,hs:result.homeScore,as:result.awayScore,won:!!result.won,drew:!!result.drew,goals:result.goals||0,assists:result.assists||0,rating:result.rating,sim:!!result.simulated}),nationalCaps:(p.nationalCaps||0)+1,nationalGoals:(p.nationalGoals||0)+(result.goals||0),
           ...(_qAllDone&&!_qQualified?{worldMemory:[...(p.worldMemory||[]),{type:"euro_mondiale",season:p.season||1,type_em:em.type,won:false}].slice(-WORLD_MEM_CAP)}:{}),/* [6.74.0 QA-9] worldMemory anche su qualificazione FALLITA: la guardia del trigger W20 legge solo worldMemory → senza entry il torneo poteva ri-partire da zero nella stessa finestra (rifire con gli stessi avversari) */
+          ...(_c440n?{cammino440:_c440n}:{}),
           euroMondiale:{...em,qualMatchIdx:_qIdx,qualPts:_qPts,qualDone:_qAllDone,qualQualified:_qQualified,
             // FIX finestra morta: al termine delle qualificazioni transita SUBITO (non aspetta la W24) → niente card "vs ?" né qualificazioni rigiocabili
             ...(_qAllDone?(_qQualified?{phase:"group"}:{phase:"done",done:true,eliminated:true,active:false}):{})}};
       });
       if(!_qAllDone)setTimeout(()=>notify(`🌍 Qualif. ${_emQ.type||"Euro"}: ${result.won?"✅ Vittoria":"risultato"} · ${_qPts}pt · prossima gara qualif.${_qNext723?` alla sosta della settimana ${_qNext723}`:""}`,result.won?TH.success:TH.warning),400);
       else if(_qQualified)setTimeout(()=>notify(_g723()?`🌍 QUALIFICATI! ${_emQ.type||"Euro"} — la fase finale si gioca in estate, dopo l'ultima giornata.`:`🌍 QUALIFICATI! ${_emQ.type||"Euro"} — la fase a gironi inizia ORA.`,TH.success),400);
-      else setTimeout(()=>notify(`😔 Qualificazioni ${_emQ.type||"Euro"}: non qualificati. Prossima volta!`,TH.danger),400);
+      else setTimeout(()=>notify(_c440n&&_c440n.esito?`😔 Qualificazioni ${_emQ.type||"Euro"}: ${_c440n.esito.pos}ª nel girone, passavano le prime due.`:`😔 Qualificazioni ${_emQ.type||"Euro"}: non qualificati. Prossima volta!`,TH.danger),400);
       setScreen("dashboard");setTab("dashboard");/*[7.95.0] via la 2ª schermata post-partita redondante: il riepilogo ended (ora in stile giornale) e l unico post-partita*/
       _iv243();
       return;
@@ -5285,8 +5331,10 @@ const getThisWeekMatchday=()=>{
         const _nat51=[];
         if(isNat&&nationalCallupData?.isFirst)_nat51.push({season:p.season||1,week:p.week||1,type:"first_national",e:"🏳️",headline:`Debutto in Nazionale — ${p.nation||"Italia"}!`,body:`${result.homeScore}-${result.awayScore} vs ${result.opponent||"?"} · ${result.won?"Vittoria":""}${result.drew?"Pareggio":""}${!result.won&&!result.drew?"Sconfitta":""}`,color:"#1e40af"});
         if(result.goals>0&&(p.nationalGoals||0)===0)_nat51.push({season:p.season||1,week:p.week||1,type:"first_national_goal",e:"🌍",headline:`Primo gol con la Nazionale!`,body:`${result.goals} gol vs ${result.opponent||"?"} (${result.homeScore}-${result.awayScore}) · ${p.nation||"Italia"}`,color:TH.accentText});
+        const _md440=isNat&&!_no440()?(p.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(p.week||1)&&m.q440):null;/* [PO-440] la gara della sosta era la qualificazione */
+        const _c440m=_md440&&p.cammino440&&p.cammino440.sT===_md440.s440?registra440(p.cammino440,_md440.q440,result.isHome!==false?result.homeScore:result.awayScore,result.isHome!==false?result.awayScore:result.homeScore,true):null;
         const _natCal81=isNat?(p.calendar||[]).map(m=>(m.type==="national"&&!m.played&&m.week===(p.week||1))?{...m,played:true,result:{homeScore:result.homeScore,awayScore:result.awayScore,won:result.won,drew:result.drew},simulated:!!result.simulated}:m):(p.calendar||[]);// [6.81.0] l'amichevole calendarizzata viene MARCATA giocata (mai ri-servita)
-        return{...p,fatigue:clamp((p.fatigue||0)+(result.simulated?0:rng(6,12)),0,100),/* [7.164.0 deferito LIVE-F6b] anche le gare euro/nazionale LIVE costano fatica (prima: semifinale UCL dal vivo = 0; il sim resta senza costo come il sim di lega, design 7.9.0) */calendar:_natCal81,...natHistPush(p,{comp:isNat?"Amichevole":"Coppa delle Nazioni",opp:result.opponent,hs:result.homeScore,as:result.awayScore,won:!!result.won,drew:!!result.drew,goals:result.goals||0,assists:result.assists||0,rating:result.rating,sim:!!result.simulated}),nationalCaps:newCaps,nationalGoals:newNatGoals,lastNationalSeason:p.season||1,worldMemory:newMem,morale:clamp((p.morale||70)+moD,0,100),popularity:clamp((p.popularity||20)+8,0,100),value:Math.max(0.5,(p.value||0.8)+0.15),nationsCupQueue:newNCQ,log:[logE,...(p.log||[])].slice(0,60),diary:capDiary([...(p.diary||[]),..._nat51])};
+        return{...p,fatigue:clamp((p.fatigue||0)+(result.simulated?0:rng(6,12)),0,100),/* [7.164.0 deferito LIVE-F6b] anche le gare euro/nazionale LIVE costano fatica (prima: semifinale UCL dal vivo = 0; il sim resta senza costo come il sim di lega, design 7.9.0) */calendar:_natCal81,...(_c440m?{cammino440:_c440m}:{}),...natHistPush(p,{comp:isNat?(_c440m?"Qualif. "+_c440m.tipo+" (andata)":"Amichevole"):"Coppa delle Nazioni",opp:result.opponent,hs:result.homeScore,as:result.awayScore,won:!!result.won,drew:!!result.drew,goals:result.goals||0,assists:result.assists||0,rating:result.rating,sim:!!result.simulated}),nationalCaps:newCaps,nationalGoals:newNatGoals,lastNationalSeason:p.season||1,worldMemory:newMem,morale:clamp((p.morale||70)+moD,0,100),popularity:clamp((p.popularity||20)+8,0,100),value:Math.max(0.5,(p.value||0.8)+0.15),nationsCupQueue:newNCQ,log:[logE,...(p.log||[])].slice(0,60),diary:capDiary([...(p.diary||[]),..._nat51])};
       });
       setNationalCallupData(null);
       if(isNat){
@@ -5985,7 +6033,9 @@ const getThisWeekMatchday=()=>{
         if(fin?(elig>=(isFirst?2:0)):(_roll155<callP)){
           const _allNat=["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Brasile","Argentina","Olanda","Belgio"];
           const _oppPool=_allNat.filter(n=>n!==(player.nation||"Italia"));
-          const _callupOpp=_oppPool[Math.floor(_cuR()*_oppPool.length)]||"Avversario";
+          const _callupOpp0=_oppPool[Math.floor(_cuR()*_oppPool.length)]||"Avversario";/* [PO-440] il numero si consuma lo stesso */
+          const _t440=fin?turnoSosta440(player,player.season||1,weekVal):null;const _c440w=_t440?player.cammino440:null;
+          const _callupOpp=_t440?_t440.avv:_callupOpp0;
           const _usedW=new Set((player.calendar||[]).filter(m=>!m.played).map(m=>m.week));
           let _natW=weekVal;if(fin){if(_usedW.has(_natW)){_natW=99;/* [giro 94 D1 collaudo 177-3 «Italia OVR 84-88, zero convocazioni in S9-S11, nessun messaggio» — rosso __CPM_NO_C3D1] le soste del CT (9/19/28/35) SONO le settimane dei turni di Coppa (CUP_ROUND_WEEKS): col club in Coppa la finestra era sempre occupata e l'amichevole finiva a «settimana 99», cioe' da nessuna parte e in silenzio. Ora si gioca nella prima settimana libera dopo la sosta (fino alla 37); se non c'e', il gioco lo dice (sotto). */
             if(!(typeof window!=='undefined'&&window.__CPM_NO_C3D1)){for(let _w94=weekVal+1;_w94<=37;_w94++){if(!_usedW.has(_w94)){_natW=_w94;break;}}}}}else{do{_natW++;}while(_natW<=37&&_usedW.has(_natW));}/* [7.999.173] la finestra si gioca nella sosta stessa; se la sosta e' occupata da un'altra gara, salta */
@@ -5997,8 +6047,8 @@ const getThisWeekMatchday=()=>{
              in cui la fase finale arriva (dalla 24, dove si chiudono le qualificazioni). Rosso __CPM_NO_CAL35. */
           const _em35=player.euroMondiale;const _torneo35=!!(_em35&&_em35.active&&!_em35.done&&(_em35.phase!=="qualificazioni"||_natW>=24||(_g723()&&!!_em35.qualWeeks)/* [giro 723] nelle soste dell'anno di qualificazione la Nazionale gioca la qualificazione, non l'amichevole */))&&!(typeof window!=='undefined'&&window.__CPM_NO_CAL35);
           if(_natW<=37&&!_torneo35){
-            setPlayer(pp=>({...pp,calendar:[...(pp.calendar||[]),{matchday:1470+_natW/* [7.160.0 super-test · CAL-F1] era 970+W: per W20-29 il matchday cadeva in 990-999 = namespace di Coppa (990+round) ed euro KO (996+koRound) → le marcature per matchday cross-contaminavano (semifinale euro marcata dal risultato dell'amichevole, o non più giocabile via _committedMdRef). 1470+W (1475-1507) non collide con nessun range (lega 1-34, euro group 900-905, cup 990-994, euro KO 995-999). Save-safe: unico produttore, identità sempre per uguaglianza esatta dalla stessa voce */,week:_natW,opponentId:"nt-"+_callupOpp.toLowerCase().slice(0,3),opponentName:_callupOpp,isHome:true,played:false,result:null,type:"national",competition:"Amichevole Internazionale",...(fin?{finestra:true,ctRole:_ruolo155,ctRel:_rel155?_rel155.v:null}:{})}],...(fin?{log:[`🌍 Sosta di settimana ${_natW}: il CT ti convoca (${_ruolo155}) per l'amichevole con ${_callupOpp}. ${_rel155?_rel155.label+".":""}`,...(pp.log||[])].slice(0,60)}:{})}));
-            setTimeout(()=>notify(fin?`🌍 Il CT ti convoca per la sosta: amichevole vs ${_callupOpp}, settimana ${_natW} — ${_ruolo155}.`:`🌍 Convocazione in Nazionale! Amichevole vs ${_callupOpp} — settimana ${_natW}.`,TH.accent),700);
+            setPlayer(pp=>({...pp,calendar:[...(pp.calendar||[]),{matchday:1470+_natW/* [7.160.0 super-test · CAL-F1] era 970+W: per W20-29 il matchday cadeva in 990-999 = namespace di Coppa (990+round) ed euro KO (996+koRound) → le marcature per matchday cross-contaminavano (semifinale euro marcata dal risultato dell'amichevole, o non più giocabile via _committedMdRef). 1470+W (1475-1507) non collide con nessun range (lega 1-34, euro group 900-905, cup 990-994, euro KO 995-999). Save-safe: unico produttore, identità sempre per uguaglianza esatta dalla stessa voce */,week:_natW,opponentId:"nt-"+_callupOpp.toLowerCase().slice(0,3),opponentName:_callupOpp,isHome:true,played:false,result:null,type:"national",competition:_t440?`Qualificazioni ${_c440w.tipo} · giornata ${_t440.r} di 8`:"Amichevole Internazionale",...(_t440?{q440:_t440.r,s440:_c440w.sT}:{}),...(fin?{finestra:true,ctRole:_ruolo155,ctRel:_rel155?_rel155.v:null}:{})}],...(fin?{log:[`🌍 Sosta di settimana ${_natW}: il CT ti convoca (${_ruolo155}) per ${_t440?`la qualificazione ${_c440w.tipo==="Mondiale"?"al Mondiale":"all'Europeo"}`:"l'amichevole"} con ${_callupOpp}. ${_rel155?_rel155.label+".":""}`,...(pp.log||[])].slice(0,60)}:{})}));
+            setTimeout(()=>notify(fin?`🌍 Il CT ti convoca per la sosta: ${_t440?`qualificazione ${_c440w.tipo}, giornata ${_t440.r} di 8,`:"amichevole"} vs ${_callupOpp}, settimana ${_natW} — ${_ruolo155}.`:`🌍 Convocazione in Nazionale! Amichevole vs ${_callupOpp} — settimana ${_natW}.`,TH.accent),700);
           }
           else if(fin&&!(typeof window!=='undefined'&&window.__CPM_NO_C3D1)){/* [giro 94 D1] convocato ma senza una settimana dove giocare: lo si dice, mai il silenzio */
             const _perche94=_torneo35?"la Nazionale e' impegnata nel torneo":"la sosta coincide con gli impegni del club e non c'e' una settimana libera";
@@ -6183,8 +6233,9 @@ const getThisWeekMatchday=()=>{
       if(!_qDone){
         // Auto-qualifica con criterio prestige: nazione top6 si qualifica, altrimenti no
         const _topNat=["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Brasile","Argentina"];/* [7.8.28 QA] Brasile/Argentina sono le nazioni più FORTI del gioco (NAT_LEVEL 92/90) ma erano escluse dal pass automatico W27 → un eroe brasiliano infortunato nella finestra veniva SEMPRE auto-eliminato dalle qualificazioni Mondiale */
-        const _autoQ=_topNat.includes(player.nation||"Italia");
-        setPlayer(p=>({...p,...(!_autoQ?{worldMemory:[...(p.worldMemory||[]),{type:"euro_mondiale",season:p.season||1,type_em:p.euroMondiale?.type,won:false}].slice(-40)}:{}),euroMondiale:{...p.euroMondiale,qualDone:true,qualQualified:_autoQ,phase:_autoQ?"group":"done",done:!_autoQ,eliminated:!_autoQ,...(!_autoQ?{active:false}:{})}}));// [6.33.0 STAB-16] + [6.74.0 QA-9] anti-rifire
+        const _c440s=camminoDi440(player,player.euroMondiale);const _c440f=_c440s?riempi440(_c440s):null;/* [PO-440] col cammino decide il girone */
+        const _autoQ=_c440f?!!(_c440f.esito&&_c440f.esito.q):_topNat.includes(player.nation||"Italia");
+        setPlayer(p=>({...p,...(_c440f?{cammino440:_c440f}:{}),...(!_autoQ?{worldMemory:[...(p.worldMemory||[]),{type:"euro_mondiale",season:p.season||1,type_em:p.euroMondiale?.type,won:false}].slice(-40)}:{}),euroMondiale:{...p.euroMondiale,qualDone:true,qualQualified:_autoQ,phase:_autoQ?"group":"done",done:!_autoQ,eliminated:!_autoQ,...(!_autoQ?{active:false}:{})}}));// [6.33.0 STAB-16] + [6.74.0 QA-9] anti-rifire
         setTimeout(()=>notify(_autoQ?`🌍 ${player.euroMondiale.type} — Qualificati (pass automatico)! Fase gironi in corso.`:`😔 ${player.euroMondiale.type} — Qualificazioni scadute. Non qualificati.`,_autoQ?TH.success:TH.danger),400);
       }else if(!_qQ){
         setPlayer(p=>({...p,worldMemory:[...(p.worldMemory||[]),{type:"euro_mondiale",season:p.season||1,type_em:p.euroMondiale?.type,won:false}].slice(-40),euroMondiale:{...p.euroMondiale,phase:"done",done:true,eliminated:true,active:false}}));// [6.33.0 STAB-16] + [6.74.0 QA-9] anti-rifire
@@ -11006,6 +11057,7 @@ const getThisWeekMatchday=()=>{
       {tab==="dashboard"&&typeof CardFisico439==="function"&&<CardFisico439 player={player} onScegli={(id)=>{const P=PIANI439.find(x=>x.id===id)||{};setPlayer(p=>({...p,fisico439:{s:p.season||1,piano:id},diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:P.e||"🏋️",headline:"La stagione fisica: "+(P.t||id),body:P.d||"",color:TH.accentText}])}));notify((P.e||"🏋️")+" "+(P.t||id)+": lo staff prepara il piano.",TH.accentText);}}/>}{/* [PO-439] */}
       {tab==="dashboard"&&typeof CardUltimo438==="function"&&<CardUltimo438 player={player} onScegli={sceltaUltimo438}/>}{/* [PO-438] */}
       {tab==="dashboard"&&typeof CardDopo438==="function"&&<CardDopo438 player={player} onScegli={(r,dove)=>{setPlayer(p=>({...p,dopo438:{ruolo:r,dove,s:p.season||1},diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"📝",headline:"Il dopo è deciso",body:"Quando appenderai le scarpe: "+((DOPO438.find(x=>x.id===r)||{}).t||r)+" · "+dove+".",color:TH.accentText}])}));notify("📝 Il dopo è deciso: "+((DOPO438.find(x=>x.id===r)||{}).t||r)+".",TH.accentText);}}/>}
+      {tab==="dashboard"&&typeof CardCammino440==="function"&&<CardCammino440 player={player} onChiudi={()=>setPlayer(p=>p.cammino440?{...p,cammino440:{...p.cammino440,visto:true}}:p)}/>}{/* [PO-440] */}
       {tab==="dashboard"&&typeof CardSaluti437==="function"&&<CardSaluti437 player={player} onChiudi={()=>setPlayer(p=>p.saluti437?{...p,saluti437:{...p.saluti437,letto:true},morale:clamp((p.morale||70)+2,0,100)}:p)}/>}{/* [PO-437] */}
       {/* [7.83.0 collaudo PO «ridondante! elimina»] griglia totali di carriera (Gol/Presenze/Trofei/Stagioni) RIMOSSA dal dashboard: è già nel Tab Carriera. Resta il badge fase-carriera (età/fase, non duplicato). */}
       {tab==="dashboard"&&(player.totalMatches||0)>0&&(
@@ -14753,6 +14805,7 @@ const getThisWeekMatchday=()=>{
               </Card></Fisarmonica>
             )}
 
+            {_isPro&&typeof CardCammino440==="function"&&player.cammino440&&<CardCammino440 player={player} sempre={true}/>}{/* [PO-440] il girone di qualificazione, sempre visibile qui */}
             {/* Europeo / Mondiale */}
             {em&&em.active&&(
               <Card style={{padding:"14px",border:"1px solid #a5f3fc",background:"#ecfeff0a"}}>

@@ -1735,6 +1735,10 @@ function rassegnaComp232(player,ctx,es){
       out.comp=(em.type||"Europeo")+" · qualificazioni";
       out.percorso=[...((p.natHistory||[]).filter(r=>r&&(r.season|0)===(p.season||1)&&/^Qualif\. /.test(r.comp||"")).slice(idx>1?-(idx-1):999).map(r=>_r("Qualificazione",r.opp,r.hs,r.as,r.won,false))),_r("Qualificazione "+idx+" di "+qo.length,e.avv,mg,og,e.vinta,false,true)];
       if(idx<qo.length){out.prossima={riga:"Contro "+qo[idx]+" · qualificazione "+(idx+1)+" di "+qo.length,sett:null,avv:qo[idx]};return out;}
+      {const _c=(typeof camminoDi440==="function")?camminoDi440(p,em):null;/* [PO-440] col cammino decide il girone */
+        if(_c){const qw=(em.qualWeeks||[])[idx-1];const tr=_c.turni.find(t=>t.s===_c.sT&&t.w===qw&&!t.ris)||_c.turni.find(t=>!t.ris);const f=riempi440(tr?registra440(_c,tr.r,mg,og,true):_c);const es=f.esito||{};
+          if(es.q){out.prossima={riga:`${es.pos===1?"Primi":"Secondi"} nel girone: fase finale in estate`,sett:null,avv:null};return out;}
+          out.motivo=`Non qualificati: ${es.pos}ª nel girone con ${es.pt} pt (passavano le prime due).`;return out;}}
       if(pts>=3){const g0=(em.groupOpponents||[])[0];out.prossima={riga:"Fase a gironi"+(g0?(" · contro "+g0):""),sett:null,avv:g0||null};return out;}
       out.motivo="Non qualificati: "+pts+" pt nelle qualificazioni (ne servivano 3).";return out;}
     if(ctx==="euroMondiale_group"){out.tipo="girone";const go=em.groupOpponents||[];const gm2=[...(em.groupMatches||[]),{opp:e.avv,won:!!e.vinta,drew:mg===og,homeScore:mg,awayScore:og}];
@@ -12431,7 +12435,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       /* [giro 19 PO-244, collaudi 164 N3 / 165 N5 — rosso __CPM_NO_GIORN244] l'amichevole della Nazionale e la Coppa delle Nazioni
          cadevano nel ramo Europeo/Mondiale qui sotto (isNatCtx) appena il salvataggio portava un torneo GIA' CHIUSO (phase «done»,
          koPhase null) → «NAZIONALE · FASE A ELIMINAZIONE» sul giornale. L'amichevole ha la sua fase; la Coppa delle Nazioni va al suo ramo. */
-      _tvComp={phase:"Amichevole internazionale",pts:null,played:0,form:[]};
+      const _q440=(player.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(player.week||1)&&m.q440);/* [PO-440] la gara della sosta e' una qualificazione */
+      _tvComp={phase:_q440?_q440.competition:"Amichevole internazionale",pts:null,played:0,form:[]};
     } else if(isNatCtx&&player.euroMondiale&&(context!=="nationsCup"||(typeof window!=='undefined'&&window.__CPM_NO_GIORN244))){
       // [6.56.0 collaudo PO «le statistiche pre partita non sono veritiere»] il cammino contava SOLO le gare del
       //   girone → in FINALE mostrava «3 gare · WWW» ignorando i turni KO (ottavi/quarti/semifinale) già vinti.
@@ -12488,7 +12493,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       if(_sp&&!_diag49){try{window.__CPM_SPIA_G=_sp.trim();}catch(_e){}}
       return `Giornata ${cur.matchday} di ${lg.length}${_diag49?_sp:""}`;}
     if(context==="trial")return null;
-    if(context==="national")return"Amichevole internazionale";/* [7.72.2] nationsCup: cade su _tvComp.phase (13798) → «Fase a gironi · Giornata N/3» o «Finale» (prima leggeva player.nationsCup inesistente → sempre «Giornata 1 di 3») */
+    if(context==="national"){const _q440=(player.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(player.week||1)&&m.q440);return _q440?_q440.competition:"Amichevole internazionale";}/* [7.72.2] nationsCup: cade su _tvComp.phase (13798) → «Fase a gironi · Giornata N/3» o «Finale» (prima leggeva player.nationsCup inesistente → sempre «Giornata 1 di 3») */
     return(_tvComp&&_tvComp.phase&&_tvComp.phase!==_compLabel)?((typeof window!=="undefined"&&window.__CPM_NO_G1120)?_tvComp.phase:String(_tvComp.phase).replace(/Giornata (\d+)\/(\d+)$/,"Giornata $1 di $2")/* [giro 1120 · PO-1350] come il club: «Giornata 1 di 3», non «1/3». Rosso __CPM_NO_G1120 */):null;
   }catch(_e){return null;}})();
 

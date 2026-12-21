@@ -1136,6 +1136,97 @@ const NAT_CLUB_DATA={
   "Ghana":{id:"gha-nt",a:"GHA",p:71,c:"#fff",c2:"#000",nat:"🇬🇭"},
   "Canada":{id:"can-nt",a:"CAN",p:71,c:"#D80621",c2:"#fff",nat:"🇨🇦"},
 };
+/* [PO-440 · questionario 21/12 «Sì, falla»] IL MONDIALE (E L'EUROPEO) COME CAMMINO. Prima le qualificazioni vivevano solo nella
+   stagione del torneo: 2-4 gare contro avversari sorteggiati, «qualificato» se si arrivava a meta' dei punti, nessuna classifica.
+   Ora un girone vero di cinque nazionali della stessa zona (Europa, Sudamerica, Africa, Asia, Nord America; per l'Europeo solo
+   europee), una nazionale per fascia di prestigio, otto giornate nelle soste della Nazionale (W.9/19/28/35, decisione PO-961):
+   andata nella stagione PRIMA del torneo, ritorno nella stagione del torneo. Passano le prime due. Ogni giornata si gioca anche
+   senza di te: la Nazionale va avanti, e se il CT ti chiama la gara della sosta E' la qualificazione (non piu' un'amichevole).
+   Le altre partite del girone si simulano col prestigio di NAT_CLUB_DATA, con un seme fisso per giornata. L'esito e' un momento
+   (card con la classifica finale). Rosso __CPM_NO_G440 = qualificazioni di prima. */
+const _no440=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G440;
+const ZONE440={
+  EU:["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Olanda","Belgio","Croazia","Svizzera","Danimarca","Serbia","Polonia","Svezia","Turchia"],
+  SA:["Brasile","Argentina","Uruguay","Colombia","Cile"],
+  AF:["Marocco","Senegal","Nigeria","Camerun","Egitto","Ghana"],
+  AS:["Giappone","Corea del Sud","Australia"],
+  NA:["Messico","Stati Uniti","Canada"]};
+const SOSTE440=[9,19,28,35];
+const zona440=(n)=>{for(const k in ZONE440)if(ZONE440[k].includes(n))return k;return"EU";};
+const forza440=(n)=>(NAT_CLUB_DATA[n]&&NAT_CLUB_DATA[n].p)||72;
+/* La stagione «season» porta a quale torneo? leg 1 = andata (il torneo e' la stagione dopo), leg 2 = ritorno. */
+function torneo440(season,nation){try{
+  const s=season||1;const t1=natTorneo706(s+1,nation);if(t1==="Mondiale"||t1==="Europeo")return{tipo:t1,sT:s+1,leg:1};
+  const t0=natTorneo706(s,nation);if(t0==="Mondiale"||t0==="Europeo")return{tipo:t0,sT:s,leg:2};
+}catch(_e){}return null;}
+const _rng440=(seed)=>{let h=(hashStr(seed)>>>0)||1;return()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};};
+const _pois440=(r,l)=>{const L=Math.exp(-l);let k=0,q=1;do{k++;q*=r();}while(q>L&&k<9);return k-1;};
+const _gol440=(r,a,b)=>{const d=(forza440(a)-forza440(b))*0.07;return[_pois440(r,Math.max(0.35,1.3+d)),_pois440(r,Math.max(0.35,1.3-d))];};
+function creaCammino440(nation,tipo,sT){
+  const n=nation||"Italia";const z=tipo==="Europeo"?"EU":zona440(n);
+  let pool=ZONE440[z].filter(x=>x!==n);
+  if(pool.length<4)pool=[...pool,...ZONE440.NA,...ZONE440.AS].filter((x,i,a)=>x!==n&&a.indexOf(x)===i);
+  pool.sort((a,b)=>(forza440(b)-forza440(a))||a.localeCompare(b));
+  const r=_rng440(n+"|440|"+tipo+"|"+sT);const opp=[];
+  for(let f=0;f<4;f++){const a=Math.floor(f*pool.length/4),b=Math.max(a+1,Math.floor((f+1)*pool.length/4));
+    const sl=pool.slice(a,b).filter(x=>!opp.includes(x));if(sl.length)opp.push(sl[Math.floor(r()*sl.length)]);}
+  const ord=[...opp];for(let i=ord.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]];}
+  const turni=[];
+  for(let k=0;k<8;k++){const avv=ord[k%4];const altri=opp.filter(x=>x!==avv);const riposa=altri[k%altri.length];const coppia=altri.filter(x=>x!==riposa);
+    turni.push({r:k+1,s:k<4?sT-1:sT,w:SOSTE440[k%4],avv,altra:coppia.length===2?coppia:null,ris:null,altraRis:null});}
+  return{tipo,sT,nation:n,squadre:[n,...opp],turni,fatto:false,esito:null,visto:false};
+}
+/* gf/gs: gol della tua nazionale / dell'avversaria. Senza gol (null) la gara si simula. Idempotente per giornata. */
+function registra440(c,r,gf,gs,tu){
+  if(!c||!c.turni)return c;const t=c.turni.find(x=>x.r===r);if(!t||t.ris)return c;
+  const rr=_rng440(c.nation+"|440g|"+c.tipo+"|"+c.sT+"|"+r);
+  const sim=gf==null||gs==null;const g=sim?_gol440(rr,c.nation,t.avv):[gf|0,gs|0];
+  if(!sim){rr();rr();}
+  const ar=t.altra?_gol440(rr,t.altra[0],t.altra[1]):null;
+  return{...c,turni:c.turni.map(x=>x.r===r?{...x,ris:[g[0],g[1]],sim:sim&&!tu,tu:!!tu,altraRis:ar}:x)};
+}
+function classifica440(c){
+  const m={};(c&&c.squadre||[]).forEach(n=>{m[n]={n,g:0,v:0,p:0,s:0,gf:0,gs:0,pt:0};});
+  const add=(a,b,ga,gb)=>{const A=m[a],B=m[b];if(!A||!B)return;A.g++;B.g++;A.gf+=ga;A.gs+=gb;B.gf+=gb;B.gs+=ga;
+    if(ga>gb){A.v++;B.s++;A.pt+=3;}else if(ga<gb){B.v++;A.s++;B.pt+=3;}else{A.p++;B.p++;A.pt++;B.pt++;}};
+  (c&&c.turni||[]).forEach(t=>{if(t.ris)add(c.nation,t.avv,t.ris[0],t.ris[1]);if(t.altraRis&&t.altra)add(t.altra[0],t.altra[1],t.altraRis[0],t.altraRis[1]);});
+  return Object.values(m).sort((a,b)=>(b.pt-a.pt)||((b.gf-b.gs)-(a.gf-a.gs))||(b.gf-a.gf)||(forza440(b.n)-forza440(a.n)));
+}
+function chiudi440(c){
+  if(!c||c.fatto||!(c.turni||[]).every(t=>t.ris))return c;
+  const cl=classifica440(c);const pos=cl.findIndex(x=>x.n===c.nation)+1;
+  return{...c,fatto:true,esito:{pos,q:pos>=1&&pos<=2,pt:(cl[pos-1]||{}).pt|0}};
+}
+/* simula tutte le giornate ancora aperte (rete di sicurezza di fine qualificazioni) */
+function riempi440(c){let x=c;(c&&c.turni||[]).forEach(t=>{if(!t.ris)x=registra440(x,t.r,null,null);});return chiudi440(x);}
+/* il cammino che porta al torneo «em» (stessa stagione e stesso tipo) */
+function camminoDi440(p,em){const c=p&&p.cammino440;if(_no440()||!c||!em)return null;return(c.sT===(em.season||p.season)&&c.tipo===em.type)?c:null;}
+function turnoSosta440(p,season,w){const c=p&&p.cammino440;if(_no440()||!c||c.fatto)return null;return(c.turni||[]).find(t=>t.s===season&&t.w===w&&!t.ris)||null;}
+function CardCammino440({player,onChiudi,sempre}){
+  const c=player&&player.cammino440;if(_no440()||!c)return null;
+  const s=player.season||1,w=player.week||1;
+  if(c.fatto&&(c.visto||s!==c.sT)&&!sempre)return null;
+  /* in Home la card esce intorno alle soste (la settimana prima e le due dopo) e all'esito; nel pannello Nazione sempre */
+  if(!sempre&&!c.fatto&&!(c.turni||[]).some(t=>t.s===s&&w>=t.w-1&&w<=t.w+2))return null;
+  const cl=classifica440(c);const gi=(c.turni||[]).filter(t=>t.ris).length;
+  const prox=(c.turni||[]).find(t=>!t.ris);
+  const flag=(n)=>(NAT_CLUB_DATA[n]&&NAT_CLUB_DATA[n].nat)||"🏳";
+  const fatto=c.fatto&&c.esito;const q=fatto&&c.esito.q;
+  const col=fatto?(q?TH.txGreen:TH.danger):TH.txBlue;
+  return <Card data-cpm="cammino-440" data-esito440={fatto?(q?"qualificata":"fuori"):"in corso"} style={{marginBottom:12,border:"1px solid "+(fatto?(q?TH.bdGreen:TH.danger):TH.bdBlue)}}>
+    <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:col,textTransform:"uppercase",letterSpacing:.5,marginBottom:4}}>🌍 Verso {c.tipo==="Mondiale"?"il Mondiale":"l'Europeo"} · girone di qualificazione</div>
+    {fatto?<div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginBottom:6,lineHeight:1.35}}>{q?`${c.nation} ${c.esito.pos===1?"prima":"seconda"} nel girone con ${c.esito.pt} punti: ${c.tipo==="Mondiale"?"siamo al Mondiale":"siamo all'Europeo"}! La fase finale si gioca in estate, dopo il campionato.`:`${c.nation} ${c.esito.pos}ª nel girone con ${c.esito.pt} punti: ${c.tipo==="Mondiale"?"il Mondiale":"l'Europeo"} si guarda da casa. Passavano le prime due.`}</div>
+      :<div style={{fontSize:FS.small,color:TH.text,marginBottom:6,lineHeight:1.4}}>{gi}ª giornata giocata su 8 · passano le prime due.{prox?` Prossima: ${flag(prox.avv)} ${prox.avv}, sosta della settimana ${prox.w}${prox.s!==s?" della stagione del torneo":""}.`:""}</div>}
+    <div style={{display:"grid",gridTemplateColumns:"18px 1fr 26px 26px 34px 30px",gap:"2px 6px",fontSize:FS.caption,color:TH.muted,alignItems:"center"}}>
+      <span></span><span>Nazionale</span><span style={{textAlign:"right"}}>G</span><span style={{textAlign:"right"}}>V</span><span style={{textAlign:"right"}}>DR</span><span style={{textAlign:"right"}}>Pt</span>
+      {cl.map((x,i)=>{const io=x.n===c.nation;const st={color:io?TH.text:TH.muted,fontWeight:io?FW.bold:400};return <React.Fragment key={x.n}>
+        <span data-riga440={i+1} style={{...st,color:i<2?TH.txGreen:TH.muted}}>{i+1}</span><span style={{...st,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{flag(x.n)} {x.n}</span>
+        <span style={{...st,textAlign:"right"}}>{x.g}</span><span style={{...st,textAlign:"right"}}>{x.v}</span><span style={{...st,textAlign:"right"}}>{x.gf-x.gs>0?"+":""}{x.gf-x.gs}</span><span style={{...st,textAlign:"right"}}>{x.pt}</span></React.Fragment>;})}
+    </div>
+    {(()=>{const u=[...(c.turni||[])].reverse().find(t=>t.ris);return u?<div data-cpm="ultima440" style={{fontSize:FS.caption,color:TH.muted,marginTop:6}}>Ultima: {c.nation} {u.ris[0]}-{u.ris[1]} {u.avv}{u.tu?" (con te in campo)":u.sim?" (senza di te)":""}{u.altraRis&&u.altra?` · ${u.altra[0]} ${u.altraRis[0]}-${u.altraRis[1]} ${u.altra[1]}`:""}</div>:null;})()}
+    {fatto&&<Btn data-cpm="cammino440-ok" size="sm" onClick={onChiudi} style={{marginTop:8}}>{q?"Che festa!":"Si riparte"}</Btn>}
+  </Card>;
+}
 /* [PO-235, 14/10 «Schermata fuori standard» — rosso __CPM_NO_235] LA CONVOCAZIONE IN NAZIONALE NEL KIT DEL GIOCO. Era l'unica
    schermata pre-partita fatta a mano: fondo a gradiente scuro dal colore della nazionale (il titolo bianco ci stava sopra, il
    sottotitolo a 2,95:1), card bianche sul nero, bottone VERDE con l'emoji dello stadio. Ora e' come il pre-partita del kit
