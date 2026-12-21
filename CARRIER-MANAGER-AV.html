@@ -63356,6 +63356,100 @@ function braccia_SF3(av,target){if(!_gSF3()||!av||typeof THREE==='undefined')ret
     out.push([+A.toFixed(0),+(A-d*180/Math.PI).toFixed(0)]);}
   return out;}
 function _gSF2(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_GSF2);}catch(_e){return true;}}/* [scene fuori partita · pezzo SF2] il soffitto dello spogliatoio */
+function _g1177(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1177);}catch(_e){return true;}}
+/* [giro 1177 · PO-1403, Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli, devono essere di qualita', credibili e realistici»;
+   coordinatore 17:43 «stesso metodo e stesso tetto di costo»] LO SPOGLIATOIO. Prima: meta' del quadro era un pavimento a scacchi grigi lisci,
+   armadietti a scatole di legno vuote, una scatola grigia per borsa, la fascia del club senza scritte. Ora: piastrelle con le fughe e la
+   grana, al centro il tappeto del club con lo stemma (il cerchio prima della partita ci sta sopra), nome del club sulla fascia, in ogni
+   armadietto la striscia di luce, l'asciugamano piegato sul ripiano, la sacca del club a cilindro con le maniglie, gli scarpini sotto la panca,
+   borracce e asciugamani sulla panca, sul muro della porta orologio e televisore con la formazione, cassa d'acqua, sacca dei palloni e
+   coni, seconda fila di plafoniere. Il costo: i pezzi fermi piccoli (armadietti compresi) diventano UNA maglia Lambert coi colori nei
+   vertici, le luci UNA maglia, i palloni UNA; le superfici grandi (pavimento, pareti, tappeto) restano Standard per la luce delle
+   plafoniere a pixel. Rosso __CPM_NO_G1177 = la stanza di prima. Testimone window.__CPM_SPOG1177. */
+function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,R}=o;const W={pezzi:0,unite:0,chiamateUnite:0,scarpini:0,borse:0};
+  const tela=(w,h,f,rx,ry)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=1;if(rx){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);}return t;};
+  const L=(c,x)=>new T.MeshLambertMaterial(Object.assign({color:new T.Color(c)},x||{}));const B=c=>new T.MeshBasicMaterial({color:new T.Color(c)});
+  const ag=(m,par)=>{m.userData.s1177=1;(par||scene).add(m);W.pezzi++;return m;};
+  const bx=(w,h,d,m,x,y,z,par)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);return ag(o,par);};
+  const cy=(r0,r1,h,n,m,x,y,z,par)=>{const o=new T.Mesh(new T.CylinderGeometry(r0,r1,h,n),m);o.position.set(x,y,z);return ag(o,par);};
+  const hc=new T.Color(homeHex),ac=new T.Color(awayHex),scuro=hc.clone().multiplyScalar(0.55);
+  const nome=String((club&&(club.n||club.name))||"").toUpperCase(),sig=String((club&&club.a)||nome.slice(0,3)).toUpperCase();
+  /* il pavimento: piastrelle da 50 cm con le fughe chiare e una grana leggera (niente scacchiera) */
+  const pav=scene.userData._pav1177;if(pav){const t=tela(256,256,g=>{g.fillStyle="#5d636c";g.fillRect(0,0,256,256);for(let i=0;i<2;i++)for(let j=0;j<2;j++){const v=62+((i*7+j*3)%3)*3;g.fillStyle=`rgb(${v},${v+5},${v+13})`;g.fillRect(i*128+3,j*128+3,122,122);}
+      for(let k=0;k<2600;k++){const x=(k*73)%256,y=(k*151+k*k)%256,a=((k*37)%9)/100;g.fillStyle=(k%2)?`rgba(255,255,255,${a})`:`rgba(0,0,0,${a+0.02})`;g.fillRect(x,y,1+(k%3===0),1);}},12,8);
+    t.anisotropy=4;if(pav.material.map)pav.material.map.dispose();pav.material.map=t;pav.material.roughness=0.42;pav.material.needsUpdate=true;}
+  /* la fascia del club: il nome del club ripetuto */
+  const fa=scene.userData._fascia1177;if(fa&&nome){const t=tela(2048,86,(g,w,h)=>{g.fillStyle=homeHex;g.fillRect(0,0,w,h);g.fillStyle="rgba(0,0,0,0.22)";g.fillRect(0,h-8,w,8);g.fillStyle="rgba(255,255,255,0.12)";g.fillRect(0,0,w,4);
+      g.fillStyle=awayHex;g.font="900 52px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";const s=nome+"   ●   ";for(let x=200;x<w;x+=Math.max(560,g.measureText(s).width+40))g.fillText(nome,x,h/2+2);});
+    fa.material.color.set(0xffffff);fa.material.map=t;fa.material.needsUpdate=true;}
+  /* il tappeto del club al centro, con lo stemma */
+  {const t=tela(640,400,(g,w,h)=>{g.fillStyle=awayHex;g.fillRect(0,0,w,h);g.fillStyle="#"+scuro.getHexString();g.fillRect(14,14,w-28,h-28);g.fillStyle=homeHex;g.fillRect(26,26,w-52,h-52);
+      g.strokeStyle=awayHex;g.lineWidth=5;g.strokeRect(44,44,w-88,h-88);
+      g.beginPath();g.arc(w/2,h/2-14,98,0,Math.PI*2);g.fillStyle="#"+scuro.getHexString();g.fill();g.lineWidth=10;g.stroke();g.beginPath();g.arc(w/2,h/2-14,80,0,Math.PI*2);g.lineWidth=3;g.stroke();
+      g.fillStyle=awayHex;g.textAlign="center";g.textBaseline="middle";g.font="900 74px 'Barlow Condensed',Arial,sans-serif";g.fillText(sig.slice(0,3),w/2,h/2-10);
+      g.font="800 30px 'Barlow Condensed',Arial,sans-serif";if(nome)g.fillText(nome.slice(0,26),w/2,h-74,w-140);
+      for(let k=0;k<5200;k++){const x=(k*97)%w,y=(k*61+k*k*3)%h,a=((k*29)%7)/100;g.fillStyle=(k%2)?`rgba(255,255,255,${a})`:`rgba(0,0,0,${a+0.03})`;g.fillRect(x,y,1,2);}});
+    const ta=new T.Mesh(new T.PlaneGeometry(4.0,2.5),new T.MeshStandardMaterial({map:t,roughness:1}));ta.rotation.x=-Math.PI/2;ta.position.set(0.15,0.014,-0.4);ag(ta);
+    bx(4.04,0.012,2.54,L(0x23262c),0.15,0.006,-0.4);}
+  /* armadietti: luce sotto il tetto, asciugamano sul ripiano, sacca del club, asciugamano appeso dove non c'e' la maglia, scarpini sotto la panca */
+  const mLed=B(0xfff1d6),mBia=L(0xeeeeea),mSac=L(homeHex),mBan=L(awayHex),mNer=L(0x17191e),mSuo=L(0xe9e9e4),mMan=L(0x2a2d33);
+  posti.forEach((p,i)=>{const gr=new T.Group();gr.position.set(p.x,0,p.z);gr.rotation.y=p.ry;scene.add(gr);
+    bx(0.92,0.012,0.03,mLed,0,2.06,0.2,gr);bx(0.96,0.014,0.04,mMan,0,2.072,0.2,gr);
+    const ac2=(R(700+i)<0.5)?mBia:mBan;bx(0.34,0.07,0.26,ac2,(R(710+i)-0.5)*0.3,1.83,0.02,gr);bx(0.3,0.05,0.24,mBia,(R(710+i)-0.5)*0.3,1.89,0.02,gr);
+    if(R(720+i)<0.6){cy(0.035,0.035,0.17,8,(i%2)?mSac:mBan,0.36,1.88,0.08,gr);}
+    if(SEDE.indexOf(i)>=0){const tg=new T.Group();tg.position.set((R(730+i)-0.5)*0.2,1.66,-0.03);tg.rotation.z=(R(731+i)-0.5)*0.08;gr.add(tg);const mt=(i%2)?mBia:mBan;/* l'asciugamano appeso al gancio: risvolto sopra, due righe del club in fondo */
+      bx(0.32,0.6,0.02,mt,0,-0.32,0,tg);bx(0.33,0.1,0.035,mt,0,-0.03,0.012,tg);[-0.5,-0.54].forEach(y=>bx(0.322,0.022,0.024,mSac,0,y,0,tg));}
+    /* la sacca: cilindro sdraiato con le due bande e le maniglie */
+    {const sx=(R(300+i)-0.5)*0.4,sg=new T.Group();sg.position.set(sx,0.13,0.04);sg.rotation.y=(R(740+i)-0.5)*0.5;gr.add(sg);
+      const c=cy(0.125,0.125,0.5,12,mSac,0,0,0,sg);c.rotation.z=Math.PI/2;c.scale.set(1,1,0.82);
+      [-0.16,0.16].forEach(x=>{const b=cy(0.128,0.128,0.035,12,mBan,x,0,0,sg);b.rotation.z=Math.PI/2;b.scale.set(1,1,0.83);});
+      const mn=new T.Mesh(new T.TorusGeometry(0.07,0.012,5,10,Math.PI),mMan);mn.position.set(0,0.1,0);ag(mn,sg);W.borse++;}
+    if(p.ry===0){const zz=-2.25+(R(750+i)-0.5)*0.12;[-0.075,0.075].forEach((dx,k)=>{const sg=new T.Group();sg.position.set(p.x+(R(760+i)-0.5)*0.4+dx,0,zz+(k?0.03:0));sg.rotation.y=(R(770+i*2+k)-0.5)*0.5;scene.add(sg);
+      bx(0.09,0.018,0.27,mSuo,0,0.009,0,sg);bx(0.085,0.065,0.25,mNer,0,0.05,0.005,sg);bx(0.086,0.012,0.12,mSac,0,0.068,-0.04,sg);bx(0.07,0.03,0.07,mNer,0,0.09,0.09,sg);W.scarpini++;});}});
+  /* sulla panca: borracce e asciugamani nei posti liberi */
+  [-4.4,-3.3,4.4,3.0].forEach((x,k)=>{cy(0.035,0.035,0.2,8,k%2?mBan:mSac,x+0.18,0.55,-2.32,null);cy(0.02,0.02,0.03,8,mNer,x+0.18,0.665,-2.32,null);
+    const t=bx(0.36,0.05,0.28,k%2?mBia:mBan,x-0.12,0.475,-2.36);t.rotation.y=(R(780+k)-0.5)*0.4;});
+  /* il muro della porta: orologio, televisore con la formazione, cassa d'acqua */
+  {const o=new T.Mesh(new T.CircleGeometry(0.26,24),new T.MeshBasicMaterial({map:tela(128,128,g=>{g.fillStyle="#f4f4f1";g.beginPath();g.arc(64,64,62,0,Math.PI*2);g.fill();g.strokeStyle="#22252b";g.lineWidth=6;g.stroke();
+      g.fillStyle="#22252b";for(let k=0;k<12;k++){const a=k*Math.PI/6;g.fillRect(64+Math.sin(a)*48-2,64-Math.cos(a)*48-2,4,k%3?4:9);}g.lineWidth=5;g.beginPath();g.moveTo(64,64);g.lineTo(64+30,64-12);g.stroke();g.lineWidth=3;g.beginPath();g.moveTo(64,64);g.lineTo(64-8,64-44);g.stroke();g.strokeStyle="#c0392b";g.lineWidth=2;g.beginPath();g.moveTo(64,64);g.lineTo(64+20,64+38);g.stroke();})}));
+    o.position.set(1.65,2.55,3.575);o.rotation.y=Math.PI;ag(o);
+    bx(1.36,0.8,0.06,mNer,-4.15,1.85,3.56);const tv=new T.Mesh(new T.PlaneGeometry(1.26,0.7),new T.MeshBasicMaterial({map:tela(320,180,(g,w,h)=>{const s=g.createLinearGradient(0,0,0,h);s.addColorStop(0,"#0f3a24");s.addColorStop(1,"#0a2617");g.fillStyle=s;g.fillRect(0,0,w,h);
+      g.strokeStyle="rgba(255,255,255,0.5)";g.lineWidth=2;g.strokeRect(14,14,w-28,h-28);g.beginPath();g.moveTo(w/2,14);g.lineTo(w/2,h-14);g.stroke();g.beginPath();g.arc(w/2,h/2,20,0,Math.PI*2);g.stroke();
+      g.fillStyle=homeHex;[[40,90],[85,45],[85,135],[100,90],[140,60],[140,120],[175,90],[205,40],[205,140],[240,90],[70,90]].forEach(q=>{g.beginPath();g.arc(q[0],q[1],7,0,Math.PI*2);g.fill();});
+      g.fillStyle="#fff";g.font="700 14px Arial,sans-serif";g.fillText(sig.slice(0,3)+"  4-3-3",20,12);})}));tv.position.set(-4.15,1.85,3.525);tv.rotation.y=Math.PI;ag(tv);
+    bx(0.5,0.26,0.36,L(0x2f6db0),2.45,0.13,3.3);for(let a=0;a<3;a++)for(let b=0;b<2;b++){cy(0.04,0.04,0.2,8,L(0x9fd0e8),2.3+a*0.15,0.36,3.22+b*0.16);cy(0.018,0.018,0.03,6,L(0x2f6db0),2.3+a*0.15,0.475,3.22+b*0.16);}}
+  /* sul muro del fianco, sopra i palloni: il quadro del club con il motto (prima era intonaco nudo) */
+  {bx(0.05,1.0,1.36,mNer,-5.77,1.85,2.2);const q=new T.Mesh(new T.PlaneGeometry(1.26,0.9),new T.MeshLambertMaterial({map:tela(320,228,(g,w,h)=>{const s=g.createLinearGradient(0,0,w,h);s.addColorStop(0,homeHex);s.addColorStop(1,"#"+scuro.getHexString());g.fillStyle=s;g.fillRect(0,0,w,h);
+      g.fillStyle="rgba(255,255,255,0.07)";for(let k=0;k<9;k++){g.beginPath();g.moveTo(k*44-40,h);g.lineTo(k*44+40,0);g.lineTo(k*44+58,0);g.lineTo(k*44-22,h);g.fill();}
+      g.strokeStyle=awayHex;g.lineWidth=5;g.beginPath();g.arc(w/2,82,46,0,Math.PI*2);g.stroke();g.fillStyle=awayHex;g.textAlign="center";g.textBaseline="middle";g.font="900 38px 'Barlow Condensed',Arial,sans-serif";g.fillText(sig.slice(0,3),w/2,84);
+      g.font="900 30px 'Barlow Condensed',Arial,sans-serif";g.fillText("UNA SQUADRA",w/2,160);g.font="700 20px 'Barlow Condensed',Arial,sans-serif";g.fillStyle="#ffffff";g.fillText("UN SOLO CUORE",w/2,192);})}));
+    q.position.set(-5.74,1.85,2.2);q.rotation.y=Math.PI/2;ag(q);}
+  /* la sacca dei palloni e i coni, accanto alla panca del fianco */
+  {const pt=tela(128,64,(g,w,h)=>{g.fillStyle="#f2f2ee";g.fillRect(0,0,w,h);g.fillStyle="#1d2026";for(let k=0;k<12;k++){const x=(k%6)*22+(k>5?11:0)+6,y=k>5?44:18;g.beginPath();for(let a=0;a<5;a++){const an=a*Math.PI*2/5;g.lineTo(x+Math.cos(an)*6,y+Math.sin(an)*6);}g.fill();}});
+    const mp=new T.MeshLambertMaterial({map:pt});[[0,0.11,0],[0.2,0.11,0.04],[0.09,0.11,0.19],[0.1,0.3,0.07],[-0.12,0.11,0.15]].forEach((q,k)=>{const s=new T.Mesh(new T.SphereGeometry(0.11,12,8),mp);s.position.set(-4.75+q[0],q[1],1.35+q[2]);s.rotation.set(k,k*1.7,0);ag(s);});
+    const rete=new T.Mesh(new T.CylinderGeometry(0.2,0.26,0.36,10,1,true),new T.MeshLambertMaterial({map:tela(64,64,g=>{g.clearRect(0,0,64,64);g.strokeStyle="#141414";g.lineWidth=2;for(let k=0;k<64;k+=8){g.beginPath();g.moveTo(k,0);g.lineTo(k+16,64);g.stroke();g.beginPath();g.moveTo(k+16,0);g.lineTo(k,64);g.stroke();}},4,2),transparent:true,alphaTest:0.4,side:T.DoubleSide}));
+    rete.position.set(-4.67,0.19,1.45);ag(rete);
+    const mCo=L(0xff7a1a),mCb=L(0xf2f2ee);for(let k=0;k<4;k++){cy(0.012,0.09,0.24,10,mCo,-4.1,0.12+k*0.045,2.3,null);}cy(0.1,0.1,0.02,10,mCo,-4.1,0.01,2.3,null);cy(0.03,0.055,0.04,10,mCb,-4.1,0.215+0.135,2.3,null);}
+  /* la seconda fila di plafoniere, verso la porta */
+  if(sf2){[-3.2,0,3.2].forEach(x=>{bx(1.72,0.03,0.34,L(0xd9dcdf),x,3.085,1.9);bx(1.6,0.02,0.24,B(0xfff6e6),x,3.068,1.9);});
+    [-2.0,2.0].forEach(x=>{const g=bx(0.6,0.02,0.6,L(0xb3b8bf),x,3.09,-2.2);});}
+  /* GEOMETRIE UNITE: i pezzi piccoli fermi (armadietti, panche corte, sacche, scarpini, cornici) Standard o Lambert a tinta unita diventano UNA
+     maglia Lambert coi colori nei vertici, le luci Basic UNA maglia, i palloni UNA. Le superfici grandi restano come sono. */
+  {scene.updateMatrixWorld(true);const tinta=[],luci=[],perMat=new Map();
+    scene.traverse(m=>{if(!m.isMesh||m.isSkinnedMesh||m.isInstancedMesh||Array.isArray(m.material)||m.material.transparent||m.material.vertexColors||m.material.alphaTest>0)return;
+      if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();const sc=m.getWorldScale(new T.Vector3());if(m.geometry.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z)>2.6)return;
+      const mt=m.material;if(mt.isMeshBasicMaterial){if(!mt.map)luci.push(m);return;}
+      if(!(mt.isMeshStandardMaterial||mt.isMeshLambertMaterial))return;if(mt.emissive&&mt.emissive.getHex()!==0)return;
+      if(mt.map){if(!perMat.has(mt))perMat.set(mt,[]);perMat.get(mt).push(m);}else tinta.push(m);});
+    const fondi=(Li,colori)=>{const P=[],N=[],U=[],C=[],c=new T.Color();Li.forEach(m=>{const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();g.applyMatrix4(m.matrixWorld);if(colori)c.copy(m.material.color);
+        const p=g.attributes.position,nn=g.attributes.normal,uv=g.attributes.uv;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(nn.getX(i),nn.getY(i),nn.getZ(i));if(colori)C.push(c.r,c.g,c.b);else U.push(uv?uv.getX(i):0,uv?uv.getY(i):0);}g.dispose();
+        if(m.parent)m.parent.remove(m);W.unite++;});
+      const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));if(colori)G.setAttribute('color',new T.Float32BufferAttribute(C,3));else G.setAttribute('uv',new T.Float32BufferAttribute(U,2));return G;};
+    if(tinta.length>1){const m=new T.Mesh(fondi(tinta,true),new T.MeshLambertMaterial({vertexColors:true}));m.userData.s1177=1;scene.add(m);W.chiamateUnite++;}
+    if(luci.length>1){const m=new T.Mesh(fondi(luci,true),new T.MeshBasicMaterial({vertexColors:true}));m.userData.s1177=1;scene.add(m);W.chiamateUnite++;}
+    perMat.forEach((Li,mat)=>{if(Li.length<2)return;const n=mat.isMeshLambertMaterial?mat:new T.MeshLambertMaterial({color:mat.color.clone(),map:mat.map});const m=new T.Mesh(fondi(Li,false),n);m.userData.s1177=1;scene.add(m);W.chiamateUnite++;});}
+  try{window.__CPM_SPOG1177=W;}catch(_e){}
+  return W;}
 function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[],mister=null,tipo="derby",onFine=null,dopo=null,festa=null,cap854=null,fascia=null}){
   const ref=React.useRef(null);const [beat,setBeat]=React.useState(0);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;
   const [scelta,setScelta]=React.useState(null);const sceltaRef=React.useRef(null);const D=(fascia&&fascia.f434&&_g434s())?fascia:_g879()?dopo:null;/* [PO-434] la fascia usa lo scheletro della scena 879 *//* [giro 879] la scena dopo la sconfitta pesante */const F=(!D&&_g882())?festa:null;const fotoRef=React.useRef(null);const [foto882,setFoto882]=React.useState(null);/* [giro 882] la festa dopo la vittoria in coppa o nel derby */
@@ -63407,11 +63501,11 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"));const t=new T.CanvasTexture(c);t.anisotropy=4;return t;};
     /* ── la stanza: pavimento a piastrelle, pareti, soffitto con le plafoniere ── */
     {const tp=tela(256,256,g=>{g.fillStyle="#3b4250";g.fillRect(0,0,256,256);for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.fillStyle=((i+j)%2)?"#454d5c":"#3f4655";g.fillRect(i*64+1,j*64+1,62,62);}});tp.wrapS=tp.wrapT=T.RepeatWrapping;tp.repeat.set(6,4);
-      const pav=new T.Mesh(new T.PlaneGeometry(12,8),new T.MeshStandardMaterial({map:tp,roughness:0.55,metalness:0.05}));pav.rotation.x=-Math.PI/2;scene.add(pav);
+      const pav=new T.Mesh(new T.PlaneGeometry(12,8),new T.MeshStandardMaterial({map:tp,roughness:0.55,metalness:0.05}));pav.rotation.x=-Math.PI/2;scene.add(pav);scene.userData._pav1177=pav;
       const mP=new T.MeshStandardMaterial({color:0x9aa2ae,roughness:0.9}),mS=new T.MeshStandardMaterial({color:0x4a515c,roughness:0.9});
       const muro=(w,h,x,z,ry,m)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),m||mP);o.position.set(x,h/2,z);o.rotation.y=ry;scene.add(o);return o;};
       muro(12,3.1,0,-3.3,0);muro(8,3.1,-5.8,0,Math.PI/2);muro(8,3.1,5.8,0,-Math.PI/2);muro(12,3.1,0,3.6,Math.PI);
-      const fascia=new T.Mesh(new T.BoxGeometry(12,0.5,0.04),new T.MeshStandardMaterial({color:new T.Color(homeHex),roughness:0.7}));fascia.position.set(0,2.75,-3.27);scene.add(fascia);/* la fascia del colore del club sopra gli armadietti */
+      const fascia=new T.Mesh(new T.BoxGeometry(12,0.5,0.04),new T.MeshStandardMaterial({color:new T.Color(homeHex),roughness:0.7}));fascia.position.set(0,2.75,-3.27);scene.add(fascia);scene.userData._fascia1177=fascia;/* la fascia del colore del club sopra gli armadietti */
       /* [scene fuori partita · pezzo SF2, Antonio 21/12 «credibilita' delle scene 3D»] IL SOFFITTO. Era un piano grigio scuro (0x4a515c) che le
          plafoniere, appese 25 cm sotto, non illuminavano: in foto un vuoto nero con una tavola chiara sospesa (la plafoniera). Ora controsoffitto a
          pannelli da 60 cm, chiaro, con un minimo di luce propria (lo illuminerebbe la luce rimbalzata dal pavimento, che qui non c'e') e plafoniere
@@ -63468,6 +63562,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     /* ombre morbide sotto i corpi (niente shadow map) */
     const shT=tela(64,64,g=>{const s=g.createRadialGradient(32,32,4,32,32,30);s.addColorStop(0,'rgba(0,0,0,0.5)');s.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=s;g.fillRect(0,0,64,64);});
     const ombra=(x,z)=>{const m=new T.Mesh(new T.PlaneGeometry(0.9,0.7),new T.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,0.012,z);scene.add(m);return m;};
+    if(_g1177()){try{_spogliatoio1177({T,scene,homeHex,awayHex,club,posti,SEDE,sf2:_gSF2(),R});}catch(_e){try{console.warn('spogliatoio1177',_e);}catch(_e2){}}}
     /* ── i corpi ── */
     const uomini=[];let clipDi=()=>null;const S={};
     const ce431=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};
