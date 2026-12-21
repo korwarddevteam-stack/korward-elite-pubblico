@@ -1,10 +1,10 @@
 {
- "versione": "7.999.449",
- "precedente": "7.999.448",
- "quando": "2026-12-21T04:30:00Z",
+ "versione": "7.999.450",
+ "precedente": "7.999.449",
+ "quando": "2026-12-21T05:10:00Z",
  "tag": null,
  "modo": "manuale-PO",
  "corsa_treno": "nessuna (rilascio a mano)",
- "nota": "Giri 1082-1089, 1110-1117: spalti, serata, pullman, aereo europeo, guardiani riparati.",
- "data": "2026-12-21T04:30:00Z"
+ "nota": "Giri 1070-1076, 1100, 1117b, 1120: velocita, aereo, pre-partita Nazionale.",
+ "data": "2026-12-21T05:10:00Z"
 }
