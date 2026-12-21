@@ -8831,6 +8831,7 @@ function _bimboCotto1095(av,stato){try{const U=av.userData.testa470;if(!U||!U.pr
    uscivano dal quadro a fine carrellata. La camera resta sulla sua retta (dal punto guardato verso la sua posizione) e si allontana
    SOLO quanto serve perche' ogni corpo (raggio 0,4 m) stia dentro il 92 % della larghezza; su schermo largo non cambia nulla. */
 const LETTO1095=-0.95;
+const CIMA1095=1.758/1.561;/* [giro 1095] cima della testa / osso head del corpo CGTrader (misurati sul modello lod1): vedi l'eroe degli impegni */
 function _inquadra1095(P,camA,camB,g,asp,fov){try{const th=Math.tan(Math.atan(Math.tan((fov||40)/2*Math.PI/180)*(asp||0.5)))*0.94;const out={};
   [[camB,1],[camA,0]].forEach(([c,k])=>{const ux0=c[0]-g[0],uz0=c[2]-g[2],uy0=c[1]-g[1],D0=Math.hypot(ux0,uz0);if(D0<0.1)return;const ux=ux0/D0,uz=uz0/D0,rx=uz,rz=-ux;
     let D=D0;for(const p of P){const dx=p[0]-g[0],dz=p[1]-g[2];const lat=Math.abs(dx*rx+dz*rz),dep=dx*ux+dz*uz;D=Math.max(D,(lat+0.32)/th+dep);}
@@ -8975,7 +8976,11 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       const metti=(av,x,z,ry,clip,vel,t)=>{av.position.set(x,0,z);av.rotation.y=ry||0;scene.add(av);const u={av,mx:new T.AnimationMixer(av),om:ombra(x,z,1)};suona(u,clip,vel,t);uomini.push(u);return u;};
       /* l'eroe: statura dalla figurina dell'avatar (giro 431), pelle e capelli dalla figurina del suo nome (giro 240) */
       const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};
-      const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:Math.min(1.95,ce.height||1.86)});
+      /* [giro 1095 · PO-1325] corpoCG23 misura la statura fra le OSSA (ik_foot_root a 0 · osso head a 1,561 sul modello), ma la cima della testa
+         sta a 1,758: ogni corpo esce 1,126 volte la statura dichiarata (eroe da 1,86 misurato 2,06 m sui vertici, bambini accanto alti come
+         a meta' della sua statura). Qui l'eroe torna alla sua statura vera e i bambini crescono di 1,08 (dopo SCALE1234: 1,15-1,27 m).
+         Rosso __CPM_NO_G1095. */
+      const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:Math.min(1.95,ce.height||1.86)/(_g1095()?CIMA1095:1)});
       if(av){try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined);}catch(_e){}
         try{if(K&&K._vesti573&&(tipo==="ospedale"||tipo==="beneficenza"))K._vesti573(av,(tipo==="beneficenza"&&typeof window!=='undefined'&&window.__CPM_NO_GV863)?'giacca':'tuta',kitCasa);}catch(_e){}/* [vestito eroe 14/12] sul palco della fondazione niente abito: la giacca del pacchetto (la stessa del mister, «terribile», sostituita dalla tuta il 09/12) diventa la tuta di rappresentanza del club, come in ospedale. Rosso __CPM_NO_GV863 */
         stato.abito=(av.userData&&av.userData.abito573&&av.userData.abito573.abito)||'kit';stato.calzoncini=calzoncini863(av,stato.abito==='tuta');
@@ -8996,7 +9001,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       const clipB=['rohr-standing-clapping','rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-standing-clapping'];
       const _b1234=_g1234();const _osp1234=_b1234&&tipo==="ospedale";stato.bimbi1234=[];
       for(let i=0;i<NB;i++){const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('impegno863/'+tipo+'/'+seme+'/'+i)):null;if(ap&&_b1234)ap.bald=false;/* un bambino non e' calvo */
-        const altB=_b1234?(1.08+R(60+i)*0.2):(1.18+R(60+i)*0.22);
+        const altB=(_b1234?(1.08+R(60+i)*0.2):(1.18+R(60+i)*0.22))*(_g1095()?1.08:1);
         const kitB=_osp1234?Object.assign({},kitCasa,PIGIAMI1234[(seme+i)%PIGIAMI1234.length],_g1095()?{lisce1095:true}:{}):kitCasa;/* in reparto: la maglia del club (il regalo) sopra il pigiama, ciabatte */
         const b=corpoCG23(pkg,{shirt:kitB.shirt,shorts:kitB.shorts,socks:kitB.socks,shoes:kitB.shoes,altezza:altB});if(!b)continue;
         try{if(K)K._applyHyperKit(b,kitB,null,undefined);}catch(_e){}

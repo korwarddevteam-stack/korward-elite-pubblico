@@ -5,6 +5,7 @@
    B ogni bambino ha la testa cotta E rimodellata da bambino (stato.cotti1095, _bimboCotto1095)
    C a meta' e a fine carrellata (fase FISSATA su stato.t0, lezione 1043) teste e piedi di tutti i corpi stanno nel quadro
    D i bambini guardano verso la camera (scarto <= 110 gradi; prima: di spalle)
+   E l'eroe ha la sua statura vera (<= 1,98 m sui vertici; prima 2,06) e i bambini in piedi sono almeno 0,58 di lui
    Rosso: CPM_ROSSO=1 (window.__CPM_NO_G1095 = scena di prima) deve uscire rosso. Uscita 0 solo se il braccio chiesto da' l'esito atteso. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = process.env.CPM_ROSSO === '1';
@@ -16,7 +17,7 @@ const SAVE = { phase: 'career', player: { name: 'Marco Ferrante', nation: 'Itali
   club: { id: 'juve', n: 'Torino Athletic', a: 'TAT', p: 95, c: '#f5f5f5', c2: '#0f0f0f', nat: '🇮🇹', lg: 'Lega A' },
   stats: { 'velocità': 78, tecnica: 77, fisico: 76, 'mentalità': 78, tiro: 80, passaggio: 77, dribbling: 79, posizionamento: 78 },
   form: 75, morale: 60, fatigue: 20, contract: { duration: 3, wage: 20000, expiresAtSeason: 9 } } };
-const W = Object.assign({ __CPM_GLB: true, __CPM_IMPEGNI863: 1, __CPM_TIENI1095: 1 }, ROSSO ? { __CPM_NO_G1095: true } : {});
+const W = Object.assign({ __CPM_GLB: true, __CPM_IMPEGNI863: 1, __CPM_TIENI1095: 1, __CPM_G1234W: 1 }, ROSSO ? { __CPM_NO_G1095: true } : {});
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const esiti = [];
 await Promise.all(CASI.map(async ([id, tipo, nb]) => {
@@ -54,6 +55,10 @@ await Promise.all(CASI.map(async ([id, tipo, nb]) => {
         if (mx > 110) ko('D', `bambino di spalle: scarti ${JSON.stringify(s)}`); else ok('D', `scarti ${JSON.stringify(s)}`);
       }
     }
+    /* E statura vera (vertici, testimone prop1234): eroe entro 1,98 m e bambini almeno 0,58 di lui (prima 2,06 m e 0,52-0,57) */
+    const P = await page.evaluate(() => window.__CPM_IMP863.prop1234 || []); const pe = P.find(x => !x.bimbo), pk = P.filter(x => x.bimbo && !/sitting/.test(x.clip || ''));
+    if (!pe || !pk.length) ko('E', 'stature non misurate'); else { const r = Math.min(...pk.map(x => x.statura)) / pe.statura;
+      if (pe.statura > 1.98 || r < 0.58) ko('E', `eroe ${pe.statura} m, bambino piu' basso ${(r * 100).toFixed(0)}% dell'eroe`); else ok('E', `eroe ${pe.statura} m, bambini >= ${(r * 100).toFixed(0)}%`); }
     if (err.length) ko('errori', JSON.stringify(err));
   } catch (e) { ko('sonda', String(e.message).slice(0, 200)); }
   await ctx.close();

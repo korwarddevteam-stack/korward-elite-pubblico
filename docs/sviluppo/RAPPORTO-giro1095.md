@@ -19,7 +19,11 @@ Richiesta di Antonio (20/12 23:05): «Le scene con i bambini devono essere credi
 - `bambini-294` verde con rosso visibile; `bambini-236` club e nazionale verdi (il braccio rosso nazionale non è finito nei 10 minuti); `test:logic` e `save-compat` 15/15 verdi.
 - Foto prima/dopo: project-files `giri/giro1095/`.
 
+## Seconda parte (21/12)
+4. **Statura vera** (src/16 `CIMA1095`): `corpoCG23` misura la statura fra le ossa (da `ik_foot_root` a 0 all'osso `head` a 1,561 sul modello), ma la cima della testa sta a 1,758 (letto dal GLB lod1): ogni corpo esce 1,126 volte la statura dichiarata. Negli impegni l'eroe passa da 2,06 a 1,83 m (vertici) e i bambini in piedi da 1,07-1,18 a 1,16-1,27 m: da 52-57% a 63-69% dell'eroe. Guardiano bimbi-1095 E (rosso: 2,064 m, 52%).
+5. **Calze del pigiama lisce** (src/12 `_socksTex061` con `liscio`): le righine oro del calzettone prendono il colore della calza.
+
+**Voce nuova (fuori da questo giro):** la stessa misura fra le ossa vale per TUTTI i 19 corpi `corpoCG23` (partita, cerimonie, spogliatoio, ufficio...): tutti gli adulti sono circa 12,6% più alti del dichiarato (un 1,86 diventa 2,09). Correggerla in `corpoCG23` cambia le quote di contatto aereo, inquadrature e oggetti di tutte le scene: va un giro a sé con misura per scena.
+
 ## Fuori
-- Statura dell'eroe misurata 2,06 m sui vertici (capelli compresi?): non indagata.
-- Calzettoni del pigiama: righe ancora appena visibili da vicino.
 - Mascotte all'ingresso: il guadagno si vede poco a quella distanza.
