@@ -11,3 +11,9 @@
 - Registratore DENTRO la pagina, un campione per fotogramma disegnato (come walkout-fermi-197 al giro 331 e ingresso-285): il testimone
   `__CPM_VOLA366` letto nel ciclo di disegno e accumulato in un array, la sonda lo svuota. Soglie (6 · 3) invariate.
 - Costo: il testimone legge i vertici dei piedi a ogni chiamata; va misurato che non rallenti la scena. Lavoro da Opus, ~1 giro.
+
+## Prova fatta dopo (non tenuta)
+- Il passo di scena alterno del giro 503 (`__CPM_DTALT503`, 1/60 e 0,1), aggiunto alla sonda e provato con CPU ×3: le scelte non
+  giudicate scendono da 3-4 a una sola («scarico»: 2 fotogrammi della corsa su 3). Aiuta ma non basta: la corsa dello scarico dura
+  meno di 0,15 s di scena. Modifica tolta. La strada resta il registratore per fotogramma, con il passo alterno per renderlo uguale
+  su ogni macchina.
