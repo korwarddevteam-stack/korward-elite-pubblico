@@ -210,6 +210,14 @@ cartellino (verde) e fallo-1022 (verde). Foto `giro-hl2112/arbitro-prima-dopo.jp
 - **Controlli vicini**: `intercetto-291` verde 10 su 10 avanti in 5 famiglie (rosso 10 su 10 sbagliata). Corretto anche un rosso introdotto dal pezzo 8: il fallo tattico riuscito (gi131) e' un fallo e l'eroe non porta il pallone, la sonda ora lo conta come «non portata». `fine-arco-711` verde col suo rosso.
 - Foto `giro-hl2112/ripartenza-prima-dopo.jpg` (prima: eroe solo sul bordo del quadro verso l'area · dopo: si ferma col pallone e gli avversari lo chiudono).
 
+## Censimento dopo il pezzo 13 (nessun difetto nuovo da correggere)
+
+- Tiro largo forzato (gi50, gi55, gi61, tramonto): il portiere si tuffa e si rialza, il pallone esce sul fondo.
+- Rimesse vicino al tunnel (gi83, gi149, giorno): guardalinee sulla linea, battitore davanti ai cartelloni.
+- Prato e linee a 412 px (giorno e notte): righe nette, lunetta e area corrette, nessuna macchia.
+- Angoli dello stadio del provino: gli angoli sono aperti fra le tribune e dietro si vede un volume grigio pieno. Non l'ho toccato: lo stadio ha i suoi guardiani (stadi-064, stadi-071) e servirebbe una scelta di stile.
+- Esultanze in trasferta: le sorveglia gia' `esultanza-420` (corsa verso i propri tifosi, in casa e fuori).
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
