@@ -1,6 +1,4 @@
-> Numero assegnato dal treno: giro 1141, PO-1367 (nel ramo provvisorio 1140, PO-1366: il 1140 è la rete del centro sportivo).
-
-# Giro 1140 (PO-1366) · scene-spogliatoio rosso sul runner: strumento
+# Giro 1141 (PO-1367) · scene-spogliatoio rosso sul runner: strumento
 
 Fonte: rosso del treno del giro 1133 (corsa 50747062372, parte 01, job 156595468066).
 Unico ✗ del braccio verde: `SELFIE ... pov 2`. Il guardiano chiedeva `pov >= 3`, cioè almeno 3
