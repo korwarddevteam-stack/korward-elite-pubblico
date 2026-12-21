@@ -225,6 +225,7 @@
     "vita-variety": "node vita-variety-test.mjs",
     "vita-flow": "node vita-flow-test.mjs",
     "paese-395": "node paese-395-test.mjs",
+    "raro-436": "node raro-436-test.mjs",
     "attendance-sim": "node attendance-sim.mjs",
     "club-evolution-sim": "node club-evolution-sim.mjs",
     "kit-pattern-shot": "node kit-pattern-shot.mjs",
