@@ -1851,6 +1851,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     return t;
   }catch(_e){return null;}})();
   const frontRows=[];
+  const _tst2112=[];/* [giro hl2112 N] profili delle tribune per le testate */
   const addStand=(cx,cz,rotY,standW,standD,standH,crowdObj,frontFill,isHome,isAway,opts)=>{
     opts=opts||{};const _nt=opts.tiers||2,_roofOn=opts.roofOn!==false;// anelli variabili + tetto per-settore (S2)
     const g=new THREE.Group();
@@ -2037,6 +2038,14 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       frontRows.push(front);
     }
     g.position.set(cx,0,cz);g.rotation.y=rotY;
+    /* [giro hl2112 N] profilo della tribuna per le TESTATE (muri di fianco): costruite piu' sotto, dopo gli angoli (_testate2112) */
+    if(!_bank46){const D=standD,H=standH,P=[[-(D/2+1.5),0],[-(D/2+1.5),3],[-D/2+0.6,3]],E=[];
+      if(_nt===1){P.push([D*0.40,H+0.6],[D*0.44,H+0.8],[D*0.49,H+0.8]);E.push([-D/2+0.6,3,D*0.40,H+0.6]);}
+      else{P.push([-D*0.10,H*0.62],[-D*0.02,H*0.68],[D*0.32,H+1.4]);E.push([-D/2+0.6,3,-D*0.10,H*0.62],[-D*0.02,H*0.68,D*0.32,H+1.4]);
+        if(_nt>=3){P.push([D*0.34,H+1.6],[D*0.52,H*1.34+2.2],[D*0.55,H*1.34+2.2]);E.push([D*0.34,H+1.6,D*0.52,H*1.34+2.2]);}
+        else P.push([D*0.49,H+1.4]);}
+      const zb=P[P.length-1][0];P.push([zb,3],[D/2+1.5,3],[D/2+1.5,0]);
+      _tst2112.push({g,W:standW,P,E,k:[standW,D,H,_nt].map(v=>+(+v).toFixed(2)).join('|')});}
     g.userData.dim127={W:standW,D:standD,H:standH};/* [giro 127 PO-329] volume della tribuna per il testimone __CPM_G127 */
     scene.add(g);return {mats:[mLow,mUp],front,g};
   };
@@ -2079,8 +2088,9 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _ang2112n={pieni:0,aperti:0,scale:0,vomitori:0,parapetti:0,schermi:0,tribunette:0,muri:0,cancelli:0,front:[]};
   let _sh2112=null;const _gr2112=[];
   const _fondi2112=()=>{try{const lotti=new Map();
-    _gr2112.forEach(g=>{g.updateMatrixWorld(true);const via=[];g.traverse(o=>{if(o.isMesh&&o.userData.b2112)via.push(o);});
-      via.forEach(o=>{const k=o.geometry.uuid+'|'+o.material.uuid;let L=lotti.get(k);if(!L){L={geo:o.geometry,mat:o.material,m:[]};lotti.set(k,L);}L.m.push(o.matrixWorld.clone());o.parent.remove(o);});});
+    /* matrici RELATIVE al contenitore dello stadio (gruppo-radice che gira alla ripresa, 7.732), mai di mondo */
+    _gr2112.forEach(g=>{g.updateMatrix();const via=g.children.filter(o=>o.isMesh&&o.userData.b2112);
+      via.forEach(o=>{o.updateMatrix();const k=o.geometry.uuid+'|'+o.material.uuid;let L=lotti.get(k);if(!L){L={geo:o.geometry,mat:o.material,m:[]};lotti.set(k,L);}L.m.push(g.matrix.clone().multiply(o.matrix));g.remove(o);});});
     lotti.forEach(L=>{const im=new THREE.InstancedMesh(L.geo,L.mat,L.m.length);L.m.forEach((m,i)=>im.setMatrixAt(i,m));im.frustumCulled=false;im.userData.angolo2112="lotto";scene.add(im);});
     _ang2112n.lotti=lotti.size;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_ANGOLI2112_ERR='fondi: '+String(_e&&_e.message||_e);}catch(_e2){}}};
   const _shared2112=()=>{if(_sh2112)return _sh2112;
@@ -2191,7 +2201,20 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     if(_G2112M)_dett2112(x,z,ry,cH,true);
   });
   if(!hasCorners&&_G2112M)[[-sideX,-endZ,Math.PI/4],[sideX,-endZ,-Math.PI/4],[-sideX,endZ,3*Math.PI/4],[sideX,endZ,-3*Math.PI/4]].forEach(([x,z,ry],ci)=>_dett2112(x,z,ry,0,false,ci));
-  if(_G2112M)_fondi2112();try{if(typeof window!=='undefined')window.__CPM_ANGOLI2112=_ang2112n;}catch(_e){}
+  /* [giro hl2112 N — coordinatore 21/12 «poi tribune, tetto, cartelloni e panchine visti dagli highlights»] TESTATE DELLE TRIBUNE.
+     MISURATO (galleria e partite vere a 412 px, giorno e notte): le gradinate erano piani appesi senza fianchi; dove una tribuna
+     finisce (angoli aperti, varchi, inquadrature di sbieco del cross) si vedeva il taglio della gradinata e sotto il vuoto, o il
+     rovescio dei gradoni. Ora ogni tribuna ha i due muri di testata col profilo vero degli anelli, una copertina di cemento e il
+     corrimano lungo il bordo inclinato. Un profilo per forma di tribuna, istanze fuse come gli angoli. Rosso __CPM_NO_G2112N. */
+  const _G2112N=!(typeof window!=='undefined'&&window.__CPM_NO_G2112N);
+  if(_G2112N){try{const S=_shared2112();const cheekM=new THREE.MeshLambertMaterial({color:cM.color,side:THREE.DoubleSide});const geos={};
+    _tst2112.forEach(r=>{let geo=geos[r.k];if(!geo){const sh=new THREE.Shape();r.P.forEach(([z,y],i)=>i?sh.lineTo(z,y):sh.moveTo(z,y));geo=geos[r.k]=new THREE.ShapeGeometry(sh);}
+      [-1,1].forEach(sd=>{const c=_pz2112(r.g,geo,cheekM);c.rotation.y=-Math.PI/2;c.position.set(sd*(r.W/2+0.03),0,0);
+        r.E.forEach(([z0,y0,z1,y1])=>{const L=Math.hypot(z1-z0,y1-y0),a=Math.atan2(y1-y0,z1-z0);
+          const cp=_box2112(r.g,stM,0.55,0.32,L,sd*(r.W/2+0.03),(y0+y1)/2+0.12,(z0+z1)/2);cp.rotation.x=-a;
+          const rl=_box2112(r.g,S.railM,0.1,0.1,L,sd*(r.W/2+0.03),(y0+y1)/2+1.05,(z0+z1)/2);rl.rotation.x=-a;});});
+      _gr2112.push(r.g);_ang2112n.testate=(_ang2112n.testate|0)+2;});}catch(_e){try{if(typeof window!=='undefined')window.__CPM_ANGOLI2112_ERR='testate: '+String(_e&&_e.message||_e);}catch(_e2){}}}
+  if(_G2112M||_G2112N)_fondi2112();try{if(typeof window!=='undefined')window.__CPM_ANGOLI2112=_ang2112n;}catch(_e){}
 
   /* [giro 46 PO-071 fase 3] CORONAMENTO CONTINUO (catino) / CORONA LED con copertura anulare (arena): un anello che lega le
      quattro sommita' passando sopra gli angoli — la firma che separa queste due tipologie da tutte le altre. Otto segmenti in
