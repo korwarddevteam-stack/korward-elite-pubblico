@@ -88,3 +88,12 @@ indipendenti).
 - **Guardiano** `npm run riquadro-parata-2112` (otto scene di presa-2112, testimone letto dove nasce): verde 8 righe comode, 0 riquadri enfatici; rosso `__CPM_NO_G2112D` 4 riquadri enfatici su 8. In MAPPA nella riga src/05|src/09.
 - **Foto** `giro-hl2112/riquadro-parata-prima-dopo.jpg` (412 px, gi62 a1: prima «Grande parata del portiere», dopo «Tiro centrale, la prende lui»).
 - **Cuciture chiare sulle maglie:** a 412 px, notte, esultanza, con e senza i pezzi di pelle nascosti, non si vede nessun puntino: lasciato (i puntini visti prima erano in primi piani ingranditi).
+
+## Pezzo 5 — il rigore parato «comodo» è una presa
+
+- **Difetto (gi58, «Tiro centrale — parata facile» / «Tiro debole, para comodo», portiere sulla linea):** il pallone arrivava al portiere e tornava indietro di 9-10 u, fin quasi al dischetto, dove un difensore lo spazzava. La presa del pezzo 3 valeva solo per `t==="shot"`.
+- **Correzione:** src/12, la presa del pezzo 3 vale anche per `t==="penalty"` (rosso proprio `__CPM_NO_G2112E`, oltre a `__CPM_NO_G2112C` che spegne tutta la presa). Punizione ancora esclusa.
+- **Guardiano** `presa-2112` esteso con due rigori comodi (gi58 a2 e a1, con `__CPM_PRESENT` perché sul banco, a teatro spento, il portiere del rigore arriva in viaggio dalla scena prima e sta a x 42 invece che sulla linea): verde 10/10 in mano con le due mani, rosso 10/10 a più di 2 u (rigori a 9,5-9,9 u).
+- **Controlli vicini:** `rigore-69` (rosso a x 95 contro la soglia < 95) e `gesto-177` (rosso non visto su gi5) sono rossi **anche sulla base senza la modifica**: già così, non per questo pezzo.
+- **Foto** `giro-hl2112/rigore-presa-prima-dopo.jpg` (412 px).
+- **Nota di metodo:** `misura-367` accetta ora più bandiere separate da virgola (`bandiera: '__CPM_PRESENT,__CPM_NO_G2112E'`).
