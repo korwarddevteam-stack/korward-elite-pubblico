@@ -127,3 +127,18 @@ PRIMA). Ora:
 ## Censimento Nazionale (nessun difetto nuovo)
 
 - Sonda `misura-credibili.mjs` con `CPM_NAZ=1` (amichevole Spagna-Francia, notte, esiti riusciti, seme 77, 4 highlight: uno-due, contrasto, lancio smarcante, testa murata): maglie distinte, stadio e tifo della Nazionale, nessuna scena incoerente a 412 px. Foglio `giro-hl2112/nazionale-notte.jpg` (il «77 77» sull'eroe è il nome della sonda, non del gioco).
+
+## Candidato scartato — portiere steso oltre il palo sul tiro largo
+
+Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra
+e atterra appena fuori dal palo, poi si rialza. È la «parata mancata convincente» voluta (5.47.10), non un salto. Sul banco
+(misura-367 con teatro acceso, sei tiri fuori) il portiere non scavalca mai il punto d'uscita del pallone. Nessuna correzione.
+Rivisto anche il foglio del tramonto con esiti falliti (seme 31): primo piano del portiere sulla presa ai piedi e rinvio lungo,
+nessun difetto nuovo.
+
+## Stato del giro
+
+Sei pezzi sul ramo `claude/project-thread-gyn9z4` (bdcc1a3, 399ee11, ad4b066, 81d3568, fae8fec, 6e62739), ognuno col suo guardiano
+verde + rosso (abbraccio-2112, testo-fuori-2112, presa-2112, riquadro-parata-2112, rimessa-2112) e la sua riga nella MAPPA.
+Pronto per il treno.
+
