@@ -66116,6 +66116,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
           </div>
         ))}
       </div>
+      <BottoneLeggende382 style={{marginBottom:_sb(9)}}/>{/* [giro 1138 · PO-382] */}
       {!hasAny&&_g401()&&<Card data-cpm="home401-come" style={{marginBottom:_sb(9),padding:"10px 14px",...(_homeStadio()?{borderTop:"2px solid "+TINTE.oro+"99",background:"linear-gradient(180deg,#1f2330 0%,"+TINTE.sup+" 60%)"}:{})}}>{/* [giro 401 · PO-672] cosa si fa nel gioco, in tre passi: gli stessi che il giocatore ritrova numerati su creazione, provini e offerte */}
         <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:1.5,textTransform:"uppercase",fontWeight:FW.bold,marginBottom:SP.sm}}>Come si inizia</div>
         <ol style={{margin:0,padding:0,listStyle:"none",display:"flex",flexDirection:"column",gap:SP.sm}}>
@@ -67087,9 +67088,78 @@ function stagioniLettera155(p){return _g155("B11")?Math.max(1,((p&&p.season)||1)
 function presenzeLettera159(p){const tot=(p&&(p.totalMatches||p.matches))||0;if(_g159("B11"))return{pro:tot,primavera:0,testo:tot+" presenze"};
   let pro=tot;try{pro=proCareerOf(p).matches;}catch(_e){}const pr=Math.max(0,tot-pro);
   return{pro:pro,primavera:pr,testo:pro+" presenze"+(pr>0?" (Primavera: "+pr+" presenze)":"")};}
+/* [giro 1138 · PO-382, «Sì, falla» di Antonio 21/12 09:07] «LE TUE LEGGENDE»: albo delle carriere concluse, con nome, club, trofei, gol e figurina dell'addio,
+   da confrontare a due a due. Vive FUORI dal salvataggio (chiave cpm-leggende, nessun SAVE bump): una carriera si iscrive quando si apre la schermata dell'addio
+   (anche rivivendo il finale da un salvataggio gia' ritirato), una volta sola per carriera (id nome|stagione|gol). Si apre dalla Home e dall'Almanacco.
+   Rosso __CPM_NO_G382 = nessuna iscrizione. Guardiano leggende-382. */
+const LEGG382_KEY="cpm-leggende";
+function leggendeLeggi382(){try{const a=JSON.parse(safeLS.get(LEGG382_KEY)||"[]");return Array.isArray(a)?a.filter(x=>x&&x.id):[];}catch(_e){return[];}}
+function leggendaDa382(p,score){const h=p.history||[];const tr=p.trophies||[];const gr=getLegacyGrade(score);
+  const gol=p.totalGoals||p.goals||0;
+  return{id:(p.name||"?")+"|"+(p.season||1)+"|"+gol,nome:p.name||"Giocatore",nat:p.nation||"",club:(p.club&&(p.club.n||p.club.name))||"",clubs:[...new Set(h.map(x=>x&&x.club).filter(Boolean))].slice(0,8),
+    stagioni:stagioniLettera155(p),gol,assist:p.totalAssists||0,presenze:p.totalMatches||p.matches||0,trofei:tr.length,ovr:h.reduce((m,x)=>Math.max(m,(x&&x.ovr)||0),p.ovr||0),
+    punti:score,grado:gr.label,gradoE:gr.e,eta:p.age||0};}
+function leggendaRegistra382(p,score){if(typeof window!=="undefined"&&window.__CPM_NO_G382)return;try{const r=leggendaDa382(p,score);const a=leggendeLeggi382().filter(x=>x.id!==r.id);a.push(r);safeLS.set(LEGG382_KEY,JSON.stringify(a.slice(-40)));}catch(_e){}}
+function LeggendeCorpo382({lista}){const[sel,setSel]=useState([]);const ord=[...lista].sort((a,b)=>(b.punti||0)-(a.punti||0));
+  const tocca=id=>setSel(s=>s.includes(id)?s.filter(x=>x!==id):[...s.slice(-1),id]);
+  const A=ord.find(x=>x.id===sel[0]),B=ord.find(x=>x.id===sel[1]);
+  const righe=[["Gol","gol"],["Assist","assist"],["Presenze","presenze"],["Trofei","trofei"],["Stagioni","stagioni"],["OVR massimo","ovr"],["Eredità","punti"]];
+  return(<div data-cpm="leggende-382-corpo">
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{ord.length} carrier{ord.length===1?"a conclusa":"e concluse"}. Tocca due leggende per confrontarle.</div>
+    {ord.map(x=>(<div key={x.id} data-cpm="leggenda-382" data-sel={sel.includes(x.id)?"1":"0"} onClick={()=>tocca(x.id)} style={{display:"flex",gap:SP.md,alignItems:"center",padding:"9px 8px",borderRadius:RAD.sm,marginBottom:4,cursor:"pointer",border:"1px solid "+(sel.includes(x.id)?TH.goldText:TH.cardBorder)}}>
+      <Figurina tipo="giocatore" chiave={x.nome} larg={40}/>
+      <div style={{flex:1,minWidth:0}}>
+        <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.nome}</div>
+        <div style={{fontSize:FS.caption,color:TH.muted}}>{x.club} · {x.stagioni} stagioni · {x.gol} gol · {x.trofei} trofei</div>
+        <div style={{fontSize:FS.caption,color:TH.goldText}}>{x.gradoE} {x.grado}</div>
+      </div></div>))}
+    {A&&B&&<div data-cpm="leggende-382-confronto" style={{marginTop:SP.md,borderTop:"1px solid "+TH.cardBorder,paddingTop:SP.sm}}>
+      <div style={{display:"grid",gridTemplateColumns:"1fr auto 1fr",gap:6,fontSize:FS.caption,color:TH.muted,marginBottom:4,textAlign:"center"}}><b style={{color:TH.text}}>{A.nome}</b><span/><b style={{color:TH.text}}>{B.nome}</b></div>
+      {righe.map(([t,k])=>{const a=A[k]||0,b=B[k]||0;return(<div key={k} data-riga={k} style={{display:"grid",gridTemplateColumns:"1fr auto 1fr",gap:6,fontSize:FS.small,padding:"3px 0",textAlign:"center"}}>
+        <span style={{fontWeight:a>b?FW.black:FW.regular,color:a>b?TH.goldText:TH.text}}>{a}</span><span style={{color:TH.muted,fontSize:FS.caption}}>{t}</span><span style={{fontWeight:b>a?FW.black:FW.regular,color:b>a?TH.goldText:TH.text}}>{b}</span></div>);})}
+    </div>}
+  </div>);}
+function BottoneLeggende382({style}){const[ap,setAp]=useState(false);const lista=leggendeLeggi382();if(!lista.length)return null;
+  return(<><Btn data-cpm="leggende-382-apri" onClick={()=>setAp(true)} v="secondary" fw style={style}>🏛️ Le tue leggende ({lista.length})</Btn>
+    {ap&&<Modal z={9996} cpm="leggende-382" title="🏛️ Le tue leggende" onClose={()=>setAp(false)} footer={<Btn onClick={()=>setAp(false)} fw>Chiudi</Btn>}><LeggendeCorpo382 lista={lista}/></Modal>}</>);}
+/* [giro 1138 · PO-383, «Sì, falla» di Antonio 21/12 09:08] «BENTORNATO» e CARTOLINA DI FINE STAGIONE.
+   Bentornato: se riapri il gioco dopo almeno 2 giorni un riquadro ti ricorda dove eri (stagione, prossima partita, classifica). L'ultima visita sta in
+   localStorage `cpm-ultima-visita` (fuori dal salvataggio). Cartolina: alla chiusura di ogni stagione (effect su player.season, un solo punto per tutti i
+   percorsi di rollover) si scrive in player.cartoline383 (campo FACOLTATIVO, nessun SAVE bump, ultime 40) un riassunto con gol, assist, presenze, trofei,
+   momento migliore e compagni; resta nel Profilo. La «foto di squadra» e' lo stemma + i compagni noti: le immagini non entrano nel salvataggio.
+   Rosso __CPM_NO_G383 = niente Bentornato ne' cartoline. Guardiano bentornato-383. */
+const BENT383_KEY="cpm-ultima-visita";
+function bentornatoGiorni383(){try{const prev=+(safeLS.get(BENT383_KEY)||0);return prev>0?Math.floor((Date.now()-prev)/86400000):0;}catch(_e){return 0;}}
+function bentornatoSegna383(){try{safeLS.set(BENT383_KEY,String(Date.now()));}catch(_e){}}
+function BentornatoCorpo383({player,md,giorni}){const st=ordinaClassifica259(player.standings||[],null);const nome=player.club&&player.club.n;const pos=st.findIndex(t=>t&&(t.n===nome||t.name===nome||t.id===(player.club&&player.club.id)));const me=pos>=0?st[pos]:null;
+  return(<div data-cpm="bentornato-383-corpo" style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
+    <div style={{fontSize:FS.body,color:TH.text}}>Eri via da {giorni} giorni. Ti ricordi dove eravamo rimasti:</div>
+    <div style={{fontSize:FS.small,color:TH.muted}}>📍 Stagione {player.season||1} · settimana {player.week||1}/38 · {nome||"il tuo club"}</div>
+    <div data-cpm="bentornato-383-prossima" style={{fontSize:FS.small,color:TH.text}}>{md?("⚽ Prossima partita: "+(md.isHome?"in casa contro ":"in trasferta contro ")+(md.opponentName||"l'avversario")):"⚽ Questa settimana non c'è una partita da giocare."}</div>
+    <div data-cpm="bentornato-383-classifica" style={{fontSize:FS.small,color:TH.text}}>{me&&me.played>0?("📊 Classifica: "+(pos+1)+"° posto con "+(me.pts||0)+" punti"):"📊 Il campionato deve ancora cominciare."}</div>
+  </div>);}
+function cartolina383(p,s){const h=(p.history||[]).find(x=>x&&x.season===s);if(!h)return null;
+  const tr=(p.trophies||[]).filter(t=>t&&t.season===s).map(t=>t.league||t.type||"Trofeo");
+  const d=(p.diary||[]).filter(e=>e&&e.season===s&&(e.type==="milestone"||e.type==="story"||e.type==="award"));const m=d[d.length-1];
+  return{s,club:h.club||"",clubId:h.clubId||"",gol:h.goals||0,ast:h.assists||0,pres:h.matches||0,ovr:h.ovr||0,trofei:tr.slice(0,4),
+    momento:m?(m.headline||""):"",compagni:(p.teammates||[]).slice(0,4).map(t=>t&&(t.name||t.n)).filter(Boolean)};}
+function CardCartoline383({player}){const v=(player.cartoline383||[]);if(!v.length||(typeof window!=="undefined"&&window.__CPM_NO_G383))return null;
+  return(<Card data-cpm="cartoline-383" style={{padding:"12px 14px"}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:SP.sm}}>📮 Cartoline di fine stagione</div>
+    {v.slice().reverse().slice(0,6).map(c=>(<div key={c.s} data-cartolina={c.s} style={{padding:"9px 0",borderTop:"1px solid "+TH.cardBorder}}>
+      <div style={{display:"flex",gap:SP.md,alignItems:"center"}}>
+        <TeamBadge team={[...CLUBS,...U18_CLUBS,...U18_CLUBS_P2].find(x=>x.id===c.clubId||x.n===c.club)||{n:c.club,a:"",c:"#475569",c2:"#fff"}} size={30}/>
+        <div style={{flex:1,minWidth:0}}><div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>Stagione {c.s} · {c.club}</div>
+          <div style={{fontSize:FS.caption,color:TH.muted}}>{c.gol} gol · {c.ast} assist · {c.pres} presenze · OVR {c.ovr}</div></div></div>
+      {c.trofei.length>0&&<div style={{fontSize:FS.caption,color:TH.goldText,marginTop:3}}>🏆 {c.trofei.join(" · ")}</div>}
+      {c.momento&&<div style={{fontSize:FS.caption,color:TH.text,marginTop:3}}>⭐ {c.momento}</div>}
+      {c.compagni.length>0&&<div style={{fontSize:FS.caption,color:TH.muted,marginTop:3}}>📸 In squadra con {c.compagni.join(", ")}</div>}
+    </div>))}
+  </Card>);}
 function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
   const{player:p,legacyScore}=retData;
   const grade=getLegacyGrade(legacyScore);
+  useEffect(()=>{leggendaRegistra382(p,legacyScore);},[]);/* [giro 1138 · PO-382] iscrizione fra Le tue leggende */
   // [6.58.0] CERIMONIA DI RITIRO — tributo d'addio animato (flash-safe) prima del riepilogo. Saltata con reduced-motion.
   const _reduceCer=(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [cer,setCer]=useState(!_reduceCer);
@@ -69942,6 +70012,21 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[weekEvent,setWeekEvent]=useState(null);
   const[transferOffer,setTransferOffer]=useState(null);
   const _off635Ref=useRef(null);_off635Ref.current=transferOffer;/* [giro 635] la sonda legge l'offerta del render corrente, non quella dell'ultimo effetto */
+  const[bent383,setBent383]=useState(null);/* [giro 1138 · PO-383] «Bentornato» dopo >=2 giorni */
+  const[opModo425,setOpModo425]=useState(null);/* [giro 1138 · PO-425] {s:stagione,m:"veloce"|"completa"} scelta d'apertura */
+  useEffect(()=>{/* [giro 1138 · PO-383] Bentornato: legge l'ultima visita, poi la aggiorna ogni minuto e quando la pagina si nasconde */
+    if(typeof window==="undefined"||window.__CPM_NO_G383||(_CPM_TEST&&!window.__CPM_V383))return;
+    const g=bentornatoGiorni383();if(g>=2&&player&&!player.retired)setBent383({giorni:g});
+    bentornatoSegna383();const t=setInterval(bentornatoSegna383,60000);const h=()=>bentornatoSegna383();
+    document.addEventListener("visibilitychange",h);window.addEventListener("pagehide",h);
+    return()=>{clearInterval(t);document.removeEventListener("visibilitychange",h);window.removeEventListener("pagehide",h);};},[]);
+  useEffect(()=>{/* [giro 1138 · PO-383] cartolina della stagione appena chiusa (un solo punto, qualunque percorso di rollover) */
+    if(typeof window!=="undefined"&&(window.__CPM_NO_G383||(_CPM_TEST&&!window.__CPM_V383)))return;
+    const sn=(player&&player.season)||1;if(sn<2||!player||player.retired)return;if((player.cartoline383||[]).some(c=>c&&c.s===sn-1))return;
+    const c=cartolina383(player,sn-1);if(!c)return;
+    setPlayer(p=>({...p,cartoline383:[...(p.cartoline383||[]).filter(x=>x&&x.s!==sn-1),c].slice(-40)}));
+    setTimeout(()=>notify("📮 La cartolina della stagione "+(sn-1)+" è nel Profilo.",TH.primary),600);
+  },[player&&player.season]);
   const[rivediDA447,setRivediDA447]=useState(null);/* [giro 1137 · PO-447] riassunto «Dieci anni di te» riaperto dal Profilo */
   const[milestoneModal,setMilestoneModal]=useState(null); // Sprint 217: big milestone celebration
   const[negoModal,setNegoModal]=useState(null); // Sprint 54: contract negotiation
@@ -70875,6 +70960,13 @@ const getThisWeekMatchday=()=>{
       q.log=[`${o.e} La tua estate (S.${sn}): ${o.l.toLowerCase()} — ${o.d}`,...(p.log||[])].slice(0,60);
       return q;});
     notify(`${o.e} ${o.l}: ${o.d}`,TH.primary);};
+  const VEL425=["ritiro","presidente","mercato","stampa","maglia","presentazione"];/* [giro 1138 · PO-425] i passi che «Veloce» chiude da solo */
+  const VEL425_TXT=(x,p)=>x==="ritiro"?"Parti per il ritiro senza il racconto: preparazione e amichevoli si giocano lo stesso.":x==="presidente"?"Obiettivi del Presidente letti: li ritrovi in Carriera.":x==="mercato"?"Mercato segnato come visto.":x==="stampa"?"Conferenza stampa: tono equilibrato.":x==="maglia"?("Tieni la maglia #"+(p.jerseyNum||10)+"."):"Serata di presentazione: saltata.";
+  const doVeloce425=()=>{const pend=openingPending();
+    if(pend.includes("ritiro"))doRitiro2(null);/* prima: costruisce il giocatore dallo stato corrente, i flag si sommano DOPO */
+    if(pend.includes("stampa"))doOpeningPledge("equilibrato");
+    setPlayer(p=>{const sn=p.season||1;const q={...p};if(pend.includes("presidente"))q.presidentModalSeason=sn;if(pend.includes("mercato"))q.mercatoSeen=sn;if(pend.includes("maglia"))q.jerseyNumSeason=sn;if(pend.includes("presentazione"))q.presentSeason=sn;return q;});
+    notify("⚡ Apertura veloce: tutto a posto.",TH.success);};
   const openingGate=()=>{const pend=openingPending();if(!pend.length)return false;
     setScreen("dashboard");setTab("dashboard");
     setOpeningWizTot(t=>Math.max(t,pend.length));setOpeningWiz(true);return true;};
@@ -77752,6 +77844,8 @@ const getThisWeekMatchday=()=>{
       {/* Sprint 217 — Milestone celebration modal */}
       {milestoneModal&&!_att354()&&<MilestoneCelebrationModal milestone={milestoneModal} onDismiss={()=>setMilestoneModal(null)}/>}
       {/* [giro 1015 · PO-1204] la card del Giocatore del mese: compare una volta, solo se hai vinto, e non sopra un'altra finestra */}
+      {bent383&&(()=>{let _md=null;try{_md=getThisWeekMatchday();}catch(_e){}const _chiudi=()=>setBent383(null);
+        return(<Modal z={9990} cpm="bentornato-383" title={"👋 Bentornato, "+((player.name||"").split(" ")[0]||"campione")+"!"} onClose={_chiudi} footer={<Btn onClick={_chiudi} fw>Riprendi da qui</Btn>}><BentornatoCorpo383 player={player} md={_md} giorni={bent383.giorni}/></Modal>);})()}{/* [giro 1138 · PO-383] */}
       {(()=>{/* [giro 1137 · PO-447] «Dieci anni di te»: appare da solo la prima volta (dopo traguardi e momenti di carriera), poi si rivede dal Profilo */
         const _dv=(player.dieciAnni447||[]);const _du=_dv.find(x=>!x.visto);const _r=rivediDA447||((!milestoneModal&&!careerMomentModal&&!_att354())?_du:null);if(!_r||(typeof window!=="undefined"&&window.__CPM_NO_G447))return null;
         const _chiudi=()=>{setRivediDA447(null);if(!_r.visto)setPlayer(q=>({...q,dieciAnni447:(q.dieciAnni447||[]).map(a=>a.season===_r.season?{...a,visto:true}:a)}));};
@@ -78676,6 +78770,28 @@ const getThisWeekMatchday=()=>{
         const _wdone=()=>{setOpeningWiz(false);setOpeningWizTot(0);notify("✅ Squadra al completo: la stagione può cominciare!",TH.success);};
         const _euW=player.euro,_woppsW=(_euW&&_euW.groupOpponents)||[];
         const _drawDone=drawRevealN>=3;
+        /* [giro 1138 · PO-425, «Sì, falla» di Antonio 21/12 09:08] APERTURA IN DUE VELOCITA': a inizio stagione, prima del primo passo, scegli «Veloce»
+           (le scelte automatizzabili — ritiro, presidente, mercato, conferenza, maglia, presentazione — in UNA schermata coi loro valori predefiniti) o «Completa»
+           (i passi uno alla volta, come prima). Le scelte vere (estate, addio, sorteggi) restano comunque passi. Rosso __CPM_NO_G425 = sempre completa. */
+        const _on425=!(typeof window!=='undefined'&&(window.__CPM_NO_G425||(_CPM_TEST&&!window.__CPM_V425)));
+        const _auto425=pend.filter(x=>VEL425.includes(x));const _snW=player.season||1;
+        const _modo425=(opModo425&&opModo425.s===_snW)?opModo425.m:null;
+        if(_on425&&k&&!_modo425&&stepN===1&&_auto425.length>=2)return(
+          <Modal open dismissable={false} width={430} cpm="apertura-425" title="🏟️ Apertura di stagione">
+            <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.md}}>Come vuoi aprire la stagione {_snW}? Ci sono {pend.length} cose da sistemare prima della prima giornata.</div>
+            <div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
+              <Btn v="primary" fw data-cpm="apertura-425-veloce" onClick={()=>setOpModo425({s:_snW,m:"veloce"})}>⚡ Veloce — tutto in una schermata</Btn>
+              <Btn v="ghost" fw data-cpm="apertura-425-completa" onClick={()=>setOpModo425({s:_snW,m:"completa"})}>🎬 Completa — un passo alla volta</Btn>
+            </div></Modal>);
+        if(_on425&&_modo425==="veloce"&&_auto425.length>0)return(
+          <Modal open dismissable={false} width={430} cpm="apertura-425-veloce" title="⚡ Apertura veloce">
+            <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>Tutto deciso con i valori predefiniti. Cambiare idea? Scegli «Completa».</div>
+            <div style={{display:"flex",flexDirection:"column",gap:4,marginBottom:SP.md}}>
+              {_auto425.map(x=>(<div key={x} data-voce425={x} style={{fontSize:FS.small,color:TH.text,padding:"6px 8px",borderRadius:RAD.xs,border:"1px solid "+TH.cardBorder}}><b>{OPENING_LBL[x]}</b><div style={{fontSize:FS.caption,color:TH.muted}}>{VEL425_TXT(x,player)}</div></div>))}
+              {pend.filter(x=>!VEL425.includes(x)).length>0&&<div style={{fontSize:FS.caption,color:TH.faint}}>Ti chiederemo ancora: {pend.filter(x=>!VEL425.includes(x)).map(x=>OPENING_LBL[x]).join(" · ")}.</div>}
+            </div>
+            <div style={{display:"flex",gap:8}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" onClick={()=>setOpModo425({s:_snW,m:"completa"})} style={{flexShrink:0}}>Completa</Btn></div>
+          </Modal>);
         const _ecNW={UCL:"Coppa dei Campioni",UEL:"Coppa Europa",UECL:"Coppa Conference"}[_euW?.competition]||"Coppa Europea";
         return(
         <Modal open dismissable={false} width={430}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
@@ -81103,7 +81219,7 @@ const getThisWeekMatchday=()=>{
         return(
           <Card momento="Albo d'oro — storico campioni" style={{marginTop:8,padding:"9px 12px"}}>
             <div data-cpm="albo340" data-lega={lg}>
-              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Albo d'oro — {lg}</div>
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Albo d'oro — {lg}</div><BottoneLeggende382 style={{marginBottom:8}}/>{/* [giro 1138 · PO-382] */}
               {top.length>0&&<div data-cpm="albo340-etichette" style={{display:"flex",gap:6,marginBottom:8,flexWrap:"wrap"}}>
                 {top.map(([club,n],i)=>(
                   <div key={club} style={{display:"flex",alignItems:"center",gap:4,padding:"3px 9px",borderRadius:RAD.pill,background:i===0?TH.bgAmber:TH.surface2,border:"1px solid "+(i===0?TH.bdAmber:TH.divider),fontSize:FS.caption}}>
@@ -81805,6 +81921,7 @@ const getThisWeekMatchday=()=>{
       {tab==="profile"&&(
         <div style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
           {typeof CardGolTappe435==="function"&&<CardGolTappe435 player={player}/>}
+          <CardCartoline383 player={player}/>{/* [giro 1138 · PO-383] */}
           {typeof CardDieciAnni447==="function"&&<CardDieciAnni447 player={player} onApri={u=>setRivediDA447(u)}/>}{/* [giro 1137 · PO-447] */}{/* [giro 1137 · PO-435] */}
           {typeof CardSfide390==="function"&&<CardSfide390 player={player}/>}{/* [giro 1137 · PO-390] */}
           {(()=>{/* [giro 1135 · PO-422] La Primavera saluta: foto di gruppo (figurine dei compagni) + messaggi. Solo lettura. */

@@ -702,6 +702,21 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[weekEvent,setWeekEvent]=useState(null);
   const[transferOffer,setTransferOffer]=useState(null);
   const _off635Ref=useRef(null);_off635Ref.current=transferOffer;/* [giro 635] la sonda legge l'offerta del render corrente, non quella dell'ultimo effetto */
+  const[bent383,setBent383]=useState(null);/* [giro 1138 · PO-383] «Bentornato» dopo >=2 giorni */
+  const[opModo425,setOpModo425]=useState(null);/* [giro 1138 · PO-425] {s:stagione,m:"veloce"|"completa"} scelta d'apertura */
+  useEffect(()=>{/* [giro 1138 · PO-383] Bentornato: legge l'ultima visita, poi la aggiorna ogni minuto e quando la pagina si nasconde */
+    if(typeof window==="undefined"||window.__CPM_NO_G383||(_CPM_TEST&&!window.__CPM_V383))return;
+    const g=bentornatoGiorni383();if(g>=2&&player&&!player.retired)setBent383({giorni:g});
+    bentornatoSegna383();const t=setInterval(bentornatoSegna383,60000);const h=()=>bentornatoSegna383();
+    document.addEventListener("visibilitychange",h);window.addEventListener("pagehide",h);
+    return()=>{clearInterval(t);document.removeEventListener("visibilitychange",h);window.removeEventListener("pagehide",h);};},[]);
+  useEffect(()=>{/* [giro 1138 · PO-383] cartolina della stagione appena chiusa (un solo punto, qualunque percorso di rollover) */
+    if(typeof window!=="undefined"&&(window.__CPM_NO_G383||(_CPM_TEST&&!window.__CPM_V383)))return;
+    const sn=(player&&player.season)||1;if(sn<2||!player||player.retired)return;if((player.cartoline383||[]).some(c=>c&&c.s===sn-1))return;
+    const c=cartolina383(player,sn-1);if(!c)return;
+    setPlayer(p=>({...p,cartoline383:[...(p.cartoline383||[]).filter(x=>x&&x.s!==sn-1),c].slice(-40)}));
+    setTimeout(()=>notify("📮 La cartolina della stagione "+(sn-1)+" è nel Profilo.",TH.primary),600);
+  },[player&&player.season]);
   const[rivediDA447,setRivediDA447]=useState(null);/* [giro 1137 · PO-447] riassunto «Dieci anni di te» riaperto dal Profilo */
   const[milestoneModal,setMilestoneModal]=useState(null); // Sprint 217: big milestone celebration
   const[negoModal,setNegoModal]=useState(null); // Sprint 54: contract negotiation
@@ -1635,6 +1650,13 @@ const getThisWeekMatchday=()=>{
       q.log=[`${o.e} La tua estate (S.${sn}): ${o.l.toLowerCase()} — ${o.d}`,...(p.log||[])].slice(0,60);
       return q;});
     notify(`${o.e} ${o.l}: ${o.d}`,TH.primary);};
+  const VEL425=["ritiro","presidente","mercato","stampa","maglia","presentazione"];/* [giro 1138 · PO-425] i passi che «Veloce» chiude da solo */
+  const VEL425_TXT=(x,p)=>x==="ritiro"?"Parti per il ritiro senza il racconto: preparazione e amichevoli si giocano lo stesso.":x==="presidente"?"Obiettivi del Presidente letti: li ritrovi in Carriera.":x==="mercato"?"Mercato segnato come visto.":x==="stampa"?"Conferenza stampa: tono equilibrato.":x==="maglia"?("Tieni la maglia #"+(p.jerseyNum||10)+"."):"Serata di presentazione: saltata.";
+  const doVeloce425=()=>{const pend=openingPending();
+    if(pend.includes("ritiro"))doRitiro2(null);/* prima: costruisce il giocatore dallo stato corrente, i flag si sommano DOPO */
+    if(pend.includes("stampa"))doOpeningPledge("equilibrato");
+    setPlayer(p=>{const sn=p.season||1;const q={...p};if(pend.includes("presidente"))q.presidentModalSeason=sn;if(pend.includes("mercato"))q.mercatoSeen=sn;if(pend.includes("maglia"))q.jerseyNumSeason=sn;if(pend.includes("presentazione"))q.presentSeason=sn;return q;});
+    notify("⚡ Apertura veloce: tutto a posto.",TH.success);};
   const openingGate=()=>{const pend=openingPending();if(!pend.length)return false;
     setScreen("dashboard");setTab("dashboard");
     setOpeningWizTot(t=>Math.max(t,pend.length));setOpeningWiz(true);return true;};
@@ -8512,6 +8534,8 @@ const getThisWeekMatchday=()=>{
       {/* Sprint 217 — Milestone celebration modal */}
       {milestoneModal&&!_att354()&&<MilestoneCelebrationModal milestone={milestoneModal} onDismiss={()=>setMilestoneModal(null)}/>}
       {/* [giro 1015 · PO-1204] la card del Giocatore del mese: compare una volta, solo se hai vinto, e non sopra un'altra finestra */}
+      {bent383&&(()=>{let _md=null;try{_md=getThisWeekMatchday();}catch(_e){}const _chiudi=()=>setBent383(null);
+        return(<Modal z={9990} cpm="bentornato-383" title={"👋 Bentornato, "+((player.name||"").split(" ")[0]||"campione")+"!"} onClose={_chiudi} footer={<Btn onClick={_chiudi} fw>Riprendi da qui</Btn>}><BentornatoCorpo383 player={player} md={_md} giorni={bent383.giorni}/></Modal>);})()}{/* [giro 1138 · PO-383] */}
       {(()=>{/* [giro 1137 · PO-447] «Dieci anni di te»: appare da solo la prima volta (dopo traguardi e momenti di carriera), poi si rivede dal Profilo */
         const _dv=(player.dieciAnni447||[]);const _du=_dv.find(x=>!x.visto);const _r=rivediDA447||((!milestoneModal&&!careerMomentModal&&!_att354())?_du:null);if(!_r||(typeof window!=="undefined"&&window.__CPM_NO_G447))return null;
         const _chiudi=()=>{setRivediDA447(null);if(!_r.visto)setPlayer(q=>({...q,dieciAnni447:(q.dieciAnni447||[]).map(a=>a.season===_r.season?{...a,visto:true}:a)}));};
@@ -9436,6 +9460,28 @@ const getThisWeekMatchday=()=>{
         const _wdone=()=>{setOpeningWiz(false);setOpeningWizTot(0);notify("✅ Squadra al completo: la stagione può cominciare!",TH.success);};
         const _euW=player.euro,_woppsW=(_euW&&_euW.groupOpponents)||[];
         const _drawDone=drawRevealN>=3;
+        /* [giro 1138 · PO-425, «Sì, falla» di Antonio 21/12 09:08] APERTURA IN DUE VELOCITA': a inizio stagione, prima del primo passo, scegli «Veloce»
+           (le scelte automatizzabili — ritiro, presidente, mercato, conferenza, maglia, presentazione — in UNA schermata coi loro valori predefiniti) o «Completa»
+           (i passi uno alla volta, come prima). Le scelte vere (estate, addio, sorteggi) restano comunque passi. Rosso __CPM_NO_G425 = sempre completa. */
+        const _on425=!(typeof window!=='undefined'&&(window.__CPM_NO_G425||(_CPM_TEST&&!window.__CPM_V425)));
+        const _auto425=pend.filter(x=>VEL425.includes(x));const _snW=player.season||1;
+        const _modo425=(opModo425&&opModo425.s===_snW)?opModo425.m:null;
+        if(_on425&&k&&!_modo425&&stepN===1&&_auto425.length>=2)return(
+          <Modal open dismissable={false} width={430} cpm="apertura-425" title="🏟️ Apertura di stagione">
+            <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.md}}>Come vuoi aprire la stagione {_snW}? Ci sono {pend.length} cose da sistemare prima della prima giornata.</div>
+            <div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
+              <Btn v="primary" fw data-cpm="apertura-425-veloce" onClick={()=>setOpModo425({s:_snW,m:"veloce"})}>⚡ Veloce — tutto in una schermata</Btn>
+              <Btn v="ghost" fw data-cpm="apertura-425-completa" onClick={()=>setOpModo425({s:_snW,m:"completa"})}>🎬 Completa — un passo alla volta</Btn>
+            </div></Modal>);
+        if(_on425&&_modo425==="veloce"&&_auto425.length>0)return(
+          <Modal open dismissable={false} width={430} cpm="apertura-425-veloce" title="⚡ Apertura veloce">
+            <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>Tutto deciso con i valori predefiniti. Cambiare idea? Scegli «Completa».</div>
+            <div style={{display:"flex",flexDirection:"column",gap:4,marginBottom:SP.md}}>
+              {_auto425.map(x=>(<div key={x} data-voce425={x} style={{fontSize:FS.small,color:TH.text,padding:"6px 8px",borderRadius:RAD.xs,border:"1px solid "+TH.cardBorder}}><b>{OPENING_LBL[x]}</b><div style={{fontSize:FS.caption,color:TH.muted}}>{VEL425_TXT(x,player)}</div></div>))}
+              {pend.filter(x=>!VEL425.includes(x)).length>0&&<div style={{fontSize:FS.caption,color:TH.faint}}>Ti chiederemo ancora: {pend.filter(x=>!VEL425.includes(x)).map(x=>OPENING_LBL[x]).join(" · ")}.</div>}
+            </div>
+            <div style={{display:"flex",gap:8}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" onClick={()=>setOpModo425({s:_snW,m:"completa"})} style={{flexShrink:0}}>Completa</Btn></div>
+          </Modal>);
         const _ecNW={UCL:"Coppa dei Campioni",UEL:"Coppa Europa",UECL:"Coppa Conference"}[_euW?.competition]||"Coppa Europea";
         return(
         <Modal open dismissable={false} width={430}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
@@ -11863,7 +11909,7 @@ const getThisWeekMatchday=()=>{
         return(
           <Card momento="Albo d'oro — storico campioni" style={{marginTop:8,padding:"9px 12px"}}>
             <div data-cpm="albo340" data-lega={lg}>
-              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Albo d'oro — {lg}</div>
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Albo d'oro — {lg}</div><BottoneLeggende382 style={{marginBottom:8}}/>{/* [giro 1138 · PO-382] */}
               {top.length>0&&<div data-cpm="albo340-etichette" style={{display:"flex",gap:6,marginBottom:8,flexWrap:"wrap"}}>
                 {top.map(([club,n],i)=>(
                   <div key={club} style={{display:"flex",alignItems:"center",gap:4,padding:"3px 9px",borderRadius:RAD.pill,background:i===0?TH.bgAmber:TH.surface2,border:"1px solid "+(i===0?TH.bdAmber:TH.divider),fontSize:FS.caption}}>
@@ -12565,6 +12611,7 @@ const getThisWeekMatchday=()=>{
       {tab==="profile"&&(
         <div style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
           {typeof CardGolTappe435==="function"&&<CardGolTappe435 player={player}/>}
+          <CardCartoline383 player={player}/>{/* [giro 1138 · PO-383] */}
           {typeof CardDieciAnni447==="function"&&<CardDieciAnni447 player={player} onApri={u=>setRivediDA447(u)}/>}{/* [giro 1137 · PO-447] */}{/* [giro 1137 · PO-435] */}
           {typeof CardSfide390==="function"&&<CardSfide390 player={player}/>}{/* [giro 1137 · PO-390] */}
           {(()=>{/* [giro 1135 · PO-422] La Primavera saluta: foto di gruppo (figurine dei compagni) + messaggi. Solo lettura. */
