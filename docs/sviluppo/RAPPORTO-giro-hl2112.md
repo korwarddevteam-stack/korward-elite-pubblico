@@ -48,3 +48,35 @@ Altri controlli: parate-1351 verde + rosso (stessa riga di codice), test:logic v
 `docs/sviluppo/giro-hl2112/tiro-fuori-prima-dopo.jpg`.
 
 **Visto e non ancora misurato:** sullo stesso tiro il portiere si tuffa e finisce steso oltre il palo, fuori dalla porta (tiro largo).
+
+## Pezzo 3 — la parata comoda è una presa
+
+**Visto in partita vera** (notte, seme 555, 15', «Conduci palla al piede e tira»): riga «Tiro debole, para comodo», il portiere fa il
+riflesso col corpo e il pallone rotola a ~6 u davanti a lui, fermo per tutta la scena.
+
+**Misurato** (presa-2112, 14 scene di tiro di misura-367, esito «parato» forzato, corpi accesi, pagina nuova): 8 righe «para comodo» /
+«parata facile» su 14, e su **tutte e 8** il pallone a fine scena a **3,7-6,4 u** dal portiere, a terra. Cause: (1) con il pallone a 2-4 u
+di lato partiva il tuffo, con la riga che parlava di tiro centrale; (2) sul riflesso col corpo la respinta 7.514 lo rimandava in campo.
+Dopo la prima correzione (presa delle mani del giro 1022) il pallone restava a 0,73 davanti alla pancia con le braccia lungo i fianchi
+(la clip della presa alta finisce a mani aperte) e l'ombra ambra del pallone si disegnava sulle gambe del portiere.
+
+**Correzione** (src/12): tiro parato con riga «comodo»/«parata facile» (mai sul testo di tuffo) → il pallone va al portiere (z entro
+0,8 u dal suo punto, all'altezza del petto), il gesto è la presa del giro 1022 (convergenza sulle mani, niente respinta, pallone che resta
+in mano); per il resto della scena il pallone sta 0,24 u davanti allo spine_03 e le due mani lo prendono ai lati con l'IK a due ossa del
+giro 1025 (rampa 0,25 s, si disfa in testa al fotogramma); l'ombra del pallone si spegne finché lo tiene. Esclusa dai bracci rossi di 252
+e 410 (il portiere di prima) e dal banco `__CPM_SVZ410` (chiede il pallone a dz dal portiere). Rosso `__CPM_NO_G2112C`.
+
+**Guardiano** `npm run presa-2112` (8 scene con riga comoda):
+- verde: 8/8 in mano (0,32 u dal portiere, quota 0,73-0,9), **8/8 con le due mani** entro 0,2 u (0,11/0,12), 0 errori;
+- rosso: 0/8 in mano, 8/8 a più di 2 u.
+
+**Altri controlli:** presa-1022 verde (3/3 in mano), parate-1351 verde + rosso, **portiere-410 verde + rosso** (è in ROSSI-DICHIARATI:
+con questa base passa — da dire al treno), mappa-unica verde. **portiere-252 rosso, e non per questa modifica:** al primo giro verde 0 KO
+e rosso «non visto» (0 KO, braccio intermittente); al secondo, con la presa spenta nel braccio rosso, verde 1 KO su gi67 *success* (un
+gol, che la modifica non tocca) e rosso ancora 0 KO. Instabile, da guardare a parte.
+
+Foto 412 px prima/dopo: `docs/sviluppo/giro-hl2112/presa-prima-dopo.jpg` (banco: portiere fuori posto perché sul banco lo stacco di scena è
+spento, CLAUDE.md giro 265).
+
+**Visto, da sistemare a parte:** il riquadro dice «Grande parata del portiere» sopra la riga «Tiro debole, para comodo» (due sorteggi
+indipendenti).

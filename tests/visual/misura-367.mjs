@@ -79,14 +79,15 @@ export async function tiro(b, port, sc, { rosso = false, kind = 'wide', foto = n
       try { await page.screenshot({ path: foto, timeout: 60000 }); fotoFatta = foto; } catch (e) { fotoFatta = 'errore'; } }
     const R = await page.evaluate(n => (window.__CPM_GK229 || []).slice(0, n).map(r => ({ ck: r.ck, ph: r.ph, ok: r.ok, at: r.at, aT: r.aT, aD: r.aD, bx: r.bx, bz: r.bz, by: r.by, atx: r.atx, atz: r.atz, pa: r.pa, ht: r.ht, gx: r.gx, gz: r.gz, gn: r.gn, g1z: r.g1z, g2z: r.g2z, tl: r.tl, ez: r.ez, cz: r.cz })), R0);
     const porta = await page.evaluate(() => window.__CPM_PORTA367 || null);
+    const m2112 = await page.evaluate(() => window.__CPM_M2112 || null).catch(() => null);/* [giro hl2112] mani della parata comoda */
     const w367 = await page.evaluate(() => (window.__CPM_TIRI367 || []).slice(-1)[0] || null);
     const dev628 = await page.evaluate(() => window.__CPM_DEV628 ? window.__CPM_DEV628.slice(-3) : null);
     const esito = await page.evaluate(() => { try { const s = window.__CPM_SCORE ? window.__CPM_SCORE() : null; const tl = (window.__CPM_TIMELINE ? window.__CPM_TIMELINE() : []).filter(e => e.type === 'ActionResolved').pop() || null; return { score: JSON.stringify(s), tl: tl ? { ok: tl.ok, key: tl.key } : null }; } catch (e) { return null; } });
     if (esito) esito.score0 = punti0;
     /* [giro hl2112] la riga dell'esito com'e' a schermo (pannello del risultato): la usa testo-fuori-2112 */
-    const testo = await page.evaluate(() => (document.body.innerText || '').split('\n').filter(l => /traversa|soffio|specchio|Tiro fuori/i.test(l)).slice(0, 4)).catch(() => null);
+    const testo = await page.evaluate(() => (document.body.innerText || '').split('\n').filter(l => /traversa|soffio|specchio|Tiro fuori|comodo|facile|para|portiere/i.test(l)).slice(0, 4)).catch(() => null);
     await ctx.close(); if (mio) await b.close();
-    return { sc, label, R, porta, glb, esito, errs, w367, foto: fotoFatta, sc680, dev628, testo };
+    return { sc, label, R, porta, glb, esito, errs, w367, foto: fotoFatta, sc680, dev628, testo, m2112 };
   } catch (e) { try { if (ctx) await ctx.close(); } catch (_e) {} try { if (mio && b) await b.close(); } catch (_e) {} return { sc, skip: 'errore: ' + String(e.message || e).split('\n')[0].slice(0, 100) }; }
 }
 
