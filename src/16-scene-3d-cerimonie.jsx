@@ -9077,16 +9077,17 @@ const MARCHI863=["Altrevia","Kavrel Sport","Nordalpa"];
    (coscia: tutta la gamba), spalle e braccia x0,9, busto alto x0,94, poi la statura riportata a 1,08-1,28 m (6-8 anni). Niente calvi.
    In reparto la maglia del club e' il regalo sopra il pigiama (pantaloni e calze a tinta pastello, ciabatte) e un bambino resta seduto
    sul bordo del letto. Vale anche per la scuola calcio (in divisa). Rosso __CPM_NO_G1234. */
+function _g1095(){try{return typeof figurina240==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1095);}catch(_e){return false;}}
 function _g1234(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1234);}catch(_e){return true;}}
 const PIGIAMI1234=[{shorts:'#9cc3e6',socks:'#9cc3e6',shoes:'#e9e4da'},{shorts:'#f2b8c6',socks:'#f2b8c6',shoes:'#f4f1ea'},{shorts:'#b7dfc4',socks:'#b7dfc4',shoes:'#5b6b8c'},{shorts:'#f6d58e',socks:'#f6d58e',shoes:'#e9e4da'}];
 const SCALE1234={head:1.34,thigh_l:0.88,thigh_r:0.88,spine_03:0.94};/* niente scala alle clavicole: la regola delle spalle (giro 146) ne tiene la misura e le braccia si staccavano */
 /* VISO DA BAMBINO: sul viso del pacchetto (adulto) si rimpicciolisce la parte sotto gli occhi (mento, mascella, naso) e si arrotonda il
    cranio, su una COPIA della geometria della testa di ciascun bambino. Mondo della posa di legame: alto = y, avanti = verso la punta del naso. */
-function _visoBimbo1234(av){try{av.updateMatrixWorld(true);const out={vert:0};const A=new THREE.Matrix4(),Ai=new THREE.Matrix4(),v=new THREE.Vector3(),w=new THREE.Vector3();
-  av.traverse(m=>{if(!m.isSkinnedMesh||!m.skeleton)return;const hi=m.skeleton.bones.findIndex(b=>b.name==='head');if(hi<0)return;const G=m.geometry,P=G.attributes.position,I=G.attributes.skinIndex,W=G.attributes.skinWeight;if(!P||!I||!W)return;
+function _visoBimbo1234(av,maglia){try{av.updateMatrixWorld(true);const out={vert:0};/* [giro 1095] maglia=true: si lavora nello spazio della maglia (in piedi, +z davanti, metri), qualunque sia la posa del momento: serve quando la testa cotta (giro 470) arriva dopo e sostituisce la geometria */const A=new THREE.Matrix4(),Ai=new THREE.Matrix4(),v=new THREE.Vector3(),w=new THREE.Vector3();
+  av.traverse(m=>{if(!m.isSkinnedMesh||!m.skeleton)return;if(m.geometry&&m.geometry.userData&&m.geometry.userData.bimbo1234)return;const hi=m.skeleton.bones.findIndex(b=>b.name==='head');if(hi<0)return;const G=m.geometry,P=G.attributes.position,I=G.attributes.skinIndex,W=G.attributes.skinWeight;if(!P||!I||!W)return;
     const pesi=new Float32Array(P.count);let n=0;for(let k=0;k<P.count;k++){let ww=0;const is=[I.getX(k),I.getY(k),I.getZ(k),I.getW(k)],ws=[W.getX(k),W.getY(k),W.getZ(k),W.getW(k)];for(let j=0;j<4;j++)if(is[j]===hi)ww+=ws[j];pesi[k]=ww;if(ww>0.5)n++;}
     if(n<50)return;const hb=m.skeleton.bones[hi];hb.updateMatrixWorld(true);
-    A.copy(m.matrixWorld).multiply(m.bindMatrixInverse).multiply(hb.matrixWorld).multiply(m.skeleton.boneInverses[hi]).multiply(m.bindMatrix);Ai.copy(A).invert();
+    if(maglia)A.identity();else A.copy(m.matrixWorld).multiply(m.bindMatrixInverse).multiply(hb.matrixWorld).multiply(m.skeleton.boneInverses[hi]).multiply(m.bindMatrix);Ai.copy(A).invert();
     const pts=[];let cx=0,cy=0,cz=0;for(let k=0;k<P.count;k++)if(pesi[k]>0.5){v.fromBufferAttribute(P,k).applyMatrix4(A);pts.push(k);cx+=v.x;cy+=v.y;cz+=v.z;}cx/=pts.length;cy/=pts.length;cz/=pts.length;
     const fx=0,fz=1;/* il corpo appena costruito guarda +z (prima di metti) */let ymin=Infinity,ymax=-Infinity;for(const k of pts){v.fromBufferAttribute(P,k).applyMatrix4(A);ymin=Math.min(ymin,v.y);ymax=Math.max(ymax,v.y);}const eye=cy+0.012,mento=ymin;/* memoria: si copia solo la posizione, il resto resta condiviso col modello */const G2=new THREE.BufferGeometry();if(G.index)G2.setIndex(G.index);for(const ak in G.attributes)G2.setAttribute(ak,ak==='position'?G.attributes.position.clone():G.attributes[ak]);G2.groups=G.groups.map(g=>({...g}));const P2=G2.attributes.position;out.byte=(out.byte||0)+P.count*12;
     const sm5=(a,b,q)=>Math.min(1,Math.max(0,(q-a)/(b-a)));const _nas=!(typeof window!=='undefined'&&window.__CPM_NO_G1234N);
@@ -9096,10 +9097,10 @@ function _visoBimbo1234(av){try{av.updateMatrixWorld(true);const out={vert:0};co
       v.applyMatrix4(A);const dx=v.x-cx,dz=v.z-cz,dy=v.y-cy;
       const fw=dx*fx+dz*fz,sx=dx*fz-dz*fx;let nf=fw,ns=sx,ny=v.y;
       if(v.y<eye){const t=Math.min(1,(eye-v.y)/Math.max(0.02,eye-mento));const fr=fw>0?1:0.4;/* il davanti del viso piu' del collo dietro */
-        nf=fw*(1-0.22*t*fr);ns=sx*(1-0.17*t*fr);ny=v.y+(eye-v.y)*(_nas?0.3:0.2)*t*fr;}
+        nf=fw*(1-(maglia?0.12:0.22)*t*fr);ns=sx*(1-(maglia?0.08:0.17)*t*fr);ny=v.y+(eye-v.y)*(maglia?0.12:(_nas?0.3:0.2))*t*fr;}/* [giro 1095] sul viso cotto (vero) la meta' bassa si accorcia meno: a 0,3 bocca e naso si toccavano e spuntava il collo */
       else{const t=Math.min(1,(v.y-eye)/Math.max(0.02,ymax-eye));nf=fw*(1+0.07*t);ns=sx*(1+0.07*t);ny=eye+(v.y-eye)*(1+0.06*t);}
       w.set(cx+nf*fx+ns*fz,ny,cz+nf*fz-ns*fx);v.fromBufferAttribute(P,k).applyMatrix4(A);v.lerp(w,Math.min(1,pw));v.applyMatrix4(Ai);P2.setXYZ(k,v.x,v.y,v.z);out.vert++;}out.quote=[+(ymin).toFixed(3),+(cy).toFixed(3),+(ymax).toFixed(3)];
-    m.userData.geo0_1234=G;m.geometry=G2;/* normali della posa originale: ricalcolarle aprirebbe le cuciture */m.userData.geo1234=true;});
+    G2.userData.bimbo1234=true;m.userData.geo0_1234=G;m.geometry=G2;/* normali della posa originale: ricalcolarle aprirebbe le cuciture */m.userData.geo1234=true;});
   return out;}catch(_e){return {err:String(_e&&_e.message||_e)};}}
 function _bimbo1234(av,alt){try{av.traverse(o=>{if(o.isBone&&SCALE1234[o.name]){o.scale.multiplyScalar(SCALE1234[o.name]);o.userData.s1234=o.scale.clone();}});
   av.updateMatrixWorld(true);let lo=Infinity,hi=-Infinity;const v=new THREE.Vector3();av.traverse(b=>{if(!b.isBone)return;b.getWorldPosition(v);lo=Math.min(lo,v.y);hi=Math.max(hi,v.y);});
@@ -9155,6 +9156,21 @@ function _visoPulito1234(av,cache){try{if(!av||av.userData.pul1234)return av&&av
     x.putImageData(A,0,0);const tx=new THREE.CanvasTexture(c);tx.flipY=map.flipY;tx.encoding=map.encoding;tx.wrapS=map.wrapS;tx.wrapT=map.wrapT;tx.anisotropy=map.anisotropy;tx.needsUpdate=true;
     const m2=mat.clone();m2.name=mat.name+'|bimbo1234';m2.map=tx;m2.needsUpdate=true;rec={mat:m2,barba:[+(s0/Math.max(1,nn)).toFixed(1),+(s1/Math.max(1,nn)).toFixed(1)],px:nn};cache.set(mat.uuid,rec);}
   mesh.material=rec.mat;av.userData.pul1234={barba:rec.barba,px:rec.px};return av.userData.pul1234;}catch(_e){av.userData.pul1234={no:String(_e&&_e.message||_e)};return av.userData.pul1234;}}
+/* [giro 1095 · PO-1325] la testa cotta dalla figurina (giro 470) arriva DOPO la costruzione e sostituisce la geometria della testa: il viso
+   da bambino (cranio piu' tondo, meta' bassa piccola, naso corto) si rifa' sulla geometria nuova, una volta per geometria. Testimone
+   stato.cotti1095 = quanti bambini hanno il viso vero e la testa da bambino insieme. */
+function _bimboCotto1095(av,stato){try{const U=av.userData.testa470;if(!U||!U.pronta||!U.geo||av.userData.geo1095===U.geo)return;av.userData.geo1095=U.geo;
+  if(typeof window!=='undefined'&&window.__CPM_NO_G1234V)return;const r=_visoBimbo1234(av,true);if(r&&r.vert>0&&stato){stato.cotti1095=(stato.cotti1095||0)+1;}}catch(_e){}}
+/* [giro 1095 · PO-1325] INQUADRATURA DEL GRUPPO. Sul telefono in verticale il quadro e' largo 18 gradi: i bambini ai lati dell'eroe
+   uscivano dal quadro a fine carrellata. La camera resta sulla sua retta (dal punto guardato verso la sua posizione) e si allontana
+   SOLO quanto serve perche' ogni corpo (raggio 0,4 m) stia dentro il 92 % della larghezza; su schermo largo non cambia nulla. */
+const LETTO1095=-0.95;
+const CIMA1095=1.758/1.561;/* [giro 1095] cima della testa / osso head del corpo CGTrader (misurati sul modello lod1): vedi l'eroe degli impegni */
+function _inquadra1095(P,camA,camB,g,asp,fov){try{const th=Math.tan(Math.atan(Math.tan((fov||40)/2*Math.PI/180)*(asp||0.5)))*0.94;const out={};
+  [[camB,1],[camA,0]].forEach(([c,k])=>{const ux0=c[0]-g[0],uz0=c[2]-g[2],uy0=c[1]-g[1],D0=Math.hypot(ux0,uz0);if(D0<0.1)return;const ux=ux0/D0,uz=uz0/D0,rx=uz,rz=-ux;
+    let D=D0;for(const p of P){const dx=p[0]-g[0],dz=p[1]-g[2];const lat=Math.abs(dx*rx+dz*rz),dep=dx*ux+dz*uz;D=Math.max(D,(lat+0.32)/th+dep);}
+    if(k===0)D=Math.max(D,(out.B||D0)*1.3);const s=D/D0;c[0]=g[0]+ux*D;c[2]=g[2]+uz*D;c[1]=g[1]+uy0;/* stessa quota: allontanandosi non si guarda il pavimento */if(k===1)out.B=D;out[k?'dB':'dA']=+D.toFixed(2);});
+  return out;}catch(_e){return null;}}
 function _bimboTieni1234(av){try{av.traverse(o=>{if(o.isBone&&o.userData.s1234)o.scale.copy(o.userData.s1234);});}catch(_e){}}
 const TITOLI863={spot:"Sul set dello spot",ospedale:"In visita al reparto pediatrico",scuola:"Alla scuola calcio",beneficenza:"Sul palco della fondazione"};
 function impegno863(id,i){try{if(!_g863()||!id)return null;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_IMPEGNI863))return null;const m=IMPEGNI863[id];return (m&&m[i])||null;}catch(_e){return null;}}
@@ -9250,10 +9266,11 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
         g.fillStyle=["#facc15","#60a5fa",homeHex,"#f472b6","#34d399"][i];g.beginPath();g.arc(30+R(10+i)*60,30,14,0,Math.PI*2);g.fill();g.strokeStyle=homeHex;g.lineWidth=5;g.beginPath();g.moveTo(64,40);g.lineTo(64,72);g.moveTo(48,86);g.lineTo(64,72);g.lineTo(80,86);g.moveTo(48,52);g.lineTo(80,52);g.stroke();
         const m=new T.Mesh(new T.PlaneGeometry(0.62,0.46),new T.MeshStandardMaterial({map:new T.CanvasTexture(c),roughness:0.9}));m.position.set(-2.4+i*1.2,2.1+(i%2)*0.25,-3.18);m.rotation.z=(R(20+i)-0.5)*0.2;scene.add(m);}
       /* il letto (telaio, materasso, cuscino, coperta col colore del club), il comodino col regalo e un mazzo di palloncini */
-      box(1.0,0.08,2.0,0xd0d4d8,-1.3,0.48,-2.2,{metalness:0.5,roughness:0.4});box(0.95,0.16,1.92,0xffffff,-1.3,0.6,-2.2);box(0.6,0.1,0.34,0xf2f4f8,-1.3,0.73,-2.95);box(0.98,0.05,1.2,homeHex,-1.3,0.7,-1.75);
-      [[-1.75,-3.15],[-0.85,-3.15],[-1.75,-1.25],[-0.85,-1.25]].forEach(([x,z])=>box(0.05,0.48,0.05,0xb8bec4,x,0.24,z,{metalness:0.5}));
-      box(0.5,0.6,0.45,0xe8e0d0,-0.75,0.3,-2.8);const rg=box(0.3,0.24,0.3,0xd946ef,-0.75,0.72,-2.8);box(0.32,0.05,0.06,0xfacc15,-0.75,0.85,-2.8);void rg;
-      faiPalla(-1.15,0.84,-2.4);
+      const LX=_g1095()?LETTO1095:-1.3,dL=LX+1.3;/* [giro 1095] il letto verso il centro: nel quadro verticale del telefono il piccolo paziente restava fuori */
+      box(1.0,0.08,2.0,0xd0d4d8,LX,0.48,-2.2,{metalness:0.5,roughness:0.4});box(0.95,0.16,1.92,0xffffff,LX,0.6,-2.2);box(0.6,0.1,0.34,0xf2f4f8,LX,0.73,-2.95);box(0.98,0.05,1.2,homeHex,LX,0.7,-1.75);
+      [[-1.75,-3.15],[-0.85,-3.15],[-1.75,-1.25],[-0.85,-1.25]].forEach(([x,z])=>box(0.05,0.48,0.05,0xb8bec4,x+dL,0.24,z,{metalness:0.5}));
+      box(0.5,0.6,0.45,0xe8e0d0,-0.75+dL,0.3,-2.8);const rg=box(0.3,0.24,0.3,0xd946ef,-0.75+dL,0.72,-2.8);box(0.32,0.05,0.06,0xfacc15,-0.75+dL,0.85,-2.8);void rg;
+      faiPalla(-1.15+dL,0.84,-2.4);
       for(let i=0;i<5;i++){const b=new T.Mesh(new T.SphereGeometry(0.17,14,10),new T.MeshStandardMaterial({color:[homeHex,awayHex,"#facc15",homeHex,"#60a5fa"][i],roughness:0.35}));b.scale.y=1.18;b.position.set(1.9+(i-2)*0.2,2.1+(i%2)*0.22,-2.6+(i%3)*0.1);scene.add(b);
         const f=new T.Mesh(new T.CylinderGeometry(0.004,0.004,1.6,4),new T.MeshBasicMaterial({color:0xdddddd}));f.position.set(1.9+(i-2)*0.1,1.25,-2.6);scene.add(f);}
       camA=[0.3,1.55,6.0];camB=[0.45,1.45,3.4];guarda=[-0.15,1.0,-0.6];}
@@ -9293,7 +9310,11 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       const metti=(av,x,z,ry,clip,vel,t)=>{av.position.set(x,0,z);av.rotation.y=ry||0;scene.add(av);const u={av,mx:new T.AnimationMixer(av),om:ombra(x,z,1)};suona(u,clip,vel,t);uomini.push(u);return u;};
       /* l'eroe: statura dalla figurina dell'avatar (giro 431), pelle e capelli dalla figurina del suo nome (giro 240) */
       const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};
-      const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:Math.min(1.95,ce.height||1.86)});
+      /* [giro 1095 · PO-1325] corpoCG23 misura la statura fra le OSSA (ik_foot_root a 0 · osso head a 1,561 sul modello), ma la cima della testa
+         sta a 1,758: ogni corpo esce 1,126 volte la statura dichiarata (eroe da 1,86 misurato 2,06 m sui vertici, bambini accanto alti come
+         a meta' della sua statura). Qui l'eroe torna alla sua statura vera e i bambini crescono di 1,08 (dopo SCALE1234: 1,15-1,27 m).
+         Rosso __CPM_NO_G1095. */
+      const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:Math.min(1.95,ce.height||1.86)/(_g1095()&&!(typeof _g1096==='function'&&_g1096())?CIMA1095:1)});/* [giro 1096] la cima della testa ora la misura corpoCG23 */
       if(av){try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined);}catch(_e){}
         try{if(K&&K._vesti573&&(tipo==="ospedale"||tipo==="beneficenza"))K._vesti573(av,(tipo==="beneficenza"&&typeof window!=='undefined'&&window.__CPM_NO_GV863)?'giacca':'tuta',kitCasa);}catch(_e){}/* [vestito eroe 14/12] sul palco della fondazione niente abito: la giacca del pacchetto (la stessa del mister, «terribile», sostituita dalla tuta il 09/12) diventa la tuta di rappresentanza del club, come in ospedale. Rosso __CPM_NO_GV863 */
         stato.abito=(av.userData&&av.userData.abito573&&av.userData.abito573.abito)||'kit';stato.calzoncini=calzoncini863(av,stato.abito==='tuta');
@@ -9309,30 +9330,35 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       /* i bambini (scuola calcio e ospedale): maglia del club, aspetto seedato, piu' bassi; applaudono */
       const NB=tipo==="scuola"?4:tipo==="ospedale"?3:0;
       const hx=eroe?eroe.av.position.x:0,hz=eroe?eroe.av.position.z:0;
-      const posB=(tipo==="scuola"?[[-1.5,0.55],[-0.7,1.05],[0.75,1.0],[1.5,0.5]]:(_g1234()?[[0.6,0.6],[-0.7,0.75],[-0.95,0.25]]:[[0.85,0.35],[1.35,-0.3],[-0.95,0.25]])).map(([x,z])=>[hx+x,hz+z,Math.atan2(-x,-z)]);/* davanti e ai lati dell'eroe, girati verso di lui: la camera li vede di tre quarti o di spalle */
+      const _p1095=_g1095();const posB=(tipo==="scuola"?(_p1095?[[-1.0,0.4],[-0.58,1.15],[0.62,1.2],[1.05,0.45]]:[[-1.5,0.55],[-0.7,1.05],[0.75,1.0],[1.5,0.5]]):(_g1234()?(_p1095?[[0.55,0.75],[-0.55,0.85],[-0.95,0.25]]:[[0.6,0.6],[-0.7,0.75],[-0.95,0.25]]):[[0.85,0.35],[1.35,-0.3],[-0.95,0.25]])).map(([x,z])=>{const aE=Math.atan2(-x,-z);if(!_p1095)return [hx+x,hz+z,aE];
+        /* [giro 1095] di tre quarti: meta' verso l'eroe e meta' verso la camera, cosi' il viso si vede (prima erano tutti di spalle) */const aC=Math.atan2(camB[0]-(hx+x),camB[2]-(hz+z));let d=aC-aE;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return [hx+x,hz+z,aE+d*0.55];});/* davanti e ai lati dell'eroe, girati verso di lui: la camera li vede di tre quarti o di spalle */
       const clipB=['rohr-standing-clapping','rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-standing-clapping'];
       const _b1234=_g1234();const _osp1234=_b1234&&tipo==="ospedale";stato.bimbi1234=[];
       for(let i=0;i<NB;i++){const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('impegno863/'+tipo+'/'+seme+'/'+i)):null;if(ap&&_b1234)ap.bald=false;/* un bambino non e' calvo */
-        const altB=_b1234?(1.08+R(60+i)*0.2):(1.18+R(60+i)*0.22);
-        const kitB=_osp1234?Object.assign({},kitCasa,PIGIAMI1234[(seme+i)%PIGIAMI1234.length]):kitCasa;/* in reparto: la maglia del club (il regalo) sopra il pigiama, ciabatte */
+        const altB=(_b1234?(1.08+R(60+i)*0.2):(1.18+R(60+i)*0.22))*(_g1095()?1.08:1);/* [giro 1096] i bambini li riscala _bimbo1234 sulle ossa: la statura di corpoCG23 non li tocca */
+        const kitB=_osp1234?Object.assign({},kitCasa,PIGIAMI1234[(seme+i)%PIGIAMI1234.length],_g1095()?{lisce1095:true}:{}):kitCasa;/* in reparto: la maglia del club (il regalo) sopra il pigiama, ciabatte */
         const b=corpoCG23(pkg,{shirt:kitB.shirt,shorts:kitB.shorts,socks:kitB.socks,shoes:kitB.shoes,altezza:altB});if(!b)continue;
-        try{if(K)K._applyHyperKit(b,kitB,null,undefined);}catch(_e){}try{if(ap){cgCapelli142(b,ap);}}catch(_e){}
-        b.userData.chi240={nome:null,ruolo:'bambino'};
+        try{if(K)K._applyHyperKit(b,kitB,null,undefined);}catch(_e){}
+        const fb1095=_g1095()?figurina240(b,'bimbo-'+((hashStr('impegno1095/'+tipo+'/'+seme)%997)+i),'impegno-'+tipo,'bambino','bambino'):null;/* [giro 1095] un volto vero e giovane (testa cotta dalla figurina), diverso per ogni bambino */
+        if(!fb1095){try{if(ap){cgCapelli142(b,ap);}}catch(_e){}b.userData.chi240={nome:null,ruolo:'bambino'};}
         if(_b1234)stato.bimbi1234.push(_bimbo1234(b,altB));else b.traverse(o=>{if(o.isBone&&o.name==='head')o.scale.setScalar(1.14);});/* proporzioni da bambino: la testa conta di piu' sul corpo */
         const p=posB[i];
         if(_osp1234&&i===2){/* il piccolo paziente resta sul letto: seduto sul bordo ai piedi del letto, gambe a penzoloni, applaude */
-          const u=metti(b,-1.3,-1.42,0,'rohr-sitting-clapping',0.9,R(80+i)*2);u.mx.update(0);b.updateMatrixWorld(true);let pel=null;b.traverse(o=>{if(o.isBone&&o.name==='pelvis')pel=o;});
-          if(pel){const v=new T.Vector3();pel.getWorldPosition(v);b.position.y=0.73+0.08*altB/1.82-v.y;b.position.z+=-1.32-v.z;b.position.x+=-1.3-v.x;}/* bacino sul bordo del letto (fondo a z -1,2, coperta a 0,73): le cosce escono e le gambe pendono */u.om.visible=false;stato.seduto1234={y:+b.position.y.toFixed(3)};}
+          const LXb=_g1095()?LETTO1095:-1.3;const u=metti(b,LXb,-1.42,0,'rohr-sitting-clapping',0.9,R(80+i)*2);u.mx.update(0);b.updateMatrixWorld(true);let pel=null;b.traverse(o=>{if(o.isBone&&o.name==='pelvis')pel=o;});
+          if(pel){const v=new T.Vector3();pel.getWorldPosition(v);b.position.y=0.73+0.08*altB/1.82-v.y;b.position.z+=-1.32-v.z;b.position.x+=LXb-v.x;}/* bacino sul bordo del letto (fondo a z -1,2, coperta a 0,73): le cosce escono e le gambe pendono */u.om.visible=false;stato.seduto1234={y:+b.position.y.toFixed(3)};}
         else metti(b,p[0],p[1],p[2],clipB[i%clipB.length],0.85+R(70+i)*0.3,R(80+i)*2);}
       uomini.forEach(u=>{u.av.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});});
+      if(NB&&_g1095()){stato.cam1095=_inquadra1095(uomini.map(u=>[u.av.position.x,u.av.position.z]),camA,camB,guarda,cam.aspect,cam.fov);}
       if(NB&&typeof window!=='undefined'&&window.__CPM_G1234W){try{stato.prop1234=uomini.map(u=>Object.assign({bimbo:!!(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'),clip:u.clip},_proporzioni1234(u.av)||{}));}catch(_e){}}/* [PO-1234] testimone, solo se una sonda lo chiede */
       stato.corpi=uomini.length;stato.pronta=true;stato.tPronta=performance.now();
+      /* [giro 1095 · PO-1325] testimone (sola lettura): dove sta la testa di ogni corpo, per i primi piani della sonda bimbi-1095 */
+      stato._teste1095=()=>uomini.map(u=>{let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});const v=new T.Vector3();if(h){u.av.updateMatrixWorld(true);h.getWorldPosition(v);}const f=u.av.userData.fig240,pr=w=>{const q=w.clone().project(cam);return [+q.x.toFixed(3),+q.y.toFixed(3)];};cam.updateMatrixWorld(true);return {bimbo:!!(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'),p:[+v.x.toFixed(3),+v.y.toFixed(3),+v.z.toFixed(3)],ry:+u.av.rotation.y.toFixed(3),clip:u.clip,volto:f?f.n:null,eta:f?f.e:null,ndcTesta:h?pr(v):null,ndcPiedi:pr(u.av.position),camVerso:(()=>{const dx=cam.position.x-u.av.position.x,dz=cam.position.z-u.av.position.z;let a=Math.atan2(dx,dz)-u.av.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));return +Math.abs(a*180/Math.PI).toFixed(1);})()};});
     }).catch(()=>{});
     /* ── il ciclo: clip, regola delle spalle (giro 146), palleggio, carrellata della camera ── */
     let tPrev=performance.now(),fot=0;const vP=new T.Vector3();
     const PUL1234=new Map(),_pul1234=_g1234P();/* [PO-1234] trame del viso da bambino di questa scena: muoiono con lei */
     const VL1029={};const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);/* [giro 1029] la carrellata parte quando il velo si alza */
-      for(const u of uomini){u.mx.update(dt);if(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino')_bimboTieni1234(u.av);if(_pul1234&&!u.av.userData.pul1234&&u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){const r=_visoPulito1234(u.av,PUL1234);if(r)stato.pulito1234=(stato.pulito1234||[]).concat([r]);}if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}}
+      for(const u of uomini){u.mx.update(dt);if(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){_bimboTieni1234(u.av);_bimboCotto1095(u.av,stato);}if(_pul1234&&!u.av.userData.pul1234&&!u.av.userData.fig240&&u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){const r=_visoPulito1234(u.av,PUL1234);if(r)stato.pulito1234=(stato.pulito1234||[]).concat([r]);}if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}}
       if(palla&&eroe&&piedi&&piedi.length){/* il pallone salta sul piede piu' alto: fisica semplice, nessun punto fisso */
         eroe.av.updateMatrixWorld(true);let best=null;for(const pb of piedi){pb.getWorldPosition(vP);if(!best||vP.y>best.y)best=vP.clone();}
         const p=palla.position;let vy=palla.userData.vy-9.8*dt;p.y+=vy*dt;const pianoPiede=best.y+0.13;
@@ -9359,7 +9385,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
 /* il velo a tutto schermo: titolo, scena, «Salta» in alto a destra; si chiude da solo dopo DURATA863 (orologio della pagina) */
 function ImpegnoScena863({imp,player,onFine}){
   const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_IMP863;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
-  React.useEffect(()=>{const VL={};let lim=performance.now()+DURATA863;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
+  React.useEffect(()=>{const VL={};let lim=performance.now()+DURATA863;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TIENI1095)lim=performance.now()+1000;/* [giro 1095] solo banco: la sonda dei primi piani tiene aperta la scena */if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
   if(!imp)return null;
   return(
     <div data-cpm="impegno863" data-tipo={imp.tipo} style={{position:"fixed",inset:0,zIndex:(typeof window!=="undefined"&&window.__CPM_NO_GV863)?9998:10001/* [14/12, Antonio «con Vai al prossimo momento le pubblicità dell'eroe vanno in secondo piano»] il momento (9998, dopo nel DOM), il risultato (9999) e il consiglio del primo avanzamento veloce (10000) coprivano la scena: ora sta sopra finché dura o finché tocchi «Salta» */,background:"#0d1220"}}>

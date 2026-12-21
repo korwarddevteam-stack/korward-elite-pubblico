@@ -49,7 +49,7 @@ fs.mkdirSync('out/g863', { recursive: true });
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const esiti = []; let rossi = 0;
 for (const [id, tipo, attese] of CASI) {
-  const w = { __CPM_GLB: true, __CPM_IMPEGNI863: 1, ...(ROSSO ? { __CPM_NO_G863: true } : {}), ...(ROSSOP ? { __CPM_NO_G957P: true } : {}), ...(ROSSOB ? { __CPM_NO_G1234: true } : {}), ...(ROSSOC ? { __CPM_NO_G1234P: true, __CPM_NO_G1234N: true } : {}), __CPM_G1234W: 1, ...(process.env.CPM_CAM ? { __CPM_CAM1234: JSON.parse(process.env.CPM_CAM) } : {}), ...(RESA ? { __CPM_RESA240: RESA } : {}) };
+  const w = { __CPM_GLB: true, __CPM_IMPEGNI863: 1, ...(ROSSO ? { __CPM_NO_G863: true } : {}), ...(ROSSOP ? { __CPM_NO_G957P: true } : {}), ...(ROSSOB ? { __CPM_NO_G1234: true } : {}), ...(ROSSOC ? { __CPM_NO_G1234P: true, __CPM_NO_G1234N: true, __CPM_NO_G1095: true } : {})/* [giro 1095] il rosso C torna ai bambini senza figurina: col volto di figurina la trama ripulita non serve */, __CPM_G1234W: 1, ...(process.env.CPM_CAM ? { __CPM_CAM1234: JSON.parse(process.env.CPM_CAM) } : {}), ...(RESA ? { __CPM_RESA240: RESA } : {}) };
   for (const come of ['tempo', 'salta']) {
     if (come === 'salta' && tipo !== 'spot') continue;/* «Salta» si giudica una volta: e' lo stesso tasto per le quattro scene */
     const { ctx, page, err } = await apri(b, port, w); const E = { id, tipo, come, guasti: [] };
@@ -86,7 +86,10 @@ for (const [id, tipo, attese] of CASI) {
             if (tipo === 'ospedale' && !b.some(x => /sitting/.test(x.clip || ''))) E.guasti.push('I: nessun bambino sul letto'); }
           /* J [PO-1234, viso]: ogni bambino ha la trama senza barba (scuro sotto la pelle nella zona della barba ridotto almeno a 0,4 del prima) */
           const pu = await page.evaluate(() => window.__CPM_IMP863 && window.__CPM_IMP863.pulito1234).catch(() => null); E.pulito = pu; console.log('   viso da bimbo (barba prima→dopo):', JSON.stringify(pu));
-          if (!ROSSOB) { const nb = b.length; if (!pu || pu.length < nb || pu.some(x => !x.barba || !(x.barba[0] > 2 && x.barba[1] <= x.barba[0] * 0.4))) E.guasti.push('J: viso con la barba ' + JSON.stringify(pu)); } }
+          /* [giro 1095 · PO-1325] un bambino col volto di figurina (giovane, senza barba) non passa dalla trama ripulita;
+             la cottura della testa la giudica bimbi-1095 (B, con l'attesa dell'evento): qui basta che ogni bambino abbia il volto di figurina */
+          const fig = await page.evaluate(() => { const s = window.__CPM_IMP863; return s && s._teste1095 ? s._teste1095().filter(t => t.bimbo).map(t => t.volto) : null; }).catch(() => null); E.volti1095 = fig;
+          if (!ROSSOB && !(fig && fig.length === b.length && b.length > 0 && fig.every(v => v != null))) { const nb = b.length; if (!pu || pu.length < nb || pu.some(x => !x.barba || !(x.barba[0] > 2 && x.barba[1] <= x.barba[0] * 0.4))) E.guasti.push('J: viso con la barba ' + JSON.stringify(pu)); } }
         if (tipo === 'spot' || tipo === 'scuola') { await page.waitForFunction(() => { const s = window.__CPM_IMP863; return !document.querySelector('[data-cpm=impegno863]') || (s && performance.now() - s.t0 > 8200); }, null, { timeout: 15000 }).catch(() => {}); const pl = await page.evaluate(() => window.__CPM_IMP863 && window.__CPM_IMP863.palla); E.palla = pl;
           if (!pl || pl.tocchi < 4 || pl.maxY < 0.5) E.guasti.push('F: palleggio assente ' + JSON.stringify(pl)); }
         if (tipo === 'spot') { const m = await page.evaluate(() => window.__CPM_IMP863 && window.__CPM_IMP863.marchio); if (!MARCHI.includes(m)) E.guasti.push('G: marchio ' + m);

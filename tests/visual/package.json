@@ -779,6 +779,8 @@
     "tiro-murato-1349": "node tiro-murato-1349.mjs",
     "pullman-1315": "CPM_PROVA_ROSSO=1 node pullman-1315.mjs",
     "ufficio-1311": "CPM_PROVA_ROSSO=1 node ufficio-1311.mjs",
+    "statura-1096": "node statura-1096.mjs && CPM_ROSSO=1 node statura-1096.mjs",
+    "bimbi-1095": "node bimbi-1095-g.mjs && CPM_ROSSO=1 node bimbi-1095-g.mjs",
     "impegni-863": "node impegni-863.mjs && CPM_ROSSO=1 node impegni-863.mjs && CPM_SOLO=spot CPM_ROSSO=P node impegni-863.mjs && CPM_SOLO=ospedale,scuola CPM_ROSSO=B node impegni-863.mjs && CPM_SOLO=ospedale,scuola CPM_ROSSO=C node impegni-863.mjs",
     "bordocampo-876": "node bordocampo-876.mjs",
     "compito-965": "node compito-965.mjs",

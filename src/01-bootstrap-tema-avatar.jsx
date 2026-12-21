@@ -452,6 +452,7 @@ function _caricaVolti23(){
 }
 const _FETTE23={mister:[0,0.30],procuratore:[0.30,0.50],giornalista:[0.50,0.70],arbitro:[0.70,0.85],dirigente:[0.85,1]};
 /* volti dello staff classificati A VISTA (23/09, l'indice non ha il sesso); gli incerti 30, 244, 330, 344, 730 non stanno in nessuno dei due */
+const _LUCIDI1099=new Set([587]);/* [giro 1099] volti con riflesso di studio sul contorno: fuori dallo staff (vedi voltoId23) */
 const _STAFF_M23=new Set([7,59,73,87,101,159,173,187,201,259,273,287,301,359,373,387,401,459,473,487,501,559,573,587,601,659,673,687,701,759,773,787,801,859,873,887,901,955,973,991]);
 const _STAFF_F23=new Set([8,16,44,116,130,144,216,230,316,416,430,444,516,530,544,616,630,644,716,744,816,830,844,918,936]);
 const _hash23=(x)=>{let h=2166136261>>>0;const t=String(x);for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h>>>0;};
@@ -468,6 +469,7 @@ function candidatiEroe23(avatarId){
 function _eroe23(){try{return (typeof window!=='undefined'&&window.__CPM_EROE23)||null;}catch(_e){return null;}}
 function voltoEroeId23(){const E=_eroe23();if(!E)return null;if(E.volto)return E.volto;const c=candidatiEroe23(E.avatarId);return c.length?c[0]:null;}
 /* da (tipo, chiave) al numero del volto; null = nessun volto (resta il riquadro neutro) */
+const VOLTI_BIMBI1095=[35,357,920,969,871,819,174,515,153,813,390,999,782,562,636,133,171,610,51,334,243,617,837,394,472,840,40,789,556,747,156,600,608,291,863,785,531,777,105,614,149,504,727,122,592,248,820,188,500];
 function voltoId23(tipo,chiave,salto){
   const I=VOLTI23.idx;if(!I)return null;
   const sl=_slugVolto(chiave);const t=tipo||"giocatore";
@@ -478,6 +480,11 @@ function voltoId23(tipo,chiave,salto){
     if(/^eroe(-|$)/.test(sl)||(E&&E.nome&&sl===_slugVolto(E.nome)))return voltoEroeId23();}
   const riservato=voltoEroeId23();
   let pool;
+  /* [giro 1095 · PO-1325, Antonio 20/12 «Le scene con i bambini devono essere credibili!»] i BAMBINI pescano solo fra i volti di 18-19
+     anni senza barba ne' baffi (scelti a vista sul foglio di provini del giro, con la misura «labbro e mento scuri contro la guancia»),
+     di pelle e capelli diversi: sulla testa da bambino (giro 1234) diventano visi da 6-9 anni. Rosso __CPM_NO_G1095. */
+  if(t==="bambino"){if(typeof window!=='undefined'&&window.__CPM_NO_G1095)return null;pool=VOLTI_BIMBI1095.map(n=>I.g.find(r=>r.n===n)).filter(Boolean);if(!pool.length)return null;
+    const m=/-(\d+)$/.exec(sl);let h=0;if(m)h=+m[1];else for(let i=0;i<sl.length;i++)h=(h*31+sl.charCodeAt(i))|0;/* «bimbo-N»: N consecutivi = volti diversi nella stessa scena */return pool[(Math.abs(h)+(salto|0))%pool.length].n;}
   /* [23/09 POC — direttiva PO «il mister deve essere piu' anziano»] L'indice dei volti NON dichiara il sesso: i 70 volti dello staff
      sono stati guardati uno per uno (foglio di provini, 23/09) e divisi a vista in 40 uomini e 25 donne; 5 volti incerti restano
      fuori da entrambi. Il mister pesca SOLO fra gli uomini con eta' dichiarata >= 52 (19 volti, 52-58 anni, i piu' anziani in
@@ -491,7 +498,13 @@ function voltoId23(tipo,chiave,salto){
   else{const meta=t==="avversario"?1:0;pool=I.g.filter((r,i)=>(i%2)===meta);}
   if(!pool.length)return null;
   let i=_hash23(t+"/"+sl)%pool.length,salti=salto|0;
-  for(let k=0;k<pool.length;k++){const n=pool[(i+k)%pool.length].n;if(n===riservato)continue;if(salti-->0)continue;return n;}
+  /* [giro 1099 · PO-1329, Antonio 16/12 «scene 3D dettagliate e di qualita'»] I RITRATTI COL RIFLESSO DI STUDIO SUL CONTORNO. Il volto 587
+     (staff, 53 anni) ha il flash sul bordo della fronte e delle guance: cotto sulla testa (che di quel ritratto usa il contorno fino a 54
+     gradi, giro 488) diventa una striscia grigio-chiara sulla tempia attaccata alla chioma e lungo la guancia (capelli-526: 6,2 punti di
+     giorno, soglia 5; gli altri volti dello stesso giro al massimo 3,0). Provato e tolto: smorzare il lucido in cottura su tutti i volti
+     (6,2 -> 5,8, la striscia e' grigia, non piu' chiara della pelle). Lo staff non lo pesca piu'. Rosso window.__CPM_NO_G1099. */
+  const _no1099=(typeof window!=='undefined'&&window.__CPM_NO_G1099)?null:_LUCIDI1099;
+  for(let k=0;k<pool.length;k++){const n=pool[(i+k)%pool.length].n;if(n===riservato)continue;if(_no1099&&t!=="giocatore"&&t!=="avversario"&&_no1099.has(n))continue;if(salti-->0)continue;return n;}
   return null;
 }
 /* [23/09 POC] UNA PERSONA, UNA FACCIA, IN OGNI SCENA. Dentro un `ScenaVolti23` ogni figurina registra il volto che mostra; se
