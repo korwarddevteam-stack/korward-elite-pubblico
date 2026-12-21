@@ -1027,8 +1027,8 @@ function corpoCG23(pkg,{shirt,shorts,socks,shoes,altezza,ossa1096}){try{
      head (1,561 sul modello), che sta alla base del cranio: la testa arriva a 1,758. Scalare l'estensione delle ossa sulla statura dichiarata
      faceva ogni corpo 1,126 volte piu' alto (un 1,86 misurava 2,09 m sui vertici, bambini accanto alti come a meta' dell'eroe). Qui il metro
      e' il riquadro della posa di legame (cima della testa), tenuto fra 1,0 e 1,2 volte le ossa. La partita (src/12, _skeletonWorldHeight x 0,9
-     del giro 21) NON passa di qui: li' 0,9 x 1,126 = 1,01 e la statura e' gia' giusta. Rosso __CPM_NO_G1096 (statura alle ossa). Una scena non ancora rimisurata passa ossa1096:true e resta al metro di prima
-     (spogliatoio: bacino, teste chine, mira della testa e pelle tarati sui corpi alti). */
+     del giro 21) NON passa di qui: li' 0,9 x 1,126 = 1,01 e la statura e' gia' giusta. Rosso __CPM_NO_G1096 (statura alle ossa). Una scena non ancora rimisurata puo' passare ossa1096:true e restare al metro di
+     prima (oggi nessuna: lo spogliatoio aveva soglie assolute nel suo guardiano, riportate alla statura vera). */
   let hh=(hi-lo)>0.5?(hi-lo):1.8;if(_g1096()&&!ossa1096){try{const bx=new THREE.Box3().setFromObject(av);const k=(bx.max.y-lo)/hh;hh*=(k>=1&&k<=1.2)?k:1.126;av.userData.cima1096=+k.toFixed(3);}catch(_e){hh*=1.126;}}
   av.scale.setScalar((altezza||1.82)/hh);av.updateMatrixWorld(true);av.userData.alt431={h:altezza||1.82};/* [giro 431] statura dichiarata (testimone) */
   const col={HyperShirt:shirt,HyperShorts:shorts,HyperSocks:socks||shirt,HyperBoots:shoes||'#15161a'};

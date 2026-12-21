@@ -4,7 +4,7 @@
      1) CORPI     scena pronta con >= 7 corpi CGTrader (eroe + 5 compagni seduti + mister), figurine applicate >= 1
      2) MAGLIE    >= 4 maglie appese, ognuna col suo numero, numeri tutti diversi; 11 targhette
      3) FRASE     la frase del mister (dal suo stile e dal tipo di partita) e' nel DOM e visibile mentre parla (beat 1-2)
-     4) ALZATA    il bacino dell'eroe: seduto (beat 0) sotto 0,62 m, alla fine della scena sopra 0,95 m
+     4) ALZATA    il bacino dell'eroe: seduto (beat 0) sotto 0,62 m, alla fine della scena sopra 0,85 m (giro 1096: era 0,95 coi corpi alti 1,126 volte)
      5) TERRA     nessun corpo coi piedi staccati: scarto della suola corretto in ogni fotogramma (contatore G.piedi.n == 0 dopo la posa)
      6) SPALLE    la regola delle spalle (giro 146) gira sui corpi della scena (G.spalle > 0)
      7) SALTA     il tasto «Salta» e' visibile (dentro lo schermo, alto >= 44 px) in OGNI campione della scena
@@ -17,7 +17,7 @@
    [giro 858 · PO-975 pezzo 2] tre controlli in piu':
     11) CAMMINA  dopo l'alzata l'eroe cammina verso la porta del tunnel: >= 4 m, a fine scena entro 0,8 m dalla porta, il nero arriva
                  con almeno il 75% della strada fatta, velocita' d'orologio <= 2,2 m/s, clip `walk`
-    12) TESTE    mentre parla il mister (5-7 s) la testa piu' bassa dei due compagni chini sta sopra 1,0 m (col giro 854: 0,62)
+    12) TESTE    mentre parla il mister (5-7 s) la testa piu' bassa dei due compagni chini sta sopra 0,89 m (giro 1096: era 1,0 coi corpi alti 1,126 volte; col giro 854: 0,62)
     13) EROE     pelle del viso dell'eroe entro la soglia 12 (testimone 240; era 12,8)
    Rosso window.__CPM_NO_G858 = la scena del giro 854 (taglio al nero, chini fino alla fine, luce dell'eroe di prima): deve uscire rosso.
    [giro 861 · PO-1088] il metro della pelle e' quello di pelle-240 (riquadro 0,18, ritratto sugli stessi pixel) con TUTTE le teste
@@ -114,7 +114,7 @@ function giudica(o) {
   add('FRASE', !!o.fraseVista && o.fraseVista.includes(G.frase || '§'), `${o.fraseVista ? o.fraseVista.slice(0, 90) : 'mai vista'}`);
   const E = G.eroe || [], sed = E.filter(x => x[0] >= 0 && x[0] < 3.5).map(x => x[1]), fin = E.filter(x => x[0] >= 11.2).map(x => x[1]);
   const ms = sed.length ? Math.max(...sed) : null, mf = fin.length ? Math.min(...fin) : null;
-  add('ALZATA', ms != null && mf != null && ms < 0.62 && mf > 0.95, `bacino seduto max ${ms} · in piedi min ${mf}`);
+  add('ALZATA', ms != null && mf != null && ms < 0.62 && mf > 0.85,/* [giro 1096] in piedi 0,95 -> 0,85: i corpi non sono piu' alti 1,126 volte il dichiarato (misurato 0,929-0,935; la panca resta a 0,45) */ `bacino seduto max ${ms} · in piedi min ${mf}`);
   add('TERRA', G.piedi && G.piedi.n === 0, `scatti oltre 1,5 m/s ${G.piedi && G.piedi.n} · massima ${G.piedi && G.piedi.max} m/s`);
   add('SPALLE', G.spalle > 0, `chiamate ${G.spalle}`);
   add('SALTA', o.campioni >= 10 && o.saltaVisibile === o.campioni, `${o.saltaVisibile}/${o.campioni}`);
@@ -126,7 +126,7 @@ function giudica(o) {
     const cot = P.cotte || [0, 0];
     add('PELLE', v.length >= 4 && cot[0] === cot[1] && med <= DE_PELLE && q >= 0.6 && v[v.length - 1] <= DE_PELLE, `teste definitive ${cot[0]}/${cot[1]} · visi misurati ${v.length} · entro soglia ${(q * 100).toFixed(0)}% · dE mediana ${med} · massima ${v.length ? v[v.length - 1] : null} (soglia ${DE_PELLE}, giro 240) ${P.errore || ''} ${L.map(c => c.ruolo + ':' + c.dE + ' reso ' + c.reso + ' fig ' + c.viso).join(' | ')}`.slice(0, 700)); }
   { const C = G.cammina; add('CAMMINA', !!C && C.clip === 'walk' && C.d >= 4 && C.dPorta != null && C.dPorta <= 0.8 && C.kNero != null && C.kNero >= 0.75 && C.vmax <= 2.2, JSON.stringify(C)); }
-  { const v = (G.chini || []).filter(x => x[0] >= 5 && x[0] <= 7).map(x => x[1]), m = v.length ? Math.min(...v) : null; add('TESTE', m != null && m > 1.0, `testa piu' bassa dei chini fra 5 e 7 s: ${m} m (${v.length} campioni)`); }
+  { const v = (G.chini || []).filter(x => x[0] >= 5 && x[0] <= 7).map(x => x[1]), m = v.length ? Math.min(...v) : null; add('TESTE', m != null && m > 0.89,/* [giro 1096] 1,0 -> 0,89 (= 1,0 / 1,126, statura vera; misurato 0,995, rosso 858 ~0,55) */ `testa piu' bassa dei chini fra 5 e 7 s: ${m} m (${v.length} campioni)`); }
   { const e = ((o.pelle || {}).corpi || []).find(c => c.ruolo === 'eroe'), d = e ? +dE(e.viso, e.reso).toFixed(1) : null; add('EROE', d != null && d <= DE_PELLE, `dE viso dell'eroe ${d} (soglia ${DE_PELLE})`); }
   { const P = o.scuri || {}, L = (P.corpi || []).filter(c => c.ruolo === 'compagno').map(c => ({ ...c, dE: +dE(c.viso, c.reso).toFixed(1) })), cot = P.cotte || [0, 0];/* [giro 861] i visi scuri: tutti in soglia, tutte le teste definitive */
     add('SCURI', L.length >= 5 && cot[0] === cot[1] && L.every(c => c.dE <= DE_PELLE), `teste definitive ${cot[0]}/${cot[1]} · ${L.map(c => c.nome.split(' ').pop() + ' ' + c.dE + ' reso ' + c.reso + ' rif ' + c.viso).join(' | ')} ${P.errore || ''}`); }

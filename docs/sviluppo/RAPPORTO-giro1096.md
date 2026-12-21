@@ -13,8 +13,10 @@ ogni corpo usciva 1,126 volte la statura dichiarata (eroe da 1,86 misurato 2,06-
 
 ## Correzione
 `corpoCG23` misura la statura alla cima della testa (riquadro della posa di legame, fra 1,0 e 1,2 volte le ossa; `userData.cima1096`).
-Rosso `__CPM_NO_G1096`. Lo **spogliatoio** resta al metro di prima (`ossa1096:true`): col metro nuovo cadono ALZATA (bacino in piedi
-0,935 < 0,95), TESTE (0,996 < 1,0), la pelle dei visi (dE 19-31 contro 2,6) e l'eroe seduto china la testa: va rimisurato a parte.
+Rosso `__CPM_NO_G1096`. Anche lo **spogliatoio** e' al metro nuovo (nessuna scena usa piu' `ossa1096`). Da solo la pelle dei visi
+resta giusta (dE 2,5; i 19-31 visti prima erano carico di 3 guardiani in parallelo). Cadevano solo due soglie ASSOLUTE di
+`spogliatoio-854` tarate sui corpi alti 1,126 volte: ALZATA (bacino in piedi / statura) 0,95 -> 0,85 (misurato 0,929) e TESTE
+(capo sopra le spalle) 1,0 -> 0,89 (misurato 0,995); entrambe scalate per 1/1,126 e con margine sotto la misura.
 Il misuratore del giro 212 (`hM`) riporta la statura vera per i corpi corretti.
 
 ## Misure
@@ -23,8 +25,8 @@ Il misuratore del giro 212 (`hM`) riporta la statura vera per i corpi corretti.
 - Verdi: firma-1019, ufficio-862, bordocampo-876, infermeria-1018 (da solo; sotto carico una durata 6,6 s), presentazione-225 (verde),
   autografi-1023, intro-118, gigante-212 cerimonie (1,58-1,87 m), impegni-863, bimbi-1095, test:logic 51/51.
 - serata-261 B rosso «verde con rilievi» anche SENZA la correzione (nuca 0,0059 sulla base): preesistente, non di questo giro.
+- Spogliatoio al metro nuovo: `spogliatoio-854` PASS (verde VERDE; rossi 854, 858 su CAMMINA/TESTE/EROE, 861 su PELLE/EROE/SCURI).
 - Foto prima/dopo: project-files `giri/giro1096/`.
 
 ## Fuori
-- Spogliatoio al metro nuovo (vedi sopra).
 - Gala: la presentatrice non passa da `corpoCG23` (1,70 m, gia' giusta).
