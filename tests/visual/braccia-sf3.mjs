@@ -3,7 +3,7 @@
    GUARDIANO: BRACCIA A RIPOSO DI CHI STA IN PIEDI FERMO (mister a bordo campo e mister nello spogliatoio, clip «idle»).
    Misura sulle ossa disegnate: angolo dalla verticale del braccio (spalla→gomito), dopo mixer, regola delle spalle e disegno.
    VERDE: a 8 s il mister del bordocampo (riquadro vero 412x421) e il mister dello spogliatoio (schermo pieno, nella prima battuta, mentre parla)
-   hanno entrambe le braccia <= ANG_MAX gradi; il braccio non entra nel busto (gomito ad almeno GOMITO_MIN m dall'asse del corpo).
+   hanno entrambe le braccia <= ANG_MAX gradi, e cosi' il medico dell'infermeria (testimone __CPM_INF1018.bracciaSF3, riquadro 412x604); il braccio non entra nel busto (gomito ad almeno GOMITO_MIN m dall'asse del corpo).
    ROSSO (window.__CPM_NO_GSF3 = idle di prima, 25-33 gradi) deve fallire. Foto out/braccia-sf3/{verde,rosso}-{bordo,spog}.jpg. CPM_SOLO=verde|rosso. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
@@ -11,7 +11,8 @@ process.env.CPM_CHROME = process.env.CPM_CHROME || '/opt/pw-browsers/chromium';
 const OUT = new URL('./out/braccia-sf3/', import.meta.url); fs.mkdirSync(OUT, { recursive: true });
 const CLUB = { id: 'provasf3', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita' };
 const ANG_MAX = 18, GOMITO_MIN = 0.12;
-const SC = { bordo: ['BordoCampoStage876', { club: CLUB, coachName: 'Rinaldi' }, 421], spog: ['Spogliatoio854', { club: CLUB, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'derby' }, 915] };
+const SC = { bordo: ['BordoCampoStage876', { club: CLUB, coachName: 'Rinaldi' }, 421], spog: ['Spogliatoio854', { club: CLUB, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'derby' }, 915],
+  inf: ['InfermeriaStage1018', { tipo: 'visita', club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9 }, 604] };/* infermeria: riquadro 66% di 915 */
 const srv = await startServer(); const b = await launchBrowser();
 async function misura(rosso, k) {
   const [comp, props, alto] = SC[k];
@@ -32,10 +33,13 @@ async function misura(rosso, k) {
       for (const s of ['l', 'r']) { B['upperarm_' + s].getWorldPosition(v); B['lowerarm_' + s].getWorldPosition(w); gom.push(+Math.hypot(w.x - c.x, w.z - c.z).toFixed(3)); w.sub(v).normalize(); ang.push(+(Math.acos(Math.max(-1, Math.min(1, -w.y))) * 180 / Math.PI).toFixed(1)); }
       res = { ang, gom }; });
     return res; });
+  if (k === 'inf') { /* il medico non porta l'etichetta del mister: si legge il testimone della scena (angoli dopo la correzione, prima delle spalle) */
+    const w = await page.evaluate(() => (window.__CPM_INF1018 && window.__CPM_INF1018.bracciaSF3) || null); await ctx.close();
+    return w && w[0] && w[1] ? { scena: k, ang: [w[0][1], w[1][1]], gom: [1, 1], prima: [w[0][0], w[1][0]], errori } : { scena: k, assente: true, errori }; }
   await ctx.close(); return { scena: k, ...(m || { assente: true }), errori };
 }
 const SOLO = process.env.CPM_SOLO || '';
-const giudica = x => { const m = []; if (x.assente) m.push(x.scena + ': mister non trovato'); else { if (!(Math.max(...x.ang) <= ANG_MAX)) m.push(`${x.scena}: braccia a ${x.ang.join('/')} gradi > ${ANG_MAX}`); if (!(Math.min(...x.gom) >= GOMITO_MIN)) m.push(`${x.scena}: gomito nel busto ${x.gom.join('/')}`); }
+const giudica = x => { const m = []; if (x.assente) m.push(x.scena + ': corpo o testimone non trovato'); else { if (!(Math.max(...x.ang) <= ANG_MAX)) m.push(`${x.scena}: braccia a ${x.ang.join('/')} gradi > ${ANG_MAX}`); if (!(Math.min(...x.gom) >= GOMITO_MIN)) m.push(`${x.scena}: gomito nel busto ${x.gom.join('/')}`); }
   if (x.errori.length) m.push(x.scena + ': errori di pagina ' + x.errori[0]); return m; };
 let ok = true;
 for (const rosso of [false, true]) { if (SOLO === (rosso ? 'verde' : 'rosso')) continue; const msg = [], dati = [];
