@@ -67399,7 +67399,12 @@ const CAREER_MILESTONES=[
   {id:"ovr80",check:p=>(p.ovr||60)>=80,txt:"🌟 Livello 80 — TOP PLAYER!",color:TH.txAmber},
   {id:"ovr90",big:true,check:p=>(p.ovr||60)>=90,txt:"✨ Livello 90 — FUORICLASSE assoluto!",color:TH.accentText,sub:"Hai raggiunto la vetta del calcio mondiale. Rispettato da tutti."},
   // [7.8.21 collaudo tester «crea nuove milestone»] tier superiori + assist
-  {id:"g150",big:true,check:p=>(p.totalGoals||0)>=150,txt:"🔱 CENTOCINQUANTA GOL! Bomber leggendario.",color:"#be123c",sub:"Un totale che ti mette tra i più grandi realizzatori di sempre."},
+  {id:"g150",gol:150,big:true,check:p=>(p.totalGoals||0)>=150,txt:"🔱 CENTOCINQUANTA GOL! Bomber leggendario.",color:"#be123c",sub:"Un totale che ti mette tra i più grandi realizzatori di sempre."},
+  /* [giro 1137 · PO-435] tappe fino a 500 gol: messaggio, maglia celebrativa, voce nell'albo del Profilo, festa dei tifosi (vedi aggiungiTappa435) */
+  {id:"g200",gol:200,big:true,check:p=>(p.totalGoals||0)>=200,txt:"🎽 DUECENTO GOL! Una bandiera del gol.",color:"#be123c",sub:"Duecento volte hai fatto alzare lo stadio."},
+  {id:"g300",gol:300,big:true,check:p=>(p.totalGoals||0)>=300,txt:"🏅 TRECENTO GOL! Entri tra i grandissimi.",color:TH.accentText,sub:"Trecento reti: i numeri di un campione che resta."},
+  {id:"g400",gol:400,big:true,check:p=>(p.totalGoals||0)>=400,txt:"🌟 QUATTROCENTO GOL! Quasi irraggiungibile.",color:TH.goldText,sub:"Pochissimi nella storia del calcio sono arrivati fin qui."},
+  {id:"g500",gol:500,big:true,check:p=>(p.totalGoals||0)>=500,txt:"👑 CINQUECENTO GOL! Sei una leggenda.",color:TH.goldText,sub:"Cinquecento gol. Il tuo nome resta scritto per sempre."},
   {id:"m200",big:true,check:p=>(p.totalMatches||0)>=200,txt:"🏛️ 200 PRESENZE! Una carriera monumentale.",color:TH.accentText,sub:"Duecento partite di dedizione. Una bandiera vivente."},
   {id:"a10",check:p=>(p.totalAssists||0)>=10,txt:"🎯 10 assist in carriera — sai far giocare la squadra!",color:"#0891b2"},
   {id:"a25",check:p=>(p.totalAssists||0)>=25,txt:"🎨 25 assist in carriera! Rifinitore di classe.",color:TH.goldText},
@@ -67441,6 +67446,35 @@ function CardSfide390({player}){const at=sfide390Attive(player);if(!at.length)re
       <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{a.d}{a.m>1&&!a.fatta?" · "+a.v+"/"+a.m:""}{a.fatta&&a.season?" · compiuta nella stagione "+a.season:""}</div>
       {a.m>1&&!a.fatta&&<div style={{height:4,borderRadius:RAD.pill,background:TH.cardBorder,marginTop:6}}><div style={{width:Math.round(100*a.v/a.m)+"%",height:4,borderRadius:RAD.pill,background:TH.accentText}}/></div>}
     </div>))}
+  </Card>);}
+/* [giro 1137 · PO-435] TRAGUARDI DI GOL FINO A 500 (decisione di Antonio 21/12, «Si, falla»). A 150/200/300/400/500 gol di carriera:
+   messaggio (modale del traguardo), MAGLIA CELEBRATIVA nei colori del club del momento, VOCE NELL'ALBO (card del Profilo + diario) e FESTA DEI TIFOSI
+   (popolarita' e morale). Salvato p.golTappe435=[{gol,season,week,club,c,c2,msg}] (facoltativo; idempotente per gol). Rosso: __CPM_NO_G435. */
+const FESTA435={150:["{c}: lo stadio canta il tuo nome. Centocinquanta gol, e la curva non smette piu'.","Centocinquanta reti con questa maglia: i tifosi di {c} ti aspettano fuori per ringraziarti."],
+ 200:["Duecento gol! Lo stadio di {c} si ferma per applaudirti e la curva srotola uno striscione solo per te.","I tifosi di {c} accendono i fumogeni colorati: sono duecento gol e ognuno e' una festa."],
+ 300:["Trecento gol: la citta' ti dedica un coro nuovo e {c} ti consegna la maglia celebrativa davanti a tutto lo stadio.","Lo stadio di {c} si ferma. Trecento gol e un boato che non finisce piu'."],
+ 400:["Quattrocento gol! I tifosi di {c} riempiono il campo di sciarpe e ti portano in trionfo.","{c} ti dedica un murale: quattrocento gol sono storia, non statistica."],
+ 500:["Cinquecento gol! {c} e tutta la citta' in piazza per te: e' la festa piu' grande che si ricordi.","Mezzo migliaio di gol. {c} ti consegna la maglia d'oro, e i tifosi cantano fino a notte."]};
+const festaMsg435=(p,gol)=>{if(typeof window!=="undefined"&&window.__CPM_NO_G435)return"";const L=FESTA435[gol];if(!L)return"";const cl=(p.club&&(p.club.n||p.club.name))||"club";return L[hashStr(String(p.name||"")+"|"+gol)%L.length].replace("{c}",cl);};
+function Maglia435({c="#16a34a",c2="#ffffff",gol,size=64}){return(<svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={"Maglia celebrativa dei "+gol+" gol"}>
+  <path d="M30 8 L8 24 L19 43 L28 37 L28 92 L72 92 L72 37 L81 43 L92 24 L70 8 Q50 24 30 8Z" fill={c} stroke={c2} strokeWidth="2.5" strokeLinejoin="round"/>
+  <path d="M28 52 H72 V62 H28Z" fill={c2} opacity="0.35"/>
+  <path d="M38 8 Q50 20 62 8" fill="none" stroke={c2} strokeWidth="3"/>
+  <text x="50" y="50" textAnchor="middle" fontSize="20" fontWeight="800" fill={c2} fontFamily="inherit">{gol}</text>
+  <circle cx="50" cy="76" r="6" fill="#d4af37"/></svg>);}
+/* aggiunge UNA tappa all'albo (idempotente) e dà la festa: popolarita', morale, voce nel diario. p -> p */
+const aggiungiTappa435=(p,m)=>{if(typeof window!=="undefined"&&window.__CPM_NO_G435)return p;const gol=(m&&m.gol)|0;if(!gol)return p;const v=p.golTappe435||[];if(v.some(t=>t.gol===gol))return p;
+  const cl=p.club||{},msg=festaMsg435(p,gol),t={gol,season:p.season||1,week:p.week||1,club:cl.n||cl.name||"",c:cl.c||"#16a34a",c2:cl.c2||"#ffffff",msg};
+  return{...p,golTappe435:[...v,t],popularity:clamp((p.popularity||20)+(gol>=400?8:gol>=300?6:4),0,100),morale:clamp((p.morale||70)+6,0,100),
+    diary:capDiary([...(p.diary||[]),{season:t.season,week:t.week,type:"milestone",e:"🎽",headline:"Maglia dei "+gol+" gol",body:msg,color:TH.goldText}])};};
+function CardGolTappe435({player}){const v=(player.golTappe435||[]);if(!v.length||(typeof window!=="undefined"&&window.__CPM_NO_G435))return null;
+  return(<Card data-cpm="gol-tappe-435" style={{padding:"12px 14px"}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>Albo dei gol</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{player.totalGoals||0} gol in carriera · {v.length} maglie celebrative</div>
+    {v.slice().reverse().map(t=>(<div key={t.gol} data-tappa={t.gol} style={{display:"flex",gap:SP.md,alignItems:"center",padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
+      <div style={{flex:"0 0 56px"}}><Maglia435 c={t.c} c2={t.c2} gol={t.gol} size={56}/></div>
+      <div style={{minWidth:0}}><div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{t.gol} gol · S.{t.season}</div>
+        <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginTop:2}}>{t.msg||t.club}</div></div></div>))}
   </Card>);}
 /* Sprint 59 — Classifica Marcatori Live (Sprint 81: fix week guard + name dedup) */
 const generateLeagueScorers=(player,opts)=>{
@@ -68108,6 +68142,9 @@ function MilestoneCelebrationModal({milestone,onDismiss}){
         <div style={{fontSize:68,marginBottom:8,filter:`drop-shadow(0 0 18px ${milestone.color}aa)`}}>{icon}</div>
         <div style={{fontSize:FS.title,fontWeight:900,color:"#fff",marginBottom:8,lineHeight:1.25,textShadow:`0 2px 20px ${milestone.color}`}}>{title}</div>
         {milestone.sub&&<div style={{fontSize:FS.body,color:"rgba(255,255,255,0.72)",marginBottom:20,lineHeight:1.6,padding:"0 8px"}}>{milestone.sub}</div>}
+        {milestone.festa&&<div data-cpm="festa-435" style={{display:"flex",gap:SP.md,alignItems:"center",textAlign:"left",background:"rgba(255,255,255,0.08)",borderRadius:RAD.md,padding:"10px 12px",marginBottom:20}}>
+          {milestone.maglia&&<div style={{flex:"0 0 56px"}}><Maglia435 c={milestone.maglia.c} c2={milestone.maglia.c2} gol={milestone.gol} size={56}/></div>}
+          <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.85)",lineHeight:1.45}}>🎆 {milestone.festa}</div></div>}
         <div style={{width:72,height:3,background:milestone.color,borderRadius:RAD.pill,margin:"0 auto 20px",boxShadow:`0 0 14px ${milestone.color}`}}/>
         <button onClick={onDismiss} style={{background:milestone.color,color:"#fff",border:"none",borderRadius:RAD.md,padding:"13px 32px",fontWeight:800,fontSize:FS.bodyLg,cursor:"pointer",letterSpacing:"0.02em",fontFamily:"inherit"}}>🎉 Fantastico!</button>
         <div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.35)",marginTop:10}}>Tocca per chiudere</div>
@@ -74423,7 +74460,8 @@ const getThisWeekMatchday=()=>{
     if(_redCard75)setTimeout(()=>notify("🔴 ESPULSIONE! Salta la prossima partita.","#dc2626"),1600);
     setScreen("dashboard");setTab("dashboard");/*[7.95.0] via la 2ª schermata post-partita redondante: il riepilogo ended (ora in stile giornale) e l unico post-partita*/
     if(newInjured){const iT=INJURY_TYPES_META[injuryType]||{label:"Infortunio",icon:"🩹"};notify(`${iT.icon} ${iT.label}! Stop: ${injuryWeeks} settiman${injuryWeeks===1?"a":"e"}.`,TH.danger);}
-    triggeredMilestones.forEach((m,i)=>setTimeout(()=>{if(m.big)setMilestoneModal(m);else notify(m.txt,m.color);},1200+i*2400));
+    triggeredMilestones.forEach((m,i)=>setTimeout(()=>{if(m.big)setMilestoneModal(m.gol?{...m,festa:festaMsg435(player,m.gol),maglia:player.club?{c:player.club.c,c2:player.club.c2}:null}:m);else notify(m.txt,m.color);},1200+i*2400));
+    triggeredMilestones.filter(m=>m.gol).forEach(m=>setPlayer(q=>aggiungiTappa435(q,m)));/* [giro 1137 · PO-435] albo + maglia celebrativa + festa dei tifosi */
     // S41: cup match result notification (played interactively)
     if(cupCalEntry){
       const _cr=player.cup?.round||1;const _rn=["","Ottavi di Finale","Quarti di Finale","Semifinale","FINALE"][_cr]||`Turno ${_cr}`;
@@ -81511,6 +81549,7 @@ const getThisWeekMatchday=()=>{
       {/* PROFILE  (req #12 – avatar/colori) */}
       {tab==="profile"&&(
         <div style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
+          {typeof CardGolTappe435==="function"&&<CardGolTappe435 player={player}/>}{/* [giro 1137 · PO-435] */}
           {typeof CardSfide390==="function"&&<CardSfide390 player={player}/>}{/* [giro 1137 · PO-390] */}
           {(()=>{/* [giro 1135 · PO-422] La Primavera saluta: foto di gruppo (figurine dei compagni) + messaggi. Solo lettura. */
             const _s=player.primaveraSaluta1135;if(!_s||(typeof window!=='undefined'&&window.__CPM_NO_G1135))return null;

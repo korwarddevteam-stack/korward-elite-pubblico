@@ -5435,7 +5435,8 @@ const getThisWeekMatchday=()=>{
     if(_redCard75)setTimeout(()=>notify("🔴 ESPULSIONE! Salta la prossima partita.","#dc2626"),1600);
     setScreen("dashboard");setTab("dashboard");/*[7.95.0] via la 2ª schermata post-partita redondante: il riepilogo ended (ora in stile giornale) e l unico post-partita*/
     if(newInjured){const iT=INJURY_TYPES_META[injuryType]||{label:"Infortunio",icon:"🩹"};notify(`${iT.icon} ${iT.label}! Stop: ${injuryWeeks} settiman${injuryWeeks===1?"a":"e"}.`,TH.danger);}
-    triggeredMilestones.forEach((m,i)=>setTimeout(()=>{if(m.big)setMilestoneModal(m);else notify(m.txt,m.color);},1200+i*2400));
+    triggeredMilestones.forEach((m,i)=>setTimeout(()=>{if(m.big)setMilestoneModal(m.gol?{...m,festa:festaMsg435(player,m.gol),maglia:player.club?{c:player.club.c,c2:player.club.c2}:null}:m);else notify(m.txt,m.color);},1200+i*2400));
+    triggeredMilestones.filter(m=>m.gol).forEach(m=>setPlayer(q=>aggiungiTappa435(q,m)));/* [giro 1137 · PO-435] albo + maglia celebrativa + festa dei tifosi */
     // S41: cup match result notification (played interactively)
     if(cupCalEntry){
       const _cr=player.cup?.round||1;const _rn=["","Ottavi di Finale","Quarti di Finale","Semifinale","FINALE"][_cr]||`Turno ${_cr}`;
@@ -12523,6 +12524,7 @@ const getThisWeekMatchday=()=>{
       {/* PROFILE  (req #12 – avatar/colori) */}
       {tab==="profile"&&(
         <div style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
+          {typeof CardGolTappe435==="function"&&<CardGolTappe435 player={player}/>}{/* [giro 1137 · PO-435] */}
           {typeof CardSfide390==="function"&&<CardSfide390 player={player}/>}{/* [giro 1137 · PO-390] */}
           {(()=>{/* [giro 1135 · PO-422] La Primavera saluta: foto di gruppo (figurine dei compagni) + messaggi. Solo lettura. */
             const _s=player.primaveraSaluta1135;if(!_s||(typeof window!=='undefined'&&window.__CPM_NO_G1135))return null;
