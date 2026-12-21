@@ -4401,6 +4401,22 @@ function ThreeMatchView(props){
       else{/* boxed outline */x.strokeStyle=fg;x.lineWidth=8;x.strokeRect(20,20,984,120);x.fillStyle=fg;const _bt=b[0]+" · "+_adTag(b).toUpperCase();_fit(_bt,944,66,"900");x.fillText(_bt,512,82);}
       return _tex758(c,8);};
     const _adSeed44=(props.adSeed>>>0)||1;
+    /* [giro hl2112 pezzo 17 — rosso __CPM_NO_G2112P] la striscia LED a terra (giro 245/3DV-2) era fatta di scatole a tinta
+       unita: negli highlight da vicino si leggevano come lastre colorate (oliva, granata, grigio) davanti ai cartelloni.
+       Ora ogni segmento ha la faccia di un pannello LED: cornice scura, griglia di punti e un marchio di fantasia della
+       stessa lista dei cartelloni (stessa lingua di casa). L'onda di colore resta (la tinta moltiplica la trama: la scritta
+       prende il colore pieno, il fondo resta scuro). Una trama per marchio, condivisa fra i segmenti. */
+    try{if(!(typeof window!=='undefined'&&window.__CPM_NO_G2112P)){
+      const _ledTex2112=(b)=>_memoTex535("led2112|"+String(b&&b[0]),()=>{const c=document.createElement("canvas");c.width=512;c.height=96;const x=c.getContext("2d");
+        x.fillStyle="#2a2d33";x.fillRect(0,0,512,96);
+        x.textAlign="center";x.textBaseline="middle";let px=58;const t=String(b[0]).toUpperCase();x.font=`900 ${px}px Arial`;while(px>18&&x.measureText(t).width>400){px-=2;x.font=`900 ${px}px Arial`;}
+        x.fillStyle="#ffffff";x.fillText(t,256,50);x.fillRect(14,44,14,12);x.fillRect(484,44,14,12);
+        x.fillStyle="rgba(0,0,0,0.42)";for(let yy=0;yy<96;yy+=4)x.fillRect(0,yy,512,1);for(let xx=0;xx<512;xx+=4)x.fillRect(xx,0,1,96);
+        x.fillStyle="#0b0c0f";x.fillRect(0,0,512,8);x.fillRect(0,88,512,8);x.fillRect(0,0,6,96);x.fillRect(506,0,6,96);
+        return _tex758(c,4);});
+      let _nl=0;for(let i=0;i<ledStrips.length;i++){const m=ledStrips[i];const b=AD_BRANDS[(_adSeed44+((i%LED_SEG)%6)*3)%AD_BRANDS.length];m.material.map=_ledTex2112(b);m.material.needsUpdate=true;m.userData.led2112=1;_nl++;}
+      if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_LED2112={segmenti:_nl,trame:new Set(ledStrips.map(m=>m.material.map&&m.material.map.uuid)).size};
+    }}catch(_e){try{window.__CPM_LED2112_ERR=String(_e&&_e.message||_e);}catch(_e2){}}
     const _adPal=[["#140a0e","#d27f8c"],["#180c10","#ffffff"],["#140a0e","#cf6d7e"]];// 5.49.14: logo ELEVORA in GRANATA CHIARO (non più azzurro)
     /* [7.105.0 collaudo PO «alcuni cartelloni si accavallano, non si leggono, fanno effetto lampeggiante»] CAUSA: i
        board erano larghi 13 ma distanziati solo 11-12 → si SOVRAPPONEVANO (testo tagliato ai bordi) e, essendo due

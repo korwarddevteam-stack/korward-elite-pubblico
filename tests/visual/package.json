@@ -510,6 +510,7 @@
     "galleria-stadi": "node galleria-stadi.mjs",
     "stadi-70": "node stadi-70.mjs",
     "stadi-071": "node stadi-071.mjs",
+    "led-2112": "node led-2112.mjs && { CPM_ROSSO=1 CPM_CASI=provino node led-2112.mjs; test $? -eq 1; }",
     "angoli-2112": "node angoli-2112.mjs && { CPM_ROSSO=1 CPM_CASI=comunale:18000,spagnolo:50000 node angoli-2112.mjs; test $? -eq 1; }",
     "conduzione-70": "node conduzione-70.mjs",
     "muro-70": "node muro-70.mjs",
