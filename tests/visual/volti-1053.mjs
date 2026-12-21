@@ -24,8 +24,14 @@ async function braccio(flags) { const per = { foto: [], corpi: [], err: [] };
     } catch (e) { per.err.push(`${tod}: ${String(e && e.message || e).slice(0, 160)}`); } }
   const sc = per.foto.map(x => x.scuri);
   return { n: per.foto.length, scuriMed: sc.length ? +med(sc).toFixed(2) : null, scuri: sc, chiariMax: per.foto.length ? Math.max(...per.foto.map(x => x.chiari)) : null, dLcorpi: per.corpi.length ? +med(per.corpi).toFixed(1) : null, err: per.err }; }
-if (SOLO.includes('verde')) out.verde = await braccio([]);
-if (SOLO.includes('rosso')) out.rosso = await braccio(['__CPM_NO_G1053']);
+/* [giro 1099 · PO-1329] ENTRAMBI i bracci senza l'ombra sotto il mento del giro 1056 (window.__CPM_NO_G1056): e' un'ombra VOLUTA, accesa
+   proprio in partita di giorno e al tramonto, e la misura degli scuri la contava come ombra doppia. Misurato di giorno, 10 foto per braccio,
+   scuri per decimo di riga del viso con 1056 accesa/spenta: righe 0,2-0,8 uguali (1,6/2,5 · 2,0/2,8 · 4,9/5,3 · 1,2/1,5 · 2,1/2,4 · 2,4/1,8),
+   righe 0,8-0,95 (sotto la mascella) 4,3/0,7 e 5,6/0,5. Con 1056 accesa la mediana del verde saliva a 4,52 % (soglia 2,2; treno 18/12 rosso),
+   spenta 1,45 %. L'ombra del mento ha il suo guardiano (ombra-1056); qui si misura solo l'ombra del ritratto contata due volte. */
+const SENZA1056 = ['__CPM_NO_G1056'];
+if (SOLO.includes('verde')) out.verde = await braccio(SENZA1056);
+if (SOLO.includes('rosso')) out.rosso = await braccio(['__CPM_NO_G1053', ...SENZA1056]);
 await b.close(); srv.close();
 fs.mkdirSync('out/g1053', { recursive: true }); fs.writeFileSync('out/g1053/volti-1053.json', JSON.stringify(out, null, 1));
 for (const k in out) { const o = out[k]; console.log(`${k}: foto ${o.n} · scuri mediana ${o.scuriMed} % ${JSON.stringify(o.scuri)} · chiari max ${o.chiariMax} % · dL corpi mediana ${o.dLcorpi}${o.err.length ? ' · ' + o.err.join(' | ') : ''}`); }

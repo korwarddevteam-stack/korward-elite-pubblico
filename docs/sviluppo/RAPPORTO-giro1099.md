@@ -17,7 +17,13 @@ volti-1053, capelli-526, uno per commit. Regola di Antonio (16/12): scene 3D det
   Misure: capelli-526 VERDE (notte ingresso max 2,5 · serata 3,4 · giorno ingresso 1,4 · serata 3,5; il rosso della sonda vede la
   fascia 36-40 punti). Prova del rosso del giro: con `CPM_FLAGS=__CPM_NO_G1099` il vice torna 587 a 6,2 punti.
   Foto prima/dopo: project-files `giri/giro1099/vice-ospite-prima-dopo.png`.
-- **volti-1053**: vedi sotto (in corso).
+- **volti-1053**: rosso vero DA SOLO (verde: mediana degli scuri 4,52 % contro la soglia 2,2), ma non per i volti: il guardiano
+  contava come «ombra doppia» l'ombra VOLUTA sotto il mento del giro 1056, nata dopo di lui e accesa proprio in partita di giorno e al
+  tramonto. Misurato (di giorno, 10 foto per braccio, scuri per decimo di riga del viso, 1056 accesa/spenta): righe 0,2-0,8 uguali,
+  righe 0,8-0,95 4,3/0,7 e 5,6/0,5. Con 1056 spenta il verde torna 1,45 %. Correzione nello STRUMENTO: entrambi i bracci di volti-1053
+  girano con `__CPM_NO_G1056` (l'ombra del mento ha il suo guardiano, ombra-1056); soglie invariate. Esito: verde 1,36 % (chiari max
+  0,77), rosso 4,38 %: VERDE e il rosso si vede. Nota: in una passata il verde ha avuto una foto con chiari 3,28 % (soglia 3), nella
+  successiva 0,77: la soglia dei chiari e' vicina al rumore fra corse, da guardare se torna.
 
 ## Fuori
 - Il volto nuovo del vice (859) ha la basetta scura sulla tempia di sinistra (-6,4 punti, scuro e non chiaro): non e' il difetto del
