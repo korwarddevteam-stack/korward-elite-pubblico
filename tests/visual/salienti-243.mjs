@@ -47,8 +47,12 @@ async function alPrepartita(page) {
         bottoni: pp ? [...pp.querySelectorAll('button')].map(x => (c => (c.querySelectorAll('[data-cpm$="-nota"]').forEach(n => n.remove()), (c.textContent || '').trim()))(x.cloneNode(true))) : [], testo: pp ? (pp.innerText || '').slice(0, 120).replace(/\s+/g, ' ') : '' }; }).catch(() => null);
     if (s && s.pp && s.f === 'matchday') return s;
     if (s && s.f && s.f !== 'matchday') return { ...s, fuori: true };
+    /* [giro 1129 PO-1360] la schermata pre-partita si DISEGNA prima che l'effetto di montaggio installi __CPM_PHASE: con la fase ancora
+       null il giro sotto cliccava «Gioca la partita» DENTRO la pre-partita e la gara andava alle formazioni (B: «pre-partita non
+       raggiunta, f formations», in tutte e due le corse del treno 1133). Con la pre-partita a schermo si aspetta la fase, non si clicca. */
+    if (s && s.pp && s.f == null) { await sleep(200); continue; }
     await page.evaluate(() => { try { const C = window.__CPM_CAREER; if (C && C.dismiss) C.dismiss(); } catch (e) {}
-      const B = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null && /^(Gioca la partita|Gioca · parti dalla panchina|Continua|Avanti|Vai in campo|In campo|Entra in campo|Chiudi|OK|Ok)/i.test((x.textContent || '').trim()));
+      const B = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null && !x.closest('[data-cpm="prepartita23"]')/* [giro 1129] mai dentro la pre-partita */ && /^(Gioca la partita|Gioca · parti dalla panchina|Continua|Avanti|Vai in campo|In campo|Entra in campo|Chiudi|OK|Ok)/i.test((x.textContent || '').trim()));
       const b = B[B.length - 1]; if (b) b.click(); }).catch(() => {});
     await sleep(500);
   }
@@ -73,7 +77,13 @@ async function daPrompt(page, W, tipo) {
 }
 /* dal TASTO PRINCIPALE della home (avanza23) con un torneo della Nazionale in corso */
 async function daHome(page, W, patch) {
-  await page.evaluate(({ w, p }) => window.__CPM_CAREER.patch({ week: w, weekLived: true, ...p }), { w: W, p: patch }); await sleep(700);
+  /* [giro 1129 PO-1360] dal giro 723 (decisione PO-961) la Coppa delle Nazioni e la fase finale di Europeo/Mondiale aspettano l'estate
+     (settimana > 38, `_emInAttesa`/`_ncqInAttesa` in src/18): alla settimana di lega il tasto principale apriva un'AMICHEVOLE (pre-partita
+     «Amichevole internazionale» nei percorsi Coppa delle Nazioni/Mondiale, e la partita B del Mondiale non contava nel girone). Ora quei
+     tornei si aprono in estate, come nel gioco. Le qualificazioni (senza qualWeeks) restano alla settimana di lega. */
+  const em = patch && patch.euroMondiale, nc = patch && patch.nationsCupQueue;
+  const estate = !process.env.CPM_NO_ESTATE1129 && ((nc && nc.active) || (em && em.active && em.phase !== 'qualificazioni'));
+  await page.evaluate(({ w, p }) => window.__CPM_CAREER.patch({ week: w, weekLived: true, ...p }), { w: estate ? 39 : W, p: patch }); await sleep(700);
   await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} }); await sleep(1300);/* il freno ai tocchi (1,2 s) */
   const clic = await page.evaluate(() => { const b = document.querySelector('[data-cpm="avanza23"]'); if (!b || b.disabled) return (b ? 'disabilitato' : 'assente'); b.click(); return true; });
   if (clic !== true) return { nonGiudicato: 'tasto principale della home ' + clic };
@@ -95,13 +105,16 @@ async function percorsi(rosso) {
     for (const [nome, tipo] of [['campionato', null], ['coppa nazionale', 'cup'], ['Europa girone', 'euro_group'], ['Europa eliminazione diretta', 'euro'], ['Nazionale amichevole', 'national']]) {
       const r = await daPrompt(A.page, W, tipo); giudica(`A prompt → pre-partita · ${nome}: il tasto c'e'`, r, true); if (r && r.pp) await allaHome(A.page);
     }
+    /* [giro 1129 PO-1360] la panchina PRIMA dei tornei della Nazionale: quelli ora si aprono in estate (settimana 39) e la gara lasciata in
+       sospeso con «Torna alla home» non deve fare da sfondo al prompt di lega. La decisione forzata si spegne dopo. */
+    await A.page.evaluate((t) => { window.__CPM_CD229 = 'bench'; window.__CPM_CAREER.patch(t); }, torneiSpenti);
+    { const r = await daPrompt(A.page, W, null); const panca = !!(r && r.pp); giudica(rosso ? 'A panchina → pre-partita · campionato: il tasto NON c\'e\' (rosso 243: il tasto non esiste)' : 'A panchina → pre-partita · campionato: il tasto c\'e\' (giro 253, decisione PO 17/11)', (r && r.pp && !/panchina/.test(r.ingresso || '')) ? { nonGiudicato: 'il prompt non era da panchina: ' + r.ingresso } : r, !rosso); if (panca) await allaHome(A.page); }
+    await A.page.evaluate(() => { window.__CPM_CD229 = null; });
     const s = await A.page.evaluate(() => window.__CPM_CAREER.snapshot());
     for (const [nome, patch] of [['Coppa delle Nazioni', NC(s)], ['Europeo qualificazioni', EM('Europeo', 'qualificazioni')], ['Mondiale gironi', EM('Mondiale', 'group')],
       ['Mondiale eliminazione diretta', EM('Mondiale', 'quarti', { koPhase: 'quarti', koOpponent: 'Germania' })]]) {
       const r = await daHome(A.page, W, patch); giudica(`A tasto principale della home → pre-partita · ${nome}: il tasto c'e'`, r, true); if (r && r.pp) await allaHome(A.page);
     }
-    await A.page.evaluate((t) => { window.__CPM_CD229 = 'bench'; window.__CPM_CAREER.patch(t); }, torneiSpenti);
-    { const r = await daPrompt(A.page, W, null); const panca = !!(r && r.pp); giudica(rosso ? 'A panchina → pre-partita · campionato: il tasto NON c\'e\' (rosso 243: il tasto non esiste)' : 'A panchina → pre-partita · campionato: il tasto c\'e\' (giro 253, decisione PO 17/11)', (r && r.pp && !/panchina/.test(r.ingresso || '')) ? { nonGiudicato: 'il prompt non era da panchina: ' + r.ingresso } : r, !rosso); if (panca) await allaHome(A.page); }
     await A.page.evaluate(() => { window.__CPM_CD229 = null; });
     P.push({ nome: 'A errori di pagina', ok: A.errs.length === 0, info: J(A.errs.slice(0, 3)) });
   } catch (e) { P.push({ nome: 'A flusso dei percorsi', ok: false, info: String(e.message).slice(0, 160) }); }
@@ -116,6 +129,7 @@ async function gioca(tipo, rosso) {
     const s0 = await A.page.evaluate(() => window.__CPM_CAREER.snapshot()); out.caps0 = s0.nationalCaps | 0;
     const r = tipo === 'mondiale' ? await daHome(A.page, A.W, EM('Mondiale', 'group')) : await daPrompt(A.page, A.W, 'national');
     out.prepartita = !!(r && r.pp); out.tasto = !!(r && r.solo);
+    out.testo = r && r.testo; if (tipo === 'mondiale' && out.prepartita && !/MONDIALE|Girone|gironi/i.test(out.testo || '')) throw new Error('la pre-partita non e\' quella del Mondiale: ' + out.testo);
     if (!out.prepartita) throw new Error('pre-partita non raggiunta: ' + J(r));
     if (!out.tasto) throw new Error('tasto dei momenti salienti assente nella schermata pre-partita');
     await A.page.evaluate(() => document.querySelector('[data-cpm="solo-243"]').click()); await sleep(800);
