@@ -29,3 +29,12 @@ Rosso `window.__CPM_NO_G1348` = il pullman anche in Europa: verificato ROSSO.
 ## Controlli
 aereo-1348 VERDE (rosso ROSSO) · pullman-1020 PASS · test:logic 51/51 · check-src · mappa-unica 0.
 Non girato: catena completa (la scena e' fuori dalla partita; sotto ?cpmtest=1 resta spenta come quella del pullman).
+
+## Seconda passata · Antonio 21/12 05:17 «Migliora la grafica, rendila moderna!»
+- jet: muso a ogiva e cono di coda tirati al tornio (prima sfera schiacciata e cono dritto), vetri della cabina sul muso, vernice lucida
+  col trasparente (MeshPhysicalMaterial, ripiego Standard), livrea «swoosh» che dal ventre sale sui fianchi e avvolge la coda nel colore
+  del club col filo del secondo, ventre grigio perla, motori bianchi col labbro nel colore del club, nome del club piu' grande, alette piegate;
+- piazzale umido: cemento lucido, pozze di luce sotto i pali, riflessi allungati delle luci blu;
+- terminal di vetro curvo con riflessi e striscia LED sotto la pensilina sospesa, torre di controllo affusolata con la cabina vetrata;
+- vignettatura da ripresa; scaletta alla porta posteriore (davanti lasciava coperti muso e nome), inquadratura finale di tre quarti con tutto l'aereo.
+Misure: aereo nel quadro 100%, da fermo 0,146 del quadro; aereo-1348 VERDE (rosso ROSSO), test:logic 51/51.
