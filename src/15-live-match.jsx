@@ -13436,7 +13436,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   <button onClick={()=>{try{window.__CPM_GLB_FAIL=null;}catch(_e){}setGlbFail(null);setKickoffHold(false);if(_g196On()){_vai2D196('scelta');return;}/* [giro 196] mai i modelli di ripiego: si gioca in 2D */try{if(typeof window!=='undefined'&&window.__CPM_SHOW_PROC)window.__CPM_SHOW_PROC();}catch(_e2){}}}
                     style={{padding:"9px 18px",borderRadius:RAD.sm,border:"1px solid rgba(255,255,255,0.22)",background:"transparent",color:"rgba(255,255,255,0.62)",fontWeight:700,fontSize:FS.caption,cursor:"pointer",fontFamily:"inherit"}}>{_g196On()?"Gioca la partita in 2D":"Gioca comunque senza modelli 3D"}</button>
                 </div>)}
-              {att196&&!modo2D196&&(phase==="walkout"||phase==="playing")&&(
+              {att196&&!modo2D196&&(phase==="walkout"||phase==="playing")&&(_g1175a()?
+                <AttesaScena1175a marca="attesa196" nome="partita" pct={att196.pct} sotto={att196.motivo==="compila"||att196.motivo==="testa"||att196.motivo==="corpi"?"Ultimi ritocchi: i giocatori si preparano…":null}/>:
                 <div data-cpm="attesa196" style={{position:"absolute",inset:0,background:"#050814",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",zIndex:42,padding:"0 26px",textAlign:"center"}}>{/* [giro 196 PO-449] schermata d'attesa OPACA: dietro non si vede nessun corpo finche' non sono tutti CGTrader con clip */}
                   <div style={{fontSize:34,marginBottom:8}}>🏟️</div>
                   <div style={{fontSize:FS.bodyLg,fontWeight:900,color:"#f59e0b",letterSpacing:1.6,textTransform:"uppercase",marginBottom:8}}>Caricamento dei giocatori</div>
