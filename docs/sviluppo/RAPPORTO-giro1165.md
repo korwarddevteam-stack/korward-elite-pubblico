@@ -304,6 +304,30 @@ sulla gradinata piu' alta). stadi-071 e stadi-70 verdi. Foto `angoli-chiusi-prim
 - **Guardiano:** `npm run calze-2112`, sul testimone `__CPM_SOCKS061.oro`, che conta i pixel di tinta lontana dal contrasto. Verde: 12 trame, massimo 0. Rosso: 2.268, esce 1. Ripassato kit-061: verde.
 - **Foto:** `calzettoni-prima-dopo.jpg`.
 
+## Pezzo 21 — pioggia e neve si vedono negli highlight
+
+- **Difetto misurato.** Le gocce stavano sparse su tutto il volume dello stadio (650 su 132×64×92 u, una ogni 1.200 u³). Nel quadro di un highlight (punizione, notte, camera a ~8 u d'altezza), entro 25 u dalla camera, cadevano 1-2 gocce di pioggia e 0-2 fiocchi: da vicino la scena era asciutta.
+- **Correzione (src/12, rosso `__CPM_NO_G2112T`).** Una cortina di gocce segue la camera: cubo 24×13×24 centrato 8 u davanti all'obiettivo, gocce che rientrano dall'altro lato quando la camera si muove, stessa velocità di caduta delle altre, mai a meno di 2,5 u dall'obiettivo. Pioggia: 700 righe sottili (trama 32 px) in somma di luce, che si leggono anche sul prato chiaro; neve: 400 fiocchi piccoli. Una chiamata di disegno in più, nessuna allocazione per fotogramma. Testimone `__CPM_VEL2112`.
+- **Misura.** Guardiano `pioggia-2112` (scena disegnata, particelle `userData.meteo2112` nel quadro entro 25 u, tre letture): verde pioggia 70/86/96, neve 31/32/36, nessuna sotto 2 u; rosso 1/1/2 e 0/0/2, esce 1. Render mediano 7,8-8,4 ms col verde contro 8,3-10,2 col rosso: costo non misurabile.
+- **Foto.** `pioggia-prima-dopo.jpg` (412 px, corpi accesi, notte).
+- **Resta.** Prato bagnato senza riflesso dei riflettori e nebbia poco visibile: prossimi candidati.
+
+## Pezzo 22 — il prato bagnato specchia i riflettori
+
+- **Difetto.** Sotto la pioggia il prato era solo più scuro (×0,80): l'erba è Lambert, senza riflesso, e il bagnato non si leggeva. In TV un campo bagnato di sera specchia i riflettori in strisce lucide.
+- **Correzione (src/12, rosso `__CPM_NO_G2112U`).** Con pioggia o temporale c'è un velo additivo sul prato (`bagnato2112`, y 0,02, sotto le righe). Per ogni testata di riflettore (`faro492`, al più 8) disegna una striscia di riflesso stretta di lato e lunga in profondità, spezzata a chiazze dove ristagna l'acqua, che nasce oltre 14-34 u dalla camera, più una lucentezza di taglio debole. Di giorno disegna solo la lucentezza col colore del cielo. Un piano, una chiamata di disegno, nessuna trama.
+- **Misura.** Guardiano `bagnato-2112`: stessa camera, render con e senza velo, 4 camere di notte con pioggia. Il 99,9° percentile della differenza va da 8,7 a 154,3 (soglia: almeno una camera ≥ 25), la media resta fra 1,6 e 4,4 (soglia ≤ 6 in ogni camera: niente foschia). Notte asciutta: nessun velo. Il rosso esce 1. Render mediano a 7,4 ms con pioggia e velo, contro 7,8-8,4 senza: costo non misurabile.
+- **22b.** Il provino e molti stadi moderni non hanno testate `faro492`: le luci sono banchi sul tetto. In quel caso il velo usava 4 punti finti a quota 30. Ora legge le SpotLight vere (torri e tetto, al più 8) e la striscia scende a 0,6. Guardiano: p99,9 83-165, media 2,4-4,0.
+- **Taratura scartata.** Lobo largo e Fresnel 0,16: il campo diventava una foschia chiara. Lobo medio: aloni verdi vicino alla camera, che sembravano nebbia.
+- **Foto.** `bagnato-prima-dopo.jpg`.
+
+## Pezzo 23 — la nebbia si vede negli highlight
+
+- **Difetto misurato.** Con la nebbia, THREE.Fog partiva a 62 u. La camera di un highlight sta a 7-15 u dall'eroe e gli spalti nel quadro a circa 60 u, quindi la loro quota di nebbia era 0. Di sera, poi, la nebbia prendeva il blu notte della palette: luminanza 0,07, saturazione 0,62. Scuriva gli spalti invece di velarli.
+- **Correzione (src/12, rosso `__CPM_NO_G2112V`).** Con la nebbia: near 22, far 140, colore grigio di foschia illuminata (notte 0x4c545e, tramonto 0x5e5862, giorno 0xc2c8ce).
+- **Misura.** Guardiano `nebbia-2112`. Spalti più vicini nel quadro a 60,6 u: quota 0,33 (soglia ≥ 0,25). Porta a 48,3 u: 0,22 (soglia ≤ 0,45, resta leggibile come chiede FOG-1). Colore: luminanza 0,326, saturazione 0,11. Notte asciutta invariata (near 95). Il rosso dà quota 0 e il colore blu, ed esce 1. Costo nullo: cambiano solo due numeri e un colore.
+- **Foto.** `nebbia-prima-dopo.jpg` (highlight e vista larga). Nella vista larga di sera la curva lontana sfuma nel grigio: è voluto, perché è nebbia.
+
 ## Candidato scartato — portiere steso oltre il palo sul tiro largo
 
 Rivisto il fotogramma del censimento (tramonto, seme 2021, highlight 5): il portiere si tuffa verso un tiro che esce di poco a destra

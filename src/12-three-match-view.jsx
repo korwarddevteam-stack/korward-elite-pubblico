@@ -1882,7 +1882,7 @@ function ThreeMatchView(props){
        _spalti206 dopo buildStadium), il cielo scende, i riflettori hanno l'alone (src/11). */
     const _N206=(tod==="night")&&!(typeof window!=='undefined'&&window.__CPM_NO_G206);
     if(_N206){skyCol=new THREE.Color(skyCol).multiplyScalar(0.5).getHex();}
-    if(wfx==="fog"){fogNear=62;fogFar=190;ambInt*=0.9;}// FOG-1: era fogNear=18 → campo invisibile dalla cam larga (≥66u); ora 62→campo leggibile
+    if(wfx==="fog"){fogNear=62;fogFar=190;ambInt*=0.9;if(!(typeof window!=="undefined"&&window.__CPM_NO_G2112V)){fogNear=22;fogFar=140;fogCol=tod==="day"?0xc2c8ce:(tod==="dusk"?0x5e5862:0x4c545e);}}/* [giro hl2112 pezzo 23 — rosso __CPM_NO_G2112V] NEBBIA CHE SI VEDE NEGLI HIGHLIGHT: comincia a 22 u e chiude a 140 (non 62-190: la camera di un highlight sta a 7-15 u dall'eroe e gli spalti a 40-70, li' la nebbia non arrivava) e di sera e' foschia ILLUMINATA dai riflettori, grigia, non il blu notte della palette (che scuriva gli spalti invece di velarli). Il prato e le porte a 15-50 u restano leggibili (FOG-1). */// FOG-1: era fogNear=18 → campo invisibile dalla cam larga (≥66u); ora 62→campo leggibile
     else if(wfx==="rain"){fogNear*=0.7;fogFar*=0.7;ambInt*=0.82;sunInt*=0.6;if(tod==="day")skyCol=0x5a6b78;}
     else if(wfx==="storm"){fogNear=Math.max(fogNear*0.65,60);fogFar*=0.62;ambInt*=0.65;sunInt*=0.45;if(tod==="day")skyCol=0x3c4756;}// FOG-1: fogNear era *0.55 (→52) → campo invisibile; ora min 60
     else if(wfx==="snow"){fogNear*=0.90;fogFar*=0.97;ambInt*=1.05;if(tod==="day")skyCol=0xa8b6c4;}/* [7.0.0] nebbia neve meno aggressiva · [7.6.1 collaudo PO «sparite le porte con la neve»] fog ancora più lontano (0.85/0.92→0.90/0.97) + cielo overcast più SCURO (0xc8d8e8→0xa8b6c4) → i pali bianchi non affogano più nel fondo biancastro */
@@ -4727,9 +4727,55 @@ function ThreeMatchView(props){
       try{if(typeof window!=='undefined'){let _op=0;if(_rainTex){const d=_rainTex.image.getContext('2d').getImageData(0,0,16,16).data;for(let i=3;i<d.length;i+=4)if(d[i]>25)_op++;}
         window.__CPM_PIOGGIA458={meteo:wfx,trama:!!(isSnow?_snowTex:_rainTex),pieni:isSnow||_rainTex?+(_op/256).toFixed(3):1};}}catch(_e){}/* testimone: quota dei texel pieni della goccia (1 = quadrato pieno) */
       const wmat=new THREE.PointsMaterial({color:isSnow?0xffffff:0xbcd8ee,size:isSnow?0.48:(_rainTex?0.42:0.3),map:isSnow?_snowTex:_rainTex,transparent:true,opacity:isSnow?0.55:0.5,depthWrite:false});
-      const wpts=new THREE.Points(wgeo,wmat);scene.add(wpts);
+      const wpts=new THREE.Points(wgeo,wmat);wpts.userData.meteo2112=1;scene.add(wpts);
       wParticles={pts:wpts,pos:wpos,N,vy:isSnow?6:(wfx==="storm"?72:50),snow:isSnow};
+      /* [giro hl2112 pezzo 21 — rosso __CPM_NO_G2112T] LA PIOGGIA NON SI VEDEVA NEGLI HIGHLIGHT. Le gocce stanno sparse su tutto il
+         volume dello stadio (132×64×92): 650 su 777.000 u³, una ogni 1.200 u³. Nel tronco di camera di un highlight (camera a 7-15 u
+         dall'eroe) ne cadevano 0 entro 25 u: misurato con la sonda, pioggia e neve, di notte. Da vicino la scena era asciutta, e il
+         prato bagnato scuro non bastava a dire «piove». Ora una CORTINA segue la camera: poche centinaia di gocce in un cubo di 24×13×24
+         attorno a lei, che scorrono (se la camera si sposta, la goccia rimasta indietro rientra dall'altro lato) e cadono alla stessa
+         velocita' delle altre; piu' piccole di quelle lontane (da vicino l'attenuazione le ingrandisce) e mai a meno di 2,5 u
+         dall'obiettivo (il fiocco grosso come un pugno davanti all'eroe era il difetto 6.3.3); il cubo sta 8 u davanti alla camera, dove cade il quadro. Una chiamata di disegno in piu', nessuna
+         allocazione per fotogramma. Testimone __CPM_VEL2112. */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G2112T)){
+        const M=isSnow?(isDesktop?520:400):(wfx==="storm"?(isDesktop?1300:950):(isDesktop?1000:700)),R=12,H=13;
+        /* la goccia vicina e' una riga piu' lunga e piu' sottile (trama 32 px, riga di 2,2 px): da vicino una pioggia vera si legge a righe */
+        let _vTex=null;if(!isSnow&&_rainTex){const _c=document.createElement('canvas');_c.width=_c.height=32;const _x=_c.getContext('2d');const _g=_x.createLinearGradient(0,0,0,32);
+          _g.addColorStop(0,'rgba(255,255,255,0)');_g.addColorStop(0.55,'rgba(255,255,255,1)');_g.addColorStop(1,'rgba(255,255,255,0)');_x.fillStyle=_g;_x.fillRect(14.9,0,2.2,32);_vTex=new THREE.CanvasTexture(_c);}
+        const vpos=new Float32Array(M*3);for(let i=0;i<M;i++){vpos[i*3]=(Math.random()-0.5)*2*R;vpos[i*3+1]=Math.random()*H;vpos[i*3+2]=(Math.random()-0.5)*2*R;}
+        const vgeo=new THREE.BufferGeometry();vgeo.setAttribute('position',new THREE.BufferAttribute(vpos,3));
+        const vmat=new THREE.PointsMaterial({color:isSnow?0xffffff:0xc8e0f4,size:isSnow?0.24:(_vTex?0.62:0.12),map:isSnow?_snowTex:_vTex,transparent:true,opacity:isSnow?0.7:0.6,depthWrite:false,blending:isSnow?THREE.NormalBlending:THREE.AdditiveBlending});/* la goccia vicina SOMMA luce (riflette i riflettori): si legge anche sul prato chiaro */
+        const vpts=new THREE.Points(vgeo,vmat);vpts.frustumCulled=false;vpts.name='cortina2112';vpts.userData.meteo2112=1;scene.add(vpts);
+        wParticles.vel={pts:vpts,pos:vpos,M,R,H,ini:false};
+      }
     }
+    /* [giro hl2112 pezzo 22 — rosso __CPM_NO_G2112U] IL PRATO BAGNATO NON LUCCICAVA. Sotto la pioggia il prato era solo piu' scuro
+       (x0,80): il materiale dell'erba e' Lambert, senza riflesso, quindi il bagnato non si leggeva — in TV il campo bagnato di sera
+       specchia i riflettori in strisce lucide verso le torri e luccica di taglio. Ora, con pioggia o temporale, un velo sottile sopra
+       il prato (sotto le righe: y 0,02) SOMMA luce: per ogni riflettore (testata di torre o banco sul tetto) il riflesso speculare del suo punto (stretto di lato,
+       lungo in profondita': la striscia verso la torre come sull'acqua), piu' una lucentezza di taglio (Fresnel) e chiazze morbide dove ristagna l'acqua; i riflessi nascono oltre 14-34 u dalla camera (piu' vicino
+       sarebbero aloni, non riflessi).
+       Di giorno niente lobi (il sole e' coperto): solo la lucentezza di taglio col colore del cielo. Un piano, una chiamata di disegno,
+       nessuna trama, niente nebbia nel materiale (si spegne con la distanza dalla camera). Testimone __CPM_BAGNATO2112. */
+    if((wfx==="rain"||wfx==="storm")&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112U)){try{
+      const _L=[];scene.updateMatrixWorld(true);const _w=new THREE.Vector3();
+      scene.traverse(o=>{if(_L.length<8&&o.isSpotLight){o.getWorldPosition(_w);if(!_L.some(q=>q.distanceTo(_w)<6))_L.push(_w.clone());}});/* i riflettori veri: le SpotLight delle torri e dei banchi sul tetto */
+      if(!_L.length&&tod!=="day")for(const sx of[-1,1])for(const sz of[-1,1])_L.push(new THREE.Vector3(sx*46,30,sz*38));/* stadio senza torri: luci sul bordo del tetto */
+      const _night=tod!=="day",_nL=_night?_L.length:0;while(_L.length<8)_L.push(new THREE.Vector3(0,-100,0));
+      const _bm=new THREE.ShaderMaterial({uniforms:{uL:{value:_L},uN:{value:_nL},uCol:{value:new THREE.Color(_night?pal.flood:0xaab6c2)},uI:{value:wfx==="storm"?1.15:1.0},uFr:{value:_night?0.05:0.09}},
+        vertexShader:"varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}",
+        fragmentShader:"uniform vec3 uL[8];uniform int uN;uniform vec3 uCol;uniform float uI;uniform float uFr;varying vec3 vW;"+
+          "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}"+
+          "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}"+
+          "void main(){vec3 V=normalize(cameraPosition-vW);vec3 R=reflect(-V,vec3(0.0,1.0,0.0));float s=0.0;"+
+          "for(int i=0;i<8;i++){if(i>=uN)break;vec3 L=normalize(uL[i]-vW);float d=max(dot(R,L),0.0);float az=max(dot(normalize(R.xz),normalize(L.xz)),0.0);float de=R.y-L.y;s+=pow(az,2500.0)*exp(-de*de*30.0)*0.6;}"+
+          "float pz=0.15+1.6*smoothstep(0.3,0.62,n(vW.xz*0.13)*0.6+n(vW.xz*0.9+7.0)*0.4);float fr=pow(1.0-max(V.y,0.0),4.0)*uFr;"+
+          "float dc=length(cameraPosition-vW);float fd=1.0-smoothstep(70.0,140.0,dc);"+
+          "float fn=smoothstep(14.0,34.0,dc);gl_FragColor=vec4(uCol*((s*pz*fn+fr*(0.6+0.5*pz))*uI*fd),1.0);}",
+        transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false});
+      const _bp=new THREE.Mesh(new THREE.PlaneGeometry(_GRL,_GRW),_bm);_bp.rotation.x=-Math.PI/2;_bp.position.y=0.02;_bp.name='bagnato2112';_bp.renderOrder=-1;scene.add(_bp);
+      try{if(typeof window!=='undefined')window.__CPM_BAGNATO2112={meteo:wfx,luci:_nL,tod};}catch(_e){}
+    }catch(_e2112u){}}
     if(wfx==="storm"){flashLight=new THREE.PointLight(0xbfe4ff,0,420);flashLight.position.set(0,130,0);scene.add(flashLight);flashLight.userData.t=0;}
 
     // Sprint 3D-G2: Stadio vivo — arbitro, guardalinee, panchine
@@ -5259,7 +5305,7 @@ function ThreeMatchView(props){
       /* artefatti: la scena intera col pannello tinto di magenta pieno; dentro la maschera del pannello, quanti pixel non sono magenta */
       if(jb&&nB){const m0=jb.board.material,mg=new THREE.MeshBasicMaterial({color:0xff00ff,side:THREE.DoubleSide,fog:false,toneMapped:false,transparent:m0.transparent,depthWrite:m0.depthWrite});
         /* fumogeni e coriandoli dell'ingresso passano davanti di proposito e per pochi secondi, la pioggia e' meteo: non sono ostacoli fissi, si tolgono dalla misura */
-        const fx=[];try{if(_G206){for(const f of _G206.fumo)fx.push([f,f.visible]);if(_G206.cori)fx.push([_G206.cori,_G206.cori.visible]);}if(wParticles&&wParticles.pts)fx.push([wParticles.pts,wParticles.pts.visible]);}catch(_e){}/* + la pioggia: e' meteo, si giudica a parte (__CPM_PIOGGIA458) */for(const [o] of fx)o.visible=false;
+        const fx=[];try{if(_G206){for(const f of _G206.fumo)fx.push([f,f.visible]);if(_G206.cori)fx.push([_G206.cori,_G206.cori.visible]);}if(wParticles&&wParticles.pts)fx.push([wParticles.pts,wParticles.pts.visible]);if(wParticles&&wParticles.vel)fx.push([wParticles.vel.pts,wParticles.vel.pts.visible]);}catch(_e){}/* + la pioggia: e' meteo, si giudica a parte (__CPM_PIOGGIA458) */for(const [o] of fx)o.visible=false;
         jb.board.material=mg;renderer.setRenderTarget(rt);renderer.clear();renderer.render(scene,camera);renderer.readRenderTargetPixels(rt,0,0,W,H,buf);renderer.setRenderTarget(null);jb.board.material=m0;mg.dispose();
         for(const [o,v] of fx)o.visible=v;
         let nA=0;const pc=[];for(let i=0;i<W*H;i++){if(!mB[i])continue;const r=buf[i*4],g=buf[i*4+1],b=buf[i*4+2];if(!(r>200&&g<60&&b>200)){nA++;if(pc.length<400&&(nA%3===1))pc.push([((i%W)+0.5)/W*2-1,(Math.floor(i/W)+0.5)/H*2-1]);}}sr.current._pc458=pc;
@@ -16416,6 +16462,19 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           if(arr[i*3+1]<0){arr[i*3+1]=64;arr[i*3]=(Math.random()-0.5)*132;arr[i*3+2]=(Math.random()-0.5)*92;}
         }
         wp.pts.geometry.attributes.position.needsUpdate=true;
+        if(wp.vel){const v=wp.vel,a=v.pos,R=v.R,R2=2*R,cy=camera.position.y;camera.getWorldDirection(v.dir||(v.dir=new THREE.Vector3()));const _hl=Math.hypot(v.dir.x,v.dir.z)||1;/* il cubo sta DAVANTI all'obiettivo (8 u lungo lo sguardo in pianta), dove cade il quadro */const cx=camera.position.x+v.dir.x/_hl*8,cz=camera.position.z+v.dir.z/_hl*8,ox=camera.position.x,oz=camera.position.z;
+          if(!v.ini){v.ini=true;for(let i=0;i<v.M;i++){a[i*3]+=cx;a[i*3+2]+=cz;}}/* prima volta: il cubo nasce attorno alla camera */
+          const top=Math.max(v.H,cy+6);
+          for(let i=0;i<v.M;i++){const j=i*3;a[j+1]-=fall;
+            if(wp.snow){a[j]+=Math.sin(now*0.001+i)*0.03;a[j+2]+=Math.cos(now*0.0012+i)*0.02;}
+            let dx=a[j]-cx,dz=a[j+2]-cz;if(dx>R){a[j]-=R2;dx-=R2;}else if(dx<-R){a[j]+=R2;dx+=R2;}if(dz>R){a[j+2]-=R2;dz-=R2;}else if(dz<-R){a[j+2]+=R2;dz+=R2;}
+            if(a[j+1]<0)a[j+1]+=top;
+            const ex=a[j]-ox,ez=a[j+2]-oz,dy=a[j+1]-cy,q=ex*ex+dy*dy+ez*ez;if(q<6.25){const k=2.5/Math.sqrt(q+1e-4);a[j]=ox+ex*k;a[j+2]=oz+ez*k;}/* mai a meno di 2,5 u dall'obiettivo */}
+          v.pts.geometry.attributes.position.needsUpdate=true;
+          if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)&&((v.f=(v.f|0)+1)%15===0)){try{camera.updateMatrixWorld(true);const P=new THREE.Vector3();let n=0,nl=0;
+            for(let i=0;i<v.M;i++){P.set(a[i*3],a[i*3+1],a[i*3+2]);const d=P.distanceTo(camera.position);P.project(camera);if(P.z<1&&Math.abs(P.x)<=1&&Math.abs(P.y)<=1&&d<25)n++;}
+            for(let i=0;i<wp.N;i++){P.set(arr[i*3],arr[i*3+1],arr[i*3+2]);const d=P.distanceTo(camera.position);P.project(camera);if(P.z<1&&Math.abs(P.x)<=1&&Math.abs(P.y)<=1&&d<25)nl++;}
+            window.__CPM_VEL2112={meteo:wp.snow?'snow':'rain',M:v.M,inQuadro:n,lontane:nl};}catch(_e){}}}
       }
       if(flashLight){
         if(flashLight.userData.t<=0&&Math.random()<0.004)flashLight.userData.t=0.2;

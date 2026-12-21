@@ -12500,16 +12500,7 @@ const getThisWeekMatchday=()=>{
                     <div style={{fontSize:FS.caption,color:TH.faint}}>l'anno al club</div></div>
                 </div>
                 <div style={{fontSize:FS.caption,color:TH.faint,marginTop:6,lineHeight:1.4}}>Porta {_fmtM(_sp.annual)} l'anno al mercato del club, più un bonus per promozione o alta classifica.</div>{/* [7.999.49 parte A] testo corto, niente maiuscolo gridato */}
-                {(()=>{const _of=player.clubSponsorOffers;if(!_of||_of.clubId!==(club.id||club.n)||!Array.isArray(_of.offers)||(typeof window!=='undefined'&&window.__CPM_NO_G1091))return null;/* [giro 1091 · PO-1321] due offerte: si sceglie qui */
-                  return(<div data-cpm="sponsor-offerte-1091" style={{marginTop:8,paddingTop:8,borderTop:"1px solid "+TH.divider}}>
-                    <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.text,marginBottom:6}}>Il contratto è scaduto: scegli il nuovo sponsor</div>
-                    {_of.offers.map((o,i)=>(<div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:6}}>
-                      <div style={{minWidth:0}}><div style={{fontSize:FS.body,fontWeight:FW.black,color:TH.text}}>{o.name}</div>
-                        <div style={{fontSize:FS.caption,color:TH.faint}}>{o.kind==="ricco"?"Ricco":"Sicuro"} · {_fmtM(o.annual)} l'anno · {o.until-o.since} {(o.until-o.since)===1?"stagione":"stagioni"}</div></div>
-                      <Btn v={o.kind==="ricco"?"outline":"primary"} onClick={()=>setPlayer(p=>{const cur=p.clubSponsorOffers;if(!cur||!cur.offers||!cur.offers[i])return p;const ns={...cur.offers[i],since:p.season||1};return {...p,clubSponsor:ns,clubSponsorOffers:null,log:["🤝 Nuovo sponsor di maglia: "+ns.name+", "+_fmtM(ns.annual)+" l'anno fino a fine stagione "+ns.until+".",...(p.log||[])].slice(0,60)};})}>Scegli</Btn>
-                    </div>))}
-                    <div style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.4}}>Se non scegli entro la stagione, il club firma l'offerta sicura.</div>
-                  </div>);})()}
+                {/* [giro 1091 rivisto] nessuna scelta dell'eroe sullo sponsor del club: lo assegna il club al rinnovo */}
               </Card></Fisarmonica>);})()}
 
             {/* [7.36.0 collaudo PO «nel Tab Club metterei anche lo storico dei piazzamenti nelle varie competizioni»]

@@ -2667,3 +2667,5 @@ Antonio 21/12 07:50 UTC: «Non ricordo le idee, proponi una ad una»; le rispost
 - I thread partono man mano, al massimo 4 insieme; giro e numero li assegna il treno quando passano i rami.
 
 - Antonio 21/12 20:51 (scheda, giro 1165 pezzo 19): «Sì, cognome che sta sempre dentro» → cognome in maiuscolo sopra il numero sulle maglie dei corpi 3D, dipinto e rimpicciolito finché sta nella schiena; niente scritte che strasbordano come nella 7.132.
+
+- Antonio 21/12 21:49: «Lo sponsor del club non lo deve scegliere assolutamente l eroe, non ha voce in capitolo, come nella realta.» → tolta la scelta dello sponsor di maglia (giro 1091); il club rinnova da solo (giro 1192, PO-1418).
