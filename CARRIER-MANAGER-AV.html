@@ -60635,6 +60635,68 @@ function misura516(root){try{if(!root)return null;root.updateMatrixWorld(true);c
       if(!ok||!isFinite(v.x+v.y+v.z)){rotti++;continue;}n++;mn[0]=Math.min(mn[0],v.x);mn[1]=Math.min(mn[1],v.y);mn[2]=Math.min(mn[2],v.z);mx[0]=Math.max(mx[0],v.x);mx[1]=Math.max(mx[1],v.y);mx[2]=Math.max(mx[2],v.z);}});
   const r=x=>+x.toFixed(3);return {n,rotti,alto:n?r(mx[1]-mn[1]):0,largo:n?r(mx[0]-mn[0]):0,fondo:n?r(mx[2]-mn[2]):0,piedi:n?r(mn[1]):null};}catch(e){return {errore:String(e).slice(0,120)};}}
 function _gSF7(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_GSF7);}catch(_e){return true;}}/* [scene fuori partita · pezzo SF7] pavimento del galà */
+function _g1175(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1175);}catch(_e){return true;}}
+/* [giro 1175 · PO-1401, Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli, devono essere di qualita', credibili e realistici»;
+   coordinatore 21/12 16:44 «costo di ogni scena sotto circa il 15%»] IL PALCO DEL GALA' COME UNA SERATA VERA. Prima: podio a due scatole
+   scure col filo d'oro, colonnina liscia sotto il trofeo, pavimento del palco grigio uniforme, cornice della parete LED piatta color sabbia,
+   sopra il palco il buio. Ora: americana delle luci sopra il palco con nove proiettori accesi, podio con la targa della serata, strisce LED
+   sotto i gradini, colonnina con base e capitello d'oro, due composizioni di fiori bianchi in vasi d'oro, pavimento a lastre lucide con le
+   fughe, cornice della parete in metallo spazzolato. Costo: i pezzi nuovi a tinta unita sono UNA maglia coi colori nei vertici (Lambert) e
+   le luci accese un'altra (Basic): tre chiamate in piu' in tutto (targa compresa). Rosso __CPM_NO_G1175. Testimone window.__CPM_GALA1175. */
+function _gala1175(o){const {T,scene,warm,floor,cor}=o;const W={pezzi:0,proiettori:0,fiori:0};
+  let q=1174;const rn=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};
+  const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=1;return t;};
+  const opachi=[],accesi=[];const C=new T.Color();
+  const pz=(geo,col,L,m)=>{if(m)geo.applyMatrix4(m);(L||opachi).push([geo,col]);W.pezzi++;};
+  const M4=(x,y,z,rx,ry,rz)=>{const o3=new T.Object3D();o3.position.set(x,y,z);o3.rotation.set(rx||0,ry||0,rz||0);o3.updateMatrix();return o3.matrix.clone();};
+  const oro=warm?0xc9a033:0xb8c4d8,luce=warm?0xffd98a:0xdfeaff;
+  /* l'americana delle luci: quattro correnti, i traversi a zig-zag sul davanti, nove proiettori appesi con la lente accesa */
+  {const y0=6.1,z0=-2.6,Lx=12.4,a=0.17;
+    for(const [dy,dz] of [[a,a],[a,-a],[-a,a],[-a,-a]])pz(new T.CylinderGeometry(0.028,0.028,Lx,6),0x2a2c33,null,M4(0,y0+dy,z0+dz,0,0,Math.PI/2));
+    for(let i=0;i<=30;i++){const x=-Lx/2+i*Lx/30,s=i%2?1:-1;const g=new T.CylinderGeometry(0.012,0.012,0.48,4);pz(g,0x34363e,null,M4(x,y0,z0+a,0,0,s*0.78));}
+    for(let i=0;i<9;i++){const x=-4+i;const yy=y0-a-0.3;const ry=x*0.05,tilt=-0.55-((i%3)*0.12);/* il fascio guarda in giu' verso il palco */
+      pz(new T.CylinderGeometry(0.02,0.02,0.2,4),0x1d1f24,null,M4(x,y0-a-0.1,z0));
+      const Mh=M4(x,yy,z0,0,ry,0).multiply(new T.Matrix4().makeRotationX(tilt));
+      pz(new T.CylinderGeometry(0.1,0.13,0.34,10),0x16171b,null,Mh.clone());
+      pz(new T.CircleGeometry(0.115,12),luce,accesi,Mh.clone().multiply(new T.Matrix4().makeTranslation(0,-0.172,0)).multiply(new T.Matrix4().makeRotationX(Math.PI/2)));W.proiettori++;}}
+  /* il podio: strisce LED sotto i bordi e la targa della serata sul gradino basso */
+  {const led=warm?0xffc860:0xcfe2ff;
+    pz(new T.BoxGeometry(2.56,0.022,0.02),led,accesi,M4(0,0.315,-0.345));pz(new T.BoxGeometry(1.76,0.022,0.02),led,accesi,M4(0,0.665,-0.545));
+    pz(new T.BoxGeometry(2.6,0.014,0.03),led,accesi,M4(0,0.008,-0.33));
+    const tt=tela(512,64,(g,w,h)=>{g.fillStyle='#0d0e14';g.fillRect(0,0,w,h);const s=g.createLinearGradient(0,0,0,h);s.addColorStop(0,warm?'#f3d27a':'#e6eefc');s.addColorStop(1,warm?'#a97a1c':'#8fa0bd');
+      g.strokeStyle=s;g.lineWidth=2;g.strokeRect(6,6,w-12,h-12);g.fillStyle=s;g.font='700 30px Georgia, serif';g.textAlign='center';g.textBaseline='middle';g.fillText('NOTTE DEI PREMI',w/2,h/2+1);
+      g.fillRect(40,h/2-1,60,2);g.fillRect(w-100,h/2-1,60,2);});
+    const tg=new T.Mesh(new T.PlaneGeometry(1.5,0.19),new T.MeshBasicMaterial({map:tt,toneMapped:false}));tg.position.set(0,0.175,-0.344);scene.add(tg);W.pezzi++;
+    /* la colonnina: base e capitello d'oro, scanalature scure */
+    pz(new T.CylinderGeometry(0.27,0.29,0.07,18),oro,null,M4(0,0.73,-1.2));pz(new T.CylinderGeometry(0.24,0.2,0.06,18),oro,null,M4(0,1.6,-1.2));
+    for(let i=0;i<12;i++){const a=i/12*Math.PI*2;pz(new T.BoxGeometry(0.018,0.8,0.02),0x1b1f2c,null,M4(Math.cos(a)*0.178,1.15,-1.2+Math.sin(a)*0.178,0,-a,0));}}
+  /* i fiori: due vasi d'oro ai lati del podio, con un mazzo di fiori bianchi e crema tra le foglie */
+  for(const sx of [-1,1]){const x=sx*1.12,z=-0.14;
+    const v=new T.LatheGeometry([[0.0,0],[0.1,0],[0.12,0.04],[0.085,0.2],[0.1,0.36],[0.13,0.42],[0.0,0.42]].map(([r,y])=>new T.Vector2(r,y)),16);pz(v,warm?0x6b531a:0x7a8698,null,M4(x,0,z));
+    /* foglie allungate che escono dal vaso, poi rose: una corolla (sfera morbida) con un giro di petali aperti */
+    for(let i=0;i<14;i++){const a=rn()*Math.PI*2,g=new T.SphereGeometry(0.05,6,4);g.scale(0.45,1.7,0.18);
+      pz(g,rn()<0.5?0x24461f:0x33602c,null,M4(x+Math.cos(a)*0.09,0.5+rn()*0.12,z+Math.sin(a)*0.07,Math.sin(a)*0.9,a,Math.cos(a)*0.9));}
+    for(let i=0;i<13;i++){const a=rn()*Math.PI*2,r=Math.sqrt(rn())*0.17,y=0.56+(0.17-r)*0.9+rn()*0.04,cx=x+Math.cos(a)*r,cz=z+Math.sin(a)*r*0.85,c=rn()<0.65?0xf4f0e8:0xead2c4,s=0.03+rn()*0.012;
+      const tl=Math.atan2(r,0.25);const Mf=M4(cx,y,cz,0,-a,0).multiply(new T.Matrix4().makeRotationZ(-tl));
+      pz(new T.SphereGeometry(s,8,6),c,null,Mf.clone().multiply(new T.Matrix4().makeTranslation(0,s*0.3,0)));
+      for(let k=0;k<5;k++){const pg=new T.SphereGeometry(s*0.9,6,4);pg.scale(1,0.35,0.7);pz(pg,c,null,Mf.clone().multiply(new T.Matrix4().makeRotationY(k*1.2566)).multiply(new T.Matrix4().makeTranslation(s*0.8,0,0)).multiply(new T.Matrix4().makeRotationZ(0.45)));}
+      W.fiori++;}}
+  /* il pavimento del palco: lastre lucide con le fughe */
+  if(floor){const t=tela(512,512,(g,w,h)=>{g.fillStyle='#1b1d27';g.fillRect(0,0,w,h);for(let i=0;i<16;i++)for(let j=0;j<16;j++){const v=Math.floor(rn()*10);g.fillStyle='rgba('+(255)+','+(255)+','+(255)+','+(0.01+v*0.004)+')';g.fillRect(i*32,j*32,32,32);}
+      g.fillStyle='rgba(0,0,0,0.38)';for(let i=0;i<=16;i++){g.fillRect(i*32-1,0,2,h);g.fillRect(0,i*32-1,w,2);}
+      for(let i=0;i<2500;i++){g.fillStyle='rgba(255,255,255,'+(rn()*0.04)+')';g.fillRect(rn()*w,rn()*h,1,1);}});
+    const m=floor.material;if(m&&!Array.isArray(m)){m.color.set(0xffffff);m.map=t;m.needsUpdate=true;}}
+  /* la cornice della parete LED: metallo spazzolato invece della lastra color sabbia */
+  if(cor){const t=tela(64,256,(g,w,h)=>{const s=g.createLinearGradient(0,0,w,0);s.addColorStop(0,warm?'#4a3608':'#2a3448');s.addColorStop(0.5,warm?'#8c6a1c':'#5a6a86');s.addColorStop(1,warm?'#4a3608':'#2a3448');g.fillStyle=s;g.fillRect(0,0,w,h);
+      for(let i=0;i<400;i++){g.fillStyle='rgba(255,255,255,'+(rn()*0.06)+')';g.fillRect(0,rn()*h,w,1);}});cor.material.color.set(0xffffff);cor.material.map=t;cor.material.needsUpdate=true;}
+  /* UNIONE: una maglia opaca coi colori nei vertici, una delle luci accese */
+  const unisci=(L,basic)=>{if(!L.length)return;const P=[],N=[],Cc=[];L.forEach(([g0,col])=>{const g=g0.index?g0.toNonIndexed():g0;if(!g.attributes.normal)g.computeVertexNormals();C.set(col);const p=g.attributes.position,n=g.attributes.normal;
+      for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(n.getX(i),n.getY(i),n.getZ(i));Cc.push(C.r,C.g,C.b);}if(g!==g0)g.dispose();g0.dispose();});
+    const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));G.setAttribute('color',new T.Float32BufferAttribute(Cc,3));
+    const m=new T.Mesh(G,basic?new T.MeshBasicMaterial({vertexColors:true,toneMapped:false,side:T.DoubleSide}):new T.MeshLambertMaterial({vertexColors:true}));m.frustumCulled=false;scene.add(m);};
+  unisci(opachi,false);unisci(accesi,true);
+  try{window.__CPM_GALA1175=W;}catch(_e){}
+  return W;}
 function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
   const ref=React.useRef(null);const st=React.useRef({beat:0,heroWins:false,act:0});
   st.current.beat=beat;st.current.heroWins=!!heroWins;st.current.act=act|0;/* [7.144.0] atto corrente → alternanza presentatori */
@@ -60712,7 +60774,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
       const hz=lg.createRadialGradient(256,256,4,256,256,190);hz.addColorStop(0,warmTheme?'rgba(255,210,120,0.45)':'rgba(200,220,255,0.38)');hz.addColorStop(1,'rgba(0,0,0,0)');lg.fillStyle=hz;lg.fillRect(0,0,512,256);
       lg.globalCompositeOperation='source-over';lg.fillStyle='rgba(0,0,0,0.22)';for(let x=0;x<512;x+=4)lg.fillRect(x,0,1,256);for(let y=0;y<256;y+=4)lg.fillRect(0,y,512,1);
       const wt=new THREE.CanvasTexture(lw);const wall=new THREE.Mesh(new THREE.PlaneGeometry(6.0,5.4),new THREE.MeshBasicMaterial({map:wt,toneMapped:false,fog:false}));wall.position.set(0,3.0,-6.8);scene.add(wall);try{window.__CPM_GALA1029={parete:1,fili:8};}catch(_e){}
-      const cor=new THREE.Mesh(new THREE.PlaneGeometry(6.2,5.6),new THREE.MeshBasicMaterial({color:warmTheme?0x6a5010:0x34405a}));cor.position.set(0,3.0,-6.82);scene.add(cor);}
+      const cor=new THREE.Mesh(new THREE.PlaneGeometry(6.2,5.6),new THREE.MeshBasicMaterial({color:warmTheme?0x6a5010:0x34405a}));cor.position.set(0,3.0,-6.82);scene.add(cor);scene.userData._cor1175=cor;}
     const col=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,0.9,14),new THREE.MeshStandardMaterial({color:0x2e3448,roughness:0.28,metalness:0.55}));col.position.set(0,1.15,-1.2);scene.add(col);
     const gold=new THREE.MeshStandardMaterial({color:0xe8b428,emissive:0x6a4d0a,emissiveIntensity:0.35,roughness:0.16,metalness:1.0});
     const trophy=new THREE.Group();
@@ -60722,6 +60784,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
     const tc=new THREE.Mesh(new THREE.SphereGeometry(0.19,16,12,0,Math.PI*2,0,Math.PI*0.62),gold);tc.scale.y=1.25;tc.position.y=0.46;trophy.add(tc);
     [[-1],[1]].forEach(sx=>{const h=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.022,8,18,Math.PI*1.25),gold);h.position.set(sx[0]*0.2,0.5,0);h.rotation.z=sx[0]*-0.5;trophy.add(h);});
     trophy.position.set(0,1.62,-1.2);scene.add(trophy);
+    if(_g1175()){try{_gala1175({T:THREE,scene,warm:warmTheme,floor,cor:scene.userData._cor1175||null});}catch(_e){try{console.warn('[CPM-1175]',_e&&_e.message);}catch(_ee){}}}
     // ── PUBBLICO in silhouette (3 file oltre il bordo palco) + fotografi con flash ──
     /* [24/09 POC — commento PO sull'anteprima «togli gli spettatori 3D, migliora la scena»] le 27 sagome del pubblico davanti
        al palco non si costruiscono piu' (restano i flash dei fotografi). Rosso __CPM_NO_GALA23. */
