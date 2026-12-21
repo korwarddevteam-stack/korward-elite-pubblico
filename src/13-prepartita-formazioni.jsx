@@ -599,7 +599,10 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
   const _cs99base=_compStyle99[_compId99]||_compStyle99.LEAGUE;
   const _cs99=_compId99==="NAT"?{..._cs99base,label:(leagueName==="Nazionale"?"Competizione Nazionale":leagueName)}:_cs99base;/* [6.47.0] banner nazionale con la competizione SPECIFICA (Europeo/Mondiale/Coppa delle Nazioni) invece del generico */
   const isBigMatch=matchWeight>=6;
-  const _c876=(arguments[0]&&arguments[0].compito876)||null;/* [giro 876 · PO-1007] il compito del mister per questa gara (letto senza toccare la firma del componente) */
+  const _c876=(arguments[0]&&arguments[0].compito876)||null;
+  const _p381=(arguments[0]&&arguments[0].piano381)||null;
+  const _s392=(arguments[0]&&arguments[0].studio392)||null;/* [PO-392] {fatto}: studio gia' fatto in settimana o analisi aperta */
+  const _n392=_s392?<div data-cpm="studio392-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,padding:`0 ${SP.md}px`,textAlign:"center"}}>{_s392.fatto?"🔎 Avversario studiato: in partita, in una o due azioni, avrai un suggerimento che vale di più.":"🔎 Apri l'analisi dell'avversario: in partita avrai un suggerimento in una o due azioni."}</div>:null;/* [PO-381] il piano del mister per questa gara (letto senza toccare la firma del componente) *//* [giro 876 · PO-1007] il compito del mister per questa gara (letto senza toccare la firma del componente) */
   const isEpic=matchWeight>=8;
   /* [23/09 POC — collaudo PO «migliora standardizza ed uniforma la grafica» sul pre-partita]
      Una sola Card come testata (competizione in una pillola col suo colore, giornata, i due stemmi, stadio,
@@ -671,9 +674,16 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
             </div>))}
         </div>
       </Card>
-      {scoutReport&&scoutReport.exploits&&(
+      {((scoutReport&&scoutReport.exploits)||_p381)&&(
         <Card style={{padding:_cz509?`${SP.sm}px ${SP.md}px`:`${SP.md}px ${SP.lg}px`}}>
           <SectionHeader>Il mister · come vincerla</SectionHeader>
+          {_p381&&<div data-cpm="piano381" style={{margin:`${SP.xs}px 0 ${SP.sm}px`,padding:_cz509?`${SP.xs}px ${SP.sm}px`:`${SP.sm}px ${SP.md}px`,borderRadius:RAD.md,background:TH.surface2,border:`1px solid ${TH.border}`}}>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:FW.bold}}>Il piano · la sfida</div>
+            <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:2}}>📋 {_p381.txt}</div>
+            <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.45,marginTop:2}}>«{_p381.parole}»</div>
+            <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginTop:2}}>{_p381.sfida}: se lo segui, a fine partita più fiducia del mister e voto in più.</div>
+          </div>}
+          {scoutReport&&scoutReport.exploits&&<>
           {scoutReport.exploits.map((e,i)=>(
             <div key={i} style={{display:"flex",gap:SP.sm,alignItems:"flex-start",padding:_cz509?"3px 0":"5px 0"}}>
               <span style={{width:6,height:6,borderRadius:"50%",background:TH.success,marginTop:_cz509?6:7,flexShrink:0}}/>
@@ -682,6 +692,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
           {scoutReport.solid&&<div style={{marginTop:SP.xs,display:"flex",gap:SP.sm,alignItems:"flex-start"}}>
             <span style={{width:6,height:6,borderRadius:"50%",background:TH.warning,marginTop:_cz509?6:7,flexShrink:0}}/>
             <div style={{fontSize:FS.small,color:TH.muted,lineHeight:_cz509?1.4:1.5}}>{scoutReport.solid.tip[0].toUpperCase()+scoutReport.solid.tip.slice(1)}</div></div>}
+          </>}
         </Card>)}
       {/* [7.999.49 parte A] etichette che dicono la differenza fra i tre bottoni */}
       <div className={_g114()?"cpm-piena-az":undefined} style={_g114()?undefined:{display:"contents"}}>{/* [giro 114 G184-01/35] azioni ancorate in fondo, tasti a 44 px */}
@@ -693,14 +704,15 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
       <div data-cpm="solo-243-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{_T917.solo}</div></>}{/* [giro 336] col rosso __CPM_NO_G287 la nota torna staccata come prima del giro 287 */}
       {onSolo243&&_g287()&&<Btn data-cpm="solo-243" data-pesante213="" data-g300={_c300?_c300:undefined} onClick={onSolo243} v="secondary" fw style={{...(_g114()?{minHeight:44}:{}),...(_c300?(_st510||_st509):{})}} data-g509={_k509?"":undefined} data-g510={_k510?"":undefined}>{_lampo510}{_c300?<span data-cpm="solo-300-titolo" style={{display:"block",color:_k510?_tx510:_tit509,fontWeight:FW.black,fontSize:FS.bodyLg,...(_k510?{position:"relative"}:{})}}><span data-cpm="solo-300-icona" data-icona300="⚡" aria-hidden="true" style={_ic510||_ic509}/>Gioca solo i momenti salienti</span>:"Gioca solo i momenti salienti"}{_nota510("solo-243-nota",_T917.solo)}</Btn>}
       <div data-cpm="secondarie-336" style={{display:"flex",gap:SP.sm}}>
-        {(scoutReport||scoutLoading)&&<Btn onClick={onShowScout} v="ghost" fw style={_g114()?{minHeight:44}:undefined}>{scoutLoading?"Analisi in corso…":"Analisi dell'avversario"}</Btn>}
+        {(scoutReport||scoutLoading)&&<Btn data-cpm="analisi-392" onClick={onShowScout} v="ghost" fw style={_g114()?{minHeight:44}:undefined}>{scoutLoading?"Analisi in corso…":"Analisi dell'avversario"}</Btn>}
         <Btn data-cpm="salta-336" onClick={onSkip} v="ghost" fw style={_g114()?{minHeight:44}:undefined}>Salta formazioni e ingresso</Btn>
-      </div></>):(<>
+      </div>{(scoutReport||scoutLoading)&&_n392}</>):(<>
       <Btn onClick={onContinue} v="primary" size="lg" fw>Vedi le formazioni</Btn>
       <div style={{display:"flex",gap:SP.sm}}>
-        {(scoutReport||scoutLoading)&&<Btn onClick={onShowScout} v="secondary" fw style={_g114()?{minHeight:44}:undefined}>{scoutLoading?"Analisi in corso…":"Analisi dell'avversario"}</Btn>}
+        {(scoutReport||scoutLoading)&&<Btn data-cpm="analisi-392" onClick={onShowScout} v="secondary" fw style={_g114()?{minHeight:44}:undefined}>{scoutLoading?"Analisi in corso…":"Analisi dell'avversario"}</Btn>}
         <Btn onClick={onSkip} v="secondary" fw style={_g114()?{minHeight:44}:undefined}>Salta e gioca</Btn>
       </div>
+      {(scoutReport||scoutLoading)&&_n392}
       {onSolo243&&(_g287()?<Btn data-cpm="solo-243" data-pesante213="" data-g300={_c300?_c300:undefined} onClick={onSolo243} v="secondary" fw style={{...(_g114()?{minHeight:44}:{}),...(_c300?(_st510||_st509):{})}} data-g509={_k509?"":undefined} data-g510={_k510?"":undefined}>{_lampo510}{_c300?<span data-cpm="solo-300-titolo" style={{display:"block",color:_k510?_tx510:_tit509,fontWeight:FW.black,fontSize:FS.bodyLg,...(_k510?{position:"relative"}:{})}}><span data-cpm="solo-300-icona" data-icona300="⚡" aria-hidden="true" style={_ic510||_ic509}/>Gioca solo i momenti salienti</span>:"Gioca solo i momenti salienti"}{_nota510("solo-243-nota",_T917.solo)}</Btn>/* [giro 287 PO-546] la nota e' il sottotitolo del suo tasto */
       :<><Btn data-cpm="solo-243" data-pesante213="" onClick={onSolo243} v="secondary" fw style={_g114()?{minHeight:44}:undefined}>Gioca solo i momenti salienti</Btn>
       <div data-cpm="solo-243-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{_T917.solo}</div></>)}
@@ -728,6 +740,13 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
         <div data-cpm="compito876-prepartita" style={{marginBottom:9,padding:"8px 12px",borderRadius:RAD.md,background:TH.surface2,border:`1px solid ${TH.border}`}}>
           <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:FW.bold}}>Il compito del mister</div>
           <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:2}}>🎯 {_c876.breve}</div>
+        </div>
+      )}
+      {_p381&&(
+        <div data-cpm="piano381" style={{marginBottom:9,padding:"8px 12px",borderRadius:RAD.md,background:TH.surface2,border:`1px solid ${TH.border}`}}>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:FW.bold}}>Il piano del mister · la sfida</div>
+          <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:2}}>📋 {_p381.txt}</div>
+          <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginTop:2}}>{_p381.sfida}: se lo segui, a fine partita più fiducia del mister e voto in più.</div>
         </div>
       )}
       {/* [7.313.0 collaudo PO «dovrebbe specificare per dare maggiore pathos che e' contro la ex squadra»]
@@ -790,7 +809,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
       {/* Scout report button — dettaglio completo (difficoltà, precedenti, memoria) */}
       {(scoutReport||scoutLoading)&&(
         <div style={{marginBottom:8}}>
-          <Btn onClick={onShowScout} v="secondary" fw style={{padding:"9px",fontSize:FS.small}}>
+          <Btn data-cpm="analisi-392" onClick={onShowScout} v="secondary" fw style={{padding:"9px",fontSize:FS.small}}>
             {scoutLoading?"🔍 Analisi in corso…":"🔍 Analisi completa"}
           </Btn>
         </div>

@@ -4974,6 +4974,14 @@ const getThisWeekMatchday=()=>{
           log:[`🎯 ${t.titolo}: ${t.riga}`,...(q.log||[])].slice(0,60),
           diary:capDiary([...(q.diary||[]),{season:q.season||1,week:q.week||1,type:"milestone",e:"🎯",headline:t.titolo,body:`${c.opp?"Contro "+c.opp+". ":""}${t.riga}`,color:e.ok===null?TH.muted:e.ok?TH.txGreen:TH.txRed}])};});
       notify(`🎯 ${_t965.titolo} · ${_t965.riga}`,_e965.ok===null?TH.muted:_e965.ok?TH.txGreen:TH.txRed);}}catch(_e965x){}/* [giro 965 · PO-1168] la verifica del compito del mister (src/16 esito965): fiducia +4/−1, esito nell'avviso, nel registro e nel diario. Una volta sola (compito876.esito). Rosso __CPM_NO_G965 */
+    /* [PO-381] il piano del mister come sfida: fiducia +2/+3 se rispettato, −1 se ignorato (il voto in piu' e' gia' nel risultato).
+       Una volta sola per partita (piano381Ult: stagione|settimana|avversario|contesto), anche se il risultato torna dal recupero. */
+    try{const _p381=result&&result.piano381;if(_p381&&typeof testo381==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_PIANO381)){
+      const _k381=_p381.s+"|"+_p381.w+"|"+(_p381.opp||"")+"|"+((result&&result.context)||"career");
+      if(player.piano381Ult!==_k381){const _t381=testo381(_p381,_p381);
+        setPlayer(q=>{if(q.piano381Ult===_k381)return q;return {...q,piano381Ult:_k381,coachTrust:clamp((q.coachTrust!=null?q.coachTrust:60)+(_p381.dT|0),0,100),
+          log:[`📋 ${_t381.titolo}: ${_t381.riga}`,...(q.log||[])].slice(0,60)};});
+        if(_p381.esito!=="nonprovato")notify(`📋 ${_t381.titolo} · ${_t381.riga}`,_p381.esito==="rispettato"?TH.txGreen:_p381.esito==="ignorato"?TH.txRed:TH.muted);}}}catch(_e381){}
     // [6.73.0] anti-loop «stessa partita»: marca il matchday appena giocato come COMMITTATO questa sessione
     //   (getThisWeekMatchday non lo ri-serve più anche se un desync di stato non avanzasse la settimana). Consuma la ref.
     let _endedMdNum91=null;/* [6.91.0 collaudo PO «di nuovo ripetizione, l'ho già giocata!»] matchday realmente servito → marcatura robusta in newCal (per numero, non solo per settimana) */
@@ -5585,6 +5593,7 @@ const getThisWeekMatchday=()=>{
         ...(ef.chem!=null?{teamChemistry:clamp((p.teamChemistry||60)+ef.chem,0,100)}:{}),
         ...((weekLiveModal&&weekLiveModal.isImpulse&&weekLiveModal.impId&&!(typeof window!=="undefined"&&window.__CPM_NO154))?{impMem:{...(p.impMem||{}),[weekLiveModal.impId]:{c:Math.max(-1,(weekLiveModal.choices||[]).indexOf(choice)),s:p.season||1,w:p.week||1,a:absW154(p),k:_clubK154(p)}}}:{}),/* [7.999.173 PO-154] la scelta si RICORDA: e' cio' che i seguiti leggono */
       };
+      if(choice.studio392&&!_noStudio392())upd={...upd,studio392:{s:p.season||1,w:p.week||1}};/* [PO-392] hai studiato l'avversario di questa settimana */
       if(choice.uff289)upd={...upd,...uffPatch289(upd,choice.uff289)};/* [PO-289] la scelta scrive lo stato vero dell'Ufficio (accademia, staff, bene, sponsor) */
       // Sprint 69: apply archetype bond_bonus on milestone
       if(bondMilestone){
@@ -5819,6 +5828,7 @@ const getThisWeekMatchday=()=>{
         if(ef.dribbling)newStats.dribbling=clamp(p.stats.dribbling+(ef.dribbling),1,99);
         const _resolvedEvTxt=resolveEvText(ev.txt,{...p,...extras});
         upd={...upd,...extras,stats:newStats,ovr:calcOvr(newStats),log:[_resolvedEvTxt,...(p.log||[])].slice(0,60)};
+        if(ev.studio392&&!_noStudio392())upd={...upd,studio392:{s:p.season||1,w:p.week||1}};/* [PO-392] lo studio video vale per la partita di questa settimana */
         {const _pp873=registra873(p,ev);if(_pp873){const _n873=_pp873[_pp873.length-1];upd={...upd,promPres873:_pp873,log:[`🏛️ Impegno del presidente: «${PROM873[_n873.t].label}» entro la settimana ${_n873.scad}.`,...upd.log].slice(0,60)};}}/* [giro 873 · PO-1006] la promessa diventa un impegno con scadenza */
         const _iw183=doInterview?(_g183()?intervistaSett183(p):pickInterviewByCtx(p)):null;/* [giro 183] mai la stessa domanda nella stagione: memoria nel salvataggio */if(_iw183&&_g183())upd={...upd,ivMem183:memIv183(p,_iw183.q).ivMem183};if(_iw183){const iw=_iw183;const pJ=(p.journalists||[]).length>0&&Math.random()<0.55?pick(p.journalists):null;const pi=pJ?{...iw.paper,name:pJ.name,color:pJ.color,e:pJ.icon,f:giornalistaDonna(pJ)}:iw.paper;setTimeout(()=>setInterviewModal({q:iw.q,paper:pi,opponent:null,matchCtx:"weekly",journalistId:pJ?.id}),50);}
         else setTimeout(()=>setWeekLiveModal({event:{...ev,txt:_resolvedEvTxt},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:_liveCoachMsg}),50);

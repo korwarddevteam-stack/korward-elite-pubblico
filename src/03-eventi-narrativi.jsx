@@ -57,7 +57,7 @@ const WEEKLY_EVENTS=[
   {w:5,txt:"🏆 MVP settimana in allenamento. Il gruppo ti rispetta.",ef:{morale:11,coachTrust:8,popularity:4}},
   {w:5,txt:"🧤 Il portiere amico ti aiuta a migliorare il tiro.",ef:{tiro:1,morale:5}},
   {w:4,txt:"🥗 Piano nutrizionale rivisto. Energia e forma al top.",ef:{fatigue:-14,form:6,morale:4}},
-  {w:4,txt:"🧠 Studio video avversario. Visione tattica rivoluzionaria.",ef:{mentalità:1,posizionamento:1,morale:3}},
+  {w:4,txt:"🧠 Studio video avversario. Visione tattica rivoluzionaria.",ef:{mentalità:1,posizionamento:1,morale:3},studio392:true},/* [PO-392] */
   {w:4,txt:"🎶 Playlist motivazionale pre-allenamento. Sprint record.",ef:{velocità:1,morale:8,form:5}},
   {w:4,txt:"💥 Colpo di testa al limite in partitella. Il mister sorride.",ef:{fisico:1,morale:7,coachTrust:4}},
   {w:4,txt:"📊 Report tecnico positivo del direttore sportivo.",ef:{coachTrust:6,morale:8,value:0.1}},
@@ -699,7 +699,7 @@ const WEEKLY_IMPULSES=[
   ]},
   {id:"wi_viaggio",cat:"scelta",cond:p=>(p.calendar||[]).some(m=>m&&m.week===(p.week||1)&&!m.played&&m.isHome===false),txt:"Partenza anticipata per la trasferta. Hai ore libere in albergo.",choices:[
     {txt:"🎮 Ti rilassi con i compagni",ef:{morale:9,fatigue:-6}},
-    {txt:"📊 Studi il video dell'avversario",ef:{form:5,coachTrust:4}},
+    {txt:"📊 Studi il video dell'avversario",ef:{form:5,coachTrust:4},studio392:true},/* [PO-392] in partita: suggerimento dello studio */
     {txt:"🏃 Fai un allenamento extra in palestra",ef:{form:4,fatigue:6}},
   ]},
   {id:"wi_sogno",cond:_cx154(p=>(p.week||1)>=24||(p.form||70)>=78||_vinte154(p,3)>=2/* il sogno della finale viene quando la stagione conta o le cose girano */),cat:"conseguenza",txt:"Stanotte hai sognato di segnare il gol decisivo in una finale. Ti svegli carico.",choices:[

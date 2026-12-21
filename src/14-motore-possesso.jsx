@@ -1865,6 +1865,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
          alla porta vale +0,20 sul voto di chi l'ha dato (tetto +0,40) anche se il compagno poi sbaglia: l'assist vero ha gia' il suo
          peso e non si somma (il filtrante e' marcato solo quando il compagno non segna). Rosso __CPM_NO_G415. */
       if(!(typeof window!=='undefined'&&window&&window.__CPM_NO_G415))v+=Math.min(0.4,0.2*(q.filtranti|0));
+      if(p.eroe&&S.bonus381)v+=S.bonus381;/* [PO-381] il piano del mister rispettato: +0,1/+0,2 (lo scrive LiveMatch dopo ogni scena giudicata; 0 col rosso __CPM_NO_PIANO381) */
       v=Math.max(4,Math.min((_v29&&(q.gol|0)>=4)?10:9.5,Math.round(v*10)/10));
       out.push({i:i,team:p.team,gk:!!p.gk,eroe:!!p.eroe,rl:p.rl||"",rep:r,nome:p.name||"",voto:v,
         gol:q.gol,assist:q.assist,tiri:q.tiri,inPorta:q.inPorta,passaggi:q.passaggi,passOk:q.passOk,
