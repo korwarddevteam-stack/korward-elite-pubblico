@@ -1,10 +1,10 @@
 {
- "versione": "7.999.457",
- "precedente": "7.999.456",
- "quando": "2026-12-21T08:10:00Z",
+ "versione": "7.999.458",
+ "precedente": "7.999.457",
+ "quando": "2026-12-21T08:40:00Z",
  "tag": null,
  "modo": "manuale-PO",
- "corsa_treno": "nessuna (rilascio a mano)",
- "nota": "Giro 1137: premiazione della Nazionale.",
- "data": "2026-12-21T08:10:00Z"
+ "corsa_treno": "trenino su Actions",
+ "nota": "Giri 1134-1136: Primavera.",
+ "data": "2026-12-21T08:40:00Z"
 }
