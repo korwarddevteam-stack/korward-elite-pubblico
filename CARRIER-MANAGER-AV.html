@@ -15234,8 +15234,8 @@ const AvvisoSalienti290=({style})=>{
    Sul banco (?cpmtest=1) sono spente: le accende solo window.__CPM_TIP929 (il guardiano). Rosso __CPM_NO_G929 = nessun suggerimento. */
 const _g929=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G929)&&(!_CPM_TEST||!!(typeof window!=='undefined'&&window.__CPM_TIP929));
 const TESTI929={
-  partita:{icona:"⚽",titolo:"Prima del calcio d'inizio: due strade",testo:"«Gioca la partita» te la fa vivere tutta: formazioni, ingresso in campo e campo 2D con la cronaca, che si ferma quando l'azione arriva a te. «Gioca solo i momenti salienti» salta il resto: giochi solo le tue azioni e la partita scorre veloce. Il risultato lo decide la stessa partita."},
-  saliente:{icona:"🎯",titolo:"I tuoi momenti salienti",testo:"Quando l'azione arriva a te la scena passa in 3D e la partita si ferma: a volte puoi prima spostarti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta ai tuoi attributi e al punto del campo in cui sei."},
+  partita:{icona:"⚽",titolo:"Prima del calcio d'inizio: due strade",testo:"«Gioca la partita» te la fa vivere tutta: formazioni, ingresso in campo e la partita con la cronaca, che si ferma quando l'azione arriva a te. «Gioca solo i momenti salienti» salta il resto: giochi solo le tue azioni e la partita scorre veloce. Il risultato lo decide la stessa partita."},
+  saliente:{icona:"🎯",titolo:"I tuoi momenti salienti",testo:"Quando l'azione arriva a te la partita si ferma e la scena si avvicina: a volte puoi prima spostarti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta ai tuoi attributi e al punto del campo in cui sei."},
   veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», accanto al tasto in cima, fa giocare da sola la partita di questa settimana e ti dà subito il risultato. In Home c'è anche «Vai al prossimo momento»: fa scorrere da solo le settimane di routine e si ferma sulle partite che contano, sulle scelte e sulle offerte. Lo puoi fermare quando vuoi."},
 };
 const Suggerimento929=({k,onChiudi,dentro=false,sopra=false})=>{/* sopra: la nuvoletta in alto, per lasciare visibili i tasti di cui parla */
@@ -18106,7 +18106,7 @@ function _pillola233(){try{if(typeof document==='undefined')return;const vivi=_v
     el.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9000;pointer-events:none;background:rgba(5,8,20,0.94);color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;padding-top:env(safe-area-inset-top, 0px);white-space:nowrap;overflow:hidden;border-bottom:1px solid rgba(245,158,11,0.45);';
     el.innerHTML='<span data-b style="position:absolute;left:0;bottom:0;height:18px;width:0;background:rgba(245,158,11,0.38);transition:width .3s linear"></span><span data-t style="position:relative"></span>';}document.body.appendChild(el);}
   const U=[];vivi.forEach(g=>g.urls.forEach(u=>{if(U.indexOf(u)<0)U.push(u);}));const p=_vol233.max=Math.max(_vol233.max|0,Math.round(avanz233(U)*100));/* mai all'indietro: la dimensione di un file si conosce solo quando comincia ad arrivare */
-  el.style.display=coperta?'none':'block';el.setAttribute('data-pct',String(p));el.querySelector('[data-t]').textContent='Scarico i giocatori 3D · '+p+'%';{const _b302=el.querySelector('[data-b]');_b302.style.width=Math.max(2,p)+'%';if(el.hasAttribute('data-tema302'))_b302.style.background=_sfum302();}/* [giro 302] il colore del club puo' arrivare a scarico in corso */
+  el.style.display=coperta?'none':'block';el.setAttribute('data-pct',String(p));el.querySelector('[data-t]').textContent=(window.__CPM_NO_G1365?'Scarico i giocatori 3D · ':'Preparo i giocatori · ')+p+'%'/* [giro 1365] parola tecnica fuori dalla vista del giocatore */;{const _b302=el.querySelector('[data-b]');_b302.style.width=Math.max(2,p)+'%';if(el.hasAttribute('data-tema302'))_b302.style.background=_sfum302();}/* [giro 302] il colore del club puo' arrivare a scarico in corso */
   try{(window.__CPM_G233=window.__CPM_G233||{}).pillola={pct:p,visibile:!coperta,t:Date.now()};}catch(_e){}
   if(!_vol233.iv)_vol233.iv=setInterval(_pillola233,250);}catch(_e){}}
 /* chiede un gruppo di modelli (stesse URL esatte delle scene, cosi' _glbCache le riconosce), sei in volo insieme (PO-241) */
@@ -71657,7 +71657,7 @@ const generateBio=(p)=>{
    data-cpm="guida922-rivedi"); non si apre sopra il wizard d'apertura stagione (regola 7.491). Rosso window.__CPM_NO_G922 = le
    sei schede di prima, niente tasto per rivederla, nessuna attesa del wizard. */
 const _g922=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G922);
-const TUTORIAL_STEPS=_g922()?[
+const TUTORIAL_STEPS=_g922()?(window.__CPM_NO_G1365?[
   {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento con il sogno di diventare campione. Ogni settimana conta — allenati, gioca le partite e scrivi la tua storia. In pochi passi ti mostriamo cosa fare dal primo giorno."},
   {icon:"🏠",title:"La Home",text:"Il tasto grande in cima alla Home è sempre la tua prossima mossa: se non sai cosa fare, premi quello. Sotto trovi statistiche, obiettivi e la tua settimana; la barra in basso ti porta su Stagione (classifica, calendario e coppe), Club, Carriera, Agente e Ufficio."},
   {icon:"🏁",title:"La tua settimana",text:"Il primo giorno il tasto dice «Avvia Stagione»: le cose d'inizio stagione, come la presentazione e il numero di maglia, arrivano una alla volta. Poi ogni settimana ha lo stesso giro: «Vivi la Settimana» (allenamento, eventi e scelte), la partita se c'è, e «Avanza Settimana» per passare alla successiva."},
@@ -71667,6 +71667,17 @@ const TUTORIAL_STEPS=_g922()?[
   {icon:"💪",title:"Allenamento e fatica",text:"Ogni settimana il mister prepara il piano di allenamento: vivendo le settimane i tuoi attributi crescono. Tieni d'occhio la barra FATICA: oltre 80 rischi un infortunio e salti le partite."},
   {icon:"💰",title:"Mercato e offerte",text:"Ogni tanto arrivano offerte di trasferimento: valuta minutaggio, crescita e prestigio del club prima di decidere, puoi sempre rifiutare. Questa guida la rivedi quando vuoi dall'ingranaggio ⚙️ in alto a destra. Buona carriera!"},
 ]:[
+  /* [giro 1365 · PO-1592] la guida del primo giorno detta a chi non sa nulla: frasi piu' corte, niente «2D»/«3D» ne' «attributi»,
+     stessi otto passi e stessi nomi dei tasti (guardiano guida-922). Rosso __CPM_NO_G1365 = i testi di prima. */
+  {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento che sogna di diventare campione. In pochi passi ti mostriamo cosa fare dal primo giorno."},
+  {icon:"🏠",title:"La Home",text:"Il tasto grande in cima è sempre la tua prossima mossa: se non sai cosa fare, premi quello. La barra in basso ti porta a Stagione, Club, Carriera, Agente e Ufficio."},
+  {icon:"🏁",title:"La tua settimana",text:"Il primo giorno premi «Avvia Stagione»: presentazione e numero di maglia arrivano uno alla volta. Poi ogni settimana: «Vivi la Settimana» (allenamento e scelte), la partita se c'è, e «Avanza Settimana» per passare alla successiva."},
+  {icon:"⚽",title:"Gioca le partite",text:"Quando c'è una partita il tasto in cima diventa «Gioca». Puoi seguirla tutta, con la cronaca, oppure scegliere «Gioca solo i momenti salienti»: giochi solo le tue azioni e il resto scorre veloce."},
+  {icon:"🎯",title:"I momenti salienti",text:"Quando l'azione arriva a te la partita si ferma e decidi tu: a volte prima ti sposti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta a te e al punto del campo in cui sei."},
+  {icon:"⏩",title:"Avanzamento veloce",text:"Hai poco tempo? «Simula e avanza la settimana», accanto al tasto in cima, fa giocare la partita da sola. «Vai al prossimo momento» va avanti da solo e si ferma solo su partite, scelte e offerte importanti."},
+  {icon:"💪",title:"Allenamento e fatica",text:"Vivendo le settimane cresci. Tieni d'occhio la fatica: oltre 80 rischi un infortunio e salti le partite."},
+  {icon:"💰",title:"Mercato e offerte",text:"Ogni tanto altri club ti cercano: guarda quanto giocheresti, quanto cresceresti e il prestigio del club. Puoi sempre rifiutare. Rivedi questa guida dall'ingranaggio ⚙️ in alto a destra. Buona carriera!"},
+]):[
   {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento con il sogno di diventare campione. Ogni settimana conta — allenati, gioca le partite e scrivi la tua storia."},
   {icon:"📋",title:_no190("A")?"La Dashboard":"La Home",text:_no190("A")?"Qui trovi statistiche, obiettivi e la tua settimana. La barra in basso ti porta su Stagione (classifica, calendario e coppe), Club, Carriera, Agente e Opzioni.":"Qui trovi statistiche, obiettivi e la tua settimana. La barra in basso ti porta su Stagione (classifica, calendario e coppe), Club, Carriera, Agente e Ufficio."},/* [7.331.0 collaudo PO «il wizard va aggiornato»] via i nomi inglesi di tab che non esistono più */
   {icon:"⚽",title:"Gioca le Partite",text:"Quando in settimana c'è una partita, il tasto GIOCA ti porta in campo: vivi i momenti decisivi in 3D e decidi tu il risultato. Ogni gol, assist e trofeo resta nel tuo diario di carriera."},/* [7.331.0 collaudo PO «le partite non si possono saltare, non è corretta la scritta»] */
@@ -89075,7 +89086,7 @@ function Altoparlante427({lato,pausa}){
       style={{position:"fixed",top:"calc(env(safe-area-inset-top, 0px) + 6px)",...(sx?{left:"calc(env(safe-area-inset-left, 0px) + 8px)"}:{right:"calc(env(safe-area-inset-right, 0px) + 8px)"}),zIndex:120,minWidth:44,minHeight:44,background:"none",border:"none",cursor:"pointer",fontSize:FS.body,color:"rgba(255,255,255,0.7)",lineHeight:1,fontFamily:"inherit",
         /* [giro 1295 · PO-1522] scorrendo la creazione l'altoparlante nudo finiva sopra il campo del nome e sopra «Aspetto calciatore»: ora e' un
            tasto tondo con un fondo suo, che si legge come tasto galleggiante e non come testo sovrapposto. Rosso __CPM_NO_G1295 */
-        ...(window.__CPM_NO_G1295?{}:{width:44,height:44,padding:0,borderRadius:RAD.pill,background:"rgba(10,12,18,0.72)",border:"1px solid rgba(255,255,255,0.14)",boxShadow:"0 2px 10px rgba(0,0,0,0.35)",display:"flex",alignItems:"center",justifyContent:"center"})}}>{m?"🔇":"🔊"}</button>
+        ...(window.__CPM_NO_G1295?{}:{top:"calc(env(safe-area-inset-top, 0px) + 20px)"/* sotto la striscia «Preparo i giocatori» (16 px, ritocchi-302): col fondo il tasto si vede, e la striscia non deve tagliarlo */,width:44,height:44,padding:0,borderRadius:RAD.pill,background:"rgba(10,12,18,0.72)",border:"1px solid rgba(255,255,255,0.14)",boxShadow:"0 2px 10px rgba(0,0,0,0.35)",display:"flex",alignItems:"center",justifyContent:"center"})}}>{m?"🔇":"🔊"}</button>
     {apri&&<PannelloAudio172 onClose={chiudi} nota="Le scelte valgono anche nelle Impostazioni" chiudi="Chiudi" etichetta="Audio"/>}
   </>);
 }

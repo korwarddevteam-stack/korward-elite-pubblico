@@ -932,7 +932,7 @@ function Altoparlante427({lato,pausa}){
       style={{position:"fixed",top:"calc(env(safe-area-inset-top, 0px) + 6px)",...(sx?{left:"calc(env(safe-area-inset-left, 0px) + 8px)"}:{right:"calc(env(safe-area-inset-right, 0px) + 8px)"}),zIndex:120,minWidth:44,minHeight:44,background:"none",border:"none",cursor:"pointer",fontSize:FS.body,color:"rgba(255,255,255,0.7)",lineHeight:1,fontFamily:"inherit",
         /* [giro 1295 · PO-1522] scorrendo la creazione l'altoparlante nudo finiva sopra il campo del nome e sopra «Aspetto calciatore»: ora e' un
            tasto tondo con un fondo suo, che si legge come tasto galleggiante e non come testo sovrapposto. Rosso __CPM_NO_G1295 */
-        ...(window.__CPM_NO_G1295?{}:{width:44,height:44,padding:0,borderRadius:RAD.pill,background:"rgba(10,12,18,0.72)",border:"1px solid rgba(255,255,255,0.14)",boxShadow:"0 2px 10px rgba(0,0,0,0.35)",display:"flex",alignItems:"center",justifyContent:"center"})}}>{m?"🔇":"🔊"}</button>
+        ...(window.__CPM_NO_G1295?{}:{top:"calc(env(safe-area-inset-top, 0px) + 20px)"/* sotto la striscia «Preparo i giocatori» (16 px, ritocchi-302): col fondo il tasto si vede, e la striscia non deve tagliarlo */,width:44,height:44,padding:0,borderRadius:RAD.pill,background:"rgba(10,12,18,0.72)",border:"1px solid rgba(255,255,255,0.14)",boxShadow:"0 2px 10px rgba(0,0,0,0.35)",display:"flex",alignItems:"center",justifyContent:"center"})}}>{m?"🔇":"🔊"}</button>
     {apri&&<PannelloAudio172 onClose={chiudi} nota="Le scelte valgono anche nelle Impostazioni" chiudi="Chiudi" etichetta="Audio"/>}
   </>);
 }
