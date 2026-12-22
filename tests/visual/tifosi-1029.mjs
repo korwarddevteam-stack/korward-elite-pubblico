@@ -18,11 +18,11 @@ async function braccio(rosso, flag = '__CPM_NO_G1029K') {
     ReactDOM.createRoot(el).render(React.createElement(ParataBus3D, { club, euroWin: false, avatarId: 3, heroNum: 9 })); }, CLUB);
   await page.waitForFunction(() => { if (!window.__SC) return false; let n = 0; window.__SC.traverse(o => { if (o.isSkinnedMesh && o.material && o.material.name === 'HyperShirt') n++; }); return n >= 70; }, null, { timeout: 120000 }).catch(() => {});
   await sleep(2000);
-  const r = await page.evaluate(() => { const imm = new Set(), corpi = new Set(), maglie = new Set();
+  const r = await page.evaluate(no1218 => { const imm = new Set(), corpi = new Set(), maglie = new Set();
     window.__SC.traverse(o => { if (!o.isSkinnedMesh || !o.material) return; const m = o.material, t = m.map; if (!t || !t.image || t.image.tagName !== 'CANVAS' || t.image.width !== 512) return;
-      if (!/^(HyperShirt|HyperLegLeft|HyperLegRight)$/.test(m.name || '')) return; let r = o; while (r.parent && r.parent.type !== 'Scene') r = r.parent; if (r.userData.chi240) return;
+      if (!/^(HyperShirt|HyperLegLeft|HyperLegRight)$/.test(m.name || '')) return; let r = o; while (r.parent && r.parent.type !== 'Scene') r = r.parent; if (r.userData.chi240) return; if (!no1218) { for (let q = o; q; q = q.parent) if (q.userData && (q.userData.bimbo1163 || q.userData.mister1163)) return; }/* [giro 1218] dal giro 1163 fra i tifosi della parata ci sono 8 bambini, tutti in un gruppo solo sotto la scena: il guardiano lo contava come un tifoso in piu' (73 su 72). I bambini (e il mister in tuta) non sono i 72 tifosi adulti. CPM_NO1218=1 = prima */
       corpi.add(r.uuid); imm.add(t.image); if (m.name === 'HyperShirt') maglie.add(t.image); });
-    return { immagini: imm.size, tifosi: corpi.size, maglie: maglie.size }; });
+    return { immagini: imm.size, tifosi: corpi.size, maglie: maglie.size }; }, !!process.env.CPM_NO1218);
   r.pe = pe; await ctx.close(); return r;
 }
 const V = await braccio(false), R = await braccio(true), R2 = await braccio(true, '__CPM_NO_G1087');
