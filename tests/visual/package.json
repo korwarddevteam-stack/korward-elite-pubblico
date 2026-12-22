@@ -1112,6 +1112,7 @@
     "ufficio-1258": "node ufficio-1258.mjs && CPM_ROSSO=1 node ufficio-1258.mjs",
     "gradino-1259": "node gradino-1259.mjs && CPM_ROSSO=1 node gradino-1259.mjs",
     "stati-1260": "node stati-1260.mjs && CPM_ROSSO=1 node stati-1260.mjs",
+    "stagione-1290": "node stagione-1290.mjs && CPM_ROSSO=1 node stagione-1290.mjs",
     "offerta-1247": "node offerta-1247.mjs && node offerta-1247.mjs --rosso",
     "mister-1248": "node mister-1248.mjs && node mister-1248.mjs --rosso",
     "avviso-1249": "node avviso-1249.mjs && node avviso-1249.mjs --rosso",
