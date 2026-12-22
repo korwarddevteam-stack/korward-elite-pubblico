@@ -83077,7 +83077,17 @@ const getThisWeekMatchday=()=>{
             {!k&&(<div style={{textAlign:"center"}}>
               <div style={{fontSize:40,marginBottom:6}}>🎉</div>
               <div style={{fontSize:FS.body,fontWeight:900,color:TH.text,marginBottom:4}}>La squadra è al completo</div>
-              <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:9}}>Ritiro fatto, obiettivi chiari, stampa sistemata: ora parla il campo.</div>
+              {/* [giro 1367 · PO-1594] la chiusura elencava sempre «Ritiro fatto, obiettivi chiari, stampa sistemata» anche in Primavera, dove
+                   ritiro e conferenza stampa non ci sono: al primo avvio raccontava cose mai successe. Ora dice solo cio' che questa
+                   stagione ha davvero fatto. Rosso __CPM_NO_G1367. */}
+              <div data-cpm="chiusura1367" style={{fontSize:FS.caption,color:TH.muted,marginBottom:9}}>{(()=>{if(window.__CPM_NO_G1367)return "Ritiro fatto, obiettivi chiari, stampa sistemata: ora parla il campo.";
+                const sn=player.season||1,isPro=(player.proStatus||"u18")==="pro",f=[];
+                if(isPro&&sn>=2&&player.campDone)f.push("ritiro fatto");
+                if((player.presidentModalSeason||0)>=sn)f.push("obiettivi chiari");
+                if(player.seasonPledge&&player.seasonPledge.season===sn)f.push("stampa sistemata");
+                if((player.jerseyNumSeason||0)>=sn)f.push(`maglia #${player.jerseyNum||10}`);
+                if((player.presentSeason||0)>=sn)f.push("squadra presentata");
+                const t=f.length?f.join(", "):"tutto pronto";return t.charAt(0).toUpperCase()+t.slice(1)+": ora parla il campo.";})()}</div>
               <Btn v="primary" fw onClick={_wdone}>Si parte! →</Btn>
             </div>)}
             {k&&<button onClick={_wclose} style={{display:"block",margin:"12px auto 0",background:"none",border:"none",color:TH.faint,fontSize:FS.caption,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Chiudi — riprendi quando vuoi col tasto Avanza</button>}
