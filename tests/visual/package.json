@@ -1474,7 +1474,8 @@
     "gesto-1224": "node gesti-sguardi-992.mjs && CPM_SOLO=ufficio CPM_ROSSO1224=1 node gesti-sguardi-992.mjs | grep 'UFFICIO GESTO' | grep '❌'",
     "testi-1351": "node testi-1351.mjs && (CPM_NO_G1351=1 node testi-1351.mjs; test $? -eq 1)",
     "domande-1352": "node domande-1352.mjs && (CPM_NO_G1352=1 node domande-1352.mjs; test $? -eq 1)",
-    "carriera-1353": "node carriera-1353.mjs && (CPM_NO_G1353=1 node carriera-1353.mjs; test $? -eq 1)"
+    "carriera-1353": "node carriera-1353.mjs && (CPM_NO_G1353=1 node carriera-1353.mjs; test $? -eq 1)",
+    "fine-stagione-1354": "node fine-stagione-1354.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",

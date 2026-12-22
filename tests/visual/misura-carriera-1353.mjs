@@ -35,6 +35,7 @@ for (let i = 0; i < 80 * SEASONS && stag < SEASONS; i++) {
       const st = ordinaClassifica259(p.standings || [], (a, b) => (b.pts - a.pts) || ((b.gf - b.ga) - (a.gf - a.ga)));
       return { k: 'fine', x, testo: document.body.innerText.slice(0, 4000), classifica: st.slice(0, 20).map(t => [t.id, t.n || t.name, t.pts, t.played]),
         lega: (p.calendar || []).filter(m => (!m.type || m.type === 'league') && m.played).map(m => m.result ? [m.result.homeScore, m.result.awayScore, m.result.goals || 0] : null) }; });
+    if (process.env.BIL) { try { await page.evaluate(() => { const bt = [...document.querySelectorAll('button')].filter(e => /bilancio della stagione/i.test(e.innerText)).pop(); if (!bt) throw new Error('niente tasto bilancio'); bt.click(); }); await sleep(1500); A.bilancio = await page.evaluate(() => document.body.innerText.slice(0, 6000)); } catch (e) { A.bilancio = 'ERR ' + e.message.slice(0, 80); } }/* [giro 1354] BIL=1: anche il testo del bilancio */
     out.write(JSON.stringify(A) + '\n'); stag++;
     console.log('stagione', stag, 'club', A.x.club && A.x.club.n, 'gol', A.x.goals, 'tot', A.x.totalGoals, Math.round((Date.now() - t0) / 1000) + 's');
     await page.evaluate(() => window.__CPM_CAREER.dismiss()); await page.evaluate(() => window.__CPM_CAREER.startNewSeason()); await sleep(1200);
