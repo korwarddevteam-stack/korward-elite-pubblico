@@ -112,7 +112,7 @@ async function giocaCarriera(nome, prof) {
           if (/Gol dell'anno|Miglior assistman|Rivelazione della stagione|Fair ?play/i.test(t)) vistoSpeciale = true;
           const m = t.match(BAD); if (m) dif('testo-schermata', `${where} gala' atto ${k}: «…${t.slice(Math.max(0, m.index - 50), m.index + 40)}…»`);
           const sc = (await get() || {}).screen; if (sc !== 'seasonAwards') break;
-          const c = await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null); const x = bs.find(b => /^(continua|avanti|prosegui|salta|chiudi|fine|ok\b|inizia)/i.test((b.textContent || '').trim()) || /continua|avanti|salta/i.test(b.textContent || '')); if (x) { x.click(); return (x.textContent || '').trim().slice(0, 30); } return null; }).catch(() => null);
+          const c = await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null); const x = bs.find(b => /^(continua|avanti|prosegui|salta|chiudi|fine|ok\b|inizia|vai al bilancio)/i.test((b.textContent || '').trim()) || /continua|avanti|salta|bilancio/i.test(b.textContent || '')); if (x) { x.click(); return (x.textContent || '').trim().slice(0, 30); } return null; }).catch(() => null);
           if (!c) { await sleep(1500); if (k > 20) break; continue; }
           ultimo = c; await sleep(700);
         }
