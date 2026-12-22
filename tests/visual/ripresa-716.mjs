@@ -67,7 +67,7 @@ async function braccio(b, port, flags, nome) {
   await ctx.close(); return { casi, errori, saltati };
 }
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); let esito = 0; const righe = [];
-for (const nome of ['verde', 'rosso', 'rosso1045']) { if (SOLO && SOLO !== nome) continue; const rosso = nome === 'rosso'; const r1045 = nome === 'rosso1045'; const motivi = [];
+for (const nome of ['verde', 'rosso', 'rosso1045']) { if (SOLO && SOLO !== nome) continue; if (nome === 'rosso1045' && !process.env.CPM_INTERVALLO) continue; /* [giro 1165, PO-1391] il braccio del 1045 ha senso solo partendo al 44' (ripresa-1045): in ripresa-716 non puo' mai provocare una scena a cavallo dell'intervallo e usciva sempre «non giudicato» (rosso del treno) */ const rosso = nome === 'rosso'; const r1045 = nome === 'rosso1045'; const motivi = [];
   const { casi, errori, saltati } = await braccio(b, port, rosso ? '__CPM_NO_G716' : (nome === 'rosso1045' ? '__CPM_NO_G1045' : ''), 'Rip716' + nome);
   console.log(`[${nome}] scene pronte prima della ripresa: ${casi.length} · rinviate ${casi.filter(c => c.rinv).length} · aperte prima della ripresa ${casi.filter(c => c.apreSenzaRip).length}`);
   if (errori.length) motivi.push('errori di pagina: ' + errori[0]);
