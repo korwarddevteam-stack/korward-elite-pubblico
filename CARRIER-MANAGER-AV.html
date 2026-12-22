@@ -13978,7 +13978,20 @@ function avversarioDiGiornata(lc,md,p){if(!md)return null;const L=lc||[];
   if(typeof window!=='undefined'&&window.__CPM_NO_AVV106)return null;
   const C=(typeof CLUBS!=='undefined')?CLUBS:[];
   return C.find(c=>c.id===md.opponentId&&!c.isU18)||C.find(c=>c.n===md.opponentName&&!c.isU18)||C.find(c=>c.id===md.opponentId)||((p&&p.standings)||[]).find(r=>r&&(r.id===md.opponentId||r.n===md.opponentName))||null;}
-function recuperaGiornateMancate(p,isStale){try{
+/* [giro 1335 · PO-1562 «aprire una carriera lunga non deve fermare la pagina»] MISURATO all'apertura del salvataggio S.12 (7 giornate
+   da recuperare): la stessa ricostruzione girava 4 volte (il controllo dell'effetto, l'aggiornamento di React e di nuovo al giro dopo),
+   7 partite col motore ogni volta: 2,1 s col processore normale, pagina ferma 9 s + 4 s + 4 s a x4. Il risultato dipende solo dal
+   salvataggio (oggetto immutabile) e dal giudice dei doppioni. Ora: il controllo (soloVerifica) guarda solo se c'e' qualcosa da
+   recuperare, senza giocare; per lo STESSO oggetto si calcola una volta sola; e il chiamante aspetta la migrazione del salvataggio
+   (src/18), che sostituiva lo stato e buttava via il primo recupero. Rosso __CPM_NO_G1335. */
+function _g1335(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1335);}
+const _rec1335=new WeakMap();
+function recuperaGiornateMancate(p,isStale,soloVerifica){
+  if(soloVerifica&&_g1335())return _recupera1335(p,isStale,true);
+  if(p&&typeof p==='object'&&_g1335()){const c=_rec1335.get(p);if(c&&c.f===isStale)return c.r;
+    const r=_recupera1335(p,isStale);_rec1335.set(p,{f:isStale,r});return r;}
+  return _recupera1335(p,isStale);}
+function _recupera1335(p,isStale,sv){try{
   if(!p||!p.club||!(p.standings||[]).length)return null;
   const myId=p.club.id||p.club.n;const sn=p.season||1;const wk=p.week||1;
   if(!(p.standings||[]).some(r=>r&&(r.id===myId||r.n===p.club.n)))return null;
@@ -13998,6 +14011,7 @@ function recuperaGiornateMancate(p,isStale){try{
     try{if(typeof window!=='undefined')window.__CPM_G321={cand:cand.length,passate:_pas321,contate:(_me321&&_me321.played)|0,max:_max321};}catch(_e){}
     if(cand.length>_max321)cand.splice(_max321);
     if(!cand.length)return null;}
+  if(sv)return{verifica:true,n:cand.length};
   const sh=p.clubPrestigeShifts||{};let st=p.standings;const ris={};const voci=[];
   for(const m of cand){
     const opp=(typeof CLUBS!=='undefined'&&CLUBS.find(c=>c.id===m.opponentId))||(p.standings||[]).find(r=>r&&r.id===m.opponentId)||(typeof CLUBS!=='undefined'&&CLUBS.find(c=>c.n===m.opponentName));
@@ -73651,16 +73665,21 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      simulare la gara di lega (misurato: Europeo S.12 del PO, giornate 19-25) la gara si simula e si conta in classifica, con una riga
      nel log. Mai mentre c'e' un risultato al fischio in attesa (cpm-pending-mr): quello e' la prova di una gara GIOCATA e ha la
      precedenza. Testimone window.__CPM_RECUPERO103. Rosso __CPM_NO103. */
-  useEffect(()=>{try{
+  /* [giro 1335 · PO-1562] il recupero aspetta la migrazione del salvataggio (effetto piu' sotto, prima esecuzione): la migrazione
+     rimette lo stato com'era al caricamento e il recupero calcolato prima si perdeva, per poi rifarsi da capo (misurato: 4 volte 7
+     partite col motore all'apertura del salvataggio S.12). Il controllo e' leggero (soloVerifica): si gioca solo dentro setPlayer. */
+  const _mig1335=useRef(false);
+  const _recupero1335=(pl)=>{try{
     if(typeof window!=='undefined'&&window.__CPM_NO103)return;
     try{if(localStorage.getItem('cpm-pending-mr'))return;}catch(_e3){}
-    if(!recuperaGiornateMancate(player,_isStaleMd))return;
+    if(!recuperaGiornateMancate(pl,_isStaleMd,true))return;
     setPlayer(p=>{const r=recuperaGiornateMancate(p,_isStaleMd);if(!r)return p;
       try{window.__CPM_RECUPERO103={n:r.voci.length,voci:r.voci.map(v=>v.matchday)};}catch(_e){}
       const _lbl=r.voci.map(v=>`G${v.matchday} vs ${v.opp} ${v.r.homeScore}-${v.r.awayScore}`).join(" · ");
       return{...p,calendar:r.calendar,standings:r.standings,
         log:[`📋 Recupero campionato: ${r.voci.length===1?"una giornata saltata e' stata giocata":r.voci.length+" giornate saltate sono state giocate"} senza di te — ${_lbl}.`,...(p.log||[])].slice(0,60)};});
-  }catch(_e){}},[player]);// eslint-disable-line
+  }catch(_e){}};
+  useEffect(()=>{if(_g1335()&&!_mig1335.current)return;_recupero1335(player);},[player]);// eslint-disable-line
   /* [7.999.107 rete di sicurezza per le COPPE, seguito di PO-182] Il recupero 7.999.103 copre solo il campionato. Una gara di coppa
      nazionale o europea rimasta indietro (settimana gia' passata, non giocata, competizione ancora viva: e' la KCC del salvataggio S.12,
      ottavi della W.23 mai giocati nel salto 21→28) restava li' per sempre e la competizione si congelava. Qui la si RINVIA alla settimana
@@ -73865,7 +73884,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[seasonAwardsData,setSeasonAwardsData]=useState(null); // Sprint 49
   const[presentationData,setPresentationData]=useState(null);
   // Backward compat: auto-generate missing/stale calendar/standings for old saves
-  useEffect(()=>{ try{const _m=migratePlayer(player); if(_m.changed)setPlayer(_m.player);}catch(_e){console.warn("[CPM] migrazione fallita - save caricato senza migrare:",_e&&_e.message);try{notify("⚠️ Salvataggio caricato in modalità compatibilità.",TH.warning);}catch(_e2){}} },[]);/* [6.0.0 AR] un save inatteso non deve crashare CareerApp */// eslint-disable-line
+  useEffect(()=>{ try{const _m=migratePlayer(player);_mig1335.current=true;if(_m.changed)setPlayer(_m.player);else if(_g1335())_recupero1335(player);/* [giro 1335] senza migrazione nessun nuovo giro: il recupero parte da qui */}catch(_e){_mig1335.current=true;if(_g1335())_recupero1335(player);console.warn("[CPM] migrazione fallita - save caricato senza migrare:",_e&&_e.message);try{notify("⚠️ Salvataggio caricato in modalità compatibilità.",TH.warning);}catch(_e2){}} },[]);/* [6.0.0 AR] un save inatteso non deve crashare CareerApp */// eslint-disable-line
   /* [giro 911 PO-598] lo stato fisico della rosa segue club e stagione (trasferimento, prestito, rientro, passaggio pro, nuova stagione) */
   useEffect(()=>{try{setPlayer(p=>{const _r=allineaStatoRosa911(p);return _r||p;});}catch(_e911){}},[player.club&&player.club.id,player.season]);// eslint-disable-line
   /* [giro 914 PO-598 pezzo 2] gli infortuni dei compagni: UN passo quando cambia la settimana, qualunque percorso l'abbia fatta

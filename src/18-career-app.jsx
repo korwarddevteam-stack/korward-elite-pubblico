@@ -679,16 +679,21 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      simulare la gara di lega (misurato: Europeo S.12 del PO, giornate 19-25) la gara si simula e si conta in classifica, con una riga
      nel log. Mai mentre c'e' un risultato al fischio in attesa (cpm-pending-mr): quello e' la prova di una gara GIOCATA e ha la
      precedenza. Testimone window.__CPM_RECUPERO103. Rosso __CPM_NO103. */
-  useEffect(()=>{try{
+  /* [giro 1335 · PO-1562] il recupero aspetta la migrazione del salvataggio (effetto piu' sotto, prima esecuzione): la migrazione
+     rimette lo stato com'era al caricamento e il recupero calcolato prima si perdeva, per poi rifarsi da capo (misurato: 4 volte 7
+     partite col motore all'apertura del salvataggio S.12). Il controllo e' leggero (soloVerifica): si gioca solo dentro setPlayer. */
+  const _mig1335=useRef(false);
+  const _recupero1335=(pl)=>{try{
     if(typeof window!=='undefined'&&window.__CPM_NO103)return;
     try{if(localStorage.getItem('cpm-pending-mr'))return;}catch(_e3){}
-    if(!recuperaGiornateMancate(player,_isStaleMd))return;
+    if(!recuperaGiornateMancate(pl,_isStaleMd,true))return;
     setPlayer(p=>{const r=recuperaGiornateMancate(p,_isStaleMd);if(!r)return p;
       try{window.__CPM_RECUPERO103={n:r.voci.length,voci:r.voci.map(v=>v.matchday)};}catch(_e){}
       const _lbl=r.voci.map(v=>`G${v.matchday} vs ${v.opp} ${v.r.homeScore}-${v.r.awayScore}`).join(" · ");
       return{...p,calendar:r.calendar,standings:r.standings,
         log:[`📋 Recupero campionato: ${r.voci.length===1?"una giornata saltata e' stata giocata":r.voci.length+" giornate saltate sono state giocate"} senza di te — ${_lbl}.`,...(p.log||[])].slice(0,60)};});
-  }catch(_e){}},[player]);// eslint-disable-line
+  }catch(_e){}};
+  useEffect(()=>{if(_g1335()&&!_mig1335.current)return;_recupero1335(player);},[player]);// eslint-disable-line
   /* [7.999.107 rete di sicurezza per le COPPE, seguito di PO-182] Il recupero 7.999.103 copre solo il campionato. Una gara di coppa
      nazionale o europea rimasta indietro (settimana gia' passata, non giocata, competizione ancora viva: e' la KCC del salvataggio S.12,
      ottavi della W.23 mai giocati nel salto 21→28) restava li' per sempre e la competizione si congelava. Qui la si RINVIA alla settimana
@@ -893,7 +898,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[seasonAwardsData,setSeasonAwardsData]=useState(null); // Sprint 49
   const[presentationData,setPresentationData]=useState(null);
   // Backward compat: auto-generate missing/stale calendar/standings for old saves
-  useEffect(()=>{ try{const _m=migratePlayer(player); if(_m.changed)setPlayer(_m.player);}catch(_e){console.warn("[CPM] migrazione fallita - save caricato senza migrare:",_e&&_e.message);try{notify("⚠️ Salvataggio caricato in modalità compatibilità.",TH.warning);}catch(_e2){}} },[]);/* [6.0.0 AR] un save inatteso non deve crashare CareerApp */// eslint-disable-line
+  useEffect(()=>{ try{const _m=migratePlayer(player);_mig1335.current=true;if(_m.changed)setPlayer(_m.player);else if(_g1335())_recupero1335(player);/* [giro 1335] senza migrazione nessun nuovo giro: il recupero parte da qui */}catch(_e){_mig1335.current=true;if(_g1335())_recupero1335(player);console.warn("[CPM] migrazione fallita - save caricato senza migrare:",_e&&_e.message);try{notify("⚠️ Salvataggio caricato in modalità compatibilità.",TH.warning);}catch(_e2){}} },[]);/* [6.0.0 AR] un save inatteso non deve crashare CareerApp */// eslint-disable-line
   /* [giro 911 PO-598] lo stato fisico della rosa segue club e stagione (trasferimento, prestito, rientro, passaggio pro, nuova stagione) */
   useEffect(()=>{try{setPlayer(p=>{const _r=allineaStatoRosa911(p);return _r||p;});}catch(_e911){}},[player.club&&player.club.id,player.season]);// eslint-disable-line
   /* [giro 914 PO-598 pezzo 2] gli infortuni dei compagni: UN passo quando cambia la settimana, qualunque percorso l'abbia fatta
