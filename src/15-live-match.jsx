@@ -1746,8 +1746,8 @@ function rassegnaComp232(player,ctx,es){
       out.io=out.tabella?out.tabella.findIndex(r=>r&&r.isPlayer):-1;
       const idx=(em.groupMatchIdx|0)+1;const pts=(em.groupPts|0)+(e.vinta?3:mg===og?1:0);
       if(idx<go.length){out.prossima={riga:"Contro "+go[idx]+" · gara "+(idx+1)+" di "+go.length+" del girone",sett:null,avv:go[idx]};return out;}
-      if(pts>=4){out.prossima={riga:"Ottavi · avversario annunciato al ritorno in carriera",sett:null,avv:null};return out;}
-      out.motivo="Eliminati alla fase a gironi con "+pts+" pt (ne servivano 4).";return out;}
+      if(typeof qualGirone1254==="function"?qualGirone1254(nat,go,gm2,(em.type||"Euro")+"|"+(em.season||p.season||1)):pts>=4){out.prossima={riga:"Ottavi · avversario annunciato al ritorno in carriera",sett:null,avv:null};return out;}
+      out.motivo=(typeof _no1254==="function"&&!_no1254()&&out.io>=0)?"Eliminati alla fase a gironi: "+(out.io+1)+"ª con "+pts+" pt (passavano le prime due).":"Eliminati alla fase a gironi con "+pts+" pt (ne servivano 4).";return out;}
     out.tipo="tabellone";const ph=em.koPhase||"r16";const LB=(typeof EM_KO_LABEL!=="undefined"?EM_KO_LABEL:{});const OR=(typeof EM_KO_ORDER!=="undefined"?EM_KO_ORDER:["r16","quarti","semi","final"]);
     out.percorso=[...((em.groupMatches||[]).length?[{t:"Fase a gironi",avv:"",ris:(em.groupPts|0)+" pt",e:"V",rig:false,oggi:false,riep:true}]:[]),
       ...(em.koResults||[]).map(r=>_r(LB[r.phase]||r.phase,r.opp,r.homeScore,r.awayScore,r.won,r.penalties)),_r(LB[ph]||ph,e.avv,mg,og,e.vinta,e.rig,true)];
