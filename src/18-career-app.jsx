@@ -9623,10 +9623,15 @@ const getThisWeekMatchday=()=>{
               const i=rows.findIndex(t=>t&&(t.id===c.id||t.n===c.n));if(i<0)return null;const t=rows[i];
               return(<div data-cpm="club-situazione23" style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,marginBottom:_sb(SP.md)}}>
                 <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8,marginBottom:SP.sm}}>La situazione del club</div>
-                <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:SP.sm,textAlign:"center"}}>
+                {/* [giro 1370 · PO-1597] quattro colonne finche' ogni cifra sta su una riga; se una non ci sta (360 px, testo grande) le
+                    caselle passano a due per riga, mai a capo a meta' («11ª su / 18», «7 · 5 / · 8»: 118 caselle rotte su 56 club). Rosso __CPM_NO_G1370 */}
+                {(()=>{const _no1370=typeof window!=='undefined'&&!!window.__CPM_NO_G1370;const _nw=_no1370?{}:{whiteSpace:"nowrap"};
+                  const _fit1370=(el)=>{if(!el||_no1370)return;const f=()=>{try{el.style.gridTemplateColumns="repeat(4,1fr)";const rotta=[...el.querySelectorAll("[data-r1370]")].some(x=>x.scrollWidth>x.clientWidth+0.5);
+                    if(rotta)el.style.gridTemplateColumns="repeat(2,1fr)";el.dataset.colonne1370=rotta?"2":"4";}catch(_e){}};f();requestAnimationFrame(f);};
+                  return(<div data-cpm="situazione1370" ref={_fit1370} style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:SP.sm,rowGap:SP.md,textAlign:"center"}}>
                   {[["Posizione",(i+1)+"ª su "+rows.length],["Punti",t.pts|0],["Giocate",t.played|0],["V · N · P",(t.wins|0)+" · "+(t.draws|0)+" · "+(t.losses|0)]].map(([l,v])=>(
-                    <div key={l}><div className="cpm-num" style={{fontSize:FS.body,fontWeight:FW.black,color:TH.text}}>{v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{l}</div></div>))}
-                </div>
+                    <div key={l} style={{minWidth:0}}><div data-r1370="1" className="cpm-num" style={{fontSize:FS.body,fontWeight:FW.black,color:TH.text,..._nw,overflow:_no1370?undefined:"hidden"}}>{v}</div><div data-r1370="1" style={{fontSize:FS.caption,color:TH.muted,..._nw,overflow:_no1370?undefined:"hidden"}}>{l}</div></div>))}
+                </div>);})()}
                 <div style={{fontSize:FS.small,color:TH.muted,marginTop:SP.sm}}>{lg} · differenza reti {(t.gd!=null?t.gd:(t.gf|0)-(t.ga|0))>0?"+":""}{t.gd!=null?t.gd:(t.gf|0)-(t.ga|0)}</div>
                 {/* [24/09 POC — risposta PO al questionario] ultime 5, ruolo in rosa, allenatore. Rosso __CPM_NO_OFFERTA23 */}
                 {!(typeof window!=='undefined'&&window.__CPM_NO_OFFERTA23)&&(()=>{
