@@ -5173,6 +5173,13 @@ const getThisWeekMatchday=()=>{
       .sort((a,b)=>(a.week||0)-(b.week||0))[0]||null;
   }catch(_e){return null;}};
 
+  /* [giro 1368 · PO-1595] il sotto-titolo di «Avvia Stagione» era fisso, «ritiro, raduno e presentazioni», anche in Primavera dove
+     ritiro e raduno non esistono: prometteva cose che poi non arrivavano. Ora nomina i passi d'apertura davvero in sospeso (max 3).
+     Rosso __CPM_NO_G1368. */
+  const _NOMI1368={estate:"estate",ritiro:"ritiro",addio:"futuro",presidente:"obiettivi",mercato:"mercato",stampa:"conferenza",maglia:"maglia",presentazione:"presentazione",sorteggi:"sorteggi"};
+  const _sub1368=()=>{try{if(window.__CPM_NO_G1368)return L.startSeasonSub;const n=openingPending().map(k=>_NOMI1368[k]).filter(Boolean);
+    if(!n.length)return L.startSeasonSub;const v=n.slice(0,3);if(n.length>3)return v.join(", ")+" e altro";
+    return v.length===1?v[0]:v.slice(0,-1).join(", ")+" e "+v[v.length-1];}catch(_e){return L.startSeasonSub;}};
   const getContinuaState=()=>{
     if(player.injured){
       const iWeeks=player.injuryWeeks||1;
@@ -5190,7 +5197,7 @@ const getThisWeekMatchday=()=>{
     /* [giro 1366 · PO-1593] finita l'apertura (wizard chiuso con «Si parte!») il tasto diceva ANCORA «Avvia Stagione · ritiro, raduno
        e presentazioni»: chi l'aveva appena fatto non capiva cosa restasse. Senza passi d'apertura in sospeso il tasto dice cosa fa
        davvero, «Vivi la Settimana». Rosso __CPM_NO_G1366. */
-    if(!player.weekLived&&(player.week||1)===1&&((typeof window!=='undefined'&&window.__CPM_NO_G1366)||openingPending().length>0))return{label:L.startSeason,sub:L.startSeasonSub,color:TH.brandText,disabled:false};
+    if(!player.weekLived&&(player.week||1)===1&&((typeof window!=='undefined'&&window.__CPM_NO_G1366)||openingPending().length>0))return{label:L.startSeason,sub:_sub1368(),color:TH.brandText,disabled:false};
     if(!player.weekLived)return{label:L.liveWeek,sub:L.liveWeekSub,color:TH.brandText,disabled:false};
     // Sprint 158: national team matches have priority over club matches
     /* [giro 131 · PO-331] le gare della Nazionale vengono da prossimaNazionale131(): la stessa descrizione
