@@ -34,7 +34,7 @@ async function prova(tipo, extra) {
     try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
     await page.evaluate(() => window.__CPM_CAREER.playMatch());
     const fase = () => page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null);
-    for (let k = 0; k < 40; k++) { if ((await fase()) === 'formations') break; await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => b.offsetParent !== null && /Vedi le formazioni|Diplomatico|Siamo pronti|Continua/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(700); }
+    for (let k = 0; k < 40; k++) { if ((await fase()) === 'formations') break; await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => b.offsetParent !== null && /Vedi le formazioni|Gioca la partita|Diplomatico|Siamo pronti|Continua/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(700); }
     out.formazioni = (await fase()) === 'formations';
     await sleep(SOSTA);
     out.prima = await page.evaluate(() => { const c = document.querySelector('canvas'); const r = c ? c.getBoundingClientRect() : null;
@@ -43,7 +43,7 @@ async function prova(tipo, extra) {
     if (tipo === 'BACK') {
       await page.evaluate(() => { const x = document.querySelector('[data-cpm="indietro294"]'); if (x) x.click(); }); await sleep(3000);
       out.dopoIndietro = await page.evaluate(() => ({ fase: window.__CPM_PHASE && window.__CPM_PHASE(), canvas: !!document.querySelector('canvas') }));
-      for (let k = 0; k < 20; k++) { if ((await fase()) === 'formations') break; await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => b.offsetParent !== null && /Vedi le formazioni|Diplomatico|Siamo pronti|Continua/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(500); }
+      for (let k = 0; k < 20; k++) { if ((await fase()) === 'formations') break; await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => b.offsetParent !== null && /Vedi le formazioni|Gioca la partita|Diplomatico|Siamo pronti|Continua/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(500); }
       await sleep(SOSTA); }
     await page.evaluate((tipo) => { const T = window.__G714 = { t0: 0, vista: null };
       const mo = new MutationObserver(() => { if (T.vista == null && document.querySelector('[data-cpm="attesa703"]')) { T.vista = -1; requestAnimationFrame(() => setTimeout(() => { T.vista = performance.now() - T.t0; }, 0)); } });/* nel DOM non basta: conta il fotogramma DISEGNATO (rAF + compito dopo), che un montaggio sincrono ritarda */

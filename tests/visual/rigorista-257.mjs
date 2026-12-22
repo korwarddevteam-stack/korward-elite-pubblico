@@ -90,7 +90,7 @@ async function formazioni(rosso, vecchie262 = false) {
     await page.evaluate(() => window.__CPM_CAREER.playMatch());
     const t0 = Date.now();
     while (Date.now() - t0 < 60000) { const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE());
-      if (ph === 'matchday') { try { await page.getByText('Vedi le formazioni', { exact: false }).first().click({ timeout: 2000 }); } catch (e) {} }
+      if (ph === 'matchday') { try { await page.locator('[data-cpm="gioca-336"]').or(page.getByText('Vedi le formazioni', { exact: false })).first().click({ timeout: 2000 }); } catch (e) {} }
       if (ph === 'formations') { await sleep(600); break; } await sleep(500); }
     const r = await page.evaluate(() => ({ ph: window.__CPM_PHASE && window.__CPM_PHASE(), R: [...document.querySelectorAll('[data-cpm="rigorista257"]')].map(e => e.parentElement.innerText.replace(/\s+/g, ' ').trim()) }));
     return { atteso, ...r };

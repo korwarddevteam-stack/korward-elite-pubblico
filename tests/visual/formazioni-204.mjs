@@ -17,7 +17,7 @@ for (const [W, H, R] of [[412, 915, 0], [412, 915, 1], [360, 740, 0]]) {
   try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
   await page.evaluate(() => window.__CPM_CAREER.playMatch()); await sleep(2500);
   for (let k = 0; k < 4; k++) { if (await page.evaluate(() => !!document.querySelector('[data-cpm="formazioni23"]'))) break;
-    try { await page.getByRole('button', { name: /Vedi le formazioni/i }).first().click({ timeout: 3000 }); } catch (e) {} await sleep(1500); }
+    try { await page.locator('[data-cpm="gioca-336"]').or(page.getByRole('button', { name: /Vedi le formazioni/i })).first().click({ timeout: 3000 }); } catch (e) {} await sleep(1500); }
   await sleep(1200);
   esito[W + 'x' + H + (R ? '-rosso' : '')] = await page.evaluate(() => { const e = document.querySelector('[data-cpm="formazioni23"]'); return e ? { gap: +e.getAttribute('data-gap204'), scorre: document.scrollingElement.scrollHeight > innerHeight + 1 } : null; });
   await page.close();

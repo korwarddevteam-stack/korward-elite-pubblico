@@ -23,7 +23,7 @@ async function carico(ctx, extra) {
     await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); await sleep(1500);
     try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
     await page.evaluate(() => window.__CPM_CAREER.playMatch());
-    for (let k = 0; k < 40; k++) { if ((await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null)) === 'formations') break; await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => b.offsetParent !== null && /Vedi le formazioni|Diplomatico|Siamo pronti|Continua/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(700); }
+    for (let k = 0; k < 40; k++) { if ((await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null)) === 'formations') break; await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => b.offsetParent !== null && /Vedi le formazioni|Gioca la partita|Diplomatico|Siamo pronti|Continua/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(700); }
     await sleep(2500);
     await page.evaluate(() => { const T = window.__G703 = { t0: 0, vista: null, testo: null, via: null };
       const mo = new MutationObserver(() => { const el = document.querySelector('[data-cpm="attesa703"]'); if (el && T.vista == null) { T.vista = performance.now() - T.t0; const c = el.querySelector('[data-cpm="curiosita703"]'); T.testo = c ? c.textContent : ''; } if (!el && T.vista != null && T.via == null) T.via = performance.now() - T.t0; });

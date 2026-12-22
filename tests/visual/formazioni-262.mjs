@@ -48,7 +48,7 @@ async function prePartita(rosso) {
         fasi[ph] = await leggi(page);
         await page.screenshot({ path: `${OUTD}${braccio}-${ph}-360.png`, fullPage: ph !== 'walkout' });
       }
-      if (ph === 'matchday') { try { await page.getByText('Vedi le formazioni', { exact: false }).first().click({ timeout: 2000 }); } catch (e) {} }
+      if (ph === 'matchday') { try { await page.locator('[data-cpm="gioca-336"]').or(page.getByText('Vedi le formazioni', { exact: false })).first().click({ timeout: 2000 }); } catch (e) {} }
       if (ph === 'formations' && fasi.formations) { try { await page.getByText('Ingresso in campo', { exact: false }).first().click({ timeout: 2000 }); } catch (e) {} }
       if (fasi.walkout || (ph && !['matchday', 'formations', 'walkout', null, undefined].includes(ph) && fasi.formations)) { fasi._dopo = ph; break; }
       await sleep(400);
