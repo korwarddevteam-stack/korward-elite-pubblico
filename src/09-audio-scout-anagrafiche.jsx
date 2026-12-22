@@ -1686,10 +1686,16 @@ function _rep947(r){const s=String(r||"").toLowerCase();if(/portiere/.test(s))re
   if(/mediano|centrocampista|mezzala|trequartista/.test(s))return "C";if(/ala|centravanti|attaccante/.test(s))return "A";return "J";}
 /* una sola passata sui club per stagione: tutte le bandiere insieme (una Nazionale nuova costa poi solo l'ordinamento) */
 const _CAND947=new Map();
+/* [giro 1236 · PO-1463 «fermi della pagina oltre 2 s»] MISURATO col processore x4: la prima convocazione in Nazionale di una sessione
+   fermava la pagina 2,6-2,9 s (avanzamento della settimana 18 → 19, stagione 12). Profilo: 2.691 ms su 2.757 dentro maglie600, perche'
+   ogni rosa generata qui si portava dietro i numeri di maglia, e i numeri di una stagione dipendono da quelli della stagione prima
+   (_maglieBase600 risale fino alla 1): ~200 club x 12 stagioni di rose solo per leggere nomi e ruoli. I candidati non usano il numero:
+   ora la rosa si chiede senza. Le rose mostrate (club, Nazionale convocata) prendono i numeri come prima. Rosso __CPM_NO_G1236. */
+function _g1236(){return !(typeof window!=="undefined"&&window.__CPM_NO_G1236);}
 function _candidati947(ss){const key=ss+"|"+(_EROE947||"")+"|"+_PART878.length;if(_CAND947.has(key))return _CAND947.get(key);
   const per={},visti=new Set();
   for(const c of CLUBS){if(!c||c.isU18||/-nt$/.test(String(c.id||"")))continue;
-    let R=null;try{R=generateTeamRoster(c,ss);}catch(_e){R=null;}if(!Array.isArray(R))continue;
+    let R=null;try{R=generateTeamRoster(c,ss,_g1236());}catch(_e){R=null;}if(!Array.isArray(R))continue;
     for(let i=0;i<R.length;i++){const q=R[i];if(!q||!q.name)continue;
       if(i===10&&_EROE947&&String(c.id)===_EROE947)continue;/* lo slot dell'eroe */
       const fl=q.naz||c.nat;if(!fl)continue;const k=fl+"|"+q.name;if(visti.has(k))continue;visti.add(k);
@@ -1713,7 +1719,7 @@ function convocati947(nt,season,gen){try{
   const tutti23=new Set(out.filter(q=>q&&q.clubId).map(q=>q.name));
   for(let i=0;i<out.length;i++){const q=out[i];if(q&&!q.clubId&&tutti23.has(q.name))out[i]={...q,name:q.name+" Jr."};}
   if(_CACHE947.size>40)_CACHE947.clear();_CACHE947.set(key,out);return out.map(q=>q&&{...q});}catch(_e){return gen;}}
-function generateTeamRoster(club,season){
+function generateTeamRoster(club,season,senzaNum1236){/* [giro 1236 PO-1463] senzaNum1236: rosa senza numeri di maglia (chi cerca solo nomi e ruoli non paga la storia dei numeri) */
   const nat=club?.nat||"🇮🇹";
   const names=nomiNazione713(nat)||NAME_BY_NAT["🇮🇹"];/* [giro 713] le avversarie del Mondiale a 32 hanno il loro vivaio */
   // 11 titolari + 12 panchina = 23 giocatori
@@ -1753,6 +1759,7 @@ function generateTeamRoster(club,season){
   /* [Nazionale dai club] una Nazionale («-nt») convoca i giocatori veri dei club con quella bandiera; i nomi generati qui sopra
      restano solo come riserva per i posti che i club non coprono */
   const _ros947=(/-nt$/.test(String((club&&club.id)||""))&&!_noNaz947())?convocati947(club,ss,_gen947):_gen947;
+  if(senzaNum1236===true)return _ros947;
   return _ros947.map((q,i,a)=>{if(_noMaglie()||!q)return q;const M=maglie600(club,ss,null,a);return M?{...q,num:M[i]}:q;});
 }
 /* [giro 871 · PO-1004 «Lo spogliatoio diviso», pezzo 1] I DUE SENATORI. Gli anni nel club non sono un numero inventato: vengono
