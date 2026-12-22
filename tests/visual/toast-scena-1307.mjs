@@ -5,7 +5,7 @@
    Apre la carriera con la scena degli autografi in arrivo (popolarita' 45, autografi883 = 2, come autografi-883), accoda l'avviso
    vero (__CPM_CAREER.notify) prima che la scena si apra e un secondo a scena aperta, e pretende che a scena aperta nessun toast sia a schermo
    (data-cpm=toast-posto), a 360x740 col testo +30% e a 412x915. Poi chiude la scena (Salta) e pretende che lo stesso avviso
-   si veda a scena chiusa (non si perde). Rosso (--rosso, __CPM_NO_G1307): il toast deve stare sopra la scena e toccare il titolo.
+   si veda a scena chiusa (non si perde). Rosso (--rosso, __CPM_NO_G1307 + __CPM_NO_G1308 del giro 1308, che copre anche questa scena dal DOM): il toast deve stare sopra la scena.
    Uso: node toast-scena-1307.mjs [--rosso] */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = process.argv.includes('--rosso');
@@ -22,7 +22,7 @@ const esiti = await Promise.all(CONF.map(async ([nome, w, h, t]) => {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }); await installCdnRoutes(ctx);
   const page = await ctx.newPage(); const err = []; page.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
   await page.addInitScript(o => { if (!sessionStorage.getItem('g1307')) { localStorage.setItem('cpm-v3', JSON.stringify(o.s)); sessionStorage.setItem('g1307', '1'); } localStorage.setItem('cpm-intro-seen', '1'); localStorage.setItem('cpm-testo-grande', o.t); Object.assign(window, o.w); },
-    { s: base({ autografi883: 2 }), t, w: { __CPM_GLB: false, __CPM_AUTOGRAFI883: 1, ...(ROSSO ? { __CPM_NO_G1307: 1 } : {}) } });
+    { s: base({ autografi883: 2 }), t, w: { __CPM_GLB: false, __CPM_AUTOGRAFI883: 1, ...(ROSSO ? { __CPM_NO_G1307: 1, __CPM_NO_G1308: 1 } : {}) } });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1500);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 4000 }); } catch (e) {}
