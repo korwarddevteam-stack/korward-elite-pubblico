@@ -37054,6 +37054,10 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       try{if(typeof _rilascia276==='function')_rilascia276();}catch(_e276){}try{if(typeof rilascia470==='function')rilascia470();}catch(_e508){}/* [giro 508] quarto trattenitore: le cache delle teste (src/16). Rosso __CPM_NO_G508 *//* [giro 276] terzo trattenitore della stessa classe: la maschera del viso del giro 240 (uniform, non proprieta' del materiale). Rosso __CPM_NO_G276 */
 
       };const _p3_219=()=>{
+      /* [molte partite, numero dal treno] le geometrie in cache (pantaloni della tuta _GEO957/_GEO581 ...) restano vive per sempre e tengono
+         l'ascoltatore 'dispose' che QUESTO renderer ha messo: la chiusura tiene la sua tabella dei buffer → WebGLBuffer → contesto → tela 410x810.
+         Misurato su Actions (11 partite, agganci tolti): 14 tele della partita staccate e vive alla fine, ~1,3 MB l'una. Rosso __CPM_NO_GMF3. */
+      try{if(!(typeof window!=='undefined'&&window.__CPM_NO_GMF3)&&typeof staccaRendererMF==='function')staccaRendererMF(renderer);}catch(_eMF){}
       try{renderer.forceContextLoss();}catch(e){}try{renderer.dispose();}catch(e){}// 5.69.3: rilascia il contesto WebGL della partita a fine match → non si accumula tra una partita e l'altra
       };
       if(typeof window!=='undefined'&&window.__CPM_NO_G219){_p1_219();_p2_219();_p3_219();}

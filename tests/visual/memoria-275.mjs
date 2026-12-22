@@ -186,6 +186,18 @@ if (process.env.CPM_RET275) { /* [molte partite, numero dal treno] chi sono le t
     console.log('RET275 bersagli nell\'istantanea', c.bersagli); for (const p2 of c.catene) console.log('RET275 via:\n   ' + p2.slice(-14).join('\n   '));
   } catch (e) { console.log('RET275 errore', String(e).slice(0, 200)); }
 }
+if (process.env.CPM_TELE275) { /* [molte partite, numero dal treno] GUARDIANO tele della partita staccate (CPM_TELE275=410x810, la misura della
+     tela 3D della partita sul banco): dopo GC si contano le tele WebGL di quella misura FUORI dal documento. Verde <= 1 (l'ultima puo' essere
+     ancora nel rilascio a passi); rosso (CPM_ROSSO=__CPM_NO_GMF3: il renderer resta appeso alle geometrie in cache) >= PARTITE-2. */
+  const [W, H] = process.env.CPM_TELE275.split('x').map(Number);
+  await page.evaluate(async () => { await new Promise(r => setTimeout(r, 3000)); try { if (window.__CPM_SMONTA219) window.__CPM_SMONTA219(); } catch (e) {} for (let i = 0; i < 3; i++) window.gc(); });
+  const p = await cdp.send('Runtime.evaluate', { expression: 'HTMLCanvasElement.prototype', objectGroup: 't275' }); const q = await cdp.send('Runtime.queryObjects', { prototypeObjectId: p.result.objectId, objectGroup: 't275' });
+  const r = await cdp.send('Runtime.callFunctionOn', { objectId: q.objects.objectId, returnByValue: true, arguments: [{ value: W }, { value: H }], functionDeclaration: `function(W,H){return this.filter(c=>c.width===W&&c.height===H&&!c.isConnected).length}` });
+  await cdp.send('Runtime.releaseObjectGroup', { objectGroup: 't275' });
+  const n = r.result.value, v = n <= 1, okT = ROSSO ? n >= PARTITE - 2 : v;
+  console.log(`${okT ? '✅' : '❌'} ${ROSSO ? (okT ? 'ROSSO come atteso' : 'il rosso non riproduce') : (okT ? 'PASS tele-mf' : 'FAIL tele-mf')}: tele ${W}x${H} staccate e vive dopo ${PARTITE} partite: ${n}`);
+  await b.close(); srv.close(); process.exit(okT ? 0 : 1);
+}
 if (process.argv.includes('--guardiano')) {
   const g = T.find(t => t.nome === `avvio-${PARTITE}-senza-__CPM`);
   if (!a1 || !g) { console.log('❌ sonda cieca: tappa senza agganci non raggiunta (serve CPM_VIAHOOK275=1)'); await b.close(); srv.close(); process.exit(2); }
