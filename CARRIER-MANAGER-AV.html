@@ -14370,6 +14370,12 @@ function stadiumKind46(h,lg,capacity,p,isU18){
   return null;
 }
 if(typeof window!=='undefined')window.__CPM_STADIUM_KIND46=stadiumKind46;
+/* [giro 1239 parte 3] il FONDALE dietro lo stadio (disegnato in src/12): funzione pura del nome dello stadio. Rosso __CPM_NO_G1239D. */
+function fondo1239(nome,paese,kind){
+  if((typeof window!=='undefined'&&window.__CPM_NO_G1239D)||kind==="collina"||kind==="borgo")return paese?"paese":"citta";
+  const hb=(Math.abs(hashStr(String(nome)+"|fondo1239"))>>>0)%10;
+  return paese?(hb>=6?"montagne":"paese"):(hb<=2?"citta":hb<=4?"mare":hb<=6?"montagne":hb<=8?"duomo":"grattacieli");}
+if(typeof window!=='undefined')window.__CPM_FONDO_DI1239=fondo1239;
 /* [giro 64 PO-071 «etichetta della tipologia dove ha senso» — rosso __CPM_NO_ETI071] le quattro tipologie del giro 46 non
    comparivano in nessuna schermata. Etichetta SOLO per gli impianti che hanno un'architettura propria (kind): gli altri
    template non hanno un nome che il giocatore riconoscerebbe, e un'etichetta generica sarebbe rumore. */
@@ -14433,7 +14439,7 @@ function stadiumConfigFor(club,evo){
   const cfg={template:tplId,name:isU18?(((typeof getStadiumName==="function")?getStadiumName(club):"Campo")+" · Campo Primavera"):((typeof getStadiumName==="function")?getStadiumName(club):"Stadio"),atmo,
     capacity,prestige:p,modernity,rings:tpl.rings,corner:_cornerJ,roof:tpl.roof,tower:tpl.tower,
     fence:tpl.fence,standH:tpl.standH*_jH,dist:tpl.dist*_jD,roofTone:_roofTone,wallTone:_wallTone,megaCurva:!!tpl.megaCurva,asym:!!tpl.asym,
-    screens:p>82?2:1,ledBoards:modernity>0.55,seatCol:(club&&club.c)||"#8a8a92",seatCol2:(club&&club.c2)||"#3a3a44",
+    screens:p>82?2:1,ledBoards:modernity>0.55,seatCol:(club&&club.c)||"#8a8a92",seatCol2:(club&&club.c2)||"#3a3a44",seatScheme:isU18?0:((h>>>27)%4),/* [giro 1239 parte 3] colori dei seggiolini */
     style:(typeof getStadiumStyle==="function")?getStadiumStyle(club):0,kind:tpl.kind||null};
   return (club&&club.stadium)?{...cfg,...club.stadium}:cfg;
 }
@@ -15914,6 +15920,12 @@ function makeCrowdTex(spec){
   const lw=Array.from({length:rowsLow},(_,r)=>F129?1:1+(rowsLow<=1?0:r/(rowsLow-1))*0.66),lwSum=lw.reduce((a,b)=>a+b,0);
   // sedile vuoto: plastica nei colori del CLUB DI CASA (lo stadio è suo), desaturata
   const seatBase=F129?_shade(_mix(homeHex,"#3c424e",0.70),0.82):_mix(homeHex,"#5a6272",0.45);/* [giro 129] sedili meno rosati: col club rosso il 45% di tinta dava una gradinata rosa fra le sagome */
+  /* [giro 1239 parte 3 — coordinatore 22/12 «stesso grigio delle tribune»: i colori dei seggiolini del club. Rosso __CPM_NO_G1239C]
+     schema per stadio (stadiumConfigFor, dall'hash del club): 0 grigio di prima · 1 tutto nel colore del club · 2 fasce di tre file
+     alternate nei due colori · 3 curve nel primo colore e tribune nel secondo. */
+  const _sch1239=(spec.seatScheme|0),_sc1=spec.seatCol||homeHex,_sc2=spec.seatCol2||"#3a3a44";
+  const _sv1239=c=>_shade(_mix(c,"#ffffff",0.10),1.25);
+  const _seatFor=(ri,cl)=>_sch1239===1?_sv1239(_sc1):_sch1239===2?_sv1239(((ri/3)|0)%2?_sc2:_sc1):_sch1239===3?_sv1239(/curva/i.test(spec.key||"")?_sc1:_sc2):seatBase;
   const _grass46=!!spec.grass;/* [giro 46 PO-071] BORGO: il settore e' un terrapieno d'erba con la gente in piedi, non una gradinata a sedili */
   // VIP box (Tribuna Ovest): campata centrale della fila alta dell'anello inferiore
   const vipC0=S.vip?Math.floor(colsLow*0.40):-1,vipC1=S.vip?Math.ceil(colsLow*0.60):-1;
@@ -15993,7 +16005,7 @@ function makeCrowdTex(spec){
       const _pc=_prevOcc?(_p+_cK*(1-_p)):(_p*(1-_cK));
       const occ=vip?true:(_isAisle(_u)?false:rnd()<_pc);
       _prevOcc=occ;if(F129&&_isAisle(_u))_fresh129=true;
-      if(!occ){seats.push({empty:true,aisle:!vip&&_isAisle(_u),bx,by,cW,rH,col:cl,ri:_ri129,band,seatCol:_shade(seatBase,(0.72+rnd()*0.2)*dk)});continue;}
+      if(!occ){seats.push({empty:true,aisle:!vip&&_isAisle(_u),bx,by,cW,rH,col:cl,ri:_ri129,band,seatCol:_shade(_seatFor(_ri129,cl),(0.72+rnd()*0.2)*dk)});continue;}
       const isAwayFan=!spec.soloCasa314&&(spec.isAway||inWedge);/* [giro 314] nella serata nessun tifoso e' ospite */
       const teamCol=isAwayFan?awayHex:homeHex;
       const team=rnd()<(S.team!=null?S.team:0.6);
@@ -16027,7 +16039,7 @@ function makeCrowdTex(spec){
     ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
     if(!_grass46){ctx.fillStyle="rgba(120,125,150,0.35)";ctx.fillRect(0,splitY-2,W,3);
       for(const s of seats){const{cW,rH}=s;ctx.fillStyle="#1d1d27";ctx.fillRect(s.bx+0.5,s.by+rH*0.70,cW-1,rH*0.30);
-        ctx.fillStyle=s.empty?s.seatCol:_shade(seatBase,0.72*(0.55+0.5*(s.depth||0.5)));ctx.fillRect(s.bx+cW*0.16,s.by+rH*0.40,cW*0.68,rH*0.34);}}
+        ctx.fillStyle=s.empty?s.seatCol:_shade(_seatFor(s.ri|0,s.col|0),0.72*(0.55+0.5*(s.depth||0.5)));ctx.fillRect(s.bx+cW*0.16,s.by+rH*0.40,cW*0.68,rH*0.34);}}
     if(S.vip){ctx.fillStyle="rgba(14,18,30,0.42)";ctx.fillRect(vipC0*cWL,splitY,(vipC1-vipC0)*cWL,(H-splitY)*lw[0]/lwSum);
       ctx.strokeStyle="rgba(212,175,55,0.55)";ctx.lineWidth=2;ctx.strokeRect(vipC0*cWL+1,splitY+1,(vipC1-vipC0)*cWL-2,(H-splitY)*lw[0]/lwSum-2);}
     if(S.banner&&fill>0.45){const bh=13,by=H-bh;const segW=W/7;
@@ -16876,9 +16888,10 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     let d=(typeof window!=='undefined'&&window.__CPM_FOLLA129_DENS)||null;if(!d){try{d=localStorage.getItem('cpm-folla');}catch(_e){}}
     return {dens:d==="oggi"?"oggi":"vera",forma:formaFolla499().forma};}catch(_e){return {dens:"vera",forma:"sagome"};}})();
   const _f129Planes=[];
+  const _seat1239=(typeof window!=='undefined'&&window.__CPM_NO_G1239C)?0:(typeof window!=='undefined'&&window.__CPM_SEAT1239!=null)?(window.__CPM_SEAT1239|0)/* solo sonde */:T?(T.seatScheme|0):0;/* [giro 1239 parte 3] */
   const mkSpec=(key,sec,isAway,width,fillOv,rowsMul)=>({key,homeHex,awayHex,width,isMobile:isMob,soloCasa314:_g314,cnt192:stadCfg.cnt192||null,seedKey:key+"_"+(crowd.seed||0),f129:_F129,
     fill:fillOv!=null?fillOv:crowd.fill,intensity:Math.max(0,Math.min(1,(crowd.intensity||0.6)*((sec&&sec.heat)||1))),isAway,sector:sec,wedgeFill:crowd.awayFill,rowsMul:rowsMul||1,/* [7.187.0] calore PER SETTORE */
-    passion:_pssC,ultras:!!(sec&&sec.ultras)&&_ultrasOn,meteo23:crowd.meteo23||"",grass:K46==="borgo"&&key!=="tribunaOvest"});
+    passion:_pssC,ultras:!!(sec&&sec.ultras)&&_ultrasOn,meteo23:crowd.meteo23||"",seatScheme:_seat1239,seatCol:homeHex,seatCol2:(T&&T.seatCol2&&T.seatCol2!=="#3a3a44")?T.seatCol2:"#e6e7ea",grass:K46==="borgo"&&key!=="tribunaOvest"});
   /* [6.2.0 CROWD-SCALE, collaudo PO «tifosi giganti»] file derivate dall ALTEZZA REALE coperta dalla
      texture con TIFOSO-TARGET ~0.9u (giocatori ~1.9u): anello unico = muro intero con texFull (fronte
      grande + fondo fitto = LOD naturale), 2-3 anelli = banda bassa (52%) sull anello inferiore.
@@ -17189,7 +17202,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _sudStand=addStand(sideX, 0, Math.PI/2, sideW,(_sudH>sideH?sideD*1.15:sideD),_sudH,_sud,crowd.fill,true,false,{tiers:((T&&T.megaCurva)||_hmX.su1)?1:_tiers,roofOn:_roofFor("sud"),gable:K46==="quattro",bank:K46==="borgo"||K46==="ferro"});// [5.89.1 HOTFIX] un argomento in PIÙ (sideD duplicato) scalava tutti i parametri → crowdObj arrivava come NUMERO → curva Sud BIANCA senza tifosi/bandiere in ogni partita (segnalazione PO con screenshot)   // Curva Sud (tabellone) — SOLO casa · tedesco: MURO a 1 anello
   const _nordStand=addStand(-sideX,0,-Math.PI/2, sideW,sideD,_nordH,_nord,crowd.awayFill,false,true,{tiers:_hmX.no1?1:_tiers,roofOn:_roofFor("nord"),bank:K46==="borgo"});
   /* [giro 1239 PO-1466] i segni delle tipologie nuove: l'ARCO della vela e il TABELLONE su tralicci dietro il terrapieno del ferro di cavallo */
-  try{if(typeof window!=='undefined')window.__CPM_X1239={kind:K46};if(K46==="vela"){const _wM=new THREE.MeshLambertMaterial({color:0xf2f4f6,emissive:0x2a2e34});
+  try{if(typeof window!=='undefined')window.__CPM_X1239={kind:K46,seat:_seat1239};if(K46==="vela"){const _wM=new THREE.MeshLambertMaterial({color:0xf2f4f6,emissive:0x2a2e34});
       const _ax=sideW/2+7,_axX=sideX+sideD*0.2,_ay=_sudH+11;
       const _cv=new THREE.QuadraticBezierCurve3(new THREE.Vector3(_axX,0,-_ax),new THREE.Vector3(_axX,_ay*2-0.5,0),new THREE.Vector3(_axX,0,_ax));
       const _arc=new THREE.Mesh(new THREE.TubeGeometry(_cv,40,1.3,8,false),_wM);_arc.userData.s1239="arco";scene.add(_arc);
@@ -21656,7 +21669,7 @@ function ThreeMatchView(props){
       /* [C7] hook di COLLAUDO capienza (test-only): la taglia (sm/md/lg/xl) e il livello architettonico nascono dalla capienza —
          senza questo il template forzato sul provino del banco restava sempre un impianto grande, e gli stadi piccoli non si misuravano */
       if(_c&&typeof window!=="undefined"&&!window.__CPM_STORE_BUILD&&(+window.__CPM_STADIUM_CAP_FORCE>0))_c={..._c,capacity:+window.__CPM_STADIUM_CAP_FORCE};
-      try{if(_c)sr.current._stad455={tpl:_c.template||null,cap:_c.capacity||null,kind:(!(typeof window!=='undefined'&&window.__CPM_NO_STADI246)&&_c.kind)||null};}catch(_e){}
+      try{if(_c)sr.current._stad455={tpl:_c.template||null,cap:_c.capacity||null,kind:(!(typeof window!=='undefined'&&window.__CPM_NO_STADI246)&&_c.kind)||null,nome:_c.name||""};}catch(_e){}
       return _c;})()});if(_sc){sr.current.crowdMats=_sc;sr.current._tun46=_sc.tunnel||null;/* [giro 46] bocca del tunnel per la camera dell'ingresso */sr.current._vip860=_sc.vip860||null;/* [giro 860] il palco VIP per il padre */sr.current.goalNet=_sc.goalNet;sr.current._stands127=_sc.stands127||null;/* [giro 127 PO-329] volumi delle tribune per il testimone __CPM_G127 */sr.current._curveGeo=_sc.curve||null;/* [7.185.0] geometria REALE delle curve per la scenografia tifo */}}
     catch(e){/* [7.535.0 collaudo PO «cartelloni, striscioni, bandiere, sciarpe non ci sono più» — IL CATCH
        CHE NASCONDEVA LO STADIO ROTTO] Questo catch era VUOTO: se `buildStadium` si interrompe a metà, la
@@ -21713,12 +21726,30 @@ function ThreeMatchView(props){
       const _sil70b=tod==="day"?"#7d92a6":tod==="dusk"?"#221228":"#070a14";
       const _nebbia70=(wfx==="rain"||wfx==="storm"||wfx==="fog"||wfx==="snow");
       _x70.globalAlpha=_nebbia70?0.55:1;
+      /* [giro 1239 parte 3 — coordinatore 22/12 «stessa citta' sullo sfondo»] il FONDALE dipende dalla citta' (seme = nome dello stadio,
+         sempre lo stesso per lo stesso club): oltre a citta' e paese, MONTAGNE con la neve, il MARE col porto, una citta' col DUOMO,
+         i GRATTACIELI. Rosso __CPM_NO_G1239D = i due fondali di prima. */
+      const _k1239=String(_st70.kind||"");
+      let _f1239=fondo1239(String(_st70.nome||_tp70),_paese70,_k1239);
+      if(typeof window!=='undefined'&&window.__CPM_FONDO1239&&!window.__CPM_NO_G1239D)_f1239=window.__CPM_FONDO1239;/* solo sonde */
+      if(_f1239==="montagne"){/* catena di montagne dietro le colline, cime innevate di giorno */
+        const _mc=tod==="day"?"#8a9bb0":tod==="dusk"?"#2a1a30":"#0a0d18";_x70.fillStyle=_mc;_x70.beginPath();_x70.moveTo(0,_hz70);
+        let x=0;const pk=[];while(x<2048){const w=120+_r70()*200,h=120+_r70()*170;pk.push([x+w/2,_hz70-h,w]);_x70.lineTo(x+w*0.5,_hz70-h);_x70.lineTo(x+w,_hz70-30-_r70()*40);x+=w;}
+        _x70.lineTo(2048,_hz70);_x70.closePath();_x70.fill();
+        if(tod!=="night"){_x70.fillStyle=tod==="day"?"#f4f7fa":"#6a5a70";for(const[px,py,w] of pk){const s=Math.min(46,w*0.2);_x70.beginPath();_x70.moveTo(px,py);_x70.lineTo(px+s*0.9,py+s);_x70.lineTo(px+s*0.3,py+s*0.8);_x70.lineTo(px-s*0.2,py+s*1.05);_x70.lineTo(px-s*0.9,py+s);_x70.closePath();_x70.fill();}}}
       /* piano lontano: colline morbide (sempre) */
       _x70.fillStyle=_sil70b;_x70.beginPath();_x70.moveTo(0,512);
       for(let x=0;x<=2048;x+=32){const y=_hz70-22-28*Math.sin(x/2048*Math.PI*4+_sd70%7)-14*Math.sin(x/2048*Math.PI*11+1.3);_x70.lineTo(x,y);}
       _x70.lineTo(2048,512);_x70.closePath();_x70.fill();
       _x70.fillStyle=_sil70;
-      if(_paese70){/* provincia: alberi e case basse, qualche finestra accesa, un campanile */
+      if(_f1239==="mare"){/* il mare davanti alle colline, gru del porto e un faro; la citta' e' bassa */
+        _x70.fillStyle=tod==="day"?"#5d84a6":tod==="dusk"?"#3a2440":"#050a16";_x70.fillRect(0,_hz70-34,2048,34);
+        if(tod!=="day"){_x70.fillStyle="rgba(255,210,150,0.35)";for(let i=0;i<60;i++)_x70.fillRect(_r70()*2048,_hz70-30+_r70()*28,6+_r70()*14,1);}
+        else{_x70.fillStyle="rgba(255,255,255,0.35)";for(let i=0;i<50;i++)_x70.fillRect(_r70()*2048,_hz70-30+_r70()*28,8+_r70()*16,1);}
+        _x70.fillStyle=_sil70;for(let i=0;i<5;i++){const cx=200+i*380+_r70()*120,h=70+_r70()*30;_x70.fillRect(cx,_hz70-34-h,4,h);_x70.fillRect(cx-30,_hz70-34-h,70,4);_x70.fillRect(cx+34,_hz70-34-h,2,h*0.5);}
+        const fx=1700+_r70()*200;_x70.fillRect(fx,_hz70-34-62,9,62);if(tod!=="day"){_x70.fillStyle="rgba(255,240,180,0.95)";_x70.fillRect(fx-2,_hz70-34-68,13,6);_x70.fillStyle=_sil70;}
+        let x=0;while(x<2048){const w=22+_r70()*40,h=14+_r70()*30;_x70.fillRect(x,_hz70-h,w,h+72);x+=w+_r70()*30;}
+      }else if(_paese70){/* provincia: alberi e case basse, qualche finestra accesa, un campanile */
         let x=0;while(x<2048){const w=18+_r70()*30;
           if(_r70()<0.62){const h=16+_r70()*26;_x70.beginPath();_x70.ellipse(x+w/2,_hz70-h*0.55,w*0.55,h*0.6,0,0,Math.PI*2);_x70.fill();_x70.fillRect(x+w/2-2,_hz70-h*0.2,4,h*0.2+72);}
           else{const h=14+_r70()*16;_x70.fillRect(x,_hz70-h,w,h+72);_x70.beginPath();_x70.moveTo(x-3,_hz70-h);_x70.lineTo(x+w/2,_hz70-h-9);_x70.lineTo(x+w+3,_hz70-h);_x70.fill();
@@ -21726,10 +21757,19 @@ function ThreeMatchView(props){
           x+=w*(0.7+_r70()*0.6);}
         const cx=300+_r70()*1400;_x70.fillRect(cx,_hz70-78,10,80);_x70.beginPath();_x70.moveTo(cx-2,_hz70-78);_x70.lineTo(cx+5,_hz70-96);_x70.lineTo(cx+12,_hz70-78);_x70.fill();
       }else{/* citta': palazzi di altezze diverse, finestre accese, qualche antenna */
-        let x=0;while(x<2048){const w=26+_r70()*54,h=30+_r70()*(_cp70>=40000?120:85);_x70.fillRect(x,_hz70-h,w,h+72);
+        /* [giro 1239] sotto le montagne e attorno al duomo la citta' e' bassa (si vede quello che la distingue); il duomo ha i tetti in cotto, i grattacieli il vetro */
+        const _hs1239=(_f1239==="duomo"||_f1239==="montagne")?0.42:1;
+        const _tc1239=tod!=="day"?_sil70:_f1239==="duomo"?"#8d6e5e":_f1239==="grattacieli"?"#56708c":_f1239==="montagne"?"#6f7a6a":_sil70;_x70.fillStyle=_tc1239;
+        let x=0;while(x<2048){const w=26+_r70()*54,h=(30+_r70()*(_cp70>=40000?120:85))*_hs1239;_x70.fillRect(x,_hz70-h,w,h+72);
           if(_r70()<0.2)_x70.fillRect(x+w*0.5,_hz70-h-14,2,14);
-          if(_nt70){for(let wy=_hz70-h+6;wy<_hz70-4;wy+=7)for(let wx=x+4;wx<x+w-4;wx+=6)if(_r70()<0.18){_x70.fillStyle=_r70()<0.8?"rgba(255,214,140,0.8)":"rgba(170,210,255,0.75)";_x70.fillRect(wx,wy,2,3);}_x70.fillStyle=_sil70;}
+          if(_nt70){for(let wy=_hz70-h+6;wy<_hz70-4;wy+=7)for(let wx=x+4;wx<x+w-4;wx+=6)if(_r70()<0.18){_x70.fillStyle=_r70()<0.8?"rgba(255,214,140,0.8)":"rgba(170,210,255,0.75)";_x70.fillRect(wx,wy,2,3);}_x70.fillStyle=_tc1239;}
           x+=w+(_r70()<0.3?_r70()*16:0);}
+        if(_f1239==="duomo"){/* la cupola e due campanili in mezzo ai palazzi */const cx=700+_r70()*600;if(tod==="day")_x70.fillStyle="#a07a62";
+          _x70.fillRect(cx-60,_hz70-150,120,150);_x70.beginPath();_x70.ellipse(cx,_hz70-150,62,70,0,Math.PI,0);_x70.fill();_x70.fillRect(cx-6,_hz70-232,12,16);
+          [-150,150].forEach(d=>{_x70.fillRect(cx+d-11,_hz70-210,22,210);_x70.beginPath();_x70.moveTo(cx+d-13,_hz70-210);_x70.lineTo(cx+d,_hz70-245);_x70.lineTo(cx+d+13,_hz70-210);_x70.fill();});}
+        if(_f1239==="grattacieli"){/* il centro direzionale: torri alte e strette, con le finestre */if(tod==="day")_x70.fillStyle="#46617e";
+          for(let i=0;i<9;i++){const cx=500+i*120+_r70()*60,w=34+_r70()*30,h=180+_r70()*170;_x70.fillRect(cx,_hz70-h,w,h);if(_r70()<0.5)_x70.fillRect(cx+w/2-1,_hz70-h-26,2,26);
+            _x70.fillStyle=_nt70?"rgba(170,210,255,0.55)":"rgba(210,225,240,0.35)";for(let wy=_hz70-h+6;wy<_hz70-6;wy+=9)if(_r70()<0.7)_x70.fillRect(cx+3,wy,w-6,2);_x70.fillStyle=tod==="day"?"#46617e":_sil70;}}
       }
       _x70.globalAlpha=1;_x70.fillStyle=_sil70;_x70.fillRect(0,_hz70,2048,72);
       if(_nt70){/* luci lontane di strade e case nella fascia di terreno: la notte ha profondita' */for(let i=0;i<(_paese70?90:220);i++){const lx=_r70()*2048,ly=_hz70+3+Math.pow(_r70(),1.6)*22;_x70.fillStyle=_r70()<0.75?"rgba(255,196,110,"+(0.35+_r70()*0.45).toFixed(2)+")":"rgba(200,225,255,0.55)";_x70.fillRect(lx,ly,_r70()<0.2?2:1,1);}}
@@ -21738,7 +21778,7 @@ function ThreeMatchView(props){
       const _R70=175,_H70=150;/* ben oltre la tribuna piu' profonda (xl: sideX 78 + gradinate ~30) */
       const _cyl70=new THREE.Mesh(new THREE.CylinderGeometry(_R70,_R70,_H70,48,1,true),new THREE.MeshBasicMaterial({map:_tx70,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false}));
       _cyl70.position.set(0,_H70/2-18,0);_cyl70.renderOrder=-1;scene.add(_cyl70);
-      try{if(typeof window!=='undefined')window.__CPM_FONDALE70={tipo:_paese70?"paese":"citta",tpl:_tp70||null,cap:_cp70,R:_R70,tod};}catch(_e){}
+      try{if(typeof window!=='undefined')window.__CPM_FONDALE70={tipo:_paese70?"paese":"citta",fondo1239:_f1239,tpl:_tp70||null,cap:_cp70,R:_R70,tod};}catch(_e){}
     }}catch(_e70){}
     // Factory giocatore (MeshPhong procedurale)
     // Sprint 3D-6: varietà deterministica per indice — altezza/corporatura + carnagione,

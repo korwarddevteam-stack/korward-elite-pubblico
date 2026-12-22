@@ -18,7 +18,7 @@ for(const caso of casi){
   const ctx=await b.newContext({viewport:{width:412,height:915},deviceScaleFactor:1,isMobile:true,hasTouch:true});
   const page=await ctx.newPage();await installCdnRoutes(page);const errs=[];page.on('pageerror',e=>errs.push(String(e.message).slice(0,120)));
   const [tplC,capC]=caso.split(':');
-  await page.addInitScript(o=>{window.__CPM_GLB=false;window.__CPM_TOD=o.tod;if(o.tpl)window.__CPM_STADIUM_TPL_FORCE=o.tpl;if(o.cap)window.__CPM_STADIUM_CAP_FORCE=o.cap;for(const f of o.no)window[f]=1;if(o.folla)window.__CPM_CROWD_OVERRIDE={tier:'league',fill:o.folla,awayFill:0.5,intensity:0.8,capacity:o.cap||30000,attendance:Math.round((o.cap||30000)*o.folla),seed:7};},{folla:+(process.env.CPM_FOLLA||0),no:NO,tpl:tplC==='provino'?null:tplC,cap:capC?+capC:0,tod:TOD});
+  await page.addInitScript(o=>{window.__CPM_GLB=false;window.__CPM_TOD=o.tod;if(o.tpl)window.__CPM_STADIUM_TPL_FORCE=o.tpl;if(o.cap)window.__CPM_STADIUM_CAP_FORCE=o.cap;for(const f of o.no)window[f]=1;if(o.fondo)window.__CPM_FONDO1239=o.fondo;if(o.seat!=='')window.__CPM_SEAT1239=+o.seat;if(o.folla)window.__CPM_CROWD_OVERRIDE={tier:'league',fill:o.folla,awayFill:0.5,intensity:0.8,capacity:o.cap||30000,attendance:Math.round((o.cap||30000)*o.folla),seed:7};},{fondo:process.env.CPM_FONDO||'',seat:process.env.CPM_SEAT||'',/* [giro 1239] fondale e seggiolini forzati */folla:+(process.env.CPM_FOLLA||0),no:NO,tpl:tplC==='provino'?null:tplC,cap:capC?+capC:0,tod:TOD});
   const cdp=await ctx.newCDPSession(page);let ultimo=null;
   cdp.on('Page.screencastFrame',e=>{ultimo=Buffer.from(e.data,'base64');cdp.send('Page.screencastFrameAck',{sessionId:e.sessionId}).catch(()=>{});});
   await cdp.send('Page.startScreencast',{format:'png',maxWidth:412,maxHeight:915,everyNthFrame:1});

@@ -2369,7 +2369,7 @@ function ThreeMatchView(props){
       /* [C7] hook di COLLAUDO capienza (test-only): la taglia (sm/md/lg/xl) e il livello architettonico nascono dalla capienza —
          senza questo il template forzato sul provino del banco restava sempre un impianto grande, e gli stadi piccoli non si misuravano */
       if(_c&&typeof window!=="undefined"&&!window.__CPM_STORE_BUILD&&(+window.__CPM_STADIUM_CAP_FORCE>0))_c={..._c,capacity:+window.__CPM_STADIUM_CAP_FORCE};
-      try{if(_c)sr.current._stad455={tpl:_c.template||null,cap:_c.capacity||null,kind:(!(typeof window!=='undefined'&&window.__CPM_NO_STADI246)&&_c.kind)||null};}catch(_e){}
+      try{if(_c)sr.current._stad455={tpl:_c.template||null,cap:_c.capacity||null,kind:(!(typeof window!=='undefined'&&window.__CPM_NO_STADI246)&&_c.kind)||null,nome:_c.name||""};}catch(_e){}
       return _c;})()});if(_sc){sr.current.crowdMats=_sc;sr.current._tun46=_sc.tunnel||null;/* [giro 46] bocca del tunnel per la camera dell'ingresso */sr.current._vip860=_sc.vip860||null;/* [giro 860] il palco VIP per il padre */sr.current.goalNet=_sc.goalNet;sr.current._stands127=_sc.stands127||null;/* [giro 127 PO-329] volumi delle tribune per il testimone __CPM_G127 */sr.current._curveGeo=_sc.curve||null;/* [7.185.0] geometria REALE delle curve per la scenografia tifo */}}
     catch(e){/* [7.535.0 collaudo PO «cartelloni, striscioni, bandiere, sciarpe non ci sono più» — IL CATCH
        CHE NASCONDEVA LO STADIO ROTTO] Questo catch era VUOTO: se `buildStadium` si interrompe a metà, la
@@ -2426,12 +2426,30 @@ function ThreeMatchView(props){
       const _sil70b=tod==="day"?"#7d92a6":tod==="dusk"?"#221228":"#070a14";
       const _nebbia70=(wfx==="rain"||wfx==="storm"||wfx==="fog"||wfx==="snow");
       _x70.globalAlpha=_nebbia70?0.55:1;
+      /* [giro 1239 parte 3 — coordinatore 22/12 «stessa citta' sullo sfondo»] il FONDALE dipende dalla citta' (seme = nome dello stadio,
+         sempre lo stesso per lo stesso club): oltre a citta' e paese, MONTAGNE con la neve, il MARE col porto, una citta' col DUOMO,
+         i GRATTACIELI. Rosso __CPM_NO_G1239D = i due fondali di prima. */
+      const _k1239=String(_st70.kind||"");
+      let _f1239=fondo1239(String(_st70.nome||_tp70),_paese70,_k1239);
+      if(typeof window!=='undefined'&&window.__CPM_FONDO1239&&!window.__CPM_NO_G1239D)_f1239=window.__CPM_FONDO1239;/* solo sonde */
+      if(_f1239==="montagne"){/* catena di montagne dietro le colline, cime innevate di giorno */
+        const _mc=tod==="day"?"#8a9bb0":tod==="dusk"?"#2a1a30":"#0a0d18";_x70.fillStyle=_mc;_x70.beginPath();_x70.moveTo(0,_hz70);
+        let x=0;const pk=[];while(x<2048){const w=120+_r70()*200,h=120+_r70()*170;pk.push([x+w/2,_hz70-h,w]);_x70.lineTo(x+w*0.5,_hz70-h);_x70.lineTo(x+w,_hz70-30-_r70()*40);x+=w;}
+        _x70.lineTo(2048,_hz70);_x70.closePath();_x70.fill();
+        if(tod!=="night"){_x70.fillStyle=tod==="day"?"#f4f7fa":"#6a5a70";for(const[px,py,w] of pk){const s=Math.min(46,w*0.2);_x70.beginPath();_x70.moveTo(px,py);_x70.lineTo(px+s*0.9,py+s);_x70.lineTo(px+s*0.3,py+s*0.8);_x70.lineTo(px-s*0.2,py+s*1.05);_x70.lineTo(px-s*0.9,py+s);_x70.closePath();_x70.fill();}}}
       /* piano lontano: colline morbide (sempre) */
       _x70.fillStyle=_sil70b;_x70.beginPath();_x70.moveTo(0,512);
       for(let x=0;x<=2048;x+=32){const y=_hz70-22-28*Math.sin(x/2048*Math.PI*4+_sd70%7)-14*Math.sin(x/2048*Math.PI*11+1.3);_x70.lineTo(x,y);}
       _x70.lineTo(2048,512);_x70.closePath();_x70.fill();
       _x70.fillStyle=_sil70;
-      if(_paese70){/* provincia: alberi e case basse, qualche finestra accesa, un campanile */
+      if(_f1239==="mare"){/* il mare davanti alle colline, gru del porto e un faro; la citta' e' bassa */
+        _x70.fillStyle=tod==="day"?"#5d84a6":tod==="dusk"?"#3a2440":"#050a16";_x70.fillRect(0,_hz70-34,2048,34);
+        if(tod!=="day"){_x70.fillStyle="rgba(255,210,150,0.35)";for(let i=0;i<60;i++)_x70.fillRect(_r70()*2048,_hz70-30+_r70()*28,6+_r70()*14,1);}
+        else{_x70.fillStyle="rgba(255,255,255,0.35)";for(let i=0;i<50;i++)_x70.fillRect(_r70()*2048,_hz70-30+_r70()*28,8+_r70()*16,1);}
+        _x70.fillStyle=_sil70;for(let i=0;i<5;i++){const cx=200+i*380+_r70()*120,h=70+_r70()*30;_x70.fillRect(cx,_hz70-34-h,4,h);_x70.fillRect(cx-30,_hz70-34-h,70,4);_x70.fillRect(cx+34,_hz70-34-h,2,h*0.5);}
+        const fx=1700+_r70()*200;_x70.fillRect(fx,_hz70-34-62,9,62);if(tod!=="day"){_x70.fillStyle="rgba(255,240,180,0.95)";_x70.fillRect(fx-2,_hz70-34-68,13,6);_x70.fillStyle=_sil70;}
+        let x=0;while(x<2048){const w=22+_r70()*40,h=14+_r70()*30;_x70.fillRect(x,_hz70-h,w,h+72);x+=w+_r70()*30;}
+      }else if(_paese70){/* provincia: alberi e case basse, qualche finestra accesa, un campanile */
         let x=0;while(x<2048){const w=18+_r70()*30;
           if(_r70()<0.62){const h=16+_r70()*26;_x70.beginPath();_x70.ellipse(x+w/2,_hz70-h*0.55,w*0.55,h*0.6,0,0,Math.PI*2);_x70.fill();_x70.fillRect(x+w/2-2,_hz70-h*0.2,4,h*0.2+72);}
           else{const h=14+_r70()*16;_x70.fillRect(x,_hz70-h,w,h+72);_x70.beginPath();_x70.moveTo(x-3,_hz70-h);_x70.lineTo(x+w/2,_hz70-h-9);_x70.lineTo(x+w+3,_hz70-h);_x70.fill();
@@ -2439,10 +2457,19 @@ function ThreeMatchView(props){
           x+=w*(0.7+_r70()*0.6);}
         const cx=300+_r70()*1400;_x70.fillRect(cx,_hz70-78,10,80);_x70.beginPath();_x70.moveTo(cx-2,_hz70-78);_x70.lineTo(cx+5,_hz70-96);_x70.lineTo(cx+12,_hz70-78);_x70.fill();
       }else{/* citta': palazzi di altezze diverse, finestre accese, qualche antenna */
-        let x=0;while(x<2048){const w=26+_r70()*54,h=30+_r70()*(_cp70>=40000?120:85);_x70.fillRect(x,_hz70-h,w,h+72);
+        /* [giro 1239] sotto le montagne e attorno al duomo la citta' e' bassa (si vede quello che la distingue); il duomo ha i tetti in cotto, i grattacieli il vetro */
+        const _hs1239=(_f1239==="duomo"||_f1239==="montagne")?0.42:1;
+        const _tc1239=tod!=="day"?_sil70:_f1239==="duomo"?"#8d6e5e":_f1239==="grattacieli"?"#56708c":_f1239==="montagne"?"#6f7a6a":_sil70;_x70.fillStyle=_tc1239;
+        let x=0;while(x<2048){const w=26+_r70()*54,h=(30+_r70()*(_cp70>=40000?120:85))*_hs1239;_x70.fillRect(x,_hz70-h,w,h+72);
           if(_r70()<0.2)_x70.fillRect(x+w*0.5,_hz70-h-14,2,14);
-          if(_nt70){for(let wy=_hz70-h+6;wy<_hz70-4;wy+=7)for(let wx=x+4;wx<x+w-4;wx+=6)if(_r70()<0.18){_x70.fillStyle=_r70()<0.8?"rgba(255,214,140,0.8)":"rgba(170,210,255,0.75)";_x70.fillRect(wx,wy,2,3);}_x70.fillStyle=_sil70;}
+          if(_nt70){for(let wy=_hz70-h+6;wy<_hz70-4;wy+=7)for(let wx=x+4;wx<x+w-4;wx+=6)if(_r70()<0.18){_x70.fillStyle=_r70()<0.8?"rgba(255,214,140,0.8)":"rgba(170,210,255,0.75)";_x70.fillRect(wx,wy,2,3);}_x70.fillStyle=_tc1239;}
           x+=w+(_r70()<0.3?_r70()*16:0);}
+        if(_f1239==="duomo"){/* la cupola e due campanili in mezzo ai palazzi */const cx=700+_r70()*600;if(tod==="day")_x70.fillStyle="#a07a62";
+          _x70.fillRect(cx-60,_hz70-150,120,150);_x70.beginPath();_x70.ellipse(cx,_hz70-150,62,70,0,Math.PI,0);_x70.fill();_x70.fillRect(cx-6,_hz70-232,12,16);
+          [-150,150].forEach(d=>{_x70.fillRect(cx+d-11,_hz70-210,22,210);_x70.beginPath();_x70.moveTo(cx+d-13,_hz70-210);_x70.lineTo(cx+d,_hz70-245);_x70.lineTo(cx+d+13,_hz70-210);_x70.fill();});}
+        if(_f1239==="grattacieli"){/* il centro direzionale: torri alte e strette, con le finestre */if(tod==="day")_x70.fillStyle="#46617e";
+          for(let i=0;i<9;i++){const cx=500+i*120+_r70()*60,w=34+_r70()*30,h=180+_r70()*170;_x70.fillRect(cx,_hz70-h,w,h);if(_r70()<0.5)_x70.fillRect(cx+w/2-1,_hz70-h-26,2,26);
+            _x70.fillStyle=_nt70?"rgba(170,210,255,0.55)":"rgba(210,225,240,0.35)";for(let wy=_hz70-h+6;wy<_hz70-6;wy+=9)if(_r70()<0.7)_x70.fillRect(cx+3,wy,w-6,2);_x70.fillStyle=tod==="day"?"#46617e":_sil70;}}
       }
       _x70.globalAlpha=1;_x70.fillStyle=_sil70;_x70.fillRect(0,_hz70,2048,72);
       if(_nt70){/* luci lontane di strade e case nella fascia di terreno: la notte ha profondita' */for(let i=0;i<(_paese70?90:220);i++){const lx=_r70()*2048,ly=_hz70+3+Math.pow(_r70(),1.6)*22;_x70.fillStyle=_r70()<0.75?"rgba(255,196,110,"+(0.35+_r70()*0.45).toFixed(2)+")":"rgba(200,225,255,0.55)";_x70.fillRect(lx,ly,_r70()<0.2?2:1,1);}}
@@ -2451,7 +2478,7 @@ function ThreeMatchView(props){
       const _R70=175,_H70=150;/* ben oltre la tribuna piu' profonda (xl: sideX 78 + gradinate ~30) */
       const _cyl70=new THREE.Mesh(new THREE.CylinderGeometry(_R70,_R70,_H70,48,1,true),new THREE.MeshBasicMaterial({map:_tx70,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false}));
       _cyl70.position.set(0,_H70/2-18,0);_cyl70.renderOrder=-1;scene.add(_cyl70);
-      try{if(typeof window!=='undefined')window.__CPM_FONDALE70={tipo:_paese70?"paese":"citta",tpl:_tp70||null,cap:_cp70,R:_R70,tod};}catch(_e){}
+      try{if(typeof window!=='undefined')window.__CPM_FONDALE70={tipo:_paese70?"paese":"citta",fondo1239:_f1239,tpl:_tp70||null,cap:_cp70,R:_R70,tod};}catch(_e){}
     }}catch(_e70){}
     // Factory giocatore (MeshPhong procedurale)
     // Sprint 3D-6: varietà deterministica per indice — altezza/corporatura + carnagione,
