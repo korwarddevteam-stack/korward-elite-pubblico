@@ -11,7 +11,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 async function braccio(tipo){
   const ctx = await b.newContext({ viewport:{width:412,height:915}, deviceScaleFactor:1 }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const err=[];page.on('pageerror',e=>err.push(String(e).slice(0,160)));
-  await page.addInitScript(([s,rosso])=>{ if(rosso)window.__CPM_NO_G1361=1; window.__CPM_PUL1020_ON=1;window.__CPM_PUL1020_FORZA=1;window.__CPM_PRESENT=1;
+  await page.addInitScript(([s,rosso])=>{ if(rosso)window.__CPM_NO_G1361=1; window.__CPM_PUL1020_ON=1;window.__CPM_PUL1020_FORZA=1;window.__CPM_AEREO1348_FORZA=1;window.__CPM_PRESENT=1;
     localStorage.setItem('cpm-match-speed','2'); localStorage.setItem('cpm-v3',JSON.stringify(s)); },[save,!!process.env.CPM_ROSSO]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`,{waitUntil:'load',timeout:90000});
   await page.waitForFunction(()=>{const r=document.getElementById('root');return r&&r.children.length>0;},null,{timeout:60000});await sleep(1200);
@@ -20,6 +20,7 @@ async function braccio(tipo){
   try{await page.evaluate(()=>window.__CPM_CAREER.dismiss());}catch(e){}
   await page.evaluate(t=>{const C=window.__CPM_CAREER,s=C.snapshot();const cal=(f)=>(s.calendar||[]).map((m,i,a)=>m.played?m:f(m));
     if(t==='kec'||t==='kcc'){const mon=(s.euro.groupOpponents||[])[0];C.patch({euro:{...s.euro,competition:t==='kec'?'UEL':'UCL',phase:'group',eliminated:false,groupMatchesPlayed:0},calendar:cal(m=>({...m,type:'euro_group',opponentId:mon.id,opponentName:mon.n,isHome:false}))});}
+    if(t==='kccfin'){const mon=(s.euro.groupOpponents||[])[0];C.patch({euro:{...s.euro,competition:'UCL',phase:'final',eliminated:false,qualified:true},calendar:cal(m=>({...m,type:'euro',opponentId:mon.id,opponentName:mon.n,isHome:false}))});}
     if(t==='coppa'||t==='finale'){C.patch({cup:{...s.cup,eliminated:false,champion:false,round:t==='finale'?4:2,results:(s.cup.results||[]).slice(0,t==='finale'?3:1).map(r=>({...r,won:true}))},calendar:cal(m=>({...m,type:'cup',opponentId:'tyn',opponentName:'FC Tyneside',isHome:false}))});}
   },tipo);
   await sleep(600);
@@ -27,7 +28,9 @@ async function braccio(tipo){
   const foto={},fatto=new Set();const scatta=async(k)=>{if(fatto.has(k))return;fatto.add(k);const f=`${OUT}/${tipo}-${k}${process.env.CPM_ROSSO?'-rosso':''}.png`;await page.screenshot({path:f});foto[k]=f;};
   let tW=0,tH=0,ap=false;const t0=Date.now();let ph=null,stad=null;const fasi=[];
   while(Date.now()-t0<480000){
-    const st=await page.evaluate(()=>({ph:window.__CPM_PHASE?window.__CPM_PHASE():null,bus:!!(window.__CPM_G1020&&window.__CPM_G1020.pronta),stad:window.__CPM_STAD1361||(window.__CPM_G1020?{neutro:window.__CPM_G1020.neutro1361,veste:window.__CPM_G1020.veste1361,stadio:window.__CPM_G1020.stadio}:null)}));ph=st.ph;if(st.stad)stad=st.stad;if(ph!==fasi[fasi.length-1])fasi.push(ph);
+    const st=await page.evaluate(()=>({ph:window.__CPM_PHASE?window.__CPM_PHASE():null,bus:!!(window.__CPM_G1020&&window.__CPM_G1020.pronta),aereo:!!(window.__CPM_G1348&&window.__CPM_G1348.pronta&&!window.__CPM_FINE1348),stad:window.__CPM_STAD1361||(window.__CPM_G1020?{neutro:window.__CPM_G1020.neutro1361,veste:window.__CPM_G1020.veste1361,stadio:window.__CPM_G1020.stadio}:null)}));ph=st.ph;if(st.stad)stad=st.stad;if(ph!==fasi[fasi.length-1])fasi.push(ph);
+    if(st.aereo&&!fatto.has('aereo')){await sleep(2500);await scatta('aereo');}
+    if(st.aereo&&fatto.has('aereo')&&!tW){tW=-1;await page.evaluate(()=>window.__CPM_FORCE_WALKOUT&&window.__CPM_FORCE_WALKOUT());await sleep(700);continue;}
     if(st.bus&&!fatto.has('pullman')){await sleep(2500);await scatta('pullman');}
     if(process.env.CPM_FINO&&fatto.has(process.env.CPM_FINO))break;
     if(st.bus&&fatto.has('pullman')&&!tW){tW=-1;await page.evaluate(()=>window.__CPM_FORCE_WALKOUT&&window.__CPM_FORCE_WALKOUT());await sleep(700);continue;}
