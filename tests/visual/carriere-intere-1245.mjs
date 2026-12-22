@@ -49,7 +49,7 @@ async function giocaCarriera(nome, prof) {
   page.on('pageerror', e => { const m = String(e.message).slice(0, 200); if (C.pageerror.length < 30) { C.pageerror.push({ ctx: ctxLabel, m }); console.log('PAGEERROR', nome, ctxLabel, m); } });
   page.on('console', m => { if (m.type() === 'error') { const t = m.text().slice(0, 200); if (/BABEL|in-browser Babel|Failed to load resource/.test(t)) return; if (C.errori.length < 30) { C.errori.push({ ctx: ctxLabel, m: t }); console.log('CONSOLE-ERROR', nome, t); } } });
   page.on('crash', () => dif('crash', 'CRASH DELLA PAGINA'));
-  await page.addInitScript(() => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; });
+  await page.addInitScript(() => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; window.__CPM_COMEVERO703 = 1; });
   const apri = async () => {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
     await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
@@ -75,7 +75,8 @@ async function giocaCarriera(nome, prof) {
   }, { prof });
   if (!scelta || scelta.err || !scelta.club) { dif('sonda', 'catalogo club non letto: ' + JSON.stringify(scelta).slice(0, 120)); await ctx.close(); return C; }
   const cl = scelta.club;
-  const player = { name: 'Carriera ' + nome, nation: 'Italia', avatarId: 0, proStatus: prof.u18 ? 'u18' : 'pro', season: 1, week: 1, age: prof.eta, ovr: prof.ovr, tutorialDone: true,
+  if (process.env.CPM_ETA) prof = { ...prof, eta: +process.env.CPM_ETA };
+  const player = { name: 'Carriera ' + nome, nation: 'Italia', avatarId: 0, proStatus: prof.u18 ? 'u18' : 'pro', season: +(process.env.CPM_SEASON0 || 1), week: 1, age: prof.eta, ovr: prof.ovr, tutorialDone: true,
     club: cl, stats: STATS(prof.ovr), form: 70, morale: 72, fatigue: 10,
     ...(prof.u18 ? { u18Seasons: 0 } : { contract: { duration: prof.contratto, wage: 4000 + prof.ovr * 80, expiresAtSeason: prof.contratto } }) };
   await page.evaluate(p => localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: p })), player);
@@ -98,6 +99,7 @@ async function giocaCarriera(nome, prof) {
     if (typeof r === 'string' && r.startsWith('blocked:')) { await page.evaluate(() => window.__CPM_CAREER.clearTournaments()).catch(() => {}); dif('torneo-bloccato', where + ' ' + r); continue; }
     const scr = st.screen;
     /* schermate di passaggio che il giocatore deve confermare: provino/offerte/presentazione/fine carriera */
+    if (scr === 'careerEnd' || scr === 'retired') { C.fineCarriera = { stagione: st.season, week: st.week, eta: (await snapP() || {}).age }; console.log('FINE-CARRIERA', nome, JSON.stringify(C.fineCarriera)); break; }
     if (r === 'seasonEnd' || scr === 'seasonEnd' || scr === 'seasonAwards') {
       const dom = await page.evaluate(() => document.body.innerText.slice(0, 6000)).catch(() => '');
       if (BAD.test(dom)) dif('testo-schermata', where + ' fine stagione: «' + (dom.match(BAD) || [''])[0] + '» a schermo');
@@ -111,7 +113,7 @@ async function giocaCarriera(nome, prof) {
       }
       const ok = await page.evaluate(() => window.__CPM_CAREER.startNewSeason()).catch(e => 'error:' + e.message);
       if (ok !== true) dif('rollover', where + ' startNewSeason: ' + String(ok).slice(0, 120));
-      stagFatte++; await sleep(900); await page.evaluate(() => window.__CPM_CAREER.dismiss()).catch(() => {});
+      stagFatte++; await sleep(900); { const g2 = await get(); if (g2 && g2.season === st.season && g2.screen !== 'careerEnd') { const tx = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 400)).catch(() => ''); dif('rollover', `${where}: dopo startNewSeason la stagione non avanza (screen ${g2.screen}, ok=${ok})`, { testo: tx }); console.log('DIAG-ROLL', g2.screen, tx); } } await page.evaluate(() => window.__CPM_CAREER.dismiss()).catch(() => {});
       const p = await snapP();
       if (p && typeof p === 'object') {
         /* invarianti di stagione */
@@ -122,9 +124,11 @@ async function giocaCarriera(nome, prof) {
         if (p.totalMatches != null && p.matches != null && p.totalMatches < p.matches) dif('presenze', `${where}: presenze totali ${p.totalMatches} < stagione ${p.matches}`);
         if (p.contract && p.age >= 34 && p.contract.duration > 1 && p.proStatus === 'pro') dif('ultimo-contratto', `${where}: a ${p.age} anni contratto di ${p.contract.duration} anni (PO-438: dai 34 uno solo)`);
         else if (p.contract && p.age >= 32 && p.contract.duration > 2 && p.proStatus === 'pro') dif('ultimo-contratto', `${where}: a ${p.age} anni contratto di ${p.contract.duration} anni (PO-438: dai 32 al massimo 2)`);
-        if (p.contract && p.contract.expiresAtSeason != null && p.contract.expiresAtSeason < p.season && p.proStatus === 'pro' && !p.free) dif('contratto', `${where}: contratto scaduto alla stagione ${p.contract.expiresAtSeason} ma siamo in ${p.season}`);
+        if (p.contractExpired && p.contract && p.contract.duration > 0) dif('contratto', `${where}: svincolato ma con contratto di ${p.contract.duration} anni`);
         if (p.saluti437) C.funzioni.saluti437++; if ((p.exCompagni437 || []).length) C.funzioni.exCompagni437 = Math.max(C.funzioni.exCompagni437, p.exCompagni437.length);
-        if (p.albo441 && (Array.isArray(p.albo441) ? p.albo441.length : Object.keys(p.albo441).length)) C.funzioni.albo441 = Array.isArray(p.albo441) ? p.albo441.length : Object.keys(p.albo441).length;
+        C.funzioni.albo441 = (p.trag441 || []).length; rec.capsNaz = p.nationalCaps | 0; rec.golNaz = p.nationalGoals | 0; rec.trag441 = (p.trag441 || []).map(x => x.id).join(',');
+        if ((p.nationalCaps | 0) >= 1 && !(p.trag441 || []).some(x => x.id === 'debutto')) dif('traguardi-nazionale', `${where}: ${p.nationalCaps} presenze in Nazionale ma nessun traguardo «Prima convocazione» registrato`);
+        if ((p.nationalGoals | 0) > (p.nationalCaps | 0) * 4) dif('traguardi-nazionale', `${where}: ${p.nationalGoals} gol in ${p.nationalCaps} presenze in Nazionale`);
         if (p.age >= 30) { const f = await page.evaluate(() => { try { return typeof fisico439 === 'function' ? !!fisico439(window.__CPM_CAREER.snapshot()) : null; } catch (e) { return 'e'; } }).catch(() => null); if (f === true) C.funzioni.fisico439++; if (f === null) dif('funzione-assente', 'PO-439 fisico439() non esiste nella pagina'); }
         if (p.age >= 32 && (p.ultimo438 || (p.log || []).concat(p.diary || []).some(x => /ultimo contratto/i.test(JSON.stringify(x))))) C.funzioni.ultimo438++;
         if (p.age >= 32 && C.funzioni.ultimo438 === 0 && stagFatte >= 3) { /* verificato a fine campagna */ }
@@ -139,6 +143,7 @@ async function giocaCarriera(nome, prof) {
         if (p.proStatus === 'pro' && prof.u18 && !C.passaggioPro) C.passaggioPro = stagFatte;
       }
       if (scr === 'careerEnd') break;
+      { const g3 = await get(); if (g3 && (g3.screen === 'careerEnd')) { C.fineCarriera = { stagione: st.season, eta: (await snapP() || {}).age }; console.log('FINE-CARRIERA', nome, JSON.stringify(C.fineCarriera)); break; } }
       prev = null; ultimaStag = st.season + 1; continue;
     }
     if (scr === 'careerEnd') { C.fineCarriera = { stagione: st.season, week: st.week }; console.log('FINE-CARRIERA', nome, JSON.stringify(C.fineCarriera)); break; }
@@ -148,6 +153,21 @@ async function giocaCarriera(nome, prof) {
       if (!click) { dif('blocco', `${where}: schermata «${scr}» senza nessun tasto da premere`); await page.screenshot({ path: new URL(`blocco-${nome}-${scr}.png`, OUT).pathname }).catch(() => {}); break; }
       await sleep(500); fermo = 0; continue;
     }
+    /* un giocatore a cui scade il contratto lo rinnova (o cerca squadra): senza, la carriera si ferma per costruzione (svincolato non gioca) */
+    if (!prof.u18 && st.contractDur != null && st.contractDur <= 0 && (C.rinnoviTentati || 0) < 40 && st.week >= 1) {
+      C.rinnoviTentati = (C.rinnoviTentati || 0) + 1;
+      const n = await page.evaluate(() => window.__CPM_CAREER.nego1008()).catch(e => 'error:' + e.message);
+      await sleep(500);
+      const clk = await page.evaluate(() => { const vis = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null); const x = vis.find(b => /^(rinnova|firma|accetta|conferma)/i.test((b.textContent || '').trim())) || vis.find(b => /rinnov|firma|accett/i.test(b.textContent || '')); if (x) { x.click(); return (x.textContent || '').trim().slice(0, 40); } return null; }).catch(() => null);
+      for (let k = 0; k < 4; k++) { await sleep(500); const c2 = await page.evaluate(() => { const vis = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null && !/negozia|annulla|rifiut|chiudi|no\b/i.test(x.textContent || '')); const x = vis.find(b => /^(firma|accetta|conferma|rinnova|proponi|invia)/i.test((b.textContent || '').trim())); if (x) { x.click(); return (x.textContent || '').trim().slice(0, 40); } return null; }).catch(() => null); if (!c2) break; C.clickRinnovo = (C.clickRinnovo || []).concat(c2).slice(-6); }
+      await sleep(600);
+      const st2 = await get();
+      if (st2 && st2.contractDur > 0) { C.rinnovi = (C.rinnovi || 0) + 1; const q = await snapP(); if (q && q.age >= 34 && q.contract.duration > 1) dif('ultimo-contratto', `${where}: rinnovo a ${q.age} anni di ${q.contract.duration} anni`); else if (q && q.age >= 32 && q.contract.duration > 2) dif('ultimo-contratto', `${where}: rinnovo a ${q.age} anni di ${q.contract.duration} anni`); }
+      else if (C.rinnoviTentati === 3) dif('rinnovo', `${where}: contratto scaduto e il rinnovo non si completa (nego: ${String(n).slice(0, 40)}, tasto: ${clk})`);
+      await page.evaluate(() => window.__CPM_CAREER.dismiss()).catch(() => {});
+    }
+    /* il passo «addio» dell'apertura (34+ anni) lo risponde il giocatore: l'harness non lo sa risolvere, la sonda risponde (annuncio dell'ultima stagione o «continuo») */
+    if (r === 'opening-resolved') { const op = await page.evaluate(() => { try { return window.__CPM_CAREER.openingPending(); } catch (e) { return []; } }).catch(() => []); if (Array.isArray(op) && op.includes('addio')) { const ann = rnd() < 0.5; await page.evaluate(({ ann, sn }) => window.__CPM_CAREER.patch(ann ? { retireAnnounced: true, retireAskedSeason: sn } : { retireAskedSeason: sn }), { ann, sn: st.season }).catch(() => {}); C.addio = (C.addio || 0) + 1; if (ann) C.annunciato = st.season; await sleep(300); fermo = 0; } }
     /* invarianti per passo */
     if (st.standingsN < 10 && st.standingsN !== 0) dif('classifica', `${where}: classifica con ${st.standingsN} squadre`);
     if (st.standingsN > 0 && st.gf !== st.ga) dif('classifica', `${where}: somma gol fatti ${st.gf} ≠ subiti ${st.ga}`);
@@ -159,7 +179,7 @@ async function giocaCarriera(nome, prof) {
       if (st.goals < prev.goals) dif('gol', `${where}: gol in calo ${prev.goals} → ${st.goals}`);
       if (st.matches < prev.matches) dif('presenze', `${where}: presenze in calo ${prev.matches} → ${st.matches}`);
       if (st.matches - prev.matches > 2) dif('presenze', `${where}: +${st.matches - prev.matches} presenze in un passo`);
-      if (st.week === prev.week && st.lived === prev.lived && !/^nat:/.test(String(r))) { fermo++; if (fermo > 8) { dif('blocco', `BLOCCO a ${where} (screen ${scr}, res ${r})`); await page.screenshot({ path: new URL(`blocco-${nome}.png`, OUT).pathname }).catch(() => {}); break; } } else fermo = 0;
+      if (st.week === prev.week && st.lived === prev.lived && !/^nat:/.test(String(r))) { fermo++; if (fermo > 8) { { const dg = await page.evaluate(() => { const c = window.__CPM_CAREER; let op = null; try { op = c.openingPending(); } catch (e) { op = 'e'; } return { op: JSON.stringify(op).slice(0, 300), txt: document.body.innerText.replace(/\s+/g, ' ').slice(0, 500) }; }).catch(() => ({})); dif('blocco', `BLOCCO a ${where} (screen ${scr}, res ${r})`, { diag: dg }); console.log('DIAG', JSON.stringify(dg).slice(0, 900)); } await page.screenshot({ path: new URL(`blocco-${nome}.png`, OUT).pathname }).catch(() => {}); break; } } else fermo = 0;
     }
     prev = st;
     /* a schermo ogni 6 passi: testi rotti, scroll orizzontale, pagina senza contenuto */
@@ -207,7 +227,7 @@ async function giocaCarriera(nome, prof) {
     if (!C.funzioni.fisico439) dif('funzione-assente', 'PO-439 stagione fisica: mai attiva a 30+ anni in ' + stagFatte + ' stagioni');
     if (!C.funzioni.saluti437 && !C.funzioni.exCompagni437) dif('funzione-assente', 'PO-437 compagni che invecchiano: nessun saluto/ex compagno in ' + stagFatte + ' stagioni');
   }
-  if (nome === 'grande' && stagFatte >= 4 && !C.funzioni.albo441) dif('funzione-assente', 'PO-441 traguardi in Nazionale: albo vuoto dopo ' + stagFatte + ' stagioni con OVR 84');
+  if (nome === 'grande' && stagFatte >= 4 && !C.funzioni.albo441) dif('nazionale', 'PO-441: nessun traguardo in Nazionale dopo ' + stagFatte + ' stagioni con OVR 84-92 (presenze in Nazionale: ' + (C.stagioni.map(x => x.capsNaz).join('/')) + ')');
   C.pageerror.forEach(e => dif('pageerror', e.ctx + ': ' + e.m)); C.errori.forEach(e => dif('console-error', e.ctx + ': ' + e.m));
   await ctx.close(); return C;
 }
