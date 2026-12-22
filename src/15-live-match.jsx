@@ -1746,8 +1746,8 @@ function rassegnaComp232(player,ctx,es){
       out.io=out.tabella?out.tabella.findIndex(r=>r&&r.isPlayer):-1;
       const idx=(em.groupMatchIdx|0)+1;const pts=(em.groupPts|0)+(e.vinta?3:mg===og?1:0);
       if(idx<go.length){out.prossima={riga:"Contro "+go[idx]+" · gara "+(idx+1)+" di "+go.length+" del girone",sett:null,avv:go[idx]};return out;}
-      if(pts>=4){out.prossima={riga:"Ottavi · avversario annunciato al ritorno in carriera",sett:null,avv:null};return out;}
-      out.motivo="Eliminati alla fase a gironi con "+pts+" pt (ne servivano 4).";return out;}
+      if(typeof qualGirone1254==="function"?qualGirone1254(nat,go,gm2,(em.type||"Euro")+"|"+(em.season||p.season||1)):pts>=4){out.prossima={riga:"Ottavi · avversario annunciato al ritorno in carriera",sett:null,avv:null};return out;}
+      out.motivo=(typeof _no1254==="function"&&!_no1254()&&out.io>=0)?"Eliminati alla fase a gironi: "+(out.io+1)+"ª con "+pts+" pt (passavano le prime due).":"Eliminati alla fase a gironi con "+pts+" pt (ne servivano 4).";return out;}
     out.tipo="tabellone";const ph=em.koPhase||"r16";const LB=(typeof EM_KO_LABEL!=="undefined"?EM_KO_LABEL:{});const OR=(typeof EM_KO_ORDER!=="undefined"?EM_KO_ORDER:["r16","quarti","semi","final"]);
     out.percorso=[...((em.groupMatches||[]).length?[{t:"Fase a gironi",avv:"",ris:(em.groupPts|0)+" pt",e:"V",rig:false,oggi:false,riep:true}]:[]),
       ...(em.koResults||[]).map(r=>_r(LB[r.phase]||r.phase,r.opp,r.homeScore,r.awayScore,r.won,r.penalties)),_r(LB[ph]||ph,e.avv,mg,og,e.vinta,e.rig,true)];
@@ -3731,11 +3731,21 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const [bus1020,setBus1020]=useState(null);const bus1020Ref=useRef(null);bus1020Ref.current=bus1020;
   const [pre714,setPre714]=useState(false);const pre714Ref=useRef(false);const avv714Ref=useRef(false);
   const _on714=()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G714)return false;if(_CPM_TEST&&!window.__CPM_COMEVERO703&&!window.__CPM_PRE714)return false;return true;}catch(_e){return false;}};
-  useEffect(()=>{avv714Ref.current=false;if(phase!=="formations"){setPre714(false);return;}if(!_on714())return;
+  /* [giro 1251 · PO-1478] LA SCENA SI PREPARA GIA' SUL PRE-PARTITA. Misurato (banco, CPU x2, percorso vero): restando 20 s sulle
+     formazioni tutta la preparazione (corpi, panchina, trame, compilazione, prova) finisce PRIMA del tocco e dopo il tocco non resta
+     nessun pezzo; con i pochi secondi che si passano di solito sulle formazioni invece finiva dopo, sotto l'attesa «Si entra in campo».
+     Ora la stessa scena nascosta parte gia' sul pre-partita (matchday) e resta montata passando alle formazioni (stesso elemento React).
+     Non parte se all'uscita dal pre-partita arrivera' il pullman o l'aereo (_vuole1020: due scene 3D insieme sul telefono), e «Gioca
+     solo i momenti salienti» diretto (setPhase playing dal pre-partita) la smonta come prima. Rosso __CPM_NO_G1251 = solo formazioni. */
+  const _g1251=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1251);
+  const _fasePre1251=(f)=>f==="formations"||(f==="matchday"&&_g1251());
+  useEffect(()=>{avv714Ref.current=false;if(!_fasePre1251(phase)){setPre714(false);return;}if(!_on714())return;
     if(bus1020)return;/* [giro 1020] col pullman a schermo la scena della partita aspetta che finisca */
+    if(phase==="matchday"&&_vuole1020())return;/* [giro 1251] il pullman arrivera' all'uscita: si aspetta le formazioni */
+    if(pre714)return;/* [giro 1251] gia' montata sul pre-partita: resta */
     const t=setTimeout(()=>{if(avv714Ref.current)return;/* clic gia' arrivato: la scena la monta il clic */setPre714(true);try{window.__CPM_PRE714V={via:performance.now()};}catch(_e){}},(typeof window!=='undefined'&&+window.__CPM_PRE714MS)||700);/* prima le formazioni si disegnano e si leggono */
     return()=>clearTimeout(t);},[phase,!!bus1020]);
-  const _pre714v=pre714&&phase==="formations";pre714Ref.current=_pre714v;
+  const _pre714v=pre714&&_fasePre1251(phase);pre714Ref.current=_pre714v;
   /* [giro 854 · PO-975] LO SPOGLIATOIO PRIMA DELLA PARTITA: nelle partite che contano «Ingresso in campo» passa prima dalla scena dello
      spogliatoio (src/16 Spogliatoio854), che alla fine (o a «Salta») richiama questo stesso avvio. «Salta l'ingresso» (dest playing) no.
      Sotto ?cpmtest=1 solo con window.__CPM_SPOG854. Rosso __CPM_NO_G854. */
@@ -3743,6 +3753,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      (pullman1020, src/16) la prima volta si vede la scena del pullman, poi le formazioni. Mentre e' a schermo la scena della partita
      non si prepara (giro 714): due scene 3D insieme sul telefono. Sotto ?cpmtest=1 solo con window.__CPM_PUL1020_ON
      (__CPM_PUL1020_FORZA = anche fuori dalle trasferte che contano). Rosso __CPM_NO_G1020. */
+  /* [giro 1251] la stessa decisione del pullman senza aprirlo: la usa la preparazione della scena sul pre-partita */
+  function _vuole1020(){try{if(typeof pullman1020!=='function'||(typeof window!=='undefined'&&window.__CPM_NO_G1020))return false;
+    if(_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_PUL1020_ON))return false;if(_g294&&tattica294Ref.current)return false;
+    if(_CPM_TEST&&!!window.__CPM_PUL1020_FORZA)return true;
+    const peso=context==="trial"?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);
+    return !!pullman1020({context,isHome:isMatchHome,peso,player});}catch(_e){return false;}}
   const _apri1020=()=>{try{if(typeof pullman1020!=='function'||(typeof window!=='undefined'&&window.__CPM_NO_G1020))return;
     if(_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_PUL1020_ON))return;
     const forza=_CPM_TEST&&!!window.__CPM_PUL1020_FORZA;
@@ -3849,7 +3865,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       const ps=_pSimStats(sim,player.ovr||65,(player.archetype&&player.archetype.id)||player.archetype||"",seededRng(hashStr("psim|209|"+_sd)>>>0));
       const rt=votoSimEroe(sim,ps);
       res={goals:ps.goals|0,assists:ps.assists|0,rating:rt!=null?rt:6.0,homeScore:sim.homeScore,awayScore:sim.awayScore,won:!!sim.won,drew:!!sim.drew};}catch(_e){res={goals:0,assists:0,rating:6.0,homeScore:0,awayScore:0,won:false,drew:true};}
-    onMatchEnd({...res,simulated:true,minutesPlayed:90,matchStatus:"starter",context,isHome:isMatchHome!==false,opponent:opponent?.name||opponent?.n,oppAbbr:opponent?.abbr||opponent?.a,oppCol:opponent?.col||opponent?.c});};
+    onMatchEnd({...res,simulated:true,minutesPlayed:90,matchStatus:"starter",context,isHome:isMatchHome!==false,casa1360:_casa1360(),/* [giro 1360] */opponent:opponent?.name||opponent?.n,oppAbbr:opponent?.abbr||opponent?.a,oppCol:opponent?.col||opponent?.c});};
   /* [7.535.0 collaudo PO «cartelloni, striscioni, bandiere, sciarpe non ci sono più» + «alla partita
      successiva si vedono»] IL CONTESTO GRAFICO PUO' MORIRE, E NESSUNO LO SAPEVA. Il browser di un telefono
      revoca il contesto WebGL quando la memoria stringe (`webglcontextlost`): le mesh restano in scena ma le
@@ -4865,7 +4881,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   /* [giro 903 · PO-454, decisione PO giro 195 «dalla seconda partita ricorda il modo scelto, un tasto solo con ‹cambia›»] la condizione e
      l'azione di «Gioca solo i momenti salienti» stanno qui UNA volta: le usano il tasto della pre-partita e il modo ricordato. */
   const _solo903=()=>!!(_g243&&!soloHL&&(!benchStart||_g253)&&(_g246||(context!=="trial"&&!primoProvino&&player.proStatus==="pro"))&&!player.injured&&!(typeof window!=="undefined"&&window.__CPM_NO_G166));
-  const _soloVia903=()=>{soloScelto243Ref.current=true;setSoloScelto243(true);if(_g246)handleGoToFormations();/* [giro 246] «Vedere sempre l'ingresso»: formazioni → ingresso → partita a soli salienti */else setPhase("playing");};
+  const _soloVia903=()=>{soloScelto243Ref.current=true;setSoloScelto243(true);if(_g246)handleGoToFormations();/* [giro 246] «Vedere sempre l'ingresso»: formazioni → ingresso → partita a soli salienti */else{setPre714(false);/* [giro 1251] dal pre-partita dritti in campo: la scena nascosta si smonta come prima del giro */setPhase("playing");}};
   const _rec903=(m)=>{try{if(onModo903&&context!=="trial"&&!primoProvino)onModo903(m);}catch(_e){}};
   const handleGoToFormations=async()=>{
     cpmTimelineReset(); cpmEmit("MatchStart",{opponent:(opponent&&(opponent.n||opponent.name))||null});// LMQP-1
@@ -11514,9 +11530,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       if(_chanceDrb)pendingChainSitRef.current={...CHAIN_SITS.dopo_dribbling,_chainDepth:1};// [5.90.0 BLK-2] uomo saltato → conclusione da giocare
       else if(_crossChain704)pendingChainSitRef.current={..._seguito23([CHAIN_SITS.sponda,CHAIN_SITS.mischia,CHAIN_SITS.second_ball]),_chainDepth:1};/* [7.0.4] cross consegnato in area → il secondo tempo finalizza (il cross non era gol) · [7.201.0] MAI `header`: il cross l'ha messo l'EROE, non può incornarlo lui — o lo prolunga un compagno (sponda) o nasce una mischia/un rimbalzo */
       else if(_chance78)pendingChainSitRef.current={..._seguito23([CHAIN_SITS.mischia,CHAIN_SITS.second_ball]),_chainDepth:1,_noAss98:(action&&action.rew==="assist")};/* [giro 98 D4] dopo il passaggio al compagno respinto dal portiere il seguito e' la ribattuta: niente secondo passaggio da assist (vedi handleContinue) */// [5.78.0 SIT-4] la chance APRE SEMPRE il secondo tempo: la conclusione va giocata
-      else if(situations[hlIdx]?.chainOn==="aerial")/* [6.3.2 R1a] campo dichiarativo bakato in S(), non piu regex sul testo */
+      else if(situations[hlIdx]?.chainOn==="aerial"&&!(_golMot298&&key==="assist"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1262)))/* [giro 1262 PO-1489, rosso __CPM_NO_G1262] DOPO IL GOL DEL COMPAGNO NON C'E' UN SECONDO TEMPO. Quando il motore ha gia' deciso il gol sul cross dell'eroe (_golMot298: l'assist NON viene convertito in «occasione», vedi sopra) questo ramo apriva lo stesso la catena aerea: partita vera seme 31, 47', cross sul secondo palo, rete del compagno (1-0 → 2-0) e subito dopo, allo stesso minuto, «Palla vagante in area, PEARCE non la allontana!» con l'eroe in area e il pallone a centrocampo, 35 u lontano, rimesso per la ripresa. Il gol chiude l'azione: si riparte dal centro. */ /* [6.3.2 R1a] campo dichiarativo bakato in S(), non piu regex sul testo */
         pendingChainSitRef.current={..._seguito23([CHAIN_SITS.sponda,CHAIN_SITS.mischia,CHAIN_SITS.second_ball]),_chainDepth:1};/* [7.201.0] `header` fuori: la consegna aerea (cross/corner/punizione/rimessa) l'ha battuta l'eroe */
     }
+    if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1262)){try{(window.__CPM_CAT1262=window.__CPM_CAT1262||[]).push({gi:hlIdx,aereo:situations[hlIdx]?.chainOn==="aerial",gol:!!(_golMot298&&key==="assist"&&ok),catena:!!pendingChainSitRef.current});}catch(_e1262){}}/* [giro 1262] testimone: gol del compagno deciso dal motore e catena accodata */
     /* [6.4.7 R5.3] IL CORNER CONQUISTATO (R2.2) È UNA VERA OCCASIONE: la conclusione deviata in angolo incatena
        l'attacco del calcio d'angolo (cross in area → stacco di testa) — la sequenza calcistica reale, non un
        vicolo cieco. Bounded da _chainDepth (un corner nato da una catena non ne apre un'altra). */
@@ -11888,6 +11905,13 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     }
   };
   handleContinueRef.current=handleContinue;/* [7.227.0 #44] riferimento fresco per la continuazione-catena in revisione */
+  /* [giro 1360 · PO-1587] chi OSPITA la partita, per la sala stampa del dopo partita (src/16 SalaStampa1187): in casa il club (o la
+     Nazionale) dell'eroe, in trasferta l'avversario, null in campo neutro (finali, fase finale di Europeo/Mondiale). Rosso __CPM_NO_G1360 = assente. */
+  const _casa1360=()=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_G1360)return undefined;
+    if(_isNeutralFinal||context==="euroMondiale_group"||context==="euroMondiale_ko")return null;
+    const h=(isMatchHome===false)?opponent:_heroSideClub;if(!h)return undefined;
+    const n=h.n||h.name||((h===_heroSideClub&&_isNatCtx)?(player.nation||"Italia"):"");
+    return {id:h.id||null,n,a:h.a||h.abbr||null,c:h.c||h.col||null,c2:h.c2||null,p:h.p||null,lg:h.lg||null,nat:h.nat||null,isU18:!!h.isU18};}catch(_e){return undefined;}};
   const _buildEndResult=()=>{/* [7.24.3] risultato UNICO condiviso: consumato da handleEnd (tap post-partita) E dal sidecar al FISCHIO FINALE */
     const rbCapped=Math.min(mStats.rb,30);/* [7.8.28 QA] cap 20→30 e slope 0.115→0.13: la vecchia scala cappava il voto live a 8.45 — «voto 10»/«Prestazione storica» (≥9) e l'achievement perfect erano MATEMATICAMENTE irraggiungibili, e una tripletta+2 assist (21 punti) valeva quanto un gol+2 assist. Ora 9+ ~ tripletta+2 assist in vittoria, 10 solo su prestazioni epiche (rb≥30). Scala media quasi invariata (rb10: 7.30→7.45). */
     const _sc=(scoreRef&&scoreRef.current)?scoreRef.current:score;/* [7.113.0 audit massivo · fix C1] il risultato REGISTRATO usa il punteggio LOGICO immediato (scoreRef, come già `_goEndOrCeremony`), non lo `score` state che ritarda fino al setScore differito del set-piece → homeScore/won/drew coerenti con la decisione rigori-o-no */
@@ -11904,7 +11928,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       return {key:p.key,txt:p.txt,esito:g.esito,seguite:g.seguite,occasioni:g.occasioni,dT:g.dT,dV:g.dV,s:player.season||1,w:player.week||1,opp:(opponent&&(opponent.id||opponent.n))||null};}catch(_e){return null;}})();
     try{if(typeof window!=='undefined')window.__CPM_VOTO20=Math.round(raw*10)/10;}catch(_e20c){}
     try{if(typeof window!=='undefined'&&window.__CPM_REC)window.__CPM_GOLEROE228=mStats.goals|0;}catch(_e228){}/* [giro 16 PO-228] testimone dei gol dell'eroe nel risultato registrato, solo per le sonde (statistiche-228-vivo) */
-    return {piano381:_pf381,/* [PO-381] */exAffetto1017:(ex1017Ref.current&&narrRef669.current&&(narrRef669.current.affettoEx|0))?{id:ex1017Ref.current.id,club:ex1017Ref.current.nome,delta:Math.max(-4,Math.min(4,narrRef669.current.affettoEx|0))}:null,/* [giro 1017 PO-1206] */maglia868:_maglia868(),/* [giro 868] */goals:mStats.goals,assists:mStats.assists,minutesPlayed:benchStart?Math.max(0,90-(benchMinute||60)):(subbedOffRef.current?subOffMinRef.current:90),matchStatus:benchStart?"bench":(sentOffRef.current||heroRedRef.current)?"sent_off":subbedOffRef.current?"subbed_off":"starter",/* [7.38.0 Sezione 8] · [7.163.0 LIVE-F7] l'espulsione non è più archiviata come «sostituzione» */homeScore:_sc.home,awayScore:_sc.away,won:_sc.home>_sc.away,drew:_sc.home===_sc.away,wasBehind:wasBehindRef.current,/* [7.8.28 QA] per l'achievement Rimonta */opponent:opponent?.name||opponent?.n,oppAbbr:opponent?.abbr||opponent?.a,oppCol:opponent?.col||opponent?.c,rating:Math.round(raw*10)/10,context,isHome:isMatchHome,attendance:attendance,/* [7.1.3] luogo · [7.6.0 FASE 2] affluenza → ricavi matchday */oppTactic:oppTactic||null,scoutReport:scoutReport||null,homeRoster,heroRoster:(isMatchHome?homeRoster:awayRoster),shots:mxStats.shots,oppShots:mxStats.oppShots,fouls:mxStats.fouls,corners:mxStats.corners,possession:Math.round(possession),redCard:heroRedRef.current,yellowCards:heroYellowsRef.current,sentOff:sentOffRef.current,heroFouls:heroFoulCntRef.current,/* [7.137.0] cartellini REALI dell'eroe dal vivo → la squalifica ne deriva */assistLinks:{given:[...(assistLinksRef.current.given||[])],received:[...(assistLinksRef.current.received||[])]}};/* [6.45.0 RC] heroRoster = rosa dell'EROE (in trasferta homeRoster è la squadra AVVERSARIA → il «Migliore in campo» della rassegna finiva agli ospiti) · [7.110.0] assistLinks: connessioni assist coi compagni */
+    return {piano381:_pf381,/* [PO-381] */exAffetto1017:(ex1017Ref.current&&narrRef669.current&&(narrRef669.current.affettoEx|0))?{id:ex1017Ref.current.id,club:ex1017Ref.current.nome,delta:Math.max(-4,Math.min(4,narrRef669.current.affettoEx|0))}:null,/* [giro 1017 PO-1206] */maglia868:_maglia868(),/* [giro 868] */goals:mStats.goals,assists:mStats.assists,minutesPlayed:benchStart?Math.max(0,90-(benchMinute||60)):(subbedOffRef.current?subOffMinRef.current:90),matchStatus:benchStart?"bench":(sentOffRef.current||heroRedRef.current)?"sent_off":subbedOffRef.current?"subbed_off":"starter",/* [7.38.0 Sezione 8] · [7.163.0 LIVE-F7] l'espulsione non è più archiviata come «sostituzione» */homeScore:_sc.home,awayScore:_sc.away,won:_sc.home>_sc.away,drew:_sc.home===_sc.away,wasBehind:wasBehindRef.current,/* [7.8.28 QA] per l'achievement Rimonta */opponent:opponent?.name||opponent?.n,oppAbbr:opponent?.abbr||opponent?.a,oppCol:opponent?.col||opponent?.c,rating:Math.round(raw*10)/10,context,isHome:isMatchHome,casa1360:_casa1360(),/* [giro 1360] */attendance:attendance,/* [7.1.3] luogo · [7.6.0 FASE 2] affluenza → ricavi matchday */oppTactic:oppTactic||null,scoutReport:scoutReport||null,homeRoster,heroRoster:(isMatchHome?homeRoster:awayRoster),shots:mxStats.shots,oppShots:mxStats.oppShots,fouls:mxStats.fouls,corners:mxStats.corners,possession:Math.round(possession),redCard:heroRedRef.current,yellowCards:heroYellowsRef.current,sentOff:sentOffRef.current,heroFouls:heroFoulCntRef.current,/* [7.137.0] cartellini REALI dell'eroe dal vivo → la squalifica ne deriva */assistLinks:{given:[...(assistLinksRef.current.given||[])],received:[...(assistLinksRef.current.received||[])]}};/* [6.45.0 RC] heroRoster = rosa dell'EROE (in trasferta homeRoster è la squadra AVVERSARIA → il «Migliore in campo» della rassegna finiva agli ospiti) · [7.110.0] assistLinks: connessioni assist coi compagni */
   };
   /* [giro 879 · PO-1008] LO SPOGLIATOIO DOPO UNA SCONFITTA PESANTE: col primo «Torna alla dashboard» dopo una sconfitta di club con 3+ gol
      di scarto si apre la scena (src/16 Spogliatoio854 con `dopo`); alla fine (o a «Salta») il risultato parte con spog879 = la scelta.

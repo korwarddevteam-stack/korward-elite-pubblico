@@ -177,7 +177,11 @@ const Notif=({msg,color,alto})=>{if(typeof window!=='undefined'&&window.__CPM_NO
   const c=(typeof legCol944==='function'?legCol944(color||TH.primary):(color||TH.primary));
   /* [24/09 POC] centrato da un contenitore flex a tutta larghezza: `cpm-rise` anima `transform` e cancellava il translateX(-50%) -> toast spostato a destra e tagliato (anteprima 04/05) */
   /* [giro 19 PO-247, collaudo 164 N4] con una finestra che tiene le risposte in basso (intervista) il toast sale in alto: in basso copriva la terza risposta. Rosso __CPM_NO_TOAST247 */
-  return(<div style={{position:"fixed",left:0,right:0,...((alto&&!(typeof window!=='undefined'&&window.__CPM_NO_TOAST247))?{top:"calc(14px + env(safe-area-inset-top, 0px))"}:{bottom:"calc(96px + env(safe-area-inset-bottom, 0px))"}),zIndex:9999,pointerEvents:"none",display:"flex",justifyContent:"center",padding:"0 16px"}}><div data-cpm="toast23" role="status" className="cpm-rise" style={{
+  /* [giro 1249 · PO-1476] censimento 1246: il «96 px» sopra il fondo era l'altezza di una barra di navigazione che poi e' cresciuta (striscia
+     Sostieni/Idee, suggerimenti dei tasti): il toast si posava SOPRA «Sostieni il progetto / Idee e feedback» (~20 volte a stagione).
+     Ora si misura la barra vera (.cpm-nav-bar) e il toast sta 8 px sopra il suo bordo; senza barra (partita) resta a 96. Rosso __CPM_NO_G1249 */
+  let _b1249=null;if(!(typeof window!=='undefined'&&window.__CPM_NO_G1249))try{const nb=document.querySelector('.cpm-nav-bar');const _r1249=nb&&nb.getBoundingClientRect();if(_r1249&&_r1249.height>0){const t=_r1249.top,H=window.innerHeight||0;if(t>H*0.5&&t<H)_b1249=Math.round(H-t)+8;}}catch(_e1249){}
+  return(<div data-cpm="toast-posto" style={{position:"fixed",left:0,right:0,...((alto&&!(typeof window!=='undefined'&&window.__CPM_NO_TOAST247))?{top:"calc(14px + env(safe-area-inset-top, 0px))"}:{bottom:_b1249!=null?_b1249+"px":"calc(96px + env(safe-area-inset-bottom, 0px))"}),zIndex:9999,pointerEvents:"none",display:"flex",justifyContent:"center",padding:"0 16px"}}><div data-cpm="toast23" role="status" className="cpm-rise" style={{
     display:"flex",alignItems:"center",gap:SP.sm,maxWidth:380,minWidth:0,background:TH.surface3,border:"1px solid "+TH.divider,borderLeft:"4px solid "+c,borderRadius:RAD.md,padding:"9px 14px 9px 10px",boxShadow:TH.el3}}>
     {ic&&<span style={{width:30,height:30,borderRadius:"50%",background:TH.surface2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.body,flexShrink:0}}>{ic}</span>}
     <span style={{fontSize:FS.small,fontWeight:FW.semibold,color:TH.text,lineHeight:1.35,minWidth:0,overflowWrap:"anywhere"}}>{tx}</span>
@@ -610,6 +614,42 @@ function EmptyState({icon="📭",title,sub,action,style={}}){
   </div>);
 }
 
+/* [giro 1260 · PO-1487, Antonio 22/12 «nuovi template di stati, perche' molto spesso sono tutti uguali»] QUATTRO STATI, QUATTRO FACCE.
+   Un riquadro vuoto, una cosa che arrivera', una cosa chiusa e una cosa finita erano tutte la stessa riga di testo grigio: non si capiva
+   se aspettare, fare qualcosa o niente. Ora:
+   · vuoto    — non c'e' ancora niente: bordo tratteggiato, icona spenta, una riga su cosa lo riempira'.
+   · attesa   — arrivera' da solo: fondo pieno, filo colorato a sinistra, pillola «quando» (es. «a fine stagione»).
+   · bloccato — si apre facendo qualcosa: lucchetto sull'icona, requisito in ambra, eventuale avanzamento «n di m».
+   · completo — fatto: fondo verde, spunta.
+   compatto=true per stare dentro un elenco o una scheda gia' incorniciata. Rosso window.__CPM_NO_G1260: i chiamanti tornano al testo di prima. */
+const _g1260=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1260);
+/* [giro 1291 · PO-1518] Carriera > Nazionale leggibile col testo grande (etichette corte, lista del CT senza puntini). */
+const _g1291=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1291);
+/* [giro 1293 · PO-1520] Carriera > Profilo: statistiche e proiezione leggibili col testo grande. */
+const _g1293=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1293);
+function Stato1260({tipo="vuoto",icona,titolo,testo,quando,requisito,avanz,azione,compatto=false,style={},...rest}){
+  const T={vuoto:{ic:"📭",bg:"transparent",bd:"1px dashed "+TH.cardBorder,acc:TH.muted},attesa:{ic:"⏳",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.brandText},
+    bloccato:{ic:"🔒",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.txAmber},completo:{ic:"✅",bg:TH.winBg,bd:"1px solid "+TH.bdGreen,acc:TH.txGreen}}[tipo]||{};
+  const lato=compatto?32:44;
+  return(<div data-cpm="stato1260" data-stato1260={tipo} data-tipo={tipo} role="status" {...rest} style={{display:"flex",alignItems:"flex-start",gap:compatto?SP.sm:SP.md,padding:compatto?(SP.sm+"px "+SP.md+"px"):(SP.md+"px "+SP.lg+"px"),
+      background:T.bg,border:T.bd,borderLeft:tipo==="attesa"?("3px solid "+T.acc):T.bd,borderRadius:compatto?RAD.md:RAD.lg,textAlign:"left",...style}}>
+    <span aria-hidden="true" style={{position:"relative",flexShrink:0,width:lato,height:lato,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.md,
+      background:tipo==="vuoto"?"transparent":TH.card,border:"1px solid "+TH.cardBorder,fontSize:compatto?FS.body:FS.title,lineHeight:1,opacity:tipo==="vuoto"?0.6:1,filter:tipo==="vuoto"?"grayscale(1)":"none"}}>
+      {icona||T.ic}
+      {tipo==="bloccato"&&icona&&<span style={{position:"absolute",right:-6,bottom:-6,width:20,height:20,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.pill,background:TH.card,border:"1px solid "+TH.bdAmber,fontSize:FS.caption}}>🔒</span>}
+      {tipo==="completo"&&icona&&<span style={{position:"absolute",right:-6,bottom:-6,width:20,height:20,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.pill,background:TH.card,border:"1px solid "+TH.bdGreen,color:TH.txGreen,fontSize:FS.caption,fontWeight:FW.bold}}>✓</span>}
+    </span>
+    <span style={{flex:"1 1 0",minWidth:0,display:"flex",flexDirection:"column",gap:compatto?2:SP.xs}}>
+      {titolo&&<span style={{...fsTV(compatto?FS.small:FS.body,FW.bold),color:tipo==="vuoto"?TH.muted:TH.text,lineHeight:1.3}}>{titolo}</span>}
+      {testo&&<span className="cpm-leggi289" style={{fontSize:compatto?FS.caption:FS.small,color:TH.muted,lineHeight:1.45}}>{testo}</span>}
+      {requisito&&<span style={{fontSize:FS.caption,fontWeight:FW.semibold,color:T.acc,lineHeight:1.4}}>{requisito}{avanz?<span className="cpm-num"> · {avanz[0]} di {avanz[1]}</span>:null}</span>}
+      {avanz&&<span aria-hidden="true" style={{display:"block",height:4,borderRadius:RAD.pill,background:TH.track||TH.cardBorder,overflow:"hidden",marginTop:2}}><span style={{display:"block",height:"100%",width:Math.max(0,Math.min(100,Math.round(avanz[0]/Math.max(1,avanz[1])*100)))+"%",background:T.acc}}/></span>}
+      {quando&&<span style={{alignSelf:"flex-start",display:"inline-flex",alignItems:"center",gap:4,marginTop:2,padding:"2px 8px",borderRadius:RAD.pill,border:"1px solid "+T.acc,color:T.acc,...fsTV(FS.caption,FW.semibold)}}>⏳ {quando}</span>}
+      {azione&&<span style={{marginTop:SP.xs}}>{azione}</span>}
+    </span>
+  </div>);
+}
+
 /* Skeleton — placeholder shimmer unico (retira gli 8 shimmer artigianali). */
 function Skeleton({w="100%",h=14,r=RAD.sm,style={}}){
   return(<div style={{width:w,height:h,borderRadius:r,background:`linear-gradient(90deg,${TH.surface2} 25%,${TH.divider} 37%,${TH.surface2} 63%)`,backgroundSize:"200% 100%",animation:`cpmShimmer 1.3s ${MO.easeStd} infinite`,...style}}/>);
@@ -642,6 +682,21 @@ function ModalPannello({children,title,footer,onClose,dismissable=true,width=440
       <div data-cpm="finestra-corpo" style={{padding:`${SP.xl}px`}}>{children}</div>
       {footer!=null&&<div data-cpm="finestra-piede" style={{padding:`${SP.md}px ${SP.xl}px`,borderTop:`1px solid ${TH.divider}`,display:"flex",gap:SP.sm,justifyContent:"flex-end",...(!(typeof window!=='undefined'&&window.__CPM_NO_G1160)?{position:"sticky",bottom:0,background:"inherit",borderRadius:`0 0 ${RAD.xl}px ${RAD.xl}px`}:{})/* [stress da player] il piede (Chiudi / azione) resta sempre in vista anche se il corpo e' piu' alto dello schermo (412x915: «Quindici anni di te» lo teneva sotto la piega). Rosso __CPM_NO_G1160 */}}>{footer}</div>}
     </div>);
+}
+/* [giro 1266 · PO-1493] LA TESTA DELLE FINESTRE E' UNA SOLA. Il censimento del giro 1246 ha trovato quattro teste diverse per finestre
+   dello stesso tipo (chi ti parla + cosa succede): l'impulso con l'occhiello sopra e la casella a sinistra, la verifica del mister
+   centrata con l'emoji nell'occhiello, «Il mister ti cerca» col volto a 52 e il nome colorato. Qui la testa comune: a sinistra il
+   volto o l'icona (44), a destra occhiello maiuscolo piccolo, titolo, riga di dettaglio colorata. Rosso __CPM_NO_G1266 (in chi la usa). */
+const _g1266=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1266);
+function TestaFinestra1266({vis,occhiello,titolo,sotto,sottoColore,id}){
+  return(<div data-cpm="testa1266" style={{display:"flex",alignItems:"center",gap:SP.md,textAlign:"left"}}>
+    <div data-cpm="testa1266-vis" style={{width:44,height:44,flexShrink:0,borderRadius:RAD.md,overflow:"hidden",background:TH.surface2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.title}}>{vis}</div>
+    <div style={{minWidth:0,flex:"1 1 0",display:"flex",flexDirection:"column",gap:2}}>
+      {occhiello&&<div data-cpm="testa1266-occhiello" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8,lineHeight:1.3}}>{occhiello}</div>}
+      <div data-cpm="testa1266-titolo" id={id} style={{fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text,lineHeight:1.2}}>{titolo}</div>
+      {sotto&&<div data-cpm="testa1266-sotto" style={{fontSize:FS.small,fontWeight:FW.bold,color:sottoColore||TH.brandText,lineHeight:1.3}}>{sotto}</div>}
+    </div>
+  </div>);
 }
 /* z = livello dello scrim (le finestre-impulso stanno a 9997, sotto i dialoghi bloccanti); cpm/pannelloCpm = data-cpm di scrim e pannello. */
 function Modal({open=true,onClose,children,title,footer,width=440,dismissable=true,style={},z=9998,cpm,pannelloCpm,foglio=false}){
@@ -810,6 +865,12 @@ function makeCrowdTex(spec){
   const lw=Array.from({length:rowsLow},(_,r)=>F129?1:1+(rowsLow<=1?0:r/(rowsLow-1))*0.66),lwSum=lw.reduce((a,b)=>a+b,0);
   // sedile vuoto: plastica nei colori del CLUB DI CASA (lo stadio è suo), desaturata
   const seatBase=F129?_shade(_mix(homeHex,"#3c424e",0.70),0.82):_mix(homeHex,"#5a6272",0.45);/* [giro 129] sedili meno rosati: col club rosso il 45% di tinta dava una gradinata rosa fra le sagome */
+  /* [giro 1239 parte 3 — coordinatore 22/12 «stesso grigio delle tribune»: i colori dei seggiolini del club. Rosso __CPM_NO_G1239C]
+     schema per stadio (stadiumConfigFor, dall'hash del club): 0 grigio di prima · 1 tutto nel colore del club · 2 fasce di tre file
+     alternate nei due colori · 3 curve nel primo colore e tribune nel secondo. */
+  const _sch1239=(spec.seatScheme|0),_sc1=spec.seatCol||homeHex,_sc2=spec.seatCol2||"#3a3a44";
+  const _sv1239=c=>_shade(_mix(c,"#ffffff",0.10),1.25);
+  const _seatFor=(ri,cl)=>_sch1239===1?_sv1239(_sc1):_sch1239===2?_sv1239(((ri/3)|0)%2?_sc2:_sc1):_sch1239===3?_sv1239(/curva/i.test(spec.key||"")?_sc1:_sc2):seatBase;
   const _grass46=!!spec.grass;/* [giro 46 PO-071] BORGO: il settore e' un terrapieno d'erba con la gente in piedi, non una gradinata a sedili */
   // VIP box (Tribuna Ovest): campata centrale della fila alta dell'anello inferiore
   const vipC0=S.vip?Math.floor(colsLow*0.40):-1,vipC1=S.vip?Math.ceil(colsLow*0.60):-1;
@@ -889,7 +950,7 @@ function makeCrowdTex(spec){
       const _pc=_prevOcc?(_p+_cK*(1-_p)):(_p*(1-_cK));
       const occ=vip?true:(_isAisle(_u)?false:rnd()<_pc);
       _prevOcc=occ;if(F129&&_isAisle(_u))_fresh129=true;
-      if(!occ){seats.push({empty:true,aisle:!vip&&_isAisle(_u),bx,by,cW,rH,col:cl,ri:_ri129,band,seatCol:_shade(seatBase,(0.72+rnd()*0.2)*dk)});continue;}
+      if(!occ){seats.push({empty:true,aisle:!vip&&_isAisle(_u),bx,by,cW,rH,col:cl,ri:_ri129,band,seatCol:_shade(_seatFor(_ri129,cl),(0.72+rnd()*0.2)*dk)});continue;}
       const isAwayFan=!spec.soloCasa314&&(spec.isAway||inWedge);/* [giro 314] nella serata nessun tifoso e' ospite */
       const teamCol=isAwayFan?awayHex:homeHex;
       const team=rnd()<(S.team!=null?S.team:0.6);
@@ -923,7 +984,7 @@ function makeCrowdTex(spec){
     ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
     if(!_grass46){ctx.fillStyle="rgba(120,125,150,0.35)";ctx.fillRect(0,splitY-2,W,3);
       for(const s of seats){const{cW,rH}=s;ctx.fillStyle="#1d1d27";ctx.fillRect(s.bx+0.5,s.by+rH*0.70,cW-1,rH*0.30);
-        ctx.fillStyle=s.empty?s.seatCol:_shade(seatBase,0.72*(0.55+0.5*(s.depth||0.5)));ctx.fillRect(s.bx+cW*0.16,s.by+rH*0.40,cW*0.68,rH*0.34);}}
+        ctx.fillStyle=s.empty?s.seatCol:_shade(_seatFor(s.ri|0,s.col|0),0.72*(0.55+0.5*(s.depth||0.5)));ctx.fillRect(s.bx+cW*0.16,s.by+rH*0.40,cW*0.68,rH*0.34);}}
     if(S.vip){ctx.fillStyle="rgba(14,18,30,0.42)";ctx.fillRect(vipC0*cWL,splitY,(vipC1-vipC0)*cWL,(H-splitY)*lw[0]/lwSum);
       ctx.strokeStyle="rgba(212,175,55,0.55)";ctx.lineWidth=2;ctx.strokeRect(vipC0*cWL+1,splitY+1,(vipC1-vipC0)*cWL-2,(H-splitY)*lw[0]/lwSum-2);}
     if(S.banner&&fill>0.45){const bh=13,by=H-bh;const segW=W/7;
@@ -1684,7 +1745,9 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   /* [giro 46 PO-071 fase 3 — NUOVE TIPOLOGIE. Rosso __CPM_NO_STADI246: gli stadi di prima] borgo · catino · mattoni · arena
      (STADIUM_TEMPLATES, assegnati in stadiumConfigFor). Qui la loro architettura: terrapieni d'erba, coronamento continuo,
      mattoni e frontone, copertura anulare con corona LED; luci, cartelloni e tunnel d'ingresso coerenti con la tipologia. */
-  const K46=(T&&T.kind&&!(typeof window!=='undefined'&&window.__CPM_NO_STADI246))?T.kind:null;
+  let K46=(T&&T.kind&&!(typeof window!=='undefined'&&window.__CPM_NO_STADI246))?T.kind:null;
+  if((K46==="quattro"||K46==="ferro"||K46==="vela"||K46==="collina")&&typeof window!=='undefined'&&window.__CPM_NO_G1239)K46=null;
+  if(K46==="collina"&&typeof window!=='undefined'&&window.__CPM_NO_G1239B)K46=null;/* [giro 1239 PO-1466] rosso: le sagome nuove spente */
   try{if(typeof window!=='undefined')window.__CPM_STADI246={};}catch(_e){}
   const _dK=T?Math.min(T.dist||1,xl?1.00:lg?1.04:1.08):1;// [6.1.0] clamp: mai più il fossato da pista (gap misurati fino a 36u)
   const _hGrad61=_capB?(xl?clamp((_capB-45000)/37000,0,1)*0.20:lg?clamp((_capB-26000)/19000,0,1)*0.18:md?clamp((_capB-12000)/14000,0,1)*0.15:clamp((_capB-3000)/9000,0,1)*0.12):0;// [6.1.0] gradazione DENTRO la classe: 43k ≠ 27k
@@ -1693,7 +1756,12 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   let sideX=(xl?78:lg?70:md?64:58)*_dK;
   const endH=(xl?22:lg?16:md?13:10)*_hK*((T&&T.asym)?0.55:1);// sudamericano: una tribuna bassa (asimmetria reale)
   const sideH=(xl?20:lg?14:md?11:8)*_hK;
-  const _sudH=sideH*((T&&T.megaCurva)?1.28:1);// tedesco: il "muro" — curva di casa alta ma NON esagerata [6.5.1 Polish D: 1.5→1.28, ~-15%, segnalazione PO]
+  /* [giro 1239 PO-1466 — Antonio 22/12 «nuovi template, molto spesso sono tutti uguali». Rosso __CPM_NO_G1239] tre impianti nuovi con una
+     sagoma propria: QUATTRO TRIBUNE (ognuna diversa: Est bassa, Nord bassa, Sud alta, angoli aperti), FERRO DI CAVALLO (la Sud, dietro la porta che si attacca
+     negli highlight, e' un terrapieno basso col tabellone su tralicci) e VELA (un arco bianco sopra la Curva Sud, il resto scoperto salvo la Ovest). */
+  const _hmX=K46==="quattro"?{es:0.58,es1:true,no:0.64,no1:true,su:1.14,su1:true}:K46==="ferro"?{es:1,no:1,su:0.42,su1:true}:K46==="collina"?{es:0.5,es1:true,no:1,su:1}:{es:1,no:1,su:1};
+  const _sudH=sideH*((T&&T.megaCurva)?1.28:1)*_hmX.su;
+  const _estH=endH*_hmX.es,_nordH=sideH*_hmX.no;// tedesco: il "muro" — curva di casa alta ma NON esagerata [6.5.1 Polish D: 1.5→1.28, ~-15%, segnalazione PO]
   const _tiers=T?(!stadCfg.isDesktop?Math.min(T.rings,2):T.rings):2;// mobile cap: max 2 anelli
   const _roofT=T?T.roof:"legacy";// none | west | partial | full | legacy
   const _fenceT=T?T.fence:"legacy";
@@ -1713,11 +1781,17 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const roofOpacity=style===1?0.90:style===2?0.70:0.80;
   const roofColor=style===1?0x333344:style===3?0x888877:0x555566;
   const floodH=(xl?32:lg?28:md?24:20)*(K46==="borgo"?0.78:1); // floodlight pole height · [giro 46] borgo: torri basse di paese
-  const cM=new THREE.MeshLambertMaterial({color:K46==="mattoni"?(((stadCfg.tpl&&stadCfg.tpl.wallTone===1)?0x7a3f2c:0x6a3527)):(stadCfg.tpl&&stadCfg.tpl.wallTone===1)?0x3d3833:0x32323e});// [5.92.0] cemento caldo/freddo per club · [giro 46] mattoni rossi
-  const _grassM46=K46==="borgo"?new THREE.MeshLambertMaterial({color:0x3f6334}):null;/* [giro 46] terrapieno */
+  /* [giro 1239 parte 4 — coordinatore 22/12 «stesso grigio delle tribune»] la TINTA della struttura e della copertura per club:
+     0 di prima · 1 bianco moderno · 2 cemento sabbia · 3 copertura nel colore del club · 4 acciaio scuro. Rosso __CPM_NO_G1239E. */
+  const _t1239=(stadCfg.tpl&&!(typeof window!=='undefined'&&window.__CPM_NO_G1239E))?((typeof window!=='undefined'&&window.__CPM_TINTA1239!=null)?(window.__CPM_TINTA1239|0)/* solo sonde */:(stadCfg.tpl.tinta1239|0)):0;
+  const _cM1239=K46==="mattoni"?null:[null,0xb9bec5,0x8c8374,null,0x23272e][_t1239];
+  const _rC1239=[null,0xe4e8ec,0x6e675d,new THREE.Color(homeHex).multiplyScalar(0.8).getHex(),0x1c2026][_t1239];
+  try{if(typeof window!=='undefined')window.__CPM_TINTA_X1239=_t1239;}catch(_e){}
+  const cM=_cM1239!=null?new THREE.MeshLambertMaterial({color:_cM1239}):new THREE.MeshLambertMaterial({color:K46==="mattoni"?(((stadCfg.tpl&&stadCfg.tpl.wallTone===1)?0x7a3f2c:0x6a3527)):(stadCfg.tpl&&stadCfg.tpl.wallTone===1)?0x3d3833:0x32323e});// [5.92.0] cemento caldo/freddo per club · [giro 46] mattoni rossi
+  const _grassM46=(K46==="borgo"||K46==="ferro"||K46==="collina")?new THREE.MeshLambertMaterial({color:0x3f6334}):null;/* [giro 46] terrapieno */
   const stM=new THREE.MeshLambertMaterial({color:0x808088});
   const roofColor92=(stadCfg.tpl&&stadCfg.tpl.roofTone!=null)?[roofColor,0x3a3a46,0x6a6a75][stadCfg.tpl.roofTone]||roofColor:roofColor;// [5.92.0] tono tetto per club
-  const roofM=new THREE.MeshLambertMaterial({color:roofColor92,transparent:true,opacity:roofOpacity});
+  const roofM=new THREE.MeshLambertMaterial({color:_rC1239!=null?_rC1239:roofColor92,transparent:true,opacity:roofOpacity});
   /* [7.437.0 EVOLUTIVA STADI — direttiva PO «coperture: priorità assoluta», livelli piccolo/medio/
      importante/prestigioso] IL LIVELLO ARCHITETTONICO deriva dai parametri GIA' esistenti (capienza
      dal profilo piazza + modernita' del template): 0 provincia (pensilina o nulla) · 1 medio (sbalzo
@@ -1765,9 +1839,10 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     let d=(typeof window!=='undefined'&&window.__CPM_FOLLA129_DENS)||null;if(!d){try{d=localStorage.getItem('cpm-folla');}catch(_e){}}
     return {dens:d==="oggi"?"oggi":"vera",forma:formaFolla499().forma};}catch(_e){return {dens:"vera",forma:"sagome"};}})();
   const _f129Planes=[];
+  const _seat1239=(typeof window!=='undefined'&&window.__CPM_NO_G1239C)?0:(typeof window!=='undefined'&&window.__CPM_SEAT1239!=null)?(window.__CPM_SEAT1239|0)/* solo sonde */:T?(T.seatScheme|0):0;/* [giro 1239 parte 3] */
   const mkSpec=(key,sec,isAway,width,fillOv,rowsMul)=>({key,homeHex,awayHex,width,isMobile:isMob,soloCasa314:_g314,cnt192:stadCfg.cnt192||null,seedKey:key+"_"+(crowd.seed||0),f129:_F129,
     fill:fillOv!=null?fillOv:crowd.fill,intensity:Math.max(0,Math.min(1,(crowd.intensity||0.6)*((sec&&sec.heat)||1))),isAway,sector:sec,wedgeFill:crowd.awayFill,rowsMul:rowsMul||1,/* [7.187.0] calore PER SETTORE */
-    passion:_pssC,ultras:!!(sec&&sec.ultras)&&_ultrasOn,meteo23:crowd.meteo23||"",grass:K46==="borgo"&&key!=="tribunaOvest"});
+    passion:_pssC,ultras:!!(sec&&sec.ultras)&&_ultrasOn,meteo23:crowd.meteo23||"",seatScheme:_seat1239,seatCol:homeHex,seatCol2:(T&&T.seatCol2&&T.seatCol2!=="#3a3a44")?T.seatCol2:"#e6e7ea",grass:K46==="borgo"&&key!=="tribunaOvest"});
   /* [6.2.0 CROWD-SCALE, collaudo PO «tifosi giganti»] file derivate dall ALTEZZA REALE coperta dalla
      texture con TIFOSO-TARGET ~0.9u (giocatori ~1.9u): anello unico = muro intero con texFull (fronte
      grande + fondo fitto = LOD naturale), 2-3 anelli = banda bassa (52%) sull anello inferiore.
@@ -1775,8 +1850,8 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _q92=CROWD_CFG.quality;
   const _rmFor=(sH,oneTier)=>{const covered=oneTier?Math.max(4,sH-2):Math.max(3,sH*0.62-3);
     return Math.max(0.55,Math.min(3.4,(covered/0.9)/(oneTier?(_q92.rowsLow+_q92.rowsUp):_q92.rowsLow)));};
-  const _sud1T=!!(T&&T.megaCurva)||_tiers===1,_est1T=!!(T&&T.asym)||_tiers===1;
-  const _sudRM=_rmFor(_sudH,_sud1T),_endRM=_rmFor(endH,_est1T),_ovRM=_rmFor(endH,_tiers===1),_nrdRM=_rmFor(sideH,_tiers===1);
+  const _sud1T=!!(T&&T.megaCurva)||_tiers===1||!!_hmX.su1,_est1T=!!(T&&T.asym)||_tiers===1||!!_hmX.es1;
+  const _sudRM=_rmFor(_sudH,_sud1T),_endRM=_rmFor(_estH,_est1T),_ovRM=_rmFor(endH,_tiers===1),_nrdRM=_rmFor(_nordH,_tiers===1||!!_hmX.no1);
   // [6.78.0 direttiva PO] FINALE in campo neutro = TIFO 50/50: Est e Ovest divise a metà tra le due
   //   tifoserie (wedge 0.5, colonne lato Nord = ospiti), curve invariate (Sud casa piena, Nord ospiti piena).
   const _finE=crowd.isFinal?{...SEC.tribunaEst,wedge:0.5}:SEC.tribunaEst;
@@ -2059,6 +2134,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   // dallo stadio — invisibile coi vecchi box-folla a 6 facce, evidente con le gradinate inclinate.
   // [5.88.0 S2] tetto per settore: none=nessuno · west=solo Ovest · partial=Est+Ovest · full/legacy=tutti
   const _roofFor=k=>{if(_roofT==="none")return false;/* catino aperto: identita' (sudamericano) */
+    if(K46==="quattro")return k==="ovest"||k==="sud";if(K46==="ferro")return k!=="sud";if(K46==="vela")return k==="ovest";if(K46==="collina")return k==="ovest";/* [giro 1239 PO-1466] la copertura fa parte della sagoma */
     if(_lvl437>=2)return true;/* [7.438.0 collaudo PO «la copertura, soprattutto negli stadi importanti, deve esserci anche in curva!»] dal livello importante l'anello di copertura e' COMPLETO: le curve non restano scoperte */
     return _roofT==="legacy"||_roofT==="full"?true:_roofT==="west"?k==="ovest":(_roofT==="partial"?(k==="ovest"||k==="est"):true);};
   /* [giro 411 PO-677] corridoio del tunnel scavato nel basamento della Tribuna Ovest (bocca a meta' campo, giro 245): largo quanto la
@@ -2073,9 +2149,34 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   let _vip860=null;try{if(_ovStand&&_ovStand.g&&!(typeof window!=='undefined'&&window.__CPM_NO_G860)){const nt=_tiers||2;
     const z0=-endD/2+0.6,y0=3.0,z1=nt===1?endD*0.40:-endD*0.10,y1=nt===1?endH+0.6:endH*0.62,f=nt===1?Math.max(0.2,((_ovest&&_ovest.tierSplit)||0.62)-0.05):0.93;
     _vip860={g:_ovStand.g,x:Math.min(6,endW*0.09),y:+(y0+f*(y1-y0)).toFixed(3),z:+(z0+f*(z1-z0)).toFixed(3),pend:Math.atan2(y1-y0,z1-z0)};}}catch(_e860){_vip860=null;}
-  const _esStand=addStand(0, endZ,0,       endW,endD,endH,_est,crowd.fill,true,false,{tiers:(T&&T.asym)?1:_tiers,roofOn:_roofFor("est"),bank:K46==="borgo"});     // Tribuna Est — casa + spicchio ospiti (asym: bassa a 1 anello)
-  const _sudStand=addStand(sideX, 0, Math.PI/2, sideW,(_sudH>sideH?sideD*1.15:sideD),_sudH,_sud,crowd.fill,true,false,{tiers:(T&&T.megaCurva)?1:_tiers,roofOn:_roofFor("sud"),bank:K46==="borgo"});// [5.89.1 HOTFIX] un argomento in PIÙ (sideD duplicato) scalava tutti i parametri → crowdObj arrivava come NUMERO → curva Sud BIANCA senza tifosi/bandiere in ogni partita (segnalazione PO con screenshot)   // Curva Sud (tabellone) — SOLO casa · tedesco: MURO a 1 anello
-  const _nordStand=addStand(-sideX,0,-Math.PI/2, sideW,sideD,sideH,_nord,crowd.awayFill,false,true,{tiers:_tiers,roofOn:_roofFor("nord"),bank:K46==="borgo"});// Curva Nord — SOLO ospiti
+  const _esStand=addStand(0, endZ,0,       endW,endD,_estH,_est,crowd.fill,true,false,{tiers:((T&&T.asym)||_hmX.es1)?1:_tiers,roofOn:_roofFor("est"),bank:K46==="borgo"||K46==="collina"});     // Tribuna Est — casa + spicchio ospiti (asym: bassa a 1 anello)
+  const _sudStand=addStand(sideX, 0, Math.PI/2, sideW,(_sudH>sideH?sideD*1.15:sideD),_sudH,_sud,crowd.fill,true,false,{tiers:((T&&T.megaCurva)||_hmX.su1)?1:_tiers,roofOn:_roofFor("sud"),gable:K46==="quattro",bank:K46==="borgo"||K46==="ferro"});// [5.89.1 HOTFIX] un argomento in PIÙ (sideD duplicato) scalava tutti i parametri → crowdObj arrivava come NUMERO → curva Sud BIANCA senza tifosi/bandiere in ogni partita (segnalazione PO con screenshot)   // Curva Sud (tabellone) — SOLO casa · tedesco: MURO a 1 anello
+  const _nordStand=addStand(-sideX,0,-Math.PI/2, sideW,sideD,_nordH,_nord,crowd.awayFill,false,true,{tiers:_hmX.no1?1:_tiers,roofOn:_roofFor("nord"),bank:K46==="borgo"});
+  /* [giro 1239 PO-1466] i segni delle tipologie nuove: l'ARCO della vela e il TABELLONE su tralicci dietro il terrapieno del ferro di cavallo */
+  try{if(typeof window!=='undefined')window.__CPM_X1239={kind:K46,seat:_seat1239};if(K46==="vela"){const _wM=new THREE.MeshLambertMaterial({color:0xf2f4f6,emissive:0x2a2e34});
+      const _ax=sideW/2+7,_axX=sideX+sideD*0.2,_ay=_sudH+11;
+      const _cv=new THREE.QuadraticBezierCurve3(new THREE.Vector3(_axX,0,-_ax),new THREE.Vector3(_axX,_ay*2-0.5,0),new THREE.Vector3(_axX,0,_ax));
+      const _arc=new THREE.Mesh(new THREE.TubeGeometry(_cv,40,1.3,8,false),_wM);_arc.userData.s1239="arco";scene.add(_arc);
+      const _pts=[],_rT=_sudH+1.2;for(let i=1;i<12;i++){const q=_cv.getPoint(i/12);if(q.y<_rT+2)continue;_pts.push(q.x,q.y,q.z,sideX-sideD*0.3,_rT,q.z*0.9);}
+      if(_pts.length){const _cg=new THREE.BufferGeometry();_cg.setAttribute('position',new THREE.Float32BufferAttribute(_pts,3));
+        const _cb=new THREE.LineSegments(_cg,new THREE.LineBasicMaterial({color:0xc8ccd2}));_cb.userData.s1239="cavi";scene.add(_cb);}
+      try{(window.__CPM_X1239=window.__CPM_X1239||{}).arco=+_ay.toFixed(1);}catch(_e){}}
+    if(K46==="collina"){/* [giro 1239 parte 2] la collina dietro la tribuna Est: un pendio largo e alberi a istanze (2 chiamate) */
+      const _hz=endZ+endD*0.49+_estH*1.7,_hw=endW+sideD*2.6,_hd=40,_hh=_estH+16;
+      const _hg=new THREE.PlaneGeometry(_hw,Math.hypot(_hd,_hh),1,1),_hl=new THREE.Mesh(_hg,new THREE.MeshLambertMaterial({color:0x46703a,side:THREE.DoubleSide}));
+      _hl.position.set(0,(_estH+0.8+_hh)/2,_hz+_hd/2);_hl.rotation.x=Math.atan2(_hd,_hh-_estH-0.8);_hl.userData.s1239="collina";scene.add(_hl);
+      const NA=70,_ct=new THREE.InstancedMesh(new THREE.ConeGeometry(2.6,8,7),new THREE.MeshLambertMaterial({color:0x2f5a2c}),NA),_tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35,0.45,2.2,6),new THREE.MeshLambertMaterial({color:0x5a4330}),NA);
+      const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_v=new THREE.Vector3();let _r=hashStr(String(homeHex)+"|collina")>>>0;const R=()=>((_r=(_r*1664525+1013904223)>>>0)/4294967296);
+      for(let i=0;i<NA;i++){const f=0.15+R()*0.8,x=(R()-0.5)*_hw*0.95,z=_hz+f*_hd,y=_estH+0.8+f*(_hh-_estH-0.8),k=0.8+R()*0.6;
+        _m.compose(_v.set(x,y+1.1*k,z),_q,new THREE.Vector3(k,k,k));_tr.setMatrixAt(i,_m);_m.compose(_v.set(x,y+(2.2+3.5)*k,z),_q,new THREE.Vector3(k,k*(0.9+R()*0.4),k));_ct.setMatrixAt(i,_m);}
+      _ct.userData.s1239="alberi";scene.add(_ct);scene.add(_tr);
+      try{(window.__CPM_X1239=window.__CPM_X1239||{}).collina=NA;}catch(_e){}}
+    if(K46==="ferro"){const _px=sideX+sideD*0.62,_bw=Math.min(26,sideW*0.42),_by=_sudH+9;
+      const _pM=new THREE.MeshLambertMaterial({color:0x5c6068});
+      const _b=new THREE.Mesh(new THREE.BoxGeometry(1.2,7.5,_bw),new THREE.MeshLambertMaterial({color:0x14161a,emissive:new THREE.Color(homeHex).multiplyScalar(0.18)}));
+      _b.position.set(_px,_by,0);_b.userData.s1239="tabellone";scene.add(_b);
+      const _gp=new THREE.CylinderGeometry(0.45,0.6,_by-3.75,8);[-1,1].forEach(sg=>{const c=new THREE.Mesh(_gp,_pM);c.position.set(_px-0.4,(_by-3.75)/2,sg*_bw*0.36);scene.add(c);});
+      try{(window.__CPM_X1239=window.__CPM_X1239||{}).tabellone=+_by.toFixed(1);}catch(_e){}}}catch(_e){}// Curva Nord — SOLO ospiti
   const homeMats=[..._sudStand.mats,..._ovStand.mats,..._esStand.mats];
   const awayMats=[..._nordStand.mats];
   // Corner sections — filled or open based on style
@@ -2745,7 +2846,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     const on=_roofFor("sud"),lv=_lvl437;let roofTop=null,roofFrontX=null;
     if(on){roofTop=(nt>=3)?_sudH*1.34+2.4:_sudH+1.8;const zb=D*((nt>=3)?0.52:(lv<=0?0.34:0.36)),dp=(lv<=0)?D*0.20:D*(lv>=3?0.62:lv>=2?0.52:0.40);roofFrontX=sideX+((lv<=0)?(zb-dp/2):(zb-dp));}
     return {h:+_sudH.toFixed(2),tiers:nt,baseX:+(sideX-(D+3)/2).toFixed(2),frontX:+(sideX-D/2+0.6).toFixed(2),top:+top.toFixed(2),topX:+topX.toFixed(2),roofTop:roofTop==null?null:+roofTop.toFixed(2),roofFrontX:roofFrontX==null?null:+roofFrontX.toFixed(2)};}catch(_e){return null;}})();
-  const _curveGeo={sideX,sideW,depthHome:(_sudH>sideH?sideD*1.15:sideD),depthAway:sideD,hHome:_sudH,hAway:sideH,tiers:_tiers,endZ,depthEnd:endD,hEnd:endH,roofEnd:_roofEnd,sud:_sudGeo};/* [7.189.0] + tribune Est/Ovest: servono per appoggiare gli striscioni al loro MURO */
+  const _curveGeo={sideX,sideW,depthHome:(_sudH>sideH?sideD*1.15:sideD),depthAway:sideD,hHome:_sudH,hAway:_nordH,tiers:_tiers,endZ,depthEnd:endD,hEnd:endH,roofEnd:_roofEnd,sud:_sudGeo};/* [7.189.0] + tribune Est/Ovest: servono per appoggiare gli striscioni al loro MURO */
   try{if(typeof window!=='undefined'){/* [giro 46] testimone: tipologia e costo dell'impianto (mesh = tetto dei draw call, indipendente dalla camera) */
     let nM=0,tri=0,nT=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){nM++;if(o.userData&&o.userData.t1048)nT++;const g=o.geometry,c=((g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3);tri+=o.isInstancedMesh?c*o.count:c;}});
     const w=(window.__CPM_STADI246=window.__CPM_STADI246||{});w.kind=K46;w.tpl=(T&&T.template)||null;w.cap=_capB;w.crown=_crown46;w.meshes=nM;w.tun1086=nT;w.tri=Math.round(tri);w.light=lightColor;}}catch(_e){}
@@ -3182,7 +3283,7 @@ function hlBallSpot(sit,hx,hy){
   if(_ORIG26&&_ORIG26.active&&sit&&_ORIG26.sit===sit&&!(typeof window!=='undefined'&&window.__CPM_NO_ORIG26))return {at:_ORIG26.at,x:_ORIG26.x,y:_ORIG26.y,orig:1};
   const at=(sit&&sit.ballAt)||((sit&&sit.offBall)?"mate":"hero");
   const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-  if(at==="corner"){const _sd=hy<50?1:-1;return {at,x:97,y:_sd>0?2.5:97.5};}
+  if(at==="corner"){const _far1271=!!(sit&&sit.tactic&&sit.tactic.far&&!(typeof window!=='undefined'&&window.__CPM_NO_G1271));const _sd=((hy<50)!==_far1271)?1:-1;/* [giro 1271] tactic.far: la bandierina sta dal lato opposto all'eroe */return {at,x:97,y:_sd>0?2.5:97.5};}
   if(at==="throw"){const _sd=hy<50?1:-1;return {at,x:cl(hx-6,6,94),y:_sd>0?1.5:98.5};}
   if(at==="gk")return {at,x:7,y:50};
   /* il cross parte dalla fascia sullo STESSO lato dell'eroe ma PIÙ ARRETRATO e PIÙ LARGO: metterlo sulla fascia
@@ -3451,7 +3552,7 @@ function deriveHL(sit,act){
      difensiva finiva senza intervento. In una scena difensiva con un gesto di intervento a terra la parola «cross» descrive il
      pallone dell'avversario, non il gesto dell'eroe: la cascata prosegue e arriva a `tackle` (sitType def). Censimento delle 30
      scene difensive: era l'unica azione colpita. Rosso __CPM_NO_G845. */
-  else if(act&&/testa|incornata|stacco/.test(lbl))type=(ballState==="aerial")?"header":"shot";// CINE-COH: colpo di testa SOLO su palla aerea; altrimenti conclusione a terra
+  else if(act&&(/testa|incornata|stacco/.test(lbl)||(st==="fisico"&&/taglio sul (primo |secondo )?palo/.test(lbl)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1271))))type=(ballState==="aerial")?"header":"shot";/* [giro 1271 PO-1498] «✈️ Taglio sul secondo palo» (gi80, l'unica azione ✈️ senza «testa/stacco» nel nome) diventava shot_power EDGE_SHOT: passaggio corto e tiro da 20 u sul corner. Su palla aerea e' un colpo di testa sul secondo palo */// CINE-COH: colpo di testa SOLO su palla aerea; altrimenti conclusione a terra
   else if(st==="tiro")type="shot";
   else if(st==="passaggio")type="pass";
   else if(st==="dribbling")type="dribble";

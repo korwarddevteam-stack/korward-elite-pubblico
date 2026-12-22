@@ -25,7 +25,7 @@ async function giro(rosso) {
   try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
   await page.evaluate(() => window.__CPM_CAREER.goTab('calendar')); await sleep(1500);
   const r = await page.evaluate(() => {
-    const celle = [...document.querySelectorAll('div')].filter(d => d.parentElement && (getComputedStyle(d.parentElement).gridTemplateColumns || '').split(' ').length === 6 && /^\d+/.test((d.innerText || '').trim()));
+    const celle = [...document.querySelectorAll('div')].filter(d => d.parentElement && (d.parentElement.dataset.cpm === 'griglia1290' /* [giro 1290] colonne contate dalla larghezza */ || (getComputedStyle(d.parentElement).gridTemplateColumns || '').split(' ').length === 6) && /^\d+/.test((d.innerText || '').trim()));
     const out = {}; for (const c of celle) { const w = +(c.innerText || '').trim().split('\n')[0]; if (!w || out[w]) continue;
       out[w] = { segni: [...c.querySelectorAll('[data-cpm="segno647"]')].map(x => x.getAttribute('data-tipo')).filter(Boolean).sort(), seconda: !!c.querySelector('[data-cpm="seconda647"]'), testo: (c.innerText || '').replace(/\s+/g, ' ').trim(), fuori: c.scrollWidth > c.clientWidth + 1 }; }
     const leg = document.querySelector('[data-cpm="legenda647"]');

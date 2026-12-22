@@ -154,7 +154,11 @@ function giudica(O, P) {
     { k: 'riga sotto il Gioca', ok: !ng && (i.gioca || []).length > 0 && i.righe.length === 1 && i.righe[0].t === TESTO, info: ng || `righe ${J(i.righe.map(r => r.t))} · Gioca ${J(i.gioca)}` },
     { k: 'non tagliata a 360', ok: !ng && rigaOk(i, VP.width), info: ng || `${J(i.righe)} · scorrimento orizzontale ${i.scorre}` },
   ];
-  if (P.tag === 'home') righe.push({ k: 'la finestra che segue ha la riga', ok: !!O.finestra && rigaOk(O.finestra, VP.width), info: O.finestra ? J(O.finestra.righe) : 'NON GIUDICATO: finestra non letta' });
+  /* [giro 1264 · PO-1491] dal giro 1006 (PO-1160) il «Gioca» della card porta DRITTO alla pre-partita: la finestra della settimana non si
+     disegna piu'. Se dopo il clic non c'e' nessuna finestra (partita23) e si arriva alla pre-partita col tasto dei salienti, la promessa
+     della riga e' mantenuta da li': nessuna finestra intermedia da controllare. Se la finestra c'e', deve avere la riga come prima. */
+  const _senzaFin1264 = !!O.finestra && !(O.finestra.schermo || []).includes('partita23') && !!(O.pre && O.pre.pp && O.pre.solo);
+  if (P.tag === 'home') righe.push({ k: 'la finestra che segue ha la riga', ok: !!O.finestra && (rigaOk(O.finestra, VP.width) || _senzaFin1264), info: O.finestra ? (_senzaFin1264 ? 'nessuna finestra: dritto alla pre-partita col tasto dei salienti (giro 1006)' : J(O.finestra.righe)) : 'NON GIUDICATO: finestra non letta' });
   /* [giro 707 · PO-916] la convocazione non sta piu' fra la finestra e la pre-partita (come nel club): se manca, si pretende la pre-partita
      raggiunta dritta; se c'e' (rosso __CPM_NO_G707), si pretende la riga come prima */
   if (P.md === 'national') righe.push({ k: 'la convocazione ha la riga (o non c\'e\', giro 707)', ok: O.convocazione ? rigaOk(O.convocazione, VP.width) : !!(O.pre && O.pre.pp && !O.pre.fuoriPre), info: O.convocazione ? J(O.convocazione.righe) : (O.pre && O.pre.pp ? 'convocazione tolta (giro 707): pre-partita raggiunta dritta' : 'NON GIUDICATO: ne\' convocazione ne\' pre-partita') });
