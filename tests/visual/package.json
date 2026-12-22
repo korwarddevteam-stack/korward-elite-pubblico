@@ -144,6 +144,7 @@
     "avvio-714": "node avvio-714.mjs",
     "avvio-1251": "node avvio-1251.mjs && CPM_PROVA_ROSSO=1 node avvio-1251.mjs",
     "vesti-1252": "node vesti-1252.mjs && CPM_PROVA_ROSSO=1 node vesti-1252.mjs",
+    "apertura-1330": "node apertura-1330.mjs && CPM_ROSSO1330=1 node apertura-1330.mjs",
     "avvio-1237": "node avvio-1237.mjs",
     "tocco-720": "node tocco-720.mjs",
     "misura-703": "node misura-703.mjs",

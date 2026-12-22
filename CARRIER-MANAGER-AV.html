@@ -18109,7 +18109,15 @@ function _g1035c(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G10
 const LATO1035=1024;
 function rid1035(im){try{if(!_g1035c()||!im||typeof createImageBitmap!=='function')return null;const w=(im.naturalWidth|0)||(im.width|0);if(w<=LATO1035)return null;
   const C=window.__CPM_RID1035=window.__CPM_RID1035||{n:0,pronte:0,ko:0,m:new Map()};let r=C.m.get(im);
-  if(!r){r={b:null,p:null};C.m.set(im,r);C.n++;r.p=createImageBitmap(im,{resizeWidth:LATO1035,resizeHeight:Math.round(LATO1035*((im.naturalHeight|0)||(im.height|0)||w)/w),resizeQuality:'high',premultiplyAlpha:'none',colorSpaceConversion:'none'}).then(b=>{try{b._src1035=im.currentSrc||im.src||'';}catch(_e){}r.b=b;C.pronte++;return b;}).catch(()=>{C.ko++;return null;});}
+  if(!r){r={b:null,p:null};C.m.set(im,r);C.n++;const o1035={resizeWidth:LATO1035,resizeHeight:Math.round(LATO1035*((im.naturalHeight|0)||(im.height|0)||w)/w),resizeQuality:'high',premultiplyAlpha:'none',colorSpaceConversion:'none'};
+    /* [giro 1330 · PO-1557 «apertura dell'app»] createImageBitmap su un <img> riduce la trama SUL FILO PRINCIPALE: misurato a processore x4
+       quattro compiti da ~450 ms appena compare la Home della carriera (le quattro teste che prepara233('partita') scarica entrando), 2 s
+       di tocchi in attesa. Dal file (Blob) il browser decodifica e riduce in un filo a parte: stessi parametri, stessa trama, Home libera.
+       Il file e' gia' nella cache del browser (l'<img> lo ha appena scaricato). Se il file non si legge si torna al percorso di prima.
+       Rosso window.__CPM_NO_G1330 = riduzione dall'<img>. Guardiano npm run apertura-1330. */
+    const _src1330=(typeof window!=='undefined'&&!window.__CPM_NO_G1330&&typeof fetch==='function')?(im.currentSrc||im.src||''):'';
+    const _img1330=()=>createImageBitmap(im,o1035);
+    r.p=(_src1330?fetch(_src1330,{cache:'force-cache'}).then(x=>{if(!x.ok)throw 0;return x.blob();}).then(bl=>createImageBitmap(bl,o1035)).then(b=>{C.blob1330=(C.blob1330|0)+1;return b;},_img1330):_img1330()).then(b=>{try{b._src1035=im.currentSrc||im.src||'';}catch(_e){}r.b=b;C.pronte++;return b;}).catch(()=>{C.ko++;return null;});}
   return r;}catch(_e){return null;}}
 /* la trama della testa a 1024: con la bitmap gia' pronta la usa subito, altrimenti la cambia appena arriva (needsUpdate: three ricarica
    la trama alla nuova misura e la scheda libera la vecchia) */
