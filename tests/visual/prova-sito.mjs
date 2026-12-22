@@ -88,7 +88,7 @@ async function partita(tipo) {
   await page.addInitScript(o => { if (!sessionStorage.getItem('ps1199')) { sessionStorage.setItem('ps1199', '1'); localStorage.setItem('cpm-v3', o.s); }
     window.__CPM_PRESENT = 1;/* in cpmtest il taglio del teatro e' spento: la prova vuole il percorso del telefono */
     window.__CPM_GLB = true;/* in cpmtest i corpi 3D sono spenti: il telefono li carica, e il blocco al 95% stava li' */ window.__CPM_TOD = 'night'; window.__CPM_T196ON = 1;/* in cpmtest l'attesa dei corpi (giro 196) e' spenta: sul telefono c'e', e il velo del 95% e' lei */
-    if (o.r) { window.__CPM_NO_G1200 = 1; window.__CPM_NO_G1200B = 1; } }, { s: SAVE, r: ROSSO && tipo === 'intera' });
+    if (o.r) { window.__CPM_NO_G1200 = 1; window.__CPM_NO_G1200B = 1; } if (o.f) Object.assign(window, o.f);/* CPM_FLAGS: bandiere rosse dei guardiani che usano questa prova */ }, { s: SAVE, r: ROSSO && tipo === 'intera', f: process.env.CPM_FLAGS ? JSON.parse(process.env.CPM_FLAGS) : null });
   const out = { tipo, fasi: [], veloMax: 0, velo: null, sovrapposte: null, risolto: false, fine: null };
   let veloDa = null, ultimaFase = null; const t0 = Date.now(); const epis = {};
   try {
@@ -104,8 +104,9 @@ async function partita(tipo) {
       const s = await page.evaluate(STATO).catch(() => null); if (!s) { await sleep(500); continue; }
       const t = (Date.now() - t0) / 1000;
       if (s.ph !== ultimaFase) { out.fasi.push([s.ph, +t.toFixed(0)]); ultimaFase = s.ph; }
+      if (s.veli.length && process.env.CPM_FOTO_VELO && !out.fotoVelo) { out.fotoVelo = s.veli.join(','); await page.screenshot({ path: path.join(FOTO, `${ROSSO ? 'rosso' : 'verde'}-${tipo}-velo-primo.jpg`) }).catch(() => {}); }/* foto del primo velo, per i rapporti */
       if (s.veli.length) { if (veloDa == null) veloDa = t; const d = t - veloDa; if (d > out.veloMax) { out.veloMax = +d.toFixed(1); out.velo = s.veli.join(','); }
-        if (d > VELO) { await page.screenshot({ path: path.join(FOTO, `${ROSSO ? 'rosso' : 'verde'}-${tipo}-velo.jpg`) }).catch(() => {}); out.fine = 'velo'; break; } }
+        if (d > VELO) { out.veloDiag = await page.evaluate(() => { const e = document.querySelector('[data-cpm="attesa196"],[data-cpm="attesa233"]'); const c = e && getComputedStyle(e), r = e && e.getBoundingClientRect(); return { el: e ? [c.opacity, c.zIndex, c.background.slice(0, 60), Math.round(r.width), Math.round(r.height)] : null, centro: document.elementsFromPoint(innerWidth / 2, innerHeight / 2).slice(0, 4).map(x => x.tagName + ':' + (x.getAttribute('data-cpm') || '')) }; }).catch(() => null); await page.screenshot({ path: path.join(FOTO, `${ROSSO ? 'rosso' : 'verde'}-${tipo}-velo.jpg`) }).catch(() => {}); out.fine = 'velo'; break; } }
       else veloDa = null;
       if (s.sovrapposte) for (const st of s.sovrapposte.strati) { const k = st.split(':')[0];/* un episodio per STRATO: dura finche' quello strato resta sovrapposto a qualcosa (il testo e lo strato sotto possono cambiare) */
         let e = epis[k]; if (!e || e.chiuso) e = epis[k + '@' + t.toFixed(1)] = epis[k] = { strato: k, strati: s.sovrapposte.strati, ph: s.ph, da: t, a: t, foto: false }; e.a = t;
