@@ -38,7 +38,7 @@ for (const c of CASI) {
   for (let i = 0; i < 60; i++) { const ph = await p.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()); if (ph !== 'hl_result') break; await sleep(250); }
   let bozza = null; if (process.env.CPM_BOZZA) { bozza = await p.evaluate(([gi, lbl, key]) => { try { const snap = window.__CPM_WATCH_SNAP && window.__CPM_WATCH_SNAP(); const S = (snap && (snap.samples || snap.s || snap.w)) || []; const sk = S.length ? S[S.length - 1].sk : gi; return window.__CPM_DRAFTNOTE(snap, { intent: 'dribble', act: lbl, out: key, sceneKey: sk }) + ' [sk ' + sk + ' · chiavi snap ' + Object.keys(snap || {}).join(',') + ']'; } catch (e) { return 'ERR ' + e.message; } }, [c.gi, lab(acts[k]), key]); console.log('    bozza:', JSON.stringify(bozza)); }
   const pa = await p.evaluate(() => (window.__CPM_PA457 || []).slice());
-  const rete = pa.filter(r => r.bx >= LINEA && Math.abs(r.bz) <= PALI);
+  const rete = pa.filter(r => r.bx >= LINEA && r.bx <= 49.8 && Math.abs(r.bz) <= PALI);
   const vivi = pa.filter(r => r.rt >= 0.3 && !(r.pa != null && r.pa >= 0));
   const gap = (vivi.length ? vivi : pa).map(r => Math.hypot(r.bx - r.hx, r.bz - r.hz));
   let st = 0, stMax = 0, prevRt = null; for (const r of vivi) { const g = Math.hypot(r.bx - r.hx, r.bz - r.hz); if (g > 4) { st += prevRt != null ? r.rt - prevRt : 0; stMax = Math.max(stMax, st); } else st = 0; prevRt = r.rt; }

@@ -121,7 +121,7 @@ export function metriche(run) {
     m.ric = ric ? { tipo: fArc.cr ? 'cross' : 'pass', inQuadro: ric[2], visibile: ric[3], dCaduta: +Math.hypot(ric[0] - fArc.arc[0], ric[1] - fArc.arc[1]).toFixed(1), v: ric[4], dArrivo: ricF ? +Math.hypot(ricF[0] - dopo.b[0], ricF[1] - dopo.b[2]).toFixed(1) : null, yArrivo: dopo.b[1] } : null; }
   /* esito dichiarato contro il pallone: e' mai entrato in rete (oltre la linea, fra i pali, sotto la traversa)? */
   m.pt = ult.pt || null; m.pp = ult.pp || null; m.compagniInArea = (ap.hm || []).filter(h => h[1] >= 32.1 && Math.abs(h[2]) <= 20.2).length; m.compagniInAreaQuadro = (ap.hm || []).filter(h => h[1] >= 32.1 && Math.abs(h[2]) <= 20.2 && h[3]).length;
-  m.inRete = post.some(f => f.b[0] >= GLX && Math.abs(f.b[2]) <= PALO && f.b[1] <= 2.6) ? 1 : 0;
+  m.inRete = post.some(f => f.b[0] >= GLX && f.b[0] <= 49.8 && Math.abs(f.b[2]) <= PALO && f.b[1] <= 2.6) ? 1 : 0;
   m.xMaxPalla = +Math.max(...post.map(f => f.b[0])).toFixed(1);
   m.nF = F.length; m.durScena = +(F[F.length - 1].ck).toFixed(1);
   return m;
