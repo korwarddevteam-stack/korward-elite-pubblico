@@ -14488,7 +14488,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           {(()=>{ let _T=null; try{ _T=motoreRef.current&&motoreRef.current.tabellino?motoreRef.current.tabellino():null; }catch(_e){}
             if(!_T||!_T.home||!_T.away)return null;
             const _ord=ordineTabellino280(_T,isMatchHome);const _mine=_ord.sx,_loro=_ord.dx;/* [PO-280 bis] _mine/_loro qui = colonna sinistra/destra */
-            const _nSx=(_ord.eroeSx?(isMatchHome?homeTeamObj:awayTeamObj):homeTeamObj)?.n||(_ord.eroeSx?"La tua squadra":"Casa"),_nDx=(_ord.eroeSx?(isMatchHome?awayTeamObj:homeTeamObj):awayTeamObj)?.n||(_ord.eroeSx?"Avversari":"La tua squadra");
+            const _tSx1232=(_ord.eroeSx?(isMatchHome?homeTeamObj:awayTeamObj):homeTeamObj),_tDx1232=(_ord.eroeSx?(isMatchHome?awayTeamObj:homeTeamObj):awayTeamObj);const _g1232=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1232);const _nSx=(_ord.eroeSx?(isMatchHome?homeTeamObj:awayTeamObj):homeTeamObj)?.n||(_ord.eroeSx?"La tua squadra":"Casa"),_nDx=(_ord.eroeSx?(isMatchHome?awayTeamObj:homeTeamObj):awayTeamObj)?.n||(_ord.eroeSx?"Avversari":"La tua squadra");
             const _righe=!(typeof window!=='undefined'&&window.__CPM_NO_STAT23)?righeTabellino23(_mine,_loro).map(r=>[r.et,r.pct?r.sx+"%":r.dec?r.sx.toFixed(2):r.sx,r.pct?r.dx+"%":r.dec?r.dx.toFixed(2):r.dx,r.sx||(r.n?0.001:0),r.dx||(r.n?0.001:0)]):[
               /* [7.915.0] il GOL mancava dal tabellino: la voce piu' importante della gara non c'era */
               ["Gol",_mine.gol,_loro.gol,_mine.gol,_loro.gol],
@@ -14513,9 +14513,9 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             return(<Sez210 id="post-gara" titolo="Tabellino della gara">
               <div style={(typeof window!=='undefined'&&window.__CPM_NO_POST210)?{background:TH.surface2,border:`1px solid ${TH.divider}`,borderRadius:RAD.md,padding:"8px 10px"}:{padding:"2px 2px",..._g224()?{maxWidth:560,margin:"0 auto"}:{}}}>{/* [7.999.139] dentro la card della fisarmonica niente seconda cornice · [giro 224] su PC le righe non superano 560 px: numero e voce restano vicini */}
                 <div data-cpm="tab280" data-eroe={_ord.eroeSx?"sx":"dx"} style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:_g202()?4:6,fontSize:FS.caption,fontWeight:800,color:TH.muted,letterSpacing:.5}}>
-                  <span data-cpm="tab280-sx" style={{flex:"1 1 0",textAlign:"left",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",color:_t286.sx}}>{_nSx}</span>
+                  {/* [giro 1232 · PO-1459] col testo grande del telefono (130%) a 360 px «SELEZIONE GRA…»: i nomi passano dalla scala dei nomi (intero → corto → sigla), mai tagliati. Rosso __CPM_NO_G1232 */}{_g1232()?<NomeSquadra182 as="span" cpm="tab280-sx" team={_tSx1232} fb={_nSx} style={{flex:"1 1 0",minWidth:0,textAlign:"left",color:_t286.sx}}/>:<span data-cpm="tab280-sx" style={{flex:"1 1 0",textAlign:"left",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",color:_t286.sx}}>{_nSx}</span>}
                   <span style={{flex:"0 0 auto",padding:"0 8px"}}>—</span>
-                  <span data-cpm="tab280-dx" style={{flex:"1 1 0",textAlign:"right",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",color:_t286.dx}}>{_nDx}</span>
+                  {_g1232()?<NomeSquadra182 as="span" cpm="tab280-dx" team={_tDx1232} fb={_nDx} style={{flex:"1 1 0",minWidth:0,textAlign:"right",color:_t286.dx}}/>:<span data-cpm="tab280-dx" style={{flex:"1 1 0",textAlign:"right",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",color:_t286.dx}}>{_nDx}</span>}
                 </div>
                 {_g224()&&(<div data-cpm="tab224" style={{display:"flex",flexDirection:"column",gap:2}}>{/* [giro 224] una voce per riga, a tutta larghezza */}
                   {_righe.map((r)=>{const a=+r[3]||0,b=+r[4]||0,tot=a+b||1;const qa=Math.round(100*a/tot);
