@@ -1143,6 +1143,7 @@
     "testa-1266": "node testa-1266.mjs && node testa-1266.mjs --rosso",
     "pop-1301": "node pop-1301.mjs && node pop-1301.mjs --rosso",
     "coro-1302": "node coro-1302.mjs && node coro-1302.mjs --rosso",
+    "offerta-nomi-1305": "node offerta-nomi-1305.mjs && node offerta-nomi-1305.mjs --rosso",
     "fine-1304": "node fine-1304.mjs && node fine-1304.mjs --rosso",
     "piazzati-1303": "node piazzati-1303.mjs && node piazzati-1303.mjs --rosso",
     "ferma-salto": "node ferma-salto.mjs",
