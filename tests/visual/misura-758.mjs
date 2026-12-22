@@ -12,6 +12,8 @@ const page = await b.newPage({ viewport: { width: 412, height: 915 } });
 await installCdnRoutes(page);
 const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
 if (CPU > 1) { const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); }
+/* [giro 1231] CPM_FLAGS=a,b: bandiere di pagina (es. __CPM_PROV1231 provoca lo scatto del pallone un fotogramma dopo l'apertura, __CPM_NO_G1231 il rosso) */
+await page.addInitScript((fl) => { for (const k of fl) window[k] = 1; }, (process.env.CPM_FLAGS || '').split(',').filter(Boolean));
 await page.addInitScript(([dt, no]) => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_REC = true; window.__CPM_SC758 = []; window.__CPM_BJMIN = 2; if (dt) window.__CPM_DTREAL = 1; if (no) window.__CPM_NO_G758 = 1; try { localStorage.setItem('cpm-devtools', '1'); localStorage.setItem('cpm-match-speed', '2'); } catch (e) {} }, [DT, NO]);
 let righe = [], partita = 1, attese = [];
 const raccogli = async () => { try { const r = await page.evaluate(() => ({ a: (window.__CPM_SC758 || []).splice(0), b: (window.__CPM_P758 || []).splice(0) })); righe = righe.concat(r.a.map(x => ({ ...x, p: partita }))); attese = attese.concat(r.b); } catch (e) {} };

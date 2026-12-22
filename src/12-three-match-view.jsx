@@ -6822,7 +6822,26 @@ function ThreeMatchView(props){
       if(ball){sr.current._f103x=ball.position.x;sr.current._f103y=ball.position.y;sr.current._f103z=ball.position.z;sr.current._g103p=sr.current._g103n;sr.current._g103n=false;}/* [giro 103] pallone a inizio fotogramma (la colla di conduzione limita lo scatto al passaggio volo→conduzione) */
       if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST||_SIT_TEST))sr.current._bj0={x:ball.position.x,z:ball.position.z,src:null,srcs:[],aT0:+(+ballArcT).toFixed(3)/* [giro 77] tempo dell'arco a inizio fotogramma (testimone) */};else sr.current._bj0=null;
       if(P.hlSitKey!=null&&P.hlSitKey>=0&&sr.current._lastBallKey!==P.hlSitKey){sr.current._lastBallKey=P.hlSitKey;sr.current._ballSnap=true;}
-      if(sr.current._ballSnap&&isHL){sr.current._ballSnap=false;
+      /* [giro 1231 PO-1458 «salto di scena: il pallone si piazza prima del nero»] Lo scatto di scena del pallone partiva nel primo
+         fotogramma in cui era armato. Misurato (misura-758, partite vere, corpi accesi, CPU 3x): di norma cade nel fotogramma
+         d'apertura (immagine nuova, taglio netto) o dopo il ri-taglio del giro 758 (nero pieno); 1 scena su 12 lo trovava armato un
+         fotogramma DOPO l'apertura, con lo stacco di 300 ms appena chiesto ancora in salita (43 ms, opacita' 0): il pallone saltava di
+         12,7 u sotto gli occhi. Ora, in lettura e fuori dal banco nudo, uno scatto oltre 2 u con lo stacco in salita (animazione non
+         ancora partita o sotto il 18% della durata, stessa finestra del giro 758) aspetta il nero pieno; tetto 600 ms dall'inizio
+         dell'attesa. Rosso __CPM_NO_G1231 = scatto subito. */
+      let _tien1231=false;
+      /* PROVOCAZIONE solo sonda (__CPM_PROV1231, sotto cpmtest): lo scatto armato al cambio di chiave salta il primo fotogramma, come nel caso misurato */
+      if(sr.current._ballSnap&&isHL&&typeof window!=='undefined'&&window.__CPM_PROV1231&&(_CPM_TEST||_SIT_TEST)&&sr.current._p1231!==P.hlSitKey){sr.current._p1231=P.hlSitKey;_tien1231=true;}
+      if(!_tien1231&&sr.current._ballSnap&&isHL&&/^hl_(intro|move|choose)$/.test(P.matchPhase||'')&&(!_CPM_TEST||(typeof window!=='undefined'&&window.__CPM_PRESENT===1))&&!(typeof window!=='undefined'&&window.__CPM_NO_G1231)){
+        try{const _d31=Math.hypot(G2X(P.ballX==null?50:P.ballX)-ball.position.x,G2Z(P.ballY==null?50:P.ballY)-ball.position.z);
+          if(_d31>2){const e=document.querySelector('[data-cut758]');const A=e&&e.getAnimations?e.getAnimations():null;const a=A&&A[0];
+            if(a){const dd=+(a.effect&&a.effect.getTiming().duration)||(_CUT471.dur||0),ag=a.currentTime==null?-1:+a.currentTime;
+              if(dd>0&&ag<0.18*dd){const _n31=performance.now();const H=sr.current._h1231;
+                if(!H||H.k!==P.hlSitKey){sr.current._h1231={k:P.hlSitKey,t0:_n31};_tien1231=true;}
+                else if(_n31-H.t0<600)_tien1231=true;}}}
+          if(_tien1231&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){const W=(window.__CPM_W1231=window.__CPM_W1231||[]);if(W.length<400)W.push({k:P.hlSitKey,d:+_d31.toFixed(2),t:Math.round(performance.now())});}
+        }catch(_e){}}
+      if(sr.current._ballSnap&&isHL&&!_tien1231){sr.current._ballSnap=false;
         ballArcActive=false;hlPostArcT=-1;hlPostArcType=null;sr.current._netOk535=false;/* [7.530.0] scena nuova = certificato-rete azzerato *//* [7.227.0 #45] un arco/post-arco ancora vivo QUI è della scena PRECEDENTE (lo snap si arma solo al cambio di chiave-scena): il wizard salta hl_intro — dove il 7.42.1 annullava gli archi — e il volo residuo bloccava lo snap e attraversava la scena nuova (misurato: frame d'apertura a y 3.3 in volo) */
         sr.current._preStrike=true;/* [7.220.0] nuova scena: il colpo deve ancora arrivare */
         const _sy=aerialContactY(P,isHL,isResult,true);
