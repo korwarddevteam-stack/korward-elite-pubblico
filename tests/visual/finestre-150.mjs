@@ -55,6 +55,11 @@ function MISURA(sel) {
   if (!strato) return null;
   /* pannello: il figlio diretto (o nipote) con lo sfondo opaco piu' grande, non a schermo intero */
   const cand = [...strato.querySelectorAll('*')].filter(e => { if (!vis(e)) return false; const r = e.getBoundingClientRect(); if (r.width >= W - 2 && r.height >= H - 2) return false; if (r.width < 200 || r.height < 80) return false; const bg = getComputedStyle(e).backgroundColor; const m = /rgba?\(([^)]+)\)/.exec(bg); if (!m) return false; const p = m[1].split(',').map(Number); return p.length < 4 || p[3] > 0.85; });
+  /* [giro 1306 · PO-1533] su PC la scena 3D della sala stampa (intervista1187) e il suo riquadro sono piu' grandi della finestra delle
+     risposte: il «pannello» diventava la scena e la striscia a destra cadeva sulla finestra vera (riduzione negativa, rosso anche su main).
+     Il pannello non e' mai la scena ne' un riquadro che la contiene. Rosso del guardiano: F150_NO_G1306=1 (scelta di prima). */
+  const scEl0 = strato.querySelector('[data-cpm-scena]');
+  if (scEl0 && !window.__F150_NO_G1306) { const fuori = cand.filter(e => !e.contains(scEl0) && !scEl0.contains(e)); if (fuori.length) cand.splice(0, cand.length, ...fuori); }
   cand.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return rb.width * rb.height - ra.width * ra.height; });
   const pan = cand[0]; if (!pan) return { strato: true, pannello: null };
   const r = pan.getBoundingClientRect();
@@ -87,6 +92,7 @@ for (const braccio of BRACCI) {
       const fin = FINESTRE[wk]; const motivo = []; const errs = [];
       const ctx = await b.newContext(opt); const page = await ctx.newPage(); await installCdnRoutes(page);
       page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
+      if (process.env.F150_NO_G1306) await page.addInitScript(() => { window.__F150_NO_G1306 = 1; });
       await page.addInitScript(INIT, { seme: 4242, tema: 'chiaro', rossi: rosso ? ['__CPM_NO_G150'] : [], save: SAVE });
       await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
       await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
