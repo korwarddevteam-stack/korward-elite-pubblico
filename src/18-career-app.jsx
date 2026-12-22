@@ -13056,12 +13056,35 @@ const getThisWeekMatchday=()=>{
               :role==='rotazione'?`Prossimo gradino — Titolare: OVR ≥78 (ora ${player.ovr||60}) · fiducia del mister ≥72 (ora ${player.coachTrust||60}) · voto medio ≥6,8 nelle ultime 5 (ora ${String(_avg5).replace(".",",")})`
               :role==='riserva'?`Prossimo gradino — Rotazione: OVR ≥68 (ora ${player.ovr||60}) · fiducia del mister ≥55 (ora ${player.coachTrust||60}) · voto medio ≥6,2 nelle ultime 5 (ora ${String(_avg5).replace(".",",")})`
               :"Prossimo gradino: firma il primo contratto da professionista";
+            /* [giro 1259 · PO-1486] IL PROSSIMO GRADINO COME LISTA DI CONTROLLO: una riga per requisito (soglia · valore di oggi · fatto o no)
+               e il conto «4 di 6». Era una frase sola con sei parentesi «(ora …)»: da leggere tre volte per capire cosa manca. Stesse soglie
+               di calcSquadRole e di _capElig (gradinoLeader155). Rosso __CPM_NO_G1259 = la frase di prima. */
+            const _req1259=(typeof window!=="undefined"&&window.__CPM_NO_G1259)?null:(()=>{const o=player.ovr||60,t=player.coachTrust||60,v=String(_avg5).replace(".",",");
+              if(role==='titolare'){const a=player.age||18,m=player.totalMatches||0,cp=((player.club&&(player.club.prestige||player.club.p))||65)-2,po=Math.round(player.popularity||20);
+                return{a:"Leader",nota:"Con tutti e sei la fascia arriva in una delle settimane successive, non subito.",notaOk:"Ci sei: la fascia può arrivare in una qualunque delle prossime settimane.",
+                  r:[{l:"Età 27 anni o più",ora:a+" anni",ok:a>=27},{l:"130 presenze o più",ora:String(m),ok:m>=130},{l:"Fiducia del mister 90 o più",ora:String(t),ok:t>=90},{l:"OVR 80 o più",ora:String(o),ok:o>=80},{l:"OVR non sotto il livello della squadra ("+cp+")",ora:String(o),ok:o>=cp},{l:"Popolarità 58 o più",ora:String(po),ok:po>=58}]};}
+              if(role==='rotazione')return{a:"Titolare",r:[{l:"OVR 78 o più",ora:String(o),ok:o>=78},{l:"Fiducia del mister 72 o più",ora:String(t),ok:t>=72},{l:"Voto medio 6,8 o più nelle ultime 5",ora:v,ok:_avg5>=6.8}]};
+              if(role==='riserva')return{a:"Rotazione",r:[{l:"OVR 68 o più",ora:String(o),ok:o>=68},{l:"Fiducia del mister 55 o più",ora:String(t),ok:t>=55},{l:"Voto medio 6,2 o più nelle ultime 5",ora:v,ok:_avg5>=6.2}]};
+              return null;})();
             return <div style={{marginTop:6}}>
               <div style={{display:"inline-flex",alignItems:"center",gap:5,padding:"4px 10px",borderRadius:RAD.xl,background:roleColors[role]+"22",border:`1px solid ${roleColors[role]}66`}}>
                 <div style={{width:7,height:7,borderRadius:"50%",background:roleColors[role]}}/>
                 <span style={{fontSize:FS.caption,fontWeight:700,color:roleColors[role]}}>{roleLabels[role]}</span>
               </div>
-              {_next39&&<div className="cpm-leggi289" style={{fontSize:FS.caption,color:TH.muted,marginTop:4,lineHeight:1.5}}>{_next39}</div>}
+              {_next39&&!_req1259&&<div className="cpm-leggi289" style={{fontSize:FS.caption,color:TH.muted,marginTop:4,lineHeight:1.5}}>{_next39}</div>}
+              {_req1259&&(()=>{const _n=_req1259.r.filter(x=>x.ok).length,_t=_req1259.r.length;
+                return(<div data-cpm="gradino1259" data-ok={_n} data-tot={_t} style={{marginTop:SP.sm,padding:SP.md,background:TH.surface2,border:"1px solid "+TH.cardBorder,borderRadius:RAD.md}}>
+                  <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:SP.sm,marginBottom:SP.xs}}>
+                    <span style={{...fsTV(FS.body,FW.bold),color:TH.text}}>Prossimo gradino · {_req1259.a}</span>
+                    <span className="cpm-num" style={{flexShrink:0,...fsTV(FS.caption,FW.bold),color:_n===_t?TH.txGreen:TH.muted}}>{_n} di {_t}</span>
+                  </div>
+                  <div role="list">{_req1259.r.map((x,i)=>(<div key={i} role="listitem" data-cpm="gradino1259-req" data-okr={x.ok?1:0} style={{display:"flex",alignItems:"center",gap:SP.sm,padding:"6px 0",borderTop:i?"1px solid "+TH.cardBorder:"none"}}>
+                    <span aria-label={x.ok?"fatto":"da fare"} style={{width:20,height:20,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.pill,background:x.ok?TH.winBg:"transparent",border:"1px solid "+(x.ok?TH.bdGreen:TH.cardBorder),color:x.ok?TH.txGreen:TH.muted,fontSize:FS.caption,fontWeight:FW.bold}}>{x.ok?"✓":""}</span>
+                    <span style={{flex:"1 1 0",minWidth:0,fontSize:FS.caption,color:x.ok?TH.muted:TH.text,lineHeight:1.35}}>{x.l}</span>
+                    <span className="cpm-num" style={{flexShrink:0,fontSize:FS.caption,fontWeight:FW.bold,color:x.ok?TH.txGreen:TH.text}}>{x.ora}</span>
+                  </div>))}</div>
+                  {_req1259.nota&&<div style={{marginTop:SP.xs,fontSize:FS.caption,color:TH.muted,lineHeight:1.4}}>{_n===_t?_req1259.notaOk:_req1259.nota}</div>}
+                </div>);})()}
             </div>;
           })()}
           {/* Sprint 25C — Capitano badge */}
