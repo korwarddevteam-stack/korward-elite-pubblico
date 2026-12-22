@@ -6,7 +6,7 @@
    · IN PIEDI: ogni tratto alto >= 0,45 e spesso <= 0,05 in z (un piano verticale, non steso);
    · POGGIA: ogni 0,25 u lungo il tratto c'e' un cartellone dello stesso lato col bordo alto entro 0,10 dal piede del tratto;
    · VARCO: sul lato panchine nessun tratto entra in |x - bocca| < 4,77 (giro 245);
-   · PRESENTE: lato fronte >= 80 u di pannello, lato panchine >= 60 u.
+   · PRESENTE (giro 1215): su ogni lato il nastro sta sopra almeno il 97 % dei cartelloni fuori dal varco, e almeno 30 u (prima: fronte >= 80 u, panchine >= 60 u).
    VERDE: tutto vero in ogni stadio. «Non giudicato» (ingresso non visto · scena non catturata · bocca non dichiarata · nessun
    cartellone) = ROSSO.
    ROSSO (CPM_PROVA_ROSSO=1 → window.__CPM_NO_G835 = nastro steso del giro 285): il guardiano DEVE vedere in OGNI stadio un tratto
@@ -34,7 +34,12 @@ const giudica = m => { const g = []; const lati = { panchine: -1, fronte: 1 };
       if (h < 0.45 || sp > 0.05) g.push(`${lato}: tratto non in piedi x ${d.x[0]}..${d.x[1]} · alto ${h.toFixed(2)} · spesso ${sp.toFixed(2)} · y ${d.y[0]}..${d.y[1]}`);
       else { let sosp = 0; for (let x = d.x[0] + 0.05; x < d.x[1]; x += 0.25) if (!K.some(c => c.x[0] <= x && c.x[1] >= x && Math.abs(c.y[1] - d.y[0]) <= 0.1)) sosp++; if (sosp) g.push(`${lato}: tratto x ${d.x[0]}..${d.x[1]} sospeso in ${sosp} punti (nessun cartellone sotto)`); }
       if (sd < 0 && d.x[1] > m.tun.x - 4.77 + 0.01 && d.x[0] < m.tun.x + 4.77 - 0.01) g.push(`panchine: tratto x ${d.x[0]}..${d.x[1]} dentro il varco del tunnel (bocca x ${m.tun.x} ± 4,77)`); }
-    if (L < (sd < 0 ? 60 : 80)) g.push(`${lato}: solo ${L.toFixed(1)} u di pannello`); }
+    if (process.env.CPM_NO1215) { if (L < (sd < 0 ? 60 : 80)) g.push(`${lato}: solo ${L.toFixed(1)} u di pannello`); }
+    else { /* [giro 1215] il nastro si costruisce sopra i cartelloni veri: dal pezzo 18 di hl2112 il lato panchine non ha cartellone davanti alle due
+         panchine (|x| < 20,6), e i 60 u fissi non erano piu' raggiungibili (47,5). Si giudica la COPERTURA: ogni 0,25 u di cartellone del lato, fuori dal
+         varco del tunnel, deve avere il nastro sopra (>= 97 %), e il lato ne deve avere almeno 30 u. CPM_NO1215=1 = la soglia fissa di prima. */
+      let tot = 0, cop = 0; for (let x = -50; x <= 50; x += 0.25) { if (sd < 0 && Math.abs(x - m.tun.x) < 4.77) continue; if (!K.some(c => c.x[0] <= x && c.x[1] >= x)) continue; tot++; if (P.some(d => d.x[0] <= x + 0.01 && d.x[1] >= x - 0.01)) cop++; }
+      const q = tot ? cop / tot : 0; if (q < 0.97 || L < 30) g.push(`${lato}: nastro sopra ${(100 * q).toFixed(1)} % dei cartelloni (${L.toFixed(1)} u di pannello)`); } }
   return g; };
 async function stadio(nome) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, serviceWorkers: 'block' }); await installCdnRoutes(ctx); const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
