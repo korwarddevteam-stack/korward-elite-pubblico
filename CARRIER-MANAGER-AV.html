@@ -4290,7 +4290,7 @@ S("😱 Il portiere lascia sfuggire la palla! Approfitta.",["area"],{x:[84,98],y
   A("🦵 Prima intenzione subito!","tiro",16,"goal","miss_easy",8),A("🎯 Tocco preciso per il gol","tecnica",12,"goal","miss",10),A("🌀 Dribbla il portiere e segna","dribbling",8,"goal","miss",14)],false,-1,"","off",null,{pressure:"medium",support:0,nearby_def:1,lanes:[]}),
 
 /* SET PIECES — VARIAZIONI */
-S("🏳️ Corner sul primo palo!",["area","bordo"],{x:[76,96],y:[75,90]},{x:[78,88],y:[76,88]},[
+S("🏳️ Corner sul primo palo!",["area","bordo"],...((typeof window!=="undefined"&&window.__CPM_NO_G1273)?[{x:[76,96],y:[75,90]},{x:[78,88],y:[76,88]}]:[{x:[84,96],y:[52,66]},{x:[89,93],y:[55,61]}]),[/* [giro 1273 PO-1500, rosso __CPM_NO_G1273] «Corner sul primo palo»: l'eroe nasceva a (88,88), FUORI dall'area disegnata (|y-50|<=29,65), vicino alla linea laterale a un passo dalla bandierina, e «Stacco sul primo palo»/«Tiro di prima all'angolino» partivano da li'. Ora l'eroe aspetta il pallone davanti al primo palo (x 89-93, y 55-61: il palo e' a |y-50|~5). */
   A("🦵 Tiro di prima all'angolino","tiro",4,"goal","miss",16),A("🔄 Appoggio di prima verso il compagno","tecnica",-2,"assist","intercept",12),A("✈️ Stacco sul primo palo","fisico",5,"goal","miss",14)],false,-1,"","off",null,{pressure:"high",support:3,nearby_def:3,lanes:["central_run"]}),
 S("⚡ Corner basso teso — devia!",["area"],{x:[78,96],y:[25,75]},{x:[80,90],y:[30,70]},[
   A("🦵 Deviazione rasoterra","tecnica",6,"goal","miss",14),A("💥 Prima intenzione potente","tiro",4,"goal","miss",13),A("🤝 Sponda per il compagno","passaggio",5,"assist","intercept",8)],false,-1,"","off",null,{pressure:"high",support:2,nearby_def:3,lanes:[]}),
