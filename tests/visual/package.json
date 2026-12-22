@@ -1396,7 +1396,8 @@
     "studio-392": "node studio-392.mjs && (CPM_ROSSO=1 node studio-392.mjs; test $? -ne 0)",
     "dita-sf5": "node dita-sf5.mjs",
     "pavimento-sf7": "node pavimento-sf7.mjs",
-    "palleggio-sf8": "node palleggio-sf8.mjs"
+    "palleggio-sf8": "node palleggio-sf8.mjs",
+    "gesto-1224": "node gesti-sguardi-992.mjs && CPM_SOLO=ufficio CPM_ROSSO1224=1 node gesti-sguardi-992.mjs | grep 'UFFICIO GESTO' | grep '❌'"
   },
   "dependencies": {
     "playwright": "^1.48.0",
