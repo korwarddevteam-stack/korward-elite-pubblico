@@ -33,7 +33,7 @@ async function giro(rosso) {
   const o = { braccio: rosso ? 'rosso' : 'verde', err: [] };
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, hasTouch: true }); const page = await ctx.newPage();
   await installCdnRoutes(page); page.on('pageerror', e => o.err.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = true; window.__CPM_FESTA387 = 1; if (rosso) window.__CPM_NO_G387 = 1;
+  await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = true; window.__CPM_FESTA387 = 1; window.__CPM_PASSO854 = 0.05; /* [giro 1310] orologio di scena a passo fisso: sul runner lento un fotogramma di 1-2 s saltava un momento intero (misurato: [0,1,3,4] e [0,1,2,4] in due prove di fila) */ if (rosso) window.__CPM_NO_G387 = 1;
     localStorage.setItem('cpm-intro-seen', '1'); localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: s })); }, { s: BASE, rosso });
   for (let t = 0; t < 3; t++) { try { await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); break; } catch (e) { if (t === 2) throw e; } }
@@ -58,7 +58,7 @@ async function giro(rosso) {
   if (sa) {
     await page.waitForFunction(() => window.__CPM_G854 && (window.__CPM_G854.pronta || window.__CPM_G854.errore), null, { timeout: 90000 }).catch(() => {});
     o.testata = await page.evaluate(() => { const d = document.querySelector('[data-festa882="1"]'); const t = d && d.querySelector('div[style*="uppercase"]'); return t ? t.textContent : ''; });
-    o.beat = []; o.righe = {}; o.campioni = 0; o.salta = 0; const foto = {}; const t0 = Date.now();
+    o.beat = []; o.righe = {}; o.seq = []; o.campioni = 0; o.salta = 0; const foto = {}; const t0 = Date.now();
     while (Date.now() - t0 < 90000) {
       const c = await page.evaluate(() => { const G = window.__CPM_G854 || {}, f = document.querySelector('[data-cpm="frase882"]'), b = document.querySelector('[data-cpm="salta854"]');
         let sv = false; if (b) { const r = b.getBoundingClientRect(); sv = r.height >= 44 && r.top >= 0 && r.bottom <= innerHeight; }
@@ -67,7 +67,7 @@ async function giro(rosso) {
       if (c.beats) o.beats = c.beats; Object.assign(o, { scenaTipo: c.scena, corpi: c.corpi, var: c.var, spalle: c.spalle, piedi: c.piedi, fotoG: c.foto, musica: c.a, polaroid: o.polaroid || c.polG });
       if (c.fine || !c.viva) { o.fine = c.fine; o.fineS = c.fineS; break; }
       o.campioni++; if (c.salta) o.salta++;
-      if (c.b != null && o.beat[o.beat.length - 1] !== c.b) o.beat.push(c.b); if (c.b != null && c.riga && !o.righe[c.b]) o.righe[c.b] = c.riga;
+      if (c.b != null && o.beat[o.beat.length - 1] !== c.b) o.beat.push(c.b); if (c.riga && o.seq[o.seq.length - 1] !== c.riga) o.seq.push(c.riga); /* [giro 1310] la riga la disegna React dopo il momento: si legge l'ORDINE delle righe, non l'accoppiata col contatore */
       if (FOTO && !rosso) for (const [k, ok] of [['1-musica', c.b === 0 && c.s > 1.0], ['2-cerchio-salto', c.b === 1 && c.s > 4.4], ['3-mister', c.b === 2 && c.s > 6.7], ['4-foto', c.b === 3 && c.polG && c.s > 8.25]])
         if (ok && !foto[k]) { foto[k] = 1; await page.screenshot({ path: DIR + `387-dopo-${k}.jpg`, type: 'jpeg', quality: 82 }); }
       await sleep(120);
@@ -90,7 +90,8 @@ function giudica(o) {
   const b = o.braccio, v = o.var || {}, R = o.righe || {}, bt = (o.beat || []).join('');
   add(b, '1 SCENA', !!o.scena && /Campioni di/.test(o.testata || '') && !/\d-\d/.test(o.testata || ''), `tasto ${o.tasto} · scena ${o.scena} · testata «${o.testata || ''}»`);
   add(b, '2 CERCHIO', o.scenaTipo === 'cerchio' && o.corpi >= 7 && v.salto >= 0.06 && v.dMin >= 0.5 && v.deriva < 0.05, `scena ${o.scenaTipo} · corpi ${o.corpi} · salto ${v.salto} · dMin ${v.dMin} · deriva ${v.deriva}`);
-  add(b, '3 RIGHE', /Campioni di .*Musica/.test(R[0] || '') && /in cerchio intorno a te/.test(R[1] || '') && /ride/.test(R[2] || ''), JSON.stringify(R).slice(0, 260));
+  const Q = o.seq || []; const iM = Q.findIndex(x => /Campioni di .*Musica/.test(x)), iC = Q.findIndex(x => /in cerchio intorno a te/.test(x)), iR = Q.findIndex(x => /ride/.test(x));
+  add(b, '3 RIGHE', iM >= 0 && iC > iM && iR > iC, JSON.stringify(Q).slice(0, 300));
   add(b, '4 MOMENTI', JSON.stringify(o.beats) === '[0,1,2,3,4]' && o.fine && o.fine.come === 'fine' && o.fineS >= 7 && o.fineS <= 12 && o.campioni > 0 && o.salta === o.campioni, `momenti ${JSON.stringify(o.beats)} (campionati ${bt}) · fine ${o.fine && o.fine.come} a ${o.fineS} s di scena · salta ${o.salta}/${o.campioni}`);
   add(b, '5 TERRA', o.spalle > 0 && !!o.piedi && o.piedi.n === 0, `spalle ${JSON.stringify(o.spalle)} · piedi ${JSON.stringify(o.piedi)}`);
   add(b, '6 MUSICA', (o.musica | 0) >= 1, `richieste ${o.musica}`);
