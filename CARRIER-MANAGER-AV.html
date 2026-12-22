@@ -21959,6 +21959,25 @@ function ThreeMatchView(props){
     // numerazione deterministica: GK=1, gli altri progressivi per squadra (l'eroe usa il suo numero reale)
     let _hN=2,_aN=2;const _heroN=heroNum||10;
     // 21 giocatori (home + away) dal prop allPlayers
+    /* [giro 1341 · PO-1568, coordinatore 22/12 «la stessa caccia ai lampeggi dentro la partita 3D, con profondita' a 16 bit»] la camera della partita
+       ha il piano vicino a 10 cm e guarda tribune a 40-70 m: con una profondita' a 16 bit a 60 m un passo vale mezzo metro, e sedili, cartelloni,
+       maxischermo, sciarpate e copertura vincevano a caso sulla faccia giusta (misurato: stessa inquadratura a 24 e a 16 bit, 10.900 pixel diversi su
+       5 camere, 3.600 dopo). Negli highlight il piano vicino si allontana fino a 50 cm, mai oltre il 40% della distanza dalla cosa piu' vicina alla camera
+       (i 22, l'arbitro, il pallone, le porte, il prato, i cartelloni di bordo): niente si taglia, e la precisione lontana cresce di 5 volte.
+       Fuori dagli highlight (ingresso, cerimonie) resta 10 cm. Rosso __CPM_NO_G1341C */
+    const _NEAR0_1341=0.1,_PORTE1341=[-1,1];
+    const _near1341=()=>{const ph=propsRef.current&&propsRef.current.matchPhase;let nn=_NEAR0_1341;
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G1341C)&&typeof ph==='string'&&ph.indexOf('hl_')===0&&Math.abs(camera.position.z)<35&&Math.abs(camera.position.x)<50){const cp=camera.position;/* camera fra le tribune: resta 10 cm */let d=Math.max(0,cp.y);
+        const corpo=(x,z,r)=>{const q=Math.max(0,Math.hypot(x-cp.x,z-cp.z)-r),dy=Math.max(0,cp.y-2.1);const v=Math.hypot(q,dy);if(v<d)d=v;};
+        for(const m of players){if(m&&m.position)corpo(m.position.x,m.position.z,0.8);}
+        if(typeof refMesh!=='undefined'&&refMesh)corpo(refMesh.position.x,refMesh.position.z,0.8);
+        if(ball){const v=cp.distanceTo(ball.position)-0.3;if(v<d)d=v;}
+        for(const sx of _PORTE1341){const qx=Math.max(0,Math.abs(cp.x-sx*50)-2.4),qy=Math.max(0,cp.y-2.7),qz=Math.max(0,Math.abs(cp.z)-4);const v=Math.hypot(qx,qy,qz);if(v<d)d=v;}
+        const bx=Math.abs(Math.abs(cp.x)-50.5),bz=Math.abs(Math.abs(cp.z)-35.2),by=Math.max(0,cp.y-2.2);const vb=Math.hypot(Math.min(bx,bz),by);if(vb<d)d=vb;/* cartelloni di bordo */
+        nn=Math.min(0.5,Math.max(_NEAR0_1341,d*0.4));if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_NEAR1341X)nn=+window.__CPM_NEAR1341X;/* solo collaudo: il braccio rosso del guardiano dei tagli */}
+      try{if(typeof window!=='undefined')window.__CPM_NEAR1341=nn;}catch(_e){}
+      if(Math.abs(nn-camera.near)>0.01){camera.near=nn;camera.updateProjectionMatrix();}};
+    try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_NEAR1341F=_near1341;}catch(_e){}
     const players=[];let awayGkMesh=null; // CIN-2: ref portiere avversario per animazione tuffo
     (allPlayers||[]).forEach((pl,i)=>{
       const isHome=pl.team==='home';
@@ -38034,7 +38053,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       }catch(_e548){}}
       sr.current._sc548r=null;
       if(sr.current._cut204!=null&&now-sr.current._cut204<300)renderer.clear();/* [giro 204] lo stacco della premiazione: 0,3 s di nero (il colore di sfondo e' quasi nero) */
-      else if(!(typeof window!=='undefined'&&window.__CPM_ATT196===true&&!window.__CPM_NO_G196)&&!_sotto1237()){if(sr.current._noDis219)sr.current._noDis219=0;else if(!_pend219()){try{_segni866();}catch(_e866){}renderer.render(scene,camera);_vp469.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_vpOk469=true;/* [giro 469] la camera DISEGNATA, per il ritmo del mixer */}/* [giro 219] un tocco in coda passa prima del disegno */}/* [giro 196 PO-449] durante l'attesa dei corpi non si disegna: nessun fotogramma con corpi di riserva o in T-pose, nemmeno prima che la schermata opaca arrivi a schermo */
+      else if(!(typeof window!=='undefined'&&window.__CPM_ATT196===true&&!window.__CPM_NO_G196)&&!_sotto1237()){if(sr.current._noDis219)sr.current._noDis219=0;else if(!_pend219()){try{_segni866();}catch(_e866){}try{_near1341();}catch(_e1341){}renderer.render(scene,camera);_vp469.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_vpOk469=true;/* [giro 469] la camera DISEGNATA, per il ritmo del mixer */}/* [giro 219] un tocco in coda passa prima del disegno */}/* [giro 196 PO-449] durante l'attesa dei corpi non si disegna: nessun fotogramma con corpi di riserva o in T-pose, nemmeno prima che la schermata opaca arrivi a schermo */
       /* [giro 710 PO-922, solo sonde: window.__CPM_REC710] TESTIMONE DELLA PARATA SUL TIRO DEL COMPAGNO. Sul fotogramma DISEGNATO (dopo
          il render, prima di togliere la scossa) annota, dall'istante in cui parte il tiro del compagno (post-arco assist_shot) fino a 8 s di parete (il banco gira a pochi fotogrammi al secondo)
          dopo: tempo di scena, tipo e avanzamento del post-arco, gesto del portiere avversario e suo tempo, distanza pallone-portiere,

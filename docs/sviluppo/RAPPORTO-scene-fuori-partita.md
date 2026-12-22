@@ -58,3 +58,34 @@ Foto prima e dopo, a 412 px, in project-files `giri/scene-fuori-partita/`.
 - **Guardiano** `npm run lampeggi-1340`: verde 0 coppie, rosso `__CPM_NO_G1340` con 23 coppie. `lampeggi-1241` ora conta 21 scene, tutte a 0 (343 s).
 - **Altri verdi:** test:logic 81/81, intro-292, intro-118 e intro-spalle-428.
 - Foto: `giri/scene-fuori-partita/giro1340-intro-prato-prima-dopo-412.png`. Sopra prima, sotto dopo, con profondità da telefono.
+
+## Giro 1341 · PO-1568 — lampeggi dentro la partita 3D, profondità a 16 bit
+
+**Misura.** Stessa inquadratura disegnata due volte: profondità vera (24 bit) e profondità da telefono a 16 bit (piano vicino / 256). Un pixel che cambia è una faccia sbagliata che vince, e con la camera in moto è un lampeggio. Sei camere fisse in ogni stadio, corpi accesi.
+- A 24 bit non c'è niente da correggere: con la camera ferma spostata di 1 mm cambiano 150-280 pixel, ed è l'aliasing dei bordi sottili, uguale nei due bracci.
+- A 16 bit, di notte, i pixel sbagliati erano: quattro tribune 22.503 · ferro di cavallo 17.728 · arco 16.619 · collina 22.187 · borgo 12.460 · catino 22.943 · mattoni 26.093 · arena 20.001. Di giorno (arco) 42.441, con la pioggia (arco) 20.515. Sbagliano tetto e copertura, scale, maxischermo, sedili, cartelloni e sciarpate.
+
+**Causa.** La camera della partita ha il piano vicino a 10 cm e guarda tribune a 40-70 m: a 16 bit, a 60 m, un passo di profondità vale circa mezzo metro.
+
+**Correzione** (`_near1341`, src/12, prima del disegno). Negli highlight il piano vicino si allontana fino a 50 cm. Non supera mai il 40% della distanza dalla cosa più vicina alla camera: i 22 giocatori, l'arbitro, il pallone, le porte, il prato e i cartelloni di bordo. Con la camera fuori dal rettangolo del campo, o fuori dagli highlight (ingresso, cerimonie), resta a 10 cm.
+- Dopo, di notte: 11.712 · 7.669 · 9.080 · 13.021 · 3.368 · 8.066 · 9.670 · 11.224, cioè tra −44% e −73%.
+- Di giorno 17.896 (−58%), con la pioggia 6.170 (−70%).
+- Foto: `giro1341-partita-16bit-prima-dopo-412.png`.
+
+**Provato e tolto.**
+- polygonOffset sulle facce dello stadio sullo stesso piano (il rimedio del 1241): azzerava le coppie del censimento, ma a 16 bit faceva sparire le righe del campo sotto le strisce del prato e copriva file di sedili.
+- Strati del prato spinti indietro e sciarpate tirate avanti: nessun effetto misurabile una volta allontanato il piano vicino.
+
+**Guardiano** `npm run lampeggi-1341` (~5 min). Ha due controlli, ognuno con il suo braccio rosso.
+1. `near-1341.mjs`: 24 scene vere, 144 pose della regia. Ogni posa è disegnata col piano del gioco e con 10 cm; conta i pixel diversi quando un oggetto sta più vicino del piano. Risultato: 0 tagliati, piano allontanato in 136 pose su 144. Il braccio rosso (`__CPM_NEAR1341X=3`) taglia.
+2. `zfight-partita-1341.mjs CPM_DIFF=1`: ferro e arco sotto il tetto di 12.000 pixel. Il rosso è `__CPM_NO_G1341C`: 17.710 e 16.572.
+
+**Altre verifiche.**
+- Fotogrammi al secondo: nessun calo (rosso 11 e 10,5, verde 10 e 14, nel rumore del banco).
+- Verdi: test:logic 81/81, partita-vera 2/2.
+
+**Sonde.**
+- `zfight-partita-1341.mjs`: censimento analitico, `CPM_DIFF`, `CPM_CHI` (chi sbaglia), `CPM_JIT`, `CPM_TOD`/`CPM_WFX`, tipi di stadio.
+- `lib/zfight-1341.mjs`: analisi condivisa con `zfight-1241`.
+
+**Resta.** A 16 bit restano 3.400-13.000 pixel sbagliati per stadio: sciarpate appoggiate ai gradoni, facce delle tribune lontane, folla. Toglierli tutti vorrebbe una profondità logaritmica, che costa sui telefoni. Non posso confermare quanti telefoni veri abbiano la profondità a 16 bit: i recenti di solito hanno 24 bit.
