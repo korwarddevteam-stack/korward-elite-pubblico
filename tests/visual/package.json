@@ -825,6 +825,7 @@
     "collo-1197": "node collo-1197.mjs",
     "prova-sito": "node prova-sito.mjs",
     "prova-sito:rosso": "CPM_PROVA_ROSSO=1 node prova-sito.mjs",
+    "caricamento-1201": "CPM_PARTITE=intera node prova-sito.mjs && ! CPM_SITO_DIR=dist-web CPM_PARTITE=intera CPM_FLAGS='{\"__CPM_NO_G1201\":1}' node prova-sito.mjs",
     "braccio-908": "node braccio-908.mjs",
     "serata-314": "node serata-314.mjs",
     "ex-club-1017": "node ex-club-1017.mjs && (CPM_NO_G1017=1 node ex-club-1017.mjs; test $? -ne 0)",
