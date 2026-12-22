@@ -2227,7 +2227,7 @@ function DieciAnniCorpo447({r}){const R=r;const riga=(l,v)=>(<div style={{displa
     {R.striscia>0&&riga("Serie di gol piu' lunga",R.striscia+" partite")}{R.hattrick>0&&riga("Triplette",R.hattrick)}
     {R.migliori.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Le stagioni migliori</div>{R.migliori.map(m=>riga("S."+m.season+" · "+m.club,m.goals+" gol · "+m.assists+" assist"))}</div>}
     <div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Trofei ({T})</div>
-      {T?R.trofei.slice(-6).map((t,i)=>riga("S."+t.season+" · "+t.club,t.league)):<div style={{fontSize:FS.small,color:TH.muted}}>Nessun trofeo ancora: il meglio puo' venire.</div>}</div>
+      {T?R.trofei.slice(-6).map((t,i)=>riga("S."+t.season+" · "+t.club,t.league)):(_g1260()?<Stato1260 compatto tipo="vuoto" icona="🏆" titolo="Nessun trofeo ancora" testo="Il meglio può venire."/>:<div style={{fontSize:FS.small,color:TH.muted}}>Nessun trofeo ancora: il meglio puo' venire.</div>)}</div>
     {R.compagni.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>I compagni piu' importanti</div>{R.compagni.map(c=>riga(c.name,"legame "+c.bond+"%"))}</div>}
     <div style={{marginTop:SP.md,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🏟️ {R.msgClub}</div>
     <div style={{marginTop:SP.sm,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🎺 {R.msgTifosi}</div></div>);}

@@ -1109,6 +1109,7 @@
     "scelte-1253": "node scelte-1253.mjs && CPM_ROSSO=1 node scelte-1253.mjs",
     "ufficio-1258": "node ufficio-1258.mjs && CPM_ROSSO=1 node ufficio-1258.mjs",
     "gradino-1259": "node gradino-1259.mjs && CPM_ROSSO=1 node gradino-1259.mjs",
+    "stati-1260": "node stati-1260.mjs && CPM_ROSSO=1 node stati-1260.mjs",
     "offerta-1247": "node offerta-1247.mjs && node offerta-1247.mjs --rosso",
     "ferma-salto": "node ferma-salto.mjs",
     "salto-1013": "node salto-1013.mjs",
