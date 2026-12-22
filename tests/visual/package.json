@@ -146,6 +146,7 @@
     "vesti-1252": "node vesti-1252.mjs && CPM_PROVA_ROSSO=1 node vesti-1252.mjs",
     "apertura-1330": "node apertura-1330.mjs && CPM_ROSSO1330=1 node apertura-1330.mjs",
     "nazionale-1333": "node nazionale-1333.mjs && ! CPM_ROSSO1333=1 node nazionale-1333.mjs",
+    "postura-1334": "node postura-1334.mjs && ! CPM_ROSSO1334=1 node postura-1334.mjs",
     "fluidita-1331": "node fluidita-1331.mjs && CPM_ROSSO1331=1 node fluidita-1331.mjs",
     "avvio-1237": "node avvio-1237.mjs",
     "tocco-720": "node tocco-720.mjs",
