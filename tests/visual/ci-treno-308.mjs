@@ -18,6 +18,7 @@
    Variabili: CPM_TRENO_ELENCO="g1 g2" (al posto della mappa intera) · CPM_TRENO_OBIETTIVO_S (default OBIETTIVO_514 di tools/trenino-317.mjs: 2100 dal giro 514, era 4200) ·
    CPM_TRENO_BILANCIO_S (bilancio di una parte, default 6600 = 110 min) · CPM_TRENO_MATRICE (la matrice del piano, per «riunisci»).
    NON riprova i rossi (un rosso e' un rosso: confronto pulito col banco). NON scrive STABILITA.json. Non tocca il gioco. */
+import { causa1363 } from './lib/causa-1363.mjs';
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import os from 'node:os';
 import { spawn } from 'node:child_process';
 import { nuovoStato744, accumula744, coda744, cella744 } from './lib/coda-744.mjs';/* [giro 744, PO-891] cella dei rilievi: prima l'esito per braccio */
@@ -246,6 +247,9 @@ if (cmd === 'piano') {
   const passi = piega358(passi0);/* [giro 358] i pezzi tornano un guardiano solo: rossi dichiarati, scelta del trenino e rilascio vedono il nome vero */
   const classe = x => x.ok ? 'verde' : x.esito === 'rosso' ? (R.banco[x.guardiano] ? 'rosso_noto' : R.solo_runner[x.guardiano] ? 'rosso_noto_runner' : 'rosso_nuovo') : 'non_giudicato';
   for (const x of passi) x.classe = classe(x);
+  /* [giro 1363] la causa probabile accanto a ogni rosso, dal testo della coda: e' un'IPOTESI da leggere, non un verdetto (ordine: la prima regola che combacia).
+     CPM_NO_G1363=1 la spegne (colonna vuota). Elenco in tests/visual/lib/causa-1363.mjs. */
+  for (const x of passi) x.causa = process.env.CPM_NO_G1363 === '1' || x.ok ? '' : causa1363(x);
   const per = c => passi.filter(x => x.classe === c).map(x => x.guardiano);
   const t0 = tutti.length ? Math.min(...tutti.map(r => +new Date(r.inizio))) : 0, t1 = tutti.length ? Math.max(...tutti.map(r => +new Date(r.fine))) : 0;
   const ev = tutti.flatMap(r => [[+new Date(r.inizio), 1], [+new Date(r.fine), -1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]); let c = 0, insieme = 0; for (const e of ev) { c += e[1]; insieme = Math.max(insieme, c); }
@@ -259,8 +263,8 @@ if (cmd === 'piano') {
   const md = `## Treno — riepilogo (${process.env.CPM_TRENO_TIPO || 'mappa'})\n\n**${tot.verdetto}** · ${tot.verdi}/${tot.guardiani} verdi in ${tot.parti_arrivate}${tot.parti_attese ? '/' + tot.parti_attese : ''} parti · a parete ${Math.round(tot.dal_primo_inizio_all_ultima_fine_s / 60)} min · somma ${Math.round(tot.somma_guardiani_s / 60)} min · parti insieme (max) ${insieme}\n\n`
     + `- rossi NUOVI (${tot.rossi_nuovi.length}): ${tot.rossi_nuovi.join(', ') || '—'}\n- non giudicati (tetto, non partiti, parte mancante) (${tot.non_giudicati.length}): ${tot.non_giudicati.join(', ') || '—'}\n- rossi noti (${tot.rossi_noti.length}): ${tot.rossi_noti.join(', ') || '—'}\n- rossi noti del runner (${tot.rossi_noti_runner.length}): ${tot.rossi_noti_runner.join(', ') || '—'}\n- dichiarati rossi ma verdi qui: ${tot.noti_tornati_verdi.join(', ') || '—'}\n`
     + `- parti ricostruite dal LOG perche' l'artifact mancava (giro 330) (${dalLog.length}): ${dalLog.join(', ') || '—'}${logNonLetti.length ? `\n- log non utilizzabili: ${logNonLetti.join(' · ')}` : ''}\n\n`
-    + `| parte | guardiano | esito | durata | coda |\n|---|---|---|---|---|\n`
-    + passi.map(x => `| ${x.parte}${x.fonte === 'log' ? ' (dal log)' : ''} | \`${x.guardiano}\` | ${sim[x.classe]} | ${x.s || 0} s | ${x.ok ? '' : process.env.CPM_NO_G744 === '1' ? String(x.coda || '').replace(/\|/g, '/').slice(0, 160) : cella744(x.coda)} |`).join('\n') + '\n';
+    + `| parte | guardiano | esito | durata | causa | coda |\n|---|---|---|---|---|---|\n`
+    + passi.map(x => `| ${x.parte}${x.fonte === 'log' ? ' (dal log)' : ''} | \`${x.guardiano}\` | ${sim[x.classe]} | ${x.s || 0} s | ${x.causa || ''} | ${x.ok ? '' : process.env.CPM_NO_G744 === '1' ? String(x.coda || '').replace(/\|/g, '/').slice(0, 160) : cella744(x.coda)} |`).join('\n') + '\n';
   console.log(md); console.log('RIEPILOGO_JSON ' + JSON.stringify(tot));
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'riepilogo-totale.json'), JSON.stringify({ totale: tot, passi, parti: tutti }, null, 1) + '\n');
@@ -270,7 +274,7 @@ if (cmd === 'piano') {
   fs.writeFileSync(path.join(dir, 'esito-treno.json'), JSON.stringify({ commit: process.env.CPM_TRENO_SHA || process.env.GITHUB_SHA || null, ramo: process.env.CPM_TRENO_RAMO || process.env.GITHUB_REF_NAME || null, corsa: process.env.GITHUB_RUN_ID || null,
     /* [giro 312] il rilascio automatico pretende la mappa INTERA: un elenco dato a mano non rilascia mai. [giro 317] o un trenino verificato */
     tipo, scelta, mappa_intera: ['mappa', 'notte', 'completo'].includes(tipo), ...tot,
-    per_guardiano: Object.fromEntries(passi.map(x => [x.guardiano, { classe: x.classe, s: x.s || 0, parte: x.parte }])) }, null, 1) + '\n');
+    per_guardiano: Object.fromEntries(passi.map(x => [x.guardiano, { classe: x.classe, s: x.s || 0, parte: x.parte, ...(x.causa ? { causa: x.causa } : {}) }])) }, null, 1) + '\n');
   fs.writeFileSync(path.join(dir, 'riepilogo-totale.md'), md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
   process.exit(0);
