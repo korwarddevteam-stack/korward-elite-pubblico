@@ -44,6 +44,7 @@ async function apriPrepartita(page) {
 const misuraPagina = () => {
   document.querySelectorAll('.cpm-scroll').forEach(s => { s.scrollTop = 0; }); window.scrollTo(0, 0);
   const pp = document.querySelector('[data-cpm="prepartita23"]'); if (!pp) return null;
+  if (window.__CPM_ZOOM1233) pp.style.zoom = String(window.__CPM_ZOOM1233);/* [giro 1233] testi/spazi ingranditi (CPM_ZOOM=1.1|1.15): il telefono del PO scrive il 9-10% piu' grande del banco */
   if (window.__CPM_LUNGO1233) { for (const e of pp.querySelectorAll('div,span,p')) { const t = (e.textContent || '').trim(); if (e.children.length === 0 && (/ — /.test(t) || /^«/.test(t) || /^(Sono|Quando)/.test(t)) && !e.dataset.l1233) { e.dataset.l1233 = '1'; e.textContent = t + ' e poi tieni la linea corta, aspetta il momento giusto'; } } }/* [giro 1233] testi piu' lunghi della foto di Antonio (CPM_LUNGO=1) */
   const vis = el => { const cs = getComputedStyle(el); const q = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && q.width > 0 && q.height > 0; };
   const nome = b => { const c = b.cloneNode(true); c.querySelectorAll('[data-cpm$="-nota"]').forEach(n => n.remove()); return (c.textContent || '').trim(); };
@@ -92,7 +93,7 @@ const misuraPagina = () => {
 };
 
 async function braccio(rosso, { clubC = null, ridotto = false } = {}) {
-  const init = rosso === '510' ? { __CPM_NO_G510: true } : rosso ? { __CPM_NO_G509: true } : {}; if (process.env.CPM_LUNGO) init.__CPM_LUNGO1233 = true; if (process.env.CPM_NO1233) init.__CPM_NO_G1233 = true; const tag = (rosso === '510' ? 'rosso510' : rosso ? 'rosso' : 'verde') + (clubC ? ' club ' + clubC : '') + (ridotto ? ' moto ridotto' : ''); const ris = [];
+  const init = rosso === '510' ? { __CPM_NO_G510: true } : rosso ? { __CPM_NO_G509: true } : {}; if (process.env.CPM_LUNGO) init.__CPM_LUNGO1233 = true; if (process.env.CPM_ZOOM) init.__CPM_ZOOM1233 = Number(process.env.CPM_ZOOM); if (process.env.CPM_NO1233) init.__CPM_NO_G1233 = true; const tag = (rosso === '510' ? 'rosso510' : rosso ? 'rosso' : 'verde') + (clubC ? ' club ' + clubC : '') + (ridotto ? ' moto ridotto' : ''); const ris = [];
   for (const [W, H, giudicaH] of MISURE) {
     const A = await apriCarriera166({ vp: { width: W, height: H }, mobile: true, init, nome: 'Collaudo Prepartita 509', patch: clubC ? null : null });
     if (clubC && A.W) await A.page.evaluate((c) => { const C = window.__CPM_CAREER; const cl = C.snapshot().club; C.patch({ club: { ...cl, c } }); }, clubC);

@@ -73,12 +73,12 @@ for (const R of [S, N]) {
   ok(sc.length > 0, `${R.nome}: nessuna scelta registrata`);
 }
 ok(S.nota && /Avversario studiato/.test(S.nota), 'studiato: dopo l\'analisi la nota non dice «Avversario studiato»');
-ok(S.notaPrima && /Apri l'analisi/.test(S.notaPrima), 'studiato: prima dell\'analisi la nota non invita ad aprirla');
+ok(S.notaPrima && /Suggerimento in partita/.test(S.notaPrima), 'studiato: prima dell\'analisi la nota non invita ad aprirla');
 ok(S.sugg.length >= 1 && S.sugg.length <= 2, `studiato: ${S.sugg.length} suggerimenti (attesi 1 o 2) — 0 = non giudicato`);
 ok(S.riga > 0 && S.tag > 0, 'studiato: il suggerimento non si vede nella scheda delle scelte (riga o etichetta)');
 ok([...(S.testi || [])].every(t => /Dallo studio: /.test(t)), 'studiato: testo del suggerimento non riconosciuto');
 ok(S.premiate >= 1 && S.premiate <= 2, `studiato: ${S.premiate} giocate a +10% (attese 1 o 2)`);
-ok(N.nota && /Apri l'analisi/.test(N.nota), 'non studiato: la nota non invita ad aprire l\'analisi');
+ok(N.nota && /Suggerimento in partita/.test(N.nota), 'non studiato: la nota non invita ad aprire l\'analisi');
 ok(N.sugg.length === 0 && N.riga === 0 && N.tag === 0, 'non studiato: compare un suggerimento senza aver studiato');
 ok(N.premiate === 0, 'non studiato: una giocata vale +10% senza aver studiato');
 console.log((KO.length ? `✗ studio-392${ROSSO ? ' (braccio rosso)' : ''}: ${KO.length} problemi\n  ` + KO.join('\n  ') : `✓ studio-392: chi studia l'avversario riceve il suggerimento e viene premiato, chi non studia no`));
