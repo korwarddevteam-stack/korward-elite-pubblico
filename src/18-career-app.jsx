@@ -12691,18 +12691,24 @@ const getThisWeekMatchday=()=>{
                 {sf&&<span style={{fontSize:FS.small}}>🩺 Dr. {sf.med} (medico sociale) · 📋 {sf.ds} (DS)</span>}
               </>);
               return(<>
-              <section data-cpm="club-v2" style={{position:"relative",borderRadius:RAD.xl,overflow:"hidden",background:cc,color:ink}}>
+              <section data-cpm="club-v2" style={{position:"relative",borderRadius:RAD.xl,overflow:"hidden",background:cc,color:ink,...((typeof window!=="undefined"&&window.__CPM_NO_G1381)?{}:{containerType:"inline-size"})}}>
+                {!(typeof window!=="undefined"&&window.__CPM_NO_G1381)&&<style>{"@container (max-width: 363px){.pre1381{display:flex!important;align-items:center;gap:10px;text-align:left!important;flex-basis:100%}.pre1381 br{display:none}}"}</style>}{/* [giro 1381] quando il prestigio va a capo sta in riga: «45 PRESTIGIO /100» */}
                 <div aria-hidden="true" style={{position:"absolute",inset:0,background:"repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 18px, rgba(255,255,255,0) 18px 36px)"}}/>
                 <div style={{position:"relative",display:"flex",alignItems:"center",gap:14,padding:"16px 16px",...(_g234()?{flexWrap:"wrap",rowGap:10}:{})}}>
                   <div style={{width:64,height:64,borderRadius:RAD.lg,background:TINTE.inc,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><TeamBadge team={club} size={48}/></div>
-                  <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:3}}>
+                  <div style={{flex:(typeof window!=="undefined"&&window.__CPM_NO_G1381)?1:"1 1 150px",minWidth:0,display:"flex",flexDirection:"column",gap:3}}>{/* [giro 1381] almeno 150 px al nome: se non ci stanno, il prestigio va a capo */}
                     {(()=>{const _nm=club.n||club.name||"";const _lw=Math.max(0,...String(_nm).split(/\s+/).map(w=>w.length));/* [giro 108 G180-01] il nome del club nella scheda Club si spezzava dentro la parola a 360 px («WOLVERHAMP/TON»): a capo solo fra parole, e la parola piu' lunga decide il corpo (stessa regola della testata del giro 106). Rosso __CPM_NO_G108_01 */
                     return _no108("01")?<span style={{...fsTV(FS.h,FW.bold),textTransform:"uppercase",letterSpacing:"0.04em",overflowWrap:"anywhere"}}>{_nm}</span>
-                    :<span style={{...fsTV(_lw>=13?FS.subhead:_lw>=11?FS.title:FS.h,FW.bold),textTransform:"uppercase",letterSpacing:"0.04em",overflowWrap:"normal",wordBreak:"normal",hyphens:"none"}}>{_nm}</span>;})()}
+                    :(()=>{/* [giro 1381 · PO-1608] il corpo guardava solo la parola piu' lunga: «FC SALERNUM 1919» (16 lettere, nessuna parola lunga)
+                      andava su TRE righe a 360 px col testo grande, piu' alto della fascia di ogni altra scheda. Ora conta anche la lunghezza intera
+                      (da 14 lettere un gradino sotto, da 20 due): al massimo due righe. Rosso __CPM_NO_G1381. */
+                      const _tt=String(_nm).length,_n1381=typeof window!=='undefined'&&window.__CPM_NO_G1381;
+                      const _fs=_n1381?(_lw>=13?FS.subhead:_lw>=11?FS.title:FS.h):((_lw>=13||_tt>=20)?FS.subhead:(_lw>=11||_tt>=14)?FS.title:FS.h);
+                      return <span data-cpm="nome1381" style={{...fsTV(_fs,FW.bold),textTransform:"uppercase",letterSpacing:"0.04em",overflowWrap:"normal",wordBreak:"normal",hyphens:"none"}}>{_nm}</span>;})();})()}
                     <span style={{fontSize:FS.small,fontWeight:FW.semibold}}>{club.nat||""} {club.lg||"\u2013"}{currentStanding?" \u00b7 "+currentStanding.pos+"\u00b0 su "+currentStanding.total+" \u00b7 "+currentStanding.pts+" pt":""}</span>
                     {!_g234()&&_det234}
                   </div>
-                  <div style={{textAlign:"center",flexShrink:0}}>
+                  <div className="pre1381" data-cpm="prestigio1381" style={{textAlign:"center",flexShrink:0}}>
                     <div className="cpm-num" style={fsTV(FS.display,FW.bold)}>{prestige}</div>
                     <div style={{fontSize:FS.caption,fontWeight:FW.bold,textTransform:"uppercase",letterSpacing:1}}>Prestigio<br/>/100</div>
                   </div>

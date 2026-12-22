@@ -1136,6 +1136,7 @@
     "coppa-1297": "node coppa-1297.mjs && CPM_ROSSO=1 node coppa-1297.mjs",
     "offerte-1298": "node offerte-1298.mjs && CPM_ROSSO=1 node offerte-1298.mjs",
     "chiusura-1367": "node chiusura-1367.mjs && CPM_ROSSO=1 node chiusura-1367.mjs",
+    "club-1381": "node club-1381.mjs && CPM_ROSSO=1 node club-1381.mjs",
     "etichette-1380": "node etichette-1380.mjs && CPM_ROSSO=1 node etichette-1380.mjs",
     "schede-1369": "node schede-1369.mjs && CPM_ROSSO=1 node schede-1369.mjs",
     "sotto-1368": "node sotto-1368.mjs && CPM_ROSSO=1 node sotto-1368.mjs",
