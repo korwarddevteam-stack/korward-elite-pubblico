@@ -79,7 +79,7 @@
  "77": "shot/EDGE_SHOT:3:shot|shot/EDGE_SHOT:3:shot|pass/COMBINATION:5:shot",
  "78": "freekick/SET_PIECE:1:shot|freekick/SET_PIECE:1:shot|freekick/SET_PIECE:1:shot",
  "79": "pass/THROUGH_BALL:4:shot|build/BUILDUP:3:shot|pass/COMBINATION:5:shot",
- "80": "shot/EDGE_SHOT:3:shot|shot/EDGE_SHOT:3:shot|pass/COMBINATION:5:shot",
+ "80": "header/HEADER_ATTACK:4:header|shot/EDGE_SHOT:3:shot|pass/COMBINATION:5:shot",
  "81": "freekick/SET_PIECE:1:shot|freekick/SET_PIECE:1:shot|freekick/SET_PIECE:1:shot",
  "82": "cross/CUTBACK:5:shot|shot/EDGE_SHOT:3:shot|cross/NEAR_POST_CROSS:6:shot",
  "83": "cross/NEAR_POST_CROSS:5:shot|shot/EDGE_SHOT:3:shot|pass/COMBINATION:5:shot",
