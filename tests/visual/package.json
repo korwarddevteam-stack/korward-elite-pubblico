@@ -1406,6 +1406,7 @@
     "dita-sf5": "node dita-sf5.mjs",
     "pavimento-sf7": "node pavimento-sf7.mjs",
     "palleggio-sf8": "node palleggio-sf8.mjs",
+    "lampeggi-1241": "CPM_WAIT=12000 CPM_GIUDICA=1 node zfight-1241.mjs && (CPM_WAIT=12000 CPM_GIUDICA=1 CPM_FLAGS='{\"__CPM_NO_G1241\":1}' node zfight-1241.mjs infermeria,fisio; test $? -ne 0)",
     "corpi-1229": "(CPM_SOLO_ROSSO=1 CPM_CPU_LENTO=6 CPM_NO_M1229=1 node corpi-657.mjs; test $? -ne 0)",
     "contesti-1228": "(CPM_NO_M1228=1 node contesti-mf.mjs; test $? -ne 0)",
     "tunnel-1226": "CPM_GUARDIANO=1 CPM_NO_M1226=1 node misura-304.mjs | grep 'non giudicato'",
