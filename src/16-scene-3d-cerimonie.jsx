@@ -9021,7 +9021,7 @@ function pullman1020(o){try{if(!_g1020())return false;o=o||{};const c=o.context|
    (Standard coi colori nei vertici: il metallo resta metallo), cosi' le chiamate scendono. Rosso window.__CPM_NO_G1180 = di prima.
    Testimone window.__CPM_PULL1180. Guardiano npm run pullman-1180. */
 function _g1180(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1180);}catch(_e){return true;}}
-function _pullman1180(o){const {T,scene,bus,tela,R,noi,noi2,loro,mv,escludi}=o;const W={pavimento:0,pozzanghere:0,arredi:0,strisce:0,bus:0,nuvole:0,skyline:0,pezzi:0,unite:0,chiamateUnite:0};
+function _pullman1180(o){const {T,scene,bus,tela,R,noi,noi2,loro,mv,escludi}=o;const ora=o.ora||"night";/* [giro 1362] nuvole e citta' all'ora della partita */const W={pavimento:0,pozzanghere:0,arredi:0,strisce:0,bus:0,nuvole:0,skyline:0,pezzi:0,unite:0,chiamateUnite:0};
   const ag=m=>{m.userData.s1180=1;scene.add(m);W.pezzi++;return m;};const S=(c,r,me)=>new T.MeshStandardMaterial({color:c,roughness:r==null?0.7:r,metalness:me||0});
   const t1=(w,h,f)=>{const t=tela(w,h,f);t.anisotropy=1;return t;};
   /* 1. il marciapiede: masselli 30x15 a corsi sfalsati (una tela = 2,4 m), tinte diverse, smusso chiaro, giunto scuro, macchie */
@@ -9082,15 +9082,15 @@ function _pullman1180(o){const {T,scene,bus,tela,R,noi,noi2,loro,mv,escludi}=o;c
         const mm=new T.Mesh(G,mt);mm.userData.s1180u=1;bus.add(mm);W.chiamateUnite++;});}}
   /* 6. il cielo: nuvole basse accese dal basso dalla citta' e skyline all'orizzonte (senza nebbia) */
   {const tn=t1(512,128,g=>{g.clearRect(0,0,512,128);g.scale(0.5,0.5);for(let i=0;i<70;i++){const x=R(i+5000)*1024,y=60+R(i+5100)*150,rx=60+R(i+5200)*140,ry=14+R(i+5300)*26;
-        for(const dx of [-1024,0,1024]){const rg=g.createRadialGradient(0,0,0,0,0,1);const a=0.3+R(i+5400)*0.28;rg.addColorStop(0,`rgba(${110+(y/3|0)},${96+(y/5|0)},${124},${a})`);rg.addColorStop(1,"rgba(60,60,90,0)");
+        for(const dx of [-1024,0,1024]){const rg=g.createRadialGradient(0,0,0,0,0,1);const a=0.3+R(i+5400)*0.28;rg.addColorStop(0,ora==="day"?`rgba(255,255,255,${a*0.9})`:ora==="dusk"?`rgba(${200+(y/6|0)},${130+(y/5|0)},${120},${a})`:`rgba(${110+(y/3|0)},${96+(y/5|0)},${124},${a})`);rg.addColorStop(1,ora==="day"?"rgba(255,255,255,0)":"rgba(60,60,90,0)");
           g.save();g.translate(x+dx,y);g.scale(rx,ry);g.fillStyle=rg;g.beginPath();g.arc(0,0,1,0,Math.PI*2);g.fill();g.restore();}}});
     tn.wrapS=T.RepeatWrapping;const nv=new T.Mesh(new T.CylinderGeometry(250,250,120,48,1,true),new T.MeshBasicMaterial({map:tn,transparent:true,depthWrite:false,fog:false,side:T.BackSide}));nv.position.y=70;nv.renderOrder=-1;ag(nv);W.nuvole=1;
-    const ts=t1(2048,256,g=>{g.clearRect(0,0,2048,256);let x=0,i=0;while(x<2048){const w=18+R(i+6000)*46,h=24+R(i+6100)*(R(i+6200)<0.18?210:70);g.fillStyle="#0a0f1d";g.fillRect(x,256-h,w,h);
-        for(let yy=256-h+5;yy<252;yy+=7)for(let xx=x+3;xx<x+w-4;xx+=6)if(R(i*97+yy*13+xx)<0.22){g.fillStyle=R(xx+yy)<0.7?"rgba(255,206,140,0.85)":"rgba(170,200,255,0.7)";g.fillRect(xx,yy,3,3);}
+    const ts=t1(2048,256,g=>{g.clearRect(0,0,2048,256);let x=0,i=0;while(x<2048){const w=18+R(i+6000)*46,h=24+R(i+6100)*(R(i+6200)<0.18?210:70);g.fillStyle=ora==="day"?"#8792a3":ora==="dusk"?"#2c2a3c":"#0a0f1d";g.fillRect(x,256-h,w,h);
+        for(let yy=256-h+5;yy<252;yy+=7)for(let xx=x+3;xx<x+w-4;xx+=6)if(R(i*97+yy*13+xx)<(ora==="day"?0.5:ora==="dusk"?0.12:0.22)){g.fillStyle=ora==="day"?"rgba(60,78,104,0.55)":R(xx+yy)<0.7?"rgba(255,206,140,0.85)":"rgba(170,200,255,0.7)";g.fillRect(xx,yy,3,3);}
         if(h>150){g.fillStyle="#ff3b2a";g.fillRect(x+w/2-1,256-h-4,3,3);}x+=w+R(i+6300)*8;i++;}
       /* il centro della citta' nella direzione dello sguardo (u 0,64-0,85 della tela): qualche torre che spunta oltre la facciata */
-      let xk=1290;for(let k=0;k<8;k++){const w=14+R(k+6600)*20,h=50+R(k+6700)*(k%3===1?140:90),x=xk;xk+=w+14+R(k+6500)*44;g.fillStyle="#0b1020";g.fillRect(x,256-h,w,h);
-        for(let yy=256-h+6;yy<252;yy+=6)for(let xx=x+3;xx<x+w-4;xx+=5)if(R(k*131+yy*7+xx*3)<0.26){g.fillStyle=R(xx*5+yy)<0.75?"rgba(255,206,140,0.9)":"rgba(170,200,255,0.75)";g.fillRect(xx,yy,2,3);}
+      let xk=1290;for(let k=0;k<8;k++){const w=14+R(k+6600)*20,h=50+R(k+6700)*(k%3===1?140:90),x=xk;xk+=w+14+R(k+6500)*44;g.fillStyle=ora==="day"?"#7a8597":ora==="dusk"?"#262437":"#0b1020";g.fillRect(x,256-h,w,h);
+        for(let yy=256-h+6;yy<252;yy+=6)for(let xx=x+3;xx<x+w-4;xx+=5)if(R(k*131+yy*7+xx*3)<(ora==="day"?0.55:ora==="dusk"?0.15:0.26)){g.fillStyle=ora==="day"?"rgba(170,196,228,0.6)":R(xx*5+yy)<0.75?"rgba(255,206,140,0.9)":"rgba(170,200,255,0.75)";g.fillRect(xx,yy,2,3);}
         if(h>120){g.fillStyle="#ff3b2a";g.fillRect(x+w/2-2,256-h-5,4,4);}}});
     ts.wrapS=T.RepeatWrapping;ts.repeat.set(2,1);const sk=new T.Mesh(new T.CylinderGeometry(200,200,110,64,1,true),new T.MeshBasicMaterial({map:ts,transparent:true,alphaTest:0.4,fog:false,side:T.BackSide}));sk.position.y=53;ag(sk);W.skyline=1;}
   /* 7. UNIONE dei pezzi piccoli fermi del piazzale (paletti, lampioni, tornelli, strisce, arredi): Standard coi colori nei vertici per finitura */
@@ -9112,7 +9112,10 @@ function _pullman1180(o){const {T,scene,bus,tela,R,noi,noi2,loro,mv,escludi}=o;c
     perMap.forEach((Li,mt)=>{if(Li.length<2)return;const m=new T.Mesh(fondi(Li,false),mt);m.userData.s1180u=1;scene.add(m);W.chiamateUnite++;});}
   try{window.__CPM_PULL1180=W;}catch(_e){}
   return W;}
-function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp=null}){
+function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp=null,tod=null}){
+  /* [giro 1362 · PO-1589] il pullman arriva all'ORA della partita (timeOfDay di LiveMatch: day/dusk/night): prima era sempre notte
+     con «stasera», anche prima di una partita alle 15 col sole. Rosso __CPM_NO_G1362 (sempre notte, come prima). */
+  const ora1362=(typeof window!=='undefined'&&window.__CPM_NO_G1362)?"night":((tod==="day"||tod==="dusk")?tod:"night");
   /* [giro 1361 · PO-1588] in campo neutro (finali) lo stadio non e' di nessuno: bandiere e filetti nei colori della competizione,
      tifosi meta' e meta', scritta «Campo neutro». Rosso __CPM_NO_G1361 (come prima: lo stadio vestito dell'avversario). */
   const neu1361=!!neutro&&!(typeof window!=='undefined'&&window.__CPM_NO_G1361);
@@ -9134,7 +9137,8 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
     const W=()=>host.clientWidth||360,H=()=>host.clientHeight||640;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W(),H());renderer.setClearColor(0x0d1428,1);
     host.appendChild(renderer.domElement);renderer.domElement.style.cssText="position:absolute;inset:0;width:100%;height:100%;";
-    const scene=new T.Scene();scene.background=new T.Color(0x0d1428);scene.fog=new T.Fog(0x0d1428,60,170);
+    const _fondo1362=ora1362==="day"?0xa9c4e4:ora1362==="dusk"?0x4a3a52:0x0d1428;G.ora1362=ora1362;
+    const scene=new T.Scene();scene.background=new T.Color(_fondo1362);scene.fog=new T.Fog(_fondo1362,ora1362==="day"?90:60,ora1362==="day"?260:170);
     const fovV=()=>{const a=W()/H();return a<1?Math.min(74,2*Math.atan(Math.tan(24*Math.PI/180)/a)*180/Math.PI):44;};/* in verticale si tiene la larghezza del quadro, con un tetto */
     const cam=new T.PerspectiveCamera(fovV(),W()/H(),0.1,400);
     const noi=(club&&club.c)||"#1d4ed8",noi2=(club&&club.c2)||"#f8fafc",avv=(opp&&opp.c)||"#b91c1c",avv2=(opp&&opp.c2)||"#f8fafc";
@@ -9144,12 +9148,12 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
     const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"));const t=new T.CanvasTexture(c);t.anisotropy=4;return t;};
     const luminoso=(hex)=>{const n=parseInt(String(hex).slice(1),16);return(((n>>16)&255)*0.299+((n>>8)&255)*0.587+(n&255)*0.114)>150;};
     /* il cielo: cupola con la sfumatura della citta' accesa all'orizzonte e qualche stella */
-    {const tc=tela(64,512,g=>{const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,"#050914");gr.addColorStop(0.55,"#0f1a34");gr.addColorStop(0.82,"#2a2c48");gr.addColorStop(1,"#4a3a40");g.fillStyle=gr;g.fillRect(0,0,64,512);
-        for(let i=0;i<40;i++){g.fillStyle=`rgba(255,255,255,${0.3+R(i+900)*0.6})`;g.fillRect(R(i+901)*64,R(i+902)*260,1,1);}});
+    {const tc=tela(64,512,g=>{const gr=g.createLinearGradient(0,0,0,512);const st1362=ora1362==="day"?["#3f7fc9","#6fa2dc","#a9c4e4","#d9e4ee"]:ora1362==="dusk"?["#1c2348","#4a3a6a","#c86a4a","#f0a860"]:["#050914","#0f1a34","#2a2c48","#4a3a40"];gr.addColorStop(0,st1362[0]);gr.addColorStop(0.55,st1362[1]);gr.addColorStop(0.82,st1362[2]);gr.addColorStop(1,st1362[3]);g.fillStyle=gr;g.fillRect(0,0,64,512);
+        if(ora1362==="night")for(let i=0;i<40;i++){g.fillStyle=`rgba(255,255,255,${0.3+R(i+900)*0.6})`;g.fillRect(R(i+901)*64,R(i+902)*260,1,1);}});
       const cielo=new T.Mesh(new T.SphereGeometry(300,32,16,0,Math.PI*2,0,Math.PI/2),new T.MeshBasicMaterial({map:tc,side:T.BackSide,fog:false,depthWrite:false}));scene.add(cielo);}
     /* ── luci: notte, cielo di citta', i fari dello stadio dietro la facciata ── */
-    scene.add(new T.AmbientLight(0xffffff,0.38));scene.add(new T.HemisphereLight(0x8fa6d8,0x2a2622,0.55));
-    const luna=new T.DirectionalLight(0xdfe7ff,0.55);luna.position.set(-30,40,30);scene.add(luna);
+    scene.add(new T.AmbientLight(0xffffff,ora1362==='day'?0.55:0.38));scene.add(new T.HemisphereLight(ora1362==='day'?0xcfe0ff:ora1362==='dusk'?0xd8a080:0x8fa6d8,ora1362==='day'?0x5a5048:0x2a2622,ora1362==='day'?0.85:0.55));
+    const luna=new T.DirectionalLight(ora1362==='day'?0xfff3df:ora1362==='dusk'?0xffc08a:0xdfe7ff,ora1362==='day'?1.25:ora1362==='dusk'?0.8:0.55);luna.position.set(-30,40,30);scene.add(luna);/* [giro 1362] di giorno e' il sole, al tramonto luce calda, di notte la luna */
     const ingrL=new T.PointLight(0xffd59a,1.4,40,2);ingrL.position.set(0,6,-16);scene.add(ingrL);
     for(const lx of [-28,28]){const p=new T.PointLight(0xffe2b0,0.9,45,2);p.position.set(lx,8,-2);scene.add(p);}
     /* ── il piazzale: asfalto, la corsia del pullman con le strisce, il marciapiede davanti alla facciata ── */
@@ -9261,8 +9265,8 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
         const pa=new T.Mesh(new T.CylinderGeometry(0.08,0.12,7,8),mPal);pa.position.y=3.5;lp.add(pa);
         const br=new T.Mesh(new T.BoxGeometry(0.08,0.08,1.4),mPal);br.position.set(0,6.95,z>0?-0.65:0.65);lp.add(br);
         const te=new T.Mesh(new T.BoxGeometry(0.5,0.16,0.7),new T.MeshBasicMaterial({color:0xffe6b0}));te.position.set(0,6.85,z>0?-1.3:1.3);lp.add(te);
-        const sp=new T.Sprite(new T.SpriteMaterial({map:alone2,blending:T.AdditiveBlending,depthWrite:false,transparent:true}));sp.scale.set(3.2,3.2,1);sp.position.set(0,6.7,z>0?-1.3:1.3);lp.add(sp);
-        const pz=new T.Mesh(new T.CircleGeometry(3.6,24),new T.MeshBasicMaterial({map:alone2,transparent:true,opacity:0.22,depthWrite:false,blending:T.AdditiveBlending}));pz.rotation.x=-Math.PI/2;pz.position.set(0,0.2,z>0?-1.3:1.3);lp.add(pz);
+        const sp=new T.Sprite(new T.SpriteMaterial({map:alone2,blending:T.AdditiveBlending,depthWrite:false,transparent:true}));sp.scale.set(3.2,3.2,1);sp.position.set(0,6.7,z>0?-1.3:1.3);lp.add(sp);sp.visible=ora1362!=="day";/* [giro 1362] di giorno i lampioni non fanno alone */
+        const pz=new T.Mesh(new T.CircleGeometry(3.6,24),new T.MeshBasicMaterial({map:alone2,transparent:true,opacity:0.22,depthWrite:false,blending:T.AdditiveBlending}));pz.rotation.x=-Math.PI/2;pz.position.set(0,0.2,z>0?-1.3:1.3);lp.add(pz);pz.visible=ora1362!=="day";
         scene.add(lp);}}
       const mPl=new T.MeshStandardMaterial({color:0x8a9099,roughness:0.4,metalness:0.6}),mPr=new T.MeshBasicMaterial({color:0xd0d4da});
       for(let x=-40;x<=56;x+=3.2){const b=new T.Mesh(new T.CylinderGeometry(0.09,0.11,0.9,8),mPl);b.position.set(x,0.45,0.95);scene.add(b);const c=new T.Mesh(new T.CylinderGeometry(0.095,0.095,0.08,8),mPr);c.position.set(x,0.72,0.95);scene.add(c);}
@@ -9375,7 +9379,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
         bus.add(rr);ruote.push(rr);}
       const ombraT=tela(128,64,g=>{const rg=g.createRadialGradient(64,32,4,64,32,64);rg.addColorStop(0,"rgba(0,0,0,0.75)");rg.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=rg;g.fillRect(0,0,128,64);});
       const ombra=new T.Mesh(new T.PlaneGeometry(L+3,Wd+2.4),new T.MeshBasicMaterial({map:ombraT,transparent:true,depthWrite:false}));ombra.rotation.x=-Math.PI/2;ombra.position.y=0.03;bus.add(ombra);}
-    if(_g1180()){try{_pullman1180({T,scene,bus,tela,R,noi,noi2,loro,mv:scene.userData._mv1180,escludi:[bus,...bandiere]});}catch(_e){console.warn('pullman1180',_e);}}
+    if(_g1180()){try{_pullman1180({T,scene,bus,tela,R,noi,noi2,loro,mv:scene.userData._mv1180,escludi:[bus,...bandiere],ora:ora1362});}catch(_e){console.warn('pullman1180',_e);}}
     bus.rotation.y=Math.PI;/* il muso guarda verso -x: arriva da destra e si ferma davanti all'ingresso */
     const X0=62,XF=0,ZB=-6.3;const posBus=s=>{if(s<=0)return X0;if(s>=TEMPI1020.arrivo)return XF;const u=s/TEMPI1020.arrivo;return XF+(X0-XF)*Math.pow(1-u,2.2);};
     bus.position.set(X0,0,ZB);
@@ -9417,7 +9421,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
     <div data-cpm="testo1020" style={{position:"absolute",left:16,right:16,bottom:"calc(env(safe-area-inset-bottom,0px) + 28px)",textAlign:"center",pointerEvents:"none"}}>
       <div style={{display:"inline-block",maxWidth:640,padding:"10px 14px",borderRadius:RAD.md,background:"rgba(8,10,15,0.72)",color:"#fff"}}>
         <div style={{fontSize:FS.small,fontWeight:800,color:TINTE.oro,marginBottom:4}}>{nomeStadio}</div>
-        <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>Il pullman del {nomeClub} arriva allo stadio{opp&&(opp.n||opp.name)?<> · stasera contro <b>{opp.n||opp.name}</b></>:null}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>Il pullman del {nomeClub} arriva allo stadio{opp&&(opp.n||opp.name)?<> · {ora1362==="day"?"oggi":"stasera"} contro <b>{opp.n||opp.name}</b></>:null}</div>
       </div>
     </div>
     <div style={{position:"absolute",inset:0,background:"#000",opacity:nero?1:0,transition:"opacity .8s",pointerEvents:"none"}}/>
@@ -9710,7 +9714,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
     <div data-cpm="testo1348" style={{position:"absolute",left:16,right:16,bottom:"calc(env(safe-area-inset-bottom,0px) + 28px)",textAlign:"center",pointerEvents:"none"}}>
       <div style={{display:"inline-block",maxWidth:640,padding:"10px 14px",borderRadius:RAD.md,background:"rgba(8,10,15,0.72)",color:"#fff"}}>
         <div style={{fontSize:FS.small,fontWeight:800,color:TINTE.oro,marginBottom:4}}>{nomeStadio}</div>
-        <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>Il volo del {nomeClub} è atterrato{opp&&(opp.n||opp.name)?<> · stasera contro <b>{opp.n||opp.name}</b></>:null}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>Il volo del {nomeClub} è atterrato{opp&&(opp.n||opp.name)?<> · {(typeof window!=='undefined'&&window.__CPM_NO_G1362)?"stasera":"domani"} contro <b>{opp.n||opp.name}</b></>:null}</div>
       </div>
     </div>
     <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(2,4,10,0.55) 100%)",pointerEvents:"none"}}/>{/* la vignettatura da ripresa */}
