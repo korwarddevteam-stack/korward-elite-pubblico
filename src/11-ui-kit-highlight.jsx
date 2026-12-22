@@ -1685,7 +1685,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      (STADIUM_TEMPLATES, assegnati in stadiumConfigFor). Qui la loro architettura: terrapieni d'erba, coronamento continuo,
      mattoni e frontone, copertura anulare con corona LED; luci, cartelloni e tunnel d'ingresso coerenti con la tipologia. */
   let K46=(T&&T.kind&&!(typeof window!=='undefined'&&window.__CPM_NO_STADI246))?T.kind:null;
-  if((K46==="quattro"||K46==="ferro"||K46==="vela")&&typeof window!=='undefined'&&window.__CPM_NO_GXSTADI)K46=null;/* [giro XSTADI] rosso: le sagome nuove spente */
+  if((K46==="quattro"||K46==="ferro"||K46==="vela")&&typeof window!=='undefined'&&window.__CPM_NO_G1239)K46=null;/* [giro 1239 PO-1466] rosso: le sagome nuove spente */
   try{if(typeof window!=='undefined')window.__CPM_STADI246={};}catch(_e){}
   const _dK=T?Math.min(T.dist||1,xl?1.00:lg?1.04:1.08):1;// [6.1.0] clamp: mai più il fossato da pista (gap misurati fino a 36u)
   const _hGrad61=_capB?(xl?clamp((_capB-45000)/37000,0,1)*0.20:lg?clamp((_capB-26000)/19000,0,1)*0.18:md?clamp((_capB-12000)/14000,0,1)*0.15:clamp((_capB-3000)/9000,0,1)*0.12):0;// [6.1.0] gradazione DENTRO la classe: 43k ≠ 27k
@@ -1694,7 +1694,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   let sideX=(xl?78:lg?70:md?64:58)*_dK;
   const endH=(xl?22:lg?16:md?13:10)*_hK*((T&&T.asym)?0.55:1);// sudamericano: una tribuna bassa (asimmetria reale)
   const sideH=(xl?20:lg?14:md?11:8)*_hK;
-  /* [giro XSTADI — Antonio 22/12 «nuovi template, molto spesso sono tutti uguali». Rosso __CPM_NO_GXSTADI] tre impianti nuovi con una
+  /* [giro 1239 PO-1466 — Antonio 22/12 «nuovi template, molto spesso sono tutti uguali». Rosso __CPM_NO_G1239] tre impianti nuovi con una
      sagoma propria: QUATTRO TRIBUNE (ognuna diversa: Est bassa, Nord bassa, Sud alta, angoli aperti), FERRO DI CAVALLO (la Sud, dietro la porta che si attacca
      negli highlight, e' un terrapieno basso col tabellone su tralicci) e VELA (un arco bianco sopra la Curva Sud, il resto scoperto salvo la Ovest). */
   const _hmX=K46==="quattro"?{es:0.58,es1:true,no:0.64,no1:true,su:1.14,su1:true}:K46==="ferro"?{es:1,no:1,su:0.42,su1:true}:{es:1,no:1,su:1};
@@ -2065,7 +2065,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   // dallo stadio — invisibile coi vecchi box-folla a 6 facce, evidente con le gradinate inclinate.
   // [5.88.0 S2] tetto per settore: none=nessuno · west=solo Ovest · partial=Est+Ovest · full/legacy=tutti
   const _roofFor=k=>{if(_roofT==="none")return false;/* catino aperto: identita' (sudamericano) */
-    if(K46==="quattro")return k==="ovest"||k==="sud";if(K46==="ferro")return k!=="sud";if(K46==="vela")return k==="ovest";/* [giro XSTADI] la copertura fa parte della sagoma */
+    if(K46==="quattro")return k==="ovest"||k==="sud";if(K46==="ferro")return k!=="sud";if(K46==="vela")return k==="ovest";/* [giro 1239 PO-1466] la copertura fa parte della sagoma */
     if(_lvl437>=2)return true;/* [7.438.0 collaudo PO «la copertura, soprattutto negli stadi importanti, deve esserci anche in curva!»] dal livello importante l'anello di copertura e' COMPLETO: le curve non restano scoperte */
     return _roofT==="legacy"||_roofT==="full"?true:_roofT==="west"?k==="ovest":(_roofT==="partial"?(k==="ovest"||k==="est"):true);};
   /* [giro 411 PO-677] corridoio del tunnel scavato nel basamento della Tribuna Ovest (bocca a meta' campo, giro 245): largo quanto la
@@ -2083,21 +2083,21 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _esStand=addStand(0, endZ,0,       endW,endD,_estH,_est,crowd.fill,true,false,{tiers:((T&&T.asym)||_hmX.es1)?1:_tiers,roofOn:_roofFor("est"),bank:K46==="borgo"});     // Tribuna Est — casa + spicchio ospiti (asym: bassa a 1 anello)
   const _sudStand=addStand(sideX, 0, Math.PI/2, sideW,(_sudH>sideH?sideD*1.15:sideD),_sudH,_sud,crowd.fill,true,false,{tiers:((T&&T.megaCurva)||_hmX.su1)?1:_tiers,roofOn:_roofFor("sud"),gable:K46==="quattro",bank:K46==="borgo"||K46==="ferro"});// [5.89.1 HOTFIX] un argomento in PIÙ (sideD duplicato) scalava tutti i parametri → crowdObj arrivava come NUMERO → curva Sud BIANCA senza tifosi/bandiere in ogni partita (segnalazione PO con screenshot)   // Curva Sud (tabellone) — SOLO casa · tedesco: MURO a 1 anello
   const _nordStand=addStand(-sideX,0,-Math.PI/2, sideW,sideD,_nordH,_nord,crowd.awayFill,false,true,{tiers:_hmX.no1?1:_tiers,roofOn:_roofFor("nord"),bank:K46==="borgo"});
-  /* [giro XSTADI] i segni delle tipologie nuove: l'ARCO della vela e il TABELLONE su tralicci dietro il terrapieno del ferro di cavallo */
-  try{if(typeof window!=='undefined')window.__CPM_XSTADI={kind:K46};if(K46==="vela"){const _wM=new THREE.MeshLambertMaterial({color:0xf2f4f6,emissive:0x2a2e34});
+  /* [giro 1239 PO-1466] i segni delle tipologie nuove: l'ARCO della vela e il TABELLONE su tralicci dietro il terrapieno del ferro di cavallo */
+  try{if(typeof window!=='undefined')window.__CPM_X1239={kind:K46};if(K46==="vela"){const _wM=new THREE.MeshLambertMaterial({color:0xf2f4f6,emissive:0x2a2e34});
       const _ax=sideW/2+7,_axX=sideX+sideD*0.2,_ay=_sudH+11;
       const _cv=new THREE.QuadraticBezierCurve3(new THREE.Vector3(_axX,0,-_ax),new THREE.Vector3(_axX,_ay*2-0.5,0),new THREE.Vector3(_axX,0,_ax));
-      const _arc=new THREE.Mesh(new THREE.TubeGeometry(_cv,40,1.3,8,false),_wM);_arc.userData.xstadi="arco";scene.add(_arc);
+      const _arc=new THREE.Mesh(new THREE.TubeGeometry(_cv,40,1.3,8,false),_wM);_arc.userData.s1239="arco";scene.add(_arc);
       const _pts=[],_rT=_sudH+1.2;for(let i=1;i<12;i++){const q=_cv.getPoint(i/12);if(q.y<_rT+2)continue;_pts.push(q.x,q.y,q.z,sideX-sideD*0.3,_rT,q.z*0.9);}
       if(_pts.length){const _cg=new THREE.BufferGeometry();_cg.setAttribute('position',new THREE.Float32BufferAttribute(_pts,3));
-        const _cb=new THREE.LineSegments(_cg,new THREE.LineBasicMaterial({color:0xc8ccd2}));_cb.userData.xstadi="cavi";scene.add(_cb);}
-      try{(window.__CPM_XSTADI=window.__CPM_XSTADI||{}).arco=+_ay.toFixed(1);}catch(_e){}}
+        const _cb=new THREE.LineSegments(_cg,new THREE.LineBasicMaterial({color:0xc8ccd2}));_cb.userData.s1239="cavi";scene.add(_cb);}
+      try{(window.__CPM_X1239=window.__CPM_X1239||{}).arco=+_ay.toFixed(1);}catch(_e){}}
     if(K46==="ferro"){const _px=sideX+sideD*0.62,_bw=Math.min(26,sideW*0.42),_by=_sudH+9;
       const _pM=new THREE.MeshLambertMaterial({color:0x5c6068});
       const _b=new THREE.Mesh(new THREE.BoxGeometry(1.2,7.5,_bw),new THREE.MeshLambertMaterial({color:0x14161a,emissive:new THREE.Color(homeHex).multiplyScalar(0.18)}));
-      _b.position.set(_px,_by,0);_b.userData.xstadi="tabellone";scene.add(_b);
+      _b.position.set(_px,_by,0);_b.userData.s1239="tabellone";scene.add(_b);
       const _gp=new THREE.CylinderGeometry(0.45,0.6,_by-3.75,8);[-1,1].forEach(sg=>{const c=new THREE.Mesh(_gp,_pM);c.position.set(_px-0.4,(_by-3.75)/2,sg*_bw*0.36);scene.add(c);});
-      try{(window.__CPM_XSTADI=window.__CPM_XSTADI||{}).tabellone=+_by.toFixed(1);}catch(_e){}}}catch(_e){}// Curva Nord — SOLO ospiti
+      try{(window.__CPM_X1239=window.__CPM_X1239||{}).tabellone=+_by.toFixed(1);}catch(_e){}}}catch(_e){}// Curva Nord — SOLO ospiti
   const homeMats=[..._sudStand.mats,..._ovStand.mats,..._esStand.mats];
   const awayMats=[..._nordStand.mats];
   // Corner sections — filled or open based on style
