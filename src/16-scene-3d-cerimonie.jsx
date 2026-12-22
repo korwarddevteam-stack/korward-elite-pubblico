@@ -410,6 +410,40 @@ function InterviewScena2D({avatarId=0,club=null,ctx="win",seed=7,jName=null,part
    Testimone window.__CPM_SALA1187. Si accende SOLO con window.__CPM_SI1187 finche' Antonio non approva le foto; rosso __CPM_NO_G1187. */
 function _g1187(){try{if(typeof window==='undefined'||typeof THREE==='undefined')return false;return !window.__CPM_NO_G1187;}/* [giro 1187b] Antonio 21/12 22:03 sulla scheda «Sì, usa la 3D»: accesa per tutti (prima solo con __CPM_SI1187) */catch(_e){return false;}}
 const EMITTENTI_1187=[{s:"KS",n:"Korward Sport",c:"#1d4ed8"},{s:"RE",n:"Rete Elite",c:"#b91c1c"},{s:"CN",n:"Canale Nord",c:"#047857"},{s:"RG",n:"Radio Gol",c:"#d97706"},{s:"TS",n:"TeleStadio",c:"#6d28d9"},{s:"SP24",n:"Sport 24",c:"#0e7490"}];
+/* [giro 1241 · PO-1468, Antonio 22/12 «nell'infermeria ci sono degli oggetti che lampeggiano sul muro, involontariamente … Mi raccomando a tutte
+   le scene 3D»] FACCE COMPLANARI: un cartello, uno specchio, una fascia di piastrelle appoggiati al muro alla STESSA profondita' (0 mm) o a pochi
+   millimetri si contendono il buffer di profondita' e, mentre la camera fa la carrellata, a ogni fotogramma vince ora l'uno ora l'altro: lampeggiano
+   (sul telefono la profondita' ha meno precisione che sul banco, quindi anche 4-5 mm a 7 m non bastano). Misurato in infermeria: 30 coppie, fra cui
+   il cartello con la croce dentro la fascia «Area medica» (440 cm² a 0 mm), lo specchio sulla fascia del corrimano, le piastrelle a 5 mm dal muro.
+   Rimedio unico per tutte le scene fuori partita: a scena costruita (0,8 s dal primo disegno, poi 4 s e 10 s per i modelli che arrivano dopo) si
+   cercano le coppie di facce rivolte dallo stesso lato, a meno di 12 mm, sovrapposte per piu' di 4 cm² e di aspetto diverso; quella che sta gia'
+   davanti (a pari profondita' la PIU' PICCOLA: il cartello, non il muro) passa davanti con il polygonOffset del suo materiale (copiato, cosi' non tocca chi lo
+   condivide), un gradino per ogni strato su cui poggia. Nessun costo per fotogramma. Rosso window.__CPM_NO_G1241. Testimone window.__CPM_Z1241. */
+function _g1241(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1241);}catch(_e){return true;}}
+function _antiZ1241(scene,nome,rd){try{if(!scene||!_g1241()||typeof THREE==='undefined')return;const u=scene.userData,now=performance.now();if(u.t1241==null){u.t1241=now;u.z1241=0;}const PASSI=[800,4000,10000],nf=scene.children.length+((rd&&rd.info&&rd.info.memory)?rd.info.memory.geometries*1000:0);/* passate fisse, poi una nuova se entra un oggetto o una geometria nuova (un modello caricato tardi, un oggetto creato a meta' scena), al massimo 8 in tutto */
+  const dovuta=u.z1241<PASSI.length?now-u.t1241>=PASSI[u.z1241]:(u.z1241<8&&nf!==u.f1241&&now-(u.u1241||0)>=800);if(!dovuta)return;u.z1241++;u.f1241=nf;u.u1241=now;const t0=performance.now();
+  const T=THREE;scene.updateMatrixWorld(true);const F=[],a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3(),n=new T.Vector3(),UP=new T.Vector3(0,1,0),X=new T.Vector3(1,0,0);
+  scene.traverse(o=>{const m0=Array.isArray(o.material)?o.material[0]:o.material;if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||!m0||m0.depthTest===false||m0.depthWrite===false)return;const g=o.geometry;if(!g||!g.attributes||!g.attributes.position)return;/* un modello con piu' materiali si legge dal primo, come la sonda */
+    const pos=g.attributes.position,ix=g.index,nt=ix?ix.count/3:pos.count/3;if(nt>4000)return;const m=m0,mw=o.matrixWorld,pl=new Map();
+    for(let t=0;t<nt;t++){a.fromBufferAttribute(pos,ix?ix.getX(3*t):3*t).applyMatrix4(mw);b.fromBufferAttribute(pos,ix?ix.getX(3*t+1):3*t+1).applyMatrix4(mw);c.fromBufferAttribute(pos,ix?ix.getX(3*t+2):3*t+2).applyMatrix4(mw);
+      e1.subVectors(b,a);e2.subVectors(c,a);n.crossVectors(e1,e2);const ar=n.length()/2;if(ar<1e-5)continue;n.normalize();const d=n.dot(a);
+      const k=Math.round(n.x*50)+','+Math.round(n.y*50)+','+Math.round(n.z*50)+','+Math.round(d*1000);let q=pl.get(k);if(!q){const U=(Math.abs(n.y)<0.9?UP:X).clone().cross(n).normalize();q={n:n.clone(),d,ar:0,U,V:new T.Vector3().crossVectors(n,U),r:[1e9,-1e9,1e9,-1e9]};pl.set(k,q);}q.ar+=ar;/* il rettangolo si allarga vertice per vertice: nessuna copia */
+      for(const p of [a,b,c]){const x=p.dot(q.U),y=p.dot(q.V),r=q.r;if(x<r[0])r[0]=x;if(x>r[1])r[1]=x;if(y<r[2])r[2]=y;if(y>r[3])r[3]=y;}}
+    o.userData.p1241=pl.size;/* quanti piani ha: 1 = un cartello, una striscia; di piu' = un solido */
+    const look=(m.color?m.color.getHex():-1)+'|'+(m.map?m.map.uuid:'')+'|'+(m.emissive?m.emissive.getHex():-1);
+    for(const q of pl.values()){F.push({o,look,n:q.n,d:q.d,ar:q.ar,U:q.U,V:q.V,r:q.r,nk:Math.round(q.n.x*25)+','+Math.round(q.n.y*25)+','+Math.round(q.n.z*25)});}});
+  F.sort((x,y)=>x.d-y.d);const per=new Map();for(const f of F){let l=per.get(f.nk);if(!l)per.set(f.nk,l=[]);l.push(f);}const lev=new Map();let coppie=0;
+  F.forEach((f,i)=>{f.i=i;});/* le normali vicine al bordo di una casella finiscono nella casella accanto: si confrontano anche le caselle vicine */
+  const vic=v=>{const f=v*25-Math.round(v*25);return f>0.25?[0,1]:f<-0.25?[0,-1]:[0];};/* caselle larghe 1/25, coppie entro 1/50 (dot 0.9998): la casella accanto serve solo dal quarto esterno */
+  for(const A of F){const [qx,qy,qz]=A.nk.split(',').map(Number),VX=vic(A.n.x),VY=vic(A.n.y),VZ=vic(A.n.z);for(const dx of VX)for(const dy of VY)for(const dz of VZ){const l=per.get((qx+dx)+','+(qy+dy)+','+(qz+dz));if(!l)continue;let lo=0,hi=l.length;while(lo<hi){const md=(lo+hi)>>1;if(l[md].d<A.d-0.012)lo=md+1;else hi=md;}/* caselle ordinate per profondita': si guarda solo la finestra di 12 mm */
+      for(let k=lo;k<l.length&&l[k].d<=A.d+0.012;k++){const B=l[k];if(B.i<=A.i||A.o===B.o||A.look===B.look||Math.abs(B.d-A.d)>0.012||A.n.dot(B.n)<0.9998)continue;
+      const W=[];for(const x of [B.r[0],B.r[1]])for(const y of [B.r[2],B.r[3]]){const w=B.U.clone().multiplyScalar(x).addScaledVector(B.V,y);W.push([w.dot(A.U),w.dot(A.V)]);}
+      const X0=Math.max(A.r[0],Math.min(...W.map(p=>p[0]))),X1=Math.min(A.r[1],Math.max(...W.map(p=>p[0]))),Y0=Math.max(A.r[2],Math.min(...W.map(p=>p[1]))),Y1=Math.min(A.r[3],Math.max(...W.map(p=>p[1])));
+      if(!(X1>X0&&Y1>Y0)||(X1-X0)*(Y1-Y0)<0.0004)continue;
+      const dd=B.d-A.d;const [pic,gra]=Math.abs(dd)>0.0005?(dd>0?[B,A]:[A,B]):(A.ar<=B.ar?[A,B]:[B,A]);/* passa davanti chi gia' sta davanti; a pari profondita' la piu' piccola (il cartello sul muro) */
+      coppie++;const lg=lev.get(gra.o)|0;lev.set(pic.o,Math.min(4,Math.max(lev.get(pic.o)|0,lg+1)));}}}/* un gradino per strato (l'ordine per profondita' porta prima gli strati di dietro), al massimo 4 */
+  for(const [o,v] of lev){if(!o.userData.m1241){o.material=Array.isArray(o.material)?o.material.map(x=>x.clone()):o.material.clone();o.userData.m1241=1;}for(const m of (Array.isArray(o.material)?o.material:[o.material])){m.polygonOffset=true;const piano=(o.userData.p1241|0)<=1;m.polygonOffsetFactor=piano?-1*v:0;m.polygonOffsetUnits=-4*v;/* un solido non prende il termine di pendenza: di taglio spingerebbe le sue facce laterali attraverso quelle del vicino (la cassetta del pronto soccorso); niente needsUpdate: e' uno stato del disegno, lo shader non cambia */}}
+  try{const W=window.__CPM_Z1241||(window.__CPM_Z1241={});const prima=W[nome]&&W[nome].passata<u.z1241?W[nome]:null;W[nome]={coppie,spostati:lev.size,passata:u.z1241,ms:+(performance.now()-t0).toFixed(1),msMax:Math.max(prima?prima.msMax:0,+(performance.now()-t0).toFixed(1))};}catch(_e){}}catch(_e){}}
 function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,opp=null,eroe="",testate=[],scala416=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
   React.useEffect(()=>{
@@ -630,7 +664,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
       if(t0!=null&&iL<tLampi.length&&el>=tLampi[iL]){iL++;tL=el;stato.lampi++;const p=lampiP.length?lampiP[Math.floor(rn()*lampiP.length)]:new T.Vector3(-0.6,1.5,1.9);lampo.position.copy(p);lampo.position.z-=0.1;flare.position.copy(p);flare.position.z-=0.02;}
       {const d=el-tL;const a=d>=0&&d<0.22?1-d/0.22:0;lampo.intensity=2.6*a;flareM.opacity=0.9*a;flare.quaternion.copy(cam.quaternion);}
       if(_omb)try{_omb.agg();}catch(_e){}
-      renderer.render(scene,cam);
+      _antiZ1241(scene,'salastampa',renderer);renderer.render(scene,cam);
       try{if(window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('sala1187',renderer,scene,cam);}catch(_e){}
       if(corpo&&((fot%20)===0||fot<90)&&typeof rifaiPelle240==='function'){try{rifaiPelle240(corpo);}catch(_e){}}};
     tick();
@@ -4271,7 +4305,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
           tt.o.visible=!via;}
       }
       if(_omb1029)try{_omb1029.agg(line.children);}catch(_e){}/* [giro 1029 PO-1219] ombre di contatto */
-      renderer.render(scene,cam);misuraCorpi212('presentazione',scene,cam);if(typeof window!=='undefined'&&window.__CPM_G240W)misuraPelle240('presentazione',renderer,scene,cam);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */
+      _antiZ1241(scene,'presentazione',renderer);renderer.render(scene,cam);misuraCorpi212('presentazione',scene,cam);if(typeof window!=='undefined'&&window.__CPM_G240W)misuraPelle240('presentazione',renderer,scene,cam);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */
       t225.fot++;
       if(_t225&&t225.fot===3&&!t225.prova){
         /* PROVA DI DISEGNO della folla a sagome: lo strato da solo, su una tela 64x64, da centrocampo verso la tribuna; zero pixel = lo strato non si disegna su questo dispositivo */
@@ -5293,7 +5327,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       cam.position.copy(cpos);cam.lookAt(caim);
       if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_PARCAM192&&eroe23){try{const _e=new THREE.Vector3();eroe23.getWorldPosition(_e);cam.position.set(_e.x+1.2,_e.y+1.9,_e.z+3.4);cam.lookAt(_e.x,_e.y+1.9,_e.z);}catch(_e){}}/* [giro 192] solo collaudo: primo piano sull'eroe con la coppa */
       men.forEach(m=>{if(m._cg23&&m._cg23.eroe)_dita1029(m);});if(_omb1029p)try{_omb1029p.agg(men);}catch(_e){}/* [giro 1029] subito prima del disegno: le dita dell'eroe (presa sul trofeo) non entrano nel palmo */
-      renderer.render(scene,cam);misuraCorpi212('parata',scene,cam);if(typeof window!=='undefined'&&window.__CPM_G240W)misuraPelle240('parata',renderer,scene,cam);if(((st240.f=(st240.f|0)+1)%20)===0||st240.f<90)for(const m240 of men)rifaiPelle240(m240);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */};
+      _antiZ1241(scene,'parata',renderer);renderer.render(scene,cam);misuraCorpi212('parata',scene,cam);if(typeof window!=='undefined'&&window.__CPM_G240W)misuraPelle240('parata',renderer,scene,cam);if(((st240.f=(st240.f|0)+1)%20)===0||st240.f<90)for(const m240 of men)rifaiPelle240(m240);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */};
     tick();
     const onR=()=>{try{cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};
     window.addEventListener('resize',onR);
@@ -5784,7 +5818,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
       confSys.forEach(ps=>{ps.material.opacity+=((winB?0.95:0)-ps.material.opacity)*0.05;
         if(ps.material.opacity>0.02){const a=ps.geometry.attributes.position.array,v=ps._vel;for(let i=0;i<v.length;i++){a[i*3+1]-=v[i]*0.033;a[i*3]+=Math.sin(t*2+i)*0.004;if(a[i*3+1]<0){a[i*3+1]=4.4;}}ps.geometry.attributes.position.needsUpdate=true;}});
       if(_ombG)_ombG.agg(_glbRootsG);
-      renderer.render(scene,cam);misuraCorpi212('gala',scene,cam);if(typeof window!=='undefined'&&window.__CPM_G240W)misuraPelle240('gala',renderer,scene,cam);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */
+      _antiZ1241(scene,'gala',renderer);renderer.render(scene,cam);misuraCorpi212('gala',scene,cam);if(typeof window!=='undefined'&&window.__CPM_G240W)misuraPelle240('gala',renderer,scene,cam);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */
     };
     loop();
     const onRs=()=>{try{renderer.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix();_fov137();}catch(_e){}};
@@ -7558,7 +7592,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         for(const u of S.tif701){u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}}}
       if(typeof _spalle146==='function'&&typeof _ossa23==='function')for(let i=0;i<uomini.length;i++){try{_spalle146(_ossa23(uomini[i].av));}catch(_e){}}
       if(S.guarda)cam.lookAt(S.guarda);
-      renderer.render(scene,cam);
+      _antiZ1241(scene,'ritiro',renderer);renderer.render(scene,cam);
       if(campoV&&stato.pronta&&(fot%12)===0)testimone518();
       if(campoV){try{if(typeof window!=='undefined'&&window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240(ora489+'-'+(modoAtt||'x'),renderer,scene,cam);}catch(_e){}/* il testimone misura anche il rosso: e' li' che il difetto deve vedersi */
         if(a489&&((fot%20)===0||fot<90))for(const u of uomini){try{rifaiPelle240(u.av);}catch(_e){}}}
@@ -8790,7 +8824,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       if(snap){cp.copy(_tp);cg.copy(_tg);}else{cp.lerp(_tp,Math.min(1,dt*1.4));cg.lerp(_tg,Math.min(1,dt*2.2));}
       cam.position.copy(cp);cam.lookAt(cg);
       if(F)gocce893();/* [giro 893] dopo la camera, prima del disegno */
-      renderer.render(scene,cam);
+      _antiZ1241(scene,'spogliatoio',renderer);renderer.render(scene,cam);
       if(F&&G.pronta&&!fotoRef.current&&s>=TT.acqua+0.45)scatta882();/* [giro 882] lo scatto subito dopo il disegno (senza preserveDrawingBuffer) */
       try{if(window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('spogliatoio-'+b,renderer,scene,cam);}catch(_e){}};
     tick();
@@ -9299,7 +9333,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
       mira.set(Math.min(16,Math.max(-2,x*0.6+1.5))-6.3*kpe,2.4+ke*2.6,ZB-2.5*ke);
       for(let i=0;i<bandiere.length;i++){const tb=bandiere[i]._tela,pa=tb.geometry.attributes.position;for(let j=0;j<pa.count;j++){const xx=pa.getX(j);pa.setZ(j,0.12*Math.sin(xx*2.2-sc*5+i)*(xx+1.2)/2.4);}pa.needsUpdate=true;}cam.lookAt(mira);
       for(let i=0;i<folle.length;i++){const U=folle[i].U;U.uT.value=sc;U.uEx.value=0.55+0.25*Math.sin(sc*1.3)+(sc>TEMPI1020.arrivo-0.5?0.2:0);}
-      renderer.render(scene,cam);fot++;
+      _antiZ1241(scene,'pullman',renderer);renderer.render(scene,cam);fot++;
       if(!G.pronta){G.pronta=true;}
       if(s>=0&&(fot%3===0||!G.bus.length)){cam.updateMatrixWorld(true);_v.set(x,1.9,ZB).project(cam);_t.set(x,3.9,ZB).project(cam);_b.set(x,0,ZB).project(cam);
         G.bus.push([+sc.toFixed(2),+x.toFixed(2)]);G.quadro.push([+sc.toFixed(2),Math.abs(_v.x)<=1&&Math.abs(_v.y)<=1&&_v.z<1?1:0,+((_t.y-_b.y)/2).toFixed(3)]);
@@ -9593,7 +9627,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
       for(const b of lampiRossi)b.material.color.setHex(rosso?0xff1a1a:0x440000);for(const b of lampiBianchi)b.material.color.setHex(bianco?0xffffff:0x445566);if(rosso||bianco)G.lampi++;
       const kp=Math.min(1,Math.max(0,(sc-2.2)/(TEMPI1348.arrivo-2.2))),kpe=kp*kp*(3-2*kp);camP.lerpVectors(camA,camB,kpe);cam.position.copy(camP);
       mira.set(Math.min(30,Math.max(-4,x*0.7))*(1-kpe)-2*kpe,4.2+0.7*kpe,0);cam.lookAt(mira);
-      renderer.render(scene,cam);fot++;
+      _antiZ1241(scene,'aereo',renderer);renderer.render(scene,cam);fot++;
       if(!G.pronta){G.pronta=true;}
       if(s>=0&&(fot%3===0||!G.aereo.length)){cam.updateMatrixWorld(true);_v.set(x,YF,0).project(cam);_t.set(x+16,YF+RF+6,0).project(cam);_b.set(x,0,0).project(cam);
         G.aereo.push([+sc.toFixed(2),+x.toFixed(2)]);G.quadro.push([+sc.toFixed(2),Math.abs(_v.x)<=1&&Math.abs(_v.y)<=1&&_v.z<1?1:0,+((_t.y-_b.y)/2).toFixed(3),+_v.x.toFixed(3),+_v.y.toFixed(3)]);
@@ -9818,7 +9852,7 @@ function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFi
       for(const t of teste){t.h.rotation.z=Math.sin(sc*t.f+t.ph)*t.amp;t.h.rotation.x=Math.cos(sc*t.f*0.8+t.ph)*0.22;}
       paretT.offset.x=sc*0.012;
       const pa=pg.attributes.position;for(let i=0;i<NP;i++){let y=pa.getY(i)+pv[i]*0.016;if(y>17)y=0;pa.setY(i,y);}pa.needsUpdate=true;
-      renderer.render(scene,cam);fot++;G.fot=fot;
+      _antiZ1241(scene,'sorteggio',renderer);renderer.render(scene,cam);fot++;G.fot=fot;
       if(!G.pronta){G.pronta=true;}
       if(s>=0&&(fot%3===0||!G.quadro.length)){cam.updateMatrixWorld(true);_a.set(-WT/2,YB,0).project(cam);_b.set(WT/2,YB+HT,0).project(cam);
         G.quadro.push([+sc.toFixed(2),+Math.min(_a.x,_b.x).toFixed(3),+Math.max(_a.x,_b.x).toFixed(3),+Math.min(_a.y,_b.y).toFixed(3),+Math.max(_a.y,_b.y).toFixed(3)]);if(G.quadro.length>400)G.quadro.shift();}
@@ -10112,7 +10146,7 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
       if(corpo&&SQ.f&&((fot%10)===0||fot<5)){try{/* [giro 992] testimone in tutti e due i bracci, DOPO ogni scrittura della testa: gradi fra lo sguardo (ossa) e la camera */
         SQ.f.head.getWorldPosition(_hp869);const v=SQ.f.vista(new T.Vector3()),t=cam.position.clone().sub(_hp869).normalize();stato.sguardo992={on:_g992()&&!window.__CPM_NO_G869,err:+(Math.acos(Math.max(-1,Math.min(1,v.dot(t))))*180/Math.PI).toFixed(1),err0:SQ.err0};}catch(_e){}}
       if(_omb1029)try{_omb1029.agg();}catch(_e){}/* [giro 1029 PO-1219] ombre di contatto */
-      renderer.render(scene,cam);
+      _antiZ1241(scene,'ufficio',renderer);renderer.render(scene,cam);
       try{if(corpo&&window.__CPM_G869W&&typeof misuraCalotta869==='function')misuraCalotta869(corpo,renderer,scene,cam);}catch(_e){}
       try{if(window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('ufficio',renderer,scene,cam);}catch(_e){}
       if(corpo&&((fot%20)===0||fot<90)&&typeof rifaiPelle240==='function'){try{rifaiPelle240(corpo);}catch(_e){}}};
@@ -10812,7 +10846,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       const k=Math.min(1,(now-stato.t0)/DURATA863),e=k*k*(3-2*k);
       cam.position.set(camA[0]+(camB[0]-camA[0])*e,camA[1]+(camB[1]-camA[1])*e,camA[2]+(camB[2]-camA[2])*e);cam.lookAt(guarda[0],guarda[1],guarda[2]);
       if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CAM1234){const q=window.__CPM_CAM1234;cam.position.set(q.p[0],q.p[1],q.p[2]);cam.lookAt(q.g[0],q.g[1],q.g[2]);}/* [PO-1234] solo banco: primo piano di un bambino per la foto */
-      renderer.render(scene,cam);stato.fotogrammi=fot;
+      _antiZ1241(scene,'impegno',renderer);renderer.render(scene,cam);stato.fotogrammi=fot;
       try{if(typeof misuraCorpi212==='function')misuraCorpi212('impegno',scene,cam);}catch(_e){}
       try{if(typeof window!=='undefined'&&window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('impegno-'+tipo,renderer,scene,cam);}catch(_e){}
       if(eroe&&(fot<90||(fot%30)===0)){try{rifaiPelle240(eroe.av);}catch(_e){}}};
@@ -11207,7 +11241,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
       const k=Math.min(1,(now-stato.t0)/DURATA1018),e=k*k*(3-2*k);
       cam.position.set(camA[0]+(camB[0]-camA[0])*e,camA[1]+(camB[1]-camA[1])*e,camA[2]+(camB[2]-camA[2])*e);cam.lookAt(guarda[0],guarda[1],guarda[2]);
       if(_omb1029)try{_omb1029.agg();}catch(_e){}/* [giro 1029 PO-1219] ombre di contatto */
-      renderer.render(scene,cam);stato.fotogrammi=fot;
+      _antiZ1241(scene,'infermeria',renderer);renderer.render(scene,cam);stato.fotogrammi=fot;
       if(stato.pronta){fotP++;try{if(fotP===3||fotP%5===0){if(eroe)strada(eroe,'eroe');if(medico)strada(medico,'medico');}
         if(fotP===6||fotP%60===0){const D={};if(eroe)D.eroe=dentro(eroe,2);if(medico)D.medico=dentro(medico,3);stato.dentro=D;}}catch(_e){stato.errTest=String(_e&&_e.message||_e).slice(0,80);}}
       try{if(typeof window!=='undefined'&&window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('infermeria',renderer,scene,cam);}catch(_e){}
@@ -11606,7 +11640,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
       if(fase===5){for(let i=0;i<TEMPI1019.lampi.length;i++){if(el>=TEMPI1019.lampi[i]&&!lampoT[i]){lampoT[i]=1;tLampo=el;stato.lampi++;}}const d=el-tLampo;lampo.intensity=d>=0&&d<0.25?6*(1-d/0.25):0;lampo.position.copy(cam.position);lampo.position.y+=0.3;}
       if(E0&&E0.B&&P0&&P0.B&&(fot%3)===0){if(fase>=1&&fase<=3){segna(E0,'eroe');segna(P0,'pres');stato.mani.n++;fermo(P0,'seduti');}if(fase===5)fermo(E0,'foto');}
       if(_omb1029)try{_omb1029.agg();}catch(_e){}/* [giro 1029 PO-1219] ombre di contatto */
-      renderer.render(scene,cam);
+      _antiZ1241(scene,'firma',renderer);renderer.render(scene,cam);
       try{if(window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('firma',renderer,scene,cam);}catch(_e){}
       if((fot%20)===0||fot<90){for(const u of [E0,P0])if(u&&typeof rifaiPelle240==='function'){try{rifaiPelle240(u.av);}catch(_e){}}}};
     tick();
@@ -11949,7 +11983,7 @@ function BordoCampoStage876({club=null,coachName="mister"}){
         corpo.updateMatrixWorld(true);for(const k in M.ossa){M.ossa[k].getWorldPosition(_hp);const L=M.lim[k]||(M.lim[k]=[1e9,-1e9,1e9,-1e9,1e9,-1e9]);[_hp.x,_hp.y,_hp.z].forEach((v,i)=>{if(v<L[2*i])L[2*i]=v;if(v>L[2*i+1])L[2*i+1]=v;});
           M[k]=+(100*Math.hypot(L[1]-L[0],L[3]-L[2],L[5]-L[4])).toFixed(1);}M.n++;}catch(_e){}}
       if(scene.userData.omb1029)try{scene.userData.omb1029.agg();}catch(_e){}/* [giro 1029 PO-1219] ombre di contatto */
-      renderer.render(scene,cam);
+      _antiZ1241(scene,'bordocampo',renderer);renderer.render(scene,cam);
       try{if(window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('bordocampo876',renderer,scene,cam);}catch(_e){}
       if(corpo&&((fot%20)===0||fot<90)&&typeof rifaiPelle240==='function'){try{rifaiPelle240(corpo);}catch(_e){}}};
     tick();
@@ -12249,7 +12283,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
       for(const u of uomini){u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}if(_g991())aTerra(u);}
       const C=CAM[fase],t0=fase==='fila'?0:FASE883,t1=fase==='fila'?FASE883:DURATA883,k=Math.max(0,Math.min(1,(el-t0)/(t1-t0))),e=k*k*(3-2*k);
       cam.position.set(C.a[0]+(C.b[0]-C.a[0])*e,C.a[1]+(C.b[1]-C.a[1])*e,C.a[2]+(C.b[2]-C.a[2])*e);cam.lookAt(C.g[0],C.g[1],C.g[2]);
-      renderer.render(scene,cam);stato.fotogrammi=fot;
+      _antiZ1241(scene,'autografi',renderer);renderer.render(scene,cam);stato.fotogrammi=fot;
       if(!stato.foto&&el>=FLASH883&&stato.pronta){/* la foto ricordo: il fotogramma appena disegnato (stesso compito del disegno: il buffer e' ancora pieno) */
         try{const cv=renderer.domElement,w=cv.width,h=cv.height,s=Math.min(1,480/Math.max(w,h)),c2=document.createElement("canvas");c2.width=Math.round(w*s);c2.height=Math.round(h*s);
           c2.getContext("2d").drawImage(cv,0,0,c2.width,c2.height);const url=c2.toDataURL("image/jpeg",0.82);stato.foto={w:c2.width,h:c2.height,t:Math.round(el)};if(fotoCb.current)fotoCb.current(url);}catch(_e){stato.foto={errore:String(_e&&_e.message||_e).slice(0,80)};}}
