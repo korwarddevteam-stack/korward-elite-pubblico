@@ -60,7 +60,12 @@ await sleep(700);
 const snaps = [], attese = [];
 let secchi = 0, scene = 0;
 const BUDGET = +(process.env.CPM_BUDGET_MS || 450000), T0 = Date.now();/* [giro 797] tetto di tempo (default 7,5 min): a CPU 4x una scena vera costa ~65 s */
-for (let round = 0; round < SCENE_TARGET * 4 && scene < SCENE_TARGET && !(BUDGET && Date.now() - T0 > BUDGET); round++) {
+/* [giro 1165] sul runner del treno il tetto di tempo chiudeva la corsa con 1 solo salto giudicato (CIECO = rosso, 0 scoperti): sul banco
+   4 scene in 7,5 min. Se allo scadere i salti giudicati (stesso conto del verdetto sotto) sono meno di 3, si continua fino a 1,6 volte il
+   tetto, poi il verdetto resta quello di sempre. */
+const giudicatiOra = () => snaps.filter(s => s.d >= SOGLIA && !s.held && !s.nascosto).length + attese.filter(s => s.d >= SOGLIA).length;
+const scaduto = () => BUDGET && Date.now() - T0 > (giudicatiOra() >= 3 ? BUDGET : 1.6 * BUDGET);
+for (let round = 0; round < SCENE_TARGET * 4 && scene < SCENE_TARGET && !scaduto(); round++) {
   const inPlay = (await matchPhase(page)) === 'playing';/* [giro 797] la fase da __CPM_PHASE, mai da __CPM_STATE (7.494) */
   if (!inPlay) {
     if (++secchi >= 12) { secchi = 0; try { await openMatch(page, port, { skipLoadAll: true }); await sleep(700); } catch (e) { break; } }
