@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-/* [giro XSTADI — Antonio 22/12 «nuovi template di stadi, molto spesso sono tutti uguali»] GUARDIANO delle tre sagome nuove
+/* [giro 1239 PO-1466 — Antonio 22/12 «nuovi template di stadi, molto spesso sono tutti uguali»] GUARDIANO delle tre sagome nuove
    (quattro tribune · ferro di cavallo · stadio dell'arco). Tre misure per braccio:
    (1) CENSIMENTO su tutti i club professionistici: la quota del modello piu' frequente in ciascun campionato (prima: 15 su 18 in
        Germania, 14 su 18 in Premier), ogni sagoma nuova assegnata ad almeno 5 club, stessa scheda due volte (deterministica).
    (2) COSTRUZIONE: ogni sagoma forzata si costruisce senza errori, col suo segno (arco · tabellone · frontone sulla Sud), e non costa
        piu' mesh dello stesso impianto nel braccio rosso (+10): misurato quattro 227/253 · ferro 298/318 · vela 310/345.
    (3) PULLMAN: un club con lo stadio dell'arco mostra l'arco anche all'arrivo del pullman.
-   Verde: quota massima <= 45%, sagome e segni presenti. Rosso (__CPM_NO_GXSTADI): quota massima >= 75%, nessun segno. Uscita 0 solo
-   con verde VERDE e rosso ROSSO. Uso: node stadi-xstadi.mjs */
+   Verde: quota massima <= 45%, sagome e segni presenti. Rosso (__CPM_NO_G1239): quota massima >= 75%, nessun segno. Uscita 0 solo
+   con verde VERDE e rosso ROSSO. Uso: node stadi-1239.mjs */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
@@ -16,7 +16,7 @@ const NUOVE = ['quattro', 'ferro', 'vela'], CAP = { quattro: 20000, ferro: 30000
 async function apri(o) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_TOD = 'day'; if (o.tpl) { window.__CPM_STADIUM_TPL_FORCE = o.tpl; window.__CPM_STADIUM_CAP_FORCE = o.cap; } if (o.r) window.__CPM_NO_GXSTADI = 1; }, o);
+  await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_TOD = 'day'; if (o.tpl) { window.__CPM_STADIUM_TPL_FORCE = o.tpl; window.__CPM_STADIUM_CAP_FORCE = o.cap; } if (o.r) window.__CPM_NO_G1239 = 1; }, o);
   await openMatch(page, port, { skipLoadAll: true, name: 'Xstadi' }); await sleep(600);
   return { page, errs };
 }
@@ -34,12 +34,12 @@ async function braccio(rosso) {
   out.errori.push(...errs); await page.close();
   out.build = {};
   for (const k of NUOVE) { const { page: p, errs: e } = await apri({ tpl: k, cap: CAP[k], r: rosso });
-    await p.evaluate(() => window.__CPM_FORCE_SIT(13, true)); await p.waitForFunction(() => !!window.__CPM_XSTADI, null, { timeout: 30000 }).catch(() => {});
-    out.build[k] = await p.evaluate(() => { const x = window.__CPM_XSTADI || {}, s = window.__CPM_STADI246 || {}; return { kind: x.kind || null, arco: x.arco || null, tab: x.tabellone || null, gable: !!s.gable, mesh: s.meshes || null, fail: window.__CPM_STADFAIL || null }; });
+    await p.evaluate(() => window.__CPM_FORCE_SIT(13, true)); await p.waitForFunction(() => !!window.__CPM_X1239, null, { timeout: 30000 }).catch(() => {});
+    out.build[k] = await p.evaluate(() => { const x = window.__CPM_X1239 || {}, s = window.__CPM_STADI246 || {}; return { kind: x.kind || null, arco: x.arco || null, tab: x.tabellone || null, gable: !!s.gable, mesh: s.meshes || null, fail: window.__CPM_STADFAIL || null }; });
     out.errori.push(...e); await p.close(); }
   if (out.cens.vela || rosso) { const club = out.cens.vela || (await (async () => null)());
     const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(ctx); const p = await ctx.newPage();
-    await p.addInitScript(o => { window.__CPM_GLB = false; if (o.r) window.__CPM_NO_GXSTADI = 1; }, { r: rosso });
+    await p.addInitScript(o => { window.__CPM_GLB = false; if (o.r) window.__CPM_NO_G1239 = 1; }, { r: rosso });
     await p.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
     await p.waitForFunction(() => typeof window.__CPM_APRI1020 === 'function', null, { timeout: 60000 }).catch(() => {});
     const opp = club || (await p.evaluate(() => (window.__CPM_CLUBS || []).find(c => { try { return window.stadiumConfigFor(c).template === 'vela'; } catch (e) { return false; } }) || null));
