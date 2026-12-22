@@ -1185,6 +1185,7 @@
     "testo-fuori-2112": "node testo-fuori-2112.mjs",
     "presa-2112": "node presa-2112.mjs",
     "parata-1270": "node parata-1270.mjs",
+    "angolo-1274": "node angolo-1274.mjs",
     "angolo-1273": "node angolo-1273.mjs",
     "angolo-1271": "node angolo-1271.mjs",
     "punizione-1272": "node punizione-1272.mjs",

@@ -4098,8 +4098,8 @@ S("🔴 RIGORE! Sul dischetto.",["area"],{x:[88,89],y:[48,52]},{x:[88,89],y:[49,
   A("💥 Angolato rasoterra","tiro",10,"goal","miss",10),A("🎯 Cucchiaio","tecnica",-4,"goal","miss_easy",8),A("⚡ Centro-alto","tiro",5,"goal","miss",10)],true,0,"🤫 Il silenzio dello stadio è assordante. Tutto fermo. Solo tu e il portiere.",`off`,null,{pressure:"none",support:0,nearby_def:0,lanes:[]}),
 
 /* === AREA — SET PIECES === */
-S("🏳️ Corner! Attacca il secondo palo.",["area"],{x:[76,96],y:[20,80]},{x:[78,88],y:[30,70]},[
-  A("✈️ Stacco di testa","fisico",5,"goal","miss",16),A("🦵 Tiro al volo","tiro",-4,"goal","miss",14),A("🤝 Sponda per compagno","passaggio",5,"assist","nothing",7)],false,-1,"","off",null,{pressure:"high",support:3,nearby_def:3,lanes:[],cn:{fpCross:true,fpHeader:true}}),
+S("🏳️ Corner! Attacca il secondo palo.",["area"],...((typeof window!=="undefined"&&window.__CPM_NO_G1274)?[{x:[76,96],y:[20,80]},{x:[78,88],y:[30,70]}]:[{x:[80,96],y:[50,68]},{x:[86,92],y:[55,63]}]),[/* [giro 1274 PO-1501, rosso __CPM_NO_G1274] l'eroe nasceva in y 30-70 e la bandierina si metteva DAL SUO LATO: «Attacca il secondo palo» si giocava sempre sul primo palo (misurato: eroe a y 30 con corner da y 2,5). Ora l'eroe sta oltre il secondo palo e il corner arriva dalla bandierina opposta (tactic.far, come gi80). */
+  A("✈️ Stacco di testa","fisico",5,"goal","miss",16),A("🦵 Tiro al volo","tiro",-4,"goal","miss",14),A("🤝 Sponda per compagno","passaggio",5,"assist","nothing",7)],false,-1,"","off",null,{pressure:"high",support:3,nearby_def:3,lanes:[],cn:{fpCross:true,fpHeader:true},...((typeof window!=="undefined"&&window.__CPM_NO_G1274)?{}:{far:true})}),
 S("✈️ Cross in area! Attacca il pallone.",["area"],{x:[74,96],y:[18,82]},{x:[76,86],y:[28,72]},[
   A("✈️ Colpo di testa","fisico",5,"goal","miss",15),A("🦵 Tiro di prima","tiro",-2,"goal","miss",13),A("🤸 Deviazione di prima","tecnica",-8,"goal","miss",10)],false,-1,"","off",null,{pressure:"high",support:2,nearby_def:3,lanes:[]}),
 
