@@ -1297,6 +1297,7 @@
     "prepartita-pc-300": "node prepartita-pc-300.mjs",
     "prepartita-509": "node prepartita-509.mjs",
     "prepartita-1240": "node prepartita-1240.mjs",
+    "prepartita-1243": "node prepartita-1243.mjs",
     "misura-253b": "node misura-253b.mjs",
     "misura-253c": "node misura-253c.mjs",
     "tocco3d-219": "node tocco3d-219.mjs",

@@ -38462,6 +38462,26 @@ function _testi917(dallaPanchina){
 function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,league,onContinue,onSkip,scoutReport,scoutLoading,onShowScout,matchWeight=1,matchContext,weatherObj=null,kickoffHour=null,onBack=null,onSimulate=null,roundLabel=null,exClub=null,mySide=null,onSolo243=null,padre852=null,benchMin=null}){/* [giro 852] padre852: {nome,consiglio,tribuna} il consiglio del padre nei momenti chiave */const _T917=_testi917(!!benchMin);/* [giro 243 PO-508] onSolo243: «Gioca solo i momenti salienti» da titolare in ogni gara (LiveMatch decide quando) *//* [7.999.49 parte A] mySide: quale delle due e' la squadra del giocatore *//* [7.313.0] exClub: l'avversario e' una EX squadra dell'eroe *//* [7.32.7 collaudo PO] roundLabel: giornata/turno della competizione *//* [7.14.0 collaudo PO «non posso simulare!»] onSimulate: le gare di NAZIONALE entrate dal CTA finivano su questa schermata SENZA uscita né Simula (6.80 vieta l'abbandono) → ora il bottone c'è qui *//* [6.77.0 collaudo PO] onBack: ritorno alla dashboard in caso di cambio idea (prima solo ESC da desktop) */
   /* [6.3.3 BUG-WX] meteo/orario REALI (seedati) della partita, passati da LiveMatch → niente più valori
      casuali che cambiavano entrando in campo e a ogni reload. Fallback ai vecchi pick() se assenti. */
+  /* [giro 1243 · Antonio 22/12 «bisogna evitarlo assolutamente» lo scorrimento] LA PRE-PARTITA SI ADATTA ALL'ALTEZZA. Dopo ogni disegno,
+     se la pagina scorre, si toglie la riga meno importante che resta (_liv sale di uno), fino a starci: tipo di stadio, consiglio giallo,
+     «Quando c'e'…» del piano, stile dell'avversario, parole del mister, secondo consiglio, nota dello studio, padre, contesto del big
+     match, spettatori/meteo/orario, primo consiglio, la scheda del mister, la riga dell'ex. Se lo spazio cresce si riparte da zero.
+     I testi non si rimpiccioliscono. Sul banco window.__CPM_PP1243 provoca il caso peggiore (competizione, giornata, righe in piu',
+     testi lunghi). Rosso __CPM_NO_G1243 = la 7.999.546 (nessun adattamento). */
+  const _b1243=!(typeof window!=="undefined"&&(window.__CPM_NO_G1243||window.__CPM_NO_G1240||window.__CPM_NO_G1233||window.__CPM_NO_G509));
+  const _MAX1243=13;const [_liv,_setLiv]=useState(0);const _ppRef=useRef(null);
+  const _via=k=>_b1243&&_liv>=k;
+  React.useLayoutEffect(()=>{if(!_b1243||_liv>=_MAX1243)return;const pp=_ppRef.current;const sc=pp&&pp.closest(".cpm-scroll");if(sc&&sc.scrollHeight-sc.clientHeight>1)_setLiv(l=>Math.min(_MAX1243,l+1));});
+  useEffect(()=>{if(!_b1243||typeof ResizeObserver==="undefined")return;const pp=_ppRef.current;const sc=pp&&pp.closest(".cpm-scroll");if(!sc)return;let w=sc.clientWidth,h=sc.clientHeight;
+    const ro=new ResizeObserver(()=>{if(sc.clientWidth!==w||sc.clientHeight!==h){w=sc.clientWidth;h=sc.clientHeight;_setLiv(0);}else if(sc.scrollHeight-sc.clientHeight>1)_setLiv(l=>Math.min(_MAX1243,l+1));});
+    ro.observe(sc);ro.observe(pp);return()=>ro.disconnect();},[_b1243]);
+  if(typeof window!=="undefined")window.__CPM_LIV1243=_liv;
+  const [,_tick1243]=useState(0);useEffect(()=>{if(!_CPM_TEST)return;const f=()=>{_setLiv(0);_tick1243(x=>x+1);};window.addEventListener("cpm-pp1243",f);return()=>window.removeEventListener("cpm-pp1243",f);},[]);/* banco: ridisegna col caso nuovo */
+  const _pg=(_CPM_TEST&&typeof window!=="undefined"&&window.__CPM_PP1243)||null;
+  if(_pg){if(_pg.lega)league=_pg.lega;if(_pg.giornata)roundLabel=_pg.giornata;if(_pg.big)matchWeight=Math.max(matchWeight,_pg.big);if(_pg.contesto)matchContext=_pg.contesto;
+    if(_pg.ex)exClub={side:mySide==="away"?"home":"away",line:_pg.ex};if(_pg.padre)padre852={nome:"Papà",consiglio:_pg.padre,tribuna:true};if(_pg.simula&&!onSimulate)onSimulate=()=>{};
+    if(_pg.stadio)stadium=_pg.stadio;if(_pg.casa)homeTeam={...homeTeam,name:_pg.casa};if(_pg.ospite)awayTeam={...awayTeam,name:_pg.ospite};
+    if(_pg.lungo&&scoutReport&&scoutReport.exploits)scoutReport={...scoutReport,exploits:scoutReport.exploits.map(e=>({...e,tip:e.tip+" "+_pg.lungo})),solid:scoutReport.solid?{...scoutReport.solid,tip:scoutReport.solid.tip+" "+_pg.lungo}:scoutReport.solid};}
   const _wDisp60=(typeof weatherNightDisp==="function")?weatherNightDisp(weatherObj,(kickoffHour!=null&&kickoffHour>=21)):weatherObj;/* [7.260.0] pre-partita coerente con la scena notturna */
   const weather=_wDisp60?`${_wDisp60.e||"☀️"} ${_wDisp60.name||"Sereno"}`:pick(["☀️ Sereno","🌥️ Nuvoloso","🌧️ Pioggia leggera","⛅ Parzialmente nuvoloso"]);
   const time=(kickoffHour!=null)?`${kickoffHour}:00`:pick(["15:00","17:30","18:00","20:45","19:00"]);
@@ -38479,7 +38499,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
   const _cs99=_compId99==="NAT"?{..._cs99base,label:(leagueName==="Nazionale"?"Competizione Nazionale":leagueName)}:_cs99base;/* [6.47.0] banner nazionale con la competizione SPECIFICA (Europeo/Mondiale/Coppa delle Nazioni) invece del generico */
   const isBigMatch=matchWeight>=6;
   const _c876=(arguments[0]&&arguments[0].compito876)||null;
-  const _p381=(arguments[0]&&arguments[0].piano381)||null;
+  let _p381=(arguments[0]&&arguments[0].piano381)||null;if(_pg&&_pg.lungo&&_p381)_p381={..._p381,parole:_p381.parole+" "+_pg.lungo};
   const _n1233=!(typeof window!=="undefined"&&(window.__CPM_NO_G1233||window.__CPM_NO_G509));
   const _b1240=_n1233&&!(typeof window!=="undefined"&&window.__CPM_NO_G1240);/* [giro 1240 · Antonio 22/12 «la schermata con il pulsante e' davvero brutta… massimo livello di qualita'»] prepartita ricomposta: «Torna alla home» in una barra sua sopra la testata (non piu' schiacciato e tagliato in cima alla scheda), stile della barra delle formazioni; lo stile dell'avversario in una riga centrata sotto le due squadre (non una pillola a capo in una colonna sola); i due tasti secondari pieni e della stessa altezza, la nota dello studio fra i consigli del mister. Rosso __CPM_NO_G1240 = la 7.999.536 *//* il rosso del 509 rimette anche il tasto in fondo: e' il difetto che quel braccio provoca *//* [giro 1233] la nota «Apri l'analisi…» sta nel tasto Analisi, non in una riga sotto (la schermata non scorre). Rosso __CPM_NO_G1233 */
   const _s392=(arguments[0]&&arguments[0].studio392)||null;/* [PO-392] {fatto}: studio gia' fatto in settimana o analisi aperta */
@@ -38532,7 +38552,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
       {!_b1240&&(mySide?lato!==mySide:lato==="away")&&(()=>{const p=getClubPersona(t);return p?<div style={{fontSize:FS.caption,color:TH.muted,background:TH.surface2,borderRadius:RAD.pill,padding:"2px 8px",marginTop:4,display:"inline-block"}}>{p.e} {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"":"Gioca: "}{p.desc.toLowerCase()}</div>:null;})()}{/* [7.999.49 parte A] lo stile spiegato (desc), non il solo nome */}
     </div>);
     return(
-    <div data-cpm="prepartita23" style={{width:"100%",display:"flex",flexDirection:"column",gap:_sb(SP.md),...(_g114()?{flex:"1 0 auto"}:{})/* [giro 114 G184-01] schermata piena */}}>
+    <div data-cpm="prepartita23" ref={_ppRef} data-liv1243={_b1243?_liv:undefined} style={{width:"100%",display:"flex",flexDirection:"column",gap:_sb(SP.md),...(_g114()?{flex:"1 0 auto"}:{})/* [giro 114 G184-01] schermata piena */}}>
       {onBack&&_b1240&&<div data-cpm="barra-1240" style={{display:"flex",alignItems:"center",marginBottom:_cz509?-2:0}}>{/* [giro 1240] la barra del ritorno: a sinistra, in alto, fuori dalla scheda (come «Indietro» delle formazioni, giro 294) */}<Btn data-cpm="indietro-1233" onClick={onBack} v="ghost" title="Torna alla home (Esc)" style={{display:"inline-flex",alignItems:"center",gap:SP.sm,minHeight:44,padding:`0 ${SP.md}px 0 ${SP.sm+2}px`,background:TINTE.inc,border:"1px solid "+TINTE.bordo,borderRadius:RAD.pill,color:TH.text,fontSize:FS.small,fontWeight:FW.bold,letterSpacing:.2,whiteSpace:"nowrap"}}><span aria-hidden="true" style={{display:"inline-block",width:8,height:8,borderLeft:"2px solid currentColor",borderBottom:"2px solid currentColor",transform:"translateX(2px) rotate(45deg)",flexShrink:0}}/>Torna alla home</Btn></div>}
       <Card data-cpm={_g287()?"testata287":undefined}/* [giro 287] da PC altezza dal contenuto (src/19) */ style={{padding:_cz509?`${_n1233?SP.xs:SP.sm}px ${SP.md}px`:`${SP.md}px ${SP.lg}px`,...(_g114()?{flex:"1 0 auto",display:"flex",flexDirection:"column",justifyContent:"space-evenly"}:{})}}>
         {onBack&&_n1233&&!_b1240&&<div style={{display:"flex",justifyContent:"flex-start",marginTop:-SP.sm,marginBottom:-SP.xs}}>{/* [giro 1233 · Antonio 22/12 «tasto torna alla home in alto a sinistra, evita lo scroll»] «Torna alla home» sta in cima a sinistra, come prima del giro 509, non in fondo alla pila dei tasti: la schermata e' piu' corta di una riga di tasto e il tasto si raggiunge senza scorrere. Rosso __CPM_NO_G1233 */}<Btn data-cpm="indietro-1233" onClick={onBack} v="ghost" size="sm" style={{minHeight:44}}>Torna alla home</Btn></div>}
@@ -38541,45 +38561,46 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
           :<span data-cpm="pillola-comp108" style={{display:"inline-flex",alignItems:"center",gap:6,background:TINTE.inc,border:"1px solid "+TINTE.bordo,color:TINTE.testo,borderRadius:RAD.pill,padding:"4px 12px 4px 6px",fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:.6,textTransform:"uppercase"}}><span aria-hidden="true" style={{width:18,height:12,borderRadius:RAD.xs,background:_cs99.bg,flexShrink:0,boxShadow:"inset 0 0 0 1px rgba(255,255,255,0.18)"}}/>{_cs99.e} {_cs99.label}</span>}{/* [giro 108 G180-07] la sfumatura della bandiera sotto il testo bianco scendeva a 1,40:1 (Premier Division: bianco-rosso-bianco). La pillola va su fondo pieno notte e la bandiera resta come campione di colore accanto. Rosso __CPM_NO_G108_07 */}
           {roundLabel&&<span data-cpm="giornata1233" style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{roundLabel}</span>}
         </div>
-        {isBigMatch&&<div style={{marginTop:SP.sm}}><Badge tone={isEpic?"info":"loss"} size="sm">{isEpic?"Partita epica":"Big match"}</Badge>{matchContext&&<span style={{fontSize:FS.small,color:TH.muted,marginLeft:8}}>{matchContext}</span>}</div>}
-        {exClub&&<div style={{marginTop:SP.sm,fontSize:FS.small,color:TH.txAmber,fontWeight:FW.semibold}}>Il ritorno da ex · {exClub.line}</div>}
-        {padre852&&<div data-cpm="padre852" style={{marginTop:SP.sm,fontSize:FS.small,color:TH.text,lineHeight:1.45}}><strong>👨 {padre852.tribuna?"In tribuna c'è tuo padre":"Tuo padre ti scrive"}</strong> · «{padre852.consiglio}»</div>}{/* [giro 852] */}
+        {isBigMatch&&<div style={{marginTop:SP.sm}}><Badge tone={isEpic?"info":"loss"} size="sm">{isEpic?"Partita epica":"Big match"}</Badge>{matchContext&&!_via(9)&&<span style={{fontSize:FS.small,color:TH.muted,marginLeft:8}}>{matchContext}</span>}</div>}
+        {exClub&&!_via(13)&&<div style={{marginTop:SP.sm,fontSize:FS.small,color:TH.txAmber,fontWeight:FW.semibold}}>Il ritorno da ex · {exClub.line}</div>}
+        {padre852&&!_via(8)&&<div data-cpm="padre852" style={{marginTop:SP.sm,fontSize:FS.small,color:TH.text,lineHeight:1.45}}><strong>👨 {padre852.tribuna?"In tribuna c'è tuo padre":"Tuo padre ti scrive"}</strong> · «{padre852.consiglio}»</div>}{/* [giro 852] */}
         <div data-cpm="sfida-1240">{/* [giro 1240] sfida e stile dell'avversario restano insieme quando la schermata piena allarga la testata */}
         <div style={{display:"grid",gridTemplateColumns:"1fr auto 1fr",alignItems:"start",gap:SP.md,margin:_cz509?`${SP.sm}px 0 ${SP.sm}px`:`${SP.lg}px 0 ${SP.md}px`}}>
           <Squadra t={homeTeam} lato="home"/>
           <div style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.faint,marginTop:_cz509?14:18}}>VS</div>
           <Squadra t={awayTeam} lato="away"/>
         </div>
-        {_b1240&&(()=>{const t=mySide==="away"?homeTeam:awayTeam;const p=getClubPersona(t);return p?<div style={{display:"flex",justifyContent:"center",marginTop:-SP.xs,marginBottom:_cz509?SP.xs:SP.md}}><div data-cpm="stile-1240" style={{maxWidth:"100%",fontSize:FS.caption,lineHeight:1.35,color:TH.muted,background:TH.surface2,borderRadius:RAD.pill,padding:"4px 12px",textAlign:"center",overflowWrap:"anywhere"}}><span aria-hidden="true">{p.e} </span><span style={{color:TH.text,fontWeight:FW.semibold}}>{t?.name||t?.n}</span> · {p.desc.toLowerCase()}</div></div>:null;})()}{/* [giro 1240] lo stile dell'avversario centrato sotto la sfida, su una riga sola dove ci sta */}</div>
+        {_b1240&&!_via(4)&&(()=>{const t=mySide==="away"?homeTeam:awayTeam;const p=getClubPersona(t);return p?<div style={{display:"flex",justifyContent:"center",marginTop:-SP.xs,marginBottom:_cz509?SP.xs:SP.md}}><div data-cpm="stile-1240" style={{maxWidth:"100%",fontSize:FS.caption,lineHeight:1.35,color:TH.muted,background:TH.surface2,borderRadius:RAD.pill,padding:"4px 12px",textAlign:"center",overflowWrap:"anywhere"}}><span aria-hidden="true">{p.e} </span>{_b1243?<>Avversario <span style={{color:TH.text,fontWeight:FW.semibold}}>{p.desc.toLowerCase()}</span></>:<><span style={{color:TH.text,fontWeight:FW.semibold}}>{t?.name||t?.n}</span> · {p.desc.toLowerCase()}</>}</div></div>:null;})()}{/* [giro 1240] lo stile dell'avversario centrato sotto la sfida, su una riga sola dove ci sta */}</div>
         <div data-cpm={_g287()?"pp-info287":undefined} style={{display:"grid",gridTemplateColumns:!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"1fr 1fr 1fr":"1fr 1fr",...(_g1219()&&!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?{display:"flex",flexWrap:"wrap"}:{})/* [giro 1219] le tre colonne del giro 1160P solo finche' ci stanno: col testo ingrandito dal telefono (200 % a 360-375 px) «SPETTATORI» finiva sopra «METEO» e «Pioggia» era tagliata. Ora e' una fila che va a capo: ogni voce larga almeno quanto il suo contenuto, Stadio su una riga sua. Rosso __CPM_NO_G1219 = griglia fissa a tre colonne */,gap:_cz509?`${SP.xs}px ${SP.sm}px`:SP.sm,borderTop:"1px solid "+TH.divider,paddingTop:_cz509?SP.sm:SP.md}}>
-          {[{l:"Stadio",v:stadium||"–",s:(typeof stadiumKindLabel==="function")?stadiumKindLabel(stadiumKind):null},{l:"Spettatori",v:(attendance||0).toLocaleString("it-IT")},{l:"Meteo",v:weather},{l:"Orario",v:time}].map(x=>(
+          {[{l:"Stadio",v:stadium||"–",s:(typeof stadiumKindLabel==="function")?stadiumKindLabel(stadiumKind):null},{l:"Spettatori",v:(attendance||0).toLocaleString("it-IT")},{l:"Meteo",v:weather},{l:"Orario",v:time}].filter(x=>x.l==="Stadio"||!_via(10)).map(x=>(
             <div key={x.l} style={{minWidth:0,...(x.l==="Stadio"&&!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?{gridColumn:"1 / -1"}:{}),...(_g1219()&&!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?(x.l==="Stadio"?{flex:"1 1 100%"}:{flex:"1 1 0",minWidth:"max-content"}):{})}}>
               <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:.8,...(_n1233&&x.l==="Stadio"?{display:"inline",marginRight:SP.sm}:{})}}>{x.l}</div>
-              <div className="cpm-num" style={{...(_n1233&&x.l==="Stadio"?{display:"inline"}:{}),fontSize:FS.small,fontWeight:FW.semibold,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.v}</div>
-              {x.s&&<div data-cpm="tipo-stadio" style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.s}</div>}{/* [giro 64 PO-071] tipologia dell'impianto */}
+              <div className="cpm-num" style={{...(_n1233&&x.l==="Stadio"?{display:"inline"}:{}),...(_b1243&&x.l==="Stadio"?{display:"inline"}:{}),fontSize:FS.small,fontWeight:FW.semibold,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.v}</div>
+              {x.s&&_b1243&&!_via(1)&&<span data-cpm="tipo-stadio" style={{fontSize:FS.caption,color:TH.muted}}> · {x.s}</span>}{/* [giro 1243] il tipo d'impianto sulla riga dello stadio, non su una sua */}
+              {x.s&&!_b1243&&<div data-cpm="tipo-stadio" style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.s}</div>}{/* [giro 64 PO-071] tipologia dell'impianto */}
             </div>))}
         </div>
       </Card>
-      {((scoutReport&&scoutReport.exploits)||_p381)&&(
+      {((scoutReport&&scoutReport.exploits)||_p381)&&!_via(12)&&(
         <Card style={{padding:_cz509?`${_n1233?SP.xs:SP.sm}px ${SP.md}px`:`${SP.md}px ${SP.lg}px`}}>
           <SectionHeader style={_n1233?{marginBottom:SP.xs}:undefined}>Il mister · come vincerla</SectionHeader>
           {_p381&&<div data-cpm="piano381" style={{margin:`${SP.xs}px 0 ${SP.sm}px`,padding:_cz509?`${SP.xs}px ${SP.sm}px`:`${SP.sm}px ${SP.md}px`,borderRadius:RAD.md,background:TH.surface2,border:`1px solid ${TH.border}`}}>
             {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?<div style={{display:"flex",flexWrap:"wrap",alignItems:"baseline",gap:"0 8px"}}><span style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:FW.bold}}>Il piano</span><span style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>📋 {_p381.txt}</span></div>:<><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:FW.bold}}>Il piano · la sfida</div>
             <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:2}}>📋 {_p381.txt}</div></>}
-            <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.45,marginTop:2}}>«{_p381.parole}»</div>
-            <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginTop:2}}>{_p381.sfida}: {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"più fiducia e voto in più.":"se lo segui, a fine partita più fiducia del mister e voto in più."}</div>
+            {!_via(5)&&<div style={{fontSize:FS.small,color:TH.text,lineHeight:1.45,marginTop:2}}>«{_p381.parole}»</div>}
+            {!_via(3)&&<div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginTop:2}}>{_p381.sfida}: {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"più fiducia e voto in più.":"se lo segui, a fine partita più fiducia del mister e voto in più."}</div>}
           </div>}
           {scoutReport&&scoutReport.exploits&&<>
-          {scoutReport.exploits.map((e,i)=>(
+          {scoutReport.exploits.filter((e,i)=>!_via(i>=1?6:11)).map((e,i)=>(
             <div key={i} style={{display:"flex",gap:SP.sm,alignItems:"flex-start",padding:_n1233?"2px 0":_cz509?"3px 0":"5px 0"}}>
               <span style={{width:6,height:6,borderRadius:"50%",background:TH.success,marginTop:_cz509?6:7,flexShrink:0}}/>
               <div style={{fontSize:FS.small,color:TH.text,lineHeight:_cz509?1.4:1.5}}><b>{e.fam}</b> — {e.tip}</div>
             </div>))}
-          {scoutReport.solid&&<div style={{marginTop:SP.xs,display:"flex",gap:SP.sm,alignItems:"flex-start"}}>
+          {scoutReport.solid&&!_via(2)&&<div style={{marginTop:SP.xs,display:"flex",gap:SP.sm,alignItems:"flex-start"}}>
             <span style={{width:6,height:6,borderRadius:"50%",background:TH.warning,marginTop:_cz509?6:7,flexShrink:0}}/>
             <div style={{fontSize:FS.small,color:TH.muted,lineHeight:_cz509?1.4:1.5}}>{scoutReport.solid.tip[0].toUpperCase()+scoutReport.solid.tip.slice(1)}</div></div>}
           </>}
-          {_b1240&&_s392&&(scoutReport||scoutLoading)&&<div style={{marginTop:SP.xs,display:"flex",gap:SP.sm,alignItems:"flex-start"}}><span aria-hidden="true" style={{fontSize:FS.caption,lineHeight:1.65,width:12,textAlign:"center",flexShrink:0,marginLeft:-3}}>{_s392.fatto?"✓":"🔎"}</span><div data-cpm="studio392-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.4}}>{_s392.fatto?<><b style={{color:TH.text}}>Avversario studiato</b>: in partita il suggerimento vale di più.</>:<><b style={{color:TH.text}}>Suggerimento in partita</b>: apri l'analisi.</>}</div></div>}{/* [giro 1240] la nota dello studio non sta piu' dentro il tasto (che andava su tre righe col testo grande) */}
+          {_b1240&&_s392&&(scoutReport||scoutLoading)&&!_via(7)&&<div style={{marginTop:SP.xs,display:"flex",gap:SP.sm,alignItems:"flex-start"}}><span aria-hidden="true" style={{fontSize:FS.caption,lineHeight:1.65,width:12,textAlign:"center",flexShrink:0,marginLeft:-3}}>{_s392.fatto?"✓":"🔎"}</span><div data-cpm="studio392-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.4}}>{_s392.fatto?<><b style={{color:TH.text}}>Avversario studiato</b>: in partita il suggerimento vale di più.</>:<><b style={{color:TH.text}}>Suggerimento in partita</b>: apri l'analisi.</>}</div></div>}{/* [giro 1240] la nota dello studio non sta piu' dentro il tasto (che andava su tre righe col testo grande) */}
         </Card>)}
       {/* [7.999.49 parte A] etichette che dicono la differenza fra i tre bottoni */}
       <div className={_g114()?"cpm-piena-az":undefined} style={_g114()?undefined:{display:"contents"}}>{/* [giro 114 G184-01/35] azioni ancorate in fondo, tasti a 44 px */}
@@ -38604,7 +38625,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
       :<><Btn data-cpm="solo-243" data-pesante213="" onClick={onSolo243} v="secondary" fw style={_g114()?{minHeight:44}:undefined}>Gioca solo i momenti salienti</Btn>
       <div data-cpm="solo-243-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{_T917.solo}</div></>)}
       </>)}
-      {onSimulate&&<Btn onClick={onSimulate} v="ghost" fw style={_g114()?{minHeight:44}:undefined}>Simula la partita</Btn>}
+      {onSimulate&&<Btn onClick={onSimulate} v={_b1243?"secondary":"ghost"} fw style={_b1243?_sec1240:(_g114()?{minHeight:44}:undefined)}>Simula la partita</Btn>}{/* [giro 1243] pieno come gli altri secondari */}
       {onBack&&!_n1233&&<Btn onClick={onBack} v="ghost" fw style={_g114()?{minHeight:44}:undefined}>Torna alla home</Btn>}
       </div>
     </div>);
