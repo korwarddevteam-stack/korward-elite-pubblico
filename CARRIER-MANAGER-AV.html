@@ -20583,24 +20583,41 @@ const _SPALLE146B={tetto:-0.44,lmin:0.7,lmax:1.45};let _w146b=null;
    (decomposizione polare: colonne normalizzate, poi tre passi di Newton X=(X+X^-T)/2), che e' continua; per una rotazione esatta il
    risultato e' lo stesso di prima. Solo nella regola delle spalle (_spalle146). Rosso __CPM_NO_G908 = getWorldQuaternion come prima. */
 let _w908=null;
+/* [giro 1334 · PO-1561 «highlights piu' fluidi col telefono lento»] MISURATO negli highlight (GLB acceso, 11 corpi a fotogramma):
+   _corrPostura23 + _spalle146 = 2,95 ms a fotogramma col processore normale, ~12 ms a x4 (16% del lavoro JS del fotogramma). Dentro,
+   ogni ritocco rifaceva le matrici di TUTTO il sotto-albero (updateMatrixWorld(true): braccio, mano, dita; all'inizio della regola
+   146 il corpo intero): una decina di passate per corpo. Ogni lettura qui passa gia' da getWorldPosition/_qW908, che rifanno gli
+   antenati dell'osso letto con le stesse moltiplicazioni: i ricalcoli intermedi non cambiano NESSUN numero. Ora si saltano e il
+   corpo si rifa' UNA volta alla fine (le ossa escono identiche, le matrici fresche come prima). Rosso __CPM_NO_G1334. */
+function _g1334(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1334);}
+let _dentro1334=false;
+function _umw1334(o){if(!_g1334())o.updateMatrixWorld(true);}
+/* Le ossa che la postura NON tocca (spine_02 e il bacino, con tutto cio' che sta sopra) si calcolano una volta all'ingresso e durante il
+   ritocco restano ferme: ogni lettura (getWorldPosition, _qW908) si ferma li' invece di risalire fino alla scena (12 livelli per la mano,
+   ora 5). Stessa matematica, stessi numeri. */
+let _uwm1334=null;
+function _gela1334(B){const L=[B.spine_03&&B.spine_03.parent,B.thigh_l&&B.thigh_l.parent].filter(Boolean);
+  if(!_uwm1334){const P=THREE.Object3D.prototype,U=P.updateWorldMatrix;_uwm1334=U;P.updateWorldMatrix=function(a,b){if(this._gel1334)return;return U.call(this,a,b);};}
+  for(const o of L)o.updateWorldMatrix(true,false);for(const o of L)o._gel1334=true;return L;}
+function _sgela1334(L){if(L)for(const o of L)o._gel1334=false;}
 function _qW908(o,out){o.updateWorldMatrix(true,false);if(typeof window!=='undefined'&&window.__CPM_NO_G908)return o.getWorldQuaternion(out);
   const T=THREE,W=_w908||(_w908={a:new T.Matrix3(),b:new T.Matrix3(),m:new T.Matrix4()});W.a.setFromMatrix4(o.matrixWorld);const e=W.a.elements;
   for(let c=0;c<3;c++){const l=Math.hypot(e[3*c],e[3*c+1],e[3*c+2])||1;e[3*c]/=l;e[3*c+1]/=l;e[3*c+2]/=l;}
   for(let it=0;it<3;it++){W.b.copy(W.a).invert().transpose();const f=W.b.elements;for(let j=0;j<9;j++)e[j]=0.5*(e[j]+f[j]);}
   W.m.setFromMatrix3(W.a);return out.setFromRotationMatrix(W.m);}
 function _spalle146(B,F){if(typeof window!=='undefined'&&window.__CPM_NO_G146)return false;const FS=F||_SPALLE146;if(typeof window!=='undefined'&&window.__CPM_NO_G146B)return _spalle146a(B);
-  try{if(!B||typeof THREE==='undefined')return false;
+  let _fin=null,_gel=null;try{if(!B||typeof THREE==='undefined')return false;
   const CL=B.clavicle_l,CR=B.clavicle_r,UL=B.upperarm_l,UR=B.upperarm_r,TL=B.thigh_l,TR=B.thigh_r,NK=B.neck_01;if(!CL||!CR||!UL||!UR||!TL||!TR||!TL.parent||!NK)return false;
   const LA={l:B.lowerarm_l,r:B.lowerarm_r},HA={l:B.hand_l,r:B.hand_r};
   const T=THREE,W=_w146b||(_w146b={a:new T.Vector3(),b:new T.Vector3(),c:new T.Vector3(),m:new T.Vector3(),y:new T.Vector3(),n:new T.Vector3(),P:new T.Vector3(),d:new T.Vector3(),e:new T.Vector3(),
     s:new T.Vector3(),el:new T.Vector3(),hn:new T.Vector3(),D:new T.Vector3(),nr:new T.Vector3(),pp:new T.Vector3(),e2:new T.Vector3(),t:new T.Vector3(),
     q:new T.Quaternion(),pw:new T.Quaternion(),cw:new T.Quaternion(),uw:new T.Quaternion(),lw:new T.Quaternion(),
     h0:{l:new T.Vector3(),r:new T.Vector3()},hq:{l:new T.Quaternion(),r:new T.Quaternion()}});
-  const tutte=[CL,CR,UL,UR,LA.l,LA.r,HA.l,HA.r].filter(Boolean);
+  const tutte=[CL,CR,UL,UR,LA.l,LA.r,HA.l,HA.r].filter(Boolean);_fin=(_g1334()&&!_dentro1334)?TL.parent:null;if(_fin)_gel=_gela1334(B);
   for(const b of tutte){const u=b.userData;if(u.q146bo&&b.quaternion.equals(u.q146bo))b.quaternion.copy(u.q146bi);if(!u.q146bi)u.q146bi=new T.Quaternion();u.q146bi.copy(b.quaternion);}
   for(const U of [UL,UR]){const u=U.userData;u.f146b=!!(u.p23o&&U.position.equals(u.p23o));if(u.f146b)continue;/* in questo fotogramma l'attacco l'ha gia' scritto _corrPostura23 */
     if(u.p146bo&&U.position.equals(u.p146bo))U.position.copy(u.p146bi);if(!u.p146bi){u.p146bi=new T.Vector3();u.p146bo=new T.Vector3();}u.p146bi.copy(U.position);}
-  TL.parent.updateWorldMatrix(true,true);CL.parent.updateWorldMatrix(true,true);
+  if(!_g1334()){TL.parent.updateWorldMatrix(true,true);CL.parent.updateWorldMatrix(true,true);}
   TL.getWorldPosition(W.a);TR.getWorldPosition(W.b);const Aj=W.a.distanceTo(W.b);if(!(Aj>1e-4))return false;
   W.m.subVectors(W.a,W.b).normalize();W.y.set(0,1,0).addScaledVector(W.m,-W.m.y).normalize();NK.getWorldPosition(W.n);
   for(const k of ['l','r']){if(HA[k]){HA[k].getWorldPosition(W.h0[k]);_qW908(HA[k],W.hq[k]);}}/* le mani come le ha messe la clip */
@@ -20621,9 +20638,9 @@ function _spalle146(B,F){if(typeof window!=='undefined'&&window.__CPM_NO_G146)re
       let Le=W.e.length();if(Le<1e-5)continue;const k=Math.max(_SPALLE146B.lmin,Math.min(_SPALLE146B.lmax,Le/L));
       W.q.setFromUnitVectors(W.d.normalize(),W.e.normalize());
       _qW908(U,W.uw);_qW908(C.parent,W.pw);_qW908(C,W.cw);
-      C.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.cw));C.updateMatrixWorld(true);
+      C.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.cw));_umw1334(C);
       if(Math.abs(k-1)>1e-4)U.position.multiplyScalar(k);
-      _qW908(C,W.cw);U.quaternion.copy(W.cw.invert().multiply(W.uw));U.updateMatrixWorld(true);mosso=true;}
+      _qW908(C,W.cw);U.quaternion.copy(W.cw.invert().multiply(W.uw));_umw1334(U);mosso=true;}
   }
   /* (3) le mani restano dove le ha messe la clip: IK a due ossa nel piano del gomito della clip */
   if(mosso)for(const [U,k] of [[UL,'l'],[UR,'r']]){const F=LA[k],Hd=HA[k];if(!F||!Hd||!F.parent||!Hd.parent)continue;
@@ -20635,14 +20652,14 @@ function _spalle146(B,F){if(typeof window!=='undefined'&&window.__CPM_NO_G146)re
     const ca=Math.max(-1,Math.min(1,(a1*a1+dl*dl-b1*b1)/(2*a1*dl))),sa=Math.sqrt(Math.max(0,1-ca*ca));
     W.e.copy(W.D).multiplyScalar(ca*a1).addScaledVector(W.pp,sa*a1);/* gomito nuovo, relativo alla spalla */
     W.q.setFromUnitVectors(W.e2.normalize(),W.t.copy(W.e).normalize());_qW908(U,W.uw);_qW908(U.parent,W.pw);
-    U.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.uw));U.updateMatrixWorld(true);
+    U.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.uw));_umw1334(U);
     F.getWorldPosition(W.el);Hd.getWorldPosition(W.hn);W.e2.subVectors(W.hn,W.el);W.t.copy(W.s).addScaledVector(W.D,dl).sub(W.el);
-    if(W.e2.lengthSq()>1e-10&&W.t.lengthSq()>1e-10){W.q.setFromUnitVectors(W.e2.normalize(),W.t.normalize());_qW908(F,W.lw);_qW908(F.parent,W.pw);F.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));F.updateMatrixWorld(true);}
-    _qW908(Hd.parent,W.pw);Hd.quaternion.copy(W.pw.invert().multiply(W.hq[k]));Hd.updateMatrixWorld(true);}
+    if(W.e2.lengthSq()>1e-10&&W.t.lengthSq()>1e-10){W.q.setFromUnitVectors(W.e2.normalize(),W.t.normalize());_qW908(F,W.lw);_qW908(F.parent,W.pw);F.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));_umw1334(F);}
+    _qW908(Hd.parent,W.pw);Hd.quaternion.copy(W.pw.invert().multiply(W.hq[k]));_umw1334(Hd);}
   for(const U of [UL,UR]){const u=U.userData;if(u.f146b)u.p23o.copy(U.position);else u.p146bo.copy(U.position);}/* l'uscita la registra chi ha preso l'ingresso */
   for(const b of tutte){const u=b.userData;if(!u.q146bo)u.q146bo=new T.Quaternion();u.q146bo.copy(b.quaternion);}
   try{if(typeof window!=='undefined'&&window.__CPM_N146)window.__CPM_N146[mosso?1:0]++;}catch(_e3){}
-  return mosso;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_E146=String(_e&&_e.message||_e);}catch(_e2){}return false;}}
+  return mosso;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_E146=String(_e&&_e.message||_e);}catch(_e2){}return false;}finally{_sgela1334(_gel);if(_fin)_fin.updateMatrixWorld(true);}}
 /* la regola del giro 146 com'era (rosso __CPM_NO_G146B) */
 function _spalle146a(B){try{if(!B||typeof THREE==='undefined')return false;if(typeof window!=='undefined'&&window.__CPM_NO_G146)return false;
   const CL=B.clavicle_l,CR=B.clavicle_r,UL=B.upperarm_l,UR=B.upperarm_r,TL=B.thigh_l,TR=B.thigh_r;if(!CL||!CR||!UL||!UR||!TL||!TR||!TL.parent)return false;
@@ -20686,12 +20703,12 @@ function _spalle146a(B){try{if(!B||typeof THREE==='undefined')return false;if(ty
   for(const b of [CL,CR,UL,UR]){const u=b.userData;if(!u.q146o)u.q146o=new T.Quaternion();u.q146o.copy(b.quaternion);}
   try{if(typeof window!=='undefined'&&window.__CPM_N146)window.__CPM_N146[mosso?1:0]++;}catch(_e3){}
   return mosso;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_E146=String(_e&&_e.message||_e);}catch(_e2){}return false;}}
-/*CORR23*/function _corrPostura23(B){try{if(!B||typeof THREE==='undefined')return;if(typeof window!=='undefined'&&window.__CPM_NO_POSTURA23)return;
-  const L=B.upperarm_l,R=B.upperarm_r;if(!L||!R)return;
+/*CORR23*/function _corrPostura23(B){let _fin=null,_gel=null;const _d0=_dentro1334;try{if(!B||typeof THREE==='undefined')return;if(typeof window!=='undefined'&&window.__CPM_NO_POSTURA23)return;
+  const L=B.upperarm_l,R=B.upperarm_r;if(!L||!R)return;if(_g1334()){_fin=(B.thigh_l&&B.thigh_l.parent)||(B.spine_03&&B.spine_03.parent)||null;_dentro1334=!!_fin;if(_fin)_gel=_gela1334(B);}
   [L,R].forEach(b=>{const u=b.userData;if(!u.p23)u.p23=b.position.clone();if(!u.p23o||!b.position.equals(u.p23o))u.p23=b.position.clone();b.position.copy(u.p23).multiplyScalar(1.15);u.p23o=b.position.clone();});
-  const pl=new THREE.Vector3(),pr=new THREE.Vector3();L.parent.updateMatrixWorld(true);L.getWorldPosition(pl);R.getWorldPosition(pr);const ax=pl.sub(pr);if(ax.lengthSq()<1e-8)return;ax.normalize();
+  const pl=new THREE.Vector3(),pr=new THREE.Vector3();_umw1334(L.parent);L.getWorldPosition(pl);R.getWorldPosition(pr);const ax=pl.sub(pr);if(ax.lengthSq()<1e-8)return;ax.normalize();
   const giro=(b,a)=>{if(!b||!b.parent)return;const u=b.userData;if(u.q23o&&b.quaternion.equals(u.q23o))b.quaternion.copy(u.q23i);u.q23i=b.quaternion.clone();
-    b.parent.updateMatrixWorld(true);const pw=new THREE.Quaternion();b.parent.getWorldQuaternion(pw);const bw=pw.clone().multiply(b.quaternion);
+    _umw1334(b.parent);const pw=new THREE.Quaternion();b.parent.getWorldQuaternion(pw);const bw=pw.clone().multiply(b.quaternion);
     const d=new THREE.Quaternion().setFromAxisAngle(ax,-a);const nw=d.multiply(bw);b.quaternion.copy(pw.invert().multiply(nw));u.q23o=b.quaternion.clone();};
   giro(B.spine_03,0.07);giro(B.neck_01,0.20);
   /* [7.999.21 collaudo PO «spalle troppo spioventi, sproporzionate»] MISURATO sulla posa di riferimento (lod1): dalla base del collo
@@ -20700,16 +20717,16 @@ function _spalle146a(B){try{if(!B||typeof THREE==='undefined')return false;if(ty
      giusto si trova la prima volta (la spalla deve SALIRE) e si ricorda. Rosso __CPM_NO_SPALLE21. */
   if(!(typeof window!=='undefined'&&window.__CPM_NO_SPALLE21)&&B.clavicle_l&&B.clavicle_r){const up=new THREE.Vector3(0,1,0),fw=new THREE.Vector3().crossVectors(ax,up);if(fw.lengthSq()>1e-8){fw.normalize();
     const alza=(b,figlio,a)=>{if(!b||!b.parent||!figlio)return;const u=b.userData;if(u.q21o&&b.quaternion.equals(u.q21o))b.quaternion.copy(u.q21i);u.q21i=b.quaternion.clone();
-      b.parent.updateMatrixWorld(true);const pw=new THREE.Quaternion();b.parent.getWorldQuaternion(pw);const bw=pw.clone().multiply(b.quaternion);
+      _umw1334(b.parent);const pw=new THREE.Quaternion();b.parent.getWorldQuaternion(pw);const bw=pw.clone().multiply(b.quaternion);
       const prova=(seg)=>{const d=new THREE.Quaternion().setFromAxisAngle(fw,seg*a);b.quaternion.copy(pw.clone().invert().multiply(d.multiply(bw.clone())));};
-      if(u.v21==null){const y0=new THREE.Vector3();b.updateMatrixWorld(true);figlio.getWorldPosition(y0);prova(1);b.updateMatrixWorld(true);const y1=new THREE.Vector3();figlio.getWorldPosition(y1);u.v21=(y1.y>=y0.y)?1:-1;}
+      if(u.v21==null){const y0=new THREE.Vector3();_umw1334(b);figlio.getWorldPosition(y0);prova(1);_umw1334(b);const y1=new THREE.Vector3();figlio.getWorldPosition(y1);u.v21=(y1.y>=y0.y)?1:-1;}
       prova(u.v21);u.q21o=b.quaternion.clone();};
     alza(B.clavicle_l,B.upperarm_l,0.45);alza(B.clavicle_r,B.upperarm_r,0.45);
     /* [7.999.22 collaudo PO «i giocatori corrono con le braccia troppo alte, formando una T»] alzare la clavicola alza TUTTO il braccio:
        l'omero ruota dello stesso angolo nel verso opposto, cosi' la spalla resta alta e il braccio torna a pendere com'era. Rosso
        __CPM_NO_BRACCIA22. */
     if(!(typeof window!=='undefined'&&window.__CPM_NO_BRACCIA22)){const giu=(b,clav,a)=>{if(!b||!b.parent||!clav||clav.userData.v21==null)return;const u=b.userData;if(u.q22o&&b.quaternion.equals(u.q22o))b.quaternion.copy(u.q22i);u.q22i=b.quaternion.clone();
-      b.parent.updateMatrixWorld(true);const pw=new THREE.Quaternion();b.parent.getWorldQuaternion(pw);const bw=pw.clone().multiply(b.quaternion);const d=new THREE.Quaternion().setFromAxisAngle(fw,-clav.userData.v21*a);b.quaternion.copy(pw.clone().invert().multiply(d.multiply(bw)));u.q22o=b.quaternion.clone();};
+      _umw1334(b.parent);const pw=new THREE.Quaternion();b.parent.getWorldQuaternion(pw);const bw=pw.clone().multiply(b.quaternion);const d=new THREE.Quaternion().setFromAxisAngle(fw,-clav.userData.v21*a);b.quaternion.copy(pw.clone().invert().multiply(d.multiply(bw)));u.q22o=b.quaternion.clone();};
       giu(B.upperarm_l,B.clavicle_l,0.45);giu(B.upperarm_r,B.clavicle_r,0.45);}
     try{if(typeof window!=='undefined'&&B.neck_01){const n=new THREE.Vector3(),l=new THREE.Vector3(),r=new THREE.Vector3();B.neck_01.getWorldPosition(n);B.upperarm_l.getWorldPosition(l);B.upperarm_r.getWorldPosition(r);const lat=(Math.hypot(l.x-n.x,l.z-n.z)+Math.hypot(r.x-n.x,r.z-n.z))/2,dr=n.y-(l.y+r.y)/2;(window.__CPM_SPALLE21=window.__CPM_SPALLE21||[]).length<600&&window.__CPM_SPALLE21.push(+(Math.atan2(dr,lat)*180/Math.PI).toFixed(1));}}catch(_e21){}}}
   else{try{if(typeof window!=='undefined'&&B.neck_01){const n=new THREE.Vector3(),l=new THREE.Vector3(),r=new THREE.Vector3();B.neck_01.getWorldPosition(n);B.upperarm_l.getWorldPosition(l);B.upperarm_r.getWorldPosition(r);const lat=(Math.hypot(l.x-n.x,l.z-n.z)+Math.hypot(r.x-n.x,r.z-n.z))/2,dr=n.y-(l.y+r.y)/2;(window.__CPM_SPALLE21=window.__CPM_SPALLE21||[]).length<600&&window.__CPM_SPALLE21.push(+(Math.atan2(dr,lat)*180/Math.PI).toFixed(1));}}catch(_e21){}}
@@ -20717,7 +20734,7 @@ function _spalle146a(B){try{if(!B||typeof THREE==='undefined')return false;if(ty
      l'idempotenza (q21o/q22o: «se la clip non ha scritto l'osso, riparti dal tuo ingresso») resta vera anche dopo il ritocco. */
   if(_spalle146(B)){[B.clavicle_l,B.clavicle_r].forEach(b=>{if(b&&b.userData.q21o)b.userData.q21o.copy(b.quaternion);});[B.upperarm_l,B.upperarm_r].forEach(b=>{if(b&&b.userData.q22o)b.userData.q22o.copy(b.quaternion);});}
   try{if(typeof window!=='undefined'&&B.upperarm_l&&B.upperarm_l.children){const fa=B.upperarm_l.children.find(c=>c.isBone&&/lowerarm_l$/.test(c.name));if(fa){const a0=new THREE.Vector3(),a1=new THREE.Vector3();B.upperarm_l.getWorldPosition(a0);fa.getWorldPosition(a1);const v=a1.sub(a0).normalize();(window.__CPM_BRACCIO22=window.__CPM_BRACCIO22||[]).length<600&&window.__CPM_BRACCIO22.push(+(Math.acos(Math.max(-1,Math.min(1,-v.y)))*180/Math.PI).toFixed(1));}}}catch(_e22){}
-}catch(_e){}}
+}catch(_e){}finally{_dentro1334=_d0;_sgela1334(_gel);if(_fin)_fin.updateMatrixWorld(true);}}
 /* [giro 564 · PO-648 «il mister sembra uno zombie»] SGUARDO DELLO STAFF IN PANCHINA. Mister e vice stanno in piedi con la clip `idle`
    del calciatore, che guarda a terra (misurato dal giro 457, ripreso qui: 23-34° sotto l'orizzonte). sguardo564 = quanto la testa
    guarda sotto l'orizzonte rispetto alla sua posa di legame (bind), in gradi, positivo = in basso: il «davanti» della radice portato
