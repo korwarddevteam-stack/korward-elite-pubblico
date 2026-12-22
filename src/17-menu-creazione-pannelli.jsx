@@ -1173,16 +1173,48 @@ function creaCammino440(nation,tipo,sT){
     const sl=pool.slice(a,b).filter(x=>!opp.includes(x));if(sl.length)opp.push(sl[Math.floor(r()*sl.length)]);}
   const ord=[...opp];for(let i=ord.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]];}
   const turni=[];
+  if(_no1254()){
   for(let k=0;k<8;k++){const avv=ord[k%4];const altri=opp.filter(x=>x!==avv);const riposa=altri[k%altri.length];const coppia=altri.filter(x=>x!==riposa);
     turni.push({r:k+1,s:k<4?sT-1:sT,w:SOSTE440[k%4],avv,altra:coppia.length===2?coppia:null,ris:null,altraRis:null});}
-  return{tipo,sT,nation:n,squadre:[n,...opp],turni,fatto:false,esito:null,visto:false};
+  return{tipo,sT,nation:n,squadre:[n,...opp],turni,fatto:false,esito:null,visto:false};}
+  /* [giro 1254] GIRONE ALL'ITALIANA VERO. Prima ogni giornata aveva la tua gara piu' UNA sola delle altre, scelta in modo che alcune
+     nazionali giocassero il doppio di altre (a fine andata 4-3-3-3-2 partite, a fine girone 8-7-6-...): la classifica non tornava.
+     Ora ogni andata (e ogni ritorno) e' un calendario a cinque squadre di cinque turni: nei primi quattro giochi tu contro
+     ord[k], riposa ord[k+1], giocano le altre due; il quinto turno (tu riposi: ord0-ord2 e ord1-ord3) si gioca nella stessa
+     sosta del quarto, come la doppia giornata delle soste vere. Ogni coppia s'incontra una volta per giro, dopo ogni sosta le
+     partite giocate differiscono al massimo di una e a fine andata e a fine girone sono uguali per tutti. */
+  for(let k=0;k<8;k++){const j=k%4,avv=ord[j],riposa=ord[(j+1)%4];const coppia=ord.filter(x=>x!==avv&&x!==riposa);
+    const altre=[coppia,...(j===3?[[ord[0],ord[2]],[ord[1],ord[3]]]:[])];
+    turni.push({r:k+1,s:k<4?sT-1:sT,w:SOSTE440[j],avv,altra:coppia,altre,ris:null,altraRis:null,altreRis:null});}
+  return{v:1254,tipo,sT,nation:n,squadre:[n,...opp],turni,fatto:false,esito:null,visto:false};
 }
+const _no1254=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1254;
+/* [giro 1254] un salvataggio col girone vecchio si rifa' da solo: stesse avversarie, stesso ordine, i tuoi risultati restano (quelli
+   giocati col CT e quelli simulati, che hanno lo stesso seme); le altre partite si rigiocano sul calendario nuovo. Se il girone era
+   gia' chiuso, l'esito (qualificata o fuori) non cambia: le altre partite si rigiocano con un seme diverso finche' lo confermano. */
+function aggiorna440(c){try{
+  if(_no1254()||!c||c.v===1254||!Array.isArray(c.turni)||!c.nation)return c;
+  const nuovo=creaCammino440(c.nation,c.tipo,c.sT);
+  if(nuovo.squadre.join("|")!==(c.squadre||[]).join("|"))return c;
+  const rifai=(sale)=>{let x=sale?{...nuovo,sale}:nuovo;
+    for(const t of c.turni){if(!t||!t.ris)continue;const u=x.turni.find(q=>q.r===t.r);if(!u||u.avv!==t.avv)continue;
+      x=t.tu?registra440(x,t.r,t.ris[0],t.ris[1],true):registra440(x,t.r,null,null);
+      x={...x,turni:x.turni.map(q=>q.r===t.r?{...q,ris:[t.ris[0],t.ris[1]],sim:!!t.sim,tu:!!t.tu}:q)};}
+    return x;};
+  if(!c.fatto)return rifai(0);
+  for(let sa=0;sa<400;sa++){const x=chiudi440(rifai(sa));if(x.esito&&c.esito&&x.esito.q===c.esito.q)return{...x,visto:!!c.visto};}
+  return c;
+}catch(_e){return c;}}
 /* gf/gs: gol della tua nazionale / dell'avversaria. Senza gol (null) la gara si simula. Idempotente per giornata. */
 function registra440(c,r,gf,gs,tu){
   if(!c||!c.turni)return c;const t=c.turni.find(x=>x.r===r);if(!t||t.ris)return c;
   const rr=_rng440(c.nation+"|440g|"+c.tipo+"|"+c.sT+"|"+r);
   const sim=gf==null||gs==null;const g=sim?_gol440(rr,c.nation,t.avv):[gf|0,gs|0];
   if(!sim){rr();rr();}
+  if(Array.isArray(t.altre)){/* [giro 1254] tutte le partite del turno (una, o tre nella doppia giornata); il seme di «sale» solo per le altre */
+    const ra=c.sale?_rng440(c.nation+"|440g|"+c.tipo+"|"+c.sT+"|"+r+"|s"+c.sale):rr;
+    const ars=t.altre.map(pp=>_gol440(ra,pp[0],pp[1]));
+    return{...c,turni:c.turni.map(x=>x.r===r?{...x,ris:[g[0],g[1]],sim:sim&&!tu,tu:!!tu,altraRis:ars[0]||null,altreRis:ars}:x)};}
   const ar=t.altra?_gol440(rr,t.altra[0],t.altra[1]):null;
   return{...c,turni:c.turni.map(x=>x.r===r?{...x,ris:[g[0],g[1]],sim:sim&&!tu,tu:!!tu,altraRis:ar}:x)};
 }
@@ -1190,7 +1222,9 @@ function classifica440(c){
   const m={};(c&&c.squadre||[]).forEach(n=>{m[n]={n,g:0,v:0,p:0,s:0,gf:0,gs:0,pt:0};});
   const add=(a,b,ga,gb)=>{const A=m[a],B=m[b];if(!A||!B)return;A.g++;B.g++;A.gf+=ga;A.gs+=gb;B.gf+=gb;B.gs+=ga;
     if(ga>gb){A.v++;B.s++;A.pt+=3;}else if(ga<gb){B.v++;A.s++;B.pt+=3;}else{A.p++;B.p++;A.pt++;B.pt++;}};
-  (c&&c.turni||[]).forEach(t=>{if(t.ris)add(c.nation,t.avv,t.ris[0],t.ris[1]);if(t.altraRis&&t.altra)add(t.altra[0],t.altra[1],t.altraRis[0],t.altraRis[1]);});
+  (c&&c.turni||[]).forEach(t=>{if(t.ris)add(c.nation,t.avv,t.ris[0],t.ris[1]);
+    if(Array.isArray(t.altre)){(t.altreRis||[]).forEach((rr,i)=>{const pp=t.altre[i];if(rr&&pp)add(pp[0],pp[1],rr[0],rr[1]);});}/* [giro 1254] */
+    else if(t.altraRis&&t.altra)add(t.altra[0],t.altra[1],t.altraRis[0],t.altraRis[1]);});
   return Object.values(m).sort((a,b)=>(b.pt-a.pt)||((b.gf-b.gs)-(a.gf-a.gs))||(b.gf-a.gf)||(forza440(b.n)-forza440(a.n)));
 }
 function chiudi440(c){
@@ -1207,6 +1241,9 @@ function CardCammino440({player,onChiudi,sempre}){
   const c=player&&player.cammino440;if(_no440()||!c)return null;
   const s=player.season||1,w=player.week||1;
   if(c.fatto&&(c.visto||s!==c.sT)&&!sempre)return null;
+  /* [giro 1254] in Home solo se il girone ti riguarda: sei nel giro della Nazionale (almeno una presenza, o il CT ti ha chiamato
+     per una giornata di questo girone) e non l'hai lasciata. Prima usciva a chiunque fosse pro, anche senza mai una convocazione. */
+  if(!sempre&&!_no1254()&&!(!player.addioNaz441&&((player.nationalCaps||0)>0||(player.calendar||[]).some(m=>m&&m.q440&&m.s440===c.sT))))return null;
   /* in Home la card esce intorno alle soste (la settimana prima e le due dopo) e all'esito; nel pannello Nazione sempre */
   if(!sempre&&!c.fatto&&!(c.turni||[]).some(t=>t.s===s&&w>=t.w-1&&w<=t.w+2))return null;
   const cl=classifica440(c);const gi=(c.turni||[]).filter(t=>t.ris).length;
@@ -1224,7 +1261,7 @@ function CardCammino440({player,onChiudi,sempre}){
         <span data-riga440={i+1} style={{...st,color:i<2?TH.txGreen:TH.muted}}>{i+1}</span><span style={{...st,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{flag(x.n)} {x.n}</span>
         <span style={{...st,textAlign:"right"}}>{x.g}</span><span style={{...st,textAlign:"right"}}>{x.v}</span><span style={{...st,textAlign:"right"}}>{x.gf-x.gs>0?"+":""}{x.gf-x.gs}</span><span style={{...st,textAlign:"right"}}>{x.pt}</span></React.Fragment>;})}
     </div>
-    {(()=>{const u=[...(c.turni||[])].reverse().find(t=>t.ris);return u?<div data-cpm="ultima440" style={{fontSize:FS.caption,color:TH.muted,marginTop:6}}>Ultima: {c.nation} {u.ris[0]}-{u.ris[1]} {u.avv}{u.tu?" (con te in campo)":u.sim?" (senza di te)":""}{u.altraRis&&u.altra?` · ${u.altra[0]} ${u.altraRis[0]}-${u.altraRis[1]} ${u.altra[1]}`:""}</div>:null;})()}
+    {(()=>{const u=[...(c.turni||[])].reverse().find(t=>t.ris);return u?<div data-cpm="ultima440" style={{fontSize:FS.caption,color:TH.muted,marginTop:6}}>Ultima: {c.nation} {u.ris[0]}-{u.ris[1]} {u.avv}{u.tu?" (con te in campo)":u.sim?" (senza di te)":""}{Array.isArray(u.altre)?(u.altreRis||[]).map((rr,i)=>u.altre[i]&&rr?` · ${u.altre[i][0]} ${rr[0]}-${rr[1]} ${u.altre[i][1]}`:"").join(""):(u.altraRis&&u.altra?` · ${u.altra[0]} ${u.altraRis[0]}-${u.altraRis[1]} ${u.altra[1]}`:"")}</div>:null;})()}
     {fatto&&<Btn data-cpm="cammino440-ok" size="sm" onClick={onChiudi} style={{marginTop:8}}>{q?"Che festa!":"Si riparte"}</Btn>}
   </Card>;
 }
@@ -2227,7 +2264,7 @@ function DieciAnniCorpo447({r}){const R=r;const riga=(l,v)=>(<div style={{displa
     {R.striscia>0&&riga("Serie di gol piu' lunga",R.striscia+" partite")}{R.hattrick>0&&riga("Triplette",R.hattrick)}
     {R.migliori.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Le stagioni migliori</div>{R.migliori.map(m=>riga("S."+m.season+" · "+m.club,m.goals+" gol · "+m.assists+" assist"))}</div>}
     <div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Trofei ({T})</div>
-      {T?R.trofei.slice(-6).map((t,i)=>riga("S."+t.season+" · "+t.club,t.league)):<div style={{fontSize:FS.small,color:TH.muted}}>Nessun trofeo ancora: il meglio puo' venire.</div>}</div>
+      {T?R.trofei.slice(-6).map((t,i)=>riga("S."+t.season+" · "+t.club,t.league)):(_g1260()?<Stato1260 compatto tipo="vuoto" icona="🏆" titolo="Nessun trofeo ancora" testo="Il meglio può venire."/>:<div style={{fontSize:FS.small,color:TH.muted}}>Nessun trofeo ancora: il meglio puo' venire.</div>)}</div>
     {R.compagni.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>I compagni piu' importanti</div>{R.compagni.map(c=>riga(c.name,"legame "+c.bond+"%"))}</div>}
     <div style={{marginTop:SP.md,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🏟️ {R.msgClub}</div>
     <div style={{marginTop:SP.sm,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🎺 {R.msgTifosi}</div></div>);}
@@ -2439,7 +2476,28 @@ const euroGroupKOPatch=(p)=>{
 // [6.62.0 collaudo PO «Tab Nazionale — classifica girone»] classifica del girone NAZIONALE (Europeo/Mondiale/Coppa
 //   Nazioni): riga reale dell'eroe da groupMatches + avversari stimati deterministicamente (come euroGroupTable),
 //   ordinata per pts/DR/GF. `matches` accetta sia {homeScore,awayScore} (euroMondiale) sia {hs,as} (nationsCup).
+/* [giro 1254 · PO-1481] «chi ha fatto 2 partite, chi 5»: anche qui ogni avversaria era INVENTATA per conto suo (vittorie e gol
+   estratti riga per riga): punti e gol non tornavano fra loro. Ora il girone e' un sistema chiuso come euroGroupTable: a ogni
+   giornata il tuo risultato vero vale anche per chi l'ha subito, le altre due si affrontano fra loro (gol seedati col prestigio).
+   Stesse partite per tutti dopo ogni giornata, somma delle differenze reti zero. Rosso __CPM_NO_G1254. */
 const natGroupTable=(natName,groupOpponents,matches,tag)=>{
+  if(!_no1254()){try{
+    const gms=matches||[],nomi=(groupOpponents||[]).map(o=>typeof o==='string'?o:(o?.n||o?.name||"?"));
+    const _hs=m=>m.homeScore??m.hs??0,_as=m=>m.awayScore??m.as??0;
+    const mk=(nm,io)=>({name:nm,w:0,d:0,l:0,gf:0,ga:0,pts:0,isPlayer:!!io});
+    const me=mk(natName,true),rows=nomi.map(nm=>mk(nm,false));
+    const add=(r,gf,ga)=>{if(!r)return;r.gf+=gf;r.ga+=ga;if(gf>ga){r.w++;r.pts+=3;}else if(gf===ga){r.d++;r.pts++;}else r.l++;};
+    gms.forEach((m,k)=>{
+      const f=_hs(m),g=_as(m);add(me,f,g);
+      let oi=nomi.indexOf(m.opp||m.opponent||"");if(oi<0)oi=k<nomi.length?k:-1;
+      if(oi>=0)add(rows[oi],g,f);
+      const altri=nomi.map((_,i)=>i).filter(i=>i!==oi);
+      for(let j=0;j+1<altri.length;j+=2){const A=nomi[altri[j]],B=nomi[altri[j+1]];
+        const r=_rng440((tag||"nat")+"|1254|"+A+"|"+B+"|"+k);const sc=_gol440(r,A,B);
+        add(rows[altri[j]],sc[0],sc[1]);add(rows[altri[j+1]],sc[1],sc[0]);}
+    });
+    return[me,...rows].sort((a,b)=>b.pts-a.pts||((b.gf-b.ga)-(a.gf-a.ga))||b.gf-a.gf||(forza440(b.name)-forza440(a.name)));
+  }catch(_e){}}
   const gms=matches||[],gopps=groupOpponents||[];
   const _hs=m=>m.homeScore??m.hs??0,_as=m=>m.awayScore??m.as??0;
   const _p={w:0,d:0,l:0,gf:0,ga:0,pts:0};
@@ -2448,6 +2506,11 @@ const natGroupTable=(natName,groupOpponents,matches,tag)=>{
   const est=(nm,slot)=>{const h=n=>Math.abs(hashStr((tag||"nat")+"|"+nm+"|"+slot+"|"+n))%10;let w=0,d=0,l=0,gf=0,ga=0;for(let i=0;i<played;i++){const r=h(i*7+3);if(r<4){w++;gf+=h(i*3+1)+1;ga+=h(i*5);}else if(r<6){d++;gf+=h(i*3)+1;ga+=h(i*5)+1;}else{l++;gf+=h(i*3);ga+=h(i*5+2)+1;}}return{name:nm,w,d,l,gf,ga,pts:w*3+d,isPlayer:false};};
   return[{name:natName,w:_p.w,d:_p.d,l:_p.l,gf:_p.gf,ga:_p.ga,pts:_p.pts,isPlayer:true},...gopps.map((o,i)=>est(typeof o==='string'?o:(o?.n||o?.name||"?"),"g"+i))].sort((a,b)=>b.pts-a.pts||((b.gf-b.ga)-(a.gf-a.ga))||b.gf-a.gf);
 };
+/* [giro 1254] la fase finale si passa da PRIMA o SECONDA del girone vero (la stessa classifica che vedi), non piu' con «4 punti»
+   mentre la tabella diceva un'altra cosa. Rosso __CPM_NO_G1254 = la soglia dei 4 punti di prima. */
+const qualGirone1254=(nat,gopps,gms,tag)=>{
+  if(_no1254()){const pts=(gms||[]).reduce((a,m)=>a+(m.won?3:m.drew?1:0),0);return pts>=4;}
+  const t=natGroupTable(nat,gopps,gms,tag);const i=t.findIndex(r=>r&&r.isPlayer);return i>=0&&i<=1;};
 /* Sprint 62 — Notizie della Lega · [7.31.1 collaudo PO «le notizie sono inventate! devono essere reali!»]
    RISCRITTE: niente più template con club a caso («FC Genova a due punti dalla vetta» quando non era vero) —
    ogni voce è DERIVATA dalla classifica REALE (player.standings) e dalla classifica marcatori REALE

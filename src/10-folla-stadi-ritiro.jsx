@@ -324,6 +324,12 @@ function stadiumKind46(h,lg,capacity,p,isU18){
   return null;
 }
 if(typeof window!=='undefined')window.__CPM_STADIUM_KIND46=stadiumKind46;
+/* [giro 1239 parte 3] il FONDALE dietro lo stadio (disegnato in src/12): funzione pura del nome dello stadio. Rosso __CPM_NO_G1239D. */
+function fondo1239(nome,paese,kind){
+  if((typeof window!=='undefined'&&window.__CPM_NO_G1239D)||kind==="collina"||kind==="borgo")return paese?"paese":"citta";
+  const hb=(Math.abs(hashStr(String(nome)+"|fondo1239"))>>>0)%10;
+  return paese?(hb>=6?"montagne":"paese"):(hb<=2?"citta":hb<=4?"mare":hb<=6?"montagne":hb<=8?"duomo":"grattacieli");}
+if(typeof window!=='undefined')window.__CPM_FONDO_DI1239=fondo1239;
 /* [giro 64 PO-071 «etichetta della tipologia dove ha senso» — rosso __CPM_NO_ETI071] le quattro tipologie del giro 46 non
    comparivano in nessuna schermata. Etichetta SOLO per gli impianti che hanno un'architettura propria (kind): gli altri
    template non hanno un nome che il giocatore riconoscerebbe, e un'etichetta generica sarebbe rumore. */
@@ -387,7 +393,7 @@ function stadiumConfigFor(club,evo){
   const cfg={template:tplId,name:isU18?(((typeof getStadiumName==="function")?getStadiumName(club):"Campo")+" · Campo Primavera"):((typeof getStadiumName==="function")?getStadiumName(club):"Stadio"),atmo,
     capacity,prestige:p,modernity,rings:tpl.rings,corner:_cornerJ,roof:tpl.roof,tower:tpl.tower,
     fence:tpl.fence,standH:tpl.standH*_jH,dist:tpl.dist*_jD,roofTone:_roofTone,wallTone:_wallTone,megaCurva:!!tpl.megaCurva,asym:!!tpl.asym,
-    screens:p>82?2:1,ledBoards:modernity>0.55,seatCol:(club&&club.c)||"#8a8a92",seatCol2:(club&&club.c2)||"#3a3a44",
+    screens:p>82?2:1,ledBoards:modernity>0.55,seatCol:(club&&club.c)||"#8a8a92",seatCol2:(club&&club.c2)||"#3a3a44",seatScheme:isU18?0:((h>>>27)%4),tinta1239:isU18?0:(Math.abs(hashStr(String((club&&(club.id||club.n))||'c')+'|tinta1239'))%5),/* [giro 1239 parte 3] colori dei seggiolini */
     style:(typeof getStadiumStyle==="function")?getStadiumStyle(club):0,kind:tpl.kind||null};
   return (club&&club.stadium)?{...cfg,...club.stadium}:cfg;
 }
@@ -643,7 +649,7 @@ const draftBugNote=(snap,ctx)=>{try{
        dispositivo — stessa storia del «traballa» 7.404, stessa cura: la bozza dira' QUANDO (secondi dalla
        scena) e CHI (codice scrittore _ws524 dall'anello) — cosi' la prossima nota inchioda il colpevole
        invece di ripetere una grandezza anonima. */
-    const _WS524=["—","scena","arco","inseguitore","portatore","addosso","palo","respinta","ricevente-cross","ricevente-pass","consegna","buildup-aereo","buildup-fine","buildup-volo","testa"];/* [giro 696 PO-862] i codici scritti in src/12 oltre il 14 avevano solo il numero nella bozza: ogni codice ha il nome del suo scrittore (lo stesso di _bj0.src); 20-30 non esistono. Chi aggiunge un _ws524 aggiunge qui il nome (guardiano npm run nomi-scrittori-696). */Object.assign(_WS524,{15:"avvicinamento",16:"esito",17:"fermo",18:"avanzata773",19:"raccolta90",31:"vincitore",32:"portatore31",33:"chiusura665",34:"presa1022",35:"consegna1022",36:"rimessa2112"});
+    const _WS524=["—","scena","arco","inseguitore","portatore","addosso","palo","respinta","ricevente-cross","ricevente-pass","consegna","buildup-aereo","buildup-fine","buildup-volo","testa"];/* [giro 696 PO-862] i codici scritti in src/12 oltre il 14 avevano solo il numero nella bozza: ogni codice ha il nome del suo scrittore (lo stesso di _bj0.src); 20-30 non esistono. Chi aggiunge un _ws524 aggiunge qui il nome (guardiano npm run nomi-scrittori-696). */Object.assign(_WS524,{15:"avvicinamento",16:"esito",17:"fermo",18:"avanzata773",19:"raccolta90",31:"vincitore",32:"portatore31",33:"chiusura665",34:"presa1022",35:"consegna1022",36:"rimessa2112",63:"raccoglitore1263"});
     const _tW0=W.length?W[0].t:0;const _tRel524=(t)=>((t-_tW0)/1000).toFixed(1);
     let _bkT=null,_bkStep=0,_bkWs=0,_bkDt=0,_bkStepT=null;
     /* [7.339.0] STACCO DI SCENA: quando cambia la scena (hlSitKey) la palla viene riposizionata DI PROPOSITO.
