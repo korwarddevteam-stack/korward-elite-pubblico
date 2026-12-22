@@ -1,5 +1,7 @@
 # Giro 1226 · PO-1453 — tunnel-304 «non giudicato»: era la sonda
 
+> Numero assegnato dal treno il 22/12: **giro 1227 · PO-1454** (il 1226/PO-1453 era già dell'avviso toast, 7.999.539). Nomi di file, script e rosso `CPM_NO_M1226` restano col numero provvisorio.
+
 **Rosso del treno grande del 22/12:** `tunnel-304`, «non giudicato: 3 uscite intere su 8 (minimo 4)».
 
 ## Misura
