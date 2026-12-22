@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* [giro 1239 PO-1466 — Antonio 22/12 «nuovi template di stadi, molto spesso sono tutti uguali»] GUARDIANO delle tre sagome nuove
-   (quattro tribune · ferro di cavallo · stadio dell'arco). Tre misure per braccio:
+   (quattro tribune · ferro di cavallo · stadio dell'arco · stadio sulla collina, parte 2 con rosso proprio __CPM_NO_G1239B). Tre misure per braccio:
    (1) CENSIMENTO su tutti i club professionistici: la quota del modello piu' frequente in ciascun campionato (prima: 15 su 18 in
        Germania, 14 su 18 in Premier), ogni sagoma nuova assegnata ad almeno 5 club, stessa scheda due volte (deterministica).
    (2) COSTRUZIONE: ogni sagoma forzata si costruisce senza errori, col suo segno (arco · tabellone · frontone sulla Sud), e non costa
@@ -12,7 +12,7 @@ import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
 const srv = await startServer(), port = srv.address().port, b = await launchBrowser();
-const NUOVE = ['quattro', 'ferro', 'vela'], CAP = { quattro: 20000, ferro: 30000, vela: 45000 };
+const NUOVE = ['quattro', 'ferro', 'vela', 'collina'], CAP = { quattro: 20000, ferro: 30000, vela: 45000, collina: 12000 };
 async function apri(o) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
@@ -35,7 +35,7 @@ async function braccio(rosso) {
   out.build = {};
   for (const k of NUOVE) { const { page: p, errs: e } = await apri({ tpl: k, cap: CAP[k], r: rosso });
     await p.evaluate(() => window.__CPM_FORCE_SIT(13, true)); await p.waitForFunction(() => !!window.__CPM_X1239, null, { timeout: 30000 }).catch(() => {});
-    out.build[k] = await p.evaluate(() => { const x = window.__CPM_X1239 || {}, s = window.__CPM_STADI246 || {}; return { kind: x.kind || null, arco: x.arco || null, tab: x.tabellone || null, gable: !!s.gable, mesh: s.meshes || null, fail: window.__CPM_STADFAIL || null }; });
+    out.build[k] = await p.evaluate(() => { const x = window.__CPM_X1239 || {}, s = window.__CPM_STADI246 || {}; return { kind: x.kind || null, arco: x.arco || null, tab: x.tabellone || null, collina: x.collina || null, gable: !!s.gable, mesh: s.meshes || null, fail: window.__CPM_STADFAIL || null }; });
     out.errori.push(...e); await p.close(); }
   if (out.cens.vela || rosso) { const club = out.cens.vela || (await (async () => null)());
     const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(ctx); const p = await ctx.newPage();
@@ -52,9 +52,9 @@ async function braccio(rosso) {
 const V = await braccio(false), R = await braccio(true);
 await b.close(); srv.close();
 const vOk = V.cens.det && V.cens.quota <= 0.45 && NUOVE.every(k => (V.cens.tot[k] || 0) >= 5) && !V.errori.length
-  && V.build.vela.arco > 0 && V.build.ferro.tab > 0 && V.build.quattro.gable && NUOVE.every(k => V.build[k].kind === k && !V.build[k].fail && V.build[k].mesh <= R.build[k].mesh + 10)
+  && V.build.vela.arco > 0 && V.build.ferro.tab > 0 && V.build.collina.collina > 0 && V.build.quattro.gable && NUOVE.every(k => V.build[k].kind === k && !V.build[k].fail && V.build[k].mesh <= R.build[k].mesh + 10)
   && V.pullman && V.pullman.arco > 0;
-const rOk = R.cens.quota >= 0.75 && NUOVE.every(k => !(R.cens.tot[k] || 0)) && NUOVE.every(k => !R.build[k].arco && !R.build[k].tab) && !(R.pullman && R.pullman.arco);
+const rOk = R.cens.quota >= 0.75 && NUOVE.every(k => !(R.cens.tot[k] || 0)) && NUOVE.every(k => !R.build[k].arco && !R.build[k].tab && !R.build[k].collina) && !(R.pullman && R.pullman.arco);
 for (const x of [V, R]) console.log(`${x.rosso ? 'ROSSO' : 'VERDE'} · quota max ${x.cens.quota} (${x.cens.dove}) · deterministico ${x.cens.det} · nuove ${NUOVE.map(k => k + ' ' + (x.cens.tot[k] || 0)).join(', ')} · costruzione ${JSON.stringify(x.build)} · pullman ${JSON.stringify(x.pullman || null)} · errori ${x.errori.length}`);
 console.log(`verde ${vOk ? 'VERDE' : 'ROSSO'} · rosso ${rOk ? 'ROSSO' : 'VERDE (cieco)'}`);
 process.exit(vOk && rOk ? 0 : 1);
