@@ -59326,6 +59326,16 @@ function _tenda624(av,sm,U,lod){try{const S=TESTE470,T=THREE,M=U.mod;if(!sm.isSk
     for(let ia=0;ia<NA;ia++)for(let j=0;j<NY;j++){const a0=ia*(NY+1)+j,b0=a0+NY+1;ind.push(a0,a0+1,b0,a0+1,b0+1,b0);}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(pos),3));g.setAttribute('uv',new T.BufferAttribute(new Float32Array(uv),2));g.setAttribute('color',new T.BufferAttribute(new Float32Array(col),3));g.setIndex(ind);g.computeVertexNormals();g.computeBoundingSphere();
     const me=new T.Mesh(g,mat);me.userData.tenda624={lod,tri:NA*NY*2,y:[+ySx.toFixed(4),+yDx.toFixed(4)]};me.frustumCulled=false;me.matrixAutoUpdate=false;me.matrix.copy(sm.skeleton.boneInverses[io]);osso.add(me);U.tenda=me.userData.tenda624;}catch(_e){try{window.__CPM_ERR470=String(_e&&_e.stack||_e);}catch(_e2){}}}
+/* [giro 1222 · PO-1448] LA FILA DELLE TESTE NON TIENE IN VITA UNA SCENA CHIUSA. Ogni testa 470 aspetta il suo turno in _TURNO496
+   (lettura del ritratto + cottura, una alla volta): il lavoro in fila chiudeva il corpo, e con lui scena, materiali e maglie. Misurato
+   (sonda contesti-mf, pezzo 2: autografi montati e smontati due volte, GC forzato): 23 lavori in fila allo smontaggio, tele grandi 60 -> 180,
+   e la catena dall'istantanea dell'heap e' _TURNO496.q -> chiusura -> corpo -> scena -> materiale -> tela. La fila si svuotava in ~20 s
+   (tele di nuovo 7), ma intanto ogni testa di una scena gia' chiusa veniva letta, cotta e indossata da un corpo che nessuno disegna piu'.
+   Ora la fila (e l'attesa delle teste preparate, _subito502) tiene il corpo con un WeakRef: chiusa la scena il GC lo libera e il lavoro
+   passa oltre senza leggere ne' cuocere. Rosso __CPM_NO_G1222 = riferimento forte (il comportamento di prima). Testimone __CPM_T1222.saltati. */
+function _rif1222(o){try{if(typeof WeakRef==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1222))return new WeakRef(o);}catch(_e){}return _forte1222(o);}
+function _forte1222(o){return {deref:()=>o};}
+function _salto1222(){try{const W=typeof window!=='undefined'&&window.__CPM_T1222;if(W)W.saltati=(W.saltati|0)+1;}catch(_e){}}
 /* testa470(corpo, figurina, opzioni): figurina = {n, file, p} (aspettoFigurina225) oppure {n, file, p} dato a mano (banco). Asincrona. */
 function testa470(av,fig,opz){try{if(!av||!fig||typeof THREE==='undefined'||typeof document==='undefined')return false;const n=typeof fig==='object'?fig.n:fig;if(n==null)return false;
     const gia=av.userData.testa470;if(gia&&gia.n===n){_veste470(av);return true;}
@@ -59337,14 +59347,15 @@ function testa470(av,fig,opz){try{if(!av||!fig||typeof THREE==='undefined'||type
     /* [giro 496] UNA FIGURINA ALLA VOLTA (_turno496): lettura del ritratto + cottura in fila. In parallelo le 22 letture restavano vive insieme
        in attesa della cottura (heap misurato 350 MB contro 140): ora ce n'e' una sola viva, come quando la cottura era immediata. */
     const tc502=_ora502();/* [giro 502] testimone dei tempi per corpo (solo se la sonda ha creato window.__CPM_T502) */
-    const coda502=()=>_turno496(fatto=>{const tj502=_ora502();_prep470(()=>{const S=TESTE470,riga=S.dati.t[n+''];if(!riga||av.userData.testa470!==U){fatto();return;}
+    const wav1222=_rif1222(av);/* [giro 1222] la fila tiene il corpo per riferimento debole: vedi _rif1222 */
+    const coda502=()=>_turno496(fatto=>{const av=wav1222.deref();if(!av||av.userData.testa470!==U){_salto1222();fatto();return;}const tj502=_ora502();_prep470(()=>{const S=TESTE470,riga=S.dati.t[n+''];if(!riga||av.userData.testa470!==U){fatto();return;}
       _disco502(n,riga,U.pelle,()=>_leggi470(n,file,riga,U.pelle,R=>{if(av.userData.testa470!==U){fatto();return;}try{U.rit=R;if(!R.mod)R.mod=_modello470(R);U.mod=R.mod;_lru496(n,R);
           /* [giro 496] la cottura va in coda e a fette (_cotto496): chi chiede la stessa figurina mentre cuoce aspetta la stessa trama */
           const fine0=()=>{if(av.userData.testa470!==U||!R.tex)return;try{U.tex=R.tex;const tv=_ora502();_veste470(av);U.pronta=true;try{const W=window.__CPM_T502;if(W)W.push([Math.round(tc502),Math.round(tj502-tc502),Math.round(tv-tc502),Math.round(_ora502()-tv),n,R.disco502?1:0]);}catch(_e){}}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}}},fine=()=>_quando508(fine0);/* [giro 508] la testa pronta si indossa fuori dalle fasi lente (nuova trama e nuovo programma al primo disegno) */
           if(R.tex){fine();fatto();return;}if(R.cuoce){R.cuoce.push(fine);fatto();return;}R.cuoce=[fine];
           _cotto496(R.mod,U.pelle,c=>{_tex502(R,c);const q=R.cuoce;R.cuoce=null;(q||[]).forEach(f=>{try{f();}catch(_e){}});fatto();_salva502(R,U.pelle);});
         }catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}fatto();}}));});});
-    if(!_subito502(av,U,n,tc502,coda502))coda502();
+    if(!_subito502(wav1222,U,n,tc502,coda502))coda502();
     return true;}catch(_e){return false;}}
 function via470(av){try{if(!av)return;const L=[];av.traverse(o=>{if(o.userData&&(o.userData.nodo470||o.userData.ricci478||o.userData.tenda624))L.push(o);});L.forEach(o=>o.parent&&o.parent.remove(o));delete av.userData.testa470;
     av.traverse(m=>{if(!m.isMesh||!m.material)return;if(m.userData.geo0_470){m.geometry=m.userData.geo0_470;delete m.userData.chioma470;}const f=b=>{const g=b&&TESTE470.fatti.get(b);return (g&&g.sotto)||b;};m.material=Array.isArray(m.material)?m.material.map(f):f(m.material);});}catch(_e){}}
@@ -59454,11 +59465,11 @@ function _testim502(){try{if(typeof window==='undefined')return;const D=_DB502;w
    vedevano (0/66) perche' i 66 lavori dei corpi stavano in fila DIETRO alle 14 pre-cotture ancora da fare (~5 s l'una). Ora: testa gia' cotta
    → il corpo la indossa in un compito suo, senza fila; testa in pre-cottura → il corpo aspetta QUELLA e la indossa appena e' pronta; altrimenti la fila. */
 function _indossa502(av,U,R,tc){if(av.userData.testa470!==U)return;try{U.rit=R;if(!R.mod)R.mod=_modello470(R);U.mod=R.mod;_lru496(U.n,R);U.tex=R.tex;const tv=_ora502();_veste470(av);U.pronta=true;try{const W=window.__CPM_T502;if(W)W.push([Math.round(tc),-1,Math.round(tv-tc),Math.round(_ora502()-tv),U.n,R.disco502?1:0]);}catch(_e){}}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}}}
-function _subito502(av,U,n,tc,coda){try{if(!_v502())return false;const S=TESTE470,k=n+'',pronta=R=>S.stato===2&&R&&R.ok&&R.tex;
-  const lavoro=fatto=>{const R=S.rit[k];if(pronta(R)){_indossa502(av,U,R,tc);fatto();}else{fatto();if(av.userData.testa470===U)coda();}};
+function _subito502(wav,U,n,tc,coda){try{if(!_v502())return false;const S=TESTE470,k=n+'',pronta=R=>S.stato===2&&R&&R.ok&&R.tex;
+  const lavoro=fatto=>{const av=wav.deref();if(!av){_salto1222();fatto();return;}const R=S.rit[k];if(pronta(R)){_indossa502(av,U,R,tc);fatto();}else{fatto();if(av.userData.testa470===U)coda();}};
   /* vestire una testa gia' cotta non passa dalla fila (che resta occupata per tutta una lettura+cottura: ~5 s col telefono simulato): un compito suo */
   if(pronta(S.rit[k])){_dopo496(()=>lavoro(()=>{}));return true;}
-  if(_PRE502.stato[k]==='coda'){(_PRE502.attese[k]=_PRE502.attese[k]||[]).push(()=>{if(av.userData.testa470===U)_dopo496(()=>lavoro(()=>{}));});return true;}
+  if(_PRE502.stato[k]==='coda'){(_PRE502.attese[k]=_PRE502.attese[k]||[]).push(()=>{const av=wav.deref();if(av&&av.userData.testa470===U)_dopo496(()=>lavoro(()=>{}));});return true;}
   return false;}catch(_e){return false;}}
 
 const _PRE502={attese:{},stato:{},chiesti:0,pronti:0,disco:0,memoria:0,cotti:0,t0:0,tFine:0};
