@@ -484,8 +484,13 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
 function VersioneTestata269({col,style}){
   const[n,setN]=useState(()=>_modali256.n);
   useEffect(()=>{const f=(k)=>setN(k);_modali256.ascolta.add(f);return()=>{_modali256.ascolta.delete(f);};},[]);
+  /* [giro 1369 · PO-1596] finita la dissolvenza (9 s) il chip spariva ma teneva il suo posto: nella testata della carriera a 360 px
+     col testo grande stringeva la riga del titolo e «CALENDARIO»/«NAZIONALE» mandavano a capo l'ora, cosi' quella scheda era piu'
+     alta delle altre e le schede sotto saltavano. Finita la dissolvenza il chip si toglie. Rosso __CPM_NO_G1369. */
+  const[via1369,setVia1369]=useState(false);
   if(typeof window!=='undefined'&&(window.__CPM_NO_CHIP269||window.__CPM_NO_BADGE255))return null;
-  return(<div data-cpm="badge269" aria-hidden style={{pointerEvents:"none",fontFamily:"monospace",fontSize:FS.caption,letterSpacing:"0.05em",whiteSpace:"nowrap",lineHeight:1,animation:"cpmBadgeFade 9s ease forwards",...(style||{})}}><span data-cpm="badge255" style={{color:col,visibility:n>0?"hidden":undefined}}>v {GAME_VERSION}</span></div>);
+  if(via1369&&!(typeof window!=='undefined'&&window.__CPM_NO_G1369))return null;
+  return(<div data-cpm="badge269" aria-hidden onAnimationEnd={e=>{if(e.target===e.currentTarget)setVia1369(true);}} style={{pointerEvents:"none",fontFamily:"monospace",fontSize:FS.caption,letterSpacing:"0.05em",whiteSpace:"nowrap",lineHeight:1,animation:"cpmBadgeFade 9s ease forwards",...(style||{})}}><span data-cpm="badge255" style={{color:col,visibility:n>0?"hidden":undefined}}>v {GAME_VERSION}</span></div>);
 }
 // Logo "Rise" riutilizzabile (marchio app) — usato su tutte le schermate
 function LogoMark({size=32,shadow=true}){

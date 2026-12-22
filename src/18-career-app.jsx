@@ -408,6 +408,7 @@ const KO_NOME659={r16:"Ottavi di Finale",quarti:"Quarti di Finale",sf:"Semifinal
 if(typeof window!=="undefined"){window.__CPM_RIGA298=(p,st)=>rigaObiettivo298(p,st);window.__CPM_QUARTO659=quarto659;}
 /* [giro 904 · PO-594 punto 1, decisione PO sui dubbi 298/301] LA TESTATA DICE LA GIORNATA E LA SETTIMANA: «G. 25/34 · Sett. 28» (prima «Sett. 28/38»).
    Giornata = partite di lega giocate dal club in classifica · totale = 2×(squadre−1). Senza classifica resta solo «Sett. N». Rosso __CPM_NO_G904 = «Sett. N/38». */
+const _g1369=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1369);
 const _g904=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G904);
 function giornataSett904(player,week){
   const st=(player&&player.standings)||[],cid=player&&player.club&&player.club.id;const me=st.find(x=>x&&x.id===cid);
@@ -5201,6 +5202,24 @@ const getThisWeekMatchday=()=>{
   const _sub1368=()=>{try{if(window.__CPM_NO_G1368)return L.startSeasonSub;const n=openingPending().map(k=>_NOMI1368[k]).filter(Boolean);
     if(!n.length)return L.startSeasonSub;const v=n.slice(0,3);if(n.length>3)return v.join(", ")+" e altro";
     return v.length===1?v[0]:v.slice(0,-1).join(", ")+" e "+v[v.length-1];}catch(_e){return L.startSeasonSub;}};
+  /* [giro 1369 · PO-1596] COERENZA DELLE SCHEDE DI STAGIONE: in Classifica la riga «+7 sull'obiettivo · forma» stava SOPRA le
+     schede Classifica/Calendario/Coppe, che cosi' scendevano di ~32 px solo li': passando da una scheda all'altra la barra saltava
+     sotto il dito (in Carriera Profilo/Nazionale sta sempre allo stesso posto). Ora le schede stanno ferme in cima e la riga
+     viene subito sotto. Rosso __CPM_NO_G1369. */
+  const _testa1369=(_dopo)=>{/* [PO-302 tappa 2 · V2Stagione] titolo della scheda; sulla
+          classifica a destra la distanza dalla vetta (o il vantaggio) e la forma V/N/P della tua squadra, l'unica di cui il gioco tiene i risultati */
+        const st=ordinaClassifica259(player.standings||[],(a,b)=>(b.pts-a.pts)||((b.gd||0)-(a.gd||0))||((b.gf||0)-(a.gf||0)));
+        const mi=st.findIndex(x=>x.id===player.club?.id);
+        const gap0=mi<0?null:!classificaViva371(st,player.club&&player.club.id,player.club&&player.club.n)?"Si parte da zero"/* [giro 371 · PO-420] niente «−0 dalla vetta» */:mi===0?(st[1]?("+"+(st[0].pts-st[1].pts)+" sulla seconda"):"In vetta"):("\u2212"+(st[0].pts-st[mi].pts)+" dalla vetta");
+        /* [giro 298 PO-571] la riga segue l'obiettivo del club (rigaObiettivo298). Finche' nessuno ha giocato resta la riga di prima: la 1ª giornata e' di PO-420 (199). Rosso __CPM_NO_G298 */
+        const r298=(_g298()&&mi>=0&&st.some(x=>(x.played||0)>0)&&confronto530(player,st)/* [giro 530 · PO-741] prima dell'8ª giornata la distanza dalla vetta */)?rigaObiettivo298(player,st):null;const gap=r298?r298.testo:gap0;
+        const lg=player.club?.lg||(player.proStatus==="u18"?"Primavera":"");
+        if(_g260()&&_g235()){if(_dopo!==_g1369())return null;/* [giro 1369] la riga sta SOTTO le schede *//* [giro 260 · decisione PO 17/11 C «Sì, solo in testata»] il nome della scheda sta SOLO nella testata compatta
+          del giro 235: niente titolo grande qui. Distanza dalla vetta e forma restano, in una riga sotto la testata (solo in Classifica). Rosso __CPM_NO_G260 */
+          return(tab==="standings"&&gap)?(<div data-cpm="vetta-riga260" style={{marginBottom:_sb(SP.md),display:"flex",justifyContent:"space-between",alignItems:"center",gap:"6px 12px",flexWrap:"wrap",padding:"2px 2px 0"}}>
+            <span data-cpm="vetta-v2" data-ob298={r298?r298.ob+"/"+r298.usato:undefined} className="cpm-num" style={{...fsTV(FS.title,FW.bold),color:mi===0?TINTE.oro:TINTE.testo,textTransform:"uppercase"}}>{gap}</span><FormaV2 lista={player.matchHistory} lato={20}/></div>):null;}
+        if(_dopo)return null;return(<div style={{marginBottom:_sb(SP.md)}}><TitoloV2 cpm="stagione-v2" occhiello={(lg?lg+" \u00b7 ":"")+"St. "+(player.season||1)} titolo={tab==="standings"?"Classifica":tab==="calendar"?"Calendario":"Coppe"}
+          destra={tab==="standings"&&gap?<div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:6}}><span data-cpm="vetta-v2" data-ob298={r298?r298.ob+"/"+r298.usato:undefined} className="cpm-num" style={{...fsTV(FS.title,FW.bold),color:mi===0?TINTE.oro:TINTE.testo,textTransform:"uppercase"}}>{gap}</span><FormaV2 lista={player.matchHistory} lato={20}/></div>:null}/></div>);};
   const getContinuaState=()=>{
     if(player.injured){
       const iWeeks=player.injuryWeeks||1;
@@ -10203,23 +10222,11 @@ const getThisWeekMatchday=()=>{
       {typeof window!=="undefined"&&window.__CPM_CRASH168===tab&&(()=>{throw new Error("prova-168: errore di render nella scheda "+tab);})()}{/* [PO-168] hook di prova del guardiano errori-168 */}
       {/* Sub-nav pills — Stagione container */}
       {_g234()&&<h1 className="cpm-sr" data-cpm="titolo234">{({dashboard:"Home",standings:"Stagione: classifica",calendar:"Stagione: calendario",coppe:"Stagione: coppe",club:"Club",profile:"Carriera: profilo",nazionale:"Carriera: nazionale",agente:"Agente",ufficio:"Ufficio"})[tab]||"Carriera"}</h1>}{/* [giro 234 PO-459 · G195-06] ogni scheda ha un titolo per i lettori di schermo (invisibile: la testata compatta resta com'e', decisione 02/11). Rosso __CPM_NO_G234 */}
-      {(tab==="calendar"||tab==="standings"||tab==="coppe")&&(()=>{/* [PO-302 tappa 2 · V2Stagione] titolo della scheda; sulla
-          classifica a destra la distanza dalla vetta (o il vantaggio) e la forma V/N/P della tua squadra, l'unica di cui il gioco tiene i risultati */
-        const st=ordinaClassifica259(player.standings||[],(a,b)=>(b.pts-a.pts)||((b.gd||0)-(a.gd||0))||((b.gf||0)-(a.gf||0)));
-        const mi=st.findIndex(x=>x.id===player.club?.id);
-        const gap0=mi<0?null:!classificaViva371(st,player.club&&player.club.id,player.club&&player.club.n)?"Si parte da zero"/* [giro 371 · PO-420] niente «−0 dalla vetta» */:mi===0?(st[1]?("+"+(st[0].pts-st[1].pts)+" sulla seconda"):"In vetta"):("\u2212"+(st[0].pts-st[mi].pts)+" dalla vetta");
-        /* [giro 298 PO-571] la riga segue l'obiettivo del club (rigaObiettivo298). Finche' nessuno ha giocato resta la riga di prima: la 1ª giornata e' di PO-420 (199). Rosso __CPM_NO_G298 */
-        const r298=(_g298()&&mi>=0&&st.some(x=>(x.played||0)>0)&&confronto530(player,st)/* [giro 530 · PO-741] prima dell'8ª giornata la distanza dalla vetta */)?rigaObiettivo298(player,st):null;const gap=r298?r298.testo:gap0;
-        const lg=player.club?.lg||(player.proStatus==="u18"?"Primavera":"");
-        if(_g260()&&_g235()){/* [giro 260 · decisione PO 17/11 C «Sì, solo in testata»] il nome della scheda sta SOLO nella testata compatta
-          del giro 235: niente titolo grande qui. Distanza dalla vetta e forma restano, in una riga sotto la testata (solo in Classifica). Rosso __CPM_NO_G260 */
-          return(tab==="standings"&&gap)?(<div data-cpm="vetta-riga260" style={{marginBottom:_sb(SP.md),display:"flex",justifyContent:"space-between",alignItems:"center",gap:"6px 12px",flexWrap:"wrap",padding:"2px 2px 0"}}>
-            <span data-cpm="vetta-v2" data-ob298={r298?r298.ob+"/"+r298.usato:undefined} className="cpm-num" style={{...fsTV(FS.title,FW.bold),color:mi===0?TINTE.oro:TINTE.testo,textTransform:"uppercase"}}>{gap}</span><FormaV2 lista={player.matchHistory} lato={20}/></div>):null;}
-        return(<div style={{marginBottom:_sb(SP.md)}}><TitoloV2 cpm="stagione-v2" occhiello={(lg?lg+" \u00b7 ":"")+"St. "+(player.season||1)} titolo={tab==="standings"?"Classifica":tab==="calendar"?"Calendario":"Coppe"}
-          destra={tab==="standings"&&gap?<div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:6}}><span data-cpm="vetta-v2" data-ob298={r298?r298.ob+"/"+r298.usato:undefined} className="cpm-num" style={{...fsTV(FS.title,FW.bold),color:mi===0?TINTE.oro:TINTE.testo,textTransform:"uppercase"}}>{gap}</span><FormaV2 lista={player.matchHistory} lato={20}/></div>:null}/></div>);})()}
+      {(tab==="calendar"||tab==="standings"||tab==="coppe")&&_testa1369(false)}
       {(tab==="calendar"||tab==="standings"||tab==="coppe")&&(
         <Tabs /* [23/09 POC — collaudo PO «tab troppo semplici e poco uniformi»] il segmented control del kit */ items={[{id:"standings",icon:"📊",label:"Classifica"},{id:"calendar",icon:"📅",label:"Calendario"},{id:"coppe",icon:"🏆",label:"Coppe"}]} value={tab} onChange={goTab} style={{marginBottom:_sb(SP.md)}}/>
       )}
+      {(tab==="calendar"||tab==="standings"||tab==="coppe")&&_testa1369(true)}
       {/* Sub-nav pills — Carriera container */}
       {(tab==="profile"||tab==="nazionale")&&(
         <Tabs /* [23/09 POC — collaudo PO «tab troppo semplici e poco uniformi»] il segmented control del kit */ items={[{id:"profile",icon:"👤",label:"Profilo"},{id:"nazionale",icon:"🌍",label:"Nazionale"}]} value={tab} onChange={goTab} style={{marginBottom:_sb(SP.md)}}/>
