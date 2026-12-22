@@ -41,6 +41,10 @@ const S=(text,zones,mz,sz,actions,lock=false,mm=-1,intro="",type="off",ctx=null,
      direzione sbagliata e 000 gesto scoordinato] L'azione che PROMETTE il fallo subito («Dribbling provocatorio — il fallo c'e'!»)
      ha premio `assist`: il gioco la rendeva come un passaggio a un compagno (regole 7.784/7.798) e il pallone andava indietro a un
      compagno e tornava, mentre il fallo non si vedeva mai. Il flag si congela qui, come gkCall: la regex vive solo in factory. */
+  /* [giro hl2112] il FALLO TATTICO dell'eroe riuscito («Fallo intelligente in zona») e' un fallo voluto: il 3D lo mostra come fallo
+     (chi conduce cade, il pallone resta li') e la riga lo dice, invece di un «salvataggio sulla traiettoria» con l'eroe che riparte
+     palla al piede. Flag congelato qui come falloCercato; rosso __CPM_NO_G2112H. */
+  if(type==="def")actions.forEach(a=>{if(a&&/fallo (intelligente|tattico)/i.test(a.label||"")&&!/senza fallo/i.test(a.label||""))a.falloTattico=true;});
   if(type!=="def")actions.forEach(a=>{if(a&&/il fallo c'è|provocator|guadagna\w* (il |la |un |una )?(fallo|punizione)|cerca\w* il fallo|si lascia cadere/i.test(a.label||""))a.falloCercato=true;});
   /* [7.245.0 batch PO gi36 «Guida i compagni» RIUSCITO «Non c'è alcuna parata»] su palla AEREA avversaria,
      l'azione di ORGANIZZAZIONE (guida/organizza) che promette una PARATA (rew save) si risolve col portiere
@@ -103,6 +107,7 @@ const S=(text,zones,mz,sz,actions,lock=false,mm=-1,intro="",type="off",ctx=null,
     const t=String(text||"");
     if(/\bcorner\b|calcio d.angolo|dalla bandierina/i.test(t))return "corner";
     if(/rimessa laterale|fallo laterale|rimessa dalla linea/i.test(t))return "throw";
+    if(/rimessa (rapida )?del compagno/i.test(t)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2112F))return "throw";/* [giro hl2112 pezzo 6] «Ricevi la rimessa del compagno» (gi83) e «Rimessa rapida del compagno» (gi149) nascevano col pallone ai piedi dell'eroe, nessuno sulla linea: ora il compagno batte la rimessa (battitore piazzato giro 43, lancio in src/12). Rosso __CPM_NO_G2112F */
     if(/rinvio|rilancio del portiere|il portiere rilancia|costruzione dal basso|dal portiere/i.test(t))return "gk";
     /* ⚠️ LE CONSEGNE AEREE (cross dalla fascia, inserimento su lancio) RESTANO PER ORA SUI PIEDI DELL'EROE.
        Portarle sul crossatore è corretto e già scritto (bastava restituire "wing"/"mate" qui), ma il Live Match

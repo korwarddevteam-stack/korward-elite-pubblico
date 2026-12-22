@@ -6,9 +6,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 146.4,
+    "wA": 145.4,
     "hA": 71.6,
-    "wS": 150.9,
+    "wS": 149.9,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -30,27 +30,16 @@
    "m": {
     "wA": 145.4,
     "hA": 71.6,
-    "wS": 151.9,
+    "wS": 149.9,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
-    "testoA": "🌍 Mondialevs BelgioCoppa del Mondo · Girone · Giornata 1/3",
-    "titolo": "🌍 Mondialevs Belgio",
-    "dettaglio": "Coppa del Mondo · Girone · Giornata 1/3",
-    "tronchi": [
-     {
-      "testo": "Coppa del Mondo · Girone · Giornata 1/3",
-      "title": "Coppa del Mondo · Girone · Giornata 1/3"
-     }
-    ],
-    "sDis": true,
-    "motivo": {
-     "testo": "prima il torneo della Nazionale",
-     "px": 12,
-     "contrasto": 13.16,
-     "troncato": false,
-     "righe": 2
-    },
+    "testoA": "⚽ Giocavs FC Lariano✈️ In trasferta",
+    "titolo": "⚽ Giocavs FC Lariano",
+    "dettaglio": "✈️ In trasferta",
+    "tronchi": [],
+    "sDis": false,
+    "motivo": null,
     "poiNelPulsante": false,
     "righeA": 3
    }
@@ -61,9 +50,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 146.4,
+    "wA": 145.4,
     "hA": 71.6,
-    "wS": 150.9,
+    "wS": 149.9,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -92,9 +81,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 145.4,
+    "wA": 144.4,
     "hA": 71.6,
-    "wS": 151.9,
+    "wS": 150.9,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -111,7 +100,7 @@
     "motivo": {
      "testo": "prima vivi la settimana",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 2
     },
@@ -125,9 +114,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 145.4,
+    "wA": 144.4,
     "hA": 71.6,
-    "wS": 151.9,
+    "wS": 150.9,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -144,7 +133,7 @@
     "motivo": {
      "testo": "sei infortunato",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },
@@ -158,9 +147,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 153.9,
+    "wA": 152.9,
     "hA": 71.6,
-    "wS": 158.4,
+    "wS": 157.4,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -182,27 +171,16 @@
    "m": {
     "wA": 152.9,
     "hA": 71.6,
-    "wS": 159.4,
+    "wS": 157.4,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
-    "testoA": "🌍 Mondialevs BelgioCoppa del Mondo · Girone · Giornata 1/3",
-    "titolo": "🌍 Mondialevs Belgio",
-    "dettaglio": "Coppa del Mondo · Girone · Giornata 1/3",
-    "tronchi": [
-     {
-      "testo": "Coppa del Mondo · Girone · Giornata 1/3",
-      "title": "Coppa del Mondo · Girone · Giornata 1/3"
-     }
-    ],
-    "sDis": true,
-    "motivo": {
-     "testo": "prima il torneo della Nazionale",
-     "px": 12,
-     "contrasto": 13.16,
-     "troncato": false,
-     "righe": 2
-    },
+    "testoA": "⚽ Giocavs FC Lariano✈️ In trasferta",
+    "titolo": "⚽ Giocavs FC Lariano",
+    "dettaglio": "✈️ In trasferta",
+    "tronchi": [],
+    "sDis": false,
+    "motivo": null,
     "poiNelPulsante": false,
     "righeA": 3
    }
@@ -213,9 +191,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 153.9,
+    "wA": 152.9,
     "hA": 71.6,
-    "wS": 158.4,
+    "wS": 157.4,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -240,9 +218,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 152.9,
+    "wA": 151.9,
     "hA": 71.6,
-    "wS": 159.4,
+    "wS": 158.4,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -259,7 +237,7 @@
     "motivo": {
      "testo": "prima vivi la settimana",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 2
     },
@@ -273,9 +251,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 152.9,
+    "wA": 151.9,
     "hA": 71.6,
-    "wS": 159.4,
+    "wS": 158.4,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -292,7 +270,7 @@
     "motivo": {
      "testo": "sei infortunato",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },
@@ -306,9 +284,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 170.2,
+    "wA": 169.2,
     "hA": 71.6,
-    "wS": 174.7,
+    "wS": 173.7,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -330,27 +308,16 @@
    "m": {
     "wA": 169.2,
     "hA": 71.6,
-    "wS": 175.7,
+    "wS": 173.7,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
-    "testoA": "🌍 Mondialevs BelgioCoppa del Mondo · Girone · Giornata 1/3",
-    "titolo": "🌍 Mondialevs Belgio",
-    "dettaglio": "Coppa del Mondo · Girone · Giornata 1/3",
-    "tronchi": [
-     {
-      "testo": "Coppa del Mondo · Girone · Giornata 1/3",
-      "title": "Coppa del Mondo · Girone · Giornata 1/3"
-     }
-    ],
-    "sDis": true,
-    "motivo": {
-     "testo": "prima il torneo della Nazionale",
-     "px": 12,
-     "contrasto": 13.16,
-     "troncato": false,
-     "righe": 2
-    },
+    "testoA": "⚽ Giocavs FC Lariano✈️ In trasferta",
+    "titolo": "⚽ Giocavs FC Lariano",
+    "dettaglio": "✈️ In trasferta",
+    "tronchi": [],
+    "sDis": false,
+    "motivo": null,
     "poiNelPulsante": false,
     "righeA": 3
    }
@@ -361,9 +328,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 170.2,
+    "wA": 169.2,
     "hA": 71.6,
-    "wS": 174.7,
+    "wS": 173.7,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -388,9 +355,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 169.2,
+    "wA": 168.2,
     "hA": 71.6,
-    "wS": 175.7,
+    "wS": 174.7,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -407,7 +374,7 @@
     "motivo": {
      "testo": "prima vivi la settimana",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },
@@ -421,9 +388,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 169.2,
+    "wA": 168.2,
     "hA": 71.6,
-    "wS": 175.7,
+    "wS": 174.7,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -435,7 +402,7 @@
     "motivo": {
      "testo": "sei infortunato",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },
@@ -449,9 +416,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 479.2,
+    "wA": 352.9,
     "hA": 71.6,
-    "wS": 483.7,
+    "wS": 357.4,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -471,24 +438,18 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 478.2,
+    "wA": 352.9,
     "hA": 71.6,
-    "wS": 484.7,
+    "wS": 357.4,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
-    "testoA": "🌍 Mondialevs BelgioCoppa del Mondo · Girone · Giornata 1/3",
-    "titolo": "🌍 Mondialevs Belgio",
-    "dettaglio": "Coppa del Mondo · Girone · Giornata 1/3",
+    "testoA": "⚽ Giocavs FC Lariano✈️ In trasferta",
+    "titolo": "⚽ Giocavs FC Lariano",
+    "dettaglio": "✈️ In trasferta",
     "tronchi": [],
-    "sDis": true,
-    "motivo": {
-     "testo": "prima il torneo della Nazionale",
-     "px": 12,
-     "contrasto": 13.16,
-     "troncato": false,
-     "righe": 1
-    },
+    "sDis": false,
+    "motivo": null,
     "poiNelPulsante": false,
     "righeA": 3
    }
@@ -499,9 +460,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 479.2,
+    "wA": 352.9,
     "hA": 71.6,
-    "wS": 483.7,
+    "wS": 357.4,
     "hS": 71.6,
     "rTit": 2,
     "rDet": 1,
@@ -521,9 +482,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 478.2,
+    "wA": 351.9,
     "hA": 58.2,
-    "wS": 484.7,
+    "wS": 358.4,
     "hS": 58.2,
     "rTit": 1,
     "rDet": 1,
@@ -535,7 +496,7 @@
     "motivo": {
      "testo": "prima vivi la settimana",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },
@@ -549,9 +510,9 @@
    "ok": true,
    "mot": "",
    "m": {
-    "wA": 478.2,
+    "wA": 351.9,
     "hA": 58.2,
-    "wS": 484.7,
+    "wS": 358.4,
     "hS": 58.2,
     "rTit": 1,
     "rDet": 1,
@@ -563,7 +524,7 @@
     "motivo": {
      "testo": "sei infortunato",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },
@@ -577,9 +538,9 @@
    "w": 360,
    "caso": "club",
    "ok": false,
-   "mot": "rapporto larghezze 1.77 (189.8/107.5)",
+   "mot": "rapporto larghezze 1.75 (187.8/107.5)",
    "m": {
-    "wA": 189.8,
+    "wA": 187.8,
     "hA": 71.6,
     "wS": 107.5,
     "hS": 71.6,
@@ -599,37 +560,31 @@
    "w": 360,
    "caso": "nazionale",
    "ok": false,
-   "mot": "rapporto larghezze 0.44 (91.4/205.9); titolo su 4 righe; dettaglio su 5 righe; «poi:» ripetuto nel pulsante",
+   "mot": "rapporto larghezze 1.75 (187.8/107.5)",
    "m": {
-    "wA": 91.4,
-    "hA": 175.6,
-    "wS": 205.9,
-    "hS": 175.6,
-    "rTit": 4,
-    "rDet": 5,
-    "testoA": "🌍 Mondiale — vs BelgioCoppa del Mondo · Girone · Giornata 1/3 · poi: FC Lariano W.12",
-    "titolo": "🌍 Mondiale — vs Belgio",
-    "dettaglio": "Coppa del Mondo · Girone · Giornata 1/3 · poi: FC Lariano W.12",
+    "wA": 187.8,
+    "hA": 71.6,
+    "wS": 107.5,
+    "hS": 71.6,
+    "rTit": 2,
+    "rDet": 1,
+    "testoA": "⚽ Gioca vs FC Lariano✈️ In trasferta",
+    "titolo": "⚽ Gioca vs FC Lariano",
+    "dettaglio": "✈️ In trasferta",
     "tronchi": [],
-    "sDis": true,
-    "motivo": {
-     "testo": "prima il torneo della Nazionale",
-     "px": 12,
-     "contrasto": 13.16,
-     "troncato": false,
-     "righe": 1
-    },
-    "poiNelPulsante": true,
-    "righeA": 9
+    "sDis": false,
+    "motivo": null,
+    "poiNelPulsante": false,
+    "righeA": 3
    }
   },
   {
    "w": 360,
    "caso": "coppa",
    "ok": false,
-   "mot": "rapporto larghezze 1.77 (189.8/107.5)",
+   "mot": "rapporto larghezze 1.75 (187.8/107.5)",
    "m": {
-    "wA": 189.8,
+    "wA": 187.8,
     "hA": 71.6,
     "wS": 107.5,
     "hS": 71.6,
@@ -649,9 +604,9 @@
    "w": 360,
    "caso": "settimana",
    "ok": false,
-   "mot": "rapporto larghezze 0.84 (135.8/161.5); dettaglio su 2 righe",
+   "mot": "rapporto larghezze 0.83 (133.8/161.5); dettaglio su 2 righe",
    "m": {
-    "wA": 135.8,
+    "wA": 133.8,
     "hA": 87.6,
     "wS": 161.5,
     "hS": 87.6,
@@ -665,7 +620,7 @@
     "motivo": {
      "testo": "prima vivi la settimana",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },
@@ -677,9 +632,9 @@
    "w": 360,
    "caso": "infortunio",
    "ok": false,
-   "mot": "rapporto larghezze 1.57 (181.6/115.7)",
+   "mot": "rapporto larghezze 1.55 (179.6/115.7)",
    "m": {
-    "wA": 181.6,
+    "wA": 179.6,
     "hA": 71.6,
     "wS": 115.7,
     "hS": 71.6,
@@ -693,7 +648,7 @@
     "motivo": {
      "testo": "sei infortunato",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },
@@ -705,9 +660,9 @@
    "w": 375,
    "caso": "club",
    "ok": false,
-   "mot": "rapporto larghezze 1.91 (204.8/107.5)",
+   "mot": "rapporto larghezze 1.89 (202.8/107.5)",
    "m": {
-    "wA": 204.8,
+    "wA": 202.8,
     "hA": 71.6,
     "wS": 107.5,
     "hS": 71.6,
@@ -727,37 +682,31 @@
    "w": 375,
    "caso": "nazionale",
    "ok": false,
-   "mot": "rapporto larghezze 0.52 (106.4/205.9); titolo su 4 righe; dettaglio su 5 righe; «poi:» ripetuto nel pulsante",
+   "mot": "rapporto larghezze 1.89 (202.8/107.5)",
    "m": {
-    "wA": 106.4,
-    "hA": 175.6,
-    "wS": 205.9,
-    "hS": 175.6,
-    "rTit": 4,
-    "rDet": 5,
-    "testoA": "🌍 Mondiale — vs BelgioCoppa del Mondo · Girone · Giornata 1/3 · poi: FC Lariano W.12",
-    "titolo": "🌍 Mondiale — vs Belgio",
-    "dettaglio": "Coppa del Mondo · Girone · Giornata 1/3 · poi: FC Lariano W.12",
+    "wA": 202.8,
+    "hA": 71.6,
+    "wS": 107.5,
+    "hS": 71.6,
+    "rTit": 2,
+    "rDet": 1,
+    "testoA": "⚽ Gioca vs FC Lariano✈️ In trasferta",
+    "titolo": "⚽ Gioca vs FC Lariano",
+    "dettaglio": "✈️ In trasferta",
     "tronchi": [],
-    "sDis": true,
-    "motivo": {
-     "testo": "prima il torneo della Nazionale",
-     "px": 12,
-     "contrasto": 13.16,
-     "troncato": false,
-     "righe": 1
-    },
-    "poiNelPulsante": true,
-    "righeA": 9
+    "sDis": false,
+    "motivo": null,
+    "poiNelPulsante": false,
+    "righeA": 3
    }
   },
   {
    "w": 375,
    "caso": "coppa",
    "ok": false,
-   "mot": "rapporto larghezze 1.91 (204.8/107.5)",
+   "mot": "rapporto larghezze 1.89 (202.8/107.5)",
    "m": {
-    "wA": 204.8,
+    "wA": 202.8,
     "hA": 71.6,
     "wS": 107.5,
     "hS": 71.6,
@@ -777,9 +726,9 @@
    "w": 375,
    "caso": "settimana",
    "ok": false,
-   "mot": "rapporto larghezze 0.93 (150.8/161.5); dettaglio su 2 righe",
+   "mot": "rapporto larghezze 0.92 (148.8/161.5); dettaglio su 2 righe",
    "m": {
-    "wA": 150.8,
+    "wA": 148.8,
     "hA": 87.6,
     "wS": 161.5,
     "hS": 87.6,
@@ -793,7 +742,7 @@
     "motivo": {
      "testo": "prima vivi la settimana",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },
@@ -805,9 +754,9 @@
    "w": 375,
    "caso": "infortunio",
    "ok": false,
-   "mot": "rapporto larghezze 1.70 (196.6/115.7)",
+   "mot": "rapporto larghezze 1.68 (194.6/115.7)",
    "m": {
-    "wA": 196.6,
+    "wA": 194.6,
     "hA": 71.6,
     "wS": 115.7,
     "hS": 71.6,
@@ -821,7 +770,7 @@
     "motivo": {
      "testo": "sei infortunato",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },
@@ -833,9 +782,9 @@
    "w": 412,
    "caso": "club",
    "ok": false,
-   "mot": "rapporto larghezze 2.21 (237.3/107.5)",
+   "mot": "rapporto larghezze 2.19 (235.3/107.5)",
    "m": {
-    "wA": 237.3,
+    "wA": 235.3,
     "hA": 58.2,
     "wS": 107.5,
     "hS": 58.2,
@@ -855,37 +804,31 @@
    "w": 412,
    "caso": "nazionale",
    "ok": false,
-   "mot": "rapporto larghezze 0.67 (138.9/205.9); dettaglio su 4 righe; «poi:» ripetuto nel pulsante",
+   "mot": "rapporto larghezze 2.19 (235.3/107.5)",
    "m": {
-    "wA": 138.9,
-    "hA": 119.6,
-    "wS": 205.9,
-    "hS": 119.6,
-    "rTit": 2,
-    "rDet": 4,
-    "testoA": "🌍 Mondiale — vs BelgioCoppa del Mondo · Girone · Giornata 1/3 · poi: FC Lariano W.12",
-    "titolo": "🌍 Mondiale — vs Belgio",
-    "dettaglio": "Coppa del Mondo · Girone · Giornata 1/3 · poi: FC Lariano W.12",
+    "wA": 235.3,
+    "hA": 58.2,
+    "wS": 107.5,
+    "hS": 58.2,
+    "rTit": 1,
+    "rDet": 1,
+    "testoA": "⚽ Gioca vs FC Lariano✈️ In trasferta",
+    "titolo": "⚽ Gioca vs FC Lariano",
+    "dettaglio": "✈️ In trasferta",
     "tronchi": [],
-    "sDis": true,
-    "motivo": {
-     "testo": "prima il torneo della Nazionale",
-     "px": 12,
-     "contrasto": 13.16,
-     "troncato": false,
-     "righe": 1
-    },
-    "poiNelPulsante": true,
-    "righeA": 6
+    "sDis": false,
+    "motivo": null,
+    "poiNelPulsante": false,
+    "righeA": 2
    }
   },
   {
    "w": 412,
    "caso": "coppa",
    "ok": false,
-   "mot": "rapporto larghezze 2.21 (237.3/107.5)",
+   "mot": "rapporto larghezze 2.19 (235.3/107.5)",
    "m": {
-    "wA": 237.3,
+    "wA": 235.3,
     "hA": 71.6,
     "wS": 107.5,
     "hS": 71.6,
@@ -905,9 +848,9 @@
    "w": 412,
    "caso": "settimana",
    "ok": false,
-   "mot": "rapporto larghezze 1.13 (183.3/161.5); dettaglio su 2 righe",
+   "mot": "rapporto larghezze 1.12 (181.3/161.5); dettaglio su 2 righe",
    "m": {
-    "wA": 183.3,
+    "wA": 181.3,
     "hA": 87.6,
     "wS": 161.5,
     "hS": 87.6,
@@ -921,7 +864,7 @@
     "motivo": {
      "testo": "prima vivi la settimana",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },
@@ -933,9 +876,9 @@
    "w": 412,
    "caso": "infortunio",
    "ok": false,
-   "mot": "rapporto larghezze 1.98 (229.1/115.7)",
+   "mot": "rapporto larghezze 1.96 (227.1/115.7)",
    "m": {
-    "wA": 229.1,
+    "wA": 227.1,
     "hA": 71.6,
     "wS": 115.7,
     "hS": 71.6,
@@ -949,7 +892,7 @@
     "motivo": {
      "testo": "sei infortunato",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },
@@ -961,9 +904,9 @@
    "w": 1366,
    "caso": "club",
    "ok": false,
-   "mot": "rapporto larghezze 7.96 (855.3/107.5)",
+   "mot": "rapporto larghezze 5.61 (602.8/107.5)",
    "m": {
-    "wA": 855.3,
+    "wA": 602.8,
     "hA": 58.2,
     "wS": 107.5,
     "hS": 58.2,
@@ -983,27 +926,21 @@
    "w": 1366,
    "caso": "nazionale",
    "ok": false,
-   "mot": "rapporto larghezze 3.68 (756.9/205.9); «poi:» ripetuto nel pulsante",
+   "mot": "rapporto larghezze 5.61 (602.8/107.5)",
    "m": {
-    "wA": 756.9,
+    "wA": 602.8,
     "hA": 58.2,
-    "wS": 205.9,
+    "wS": 107.5,
     "hS": 58.2,
     "rTit": 1,
     "rDet": 1,
-    "testoA": "🌍 Mondiale — vs BelgioCoppa del Mondo · Girone · Giornata 1/3 · poi: FC Lariano W.12",
-    "titolo": "🌍 Mondiale — vs Belgio",
-    "dettaglio": "Coppa del Mondo · Girone · Giornata 1/3 · poi: FC Lariano W.12",
+    "testoA": "⚽ Gioca vs FC Lariano✈️ In trasferta",
+    "titolo": "⚽ Gioca vs FC Lariano",
+    "dettaglio": "✈️ In trasferta",
     "tronchi": [],
-    "sDis": true,
-    "motivo": {
-     "testo": "prima il torneo della Nazionale",
-     "px": 12,
-     "contrasto": 13.16,
-     "troncato": false,
-     "righe": 1
-    },
-    "poiNelPulsante": true,
+    "sDis": false,
+    "motivo": null,
+    "poiNelPulsante": false,
     "righeA": 2
    }
   },
@@ -1011,9 +948,9 @@
    "w": 1366,
    "caso": "coppa",
    "ok": false,
-   "mot": "rapporto larghezze 7.96 (855.3/107.5)",
+   "mot": "rapporto larghezze 5.61 (602.8/107.5)",
    "m": {
-    "wA": 855.3,
+    "wA": 602.8,
     "hA": 58.2,
     "wS": 107.5,
     "hS": 58.2,
@@ -1033,9 +970,9 @@
    "w": 1366,
    "caso": "settimana",
    "ok": false,
-   "mot": "rapporto larghezze 4.96 (801.3/161.5)",
+   "mot": "rapporto larghezze 3.40 (548.8/161.5)",
    "m": {
-    "wA": 801.3,
+    "wA": 548.8,
     "hA": 58.2,
     "wS": 161.5,
     "hS": 58.2,
@@ -1049,7 +986,7 @@
     "motivo": {
      "testo": "prima vivi la settimana",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },
@@ -1061,9 +998,9 @@
    "w": 1366,
    "caso": "infortunio",
    "ok": false,
-   "mot": "rapporto larghezze 7.32 (847.1/115.7)",
+   "mot": "rapporto larghezze 5.14 (594.6/115.7)",
    "m": {
-    "wA": 847.1,
+    "wA": 594.6,
     "hA": 58.2,
     "wS": 115.7,
     "hS": 58.2,
@@ -1077,7 +1014,7 @@
     "motivo": {
      "testo": "sei infortunato",
      "px": 12,
-     "contrasto": 13.2,
+     "contrasto": 15.66,
      "troncato": false,
      "righe": 1
     },

@@ -306,6 +306,7 @@ async function salvaCopia331(){
   try{window.__CPM_COPIA331={n,bytes:testo.length,nome};}catch(_e){}
   return{n,nome};
 }
+function _gap1204(){try{return (typeof window!=='undefined'&&window.__CPM_NO_G1204)?SP.sm:SP.box;}catch(_e){return SP.box;}}
 function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
   const _dk=window.innerWidth>=640;
   const[copia331,setCopia331]=useState(null);
@@ -365,7 +366,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
             <span style={{fontFamily:"'Barlow','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif",fontWeight:900,fontSize:_homeStadio()?46:40,letterSpacing:.5,color:"#fff",textShadow:_homeStadio()?"0 2px 14px rgba(0,0,0,0.75), 0 0 28px rgba(255,244,208,0.18)":"0 2px 8px rgba(0,0,0,0.3)",lineHeight:1}}>K<span style={{fontSize:_homeStadio()?36:31,verticalAlign:"baseline"}}>⚽</span>rward</span>
             <span style={{fontFamily:"'KWScript','Segoe Script','Snell Roundhand','Apple Chancery',cursive",fontWeight:400,fontSize:_homeStadio()?34:30,letterSpacing:1,color:TH.goldText,textShadow:_homeStadio()?"0 2px 10px rgba(0,0,0,0.8), 0 0 18px rgba(232,180,74,0.35)":"0 2px 8px rgba(0,0,0,0.3)",marginTop:0,lineHeight:1}}>Elite</span>
           </div>
-          {_homeStadio()?<div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:SP.sm,margin:"12px 0 4px"}}><span aria-hidden="true" style={{flex:"0 1 28px",minWidth:8,height:1,background:"linear-gradient(90deg,transparent,"+TINTE.oro+")"}}/><p style={{color:"rgba(255,255,255,0.92)",fontSize:FS.caption,margin:0,letterSpacing:1.6,whiteSpace:"nowrap",textTransform:"uppercase",fontWeight:FW.black,textShadow:"0 1px 6px rgba(0,0,0,0.8)"}}>Simulatore di carriera calcistica</p><span aria-hidden="true" style={{flex:"0 1 28px",minWidth:8,height:1,background:"linear-gradient(90deg,"+TINTE.oro+",transparent)"}}/></div>
+          {_homeStadio()?<div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:SP.sm,margin:"12px 0 4px"}}><span aria-hidden="true" style={{flex:"0 1 28px",minWidth:8,height:1,background:"linear-gradient(90deg,transparent,"+TINTE.oro+")"}}/><p style={{color:"rgba(255,255,255,0.92)",fontSize:FS.caption,margin:0,letterSpacing:1.6,whiteSpace:"normal",textAlign:"center",minWidth:0,textTransform:"uppercase",fontWeight:FW.black,textShadow:"0 1px 6px rgba(0,0,0,0.8)"}}>Simulatore di carriera calcistica</p><span aria-hidden="true" style={{flex:"0 1 28px",minWidth:8,height:1,background:"linear-gradient(90deg,"+TINTE.oro+",transparent)"}}/></div>
           :<p style={{color:"rgba(255,255,255,0.86)",fontSize:FS.caption,margin:"8px 0 3px",letterSpacing:2,textTransform:"uppercase",fontWeight:FW.black}}>Simulatore di carriera calcistica</p>}
           <p style={{color:_homeStadio()?"rgba(255,255,255,0.78)":"rgba(255,255,255,0.64)",fontSize:FS.small,margin:0,fontStyle:"italic",...(_homeStadio()?{textShadow:"0 1px 6px rgba(0,0,0,0.8)"}:{})}}>Da promessa a leggenda</p>
         </div>
@@ -422,9 +423,9 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
       <BottoneLeggende382 style={{marginBottom:_sb(9)}}/>{/* [giro 1138 · PO-382] */}
       {!hasAny&&_g401()&&<Card data-cpm="home401-come" style={{marginBottom:_sb(9),padding:"10px 14px",...(_homeStadio()?{borderTop:"2px solid "+TINTE.oro+"99",background:"linear-gradient(180deg,#1f2330 0%,"+TINTE.sup+" 60%)"}:{})}}>{/* [giro 401 · PO-672] cosa si fa nel gioco, in tre passi: gli stessi che il giocatore ritrova numerati su creazione, provini e offerte */}
         <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:1.5,textTransform:"uppercase",fontWeight:FW.bold,marginBottom:SP.sm}}>Come si inizia</div>
-        <ol style={{margin:0,padding:0,listStyle:"none",display:"flex",flexDirection:"column",gap:SP.sm}}>
+        <ol style={{margin:0,padding:0,listStyle:"none",display:"flex",flexDirection:"column",gap:_gap1204()}}>{/* [giro 1204 · PO-1430 · spazio-296] fra un passo e l'altro lo spazio FRA riquadri fratelli (SP.box 7): con SP.sm 8 + il margine di 1 del cerchio, sotto lo zoom 1,12 i cerchi stavano a 10,1 px, oltre il tetto 10 (rosso __CPM_NO_G1204) */}
           {[["Crea il tuo calciatore","nome, aspetto e piede: ti basta un minuto."],["Gioca tre provini","gli osservatori guardano gol, assist e voto."],["Scegli il club","firma con chi ti vuole e vivi la tua carriera, da ragazzo a campione."]].map(([t,d],i)=>(
-            <li key={i} style={{display:"flex",gap:SP.sm,alignItems:"flex-start",position:"relative"}}>{_homeStadio()&&i<2&&<span aria-hidden="true" style={{position:"absolute",left:12,top:28,bottom:-SP.sm-2,width:2,background:"linear-gradient("+TINTE.oro+"88,"+TINTE.oro+"22)"}}/>}<span aria-hidden="true" style={{flex:"0 0 auto",width:_homeStadio()?26:22,height:_homeStadio()?26:22,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.caption,fontWeight:FW.black,background:_homeStadio()?TINTE.oro:TH.warning,color:TINTE.bg,marginTop:1,...(_homeStadio()?{boxShadow:"0 0 0 3px "+TINTE.sup+", 0 0 12px rgba(232,180,74,0.45)",position:"relative"}:{})}}>{i+1}</span>
+            <li key={i} style={{display:"flex",gap:SP.sm,alignItems:"flex-start",position:"relative"}}>{_homeStadio()&&i<2&&<span aria-hidden="true" style={{position:"absolute",left:12,top:28,bottom:-_gap1204()-2,width:2,background:"linear-gradient("+TINTE.oro+"88,"+TINTE.oro+"22)"}}/>}<span aria-hidden="true" style={{flex:"0 0 auto",width:_homeStadio()?26:22,height:_homeStadio()?26:22,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.caption,fontWeight:FW.black,background:_homeStadio()?TINTE.oro:TH.warning,color:TINTE.bg,marginTop:1,...(_homeStadio()?{boxShadow:"0 0 0 3px "+TINTE.sup+", 0 0 12px rgba(232,180,74,0.45)",position:"relative"}:{})}}>{i+1}</span>
               <span style={{fontSize:FS.small,color:TH.text,lineHeight:1.45}}><b>{t}</b><span style={{color:TH.muted}}> — {d}</span></span></li>))}
         </ol>
       </Card>}
@@ -1136,6 +1137,170 @@ const NAT_CLUB_DATA={
   "Ghana":{id:"gha-nt",a:"GHA",p:71,c:"#fff",c2:"#000",nat:"🇬🇭"},
   "Canada":{id:"can-nt",a:"CAN",p:71,c:"#D80621",c2:"#fff",nat:"🇨🇦"},
 };
+/* [PO-440 · questionario 21/12 «Sì, falla»] IL MONDIALE (E L'EUROPEO) COME CAMMINO. Prima le qualificazioni vivevano solo nella
+   stagione del torneo: 2-4 gare contro avversari sorteggiati, «qualificato» se si arrivava a meta' dei punti, nessuna classifica.
+   Ora un girone vero di cinque nazionali della stessa zona (Europa, Sudamerica, Africa, Asia, Nord America; per l'Europeo solo
+   europee), una nazionale per fascia di prestigio, otto giornate nelle soste della Nazionale (W.9/19/28/35, decisione PO-961):
+   andata nella stagione PRIMA del torneo, ritorno nella stagione del torneo. Passano le prime due. Ogni giornata si gioca anche
+   senza di te: la Nazionale va avanti, e se il CT ti chiama la gara della sosta E' la qualificazione (non piu' un'amichevole).
+   Le altre partite del girone si simulano col prestigio di NAT_CLUB_DATA, con un seme fisso per giornata. L'esito e' un momento
+   (card con la classifica finale). Rosso __CPM_NO_G440 = qualificazioni di prima. */
+const _no440=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G440;
+const ZONE440={
+  EU:["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Olanda","Belgio","Croazia","Svizzera","Danimarca","Serbia","Polonia","Svezia","Turchia"],
+  SA:["Brasile","Argentina","Uruguay","Colombia","Cile"],
+  AF:["Marocco","Senegal","Nigeria","Camerun","Egitto","Ghana"],
+  AS:["Giappone","Corea del Sud","Australia"],
+  NA:["Messico","Stati Uniti","Canada"]};
+const SOSTE440=[9,19,28,35];
+const zona440=(n)=>{for(const k in ZONE440)if(ZONE440[k].includes(n))return k;return"EU";};
+const forza440=(n)=>(NAT_CLUB_DATA[n]&&NAT_CLUB_DATA[n].p)||72;
+/* La stagione «season» porta a quale torneo? leg 1 = andata (il torneo e' la stagione dopo), leg 2 = ritorno. */
+function torneo440(season,nation){try{
+  const s=season||1;const t1=natTorneo706(s+1,nation);if(t1==="Mondiale"||t1==="Europeo")return{tipo:t1,sT:s+1,leg:1};
+  const t0=natTorneo706(s,nation);if(t0==="Mondiale"||t0==="Europeo")return{tipo:t0,sT:s,leg:2};
+}catch(_e){}return null;}
+const _rng440=(seed)=>{let h=(hashStr(seed)>>>0)||1;return()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};};
+const _pois440=(r,l)=>{const L=Math.exp(-l);let k=0,q=1;do{k++;q*=r();}while(q>L&&k<9);return k-1;};
+const _gol440=(r,a,b)=>{const d=(forza440(a)-forza440(b))*0.07;return[_pois440(r,Math.max(0.35,1.3+d)),_pois440(r,Math.max(0.35,1.3-d))];};
+function creaCammino440(nation,tipo,sT){
+  const n=nation||"Italia";const z=tipo==="Europeo"?"EU":zona440(n);
+  let pool=ZONE440[z].filter(x=>x!==n);
+  if(pool.length<4)pool=[...pool,...ZONE440.NA,...ZONE440.AS].filter((x,i,a)=>x!==n&&a.indexOf(x)===i);
+  pool.sort((a,b)=>(forza440(b)-forza440(a))||a.localeCompare(b));
+  const r=_rng440(n+"|440|"+tipo+"|"+sT);const opp=[];
+  for(let f=0;f<4;f++){const a=Math.floor(f*pool.length/4),b=Math.max(a+1,Math.floor((f+1)*pool.length/4));
+    const sl=pool.slice(a,b).filter(x=>!opp.includes(x));if(sl.length)opp.push(sl[Math.floor(r()*sl.length)]);}
+  const ord=[...opp];for(let i=ord.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]];}
+  const turni=[];
+  for(let k=0;k<8;k++){const avv=ord[k%4];const altri=opp.filter(x=>x!==avv);const riposa=altri[k%altri.length];const coppia=altri.filter(x=>x!==riposa);
+    turni.push({r:k+1,s:k<4?sT-1:sT,w:SOSTE440[k%4],avv,altra:coppia.length===2?coppia:null,ris:null,altraRis:null});}
+  return{tipo,sT,nation:n,squadre:[n,...opp],turni,fatto:false,esito:null,visto:false};
+}
+/* gf/gs: gol della tua nazionale / dell'avversaria. Senza gol (null) la gara si simula. Idempotente per giornata. */
+function registra440(c,r,gf,gs,tu){
+  if(!c||!c.turni)return c;const t=c.turni.find(x=>x.r===r);if(!t||t.ris)return c;
+  const rr=_rng440(c.nation+"|440g|"+c.tipo+"|"+c.sT+"|"+r);
+  const sim=gf==null||gs==null;const g=sim?_gol440(rr,c.nation,t.avv):[gf|0,gs|0];
+  if(!sim){rr();rr();}
+  const ar=t.altra?_gol440(rr,t.altra[0],t.altra[1]):null;
+  return{...c,turni:c.turni.map(x=>x.r===r?{...x,ris:[g[0],g[1]],sim:sim&&!tu,tu:!!tu,altraRis:ar}:x)};
+}
+function classifica440(c){
+  const m={};(c&&c.squadre||[]).forEach(n=>{m[n]={n,g:0,v:0,p:0,s:0,gf:0,gs:0,pt:0};});
+  const add=(a,b,ga,gb)=>{const A=m[a],B=m[b];if(!A||!B)return;A.g++;B.g++;A.gf+=ga;A.gs+=gb;B.gf+=gb;B.gs+=ga;
+    if(ga>gb){A.v++;B.s++;A.pt+=3;}else if(ga<gb){B.v++;A.s++;B.pt+=3;}else{A.p++;B.p++;A.pt++;B.pt++;}};
+  (c&&c.turni||[]).forEach(t=>{if(t.ris)add(c.nation,t.avv,t.ris[0],t.ris[1]);if(t.altraRis&&t.altra)add(t.altra[0],t.altra[1],t.altraRis[0],t.altraRis[1]);});
+  return Object.values(m).sort((a,b)=>(b.pt-a.pt)||((b.gf-b.gs)-(a.gf-a.gs))||(b.gf-a.gf)||(forza440(b.n)-forza440(a.n)));
+}
+function chiudi440(c){
+  if(!c||c.fatto||!(c.turni||[]).every(t=>t.ris))return c;
+  const cl=classifica440(c);const pos=cl.findIndex(x=>x.n===c.nation)+1;
+  return{...c,fatto:true,esito:{pos,q:pos>=1&&pos<=2,pt:(cl[pos-1]||{}).pt|0}};
+}
+/* simula tutte le giornate ancora aperte (rete di sicurezza di fine qualificazioni) */
+function riempi440(c){let x=c;(c&&c.turni||[]).forEach(t=>{if(!t.ris)x=registra440(x,t.r,null,null);});return chiudi440(x);}
+/* il cammino che porta al torneo «em» (stessa stagione e stesso tipo) */
+function camminoDi440(p,em){const c=p&&p.cammino440;if(_no440()||!c||!em)return null;return(c.sT===(em.season||p.season)&&c.tipo===em.type)?c:null;}
+function turnoSosta440(p,season,w){const c=p&&p.cammino440;if(_no440()||!c||c.fatto)return null;return(c.turni||[]).find(t=>t.s===season&&t.w===w&&!t.ris)||null;}
+function CardCammino440({player,onChiudi,sempre}){
+  const c=player&&player.cammino440;if(_no440()||!c)return null;
+  const s=player.season||1,w=player.week||1;
+  if(c.fatto&&(c.visto||s!==c.sT)&&!sempre)return null;
+  /* in Home la card esce intorno alle soste (la settimana prima e le due dopo) e all'esito; nel pannello Nazione sempre */
+  if(!sempre&&!c.fatto&&!(c.turni||[]).some(t=>t.s===s&&w>=t.w-1&&w<=t.w+2))return null;
+  const cl=classifica440(c);const gi=(c.turni||[]).filter(t=>t.ris).length;
+  const prox=(c.turni||[]).find(t=>!t.ris);
+  const flag=(n)=>(NAT_CLUB_DATA[n]&&NAT_CLUB_DATA[n].nat)||"🏳";
+  const fatto=c.fatto&&c.esito;const q=fatto&&c.esito.q;
+  const col=fatto?(q?TH.txGreen:TH.danger):TH.txBlue;
+  return <Card data-cpm="cammino-440" data-esito440={fatto?(q?"qualificata":"fuori"):"in corso"} style={{marginBottom:12,border:"1px solid "+(fatto?(q?TH.bdGreen:TH.danger):TH.bdBlue)}}>
+    <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:col,textTransform:"uppercase",letterSpacing:.5,marginBottom:4}}>🌍 Verso {c.tipo==="Mondiale"?"il Mondiale":"l'Europeo"} · girone di qualificazione</div>
+    {fatto?<div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginBottom:6,lineHeight:1.35}}>{q?`${c.nation} ${c.esito.pos===1?"prima":"seconda"} nel girone con ${c.esito.pt} punti: ${c.tipo==="Mondiale"?"siamo al Mondiale":"siamo all'Europeo"}! La fase finale si gioca in estate, dopo il campionato.`:`${c.nation} ${c.esito.pos}ª nel girone con ${c.esito.pt} punti: ${c.tipo==="Mondiale"?"il Mondiale":"l'Europeo"} si guarda da casa. Passavano le prime due.`}</div>
+      :<div style={{fontSize:FS.small,color:TH.text,marginBottom:6,lineHeight:1.4}}>{gi}ª giornata giocata su 8 · passano le prime due.{prox?` Prossima: ${flag(prox.avv)} ${prox.avv}, sosta della settimana ${prox.w}${prox.s!==s?" della stagione del torneo":""}.`:""}</div>}
+    <div style={{display:"grid",gridTemplateColumns:"18px 1fr 26px 26px 34px 30px",gap:"2px 6px",fontSize:FS.caption,color:TH.muted,alignItems:"center"}}>
+      <span></span><span>Nazionale</span><span style={{textAlign:"right"}}>G</span><span style={{textAlign:"right"}}>V</span><span style={{textAlign:"right"}}>DR</span><span style={{textAlign:"right"}}>Pt</span>
+      {cl.map((x,i)=>{const io=x.n===c.nation;const st={color:io?TH.text:TH.muted,fontWeight:io?FW.bold:400};return <React.Fragment key={x.n}>
+        <span data-riga440={i+1} style={{...st,color:i<2?TH.txGreen:TH.muted}}>{i+1}</span><span style={{...st,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{flag(x.n)} {x.n}</span>
+        <span style={{...st,textAlign:"right"}}>{x.g}</span><span style={{...st,textAlign:"right"}}>{x.v}</span><span style={{...st,textAlign:"right"}}>{x.gf-x.gs>0?"+":""}{x.gf-x.gs}</span><span style={{...st,textAlign:"right"}}>{x.pt}</span></React.Fragment>;})}
+    </div>
+    {(()=>{const u=[...(c.turni||[])].reverse().find(t=>t.ris);return u?<div data-cpm="ultima440" style={{fontSize:FS.caption,color:TH.muted,marginTop:6}}>Ultima: {c.nation} {u.ris[0]}-{u.ris[1]} {u.avv}{u.tu?" (con te in campo)":u.sim?" (senza di te)":""}{u.altraRis&&u.altra?` · ${u.altra[0]} ${u.altraRis[0]}-${u.altraRis[1]} ${u.altra[1]}`:""}</div>:null;})()}
+    {fatto&&<Btn data-cpm="cammino440-ok" size="sm" onClick={onChiudi} style={{marginTop:8}}>{q?"Che festa!":"Si riparte"}</Btn>}
+  </Card>;
+}
+/* [PO-441 · con PO-635] TRAGUARDI IN NAZIONALE. Prima la carriera in Nazionale lasciava due righe (debutto, primo gol) e un numero:
+   nessuna fascia, nessun record, nessun addio. Ora: prima convocazione, primo gol, 50 e 100 presenze, la fascia di capitano
+   (dalle 55 presenze e dai 27 anni), il record di presenze e quello dei gol di sempre (detentori INVENTATI, nomi dalle anagrafi
+   del gioco con seme fisso per nazione: niente giocatori veri, audit-copyright), e dai 32 anni la scelta «lascio la Nazionale».
+   I traguardi grandi sono un momento (card in Home), tutti vanno nel diario e nella voce «La tua Nazionale» del pannello Nazione,
+   con l'albo di presenze e gol di sempre. Rosso __CPM_NO_G441. */
+const _no441=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G441;
+const _albo441={};
+function albo441(nation){const n=nation||"Italia";if(!_albo441[n])_albo441[n]=_albo441c(n);return _albo441[n];}
+function _albo441c(n){const d=NAT_CLUB_DATA[n]||{};const nb=(typeof nomiNazione713==="function"&&nomiNazione713(d.nat))||NAME_BY_NAT[d.nat]||NAME_BY_NAT["🇮🇹"];
+  const F=nb.first||[],L=nb.last||nb.l||[];const r=_rng440(n+"|albo441");const usati=new Set();
+  const nome=()=>{for(let k=0;k<20;k++){const x=(F[Math.floor(r()*F.length)]||"")+" "+(L[Math.floor(r()*L.length)]||"");if(!usati.has(x)){usati.add(x);return x.trim();}}return"—";};
+  const f=Math.max(0,Math.min(1,((d.p||75)-70)/22));/* le nazionali forti giocano di piu' e hanno record piu' alti */
+  const pres=[0,1,2].map(i=>({nome:nome(),n:Math.round((118+f*42)*(1-i*0.07)+r()*6),anni:`anni '${String(1960+Math.floor(r()*40)).slice(2,3)}0`}));
+  const gol=[0,1,2].map(i=>({nome:nome(),n:Math.round((44+f*30)*(1-i*0.12)+r()*4),anni:`anni '${String(1955+Math.floor(r()*45)).slice(2,3)}0`}));
+  pres.sort((a,b)=>b.n-a.n);gol.sort((a,b)=>b.n-a.n);
+  return{pres,gol};
+}
+const TRAG441=[
+  {id:"debutto",e:"🏳️",t:"Prima convocazione",ok:(p,a)=>(p.nationalCaps|0)>=1,grande:false},
+  {id:"primoGol",e:"⚽",t:"Primo gol in Nazionale",ok:(p,a)=>(p.nationalGoals|0)>=1,grande:false},
+  {id:"pres50",e:"🎖️",t:"50 presenze in Nazionale",ok:(p,a)=>(p.nationalCaps|0)>=50,grande:true,d:"Cinquanta volte con la maglia della Nazionale: il CT ti consegna la maglia celebrativa prima della partita."},
+  {id:"capitano",e:"©️",t:"Capitano della Nazionale",ok:(p,a)=>(p.nationalCaps|0)>=55&&(p.age|0)>=27,grande:true,d:"Il CT ti chiama da parte: «Da oggi la fascia la porti tu». Il capitano di prima te la allaccia al braccio."},
+  {id:"pres100",e:"💯",t:"100 presenze in Nazionale",ok:(p,a)=>(p.nationalCaps|0)>=100,grande:true,d:"Cento presenze: lo stadio si alza in piedi prima del fischio d'inizio, la federazione ti premia in campo."},
+  {id:"recPres",e:"👑",t:"Record di presenze",ok:(p,a)=>(p.nationalCaps|0)>a.pres[0].n,grande:true,d:"Nessuno ha mai giocato tante partite con questa maglia."},
+  {id:"recGol",e:"🏆",t:"Miglior marcatore di sempre",ok:(p,a)=>(p.nationalGoals|0)>a.gol[0].n,grande:true,d:"Nessuno ha mai segnato tanto con questa maglia."},
+];
+/* i traguardi nuovi rispetto a p.trag441 (la prima volta si registrano in silenzio: un salvataggio vecchio non riceve dieci momenti) */
+function nuoviTraguardi441(p){
+  if(_no441()||!p||(p.proStatus||"u18")!=="pro")return null;const a=albo441(p.nation);
+  const gia=new Set((p.trag441||[]).map(x=>x.id));const nuovi=TRAG441.filter(t=>!gia.has(t.id)&&t.ok(p,a));
+  if(!nuovi.length&&p.trag441)return null;
+  return{nuovi,silenzio:!p.trag441,a};
+}
+function addioAperto441(p){return !_no441()&&!!p&&(p.proStatus||"u18")==="pro"&&(p.age|0)>=32&&(p.nationalCaps|0)>=20&&!p.addioNaz441&&(p.week||1)<=6&&!(p.addioChiesto441===(p.season||1));}
+function CardTraguardo441({player,onChiudi}){
+  if(_no441())return null;const id=player&&player.trag441Nuovo;const t=id&&TRAG441.find(x=>x.id===id);if(!t)return null;
+  const a=albo441(player.nation);const flag=(NAT_CLUB_DATA[player.nation]||{}).nat||"🏳";
+  const extra=id==="recPres"?`Superato ${a.pres[0].nome} (${a.pres[0].n}).`:id==="recGol"?`Superato ${a.gol[0].nome} (${a.gol[0].n} gol).`:"";
+  return <Card data-cpm="traguardo-441" data-trag441={id} style={{marginBottom:12,border:"1px solid "+TH.bdGreen}}>
+    <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.txGreen,textTransform:"uppercase",letterSpacing:.5,marginBottom:4}}>{flag} Nazionale · traguardo</div>
+    <div style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.text,marginBottom:4}}>{t.e} {t.t}</div>
+    <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.45}}>{t.d} {extra}</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,marginTop:6}}>{player.nationalCaps|0} presenze · {player.nationalGoals|0} gol con la Nazionale</div>
+    <Btn data-cpm="traguardo441-ok" size="sm" onClick={onChiudi} style={{marginTop:8}}>Grazie, mister</Btn>
+  </Card>;
+}
+function CardAddio441({player,onScelta}){
+  if(!addioAperto441(player))return null;
+  return <Card data-cpm="addio-441" style={{marginBottom:12}}>
+    <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.txBlue,textTransform:"uppercase",letterSpacing:.5,marginBottom:4}}>🏳️ La Nazionale</div>
+    <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginBottom:4}}>{player.age} anni e {player.nationalCaps|0} presenze. Continui con la Nazionale?</div>
+    <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginBottom:8}}>Lasciare la Nazionale toglie le soste: meno partite, più energie per il club. È una scelta per sempre.</div>
+    <div style={{display:"flex",gap:8}}>
+      <Btn data-addio441="continuo" size="sm" onClick={()=>onScelta("continuo")}>Continuo</Btn>
+      <Btn data-addio441="lascio" size="sm" v="ghost" onClick={()=>onScelta("lascio")}>Lascio la Nazionale</Btn>
+    </div>
+  </Card>;
+}
+function CardAlbo441({player}){
+  if(_no441()||!player)return null;const a=albo441(player.nation);const io=player.name||"Tu";
+  const fatti=player.trag441||[];
+  const riga=(lista,mio,lbl)=>{const r=[...lista.map(x=>({...x,io:false})),{nome:io,n:mio,anni:player.addioNaz441?`fino alla stagione ${player.addioNaz441.s}`:"in attività",io:true}].sort((x,y)=>y.n-x.n);
+    return <div style={{marginTop:6}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:.5,marginBottom:2}}>{lbl}</div>
+      {r.map((x,i)=><div key={i} data-albo441={x.io?"io":"altro"} style={{display:"flex",justifyContent:"space-between",fontSize:FS.small,color:x.io?TH.text:TH.muted,fontWeight:x.io?FW.bold:400,padding:"1px 0"}}><span>{i+1}. {x.nome} <span style={{fontSize:FS.caption,color:TH.muted,fontWeight:400}}>{x.anni}</span></span><span className="cpm-num">{x.n}</span></div>)}</div>;};
+  return <Card data-cpm="albo-441" style={{padding:"12px 14px"}}>
+    <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.txBlue,textTransform:"uppercase",letterSpacing:.5}}>La tua Nazionale · traguardi e albo</div>
+    <div style={{display:"flex",flexWrap:"wrap",gap:6,marginTop:6}}>{TRAG441.map(t=>{const f=fatti.find(x=>x.id===t.id);return <span key={t.id} data-t441={t.id} data-fatto441={f?"1":"0"} style={{fontSize:FS.caption,padding:"3px 8px",borderRadius:RAD.xl,background:f?TH.winBg:TH.card,color:f?TH.winFg:TH.muted,border:"1px solid "+(f?TH.bdGreen:TH.border)}}>{t.e} {t.t}{f?` · S.${f.s}`:""}</span>;})}</div>
+    {player.addioNaz441&&<div data-cpm="addio441-fatto" style={{fontSize:FS.small,color:TH.muted,marginTop:6}}>Hai lasciato la Nazionale nella stagione {player.addioNaz441.s}.</div>}
+    {riga(a.pres,player.nationalCaps|0,"Presenze di sempre")}
+    {riga(a.gol,player.nationalGoals|0,"Gol di sempre")}
+  </Card>;
+}
 /* [PO-235, 14/10 «Schermata fuori standard» — rosso __CPM_NO_235] LA CONVOCAZIONE IN NAZIONALE NEL KIT DEL GIOCO. Era l'unica
    schermata pre-partita fatta a mano: fondo a gradiente scuro dal colore della nazionale (il titolo bianco ci stava sopra, il
    sottotitolo a 2,95:1), card bianche sul nero, bottone VERDE con l'emoji dello stadio. Ora e' come il pre-partita del kit
@@ -1759,6 +1924,13 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
         <p style={{fontSize:FS.caption,color:TH.text,lineHeight:1.6,margin:0}}>{bio}</p>
       </Card></Fisarmonica>
 
+      {(()=>{/* [PO-438] «Un anno dopo»: la pagina la scrive la scelta del dopo fatta nella stagione d'addio */const d=(typeof paginaDopo438==="function")?paginaDopo438(p):null;if(!d)return null;
+        return(<Card data-cpm="annodopo-438" style={{marginBottom:12,padding:"12px 14px"}}>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:4}}>Un anno dopo</div>
+          <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text,marginBottom:4}}>{d.e} {d.t} · {d.dove}</div>
+          <p style={{fontSize:FS.small,color:TH.text,lineHeight:1.5,margin:0}}>{d.testo}</p>
+        </Card>);})()}
+
       {/* Actions */}
       <Btn onClick={()=>{const txt=buildCareerCard(p);if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>alert("📋 Riepilogo copiato negli appunti!")).catch(()=>alert(txt));}else{alert(txt);}}}/* [6.45.0 RC] .catch: una clipboard bloccata non deve generare una promise rejection non gestita → fallback al testo */ v="ghost" fw style={{padding:"12px",fontSize:FS.body,marginBottom:8}}>
         📋 Copia Riepilogo Carriera
@@ -2308,6 +2480,13 @@ const generateLeagueNews=(player)=>{
   if(!items.length)return[];
   const s0=Math.abs(hashStr(`${player.season||1}_${wk}_ln731`));
   const out=[];for(let i=0;i<Math.min(3,items.length);i++)out.push(items[(s0+i*2)%items.length]);
+  /* [PO-394] con la lotta salvezza aperta la prima notizia e' della piazza: tifosi in ansia o in contestazione, con i punti veri */
+  try{const L=typeof lottaSalvezza394==="function"?lottaSalvezza394(player,wk):null;
+    if(L&&L.attiva){const club=player.club?.n||"la squadra",d=L.distanza,pt=x=>x===1?"un punto":x+" punti";
+      const TIF={contestazione:[`Contestazione sotto la sede: i tifosi del ${club} chiedono «tirate fuori gli attributi», la salvezza è a ${pt(d)}.`,`Striscione al campo d'allenamento: «Questa maglia non si retrocede». Il ${club} è a ${pt(d)} dalla salvezza.`],
+        preoccupati:[`Piazza in ansia: il ${club} è in zona retrocessione${d>0?", a "+pt(d)+" dalla salvezza":" a pari punti con chi si salva"}. Allenamento a porte aperte per il sostegno dei tifosi.`,`I tifosi del ${club} scrivono alla squadra: «Ci crediamo fino all'ultima giornata». Si è al ${L.pos}° posto, in zona retrocessione.`],
+        "fiato sospeso":[`Fiato sospeso in città: il ${club} è appena sopra la zona retrocessione${d>0?", con "+pt(d)+" di margine":", a pari punti"}.`,`Radio locali in fermento: «Ogni partita ora è una finale». Il ${club} ${d>0?"ha "+pt(d)+" sulla terzultima":"è a pari punti con la terzultima"}.`]}[L.umore]||[];
+      if(TIF.length){out.unshift({e:L.umore==="contestazione"?"📢":"🆘",txt:TIF[s0%TIF.length],k:"tifosi394"});out.length=Math.min(out.length,3);}}}catch(_e){}
   return out.filter((x,i)=>out.findIndex(y=>y.txt===x.txt)===i);
 };
 /* Sprint 128 — Risultati Internazionali (altri campionati, seeded) */

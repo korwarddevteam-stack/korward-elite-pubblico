@@ -26,7 +26,7 @@ const ALTEZZA = { 360: 800, 375: 667, 412: 915, 1366: 768 };
 const S = SAVE.player.season;
 const CASI = [
   { id: 'club', patch: { nationsCupQueue: null, euroMondiale: null, injured: false, weekLived: true }, spento: false },
-  { id: 'nazionale', patch: { nationsCupQueue: null, injured: false, weekLived: true, euroMondiale: { active: true, done: false, type: 'Mondiale', phase: 'group', qualDone: true, groupOpponents: ['Belgio', 'Croazia', 'Svezia'], groupMatchIdx: 0, groupPts: 0, season: S } }, spento: true },
+  { id: 'nazionale', patch: { nationsCupQueue: null, injured: false, weekLived: true, euroMondiale: { active: true, done: false, type: 'Mondiale', phase: 'group', qualDone: true, groupOpponents: ['Belgio', 'Croazia', 'Svezia'], groupMatchIdx: 0, groupPts: 0, season: S } }, spento: false },/* [giro 1206 · rossi del treno 18/12] era spento: true. Decisione PO 10/12 «deve essere uguale al club» (Simula Nazionale, 7.999.289): con la Nazionale il Simula e' acceso come nel club. Dal giro 723 i tornei sono d'estate: in questa settimana la Home mostra la gara del club anche con il Mondiale attivo */
   { id: 'coppa', coppa: true, patch: { nationsCupQueue: null, euroMondiale: null, injured: false, weekLived: true }, spento: false },
   { id: 'settimana', patch: { nationsCupQueue: null, euroMondiale: null, injured: false, weekLived: false }, spento: true },
   { id: 'infortunio', patch: { nationsCupQueue: null, euroMondiale: null, injured: true, injuryWeeks: 3, injuryType: 'stiramento', weekLived: true }, spento: true },
@@ -111,8 +111,8 @@ try {
 fs.writeFileSync(path.join(FOTO, 'misure-263.json'), JSON.stringify(esiti, null, 1));
 let fallito = false; console.log('\n=== pulsanti-263');
 if (esiti.verde) { const r = esiti.verde.filter(x => !x.ok).length, n = esiti.verde.length, ok = r === 0 && n === CASI.length * LARGHE.length; if (!ok) fallito = true; console.log(`  VERDE: ${n} controlli, ${r} rossi → ${ok ? 'PASSA' : 'FALLISCE'}`); }
-if (esiti.rosso) { const naz = esiti.rosso.filter(x => x.caso === 'nazionale' && x.w < 900); const caduti = naz.filter(x => !x.ok && !/non giudicato/.test(x.mot));
-  const ok = naz.length > 0 && caduti.length === naz.length; if (!ok) fallito = true; console.log(`  ROSSO (__CPM_NO_G263): nazionale al telefono caduto ${caduti.length}/${naz.length}, rossi totali ${esiti.rosso.filter(x => !x.ok).length}/${esiti.rosso.length} → ${ok ? 'CADE COME DEVE' : 'NON CADE: il guardiano e\' cieco'}`); }
+if (esiti.rosso) { const naz = esiti.rosso.filter(x => (x.caso === 'nazionale' || x.caso === 'club') && x.w < 900);/* [giro 1206] col Simula acceso anche in Nazionale il rosso si giudica sulle gare del club e della Nazionale al telefono */ const caduti = naz.filter(x => !x.ok && !/non giudicato/.test(x.mot));
+  const ok = naz.length > 0 && caduti.length === naz.length; if (!ok) fallito = true; console.log(`  ROSSO (__CPM_NO_G263): club e nazionale al telefono caduti ${caduti.length}/${naz.length}, rossi totali ${esiti.rosso.filter(x => !x.ok).length}/${esiti.rosso.length} → ${ok ? 'CADE COME DEVE' : 'NON CADE: il guardiano e\' cieco'}`); }
 if (!esiti.verde || !esiti.rosso) { console.log('  (un braccio non eseguito: guardiano non completo)'); fallito = true; }
 console.log(fallito ? '\n✗ pulsanti-263 ROSSO' : '\n✓ pulsanti-263 VERDE');
 process.exit(fallito ? 1 : 0);

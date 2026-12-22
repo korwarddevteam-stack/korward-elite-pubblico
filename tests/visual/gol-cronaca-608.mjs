@@ -10,7 +10,7 @@
    quelle davvero entrate nel banner (__CPM_CRO802, scritto da addCom dopo il rifiuto). Riga persa = non entrata; il motivo si dice:
    «rifiutata dalla scheda» se e' nel testimone __CPM_RIF601, altrimenti «mai arrivata» (timer cancellato).
    Sotto autoplay il cronometro non si ferma sulla scheda (giro 18): la scheda resta aperta CPM_SCMS ms in minuti di gioco, cosi'
-   il difetto si provoca senza inventare un percorso. Default 35000 = il tempo del gioco.
+   il difetto si provoca senza inventare un percorso. Default 100000 (giro 1165; il gioco usa 35000).
 
    DUE BRACCI nello stesso giro: verde (0 righe perse) e rosso `__CPM_NO_G608` (la riga torna a perdersi: almeno una persa).
    Una partita non arrivata al fischio, meno di CPM_MIN righe di gol in un braccio, nessuna riga emessa a scheda aperta nel rosso:
@@ -22,7 +22,9 @@ const PARTITE = +(process.env.CPM_PARTITE || 10);
 const PAR = Math.max(1, +(process.env.CPM_PAR || 2));
 const TETTO_MS = +(process.env.CPM_TETTO || 300000);
 const MIN = +(process.env.CPM_MIN || 6);
-const SCMS = +(process.env.CPM_SCMS || 35000);
+const SCMS = +(process.env.CPM_SCMS || 100000);/* [giro 1165, PO-1391] era 35000 (21 minuti di gioco a 1700 ms): MISURATO (rosso, 10 partite) le schede ora si aprono
+   tardi (56'-83', 0-2 per partita) e nessuna delle 15 righe di gol cadeva a scheda aperta: rosso «NON GIUDICATO» del treno. A 80000 ms
+   2 righe su 17 a scheda aperta; 100000 (59 minuti, fino al fischio) lascia margine. Sotto autoplay e' solo la durata della provocazione. */
 const GLB = process.env.CPM_GLB === '1';
 const BRACCI = process.env.CPM_BRACCIO ? [process.env.CPM_BRACCIO] : ['verde', 'rosso'];
 

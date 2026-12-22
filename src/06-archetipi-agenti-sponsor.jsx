@@ -608,7 +608,7 @@ function zonaEuropaAg(p,lg){
   const mia=p&&p.club&&(ov[p.club.id]||p.club.lg)===lg;const st=(p&&p.standings)||[];
   let ord=null,vera=false;
   if(mia&&st.some(r=>r&&(r.played|0)>0)){
-    const ids=st.slice().sort((a,b)=>(b.pts-a.pts)||((b.gf-b.ga)-(a.gf-a.ga))||((b.gf|0)-(a.gf|0))).map(r=>r.id||r.n);
+    const ids=ordinaClassifica259(st.slice(),(a,b)=>(b.pts-a.pts)||((b.gf-b.ga)-(a.gf-a.ga))||((b.gf|0)-(a.gf|0)))/* [giro 1207 · classifica-259] la funzione unica della classifica */.map(r=>r.id||r.n);
     ord=ids.map(id=>della.find(c=>c.id===id||c.n===id)).filter(Boolean);vera=ord.length>=n;}
   if(!vera)ord=della.slice().sort((a,b)=>((+b.p||60)+(sh[b.id]||0))-((+a.p||60)+(sh[a.id]||0))||a.n.localeCompare(b.n));
   return ord.slice(0,n).map((c,i)=>({club:c,pos:i+1,coppa:(typeof coppaPerPosto763==="function")?coppaPerPosto763(lg,i):"UCL",vera}));}
@@ -882,7 +882,7 @@ function sponsorRinnovo1091(p,newSeason,clubNew){try{
   const cid=clubNew.id||clubNew.n;const cs=p.clubSponsor;if(cs.clubId!==cid)return {};
   const pend=p.clubSponsorOffers;
   if(pend&&pend.clubId===cid&&Array.isArray(pend.offers)&&pend.offers[0]){const a={...pend.offers[0],since:newSeason,until:newSeason+4};return {clubSponsor:a,clubSponsorOffers:null,_sponsorLog1091:"🤝 Nessuna scelta sullo sponsor di maglia: il club firma l'offerta sicura con "+a.name+"."};}
-  if(newSeason>(cs.until||0)){const off=sponsorOfferte1091(clubNew,newSeason,(clubNew.p||60));return {clubSponsorOffers:{clubId:cid,season:newSeason,offers:off}};}
+  if(newSeason>(cs.until||0)){/* [giro 1091 rivisto, Antonio 21/12] lo sponsor del club lo sceglie il CLUB, l'eroe non ha voce in capitolo: rinnovo diretto, senza scelta */const a=sponsorOfferte1091(clubNew,newSeason,(clubNew.p||60))[0];return {clubSponsor:a,clubSponsorOffers:null,_sponsorLog1091:"🤝 Il club rinnova lo sponsor di maglia: "+a.name+", fino a fine stagione "+a.until+"."};}
   return {};}catch(_e){return {};}}
 function sponsorMaglia1090(club,stagione){try{
   if(typeof window!=='undefined'&&window.__CPM_NO_G1090)return null;
@@ -905,6 +905,101 @@ function puoFermarsi913(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G
   return !!(p&&p.contractExpired&&(p.proStatus||"u18")==="pro"&&!p.loan&&!p.retired&&!p.pausa913&&(p.week||1)<=PAUSA913.ultimaSett);}catch(_e){return false;}}
 if(typeof window!=='undefined'){window.PAUSA913=PAUSA913;window.statoPausa913=statoPausa913;window.puoFermarsi913=puoFermarsi913;}
 // generate transfer offer based on player OVR and prestige match
+/* [PO-438 · decisione di Antonio 21/12 09:10, «Sì, falla»] L'ULTIMO CONTRATTO. Dai 32 anni le offerte si accorciano (al massimo 2 anni, dai 34 uno
+   solo: rinnovo e mercato, al chokepoint generateTransferOffer e in openNegoModal). Con l'ultimo anno di contratto (dalla 28ª settimana) o da
+   svincolato, la card «L'ultimo contratto» offre tre strade con un club VERO dietro ciascuna: chiudere nel club del cuore (quello delle tue
+   stagioni piu' lunghe), un'avventura all'estero (un club di un altro paese, stipendio piu' alto), tornare a casa (un club della tua nazione,
+   il primo da professionista se e' li'). Da svincolato l'offerta arriva subito; sotto contratto la scelta resta e l'offerta arriva quando il
+   contratto scade. Nella stagione d'addio (retireAnnounced) arriva l'offerta per il DOPO: allenatore delle giovanili, dirigente, opinionista
+   TV; la scelta scrive la pagina «Un anno dopo» del fine carriera. Salvato: p.ultimo438={s,strada,club,attesa}, p.dopo438={ruolo,dove,s}
+   (facoltativi). Rosso window.__CPM_NO_G438: durate, card e pagina di prima. */
+function _no438(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G438;}catch(_e){return false;}}
+function durata438(p,d){if(_no438()||!p||(p.proStatus||"u18")!=="pro")return d;const a=p.age||18;if(a>=34)return 1;if(a>=32)return Math.min(d,2);return d;}
+function ultimo438Aperto(p){try{if(_no438()||!p||(p.proStatus||"u18")!=="pro"||(p.age||18)<32||p.loan||p.retired||p.retireAnnounced===(p.season||1))return false;
+  const u=p.ultimo438;if(u&&u.s===(p.season||1)&&!u.attesa)return false;
+  return !!p.contractExpired||(((p.contract&&p.contract.duration)||2)<=1&&(p.week||1)>=28);}catch(_e){return false;}}
+function _clubV438(c){return c&&!c.isU18&&!/-nt$/.test(String(c.id||""))&&c.id;}
+function strade438(p){
+  const sn=p.season||1,cur=p.club||{},cp=cur.p||65,nome=p.name||"x";
+  const f0=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[p.nation]&&NAT_CLUB_DATA[p.nation].nat)||null;
+  const by={};(p.history||[]).forEach(h=>{if(!h||!h.clubId||/Primavera|U18/i.test(String(h.league||"")+String(h.club||"")))return;by[h.clubId]=by[h.clubId]||{n:0,g:0};by[h.clubId].n++;by[h.clubId].g+=(h.goals||0);});
+  if(_clubV438(cur)){by[cur.id]=by[cur.id]||{n:0,g:0};by[cur.id].n++;}
+  const cuoreId=Object.keys(by).sort((a,b)=>(by[b].n-by[a].n)||(by[b].g-by[a].g)||(a<b?-1:1))[0];
+  const cuore=CLUBS.find(c=>c.id===cuoreId)||(_clubV438(cur)?cur:null);
+  const scegli=(L,k)=>L.length?L[_mix871(hashStr(nome+"|438|"+k+"|"+sn))%L.length]:null;
+  const vic=(L,lo,hi)=>{const a=L.filter(c=>(c.p||60)>=lo&&(c.p||60)<=hi);return a.length?a:L;};
+  const estL=CLUBS.filter(c=>_clubV438(c)&&c.nat&&c.nat!==f0&&c.nat!==cur.nat&&c.id!==(cuore&&cuore.id));
+  const estero=scegli(vic(estL,cp-12,cp+3),"estero");
+  const casaL=CLUBS.filter(c=>_clubV438(c)&&f0&&c.nat===f0&&c.id!==(cuore&&cuore.id)&&c.id!==cur.id);
+  const primo=(p.history||[]).find(h=>h&&h.clubId&&!/Primavera|U18/i.test(String(h.league||"")+String(h.club||"")));
+  const primoC=primo&&casaL.find(c=>c.id===primo.clubId);
+  const casa=primoC||scegli(vic(casaL,cp-10,cp+2),"casa");
+  return[
+    {id:"cuore",e:"❤️",t:"Chiudere nel club del cuore",club:cuore,d:cuore?(cuore.id===cur.id?"Resti nel club dove hai giocato più stagioni: un rinnovo breve per chiudere lì.":"Torni dove hai lasciato il cuore: lì ti aspettano da anni."):"Non hai ancora un club del cuore."},
+    {id:"estero",e:"✈️",t:"Un'avventura all'estero",club:estero,d:estero?("Un campionato nuovo, una lingua nuova: il "+estero.n+" ti offre un ingaggio più alto."):"Nessun club all'estero ti cerca."},
+    {id:"casa",e:"🏠",t:"Tornare a casa",club:casa,d:casa?(primoC?"Il club dove hai cominciato da professionista ti rivuole.":"Un club del tuo paese, vicino alla famiglia: il "+casa.n+"."):"Nessun club del tuo paese ti cerca."}];
+}
+/* l'offerta della strada scelta (null se la strada e' il rinnovo col club attuale: lo gestisce la trattativa) */
+function offerta438(p,strada){try{const S=strade438(p).find(x=>x.id===strada);if(!S||!S.club)return null;
+  if(strada==="cuore"&&p.club&&S.club.id===p.club.id)return null;/* il club attuale: rinnovo, non trasferimento */
+  const o=generateTransferOffer({...p,retireAnnounced:null},{mode:"club",clubId:S.club.id,forza:true});if(!o)return null;
+  const m=strada==="estero"?1.2:strada==="casa"?0.9:1;
+  return{...o,type:"trasferimento definitivo",wage:Math.round((o.wage||1000)*m),duration:durata438(p,strada==="estero"?2:1),minutaggio:Math.max(o.minutaggio||60,65),strada438:strada};}catch(_e){return null;}}
+const DOPO438=[
+  {id:"giovanili",e:"🧢",t:"Allenatore delle giovanili",dove:p=>{const S=strade438(p)[0];return (S.club&&S.club.n)||((p.club&&p.club.n)||"il tuo club");},
+   pagina:(d,p)=>"Un anno dopo sei in panchina con i ragazzi del "+d.dove+". Al primo allenamento ti chiedono di rifare il tuo gol più bello: lo rifai, e capisci che il calcio non è finito."},
+  {id:"dirigente",e:"🏛️",t:"Dirigente del club",dove:p=>(p.club&&p.club.n)||"il tuo club",
+   pagina:(d,p)=>"Un anno dopo hai un ufficio al "+d.dove+" e una scrivania piena di contratti. Il primo che firmi è quello di un ragazzo che gioca nel tuo vecchio ruolo."},
+  {id:"tv",e:"🎙️",t:"Opinionista TV",dove:p=>{try{const L=(typeof TELECRONISTI!=="undefined"&&TELECRONISTI)||[];return L.length?L[Math.abs(hashStr(String(p.name||"x")+"|tv438"))%L.length].em:"Korward Sport";}catch(_e){return "Korward Sport";}},
+   pagina:(d,p)=>"Un anno dopo sei in studio a "+d.dove+" ogni domenica sera. I tuoi ex compagni ti scrivono dopo ogni puntata: qualcuno ride, qualcuno non è d'accordo."}];
+function dopo438Aperto(p){return !_no438()&&!!p&&(p.proStatus||"u18")==="pro"&&p.retireAnnounced===(p.season||1)&&(p.week||1)>=8&&!p.dopo438&&!p.retired;}
+function paginaDopo438(p){try{if(_no438()||!p||!p.dopo438)return null;const D=DOPO438.find(x=>x.id===p.dopo438.ruolo);return D?{e:D.e,t:D.t,dove:p.dopo438.dove,testo:D.pagina(p.dopo438,p)}:null;}catch(_e){return null;}}
+function CardUltimo438({player,onScegli}){
+  if(!ultimo438Aperto(player))return null;const S=strade438(player);const att=player.ultimo438&&player.ultimo438.attesa&&player.ultimo438.s===(player.season||1)?player.ultimo438:null;
+  return(<Card data-cpm="ultimo-438" style={{padding:"12px 14px",marginBottom:8}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>L'ultimo contratto</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:8,lineHeight:1.4}}>{player.age} anni{player.contractExpired?" · sei svincolato":" · ultimo anno di contratto"}. Ogni offerta adesso dura al massimo {(player.age||18)>=34?"un anno":"due anni"}: scegli come vuoi chiudere.</div>
+    {S.map(x=>(<button key={x.id} data-strada438={x.id} data-club438={x.club?x.club.n:""} disabled={!x.club} onClick={()=>x.club&&onScegli(x.id)} className={x.club?"cpm-press":""}
+      style={{display:"block",width:"100%",textAlign:"left",padding:"10px 12px",marginTop:6,borderRadius:RAD.md,border:"1px solid "+(att&&att.strada===x.id?TH.primary:TH.cardBorder),background:att&&att.strada===x.id?TH.primaryTint:TH.surface2,color:TH.text,cursor:x.club?"pointer":"not-allowed",opacity:x.club?1:0.55}}>
+      <div style={{fontSize:FS.small,fontWeight:FW.bold}}>{x.e} {x.t}{x.club?<span style={{fontWeight:FW.medium,color:TH.muted}}>{" · "+x.club.n}</span>:null}</div>
+      <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2,lineHeight:1.35}}>{x.d}</div></button>))}
+    {att&&<div data-cpm="attesa438" style={{fontSize:FS.caption,color:TH.faint,marginTop:8}}>Hai scelto: a fine contratto parlerai solo con il {att.club}.</div>}
+  </Card>);}
+function CardDopo438({player,onScegli}){
+  if(!dopo438Aperto(player))return null;
+  return(<Card data-cpm="dopo-438" style={{padding:"12px 14px",marginBottom:8}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>Il dopo</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:8,lineHeight:1.4}}>Hai annunciato l'addio e il telefono non smette di suonare: tre proposte per quando appenderai le scarpe.</div>
+    {DOPO438.map(x=>(<button key={x.id} data-dopo438={x.id} onClick={()=>onScegli(x.id,x.dove(player))} className="cpm-press"
+      style={{display:"block",width:"100%",textAlign:"left",padding:"10px 12px",marginTop:6,borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer"}}>
+      <div style={{fontSize:FS.small,fontWeight:FW.bold}}>{x.e} {x.t}</div>
+      <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{x.dove(player)}</div></button>))}
+  </Card>);}
+/* [PO-439 · decisione di Antonio 21/12 09:10, «Sì, falla»] LA TUA STAGIONE FISICA. Dai 30 anni, nelle prime 4 settimane, la card in Home chiede come
+   preparare la stagione. Effetti dichiarati sul tasto e applicati nei due punti che gia' decidono corpo e infortuni (nessun nuovo sorteggio):
+   · preparazione intensa: calo fisico settimanale x0,55, rischio d'infortunio x1,35;
+   · gestione dei minuti: calo x0,85, rischio x0,65, 4 di stanchezza in meno a settimana;
+   · lavoro sulla tecnica: calo invariato ma solo su velocita'/fisico (la tecnica non scende) e a volte +1 su tecnica o passaggio; rischio x1.
+   Moltiplica la probabilita' del calo di weeklyGrowthFields (31+) e il fattore _fx24 dei due rischi d'infortunio dell'eroe (simulata e dal
+   vivo); i compagni (passoRosa914) non ne sono toccati. Salvato p.fisico439={s,piano} (facoltativo). Rosso window.__CPM_NO_G439. */
+function _no439(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G439;}catch(_e){return false;}}
+const PIANI439=[
+  {id:"intensa",e:"🏋️",t:"Preparazione intensa",d:"Il corpo regge meglio: calo fisico quasi dimezzato. Più carichi, più rischio d'infortunio (+35%).",decl:0.55,inf:1.35,fat:0},
+  {id:"minuti",e:"⏱️",t:"Gestione dei minuti",d:"Riposo e turnover: infortuni −35%, recuperi più veloci. Il calo fisico rallenta poco.",decl:0.85,inf:0.65,fat:-4},
+  {id:"tecnica",e:"🎯",t:"Lavoro sulla tecnica",d:"Le gambe calano come sempre, ma tecnica e tiro restano: ogni tanto +1 su tecnica o passaggio.",decl:1,inf:1,fat:0,soloFisico:true,piu:0.08}];
+function fisico439(p){const N={decl:1,inf:1,fat:0,soloFisico:false,piu:0,id:null};try{if(_no439()||!p||(p.age||18)<30)return N;const f=p.fisico439;if(!f||f.s!==(p.season||1))return N;
+  const P=PIANI439.find(x=>x.id===f.piano);return P?{...N,...P}:N;}catch(_e){return N;}}
+function fisico439Aperto(p){return !_no439()&&!!p&&(p.proStatus||"u18")==="pro"&&(p.age||18)>=30&&(p.week||1)<=4&&!p.retired&&!(p.fisico439&&p.fisico439.s===(p.season||1));}
+function CardFisico439({player,onScegli}){
+  if(!fisico439Aperto(player))return null;
+  return(<Card data-cpm="fisico-439" style={{padding:"12px 14px",marginBottom:8}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>La tua stagione fisica</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:8,lineHeight:1.4}}>{player.age} anni. Lo staff ti chiede come preparare la stagione: la scelta vale fino all'estate.</div>
+    {PIANI439.map(x=>(<button key={x.id} data-piano439={x.id} onClick={()=>onScegli(x.id)} className="cpm-press"
+      style={{display:"block",width:"100%",textAlign:"left",padding:"10px 12px",marginTop:6,borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer"}}>
+      <div style={{fontSize:FS.small,fontWeight:FW.bold}}>{x.e} {x.t}</div>
+      <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2,lineHeight:1.35}}>{x.d}</div></button>))}
+  </Card>);}
 function generateTransferOffer(player,pref){
   // [6.34.0 STAB-9] niente offerte di trasferimento mentre sei in PRESTITO — guardia al CHOKEPOINT unico
   //   (prima solo 1 dei 3 call-site controllava !p.loan: il mercato invernale e il bottone «genera offerta»
@@ -989,7 +1084,7 @@ function generateTransferOffer(player,pref){
   const _minMatches=isLoanObl?10:null;
   const _baseWage=_ovrToWageWeekly133(pOvr,club.p);
   let wage=Math.round(_baseWage*(1+rngF(-0.1,0.1))*(player.hasAgent?1.15:1.0));
-  const duration=isPrestito?1:rng(2,4);
+  const duration=isPrestito?1:durata438(player,rng(2,4));/* [PO-438] dai 32 anni al massimo 2, dai 34 uno */
   let minutaggio=isPrestito?rng(30,70):rng(50,90),moralBonus=rng(5,20),growthBonus=rng(5,15);
   if(_g351){/* [giro 351] vedi sopra */
     const _fl=_verso351==="su"?30:_verso351==="pari"?(_rNow351>=2?70:45):(_rNow351>=3?75:_rNow351===2?70:45);

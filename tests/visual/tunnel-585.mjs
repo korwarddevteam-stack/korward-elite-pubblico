@@ -16,14 +16,19 @@
                  almeno MARGINE u da ciascuna lungo la perpendicolare alla sua corsa, a terra (quota <= 0,3); il punto e' quello fra le
                  caviglie del corpo disegnato (mid=1); l'eroe non passa attraverso il difensore (distanza minima >= D_MIN).
    BRACCIO ROSSO: __CPM_NO_G585 + CPM_ROSSO585 (A, B e C rosse: scena sospesa, nessuna clip, nessun tratto tunnel). Esce 0 solo con verde
-   verde e rosso rosso. «Non giudicata» = rosso.  USO: CPM_CHROME=/opt/pw-browsers/chromium node tunnel-585.mjs  (CPM_SOLO_VERDE / CPM_SOLO_ROSSO) */
+   verde e rosso rosso. «Non giudicata» = rosso.
+   [giro 1165, PO-1391 — IL DIFENSORE E' PIANTATO QUANDO PARTE IL TOCCO] MISURATO (testimone, gi98 fallito, pagina nuova): l'attesa del tunnel
+   finiva appena l'uomo arrivava a 1,5 u dal suo punto, ancora di corsa (~5 u/s): l'inerzia lo portava 2,0-2,3 u oltre mentre il pallone
+   gli passava fra i piedi (margine 0,16-0,26 contro 0,25, rosso del treno). Ora l'attesa vale anche finche' corre oltre 1,2 u/s (src/12):
+   spostamento 0,01-0,22 u, margine 0,37-0,38. Il caso C pretende spostamento del difensore nel tocco <= MOV_MAX; BRACCIO ROSSO2112
+   (__CPM_NO_G2112Z, solo il fallito destro, senza provini) deve vederlo scivolare.  USO: CPM_CHROME=/opt/pw-browsers/chromium node tunnel-585.mjs  (CPM_SOLO_VERDE / CPM_SOLO_ROSSO) */
 import fs from 'node:fs';
 import path from 'node:path';
 import { startServer, launchBrowser, installCdnRoutes, openMatch, __dirname as LIBDIR } from './lib/harness.mjs';
 import { INIT, esegui, sleep } from './lib/dribbling-226.mjs';
 import { provini } from './provini-585.mjs';
 const OUT = path.join(LIBDIR, '..', 'out', 'tunnel-585'); fs.mkdirSync(OUT, { recursive: true });
-const AVANTI = 8, U_MAX = 0.35, PUNTA = 15, YAW_MAX = 60, SOTTO_MAX = 2, GAMBE = 30, MARGINE = 0.25, QUOTA = 0.3, D_MIN = 0.6;
+const AVANTI = 8, U_MAX = 0.35, PUNTA = 15, YAW_MAX = 60, SOTTO_MAX = 2, GAMBE = 30, MARGINE = 0.25, QUOTA = 0.3, D_MIN = 0.6, MOV_MAX = 0.6, MOV_ROSSO = 1.2;
 const T0 = Date.now(); const rapp = {};
 
 /* il passaggio fra le gambe: dai campioni del tratto «feint» (stessa chiave) */
@@ -52,7 +57,7 @@ async function partita(braccio) {
       const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
       page._errs = []; page.on('pageerror', e => page._errs.push(String(e.message).slice(0, 140)));
       await page.addInitScript(INIT);
-      await page.addInitScript(([r, p]) => { if (r === 'rosso') window.__CPM_NO_G585 = 1; window.__CPM_FORCE_PIEDE31 = p; window.__CPM_REC585 = 1; }, [braccio, piede]);
+      await page.addInitScript(([r, p]) => { if (r === 'rosso') window.__CPM_NO_G585 = 1; if (r === 'rosso2112') window.__CPM_NO_G2112Z = 1; window.__CPM_FORCE_PIEDE31 = p; window.__CPM_REC585 = 1; }, [braccio, piede]);
       await openMatch(page, port);
       await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 60000 }).catch(() => {});
       page._glb = await page.evaluate(() => window.__CPM_GLB_READY === true); await sleep(600); return page;
@@ -67,7 +72,7 @@ async function partita(braccio) {
     return { iT, kT, coll: gestoCollegato('tunnel'), sospesa: iT >= 0 ? sitSospesa(S[iT]) : null, titolo: iT >= 0 ? S[iT].text : null, azione: kT >= 0 ? S[iT].actions[kT].label : null,
       dis: kT >= 0 ? azioneDisegnabile(S[iT].actions[kT]) : null, pre: kT >= 0 ? (deriveHL(S[iT], S[iT].actions[kT]) || {}).pre : null, tl, tot: S.length };
   });
-  const casi = []; if (tab.iT >= 0 && tab.kT >= 0) for (const [p, o] of [['R', 'fail'], ['R', 'success'], ['L', 'success']]) casi.push({ gi: tab.iT, k: tab.kT, piede: p, out: o }); /* il fallito per primo su pagina nuova: e' li' che dribbling-226 ha trovato il difensore a 11 u e il pallone di traverso (prima dell'attesa dell'uomo) */
+  const casi = []; if (tab.iT >= 0 && tab.kT >= 0) for (const [p, o] of [['R', 'fail'], ['R', 'success'], ['L', 'success']]) { if (braccio === 'rosso2112' && o !== 'fail') continue; casi.push({ gi: tab.iT, k: tab.kT, piede: p, out: o }); } /* il fallito per primo su pagina nuova: e' li' che dribbling-226 ha trovato il difensore a 11 u e il pallone di traverso (prima dell'attesa dell'uomo) */
   const res = []; let pag = 'R', usate = 0;
   const una = async c => {
     if (c.piede !== pag || usate >= 2) { await page.close().catch(() => {}); page = await apri(c.piede); pag = c.piede; usate = 0; } usate++;
@@ -79,14 +84,15 @@ async function partita(braccio) {
     const pz = passaggio(w.W);
     const dMin = w.W.filter(f => f.h && f.d).reduce((m, f) => Math.min(m, Math.hypot(f.h[0] - f.d[0], f.h[1] - f.d[1])), 99);
     const fra = !!(pz && pz.fra && pz.marg >= MARGINE && pz.quota <= QUOTA && pz.mid === 1);
-    const ok = page._glb && clip && fra && dMin >= D_MIN;
+    const T = w.W.filter(f => f.tag === 'feint' && f.p > 0.1 && f.d); const mov = T.length >= 2 ? +Math.hypot(T[T.length - 1].d[0] - T[0].d[0], T[T.length - 1].d[1] - T[0].d[1]).toFixed(2) : null;
+    const ok = page._glb && clip && fra && dMin >= D_MIN && mov != null && mov <= MOV_MAX;
     const nonGiud = !page._glb ? 'corpi spenti' : (braccio === 'verde' && !pz ? 'nessun passaggio del difensore nel testimone' : null);
-    return { ...c, label: w.lbl, tn: w.tn, clip, pz, dMin: +dMin.toFixed(2), nCamp: w.W.length, ok: ok && !nonGiud, nonGiud, errs: page._errs.slice(0, 3), errore: r && r.errore || null };
+    return { ...c, label: w.lbl, tn: w.tn, clip, pz, dMin: +dMin.toFixed(2), nCamp: w.W.length, mov, ok: ok && !nonGiud, nonGiud, errs: page._errs.slice(0, 3), errore: r && r.errore || null };
   };
   for (const c of casi) {
     let r = await una(c);
     if (!r.ok && braccio === 'verde') { console.log(`  ↻ gi${r.gi} piede ${r.piede}: prima passata rossa (${JSON.stringify({ tn: r.tn, pz: r.pz, dMin: r.dMin })}) — si ripete su pagina nuova`); usate = 2; const r2 = await una({ ...c }); r2.instabile = r2.ok; r = r2; }
-    console.log(`  ${r.ok ? '✓' : '✗'} gi${r.gi} k${r.k} ${r.out} «${r.label}» piede ${r.piede}: clip=${JSON.stringify(r.tn)} passaggio=${JSON.stringify(r.pz)} eroe-difensore min ${r.dMin} u · ${r.nCamp} campioni${r.nonGiud ? ' — NON GIUDICATA: ' + r.nonGiud : ''}${r.errs.length ? ' errori: ' + r.errs.join(' | ') : ''}${r.errore ? ' errore: ' + r.errore : ''}`);
+    console.log(`  ${r.ok ? '✓' : '✗'} gi${r.gi} k${r.k} ${r.out} «${r.label}» piede ${r.piede}: clip=${JSON.stringify(r.tn)} passaggio=${JSON.stringify(r.pz)} eroe-difensore min ${r.dMin} u · difensore nel tocco ${r.mov} u · ${r.nCamp} campioni${r.nonGiud ? ' — NON GIUDICATA: ' + r.nonGiud : ''}${r.errs.length ? ' errori: ' + r.errs.join(' | ') : ''}${r.errore ? ' errore: ' + r.errore : ''}`);
     res.push(r);
   }
   await page.close().catch(() => {}); await b.close(); srv.close();
@@ -94,9 +100,10 @@ async function partita(braccio) {
 }
 
 const esito = {};
-for (const braccio of ['verde', 'rosso']) {
+for (const braccio of ['verde', 'rosso', 'rosso2112']) {
   if (braccio !== 'verde' && process.env.CPM_SOLO_VERDE) continue; if (braccio === 'verde' && process.env.CPM_SOLO_ROSSO) continue;
   console.log(`\n== BRACCIO ${braccio.toUpperCase()} ==`);
+  if (braccio === 'rosso2112') { delete process.env.CPM_ROSSO585; const p = await partita(braccio); const x = p.casi[0]; const vis = !!(x && x.mov != null && x.mov > MOV_ROSSO && !x.ok); console.log(`  C rosso2112: difensore nel tocco ${x && x.mov} u → ${vis ? 'il difetto si vede' : 'il difetto NON si vede'}`); esito.rosso2112 = { vis, casi: p.casi }; rapp.rosso2112 = esito.rosso2112; continue; }
   if (braccio === 'rosso') process.env.CPM_ROSSO585 = '1'; else delete process.env.CPM_ROSSO585;
   const pv = await provini(path.join(OUT, braccio)); const P = Object.fromEntries(pv.res.map(r => [r.nome, r]));
   const g = (n, b0) => { const r = P[n], b = P[b0]; return !!(r && b) && r.piede_avanti_cm - b.piede_avanti_cm >= AVANTI && r.u_avanti <= U_MAX && r.punta_fuori_gradi - b.punta_fuori_gradi >= PUNTA && r.imbardata_max <= YAW_MAX && r.sotto_suolo_cm <= SOTTO_MAX; };
@@ -112,7 +119,7 @@ for (const braccio of ['verde', 'rosso']) {
 }
 const v = esito.verde, r = esito.rosso;
 const verdeOk = !v || (v.a && v.b && v.c);
-const rossoOk = !r || (!r.a && !r.b && r.casi.every(x => !x.ok));
+const rossoOk = (!r || (!r.a && !r.b && r.casi.every(x => !x.ok))) && (!esito.rosso2112 || esito.rosso2112.vis);
 fs.writeFileSync(path.join(OUT, 'rapporto.json'), JSON.stringify(rapp, null, 1) + '\n');
 console.log(`\ntunnel-585: verde ${v ? (verdeOk ? 'VERDE' : 'ROSSO') : '—'} · rosso ${r ? (rossoOk ? 'ROSSO come atteso' : 'NON ROSSO (cieco)') : '—'} · ${Math.round((Date.now() - T0) / 1000)} s`);
 console.log(verdeOk && rossoOk ? '✅ PASS tunnel-585' : '❌ FAIL tunnel-585');

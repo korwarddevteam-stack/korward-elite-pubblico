@@ -113,7 +113,7 @@ async function parata(flags) {
     coppa: coppa.length, faccia: med(coppa.map(c => c.faccia)), sopra: med(coppa.map(c => c.sopra)), presa: med(coppa.map(c => c.presa)), gomiti: med(coppa.map(c => Math.min(c.gomL, c.gomR))) };
 }
 if (SOLO.includes('D')) {
-  const v = await parata([]), r = await parata(['__CPM_NO_G192D']);
+  const v = await parata(process.env.CPM_NO_G1159 ? ['__CPM_NO_G1159'] : []), r = await parata(['__CPM_NO_G192D']);/* [giro 1159] CPM_NO_G1159=1: il verde col piede della coppa a -0,03 (deve uscire rosso) */
   righe.push('D verde ' + JSON.stringify(v), 'D rosso ' + JSON.stringify(r));
   if (!(v.punti >= 10 && v.sat >= 0.85 * v.satRif && v.tono <= 12)) guasti.push('D verde: pullman sbiadito ' + JSON.stringify(v));
   if (!(v.coppa >= 3 && v.faccia === 0 && v.sopra >= 0.15 && v.presa <= 0.20 && v.gomiti >= 140)) guasti.push('D verde: coppa/braccia ' + JSON.stringify(v));

@@ -12,11 +12,11 @@ export const CONTA170 = () => {
   window.__R170 = []; window.__J170 = { n: 0, ms: 0, max: 0 };
   /* tempo di CALCOLO (JavaScript) speso dentro i callback di requestAnimationFrame: e' la parte CPU del fotogramma (animazioni, regia, invio dei comandi di disegno) */
   const _raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (cb) => _raf((t) => { const a = performance.now(); try { cb(t); } finally { const d = performance.now() - a; const J = window.__J170; J.n++; J.ms += d; if (d > J.max) J.max = d; } });
-  const avvolgi = (T) => { if (!T || T.__g170) return; let O = T.WebGLRenderer;
+  const avvolgi = (T) => { if (!T || T.__g170) return; let O = T.WebGLRenderer, G = null; /* [giro 1211 · PO-1437] il gioco riavvolge WebGLRenderer (src/16 __mf2 e __v1029, src/19 __m1075): la sua versione la teniamo in G (fuori), W costruisce sempre sulla classe di three (O). Prima il set la metteva in O e W↔gioco si chiamavano a vicenda: nessun renderer. Rosso __CPM_NO1211 = come prima. */
     const W = function (p) { const r = new O(p); const rec = { r, n: 0, ms: 0, calls: 0, tri: 0, t0: performance.now(), tl: 0 }; window.__R170.push(rec);
       const rr = r.render.bind(r); r.render = function (s, c) { const a = performance.now(); rr(s, c); const d = performance.now() - a; rec.n++; rec.ms += d; rec.calls = r.info.render.calls; rec.tri = r.info.render.triangles; rec.tl = a; rec.sc = s; };
       return r; };
-    try { Object.defineProperty(T, 'WebGLRenderer', { configurable: true, get() { return O ? W : undefined; }, set(v) { O = v; } }); T.__g170 = 1; } catch (e) {} };
+    try { Object.defineProperty(T, 'WebGLRenderer', { configurable: true, get() { return (!window.__CPM_NO1211 && G) || (O ? W : undefined); }, set(v) { if (!O || window.__CPM_NO1211) O = v; else if (v !== W) G = v; } }); T.__g170 = 1; } catch (e) {} };
   let _T = window.THREE; if (_T) avvolgi(_T);
   try { Object.defineProperty(window, 'THREE', { configurable: true, get() { return _T; }, set(v) { _T = v; avvolgi(v); } }); } catch (e) {}
   /* azzera i contatori e, dopo `ms`, restituisce per ogni renderer VIVO (che ha disegnato nella finestra) i numeri */

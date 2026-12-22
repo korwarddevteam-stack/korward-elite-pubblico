@@ -354,6 +354,7 @@ const HL_OVERLAY_POOLS={
   nothing:["Scelta conservativa","Azione non sfruttata","Si poteva osare di più","Momento sprecato","Gioco sul sicuro"],
   conceded:["Gol subito","Disastro difensivo","Buco in copertura","Lasciato solo l'attaccante","Retroguardia in bambola"],
   foul:["Fallo!","Ammonito","Intervento falloso","Punizione concessa","Entrata in ritardo"],
+  fallo_tattico:["Fallo tattico!","Ripartenza fermata!","Contropiede spezzato!"],/* [giro hl2112] */
   save_hero:(typeof window!=="undefined"&&window.__CPM_NO_SALVA84)?["Che parata!","Il portiere dice no!","Miracolo tra i pali!","Riflesso felino!","Serranda abbassata!","Risposta da campione!"]:["Che intervento!","Salvataggio decisivo!","Porta salvata!","Chiusura provvidenziale!","Serranda abbassata!","Risposta da campione!"],/* [7.999.84 PO-151] «Il portiere dice no!» sopra un muro dell'eroe a centrocampo era il codice 003 del collaudo Codex */
 };
 // ── M1 · UNIFIED OUTCOME MODEL (coerenza overlay↔3D↔cronaca) ──────────────────
@@ -372,6 +373,7 @@ const _MISS_OVL={
   foul:["Conquista una punizione","Subisce il fallo","Guadagna un calcio piazzato","Steso — punizione"],
   offside:["In fuorigioco!","La bandierina è alzata","Oltre la linea — offside","Fuorigioco di un soffio"],
 };
+const _OVL_COMODO2112=["Il portiere blocca","Parata senza affanni","Tiro centrale, la prende lui"];/* [giro hl2112 pezzo 4] riquadro della parata comoda */
 const _MISS_OVL_PASS={wide:["Passaggio fuori misura","Palla troppo lunga","Il compagno non ci arriva"],blocked:["Passaggio respinto","Il difensore si mette in mezzo"],saved:["Il portiere esce e la prende","Anticipato dal portiere"]};/* [7.999.154 PO-218] */
 const _MISS_OVL_CROSS={wide:["Cross troppo lungo","Il cross esce sul fondo","Nessuno ci arriva"],blocked:["Cross respinto","Il difensore respinge il cross"],saved:["Il portiere esce e blocca il cross","Presa alta del portiere"]};/* [giro 11 PO-218 cross] */
 const _MISS_TX_CROSS={wide:["💨 Cross troppo lungo: esce sul fondo.","😬 Nessuno ci arriva, il cross finisce fuori."],blocked:["🧱 Il difensore respinge il cross."],saved:["🧤 Il portiere esce e blocca il cross."]};/* [giro 11 PO-218 cross] */
@@ -386,6 +388,11 @@ const _MISS_TX={
   foul:["🟢 Fallo subito — punizione per noi!","🎯 Conquista una punizione in zona interessante.","🟢 Steso da un avversario: calcio piazzato."],
   offside:["🚩 Fuorigioco! L assistente alza la bandierina.","🏳️ In posizione irregolare — offside.","🚩 Oltre la linea di un soffio: fuorigioco."],
 };
+/* [giro highlights credibili 21/12, numero dal treno] IL TIRO FUORI SI RACCONTA DA DOVE ESCE. Nel 3D il tiro «fuori» dell'eroe esce
+   SEMPRE di lato (bersaglio oltre il palo, src/12 giri 223/367/393/746: misura-367 «sopra» 0 su ogni famiglia), mentre la riga pescava
+   «Sopra la traversa» una volta su tre: in partita vera (tramonto, seme 2021, 66') il pallone passa basso a fianco del palo e la riga dice
+   traversa. Qui le stesse tre righe con la seconda che dice il lato; la scelta resta quella del seme (stesso indice). Rosso __CPM_NO_G2112B. */
+const _WIDE_TX2112=["😬 Tiro fuori!","💨 A lato del palo di un soffio — che rimpianto!","😔 Non trova lo specchio."];
 /* [7.217.0 revisione PO «rendere più nitida la parata / traversa / palo»] IL LEGNO COLPITO E QUELLO DETTO.
    Il pool del palo mescolava «Palo!» e «Traversa!» pescando a caso, mentre il 3D mostrava SEMPRE un palo
    laterale: la parola e l'immagine si contraddicevano una volta su due. Dal 7.215.0 la traversa esiste davvero,
@@ -417,6 +424,7 @@ function _hlOvlCat(outKey,ok,actionLabel){
   if(outKey==="goal")return"goal";
   if(outKey==="assist")return"assist";
   if(outKey==="chance")return"chance";// [5.78.0 SIT-4] occasione creata (palla buona, conclusione da giocare)
+  if(outKey==="save"&&ok&&/fallo (intelligente|tattico)/.test(L)&&!/senza fallo/.test(L)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2112H))return"fallo_tattico";/* [giro hl2112] il fallo tattico riuscito ha un titolo suo */
   if(outKey==="save")return"save_hero";
   if(outKey==="foul")return"foul";
   if(outKey==="goal_against")return"conceded";
@@ -450,7 +458,7 @@ function hlOverlay(outKey,ok,actionLabel,heroFirst,seed,outKind,wood){
   const _crx218=_pas218&&!(typeof window!=='undefined'&&window.__CPM_NO_CROSS218)&&/cross|traverson|pennell|fendente|mette in mezzo|suggerimento dal/i.test(String(actionLabel||""))&&_MISS_OVL_CROSS[_nk];/* [giro 11 PO-218 cross] il cross ha parole sue */
   const pool=_crx218?_MISS_OVL_CROSS[_nk]:_pas218?_MISS_OVL_PASS[_nk]:(_nk==="post"&&wood==="bar")?_BAR_OVL:((_nk&&_MISS_OVL[_nk])||HL_OVERLAY_POOLS[cat]||HL_OVERLAY_POOLS.nothing);/* [7.217.0] stessa famiglia, parole del legno REALMENTE colpito */
   const i=(((seed|0)%pool.length)+pool.length)%pool.length;
-  const good=["goal","assist","chance","pass","cross","dribble","recovery","tackle","save_hero"];
+  const good=["goal","assist","chance","pass","cross","dribble","recovery","tackle","save_hero","fallo_tattico"];
   // [7.136.0 collaudo PO «ogni messaggio esito azione deve avere la sua iconcina, come la catena, il gol ecc.»]
   //   iconcina per FAMIGLIA d'esito → prefissata al titolo dell'overlay (rende ogni esito riconoscibile a colpo d'occhio).
   const icon=(_nk&&_OVL_FAM_ICON[_nk])||_OVL_CAT_ICON[cat]||"⚽";
@@ -476,7 +484,7 @@ function _ovlSpreca298(es,label,ric,seed){const P=_SPRECA_OVL298[es]||_SPRECA_OV
   return {text:P[i].replace(/\{G\}/g,_giocata298(label)).replace(/\{C\}/g,ric||"il compagno"),tone:"partial",cat:"spreca",fam:null,icon:"🅰️"};}
 function _txSpreca298(es,label,ric,seed){const P=_SPRECA_TX298[es]||_SPRECA_TX298.saved;const i=(((seed|0)%P.length)+P.length)%P.length;return P[i].replace(/\{C\}/g,ric||"il compagno");}
 // [7.136.0] mappe iconcina esito — per categoria (cat) e per famiglia granulare del "miss" (fam)
-const _OVL_CAT_ICON={goal:"⚽",assist:"🅰️",chance:"✨",pass:"🎯",cross:"↗️",dribble:"🌀",recovery:"🔄",tackle:"🛡️",save_hero:(typeof window!=="undefined"&&window.__CPM_NO_SALVA84)?"🧤":"🛡️",miss:"❌",miss_big:"😱",pass_fail:"✂️",dribble_fail:"🚫",def_fail:"⚠️",nothing:"😐",conceded:"🥅",foul:"🟨"};
+const _OVL_CAT_ICON={fallo_tattico:"🛡️",goal:"⚽",assist:"🅰️",chance:"✨",pass:"🎯",cross:"↗️",dribble:"🌀",recovery:"🔄",tackle:"🛡️",save_hero:(typeof window!=="undefined"&&window.__CPM_NO_SALVA84)?"🧤":"🛡️",miss:"❌",miss_big:"😱",pass_fail:"✂️",dribble_fail:"🚫",def_fail:"⚠️",nothing:"😐",conceded:"🥅",foul:"🟨"};
 const _OVL_FAM_ICON={post:"🎯",saved:"🧤",blocked:"🧱",intercepted:"✂️",wide:"💨",corner:"🚩",foul:"🟢",offside:"🚩"};
 // Sprint 82 — ~100 stadium names across 6 tiers + U18 pool
 const STADIUMS=["Stadio Olimpico Giovanile","Arena Primavera","Centro Sportivo Terre Rosse","Stadio Accademia del Borgo","Arena della Gioventù","Campo Sportivo Lambro","Stadio Bertolotti","Arena Giovanile Sismondi","Centro Federale Valdarno","Stadio del Settore Giovanile","Campo dei Tigli","Arena Academy Nord"];// [5.96.0 CR-1] bonifica: via Coverciano/Braglia/Vismara/Galli (riferimenti reali)

@@ -30,6 +30,10 @@ async function conta() {
       o[k] = n.result.value; await cdp.send('Runtime.releaseObject', { objectId: q.objects.objectId }); await cdp.send('Runtime.releaseObject', { objectId: p.result.objectId });
     } catch (e) { o[k] = 'err'; }
   }
+  try { let n = 0; for (const pr of ['WebGL2RenderingContext', 'WebGLRenderingContext']) { /* [molte partite] contesti WebGL ancora ATTIVI (il browser ne tiene ~16) */
+      const p = await cdp.send('Runtime.evaluate', { expression: pr + '.prototype', objectGroup: 'gl275' }); const q = await cdp.send('Runtime.queryObjects', { prototypeObjectId: p.result.objectId, objectGroup: 'gl275' });
+      const r = await cdp.send('Runtime.callFunctionOn', { objectId: q.objects.objectId, returnByValue: true, functionDeclaration: 'function(){return this.filter(c=>{try{return !c.isContextLost()}catch(e){return false}}).length}' }); n += r.result.value; }
+    o.GLatt = n; await cdp.send('Runtime.releaseObjectGroup', { objectGroup: 'gl275' }); } catch (e) { o.GLatt = 'err'; }
   return o;
 }
 async function tappa(nome) {
@@ -92,6 +96,21 @@ for (let g = 0; g < PARTITE; g++) {
   const t0 = Date.now(); let p = null;
   while (Date.now() - t0 < 420000) { await sleep(700); p = await fase(); if (p === 'ended' || p === 'ceremony') break; }
   T.push(await tappa(`fine-${g + 1} (${p})`));
+  if (process.env.CPM_SCENE275) { /* [molte partite, numero dal treno] fra una partita e l'altra le scene 3D fuori partita, montate e smontate in un
+     contenitore sopra il gioco (corpi accesi, 4 s l'una): la carriera vera le alterna alle partite. Elenco separato da virgole, nomi dei componenti di src/16. */
+    const CLUB = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' }, OPP = { id: 'opp1', n: 'Real Borgo', a: 'RBO', c: '#1d3f8a', c2: '#ffffff', p: 68, lg: 'ita', nat: '🇮🇹' };
+    const PR = { Spogliatoio854: { tipo: 'derby', heroName: 'Marco Ferrante', avatarId: 3, heroNum: 9 }, Aereo1348: { opp: OPP, stadio: 'Stadio Borgo' }, Pullman1020: { opp: OPP, stadio: 'Stadio Borgo' },
+      UfficioStage862: { coachName: 'Rossi', tema: 'fiducia' }, InfermeriaStage1018: { tipo: 'visita', avatarId: 3, nome: 'Marco Ferrante' }, FirmaStage1019: { tipo: 'trasferimento', nome: 'Marco Ferrante', avatarId: 3 },
+      ImpegnoStage863: { tipo: 'spot', avatarId: 3, nome: 'Marco Ferrante', heroNum: 9 }, AutografiStage883: { avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 },
+      GalaStage3D: { beat: 2, heroWins: true, avatarId: 3, act: 1 }, ParataCompleta198: { avatarId: 3, heroNum: 9 }, InterviewStage3D: { avatarId: 3, ctx: 'win' }, BordoCampoStage876: { coachName: 'Rossi' } };
+    for (const nome of process.env.CPM_SCENE275.split(',')) {
+      const ok = await page.evaluate(([n, pr]) => { let C = null; try { C = eval(n); } catch (e) {} if (typeof C !== 'function') return false; const el = document.createElement('div'); el.id = 'sc275'; el.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000'; document.body.appendChild(el);
+        window.__SC275 = ReactDOM.createRoot(el); window.__SC275.render(React.createElement(C, pr)); return true; }, [nome, { club: CLUB, ...(PR[nome] || {}) }]).catch(() => false);
+      if (!ok) { console.log('scena non montabile', nome); continue; }
+      await sleep(4000); await page.evaluate(() => { try { window.__SC275.unmount(); } catch (e) {} window.__SC275 = null; const el = document.getElementById('sc275'); if (el) el.remove(); }); await sleep(800);
+    }
+    T.push(await tappa(`scene-dopo-${g + 1}`));
+  }
   if (g === PARTITE - 1) break;
   let ok = false;
   if (CARRIERA) { ok = await prossima1235(); if (!ok) { T.push(await tappa(`avvio-${g + 2}-NON-RAGGIUNTO`)); break; } }

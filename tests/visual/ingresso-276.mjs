@@ -6,6 +6,11 @@
    Misure: «vuoto» = quota dei campioni con ZERO calciatori nel quadro (per finestra di scena), «fila» = altezza apparente
    mediana dei calciatori nel quadro negli ultimi 4 s di scena.
    Bracci: verde · rosso (__CPM_NO_ING276). Soglie: CPM_VUOTO_MAX (default 0,10), CPM_FILA_MIN (default 0,045).
+   [giro 1165, PO-1391] La correzione del giro 64 vive nell'orbita dello stadio (3,2-12 s di scena). Dal giro 206 l'ingresso ha una regia
+   per tipo di partita, e la partita del salvataggio di prova e' «normale» (regia «breve»: orbita lunga 0 s, tunnel e poi la fila): verde e
+   rosso uscivano IDENTICI (rosso del treno «il difetto non si vede», 2 campioni su 153 nella finestra). Ora la sonda provoca un big
+   match (__CPM_TIPO206='big', regia «standard» con l'orbita) in entrambi i bracci e pretende almeno 10 campioni nella finestra 3,2-12 s.
+   CPM_TIPO206 per un altro tipo.
    Uso: CPM_CHROME=/opt/pw-browsers/chromium PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node ingresso-276.mjs */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
@@ -18,7 +23,7 @@ async function giro(braccio) {
   const rosso = braccio === 'rosso';
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, serviceWorkers: 'block' }); await installCdnRoutes(ctx);
   const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(o => { window.__CPM_PRESENT = 1; window.__CPM_WALKTEST74 = 1; window.__CPM_WALK245 = []; window.__CPM_GLB = true; if (o.tod) window.__CPM_TOD = o.tod; if (o.r) window.__CPM_NO_ING276 = 1; localStorage.setItem('cpm-v3', JSON.stringify(o.s)); }, { s: SAVE, r: rosso, tod: process.env.CPM_TOD || null });
+  await page.addInitScript(o => { window.__CPM_PRESENT = 1; window.__CPM_WALKTEST74 = 1; window.__CPM_WALK245 = []; window.__CPM_GLB = true; if (o.tod) window.__CPM_TOD = o.tod; if (o.r) window.__CPM_NO_ING276 = 1; if (o.tipo) window.__CPM_TIPO206 = o.tipo; localStorage.setItem('cpm-v3', JSON.stringify(o.s)); }, { s: SAVE, r: rosso, tipo: process.env.CPM_TIPO206 || 'big', tod: process.env.CPM_TOD || null });
   const out = { braccio };
   try {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
@@ -69,6 +74,8 @@ if (V) { if (!V.walk || !V.tutto || V.tutto.n < 20) g.push('verde: ingresso non 
   else { const vu = Math.max(V.f0_3 ? V.f0_3.vuoto : 0, V.f3_12 ? V.f3_12.vuoto : 0); if (vu > VMAX) g.push(`verde: campo vuoto nei primi 12 s ${vu} > ${VMAX}`);
     if (!(V.coda && V.coda.hMed >= FMIN)) g.push(`verde: fila lontana a fine ingresso (altezza mediana ${V.coda && V.coda.hMed} < ${FMIN})`); }
   if (V.errori.length) g.push('verde: errori ' + V.errori.join(' | ')); }
-if (Z && Z.tutto) { const vu = Math.max(Z.f0_3 ? Z.f0_3.vuoto : 0, Z.f3_12 ? Z.f3_12.vuoto : 0); if (!(vu > VMAX || !(Z.coda && Z.coda.hMed >= FMIN))) g.push('rosso: il difetto non si vede ' + JSON.stringify(Z)); }
+if (V && !(V.f3_12 && V.f3_12.n >= 10)) g.push('verde: orbita non misurata (meno di 10 campioni fra 3,2 e 12 s)');
+if (Z && !(Z.f3_12 && Z.f3_12.n >= 10)) g.push('rosso: orbita non misurata (meno di 10 campioni fra 3,2 e 12 s)');
+else if (Z && Z.tutto) { const vu = Math.max(Z.f0_3 ? Z.f0_3.vuoto : 0, Z.f3_12 ? Z.f3_12.vuoto : 0); if (!(vu > VMAX || !(Z.coda && Z.coda.hMed >= FMIN))) g.push('rosso: il difetto non si vede ' + JSON.stringify(Z)); }
 if (g.length) { console.log('❌ ingresso-276'); g.forEach(x => console.log('  · ' + x)); process.exit(1); }
 console.log('✅ ingresso-276 verde (calciatori nel quadro nei primi 12 s, fila leggibile a fine ingresso) e il rosso si vede');

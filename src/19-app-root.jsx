@@ -985,6 +985,13 @@ function HomeNavBar({onImport,onSettings}){
    Fuori dal banco (`?cpmtest=1`) per non sporcare le sonde che contano le richieste; il guardiano avviso-923 lo accende con `__CPM_AVVISO923`.
    Nessuna versione online leggibile (offline, 404, store) = nessun avviso, mai un errore. Rosso `__CPM_NO_G923`. */
 function _cmpVer923(a,b){const x=String(a).split(".").map(n=>parseInt(n,10)||0),y=String(b).split(".").map(n=>parseInt(n,10)||0);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0?-1:1;}return 0;}
+function aggiorna923(){
+  let fatto=false;const vai=()=>{if(fatto)return;fatto=true;try{window.location.reload();}catch(_e){}};
+  try{
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(r=>r?r.update().catch(()=>{}):null).then(vai,vai);setTimeout(vai,1500);}
+    else vai();
+  }catch(_e){vai();}
+}
 function AvvisoAggiornamento923(){
   const[nuova,setNuova]=useState(null);
   const[inPartita,setInPartita]=useState(false);
@@ -993,15 +1000,23 @@ function AvvisoAggiornamento923(){
     if(typeof window==="undefined"||window.__CPM_NO_G923||window.__CPM_STORE_BUILD)return;
     if(_CPM_TEST&&!window.__CPM_AVVISO923)return;
     let vivo=true,t0=null,tI=null;
-    const controlla=()=>{
+    /* [giro 1200 provvisorio] AGGIORNAMENTO DA SOLO dopo una lunga assenza. L'app del telefono (TWA) resta viva in sfondo per ore e, per la
+       richiesta del 10/12, al ritorno non si ricarica: cosi' restava sulla versione vecchia finche' non veniva chiusa (misurato 21/12: prepartita
+       della 486 alle 00:09 con la 522 online). Ora, se l'app e' rimasta in sfondo almeno 20 minuti e online c'e' una versione piu' nuova, al
+       ritorno si ricarica da sola — MAI durante una partita (`__CPM_IN_PARTITA923`): li' resta l'avviso a partita chiusa. Sotto i 20 minuti
+       si resta sulla schermata di prima, come chiesto. Rosso __CPM_NO_G1200U. */
+    let via1200=0;
+    const controlla=(auto)=>{
       try{
         fetch("./version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
           const v=j&&typeof j.versione==="string"?j.versione:null;
-          if(vivo&&v&&/^[0-9]+(\.[0-9]+)*$/.test(v)&&_cmpVer923(v,GAME_VERSION)>0)setNuova(v);
+          if(vivo&&v&&/^[0-9]+(\.[0-9]+)*$/.test(v)&&_cmpVer923(v,GAME_VERSION)>0){setNuova(v);
+            if(auto&&!window.__CPM_NO_G1200U&&!window.__CPM_IN_PARTITA923){try{window.__CPM_AUTO1200=v;}catch(_e){}aggiorna923();}}
         }).catch(()=>{});
       }catch(_e){}
     };
-    const ritorno=()=>{if(document.visibilityState==="visible")controlla();};
+    const ritorno=()=>{if(document.visibilityState==="hidden"){via1200=Date.now();return;}
+      if(document.visibilityState==="visible"){const lunga=via1200&&Date.now()-via1200>=(window.__CPM_ASSENZA1200||1200000);via1200=0;controlla(lunga);}};
     t0=setTimeout(controlla,window.__CPM_AVVISO923_ATTESA||8000);
     tI=setInterval(controlla,window.__CPM_AVVISO923_GIRO||600000);
     document.addEventListener("visibilitychange",ritorno);
@@ -1009,13 +1024,7 @@ function AvvisoAggiornamento923(){
   },[]);
   useEffect(()=>{const t=setInterval(()=>setInPartita(!!window.__CPM_IN_PARTITA923),1000);return()=>clearInterval(t);},[]);
   if(!nuova||chiuso||inPartita)return null;
-  const aggiorna=()=>{
-    const vai=()=>{try{window.location.reload();}catch(_e){}};
-    try{
-      if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(r=>r?r.update().catch(()=>{}):null).then(vai,vai);setTimeout(vai,1500);}
-      else vai();
-    }catch(_e){vai();}
-  };
+  const aggiorna=aggiorna923;
   return(
     <div data-cpm="avviso923" role="status" style={{position:"fixed",left:SP.md,right:SP.md,top:"calc(env(safe-area-inset-top, 0px) + "+SP.sm+"px)",zIndex:9990,display:"flex",alignItems:"center",gap:SP.sm,padding:SP.sm+"px "+SP.md+"px",background:TINTE.sup,border:"1px solid "+TINTE.oro,borderRadius:RAD.md,color:TINTE.testo,fontSize:FS.body,fontFamily:"inherit",boxShadow:"0 4px 16px rgba(0,0,0,0.45)",maxWidth:480,margin:"0 auto"}}>
       <span style={{flex:1,minWidth:0,lineHeight:1.3}}>È disponibile la <b style={{fontWeight:FW.bold}}>{nuova}</b></span>
@@ -1627,6 +1636,19 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
       pn.appendChild(riga);document.body.appendChild(pn);};
     document.body.appendChild(b);};
   if(document.body)monta();else document.addEventListener('DOMContentLoaded',monta);setInterval(monta,3000);
+}catch(_e){}})();
+/* [stress da player] UNA FINESTRA ALLA VOLTA (arbitro sul DOM, vale per TUTTI i veli .cpm-velo150: Modal, finestre-impulso, momento, intervista).
+   Si vede solo il velo col z-index piu' alto (a parita' l'ultimo nel DOM); gli altri restano montati (stato intatto) con data-nascosto1160 e
+   tornano quando quello sopra si chiude. Prima a stagione 16 si sovrapponevano 3-4 schede. Non osserva gli attributi (niente anelli). Rosso __CPM_NO_G1160. */
+(function arbitro1160(){try{
+  const st=document.createElement('style');st.textContent='[data-nascosto1160]{visibility:hidden!important;pointer-events:none!important}';document.head.appendChild(st);
+  let att=false;
+  const giro=()=>{att=false;if(window.__CPM_NO_G1160){document.querySelectorAll('[data-nascosto1160]').forEach(e=>e.removeAttribute('data-nascosto1160'));return;}
+    const v=[...document.querySelectorAll('.cpm-velo150')];let top=null,tz=-Infinity;
+    for(const e of v){const z=+getComputedStyle(e).zIndex||0;if(z>=tz){tz=z;top=e;}}
+    for(const e of v){if(e===top){if(e.hasAttribute('data-nascosto1160'))e.removeAttribute('data-nascosto1160');}else if(!e.hasAttribute('data-nascosto1160'))e.setAttribute('data-nascosto1160','1');}};
+  const pianifica=()=>{if(!att){att=true;requestAnimationFrame(giro);}};
+  new MutationObserver(m=>{for(const r of m){if(r.addedNodes.length||r.removedNodes.length){pianifica();return;}}}).observe(document.body,{childList:true,subtree:true});
 }catch(_e){}})();
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(RootErrorBoundary,null,React.createElement(App)));
 requestAnimationFrame(window._hide);

@@ -49,7 +49,8 @@ fs.mkdirSync('out/g863', { recursive: true });
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const esiti = []; let rossi = 0;
 for (const [id, tipo, attese] of CASI) {
-  const w = { __CPM_GLB: true, __CPM_IMPEGNI863: 1, ...(ROSSO ? { __CPM_NO_G863: true } : {}), ...(ROSSOP ? { __CPM_NO_G957P: true } : {}), ...(ROSSOB ? { __CPM_NO_G1234: true } : {}), ...(ROSSOC ? { __CPM_NO_G1234P: true, __CPM_NO_G1234N: true, __CPM_NO_G1095: true } : {})/* [giro 1095] il rosso C torna ai bambini senza figurina: col volto di figurina la trama ripulita non serve */, __CPM_G1234W: 1, ...(process.env.CPM_CAM ? { __CPM_CAM1234: JSON.parse(process.env.CPM_CAM) } : {}), ...(RESA ? { __CPM_RESA240: RESA } : {}) };
+  /* [giro 1108] I e J guardano il bambino di riserva (corpo adulto rimpicciolito): il bambino vero (modello RenderHub) lo guarda bimbo-1108 */
+  const w = { __CPM_GLB: true, __CPM_IMPEGNI863: 1, __CPM_NO_G1108: true, ...(ROSSO ? { __CPM_NO_G863: true } : {}), ...(ROSSOP ? { __CPM_NO_G957P: true } : {}), ...(ROSSOB ? { __CPM_NO_G1234: true } : {}), ...(ROSSOC ? { __CPM_NO_G1234P: true, __CPM_NO_G1234N: true, __CPM_NO_G1095: true } : {})/* [giro 1095] il rosso C torna ai bambini senza figurina: col volto di figurina la trama ripulita non serve */, __CPM_G1234W: 1, ...(process.env.CPM_CAM ? { __CPM_CAM1234: JSON.parse(process.env.CPM_CAM) } : {}), ...(RESA ? { __CPM_RESA240: RESA } : {}) };
   for (const come of ['tempo', 'salta']) {
     if (come === 'salta' && tipo !== 'spot') continue;/* «Salta» si giudica una volta: e' lo stesso tasto per le quattro scene */
     const { ctx, page, err } = await apri(b, port, w); const E = { id, tipo, come, guasti: [] };

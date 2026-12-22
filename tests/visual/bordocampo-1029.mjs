@@ -12,7 +12,7 @@ const srv = await startServer(); const url = `http://localhost:${srv.address().p
 async function braccio(rosso) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(r => { if (r) window.__CPM_NO_G1029B = 1; }, rosso);
+  await page.addInitScript(r => { if (r) window.__CPM_NO_G1029B = 1; window.__CPM_NO_G1173 = 1;/* [giro 1173] la panchina nuova unisce le maglie ferme in una: anche i 28 alberi di prima del rosso diventerebbero una chiamata. Si misurano gli alberi nella scena di prima, in tutti e due i bracci */ }, rosso);
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
   const mont = await page.evaluate(CLUB => { try { const W = window.__R1029 = { calls: 0 }, O = THREE.WebGLRenderer; const N = function (o) { const r = new O(o); const R = r.render.bind(r); r.render = (s, c) => { const x = R(s, c); W.calls = r.info.render.calls; return x; }; return r; }; N.prototype = O.prototype; THREE.WebGLRenderer = N;

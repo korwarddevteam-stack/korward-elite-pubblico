@@ -55,6 +55,9 @@ const leggi = () => page.evaluate(() => {
 });
 
 /* [giro 774] la fila delle finestre (_fila23) tiene dietro le scene del procuratore finche' c'e' un «impulso della settimana» aperto: la sonda lo congeda come il giocatore */
+/* [giro 1130 PO-1361] le decisioni della Home («Da decidere») si rispondono come un giocatore prudente */
+const rispondiHome = () => page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => x.offsetParent !== null && /^(Non ora|Penso solo alla squadra|💼 Ascolta l'offerta →)$/.test((x.textContent || '').trim())); if (b) b.click(); });
+const ROSSO1130 = !!process.env.CPM_ROSSO1130;
 const congedaImpulsi = async () => {
   if (process.env.CPM_NO_G774) return; /* braccio ROSSO (giro 774): la sonda di prima, che non congeda le finestre davanti alle scene del procuratore */
   /* una finestra aperta = uno strato fisso che copre quasi tutto lo schermo e contiene dei bottoni; si congeda con la risposta
@@ -127,10 +130,16 @@ for (let iter = 0; iter < (process.env.CPM_NO_G774 ? 40 : 150); iter++) {/* il b
   if (st.checkin && !visto.checkin) {
     visto.checkin = `S${st.s}W${st.w}`; tappe.push(`confronto → ${visto.checkin}`);
     /* [giro 774] davanti al confronto possono esserci altre finestre (verifica trimestrale, impulso): si congedano come farebbe il giocatore («Rimanda a dopo»), finche' la domanda del procuratore non e' a schermo */
-    for (let k = 0; k < 8; k++) {
+    for (let k = 0; k < 14; k++) {
       await congedaImpulsi();
       if (await page.waitForFunction(() => /Dimmi sinceramente/.test(document.body.innerText), { timeout: 2500 }).then(() => true).catch(() => false)) break;
       await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /Rimanda a dopo/.test(x.textContent || '')); if (b) b.click(); });
+      /* [giro 1130 PO-1361] la fila che tiene dietro il confronto (_filaProc984: storia della carriera, offerta di mercato, ...) dal giro
+         1100/1037 sta nella Home come riquadri «Da decidere», non piu' come finestre fisse: congedaImpulsi non li vedeva e il confronto restava
+         in coda (misurato S2W22: storia «La corsa al capocannoniere» poi «Ascolta l'offerta»; risposte date, la domanda arriva). La sonda
+         risponde come un giocatore prudente: «Non ora», «Penso solo alla squadra», apre l'offerta (la finestra si congeda con «Rimanda»/l'ultimo
+         bottone). Ritirata della sonda CPM_NO_HOME1130 = solo finestre fisse (come prima). */
+      if (!process.env.CPM_NO_HOME1130) await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => x.offsetParent !== null && /^(Non ora|Penso solo alla squadra|💼 Ascolta l'offerta →)$/.test((x.textContent || '').trim())); if (b) b.click(); });
       await sleep(400);
     }
     const r = await page.evaluate(() => {
@@ -149,6 +158,29 @@ for (let iter = 0; iter < (process.env.CPM_NO_G774 ? 40 : 150); iter++) {/* il b
   await sleep(60);
 }
 
+/* [giro 1130 PO-1361] IL CERCHIO DELLE FINESTRE, PROVOCATO. Sul treno 1133 (e sul banco sotto carico, 4 su 4) il confronto era dovuto con
+   intervista, offerta e verifica del mister aperte: nessuna a schermo, Home ferma su «chiudi prima la finestra aperta». Qui lo si provoca
+   dagli strumenti (confronto dovuto + verifica + intervista + offerta) e si pretende: (1) almeno una finestra a schermo, (2) rispondendo
+   in ordine si arriva alla domanda del procuratore. Rosso CPM_ROSSO1130 (= __CPM_NO_G1130): nessuna finestra a schermo. */
+if (visto.checkin && (await leggi()).hasAgent) {
+  if (ROSSO1130) await page.evaluate(() => { window.__CPM_NO_G1130 = true; });
+  for (let k = 0; k < 10; k++) { await congedaImpulsi(); await rispondiHome(); await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} }); await sleep(300); }
+  await page.evaluate(() => { const C = window.__CPM_CAREER, p = C.snapshot(); C.patch({ agentCheckin: { due: true, s: p.season || 1, w: p.week || 1 } }); });
+  await sleep(300);
+  await page.evaluate(() => { const C = window.__CPM_CAREER; C.apriVerifica421(); C.forceInterview('weekly'); C.forceOffer(); });
+  await sleep(1200);
+  const aSchermo = await page.evaluate(() => { const W = innerWidth, H = innerHeight; return [...document.querySelectorAll('div')].filter(e => { const cs = getComputedStyle(e); if (cs.position !== 'fixed') return false; const r = e.getBoundingClientRect(); return r.width >= W * 0.8 && r.height >= H * 0.8 && e.querySelector('button'); }).length; });
+  const fila = await page.evaluate(() => window.__CPM_FILA1130 || null);
+  let domanda = false;
+  for (let k = 0; k < 14 && !domanda; k++) {
+    domanda = await page.evaluate(() => /Dimmi sinceramente/.test(document.body.innerText));
+    if (domanda) break;
+    await congedaImpulsi(); await rispondiHome(); await sleep(500);
+  }
+  console.log('cerchio 1130: ' + JSON.stringify({ aSchermo, domanda, fila }));
+  if (ROSSO1130) { if (aSchermo > 0) issues.push('rosso 1130: il cerchio non si vede (finestre a schermo ' + aSchermo + ')'); }
+  else { if (!aSchermo) issues.push('CERCHIO DELLE FINESTRE: confronto, intervista, offerta e verifica aperti e nessuno a schermo ' + JSON.stringify(fila)); else if (!domanda) issues.push('dopo intervista/offerta/verifica il confronto non arriva'); }
+} else issues.push('cerchio 1130 non giudicato: nessun confronto o nessun procuratore');
 const fine = await leggi();
 console.log('\ntappe osservate:'); tappe.forEach(t => console.log('  · ' + t));
 console.log(`stato finale: S${fine.s} W${fine.w} · agente=${fine.hasAgent} · rapporto=${fine.rapport} · ambizioni=${JSON.stringify(fine.amb)}`);
