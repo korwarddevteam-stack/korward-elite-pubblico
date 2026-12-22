@@ -965,7 +965,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
           <Card key={s.l} style={{padding:"14px 8px",textAlign:"center"}}>
             <div style={{fontSize:FS.title}}>{s.e}</div>
             <div style={{fontSize:FS.h,fontWeight:900,color:s.c||TH.text,marginTop:2}}>{s.v}</div>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:0.5,marginTop:2}}>{s.l}</div>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:0.5,marginTop:2,fontWeight:_W1380}}>{s.l}</div>
           </Card>
         ))}
       </div>
@@ -1044,7 +1044,7 @@ function AISettingsCard({player}){
   };
   return(
     <Card style={{padding:"14px"}}>
-      <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>🤖 Impostazioni AI</div>
+      <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>🤖 Impostazioni AI</div>
       <div style={{marginBottom:8}}>
         <div style={{fontSize:FS.caption,color:TH.text,marginBottom:4}}>Anthropic API Key</div>
         <div style={{display:"flex",gap:6}}>
@@ -1298,7 +1298,7 @@ function CardAlbo441({player}){
   if(_no441()||!player)return null;const a=albo441(player.nation);const io=player.name||"Tu";
   const fatti=player.trag441||[];
   const riga=(lista,mio,lbl)=>{const r=[...lista.map(x=>({...x,io:false})),{nome:io,n:mio,anni:player.addioNaz441?`fino alla stagione ${player.addioNaz441.s}`:"in attività",io:true}].sort((x,y)=>y.n-x.n);
-    return <div style={{marginTop:6}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:.5,marginBottom:2}}>{lbl}</div>
+    return <div style={{marginTop:6}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:.5,marginBottom:2,fontWeight:_W1380}}>{lbl}</div>
       {r.map((x,i)=><div key={i} data-albo441={x.io?"io":"altro"} style={{display:"flex",justifyContent:"space-between",fontSize:FS.small,color:x.io?TH.text:TH.muted,fontWeight:x.io?FW.bold:400,padding:"1px 0"}}><span>{i+1}. {x.nome} <span style={{fontSize:FS.caption,color:TH.muted,fontWeight:400}}>{x.anni}</span></span><span className="cpm-num">{x.n}</span></div>)}</div>;};
   return <Card data-cpm="albo-441" style={{padding:"12px 14px"}}>
     <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.txBlue,textTransform:"uppercase",letterSpacing:.5}}>La tua Nazionale · traguardi e albo</div>
@@ -1423,7 +1423,7 @@ function _NationalCallupScreenOld235({data,onPlay}){
     <div style={{width:"100%",background:`linear-gradient(160deg,${col}30 0%,#050810 55%)`,minHeight:"100vh",display:"flex",flexDirection:"column",alignItems:"center",padding:"24px 16px 32px",boxSizing:"border-box",opacity:shown?1:0,transition:"opacity 0.45s",overflowY:"auto"}}>
       {isFirst&&<div style={{background:`${TH.accent}20`,border:`1px solid ${TH.accent}55`,borderRadius:RAD.sm,padding:"7px 18px",marginBottom:18,fontSize:FS.caption,color:TH.accentText,letterSpacing:2,textTransform:"uppercase",fontWeight:800,textAlign:"center"}}>★ Traguardo di Carriera — Prima Convocazione ★</div>}
       <div style={{fontSize:54,marginBottom:4,lineHeight:1}}>{flag}</div>
-      <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:2.5,textTransform:"uppercase",marginBottom:4}}>Convocazione Nazionale</div>
+      <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:2.5,textTransform:"uppercase",marginBottom:4,fontWeight:_W1380}}>Convocazione Nazionale</div>
       <div style={{fontSize:FS.h,fontWeight:900,color:"#fff",marginBottom:2}}>Nazionale {nation}</div>
       <div style={{fontSize:FS.small,color:TH.muted,marginBottom:22}}>Cap #{newCaps} · Amichevole Internazionale</div>
       {/* Jersey */}
@@ -1442,7 +1442,7 @@ function _NationalCallupScreenOld235({data,onPlay}){
       </div>
       {/* Pre-match info */}
       <Card style={{width:"100%",maxWidth:360,padding:"7px 12px",marginBottom:20}}>
-        <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:2,textTransform:"uppercase",textAlign:"center",marginBottom:9}}>Prossima Partita</div>
+        <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:2,textTransform:"uppercase",textAlign:"center",marginBottom:9,fontWeight:_W1380}}>Prossima Partita</div>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8}}>
           <div style={{textAlign:"center",flex:1}}>
             <div style={{fontSize:FS.h,lineHeight:1,marginBottom:4}}>{flag}</div>
@@ -1459,7 +1459,7 @@ function _NationalCallupScreenOld235({data,onPlay}){
       </Card>
       {/* Boosts preview */}
       <Card style={{width:"100%",maxWidth:360,padding:"9px 14px",marginBottom:24}}>
-        <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:2,textTransform:"uppercase",marginBottom:8}}>Bonus dopo la partita</div>
+        <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:2,textTransform:"uppercase",marginBottom:8,fontWeight:_W1380}}>Bonus dopo la partita</div>
         <div style={{display:"flex",justifyContent:"space-around"}}>
           {[{l:"Popolarità",v:"+8",e:"📈",c:TH.success},{l:"Valore",v:"+€0.15M",e:"💶",c:TH.warning},{l:"Morale",v:"+12",e:"😊",c:TH.accent}].map(b=>(
             <div key={b.l} style={{textAlign:"center"}}>
@@ -1620,7 +1620,7 @@ function cartolina383(p,s){const h=(p.history||[]).find(x=>x&&x.season===s);if(!
     momento:m?(m.headline||""):"",compagni:(p.teammates||[]).slice(0,4).map(t=>t&&(t.name||t.n)).filter(Boolean)};}
 function CardCartoline383({player}){const v=(player.cartoline383||[]);if(!v.length||(typeof window!=="undefined"&&window.__CPM_NO_G383))return null;
   return(<Card data-cpm="cartoline-383" style={{padding:"12px 14px"}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:SP.sm}}>📮 Cartoline di fine stagione</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:SP.sm,fontWeight:_W1380}}>📮 Cartoline di fine stagione</div>
     {v.slice().reverse().slice(0,6).map(c=>(<div key={c.s} data-cartolina={c.s} style={{padding:"9px 0",borderTop:"1px solid "+TH.cardBorder}}>
       <div style={{display:"flex",gap:SP.md,alignItems:"center"}}>
         <TeamBadge team={[...CLUBS,...U18_CLUBS,...U18_CLUBS_P2].find(x=>x.id===c.clubId||x.n===c.club)||{n:c.club,a:"",c:"#475569",c2:"#fff"}} size={30}/>
@@ -1792,7 +1792,7 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
       {(function(){var lp=legacyPatrimonio24(p);var ac=p.academy24,bn=(p.beni24||[]);if(!lp.netto&&!ac&&!bn.length)return null;
         var k=function(v){return v>=1000000?String(Math.round(v/100000)/10).replace(".",",")+"M€":Math.round(v/1000)+"k€";};
         return(<Card style={{marginBottom:9,padding:"7px 12px"}}><div data-cpm="eredita24" data-pts={lp.pts}>
-          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>🏛️ L'eredità fuori dal campo · +{lp.pts} al Legacy</div>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>🏛️ L'eredità fuori dal campo · +{lp.pts} al Legacy</div>
           <div style={{display:"flex",flexDirection:"column",gap:4,fontSize:FS.small,color:TH.text}}>
             <div style={{display:"flex",justifyContent:"space-between"}}><span>Patrimonio netto</span><b className="cpm-num">{k(lp.netto)} · +{lp.ric}</b></div>
             {ac&&<div style={{display:"flex",justifyContent:"space-between"}}><span>{ac.name||"Accademia"}: {ac.tot|0} ragazzi usciti</span><b className="cpm-num">+{lp.rag}</b></div>}
@@ -1933,7 +1933,7 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
 
       {(()=>{/* [PO-438] «Un anno dopo»: la pagina la scrive la scelta del dopo fatta nella stagione d'addio */const d=(typeof paginaDopo438==="function")?paginaDopo438(p):null;if(!d)return null;
         return(<Card data-cpm="annodopo-438" style={{marginBottom:12,padding:"12px 14px"}}>
-          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:4}}>Un anno dopo</div>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:4,fontWeight:_W1380}}>Un anno dopo</div>
           <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text,marginBottom:4}}>{d.e} {d.t} · {d.dove}</div>
           <p style={{fontSize:FS.small,color:TH.text,lineHeight:1.5,margin:0}}>{d.testo}</p>
         </Card>);})()}
@@ -2170,7 +2170,7 @@ const passoSfide390=p=>{const at=sfide390Attive(p);if(!at.length)return null;con
   return{p:{...q,sfide390:{aperte,fatte}},msgs};};
 function CardSfide390({player}){const at=sfide390Attive(player);if(!at.length)return null;const n=at.filter(a=>a.fatta).length;
   return(<Card data-cpm="sfide-390" style={{padding:"12px 14px"}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>Sfide da grande</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>Sfide da grande</div>
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{n} su {at.length} compiute · aperte dalla stagione 5</div>
     {at.map(a=>(<div key={a.id} data-sfida={a.id+(a.fatta?":ok":"")} style={{padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
       <div style={{fontSize:FS.small,fontWeight:FW.bold,color:a.fatta?TH.txGreen:TH.text}}>{a.e} {a.t}{a.fatta?" ✓":""}</div>
@@ -2200,7 +2200,7 @@ const aggiungiTappa435=(p,m)=>{if(typeof window!=="undefined"&&window.__CPM_NO_G
     diary:capDiary([...(p.diary||[]),{season:t.season,week:t.week,type:"milestone",e:"🎽",headline:"Maglia dei "+gol+" gol",body:msg,color:TH.goldText}])};};
 function CardGolTappe435({player}){const v=(player.golTappe435||[]);if(!v.length||(typeof window!=="undefined"&&window.__CPM_NO_G435))return null;
   return(<Card data-cpm="gol-tappe-435" style={{padding:"12px 14px"}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>Albo dei gol</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>Albo dei gol</div>
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{player.totalGoals||0} gol in carriera · {v.length} maglie celebrative</div>
     {v.slice().reverse().map(t=>(<div key={t.gol} data-tappa={t.gol} style={{display:"flex",gap:SP.md,alignItems:"center",padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
       <div style={{flex:"0 0 56px"}}><Maglia435 c={t.c} c2={t.c2} gol={t.gol} size={56}/></div>
@@ -2232,15 +2232,15 @@ function DieciAnniCorpo447({r}){const R=r;const riga=(l,v)=>(<div style={{displa
     <div style={{display:"flex",gap:SP.sm,marginBottom:SP.sm}}>{[[R.gol,"gol"],[R.ast,"assist"],[R.pr,"presenze"]].map(([v,l])=>(<div key={l} style={{flex:1,textAlign:"center",background:TH.cardBorder,borderRadius:RAD.md,padding:"8px 4px"}}><div style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text}}>{v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{l}</div></div>))}</div>
     {riga("Stagioni",R.stagioni+(R.club.length?" · "+R.club.length+" club":""))}
     {R.striscia>0&&riga("Serie di gol piu' lunga",R.striscia+" partite")}{R.hattrick>0&&riga("Triplette",R.hattrick)}
-    {R.migliori.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Le stagioni migliori</div>{R.migliori.map(m=>riga("S."+m.season+" · "+m.club,m.goals+" gol · "+m.assists+" assist"))}</div>}
-    <div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Trofei ({T})</div>
+    {R.migliori.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2,fontWeight:_W1380}}>Le stagioni migliori</div>{R.migliori.map(m=>riga("S."+m.season+" · "+m.club,m.goals+" gol · "+m.assists+" assist"))}</div>}
+    <div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2,fontWeight:_W1380}}>Trofei ({T})</div>
       {T?R.trofei.slice(-6).map((t,i)=>riga("S."+t.season+" · "+t.club,t.league)):(_g1260()?<Stato1260 compatto tipo="vuoto" icona="🏆" titolo="Nessun trofeo ancora" testo="Il meglio può venire."/>:<div style={{fontSize:FS.small,color:TH.muted}}>Nessun trofeo ancora: il meglio puo' venire.</div>)}</div>
-    {R.compagni.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>I compagni piu' importanti</div>{R.compagni.map(c=>riga(c.name,"legame "+c.bond+"%"))}</div>}
+    {R.compagni.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2,fontWeight:_W1380}}>I compagni piu' importanti</div>{R.compagni.map(c=>riga(c.name,"legame "+c.bond+"%"))}</div>}
     <div style={{marginTop:SP.md,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🏟️ {R.msgClub}</div>
     <div style={{marginTop:SP.sm,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🎺 {R.msgTifosi}</div></div>);}
 function CardDieciAnni447({player,onApri}){const v=(player.dieciAnni447||[]);if(!v.length||(typeof window!=="undefined"&&window.__CPM_NO_G447))return null;const u=v[v.length-1];
   return(<Card data-cpm="dieci-anni-447" style={{padding:"12px 14px"}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>{u.season===15?"Quindici":"Dieci"} anni di te</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>{u.season===15?"Quindici":"Dieci"} anni di te</div>
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{u.gol} gol · {u.ast} assist · {u.pr} presenze · {u.trofei.length} trofei</div>
     <Btn v="outline" fw onClick={()=>onApri&&onApri(u)}>Rivedi il riassunto</Btn></Card>);}
 /* Sprint 59 — Classifica Marcatori Live (Sprint 81: fix week guard + name dedup) */

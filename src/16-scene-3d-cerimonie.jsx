@@ -71,7 +71,7 @@ function ProTransitionScreen({player,onChoose}){
         </div>
       </div>
       {/* Offers */}
-      <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Le tue opzioni</div>
+      <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>Le tue opzioni</div>
       
       <div className="cpm-proto" style={_g114()?{flex:"1 0 auto"}:undefined}>
         {offers.map((o,oi)=>{const isSel=oi===selIdx;return(
@@ -6006,7 +6006,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
           <GalaScena2D club={player.club||null} beat={galaN} act={galaAct} heroWins={!!(_galaTop3[0]&&_galaTop3[0].isPlayer)} avatarId={player.avatarId||0} seed={typeof hashStr==="function"?hashStr((player.name||"H")+"|gala|"+(season||1)):7}/>
           <div style={{position:"absolute",inset:0,background:"linear-gradient(180deg,rgba(7,6,12,0.30) 0%,rgba(7,6,12,0.06) 34%,rgba(7,6,12,0.62) 78%,rgba(7,6,12,0.82) 100%)",pointerEvents:"none"}}/>
           <div style={{maxWidth:420,width:"100%",textAlign:"center",position:"relative"}}>
-            <div style={{fontSize:FS.caption,color:"#d4a017",textTransform:"uppercase",letterSpacing:3,marginBottom:6}}>🎩 La notte del Gala · Stagione {season}</div>
+            <div style={{fontSize:FS.caption,color:"#d4a017",textTransform:"uppercase",letterSpacing:3,marginBottom:6,fontWeight:_W1380}}>🎩 La notte del Gala · Stagione {season}</div>
             <div style={{display:"flex",justifyContent:"center",gap:5,marginBottom:8}}>
               {_galaSeq.map((a,i)=>(<span key={a.key} style={{width:i===galaAct?18:7,height:7,borderRadius:RAD.xs,background:i<galaAct?"#d4a017":i===galaAct?"#fde68a":"rgba(255,255,255,0.18)",transition:"all .3s"}}/>))}
               <span style={{fontSize:FS.caption,color:"rgba(255,255,255,0.7)",marginLeft:4,lineHeight:"7px"}}>Premio {galaAct+1} di {_galaSeq.length}</span>
@@ -6118,7 +6118,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
           <div data-cpm="premio-sorpresa388" style={{display:"flex",alignItems:"center",gap:10,background:special.playerWins?TH.bgAmber:TH.surface2,borderRadius:RAD.sm,padding:"8px 10px",marginBottom:8,border:"1px solid "+(special.playerWins?TH.primary:TH.cardBorder)}}>
             <span style={{fontSize:22}}>{special.e}</span>
             <div style={{minWidth:0}}>
-              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2}}>Premio a sorpresa · {special.title}</div>
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:_W1380}}>Premio a sorpresa · {special.title}</div>
               <div style={{fontSize:FS.small,fontWeight:700,color:special.playerWins?TH.txAmber:TH.text}}>{special.playerWins?"Il premio è tuo!":special.winner.name}</div>
               <div style={{fontSize:FS.caption,color:TH.muted}}>{special.winner.club||""}{special.winner.assists!=null?` · ${special.winner.assists} assist`:""}</div>
             </div>
@@ -6737,7 +6737,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell}){
         <Card style={{marginBottom:12,padding:"12px 14px"}}>
           {_isTopFlight132?(
             <>
-              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>🌍 Qualificazioni Europee</div>
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>🌍 Qualificazioni Europee</div>
               {[{label:`🏆/🌍 Champions Cup`,color:"#3b82f6",teams:_g661?_eu661("UCL"):sorted.slice(0,4)},{label:"🟠 Europa Cup",color:"#f97316",teams:_g661?_eu661("UEL"):sorted.slice(4,6),coppa:_cw666&&(!_cw666.cp||_cw666.cp==="UECL")?_cw666:null},{label:"🟢 Conference Cup",color:"#22c55e",teams:(_g661?_eu661("UECL"):sorted.slice(6,7)).filter(t=>!(_cw666&&_cw666.row===t))}].filter(g=>g.teams.length||g.coppa).map(({label,color,teams,coppa})=>(
                 <div key={label} style={{marginBottom:8}}>
                   <div style={{fontSize:FS.caption,fontWeight:700,color,marginBottom:3}}>{label}</div>
@@ -6766,12 +6766,12 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell}){
             (promoTeams.length>0||_cw666)&&(
               <>
                 {_cw666&&<div data-coppa666="1" style={{marginBottom:8}}>{/* [giro 666 PO-858] la coppa della serie B vale la Coppa Europa */}
-                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>🌍 Qualificazioni Europee</div>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>🌍 Qualificazioni Europee</div>
                   <div style={{fontSize:FS.caption,fontWeight:700,color:"#f97316",marginBottom:3}}>🟠 Europa Cup</div>
                   <RigaCoppa666 c={_cw666} color="#f97316"/>
                 </div>}
                 {promoTeams.length>0&&<>
-                <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>🔀 Movimenti di lega</div>
+                <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>🔀 Movimenti di lega</div>
                 <div style={{marginBottom:6}}>
                   <div style={{fontSize:FS.small,fontWeight:700,color:"#16a34a",marginBottom:4}}>⬆️ {_promoDestLg99?`Promosse in ${_promoDestLg99}`:"Promosse alla lega superiore"}</div>
                   {promoTeams.map((t,i)=>(
@@ -6890,7 +6890,7 @@ function ClubPresentationScreen({club,contractType,playerName,onContinue}){
     <div style={{width:"100%"}}>
       {/* Club hero banner */}
       <div style={{width:"100%",background:`linear-gradient(135deg,${col}28,${col}0a)`,border:`1px solid ${col}55`,borderRadius:RAD.lg,padding:"18px 16px",textAlign:"center",marginBottom:12}}>
-        <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:8}}>🎉 Ufficiale</div>
+        <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:8,fontWeight:_W1380}}>🎉 Ufficiale</div>
         <TeamBadge team={club} size={64}/>
         <h1 style={{fontSize:FS.title,fontWeight:900,margin:"10px 0 2px",color:TH.text}}>{club?.n||club?.name}</h1>
         <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:6}}>{club?.lg||club?.nat||"Professionismo"}</div>
@@ -6898,7 +6898,7 @@ function ClubPresentationScreen({club,contractType,playerName,onContinue}){
       </div>
       {/* Headline */}
       <Card bg={TH.bgGreen} border="#bbf7d0" style={{marginBottom:10,padding:"10px 14px"}}>
-        <div style={{fontSize:FS.caption,color:TH.success,textTransform:"uppercase",letterSpacing:1.5,marginBottom:4}}>📰 Manchette</div>
+        <div style={{fontSize:FS.caption,color:TH.success,textTransform:"uppercase",letterSpacing:1.5,marginBottom:4,fontWeight:_W1380}}>📰 Manchette</div>
         <div style={{fontSize:FS.body,fontWeight:700,color:TH.text,lineHeight:1.4}}>{headline}</div>
       </Card>
       {/* Stadium + prestige */}
@@ -6914,7 +6914,7 @@ function ClubPresentationScreen({club,contractType,playerName,onContinue}){
       </div>
       {/* Coach quote */}
       <Card style={{marginBottom:10,padding:"12px 14px"}}>
-        <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>💬 Il mister dice</div>
+        <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>💬 Il mister dice</div>
         <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.6,fontStyle:"italic"}}>"{COACH_QUOTES[qIdx]}"</div>
       </Card>
       {/* Atmosphere */}
