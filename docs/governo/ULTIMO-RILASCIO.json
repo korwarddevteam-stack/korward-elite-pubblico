@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.614",
-  "precedente": "7.999.613",
-  "quando": "2026-12-22T23:17:10Z",
+  "versione": "7.999.615",
+  "precedente": "7.999.614",
+  "quando": "2026-12-22T23:20:39Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "trenino del giro sul ramo",
-  "nota": "etichette di sezione con un solo stile (giro 1380)",
+  "nota": "scene coi corpi: velo dal primo fotogramma (giro 1343)",
   "data": "2026-12-21T12:10:00Z"
 }
