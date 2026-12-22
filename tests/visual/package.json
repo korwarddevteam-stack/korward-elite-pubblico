@@ -1396,6 +1396,7 @@
     "dita-sf5": "node dita-sf5.mjs",
     "pavimento-sf7": "node pavimento-sf7.mjs",
     "palleggio-sf8": "node palleggio-sf8.mjs",
+    "contesti-1228": "(CPM_NO_M1228=1 node contesti-mf.mjs; test $? -ne 0)",
     "tunnel-1226": "CPM_GUARDIANO=1 CPM_NO_M1226=1 node misura-304.mjs | grep 'non giudicato'",
     "gesto-1224": "node gesti-sguardi-992.mjs && CPM_SOLO=ufficio CPM_ROSSO1224=1 node gesti-sguardi-992.mjs | grep 'UFFICIO GESTO' | grep '❌'"
   },
