@@ -9465,8 +9465,19 @@ const getThisWeekMatchday=()=>{
         /* [24/09 POC — commento PO «standardizza e uniforma la schermata e fai in modo che il player possa vedere il club offerente
            in che posizione sta, qual e' la situazione del club prima di accettare o rifiutare»] Modal del kit + SCHEDA DEL CLUB dai
            dati veri del gioco: posizione, punti e partite nella sua lega (classifica del mondo, override-aware), prestigio. */
-        <Modal open dismissable={false} width={420}>
-          <div data-cpm="offerta23">
+        (()=>{const _on1247=!(typeof window!=='undefined'&&window.__CPM_NO_G1247);/* [giro 1247 · PO-1474] censimento 1246: a 412 px le scelte (Rifiuta/Accetta/Ci penso) stavano SOTTO la piega (contenuto 1,2-1,6 volte lo schermo, 3-4 tasti fuori): ora stanno nel piede fisso della finestra, sempre a vista. Rosso __CPM_NO_G1247 = in fondo al contenuto come prima */
+        const _az1247=(<div data-cpm="offerta1247-azioni" style={{flex:1,minWidth:0}}>
+            <div style={{display:"flex",gap:8}}>
+              <Btn onClick={declineTransferOffer} v="secondary" size="lg" fw>{(transferOffer.salto323&&_g910()&&!((player.salto323&&player.salto323.coda)||[]).length)?"Resto in Primavera fino a giugno":"Rifiuta"}</Btn>{/* [giro 910 · PO-625] */}
+              <Btn onClick={acceptTransfer} v="primary" size="lg" fw>Accetta</Btn>
+            </div>
+            {_g201()&&!transferOffer.isRenewal&&(()=>{const _sc=transferOffer._scad201||_scad201(player.week||1);return(
+              <Btn data-cpm="offerta201-dopo" v="ghost" fw style={{marginTop:8}} onClick={()=>{const o=transferOffer;setTransferOffer(null);
+                setPlayer(p=>({...p,offerta201:{o:{...o,_scad201:_sc},s:p.season||1,scad:_sc},log:[`📩 Offerta di ${o.club?.n||"un club"} in sospeso: la trovi nella scheda Agente fino alla settimana ${_sc}.`,...(p.log||[])].slice(0,60)}));
+                notify(`📩 L'offerta resta nella scheda Agente fino alla settimana ${_sc}.`,TH.primary);}}>⏳ Ci penso · resta in Agente fino alla sett. {_sc}</Btn>);})()}{/* [giro 201 · PO-428] */}
+          </div>);
+        return(<Modal open dismissable={false} width={420} footer={_on1247?_az1247:undefined} pannelloCpm={_on1247?"offerta23":undefined}>
+          <div data-cpm={_on1247?"offerta23-corpo":"offerta23"}>
             {transferOffer.taglio913&&(<div data-cpm="taglio913" style={{fontSize:FS.caption,color:TH.txAmber,background:TH.bgAmber,border:"1px solid "+TH.bdAmber,borderRadius:RAD.md,padding:"6px 10px",marginBottom:8,lineHeight:1.45}}>⏸ Rientri dopo un anno fermo: stipendio −{Math.round((1-transferOffer.taglio913.stip)*100)}% e club di un gradino più in basso.</div>)}{/* [giro 913] il taglio dichiarato */}
             {player.dreamClub&&(transferOffer.club.id===player.dreamClub.id||transferOffer.club.n===player.dreamClub.n)&&(
               <div style={{background:"linear-gradient(135deg,#f59e0b,#d97706)",borderRadius:RAD.md,padding:"7px 12px",marginBottom:10,textAlign:"center"}}>
@@ -9569,16 +9580,9 @@ const getThisWeekMatchday=()=>{
               </div>
             )}
             {transferOffer._counter===true&&<div style={{fontSize:FS.small,color:TH.txGreen,fontWeight:700,marginBottom:8,textAlign:"center"}}>✅ Controproposta accettata dal club! Stipendio e durata aggiornati.</div>}{transferOffer._counter==="rejected"&&<div style={{fontSize:FS.small,color:TH.txRed,fontWeight:700,marginBottom:8,textAlign:"center"}}>❌ Il club non rilancia: restano i termini originali.</div>}
-            <div style={{display:"flex",gap:8}}>
-              <Btn onClick={declineTransferOffer} v="secondary" size="lg" fw>{(transferOffer.salto323&&_g910()&&!((player.salto323&&player.salto323.coda)||[]).length)?"Resto in Primavera fino a giugno":"Rifiuta"}</Btn>{/* [giro 910 · PO-625] */}
-              <Btn onClick={acceptTransfer} v="primary" size="lg" fw>Accetta</Btn>
-            </div>
-            {_g201()&&!transferOffer.isRenewal&&(()=>{const _sc=transferOffer._scad201||_scad201(player.week||1);return(
-              <Btn data-cpm="offerta201-dopo" v="ghost" fw style={{marginTop:8}} onClick={()=>{const o=transferOffer;setTransferOffer(null);
-                setPlayer(p=>({...p,offerta201:{o:{...o,_scad201:_sc},s:p.season||1,scad:_sc},log:[`📩 Offerta di ${o.club?.n||"un club"} in sospeso: la trovi nella scheda Agente fino alla settimana ${_sc}.`,...(p.log||[])].slice(0,60)}));
-                notify(`📩 L'offerta resta nella scheda Agente fino alla settimana ${_sc}.`,TH.primary);}}>⏳ Ci penso · resta in Agente fino alla sett. {_sc}</Btn>);})()}{/* [giro 201 · PO-428] */}
+            {!_on1247&&_az1247}
           </div>
-        </Modal>
+        </Modal>);})()
       )}
 
       {/* [7.338.0] LA SCENA DEL NO: chi reagisce quando resti (curva · presidente · mister · compagno · stampa) */}
