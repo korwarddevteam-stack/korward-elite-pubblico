@@ -23,7 +23,7 @@ const REGOLE = [
   { k: 'nuovo', re: /ti porta in giro per la città|Trovi casa vicino al centro sportivo|Inizi a studiare la lingua locale|l'unico senza «l'orologio della squadra»|non c'erano ancora le tue/ },
   { k: 'primi', re: /per la prima volta nello stadio grande|al primo anno parla il campo/ },
   { k: 'primaNaz', re: /per la prima volta in una lista ufficiale della nazionale/ },
-  { k: 'veterano', re: /la tradizione l'hai portata tu|ti chiede i segreti del mestiere|trattieni il ragazzo/ },
+  { k: 'veterano', re: /la tradizione l'hai portata tu|ti chiede i segreti del mestiere|trattieni il ragazzo|Un ragazzo della Primavera si ferma dopo l'allenamento/ /* [giro 1363] vita_30_giovane (cond. eta' >= 30): il veterano che spiega il suo rito a un ragazzo */ },
 ];
 const GIUDICE = {
   giovane: (s) => s.age <= 27,
