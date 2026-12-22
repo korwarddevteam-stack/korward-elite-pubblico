@@ -3264,7 +3264,7 @@ function hlBallSpot(sit,hx,hy){
   if(_ORIG26&&_ORIG26.active&&sit&&_ORIG26.sit===sit&&!(typeof window!=='undefined'&&window.__CPM_NO_ORIG26))return {at:_ORIG26.at,x:_ORIG26.x,y:_ORIG26.y,orig:1};
   const at=(sit&&sit.ballAt)||((sit&&sit.offBall)?"mate":"hero");
   const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-  if(at==="corner"){const _sd=hy<50?1:-1;return {at,x:97,y:_sd>0?2.5:97.5};}
+  if(at==="corner"){const _far1271=!!(sit&&sit.tactic&&sit.tactic.far&&!(typeof window!=='undefined'&&window.__CPM_NO_G1271));const _sd=((hy<50)!==_far1271)?1:-1;/* [giro 1271] tactic.far: la bandierina sta dal lato opposto all'eroe */return {at,x:97,y:_sd>0?2.5:97.5};}
   if(at==="throw"){const _sd=hy<50?1:-1;return {at,x:cl(hx-6,6,94),y:_sd>0?1.5:98.5};}
   if(at==="gk")return {at,x:7,y:50};
   /* il cross parte dalla fascia sullo STESSO lato dell'eroe ma PIÙ ARRETRATO e PIÙ LARGO: metterlo sulla fascia
@@ -3533,7 +3533,7 @@ function deriveHL(sit,act){
      difensiva finiva senza intervento. In una scena difensiva con un gesto di intervento a terra la parola «cross» descrive il
      pallone dell'avversario, non il gesto dell'eroe: la cascata prosegue e arriva a `tackle` (sitType def). Censimento delle 30
      scene difensive: era l'unica azione colpita. Rosso __CPM_NO_G845. */
-  else if(act&&/testa|incornata|stacco/.test(lbl))type=(ballState==="aerial")?"header":"shot";// CINE-COH: colpo di testa SOLO su palla aerea; altrimenti conclusione a terra
+  else if(act&&(/testa|incornata|stacco/.test(lbl)||(st==="fisico"&&/taglio sul (primo |secondo )?palo/.test(lbl)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1271))))type=(ballState==="aerial")?"header":"shot";/* [giro 1271 PO-1498] «✈️ Taglio sul secondo palo» (gi80, l'unica azione ✈️ senza «testa/stacco» nel nome) diventava shot_power EDGE_SHOT: passaggio corto e tiro da 20 u sul corner. Su palla aerea e' un colpo di testa sul secondo palo */// CINE-COH: colpo di testa SOLO su palla aerea; altrimenti conclusione a terra
   else if(st==="tiro")type="shot";
   else if(st==="passaggio")type="pass";
   else if(st==="dribbling")type="dribble";
