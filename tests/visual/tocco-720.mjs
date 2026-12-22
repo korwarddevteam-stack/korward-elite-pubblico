@@ -39,7 +39,7 @@ async function prova(tipo, rosso, rossoB) {
     await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); await sleep(1500);
     try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
     await page.evaluate(() => window.__CPM_CAREER.playMatch());
-    for (let k = 0; k < 40; k++) { if ((await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null)) === 'formations') break; await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => b.offsetParent !== null && /Vedi le formazioni|Diplomatico|Siamo pronti|Continua/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(250); }
+    for (let k = 0; k < 40; k++) { if ((await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null)) === 'formations') break; await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => b.offsetParent !== null && /Vedi le formazioni|Gioca la partita|Diplomatico|Siamo pronti|Continua/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(250); }
     const tF = await page.evaluate(() => performance.now()); out.formazioni = (await page.evaluate(() => window.__CPM_PHASE())) === 'formations';
     if (tipo === 'PREP') {
       const t0 = Date.now(); while (Date.now() - t0 < 45000) { await sleep(300); const T = await page.evaluate(() => window.__G720); if (T.pc != null && T.c74 != null) break; }

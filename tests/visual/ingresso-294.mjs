@@ -40,7 +40,7 @@ async function apri(o) {
   await page.evaluate(() => window.__CPM_CAREER.playMatch());
   return { page, errs };
 }
-const premi = (page, re, no) => page.evaluate(([a, n]) => { const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null); const x = bs.find(b => new RegExp(a, 'i').test(b.textContent || '') && !(n && new RegExp(n, 'i').test(b.textContent || ''))); if (x) { x.click(); return true; } return false; }, [re, no || '']);
+const premi = (page, re, no) => page.evaluate(([a, n]) => { const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null); const g = bs.find(b => b.dataset && b.dataset.cpm === 'gioca-336' && /Vedi le formazioni/.test(a)); const x = g || bs.find(b => new RegExp(a, 'i').test(b.textContent || '') && !(n && new RegExp(n, 'i').test(b.textContent || ''))); if (x) { x.click(); return true; } return false; }, [re, no || '']);
 async function fino(page, fase, re, no, giri = 60) { for (let k = 0; k < giri; k++) { if ((await ph(page)) === fase) return true; await premi(page, re, no); await sleep(700); } return (await ph(page)) === fase; }
 /* [giro 694] l'icona dice «muto» con l'emoji (barre vecchie) o con aria-pressed (barra 475, disegno svg) */
 const dice = v => !v ? null : (v.txt === '🔇' || v.pressed === 'true') ? 'muto' : (v.txt === '🔊' || v.pressed === 'false') ? 'acceso' : null;
