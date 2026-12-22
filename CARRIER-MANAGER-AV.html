@@ -72515,12 +72515,20 @@ if(typeof window!=='undefined'){window.__CPM_MIGRATE=migratePlayer;}
    (3) stanceShift — rileva la TRANSIZIONE verso uno stato FORTE rispetto a stanceSeen (baseline), priorità
        pres>mister>curva, cid-gated (reset a cambio club) → l'evento «cambio di clima» una-tantum. */
 const DRIVER_MORALE={rivincita:-1,conferma:2,orgoglio:1,storia:2,futuro:-1,vetrina:1,fame:-2,riscatto:-1,costanza:0};
+/* [giro 1391 · PO-1618, coordinatore 22/12 «testi contro fatti: dialoghi con agente, mister e presidente»] seasonObjectives e' un
+   ELENCO (generateSeasonObjectives: gol · «Finisci nei primi N» · terzo obiettivo), mai un oggetto con .position: il presidente
+   delle voci di club e del cambio di clima confrontava la classifica con un obiettivo «da 9°» che non esisteva. Misurato in carriera
+   vera: club da primi 3, eroe 5°, «In tribuna sorride: 5° con un obiettivo da 9°». Ora l'obiettivo e' quello dichiarato (type
+   standing). Rosso __CPM_NO_G1391 = la meta' classifica di prima. */
+function objPos1391(p,n){try{const so=p&&p.seasonObjectives;
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1391)){const t=Array.isArray(so)?((so.find(o=>o&&o.type==="standing")||{}).target):(so&&so.position);if(t>0)return t;}
+  return (so&&so.position)||Math.ceil((n||18)/2);}catch(_e){return Math.ceil((n||18)/2);}}
 function deriveStances(p){try{
   if(!p||(p.proStatus||"u18")!=="pro"||!p.club)return null;
   const cid=p.club.id||p.club.n;
   const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0));
   const my=st.findIndex(r=>r&&r.id===cid);const pos=my>=0?my+1:null;
-  const objPos=(p.seasonObjectives&&p.seasonObjectives.position)||Math.ceil((st.length||18)/2);
+  const objPos=objPos1391(p,st.length);
   let pres=null;if(pos!=null&&(p.week||1)>=6){const d=objPos-pos;pres=d>=3?"contento":d<=-4?"freddo":"neutro";}
   const tr=p.coachTrust||70;const mister=tr>=85?"esempio":tr<50?"freddo":"neutro";
   let curva=null;
@@ -75845,7 +75853,7 @@ const getThisWeekMatchday=()=>{
     const sn=p.season||1,wk=p.week||1;const out=[];
     const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0));
     const my=st.findIndex(r=>r&&r.id===(p.club&&p.club.id));const pos=my>=0?my+1:null;
-    const objPos=(p.seasonObjectives&&p.seasonObjectives.position)||Math.ceil((st.length||18)/2);
+    const objPos=objPos1391(p,st.length);/* [giro 1391] l'obiettivo dichiarato, non la meta' classifica */
     if(pos!=null&&wk>=6){const d=objPos-pos;
       out.push(d>=3?{who:"Il presidente",e:"🤝",t:`In tribuna sorride: ${pos}° con un obiettivo da ${objPos}°. «Questo gruppo mi rende orgoglioso».`}
         :d<=-4?{who:"Il presidente",e:"🥶",t:`Zero dichiarazioni da settimane: il ${pos}° posto con un obiettivo da ${objPos}° è un silenzio che pesa.`}

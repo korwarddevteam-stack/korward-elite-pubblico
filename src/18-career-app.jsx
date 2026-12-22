@@ -3264,7 +3264,7 @@ const getThisWeekMatchday=()=>{
     const sn=p.season||1,wk=p.week||1;const out=[];
     const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0));
     const my=st.findIndex(r=>r&&r.id===(p.club&&p.club.id));const pos=my>=0?my+1:null;
-    const objPos=(p.seasonObjectives&&p.seasonObjectives.position)||Math.ceil((st.length||18)/2);
+    const objPos=objPos1391(p,st.length);/* [giro 1391] l'obiettivo dichiarato, non la meta' classifica */
     if(pos!=null&&wk>=6){const d=objPos-pos;
       out.push(d>=3?{who:"Il presidente",e:"🤝",t:`In tribuna sorride: ${pos}° con un obiettivo da ${objPos}°. «Questo gruppo mi rende orgoglioso».`}
         :d<=-4?{who:"Il presidente",e:"🥶",t:`Zero dichiarazioni da settimane: il ${pos}° posto con un obiettivo da ${objPos}° è un silenzio che pesa.`}

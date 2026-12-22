@@ -1416,6 +1416,7 @@
     "domande-1352": "node domande-1352.mjs && (CPM_NO_G1352=1 node domande-1352.mjs; test $? -eq 1)",
     "carriera-1353": "node carriera-1353.mjs && (CPM_NO_G1353=1 node carriera-1353.mjs; test $? -eq 1)",
     "fine-stagione-1354": "node fine-stagione-1354.mjs",
+    "voci-1391": "node voci-1391.mjs",
     "cronaca-1390": "node cronaca-1390.mjs"
   },
   "dependencies": {
