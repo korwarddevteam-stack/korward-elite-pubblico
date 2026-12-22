@@ -1117,6 +1117,7 @@
     "stati-1260": "node stati-1260.mjs && CPM_ROSSO=1 node stati-1260.mjs",
     "stagione-1290": "node stagione-1290.mjs && CPM_ROSSO=1 node stagione-1290.mjs",
     "nazionale-1291": "node nazionale-1291.mjs && CPM_ROSSO=1 node nazionale-1291.mjs",
+    "spogliatoio-1292": "node spogliatoio-1292.mjs && CPM_ROSSO=1 node spogliatoio-1292.mjs",
     "offerta-1247": "node offerta-1247.mjs && node offerta-1247.mjs --rosso",
     "mister-1248": "node mister-1248.mjs && node mister-1248.mjs --rosso",
     "avviso-1249": "node avviso-1249.mjs && node avviso-1249.mjs --rosso",
