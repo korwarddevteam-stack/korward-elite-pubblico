@@ -66291,7 +66291,7 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
     cam.position.set(SEDC[0],SEDC[1],SEDC[2]);const guarda=new T.Vector3(0,SEDC[6],-0.6);cam.lookAt(guarda);
     /* ── il mister ── */
     let corpo=null,mx=null,baseSed=null;const base869={},_hp869=new T.Vector3();
-    const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'):Promise.resolve(null);
+    const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?(window.__CPM_NO_G1202B?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'):loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null)):Promise.resolve(null);/* [giro 1202b · scene-sito-1202] modello mancante: niente promessa non gestita nel registro errori, la scena resta senza corpo (rosso __CPM_NO_G1202B) */
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!pkg||!alive)return;
       try{const chiave=String(coachName||'mister');const sf=(typeof staff553==='function')?staff553(chiave,null):null;const m=sf&&sf.casaM;
         const alt=(m&&m.h)||1.78;const av=corpoCG23(pkg,{shirt:'#232a35',shorts:'#171b22',socks:'#12141a',altezza:alt});if(!av)return;
@@ -68152,7 +68152,7 @@ function BordoCampoStage876({club=null,coachName="mister"}){
     const guarda=new T.Vector3(0.55,1.2,0);cam.position.set(1.6,1.6,4.9);cam.lookAt(guarda);
     /* ── il mister ── */
     let corpo=null,mx=null;const base={},_hp=new T.Vector3();
-    const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'):Promise.resolve(null);
+    const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?(window.__CPM_NO_G1202B?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'):loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null)):Promise.resolve(null);/* [giro 1202b · scene-sito-1202] modello mancante: niente promessa non gestita nel registro errori, la scena resta senza corpo (rosso __CPM_NO_G1202B) */
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!pkg||!alive)return;
       try{const chiave=String(coachName||'mister');const sf=(typeof staff553==='function')?staff553(chiave,null):null;const m=sf&&sf.casaM;
         const alt=(m&&m.h)||1.78;const av=corpoCG23(pkg,{shirt:homeHex,shorts:homeHex,socks:homeHex,altezza:alt});if(!av)return;
