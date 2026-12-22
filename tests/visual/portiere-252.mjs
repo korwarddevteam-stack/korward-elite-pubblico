@@ -3,7 +3,11 @@
    43 — punizione 4/11, cross 2/3, testa 1/7, volee 1/12). Criterio IDENTICO al banco (funzione analizzaPortiere copiata da
    banco-highlight-248.mjs, che a sua volta e' quello di gk-miss-229): tempo di SCENA, testimone __CPM_GK229, bruciapelo < 0,20 s non
    giudicato. GLB acceso, pagina nuova per scena. Uso: node portiere-252.mjs [--verbose]  (CPM_SOLO=verde|rosso)
-   Verde: nessun portiere «tardi» o «verso opposto» nel braccio verde; rosso __CPM_NO_GK252: almeno 1 difetto (intermittente).                       */
+   Verde: nessun portiere «tardi» o «verso opposto» nel braccio verde; rosso __CPM_NO_GK252: almeno 1 difetto (intermittente).
+   [giro 1238 PO-1465] Il rosso era CIECO: 0 KO su tutte le scene (3 partenze, semi 1-4, anche con __CPM_NO_G223/295/265/410): le
+   correzioni successive al giro 22 coprono il difetto vecchio. Il rosso ora lo PROVOCA (__CPM_PROV1238: tuffo specchiato), e il
+   guardiano prova di vedere il «verso». Il verde non cambia. Dichiarato: su gi67 (gol, portiere sulla linea) il verde misura un
+   «verso» marginale (deriva di 0,32 u dalla parte sbagliata, soglia 0,3), oggi sotto la soglia del piano (dz <= 0,6) o sopra a seconda della corsa.                       */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { pagina252, scena252, kDi } from './lib/scena-252.mjs';
 const S = { GK_TARDI: 0.05, GK_REAZ: 0.20, GK_PORTATA: 4.5 };
@@ -41,7 +45,7 @@ const ris = {};
 for (const br of bracci) { ris[br] = [];
   for (const [gi, out, kind, sz0, lin0] of CASI.filter(c => !process.env.CPM_GI || process.env.CPM_GI.split(',').map(Number).includes(c[0])).filter(c => !process.env.CPM_SOLO_ANGOLATI || c[3])) {
     const szC = sz0 || SZ;
-    const fl271 = Object.assign(br === 'rosso' ? { __CPM_NO_GK252: 1, __CPM_NO_PARATA258: 1 } : {}, Object.fromEntries((process.env.CPM_FLAG252 || '').split(',').filter(Boolean).map(f => [f, 1]))/* [giro 271] esplorazione: interruttori in piu' per ENTRAMBI i bracci (mai usato dal guardiano) */, SEME ? { __SEME252: SEME * 7919 + CASI.findIndex(c => c[0] === gi && c[1] === out && c[2] === kind) } : {});/* [giro 40 PO-258] l'arco della parata ora finisce sul piano del portiere: z finale = z al piano, e col solo NO_GK252 il difetto non si riproduce piu' (misurato: rosso 0/8; con entrambi gi15 KO come sulla base) */
+    const fl271 = Object.assign(br === 'rosso' ? { __CPM_NO_GK252: 1, __CPM_NO_PARATA258: 1, __CPM_PROV1238: 1 } : {}, Object.fromEntries((process.env.CPM_FLAG252 || '').split(',').filter(Boolean).map(f => [f, 1]))/* [giro 271] esplorazione: interruttori in piu' per ENTRAMBI i bracci (mai usato dal guardiano) */, SEME ? { __SEME252: SEME * 7919 + CASI.findIndex(c => c[0] === gi && c[1] === out && c[2] === kind) } : {});/* [giro 40 PO-258] l'arco della parata ora finisce sul piano del portiere: z finale = z al piano, e col solo NO_GK252 il difetto non si riproduce piu' (misurato: rosso 0/8; con entrambi gi15 KO come sulla base) */
     /* [giro 271] av = scena nella partita col portiere AVANZATO. La precondizione si legge DOVE NASCE: la x del portiere all'armo del
        suo gesto (__CPM_GKACT.d148.gx, mondo). Letta prima della scena da __CPM_MP non basta: la partita scorre mentre la pagina carica
        e il portiere puo' essersi mosso (misurato: 1 pagina su 22 con x 93 al posto di 91). Se all'armo non e' davanti (gx > GX_AVANTI)

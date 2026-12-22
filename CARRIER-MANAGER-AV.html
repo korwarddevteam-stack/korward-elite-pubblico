@@ -31783,6 +31783,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           {const B=sr.current._b1232;if(B){if(B.k!==sr.current._actSitKey403||!/^hl_result$/.test(P.matchPhase||''))sr.current._b1232=null;
             else if(B.fatto<1){const f=clamp((ball.position.x-B.x0)/B.D,0,1);if(f>B.fatto){ball.position.z+=B.dz*(f-B.fatto);B.fatto=f;}}}}
           if(oppActType==="gk_dive"){// item 1 (5.49.0): tuffo CREDIBILE — estensione COMPLETA verso la palla, mani avanti, FACING FISSO, niente recoil/molla
+            /* [giro 1238 PO-1465] PROVOCAZIONE solo sonda (__CPM_PROV1238, sotto cpmtest): il tuffo specchiato dall'altra parte, il difetto dei
+               codici 111/112 che il braccio rosso di portiere-252 non riesce piu' a far nascere (le correzioni successive lo coprono). */
+            if(typeof window!=='undefined'&&window.__CPM_PROV1238&&(_CPM_TEST||_SIT_TEST)&&oppMesh===awayGkMesh&&oppMesh._p1238!==(sr.current._dive603||0)){oppMesh._p1238=(sr.current._dive603||0);
+              const _pz38=(oppMesh._divePz!=null?oppMesh._divePz:oppMesh.position.z),_tz38=(oppMesh._diveToZ!=null?oppMesh._diveToZ:_pz38+oppDiveDir*5);oppMesh._diveToZ=2*_pz38-_tz38;oppDiveDir*=-1;}
             if(oppMesh._diveYaw!=null)oppMesh.rotation.y=oppMesh._diveYaw;
             const _dpz=(oppMesh._divePz||0),_dtz=(oppMesh._diveToZ!=null?oppMesh._diveToZ:_dpz+oppDiveDir*5);
             /* [giro 719 PO-949, solo sonde: window.__CPM_REC719] TESTIMONE DEL LATO DEL TUFFO. Per ogni tuffo eseguito (identita' = _dive603,
