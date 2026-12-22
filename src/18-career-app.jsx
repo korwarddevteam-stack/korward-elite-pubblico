@@ -2346,6 +2346,16 @@ const getThisWeekMatchday=()=>{
      Gli impulsi di routine si scelgono da soli con un'estrazione seedata (§3 del progetto: hashStr, mai Math.random) fra le
      scelte che il conto permette, e il riepilogo finale li elenca. Rosso __CPM_NO_SALTA153 = tasto assente. */
   const[salta163,setSalta163]=useState(null);/* null | {fase:"conferma"} | {fase:"corsa",...} */
+  /* [giro 1265 · PO-1492] «QUESTA SETTIMANA» NON E' PIU' UNA FINESTRA. Il censimento del giro 1246 l'ha contata ~14 volte a stagione:
+     un racconto da leggere col solo «Capito», che copriva la Home e chiedeva un tocco in piu' prima di andare avanti. Ora la settimana
+     senza scelte (evento, riabilitazione, rivale) passa in un riquadro piccolo in cima alla Home, una riga sola che si apre al tocco e si
+     chiude con la ×; vive quanto la sua settimana. Le settimane CON scelte restano finestre. Quali eventi fermano «Vai al prossimo
+     momento» non cambia: durante la corsa la settimana senza scelte si chiudeva gia' da sola, e qui non passa nel riquadro.
+     Rosso __CPM_NO_G1265 = la finestra di prima. */
+  const[sett1265,setSett1265]=useState(null);const[ap1265,setAp1265]=useState(false);
+  useEffect(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1265)return;if(!weekLiveModal||(weekLiveModal.choices||[]).length)return;
+    if(!(salta163&&salta163.fase==="corsa")){setSett1265({...weekLiveModal,w:player.week||1,s:player.season||1});setAp1265(false);}
+    setWeekLiveModal(null);},[weekLiveModal]);// eslint-disable-line
   /* [giro 1006 · PO-1160, scelta di Antonio sulla scheda 15/12 20:01 UTC «Toglila del tutto»] NIENTE FINESTRA PRE-PARTITA. Il prompt resta lo
      stato che porta la partita della settimana (decisione del mister, «Vai al prossimo momento», scorciatoie), ma non si disegna piu':
      appena la decisione del mister c'e', si fa da soli quello che faceva il tasto giusto della finestra.
@@ -2710,6 +2720,7 @@ const getThisWeekMatchday=()=>{
   //   handler veri del gioco. Registrato a ogni render → closure sempre fresche.
   useEffect(()=>{if(_CPM_TEST&&typeof window!=='undefined'){
     window.__CPM_CAREER={
+      settimana1265:(mister)=>{try{const ev=VITA_EVENTS[1]||VITA_EVENTS[0];const ef=ev.ef||{};const tx=typeof ev.txt==="function"?ev.txt(player):ev.txt;setWeekLiveModal({event:{...ev,txt:tx},changes:{morale:ef.morale||2,form:ef.form||0,fatigue:ef.fatigue||-3},coachMsg:mister?(pickCoachWeekMsg(player)||"Bene così, continua a lavorare."):null});return ev.id;}catch(e){return "error:"+(e&&e.message);}},/* [giro 1265] settimana senza scelte, per il guardiano */
       vita395:(id)=>{try{const ev=VITA_EVENTS.find(e=>e.id===id);if(!ev)return "error:no";const ef=ev.ef||{};const tx=typeof ev.txt==="function"?ev.txt(player):ev.txt;setWeekLiveModal({event:{...ev,txt:tx},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:null});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro PO-395/436] mostra una voce vita nel modale vero (foto a 412 px) */
       nego1008:()=>{try{openNegoModal();return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 1008] apre la trattativa vera del rinnovo (guardiano presidente-1008) */
       worldTouch709:(q)=>{try{return worldTouch(q||player);}catch(e){return "error:"+(e&&e.message);}},/* [giro 709 PO-918] il «mondo fuori» VERO su un eroe qualsiasi (guardiano chiamanti-709) */
@@ -8708,6 +8719,34 @@ const getThisWeekMatchday=()=>{
     </button>);};
   /* [giro 335 · PO-615] «Sei svincolato» + «Da decidere» come un pezzo solo: col verde sta SOPRA il tasto principale, col rosso
      __CPM_NO_G335 dove l'aveva messo il giro 198/199 (sotto il tasto). _cimaN335 = c'e' qualcosa sopra il tasto. */
+  /* [giro 1265 · PO-1492] il riquadro della settimana: una riga (icona · racconto · freccia · ×), alta come un tasto, sopra «Da decidere».
+     Aperto mostra il racconto intero, le variazioni e la riga del mister. Misurato col guardiano settimana-1265 (360 px testo 130%). */
+  const _box1265=()=>{const m=sett1265;if(!m||tab!=="dashboard"||(typeof window!=='undefined'&&window.__CPM_NO_G1265))return null;
+    if(m.s!==(player.season||1)||m.w!==(player.week||1))return null;
+    const ap=ap1265,_t0=String((m.event&&m.event.txt)||"").trim(),_e0=(_t0.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*/u)||[])[1];/* il racconto che apre con un'icona: l'icona va nella sua casella, non due volte */
+    const txt=_e0?_t0.slice(_e0.length).trim():_t0,ic=m.isRehab?"🏥":m.isRivalEvent?"🆚":(_e0||(m.event&&m.event.e)||"📋");
+    const vv=[["morale","Morale",1],["form","Forma",1],["fatigue","Fatica",-1]].map(([k,lb,sg])=>{const v=(m.changes||{})[k];if(!v)return null;return{k,lb,v,buono:v*sg>0};}).filter(Boolean);
+    return(<section data-cpm="settimana1265" data-aperta={ap?1:0} aria-label={m.isRehab?"Riabilitazione della settimana":"Questa settimana"} style={{marginBottom:SP.xs,borderRadius:RAD.lg,background:TH.surface,boxShadow:`inset 0 0 0 1px ${TH.cardBorder}`,overflow:"hidden"}}>{/* misurato: la Home scende di 45 px schermo (36 px di riga + 4 di margine, sotto lo zoom 1,12 della pagina): «Vivi la settimana» resta sopra la piega a 360 px col testo al 130% e quattro scelte in sospeso. Il bordo e' un'ombra interna: non aggiunge altezza */}
+      <div style={{display:"flex",alignItems:"center",minHeight:36}}>
+        <button type="button" data-cpm="settimana1265-apri" aria-expanded={ap} onClick={()=>setAp1265(a=>!a)} className="cpm-press cpm-focus"
+          style={{flex:"1 1 0",minWidth:0,minHeight:36,display:"flex",alignItems:ap?"flex-start":"center",gap:SP.sm,padding:ap?`${SP.sm}px 0 ${SP.xs}px ${SP.md}px`:`0 0 0 ${SP.md}px`,background:"none",border:0,textAlign:"left",color:TH.text,fontFamily:"inherit",cursor:"pointer"}}>
+          <span aria-hidden="true" style={{flexShrink:0,fontSize:FS.body,lineHeight:1.2}}>{ic}</span>
+          <span style={{flex:"1 1 0",minWidth:0,display:"flex",flexDirection:"column",gap:2}}>
+            <span style={{...fsTV(FS.caption,FW.bold),letterSpacing:"0.08em",textTransform:"uppercase",color:TH.muted,display:ap?"block":"none"}}>{m.isRehab?"Riabilitazione":"Settimana "+m.w}</span>
+            <span style={{fontSize:FS.small,lineHeight:ap?1.45:1.25,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:ap?"normal":"nowrap"}}>{txt}</span>
+          </span>
+          <span aria-hidden="true" style={{flexShrink:0,alignSelf:"center",display:"inline-block",color:TH.muted,fontSize:FS.small,transform:ap?"rotate(-90deg)":"rotate(90deg)"}}>›</span>
+        </button>
+        <button type="button" data-cpm="settimana1265-chiudi" aria-label="Chiudi" onClick={()=>{setSett1265(null);setAp1265(false);}} className="cpm-press cpm-focus"
+          style={{flexShrink:0,alignSelf:ap?"flex-start":"center",width:44,height:36,display:"flex",alignItems:"center",justifyContent:"center",background:"none",border:0,color:TH.muted,fontSize:FS.bodyLg,cursor:"pointer",fontFamily:"inherit"}}>×</button>
+      </div>
+      {ap&&(vv.length>0||m.isRehab||m.coachMsg)&&(
+        <div data-cpm="settimana1265-corpo" style={{display:"flex",flexDirection:"column",gap:SP.sm,padding:`0 ${SP.md}px ${SP.md}px`}}>
+          {m.isRehab&&<div style={{fontSize:FS.small,color:TH.txAmber}}>{m.injuryLabel} — ancora {m.injuryWeeks} settiman{m.injuryWeeks===1?"a":"e"} di stop</div>}
+          {vv.length>0&&<div style={{display:"flex",gap:SP.xs,flexWrap:"wrap"}}>{vv.map(x=><span key={x.k} className="cpm-num" style={{padding:"2px 10px",borderRadius:RAD.pill,background:x.buono?TH.bgGreen:(x.k==="fatigue"?TH.bgAmber:TH.bgRed),color:x.buono?TH.txGreen:(x.k==="fatigue"?TH.txAmber:TH.txRed),...fsTV(FS.caption,FW.bold)}}>{x.lb} {x.v>0?"+":""}{x.v}</span>)}</div>}
+          {m.coachMsg&&!m.isRehab&&<div style={{borderLeft:`3px solid ${TH.cardBorder}`,paddingLeft:SP.sm}}><div style={{...fsTV(FS.caption,FW.bold),color:TH.muted,textTransform:"uppercase",letterSpacing:"0.08em"}}>Il mister</div><div style={{fontSize:FS.small,color:TH.text,fontStyle:"italic"}}>«{m.coachMsg}»</div></div>}
+        </div>)}
+    </section>);};
   const _cima335=(<>
       {/* [giro 198 · PO-432 c] DA SVINCOLATO LA HOME LO DICE PER PRIMA COSA: lo stesso riquadro del giro 94 (rinnova · cerca una
           squadra), portato sopra il tasto del momento e la prossima partita del club, con la frase che spiega perche' non giochi. */}
@@ -8922,7 +8961,7 @@ const getThisWeekMatchday=()=>{
       })()}
 
       {/* == WeekLife modal == */}
-      {weekLiveModal&&!_att354()&&!_proc984&&(
+      {weekLiveModal&&!_att354()&&!_proc984&&!(!(typeof window!=='undefined'&&window.__CPM_NO_G1265)&&!(weekLiveModal.choices||[]).length)/* [giro 1265] la settimana senza scelte va nel riquadro della Home */&&(
         /* [23/09 POC — collaudo PO «impulsi non standard, uniforma con la grafica»] il pop-up della settimana usa il
            Modal del kit (scrim, pannello, raggio e ombra di tutte le altre finestre), non un velo e una Card fatti a
            mano; il compagno che parla e' la sua FIGURINA; le scelte sono Btn del kit, larghe come il pollice.
@@ -10128,6 +10167,7 @@ const getThisWeekMatchday=()=>{
       {tab==="dashboard"&&_g484()&&_pres484()}{/* [giro 484 · PO-711] la presentazione al club nuovo per prima: sopra «Da decidere» e il tasto principale */}
       {_card867()}{/* [giro 867 · PO-1003] la notte del mercato: sotto la presentazione, sopra il riquadro del mercato */}
       {tab==="dashboard"&&_g621()&&_merc621()}{/* [giro 621 · PO-795] il mercato aperto in primo piano: sotto le decisioni, sopra il tasto principale */}
+      {_box1265()}{/* [giro 1265 · PO-1492] la settimana senza scelte: una riga sopra «Da decidere» */}
       {_g335()&&_cima335}{/* [giro 335 · PO-615, decisione PO: le decisioni in sospeso in un'unica sezione in cima alla Home, sotto la testata e sopra i tasti] */}
       {/* [6.5.4 collaudo PO] CTA PRIMARIA STICKY in cima al dashboard — «vivi settimana / gioca / avanza» sempre
           visibile senza scorrere (prima era in fondo alla prima card, sotto stats/forma → serviva scorrere). */}
