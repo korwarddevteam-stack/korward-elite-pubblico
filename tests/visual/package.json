@@ -1115,6 +1115,7 @@
     "spogliatoio-1292": "node spogliatoio-1292.mjs && CPM_ROSSO=1 node spogliatoio-1292.mjs",
     "profilo-1293": "node profilo-1293.mjs && CPM_ROSSO=1 node profilo-1293.mjs",
     "rosa-1294": "node rosa-1294.mjs && CPM_ROSSO=1 node rosa-1294.mjs",
+    "crea-1295": "node crea-1295.mjs && CPM_ROSSO=1 node crea-1295.mjs",
     "offerta-1247": "node offerta-1247.mjs && node offerta-1247.mjs --rosso",
     "ferma-salto": "node ferma-salto.mjs",
     "salto-1013": "node salto-1013.mjs",

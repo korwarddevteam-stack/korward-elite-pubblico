@@ -929,7 +929,10 @@ function Altoparlante427({lato,pausa}){
   const sx=lato==="sinistra";
   return(<>
     <button data-cpm="audio-avvio427" aria-label={m?"Audio (muto)":"Audio"} title="Audio" onClick={()=>{try{AudioMgr.unlock();}catch(_e){}try{pausa&&pausa(true);}catch(_e){}setApri(true);}}
-      style={{position:"fixed",top:"calc(env(safe-area-inset-top, 0px) + 6px)",...(sx?{left:"calc(env(safe-area-inset-left, 0px) + 8px)"}:{right:"calc(env(safe-area-inset-right, 0px) + 8px)"}),zIndex:120,minWidth:44,minHeight:44,background:"none",border:"none",cursor:"pointer",fontSize:FS.body,color:"rgba(255,255,255,0.7)",lineHeight:1,fontFamily:"inherit"}}>{m?"🔇":"🔊"}</button>
+      style={{position:"fixed",top:"calc(env(safe-area-inset-top, 0px) + 6px)",...(sx?{left:"calc(env(safe-area-inset-left, 0px) + 8px)"}:{right:"calc(env(safe-area-inset-right, 0px) + 8px)"}),zIndex:120,minWidth:44,minHeight:44,background:"none",border:"none",cursor:"pointer",fontSize:FS.body,color:"rgba(255,255,255,0.7)",lineHeight:1,fontFamily:"inherit",
+        /* [giro 1295 · PO-1522] scorrendo la creazione l'altoparlante nudo finiva sopra il campo del nome e sopra «Aspetto calciatore»: ora e' un
+           tasto tondo con un fondo suo, che si legge come tasto galleggiante e non come testo sovrapposto. Rosso __CPM_NO_G1295 */
+        ...(window.__CPM_NO_G1295?{}:{width:44,height:44,padding:0,borderRadius:RAD.pill,background:"rgba(10,12,18,0.72)",border:"1px solid rgba(255,255,255,0.14)",boxShadow:"0 2px 10px rgba(0,0,0,0.35)",display:"flex",alignItems:"center",justifyContent:"center"})}}>{m?"🔇":"🔊"}</button>
     {apri&&<PannelloAudio172 onClose={chiudi} nota="Le scelte valgono anche nelle Impostazioni" chiudi="Chiudi" etichetta="Audio"/>}
   </>);
 }
@@ -1037,6 +1040,10 @@ function AvvisoAggiornamento923(){
 function App(){
   const[phase,setPhase]=useState("loading");
   if(phase!=="career")_TP235.c=null;/* [giro 235] fuori dalla carriera il tasto principale e' crema (src/11, tasto235) */
+  /* [giro 1295 · PO-1522] lo scorritore .cpm-scroll e' uno solo per tutte le fasi: chi scendeva nel menu per toccare «Nuova carriera»
+     arrivava alla creazione a meta' pagina, senza titolo ne' passi (misurato: scrollTop 743 su 744). Al cambio di fase fuori dalla carriera
+     e dalla partita (che hanno il loro ripristino) si riparte dall'alto. Rosso __CPM_NO_G1295. */
+  React.useLayoutEffect(()=>{try{if(window.__CPM_NO_G1295||phase==="career"||phase==="loading")return;const el=document.querySelector(".cpm-scroll");if(el)el.scrollTop=0;}catch(_e){}},[phase]);
   // [7.32.0 collaudo PO «il video deve essere anche RIVEDIBILE»] replay on-demand da qualunque schermata:
   //   i bottoni «Rivedi l'intro» (Home + Profilo) emettono l'evento 'cpm-replay-intro' → overlay sopra la fase corrente.
   const[showIntro,setShowIntro]=useState(false);
