@@ -1436,6 +1436,7 @@
     "palleggio-sf8": "node palleggio-sf8.mjs",
     "lampeggi-1241": "CPM_WAIT=12000 CPM_GIUDICA=1 node zfight-1241.mjs && (CPM_WAIT=12000 CPM_GIUDICA=1 CPM_FLAGS='{\"__CPM_NO_G1241\":1}' node zfight-1241.mjs infermeria,fisio; test $? -ne 0)",
     "lampeggi-1340": "CPM_WAIT=6000 CPM_GIUDICA=1 node zfight-1241.mjs intro && (CPM_WAIT=6000 CPM_GIUDICA=1 CPM_FLAGS='{\"__CPM_NO_G1340\":1}' node zfight-1241.mjs intro; test $? -ne 0)",
+    "lampeggi-1341": "node near-1341.mjs && (CPM_N=12 CPM_FLAGS='{\"__CPM_NEAR1341X\":3}' node near-1341.mjs; test $? -ne 0) && CPM_GLB=1 CPM_WAIT=8000 CPM_DIFF=1 CPM_DIFF_MAX=12000 node zfight-partita-1341.mjs ferro,vela && (CPM_GLB=1 CPM_WAIT=8000 CPM_DIFF=1 CPM_DIFF_MAX=12000 CPM_FLAGS='{\"__CPM_NO_G1341C\":1}' node zfight-partita-1341.mjs ferro,vela; test $? -ne 0)",
     "corpi-1229": "(CPM_SOLO_ROSSO=1 CPM_CPU_LENTO=6 CPM_NO_M1229=1 node corpi-657.mjs; test $? -ne 0)",
     "contesti-1228": "(CPM_NO_M1228=1 node contesti-mf.mjs; test $? -ne 0)",
     "tunnel-1226": "CPM_GUARDIANO=1 CPM_NO_M1226=1 node misura-304.mjs | grep 'non giudicato'",
