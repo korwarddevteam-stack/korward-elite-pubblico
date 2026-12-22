@@ -30532,7 +30532,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             const _tn6=_sg6.kind==='tunnel'&&!(typeof window!=='undefined'&&window.__CPM_NO_G585);/* [giro 585] il tunnel aspetta l'uomo DAVANTI (3,2 u sulla linea) fino a 1,2 s: senza, misurato su dribbling-226 (gi98 fallito, pagina nuova) il difensore era a 11 u all'inizio della conduzione e a 5,9 al tocco, e il pallone partiva di traverso verso di lui */
             if(_tn6||!(_hb&&_ha)||Math.hypot(_ha[0]-_hb[0],_ha[1]-_hb[1])<0.5){const H6=(S6._h226&&S6._h226.k===P.hlSitKey)?S6._h226:(S6._h226={k:P.hlSitKey,t:0,on:false});
               if(H6.t<(_tn6?1.2:0.45)){const _dm=(S6._du226&&S6._du226.k===P.hlSitKey&&S6._du226.m)?S6._du226.m:null;const _dd=_dm?Math.hypot(_dm.position.x-hero.position.x-(_tn6?3.2:2.3),_dm.position.z-hero.position.z):(H6.t>0?0:99);
-                if(_dd>1.5){tlT=Math.max(acc,tlT-aDt);H6.t+=aDt;H6.on=true;}else H6.t=9;}}}
+                const _vv=(_tn6&&_dm&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112Z))?Math.hypot(_dm._vx||0,_dm._vz||0):0;if(_dd>1.5||_vv>1.2){tlT=Math.max(acc,tlT-aDt);H6.t+=aDt;H6.on=true;}else H6.t=9;}}}
           /* [giro 657 PO-772 — IL VELO NON SI GIOCA AL BUIO. Rosso __CPM_NO_G657] MISURATO (dribbling-226, gi110 velo riuscito): l'azione
              riuscita apre l'esito con lo stacco nero (src/15, 360-560 ms) e la finta d'apertura partiva a tempo zero, cioe' DENTRO il nero:
              dei 9 fotogrammi del velo 8 erano coperti (sul fallito, senza stacco, 0). Il copione resta sull'inizio della finta finche' il nero
