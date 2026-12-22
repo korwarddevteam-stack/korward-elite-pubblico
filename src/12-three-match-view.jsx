@@ -1783,6 +1783,14 @@ function _w720(k,ms){try{const W=typeof window!=='undefined'&&window.__CPM_W720;
    primo pezzo della preparazione (il primo corpo della formazione, 0,6-0,8 s che non si spezzano) PRIMA che l'attesa «Si entra in campo»
    arrivasse a schermo: 1,0-1,3 s senza nessun segnale. Il generatore a pezzi non passava dal controllo del 714 al primo giro. Ora ogni giro,
    compreso il primo, cede il fotogramma se c'e' un dito giu' o un'attesa da disegnare. Rosso __CPM_NO_G720B (o __CPM_NO_G720). */
+/* [giro 1237 · PO-1464 «20 secondi per avviare una partita»] SOTTO L'ATTESA NON SI DISEGNA. MISURATO (banco, percorso vero Gioca →
+   formazioni → «Ingresso in campo» subito, processore x2): l'attesa «Si entra in campo» (data-cpm attesa703, fondo opaco al 97 %) resta a
+   schermo 11-17 s e intanto il ciclo della scena disegnava a schermo l'ingresso fermo al tunnel: 5.121 chiamate di disegno sotto l'attesa
+   in una partita, lavoro del filo principale (giro di disegno di three su ~2.500 oggetti) e della scheda grafica speso per un fotogramma che
+   nessuno vede, in concorrenza con la preparazione che l'attesa sta aspettando (corpi, teste, compilazione, prova). Ora, da quando l'attesa
+   e' a schermo (disegnata) a quando si toglie, il ciclo aggiorna la scena ma non la disegna; la prova (_provaA720b) disegna sul suo
+   bersaglio come prima. Rosso __CPM_NO_G1237. */
+function _sotto1237(){try{if(typeof window==='undefined'||window.__CPM_NO_G1237)return false;const v=window.__CPM_ATT703V;return !!(v&&v.disegnata!=null&&v.tolta==null&&document.querySelector('[data-cpm="attesa703"]'));}catch(_e){return false;}}
 function _vuoi720b(){try{if(typeof window!=='undefined'&&window.__CPM_NO_G720B)return false;}catch(_e){}return _vuoi714();}
 function _drena720(g){let r;while(!(r=g.next()).done){}return r.value;}
 /* un generatore che cede (yield) fra un pezzo e l'altro: qui si lavora finche' non si spendono _BUD720 ms, poi si libera il filo. Se la scena
@@ -10770,17 +10778,38 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           let M=sr.current._r2112;
           if(!M||M.k!==P.hlSitKey){M=sr.current._r2112={k:P.hlSitKey,m:{}};
             /* area DISEGNATA (giro 343): avanzamento >= 82,1 e |y-50| <= 29,65; fronte a 81,2, lati oltre 29,65, poi spinta a 9,5 m dal pallone vero */
-            const E=[[81.2,39.5],[81.2,60.5],[81.2,35.5],[81.2,64.5],[86,18.6],[86,81.4],[81.2,31],[81.2,69],[90.5,18.6],[90.5,81.4],[81.2,26.5],[81.2,73.5],[77.5,50],[78,43],[78,57]];
-            const _bx=ball.position.x,_bz=ball.position.z;
+            /* [giro 1244 PO-1471, rosso __CPM_NO_G1244] LA LUNETTA E LA STRADA DELLA CAMERA RESTANO LIBERE. MISURATO (gi5/gi58, corpi
+               accesi, 412x915): la regia del rigore legge da x 60 e chiude il risultato a ~11 u dietro l'eroe (x 77-78, y 56-57 logici) —
+               esattamente dove stavano tre corpi «di seconda fila» (77,5/78) e il primo avversario (62,48): la camera finiva DENTRO un
+               corpo (0,4 u) e chi camminava li' davanti copriva la scena. Come nei rigori veri nessuno sta nella lunetta dietro il
+               dischetto: tutti sul limite con |y-50| >= 11 o sui lati dell'area, i due di rimessa fuori dal corridoio centrale. */
+            const _g1244=!(typeof window!=='undefined'&&window.__CPM_NO_G1244);
+            const E=_g1244?[[81.2,38.5],[81.2,61.5],[81.2,35],[81.2,65],[86,18.6],[86,81.4],[81.2,31.5],[81.2,68.5],[90.5,18.6],[90.5,81.4],[77,27],[77,73],[95,18.6],[95,81.4],[74,33]]
+              :[[81.2,39.5],[81.2,60.5],[81.2,35.5],[81.2,64.5],[86,18.6],[86,81.4],[81.2,31],[81.2,69],[90.5,18.6],[90.5,81.4],[81.2,26.5],[81.2,73.5],[77.5,50],[78,43],[78,57]];
+            /* [giro 1244] la distanza dal pallone si misura dal DISCHETTO (bersaglio logico della scena), non dal pallone 3D: al primo
+               fotogramma della scena il pallone e' ancora dove l'ha lasciato la scena prima (misurato: 64,55 su gi5) e i posti spinti
+               da li' finivano a caso — sulla strada della camera (73,7·63,6) o dentro l'area, dove la regola dell'area li ricacciava e
+               il corpo girava in tondo per tutto il risultato */
+            const _bl1244=_g1244&&Number.isFinite(+P.ballX)&&Number.isFinite(+P.ballY);
+            const _bx=_bl1244?G2X(+P.ballX):ball.position.x,_bz=_bl1244?G2Z(+P.ballY):ball.position.z;
             let ke=0,ka=0;
             for(let j=0;j<all.length;j++){const q=all[j];if(!q||q.gk||(hero&&_players[j]&&_players[j].mesh===hero))continue;
               if(j<10&&(j===1||j===2)){M.m[j]={x:52,y:j===1?38:62};continue;}
-              if(j<10&&j===3){M.m[j]={x:70,y:50};continue;}
-              if(j>=10&&ka++===0){M.m[j]={x:62,y:48};continue;}
+              if(j<10&&j===3){M.m[j]=_g1244?{x:57,y:26}:{x:70,y:50};continue;}
+              if(j>=10&&ka++===0){M.m[j]=_g1244?{x:57,y:74}:{x:62,y:48};continue;}
               const c=E[Math.min(ke++,E.length-1)];let wx=G2X(c[0]),wz=G2Z(c[1]);const dx=wx-_bx,dz=wz-_bz,dd=Math.hypot(dx,dz);
               if(dd<9.5&&dd>0.01){wx=_bx+dx/dd*9.5;wz=_bz+dz/dd*9.5;}M.m[j]={x:wx+50,y:wz/0.68+50};}
-            if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{window.__CPM_R2112={k:String(P.hlSitKey),n:Object.keys(M.m).length};}catch(_e){}}}
-          return M.m[i]||null;};
+            if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{window.__CPM_R2112={k:String(P.hlSitKey),n:Object.keys(M.m).length,m:M.m};}catch(_e){}}}
+          const _m=M.m[i]||null;
+          /* [giro 1244] e nessuno resta a meno di 6,5 u dalla camera viva della regia (la sua orbita cambia lato da scena a scena):
+             chi ci capita si sposta di lato, fuori dall'obiettivo. Un oggetto riusato, nessuna allocazione per fotogramma. */
+          if(_m&&!(typeof window!=='undefined'&&window.__CPM_NO_G1244)){const _cx=camera.position.x+50,_cy=camera.position.z/0.68+50;
+            const _dx=_m.x-_cx,_dy=(_m.y-_cy)*0.68,_dd=Math.hypot(_dx,_dy);
+            if(_dd<6.5){const _o=M.o||(M.o={});const _sy=Math.abs(_dy)>0.05?Math.sign(_dy):(_m.y>=50?1:-1);
+              /* solo di lato, x invariata: spinto in diagonale finiva DENTRO l'area, dove la regola dell'area lo ricacciava fuori, e il corpo
+                 girava in tondo attorno al suo bersaglio (misurato: «23» su (83,8 · 60,4), x da 31,4 a 37,3 per tutto il risultato) */
+              _o.x=_m.x;_o.y=_cy+_sy*Math.sqrt(Math.max(0,42.25-_dx*_dx))/0.68;M.b=(M.b|0)+1;if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_B1244=M.b;return _o;}}
+          return _m;};
         for(let i=0;i<_players.length;i++){
           const src=all[i];
           if(!src){_tg.push(null);continue;}
@@ -18516,7 +18545,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       }catch(_e548){}}
       sr.current._sc548r=null;
       if(sr.current._cut204!=null&&now-sr.current._cut204<300)renderer.clear();/* [giro 204] lo stacco della premiazione: 0,3 s di nero (il colore di sfondo e' quasi nero) */
-      else if(!(typeof window!=='undefined'&&window.__CPM_ATT196===true&&!window.__CPM_NO_G196)){if(sr.current._noDis219)sr.current._noDis219=0;else if(!_pend219()){try{_segni866();}catch(_e866){}renderer.render(scene,camera);_vp469.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_vpOk469=true;/* [giro 469] la camera DISEGNATA, per il ritmo del mixer */}/* [giro 219] un tocco in coda passa prima del disegno */}/* [giro 196 PO-449] durante l'attesa dei corpi non si disegna: nessun fotogramma con corpi di riserva o in T-pose, nemmeno prima che la schermata opaca arrivi a schermo */
+      else if(!(typeof window!=='undefined'&&window.__CPM_ATT196===true&&!window.__CPM_NO_G196)&&!_sotto1237()){if(sr.current._noDis219)sr.current._noDis219=0;else if(!_pend219()){try{_segni866();}catch(_e866){}renderer.render(scene,camera);_vp469.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_vpOk469=true;/* [giro 469] la camera DISEGNATA, per il ritmo del mixer */}/* [giro 219] un tocco in coda passa prima del disegno */}/* [giro 196 PO-449] durante l'attesa dei corpi non si disegna: nessun fotogramma con corpi di riserva o in T-pose, nemmeno prima che la schermata opaca arrivi a schermo */
       /* [giro 710 PO-922, solo sonde: window.__CPM_REC710] TESTIMONE DELLA PARATA SUL TIRO DEL COMPAGNO. Sul fotogramma DISEGNATO (dopo
          il render, prima di togliere la scossa) annota, dall'istante in cui parte il tiro del compagno (post-arco assist_shot) fino a 8 s di parete (il banco gira a pochi fotogrammi al secondo)
          dopo: tempo di scena, tipo e avanzamento del post-arco, gesto del portiere avversario e suo tempo, distanza pallone-portiere,
