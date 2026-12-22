@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.609",
-  "precedente": "7.999.608",
-  "quando": "2026-12-22T22:55:40Z",
+  "versione": "7.999.610",
+  "precedente": "7.999.609",
+  "quando": "2026-12-22T23:02:15Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "trenino del giro sul ramo",
-  "nota": "niente avvisi sopra le scene a tutto schermo (giro 1307)",
+  "nota": "avvisi in coda anche sopra spogliatoio, bordocampo, pullman, aereo, firma (giro 1308)",
   "data": "2026-12-21T12:10:00Z"
 }
