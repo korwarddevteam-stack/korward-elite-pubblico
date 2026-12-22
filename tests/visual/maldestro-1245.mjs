@@ -42,6 +42,11 @@ async function nuova(caso, over = {}, { glb = false } = {}) {
   return H;
 }
 
+async function gala(H) { /* il gala di fine stagione si attraversa col tasto, come un giocatore */
+  for (let k = 0; k < 40 && (await H.screen()) === 'seasonAwards'; k++) {
+    const b = H.page.getByRole('button', { name: /vai al bilancio|continua|avanti|salta|chiudi|inizia/i }).first();
+    if (await b.count()) await b.click({ timeout: 3000 }).catch(() => {}); await sleep(500); }
+}
 /* ───────── casi di carriera ───────── */
 async function prestito() {
   const c = 'prestito'; const H = await nuova(c, { age: 21, ovr: 62, stats: STATS(62), contract: { duration: 3, wage: 5000, expiresAtSeason: 3 } });
@@ -63,6 +68,7 @@ async function prestito() {
   const classe = (s0 && s0.standings) || []; if (s0 && s0.club && !classe.find(t => t.id === s0.club.id)) dif(c, 'club in prestito assente dalla classifica');
   const stag0 = s0 && s0.season; let rit = false;
   for (let i = 0; i < 700; i++) {
+    if ((await H.screen()) === 'seasonAwards') await gala(H);
     const r = await H.step(); if (typeof r === 'string' && r.startsWith('error:')) { dif(c, 'step ' + r); break; }
     const s = await H.snap(); if (!s) continue;
     if (i % 60 === 0) ris(c, `diag passo ${i}: S${s.season}W${s.week} r=${r} schermata=${await H.screen()} club=${s.club && s.club.n} svincolato=${s.contractExpired} loan=${!!s.loan}`);
