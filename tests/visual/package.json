@@ -1111,6 +1111,7 @@
     "gradino-1259": "node gradino-1259.mjs && CPM_ROSSO=1 node gradino-1259.mjs",
     "stati-1260": "node stati-1260.mjs && CPM_ROSSO=1 node stati-1260.mjs",
     "stagione-1290": "node stagione-1290.mjs && CPM_ROSSO=1 node stagione-1290.mjs",
+    "nazionale-1291": "node nazionale-1291.mjs && CPM_ROSSO=1 node nazionale-1291.mjs",
     "offerta-1247": "node offerta-1247.mjs && node offerta-1247.mjs --rosso",
     "ferma-salto": "node ferma-salto.mjs",
     "salto-1013": "node salto-1013.mjs",

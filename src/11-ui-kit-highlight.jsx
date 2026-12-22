@@ -619,6 +619,8 @@ function EmptyState({icon="📭",title,sub,action,style={}}){
    · completo — fatto: fondo verde, spunta.
    compatto=true per stare dentro un elenco o una scheda gia' incorniciata. Rosso window.__CPM_NO_G1260: i chiamanti tornano al testo di prima. */
 const _g1260=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1260);
+/* [giro 1291 · PO-1518] Carriera > Nazionale leggibile col testo grande (etichette corte, lista del CT senza puntini). */
+const _g1291=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1291);
 function Stato1260({tipo="vuoto",icona,titolo,testo,quando,requisito,avanz,azione,compatto=false,style={},...rest}){
   const T={vuoto:{ic:"📭",bg:"transparent",bd:"1px dashed "+TH.cardBorder,acc:TH.muted},attesa:{ic:"⏳",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.brandText},
     bloccato:{ic:"🔒",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.txAmber},completo:{ic:"✅",bg:TH.winBg,bd:"1px solid "+TH.bdGreen,acc:TH.txGreen}}[tipo]||{};
