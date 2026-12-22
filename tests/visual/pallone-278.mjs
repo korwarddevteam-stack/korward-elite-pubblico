@@ -115,7 +115,12 @@ async function giocoEHighlight(rosso) {
     let ok = false; const t0 = Date.now();
     while (Date.now() - t0 < 200000) { await sleep(400); const s = await page.evaluate(() => ({ min: (window.__CPM_CLOCK && window.__CPM_CLOCK()) | 0, ph: (window.__CPM_PHASE && window.__CPM_PHASE()) || '?', w: (window.__CPM_WS && window.__CPM_WS()) || null, q: window.__CPM_PALL278 ? window.__CPM_PALL278() : null }));
       if (s.ph === 'ended') break; if (s.min >= 5 && /^hl_(choose|result)$/.test(s.ph) && s.q && s.q.on && s.q.vis && Math.abs(s.q.ndc[0]) < 0.8 && Math.abs(s.q.ndc[1]) < 0.8) { ok = true; break; } }
-    if (ok) { R.push(await misura(page, (rosso ? 'rosso' : 'verde') + '-partita'));
+    if (ok) { let mp = await misura(page, (rosso ? 'rosso' : 'verde') + '-partita');
+      /* [giro 1238 PO-1465] «pallone nel quadro ma non trovato nella foto» (rosso del treno 22/12): in partita il flusso va avanti e il pallone puo' essere
+         dietro un giocatore o la cronaca nel solo fotogramma della foto. Un fotogramma non e' la scena: se il pallone e' nel quadro e piu' grande di 7 px
+         ma la foto non lo trova, si riprova in un momento successivo (fino a 4 volte, 1,5 s di partita fra l'una e l'altra); l'esito resta quello dell'ULTIMA misura. */
+      for (let r = 0; r < 4 && mp.alone == null && !mp.instabile && mp.P && mp.P.on && mp.px >= 7; r++) { await sleep(1500); const q = await page.evaluate(() => window.__CPM_PALL278 ? window.__CPM_PALL278() : null).catch(() => null); if (q && q.on) mp = await misura(page, (rosso ? 'rosso' : 'verde') + '-partita'); mp.riprove = r + 1; }
+      R.push(mp);
       /* [giro 72 PO-278] UNA foto e' un fotogramma: il difetto del pavimento sotto __CPM_REC colpiva un fotogramma su cinque. Si campiona
          il rapporto per 4 s (scena viva) e si giudica il MASSIMO, solo sui fotogrammi col pallone nel quadro e uomo >= 30 px. */
       const C = []; const t1 = Date.now(); while (Date.now() - t1 < 4000) { const q = await page.evaluate(() => window.__CPM_PALL278 ? window.__CPM_PALL278() : null).catch(() => null); if (q && q.on && q.rap != null && q.uomo >= 30) C.push(q.rap); await sleep(40); }
