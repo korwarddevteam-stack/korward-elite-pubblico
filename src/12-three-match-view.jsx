@@ -1783,6 +1783,14 @@ function _w720(k,ms){try{const W=typeof window!=='undefined'&&window.__CPM_W720;
    primo pezzo della preparazione (il primo corpo della formazione, 0,6-0,8 s che non si spezzano) PRIMA che l'attesa «Si entra in campo»
    arrivasse a schermo: 1,0-1,3 s senza nessun segnale. Il generatore a pezzi non passava dal controllo del 714 al primo giro. Ora ogni giro,
    compreso il primo, cede il fotogramma se c'e' un dito giu' o un'attesa da disegnare. Rosso __CPM_NO_G720B (o __CPM_NO_G720). */
+/* [giro 1237 · PO-1464 «20 secondi per avviare una partita»] SOTTO L'ATTESA NON SI DISEGNA. MISURATO (banco, percorso vero Gioca →
+   formazioni → «Ingresso in campo» subito, processore x2): l'attesa «Si entra in campo» (data-cpm attesa703, fondo opaco al 97 %) resta a
+   schermo 11-17 s e intanto il ciclo della scena disegnava a schermo l'ingresso fermo al tunnel: 5.121 chiamate di disegno sotto l'attesa
+   in una partita, lavoro del filo principale (giro di disegno di three su ~2.500 oggetti) e della scheda grafica speso per un fotogramma che
+   nessuno vede, in concorrenza con la preparazione che l'attesa sta aspettando (corpi, teste, compilazione, prova). Ora, da quando l'attesa
+   e' a schermo (disegnata) a quando si toglie, il ciclo aggiorna la scena ma non la disegna; la prova (_provaA720b) disegna sul suo
+   bersaglio come prima. Rosso __CPM_NO_G1237. */
+function _sotto1237(){try{if(typeof window==='undefined'||window.__CPM_NO_G1237)return false;const v=window.__CPM_ATT703V;return !!(v&&v.disegnata!=null&&v.tolta==null&&document.querySelector('[data-cpm="attesa703"]'));}catch(_e){return false;}}
 function _vuoi720b(){try{if(typeof window!=='undefined'&&window.__CPM_NO_G720B)return false;}catch(_e){}return _vuoi714();}
 function _drena720(g){let r;while(!(r=g.next()).done){}return r.value;}
 /* un generatore che cede (yield) fra un pezzo e l'altro: qui si lavora finche' non si spendono _BUD720 ms, poi si libera il filo. Se la scena
@@ -18448,7 +18456,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       }catch(_e548){}}
       sr.current._sc548r=null;
       if(sr.current._cut204!=null&&now-sr.current._cut204<300)renderer.clear();/* [giro 204] lo stacco della premiazione: 0,3 s di nero (il colore di sfondo e' quasi nero) */
-      else if(!(typeof window!=='undefined'&&window.__CPM_ATT196===true&&!window.__CPM_NO_G196)){if(sr.current._noDis219)sr.current._noDis219=0;else if(!_pend219()){try{_segni866();}catch(_e866){}renderer.render(scene,camera);_vp469.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_vpOk469=true;/* [giro 469] la camera DISEGNATA, per il ritmo del mixer */}/* [giro 219] un tocco in coda passa prima del disegno */}/* [giro 196 PO-449] durante l'attesa dei corpi non si disegna: nessun fotogramma con corpi di riserva o in T-pose, nemmeno prima che la schermata opaca arrivi a schermo */
+      else if(!(typeof window!=='undefined'&&window.__CPM_ATT196===true&&!window.__CPM_NO_G196)&&!_sotto1237()){if(sr.current._noDis219)sr.current._noDis219=0;else if(!_pend219()){try{_segni866();}catch(_e866){}renderer.render(scene,camera);_vp469.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_vpOk469=true;/* [giro 469] la camera DISEGNATA, per il ritmo del mixer */}/* [giro 219] un tocco in coda passa prima del disegno */}/* [giro 196 PO-449] durante l'attesa dei corpi non si disegna: nessun fotogramma con corpi di riserva o in T-pose, nemmeno prima che la schermata opaca arrivi a schermo */
       /* [giro 710 PO-922, solo sonde: window.__CPM_REC710] TESTIMONE DELLA PARATA SUL TIRO DEL COMPAGNO. Sul fotogramma DISEGNATO (dopo
          il render, prima di togliere la scossa) annota, dall'istante in cui parte il tiro del compagno (post-arco assist_shot) fino a 8 s di parete (il banco gira a pochi fotogrammi al secondo)
          dopo: tempo di scena, tipo e avanzamento del post-arco, gesto del portiere avversario e suo tempo, distanza pallone-portiere,
