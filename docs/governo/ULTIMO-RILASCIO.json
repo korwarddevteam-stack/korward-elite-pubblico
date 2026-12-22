@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.547",
-  "precedente": "7.999.546",
-  "quando": "2026-12-22T17:40:36Z",
+  "versione": "7.999.548",
+  "precedente": "7.999.547",
+  "quando": "2026-12-22T17:49:25Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "trenino del giro sul ramo",
-  "nota": "salto in pausa sopra le scene 3D (giro 1242)",
+  "nota": "avvio partita 3D piu rapido (giro 1237)",
   "data": "2026-12-21T12:10:00Z"
 }
