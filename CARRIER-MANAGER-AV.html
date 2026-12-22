@@ -43536,6 +43536,10 @@ function _g578(){return !(typeof window!=='undefined'&&window.__CPM_NO_G578);}
 const _ARMO956=(typeof window!=='undefined'&&window.__CPM_NO956)?1200:250;
 
 function PopScelta919({com,onScegli,player,coachName,avvNome,secondi}){
+  /* [giro 1301 · PO-1528] censimento 1300: a 360 px col testo al 130% la scheda era alta 794 px su 740, centrata senza scorrere: la
+     testa usciva in alto e la terza scelta in basso. Premio e rischio scorrono accanto all'etichetta (non piu' in colonna) e il velo,
+     se la scheda non ci sta, la mette in cima e scorre. Rosso __CPM_NO_G1301. */
+  const _on1301=!(typeof window!=='undefined'&&window.__CPM_NO_G1301);
   const [armato,setArmato]=React.useState(false);
   const chiave=(com&&com.t)+"|"+String((com&&com.text)||"").slice(0,24);
   React.useEffect(()=>{setArmato(false);
@@ -43559,9 +43563,9 @@ function PopScelta919({com,onScegli,player,coachName,avvNome,secondi}){
     /* [giro 578 · scelta di Antonio 04/12 20:45 «Al centro, solo ripulita»] la scheda resta AL CENTRO col velo di prima; cambia solo
        la grafica dentro (fumetto, minuto in pillola, tempo sul bordo alto, premio e rischio in colonna). La prima stesura la metteva in
        basso: bocciata dal PO. */
-    <div data-cpm="pop919" data-g578="1" style={{position:"fixed",inset:0,zIndex:9998,display:"flex",alignItems:"center",justifyContent:"center",
-      padding:SP.lg,background:"rgba(3,7,16,0.74)",animation:"cpmPop919Velo .18s ease-out"}}>
-      <div data-cpm="finestra230" style={{width:"100%",maxWidth:420,borderRadius:RAD.xl,overflow:"hidden",position:"relative",
+    <div data-cpm="pop919" data-g578="1" style={{position:"fixed",inset:0,zIndex:9998,display:"flex",alignItems:_on1301?"flex-start":"center",justifyContent:"center",
+      padding:_on1301?SP.sm:SP.lg,background:"rgba(3,7,16,0.74)",animation:"cpmPop919Velo .18s ease-out",...(_on1301?{overflowY:"auto",overscrollBehavior:"contain"}:{})}}>
+      <div data-cpm="finestra230" style={{width:"100%",maxWidth:420,borderRadius:RAD.xl,overflow:"hidden",position:"relative",...(_on1301?{margin:"auto 0",flexShrink:0}:{}),
         background:"linear-gradient(180deg,#1b2740 0%,#131d31 62%,#101827 100%)",
         border:"1px solid rgba(148,163,184,0.30)",boxShadow:"0 24px 64px rgba(0,0,0,0.62)",
         ...(finestraOn230()?finestraStd(TH):{}),
@@ -43599,7 +43603,12 @@ function PopScelta919({com,onScegli,player,coachName,avvNome,secondi}){
               <span data-cpm="num578" style={{width:22,height:22,borderRadius:RAD.pill,background:armato?F.col:"rgba(148,163,184,0.25)",color:"#0b1220",
                 fontSize:FS.caption,fontWeight:FW.black,display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1}}>{oi+1}</span>
               <span style={{fontSize:FS.bodyLg,paddingTop:1}}>{o.et}</span>
-              {(o.premio||o.rischio)&&<div data-cpm="rp259" style={{gridColumn:2,marginTop:SP.xs,fontSize:FS.caption,fontWeight:FW.medium,lineHeight:1.35,
+              {(o.premio||o.rischio)&&_on1301&&<div data-cpm="rp259" style={{gridColumn:2,marginTop:SP.xs,fontSize:FS.caption,fontWeight:FW.medium,lineHeight:1.35,
+                color:armato?"#cbd5e1":"rgba(203,213,225,0.45)",display:"flex",flexDirection:"column",gap:2}}>{/* [giro 1301] l'etichetta apre la riga e il testo le scorre accanto: tutta la larghezza al testo, la scheda sta a schermo */}
+                {o.premio&&<div><span style={{color:armato?"#86efac":"inherit",fontWeight:FW.bold}}>{"▲ Premio"}</span>{" "}{o.premio}</div>}
+                {o.rischio&&<div><span style={{color:armato?"#fca5a5":"inherit",fontWeight:FW.bold}}>{"▼ Rischio"}</span>{" "}{o.rischio}</div>}
+              </div>}
+              {(o.premio||o.rischio)&&!_on1301&&<div data-cpm="rp259" style={{gridColumn:2,marginTop:SP.xs,fontSize:FS.caption,fontWeight:FW.medium,lineHeight:1.35,
                 color:armato?"#cbd5e1":"rgba(203,213,225,0.45)",display:"grid",gridTemplateColumns:"auto 1fr",columnGap:SP.sm,rowGap:2}}>{/* [PO-259] premio e rischio, in parole di calcio; [giro 578] etichette in colonna, testi allineati */}
                 {o.premio&&<React.Fragment><span style={{color:armato?"#86efac":"inherit",fontWeight:FW.bold}}>{"▲ Premio"}</span><span>{o.premio}</span></React.Fragment>}
                 {o.rischio&&<React.Fragment><span style={{color:armato?"#fca5a5":"inherit",fontWeight:FW.bold}}>{"▼ Rischio"}</span><span>{o.rischio}</span></React.Fragment>}

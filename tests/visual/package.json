@@ -1128,6 +1128,7 @@
     "avviso-1249": "node avviso-1249.mjs && node avviso-1249.mjs --rosso",
     "settimana-1265": "node settimana-1265.mjs && node settimana-1265.mjs --rosso",
     "testa-1266": "node testa-1266.mjs && node testa-1266.mjs --rosso",
+    "pop-1301": "node pop-1301.mjs && node pop-1301.mjs --rosso",
     "ferma-salto": "node ferma-salto.mjs",
     "salto-1013": "node salto-1013.mjs",
     "salto-660": "node salto-660.mjs",
