@@ -1119,6 +1119,7 @@
     "fine-1296": "node fine-1296.mjs && CPM_ROSSO=1 node fine-1296.mjs",
     "coppa-1297": "node coppa-1297.mjs && CPM_ROSSO=1 node coppa-1297.mjs",
     "offerte-1298": "node offerte-1298.mjs && CPM_ROSSO=1 node offerte-1298.mjs",
+    "chiusura-1367": "node chiusura-1367.mjs && CPM_ROSSO=1 node chiusura-1367.mjs",
     "avvio-1366": "node avvio-1366.mjs && CPM_ROSSO=1 node avvio-1366.mjs",
     "avversario-1299": "node avversario-1299.mjs && CPM_ROSSO=1 node avversario-1299.mjs",
     "guida-1365": "node guida-1365.mjs && CPM_ROSSO=1 node guida-1365.mjs",
