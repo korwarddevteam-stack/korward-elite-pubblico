@@ -222,7 +222,7 @@ async function apri(browser, port, initArg, query) {
   page.on('pageerror', e => errori.push(String(e.message).slice(0, 120)));
   await installCdnRoutes(page);
   await page.addInitScript(INIT, initArg);
-  await page.addInitScript(r => { try { localStorage.setItem('cpm-match-speed', '2'); } catch (_e) {} if (r === 'fix') window.__CPM_NO_G400 = true; }, ROSSO);
+  await page.addInitScript(r => { try { localStorage.setItem('cpm-match-speed', '2'); } catch (_e) {} if (r === 'fix') window.__CPM_NO_G400 = true; if (r === '1219') window.__CPM_NO_G1219 = true;/* [giro 1219] tre colonne fisse nella pre-partita */ }, ROSSO);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html${query}`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
   return page;
@@ -276,7 +276,7 @@ if (vuole('partita') || vuole('fine-partita')) {
   page.on('pageerror', e => errori.push('partita · ' + String(e.message).slice(0, 120)));
   await installCdnRoutes(page);
   await page.addInitScript(INIT, { seme: SEME, tema: 'chiaro', rossi: [] });
-  await page.addInitScript(r => { try { localStorage.setItem('cpm-match-speed', '2'); } catch (_e) {} if (r === 'fix') window.__CPM_NO_G400 = true; }, ROSSO);
+  await page.addInitScript(r => { try { localStorage.setItem('cpm-match-speed', '2'); } catch (_e) {} if (r === 'fix') window.__CPM_NO_G400 = true; if (r === '1219') window.__CPM_NO_G1219 = true;/* [giro 1219] tre colonne fisse nella pre-partita */ }, ROSSO);
   let ok = false;
   try { await openMatch(page, port, { skipLoadAll: true, name: 'Grafica Probe' }); ok = true; } catch (e) { nonGiudicate.push('partita: apertura fallita — ' + String(e.message).slice(0, 80)); }
   if (ok) {

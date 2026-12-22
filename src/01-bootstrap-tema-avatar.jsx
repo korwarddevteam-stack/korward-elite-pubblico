@@ -340,6 +340,7 @@ const _g302=()=>!(typeof window!='undefined'&&window.__CPM_NO_G302);/* [giro 302
 /* [giro 336 · PO-608/609] pre-partita a due strade parallele («Gioca la partita» · «Gioca solo i momenti salienti», formazioni/analisi
    secondarie) e rassegna di fine partita con classifica e numeri DOPO la giornata. Rosso __CPM_NO_G336 = la 7.999.208. */
 const _g336=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G336);
+const _g1219=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1219);/* [giro 1219] info della pre-partita che vanno a capo col testo grande (src/13) */
 const sotto287=(cpm,testo)=><span data-cpm={cpm} style={{display:"block",marginTop:3,fontSize:FS.caption,fontWeight:FW.regular,color:TH.muted,lineHeight:1.35,letterSpacing:0,whiteSpace:"normal",textTransform:"none"}}>{testo}</span>;
 /* [G13 · 7.969] UN CORPO CALCOLATO ATTERRA SULLA SCALA, NON DOVE CAPITA. MISURATO: Dashboard e Club
    rendevano un corpo «27» che non sta nel provino ne' nei token — veniva da `size*0.27` dell'anello OVR,
