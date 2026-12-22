@@ -77128,8 +77128,11 @@ const getThisWeekMatchday=()=>{
     const names=NAME_BY_NAT[nd.nat]||NAME_BY_NAT["🇮🇹"];if(!names)return null;
     const sn=p.season||1;const cycle=Math.floor((sn-1)/4);
     const seed=hashStr(natName+"_ct9_"+cycle);
+    /* [giro 1333 · PO-1560] MISURATO col processore x4, carriera alla stagione 12: la prima apertura della scheda Nazionale fermava la pagina
+       1,2 s, 1.011 ms dentro maglie600 (i numeri di maglia della Nazionale risalgono stagione per stagione fino alla 1, e ogni stagione
+       convoca dai club). Qui servono solo nome, ruolo e club delle punte: la rosa si chiede senza numeri. Rosso __CPM_NO_G1333. */
     const _punte947=(()=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_NAZ947)return[];try{eroeClubNaz947(p.club&&p.club.id);}catch(_e){}
-      return (generateTeamRoster(nd,sn)||[]).filter(q=>q&&q.clubId&&q.name!==p.name&&/Centravanti|Attaccante/.test(q.role||"")).slice(0,3);}catch(_e){return[];}})();
+      return (generateTeamRoster(nd,sn,!(typeof window!=='undefined'&&window.__CPM_NO_G1333))||[]).filter(q=>q&&q.clubId&&q.name!==p.name&&/Centravanti|Attaccante/.test(q.role||"")).slice(0,3);}catch(_e){return[];}})();
     const sr=(n)=>((seed*9301+49297*(n+1))%233280)/233280;
     const npcs=[0,1,2].map(i=>{
       const fn=names.first[Math.floor(sr(i*3+1)*names.first.length)];
