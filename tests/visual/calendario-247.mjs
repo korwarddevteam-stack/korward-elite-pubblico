@@ -25,7 +25,7 @@ async function giro(rosso) {
   try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
   await page.evaluate(() => window.__CPM_CAREER.goTab('calendar')); await sleep(1500);
   const r = await page.evaluate(() => {
-    const celle = [...document.querySelectorAll('div')].filter(d => d.parentElement && getComputedStyle(d.parentElement).gridTemplateColumns && getComputedStyle(d.parentElement).gridTemplateColumns.split(' ').length === 6 && /^\d+/.test((d.innerText || '').trim()));
+    const celle = [...document.querySelectorAll('div')].filter(d => d.parentElement && (d.parentElement.dataset.cpm === 'griglia1290' /* [giro 1290] colonne contate dalla larghezza */ || getComputedStyle(d.parentElement).gridTemplateColumns && getComputedStyle(d.parentElement).gridTemplateColumns.split(' ').length === 6) && /^\d+/.test((d.innerText || '').trim()));
     const cella = w => celle.find(d => (d.innerText || '').trim().split('\n')[0] === String(w));
     const g = []; for (let w = 1; w <= 5; w++) { const c = cella(w); g.push(c ? (c.innerText || '').replace(/\s+/g, ' ').trim() : null); }
     const righe = [...document.querySelectorAll('div')].filter(d => /vs Portogallo/.test(d.textContent || '') && d.children.length === 0 || (/^▶? ?vs Portogallo/.test((d.innerText || '').trim()) && getComputedStyle(d).whiteSpace === 'nowrap'));
