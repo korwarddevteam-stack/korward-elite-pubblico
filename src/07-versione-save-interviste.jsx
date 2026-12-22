@@ -1828,7 +1828,7 @@ function esitoTurno211(p,r){try{
       if(k&&k.euro&&k.euro.qualified&&!r.won&&!r.drew&&!_no239iv())return{ko:false,girone:true,turno:"qualificato",lega:false,rigori:false};/* [giro 239 · PO-497] */
     }
     if(c==="euroMondiale_group"&&p.euroMondiale){const em=p.euroMondiale,n=(em.groupOpponents||[]).length;
-      if(n&&((em.groupMatchIdx||0)+1)>=n&&((em.groupPts||0)+(r.won?3:r.drew?1:0))<4)return{ko:false,girone:true,turno:"eliminato",lega:false,rigori:false};
+      if(n&&((em.groupMatchIdx||0)+1)>=n&&!qualGirone1254(p.nation||"Italia",em.groupOpponents||[],[...(em.groupMatches||[]),{opp:r.opponent,won:r.won,drew:r.drew,homeScore:r.homeScore,awayScore:r.awayScore}],(em.type||"Euro")+"|"+(em.season||1)))return/* [giro 1254] */{ko:false,girone:true,turno:"eliminato",lega:false,rigori:false};
       if(n&&((em.groupMatchIdx||0)+1)>=n&&!r.won&&!r.drew&&!_no239iv())return{ko:false,girone:true,turno:"qualificato",lega:false,rigori:false};/* [giro 239 · PO-497] */}
   }
   if(!seme)return{ko:false,turno:"nessuno",lega,rigori:false,chiusa:lega&&classificaChiusa8(p)};

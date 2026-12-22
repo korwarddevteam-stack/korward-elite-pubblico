@@ -25,6 +25,9 @@ const SAVE = await p0.evaluate(() => {
   const p = { name: 'Test Estate', nation: 'Italia', avatarId: 0, proStatus: 'pro', season, week, weekLived: true, age: 27, ovr: 92, tutorialDone: true, hasAgent: true, bankBalance: 50000, popularity: 60, coachTrust: 80, position: 'Attaccante',
     nationalCaps: 12, stats: { 'velocità': 92, tecnica: 92, fisico: 92, 'mentalità': 92, tiro: 92, passaggio: 92, dribbling: 92, posizionamento: 92 }, club: me, calendar: cal, matchHistory: [], worldMemory: [], contract: { duration: 3, wage: 150000, expiresAtSeason: season + 3 }, log: [], leagueOverrides: {},
     cup: { active: false, eliminated: true, results: [], season }, euroMondiale: null, nationsCupQueue: null };
+  /* [giro 1254] il girone di qualificazione e' un girone all'italiana vero: chi passa dipende anche dalle gare delle altre. Perche' il
+     braccio G arrivi al girone dell'estate, l'andata (stagione 3) e' gia' giocata e vinta 3-0 dalla tua Nazionale; il ritorno si gioca. */
+  if (typeof creaCammino440 === 'function') { let c = creaCammino440('Italia', 'Mondiale', 4); for (let r = 1; r <= 4; r++) c = registra440(c, r, 3, 0, true); p.cammino440 = c; }
   p.standings = rebuildStandingsFromCalendar(p); return { phase: 'career', player: p }; });
 await ctx0.close();
 const snap = page => page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const em = p.euroMondiale;
