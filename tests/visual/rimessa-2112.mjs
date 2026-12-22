@@ -26,13 +26,17 @@ const prova = async (L) => {
         window.__CPM_FORCE_INTRO = 1; window.__CPM_FORCE_INTRO_MS = 1500; if (ros) window.__CPM_NO_G2112F = 1; }, L.arm === 'rosso'); };
     const { page } = await apriPartita780(b, port, { name: 'Rim' + L.gi }, { pagina: { viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }, prepara });
     await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {});
+    /* CPM_THR=n: processore rallentato n volte (CDP), come i runner del treno: li' a pochi fotogrammi al secondo lo stacco di scena
+       arrivava dentro la scelta e rimetteva lo sguardo della regia (battitore nel quadro 3/130; a n=20 sul banco 0/15 e 1/16) */
+    if (+process.env.CPM_THR > 1) { const c = await page.context().newCDPSession(page); await c.send('Emulation.setCPUThrottlingRate', { rate: +process.env.CPM_THR }); }
     await page.evaluate(g => { window.__CPM_R2112 = []; window.__CPM_FORCE_SIT(+g, true); }, L.gi);
-    const C = []; const t0 = Date.now();
+    const C = []; const t0 = Date.now(); let visto = false;
     while (Date.now() - t0 < 30000) {
       await sleep(150);
       const w = await page.evaluate(() => { const A = window.__CPM_R2112 || []; const S = window.__CPM_STATE && window.__CPM_STATE();
         const sp = window.__CPM_SPOT073 && window.__CPM_SPOT073(); const t = sp && sp.spot && sp.spot.taker; const p = S && t != null && S.players[t];
         return { ph: window.__CPM_PHASE && window.__CPM_PHASE(), f: (A[A.length - 1] || {}).f || null, n: A.length, at: sp && sp.spot && sp.spot.at, nd: p && p.ndc ? [p.ndc.x, p.ndc.y] : null }; });
+      if (w.ph === 'hl_intro') visto = true; if (!visto) continue;/* i campioni prima dell'intro sono della scena di prima */
       C.push(w); if (w.f === 'fine' || (w.ph === 'hl_choose' && !w.f && Date.now() - t0 > 12000)) break;
     }
     const A = await page.evaluate(() => window.__CPM_R2112 || []);

@@ -18,9 +18,16 @@ export async function misura668(b, port, { flags = '', scene = [33, 133], prove 
   const sel = lista.filter(([i]) => scene.includes(i)); const righe = [];
   for (const [gi, k] of sel) for (const pr of prove) {
     await page.evaluate(([pr, d]) => { window.__CPM_FROZEN = false; window.__CPM_G668 = {}; window.__CPM_ADDOSSO668 = pr === 'n' ? null : { f: +pr, d }; }, [pr, d]);
-    await forceSituation(page, gi, { settle: 900, choose: true }); await sleep(1500);
+    await forceSituation(page, gi, { settle: 900, choose: true });
+    await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 30000, polling: 100 }).catch(() => {});
+    await page.evaluate(() => new Promise(r => { let n = 0; const f = () => (++n >= 8 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }));/* otto fotogrammi di scena, non solo tempo */
+    await sleep(1500);
     await page.evaluate((k) => { window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_RESOLVE(k); }, k);
-    const t0 = Date.now(); while (Date.now() - t0 < 9000) { await sleep(300); const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()); if (ph !== 'hl_result' && Date.now() - t0 > 1500) break; }
+    /* si aspettano gli EVENTI, non un tempo: prima l'esito, poi la sua fine. Con l'uscita «non piu' in hl_result dopo 1,5 s» su una
+       macchina lenta (runner del treno; banco a processore rallentato) l'esito non era ancora cominciato, il ciclo usciva e la prova
+       dopo partiva col tiro di questa ancora in volo: il testimone mescolava due prove (righe sfasate, un «dentro l'eroe» spurio). */
+    await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_result', null, { timeout: 30000, polling: 100 }).catch(() => {});
+    await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() !== 'hl_result', null, { timeout: 60000, polling: 200 }).catch(() => {});
     const W = await page.evaluate(() => { const w = window.__CPM_G668 || {}; window.__CPM_ADDOSSO668 = null; return Object.values(w)[0] || null; });
     righe.push({ g: `gi${gi}`, prova: pr, ...(W || { vuoto: true }) });
   }

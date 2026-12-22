@@ -21,7 +21,11 @@ await Promise.all(Array.from({ length: 3 }, async () => { while (nx < lavori.len
         window.__CPM_FORCE_INTRO = 1; window.__CPM_FORCE_INTRO_MS = 1200; if (ros) window.__CPM_NO_G2112G = 1; }, L.arm === 'rosso'); };
     const { page } = await apriPartita780(b, port, { name: 'Ang' + L.gi }, { pagina: { viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }, prepara });
     await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {});
+    if (+process.env.CPM_THR > 1) { const c = await page.context().newCDPSession(page); await c.send('Emulation.setCPUThrottlingRate', { rate: +process.env.CPM_THR }); }/* processore rallentato come i runner */
     await page.evaluate(g => window.__CPM_FORCE_SIT(+g, true), L.gi);
+    /* prima l'intro della scena NUOVA: subito dopo la forzatura la fase puo' essere ancora la scelta della scena di prima, e a pochi
+       fotogrammi al secondo (runner del treno, o CPM_THR) si misurava l'area prima che la scena del corner fosse messa in posto */
+    await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_intro', null, { timeout: 40000 }).catch(() => {});
     const ok = await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 40000 }).then(() => true).catch(() => false);
     await sleep(1500);
     const r = await page.evaluate(() => { const S = window.__CPM_STATE(); const inA = p => p.x >= 84 && Math.abs(p.y - 50) <= 20;

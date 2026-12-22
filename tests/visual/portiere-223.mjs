@@ -86,6 +86,12 @@ async function scena(sc, kind) {
     }
     const ok = await page.evaluate(g => window.__CPM_FORCE_SIT(+g, true), gi).catch(() => false);
     if (!ok) { await page.close(); return { sc, kind, skip: 'force fallito' }; }
+    /* si aspetta la scena FORZATA in scelta, non 400 ms di parete: a pochi fotogrammi al secondo (runner del treno, CPM_LENTO 15) le
+       azioni lette e risolte erano ancora quelle della scena d'apertura («Piazzato basso» al posto di «Deviazione controllata» su gi62)
+       e il portiere «fermo» giudicato era quello di un altro tiro */
+    const viva = await page.waitForFunction(g => { const c = window.__CPM_CURSIT && window.__CPM_CURSIT(); return !!c && c.gi === +g && window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose'; }, gi, { timeout: 60000, polling: 100 }).then(() => true).catch(() => false);
+    if (!viva) { const dbg = await page.evaluate(() => JSON.stringify([window.__CPM_PHASE && window.__CPM_PHASE(), window.__CPM_CURSIT && window.__CPM_CURSIT()])).catch(e => String(e)); await page.close(); return { sc, kind, skip: 'scena forzata mai in scelta ' + dbg }; }
+    await page.evaluate(() => new Promise(r => { let n = 0; const f = () => (++n >= 4 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
     await sleep(400);
     const label = await page.evaluate(a => (window.__CPM_ACTS() || [])[a] || null, ai);
     await page.evaluate(k => { window.__CPM_FROZEN = false; window.__CPM_GK229 = []; window.__CPM_GK799 = []; window.__CPM_GK229TARDI = 0; window.__CPM_REC229 = 1; window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_FORCE_KIND = k; }, kind);
