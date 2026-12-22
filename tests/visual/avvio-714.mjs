@@ -53,9 +53,10 @@ async function prova(tipo, extra) {
       const re = tipo === 'SALTA' ? "Salta l'ingresso" : 'Ingresso in campo';
       const x = [...document.querySelectorAll('button')].find(b => b.offsetParent !== null && (b.textContent || '').includes(re)); T.trovato = !!x; if (x) x.click(); }, tipo);
     if (tipo === 'INVIO') { try { await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); window.__G714.t0 = performance.now(); }); await page.keyboard.press('Enter'); } catch (e) {} }
-    const t0 = Date.now(); out.prontoMs = null; out.playingMs = null; out.min = 0;
+    const t0 = Date.now(); out.prontoMs = null; out.playingMs = null; out.min = 0; out.fermaMs = 0;/* [giro 1223] il compito piu' lungo visto dalla sonda dopo il clic: una lettura dello stato che non torna = pagina ferma */
     while (Date.now() - t0 < (tipo === 'ING' ? 110000 : 60000)) { await sleep(300);
-      const s = await page.evaluate(() => ({ f: window.__CPM_PHASE && window.__CPM_PHASE(), c: window.__CPM_HYPER_COMPILED74 === true, a: !!document.querySelector('[data-cpm="attesa703"]'), m: (typeof window.__CPM_CLOCK === 'function' ? window.__CPM_CLOCK() : window.__CPM_CLOCK) | 0 })).catch(() => null);
+      const _q1223 = Date.now(); const s = await page.evaluate(() => ({ f: window.__CPM_PHASE && window.__CPM_PHASE(), c: window.__CPM_HYPER_COMPILED74 === true, a: !!document.querySelector('[data-cpm="attesa703"]'), m: (typeof window.__CPM_CLOCK === 'function' ? window.__CPM_CLOCK() : window.__CPM_CLOCK) | 0 })).catch(() => null);
+      out.fermaMs = Math.max(out.fermaMs, Date.now() - _q1223);
       if (!s) continue;
       if (out.prontoMs == null && (s.f === 'walkout' || s.f === 'playing') && s.c && !s.a) out.prontoMs = Date.now() - t0;
       if (out.playingMs == null && s.f === 'playing') out.playingMs = Date.now() - t0;
@@ -67,8 +68,8 @@ async function prova(tipo, extra) {
   } catch (e) { out.errore = String(e.message).slice(0, 160); }
   out.errori = errs.slice(0, 3); await ctx.close(); return out;
 }
-const V = {}, R = {};
-for (const p of PROVE) { V[p] = await prova(p, { __CPM_COMEVERO703: 1 }); R[p] = await prova(p, { __CPM_COMEVERO703: 1, __CPM_NO_G714: 1 }); }
+const V = {}, R = {}; const ROSSO1223 = !!process.env.CPM_ROSSO1223;/* [giro 1223] rosso del giro: __CPM_NO_G1223 nel braccio verde, che deve cadere su P4 */
+for (const p of PROVE) { V[p] = await prova(p, ROSSO1223 ? { __CPM_COMEVERO703: 1, __CPM_NO_G1223: 1 } : { __CPM_COMEVERO703: 1 }); if (ROSSO1223) continue; R[p] = await prova(p, { __CPM_COMEVERO703: 1, __CPM_NO_G714: 1 }); }
 await b.close(); srv.close();
 const giudica = (X, rif) => { const m = [];
   for (const p of PROVE) { const x = X[p]; if (!x) continue; if (x.errore) m.push(p + ' errore ' + x.errore); if (x.errori && x.errori.length) m.push(p + ' errori di pagina ' + x.errori[0]);
@@ -77,15 +78,17 @@ const giudica = (X, rif) => { const m = [];
     if (!(i.prima && i.prima.comp && i.prima.canvas)) m.push('P1 scena non preparata prima del clic');
     if (i.prima && (i.prima.canvasVisibile || !i.prima.tastoVisibile)) m.push('P1 la scena preparata si vede sopra le formazioni');
     if (i.prontoMs == null) m.push('P2 scena mai pronta'); else if (rif && rif.ING && rif.ING.prontoMs != null && !(i.prontoMs < rif.ING.prontoMs / 2)) m.push('P2 ' + i.prontoMs + ' ms, non meno della meta\' di ' + rif.ING.prontoMs);
-    if (i.playingMs == null) m.push('P3 l\'ingresso non finisce (fase ' + i.fase + ')'); }
+    if (i.playingMs == null) m.push('P3 l\'ingresso non finisce (fase ' + i.fase + ')');
+    if (i.fermaMs > 15000) m.push('P4 pagina ferma ' + Math.round(i.fermaMs / 1000) + ' s dopo il clic'); }/* [giro 1223] la clonazione dei corpi serializzava il rig del bambino (trame -> toDataURL): 146 s */
   const s = X.SALTA; if (s && !(s.fase === 'playing' && s.min >= 1)) m.push('SALTA non arriva al gioco (fase ' + s.fase + ', minuto ' + s.min + ')');
   const k = X.BACK; if (k) { if (!(k.dopoIndietro && k.dopoIndietro.fase === 'matchday' && !k.dopoIndietro.canvas)) m.push('BACK dopo Indietro ' + JSON.stringify(k.dopoIndietro)); if (k.prontoMs == null) m.push('BACK non si entra in campo dopo il ritorno'); if (!(k.prima && k.prima.comp)) m.push('BACK scena non ripreparata al ritorno'); }
   const n = X.INVIO; if (n) { if (n.g.vista == null || n.g.vista > 400) m.push('INVIO attesa non disegnata entro 400 ms (' + (n.g.vista == null ? 'mai' : n.g.vista + ' ms') + ')'); if (n.prontoMs == null) m.push('INVIO non si entra in campo'); }
   return m; };
 const mV = giudica(V, R), mR = giudica(R, null);
-for (const p of PROVE) { const f = x => JSON.stringify({ dopoIndietro: x.dopoIndietro, prima: x.prima, attesaMs: x.g && x.g.vista, prontoMs: x.prontoMs, playingMs: x.playingMs, fase: x.fase, min: x.min, err: x.errori, e: x.errore }); console.log('VERDE ' + p + ' ' + f(V[p])); console.log('ROSSO ' + p + ' ' + f(R[p])); }
+for (const p of PROVE) { const f = x => JSON.stringify({ fermaMs: x.fermaMs, dopoIndietro: x.dopoIndietro, prima: x.prima, attesaMs: x.g && x.g.vista, prontoMs: x.prontoMs, playingMs: x.playingMs, fase: x.fase, min: x.min, err: x.errori, e: x.errore }); console.log('VERDE ' + p + ' ' + f(V[p])); console.log('ROSSO ' + p + ' ' + f(R[p])); }
 const verde = mV.length === 0, rosso = mR.length > 0;
 console.log('braccio verde: ' + (verde ? 'VERDE' : 'ROSSO · ' + mV.join(' · ')));
 console.log('braccio rosso (__CPM_NO_G714): ' + (rosso ? 'ROSSO come atteso · ' + mR.slice(0, 3).join(' · ') : 'VERDE: il guardiano non distingue'));
+if (ROSSO1223) { const ok = mV.some(x => /^P4 /.test(x)); console.log(ok ? '✅ PASS rosso 1223: col rig enumerabile la pagina si ferma all\'ingresso' : '❌ FAIL rosso 1223: la sonda non vede la pagina ferma'); process.exit(ok ? 0 : 1); }
 console.log('AVVIO-714 ' + (verde && rosso ? 'VERDE' : 'ROSSO'));
 process.exit(verde && rosso ? 0 : 1);
