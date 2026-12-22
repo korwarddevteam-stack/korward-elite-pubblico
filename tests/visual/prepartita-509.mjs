@@ -24,7 +24,7 @@ import { apriCarriera166, apriPrompt166 } from './lib/partita-166.mjs';
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
 const PARTE = process.env.CPM_PARTE || 'tutto'; const CLUBC2 = process.env.CPM_CLUBC2 || '#f2d22e'; const FOTO = process.env.CPM_FOTO || null;
-const TUTTE = [[412, 915, true], [412, 838, true], [375, 762, true], [360, 780, true], [375, 667, false]];/* terzo campo: H giudicato. 412x838 = la finestra VERA della foto del PO (1220x2482 a 2,96 px per punto: 915 meno le barre del browser) */
+const TUTTE = [[412, 915, true], [412, 838, true], [412, 820, true], [375, 762, true], [360, 780, true], [375, 667, false]];/* terzo campo: H giudicato. 412x838 = la finestra VERA della foto del PO (1220x2482 a 2,96 px per punto: 915 meno le barre del browser) */
 const MISURE = process.env.CPM_MISURE ? TUTTE.filter(m => process.env.CPM_MISURE.split(',').includes(m[0] + 'x' + m[1])) : TUTTE;
 const J = x => JSON.stringify(x);
 const RISERVA = 40;/* px di margine NATURALE sotto «Torna alla home» (giro 509): due righe dei consigli del mister. Misurato: il telefono del PO scrive ~9-10% piu' grande del banco (righe 19,7 contro 18 px) e i consigli cambiano lunghezza da partita a partita */
@@ -44,6 +44,7 @@ async function apriPrepartita(page) {
 const misuraPagina = () => {
   document.querySelectorAll('.cpm-scroll').forEach(s => { s.scrollTop = 0; }); window.scrollTo(0, 0);
   const pp = document.querySelector('[data-cpm="prepartita23"]'); if (!pp) return null;
+  if (window.__CPM_LUNGO1233) { for (const e of pp.querySelectorAll('div,span,p')) { const t = (e.textContent || '').trim(); if (e.children.length === 0 && (/ — /.test(t) || /^«/.test(t) || /^(Sono|Quando)/.test(t)) && !e.dataset.l1233) { e.dataset.l1233 = '1'; e.textContent = t + ' e poi tieni la linea corta, aspetta il momento giusto'; } } }/* [giro 1233] testi piu' lunghi della foto di Antonio (CPM_LUNGO=1) */
   const vis = el => { const cs = getComputedStyle(el); const q = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && q.width > 0 && q.height > 0; };
   const nome = b => { const c = b.cloneNode(true); c.querySelectorAll('[data-cpm$="-nota"]').forEach(n => n.remove()); return (c.textContent || '').trim(); };
   const B = [...pp.querySelectorAll('button')].filter(vis);
@@ -91,7 +92,7 @@ const misuraPagina = () => {
 };
 
 async function braccio(rosso, { clubC = null, ridotto = false } = {}) {
-  const init = rosso === '510' ? { __CPM_NO_G510: true } : rosso ? { __CPM_NO_G509: true } : {}; const tag = (rosso === '510' ? 'rosso510' : rosso ? 'rosso' : 'verde') + (clubC ? ' club ' + clubC : '') + (ridotto ? ' moto ridotto' : ''); const ris = [];
+  const init = rosso === '510' ? { __CPM_NO_G510: true } : rosso ? { __CPM_NO_G509: true } : {}; if (process.env.CPM_LUNGO) init.__CPM_LUNGO1233 = true; if (process.env.CPM_NO1233) init.__CPM_NO_G1233 = true; const tag = (rosso === '510' ? 'rosso510' : rosso ? 'rosso' : 'verde') + (clubC ? ' club ' + clubC : '') + (ridotto ? ' moto ridotto' : ''); const ris = [];
   for (const [W, H, giudicaH] of MISURE) {
     const A = await apriCarriera166({ vp: { width: W, height: H }, mobile: true, init, nome: 'Collaudo Prepartita 509', patch: clubC ? null : null });
     if (clubC && A.W) await A.page.evaluate((c) => { const C = window.__CPM_CAREER; const cl = C.snapshot().club; C.patch({ club: { ...cl, c } }); }, clubC);
