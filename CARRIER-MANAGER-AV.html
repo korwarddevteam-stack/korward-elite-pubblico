@@ -57339,7 +57339,8 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
   const sigla=String((club&&(club.a||club.n))||"").slice(0,3).toUpperCase();
   const sOpp=(()=>{try{const o=String(opp||"");const v=(typeof CLUBS!=='undefined')?CLUBS.find(c=>c&&(c.n===o||c.name===o)):null;if(v&&v.a)return String(v.a).toUpperCase();
     const w=o.split(/\s+/).filter(x=>x&&!/^(fc|ac|as|sc|cf|ssc|us|afc|cd|sv|fk|sk|rc|real)$/i.test(x));return (w[0]||o).slice(0,3).toUpperCase();}catch(_e){return "";}})();
-  const ris=partita&&partita.hs!=null?(partita.hs+"–"+partita.as):null;
+  const fuori1360=(()=>{try{return _g1360()&&!!casa&&!!club&&casa.id!=null&&club.id!=null&&casa.id!==club.id;}catch(_e){return false;}})();/* [giro 1360] in trasferta la grafica TV mette prima chi ospita, come in tv */
+  const ris=partita&&partita.hs!=null?(fuori1360?(partita.as+"–"+partita.hs):(partita.hs+"–"+partita.as)):null;
   const stileBox=scala416?{position:"absolute",inset:0}:{position:"absolute",left:0,right:0,top:0,height:"31%"};
   return(<div aria-hidden="true" data-cpm-scena="intervista1187" style={{...stileBox,overflow:"hidden",background:"#06080d"}}>
     <div ref={ref} style={{position:"absolute",inset:0}}/>
@@ -57348,9 +57349,11 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
         <span style={{width:6,height:6,borderRadius:"50%",background:"#fff"}}/>LIVE</span>
       <span style={{padding:"2px 8px",borderRadius:4,background:"rgba(6,8,13,0.72)",color:"#e8edf6",fontFamily:FONT_TV,fontWeight:700,fontSize:12,letterSpacing:1,textTransform:"uppercase"}}>{ctx==="presentazione"?"Presentazione":"Conferenza stampa"}</span></div>
     {ris&&<div style={{position:"absolute",right:10,top:9,display:"flex",alignItems:"stretch",borderRadius:4,overflow:"hidden",fontFamily:FONT_TV,fontWeight:700,fontSize:13,pointerEvents:"none",boxShadow:"0 2px 8px rgba(0,0,0,0.5)"}}>
-      <span style={{padding:"2px 7px",background:(club&&club.c)||"#334155",color:"#fff"}}>{sigla}</span>
+      {fuori1360?<span data-cpm="tv1360-casa" style={{padding:"2px 7px",background:casa.c||"#1f2937",color:"#fff"}}>{sOpp||"CASA"}</span>
+        :<span style={{padding:"2px 7px",background:(club&&club.c)||"#334155",color:"#fff"}}>{sigla}</span>}
       <span style={{padding:"2px 8px",background:"#f4f6fb",color:"#0b1020",fontVariantNumeric:"tabular-nums"}}>{ris}</span>
-      <span style={{padding:"2px 7px",background:"#1f2937",color:"#fff"}}>{sOpp||"AVV"}</span></div>}
+      {fuori1360?<span style={{padding:"2px 7px",background:(club&&club.c)||"#334155",color:"#fff"}}>{sigla}</span>
+        :<span style={{padding:"2px 7px",background:"#1f2937",color:"#fff"}}>{sOpp||"AVV"}</span>}</div>}
     <div style={{position:"absolute",left:10,bottom:10,display:"flex",alignItems:"stretch",pointerEvents:"none",transform:lt?"translateX(0)":"translateX(-115%)",opacity:lt?1:0,transition:"transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s"}}>
       <span style={{width:5,background:(club&&club.c2)||"#f0b33a"}}/>
       <span style={{display:"flex",flexDirection:"column",justifyContent:"center",padding:"3px 10px 4px",background:"linear-gradient(90deg,rgba(6,8,13,0.92),rgba(6,8,13,0.72))"}}>
