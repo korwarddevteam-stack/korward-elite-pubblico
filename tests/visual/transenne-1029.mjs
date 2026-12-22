@@ -8,7 +8,9 @@ const srv = await startServer(); const b = await launchBrowser();
 async function braccio(rosso) {
   const page = await (await b.newContext({ viewport: { width: 412, height: 915 } })).newPage(); await installCdnRoutes(page);
   const errori = []; page.on('pageerror', e => errori.push(String(e)));
-  await page.addInitScript(r => { if (r) window.__CPM_NO_G1029U = 1; }, rosso);
+  /* [giro 1216] dal giro 1180 la scena unisce i pezzi fermi (_pullman1180): unisce anche le 484 scatole del braccio rosso, e i due bracci contavano
+     le stesse mesh (147 contro 146). Il giro 1180 si spegne in ENTRAMBI i bracci, come bordocampo-1029 col 1173: qui si misura solo la transenna. CPM_NO1216=1 = prima. */
+  await page.addInitScript(([r, x]) => { if (r) window.__CPM_NO_G1029U = 1; if (x) window.__CPM_NO_G1180 = 1; }, [rosso, !process.env.CPM_NO1216]);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 });
   await page.evaluate(([c, o]) => { const O = THREE.WebGLRenderer; const N = function (x) { const r = new O(x); window.__RR = r; const R = r.render.bind(r); r.render = (s, cm) => { window.__SC = s; return R(s, cm); }; return r; }; N.prototype = O.prototype; THREE.WebGLRenderer = N;
