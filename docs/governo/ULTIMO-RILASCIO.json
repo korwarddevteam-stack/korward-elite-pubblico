@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.532",
-  "precedente": "7.999.531",
-  "quando": "2026-12-22T06:06:32Z",
+  "versione": "7.999.533",
+  "precedente": "7.999.532",
+  "quando": "2026-12-22T07:59:08Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "trenino del giro sul ramo",
-  "nota": "audio piu leggero, sw.js precarica brano home e inno (giro 1133); causa nel riepilogo del treno (giro 1363)",
+  "nota": "rimessa laterale: stacco di scena in ritardo non rimette camera e sguardo (giro 1165)",
   "data": "2026-12-21T12:10:00Z"
 }
