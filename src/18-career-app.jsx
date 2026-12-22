@@ -12500,6 +12500,7 @@ const getThisWeekMatchday=()=>{
       {tab==="club"&&(()=>{
         const club=player.club;
         if(!club)return(
+          _g1260()?<Stato1260 tipo="bloccato" icona="🏟️" titolo="Ancora nessun club da professionista" testo="Qui vedrai il tuo club: rosa, tifosi, società e obiettivi." requisito={_g260()?"Completa il periodo in Primavera":"Completa il periodo U18"}/>:
           <Card style={{padding:"20px 16px",textAlign:"center"}}>
             <div style={{fontSize:FS.display,marginBottom:8}}>🏟️</div>
             <div style={{fontSize:FS.body,color:TH.muted}}>{_g260()?"Nessun club — completa il periodo in Primavera per unirti a un club professionistico.":"Nessun club — completa il periodo U18 per unirti a un club professionistico."}</div>

@@ -12,10 +12,11 @@ const OUT = 'out/stati-1260'; if (process.env.CPM_FOTO) fs.mkdirSync(OUT, { recu
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const righe = []; const errori = []; let tutteVerdi = true;
 const u18 = JSON.parse(JSON.stringify(SAVE)); u18.player.proStatus = 'u18';
+const noClub = JSON.parse(JSON.stringify(SAVE)); noClub.player.proStatus = 'u18'; noClub.player.club = null;
 const TABS = ['ufficio', 'coppe', 'standings', 'profile', 'club'];
 for (const [w, h, pc] of [[360, 740, 130], [412, 915, 100]]) {
   const tipi = {}; const difetti = [];
-  for (const [nome, save] of [['pro', SAVE], ['u18', u18]]) {
+  for (const [nome, save] of [['pro', SAVE], ['u18', u18], ['senza-club', noClub]]) {
     const page = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
     await installCdnRoutes(page);
     if (ROSSO) await page.addInitScript(() => { window.__CPM_NO_G1260 = 1; });
@@ -46,7 +47,8 @@ for (const [w, h, pc] of [[360, 740, 130], [412, 915, 100]]) {
     await page.close();
   }
   const nTipi = Object.keys(tipi).length;
-  const ok = nTipi >= 3 && !difetti.length;
+  const bloccati = (tipi.bloccato || []).length;
+  const ok = nTipi >= 3 && bloccati >= 2 && !difetti.length;
   if (!ok) tutteVerdi = false;
   righe.push(`${w}/${pc}%: tipi visti ${nTipi} (${Object.entries(tipi).map(([k, v]) => k + ' ' + v.length).join(' · ') || 'nessuno'}) · difetti ${difetti.length ? difetti.slice(0, 4).join(', ') : 'nessuno'} · ${ok ? 'VERDE' : 'ROSSO'}`);
   if (!ROSSO) for (const [k, v] of Object.entries(tipi)) righe.push(`   ${k}: ${[...new Set(v)].slice(0, 5).join(' | ')}`);
