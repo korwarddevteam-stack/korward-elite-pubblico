@@ -1189,6 +1189,17 @@ function creaCammino440(nation,tipo,sT){
   return{v:1254,tipo,sT,nation:n,squadre:[n,...opp],turni,fatto:false,esito:null,visto:false};
 }
 const _no1254=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1254;
+/* [giro 1351 · PO-1578] LA QUALIFICAZIONE NON E' UN'AMICHEVOLE. Misurato in carriera vera: la gara della sosta col CT (voce di calendario
+   con q440) giocata con «Simula» o «Avanza» lasciava nelle Notizie «🏳️ Amichevole (sim): 1-0 vs Svizzera» accanto a «Qualificazioni
+   Europeo, giornata 1: Italia 1-0 Svizzera», e nello storico della Nazionale la stessa gara come «Amichevole»; giocata dal vivo, la
+   lobby del CT diceva «Amichevole internazionale» e l'avviso «· Amichevole», e lo storico scriveva «(andata)» anche al ritorno.
+   Ora si usa il nome che la voce di calendario porta gia' (md.competition) e, nello storico, andata per le giornate 1-4 e ritorno per
+   le 5-8 (le prime quattro si giocano nella stagione prima). Rosso window.__CPM_NO_G1351 = le parole di prima. */
+const _no1351=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1351;
+function compNaz1351(md,vecchio){if(_no1351()||!md||!md.q440)return vecchio;return md.competition||vecchio;}
+function storiaNaz1351(p,md,vecchio){if(_no1351()||!md||!md.q440)return vecchio;const c=p&&p.cammino440;
+  const t=(c&&c.sT===md.s440&&c.tipo)||(String(md.competition||"").match(/Qualificazioni (\S+)/)||[])[1]||"Europeo";
+  return "Qualif. "+t+" ("+(md.q440<=4?"andata":"ritorno")+")";}
 /* [giro 1254] un salvataggio col girone vecchio si rifa' da solo: stesse avversarie, stesso ordine, i tuoi risultati restano (quelli
    giocati col CT e quelli simulati, che hanno lo stesso seme); le altre partite si rigiocano sul calendario nuovo. Se il girone era
    gia' chiuso, l'esito (qualificata o fuori) non cambia: le altre partite si rigiocano con un seme diverso finche' lo confermano. */
@@ -1365,7 +1376,7 @@ function NationalCallupScreen(props){
           <div style={{fontSize:FS.display,lineHeight:1,flexShrink:0}}>{nd.flag}</div>
           <div style={{minWidth:0,flex:1}}>
             <div style={{fontSize:FS.title,fontWeight:FW.bold,color:TH.text,lineHeight:1.2}}>Nazionale {nation}</div>
-            <div style={{fontSize:FS.small,color:TH.muted}}>Presenza n. {newCaps} · Amichevole internazionale</div>
+            <div style={{fontSize:FS.small,color:TH.muted}}>Presenza n. {newCaps} · {(!_no1351()&&data.comp)||"Amichevole internazionale"}</div>
           </div>
           <svg width="46" height="52" viewBox="0 0 92 104" aria-hidden style={{flexShrink:0}}>
             <path d="M23 13 Q11 16 7 26 L2 47 L21 49 L21 92 L71 92 L71 49 L90 47 L85 26 Q81 16 69 13 Q59 7 46 6 Q33 7 23 13Z" fill={nd.col} stroke={TH.cardBorder} strokeWidth="2"/>
@@ -1422,6 +1433,7 @@ function convocazione848(p,k){/* k: {tipo:'national'|'nationsCup'|'euroMondiale'
       else if(em.phase==="qualificazioni"){comp="Qualificazioni "+t;inizio=(em.qualMatchIdx||0)===0;}
       else{comp=t+" · eliminazione diretta";inizio=false;}}
     else if(k.tipo==="nationsCup"){const q=p.nationsCupQueue||{};comp="Coppa delle Nazioni";inizio=(q.matchIdx||0)===0;}
+    else if(k.tipo==="national"){const md=(p.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(p.week||1)&&m.q440);comp=compNaz1351(md,comp);}/* [giro 1351] */
     if(caps===0&&!fatte.prima)chiavi.push("prima");
     if(torneo&&!(fatte.tornei||[]).includes(torneo))chiavi.push("t:"+torneo);
     if(chiavi.length){const prima=chiavi[0]==="prima",tt=torneo?torneo.split("|")[0]:null;
