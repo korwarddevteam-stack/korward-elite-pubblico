@@ -10773,6 +10773,26 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               else{const c=CA[Math.min(ka++,CA.length-1)];M.m[j]={x:c[0],y:50+cs*c[1]};}}
             if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{window.__CPM_A2112={k:String(P.hlSitKey),n:Object.keys(M.m).length};}catch(_e){}}}
           return M.m[i]||null;};
+        /* [giro 1272 PO-1499, rosso __CPM_NO_G1272] LA PUNIZIONE DALLA FASCIA SI BATTE CON L'AREA PIENA. MISURATO (sonda punizioni, corpi
+           accesi, 412x915, fase di scelta, posizioni dei CORPI in area disegnata): gi14 «cross basso teso» 1 corpo, gi161 «defilata» 2, contro
+           7 sulla punizione centrale gi13 e 15 sul corner. I bersagli c'erano (avversari a 88-91) ma il congelamento di lettura teneva i corpi
+           dove la scena li aveva trovati, a 25-30 m; i nostri attaccanti stavano «al limite per la respinta» (pallone+6). Su una punizione
+           larga (|y-50| >= 20, da dove si crossa) ognuno ha il suo posto, come sul corner: nostri attaccanti e centrocampisti in area (primo
+           palo, dischetto, secondo palo, limite), da loro i marcatori accanto, la barriera (giro 375) resta la sua; alla prima lettura il
+           corpo e' gia' li'. Battitore, eroe, portieri e marcatore nominato dal motore restano ai loro canali. */
+        const _pun1272=(i)=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1272)return null;
+          if(!isHL||P.hlDef||!(P.hlType==="freekick"||P.hlSetPiece==="freekick"))return null;
+          const _bY=Number.isFinite(+P.ballY)?+P.ballY:50;if(Math.abs(_bY-50)<20)return null;
+          let M=sr.current._p1272;
+          if(!M||M.k!==P.hlSitKey){M=sr.current._p1272={k:P.hlSitKey,m:{}};const cs=_bY<50?-1:1;const _ss=P.stagedSpot&&P.stagedSpot.current;
+            const CA=[[93,1],[92,-6.5],[90,8],[88,-1.5],[86,-11],[84.5,10],[80,-4]],CH=[[91,2.5],[90,-7],[88.5,9.5],[86.5,-2.5],[84,-13],[80,6]];
+            const mk=P.marca143&&P.marca143.i;let ka=0,kh=0;
+            for(let j=0;j<all.length;j++){const q=all[j];if(!q||q.gk||(_ss&&j===_ss.taker)||(mk!=null&&j===mk))continue;
+              if(j<10){if(j===1||j===2)M.m[j]={x:50,y:50+(j===1?-12:12)};else if(j===3)M.m[j]={x:66,y:50-cs*16};else{const c=CH[kh++%CH.length];M.m[j]={x:c[0],y:50+cs*c[1]};}}
+              else if(j>=11&&j<=14)continue;/* barriera: giro 375 */
+              else{const c=CA[Math.min(ka++,CA.length-1)];M.m[j]={x:c[0],y:50+cs*c[1]};}}
+            if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{window.__CPM_P1272={k:String(P.hlSitKey),n:Object.keys(M.m).length};}catch(_e){}}}
+          return M.m[i]||null;};
         /* [giro hl2112 pezzo 11, rosso __CPM_NO_G2112K] IL RIGORE SI BATTE CON L'AREA VUOTA. MISURATO (sonda area, gi5/58, teatro acceso, fase
            di scelta, posizioni dei corpi): due avversari DENTRO l'area a 4-12 m dal dischetto e tutti i nostri a x <= 58, lontani dal limite.
            Al rigore la regola vuole tutti fuori dall'area e a 9,15 m dal pallone: qui ognuno ha il suo posto sul limite (fronte dell'area fuori
@@ -11021,6 +11041,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              battitore, l'eroe, i portieri e il marcatore nominato dal motore restano ai loro canali. */
           {const _a2112=_ang2112(i);if(_a2112){tx=_a2112.x;ty=_a2112.y;}}
           {const _r2=_rig2112(i);if(_r2){tx=_r2.x;ty=_r2.y;}}
+          {const _p2=_pun1272(i);if(_p2){tx=_p2.x;ty=_p2.y;}}/* [giro 1272] punizione dalla fascia con l'area piena */
           {const _ob=_tgPool[_tgN]||(_tgPool[_tgN]={});_tgN++;_ob.x=tx;_ob.y=ty;_ob.gk=false;_ob.hm=_hm;_ob.li=_li;_ob.att=_li>=8;_ob.def=_li>=1&&_li<=4;_ob.mur72=!(typeof window!=='undefined'&&window.__CPM_NO_MURO72)&&!_hm&&_li>=1&&_li<=4&&(P.hlType==="freekick"||P.hlSetPiece==="freekick");/* [7.999.73 collaudo Codex 001 gi81 «muro a 9 metri» ma difensori sparsi] i quattro della barriera: esenti dalla repulsione FRA DI LORO */_ob.m706=_m706f;_ob.b592=_b592;_ob.a592=_a592;_ob.r592=_r592;_ob.c592=tx;_tg.push(_ob);}
         }
         // HL STAGING (#1/#3) — PRIMO POSIZIONAMENTO coerente: all'avvio di un highlight la scena deve MOSTRARE i giocatori
@@ -11491,6 +11512,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             {const M=sr.current._a2112,_a2112=(M&&M.k===P.hlSitKey&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112G))?M.m[i]:null;
               if(_a2112&&!(M.p||(M.p={}))[i]&&pp.mesh!==hero){M.p[i]=1;const _sx=G2X(_a2112.x),_sz=G2Z(_a2112.y);
                 if(_CPM_TEST)pp.mesh._w798='s2112';pp.mesh.position.x=_sx;pp.mesh.position.z=_sz;pp.mesh._ctx=_sx;pp.mesh._ctz=_sz;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx;pp.mesh._pz=_sz;pp.mesh._frz685=null;}}
+            /* [giro 1272] punizione dalla fascia: alla prima lettura ognuno e' gia' al suo posto in area */
+            {const M=sr.current._p1272,_p2=(M&&M.k===P.hlSitKey&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G1272))?M.m[i]:null;
+              if(_p2&&!(M.p||(M.p={}))[i]&&pp.mesh!==hero){M.p[i]=1;const _sx=G2X(_p2.x),_sz=G2Z(_p2.y);
+                if(_CPM_TEST)pp.mesh._w798='s1272';pp.mesh.position.x=_sx;pp.mesh.position.z=_sz;pp.mesh._ctx=_sx;pp.mesh._ctz=_sz;pp.mesh._vx=0;pp.mesh._vz=0;pp.mesh._px=_sx;pp.mesh._pz=_sz;pp.mesh._frz685=null;}}
             /* [giro hl2112 pezzo 11] rigore: alla prima lettura ognuno e' gia' sul limite dell'area */
             {const M=sr.current._r2112,_r2=(M&&M.k===P.hlSitKey&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112K))?M.m[i]:null;
               if(_r2&&!(M.p||(M.p={}))[i]&&pp.mesh!==hero){M.p[i]=1;const _sx=G2X(_r2.x),_sz=G2Z(_r2.y);
@@ -15430,6 +15455,26 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
          cross, lanci), il bersaglio della camera scivola — con un peso che cresce da 10 a 16u di distanza, quindi senza salti — su
          un punto 13,5u dietro l'eroe e 5u in alto, entro i bordi del terreno, che guarda a meta' fra l'eroe e il pallone. Esclusi gli
          highlight difensivi (la storia e' chi interviene, 7.482) e il gol dell'eroe stesso vicino alla porta (pallone entro 10u). */
+      /* [giro 1272 PO-1499, rosso __CPM_NO_G1272B] LA PUNIZIONE DALLA FASCIA SI LEGGE DIETRO IL BATTITORE, VERSO L'AREA. MISURATO
+         (sonda punizioni gi14/gi15, corpi accesi, 412x915, fase di scelta, proiezione sul fotogramma disegnato): dischetto a ndc x 2,9/-3,0,
+         primo e secondo palo a 1,6-3,2 — l'area dove va il cross tre quadri FUORI dallo schermo; la camera stava a lato dell'eroe e
+         guardava lungo la linea laterale (la regia laterale 7.233 viene disfatta da taglia 7.505 e guinzaglio, che riportano lo sguardo
+         sull'eroe). In un quadro verticale battitore e area stanno insieme solo ALLINEATI: come la regia a due del giro 96a, il bersaglio
+         va 12 u dietro il battitore sulla retta battitore-area e guarda a meta' fra i due. Nell'esito il 96a riprende quando il pallone
+         vola via (pesa da 10 u). Le punizioni centrali hanno gia' la loro camera dietro il pallone (3D-7). */
+      sr.current._c1272v=false;
+      if(isHL&&hero&&!P.hlDef&&!P.ceremony&&!P.shootout&&P.hlType==="freekick"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1272B)){
+        const _fz1272=((P.playerY!=null?P.playerY:50)-50)*0.68;
+        if(Math.abs(_fz1272)>14){const _ax=AWAY_GOAL_X-5,_az=0,_dx=_ax-hero.position.x,_dz=_az-hero.position.z,_dd=Math.hypot(_dx,_dz)||1,_ux=_dx/_dd,_uz=_dz/_dd;
+          const _bk=12;tPx=clamp(hero.position.x-_ux*_bk,-53,53);tPz=clamp(hero.position.z-_uz*_bk,-36,36);tPy=5;
+          /* lo sguardo e' la BISETTRICE fra il busto del battitore e il centro dell'area: tutti e due a meta' quadro dal centro, cosi'
+             i richiami dell'eroe (azimut/elevazione 7.410) non hanno niente da correggere */
+          let _hx=hero.position.x-tPx,_hy=0.9-tPy,_hz=hero.position.z-tPz,_hn=Math.hypot(_hx,_hy,_hz)||1;let _bx=_ax-tPx,_by=0.4-tPy,_bz=_az-tPz,_bn=Math.hypot(_bx,_by,_bz)||1;
+          const _mx=_hx/_hn+_bx/_bn,_my=_hy/_hn+_by/_bn,_mz=_hz/_hn+_bz/_bn,_mn=Math.hypot(_mx,_my,_mz)||1;
+          const _L=(_my<0)?Math.min(20,(tPy-0.5)/(-_my/_mn)):20;/* stessa direzione, punto guardato sopra il prato */tLx=tPx+_mx/_mn*_L;tLy=tPy+_my/_mn*_L;tLz=tPz+_mz/_mn*_L;
+sr.current._c1272v=true;
+          if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{const _c=window.__CPM_C1272||(window.__CPM_C1272={});_c.k=String(P.hlSitKey);_c.ph=String(P.matchPhase||'');(_c.fasi||(_c.fasi={}))[_c.ph]=1;}catch(_e){}}}
+      }
       if(isResult&&hero&&ball&&!P.hlDef&&!P.ceremony&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G96D3)){
         const _dx96=ball.position.x-hero.position.x,_dz96=ball.position.z-hero.position.z,_d96=Math.hypot(_dx96,_dz96);
         const _w96=clamp((_d96-10)/6,0,1);
@@ -15924,7 +15969,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
          a 2fps recupera i fotogrammi mancanti. Cambia SOLO la velocita' di convergenza della camera —
          bersagli, reti e ordine delle passate restano intatti; kp=0 (attesa stacco) resta 0. */
       /* [7.708 — PROVATO E REVOCATO CON LE SUE MISURE: «la camera corre in tempo reale»] La direttiva PO «i test con GLB ON» ha smascherato la camera CONGELATA nell'headless lento (fuori quadro 23% contro 8%): il clock di scena tappato a 0,05s/fotogramma rende i lerp per-FOTOGRAMMA, quindi SOTTO i 20fps la regia panora in tempo-di-scena. Rimedio provato: fattore riscalato su 1-(1-k)^(dtReale/dt). Ha funzionato dove doveva (fuori quadro 23%→0% in GLB ON) ma ha toccato cio' che non doveva: il banco tremore, in tre tarature di perimetro (globale · saliente · saliente+!isHL), ha prodotto scene 007 a 1,4/3,9/3,6 inversioni/s (v3: 1 sporca su 4 giri) contro il rosso pulito 2/2 (max 0,36/0,53). Ipotesi a verbale: con la convergenza rapida la camera arriva alle scene eroe SOTTO la soglia dello stacco-nero (_dSnap<=6), niente snap duro, e i lerp negoziano con le reti sugli ultimi metri — il duello che il 7.704 aveva spento. E il difetto curato vive SOLO sotto i 20fps (sopra, il tappo non morde): nessuna prova che il telefono del PO ci scenda. Costo misurato sul metro sacro, beneficio non provato sul dispositivo: revocato. CHI RIPRENDE: prima misuri gli fps del telefono; poi la strada giusta e' probabilmente lo SNAP D'INGRESSO scena piu' permissivo, non il riscalo. */
-      if(typeof window!=='undefined'&&window.__CPM_CAMT767ON){try{window.__CPM_PROJ767=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return{x:+v.x.toFixed(3),y:+v.y.toFixed(3),z:+v.z.toFixed(3)};};window.__CPM_CAMT767={tPx:+tPx.toFixed(1),tPy:+tPy.toFixed(1),tPz:+tPz.toFixed(1),tLx:+tLx.toFixed(1),tLy:+tLy.toFixed(1),tLz:+tLz.toFixed(1),kp:+kp.toFixed(4),kl:+kl.toFixed(4),fov:+(camera.fov||0).toFixed(1),cx:+camera.position.x.toFixed(1),cy:+camera.position.y.toFixed(1),cz:+camera.position.z.toFixed(1),lx:+camLook.x.toFixed(1),ly:+camLook.y.toFixed(1),lz:+camLook.z.toFixed(1),sal:!!P.salienteOn,hl:+(camHL||0).toFixed(2),isHL:!!isHL,ph:P.matchPhase||null,tocc:(sr.current._tocc503||[]).slice(-6),hs94:(typeof hero!=='undefined'&&hero&&hero.position)?(()=>{const _v94=hero.position.clone();_v94.y+=0.9;_v94.project(camera);return[+_v94.x.toFixed(3),+_v94.y.toFixed(3)];})():null};}catch(_e767){}}/* [7.767 strumentazione test-only] i bersagli della regia PRIMA del liscio: senza, «lo sguardo e' dieci unita' lontano dal pallone» non distingue un lerp lento da un bersaglio sbagliato */
+      if(typeof window!=='undefined'&&window.__CPM_CAMT767ON){try{window.__CPM_PROJ767=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return{x:+v.x.toFixed(3),y:+v.y.toFixed(3),z:+v.z.toFixed(3)};};window.__CPM_CAMT767={ht:P.hlType||null,hsp:P.hlSetPiece||null,tPx:+tPx.toFixed(1),tPy:+tPy.toFixed(1),tPz:+tPz.toFixed(1),tLx:+tLx.toFixed(1),tLy:+tLy.toFixed(1),tLz:+tLz.toFixed(1),kp:+kp.toFixed(4),kl:+kl.toFixed(4),fov:+(camera.fov||0).toFixed(1),cx:+camera.position.x.toFixed(1),cy:+camera.position.y.toFixed(1),cz:+camera.position.z.toFixed(1),lx:+camLook.x.toFixed(1),ly:+camLook.y.toFixed(1),lz:+camLook.z.toFixed(1),sal:!!P.salienteOn,hl:+(camHL||0).toFixed(2),isHL:!!isHL,ph:P.matchPhase||null,tocc:(sr.current._tocc503||[]).slice(-6),hs94:(typeof hero!=='undefined'&&hero&&hero.position)?(()=>{const _v94=hero.position.clone();_v94.y+=0.9;_v94.project(camera);return[+_v94.x.toFixed(3),+_v94.y.toFixed(3)];})():null};}catch(_e767){}}/* [7.767 strumentazione test-only] i bersagli della regia PRIMA del liscio: senza, «lo sguardo e' dieci unita' lontano dal pallone» non distingue un lerp lento da un bersaglio sbagliato */
       /* [22/09 POC — POSIZIONE della camera della presa, solo review. Rosso __CPM_NO_PRESACAM] MISURATO: scritta
          dopo questo lerp, la passata cambiava solo lo sguardo (tP* si ricalcola da capo al fotogramma dopo) —
          portiere nel quadro solo dal contatto, alto 0,06-0,09. Qui la posizione; al primo fotogramma della presa
@@ -16104,6 +16149,9 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
            /* sotto il velo dell'intro («Tocca per iniziare») la camera si mette subito in posto: il taglio non si vede, e col solo lerp
               arrivava a pallone gia' in volo (misurato: battitore fuori quadro per tutta la presa) */
            if(_vel||_sn)camera.position.set(tPx,tPy,tPz);_S2.sn=_sn;sr.current._vel2112=_vel;}}}
+      /* [giro 1272, rosso __CPM_NO_G1272B] punizione dalla fascia: sotto il velo dell'intro la camera e' gia' dietro il battitore (col solo lerp,
+         da una scena all'altra, arrivava a scelta aperta con l'area ancora fuori dal quadro) */
+      if(sr.current._c1272v&&P.matchPhase==='hl_intro'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1272B)){camera.position.set(tPx,tPy,tPz);sr.current._vel2112=true;if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{const _c=window.__CPM_C1272||(window.__CPM_C1272={});_c.snap=(_c.snap|0)+1;_c.sk=String(P.hlSitKey);}catch(_e){}}}
 if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.current._tr42||[]).push('lerp:'+tPx.toFixed(1)+','+tPy.toFixed(1)+','+tPz.toFixed(1)+'|'+tLx.toFixed(1)+','+tLz.toFixed(1));}catch(_e){}}/* [giro 42 testimone] */
             camera.position.x+=(tPx-camera.position.x)*kp;camera.position.y+=(tPy-camera.position.y)*kp;camera.position.z+=(tPz-camera.position.z)*kp;
       /* [7.507.0 codice 007 — IL BERSAGLIO DELLO SGUARDO E' LEGALE PRIMA DEL LERP]
@@ -16818,6 +16866,21 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             if(P.ceremony&&!(window.__CPM_NO_PREMIO23)&&(P.ceremony.kind||'league')!=='promo'&&(P.ceremony.kind||'league')!=='bigwin'&&!P.ceremony.light)_ord.filter(x=>x.av._team==='home').forEach(x=>_tieni.add(x.index));/* [24/09 POC] PREMIAZIONE DI SQUADRA: in foto c'e' tutta la squadra, non l'eroe e i tre piu' vicini */
             _ord.filter(x=>x.index!==0&&(x.av._gName||x.av._gPrev)).forEach(x=>_tieni.add(x.index));/* chi sta gia' facendo un gesto resta: spegnerlo a meta' azione si vedrebbe */
             {const _c9=sr.current._carta9;if(_c9){const _tm=_c9.m||((_c9.idx===21)?hero:(sr.current.players&&sr.current.players[_c9.idx]&&sr.current.players[_c9.idx].mesh));_ord.filter(x=>x.av._isRef||(_tm&&x.av.proc===_tm)).forEach(x=>_tieni.add(x.index));}}/* [7.999.9] col cartellino in scena si disegnano anche l'arbitro e il colpevole */
+            /* [giro 1272 PO-1499, rosso __CPM_NO_G1272C] SUL PIAZZATO SI VEDE CHI ASPETTA IN AREA. MISURATO (sonda punizioni, corpi accesi,
+               412x915, fase di scelta): il roster cinematografico disegna eroe, portiere e i tre piu' vicini al PALLONE — su punizione
+               larga e corner sono la barriera o chi sta alla bandierina: 5 corpi su 23, e l'area dove va il pallone vuota a schermo anche
+               con 11 giocatori dentro (posizioni misurate). Su corner, punizione e rimessa d'attacco si disegnano anche i corpi nel quadro
+               dentro l'area avversaria (al massimo 12, i piu' vicini al dischetto): sono gia' al livello di dettaglio piu' leggero. */
+            {const _ss1272=P.stagedSpot&&P.stagedSpot.current;
+              if(isHL&&!P.hlDef&&!P.shootout&&!P.ceremony&&!window.__CPM_NO_G1272C&&(P.hlType==="freekick"||P.hlSetPiece==="freekick"||(_ss1272&&(_ss1272.at==="corner"||_ss1272.at==="throw")))){
+                const S=sr.current;if(!S._frs1272){S._frs1272=new THREE.Frustum();S._pm1272=new THREE.Matrix4();S._sph1272=new THREE.Sphere();}
+                S._pm1272.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);S._frs1272.setFromProjectionMatrix(S._pm1272);
+                const _c=[];for(const x of _ord){if(_tieni.has(x.index)||x.av._isRef)continue;const q=x.av.proc&&x.av.proc.position;if(!q||q.x<32.1-1.5||Math.abs(q.z)>20.16+1.5)continue;
+                  S._sph1272.center.set(q.x,1.0,q.z);S._sph1272.radius=1.2;if(!S._frs1272.intersectsSphere(S._sph1272))continue;_c.push({i:x.index,d:Math.hypot(q.x-37.6,q.z)});}
+                _c.sort((a,b)=>a.d-b.d);for(let k=0;k<_c.length&&k<12;k++)_tieni.add(_c[k].i);
+                /* la barriera e' intera: i quattro di _w72 di questa scena (prima se ne disegnavano 2-3, i piu' vicini al pallone) */
+                if(S._w72&&S.players){for(let i=0;i<S._w72.length;i++){const w=S._w72[i];if(!w||w.k!==P.hlSitKey)continue;const m=S.players[i]&&S.players[i].mesh;if(!m)continue;const x=_ord.find(o=>o.av.proc===m);if(x)_tieni.add(x.index);}}
+                if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_R1272={k:String(P.hlSitKey),n:Math.min(12,_c.length)};}}
             glbAvatars.forEach((av,index)=>{if(av&&av.root)av.root.visible=_tieni.has(index);});
             const _conta={lod0:0,lod1:0,lod2:0};
             glbAvatars.forEach(av=>{const l=av&&av._cgLod;if(l&&_conta[l]!==undefined)_conta[l]++;});
