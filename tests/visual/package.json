@@ -879,6 +879,7 @@
     "tiro-murato-1349": "node tiro-murato-1349.mjs",
     "parate-1351": "node parate-1351.mjs",
     "pullman-1315": "CPM_PROVA_ROSSO=1 node pullman-1315.mjs",
+    "pullman-1401": "node pullman-1401.mjs",
     "ufficio-1311": "CPM_PROVA_ROSSO=1 node ufficio-1311.mjs",
     "statura-1096": "node statura-1096.mjs && CPM_ROSSO=1 node statura-1096.mjs",
     "bimbi-1095": "node bimbi-1095-g.mjs && CPM_ROSSO=1 node bimbi-1095-g.mjs",
