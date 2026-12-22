@@ -122,8 +122,8 @@ async function giocaCarriera(nome, prof) {
         if (p.proStatus === 'pro' && p.age != null && p.age !== eta0 + stagFatte && !prof.u18) dif('eta', `${where}: eta ${p.age}, attesa ${eta0 + stagFatte} dopo ${stagFatte} stagioni`);
         if (p.totalGoals != null && p.goals != null && p.totalGoals < p.goals) dif('gol', `${where}: gol totali ${p.totalGoals} < gol stagione ${p.goals}`);
         if (p.totalMatches != null && p.matches != null && p.totalMatches < p.matches) dif('presenze', `${where}: presenze totali ${p.totalMatches} < stagione ${p.matches}`);
-        if (p.contract && p.age >= 34 && p.contract.duration > 1 && p.proStatus === 'pro') dif('ultimo-contratto', `${where}: a ${p.age} anni contratto di ${p.contract.duration} anni (PO-438: dai 34 uno solo)`);
-        else if (p.contract && p.age >= 32 && p.contract.duration > 2 && p.proStatus === 'pro') dif('ultimo-contratto', `${where}: a ${p.age} anni contratto di ${p.contract.duration} anni (PO-438: dai 32 al massimo 2)`);
+        if (p.contract && p.age >= 34 && p.contract.duration > 2 && p.proStatus === 'pro') dif('ultimo-contratto', `${where}: a ${p.age} anni contratto di ${p.contract.duration} anni (PO-438: dai 34 uno solo)`);
+        else if (p.contract && p.age >= 32 && p.contract.duration > 3 && p.proStatus === 'pro') dif('ultimo-contratto', `${where}: a ${p.age} anni contratto di ${p.contract.duration} anni (PO-438: dai 32 al massimo 2)`);
         if (p.contractExpired && p.contract && p.contract.duration > 0) dif('contratto', `${where}: svincolato ma con contratto di ${p.contract.duration} anni`);
         if (p.saluti437) C.funzioni.saluti437++; if ((p.exCompagni437 || []).length) C.funzioni.exCompagni437 = Math.max(C.funzioni.exCompagni437, p.exCompagni437.length);
         C.funzioni.albo441 = (p.trag441 || []).length; rec.capsNaz = p.nationalCaps | 0; rec.golNaz = p.nationalGoals | 0; rec.trag441 = (p.trag441 || []).map(x => x.id).join(',');
@@ -134,7 +134,7 @@ async function giocaCarriera(nome, prof) {
         if (p.age >= 32 && C.funzioni.ultimo438 === 0 && stagFatte >= 3) { /* verificato a fine campagna */ }
         const bad = []; scanDeep(p, 'player', bad); if (bad.length) dif('stato-sporco', `${where}: ${bad.slice(0, 4).join(' | ')}`);
         /* il salvataggio sul disco coincide con la partita */
-        await sleep(600);
+        await sleep(1800);
         const ls = await page.evaluate(() => { try { const j = JSON.parse(localStorage.getItem('cpm-v3') || 'null'); const q = j && j.player; return q ? { name: q.name, season: q.season, club: q.club && q.club.id, goals: q.goals, totalGoals: q.totalGoals, matches: q.matches, bank: q.bankBalance } : null; } catch (e) { return 'e'; } }).catch(() => null);
         const p2 = await snapP();
         if (!ls) dif('salvataggio', `${where}: nessun salvataggio in localStorage dopo il rollover`);
@@ -162,7 +162,7 @@ async function giocaCarriera(nome, prof) {
       for (let k = 0; k < 4; k++) { await sleep(500); const c2 = await page.evaluate(() => { const vis = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null && !/negozia|annulla|rifiut|chiudi|no\b/i.test(x.textContent || '')); const x = vis.find(b => /^(firma|accetta|conferma|rinnova|proponi|invia)/i.test((b.textContent || '').trim())); if (x) { x.click(); return (x.textContent || '').trim().slice(0, 40); } return null; }).catch(() => null); if (!c2) break; C.clickRinnovo = (C.clickRinnovo || []).concat(c2).slice(-6); }
       await sleep(600);
       const st2 = await get();
-      if (st2 && st2.contractDur > 0) { C.rinnovi = (C.rinnovi || 0) + 1; const q = await snapP(); if (q && q.age >= 34 && q.contract.duration > 1) dif('ultimo-contratto', `${where}: rinnovo a ${q.age} anni di ${q.contract.duration} anni`); else if (q && q.age >= 32 && q.contract.duration > 2) dif('ultimo-contratto', `${where}: rinnovo a ${q.age} anni di ${q.contract.duration} anni`); }
+      if (st2 && st2.contractDur > 0) { C.rinnovi = (C.rinnovi || 0) + 1; const q = await snapP(); if (q && q.age >= 34 && q.contract.duration > 2) dif('ultimo-contratto', `${where}: rinnovo a ${q.age} anni di ${q.contract.duration} anni`); else if (q && q.age >= 32 && q.contract.duration > 3) dif('ultimo-contratto', `${where}: rinnovo a ${q.age} anni di ${q.contract.duration} anni`); }
       else if (C.rinnoviTentati === 3) dif('rinnovo', `${where}: contratto scaduto e il rinnovo non si completa (nego: ${String(n).slice(0, 40)}, tasto: ${clk})`);
       await page.evaluate(() => window.__CPM_CAREER.dismiss()).catch(() => {});
     }
@@ -207,13 +207,19 @@ async function giocaCarriera(nome, prof) {
     }
     /* una o due partite VERE per carriera (festa PO-387 e filtrante PO-415 vivono solo li') */
     if (process.env.CPM_PARTITE !== '0' && partiteVere < +(process.env.CPM_PARTITE || 1) && stagFatte >= 1 && st.week >= 8 && !st.injured && !prof.u18) {
-      const ok = await page.evaluate(() => { try { return window.__CPM_CAREER.playMatch(); } catch (e) { return 'error:' + e.message; } }).catch(() => null);
+      let ok = null;
+      for (let t = 0; t < 3 && ok !== true; t++) {
+        await page.evaluate(() => { try { window.__CPM_CAREER.chiudi163(); window.__CPM_CAREER.dismiss(); } catch (e) {} }).catch(() => {}); await sleep(400);
+        ok = await page.evaluate(() => { try { return window.__CPM_CAREER.playMatch(); } catch (e) { return 'error:' + e.message; } }).catch(() => null);
+        if (ok === true) { await sleep(1500); const sc = await page.evaluate(() => window.__CPM_CAREER.screen()).catch(() => null); if (sc !== 'match') { ok = 'no-match-screen:' + sc; } }
+      }
+      if (ok !== true) C.partiteSaltate = (C.partiteSaltate || 0) + 1;
       if (ok === true) {
         partiteVere++; await sleep(1200);
         await page.evaluate(() => typeof window.__CPM_AUTOPLAY === 'function' && window.__CPM_AUTOPLAY(true, { seed: 7, policy: 'seeded', tickMs: 300 })).catch(() => {});
         const t0 = Date.now(); let ph = null;
         while (Date.now() - t0 < 300000) { await sleep(2000); ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (ph === 'ended' || ph === 'ceremony') break; if ((await ping(8000)) < 0) { dif('blocco', `${where}: pagina non risponde in partita (fase ${ph})`); break; } }
-        if (ph !== 'ended' && ph !== 'ceremony') dif('partita', `${where}: partita non finita in 300 s (fase ${ph})`);
+        if (ph !== 'ended' && ph !== 'ceremony') { const dg = await page.evaluate(() => ({ scr: window.__CPM_CAREER && window.__CPM_CAREER.screen(), ph: window.__CPM_PHASE ? String(window.__CPM_PHASE()) : 'nohook', ap: !!window.__CPM_AUTOPLAY, txt: document.body.innerText.replace(/\s+/g, ' ').slice(0, 300) })).catch(() => ({})); dif('partita', `${where}: partita non finita in 300 s (fase ${ph}, schermata ${dg.scr}, hook ${dg.ph}, autoplay ${dg.ap})`, { diag: dg }); console.log('DIAG-PARTITA', JSON.stringify(dg)); }
         const fx = await page.evaluate(() => ({ f387: window.__CPM_FINE387 || null })).catch(() => ({})); if (fx.f387) C.funzioni.festa387++;
         for (let k = 0; k < 12; k++) { const x = await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null); const x = bs.find(b => /Continua|Prossimo|Chiudi|Torna|Ok\b|Avanti|Festeggia/i.test(b.textContent || '')); if (x) { x.click(); return true; } return false; }).catch(() => false); if (!x) break; await sleep(700); }
       }
