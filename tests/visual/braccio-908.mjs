@@ -9,6 +9,10 @@
    Verde: su ENTRAMBE le clip l'eccesso massimo sui vicini <= SALTI gradi e il metro vede un salto provocato di 30 gradi (>= PROVA).
    Rosso: con __CPM_NO_G908, «clap twice hand up» deve superare SALTI. «Non giudicato» = rosso. Soglie fissate dopo la misura, mai da
    abbassare. Verde e rosso stampati per ultimi.
+   [giro 1208 · PO-1434] Il rosso porta anche __CPM_NO_G1029P (la «idle» di prima, con bacino e gambe che si muovono). Dal giro 1029
+   la idle ha le gambe ferme e lo scatto del rosso era sceso da 10-11 a 5,8-6,7 gradi (sotto SALTI: il rosso non vedeva piu' il difetto;
+   commit trovato per bisezione, ee66eeed). Misurato sulla 7.999.531: solo NO_G908 5,97 · solo NO_G1029P 2,44 · tutti e due 11,6 (due
+   corse, a 0,26 s come nel giro 908). Il verde resta il gioco di oggi. CPM_NO1208=1 = rosso di prima (solo NO_G908).
    Uso: node braccio-908.mjs   (CPM_SOLO=verde|rosso per provarne una parte: una corsa parziale NON vale come guardiano) */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -26,7 +30,7 @@ if (SOLO !== 'rosso') for (const clip of CLIP) {
   else if (!(c.salti.max <= SALTI)) ko.push(`verde ${clip}: scatto ${c.salti.max}° piu' dei vicini (${c.salti.osso} a ${c.salti.t} s) > ${SALTI}`);
 }
 if (SOLO !== 'verde') {
-  const c = await M.misuraC(browser, port, ['__CPM_NO_G908'], { clip: CLIP[0] }); delete c.primi; R.push(c);
+  const c = await M.misuraC(browser, port, ['__CPM_NO_G908', ...(process.env.CPM_NO1208 ? [] : ['__CPM_NO_G1029P'])], { clip: CLIP[0] }); delete c.primi; R.push(c);
   if (!giudicabile(c)) ko.push(`rosso: non giudicato (${c.errore || `campioni ${c.campioni}, prova ${c.prova}`})`);
   else if (!(c.salti.max > SALTI)) ko.push(`rosso __CPM_NO_G908: lo scatto non torna (${c.salti.max}° <= ${SALTI})`);
 }
