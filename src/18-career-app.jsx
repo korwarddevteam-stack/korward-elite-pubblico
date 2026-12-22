@@ -11959,7 +11959,7 @@ const getThisWeekMatchday=()=>{
                 );
               })()}
               {(player.cup.results||[]).length===0&&!player.cup.eliminated&&!player.cup.champion&&(
-                <div style={{fontSize:FS.caption,color:TH.faint}}>Nessun turno disputato ancora questa stagione.</div>
+                (_g1260()?<Stato1260 compatto tipo="attesa" icona="🏆" titolo="Il tabellone ti aspetta" testo="Nessun turno giocato ancora in questa stagione: il primo arriva col calendario della coppa."/>:<div style={{fontSize:FS.caption,color:TH.faint}}>Nessun turno disputato ancora questa stagione.</div>)
               )}
             </Card></Fisarmonica>
           )}
@@ -12294,7 +12294,7 @@ const getThisWeekMatchday=()=>{
                     <span className="cpm-num" style={{color:TH.muted}}>×{n}</span>
                   </div>))}
               </div>}
-              {!rows.length&&<div style={{fontSize:FS.caption,color:TH.muted,padding:"4px 0"}}>Nessuna stagione giocata ancora in questa lega: l'albo si scrive a fine stagione.</div>}
+              {!rows.length&&(_g1260()?<Stato1260 compatto tipo="attesa" icona="📜" titolo="L'albo è ancora bianco" testo="Nessuna stagione giocata ancora in questa lega." quando="a fine stagione"/>:<div style={{fontSize:FS.caption,color:TH.muted,padding:"4px 0"}}>Nessuna stagione giocata ancora in questa lega: l'albo si scrive a fine stagione.</div>)}
               {rows.map((e,i)=>(
                 <div key={e.s+(e.inProgress?"c":"")} data-cpm="albo340-stagione" style={{display:"flex",alignItems:"flex-start",gap:8,padding:"6px 4px",borderTop:i>0?"1px solid "+TH.divider:"none"}}>
                   <div className="cpm-num" style={{minWidth:28,textAlign:"center",fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted}}>S.{e.s}</div>
@@ -12937,7 +12937,7 @@ const getThisWeekMatchday=()=>{
             )}
             {(lgTrophies.length+cupTrophies.length+euTrophies.length===0)&&(player.proStatus||"u18")==="pro"&&(
               <Fisarmonica id="s24-bacheca" titolo={<>Bacheca — {club.n}</>}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"7px 12px",textAlign:"center"}}>
-                <div style={{fontSize:FS.caption,color:TH.faint}}>Nessun trofeo ancora. Questa stagione è quella giusta!</div>
+                {_g1260()?<Stato1260 compatto tipo="vuoto" icona="🏆" titolo="Bacheca vuota, per ora" testo="Il primo trofeo con questo club va qui. Questa stagione è quella giusta!"/>:<div style={{fontSize:FS.caption,color:TH.faint}}>Nessun trofeo ancora. Questa stagione è quella giusta!</div>}
               </Card></Fisarmonica>
             )}
           {/* Sprint 24A — Lo Spogliatoio card */}
@@ -14131,6 +14131,7 @@ const getThisWeekMatchday=()=>{
                    4 settimane), l'ultima in verde; sopra, la differenza con il mese prima. Solo dati veri: con meno di due mesi lo dice. Rosso __CPM_NO_PATR303 */
                   if(typeof window!=='undefined'&&window.__CPM_NO_PATR303)return null;
                   const _ser=(Array.isArray(player.patrimonio303)?player.patrimonio303:[]).filter(x=>x&&typeof x.v==="number").slice(-12);
+                  if(_ser.length<2&&_g1260())return(<Stato1260 data-cpm="patrimonio303" data-punti={_ser.length} compatto tipo="attesa" icona="📈" titolo={_ser.length?"Primo mese registrato":"Il grafico parte da qui"} testo="Un punto ogni 4 settimane di gioco: col secondo compaiono le barre e la differenza col mese prima." quando={_ser.length?"tra 4 settimane":"ogni 4 settimane"} style={{marginTop:SP.sm}}/>);
                   if(_ser.length<2)return(<div data-cpm="patrimonio303" data-punti={_ser.length} style={{marginTop:SP.sm,fontSize:FS.caption,color:TH.muted,lineHeight:1.4}}>{_ser.length?"Primo mese registrato: il grafico del patrimonio si riempie un punto ogni 4 settimane.":"Lo storico del patrimonio parte da qui: un punto ogni 4 settimane di gioco."}</div>);
                   const _vs=_ser.map(x=>x.v),_mn=Math.min(..._vs),_mx=Math.max(..._vs),_d=_vs[_vs.length-1]-_vs[_vs.length-2];
                   return(<div data-cpm="patrimonio303" data-punti={_ser.length} style={{marginTop:SP.sm}}>
@@ -14290,8 +14291,8 @@ const getThisWeekMatchday=()=>{
                   {_tm.map((t,i)=><div key={t.name} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,padding:"6px 0",borderTop:i>0?"1px solid "+TH.cardBorder:"none"}}>
                     <span style={{fontSize:FS.small,color:TH.text,fontWeight:FW.bold}}>{t.name}</span><span style={{fontSize:FS.caption,color:TH.muted}}>{((TEAMMATE_ARCHETYPES.find(a=>a.id===t.archetype)||{}).name)||"Compagno"}{t.bond!=null?" · legame "+t.bond+"%":""}</span></div>)}
                 </Card>}
-                <div style={{fontSize:FS.caption,color:TH.faint,textAlign:"center",lineHeight:1.4,padding:"2px 8px"}}>L'ufficio completo (patrimonio, staff privato, investimenti) si apre col primo contratto da professionista.</div>
-              </div>);})():<Card style={{padding:"20px",textAlign:"center",fontSize:FS.small,color:TH.muted}}>L'ufficio si apre col primo contratto da professionista: qui gestirai patrimonio, staff privato e investimenti.</Card>):null):!player.hasAgent?(
+                {_g1260()?<Stato1260 compatto tipo="bloccato" icona="🏢" titolo="L'ufficio completo è ancora chiuso" testo="Patrimonio, staff privato e investimenti." requisito="Si apre col primo contratto da professionista"/>:<div style={{fontSize:FS.caption,color:TH.faint,textAlign:"center",lineHeight:1.4,padding:"2px 8px"}}>L'ufficio completo (patrimonio, staff privato, investimenti) si apre col primo contratto da professionista.</div>}
+              </div>);})():(_g1260()?<Stato1260 tipo="bloccato" icona="🏢" titolo="L'ufficio si apre da professionista" testo="Qui gestirai patrimonio, staff privato e investimenti." requisito="Firma il primo contratto da professionista"/>:<Card style={{padding:"20px",textAlign:"center",fontSize:FS.small,color:TH.muted}}>L'ufficio si apre col primo contratto da professionista: qui gestirai patrimonio, staff privato e investimenti.</Card>)):null):!player.hasAgent?(
               <Card style={{padding:"20px",textAlign:"center"}}>
                 <div style={{marginBottom:8,display:"flex",justifyContent:"center",opacity:0.9}}><Figurina tipo="procuratore" chiave="procuratore-libero" larg={40}/></div>
                 <div style={{fontSize:FS.body,fontWeight:900,color:TH.text,marginBottom:6}}>Nessun procuratore</div>
@@ -15474,7 +15475,7 @@ const getThisWeekMatchday=()=>{
                       </div>)):
                       <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:2}}>{giocata?"Torneo non ancora iniziato.":"Questa coppa non la stai giocando: il gioco ne simula solo il vincitore, non i marcatori."}</div>}
                     <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,margin:"10px 0 4px"}}>Edizioni passate</div>
-                    {!edizioni.length&&<div style={{fontSize:FS.caption,color:TH.muted}}>Nessuna edizione registrata ancora: lo storico si scrive a fine stagione.</div>}
+                    {!edizioni.length&&(_g1260()?<Stato1260 compatto tipo="attesa" icona="📜" titolo="Nessuna edizione registrata" testo="Lo storico di questa coppa si scrive quando finisce." quando="a fine stagione"/>:<div style={{fontSize:FS.caption,color:TH.muted}}>Nessuna edizione registrata ancora: lo storico si scrive a fine stagione.</div>)}
                     {edizioni.map((e,i)=>(
                       <div key={e.s} data-cpm="coppe340-edizione" style={{display:"flex",alignItems:"flex-start",gap:8,padding:"5px 4px",borderTop:i>0?"1px solid "+TH.divider:"none"}}>
                         <div className="cpm-num" style={{minWidth:28,textAlign:"center",fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted}}>S.{e.s}</div>
