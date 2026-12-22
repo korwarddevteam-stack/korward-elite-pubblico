@@ -18051,7 +18051,14 @@ function copri233(host,urls,pr,nome){try{if(!_g233()||!host||typeof document==='
     el.innerHTML='<div style="font-size:34px;margin-bottom:8px">🏟️</div><div style="font-size:15px;font-weight:900;color:#f59e0b;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:8px">Caricamento dei giocatori</div><div style="font-size:13px;color:rgba(255,255,255,0.78);line-height:1.5;max-width:320px;margin-bottom:14px">Stiamo scaricando i giocatori 3D. Con una connessione lenta serve qualche secondo.</div><div data-binario302 style="width:min(260px,70%);height:8px;background:'+(_g302()?TINTE.tasto:'rgba(255,255,255,0.14)')+';border-radius:999px;overflow:hidden"><div data-b style="height:100%;width:4%;background:'+(_g302()?_sfum302():'#f59e0b')+';border-radius:999px;transition:width .3s linear"></div></div><div data-p style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.6);font-variant-numeric:tabular-nums">0%</div>';}
     try{host.appendChild(el);reg.vista=true;}catch(_e){}agg();iv=setInterval(agg,250);_pillola233();},250);
   const via=(esito)=>{if(finito)return;finito=true;clearTimeout(tm);if(iv)clearInterval(iv);reg.ms=Date.now()-t0;reg.esito=esito||'tolta';try{if(el&&el.parentNode)el.parentNode.removeChild(el);}catch(_e){}el=null;_pillola233();};
-  Promise.resolve(pr).then(()=>via('pronti'),()=>via('fallito'));return via;}catch(_e){return ()=>{};}}
+  Promise.resolve(pr).then(()=>via('pronti'),()=>via('fallito'));
+  /* [giro 1202 · PO-1428 · scene-sito-1202] TETTO DI 20 s: un modello che non risponde (rete appesa, file mai arrivato) teneva la schermata
+     sopra la scena PER SEMPRE, e la schermata sta sopra anche ai tasti della scena (Avanti/Salta): misurato sulla build del sito, telefono,
+     modello appeso: presentazione, parata, ritiro e spogliatoio coperti oltre 30 s, nessuna uscita. Ora dopo 20 s la schermata se ne va
+     (esito 'tetto') e la scena va avanti: i corpi entrano quando arrivano, come gia' fa la promessa. Stesso tetto dell'attesa dei corpi in
+     partita (giro 1200). Rosso __CPM_NO_G1202 = attesa senza tetto. */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1202))setTimeout(()=>via('tetto'),20000);
+  return via;}catch(_e){return ()=>{};}}
 // [6.95.0 collaudo PO «a volte il CH38 non viene caricato subito, iniziano la partita i soldatini»] PREFETCH
 //   al BOOT: i 12 GLB del CH38 partono in download appena il gioco carica (cache _glbCache condivisa col match)
 //   → quando arrivi all'ingresso in campo il modello è già pronto. Rispetta la preferenza ?glb=0 / 'cpm-glb'.
@@ -66284,7 +66291,7 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
     cam.position.set(SEDC[0],SEDC[1],SEDC[2]);const guarda=new T.Vector3(0,SEDC[6],-0.6);cam.lookAt(guarda);
     /* ── il mister ── */
     let corpo=null,mx=null,baseSed=null;const base869={},_hp869=new T.Vector3();
-    const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'):Promise.resolve(null);
+    const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?(window.__CPM_NO_G1202B?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'):loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null)):Promise.resolve(null);/* [giro 1202b · scene-sito-1202] modello mancante: niente promessa non gestita nel registro errori, la scena resta senza corpo (rosso __CPM_NO_G1202B) */
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!pkg||!alive)return;
       try{const chiave=String(coachName||'mister');const sf=(typeof staff553==='function')?staff553(chiave,null):null;const m=sf&&sf.casaM;
         const alt=(m&&m.h)||1.78;const av=corpoCG23(pkg,{shirt:'#232a35',shorts:'#171b22',socks:'#12141a',altezza:alt});if(!av)return;
@@ -68145,7 +68152,7 @@ function BordoCampoStage876({club=null,coachName="mister"}){
     const guarda=new T.Vector3(0.55,1.2,0);cam.position.set(1.6,1.6,4.9);cam.lookAt(guarda);
     /* ── il mister ── */
     let corpo=null,mx=null;const base={},_hp=new T.Vector3();
-    const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'):Promise.resolve(null);
+    const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?(window.__CPM_NO_G1202B?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'):loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null)):Promise.resolve(null);/* [giro 1202b · scene-sito-1202] modello mancante: niente promessa non gestita nel registro errori, la scena resta senza corpo (rosso __CPM_NO_G1202B) */
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!pkg||!alive)return;
       try{const chiave=String(coachName||'mister');const sf=(typeof staff553==='function')?staff553(chiave,null):null;const m=sf&&sf.casaM;
         const alt=(m&&m.h)||1.78;const av=corpoCG23(pkg,{shirt:homeHex,shorts:homeHex,socks:homeHex,altezza:alt});if(!av)return;
