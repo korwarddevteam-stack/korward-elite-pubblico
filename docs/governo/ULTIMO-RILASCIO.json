@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.615",
-  "precedente": "7.999.614",
-  "quando": "2026-12-22T23:20:39Z",
+  "versione": "7.999.616",
+  "precedente": "7.999.615",
+  "quando": "2026-12-22T23:26:53Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "trenino del giro sul ramo",
-  "nota": "scene coi corpi: velo dal primo fotogramma (giro 1343)",
+  "nota": "apertura carriera con giornate da recuperare: 28 -> 7 partite simulate (giro 1335)",
   "data": "2026-12-21T12:10:00Z"
 }
