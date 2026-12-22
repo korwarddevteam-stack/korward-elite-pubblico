@@ -647,6 +647,21 @@ function ModalPannello({children,title,footer,onClose,dismissable=true,width=440
       {footer!=null&&<div data-cpm="finestra-piede" style={{padding:`${SP.md}px ${SP.xl}px`,borderTop:`1px solid ${TH.divider}`,display:"flex",gap:SP.sm,justifyContent:"flex-end",...(!(typeof window!=='undefined'&&window.__CPM_NO_G1160)?{position:"sticky",bottom:0,background:"inherit",borderRadius:`0 0 ${RAD.xl}px ${RAD.xl}px`}:{})/* [stress da player] il piede (Chiudi / azione) resta sempre in vista anche se il corpo e' piu' alto dello schermo (412x915: «Quindici anni di te» lo teneva sotto la piega). Rosso __CPM_NO_G1160 */}}>{footer}</div>}
     </div>);
 }
+/* [giro 1266 · PO-1493] LA TESTA DELLE FINESTRE E' UNA SOLA. Il censimento del giro 1246 ha trovato quattro teste diverse per finestre
+   dello stesso tipo (chi ti parla + cosa succede): l'impulso con l'occhiello sopra e la casella a sinistra, la verifica del mister
+   centrata con l'emoji nell'occhiello, «Il mister ti cerca» col volto a 52 e il nome colorato. Qui la testa comune: a sinistra il
+   volto o l'icona (44), a destra occhiello maiuscolo piccolo, titolo, riga di dettaglio colorata. Rosso __CPM_NO_G1266 (in chi la usa). */
+const _g1266=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1266);
+function TestaFinestra1266({vis,occhiello,titolo,sotto,sottoColore,id}){
+  return(<div data-cpm="testa1266" style={{display:"flex",alignItems:"center",gap:SP.md,textAlign:"left"}}>
+    <div data-cpm="testa1266-vis" style={{width:44,height:44,flexShrink:0,borderRadius:RAD.md,overflow:"hidden",background:TH.surface2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.title}}>{vis}</div>
+    <div style={{minWidth:0,flex:"1 1 0",display:"flex",flexDirection:"column",gap:2}}>
+      {occhiello&&<div data-cpm="testa1266-occhiello" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8,lineHeight:1.3}}>{occhiello}</div>}
+      <div data-cpm="testa1266-titolo" id={id} style={{fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text,lineHeight:1.2}}>{titolo}</div>
+      {sotto&&<div data-cpm="testa1266-sotto" style={{fontSize:FS.small,fontWeight:FW.bold,color:sottoColore||TH.brandText,lineHeight:1.3}}>{sotto}</div>}
+    </div>
+  </div>);
+}
 /* z = livello dello scrim (le finestre-impulso stanno a 9997, sotto i dialoghi bloccanti); cpm/pannelloCpm = data-cpm di scrim e pannello. */
 function Modal({open=true,onClose,children,title,footer,width=440,dismissable=true,style={},z=9998,cpm,pannelloCpm,foglio=false}){
   if(!open)return null;
