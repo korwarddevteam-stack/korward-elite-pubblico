@@ -138,6 +138,7 @@
     "avvio-703": "node avvio-703.mjs",
     "rig-1223": "CPM_PROVE=ING node avvio-714.mjs && CPM_PROVE=ING CPM_ROSSO1223=1 node avvio-714.mjs",
     "avvio-714": "node avvio-714.mjs",
+    "avvio-1251": "node avvio-1251.mjs && CPM_PROVA_ROSSO=1 node avvio-1251.mjs",
     "avvio-1237": "node avvio-1237.mjs",
     "tocco-720": "node tocco-720.mjs",
     "misura-703": "node misura-703.mjs",
