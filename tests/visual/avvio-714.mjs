@@ -85,7 +85,7 @@ const giudica = (X, rif) => { const m = [];
   const n = X.INVIO; if (n) { if (n.g.vista == null || n.g.vista > 400) m.push('INVIO attesa non disegnata entro 400 ms (' + (n.g.vista == null ? 'mai' : n.g.vista + ' ms') + ')'); if (n.prontoMs == null) m.push('INVIO non si entra in campo'); }
   return m; };
 const mV = giudica(V, R), mR = giudica(R, null);
-for (const p of PROVE) { const f = x => JSON.stringify({ fermaMs: x.fermaMs, dopoIndietro: x.dopoIndietro, prima: x.prima, attesaMs: x.g && x.g.vista, prontoMs: x.prontoMs, playingMs: x.playingMs, fase: x.fase, min: x.min, err: x.errori, e: x.errore }); console.log('VERDE ' + p + ' ' + f(V[p])); console.log('ROSSO ' + p + ' ' + f(R[p])); }
+for (const p of PROVE) { const f = x => JSON.stringify({ fermaMs: x.fermaMs, dopoIndietro: x.dopoIndietro, prima: x.prima, attesaMs: x.g && x.g.vista, prontoMs: x.prontoMs, playingMs: x.playingMs, fase: x.fase, min: x.min, err: x.errori, e: x.errore }); console.log('VERDE ' + p + ' ' + f(V[p])); if (R[p]) console.log('ROSSO ' + p + ' ' + f(R[p])); }
 const verde = mV.length === 0, rosso = mR.length > 0;
 console.log('braccio verde: ' + (verde ? 'VERDE' : 'ROSSO · ' + mV.join(' · ')));
 console.log('braccio rosso (__CPM_NO_G714): ' + (rosso ? 'ROSSO come atteso · ' + mR.slice(0, 3).join(' · ') : 'VERDE: il guardiano non distingue'));

@@ -19,7 +19,9 @@ La lettura (`av.userData.rig1108`) e la cancellazione (`delete …rig1108`) rest
 | prima | 146 s | non finisce in 110 s |
 | dopo | 3,1 s | in gioco a 61 s |
 
-Restano rossi in avvio-714 «BACK scena non ripreparata al ritorno» (anche nel braccio rosso del 714, quindi non è di questo giro).
+avvio-714 completo: la prima corsa è caduta solo su «BACK scena non ripreparata al ritorno»; la seconda corsa, dentro `rig-1223`, è VERDE
+(verde e rosso del 714). Il BACK è quindi instabile, e non dipende da questo giro.
+Rosso 1223 (`CPM_ROSSO1223=1`): P3 + **P4 pagina ferma 144 s** → PASS.
 
 ## Guardiano
 avvio-714 ha un controllo nuovo, P4: pagina ferma più di 15 s dopo il clic. `npm run rig-1223` = ING verde + ING col rosso
