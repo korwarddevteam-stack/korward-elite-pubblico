@@ -2986,7 +2986,14 @@ function copri233(host,urls,pr,nome){try{if(!_g233()||!host||typeof document==='
     el.innerHTML='<div style="font-size:34px;margin-bottom:8px">🏟️</div><div style="font-size:15px;font-weight:900;color:#f59e0b;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:8px">Caricamento dei giocatori</div><div style="font-size:13px;color:rgba(255,255,255,0.78);line-height:1.5;max-width:320px;margin-bottom:14px">Stiamo scaricando i giocatori 3D. Con una connessione lenta serve qualche secondo.</div><div data-binario302 style="width:min(260px,70%);height:8px;background:'+(_g302()?TINTE.tasto:'rgba(255,255,255,0.14)')+';border-radius:999px;overflow:hidden"><div data-b style="height:100%;width:4%;background:'+(_g302()?_sfum302():'#f59e0b')+';border-radius:999px;transition:width .3s linear"></div></div><div data-p style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.6);font-variant-numeric:tabular-nums">0%</div>';}
     try{host.appendChild(el);reg.vista=true;}catch(_e){}agg();iv=setInterval(agg,250);_pillola233();},250);
   const via=(esito)=>{if(finito)return;finito=true;clearTimeout(tm);if(iv)clearInterval(iv);reg.ms=Date.now()-t0;reg.esito=esito||'tolta';try{if(el&&el.parentNode)el.parentNode.removeChild(el);}catch(_e){}el=null;_pillola233();};
-  Promise.resolve(pr).then(()=>via('pronti'),()=>via('fallito'));return via;}catch(_e){return ()=>{};}}
+  Promise.resolve(pr).then(()=>via('pronti'),()=>via('fallito'));
+  /* [giro 1202 · PO-1428 · scene-sito-1202] TETTO DI 20 s: un modello che non risponde (rete appesa, file mai arrivato) teneva la schermata
+     sopra la scena PER SEMPRE, e la schermata sta sopra anche ai tasti della scena (Avanti/Salta): misurato sulla build del sito, telefono,
+     modello appeso: presentazione, parata, ritiro e spogliatoio coperti oltre 30 s, nessuna uscita. Ora dopo 20 s la schermata se ne va
+     (esito 'tetto') e la scena va avanti: i corpi entrano quando arrivano, come gia' fa la promessa. Stesso tetto dell'attesa dei corpi in
+     partita (giro 1200). Rosso __CPM_NO_G1202 = attesa senza tetto. */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1202))setTimeout(()=>via('tetto'),20000);
+  return via;}catch(_e){return ()=>{};}}
 // [6.95.0 collaudo PO «a volte il CH38 non viene caricato subito, iniziano la partita i soldatini»] PREFETCH
 //   al BOOT: i 12 GLB del CH38 partono in download appena il gioco carica (cache _glbCache condivisa col match)
 //   → quando arrivi all'ingresso in campo il modello è già pronto. Rispetta la preferenza ?glb=0 / 'cpm-glb'.

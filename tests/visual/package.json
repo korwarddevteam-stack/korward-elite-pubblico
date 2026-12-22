@@ -825,6 +825,7 @@
     "collo-1197": "node collo-1197.mjs",
     "prova-sito": "node prova-sito.mjs",
     "prova-sito:rosso": "CPM_PROVA_ROSSO=1 node prova-sito.mjs",
+    "scene-sito-1202": "CPM_RETI=lento node scene-sito-1202.mjs presentazione,parata,ritiro,spogliatoio && CPM_SITO_DIR=dist-web CPM_PROVA_ROSSO=1 node scene-sito-1202.mjs",
     "caricamento-1201": "CPM_PARTITE=intera node prova-sito.mjs && ! CPM_SITO_DIR=dist-web CPM_PARTITE=intera CPM_FLAGS='{\"__CPM_NO_G1201\":1}' node prova-sito.mjs",
     "braccio-908": "node braccio-908.mjs",
     "serata-314": "node serata-314.mjs",
