@@ -27,6 +27,7 @@ const PROFILI = {
   grande: { eta: 23, ovr: 84, pick: 'max-p', contratto: 4, stag: STAG },
   veterano: { eta: 29, ovr: 76, pick: 'mid-p', contratto: 2, stag: Math.max(STAG, 8) },
   fondo: { eta: 24, ovr: 48, pick: 'min-p', contratto: 3, stag: STAG },
+  nazionale: { eta: 26, ovr: 90, pick: 'max-p', contratto: 4, stag: 4, caps0: 46, gol0: 12 },
 };
 const DA_FARE = PROF === 'tutti' ? Object.keys(PROFILI) : PROF.split(',').filter(k => PROFILI[k]);
 const R = { meta: { seed: SEED, stagioni: STAG, profili: DA_FARE, data: new Date().toISOString() }, carriere: {} };
@@ -80,6 +81,7 @@ async function giocaCarriera(nome, prof) {
   const player = { name: 'Carriera ' + nome, nation: 'Italia', avatarId: 0, proStatus: prof.u18 ? 'u18' : 'pro', season: +(process.env.CPM_SEASON0 || 1), week: 1, age: prof.eta, ovr: prof.ovr, tutorialDone: true,
     club: cl, stats: STATS(prof.ovr), form: 70, morale: 72, fatigue: 10,
     ...(prof.u18 ? { u18Seasons: 0 } : { contract: { duration: prof.contratto, wage: 4000 + prof.ovr * 80, expiresAtSeason: prof.contratto } }) };
+  if (prof.caps0) { player.nationalCaps = prof.caps0; player.nationalGoals = prof.gol0; }
   await page.evaluate(p => localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: p })), player);
   await apri(); await entra();
   C.club = { id: cl.id, n: cl.n, lg: cl.lg, p: cl.p };
@@ -133,7 +135,7 @@ async function giocaCarriera(nome, prof) {
       const p = await snapP();
       if (p && typeof p === 'object') {
         /* invarianti di stagione */
-        const rec = { stagione: st.season, club: p.club && p.club.n, eta: p.age, ovr: p.ovr, gol: p.goals, presenze: p.matches, totGol: p.totalGoals, totPres: p.totalMatches, banca: p.bankBalance, contratto: p.contract && p.contract.duration, pro: p.proStatus, ruolo: p.squadRole || null };
+        const rec = { stagione: st.season, club: p.club && p.club.n, lega: p.club && p.club.lg, posPre: pre && pre.standings ? (pre.standings.slice().sort((a, b) => (b.pts || 0) - (a.pts || 0) || ((b.gf || 0) - (b.ga || 0)) - ((a.gf || 0) - (a.ga || 0))).findIndex(t => pre.club && t.id === pre.club.id) + 1) : null, nSq: (p.standings || []).length, clubInClass: !!(p.standings || []).find(t => p.club && t.id === p.club.id), eta: p.age, ovr: p.ovr, gol: p.goals, presenze: p.matches, totGol: p.totalGoals, totPres: p.totalMatches, banca: p.bankBalance, contratto: p.contract && p.contract.duration, pro: p.proStatus, ruolo: p.squadRole || null };
         C.stagioni.push(rec);
         if (p.proStatus === 'pro' && p.age != null && p.age !== eta0 + stagFatte && !prof.u18) dif('eta', `${where}: eta ${p.age}, attesa ${eta0 + stagFatte} dopo ${stagFatte} stagioni`);
         if (p.totalGoals != null && p.goals != null && p.totalGoals < p.goals) dif('gol', `${where}: gol totali ${p.totalGoals} < gol stagione ${p.goals}`);
@@ -149,6 +151,9 @@ async function giocaCarriera(nome, prof) {
         if (p.age >= 32 && (p.ultimo438 || (p.log || []).concat(p.diary || []).some(x => /ultimo contratto/i.test(JSON.stringify(x))))) C.funzioni.ultimo438++;
         if (p.age >= 32 && C.funzioni.ultimo438 === 0 && stagFatte >= 3) { /* verificato a fine campagna */ }
         console.log('STAGIONE', nome, JSON.stringify(rec));
+        if (rec.nSq && !rec.clubInClass && p.proStatus === 'pro') dif('classifica', `${where}: dopo il rollover il club ${rec.club} (${rec.lega}) non e' nella nuova classifica`);
+        if (C.stagioni.length > 1) { const pv = C.stagioni[C.stagioni.length - 2]; if (pv.lega && rec.lega && pv.lega !== rec.lega && rec.club === pv.club) dif('lega', `${where}: lega cambiata da ${pv.lega} a ${rec.lega} senza cambiare club`); if (pv.lega && rec.lega && pv.lega !== rec.lega) C.cambiLega = (C.cambiLega || []).concat(`S${st.season}: ${pv.lega}→${rec.lega} (pos ${pv.posPre})`); }
+        if (prof.caps0) { const cp = p.nationalCaps | 0, ids = (p.trag441 || []).map(x => x.id); const att = [['pres50', 50], ['capitano', 55], ['pres100', 100]]; for (const [id, n] of att) { if (cp >= n && !(id === 'capitano' && (p.age | 0) < 27) && !ids.includes(id)) dif('traguardi-nazionale', `${where}: ${cp} presenze in Nazionale ma manca «${id}» (registrati: ${ids.join(',')})`); if (cp < n && ids.includes(id)) dif('traguardi-nazionale', `${where}: «${id}» registrato con sole ${cp} presenze`); } }
         const bad = []; scanDeep(p, 'player', bad); if (bad.length) dif('stato-sporco', `${where}: ${bad.slice(0, 4).join(' | ')}`);
         /* il salvataggio sul disco coincide con la partita */
         await sleep(1800);
