@@ -621,6 +621,8 @@ function EmptyState({icon="📭",title,sub,action,style={}}){
 const _g1260=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1260);
 /* [giro 1291 · PO-1518] Carriera > Nazionale leggibile col testo grande (etichette corte, lista del CT senza puntini). */
 const _g1291=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1291);
+/* [giro 1293 · PO-1520] Carriera > Profilo: statistiche e proiezione leggibili col testo grande. */
+const _g1293=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1293);
 function Stato1260({tipo="vuoto",icona,titolo,testo,quando,requisito,avanz,azione,compatto=false,style={},...rest}){
   const T={vuoto:{ic:"📭",bg:"transparent",bd:"1px dashed "+TH.cardBorder,acc:TH.muted},attesa:{ic:"⏳",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.brandText},
     bloccato:{ic:"🔒",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.txAmber},completo:{ic:"✅",bg:TH.winBg,bd:"1px solid "+TH.bdGreen,acc:TH.txGreen}}[tipo]||{};
