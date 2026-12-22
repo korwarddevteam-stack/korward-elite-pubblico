@@ -130,8 +130,8 @@ const AvvisoSalienti290=({style})=>{
    Sul banco (?cpmtest=1) sono spente: le accende solo window.__CPM_TIP929 (il guardiano). Rosso __CPM_NO_G929 = nessun suggerimento. */
 const _g929=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G929)&&(!_CPM_TEST||!!(typeof window!=='undefined'&&window.__CPM_TIP929));
 const TESTI929={
-  partita:{icona:"⚽",titolo:"Prima del calcio d'inizio: due strade",testo:"«Gioca la partita» te la fa vivere tutta: formazioni, ingresso in campo e campo 2D con la cronaca, che si ferma quando l'azione arriva a te. «Gioca solo i momenti salienti» salta il resto: giochi solo le tue azioni e la partita scorre veloce. Il risultato lo decide la stessa partita."},
-  saliente:{icona:"🎯",titolo:"I tuoi momenti salienti",testo:"Quando l'azione arriva a te la scena passa in 3D e la partita si ferma: a volte puoi prima spostarti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta ai tuoi attributi e al punto del campo in cui sei."},
+  partita:{icona:"⚽",titolo:"Prima del calcio d'inizio: due strade",testo:"«Gioca la partita» te la fa vivere tutta: formazioni, ingresso in campo e la partita con la cronaca, che si ferma quando l'azione arriva a te. «Gioca solo i momenti salienti» salta il resto: giochi solo le tue azioni e la partita scorre veloce. Il risultato lo decide la stessa partita."},
+  saliente:{icona:"🎯",titolo:"I tuoi momenti salienti",testo:"Quando l'azione arriva a te la partita si ferma e la scena si avvicina: a volte puoi prima spostarti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta ai tuoi attributi e al punto del campo in cui sei."},
   veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», accanto al tasto in cima, fa giocare da sola la partita di questa settimana e ti dà subito il risultato. In Home c'è anche «Vai al prossimo momento»: fa scorrere da solo le settimane di routine e si ferma sulle partite che contano, sulle scelte e sulle offerte. Lo puoi fermare quando vuoi."},
 };
 const Suggerimento929=({k,onChiudi,dentro=false,sopra=false})=>{/* sopra: la nuvoletta in alto, per lasciare visibili i tasti di cui parla */
@@ -345,6 +345,24 @@ function NomeSquadra182({team,fb,testo,style={},as="div",cpm,adatta,...rest}){
   return(<T ref={ref} data-cpm={cpm||"nome-squadra-182"} data-nome182={L} data-intero182={cand[0]} data-cand182={key} data-corto296={cand.corto296>=0?cand[cand.corto296]:undefined} title={cand[0]} {...rest}
     data-corpo203={ad203&&fs203?fs203:undefined}
     style={{...style,...(ad203&&fs203?{fontSize:fs203}:{}),...(ad203&&fs203&&cand.corto296>=0&&L===cand.corto296&&!_no783()?{letterSpacing:0}:{}),overflow:"hidden",whiteSpace:"nowrap",textOverflow:rosso?"ellipsis":"clip",minWidth:0}}>{rosso?cand[0]:cand[L]}</T>);
+}
+/* [giro 1304 · PO-1531] IL NOME SU DUE RIGHE, MAI SPEZZATO A META' PAROLA. Dove il nome di squadra ha due righe (tabellone di fine
+   partita) il testo andava a capo con overflowWrap:break-word: a 360 px col testo grande «POLISPORTI / VA CENTRO». Qui si va a capo
+   solo fra le parole; se una parola non entra nella colonna, o servono piu' di `righe` righe, si scende lungo la stessa scala di
+   NomeSquadra182 (intero → abbreviato → senza sigla → nome corto → sigla). Rosso __CPM_NO_G1304 = il nome intero spezzato come prima. */
+function NomeSquadraRighe1304({team,fb,righe=2,style={},cpm,...rest}){
+  const cand=candidatiSquadra182(team,fb);const key=cand.join("|");
+  const rosso=typeof window!=='undefined'&&!!window.__CPM_NO_G1304;
+  const[liv,setLiv]=useState(0);const ref=useRef(null);
+  useEffect(()=>{setLiv(0);},[key]);
+  (React.useLayoutEffect||useEffect)(()=>{if(rosso)return;const el=ref.current;if(!el||liv>=cand.length-1)return;
+    const lh=parseFloat(getComputedStyle(el).lineHeight)||((parseFloat(getComputedStyle(el).fontSize)||16)*1.15);
+    const parola=el.scrollWidth>el.clientWidth+0.5,troppe=el.scrollHeight>lh*righe+1.5;
+    if(parola||troppe)setLiv(liv+1);});
+  useEffect(()=>{if(rosso)return;const on=()=>setLiv(0);window.addEventListener("resize",on);return()=>window.removeEventListener("resize",on);},[rosso]);
+  const L=rosso?0:Math.min(liv,cand.length-1);
+  return(<div ref={ref} data-cpm={cpm||"nome-righe-1304"} data-nome1304={L} title={cand[0]} {...rest}
+    style={rosso?{...style,overflowWrap:"break-word",display:"-webkit-box",WebkitLineClamp:righe,WebkitBoxOrient:"vertical",overflow:"hidden"}:{...style,overflowWrap:"normal",wordBreak:"normal",hyphens:"manual",whiteSpace:"normal",overflow:"hidden"}}>{cand[L]}</div>);
 }
 if(typeof window!=='undefined'){window.__CPM_NOMI182={abbrevia:abbreviaSquadra182,candidati:candidatiSquadra182};}
 /* [giro 190 · PO-380a · G181-01 «consiglio tagliato coi puntini: Nessun taglio in profondita':…»] UN TESTO DI FRASI INTERE.
@@ -614,6 +632,43 @@ function EmptyState({icon="📭",title,sub,action,style={}}){
   </div>);
 }
 
+/* [giro 1260 · PO-1487, Antonio 22/12 «nuovi template di stati, perche' molto spesso sono tutti uguali»] QUATTRO STATI, QUATTRO FACCE.
+   Un riquadro vuoto, una cosa che arrivera', una cosa chiusa e una cosa finita erano tutte la stessa riga di testo grigio: non si capiva
+   se aspettare, fare qualcosa o niente. Ora:
+   · vuoto    — non c'e' ancora niente: bordo tratteggiato, icona spenta, una riga su cosa lo riempira'.
+   · attesa   — arrivera' da solo: fondo pieno, filo colorato a sinistra, pillola «quando» (es. «a fine stagione»).
+   · bloccato — si apre facendo qualcosa: lucchetto sull'icona, requisito in ambra, eventuale avanzamento «n di m».
+   · completo — fatto: fondo verde, spunta.
+   compatto=true per stare dentro un elenco o una scheda gia' incorniciata. Rosso window.__CPM_NO_G1260: i chiamanti tornano al testo di prima. */
+const _g1260=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1260);
+/* [giro 1291 · PO-1518] Carriera > Nazionale leggibile col testo grande (etichette corte, lista del CT senza puntini). */
+const _g1291=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1291);
+/* [giro 1293 · PO-1520] Carriera > Profilo: statistiche e proiezione leggibili col testo grande. */
+const _g1293=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1293);
+const _g1297=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1297);
+function Stato1260({tipo="vuoto",icona,titolo,testo,quando,requisito,avanz,azione,compatto=false,style={},...rest}){
+  const T={vuoto:{ic:"📭",bg:"transparent",bd:"1px dashed "+TH.cardBorder,acc:TH.muted},attesa:{ic:"⏳",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.brandText},
+    bloccato:{ic:"🔒",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.txAmber},completo:{ic:"✅",bg:TH.winBg,bd:"1px solid "+TH.bdGreen,acc:TH.txGreen}}[tipo]||{};
+  const lato=compatto?32:44;
+  return(<div data-cpm="stato1260" data-stato1260={tipo} data-tipo={tipo} role="status" {...rest} style={{display:"flex",alignItems:"flex-start",gap:compatto?SP.sm:SP.md,padding:compatto?(SP.sm+"px "+SP.md+"px"):(SP.md+"px "+SP.lg+"px"),
+      background:T.bg,border:T.bd,borderLeft:tipo==="attesa"?("3px solid "+T.acc):T.bd,borderRadius:compatto?RAD.md:RAD.lg,textAlign:"left",...style}}>
+    <span aria-hidden="true" style={{position:"relative",flexShrink:0,width:lato,height:lato,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.md,
+      background:tipo==="vuoto"?"transparent":TH.card,border:"1px solid "+TH.cardBorder,fontSize:compatto?FS.body:FS.title,lineHeight:1,opacity:tipo==="vuoto"?0.6:1,filter:tipo==="vuoto"?"grayscale(1)":"none"}}>
+      {icona||T.ic}
+      {tipo==="bloccato"&&icona&&<span style={{position:"absolute",right:-6,bottom:-6,width:20,height:20,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.pill,background:TH.card,border:"1px solid "+TH.bdAmber,fontSize:FS.caption}}>🔒</span>}
+      {tipo==="completo"&&icona&&<span style={{position:"absolute",right:-6,bottom:-6,width:20,height:20,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.pill,background:TH.card,border:"1px solid "+TH.bdGreen,color:TH.txGreen,fontSize:FS.caption,fontWeight:FW.bold}}>✓</span>}
+    </span>
+    <span style={{flex:"1 1 0",minWidth:0,display:"flex",flexDirection:"column",gap:compatto?2:SP.xs}}>
+      {titolo&&<span style={{...fsTV(compatto?FS.small:FS.body,FW.bold),color:tipo==="vuoto"?TH.muted:TH.text,lineHeight:1.3}}>{titolo}</span>}
+      {testo&&<span className="cpm-leggi289" style={{fontSize:compatto?FS.caption:FS.small,color:TH.muted,lineHeight:1.45}}>{testo}</span>}
+      {requisito&&<span style={{fontSize:FS.caption,fontWeight:FW.semibold,color:T.acc,lineHeight:1.4}}>{requisito}{avanz?<span className="cpm-num"> · {avanz[0]} di {avanz[1]}</span>:null}</span>}
+      {avanz&&<span aria-hidden="true" style={{display:"block",height:4,borderRadius:RAD.pill,background:TH.track||TH.cardBorder,overflow:"hidden",marginTop:2}}><span style={{display:"block",height:"100%",width:Math.max(0,Math.min(100,Math.round(avanz[0]/Math.max(1,avanz[1])*100)))+"%",background:T.acc}}/></span>}
+      {quando&&<span style={{alignSelf:"flex-start",display:"inline-flex",alignItems:"center",gap:4,marginTop:2,padding:"2px 8px",borderRadius:RAD.pill,border:"1px solid "+T.acc,color:T.acc,...fsTV(FS.caption,FW.semibold)}}>⏳ {quando}</span>}
+      {azione&&<span style={{marginTop:SP.xs}}>{azione}</span>}
+    </span>
+  </div>);
+}
+
 /* Skeleton — placeholder shimmer unico (retira gli 8 shimmer artigianali). */
 function Skeleton({w="100%",h=14,r=RAD.sm,style={}}){
   return(<div style={{width:w,height:h,borderRadius:r,background:`linear-gradient(90deg,${TH.surface2} 25%,${TH.divider} 37%,${TH.surface2} 63%)`,backgroundSize:"200% 100%",animation:`cpmShimmer 1.3s ${MO.easeStd} infinite`,...style}}/>);
@@ -646,6 +701,21 @@ function ModalPannello({children,title,footer,onClose,dismissable=true,width=440
       <div data-cpm="finestra-corpo" style={{padding:`${SP.xl}px`}}>{children}</div>
       {footer!=null&&<div data-cpm="finestra-piede" style={{padding:`${SP.md}px ${SP.xl}px`,borderTop:`1px solid ${TH.divider}`,display:"flex",gap:SP.sm,justifyContent:"flex-end",...(!(typeof window!=='undefined'&&window.__CPM_NO_G1160)?{position:"sticky",bottom:0,background:"inherit",borderRadius:`0 0 ${RAD.xl}px ${RAD.xl}px`}:{})/* [stress da player] il piede (Chiudi / azione) resta sempre in vista anche se il corpo e' piu' alto dello schermo (412x915: «Quindici anni di te» lo teneva sotto la piega). Rosso __CPM_NO_G1160 */}}>{footer}</div>}
     </div>);
+}
+/* [giro 1266 · PO-1493] LA TESTA DELLE FINESTRE E' UNA SOLA. Il censimento del giro 1246 ha trovato quattro teste diverse per finestre
+   dello stesso tipo (chi ti parla + cosa succede): l'impulso con l'occhiello sopra e la casella a sinistra, la verifica del mister
+   centrata con l'emoji nell'occhiello, «Il mister ti cerca» col volto a 52 e il nome colorato. Qui la testa comune: a sinistra il
+   volto o l'icona (44), a destra occhiello maiuscolo piccolo, titolo, riga di dettaglio colorata. Rosso __CPM_NO_G1266 (in chi la usa). */
+const _g1266=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1266);
+function TestaFinestra1266({vis,occhiello,titolo,sotto,sottoColore,id}){
+  return(<div data-cpm="testa1266" style={{display:"flex",alignItems:"center",gap:SP.md,textAlign:"left"}}>
+    <div data-cpm="testa1266-vis" style={{width:44,height:44,flexShrink:0,borderRadius:RAD.md,overflow:"hidden",background:TH.surface2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.title}}>{vis}</div>
+    <div style={{minWidth:0,flex:"1 1 0",display:"flex",flexDirection:"column",gap:2}}>
+      {occhiello&&<div data-cpm="testa1266-occhiello" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8,lineHeight:1.3}}>{occhiello}</div>}
+      <div data-cpm="testa1266-titolo" id={id} style={{fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text,lineHeight:1.2}}>{titolo}</div>
+      {sotto&&<div data-cpm="testa1266-sotto" style={{fontSize:FS.small,fontWeight:FW.bold,color:sottoColore||TH.brandText,lineHeight:1.3}}>{sotto}</div>}
+    </div>
+  </div>);
 }
 /* z = livello dello scrim (le finestre-impulso stanno a 9997, sotto i dialoghi bloccanti); cpm/pannelloCpm = data-cpm di scrim e pannello. */
 function Modal({open=true,onClose,children,title,footer,width=440,dismissable=true,style={},z=9998,cpm,pannelloCpm,foglio=false}){
@@ -2947,7 +3017,15 @@ function _g1035c(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G10
 const LATO1035=1024;
 function rid1035(im){try{if(!_g1035c()||!im||typeof createImageBitmap!=='function')return null;const w=(im.naturalWidth|0)||(im.width|0);if(w<=LATO1035)return null;
   const C=window.__CPM_RID1035=window.__CPM_RID1035||{n:0,pronte:0,ko:0,m:new Map()};let r=C.m.get(im);
-  if(!r){r={b:null,p:null};C.m.set(im,r);C.n++;r.p=createImageBitmap(im,{resizeWidth:LATO1035,resizeHeight:Math.round(LATO1035*((im.naturalHeight|0)||(im.height|0)||w)/w),resizeQuality:'high',premultiplyAlpha:'none',colorSpaceConversion:'none'}).then(b=>{try{b._src1035=im.currentSrc||im.src||'';}catch(_e){}r.b=b;C.pronte++;return b;}).catch(()=>{C.ko++;return null;});}
+  if(!r){r={b:null,p:null};C.m.set(im,r);C.n++;const o1035={resizeWidth:LATO1035,resizeHeight:Math.round(LATO1035*((im.naturalHeight|0)||(im.height|0)||w)/w),resizeQuality:'high',premultiplyAlpha:'none',colorSpaceConversion:'none'};
+    /* [giro 1330 · PO-1557 «apertura dell'app»] createImageBitmap su un <img> riduce la trama SUL FILO PRINCIPALE: misurato a processore x4
+       quattro compiti da ~450 ms appena compare la Home della carriera (le quattro teste che prepara233('partita') scarica entrando), 2 s
+       di tocchi in attesa. Dal file (Blob) il browser decodifica e riduce in un filo a parte: stessi parametri, stessa trama, Home libera.
+       Il file e' gia' nella cache del browser (l'<img> lo ha appena scaricato). Se il file non si legge si torna al percorso di prima.
+       Rosso window.__CPM_NO_G1330 = riduzione dall'<img>. Guardiano npm run apertura-1330. */
+    const _src1330=(typeof window!=='undefined'&&!window.__CPM_NO_G1330&&typeof fetch==='function')?(im.currentSrc||im.src||''):'';
+    const _img1330=()=>createImageBitmap(im,o1035);
+    r.p=(_src1330?fetch(_src1330,{cache:'force-cache'}).then(x=>{if(!x.ok)throw 0;return x.blob();}).then(bl=>createImageBitmap(bl,o1035)).then(b=>{C.blob1330=(C.blob1330|0)+1;return b;},_img1330):_img1330()).then(b=>{try{b._src1035=im.currentSrc||im.src||'';}catch(_e){}r.b=b;C.pronte++;return b;}).catch(()=>{C.ko++;return null;});}
   return r;}catch(_e){return null;}}
 /* la trama della testa a 1024: con la bitmap gia' pronta la usa subito, altrimenti la cambia appena arriva (needsUpdate: three ricarica
    la trama alla nuova misura e la scheda libera la vecchia) */
@@ -2982,7 +3060,7 @@ function _pillola233(){try{if(typeof document==='undefined')return;const vivi=_v
     el.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9000;pointer-events:none;background:rgba(5,8,20,0.94);color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;padding-top:env(safe-area-inset-top, 0px);white-space:nowrap;overflow:hidden;border-bottom:1px solid rgba(245,158,11,0.45);';
     el.innerHTML='<span data-b style="position:absolute;left:0;bottom:0;height:18px;width:0;background:rgba(245,158,11,0.38);transition:width .3s linear"></span><span data-t style="position:relative"></span>';}document.body.appendChild(el);}
   const U=[];vivi.forEach(g=>g.urls.forEach(u=>{if(U.indexOf(u)<0)U.push(u);}));const p=_vol233.max=Math.max(_vol233.max|0,Math.round(avanz233(U)*100));/* mai all'indietro: la dimensione di un file si conosce solo quando comincia ad arrivare */
-  el.style.display=coperta?'none':'block';el.setAttribute('data-pct',String(p));el.querySelector('[data-t]').textContent='Scarico i giocatori 3D · '+p+'%';{const _b302=el.querySelector('[data-b]');_b302.style.width=Math.max(2,p)+'%';if(el.hasAttribute('data-tema302'))_b302.style.background=_sfum302();}/* [giro 302] il colore del club puo' arrivare a scarico in corso */
+  el.style.display=coperta?'none':'block';el.setAttribute('data-pct',String(p));el.querySelector('[data-t]').textContent=(window.__CPM_NO_G1365?'Scarico i giocatori 3D · ':'Preparo i giocatori · ')+p+'%'/* [giro 1365] parola tecnica fuori dalla vista del giocatore */;{const _b302=el.querySelector('[data-b]');_b302.style.width=Math.max(2,p)+'%';if(el.hasAttribute('data-tema302'))_b302.style.background=_sfum302();}/* [giro 302] il colore del club puo' arrivare a scarico in corso */
   try{(window.__CPM_G233=window.__CPM_G233||{}).pillola={pct:p,visibile:!coperta,t:Date.now()};}catch(_e){}
   if(!_vol233.iv)_vol233.iv=setInterval(_pillola233,250);}catch(_e){}}
 /* chiede un gruppo di modelli (stesse URL esatte delle scene, cosi' _glbCache le riconosce), sei in volo insieme (PO-241) */
