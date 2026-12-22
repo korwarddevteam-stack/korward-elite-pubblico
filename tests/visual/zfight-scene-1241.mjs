@@ -19,5 +19,10 @@ export const SCENE = {
   firma: ['FirmaStage1019', { club: CLUB, tipo: 'trasferimento', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9 }, 915],
   bordocampo: ['BordoCampoStage876', { club: CLUB, coachName: 'Rinaldi' }, 421],
   autografi: ['AutografiStage883', { club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 }, 915],
-  ritiro: ['RitiroStage481', { club: CLUB, avatarId: 3, idea: 'tiri', modo: 'vivo', stagione: 1, heroNum: 9 }, 915],
+  ritiro: ['RitiroStage481', { club: CLUB, avatarId: 3, idea: 'campo', modo: 'vivo', stagione: 1, heroNum: 9 }, 915],/* in gioco il ritiro 3D e' il campo vivo (giro 489): la seduta di tiri vuole __CPM_RITIRO481 */
+  intro: ['IntroCinematic', { nome: 'Marco Ferrante', avatarId: 3, riascolto: true, onDone: null }, 915],/* il filmato d'avvio (src/19) */
+  gala3: ['GalaStage3D', { beat: 3, heroWins: true, avatarId: 3, seed: 7, act: 0 }, 915],/* galà: il vincitore sul palco */
+  festa: ['Spogliatoio854', { club: CLUB, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'festa', mister: { name: 'Carlo Bruni', style: 'Offensivo' },
+    compagni: [['Luca Ferri', 1], ['Marco Bassi', 2], ['Davide Conti', 4], ['Paolo Greco', 5], ['Andrea Riva', 3], ['Simone Leone', 8], ['Matteo Sala', 6], ['Nicola Testa', 7], ['Fabio Neri', 11], ['Enrico Villa', 10]].map(([name, num]) => ({ name, num })),
+    festa: { io: 2, lo: 1, tipo: 'coppa', etichetta: 'Coppa', marcEroe: true, marcNome: 'Marco Ferrante', marcNum: null, marcInRosa: true, minuto: 78, misterNome: 'Carlo Bruni', risata: 'x', avv: 'Real Montebruno', seme: 1 } }, 915],
 };
