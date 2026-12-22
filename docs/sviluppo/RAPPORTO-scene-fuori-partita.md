@@ -105,3 +105,32 @@ Foto prima e dopo, a 412 px, in project-files `giri/scene-fuori-partita/`.
 - Le foto a 412 di firma, festa, autografi, galà vincitore e fisioterapia confermano.
 
 Niente da correggere, quindi nessuna modifica al gioco. Pullman, aereo e sorteggio non hanno corpi con scheletro.
+
+## Giro 1343 · PO-1570: apertura delle scene fuori partita, velo dal primo fotogramma
+
+**Censimento** con la sonda nuova `apertura-1343.mjs`: 20 scene, processore ×4, 412 px, corpi accesi, a freddo e a caldo. Per ogni scena misura velo, compiti lunghi, intervalli fra fotogrammi, memoria all'uscita e «Salta».
+- **Memoria all'uscita:** a caldo resta al massimo 0,8 MB, quindi torna tutta. A freddo restano 2-25 MB: è la cache dei modelli, voluta.
+- **Difetto riprodotto** in 12 scene coi corpi (firma, spogliatoio, ufficio, impegni, ospedale, scuola, infermeria, autografi, fisio, festa, spot, beneficenza):
+  - prima si vede la stanza VUOTA: a freddo per 3-10 s, a caldo per 1,2-7,3 s;
+  - poi la scena diventa NERA (velo del giro 1029) finché i volti non sono pronti;
+  - solo dopo compare la scena.
+- **«Salta» a caldo** arrivava dopo 1,3-5,4 s, perché i corpi si costruivano nello stesso compito del montaggio.
+- **Più lente** (da trattare a parte): ritiro, autografi, parata e festa, con fotogrammi oltre 200 ms a ×4.
+
+**Correzione** (src/16):
+- Una scena che chiede i volti (`voltiPronti225`) mette il velo già dal primo fotogramma. Lo toglie solo quando c'è un corpo in scena e i volti sono pronti.
+- Tetto dei volti: 10 s da quando arrivano i corpi, e 10 s anche se i corpi non arrivano mai.
+- La preparazione delle teste della partita non conta come scena.
+- I volti «già pronti» rispondono dopo un fotogramma disegnato, così testi, «Salta» e puntini compaiono prima della costruzione dei corpi.
+
+**Misure** (stanza vuota visibile):
+- Rosso: firma 3,9 s a freddo e 2,1 s a caldo; spogliatoio 3,9 s a freddo e 1,0 s a caldo.
+- Verde: 0 ms in tutte e 12 le scene.
+- La durata del nero finale non cresce. Esempi a caldo: ospedale da 5,0 a 4,9 s, scuola da 4,0 a 2,9 s.
+- «Salta» a caldo, verde: firma da 2,8 a 0,6 s, autografi da 5,4 a 0,4 s. Fra un giro e l'altro questo tempo varia molto, quindi non entra nel braccio rosso.
+
+**Guardiano** `npm run apertura-1343`: verde sotto 500 ms di stanza vuota, rosso con `__CPM_NO_G1343` + `__CPM_NO_G1343S`.
+- Verdi anche volti-1029, volti-1073, infermeria-1018, autografi-1184 e test:logic.
+- Non girati: censimento-1029, ritiro-1029/1182, infermeria-1183, infermiera-1049, figurina-mister-896.
+
+Foto: `giro1343-apertura-prima-dopo-412.png`. Firma a freddo dopo 2 s: prima stanza vuota, dopo velo coi puntini; a 20 s, scena completa.
