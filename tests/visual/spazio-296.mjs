@@ -102,7 +102,7 @@ async function apri(f, init, query) {
   const opt = { viewport: { width: f.w, height: f.h }, deviceScaleFactor: 1 }; if (f.touch) { opt.isMobile = true; opt.hasTouch = true; }
   const ctx = await b.newContext(opt); const page = await ctx.newPage(); await installCdnRoutes(page);
   page.on('pageerror', e => errs.push(`${f.k} · ${String(e.message).slice(0, 120)}`));
-  await page.addInitScript(INIT, { seme: 4242, tema: 'chiaro', rossi: ROSSO174 ? ['__CPM_NO_G174_SPAZIO'] : ROSSO ? ['__CPM_NO_SPAZIO296'] : [], ...init });
+  await page.addInitScript(INIT, { seme: 4242, tema: 'chiaro', rossi: (ROSSO174 ? ['__CPM_NO_G174_SPAZIO'] : ROSSO ? ['__CPM_NO_SPAZIO296'] : []).concat((process.env.CPM_ROSSI || '').split(',').filter(Boolean))/* [giro 1204] bandiere rosse dei giri che usano questa misura */, ...init });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html${query}`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
   return { ctx, page };
@@ -170,7 +170,7 @@ for (const fk of SCELTI) {
     const opt = { viewport: { width: f.w, height: f.h }, deviceScaleFactor: 1 }; if (f.touch) { opt.isMobile = true; opt.hasTouch = true; }
     const ctx = await b.newContext(opt); const page = await ctx.newPage(); await installCdnRoutes(page);
     page.on('pageerror', e => errs.push(`${fk} partita · ${String(e.message).slice(0, 120)}`));
-    await page.addInitScript(INIT, { seme: 4242, tema: 'chiaro', rossi: ROSSO174 ? ['__CPM_NO_G174_SPAZIO'] : ROSSO ? ['__CPM_NO_SPAZIO296'] : [] });
+    await page.addInitScript(INIT, { seme: 4242, tema: 'chiaro', rossi: (ROSSO174 ? ['__CPM_NO_G174_SPAZIO'] : ROSSO ? ['__CPM_NO_SPAZIO296'] : []).concat((process.env.CPM_ROSSI || '').split(',').filter(Boolean))/* [giro 1204] bandiere rosse dei giri che usano questa misura */ });
     let ok = false; try { await openMatch(page, port, { skipLoadAll: true, name: 'Grafica Probe' }); ok = true; } catch (e) { mancanti.push(fk + ' post-partita apertura'); }
     if (ok) { try { await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: 4242, policy: 'seeded', tickMs: 300 })); } catch (e) {}
       /* [giro 270] niente tetto di parete di 420 s (lib/fischio-270.mjs): sul banco un minuto di gioco costa 4-12 s e il fischio non

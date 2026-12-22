@@ -306,6 +306,7 @@ async function salvaCopia331(){
   try{window.__CPM_COPIA331={n,bytes:testo.length,nome};}catch(_e){}
   return{n,nome};
 }
+function _gap1204(){try{return (typeof window!=='undefined'&&window.__CPM_NO_G1204)?SP.sm:SP.box;}catch(_e){return SP.box;}}
 function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
   const _dk=window.innerWidth>=640;
   const[copia331,setCopia331]=useState(null);
@@ -422,9 +423,9 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
       <BottoneLeggende382 style={{marginBottom:_sb(9)}}/>{/* [giro 1138 · PO-382] */}
       {!hasAny&&_g401()&&<Card data-cpm="home401-come" style={{marginBottom:_sb(9),padding:"10px 14px",...(_homeStadio()?{borderTop:"2px solid "+TINTE.oro+"99",background:"linear-gradient(180deg,#1f2330 0%,"+TINTE.sup+" 60%)"}:{})}}>{/* [giro 401 · PO-672] cosa si fa nel gioco, in tre passi: gli stessi che il giocatore ritrova numerati su creazione, provini e offerte */}
         <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:1.5,textTransform:"uppercase",fontWeight:FW.bold,marginBottom:SP.sm}}>Come si inizia</div>
-        <ol style={{margin:0,padding:0,listStyle:"none",display:"flex",flexDirection:"column",gap:SP.sm}}>
+        <ol style={{margin:0,padding:0,listStyle:"none",display:"flex",flexDirection:"column",gap:_gap1204()}}>{/* [giro 1204 · PO-1430 · spazio-296] fra un passo e l'altro lo spazio FRA riquadri fratelli (SP.box 7): con SP.sm 8 + il margine di 1 del cerchio, sotto lo zoom 1,12 i cerchi stavano a 10,1 px, oltre il tetto 10 (rosso __CPM_NO_G1204) */}
           {[["Crea il tuo calciatore","nome, aspetto e piede: ti basta un minuto."],["Gioca tre provini","gli osservatori guardano gol, assist e voto."],["Scegli il club","firma con chi ti vuole e vivi la tua carriera, da ragazzo a campione."]].map(([t,d],i)=>(
-            <li key={i} style={{display:"flex",gap:SP.sm,alignItems:"flex-start",position:"relative"}}>{_homeStadio()&&i<2&&<span aria-hidden="true" style={{position:"absolute",left:12,top:28,bottom:-SP.sm-2,width:2,background:"linear-gradient("+TINTE.oro+"88,"+TINTE.oro+"22)"}}/>}<span aria-hidden="true" style={{flex:"0 0 auto",width:_homeStadio()?26:22,height:_homeStadio()?26:22,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.caption,fontWeight:FW.black,background:_homeStadio()?TINTE.oro:TH.warning,color:TINTE.bg,marginTop:1,...(_homeStadio()?{boxShadow:"0 0 0 3px "+TINTE.sup+", 0 0 12px rgba(232,180,74,0.45)",position:"relative"}:{})}}>{i+1}</span>
+            <li key={i} style={{display:"flex",gap:SP.sm,alignItems:"flex-start",position:"relative"}}>{_homeStadio()&&i<2&&<span aria-hidden="true" style={{position:"absolute",left:12,top:28,bottom:-_gap1204()-2,width:2,background:"linear-gradient("+TINTE.oro+"88,"+TINTE.oro+"22)"}}/>}<span aria-hidden="true" style={{flex:"0 0 auto",width:_homeStadio()?26:22,height:_homeStadio()?26:22,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.caption,fontWeight:FW.black,background:_homeStadio()?TINTE.oro:TH.warning,color:TINTE.bg,marginTop:1,...(_homeStadio()?{boxShadow:"0 0 0 3px "+TINTE.sup+", 0 0 12px rgba(232,180,74,0.45)",position:"relative"}:{})}}>{i+1}</span>
               <span style={{fontSize:FS.small,color:TH.text,lineHeight:1.45}}><b>{t}</b><span style={{color:TH.muted}}> — {d}</span></span></li>))}
         </ol>
       </Card>}
