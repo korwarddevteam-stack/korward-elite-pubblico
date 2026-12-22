@@ -89112,6 +89112,7 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
        camLook.x+=(lx-camLook.x)*_lk;camLook.y+=(ly-camLook.y)*_lk;camLook.z+=(lz-camLook.z)*_lk;}
       cam.lookAt(camLook);
       {const _w=W(),_h=H();if(stG._vw!==_w||stG._vh!==_h){stG._vw=_w;stG._vh=_h;cam.aspect=_w/_h;cam.fov=(_g178i&&cam.aspect<0.62)?Math.min(72,2*Math.atan(Math.tan(25*Math.PI/180)*0.62/cam.aspect)*180/Math.PI):50;cam.updateProjectionMatrix();renderer.setSize(_w,_h);}}/* [7.37.0 collaudo PO «va ancora a scatti»] setSize SOLO su resize: ogni frame riallocava il buffer di disegno */
+      if(typeof _antiZ1241==='function'&&!window.__CPM_NO_G1340)_antiZ1241(scene,'intro',renderer);/* [giro 1340 · PO-1567] anche il filmato d'avvio: le strisce del prato a 1 cm sopra il campo e le linee a 2 cm si contendevano la profondita' con la camera in movimento (23 coppie, a 9-12 m: sul telefono a profondita' 16 bit un passo vale ~15 mm). Rosso __CPM_NO_G1340 */
       renderer.render(scene,cam);misuraCorpi212('avvio',scene,cam);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */
       raf=requestAnimationFrame(tick);
     };

@@ -49,3 +49,12 @@ Foto prima e dopo, a 412 px, in project-files `giri/scene-fuori-partita/`.
 - **Altri verdi:** test:logic 81/81, partita-vera 2/2, infermeria-1018 (tutti i bracci).
 - **Da sapere:** `infermeria-1029` e' instabile anche senza questa modifica (2 rossi su 3 sulla base): la quota di bianco della foto e' 0 o 0,07 a seconda della corsa. Il ritiro non si disegna montato da solo, non misurato.
 - Foto: `giri/scene-fuori-partita/giro1241-infermeria-lampeggi-prima-dopo-412.png` (a sinistra senza correzione, in magenta i pixel che lampeggiano).
+
+## Giro 1340 · PO-1567 — il prato del filmato d'avvio a zig-zag
+
+- **Lavagna e grafici dell'infermeria** (richiesta del coordinatore): misurati con `lampeggi-1241.mjs CPM_CHI=1`, che risale all'oggetto di ogni pixel che lampeggia. Restano 33-41 pixel isolati sui bordi (pavimento, armadietto, cornici), nessuna trama che sfarfalla: niente da correggere.
+- **Galà vincitore, festa nello spogliatoio, ritiro (campo vivo)**: ora sono nel censimento. Senza correzione: ritiro 15 coppie, galà 3, festa 0. Con il 1241 sono tutte a 0, perché la correzione le copriva già.
+- **Filmato d'avvio (IntroCinematic, src/19)**: non passava dal rimedio. Le 8 strisce del prato stanno 1 cm sopra il campo e le linee 2 cm sopra: 23 coppie a 9-12 m. Sul banco (profondità a 24 bit) non si vede. Con la profondità di un telefono a 16 bit, emulata con `CPM_16=1` (piano vicino diviso per 256), le strisce si rompono a zig-zag. Ora `_antiZ1241(scene,'intro',renderer)` gira anche lì.
+- **Guardiano** `npm run lampeggi-1340`: verde 0 coppie, rosso `__CPM_NO_G1340` con 23 coppie. `lampeggi-1241` ora conta 21 scene, tutte a 0 (343 s).
+- **Altri verdi:** test:logic 81/81, intro-292, intro-118 e intro-spalle-428.
+- Foto: `giri/scene-fuori-partita/giro1340-intro-prato-prima-dopo-412.png`. Sopra prima, sotto dopo, con profondità da telefono.
