@@ -34,9 +34,15 @@ export async function rigori704(browser, port, { rosso = false, foto = null, sec
     const S = window.__CPM_SITS || []; for (let i = 0; i < S.length; i++) { const s = S[i]; if (s && s.actions && s.actions[0] && s.actions[0].rew === 'goal' && !s.def && s.intent !== 'penalty') return i; } return -1; });
   if (gi < 0) { await pg.close(); return { errore: 'nessuna scena da gol' }; }
   await pg.evaluate(([g]) => { window.__CPM_FORCED_MODE = true; window.__CPM_FORCE_SIT(g, true); }, [gi]);
+  /* [giro 1209 · PO-1435] la scelta si risolve DENTRO la pagina, 600 ms di orologio della pagina dopo l'ingresso in hl_choose: col
+     processore lento (runner, CPM_CPU_LENTO=6) il giro di andata e ritorno della sonda arrivava dopo il timer di scelta del gioco
+     (ActionTimeout «intercept», niente gol, niente esultanza: 3 corse su 3 col braccio fermo). CPM_NO1209=1 = come prima. */
+  if (!process.env.CPM_NO1209) { await pg.evaluate(() => { window.__R1209 = null; const iv = setInterval(() => { if (window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose') { clearInterval(iv);
+      setTimeout(() => { window.__CPM_FORCE_OUTCOME = 'success'; try { window.__CPM_RESOLVE(0); window.__R1209 = 'ok'; } catch (e) { window.__R1209 = String(e); } }, 600); } }, 50); });
+    await pg.waitForFunction(() => window.__R1209, null, { timeout: 120000, polling: 100 }).catch(() => {}); } else {
   await pg.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 120000, polling: 100 }).catch(() => {});
   await sleep(600);
-  await pg.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; try { window.__CPM_RESOLVE(0); } catch (e) {} });
+  await pg.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; try { window.__CPM_RESOLVE(0); } catch (e) {} }); }
   const alzate = await pg.waitForFunction(() => ((window.__CPM_W704 || {}).lift | 0) >= 3, null, { timeout: 180000, polling: 50 }).then(() => true).catch(() => false);
   if (!alzate) { await pg.close(); return { errore: 'l\'esultanza a braccia al cielo non e\' partita', errs }; }
   const prima = await pg.evaluate(() => ({ ...(window.__CPM_W704 || {}) }));

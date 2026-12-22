@@ -37,7 +37,12 @@ async function giro(caso, braccio, tent) {
      il rigore lo tira l'eroe solo col premio del patto «il rigorista sei tu» nel club attuale (premiPatto227.rig = id del club,
      premiMotore238): senza, il ponte nega il dischetto (misurato: conta.ponte257 = 3 su 3 richieste, scena mai aperta). La sonda mette il
      premio nel salvataggio, cioe' chiede il rigore per la strada che il gioco consente. Soglie e rosso __CPM_NO_SCHIERA27 invariati. */
-  if (C.compagno) { if (pl.premiPatto227) delete pl.premiPatto227.rig; }
+  if (C.compagno) { if (pl.premiPatto227) delete pl.premiPatto227.rig;
+    /* [giro 1165, PO-1391] dalla gerarchia dei tiratori (PO-416, 21/12) l'eroe del salvataggio di prova (OVR 93, tiro alto) e' PRIMO
+       rigorista e calcia lui: misurato, 3 tentativi su 3 con i gol «setpiece» dell'eroe e il ponte mai usato (ponte257 0), quindi
+       il caso «compagno» non aveva piu' un rigore del compagno da misurare (rosso «misura cieca» del treno). Qui l'eroe resta senza
+       premio E dietro ai compagni nella gerarchia (tiro e mentalita' 50: punteggio sotto 10, il primo compagno attaccante sta a 10-14). */
+    pl.stats = { ...(pl.stats || {}), tiro: 50, 'mentalità': 50 }; }
   if (caso === 'rigore' && !process.env.CPM_SENZA_PREMIO272) pl.premiPatto227 = { ...(pl.premiPatto227 || {}), rig: pl.club.id };
   await page.addInitScript(s => { window.__CPM_GLB = false; window.__CPM_REC = true; if (s.r === 'rosso') { if (s.c296) window.__CPM_NO_G296 = 1; else window.__CPM_NO_SCHIERA27 = 1; } localStorage.setItem('cpm-match-speed', '1'); const c = { ...s }; delete c.r; delete c.c296; localStorage.setItem('cpm-v3', JSON.stringify(c)); }, { ...sv, r: braccio, c296: !!C.compagno });
   try {

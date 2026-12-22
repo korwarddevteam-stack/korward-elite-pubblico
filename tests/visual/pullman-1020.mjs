@@ -76,7 +76,7 @@ async function vera(NO) {
     await page.evaluate(() => window.__CPM_CAREER.playMatch());
     const fase = () => page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null);
     for (let k = 0; k < 40; k++) { if ((await fase()) === 'formations' || await page.$('[data-cpm="pullman1020"]')) break;
-      await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => b.offsetParent !== null && /Vedi le formazioni|Diplomatico|Siamo pronti|Continua/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(700); }
+      await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => b.offsetParent !== null && /Vedi le formazioni|Gioca la partita|Diplomatico|Siamo pronti|Continua/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(700); }
     v.pullman = await page.waitForSelector('[data-cpm="pullman1020"]', { timeout: 8000 }).then(() => true).catch(() => false);
     v.fase = await fase();
     if (v.pullman) {

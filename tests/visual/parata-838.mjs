@@ -11,7 +11,7 @@
    Uso: node parata-838.mjs   (CPM_FOTO=<cartella> salva le foto della regia; CPM_SOLO=verde|rosso|rossoC) */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 process.env.CPM_CHROME ||= '/opt/pw-browsers/chromium';
-const S = { primo: 0.22, quotaPrimo: 0.12, yaw: 0.5, corr: 0.6, clip: 5, mosse: 0.05, sopra: 0 };
+const S = { primo: 0.22, quotaPrimo: 0.16 /* [giro 1168] era 0,12: il primo piano di prima stava a 0,09-0,13, in mezzo al rumore; ora 0,20-0,23 */, yaw: 0.5, corr: 0.6, clip: 5, mosse: 0.05, sopra: 0 };
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const club = { id: 'mer', n: 'FC Merseyside', a: 'MER', p: 90, c: '#d0121b', c2: '#ffffff', nat: '🏴', lg: 'Lega A' };
 async function braccio(nome, flags, segno) {
@@ -41,7 +41,7 @@ async function braccio(nome, flags, segno) {
       const alt = av => { const B = ossa(av); const sc = new V(); av.getWorldScale(sc); const t = W(B.head).addScaledVector(new V(0, 1, 0), 0.12 * sc.y); const fs = ['foot_l', 'foot_r'].filter(n => B[n]).map(n => W(B[n]));
         const f = fs.length ? fs.reduce((a, c) => a.y < c.y ? a : c) : W(av); const pt = t.clone().project(cam), pf = f.clone().project(cam);
         const dentro = Math.abs(pt.x) < 1 && Math.abs(pf.x) < 1 && pt.y < 1 && pt.z < 1 && pf.z < 1; return { h: (pt.y - pf.y) / 2, dentro }; };
-      const men = bus.children.filter(av => av._cg23); const he = alt(e); let mx = 0; for (const m of men) if (m !== e) { const a = alt(m); if (a.dentro) mx = Math.max(mx, a.h); }
+      const men = bus.children.filter(av => av._cg23 && !(av.userData && av.userData.mister1163)); /* [giro 1163] il mister applaude: non e' un compagno che saluta */ const he = alt(e); let mx = 0; for (const m of men) if (m !== e) { const a = alt(m); if (a.dentro) mx = Math.max(mx, a.h); }
       const fw = new V(0, 0, 1).transformDirection(e.matrixWorld); const yaw = Math.atan2(fw.x, fw.z);
       const mani = men.filter(m => m !== e).map(m => { const B = ossa(m); const sc = new V(); m.getWorldScale(sc); const f = new V(0, 0, 1).transformDirection(m.matrixWorld);
         return { clip: m._cg23.clip705 || 'throwin', lato: Math.sign(f.x), hr: (W(B.hand_r).y - W(B.head).y) / sc.y, hl: (W(B.hand_l).y - W(B.head).y) / sc.y, v: [...W(B.hand_r).sub(W(B.head)).divideScalar(sc.y).toArray(), ...W(B.hand_l).sub(W(B.head)).divideScalar(sc.y).toArray()] }; });
@@ -74,7 +74,7 @@ function giudica(r) { if (!r.giudicato) return { A: ['non giudicato'], B: ['non 
   if (!r.C.ok) C.push(r.C.motivo); else if (r.C.davanti.length) C.push('maglie davanti alla scritta: ' + r.C.davanti.join(' · '));
   if (r.err.length) A.push('errori pagina: ' + r.err.slice(0, 2).join(' | '));
   return { A, B, C, m }; }
-const BR = { verde: [[], false], rosso: [['__CPM_NO_G838'], false], rossoC: [[], true] };
+const BR = { verde: [[], false], rosso: [['__CPM_NO_G838'], false], rossoC: [[], true], rossoA: [['__CPM_NO_G1168'], false] }; /* [giro 1168] rossoA: il primo piano di prima (eroe sopra 0,22 solo ~10% del ciclo) */
 const solo = process.env.CPM_SOLO; let ok = true;
 for (const [nome, [fl, sg]] of Object.entries(BR)) { if (solo && solo !== nome) continue;
   const r = await braccio(nome, fl, sg); const g = giudica(r);

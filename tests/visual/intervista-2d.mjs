@@ -12,7 +12,7 @@ const err=[]; page.on('pageerror',e=>err.push(String(e).slice(0,160)));
    c'era gia', quindi un canvas ci DEVE essere. Cio' che deve sparire e' il CH38, e il fatto misurabile
    e' che il suo modello non venga MAI chiesto alla rete. */
 const corpi=[]; page.on('request',r=>{const u=r.url();if(/footballer[^/]*\.glb|actor-[a-z-]*\.glb/.test(u))corpi.push(u.split('/').pop());});
-await page.addInitScript((r)=>{ /* [7.948] NON si spengono i modelli: la sonda spegnendoli impediva al braccio ROSSO di caricare
+await page.addInitScript((r)=>{ window.__CPM_NO_G1187=1;/* [giro 1187b] questo guardiano misura la sala 2D, ora la ritirata della sala stampa 3D */ /* [7.948] NON si spengono i modelli: la sonda spegnendoli impediva al braccio ROSSO di caricare
      il CH38, quindi il guardiano passava in entrambi i bracci e non provava niente. */ if(r) window.__CPM_NO963=true;
   const save={phase:'career',player:{name:'Carrascito',nation:'Italia',avatarId:3,proStatus:'pro',
     season:11,week:39,age:28,ovr:93,

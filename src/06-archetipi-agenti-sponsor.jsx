@@ -608,7 +608,7 @@ function zonaEuropaAg(p,lg){
   const mia=p&&p.club&&(ov[p.club.id]||p.club.lg)===lg;const st=(p&&p.standings)||[];
   let ord=null,vera=false;
   if(mia&&st.some(r=>r&&(r.played|0)>0)){
-    const ids=st.slice().sort((a,b)=>(b.pts-a.pts)||((b.gf-b.ga)-(a.gf-a.ga))||((b.gf|0)-(a.gf|0))).map(r=>r.id||r.n);
+    const ids=ordinaClassifica259(st.slice(),(a,b)=>(b.pts-a.pts)||((b.gf-b.ga)-(a.gf-a.ga))||((b.gf|0)-(a.gf|0)))/* [giro 1207 · classifica-259] la funzione unica della classifica */.map(r=>r.id||r.n);
     ord=ids.map(id=>della.find(c=>c.id===id||c.n===id)).filter(Boolean);vera=ord.length>=n;}
   if(!vera)ord=della.slice().sort((a,b)=>((+b.p||60)+(sh[b.id]||0))-((+a.p||60)+(sh[a.id]||0))||a.n.localeCompare(b.n));
   return ord.slice(0,n).map((c,i)=>({club:c,pos:i+1,coppa:(typeof coppaPerPosto763==="function")?coppaPerPosto763(lg,i):"UCL",vera}));}
@@ -882,7 +882,7 @@ function sponsorRinnovo1091(p,newSeason,clubNew){try{
   const cid=clubNew.id||clubNew.n;const cs=p.clubSponsor;if(cs.clubId!==cid)return {};
   const pend=p.clubSponsorOffers;
   if(pend&&pend.clubId===cid&&Array.isArray(pend.offers)&&pend.offers[0]){const a={...pend.offers[0],since:newSeason,until:newSeason+4};return {clubSponsor:a,clubSponsorOffers:null,_sponsorLog1091:"🤝 Nessuna scelta sullo sponsor di maglia: il club firma l'offerta sicura con "+a.name+"."};}
-  if(newSeason>(cs.until||0)){const off=sponsorOfferte1091(clubNew,newSeason,(clubNew.p||60));return {clubSponsorOffers:{clubId:cid,season:newSeason,offers:off}};}
+  if(newSeason>(cs.until||0)){/* [giro 1091 rivisto, Antonio 21/12] lo sponsor del club lo sceglie il CLUB, l'eroe non ha voce in capitolo: rinnovo diretto, senza scelta */const a=sponsorOfferte1091(clubNew,newSeason,(clubNew.p||60))[0];return {clubSponsor:a,clubSponsorOffers:null,_sponsorLog1091:"🤝 Il club rinnova lo sponsor di maglia: "+a.name+", fino a fine stagione "+a.until+"."};}
   return {};}catch(_e){return {};}}
 function sponsorMaglia1090(club,stagione){try{
   if(typeof window!=='undefined'&&window.__CPM_NO_G1090)return null;

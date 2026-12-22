@@ -32,7 +32,7 @@ async function giro(rosso, w, h) {
   const aperto = await misura();
   await page.screenshot({ path: `${FOTO}toast-${w}-${rosso ? 'prima' : 'dopo'}.png` }).catch(() => {});
   await page.evaluate(() => window.__CPM_CAREER.patch({ agentCheckin: { due: false, s: 12, w: 21 } }));
-  let dopo = null; for (let i = 0; i < 20; i++) { await sleep(150); dopo = await page.evaluate(() => { const t = document.querySelector('[data-cpm="toast23"]'); return { modale: !!document.querySelector('[data-cpm="confronto23"]'), toast: !!t, testo: t ? t.innerText.trim() : null }; }); if (dopo.toast && !dopo.modale) break; }
+  let dopo = null; for (let i = 0; i < 80; i++) { await sleep(150); dopo = await page.evaluate(() => { const t = document.querySelector('[data-cpm="toast23"]'); return { modale: !!document.querySelector('[data-cpm="confronto23"]'), toast: !!t, testo: t ? t.innerText.trim() : null }; }); if (dopo.toast && !dopo.modale && /investimento/.test(dopo.testo || '')) break; }/* [giro 1165] dal giro 1137 la carriera alla 12ª stagione accoda all'avvio gli avvisi delle sfide da grande (PO-390): escono prima, in ordine, e quello del caso arriva dopo. Si aspetta lui (12 s), non il primo che passa */
   if (!rosso) await page.screenshot({ path: `${FOTO}toast-${w}-dopo-chiusura.png` }).catch(() => {});
   await page.close(); return { aperto, dopo };
 }

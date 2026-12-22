@@ -103,6 +103,28 @@ const attendi = async (page, ms) => { await page.waitForTimeout(ms); return avvi
   if (errori.length) issues.push(`errori di pagina: ${errori.slice(0, 2).join(' | ')}`);
   await ctx.close();
 }
+/* (7) [giro 1200 provvisorio] ritorno da una lunga assenza: con una versione piu' nuova l'app si ricarica da sola, mai in partita,
+   mai sotto i 20 minuti. L'assenza si simula sovrascrivendo document.visibilityState; __CPM_ASSENZA1200 accorcia i 20 minuti.
+   Rosso CPM_NO1200U=1 (__CPM_NO_G1200U): dopo la lunga assenza la pagina NON si ricarica. */
+if (!ROSSO) {
+  ONLINE = { stato: 200, corpo: JSON.stringify({ versione: piu(1) }) };
+  const { ctx, page, errori } = await apri(false);
+  if (process.env.CPM_NO1200U) await page.evaluate(() => { window.__CPM_NO_G1200U = true; });
+  const assenza = async (ms, soglia, partita) => { await page.evaluate(([s, p]) => { window.__CPM_ASSENZA1200 = s; window.__CPM_IN_PARTITA923 = p; window.__marca1200 = 1;
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); }, [soglia, partita]);
+    await page.waitForTimeout(ms);
+    await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' }); document.dispatchEvent(new Event('visibilitychange')); });
+    await page.waitForTimeout(3500); return page.evaluate(() => !window.__marca1200).catch(() => true); };
+  const corta = await assenza(800, 600000, false);
+  const inPartita = corta ? null : await assenza(800, 300, true);
+  const lunga = (corta || inPartita) ? null : await assenza(800, 300, false);
+  console.log(`(7) ritorno: assenza corta ricarica ${corta} · lunga in partita ricarica ${inPartita} · lunga fuori partita ricarica ${lunga}`);
+  if (corta) issues.push('(7) ricaricata dopo un\'assenza sotto la soglia (richiesta del 10/12)');
+  if (inPartita) issues.push('(7) ricaricata durante una partita');
+  if (lunga === false) issues.push('(7) dopo una lunga assenza con una versione piu\' nuova la pagina non si e\' ricaricata da sola');
+  if (errori.length) issues.push(`(7) errori di pagina: ${errori[0]}`);
+  await ctx.close();
+}
 /* (2) nessun avviso: uguale, piu' vecchia, 404, illeggibile */
 if (!ROSSO) for (const [nome, o] of [['uguale', { stato: 200, corpo: JSON.stringify({ versione: VER }) }], ['piu\' vecchia', { stato: 200, corpo: JSON.stringify({ versione: piu(-1) }) }], ['404', { stato: 404, corpo: '' }], ['illeggibile', { stato: 200, corpo: '<html>non json' }], ['versione strana', { stato: 200, corpo: JSON.stringify({ versione: '<img>' }) }]]) {
   ONLINE = o; const { ctx, page, errori } = await apri(false); const a = await attendi(page, 2500);

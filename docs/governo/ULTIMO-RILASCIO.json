@@ -1,10 +1,10 @@
 {
- "versione": "7.999.465",
- "precedente": "7.999.464",
- "quando": "2026-12-21T11:40:00Z",
- "tag": null,
- "modo": "manuale-PO",
- "corsa_treno": "trenino del giro sul ramo",
- "nota": "PO-437, 438, 439, 394, 434.",
- "data": "2026-12-21T11:40:00Z"
+  "versione": "7.999.546",
+  "precedente": "7.999.545",
+  "quando": "2026-12-22T17:35:35Z",
+  "tag": null,
+  "modo": "manuale-PO",
+  "corsa_treno": "trenino del giro sul ramo",
+  "nota": "prepartita ricomposta (giro 1240)",
+  "data": "2026-12-21T12:10:00Z"
 }

@@ -98,11 +98,23 @@ for (const [tipo, come] of prove) {
       const S = s1 && s1.strada; if (!S || !S.eroe || !S.medico || S.eroe.n < 4 || S.medico.n < 4) E.guasti.push('E: strada non misurata ' + JSON.stringify(S));
       else for (const k of ['eroe', 'medico']) for (const q of ['mani', 'piedi']) if (S[k][q] > STRADA) E.guasti.push(`E: ${k} si muove (${q} ${S[k][q]} m)`);
       await page.waitForFunction(() => !document.querySelector('[data-cpm=infermeria1018]'), null, { timeout: 20000 }).catch(() => {});
-      const d = await page.evaluate(() => { const s = window.__CPM_INF1018; return s && s.tFine ? { durata: Math.round(s.tFine - s.t0), fine: s.fine } : null; });
+      /* [giro 1213 · PO-1439] la durata si misura come la conta il gioco: dall'apertura del velo (testimone __CPM_INF1213.tApre, lo stesso istante
+         del timer) meno il tempo sotto il velo dei volti. Prima partiva da __CPM_INF1018.t0, cioe' da quando la scena 3D e' pronta, piu' tardi:
+         sul runner 6,9 s contro DURATA1018 = 8 s. CPM_NO1213=1 = misura di prima. */
+      const d = await page.evaluate((no) => { const s = window.__CPM_INF1018, A = window.__CPM_INF1213; if (!s || !s.tFine) return null;
+        if (no || !A) return { durata: Math.round(s.tFine - s.t0), fine: s.fine };
+        return { durata: Math.round(s.tFine - A.tApre - ((A.VL && A.VL.ms) || 0)), daT0: Math.round(s.tFine - s.t0), velo: Math.round((A.VL && A.VL.ms) || 0), fine: s.fine }; }, !!process.env.CPM_NO1213);
+      console.log(`   chiusura a tempo: ${JSON.stringify(d)}`);
       E.durata = d; if (!d || d.fine !== 'tempo' || d.durata < 7000 || d.durata > 9500) E.guasti.push('C: chiusura a tempo ' + JSON.stringify(d));
     } else {
-      await sleep(1200); const tc = await page.evaluate(() => performance.now()); await page.click('[data-cpm=salta1018]'); await sleep(400);
-      const via = await page.evaluate(() => !document.querySelector('[data-cpm=infermeria1018]')); const d = await page.evaluate(tc => { const s = window.__CPM_INF1018; return s && s.tFine ? { durata: Math.round(s.tFine - s.t0), dalTocco: Math.round(s.tFine - tc), fine: s.fine } : null; }, tc);
+      /* [giro 1213 · PO-1439] il tempo dal tocco parte dal pointerdown VERO sul tasto (ascoltatore in cattura, orologio della pagina), non
+         da prima di page.click: col processore lento (runner) Playwright aspetta che il tasto sia fermo per piu' fotogrammi 3D e quell'attesa
+         finiva nel conto (CPM_CPU_LENTO=6: 1518 ms «dal tocco»). CPM_NO1213=1 = misura di prima. */
+      await sleep(1200); await page.evaluate(() => { window.__T1213 = null; document.addEventListener('pointerdown', e => { if (window.__T1213 == null && e.target && e.target.closest && e.target.closest('[data-cpm=salta1018]')) window.__T1213 = performance.now(); }, true); });
+      const tc0 = await page.evaluate(() => performance.now()); await page.click('[data-cpm=salta1018]'); await sleep(400);
+      const tc = process.env.CPM_NO1213 ? tc0 : await page.evaluate(t => window.__T1213 != null ? window.__T1213 : t, tc0);
+      const via = await page.evaluate(() => !document.querySelector('[data-cpm=infermeria1018]')); const d = await page.evaluate(tc => { const s = window.__CPM_INF1018; return s && s.tFine ? { durata: Math.round(s.tFine - s.t0), dalTocco: Math.round(s.tFine - tc[0]), tFine0: Math.round(s.tFine - tc[1]), fine: s.fine } : null; }, [tc, tc0]);
+      console.log(`   tocco→chiusura ${d && d.dalTocco} ms (da prima di page.click: ${d && d.tFine0 != null ? d.tFine0 : '-'})`);
       E.durata = d; if (!via || !d || d.fine !== 'salta' || d.dalTocco > 1000 || d.durata > 7000) E.guasti.push('C: «Salta» non chiude ' + JSON.stringify(d));/* chiude entro 1 s dal tocco e prima della fine a tempo */
     }
   } else await sleep(1500);

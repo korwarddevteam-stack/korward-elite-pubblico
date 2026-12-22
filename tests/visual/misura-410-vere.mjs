@@ -50,7 +50,7 @@ async function gioca(sd, flag) {
   const t0 = Date.now(); let ph = '', mi = 0, tp = Date.now(); const fasi = {};/* [giro 754] dove va la parete: secondi per fase e minuto di gioco raggiunto */
   while (Date.now() - t0 < TETTO) { [ph, mi] = await page.evaluate(() => [window.__CPM_PHASE && window.__CPM_PHASE(), window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0]).catch(() => ['x', mi]); const n = Date.now(); fasi[ph] = (fasi[ph] || 0) + (n - tp) / 1000; tp = n; if (ph === 'ended' || ph === 'ceremony' || ph === 'x') break; await sleep(1000); }
   const [L, A, T, g525, Q] = await page.evaluate(() => [window.__V410 || [], window.__V410A || [], window.__V410T || [], window.__CPM_G525 | 0, window.__V754 || []]).catch(() => [[], [], [], 0, []]);
-  if (process.env.CPM_G702LOG) { const g = await page.evaluate(() => window.__CPM_G702 || []).catch(() => []); console.log(`  [seme ${sd}] G702 ${JSON.stringify(g)}`); } /* [giro 702] decisioni sul gol */
+  if (process.env.CPM_G702LOG) { const g = await page.evaluate(() => (window.__CPM_G702 || []).concat((window.__CPM_W1232 || []).map(w => ({ w1232: w })))).catch(() => []);/* [giro 1232] anche la mira del compagno */ console.log(`  [seme ${sd}] G702 ${JSON.stringify(g)}`); } /* [giro 702] decisioni sul gol */
   await ctx.close(); return { L, A, T, g525, Q, ph, mi, fasi, sec: Math.round((Date.now() - t0) / 1000) };
 }
 function analizza(L, A, T) {

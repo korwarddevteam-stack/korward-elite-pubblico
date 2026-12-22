@@ -52,8 +52,9 @@ try {
     const testo = q => String(q.q || '') + ' ' + (q.a || []).map(x => x && x.txt).join(' ');
     const dichRis = q => { const r = (!ROSSO && q.r211) || q.r; if (r) return r; const c = (q.ctx || []).filter(x => x === 'win' || x === 'draw' || x === 'loss'); return c.length ? c : null; };
     const FESTA = /palcoscenico|è qui che voglio stare|un onore per tutto il club|avanti in |fino in fondo|vogliamo alzarla|serate così vanno ricordate|credo di esserci riuscito|volevo dimostrare chi è il più forte|mi riusciva tutto|è vostra|campioni con|passa il turno|decisi i rigori/i;
-    const FUORI = /fuori dall|eliminat|esce dal torneo|finisce qui|fuori ai rigori|finale[^.?]*persa|cosa è mancato per passare|si è fatta in salita/i;
-    const TURNO = /fuori dall|finisce qui|passa il turno|avanti in (europa|coppa)|rigori|alzat|è vostra|campioni con|finale[^.?]*persa|esce dal torneo/i;
+    const FUORI = /fuori dall(?!o stadio)|eliminat|esce dal torneo|finisce qui|fuori ai rigori|finale[^.?]*persa|cosa è mancato per passare|si è fatta in salita/i;
+    /* «Fuori dallo stadio» (fischi dei tifosi) non e' un'eliminazione */
+    const TURNO = /fuori dall(?!o stadio)|finisce qui|passa il turno|avanti in (europa|coppa)|rigori|alzat|è vostra|campioni con|finale[^.?]*persa|esce dal torneo/i;
     const PUNTI = /tre punti|un punto|i punti\b|punti pesant|classifica|retroced|zona calda|zona europea|in campionato/i;
     const PARI = /\bpunt[oi]\b|pareggi|il pari\b|gol del pari/i;
     function giudica(q, k) {

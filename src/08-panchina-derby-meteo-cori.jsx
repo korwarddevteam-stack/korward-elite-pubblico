@@ -529,7 +529,7 @@ function lottaSalvezza394(p,week){try{
   if(!_g394()||!p||(p.proStatus||"u18")!=="pro")return null;
   const lg=(p.club&&p.club.lg)||"";if(/^Primavera/i.test(lg))return null;
   if(!(typeof LEAGUE_PAIRS!=="undefined"&&LEAGUE_PAIRS.some(([u])=>u===lg)))return null;
-  const st=[...(p.standings||[])].filter(Boolean).sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));
+  const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));/* [giro 1207 · classifica-259] la funzione unica della classifica */
   const n=st.length;if(n<=6)return null;
   const cid=p.club&&p.club.id,cn=p.club&&(p.club.n||p.club.name);
   const mi=st.findIndex(t=>t.id===cid||(cn&&(t.n||t.name)===cn));if(mi<0)return null;
@@ -550,7 +550,7 @@ function lottaSalvezza394(p,week){try{
 function dentroOFuori394(p,md,week){try{
   if(!md||md.played||(md.type&&md.type!=="league"))return null;
   const L=lottaSalvezza394(p,week);if(!L||!L.attiva)return null;
-  const st=[...(p.standings||[])].filter(Boolean).sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));
+  const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));/* [giro 1207 · classifica-259] la funzione unica della classifica */
   const oi=st.findIndex(t=>t.id===md.opponentId||(md.opponentName&&(t.n||t.name)===md.opponentName));
   const wk=week||p.week||1;
   const rimaste=(p.calendar||[]).filter(m=>m&&(!m.type||m.type==="league")&&!m.played&&(m.week||0)>=wk);
@@ -800,6 +800,30 @@ function portaLegame(vecchi,nuovi,stagioni){
       return {...n,bond:b,...(o.bondMilestones?{bondMilestones:o.bondMilestones}:{})};});
   }catch(e){return nuovi;}
 }
+/* [giro 1162 · PO-1388, Antonio 21/12 «2 su 3. Boh.» sulla foto dello Spogliatoio: chimica di squadra 100/100, Capitano e Mentore fermi al 40%]
+   MISURATO nel codice: il legame cresceva SOLO con gli episodi (momento dello spogliatoio al 12% delle settimane con partita, su un compagno
+   a caso fra tre; episodio «cena/sostegno/asse» al massimo tre volte a stagione, quasi sempre al compagno d'attacco) e +7 al cambio di stagione.
+   La chimica invece sale di 2 a ogni vittoria: a chimica piena due compagni su tre potevano restare al valore di partenza (40) per mezza stagione.
+   Ora ogni vittoria giocata con la squadra unita (chimica >= 60) avvicina +1 a ognuno dei compagni dello spogliatoio; il traguardo 50/75
+   raggiunto cosi' da' il suo bonus una volta, come quello degli episodi, e lo scrive nel diario. Rosso __CPM_NO_G1162. */
+function legameVittoria1162(p,won){
+  try{
+    if(!won||(typeof window!=='undefined'&&window.__CPM_NO_G1162))return null;
+    if((p.teamChemistry!=null?p.teamChemistry:60)<60)return null;
+    const tms=p.teammates||[];if(!tms.length)return null;
+    const ef={morale:0,form:0,fatigue:0,coachTrust:0},diario=[];
+    const nuovi=tms.map(t=>{if(!t)return t;const o=t.bond!=null?t.bond:40,n=Math.min(100,o+1),gia=t.bondMilestones||[];
+      const cr=[50,75].filter(m=>o<m&&n>=m&&gia.indexOf(m)<0);if(!cr.length)return {...t,bond:n};
+      const ms=Math.max(...cr),arc=(typeof TEAMMATE_ARCHETYPES!=='undefined'?TEAMMATE_ARCHETYPES:[]).find(a=>a.id===t.archetype),bb=(arc&&arc.bond_bonus)||{};
+      for(const k of Object.keys(ef))ef[k]+=bb[k]||0;
+      diario.push({season:p.season||1,week:p.week||1,type:"milestone",e:t.icon||"👥",headline:`Legame ${ms}% con ${t.name}`,body:`Vittoria dopo vittoria il rapporto con ${t.name} ha raggiunto il ${ms}% — bonus attivato · S.${p.season||1}`,color:ms>=75?"#b45309":"#2563eb"});
+      return {...t,bond:n,bondMilestones:[...gia,...cr]};});
+    return {teammates:nuovi,ef,diario};
+  }catch(_e){return null;}
+}
+/* applica legameVittoria1162 allo stato GIA' calcolato della partita (q): i bonus dei traguardi si sommano ai valori finali */
+function legameVittoria1162Su(p,won,q){try{const L=legameVittoria1162(p,won);if(!L)return q;const c=(v,a,b)=>Math.max(a,Math.min(b,v));
+  return {...q,teammates:L.teammates,...(L.diario.length?{diary:capDiary([...(q.diary||[]),...L.diario]),morale:c((q.morale!=null?q.morale:70)+L.ef.morale,0,100),form:c((q.form!=null?q.form:70)+L.ef.form,30,95),fatigue:c((q.fatigue||0)+L.ef.fatigue,0,100),coachTrust:c((q.coachTrust!=null?q.coachTrust:60)+L.ef.coachTrust,0,100)}:{})};}catch(_e){return q;}}
 /* [giro 1036 · PO-1232, «Il mentore giovane e panchinaro??»] il ruolo si sceglie dalla rosa, non dal sorteggio: il Mentore e' il titolare (slot 1-10)
    con piu' anni nel club, il Capitano un altro titolare anziano, il Rivale interno uno della panchina (non U21, non portiere), l'Amico chi resta
    (U21 compresi). Gli anni sono quelli dello slot (anniClub871): la rosa non porta l'eta' del singolo. Rosso __CPM_NO_G1036 = sorteggio di prima. */
@@ -1855,6 +1879,20 @@ function decisiva185(p,md,st,mp,op,wk){try{
     if(R<=3)return "🆘 Lotta salvezza — ultime giornate";
     const safe=st[n-4];if(safe&&((safe.pts||0)-myPts)+3>dopo)return "🆘 Si può retrocedere";}
   return null;}catch(_e){return null;}}
+/* [giro 1102 · PO-1332, Antonio 21/12 «Le ultime giornate le devi bloccare solo se sono in lizza effettivamente per qualcosa,
+   altrimenti possono andare avanti da sole»] in lizza = in matematica ancora aperti il titolo, la salvezza (prima divisione che
+   retrocede, ultime 3) o un posto europeo/promozione (postiEuropa530; seconda divisione: primi 3). Lo legge solo la corsa. */
+function inLizza1102(p,st,mp,week){try{
+  const n=st.length;if(!n||mp<0)return null;
+  const v=verdettoDeciso(p,st,week);const R=v.R==null?Math.max(0,Math.ceil((39-(week||1))*34/38)):v.R;
+  const my=st[mp].pts||0,maxMy=my+3*R,oth=st.filter((t,i)=>i!==mp);
+  if(!v.titoloVinto&&!v.titoloPerso)return "titolo";
+  const lg=(p.club&&p.club.lg)||"";const alta=typeof LEAGUE_PAIRS!=="undefined"&&LEAGUE_PAIRS.some(([u])=>u===lg),bassa=typeof LEAGUE_PAIRS!=="undefined"&&LEAGUE_PAIRS.some(([u,l])=>l===lg);
+  if(alta&&n>6&&!v.salvezzaCerta&&!v.retroCerta)return "salvezza";
+  const E=bassa?3:(typeof postiEuropa530==="function"?postiEuropa530(lg):0);
+  if(E>0&&E<n){const sopraCerti=oth.filter(o=>(o.pts||0)>maxMy).length,possonoSuperare=oth.filter(o=>(o.pts||0)+3*R>=my).length;
+    if(sopraCerti<E&&possonoSuperare>=E)return bassa?"promozione":"europa";}
+  return null;}catch(_e){return "errore";}}
 const _TRAG165_PRES=[50,100,150,200,250,300,350,400,450,500];
 const _TRAG165_GOL=[50,100,150,200,250,300];
 function posta165(p,md,opt){try{
@@ -1868,7 +1906,12 @@ function posta165(p,md,opt){try{
   if((p.history||[]).some(h=>h&&!(h.clubId!=null&&h.clubId===cid)&&!(h.club&&h.club===cn)&&(isOpp(h.clubId,h.club)||(h.club&&on&&String(on).replace(/ Primavera$| U18$/,"")===String(h.club).replace(/ Primavera$| U18$/,""))))
      ||(p.worldMemory||[]).some(m=>m&&m.type==="ex_club"&&m.clubId!==cid&&isOpp(m.clubId,m.club)))return "🔙 Ex club";
   /* il primo match dopo un infortunio: rientro in corso e nessuna gara giocata da sano dopo l'ultimo stop */
-  if(!p.injured&&p.justRecovered&&(p.returnPenaltyWeeks||0)>0){
+  /* [giro 1101 · PO-1331, Antonio 21/12 «sicuramente toglierei il rivale … E quella dopo l'infortunio»] nella corsa (opt.corsa1060)
+     la gara col rivale e il primo match dopo l'infortunio non fermano piu'; il tasto «salienti» e gli altri lettori restano come prima.
+     Rosso __CPM_NO_G1101. */
+  const _n1101=!!(opt&&opt.corsa1060)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1101);
+  const _c1102=!!(opt&&opt.corsa1060)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1102);/* [giro 1102] ultime giornate solo se in lizza; rosso __CPM_NO_G1102 */
+  if(!_n1101&&!p.injured&&p.justRecovered&&(p.returnPenaltyWeeks||0)>0){
     const sn=p.season||1,mh=(p.matchHistory||[]).filter(m=>m&&!m.national&&(m.season||1)===sn);
     const last=mh[mh.length-1];
     if(!last||last.injured||((last.week||0)<(p.week||1)-1))return "🩹 Primo match dopo l'infortunio";}
@@ -1894,15 +1937,15 @@ function posta165(p,md,opt){try{
   if(conPunti&&mp>=0){
     const myPts=st[mp].pts||0,topPts=st[0].pts||0;
     if(_g185()){/* [giro 185 · PO-384] solo le partite decisive (vedi decisiva185) */
-      const dk=decisiva185(p,md,st,mp,op,wk);if(dk)return dk;}
+      const dk=decisiva185(p,md,st,mp,op,wk);if(dk&&!(_c1102&&/ultime giornate/.test(dk)&&!inLizza1102(p,st,mp,md.week||wk)))return dk;}
     else{
     if(wk>=28&&mp<=3&&topPts-myPts<=9)return "🏆 Corsa al titolo";
     if(wk>=25&&mp>=st.length-3)return "🆘 Lotta salvezza";}}
   let _fin=true;if(conPunti&&mp>=0){const _vf=verdettoDeciso(p,st,md.week||wk);if(_vf.titoloVinto||_vf.retroCerta)_fin=false;}
-  if(wk>=37&&_fin)return "🏁 Finale di stagione";
+  if(wk>=37&&_fin&&!(_c1102&&!(conPunti&&mp>=0&&inLizza1102(p,st,mp,md.week||wk))))return "🏁 Finale di stagione";
   const _g1060b=!(typeof window!=="undefined"&&window.__CPM_NO_G1060B);/* [giro 1060 pezzo 2 · PO-1262] solo le partite decisive: la sfida alle prime tre e lo scontro diretto a meta' classifica non fermano piu' (12-15 fermate a stagione, 80% della corsa) */
   if(k163&&_fin&&(!_g1060b||/vertice/.test(k163)))return k163;/* [giro verdetto] a verdetto scritto la sfida al vertice non decide niente (il derby e' tornato sopra) *//* scontro al vertice, sfida alle prime tre */
-  if(p.rival&&p.rival.club&&isOpp(p.rival.club.id,p.rival.club.n))return "⚔️ Il tuo rivale";
+  if(!_n1101&&p.rival&&p.rival.club&&isOpp(p.rival.club.id,p.rival.club.n))return "⚔️ Il tuo rivale";
   if(!_g1060b)if(conPunti&&mp>=0&&op>=0&&wk>=8&&Math.abs(mp-op)<=2&&Math.abs((st[mp].pts||0)-(st[op].pts||0))<=3)return "📊 Scontro diretto in classifica";
   return null;
 }catch(_e){return null;}}

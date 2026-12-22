@@ -14,7 +14,7 @@
    3) Ogni render del renderer dell'intro registra la frazione delle ossa dell'eroe dentro l'inquadratura (window.__G178_INTRO). */
 export const INIT178 = () => {
   window.__R178 = [];
-  const avvolgi = (T) => { if (!T || T.__g178) return; let O = T.WebGLRenderer;
+  const avvolgi = (T) => { if (!T || T.__g178) return; let O = T.WebGLRenderer, G = null; /* [giro 1211 · PO-1437] il gioco riavvolge WebGLRenderer (src/16 __mf2 e __v1029, src/19 __m1075): la sua versione la teniamo in G (fuori), W costruisce sempre sulla classe di three (O). Prima il set la metteva in O e W↔gioco si chiamavano a vicenda: nessun renderer. Rosso __CPM_NO1211 = come prima. */
     const W = function (p) { const r = new O(p); const rec = { r, n: 0, tl: 0, sc: null, cam: null }; window.__R178.push(rec);
       const rr = r.render.bind(r); rec.rr = rr;
       r.render = function (s, c) { rr(s, c); rec.n++; rec.tl = performance.now(); rec.sc = s; rec.cam = c;
@@ -24,7 +24,7 @@ export const INIT178 = () => {
               av.traverse(b => { if (!b.isBone) return; n++; b.getWorldPosition(v); v.project(c); const ok = Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1 && v.z < 1; if (ok) dentro++; if (/head$/i.test(b.name || '') && !/top/i.test(b.name || '')) testa = ok; });
               const el = (window.__CPM_INTRO115 || {}).el; L.push({ el: el == null ? null : Math.round(el * 100) / 100, f: n ? Math.round(dentro / n * 1000) / 1000 : null, testa, vis: !!av.visible }); } } } catch (e) {} };
       return r; };
-    try { Object.defineProperty(T, 'WebGLRenderer', { configurable: true, get() { return O ? W : undefined; }, set(v) { O = v; } }); T.__g178 = 1; } catch (e) {} };
+    try { Object.defineProperty(T, 'WebGLRenderer', { configurable: true, get() { return (!window.__CPM_NO1211 && G) || (O ? W : undefined); }, set(v) { if (!O || window.__CPM_NO1211) O = v; else if (v !== W) G = v; } }); T.__g178 = 1; } catch (e) {} };
   let _T = window.THREE; if (_T) avvolgi(_T);
   try { Object.defineProperty(window, 'THREE', { configurable: true, get() { return _T; }, set(v) { _T = v; avvolgi(v); } }); } catch (e) {}
 

@@ -35,12 +35,23 @@ const fine = async (v, n0) => { const t1 = Date.now(); let last = -1, fermo = 0;
 const DUR = [4.6, 4.0, 4.4, 5.2, 5.0], SX = -3.9, VZ = -33.6, DZ = -36.2;
 const bers = (x0, z0, t, V) => { const r = Math.min(1, t / (DUR[V] * 0.82)), pp = r * r * (3 - 2 * r); if (z0 <= VZ) return [x0 + (SX - x0) * pp, z0 + (DZ - z0) * pp];
   const d1 = Math.hypot(SX - x0, VZ - z0), d2 = Math.abs(DZ - VZ), q = d1 / (d1 + d2); if (pp < q) { const k = pp / q; return [x0 + (SX - x0) * k, z0 + (VZ - z0) * k]; } const k = (pp - q) / (1 - q); return [SX, VZ + (DZ - VZ) * k]; };
-const uscite = []; let rosse = 0, interrotte = 0, finita = null;
+const uscite = []; let rosse = 0, interrotte = 0, finita = null, piazzati1226 = 0;
 for (const [verso, gancio] of [['entra', '__CPM_FORCE_SUBENTRY'], ['esce', '__CPM_FORCE_SUBEXIT']]) { let buone = 0;
   for (let k = 0, giro = 0; k < (verso === 'esce' && NUSC ? NUSC : 5) && (buone < 2 || (verso === 'esce' && NUSC)); k++) { const n0 = await conta(verso); const V = PART && PART[k] && PART[k][2] != null ? PART[k][2] : (k % 2 ? 3 : 0);
     if (verso === 'esce' && NUSC && !PART && (k > 0 || giro > 0)) { const m0 = await conta('entra'); await page.evaluate(() => { window.__CPM_FORCE_SUBENTRY = 0; }); await fine('entra', m0); }/* rimette l'eroe in campo prima di un'altra uscita */
     if (verso === 'esce' && GUARD) { const f = await ph(); if (f === 'ceremony' || f === 'ended' || f == null) { finita = f || 'chiusa'; console.log(`  (partita finita, fase «${finita}», prima dell'uscita ${k}: mi fermo qui)`); break; } }/* [giro 307] a partita finita l'uscita non si puo' piu' provare */
-    if (verso === 'esce' && GUARD) { const ta = Date.now(); while (Date.now() - ta < 40000 && !/^hl_(intro|move|choose)$/.test(await ph() || '')) await sleep(300); }/* [giro 307] MISURATO: le uscite interrotte finiscono tutte in gioco fluido («playing»), quelle intere dentro un highlight: si aspetta un highlight (al massimo 40 s, poi si prova comunque) */
+    if (verso === 'esce' && GUARD) for (let pz = 0; pz < 4; pz++) { const ta = Date.now(); while (Date.now() - ta < 40000 && !/^hl_(intro|move|choose)$/.test(await ph() || '')) await sleep(300);
+      /* [giro 1226 · PO-1453] dalla 7.999.460 (PO-416) le punizioni le batte il compagno della gerarchia: in un piazzato l'eroe e' messo al suo
+         posto dalla scena a ogni fotogramma e l'uscita forzata non lo sposta (misurato: partenza [27,69 -11,95], velocita' 0); la sonda non preme
+         mai «Scegli», quindi le uscite seguenti cadevano TUTTE nella stessa punizione. Una sostituzione vera non avviene mai dentro un piazzato:
+         il piazzato si risolve (__CPM_RESOLVE) e si aspetta l'highlight successivo. Rosso CPM_NO_M1226 = com'era. */
+      const it = await page.evaluate(() => { try { const c = window.__CPM_CURSIT && window.__CPM_CURSIT(); return c && c.intent; } catch (e) { return null; } }).catch(() => null);
+      if (process.env.CPM_NO_M1226 || !/^(freekick|penalty|corner)$/.test(it || '')) break;
+      console.log(`  (prima dell'uscita ${k}: highlight di piazzato «${it}», lo risolvo e aspetto il successivo)`); piazzati1226++;
+      await page.evaluate(() => { const b = document.querySelector('button[data-cpm="scegli"]'); if (b) b.click(); }).catch(() => {});/* in hl_move la scelta parte solo da «Scegli» */
+      { const tc = Date.now(); while (Date.now() - tc < 8000 && (await ph()) !== 'hl_choose') await sleep(250); }
+      await page.evaluate(() => { setTimeout(() => { try { window.__CPM_RESOLVE && window.__CPM_RESOLVE(0); } catch (e) {} }, 0); }).catch(() => {});/* fuori dalla valutazione: la scelta avvia la scena e l'attesa della risposta restava appesa fino alla chiusura del browser */
+      const tb = Date.now(); while (Date.now() - tb < 30000 && /^hl_(intro|move|choose)$/.test(await ph() || '')) await sleep(300); }/* [giro 307] MISURATO: le uscite interrotte finiscono tutte in gioco fluido («playing»), quelle intere dentro un highlight: si aspetta un highlight (al massimo 40 s, poi si prova comunque) */
     if (verso === 'esce' && PART) await page.evaluate(d => { window.__CPM_DA304 = d; }, PART[k]);
     await page.evaluate(a => { window[a[0]] = a[1]; }, [gancio, V]); await fine(verso, n0);
     const F = await page.evaluate(a => (window.__CPM_G255W || []).filter(e => e.sub === a[0]).slice(a[1]), [verso, n0]).catch(() => []);
@@ -53,7 +64,7 @@ for (const [verso, gancio] of [['entra', '__CPM_FORCE_SUBENTRY'], ['esce', '__CP
       u.intera = u.tfin >= DUR[V] - 0.1;/* [giro 307] INTERA = il tempo dell'uscita e' arrivato alla durata della variante. MISURATO: la partita vera interrompe un'uscita forzata anche dopo 42-64 fotogrammi (tempo finale 2,1 · 2,25 · 3,2 s su 4,6-5,2), non solo nei primi 40: quelle uscite restavano a z -28…-31 ed erano contate come «non arrivate» */
       if (GUARD && !u.intera) { interrotte++; if (giro < 3) { giro++; k--; console.log(`  (uscita ${u.k} interrotta dalla partita a ${u.tfin} s su ${DUR[V]}, ${u.fr} fotogrammi, z minima ${u.zmin}: riprovo, tentativo ${giro + 1} di 4)`); continue; } console.log(`  (uscita ${u.k} interrotta 4 volte su 4: non giudicata)`); }/* cio' che la partita interrompe si riprova, al massimo 4 volte per partenza */
       giro = 0; if (pen) rosse++; uscite.push(u); console.log(JSON.stringify(u)); } } }
-console.log(`ESITO no=[${NO.join(',')}] uscite ${uscite.length} · interruzioni della partita ${interrotte}${finita ? ' · partita finita (' + finita + ')' : ''} · con l'eroe dentro un oggetto ${rosse} · errori ${JSON.stringify(errs.slice(0, 2))}`);
+console.log(`ESITO no=[${NO.join(',')}] uscite ${uscite.length} · interruzioni della partita ${interrotte} · piazzati saltati ${piazzati1226}${finita ? ' · partita finita (' + finita + ')' : ''} · con l'eroe dentro un oggetto ${rosse} · errori ${JSON.stringify(errs.slice(0, 2))}`);
 await ctx.close(); await b.close(); srv.close();
 if (!GUARD) process.exit(0);
 /* GUARDIANO (npm run tunnel-304): partenze provocate dal lato da cui l'eroe tagliava lo spigolo. Giudicata = l'uscita non e' stata interrotta (almeno 40 fotogrammi) ed e' arrivata alla

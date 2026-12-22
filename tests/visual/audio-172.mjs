@@ -178,7 +178,7 @@ async function partita(rosso, vp, tag) {
     if (o.icona3D && !rosso) { await page.locator(ico).first().click(); await sleep(500); o.pannello3D = await page.locator('[data-cpm="audio-pannello"]').isVisible().catch(() => false); await page.screenshot({ path: path.join(FOTO, `${tag}-3d-pannello.png`) }); await page.locator('[data-cpm="audio-chiudi"]').click().catch(() => {}); }
   } catch (e) { errs.push('flusso: ' + String(e.message).slice(0, 100)); }
   await b.close(); s.close();
-  const sv = o.salvato; const okS = !!sv && sv.ls && sv.ls.crowd === 0.37 && sv.cfg.crowd === 0.37 && sv.ls.mute === true && sv.cfg.mute === true;
+  const sv = o.salvato; const okS = !!sv && sv.ls && Math.abs(sv.ls.crowd - 0.37 * 0.37) < 1e-6 && sv.cfg.crowd === sv.ls.crowd /* [giro 1133] dal giro 921 il cursore e' una curva quadratica (posVol921): posizione 37 = volume 0,1369 */ && sv.ls.mute === true && sv.cfg.mute === true;
   return [
     { nome: `11 [${tag}] icona in 2D e in 3D, pannello Pubblico/Effetti/Musica + Muto`, ok: !!o.icona2D && !!o.icona3D && !!o.pannello && o.cursori === 4 && (rosso || !!o.pannello3D), info: `2D: fase ${o.fase2D} icona ${o.icona2D} · pannello ${o.pannello} (${o.cursori}/4 comandi) · 3D: fase ${o.fase3D} icona ${o.icona3D} pannello ${o.pannello3D}${!o.fase2D || !o.fase3D ? ' · fase mai raggiunta: NON GIUDICATO' : ''}` },
     { nome: `12 [${tag}] pausa col pannello aperto, ripresa alla chiusura`, ok: !!o.pausa && o.pausa.ferma && o.chiuso && o.riparte, info: `${JSON.stringify(o.pausa || null)} · chiuso ${o.chiuso} · riparte ${o.riparte}${o.sceltaAutoplay ? ' (scelta fatta dall\'autoplay)' : ''}` },

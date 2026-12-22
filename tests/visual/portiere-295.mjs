@@ -44,11 +44,17 @@ const srv = await startServer(), port = srv.address().port, b = await launchBrow
 
 async function scena(sc, rosso) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-  await page.addInitScript(([r, glb, dietro]) => { window.__CPM_GLB = !!glb; window.__CPM_PRESENT = 1; window.__CPM_REC = true; window.__CPM_CINE = 1; if (r) window.__CPM_NO_G295 = 1; if (dietro) { window.__CPM_GKAT119 = { x: 97, y: 50 }; window.__CPM_PARX295 = 3.5; } }, [rosso, GLB, sc.k === 'saved']);
+  /* CPM_LENTO=k: processore rallentato k volte (CDP), come i runner del treno */
+  if (+process.env.CPM_LENTO > 1) { const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: +process.env.CPM_LENTO }); }
+  await page.addInitScript(([r, glb, dietro]) => { window.__CPM_GLB = !!glb; window.__CPM_PRESENT = 1; window.__CPM_NO_ESIT2112 = 1;/* il timer d'esitazione (di parete) non chiude la scelta prima dei 2,1 s di SCENA della sonda: su una macchina lenta lo faceva (gi88 rosso non giudicato due volte) */ window.__CPM_REC = true; window.__CPM_CINE = 1; if (r) { window.__CPM_NO_G295 = 1; window.__CPM_NO_G2112C = 1; }/* dal giro hl2112 pezzo 3 la parata comoda e' una presa al petto: anche lei chiude il pallone al portiere, e da sola nascondeva il difetto in 4 pagine su 8 (braccio 4 rosso 4/8 dal 21/12, anche a velocita' normale) */ if (dietro) { window.__CPM_GKAT119 = { x: 97, y: 50 }; window.__CPM_PARX295 = 3.5; } }, [rosso, GLB, sc.k === 'saved']);
   const o = { sc };
   try {
     await openMatch(page, port); await sleep(800);
     if (!await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), sc.gi)) { await page.close(); o.err = 'force fallito'; return o; }
+    /* la scena FORZATA in scelta, non 300 ms di parete: su una macchina lenta la fase letta era ancora la scelta d'apertura, la sonda
+       contava i suoi fotogrammi come lettura e risolveva prima che la scena nuova fosse in campo (runner: braccio 4 rosso rivisto 4 su 8) */
+    if (!await page.waitForFunction(g => { const c = window.__CPM_CURSIT && window.__CPM_CURSIT(); return !!c && c.gi === g && window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose'; }, sc.gi, { timeout: 60000, polling: 100 }).then(() => true).catch(() => false)) { await page.close(); o.err = 'scena forzata mai in scelta'; return o; }
+    await page.evaluate(() => new Promise(r => { let n = 0; const f = () => (++n >= 4 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
     await sleep(300);
     await page.evaluate(([kk, geo]) => { window.__CPM_FROZEN = false; window.__CPM_GK229 = []; window.__CPM_G223P = []; window.__CPM_PARATA295 = []; window.__CPM_REC229 = 1; window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_FORCE_KIND = kk; if (geo) { window.__CPM_GK229GEO = geo[0]; window.__CPM_LAT295 = geo[1]; } }, [sc.k, sc.k === 'post' ? [{ tz: TZ }, sc.gz != null ? sc.gz : LATO] : null]);
     /* EVENTO: 2,1 s di SCENA nella lettura, oppure il gioco chiude la scelta da solo (timer d'esitazione, 9-16 s di parete: su una pagina

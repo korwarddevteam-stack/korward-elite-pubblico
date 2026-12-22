@@ -14,6 +14,8 @@ const carica=u=>new Promise((ok,ko)=>new T.GLTFLoader().load(u,ok,undefined,ko))
 window.loadGLB=carica;window.__CPM_BASE470='../../';window.__LAB_TIENI470=1;
 const src=await (await fetch('../../src/16-scene-3d-cerimonie.jsx')).text();const a=src.indexOf('/*TESTE470-INIZIO*/'),b=src.indexOf('/*TESTE470-FINE*/');
 /* [giro 1039] il giro 1029 ha messo in _fette502 il velo (_veloAttivo1029/_g1029w), definito fuori dal pezzo TESTE470: senza questi due la lettura del ritratto si fermava in silenzio sul laboratorio (sonda delle impronte e teste-470 appese). Fuori dalla partita il velo non c'e'. */
+/* [giro 1214] il giro 1073 ha messo in testa470 la segnalazione dei volti in arrivo (_arrivo1073), definita fuori dal pezzo TESTE470: senza, testa470 cadeva nel suo catch e la testa non era mai pronta (teste-470/488/496/568/597 «non giudicato» dal 21/12). Fuori dalla scena non serve: la si rimpiazza con un nulla. CPM_NO1214 nel laboratorio = prima. */
+if(typeof window._arrivo1073!=='function'&&!window.__CPM_NO1214)window._arrivo1073=()=>0;
 if(typeof window._veloAttivo1029!=='function')window._veloAttivo1029=()=>false;if(typeof window._g1029w!=='function')window._g1029w=()=>true;
 if(a>=0&&b>a){(0,eval)(src.slice(a,b)+'\n;window.testa470=testa470;window.TESTE470=TESTE470;window.via470=via470;');}
 const corpi={};const grigio=new T.MeshStandardMaterial({color:0xb9a79a,roughness:0.75,metalness:0,skinning:true});

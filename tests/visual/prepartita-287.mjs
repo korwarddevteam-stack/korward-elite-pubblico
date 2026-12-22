@@ -76,7 +76,7 @@ function giudica(o, tipo) {
   const solo = g && o.bottoni.find(x => x.cpm === 'solo-243');
   righe.push({ k: 'N note dentro il loro pulsante', ok: g && o.note.length > 0 && o.note.every(n => n.dentro), info: ng || J(o.note.map(n => ({ id: n.id, dentro: n.dentro, nota: n.nota, tasto: n.tasto }))) });
   righe.push({ k: 'S nessuna nota staccata sotto la pila', ok: g && o.staccate.length === 0, info: ng || J(o.staccate) });
-  righe.push({ k: 'L il tasto dice «Gioca solo i momenti salienti» e la nota «solo le tue azioni»', ok: !!solo && solo.testo === 'Gioca solo i momenti salienti' && o.note.some(n => /solo le tue azioni/.test(n.testo)), info: ng || J(o.bottoni.map(x => x.testo)) });
+  righe.push({ k: 'L il tasto dice «Gioca solo i momenti salienti» e la nota «solo le tue azioni»', ok: !!solo && solo.testo === 'Gioca solo i momenti salienti' && o.note.some(n => (process.env.CPM_NO1217 ? /solo le tue azioni/ : /solo le tue azioni/i).test(n.testo))/* [giro 1217] dal 21/12 (e6310aa8) la nota comincia la frase: «Solo le tue azioni, …» */, info: ng || J(o.bottoni.map(x => x.testo)) });
   if (tipo === 'pc') {
     righe.push({ k: `V testata senza vuoti verticali > ${VUOTO_MAX} px`, ok: g && o.testata.vuotoMax <= VUOTO_MAX, info: ng || `vuoti ${J(o.testata.vuoti)} · alta ${o.testata.h}` });
     if (o.W <= 1457) righe.push({ k: 'P tutti i pulsanti visibili senza scorrere', ok: g && o.sfora <= 0, info: ng || `ultimo tasto sfora di ${o.sfora} px (finestra ${o.innerH})` });

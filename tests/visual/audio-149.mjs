@@ -52,7 +52,7 @@ let F149 = null; try { F149 = mF && Function('return ' + mF[1])(); } catch (_e) 
 const attese = {}; for (const [n, v] of Object.entries(REG.file)) (attese[v.evento] = attese[v.evento] || { g: v.g, f: [] }).f.push(n);
 const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'); const mS = swTxt.match(/const AUDIO149 = \[(.*?)\];/);
 const swL = mS ? [...mS[1].matchAll(/'\.\/assets\/audio\/([^']+)\.ogg'/g)].map(x => x[1]).sort() : [];
-ok('5 tabella del gioco e precarica di sw.js = registro', !!F149 && JSON.stringify(F149) === JSON.stringify(attese) && JSON.stringify(swL) === JSON.stringify(Object.keys(REG.file).sort()), `F149 ${F149 ? Object.keys(F149).length + ' eventi' : 'ASSENTE'} · sw.js ${swL.length} ogg`);
+ok('5 tabella del gioco e precarica di sw.js = registro', !!F149 && JSON.stringify(F149) === JSON.stringify(attese) && JSON.stringify(swL) === JSON.stringify([...Object.keys(REG.file), 'music/menu/429-a-orchestra', 'music/ceremony/inno-centrocampo'].sort()) /* [giro 1133] +2: brano della home (giro 430) e inno (giro 1010), nel registro 'altri' */, `F149 ${F149 ? Object.keys(F149).length + ' eventi' : 'ASSENTE'} · sw.js ${swL.length} ogg`);
 
 /* ---------------- B. browser ---------------- */
 if (!process.env.CPM_NO_BUILD) execFileSync('node', [path.join(ROOT, 'tools/build-dist.mjs'), '--web'], { stdio: 'ignore' });
@@ -86,7 +86,7 @@ async function misura(page) {
 }
 async function braccio(rosso) {
   const b = await launchBrowser();
-  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, serviceWorkers: 'allow' /* [giro 1133] dal giro 555 l'harness blocca il service worker di default: qui e' proprio cio' che si giudica */ });
   if (rosso) await ctx.addInitScript(() => { window.__CPM_NO_G149 = true; });
   const errs = []; const esito = { rosso, passi: [] };
   const p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
@@ -102,8 +102,8 @@ async function braccio(rosso) {
     const tr = await p.evaluate(() => { const P = () => window.__CPM_AUDIO149().plays; const a = P(); try { AudioMgr.play('career.trophy'); } catch (_e) {} const b = P(); return ((b['career.trophy'] | 0) - (a['career.trophy'] | 0)) > 0 && ((b['crowd.applause'] | 0) - (a['crowd.applause'] | 0)) > 0; }).catch(() => false);
     (tr ? daFile : nonDaFile).push('career.trophy(+applausi)');
     /* musica: suona solo dove la decisione PO del 23/09 la lascia (fuori partita e' spenta; __CPM_NO_MUSICA23 la riaccende) */
-    const mu = await p.evaluate(() => { const P = () => window.__CPM_AUDIO149().plays; const a = P(); window.__CPM_NO_MUSICA23 = true; try { AudioMgr.scene('home'); AudioMgr.scene('career'); } catch (_e) {} const b = P(); try { delete window.__CPM_NO_MUSICA23; AudioMgr.scene('home'); } catch (_e) {} return ((b['music.home'] | 0) > (a['music.home'] | 0)) && ((b['music.career'] | 0) > (a['music.career'] | 0)); }).catch(() => false);
-    (mu ? daFile : nonDaFile).push('music.home+music.career');
+    const mu = await p.evaluate(() => { const P = () => window.__CPM_AUDIO149().plays; const a = P(); window.__CPM_NO_MUSICA23 = true; try { AudioMgr.scene('career'); AudioMgr.scene('home'); } catch (_e) {} const b = P(); try { delete window.__CPM_NO_MUSICA23; AudioMgr.scene('home'); } catch (_e) {} return ((b['music.home'] | 0) > (a['music.home'] | 0)) ; /* [giro 1133] dal giro 430 la musica e' una sola, in home: in carriera non parte (lo dice audio-161, passo 7) */ }).catch(() => false);
+    (mu ? daFile : nonDaFile).push('music.home');
   }
   esito.passi.push({ nome: '6 prima apertura: file decodificati, livelli in fascia, eventi da file', ok: monta && !!s1 && s1.on === !rosso && car === NFILE && lv.length === 0 && nonDaFile.length === 0,
     info: `monta=${monta} · sonda=${!!s1} · G149=${s1 && s1.on} · decodificati ${car}/${NFILE} · fuori fascia ${JSON.stringify(lv)} · eventi da file ${daFile.length}/${SFXK.length + 2}${nonDaFile.length ? ' · NON da file: ' + nonDaFile.join(',') : ''}` });
@@ -112,7 +112,7 @@ async function braccio(rosso) {
   const p2 = await ctx.newPage(); p2.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
   const monta2 = await apri(p2); const s2 = monta2 ? await misura(p2) : null;
   const car2 = s2 ? Object.values(s2.eventi).reduce((a, e) => a + e.file.filter(f => f.caricato).length, 0) : 0;
-  esito.passi.push({ nome: '7 seconda apertura SENZA RETE: file dalla cache del service worker', ok: monta2 && !!s2 && car2 === NFILE, info: `monta=${monta2} · decodificati ${car2}/${NFILE}` });
+  esito.passi.push({ nome: '7 seconda apertura SENZA RETE: file dalla cache del service worker', ok: monta2 && !!s2 && car2 === NFILE, info: `monta=${monta2} · decodificati ${car2}/${NFILE}${s2 && car2 !== NFILE ? ' · mancano ' + JSON.stringify(Object.values(s2.eventi).flatMap(e => e.file.filter(f => !f.caricato).map(f => f.n))) : ''}` });
   esito.passi.push({ nome: '  errori di pagina', ok: errs.length === 0, info: JSON.stringify(errs.slice(0, 3)) });
   await b.close();
   esito.ok = esito.passi.every(x => x.ok);

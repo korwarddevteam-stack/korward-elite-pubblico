@@ -20,9 +20,16 @@ await page.waitForFunction(() => !!document.getElementById('root').children.leng
 await page.evaluate(([club]) => { document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.id = 'g1076'; el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el);
   window.__R1076 = ReactDOM.createRoot(el); window.__R1076.render(React.createElement(AutografiStage883, { club, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 })); }, [CLUB]);
 await sleep(20000);
+/* [giro 1160 · PO-1386] si aspetta l'EVENTO, non un tempo: su una macchina lenta (runner, CPM_CPU_LENTO=12) a 20 s la scena non aveva ancora
+   registrato volti («voci registrate 0», non giudicato). CPM_NO_ATTESA1160=1 = le attese fisse di prima. */
+const ATTESA = !process.env.CPM_NO_ATTESA1160;
+if (ATTESA) await page.waitForFunction(() => _AR1073.m.size >= 1, null, { timeout: 180000, polling: 500 }).catch(() => {});
 const reg = await page.evaluate(() => _AR1073.m.size);
 await page.evaluate(() => { window.__R1076.unmount(); window.__R1076 = null; document.getElementById('g1076').remove(); });
 await sleep(4000);
+/* [giro 1160] la cottura di un volto gia' partita finisce anche dopo lo smontaggio e fino ad allora tiene il suo corpo (misurato con CPU x6:
+   9 vivi a 4 s, 0 a 40 s): e' un riferimento di passaggio, non la tabella. Si conta quando nessuna voce e' piu' in cottura (tetto 150 s). */
+if (ATTESA) await page.waitForFunction(() => { for (const e of _AR1073.m.values()) { const U = e.u.deref(); if (U && !U.pronta) return false; } return true; }, null, { timeout: 150000, polling: 1000 }).catch(() => {});
 await page.evaluate(() => { for (const k of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(k)) { try { window[k] = null; delete window[k]; } catch (e) {} } }); /* gli agganci di collaudo trattengono le scene (giro 1038): si tolgono in entrambi i bracci */
 const cdp = await ctx.newCDPSession(page);
 for (let i = 0; i < 3; i++) { await cdp.send('HeapProfiler.collectGarbage'); await sleep(700); }

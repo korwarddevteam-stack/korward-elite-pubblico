@@ -69,7 +69,7 @@ async function giro(rosso, w, h) {
     const t0 = Date.now(); let m = null;
     while (Date.now() - t0 < 90000) {
       const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE());
-      if (ph === 'matchday') { try { await page.getByText('Vedi le formazioni', { exact: false }).first().click({ timeout: 2000 }); } catch (e) {} }
+      if (ph === 'matchday') { try { await page.locator('[data-cpm="gioca-336"]').or(page.getByText('Vedi le formazioni', { exact: false })).first().click({ timeout: 2000 }); } catch (e) {} }
       if (ph === 'formations') { await sleep(900); m = await misura(page);
         await page.screenshot({ path: `${OUTD}${rosso ? 'rosso' : 'verde'}-${w}.png`, fullPage: true }); break; }
       await sleep(400);
@@ -96,7 +96,7 @@ async function giroLungo() {
     await page.evaluate(() => window.__CPM_CAREER.playMatch());
     const t0 = Date.now();
     while (Date.now() - t0 < 90000) { const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE());
-      if (ph === 'matchday') { try { await page.getByText('Vedi le formazioni', { exact: false }).first().click({ timeout: 2000 }); } catch (e) {} }
+      if (ph === 'matchday') { try { await page.locator('[data-cpm="gioca-336"]').or(page.getByText('Vedi le formazioni', { exact: false })).first().click({ timeout: 2000 }); } catch (e) {} }
       if (ph === 'formations') { await sleep(900); const m = await lungo(page); await sleep(200);
         await page.screenshot({ path: `${OUTD}verde-360-etichetta-lunga.png`, clip: { x: 0, y: 0, width: 360, height: 220 } }); return m; }
       await sleep(400); }

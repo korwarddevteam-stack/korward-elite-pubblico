@@ -19,7 +19,7 @@ const DIST = path.resolve(process.env.CPM_DIST || path.join(ROOT, 'dist-web'));
 const R = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const st = []; const ok = (nome, cond, info) => st.push({ nome, ok: !!cond, info });
 const REG = JSON.parse(R('assets/audio/LICENZE.json'));
-const v = REG.altri['music/ceremony/inno-centrocampo'];
+const v = REG.altri['music/ceremony/inno-centrocampo.ogg'];
 ok('1 file ogg e mp3 presenti, sotto i 200 KB', ['ogg', 'mp3'].every(e => { const f = path.join(ROOT, 'assets/audio/music/ceremony/inno-centrocampo.' + e); return fs.existsSync(f) && fs.statSync(f).size < 200000; }), '');
 ok('2 registro: CC0, autore, pagina, sha256', v && v.cc0 === true && v.licenza === 'CC0' && v.autore && /opengameart\.org\/content\//.test(v.pagina) && /^[0-9a-f]{64}$/.test(v.sha256_sorgente), JSON.stringify(v || null).slice(0, 80));
 ok('3 riga nei Crediti', /Aeitian National Anthem/.test(R('docs/governo/CREDITI-fonti.md')), '');

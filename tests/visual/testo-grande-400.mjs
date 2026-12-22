@@ -74,7 +74,7 @@ const NOTI = fs.existsSync(NOTI_F) ? JSON.parse(fs.readFileSync(NOTI_F, 'utf8'))
 /* ── la misura (dentro la pagina) ─────────────────────────────────────────────────────────── */
 function MISURA400() {
   const W = innerWidth, H = innerHeight, de = document.documentElement;
-  const R = { nTesti: 0, nTasti: 0, difetti: [], campione: null };
+  const R = { nTesti: 0, nTasti: 0, difetti: [], campione: null, campioni: [] };
   const cs = el => getComputedStyle(el);
   const opaco = c => { const m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return false; const p = m[1].split(',').map(x => +x); return p.length < 4 || p[3] > 0.9; };
   /* visibile: niente display/visibility/opacita' spenti, e niente testo «solo lettore di schermo» (riquadro <= 2 px che ritaglia,
@@ -113,7 +113,7 @@ function MISURA400() {
     if (!visibile(el)) continue;
     const rg = document.createRange(); rg.selectNodeContents(n); const u = unione([...rg.getClientRects()]); if (!u) continue;
     R.nTesti++; testi.push({ el, t, u, rr: ritaglia(el, [...rg.getClientRects()].filter(x => x.width >= 0.5 && x.height >= 0.5)), st: strato(el) });
-    if (!R.campione && /\p{L}{3}/u.test(t)) R.campione = { fs: parseFloat(cs(el).fontSize), k: sig(el) + '|' + norm(t) };
+    if (/\p{L}{3}/u.test(t) && R.campioni.length < 12) { const c = { fs: parseFloat(cs(el).fontSize), k: sig(el) + '|' + norm(t) }; if (!R.campione) R.campione = c; R.campioni.push(c); }
     /* tagliato / fuori: si risale dagli antenati */
     let xLib = true, yLib = true, fisso = false;
     for (let e = el; e && e !== de && e !== document.body; e = e.parentElement) {
@@ -201,10 +201,14 @@ async function misuraTutte(page, sc, { fermo = true } = {}) {
       await scala(page, pc); await sleep(200);
       if (fermo) await attendiFermo(page); else await sleep(600);
       let m; try { m = await page.evaluate(MISURA400); } catch (e) { nonGiudicate.push(`${sc.id}@${t.w}/${pc}%: ${String(e.message).slice(0, 80)}`); continue; }
-      if (pc === 100) base = m.campione;
+      if (pc === 100) base = m.campioni;
       /* l'ingrandimento e' davvero in pagina? stesso testo campione, corpo in scala */
       if (pc !== 100) {
-        const c = m.campione; const rap = base && c && c.k === base.k ? c.fs / base.fs : null;
+        /* [giro 1231] il campione e' il primo testo che c'e' in tutte e due le misure, fra i primi dodici: a 360/130 la Carriera cambiava il
+           PRIMO testo (una riga che a capo diventa un altro nodo) e la misura usciva «non giudicata» senza che l'ingrandimento mancasse */
+        const b0 = (base || []).find(x => (m.campioni || []).some(y => y.k === x.k)), c = b0 && m.campioni.find(y => y.k === b0.k);
+        if (base && base[0] && b0 && b0 !== base[0]) console.log(`    (campione: ${sc.id}@${t.w}/${pc}% primo testo cambiato «${String(base[0].k).slice(0, 60)}» → uso «${String(b0.k).slice(0, 60)}»)`);
+        const rap = b0 && c ? c.fs / b0.fs : null;
         m.rapporto = rap;
         if (rap == null) nonGiudicate.push(`${sc.id}@${t.w}/${pc}%: testo campione cambiato fra 100% e ${pc}% — scala non verificabile`);
         else if (Math.abs(rap - pc / 100) > 0.03 * pc / 100) nonGiudicate.push(`${sc.id}@${t.w}/${pc}%: testo campione a ${rap.toFixed(2)}x invece di ${pc / 100}x — l'ingrandimento non e' in pagina`);
@@ -222,7 +226,7 @@ async function apri(browser, port, initArg, query) {
   page.on('pageerror', e => errori.push(String(e.message).slice(0, 120)));
   await installCdnRoutes(page);
   await page.addInitScript(INIT, initArg);
-  await page.addInitScript(r => { try { localStorage.setItem('cpm-match-speed', '2'); } catch (_e) {} if (r === 'fix') window.__CPM_NO_G400 = true; }, ROSSO);
+  await page.addInitScript(r => { try { localStorage.setItem('cpm-match-speed', '2'); } catch (_e) {} if (r === 'fix') window.__CPM_NO_G400 = true; if (r === '1219') window.__CPM_NO_G1219 = true; if (r === '1232') window.__CPM_NO_G1232 = true;/* [giro 1232] tabellino e strisce col testo di sistema grande, come prima *//* [giro 1219] tre colonne fisse nella pre-partita */ }, ROSSO);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html${query}`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
   return page;
@@ -276,7 +280,7 @@ if (vuole('partita') || vuole('fine-partita')) {
   page.on('pageerror', e => errori.push('partita · ' + String(e.message).slice(0, 120)));
   await installCdnRoutes(page);
   await page.addInitScript(INIT, { seme: SEME, tema: 'chiaro', rossi: [] });
-  await page.addInitScript(r => { try { localStorage.setItem('cpm-match-speed', '2'); } catch (_e) {} if (r === 'fix') window.__CPM_NO_G400 = true; }, ROSSO);
+  await page.addInitScript(r => { try { localStorage.setItem('cpm-match-speed', '2'); } catch (_e) {} if (r === 'fix') window.__CPM_NO_G400 = true; if (r === '1219') window.__CPM_NO_G1219 = true; if (r === '1232') window.__CPM_NO_G1232 = true;/* [giro 1232] tabellino e strisce col testo di sistema grande, come prima *//* [giro 1219] tre colonne fisse nella pre-partita */ }, ROSSO);
   let ok = false;
   try { await openMatch(page, port, { skipLoadAll: true, name: 'Grafica Probe' }); ok = true; } catch (e) { nonGiudicate.push('partita: apertura fallita — ' + String(e.message).slice(0, 80)); }
   if (ok) {

@@ -129,7 +129,7 @@ async function fila824() {
     await page.evaluate(() => { window.__CPM_CEL824 = 0; });
     await forceSituation(page, gi, { settle: 400, choose: true });
     await waitBallSettle(page, { maxMs: 6000, quietMs: 600, minMs: 0, pollMs: 110 });
-    if (gi === 38) await sleep(3500);
+    if (gi === 38) { const fz = !process.env.CPM_NO_FERMO1149; if (fz) await page.evaluate(() => { window.__CPM_FROZEN = true; }); await sleep(3500); if (fz) await page.evaluate(() => { window.__CPM_FROZEN = false; }); }/* [giro 1149] i 3,5 s servono all'orologio (il ripiego dell'esultanza e' un timer), non alla scena: a scena ferma chi riceve non dipende piu' dai fotogrammi al secondo del banco (sul runner #8/#9). CPM_NO_FERMO1149=1 = com'era */
     await page.evaluate(() => { window.__CPM_PASS795 = []; window.__CPM_TIRO801 = []; window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(0); });
     let p = null; for (let k = 0; k < 40 && !p; k++) { await sleep(100); p = await page.evaluate(() => (window.__CPM_PASS795 || [])[0] || (window.__CPM_TIRO801 || [])[0] || null); }
     if (gi !== 27) o.cel += await page.evaluate(() => window.__CPM_CEL824 | 0);

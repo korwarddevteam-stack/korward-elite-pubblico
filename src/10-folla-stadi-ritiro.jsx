@@ -632,7 +632,7 @@ const draftBugNote=(snap,ctx)=>{try{
        dispositivo — stessa storia del «traballa» 7.404, stessa cura: la bozza dira' QUANDO (secondi dalla
        scena) e CHI (codice scrittore _ws524 dall'anello) — cosi' la prossima nota inchioda il colpevole
        invece di ripetere una grandezza anonima. */
-    const _WS524=["—","scena","arco","inseguitore","portatore","addosso","palo","respinta","ricevente-cross","ricevente-pass","consegna","buildup-aereo","buildup-fine","buildup-volo","testa"];/* [giro 696 PO-862] i codici scritti in src/12 oltre il 14 avevano solo il numero nella bozza: ogni codice ha il nome del suo scrittore (lo stesso di _bj0.src); 20-30 non esistono. Chi aggiunge un _ws524 aggiunge qui il nome (guardiano npm run nomi-scrittori-696). */Object.assign(_WS524,{15:"avvicinamento",16:"esito",17:"fermo",18:"avanzata773",19:"raccolta90",31:"vincitore",32:"portatore31",33:"chiusura665",34:"presa1022",35:"consegna1022"});
+    const _WS524=["—","scena","arco","inseguitore","portatore","addosso","palo","respinta","ricevente-cross","ricevente-pass","consegna","buildup-aereo","buildup-fine","buildup-volo","testa"];/* [giro 696 PO-862] i codici scritti in src/12 oltre il 14 avevano solo il numero nella bozza: ogni codice ha il nome del suo scrittore (lo stesso di _bj0.src); 20-30 non esistono. Chi aggiunge un _ws524 aggiunge qui il nome (guardiano npm run nomi-scrittori-696). */Object.assign(_WS524,{15:"avvicinamento",16:"esito",17:"fermo",18:"avanzata773",19:"raccolta90",31:"vincitore",32:"portatore31",33:"chiusura665",34:"presa1022",35:"consegna1022",36:"rimessa2112"});
     const _tW0=W.length?W[0].t:0;const _tRel524=(t)=>((t-_tW0)/1000).toFixed(1);
     let _bkT=null,_bkStep=0,_bkWs=0,_bkDt=0,_bkStepT=null;
     /* [7.339.0] STACCO DI SCENA: quando cambia la scena (hlSitKey) la palla viene riposizionata DI PROPOSITO.
@@ -837,7 +837,7 @@ const draftBugNote=(snap,ctx)=>{try{
          (2,44), e un pallone bloccato dal portiere sulla linea. Ora serve la palla OLTRE la linea, fra i pali e sotto la traversa, nell'ultimo campione DELLA SCENA (bit arco/hl).
          Rosso __CPM_NO_RETE15 = soglia larga. */
       let _lz15=last;if(_st15){for(let i=W.length-1;i>=0;i--)if((W[i].f&11)!==0){_lz15=W[i];break;}}/* e solo DENTRO la scena: i 320ms di coda sono il riposizionamento per la cronaca */
-      const inNet=_st15?((sgn*(_lz15.x-tx))>=0&&Math.abs(_lz15.z)<3.66&&_lz15.y<2.44):((sgn*(last.x-tx))>=-0.3&&Math.abs(last.z)<3.9&&last.y<2.7);/* [7.341.0] geometria REALE della porta (semi-larghezza 3.66, traversa 2.44): con la soglia larga un pallone fermo nella bocca della porta, ma in gioco, veniva letto come gol */
+      const inNet=_st15?((sgn*(_lz15.x-tx))>=0&&(sgn*(_lz15.x-tx))<=1.2/* [giro 1165] la porta ha un fondo: dietro la rete (tiro alto ricaduto oltre) non e' «in rete» */&&Math.abs(_lz15.z)<3.66&&_lz15.y<2.44):((sgn*(last.x-tx))>=-0.3&&Math.abs(last.z)<3.9&&last.y<2.7);/* [7.341.0] geometria REALE della porta (semi-larghezza 3.66, traversa 2.44): con la soglia larga un pallone fermo nella bocca della porta, ma in gioco, veniva letto come gol */
       const netKey=/goal|in_net/.test(String(c.out));
       /* [7.341.0] la palla in rete è legittima anche sull'ASSIST (segna il compagno): il falso gol si denuncia
          solo quando l'esito dichiarato non prevede in nessun modo il pallone dentro. */

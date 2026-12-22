@@ -11,7 +11,7 @@ import { startServer, launchBrowser, installCdnRoutes, openMatch, forceSituation
 const D = (a) => { let x = (a % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI; return Math.abs(x) * 180 / Math.PI; };
 /* facing del CORPO: media circolare fra spalle e anche (ossa del corpo disegnato); senza ossa, la radice */
 export const corpo650 = (sh, hp, ry) => { const L = [sh, hp].filter(v => v != null); if (!L.length) return ry; return Math.atan2(L.reduce((a, v) => a + Math.sin(v), 0), L.reduce((a, v) => a + Math.cos(v), 0)); };
-export async function scene650(b, port, { flags = '', scene = 'def', esiti = ['success', 'fail'], nome = 'Fronte650' } = {}) {
+export async function scene650(b, port, { flags = '', scene = 'def', esiti = ['success', 'fail'], nome = 'Fronte650', attesa = 9000 } = {}) {
   const ctx = await b.newContext({ viewport: { width: 1062, height: 549 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const errori = []; page.on('pageerror', e => errori.push(String(e.message).slice(0, 160)));
   await page.addInitScript((fl) => { window.__CPM_GLB = true; window.__CPM_TOD = 'day'; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; (fl || '').split(',').filter(Boolean).forEach(f => { window[f] = 1; }); }, flags);
@@ -27,7 +27,7 @@ export async function scene650(b, port, { flags = '', scene = 'def', esiti = ['s
     await page.evaluate((t) => { window.__CPM_FROZEN = false; window.__CPM_R650.tag = t; }, `gi${gi}/${es}`);
     await forceSituation(page, gi, { settle: 900, choose: true }); await sleep(1200);
     await page.evaluate((e) => { window.__CPM_FORCE_OUTCOME = e; window.__CPM_RESOLVE(0); }, es);
-    const t0 = Date.now(); while (Date.now() - t0 < 9000) { await sleep(300); const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()); if (ph !== 'hl_result' && Date.now() - t0 > 1500) break; }
+    const t0 = Date.now(); while (Date.now() - t0 < attesa) { await sleep(300);/* [giro 1148] `attesa`: chi giudica il contatto (lunge-845) aspetta la fine vera di hl_result (il gioco la tiene aperta finche' la scena ha da mostrare, tetto 30 s di parete); coi 9 s fissi, sul runner lento (2-3 fotogrammi al secondo) si passava alla scena dopo prima del contatto. Gli altri restano a 9 s (interventi-650 ha scene che non chiudono da sole sotto forzatura) */ const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()); if (ph !== 'hl_result' && Date.now() - t0 > 1500) break; }
     giri.push(`gi${gi}/${es}`);
   }
   const R = await page.evaluate(() => ({ righe: window.__CPM_R650.righe, err: window.__CPM_R650.err || null }));

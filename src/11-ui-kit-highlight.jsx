@@ -640,7 +640,7 @@ function ModalPannello({children,title,footer,onClose,dismissable=true,width=440
         {dismissable&&onClose&&<button onClick={onClose} aria-label={g?"Chiudi":undefined} className="cpm-press cpm-focus cpm-t40" style={{background:"none",border:"none",fontSize:FS.title,color:TH.faint,cursor:"pointer",lineHeight:1,padding:4,...(_tocco292()?{minWidth:44,minHeight:44}:{})}}>×</button>}
       </div>}
       <div data-cpm="finestra-corpo" style={{padding:`${SP.xl}px`}}>{children}</div>
-      {footer!=null&&<div data-cpm="finestra-piede" style={{padding:`${SP.md}px ${SP.xl}px`,borderTop:`1px solid ${TH.divider}`,display:"flex",gap:SP.sm,justifyContent:"flex-end"}}>{footer}</div>}
+      {footer!=null&&<div data-cpm="finestra-piede" style={{padding:`${SP.md}px ${SP.xl}px`,borderTop:`1px solid ${TH.divider}`,display:"flex",gap:SP.sm,justifyContent:"flex-end",...(!(typeof window!=='undefined'&&window.__CPM_NO_G1160)?{position:"sticky",bottom:0,background:"inherit",borderRadius:`0 0 ${RAD.xl}px ${RAD.xl}px`}:{})/* [stress da player] il piede (Chiudi / azione) resta sempre in vista anche se il corpo e' piu' alto dello schermo (412x915: «Quindici anni di te» lo teneva sotto la piega). Rosso __CPM_NO_G1160 */}}>{footer}</div>}
     </div>);
 }
 /* z = livello dello scrim (le finestre-impulso stanno a 9997, sotto i dialoghi bloccanti); cpm/pannelloCpm = data-cpm di scrim e pannello. */
@@ -1332,8 +1332,12 @@ function buildFolla129(scene,planes,o){
        sfera: three scarta quelli fuori dal quadro e i vertici dei tifosi che non si vedono non si calcolano. Accanto a ogni spicchio,
        se qualcuno li porta, gli accessori (mesh «folla499-acc», solo quei tifosi). Le mesh dei corpi si chiamano «folla129» (una
        istanza per tifoso: i guardiani contano la folla sommandole). */
-    const NB=24,bins=[];for(let b=0;b<NB;b++)bins.push([]);
-    for(let k=0;k<n;k++){const e=L[k];const a=Math.atan2(e.z,e.x)/(Math.PI*2)+0.5;bins[Math.min(NB-1,Math.max(0,(a*NB)|0))].push(k);}
+    /* [giro 1193 · PO-1419] una folla stesa lungo una VIA (parata) non sta attorno a un centro: gli spicchi d'angolo diventavano fette lunghe
+       fino all'orizzonte e il quadro ne disegnava 3 da 350-540 tifosi (120 mila triangoli). Con o.binZ la folla si divide a tratti di via per
+       lato (x<0 / x>=0): three scarta i tratti fuori dal quadro. Senza o.binZ: i 24 spicchi d'angolo di prima. */
+    const _bz=o.binZ>0?+o.binZ:0;let _z0=0,_nz=0;if(_bz){let a=1e9,b=-1e9;for(let k=0;k<n;k++){const z=L[k].z;if(z<a)a=z;if(z>b)b=z;}_z0=a;_nz=Math.max(1,Math.ceil((b-a+1e-6)/_bz));}
+    const NB=_bz?2*_nz:24,bins=[];for(let b=0;b<NB;b++)bins.push([]);
+    for(let k=0;k<n;k++){const e=L[k];if(_bz){bins[(e.x<0?0:_nz)+Math.min(_nz-1,Math.max(0,((e.z-_z0)/_bz)|0))].push(k);continue;}const a=Math.atan2(e.z,e.x)/(Math.PI*2)+0.5;bins[Math.min(NB-1,Math.max(0,(a*NB)|0))].push(k);}
     const G=new THREE.Group();G.name="folla499";G.userData.forma499="3d";
     const sub=(arr,st,ids,T)=>{const o2=new T(ids.length*st);for(let i=0;i<ids.length;i++)for(let c=0;c<st;c++)o2[i*st+c]=arr[ids[i]*st+c];return o2;};
     const mkSub=(bg,ids,nome)=>{const m=ids.length,geo=bg.clone();
@@ -1851,6 +1855,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     return t;
   }catch(_e){return null;}})();
   const frontRows=[];
+  const _tst2112=[];/* [giro hl2112 N] profili delle tribune per le testate */
   const addStand=(cx,cz,rotY,standW,standD,standH,crowdObj,frontFill,isHome,isAway,opts)=>{
     opts=opts||{};const _nt=opts.tiers||2,_roofOn=opts.roofOn!==false;// anelli variabili + tetto per-settore (S2)
     const g=new THREE.Group();
@@ -2037,6 +2042,14 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       frontRows.push(front);
     }
     g.position.set(cx,0,cz);g.rotation.y=rotY;
+    /* [giro hl2112 N] profilo della tribuna per le TESTATE (muri di fianco): costruite piu' sotto, dopo gli angoli (_testate2112) */
+    if(!_bank46){const D=standD,H=standH,P=[[-(D/2+1.5),0],[-(D/2+1.5),3],[-D/2+0.6,3]],E=[];
+      if(_nt===1){P.push([D*0.40,H+0.6],[D*0.44,H+0.8],[D*0.49,H+0.8]);E.push([-D/2+0.6,3,D*0.40,H+0.6]);}
+      else{P.push([-D*0.10,H*0.62],[-D*0.02,H*0.68],[D*0.32,H+1.4]);E.push([-D/2+0.6,3,-D*0.10,H*0.62],[-D*0.02,H*0.68,D*0.32,H+1.4]);
+        if(_nt>=3){P.push([D*0.34,H+1.6],[D*0.52,H*1.34+2.2],[D*0.55,H*1.34+2.2]);E.push([D*0.34,H+1.6,D*0.52,H*1.34+2.2]);}
+        else P.push([D*0.49,H+1.4]);}
+      const zb=P[P.length-1][0];P.push([zb,3],[D/2+1.5,3],[D/2+1.5,0]);
+      _tst2112.push({g,W:standW,P,E,k:[standW,D,H,_nt].map(v=>+(+v).toFixed(2)).join('|')});}
     g.userData.dim127={W:standW,D:standD,H:standH};/* [giro 127 PO-329] volume della tribuna per il testimone __CPM_G127 */
     scene.add(g);return {mats:[mLow,mUp],front,g};
   };
@@ -2066,9 +2079,123 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const homeMats=[..._sudStand.mats,..._ovStand.mats,..._esStand.mats];
   const awayMats=[..._nordStand.mats];
   // Corner sections — filled or open based on style
+  /* [giro hl2112 M — coordinatore 21/12 per il PO «niente blocco grigio, angoli rifiniti e realistici»] ANGOLI DEGLI STADI.
+     MISURATO in galleria (viste «angolo»/«angolo2», tutti gli stili): negli angoli pieni la gradinata era una rampa liscia senza
+     scale ne' parapetto, col basamento 24x24 NON girato: il suo spigolo sporgeva verso la bandierina come un blocco di cemento;
+     negli angoli aperti (provincia, comunale, inglese, francese, borgo, mattoni) fra le due tribune c'era il vuoto fino ai palazzi.
+     Ora: angolo pieno = parapetto col filo nel colore del club, due scale, un vomitorio, ringhiera in cima (e negli stadi grandi
+     coperti un maxischermo d'angolo su due angoli opposti); angolo aperto = muro di cinta col cancello e, secondo lo stile,
+     una tribunetta d'angolo (comunale, mattoni, provincia grande, legacy) o un maxischermo su traliccio (inglese, francese, due
+     angoli opposti; gli altri due una tribunetta). Il punto piu' avanzato si calcola sullo spazio libero fra le due tribune.
+     Geometrie e materiali condivisi; rosso window.__CPM_NO_G2112M (gli angoli di prima). Testimone __CPM_ANGOLI2112. */
+  const _G2112M=!(typeof window!=='undefined'&&window.__CPM_NO_G2112M);
+  const _ang2112n={pieni:0,aperti:0,scale:0,vomitori:0,parapetti:0,schermi:0,tribunette:0,muri:0,cancelli:0,front:[]};
+  let _sh2112=null;const _gr2112=[];
+  const _fondi2112=()=>{try{const lotti=new Map();
+    /* matrici RELATIVE al contenitore dello stadio (gruppo-radice che gira alla ripresa, 7.732), mai di mondo */
+    _gr2112.forEach(g=>{g.updateMatrix();const via=g.children.filter(o=>o.isMesh&&o.userData.b2112);
+      via.forEach(o=>{o.updateMatrix();const k=o.geometry.uuid+'|'+o.material.uuid;let L=lotti.get(k);if(!L){L={geo:o.geometry,mat:o.material,m:[]};lotti.set(k,L);}L.m.push(g.matrix.clone().multiply(o.matrix));g.remove(o);});});
+    lotti.forEach(L=>{const im=new THREE.InstancedMesh(L.geo,L.mat,L.m.length);L.m.forEach((m,i)=>im.setMatrixAt(i,m));im.frustumCulled=false;im.userData.angolo2112="lotto";scene.add(im);});
+    _ang2112n.lotti=lotti.size;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_ANGOLI2112_ERR='fondi: '+String(_e&&_e.message||_e);}catch(_e2){}}};
+  const _shared2112=()=>{if(_sh2112)return _sh2112;
+    const clubM=new THREE.MeshLambertMaterial({color:new THREE.Color(homeHex)});
+    const railM=new THREE.MeshLambertMaterial({color:0xc9ced4});
+    const gateM=new THREE.MeshLambertMaterial({color:0x23272d});
+    let scrM=null;try{const cv=document.createElement('canvas');cv.width=256;cv.height=128;const c=cv.getContext('2d');
+      const hc=new THREE.Color(homeHex);const css='#'+hc.getHexString();const dk='#'+hc.clone().multiplyScalar(0.35).getHexString();
+      const gr=c.createLinearGradient(0,0,256,128);gr.addColorStop(0,'#05070c');gr.addColorStop(0.55,dk);gr.addColorStop(1,'#05070c');c.fillStyle=gr;c.fillRect(0,0,256,128);
+      c.fillStyle=css;c.fillRect(0,100,256,10);c.fillStyle='#ffffff';c.globalAlpha=0.9;c.fillRect(0,112,256,3);c.globalAlpha=1;
+      /* stemma stilizzato al centro: scudo nel colore del club con bordo bianco, niente scritte (stadi di ogni nazione) */
+      c.beginPath();c.moveTo(128,18);c.lineTo(156,28);c.lineTo(152,64);c.lineTo(128,86);c.lineTo(104,64);c.lineTo(100,28);c.closePath();
+      c.fillStyle=css;c.fill();c.lineWidth=5;c.strokeStyle='#ffffff';c.stroke();
+      c.fillStyle='rgba(255,255,255,0.85)';c.fillRect(112,44,32,6);
+      const t=new THREE.CanvasTexture(cv);t.anisotropy=2;scrM=new THREE.MeshBasicMaterial({map:t});}catch(_e){scrM=new THREE.MeshBasicMaterial({color:0x141a26});}
+    _sh2112={clubM,railM,gateM,scrM,
+      boxG:new THREE.BoxGeometry(1,1,1),
+      stairG:new THREE.PlaneGeometry(1,1),legG:new THREE.CylinderGeometry(0.28,0.34,1,8)};
+    return _sh2112;};
+  /* i pezzi piccoli nascono come mesh marcate (b2112) e a fine costruzione si fondono in UNA InstancedMesh per (geometria, materiale)
+     su tutto lo stadio (_fondi2112): ~10 draw call per gli otto-sedici dettagli di quattro angoli. */
+  const _pz2112=(g,geo,m)=>{const b=new THREE.Mesh(geo,m);b.userData.b2112=1;g.add(b);return b;};
+  const _box2112=(g,m,w,h,d,x,y,z)=>{const b=_pz2112(g,_shared2112().boxG,m);b.scale.set(w,h,d);b.position.set(x,y,z);return b;};
+  /* scala su una rampa: striscia chiara + gradini (InstancedMesh) dal piede (y0, zF) alla cima (y1, zB), locale x = ax */
+  const _scala2112=(g,ax,y0,zF,y1,zB,w)=>{const S=_shared2112();const dz=zB-zF,dy=y1-y0,L=Math.hypot(dz,dy),th=Math.atan2(dy,-dz);
+    const st=_pz2112(g,S.stairG,_aisleM437);st.scale.set(w,L*0.97,1);st.position.set(ax,(y0+y1)/2+0.07,(zF+zB)/2+0.02);st.rotation.x=-(Math.PI/2-th);
+    const n=Math.max(4,Math.round(L/1.1));
+    for(let i=0;i<n;i++){const f=(i+0.5)/n;_box2112(g,stM,w,0.1,0.1,ax,y0+dy*f+0.12,zF+dz*f+0.02);}/* gradini */
+    /* corrimano su un lato */
+    const r=_box2112(g,S.railM,L*0.95,0.12,0.12,ax+w/2+0.08,(y0+y1)/2+1.0,(zF+zB)/2);r.rotation.set(0,Math.PI/2,0);r.rotateZ(th);
+    _ang2112n.scale++;};
+  const _ringhiera2112=(g,w,y,z)=>{const S=_shared2112();_box2112(g,S.railM,w,0.12,0.12,0,y+1.0,z);
+    const n=Math.max(3,Math.round(w/2.4));for(let i=0;i<=n;i++)_box2112(g,S.railM,0.1,1,0.1,-w/2+i*w/n,y+0.5,z);};
+  const _schermo2112=(g,ux,zl,yb,W,H,legs)=>{const S=_shared2112();
+    const scr=_pz2112(g,S.stairG,S.scrM);scr.scale.set(W,H,1);scr.position.set(ux,yb+H/2,zl+0.33);
+    _box2112(g,_steelDark437,W+0.7,H+0.7,0.6,ux,yb+H/2,zl);/* cassa */
+    _box2112(g,S.clubM,W+0.7,0.28,0.66,ux,yb-0.2,zl);/* filo nel colore del club */
+    if(legs){[-1,1].forEach(sd=>{const lg=_pz2112(g,S.legG,_steelDark437);lg.scale.set(1,yb+H*0.6,1);lg.position.set(ux+sd*(W*0.36),(yb+H*0.6)/2,zl-0.6);});
+      _box2112(g,_steelDark437,W*0.8,0.35,0.35,ux,yb+H*0.35,zl-0.6);/* traverso */
+      _box2112(g,_steelDark437,W*0.8,0.35,0.35,ux,yb*0.45,zl-0.6);}
+    else if(legs===0){[-1,1].forEach(sd=>_box2112(g,_steelDark437,0.22,1.6,0.22,ux+sd*(W*0.3),yb+H+1.1,zl-0.1));}/* [giro hl2112 O] appeso sotto la falda d'angolo: due tiranti verso l'alto */
+    else{[-1,1].forEach(sd=>_box2112(g,_steelDark437,0.3,2.2,0.3,ux+sd*(W*0.3),yb-1.1,zl-0.2));}/* staffe sul muro */
+    _ang2112n.schermi++;};
+  /* tribunetta d'angolo: gradinata bassa larga W, profonda run, dal fronte zF verso l'esterno, alta rise */
+  const _tribunetta2112=(g,x,W,zF,run,rise,steel)=>{const y0=1.1,zB=zF-run,th=Math.atan2(rise,run),L=Math.hypot(run,rise);
+    const ramp=new THREE.Mesh(new THREE.PlaneGeometry(W,L),new THREE.MeshLambertMaterial({color:0xffffff,map:x>0?_sud.texFull:_nord.texFull}));
+    ramp.position.set(0,y0+rise/2,(zF+zB)/2);ramp.rotation.x=-(Math.PI/2-th);g.add(ramp);
+    if(_F129)_f129Planes.push({mesh:ramp,obj:x>0?_sud:_nord,band:"full",W,L});
+    const sideM=steel?_steelDark437:cM;
+    const sh=new THREE.Shape();sh.moveTo(zF,0);sh.lineTo(zB-0.5,0);sh.lineTo(zB-0.5,y0+rise+0.2);sh.lineTo(zF,y0);sh.lineTo(zF,0);
+    const sg=new THREE.ShapeGeometry(sh);[-W/2,W/2].forEach(sx=>{const sd=new THREE.Mesh(sg,new THREE.MeshLambertMaterial({color:sideM.color,side:THREE.DoubleSide}));sd.rotation.y=-Math.PI/2;sd.position.set(sx,0,0);g.add(sd);});
+    _box2112(g,sideM,W,y0+rise+0.2,0.5,0,(y0+rise+0.2)/2,zB-0.25);/* schiena */
+    _box2112(g,cM,W+0.4,y0+0.9,0.35,0,(y0+0.9)/2,zF+0.18);/* parapetto */
+    _box2112(g,_shared2112().clubM,W+0.42,0.22,0.37,0,y0+0.95,zF+0.18);
+    _scala2112(g,0,y0,zF,y0+rise,zB,1.0);
+    _ringhiera2112(g,W,y0+rise+0.2,zB);
+    if(steel){const n=Math.max(3,Math.round(W/3));
+      for(let i=0;i<n;i++){const xx=-W/2+(i+0.5)*W/n;[0.35,0.75].forEach(f=>{const h=y0+rise*f;const lg=_pz2112(g,_shared2112().legG,_steelDark437);lg.scale.set(0.5,h,0.5);lg.position.set(xx,h/2,zF-run*f);});}}
+    _ang2112n.tribunette++;_ang2112n.parapetti++;};
+  const _dett2112=(x,z,ry,cH,pieno,ci,tetto)=>{try{const S=_shared2112();const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;g.userData.angolo2112=pieno?"pieno":"aperto";
+    if(pieno){const y0=1.6,rise=Math.max(1,cH-y0);
+      /* parapetto al piede (nasconde il gradino di cemento), filo nel colore del club */
+      _box2112(g,cM,24,y0+1.0,0.4,0,(y0+1.0)/2,12.2);_box2112(g,S.clubM,24.05,0.26,0.44,0,y0+1.05,12.2);_ang2112n.parapetti++;
+      [-6.5,6.5].forEach(ax=>_scala2112(g,ax,y0,12,cH,-12,1.0));
+      /* vomitorio a meta' rampa: bocca scura con architrave */
+      const yv=y0+rise*0.5;_box2112(g,_vomM437,2.4,1.5,1.2,0,yv+0.55,0.0);_box2112(g,stM,3.0,0.3,1.3,0,yv+1.45,0.05);_ang2112n.vomitori++;
+      _ringhiera2112(g,24,cH,-12);
+      if(tetto){/* [giro hl2112 O] falda d'angolo che lega le coperture delle due tribune: sottile, inclinata verso il fuori, col filo di gronda */
+        const rT=cH+1.8,dp=15;const rf=_box2112(g,roofM,27,0.5,dp,0,rT+Math.sin(0.12)*dp*0.5,-12.6+dp/2);rf.rotation.x=-0.12;
+        const fa=_box2112(g,stM,27.5,1.0,0.35,0,rT+0.1,-12.6+dp);
+        [-9,0,9].forEach(px=>_box2112(g,_steelDark437,0.5,0.42,dp*0.94,px,rT-0.5+Math.sin(0.12)*dp*0.5,-12.6+dp/2).rotation.x=-0.12);
+        _ang2112n.tetti=(_ang2112n.tetti|0)+1;}
+      if(_lvl437>=2&&K46!=="arena"&&K46!=="catino"&&_roofT!=="none"&&(x*z<0)){/* con le torri di luce nell'angolo (spagnolo: pali perimetrali) lo schermo stava dietro il palo: si sposta di lato */
+        if(tetto)_schermo2112(g,0,1.2,cH+1.8-0.5-5.4-1.5,9.6,5.4,0);/* [giro hl2112 O] con la falda d'angolo lo schermo pende sotto il suo filo, sopra i gradoni */
+        else _schermo2112(g,(_towerT==="tetto"&&_roofT!=="none")?0:6.2,-12.2,cH+1.6,9.6,5.4,false);}
+      _ang2112n.pieni++;}
+    else{/* spazio libero fra le due tribune (basamenti compresi): in locale +z guarda il centro, u = laterale */
+      const a=Math.abs(x)-(endW/2+1),b=Math.abs(z)-(sideW/2+1),k=Math.SQRT1_2;
+      const W=Math.max(8,Math.min(18,(Math.min(a,b)/k)*0.9));
+      const zMax=Math.min(a/k,b/k)-W/2-1;/* fronte massimo con larghezza W */
+      const big=_capB?_capB>=9000:(_lvl437>=1);
+      const zF=Math.max(-2,Math.min(8,zMax));_ang2112n.front.push(+zF.toFixed(1));
+      /* muro di cinta col cancello dietro all'angolo */
+      const zW=zF-(big?11:4);const wW=Math.max(W+10,26);
+      _box2112(g,cM,wW,3.4,0.6,0,1.7,zW);_box2112(g,S.clubM,wW+0.05,0.24,0.64,0,3.3,zW);_ang2112n.muri++;
+      _box2112(g,S.gateM,4.2,2.7,0.66,W/2+3,1.35,zW+0.02);_box2112(g,stM,4.6,0.25,0.7,W/2+3,2.8,zW+0.02);_ang2112n.cancelli++;
+      const schermo=(T&&(T.roof==="full")&&K46!=="mattoni"&&(ci===1||ci===2));/* inglese, francese: due angoli opposti col maxischermo su traliccio */
+      if(K46==="borgo"||(!big&&!schermo)){/* campo di paese: solo il muro col cancello */}
+      else if(schermo){/* varco stretto (inglese): le due tribune quasi si toccano e lo schermo basso restava dietro i loro fianchi: sale nella V */const yb=zMax<3?Math.max(6.2,Math.min(endH,sideH)*0.78):6.2;_schermo2112(g,0,zF-3,yb,10.5,5.9,true);/* piedi del traliccio su due plinti piccoli, non un blocco */[-1,1].forEach(sd=>_box2112(g,stM,1.3,0.5,1.3,sd*10.5*0.36,0.25,zF-3.6));}
+      else{const rise=Math.max(2.6,Math.min(5.2,endH*0.34)),run=Math.max(6,Math.min(10,zF-zW-1));
+        _tribunetta2112(g,x,W,zF,run,rise,_capB?_capB<12000:false);}
+      _ang2112n.aperti++;}
+    scene.add(g);_gr2112.push(g);}catch(_e){try{if(typeof window!=='undefined')window.__CPM_ANGOLI2112_ERR=String(_e&&_e.message||_e);}catch(_e2){}}};
   const hasCorners=T?(T.corner!=="open"):(style!==3); // [5.88.0 S2] template: open=angoli liberi · closed/curve=pieni · legacy: style 3 aperti
   if(hasCorners)[[-sideX,-endZ,Math.PI/4],[sideX,-endZ,-Math.PI/4],[-sideX,endZ,3*Math.PI/4],[sideX,endZ,-3*Math.PI/4]].forEach(([x,z,ry])=>{
-    const cH=Math.round((endH+sideH)/2)*0.8;
+    /* [giro hl2112 O] angolo CHIUSO (moderno, tedesco, spagnolo, olandese): la gradinata d'angolo sale fino al colmo delle tribune
+       che unisce (prima l'80% della media: dalla camera alta del cross restava una tacca di cielo nero fra le due tribune) e,
+       con la copertura completa, ha il suo tetto. Le curve (storico, sudamericano, catino) e l'arena (corona) restano com'erano.
+       Rosso __CPM_NO_G2112O. */
+    const _chiuso2112=!!(T&&T.corner==="closed"&&K46!=="arena"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112O));
+    const cH=_chiuso2112?Math.min(endH,sideH)+(_tiers>=2?1.4:0.6):Math.round((endH+sideH)/2)*0.8;
     // angoli vicino Curva Sud (+x, casa) → texture casa; vicino Curva Nord (-x) → texture ospiti
     if(!(typeof window!=='undefined'&&window.__CPM_NO_ANGOLI70)){/* [7.999.70 stadi fase 2 — galleria fase 1: «blocco a puntini dietro la curva». Rosso __CPM_NO_ANGOLI70]
        IL SETTORE D'ANGOLO ERA UN CUBO col pubblico dipinto su TUTTE e sei le facce: visto di sbieco, una torre rosa a puntini.
@@ -2087,8 +2214,25 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     }else{
     const cm=new THREE.Mesh(new THREE.BoxGeometry(24,cH,24),new THREE.MeshLambertMaterial({color:0xffffff,map:x>0?_sud.texFull:_nord.texFull}));
     cm.position.set(x,cH/2,z);cm.rotation.y=ry;scene.add(cm);}
-    const cb=new THREE.Mesh(new THREE.BoxGeometry(24,2,24),cM);cb.position.set(x,1,z);scene.add(cb);
+    const cb=new THREE.Mesh(new THREE.BoxGeometry(24,2,24),cM);cb.position.set(x,1,z);if(_G2112M)cb.rotation.y=ry;/* [giro hl2112 M] il basamento girato con la gradinata: dritto, il suo spigolo sporgeva 5 u verso il campo davanti alla rampa (il «blocco grigio» al piede dell'angolo) */scene.add(cb);
+    if(_G2112M)_dett2112(x,z,ry,cH,true,undefined,_chiuso2112&&_roofT==="full");
+    if(_chiuso2112)_ang2112n.alti=(_ang2112n.alti|0)+1;
   });
+  if(!hasCorners&&_G2112M)[[-sideX,-endZ,Math.PI/4],[sideX,-endZ,-Math.PI/4],[-sideX,endZ,3*Math.PI/4],[sideX,endZ,-3*Math.PI/4]].forEach(([x,z,ry],ci)=>_dett2112(x,z,ry,0,false,ci));
+  /* [giro hl2112 N — coordinatore 21/12 «poi tribune, tetto, cartelloni e panchine visti dagli highlights»] TESTATE DELLE TRIBUNE.
+     MISURATO (galleria e partite vere a 412 px, giorno e notte): le gradinate erano piani appesi senza fianchi; dove una tribuna
+     finisce (angoli aperti, varchi, inquadrature di sbieco del cross) si vedeva il taglio della gradinata e sotto il vuoto, o il
+     rovescio dei gradoni. Ora ogni tribuna ha i due muri di testata col profilo vero degli anelli, una copertina di cemento e il
+     corrimano lungo il bordo inclinato. Un profilo per forma di tribuna, istanze fuse come gli angoli. Rosso __CPM_NO_G2112N. */
+  const _G2112N=!(typeof window!=='undefined'&&window.__CPM_NO_G2112N);
+  if(_G2112N){try{const S=_shared2112();const cheekM=new THREE.MeshLambertMaterial({color:cM.color,side:THREE.DoubleSide});const geos={};
+    _tst2112.forEach(r=>{let geo=geos[r.k];if(!geo){const sh=new THREE.Shape();r.P.forEach(([z,y],i)=>i?sh.lineTo(z,y):sh.moveTo(z,y));geo=geos[r.k]=new THREE.ShapeGeometry(sh);}
+      [-1,1].forEach(sd=>{const c=_pz2112(r.g,geo,cheekM);c.rotation.y=-Math.PI/2;c.position.set(sd*(r.W/2+0.03),0,0);
+        r.E.forEach(([z0,y0,z1,y1])=>{const L=Math.hypot(z1-z0,y1-y0),a=Math.atan2(y1-y0,z1-z0);
+          const cp=_box2112(r.g,stM,0.55,0.32,L,sd*(r.W/2+0.03),(y0+y1)/2+0.12,(z0+z1)/2);cp.rotation.x=-a;
+          const rl=_box2112(r.g,S.railM,0.1,0.1,L,sd*(r.W/2+0.03),(y0+y1)/2+1.05,(z0+z1)/2);rl.rotation.x=-a;});});
+      _gr2112.push(r.g);_ang2112n.testate=(_ang2112n.testate|0)+2;});}catch(_e){try{if(typeof window!=='undefined')window.__CPM_ANGOLI2112_ERR='testate: '+String(_e&&_e.message||_e);}catch(_e2){}}}
+  if(_G2112M||_G2112N)_fondi2112();try{if(typeof window!=='undefined')window.__CPM_ANGOLI2112=_ang2112n;}catch(_e){}
 
   /* [giro 46 PO-071 fase 3] CORONAMENTO CONTINUO (catino) / CORONA LED con copertura anulare (arena): un anello che lega le
      quattro sommita' passando sopra gli angoli — la firma che separa queste due tipologie da tutte le altre. Otto segmenti in
@@ -2292,16 +2436,24 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   //   Ora è una MAGLIA VERA: texture canvas a griglia bianca su fondo trasparente (repeat per-piano ~35cm/cella)
   //   → lo specchio resta una cavità scura attraversata da una rete sottile, come una porta reale.
   const _mkNetTex=()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.clearRect(0,0,64,64);g.strokeStyle='rgba(255,255,255,0.9)';g.lineWidth=1.0;/* [7.15.0 collaudo PO: la porta leggeva come LASTRA lattiginosa] filo 1.5→1.0: alla minificazione (mipmap) la griglia media ~35% di bianco → slab; a ~23% resta una velatura da rete reale */for(let i=0;i<=64;i+=8){g.beginPath();g.moveTo(i+0.5,0);g.lineTo(i+0.5,64);g.stroke();g.beginPath();g.moveTo(0,i+0.5);g.lineTo(64,i+0.5);g.stroke();}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;};
-  const _netTex=_mkNetTex();
+  /* [giro hl2112, «rete e porta» · Antonio 21/12 «dettagli di qualita', credibili e realistici»] LA RETE SI VEDE. MISURATO (412 px,
+     notte, corpi accesi, gol su punizione gi78 col portiere a 3 u dalla rete): nessun filo visibile, si leggeva il cartellone dietro
+     come se la porta fosse vuota. Causa: la texture sopra ha 8 maglie per piastrella e la piastrella e' gia' di 35 cm (repeat
+     w/0,35), cioe' maglie da 4,4 cm: 168 maglie su 290 px di porta, meno di 2 px a maglia, e il mipmap le media in una velatura del 9%.
+     Ora UNA maglia per piastrella, piastrella da 0,22 u (maglia da 22 cm), filo da 3 su 32 texel: da vicino fili netti, da lontano
+     una velatura leggera (copertura ~18%, meno della «lastra» del 7.15 al 35%). Rosso __CPM_NO_G2112I (rete di prima). */
+  const _no2112i=(typeof window!=='undefined'&&window.__CPM_NO_G2112I);
+  const _mkNetTex2112=()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.clearRect(0,0,32,32);g.fillStyle='rgba(255,255,255,0.95)';g.fillRect(0,0,3,32);g.fillRect(0,0,32,3);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;};
+  const _netTex=_no2112i?_mkNetTex():_mkNetTex2112();
   const _netCol=new THREE.Color(homeHex||"#ffffff").lerp(new THREE.Color(0xffffff),0.42);/* [7.16.1 collaudo PO «la rete la farei dei colori del club»] maglia della rete TINTA col colore sociale di casa, schiarita per restare leggibile (bianco 42%) */
-  const _mkNetMat=(w,h,op)=>{const t=_netTex.clone();t.needsUpdate=true;t.repeat.set(Math.max(2,Math.round(w/0.35)),Math.max(2,Math.round(h/0.35)));return new THREE.MeshBasicMaterial({map:t,color:_netCol,transparent:true,opacity:(op!=null?op:0.5),side:THREE.DoubleSide,fog:false,depthWrite:false});};/* [7.13.1] opacità per-piano: i piani visti DI TAGLIO (tetto/lati) compattano la griglia in un pannello bianco → molto più trasparenti · [7.15.0] fondo 0.65→0.5 (anti-slab) */
+  const _mkNetMat=(w,h,op)=>{const t=_netTex.clone();t.needsUpdate=true;const _ps=_no2112i?0.35:0.22;t.repeat.set(Math.max(2,Math.round(w/_ps)),Math.max(2,Math.round(h/_ps)));const _op=(op!=null?op:0.5)*(_no2112i?1:1.5);return new THREE.MeshBasicMaterial({map:t,color:_netCol,transparent:true,opacity:Math.min(0.85,_op),side:THREE.DoubleSide,fog:false,depthWrite:false});};/* [7.13.1] opacità per-piano: i piani visti DI TAGLIO (tetto/lati) compattano la griglia in un pannello bianco → molto più trasparenti · [7.15.0] fondo 0.65→0.5 (anti-slab) */
   const netM=_mkNetMat(7.32,2.44);// materiale base (rete di fondo) — i piani laterali/tetto creano il proprio con la maglia alla stessa scala
   let awayGoalNet=null; // CINE-6: rete porta avversaria (+x) esposta per il pulse al gol
   [[-51,1],[ 51,-1]].forEach(([gx,sign])=>{
     // Back net — la porta avversaria (gx>0) usa un materiale dedicato per gonfiarsi al gol
     const back=new THREE.Mesh(new THREE.PlaneGeometry(7.32,2.44),gx>0?netM.clone():netM);
     back.rotation.y=Math.PI/2;back.position.set(gx+sign*1.6,1.22,0);scene.add(back);
-    if(gx>0){awayGoalNet=back;back._restX=back.position.x;}
+    if(gx>0){awayGoalNet=back;back._restX=back.position.x;back._op2112=back.material.opacity;/* [giro hl2112] opacita' di riposo della rete */}
     // Side nets
     [-3.66,3.66].forEach(gz=>{
       const side=new THREE.Mesh(new THREE.PlaneGeometry(2,2.44),_mkNetMat(2,2.44,0.28));/* [7.9.2] maglia alla stessa scala su ogni piano (repeat per-dimensione) · [7.15.0] 0.38→0.28 anti-slab */
@@ -2437,7 +2589,10 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      quello davanti alla bocca (qui il pannello x -4,5..4,5; in src/12 il pannello LED centrale e i due segmenti centrali
      della striscia). */
   const _g245=!(typeof window!=='undefined'&&window.__CPM_NO_G245);
-  for(let i=-44;i<=44;i+=11){if(!(_tun46&&(_g245?(i===0):(i===-22||i===-33))))addAd(i,-35.2,9,1.3,0,idx);idx++;addAd(i,35.2,9,1.3,Math.PI,idx++);}
+  /* [giro hl2112 pezzo 18 — rosso __CPM_NO_G2112Q] davanti alle due panchine (x ±7,5..±20,5) la fila si apre anche qui: i pannelli a x ±11
+     coprivano seduta e panchinari dal campo (stesso varco del board LED e della striscia in src/12). */
+  const _pan2112=_tun46&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112Q);
+  for(let i=-44;i<=44;i+=11){if(!(_tun46&&(_g245?(i===0):(i===-22||i===-33)))&&!(_pan2112&&(i===-11||i===11)))addAd(i,-35.2,9,1.3,0,idx);idx++;addAd(i,35.2,9,1.3,Math.PI,idx++);}
   for(let i=-28;i<=28;i+=12){addAd(53.2,i,9,1.3,Math.PI/2,idx++);addAd(-53.2,i,9,1.3,-Math.PI/2,idx++);}
   if(_str1086.length){/* una mesh per lato; il lato del tunnel in due meta' (la scatola non deve coprire il varco: tunnel-285 la conta) */
     const gr={},mR=new THREE.MeshLambertMaterial({color:0x111111});_str1086.forEach(p=>{const e=p.m4.elements,ry=Math.round(Math.atan2(e[8],e[10])*100),x=e[12];const k=ry+'|'+(Math.abs(e[14])>30?Math.sign(e[14])+'|'+Math.sign(x):'f');(gr[k]=gr[k]||[]).push(p);});
@@ -2630,6 +2785,8 @@ const _glbCache={};
    stringono i manici (base = mani - presa) e il VOLTO (mento = sommita' - 0,30 .. sommita') non si copre mai: mani alte -> coppa sopra la
    testa, mani basse -> coppa sotto il mento. Era la regola del podio (7.997, _ALZA24); la parata non l'aveva. Tutte le quote nello stesso
    riferimento verticale; basso/alto = punto piu' basso/alto del trofeo rispetto alla sua base. */
+/* [giro 1161 · PO-1387] fattore delle coppe in mano nella premiazione in campo (la parata e' gia' a 0,31 dell'eroe, sotto la scala vera): 0,78 = coppe a scala vera. Rosso __CPM_NO_G1161 = 1 */
+function _K1161(){return (typeof window!=='undefined'&&window.__CPM_NO_G1161)?1:0.78;}
 function presaCoppa192(o){let b=o.mani-o.presa;const mento=o.testa-0.30;
   if(b+o.alto>mento&&b+o.basso<o.testa){if(o.mani>=o.testa-0.35)b=o.testa+0.03-o.basso;else b=mento-o.alto;}return b;}
 const SVIL178={expo:0.52};
@@ -2705,7 +2862,7 @@ function loadGLB(url){
   if(!_glbCache[url])_glbCache[url]=new Promise((res,rej)=>{
     if(typeof THREE.GLTFLoader==='undefined'){rej(new Error('no GLTFLoader'));return;}
     new THREE.GLTFLoader().load(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e233){}/* [ottimizzazione memoria 12/12, rosso __CPM_NO_GLBP] il modello in cache teneva il suo lettore (g.parser) e con lui il file GLB intero
-      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/cgtrader/i.test(url))_idleCalmo1029(g);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url);if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
+      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/cgtrader/i.test(url))_idleCalmo1029(g);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
   }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});
   return _glbCache[url];
 }
@@ -2792,6 +2949,30 @@ function prepara233(gruppo){try{if(typeof window==='undefined'||window.__CPM_GLB
   const agg237=()=>{try{const G=_vol233.gruppi;window.__CPM_PRE237={fatti:G.reduce((s,x)=>s+x.fatti,0),tot:G.reduce((s,x)=>s+x.urls.length,0),t0:G[0].t0,fine:G.every(x=>x.fine)?Date.now()-G[0].t0:null};}catch(_e){}};agg237();/* lo stesso testimone delle sonde di PO-237/PO-241 */
   let prox=0,vivi=Math.min(window.__CPM_NO_ATTESA241?1:6,L.length);const n0=vivi;const pross=()=>{const i=prox++;if(i>=L.length){if(--vivi===0){g.fine=Date.now()-g.t0;agg237();_pillola233();}return;}_segna233(L[i],loadGLB(L[i])).then(()=>{g.fatti++;agg237();},()=>{}).then(pross);};
   for(let k=0;k<n0;k++)pross();_pillola233();return g;}catch(_e){return null;}}
+/* [giro 1175a · PO 21/12 «la rotella e la schermata nera mentre carica il 3D: piu' carina la schermata di precaricamento»; rosso window.__CPM_NO_G1175a]
+   UNA SOLA schermata d'attesa per tutte le scene 3D (intro, presentazione, parata, ritiro, spogliatoio, partita): fondo scuro opaco con un alone nel
+   colore del club (_TP235.c, crema fuori carriera), disco col pallone che pulsa, titolo della scena in arrivo, un consiglio, la barra di prima con un
+   riflesso che scorre. Nessuna immagine: solo CSS e testo (peso ~0). Barra, percentuale e attributi (data-b, data-p, data-binario302) sono quelli di
+   prima: i guardiani 233/302 leggono quelli. Con prefers-reduced-motion niente animazione. Chi aggiunge una scena 3D con attesa passa da qui. */
+const _TIT1175a={intro:"Si entra in campo",presentazione:"La presentazione",parata:"La festa",ritiro:"Il ritiro",spogliatoio854:"Lo spogliatoio",partita:"Si va in campo"};
+const _TIP1175a=["Nei momenti chiave della partita la scelta e' tua: leggi la situazione prima di toccare.","La forma e il morale cambiano da una partita all'altra: guarda la Home prima di scendere in campo.","Ogni stagione ha le sue sfide: le trovi nella scheda Carriera.","Un buon allenamento oggi e' un voto in piu' domani."];
+function _g1175a(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1175a);}
+function _col1175a(){try{const c=_TP235&&_TP235.c;return(typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c))?c:'#f59e0b';}catch(_e){return '#f59e0b';}}
+function _css1175a(){try{if(typeof document==='undefined'||document.getElementById('cpm-att1175a'))return;const st=document.createElement('style');st.id='cpm-att1175a';
+  st.textContent='@keyframes cpmAttPal1175a{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}@keyframes cpmAttRif1175a{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}[data-b]{position:relative;overflow:hidden}[data-att1175a] [data-b]::after{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:cpmAttRif1175a 1.4s linear infinite}[data-att1175a] [data-pal1175a]{animation:cpmAttPal1175a 1.6s ease-in-out infinite}@media (prefers-reduced-motion:reduce){[data-att1175a] [data-b]::after,[data-att1175a] [data-pal1175a]{animation:none}}';
+  document.head.appendChild(st);}catch(_e){}}
+function _dati1175a(nome){const c=_col1175a();const k=Math.floor(Date.now()/4000);return{c,tit:_TIT1175a[nome]||"Ci siamo quasi",tip:_TIP1175a[k%_TIP1175a.length],fondo:'radial-gradient(circle at 50% 36%,'+c+'38 0%,#050814 68%)'+((typeof window!=='undefined'&&window.__CPM_NO_G1201)?'':',#050814')};}/* [giro 1201 · PO-1427 · prova-sito] lo sfondo dell'attesa e' OPACO (giro 196: «dietro non si vede niente»): il centro del cerchio colorato era trasparente al 78% e sotto si leggeva «Si accendono i riflettori» del velo dell'ingresso (7-8 s con la rete del telefono, foto di Antonio 22/12 00:10). Ora il cerchio sta su un fondo pieno. Rosso __CPM_NO_G1201 */
+/* versione React (la partita, src/15): stesse scritte, stessi colori */
+function AttesaScena1175a({nome,pct,sotto,marca}){_css1175a();const d=React.useMemo(()=>_dati1175a(nome),[nome]);const p=Math.round((pct||0)*100);
+  return<div data-att1175a="" data-cpm={marca} style={{position:"absolute",inset:0,background:d.fondo,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",zIndex:42,padding:"0 26px",textAlign:"center"}}>
+    <div data-pal1175a="" style={{width:64,height:64,borderRadius:"50%",border:"2px solid "+d.c,background:d.c+"22",display:"flex",alignItems:"center",justifyContent:"center",fontSize:32,marginBottom:14}}>⚽</div>
+    <div style={{fontSize:FS.caption,fontWeight:800,color:"rgba(255,255,255,0.62)",letterSpacing:1.6,textTransform:"uppercase",marginBottom:4}}>Caricamento dei giocatori</div>
+    <div style={{fontSize:20,fontWeight:900,color:"#fff",marginBottom:8}}>{d.tit}</div>
+    <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.78)",lineHeight:1.5,maxWidth:300,marginBottom:14}}>{sotto||d.tip}</div>
+    <div style={{width:"min(260px,70%)",height:8,background:"rgba(255,255,255,0.14)",borderRadius:RAD.pill,overflow:"hidden"}}>
+      <div data-cpm="attesa196-barra" data-b="" style={{height:"100%",width:Math.max(4,p)+"%",background:"linear-gradient(90deg,"+d.c+"73,"+d.c+")",borderRadius:RAD.pill,transition:"width 0.3s linear"}}/></div>
+    <div style={{marginTop:8,fontSize:FS.caption,color:"rgba(255,255,255,0.6)",fontVariantNumeric:"tabular-nums"}}>{p}%</div>
+  </div>;}
 /* schermata d'attesa SOPRA una scena 3D (intro, cerimonie) finche' i suoi corpi non ci sono: opaca, con barra e percentuale.
    Compare solo se l'attesa supera 250 ms (file gia' in memoria = nessun lampo). Ritorna la funzione che la toglie. */
 function copri233(host,urls,pr,nome){try{if(!_g233()||!host||typeof document==='undefined')return ()=>{};let el=null,iv=0,finito=false;const t0=Date.now();
@@ -2799,11 +2980,20 @@ function copri233(host,urls,pr,nome){try{if(!_g233()||!host||typeof document==='
   urls.forEach(u=>{try{if(_glbCache[u])_segna233(u,_glbCache[u]);}catch(_e){}});
   let mx=0;const agg=()=>{if(!el)return;const p=mx=Math.max(mx,Math.round(avanz233(urls)*100));el.setAttribute('data-pct',String(p));el.querySelector('[data-b]').style.width=Math.max(4,p)+'%';el.querySelector('[data-p]').textContent=p+'%';};
   const tm=setTimeout(()=>{if(finito)return;el=document.createElement('div');el.setAttribute('data-cpm','attesa233');el.setAttribute('data-scena',nome||'');el.setAttribute('role','status');
+    if(_g1175a()){_css1175a();const d=_dati1175a(nome);el.setAttribute('data-att1175a','');el.style.cssText='position:absolute;inset:0;z-index:3;background:'+d.fondo+';display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 26px;text-align:center;font-family:inherit;';
+      el.innerHTML='<div data-pal1175a style="width:64px;height:64px;border-radius:50%;border:2px solid '+d.c+';background:'+d.c+'22;display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:14px">⚽</div><div style="font-size:12px;font-weight:800;color:rgba(255,255,255,0.62);letter-spacing:1.6px;text-transform:uppercase;margin-bottom:4px">Caricamento dei giocatori</div><div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:8px">'+d.tit+'</div><div style="font-size:13px;color:rgba(255,255,255,0.78);line-height:1.5;max-width:300px;margin-bottom:14px">'+d.tip+'</div><div data-binario302 style="width:min(260px,70%);height:8px;background:'+(_g302()?TINTE.tasto:'rgba(255,255,255,0.14)')+';border-radius:999px;overflow:hidden"><div data-b style="height:100%;width:4%;background:'+(_g302()?_sfum302():d.c)+';border-radius:999px;transition:width .3s linear"></div></div><div data-p style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.6);font-variant-numeric:tabular-nums">0%</div>';}else{
     el.style.cssText='position:absolute;inset:0;z-index:3;background:#050814;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 26px;text-align:center;font-family:inherit;';
-    el.innerHTML='<div style="font-size:34px;margin-bottom:8px">🏟️</div><div style="font-size:15px;font-weight:900;color:#f59e0b;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:8px">Caricamento dei giocatori</div><div style="font-size:13px;color:rgba(255,255,255,0.78);line-height:1.5;max-width:320px;margin-bottom:14px">Stiamo scaricando i giocatori 3D. Con una connessione lenta serve qualche secondo.</div><div data-binario302 style="width:min(260px,70%);height:8px;background:'+(_g302()?TINTE.tasto:'rgba(255,255,255,0.14)')+';border-radius:999px;overflow:hidden"><div data-b style="height:100%;width:4%;background:'+(_g302()?_sfum302():'#f59e0b')+';border-radius:999px;transition:width .3s linear"></div></div><div data-p style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.6);font-variant-numeric:tabular-nums">0%</div>';
+    el.innerHTML='<div style="font-size:34px;margin-bottom:8px">🏟️</div><div style="font-size:15px;font-weight:900;color:#f59e0b;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:8px">Caricamento dei giocatori</div><div style="font-size:13px;color:rgba(255,255,255,0.78);line-height:1.5;max-width:320px;margin-bottom:14px">Stiamo scaricando i giocatori 3D. Con una connessione lenta serve qualche secondo.</div><div data-binario302 style="width:min(260px,70%);height:8px;background:'+(_g302()?TINTE.tasto:'rgba(255,255,255,0.14)')+';border-radius:999px;overflow:hidden"><div data-b style="height:100%;width:4%;background:'+(_g302()?_sfum302():'#f59e0b')+';border-radius:999px;transition:width .3s linear"></div></div><div data-p style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.6);font-variant-numeric:tabular-nums">0%</div>';}
     try{host.appendChild(el);reg.vista=true;}catch(_e){}agg();iv=setInterval(agg,250);_pillola233();},250);
   const via=(esito)=>{if(finito)return;finito=true;clearTimeout(tm);if(iv)clearInterval(iv);reg.ms=Date.now()-t0;reg.esito=esito||'tolta';try{if(el&&el.parentNode)el.parentNode.removeChild(el);}catch(_e){}el=null;_pillola233();};
-  Promise.resolve(pr).then(()=>via('pronti'),()=>via('fallito'));return via;}catch(_e){return ()=>{};}}
+  Promise.resolve(pr).then(()=>via('pronti'),()=>via('fallito'));
+  /* [giro 1202 · PO-1428 · scene-sito-1202] TETTO DI 20 s: un modello che non risponde (rete appesa, file mai arrivato) teneva la schermata
+     sopra la scena PER SEMPRE, e la schermata sta sopra anche ai tasti della scena (Avanti/Salta): misurato sulla build del sito, telefono,
+     modello appeso: presentazione, parata, ritiro e spogliatoio coperti oltre 30 s, nessuna uscita. Ora dopo 20 s la schermata se ne va
+     (esito 'tetto') e la scena va avanti: i corpi entrano quando arrivano, come gia' fa la promessa. Stesso tetto dell'attesa dei corpi in
+     partita (giro 1200). Rosso __CPM_NO_G1202 = attesa senza tetto. */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1202))setTimeout(()=>via('tetto'),20000);
+  return via;}catch(_e){return ()=>{};}}
 // [6.95.0 collaudo PO «a volte il CH38 non viene caricato subito, iniziano la partita i soldatini»] PREFETCH
 //   al BOOT: i 12 GLB del CH38 partono in download appena il gioco carica (cache _glbCache condivisa col match)
 //   → quando arrivi all'ingresso in campo il modello è già pronto. Rispetta la preferenza ?glb=0 / 'cpm-glb'.

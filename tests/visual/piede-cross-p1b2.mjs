@@ -16,7 +16,7 @@ for (const rosso of ['verde', 'provocato', 'rosso', 'info']) {
   await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {});
   const out = [];
   for (const gi of [16, 42]) {
-    const k = await page.evaluate(gi => { const s = SITUATIONS[gi]; return (s.actions || s.a || []).findIndex(a => { try { return (deriveHL(s, a) || {}).type === 'cross'; } catch (e) { return false; } }); }, gi);
+    const k = await page.evaluate(gi => { const s = SITUATIONS[gi]; return (s.actions || s.a || []).findIndex(a => { try { return (deriveHL(s, a) || {}).type === 'cross' && !/rabona/i.test(String(a.l || a.label || a.t || '')); } catch (e) { return false; } }); }, gi);/* [giro 1165] gi42 ha ora per prima opzione il «Cross di rabona», il cui gesto ha un altro nome (__CPM_P1B2 registra solo cross/pass): si prende il cross di collo */
     await page.evaluate(gi => { window.__CPM_P1B2 = []; window.__CPM_FORCE_SIT(gi, false); window.__CPM_FROZEN = false; }, gi);
     await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 30000 }).catch(() => {});
     await sleep(700);

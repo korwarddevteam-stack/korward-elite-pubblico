@@ -22,6 +22,7 @@ import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
 const SOLO = process.env.CPM_SOLO || '', FOTO = !!process.env.CPM_FOTO;
+const R1224 = !!process.env.CPM_ROSSO1224;/* [giro 1224 · PO-1451] il gesto di prima con la statura vera: UFFICIO GESTO deve uscire rosso */
 const OUT = new URL('./out/gesti-sguardi-992/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true });
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
 const CLUB = { id: 'parm', n: 'FC Parmense', a: 'PAR', p: 62, c: '#1d4ed8', c2: '#f8fafc', nat: '🇮🇹', lg: 'Lega A' };
@@ -44,7 +45,7 @@ async function carriera(page) {
 }
 /* ── UFFICIO ── */
 async function ufficio(rosso) {
-  const { ctx, page, errs } = await pagina(([s, r]) => { window.__CPM_GLB = true; window.__CPM_UFFICIO862 = 1; window.__CPM_NO_G1026 = 1;/* [giro 1026] il gesto del mister seduto e' spento per scelta di Antonio (15/12, «solo le mani dalla scrivania»): vive solo col rosso del 1026, e qui si controlla che quel codice resti sano; le mani ferme le giudica spogliatoio-1026 */ if (r) window.__CPM_NO_G992 = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso]);
+  const { ctx, page, errs } = await pagina(([s, r, r1224]) => { window.__CPM_GLB = true; window.__CPM_UFFICIO862 = 1; window.__CPM_NO_G1026 = 1; if (r1224) window.__CPM_NO_G1224 = 1;/* [giro 1224] braccio rosso: l'alzata dell'avambraccio di prima (0,45 rad), che con la statura vera del 1096 porta la mano a 0,070 *//* [giro 1026] il gesto del mister seduto e' spento per scelta di Antonio (15/12, «solo le mani dalla scrivania»): vive solo col rosso del 1026, e qui si controlla che quel codice resti sano; le mani ferme le giudica spogliatoio-1026 */ if (r) window.__CPM_NO_G992 = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso, R1224]);
   await carriera(page); await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(600);
   await page.evaluate(() => window.__CPM_CAREER.misterUfficio862('panchina'));
   await page.waitForFunction(() => window.__CPM_UFF862 && window.__CPM_UFF862.pronta, null, { timeout: 90000 }).catch(() => {});

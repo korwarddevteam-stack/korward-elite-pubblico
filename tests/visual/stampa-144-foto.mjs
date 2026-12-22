@@ -14,7 +14,7 @@ export async function leggiStampa(page) {
   });
 }
 export async function apriStampa(page, port, rosso) {
-  await page.addInitScript((r) => { if (r) window.__CPM_NO_G144M = 1;
+  await page.addInitScript((r) => { window.__CPM_NO_G1187 = 1;/* [giro 1187b] sala 2D (ritirata della 3D) */ if (r) window.__CPM_NO_G144M = 1;
     const save = { phase: 'career', player: { name: 'Carrascito', nation: 'Italia', avatarId: 3, proStatus: 'pro', season: 11, week: 39, age: 28, ovr: 93,
       club: { id: 'mer', n: 'FC Merseyside', a: 'MER', p: 88, c: '#8e1f33', c2: '#f0b33a', nat: '🏴', lg: 'Premier Division' },
       stats: { 'velocità': 92, tecnica: 93, fisico: 88, 'mentalità': 92, tiro: 94, passaggio: 90, dribbling: 92, posizionamento: 93 },

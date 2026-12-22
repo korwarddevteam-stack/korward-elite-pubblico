@@ -1,0 +1,58 @@
+name: Stress da player
+# Sonda sola, nessuna scrittura nel repo. Parte solo a mano (regola del treno: niente trigger push sui rami dei giri).
+# Un giocatore simulato a 412x915 gioca stagioni di fila con tocchi a raffica, Simula/Avanza, partite, background, ricarica.
+on:
+  workflow_dispatch:
+    inputs:
+      minuti:
+        description: 'minuti per ogni lavoro'
+        default: '40'
+      modo:
+        description: 'vuoto = misto · lungo · partite (giro 1231: partite vere di fila)'
+        default: ''
+      partite:
+        description: 'quante partite nel modo partite'
+        default: '12'
+permissions:
+  contents: read
+jobs:
+  stress:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nome: seme1-veloce, seed: 1, throttle: 1, glb: 0 }
+          - { nome: seme2-cpu4, seed: 2, throttle: 4, glb: 0 }
+          - { nome: seme3-3d, seed: 3, throttle: 2, glb: 1 }
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze
+        working-directory: tests/visual
+        run: npm install --no-audit --no-fund
+      - name: Chromium
+        working-directory: tests/visual
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Stress
+        working-directory: tests/visual
+        run: |
+          CPM_MODE="${{ inputs.modo }}" CPM_PARTITE="${{ inputs.partite || '12' }}" CPM_MIN="${{ inputs.minuti || '40' }}" CPM_SEED=${{ matrix.seed }} CPM_THROTTLE=${{ matrix.throttle }} CPM_GLB=${{ matrix.glb }} CPM_OUT=out/stress-player/r.json node stress-player-1160.mjs 2>&1 | tee ../../stress.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stress-${{ matrix.nome }}
+          path: |
+            stress.log
+            tests/visual/out/stress-player

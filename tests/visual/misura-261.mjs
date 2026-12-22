@@ -54,7 +54,7 @@ export async function misuraA(browser, port, NO = [], { dur = +(process.env.CPM_
 /* B) protrazione e nuca nel tempo (scena e metro di spalle-146) */
 export async function misuraB(browser, port, NO = []) {
   const M = await import('./spalle-146-scene.mjs');
-  const S = await M.scenaPresentazione(browser, port, { width: 360, height: 800 }, NO.length ? NO.join(',') : false, 'misura261' + (NO.length ? '-rosso' : ''));
+  const S = await M.scenaPresentazione(browser, port, { width: 360, height: 800 }, NO.length ? NO.join(',') : false, 'misura261' + (NO.length ? '-rosso' : ''), 9);/* [giro 1197] nove momenti (~11 s, due-tre respiri): la mediana della nuca non dipende piu' dalla fase del respiro */
   const ok = S.filter(x => !x.errore), E = ok.filter(x => x.chi === 'eroe').map(x => x.nuca).sort((a, b) => a - b);
   /* deriva nel tempo, per corpo: pro all'ultimo campione − pro al primo */
   const chi = [...new Set(ok.map(x => x.chi))], der = chi.map(c => { const L = ok.filter(x => x.chi === c); return L.length >= 2 ? +(L[L.length - 1].pro - L[0].pro).toFixed(4) : null; }).filter(x => x != null);

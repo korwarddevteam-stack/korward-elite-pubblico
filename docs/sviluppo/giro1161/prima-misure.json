@@ -1,0 +1,82 @@
+{
+ "league-captain": {
+  "trofeo": true,
+  "scala": 0.51,
+  "hT": 0.608,
+  "largo": 0.485,
+  "hE": null,
+  "schermoT": 0.093,
+  "schermoE": null,
+  "kind": "league"
+ },
+ "league-present": {
+  "trofeo": true,
+  "scala": 0.51,
+  "hT": 0.608,
+  "largo": 0.528,
+  "hE": null,
+  "schermoT": 0.099,
+  "schermoE": null,
+  "kind": "league"
+ },
+ "league-lift": {
+  "trofeo": true,
+  "scala": 0.51,
+  "hT": 0.608,
+  "largo": 0.42,
+  "hE": null,
+  "schermoT": 0.06,
+  "schermoE": null,
+  "kind": "league"
+ },
+ "league-fest": {
+  "trofeo": true,
+  "scala": 0.51,
+  "hT": 0.608,
+  "largo": 0.42,
+  "hE": null,
+  "schermoT": 0.06,
+  "schermoE": null,
+  "kind": "league"
+ },
+ "int-captain": {
+  "trofeo": true,
+  "scala": 0.68,
+  "hT": 0.83,
+  "largo": 0.801,
+  "hE": null,
+  "schermoT": 0.125,
+  "schermoE": null,
+  "kind": "int"
+ },
+ "int-present": {
+  "trofeo": true,
+  "scala": 0.68,
+  "hT": 0.83,
+  "largo": 0.798,
+  "hE": null,
+  "schermoT": 0.138,
+  "schermoE": null,
+  "kind": "int"
+ },
+ "int-lift": {
+  "trofeo": true,
+  "scala": 0.68,
+  "hT": 0.83,
+  "largo": 0.797,
+  "hE": null,
+  "schermoT": 0.085,
+  "schermoE": null,
+  "kind": "int"
+ },
+ "int-fest": {
+  "trofeo": true,
+  "scala": 0.68,
+  "hT": 0.83,
+  "largo": 0.797,
+  "hE": null,
+  "schermoT": 0.083,
+  "schermoE": null,
+  "kind": "int"
+ }
+}
