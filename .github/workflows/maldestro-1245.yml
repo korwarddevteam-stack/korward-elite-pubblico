@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        caso: [prestito, '438', cento, sfondo, ricarica, doppio, vecchio]
+        caso: [scena-festa, scena-cerimonia, scena-intervista, scena-spogliatoio]
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:

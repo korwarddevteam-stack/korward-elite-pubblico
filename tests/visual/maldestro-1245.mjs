@@ -23,7 +23,7 @@ async function nuova(caso, over = {}, { glb = false } = {}) {
   const page = await ctx.newPage(); const err = [];
   page.on('pageerror', e => { err.push(String(e.message).slice(0, 200)); console.log('PAGEERROR', caso, String(e.message).slice(0, 200)); });
   page.on('console', m => { if (m.type() === 'error') { const t = m.text().slice(0, 200); if (!/BABEL|in-browser Babel|Failed to load resource/.test(t)) { err.push(t); console.log('CONSOLE-ERROR', caso, t); } } });
-  await page.addInitScript((glb) => { window.__CPM_GLB = !!glb; window.__CPM_SIM_NAT = 1; window.__CPM_COMEVERO703 = 1; }, process.env.CPM_GLB === '1');
+  await page.addInitScript((glb) => { window.__CPM_GLB = !!glb; window.__CPM_SIM_NAT = 1; window.__CPM_COMEVERO703 = 1; window.__CPM_FESTA387 = 1; }, process.env.CPM_GLB === '1');
   const apri = async () => { await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 }); await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1200); };
   const entra = async () => { try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 6000 }); } catch (e) {} await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 40000 }); await sleep(900); };
   await apri();
@@ -222,7 +222,76 @@ async function vecchio() {
   }
 }
 
-const CASI = { prestito, '438': ultimo438, cento, sfondo, ricarica, doppio, vecchio };
+
+/* ───────── ricarica a meta' scena (cerimonia, spogliatoio, intervista, festa): niente perso, niente doppio ───────── */
+const stato = (p) => p ? { tm: p.totalMatches | 0, mh: (p.matchHistory || []).length, di: (p.diary || []).length, mo: p.morale, po: p.popularity, ba: p.bankBalance, ti: p.titleCelebSeason, w: p.week, s: p.season } : null;
+function doppi(p) {
+  const out = []; const mh = (p.matchHistory || []).map(e => JSON.stringify(e)); mh.forEach((x, i) => { if (mh.indexOf(x) !== i) out.push('partita doppia nello storico #' + i); });
+  const dh = {}; (p.diary || []).forEach(e => { const k = (e.season || '') + '|' + (e.week || '') + '|' + (e.headline || ''); dh[k] = (dh[k] || 0) + 1; }); Object.entries(dh).forEach(([k, n]) => { if (n > 1 && !/^\|\|$/.test(k)) out.push(`voce di diario doppia x${n}: ${k.slice(0, 70)}`); });
+  return out;
+}
+async function ricaricaDopo(H, c, etichetta, pre) {
+  await H.page.reload({ waitUntil: 'load', timeout: 90000 }).catch(e => dif(c, etichetta + ': reload ' + e.message.slice(0, 60)));
+  await H.page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 60000 }).catch(() => dif(c, etichetta + ': la pagina non rimonta'));
+  await sleep(1500);
+  const t0 = await H.testo(); if (t0.replace(/\s/g, '').length < 40) dif(c, etichetta + ': pagina vuota dopo la ricarica');
+  try { await H.page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 5000 }); await H.page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); await sleep(900); } catch (e) { dif(c, etichetta + ': CONTINUA/carriera non raggiungibile'); return null; }
+  const p1 = await H.snap(); ris(c, `${etichetta}: prima ${JSON.stringify(stato(pre))} · dopo ricarica ${JSON.stringify(stato(p1))}`);
+  if (p1 && pre && (p1.tm < pre.tm || p1.mh < pre.mh)) dif(c, etichetta + ': perse partite dal salvataggio (' + pre.tm + '→' + p1.tm + ')');
+  return p1;
+}
+async function assesta(H, c, etichetta, pre, n = 30) {
+  for (let i = 0; i < n; i++) { const r = await H.step(); if (typeof r === 'string' && r.startsWith('error:')) { dif(c, etichetta + ': step ' + r); break; } }
+  const p = await H.snap(); if (!p) { dif(c, etichetta + ': stato non leggibile'); return null; }
+  doppi(p).forEach(m => dif(c, etichetta + ': ' + m));
+  if (pre && (p.totalMatches | 0) - pre.tm > 3) dif(c, etichetta + `: troppe partite dopo la ricarica (${pre.tm}→${p.totalMatches})`);
+  const t = await H.testo(); if (BAD.test(t)) dif(c, etichetta + ': testo rotto «' + (t.match(BAD) || [''])[0] + '»');
+  return p;
+}
+async function giocaFinoA(H, fasi, seed) {
+  if (!(await avviaPartita(H))) return null;
+  await H.page.evaluate(sd => typeof window.__CPM_AUTOPLAY === 'function' && window.__CPM_AUTOPLAY(true, { seed: sd, policy: 'seeded', tickMs: 300 }), seed);
+  for (let w = 0; w < 400; w++) { const ph = await H.page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (fasi.includes(ph)) return ph; await sleep(1000); }
+  return 'non-raggiunta';
+}
+async function sceneFesta() {
+  const c = 'scena-festa'; const H = await nuova(c, { age: 24, ovr: 74, stats: STATS(74), season: 3, week: 3, contract: { duration: 3, wage: 9000, expiresAtSeason: 6 }, bankBalance: 300000, diary: [] });
+  await H.page.evaluate(() => { const C = window.__CPM_CAREER, P = C.snapshot(); const lega = (m) => m && (!m.type || m.type === 'league'); const cal = (P.calendar || []).map(m => lega(m) ? { ...m, played: true, result: '2-0' } : m), n = cal.filter(lega).length;
+    const st = (P.standings || []).map(x => x.id === P.club.id ? { ...x, played: n, wins: n, gf: 2 * n, gd: 2 * n, pts: 3 * n } : { ...x, played: n, losses: n, ga: 2, gd: -2, pts: 0 }); C.patch({ calendar: cal, standings: st }); });
+  await sleep(900); await H.page.evaluate(() => window.__CPM_CAREER.goTab('dashboard')).catch(() => {}); await sleep(800);
+  const btn = H.page.getByRole('button', { name: /Festeggia con la squadra/ }).first();
+  if (!(await btn.count())) { ris(c, 'NON PROVATO: tasto «Festeggia con la squadra» assente'); await H.chiudi(); return; }
+  const pre = stato(await H.snap()); await btn.click();
+  const sa = await H.page.waitForSelector('[data-festa882="1"]', { timeout: 10000 }).then(() => true).catch(() => false); if (!sa) { dif(c, 'la festa non parte'); await H.chiudi(); return; }
+  await sleep(5000); /* a meta' scena */
+  const mid = stato(await H.snap()); ris(c, 'a meta\' festa: ' + JSON.stringify(mid));
+  await ricaricaDopo(H, c, 'festa ricaricata a meta\'', mid);
+  await H.page.evaluate(() => window.__CPM_CAREER.goTab('dashboard')).catch(() => {}); await sleep(900);
+  const btn2 = H.page.getByRole('button', { name: /Festeggia con la squadra/ }).first(); const ancora = await btn2.count();
+  ris(c, 'tasto festa ancora presente dopo la ricarica: ' + !!ancora);
+  if (ancora) { await btn2.click(); await H.page.waitForSelector('[data-festa882="1"]', { state: 'detached', timeout: 90000 }).catch(() => dif(c, 'seconda festa non si chiude in 90 s')); await sleep(1500); }
+  const fin = await H.snap(); ris(c, 'a festa finita: ' + JSON.stringify(stato(fin)));
+  if (fin) { const n = (fin.diary || []).filter(e => /Campioni di/.test(String(e.headline || ''))).length; ris(c, 'voci di diario «Campioni di»: ' + n); if (n > 1) dif(c, `festa registrata ${n} volte nel diario`); if (n === 0) dif(c, 'festa finita ma nessuna voce nel diario');
+    if (pre && fin.morale - pre.mo > 8) dif(c, `morale salito di ${fin.morale - pre.mo} (atteso ~5, effetto contato due volte?)`); if (pre && fin.popularity - pre.po > 6) dif(c, `popolarita' salita di ${fin.popularity - pre.po} (atteso ~3)`); }
+  await H.chiudi();
+}
+async function scenaPartita(c, fasi, etichetta, selettore) {
+  const H = await nuova(c, { age: 25, ovr: 80, stats: STATS(80) });
+  const pre = stato(await H.snap()); const ph = await giocaFinoA(H, fasi, 11);
+  if (ph === null) { ris(c, 'NON PROVATO: partita non avviata'); await H.chiudi(); return; }
+  if (!fasi.includes(ph)) { ris(c, `NON RAGGIUNTA la fase ${fasi.join('/')} in 400 s (ultima ${ph})`); await H.chiudi(); return; }
+  if (selettore) { for (let k = 0; k < 40 && !(await H.page.locator(selettore).count()); k++) { await H.page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null); const x = bs.find(b => /^(Continua|Chiudi|Prosegui|Avanti|OK|Ho capito)/i.test((b.textContent || '').trim()) && !/Vivi la Settimana|Gioca/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(700); }
+    if (!(await H.page.locator(selettore).count())) { ris(c, `NON RAGGIUNTO ${selettore}`); await H.chiudi(); return; } }
+  await sleep(1200); const mid = stato(await H.snap()); ris(c, `${etichetta}: ricarico qui (fase ${await H.page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => '?')})`);
+  await ricaricaDopo(H, c, etichetta, mid);
+  const fin = await assesta(H, c, etichetta, pre); if (fin && pre) ris(c, `${etichetta}: partite ${pre.tm}→${fin.totalMatches} · storico ${pre.mh}→${(fin.matchHistory || []).length}`);
+  await H.chiudi();
+}
+const sceneCerimonia = () => scenaPartita('scena-cerimonia', ['ceremony', 'ended'], 'fine partita/cerimonia', null);
+const sceneIntervista = () => scenaPartita('scena-intervista', ['ended', 'ceremony'], 'intervista post partita', '[data-cpm="intervista231"]');
+const sceneSpogliatoio = () => scenaPartita('scena-spogliatoio', ['playing'], 'dopo spogliatoio/ingresso (inizio partita)', null);
+
+const CASI = { 'scena-festa': sceneFesta, 'scena-cerimonia': sceneCerimonia, 'scena-intervista': sceneIntervista, 'scena-spogliatoio': sceneSpogliatoio, prestito, '438': ultimo438, cento, sfondo, ricarica, doppio, vecchio };
 for (const k of (CASO === 'tutti' ? Object.keys(CASI) : CASO.split(','))) { if (!CASI[k]) continue; console.log('== CASO', k); try { await CASI[k](); } catch (e) { dif(k, 'sonda caduta: ' + String(e.message).slice(0, 160)); } }
 console.log('DIFETTI-TOTALI', totale);
 await browser.close(); srv.close(); process.exit(0);
