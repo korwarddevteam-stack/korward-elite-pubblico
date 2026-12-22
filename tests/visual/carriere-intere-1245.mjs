@@ -104,6 +104,21 @@ async function giocaCarriera(nome, prof) {
       const dom = await page.evaluate(() => document.body.innerText.slice(0, 6000)).catch(() => '');
       if (BAD.test(dom)) dif('testo-schermata', where + ' fine stagione: «' + (dom.match(BAD) || [''])[0] + '» a schermo');
       if (/premio speciale|a sorpresa/i.test(dom)) C.funzioni.special388++;
+      /* il gala' di fine stagione: lo si attraversa come un giocatore (tasti avanti), leggendo i testi di ogni atto */
+      if (scr === 'seasonAwards' || (await get() || {}).screen === 'seasonAwards') {
+        C.gala = (C.gala || 0) + 1; let vistoSpeciale = false, atti = 0, ultimo = '';
+        for (let k = 0; k < 24; k++) {
+          const t = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ')).catch(() => ''); atti++;
+          if (/Gol dell'anno|Miglior assistman|Rivelazione della stagione|Fair ?play/i.test(t)) vistoSpeciale = true;
+          const m = t.match(BAD); if (m) dif('testo-schermata', `${where} gala' atto ${k}: «…${t.slice(Math.max(0, m.index - 50), m.index + 40)}…»`);
+          const sc = (await get() || {}).screen; if (sc !== 'seasonAwards') break;
+          const c = await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null); const x = bs.find(b => /^(continua|avanti|prosegui|salta|chiudi|fine|ok\b|inizia)/i.test((b.textContent || '').trim()) || /continua|avanti|salta/i.test(b.textContent || '')); if (x) { x.click(); return (x.textContent || '').trim().slice(0, 30); } return null; }).catch(() => null);
+          if (!c) { await sleep(1500); if (k > 20) break; continue; }
+          ultimo = c; await sleep(700);
+        }
+        if (vistoSpeciale) C.funzioni.special388++;
+        const sc2 = (await get() || {}).screen; if (sc2 === 'seasonAwards') { const dg = await page.evaluate(() => ({ b: [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null).map(x => (x.textContent || '').trim().slice(0, 30)), t: document.body.innerText.replace(/\s+/g, ' ').slice(0, 300) })).catch(() => ({})); dif('gala', `${where}: il gala' non si chiude dopo ${atti} atti (ultimo tasto «${ultimo}»)`, { diag: dg }); console.log('DIAG-GALA', JSON.stringify(dg)); await page.screenshot({ path: new URL(`gala-${nome}.png`, OUT).pathname }).catch(() => {}); }
+      }
       const pre = await snapP();
       if (pre && typeof pre === 'object') {
         if ((pre.goals || 0) > (pre.matches || 0) * 6 + 3) dif('gol', `${where}: ${pre.goals} gol in ${pre.matches} presenze`);
