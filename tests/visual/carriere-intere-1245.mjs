@@ -133,7 +133,7 @@ async function giocaCarriera(nome, prof) {
       if (p && typeof p === 'object') {
         /* invarianti di stagione */
         const rec = { stagione: st.season, club: p.club && p.club.n, eta: p.age, ovr: p.ovr, gol: p.goals, presenze: p.matches, totGol: p.totalGoals, totPres: p.totalMatches, banca: p.bankBalance, contratto: p.contract && p.contract.duration, pro: p.proStatus, ruolo: p.squadRole || null };
-        C.stagioni.push(rec); console.log('STAGIONE', nome, JSON.stringify(rec));
+        C.stagioni.push(rec);
         if (p.proStatus === 'pro' && p.age != null && p.age !== eta0 + stagFatte && !prof.u18) dif('eta', `${where}: eta ${p.age}, attesa ${eta0 + stagFatte} dopo ${stagFatte} stagioni`);
         if (p.totalGoals != null && p.goals != null && p.totalGoals < p.goals) dif('gol', `${where}: gol totali ${p.totalGoals} < gol stagione ${p.goals}`);
         if (p.totalMatches != null && p.matches != null && p.totalMatches < p.matches) dif('presenze', `${where}: presenze totali ${p.totalMatches} < stagione ${p.matches}`);
@@ -147,6 +147,7 @@ async function giocaCarriera(nome, prof) {
         if (p.age >= 30) { const f = await page.evaluate(() => { try { return typeof fisico439 === 'function' ? !!fisico439(window.__CPM_CAREER.snapshot()) : null; } catch (e) { return 'e'; } }).catch(() => null); if (f === true) C.funzioni.fisico439++; if (f === null) dif('funzione-assente', 'PO-439 fisico439() non esiste nella pagina'); }
         if (p.age >= 32 && (p.ultimo438 || (p.log || []).concat(p.diary || []).some(x => /ultimo contratto/i.test(JSON.stringify(x))))) C.funzioni.ultimo438++;
         if (p.age >= 32 && C.funzioni.ultimo438 === 0 && stagFatte >= 3) { /* verificato a fine campagna */ }
+        console.log('STAGIONE', nome, JSON.stringify(rec));
         const bad = []; scanDeep(p, 'player', bad); if (bad.length) dif('stato-sporco', `${where}: ${bad.slice(0, 4).join(' | ')}`);
         /* il salvataggio sul disco coincide con la partita */
         await sleep(1800);
