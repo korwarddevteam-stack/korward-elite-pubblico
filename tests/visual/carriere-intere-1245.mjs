@@ -49,7 +49,7 @@ async function giocaCarriera(nome, prof) {
   page.on('pageerror', e => { const m = String(e.message).slice(0, 200); if (C.pageerror.length < 30) { C.pageerror.push({ ctx: ctxLabel, m }); console.log('PAGEERROR', nome, ctxLabel, m); } });
   page.on('console', m => { if (m.type() === 'error') { const t = m.text().slice(0, 200); if (/BABEL|in-browser Babel|Failed to load resource/.test(t)) return; if (C.errori.length < 30) { C.errori.push({ ctx: ctxLabel, m: t }); console.log('CONSOLE-ERROR', nome, t); } } });
   page.on('crash', () => dif('crash', 'CRASH DELLA PAGINA'));
-  await page.addInitScript(() => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; window.__CPM_COMEVERO703 = 1; });
+  await page.addInitScript(() => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; window.__CPM_COMEVERO703 = 1; window.__CPM_CALLUP = []; });
   const apri = async () => {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
     await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
@@ -76,6 +76,7 @@ async function giocaCarriera(nome, prof) {
   if (!scelta || scelta.err || !scelta.club) { dif('sonda', 'catalogo club non letto: ' + JSON.stringify(scelta).slice(0, 120)); await ctx.close(); return C; }
   const cl = scelta.club;
   if (process.env.CPM_ETA) prof = { ...prof, eta: +process.env.CPM_ETA };
+  if (process.env.CPM_OVR) prof = { ...prof, ovr: +process.env.CPM_OVR };
   const player = { name: 'Carriera ' + nome, nation: 'Italia', avatarId: 0, proStatus: prof.u18 ? 'u18' : 'pro', season: +(process.env.CPM_SEASON0 || 1), week: 1, age: prof.eta, ovr: prof.ovr, tutorialDone: true,
     club: cl, stats: STATS(prof.ovr), form: 70, morale: 72, fatigue: 10,
     ...(prof.u18 ? { u18Seasons: 0 } : { contract: { duration: prof.contratto, wage: 4000 + prof.ovr * 80, expiresAtSeason: prof.contratto } }) };
@@ -206,7 +207,7 @@ async function giocaCarriera(nome, prof) {
       if (v && v.sx > 2) dif('scroll-orizzontale', `${where} (${scr}): la pagina esce di ${v.sx}px a destra`);
     }
     /* eventi della carriera: ogni tanto un infortunio e un'offerta di trasferimento, come capita a un giocatore */
-    if (C.passi % 47 === 0 && !prof.u18 && stagFatte >= 1) { await page.evaluate(() => window.__CPM_CAREER.patch({ injury: { type: 'Distorsione', severity: 2, weeksRemaining: 3, name: 'Distorsione alla caviglia' }, injured: true })).catch(() => {}); C.eventi = (C.eventi || 0) + 1; }
+    if (C.passi % 47 === 0 && !prof.u18 && stagFatte >= 1 && !process.env.CPM_PARTITE_SUBITO) { await page.evaluate(() => window.__CPM_CAREER.patch({ injury: { type: 'Distorsione', severity: 2, weeksRemaining: 3, name: 'Distorsione alla caviglia' }, injured: true })).catch(() => {}); C.eventi = (C.eventi || 0) + 1; }
     if (C.passi % 61 === 0 && !prof.u18 && stagFatte >= 1) {
       const o = await page.evaluate(() => { try { return window.__CPM_CAREER.forceOffer(); } catch (e) { return 'error:' + e.message; } }).catch(() => null);
       if (typeof o === 'string' && o.startsWith('error:')) dif('offerta', `${where}: forceOffer ${o.slice(0, 100)}`);
@@ -222,20 +223,23 @@ async function giocaCarriera(nome, prof) {
       if (!ok) dif('salvataggio', `ricarica a S${st.season}W${st.week}: ${JSON.stringify(C.ricarica).slice(0, 200)}`);
     }
     /* una o due partite VERE per carriera (festa PO-387 e filtrante PO-415 vivono solo li') */
-    if (process.env.CPM_PARTITE !== '0' && partiteVere < +(process.env.CPM_PARTITE || 1) && stagFatte >= 1 && st.week >= 8 && !st.injured && !prof.u18) {
+    const mdOggi = (process.env.CPM_PARTITE !== '0' && partiteVere < +(process.env.CPM_PARTITE || 1) && (process.env.CPM_PARTITE_SUBITO ? st.week >= 2 : (stagFatte >= 1 && st.week >= 8)) && !st.injured && !prof.u18 && st.contractDur > 0) ? await page.evaluate(() => { try { const q = window.__CPM_CAREER.snapshot(); if (q.injury || q.injured || q.isSuspended || q.contractExpired) return null; return window.__CPM_CAREER.thisWeekMd(); } catch (e) { return null; } }).catch(() => null) : null;
+    if (mdOggi && typeof mdOggi === 'object') {
       let ok = null;
       for (let t = 0; t < 3 && ok !== true; t++) {
         await page.evaluate(() => { try { window.__CPM_CAREER.chiudi163(); window.__CPM_CAREER.dismiss(); } catch (e) {} }).catch(() => {}); await sleep(400);
         ok = await page.evaluate(() => { try { return window.__CPM_CAREER.playMatch(); } catch (e) { return 'error:' + e.message; } }).catch(() => null);
         if (ok === true) { await sleep(1500); const sc = await page.evaluate(() => window.__CPM_CAREER.screen()).catch(() => null); if (sc !== 'match') { ok = 'no-match-screen:' + sc; } }
       }
-      if (ok !== true) C.partiteSaltate = (C.partiteSaltate || 0) + 1;
+      if (ok !== true) { C.partiteSaltate = (C.partiteSaltate || 0) + 1; const tx = await page.evaluate(() => { const t = document.body.innerText.replace(/\s+/g, ' '); const m = t.match(/(Sei infortunato|squalificato|svincolato|Nessuna partita|non convocat|panchina|tribuna|Simula)[^.]{0,120}/i); return (m ? 'MOTIVO: ' + m[0] + ' || ' : '') + t.slice(0, 150); }).catch(() => ''); (C.partiteMotivi = C.partiteMotivi || []).push({ ok: String(ok), tx }); console.log('PARTITA-SALTATA', where, String(ok), tx); }
       if (ok === true) {
         partiteVere++; await sleep(1200);
         await page.evaluate(() => typeof window.__CPM_AUTOPLAY === 'function' && window.__CPM_AUTOPLAY(true, { seed: 7, policy: 'seeded', tickMs: 300 })).catch(() => {});
         const t0 = Date.now(); let ph = null;
         while (Date.now() - t0 < 300000) { await sleep(2000); ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (ph === 'ended' || ph === 'ceremony') break; if ((await ping(8000)) < 0) { dif('blocco', `${where}: pagina non risponde in partita (fase ${ph})`); break; } }
         if (ph !== 'ended' && ph !== 'ceremony') { const dg = await page.evaluate(() => ({ scr: window.__CPM_CAREER && window.__CPM_CAREER.screen(), ph: window.__CPM_PHASE ? String(window.__CPM_PHASE()) : 'nohook', ap: !!window.__CPM_AUTOPLAY, txt: document.body.innerText.replace(/\s+/g, ' ').slice(0, 300) })).catch(() => ({})); dif('partita', `${where}: partita non finita in 300 s (fase ${ph}, schermata ${dg.scr}, hook ${dg.ph}, autoplay ${dg.ap})`, { diag: dg }); console.log('DIAG-PARTITA', JSON.stringify(dg)); }
+        { const q = await snapP(); const mh = q && (q.matchHistory || []); const u = mh && mh[mh.length - 1]; if (u) { C.ultimaPartita = { chiavi: Object.keys(u).join(','), voto: u.rating, gol: u.goals, ass: u.assists, filtr: Object.entries(u).filter(([k, v]) => /filtr|chiave|415/i.test(k)).map(([k, v]) => k + '=' + JSON.stringify(v)).join(';') }; console.log('ULTIMA-PARTITA', JSON.stringify(C.ultimaPartita).slice(0, 500)); if (/filtr|415/i.test(JSON.stringify(u))) C.funzioni.filtrante415++; }
+          const dd = (q && (q.diary || []).slice(-6).concat((q.log || []).slice(0, 6)).map(x => JSON.stringify(x)).join(' ')) || ''; if (/filtrant/i.test(dd)) C.funzioni.filtrante415++; }
         const fx = await page.evaluate(() => ({ f387: window.__CPM_FINE387 || null })).catch(() => ({})); if (fx.f387) C.funzioni.festa387++;
         for (let k = 0; k < 12; k++) { const x = await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null); const x = bs.find(b => /Continua|Prossimo|Chiudi|Torna|Ok\b|Avanti|Festeggia/i.test(b.textContent || '')); if (x) { x.click(); return true; } return false; }).catch(() => false); if (!x) break; await sleep(700); }
       }
@@ -243,6 +247,10 @@ async function giocaCarriera(nome, prof) {
     if (C.pageerror.length > 20) { dif('pageerror', 'troppi errori di pagina: sonda interrotta'); break; }
   }
   if (C.passi > MAXPASSI) dif('blocco', `nessuna fine entro ${MAXPASSI} passi (stagioni fatte ${stagFatte}/${prof.stag})`);
+  { const cu = await page.evaluate(() => (window.__CPM_CALLUP || []).slice()).catch(() => []);
+    const tot = cu.length, q = (f) => cu.filter(f).length;
+    C.convocazioni = { valutazioni: tot, svincolato: q(x => x.sv), infortunato: q(x => x.inj), occupata: q(x => x.busy), passa: q(x => x.passa), sopraSoglia: q(x => x.ovr >= (x.gate || 999)), eligNeg: q(x => x.elig != null && x.elig <= 0), ultime: cu.slice(-4) };
+    console.log('CONVOCAZIONI', nome, JSON.stringify(C.convocazioni).slice(0, 600)); }
   const fin = await snapP(); if (fin) C.finale = { s: fin.season, w: fin.week, eta: fin.age, ovr: fin.ovr, club: fin.club && fin.club.n, gol: fin.totalGoals, pres: fin.totalMatches, nat: fin.natCaps != null ? fin.natCaps : undefined };
   /* funzioni attese ma mai viste */
   if (nome === 'veterano' && stagFatte >= 4) {
