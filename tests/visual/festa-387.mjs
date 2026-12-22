@@ -33,7 +33,7 @@ async function giro(rosso) {
   const o = { braccio: rosso ? 'rosso' : 'verde', err: [] };
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, hasTouch: true }); const page = await ctx.newPage();
   await installCdnRoutes(page); page.on('pageerror', e => o.err.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = true; window.__CPM_FESTA387 = 1; if (rosso) window.__CPM_NO_G387 = 1;
+  await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = true; window.__CPM_FESTA387 = 1; window.__CPM_PASSO854 = 0.05; /* [giro 1310] orologio di scena a passo fisso: sul runner lento un fotogramma di 1-2 s saltava un momento intero (misurato: [0,1,3,4] e [0,1,2,4] in due prove di fila) */ if (rosso) window.__CPM_NO_G387 = 1;
     localStorage.setItem('cpm-intro-seen', '1'); localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: s })); }, { s: BASE, rosso });
   for (let t = 0; t < 3; t++) { try { await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); break; } catch (e) { if (t === 2) throw e; } }
