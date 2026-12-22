@@ -67,6 +67,11 @@ for (const br of bracci) { ris[br] = [];
       if (!av || gxArmo == null || gxArmo <= GX_AVANTI) break; r = null; }
     if (!r) { const p = { nonGiud: 'nessuna partita col portiere avanzato all\'armo (x mondo <= ' + GX_AVANTI + '; ultima ' + gxArmo + ', nomi ' + NOMI_AVANTI.join('/') + ')' }; ris[br].push({ gi, out, kind, sz: szC, p, ko: false, avanti: true }); console.log(`  ${br.padEnd(5)} gi${gi}${szC ? '@' + szC.join(',') : ''} ${(kind || out).padEnd(11)} n.g. (${p.nonGiud})`); continue; }
     const p = analizzaPortiere((r && r.gk) || [], { kind: (r && r.kind) || null }, { kind });
+    /* [giro 1238 PO-1465, decisione del coordinatore] SUL GOL «TARDI» NON SI GIUDICA: dal giro 1232 il pallone di un gol passa a lato del portiere
+       che non fa in tempo a tuffarsi, quindi un ritardo e' voluto (misurato su gi67: partenza +0,113 s col giro 1232, -0,171 s con __CPM_NO_G1232).
+       Restano giudicati «verso» (dal lato giusto) e «fermo» (non resta fermo); il ritardo e' STAMPATO (ritardoGol) cosi' se cresce si vede. Soglia 0,05 invariata. */
+    if (out === 'success' && p.tardi) { p.ritardoGol = p.partenza; p.tardi = false; }
+    else if (out === 'success' && p.partenza != null) p.ritardoGol = p.partenza;
     const ko = !p.nonGiud && (p.tardi || p.verso || p.fermo);
     p.gk271 = { nascita: gkx, armo: gxArmo, prove };
     ris[br].push({ gi, out, kind, sz: szC, p, ko, avanti: av });
@@ -77,6 +82,7 @@ if (process.env.CPM_SOLO) setTimeout(() => process.exit(0), 100);
 else { const V = ris.verde.filter(x => !x.p.nonGiud), R = ris.rosso.filter(x => !x.p.nonGiud);
   if (V.length < 8) { console.log('❌ CIECO: ' + V.length + ' portieri giudicati nel verde (minimo 8; misurati 11 su 14 nel giro 271, erano 5 su 11 col portiere sulla linea)'); console.log('BRACCIO verde · MOTIVO ' + V.length + ' portieri giudicati, minimo 8'); setTimeout(() => process.exit(2), 100); }
   else { const ok = V.every(x => !x.ko) && R.filter(x => x.ko).length >= 1;/* il difetto vecchio e' intermittente: in catena il rosso ha dato 2/8, 2/8, 2/8 e 1/7 — ne basta uno per provare che il guardiano vede */
+    { const G = V.filter(x => x.out === 'success' && x.p.ritardoGol != null); if (G.length) console.log('ritardo del portiere sui gol (s dopo il passaggio del pallone sul suo piano; >0,05 = tardi, non giudicato sui gol): ' + G.map(x => 'gi' + x.gi + (x.avanti ? '' : '[linea]') + ' ' + x.p.ritardoGol).join(' · ')); }
     console.log(`\nverde: KO ${V.filter(x => x.ko).length}/${V.length} · rosso: KO ${R.filter(x => x.ko).length}/${R.length}`);
     /* [giro 111 PO-311] braccio e motivo per ULTIMI: la coda dice chi ha fallito e perche' */
     const why = []; V.filter(x => x.ko).forEach(x => why.push(`verde KO su gi${x.gi} ${x.kind || x.out} (${['tardi', 'verso', 'fermo'].filter(f => x.p[f]).join('+')})`));
