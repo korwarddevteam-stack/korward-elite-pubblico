@@ -64105,6 +64105,10 @@ function _sguardo891(av){const T=THREE;let sm=null,head=null,neck=null;
    campo il bersaglio e' la camera (gli occhi del giocatore: prima solo l'alzata di _alzaTesta564, senza il lato), nella festa il marcatore,
    nel discorso del mister nello spogliatoio i giocatori seduti uno alla volta. Rosso window.__CPM_NO_G992 = com'era. */
 function _g992(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G992);}catch(_e){return true;}}
+/* [giro 1224 · PO-1451] con la statura vera dei corpi (giro 1096, 7.999.452) il mister e' 1,126 volte piu' basso ma scrivania e sedia
+   sono rimaste alla stessa quota: il gomito sta quasi sul piano e l'alzata di 0,45 rad portava la mano a 0,070 sopra il piano (era 0,114).
+   L'avambraccio ora si alza di 0,62 rad (~35°): mano di nuovo a ~0,10. Busto, testa e gambe fermi come prima. Rosso __CPM_NO_G1224. */
+function _al1224(){try{return (typeof window!=='undefined'&&window.__CPM_NO_G1224)?0.45:0.62;}catch(_e){return 0.62;}}
 function _parlaSeduto992(av){const T=THREE,B={},LR=['r','l'];
   let sk=null;av.traverse(o=>{if(!sk&&o.isSkinnedMesh&&o.visible&&o.skeleton)sk=o.skeleton;});if(!sk)return null;/* le ossa della maglia DISEGNATA (come _maniScrivaniaUff) */
   for(const o of sk.bones)if(/^(upperarm|lowerarm|lowerarm_twist_01|hand|middle_01|index_01|pinky_01)_[lr]$/.test(o.name)&&!B[o.name])B[o.name]=o;
@@ -64134,7 +64138,7 @@ function _parlaSeduto992(av){const T=THREE,B={},LR=['r','l'];
       punta(B['upperarm_'+s],'upperarm_'+s,'lowerarm_'+s,S.d,w);
       /* l'avambraccio si stacca dal piano attorno al gomito (fino a ~25°), si allunga verso chi ascolta e si apre appena di lato */
       wp('lowerarm_'+s,S.a);wp('hand_'+s,S.b);S.d.copy(S.b).sub(S.a);S.d.y=0;S.d.normalize();
-      S.d.multiplyScalar(Math.cos(0.45*b)).addScaledVector(S.up,Math.sin(0.45*b)).addScaledVector(S.fwd,0.45*b).addScaledVector(S.sd,0.18*b).normalize();
+      const al=_al1224();S.d.multiplyScalar(Math.cos(al*b)).addScaledVector(S.up,Math.sin(al*b)).addScaledVector(S.fwd,0.45*b).addScaledVector(S.sd,0.18*b).normalize();
       punta(B['lowerarm_'+s],'lowerarm_'+s,'hand_'+s,S.d,w);
       /* il palmo in su verso chi ascolta (stesso metodo del 884: normale del palmo contro la direzione voluta, attorno all'avambraccio) */
       wp('lowerarm_'+s,S.a);wp('hand_'+s,S.b);const ax=S.c.copy(S.b).sub(S.a).normalize().clone();
