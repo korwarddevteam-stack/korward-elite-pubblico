@@ -8315,7 +8315,7 @@ const getThisWeekMatchday=()=>{
           <Modal open dismissable={false} width={400}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
               <div style={{textAlign:"center",marginBottom:10}}>
                 {(typeof window!=='undefined'&&window.__CPM_NO_MISTER215)?<div style={{fontSize:FS.display,marginBottom:4}}>{misterDiscorsoModal.isCaptainTalk?"🤝":"🧑‍💼"}</div>:<div data-cpm="discorso215" style={{display:"flex",justifyContent:"center",marginBottom:6}}>{(()=>{try{return <Figurina tipo={misterDiscorsoModal.isCaptainTalk?"giocatore":"mister"} chiave={misterDiscorsoModal.coachName} larg={52}/>;}catch(_e){return null;}})()}</div>}{/* [7.999.135 PO-215] figurina al posto dell'icona */}
-                <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:2}}>{misterDiscorsoModal.isCaptainTalk?"Discorso del Capitano":"Discorso Pre-Partita"}</div>
+                <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:2,fontWeight:_W1380}}>{misterDiscorsoModal.isCaptainTalk?"Discorso del Capitano":"Discorso Pre-Partita"}</div>
                 <div style={{fontSize:FS.body,fontWeight:900,color:misterDiscorsoModal.isCaptainTalk?TH.txGreen:TH.accentText}}>{misterDiscorsoModal.coachName}</div>
                 {misterDiscorsoModal.mw>=8&&<div style={{fontSize:FS.caption,marginTop:4,color:TH.goldText,fontWeight:700}}>🔥 PARTITA EPICA — questo cambia tutto</div>}
               </div>
@@ -8389,7 +8389,7 @@ const getThisWeekMatchday=()=>{
         const _cl=sg.club||"Un club";
         return(
         <Card style={{marginBottom:8,padding:"9px 12px",background:_n30("linear-gradient(150deg,#08222e,#0a2e40)",TH.card),border:_n30("1px solid #155e75","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30("#67e8f9",semTesto945("#67e8f9")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Saga di mercato · episodio {Math.min(d+1,3)} di 3</div>
+          <div style={{fontSize:FS.caption,color:_n30("#67e8f9",semTesto945("#67e8f9")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Saga di mercato · episodio {Math.min(d+1,3)} di 3</div>
           {d===0&&(<div>
             <div style={{fontSize:FS.body,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:4}}>📡 L'indiscrezione</div>
             <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.8)",TH.muted),lineHeight:1.5}}>Radio mercato: <strong>{_cl}</strong> ha chiesto informazioni su di te. Il tuo agente conferma i contatti — «per ora solo sondaggi, ma la cosa è seria». La prossima settimana se ne saprà di più.</div>
@@ -8416,7 +8416,7 @@ const getThisWeekMatchday=()=>{
         const sh=sponsorShoot(player);if(!sh)return null;
         return(
         <Card style={{marginBottom:8,padding:"9px 12px",background:_n30(TH.bgBlue,TH.card),border:_n30(`1px solid ${TH.bdBlue}`,"1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30("#3b82f6",semTesto945("#3b82f6")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Lo shooting nella settimana sbagliata</div>
+          <div style={{fontSize:FS.caption,color:_n30("#3b82f6",semTesto945("#3b82f6")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Lo shooting nella settimana sbagliata</div>
           <div style={{fontSize:FS.caption,color:TH.text,lineHeight:1.5,marginBottom:8}}><strong>{sh.sp.brand}</strong> ha fissato lo shooting proprio nella settimana del big match: mezza giornata sotto i riflettori, bonus da {sh.bonus.toLocaleString("it-IT")}€. Il mister non l'ha presa benissimo.</div>
           <div style={{display:"flex",gap:8}}>
             <Btn v="outline" fw onClick={()=>setPlayer(p=>({...p,sponsorEvS:p.season||1,bankBalance:Math.round((p.bankBalance||0)+sh.bonus),popularity:clamp((p.popularity||20)+2,0,100),fatigue:clamp((p.fatigue||0)+6,0,100),log:[`📸 Shooting con ${sh.sp.brand}: +${sh.bonus.toLocaleString("it-IT")}€, ma arrivi alla gara con qualche energia in meno.`,...(p.log||[])].slice(0,60)}))}>📸 Vai allo shooting</Btn>
@@ -8427,14 +8427,14 @@ const getThisWeekMatchday=()=>{
         const bv=benchView(player);if(!bv)return null;
         if(bv.st==="start")return(
           <Card style={{marginBottom:8,padding:"9px 12px",background:_n30(TH.bgAmber,TH.card),border:_n30(`1px solid ${TH.bdAmber}`,"1px solid "+TH.cardBorder)}}>
-            <div style={{fontSize:FS.caption,color:TH.txAmber,textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>La riconquista</div>
+            <div style={{fontSize:FS.caption,color:TH.txAmber,textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>La riconquista</div>
             <div style={{fontSize:FS.caption,color:TH.txAmber,lineHeight:1.5,marginBottom:8}}>Sei finito nelle retrovie e lo sai. Il mister è diretto: «Mi manca la tua {bv.weak} — fammi vedere qualcosa nelle prossime <strong>3 partite</strong> e il posto torna in discussione.»</div>
             <Btn v="outline" fw onClick={()=>setPlayer(p=>({...p,benchArc:{season:p.season||1,fromWeek:p.week||1,games:3},benchArcSeason:p.season||1,log:[`🪑 La riconquista comincia: 3 gare per riprendersi il posto.`,...(p.log||[])].slice(0,60)}))}>Fatti trovare pronto →</Btn>
           </Card>);
         const _won=bv.st==="won";
         return(
           <Card style={{marginBottom:8,padding:"9px 12px",background:_n30(_won?"linear-gradient(150deg,#0d2418,#10301f)":TH.bgAmber,TH.card),border:_n30(_won?"1px solid #1d6b45":`1px solid ${TH.bdAmber}`,"1px solid "+TH.cardBorder)}}>
-            <div style={{fontSize:FS.caption,color:_n30(_won?"#6ee7b7":TH.txAmber,_won?semTesto945("#6ee7b7"):TH.txAmber),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>La riconquista — verdetto</div>
+            <div style={{fontSize:FS.caption,color:_n30(_won?"#6ee7b7":TH.txAmber,_won?semTesto945("#6ee7b7"):TH.txAmber),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>La riconquista — verdetto</div>
             <div style={{fontSize:FS.caption,color:_n30(_won?"rgba(255,255,255,0.85)":TH.txAmber,_won?TH.muted:TH.txAmber),lineHeight:1.5,marginBottom:8}}>{_won?`Media ${bv.avg} nelle 3 gare della prova: il posto è riconquistato. Il campo ha parlato — e il mister ha ascoltato.`:`Media ${bv.avg}: non è bastato. Il procuratore, a mezza voce: «A gennaio un prestito ti farebbe giocare…». Tu decidi cosa rispondere al campo.`}</div>
             <Btn v={_won?"primary":"ghost"} fw onClick={()=>setPlayer(p=>({...p,benchArc:null,coachTrust:clamp((p.coachTrust||60)+(_won?9:-2),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:_won?"🪑":"🌫️",headline:_won?"Il posto è di nuovo tuo":"La riconquista è rimandata",body:_won?`Media ${bv.avg} nelle 3 gare della prova.`:`Media ${bv.avg}: serve di più.`,color:_n30(_won?TH.txGreen:"#b45309",_won?TH.txGreen:semTesto945("#b45309"))}]),log:[_won?`🪑 RICONQUISTA: media ${bv.avg} — il mister ti rimette al centro.`:`🌫️ Riconquista fallita (media ${bv.avg}).`,...(p.log||[])].slice(0,60)}))}>{_won?"Ora si gioca →":"Testa bassa →"}</Btn>
           </Card>);
@@ -8443,7 +8443,7 @@ const getThisWeekMatchday=()=>{
         const tv=trainEvView(player);if(!tv)return null;
         return(
         <Card style={{marginBottom:8,padding:"9px 12px"}}>
-          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>{tv.e} Dal campo d'allenamento</div>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{tv.e} Dal campo d'allenamento</div>
           <div style={{fontSize:FS.small,fontWeight:900,color:TH.text,marginBottom:3}}>{tv.t}</div>
           <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>{tv.d}</div>
           <div style={{display:"flex",gap:8}}>
@@ -8467,7 +8467,7 @@ const getThisWeekMatchday=()=>{
         const _of1016=(typeof scarpinoOfferte1016==="function")?scarpinoOfferte1016(player):null;/* [giro 1016 · PO-1205] lo sponsor dello scarpino: tre offerte, una scelta */
         if(_of1016)return(
         <Card data-cpm="scarpino1016" momentoAperto={aperto} momento="Lo sponsor dello scarpino · tre offerte" momentoInk={_n30("#fff",undefined)} style={{marginBottom:8,padding:"9px 12px",background:_n30("linear-gradient(150deg,#101b2a,#14243a)",TH.card),border:_n30("1px solid #2a4a7a","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30("#93c5fd",semTesto945("#93c5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>👟 Lo sponsor dello scarpino</div>
+          <div style={{fontSize:FS.caption,color:_n30("#93c5fd",semTesto945("#93c5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>👟 Lo sponsor dello scarpino</div>
           <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}} data-intro1253="1">Tre marchi vogliono vederti in campo con le loro scarpe. Ne puoi firmare uno solo, e l'accordo resta.</div>
           {sp.seg859&&<div data-cpm="sponsor-seguaci859" style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}}>📱 Guardano i tuoi <strong className="cpm-num">{fmtSeguaci853(sp.seg859.n)}</strong> seguaci{sp.seg859.f!==1?<>: offerte <strong className="cpm-num">{sp.seg859.f>1?"+":"−"}{Math.round(Math.abs(sp.seg859.f-1)*100)}%</strong></>:null}.</div>}
           <div style={{display:"flex",flexDirection:"column",gap:6,marginBottom:8}}>
@@ -8482,7 +8482,7 @@ const getThisWeekMatchday=()=>{
         </Card>);
         return(
         <Card data-cpm="sponsor335" momentoAperto={aperto} momento={`Offerta di sponsor · ${sp.brand}`}/* [7.999.49 parte A] era un secondo «Il tuo procuratore»: il titolo ora dice cosa c'e' dentro */ momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30("linear-gradient(150deg,#101b2a,#14243a)",TH.card),border:_n30("1px solid #2a4a7a","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30("#93c5fd",semTesto945("#93c5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>{sp.e} Sponsor — nuova offerta</div>
+          <div style={{fontSize:FS.caption,color:_n30("#93c5fd",semTesto945("#93c5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{sp.e} Sponsor — nuova offerta</div>
           <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}}><strong>{sp.brand}</strong> ti propone un contratto da <strong>{sp.label}</strong>: {_eur49(sp.weekly)} a settimana. {player.agentStyle==="global"?"Il tuo procuratore global ha aperto la porta prima del previsto.":"Il tuo nome comincia a valere fuori dal campo."}</div>
           {sp.seg859&&<div data-cpm="sponsor-seguaci859" style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}}>📱 Guardano i tuoi <strong className="cpm-num">{fmtSeguaci853(sp.seg859.n)}</strong> seguaci{sp.seg859.f!==1?<>: offerta <strong className="cpm-num">{sp.seg859.f>1?"+":"−"}{Math.round(Math.abs(sp.seg859.f-1)*100)}%</strong></>:null}.{sp.seg859.prima?" Ti cercano prima del previsto.":""}</div>}{/* [giro 859 · PO-956] l'offerta dice quanto pesano i seguaci */}
           <div style={{display:"flex",gap:8}}>
@@ -8498,7 +8498,7 @@ const getThisWeekMatchday=()=>{
         const scegli=(r)=>setPlayer(p=>({...p,patto872:{...p.patto872,r}}));
         return(
         <Card data-cpm="patto872" style={{marginBottom:8,padding:"9px 12px"}}>
-          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>🧣 {sk?"La curva ti aspetta":"Il patto con la curva"}</div>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>🧣 {sk?"La curva ti aspetta":"Il patto con la curva"}</div>
           <div style={{fontSize:FS.caption,color:TH.text,lineHeight:1.5,marginBottom:8}}>{sk
             ?<>Sconfitta {sk.homeScore}-{sk.awayScore} con {sk.opponent||"gli avversari"}. Le luci si spengono, ma la curva è ancora lì. <strong>{capo}</strong>, il capo della curva, ti guarda: avevi promesso.</>
             :<><strong>{capo}</strong>, il capo della curva, ti aspetta fuori dal centro sportivo: {pr.t}</>}</div>
@@ -8516,7 +8516,7 @@ const getThisWeekMatchday=()=>{
      finche' non la prendi, nella stagione della promessa (daScegliere875/scegli875 in src/03). Rosso __CPM_NO_G875 = nessuna scelta. */
   _sc199.promessa=(tab==="dashboard"&&(()=>{const x=daScegliere875(player);if(!x)return null;
     return(<Card data-cpm="promessa875" data-prom875={x.t} style={{marginBottom:8,padding:"10px 12px"}}>
-      <div style={{fontSize:FS.caption,color:TINTE.rosso,textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>🏛️ Una promessa mancata</div>
+      <div style={{fontSize:FS.caption,color:TINTE.rosso,textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>🏛️ Una promessa mancata</div>
       <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>{x.t==="titolare"?"Ti era stato promesso un posto da titolare: non è arrivato.":"Il mercato di gennaio «ambizioso» non si è visto: la squadra è fuori dall'obiettivo."} Cosa fai?</div>
       <div style={{display:"flex",flexDirection:"column",gap:6}}>
         {SCELTE875.map(c=>(<Btn key={c.k} data-scelta875={c.k} v={c.k==="resta"?"outline":"ghost"} fw style={{textAlign:"left",whiteSpace:"normal",height:"auto",padding:"8px 10px"}}
@@ -8536,7 +8536,7 @@ const getThisWeekMatchday=()=>{
         const _c=pv.club||{};
         return(
         <Card data-cpm="presentazione484" style={{marginBottom:8,padding:"7px 12px",background:_n30(`linear-gradient(150deg,${_c.c||TH.primary}22,${TH.card})`,TH.card),border:_n30(`1px solid ${_c.c||TH.primary}66`,"1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:8}}>Presentazione · {_c.n||"nuovo club"}</div>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:8,fontWeight:_W1380}}>Presentazione · {_c.n||"nuovo club"}</div>
           <div style={{display:"flex",gap:9,alignItems:"center",marginBottom:8}}>
             <TeamBadge team={_c} size={44}/>
             <JerseyIcon color={_c.c||"#3b82f6"} color2={_c.c2} pattern={typeof kitPatternFor==="function"?kitPatternFor(_c):null} number={pv.num} name={player.name} size={46}/>
@@ -8691,7 +8691,7 @@ const getThisWeekMatchday=()=>{
         return(
         <Card momentoAperto={_g1037()} momento={`${sv.e||"🌱"} ${sv.lab||"La saga"}`} momentoInk={_n30("#fff",undefined)} momentoNota={`capitolo ${sv.ep+1} di ${sv.tot||4}`} /* [G10 · 7.964] fisarmonica */ style={{marginBottom:8,padding:"7px 12px",background:_n30("linear-gradient(150deg,#12101f,#1b1730)",TH.card),border:_n30("1px solid #4c3f7a","1px solid "+TH.cardBorder)}}>
           <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:7}}>
-            <div style={{flex:1,minWidth:0}}>{(typeof window!=='undefined'&&window.__CPM_NO_G1037)?<span style={{fontSize:FS.caption,color:_n30("#c4b5fd",semTesto945("#c4b5fd")),textTransform:"uppercase",letterSpacing:2}}>{sv.lab}</span>:null}</div>{/* [giro 1037 PO-1233] il titolo della saga e' gia' quello del riquadro: non si ripete (rosso __CPM_NO_G1037) */}
+            <div style={{flex:1,minWidth:0}}>{(typeof window!=='undefined'&&window.__CPM_NO_G1037)?<span style={{fontSize:FS.caption,color:_n30("#c4b5fd",semTesto945("#c4b5fd")),textTransform:"uppercase",letterSpacing:2,fontWeight:_W1380}}>{sv.lab}</span>:null}</div>{/* [giro 1037 PO-1233] il titolo della saga e' gia' quello del riquadro: non si ripete (rosso __CPM_NO_G1037) */}
             <div style={{display:"flex",gap:4,flexShrink:0}}>{Array.from({length:sv.tot}).map((_,i)=>(
               <span key={i} style={{width:i===sv.ep?14:6,height:6,borderRadius:RAD.pill,background:i<=sv.ep?"#a78bfa":"#3b3358",transition:"width .2s"}}/>))}</div>
           </div>
@@ -8722,7 +8722,7 @@ const getThisWeekMatchday=()=>{
         const _lab=pa.f==="esordiente"?"I primi passi":pa.f==="titolare"?"Nel pieno della carriera":"L'ultimo tratto";/* [7.999.49 parte A] maiuscole all'italiana (l'occhiello e' gia' maiuscolo da CSS) */
         return(
         <Card momentoAperto={_g1037()} momento={pa.t||_lab} momentoInk={_n30("#fff",undefined)} /* [7.999.49 parte A] tolta la nota «NEL PIENO»: ripeteva la fase senza riferimento */ /* [G10 · 7.964] fisarmonica */ style={{marginBottom:8,padding:"13px 15px",background:_n30("linear-gradient(150deg,#1a1410,#241a12)",TH.card),border:_n30("1px solid #6b5233","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30("#fbbf24",semTesto945("#fbbf24")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>⏳ {_lab}</div>
+          <div style={{fontSize:FS.caption,color:_n30("#fbbf24",semTesto945("#fbbf24")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>⏳ {_lab}</div>
           <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
             <span style={{fontSize:FS.title,lineHeight:1}}>{pa.e}</span>
             <div style={{flex:1,minWidth:0}}>
@@ -8983,7 +8983,7 @@ const getThisWeekMatchday=()=>{
           <Modal open dismissable={false} width={420} style={{border:"1px solid #1d4ed8"}}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
               <div style={{textAlign:"center",marginBottom:10}}>
                 <div style={{fontSize:FS.display,marginBottom:4}}>👕</div>
-                <div style={{fontSize:FS.caption,color:"#93c5fd",textTransform:"uppercase",letterSpacing:2,marginBottom:2}}>Numero di Maglia</div>
+                <div style={{fontSize:FS.caption,color:"#93c5fd",textTransform:"uppercase",letterSpacing:2,marginBottom:2,fontWeight:_W1380}}>Numero di Maglia</div>
                 <div style={{fontSize:FS.body,fontWeight:900,color:TH.text}}>Stagione {player.season||1}</div>
               </div>
               <div style={{background:TH.bg,borderRadius:RAD.sm,padding:"7px 11px",marginBottom:9,fontSize:FS.caption,color:TH.muted}}>
@@ -9078,12 +9078,12 @@ const getThisWeekMatchday=()=>{
           </div>
         </Modal>):(
         <Modal open dismissable={false} width={400}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>{L.weekHeader} {player.week} — {player.club?.name||player.club?.n}</div>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>{L.weekHeader} {player.week} — {player.club?.name||player.club?.n}</div>
             {weekLiveModal.isSpogliatoio?(
               <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:9}}>
                 <div style={{fontSize:FS.h}}>{weekLiveModal.teammate?.icon||"👥"}</div>
                 <div>
-                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2}}>Lo Spogliatoio</div>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:_W1380}}>Lo Spogliatoio</div>
                   <div style={{fontSize:FS.body,fontWeight:800,color:TH.text}}>{weekLiveModal.teammate?.name||"Un compagno"}</div>
                   <div style={{fontSize:FS.caption,color:TH.faint}}>{TEAMMATE_ARCHETYPES.find(a=>a.id===weekLiveModal.teammate?.archetype)?.name||""}</div>
                 </div>
@@ -9092,7 +9092,7 @@ const getThisWeekMatchday=()=>{
               <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:9}}>
                 <div style={{fontSize:FS.h}}>{weekLiveModal.event?.e||"💡"}</div>
                 <div>
-                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2}}>Impulso settimana</div>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:_W1380}}>Impulso settimana</div>
                   <div style={{fontSize:FS.caption,color:{opportunità:TH.txGreen,scelta:"#2563eb",tensione:"#dc2626",conseguenza:"#7c3aed",addio:"#b45309",esordio:"#16a34a",primopro:"#0891b2"}[weekLiveModal.cat]||TH.primary,fontWeight:700,textTransform:"capitalize"}}>{({addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",seguito:"Il seguito"})[weekLiveModal.cat]||weekLiveModal.cat}</div>{/* [7.436.0 consolidamento] le categorie nuove hanno un NOME, non la chiave grezza («Primopro») */}
                 </div>
               </div>
@@ -9132,7 +9132,7 @@ const getThisWeekMatchday=()=>{
                   <div style={{background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.12)",borderRadius:RAD.sm,padding:"9px 12px",marginBottom:8,display:"flex",gap:8,alignItems:"flex-start"}}>
                     <div style={{fontSize:FS.bodyLg,flexShrink:0}}>🧑‍🏫</div>
                     <div>
-                      <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:2}}>Mister</div>
+                      <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:2,fontWeight:_W1380}}>Mister</div>
                       <div style={{fontSize:FS.caption,color:TH.muted,fontStyle:"italic"}}>"{weekLiveModal.coachMsg}"</div>
                     </div>
                   </div>
@@ -9183,7 +9183,7 @@ const getThisWeekMatchday=()=>{
         <Modal open dismissable={false} width={400}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
             <div style={{textAlign:"center",marginBottom:10}}>
               {(typeof window!=='undefined'&&window.__CPM_NO_MISTER215)?<div style={{fontSize:FS.display,marginBottom:4}}>{misterDiscorsoModal.isCaptainTalk?"🤝":"🧑‍💼"}</div>:<div data-cpm="discorso215" style={{display:"flex",justifyContent:"center",marginBottom:6}}>{(()=>{try{return <Figurina tipo={misterDiscorsoModal.isCaptainTalk?"giocatore":"mister"} chiave={misterDiscorsoModal.coachName} larg={52}/>;}catch(_e){return null;}})()}</div>}{/* [7.999.135 PO-215] figurina al posto dell'icona */}
-              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:2}}>{misterDiscorsoModal.isCaptainTalk?"Discorso del Capitano":"Discorso Pre-Partita"}</div>
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:2,fontWeight:_W1380}}>{misterDiscorsoModal.isCaptainTalk?"Discorso del Capitano":"Discorso Pre-Partita"}</div>
               <div style={{fontSize:FS.body,fontWeight:900,color:misterDiscorsoModal.isCaptainTalk?TH.txGreen:TH.accentText}}>{misterDiscorsoModal.coachName}</div>
               {misterDiscorsoModal.mw>=8&&<div style={{fontSize:FS.caption,marginTop:4,color:TH.goldText,fontWeight:700}}>🔥 PARTITA EPICA — questo cambia tutto</div>}
             </div>
@@ -9288,7 +9288,7 @@ const getThisWeekMatchday=()=>{
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",borderBottom:"2px solid "+TH.text,paddingBottom:4,marginBottom:8}}>
                     <span style={{fontSize:FS.subhead,fontWeight:FW.black,color:TH.text,letterSpacing:.3}}>{testata}</span>
                     <span className="cpm-num" style={{fontSize:FS.caption,color:TH.muted}}>St. {player.season||1} · Sett. {player.week||1}</span></div>
-                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:3}}>Domani in edicola{pt&&pt.hs!=null?(" · "+(((interviewModal&&interviewModal.club)||player.club)?.a||((interviewModal&&interviewModal.club)||player.club)?.n||"")+" "+pt.hs+"-"+pt.as+" "+(interviewModal.opponent||"")):""}</div>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:3,fontWeight:_W1380}}>Domani in edicola{pt&&pt.hs!=null?(" · "+(((interviewModal&&interviewModal.club)||player.club)?.a||((interviewModal&&interviewModal.club)||player.club)?.n||"")+" "+pt.hs+"-"+pt.as+" "+(interviewModal.opponent||"")):""}</div>
                   <div style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text,lineHeight:1.2,textWrap:"balance",marginBottom:4}}>{pp.titolo}</div>
                   <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.5}}>{pp.sotto}</div>
                   <div style={{fontSize:FS.caption,color:TH.muted,marginTop:6}}>di {interviewModal.paper?.name||"la redazione"}</div>
@@ -9310,7 +9310,7 @@ const getThisWeekMatchday=()=>{
             {!(typeof window!=='undefined'&&window.__CPM_NO_EROEIV23)&&<div data-cpm="eroe-intervista23" style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
               <Figurina tipo="giocatore" chiave={player.name} larg={44}/>
               <div style={{minWidth:0}}>
-                <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5}}>Rispondi tu</div>
+                <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,fontWeight:_W1380}}>Rispondi tu</div>
                 <div style={{fontSize:FS.body,fontWeight:800,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{player.name}</div>
               </div>
             </div>}
@@ -9354,7 +9354,7 @@ const getThisWeekMatchday=()=>{
             <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:10}}>
               <NpcFaceCoach coachName={player.coach?.name||"mister"} size={52}/>
               <div>
-                <div style={{fontSize:FS.caption,color:coachModal.proactive?TH.accentText:TH.muted,textTransform:"uppercase",letterSpacing:1.5}}>{coachModal.dialogue&&coachModal.dialogue.nuovo1014?"👔 Il nuovo mister si presenta":coachModal.proactive?"💬 Il mister ti cerca":"🤝 Colloquio col Mister"}</div>
+                <div style={{fontSize:FS.caption,color:coachModal.proactive?TH.accentText:TH.muted,textTransform:"uppercase",letterSpacing:1.5,fontWeight:_W1380}}>{coachModal.dialogue&&coachModal.dialogue.nuovo1014?"👔 Il nuovo mister si presenta":coachModal.proactive?"💬 Il mister ti cerca":"🤝 Colloquio col Mister"}</div>
                 <div style={{fontSize:FS.body,fontWeight:800,color:TH.accentText}}>{player.coach?.name||"Il Mister"}</div>
               </div>
             </div>
@@ -9397,7 +9397,7 @@ const getThisWeekMatchday=()=>{
         <UfficioColloquio862 tema={ufficio862("verifica",monthlyReviewModal)} club={player.club} coachName={player.coach?.name||"mister"} width={380} style={_g1266()?{}:{textAlign:"center"}}>{/* [giro 862 · PO-976] la verifica «panchina» (forma bassa) o «fiducia» (forma alta) nell'ufficio; la media nella Modal standard (7.993.0) */}
             {_g1266()?(<div style={{marginBottom:SP.md}}><TestaFinestra1266 vis={<NpcFaceCoach coachName={monthlyReviewModal.coachName||player.coach?.name||"mister"} size={44}/>} occhiello={`Verifica trimestrale · settimana ${monthlyReviewModal.week}`} titolo={monthlyReviewModal.coachName||"Il mister"}
               sotto={monthlyReviewModal.perf==="excellent"?"Forma ottima":monthlyReviewModal.perf==="bad"?"Forma bassa":"Forma nella media"} sottoColore={monthlyReviewModal.perf==="excellent"?TH.txGreen:monthlyReviewModal.perf==="bad"?TH.txRed:TH.txAmber}/></div>):(<>{/* [giro 1266] testa comune; rosso: quella di prima, centrata */}
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>
               🧑‍💼 Verifica Trimestrale · S.{monthlyReviewModal.season} W.{monthlyReviewModal.week}
             </div>
             <div style={{fontSize:FS.body,fontWeight:800,color:TH.accentText,marginBottom:4}}>{monthlyReviewModal.coachName}</div>
@@ -9706,7 +9706,7 @@ const getThisWeekMatchday=()=>{
         <Modal open dismissable={false} width={430} style={{border:st?`1.5px solid ${"rgba(245,158,11,0.5)"}`:`1px solid ${TH.cardBorder}`}}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
             <div style={{textAlign:"center",marginBottom:8}}>
               <div style={{fontSize:34,lineHeight:1}}>{st?"🛡️":"✋"}</div>
-              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginTop:6}}>{st?"Attestato di fedeltà":"Mercato"}</div>
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginTop:6,fontWeight:_W1380}}>{st?"Attestato di fedeltà":"Mercato"}</div>
               <div style={{fontSize:FS.bodyLg,fontWeight:900,color:st?TH.accentText:TH.text,marginTop:2}}>{R.head}</div>
             </div>
             <div style={{fontSize:FS.caption,color:TH.text,lineHeight:1.55,marginBottom:9}}>{R.body}</div>
@@ -9732,7 +9732,7 @@ const getThisWeekMatchday=()=>{
         <Modal open dismissable={false} width={420} cpm="richiamo198">
           <div data-cpm="richiamo198-corpo" data-n={richiamo198.n} style={{textAlign:"center",marginBottom:10}}>
             <div style={{fontSize:34,lineHeight:1}}>🎩</div>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginTop:6}}>{richiamo198.n===1?"Primo richiamo · metà stagione":"Ultimo richiamo · fine stagione vicina"}</div>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginTop:6,fontWeight:_W1380}}>{richiamo198.n===1?"Primo richiamo · metà stagione":"Ultimo richiamo · fine stagione vicina"}</div>
             <div style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text,marginTop:2}}>Il presidente ti richiama</div>
           </div>
           <div style={{background:TH.surface2,borderRadius:RAD.sm,padding:"9px 12px",marginBottom:10,borderLeft:"3px solid "+TH.warning}}>
@@ -9751,7 +9751,7 @@ const getThisWeekMatchday=()=>{
         <Modal open dismissable={false} width={420} cpm="svincolato198">
           <div style={{textAlign:"center",marginBottom:10}}>
             <div style={{fontSize:34,lineHeight:1}}>⛔</div>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginTop:6}}>Stagione {svinc198.s} · senza contratto</div>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginTop:6,fontWeight:_W1380}}>Stagione {svinc198.s} · senza contratto</div>
             <div style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text,marginTop:2}}>Sei svincolato</div>
           </div>
           {svinc198.dopo913&&<div data-cpm="svincolato913-dopo" style={{fontSize:FS.body,color:TH.text,lineHeight:1.6,marginBottom:8}}>L'anno fermo è finito: si riparte. Dopo una stagione senza squadra i club offrono meno: <b>stipendio −{Math.round((1-PAUSA913.stip)*100)}%</b> e club di un gradino più in basso, finché non firmi.</div>}
@@ -9798,7 +9798,7 @@ const getThisWeekMatchday=()=>{
 
               {step==="choose"&&(
                 <div>
-                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:8}}>La tua richiesta</div>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:8,fontWeight:_W1380}}>La tua richiesta</div>
                   <div style={{display:"flex",flexDirection:"column",gap:8,marginBottom:12}}>
                     {opts.map((o,i)=>(
                       <button key={i} onClick={()=>{
@@ -9920,7 +9920,7 @@ const getThisWeekMatchday=()=>{
         return(
         <Modal open dismissable={false} width={430}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
             <div style={{textAlign:"center",marginBottom:9}}>
-              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Settimana di apertura · Stagione {player.season||1}</div>
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Settimana di apertura · Stagione {player.season||1}</div>
               <div style={{display:"flex",gap:6,justifyContent:"center",marginBottom:6}}>
                 {Array.from({length:tot}).map((_,i)=>(<span key={i} style={{width:i===stepN-1&&k?22:8,height:8,borderRadius:RAD.xs,background:i<stepN-1||!k?TH.success:i===stepN-1?TH.primary:TH.cardBorder,transition:"all .25s"}}/>))}
               </div>
@@ -10798,7 +10798,7 @@ const getThisWeekMatchday=()=>{
         const _done=drawRevealN>=3;
         return(
         <Card style={{marginBottom:8,padding:"7px 12px",background:_n30("linear-gradient(150deg,#0b1530,#101c40)",TH.card),border:_n30("1px solid #24408c","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30("#93c5fd",semTesto945("#93c5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:4}}>La notte dei sorteggi · {_ecN}</div>
+          <div style={{fontSize:FS.caption,color:_n30("#93c5fd",semTesto945("#93c5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:4,fontWeight:_W1380}}>La notte dei sorteggi · {_ecN}</div>
           <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.75)",TH.muted),marginBottom:8}}>{_done?"Il girone è completo — questo è il tuo cammino europeo.":"Le urne sono pronte: estrai le tue avversarie."}</div>
           {[0,1,2].map(i=>(
             <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",marginBottom:4,borderRadius:RAD.sm,background:_n30("rgba(255,255,255,0.06)",TH.bg),border:_n30("1px solid rgba(255,255,255,0.1)","1px solid "+TH.cardBorder)}}>
@@ -10848,7 +10848,7 @@ const getThisWeekMatchday=()=>{
         };
         return _pop224(
         <Card momento={`${A.e} ${A.lbl}`} momentoInk={_n30("#fff",undefined)} momentoNota={`episodio ${ix+1} di ${_tot}`} style={{marginBottom:8,padding:"9px 12px",background:_n30(`linear-gradient(150deg,${A.c1},${A.c2})`,TH.card),border:_n30(`1px solid ${A.ac}44`,"1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:A.ac,textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>{A.e} {A.lbl} · episodio {ix+1} di {_tot}</div>
+          <div style={{fontSize:FS.caption,color:A.ac,textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{A.e} {A.lbl} · episodio {ix+1} di {_tot}</div>
           <div style={{fontSize:FS.body,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:4}}>{_title}</div>
           <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.82)",TH.muted),lineHeight:1.5,marginBottom:8}}>{_body}</div>
           <div style={{display:"flex",flexDirection:"column",gap:6}}>
@@ -10860,7 +10860,7 @@ const getThisWeekMatchday=()=>{
         const _ch=storyChapter(player);if(!_ch)return null;
         return _pop224(
         <Card momento="La tua storia" momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"7px 12px",background:_n30("linear-gradient(150deg,#1a1026,#241438)",TH.card),border:_n30("1px solid #4c2a7a","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30("#c4b5fd",semTesto945("#c4b5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>La tua storia</div>
+          <div style={{fontSize:FS.caption,color:_n30("#c4b5fd",semTesto945("#c4b5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>La tua storia</div>
           <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
             <span style={{fontSize:FS.title,lineHeight:1}}>{_ch.e}</span>
             <div style={{flex:1,minWidth:0}}>
@@ -10876,7 +10876,7 @@ const getThisWeekMatchday=()=>{
         const cName=player.coach?.name||"Il mister";
         if(pv.st==="offer")return _pop224(
           <Card style={{marginBottom:8,padding:"9px 12px",background:_n30("linear-gradient(150deg,#0d2418,#10301f)",TH.card),border:_n30("1px solid #1d6b45","1px solid "+TH.cardBorder)}}>
-            <div style={{fontSize:FS.caption,color:_n30("#6ee7b7",semTesto945("#6ee7b7")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Il patto col mister</div>
+            <div style={{fontSize:FS.caption,color:_n30("#6ee7b7",semTesto945("#6ee7b7")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Il patto col mister</div>
             <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}}>{cName} ti ferma dopo l'allenamento: «{PACT_OPEN[pv.seed%PACT_OPEN.length]} {pv.kd.ask(pv.target,pv.games)} {pv.rew?pv.rew.tx:PACT_REW[(pv.seed>>>5)%PACT_REW.length]}»</div>
             <div style={{display:"flex",gap:8}}>
               <Btn v="outline" fw onClick={()=>setPlayer(p=>({...p,coachPact:{season:p.season||1,fromWeek:p.week||1,target:pv.target,games:pv.games,kind:pv.kind,status:"active",...(pv.rew&&!no227()?{rew:pv.rew.id}:{})},...ledgerPush(p,{t:"patto",who:"il mister",what:`${pv.target} ${pv.kd.u} in ${pv.games} gare di lega`}),coachTrust:clamp((p.coachTrust||60)+2,0,100),log:[`🤝 Patto col mister: ${pv.target} ${pv.kd.u} nelle prossime ${pv.games} di lega.`,...(p.log||[])].slice(0,60)}))}>🤝 «Ci sto»</Btn>
@@ -10903,7 +10903,7 @@ const getThisWeekMatchday=()=>{
         const _vTx=(_kept?_KEPT[pv.seed%_KEPT.length]:_FAIL[pv.seed%_FAIL.length])+((_kept&&pv.pact.rew&&!no227())?" "+((r=>r==="fiducia"?"E la mia fiducia, adesso, ce l'hai tutta.":r==="rig"?"E come promesso: il rigorista sei tu.":r==="piaz"?"E come promesso: i piazzati li batti tu.":r==="maglia"?"E come promesso: fino a fine stagione quella maglia è tua.":r==="vice"?"E come promesso: la fascia da vice-capitano è tua.":"E come promesso: in questo spogliatoio adesso parli tu.")(haPremio227(player,pv.pact.rew)?"fiducia":pv.pact.rew)):"");/* [giro 227] il verdetto dice il premio dato (se nel frattempo lo hai gia', resta la fiducia) */
         return _pop224(
           <Card style={{marginBottom:8,padding:"9px 12px",background:_n30(_kept?"linear-gradient(150deg,#0d2418,#10301f)":TH.bgAmber,TH.card),border:_n30(_kept?"1px solid #1d6b45":`1px solid ${TH.bdAmber}`,"1px solid "+TH.cardBorder)}}>
-            <div style={{fontSize:FS.caption,color:_n30(_kept?"#6ee7b7":TH.txAmber,_kept?semTesto945("#6ee7b7"):TH.txAmber),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Il patto col mister — verdetto</div>
+            <div style={{fontSize:FS.caption,color:_n30(_kept?"#6ee7b7":TH.txAmber,_kept?semTesto945("#6ee7b7"):TH.txAmber),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Il patto col mister — verdetto</div>
             <div style={{fontSize:FS.caption,color:_n30(_kept?"rgba(255,255,255,0.85)":TH.txAmber,_kept?TH.muted:TH.txAmber),lineHeight:1.5,marginBottom:8}}>{_vTx}</div>
             <Btn v={_kept?"primary":"ghost"} fw onClick={()=>setPlayer(p=>{const _q227={...p,coachTrust:clamp((p.coachTrust||60)+(_kept?8:-5),0,100)};const _a227=_kept?assegnaPremio227(_q227,p.coachPact&&p.coachPact.rew):{campi:{},riga:null};const _r=({...p,coachPact:{...p.coachPact,status:_kept?"kept":"failed"},coachTrust:clamp((p.coachTrust||60)+(_kept?8:-5),0,100),morale:clamp((p.morale||70)+(_kept?5:-3),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"pact",e:_kept?"🤝":"💔",headline:_kept?"Patto mantenuto col mister":"Il patto è sfumato",body:_kept?`${pv.val} ${_u} nelle ${pv.played} gare del patto: parola mantenuta.`:`${pv.val}/${pv.pact.target} ${_u}: il patto col mister non è stato onorato.`,color:_n30(_kept?TH.txGreen:"#b45309",_kept?TH.txGreen:semTesto945("#b45309"))}]),log:[_kept?`🤝 PATTO MANTENUTO (${pv.val}/${pv.pact.target} ${_u}) — la fiducia del mister vola.`:`💔 Patto mancato (${pv.val}/${pv.pact.target} ${_u}): il mister incassa.`,...(p.log||[])].slice(0,60)});return _a227.riga?{..._r,..._a227.campi,log:[_a227.riga,...(_r.log||[])].slice(0,60),diary:capDiary([...(_r.diary||[]),{season:p.season||1,week:p.week||1,type:"pact",e:"🎁",headline:"La parola del mister",body:_a227.riga,color:TH.txGreen}])}:_r;})}>{_kept?"Una stretta di mano →":"Incassa e riparti →"}</Btn>
           </Card>);
@@ -10928,7 +10928,7 @@ const getThisWeekMatchday=()=>{
         const sv=sackView(player);if(!sv)return null;
         if(sv.st==="sack")return _pop224(
           <Card style={{marginBottom:8,padding:"7px 12px",background:_n30("linear-gradient(150deg,#2a0e0e,#3a1414)",TH.card),border:_n30("1px solid #7a2a2a","1px solid "+TH.cardBorder)}}>
-            <div style={{fontSize:FS.caption,color:_n30("#fca5a5",semTesto945("#fca5a5")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Esonero</div>
+            <div style={{fontSize:FS.caption,color:_n30("#fca5a5",semTesto945("#fca5a5")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Esonero</div>
             <div style={{fontSize:FS.body,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:4}}>Il club ha esonerato il mister</div>
             <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.82)",TH.muted),lineHeight:1.5,marginBottom:8}}>{sv.losses} sconfitte nelle ultime 7 e il {sv.pos}° posto hanno presentato il conto: via {player.coach?.name||"il mister"}, arriva <strong>{sv.newName}</strong> ({sv.newStyle}{sv.newDesc?<> · {sv.newDesc.toLowerCase()}</>:null}). Lo spogliatoio è scosso — e per il nuovo tecnico sei un nome sulla lavagna, non una certezza: <strong>4 partite per convincerlo</strong>.</div>
             <Btn v="outline" fw onClick={()=>{const _on1014=_g1014();setPlayer(p=>({...p,coach:{name:sv.newName,style:sv.newStyle,trustMod:0},...esonero1014(p,{name:sv.newName,style:sv.newStyle,trustMod:sv.newTrustMod})/* [giro 1014] il mister cacciato resta nello storico */,coachTrust:48,teamChemistry:clamp((p.teamChemistry||60)-8,0,100),coachSackSeason:p.season||1,newCoachExam:{season:p.season||1,fromWeek:p.week||1,games:4},...(p.coachPact&&p.coachPact.status==="active"?{coachPact:{...p.coachPact,status:"void"}}:{}),...ledgerPush(p,{t:"esonero",who:"il club",what:`esonerato il mister al ${sv.pos}° posto — con ${sv.newName} riparti da zero`}),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"⚡",headline:"Esonero: arriva "+sv.newName,body:"Il nuovo mister ti mette sotto esame: 4 partite per riconquistare il posto.",color:_n30("#dc2626",semTesto945("#dc2626"))}]),log:[`⚡ ESONERO — ${sv.newName} è il nuovo mister: sei sotto esame per 4 gare.`,...(p.log||[])].slice(0,60)}));
@@ -10937,7 +10937,7 @@ const getThisWeekMatchday=()=>{
         const _es372=esame372(sv,player),_pass=_es372.ok;
         return(
           <Card data-esame372={_es372.k} style={{marginBottom:8,padding:"9px 12px",background:_n30(_pass?"linear-gradient(150deg,#0d2418,#10301f)":TH.bgAmber,TH.card),border:_n30(_pass?"1px solid #1d6b45":`1px solid ${TH.bdAmber}`,"1px solid "+TH.cardBorder)}}>
-            <div style={{fontSize:FS.caption,color:_n30(_pass?"#6ee7b7":TH.txAmber,_pass?semTesto945("#6ee7b7"):TH.txAmber),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>L'esame del nuovo mister</div>
+            <div style={{fontSize:FS.caption,color:_n30(_pass?"#6ee7b7":TH.txAmber,_pass?semTesto945("#6ee7b7"):TH.txAmber),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>L'esame del nuovo mister</div>
             <div style={{fontSize:FS.caption,color:_n30(_pass?"rgba(255,255,255,0.85)":TH.txAmber,_pass?TH.muted:TH.txAmber),lineHeight:1.5,marginBottom:8}}>{_es372.txt}</div>
             <Btn v={_pass?"primary":"ghost"} fw onClick={()=>setPlayer(p=>({...p,newCoachExam:null,coachTrust:clamp((p.coachTrust||60)+_es372.dT,0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:_es372.e,headline:_es372.h,body:_es372.b,color:_n30(_pass?TH.txGreen:"#b45309",_pass?TH.txGreen:semTesto945("#b45309"))}]),log:[_es372.lg,...(p.log||[])].slice(0,60)}))}>{_es372.bt}</Btn>
           </Card>);
@@ -10951,7 +10951,7 @@ const getThisWeekMatchday=()=>{
         if(seen&&seen.k===pj.k&&seen.cid===(player.club?.id||player.club?.n))return null;
         return _pop224B(
         <Card momento="Il progetto del club" momentoInk={_n30(pj.tone==="bad"||pj.tone==="good"?"#fff":TH.text,undefined)}/* [G10] l'inchiostro segue il FONDO: col tono neutro questa card non e' scura ma `TH.card`, e il bianco dichiarato a mano dava bianco su bianco (misurato dalla griglia: 1,00:1) */ /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30(pj.tone==="bad"?"linear-gradient(150deg,#2a1a0e,#33210f)":pj.tone==="good"?"linear-gradient(150deg,#1a1610,#2a2113)":TH.card,TH.card),border:_n30(pj.tone==="bad"?"1px solid #7a4a2a":pj.tone==="good"?"1px solid #8a6d1a":`1px solid ${TH.cardBorder}`,"1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30(pj.tone==="bad"?"#fdba74":pj.tone==="good"?"#fcd34d":TH.muted,pj.tone==="bad"?semTesto945("#fdba74"):pj.tone==="good"?semTesto945("#fcd34d"):TH.muted),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Il progetto del club</div>
+          <div style={{fontSize:FS.caption,color:_n30(pj.tone==="bad"?"#fdba74":pj.tone==="good"?"#fcd34d":TH.muted,pj.tone==="bad"?semTesto945("#fdba74"):pj.tone==="good"?semTesto945("#fcd34d"):TH.muted),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Il progetto del club</div>
           <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
             <span style={{fontSize:FS.title,lineHeight:1}}>{pj.e}</span>
             <div style={{flex:1,minWidth:0}}>
@@ -10968,7 +10968,7 @@ const getThisWeekMatchday=()=>{
         const ss=stanceShift(player);if(!ss)return null;const _up=(ss.fx&&ss.fx.morale||0)>=0;
         return _pop224B(
         <Card momento="Sponsor" momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30(_up?"linear-gradient(150deg,#0d2418,#12301e)":"linear-gradient(150deg,#2a1010,#331414)",TH.card),border:_n30(_up?"1px solid #1d6b45":"1px solid #7a2a2a","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30(_up?"#6ee7b7":"#fca5a5",_up?semTesto945("#6ee7b7"):semTesto945("#fca5a5")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>{ss.e} Cambio di clima · {ss.label}</div>
+          <div style={{fontSize:FS.caption,color:_n30(_up?"#6ee7b7":"#fca5a5",_up?semTesto945("#6ee7b7"):semTesto945("#fca5a5")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{ss.e} Cambio di clima · {ss.label}</div>
           <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.86)",TH.muted),lineHeight:1.5,marginBottom:8}}>{ss.t}</div>
           <Btn v={_up?"primary":"ghost"} fw onClick={()=>setPlayer(p=>{const _ds=deriveStances(p)||{cid:p.club&&(p.club.id||p.club.n)};const fx=ss.fx||{};return{...p,stanceSeen:_ds,morale:clamp((p.morale||70)+(fx.morale||0),0,100),popularity:clamp((p.popularity||30)+(fx.popularity||0),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:ss.e,headline:`${ss.label}: cambio di clima`,body:ss.t,color:_n30(_up?TH.txGreen:"#dc2626",_up?TH.txGreen:semTesto945("#dc2626"))}]),log:[`${ss.e} ${ss.label}: ${ss.t}`,...(p.log||[])].slice(0,60)};})}>{_up?"Me lo tengo stretto →":"Rispondo sul campo →"}</Btn>
         </Card>);})()}
@@ -10981,7 +10981,7 @@ const getThisWeekMatchday=()=>{
         const lv=lifeView(player);if(!lv)return null;
         return _pop224B(
         <Card momento="❤️ Vita privata" momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30("linear-gradient(150deg,#26101c,#331426)",TH.card),border:_n30("1px solid #7a2a55","1px solid "+TH.cardBorder)}}>
-          {!dup068On()&&<div style={{fontSize:FS.caption,color:_n30("#f9a8d4",semTesto945("#f9a8d4")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>{lv.e} Vita privata</div>}{/* [7.999.173 PO-066 giro 68] il titolo della fisarmonica lo dice gia' */}
+          {!dup068On()&&<div style={{fontSize:FS.caption,color:_n30("#f9a8d4",semTesto945("#f9a8d4")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{lv.e} Vita privata</div>}{/* [7.999.173 PO-066 giro 68] il titolo della fisarmonica lo dice gia' */}
           <div style={{fontSize:FS.small,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{lv.t}</div>
           <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.78)",TH.muted),lineHeight:1.5,marginBottom:8}}>{lv.d}</div>
           {lv.st==="incontro"&&<Btn v="outline" fw onClick={()=>setPlayer(p=>({...p,life:{stage:"coppia",name:lv.name,since:{s:p.season||1,w:p.week||1}},morale:clamp((p.morale||70)+4,0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"❤️",headline:"L'incontro con "+lv.name,body:"La serata finita a parlare di tutto tranne che di calcio.",color:_n30("#db2777",semTesto945("#db2777"))}]),log:[`❤️ Hai conosciuto ${lv.name}: c'è qualcosa di nuovo nell'aria.`,...(p.log||[])].slice(0,60)}))}>Usciamo di nuovo →</Btn>}
@@ -11207,7 +11207,7 @@ const getThisWeekMatchday=()=>{
         </Card>);})()}
       {tab==="dashboard"&&agentStyleView(player)&&_pop224(
         <Card momento="Il tuo procuratore: boutique o global?" /* [G10 · 7.964] fisarmonica: questa card e' su fondo chiaro, quindi l'inchiostro resta quello della pagina */ style={{marginBottom:8,padding:"9px 12px"}}>
-          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Il tuo procuratore — questione di filosofia</div>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Il tuo procuratore — questione di filosofia</div>
           {/* [PO-066] chi parla ha la sua figurina, come le altre card del procuratore (riga nome come nella card dell iniziativa) */}
           {!(typeof window!=='undefined'&&window.__CPM_NO_HOME066)&&(()=>{const _nm66=(player.agent&&player.agent.name)||agentNameFor(player);return(
           <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:8}}>
@@ -11226,7 +11226,7 @@ const getThisWeekMatchday=()=>{
         const ov=onceView(player);if(!ov)return null;
         return _pop224B(
         <Card momento="Non mi era mai successo" momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica */ style={{marginBottom:8,padding:"7px 12px",background:_n30("linear-gradient(150deg,#1c1408,#2a1f0c)",TH.card),border:_n30("1px solid #8a6d1a","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30("#fcd34d",semTesto945("#fcd34d")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Non mi era mai successo</div>
+          <div style={{fontSize:FS.caption,color:_n30("#fcd34d",semTesto945("#fcd34d")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Non mi era mai successo</div>
           <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
             <span style={{fontSize:FS.title,lineHeight:1}}>{ov.e}</span>
             <div style={{flex:1,minWidth:0}}>
@@ -11247,7 +11247,7 @@ const getThisWeekMatchday=()=>{
         const wt=worldTouch(player);if(!wt)return null;
         return _pop224(
         <Card momento="Il mondo fuori" momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"13px 15px",background:_n30("linear-gradient(150deg,#0b1a22,#0f2430)",TH.card),border:_n30("1px solid #2a5a6b","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30("#7dd3fc",semTesto945("#7dd3fc")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Il mondo fuori</div>
+          <div style={{fontSize:FS.caption,color:_n30("#7dd3fc",semTesto945("#7dd3fc")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Il mondo fuori</div>
           <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
             <span style={{fontSize:FS.title,lineHeight:1}}>{wt.e}</span>
             <div style={{flex:1,minWidth:0}}>
@@ -11265,7 +11265,7 @@ const getThisWeekMatchday=()=>{
         const bene=ld.e==="🤝";
         return _pop224(
         <Card style={{marginBottom:8,padding:"13px 15px",background:_n30(bene?"linear-gradient(150deg,#0d2418,#10301f)":TH.bgAmber,TH.card),border:_n30(bene?"1px solid #1d6b45":`1px solid ${TH.bdAmber}`,"1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30(bene?"#6ee7b7":TH.txAmber,bene?semTesto945("#6ee7b7"):TH.txAmber),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Il conto delle parole</div>
+          <div style={{fontSize:FS.caption,color:_n30(bene?"#6ee7b7":TH.txAmber,bene?semTesto945("#6ee7b7"):TH.txAmber),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Il conto delle parole</div>
           <div style={{fontSize:FS.small,fontWeight:900,color:_n30(bene?"#fff":TH.txAmber,bene?TH.text:TH.txAmber),marginBottom:3}}>{ld.t}</div>
           <div style={{fontSize:FS.caption,color:_n30(bene?"rgba(255,255,255,0.78)":TH.txAmber,bene?TH.muted:TH.txAmber),lineHeight:1.55,marginBottom:8}}>{ld.d}</div>
           <Btn v={bene?"primary":"ghost"} fw onClick={()=>setPlayer(p=>{
@@ -11397,7 +11397,7 @@ const getThisWeekMatchday=()=>{
         const _pledge=doOpeningPledge;/* [7.16.0] logica CONDIVISA col wizard d'apertura */
         return(
         <Card style={{marginBottom:8,padding:"7px 12px"}}>
-          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Apertura Stagione {_sn} · {_cl?.n||""}</div>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>Apertura Stagione {_sn} · {_cl?.n||""}</div>
           {_moves.length>0&&(<div style={{marginBottom:9}}>
             <div style={{fontSize:FS.caption,fontWeight:800,color:TH.text,marginBottom:4}}>📰 Il mercato della tua squadra</div>
             {_moves.map(mm=>(<div key={mm.i} style={{display:"flex",alignItems:"center",gap:6,fontSize:FS.caption,padding:"3px 0",borderBottom:`1px dashed ${TH.cardBorder}`}}>
@@ -11450,7 +11450,7 @@ const getThisWeekMatchday=()=>{
         return(
         <Card momento="Duello capocannoniere" momentoNota={(typeof window!=='undefined'&&window.__CPM_NO_G1037)?null:(_delta===0?"pari":_delta>0?"a -"+_delta:"a +"+(-_delta))} /* [7.971] fisarmonica (rilievo PO: «ci vorrebbe un po' di organizzazione, accordion») */ style={{marginBottom:8,padding:"9px 12px"}}>
           <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,flex:1}}>{dup068On()?null:"Duello capocannoniere"}</div>{/* [7.999.173 PO-066 giro 68] resta solo il segnale SORPASSO */}
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,flex:1,fontWeight:_W1380}}>{dup068On()?null:"Duello capocannoniere"}</div>{/* [7.999.173 PO-066 giro 68] resta solo il segnale SORPASSO */}
             {_sorp&&<div style={{fontSize:FS.caption,background:"#16a34a",color:"#fff",borderRadius:RAD.sm,padding:"2px 8px",fontWeight:800}}>🔥 SORPASSO</div>}
           </div>
           {_rows.map((r,i)=>(
@@ -11633,7 +11633,7 @@ const getThisWeekMatchday=()=>{
         return(
           <Card style={{marginBottom:8,padding:"9px 12px",border:_n30(`1px solid ${TH.bdBlue}`,"1px solid "+TH.cardBorder),background:_n30(TH.bgBlue,TH.card)}}>
             <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}>
-              <div style={{fontSize:FS.caption,color:TH.txBlue,textTransform:"uppercase",letterSpacing:1.5,flex:1}}>Coppa delle Nazioni · S.{_ncq.season}</div>
+              <div style={{fontSize:FS.caption,color:TH.txBlue,textTransform:"uppercase",letterSpacing:1.5,flex:1,fontWeight:_W1380}}>Coppa delle Nazioni · S.{_ncq.season}</div>
               <div style={{fontSize:FS.caption,background:_ncqInAttesa(_ncq,player)?TH.muted:"#1d4ed8",color:"#fff",borderRadius:RAD.sm,padding:"2px 8px",fontWeight:700}}>{_ncqInAttesa(_ncq,player)?"IN ATTESA":"PRIORITÀ"}</div>
             </div>
             <div style={{fontSize:FS.small,color:TH.text,fontWeight:700,marginBottom:2}}>vs {_ncOpp} — Partita {_ncIdx+1}/3{_ncqInAttesa(_ncq,player)?" · si gioca in estate, dopo la W.38":""}</div>
@@ -11665,7 +11665,7 @@ const getThisWeekMatchday=()=>{
         return(
           <Card style={{marginBottom:8,padding:"9px 12px",border:_n30(`1px solid ${emCol}`,"1px solid "+TH.cardBorder),background:_n30(`${emCol}10`,TH.card)}}>
             <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}>
-              <div style={{fontSize:FS.caption,color:emCol,textTransform:"uppercase",letterSpacing:1.5,flex:1}}>{em.type==="Mondiale"?"🌍 Coppa del Mondo":"🏆 Europeo"} · S.{em.season} · {phaseLabel}</div>
+              <div style={{fontSize:FS.caption,color:emCol,textTransform:"uppercase",letterSpacing:1.5,flex:1,fontWeight:_W1380}}>{em.type==="Mondiale"?"🌍 Coppa del Mondo":"🏆 Europeo"} · S.{em.season} · {phaseLabel}</div>
               <div style={{fontSize:FS.caption,background:_att105?TH.muted:emCol,color:"#fff",borderRadius:RAD.sm,padding:"2px 8px",fontWeight:700}}>{_att105?"IN ATTESA":"PRIORITÀ"}</div>
             </div>
             {_att105?<div style={{fontSize:FS.small,color:TH.text,fontWeight:700,marginBottom:2}}>{(_g723()&&em.phase==="qualificazioni"&&!em.qualDone)?`Qualificazione ${(em.qualMatchIdx||0)+1}/${(em.qualOpponents||[]).length} vs ${oppName||"?"} · sosta della settimana ${(em.qualWeeks||[])[em.qualMatchIdx||0]||"?"}`:_g723()?`${em.qualDone||em.phase!=="qualificazioni"?`Qualificati ✓ · ${em.qualPts||0} pt`:"Qualificazioni chiuse"} · la fase finale si gioca in estate, dopo la W.38`:`${em.qualQualified?`Qualificati ✓ · ${em.qualPts||0} pt`:"Qualificazioni chiuse"} · il girone inizia alla settimana 24`}</div>
@@ -11681,7 +11681,7 @@ const getThisWeekMatchday=()=>{
       {/* Season objectives progress */}
       {tab==="dashboard"&&(player.seasonObjectives||[]).length>0&&(
         <Card momento="Obiettivi della stagione" /* [7.971] fisarmonica (rilievo PO: «ci vorrebbe un po' di organizzazione, accordion») */ style={{marginBottom:8,padding:"7px 12px"}}>
-          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Obiettivi Stagione {season}</div>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>Obiettivi Stagione {season}</div>
           {_g337()&&(player.proStatus||"u18")==="pro"&&(()=>{const am=ambizione337(player,(player.standings||[]).length);/* [giro 337 · PO-606] la stessa ambizione della scheda Club e del presidente */
             return(<div data-cpm="home-ambizione337" data-amb337={am.usato} data-t337={am.t} style={{fontSize:FS.caption,color:TH.text,marginBottom:8}}>Ambizione del club: <b>{am.e} {am.nome}</b></div>);})()}
           {(player.seasonObjectives||[]).map((obj,i)=>{
@@ -11735,7 +11735,7 @@ const getThisWeekMatchday=()=>{
               <div style={{display:"flex",alignItems:"flex-start",gap:6,marginBottom:5}}>
                 <span style={{fontSize:FS.small,flexShrink:0}}>⬆️</span>
                 <div style={{flex:1}}>
-                  <span style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginRight:6}}>Promosse in {ls.upperLg}</span>
+                  <span style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginRight:6,fontWeight:_W1380}}>Promosse in {ls.upperLg}</span>
                   <span style={{fontSize:FS.caption,color:TH.winFg,fontWeight:FW.semibold}}>{ls.promoted.join(" · ")}</span>
                 </div>
               </div>
@@ -11744,7 +11744,7 @@ const getThisWeekMatchday=()=>{
               <div style={{display:"flex",alignItems:"flex-start",gap:6}}>
                 <span style={{fontSize:FS.small,flexShrink:0}}>⬇️</span>
                 <div style={{flex:1}}>
-                  <span style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginRight:6}}>Retrocesse in {ls.lowerLg}</span>
+                  <span style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginRight:6,fontWeight:_W1380}}>Retrocesse in {ls.lowerLg}</span>
                   <span style={{fontSize:FS.caption,color:TH.lossFg,fontWeight:FW.semibold}}>{ls.relegated.join(" · ")}</span>
                 </div>
               </div>
@@ -11759,7 +11759,7 @@ const getThisWeekMatchday=()=>{
         if(!_news.length)return null;
         return(
           <Card momento="Notizie della settimana" /* [7.971] fisarmonica (rilievo PO: «ci vorrebbe un po' di organizzazione, accordion») */ style={{marginBottom:8,padding:"7px 12px"}}>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Notizie della Settimana</div>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>Notizie della Settimana</div>
             {_news.map((n,i)=>(
               <div key={i} style={{display:"flex",alignItems:"flex-start",gap:8,padding:"5px 0",borderBottom:i<_news.length-1?`1px solid ${TH.cardBorder}`:"none"}}>
                 <span style={{fontSize:FS.body,flexShrink:0,marginTop:1}}>{n.e}</span>
@@ -11776,7 +11776,7 @@ const getThisWeekMatchday=()=>{
         if(!_mn.length)return null;
         return(
           <Card momento="Voci di mercato" /* [7.971] fisarmonica (rilievo PO: accordion) */ style={{marginBottom:8,padding:"7px 12px"}}>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Voci di Mercato — W.{player.week||1}</div>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>Voci di Mercato — W.{player.week||1}</div>
             {_mn.map((n,ni)=>(
               <div key={ni} style={{display:"flex",alignItems:"flex-start",gap:8,padding:"5px 0",borderTop:ni>0?"1px solid "+TH.cardBorder:"none"}}>
                 <span style={{width:3,alignSelf:"stretch",borderRadius:RAD.pill,background:n.col,flexShrink:0}}/>
@@ -11896,7 +11896,7 @@ const getThisWeekMatchday=()=>{
         });
         return(
           <Card momento="Classifica" /* [7.971] fisarmonica (rilievo PO: «ci vorrebbe un po' di organizzazione, accordion») */ style={{marginBottom:8,padding:"7px 12px"}}>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>Classifica · W.{player.week||1}/38</div>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>Classifica · W.{player.week||1}/38</div>
             {_rows.map(r=>{
               if(r.gap)return<div key={r.k} style={{fontSize:FS.caption,color:TH.faint,padding:"1px 0 1px 20px",letterSpacing:1}}>· · ·</div>;
               const t=r.t;
@@ -11926,7 +11926,7 @@ const getThisWeekMatchday=()=>{
                   <span style={{fontSize:FS.body,flexShrink:0,marginTop:1}}>{n.e}</span><span style={{fontSize:FS.caption,color:TH.text,lineHeight:"1.4"}}>{n.txt}</span></div>))}</div>}
               {_lg.length>0&&<div data-cpm="notizie-298-tue" style={{marginTop:_nw.length?10:0}}><div style={_cap}>Le tue ultime</div>
                 {_lg.map((e,i)=><div key={i} data-n298="t" style={{fontSize:FS.caption,color:TH.text,padding:"3px 0",borderBottom:i<_lg.length-1?"1px solid "+TH.cardBorder:"none"}}>{e}</div>)}</div>}
-            </Card>);})():((player.log||[]).length>0&&<Card momento="Ultime notizie" /* [7.971] fisarmonica su rilievo PO: «anche qui ci vorrebbe un po' di organizzazione, accordion» */ style={{padding:"9px 12px"}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>Ultime notizie</div>{(player.log||[]).slice(0,5).map((e,i)=><div key={i} style={{fontSize:FS.caption,color:TH.text,padding:"3px 0",borderBottom:i<4?"1px solid "+TH.cardBorder:"none"}}>{e}</div>)}</Card>)}
+            </Card>);})():((player.log||[]).length>0&&<Card momento="Ultime notizie" /* [7.971] fisarmonica su rilievo PO: «anche qui ci vorrebbe un po' di organizzazione, accordion» */ style={{padding:"9px 12px"}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>Ultime notizie</div>{(player.log||[]).slice(0,5).map((e,i)=><div key={i} style={{fontSize:FS.caption,color:TH.text,padding:"3px 0",borderBottom:i<4?"1px solid "+TH.cardBorder:"none"}}>{e}</div>)}</Card>)}
           {/* [7.96.0 collaudo PO «la scelta chiaro/scuro deve essere fatta SOLO nelle Impostazioni»] toggle tema
               RIMOSSO da qui (ora solo nel menu ⚙️ Impostazioni). La card resta solo su desktop per le scorciatoie. */}
           {/* [7.992.0 PO «togli le scorciatoie»] card «Scorciatoie tastiera» rimossa dalla Home: i tasti restano attivi, sparisce solo il promemoria */}
@@ -12046,7 +12046,7 @@ const getThisWeekMatchday=()=>{
                 const getAbbr=id=>{const c=CLUBS.find(c=>c.id===id||c.n===id);return c?.a||String(id||"?").slice(0,3).toUpperCase();};
                 return(
                   <div style={{marginTop:8,paddingTop:8,borderTop:"1px solid "+TH.cardBorder}}>
-                    <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>Risultati completi del tabellone</div>
+                    <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>Risultati completi del tabellone</div>
                     {playedRounds.map((r,ri)=>(
                       <div key={r.k} style={{marginBottom:ri<playedRounds.length-1?10:0}}>
                         <div style={{fontSize:FS.caption,color:TH.txAmber,fontWeight:700,textTransform:"uppercase",letterSpacing:1,marginBottom:4}}>{r.l}</div>
@@ -12101,7 +12101,7 @@ const getThisWeekMatchday=()=>{
                 {/* Group stage table */}
                 {gr.length>0&&(
                   <div style={{marginBottom:koR.length>0?12:0}}>
-                    <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>CLASSIFICA GIRONE · {gr.length}/6 gare</div>
+                    <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>CLASSIFICA GIRONE · {gr.length}/6 gare</div>
                     {/* Table header */}
                     <div style={{display:"grid",gridTemplateColumns:"16px 1fr 22px 22px 22px 22px 22px 22px 28px",gap:2,padding:"3px 4px",borderBottom:"1px solid "+TH.cardBorder,marginBottom:2}}>
                       {["","Squadra","G","V","N","P","GF","GS","Pt"].map((h,i)=><div key={i} style={{fontSize:FS.caption,color:TH.faint,textAlign:i>1?"center":"left",fontWeight:700,letterSpacing:.5}}>{h}</div>)}
@@ -12120,7 +12120,7 @@ const getThisWeekMatchday=()=>{
                     })}
                     {/* Results list */}
                     <div style={{marginTop:8}}>
-                      <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:4}}>Risultati</div>
+                      <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>Risultati</div>
                       {gr.map((r,i)=>(
                         <div key={i} style={{display:"flex",gap:6,alignItems:"center",padding:"3px 0",borderTop:"1px solid "+TH.cardBorder,fontSize:FS.caption}}>
                           <span style={{fontSize:FS.caption,background:r.won?TH.bgGreen:r.drew?TH.bgAmber:TH.bgRed,color:r.won?TH.txGreen:r.drew?"#854d0e":"#dc2626",borderRadius:3,padding:"1px 4px",fontWeight:700,minWidth:14,textAlign:"center"}}>{r.won?"V":r.drew?"N":"P"}</span>
@@ -12135,7 +12135,7 @@ const getThisWeekMatchday=()=>{
                 {/* KO bracket */}
                 {koR.length>0&&(
                   <div style={{borderTop:gr.length>0?"1px solid "+TH.cardBorder:"none",paddingTop:gr.length>0?10:0}}>
-                    <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>FASE AD ELIMINAZIONE DIRETTA</div>
+                    <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>FASE AD ELIMINAZIONE DIRETTA</div>
                     {[{k:"r16",l:"Ottavi"},{k:"quarti",l:"Quarti"},{k:"sf",l:"Semifinale"},{k:"final",l:"Finale"}].map(phase=>{// [6.45.0 RC] mancava il turno Quarti → un quarto giocato non veniva mai mostrato nel tabellone
                       const r=koR.find(r=>r.phase===phase.k);
                       if(!r)return null;
@@ -12400,7 +12400,7 @@ const getThisWeekMatchday=()=>{
         return(
           <Card momento="Albo d'oro — storico campioni" style={{marginTop:8,padding:"9px 12px"}}>
             <div data-cpm="albo340" data-lega={lg}>
-              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Albo d'oro — {lg}</div><BottoneLeggende382 style={{marginBottom:8}}/>{/* [giro 1138 · PO-382] */}
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>Albo d'oro — {lg}</div><BottoneLeggende382 style={{marginBottom:8}}/>{/* [giro 1138 · PO-382] */}
               {top.length>0&&<div data-cpm="albo340-etichette" style={{display:"flex",gap:6,marginBottom:8,flexWrap:"wrap"}}>
                 {top.map(([club,n],i)=>(
                   <div key={club} style={{display:"flex",alignItems:"center",gap:4,padding:"3px 9px",borderRadius:RAD.pill,background:i===0?TH.bgAmber:TH.surface2,border:"1px solid "+(i===0?TH.bdAmber:TH.divider),fontSize:FS.caption}}>
@@ -12475,7 +12475,7 @@ const getThisWeekMatchday=()=>{
         const _riga={fontSize:FS.caption,fontWeight:FW.semibold,color:TH.goldText};
         const riepilogo=(nTitoli>0||nCoppe>0||nEuro>0||bestE)?(
           <div data-cpm="albo122-riepilogo" style={{marginBottom:8,padding:"7px 12px",borderRadius:RAD.sm,background:nTitoli>0?TH.bgAmber:TH.surface2,border:"1px solid "+(nTitoli>0?TH.bdAmber:TH.divider),display:"flex",flexDirection:"column",gap:3}}>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2}}>I tuoi titoli</div>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:_W1380}}>I tuoi titoli</div>
             {nTitoli>0&&<div style={{..._riga,fontWeight:FW.black}}>🏆 {nTitoli} {nTitoli===1?"campionato vinto":"campionati vinti"}{gruppiTitoli.length===1?" · "+gruppiTitoli[0].club+(gruppiTitoli[0].lg?", "+gruppiTitoli[0].lg:""):""}</div>}
             {nTitoli>0&&gruppiTitoli.length>1&&gruppiTitoli.slice(0,4).map((g,i)=><div key={i} style={_riga}>{g.club}{g.lg?" · "+g.lg:""} <span className="cpm-num" style={{color:TH.muted}}>×{g.n}</span></div>)}
             {nTitoli>0&&gruppiTitoli.length>4&&<div style={{..._riga,color:TH.muted}}>+{gruppiTitoli.length-4} altri</div>}
@@ -12503,7 +12503,7 @@ const getThisWeekMatchday=()=>{
           </Fisarmonica>);
         return(
           <Card momento="Albo d'oro — storico campioni" /* [7.971] fisarmonica su rilievo PO: «anche qui ci vorrebbe un po' di organizzazione, accordion» */ style={{marginTop:8,padding:"9px 12px"}}>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Albo d'Oro — Storico Campioni</div>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>Albo d'Oro — Storico Campioni</div>
             {/* Dominator summary */}
             {!_old&&riepilogo}
             {_old&&topClubs.length>0&&(
@@ -12528,7 +12528,7 @@ const getThisWeekMatchday=()=>{
               const entries=rows.filter(e=>e.league===lg);
               return(
                 <div key={lg} style={{marginBottom:_old&&leagues.length>1?14:0}}>
-                  {_old&&leagues.length>1&&<div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6,borderBottom:"1px solid "+TH.cardBorder,paddingBottom:4}}>{lg}</div>}
+                  {_old&&leagues.length>1&&<div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6,borderBottom:"1px solid "+TH.cardBorder,paddingBottom:4,fontWeight:_W1380}}>{lg}</div>}
                   {avvolgi(lg,_li,<div>{/* [7.184.0 collaudo PO «evita lo scroll»] via il box interno maxHeight:260+overflowY — l'albo scorre con la pagina */}
                     {entries.map((e,i)=>{
                       const isChamp=isPlayerChamp(e);
@@ -12580,7 +12580,7 @@ const getThisWeekMatchday=()=>{
         const toNext=nextTarget?nextTarget.goals-totalG:0;
         return(
           <Card momento="Marcatori storici" /* [7.971] fisarmonica su rilievo PO: «anche qui ci vorrebbe un po' di organizzazione, accordion» */ style={{marginTop:8}}>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Marcatori Storici — {lg}</div>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>Marcatori Storici — {lg}</div>
             {_conMe&&<div style={{display:"flex",gap:8,alignItems:"center",marginBottom:8,background:TH.bgAmber,borderRadius:RAD.sm,padding:"8px 12px",border:"1px solid #f59e0b"}}>
               <div style={{fontSize:FS.title,fontWeight:900,color:TH.txAmber,minWidth:32}}>#{myIdx+1}</div>
               <div style={{flex:1}}>
@@ -12758,7 +12758,7 @@ const getThisWeekMatchday=()=>{
                   {(()=>{try{const _k=(typeof stadiumConfigFor==="function")?stadiumConfigFor(club).kind:null;const _l=(typeof stadiumKindLabel==="function")?stadiumKindLabel(_k):null;return _l?<div data-cpm="tipo-stadio" style={{fontSize:FS.caption,color:TH.muted}}>{_l}</div>:null;}catch(_e){return null;}})()}{/* [giro 64 PO-071] tipologia dell'impianto, solo dove ha un'architettura propria */}</div>
                 <div style={{textAlign:"right"}}>
                   <div className="cpm-num" style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.brandText}}>{capStr}</div>
-                  <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1}}>Capienza</div>
+                  <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>Capienza</div>
                 </div>
               </div>
               <div style={{display:"flex",gap:6,marginTop:8}}>
@@ -13120,7 +13120,7 @@ const getThisWeekMatchday=()=>{
           {(()=>{/* [giro 1135 · PO-422] La Primavera saluta: foto di gruppo (figurine dei compagni) + messaggi. Solo lettura. */
             const _s=player.primaveraSaluta1135;if(!_s||(typeof window!=='undefined'&&window.__CPM_NO_G1135))return null;
             return(<Card data-cpm="primavera-saluta-1135" style={{padding:"12px 14px"}}>
-              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>La Primavera ti saluta</div>
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>La Primavera ti saluta</div>
               <div style={{fontSize:FS.small,color:TH.muted,marginBottom:10}}>{_s.club} · stagione {_s.season}</div>
               <div style={{display:"flex",justifyContent:"center",alignItems:"flex-end",gap:0,marginBottom:6,paddingLeft:8}}>
                 {[..._s.mates.slice(0,3),player.name,..._s.mates.slice(3,5)].filter(Boolean).slice(0,6).map((n,i)=>(<div key={n+i} style={{marginLeft:-8,position:"relative",zIndex:n===player.name?3:2-(i%2)}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={n} larg={n===player.name?54:46}/>;}catch(_e){return null;}})()}</div>))}
@@ -13219,7 +13219,7 @@ const getThisWeekMatchday=()=>{
               <div style={{display:"flex",alignItems:"center",gap:8}}>
                 <div style={{fontSize:FS.h}}>🤝</div>
                 <div style={{flex:1}}>
-                  <div style={{fontSize:FS.caption,color:"rgba(167,243,208,0.7)",textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>IL CAPITANO</div>
+                  <div style={{fontSize:FS.caption,color:"rgba(167,243,208,0.7)",textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>IL CAPITANO</div>
                   <div style={{fontSize:FS.body,fontWeight:800,color:"#d1fae5"}}>{player.name}</div>
                   <div style={{fontSize:FS.caption,color:"rgba(167,243,208,0.5)"}}>Capitano dal S.{player.captainSince||player.season}</div>
                 </div>
@@ -13231,7 +13231,7 @@ const getThisWeekMatchday=()=>{
           {(()=>{const _v=[premio238(player,"vice")&&["🎖️","Vice-capitano","vice"],premio238(player,"voce")&&["🗣️","La tua voce conta nello spogliatoio","voce"],premio238(player,"rig")&&["🎯","Rigorista della squadra","rig"],premio238(player,"piaz")&&["🎯","Batti le punizioni vicino all'area","piaz"]].filter(Boolean);
             if(!_v.length)return null;return(
             <Card data-cpm="premi238" style={{padding:"11px 14px"}}>
-              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:4}}>La parola del mister · {player.club?.n||""}</div>
+              <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:4,fontWeight:_W1380}}>La parola del mister · {player.club?.n||""}</div>
               {_v.map(x=>(<div key={x[2]} data-cpm={"premio238-"+x[2]} style={{display:"flex",alignItems:"center",gap:8,padding:"3px 0"}}><span style={{fontSize:FS.h}}>{x[0]}</span><span style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>{x[1]}</span></div>))}
             </Card>);})()}
           {/* [giro 235 · PO-457] i cinque gruppi del Profilo (GruppoProfilo235 in src/11); dentro, le sezioni coi nomi di NOMI235 */}
@@ -13336,10 +13336,10 @@ const getThisWeekMatchday=()=>{
               {leagueTitles===0&&cupTitles===0&&euroTitles===0&&natTitles===0&&<span style={{fontSize:FS.caption,color:TH.faint,fontStyle:"italic"}}>Nessun trofeo ancora</span>}
             </div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
-              {recs.topSeasonGoals>0&&<div style={{background:TH.bgAmber,borderRadius:RAD.sm,padding:"6px 10px"}}><div style={{fontSize:FS.caption,color:TH.txAmber,textTransform:"uppercase",letterSpacing:1}}>Record gol/stag.</div><div style={{fontSize:FS.bodyLg,fontWeight:900,color:TH.txAmber}}>{recs.topSeasonGoals}</div></div>}
-              {recs.topSeasonAssists>0&&<div style={{background:TH.bgBlue,borderRadius:RAD.sm,padding:"6px 10px"}}><div style={{fontSize:FS.caption,color:TH.txBlue,textTransform:"uppercase",letterSpacing:1}}>Record assist/stag.</div><div style={{fontSize:FS.bodyLg,fontWeight:900,color:TH.txBlue}}>{recs.topSeasonAssists}</div></div>}
-              {(()=>{/* [giro bug-ovunque] «Miglior livello» leggeva solo records.topOvr (aggiornato a fine stagione): 72 sotto un OVR attuale di 74, mentre «OVR massimo raggiunto» diceva 74. Ora il massimo comprende il livello di oggi; rosso __CPM_NO_GBUG1 */const _top=(typeof window!=="undefined"&&window.__CPM_NO_GBUG1)?recs.topOvr:Math.max(recs.topOvr||0,player.ovr||0);return _top>60&&<div style={{background:TH.bgGreen,borderRadius:RAD.sm,padding:"6px 10px"}}><div style={{fontSize:FS.caption,color:TH.txGreen,textTransform:"uppercase",letterSpacing:1}}>Miglior livello</div><div style={{fontSize:FS.bodyLg,fontWeight:900,color:TH.txGreen}}>{_top}</div></div>;})()}
-              {bestPos>0&&<div style={{background:bestPos===1?"rgba(245,158,11,0.14)":TH.surface2,borderRadius:RAD.sm,padding:"6px 10px"}}><div style={{fontSize:FS.caption,color:bestPos===1?TH.txAmber:TH.muted,textTransform:"uppercase",letterSpacing:1}}>Miglior piazz. in lega</div>{/* [7.184.0 collaudo PO «miglior piazzamento di cosa?»] */}<div style={{fontSize:FS.bodyLg,fontWeight:900,color:bestPos===1?"#92400e":TH.text}}>{bestPos}°{bestPos===1?" 👑":""}</div></div>}
+              {recs.topSeasonGoals>0&&<div style={{background:TH.bgAmber,borderRadius:RAD.sm,padding:"6px 10px"}}><div style={{fontSize:FS.caption,color:TH.txAmber,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>Record gol/stag.</div><div style={{fontSize:FS.bodyLg,fontWeight:900,color:TH.txAmber}}>{recs.topSeasonGoals}</div></div>}
+              {recs.topSeasonAssists>0&&<div style={{background:TH.bgBlue,borderRadius:RAD.sm,padding:"6px 10px"}}><div style={{fontSize:FS.caption,color:TH.txBlue,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>Record assist/stag.</div><div style={{fontSize:FS.bodyLg,fontWeight:900,color:TH.txBlue}}>{recs.topSeasonAssists}</div></div>}
+              {(()=>{/* [giro bug-ovunque] «Miglior livello» leggeva solo records.topOvr (aggiornato a fine stagione): 72 sotto un OVR attuale di 74, mentre «OVR massimo raggiunto» diceva 74. Ora il massimo comprende il livello di oggi; rosso __CPM_NO_GBUG1 */const _top=(typeof window!=="undefined"&&window.__CPM_NO_GBUG1)?recs.topOvr:Math.max(recs.topOvr||0,player.ovr||0);return _top>60&&<div style={{background:TH.bgGreen,borderRadius:RAD.sm,padding:"6px 10px"}}><div style={{fontSize:FS.caption,color:TH.txGreen,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>Miglior livello</div><div style={{fontSize:FS.bodyLg,fontWeight:900,color:TH.txGreen}}>{_top}</div></div>;})()}
+              {bestPos>0&&<div style={{background:bestPos===1?"rgba(245,158,11,0.14)":TH.surface2,borderRadius:RAD.sm,padding:"6px 10px"}}><div style={{fontSize:FS.caption,color:bestPos===1?TH.txAmber:TH.muted,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>Miglior piazz. in lega</div>{/* [7.184.0 collaudo PO «miglior piazzamento di cosa?»] */}<div style={{fontSize:FS.bodyLg,fontWeight:900,color:bestPos===1?"#92400e":TH.text}}>{bestPos}°{bestPos===1?" 👑":""}</div></div>}
             </div>
             {top3Streak>=2&&<div style={{marginTop:8,fontSize:FS.caption,color:TH.muted,borderTop:"1px solid "+TH.cardBorder,paddingTop:6}}>⚡ {top3Streak} stagioni consecutive nei top 3</div>}
           </Card></Fisarmonica>
@@ -13362,7 +13362,7 @@ const getThisWeekMatchday=()=>{
                 {/* [7.999.49 parte A] tolta l'intestazione «Bacheca Trofei · N trofei»: la ripeteva il titolo della fisarmonica */}
                 {_groups.map((g,gi)=>(
                   <div key={g.key} style={{marginBottom:gi<_groups.length-1?10:0}}>
-                    <div style={{fontSize:FS.caption,color:"rgba(253,230,138,0.55)",textTransform:"uppercase",letterSpacing:1.2,marginBottom:5}}>{g.e} {g.label} · {g.items.length}</div>
+                    <div style={{fontSize:FS.caption,color:"rgba(253,230,138,0.55)",textTransform:"uppercase",letterSpacing:1.2,marginBottom:5,fontWeight:_W1380}}>{g.e} {g.label} · {g.items.length}</div>
                     <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
                       {g.items.map((t,i)=>(
                         <div key={i} style={{background:"rgba(253,230,138,0.08)",border:"1px solid rgba(253,230,138,0.18)",borderRadius:RAD.xs,padding:"5px 8px"}}>
@@ -13585,7 +13585,7 @@ const getThisWeekMatchday=()=>{
               <Fisarmonica id="profilo-milestone" titolo="Milestone"><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none"}}>
                 {mileCats.map(cat=>(
                   <div key={cat.cat} style={{marginBottom:8}}>
-                    <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:6}}>{cat.cat}</div>
+                    <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:6,fontWeight:_W1380}}>{cat.cat}</div>
                     <div style={{display:"flex",flexWrap:"wrap",gap:6}}>
                       {cat.items.map(b=>(
                         <div key={b.l} style={{display:"flex",alignItems:"center",gap:4,padding:"4px 10px",borderRadius:RAD.xl,fontSize:FS.caption,fontWeight:600,background:b.done?"#16a34a22":"rgba(0,0,0,0.04)",border:`1px solid ${b.done?"#16a34a66":TH.cardBorder}`,color:b.done?TH.txGreen:TH.faint,transition:"all .2s"}}>
@@ -13613,7 +13613,7 @@ const getThisWeekMatchday=()=>{
                   if(!unlocked.length)return null;
                   return(
                     <div key={cat} style={{marginBottom:8}}>
-                      <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:4}}>{cat}</div>
+                      <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>{cat}</div>
                       <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
                         {unlocked.map(a=>(
                           <div key={a.id} title={a.desc} style={{display:"flex",alignItems:"center",gap:4,padding:"4px 10px",borderRadius:RAD.xl,fontSize:FS.caption,fontWeight:600,background:"#7c3aed22",border:"1px solid #7c3aed66",color:TH.accentText}}>
@@ -13889,7 +13889,7 @@ const getThisWeekMatchday=()=>{
                   const maxV=Math.max(20,...rHist.map(h=>h.goals),...pHist.map(h=>h.goals||0));
                   return(
                     <div style={{marginBottom:8}}>
-                      <div style={{fontSize:FS.caption,color:"rgba(165,180,252,0.45)",marginBottom:5,textTransform:"uppercase",letterSpacing:1}}>Gol per stagione — ultime {rHist.length}</div>
+                      <div style={{fontSize:FS.caption,color:"rgba(165,180,252,0.45)",marginBottom:5,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>Gol per stagione — ultime {rHist.length}</div>
                       <div style={{display:"flex",gap:3,alignItems:"flex-end",height:38}}>
                         {rHist.map((hs,i)=>{
                           const ph=pHist[pHist.length-rHist.length+i];
@@ -14067,7 +14067,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{display:"flex",alignItems:"center",gap:8}}>
                   <TeamBadge team={player.dreamClub} size={36}/>
                   <div style={{flex:1}}>
-                    {achieved&&<div style={{fontSize:FS.caption,color:"#fde68a",textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>🏆 Sogno realizzato!</div>}{/* [7.999.49 parte A] «Club dei sogni» lo dice gia' il titolo */}
+                    {achieved&&<div style={{fontSize:FS.caption,color:"#fde68a",textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>🏆 Sogno realizzato!</div>}{/* [7.999.49 parte A] «Club dei sogni» lo dice gia' il titolo */}
                     <div style={{fontSize:FS.body,fontWeight:900,color:achieved?"#fef3c7":"#e2e8f0"}}>{player.dreamClub.n}</div>
                     <div style={{fontSize:FS.caption,color:achieved?"#fde68a80":"rgba(255,255,255,0.35)"}}>{achieved?"Ci hai giocato. Non lo dimenticherai mai.":"Non hai ancora ricevuto un'offerta. Il tuo sogno ti aspetta."}</div>
                   </div>
@@ -14397,20 +14397,20 @@ const getThisWeekMatchday=()=>{
               const _trag=[{k:"pres1",e:"🎽",t:"Prima presenza",ok:_tp>=1},{k:"gol1",e:"⚽",t:"Primo gol",ok:_tg>=1},{k:"ass1",e:"🎯",t:"Primo assist",ok:_ta>=1},{k:"pres10",e:"📅",t:"10 presenze",ok:_tp>=10,sub:Math.min(_tp,10)+"/10"},{k:"gol5",e:"🔥",t:"5 gol in Primavera",ok:_tg>=5,sub:Math.min(_tg,5)+"/5"}];
               return(<div data-cpm="ufficio-primavera-1134" style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
                 <Card style={{padding:"12px 14px"}}>
-                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>Classifica Primavera</div>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>Classifica Primavera</div>
                   {_me?<div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:10}}>
                     <div style={{fontSize:FS.title,fontWeight:FW.bold,color:TH.text}}>{_ix+1}° <span style={{fontSize:FS.small,color:TH.muted,fontWeight:FW.medium}}>su {_st.length}</span></div>
                     <div className="cpm-num" style={{fontSize:FS.small,color:TH.muted}}>{_me.pts} pt · {_me.wins}V {_me.draws}N {_me.losses}P · gol {_me.gf}-{_me.ga}</div>
                   </div>:<div style={{fontSize:FS.small,color:TH.muted}}>La classifica parte con la prima giornata.</div>}
                 </Card>
                 <Card style={{padding:"12px 14px"}}>
-                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>I tuoi primi traguardi</div>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>I tuoi primi traguardi</div>
                   {_trag.map((x,i)=><div key={x.k} style={{display:"flex",alignItems:"center",gap:10,padding:"6px 0",borderTop:i>0?"1px solid "+TH.cardBorder:"none",opacity:x.ok?1:0.62}}>
                     <span style={{fontSize:FS.bodyLg}}>{x.e}</span><span style={{flex:1,fontSize:FS.small,color:TH.text,fontWeight:x.ok?FW.bold:FW.medium}}>{x.t}</span>
                     <span className="cpm-num" style={{fontSize:FS.caption,color:x.ok?TH.txGreen:TH.muted}}>{x.ok?"✓ fatto":(x.sub||"da fare")}</span></div>)}
                 </Card>
                 {_tm.length>0&&<Card style={{padding:"12px 14px"}}>
-                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>I tuoi compagni</div>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>I tuoi compagni</div>
                   {_tm.map((t,i)=><div key={t.name} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,padding:"6px 0",borderTop:i>0?"1px solid "+TH.cardBorder:"none"}}>
                     <span style={{fontSize:FS.small,color:TH.text,fontWeight:FW.bold}}>{t.name}</span><span style={{fontSize:FS.caption,color:TH.muted}}>{((TEAMMATE_ARCHETYPES.find(a=>a.id===t.archetype)||{}).name)||"Compagno"}{t.bond!=null?" · legame "+t.bond+"%":""}</span></div>)}
                 </Card>}
@@ -14539,13 +14539,13 @@ const getThisWeekMatchday=()=>{
                       <button onClick={function(){setPlayer(function(p){return{...p,hasAgent:false,agentTask:null,agentRenewalBonus:0}/* [7.178.0 RC-12] la rescissione azzera il bonus rinnovo accumulato: sopravviveva e si applicava SENZA agente (exploit ingaggia→accumula→rescindi) */;});notify("✂️ Rapporto chiuso: stop alla commissione sullo stipendio (e ai bonus contrattuali).",TH.warning);}} className="cpm-t40" style={{marginTop:4,background:"transparent",border:"1px solid "+TH.cardBorder,borderRadius:RAD.xs,color:TH.muted,fontSize:FS.caption,padding:_tocco292()?"13px 12px":"3px 8px",cursor:"pointer",fontFamily:"inherit"}}>✂️ Licenzia il procuratore</button>{/* [5.98.0 EC-10] l'agente non era licenziabile: costo perpetuo */}
                     </div>
                     <div style={{background:txOpen?TH.winBg:TH.surface2,border:"1px solid "+(txOpen?TH.winBd:TH.divider),borderRadius:RAD.sm,padding:"6px 10px",textAlign:"center",flexShrink:0}}>
-                      <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1}}>Mercato</div>
+                      <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>Mercato</div>
                       <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:txOpen?TH.winFg:TH.muted}}>{txOpen?"🟢 Aperto":"🔴 Chiuso"}</div>
                       {!txOpen&&<div style={{fontSize:FS.caption,color:TH.muted}}>{week<19?"riapre alla sett. 19":"riapre a inizio stagione"}</div>}{/* [7.999.49 parte A] quando riapre */}
                     </div>
                   </div>
                   <div style={{background:TH.surface2,border:"1px solid "+TH.divider,borderRadius:RAD.sm,padding:"8px 10px"}}>
-                    <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:1,textTransform:"uppercase",letterSpacing:1}}>Valore di mercato</div>
+                    <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:1,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>Valore di mercato</div>
                     <div className="cpm-num" style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.brandText}}>{_eur49(valRaw*1e6)}</div>
                   </div>
                 </Card></Fisarmonica>
@@ -14845,21 +14845,21 @@ const getThisWeekMatchday=()=>{
                     <Fisarmonica id="s24-stato-prestito" titolo="Stato Prestito" aperta={true}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"9px 12px",border:"1px solid #c4b5fd",background:TH.bgPurple}}>
                       <div style={{display:"flex",gap:8,marginBottom:8}}>
                         <div style={{flex:1,background:TH.surface3,borderRadius:RAD.sm,padding:"7px 9px"}}>
-                          <div style={{fontSize:FS.caption,color:TH.txPurple,textTransform:"uppercase",letterSpacing:1}}>TIPO</div>
+                          <div style={{fontSize:FS.caption,color:TH.txPurple,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>TIPO</div>
                           <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txPurple}}>{lType==="prestito con opzione"?"Con opzione":lType==="prestito con obbligo"?"Con obbligo":"Semplice"}</div>
                         </div>
                         <div style={{flex:1,background:TH.surface3,borderRadius:RAD.sm,padding:"7px 9px"}}>
-                          <div style={{fontSize:FS.caption,color:TH.txPurple,textTransform:"uppercase",letterSpacing:1}}>CLUB MADRE</div>
+                          <div style={{fontSize:FS.caption,color:TH.txPurple,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>CLUB MADRE</div>
                           <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txPurple}}>{ln.parentClub?.n||"–"}</div>
                         </div>
                       </div>
                       <div style={{display:"flex",gap:8}}>
                         <div style={{flex:1,background:TH.surface3,borderRadius:RAD.sm,padding:"7px 9px"}}>
-                          <div style={{fontSize:FS.caption,color:TH.txPurple,textTransform:"uppercase",letterSpacing:1}}>SCADENZA</div>
+                          <div style={{fontSize:FS.caption,color:TH.txPurple,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>SCADENZA</div>
                           <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txPurple}}>S.{ln.untilSeason||"?"}{turnsLeft===0?" (questa stagione)":turnsLeft>0?` (${turnsLeft} stagion${turnsLeft===1?"e":"i"})`:""}</div>
                         </div>
                         {ln.buyClause?<div style={{flex:1,background:TH.surface3,borderRadius:RAD.sm,padding:"7px 9px"}}>
-                          <div style={{fontSize:FS.caption,color:TH.txPurple,textTransform:"uppercase",letterSpacing:1}}>CLAUSOLA</div>
+                          <div style={{fontSize:FS.caption,color:TH.txPurple,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>CLAUSOLA</div>
                           <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txPurple}}>€{(ln.buyClause/1e6).toFixed(1)}M</div>
                         </div>:null}
                       </div>
@@ -14931,7 +14931,7 @@ const getThisWeekMatchday=()=>{
               <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:9}}>
                 <div style={{fontSize:52,lineHeight:1,filter:`drop-shadow(0 0 12px ${natCol}88)`}}>{natFlag}</div>
                 <div>
-                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:2}}>Nazionale</div>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:2,fontWeight:_W1380}}>Nazionale</div>
                   <div style={{fontSize:FS.title,fontWeight:900,color:TH.text,lineHeight:1.1}}>{natName}</div>
                   <div style={{fontSize:FS.caption,color:legCol944(natCol,TH.card),fontWeight:700,marginTop:3}}>Prestigio mondiale: {nd.p}/100</div>
                   {(()=>{const ct=(typeof ctDiNazione==="function")?ctDiNazione(player.nation,player.season):null;if(!ct)return null;const s0=ct.ciclo*4+1;
@@ -15049,7 +15049,7 @@ const getThisWeekMatchday=()=>{
                   )}
                   {_sched.length>0&&(
                     <div>
-                      {_next&&<div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:5}}>Prossimi tornei</div>}
+                      {_next&&<div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:5,fontWeight:_W1380}}>Prossimi tornei</div>}
                       {_sched.map((it,i)=>(
                         <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 0",borderTop:i>0?"1px solid "+TH.cardBorder:"none"}}>
                           <span style={{fontSize:FS.bodyLg}}>{it.ic}</span>
@@ -15095,7 +15095,7 @@ const getThisWeekMatchday=()=>{
                 {(q.opponents||[]).length>0&&(()=>{
                   const _gN=q.isFinal?Math.max(0,(q.opponents||[]).length-1):(q.opponents||[]).length;const _gt=natGroupTable(natName,(q.opponents||[]).slice(0,_gN),(q.matches||[]).slice(0,_gN),"nations|"+(q.season||1));/* [giro 1254] la finale non e' una giornata del girone */
                   return(<div style={{marginBottom:8,borderTop:"1px solid "+TH.cardBorder,paddingTop:8}}>
-                    <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:4}}>Classifica girone · Trofeo con 7+ punti</div>
+                    <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>Classifica girone · Trofeo con 7+ punti</div>
                     {_gt.map((row,i)=>(
                       <div key={i} style={{display:"flex",alignItems:"center",gap:6,padding:"3px 5px",borderRadius:RAD.xs,marginBottom:1,background:row.isPlayer?"#1d4ed818":i<2?"#16a34a0d":"transparent"}}>
                         <span style={{fontSize:FS.caption,fontWeight:700,color:i<2?TH.txGreen:TH.faint,minWidth:12,textAlign:"right"}}>{i+1}</span>
@@ -15157,7 +15157,7 @@ const getThisWeekMatchday=()=>{
                 {/* Qualificazioni */}
                 {em.phase==="qualificazioni"&&(em.qualOpponents||[]).length>0&&(
                   <div style={{marginBottom:8}}>
-                    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4}}>Qualificazioni</div>
+                    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>Qualificazioni</div>
                     {(em.qualOpponents||[]).map((opp,i)=>{const played=i<(em.qualMatchIdx||0);const isNext=i===(em.qualMatchIdx||0)&&!em.qualDone;return(<div key={i} style={{display:"flex",alignItems:"center",gap:6,padding:"3px 0",borderTop:i>0?"1px solid "+TH.cardBorder:"none"}}>{played?<><span style={{fontSize:FS.caption,color:TH.txGreen,width:12}}>●</span><span style={{flex:1,fontSize:FS.caption,color:TH.text}}>vs {opp}</span><span style={{fontSize:FS.caption,color:TH.txGreen,fontWeight:700}}>Giocata</span></>:isNext?<><span style={{fontSize:FS.caption,color:TH.goldText,width:12}}>▶</span><span style={{flex:1,fontSize:FS.caption,color:TH.text,fontWeight:700}}>vs {opp}</span><span style={{fontSize:FS.caption,background:TH.bgAmber,color:TH.txAmber,padding:"1px 6px",borderRadius:RAD.xs,fontWeight:700}}>prossima</span></>:<><span style={{fontSize:FS.caption,color:TH.muted,width:12}}>○</span><span style={{flex:1,fontSize:FS.caption,color:TH.muted}}>vs {opp}</span><span style={{fontSize:FS.caption,background:TH.surface2,color:TH.muted,padding:"1px 6px",borderRadius:RAD.xs}}>da giocare</span></>/* [7.121.0 rifiniture] chip «da giocare» → TH.surface2 (come il gemello del girone 26547): era #f1f5f9 fisso + TH.muted = illeggibile in dark */}</div>);})}
                     <div style={{marginTop:6,fontSize:FS.caption,color:"#0891b2"}}>Punti qualif.: <strong>{em.qualPts||0}/6</strong>{em.qualDone?(em.qualQualified?" — ✅ Qualificati!":" — ❌ Non qualificati"):" — in corso"}</div>
                   </div>
@@ -15165,7 +15165,7 @@ const getThisWeekMatchday=()=>{
                 {/* Gironi */}
                 {em.phase==="group"&&(em.groupOpponents||[]).length>0&&(
                   <div style={{marginBottom:8}}>
-                    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4}}>Girone</div>
+                    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>Girone</div>
                     {/* [6.46.0 RC] COLLAUDO PO «ho già giocato con Germania e Spagna!»: prima iterava groupMatches (le GIOCATE) controllando un campo m.played MAI settato → tutte «da giocare». Ora itera groupOpponents e deriva lo stato da groupMatchIdx + groupMatches[i]. */}
                     {(em.groupOpponents||[]).map((opp,i)=>{
                       const gm=(em.groupMatches||[])[i];
@@ -15185,7 +15185,7 @@ const getThisWeekMatchday=()=>{
                     {(em.groupOpponents||[]).length>0&&(()=>{
                       const _gt=natGroupTable(natName,em.groupOpponents,em.groupMatches,(em.type||"Euro")+"|"+(em.season||1));
                       return(<div style={{marginTop:8,borderTop:"1px solid "+TH.cardBorder,paddingTop:8}}>
-                        <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:4}}>Classifica girone · Si passa con 4+ punti</div>
+                        <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>Classifica girone · Si passa con 4+ punti</div>
                         {_gt.map((row,i)=>(
                           <div key={i} style={{display:"flex",alignItems:"center",gap:6,padding:"3px 5px",borderRadius:RAD.xs,marginBottom:1,background:row.isPlayer?natCol+"18":i<2?"#16a34a0d":"transparent"}}>
                             <span style={{fontSize:FS.caption,fontWeight:700,color:i<2?TH.txGreen:TH.faint,minWidth:12,textAlign:"right"}}>{i+1}</span>
@@ -15202,7 +15202,7 @@ const getThisWeekMatchday=()=>{
                 {/* Fase KO */}
                 {(em.koResults||[]).length>0&&(
                   <div style={{marginBottom:8}}>
-                    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4}}>Fase KO</div>
+                    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>Fase KO</div>
                     {(em.koResults||[]).map((r,i)=>(
                       <div key={i} style={{display:"flex",alignItems:"center",gap:6,padding:"3px 0",borderTop:i>0?"1px solid "+TH.cardBorder:"none"}}>
                         {_bar(r.won,false)}
@@ -15323,7 +15323,7 @@ const getThisWeekMatchday=()=>{
                 </div>
                 {(cup.results||[]).length>0&&(
                   <div style={{marginBottom:8}}>
-                    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4}}>Le tue partite</div>
+                    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>Le tue partite</div>
                     {cup.results.map((r,i)=>(
                       <div key={i} style={{display:"flex",alignItems:"center",gap:6,padding:"4px 0",borderTop:i>0?"1px solid "+TH.cardBorder:"none"}}>
                         {_bar(r.won)}
@@ -15352,7 +15352,7 @@ const getThisWeekMatchday=()=>{
                       quando={_nx1297&&_nx1297.week?`sett. ${_nx1297.week}`:"sett. 9"}/>;}
                   return(
                     <div>
-                      <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4}}>Tabellone completo</div>
+                      <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>Tabellone completo</div>
                       {rounds.map((r,ri)=>(
                         <div key={r.k} style={{marginBottom:ri<rounds.length-1?8:0}}>
                           <div style={{fontSize:FS.caption,color:TH.txAmber,fontWeight:700,marginBottom:3}}>{r.l}</div>
@@ -15600,7 +15600,7 @@ const getThisWeekMatchday=()=>{
                       </select>
                       <span aria-hidden="true" style={{position:"absolute",right:SP.md,pointerEvents:"none",color:TH.muted,fontSize:FS.bodyLg,transform:"rotate(90deg)"}}>›</span>
                     </label>
-                    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4}}>Marcatori dell'edizione in corso</div>
+                    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>Marcatori dell'edizione in corso</div>
                     {inCorso.length>0?inCorso.slice(0,5).map((x,i)=>(
                       <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"3px 4px",borderTop:i>0?"1px solid "+TH.cardBorder:"none"}}>
                         <span className="cpm-num" style={{width:16,fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textAlign:"center"}}>{i+1}</span>
@@ -15608,7 +15608,7 @@ const getThisWeekMatchday=()=>{
                         <span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.text}}>{x.goals}</span>
                       </div>)):
                       <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:2}}>{giocata?"Torneo non ancora iniziato.":"Questa coppa non la stai giocando: il gioco ne simula solo il vincitore, non i marcatori."}</div>}
-                    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,margin:"10px 0 4px"}}>Edizioni passate</div>
+                    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,margin:"10px 0 4px",fontWeight:_W1380}}>Edizioni passate</div>
                     {!edizioni.length&&(_g1260()?<Stato1260 compatto tipo="attesa" icona="📜" titolo="Nessuna edizione registrata" testo="Lo storico di questa coppa si scrive quando finisce." quando="a fine stagione"/>:<div style={{fontSize:FS.caption,color:TH.muted}}>Nessuna edizione registrata ancora: lo storico si scrive a fine stagione.</div>)}
                     {edizioni.map((e,i)=>(
                       <div key={e.s} data-cpm="coppe340-edizione" style={{display:"flex",alignItems:"flex-start",gap:8,padding:"5px 4px",borderTop:i>0?"1px solid "+TH.divider:"none"}}>
