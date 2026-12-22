@@ -1102,6 +1102,7 @@
     "salta-163": "node salta-163.mjs",
     "scena-pausa": "node scena-pausa.mjs",
     "pausa-1242": "node pausa-1242.mjs && CPM_ROSSO=1 node pausa-1242.mjs",
+    "riepilogo-1243": "node riepilogo-1243.mjs && CPM_ROSSO=1 node riepilogo-1243.mjs",
     "ferma-salto": "node ferma-salto.mjs",
     "salto-1013": "node salto-1013.mjs",
     "salto-660": "node salto-660.mjs",

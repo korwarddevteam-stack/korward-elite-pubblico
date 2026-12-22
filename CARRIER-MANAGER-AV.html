@@ -72872,6 +72872,108 @@ function rigaObiettivo298(player,st){
   return{testo,ob,usato,primo:mi===0,target:t};
 }
 function _g1232s(){return !(typeof window!=="undefined"&&window.__CPM_NO_G1232);}
+/* [giro 1243 · PO-1470, Antonio 22/12 17:25 «Quando si ferma definitivamente il vai al prossimo momento, non si capisce bene cosa e'
+   successo ... un recap un po' piu' significativo, non l'elenco degli eventi, ma una sintesi degli eventi piu' significativi e
+   strutturati con criterio»] IL RIEPILOGO DELLA CORSA. fotoCorsa1243 fotografa la carriera quando la corsa parte; riepilogoCorsa1243
+   la confronta con quella di quando si ferma: la squadra (risultati, posto, distacco dalla rivale piu' vicina), tu (gol, assist,
+   voto, e forma/fiducia/valore SOLO se cambiati davvero), da ricordare (al massimo tre fatti, in ordine d'importanza). Dati veri,
+   nessun sorteggio. Rosso __CPM_NO_G1243 = il riepilogo di prima. */
+function _g1243(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1243);}catch(_e){return true;}}
+function _ord1243(st){try{return ordinaClassifica259(st||[],(a,b)=>(b.pts-a.pts)||((b.gd||0)-(a.gd||0))||((b.gf||0)-(a.gf||0)));}catch(_e){return (st||[]).slice().sort((a,b)=>(b.pts||0)-(a.pts||0));}}
+function fotoCorsa1243(p){try{const st=p.standings||[],me=(p.club&&p.club.id)||null,so=_ord1243(st),pts={};so.forEach(x=>{if(x&&x.id)pts[x.id]=x.pts||0;});
+  return {s:p.season||1,w:p.week||1,club:me,pos:me?so.findIndex(x=>x.id===me):-1,pts,caps:p.nationalCaps||0,ng:p.nationalGoals||0,
+    form:p.form||0,trust:p.coachTrust||0,ovr:p.ovr||0,troph:(p.trophies||[]).length,inj:!!p.injured};}catch(_e){return null;}}
+function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boolean);const R={squadra:null,tu:null,fatti:[]};
+  const lega=mh.filter(m=>!m.cup&&!m.euro&&!m.friendly);
+  const v=mh.filter(m=>m.won).length,n=mh.filter(m=>m.drew).length,pe=mh.length-v-n;
+  /* la squadra: solo se si e' giocato e la classifica e' la stessa (niente cambio di club o di stagione a meta') */
+  const st=p.standings||[],me=(p.club&&p.club.id)||null,so=_ord1243(st),i=me?so.findIndex(x=>x.id===me):-1;
+  if(mh.length){R.squadra={v,n,pe,partite:mh.length,lega:lega.length,punti:lega.filter(m=>m.won).length*3+lega.filter(m=>m.drew).length};
+    if(i>=0&&me===f.club&&(p.season||1)===f.s&&so.length>1){const io=so[i],ri=i===0?so[1]:so[i-1];
+      const gap=(io.pts||0)-(ri.pts||0),gap0=(f.pts[me]||0)-(f.pts[ri.id]||0);
+      const _vale=Object.keys(f.pts).some(k=>f.pts[k]>0);/* a classifica tutta a zero (prima giornata) il posto di partenza e' l'ordine alfabetico: non e' un posto */R.squadra.pos=i+1;R.squadra.pos0=(_vale&&f.pos>=0)?f.pos+1:null;R.squadra.rivale={n:ri.n||ri.name||"la rivale",gap,dGap:_vale?gap-gap0:0,sopra:i>0};}}
+  /* tu: gol, assist, voto; forma, fiducia e valore solo se cambiati davvero */
+  const g=mh.reduce((s,m)=>s+(m.goals||0),0),a=mh.reduce((s,m)=>s+(m.assists||0),0),rt=mh.map(m=>m.rating).filter(x=>typeof x==='number'&&x>0);
+  const tu={g,a,voto:rt.length?Math.round(rt.reduce((s,x)=>s+x,0)/rt.length*10)/10:null,cambi:[]};
+  const dF=(p.form||0)-f.form,dT=(p.coachTrust||0)-f.trust,dO=(p.ovr||0)-f.ovr;
+  if(Math.abs(dO)>=1)tu.cambi.push({k:"Valore",d:dO});if(Math.abs(dT)>=5)tu.cambi.push({k:"Fiducia del mister",d:dT});if(Math.abs(dF)>=8)tu.cambi.push({k:"Forma",d:dF});
+  if(mh.length||tu.cambi.length)R.tu=tu;
+  /* da ricordare: al massimo tre, in ordine d'importanza */
+  const F=[];const tr=(p.trophies||[]).slice(f.troph);
+  tr.forEach(t=>F.push({p:100,e:"🏆",t:"Hai vinto "+String((t&&typeof t==='object'?(t.league||t.name||t.title):t)||"un trofeo")+(t&&t.club&&!t.isNational?(" con "+t.club):"")}));
+  if(!f.inj&&p.injured)F.push({p:90,e:"🩹",t:"Ti sei fatto male"+(p.injuryType?(": "+String(p.injuryType).toLowerCase()):"")+(p.injuryWeeks?(" · fuori "+p.injuryWeeks+" settiman"+(p.injuryWeeks===1?"a":"e")):"")});
+  const dc=(p.nationalCaps||0)-f.caps,dg=(p.nationalGoals||0)-f.ng;
+  if(dc>0)F.push({p:80,e:"🏳️",t:(dc===1?"1 partita":dc+" partite")+" con la Nazionale"+(dg>0?(" · "+dg+" gol"):"")});
+  if(R.squadra&&R.squadra.pos&&R.squadra.pos0&&R.squadra.pos===1&&R.squadra.pos0>1)F.push({p:75,e:"🔝",t:"La tua squadra e' salita in testa alla classifica"});
+  else if(R.squadra&&R.squadra.pos&&R.squadra.pos0&&R.squadra.pos0===1&&R.squadra.pos>1)F.push({p:75,e:"📉",t:"La tua squadra ha perso il primo posto"});
+  let best=null;mh.forEach(m=>{const k=(m.goals||0)*2+(m.assists||0);if(k>=4&&(!best||k>best.k))best={k,m};});
+  if(best){const m=best.m,gg=m.goals||0;F.push({p:60,e:"⚽",t:(gg>=3?"Tripletta":gg===2?"Doppietta":(gg+(gg===1?" gol":" gol")))+(m.assists?(" e "+m.assists+" assist"):"")+" contro "+(m.opponent||"l'avversario")});}
+  let large=null;mh.forEach(m=>{if(m.won&&m.homeScore!=null&&m.awayScore!=null){const d=Math.abs(m.homeScore-m.awayScore);if(d>=3&&(!large||d>large.d))large={d,m};}});
+  if(large&&!(best&&best.m===large.m))F.push({p:40,e:"💥",t:"Vittoria larga contro "+(large.m.opponent||"l'avversario")+" ("+large.m.homeScore+"–"+large.m.awayScore+")"});
+  let serie=0,run=0;mh.forEach(m=>{if(m.won){run++;serie=Math.max(serie,run);}else run=0;});
+  if(serie>=3)F.push({p:50,e:"🔥",t:serie+" vittorie di fila"});
+  R.fatti=F.sort((x,y)=>y.p-x.p).slice(0,3);
+  return R;}catch(_e){return null;}}
+/* cosa fare adesso, per ogni motivo di fermata: una riga sola, in parole */
+const AZIONE1243={"partita chiave":"Questa la giochi tu: la trovi qui sotto.","mercato":"C'e' una proposta da guardare: decidi tu.","chiamata":"Ti hanno convocato: la partita ti aspetta.",
+  "momento importante":"Una scelta che conta: e' aperta davanti a te.","intervista":"Ti aspettano per un'intervista.","infortunio":"Ti sei fatto male: guarda lo stato del recupero.",
+  "fine stagione":"La stagione e' finita: vai al resoconto.","scelta da fare":"C'e' una scelta che il gioco non fa al posto tuo.","hai cambiato schermata":"Hai cambiato schermata: riparti quando vuoi.",
+  "nessun progresso":"Qualcosa aspetta una tua risposta.","apertura di stagione":"Si apre la stagione nuova: tocca a te.","fermato da te":"Ti sei fermato tu: riparti quando vuoi.","rinnovo":"Il contratto aspetta una risposta."};
+/* [giro 1243] il riepilogo a schermo: perche' (in evidenza) → la tua squadra → tu → da ricordare → scelte fatte da solo (a un tocco) */
+function _tinta1243(c){try{const h=String(c||"").replace("#","");if(!/^[0-9a-f]{6}$/i.test(h))return null;const v=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255),l=0.2126*v[0]+0.7152*v[1]+0.0722*v[2];return (l>0.06&&l<0.8)?c:null;}catch(_e){return null;}}/* il colore del club solo se si vede sul fondo scuro e non e' quasi bianco */
+function RiepilogoCorsa1243({fn,titolo,clubCol}){const r=fn.rec1243||{};const sq=r.squadra,tu=r.tu,fatti=r.fatti||[];
+  const eb=(t)=><div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.4,textTransform:"uppercase",color:TH.muted}}>{t}</div>;
+  const sez={display:"flex",flexDirection:"column",gap:SP.sm,paddingTop:SP.md,borderTop:"1px solid "+TH.cardBorder};
+  const chip=(n,l,bg,fg)=>n>0&&<span key={l} className="cpm-num" style={{display:"inline-flex",alignItems:"baseline",gap:4,padding:"4px 10px",borderRadius:RAD.pill,background:bg,color:fg,fontSize:FS.body,fontWeight:FW.bold}}>{n}<span style={{fontSize:FS.caption,fontWeight:FW.semibold}}>{l}</span></span>;
+  const segno=(d)=>(d>0?"+":d<0?"−":"")+Math.abs(d);
+  const ord=(n)=>n+"º";
+  let riga=null;if(sq&&sq.pos&&sq.rivale){const rv=sq.rivale,g=Math.abs(rv.gap);
+    riga=(sq.pos===1?(rv.gap>0?("Primo, +"+rv.gap+" sul "+rv.n):("Primo, a pari punti col "+rv.n)):(ord(sq.pos)+", "+(g===0?"a pari punti col ":"a "+g+(g===1?" punto":" punti")+" dal ")+rv.n));}
+  let mossa=null;if(sq&&sq.rivale&&sq.rivale.dGap){const d=sq.rivale.dGap;mossa={t:(d>0?(sq.pos===1?"allungo di ":"recuperati ")+d:(sq.pos===1?"il vantaggio cala di ":"persi ")+(-d))+(Math.abs(d)===1?" punto":" punti"),c:d>0?TH.txGreen:TH.txRed};}
+  return(<div data-cpm="riepilogo1243" style={{display:"flex",flexDirection:"column",gap:SP.md,marginTop:SP.sm,padding:SP.lg,borderRadius:RAD.lg,background:TH.card,border:"1px solid "+TH.cardBorder,borderLeft:"4px solid "+(_tinta1243(clubCol)||TH.brandText)}}>
+    <div data-cpm="riepilogo1243-perche" style={{display:"flex",flexDirection:"column",gap:4}}>
+      {eb("Perché mi sono fermato")}
+      <div style={{fontSize:FS.subhead,fontWeight:FW.black,color:TH.text,lineHeight:1.25}}>{titolo}</div>
+      {AZIONE1243[fn.motivo]&&<div style={{fontSize:FS.body,color:TH.muted,lineHeight:1.4}}>{AZIONE1243[fn.motivo]}</div>}
+    </div>
+    {fn.sett<=0&&!sq&&!tu&&<div style={{...sez,fontSize:FS.body,color:TH.muted}}>Nessuna settimana saltata.</div>}
+    {sq&&<div data-cpm="riepilogo1243-squadra" style={sez}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:SP.sm}}>{eb("La tua squadra")}{fn.sett>0&&<span className="cpm-num" style={{fontSize:FS.small,color:TH.muted}}>{"in "+(fn.sett===1?"1 settimana":fn.sett+" settimane")}</span>}</div>
+      <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:SP.xs}}>
+        {chip(sq.v,sq.v===1?"vinta":"vinte",TH.winBg,TH.winFg)}{chip(sq.n,sq.n===1?"pari":"pari",TH.drawBg,TH.drawFg)}{chip(sq.pe,sq.pe===1?"persa":"perse",TH.lossBg,TH.lossFg)}
+        {sq.lega>0&&<span className="cpm-num" style={{fontSize:FS.small,color:TH.muted,marginLeft:2}}>{"· "+sq.punti+(sq.punti===1?" punto":" punti")+" in campionato"}</span>}
+      </div>
+      {riga&&<div style={{display:"flex",flexDirection:"column",gap:2}}>
+        <div className="cpm-num" style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.text,lineHeight:1.3}}>{riga}</div>
+        <div className="cpm-num" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.35}}>
+          {sq.pos0&&sq.pos0!==sq.pos?<span style={{color:sq.pos<sq.pos0?TH.txGreen:TH.txRed,fontWeight:FW.bold}}>{(sq.pos<sq.pos0?"▲ ":"▼ ")+"da "+ord(sq.pos0)+" a "+ord(sq.pos)}</span>:(sq.pos0?<span>{"Stesso posto: "+ord(sq.pos)}</span>:null)}
+          {mossa&&<span style={{color:mossa.c,fontWeight:FW.semibold}}>{(sq.pos0?" · ":"")+mossa.t}</span>}
+        </div>
+      </div>}
+    </div>}
+    {tu&&<div data-cpm="riepilogo1243-tu" style={sez}>
+      {eb("Tu")}
+      <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:SP.xs}}>
+        {[["Gol",tu.g],["Assist",tu.a],["Voto medio",tu.voto!=null?String(tu.voto.toFixed(1)).replace(".",","):"—"]].map(([k,x])=>(
+          <div key={k} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:2,padding:"8px 4px",borderRadius:RAD.md,background:TH.surface}}>
+            <span className="cpm-num" style={{...fsTV(FS.title,FW.black),color:TH.text}}>{x}</span>
+            <span style={{fontSize:FS.caption,color:TH.muted,textAlign:"center"}}>{k}</span>
+          </div>))}
+      </div>
+      {tu.cambi.length>0&&<div style={{display:"flex",flexWrap:"wrap",gap:SP.xs}}>{tu.cambi.map(c=>(
+        <span key={c.k} className="cpm-num" style={{padding:"4px 10px",borderRadius:RAD.pill,border:"1px solid "+(c.d>0?TH.bdGreen:TH.bdRed),color:c.d>0?TH.txGreen:TH.txRed,fontSize:FS.small,fontWeight:FW.semibold}}>{c.k+" "+segno(c.d)}</span>))}</div>}
+    </div>}
+    {fatti.length>0&&<div data-cpm="riepilogo1243-fatti" style={sez}>
+      {eb("Da ricordare")}
+      {fatti.map((f,i)=>(<div key={i} style={{display:"flex",alignItems:"flex-start",gap:SP.sm,fontSize:FS.body,color:TH.text,lineHeight:1.4}}>
+        <span aria-hidden="true" style={{flex:"none",width:28,height:28,borderRadius:RAD.sm,background:TINTE.tasto,display:"inline-flex",alignItems:"center",justifyContent:"center"}}>{f.e}</span>
+        <span style={{paddingTop:4,minWidth:0}}>{f.t}</span></div>))}
+    </div>}
+    {(fn.scelte||[]).length>0&&<details data-cpm="salta1013-scelte" style={{fontSize:FS.small,color:TH.muted}}>
+      <summary style={{cursor:"pointer",minHeight:44,display:"flex",alignItems:"center",color:TINTE.sec,fontWeight:FW.semibold}}>{"▸ Scelte fatte da solo ("+fn.scelte.length+")"}</summary>
+      <div style={{display:"flex",flexDirection:"column",gap:4,lineHeight:1.4}}>{fn.scelte.map((c,i)=><div key={i}>{"Sett. "+c.w+" · "+c.txt}</div>)}</div>
+    </details>}
+  </div>);}
 function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLang,onNewGamePlusCB,onExitToMenu}){
   React.useEffect(()=>{try{if(typeof prepara233==='function')prepara233('partita');}catch(_e){}},[]);/* [giro 233 PO-453] entrando nella carriera (non all'apertura del menu) si chiedono i corpi della partita, con la pillola d'avanzamento: arrivano prima della prima scena 3D */
   const L=LOCALE[lang]||LOCALE.IT;
@@ -74881,7 +74983,7 @@ const getThisWeekMatchday=()=>{
     try{const mh=_g1013()?_mhCorsa1013(st):(player.matchHistory||[]).slice(st.mh0||0).filter(m=>m&&!m.national);
       const v=mh.filter(m=>m.won).length,n=mh.filter(m=>m.drew).length,pe=mh.length-v-n,g=mh.reduce((s,m)=>s+(m.goals||0),0),a=mh.reduce((s,m)=>s+(m.assists||0),0);
       const sett=((player.season||1)-(st.s0||player.season||1))*38+(player.week||1)-(st.w0||player.week||1);
-      setSaltaFine163({motivo,sett,partite:mh.length,v,n,pe,g,a,scelte:(st.scelte||[]).slice(-6),...(extra||{})});
+      setSaltaFine163({motivo,sett,partite:mh.length,v,n,pe,g,a,scelte:(st.scelte||[]).slice(-6),...(extra||{}),...(_g1243()?{rec1243:riepilogoCorsa1243(st.foto1243,player,mh)}:{})});
       if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_SALTA153=window.__CPM_SALTA153||[]).push({motivo,s:player.season||1,w:player.week||1,sett,partite:mh.length,passi:_salta163Ref.current.passi,auto:(st.scelte||[]).length,...(extra||{})});}catch(_e){}}
     }catch(_e){setSaltaFine163({motivo,sett:0,partite:0,v:0,n:0,pe:0,g:0,a:0,scelte:[]});}
     setSalta163(null);};
@@ -74898,7 +75000,7 @@ const getThisWeekMatchday=()=>{
     window.__CPM_ATT354={attivo:a,chiave:attesa354,tenute:[weekLiveModal&&"settimana",careerMomentModal&&"momento",coachModal&&!coachModal.chosen&&"mister",milestoneModal&&"traguardo",monthlyReviewModal&&"verifica"].filter(Boolean)};}catch(_e){}});
   const _saltaAvvia163=()=>{if(!_saltaOn163()||_saltaMotivo163())return;
     _salta163Ref.current={fermo:0,firma:"",passi:0};ferma163Ref.current=0;setFermaChiesta163(false);setSaltaFine163(null);
-    setSalta163({fase:"corsa",prev1013:(()=>{try{return _saltaPrev163(player).chiave;}catch(_e){return null;}})(),ps0:player.proStatus||"u18",s0:player.season||1,w0:player.week||1,mh0:(player.matchHistory||[]).length,inj0:!!player.injured,scelte:[]});};
+    setSalta163({fase:"corsa",prev1013:(()=>{try{return _saltaPrev163(player).chiave;}catch(_e){return null;}})(),ps0:player.proStatus||"u18",s0:player.season||1,w0:player.week||1,mh0:(player.matchHistory||[]).length,inj0:!!player.injured,scelte:[],foto1243:fotoCorsa1243(player)});};
   useEffect(()=>{if(!salta163||salta163.fase!=="corsa")return;const t=setTimeout(()=>setSaltaTick163(x=>x+1),(typeof window!=="undefined"&&window.__CPM_SALTA_MS)||(_CPM_TEST||!(typeof window!=="undefined"&&window.__CPM_NO_G1071)?220:320));/* [giro 1071 PO-1301, provvisori] il passo della corsa sul telefono e' quello del banco (220 ms, era 320): ogni settimana sono 4 passi, -0,4 s a settimana (~15 s a stagione); i guardiani della corsa girano da sempre a 220. Rosso __CPM_NO_G1071 = 320. __CPM_SALTA_MS solo per le sonde. */return()=>clearTimeout(t);});
   /* [giro 1013] all'avvio della corsa il pannello si porta al centro dello schermo: il «Ferma» e le righe non restano sotto la barra di navigazione */
   useEffect(()=>{if(!_g1013()||!salta163||salta163.fase!=="corsa"||typeof document==='undefined')return;const t=setTimeout(()=>{try{const e=document.querySelector('[data-cpm="salta1013-corsa"]');if(e){const r=e.getBoundingClientRect(),h=window.innerHeight||800;if(r.top<60||r.bottom>h-90)e.scrollIntoView({block:"center"});}}catch(_e){}},60);return()=>clearTimeout(t);},[salta163&&salta163.fase]);// eslint-disable-line
@@ -82662,7 +82764,8 @@ const getThisWeekMatchday=()=>{
               <div className="cpm-num" style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,textAlign:"center"}}>⏩ Avanti veloce · settimana {player.week||1}</div>
               <Btn data-cpm="salta163-ferma" v="outline" fw size="lg" onClick={_fermaSalto163}>{fermaChiesta163?"Mi fermo a fine settimana…":"Ferma"}</Btn>
             </div>)}
-            {fn&&!_corsa&&!_prev&&(<div data-cpm="salta163-riepilogo" data-motivo={fn.motivo} style={{marginTop:SP.sm,paddingTop:SP.sm,borderTop:"1px solid "+TH.cardBorder}}>
+            {fn&&!_corsa&&!_prev&&(<div data-cpm="salta163-riepilogo" data-motivo={fn.motivo} style={(_g1243()&&fn.rec1243!==undefined)?{}:{marginTop:SP.sm,paddingTop:SP.sm,borderTop:"1px solid "+TH.cardBorder}}>
+              {(_g1243()&&fn.rec1243!==undefined)?<RiepilogoCorsa1243 fn={fn} titolo={(_MOT[fn.motivo]||fn.motivo)+(fn.perche?(" · "+fn.perche):"")} clubCol={player.club&&player.club.c}/>:<>
               <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>{(_MOT[fn.motivo]||fn.motivo)+(fn.perche?(" · "+fn.perche):"")}</div>
               {_g1013()?(<>{/* [giro 1013 · PO-1202] riepilogo corto e in parole; le scelte fatte da solo sono a un tocco */}
                 <div data-cpm="salta1013-riepilogo" className="cpm-num" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{fn.sett<=0?"Nessuna settimana saltata.":("Saltat"+(fn.sett===1?"a 1 settimana":("e "+fn.sett+" settimane"))+(fn.partite?(" · "+(fn.partite===1?("1 partita "+(fn.v?"vinta":fn.n?"pareggiata":"persa")):(fn.partite+" partite: "+_esiti1013(fn.v,fn.n,fn.pe)))+(fn.g?(" · "+fn.g+" gol tuoi"):"")):", nessuna partita"))+"."}</div>
@@ -82671,7 +82774,7 @@ const getThisWeekMatchday=()=>{
                   <div style={{display:"flex",flexDirection:"column",gap:4,lineHeight:1.4}}>{fn.scelte.map((c,i)=><div key={i}>{"Sett. "+c.w+" · "+c.txt}</div>)}</div>
                 </details>}</>):(<>
               <div className="cpm-num" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{fn.sett+" settiman"+(fn.sett===1?"a":"e")+" · "+fn.partite+" partit"+(fn.partite===1?"a":"e")+(fn.partite?(": "+fn.v+"V "+fn.n+"N "+fn.pe+"P · "+fn.g+" gol, "+fn.a+" assist"):"")}</div>
-              {(fn.scelte||[]).length>0&&<div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginTop:SP.xs}}>{"Scelte fatte da solo: "+fn.scelte.map(c=>"sett. "+c.w+" «"+c.txt+"»").join(" · ")}</div>}</>)}
+              {(fn.scelte||[]).length>0&&<div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginTop:SP.xs}}>{"Scelte fatte da solo: "+fn.scelte.map(c=>"sett. "+c.w+" «"+c.txt+"»").join(" · ")}</div>}</>)}</>}
               {_g198()&&_isPro&&fn.motivo==="rinnovo"&&(/* [giro 198 · PO-446] la fermata dice DOVE andare e ha il tasto che ti porta li' */
                 <div data-cpm="salta198-dove" style={{marginTop:SP.sm,display:"flex",flexDirection:"column",gap:SP.xs}}>
                   <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.45}}>{player.contractExpired?"Sei svincolato: il rinnovo e la ricerca di una squadra sono nella scheda Agente, in cima.":"Il club aspetta una risposta sul rinnovo: la trovi nella scheda Agente, in cima."}</div>
