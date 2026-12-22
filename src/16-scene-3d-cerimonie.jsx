@@ -8909,7 +8909,7 @@ const TEMPI1020={arrivo:5.2,fermo:8.2,fine:9.0};
 function _g1315(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1315);}catch(_e){return true;}}
 function facciata1315(opp){let c=null;try{c=(opp&&typeof stadiumConfigFor==='function')?stadiumConfigFor(opp):null;}catch(_e){c=null;}
   const cap=(c&&c.capacity)||30000,mod=c?c.modernity:0.5,k=c&&c.kind,tp=(c&&c.template)||"",tw=(c&&c.tower)||"perimetrali";
-  let stile=k==="borgo"?"borgo":k==="mattoni"?"mattoni":k==="catino"?"catino":k==="arena"?"arena":
+  let stile=k==="borgo"?"borgo":(k==="mattoni"||(k==="quattro"&&!(typeof window!=="undefined"&&window.__CPM_NO_GXSTADI)))?"mattoni":(k==="vela"&&!(typeof window!=="undefined"&&window.__CPM_NO_GXSTADI))?"vetro":k==="catino"?"catino":k==="arena"?"arena":
     (tp==="tedesco"||tp==="olandese")&&mod>0.7?"arena":mod>=0.72?"vetro":(tp==="inglese"||tp==="storico_it")&&mod<0.5?"mattoni":tp==="sudamericano"||mod<0.33?"catino":"classico";
   if(stile==="arena"&&tw!=="tetto")stile="vetro";
   const h=stile==="borgo"?11:Math.max(13,Math.min(26,9+cap/5500)),r=Math.max(52,Math.min(76,48+cap/3000));
@@ -9069,6 +9069,11 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
     /* ── la facciata dello stadio: un arco di 62 m di raggio, pilastri, galleria illuminata, fascia nel colore di casa, bordo del tetto acceso ── */
     {const F15=_g1315()?facciata1315(opp):{stile:"classico",h:20,r:62,torri:"perimetrali"};G.facciata1315=F15;
       const FH=F15.h,FR=F15.r,FZ=-23-FR,A0=-Math.min(0.95,Math.asin(Math.min(0.99,60/FR))),A1=-2*A0;
+      /* [giro XSTADI] lo STADIO DELL'ARCO si riconosce anche arrivando col pullman: l'arco bianco sopra la facciata (rosso __CPM_NO_GXSTADI) */
+      if(F15.kind==="vela"&&!(typeof window!=='undefined'&&window.__CPM_NO_GXSTADI)){try{const _zA=-23-14,_xA=46,_yA=FH+20;
+        const _cA=new T.QuadraticBezierCurve3(new T.Vector3(-_xA,0,_zA),new T.Vector3(0,_yA*2-FH*0.2,_zA-6),new T.Vector3(_xA,0,_zA));
+        const _arA=new T.Mesh(new T.TubeGeometry(_cA,40,0.9,8,false),new T.MeshStandardMaterial({color:0xf2f4f6,roughness:0.5,metalness:0.3}));
+        _arA.userData.xstadi="arco";scene.add(_arA);G.arco1315=+_yA.toFixed(1);}catch(_e){}}
       if(!_g1315()||F15.stile==="classico"){const tf=tela(2048,256,g=>{g.fillStyle="#565c68";g.fillRect(0,0,2048,256);
         g.fillStyle=loro;g.fillRect(0,0,2048,26);g.fillStyle="#2a2f3a";g.fillRect(0,26,2048,8);
         for(let i=0;i<32;i++){const x=i*64;g.fillStyle="#6c7380";g.fillRect(x,34,14,222);/* pilastro */
