@@ -15734,6 +15734,8 @@ function EmptyState({icon="📭",title,sub,action,style={}}){
    · completo — fatto: fondo verde, spunta.
    compatto=true per stare dentro un elenco o una scheda gia' incorniciata. Rosso window.__CPM_NO_G1260: i chiamanti tornano al testo di prima. */
 const _g1260=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1260);
+/* [giro 1291 · PO-1518] Carriera > Nazionale leggibile col testo grande (etichette corte, lista del CT senza puntini). */
+const _g1291=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1291);
 function Stato1260({tipo="vuoto",icona,titolo,testo,quando,requisito,avanz,azione,compatto=false,style={},...rest}){
   const T={vuoto:{ic:"📭",bg:"transparent",bd:"1px dashed "+TH.cardBorder,acc:TH.muted},attesa:{ic:"⏳",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.brandText},
     bloccato:{ic:"🔒",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.txAmber},completo:{ic:"✅",bg:TH.winBg,bd:"1px solid "+TH.bdGreen,acc:TH.txGreen}}[tipo]||{};
@@ -87650,11 +87652,13 @@ const getThisWeekMatchday=()=>{
               )}
               {caps>0&&(
               <div style={{display:"flex",gap:0,borderTop:`1px solid ${TH.cardBorder}`,paddingTop:12}}>
-                {[{v:caps,l:"Presenze",e:"🌍"},{v:natGoals,l:"Gol in Naz.",e:"⚽"},{v:String(Math.round((natGoals/caps)*10)/10).replace(".",","),l:"Gol a partita",e:"📊"}].map((s,i)=>(
-                  <div key={i} style={{flex:1,textAlign:"center",borderLeft:i>0?"1px solid "+TH.cardBorder:"none",padding:"0 8px"}}>
+                {/* [giro 1291 · PO-1518] a 360 px col testo grande «Gol in Naz.» andava su tre righe e «Gol a partita» su due: etichette corte
+                   (la scheda e' gia' della Nazionale) su una riga. Rosso __CPM_NO_G1291. */}
+                {[{v:caps,l:"Presenze",e:"🌍"},{v:natGoals,l:_g1291()?"Gol":"Gol in Naz.",e:"⚽"},{v:String(Math.round((natGoals/caps)*10)/10).replace(".",","),l:_g1291()?"Media gol":"Gol a partita",e:"📊"}].map((s,i)=>(
+                  <div key={i} style={{flex:1,minWidth:0,textAlign:"center",borderLeft:i>0?"1px solid "+TH.cardBorder:"none",padding:_g1291()?"0 4px":"0 8px"}}>
                     <div style={{fontSize:FS.caption,marginBottom:2}}>{s.e}</div>
                     <div style={{fontSize:FS.title,fontWeight:900,color:i===0?(_no108("04")?natCol:TINTE.testo):i===1?TH.txGreen:TH.muted,lineHeight:1}}>{s.v}</div>
-                    <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{s.l}</div>
+                    <div data-cpm="naz1291-et" style={{fontSize:FS.caption,color:TH.muted,marginTop:2,whiteSpace:_g1291()?"nowrap":undefined}}>{s.l}</div>
                   </div>
                 ))}
                 <div style={{flex:1,textAlign:"center",borderLeft:"1px solid "+TH.cardBorder,padding:"0 8px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}>
@@ -87678,7 +87682,7 @@ const getThisWeekMatchday=()=>{
                       <span className="cpm-num" style={{fontSize:FS.caption,fontWeight:900,color:i===0&&!_fu?TH.txAmber:TH.faint,minWidth:16}}>{_fu?"—":(i+1)+"º"}</span>
                       {ct.v595?(<div style={{flex:1,minWidth:0}}>
                         <div style={{fontSize:FS.small,fontWeight:x.me?900:700,color:x.me?legCol944(natCol,TH.surface2):TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.name}{x.me?" (tu)":""}</div>
-                        <div className="cpm-num" style={{fontSize:FS.caption,color:TH.faint,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{x.club?<span data-cpm="ct-club947">{x.club} · </span>:null}OVR {x.ovr} · {x.ini?"gol: stagione al via":x.gol+" gol"} · {x.caps} {x.caps===1?"presenza":"presenze"}</div>
+                        <div className="cpm-num" data-cpm="ct1291-sotto" style={_g1291()?{fontSize:FS.caption,color:TH.faint,lineHeight:1.4}:{fontSize:FS.caption,color:TH.faint,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{/* [giro 1291] presenze intere: la riga va a capo invece di finire in «31 prese…» */}{x.club?<span data-cpm="ct-club947">{x.club} · </span>:null}OVR {x.ovr} · {x.ini?"gol: stagione al via":x.gol+" gol"} · {x.caps} {x.caps===1?"presenza":"presenze"}</div>
                       </div>):(<span style={{flex:1,fontSize:FS.small,fontWeight:x.me?900:700,color:x.me?legCol944(natCol,TH.surface2):TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.name}{x.me?" (tu)":""}</span>)}
                       {ct.v595?(_fu&&<span style={{fontSize:FS.caption,color:TH.faint,whiteSpace:"nowrap"}}>fuori lista</span>):(<span className="cpm-num" style={{fontSize:FS.caption,color:TH.faint}}>{x.caps} {x.caps===1?"presenza":"presenze"}</span>)}
                     </div>);})}
