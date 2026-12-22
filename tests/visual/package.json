@@ -1132,6 +1132,7 @@
     "coppa-1297": "node coppa-1297.mjs && CPM_ROSSO=1 node coppa-1297.mjs",
     "offerte-1298": "node offerte-1298.mjs && CPM_ROSSO=1 node offerte-1298.mjs",
     "avversario-1299": "node avversario-1299.mjs && CPM_ROSSO=1 node avversario-1299.mjs",
+    "guida-1365": "node guida-1365.mjs && CPM_ROSSO=1 node guida-1365.mjs",
     "offerta-1247": "node offerta-1247.mjs && node offerta-1247.mjs --rosso",
     "mister-1248": "node mister-1248.mjs && node mister-1248.mjs --rosso",
     "avviso-1249": "node avviso-1249.mjs && node avviso-1249.mjs --rosso",
