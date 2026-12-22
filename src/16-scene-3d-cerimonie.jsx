@@ -6347,6 +6347,13 @@ function RigaCoppa666({c,color}){const n=(c.w&&(c.w.n||c.w.name))||"";
     <span style={{color:TH.muted,fontSize:FS.caption}}>Coppa Nazionale</span>
   </div>);}
 function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell}){/* [7.432.0] farewell = ritiro ANNUNCIATO a inizio stagione: la fine stagione onora l'annuncio */
+  /* [giro 1296 · PO-1523] lo scorritore .cpm-scroll tiene 80 px in fondo per la barra delle schede, che qui non c'e': il piede fisso
+     «Inizia stagione» si fermava 90 px sopra il bordo e sotto il tasto scorreva la fine stagione (misurato a 360/130%). Come la
+     creazione (giro 401): il piede scende di quanto e' quel padding (resta l'area sicura, che il piede ha gia' sua). Rosso __CPM_NO_G1296. */
+  const _pie1296=React.useRef(null);
+  React.useLayoutEffect(()=>{if(window.__CPM_NO_G1296)return;const p=_pie1296.current;const sc=p&&p.closest(".cpm-scroll");if(!p||!sc)return;
+    /* l'effetto della carriera (padre) rimette il padding dello scorritore DOPO i figli: invece di toccarlo, il piede scende di quanto e' quel padding */
+    const fai=()=>{const pb=parseFloat(getComputedStyle(sc).paddingBottom)||0;p.style.bottom=(-pb)+"px";p.style.marginBottom=(-pb)+"px";};/* anche in fondo alla pagina il piede tocca il bordo */fai();window.addEventListener("resize",fai);return()=>window.removeEventListener("resize",fai);},[]);
   const{season,club,finalStandings,playerStats,champion,playerPos,isChampion,awards,seasonObjectives,rival,euro,leagueOverrides}=data;
   /* [7.423.0 evolutiva PO] LA PARATA DEL PULLMAN SCOPERTO: su scudetto o coppa europea, prima del
      resoconto la citta' fa festa. Stato locale (non tocca il salvataggio), si chiude con Continua. */
@@ -6892,10 +6899,10 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell}){
       )}
 
       {/* Contract status */}
-      <div style={{marginBottom:8,padding:"8px 12px",borderRadius:RAD.sm,background:contractExpiredNow?"#fff1f2":contractYearsLeft===1?"#fff7ed":"#f0fdf4",border:"1px solid "+(contractExpiredNow?"#fca5a5":contractYearsLeft===1?"#fed7aa":"#bbf7d0"),display:"flex",alignItems:"center",gap:8}}>
+      <div style={{marginBottom:8,padding:"8px 12px",borderRadius:RAD.sm,/* [giro 1296] era un riquadro chiaro (crema/rosa/verde pallido) in un tema scuro: ora coi toni del tema */...(window.__CPM_NO_G1296?{background:contractExpiredNow?"#fff1f2":contractYearsLeft===1?"#fff7ed":"#f0fdf4",border:"1px solid "+(contractExpiredNow?"#fca5a5":contractYearsLeft===1?"#fed7aa":"#bbf7d0")}:{background:contractExpiredNow?TH.bgRed:contractYearsLeft===1?TH.bgAmber:TH.bgGreen,border:"1px solid "+(contractExpiredNow?TH.bdRed:contractYearsLeft===1?TH.bdAmber:TH.bdGreen)}),display:"flex",alignItems:"center",gap:8}}>
         <span style={{fontSize:FS.bodyLg}}>{contractExpiredNow?"❌":contractYearsLeft===1?"⚠️":"📄"}</span>
         <div>
-          <div style={{fontSize:FS.caption,fontWeight:700,color:contractExpiredNow?"#dc2626":contractYearsLeft===1?"#d97706":"#16a34a"}}>
+          <div style={{fontSize:FS.caption,fontWeight:700,color:window.__CPM_NO_G1296?(contractExpiredNow?"#dc2626":contractYearsLeft===1?"#d97706":"#16a34a"):(contractExpiredNow?TH.txRed:contractYearsLeft===1?TH.txAmber:TH.txGreen)}} data-cpm="contratto1296">
             {_addio200?"Ultima stagione: hai annunciato il ritiro":(contractExpiredNow&&_c200&&!_c200.scaduto)?"Contratto in scadenza — tratta il rinnovo o trova una squadra":contractExpiredNow?"Contratto scaduto — tratta il rinnovo o trova una squadra":contractYearsLeft===1?"Ultimo anno di contratto — occhio alle offerte":"Contratto attivo · "+contractYearsLeft+" ann"+(contractYearsLeft===1?"o":"i") + " rimanent"+(contractYearsLeft===1?"e":"i")}
           </div>
           {(player.contract?.wage||0)>0&&<div style={{fontSize:FS.caption,color:TH.muted}}>{_fmtWageY133(player.contract.wage||0)} / anno</div>}
@@ -6903,7 +6910,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell}){
       </div>
 
       {onRetire&&(player.age||17)>=35&&(
-        <div style={{marginBottom:8,padding:"10px 14px",borderRadius:RAD.sm,background:TH.bgAmber,border:"1px solid #fde68a",textAlign:"center"}}>
+        <div style={{marginBottom:8,padding:"10px 14px",borderRadius:RAD.sm,background:TH.bgAmber,border:"1px solid "+TH.bdAmber,textAlign:"center"}}>
           <div style={{fontSize:FS.caption,color:TH.txAmber,marginBottom:6}}>Hai {player.age} anni. Vuoi concludere qui la tua carriera con una cerimonia d'addio?</div>
           <Btn onClick={onRetire} v="danger" fw>👟 Ritirati — Fine di un'era</Btn>
         </div>
@@ -6915,7 +6922,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell}){
           scorso — e la coda 7.286.0, che comprime le raffiche, fa sì che l'attesa duri pochi secondi. */}
       {/* [giro 155 B12, collaudo 177: «Il giorno dell'addio» sotto la piega, dopo 7 fisarmoniche] il tasto che chiude la stagione
           (o la carriera) resta FISSO in fondo allo schermo, come il piede dell'analisi 217. Rosso __CPM_NO_G155_B12. */}
-      <div data-cpm="fine155-piede" style={_g155("B12")?{}:{position:"sticky",bottom:0,zIndex:5,paddingTop:SP.xl,paddingBottom:`calc(${SP.sm}px + env(safe-area-inset-bottom, 0px))`,background:"linear-gradient(to bottom,transparent 0,"+TH.bg+" "+SP.lg+"px)"/* [Voce nuova: KCC] la striscia piena tagliava di netto l'ultima card («Classifica finale» coperta): ora sfuma */}}>
+      <div data-cpm="fine155-piede" ref={_pie1296} style={_g155("B12")?{}:{position:"sticky",bottom:0,zIndex:5,paddingTop:SP.xl,paddingBottom:`calc(${SP.sm}px + env(safe-area-inset-bottom, 0px))`,background:"linear-gradient(to bottom,transparent 0,"+TH.bg+" "+SP.lg+"px)"/* [Voce nuova: KCC] la striscia piena tagliava di netto l'ultima card («Classifica finale» coperta): ora sfuma */}}>
       {farewell&&onRetire?(
         <Btn onClick={onRetire} v="danger" fw disabled={!!notifBusy} style={{padding:"16px",fontSize:FS.bodyLg,marginTop:4,...(notifBusy?{opacity:.55}:{})}}>
           {notifBusy?"📣 Riepilogo in corso…":"🏁 Il giorno dell'addio →"}
