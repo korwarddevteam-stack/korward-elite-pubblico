@@ -346,6 +346,24 @@ function NomeSquadra182({team,fb,testo,style={},as="div",cpm,adatta,...rest}){
     data-corpo203={ad203&&fs203?fs203:undefined}
     style={{...style,...(ad203&&fs203?{fontSize:fs203}:{}),...(ad203&&fs203&&cand.corto296>=0&&L===cand.corto296&&!_no783()?{letterSpacing:0}:{}),overflow:"hidden",whiteSpace:"nowrap",textOverflow:rosso?"ellipsis":"clip",minWidth:0}}>{rosso?cand[0]:cand[L]}</T>);
 }
+/* [giro 1304 · PO-1531] IL NOME SU DUE RIGHE, MAI SPEZZATO A META' PAROLA. Dove il nome di squadra ha due righe (tabellone di fine
+   partita) il testo andava a capo con overflowWrap:break-word: a 360 px col testo grande «POLISPORTI / VA CENTRO». Qui si va a capo
+   solo fra le parole; se una parola non entra nella colonna, o servono piu' di `righe` righe, si scende lungo la stessa scala di
+   NomeSquadra182 (intero → abbreviato → senza sigla → nome corto → sigla). Rosso __CPM_NO_G1304 = il nome intero spezzato come prima. */
+function NomeSquadraRighe1304({team,fb,righe=2,style={},cpm,...rest}){
+  const cand=candidatiSquadra182(team,fb);const key=cand.join("|");
+  const rosso=typeof window!=='undefined'&&!!window.__CPM_NO_G1304;
+  const[liv,setLiv]=useState(0);const ref=useRef(null);
+  useEffect(()=>{setLiv(0);},[key]);
+  (React.useLayoutEffect||useEffect)(()=>{if(rosso)return;const el=ref.current;if(!el||liv>=cand.length-1)return;
+    const lh=parseFloat(getComputedStyle(el).lineHeight)||((parseFloat(getComputedStyle(el).fontSize)||16)*1.15);
+    const parola=el.scrollWidth>el.clientWidth+0.5,troppe=el.scrollHeight>lh*righe+1.5;
+    if(parola||troppe)setLiv(liv+1);});
+  useEffect(()=>{if(rosso)return;const on=()=>setLiv(0);window.addEventListener("resize",on);return()=>window.removeEventListener("resize",on);},[rosso]);
+  const L=rosso?0:Math.min(liv,cand.length-1);
+  return(<div ref={ref} data-cpm={cpm||"nome-righe-1304"} data-nome1304={L} title={cand[0]} {...rest}
+    style={rosso?{...style,overflowWrap:"break-word",display:"-webkit-box",WebkitLineClamp:righe,WebkitBoxOrient:"vertical",overflow:"hidden"}:{...style,overflowWrap:"normal",wordBreak:"normal",hyphens:"manual",whiteSpace:"normal",overflow:"hidden"}}>{cand[L]}</div>);
+}
 if(typeof window!=='undefined'){window.__CPM_NOMI182={abbrevia:abbreviaSquadra182,candidati:candidatiSquadra182};}
 /* [giro 190 · PO-380a · G181-01 «consiglio tagliato coi puntini: Nessun taglio in profondita':…»] UN TESTO DI FRASI INTERE.
    Si mostrano le frasi del testo dalla prima in poi, quante ne stanno in `righe` righe: mai una frase a meta', mai i tre puntini.
