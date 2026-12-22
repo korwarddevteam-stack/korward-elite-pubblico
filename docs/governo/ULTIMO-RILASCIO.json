@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.564",
-  "precedente": "7.999.563",
-  "quando": "2026-12-22T19:03:18Z",
+  "versione": "7.999.565",
+  "precedente": "7.999.564",
+  "quando": "2026-12-22T19:06:19Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "trenino del giro sul ramo",
-  "nota": "gironi Nazionale coerenti, card Home solo se ti riguarda (giro 1254)",
+  "nota": "settimana senza scelte: riquadro in Home (giro 1265)",
   "data": "2026-12-21T12:10:00Z"
 }
