@@ -39,6 +39,8 @@ const fineStagione = async (p) => { await p.evaluate(() => window.__CPM_CAREER.a
   return testo(p); };
 
 /* ogni caso: {id, w, h, pl (salvataggio), fai(page) -> fatti, giudica(fatti) -> [ok, motivo]} */
+/* [giro 1363] la RIGA-etichetta «Fiducia del mister», non la frase «si sale con tiro, voti e fiducia del mister» del riquadro Tiratori (testo aggiunto dopo il giro 200) */
+const ETI_FID = /^\s*Fiducia del mister\s*$/im;
 const CASI = [
   { id: 'P1', pl: { nation: 'Italia', nationalCaps: 12, nationsCupQueue: { done: true, active: false, season: 3, isFinal: true, opponents: ['Francia', 'Olanda', 'Belgio', 'Germania'], matchIdx: 4, pts: 10,
       matches: [{ opp: 'Francia', won: true }, { opp: 'Olanda', won: true }, { opp: 'Belgio', drew: true }, { opp: 'Germania', won: true }] },
@@ -76,7 +78,7 @@ const CASI = [
     fai: async (p) => { await vai(p, 'dashboard'); const card = await testo(p, '[data-cpm="prossima-v2"]'); const home = await testo(p);
       await p.screenshot({ path: path.join(FOTO, (p.__rosso ? 'prima' : 'dopo') + '-home-svincolato-375.png') });
       await vai(p, 'club'); const club = await testo(p);
-      return { card: card ? card.replace(/\n/g, ' | ').slice(0, 160) : null, fiduciaHome: /Fiducia del mister/i.test(home), fiduciaClub: /Fiducia del mister/i.test(club), clubOk: /Prestigio|Allenatore/i.test(club) }; },
+      return { card: card ? card.replace(/\n/g, ' | ').slice(0, 160) : null, fiduciaHome: ETI_FID.test(home), fiduciaClub: ETI_FID.test(club), clubOk: /Prestigio|Allenatore/i.test(club) }; },
     giudica: (f) => (!f.card || !f.clubOk) ? [false, 'card o scheda Club non trovata'] : (/senza di te/i.test(f.card) && !f.fiduciaHome && !f.fiduciaClub) ? [true, JSON.stringify(f)] : [false, JSON.stringify(f)] },
 ];
 /* P9 statico: il testo vive nel wizard d'apertura (passo «addio») e in un avviso */
