@@ -806,9 +806,11 @@ function OffersScreen({player,trialStats,onChoose}){
   const _mot201=perf>50
     ?`Con ${_gol201} e media ${_media201} ti cercano tre club fra i più forti${_lg201?" ("+_lg201+")":""}.`
     :`Con ${_gol201} e media ${_media201} ti cercano due club${_inLg201}. Per i club più forti serviva un provino migliore.`;
-  const[selIdx,setSelIdx]=useState(0);
   /* [7.999.49 parte A] «Consigliata» alla squadra di prestigio PIÙ ALTO (a pari merito nessuna), non alla prima di una lista ordinata con rumore */
   const _maxP49=Math.max(...offers.map(o=>o.p||0)),_top49=offers.filter(o=>(o.p||0)===_maxP49).length===1?offers.findIndex(o=>(o.p||0)===_maxP49):-1;
+  /* [giro 1298 · PO-1525] al primo avvio la carta evidenziata (bordo, tasto pieno) era la PRIMA della lista e la «⭐ Consigliata» stava
+     sotto con un tasto spento: chi non sa nulla toccava quella evidenziata. Ora l'evidenza parte dalla consigliata. Rosso __CPM_NO_G1298. */
+  const[selIdx,setSelIdx]=useState(()=>(!(typeof window!=="undefined"&&window.__CPM_NO_G1298)&&_top49>=0)?_top49:0);
   useEffect(()=>{
     const onKey=e=>{
       if(_scrive386(e))return;/* [7.386.0] chi scrive tiene la tastiera */
