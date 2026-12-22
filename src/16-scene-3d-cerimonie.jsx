@@ -9112,7 +9112,10 @@ function _pullman1180(o){const {T,scene,bus,tela,R,noi,noi2,loro,mv,escludi}=o;c
     perMap.forEach((Li,mt)=>{if(Li.length<2)return;const m=new T.Mesh(fondi(Li,false),mt);m.userData.s1180u=1;scene.add(m);W.chiamateUnite++;});}
   try{window.__CPM_PULL1180=W;}catch(_e){}
   return W;}
-function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
+function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp=null}){
+  /* [giro 1361 · PO-1588] in campo neutro (finali) lo stadio non e' di nessuno: bandiere e filetti nei colori della competizione,
+     tifosi meta' e meta', scritta «Campo neutro». Rosso __CPM_NO_G1361 (come prima: lo stadio vestito dell'avversario). */
+  const neu1361=!!neutro&&!(typeof window!=='undefined'&&window.__CPM_NO_G1361);
   const ref=React.useRef(null);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;const [nero,setNero]=React.useState(false);
   const nomeClub=(club&&(club.n||club.name))||"La squadra",nomeStadio=String(stadio||(opp&&((opp.n||opp.name)?"Stadio "+(opp.n||opp.name):""))||"Lo stadio");
   const finisci=React.useCallback((come)=>{if(fineRef.current)return;fineRef.current=true;try{const w=window.__CPM_G1020;if(w)w.fine={come,t:+((performance.now()-(w.t0||performance.now()))/1000).toFixed(2),pn:performance.now()};}catch(_e){}
@@ -9134,7 +9137,9 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
     const scene=new T.Scene();scene.background=new T.Color(0x0d1428);scene.fog=new T.Fog(0x0d1428,60,170);
     const fovV=()=>{const a=W()/H();return a<1?Math.min(74,2*Math.atan(Math.tan(24*Math.PI/180)/a)*180/Math.PI):44;};/* in verticale si tiene la larghezza del quadro, con un tetto */
     const cam=new T.PerspectiveCamera(fovV(),W()/H(),0.1,400);
-    const noi=(club&&club.c)||"#1d4ed8",noi2=(club&&club.c2)||"#f8fafc",loro=(opp&&opp.c)||"#b91c1c",loro2=(opp&&opp.c2)||"#f8fafc";
+    const noi=(club&&club.c)||"#1d4ed8",noi2=(club&&club.c2)||"#f8fafc",avv=(opp&&opp.c)||"#b91c1c",avv2=(opp&&opp.c2)||"#f8fafc";
+    const loro=neu1361?((comp&&comp.col)||"#c9a227"):avv,loro2=neu1361?"#f8fafc":avv2;/* [giro 1361] chi veste lo stadio: chi ospita, o la competizione in campo neutro */
+    G.neutro1361=neu1361;G.veste1361=loro;
     const seme=Math.abs(hashStr(String((club&&club.id)||"x")+"|p1020|"+String((opp&&opp.id)||nomeStadio)));const R=n=>(((Math.imul((seme+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
     const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"));const t=new T.CanvasTexture(c);t.anisotropy=4;return t;};
     const luminoso=(hex)=>{const n=parseInt(String(hex).slice(1),16);return(((n>>16)&255)*0.299+((n>>8)&255)*0.587+(n&255)*0.114)>150;};
@@ -9290,7 +9295,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
     const folle=[];
     if(typeof buildFolla129==='function'&&typeof makeCrowdTex==='function'){try{
       const _fo=(typeof formaFolla499==='function')?formaFolla499().forma:'sagome',RISE=0.6,DEP=4.6,Z0=-10.8;
-      const fasce=[{x0:-46,x1:-8.5,casa:loro,ospiti:loro2,k:'L'},{x0:8.5,x1:24,casa:loro,ospiti:loro2,k:'C'},{x0:25.5,x1:40,casa:noi,ospiti:noi2,k:'N'}];
+      const fasce=[{x0:-46,x1:-8.5,casa:neu1361?avv:loro,ospiti:neu1361?avv2:loro2,k:'L'},{x0:8.5,x1:24,casa:neu1361?noi:loro,ospiti:neu1361?noi2:loro2,k:'C'},{x0:25.5,x1:40,casa:noi,ospiti:noi2,k:'N'}];
       const _pl=[];
       for(const F of fasce){const LEN=F.x1-F.x0;
         const ob=makeCrowdTex({key:'pullman1020'+F.k,homeHex:F.casa,awayHex:F.ospiti,width:LEN,isMobile:W()<700,soloCasa314:true,seedKey:'pullman1020_'+((club&&club.id)||'x')+'_'+F.k,
@@ -9406,7 +9411,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null}){
   return <div data-cpm="pullman1020" style={{position:"fixed",inset:0,zIndex:1000,background:"#0d1428",overflow:"hidden"}}>
     <div ref={ref} style={{position:"absolute",inset:0}}/>
     <div style={{position:"absolute",left:0,right:0,top:0,padding:"calc(env(safe-area-inset-top,0px) + 12px) 16px 0",display:"flex",alignItems:"center",justifyContent:"space-between",pointerEvents:"none"}}>
-      <div style={{fontFamily:FONT_TV,fontSize:FS.small,fontWeight:800,letterSpacing:1,color:"rgba(255,255,255,0.85)",textTransform:"uppercase",textShadow:"0 1px 3px rgba(0,0,0,0.8)"}}>In trasferta</div>
+      <div style={{fontFamily:FONT_TV,fontSize:FS.small,fontWeight:800,letterSpacing:1,color:"rgba(255,255,255,0.85)",textTransform:"uppercase",textShadow:"0 1px 3px rgba(0,0,0,0.8)"}}>{neu1361?"Campo neutro":"In trasferta"}</div>
       <button data-cpm="salta1020" onClick={()=>finisci('salta')} style={{pointerEvents:"auto",minHeight:44,minWidth:88,padding:"0 16px",borderRadius:RAD.pill,border:"1px solid rgba(255,255,255,0.35)",background:"rgba(10,12,18,0.62)",color:"#fff",fontWeight:800,fontSize:FS.body,cursor:"pointer"}}>Salta ⏭</button>
     </div>
     <div data-cpm="testo1020" style={{position:"absolute",left:16,right:16,bottom:"calc(env(safe-area-inset-bottom,0px) + 28px)",textAlign:"center",pointerEvents:"none"}}>
