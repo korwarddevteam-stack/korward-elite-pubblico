@@ -2669,6 +2669,7 @@ const getThisWeekMatchday=()=>{
         if(!d)return "error:nessun senatore";/* [giro 871] spogliatoio: i senatori vengono dalla rosa vera, nessun ripiego inventato */
         setPlayer(q=>({...q,sagas:{...(q.sagas||{}),[id]:{s:q.season||1,st:0,w:q.week||1,ch:[],d}}}));return true;
       }catch(e){return "error:"+(e&&e.message);}},
+      mateEcho1392:(q)=>mateEcho(q),/* [giro 1392] test-only: la voce dello spogliatoio su uno stato dato */
       patch:(o)=>{try{setPlayer(p=>({...p,...(o||{})}));return true;}catch(e){return "error:"+(e&&e.message);}},/* [7.303.0] iniezione di stato per le probe (test-only): evita il reload, che l'addInitScript sovrascriverebbe *//* [7.303.0] la probe pres-gk-kit deve poter pescare il PORTIERE vero della rosa *//* [7.297.0] la probe verifica CHI viene chiamato sul prato *//* [7.293.0] la probe stagione-trasferimento deve poter aprire il sotto-tab Coppe: le voci di nav non sono <button> *//* [7.262.0] la probe pro-offers-stable deve poter raggiungere la schermata delle offerte pro senza attraversare due stagioni U18 */
       bump:()=>{try{setNotif({msg:"probe",color:TH.text});setTimeout(()=>setNotif(null),60);return true;}catch(e){return "error:"+(e&&e.message);}},/* [7.262.0] forza un re-render del contenitore: e' proprio la condizione in cui le offerte si riestraevano */
       get:()=>({standings:(player.standings||[]).map(r=>({id:r.id||r.clubId,n:r.n||r.name,pts:r.pts||0})),/* [7.314.0] la probe del nome ex-club ha bisogno della classifica REALE (quella sintetica non sopravvive alla riconciliazione in migration) */season:player.season||1,week:player.week||1,lived:!!player.weekLived,screen,ovr:player.ovr,bank:player.bankBalance||0,academy24:player.academy24||null,beni24:player.beni24||[],coachTrust:player.coachTrust,legacy24:(function(){try{return{score:calcLegacyScore(player),pat:legacyPatrimonio24(player)};}catch(e){return null;}})(),invest24:player.invest24||null,investHist24:player.investHist24||[],popularity:player.popularity,logTop:(player.log||[]).slice(0,8),/* [7.990.0 F2] sonda accademia24 */injured:!!player.injured,goals:player.goals||0,matches:player.matches||0,club:player.club?.id,clubLg:player.club?.lg||null,standingsN:(player.standings||[]).length,gf:(player.standings||[]).reduce((a,t)=>a+(t.gf||0),0),ga:(player.standings||[]).reduce((a,t)=>a+(t.ga||0),0),contractDur:player.contract?.duration,/* [7.380.0 Procuratore] STATO DEL PROCURATORE nell'harness di carriera (test-only). Senza, il guardiano del CICLO DI VITA e' cieco: `get()` torna un riassunto fisso e `player()` non esiste, quindi la sonda leggeva un oggetto senza nessun campo dell'agente e concludeva «non accade mai» su un sistema che non stava nemmeno guardando. */ag:(function(){try{return{has:!!player.hasAgent,hint:(player.agentHint&&player.agentHint.due)||null,checkin:!!(player.agentCheckin&&player.agentCheckin.due),init:(player.agentInit&&player.agentInit.open)?player.agentInit.k:null,rapport:player.agent?player.agent.rapport:null,amb:player.agent?(player.agent.memory.amb||[]).slice():null,fee:(typeof agentHireFee==="function")?agentHireFee(player):null,bank:player.bankBalance||0};}catch(e){return null;}})(),vita:(function(){try{return{seen:Object.keys(player.vitaSeen||{}).length,ids:Object.keys(player.vitaSeen||{}),lastCat:player.vitaLastCat||null,next:player.vitaNext?player.vitaNext.id:null};}catch(e){return null;}})()/* [7.416.0] STATO VITA nell'harness (test-only): la stessa lezione del 7.380 — senza questo campo il guardiano del flusso reale legge un oggetto in cui il sistema non c'e' e conclude che il sistema non c'e' */}),
@@ -3293,6 +3294,11 @@ const getThisWeekMatchday=()=>{
     if((p.proStatus||"u18")!=="pro")return null;
     const tms=p.teammates||[];if(!tms.length)return null;
     const last=(p.matchHistory||[]).filter(m=>m&&!m.injured).slice(-1)[0];if(!last)return null;
+    const _no1392=typeof window!=='undefined'&&window.__CPM_NO_G1392;
+    /* [giro 1392 · PO-1619, testi contro fatti] l'ultima gara della squadra NON giocata dall'eroe (squalificato, non convocato,
+       svincolato, senza voto) faceva dire al mentore «Non hai segnato, ma hai fatto girare la squadra» e al rivale «Anche da te»:
+       nessun compagno commenta una gara che l'eroe non ha giocato. */
+    if(!_no1392&&(last.squalificato||last.nonConvocato||last.svincolato||last.rating==null))return null;
     const sn=p.season||1,wk=p.week||1;
     const seed=Math.abs(hashStr((p.name||"H")+"|mte|"+sn+"|"+wk+"|"+(last.opponent||"")))>>>0;
     const tm=tms[seed%tms.length];
@@ -3336,7 +3342,7 @@ const getThisWeekMatchday=()=>{
     }else if(A==="ex_capitano"){
       if(won)pool.push("ti fa un cenno d'intesa: «Così si tiene la barca dritta. Bravo.»");
       if(lost)pool.push("«L'ho vissuta mille volte. Si riparte, senza drammi. Ci sono.»");
-      if(gr)pool.push("«La fascia l'ho lasciata alla persona giusta. Continua a meritartela.»");
+      if(gr&&(p.isCaptain||_no1392))pool.push("«La fascia l'ho lasciata alla persona giusta. Continua a meritartela.»");/* [giro 1392] non dopo che il mister te l'ha tolta */
       if(scored)pool.push("applaude piano: «Il peso della maglia lo porti bene.»");
     }
     if(!pool.length){
