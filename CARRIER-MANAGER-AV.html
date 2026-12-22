@@ -26458,7 +26458,18 @@ function ThreeMatchView(props){
                    Punizione e rigore (bersaglio dentro i pali, uscita a meno di 1,05 m dal palo: misurato) restano com'erano. */
                 sr.current._z367=null;/* il punto deciso vale per questa sola conclusione */
                 if(_isShotHL&&hlOutcomeVariant==="wide"&&Math.abs(ballArcTgtZ)>=4.1&&!(typeof window!=='undefined'&&window.__CPM_NO_G367)){
-                  hlPostVX=0;hlPostVZ=0;hlPostVY=Math.min(2.2,1.2+(ballArcH||1.5)*0.5);sr.current._z367={k:P.hlSitKey,z:ballArcTgtZ};
+                  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1165)){
+                    /* [giro 1165 PO-1391, Antonio 22/12 «alcuni tiri sbagliati continuano ad essere molto sbilenchi, innaturali». Rosso __CPM_NO_G1165]
+                       IL TIRO FUORI NON MUORE SULLA LINEA. MISURATO (misura-367, 46 tiri fuori su 23 scene, corpi accesi): il pallone arrivava a x 48,5,
+                       un decimo PRIMA del piano dei pali, e li' si fermava (x massima 48,5 in 46 tiri su 46) con un rimbalzo verticale da fermo: una
+                       bordata da 25 m/s che si spegne di colpo accanto al palo. Ora il pallone tiene la direzione e meta' della velocita' del volo, passa
+                       la linea, rotola fino al cartellone di fondo (x 49,95) e ci rimbalza piano senza rientrare in campo. Niente spinta di lato inventata:
+                       la z segue solo il verso del tiro (il difetto che il giro 367 aveva chiuso resta chiuso). */
+                    const _d65=Math.max(ballArcDur||0.5,0.25),_sx65=hero?hero.position.x:ballArcTgtX-18,_sz65=hero?hero.position.z:ballArcTgtZ*0.5;
+                    let _vx65=(ballArcTgtX-_sx65)/_d65,_vz65=(ballArcTgtZ-_sz65)/_d65;const _sp65=Math.hypot(_vx65,_vz65);if(_sp65>34){_vx65*=34/_sp65;_vz65*=34/_sp65;}
+                    hlPostVX=Math.max(5,_vx65*0.6);hlPostVZ=_vz65*0.6;hlPostVY=ball.position.y>0.6?-1.5:0;sr.current._z367=null;sr.current._w1165={k:P.hlSitKey,rimb:0,x0:+ball.position.x.toFixed(2),z0:+ball.position.z.toFixed(2)};
+                  }
+                  else{hlPostVX=0;hlPostVZ=0;hlPostVY=Math.min(2.2,1.2+(ballArcH||1.5)*0.5);sr.current._z367={k:P.hlSitKey,z:ballArcTgtZ};}
                 }
                 else if(_isShotHL&&sr.current._presa1022&&sr.current._presa1022.p2112&&sr.current._presa1022.k===P.hlSitKey&&!(typeof window!=='undefined'&&(window.__CPM_NO_G2112C||window.__CPM_NO_G1022))){hlPostArcT=-1;hlPostArcType=null;hlPostVX=0;hlPostVZ=0;hlPostVY=0;}/* [giro hl2112] parata comoda: il pallone resta in mano, nessuna respinta */
                 else if(_isShotHL&&!(typeof window!=='undefined'&&window.__CPM_NO514)){
@@ -27046,7 +27057,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            {const _blk70=!(typeof window!=='undefined'&&window.__CPM_NO_MURO70)&&_sf83&&!_wide83&&!P.hlDef&&(P.hlOutcomeKind==="blocked"||P.hlOutcomeKind==="wall_blocked"||P.hlOutcomeKind==="intercepted");
             if(_blk70){if(sr.current._blkK70!==P.hlSitKey){sr.current._blkK70=P.hlSitKey;sr.current._blkX70=ball.position.x;}_tx83=Math.min(_tx83,sr.current._blkX70-3);}}
            if(sr.current._ok640!=null&&sr.current._ok640===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G640))_tx83=ball.position.x;/* [giro 640] dopo l'intercetto il pallone non scivola verso un punto d'assestamento (misurato: gi111 da x 43,4 a 38 con l'intercettore che lo inseguiva): resta dove il difensore l'ha fermato, e lui lo raccoglie */
-           if(!P.hlDef)ball.position.x+=(_tx83-ball.position.x)*Math.min(aDt*1.6,1);
+           const _w1165=_wide83&&_sf83&&!P.hlDef&&sr.current._w1165&&sr.current._w1165.k===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G1165);
+           if(_w1165){/* [giro 1165] il tiro fuori prosegue oltre la linea fino al cartellone di fondo, e non rientra in campo */
+             const W=sr.current._w1165;ball.position.x+=hlPostVX*aDt;hlPostVX*=(1-aDt*(ball.position.y>0.35?0.35:1.4));
+             if(ball.position.x>49.95){ball.position.x=49.95;hlPostVX=-Math.abs(hlPostVX)*0.3;hlPostVZ*=0.3;W.rimb++;}
+             if(ball.position.x>GOAL_LINE_X-0.1&&Math.abs(ball.position.z)<3.95&&Math.abs(W.z0)>=3.9){ball.position.z=(W.z0>=0?1:-1)*3.95;if(hlPostVZ*W.z0<0){hlPostVZ=0;hlPostVX*=0.5;W.rete=1;}}/* chi esce di poco attraversando lo specchio da fuori sbatte sull'esterno della rete, non ci entra */
+             if(ball.position.x<GOAL_LINE_X+0.35&&hlPostVX<0&&ball.position.x>W.x0){ball.position.x=Math.max(ball.position.x,GOAL_LINE_X+0.35);hlPostVX=0;}
+             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const L=(window.__CPM_W1165=window.__CPM_W1165||[]);let e=L[L.length-1];if(!e||e.k!==P.hlSitKey){e={k:P.hlSitKey,x0:W.x0,z0:W.z0,xMax:-99,zFin:null,xFin:null,rimb:0};if(L.length<60)L.push(e);}e.xMax=Math.max(e.xMax,+ball.position.x.toFixed(2));e.xFin=+ball.position.x.toFixed(2);e.zFin=+ball.position.z.toFixed(2);e.rimb=W.rimb;}catch(_e){}}}
+           else if(!P.hlDef)ball.position.x+=(_tx83-ball.position.x)*Math.min(aDt*1.6,1);
            /* [7.533.0 MP-0e — indagine 003, ipotesi H3] IL «FUORI» ESCE DALLO SPECCHIO: il settle del tiro
               wide/out/corner porta la x oltre la linea (AWAY_GOAL_X+2.5 ≈ 48,5) ma lasciava la z dov'era
               l'arco — un tiro «di poco a lato» quasi centrale moriva DENTRO lo specchio (|z|<3,66) col
