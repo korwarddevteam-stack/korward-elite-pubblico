@@ -12434,13 +12434,27 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(!(typeof window!=='undefined'&&window.__CPM_NO_G702)&&oppActType==="gk_dive"&&oppMesh&&oppMesh===awayGkMesh&&P.hlSuccess===true&&P.hlOutcomeKind==null&&!P.hlDef&&oppMesh._g702d!==sr.current._actSitKey403&&oppActT<0.2){
             const _pb7=sr.current._pb702;
             if(_pb7&&ball.position.x<oppMesh.position.x&&ball.position.x-_pb7.x>1e-3){
-              const _gz7=(oppMesh._divePz!=null?oppMesh._divePz:oppMesh.position.z),_zq7=ball.position.z+(ball.position.z-_pb7.z)*(oppMesh.position.x-ball.position.x)/(ball.position.x-_pb7.x);
+              let _gz7=(oppMesh._divePz!=null?oppMesh._divePz:oppMesh.position.z),_zq7=ball.position.z+(ball.position.z-_pb7.z)*(oppMesh.position.x-ball.position.x)/(ball.position.x-_pb7.x);
+              /* [giro 1232] PROVOCAZIONE solo sonda (__CPM_PROV1232, sotto cpmtest): il portiere sta sulla linea del pallone (0,15 u), il caso misurato del seme 13; e il tuffo non lo sposta di lato (piu' sotto) */
+              if(typeof window!=='undefined'&&window.__CPM_PROV1232&&(_CPM_TEST||_SIT_TEST)){_gz7=_zq7+0.15;oppMesh.position.z=_gz7;oppMesh._divePz=_gz7;}
               const _z0=(oppMesh._diveToZ!=null?oppMesh._diveToZ:_gz7);let _ge7=_z0,_es7="libero";
               if(Math.abs(_zq7-_z0)<1.3){_es7="accorciato";const _sd=Math.sign(_zq7-_gz7)||1;_ge7=_zq7-_sd*1.3;
                 if(Math.sign(_ge7-_gz7)!==_sd||Math.abs(_ge7-_gz7)<0.6){_es7="spiazzato";_ge7=clamp(_zq7-_sd*1.9,_gz7-4.5,_gz7+4.5);if(Math.abs(_ge7-_gz7)<0.6)_ge7=_gz7-_sd*0.6;}
                 oppMesh._diveToZ=_ge7;oppDiveDir=_ge7>=_gz7?1:-1;}
               oppMesh._g702d=sr.current._actSitKey403;
-              if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const _W=(window.__CPM_G702=window.__CPM_G702||[]);if(_W.length<200)_W.push({k:sr.current._actSitKey403,t:"driver",es:_es7,zq:+_zq7.toFixed(2),gz:+_gz7.toFixed(2),z0:+_z0.toFixed(2),z1:+_ge7.toFixed(2),oT:+oppActT.toFixed(2)});}catch(_e){}}}}
+              /* [giro 1232 PO-1459 «portiere che a volte parte in ritardo col tuffo», rosso __CPM_NO_G1232] SE IL PORTIERE NON FA IN TEMPO A
+                 TOGLIERSI, IL PALLONE GLI PASSA A LATO. MISURATO (misura-410-vere, seme 13 scena 6, tre partite insieme): passaggio in rete,
+                 pallone sul piano del portiere a 0,15 u da lui (zq -2,58, portiere -2,73); la decisione qui sopra lo spiazzava a 0,05 s di
+                 tuffo, ma il pallone arrivava 0,1 s dopo, col corpo ancora fermo: 0,46-0,53 u dal bacino visibile, 2 gol su 3. Ora, se il
+                 pallone attraverserebbe il portiere (meno di 0,9 u) (il tuffo parte troppo tardi per spostare il corpo), il pallone si allarga gradualmente
+                 dalla parte opposta al tuffo fino a 1,7 u da lui sul suo piano: un tiro che lo passa a fil di guanto, non attraverso il corpo. */
+              if(!(typeof window!=='undefined'&&window.__CPM_NO_G1232)){const _vx32=(ball.position.x-_pb7.x)/Math.max(aDt,1e-3),_tc32=(oppMesh.position.x-ball.position.x)/Math.max(_vx32,1e-3);
+                if(Math.abs(_zq7-_gz7)<0.9){/* il tempo che resta (_tc32) sul banco a pochi fotogrammi non e' affidabile: basta la geometria */const _sd32=(_ge7>=_gz7?-1:1);const _zt32=clamp(_gz7+_sd32*1.7,-3.35,3.35);/* 1,7 sul piano: il bacino visibile si sposta con la clip, misurato 1,18 con 1,3 */
+                  sr.current._b1232={k:sr.current._actSitKey403,dz:_zt32-_zq7,x0:ball.position.x,D:Math.max(0.3,oppMesh.position.x-ball.position.x),xg:oppMesh.position.x,fatto:0};}}
+              if(typeof window!=='undefined'&&window.__CPM_PROV1232&&(_CPM_TEST||_SIT_TEST))oppMesh._diveToZ=_gz7;/* [giro 1232] provocazione: il tuffo non sposta il corpo di lato (non fa in tempo), come a pochi fotogrammi al secondo */
+              if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const _W=(window.__CPM_G702=window.__CPM_G702||[]);if(_W.length<200)_W.push({k:sr.current._actSitKey403,t:"driver",es:_es7,zq:+_zq7.toFixed(2),gz:+_gz7.toFixed(2),z0:+_z0.toFixed(2),z1:+_ge7.toFixed(2),oT:+oppActT.toFixed(2),b1232:sr.current._b1232&&sr.current._b1232.k===sr.current._actSitKey403?+sr.current._b1232.dz.toFixed(2):null});}catch(_e){}}}}
+          {const B=sr.current._b1232;if(B){if(B.k!==sr.current._actSitKey403||!/^hl_result$/.test(P.matchPhase||''))sr.current._b1232=null;
+            else if(B.fatto<1){const f=clamp((ball.position.x-B.x0)/B.D,0,1);if(f>B.fatto){ball.position.z+=B.dz*(f-B.fatto);B.fatto=f;}}}}
           if(oppActType==="gk_dive"){// item 1 (5.49.0): tuffo CREDIBILE — estensione COMPLETA verso la palla, mani avanti, FACING FISSO, niente recoil/molla
             if(oppMesh._diveYaw!=null)oppMesh.rotation.y=oppMesh._diveYaw;
             const _dpz=(oppMesh._divePz||0),_dtz=(oppMesh._diveToZ!=null?oppMesh._diveToZ:_dpz+oppDiveDir*5);
