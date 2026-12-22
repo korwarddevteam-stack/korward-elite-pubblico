@@ -46555,7 +46555,19 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
        angoli) passano alla riga scelta, come per la regola 151C, cosi' tabellino e momentum non perdono conti. Lettura pura. */
     const _no167f=(typeof window!=='undefined'&&window.__CPM_NO_G167F);const _vec167=[];const _pr167=new Map();
     const _vec151=[];const _d151=(p,a,c)=>{const ax=a.x*1.05,ay=a.y*0.68,px=p.x*1.05,py=p.y*0.68;if(!c)return Math.hypot(px-ax,py-ay);const cx=c.x*1.05,cy=c.y*0.68,dx=cx-ax,dy=cy-ay,L=dx*dx+dy*dy;let u=L>0?((px-ax)*dx+(py-ay)*dy)/L:0;u=Math.max(0,Math.min(1,u));return Math.hypot(px-(ax+u*dx),py-(ay+u*dy));};
-    let best=null,bp=-1;for(const e of eventi){let pr=PRIO[e.t]!=null?PRIO[e.t]:1;if(e.t==='passaggio')pr=(e.fuori||e.kind==='lancio'||e.kind==='cambio')?4:3;if(e.t==='ricezione')pr=(e.da&&e.kind&&e.kind!=='lancio'&&e.kind!=='cambio'&&e.kind!=='cross')?3:1;
+    /* [giro 1390 · PO-1617, coordinatore 22/12 «la cronaca racconta le ammonizioni che il tabellino conta (minuto e giocatore
+       coerenti, senza riempire la cronaca di righe)»] MISURATO (giro 1354, 4 partite vere): il tabellino contava 1-4 ammonizioni per
+       squadra e la cronaca non ne diceva nessuna — l'evento del motore non aveva una riga. Il cartellino NON fa una riga sua: si
+       attacca alla riga del fallo dello stesso minuto (stesso giocatore), che per questo vince il respiro della costruzione e i
+       fatti minori (priorita' 8,5: sotto rigore e gol, sopra il tiro); senza fallo nel battito esce da solo. Rosso __CPM_NO_G1390. */
+    const _no1390=(typeof window!=='undefined'&&window.__CPM_NO_G1390);
+    const _carte1390=_no1390?[]:eventi.filter(x=>x&&(x.t==='ammonizione'||x.t==='espulsione')&&x.chi);
+    const _diFallo1390=(f)=>{if(!_carte1390.length||!f||(f.t!=='fallo'&&f.t!=='rigore'))return null;return _carte1390.find(c=>f.chi&&c.chi&&(c.chi.nome===f.chi.nome)&&(c.chi.team===f.chi.team))||null;};
+    if(typeof window!=='undefined'&&window.__CPM_REC){try{const _cv=eventi.filter(x=>x&&(x.t==='ammonizione'||x.t==='espulsione')&&x.chi);const w=(window.__CPM_C1390=window.__CPM_C1390||{visti:[],detti:0});for(const c of _cv)w.visti.push({m:nx,t:c.t,nome:c.chi.nome,team:c.chi.team});}catch(_e){}}
+    const _fallo1390=new Map();for(const c of _carte1390){const f=eventi.find(x=>x&&(x.t==='fallo'||x.t==='rigore')&&!_fallo1390.has(x)&&_diFallo1390(x)===c)||eventi.find(x=>x&&(x.t==='fallo'||x.t==='rigore')&&!_fallo1390.has(x)&&((x.chi&&x.chi.team)||x.lato)===(c.chi.team||c.lato));if(f)_fallo1390.set(f,c);}/* il giallo del reparto (src/14: puo' andare al compagno piu' vicino) sta sul fallo della sua squadra */
+    let best=null,bp=-1;for(const e of eventi){let pr=PRIO[e.t]!=null?PRIO[e.t]:1;
+      if(!_no1390&&(e.t==='ammonizione'||e.t==='espulsione'))pr=([..._fallo1390.values()].indexOf(e)>=0)?0:8.5;
+      if(!_no1390&&_fallo1390.has(e)&&e.t==='fallo')pr=Math.max(pr,8.5);if(e.t==='passaggio')pr=(e.fuori||e.kind==='lancio'||e.kind==='cambio')?4:3;if(e.t==='ricezione')pr=(e.da&&e.kind&&e.kind!=='lancio'&&e.kind!=='cambio'&&e.kind!=='cross')?3:1;
       if(!_no151c&&(e.t==='tiro'||e.t==='cross')&&e.from&&st&&st.palla&&_d151(st.palla,e.from,e.to||null)>15){pr=0.5;_vec151.push(e);}
       if(!_no167f&&e.t!=='gol'&&e.min!=null&&(e.min|0)<((nx|0)-1)){_pr167.set(e,pr);pr=Math.min(pr,0.4);_vec167.push(e);}
       if(pr>bp){bp=pr;best=e;}}
@@ -46609,7 +46621,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     else if(e.t==='intercetto'){txt=_pk(["✋ "+_nm(e.chi)+" legge il passaggio di "+_nm(e.da)+" e intercetta!","✋ Intercetto di "+_nm(e.chi)+": la palla cambia squadra."],"i");at="tackle";}
     else if(e.t==='recupero'){txt=_pk(["🔄 "+_nm(e.chi)+" raccoglie il pallone vagante "+_dove(e,l)+".","🔄 Palla recuperata da "+_nm(e.chi)+"."],"r");}
     else if(e.t==='palla_persa'){txt=_pk(["😬 "+_nm(e.chi)+" perde il controllo: palla vagante.","😬 Controllo sbagliato di "+_nm(e.chi)+"."],"pp");}
-    else if(e.t==='fallo'){const c=_nm(e.chi),su=_nm(e.su);ms={fouls:1};
+    else if(e.t==='fallo'){const c=_nm((_fallo1390.get(e)||{}).chi||e.chi),su=_nm(e.su);ms={fouls:1};/* [giro 1390] il giallo del reparto (src/14, giro 310): la riga nomina come autore chi prende il cartellino, non un altro */
       /* [giro 190 · PO-380a · G181-01] «fallo di un giocatore su un giocatore»: quando il motore non da' il nome di uno dei due,
          la riga non inventa un segnaposto — racconta il fallo con chi c'e' (o senza nomi). Rosso __CPM_NO_G190A. */
       const _anon190=(x,n)=>!x||!x.nome||/^un (giocatore|compagno)$/i.test(String(n).trim());
@@ -46621,6 +46633,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
           :_ks?_pk(["🟡 Fischia l'arbitro: fallo su "+su2+", punizione "+_dove(e,e.per||l)+".","🟡 "+su2+" viene steso: punizione per "+_club(e.per||l)+"."],"fl")
           :_pk(["🟡 Fischia l'arbitro: fallo, punizione "+_dove(e,e.per||l)+".","🟡 Contatto duro e fischio: punizione per "+_club(e.per||l)+"."],"fl");}
       else txt=_pk(["🟡 Fischia l'arbitro: fallo di "+c+" su "+su+", punizione "+_dove(e,e.per||l)+".","🟡 "+c+" stende "+su+": punizione per "+_club(e.per||l)+"."],"fl");}
+    else if(e.t==='ammonizione'||e.t==='espulsione'){const c=_nm(e.chi);txt=e.t==='ammonizione'?"🟨 Ammonito "+c+".":"🟥 Espulso "+c+(e.per==="seconda ammonizione"?" per doppia ammonizione":"")+": "+_club(e.chi.team||l)+" in dieci.";}/* [giro 1390] cartellino senza fallo nello stesso battito */
     else if(e.t==='rigore'){const c=_nm(e.chi),su=_nm(e.su);ms={fouls:1};txt=_pk(["📢 RIGORE! Fallo di "+c+" su "+su+" in piena area: l'arbitro indica il dischetto.","📢 RIGORE per "+_club(e.per||l)+": "+su+" atterrato in area da "+c+"!"],"rg");}
     else if(e.t==='rimessa'){txt=_pk(["⏸️ Palla sul fondo della fascia: rimessa laterale per "+_club(e.per||l)+".","↔️ Rimessa laterale per "+_club(e.per||l)+"."],"rm");}
     else if(e.t==='corner'&&e.dev){ms={corners:1};txt=_pk(["🚩 Calcio d'angolo per "+_club(e.per||l)+": il tiro deviato è uscito sul fondo.","🚩 Angolo per "+_club(e.per||l)+" dopo la deviazione."],"cr");}/* [giro 642] l'angolo nato dalla deviazione sul tiro */
@@ -46642,6 +46655,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     else if(e.t==='presa'){txt=_pk(["🧤 "+_nm(e.gk)+" esce e fa sua la palla alta.","🧤 Uscita sicura di "+_nm(e.gk)+"."],"pr");at="save";}
     else return null;
     if(!txt)return null;
+    if(_fallo1390.has(e)){const _c=_fallo1390.get(e);txt=txt+(_c.t==='ammonizione'?" 🟨 Giallo per "+_nm(_c.chi)+".":(_c.per==="seconda ammonizione"?" 🟥 Secondo giallo per ":" 🟥 Rosso diretto per ")+_nm(_c.chi)+": "+_club(_c.chi.team||l)+" in dieci.");}/* [giro 1390] il cartellino sulla riga del suo fallo */
     if(msPend167Ref.current){ms=Object.assign({},ms||{});const P=msPend167Ref.current;for(const k in P)ms[k]=(ms[k]|0)+P[k];msPend167Ref.current=null;}/* [giro 167] i conti dei fatti vecchi taciuti */
     const chiN=e.chi||e.da||e.gk||null;const aN=e.a||e.su||null;
     if(_carry151){ms=Object.assign({},ms||{});for(const k in _msC151)ms[k]=(ms[k]|0)+_msC151[k];}
