@@ -43,6 +43,15 @@ for (let i = 0; i < 80 * SEASONS && stag < SEASONS; i++) {
     continue;
   }
   await page.evaluate(() => window.__CPM_CAREER.dismiss());
+  if (process.env.VOCI) { await sleep(300);
+    await page.evaluate(() => { if ((document.body.innerText || '').includes('Voci dal club') || /DENTRO LA TESTA/i.test(document.body.innerText)) return; const h = [...document.querySelectorAll('button,[role=button],summary,div')].find(e => /^la tua settimana/i.test((e.innerText || '').trim()) && (e.innerText || '').length < 120); if (h) h.click(); });
+    await sleep(300); const V = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot();
+      const st = ordinaClassifica259(p.standings || [], (a, b) => (b.pts || 0) - (a.pts || 0)); const pos = st.findIndex(t => t && t.id === (p.club && p.club.id)) + 1;
+      const last = (p.matchHistory || []).filter(m => m && !m.injured).slice(-1)[0] || null;
+      const txt = document.body.innerText; const righe = txt.split('\n').filter(l => /presidente|mister|procuratore|curva|tifosi|compagn|«|»/i.test(l) && l.length > 25).slice(0, 60);
+      return { k: 'voci', s: p.season, w: p.week, pos, n: st.length, obj: (p.seasonObjectives || []).map(o => o.label), trust: p.coachTrust, cap: !!p.isCaptain, age: p.age, role: p.squadRole, agent: !!p.hasAgent,
+        last: last && { opp: last.opponent, won: last.won, drew: last.drew, g: last.goals, a: last.assists, r: last.rating, min: last.minutes, wk: last.week, s: last.season }, righe }; });
+    out.write(JSON.stringify(V) + '\n'); }/* [giro 1391] VOCI=1: le voci della Home accanto ai fatti */
   if (r.startsWith('error')) { console.log('ERR', r); break; }
 }
 const fin = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const x = { ...p }; ['calendar', 'log', 'social', 'standings'].forEach(k => delete x[k]); return x; });
