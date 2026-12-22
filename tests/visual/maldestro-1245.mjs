@@ -65,6 +65,7 @@ async function prestito() {
   for (let i = 0; i < 700; i++) {
     const r = await H.step(); if (typeof r === 'string' && r.startsWith('error:')) { dif(c, 'step ' + r); break; }
     const s = await H.snap(); if (!s) continue;
+    if (i % 60 === 0) ris(c, `diag passo ${i}: S${s.season}W${s.week} r=${r} schermata=${await H.screen()} club=${s.club && s.club.n} svincolato=${s.contractExpired} loan=${!!s.loan}`);
     if (s.season > stag0) { rit = true; ris(c, `rollover S${s.season}: club ${s.club && s.club.n} · loan ${JSON.stringify(s.loan)} · contratto ${JSON.stringify(s.contract)} · classifica ${(s.standings || []).length}`);
       if (s.loan && s.loan.type === 'prestito') dif(c, 'prestito semplice ancora attivo dopo il rollover');
       if (s.club && s.club.id !== clubPrima && !s.loan) dif(c, `fine prestito: non e' tornato al club madre (${s.club.n})`);
@@ -161,7 +162,7 @@ async function ricarica() {
 }
 async function doppio() {
   const c = 'doppio'; const H = await nuova(c);
-  const w0 = (await H.snap()).week;
+  for (let i = 0; i < 6; i++) await H.step(); /* superato il wizard d'apertura: i tocchi doppi si provano a stagione in corso */
   /* tocchi doppi sul tasto principale della Home, a distanza di pochi ms */
   const bottoni = [/vivi la settimana|vai al prossimo|avanti|prossima/i];
   for (let k = 0; k < 5; k++) {
