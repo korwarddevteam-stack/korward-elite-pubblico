@@ -34688,10 +34688,13 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
          _S2.cw=_vel?0.9:Math.max(0,Math.min(0.9,(_S2.cw||0)+(_on?1:-1)*Math.min(dt||0.016,0.05)*2.4));
          if(_m3&&_S2.cw>0){let _nx=hero.position.x-_m3.position.x,_nz=hero.position.z-_m3.position.z;{const _l=Math.hypot(_nx,_nz)||1;_nx/=_l;_nz/=_l;}
            const _cx=hero.position.x+_nx*7+_nz*1.6,_cz=hero.position.z+_nz*7-_nx*1.6,_cy=3.6,_w=_S2.cw;
+           /* uno scatto di scena di questo fotogramma (stacco, nascita) ha messo la camera sul bersaglio della regia PRIMA di questo blocco:
+              senza ripeterlo qui, a pochi fotogrammi al secondo il lerp riportava il controcampo troppo tardi (runner: battitore nel quadro 3/130) */
+           const _sn=!(typeof window!=='undefined'&&window.__CPM_NO_G2112F2)&&Math.abs(camera.position.x-tPx)+Math.abs(camera.position.y-tPy)+Math.abs(camera.position.z-tPz)<1e-4;
            tPx+=(_cx-tPx)*_w;tPy+=(_cy-tPy)*_w;tPz+=(_cz-tPz)*_w;
            /* sotto il velo dell'intro («Tocca per iniziare») la camera si mette subito in posto: il taglio non si vede, e col solo lerp
               arrivava a pallone gia' in volo (misurato: battitore fuori quadro per tutta la presa) */
-           if(_vel)camera.position.set(tPx,tPy,tPz);sr.current._vel2112=_vel;}}}
+           if(_vel||_sn)camera.position.set(tPx,tPy,tPz);_S2.sn=_sn;sr.current._vel2112=_vel;}}}
 if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.current._tr42||[]).push('lerp:'+tPx.toFixed(1)+','+tPy.toFixed(1)+','+tPz.toFixed(1)+'|'+tLx.toFixed(1)+','+tLz.toFixed(1));}catch(_e){}}/* [giro 42 testimone] */
             camera.position.x+=(tPx-camera.position.x)*kp;camera.position.y+=(tPy-camera.position.y)*kp;camera.position.z+=(tPz-camera.position.z)*kp;
       /* [7.507.0 codice 007 — IL BERSAGLIO DELLO SGUARDO E' LEGALE PRIMA DEL LERP]
@@ -34776,7 +34779,9 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
            const _mx=_m3.position.x*0.65+hero.position.x*0.35,_mz=_m3.position.z*0.65+hero.position.z*0.35,_w=_S2.cw;
            /* camera alle spalle del battitore, fuori dalla linea e alta sopra i cartelloni: battitore ed eroe nello stesso cono (dalla regia di sempre
               lo spazio fra i due superava la larghezza dello schermo in verticale, e il quadro dell'eroe lo teneva comunque al bordo) */
-           tLx+=(_mx-tLx)*_w;tLy+=(1.1-tLy)*_w;tLz+=(_mz-tLz)*_w;}}}
+           /* stesso discorso per lo sguardo: lo scatto di scena ha messo camLook sul bersaglio della regia prima di qui (misurato a processore rallentato: sguardo spostato di 10 u a scelta aperta) */
+           const _sl=!!_S2.sn;_S2.sn=false;/* lo scatto e' stato riconosciuto sulla posizione (qui il bersaglio dello sguardo e' gia' passato da altre mani) */
+           tLx+=(_mx-tLx)*_w;tLy+=(1.1-tLy)*_w;tLz+=(_mz-tLz)*_w;if(_sl)camLook.set(tLx,tLy,tLz);}}}
 if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.current._tr42||[]).push('arb:'+tPx.toFixed(1)+','+tPy.toFixed(1)+','+tPz.toFixed(1)+'|'+tLx.toFixed(1)+','+tLz.toFixed(1));}catch(_e){}}/* [giro 42 testimone] */
             if(!(typeof window!=='undefined'&&window.__CPM_NO521A)&&!P.ceremony&&!P.shootout){
         const _in5=sr.current._iner521||(sr.current._iner521={px:tPx,py:tPy,pz:tPz,lx:tLx,ly:tLy,lz:tLz});
