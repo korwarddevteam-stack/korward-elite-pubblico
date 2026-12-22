@@ -16,7 +16,12 @@ function carica(win) {
   const a = src.indexOf('function _gVerd()'), b = src.indexOf("try{if(typeof window!=='undefined'&&_CPM_TEST){window.__CPM_L394");
   assert.ok(a > 0 && b > a, 'blocco PO-394 trovato');
   // eslint-disable-next-line no-new-func
-  return Function('window', 'LEAGUE_PAIRS', src.slice(a, b) + '\nreturn {lottaSalvezza394,dentroOFuori394};')(win, [['Lega A', 'Lega B']]);
+  /* [giro 1207] dal giro 1207 src/08 ordina con la funzione unica della classifica (src/09, giro 259): la prendo da li' */
+  const s09 = fs.readFileSync(path.join(ROOT, 'src', '09-audio-scout-anagrafiche.jsx'), 'utf8');
+  const c = s09.indexOf('function ordinaClassifica259('), d = s09.indexOf('\n', s09.indexOf('return a.sort(', c));
+  assert.ok(c > 0 && d > c, 'funzione unica della classifica trovata');
+  const ord = Function('window', 'const _no259=()=>false;' + s09.slice(c, d) + '\nreturn ordinaClassifica259;')(win);
+  return Function('window', 'LEAGUE_PAIRS', 'ordinaClassifica259', src.slice(a, b) + '\nreturn {lottaSalvezza394,dentroOFuori394};')(win, [['Lega A', 'Lega B']], ord);
 }
 const F = carica({});
 const N = 20;

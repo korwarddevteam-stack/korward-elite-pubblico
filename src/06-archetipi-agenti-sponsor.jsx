@@ -608,7 +608,7 @@ function zonaEuropaAg(p,lg){
   const mia=p&&p.club&&(ov[p.club.id]||p.club.lg)===lg;const st=(p&&p.standings)||[];
   let ord=null,vera=false;
   if(mia&&st.some(r=>r&&(r.played|0)>0)){
-    const ids=st.slice().sort((a,b)=>(b.pts-a.pts)||((b.gf-b.ga)-(a.gf-a.ga))||((b.gf|0)-(a.gf|0))).map(r=>r.id||r.n);
+    const ids=ordinaClassifica259(st.slice(),(a,b)=>(b.pts-a.pts)||((b.gf-b.ga)-(a.gf-a.ga))||((b.gf|0)-(a.gf|0)))/* [giro 1207 · classifica-259] la funzione unica della classifica */.map(r=>r.id||r.n);
     ord=ids.map(id=>della.find(c=>c.id===id||c.n===id)).filter(Boolean);vera=ord.length>=n;}
   if(!vera)ord=della.slice().sort((a,b)=>((+b.p||60)+(sh[b.id]||0))-((+a.p||60)+(sh[a.id]||0))||a.n.localeCompare(b.n));
   return ord.slice(0,n).map((c,i)=>({club:c,pos:i+1,coppa:(typeof coppaPerPosto763==="function")?coppaPerPosto763(lg,i):"UCL",vera}));}
