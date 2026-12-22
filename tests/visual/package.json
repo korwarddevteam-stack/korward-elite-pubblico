@@ -128,6 +128,7 @@
     "arbitro-2112": "node arbitro-2112.mjs",
     "rigore-posti-2112": "node rigore-posti-2112.mjs",
     "rigore-camera-1244": "node rigore-camera-1244.mjs",
+    "cross-camera-1261": "node cross-camera-1261.mjs",
     "vincitore-2112": "node vincitore-2112.mjs",
     "portiere-410": "node portiere-410.mjs",
     "portiere-525": "node portiere-525.mjs",
