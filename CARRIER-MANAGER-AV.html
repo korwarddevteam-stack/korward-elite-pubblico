@@ -45649,11 +45649,21 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const [bus1020,setBus1020]=useState(null);const bus1020Ref=useRef(null);bus1020Ref.current=bus1020;
   const [pre714,setPre714]=useState(false);const pre714Ref=useRef(false);const avv714Ref=useRef(false);
   const _on714=()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G714)return false;if(_CPM_TEST&&!window.__CPM_COMEVERO703&&!window.__CPM_PRE714)return false;return true;}catch(_e){return false;}};
-  useEffect(()=>{avv714Ref.current=false;if(phase!=="formations"){setPre714(false);return;}if(!_on714())return;
+  /* [giro 1251 · PO-1478] LA SCENA SI PREPARA GIA' SUL PRE-PARTITA. Misurato (banco, CPU x2, percorso vero): restando 20 s sulle
+     formazioni tutta la preparazione (corpi, panchina, trame, compilazione, prova) finisce PRIMA del tocco e dopo il tocco non resta
+     nessun pezzo; con i pochi secondi che si passano di solito sulle formazioni invece finiva dopo, sotto l'attesa «Si entra in campo».
+     Ora la stessa scena nascosta parte gia' sul pre-partita (matchday) e resta montata passando alle formazioni (stesso elemento React).
+     Non parte se all'uscita dal pre-partita arrivera' il pullman o l'aereo (_vuole1020: due scene 3D insieme sul telefono), e «Gioca
+     solo i momenti salienti» diretto (setPhase playing dal pre-partita) la smonta come prima. Rosso __CPM_NO_G1251 = solo formazioni. */
+  const _g1251=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1251);
+  const _fasePre1251=(f)=>f==="formations"||(f==="matchday"&&_g1251());
+  useEffect(()=>{avv714Ref.current=false;if(!_fasePre1251(phase)){setPre714(false);return;}if(!_on714())return;
     if(bus1020)return;/* [giro 1020] col pullman a schermo la scena della partita aspetta che finisca */
+    if(phase==="matchday"&&_vuole1020())return;/* [giro 1251] il pullman arrivera' all'uscita: si aspetta le formazioni */
+    if(pre714)return;/* [giro 1251] gia' montata sul pre-partita: resta */
     const t=setTimeout(()=>{if(avv714Ref.current)return;/* clic gia' arrivato: la scena la monta il clic */setPre714(true);try{window.__CPM_PRE714V={via:performance.now()};}catch(_e){}},(typeof window!=='undefined'&&+window.__CPM_PRE714MS)||700);/* prima le formazioni si disegnano e si leggono */
     return()=>clearTimeout(t);},[phase,!!bus1020]);
-  const _pre714v=pre714&&phase==="formations";pre714Ref.current=_pre714v;
+  const _pre714v=pre714&&_fasePre1251(phase);pre714Ref.current=_pre714v;
   /* [giro 854 · PO-975] LO SPOGLIATOIO PRIMA DELLA PARTITA: nelle partite che contano «Ingresso in campo» passa prima dalla scena dello
      spogliatoio (src/16 Spogliatoio854), che alla fine (o a «Salta») richiama questo stesso avvio. «Salta l'ingresso» (dest playing) no.
      Sotto ?cpmtest=1 solo con window.__CPM_SPOG854. Rosso __CPM_NO_G854. */
@@ -45661,6 +45671,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      (pullman1020, src/16) la prima volta si vede la scena del pullman, poi le formazioni. Mentre e' a schermo la scena della partita
      non si prepara (giro 714): due scene 3D insieme sul telefono. Sotto ?cpmtest=1 solo con window.__CPM_PUL1020_ON
      (__CPM_PUL1020_FORZA = anche fuori dalle trasferte che contano). Rosso __CPM_NO_G1020. */
+  /* [giro 1251] la stessa decisione del pullman senza aprirlo: la usa la preparazione della scena sul pre-partita */
+  function _vuole1020(){try{if(typeof pullman1020!=='function'||(typeof window!=='undefined'&&window.__CPM_NO_G1020))return false;
+    if(_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_PUL1020_ON))return false;if(_g294&&tattica294Ref.current)return false;
+    if(_CPM_TEST&&!!window.__CPM_PUL1020_FORZA)return true;
+    const peso=context==="trial"?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);
+    return !!pullman1020({context,isHome:isMatchHome,peso,player});}catch(_e){return false;}}
   const _apri1020=()=>{try{if(typeof pullman1020!=='function'||(typeof window!=='undefined'&&window.__CPM_NO_G1020))return;
     if(_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_PUL1020_ON))return;
     const forza=_CPM_TEST&&!!window.__CPM_PUL1020_FORZA;
@@ -46783,7 +46799,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   /* [giro 903 · PO-454, decisione PO giro 195 «dalla seconda partita ricorda il modo scelto, un tasto solo con ‹cambia›»] la condizione e
      l'azione di «Gioca solo i momenti salienti» stanno qui UNA volta: le usano il tasto della pre-partita e il modo ricordato. */
   const _solo903=()=>!!(_g243&&!soloHL&&(!benchStart||_g253)&&(_g246||(context!=="trial"&&!primoProvino&&player.proStatus==="pro"))&&!player.injured&&!(typeof window!=="undefined"&&window.__CPM_NO_G166));
-  const _soloVia903=()=>{soloScelto243Ref.current=true;setSoloScelto243(true);if(_g246)handleGoToFormations();/* [giro 246] «Vedere sempre l'ingresso»: formazioni → ingresso → partita a soli salienti */else setPhase("playing");};
+  const _soloVia903=()=>{soloScelto243Ref.current=true;setSoloScelto243(true);if(_g246)handleGoToFormations();/* [giro 246] «Vedere sempre l'ingresso»: formazioni → ingresso → partita a soli salienti */else{setPre714(false);/* [giro 1251] dal pre-partita dritti in campo: la scena nascosta si smonta come prima del giro */setPhase("playing");}};
   const _rec903=(m)=>{try{if(onModo903&&context!=="trial"&&!primoProvino)onModo903(m);}catch(_e){}};
   const handleGoToFormations=async()=>{
     cpmTimelineReset(); cpmEmit("MatchStart",{opponent:(opponent&&(opponent.n||opponent.name))||null});// LMQP-1
