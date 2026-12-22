@@ -739,7 +739,7 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
         </div>
       </div>{/* end cpm-create */}
       </Card>
-      {_g401()&&<div data-cpm="crea401-barra" style={{position:"sticky",bottom:0,zIndex:5,maxWidth:900,margin:SP.sm+"px auto 0",padding:SP.sm+"px 0 "+SP.xs+"px",background:TINTE.bg,boxShadow:"0 -14px 18px -6px "+TINTE.bg}}>{/* [giro 401 · PO-672] l'azione principale sta sempre a schermo: al telefono era a 1.217 px su 915 (misurato), sotto tutta la creazione */}
+      {_g401()&&<div data-cpm="crea401-barra" style={{position:"sticky",bottom:0,zIndex:5,maxWidth:900,margin:SP.sm+"px auto 0",padding:SP.sm+"px 0 "+SP.xs+"px",background:TINTE.bg,boxShadow:"0 -14px 18px -6px "+TINTE.bg+((typeof window!=='undefined'&&window.__CPM_NO_G1295)?"":(", 0 40px 0 0 "+TINTE.bg))}}>{/* [giro 1295] sotto la barra, nel margine dello scorritore, si vedevano i tasti «Destro / Sinistro» che passavano: il fondo continua fino al bordo */}{/* [giro 401 · PO-672] l'azione principale sta sempre a schermo: al telefono era a 1.217 px su 915 (misurato), sotto tutta la creazione */}
         <Btn onClick={go} disabled={!name.trim()} fw data-cpm="crea-avanti-v2" style={{padding:"14px",minHeight:54,fontSize:FS.bodyLg,background:TINTE.testo,color:TINTE.bg,fontFamily:FONT_TV,fontWeight:800,textTransform:"uppercase",letterSpacing:".06em"}}>Inizia i provini →</Btn>
         <div aria-live="polite" style={{textAlign:"center",fontSize:FS.caption,color:TH.muted,marginTop:4,minHeight:"1.3em"}}>{name.trim()?"Passo 2: tre provini davanti agli osservatori":"Scrivi il tuo nome per iniziare"}</div>
       </div>}
