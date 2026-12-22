@@ -136,7 +136,7 @@
     "suola-1072": "node suola-1072.mjs && CPM_PROVA_ROSSO=1 node suola-1072.mjs",
     "volti-1073": "node volti-1073.mjs && CPM_PROVA_ROSSO=1 node volti-1073.mjs",
     "memoria-1076": "node memoria-1076.mjs && CPM_PROVA_ROSSO=1 node memoria-1076.mjs",
-    "tele-mf": "CPM_TELE275=410x810 CPM_PULISCI_OGNI275=1 CPM_CARRIERA1235=1 CPM_PARTITE275=6 CPM_VIAHOOK275=1 node memoria-275.mjs && CPM_ROSSO=__CPM_NO_GMF3 CPM_TELE275=410x810 CPM_PULISCI_OGNI275=1 CPM_CARRIERA1235=1 CPM_PARTITE275=6 CPM_VIAHOOK275=1 node memoria-275.mjs",
+    "tele-mf": "CPM_TELE275=410x810 CPM_PULISCI_OGNI275=1 CPM_CARRIERA1235=1 CPM_PARTITE275=12 CPM_VIAHOOK275=1 node memoria-275.mjs && CPM_ROSSO=__CPM_NO_GMF3 CPM_TELE275=410x810 CPM_PULISCI_OGNI275=1 CPM_CARRIERA1235=1 CPM_PARTITE275=12 CPM_VIAHOOK275=1 node memoria-275.mjs",
     "contesti-mf": "node contesti-mf.mjs && CPM_PROVA_ROSSO=1 node contesti-mf.mjs && CPM_PROVA_ROSSO=2 node contesti-mf.mjs",
     "parata-1074": "node parata-1074.mjs && CPM_PROVA_ROSSO=1 node parata-1074.mjs",
     "misura-1075": "node misura-1075.mjs && CPM_PROVA_ROSSO=1 node misura-1075.mjs",
