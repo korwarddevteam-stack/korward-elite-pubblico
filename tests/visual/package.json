@@ -1119,6 +1119,7 @@
     "nazionale-1291": "node nazionale-1291.mjs && CPM_ROSSO=1 node nazionale-1291.mjs",
     "spogliatoio-1292": "node spogliatoio-1292.mjs && CPM_ROSSO=1 node spogliatoio-1292.mjs",
     "profilo-1293": "node profilo-1293.mjs && CPM_ROSSO=1 node profilo-1293.mjs",
+    "rosa-1294": "node rosa-1294.mjs && CPM_ROSSO=1 node rosa-1294.mjs",
     "offerta-1247": "node offerta-1247.mjs && node offerta-1247.mjs --rosso",
     "mister-1248": "node mister-1248.mjs && node mister-1248.mjs --rosso",
     "avviso-1249": "node avviso-1249.mjs && node avviso-1249.mjs --rosso",
