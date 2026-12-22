@@ -393,7 +393,7 @@ function stadiumConfigFor(club,evo){
   const cfg={template:tplId,name:isU18?(((typeof getStadiumName==="function")?getStadiumName(club):"Campo")+" · Campo Primavera"):((typeof getStadiumName==="function")?getStadiumName(club):"Stadio"),atmo,
     capacity,prestige:p,modernity,rings:tpl.rings,corner:_cornerJ,roof:tpl.roof,tower:tpl.tower,
     fence:tpl.fence,standH:tpl.standH*_jH,dist:tpl.dist*_jD,roofTone:_roofTone,wallTone:_wallTone,megaCurva:!!tpl.megaCurva,asym:!!tpl.asym,
-    screens:p>82?2:1,ledBoards:modernity>0.55,seatCol:(club&&club.c)||"#8a8a92",seatCol2:(club&&club.c2)||"#3a3a44",seatScheme:isU18?0:((h>>>27)%4),/* [giro 1239 parte 3] colori dei seggiolini */
+    screens:p>82?2:1,ledBoards:modernity>0.55,seatCol:(club&&club.c)||"#8a8a92",seatCol2:(club&&club.c2)||"#3a3a44",seatScheme:isU18?0:((h>>>27)%4),tinta1239:isU18?0:(Math.abs(hashStr(String((club&&(club.id||club.n))||'c')+'|tinta1239'))%5),/* [giro 1239 parte 3] colori dei seggiolini */
     style:(typeof getStadiumStyle==="function")?getStadiumStyle(club):0,kind:tpl.kind||null};
   return (club&&club.stadium)?{...cfg,...club.stadium}:cfg;
 }
