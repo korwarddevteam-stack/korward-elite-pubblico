@@ -37351,8 +37351,12 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
          il pallone vola a parabola (apice +1,6 u) fino all'eroe, che lo riceve sul petto e lo lascia cadere ai piedi. Ultimo scrittore prima
          del disegno, come la presa 1022. Testimone __CPM_R2112 {f: fase, d: distanza pallone-mani, k: mani a bersaglio, h: quota}. */
       {const _P2=propsRef.current||{},_SS=_P2.stagedSpot&&_P2.stagedSpot.current,_R=sr.current;
-       const _ok2112=!(typeof window!=='undefined'&&window.__CPM_NO_G2112F)&&_SS&&_SS.at==="throw"&&_SS.taker!=null&&/^hl_(intro|move|choose)$/.test(String(_P2.matchPhase||''));
        const _st=_R._thr2112;
+       /* [giro 1165, rosso __CPM_NO_G1165C] la scelta toccata a pallone ancora in mano o in volo (buildup-sync gi83: 15,6 u in un fotogramma
+          all'ingresso della costruzione) non lo teletrasporta ai piedi dell'eroe: la rimessa finisce il suo volo anche nell'esito, poi la
+          costruzione prosegue col pallone gia' all'eroe. */
+       const _fin1165=!(typeof window!=='undefined'&&window.__CPM_NO_G1165C)&&_P2.matchPhase==='hl_result'&&_st&&_st.k===_P2.hlSitKey&&_st.f!=='fine';
+       const _ok2112=!(typeof window!=='undefined'&&window.__CPM_NO_G2112F)&&_SS&&_SS.at==="throw"&&_SS.taker!=null&&(/^hl_(intro|move|choose)$/.test(String(_P2.matchPhase||''))||_fin1165);
        if(_st&&(!_ok2112||_st.k!==_P2.hlSitKey)){if(_st.ik){try{_dis1025(_st.ik);}catch(_e){}}_R._thr2112=null;}
        if(_ok2112){try{
          let S=_R._thr2112;if(!S)S=_R._thr2112={k:_P2.hlSitKey,f:'mano',ik:null,t:0};
@@ -37364,7 +37368,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
            _r2.updateMatrixWorld(true);_PB.te.getWorldPosition(_V[0]);
            let _nx=hero.position.x-_V[0].x,_nz=hero.position.z-_V[0].z;{const _l=Math.hypot(_nx,_nz)||1;_nx/=_l;_nz/=_l;}
            const _dtt=Math.min(dt||0.016,0.05);
-           if(S.f==='mano'&&_SS.lancio2112)S.f='lancio',S.t=0;
+           if(S.f==='mano'&&(_SS.lancio2112||_fin1165))S.f='lancio',S.t=0;
            /* il pallone sopra la testa, un filo avanti */
            _V[1].set(_V[0].x+_nx*0.06,_V[0].y+0.30,_V[0].z+_nz*0.06);
            if(S.f==='lancio'){S.t+=_dtt;const u=Math.min(1,S.t/0.25);_V[1].set(_V[0].x+_nx*(0.06+0.42*u),_V[0].y+0.30-0.12*u,_V[0].z+_nz*(0.06+0.42*u));

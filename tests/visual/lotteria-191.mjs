@@ -95,7 +95,10 @@ if (process.env.CPM_FOTO) {
 }
 
 const esiti = []; let ok = true;
-const vT = await braccio('telefono', []); stampa(vT); const vP = await braccio('pc', []); stampa(vP);
+let vT = await braccio('telefono', []); stampa(vT);
+/* [giro 1165] primo braccio a cache fredda: sul runner del treno e' uscito CIECO (0 cambi di tiratore registrati, 0 errori) e verde alla
+   ripresa. Un braccio cieco si ripete UNA volta, dichiarato; se resta cieco il giudizio sotto resta rosso. */
+if (!giudica(vT).n) { console.log('   braccio telefono cieco (0 cambi): ripetuto una volta'); vT = await braccio('telefono', []); stampa(vT); } const vP = await braccio('pc', []); stampa(vP);
 for (const v of [vT, vP]) { const g = giudica(v);
   const pass = v.errs === 0 && g.n >= 3 && g.stacco === g.n && g.sguardoOk === g.n && g.portiereOk === g.n;
   esiti.push(`${pass ? '✅' : '❌'} verde ${v.schermo}: ${g.n} cambi · stacco ${g.stacco}/${g.n} · sguardo <=${SOGLIA_ANG}° ${g.sguardoOk}/${g.n} (max ${g.angMax}°, non giudicati ${g.sguardoNG}) · senza portiere altrui ${g.portiereOk}/${g.n} (non giudicati ${g.portiereNG})`); ok = ok && pass; }

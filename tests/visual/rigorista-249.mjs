@@ -37,7 +37,9 @@ const leggi = (r) => { const x = r.J && r.J.res && r.J.res[0]; if (!x || !(x.fin
   return { rig, battEroe, scene, comp, k3, errs: x.errs, score: x.score }; };
 
 /* B · le tre partite in parallelo, mentre A gira nel processo principale */
-const pB = Promise.all([gioca('senza', { CPM_SENZA_PREMIO: '1' }), gioca('con', {}), gioca('rosso', { CPM_SENZA_PREMIO: '1', CPM_ROSSO249: '1' })]);
+/* [giro 1165] dal PO-416 l'eroe del salvataggio S12 (ovr 93) e' PRIMO nella gerarchia dei tiratori e calcia lui anche senza premio
+   (lo giudica rigoristi-416): qui si giudica la regola del 249 senza gerarchia, come rigorista-257 (CPM_NO416 in tutti i bracci B). */
+const pB = Promise.all([gioca('senza', { CPM_SENZA_PREMIO: '1', CPM_NO416: '1' }), gioca('con', { CPM_NO416: '1' }), gioca('rosso', { CPM_SENZA_PREMIO: '1', CPM_ROSSO249: '1', CPM_NO416: '1' })]);
 /* A · motore */
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const A = {};
