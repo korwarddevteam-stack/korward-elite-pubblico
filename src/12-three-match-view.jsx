@@ -12784,7 +12784,32 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         if(typeof window!=='undefined'&&window.__CPM_COL618!==undefined&&sr.current._pkCol415){try{const _g8=window.__CPM_COL618;_g8.drv=(_g8.drv|0);_g8.act=oppActType||null;_g8.res=isResult?1:0;_g8.km=(sr.current._pkCol415.k===P.hlSitKey)?1:0;}catch(_e){}}
         if(sr.current._pkCol415&&sr.current._pkCol415.k===P.hlSitKey&&isResult&&!oppActType){const _pc415=sr.current._pkCol415.m;
           if(typeof window!=='undefined'&&window.__CPM_COL618!==undefined){try{window.__CPM_COL618.drv=(window.__CPM_COL618.drv|0)+1;}catch(_e){}}
-          if(_pc415&&Math.hypot(ball.position.x-_pc415.position.x,ball.position.z-_pc415.position.z)>1.2)animOne(_pc415,ball.position.x,ball.position.z,aDt,ak,ball.position.x,ball.position.z);}
+          const _q63=sr.current._c1263,_no63=typeof window!=='undefined'&&!!window.__CPM_NO_G1263;
+          if(_pc415&&!(_q63&&_q63.k===P.hlSitKey&&_q63.m===_pc415)&&Math.hypot(ball.position.x-_pc415.position.x,ball.position.z-_pc415.position.z)>1.2)animOne(_pc415,ball.position.x,ball.position.z,aDt,ak,ball.position.x,ball.position.z);
+          /* [giro 1263 PO-1490, rosso __CPM_NO_G1263] CHI RACCOGLIE IL PALLONE LO GIOCA, NON GLI RESTA ACCANTO. Il raccoglitore del 7.618 andava fino a
+             1,2 u dal pallone e li' si fermava: partita vera (seme 44, notte, 51', «Sterzata esterna e cross» intercettato) il pallone restava
+             fermo in mezzo all'area fra OKORO e il nostro HUGHES per tutto il resto dell'esito (5 fotogrammi, 89,1/47 logici, nd 0,9-1,2), con la
+             scritta «Passaggio intercettato». Ora, arrivato, il raccoglitore se lo porta al piede e lo conduce fuori dalla zona del pericolo: verso
+             la sua meta' campo e verso la fascia del pallone, al massimo 8 u, poi si ferma col pallone al piede. La presa si chiude a 6 u/s dal
+             punto in cui stava il pallone (come il giro 998: mai un salto). Corpo: questo driver (il raccoglitore e' fuori da formazione e
+             separazione). Pallone: scritto solo qui, firmato «raccoglitore1263» (_ws524 63). */
+          else if(_pc415&&!_no63&&!ballArcActive){
+            let _q=_q63;
+            if(!_q||_q.k!==P.hlSitKey||_q.m!==_pc415){_q=null;sr.current._c1263=null;
+              if(Math.hypot(ball.position.x-_pc415.position.x,ball.position.z-_pc415.position.z)<=1.2){
+                let _vx=-1,_vz=(ball.position.z>=0?1:-1)*0.45;const _vl=Math.hypot(_vx,_vz);_vx/=_vl;_vz/=_vl;
+                const _fx=_pc415.position.x+_vx*0.6,_fz=_pc415.position.z+_vz*0.6;
+                _q=sr.current._c1263={k:P.hlSitKey,m:_pc415,vx:_vx,vz:_vz,p0x:_pc415.position.x,p0z:_pc415.position.z,ox:ball.position.x-_fx,oz:ball.position.z-_fz,f:0,t:0};
+                hlPostVX=0;hlPostVZ=0;hlPostVY=0;}}
+            if(_q){_q.t+=aDt;
+              const _run=Math.hypot(_pc415.position.x-_q.p0x,_pc415.position.z-_q.p0z);
+              if(!_q.f&&(_run>=8||_q.t>3.5)){_q.f=1;_q.fx=_pc415.position.x;_q.fz=_pc415.position.z;}
+              const _tx=_q.f?_q.fx:clamp(_pc415.position.x+_q.vx*3,-47,47),_tz=_q.f?_q.fz:clamp(_pc415.position.z+_q.vz*3,-31,31);
+              if(!_q.f)animOne(_pc415,_tx,_tz,aDt,ak,_tx,_tz);
+              {const _o=Math.hypot(_q.ox,_q.oz);if(_o>1e-4){const _k=Math.max(0,_o-6*aDt)/_o;_q.ox*=_k;_q.oz*=_k;}}
+              ball.position.x=_pc415.position.x+_q.vx*0.6+_q.ox;ball.position.z=_pc415.position.z+_q.vz*0.6+_q.oz;
+              if((sr.current._ws524=63)&&sr.current._bj0){sr.current._bj0.src='raccoglitore1263';sr.current._bj0.srcs.push('raccoglitore1263');}
+              if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1263)){try{window.__CPM_R1263={k:String(_q.k),corsa:+_run.toFixed(1),fermo:_q.f,piede:+Math.hypot(ball.position.x-(_pc415.position.x+_q.vx*0.6),ball.position.z-(_pc415.position.z+_q.vz*0.6)).toFixed(2),bx:+ball.position.x.toFixed(1)};}catch(_e){}}}}}
         /* [7.415.0 collaudo PO gi71 «il dribbling non e' chiaro»] IL VINCITORE SI PRENDE IL PALLONE.
            Il 7.249 poka la palla via ≤9u «e' lui che viene a prendersela» — ma nessun codice lo faceva
            andare: misurato su tre repliche, a fine scena il pallone giaceva SOLO (avversario piu'
