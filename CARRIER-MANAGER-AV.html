@@ -70410,6 +70410,16 @@ const _no1254=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1254;
    Ora si usa il nome che la voce di calendario porta gia' (md.competition) e, nello storico, andata per le giornate 1-4 e ritorno per
    le 5-8 (le prime quattro si giocano nella stagione prima). Rosso window.__CPM_NO_G1351 = le parole di prima. */
 const _no1351=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1351;
+/* [giro 1353 · PO-1580] carriera lunga contro i fatti: chi resta svincolato TUTTA la stagione (contratto scaduto, «non puoi
+   giocare con il club», giri 94/198/913) riceveva lo stesso nel palmares lo scudetto e la Coppa vinti dal club che lo aveva lasciato
+   (misurato: tre stagioni svincolato a 0 presenze, 2 campionati e 2 coppe in bacheca) e l'albo segnava quel titolo come suo.
+   svincAnno1353 = la stagione s ha gare registrate e sono TUTTE da svincolato. Rosso: window.__CPM_NO_G1353. */
+const _no1353=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1353;
+function svincAnno1353(p,s){if(_no1353()||!p||(p.proStatus||"u18")!=="pro")return false;const sn=s==null?(p.season||1):s;
+  const m=(p.matchHistory||[]).filter(x=>x&&(x.season||1)===sn&&!x.national);return m.length>0&&m.every(x=>!!x.svincolato);}
+/* i trofei di club della stagione s tolti (restano quelli della Nazionale) */
+function trofeiSvinc1353(p,tr,s){if(!svincAnno1353(p,s))return tr;const sn=s==null?(p.season||1):s;
+  return (tr||[]).filter(t=>!(t&&(t.season||0)===sn&&!t.isNational&&t.type!=="int"));}
 function compNaz1351(md,vecchio){if(_no1351()||!md||!md.q440)return vecchio;return md.competition||vecchio;}
 function storiaNaz1351(p,md,vecchio){if(_no1351()||!md||!md.q440)return vecchio;const c=p&&p.cammino440;
   const t=(c&&c.sT===md.s440&&c.tipo)||(String(md.competition||"").match(/Qualificazioni (\S+)/)||[])[1]||"Europeo";
@@ -79371,7 +79381,7 @@ const getThisWeekMatchday=()=>{
       setPlayer(p=>{
         if((p.seasonClosedAt||0)===(p.season||1))return p;// [6.74.0 QA-4] idempotenza: reload sulla schermata premi → il blocco NON si riesegue (prima: trofeo campione duplicato, palloni d'oro doppi, morale/popolarità premi 2×, history duplicata, rivale invecchiato 2×)
         const hist={season:p.season,club:p.club?.name||p.club?.n,clubId:p.club?.id,goals:p.goals,assists:p.assists,matches:p.matches,ovr:p.ovr,league:p.club?.lg,leagueGoals:(typeof leagueGoalsOf==="function"?leagueGoalsOf(p):(p.goals||0))};/* [7.262.0] il campo leagueGoals del 7.261.0 era finito SOLO su prevHist (rollover) — ma sul percorso pro prevHist NON viene mai pushato (24612 salta se la stagione e' gia' archiviata, e la chiusura qui sotto l'ha appena archiviata con `hist`): il fix delle ASPETTATIVE era di fatto inerte. Ora il campo sta sul writer che atterra davvero *//* [6.74.0 QA-16] +league: la Hall of Fame confrontava con la prima lega del DB perché l'entry non salvava la lega */
-        const newTrophies=isChampion?[...(p.trophies||[]),{season:p.season,club:p.club?.n||p.club?.name,league:p.club?.lg}]:(p.trophies||[]);
+        const newTrophies=trofeiSvinc1353(p,isChampion?[...(p.trophies||[]),{season:p.season,club:p.club?.n||p.club?.name,league:p.club?.lg}]:(p.trophies||[]),p.season);/* [giro 1353] da svincolato tutta la stagione: nessun trofeo del club */
         // worldMemory: record gol stagione
         let newMem=[...(p.worldMemory||[])];
         const seasonGoals=p.goals||0;
@@ -80436,7 +80446,7 @@ const getThisWeekMatchday=()=>{
       // Sprint 28: leagueArchive — record this season's result
       const champion=sortedForShifts[0];
       const relegated=nT>3?sortedForShifts.slice(nT-3).map(t=>t.n||t.id):[];
-      const archiveEntry={season:p.season||1,league:p.club?.lg||"–",champion:champion?.n||"–",championId:champion?.id||"–",playerClub:p.club?.n||"–",playerClubId:p.club?.id||p.club?.n||"–"/* [7.123.0] ID del club per lo storico piazzamenti robusto ai rinomini */,playerPos:(p.standings||[]).length>0?sortedForShifts.findIndex(t=>(t.id&&t.id===(p.club?.id||p.club?.n))||(t.n&&t.n===(p.club?.n||p.club?.id)))+1:0,playerGoals:p.goals||0,playerAssists:p.assists||0,relegated,isPlayerCupChamp:p.cup?.champion===true,isPlayerEuroChamp:(p.euro?.champion||false)||(p.euroMondiale?.champion||false),euroComp:(p.euro&&p.euro.champion&&p.euro.competition)||null,cupR:p.cup?(p.cup.champion?"W":(p.cup.round||1)):null,euroPlayed:(p.euro&&p.euro.competition)||null,euroEnd:p.euro?(p.euro.champion?"W":(p.euro.phase==="eliminated"?(((p.euro.koResults||[]).length>0)?"ko":"group"):(p.euro.phase||"group"))):null}; // Sprint 103 · [7.35.1] euroComp: QUALE coppa hai vinto · [7.36.0 collaudo PO «storico dei piazzamenti nelle varie competizioni»] cupR/euroPlayed/euroEnd: TURNO raggiunto in Coppa e fase Europa per lo storico del Tab Club
+      const archiveEntry={season:p.season||1,league:p.club?.lg||"–",champion:champion?.n||"–",championId:champion?.id||"–",playerClub:p.club?.n||"–",playerClubId:p.club?.id||p.club?.n||"–"/* [7.123.0] ID del club per lo storico piazzamenti robusto ai rinomini */,playerPos:svincAnno1353(p)?0:(p.standings||[]).length>0?sortedForShifts.findIndex(t=>(t.id&&t.id===(p.club?.id||p.club?.n))||(t.n&&t.n===(p.club?.n||p.club?.id)))+1:0,playerGoals:p.goals||0,playerAssists:p.assists||0,relegated,isPlayerCupChamp:p.cup?.champion===true&&!svincAnno1353(p),isPlayerEuroChamp:((p.euro?.champion||false)&&!svincAnno1353(p))||(p.euroMondiale?.champion||false),...(svincAnno1353(p)?{svinc1353:true}:{}),/* [giro 1353] */euroComp:(p.euro&&p.euro.champion&&p.euro.competition)||null,cupR:p.cup?(p.cup.champion?"W":(p.cup.round||1)):null,euroPlayed:(p.euro&&p.euro.competition)||null,euroEnd:p.euro?(p.euro.champion?"W":(p.euro.phase==="eliminated"?(((p.euro.koResults||[]).length>0)?"ko":"group"):(p.euro.phase||"group"))):null}; // Sprint 103 · [7.35.1] euroComp: QUALE coppa hai vinto · [7.36.0 collaudo PO «storico dei piazzamenti nelle varie competizioni»] cupR/euroPlayed/euroEnd: TURNO raggiunto in Coppa e fase Europa per lo storico del Tab Club
       const newLeagueArchive=[...(p.leagueArchive||[]),archiveEntry].slice(-30);/* [7.328.0 collaudo PO «storico dall'inizio (stagione 1)»] cap 20→30: una carriera 17→36 anni fa ~20 stagioni — il vecchio cap avrebbe tagliato proprio le prime (S.1 Primavera) a fine carriera */
       // Sprint 70: record coach tenure stats before coach possibly changes
       const _ch70={name:p.coach?.name||"Il Mister",style:p.coach?.style||"Bilanciato",season:p.season||1,club:p.club?.n||p.club?.name||null,/* [7.999.135 PO-215] il club: due mister con lo stesso cognome si distinguono */goals:Math.max(0,(p.goals||0)-quota1014(p).goals),assists:Math.max(0,(p.assists||0)-quota1014(p).assists),matches:Math.max(0,(p.matches||0)-quota1014(p).matches),/* [giro 1014] dopo un esonero i numeri fino all'esonero restano al mister cacciato */ovr:p.ovr||60,coachTrust:p.coachTrust||60,coachChanged};
@@ -82664,8 +82674,8 @@ const getThisWeekMatchday=()=>{
                 In verde cio' che migliora. Solo i dati che il gioco ha: una riga senza il valore di oggi non si scrive. */
               const o=transferOffer,ct=player.contract||{},cl=player.club||{};
               const _min=+o.minutaggio||0,_rNew=_min>=70?"Titolare":_min>=45?"In rotazione":"Riserva";
-              const _rNow={primavera:"Primavera",riserva:"Riserva",rotazione:"In rotazione",titolare:"Titolare",leader:"Leader"}[player.squadRole||""]||null;
-              const _rv={Primavera:0,Riserva:1,"In rotazione":2,Titolare:3,Leader:4};
+              const _rNow={primavera:((player.proStatus||"u18")==="pro"&&!_no1353()?"Fuori rosa":"Primavera"),riserva:"Riserva",rotazione:"In rotazione",titolare:"Titolare",leader:"Leader"}[player.squadRole||""]||null;
+              const _rv={Primavera:0,"Fuori rosa":0,Riserva:1,"In rotazione":2,Titolare:3,Leader:4};
               const rows=[
                 o.wage>0&&ct.wage>0?["Stipendio",_fmtWageY133(ct.wage)+"/anno",_fmtWageY133(o.wage)+"/anno",o.wage>ct.wage]:o.wage>0?["Stipendio","\u2013",_fmtWageY133(o.wage)+"/anno",false]:null,
                 o.duration?["Durata",ct.duration?ct.duration+" st.":"\u2013",o.duration+" st.",!!ct.duration&&o.duration>ct.duration]:null,
@@ -83808,7 +83818,7 @@ const getThisWeekMatchday=()=>{
         </div>
       )}
       {tab==="dashboard"&&(()=>{/* [PO-302 V2 · V2Home] la figurina piccola con gli anelli di forma e morale */
-        const _rl=(_g198()&&(player.proStatus||"u18")==="pro"&&player.contractExpired)?"svincolato"/* [giro 198 · PO-432 c] */:({primavera:"Primavera",riserva:"riserva",rotazione:"in rotazione",titolare:"titolare",leader:"leader dello spogliatoio"}[player.squadRole||"riserva"]||"");
+        const _rl=(_g198()&&(player.proStatus||"u18")==="pro"&&player.contractExpired)?"svincolato"/* [giro 198 · PO-432 c] */:({primavera:((player.proStatus||"u18")==="pro"&&!_no1353()?"fuori rosa":"Primavera"),/* [giro 1353] un professionista non e' «Primavera» */riserva:"riserva",rotazione:"in rotazione",titolare:"titolare",leader:"leader dello spogliatoio"}[player.squadRole||"riserva"]||"");
         /* [PO-302 tappa 2] la testata e' compatta: qui arrivano nazione e FATICA (terzo anello, colore al contrario: bassa = verde)
            e il ritratto che apre la figurina completa (era nella testata). */
         const _fat=Math.round(player.fatigue||0),_fc=_fat<=35?TINTE.verde:_fat<=65?TINTE.giallo:TINTE.rosso;
@@ -85511,7 +85521,7 @@ const getThisWeekMatchday=()=>{
         const bestPos=arch.reduce((best,e)=>e.playerPos>0&&(best===0||e.playerPos<best)?e.playerPos:best,0);
         // Group by league
         const leagues=[...new Set(rows.map(e=>e.league).filter(Boolean))];
-        const isPlayerChamp=e=>!e.inProgress&&e.champion===e.playerClub;
+        const isPlayerChamp=e=>!e.inProgress&&!e.svinc1353&&e.champion===e.playerClub;/* [giro 1353] svincolato tutta la stagione: il titolo e' del club, non tuo */
         /* [giro 122 PO-326, foto 184 «Non mi è chiara questa schermata, che c'entra nerazzurri??»] L'albo mescolava i campioni di TUTTE le leghe
            senza dire quale e «Hai vinto la lega!» non diceva né quale né quante volte. Decisione PO: «In alto i tuoi titoli, sotto per lega».
            In cima SOLO il giocatore (campionati con club+lega, Coppe, Euro, o il miglior piazzamento se non ha mai vinto); le etichette dei
@@ -85900,7 +85910,7 @@ const getThisWeekMatchday=()=>{
                 
                 {_rows29.map((r,i)=>{
                   const a=r.a;
-                  const _isCh=!!r.ch||(a&&a.champion===a.playerClub);
+                  const _isCh=!!r.ch||(a&&!a.svinc1353&&a.champion===a.playerClub);/* [giro 1353] */
                   /* [7.36.2 BUGFIX] archiveEntry.relegated è l'ARRAY dei nomi delle 3 retrocesse (sempre truthy!) */
                   const _rel36=!!r.rel||(a?(Array.isArray(a.relegated)?a.relegated.indexOf(a.playerClub)>=0:a.relegated===true):false);
                   const _prom36=!_rel36&&!r.der&&r.pos>0&&r.pos<=3&&LEAGUE_PAIRS.some(pr=>pr[1]===r.league);/* top-3 in 2ª divisione = promozione (mai sulle righe derivate) */
@@ -86190,11 +86200,11 @@ const getThisWeekMatchday=()=>{
           })()}
           {(()=>{/* [PO-302 · grafica V2, V2Carriera/V2CarrieraPC] la figurina grande con cornice (oro da OVR 85, argento sotto),
               i sei attributi sulla carta, i totali di carriera e i gol per stagione dallo storico vero (il record in oro). Solo lettura. */
-            const _rl={primavera:"Primavera",riserva:"riserva",rotazione:"in rotazione",titolare:"titolare",leader:"leader dello spogliatoio"}[player.squadRole||"riserva"]||"";
+            const _rl={primavera:((player.proStatus||"u18")==="pro"&&!_no1353()?"fuori rosa":"Primavera"),riserva:"riserva",rotazione:"in rotazione",titolare:"titolare",leader:"leader dello spogliatoio"}[player.squadRole||"riserva"]||"";
             const _w=(typeof window!=="undefined"&&window.__CPM_NO_G199)?Math.min(250,Math.round((typeof window!=="undefined"?window.innerWidth:400)*0.62)):Math.min(220,Math.round((typeof window!=="undefined"?window.innerWidth:400)*0.54));/* [giro 199 · PO-409] figurina piu' piccola (54% della larghezza, tetto 220 px); rosso __CPM_NO_G199 = 62%/250 */
             const _tot=[{v:player.totalMatches||0,l:"Presenze"},{v:player.totalGoals||0,l:"Gol"},{v:player.totalAssists||0,l:"Assist"},{v:(player.trophies||[]).length,l:"Trofei",oro:true}];
             const _per={};(player.history||[]).forEach(h=>{if(!h||h.season==null)return;_per[h.season]=(_per[h.season]||0)+(+h.goals||0);});
-            const _sn=player.season||1;_per[_sn]=(_per[_sn]||0)+(+player.goals||0);
+            const _sn=player.season||1;if(_no1353()||(player.seasonClosedAt|0)!==_sn)_per[_sn]=(_per[_sn]||0)+(+player.goals||0);/* [giro 1353] a stagione chiusa i gol sono gia' nello storico: contarli due volte raddoppiava la stagione e il record */
             const _ss=Object.keys(_per).map(Number).sort((a,b)=>a-b),_max=Math.max(1,..._ss.map(k=>_per[k]));
             const _rec=_ss.length?_ss.reduce((b,k)=>_per[k]>_per[b]?k:b,_ss[0]):null,_recV=_rec!=null?_per[_rec]:0;
             const _recT=(player.records&&player.records.topSeasonGoals)||0;
