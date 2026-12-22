@@ -294,6 +294,10 @@ const STADIUM_TEMPLATES={
   catino:      {rings:1,standH:1.28,dist:0.92,corner:"curve", roof:"none",   tower:"angolari_alte",fence:"high", mod:0.40,kind:"catino"}, // anello unico ripido e continuo, coronamento in cemento
   mattoni:     {rings:2,standH:0.95,dist:0.90,corner:"open",  roof:"full",   tower:"angolari_alte",fence:"none", mod:0.35,kind:"mattoni"},// storico: mattoni, frontone sulla tribuna principale, quattro torri d'angolo (i pali perimetrali costerebbero 4 luci in piu')
   arena:       {rings:3,standH:1.30,dist:0.95,corner:"closed",roof:"full",   tower:"tetto",        fence:"plexi",mod:0.95,kind:"arena"},  // grande arena: copertura anulare e corona LED nel colore del club
+  /* [giro XSTADI — Antonio 22/12 «molto spesso sono tutti uguali». Rosso __CPM_NO_GXSTADI] tre sagome nuove (architettura in buildStadium) */
+  quattro:     {rings:2,standH:1.00,dist:0.92,corner:"open",  roof:"partial",tower:"angolari_alte",fence:"none", mod:0.45,kind:"quattro"},// quattro tribune diverse, angoli aperti
+  ferro:       {rings:2,standH:1.08,dist:0.96,corner:"curve", roof:"full",   tower:"tetto",        fence:"plexi",mod:0.60,kind:"ferro"},  // ferro di cavallo: una curva e' un terrapieno col tabellone
+  vela:        {rings:2,standH:1.05,dist:0.95,corner:"closed",roof:"west",   tower:"perimetrali",  fence:"plexi",mod:0.80,kind:"vela"},   // arco bianco sopra la tribuna principale
 };
 /* [giro 46 PO-071 fase 3] ASSEGNAZIONE delle nuove tipologie: funzione PURA di (hash del club, lega, capienza, prestigio).
    Un terzo dei club piccoli gioca in un BORGO, un terzo dei grandi in un'ARENA, un club medio su tre in un CATINO o (leghe
@@ -310,13 +314,19 @@ function stadiumKind46(h,lg,capacity,p,isU18){
     if(b===2)return "catino";
     if(b===3&&/Premier|Championship|Lega|Oranje|Belga/.test(lg))return "mattoni";
   }
+  /* [giro XSTADI] le tre sagome nuove prendono gli spicchi liberi dell'hash: ogni club tiene sempre la sua (nessun campo nel salvataggio) */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_GXSTADI)){
+    if(capacity<14000){if(b===2)return "quattro";if(b===3)return "ferro";}
+    else if(capacity<38000){if(b===4)return "quattro";if(b===5)return "ferro";if(b===3)return "vela";}
+    else{if(b===2||b===3)return "vela";if(b===4)return "ferro";}
+  }
   return null;
 }
 if(typeof window!=='undefined')window.__CPM_STADIUM_KIND46=stadiumKind46;
 /* [giro 64 PO-071 «etichetta della tipologia dove ha senso» — rosso __CPM_NO_ETI071] le quattro tipologie del giro 46 non
    comparivano in nessuna schermata. Etichetta SOLO per gli impianti che hanno un'architettura propria (kind): gli altri
    template non hanno un nome che il giocatore riconoscerebbe, e un'etichetta generica sarebbe rumore. */
-const STADIUM_KIND_LABEL={borgo:"Campo di paese",catino:"Catino",mattoni:"Storico in mattoni",arena:"Arena"};
+const STADIUM_KIND_LABEL={borgo:"Campo di paese",catino:"Catino",mattoni:"Storico in mattoni",arena:"Arena",quattro:"Quattro tribune",ferro:"Ferro di cavallo",vela:"Stadio dell'arco"};
 function stadiumKindLabel(k){if(typeof window!=='undefined'&&window.__CPM_NO_ETI071)return null;return (k&&STADIUM_KIND_LABEL[k])||null;}
 if(typeof window!=='undefined')window.__CPM_STADIUM_KIND_LABEL=stadiumKindLabel;
 // mappa lega → pool di template (variazione per club via hash): l'identità architettonica nazionale

@@ -532,6 +532,7 @@
     "galleria-stadi": "node galleria-stadi.mjs",
     "stadi-70": "node stadi-70.mjs",
     "stadi-071": "node stadi-071.mjs",
+    "stadi-xstadi": "node stadi-xstadi.mjs",
     "calze-2112": "node calze-2112.mjs && { CPM_ROSSO=1 node calze-2112.mjs; test $? -eq 1; }",
     "pioggia-2112": "node pioggia-2112.mjs && { CPM_ROSSO=1 node pioggia-2112.mjs; test $? -eq 1; }",
     "bagnato-2112": "node bagnato-2112.mjs && { CPM_ROSSO=1 node bagnato-2112.mjs; test $? -eq 1; }",
