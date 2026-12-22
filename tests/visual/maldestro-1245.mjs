@@ -23,7 +23,7 @@ async function nuova(caso, over = {}, { glb = false } = {}) {
   const page = await ctx.newPage(); const err = [];
   page.on('pageerror', e => { err.push(String(e.message).slice(0, 200)); console.log('PAGEERROR', caso, String(e.message).slice(0, 200)); });
   page.on('console', m => { if (m.type() === 'error') { const t = m.text().slice(0, 200); if (!/BABEL|in-browser Babel|Failed to load resource/.test(t)) { err.push(t); console.log('CONSOLE-ERROR', caso, t); } } });
-  await page.addInitScript(() => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; window.__CPM_COMEVERO703 = 1; });
+  await page.addInitScript((glb) => { window.__CPM_GLB = !!glb; window.__CPM_SIM_NAT = 1; window.__CPM_COMEVERO703 = 1; }, process.env.CPM_GLB === '1');
   const apri = async () => { await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 }); await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1200); };
   const entra = async () => { try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 6000 }); } catch (e) {} await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 40000 }); await sleep(900); };
   await apri();
@@ -152,9 +152,10 @@ async function ricarica() {
   if (!(await avviaPartita(H))) { ris(c, 'NON PROVATO: partita non avviata'); await H.chiudi(); return; }
   await H.page.evaluate(() => typeof window.__CPM_AUTOPLAY === 'function' && window.__CPM_AUTOPLAY(true, { seed: 5, policy: 'seeded', tickMs: 300 }));
   const prima = await H.snap();
-  for (let giro = 0; giro < 4; giro++) {
-    await sleep(3500 + giro * 2500);
-    const ph = await H.page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); fasi.push(ph);
+  for (let giro = 0; giro < +(process.env.CPM_GIRI || 4); giro++) {
+    const BERS = [['hl_intro'], ['hl_choose', 'hl_move'], ['hl_result'], ['ceremony', 'ended']][giro % 4]; let ph = null;
+    for (let w = 0; w < 120; w++) { ph = await H.page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (BERS.includes(ph)) break; await sleep(1000); }
+    await sleep(900); fasi.push(ph + (BERS.includes(ph) ? '' : '(non raggiunta)'));
     await H.page.reload({ waitUntil: 'load', timeout: 90000 }).catch(e => dif(c, 'reload: ' + e.message.slice(0, 80)));
     await H.page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 60000 }).catch(() => dif(c, `giro ${giro} (fase ${ph}): la pagina non rimonta dopo la ricarica`));
     await sleep(1500);
