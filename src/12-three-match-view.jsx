@@ -18505,12 +18505,13 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
         if(_ga&&_ga.root&&_ga.root.visible!==false&&_ga.spine&&_ga.spine.getWorldPosition){_ga.spine.getWorldPosition(out);const _k12=(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&_ga._k1200)||null;out.x+=awayGkMesh.position.x+(_k12?_k12[0]:0)-_ga.root.position.x;out.z+=awayGkMesh.position.z+(_k12?_k12[1]:0)-_ga.root.position.z;}/* [giro 1001] la radice che verra' disegnata ora e' il punto logico PIU' la correzione del gesto (blocco 96a D5) *//* la spina del livello di dettaglio ATTIVO (cambia col LOD), riportata sulla radice che verra' disegnata: dopo questo punto il blocco 96a D5 rimette la radice sulla posizione logica, e nel tuffo il busto sta fino a 3 u davanti alla radice */
       }catch(_eh948){}out.y=0;return out;};
       {const S9=sr.current,K9=S9._k96,_W9=(typeof window!=='undefined')?window:{};
-       S9._sh948=1;try{const _k9=S9._actSitKey403,_Z9=S9._z710;let Z9=S9._p948;
+       S9._sh948=1;if(S9._hm1276){S9._hm1276=0;heroMark.visible=true;}/* [giro 1276] finito lo zoom torna la freccia */try{const _k9=S9._actSitKey403,_Z9=S9._z710;let Z9=S9._p948;
         if(!_W9.__CPM_NO_G948&&K9&&K9.on&&awayGkMesh&&ball&&isResult&&!P.ceremony&&!P.shootout&&_Z9&&_Z9.k===_k9&&_Z9.arm){
           if(!Z9||Z9.k!==_k9)Z9=S9._p948={k:_k9,t:0,tc:null,w:0};
           Z9.t+=aDt;if(Z9.tc==null&&hlPostArcType!=="assist_shot")Z9.tc=Z9.t;
           const _sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};const _e9=(Z9.tc==null)?0:Z9.t-Z9.tc;
           const w9=_sm(Z9.t/0.35)*(1-_sm((_e9-1.2)/0.45))*(1-_sm((Z9.t-2.6)/0.45));Z9.w=w9;
+          if(w9>0.002&&!_W9.__CPM_NO_G1276){heroMark.visible=w9<0.15;S9._hm1276=1;}if(w9>0.15&&_W9.__CPM_HM1276){try{const H=_W9.__CPM_HM1276;H.zoom=(H.zoom|0)+1;if(heroMark.visible)H.vis=(H.vis|0)+1;}catch(_e){}}/* testimone: fotogrammi di zoom e quanti con la freccia accesa *//* [giro 1276 PO-1503, rosso __CPM_NO_G1276] LA FRECCIA DELL'EROE NON ENTRA NEL PRIMO PIANO DEL PORTIERE. La freccia e' un cono di misura fissa nel mondo, 3 u sopra l'eroe: con l'ottica stretta a 14 gradi lo zoom la ingrandiva 3,3 volte e, con l'eroe fuori dal quadro sotto la camera (ndc y -2,04), restava solo lei, enorme, in basso nel primo piano (partita vera seme 21 al tramonto, «Cross sul secondo palo», segnalato dal thread delle azioni). In questo quadro la storia e' il portiere: la freccia si spegne finche' lo zoom pesa e torna quando esce. */
           if(w9>0.002){const Q9=S9._q948||(S9._q948={q:new THREE.Quaternion(),l:new THREE.Quaternion(),c:new THREE.Vector3(),v:new THREE.Vector3(),h:new THREE.Vector3()});
             const gp=_gk948(Q9.h),bx=ball.position.x,by=Math.max(0.11,ball.position.y),bz=ball.position.z,f0=camera.fov;
             const _nb=Z9.tc==null&&Math.hypot(bx-gp.x,bz-gp.z)<14;/* dopo il contatto la respinta esce dal quadro: si resta sul portiere (seguirla allargava e stringeva l'ottica a ogni rimbalzo) */
