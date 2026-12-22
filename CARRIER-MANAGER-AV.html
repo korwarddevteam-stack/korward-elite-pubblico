@@ -74445,6 +74445,17 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       if(sc&&notif){notifQRef.current.unshift({...notif,iv247:true});setNotif(null);}
       else if(!sc&&!notif&&notifPending&&!notifBusyRef.current)_drainNotif();},400);
     return()=>clearInterval(t);},[notif,notifPending]);// eslint-disable-line
+  /* [giro 1309 · PO-1536] intervista sul telefono: il riquadro delle risposte e' alto al massimo 71vh e scorre dentro. A 360 px col
+     testo al 130% la terza risposta stava tutta sotto lo schermo (dopo la partita: «Umile» a 795-920 su 800). Dove si sceglie non si
+     scorre: se il contenuto non ci sta il riquadro sale sopra la scena fino a lasciarne 56 px (la striscia LIVE resta). Solo telefono
+     (fino a 600 px), si rimisura a ogni passo dell'intervista e al cambio di misura. Rosso __CPM_NO_G1309. */
+  (React.useLayoutEffect||useEffect)(()=>{if(!interviewModal||typeof window==='undefined'||window.__CPM_NO_G1309)return;
+    const fit=()=>{try{if(window.innerWidth>600)return;const el=document.querySelector('[data-cpm="intervista231"] .cpm-pan150');if(!el)return;
+      el.style.maxHeight="";const need=el.scrollHeight;if(need<=el.clientHeight+1)return;
+      el.style.maxHeight=Math.min(need,window.innerHeight-56)+"px";el.dataset.alto1309="1";}catch(_e){}};
+    fit();const t1=setTimeout(fit,120),t2=setTimeout(fit,600);window.addEventListener("resize",fit);
+    return()=>{clearTimeout(t1);clearTimeout(t2);window.removeEventListener("resize",fit);};
+  },[interviewModal]);
   useEffect(()=>{const ap=!!interviewModal;const era=ivAperta247Ref.current;ivAperta247Ref.current=ap;
     if(typeof window!=='undefined'&&window.__CPM_NO_IV247)return;
     if(ap&&!era){notifQRef.current.forEach(x=>{x.iv247=true;});if(notif){notifQRef.current.unshift({...notif,iv247:true});setNotif(null);}}/* un toast gia' a schermo torna in testa alla coda: lo rivedrai dopo */
