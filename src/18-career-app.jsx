@@ -14869,8 +14869,12 @@ const getThisWeekMatchday=()=>{
                   </div>
                 </div>
               )}
-              {caps>0&&(
-              <div style={{display:"flex",gap:0,borderTop:`1px solid ${TH.cardBorder}`,paddingTop:12}}>
+              {caps>0&&(<div style={(typeof window!=="undefined"&&window.__CPM_NO_G1382)?undefined:{containerType:"inline-size",width:"100%"}}>
+              {/* [giro 1382 · PO-1609] a 360 px col testo grande le quattro colonne erano larghe ~75 px: «Presenze» e «Media gol» uscivano
+                 oltre il divisore. In spazio stretto (contenitore sotto 300 px CSS, misurati dentro lo zoom 1,12 dello scorritore) i quattro numeri vanno su due righe da due; e «Status» diventa
+                 «In Nazionale» (niente parole inglesi). Rosso __CPM_NO_G1382. */}
+              {!(typeof window!=="undefined"&&window.__CPM_NO_G1382)&&<style>{"@container (max-width: 300px){.naz1382{display:grid!important;grid-template-columns:1fr 1fr;row-gap:16px!important}.naz1382>div{border-left:none!important}.naz1382>div:nth-child(2n){border-left:1px solid "+TH.cardBorder+"!important}}"}</style>}
+              <div className="naz1382" data-cpm="naz1382" style={{display:"flex",gap:0,borderTop:`1px solid ${TH.cardBorder}`,paddingTop:12}}>
                 {/* [giro 1291 · PO-1518] a 360 px col testo grande «Gol in Naz.» andava su tre righe e «Gol a partita» su due: etichette corte
                    (la scheda e' gia' della Nazionale) su una riga. Rosso __CPM_NO_G1291. */}
                 {[{v:caps,l:"Presenze",e:"🌍"},{v:natGoals,l:_g1291()?"Gol":"Gol in Naz.",e:"⚽"},{v:String(Math.round((natGoals/caps)*10)/10).replace(".",","),l:_g1291()?"Media gol":"Gol a partita",e:"📊"}].map((s,i)=>(
@@ -14883,10 +14887,10 @@ const getThisWeekMatchday=()=>{
                 <div style={{flex:1,textAlign:"center",borderLeft:"1px solid "+TH.cardBorder,padding:"0 8px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}>
                   <div style={{fontSize:FS.small,marginBottom:2}}>{caps>=100?"🌟":caps>=50?"⭐":caps>=20?"🏅":"🎽"}</div>
                   <div style={{fontSize:FS.caption,color:legCol944(natCol,TH.card),fontWeight:700}}>{caps>=100?"Leggenda":caps>=50?"Senatore":caps>=20?"Titolare":"Convocato"}</div>
-                  <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>Status</div>
+                  <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{(typeof window!=="undefined"&&window.__CPM_NO_G1382)?"Status":"In Nazionale"}</div>
                 </div>
               </div>
-              )}
+              </div>)}
             </Card>
 
             {/* [7.28.0 ONDA 3 — §S12] LA MAGLIA NUMERO 9 — la lista del CT (gerarchia viva del ruolo) */}
