@@ -614,6 +614,42 @@ function EmptyState({icon="📭",title,sub,action,style={}}){
   </div>);
 }
 
+/* [giro 1260 · PO-1487, Antonio 22/12 «nuovi template di stati, perche' molto spesso sono tutti uguali»] QUATTRO STATI, QUATTRO FACCE.
+   Un riquadro vuoto, una cosa che arrivera', una cosa chiusa e una cosa finita erano tutte la stessa riga di testo grigio: non si capiva
+   se aspettare, fare qualcosa o niente. Ora:
+   · vuoto    — non c'e' ancora niente: bordo tratteggiato, icona spenta, una riga su cosa lo riempira'.
+   · attesa   — arrivera' da solo: fondo pieno, filo colorato a sinistra, pillola «quando» (es. «a fine stagione»).
+   · bloccato — si apre facendo qualcosa: lucchetto sull'icona, requisito in ambra, eventuale avanzamento «n di m».
+   · completo — fatto: fondo verde, spunta.
+   compatto=true per stare dentro un elenco o una scheda gia' incorniciata. Rosso window.__CPM_NO_G1260: i chiamanti tornano al testo di prima. */
+const _g1260=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1260);
+/* [giro 1291 · PO-1518] Carriera > Nazionale leggibile col testo grande (etichette corte, lista del CT senza puntini). */
+const _g1291=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1291);
+/* [giro 1293 · PO-1520] Carriera > Profilo: statistiche e proiezione leggibili col testo grande. */
+const _g1293=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1293);
+function Stato1260({tipo="vuoto",icona,titolo,testo,quando,requisito,avanz,azione,compatto=false,style={},...rest}){
+  const T={vuoto:{ic:"📭",bg:"transparent",bd:"1px dashed "+TH.cardBorder,acc:TH.muted},attesa:{ic:"⏳",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.brandText},
+    bloccato:{ic:"🔒",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.txAmber},completo:{ic:"✅",bg:TH.winBg,bd:"1px solid "+TH.bdGreen,acc:TH.txGreen}}[tipo]||{};
+  const lato=compatto?32:44;
+  return(<div data-cpm="stato1260" data-stato1260={tipo} data-tipo={tipo} role="status" {...rest} style={{display:"flex",alignItems:"flex-start",gap:compatto?SP.sm:SP.md,padding:compatto?(SP.sm+"px "+SP.md+"px"):(SP.md+"px "+SP.lg+"px"),
+      background:T.bg,border:T.bd,borderLeft:tipo==="attesa"?("3px solid "+T.acc):T.bd,borderRadius:compatto?RAD.md:RAD.lg,textAlign:"left",...style}}>
+    <span aria-hidden="true" style={{position:"relative",flexShrink:0,width:lato,height:lato,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.md,
+      background:tipo==="vuoto"?"transparent":TH.card,border:"1px solid "+TH.cardBorder,fontSize:compatto?FS.body:FS.title,lineHeight:1,opacity:tipo==="vuoto"?0.6:1,filter:tipo==="vuoto"?"grayscale(1)":"none"}}>
+      {icona||T.ic}
+      {tipo==="bloccato"&&icona&&<span style={{position:"absolute",right:-6,bottom:-6,width:20,height:20,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.pill,background:TH.card,border:"1px solid "+TH.bdAmber,fontSize:FS.caption}}>🔒</span>}
+      {tipo==="completo"&&icona&&<span style={{position:"absolute",right:-6,bottom:-6,width:20,height:20,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.pill,background:TH.card,border:"1px solid "+TH.bdGreen,color:TH.txGreen,fontSize:FS.caption,fontWeight:FW.bold}}>✓</span>}
+    </span>
+    <span style={{flex:"1 1 0",minWidth:0,display:"flex",flexDirection:"column",gap:compatto?2:SP.xs}}>
+      {titolo&&<span style={{...fsTV(compatto?FS.small:FS.body,FW.bold),color:tipo==="vuoto"?TH.muted:TH.text,lineHeight:1.3}}>{titolo}</span>}
+      {testo&&<span className="cpm-leggi289" style={{fontSize:compatto?FS.caption:FS.small,color:TH.muted,lineHeight:1.45}}>{testo}</span>}
+      {requisito&&<span style={{fontSize:FS.caption,fontWeight:FW.semibold,color:T.acc,lineHeight:1.4}}>{requisito}{avanz?<span className="cpm-num"> · {avanz[0]} di {avanz[1]}</span>:null}</span>}
+      {avanz&&<span aria-hidden="true" style={{display:"block",height:4,borderRadius:RAD.pill,background:TH.track||TH.cardBorder,overflow:"hidden",marginTop:2}}><span style={{display:"block",height:"100%",width:Math.max(0,Math.min(100,Math.round(avanz[0]/Math.max(1,avanz[1])*100)))+"%",background:T.acc}}/></span>}
+      {quando&&<span style={{alignSelf:"flex-start",display:"inline-flex",alignItems:"center",gap:4,marginTop:2,padding:"2px 8px",borderRadius:RAD.pill,border:"1px solid "+T.acc,color:T.acc,...fsTV(FS.caption,FW.semibold)}}>⏳ {quando}</span>}
+      {azione&&<span style={{marginTop:SP.xs}}>{azione}</span>}
+    </span>
+  </div>);
+}
+
 /* Skeleton — placeholder shimmer unico (retira gli 8 shimmer artigianali). */
 function Skeleton({w="100%",h=14,r=RAD.sm,style={}}){
   return(<div style={{width:w,height:h,borderRadius:r,background:`linear-gradient(90deg,${TH.surface2} 25%,${TH.divider} 37%,${TH.surface2} 63%)`,backgroundSize:"200% 100%",animation:`cpmShimmer 1.3s ${MO.easeStd} infinite`,...style}}/>);
@@ -3247,7 +3283,7 @@ function hlBallSpot(sit,hx,hy){
   if(_ORIG26&&_ORIG26.active&&sit&&_ORIG26.sit===sit&&!(typeof window!=='undefined'&&window.__CPM_NO_ORIG26))return {at:_ORIG26.at,x:_ORIG26.x,y:_ORIG26.y,orig:1};
   const at=(sit&&sit.ballAt)||((sit&&sit.offBall)?"mate":"hero");
   const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-  if(at==="corner"){const _sd=hy<50?1:-1;return {at,x:97,y:_sd>0?2.5:97.5};}
+  if(at==="corner"){const _far1271=!!(sit&&sit.tactic&&sit.tactic.far&&!(typeof window!=='undefined'&&window.__CPM_NO_G1271));const _sd=((hy<50)!==_far1271)?1:-1;/* [giro 1271] tactic.far: la bandierina sta dal lato opposto all'eroe */return {at,x:97,y:_sd>0?2.5:97.5};}
   if(at==="throw"){const _sd=hy<50?1:-1;return {at,x:cl(hx-6,6,94),y:_sd>0?1.5:98.5};}
   if(at==="gk")return {at,x:7,y:50};
   /* il cross parte dalla fascia sullo STESSO lato dell'eroe ma PIÙ ARRETRATO e PIÙ LARGO: metterlo sulla fascia
@@ -3516,7 +3552,7 @@ function deriveHL(sit,act){
      difensiva finiva senza intervento. In una scena difensiva con un gesto di intervento a terra la parola «cross» descrive il
      pallone dell'avversario, non il gesto dell'eroe: la cascata prosegue e arriva a `tackle` (sitType def). Censimento delle 30
      scene difensive: era l'unica azione colpita. Rosso __CPM_NO_G845. */
-  else if(act&&/testa|incornata|stacco/.test(lbl))type=(ballState==="aerial")?"header":"shot";// CINE-COH: colpo di testa SOLO su palla aerea; altrimenti conclusione a terra
+  else if(act&&(/testa|incornata|stacco/.test(lbl)||(st==="fisico"&&/taglio sul (primo |secondo )?palo/.test(lbl)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1271))))type=(ballState==="aerial")?"header":"shot";/* [giro 1271 PO-1498] «✈️ Taglio sul secondo palo» (gi80, l'unica azione ✈️ senza «testa/stacco» nel nome) diventava shot_power EDGE_SHOT: passaggio corto e tiro da 20 u sul corner. Su palla aerea e' un colpo di testa sul secondo palo */// CINE-COH: colpo di testa SOLO su palla aerea; altrimenti conclusione a terra
   else if(st==="tiro")type="shot";
   else if(st==="passaggio")type="pass";
   else if(st==="dribbling")type="dribble";
