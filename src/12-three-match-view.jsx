@@ -15167,6 +15167,16 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              10 unita' laterali dal fuoco. Solo isResult → firma golden invariata. */
           {const _bk33=fX-20;cPx=clamp(_bk33,-46,20);cPy=Math.max(cPy,12.5+Math.min(9,(cPx-_bk33)*0.45));}cPz=clamp(fZ*0.7+(fZ>=0?10:-10),-32,32);
           cLx=clamp(fX-4,-46,30);cLy=1.5;cLz=fZ*0.55;
+          /* [giro 1280 PO-1507 · Antonio 21-22/12 «scene 3D credibili e realistiche»] CHI HA VINTO IL CONTRASTO PORTA VIA IL PALLONE, E LA
+             CAMERA GUARDA DOVE VA LUI. Lo sguardo qui sopra punta 4 u DIETRO il fuoco, verso la nostra porta: giusto finche' l'azione e'
+             dell'avversario, sbagliato quando l'eroe ha vinto il duello e conduce in avanti (vincitore del giro 2112, fino a 12 u). Misurato
+             (gi168 «Tackle duro» e gi138, esito riuscito, corpi accesi, 412x915): l'eroe col pallone finiva nell'angolo in alto a sinistra
+             (ndc x -0,73) con al centro del quadro l'avversario battuto. Ora, con esito riuscito e pallone entro 3 u dall'eroe, lo sguardo sta
+             1,5 u davanti all'eroe, sulla sua corsa e sulla sua linea (lo sguardo 5 u avanti lo spingeva sotto il pannello delle scelte). Rosso __CPM_NO_G1280, testimone __CPM_T1280 (fotogrammi in cui vale). */
+          if(P.hlSuccess&&Math.hypot(bx-hx,bz-hz)<3&&!(typeof window!=='undefined'&&window.__CPM_NO_G1280)){
+            cLx=clamp(hx+1.5,-46,40);cLz=hz*0.8;
+            if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1280)){window.__CPM_T1280=(window.__CPM_T1280||0)+1;}
+          }
         }
         /* [7.194.0 S1] con la palla che ora nasce lontano (bandierina/fascia/portiere) la tentazione è allargare
            per tenere in quadro palla ED eroe: su viewport verticale è impossibile (fov orizzontale ~±11°) e
