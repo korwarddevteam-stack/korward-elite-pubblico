@@ -12111,6 +12111,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     if(!sit)return;
     if(sit.lockMovement)return; // no auto-tackle for set pieces (penalty/free kick)
     try{const _qKeeper=new URLSearchParams(window.location.search||'');if(_qKeeper.get('cpmtest')==='1'&&_qKeeper.get('cpmForce')==='keeper')return;}catch(_e){}
+    if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_NO_ESIT2112)return;/* [giro 1165, solo banco] una sonda che deve stare in scelta per un tempo di SCENA (portiere-295: 2,1 s) su una macchina lenta: il timer e' di parete e chiudeva la scelta prima */
     // Delay scales with defDist: far defender = more time (6-10s), close = less (3-5s)
     /* [7.916.0 — collaudo PO: «allungherei il tempo di timeout di scelta dell'azione / movimento (mette fretta
        e ansia)»] I tempi erano 9/6/4 secondi secondo quanto e' lontano il difensore. Su un telefono, con tre
