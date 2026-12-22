@@ -1730,11 +1730,17 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const roofOpacity=style===1?0.90:style===2?0.70:0.80;
   const roofColor=style===1?0x333344:style===3?0x888877:0x555566;
   const floodH=(xl?32:lg?28:md?24:20)*(K46==="borgo"?0.78:1); // floodlight pole height · [giro 46] borgo: torri basse di paese
-  const cM=new THREE.MeshLambertMaterial({color:K46==="mattoni"?(((stadCfg.tpl&&stadCfg.tpl.wallTone===1)?0x7a3f2c:0x6a3527)):(stadCfg.tpl&&stadCfg.tpl.wallTone===1)?0x3d3833:0x32323e});// [5.92.0] cemento caldo/freddo per club · [giro 46] mattoni rossi
+  /* [giro 1239 parte 4 — coordinatore 22/12 «stesso grigio delle tribune»] la TINTA della struttura e della copertura per club:
+     0 di prima · 1 bianco moderno · 2 cemento sabbia · 3 copertura nel colore del club · 4 acciaio scuro. Rosso __CPM_NO_G1239E. */
+  const _t1239=(stadCfg.tpl&&!(typeof window!=='undefined'&&window.__CPM_NO_G1239E))?((typeof window!=='undefined'&&window.__CPM_TINTA1239!=null)?(window.__CPM_TINTA1239|0)/* solo sonde */:(stadCfg.tpl.tinta1239|0)):0;
+  const _cM1239=K46==="mattoni"?null:[null,0xb9bec5,0x8c8374,null,0x23272e][_t1239];
+  const _rC1239=[null,0xe4e8ec,0x6e675d,new THREE.Color(homeHex).multiplyScalar(0.8).getHex(),0x1c2026][_t1239];
+  try{if(typeof window!=='undefined')window.__CPM_TINTA_X1239=_t1239;}catch(_e){}
+  const cM=_cM1239!=null?new THREE.MeshLambertMaterial({color:_cM1239}):new THREE.MeshLambertMaterial({color:K46==="mattoni"?(((stadCfg.tpl&&stadCfg.tpl.wallTone===1)?0x7a3f2c:0x6a3527)):(stadCfg.tpl&&stadCfg.tpl.wallTone===1)?0x3d3833:0x32323e});// [5.92.0] cemento caldo/freddo per club · [giro 46] mattoni rossi
   const _grassM46=(K46==="borgo"||K46==="ferro"||K46==="collina")?new THREE.MeshLambertMaterial({color:0x3f6334}):null;/* [giro 46] terrapieno */
   const stM=new THREE.MeshLambertMaterial({color:0x808088});
   const roofColor92=(stadCfg.tpl&&stadCfg.tpl.roofTone!=null)?[roofColor,0x3a3a46,0x6a6a75][stadCfg.tpl.roofTone]||roofColor:roofColor;// [5.92.0] tono tetto per club
-  const roofM=new THREE.MeshLambertMaterial({color:roofColor92,transparent:true,opacity:roofOpacity});
+  const roofM=new THREE.MeshLambertMaterial({color:_rC1239!=null?_rC1239:roofColor92,transparent:true,opacity:roofOpacity});
   /* [7.437.0 EVOLUTIVA STADI — direttiva PO «coperture: priorità assoluta», livelli piccolo/medio/
      importante/prestigioso] IL LIVELLO ARCHITETTONICO deriva dai parametri GIA' esistenti (capienza
      dal profilo piazza + modernita' del template): 0 provincia (pensilina o nulla) · 1 medio (sbalzo
