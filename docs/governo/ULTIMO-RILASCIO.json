@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.541",
-  "precedente": "7.999.540",
-  "quando": "2026-12-22T14:23:52Z",
+  "versione": "7.999.542",
+  "precedente": "7.999.541",
+  "quando": "2026-12-22T14:53:12Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "trenino del giro sul ramo",
-  "nota": "rimessa col pallone in volo: niente teletrasporto all eroe (giro 1165)",
+  "nota": "testo grande di sistema: striscia Sostieni e nomi del tabellino non tagliati (giro 1234)",
   "data": "2026-12-21T12:10:00Z"
 }
