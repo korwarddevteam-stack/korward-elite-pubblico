@@ -15396,7 +15396,18 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           const _dep=(Math.atan2(_py-0.9,Math.max(_dh,1))+Math.atan2(_py-Math.max(0.2,ball.position.y),Math.max(_db,1)))/2;
           const _ly=_py-Math.tan(_dep)*_dl;
           tPx+=(_px-tPx)*_w96;tPy+=(_py-tPy)*_w96;tPz+=(_pz-tPz)*_w96;
-          tLx+=(_lx-tLx)*_w96;tLy+=(_ly-tLy)*_w96;tLz+=(_lz-tLz)*_w96;}
+          tLx+=(_lx-tLx)*_w96;tLy+=(_ly-tLy)*_w96;tLz+=(_lz-tLz)*_w96;
+          /* [giro 1261 PO-1488, rosso __CPM_NO_G1261] SUL PALLONE CHE ARRIVA, CONTROCAMPO CON STACCO, NON UN VIAGGIO ATTORNO ALL'EROE.
+             MISURATO (colpo di testa e volee su cross, gi7/gi171 sul banco e in partite vere al tramonto, semi 13 e 7): all'inizio
+             dell'esito il pallone nasce dal crossatore a ~22 u e questo punto sta DALL'ALTRA PARTE dell'eroe rispetto alla camera.
+             La regola del giro 241 («mai attraverso l'eroe») trasforma il viaggio in una deviazione sul suo fianco a 10,8 u: per
+             tutto il volo del cross (1,5-3 s) la camera stava bassa sul fianco, prato e tribuna nel quadro, eroe sul bordo (ndc x
+             0,87-0,90) e pallone fuori (ndc x -5,8). Una regia vera qui STACCA sul controcampo: se la camera e' dal lato del pallone
+             e il punto e' oltre 6 u, si chiede lo stacco di scena (lo scatto sotto il nero del 7.471/792), una volta per scena. */
+          if(_w96>=0.99&&sr.current._c1261!==P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G1261)){
+            const _cx61=camera.position.x-hero.position.x,_cz61=camera.position.z-hero.position.z;
+            if((_cx61*_dx96+_cz61*_dz96)>0&&Math.hypot(_px-camera.position.x,_pz-camera.position.z)>6){sr.current._c1261=P.hlSitKey;sr.current._sceneCut=true;
+              if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_C1261=(window.__CPM_C1261|0)+1;}}}
       }
       if(isHL&&!_subjBall50&&!P.ceremony&&!P.shootout&&subEntryT<0&&subExitT<0&&hero&&hero.visible){
         const _dxC=hero.position.x-tPx,_dzC=hero.position.z-tPz,_dyC=(hero.position.y+1.1)-tPy;
