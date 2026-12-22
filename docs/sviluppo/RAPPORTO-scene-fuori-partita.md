@@ -89,3 +89,19 @@ Foto prima e dopo, a 412 px, in project-files `giri/scene-fuori-partita/`.
 - `lib/zfight-1341.mjs`: analisi condivisa con `zfight-1241`.
 
 **Resta.** A 16 bit restano 3.400-13.000 pixel sbagliati per stadio: sciarpate appoggiate ai gradoni, facce delle tribune lontane, folla. Toglierli tutti vorrebbe una profondità logaritmica, che costa sui telefoni. Non posso confermare quanti telefoni veri abbiano la profondità a 16 bit: i recenti di solito hanno 24 bit.
+
+## Giro 1342 · PO-1569 — mani, dita e compenetrazioni fuori partita: nessun difetto riprodotto
+
+**Dita** (`mani-1029.mjs`): 16 scene, 8 s ciascuna, corpi accesi, 412 px.
+- La sonda ora legge anche lo scheletro Biped dei corpi del galà (`Bip01_*`). Prima li saltava, quindi «corpi 0».
+- Risultato: nessuna falange piegata oltre 115°, nessuna coppia di dita fuse (minimo 0,17 palmi), nessuno scatto. Nella parata ci sono 2 scatti su 914 passi, già noti al giro 1029.
+
+**Compenetrazioni** (sonda nuova `compenetrazioni-1342.mjs`): 21 scene. Ogni due fotogrammi misura cinque casi.
+- Mano dentro un mobile a scatola: 0, la più vicina sta a 4 cm sulla scrivania dell'ufficio, quindi la misura vede.
+- Mano dentro il proprio busto: 0, minimo 0,064·H nella festa.
+- Mano dentro la propria gamba: 0, minimo 0,065·H.
+- Mano dentro un altro corpo: 0, minimo 0,134·H negli autografi.
+- Corpi fusi: 0.
+- Le foto a 412 di firma, festa, autografi, galà vincitore e fisioterapia confermano.
+
+Niente da correggere, quindi nessuna modifica al gioco. Pullman, aereo e sorteggio non hanno corpi con scheletro.
