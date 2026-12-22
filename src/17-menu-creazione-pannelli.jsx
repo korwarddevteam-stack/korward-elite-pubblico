@@ -1196,6 +1196,16 @@ const _no1254=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1254;
    Ora si usa il nome che la voce di calendario porta gia' (md.competition) e, nello storico, andata per le giornate 1-4 e ritorno per
    le 5-8 (le prime quattro si giocano nella stagione prima). Rosso window.__CPM_NO_G1351 = le parole di prima. */
 const _no1351=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1351;
+/* [giro 1353 · PO-1580] carriera lunga contro i fatti: chi resta svincolato TUTTA la stagione (contratto scaduto, «non puoi
+   giocare con il club», giri 94/198/913) riceveva lo stesso nel palmares lo scudetto e la Coppa vinti dal club che lo aveva lasciato
+   (misurato: tre stagioni svincolato a 0 presenze, 2 campionati e 2 coppe in bacheca) e l'albo segnava quel titolo come suo.
+   svincAnno1353 = la stagione s ha gare registrate e sono TUTTE da svincolato. Rosso: window.__CPM_NO_G1353. */
+const _no1353=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1353;
+function svincAnno1353(p,s){if(_no1353()||!p||(p.proStatus||"u18")!=="pro")return false;const sn=s==null?(p.season||1):s;
+  const m=(p.matchHistory||[]).filter(x=>x&&(x.season||1)===sn&&!x.national);return m.length>0&&m.every(x=>!!x.svincolato);}
+/* i trofei di club della stagione s tolti (restano quelli della Nazionale) */
+function trofeiSvinc1353(p,tr,s){if(!svincAnno1353(p,s))return tr;const sn=s==null?(p.season||1):s;
+  return (tr||[]).filter(t=>!(t&&(t.season||0)===sn&&!t.isNational&&t.type!=="int"));}
 function compNaz1351(md,vecchio){if(_no1351()||!md||!md.q440)return vecchio;return md.competition||vecchio;}
 function storiaNaz1351(p,md,vecchio){if(_no1351()||!md||!md.q440)return vecchio;const c=p&&p.cammino440;
   const t=(c&&c.sT===md.s440&&c.tipo)||(String(md.competition||"").match(/Qualificazioni (\S+)/)||[])[1]||"Europeo";
