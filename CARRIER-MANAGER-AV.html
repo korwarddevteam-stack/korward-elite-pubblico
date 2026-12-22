@@ -7405,6 +7405,23 @@ const _primaCasa77=(p,i)=>{if(!(i&&i.isHome===true))return false;
     if((p.matchHistory||[]).some(m=>m&&m.isHome===true&&m.won&&(m.season||1)===sn&&(m.week||0)!==wk))return false;
     return true;}catch(e){return false;}};
 
+/* [giro 1352 · PO-1579, coordinatore 22/12 su richiesta ripetuta del PO «le domande devono seguire la situazione reale»]
+   domande che davano per vero un fatto dell'eroe senza guardarlo: «la transizione dal giovanile al professionismo» a un
+   professionista di dieci stagioni, «il calcio italiano» a chi gioca in Inghilterra, «sei gia' titolare» a una riserva,
+   «una delle promesse piu' seguite» con 20 di popolarita', «un grande club» a una piccola, «giovani come te» a 30 anni,
+   «un palcoscenico piu' grande» a chi gioca gia' nel club piu' forte. La condizione legge il fatto (primiAnni352 = prime due
+   stagioni da professionista, la nazione del club, calcSquadRole, popolarita', prestigio del club, eta').
+   Rosso: window.__CPM_NO_G1352 = domande senza condizione, come prima. */
+const _no1352=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1352;}catch(_e){return false;}};
+function ok1352(p,k){if(_no1352())return true;try{
+  if(k==="primi")return primiAnni352(p);
+  if(k==="italia")return !!(p.club&&p.club.nat==="🇮🇹");
+  if(k==="giovane")return (p.age||18)<=23;
+  if(k==="titolare"){const r=(typeof calcSquadRole==="function")?calcSquadRole(p):(p.squadRole||"");return r==="titolare"||r==="leader";}
+  if(k==="seguito")return (p.popularity||0)>=50;
+  if(k==="grande")return ((p.club&&p.club.p)||0)>=80;
+  if(k==="salto")return ((p.club&&p.club.p)||0)<85;
+  return true;}catch(_e){return false;}}
 const INTERVIEW_QS=[
 // === POST VITTORIA ===
 {ctx:["win"],q:"Grande prestazione oggi! Come descrivi la tua partita?",a:[
@@ -7785,7 +7802,7 @@ const INTERVIEW_QS=[
   {tone:"diretto",txt:"Sì. I compagni mi cercano nei momenti difficili. Questo mi inorgoglisce.",ef:{m:8,p:6,t:-3}},
   {tone:"umile",txt:"Non so. Cerco di fare il mio lavoro bene e sperare che sia d'ispirazione.",ef:{m:4,p:4,t:8}},
 ]},
-{ctx:["weekly"],q:"Il calcio giovanile ti ha preparato bene per il professionismo?",a:[
+{ctx:["weekly"],cond:p=>ok1352(p,"primi"),q:"Il calcio giovanile ti ha preparato bene per il professionismo?",a:[
   {tone:"diplomatico",txt:"Sì, tantissimo. I sacrifici fatti da giovane sono la base di tutto quello che sono.",ef:{m:4,p:4,t:5}},
   {tone:"diretto",txt:"In parte. Il salto è enorme. Ma avevo le qualità per farcela e ce l'ho fatta.",ef:{m:6,p:4,t:-2}},
   {tone:"umile",txt:"Mi ha dato le basi. Poi ogni giorno imparo qualcosa di nuovo dai professionisti.",ef:{m:3,p:4,t:7}},
@@ -7899,7 +7916,7 @@ const INTERVIEW_QS=[
   {tone:"umile",txt:"Scuse per i momenti negativi e grazie per quelli positivi. Vi siamo grati.",ef:{m:4,p:9,t:5}},
 ]},
 // === GIOVANE ===
-{ctx:["youth","u18"],q:"Sei giovane e già titolare. Come gestisci questa responsabilità?",a:[
+{ctx:["youth","u18"],cond:p=>ok1352(p,"titolare"),q:"Sei giovane e già titolare. Come gestisci questa responsabilità?",a:[
   {tone:"diplomatico",txt:"Con umiltà e rispetto. Ascolto i più esperti e cerco di imparare ogni giorno.",ef:{m:4,p:5,t:8}},
   {tone:"diretto",txt:"La gestisco bene perché sono pronto. L'età non conta, contano le prestazioni.",ef:{m:7,p:6,t:-4}},
   {tone:"umile",txt:"Non è facile. Cerco di non sentire il peso e di giocare con la testa libera.",ef:{m:3,p:4,t:8}},
@@ -7909,7 +7926,7 @@ const INTERVIEW_QS=[
   {tone:"diretto",txt:"La qualità tecnica e la mentalità vincente. Non mi accontento mai.",ef:{m:8,p:6,t:-4}},
   {tone:"umile",txt:"Non lo so. Forse la fortuna di avere le persone giuste intorno.",ef:{m:3,p:4,t:7}},
 ]},
-{ctx:["youth"],q:"Sei una delle promesse più seguite del campionato. Come ti senti?",a:[
+{ctx:["youth"],cond:p=>ok1352(p,"seguito"),q:"Sei una delle promesse più seguite del campionato. Come ti senti?",a:[
   {tone:"diplomatico",txt:"Onorato ma concentrato. Le etichette non mi interessano, mi interessa giocare bene.",ef:{m:5,p:6,t:5}},
   {tone:"diretto",txt:"È solo l'inizio. Diventerò uno dei migliori del mondo, non solo una promessa.",ef:{m:9,p:7,t:-4}},
   {tone:"umile",txt:"Cerco di non pensarci. Ogni settimana mi alleno come se dovessi guadagnarmi tutto.",ef:{m:4,p:5,t:8}},
@@ -7951,7 +7968,7 @@ const INTERVIEW_QS=[
   {tone:"diretto",txt:"Sono un professionista serio. La continuità è il frutto del mio lavoro costante.",ef:{m:8,p:6,t:-3,f:3}},
   {tone:"umile",txt:"Non so quanto durerà. Cerco di non pensarci e di godermi ogni momento.",ef:{m:4,p:4,t:7,f:2}},
 ]},
-{ctx:["good_form"],q:"Con questo rendimento, ti senti pronto per un palcoscenico più grande?",a:[
+{ctx:["good_form"],cond:p=>ok1352(p,"salto"),q:"Con questo rendimento, ti senti pronto per un palcoscenico più grande?",a:[
   {tone:"diplomatico",txt:"Mi concentro su {club}. Se arriva qualcosa di importante, ci penserò a tempo debito.",ef:{m:5,p:5,t:5,v:0.10}},
   {tone:"diretto",txt:"Assolutamente. Sono pronto per qualsiasi sfida. Questo è il mio livello naturale.",ef:{m:9,p:8,t:-5,v:0.20}},
   {tone:"umile",txt:"Ogni giorno sono qui. Non so cosa mi riserva il futuro. Penso a oggi.",ef:{m:3,p:4,t:6,v:0.05}},
@@ -8018,7 +8035,7 @@ const INTERVIEW_QS=[
   {tone:"umile",txt:"Non è una priorità. Se arriva in modo naturale, ben venga. Prima il collettivo.",ef:{m:4,p:5,t:7}},
 ]},
 // === PRO STATUS ===
-{ctx:["pro"],q:"Come vivi la transizione dal calcio giovanile al professionismo?",a:[
+{ctx:["pro"],cond:p=>ok1352(p,"primi"),q:"Come vivi la transizione dal calcio giovanile al professionismo?",a:[
   {tone:"diplomatico",txt:"È stata la sfida più bella. L'intensità è diversa ma mi sono adattato.",ef:{m:4,p:4,t:5}},
   {tone:"diretto",txt:"La aspettavo da sempre. Ero pronto. Il salto è grande ma io sono più grande.",ef:{m:8,p:6,t:-3}},
   {tone:"umile",txt:"Imparando ogni giorno. Il professionismo ti insegna molto in poco tempo.",ef:{m:3,p:4,t:8}},
@@ -8046,7 +8063,7 @@ const INTERVIEW_QS=[
   {tone:"diretto",txt:"Meno teatranti e più giocatori veri. Il calcio deve tornare ad essere sport.",ef:{m:5,p:5,t:-2}},
   {tone:"umile",txt:"Non mi permetto di giudicare. Sono piccolo davanti alla storia del calcio.",ef:{m:2,p:3,t:5}},
 ]},
-{ctx:["weekly"],q:"Cosa ti ha sorpreso di più del calcio professionistico rispetto al calcio giovanile?",a:[
+{ctx:["weekly"],cond:p=>ok1352(p,"primi"),q:"Cosa ti ha sorpreso di più del calcio professionistico rispetto al calcio giovanile?",a:[
   {tone:"diplomatico",txt:"La intensità mentale. Non è solo fisico. Ogni giorno è una sfida psicologica.",ef:{m:3,p:3,t:5}},
   {tone:"diretto",txt:"Quanto sia diverso in realtà. Molti non reggono il salto. Io l'ho fatto.",ef:{m:6,p:4,t:-3}},
   {tone:"umile",txt:"La professionalità di tutti. Anche il più piccolo dettaglio conta enormemente.",ef:{m:3,p:3,t:7}},
@@ -8213,7 +8230,7 @@ const INTERVIEW_QS=[
   {tone:"umile",txt:"Diversi. Mi piace vedere i giovani crescere. Cerco di aiutarli quando posso.",ef:{m:4,p:5,t:6}},
 ]},
 // === EXTRA YOUTH ===
-{ctx:["youth"],q:"Com'è gestire i social media quando sei così giovane e popolare?",a:[
+{ctx:["youth"],cond:p=>ok1352(p,"seguito"),q:"Com'è gestire i social media quando sei così giovane e popolare?",a:[
   {tone:"diplomatico",txt:"Con attenzione e consapevolezza. I social sono una responsabilità importante.",ef:{m:3,p:6,t:3}},
   {tone:"diretto",txt:"Benissimo. Mi piace condividere il mio percorso. Ho tanti fan giovani.",ef:{m:5,p:8,t:-2}},
   {tone:"umile",txt:"Con parsimonia. Preferisco che il campo parli per me. Non sono un influencer.",ef:{m:2,p:5,t:5}},
@@ -8260,7 +8277,7 @@ const INTERVIEW_QS=[
   {tone:"diretto",txt:"Poco. Sono già ad un livello molto alto. La continuità è l'ultimo passo.",ef:{m:9,p:6,t:-4}},
   {tone:"umile",txt:"Molte cose. La mentalità, la tecnica in certi dettagli. Il calcio non finisce mai di insegnare.",ef:{m:3,p:3,t:8}},
 ]},
-{ctx:["win"],q:"Spesso calciatori giovani come te faticano a gestire i momenti di gloria. Come ci riesci?",a:[
+{ctx:["win"],cond:p=>ok1352(p,"giovane"),q:"Spesso calciatori giovani come te faticano a gestire i momenti di gloria. Come ci riesci?",a:[
   {tone:"diplomatico",txt:"Con il supporto dello staff e della famiglia. Non sono solo in questo percorso.",ef:{m:5,p:5,t:6}},
   {tone:"diretto",txt:"Non è un problema per me. Sono fatto per stare sotto i riflettori. Mi riesce naturale.",ef:{m:9,p:8,t:-4}},
   {tone:"umile",txt:"Cercando di restare me stesso. Quando smetti di lavorare sodo, perdi tutto.",ef:{m:4,p:5,t:8}},
@@ -8270,7 +8287,7 @@ const INTERVIEW_QS=[
   {tone:"diretto",txt:"Sì, ho sbagliato una chance clamorosa. Me lo porterò dentro tutta la settimana.",ef:{m:-3,p:1,t:2}},
   {tone:"umile",txt:"Tanti. Ma i rimpianti non cambiano il risultato. Lavoriamo per non ripeterli.",ef:{m:-2,p:2,t:7}},
 ]},
-{ctx:["weekly"],q:"Come si affronta il peso delle aspettative in un grande club?",a:[
+{ctx:["weekly"],cond:p=>ok1352(p,"grande"),q:"Come si affronta il peso delle aspettative in un grande club?",a:[
   {tone:"diplomatico",txt:"Con serietà e umiltà. Le aspettative alte significano che ti considerano forte.",ef:{m:4,p:4,t:5}},
   {tone:"diretto",txt:"Bene. Adoro la pressione. Mi dà la spinta per dare il meglio ogni settimana.",ef:{m:7,p:5,t:-3}},
   {tone:"umile",txt:"Non sempre è facile. Ma il lavoro quotidiano è l'unica risposta alle aspettative.",ef:{m:3,p:4,t:7}},
@@ -8371,7 +8388,7 @@ const INTERVIEW_QS=[
   {tone:"diretto",txt:"Quando sono in zona gol non penso. Agisco d'istinto. È il mio superpotere.",ef:{m:10,p:8,t:-4,f:3}},
   {tone:"umile",txt:"La testa è tutto. Sto imparando a gestire la pressione sotto porta. Miglioro.",ef:{m:4,p:5,t:7,f:2}},
 ]},
-{ctx:["weekly"],q:"Come definiresti il calcio italiano rispetto agli altri campionati?",a:[
+{ctx:["weekly"],cond:p=>ok1352(p,"italia"),q:"Come definiresti il calcio italiano rispetto agli altri campionati?",a:[
   {tone:"diplomatico",txt:"Tattico, duro e appassionante. Ha caratteristiche uniche che lo rendono speciale.",ef:{m:3,p:4,t:3}},
   {tone:"diretto",txt:"Il più tattico del mondo. Chi sa giocare qui sa giocare ovunque. Sono pronto.",ef:{m:6,p:5,t:-2}},
   {tone:"umile",txt:"Un campionato che ti forma. Ogni dettaglio conta. Ho imparato moltissimo.",ef:{m:3,p:4,t:5}},
