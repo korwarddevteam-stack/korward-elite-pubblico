@@ -73279,7 +73279,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[autScena883,setAut883]=useState(null);/* [giro 883 · PO-1010] {gradino}: la fila degli autografi al centro sportivo (mai salvata; nel salvataggio solo autografi883) */
   const[infScena1018,setInf1018]=useState(null);/* [giro 1018 · PO-1207] {tipo:'visita'|'fisio',club,label}: la scena dell'infermeria (mai salvata) */
   const[firma1019,setFirma1019]=useState(null);/* [giro 1019 · PO-1208] {club,tipo,anni}: la firma nell'ufficio del presidente (mai salvata) */
-  const[impScena863,setImpegno863]=useState(null);/* [giro 863 · PO-977] {tipo}: scena dell'impegno accettato (mai salvata) */
+  const[impScena863,setImpegno863]=useState(null);const scenaInArrivo1242=useRef(0);/* [giro 863 · PO-977] {tipo}: scena dell'impegno accettato (mai salvata) */
   const[showAdvanceConfirm,setShowAdvanceConfirm]=useState(false);
   const[showCessioneConfirm,setShowCessioneConfirm]=useState(false); // Sprint 106
   const[transferPref,setTransferPref]=useState("any"); // E-2: transfer preference (any/ambizioso/top)
@@ -74908,6 +74908,12 @@ const getThisWeekMatchday=()=>{
      Le fermate (mercato, chiamate, schermata cambiata...) restano valutate. Finita o saltata la scena, al passo dopo riprende.
      Testimone __CPM_PAUSA3D (tick in pausa / ripresa), rosso __CPM_NO_GSCENA = la corsa avanza sotto la scena. */
   const _scena3dViva=()=>{if(typeof document==='undefined'||(typeof window!=='undefined'&&window.__CPM_NO_GSCENA))return false;
+    /* [giro 1242 · PO-1469, 22/12, Antonio «Quando vai al prossimo momento, si deve mettere in sospensione ... quando ci sono scene 3D»]
+       la tela non basta: una scena gia' decisa (stato aperto, o in arrivo nei 250-400 ms fra la scelta e il montaggio) o il suo
+       riquadro senza tela (caricamento lento sul telefono) mettono in pausa lo stesso. Rosso __CPM_NO_G1242. */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G1242)){if(impScena863||infScena1018||autScena883)return true;
+      if(Date.now()-(scenaInArrivo1242.current||0)<1500)return true;
+      try{if(document.querySelector('[data-cpm="impegno863"],[data-cpm="infermeria1018"],[data-cpm="autografi883"],[data-cpm="firma1019"]'))return true;}catch(_e){}}
     try{const cs=document.getElementsByTagName('canvas');for(let i=0;i<cs.length;i++){const c=cs[i];if(!c.isConnected)continue;const r=c.getBoundingClientRect();if(r.width>0&&r.height>0)return true;}}catch(_e){}return false;};
   useEffect(()=>{if(!saltaTick163||!salta163||salta163.fase!=="corsa")return;
     try{
@@ -75031,7 +75037,7 @@ const getThisWeekMatchday=()=>{
     if(d.init!=null){setPlayer(p=>(typeof p.autografi883==='number')?p:{...p,autografi883:d.init});return;}
     if(autScena883||weekLiveModal||showMatchPrompt||careerMomentModal||transferOffer||milestoneModal||negoModal||screen==="match"||screen==="seasonEnd"||screen==="clubPresentation")return;
     setPlayer(p=>({...p,autografi883:Math.max(d.scena,(typeof p.autografi883==='number')?p.autografi883:0)}));
-    setTimeout(()=>setAut883({gradino:d.scena}),400);}catch(_e){}},[player.popularity,player.autografi883,autScena883,weekLiveModal,showMatchPrompt,careerMomentModal,transferOffer,milestoneModal,negoModal,screen]);// eslint-disable-line
+    scenaInArrivo1242.current=Date.now();setTimeout(()=>setAut883({gradino:d.scena}),400);}catch(_e){}},[player.popularity,player.autografi883,autScena883,weekLiveModal,showMatchPrompt,careerMomentModal,transferOffer,milestoneModal,negoModal,screen]);// eslint-disable-line
 
   // [6.1.0 ARC-19/§11] HARNESS CARRIERA (test-only, MAI nella store build): espone il giro-settimana
   //   REALE per la suite di non-regressione — abilita il test «N stagioni» che l'audit QA v2 dichiarava
@@ -78207,7 +78213,7 @@ const getThisWeekMatchday=()=>{
       if(bb.fatigue&&bb.fatigue<0)bonusBits.push(`⚡${bb.fatigue}`);
       setTimeout(()=>notify(`${bondMilestone.tIcon} Legame ${bondMilestone.milestone}%! ${bonusBits.join(" ")||"Bonus attivato"}`,TH.success),350);
     }
-    try{const _i863=(weekLiveModal&&weekLiveModal.isImpulse&&typeof impegno863==='function')?impegno863(weekLiveModal.impId,(weekLiveModal.choices||[]).indexOf(choice)):null;if(_i863)setTimeout(()=>setImpegno863({tipo:_i863}),250);}catch(_e){}/* [giro 863 · PO-977] accettato un impegno fuori dal campo: la sua scena 3D, dopo gli effetti (che non cambiano) */
+    try{const _i863=(weekLiveModal&&weekLiveModal.isImpulse&&typeof impegno863==='function')?impegno863(weekLiveModal.impId,(weekLiveModal.choices||[]).indexOf(choice)):null;if(_i863){scenaInArrivo1242.current=Date.now();setTimeout(()=>setImpegno863({tipo:_i863}),250);}}catch(_e){}/* [giro 863 · PO-977] accettato un impegno fuori dal campo: la sua scena 3D, dopo gli effetti (che non cambiano) */
     setWeekLiveModal(null);
   };
 
@@ -78232,7 +78238,7 @@ const getThisWeekMatchday=()=>{
       });
       const iT=INJURY_TYPES_META[type]||{label:"Infortunio",icon:"🩹"};
       setTimeout(()=>setWeekLiveModal({event:{txt:rehab.txt},changes:{fatigue:ef.fatigue||0,morale:ef.morale||0,form:ef.form||0},isRehab:true,rehabIcon:rehab.icon,injuryLabel:iT.label,injuryWeeks:wk}),50);
-      try{if(typeof infermeria1018==='function'&&infermeria1018('fisio')&&wk>=(player.originalInjuryWeeks||wk))setTimeout(()=>setInf1018({tipo:'fisio',label:iT.label}),250);}catch(_e1018){}/* [giro 1018 · PO-1207] la prima settimana vissuta dell'infortunio passa dall'infermeria (una volta per infortunio: le settimane dopo hanno meno settimane residue) */
+      try{if(typeof infermeria1018==='function'&&infermeria1018('fisio')&&wk>=(player.originalInjuryWeeks||wk)&&(scenaInArrivo1242.current=Date.now()))setTimeout(()=>setInf1018({tipo:'fisio',label:iT.label}),250);}catch(_e1018){}/* [giro 1018 · PO-1207] la prima settimana vissuta dell'infortunio passa dall'infermeria (una volta per infortunio: le settimane dopo hanno meno settimane residue) */
       return;
     }
     // Sprint 60: quarterly coach review (W8/16/24/32, pro only, once per trigger week)
@@ -80323,7 +80329,7 @@ const getThisWeekMatchday=()=>{
     setScreen("clubPresentation");
     {let _vis1018=null;try{if(typeof infermeria1018==='function'&&infermeria1018('visita'))_vis1018={tipo:'visita',club:tc.club};}catch(_e1018){}/* [giro 1018 · PO-1207] firmato: le visite mediche al club nuovo, prima della presentazione */
     let _f1019=false;try{if(typeof firma1019On==="function"&&firma1019On()){setFirma1019({club:tc.club,tipo:"trasferimento",anni:tc.duration||2,poi:_vis1018});_f1019=true;}}catch(_e1019){}/* [giro 1019 · PO-1208] prima della presentazione, la firma dal presidente */
-    if(_vis1018&&!_f1019)setTimeout(()=>setInf1018(_vis1018),150);}/* [7.999.379, ordine firma → visite → presentazione] con la firma in scena le visite partono alla sua fine (poi), mai insieme: due scene 3D sovrapposte con lo stesso zIndex */
+    if(_vis1018&&!_f1019){scenaInArrivo1242.current=Date.now();setTimeout(()=>setInf1018(_vis1018),150);}}/* [7.999.379, ordine firma → visite → presentazione] con la firma in scena le visite partono alla sua fine (poi), mai insieme: due scene 3D sovrapposte con lo stesso zIndex */
     // S11.7: record transfer bonus (OVR≥85 to prestige≥90 club)
     const isRecordTransfer=(player.ovr||65)>=85&&(tc.club?.p||0)>=90;
     if(isRecordTransfer){setTimeout(()=>notify(`🌟 TRASFERIMENTO RECORD! Popolarità e valore alle stelle!`,"#f59e0b"),800);setPlayer(p=>({...p,popularity:clamp((p.popularity||20)+popGain(p,20),0,100),value:Math.max((p.value||1),Math.min((p.value||1)*1.5,260))}));}/* [7.40.1] il vecchio cap 50 alla nuova scala AVREBBE RIDOTTO il valore di una star >50M (min→50): mai sotto il valore corrente, tetto 260M */
@@ -81409,7 +81415,16 @@ const getThisWeekMatchday=()=>{
 
       {_gFerma()&&salta163&&salta163.fase==="corsa"&&(scena163||weekLiveModal||showMatchPrompt||coachDecision||interviewModal||careerMomentModal||milestoneModal)&&(<div data-cpm="salta163-ferma-fisso" style={{position:"fixed",left:SP.lg,right:SP.lg,bottom:"calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",zIndex:10060,display:"flex",justifyContent:"center",pointerEvents:"none"}}>
         {/* [Antonio 15/12 «sembra accavallarsi in maniera non armonica»] niente fondo nero col filo bianco e niente doppione con la card: il tasto fisso c'e' solo dove la card non si vede (scena 3D, finestre) ed e' una pillola del tema (fondo card, filo card, testo del brand, ombra morbida) */}
-        <button data-cpm="salta163-ferma-tasto" onClick={_fermaSalto163} disabled={fermaChiesta163} className="cpm-press" style={{pointerEvents:"auto",width:"100%",maxWidth:360,minHeight:48,borderRadius:RAD.lg,border:"1px solid "+TH.cardBorder,background:TH.card,color:TH.brandText,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,boxShadow:"0 4px 16px rgba(0,0,0,0.35)",cursor:"pointer",opacity:fermaChiesta163?0.75:1}}>{fermaChiesta163?"Mi fermo a fine settimana…":"⏹ Ferma il salto"}</button>
+        {(scena163&&!(typeof window!=='undefined'&&window.__CPM_NO_G1242))?(/* [giro 1242 · PO-1469, 22/12] sopra una scena 3D la corsa e' IN PAUSA e lo dice: stato a sinistra, «Ferma» piccolo a destra (prima la pillola «Ferma il salto» faceva credere che le settimane scorressero sotto la scena) */
+          <div data-cpm="salta1242-pausa" role="status" style={{pointerEvents:"auto",width:"100%",maxWidth:380,minHeight:52,boxSizing:"border-box",display:"flex",alignItems:"center",gap:SP.md,padding:"6px 6px 6px "+SP.lg+"px",borderRadius:RAD.lg,border:"1px solid "+TH.cardBorder,background:TH.card,boxShadow:"0 4px 16px rgba(0,0,0,0.35)"}}>
+            <span aria-hidden="true" style={{flex:"0 0 auto",width:28,height:28,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",background:TINTE.tasto,color:TH.brandText,fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1}}>❚❚</span>
+            <span style={{flex:"1 1 auto",minWidth:0,display:"flex",flexDirection:"column",lineHeight:1.25}}>
+              <span style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>{fermaChiesta163?"Ti fermi a fine scena":"Salto in pausa"}</span>
+              <span style={{fontSize:FS.caption,color:TH.muted}}>{fermaChiesta163?"La corsa non riparte":"Riparte da solo a fine scena"}</span>
+            </span>
+            <button data-cpm="salta163-ferma-tasto" onClick={_fermaSalto163} disabled={fermaChiesta163} className="cpm-press" style={{flex:"0 0 auto",minHeight:44,minWidth:72,padding:"0 "+SP.md+"px",borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:"transparent",color:TH.brandText,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer",opacity:fermaChiesta163?0.5:1}}>Ferma</button>
+          </div>):
+        <button data-cpm="salta163-ferma-tasto" onClick={_fermaSalto163} disabled={fermaChiesta163} className="cpm-press" style={{pointerEvents:"auto",width:"100%",maxWidth:360,minHeight:48,borderRadius:RAD.lg,border:"1px solid "+TH.cardBorder,background:TH.card,color:TH.brandText,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,boxShadow:"0 4px 16px rgba(0,0,0,0.35)",cursor:"pointer",opacity:fermaChiesta163?0.75:1}}>{fermaChiesta163?"Mi fermo a fine settimana…":"⏹ Ferma il salto"}</button>}
       </div>)}
 
       {/* == Sprint 15 — Interview Modal == */}
