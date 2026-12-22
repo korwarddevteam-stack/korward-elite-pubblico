@@ -10,7 +10,7 @@
       fondo PIU' CHIARO del riquadro (il colore pieno, prima della sfumatura); ABBAGLIO: luminanza del fondo <= 0,070 e canale
       massimo <= 148 (la misura della tavola V2Home, disegnata su #8e1f33: 0,070 e 142).
    C  in fondo alla Home, a scorrimento finito, l'ultimo contenuto sta sopra la fascia Sostieni/Idee (nessun pixel coperto);
-      la fascia + barra non superano il 14% dell'altezza a 360x800.
+      la fascia + barra non superano il 16% dell'altezza a 360x800 (era 14%: dal 21/12 le strisce Sostieni/Idee sono a 46 px per il tocco, requisito che vince; scelta di coordinamento 22/12, 122 px = 15,3%).
    D  la frase «zona retrocessione» (avversario 18°, giocatore 7°) dice di CHI parla e sta su una riga sua, centrata sul
       riquadro (non sotto la colonna di una delle due squadre).
    ROSSO B (giro 562): arma __CPM_NO_G106B + __CPM_NO_G456, perche' dal giro 456 il fondo del riquadro non e' piu' il colore del club.
@@ -135,7 +135,7 @@ for (const id of CLUB) {
   const f = await FONDO(page);
   if (FOTO) await page.screenshot({ path: path.join(FOTO, `${id}-fondo.png`) });
   if (f.ultimo > f.coperta + 0.5) m.C.push(`a fine scorrimento «${f.chi}» finisce a ${f.ultimo} px, la fascia comincia a ${f.coperta}`);
-  if (f.fascia > 0.14 * f.H) m.C.push(`fascia + barra alte ${f.fascia} px (${(100 * f.fascia / f.H).toFixed(1)}% di ${f.H})`);
+  if (f.fascia > 0.16 * f.H) m.C.push(`fascia + barra alte ${f.fascia} px (${(100 * f.fascia / f.H).toFixed(1)}% di ${f.H})`);
   m.num.fondoPagina = f;
   esiti.push({ id, info, m });
   console.log(`  ${id.padEnd(6)} ${info.n.padEnd(18)} ${info.c} → fondo ${m.num.fondo} (lum ${m.num.lum}, can ${m.num.can}) · contrasto min ${m.num.conMin} su ${m.num.testi} · nome ${m.num.nomeRighe} righe, meta ${m.num.metaRighe}, testata ${m.num.testataH} px · peso «${m.num.peso || '-'}» dx ${m.num.pesoDx} · fondo: ultimo ${f.ultimo}/${f.coperta}, fascia ${f.fascia} px (strisce ${f.strisce}, a fine pagina ${f.strisceFine ? 'visibili' : 'nascoste'})`);
