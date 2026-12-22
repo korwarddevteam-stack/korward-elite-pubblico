@@ -1349,12 +1349,17 @@ function alzaTesta564(visual,root,mira){try{if(typeof window!=='undefined'&&wind
   const a=Math.max(-0.7,Math.min(0.7,-d*Math.PI/180*(g.verso||1)));giro(g.neck,a*0.4);giro(g.head,g.neck?a*0.6:a);
   if(!g.verso){const s2=sguardo564(visual,root);if(s2!=null&&Math.abs(s2-m)>Math.abs(d)){g.verso=-1;giro(g.neck,-a*0.8);giro(g.head,-(g.neck?a*0.6:a)*2);}else g.verso=1;}
   return s;}catch(_e){return null;}}
-function _ossa23(root){if(!root)return null;const u=root.userData||(root.userData={});if(u.b23)return u.b23;const B={};root.traverse(o=>{if(o.isBone&&/^(upperarm_[lr]|lowerarm_[lr]|clavicle_[lr]|spine_03|neck_01|thigh_[lr]|hand_[lr])$/.test(o.name))B[o.name]=o;});
+function _ossa23(root){if(!root)return null;const u=root.userData||(root.userData={});if(u.b23&&!(u.b23.spine_03&&!u.b23.spine_03.isBone))return u.b23;const B={};root.traverse(o=>{if(o.isBone&&/^(upperarm_[lr]|lowerarm_[lr]|clavicle_[lr]|spine_03|neck_01|thigh_[lr]|hand_[lr])$/.test(o.name))B[o.name]=o;});
   /* [giro spalle-scene] lo scheletro Biped dei presentatori (Bip01 L UpperArm, che three.js scrive Bip01_L_UpperArm) porta gli stessi
      nomi del calciatore, cosi' la regola delle spalle vale anche per loro. Solo se il corpo non ha gia' le ossa del calciatore. */
   if(!B.upperarm_l){const M={clavicle:'clavicle',upperarm:'upperarm',forearm:'lowerarm',hand:'hand',thigh:'thigh'};root.traverse(o=>{if(!o.isBone)return;let m=/^Bip01[ _]([LR])[ _]([A-Za-z]+)$/.exec(o.name);
     if(m){const k=M[m[2].toLowerCase()];if(k&&!B[k+'_'+m[1].toLowerCase()])B[k+'_'+m[1].toLowerCase()]=o;return;}m=/^Bip01[ _](Neck|Spine2)$/.exec(o.name);if(m){const k=m[1]==='Neck'?'neck_01':'spine_03';if(!B[k])B[k]=o;}});}
-  u.b23=B;return B;}/*/CORR23*/
+  /* [giro 1200 provvisorio] le ossa NON stanno in userData come proprieta' enumerabile: Object3D.copy (SkeletonUtils.clone in
+     _passoNaturale7/_profilo76) fa JSON.stringify(userData), e un osso si scrive col suo intero sottoalbero (fino a 646 KB per
+     copia, decine di copie all'ingresso della seconda partita: il gioco fermo minuti al 95%). Non enumerabile = non copiata in
+     testo; la copia trova le SUE ossa alla prima chiamata. Rosso __CPM_NO_G1200O (proprieta' normale, come prima). */
+  if(typeof window!=='undefined'&&window.__CPM_NO_G1200O)u.b23=B;else Object.defineProperty(u,'b23',{value:B,enumerable:false,writable:true,configurable:true});
+  return B;}/*/CORR23*/
 function _hyperQ23(){try{const q=(typeof location!=='undefined'&&new URLSearchParams(location.search).get('hyperCharacter'))||'';
   if(q)return q;if(typeof window!=='undefined'&&window.__CPM_NO_CGDEFAULT)return '';return 'cgtrader-highlight-optimized';}catch(_e){return '';}}
 /* ⚠️ [7.794.0 — IL PALLONE E' IN PROPORZIONE E POGGIA SULL'ERBA. Rosso __CPM_NO794]
@@ -4002,7 +4007,7 @@ function ThreeMatchView(props){
           const root=new THREE.Group(),visual=_cloneHyperVisual(pkg,hashStr('hyper-child-'+index));
           root.add(visual);visual.updateMatrixWorld(true);
           /* [giro 1095 · PO-1325 «Le scene con i bambini devono essere credibili!»] proporzioni da bambino come negli impegni (giro 1234, SCALE1234: testa grande, gambe e busto piu' corti) PRIMA della misura dell'altezza: prima erano adulti rimpiccioliti a 1,25 m. Le ossa si ritengono dopo il mixer. Rosso __CPM_NO_G1095 */
-          const _b1095=typeof SCALE1234!=='undefined'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1095);if(_b1095){const _o=[];visual.traverse(o=>{if(o.isBone&&SCALE1234[o.name]){o.scale.multiplyScalar(SCALE1234[o.name]);o.userData.s1234=o.scale.clone();_o.push(o);}});visual.userData.o1095=_o;visual.updateMatrixWorld(true);try{window.__CPM_BIMBI1095=(window.__CPM_BIMBI1095||0)+1;}catch(_e){}}
+          const _b1095=typeof SCALE1234!=='undefined'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1095);if(_b1095){const _o=[];visual.traverse(o=>{if(o.isBone&&SCALE1234[o.name]){o.scale.multiplyScalar(SCALE1234[o.name]);o.userData.s1234=o.scale.clone();_o.push(o);}});if(typeof window!=='undefined'&&window.__CPM_NO_G1200O)visual.userData.o1095=_o;else Object.defineProperty(visual.userData,'o1095',{value:_o,enumerable:false,writable:true,configurable:true});/* [giro 1200 provvisorio] come b23: le ossa dei bambini non si copiano in testo a ogni clone del corpo */visual.updateMatrixWorld(true);try{window.__CPM_BIMBI1095=(window.__CPM_BIMBI1095||0)+1;}catch(_e){}}
           /* [23/09 POC — collaudo PO «perche' ci sono dei giganti???»] l'altezza del bambino si misura sullo SCHELETRO come per i
              giocatori (_replaceIntroLineupWithHyper): sul LOD leggero il riquadro della mesh skinnata e' minuscolo e la scala
              esplodeva (bambini alti come le tribune). Misura in walkout: altezza nel mondo registrata in __CPM_BIMBI23_H. */

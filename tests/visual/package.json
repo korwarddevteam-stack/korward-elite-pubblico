@@ -1041,6 +1041,7 @@
     "movimento-147": "node movimento-147.mjs",
     "giornata-233": "node giornata-233.mjs",
     "fps-249": "node fps-249.mjs",
+    "avvio-1200": "node avvio-1200.mjs && ! CPM_ROSSO=1 CPM_PARTITE=2 node avvio-1200.mjs",
     "attesa-1200c": "node attesa-1200c.mjs && CPM_ROSSO=1 node attesa-1200c.mjs",
     "attesa-1200": "CPM_SCENARI=campionato-notte CPM_SCENE=1 node tpose-196.mjs && ! CPM_SCENARI=campionato-notte CPM_SCENE=1 CPM_TMAX=90000 CPM_NO1200=1 node tpose-196.mjs",
     "tpose-196": "node tpose-196.mjs && CPM_PROVA_ROSSO=1 CPM_SCENARI=campionato-notte node tpose-196.mjs",
