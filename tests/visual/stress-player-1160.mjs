@@ -11,7 +11,11 @@ import { startServer, installCdnRoutes, sleep } from './lib/harness.mjs';
 import { conPrivacy542 } from './lib/privacy-542.mjs';
 
 const MIN = +(process.env.CPM_MIN || 5), SEED = +(process.env.CPM_SEED || 1), RATE = +(process.env.CPM_THROTTLE || 1), GLB = process.env.CPM_GLB === '1';
-const LUNGO = process.env.CPM_MODE === 'lungo'; /* carriera lunga: quasi solo avanzamento, niente partite giocate */
+const LUNGO = process.env.CPM_MODE === 'lungo';
+/* [giro 1231 · stabilita'] CPM_MODE=partite: molte partite VERE di fila (ogni iterazione avanza fino alla partita e la gioca), col percorso
+   di caricamento del gioco vero (__CPM_COMEVERO703: attesa dei corpi, teste, mascotte — dove viveva il blocco al 95%). Per ogni partita:
+   secondi dal fischio d'inizio chiesto al gioco fluido, compito lungo piu' lungo della pagina, heap dopo GC. CPM_PARTITE = quante (12). */
+const PARTITE = process.env.CPM_MODE === 'partite', NPART = +(process.env.CPM_PARTITE || 12); /* carriera lunga: quasi solo avanzamento, niente partite giocate */
 const OUT = new URL(process.env.CPM_OUT || './out/stress-player/r.json', import.meta.url); fs.mkdirSync(new URL('./', OUT), { recursive: true });
 const SHOT = new URL('./', OUT);
 let s = SEED >>> 0; const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); const pick = a => a[Math.floor(rnd() * a.length)];
@@ -21,7 +25,7 @@ if (process.env.CPM_CHROME) opts.executablePath = process.env.CPM_CHROME;
 const b = await chromium.launch(conPrivacy542(opts));
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, hasTouch: false }); await installCdnRoutes(ctx);
 const page = await ctx.newPage();
-const R = { meta: { min: MIN, seed: SEED, throttle: RATE, glb: GLB, chrome: b.version(), data: new Date().toISOString() }, errori: [], pageerror: [], blocchi: [], lenti: [], campioni: [], azioni: {}, ricariche: [], stagioni: 0 };
+const R = { meta: { min: MIN, seed: SEED, throttle: RATE, glb: GLB, chrome: b.version(), data: new Date().toISOString() }, errori: [], pageerror: [], blocchi: [], lenti: [], campioni: [], azioni: {}, ricariche: [], stagioni: 0, partite: [] };
 const nota = (k, v) => { R[k].push(v); console.log(k.toUpperCase(), JSON.stringify(v).slice(0, 300)); };
 let ctxLabel = 'avvio';
 page.on('pageerror', e => { const m = String(e.message).slice(0, 220); if (R.pageerror.length < 40) nota('pageerror', { ctx: ctxLabel, m }); });
@@ -29,13 +33,15 @@ page.on('console', m => { if (m.type() === 'error') { const t = m.text().slice(0
 page.on('crash', () => nota('pageerror', { ctx: ctxLabel, m: 'CRASH DELLA PAGINA (renderer)' }));
 await page.addInitScript(g => {
   window.__CPM_GLB = g; window.__CPM_SIM_NAT = 1;
+  if (g && g.__p1231) { window.__CPM_GLB = g.glb; window.__CPM_COMEVERO703 = 1; window.__LT1231 = { max: 0, n2: 0, n5: 0, top: [] };
+    try { new PerformanceObserver(l => { for (const e of l.getEntries()) { const L = window.__LT1231, d = Math.round(e.duration); if (d > L.max) L.max = d; if (d > 2000) L.n2++; if (d > 5000) L.n5++; if (d > 2000 && L.top.length < 30) L.top.push({ d, t: Math.round(e.startTime / 1000), ph: window.__CPM_PHASE ? String(window.__CPM_PHASE()) : '' }); } }).observe({ type: 'longtask', buffered: true }); } catch (e) {} }
   if (!localStorage.getItem('cpm-v3')) {
     localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: 'Stress Player', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: 1, week: 1, age: 19, ovr: 66, tutorialDone: true,
       club: { id: 'b04', n: 'FC Werkstadt', a: 'WRK', p: 74, c: '#dc2626', c2: '#111111', nat: '🇩🇪', lg: 'Deutsche Liga' },
       stats: { 'velocità': 66, tecnica: 65, fisico: 64, 'mentalità': 66, tiro: 68, passaggio: 65, dribbling: 67, posizionamento: 66 },
       form: 70, morale: 72, fatigue: 10, contract: { duration: 3, wage: 6000, expiresAtSeason: 4 } } }));
   }
-}, GLB);
+}, PARTITE ? { __p1231: 1, glb: GLB } : GLB);
 const cdp = await ctx.newCDPSession(page); if (RATE > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: RATE });
 async function carica(prima) {
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 60000 });
@@ -77,19 +83,38 @@ async function partita(giocata) {
   await sleep(1200);
   const on = await page.evaluate(() => typeof window.__CPM_AUTOPLAY === 'function' ? (window.__CPM_AUTOPLAY(true, { seed: 7, policy: 'seeded', tickMs: 300 }), true) : false).catch(() => false);
   if (!on) return 'noautoplay';
-  const t0 = Date.now(); let ph = null;
+  const t0 = Date.now(); let ph = null, tPlay = null;
+  if (PARTITE) { while (Date.now() - t0 < 240000) { const f = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (f && f !== 'matchday' && f !== 'formations' && f !== 'walkout' && f !== 'loading') { tPlay = Date.now() - t0; break; } if ((await ping(6000)) < 0) { nota('blocchi', { ctx: 'avvio-partita', fase: f }); break; } await sleep(250); }
+    if (tPlay == null) nota('blocchi', { ctx: 'partita-mai-partita-240s' }); }
   while (Date.now() - t0 < 240000) { await sleep(1500); ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (ph === 'ended' || ph === 'ceremony') break; if ((await ping(6000)) < 0) { nota('blocchi', { ctx: 'in-partita', fase: ph }); break; } }
   if (ph !== 'ended' && ph !== 'ceremony') nota('blocchi', { ctx: 'partita-non-finita-240s', fase: ph });
   /* gli agganci di collaudo __CPM della partita finita trattengono la scena 3D (misurato dal thread «molte partite»: +200 MB a partita con, 282->305 MB in 11 partite senza):
      si tolgono subito, come CPM_PULISCI_OGNI275 di memoria-275. Si salvano solo quelli che servono alla sonda. CPM_AGGANCI=1 li lascia (misura vecchia). */
-  if (!process.env.CPM_AGGANCI) await page.evaluate(() => { for (const k of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(k) && !/^__CPM_(CAREER|GLB|PRESENT|PHASE|AUTOPLAY|SIM_NAT)$/.test(k)) { try { window[k] = null; delete window[k]; } catch (e) {} } }).catch(() => {});
+  if (!process.env.CPM_AGGANCI) await page.evaluate(() => { for (const k of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(k) && !/^__CPM_(CAREER|GLB|PRESENT|PHASE|AUTOPLAY|SIM_NAT|COMEVERO703)$/.test(k)) { try { window[k] = null; delete window[k]; } catch (e) {} } }).catch(() => {});
   for (let k = 0; k < 10; k++) { const sc = await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null); const x = bs.find(b => /Continua|Prossimo|Chiudi|Torna|Ok\b|Avanti/i.test(b.textContent || '')); if (x) { x.click(); return true; } return false; }).catch(() => false); await sleep(900); const p2 = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (!sc || (p2 !== 'ended' && p2 !== 'ceremony')) break; }
+  if (PARTITE) { await sleep(1500); const lt = await page.evaluate(() => { const L = window.__LT1231 || {}; const r = { max: L.max || 0, n2: L.n2 || 0, n5: L.n5 || 0, top: (L.top || []).slice() }; if (window.__LT1231) window.__LT1231 = { max: 0, n2: 0, n5: 0, top: [] }; return r; }).catch(() => null);
+    const m = await memoria('partita' + (R.partite.length + 1)); const v = { n: R.partite.length + 1, avvioS: tPlay == null ? null : +(tPlay / 1000).toFixed(1), totaleS: Math.round((Date.now() - t0) / 1000), fine: ph, heapMB: m.heapMB, dom: m.dom, canv: m.canv, lt };
+    R.partite.push(v); console.log('PARTITA', JSON.stringify(v).slice(0, 400)); }
   return ph;
 }
 const T0 = Date.now(); const FINE = T0 + MIN * 60000;
 await carica(); await memoria('avvio');
+if (PARTITE) { let tent = 0; ctxLabel = 'partite';
+  while (R.partite.length < NPART && Date.now() < FINE && tent < NPART * 6) { tent++;
+    const e = await partita(); cont('partita:' + String(e).slice(0, 20));
+    if (/^no/.test(String(e))) { for (let i = 0; i < 2; i++) { const x = await page.evaluate(() => window.__CPM_CAREER.step()).catch(e => 'error:' + e.message);
+        if (x === 'seasonEnd') { await page.evaluate(() => window.__CPM_CAREER.startNewSeason()).catch(() => {}); R.stagioni++; await sleep(500); }
+        else if (typeof x === 'string' && x.startsWith('blocked:')) await page.evaluate(() => window.__CPM_CAREER.clearTournaments()).catch(() => {});
+        await page.evaluate(() => window.__CPM_CAREER.dismiss()).catch(() => {}); } }
+    if ((await ping(6000)) < 0) { nota('blocchi', { ctx: 'PAGINA NON RISPONDE fra le partite' }); break; } }
+  const av = R.partite.map(p => p.avvioS).filter(x => x != null), hp = R.partite.map(p => p.heapMB);
+  R.sintesiPartite = { giocate: R.partite.length, avvioMedS: av.length ? +(av.reduce((a, b) => a + b, 0) / av.length).toFixed(1) : null, avvioMaxS: av.length ? Math.max(...av) : null,
+    compitoMaxMs: Math.max(0, ...R.partite.map(p => p.lt ? p.lt.max : 0)), compiti2s: R.partite.reduce((a, p) => a + (p.lt ? p.lt.n2 : 0), 0), compiti5s: R.partite.reduce((a, p) => a + (p.lt ? p.lt.n5 : 0), 0),
+    heapPrima: hp[0], heapUltima: hp[hp.length - 1], heapMax: Math.max(...hp), blocchi: R.blocchi.length, pageerror: R.pageerror.length };
+  console.log('\nSINTESI-PARTITE', JSON.stringify(R.sintesiPartite)); }
+
 let it = 0, ultimoProg = Date.now(), prev = await snap(), fermo = 0, nextMem = Date.now() + 45000;
-while (Date.now() < FINE) {
+while (!PARTITE && Date.now() < FINE) {
   it++; let r = rnd(); if (LUNGO) r = r < 0.72 ? r * 0.34 / 0.72 : 0.34 + (r - 0.72) / 0.28 * 0.66; /* 72% step, il resto come prima */ const t0 = Date.now();
   let az; ctxLabel = 'it' + it;
   try {

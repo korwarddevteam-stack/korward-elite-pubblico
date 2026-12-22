@@ -7,6 +7,12 @@ on:
       minuti:
         description: 'minuti per ogni lavoro'
         default: '40'
+      modo:
+        description: 'vuoto = misto · lungo · partite (giro 1231: partite vere di fila)'
+        default: ''
+      partite:
+        description: 'quante partite nel modo partite'
+        default: '12'
 permissions:
   contents: read
 jobs:
@@ -19,7 +25,7 @@ jobs:
           - { nome: seme2-cpu4, seed: 2, throttle: 4, glb: 0 }
           - { nome: seme3-3d, seed: 3, throttle: 2, glb: 1 }
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - name: Asset privati
@@ -42,7 +48,7 @@ jobs:
       - name: Stress
         working-directory: tests/visual
         run: |
-          CPM_MIN="${{ inputs.minuti || '40' }}" CPM_SEED=${{ matrix.seed }} CPM_THROTTLE=${{ matrix.throttle }} CPM_GLB=${{ matrix.glb }} CPM_OUT=out/stress-player/r.json node stress-player-1160.mjs 2>&1 | tee ../../stress.log
+          CPM_MODE="${{ inputs.modo }}" CPM_PARTITE="${{ inputs.partite || '12' }}" CPM_MIN="${{ inputs.minuti || '40' }}" CPM_SEED=${{ matrix.seed }} CPM_THROTTLE=${{ matrix.throttle }} CPM_GLB=${{ matrix.glb }} CPM_OUT=out/stress-player/r.json node stress-player-1160.mjs 2>&1 | tee ../../stress.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
