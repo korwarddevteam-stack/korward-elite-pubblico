@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.569",
-  "precedente": "7.999.568",
-  "quando": "2026-12-22T19:46:16Z",
+  "versione": "7.999.570",
+  "precedente": "7.999.569",
+  "quando": "2026-12-22T20:04:03Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "trenino del giro sul ramo",
-  "nota": "niente lampeggi sui muri delle scene fuori partita (giro 1241)",
+  "nota": "Stagione leggibile a 360 px col testo grande (giro 1290)",
   "data": "2026-12-21T12:10:00Z"
 }
