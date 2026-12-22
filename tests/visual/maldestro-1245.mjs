@@ -282,16 +282,78 @@ async function scenaPartita(c, fasi, etichetta, selettore) {
   if (!fasi.includes(ph)) { ris(c, `NON RAGGIUNTA la fase ${fasi.join('/')} in 400 s (ultima ${ph})`); await H.chiudi(); return; }
   if (selettore) { for (let k = 0; k < 40 && !(await H.page.locator(selettore).count()); k++) { await H.page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null); const x = bs.find(b => /^(Continua|Chiudi|Prosegui|Avanti|OK|Ho capito)/i.test((b.textContent || '').trim()) && !/Vivi la Settimana|Gioca/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(700); }
     if (!(await H.page.locator(selettore).count())) { ris(c, `NON RAGGIUNTO ${selettore}`); await H.chiudi(); return; } }
-  await sleep(1200); const mid = stato(await H.snap()); ris(c, `${etichetta}: ricarico qui (fase ${await H.page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => '?')})`);
+  await sleep(1200); const mid = stato(await H.snap()); const faseRic = await H.page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => '?'); ris(c, `${etichetta}: ricarico qui (fase ${faseRic})`);
   await ricaricaDopo(H, c, etichetta, mid);
-  const fin = await assesta(H, c, etichetta, pre); if (fin && pre) ris(c, `${etichetta}: partite ${pre.tm}→${fin.totalMatches} · storico ${pre.mh}→${(fin.matchHistory || []).length}`);
+  await sleep(4000);
+  const side = await H.page.evaluate(() => localStorage.getItem('cpm-pending-mr') ? 'presente' : 'consumato').catch(() => '?');
+  const fin = await H.snap(); if (fin) { doppi(fin).forEach(m => dif(c, etichetta + ': ' + m)); const chiusa = /ended|ceremony/.test(String(faseRic)); ris(c, `${etichetta}: 4 s dopo la ricarica partite ${pre.tm}→${fin.totalMatches} · storico ${pre.mh}→${(fin.matchHistory || []).length} · sidecar ${side} · settimana ${pre.w}→${fin.week}`);
+    if (chiusa && (fin.totalMatches | 0) < 1) dif(c, 'partita finita al fischio e poi ricaricata: il risultato e\' andato perso (sidecar ' + side + ')'); if ((fin.totalMatches | 0) > 1) dif(c, 'partita contata ' + fin.totalMatches + ' volte dopo la ricarica'); }
+  const t1 = await H.testo(); if (BAD.test(t1)) dif(c, etichetta + ': testo rotto «' + (t1.match(BAD) || [''])[0] + '»');
   await H.chiudi();
 }
 const sceneCerimonia = () => scenaPartita('scena-cerimonia', ['ceremony', 'ended'], 'fine partita/cerimonia', null);
 const sceneIntervista = () => scenaPartita('scena-intervista', ['ended', 'ceremony'], 'intervista post partita', '[data-cpm="intervista231"]');
 const sceneSpogliatoio = () => scenaPartita('scena-spogliatoio', ['playing'], 'dopo spogliatoio/ingresso (inizio partita)', null);
 
-const CASI = { 'scena-festa': sceneFesta, 'scena-cerimonia': sceneCerimonia, 'scena-intervista': sceneIntervista, 'scena-spogliatoio': sceneSpogliatoio, prestito, '438': ultimo438, cento, sfondo, ricarica, doppio, vecchio };
+async function infortunio() {
+  const c = 'infortunio-lungo'; const H = await nuova(c, { age: 27, ovr: 78, stats: STATS(78) });
+  for (let i = 0; i < 8; i++) await H.step();
+  const s0 = await H.snap(); const w0 = s0.week;
+  await H.page.evaluate(() => window.__CPM_CAREER.patch({ injured: true, injuryWeeks: 20, originalInjuryWeeks: 20, injuryType: 'Rottura del legamento crociato', injurySeverity: 'grave', returnPenaltyWeeks: 0, justRecovered: false }));
+  await sleep(500); let prec = 20, giocate = 0, negativo = false, saliti = 0; const m0 = (s0.matches | 0);
+  for (let i = 0; i < 140; i++) { const r = await H.step(); if (typeof r === 'string' && r.startsWith('error:')) { dif(c, 'step ' + r); break; } const s = await H.snap(); if (!s) continue;
+    if ((await H.screen()) === 'seasonAwards') await gala(H); if ((await H.screen()) === 'seasonEnd') break;
+    const wr = s.injured ? (s.injuryWeeks | 0) : 0; if (wr < 0) negativo = true; if (wr > prec) saliti++; prec = wr; if (!s.injured && prec === 0 && s.week - w0 >= 18) break; }
+  const s1 = await H.snap(); ris(c, `settimana ${w0}→${s1.week} · infortunato=${s1.injured} settimane=${s1.injuryWeeks} penalita'=${s1.returnPenaltyWeeks} recuperato=${s1.justRecovered} · partite ${m0}→${s1.matches} · log infortunio: ${(s1.log || []).filter(x => /infortun|recuper|rientr/i.test(x)).length} righe`);
+  if (negativo) dif(c, 'settimane di infortunio negative'); if (saliti) dif(c, 'le settimane di infortunio sono SALITE durante l\'infortunio (' + saliti + ' volte)');
+  if ((s1.matches | 0) - m0 > 2) dif(c, `${(s1.matches | 0) - m0} partite giocate da infortunato grave`);
+  if (s1.week - w0 >= 22 && s1.injured) dif(c, 'dopo 20+ settimane l\'infortunio di 20 non e\' guarito');
+  const t = await H.testo(); if (BAD.test(t)) dif(c, 'testo rotto a schermo: ' + (t.match(BAD) || [''])[0]);
+  await H.chiudi();
+}
+async function esonero() {
+  const c = 'esonero'; const H = await nuova(c, { age: 26, ovr: 70, stats: STATS(70), week: 12, coach: { name: 'Mister Prova', style: 'Difensivo' } });
+  await H.page.evaluate(() => { const C = window.__CPM_CAREER, P = C.snapshot(); const mh = []; for (let i = 0; i < 7; i++) mh.push({ season: P.season, week: P.week - 7 + i, opp: 'X' + i, won: false, drew: false, rating: 5.5, goals: 0, assists: 0, result: '0-2' });
+    const st = (P.standings || []).map((x, i) => x.id === P.club.id ? { ...x, played: 11, losses: 11, pts: 0, gf: 2, ga: 25, gd: -23 } : { ...x, played: 11, wins: 6, pts: 18 + (i % 5), gf: 15, ga: 9, gd: 6 }); C.patch({ matchHistory: mh, standings: st }); C.goTab('dashboard'); });
+  await sleep(1200);
+  const vis = await H.page.getByText('Il club ha esonerato il mister').count(); ris(c, 'riquadro «Il club ha esonerato il mister» visibile: ' + vis);
+  if (!vis) { dif(c, 'esonero non scatta con 7 gare e 5+ sconfitte, ultimo posto, week 12'); await H.chiudi(); return; }
+  const p0 = await H.snap(); const clicked = await H.page.evaluate(() => { const el = [...document.querySelectorAll('div')].filter(d => /Il club ha esonerato il mister/.test(d.textContent || '') && d.querySelector('button')).pop(); const b = el && el.querySelector('button'); if (b) { b.click(); return b.textContent; } return null; });
+  await sleep(1500); const p1 = await H.snap(); ris(c, `bottone: «${clicked}» · mister ${p0.coach && p0.coach.name} → ${p1.coach && p1.coach.name} · esame ${JSON.stringify(p1.newCoachExam)} · storico mister ${(p1.coachHistory || []).length}`);
+  if (!p1.coach || p1.coach.name === 'Mister Prova') dif(c, 'il mister non e\' cambiato dopo l\'esonero'); if (!p1.newCoachExam) dif(c, 'manca l\'esame del nuovo mister');
+  const nEs = (p1.diary || []).filter(e => /Esonero: arriva/.test(String(e.headline || ''))).length; if (nEs !== 1) dif(c, `voci di diario sull'esonero: ${nEs} (attesa 1)`);
+  const pr = await ricaricaDopo(H, c, 'esonero ricaricato', stato(p1)); await sleep(2500);
+  const p2 = await H.snap(); if (p2) { const sv = await H.page.getByText('Il club ha esonerato il mister').count(); if (sv) dif(c, 'dopo la ricarica il mister viene esonerato di nuovo'); if (p2.coach && p1.coach && p2.coach.name !== p1.coach.name) dif(c, `dopo la ricarica il mister e' cambiato (${p1.coach.name} → ${p2.coach.name})`); const nE2 = (p2.diary || []).filter(e => /Esonero: arriva/.test(String(e.headline || ''))).length; if (nE2 !== 1) dif(c, `dopo la ricarica voci d'esonero nel diario: ${nE2}`); }
+  for (let i = 0; i < 30; i++) { const r = await H.step(); if (typeof r === 'string' && r.startsWith('error:')) { dif(c, 'step ' + r); break; } }
+  const t = await H.testo(); if (BAD.test(t)) dif(c, 'testo rotto: ' + (t.match(BAD) || [''])[0]);
+  await H.chiudi();
+}
+async function gennaio() {
+  const c = 'cambio-gennaio'; let H = null, s0 = null, ok = false;
+  for (let tent = 0; tent < 10 && !ok; tent++) {
+    if (H) await H.chiudi();
+    H = await nuova(c, { age: 25, ovr: 76, stats: STATS(76), week: 19, contract: { duration: 3, wage: 7000, expiresAtSeason: 3 }, name: 'Maldestro gennaio ' + tent });
+    await H.step(); s0 = await H.snap();
+    await H.page.evaluate(() => window.__CPM_CAREER.forceOffer()).catch(() => {}); await sleep(700); const t = await H.testo();
+    const tipo = ((t.match(/Offerta:[^\n]{0,60}/) || [''])[0]); ris(c, `tentativo ${tent} (settimana ${s0.week}): ${tipo || 'nessuna offerta visibile'}`);
+    if (/Offerta:/.test(t) && /trasferimento definitivo/i.test(t)) { const b = H.page.getByRole('button', { name: /^accetta/i }).first(); if (await b.count()) { await b.click({ timeout: 5000 }).catch(() => {}); await sleep(2000); ok = true; } }
+  }
+  if (!ok) { ris(c, 'NON PROVATO: nessuna offerta di trasferimento definitivo in 10 tentativi'); await H.chiudi(); return; }
+  for (let i = 0; i < 4; i++) await H.step();
+  const s1 = await H.snap(); ris(c, `week ${s0.week}→${s1.week} · club ${s0.club.n} (${s0.club.lg}) → ${s1.club.n} (${s1.club.lg}) · contratto ${JSON.stringify(s1.contract)} · classifica ${(s1.standings || []).length} · calendario ${(s1.calendar || []).length}`);
+  if (s1.club.id === s0.club.id) ris(c, 'il club non e\' cambiato (offerta di rinnovo/stesso club)'); 
+  if (!(s1.standings || []).find(t => t.id === s1.club.id)) dif(c, 'nuovo club assente dalla classifica');
+  if ((s1.calendar || []).some(m => m.opponentId === s1.club.id)) dif(c, 'il calendario contiene il proprio club come avversario');
+  if (!s1.contract || !(s1.contract.duration > 0)) dif(c, 'contratto del nuovo club non valido: ' + JSON.stringify(s1.contract));
+  if ((s1.totalMatches | 0) < (s0.totalMatches | 0) || (s1.totalGoals | 0) < (s0.totalGoals | 0)) dif(c, 'totali di carriera scesi dopo il trasferimento');
+  const trasf = (s1.history || []).filter(h => /trasfer|ceduto|arriv/i.test(JSON.stringify(h))).length; ris(c, 'voci di storico con trasferimento: ' + trasf);
+  for (let i = 0; i < 400; i++) { const r = await H.step(); if (typeof r === 'string' && r.startsWith('error:')) { dif(c, 'step ' + r); break; } if ((await H.screen()) === 'seasonAwards') await gala(H); if ((await H.screen()) === 'seasonEnd') { await H.page.evaluate(() => window.__CPM_CAREER.startNewSeason()).catch(() => {}); await sleep(900); break; } }
+  const s2 = await H.snap(); ris(c, `dopo il rollover: S${s2.season} club ${s2.club.n} contratto ${JSON.stringify(s2.contract)} classifica ${(s2.standings || []).length}`);
+  if (s2.club.id !== s1.club.id && !s2.loan) dif(c, 'dopo il rollover il club e\' cambiato senza motivo: ' + s1.club.n + ' → ' + s2.club.n);
+  await H.chiudi();
+}
+
+const CASI = { 'infortunio-lungo': infortunio, esonero, 'cambio-gennaio': gennaio, 'scena-festa': sceneFesta, 'scena-cerimonia': sceneCerimonia, 'scena-intervista': sceneIntervista, 'scena-spogliatoio': sceneSpogliatoio, prestito, '438': ultimo438, cento, sfondo, ricarica, doppio, vecchio };
 for (const k of (CASO === 'tutti' ? Object.keys(CASI) : CASO.split(','))) { if (!CASI[k]) continue; console.log('== CASO', k); try { await CASI[k](); } catch (e) { dif(k, 'sonda caduta: ' + String(e.message).slice(0, 160)); } }
 console.log('DIFETTI-TOTALI', totale);
 await browser.close(); srv.close(); process.exit(0);

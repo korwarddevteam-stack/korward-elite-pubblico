@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        caso: [scena-festa, scena-cerimonia, scena-intervista, scena-spogliatoio]
+        caso: [scena-festa, scena-cerimonia, scena-intervista, scena-spogliatoio, infortunio-lungo, esonero, cambio-gennaio]
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
