@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep, apriPartita780 } from './lib/harness.mjs';
 
-export const LINEA = 48.6, PALI = 3.66, TRAVERSA = 2.44;
+export const LINEA = 48.6, PALI = 3.66, TRAVERSA = 2.44, FONDO = 49.8;/* [giro 1165] fondo della porta (rete a 49,4): il tiro alto ricade dietro il cartellone, non in rete */
 const PAR = +(process.env.CPM_PAR || 3), GLB = process.env.CPM_GLB !== '0', ROSSO = process.env.CPM_ROSSO || '';
 
 export function parseCasi(s) { return s.split(',').map(q => q.trim()).filter(Boolean).map(q => { const [gi, ai, k, x, y] = q.split(':'); return { gi, ai: /^\d+$/.test(ai) ? +ai : ai, k: k || 'nat', pp: x != null ? { x: +x, y: +y } : null, id: q }; }); }
@@ -23,14 +23,14 @@ export function parseCasi(s) { return s.split(',').map(q => q.trim()).filter(Boo
 export function analizza(pa) {
   let cross = null, maxX = -1e9, dentroN = 0;
   for (let i = 0; i < pa.length; i++) { const r = pa[i]; if (r.bx > maxX) maxX = r.bx;
-    const in_ = r.bx >= LINEA && Math.abs(r.bz) <= PALI && r.by <= TRAVERSA; if (in_) dentroN++;
+    const in_ = r.bx >= LINEA && r.bx <= FONDO && Math.abs(r.bz) <= PALI && r.by <= TRAVERSA; if (in_) dentroN++;
     if (!cross && i > 0 && pa[i - 1].bx < LINEA && r.bx >= LINEA) { const a = pa[i - 1], u = (LINEA - a.bx) / Math.max(1e-6, r.bx - a.bx);
       cross = { i, z: +(a.bz + (r.bz - a.bz) * u).toFixed(2), y: +(a.by + (r.by - a.by) * u).toFixed(2), pt: r.pt || null, arc: !!r.arc, ptPrima: a.pt || null, arcPrima: !!a.arc, salto: +Math.hypot(r.bx - a.bx, r.bz - a.bz).toFixed(2) }; } }
   if (!cross && pa.length && pa[0].bx >= LINEA) cross = { i: 0, z: pa[0].bz, y: pa[0].by, pt: pa[0].pt || null, arc: !!pa[0].arc, gia: 1 };
   const fine = pa[pa.length - 1] || null;
   const fraPali = !!cross && Math.abs(cross.z) <= PALI && cross.y <= TRAVERSA;
   return { n: pa.length, maxX: +maxX.toFixed(2), cross, fraPali, dentroN, inRete: dentroN > 0,/* almeno un fotogramma con il pallone dentro la porta */
-    fine: fine ? { x: fine.bx, z: fine.bz, y: fine.by, dentro: fine.bx >= LINEA && Math.abs(fine.bz) <= PALI && fine.by <= TRAVERSA } : null };
+    fine: fine ? { x: fine.bx, z: fine.bz, y: fine.by, dentro: fine.bx >= LINEA && fine.bx <= FONDO && Math.abs(fine.bz) <= PALI && fine.by <= TRAVERSA } : null };
 }
 
 export async function caso(b, port, c, rosso, glb = GLB) {
@@ -78,7 +78,7 @@ export async function caso(b, port, c, rosso, glb = GLB) {
     o.A = analizza(d.pa);
     /* chi scriveva il pallone quando era dentro la porta (codici _ws524 del testimone di bordo) */
     const WS = ['—', 'scena', 'arco', 'inseguitore', 'portatore', 'addosso', 'palo', 'respinta', 'ricevente-cross', 'ricevente-pass', 'consegna', 'buildup-aereo', 'buildup-fine', 'buildup-volo', 'testa'];
-    const dentro = d.S.filter(q => q.x >= LINEA && Math.abs(q.z) <= PALI && q.y <= TRAVERSA);
+    const dentro = d.S.filter(q => q.x >= LINEA && q.x <= FONDO && Math.abs(q.z) <= PALI && q.y <= TRAVERSA);
     o.wsDentro = [...new Set(dentro.map(q => WS[q.ws | 0] || ('?' + q.ws)))];
     o.rilevatoreRete = /finita IN RETE/.test(String(d.bozza || ''));
   } catch (e) { o.err = String(e.message || e).slice(0, 160); }

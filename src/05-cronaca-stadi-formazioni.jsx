@@ -392,6 +392,26 @@ const _MISS_TX={
    SEMPRE di lato (bersaglio oltre il palo, src/12 giri 223/367/393/746: misura-367 «sopra» 0 su ogni famiglia), mentre la riga pescava
    «Sopra la traversa» una volta su tre: in partita vera (tramonto, seme 2021, 66') il pallone passa basso a fianco del palo e la riga dice
    traversa. Qui le stesse tre righe con la seconda che dice il lato; la scelta resta quella del seme (stesso indice). Rosso __CPM_NO_G2112B. */
+/* [giro 1165 PO-1391, Antonio 22/12 «alcuni tiri sbagliati continuano ad essere molto sbilenchi, innaturali». Rosso __CPM_NO_G1165B]
+   IL TIRO FUORI PUO' ESSERE ALTO. MISURATO (misura-367, 46 tiri fuori su 23 scene): quota sul piano dei pali sempre sotto la traversa,
+   anche sul rigore «Centro-alto», sul cucchiaio e sulla «Botta sopra la barriera», che uscivano rasoterra di lato. Nel calcio un
+   tiro di potenza, al volo o di testa sbagliato finisce spesso sopra la traversa. Il motore decide solo «fuori» (wide); se e' alto
+   lo decide UNA volta handleAction (campo `woodwork`="alto", come palo e traversa del 7.217) e lo consumano insieme 3D, riquadro e
+   riga dell'esito. Deterministico: gesto, etichetta e seme della scena. */
+const _ALTO_OVL1165=["Alto sopra la traversa","Sopra la traversa","Alto!","Finisce in curva"];
+const _ALTO_TX1165=["🚀 Alto sopra la traversa!","😩 Troppo sotto il pallone: vola sopra la traversa.","😬 La conclusione si impenna e finisce alta.","💨 Sopra la traversa — non di molto."];
+function altoFuori1165(type,variant,label,seed){
+  if(typeof window!=='undefined'&&window.__CPM_NO_G1165B)return false;
+  const L=String(label||"").toLowerCase(),v=String(variant||"");let p=0;
+  if(type==="penalty")p=/alto|centr|potenza|forte|cucchiaio|panenka/.test(L)||v==="penalty_panenka"?0.7:0.2;
+  else if(type==="freekick")p=v&&v!=="freekick_direct"?0:(/sopra|barriera|botta|potenza|collo|forte/.test(L)?0.6:0.35);
+  else if(type==="header")p=0.5;
+  else if(type==="shot")p=/rasoterra|piatto|angolat|sul primo palo|spingila|deviazione|tocco|appoggi/.test(L)?0.1
+    :(v==="shot_volley"||v==="shot_power"||/potenza|collo|bordata|botta|al volo|rovesciat|sforbiciat|forte|da fuori|da lontano/.test(L))?0.55
+    :(v==="shot_chip"||/pallonetto|scavetto|cucchiaio/.test(L))?0.5:v==="shot_curled"?0.3:v==="shot_one_on_one"?0.12:0.3;
+  if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_ALTO1165!=null)return !!window.__CPM_ALTO1165&&p>0;/* solo banco: provoca (1) o nega (0) il tiro alto */
+  return p>0&&((Math.abs(seed|0)%1000)/1000)<p;
+}
 const _WIDE_TX2112=["😬 Tiro fuori!","💨 A lato del palo di un soffio — che rimpianto!","😔 Non trova lo specchio."];
 /* [7.217.0 revisione PO «rendere più nitida la parata / traversa / palo»] IL LEGNO COLPITO E QUELLO DETTO.
    Il pool del palo mescolava «Palo!» e «Traversa!» pescando a caso, mentre il 3D mostrava SEMPRE un palo
@@ -456,7 +476,7 @@ function hlOverlay(outKey,ok,actionLabel,heroFirst,seed,outKind,wood){
   const _nk=_c70?null:(cat==="miss"||(!ok&&(cat==="pass_fail"||cat==="def_fail"||cat==="dribble_fail"||cat==="miss_big")))?_missKindNorm(outKind):null;
   const _pas218=!(typeof window!=='undefined'&&window.__CPM_NO_ESITI218)&&cat==="pass_fail"&&_nk&&_MISS_OVL_PASS[_nk];/* [7.999.154 PO-218] un passaggio sbagliato si racconta da passaggio: stessa famiglia (la coerenza col 3D resta), parole sue */
   const _crx218=_pas218&&!(typeof window!=='undefined'&&window.__CPM_NO_CROSS218)&&/cross|traverson|pennell|fendente|mette in mezzo|suggerimento dal/i.test(String(actionLabel||""))&&_MISS_OVL_CROSS[_nk];/* [giro 11 PO-218 cross] il cross ha parole sue */
-  const pool=_crx218?_MISS_OVL_CROSS[_nk]:_pas218?_MISS_OVL_PASS[_nk]:(_nk==="post"&&wood==="bar")?_BAR_OVL:((_nk&&_MISS_OVL[_nk])||HL_OVERLAY_POOLS[cat]||HL_OVERLAY_POOLS.nothing);/* [7.217.0] stessa famiglia, parole del legno REALMENTE colpito */
+  const pool=_crx218?_MISS_OVL_CROSS[_nk]:_pas218?_MISS_OVL_PASS[_nk]:(_nk==="post"&&wood==="bar")?_BAR_OVL:(_nk==="wide"&&wood==="alto")?_ALTO_OVL1165:((_nk&&_MISS_OVL[_nk])||HL_OVERLAY_POOLS[cat]||HL_OVERLAY_POOLS.nothing);/* [7.217.0] stessa famiglia, parole del legno REALMENTE colpito */
   const i=(((seed|0)%pool.length)+pool.length)%pool.length;
   const good=["goal","assist","chance","pass","cross","dribble","recovery","tackle","save_hero","fallo_tattico"];
   // [7.136.0 collaudo PO «ogni messaggio esito azione deve avere la sua iconcina, come la catena, il gol ecc.»]

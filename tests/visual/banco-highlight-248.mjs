@@ -304,8 +304,8 @@ function analizza({ gi, k, label, e, apertura, dati, ckOss }) {
   };
   /* ─ CREDIBILITA' ─ */
   const G = dati.gk;
-  const inRete = G.some(r => r.bx >= GLX && Math.abs(r.bz) <= PALO && r.by < 2.6);
-  const inReteNostra = G.some(r => r.bx <= -GLX && Math.abs(r.bz) <= PALO && r.by < 2.6); // highlight difensivi: «gol subito» si verifica qui
+  const inRete = G.some(r => r.bx >= GLX && r.bx <= 49.8 && Math.abs(r.bz) <= PALO && r.by < 2.6);
+  const inReteNostra = G.some(r => r.bx <= -GLX && r.bx >= -49.8 && Math.abs(r.bz) <= PALO && r.by < 2.6); // highlight difensivi: «gol subito» si verifica qui
   const act = dati.act || {};
   const out = dati.out || null;
   const res = dati.res[dati.res.length - 1] || null;

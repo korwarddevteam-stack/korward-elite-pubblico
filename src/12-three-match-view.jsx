@@ -7125,7 +7125,7 @@ function ThreeMatchView(props){
          analitica: qui c'e' solo un guardiano GEOMETRICO di ultima istanza — la palla puo' abitare lo specchio
          (oltre la linea, |z|<3,66) SOLO mentre un canale-rete la certifica (in_net/in_net_high/in_net_own,
          flag _netOk535); senza certificato scivola oltre il palo (z ±4,5 = fuori di poco, letto come «di lato»). */
-      if(isResult&&!(typeof window!=='undefined'&&window.__CPM_NO535)&&!ballArcActive&&hlPostArcType==null&&!sr.current._netOk535){
+      if(isResult&&!(typeof window!=='undefined'&&window.__CPM_NO535)&&!ballArcActive&&hlPostArcType==null&&!sr.current._netOk535&&!(Math.abs(ball.position.x)>50.3&&sr.current._w1165&&sr.current._w1165.alto)){/* [giro 1165] il tiro alto e' ricaduto dietro il cartellone: fuori dal campo, non nello specchio */
         if(Math.abs(ball.position.z)<3.66&&(ball.position.x>GOAL_LINE_X+0.05||ball.position.x<-(GOAL_LINE_X+0.05))){
           const _zs535=(ball.position.z>=0?4.5:-4.5);ball.position.z+=(_zs535-ball.position.z)*Math.min(aDt*6,1);
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&sr.current._netLog546!==P.hlSitKey+"|guard"){sr.current._netLog546=P.hlSitKey+"|guard";try{const _n5=(window.__CPM_NET546=window.__CPM_NET546||[]);if(_n5.length<60)_n5.push({ch:"guard_expel",ht:P.hlType||null,rew:P.hlReward||null,ok:P.hlOutcomeKind||null,cert:0});}catch(_e){}}/* [7.533.0 MP-0e] il guardiano che ESPELLE si conta: e' la riprova che un certificato negato lavora */}}
@@ -7646,7 +7646,8 @@ function ThreeMatchView(props){
                    serve anche a pochi fotogrammi al secondo, dove l'arco si chiude un passo prima del bersaglio (misurato: 0,8 u di lato a 12 fps).
                    Punizione e rigore (bersaglio dentro i pali, uscita a meno di 1,05 m dal palo: misurato) restano com'erano. */
                 sr.current._z367=null;/* il punto deciso vale per questa sola conclusione */
-                if(_isShotHL&&hlOutcomeVariant==="wide"&&Math.abs(ballArcTgtZ)>=4.1&&!(typeof window!=='undefined'&&window.__CPM_NO_G367)){
+                const _alto65=!!(sr.current._alto1165&&sr.current._alto1165.k===P.hlSitKey);
+                if(_isShotHL&&hlOutcomeVariant==="wide"&&(Math.abs(ballArcTgtZ)>=4.1||_alto65)&&!(typeof window!=='undefined'&&window.__CPM_NO_G367)){
                   if(!(typeof window!=='undefined'&&window.__CPM_NO_G1165)){
                     /* [giro 1165 PO-1391, Antonio 22/12 «alcuni tiri sbagliati continuano ad essere molto sbilenchi, innaturali». Rosso __CPM_NO_G1165]
                        IL TIRO FUORI NON MUORE SULLA LINEA. MISURATO (misura-367, 46 tiri fuori su 23 scene, corpi accesi): il pallone arrivava a x 48,5,
@@ -7656,7 +7657,7 @@ function ThreeMatchView(props){
                        la z segue solo il verso del tiro (il difetto che il giro 367 aveva chiuso resta chiuso). */
                     const _d65=Math.max(ballArcDur||0.5,0.25),_sx65=hero?hero.position.x:ballArcTgtX-18,_sz65=hero?hero.position.z:ballArcTgtZ*0.5;
                     let _vx65=(ballArcTgtX-_sx65)/_d65,_vz65=(ballArcTgtZ-_sz65)/_d65;const _sp65=Math.hypot(_vx65,_vz65);if(_sp65>34){_vx65*=34/_sp65;_vz65*=34/_sp65;}
-                    hlPostVX=Math.max(5,_vx65*0.6);hlPostVZ=_vz65*0.6;hlPostVY=ball.position.y>0.6?-1.5:0;sr.current._z367=null;sr.current._w1165={k:P.hlSitKey,rimb:0,x0:+ball.position.x.toFixed(2),z0:+ball.position.z.toFixed(2)};
+                    hlPostVX=Math.max(_alto65?10:5,_vx65*0.6);hlPostVZ=_vz65*0.6;hlPostVY=_alto65?4.5:ball.position.y>0.6?-1.5:0;sr.current._z367=null;sr.current._w1165={k:P.hlSitKey,rimb:0,alto:_alto65?1:0,x0:+ball.position.x.toFixed(2),z0:+ball.position.z.toFixed(2)};
                   }
                   else{hlPostVX=0;hlPostVZ=0;hlPostVY=Math.min(2.2,1.2+(ballArcH||1.5)*0.5);sr.current._z367={k:P.hlSitKey,z:ballArcTgtZ};}
                 }
@@ -8248,11 +8249,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            if(sr.current._ok640!=null&&sr.current._ok640===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G640))_tx83=ball.position.x;/* [giro 640] dopo l'intercetto il pallone non scivola verso un punto d'assestamento (misurato: gi111 da x 43,4 a 38 con l'intercettore che lo inseguiva): resta dove il difensore l'ha fermato, e lui lo raccoglie */
            const _w1165=_wide83&&_sf83&&!P.hlDef&&sr.current._w1165&&sr.current._w1165.k===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G1165);
            if(_w1165){/* [giro 1165] il tiro fuori prosegue oltre la linea fino al cartellone di fondo, e non rientra in campo */
-             const W=sr.current._w1165;ball.position.x+=hlPostVX*aDt;hlPostVX*=(1-aDt*(ball.position.y>0.35?0.35:1.4));
-             if(ball.position.x>49.95){ball.position.x=49.95;hlPostVX=-Math.abs(hlPostVX)*0.3;hlPostVZ*=0.3;W.rimb++;}
+             const W=sr.current._w1165;ball.position.x+=hlPostVX*aDt;hlPostVX*=(1-aDt*(ball.position.y>0.35?0.35:1.4));if(!W.alto&&ball.position.x>GOAL_LINE_X)hlPostVZ*=Math.max(0,1-aDt*6);/* oltre la linea il largo non scivola lungo il fondo (tiri-367: tetto 1,2 m) */
+             if(W.alto&&ball.position.x>51.8){ball.position.x=51.8;hlPostVX=0;hlPostVZ*=0.5;}/* il tiro alto vola oltre il cartellone e ricade dietro (51,8 = 101,8 logico: il gate tiene il pallone entro 102) */
+             if(ball.position.x>49.95&&!(W.alto&&ball.position.y>2.1)&&!(W.alto&&ball.position.x>50.4)){ball.position.x=49.95;hlPostVX=-Math.abs(hlPostVX)*0.3;hlPostVZ*=0.3;W.rimb++;}
              if(ball.position.x>GOAL_LINE_X-0.1&&Math.abs(ball.position.z)<3.95&&Math.abs(W.z0)>=3.9){ball.position.z=(W.z0>=0?1:-1)*3.95;if(hlPostVZ*W.z0<0){hlPostVZ=0;hlPostVX*=0.5;W.rete=1;}}/* chi esce di poco attraversando lo specchio da fuori sbatte sull'esterno della rete, non ci entra */
              if(ball.position.x<GOAL_LINE_X+0.35&&hlPostVX<0&&ball.position.x>W.x0){ball.position.x=Math.max(ball.position.x,GOAL_LINE_X+0.35);hlPostVX=0;}
-             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const L=(window.__CPM_W1165=window.__CPM_W1165||[]);let e=L[L.length-1];if(!e||e.k!==P.hlSitKey){e={k:P.hlSitKey,x0:W.x0,z0:W.z0,xMax:-99,zFin:null,xFin:null,rimb:0};if(L.length<60)L.push(e);}e.xMax=Math.max(e.xMax,+ball.position.x.toFixed(2));e.xFin=+ball.position.x.toFixed(2);e.zFin=+ball.position.z.toFixed(2);e.rimb=W.rimb;}catch(_e){}}}
+             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const L=(window.__CPM_W1165=window.__CPM_W1165||[]);let e=L[L.length-1];if(!e||e.k!==P.hlSitKey){e={k:P.hlSitKey,x0:W.x0,z0:W.z0,xMax:-99,zFin:null,xFin:null,rimb:0,alto:!!W.alto};if(L.length<60)L.push(e);}e.xMax=Math.max(e.xMax,+ball.position.x.toFixed(2));e.xFin=+ball.position.x.toFixed(2);e.zFin=+ball.position.z.toFixed(2);e.rimb=W.rimb;}catch(_e){}}}
            else if(!P.hlDef)ball.position.x+=(_tx83-ball.position.x)*Math.min(aDt*1.6,1);
            /* [7.533.0 MP-0e — indagine 003, ipotesi H3] IL «FUORI» ESCE DALLO SPECCHIO: il settle del tiro
               wide/out/corner porta la x oltre la linea (AWAY_GOAL_X+2.5 ≈ 48,5) ma lasciava la z dov'era
@@ -8262,7 +8264,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               oltre il palo dal verso gia' preso dalla palla — la stessa espulsione del guardiano 7.530,
               anticipata nel canale che la rendeva cieca. Rosso __CPM_NO546. */
            if(_wide83&&_sf83&&!P.hlDef&&sr.current._z367&&sr.current._z367.k===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G367))ball.position.z+=(sr.current._z367.z-ball.position.z)*Math.min(aDt*6,1);/* [giro 367 PO-651] il tiro fuori finisce la sua linea sul punto deciso all'armo dell'arco */
-           if(_wide83&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO546)&&ball.position.x>GOAL_LINE_X-1.5&&Math.abs(ball.position.z)<3.66){
+           if(_wide83&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO546)&&ball.position.x>GOAL_LINE_X-1.5&&Math.abs(ball.position.z)<3.66&&!(sr.current._w1165&&sr.current._w1165.alto&&sr.current._w1165.k===P.hlSitKey)){
              const _zw546=((Math.abs(ball.position.z)>0.25?ball.position.z:(ballArcTgtZ||1))>=0)?4.5:-4.5;
              ball.position.z+=(_zw546-ball.position.z)*Math.min(aDt*5,1);
              if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&sr.current._netLog546!==P.hlSitKey+"|wide"){sr.current._netLog546=P.hlSitKey+"|wide";try{const _n5=(window.__CPM_NET546=window.__CPM_NET546||[]);if(_n5.length<60)_n5.push({ch:"wide_slide",ht:P.hlType||null,rew:P.hlReward||null,ok:P.hlOutcomeKind||null,cert:0});}catch(_e){}}}}/* [7.251.0 gi35/54 «il pallone deve andare avanti / non deve tornare indietro»] il settle dei miss è roba d'ATTACCO: sugli HL difensivi il beaten manda la palla in avanti col contropiede e questo pull (px+16 verso la porta avversaria) la RITRASCINAVA indietro = inversione visibile. La palla difensiva è del _defTraj, il settle non la tocca */
@@ -9388,6 +9390,17 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               ballArcTgtX=_tx223;ballArcTgtZ=_z223;ballArcDur=Math.min(1.6,ballArcDur*Math.max(1,_c1/_c0));
               if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_G223ARC=window.__CPM_G223ARC||[]);if(W.length<100){const zc=_zAt223(_z223);W.push({sk:P.hlSitKey!=null?String(P.hlSitKey):null,sx:+_sx223.toFixed(2),sz:+_sz223.toFixed(2),sy:+ball.position.y.toFixed(2),o1:_post223?(_ok223(3.66)?1:0):null,o2:_post223?(_ok223(-3.66)?1:0):null,c1:_post223?+_clr223(3.66).toFixed(2):null,c2:_post223?+_clr223(-3.66).toFixed(2):null,/* [giro 241, solo prova] i due pali: libero dal portiere si/no e margine */k:P.hlOutcomeKind,v:P.hlVariant||null,px:+_px223.toFixed(2),pz:+_pz223.toFixed(2),tx:+_tx223.toFixed(2),tz:+_z223.toFixed(2),gx:+_gx223.toFixed(2),gz:+_gz223.toFixed(2),zc:zc==null?null:+zc.toFixed(2),dur:+ballArcDur.toFixed(2)});}}catch(_e){}}
             }
+          }
+          /* [giro 1165 PO-1391, rosso __CPM_NO_G1165B] IL TIRO FUORI ALTO. Deciso da handleAction (woodwork "alto", altoFuori1165 in src/05) e
+             detto dal riquadro e dalla riga: qui il pallone passa SOPRA la traversa (quota sul piano dei pali oltre 2,7), dentro i
+             pali dal lato dove mirava il gesto, e prosegue oltre il cartellone (post-arco del giro 1165). Vale per tiro, testa, rigore e
+             punizione diretta; il portiere fa quello che fa sul fuori. */
+          if(ballArcActive&&P.hlSuccess===false&&!P.hlDef&&P.hlWood==="alto"&&(P.hlOutcomeKind==="wide"||P.hlOutcomeKind==="out")&&(t==="shot"||t==="header"||t==="penalty"||t==="freekick")&&!(typeof window!=='undefined'&&window.__CPM_NO_G1165B)){
+            const _h65=((Math.abs(hashStr(String(P.hlSitKey)+"|alto"))%1000)/1000),_sg65=ballArcTgtZ>=0?1:-1;
+            ballArcTgtX=GOAL_LINE_X+1.2;ballArcTgtZ=_sg65*clamp(Math.abs(ballArcTgtZ)*0.45,0.3,2.7);ballArcTgtY=3.9+0.8*_h65;/* il bersaglio sta OLTRE la linea, sopra la rete: a pochi fotogrammi al secondo l'arco si chiude un passo prima e il pallone deve gia' essere sopra la traversa */
+            ballArcH=Math.max(t==="header"?0.5:0.35,Math.min(ballArcH||0.8,t==="shot"&&P.hlVariant==="shot_chip"?2.2:1.2));
+            sr.current._alto1165={k:P.hlSitKey,y:+ballArcTgtY.toFixed(2),z:+ballArcTgtZ.toFixed(2)};
+            if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const L=(window.__CPM_ALTO1165W=window.__CPM_ALTO1165W||[]);if(L.length<60)L.push({k:P.hlSitKey,t,v:P.hlVariant||null,y:+ballArcTgtY.toFixed(2),z:+ballArcTgtZ.toFixed(2)});}catch(_e){}}
           }
           /* [giro 301, SOLO COLLAUDO ?cpmtest=1] provocazione del guardiano esito-rete-301: su un'azione fallita il bersaglio dell'arco viene
              messo DENTRO la porta (0,9 u oltre la linea, fra i pali, basso). Il gioco da solo non lo fa (misurato): serve a provare la barriera. */
@@ -18315,7 +18328,9 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
          di partita vera: docs/sviluppo/RAPPORTO-giro301.md): la barriera e' provata con la provocazione di collaudo __CPM_RETE301 (bersaglio dell'arco dentro la porta).
          Testimone __CPM_G301W (solo collaudo): chi scriveva il pallone quando la barriera e' servita. */
       try{const _P301=propsRef.current||{};
-        if(_P301.matchPhase==="hl_result"&&_P301.hlSuccess===false&&ball&&!sr.current._netOk535&&ball.position.x>=GOAL_LINE_X-0.02&&Math.abs(ball.position.z)<3.66&&ball.position.y<2.44){
+        const _W65=(sr.current._alto1165&&sr.current._alto1165.k===_P301.hlSitKey&&!(typeof window!=="undefined"&&window.__CPM_NO_G1165B))?sr.current._alto1165:null;
+        if(_W65&&ball){if(_W65.px!=null&&_W65.px<GOAL_LINE_X&&ball.position.x>=GOAL_LINE_X)_W65.sopra=ball.position.y>=2.44;_W65.px=ball.position.x;}
+        if(_P301.matchPhase==="hl_result"&&_P301.hlSuccess===false&&ball&&!sr.current._netOk535&&!(_W65&&_W65.sopra)/* [giro 1165] il pallone passato SOPRA la traversa (misurato al passaggio del piano dei pali) non e' in porta: scende dietro, oltre la rete */&&ball.position.x>=GOAL_LINE_X-0.02&&Math.abs(ball.position.z)<3.66&&ball.position.y<2.44){
           const _no301=!!(typeof window!=='undefined'&&window.__CPM_NO_G301);
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)){try{const _w301=(window.__CPM_G301W=window.__CPM_G301W||[]);if(_w301.length<400)_w301.push({sk:_P301.hlSitKey!=null?String(_P301.hlSitKey):null,kind:_P301.hlOutcomeKind||null,ht:_P301.hlType||null,x:+ball.position.x.toFixed(2),z:+ball.position.z.toFixed(2),y:+ball.position.y.toFixed(2),arc:!!ballArcActive,pt:hlPostArcType||null,ws:sr.current._ws524||0,fermato:!_no301});}catch(_e){}}
           if(!_no301)ball.position.x=GOAL_LINE_X-0.05;}
