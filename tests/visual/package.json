@@ -1126,6 +1126,7 @@
     "rosa-1294": "node rosa-1294.mjs && CPM_ROSSO=1 node rosa-1294.mjs",
     "crea-1295": "node crea-1295.mjs && CPM_ROSSO=1 node crea-1295.mjs",
     "fine-1296": "node fine-1296.mjs && CPM_ROSSO=1 node fine-1296.mjs",
+    "coppa-1297": "node coppa-1297.mjs && CPM_ROSSO=1 node coppa-1297.mjs",
     "offerta-1247": "node offerta-1247.mjs && node offerta-1247.mjs --rosso",
     "mister-1248": "node mister-1248.mjs && node mister-1248.mjs --rosso",
     "avviso-1249": "node avviso-1249.mjs && node avviso-1249.mjs --rosso",

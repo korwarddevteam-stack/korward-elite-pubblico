@@ -15285,7 +15285,16 @@ const getThisWeekMatchday=()=>{
                 {_cupEx?null:(()=>{
                   const bm=cup.cupBracketMatches||{};const pId=player.club?.id||player.club?.n;
                   const rounds=[{k:"r16",l:"R16"},{k:"quarters",l:"Quarti"},{k:"semi",l:"Semi"},{k:"final",l:"Finale"}].filter(r=>(bm[r.k]||[]).length>0);
-                  if(!rounds.length)return<div style={{fontSize:FS.caption,color:TH.faint}}>Tabellone non ancora disputato.</div>;
+                  if(!rounds.length){
+                    /* [giro 1297 · PO-1524] con la coppa in corso e nessun turno giocato la scheda diceva solo «Tabellone non ancora
+                       disputato»: non diceva QUANDO si gioca ne' CONTRO CHI. Ora lo stato «in attesa» porta settimana e avversario del
+                       prossimo turno (dalla voce di coppa del calendario). Rosso __CPM_NO_G1297. */
+                    const _nx1297=(cup.eliminated||cup.champion||cup.lasciata950)?null:(player.calendar||[]).filter(m=>m&&!m.played&&(m.type==="cup"||m.cupRound)).sort((x,y)=>(x.week||0)-(y.week||0))[0]||null;
+                    if(!_g1297()||cup.eliminated||cup.champion||cup.lasciata950)return<div style={{fontSize:FS.caption,color:TH.faint}}>Tabellone non ancora disputato.</div>;
+                    return<Stato1260 tipo="attesa" compatto icona="🏆" data-cpm="coppa1297"
+                      titolo={_nx1297?`Contro ${_nx1297.opponentName||"un avversario da sorteggiare"}`:`${ROUNDS[cup.round]||"Primo turno"}: il tabellone è pronto`}
+                      testo={_nx1297?`${_nx1297.isHome?"In casa":"In trasferta"}. Il tabellone completo compare qui dopo il primo turno.`:"Ottavi sett. 9, quarti sett. 19, semifinale sett. 28, finale sett. 35."}
+                      quando={_nx1297&&_nx1297.week?`sett. ${_nx1297.week}`:"sett. 9"}/>;}
                   return(
                     <div>
                       <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4}}>Tabellone completo</div>
