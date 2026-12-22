@@ -41,7 +41,8 @@ const TARGET = +(process.env.CPM_N || 14);            /* azioni non-gol da racco
 const LINEA = 48.6, LINEA_MIA = -48.6;                /* _GLX: piano dei pali, non la rete interna */
 const PALI = 3.35;                                    /* mezza porta: oltre la linea DENTRO i pali = rete */
 const FUORI = 50;                                     /* mezzo campo in unita' Three: oltre = fuori dal rettangolo */
-const inRete_ = (pa, mia) => pa.some(r => (mia ? r.bx <= LINEA_MIA : r.bx >= LINEA) && Math.abs(r.bz) <= PALI);
+const inRete_ = (pa, mia) => pa.some(r => (mia ? (r.bx <= LINEA_MIA && r.bx >= -FONDO) : (r.bx >= LINEA && r.bx <= FONDO)) && Math.abs(r.bz) <= PALI);/* [giro 1165] la porta ha un fondo (rete a 49,4): il tiro ALTO ricade dietro il cartellone a x 52,5 fra le z dei pali e non e' in rete */
+const FONDO = 49.8;
 const fuoriCampo = pa => pa.filter(r => Math.abs(r.bx) > FUORI);
 const RETE = new Set(['in_net', 'in_net_high', 'cross_goal']);
 const NONGOL = new Set(['chance', 'recovery', 'intercept', 'miss', 'nothing', 'save']);
