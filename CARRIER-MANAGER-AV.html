@@ -88889,6 +88889,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti}){
         {/* [23/09 POC — collaudo PO] tolta la card «Grafica» rimasta vuota; tolte «Musica menu» e «Telecronaca (in arrivo)» */}
         <AudioSettings/>
         {_g234()&&<Lettura234/>}
+        {_g1250m()&&<Misura1250/>}
         {strumenti&&(
           <Card style={{padding:'12px 14px'}}>
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>🧰 Strumenti</div>
@@ -89732,23 +89733,37 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
    il gioco registra da solo, mentre si gioca normalmente: durata dei fotogrammi per momento (menu, scena 3D, partita in gioco fluido,
    highlight), compiti lunghi del filo principale, memoria JS (dove il browser la dice) e i dati del telefono. Un tasto «📊» in basso a
    sinistra apre il riepilogo con «Copia» (testo da incollare in chat) e «Azzera». Spento, non esiste: nessun ciclo, nessun tasto. */
+/* [giro 1250 · PO-1477] INTERRUTTORE NELLE OPZIONI e AVVII DELLA PARTITA. Dall'app di Google Play non si scrive un indirizzo: la misura si
+   accende e si spegne anche dalla card «📊 Misura prestazioni» delle Opzioni (Misura1250, stessa chiave cpm-misura1075), subito, senza
+   ricaricare. Accesa, conta anche ogni avvio di partita col 3D: secondi dell'attesa «Si entra in campo» (dal tocco a quando si toglie) e i
+   pezzi della preparazione (_w720: corpi, panchina, trame, compilazione, prova) fatti prima del tocco e dopo. Rosso __CPM_NO_G1250M
+   (niente card, niente conteggio degli avvii). Guardiano misura-1250. */
+function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M);}
 (function misura1075(){try{if(typeof window==='undefined'||typeof document==='undefined')return;const q=new URLSearchParams(location.search||'');
   const v=q.get('misura');if(v==='1')localStorage.setItem('cpm-misura1075','1');else if(v==='0')localStorage.removeItem('cpm-misura1075');
-  if(localStorage.getItem('cpm-misura1075')!=='1')return;
-  const M=window.__CPM_M1075={t0:performance.now(),k:{},mem:0,ultimo3d:-1e9,v:(typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?')};
+  window.__CPM_AVVIA1075=avvia;if(localStorage.getItem('cpm-misura1075')!=='1')return;avvia();
+  function avvia(){if(window.__CPM_M1075&&!window.__CPM_M1075.spento)return;
+  const M=window.__CPM_M1075={t0:performance.now(),k:{},mem:0,ultimo3d:-1e9,v:(typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?'),avvii:[]};
   try{const O=THREE&&THREE.WebGLRenderer;if(O&&!O.__m1075){const N=function(o){const r=new O(o);const R=r.render;r.render=function(sc,c){if(sc&&sc.isScene)M.ultimo3d=performance.now();return R.apply(this,arguments);};return r;};N.prototype=O.prototype;N.__m1075=true;Object.keys(O).forEach(k=>{try{N[k]=O[k];}catch(_e){}});THREE.WebGLRenderer=N;}}catch(_e){}
   const chiave=()=>{let f='';try{f=String(window.__CPM_FASE496||'');}catch(_e){}const tre=performance.now()-M.ultimo3d<250;
     if(f==='playing')return 'partita · gioco fluido';if(/^hl_/.test(f))return 'partita · highlight';if(f)return 'partita · '+f;return tre?'scena 3D':'menu';};
   const voce=k=>M.k[k]||(M.k[k]={n:0,ms:0,b:[0,0,0,0],lt:0,ltMs:0,ltMax:0});/* b: >33 · >50 · >100 · >250 ms */
-  let tp=performance.now();const f=now=>{const d=now-tp;tp=now;if(d>0&&d<5000&&!document.hidden){const e=voce(chiave());e.n++;e.ms+=d;if(d>33)e.b[0]++;if(d>50)e.b[1]++;if(d>100)e.b[2]++;if(d>250)e.b[3]++;}requestAnimationFrame(f);};requestAnimationFrame(f);
-  try{new PerformanceObserver(l=>{for(const x of l.getEntries()){const e=voce(chiave());e.lt++;e.ltMs+=x.duration;if(x.duration>e.ltMax)e.ltMax=x.duration;}}).observe({type:'longtask',buffered:false});}catch(_e){}
-  setInterval(()=>{try{const m=performance.memory&&performance.memory.usedJSHeapSize;if(m&&m>M.mem)M.mem=m;}catch(_e){}},5000);
+  let tp=performance.now();const f=now=>{const d=now-tp;tp=now;if(d>0&&d<5000&&!document.hidden){const e=voce(chiave());e.n++;e.ms+=d;if(d>33)e.b[0]++;if(d>50)e.b[1]++;if(d>100)e.b[2]++;if(d>250)e.b[3]++;}if(!M.spento)requestAnimationFrame(f);};requestAnimationFrame(f);
+  try{const ob=new PerformanceObserver(l=>{if(M.spento){try{ob.disconnect();}catch(_e){}return;}for(const x of l.getEntries()){const e=voce(chiave());e.lt++;e.ltMs+=x.duration;if(x.duration>e.ltMax)e.ltMax=x.duration;}});ob.observe({type:'longtask',buffered:false});}catch(_e){}
+  const timers=[];M.ferma=()=>{M.spento=true;timers.forEach(clearInterval);try{const b=document.getElementById('m1075b');if(b)b.remove();const p=document.getElementById('m1075p');if(p)p.remove();}catch(_e){}};
+  if(_g1250m()){/* avvii della partita (giro 1250) */try{if(!window.__CPM_W720)window.__CPM_W720={n:0,log:[]};else if(!window.__CPM_W720.log)window.__CPM_W720.log=[];}catch(_e){}
+    timers.push(setInterval(()=>{try{const a=window.__CPM_ATT703V;if(!a||a.clic==null||a.tolta==null||a.m1250)return;a.m1250=1;const W=window.__CPM_W720,pr={},dp={};
+      if(W&&W.log){for(const [k,ms,t] of W.log){if(t>a.tolta+50)continue;const o=t<a.clic?pr:dp;o[k]=(o[k]||0)+ms;}W.log=W.log.filter(x=>x[2]>a.tolta+50);}
+      M.avvii.push({s:(a.tolta-a.clic)/1000,pr,dp});if(M.avvii.length>12)M.avvii.shift();}catch(_e){}},500));}
+  timers.push(setInterval(()=>{try{const m=performance.memory&&performance.memory.usedJSHeapSize;if(m&&m>M.mem)M.mem=m;}catch(_e){}},5000));
   const testo=()=>{const r=[];const n=navigator;r.push('Korward Elite '+M.v+' · misura giro 1075');
     r.push('telefono: '+(n.userAgent||'').replace(/^Mozilla\/5\.0 \(/,'').slice(0,90));
     r.push('schermo '+screen.width+'x'+screen.height+' · DPR '+(window.devicePixelRatio||1)+' · CPU '+(n.hardwareConcurrency||'?')+' · RAM '+(n.deviceMemory||'?')+' GB · memoria JS max '+(M.mem?Math.round(M.mem/1048576)+' MB':'n.d.'));
     r.push('minuti registrati: '+((performance.now()-M.t0)/60000).toFixed(1));
     for(const [k,e] of Object.entries(M.k)){if(!e.n)continue;const p=x=>(100*x/e.n).toFixed(0)+'%';
       r.push(k+': '+e.n+' fot · media '+(e.ms/e.n).toFixed(0)+' ms ('+(1000*e.n/e.ms).toFixed(0)+' fps) · lenti >50 '+p(e.b[1])+' >100 '+p(e.b[2])+' >250 '+p(e.b[3])+' · blocchi '+e.lt+' ('+(e.ltMs/1000).toFixed(1)+' s, max '+Math.round(e.ltMax)+' ms)');}
+    const pz=o=>Object.entries(o).sort((x,y)=>y[1]-x[1]).map(([k,ms])=>k+' '+(ms/1000).toFixed(1)).join(', ')||'-';
+    (M.avvii||[]).forEach((a,i)=>r.push('avvio partita '+(i+1)+': attesa '+a.s.toFixed(1)+' s · dopo il tocco: '+pz(a.dp)+' · prima del tocco: '+pz(a.pr)));
     return r.join('\n');};
   M.testo=testo;
   const monta=()=>{if(!document.body||document.getElementById('m1075b'))return;const b=document.createElement('button');b.id='m1075b';b.type='button';b.textContent='📊';b.setAttribute('aria-label','Misura delle prestazioni');
@@ -89762,8 +89777,20 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
       t('Azzera',()=>{M.k={};M.mem=0;M.t0=performance.now();pre.textContent=testo();});t('Chiudi',()=>pn.remove());
       pn.appendChild(riga);document.body.appendChild(pn);};
     document.body.appendChild(b);};
-  if(document.body)monta();else document.addEventListener('DOMContentLoaded',monta);setInterval(monta,3000);
+  if(document.body)monta();else document.addEventListener('DOMContentLoaded',monta);timers.push(setInterval(monta,3000));
+  }
 }catch(_e){}})();
+function Misura1250(){const [on,setOn]=React.useState(()=>{try{return localStorage.getItem('cpm-misura1075')==='1';}catch(_e){return false;}});
+  const cambia=()=>{const v=!on;try{if(v){localStorage.setItem('cpm-misura1075','1');if(window.__CPM_AVVIA1075)window.__CPM_AVVIA1075();}else{localStorage.removeItem('cpm-misura1075');const M=window.__CPM_M1075;if(M&&M.ferma)M.ferma();}}catch(_e){}setOn(v);};
+  return(<Card data-cpm="misura1250" style={{padding:'12px 14px'}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>📊 Misura</div>
+    <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10}}>
+      <span style={{display:'flex',flexDirection:'column',minWidth:0}}><span style={{fontSize:FS.small,color:TH.text,fontWeight:600}}>Misura prestazioni</span><span style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.35}}>Registra la fluidità e i tempi di avvio delle partite. Il tasto 📊 in basso a sinistra mostra il riepilogo da copiare.</span></span>
+      <button role="switch" aria-checked={!!on} aria-label="Misura prestazioni" data-cpm="misura1250-tasto" onClick={cambia} className={_g114()?"cpm-t40":undefined} style={{width:42,height:24,borderRadius:RAD.md,border:'none',cursor:'pointer',background:on?TH.success:TH.cardBorder,position:'relative',flexShrink:0}}>
+        <span style={{position:'absolute',top:2,left:on?20:2,width:20,height:20,borderRadius:'50%',background:'#fff',transition:'left .2s',boxShadow:'0 1px 3px rgba(0,0,0,.3)'}}/>
+      </button>
+    </div>
+  </Card>);}
 /* [stress da player] UNA FINESTRA ALLA VOLTA (arbitro sul DOM, vale per TUTTI i veli .cpm-velo150: Modal, finestre-impulso, momento, intervista).
    Si vede solo il velo col z-index piu' alto (a parita' l'ultimo nel DOM); gli altri restano montati (stato intatto) con data-nascosto1160 e
    tornano quando quello sopra si chiude. Prima a stagione 16 si sovrapponevano 3-4 schede. Non osserva gli attributi (niente anelli). Rosso __CPM_NO_G1160. */
