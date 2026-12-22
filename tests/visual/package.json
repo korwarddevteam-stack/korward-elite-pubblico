@@ -1163,6 +1163,7 @@
     "abbraccio-2112": "node abbraccio-2112.mjs",
     "testo-fuori-2112": "node testo-fuori-2112.mjs",
     "presa-2112": "node presa-2112.mjs",
+    "parata-1270": "node parata-1270.mjs",
     "riquadro-parata-2112": "node riquadro-parata-2112.mjs",
     "velo-578": "node velo-578.mjs",
     "elastico-584": "node elastico-584.mjs",
