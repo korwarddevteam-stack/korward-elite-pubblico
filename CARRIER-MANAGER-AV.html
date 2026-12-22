@@ -6419,7 +6419,7 @@ function zonaEuropaAg(p,lg){
   const mia=p&&p.club&&(ov[p.club.id]||p.club.lg)===lg;const st=(p&&p.standings)||[];
   let ord=null,vera=false;
   if(mia&&st.some(r=>r&&(r.played|0)>0)){
-    const ids=st.slice().sort((a,b)=>(b.pts-a.pts)||((b.gf-b.ga)-(a.gf-a.ga))||((b.gf|0)-(a.gf|0))).map(r=>r.id||r.n);
+    const ids=ordinaClassifica259(st.slice(),(a,b)=>(b.pts-a.pts)||((b.gf-b.ga)-(a.gf-a.ga))||((b.gf|0)-(a.gf|0)))/* [giro 1207 · classifica-259] la funzione unica della classifica */.map(r=>r.id||r.n);
     ord=ids.map(id=>della.find(c=>c.id===id||c.n===id)).filter(Boolean);vera=ord.length>=n;}
   if(!vera)ord=della.slice().sort((a,b)=>((+b.p||60)+(sh[b.id]||0))-((+a.p||60)+(sh[a.id]||0))||a.n.localeCompare(b.n));
   return ord.slice(0,n).map((c,i)=>({club:c,pos:i+1,coppa:(typeof coppaPerPosto763==="function")?coppaPerPosto763(lg,i):"UCL",vera}));}
@@ -9766,7 +9766,7 @@ function lottaSalvezza394(p,week){try{
   if(!_g394()||!p||(p.proStatus||"u18")!=="pro")return null;
   const lg=(p.club&&p.club.lg)||"";if(/^Primavera/i.test(lg))return null;
   if(!(typeof LEAGUE_PAIRS!=="undefined"&&LEAGUE_PAIRS.some(([u])=>u===lg)))return null;
-  const st=[...(p.standings||[])].filter(Boolean).sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));
+  const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));/* [giro 1207 · classifica-259] la funzione unica della classifica */
   const n=st.length;if(n<=6)return null;
   const cid=p.club&&p.club.id,cn=p.club&&(p.club.n||p.club.name);
   const mi=st.findIndex(t=>t.id===cid||(cn&&(t.n||t.name)===cn));if(mi<0)return null;
@@ -9787,7 +9787,7 @@ function lottaSalvezza394(p,week){try{
 function dentroOFuori394(p,md,week){try{
   if(!md||md.played||(md.type&&md.type!=="league"))return null;
   const L=lottaSalvezza394(p,week);if(!L||!L.attiva)return null;
-  const st=[...(p.standings||[])].filter(Boolean).sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));
+  const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));/* [giro 1207 · classifica-259] la funzione unica della classifica */
   const oi=st.findIndex(t=>t.id===md.opponentId||(md.opponentName&&(t.n||t.name)===md.opponentName));
   const wk=week||p.week||1;
   const rimaste=(p.calendar||[]).filter(m=>m&&(!m.type||m.type==="league")&&!m.played&&(m.week||0)>=wk);
@@ -86376,7 +86376,7 @@ const getThisWeekMatchday=()=>{
               </Card></Fisarmonica></>
             )}
             {(_uff13&&tab==="ufficio")?((player.proStatus||"u18")==="u18"?(_g1134()?(()=>{/* [giro 1134 · PO-386] in Primavera l'Ufficio non e' una scheda vuota: classifica giovanile, compagni, primi traguardi. Rosso __CPM_NO_G1134 = la riga di prima. */
-              const _cl=player.club||{};const _st=[...(player.standings||[])].sort((a,b)=>(b.pts-a.pts)||((b.gd||0)-(a.gd||0))||((b.gf||0)-(a.gf||0)));const _ix=_st.findIndex(t=>t&&(t.id===_cl.id));const _me=_ix>=0?_st[_ix]:null;
+              const _cl=player.club||{};const _st=ordinaClassifica259([...(player.standings||[])],(a,b)=>(b.pts-a.pts)||((b.gd||0)-(a.gd||0))||((b.gf||0)-(a.gf||0)))/* [giro 1207 · classifica-259] la funzione unica della classifica */;const _ix=_st.findIndex(t=>t&&(t.id===_cl.id));const _me=_ix>=0?_st[_ix]:null;
               const _tm=(player.teammates||[]).filter(t=>t&&t.name).slice(0,4);const _tg=player.totalGoals||0,_ta=player.totalAssists||0,_tp=player.totalMatches||0;
               const _trag=[{k:"pres1",e:"🎽",t:"Prima presenza",ok:_tp>=1},{k:"gol1",e:"⚽",t:"Primo gol",ok:_tg>=1},{k:"ass1",e:"🎯",t:"Primo assist",ok:_ta>=1},{k:"pres10",e:"📅",t:"10 presenze",ok:_tp>=10,sub:Math.min(_tp,10)+"/10"},{k:"gol5",e:"🔥",t:"5 gol in Primavera",ok:_tg>=5,sub:Math.min(_tg,5)+"/5"}];
               return(<div data-cpm="ufficio-primavera-1134" style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>

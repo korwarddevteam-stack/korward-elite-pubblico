@@ -529,7 +529,7 @@ function lottaSalvezza394(p,week){try{
   if(!_g394()||!p||(p.proStatus||"u18")!=="pro")return null;
   const lg=(p.club&&p.club.lg)||"";if(/^Primavera/i.test(lg))return null;
   if(!(typeof LEAGUE_PAIRS!=="undefined"&&LEAGUE_PAIRS.some(([u])=>u===lg)))return null;
-  const st=[...(p.standings||[])].filter(Boolean).sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));
+  const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));/* [giro 1207 · classifica-259] la funzione unica della classifica */
   const n=st.length;if(n<=6)return null;
   const cid=p.club&&p.club.id,cn=p.club&&(p.club.n||p.club.name);
   const mi=st.findIndex(t=>t.id===cid||(cn&&(t.n||t.name)===cn));if(mi<0)return null;
@@ -550,7 +550,7 @@ function lottaSalvezza394(p,week){try{
 function dentroOFuori394(p,md,week){try{
   if(!md||md.played||(md.type&&md.type!=="league"))return null;
   const L=lottaSalvezza394(p,week);if(!L||!L.attiva)return null;
-  const st=[...(p.standings||[])].filter(Boolean).sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));
+  const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));/* [giro 1207 · classifica-259] la funzione unica della classifica */
   const oi=st.findIndex(t=>t.id===md.opponentId||(md.opponentName&&(t.n||t.name)===md.opponentName));
   const wk=week||p.week||1;
   const rimaste=(p.calendar||[]).filter(m=>m&&(!m.type||m.type==="league")&&!m.played&&(m.week||0)>=wk);
