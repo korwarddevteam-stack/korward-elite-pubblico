@@ -899,6 +899,7 @@
     "capelli-526": "node capelli-526.mjs",
     "teste-chiare-532": "node teste-chiare-532.mjs",
     "macchie-556": "node macchie-556.mjs",
+    "macchie-1230": "CPM_SOLO=rosso node macchie-556.mjs",
     "naso-596": "node naso-596.mjs",
     "orbite-604": "node orbite-604.mjs",
     "abito-573": "CPM_GIACCA=1 CPM_FOTO=0 CPM_GIUDICA=1 node misura-573.mjs && CPM_GIACCA=1 CPM_FOTO=0 CPM_ROSSO=1 CPM_GIUDICA=1 node misura-573.mjs",
