@@ -1629,8 +1629,8 @@
    "rms_dbfs": -21.9,
    "loop": false,
    "byte": {
-    "ogg": 160048,
-    "mp3": 190484
+    "ogg": 92456,
+    "mp3": 142868
    },
    "sorgente": {
     "id": "oga-victory-fanfare",
@@ -1664,8 +1664,8 @@
    "rms_dbfs": -20.1,
    "loop": true,
    "byte": {
-    "ogg": 464837,
-    "mp3": 512660
+    "ogg": 274102,
+    "mp3": 384500
    },
    "sorgente": {
     "id": "oga-beach-sports",
@@ -1694,8 +1694,8 @@
    "rms_dbfs": -16.6,
    "loop": true,
    "byte": {
-    "ogg": 629279,
-    "mp3": 749588
+    "ogg": 378047,
+    "mp3": 562196
    },
    "sorgente": {
     "id": "oga-happy-adventure",
@@ -1724,8 +1724,8 @@
    "rms_dbfs": -22.1,
    "loop": false,
    "byte": {
-    "ogg": 350618,
-    "mp3": 439316
+    "ogg": 211235,
+    "mp3": 329492
    },
    "sorgente": {
     "id": "oga-triumphant",
@@ -1754,8 +1754,8 @@
    "rms_dbfs": -20.3,
    "loop": false,
    "byte": {
-    "ogg": 647866,
-    "mp3": 768788
+    "ogg": 368238,
+    "mp3": 576596
    },
    "sorgente": {
     "id": "oga-world-is-ours",
@@ -1789,8 +1789,8 @@
    "rms_dbfs": -20.0,
    "loop": false,
    "byte": {
-    "ogg": 964515,
-    "mp3": 1358612
+    "ogg": 553956,
+    "mp3": 1018964
    },
    "sorgente": {
     "id": "oga-storm-chasers",
@@ -2440,7 +2440,7 @@
     "taglio": "brano intero, loop dell'autore"
    }
   },
-  "music/ceremony/inno-centrocampo": {
+  "music/ceremony/inno-centrocampo.ogg": {
    "evento": "music.inno (inno a centrocampo, giro 1010 PO-476)",
    "licenza": "CC0",
    "cc0": true,
@@ -2449,7 +2449,20 @@
    "file": "https://opengameart.org/sites/default/files/Aeitian%20National%20Anthem.ogg",
    "letta": "2026-12-15",
    "sha256_sorgente": "c2770c121de86b0a7729a394efab83003139821c63cd0082d6bb61ea2ca79d33",
-   "nota": "primi 9 s del brano (49,5 s), loudnorm -18 LUFS, dissolvenza finale 1,8 s, ogg 96k + mp3 di riserva"
+   "nota": "primi 9 s del brano (49,5 s), loudnorm -18 LUFS, dissolvenza finale 1,8 s, ogg 96k + mp3 di riserva",
+   "byte": 89983
+  },
+  "music/ceremony/inno-centrocampo.mp3": {
+   "evento": "music.inno (inno a centrocampo, giro 1010 PO-476)",
+   "licenza": "CC0",
+   "cc0": true,
+   "autore": "Spring",
+   "pagina": "https://opengameart.org/content/aeitian-national-anthem",
+   "file": "https://opengameart.org/sites/default/files/Aeitian%20National%20Anthem.ogg",
+   "letta": "2026-12-15",
+   "sha256_sorgente": "c2770c121de86b0a7729a394efab83003139821c63cd0082d6bb61ea2ca79d33",
+   "nota": "primi 9 s del brano (49,5 s), loudnorm -18 LUFS, dissolvenza finale 1,8 s, ogg 96k + mp3 di riserva",
+   "byte": 108818
   }
  }
 }
