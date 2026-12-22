@@ -73395,7 +73395,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[autScena883,setAut883]=useState(null);/* [giro 883 · PO-1010] {gradino}: la fila degli autografi al centro sportivo (mai salvata; nel salvataggio solo autografi883) */
   const[infScena1018,setInf1018]=useState(null);/* [giro 1018 · PO-1207] {tipo:'visita'|'fisio',club,label}: la scena dell'infermeria (mai salvata) */
   const[firma1019,setFirma1019]=useState(null);/* [giro 1019 · PO-1208] {club,tipo,anni}: la firma nell'ufficio del presidente (mai salvata) */
-  const[impScena863,setImpegno863]=useState(null);const scenaInArrivo1242=useRef(0);/* [giro 863 · PO-977] {tipo}: scena dell'impegno accettato (mai salvata) */
+  const[impScena863,setImpegno863]=useState(null);const scenaInArrivo1242=useRef(0);const[decAperta1253,setDecAperta1253]=useState(null);/* [giro 863 · PO-977] {tipo}: scena dell'impegno accettato (mai salvata) */
   const[showAdvanceConfirm,setShowAdvanceConfirm]=useState(false);
   const[showCessioneConfirm,setShowCessioneConfirm]=useState(false); // Sprint 106
   const[transferPref,setTransferPref]=useState("any"); // E-2: transfer preference (any/ambizioso/top)
@@ -80854,7 +80854,7 @@ const getThisWeekMatchday=()=>{
         if(_of1016)return(
         <Card data-cpm="scarpino1016" momentoAperto={aperto} momento="Lo sponsor dello scarpino · tre offerte" momentoInk={_n30("#fff",undefined)} style={{marginBottom:8,padding:"9px 12px",background:_n30("linear-gradient(150deg,#101b2a,#14243a)",TH.card),border:_n30("1px solid #2a4a7a","1px solid "+TH.cardBorder)}}>
           <div style={{fontSize:FS.caption,color:_n30("#93c5fd",semTesto945("#93c5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>👟 Lo sponsor dello scarpino</div>
-          <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}}>Tre marchi vogliono vederti in campo con le loro scarpe. Ne puoi firmare uno solo, e l'accordo resta.</div>
+          <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}} data-intro1253="1">Tre marchi vogliono vederti in campo con le loro scarpe. Ne puoi firmare uno solo, e l'accordo resta.</div>
           {sp.seg859&&<div data-cpm="sponsor-seguaci859" style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}}>📱 Guardano i tuoi <strong className="cpm-num">{fmtSeguaci853(sp.seg859.n)}</strong> seguaci{sp.seg859.f!==1?<>: offerte <strong className="cpm-num">{sp.seg859.f>1?"+":"−"}{Math.round(Math.abs(sp.seg859.f-1)*100)}%</strong></>:null}.</div>}
           <div style={{display:"flex",flexDirection:"column",gap:6,marginBottom:8}}>
             {_of1016.map(o=>(<Btn key={o.k} data-scarpino1016={o.k} v="outline" fw style={{textAlign:"left",whiteSpace:"normal",height:"auto",padding:"8px 10px"}}
@@ -81124,6 +81124,39 @@ const getThisWeekMatchday=()=>{
   const _sc199ok={saga:(()=>{const sg=player.transferSaga;if(!sg||sg.delivered||sg.season!==(player.season||1))return false;const d=(player.week||1)-(sg.week||1);return (d===1&&!sg.tone)||d>=2;})(),
     shooting:true,riconquista:true,allenamento:true,rinnovo:true,sponsor:true,patto:true,promessa:true/* [giro 875] */,serie:true,fase:true/* [giro 1037] */};
   const _sc199N=Object.keys(_sc199ok).filter(k=>_sc199ok[k]&&_sc199[k]);
+  /* [giro 1253 · PO-1480, Antonio 22/12 «bisogna evitarlo assolutamente» (lo scroll per arrivare al tasto principale)] «DA DECIDERE»
+     COME UN ELENCO: con piu' di una scelta in sospeso ogni scelta e' una riga (icona · titolo · una riga di contesto · «Scegli»), e se ne
+     apre una alla volta, in posto. Misurato a 360 px col testo al 130%: quattro scelte aperte mettevano «Vivi la settimana» a tre schermate
+     e mezzo dalla testata. Le scelte restano in cima (giri 335 e 1037) e con una sola scelta resta aperta come prima. Sul banco vale solo
+     con window.__CPM_G1253 (come la finestra _pop224: le sonde delle singole scelte cliccano dentro la scelta). Rosso __CPM_NO_G1253. */
+  const _g1253=(()=>{const _w=typeof window!=='undefined'?window:{};if(_w.__CPM_NO_G1253)return false;if(_CPM_TEST&&!_w.__CPM_G1253)return false;return true;})();
+  const _tit1253=(k)=>{try{
+    if(k==="saga"){const sg=player.transferSaga;const d=(player.week||1)-(sg.week||1);return{e:d>=2?"📩":d===1?"🗞️":"📡",t:"Saga di mercato · "+(sg.club||"un club"),s:d>=2?"L'offerta ufficiale è sul tavolo":d===1?"Il pressing dei media":"L'indiscrezione"};}
+    if(k==="shooting"){const sh=sponsorShoot(player);return{e:"📸",t:"Lo shooting nella settimana sbagliata",s:sh&&sh.sp?sh.sp.brand+" ti vuole proprio prima del big match":""};}
+    if(k==="riconquista"){const bv=benchView(player);return{e:"🪑",t:bv&&bv.st!=="start"?"La riconquista: il verdetto":"La riconquista",s:bv&&bv.st==="start"?"Il mister ti mette alla prova per 3 partite":"Com'è andata la prova"};}
+    if(k==="allenamento"){const tv=trainEvView(player);return{e:(tv&&tv.e)||"⚽",t:"Dal campo d'allenamento",s:(tv&&tv.t)||""};}
+    if(k==="rinnovo")return{e:"📋",t:"Il contratto scade a fine stagione",s:"Il club è pronto a parlare del rinnovo"};
+    if(k==="sponsor"){const of=(typeof scarpinoOfferte1016==="function")?scarpinoOfferte1016(player):null;if(of)return{e:"👟",t:"Lo sponsor dello scarpino",s:"Tre offerte, ne firmi una sola"};const sp=sponsorView(player);return{e:(sp&&sp.e)||"🤝",t:"Offerta di sponsor · "+((sp&&sp.brand)||""),s:sp?("Contratto "+sp.label):""};}
+    if(k==="patto"){const sk=pattoSconfitta872(player),pr=sk?null:pattoProposta872(player);const capo=capoM872(sk?player.patto872.capo:pr.capo);return{e:"🧣",t:sk?"La curva ti aspetta":"Il patto con la curva",s:sk?capo+" ti guarda: avevi promesso":capo+" ti aspetta fuori dal centro sportivo"};}
+    if(k==="promessa"){const x=daScegliere875(player);return{e:"🏛️",t:"Una promessa mancata",s:x&&x.t==="titolare"?"Il posto da titolare non è arrivato":"Il mercato ambizioso non si è visto"};}
+    if(k==="serie"){const sv=serialView(player);return{e:sv.e||"🌱",t:sv.lab||"La saga",s:"Capitolo "+(sv.ep+1)+" di "+(sv.tot||4)+" · "+(sv.t||""),nuova:true};}
+    if(k==="fase"){const pa=phaseArc(player);const lab=pa.f==="esordiente"?"I primi passi":pa.f==="titolare"?"Nel pieno della carriera":"L'ultimo tratto";return{e:pa.e||"⏳",t:pa.t||lab,s:lab,nuova:true};}
+  }catch(_e){}return{e:"⚡",t:"Una scelta da fare",s:""};};
+  const _elenco1253=_g1253&&_sc199N.length>1;
+  const _riga1253=(k)=>{const d=_tit1253(k);const ap=decAperta1253===k;
+    return(<button type="button" data-cpm={"dec1253-"+k} aria-expanded={ap} className="cpm-press cpm-focus"
+      onClick={(ev)=>{const el=ev.currentTarget;setDecAperta1253(ap?null:k);if(!ap)setTimeout(()=>{try{el.scrollIntoView({block:"start",behavior:"smooth"});}catch(_e){}},60);}}
+      style={{display:"flex",alignItems:"center",gap:SP.md,width:"100%",minHeight:56,padding:SP.sm+"px "+SP.md+"px",background:TH.card,border:"1px solid "+(ap?TINTE.oro:TH.cardBorder),borderRadius:ap?(RAD.lg+"px "+RAD.lg+"px 0 0"):RAD.lg,cursor:"pointer",fontFamily:"inherit",textAlign:"left",color:TH.text,scrollMarginTop:8}}>
+      <span aria-hidden="true" style={{width:36,height:36,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.md,background:TINTE.tasto,fontSize:FS.subhead}}>{d.e}</span>
+      <span style={{flex:"1 1 0",minWidth:0,display:"flex",flexDirection:"column",gap:2}}>
+        <span style={{display:"flex",alignItems:"center",gap:SP.xs,minWidth:0}}>
+          <span className="cpm-mom400" style={{...fsTV(FS.body,FW.bold),minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",color:TH.text}}>{d.t}</span>
+          {d.nuova&&!ap&&<span data-cpm="nuova1037" style={{flexShrink:0,...fsTV(FS.caption,FW.bold),letterSpacing:"0.06em",textTransform:"uppercase",padding:"0 6px",borderRadius:RAD.pill,background:TINTE.oro,color:TINTE.bg}}>Nuova</span>}
+        </span>
+        {!ap&&d.s&&<span style={{display:"block",fontSize:FS.caption,color:TH.muted,lineHeight:1.3,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{d.s}</span>}
+      </span>
+      <span style={{flexShrink:0,display:"flex",alignItems:"center",gap:4,...fsTV(FS.caption,FW.bold),color:ap?TH.muted:TINTE.oro}}>{ap?"Chiudi":"Scegli"}<span aria-hidden="true" style={{display:"inline-block",transform:ap?"rotate(-90deg)":"rotate(90deg)",transition:"transform .15s"}}>›</span></span>
+    </button>);};
   /* [giro 335 · PO-615] «Sei svincolato» + «Da decidere» come un pezzo solo: col verde sta SOPRA il tasto principale, col rosso
      __CPM_NO_G335 dove l'aveva messo il giro 198/199 (sotto il tasto). _cimaN335 = c'e' qualcosa sopra il tasto. */
   const _cima335=(<>
@@ -81144,7 +81177,9 @@ const getThisWeekMatchday=()=>{
             <span style={{...fsTV(FS.caption,FW.bold),letterSpacing:"0.12em",textTransform:"uppercase",color:TINTE.oro}}>⚡ Da decidere</span>
             <span className="cpm-num" style={{...fsTV(FS.caption,FW.bold),minWidth:20,textAlign:"center",padding:"1px 6px",borderRadius:RAD.pill,background:TINTE.oro,color:TINTE.bg}}>{_sc199N.length}</span>
           </div>
-          {_sc199N.map(k=>(<div key={k} data-cpm={"scelta199-"+k}>{(k==="serie"||k==="fase")&&<div data-cpm="nuova1037" style={{display:"inline-block",marginBottom:4,...fsTV(FS.caption,FW.bold),letterSpacing:"0.1em",textTransform:"uppercase",padding:"1px 8px",borderRadius:RAD.pill,background:TINTE.oro,color:TINTE.bg}}>✨ Nuova storia</div>}{_sc199[k]}</div>))}
+          {_elenco1253&&<style>{"[data-dec1253-corpo]>div{border-top-left-radius:0!important;border-top-right-radius:0!important;border-top:none!important;margin-bottom:0!important}[data-dec1253-corpo]>div>button[aria-expanded]{display:none!important}[data-dec1253-corpo]>div>div:first-of-type{display:none!important}[data-dec1253-corpo] [data-intro1253]{display:none!important}"}</style>}
+          {_elenco1253&&<div data-cpm="elenco1253" style={{display:"flex",flexDirection:"column",gap:SP.sm}}>{_sc199N.map(k=>(<div key={k} data-cpm={"scelta199-"+k} data-aperta1253={decAperta1253===k?"1":"0"}>{_riga1253(k)}{decAperta1253===k&&<div data-dec1253-corpo="1" style={{border:"1px solid "+TINTE.oro,borderTop:"none",borderRadius:"0 0 "+RAD.lg+"px "+RAD.lg+"px",overflow:"hidden"}}>{_sc199[k]}</div>}</div>))}</div>}
+          {!_elenco1253&&_sc199N.map(k=>(<div key={k} data-cpm={"scelta199-"+k}>{(k==="serie"||k==="fase")&&<div data-cpm="nuova1037" style={{display:"inline-block",marginBottom:4,...fsTV(FS.caption,FW.bold),letterSpacing:"0.1em",textTransform:"uppercase",padding:"1px 8px",borderRadius:RAD.pill,background:TINTE.oro,color:TINTE.bg}}>✨ Nuova storia</div>}{_sc199[k]}</div>))}
         </section>
       )}
   </>);
