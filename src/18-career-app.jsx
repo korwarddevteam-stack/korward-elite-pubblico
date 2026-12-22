@@ -5166,7 +5166,10 @@ const getThisWeekMatchday=()=>{
        tasto e' l'unico ingresso alle interazioni d'apertura (ritiro, raduno, presidente, maglia,
        sorteggi): chiamarlo «Vivi la Settimana» lo faceva sembrare l'allenamento settimanale, mentre li'
        comincia la stagione. La bandiera a scacchi e' l'icona del via. */
-    if(!player.weekLived&&(player.week||1)===1)return{label:L.startSeason,sub:L.startSeasonSub,color:TH.brandText,disabled:false};
+    /* [giro 1366 · PO-1593] finita l'apertura (wizard chiuso con «Si parte!») il tasto diceva ANCORA «Avvia Stagione · ritiro, raduno
+       e presentazioni»: chi l'aveva appena fatto non capiva cosa restasse. Senza passi d'apertura in sospeso il tasto dice cosa fa
+       davvero, «Vivi la Settimana». Rosso __CPM_NO_G1366. */
+    if(!player.weekLived&&(player.week||1)===1&&((typeof window!=='undefined'&&window.__CPM_NO_G1366)||openingPending().length>0))return{label:L.startSeason,sub:L.startSeasonSub,color:TH.brandText,disabled:false};
     if(!player.weekLived)return{label:L.liveWeek,sub:L.liveWeekSub,color:TH.brandText,disabled:false};
     // Sprint 158: national team matches have priority over club matches
     /* [giro 131 · PO-331] le gare della Nazionale vengono da prossimaNazionale131(): la stessa descrizione
