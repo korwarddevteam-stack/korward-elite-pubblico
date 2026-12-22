@@ -87,9 +87,9 @@ async function ultimo438() {
   }
   ris(c, `carta «ultimo contratto» comparsa: ${carta} (dopo ${passi} passi)`);
   if (!carta) { dif(c, 'eroe di 33 anni a fine contratto: carta ultimo-438 mai comparsa in 90 passi'); await H.chiudi(); return; }
-  await H.page.evaluate(() => window.__CPM_CAREER.goTab('home')).catch(() => {}); await sleep(600);
+  await H.page.evaluate(() => window.__CPM_CAREER.goTab('dashboard')).catch(() => {}); await sleep(600);
   const testoCarta = await H.page.locator('[data-cpm="ultimo-438"]').first().innerText().catch(() => ''); ris(c, 'carta: ' + testoCarta.replace(/\s+/g, ' ').slice(0, 220)); if (BAD.test(testoCarta)) dif(c, 'testo rotto nella carta');
-  const tasti = H.page.locator('[data-cpm="ultimo-438"] button'); const nt = await tasti.count(); ris(c, `strade (tasti) nella carta: ${nt}`);
+  const tasti = H.page.locator('[data-cpm="ultimo-438"] button[data-strada438]:not([disabled])'); const nt = await tasti.count(); ris(c, `strade (tasti) nella carta: ${nt}`);
   if (!nt) dif(c, 'la carta non ha tasti'); else { await tasti.first().click({ timeout: 5000 }).catch(e => dif(c, 'clic strada: ' + e.message.slice(0, 80))); await sleep(1200); const s = await H.snap(); ris(c, 'ultimo438 dopo il clic: ' + JSON.stringify(s && s.ultimo438)); if (!s || !s.ultimo438) dif(c, 'scelta della strada non registrata (p.ultimo438 vuoto)'); const t = await H.testo(); if (BAD.test(t)) dif(c, 'testo rotto dopo la scelta'); }
   for (let i = 0; i < 200; i++) { const r = await H.step(); if (typeof r === 'string' && r.startsWith('error:')) { dif(c, 'step dopo scelta ' + r); break; } const s = await H.snap(); if (s && s.season > 1) { ris(c, `rollover: club ${s.club && s.club.n} · contratto ${JSON.stringify(s.contract)} · svincolato ${s.contractExpired}`); if (s.contract && s.contract.duration > 2 && s.age >= 34) dif(c, 'contratto troppo lungo per l\'eta\''); break; } }
   await H.chiudi();
