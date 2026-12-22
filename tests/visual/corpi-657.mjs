@@ -8,7 +8,7 @@
         finta fuori dal nero, avversario entro 3,5u) e corpi come in A. Prima: «duello non giudicato», 8 fotogrammi di velo su 9 al buio.
      C. gi110 k0 FALLITO  (velo, tiro murato): corpi come in A. Prima: 0,42u (sotto soglia di tempo, ma il muro entrava nell'eroe).
    RIPETIZIONE DICHIARATA: un'esecuzione rossa del verde si rifa' UNA volta su pagina nuova (voli non seedati).
-   BRACCIO ROSSO (window.__CPM_NO_G657): deve tornare il difetto in A (corpi) E in B (velo al buio / duello non giudicato), senza ripetizioni.
+   BRACCIO ROSSO (window.__CPM_NO_G657): deve tornare il difetto in A (corpi) E in B (velo al buio / duello non giudicato). [giro 1229] A fino a 3 pagine, B per meccanismo.
    USO: CPM_CHROME=/opt/pw-browsers/chromium node corpi-657.mjs   (CPM_SOLO_VERDE=1 / CPM_SOLO_ROSSO=1; CPM_FOTO=1 foto del campo in out/corpi-657/) */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,6 +25,10 @@ async function nuovaPagina0(rosso) {
   page._errs = []; page.on('pageerror', e => page._errs.push(String(e.message).slice(0, 140)));
   await page.addInitScript(INIT);
   if (rosso) await page.addInitScript(() => { window.__CPM_NO_G657 = 1; });
+  /* [giro 1229 · PO-1456] TEMPO DI SCENA A PASSO FISSO (1/60 per fotogramma, l'aritmetica del telefono). MISURATO col processore lento 6
+     volte (il runner): a passo libero il fallo da dietro del rosso A arrivava coi corpi a 0,66-0,74 in 2 corse su 3 (i fotogrammi saltano
+     proprio il contatto) e il rosso «non cadeva»; a passo fisso 0,36 · 0,22 · 0,18, 3 su 3. Rosso della sonda CPM_NO_M1229 = com'era. */
+  if (!process.env.CPM_NO_M1229) await page.addInitScript(() => { window.__CPM_DT60 = 1; });
   await openMatch(page, port);
   await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 60000 }).catch(() => {});
   await sleep(600);
@@ -81,9 +85,19 @@ if (!process.env.CPM_SOLO_ROSSO) {
 if (!process.env.CPM_SOLO_VERDE) {
   console.log('\n== ROSSO (__CPM_NO_G657) ==');
   const E = []; for (const sc of SCENE.slice(0, 2)) E.push(await una(sc, true));
+  /* [giro 1229 · PO-1456] RIPETIZIONE DICHIARATA DEL ROSSO A: il contatto del fallo da dietro a correzione spenta dipende da un volo non
+     seedato. MISURATO: corpi a 0,14-0,36 in 7 corse su 11 e a 0,66-0,98 nelle altre, a qualunque ritmo di fotogrammi. Il rosso A si rifa'
+     fino a 3 volte su pagina nuova e conta come visto se una lo vede (il verde non si ripete piu' di una volta, come prima). */
+  for (let rip = 1; rip < 3 && !process.env.CPM_NO_M1229 && E[0].d.corpi !== true; rip++) { console.log(`      ↻ rosso A non visto: ripetizione ${rip + 1} di 3 su pagina nuova`); E[0] = await una(SCENE[0], true); }
   rapporto.rosso = E.map(e => ({ id: e.sc.id, v: e.d.v, comp: e.m && e.m.comp, duello: e.m && e.m.duello, finta: e.finta }));
-  const vistoA = E[0].d.corpi === true, vistoB = E[1].d.velo === true;
-  console.log(`ROSSO: corpi compenetrati in A ${vistoA ? 'visti' : 'NON visti'} · velo al buio in B ${vistoB ? 'visto' : 'NON visto'}`);
+  /* [giro 1229 · PO-1456] IL ROSSO B GUARDA IL MECCANISMO, NON LA QUOTA. Lo stacco nero dura 360-560 ms di orologio vero, la finta
+     scorre in tempo di scena (passo tappato a 0,05 s): MISURATO col processore rallentato 6 volte (CPM_CPU_LENTO=6, come sul runner) il
+     nero finisce dopo un solo fotogramma della finta, che senza la correzione era 1/9 al buio (sotto il 25%: rosso B «non visto»); a
+     velocita' normale 7/9. Quello che la correzione toglie e' la finta che COMINCIA dentro il nero (col verde, che la trattiene finche' il
+     nero e' vivo: 0/9 in ogni corsa, anche lenta): il rosso B e' visto se almeno un fotogramma della finta sta sotto il nero. Rosso della
+     sonda CPM_NO_M1229 = la quota del 25% anche nel rosso. Il verde non cambia. */
+  const vistoA = E[0].d.corpi === true, vistoB = E[1].d.velo === true || (!process.env.CPM_NO_M1229 && E[1].finta.n >= 3 && E[1].finta.buio >= 1);
+  console.log(`ROSSO: corpi compenetrati in A ${vistoA ? 'visti' : 'NON visti'} · velo al buio in B ${vistoB ? 'visto' : 'NON visto'} (finta al buio ${E[1].finta.buio}/${E[1].finta.n})`);
   if (!vistoA || !vistoB) { console.log('  ✗ il braccio rosso NON e\' rosso: il guardiano non vede il difetto che dichiara di guardare'); rc = 1; }
 }
 await b.close(); srv.close();
