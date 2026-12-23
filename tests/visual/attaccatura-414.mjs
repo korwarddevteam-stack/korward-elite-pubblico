@@ -33,6 +33,12 @@ for (const e of esiti) {
   righe.push(`  ${nome} peggiori: ` + [...ecc].sort((a, b) => b.e - a.e).slice(0, 3).map(x => `${x.n} ${x.a} ${(x.e * 100).toFixed(1)} (fascia ${(x.q * 100).toFixed(1)})`).join(' · '));
   if (G.length < ATTESI) { ok = false; righe.push(msg + ' — NON GIUDICATO: scatti mancanti'); continue; }
   if (!e.rosso && fuori.length) { ok = false; righe.push(msg + ' — ROSSO: fascia chiara all\'attaccatura ' + fuori.map(x => `${x.n} ${x.a} ${(x.e * 100).toFixed(1)}`).join(' · ')); continue; }
+  /* [giro 1238, decisione del coordinatore 23/12] DI GIORNO IL ROSSO SI GIUDICA COL RAPPORTO SUL VERDE. Misurato sul solo scatto peggiore (Oscar Hayes, tre quarti 0, stadio __CPM_NO_G1239, stessa macchina): eccesso 7,1 punti col Chrome 158 (chromium-1243, il banco) e 2,9 col Chrome 161 (il browser del runner, 4,1 nel log 51330964416); il verde e' 0,9 su entrambi. Il difetto c'e' sempre, ma sul 161 la resa chiara della calotta di giorno e' piu' bassa e non arriva al 5. Il verde resta a 5 punti (nessuno scatto oltre); di notte il rosso resta a 5 (7,7 sul runner). Di giorno il rosso deve avere eccesso massimo >= 3 volte quello del verde e >= 2,5 punti: non e' stata ammorbidita la soglia del verde, e il verde e' misurato nella stessa corsa. */
+  if (e.rosso && !fuori.length && e.tod === 'day') {
+    const v = esiti.find(x => x.tod === 'day' && !x.rosso), Gv = v && v.r && v.r.righe ? v.r.righe.filter(x => x.giudicato) : [];
+    const mv = Gv.reduce((m, x) => Math.max(m, x.quota - x.quotaInt), 0);
+    if (Gv.length >= ATTESI && mx.e >= 0.025 && mx.e >= 3 * Math.max(mv, 0.003)) { righe.push(msg + ` — il rosso vede il difetto (di giorno col rapporto sul verde: ${(mx.e * 100).toFixed(1)} contro ${(mv * 100).toFixed(1)}, almeno 3 volte e almeno 2,5 punti)`); continue; }
+  }
   if (e.rosso && !fuori.length) { ok = false; righe.push(msg + ' — il braccio rosso non mostra il difetto: misura CIECA'); continue; }
   righe.push(msg + (e.rosso ? ' — il rosso vede il difetto' : ' — verde'));
 }

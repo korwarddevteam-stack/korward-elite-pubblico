@@ -3121,7 +3121,7 @@ function pulisciNomiReali190(pl){
     return v;};
   const out=giro(pl,0);return{p:out,n};}
 if(typeof window!=='undefined'){window.__CPM_NOMI190={pulisci:pulisciNomiReali190};}
-function migratePlayer(player){
+function migratePlayer(player){if(typeof window!=="undefined"&&window.__CPM_NO_G1516)return{player,changed:false};/* [giro 1516] rosso del guardiano salvataggi-1516: migrazione spenta */
     let changed=false;
     let newP={...player};
     // Sprint 174 (moved first): refresh U18 club data before getLeagueClubs runs
