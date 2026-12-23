@@ -227,3 +227,12 @@ sguardo: il terzo arrivava a 3,4 s, cioe' c'era o no secondo i fotogrammi (sul b
 telefono: l'ultimo sguardo durava 0,2 s. **Correzione:** cambio ogni 1,15 s (tre-quattro compagni per discorso). Testimone `t3` (quando
 arriva il terzo). **Guardiano:** sguardo-891 SPAZIA vuole il terzo compagno entro 3,0 s; terzo braccio rosso `__CPM_NO_G1349`
 (1,7 s): t3 3,48 → SPAZIA rosso. Verde t3 2,35, quattro compagni. Verde anche gesti-sguardi-992 (rosso sul treno, verde qui due volte).
+
+## Rosso pelle-1046 del treno grande (51155370941) — il controllo, non il gioco
+
+**Rosso:** il braccio rosso non separava (mediana dL 2,4 in CI, 2,6 sul banco, soglia 2,7). **Bisezione sul banco** (solo braccio rosso,
+due volte agli estremi): 6fd93d45 +4,4 · f26eb085 +2,3. f26eb085 = giro 1239, tre sagome nuove degli stadi: la squadra della prova ora
+gioca in una sagoma nuova, dove le teste cotte all'ingresso escono meno chiare col fattore di prima. Con le sagome di prima
+(`__CPM_NO_G1239`) il rosso torna +4,9. **Il gioco va bene:** verde -0,2 nello stadio di oggi (+2,6 senza W1046: il fattore serve
+ancora). **Controllo aggiornato:** il braccio rosso si misura nello stadio della taratura (`__CPM_NO_G1239` insieme a `__CPM_NO_G1046`),
+soglia invariata. pelle-1046 verde -0,2 · rosso +4,9, PASS. Numero di giro da assegnare dal treno.
