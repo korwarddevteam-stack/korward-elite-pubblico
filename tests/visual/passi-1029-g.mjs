@@ -9,7 +9,7 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 const T = process.env.CPM_T1029 || '150';
-const corri = (rosso, arb) => new Promise(ok => { const p = spawn(process.execPath, [new URL('./passi-partita-1029.mjs', import.meta.url).pathname, T], { env: { ...process.env, ...(rosso ? { CPM_ROSSO1029: '1' } : {}), ...(arb ? { CPM_ROSSO_ARB: '1' } : {}) }, stdio: ['ignore', 'pipe', 'pipe'] });
+const corri = (rosso, arb) => new Promise(ok => { const p = spawn(process.execPath, [new URL('./passi-partita-1029.mjs', import.meta.url).pathname, T], { env: { CPM_MIS_MIN: '70', ...process.env, ...(rosso ? { CPM_ROSSO1029: '1' } : {}), ...(arb ? { CPM_ROSSO_ARB: '1' } : {}) }, stdio: ['ignore', 'pipe', 'pipe'] });
   let o = ''; p.stdout.on('data', d => o += d); p.stderr.on('data', d => o += d); p.on('close', c => ok({ c, o })); });
 const [v, r, ra] = await Promise.all([corri(false), new Promise(ok => setTimeout(() => corri(true).then(ok), 4000)), new Promise(ok => setTimeout(() => corri(false, true).then(ok), 8000))]);
 /* [rossi del treno grande 23/12] terzo braccio: l'arbitro col sobbalzo procedurale di prima (__CPM_NO_G1501). Misurato: l'arbitro da solo
@@ -27,6 +27,8 @@ ok.arbitro = av != null && av <= 0.005; const arbOk = qa.mis >= 60 && aa != null
 console.log(`arbitro sul posto in scelta: verde ${av} · rosso arbitro ${aa} (${arbOk ? 'rosso come atteso' : 'NON ROSSO'})`);
 console.log(JSON.stringify({ verde: { ...qv, idle1029: V && V.idle1029, esito: V && V.flag, pageerror: V && V.pageerror }, rosso: { ...qr, esito: R && R.flag }, uscite: [v.c, r.c] }));
 if (v.c || r.c || ra.c) console.log(v.o.slice(-600), r.o.slice(-600), ra.o.slice(-600));
+/* fasi viste da ogni braccio (secondi reali:fase): senza, un braccio che non arriva alla scelta (mis 0) non dice dove si e' fermato */
+for (const [n, X] of [['verde', V], ['rosso', R], ['arbitro', RA]]) console.log(`fasi ${n}:`, X ? (X.fasi || []).join(' ') + ' · tot ' + JSON.stringify(Object.fromEntries(Object.entries(X.tot || {}).map(([k, x]) => [k, +x.toFixed(1)]))) : 'nessun esito');
 console.log('esiti', JSON.stringify(ok), 'rosso', rossoOk ? 'ok' : 'NON ROSSO');
 const tutti = Object.values(ok).every(Boolean) && rossoOk && arbOk;
 console.log(tutti ? `✅ passi-1029 VERDE: sul posto in scelta ${(qv.quota * 100).toFixed(1)}% (rosso ${(qr.quota * 100).toFixed(1)}%)` : '❌ passi-1029 ROSSO');

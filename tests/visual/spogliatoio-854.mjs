@@ -46,7 +46,9 @@ async function pelle861(page, props) {
   await page.evaluate(() => { window.__CPM_G240W = { chiedi: true, scena: 'spogliatoio', esiti: [], raggio: 0.18, rif532: true }; });
   await page.waitForFunction(() => { const W = window.__CPM_G240W; return W && (W.esiti.length > 0 || W.errore); }, null, { timeout: 60000 }).catch(() => {});
   const r = await page.evaluate(() => { const W = window.__CPM_G240W; window.__CPM_FERMA854 = null; if (!W || !W.esiti.length) return { errore: (W && W.errore) || 'il testimone non ha risposto' };
-    return { corpi: W.esiti[0].corpi.filter(c => c.nome && c.cotta532 && c.rif532 && c.reso532).map(c => ({ nome: c.nome, ruolo: c.ruolo, viso: c.rif532, reso: c.reso532 })) }; });
+    return { corpi: W.esiti[0].corpi.filter(c => c.nome && c.cotta532 && c.rif532 && c.reso532).map(c => ({ nome: c.nome, ruolo: c.ruolo, viso: c.rif532, reso: c.reso532 })),
+      /* [rossi del treno 23/12] chi resta fuori dalla misura e perche' (sul runner SCURI ne vedeva 3 su 5) */
+      scartati: W.esiti[0].corpi.filter(c => !(c.nome && c.cotta532 && c.rif532 && c.reso532)).map(c => `${c.nome || '?'}(${c.cotta532 ? '' : 'non cotta '}${c.rif532 ? '' : 'senza riferimento '}${c.reso532 ? '' : 'senza resa, pixel di pelle ' + c.px532}${c.err532 ? ' ' + c.err532 : ''})`.replace('()', '')) }; });
   r.cotte = cotte; return r;
 }
 const lab = ([r, g, bb]) => { const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const R = f(r), G = f(g), B = f(bb);
@@ -129,7 +131,7 @@ function giudica(o) {
   { const v = (G.chini || []).filter(x => x[0] >= 5 && x[0] <= 7).map(x => x[1]), m = v.length ? Math.min(...v) : null; add('TESTE', m != null && m > 0.89,/* [giro 1096] 1,0 -> 0,89 (= 1,0 / 1,126, statura vera; misurato 0,995, rosso 858 ~0,55) */ `testa piu' bassa dei chini fra 5 e 7 s: ${m} m (${v.length} campioni)`); }
   { const e = ((o.pelle || {}).corpi || []).find(c => c.ruolo === 'eroe'), d = e ? +dE(e.viso, e.reso).toFixed(1) : null; add('EROE', d != null && d <= DE_PELLE, `dE viso dell'eroe ${d} (soglia ${DE_PELLE})`); }
   { const P = o.scuri || {}, L = (P.corpi || []).filter(c => c.ruolo === 'compagno').map(c => ({ ...c, dE: +dE(c.viso, c.reso).toFixed(1) })), cot = P.cotte || [0, 0];/* [giro 861] i visi scuri: tutti in soglia, tutte le teste definitive */
-    add('SCURI', L.length >= 5 && cot[0] === cot[1] && L.every(c => c.dE <= DE_PELLE), `teste definitive ${cot[0]}/${cot[1]} · ${L.map(c => c.nome.split(' ').pop() + ' ' + c.dE + ' reso ' + c.reso + ' rif ' + c.viso).join(' | ')} ${P.errore || ''}`); }
+    add('SCURI', L.length >= 5 && cot[0] === cot[1] && L.every(c => c.dE <= DE_PELLE), `teste definitive ${cot[0]}/${cot[1]} · ${L.map(c => c.nome.split(' ').pop() + ' ' + c.dE + ' reso ' + c.reso + ' rif ' + c.viso).join(' | ')} ${P.errore || ''}${P.scartati && P.scartati.length ? ' · fuori misura: ' + P.scartati.join(', ') : ''}`); }
   add('ERRORI', !(o.errori || []).length, (o.errori || []).join(' | '));
   return r;
 }

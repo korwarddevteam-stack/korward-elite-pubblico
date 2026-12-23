@@ -48,7 +48,13 @@ await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 }
 try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
 await page.evaluate(() => window.__CPM_CAREER.playMatch());
 let auto = false, fotoFatta = false, tScelta = 0, piazzati = 0; const t0 = Date.now(), fasi = []; let ult = '';
-while (Date.now() - t0 < TMAX) {
+/* [rossi del treno 23/12, corsa 51283292527] SI ASPETTA LA MISURA, NON UN TEMPO: sul runner (due core, piu' pagine insieme) in secondi di scelta+esito
+   la sonda chiudeva con 0-26 s misurati dopo il suo tempo fisso, e il guardiano usciva non giudicato. Con CPM_MIS_MIN la partita continua
+   oltre il tempo dato finche' la misura non e' arrivata, al piu' due volte quel tempo. */
+const MISMIN = +(process.env.CPM_MIS_MIN || 0);
+const misura0 = () => page.evaluate(() => { const P = window.__P1029; return P ? (P.tot.hl_choose||0)+(P.tot.hl_result||0) : 0; }).catch(() => 0);
+while (Date.now() - t0 < (MISMIN ? 2 * TMAX : TMAX)) {
+  if (MISMIN && Date.now() - t0 >= TMAX && await misura0() >= MISMIN) break;
   const ph = await page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null).catch(() => null);
   if (ph !== ult) { fasi.push(`${Math.round((Date.now() - t0) / 1000)}s:${ph}`); ult = ph; }
   if (!auto && ph && await page.evaluate(() => typeof window.__CPM_AUTOPLAY === 'function').catch(() => false)) { await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 11, policy: 'mano', tickMs: 150 })).catch(() => {}); auto = true; }
@@ -62,6 +68,7 @@ while (Date.now() - t0 < TMAX) {
   if (ph === 'ended') break; await sleep(1000);
 }
 console.log(`piazzati risolti dalla sonda: ${piazzati}`);
+console.log('fasi (secondi reali:fase)', fasi.join(' '));
 const R = await page.evaluate(() => { const P = window.__P1029; return { tot: P.tot, flag: P.flag, casi: P.casi, clip: P.clip || {}, S: P.S || {} }; });
 await page.screenshot({ path: new URL('partita-fine.jpg', OUT).pathname, type: 'jpeg', quality: 70 });
 R.fasi = fasi; R.pageerror = pe; R.rosso = !!process.env.CPM_ROSSO1029; R.idle1029 = await page.evaluate(() => window.__CPM_IDLE1029 || null).catch(() => null); fs.writeFileSync(new URL(process.env.CPM_ROSSOE ? 'partita-rossoE.json' : process.env.CPM_ROSSO1029 ? 'partita-rosso.json' : 'partita.json', OUT), JSON.stringify(R, null, 1));

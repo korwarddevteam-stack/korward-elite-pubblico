@@ -21,7 +21,11 @@ let scene = 0; const t0 = Date.now();
 /* Di default scene FORZATE (CPM_GI, esito CPM_ESITO): tiri sbagliati, parati o murati, che armano lo stacco d'esito (misurato:
    11 scene su 40 con esito fallito, tutte con attesa). CPM_VERE=1: partite vere (1 stacco d'esito ogni 3-4 scene). */
 const FORZA = process.env.CPM_VERE !== '1', GIS = (process.env.CPM_GI || '2,5,6,7,9,11,12,13,14,15,23').split(',').map(Number), ESITI = (process.env.CPM_ESITO || 'fail').split(',');
-if (FORZA) for (let n = 0; scene < TARGET && Date.now() - t0 < BUDGET; n++) {
+/* [rossi del treno 23/12, corsa 51283292527] il braccio rosso (120 ms di parete) aspetta poco e quindi registra pochi scatti dopo attesa: sul
+   runner 3 in 19 scene, sotto il minimo di 4, e il braccio usciva «cieco» (2) con 3 SCOPERTI su 3. Il rosso continua oltre le 22 scene finche'
+   non ha i suoi CPM_MIN scatti giudicati (al piu' il doppio delle scene, tetto di parete +60%); verde, soglie e minimo invariati. */
+const piuRosso = () => NO && righe.length < MIN && scene < 2 * TARGET && Date.now() - t0 < BUDGET * 1.6;
+if (FORZA) for (let n = 0; (scene < TARGET && Date.now() - t0 < BUDGET) || piuRosso(); n++) {
   const gi = GIS[n % GIS.length], es = ESITI[Math.floor(n / GIS.length) % ESITI.length];
   await page.evaluate(e => { window.__CPM_FORCE_OUTCOME = e; }, es).catch(() => {});
   await forceSituation(page, gi, { settle: 300, choose: true }).catch(() => {});

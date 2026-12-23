@@ -1870,7 +1870,7 @@ function _vuoi720b(){try{if(typeof window!=='undefined'&&window.__CPM_NO_G720B)r
 function _drena720(g){let r;while(!(r=g.next()).done){}return r.value;}
 /* un generatore che cede (yield) fra un pezzo e l'altro: qui si lavora finche' non si spendono _BUD720 ms, poi si libera il filo. Se la scena
    e' stata smontata nel frattempo (vivo()===false) ci si ferma senza scrivere piu' nulla. */
-function _drena720a(g,vivo,k,presto){return new Promise((ok,ko)=>{let _nv=0;const giro=()=>{if(_vuoi720b()&&_nv++<40){requestAnimationFrame(()=>setTimeout(giro,0));return;}_nv=0;/* [giro 720b] un dito appena sceso o un'attesa chiesta e non ancora a schermo: prima il disegno, poi il pezzo */let _p=false;try{_p=!!(presto&&presto());}catch(_e){}/* scena a schermo (clic arrivato e attesa disegnata): niente piu' pezzi, fra un pezzo e l'altro il giro di disegno vero costerebbe un fotogramma intero */if(vivo&&!vivo()){_w720('fermo:'+(k||'gen'),0);return;}const _p1464=_p&&_g1464(k);let r;const t0=performance.now();try{do{r=g.next();}while(!r.done&&r.value!==2&&(_p1464?performance.now()-t0<_BUD1464:(_p||performance.now()-t0<_BUD720)));}catch(e){_w720('errore:'+(k||'gen')+':'+String(e&&e.message).slice(0,60),0);ko(e);return;}_w720(k||'gen',performance.now()-t0);if(r.done){ok(r.value);return;}if(r.value===2){setTimeout(giro,6);return;}/* 2 = si aspetta la scheda grafica: un timer, non un giro a vuoto */if(_p1464){setTimeout(giro,0);return;}_passo720().then(giro);};giro();});}
+function _drena720a(g,vivo,k,presto){return new Promise((ok,ko)=>{let _nv=0;const giro=()=>{if(_vuoi720b()&&_nv++<40){requestAnimationFrame(()=>setTimeout(giro,0));return;}_nv=0;/* [giro 720b] un dito appena sceso o un'attesa chiesta e non ancora a schermo: prima il disegno, poi il pezzo */let _p=false;try{_p=!!(presto&&presto());}catch(_e){}/* scena a schermo (clic arrivato e attesa disegnata): niente piu' pezzi, fra un pezzo e l'altro il giro di disegno vero costerebbe un fotogramma intero */if(vivo&&!vivo()){_w720('fermo:'+(k||'gen'),0);return;}const _p1464=_p&&(_g1464(k)||_g1467(k));let r;const t0=performance.now();try{do{r=g.next();}while(!r.done&&r.value!==2&&(_p1464?performance.now()-t0<_BUD1464:(_p||performance.now()-t0<_BUD720)));}catch(e){_w720('errore:'+(k||'gen')+':'+String(e&&e.message).slice(0,60),0);ko(e);return;}_w720(k||'gen',performance.now()-t0);if(r.done){ok(r.value);return;}if(r.value===2){setTimeout(giro,6);return;}/* 2 = si aspetta la scheda grafica: un timer, non un giro a vuoto */if(_p1464){setTimeout(giro,0);return;}_passo720().then(giro);};giro();});}
 /* [giro 1464 · PO-1691 «corpi della formazione e della panchina a pezzi anche dopo il tocco»] MISURATO (giro 1463, prova del candidato,
    Chrome 161 come il runner): quando il giocatore tocca subito e salta l'ingresso, la preparazione dei corpi (formazione e panchina) finiva
    IN UN COLPO (scelta del 7.999.16, «niente piu' pezzi» a scena a schermo): un compito di 3,3 s col filo fermo. Qui, solo per formazione e
@@ -1879,6 +1879,13 @@ function _drena720a(g,vivo,k,presto){return new Promise((ok,ko)=>{let _nv=0;cons
    La prova del primo fotogramma, la compilazione e le texture restano come prima. Rosso __CPM_NO_G1464. */
 const _BUD1464=100;
 function _g1464(k){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1464)return false;}catch(_e){}return k==='formazione'||k==='panchina';}
+/* [giro 1467 · PO-1694 «i blocchi lunghi all'avvio di ogni partita»] MISURATO sulla punta di main col 1464 (Chrome 161 come il runner,
+   percorso vero, tocco subito): dopo i corpi restava un compito di 7-8,5 s (con lo strumento acceso 9,8), quasi tutto dentro la prova del
+   primo fotogramma (6,2 s): a tocco arrivato compilazione, texture e prova facevano «il resto in un colpo». Qui, come i corpi del 1464,
+   anche a tocco arrivato si va a pezzi (_BUD1464 ms, pezzo dopo al primo timer): un rappresentante per combinazione alla volta, poi
+   gli altri a gruppi che crescono; la scheda grafica si aspetta con readPixels fetta per fetta (niente barriera: col tocco arrivato non
+   si aspetta a vuoto). Stesso disegno, stessi programmi. Rosso __CPM_NO_G1467. */
+function _g1467(k){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1467)return false;}catch(_e){}return k==='compila'||k==='texture'||k==='prova';}
 /* compilazione a fette: renderer.compile(scene) visita i materiali con scene.traverse; qui la visita si limita a una fetta di oggetti (le luci
    le legge con traverseVisible, che resta intero: i programmi sono gli stessi della compilazione in un colpo). */
 function _compA720(renderer,scene,camera,vivo,presto){const L=[];scene.traverse(o=>{if(o.material)L.push(o);});
@@ -1914,7 +1921,7 @@ function _provaA720b(renderer,scene,camera,vivo,fatte,presto){const _tp=performa
      resta libero mentre il processo grafico disegna, e la fetta successiva parte solo a lavoro finito (l'arretrato non si accumula). Senza
      WebGL2: readPixels come il 7.999.16. Le fette si regolano sul tempo VERO della fetta (filo + scheda grafica). */
   let gl=null;try{gl=renderer.getContext();}catch(_e){}const FEN=!!(gl&&typeof gl.fenceSync==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_FENCE720));
-  return _drena720a((function*(){let i=0,k=1;while(i<L.length){if(i===NR)k=8;let fast=false;try{fast=!!(presto&&presto());}catch(_e){}if(fast)k=L.length-i;else if(i<NR)k=Math.min(k,NR-i);/* la scena e' a schermo (clic gia' arrivato, attesa disegnata): il resto in un colpo, come il 7.999.16 */const sl=L.slice(i,i+k),tocc=[],lay=[];const t0=performance.now();const _prev=renderer.getRenderTarget();const _cm=camera.layers.mask,_au=scene.autoUpdate;
+  return _drena720a((function*(){let i=0,k=1;while(i<L.length){if(i===NR)k=8;let fast=false;try{fast=!!(presto&&presto());}catch(_e){}if(fast&&!_g1467('prova'))k=L.length-i;else if(i<NR)k=Math.min(k,NR-i);/* la scena e' a schermo (clic gia' arrivato, attesa disegnata): il resto in un colpo, come il 7.999.16 */const sl=L.slice(i,i+k),tocc=[],lay=[];const t0=performance.now();const _prev=renderer.getRenderTarget();const _cm=camera.layers.mask,_au=scene.autoUpdate;
       /* la fetta si isola col livello 31 della camera (niente giro di visibilita' su tutta la scena), si accende solo la catena dei genitori
          nascosti, le matrici si aggiornano una volta sola (al primo pezzo) */
       try{if(primo){scene.updateMatrixWorld();primo=false;}scene.autoUpdate=false;
@@ -9787,7 +9794,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             const _dt=P.hlDefTraj||{kind:(P.hlSuccess===true?'short_clear':'beaten'),poss:'contest',dx:(P.hlSuccess===true?11:-4),wide:0.3,side:(_py<=50?-1:1),arcH:(P.hlSuccess===true?1.6:0.5),arcDur:0.5};
             const _sideD=_dt.side||(_py<=50?-1:1);
             ballArcH=_dt.arcH!=null?_dt.arcH:1.4;ballArcDur=_dt.arcDur!=null?_dt.arcDur:0.5;
-            let _gx=clamp(_px+(_dt.dx||0),6,68),_gy;// cap x=68 → MAI il rinvio-bomba fino alla porta avversaria
+            /* [giro 1286 PO-1513 «contrasto vinto in pressing alto, pallone che vola indietro verso la camera e resta di nessuno», rosso __CPM_NO_G1286]
+               Il tetto x 68 (mai il rinvio-bomba verso la porta avversaria) valeva anche quando l'intervento avveniva OLTRE 68: pressing alto
+               a x 78, tetto 68, e il pallone recuperato tornava 10 u INDIETRO (misurato in partita vera, seme 101 h02: da 79,3 a 69,2, nessuno
+               lo raccoglie, l'eroe resta a 78,6). Il tetto non fa mai arretrare il pallone dietro al punto del recupero. */
+            const _cap1286=(typeof window!=='undefined'&&window.__CPM_NO_G1286)?68:Math.max(68,Math.min(96,_px+1.5));
+            let _gx=clamp(_px+(_dt.dx||0),6,_cap1286),_gy;// cap x=68 → MAI il rinvio-bomba fino alla porta avversaria
             const _touchY=_sideD<0?4:96;
             if(_dt.gkClaim){/* [7.238.0 gi44] «Chiama il portiere» riuscito: la palla va NELLE MANI del portiere
                 di casa, che esce in PRESA (stessa macchina-gesto di gk_catch usata sul cross parato) */
@@ -9869,7 +9881,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 const _fwd=pp.mesh.position.x-_phX;if(_sm777==='forward'&&_fwd<2)return;// il ricevente del contropiede è AVANTI
                 const _rng=_sm777==='forward'?42:24;const d=Math.hypot(_fwd,pp.mesh.position.z-_phZ);
                 if(d<_rng){const _sc=d-Math.max(0,_fwd)*(_sm777==='forward'?0.7:0.25);if(_sc<_bs){_bs=_sc;_bm=pp.mesh;}}});
-              if(_bm){passTargetMesh=_bm;ballArcTgtX=clamp(_bm.position.x,G2X(6),G2X(68));ballArcTgtZ=_bm.position.z;ballArcH=Math.max(ballArcH,0.9);}}
+              if(_bm){passTargetMesh=_bm;ballArcTgtX=clamp(_bm.position.x,G2X(6),G2X(_cap1286));ballArcTgtZ=_bm.position.z;ballArcH=Math.max(ballArcH,0.9);}}
             /* [PO-252/4 giro 22 — IL RINVIO HA LA VELOCITA' DI UN CALCIO VERO. Rosso __CPM_NO_RINVIO252, guardiano rinvio-252]
                MISURATO (banco PO-248 difetto #4: 5 difese su 16 oltre 40 u/s, gi133 riuscito 42,8u in 0,5 s = 92 u/s): la tabella di
                resolveDefensiveOutcome (src/11) da' a ogni esito una durata d'arco FISSA (0,32-0,60 s) qualunque sia la distanza, che
@@ -9902,7 +9914,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                      resta all'eroe, un tocco avanti. MISURATO dal guardiano (k31-s3, k33-s2): «recuperata» col pallone a un loro a fine esito */
                   let _ba=1e9;sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||!pp.mesh||src.gk||src.team!=='away')return;_ba=Math.min(_ba,Math.hypot(pp.mesh.position.x-ballArcTgtX,pp.mesh.position.z-ballArcTgtZ));});
                   if(hero&&(_bd>4||_ba<_bd)){_w31=hero;const _v=_via31(hero);const _sg=((ball.position.x-hero.position.x)*(-_v.z)+(ball.position.z-hero.position.z)*_v.x)>=0?1:-1;/* di lato e appena dietro all'eroe, dal lato in cui sta gia' il pallone: un tocco dritto all'indietro passava DENTRO il suo corpo */
-                    ballArcTgtX=clamp(hero.position.x+_v.x*0.5+(-_v.z)*_sg*1.3,G2X(3),G2X(68));ballArcTgtZ=clamp(hero.position.z+_v.z*0.5+_v.x*_sg*1.3,-30,30);ballArcH=Math.min(ballArcH,0.45);ballArcDur=Math.min(Math.max(ballArcDur,0.3),0.4);}}}
+                    ballArcTgtX=clamp(hero.position.x+_v.x*0.5+(-_v.z)*_sg*1.3,G2X(3),(typeof window!=='undefined'&&window.__CPM_NO_G1286)?G2X(68):Math.max(G2X(68),hero.position.x+2));ballArcTgtZ=clamp(hero.position.z+_v.z*0.5+_v.x*_sg*1.3,-30,30);ballArcH=Math.min(ballArcH,0.45);ballArcDur=Math.min(Math.max(ballArcDur,0.3),0.4);}}}
               else{const _S31=sr.current._c31;if(_S31&&_S31.k===P.hlSitKey&&_S31.i>=0){const _pp=sr.current.players[_S31.i];if(_pp&&_pp.mesh)_w31=_pp.mesh;}
                 /* fallito: il pallone RESTA al portatore — lo sposta di un tocco oltre l'eroe (verso la nostra porta, x decrescente) e lo
                    riprende, invece di un rimbalzo a 6-25 u che nessuno raccoglieva entro 2 s (misurato: 9 scene fallite su 14 col pallone di
@@ -9914,6 +9926,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                   ballArcTgtX=Math.max(G2X(3),_hx-2.5);ballArcTgtZ=clamp(_hz+_sd*3.0,-30,30);/* ATTORNO all'eroe: 2,5 u oltre di lui e 3 u di lato (dal lato del portatore), ~3,9 u dall'eroe. Misurato dal guardiano: col tocco a -1,8 / -4 u dal portatore il pallone atterrava a ~2 u dall'eroe fermo, e a fine esito era «suo» (k32-s2, k21-s1, k25-s2) */ballArcH=Math.min(ballArcH,0.35);ballArcDur=Math.min(Math.max(ballArcDur,0.34),0.45);}
                 if(!_w31){let _bd=1e9;sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||!pp.mesh||src.gk||src.team!=='away')return;const d=Math.hypot(pp.mesh.position.x-ballArcTgtX,pp.mesh.position.z-ballArcTgtZ);if(d<_bd){_bd=d;_w31=pp.mesh;}});}}
               {const _v=_ok31?(_w31===hero?_via31(hero):{x:1,z:0}):{x:-1,z:0};sr.current._post31=_w31?{k:P.hlSitKey,ok:_ok31,win:_w31,dir:_ok31?1:-1,vx:_v.x,vz:_v.z,sd291:_v.sd||0,kind:_dt.kind||null,t:0}:null;}}
+            if(typeof window!=='undefined'&&window.__CPM_REC1286&&P.hlSuccess===true){try{(window.__CPM_G1286=window.__CPM_G1286||[]).length<100&&window.__CPM_G1286.push({k:P.hlSitKey,kind:_dt.kind||null,px:+_px.toFixed(1),tx:+(ballArcTgtX+50).toFixed(1),bx:+(ball.position.x+50).toFixed(1),hx:hero?+(hero.position.x+50).toFixed(1):null,no:window.__CPM_NO_G1286?1:0});}catch(_e){}}/* [giro 1286] testimone, in entrambi i bracci */
             if(!(P.hlDefTraj&&P.hlDefTraj.inbound)&&!_dt.toOwnGoal)ballArcT=-0.35;}
           ballArcIsBG=ballArcActive; // 3DV-11: usa TGT esplicito anche per archi HL (come BG arc)
           if(ballArcActive&&ballArcT>=0)contactFlashT=0;/* [6.74.0 3D-8] col wind-up il flash arriva all'impatto reale (gestito nel blocco arco) */
