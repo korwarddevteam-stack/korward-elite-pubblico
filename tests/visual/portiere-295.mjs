@@ -35,8 +35,11 @@ import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from '
 const P = (s, k) => s.split(',').filter(Boolean).map(q => { const [gi, ai, gz] = q.split(':'); return { gi: +gi, ai: +ai, k, gz: gz == null ? null : +gz }; });
 const PALO = P(process.env.CPM_PALO || '1:0,62:1,86:0,90:0,88:0,9:0,3:0,11:0', 'post');
 const PARATA = P(process.env.CPM_PARATA || '165:0,90:0,9:0,11:0,10:0,17:2,7:0,4:0', 'saved');
+/* [giro 1622 PO-1849] pagine in piu' per il SOLO braccio 1: dal giro 1282 la costruzione non si gioca quando il pallone e' gia' arrivato
+   all'eroe per aria (gi1, 7, 9, 86, 88, 90…), quindi delle 16 pagine qui sopra ne restavano 6 con costruzione su 8 richieste. */
+const COSTR = P(process.env.CPM_COSTR || '3:1,4:1,10:1,0:0,0:1,165:1', 'saved').map(q => ({ ...q, solo1: 1 }));
 const TIPI = (process.env.CPM_TIPI || 'palo,parata').split(',');
-const SCENE = [...(TIPI.includes('palo') ? PALO : []), ...(TIPI.includes('parata') ? PARATA : [])];
+const SCENE = [...(TIPI.includes('palo') ? PALO : []), ...(TIPI.includes('parata') ? PARATA : []), ...COSTR];
 const PAR = +(process.env.CPM_PAR || 2), GLB = process.env.CPM_GLB !== '0', MISURA = !!process.env.CPM_MISURA;
 const LATO = +(process.env.CPM_LATO || 4.62);/* distanza di lato chiesta: dentro la fascia «sul filo» (4,5 ; 4,75] */
 const LETT = +(process.env.CPM_LETT || 2.1), DOPO = 0.5, APRE = 0.6, SCIV = 0.5, CHIUSA = 2.0, TZ = 3.5;
@@ -113,11 +116,13 @@ async function braccio(rosso) {
     ris[q.i] = o; } }));
   const A = { 1: { g: 0, d: 0, ng: 0, t: [] }, 2: { g: 0, d: 0, ng: 0, t: [] }, 3: { g: 0, d: 0, ng: 0, t: [] }, 4: { g: 0, d: 0, ng: 0, t: [] } };
   const segna = (n, dif, ng, txt) => { const a = A[n]; if (ng) { a.ng++; a.t.push('⚠ ' + txt); } else { a.g++; if (dif) a.d++; a.t.push((dif ? '✗ ' : '· ') + txt); } };
-  for (const o of ris) { const id = `gi${o.sc.gi} a${o.sc.ai} ${o.sc.k === 'post' ? 'palo' : 'parata'}${o.rip ? ' [pagina ripetuta 1 volta: ' + o.rip + ']' : ''}`;
+  for (const o of ris) { const id = `gi${o.sc.gi} a${o.sc.ai} ${o.sc.k === 'post' ? 'palo' : o.sc.solo1 ? 'costruzione' : 'parata'}${o.rip ? ' [pagina ripetuta 1 volta: ' + o.rip + ']' : ''}`;
     if (o.chiusa && !o.err) o.err = 'scelta chiusa dal timer del gioco anche alla seconda pagina';
+    if (o.err && o.sc.solo1) { segna(1, 0, 1, `${id}: NON GIUDICATO (${o.err})`); continue; }
     if (o.err) { segna(o.sc.k === 'post' ? 3 : 4, 0, 1, `${id}: NON GIUDICATO (${o.err})`); if (o.sc.k === 'post') segna(2, 0, 1, `${id}: NON GIUDICATO (${o.err})`); continue; }
     if (o.b1 && !o.b1.na) segna(1, o.b1.due > 0, 0, `${id}: build-up ${o.b1.bu} fotogrammi, con due guide ${o.b1.due}${o.b1.due ? ' (bersagli a ' + o.b1.dist + ' u uno dall\'altro)' : ''}`);
     else if (o.b1) A[1].t.push(`  ${id}: senza costruzione dell'azione (${o.b1.bu} fotogrammi), non si applica`);
+    if (o.sc.solo1) continue;
     if (o.sc.k === 'post') {
       if (o.b2.ng) segna(2, 0, 1, `${id}: NON GIUDICATO (${o.b2.ng})`); else segna(2, o.b2.scarto > SCIV, 0, `${id}: bersaglio spostato a ${o.b2.bers} u da lui, poi ${o.b2.dur} s di scena di lettura: scarto ${o.b2.scarto} u, strada ${o.b2.strada} u, guide ${o.b2.guide}`);
       if (o.b3.ng) segna(3, 0, 1, `${id}: NON GIUDICATO (${o.b3.ng})${o.b3.gesto !== undefined ? ' gesto ' + (o.b3.gesto || 'nessuno') : ''}`); else segna(3, !o.b3.gesto, 0, `${id}: sul filo (lato ${o.b3.lat} u, distanza ${o.b3.d}, quota ${o.b3.y}) · gesto ${o.b3.gesto || 'NESSUNO'}`); }
