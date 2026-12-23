@@ -6,6 +6,7 @@
    Uso: CPM_CASO=prestito|438|cento|sfondo|ricarica|doppio|vecchio|tutti node maldestro-1245.mjs */
 import { chromium } from 'playwright';
 import { startServer, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { apriLotteria296 } from './sonda-296.mjs';
 
 const CASO = process.env.CPM_CASO || 'tutti';
 const srv = await startServer(); const port = srv.address().port;
@@ -353,7 +354,52 @@ async function gennaio() {
   await H.chiudi();
 }
 
-const CASI = { 'infortunio-lungo': infortunio, esonero, 'cambio-gennaio': gennaio, 'scena-festa': sceneFesta, 'scena-cerimonia': sceneCerimonia, 'scena-intervista': sceneIntervista, 'scena-spogliatoio': sceneSpogliatoio, prestito, '438': ultimo438, cento, sfondo, ricarica, doppio, vecchio };
+
+/* ───────── intervista post partita: ricarica a meta', premi e risposte non persi ne' contati due volte ───────── */
+async function intervista() {
+  const c = 'scena-intervista'; const H = await nuova(c, { age: 25, ovr: 80, stats: STATS(80), diary: [] });
+  const apre = async () => { await H.page.evaluate(() => window.__CPM_CAREER.forceInterview('win')); return H.page.waitForSelector('[data-cpm="intervista231"]', { timeout: 15000 }).then(() => true).catch(() => false); };
+  if (!(await apre())) { ris(c, 'NON PROVATO: intervista non aperta da forceInterview'); await H.chiudi(); return; }
+  const pre = stato(await H.snap()); await sleep(1500); ris(c, 'intervista aperta, ricarico a meta\': ' + JSON.stringify(pre));
+  const dopo = await ricaricaDopo(H, c, 'intervista ricaricata a meta\'', pre); await sleep(1500);
+  const ancora = await H.page.locator('[data-cpm="intervista231"]').count(); ris(c, 'intervista ancora aperta dopo la ricarica: ' + ancora);
+  if (dopo && pre && (dopo.morale !== pre.mo || (dopo.diary || []).length !== pre.di)) dif(c, `effetti applicati a intervista non finita (morale ${pre.mo}→${dopo.morale}, diario ${pre.di}→${(dopo.diary || []).length})`);
+  if (!(await apre())) { ris(c, 'seconda apertura non riuscita'); await H.chiudi(); return; }
+  const m0 = stato(await H.snap());
+  for (let k = 0; k < 6; k++) { const ok = await H.page.evaluate(() => { const r = document.querySelector('[data-cpm="intervista231"]'); if (!r) return 'chiusa'; const bs = [...r.querySelectorAll('button')].filter(b => b.offsetParent !== null && !b.disabled); const x = bs.find(b => !/Chiudi|Salta/i.test(b.textContent || '')) || bs[0]; if (!x) return 'nessun-tasto'; x.click(); return 'click'; }); if (ok === 'chiusa') break; await sleep(900); }
+  await sleep(1200); const m1 = await H.snap(); ris(c, `risposte date: morale ${m0.mo}→${m1.morale} popolarita' ${m0.po}→${m1.popularity} diario ${m0.di}→${(m1.diary || []).length}`);
+  doppi(m1).forEach(m => dif(c, 'dopo le risposte: ' + m));
+  const p2 = await ricaricaDopo(H, c, 'dopo risposte e ricarica', stato(m1)); await sleep(1000);
+  if (p2 && (p2.morale !== m1.morale || (p2.popularity | 0) !== (m1.popularity | 0) || (p2.diary || []).length !== (m1.diary || []).length)) dif(c, `risposte perse o doppie dopo la ricarica (morale ${m1.morale}→${p2.morale}, pop ${m1.popularity}→${p2.popularity}, diario ${(m1.diary || []).length}→${(p2.diary || []).length})`);
+  await H.chiudi();
+}
+/* ───────── rigori finali di coppa e cerimonia col trofeo: ricarica a meta' ───────── */
+async function rigori() {
+  const c = 'scena-rigori'; const T = (p) => ({ tm: p.totalMatches | 0, cup: JSON.stringify((p.cup || {})).slice(0, 160), champ: !!(p.cup && p.cup.champion), tro: JSON.stringify(p.trophies || p.titles || null).slice(0, 120), di: (p.diary || []).length, mh: (p.matchHistory || []).length, w: p.week });
+  for (const fase of ['shootout', 'ceremony']) {
+    const cc = c + '-' + fase; const pg = await apriLotteria296(browser, port, { pc: false, flag: process.env.CPM_GLB === '1' ? '__CPM_GLB,__CPM_FESTA387' : '__CPM_FESTA387' });
+    pg.on('pageerror', e => console.log('PAGEERROR', cc, String(e.message).slice(0, 200)));
+    const raggiunta = await pg.waitForFunction((f) => window.__CPM_PHASE && window.__CPM_PHASE() === f, fase, { timeout: 280000, polling: 300 }).then(() => true).catch(() => false);
+    if (!raggiunta) { ris(cc, 'NON RAGGIUNTA la fase ' + fase); await pg.close(); continue; }
+    await sleep(fase === 'ceremony' ? 4000 : 2500);
+    const pre = await pg.evaluate(() => { try { return window.__CPM_CAREER.snapshot(); } catch (e) { return null; } }); ris(cc, 'ricarico a meta\' ' + fase + ': ' + JSON.stringify(pre ? T(pre) : null));
+    await pg.reload({ waitUntil: 'load', timeout: 90000 }).catch(e => dif(cc, 'reload ' + e.message.slice(0, 60)));
+    await pg.waitForFunction(() => document.getElementById('root')?.children.length > 0, null, { timeout: 60000 }).catch(() => dif(cc, 'la pagina non rimonta'));
+    await sleep(1500);
+    try { await pg.getByText('CONTINUA', { exact: false }).first().click({ timeout: 6000 }); await pg.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); } catch (e) { dif(cc, 'CONTINUA non raggiungibile'); await pg.close(); continue; }
+    await sleep(5000);
+    const post = await pg.evaluate(() => { try { return { p: window.__CPM_CAREER.snapshot(), side: localStorage.getItem('cpm-pending-mr') ? 'presente' : 'consumato', ph: window.__CPM_PHASE && window.__CPM_PHASE() }; } catch (e) { return null; } });
+    if (!post || !post.p) { dif(cc, 'stato non leggibile dopo la ricarica'); await pg.close(); continue; }
+    ris(cc, `dopo la ricarica (fase ${post.ph}, sidecar ${post.side}): ${JSON.stringify(T(post.p))}`);
+    doppi(post.p).forEach(m => dif(cc, m));
+    if (pre && (post.p.totalMatches | 0) < (pre.totalMatches | 0)) dif(cc, 'partite perse dal salvataggio');
+    if ((post.p.totalMatches | 0) > 2) dif(cc, 'partita contata ' + post.p.totalMatches + ' volte');
+    const tx = await pg.evaluate(() => document.body.innerText).catch(() => ''); if (BAD.test(tx)) dif(cc, 'testo rotto «' + (tx.match(BAD) || [''])[0] + '»');
+    await pg.close();
+  }
+}
+
+const CASI = { 'scena-intervista2': intervista, 'scena-rigori': rigori, 'infortunio-lungo': infortunio, esonero, 'cambio-gennaio': gennaio, 'scena-festa': sceneFesta, 'scena-cerimonia': sceneCerimonia, 'scena-intervista': sceneIntervista, 'scena-spogliatoio': sceneSpogliatoio, prestito, '438': ultimo438, cento, sfondo, ricarica, doppio, vecchio };
 for (const k of (CASO === 'tutti' ? Object.keys(CASI) : CASO.split(','))) { if (!CASI[k]) continue; console.log('== CASO', k); try { await CASI[k](); } catch (e) { dif(k, 'sonda caduta: ' + String(e.message).slice(0, 160)); } }
 console.log('DIFETTI-TOTALI', totale);
 await browser.close(); srv.close(); process.exit(0);
