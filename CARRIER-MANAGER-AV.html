@@ -9238,6 +9238,14 @@ function deltaPartita853(n,m,pop){
   if(pct>0)pct*=_sat853(n,pop);
   return Math.round(n*pct+(m.goals|0)*40);}
 function _clubId853(p){const c=p&&p.club;return c?String(c.id||c.n||c.name||""):"";}
+/* [giro 1484 · PO-1714] la popolarita' cambia piu' volte nella stessa settimana (galà, premi, fine stagione): una voce sola
+   «Se ne parla…» per settimana, coi seguaci sommati. Prima: tre righe uguali in fila nel riquadro Seguaci del Profilo, che
+   spingevano fuori le partite. Rosso __CPM_NO_G1484 = una riga per cambio, come prima. */
+function unisci1484(a){if(typeof window!=='undefined'&&window.__CPM_NO_G1484)return a;const out=[];
+  for(const u of a){const v=out[out.length-1];
+    if(v&&u&&v.sn===u.sn&&v.wk===u.wk&&v.t===u.t&&/^(Se ne parla|Periodo opaco)/.test(u.t||"")&&Math.sign(v.d)===Math.sign(u.d)){out[out.length-1]={...v,d:(v.d||0)+(u.d||0)};continue;}
+    out.push(u);}
+  return out;}
 function allinea853(p){try{
   if(!_g853()||!p)return p;
   const s=p.social||{},sn=p.season||1,mh=p.matchHistory||[],pop=clamp(+p.popularity||20,0,100),cid=_clubId853(p),cP=+(p.club&&p.club.p)||0;
@@ -9254,7 +9262,7 @@ function allinea853(p){try{
   const up=istantanea1059(p,cid,s.up);
   n=Math.max(100,Math.round(n));
   if(p.social&&s.n===n&&s.sn===sn&&(s.visti|0)===mh.length&&s.pop===pop&&s.club===cid&&s.pend===pend&&(!_g1059()||JSON.stringify(s.up)===JSON.stringify(up)))return p;
-  return{...p,social:{...s,n,sn,visti:mh.length,pop,club:cid,clubP:cP,pend,...(_g1059()?{up}:{}),ult:[...ult.reverse(),...(s.ult||[])].slice(0,5),post:addio?[addio.post,...(s.post||[])].slice(0,5):(s.post||[])},
+  return{...p,social:{...s,n,sn,visti:mh.length,pop,club:cid,clubP:cP,pend,...(_g1059()?{up}:{}),ult:unisci1484([...ult.reverse(),...(s.ult||[])]).slice(0,5),post:addio?[addio.post,...(s.post||[])].slice(0,5):(s.post||[])},
     ...(addio?{log:[`📣 Saluto ai tifosi di ${addio.club}: +${fmtSeguaci853(addio.d)} seguaci.`,...(p.log||[])].slice(0,60)}:{})};
 }catch(e){return p;}}
 /* [giro 1059 · PO-1252 «Post di arrivederci ai tifosi quando lascio una squadra»] il saluto riusa il feed del giro 853: nessun sistema
