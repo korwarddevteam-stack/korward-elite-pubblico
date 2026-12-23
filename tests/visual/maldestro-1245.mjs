@@ -431,7 +431,9 @@ async function estero() {
   let accettato = false;
   for (let i = 0; i < 40 && !accettato; i++) {
     await H.page.evaluate((cid) => { try { return window.__CPM_CAREER.forceOffer(cid); } catch (e) { return 'error:' + e.message; } }, cid); await sleep(500);
-    const b = H.page.getByRole('button', { name: /accetta/i }).first(); if (await b.count()) { await b.click({ timeout: 5000 }).catch(() => {}); await sleep(1500); accettato = true; }
+    const ok = await H.page.evaluate(() => { try { return window.__CPM_CAREER.acceptOffer(); } catch (e) { return 'error:' + e.message; } }); await sleep(1500);
+    const sx = await H.snap(); if (sx && sx.club && sx.club.id === cid) { accettato = true; if (i > 0) ris(c, 'accettata al tentativo ' + i); }
+    else if (i === 0) ris(c, 'acceptOffer -> ' + ok + ' · club ' + (sx && sx.club && sx.club.id));
   }
   if (!accettato) { ris(c, 'NON PROVATO: l\'offerta non e\' arrivata'); await H.chiudi(); return; }
   for (let k = 0; k < 40; k++) { const sc = await H.screen(); if (sc === 'career' || sc === 'dashboard') break; const b = H.page.getByRole('button', { name: /inizia|avanti|continua|ok|vai|firma|conferma/i }).first(); if (await b.count()) await b.click({ timeout: 3000 }).catch(() => {}); await sleep(600); }
