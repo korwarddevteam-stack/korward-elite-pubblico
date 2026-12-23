@@ -121,6 +121,10 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1800 | 23/12 | giro 1573: «Segnala un problema» e «Problemi e idee», testo visibile prima di mandarlo; privacy e scheda Play su korward-elite.pages.dev (scelta del coordinatore) | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1573.md |
 | PO-1779 | 23/12 | giro 1552: modelli 3D dalla copia gzip: primo avvio su rete lenta da 45 a 25 s (Cloudflare deve portare i .glb.gz) | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1552.md |
 | PO-1807 | 23/12 | giro 1580: braccia dell'abbraccio nello scambio di maglia come cerniere umane (richiesta di Antonio 23/12 18:57) | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1580.md |
+| PO-1817 | 23/12 | giro 1590: il disappunto dell'eroe senza la mazza da golf (mani alla testa 0,6 s) | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1590.md |
+| PO-1789 | 23/12 | giro 1562: lotteria dei rigori a oltranza coi nomi veri, calcia chi e' andato meno | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1562.md |
+| PO-1801 | 23/12 | giro 1574: i suggerimenti del primo giorno si chiudono col tasto Indietro | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1574.md |
+| PO-1828 | 23/12 | giro 1601: Primavera e primo anno da pro raccontati coi fatti veri | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1601.md |
 
 ## Idee da riprendere (1)
 
