@@ -11376,9 +11376,18 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                la scelta (gi23 13,6 · gi27 14,7). Ora, se la scena ha un'azione di passaggio o di assist e il motore non ha nominato nessuno, il
                ricevente si sceglie QUI all'apertura (il compagno di movimento piu' vicino al punto di ricezione, mai il battitore) e prende lo
                stesso punto e lo stesso canale del nominato: allo snap d'apertura e' gia' li', in lettura resta li', e il ramo `pass` serve lui. */
+            /* [giro 1284 PO-1511] UNA SCENA FORZATA SCEGLIE IL RICEVENTE DAL POSTO DEL CALCIO D'INIZIO. Misurato (passaggio-795 braccio F, rosso
+               del treno grande «gi38 riceve #8, poi #9»): nelle scene forzate (banco, «Rivedi») i compagni li muove il ciclo di lettura a orologio
+               da polso (B3, 650 ms) e la scena dopo eredita dove sono rimasti: con 0 s d'attesa prima di gi27 riceve sempre #9, con 4 s sempre #8,
+               con 0,6 s (il guardiano) a caso. Il giro 1149 aveva fermato la scena DOPO la scelta, che avviene allo scatto d'apertura. Senza motore
+               non c'e' un «dove stanno» ripetibile: si sceglie dal posto del calcio d'inizio (seme della partita, kx/ky da src/15) e lo scatto
+               d'apertura mette comunque il ricevente sul punto. Nella partita vera (chiave senza forzature) resta la posizione del motore.
+               Rosso __CPM_NO_G1284. */
+            const _f1284=(+P.hlSitKey>=10000)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1284);
             if(ci<0&&P.hlPass424&&!(typeof window!=='undefined'&&window.__CPM_NO_G424)){const _ss=P.stagedSpot&&P.stagedSpot.current;let _bd=1e9;
               for(let j=0;j<ap.length;j++){const q=ap[j];if(j===21||!q||q.team!=='home'||q.gk||q._taker402||(_ss&&_ss.taker===j)||!isFinite(+q.x)||!isFinite(+q.y))continue;
-                const d=Math.hypot(+q.x-S.x,(+q.y-S.y)*0.6);if(d<_bd){_bd=d;S.i=j;}}
+                const _k84=_f1284&&isFinite(+q.kx)&&isFinite(+q.ky),qx=_k84?+q.kx:+q.x,qy=_k84?+q.ky:+q.y;
+                const d=Math.hypot(qx-S.x,(qy-S.y)*0.6);if(d<_bd){_bd=d;S.i=j;}}
               if(S.i>=0)S.g424=1;}}
           /* [giro 424] il punto SEGUE L'EROE durante la lettura: misurato nel gioco vero (s12 28' e 69'), il ricevente stava esattamente sul suo
              punto ma l'eroe a fine lettura era a 16-22 u da dove la scena l'aveva aperto (P.playerX/Y), e il compagno restava fuori dal quadro.

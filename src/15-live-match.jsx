@@ -2620,6 +2620,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
        basta — e il motore del possesso non puo' scegliere un ricevente «da regista» o «da ala».
        Il ruolo nasce dallo SLOT di formazione (la disposizione qui sopra e' gia' per reparti):
        0/10 GK · 1-4/11-14 DF · 5-7/15-17 MF · 8-9/18-20 AT. E' l'anagrafe del Match Engine. */
+    _mp.forEach(e=>{e.kx=e.x;e.ky=e.y;});/* [giro 1284 PO-1511] il posto del calcio d'inizio resta scritto (kx/ky viaggiano con `{...pl,x,y}`): una scena forzata sceglie il ricevente da li', vedi src/12 */
     _mp.forEach((e,i)=>{const _k=(i===0||i===10)?"GK":((i>=1&&i<=4)||(i>=11&&i<=14))?"DF":((i>=5&&i<=7)||(i>=15&&i<=17))?"MF":"AT";e.rl=_k;});
     if(!_leg112)_mp.forEach((e,i)=>{e.rl=i<10?repartoSlot112(modCasa112Ref.current,i):repartoSlot112(modOsp112Ref.current,i-10);});/* [giro 112b] il reparto segue il modulo */
     return _mp;
