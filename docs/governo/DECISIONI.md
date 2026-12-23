@@ -2681,3 +2681,4 @@ Antonio 21/12 07:50 UTC: «Non ricordo le idee, proponi una ad una»; le rispost
 - Antonio 23/12 17:30 (scheda, vice-mister, giro 1518 / PO-1740): «I tuoi voti recenti» → il giudizio del vice-mister segue i tuoi voti recenti.
 - Antonio 23/12 17:31 (scheda, rinnovi, giro 1518 / PO-1740): «Almeno il 60% della stima» → l'offerta di rinnovo parte da almeno il 60% della stima del procuratore.
 - Antonio 23/12 17:31 (scheda, sponsor, giro 1518 / PO-1740): «Anche dal prestigio del club» → lo sponsor cresce anche col prestigio del club (cinque scelte sulle schede del coordinatore; parole esatte nei messaggi citati dal thread grbl3n).
+- Antonio 23/12 17:30 (ora di Roma, scheda «A fine stagione, quando deve attivarsi il tasto 'Inizia stagione'?», giro 1548 / PO-1775): «Avvisi in un riquadro solo» → gli avvisi di fine stagione stanno tutti in un riquadro sopra il tasto e «Inizia Stagione» si attiva 4 s dopo (scelta riferita dal thread schermate tramite il coordinatore).
