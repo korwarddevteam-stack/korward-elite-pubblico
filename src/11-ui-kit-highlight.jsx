@@ -1507,7 +1507,10 @@ function buildFolla129(scene,planes,o){
     g1670:G16?1:0,vestiti:(()=>{const c=[0,0,0,0,0,0,0,0];if(G16)for(let k=0;k<n;k++)if(iA[k*4]<29.5)c[Math.max(0,Math.min(7,Math.round(((iB[k*4+3]%0.5)-0.02)/0.05)))]++;return c;})(),
     forma:im.userData.forma499,triIst:cur.tri,tri:cur.triTot||n*cur.tri,atlas:cur.tex.length?AT.cv.width+"x"+AT.cv.height:null,spicchi:cur.sp||1,gpuMB:+(((cur.tex.length?AT.cv.width*AT.cv.height*4*1.333*2:0)+n*(64+48+36)+(cur.nv?cur.nv*32*(cur.sp||1)*2:0))/1048576).toFixed(1),buildMs:+(((typeof performance!=='undefined'?performance.now():0)-_t0)).toFixed(1)};
   try{if(typeof window!=='undefined')window.__CPM_FOLLA129=info;}catch(_e){}
-  info.sciarpate1731=sciarpate.length;const res={mesh:im,U,info,sciarpate,mat:cur.im.material||cur.mat};/* mat: il materiale da tingere (la serata lo scurisce, K_FOLLA225) */
+  info.sciarpate1731=sciarpate.length;
+  /* [giro 1732] i posti occupati delle curve [x,y,z,yaw]: li usano i cartoncini della coreografia */
+  const posti={};if(_g1732()&&o.sciarpate)for(const k of ['curvaSud','curvaNord']){const A=L.filter(e=>e.ob.key===k&&!e.st.vip);const F=new Float32Array(A.length*4);A.forEach((e,i)=>F.set([e.x,e.y,e.z,e.yaw],i*4));posti[k]=F;}
+  const res={mesh:im,U,info,sciarpate,posti,mat:cur.im.material||cur.mat};/* mat: il materiale da tingere (la serata lo scurisce, K_FOLLA225) */
   /* [giro 499] DECLASSAMENTO: i corpi 3D lasciano il posto alle sagome sugli STESSI posti, con le STESSE uniform (chi tiene U non se ne
      accorge) e lo stesso fattore di colore; la mesh 3D si smonta subito (geometria e materiale). Una volta sola. */
   res.aSagome=()=>{if(res.mesh.userData.forma499!=="3d")return false;const old=res.mesh;const nu=mkSagome();
@@ -1529,6 +1532,7 @@ function buildFolla129(scene,planes,o){
    lista: {x,y,z,yaw,w,h,asta,cella:[u,v,du,dv],amp,vel,fase,casa,tono}. Le stoffe si dividono per `gruppo` (una mesh ciascuno, con
    sfera e scatola VERE, cosi' three scarta le curve fuori quadro e i controlli del tunnel misurano il posto giusto). */
 const _g1730=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1730);
+const _g1732=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1732);
 const _g1731=()=>_g1730()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1731);
 function atlante1730(casa,ospiti){
   const c=document.createElement("canvas");c.width=1024;c.height=512;const x=c.getContext("2d"),CW=204,CH=128,celle={casa:[],ospiti:[],sciarpeCasa:[],sciarpeOspiti:[]};
@@ -1597,7 +1601,7 @@ function stoffe1730(parent,tex,lista,geoFn,nome){
     " float cr=cos(roll),sr=sin(roll),cp=cos(pit),sp=sin(pit);",
     " loc=vec3(loc.x*cr+loc.y*sr,-loc.x*sr+loc.y*cr,loc.z);",
     " loc=vec3(loc.x,loc.y*cp-loc.z*sp,loc.y*sp+loc.z*cp);",
-    " loc.y+=ola*0.5+ex*0.35*abs(sin(T*6.0+ph));",
+    " float sg=casa>0.5?uSu.x:uSu.y;loc.y+=ola*0.5+ex*0.35*abs(sin(T*6.0+ph))-(1.0-sg)*(iS.z+0.6);loc*=step(0.02,sg);",/* [giro 1732] durante la coreografia le bandiere si abbassano */
     " transformed=loc;",
     "}else{",/* la sciarpa: u lungo la stoffa; pugni a 0.16 e 0.84 */
     " float u=q.x,vy=q.y,m=0.16,a=clamp((u-m)/(1.0-2.0*m),0.0,1.0);float fuori=max(m-u,u-1.0+m)/m;fuori=max(fuori,0.0);",
@@ -1611,7 +1615,7 @@ function stoffe1730(parent,tex,lista,geoFn,nome){
     " vec3 loc=vec3(X*cos(roll)-Y*sin(roll)+0.16*osc*iS.w,X*sin(roll)+Y*cos(roll),z);",
     " loc.y+=iS.z+(su-1.0)*0.9-0.75*giu+ola*0.35+ex*0.32*abs(sin(T*4.0+ph));",
     " vOmb=clamp(0.95+0.16*cos(u*13.0-T*3.0+ph)-0.12*(1.0-vy)-0.18*fuori,0.55,1.15)*iQ.w;",
-    " transformed=loc;",
+    " transformed=loc*step(0.02,su);",
     "}",
     "float cy=cos(iP.w),sy=sin(iP.w);transformed=vec3(transformed.x*cy+transformed.z*sy,transformed.y,-transformed.x*sy+transformed.z*cy)+iP.xyz;"].join("\n"));
     sh.fragmentShader="varying float vOmb;varying float vAsta;varying vec4 vR;\n"+sh.fragmentShader.replace("#include <map_fragment>",
@@ -1628,6 +1632,36 @@ function stoffe1730(parent,tex,lista,geoFn,nome){
     g.boundingBox=bb;g.boundingSphere=bb.getBoundingSphere(new THREE.Sphere());
     const m=new THREE.Mesh(g,mat);m.name=nome+"-"+k;m.raycast=()=>{};/* la geometria base sta all'origine: un raggio non la deve trovare a centrocampo */m._home=!!L[0].casa;parent.add(m);mesh.push(m);}
   return{U,mesh,mat,n:lista.length,tri:g0.I.length/3};
+}
+/* [giro 1732 · PO-1959 — rosso __CPM_NO_G1732] I CARTONCINI LI ALZANO I TIFOSI. La coreografia era una superficie semitrasparente stesa sopra la
+   curva: un adesivo. Ora ogni posto occupato della curva ha il suo cartoncino (un quadrato, InstancedMesh: un disegno per curva) che prende il
+   colore del disegno nel SUO punto: si alzano dal centro verso i lati, ognuno col suo ritardo, tremano appena, e si riabbassano. I posti vuoti e
+   le scale restano vuoti, come nella realta'. modo: 'piatta' (una tinta per cartoncino) · 'netta' (scritte e stemmi: il cartoncino porta il suo
+   pezzo di disegno, cosi' si legge) · 'gira' (due facce: meta' sinistra e destra della tela; tx.offset.x = tempo in giri) · 'scorre'
+   (tx.offset.x sposta il disegno). L'apertura la detta material.opacity, che la regia dell'ingresso scrive gia' (0..0,94). */
+function tessere1732(posti,tx,modo,uvDi,cella){
+  const Q=[];for(let i=0;i<posti.length;i+=4){const uv=uvDi(posti[i],posti[i+1],posti[i+2]);if(uv)Q.push([i,uv[0],uv[1]]);}
+  if(Q.length<120)return null;
+  const g=new THREE.PlaneGeometry(0.62,0.96);g.translate(0,0.48,0);const n=Q.length,iT=new Float32Array(n*4);
+  const mat=new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide,opacity:0});
+  const m=new THREE.InstancedMesh(g,mat,n),M=new THREE.Matrix4(),q=new THREE.Quaternion(),E=new THREE.Euler(),P=new THREE.Vector3(),S=new THREE.Vector3(1,1,1);
+  Q.forEach((c,k)=>{const i=c[0],yw=posti[i+3],h=(Math.imul(k+1,2654435761)>>>0)/4294967296;E.set(0,yw,0);q.setFromEuler(E);P.set(posti[i]+Math.sin(yw)*0.26,posti[i+1]+1.08,posti[i+2]+Math.cos(yw)*0.26);M.compose(P,q,S);m.setMatrixAt(k,M);iT.set([c[1],c[2],h,Math.abs(c[1]-0.5)*2],k*4);});
+  g.setAttribute("iT",new THREE.InstancedBufferAttribute(iT,4));
+  const gira=modo==='gira'?1:0,netta=modo==='netta'?1:0,uA={get value(){return Math.min(1,mat.opacity/0.94);}},uT={get value(){return (typeof performance!=='undefined'?performance.now():0)*0.001;}};
+  mat.onBeforeCompile=sh=>{sh.uniforms.uA=uA;sh.uniforms.uTm=uT;sh.uniforms.uOf={value:tx.offset};
+    sh.vertexShader="attribute vec4 iT;uniform float uA;uniform float uTm;uniform vec2 uOf;varying vec2 vC;varying float vO;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
+      "float ap=clamp(uA*1.7-0.45*iT.w-0.25*iT.z,0.0,1.0);ap=ap*ap*(3.0-2.0*ap);",
+      "vec3 p=vec3(position);float a=mix(1.75,-0.10+0.22*(iT.z-0.5)+0.05*sin(uTm*2.3+iT.z*40.0),ap);",
+      "float lato=0.0,gy=0.10*(fract(iT.z*7.3)-0.5);",
+      gira?"float kk=floor(uOf.x),f=(uOf.x-kk)*1.15,st=1.0-smoothstep(f-0.07,f+0.001,iT.x+0.04*(iT.z-0.5));if(mod(kk,2.0)>0.5)st=1.0-st;gy+=st*3.14159;lato=step(0.5,st);":"",
+      "p.x=p.x*cos(gy);p.z+=position.x*sin(gy);",
+      "p=vec3(p.x,p.y*cos(a),p.z+p.y*sin(a));p*=step(0.01,ap);p.y-=(1.0-ap)*0.35;",
+      gira?"vC=vec2(iT.x*0.5+lato*0.5,iT.y);":netta?("vC=iT.xy+vec2(uv.x-0.5,uv.y-0.5)*vec2("+cella[0].toFixed(5)+","+cella[1].toFixed(5)+");"):"vC=iT.xy+vec2(uOf.x,0.0);",
+      "vO=(0.86+0.16*fract(iT.z*13.7))*(0.90+0.10*uv.y);",
+      "vec3 transformed=p;"].join("\n"));
+    sh.fragmentShader="varying vec2 vC;varying float vO;\n"+sh.fragmentShader.replace("#include <map_fragment>","vec4 tc=mapTexelToLinear(texture2D(map,vC));diffuseColor=vec4(tc.rgb*vO,1.0);");};
+  mat.customProgramCacheKey=()=>"tessere1732"+modo+(netta?cella.join():"");
+  m.frustumCulled=false;m.raycast=()=>{};m.userData.n1732=n;return m;
 }
 /* [giro 1671 PO-1898] IL PRATO SI LEGGEVA COME UN PANNO VERDE. Misurato a 412 px: rosso del pixel a zero (verde fluorescente), due sole fasce in
    quadro, chiazze scure ovali ripetute, con la neve tinta unita senza grana. La regola del prato sta qui e la leggono sia il 3D (src/12) sia il

@@ -5725,7 +5725,7 @@ function ThreeMatchView(props){
           for(let gy=0;gy<=H;gy+=cs){x.beginPath();x.moveTo(0,gy+0.5);x.lineTo(W,gy+0.5);x.stroke();}
           const tx=new THREE.CanvasTexture(cv);if(THREE.sRGBEncoding!=null)tx.encoding=THREE.sRGBEncoding;return tx;};
         const _txt=(x,t,cx,cy,mw,fs,col)=>{const L=String(t||"").toUpperCase();if(!L)return;try{if(_CPM_TEST&&typeof window!=="undefined")(window.__CPM_SCRITTE458=window.__CPM_SCRITTE458||[]).push(L);}catch(_e458){}x.font="900 "+fs+"px Arial, sans-serif";const w=x.measureText(L).width;if(w>mw){fs=Math.max(18,Math.floor(fs*mw/w));x.font="900 "+fs+"px Arial, sans-serif";}
-          x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";x.lineWidth=Math.max(4,fs*0.09);x.strokeStyle="rgba(0,0,0,0.45)";x.strokeText(L,cx,cy);x.fillStyle=col;x.fillText(L,cx,cy);};
+          x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";x.lineWidth=Math.max(4,fs*0.09);x.strokeStyle="rgba(0,0,0,0.45)";if(!_soloCol)x.strokeText(L,cx,cy);x.fillStyle=col;x.fillText(L,cx,cy);};let _soloCol=false;/* [giro 1732] coi cartoncini veri niente bordo sfumato: un cartoncino ha un colore solo */
         /* i disegni: x = contesto, ox = origine orizzontale (la «gira» ne affianca due), a/b = i due colori */
         const D={
           croce:(x,ox,a,b)=>{const NB=8;for(let i=0;i<NB;i++){x.fillStyle=(i%2)?b:a;x.fillRect(ox+i*256/NB,0,256/NB+1,128);}x.fillStyle=b;x.fillRect(ox,50,256,28);x.fillStyle=a;x.fillRect(ox,58,256,12);},
@@ -5748,6 +5748,18 @@ function ThreeMatchView(props){
           const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);return g;};
         const _mesh=(g,tx)=>{const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
           m.visible=false;m.frustumCulled=false;m.renderOrder=6;m.userData.coreo206=home?'casa':'ospiti';m.userData.coreo244=id;_rootG.add(m);G.coreo.push(m);return m;};
+        /* [giro 1732 PO-1959] i cartoncini sui posti veri: stesso disegno, stessa zona della curva (t e z di _sup), un quadrato per tifoso */
+        const _tess=(tx,modo)=>{if(!_g1732())return null;try{const F=(sr.current.crowdMats||{}).folla129,Q=F&&F.posti&&F.posti[home?'curvaSud':'curvaNord'];if(!Q||!Q.length)return null;
+          const NS=160,sx=new Float32Array(NS+1),sy=new Float32Array(NS+1);for(let i=0;i<=NS;i++){sx[i]=_cxAt(i/NS,home);sy[i]=_cyAt(i/NS,home);}
+          const memo=new Map(),tDi=(x,y)=>{const k=Math.round(x*10)+"|"+Math.round(y*10);let t=memo.get(k);if(t==null){let b=1e9;for(let i=0;i<=NS;i++){const d=(sx[i]-x)*(sx[i]-x)+(sy[i]-y)*(sy[i]-y);if(d<b){b=d;t=i/NS;}}memo.set(k,t);}return t;};
+          /* il disegno si misura in ALTEZZA (quello che si vede dal campo), non lungo la pendenza; le scritte stanno tutte in un anello solo: la balconata le spezzerebbe */
+          const due=_cg185&&_cg185.tiers>1,A0=(modo==='netta'&&due)?0.03:T0,A1=(modo==='netta'&&due)?0.548:T1,yA=_cyAt(A0,home),yB=_cyAt(A1,home);
+          const m=tessere1732(Q,tx,modo,(x,y,z)=>{const t=tDi(x,y),v=(t<A0||t>A1)?-1:(y+0.4-yA)/(yB-yA+0.8),u=(z+ZW)/(2*ZW);return(v<0||v>1||u<0||u>1)?null:[fl?1-u:u,v];},[(home?1:-1)*0.62/(2*ZW)*(fl?-1:1),0.92/(yB-yA+0.8)]);
+          if(!m)return null;tx.needsUpdate=true;m.visible=false;m.renderOrder=5;m.userData.coreo206=home?'casa':'ospiti';m.userData.coreo244=id;_rootG.add(m);G.coreo.push(m);G.t1732=(G.t1732|0)+m.count;(G.lati1732=G.lati1732||{})[home?'x':'y']=1;return m;}catch(e){try{if(typeof window!=='undefined')window.__CPM_T1732ERR=String(e&&e.message||e);}catch(_e){}return null;}};
+        if(id==="gira"){const cv=_tela(512,128),x=cv.getContext('2d');D.pali(x,0,c1,c2);D.fasce(x,256,c2,c1);const tx=_fin(cv);if(_tess(tx,'gira')){G.an244.push((t)=>{tx.offset.x=t/2.4;});return;}}
+        else if(id==="scorre"){const cv=_tela(256,128);D.frecce(cv.getContext('2d'),0,c1,c2);const tx=_fin(cv);tx.wrapS=THREE.RepeatWrapping;if(_tess(tx,'scorre')){G.an244.push((t)=>{tx.offset.x=(t*0.07)%1;});return;}}
+        else if(id!=="srotola"&&id!=="bandieroni"){const testo=id==='sigla'||id==='scritta'||id==='stemma',cv=testo?_tela(512,256):_tela(256,128),x=cv.getContext('2d');if(testo)x.scale(2,2);_soloCol=true;(D[id]||D.croce)(x,0,c1,c2);_soloCol=false;x.setTransform(1,0,0,1,0,0);
+          const tx=new THREE.CanvasTexture(cv);if(THREE.sRGBEncoding!=null)tx.encoding=THREE.sRGBEncoding;if(_tess(tx,testo?'netta':'piatta'))return;}
         if(id==="gira"){/* CARTONCINI CHE GIRANO: due disegni affiancati nella stessa tela; ogni colonna di cartoncini mostra l'uno o l'altro e un fronte
             li volta da un capo all'altro della curva, avanti e indietro. Si riscrivono solo le uv delle colonne che cambiano. */
           const cv=_tela(512,128),x=cv.getContext('2d');D.pali(x,0,c1,c2);D.fasce(x,256,c2,c1);const tx=_fin(cv);
@@ -5795,7 +5807,7 @@ function ThreeMatchView(props){
         if(_tifoHome)_mk244(true,_sc.id,_tg,_css(_tHCol),_css(_hc2),String(props.stadiumHomeAbbr||(homeClub&&homeClub.a)||"").slice(0,4),_corto(_stadHN));
         if(_co252>=2&&_tifoAway)_mk244(false,_sc.osp,_tg,_css(_tACol),_css(_ac2),String(props.stadiumAwayAbbr||"").slice(0,4),_corto(_stadAN));
         G.id244=_sc.id;
-        try{if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_COREO244={id:_tifoHome?_sc.id:null,anim:!!(_tifoHome&&(COREO244.find(c=>c.id===_sc.id)||{}).anim),taglia:_tg,ospiti:(_co252>=2&&_tifoAway)?_sc.osp:null,mem:!!_sc.mem,riaperta:!!_sc.riaperta,pezzi:G.coreo.length};}catch(_e){}
+        try{if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_COREO244={id:_tifoHome?_sc.id:null,anim:!!(_tifoHome&&(COREO244.find(c=>c.id===_sc.id)||{}).anim),taglia:_tg,ospiti:(_co252>=2&&_tifoAway)?_sc.osp:null,mem:!!_sc.mem,riaperta:!!_sc.riaperta,pezzi:G.coreo.length,cartoncini:G.t1732|0};}catch(_e){}
       }
       if(_cfg.fumo){if(_tifoHome)_mkFumo(true,_tHCol,_hc2);if(_cfg.coreo>=2&&_tifoAway)_mkFumo(false,_tACol,_ac2);}
       if(_cfg.coriandoli){const n=isDesktop?180:80;const p=new Float32Array(n*3),c=new Float32Array(n*3);const cols=[new THREE.Color(_css(_tHCol)),new THREE.Color(_css(_hc2)),new THREE.Color(0xffffff)];
@@ -5854,12 +5866,13 @@ function ThreeMatchView(props){
       return {n,cnt};}catch(e){return {errore:String(e&&e.message||e)};}};}
     /* un passo per fotogramma dell'ingresso: t = tempo di coreografia, WD = fine della camminata (prima dell'inno), TOT = fine dell'ingresso */
     const _tick206=(t,WD,TOT,dt,vivo)=>{const G=_G206;if(!G)return;
-      if(!vivo){if(G.on){G.on=false;for(const m of G.coreo)m.visible=false;for(const s of G.fumo)s.visible=false;if(G.cori)G.cori.visible=false;G.nF=0;}try{if(typeof window!=='undefined'&&window.__CPM_INNO206ON)window.__CPM_INNO206ON=false;}catch(_e){}return;}
+      if(!vivo){if(G.on){G.on=false;for(const m of G.coreo)m.visible=false;for(const s of G.fumo)s.visible=false;if(G.cori)G.cori.visible=false;G.nF=0;if(G.lati1732&&_b1730){_b1730.S.U.uSu.value.set(1,1);if(_s1731)_s1731.S.U.uSu.value.set(1,1);}}try{if(typeof window!=='undefined'&&window.__CPM_INNO206ON)window.__CPM_INNO206ON=false;}catch(_e){}return;}
       G.on=true;
       const _in=clamp((t-0.6)/1.6,0,1),_out=clamp((TOT-t)/1.5,0,1),_a=Math.min(_in,_out);
       const _t0c=(G.cfg.regia==="bandiere")?G.cfg.orb:0.6,_ac=Math.min(clamp((t-_t0c)/1.6,0,1),_out);/* Nazionale: prima le bandiere della curva, i cartoncini si alzano dopo */
       for(const m of G.coreo){m.visible=_ac>0.01;m.material.opacity=0.94*_ac;}
       if(G.an244&&G.an244.length&&_ac>0.01){const _ta=Math.max(0,t-_t0c);for(const f of G.an244)f(_ta);}/* [giro 244] le coreografie che si muovono: solo durante l'ingresso, a coreografia accesa */
+      if(G.lati1732&&_b1730){const su=_b1730.S.U.uSu.value;if(G.lati1732.x)su.x=1-_ac;if(G.lati1732.y)su.y=1-_ac;if(_s1731)_s1731.S.U.uSu.value.copy(su);}/* [giro 1732] col cartoncino in mano sciarpe e bandiere stanno giu' */
       let nf=0;for(const s of G.fumo){const u=s.userData;s.visible=t>1.0&&_a>0.01;if(!s.visible)continue;nf++;const life=((t*u.v*0.16)+u.ph)%1;
         s.position.set(u.x0+(u.home?-1:1)*life*3,u.y0+life*11,u.z0+Math.sin(u.ph+t*0.5)*1.5);const sc=5+life*9;s.scale.set(sc,sc,1);s.material.opacity=0.6*Math.sin(life*Math.PI)*_a;}
       G.nF=nf;
