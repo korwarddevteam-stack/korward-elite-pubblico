@@ -9749,6 +9749,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           /* [giro 367, SOLO COLLAUDO ?cpmtest=1] provocazione del guardiano tiri-367: il bersaglio di lato della variante viene messo dove la sonda chiede
              (es. ±11, cioe' dentro cio' che giro e secondo palo producono da soli: 6-13). Il gioco lo sorteggia: per giudicare i due bracci serve lo stesso tiro. */
           if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_PZ367!=null&&ballArcActive&&P.hlSuccess===false&&!P.hlDef&&(t==="shot"||t==="header")&&P.hlOutcomeKind==="wide")ballArcTgtZ=+window.__CPM_PZ367;
+          /* [giro 1621, SOLO COLLAUDO ?cpmtest=1] provocazione del guardiano tiro-portiere-1621: il portiere addosso al tiratore, a (dx;dz) dal pallone */
+          if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_GK1621&&ballArcActive&&awayGkMesh&&P.hlOutcomeKind==="wide"){awayGkMesh.position.x=Math.min(GOAL_LINE_X-0.4,ball.position.x+window.__CPM_GK1621.dx);awayGkMesh.position.z=ball.position.z+window.__CPM_GK1621.dz;}
           if(ballArcActive&&P.hlSuccess===false&&!P.hlDef&&(t==="shot"||t==="header")&&!_amico43&&awayGkMesh&&(P.hlOutcomeKind==="wide"||P.hlOutcomeKind==="out"||P.hlOutcomeKind==="post")&&!(typeof window!=='undefined'&&window.__CPM_NO_G223)){
             const _gx223=awayGkMesh.position.x,_gz223=awayGkMesh.position.z,_sx223=ball.position.x,_sz223=ball.position.z,_px223=ballArcTgtX,_pz223=ballArcTgtZ;
             const _post223=P.hlOutcomeKind==="post",_bar223=_post223&&((P.hlWood!=null)?(P.hlWood==="bar"):(ballArcTgtY!=null&&ballArcTgtY>=1.55));
@@ -9816,6 +9818,16 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                      «fuori vero») sta piu' vicino al palo, resta quello. MISURATO: pallonetto gi0, il «fuori vero» piu' vicino era a 7,45 m dal palo, il ripiego del 223 a 1,45. */
                   const _v367=_z223;if(_n367!=null)_z223=_n367;else _z223=_s*_m367;
                   if(_zz!=null&&Math.abs(_z223)>_tetto367+0.001&&Math.abs(_v367)<Math.abs(_z223))_z223=_v367;
+                  /* [giro 1621 PO-1848, rosso __CPM_NO_G1621 — controllo tiri-367 sulla mappa del 23/12: «pallonetto fuori a 7,45 m dal palo da 8 m»] QUANDO IL
+                     PORTIERE E' ADDOSSO AL TIRATORE NESSUN PUNTO SOTTO IL TETTO ERA «LIBERO»: `_ok367` vuole 2,6 u in pianta dal suo corpo, e col portiere a 2-4 u dal
+                     pallone quella distanza si trova solo allargandosi. MISURATO con le stesse funzioni su 24.000 tiri (pallone e portiere a caso davanti alla
+                     porta): bersaglio oltre il tetto nel 2-4 % dei tiri e nel 18 % dei tiri a giro, fino a 8,2 m dal palo. Sotto il tetto c'era sempre un punto
+                     a piu' di 1,3 u di lato dal portiere sul suo piano e quasi sempre oltre 1,6 u in pianta (22 su 24.000 sotto): il pallone gli passa accanto,
+                     non attraverso. Ora, solo in quel caso, vince il punto sotto il tetto piu' lontano dal portiere (a parita', il piu' vicino al palo). */
+                  if(Math.abs(_z223)>_tetto367+0.001&&!(typeof window!=='undefined'&&window.__CPM_NO_G1621)){let _bd=1.3,_bz=null;
+                    for(const _sg of[_s,-_s])for(let _mm=4.36;_mm<=_tetto367+0.001;_mm+=0.25){const _zq=_sg*_mm,_zc=_zAt223(_zq);if(_zc!=null&&Math.abs(_zc-_gz223)<=1.3)continue;
+                      const _d=_minD223(_sx223,_sz223,_tx223,_zq,_curl223,_gx223,_gz223,3.2);if(_d>_bd+0.05){_bd=_d;_bz=_zq;}}
+                    if(_bz!=null)_z223=_bz;}
                   if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_TIRI367=window.__CPM_TIRI367||[]);if(W.length<200)W.push({sk:P.hlSitKey!=null?String(P.hlSitKey):null,v:P.hlVariant||null,d:+_d367.toFixed(1),tetto:+(_tetto367-3.66).toFixed(2),pz:+_pz223.toFixed(2),prima:+_v367.toFixed(2),z:+_z223.toFixed(2),oltre:Math.abs(_z223)>_tetto367+0.001?1:0});}catch(_e){}}
                 }
                 else if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_TIRI367=window.__CPM_TIRI367||[]);const _d367=Math.hypot(_tx223-_sx223,_sz223),_t367=clamp(1.0+0.10*_d367,1.5,4.0);if(W.length<200)W.push({sk:P.hlSitKey!=null?String(P.hlSitKey):null,v:P.hlVariant||null,d:+_d367.toFixed(1),tetto:+_t367.toFixed(2),pz:+_pz223.toFixed(2),prima:+_z223.toFixed(2),z:+_z223.toFixed(2),oltre:Math.abs(_z223)>3.66+_t367+0.001?1:0});}catch(_e){}}}
