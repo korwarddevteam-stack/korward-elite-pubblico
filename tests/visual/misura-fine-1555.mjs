@@ -19,12 +19,14 @@ await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { 
 await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1500);
 try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
 await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); await sleep(1000);
+if (process.env.FLAG) await page.addInitScript(F => { for (const k of F.split(',')) window[k] = 1; }, process.env.FLAG);/* [giro 1558] interruttori di prova */
 const out = fs.createWriteStream(OUT);
 const fatti = () => page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const m = (p.matchHistory || []).slice(-1)[0] || null;
   const st = (typeof ordinaClassifica259 === 'function' ? ordinaClassifica259(p.standings || [], (a, b) => (b.pts || 0) - (a.pts || 0)) : (p.standings || []));
   const io = st.find(t => t && t.id === (p.club && p.club.id)) || {};
   return { s: p.season, w: p.week, nmh: (p.matchHistory || []).length, m, pos: st.findIndex(t => t && t.id === (p.club && p.club.id)) + 1, n: st.length, pts: io.pts, gd: (io.gf || 0) - (io.ga || 0), gap: st[0] && st[1] ? (st[0].pts - st[1].pts) : null,
     golS: p.goals, assS: p.assists, pres: p.matches, golTot: p.totalGoals, form: p.form, mor: p.morale, trust: p.coachTrust, role: p.squadRole, pop: p.popularity, scr: window.__CPM_CAREER.screen(),
+    pMio: p.club && p.club.p, pOpp: (() => { try { const o = m && (CLUBS || []).find(c => c && (c.n === m.opponent || c.id === m.opponentId)); return o ? o.p : null; } catch (e) { return null; } })(),/* [giro 1558] forza delle due squadre */
     ultime: (p.matchHistory || []).slice(-5).map(x => x.won ? 'V' : x.drew ? 'N' : 'P').join('') }; });
 const visibile = () => page.evaluate(() => { const t = (document.body.innerText || '').replace(/\n{2,}/g, '\n').slice(0, 2600);
   const iv = document.querySelector('[data-cpm="intervista231"]'); const ph = window.__CPM_PHASE ? window.__CPM_PHASE() : null;
@@ -51,10 +53,12 @@ async function clicca() { return page.evaluate(() => { const bs = [...document.q
   if (x) { const t = x.textContent; x.click(); return t.slice(0, 80); }
   const dlg = document.querySelector('[role="dialog"]'); if (dlg) { const r = [...dlg.querySelectorAll('button')].filter(b => b.offsetParent !== null && !vieta.test(b.textContent || '')); if (r[0]) { const t = r[0].textContent; r[0].click(); return 'dialogo: ' + t.slice(0, 80); } }
   return null; }); }
-let giocate = 0;
+let giocate = 0, nonReg = 0;
 for (let it = 0; it < 400 && giocate < N; it++) {
   const md = await page.evaluate(() => { try { return !!window.__CPM_CAREER.thisWeekMd(); } catch (e) { return false; } });
   if (!md) { const r = await page.evaluate(() => window.__CPM_CAREER.step()); await sleep(250); await page.evaluate(() => window.__CPM_CAREER.dismiss()); if (r === 'opening-resolved' || r) {} continue; }
+  const fermo = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); return !!(p.injured || p.injury || p.isSuspended); });/* [giro 1558] infortunato o squalificato: la settimana si simula */
+  if (fermo) { await page.evaluate(() => window.__CPM_CAREER.step()); await sleep(250); await page.evaluate(() => window.__CPM_CAREER.dismiss()); continue; }
   const risp = await rispondi(); const prima = await fatti(); const pm = await page.evaluate(() => window.__CPM_CAREER.playMatch());
   if (pm !== true) { await page.evaluate(() => { window.__CPM_CAREER.resolveOpening && window.__CPM_CAREER.resolveOpening(); window.__CPM_CAREER.dismiss(); }); await sleep(300); if (pm === 'nomatch') await page.evaluate(() => window.__CPM_CAREER.step()); continue; }
   const sc = []; const pre = [];
@@ -72,7 +76,13 @@ for (let it = 0; it < 400 && giocate < N; it++) {
     const c = await clicca(); if (sc.length) sc[sc.length - 1].c = (sc[sc.length - 1].c ? sc[sc.length - 1].c + ' | ' : '') + (c || '-');
     if (!c && home && ferme >= 1) break;
     if (!c && ferme > 6) await page.keyboard.press('Enter'); }
-  const dopo = await fatti(); giocate++;
+  const dopo = await fatti();
+  /* [giro 1558] una gara non registrata (la partita non esce dalla fine, la settimana non avanza) NON si conta: prima la sonda
+     riscriveva la stessa gara anche 14 volte di fila (misurato: p60_a 14 volte 1.1 0-4). Si prova a uscire e, dopo 3 di fila, ci si ferma. */
+  if (!(dopo.nmh > prima.nmh)) { nonReg = (nonReg | 0) + 1; console.log('gara non registrata', nonReg, 'S' + dopo.s + ' W' + dopo.w);
+    await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} }); await page.keyboard.press('Escape').catch(() => {}); await sleep(800);
+    await page.evaluate(() => window.__CPM_CAREER.step()); await sleep(250); await page.evaluate(() => window.__CPM_CAREER.dismiss()); if (nonReg >= 4) break; continue; }
+  nonReg = 0; giocate++;
   out.write(JSON.stringify({ g: giocate, risp, prima, dopo, tab, ora, fine: ph, pre, sc, errs: errs.splice(0) }) + '\n');
   console.log('partita', giocate, 'S' + dopo.s + ' W' + dopo.w, dopo.m ? `${dopo.m.homeScore}-${dopo.m.awayScore} gol ${dopo.m.goals} voto ${dopo.m.rating}` : '?', 'schermate', sc.length, 'pos', dopo.pos);
 }
