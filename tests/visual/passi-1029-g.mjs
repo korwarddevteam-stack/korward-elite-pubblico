@@ -12,7 +12,7 @@ const T = process.env.CPM_T1029 || '150';
 const corri = (rosso, arb) => new Promise(ok => { const p = spawn(process.execPath, [new URL('./passi-partita-1029.mjs', import.meta.url).pathname, T], { env: { ...process.env, ...(rosso ? { CPM_ROSSO1029: '1' } : {}), ...(arb ? { CPM_ROSSO_ARB: '1' } : {}) }, stdio: ['ignore', 'pipe', 'pipe'] });
   let o = ''; p.stdout.on('data', d => o += d); p.stderr.on('data', d => o += d); p.on('close', c => ok({ c, o })); });
 const [v, r, ra] = await Promise.all([corri(false), new Promise(ok => setTimeout(() => corri(true).then(ok), 4000)), new Promise(ok => setTimeout(() => corri(false, true).then(ok), 8000))]);
-/* [rossi del treno grande 23/12] terzo braccio: l'arbitro col sobbalzo procedurale di prima (__CPM_NO_GARB). Misurato: l'arbitro da solo
+/* [rossi del treno grande 23/12] terzo braccio: l'arbitro col sobbalzo procedurale di prima (__CPM_NO_G1501). Misurato: l'arbitro da solo
    faceva 7-8 dei secondi-corpo sul posto su 100 in scelta (bacino e piedi su e giu' di 6,5 cm insieme); con la correzione 0. */
 const leggi = f => { try { return JSON.parse(fs.readFileSync(new URL('./out/passi-1029/' + f, import.meta.url))); } catch (e) { return null; } };
 const V = leggi('partita.json'), R = leggi('partita-rosso.json');
