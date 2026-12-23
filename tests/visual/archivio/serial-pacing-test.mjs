@@ -30,8 +30,9 @@ const hashStr = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) { h = 
 const staffNames = () => ({ ds: 'Il direttore sportivo' });
 const generateLeagueScorers = () => ([{ name: 'Victor Schmidt', goals: 19 }, { name: 'Altro', goals: 15 }]);
 const leagueGoalsOf = (p) => p.goals || 0;
-const { SERIALS, serialView, SERIAL_MAXW } = new Function('clamp', 'hashStr', 'staffNames', 'generateLeagueScorers', 'leagueGoalsOf', 'titoloAllievo359',
-  body + '\nreturn {SERIALS,serialView,SERIAL_MAXW};')(clamp, hashStr, staffNames, generateLeagueScorers, leagueGoalsOf, () => 'Allievo'); /* [giro 809] titoloAllievo359: nome del gioco letto dal corpo, assente = null in silenzio */
+const rivale1483 = () => ({ n: 'Victor Schmidt', g: 19 });/* [giro 1483] il rivale della corsa al capocannoniere (src/17), come lo stub dei marcatori */
+const { SERIALS, serialView, SERIAL_MAXW } = new Function('clamp', 'hashStr', 'staffNames', 'generateLeagueScorers', 'leagueGoalsOf', 'titoloAllievo359', 'rivale1483',
+  body + '\nreturn {SERIALS,serialView,SERIAL_MAXW};')(clamp, hashStr, staffNames, generateLeagueScorers, leagueGoalsOf, () => 'Allievo', rivale1483); /* [giro 809] titoloAllievo359: nome del gioco letto dal corpo, assente = null in silenzio */
 
 // ── una stagione simulata: ogni settimana si guarda la dashboard e si risolve la puntata offerta
 /* [7.284.0 collaudo PO «il duello si deve chiudere dopo l'ultima partita!»] la stagione simulata ha ora un
