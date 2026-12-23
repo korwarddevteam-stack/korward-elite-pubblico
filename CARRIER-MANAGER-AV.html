@@ -35850,7 +35850,13 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               lo spazio fra i due superava la larghezza dello schermo in verticale, e il quadro dell'eroe lo teneva comunque al bordo) */
            /* stesso discorso per lo sguardo: lo scatto di scena ha messo camLook sul bersaglio della regia prima di qui (misurato a processore rallentato: sguardo spostato di 10 u a scelta aperta) */
            const _sl=!!_S2.sn;_S2.sn=false;/* lo scatto e' stato riconosciuto sulla posizione (qui il bersaglio dello sguardo e' gia' passato da altre mani) */
-           tLx+=(_mx-tLx)*_w;tLy+=(1.1-tLy)*_w;tLz+=(_mz-tLz)*_w;if(_sl)camLook.set(tLx,tLy,tLz);}}}
+           tLx+=(_mx-tLx)*_w;tLy+=(1.1-tLy)*_w;tLz+=(_mz-tLz)*_w;
+           /* [giro 1412 PO-1639, rosso __CPM_NO_G1412, guardiano rimessa-2112] sotto il velo dell'intro la POSIZIONE si mette in posto a ogni
+              fotogramma, lo SGUARDO no: quando lo staging sposta il battitore sulla linea (misurato: x logica 67,5 -> 56 in un fotogramma, a
+              intro gia' iniziata) lo sguardo lo inseguiva col lerp e lo lasciava fuori dal quadro per 2-3 fotogrammi (ndc x -2,6). Sul
+              runner del treno, a pochi fotogrammi al secondo, quel ritardo durava fino a dentro la scelta (16 campioni a ndc x -2,07, rosso
+              vero 59/73 e 0/52). Ora anche lo sguardo si mette in posto finche' dura il velo. */
+           if(_sl||(sr.current._vel2112&&!(typeof window!=='undefined'&&window.__CPM_NO_G1412)))camLook.set(tLx,tLy,tLz);}}}
 if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.current._tr42||[]).push('arb:'+tPx.toFixed(1)+','+tPy.toFixed(1)+','+tPz.toFixed(1)+'|'+tLx.toFixed(1)+','+tLz.toFixed(1));}catch(_e){}}/* [giro 42 testimone] */
             if(!(typeof window!=='undefined'&&window.__CPM_NO521A)&&!P.ceremony&&!P.shootout){
         const _in5=sr.current._iner521||(sr.current._iner521={px:tPx,py:tPy,pz:tPz,lx:tLx,ly:tLy,lz:tLz});
@@ -35858,7 +35864,8 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
            distanza: senza questa riga l'arbitro ripartiva dal bersaglio della scena PRECEDENTE (o della nascita in tribuna) e lo sguardo,
            appena messo sull'eroe dallo snap, rientrava verso la direzione stantia. Misurato (apertura-261, testimone __CPM_SNAP261):
            sguardo a 24-27u dal bersaglio dello snap a fine fotogramma, eroe fuori quadro per tutta l'apertura. */
-        const _cut5=Math.hypot(tPx-_in5.px,tPz-_in5.pz)>25||Math.hypot(tLx-_in5.lx,tLz-_in5.lz)>30||(!!sr.current._snapF261&&!(typeof window!=='undefined'&&window.__CPM_NO_APERTURA261));
+        const _cut5=Math.hypot(tPx-_in5.px,tPz-_in5.pz)>25||Math.hypot(tLx-_in5.lx,tLz-_in5.lz)>30||(!!sr.current._snapF261&&!(typeof window!=='undefined'&&window.__CPM_NO_APERTURA261))
+          ||(!!sr.current._vel2112&&!(typeof window!=='undefined'&&window.__CPM_NO_G1412));/* [giro 1412] sotto il velo dell'intro della rimessa ogni fotogramma e' un taglio: l'arbitro (che converge in fotogrammi, dt tappato) lasciava il battitore appena spostato fuori quadro, e sul runner lento fino a dentro la scelta */
         if(_cut5){_in5.px=tPx;_in5.py=tPy;_in5.pz=tPz;_in5.lx=tLx;_in5.ly=tLy;_in5.lz=tLz;}
         else{const _k5=Math.min(dt/0.15,1);
           _in5.px+=(tPx-_in5.px)*_k5;_in5.py+=(tPy-_in5.py)*_k5;_in5.pz+=(tPz-_in5.pz)*_k5;
