@@ -33393,9 +33393,23 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               let _tx=pp.mesh.position.x+_dx*_k,_tz=pp.mesh.position.z+_dz*_k;
               if(_h2112){const _a0=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z),_sa=_a0+_POSTI2112[pp.mesh._slotI2112|0];/* il posto segue la camera di oggi: la regia si muove con l'esultanza e nessuno deve finirle davanti */_tx=hero.position.x+0.48*Math.sin(_sa);_tz=hero.position.z+0.48*Math.cos(_sa);
                 {const _vx=Math.sin(_a0),_vz=Math.cos(_a0),_rx=pp.mesh.position.x-hero.position.x,_rz=pp.mesh.position.z-hero.position.z,_al=_rx*_vx+_rz*_vz,_lt=_rx*_vz-_rz*_vx,_sl=Math.sign(Math.sin(_POSTI2112[pp.mesh._slotI2112|0]))||1;
-                  if(_al>0.3&&Math.abs(_lt)<1.1&&_d>0.9){_tx=hero.position.x+_vz*_sl*1.4-_vx*0.3;_tz=hero.position.z-_vx*_sl*1.4-_vz*0.3;}}/* chi arriva dal lato della camera gira attorno, non passa davanti all'eroe */}
+                  if(_al>0.3&&Math.abs(_lt)<1.1&&_d>0.9){_tx=hero.position.x+_vz*_sl*1.4-_vx*0.3;_tz=hero.position.z-_vx*_sl*1.4-_vz*0.3;}
+                  /* [esultanza su dispositivi lenti, giro 15yy] misurato col testimone W15: il compagno del posto 0 arriva DAL LATO DELLA CAMERA lungo la sua retta
+                     (avanti 20 -> 9 u, di lato 1-2 u, 7,9 u/s) e sui telefoni lenti la camera non fa in tempo a girare: copre l'eroe per 5-8 fotogrammi.
+                     Finche' sta dal lato della camera e a meno di 3,2 u dalla sua retta, corre verso un punto 3,4 u di lato (dal lato dove gia' sta)
+                     e 3 u piu' vicino all'eroe (mai oltre un passo dietro di lui): entra di fianco, fuori dal quadro, e solo accanto all'eroe va al suo posto. Rosso __CPM_NO_G15YY. */
+                  else if(!(typeof window!=='undefined'&&window.__CPM_NO_G15YY)){let A=pp.mesh._a15;if(!A||A.k!==_pl.key)A=pp.mesh._a15={k:_pl.key,vx:_vx,vz:_vz,sd:Math.abs(_lt)>0.3?Math.sign(_lt):_sl};/* asse e lato fissati al primo fotogramma: la camera dell'abbraccio scivola via da chi ha davanti, e un bersaglio che girasse con lei la inseguirebbe */
+                    const _aa=_rx*A.vx+_rz*A.vz,_la=_rx*A.vz-_rz*A.vx;if(_aa>0&&Math.abs(_la)<3.2&&_d>0.9){const _aw=Math.max(-0.25,_aa-3);/* la punta del giro sta un passo DIETRO il piano dell'eroe: da li' al posto non si attraversa la linea della camera */_tx=hero.position.x+A.vx*_aw+A.vz*A.sd*3.4;_tz=hero.position.z+A.vz*_aw-A.vx*A.sd*3.4;}}}/* chi arriva dal lato della camera gira attorno, non passa davanti all'eroe */}
+              const _q15=pp.mesh.position.x,_q15z=pp.mesh.position.z;
               pp.mesh._celT371=1;animOne(pp.mesh,_tx,_tz,aDt,ak,_h2112?hero.position.x:_tx,_h2112?hero.position.z:_tz);
               if(_h2112){const _m=pp.mesh;{const _ex=_tx-_m.position.x,_ez=_tz-_m.position.z,_el=Math.hypot(_ex,_ez);if(_el<1.6){const _st=Math.min(_el,2.4*aDt);if(_el>1e-4){_m.position.x+=_ex/_el*_st;_m.position.z+=_ez/_el*_st;}_m._vx=0;_m._vz=0;}}/* ultimo metro e mezzo: al passo, dritto al posto (il modello a inerzia lo mancava di 0,3 u o lo superava) */
+                /* [esultanza su dispositivi lenti, testimone W15 solo collaudo] per ogni compagno del coro, a ogni fotogramma: tempo, posto, distanza
+                   dall'eroe, posizione e bersaglio nel riferimento della camera (avanti/lato), spostamento di questo fotogramma e spostamento avvenuto
+                   FUORI da qui dal fotogramma prima (un altro scrittore), velocita' del modello a inerzia */
+                if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&window.__CPM_W15){try{const W=window.__CPM_W15;if(W.length<3000){const _a=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z),_ux=Math.sin(_a),_uz=Math.cos(_a);
+                  const _f=(x,z)=>{const rx=x-hero.position.x,rz=z-hero.position.z;return [+(rx*_ux+rz*_uz).toFixed(2),+(rx*_uz-rz*_ux).toFixed(2)];};const _pv=_m._w15p;
+                  W.push({t:+celebT.toFixed(2),s:_m._slotI2112,d:+Math.hypot(hero.position.x-_m.position.x,hero.position.z-_m.position.z).toFixed(2),p:_f(_m.position.x,_m.position.z),tg:_f(_tx,_tz),mv:+Math.hypot(_m.position.x-_q15,_m.position.z-_q15z).toFixed(3),fu:_pv?+Math.hypot(_q15-_pv[0],_q15z-_pv[1]).toFixed(3):null,v:+Math.hypot(_m._vx||0,_m._vz||0).toFixed(2),dt:+aDt.toFixed(3)});}
+                  _m._w15p=[_m.position.x,_m.position.z];}catch(_e15){}}
                 const _d2=Math.hypot(hero.position.x-_m.position.x,hero.position.z-_m.position.z);
                 if(_d2<1.4){const _ry=Math.atan2(hero.position.x-_m.position.x,hero.position.z-_m.position.z),_da=((_ry-_m.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;_m.rotation.y+=_da*Math.min(1,aDt*7);
                   try{const _av=(glbAvatars||[]).find(a=>a&&a.proc===_m);if(_av&&_av.root)_av.root.rotation.y=_m.rotation.y;}catch(_e2112){}}
