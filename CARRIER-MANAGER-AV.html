@@ -72263,6 +72263,10 @@ function CardDieciAnni447({player,onApri}){const v=(player.dieciAnni447||[]);if(
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{u.gol} gol · {u.ast} assist · {u.pr} presenze · {u.trofei.length} trofei</div>
     <Btn v="outline" fw onClick={()=>onApri&&onApri(u)}>Rivedi il riassunto</Btn></Card>);}
 /* Sprint 59 — Classifica Marcatori Live (Sprint 81: fix week guard + name dedup) */
+function rivale1483(p){try{const wk=p.week||1;const now=generateLeagueScorers(p,{week:wk,all:true})||[];
+  if(typeof window!=='undefined'&&window.__CPM_NO_G1483){const o=now.filter(x=>!x.isPlayer)[0];return o?{n:o.name,g:o.goals||0}:{n:"il capocannoniere",g:0};}
+  const fin=(generateLeagueScorers(p,{week:38,all:true})||[]).filter(x=>!x.isPlayer)[0];if(!fin)return{n:"il capocannoniere",g:0};
+  const o=now.find(x=>!x.isPlayer&&x.name===fin.name&&x.club===fin.club);return{n:fin.name,g:o?(o.goals||0):0};}catch(_e){return{n:"il capocannoniere",g:0};}}
 const generateLeagueScorers=(player,opts)=>{
   const week=Math.min((opts&&opts.week)||player.week||1,38);/* [7.9.2 collaudo PO] opts.week → i PREMI leggono la classifica a W38 */
   const season=player.season||1;
@@ -76716,6 +76720,7 @@ const getThisWeekMatchday=()=>{
       bond659:(q)=>{try{return bondEvent(q||player);}catch(e){return "error:"+(e&&e.message);}},/* [giro 659] episodio dello spogliatoio VERO su un eroe qualsiasi */
       curva659:(q)=>{try{return curvaView(q||player);}catch(e){return "error:"+(e&&e.message);}},
       life708:(q)=>{try{return lifeView(q||player);}catch(e){return "error:"+(e&&e.message);}},/* [giro 708] la vita privata VERA su un eroe qualsiasi (guardiano matrimonio-708) *//* [giro 659] legame con la curva VERO */
+      serial1483:(q)=>{try{return serialView(q||player);}catch(e){return "error:"+(e&&e.message);}},/* [giro 1483] la serie della settimana su un eroe qualsiasi (guardiano testi-1483) */
       persGoals646:(q)=>{try{return persGoals(q||player);}catch(e){return "error:"+(e&&e.message);}},/* [giro 646] gli obiettivi personali VERI su un eroe qualsiasi (guardiano obiettivo-646) */
       goScreen:(sc)=>{try{setScreen(sc);return true;}catch(e){return "error:"+(e&&e.message);}},
       simEM713:()=>{try{simulateEuroMondialeMatch();return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 713] una gara di Europeo/Mondiale SIMULATA con gli handler veri (guardiano mondiale-713) */
@@ -78563,10 +78568,14 @@ const getThisWeekMatchday=()=>{
             :`Il club lo gira in prestito. Ti stringe la mano senza rancore, ma senza calore: siete stati compagni di squadra, niente di più.`,
           choices:[{l:erede?"Il mio erede →":"Buona fortuna →",c:"fine",fx:(q)=>erede?({popularity:clamp((q.popularity||50)+5,0,100),teamChemistry:clamp((q.teamChemistry||60)+6,0,100),morale:clamp((q.morale||70)+4,0,100)}):({morale:clamp((q.morale||70)-1,0,100)})}]};}
       ]},
+    /* [giro 1483 · PO-1713] UN RIVALE SOLO per tutta la serie: quello che a fine campionato sta davanti (classifica marcatori della
+       W.38, la stessa dei premi), coi suoi gol di OGGI. Prima la serie ricalcolava «il primo» a ogni puntata: «accanto a Marko Novak
+       (13)» alla 18ª, «Tomas Costa è a 20» alla 28ª. Rosso __CPM_NO_G1483 = il primo della settimana, come prima. */
     /* ── LA CORSA AL CAPOCANNONIERE — dalla classifica marcatori VERA ─────────────────────────── */
     bomber:{e:"🎯",lab:"La corsa al capocannoniere",once:"season",finW:33,/* [7.279.0] il verdetto è di FINE stagione: la puntata conclusiva aspetta la volata */
-      can:(p)=>{try{if((p.week||1)<18||(p.week||1)>32)return false;const g=(typeof leagueGoalsOf==="function")?leagueGoalsOf(p):(p.goals||0);return g>=8;}catch(_e){return false;}},
-      rival:(p)=>{try{const sc=generateLeagueScorers(p,{week:p.week||1});const o=(sc||[]).filter(x=>!x.isPlayer)[0];return o?{n:o.name,g:o.goals||0}:{n:"il capocannoniere",g:0};}catch(_e){return{n:"il capocannoniere",g:0};}},
+      can:(p)=>{try{if((p.week||1)<18||(p.week||1)>32)return false;const g=(typeof leagueGoalsOf==="function")?leagueGoalsOf(p):(p.goals||0);if(g<8)return false;
+        if(typeof window!=='undefined'&&window.__CPM_NO_G1483)return true;const rv=rivale1483(p);return !!rv&&g>=rv.g-5;/* [giro 1483] «sei nella corsa» solo se la corsa c'e' (prima: 8 gol contro 23) */}catch(_e){return false;}},
+      rival:(p)=>rivale1483(p),
       eps:[
         (p,S)=>{const g=(typeof leagueGoalsOf==="function")?leagueGoalsOf(p):(p.goals||0);
           return{t:"Sei nella corsa",d:`${g} gol in campionato: i giornali cominciano a mettere il tuo nome accanto a quello di ${S.rv.n} (${S.rv.g}). Da oggi ogni domenica sarà un confronto a distanza, che tu lo voglia o no.`,

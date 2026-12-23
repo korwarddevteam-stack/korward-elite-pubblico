@@ -240,9 +240,9 @@ voce('archivio/rivale-patto-variety-test.mjs', ["const rivalAngles = new Functio
   const ang = fetta(HTML, 'const _ang=[],_myS=p.goals||0,_rvS=p.rival.goals||0;', 'const _mid=_ang[_rvSeed(11)%_ang.length];');
   const pFrom = HTML.indexOf('  const PACT_K={'), pTo = HTML.indexOf('  }catch(_e){return null;}};', HTML.indexOf('const pactView=(p)=>{try{')) + '  }catch(_e){return null;}};'.length;
   return [['angoli del rivale', avvolgi(['p', '_rvC', 'lh', 'wk', '_myG', '_rvG', '_gp', 'hashStr', '_rvSeed'], ang + '\n return _ang;'), {}], ['pactView', avvolgi(['hashStr', 'clamp'], HTML.slice(pFrom, pTo) + '\n return pactView;'), {}]]; });
-voce('archivio/serial-pacing-test.mjs', ["new Function('clamp', 'hashStr', 'staffNames', 'generateLeagueScorers', 'leagueGoalsOf', 'titoloAllievo359'"], 'nodo', () => {
+voce('archivio/serial-pacing-test.mjs', ["new Function('clamp', 'hashStr', 'staffNames', 'generateLeagueScorers', 'leagueGoalsOf', 'titoloAllievo359', 'rivale1483'"], 'nodo', () => {
   const i0 = HTML.indexOf('const SERIAL_MAXW='), iEnd = HTML.indexOf('}catch(_e){return null;}};', HTML.indexOf('const serialView=(p)=>{try{'));
-  return [['motore delle serie', avvolgi(['clamp', 'hashStr', 'staffNames', 'generateLeagueScorers', 'leagueGoalsOf', 'titoloAllievo359'], HTML.slice(i0, iEnd + '}catch(_e){return null;}};'.length) + '\nreturn {SERIALS,serialView,SERIAL_MAXW};'), {}]]; });
+  return [['motore delle serie', avvolgi(['clamp', 'hashStr', 'staffNames', 'generateLeagueScorers', 'leagueGoalsOf', 'titoloAllievo359', 'rivale1483'/* [giro 1483] */], HTML.slice(i0, iEnd + '}catch(_e){return null;}};'.length) + '\nreturn {SERIALS,serialView,SERIAL_MAXW};'), {}]]; });
 voce('archivio/sim-hero-stats-test.mjs', ["new Function('clamp', `${m[0]}; return _pSimStats;`)", "new Function('clamp', 'playerOvr', '_m'"], 'nodo', () => {
   const m = HTML.match(/function _pSimStats\(sim,ovr,archId,rng\)\{[\s\S]*?\n\}/), r = HTML.match(/const _ovrMod=[^;]+;/); if (!m || !r) throw new Error('_pSimStats/_ovrMod non trovati');
   return [['_pSimStats', avvolgi(['clamp'], `${m[0]}; return _pSimStats;`), {}], ['_ovrMod', avvolgi(['clamp', 'playerOvr', '_m'], `${r[0]} return _ovrMod;`), {}]]; });
