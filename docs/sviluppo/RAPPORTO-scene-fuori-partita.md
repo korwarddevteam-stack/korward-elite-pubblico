@@ -289,3 +289,7 @@ neanche prima (con la posa di prima e `__CPM_NO_G1049` C = 0): lo dico.
 - Causa: l'ondeggio procedurale del 7.x (`refMesh.position.y=|sin|*0,07`, piu' un'inclinazione) si copiava sul corpo vero dell'arbitro, che ha gia' la sua clip di respiro.
 - Correzione (src/12): col corpo vero (`_glbDriven`) niente sobbalzo e niente inclinazione. Misura: 8% -> 1,0-1,7%, arbitro 0.
 - Controllo: passi-1029 ha un terzo braccio (`CPM_ROSSO_ARB`, arbitro di prima): verde arbitro 0, rosso arbitro 5,4%. Il difetto e' un movimento verticale di pochi centimetri: in un fotogramma fermo non si vede, i numeri sono quelli sopra.
+
+## mister-215 (solo il controllo)
+- Il gioco va bene: 5 allenatori, 5 figurine, nessuna icona. Il controllo contava le righe con la parola «Fiducia» e il riquadro che legge comprende ora anche la sfida «Fiducia del mister 90 o più» (6 contro 5). Ora conta «Fiducia» seguita da un numero. Verde 5/5, rosso 5 icone.
+- esultanza-651 e esultanza-656: verdi qui, verde e rosso come attesi, senza modifiche.
