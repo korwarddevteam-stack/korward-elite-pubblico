@@ -172,6 +172,7 @@
     "avvio-1464": "node avvio-1464.mjs",
     "avvio-1467": "node avvio-1467.mjs",
     "simula-1520": "node simula-1520.mjs",
+    "vesti-1521": "node vesti-1521.mjs",
     "piede-700": "node piede-700.mjs && { CPM_NO_G700=1 node piede-700.mjs; test $? -eq 1; }",
     "salto-scena-758": "node misura-758.mjs && { CPM_NO_G758=1 node misura-758.mjs; test $? -eq 1; }",
     "salto-scena-1231": "CPM_FLAGS=__CPM_PROV1231 node misura-758.mjs && { CPM_FLAGS=__CPM_PROV1231,__CPM_NO_G1231 node misura-758.mjs; test $? -eq 1; }",
