@@ -1,0 +1,31 @@
+#!/usr/bin/env node
+/* [giri 1670-1679] STRUMENTO (non guardiano): foto degli stadi come li vede un highlight, sotto ogni ora/meteo, e costo del fotogramma.
+   CPM_CASI=tpl:cap,... · CPM_LUCI=day,night,night+rain · CPM_VISTE=gioco,porta,angolo,curva,vicino · CPM_NO=__CPM_NO_X,... (bracci rossi)
+   CPM_DSF=2 · CPM_GLB=1 corpi accesi · CPM_USCITA=cartella. Stampa disegni e triangoli per vista. */
+import fs from 'node:fs'; import path from 'node:path';
+if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep, __dirname } = await import('./lib/harness.mjs');
+const E = process.env, L = (k, d) => (E[k] || d).split(',').filter(Boolean);
+const OUT = E.CPM_USCITA || path.join(__dirname, '..', 'out', 'foto-1670'); fs.mkdirSync(OUT, { recursive: true });
+const VISTE = { gioco: null, porta: { x: 12, y: 5, z: 6, lx: 60, ly: 5, lz: -4 }, angolo: { x: 20, y: 5, z: 10, lx: 75, ly: 9, lz: 58 }, curva: { x: 5, y: 6, z: -20, lx: 60, ly: 4, lz: 20 },
+  vicino: { x: 38, y: 3.2, z: 12, lx: 64, ly: 7.5, lz: 6 }, tribuna: { x: 0, y: 4, z: 5, lx: 6, ly: 9, lz: 60 }, tv: { x: 0, y: 16, z: 34, lx: 0, ly: 4, lz: -30 }, prato: { x: 6, y: 2.4, z: 12, lx: 0, ly: 0, lz: -6 } };
+const srv = await startServer(); const b = await launchBrowser();
+for (const caso of L('CPM_CASI', 'moderno_it:50000,inglese:30000,comunale:14000,vela:45000')) for (const luce of L('CPM_LUCI', 'day,night')) {
+  const [tpl, cap] = caso.split(':'), [tod, wfx] = luce.split('+');
+  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: +(E.CPM_DSF || 1.5), isMobile: true, hasTouch: true });
+  const page = await ctx.newPage(); await installCdnRoutes(page); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
+  await page.addInitScript(o => { window.__CPM_GLB = o.glb; window.__CPM_TOD = o.tod; if (o.wfx) window.__CPM_WFX458 = o.wfx; window.__CPM_STADIUM_TPL_FORCE = o.tpl; window.__CPM_STADIUM_CAP_FORCE = o.cap;
+    window.__CPM_CROWD_OVERRIDE = { tier: 'league', fill: o.fill, awayFill: 0.8, intensity: 0.8, capacity: o.cap, attendance: Math.round(o.cap * o.fill), seed: 7, meteo23: o.wfx || '' }; for (const f of o.no) window[f] = 1; },
+    { glb: E.CPM_GLB === '1', tod, wfx, tpl, cap: +cap, fill: +(E.CPM_FOLLA || 0.88), no: L('CPM_NO', '') });
+  await openMatch(page, srv.address().port, { skipLoadAll: true, name: 'Foto1670' }); await sleep(800);
+  await page.evaluate(() => window.__CPM_FORCE_SIT(13, true));
+  await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }).catch(() => {}); await sleep(E.CPM_GLB === '1' ? 5000 : 1200);
+  await page.addStyleTag({ content: 'body *{visibility:hidden!important} canvas{visibility:visible!important}' });
+  for (const v of L('CPM_VISTE', 'gioco,porta,angolo,vicino')) {
+    await page.evaluate(c => { window.__CPM_CAM904 = c; }, VISTE[v]); await sleep(1800);
+    const f = path.join(OUT, `${tpl}-${tod}${wfx ? '-' + wfx : ''}-${v}.jpg`); await page.screenshot({ path: f, type: 'jpeg', quality: 88, timeout: 90000 });
+    const r = await page.evaluate(() => window.__CPM_RINFO769 && window.__CPM_RINFO769()); console.log(tpl, luce, v, r ? `disegni ${r.calls} tri ${r.tri} programmi ${r.programs} texture ${r.tex}` : '');
+  }
+  if (errs.length) console.log('ERRORI', errs.join(' | ')); await ctx.close();
+}
+await b.close(); srv.close();
