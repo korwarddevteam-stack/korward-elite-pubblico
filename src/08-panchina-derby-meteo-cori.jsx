@@ -751,7 +751,7 @@ function fraseConvocazione190(player,status,base,f){
     if(f.matchWeight>=7&&avv)c.push(`Contro ${avv} si decide molto: il mister conta su di te dal primo minuto.`);
     if(avv&&f.ovrEdge>=8)c.push(`Contro ${avv} il mister non ci pensa due volte: sei tra i migliori della rosa, titolare.`);
     if(avv&&(_g372()?gradoFiducia372(f.trust)>=4:f.trust>=80))c.push(`Il mister ha scritto il tuo nome per primo sulla lavagna${avv?" per la gara con "+avv:""}. Titolare.`);
-    if(avv&&f.form>=75)c.push(`In settimana in allenamento sei stato il più brillante: contro ${avv} giochi dall'inizio.`);
+    if(avv&&f.form>=75)c.push(`In settimana in allenamento sei stato il più brillante: ${artNaz1426(avv,"contro")} giochi dall'inizio.`);
     if(avv)c.push(`Contro ${avv} parti dal primo minuto: il mister ti ha comunicato la formazione dopo la rifinitura.`);
   }else if(status==="bench"){
     if(f.fatigue>78)c.push(`Hai nelle gambe tutte le partite delle ultime settimane: ${avv?"contro "+avv+" ":""}parti dalla panchina, tieniti pronto.`);
@@ -958,20 +958,20 @@ function exCompagno437(p,opp){try{if(_no437()||!p||!opp)return null;const oid=op
 function applicaPartenze437(p,newSeason,newTeammates){
   const L=partenze437(p,newSeason);if(!L.length)return{teammates:newTeammates};
   const tms=(newTeammates||[]).map(n=>{const o=L.find(x=>x.arch===n.archetype&&x.nome!==n.name);return o?{...n,bond:40,bondMilestones:[]}:n;});
-  const diario=L.map(x=>({season:p.season||1,week:38,type:"story",e:x.tipo==="ritiro"?"👋":"✈️",headline:x.tipo==="ritiro"?(x.nome+" si ritira a "+x.eta+" anni"):(x.nome+" passa al "+x.club),body:saluto437(x),color:"#0891b2"}));
+  const diario=L.map(x=>({season:p.season||1,week:38,type:"story",e:x.tipo==="ritiro"?"👋":"✈️",headline:x.tipo==="ritiro"?(x.nome+" si ritira a "+x.eta+" anni"):(x.nome+" passa "+artClub1426(x.club,"a")),body:saluto437(x),color:"#0891b2"}));
   return{teammates:tms,saluti437:{s:newSeason,list:L,letto:false},exCompagni437:[...(p.exCompagni437||[]),...L].slice(-12),diario};
 }
 /* [PO-437] i saluti di inizio stagione: chi si e' ritirato e chi e' stato ceduto, con le sue parole. Un tocco e la card si chiude (morale +2). */
 function CardSaluti437({player,onChiudi}){
   const S=player&&player.saluti437;if(_no437()||!S||S.letto||S.s!==(player.season||1)||(player.week||1)>6||!(S.list||[]).length)return null;
   return(<Card data-cpm="saluti-437" style={{padding:"12px 14px",marginBottom:8}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6}}>Lo spogliatoio cambia</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>Lo spogliatoio cambia</div>
     {S.list.map(x=>{const ar=(typeof TEAMMATE_ARCHETYPES!=="undefined"&&TEAMMATE_ARCHETYPES.find(z=>z.id===x.arch))||{};
       return(<div key={x.nome} data-saluto437={x.tipo} style={{display:"flex",gap:10,alignItems:"flex-start",padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
         <div style={{flexShrink:0}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={x.nome} larg={40}/>;}catch(_e){return null;}})()}</div>
         <div style={{flex:1,minWidth:0}}>
           <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{x.tipo==="ritiro"?"👋 ":"✈️ "}{x.nome} <span style={{fontSize:FS.caption,color:TH.muted,fontWeight:FW.medium}}>· {ar.name||"Compagno"} · {x.eta} anni</span></div>
-          <div style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>{x.tipo==="ritiro"?"Si ritira dopo l'ultima stagione al "+x.da+".":"Ceduto al "+x.club+": lo ritroverai da avversario."}</div>
+          <div style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>{x.tipo==="ritiro"?"Si ritira dopo l'ultima stagione al "+x.da+".":"Ceduto "+artClub1426(x.club,"a")+": lo ritroverai da avversario."}</div>
           <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.4,marginTop:4,fontStyle:"italic"}}>{saluto437(x)}</div>
         </div></div>);})}
     <Btn v="outline" fw onClick={onChiudi} style={{marginTop:8}}>Ricambia il saluto</Btn>
@@ -1779,7 +1779,7 @@ function esordioFatto912(p,r,sim){try{
   const dia=[...(p.diary||[])];
   const _ris=`${c.club.n} ${hs}-${as} ${c.opp.n}`;
   if(primo)dia.push({season:sn,week:w,type:"story",e:"🌟",esordio912:true,headline:`Esordio in prima squadra: ${c.opp.n}`,body:`${_ris} · entrato al ${rec.entrata}'${voto!=null?` · voto ${voto}`:""}${sim?" (simulata)":""}. Il primo passo fra i grandi, con la Primavera ancora tua.`,color:TH.goldText});
-  if(primoGol)dia.push({season:sn,week:w,type:"story",e:"⚽",esordio912:true,headline:"Il primo gol tra i grandi",body:`${g>1?g+" gol":"Un gol"} contro ${c.opp.n} con la maglia della prima squadra (${_ris}).`,color:TH.goldText});
+  if(primoGol)dia.push({season:sn,week:w,type:"story",e:"⚽",esordio912:true,headline:"Il primo gol tra i grandi",body:`${g>1?g+" gol":"Un gol"} ${artNaz1426(c.opp.n,"contro")} con la maglia della prima squadra (${_ris}).`,color:TH.goldText});
   const gb=(primo&&!(p.growthBoost&&(p.growthBoost.until||0)>=sn))?{growthBoost:{pct:5,until:sn}}:{};
   const fat=sim?0:4+(Math.abs(hashStr("ps153|fatica|"+(p.name||"?")+"|"+sn+"|"+w))%5);
   return{...p,ps153:nx,totalMatches:(p.totalMatches||0)+1,totalGoals:(p.totalGoals||0)+g,totalAssists:(p.totalAssists||0)+a,

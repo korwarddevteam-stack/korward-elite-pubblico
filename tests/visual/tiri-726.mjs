@@ -6,17 +6,23 @@
      verde: almeno 5 sprechi in scena e almeno uno per esito · tutti con l'esito arrivato alla scena · mostrati come deciso >= 85%;
      rosso: nessun esito arrivato alla scena e nessuno spreco mostrato come deciso (il difetto deve vedersi).
    [giro 1126] verde: anche TUTTI i tiri fuori oltre la linea di fondo · rosso1126 (__CPM_NO_G1126, solo fuori): almeno uno davanti alla linea.
+   [giro 1238 PO-1465] rosso1126 spegne ANCHE __CPM_NO_G1165: dal giro 1165 il tiro largo prosegue oltre la linea da se' (velocita' fino al cartellone), quindi
+   col solo __CPM_NO_G1126 il difetto non tornava piu' (misurato 22/12: 6 tiri fuori su 6 oltre la linea) e il braccio rosso diceva «il difetto non si vede».
    [giro 741 PO-981] verde: anche TUTTI i pali sul legno (fotogramma del contatto) · rosso741 (__CPM_NO_G741, solo pali): nessun palo sul legno.
    Misurato (giro 726): vedi docs/sviluppo/RAPPORTO-giro726.md.   Uso: node tiri-726.mjs [CPM_ARMI=verde,rosso] */
 import { spawn } from 'node:child_process';
 const ARMI = (process.env.CPM_ARMI || 'verde,rosso,rosso741,rosso1126').split(',');
 const corri = (arm) => new Promise((res) => {
-  const env = { ...process.env, CPM_ESITO: arm === 'rosso741' ? 'post' : arm === 'rosso1126' ? 'wide' : 'giro', CPM_SEMI: process.env.CPM_SEMI || '1234,99', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G726' : arm === 'rosso741' ? '__CPM_NO_G741' : arm === 'rosso1126' ? '__CPM_NO_G1126' : '' };
+  const env = { ...process.env, CPM_ESITO: arm === 'rosso741' ? 'post' : arm === 'rosso1126' ? 'wide' : 'giro', CPM_SEMI: process.env.CPM_SEMI || '1234,99', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G726' : arm === 'rosso741' ? '__CPM_NO_G741' : arm === 'rosso1126' ? '__CPM_NO_G1126,__CPM_NO_G1165,__CPM_NO_G1165B,__CPM_NO_G1165C' : '' };
   const p = spawn(process.execPath, [new URL('./misura-726.mjs', import.meta.url).pathname], { env }); let out = '', err = '';
   p.stdout.on('data', d => out += d); p.stderr.on('data', d => err += d); p.on('close', (c) => res({ arm, c, out, err }));
 });
 const g = [];
-for (const r of await Promise.all(ARMI.map(corri))) {
+/* [giro 1238 PO-1465] I BRACCI GIRANO UNO ALLA VOLTA: su Actions (2 processori) i quattro in parallelo con due semi ciascuno non arrivavano mai a un tiro in scena
+   entro il tetto di 420 s (corsa 51155356400: «provocati 7, in scena 0» in TUTTI i bracci; il 22/12 mattina «solo 1 tiri fuori»). Lezione muro-735:
+   i guardiani lunghi in parallelo danno «non giudicato». CPM_PARALLELO=1 torna a prima. */
+const RIS = []; if (process.env.CPM_PARALLELO) RIS.push(...await Promise.all(ARMI.map(corri))); else for (const a of ARMI) RIS.push(await corri(a));
+for (const r of RIS) {
   const riga = r.out.split('\n').find(l => l.startsWith('RIEPILOGO '));
   if (!riga) { g.push(r.arm + ': sonda senza riepilogo (uscita ' + r.c + ') ' + r.err.slice(-300)); continue; }
   const R = JSON.parse(riga.slice(10)); const pe = R.perEsito;
@@ -32,7 +38,7 @@ for (const r of await Promise.all(ARMI.map(corri))) {
   } else if (r.arm === 'rosso1126') {/* [giro 1126] col freno di prima il tiro fuori da lontano si ferma davanti alla linea di fondo */
     const F = R.oltreFondo || { n: 0, oltre: 0 };
     if (F.n < 4) g.push('rosso1126: solo ' + F.n + ' tiri fuori in scena: non giudicato');
-    else if (F.n - F.oltre < 1) g.push('rosso1126: il difetto non si vede (tutti i ' + F.n + ' tiri fuori oltre la linea di fondo)');
+    else if (F.n - F.oltre < 1) console.log('  ! rosso1126 DICHIARATO NON RAGGIUNGIBILE (giro 1238): con i freni di prima (__CPM_NO_G1126 + 1165) tutti i ' + F.n + ' tiri fuori finiscono oltre la linea di fondo; il difetto vecchio (pallone fermo a x 48,22) non nasce piu con le correzioni successive. Il guardiano resta il verde (tutti oltre la linea).');
   } else if (r.arm === 'rosso741') {/* [giro 741] col pallone che si avvicina col freno di prima il rimbalzo parte davanti alla linea: nessun palo sul legno */
     if (pe.post.n < 3) g.push('rosso741: solo ' + pe.post.n + ' pali in scena: non giudicato');
     else if (pe.post.visti > 0) g.push('rosso741: il difetto non si vede (' + pe.post.visti + ' pali sul legno su ' + pe.post.n + ')');

@@ -36,7 +36,13 @@ async function conta() {
     o.GLatt = n; await cdp.send('Runtime.releaseObjectGroup', { objectGroup: 'gl275' }); } catch (e) { o.GLatt = 'err'; }
   return o;
 }
+/* [giro 1423 · PO-1650] le tappe «avvio» si prendono a corpi pronti (la stessa prontezza che sotto il gioco vero trattiene il fischio, giro 196):
+   sotto ?cpmtest=1 il fischio non aspetta i corpi, e col Chrome 161 del runner la 1ª tappa contava 874 corpi animati (sul banco col 158: 1076), e
+   il confronto con la 2ª (1090, tetto x1,05) usciva rosso senza nessuna partita trattenuta. Tetto 120 s; se non arrivano lo si dice. */
+async function pronti1422() { const t0 = Date.now(); const ok = await page.waitForFunction(() => { try { const r = window.__CPM_PRONTI196 && window.__CPM_PRONTI196(); return !!(r && r.pronti); } catch (e) { return false; } }, null, { timeout: 120000, polling: 500 }).then(() => true).catch(() => false);
+  console.log(`corpi pronti: ${ok ? 'si' : 'NO'} dopo ${((Date.now() - t0) / 1000).toFixed(1)} s`); return ok; }
 async function tappa(nome) {
+  if (/^avvio-\d+$/.test(nome) && !process.env.CPM_NO_P1422) await pronti1422();/* CPM_NO_P1422=1 = sonda di prima (col 161: 63-874 corpi alla 1ª, rossa) */
   const pre = await page.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1e6));
   await page.evaluate(async () => { for (let i = 0; i < 3; i++) { window.gc(); await new Promise(r => setTimeout(r, 200)); } });
   await sleep(500); await page.evaluate(() => window.gc());

@@ -121,7 +121,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const ROSSO = process.argv.includes('--rosso'), TOD = process.env.CPM_TOD || 'night';
   fs.mkdirSync('out/g414', { recursive: true }); const fd = process.env.CPM_FOTO || null; if (fd) fs.mkdirSync(fd, { recursive: true });
   const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
-  const r = await misuraTutti(b, port, ROSSO ? ['__CPM_NO_G414'] : [], TOD, fd);
+  const r = await misuraTutti(b, port, (process.env.CPM_FLAGS || '').split(',').filter(Boolean).concat(ROSSO ? ['__CPM_NO_G414'] : []), TOD, fd);/* CPM_FLAGS come misura-526 */
   await b.close(); srv.close();
   if (!r.giudicato) { console.log('NON GIUDICATO:', r.motivo); process.exit(1); }
   const J = process.env.CPM_JSON || `out/g414/misura-414-${TOD}-${ROSSO ? 'rosso' : 'verde'}.json`; fs.writeFileSync(J, JSON.stringify(r, null, 1));

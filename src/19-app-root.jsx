@@ -679,6 +679,7 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
        camLook.x+=(lx-camLook.x)*_lk;camLook.y+=(ly-camLook.y)*_lk;camLook.z+=(lz-camLook.z)*_lk;}
       cam.lookAt(camLook);
       {const _w=W(),_h=H();if(stG._vw!==_w||stG._vh!==_h){stG._vw=_w;stG._vh=_h;cam.aspect=_w/_h;cam.fov=(_g178i&&cam.aspect<0.62)?Math.min(72,2*Math.atan(Math.tan(25*Math.PI/180)*0.62/cam.aspect)*180/Math.PI):50;cam.updateProjectionMatrix();renderer.setSize(_w,_h);}}/* [7.37.0 collaudo PO «va ancora a scatti»] setSize SOLO su resize: ogni frame riallocava il buffer di disegno */
+      if(typeof _antiZ1241==='function'&&!window.__CPM_NO_G1340)_antiZ1241(scene,'intro',renderer);/* [giro 1340 · PO-1567] anche il filmato d'avvio: le strisce del prato a 1 cm sopra il campo e le linee a 2 cm si contendevano la profondita' con la camera in movimento (23 coppie, a 9-12 m: sul telefono a profondita' 16 bit un passo vale ~15 mm). Rosso __CPM_NO_G1340 */
       renderer.render(scene,cam);misuraCorpi212('avvio',scene,cam);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */
       raf=requestAnimationFrame(tick);
     };
@@ -762,6 +763,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti}){
         {/* [23/09 POC — collaudo PO] tolta la card «Grafica» rimasta vuota; tolte «Musica menu» e «Telecronaca (in arrivo)» */}
         <AudioSettings/>
         {_g234()&&<Lettura234/>}
+        {_g1250m()&&<Misura1250/>}
         {strumenti&&(
           <Card style={{padding:'12px 14px'}}>
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>🧰 Strumenti</div>
@@ -929,7 +931,10 @@ function Altoparlante427({lato,pausa}){
   const sx=lato==="sinistra";
   return(<>
     <button data-cpm="audio-avvio427" aria-label={m?"Audio (muto)":"Audio"} title="Audio" onClick={()=>{try{AudioMgr.unlock();}catch(_e){}try{pausa&&pausa(true);}catch(_e){}setApri(true);}}
-      style={{position:"fixed",top:"calc(env(safe-area-inset-top, 0px) + 6px)",...(sx?{left:"calc(env(safe-area-inset-left, 0px) + 8px)"}:{right:"calc(env(safe-area-inset-right, 0px) + 8px)"}),zIndex:120,minWidth:44,minHeight:44,background:"none",border:"none",cursor:"pointer",fontSize:FS.body,color:"rgba(255,255,255,0.7)",lineHeight:1,fontFamily:"inherit"}}>{m?"🔇":"🔊"}</button>
+      style={{position:"fixed",top:"calc(env(safe-area-inset-top, 0px) + 6px)",...(sx?{left:"calc(env(safe-area-inset-left, 0px) + 8px)"}:{right:"calc(env(safe-area-inset-right, 0px) + 8px)"}),zIndex:120,minWidth:44,minHeight:44,background:"none",border:"none",cursor:"pointer",fontSize:FS.body,color:"rgba(255,255,255,0.7)",lineHeight:1,fontFamily:"inherit",
+        /* [giro 1295 · PO-1522] scorrendo la creazione l'altoparlante nudo finiva sopra il campo del nome e sopra «Aspetto calciatore»: ora e' un
+           tasto tondo con un fondo suo, che si legge come tasto galleggiante e non come testo sovrapposto. Rosso __CPM_NO_G1295 */
+        ...(window.__CPM_NO_G1295?{}:{top:"calc(env(safe-area-inset-top, 0px) + 20px)"/* sotto la striscia «Preparo i giocatori» (16 px, ritocchi-302): col fondo il tasto si vede, e la striscia non deve tagliarlo */,width:44,height:44,padding:0,borderRadius:RAD.pill,background:"rgba(10,12,18,0.72)",border:"1px solid rgba(255,255,255,0.14)",boxShadow:"0 2px 10px rgba(0,0,0,0.35)",display:"flex",alignItems:"center",justifyContent:"center"})}}>{m?"🔇":"🔊"}</button>
     {apri&&<PannelloAudio172 onClose={chiudi} nota="Le scelte valgono anche nelle Impostazioni" chiudi="Chiudi" etichetta="Audio"/>}
   </>);
 }
@@ -1034,9 +1039,20 @@ function AvvisoAggiornamento923(){
   );
 }
 
+/* [giro 1451 · PO-1678] TELEFONO IN ORIZZONTALE (844x390, 915x412): sotto i 900 px la barra di navigazione stava in basso e, con le
+   strisce Sostieni/Idee e la testata, lasciava al contenuto ~150 px su 390. In orizzontale basso (altezza <= 500, larghezza >= 640) si usa
+   la barra laterale del PC e del tablet orizzontale: stesse regole, stessa media query allargata. Rosso __CPM_NO_G1451 = barra in basso. */
+function _no1451(){return typeof window!=='undefined'&&!!window.__CPM_NO_G1451;}
+function _R1451(){return _no1451()?"(min-width:900px)":"(min-width:900px),(orientation:landscape) and (max-height:500px) and (min-width:640px)";}
+function _B1451(){return _no1451()?"(max-width:899px)":"(max-width:899px) and (min-height:501px),(max-width:639px),(orientation:portrait) and (max-width:899px)";}
+function _C1451(){return _no1451()?"(pointer:coarse) and (max-width:899px)":"(pointer:coarse) and (max-width:899px) and (min-height:501px),(pointer:coarse) and (max-width:639px),(pointer:coarse) and (orientation:portrait) and (max-width:899px)";}
 function App(){
   const[phase,setPhase]=useState("loading");
   if(phase!=="career")_TP235.c=null;/* [giro 235] fuori dalla carriera il tasto principale e' crema (src/11, tasto235) */
+  /* [giro 1295 · PO-1522] lo scorritore .cpm-scroll e' uno solo per tutte le fasi: chi scendeva nel menu per toccare «Nuova carriera»
+     arrivava alla creazione a meta' pagina, senza titolo ne' passi (misurato: scrollTop 743 su 744). Al cambio di fase fuori dalla carriera
+     e dalla partita (che hanno il loro ripristino) si riparte dall'alto. Rosso __CPM_NO_G1295. */
+  React.useLayoutEffect(()=>{try{if(window.__CPM_NO_G1295||phase==="career"||phase==="loading")return;const el=document.querySelector(".cpm-scroll");if(el)el.scrollTop=0;}catch(_e){}},[phase]);
   // [7.32.0 collaudo PO «il video deve essere anche RIVEDIBILE»] replay on-demand da qualunque schermata:
   //   i bottoni «Rivedi l'intro» (Home + Profilo) emettono l'evento 'cpm-replay-intro' → overlay sopra la fase corrente.
   const[showIntro,setShowIntro]=useState(false);
@@ -1229,10 +1245,10 @@ function App(){
         .cpm-root{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;}
         .cpm-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 8px calc(80px + env(safe-area-inset-bottom,0px));}
         @media(min-width:560px){.cpm-scroll{padding:14px 14px calc(80px + env(safe-area-inset-bottom,0px));}}
-        @media(min-width:900px){.cpm-scroll{padding:16px 24px 20px 244px;}}
+        @media${_R1451()}{.cpm-scroll{padding:16px 24px 20px 244px;}}
         @media(min-width:1280px){.cpm-scroll{padding:18px 48px 20px 268px;}}
         ${(typeof window!=='undefined'&&window.__CPM_NO_LARGO292)?'':`/* [giro 90 PO-292 D5, «Partita a tutto schermo»] dove la barra laterale NON c'e' (creazione, offerte, pre-partita, formazioni, partita) il margine riservato alla barra non serve: colonna centrata e piena. Rosso __CPM_NO_LARGO292. */
-        @media(min-width:900px){.cpm-root:not(:has(.cpm-nav-bar)) .cpm-scroll{padding-left:24px;}}
+        @media${_R1451()}{.cpm-root:not(:has(.cpm-nav-bar)) .cpm-scroll{padding-left:24px;}}
         @media(min-width:1280px){.cpm-root:not(:has(.cpm-nav-bar)) .cpm-scroll{padding-left:48px;}}`}
         ${_g300()?`/* [giro 300 PO-551] da PC «Inizia il provino» sta attaccato al contenuto: la schermata non si allunga a tutta altezza e il blocco del contenuto non cresce (misurato ~250 px di vuoto fra l'ultimo riquadro e il tasto). Al telefono resta la «schermata piena» del giro 115 (G184-02), col tasto in fondo. */
         [data-icona300]::before{content:attr(data-icona300);margin-right:6px;}/* [giro 300 PO-565] l'icona del tasto dei salienti e' un segno disegnato, non testo: il nome del tasto resta «Gioca solo i momenti salienti» per chi lo legge e per chi lo cerca */
@@ -1301,6 +1317,7 @@ function App(){
           .cpm-root:has(.cpm-home284) .cpm-scroll{padding-left:calc(220px / 1.12 + 24px)!important;padding-right:24px!important;}
           .cpm-home284{max-width:720px;margin-left:auto;margin-right:auto;justify-content:center;}
           .cpm-home284>.cpm-logo284{flex:0 0 auto!important;min-height:calc(32vh / 1.12);}
+          ${(typeof window!=="undefined"&&window.__CPM_NO_G1453)?"":`@media(max-height:900px){.cpm-home284>.cpm-logo284>div:last-child{padding-top:20px!important;padding-bottom:36px!important;}}`}/* [giro 1453 · PO-1680] la testata con lo stadio (padding sotto 128 per il prato) era alta 411 px anche su un PC da 768: 53,6% della finestra contro il 40% della scelta PO-542 «logo compatto, azioni in vista». Sotto i 900 px d'altezza meno prato. Rosso __CPM_NO_G1453 */
           .cpm-slots>:only-child{grid-column:1/-1;}
           .cpm-tasti284{display:flex;align-items:center;justify-content:center;gap:${SP.sm}px;font-size:${FS.body}px!important;}
           .cpm-tasti284 .kbd{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 ${SP.sm}px;font-size:${FS.bodyLg}px;border-radius:${RAD.sm}px;}
@@ -1323,7 +1340,7 @@ function App(){
         .cpm-nav-hint{display:none;}
         .cpm-nav-tabs button div:nth-child(3){display:none;}
         .cpm-nav-tabs{display:flex;align-items:stretch;backdrop-filter:blur(12px);border-top:1px solid #e2e8f0;padding-bottom:env(safe-area-inset-bottom,0px);}
-        @media(min-width:900px){
+        @media${_R1451()}{
           .cpm-nav-bar{position:fixed;top:0;left:0;bottom:0;right:auto;width:220px;transform:none;max-width:none;display:flex;flex-direction:column;border-right:1px solid rgba(100,116,139,0.18);border-bottom:none;}
           .cpm-nav-hint{display:none;}
           .cpm-nav-tabs{flex:1;flex-direction:column;border-top:none;border-bottom:none;overflow-y:auto;padding-top:8px;}
@@ -1334,8 +1351,8 @@ function App(){
           .cpm-nav-tabs button div:nth-child(3){display:none;}
           .cpm-nav-lang{display:none;}
         }
-        ${(typeof window!=='undefined'&&window.__CPM_NO_G97D17)?'':'@media(min-width:900px){.cpm-nav-strisce{order:2;flex-direction:column;flex-shrink:0;border-top:1px solid rgba(100,116,139,0.18)!important;}.cpm-nav-strisce>button{flex:none!important;width:100%;text-align:left;padding-left:16px!important;padding-right:16px!important;border-left:none!important;}.cpm-nav-strisce>button+button{border-top:1px solid rgba(100,116,139,0.18)!important;}}'}/* [giro 97 PO-299 D17] su PC e tablet orizzontale le due strisce Sostieni/Idee stavano affiancate in cima alla sidebar, 122 px ciascuna e troncate («Sostieni il pro…»): ora una sotto l'altra, a tutta larghezza, in fondo alla sidebar. Rosso __CPM_NO_G97D17 */
-        ${(typeof window!=='undefined'&&window.__CPM_NO_G97D16)?'':'@media(pointer:coarse){.cpm-t40:not([style*="position"]){position:relative;}.cpm-t40::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,'+(_no108("44")?42:44)+'px);height:max(100%,'+(_no108("44")?42:44)+'px);transform:translate(-50%,-50%);}.cpm-t40i{min-height:42px;}.cpm-tabs40>button{min-height:42px;}.cpm-gap40{gap:12px!important;}.cpm-t40h{min-height:40px!important;}.cpm-scroll .cpm-t40h{min-height:36px!important;}.cpm-nav-strisce>.cpm-t40::after{top:auto;bottom:0;transform:translateX(-50%);}}@media(pointer:coarse) and (max-width:899px){.cpm-root:has(.cpm-nav-bar) .cpm-scroll{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));}}'}/* [giro 97 PO-299 D16] al tocco i tasti sotto i 40 px (Salva 23, strisce 26, Licenzia 24, Calendario 16, testate delle fisarmoniche 31-36, x delle finestre): .cpm-t40 allarga SOLO l'area che riceve il tocco (pseudo-elemento trasparente centrato, 42x42 minimo), la grafica e lo spazio fra i box del giro 91 non cambiano. Dove il tasto taglia il contenuto (overflow) o e' un campo di testo serve l'altezza vera: .cpm-tabs40 (linguette) e .cpm-t40i (campi). Le strisce allargano solo VERSO L'ALTO (sotto c'e' la barra dei tab, che le copriva e non va derubata); .cpm-gap40 allarga lo spazio fra due tasti attaccati (- e + dello staff, 5 px) che si rubavano l'area a vicenda. In fondo alla colonna 16 px d'aria in piu' (80 -> 96): l'area allargata delle strisce sale di ~18 px sopra la barra e copriva l'ultima riga a fine scorrimento (Milestone 36 px). Le testate delle fisarmoniche (.cpm-t40h) stanno a 0-8 px l'una dall'altra e le aree allargate si coprivano: li' serve l'altezza vera, 36 px dentro la .cpm-scroll (zoom 1,12 = 40 a schermo) e 40 fuori. Rosso __CPM_NO_G97D16 */
+        ${(typeof window!=='undefined'&&window.__CPM_NO_G97D17)?'':'@media'+_R1451()+'{.cpm-nav-strisce{order:2;flex-direction:column;flex-shrink:0;border-top:1px solid rgba(100,116,139,0.18)!important;}.cpm-nav-strisce>button{flex:none!important;width:100%;text-align:left;padding-left:16px!important;padding-right:16px!important;border-left:none!important;}.cpm-nav-strisce>button+button{border-top:1px solid rgba(100,116,139,0.18)!important;}}'}/* [giro 97 PO-299 D17] su PC e tablet orizzontale le due strisce Sostieni/Idee stavano affiancate in cima alla sidebar, 122 px ciascuna e troncate («Sostieni il pro…»): ora una sotto l'altra, a tutta larghezza, in fondo alla sidebar. Rosso __CPM_NO_G97D17 */
+        ${(typeof window!=='undefined'&&window.__CPM_NO_G97D16)?'':'@media(pointer:coarse){.cpm-t40:not([style*="position"]){position:relative;}.cpm-t40::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,'+(_no108("44")?42:44)+'px);height:max(100%,'+(_no108("44")?42:44)+'px);transform:translate(-50%,-50%);}.cpm-t40i{min-height:42px;}.cpm-tabs40>button{min-height:42px;}.cpm-gap40{gap:12px!important;}.cpm-t40h{min-height:40px!important;}.cpm-scroll .cpm-t40h{min-height:36px!important;}.cpm-nav-strisce>.cpm-t40::after{top:auto;bottom:0;transform:translateX(-50%);}}@media'+_C1451()+'{.cpm-root:has(.cpm-nav-bar) .cpm-scroll{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));}}'}/* [giro 97 PO-299 D16] al tocco i tasti sotto i 40 px (Salva 23, strisce 26, Licenzia 24, Calendario 16, testate delle fisarmoniche 31-36, x delle finestre): .cpm-t40 allarga SOLO l'area che riceve il tocco (pseudo-elemento trasparente centrato, 42x42 minimo), la grafica e lo spazio fra i box del giro 91 non cambiano. Dove il tasto taglia il contenuto (overflow) o e' un campo di testo serve l'altezza vera: .cpm-tabs40 (linguette) e .cpm-t40i (campi). Le strisce allargano solo VERSO L'ALTO (sotto c'e' la barra dei tab, che le copriva e non va derubata); .cpm-gap40 allarga lo spazio fra due tasti attaccati (- e + dello staff, 5 px) che si rubavano l'area a vicenda. In fondo alla colonna 16 px d'aria in piu' (80 -> 96): l'area allargata delle strisce sale di ~18 px sopra la barra e copriva l'ultima riga a fine scorrimento (Milestone 36 px). Le testate delle fisarmoniche (.cpm-t40h) stanno a 0-8 px l'una dall'altra e le aree allargate si coprivano: li' serve l'altezza vera, 36 px dentro la .cpm-scroll (zoom 1,12 = 40 a schermo) e 40 fuori. Rosso __CPM_NO_G97D16 */
         @media(max-width:380px){
           .cpm-scroll{padding-left:6px!important;padding-right:6px!important;}
         }
@@ -1361,13 +1378,13 @@ function App(){
         .cpm-v2nav .cpm-nav-tabs button:not(.cpm-tab-act) div{color:${TINTE.sec}!important;}
         .cpm-v2nav .cpm-nav-strisce{background:${TINTE.sup}!important;border:1px solid ${TINTE.bordo}!important;border-bottom:none!important;border-radius:20px 20px 0 0;}
         .cpm-v2nav:has(.cpm-nav-strisce) .cpm-nav-tabs{border-top-left-radius:0;border-top-right-radius:0;border-top-color:${TINTE.anello}!important;}
-        @media(max-width:899px){
+        @media${_B1451()}{
           .cpm-v2nav{background:${TINTE.bg};padding:6px 12px calc(10px + env(safe-area-inset-bottom,0px));}
           .cpm-v2nav .cpm-nav-tabs{padding-bottom:5px!important;}
           @media(max-width:380px){.cpm-v2nav{padding-left:0;padding-right:0;}.cpm-v2nav .cpm-nav-tabs,.cpm-v2nav .cpm-nav-strisce{border-left:none!important;border-right:none!important;border-radius:0!important;}.cpm-v2nav .cpm-nav-tabs{padding:2px!important;gap:0;}.cpm-v2nav .cpm-nav-tabs button{padding-left:0!important;padding-right:0!important;min-width:41px!important;}}/* a 360 px i 12 px di margine stringevano le voci a 32,9 px e lo spazio fra le etichette a 12,4 (barra-360-72): sotto i 380 px la barra torna a filo dei bordi */
           .cpm-root:has(.cpm-v2nav) .cpm-scroll{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))!important;}/* barra V2 alta ~124 px con le strisce (6+40+62+16): a 112 l'ultima fisarmonica restava sotto la barra (schermate-97 D16, 35-39 px) */
         }
-        @media(min-width:900px){
+        @media${_R1451()}{
           .cpm-v2nav{background:${TINTE.inc};border-right:1px solid ${TINTE.bordo}!important;padding:16px 8px;gap:12px;}
           .cpm-v2nav .cpm-nav-tabs{background:transparent!important;border:none!important;border-radius:0;padding:0!important;gap:4px;}
           .cpm-v2nav .cpm-nav-tabs button{min-height:46px;border-radius:12px;padding:0 14px!important;flex-direction:row!important;justify-content:flex-start;gap:10px;}
@@ -1378,7 +1395,16 @@ function App(){
           .cpm-v2nav .cpm-nav-strisce{background:transparent!important;border:none!important;border-radius:0;gap:8px;}
           .cpm-v2nav .cpm-nav-strisce>button{background:${TINTE.sup}!important;border:none!important;border-radius:12px;min-height:44px;text-align:center!important;font-size:14px!important;font-weight:600!important;}
           .cpm-v2nav:has(.cpm-nav-strisce) .cpm-nav-tabs{border-top:none!important;}
-        }`}
+        }
+        ${(typeof window!=="undefined"&&window.__CPM_NO_G1450)?"":`@media(min-width:900px) and (max-height:520px)${_no1451()?"":",(orientation:landscape) and (max-height:500px) and (min-width:640px)"}{
+          .cpm-v2nav{padding:8px 8px;gap:6px;}
+          .cpm-v2nav .cpm-nav-tabs{gap:2px;padding-top:0!important;}
+          .cpm-v2nav .cpm-nav-tabs button{min-height:36px;height:36px;flex:0 0 36px!important;}
+          .cpm-v2nav .cpm-nav-strisce{gap:6px;}
+          .cpm-v2nav .cpm-nav-strisce>button{min-height:34px!important;padding-top:4px!important;padding-bottom:4px!important;}
+        }`}/* [giro 1450 · PO-1677] telefono in orizzontale (915x412): sei voci da 46 px piu' le due strisce da 44 non entravano in 412 px e
+           «Ufficio» finiva sotto «Sostieni il progetto», raggiungibile solo scorrendo una barra che non sembra scorrevole. Sotto i 520 px
+           d'altezza voci da 36 e strisce da 34 (x1,12 di zoom a schermo: 40 e 38): tutto a vista. Rosso __CPM_NO_G1450 = come prima. */`}
       `}</style>
       <Notif msg={appMsg?.msg} color={appMsg?.color}/>
       <div className="cpm-scroll">{ch}</div>
@@ -1605,23 +1631,50 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
    il gioco registra da solo, mentre si gioca normalmente: durata dei fotogrammi per momento (menu, scena 3D, partita in gioco fluido,
    highlight), compiti lunghi del filo principale, memoria JS (dove il browser la dice) e i dati del telefono. Un tasto «📊» in basso a
    sinistra apre il riepilogo con «Copia» (testo da incollare in chat) e «Azzera». Spento, non esiste: nessun ciclo, nessun tasto. */
+/* [giro 1250 · PO-1477] INTERRUTTORE NELLE OPZIONI e AVVII DELLA PARTITA. Dall'app di Google Play non si scrive un indirizzo: la misura si
+   accende e si spegne anche dalla card «📊 Misura prestazioni» delle Opzioni (Misura1250, stessa chiave cpm-misura1075), subito, senza
+   ricaricare. Accesa, conta anche ogni avvio di partita col 3D: secondi dell'attesa «Si entra in campo» (dal tocco a quando si toglie) e i
+   pezzi della preparazione (_w720: corpi, panchina, trame, compilazione, prova) fatti prima del tocco e dopo. Rosso __CPM_NO_G1250M
+   (niente card, niente conteggio degli avvii). Guardiano misura-1250. */
+function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M);}
 (function misura1075(){try{if(typeof window==='undefined'||typeof document==='undefined')return;const q=new URLSearchParams(location.search||'');
   const v=q.get('misura');if(v==='1')localStorage.setItem('cpm-misura1075','1');else if(v==='0')localStorage.removeItem('cpm-misura1075');
-  if(localStorage.getItem('cpm-misura1075')!=='1')return;
-  const M=window.__CPM_M1075={t0:performance.now(),k:{},mem:0,ultimo3d:-1e9,v:(typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?')};
-  try{const O=THREE&&THREE.WebGLRenderer;if(O&&!O.__m1075){const N=function(o){const r=new O(o);const R=r.render;r.render=function(sc,c){if(sc&&sc.isScene)M.ultimo3d=performance.now();return R.apply(this,arguments);};return r;};N.prototype=O.prototype;N.__m1075=true;Object.keys(O).forEach(k=>{try{N[k]=O[k];}catch(_e){}});THREE.WebGLRenderer=N;}}catch(_e){}
+  window.__CPM_AVVIA1075=avvia;if(localStorage.getItem('cpm-misura1075')!=='1')return;avvia();
+  function avvia(){if(window.__CPM_M1075&&!window.__CPM_M1075.spento)return;
+  const M=window.__CPM_M1075={t0:performance.now(),k:{},mem:0,ultimo3d:-1e9,v:(typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?'),avvii:[]};
+  try{const O=THREE&&THREE.WebGLRenderer;if(O&&!O.__m1075){const N=function(o){const r=new O(o);const R=r.render;r.render=function(sc,c){if(sc&&sc.isScene)M.ultimo3d=performance.now();if(window.__CPM_NO_G1466)return R.apply(this,arguments);/* [giro 1466 · PO-1693] compilazione grafica: un fotogramma che aggiunge programmi li compila dentro render (prova del primo fotogramma, sala stampa: giri 1463/1465); qui si misura sul telefono vero */const PG=r.info&&r.info.programs,p0=PG?PG.length:0,t=performance.now();try{return R.apply(this,arguments);}finally{try{const p1=PG?PG.length:0;if(p1>p0){const d=performance.now()-t,L=M.comp1466||(M.comp1466={}),k=chiave(),e=L[k]||(L[k]={f:0,p:0,tot:0,max:0});e.f++;e.p+=p1-p0;e.tot+=d;if(d>e.max)e.max=d;}}catch(_e){}}};return r;};N.prototype=O.prototype;N.__m1075=true;Object.keys(O).forEach(k=>{try{N[k]=O[k];}catch(_e){}});THREE.WebGLRenderer=N;}}catch(_e){}
   const chiave=()=>{let f='';try{f=String(window.__CPM_FASE496||'');}catch(_e){}const tre=performance.now()-M.ultimo3d<250;
     if(f==='playing')return 'partita · gioco fluido';if(/^hl_/.test(f))return 'partita · highlight';if(f)return 'partita · '+f;return tre?'scena 3D':'menu';};
   const voce=k=>M.k[k]||(M.k[k]={n:0,ms:0,b:[0,0,0,0],lt:0,ltMs:0,ltMax:0});/* b: >33 · >50 · >100 · >250 ms */
-  let tp=performance.now();const f=now=>{const d=now-tp;tp=now;if(d>0&&d<5000&&!document.hidden){const e=voce(chiave());e.n++;e.ms+=d;if(d>33)e.b[0]++;if(d>50)e.b[1]++;if(d>100)e.b[2]++;if(d>250)e.b[3]++;}requestAnimationFrame(f);};requestAnimationFrame(f);
-  try{new PerformanceObserver(l=>{for(const x of l.getEntries()){const e=voce(chiave());e.lt++;e.ltMs+=x.duration;if(x.duration>e.ltMax)e.ltMax=x.duration;}}).observe({type:'longtask',buffered:false});}catch(_e){}
-  setInterval(()=>{try{const m=performance.memory&&performance.memory.usedJSHeapSize;if(m&&m>M.mem)M.mem=m;}catch(_e){}},5000);
+  let tp=performance.now();const f=now=>{const d=now-tp;tp=now;if(d>0&&d<5000&&!document.hidden){const e=voce(chiave());e.n++;e.ms+=d;if(d>33)e.b[0]++;if(d>50)e.b[1]++;if(d>100)e.b[2]++;if(d>250)e.b[3]++;}if(!M.spento)requestAnimationFrame(f);};requestAnimationFrame(f);
+  try{const ob=new PerformanceObserver(l=>{if(M.spento){try{ob.disconnect();}catch(_e){}return;}for(const x of l.getEntries()){const e=voce(chiave());e.lt++;e.ltMs+=x.duration;if(x.duration>e.ltMax)e.ltMax=x.duration;}});ob.observe({type:'longtask',buffered:false});}catch(_e){}
+  const timers=[];M.ferma=()=>{M.spento=true;timers.forEach(clearInterval);try{const b=document.getElementById('m1075b');if(b)b.remove();const p=document.getElementById('m1075p');if(p)p.remove();}catch(_e){}};
+  if(_g1250m()){/* avvii della partita (giro 1250) */try{if(!window.__CPM_W720)window.__CPM_W720={n:0,log:[]};else if(!window.__CPM_W720.log)window.__CPM_W720.log=[];}catch(_e){}
+    timers.push(setInterval(()=>{try{const a=window.__CPM_ATT703V;if(!a||a.clic==null||a.tolta==null||a.m1250)return;a.m1250=1;const W=window.__CPM_W720,pr={},dp={};
+      if(W&&W.log){for(const [k,ms,t] of W.log){if(t>a.tolta+50)continue;const o=t<a.clic?pr:dp;o[k]=(o[k]||0)+ms;}W.log=W.log.filter(x=>x[2]>a.tolta+50);}
+      M.avvii.push({s:(a.tolta-a.clic)/1000,pr,dp});if(M.avvii.length>12)M.avvii.shift();}catch(_e){}},500));}
+  if(!window.__CPM_NO_G1416){try{const G=M.glb1416={tel:0,rete:0,mb:0,lenti:0};const ob2=new PerformanceObserver(l=>{if(M.spento){try{ob2.disconnect();}catch(_e){}return;}for(const x of l.getEntries()){if(!/\.(glb|webp)(\?|$)/i.test(x.name||''))continue;const d=x.decodedBodySize||0,t=x.transferSize||0;if(d>0&&t<0.05*d)G.tel++;else{G.rete++;G.mb+=t/1048576;}if(x.duration>10000)G.lenti++;}});ob2.observe({type:'resource',buffered:true});}catch(_e){}}/* [giro 1416] modelli dal telefono (cache, o solo ricontrollati) o scaricati */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1461)){/* [giro 1461 · PO-1688] letture di pixel: col Chrome 161 simulato la PRIMA getImageData da una tela della scheda costa ~2 s (giro 1424); qui si misura sul telefono vero. Solo con la misura accesa, tolto da M.ferma */
+    try{const L=M.pix1461={};const avv=(P,nome,k)=>{const o=P&&P[nome];if(!o||o.__m1461)return;const w=function(){const t=performance.now();try{return o.apply(this,arguments);}finally{const d=performance.now()-t,e=L[k]||(L[k]={n:0,prima:d,dove:chiave(),max:0,tot:0});e.n++;e.tot+=d;if(d>e.max)e.max=d;}};w.__m1461=true;P[nome]=w;(M.tolti1461=M.tolti1461||[]).push(()=>{P[nome]=o;});};
+      avv(window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype,'getImageData','tela 2D');
+      avv(window.WebGLRenderingContext&&WebGLRenderingContext.prototype,'readPixels','3D');
+      avv(window.WebGL2RenderingContext&&WebGL2RenderingContext.prototype,'readPixels','3D');
+      const F=M.ferma;M.ferma=()=>{(M.tolti1461||[]).forEach(x=>{try{x();}catch(_e){}});F();};}catch(_e){}}
+  timers.push(setInterval(()=>{try{const m=performance.memory&&performance.memory.usedJSHeapSize;if(m&&m>M.mem)M.mem=m;}catch(_e){}},5000));
   const testo=()=>{const r=[];const n=navigator;r.push('Korward Elite '+M.v+' · misura giro 1075');
     r.push('telefono: '+(n.userAgent||'').replace(/^Mozilla\/5\.0 \(/,'').slice(0,90));
     r.push('schermo '+screen.width+'x'+screen.height+' · DPR '+(window.devicePixelRatio||1)+' · CPU '+(n.hardwareConcurrency||'?')+' · RAM '+(n.deviceMemory||'?')+' GB · memoria JS max '+(M.mem?Math.round(M.mem/1048576)+' MB':'n.d.'));
     r.push('minuti registrati: '+((performance.now()-M.t0)/60000).toFixed(1));
     for(const [k,e] of Object.entries(M.k)){if(!e.n)continue;const p=x=>(100*x/e.n).toFixed(0)+'%';
       r.push(k+': '+e.n+' fot · media '+(e.ms/e.n).toFixed(0)+' ms ('+(1000*e.n/e.ms).toFixed(0)+' fps) · lenti >50 '+p(e.b[1])+' >100 '+p(e.b[2])+' >250 '+p(e.b[3])+' · blocchi '+e.lt+' ('+(e.ltMs/1000).toFixed(1)+' s, max '+Math.round(e.ltMax)+' ms)');}
+    const pz=o=>Object.entries(o).sort((x,y)=>y[1]-x[1]).map(([k,ms])=>k+' '+(ms/1000).toFixed(1)).join(', ')||'-';
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G1416)){/* [giro 1416 · PO-1643] corpi di riserva a schermo (src/12 _ris1416) e modelli 3D dal telefono o dalla rete */
+      const R=window.__CPM_RIS1416;r.push(R&&R.volte?('corpi di riserva a schermo: '+R.volte+' volte, '+R.s.toFixed(0)+' s · perché: '+Object.entries(R.mot).map(([k,v])=>k+' '+v.toFixed(0)+' s').join(', ')+' · dove: '+Object.entries(R.fasi).map(([k,v])=>k+' '+v.toFixed(0)+' s').join(', ')+' · chi: '+Object.keys(R.chi).slice(0,4).join(', ')):'corpi di riserva a schermo: mai');
+      const G=M.glb1416;if(G)r.push('modelli 3D: '+G.tel+' dal telefono, '+G.rete+' dalla rete ('+(G.mb).toFixed(1)+' MB)'+(G.lenti?' · '+G.lenti+' file oltre 10 s':''));
+      if(window.__CPM_VIA1200)r.push('partita partita dopo 20 s di attesa coi modelli quasi pronti: '+window.__CPM_VIA1200+' volte');if(window.__CPM_GLLOST)r.push('contesto grafico perso: '+window.__CPM_GLLOST+' volte, ripristinato '+(window.__CPM_GLRESTORED|0));}
+    if(M.comp1466){const P=Object.entries(M.comp1466);r.push(P.length?'compilazione grafica: '+P.map(([k,e])=>k+' '+e.p+' programmi in '+e.f+' fotogrammi, totale '+(e.tot/1000).toFixed(1)+' s, max '+Math.round(e.max)+' ms').join(' · '):'compilazione grafica: nessuna');}else if(!window.__CPM_NO_G1466)r.push('compilazione grafica: nessuna');
+    if(M.pix1461){const P=Object.entries(M.pix1461);r.push(P.length?'letture di pixel: '+P.map(([k,e])=>k+' prima '+Math.round(e.prima)+' ms ('+e.dove+') · '+e.n+' volte, max '+Math.round(e.max)+' ms, totale '+(e.tot/1000).toFixed(1)+' s').join(' · '):'letture di pixel: nessuna');}
+    (M.avvii||[]).forEach((a,i)=>r.push('avvio partita '+(i+1)+': attesa '+a.s.toFixed(1)+' s · dopo il tocco: '+pz(a.dp)+' · prima del tocco: '+pz(a.pr)));
     return r.join('\n');};
   M.testo=testo;
   const monta=()=>{if(!document.body||document.getElementById('m1075b'))return;const b=document.createElement('button');b.id='m1075b';b.type='button';b.textContent='📊';b.setAttribute('aria-label','Misura delle prestazioni');
@@ -1635,8 +1688,20 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
       t('Azzera',()=>{M.k={};M.mem=0;M.t0=performance.now();pre.textContent=testo();});t('Chiudi',()=>pn.remove());
       pn.appendChild(riga);document.body.appendChild(pn);};
     document.body.appendChild(b);};
-  if(document.body)monta();else document.addEventListener('DOMContentLoaded',monta);setInterval(monta,3000);
+  if(document.body)monta();else document.addEventListener('DOMContentLoaded',monta);timers.push(setInterval(monta,3000));
+  }
 }catch(_e){}})();
+function Misura1250(){const [on,setOn]=React.useState(()=>{try{return localStorage.getItem('cpm-misura1075')==='1';}catch(_e){return false;}});
+  const cambia=()=>{const v=!on;try{if(v){localStorage.setItem('cpm-misura1075','1');if(window.__CPM_AVVIA1075)window.__CPM_AVVIA1075();}else{localStorage.removeItem('cpm-misura1075');const M=window.__CPM_M1075;if(M&&M.ferma)M.ferma();}}catch(_e){}setOn(v);};
+  return(<Card data-cpm="misura1250" style={{padding:'12px 14px'}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>📊 Misura</div>
+    <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10}}>
+      <span style={{display:'flex',flexDirection:'column',minWidth:0}}><span style={{fontSize:FS.small,color:TH.text,fontWeight:600}}>Misura prestazioni</span><span style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.35}}>Registra la fluidità e i tempi di avvio delle partite. Il tasto 📊 in basso a sinistra mostra il riepilogo da copiare.</span></span>
+      <button role="switch" aria-checked={!!on} aria-label="Misura prestazioni" data-cpm="misura1250-tasto" onClick={cambia} className={_g114()?"cpm-t40":undefined} style={{width:42,height:24,borderRadius:RAD.md,border:'none',cursor:'pointer',background:on?TH.success:TH.cardBorder,position:'relative',flexShrink:0}}>
+        <span style={{position:'absolute',top:2,left:on?20:2,width:20,height:20,borderRadius:'50%',background:'#fff',transition:'left .2s',boxShadow:'0 1px 3px rgba(0,0,0,.3)'}}/>
+      </button>
+    </div>
+  </Card>);}
 /* [stress da player] UNA FINESTRA ALLA VOLTA (arbitro sul DOM, vale per TUTTI i veli .cpm-velo150: Modal, finestre-impulso, momento, intervista).
    Si vede solo il velo col z-index piu' alto (a parita' l'ultimo nel DOM); gli altri restano montati (stato intatto) con data-nascosto1160 e
    tornano quando quello sopra si chiude. Prima a stagione 16 si sovrapponevano 3-4 schede. Non osserva gli attributi (niente anelli). Rosso __CPM_NO_G1160. */

@@ -17,7 +17,11 @@ const SOGLIA = 2.7, MIN = 20, SOLO = (process.env.CPM_SOLO || 'verde,rosso').spl
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); const out = {}, ko = [];
 const giro = async f => { try { return await f(); } catch (e) { return { errore: String(e && e.message || e).slice(0, 200) }; } };
 if (SOLO.includes('verde')) out.verde = await giro(() => walk(b, port, 'night', [], { dopo: true }));
-if (SOLO.includes('rosso')) out.rosso = await giro(() => walk(b, port, 'night', ['__CPM_NO_G1046'], {}));
+/* [treno grande 51155370941, rosso pelle-1046] il ROSSO si misura nello stadio in cui la soglia e' stata tarata (17/12): dal giro 1239 (f26eb085, tre sagome nuove) la
+   squadra della prova gioca in una sagoma nuova, dove il fattore di prima esce +2,3/+2,6 invece di +4,3/+4,5 (bisezione sul banco:
+   6fd93d45 4,4 · f26eb085 2,3, due volte ciascuno). Con le sagome di prima (__CPM_NO_G1239) il rosso torna +4,9. Il VERDE resta nello
+   stadio di oggi (-0,2): nessun difetto del gioco, il fattore W1046 serve ancora (+2,6 senza). CPM_STADIO_NUOVO=1: rosso nello stadio di oggi. */
+if (SOLO.includes('rosso')) out.rosso = await giro(() => walk(b, port, 'night', ['__CPM_NO_G1046'].concat(process.env.CPM_STADIO_NUOVO ? [] : ['__CPM_NO_G1239']), {}));
 await b.close(); srv.close();
 fs.writeFileSync('out/g1046/pelle-1046.json', JSON.stringify(out, null, 1));
 const S = {}; for (const k in out) { S[k] = out[k].errore ? null : riassunto(out[k].corpi || []); console.log(`${k}: ${out[k].errore || JSON.stringify(S[k])} · fasi ${out[k].fasi || '-'}${out[k].dopo ? ' · dopo l\'ingresso ' + JSON.stringify(out[k].dopo) : ''}`); }

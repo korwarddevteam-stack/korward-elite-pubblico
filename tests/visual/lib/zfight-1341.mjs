@@ -1,0 +1,34 @@
+/* [giro 1241 · PO-1468, estratto al giro 1341] CENSIMENTO DELLE FACCE CHE SI CONTENDONO LA PROFONDITA' sulla scena catturata in window.__ZS / __ZC
+   (vedi zfight-1241.mjs per il criterio). censisci(page, GAP) torna { facce, mossi, coppie[], near, z1241 }. Chi lo usa fotografa prima le matrici
+   in window.__ZM (fotografaMatrici) e aspetta ~0,7 s: i mesh che si sono mossi non si giudicano. */
+export async function fotografaMatrici(page) { await page.evaluate(() => { const M = window.__ZM = new Map(); if (window.__ZS) { window.__ZS.updateMatrixWorld(true); window.__ZS.traverse(o => { if (o.isMesh) M.set(o.uuid, o.matrixWorld.elements.map(v => v.toFixed(4)).join()); }); } }); }
+export async function censisci(page, GAP) { return page.evaluate(GAP => { const T = THREE, S = window.__ZS, C = window.__ZC; if (!S) return { errore: 'scena non disegnata' }; S.updateMatrixWorld(true);
+    const P = [], a = new T.Vector3(), b2 = new T.Vector3(), c = new T.Vector3(), n = new T.Vector3(), e1 = new T.Vector3(), e2 = new T.Vector3();
+    const nomeDi = o => { const s = []; let x = o; for (let i = 0; i < 3 && x; i++, x = x.parent) s.push((x.name || x.type) + (x.geometry ? ':' + x.geometry.type.replace('Geometry', '') + (x.geometry.parameters ? '(' + Object.values(x.geometry.parameters).slice(0, 3).map(v => typeof v === 'number' ? +v.toFixed(2) : '').join(',') + ')' : '') + (x.material && x.material.color ? '#' + x.material.color.getHexString() + (x.geometry.attributes.position ? '/' + x.geometry.attributes.position.count + 'v' : '') : '') : '')); return s.join('<'); };
+    let vis = o => { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
+    let mossi = 0; S.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || !vis(o)) return; if (window.__ZM && window.__ZM.get(o.uuid) !== o.matrixWorld.elements.map(v => v.toFixed(4)).join()) { mossi++; return; } const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || m.depthTest === false || m.depthWrite === false || m.polygonOffset || (m.transparent && m.opacity < 0.05)) return;
+      const g = o.geometry; if (!g || !g.attributes || !g.attributes.position) return; const pos = g.attributes.position, idx = g.index; const nt = idx ? idx.count / 3 : pos.count / 3; if (nt > 4000) return;
+      const pl = new Map(); const mw = o.matrixWorld;
+      for (let t = 0; t < nt; t++) { const i0 = idx ? idx.getX(3 * t) : 3 * t, i1 = idx ? idx.getX(3 * t + 1) : 3 * t + 1, i2 = idx ? idx.getX(3 * t + 2) : 3 * t + 2;
+        a.fromBufferAttribute(pos, i0).applyMatrix4(mw); b2.fromBufferAttribute(pos, i1).applyMatrix4(mw); c.fromBufferAttribute(pos, i2).applyMatrix4(mw);
+        e1.subVectors(b2, a); e2.subVectors(c, a); n.crossVectors(e1, e2); const ar = n.length() / 2; if (ar < 1e-5) continue; n.normalize();
+        const k = [Math.round(n.x * 50), Math.round(n.y * 50), Math.round(n.z * 50), Math.round(n.dot(a) * 1000)].join(',');
+        let q = pl.get(k); if (!q) { q = { n: n.clone(), d: n.dot(a), pts: [] }; pl.set(k, q); } q.pts.push(a.clone(), b2.clone(), c.clone()); }
+      for (const q of pl.values()) { const u = Math.abs(q.n.y) < 0.9 ? new T.Vector3(0, 1, 0).cross(q.n).normalize() : new T.Vector3(1, 0, 0).cross(q.n).normalize(); const v = new T.Vector3().crossVectors(q.n, u);
+        const cen = q.pts.reduce((s, p) => s.add(p), new T.Vector3()).multiplyScalar(1 / q.pts.length);
+        let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const p of q.pts) { const x = p.dot(u), y = p.dot(v); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+        if (C && m.side !== T.DoubleSide && q.n.dot(C.getWorldPosition(new T.Vector3()).sub(cen)) <= 0) continue;/* faccia di spalle alla camera: scartata dal disegno */
+        P.push({ o, nome: nomeDi(o), n: q.n, d: q.d, u, v, r: [x0, x1, y0, y1], cen, look: (m.color ? m.color.getHexString() : '') + '|' + (m.map ? m.map.uuid : '') + '|' + (m.emissive ? m.emissive.getHexString() : '') }); } });
+    const out = [];
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const A = P[i], B = P[j]; if (A.o === B.o || A.look === B.look) continue;/* stesso aspetto: il lampeggio non si vede */ if (A.n.dot(B.n) < 0.9998) continue;/* entro ~1°: due facce piu' inclinate fra loro si toccano su una riga, non si contendono un'area (le faccette di due gusci curvi a 9 mm) */ const gap = Math.abs(A.d - B.d); if (gap > GAP) continue;
+      const bx = [], by = []; for (const p of [[B.r[0], B.r[2]], [B.r[1], B.r[3]]]) {} /* rettangolo di B nella base di A: i 4 angoli */
+      const cor = []; for (const x of [B.r[0], B.r[1]]) for (const y of [B.r[2], B.r[3]]) { const w = B.u.clone().multiplyScalar(x).add(B.v.clone().multiplyScalar(y)); cor.push([w.dot(A.u), w.dot(A.v)]); }
+      const X0 = Math.max(A.r[0], Math.min(...cor.map(p => p[0]))), X1 = Math.min(A.r[1], Math.max(...cor.map(p => p[0]))), Y0 = Math.max(A.r[2], Math.min(...cor.map(p => p[1]))), Y1 = Math.min(A.r[3], Math.max(...cor.map(p => p[1])));
+      const ov = (X1 - X0) * (Y1 - Y0); if (!(X1 > X0 && Y1 > Y0) || ov < 0.0004) continue;
+      const dist = C ? A.cen.distanceTo(C.getWorldPosition(new T.Vector3())) : 0;
+      const res16 = dist * dist / ((C && C.near || 0.1) * 65536);/* passo della profondita' a 16 bit a quella distanza */ if (gap > Math.max(0.0005, 3 * res16)) continue;
+      out.push({ gap: +(gap * 1000).toFixed(1), ov: +(ov * 1e4).toFixed(0), dist: +dist.toFixed(1), a: A.nome, b: B.nome, dove: A.cen.toArray().map(x => +x.toFixed(2)) }); }
+    out.sort((x, y) => x.gap - y.gap); return { facce: P.length, mossi, coppie: out, near: C && C.near, z1241: window.__CPM_Z1241 || null }; }, GAP); }
+/* cattura scena e camera dell'ultimo renderer.render di una scena (anche per i renderer creati DOPO: si aggancia a THREE quando arriva) */
+export const CATTURA = () => { const aggancia = T => { if (!T || T.__z1341 || !T.WebGLRenderer) return T; const O = T.WebGLRenderer; const N = function (x) { const r = new O(x); const R = r.render.bind(r); r.render = (s, cm) => { if (s && s.isScene && !(r.getRenderTarget && r.getRenderTarget())) { window.__ZS = s; window.__ZC = cm; window.__ZR = r; } if (window.__NEAR16 && cm && cm.isPerspectiveCamera) { if (cm.userData.n16 == null) cm.userData.n16 = cm.near; const n0 = cm.near; cm.near = cm.userData.n16 / 256; cm.updateProjectionMatrix(); const out = R(s, cm); cm.near = n0; cm.updateProjectionMatrix(); return out; } return R(s, cm); }; return r; }; N.prototype = O.prototype; try { T.WebGLRenderer = N; } catch (e) {} T.__z1341 = 1; return T; };
+  let cur = window.THREE; if (cur) aggancia(cur); else Object.defineProperty(window, 'THREE', { configurable: true, get() { return aggancia(cur); }, set(v) { cur = v; } }); };/* la UMD scrive THREE = {} e poi lo riempie: si aggancia al primo accesso col renderer gia' dentro */

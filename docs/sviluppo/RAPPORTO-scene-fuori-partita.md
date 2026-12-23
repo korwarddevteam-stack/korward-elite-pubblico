@@ -39,3 +39,278 @@ Foto prima e dopo, a 412 px, in project-files `giri/scene-fuori-partita/`.
 - (SF5, SF7, SF8 fatti; SF6 senza difetto.) Verdi anche dita-sf5, pavimento-sf7, palleggio-sf8, gala-1029, gala-3d, impegni-863.
 - Mani in primo piano (firma, infermeria, spot, spogliatoio, bordo campo): nessun difetto grave; l'eroe dello spot tiene le dita un po' chiuse ad anello (clip), lieve.
 - Intervista 3D: eroe a manichino bianco in posa a T, ma la scena e' codice morto (si monta solo col rosso `__CPM_NO963`): non toccata.
+
+## Giro 1241 · PO-1468 — oggetti che lampeggiano sui muri (Antonio 22/12 17:23)
+
+- **Difetto riprodotto:** in infermeria il cartello 0,42 m e la striscia «Area medica» stanno sullo stesso piano a z -2,37 (e il fondo piastrelle a 5 mm dal muro): con la camera in movimento le due facce si contendono la profondita' e il cartello «buca» la striscia a ogni passo (sonda `lampeggi-1241.mjs`, 16 foto a 60 ms: striscia magenta sul bordo cartello/striscia).
+- **Censimento in tutte le scene fuori partita** (`zfight-1241.mjs`, superfici ferme, facce entro 1° e 12 mm, oltre 4 cm², meno di 3 passi di una profondita' a 16 bit): senza correzione 231 coppie in 13 scene su 17 (pullman 100, presentazione 29, infermeria 27, fisio 25, firma 16, …).
+- **Correzione unica** `_antiZ1241` (src/16), chiamata prima del disegno in 15 scene: a 0,8 s, 4 s e 10 s (e quando entra un oggetto o una geometria nuova, al massimo 8 volte) trova le coppie e porta davanti con il `polygonOffset` la faccia che gia' sta davanti (a pari profondita' la piu' piccola). I solidi non prendono il termine di pendenza: la prima stesura spingeva i fianchi della cassetta del pronto soccorso dentro il coperchio e creava un lampeggio nuovo (visto in foto, corretto). Costo 3-55 ms per passata sul banco, 91 ms al massimo con CPU 4 volte piu' lenta, niente per fotogramma.
+- **Guardiano** `npm run lampeggi-1241`: verde 0 coppie in 17 scene; rosso `__CPM_NO_G1241` 52 coppie (infermeria + fisio).
+- **Altri verdi:** test:logic 81/81, partita-vera 2/2, infermeria-1018 (tutti i bracci).
+- **Da sapere:** `infermeria-1029` e' instabile anche senza questa modifica (2 rossi su 3 sulla base): la quota di bianco della foto e' 0 o 0,07 a seconda della corsa. Il ritiro non si disegna montato da solo, non misurato.
+- Foto: `giri/scene-fuori-partita/giro1241-infermeria-lampeggi-prima-dopo-412.png` (a sinistra senza correzione, in magenta i pixel che lampeggiano).
+
+## Giro 1340 · PO-1567 — il prato del filmato d'avvio a zig-zag
+
+- **Lavagna e grafici dell'infermeria** (richiesta del coordinatore): misurati con `lampeggi-1241.mjs CPM_CHI=1`, che risale all'oggetto di ogni pixel che lampeggia. Restano 33-41 pixel isolati sui bordi (pavimento, armadietto, cornici), nessuna trama che sfarfalla: niente da correggere.
+- **Galà vincitore, festa nello spogliatoio, ritiro (campo vivo)**: ora sono nel censimento. Senza correzione: ritiro 15 coppie, galà 3, festa 0. Con il 1241 sono tutte a 0, perché la correzione le copriva già.
+- **Filmato d'avvio (IntroCinematic, src/19)**: non passava dal rimedio. Le 8 strisce del prato stanno 1 cm sopra il campo e le linee 2 cm sopra: 23 coppie a 9-12 m. Sul banco (profondità a 24 bit) non si vede. Con la profondità di un telefono a 16 bit, emulata con `CPM_16=1` (piano vicino diviso per 256), le strisce si rompono a zig-zag. Ora `_antiZ1241(scene,'intro',renderer)` gira anche lì.
+- **Guardiano** `npm run lampeggi-1340`: verde 0 coppie, rosso `__CPM_NO_G1340` con 23 coppie. `lampeggi-1241` ora conta 21 scene, tutte a 0 (343 s).
+- **Altri verdi:** test:logic 81/81, intro-292, intro-118 e intro-spalle-428.
+- Foto: `giri/scene-fuori-partita/giro1340-intro-prato-prima-dopo-412.png`. Sopra prima, sotto dopo, con profondità da telefono.
+
+## Giro 1341 · PO-1568 — lampeggi dentro la partita 3D, profondità a 16 bit
+
+**Misura.** Stessa inquadratura disegnata due volte: profondità vera (24 bit) e profondità da telefono a 16 bit (piano vicino / 256). Un pixel che cambia è una faccia sbagliata che vince, e con la camera in moto è un lampeggio. Sei camere fisse in ogni stadio, corpi accesi.
+- A 24 bit non c'è niente da correggere: con la camera ferma spostata di 1 mm cambiano 150-280 pixel, ed è l'aliasing dei bordi sottili, uguale nei due bracci.
+- A 16 bit, di notte, i pixel sbagliati erano: quattro tribune 22.503 · ferro di cavallo 17.728 · arco 16.619 · collina 22.187 · borgo 12.460 · catino 22.943 · mattoni 26.093 · arena 20.001. Di giorno (arco) 42.441, con la pioggia (arco) 20.515. Sbagliano tetto e copertura, scale, maxischermo, sedili, cartelloni e sciarpate.
+
+**Causa.** La camera della partita ha il piano vicino a 10 cm e guarda tribune a 40-70 m: a 16 bit, a 60 m, un passo di profondità vale circa mezzo metro.
+
+**Correzione** (`_near1341`, src/12, prima del disegno). Negli highlight il piano vicino si allontana fino a 50 cm. Non supera mai il 40% della distanza dalla cosa più vicina alla camera: i 22 giocatori, l'arbitro, il pallone, le porte, il prato e i cartelloni di bordo. Con la camera fuori dal rettangolo del campo, o fuori dagli highlight (ingresso, cerimonie), resta a 10 cm.
+- Dopo, di notte: 11.712 · 7.669 · 9.080 · 13.021 · 3.368 · 8.066 · 9.670 · 11.224, cioè tra −44% e −73%.
+- Di giorno 17.896 (−58%), con la pioggia 6.170 (−70%).
+- Foto: `giro1341-partita-16bit-prima-dopo-412.png`.
+
+**Provato e tolto.**
+- polygonOffset sulle facce dello stadio sullo stesso piano (il rimedio del 1241): azzerava le coppie del censimento, ma a 16 bit faceva sparire le righe del campo sotto le strisce del prato e copriva file di sedili.
+- Strati del prato spinti indietro e sciarpate tirate avanti: nessun effetto misurabile una volta allontanato il piano vicino.
+
+**Guardiano** `npm run lampeggi-1341` (~5 min). Ha due controlli, ognuno con il suo braccio rosso.
+1. `near-1341.mjs`: 24 scene vere, 144 pose della regia. Ogni posa è disegnata col piano del gioco e con 10 cm; conta i pixel diversi quando un oggetto sta più vicino del piano. Risultato: 0 tagliati, piano allontanato in 136 pose su 144. Il braccio rosso (`__CPM_NEAR1341X=3`) taglia.
+2. `zfight-partita-1341.mjs CPM_DIFF=1`: ferro e arco sotto il tetto di 12.000 pixel. Il rosso è `__CPM_NO_G1341C`: 17.710 e 16.572.
+
+**Altre verifiche.**
+- Fotogrammi al secondo: nessun calo (rosso 11 e 10,5, verde 10 e 14, nel rumore del banco).
+- Verdi: test:logic 81/81, partita-vera 2/2.
+
+**Sonde.**
+- `zfight-partita-1341.mjs`: censimento analitico, `CPM_DIFF`, `CPM_CHI` (chi sbaglia), `CPM_JIT`, `CPM_TOD`/`CPM_WFX`, tipi di stadio.
+- `lib/zfight-1341.mjs`: analisi condivisa con `zfight-1241`.
+
+**Resta.** A 16 bit restano 3.400-13.000 pixel sbagliati per stadio: sciarpate appoggiate ai gradoni, facce delle tribune lontane, folla. Toglierli tutti vorrebbe una profondità logaritmica, che costa sui telefoni. Non posso confermare quanti telefoni veri abbiano la profondità a 16 bit: i recenti di solito hanno 24 bit.
+
+## Giro 1342 · PO-1569 — mani, dita e compenetrazioni fuori partita: nessun difetto riprodotto
+
+**Dita** (`mani-1029.mjs`): 16 scene, 8 s ciascuna, corpi accesi, 412 px.
+- La sonda ora legge anche lo scheletro Biped dei corpi del galà (`Bip01_*`). Prima li saltava, quindi «corpi 0».
+- Risultato: nessuna falange piegata oltre 115°, nessuna coppia di dita fuse (minimo 0,17 palmi), nessuno scatto. Nella parata ci sono 2 scatti su 914 passi, già noti al giro 1029.
+
+**Compenetrazioni** (sonda nuova `compenetrazioni-1342.mjs`): 21 scene. Ogni due fotogrammi misura cinque casi.
+- Mano dentro un mobile a scatola: 0, la più vicina sta a 4 cm sulla scrivania dell'ufficio, quindi la misura vede.
+- Mano dentro il proprio busto: 0, minimo 0,064·H nella festa.
+- Mano dentro la propria gamba: 0, minimo 0,065·H.
+- Mano dentro un altro corpo: 0, minimo 0,134·H negli autografi.
+- Corpi fusi: 0.
+- Le foto a 412 di firma, festa, autografi, galà vincitore e fisioterapia confermano.
+
+Niente da correggere, quindi nessuna modifica al gioco. Pullman, aereo e sorteggio non hanno corpi con scheletro.
+
+## Giro 1343 · PO-1570: apertura delle scene fuori partita, velo dal primo fotogramma
+
+**Censimento** con la sonda nuova `apertura-1343.mjs`: 20 scene, processore ×4, 412 px, corpi accesi, a freddo e a caldo. Per ogni scena misura velo, compiti lunghi, intervalli fra fotogrammi, memoria all'uscita e «Salta».
+- **Memoria all'uscita:** a caldo resta al massimo 0,8 MB, quindi torna tutta. A freddo restano 2-25 MB: è la cache dei modelli, voluta.
+- **Difetto riprodotto** in 12 scene coi corpi (firma, spogliatoio, ufficio, impegni, ospedale, scuola, infermeria, autografi, fisio, festa, spot, beneficenza):
+  - prima si vede la stanza VUOTA: a freddo per 3-10 s, a caldo per 1,2-7,3 s;
+  - poi la scena diventa NERA (velo del giro 1029) finché i volti non sono pronti;
+  - solo dopo compare la scena.
+- **«Salta» a caldo** arrivava dopo 1,3-5,4 s, perché i corpi si costruivano nello stesso compito del montaggio.
+- **Più lente** (da trattare a parte): ritiro, autografi, parata e festa, con fotogrammi oltre 200 ms a ×4.
+
+**Correzione** (src/16):
+- Una scena che chiede i volti (`voltiPronti225`) mette il velo già dal primo fotogramma. Lo toglie solo quando c'è un corpo in scena e i volti sono pronti.
+- Tetto dei volti: 10 s da quando arrivano i corpi, e 10 s anche se i corpi non arrivano mai.
+- La preparazione delle teste della partita non conta come scena.
+- I volti «già pronti» rispondono dopo un fotogramma disegnato, così testi, «Salta» e puntini compaiono prima della costruzione dei corpi.
+
+**Misure** (stanza vuota visibile):
+- Rosso: firma 3,9 s a freddo e 2,1 s a caldo; spogliatoio 3,9 s a freddo e 1,0 s a caldo.
+- Verde: 0 ms in tutte e 12 le scene.
+- La durata del nero finale non cresce. Esempi a caldo: ospedale da 5,0 a 4,9 s, scuola da 4,0 a 2,9 s.
+- «Salta» a caldo, verde: firma da 2,8 a 0,6 s, autografi da 5,4 a 0,4 s. Fra un giro e l'altro questo tempo varia molto, quindi non entra nel braccio rosso.
+
+**Guardiano** `npm run apertura-1343`: verde sotto 500 ms di stanza vuota, rosso con `__CPM_NO_G1343` + `__CPM_NO_G1343S`.
+- Verdi anche volti-1029, volti-1073, infermeria-1018, autografi-1184 e test:logic.
+- Non girati: censimento-1029, ritiro-1029/1182, infermeria-1183, infermiera-1049, figurina-mister-896.
+
+Foto: `giro1343-apertura-prima-dopo-412.png`. Firma a freddo dopo 2 s: prima stanza vuota, dopo velo coi puntini; a 20 s, scena completa.
+
+## Giro 1344 · PO-1571 — il controllo anti-lampeggi non rilegge chi è fermo
+
+**Misura (processore x4, scene montate da sole):** il controllo del giro 1241 fa fino a 8 passate per scena e ognuna rileggeva tutti i
+triangoli di tutti gli oggetti: una passata bloccava fino a 360 ms nel ritiro, 250 nella firma e nella parata.
+**Correzione (src/16 `_antiZ1241`):** i piani di un oggetto con la stessa geometria e la stessa matrice della passata prima si riusano.
+Il risultato è identico per costruzione (stesse coppie, stessi strati: stringa dei livelli uguale nei due bracci).
+**Numeri:** triangoli riletti ritiro 10.190 contro 50.938-61.128 (20%), firma 10.522-13.070 contro 45.050 (23-29%); tempo totale delle
+passate ritiro 0,8 s contro 1,2 s e firma 0,6 contro 0,8 in un giro a x4 (il tempo varia fra giri, non si giudica). La parata ha il
+mondo che scorre: lì non cambia niente.
+**Guardiano:** `npm run antiz-1344` (ritiro e firma, verde: strati uguali e triangoli riletti <= 60%; braccio rosso `CPM_ROSSO=1`, cioè
+`__CPM_NO_G1344` anche nel verde, esce rosso con 80%). Verdi anche `lampeggi-1241` (21 scene, 0 coppie) e `test:logic`.
+**Foto:** nessuna, l'immagine non cambia (stessi strati, stesso polygonOffset).
+**Eroe che passeggia sul posto (Antonio 22/12 23:24):** non riprodotto. Misurati piedi, ginocchia e bacino di tutti i corpi visibili
+dal fischio finale vero (cerimonia compresa, non saltata) e nello scambio, anche a processore x4, e nella premiazione della coppa:
+scambio 1 mm; l'unico movimento da fermo sono due piegamenti di 13-20° delle ginocchia dei due giocatori nell'abbraccio, senza alternare
+le gambe (non è un passo). Festa, autografi, parata, spogliatoio: 0. Aspetto il momento preciso da Antonio.
+**Restano le aperture lente:** la pittura delle maglie (`_vesti573`, src/12) rifatta a ogni apertura (1,6 s a caldo nella firma a x4) e la
+cottura delle teste: sono i compiti lunghi più grossi (1,8-5,5 s a x4).
+
+## Giro 1345 · PO-1572 — l'eroe che passeggia sul posto: i corpi di riserva
+
+**Segnalazione:** Antonio 22/12 23:24 «Eroe passeggia sul posto senza senso in alcune scene 3d come scambio maglia e festeggiamenti».
+**Perché il banco non lo vedeva:** coi corpi completi (CGTrader) le gambe della idle sono ferme dal giro 1029 e la misura dava 0. Sul
+telefono, se quei corpi non arrivano (rete lenta, caricamento fallito), la partita mostra il corpo «regular» con la sua idle
+(`regular-anim-idle.glb`: ginocchia 52-62 gradi, bacino 36 cm di lato) e la correzione del 1029 non passava di lì (solo URL «cgtrader»).
+**Misura (partita vera, fischio finale, cerimonia e scambio senza saltarli, corpi completi rifiutati dal banco):** finestre di 1,5 s
+sul posto con il corpo in quadro: 176-187 prima, 0 dopo.
+**Correzione (src/11 `loadGLB` + `_idleCalmo1029(g,reg)`):** la idle dei corpi di riserva ha le gambe ferme come quella dei corpi
+completi; la posa di riposo del disappunto (`_B1050`) resta quella CGTrader. Rosso `__CPM_NO_G1345`.
+**Guardiano:** `npm run passi-riserva-1345` (verde <= 3 finestre, rosso >= 20: misurati 0 e 187). Foto
+`giri/scene-fuori-partita/giro1345-passi-riserva-prima-dopo-412.jpg` (quattro fotogrammi della cerimonia, prima e dopo).
+**Altri controlli:** test:logic verde. `passi-1029` è rosso anche sulla base senza questa modifica (quota negli highlight 6,0% contro il
+tetto 5%): non dipende da qui, da guardare.
+**Visto di passaggio:** nello scambio coi corpi di riserva le braccia restano larghe a T e il busto è bianco. È brutto, ma si vede solo
+quando i corpi completi non arrivano.
+
+## Giro 1346 · PO-1573 — nella foto degli autografi nessuno copia la mossa dell'eroe
+
+**Misura (sonda `gesti-1346.mjs`, 20 scene, ossa di braccia/schiena/testa/cosce nei fotogrammi in cui due corpi si muovono entrambi):**
+negli autografi l'eroe e due tifosi della prima fila avevano la stessa clip (rohr-standing-clapping) e differivano di 1,1-1,2 gradi, tre
+copie in fila; altri tre alzavano il pugno con la stessa clip. 5 coppie gemelle. Altrove: ritiro 1 coppia, parata 1-3 (da guardare),
+le altre scene 0.
+**Correzione (src/16 `FE1023`):** clip diverse per ogni tifoso della foto; restano uguali solo i due pugni col telefono agli estremi.
+Rosso `__CPM_NO_G1346`.
+**Guardiano:** `npm run gesti-1346` (autografi, verde <= 1 coppia: 0; rosso >= 3: 4). Verdi anche autografi-1184, autografi-883, test:logic.
+**Foto:** `giri/scene-fuori-partita/giro1346-autografi-gesti-prima-dopo-412.jpg`.
+
+## Giro 1347 · PO-1574 — i corpi di riserva nello scambio di maglia
+
+**Riproduzione:** partita vera con i corpi CGTrader rifiutati (`CPM_BLOCCA=cgtrader-review`, come un telefono su cui non arrivano), fischio
+con `__CPM_FINE868`: in campo il corpo «regular». Tre difetti misurati, tre cause.
+
+- **Braccia a T.** L'omero di ogni scheletro visibile stava a 1-10 gradi dall'orizzontale. La idle di riserva
+  (`regular-anim-idle.glb`) ha le braccia sulla posa di riposo del corpo, che e' una T; anche jog/running restano vicine all'orizzontale,
+  mentre presa alta, colpo di testa, calcio e rimessa muovono davvero le braccia. Correzione solo sulla idle di riserva (`_braccia1347`,
+  src/11, dentro `_idleCalmo1029`): omero ruotato nel suo asse locale z (sinistro 80, destro 68) e gomito piegato di 15 gradi. Dopo: -71/-80.
+- **Nessun gesto.** `_sterzata570` (src/12) voleva l'osso `head`; il corpo di riserva lo chiama `Head`, quindi stretta, scambio, abbraccio
+  ed esultanze non nascevano e i due stavano fermi nella idle. Ora `Head` vale come `head`: si suonano fermi868, stretta868, togli868,
+  scambio868, indossa868, abbraccio868.
+- **Pelle bianca.** Il corpo di riserva non ha la trama della pelle: il colore del materiale e' la pelle. `appr.skin` e' una tinta da
+  moltiplicare per una trama (fff2e8, ffe9d8...) e veniva letta come colore lineare: mani e viso bianchi come la maglia bianca (luminanza
+  lineare 0,93). Ora: tono base `#e0b08e` per la tinta, tutti e due da sRGB a lineare (0,425).
+
+**Guardiano** `npm run riserva-1347` (`riserva-1347.mjs`): A mediana omero <= -45° (verde -70,7, rosso `__CPM_NO_G1347` 0,8) · B l'eroe
+suona stretta868 (rosso `__CPM_NO_G1347B`: nessun gesto) · C luminanza pelle <= 0,45 (verde 0,425, rosso `__CPM_NO_G1347C` 0,927). Ogni
+braccio rosso esce 0 solo se la sua parte si accende.
+
+**Verdi:** passi-riserva-1345 (0 finestre; il rosso scende da 187 a 32 perche' ora ci sono i gesti), sterzata-570, maglia-868,
+scambio-1031, test:logic 81/0, tpose-196 braccio verde (3 scenari). **Non girati:** braccio rosso di tpose-196 (fuori tempo),
+partita-vera, catena completa. Il corpo con la testa `Head` riceve ora anche le altre clip costruite da `_sterzata570` (finte del
+dribbling, esultanze): da guardare dal vivo coi corpi di riserva.
+
+Foto: `giri/scene-fuori-partita/giro1347-riserva-scambio-prima-dopo-412.jpg`.
+
+## Giro 1348 · PO-1575 — rosso braccia-704 del treno grande: l'eroe saltellava dopo il suo rigore
+
+**Rosso:** braccia-704 verde KO sul treno (corsa 51155370941) e anche sul banco: quota dell'eroe 0,167-0,18 u nella serie dei rigori
+(limite 0,05). **Causa misurata** (trappola sulla quota dell'eroe, sorgente: il blocco della serie in src/12): dopo il rigore segnato
+il tiratore fa il saltello procedurale (0,18 u) a braccia alzate; col corpo 3D le braccia sono del manichino nascosto, a schermo il
+corpo nella idle rimbalza a braccia giù (suola a 0,095). **Correzione:** col corpo 3D (`_glbDriven`) la quota resta a terra, come al
+giro 482. Rosso `__CPM_NO_G1348`. **Guardiano:** braccia-704 ha un terzo braccio (dopo i primi due: tre pagine insieme facevano
+scadere la scelta) che col rosso 1348 deve rivedere il saltello: verde quota 0,018 · rosso 0,13. Nessuna foto: il difetto è un
+movimento verticale di 18 cm, il numero lo dice meglio di un fotogramma.
+
+## Giro 1349 · PO-1576 — rosso sguardo-891 del treno grande: il capitano guardava due compagni su tre
+
+**Rosso:** sguardo-891 SPAZIA (almeno 3 compagni guardati) falso sul treno e sul banco (guardati [3,1], sguardo 3,36 s). **Causa
+misurata:** nello spogliatoio della sconfitta il capitano parla 3,6 s (TEMPI879, cap→scelta) e cambiava compagno ogni 1,7 s di
+sguardo: il terzo arrivava a 3,4 s, cioe' c'era o no secondo i fotogrammi (sul banco 3,36 → due, 3,57 → tre). Difetto vero anche sul
+telefono: l'ultimo sguardo durava 0,2 s. **Correzione:** cambio ogni 1,15 s (tre-quattro compagni per discorso). Testimone `t3` (quando
+arriva il terzo). **Guardiano:** sguardo-891 SPAZIA vuole il terzo compagno entro 3,0 s; terzo braccio rosso `__CPM_NO_G1349`
+(1,7 s): t3 3,48 → SPAZIA rosso. Verde t3 2,35, quattro compagni. Verde anche gesti-sguardi-992 (rosso sul treno, verde qui due volte).
+
+## Rosso pelle-1046 del treno grande (51155370941) — il controllo, non il gioco
+
+**Rosso:** il braccio rosso non separava (mediana dL 2,4 in CI, 2,6 sul banco, soglia 2,7). **Bisezione sul banco** (solo braccio rosso,
+due volte agli estremi): 6fd93d45 +4,4 · f26eb085 +2,3. f26eb085 = giro 1239, tre sagome nuove degli stadi: la squadra della prova ora
+gioca in una sagoma nuova, dove le teste cotte all'ingresso escono meno chiare col fattore di prima. Con le sagome di prima
+(`__CPM_NO_G1239`) il rosso torna +4,9. **Il gioco va bene:** verde -0,2 nello stadio di oggi (+2,6 senza W1046: il fattore serve
+ancora). **Controllo aggiornato:** il braccio rosso si misura nello stadio della taratura (`__CPM_NO_G1239` insieme a `__CPM_NO_G1046`),
+soglia invariata. pelle-1046 verde -0,2 · rosso +4,9, PASS. Numero di giro da assegnare dal treno.
+
+## Rosso capelli-526 del treno grande (51155370941) — il controllo, non il gioco
+
+**Rosso:** di GIORNO, ingresso in campo, un solo scatto oltre 5 punti: Reece Pearce tre quarti a sinistra, 6,0. Con le sagome di stadio di
+prima (`__CPM_NO_G1239`) lo stesso scatto fa 2,5 (stesse teste, stessa trama). Foto dei due scatti affiancate
+(`capelli526-pearce-stadio-nuovo-vs-prima.png` in project-files): stessa fronte, nessuna fascia; cambia il muro chiaro dietro la testa.
+I pixel «chiari» del confine sono una macchia di luce sulla fronte, non una fascia. **Controllo aggiornato:** capelli-526 giudica le trame
+dell'attaccatura e si misura nello stadio della taratura (`__CPM_NO_G1239` su tutti e quattro i bracci, soglie invariate;
+`CPM_STADIO_NUOVO=1` per lo stadio di oggi). Verde (giorno ingresso entro 5) · rosso 37 punti, PASS.
+
+## Rosso attaccatura-414 del treno grande (51155370941) — il controllo, non il gioco
+
+**Rosso:** di NOTTE un solo scatto oltre 5 punti: l'eroe (testa rasata) tre quarti a sinistra, 7,2. Con le sagome di stadio di prima
+(`__CPM_NO_G1239`) lo stesso scatto fa 0,3. Foto affiancate (`attaccatura414-eroe-stadio-nuovo-vs-prima.png`): stessa testa, nessuna
+fascia, cambia la luce dall'alto sulla calotta. **Controllo aggiornato** come capelli-526: si misura nello stadio delle soglie
+(misura-414 ora legge `CPM_FLAGS`), soglie invariate. Verde notte e giorno entro 5 · rosso 7,0-11,4, PASS.
+
+## Rosso gigante-212 del treno grande (51155370941) — il controllo, non il gioco
+
+**Rosso:** «81 corpi fuori misura» nella parata col pullman, tutti `Body<Bimbo<bimbo` a 1,15-1,24 m: sono i bimbi fra i tifosi del giro
+1163 (bimbo1108, `userData.bimbo1108`), voluti. Il testimone `misuraCorpi212` (src/12) nelle scene senza funzione «chi» li dava
+«sconosciuti», quindi adulti con statura minima 1,45. Sul banco non usciva perche' il clone locale degli asset non aveva `bimbo-lod.glb`
+(rifatto `asset-prendi`). **Controllo aggiornato:** un corpo sotto una radice con `userData.bimbo1108` e' «bambino» ([1,05 · 1,45] m).
+Rosso `__CPM_NO_G212B` (terzo braccio di `npm run gigante-212`, `CPM_ROSSO_BIMBI=1` sulla parata): 6 bimbi fuori misura → visto.
+Verdi le quattro parti (trasferta-tel, casa-pc, festa-vera-tel, cerimonie-tel) e il rosso del gigante; test:logic verde.
+
+## Rosso infermiera-1049 C del treno grande (51155370941) — causato dal mio SF4, corretto il controllo
+
+**Rosso:** C «pelle sul braccio» 161-167 px (soglia 3) nel braccio verde. **Causa misurata:** il pezzo SF4 (f9230466, braccia a riposo
+anche sul medico) tiene il braccio a 12°: la mano sale nel riquadro del braccio e il taglio fisso al 65% prendeva il polso, sotto la fine
+diagonale della manica (`infermiera1049-polso-sotto-manica.png`). Con `__CPM_NO_GSF3` C = 0. Non e' pelle sotto la manica (il difetto
+del giro 1049): e' il polso. **Controllo aggiornato:** conta la pelle che ha MANICA SOTTO nella stessa colonna (manica grigia scura cercata
+nella sola foto con le luci, dentro il riquadro del braccio e sopra il taglio: le due foto non sono lo stesso fotogramma, il medico
+respira). Verde 0 · con `__CPM_NO_GSF3` 0. Il rosso del guardiano resta B (gambe dal rovescio 2,1-2,3%); C non aveva un rosso proprio
+neanche prima (con la posa di prima e `__CPM_NO_G1049` C = 0): lo dico.
+
+## Giro 1500 / PO-1727: gavettone-895 (interruttore `__CPM_NO_G1500`)
+- Difetto vero: mentre versa, il secchio passava a 0,09-0,10 m dal centro della testa di chi lo porta (raggio della testa 0,11): entrava nella faccia. Rosso anche sulle basi c83313ba e 6fd93d45.
+- Causa: in cima all'arco (src/16, giro 895) il secchio si portava a `GAV887.versa` (0,46 dietro la testa del festeggiato), cioe' troppo vicino al portatore.
+- Correzione: in cima il punto e' `VERSA1500`=0,40 (6 cm piu' verso il festeggiato). Distanza dalla testa del portatore 0,127 m (eroe) e 0,119 m (compagno); l'acqua cade piu' vicina al festeggiato di prima (foto). Scartata una prima prova con spostamento di lato in cima: l'acqua cadeva accanto al festeggiato.
+- Controlli: gavettone-895 terzo braccio `rosso1500` (VISO rosso col vecchio punto), verdi gavettone-887 e gavettone-930 (il suo braccio rosso arma anche `__CPM_NO_G1500`).
+- Foto 412 px: giri/scene-fuori-partita/gavettone895-prima-dopo-412.jpg.
+
+## festa-1185 (solo il controllo)
+- Il gioco va bene: la festa aggiunge le stesse cose di prima (3 chiamate, 0,01 Mpx).
+- Il rosso veniva dal confronto fra due pagine: le mappe testa+capelli dei corpi finiscono a 512 o a 1024 secondo l'ordine in cui arrivano la riduzione a 1024 (giro 1035) e la tinta della pelle, da 6,7 a 9,9 Mpx in tutto anche nello stesso braccio; e il primo braccio pagava il carico del banco (8,3 contro 11,7 fotogrammi/s con un altro guardiano accanto).
+- Ora C conta le trame senza le mappe testa+capelli (stampate a parte) e i bracci girano verde-rosso-rosso-verde, con la pagina migliore per i fotogrammi. Soglie invariate. Verde con un altro guardiano accanto (11,7 contro 12,3; 4,66 contro 4,65 Mpx).
+
+## Giro 1501 / PO-1728: passi-1029, l'arbitro che sobbalza (interruttore `__CPM_NO_G1501`)
+- Difetto vero, riprodotto: in fase di scelta il controllo segnava 7-8% di secondi-corpo «sul posto» (soglia 5%, alla nascita 1,5%). Quasi tutti venivano dall'arbitro: bacino da 0,99 a 1,06 m e piedi da 0,11 a 0,18 m insieme, una volta al secondo, cioe' il corpo intero che si stacca da terra di 6,5 cm.
+- Causa: l'ondeggio procedurale del 7.x (`refMesh.position.y=|sin|*0,07`, piu' un'inclinazione) si copiava sul corpo vero dell'arbitro, che ha gia' la sua clip di respiro.
+- Correzione (src/12): col corpo vero (`_glbDriven`) niente sobbalzo e niente inclinazione. Misura: 8% -> 1,0-1,7%, arbitro 0.
+- Controllo: passi-1029 ha un terzo braccio (`CPM_ROSSO_ARB`, arbitro di prima): verde arbitro 0, rosso arbitro 5,4%. Il difetto e' un movimento verticale di pochi centimetri: in un fotogramma fermo non si vede, i numeri sono quelli sopra.
+
+## mister-215 (solo il controllo)
+- Il gioco va bene: 5 allenatori, 5 figurine, nessuna icona. Il controllo contava le righe con la parola «Fiducia» e il riquadro che legge comprende ora anche la sfida «Fiducia del mister 90 o più» (6 contro 5). Ora conta «Fiducia» seguita da un numero. Verde 5/5, rosso 5 icone.
+- esultanza-651 e esultanza-656: verdi qui, verde e rosso come attesi, senza modifiche.
+
+## eroe-gambe-1029 (solo il controllo)
+- Il rosso non si riproduceva (1,7 s, serve >= 3) perche' la sonda restava ferma sulla prima punizione: dalla 7.999.460 i piazzati li batte il compagno e la loro scheda non scade, e con la politica «mano» nessuno premeva (scelta dal 105° al 330° secondo, 18 s di esito in tutto). Ora dopo 20 s sulla scheda di un piazzato la sonda la risolve come misura-304. Verde 0,4 s su 166 s, rosso 10,3 s. Soglie invariate.
+- Altri verdi qui, senza modifiche: volti-1053, tunnel-245 (verde e due rossi, da solo: insieme supera i 9 minuti), tunnel-285, tunnel-304, bordo-752 (da solo; con tre controlli accanto il costo per fotogramma esce a 1,36 contro 1,15).
+
+## Giro 1502 PO-1742: il colpo di testa fuori esce di poco anche col portiere uscito
+
+Segnalato da fuori-1165 sulla scena gi7 («Stacco sul primo palo»): col banco carico il pallone si fermava a 4-6 m dal palo.
+
+- **Misura.** Il pallone non scivola dopo la linea (al massimo 0,3 m): e' il bersaglio scelto al colpo che e' largo. Non dipende dal
+  carico ma da dove sta il portiere quando l'eroe sceglie: sul banco senza attesa e' ancora sulla linea (0-1 giri del pressing di scena),
+  dopo 4 giri (cioe' in partita vera, dove la scena si legge per qualche secondo) la scena lo porta a x 93 logico, 5,5 u fuori.
+  Testimone dei candidati: da li' il colpo di testa gli passa a quota 2,63-2,70, sul filo della soglia di quota della portata (2,6 ± 0,25).
+  Tutti i punti da 0,7 a 3,4 m fuori dal primo palo erano liberi dal portiere (3,6-4,9 u) ma «ambigui» per la sola quota; il primo
+  «fuori vero» stava a 3,4-7,5 m dal palo, oltre il tetto del giro 367 (2,25 m da 12,5 m).
+- **Correzione** (src/12, blocco del giro 367): se il «fuori vero» supera il tetto, vince il punto libero dal portiere (`_ok367`, la
+  stessa condizione: il tuffo, se parte, non lo tocca) piu' vicino al palo sotto il tetto. Interruttore `__CPM_NO_G1502`.
+- **Guardiano** `npm run testa-fuori-1502` (scelta dopo 4 giri del pressing, tre tiri per braccio): verde 3/3 a 0,72 m dal palo, rosso
+  3/3 a 4,0-5,0 m. Verdi anche fuori-1165 (7+7), tiri-367, portiere-223, portiere-265, portiere-295.
+- Foto `giri/scene-fuori-partita/testa-fuori-1502-prima-dopo-412.jpg`: prima pallone fermo a 7,45 m dal palo contro il cartellone,
+  dopo 0,72 m, accanto al palo (il testo dell'esito dice gia' «Tiro fuori di poco»).

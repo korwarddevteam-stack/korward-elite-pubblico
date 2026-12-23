@@ -37,6 +37,13 @@ const giovane352=(p)=>eta352(p)<=25;
 const veterano352=(p)=>eta352(p)>=30;
 const nuovo352=(p)=>anniClub352(p)===0;
 const primiAnni352=(p)=>{try{if((p.proStatus||"u18")==="pro"&&typeof p.proSeason==="number")return ((p.season||1)-p.proSeason)<=1;return eta352(p)<=21;}catch(_e){return false;}};
+/* [giro 1395 · PO-1622, testi contro fatti] cinque eventi casuali della settimana (WEEKLY_RANDOM_EVENTS) affermavano un fatto senza controllarlo: «un tuo gol va virale»
+   a stagione senza gol, «il capitano elogia il tuo impegno» all'eroe capitano, «sei in testa per diverse categorie» con media voto
+   qualunque, «il tuo agente chiama» senza procuratore, «il club ti considera intoccabile» con l'eroe in lista trasferimenti. Ora
+   hanno la condizione del loro fatto. Rosso __CPM_NO_G1395. */
+function _no1395(){return typeof window!=='undefined'&&!!window.__CPM_NO_G1395;}
+function media1395(p){try{const sn=(p&&p.season)||1;const r=((p&&p.matchHistory)||[]).filter(m=>m&&!m.national&&(m.season||1)===sn&&typeof m.rating==="number"&&isFinite(m.rating)).map(m=>m.rating);
+  return r.length?r.reduce((a,b)=>a+b,0)/r.length:0;}catch(_e){return 0;}}
 const WEEKLY_EVENTS=[
   // ── TRAINING — POSITIVE ──────────────────────────────────────────────────
   {w:12,txt:"💪 Allenamento eccellente! Il mister ti nota.",ef:{morale:10,form:6,coachTrust:8,fatigue:-6}},
@@ -209,16 +216,16 @@ function cashAgente85(p){try{if(typeof window!=="undefined"&&window.__CPM_NO_AGE
   let base=own;if(!base){const sv=typeof sponsorView==="function"?sponsorView(p):null;base=sv?sv.weekly:400;}
   return Math.round(4*base/10)*10;}catch(_e){return 0;}}
 const WEEKLY_RANDOM_EVENTS=[
-  {txt:"🤝 Il tuo agente chiama: interesse concreto da un club importante. Sei motivato!",ef:{morale:9,popularity:6}},
+  {cond:(p)=>_no1395()||((p)=>!!(p.hasAgent&&p.agent))(p),/* [giro 1395] */txt:"🤝 Il tuo agente chiama: interesse concreto da un club importante. Sei motivato!",ef:{morale:9,popularity:6}},
   {txt:"🎽 Il club presenta la nuova maglia. Sei in prima fila per la foto. Grande hype!",ef:{popularity:8,morale:5},cond:p=>(p.week||1)<=5/* [7.161.0 BASSA] la maglia si presenta a inizio stagione, non a W25 */},
   {txt:"🌧️ Settimana di carichi pesanti. Lo spogliatoio è stanco ma unito.",ef:{fatigue:10,morale:-3}},
   {txt:"🎂 Compleanno di un compagno. Cena di squadra: il gruppo si compatta.",ef:{morale:9,fatigue:-4}},
-  {txt:"📱 Un tuo gol va virale sui social. La popolarità cresce di molto.",ef:{popularity:13,morale:6}},
+  {cond:(p)=>_no1395()||((p)=>(p.goals||0)>0)(p),/* [giro 1395] */txt:"📱 Un tuo gol va virale sui social. La popolarità cresce di molto.",ef:{popularity:13,morale:6}},
   {txt:"🧑‍⚕️ Visita medica di routine: risultati ottimi. Sei in piena forma.",ef:{fatigue:-12,morale:5,form:4}},
   {txt:"😤 Tensione negli allenamenti dopo una brutta settimana. Serve concentrazione.",ef:{morale:-7,fatigue:5}},
   {txt:"🌟 Uno scout europeo ti osserva nell'allenamento aperto. La voce si diffonde.",ef:{morale:11,popularity:9,value:0.1}},
   {txt:"📰 Un grande quotidiano sportivo ti dedica un articolo. La notorietà cresce.",ef:{popularity:10,morale:5,value:0.05}},
-  {txt:"💬 Il capitano elogia il tuo impegno davanti a tutto il gruppo. Il mister annuisce.",ef:{morale:10,coachTrust:6}},
+  {cond:(p)=>_no1395()||((p)=>!p.isCaptain)(p),/* [giro 1395] */txt:"💬 Il capitano elogia il tuo impegno davanti a tutto il gruppo. Il mister annuisce.",ef:{morale:10,coachTrust:6}},
   {txt:"🏆 Nomina a sorpresa: sei in lista per il premio mensile del club!",ef:{morale:12,popularity:8,value:0.1}},
   {txt:"🎙️ Intervista flash post-allenamento. Rispondi con classe. I tifosi ti amano di più.",ef:{popularity:9,morale:6}},
   {txt:"🍕 Pizza e relax col gruppo. La settimana finisce bene.",ef:{morale:8,fatigue:-8}},
@@ -237,7 +244,7 @@ const WEEKLY_RANDOM_EVENTS=[
   // Sprint 33 C8 — gossip, press, sponsor
   {txt:"🗣️ Si vocifera di tensioni tra tecnico e dirigenza. L'ambiente è carico.",ef:{morale:-5,fatigue:5}},
   {cond:_mktOk,txt:"📲 Il tuo nome rimbalza online in chiave mercato. Interesse concreto.",ef:{popularity:12,morale:7,value:0.08}},
-  {txt:"🤫 Il ds ti confida: il club ti considera intoccabile. Euforia totale.",ef:{morale:12,coachTrust:7,value:0.06}},
+  {cond:(p)=>_no1395()||((p)=>!p.transferListed)(p),/* [giro 1395] */txt:"🤫 Il ds ti confida: il club ti considera intoccabile. Euforia totale.",ef:{morale:12,coachTrust:7,value:0.06}},
   {txt:"🎭 Clima pesante dopo voci su un big che vuole andarsene. Unità a rischio.",ef:{morale:-6,coachTrust:-2}},
   {txt:"🎤 Conferenza stampa: il mister ti elogia davanti ai giornalisti. Visibilità.",ef:{popularity:10,morale:8,coachTrust:3}},
   {txt:"📡 Diretta TV ti dedica uno speciale. I tuoi numeri vengono analizzati in diretta.",ef:{popularity:11,value:0.07,morale:6}},
@@ -253,7 +260,7 @@ const WEEKLY_RANDOM_EVENTS=[
   {txt:"👁️ Uno scout tedesco ti segue da tre settimane. Lo staff ne parla.",ef:{morale:10,popularity:6,value:0.09}},
   // Sprint 111 — nuovi eventi tematici
   {txt:"⚖️ Protesta per un rigore negato. Il club presenta ricorso. Ambiente teso ma unito.",ef:{morale:-4,coachTrust:5}},
-  {txt:"📊 Il club pubblica le statistiche stagionali: sei in testa per diverse categorie. Orgoglio.",ef:{morale:11,popularity:8,value:0.06}},
+  {cond:(p)=>_no1395()||((p)=>media1395(p)>=7&&(p.matches||0)>=6)(p),/* [giro 1395] */txt:"📊 Il club pubblica le statistiche stagionali: sei in testa per diverse categorie. Orgoglio.",ef:{morale:11,popularity:8,value:0.06}},
   {txt:"🔥 Virale su Twitter/X: un tuo dribbling viene visto 3 milioni di volte in 24 ore.",ef:{popularity:14,morale:8,value:0.07}},
   {txt:"🌅 Mercato estivo: trattativa sfumata per un big. Lo spogliatoio si concentra sul campo.",ef:{morale:-3,coachTrust:4},cond:p=>(p.week||1)<=6&&(p.proStatus||"u18")==="pro"},
   {txt:"📈 Record storico del club in vista: mancano pochissimo per raggiungerlo.",ef:{morale:12,form:7}},
@@ -1119,6 +1126,14 @@ function rendimentoTitolare649(p){const mh=((p&&p.matchHistory)||[]).filter(m=>m
 function predestinatoVecchio649(p){return !!p&&(p.proStatus||"u18")==="pro"&&careerPhase(p)==="astro"&&(p.ovr||60)>=72&&(p.season||1)>=2;}/* [7.161.0 M2] gate pro: careerPhase ritorna «astro» anche per gli U18 */
 function predestinato649(p){const v=predestinatoVecchio649(p);if(typeof window!=="undefined"&&window.__CPM_NO_G649)return v;
   return v&&(p.popularity||0)>=POP_PRED649&&rendimentoTitolare649(p);}
+/* [giro 1487] «Il Volto della Lega» e «La Campagna Mondiale» dicono che sei la stella del campionato e del mondo: con la sola
+   popolarita' (fase «stella», 82+) arrivavano anche a un giocatore di Lega B 16° in classifica con 1 gol (sonda misura-racconti-1480,
+   carriera E stagione 4) o con 8-14 gol a stagione. Ora servono anche i numeri: almeno una stagione da 15 gol (fra quelle chiuse e
+   quella in corso). La taratura della popolarita' resta com'e' (decide Antonio). Rosso __CPM_NO_G1487 = solo la popolarita'. */
+function stellaVera1487(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1487)return true;
+  const best=Math.max(p&&p.goals||0,...((p&&p.history)||[]).map(h=>(h&&h.goals)||0));return best>=15;}
+function primoTrofeoFresco1488(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1488)return true;
+  const t=(p.trophies||[])[0];if(!t)return false;const s=p.season||1,w=p.week||1,ts=t.season||0;return ts===s||(ts===s-1&&w<=8);}
 function careerPhase(p){try{
   if(!p||(p.proStatus||"u18")!=="pro")return "astro";
   const age=p.age||18,pop=p.popularity||20,role=p.squadRole||"rotazione",trust=p.coachTrust||60;
@@ -1192,11 +1207,14 @@ const VITA_EVENTS=[
   /* il legame col paese d'origine resta vivo per tutta la carriera: il bar segue le partite, la famiglia scrive dopo le
      gare importanti, il paese fa festa per i grandi traguardi (e al ritiro: src/18, «addioPaese»). Solo FATTI dello
      storico (ultima gara giocata davvero): niente risultato inventato. Rosso: window.__CPM_NO_G395. */
-  {id:"vita_paese_bar_vinto",cat:"paese",r:"r",cond:p=>{const l=ultima395(p);return !!(l&&l.won);},txt:p=>{const l=ultima395(p);return `📺 Al bar del paese hanno acceso la tua partita sul grande schermo. Finita la gara contro ${l.opponent}, il barista ha fatto il giro di caffè «a nome tuo». Tuo zio ti manda la foto del tavolo: tutti in piedi.`;},ef:{morale:5,popularity:2},mem:"Il bar del tuo paese festeggiò una tua vittoria davanti al grande schermo."},
+  {id:"vita_paese_bar_vinto",cat:"paese",r:"r",cond:p=>{const l=ultima395(p);return !!(l&&l.won);},txt:p=>{const l=ultima395(p);return `📺 Al bar del paese hanno acceso la tua partita sul grande schermo. Finita la gara ${artNaz1426(l.opponent,"contro")}, il barista ha fatto il giro di caffè «a nome tuo». Tuo zio ti manda la foto del tavolo: tutti in piedi.`;},ef:{morale:5,popularity:2},mem:"Il bar del tuo paese festeggiò una tua vittoria davanti al grande schermo."},
   {id:"vita_paese_bar_perso",cat:"paese",r:"r",cond:p=>{const l=ultima395(p);return !!(l&&!l.won&&!l.drew);},txt:p=>{const l=ultima395(p);return `📺 Il bar del paese ha seguito la gara con ${l.opponent}, anche stavolta tutto esaurito. Dopo il fischio il barista ti difende con chiunque: «Era fuori posizione per colpa del centrocampo». Ti scrive tua madre: «Mangia, che domenica va meglio».`;},ef:{morale:3},mem:"Anche dopo una sconfitta il bar del tuo paese ti difese."},
   {id:"vita_paese_famiglia_gara",cat:"paese",r:"r",cond:p=>{const l=ultima395(p);return !!(l&&importante395(l));},txt:p=>{const l=ultima395(p);return l.won?`📱 Messaggio in famiglia, alle undici di sera: «Abbiamo visto tutto. Tuo padre non ha detto una parola per dieci minuti, poi ha chiamato la nonna». Contro ${l.opponent} una di quelle gare che si ricordano.`:`📱 Un messaggio di casa dopo la gara con ${l.opponent}: «Non è andata, ma ti abbiamo visto correre fino alla fine. Siamo orgogliosi uguale».`;},ef:{morale:6},mem:"Dopo una gara importante la famiglia ti scrisse da casa."},
   {id:"vita_paese_festa_gol",cat:"paese",r:"u",cond:p=>!_no395()&&(p.totalGoals||0)>=100,txt:"🎉 Il paese ha fatto festa per i tuoi 100 gol in carriera: striscione sul municipio, la banda sul sagrato e il sindaco con la fascia tricolore che legge un discorso troppo lungo. Qualcuno ha rifatto la tua prima maglia con il pennarello.",ef:{morale:10,popularity:5},mem:"Il tuo paese fece festa per i 100 gol: banda, striscione e il sindaco col discorso."},
-  {id:"vita_paese_festa_titolo",cat:"paese",r:"u",cond:p=>!_no395()&&(p.trophies||[]).length>=1,txt:"🏆 Al paese è arrivata la notizia del tuo primo trofeo: le campane suonano a mezzogiorno, il bar offre da bere e sulla piazza hanno steso un lenzuolo col tuo nome. Ti chiamano in videochiamata: non senti niente, ma vedi tutti.",ef:{morale:9,popularity:4},mem:"Il paese festeggiò il tuo primo trofeo: campane e lenzuolo con il tuo nome."},
+  /* [giro 1488] «è arrivata la notizia del tuo primo trofeo» usciva fino a stagioni dopo (sonda misura-racconti-1480, carriera H:
+     Coppa delle Nazioni a fine stagione 1, festa del paese alla 20ª settimana della 2): ora solo nella stagione del primo trofeo
+     o nelle prime 8 settimane della successiva (i trofei di fine stagione). Rosso __CPM_NO_G1488 = qualsiasi momento. */
+  {id:"vita_paese_festa_titolo",cat:"paese",r:"u",cond:p=>!_no395()&&(p.trophies||[]).length>=1&&primoTrofeoFresco1488(p),txt:"🏆 Al paese è arrivata la notizia del tuo primo trofeo: le campane suonano a mezzogiorno, il bar offre da bere e sulla piazza hanno steso un lenzuolo col tuo nome. Ti chiamano in videochiamata: non senti niente, ma vedi tutti.",ef:{morale:9,popularity:4},mem:"Il paese festeggiò il tuo primo trofeo: campane e lenzuolo con il tuo nome."},
   // ---- FATTI CHE CAPITANO UNA VOLTA SOLA [giro PO-436, scelta di Antonio 21/12 «Sì, falla»] ----
   /* r:"u" = una sola volta in carriera (motore anti-ripetizione di sempre). Il gol da centrocampo e' una SCOMMESSA DI
      ALLENAMENTO (mai un gol di campionato inventato); il compagno che si sposa e' un compagno VERO dello spogliatoio. */
@@ -1209,7 +1227,7 @@ const VITA_EVENTS=[
   {id:"vita_30_serata_tranquilla",cat:"maturita",r:"c",cond:p=>!_no436()&&(p.age||18)>=30,txt:"🛋️ Gli altri organizzano la solita serata fuori. Tu resti a casa: cena leggera, due episodi, luci spente alle dieci. La mattina dopo il preparatore ti guarda e sorride: «Si vede».",ef:{fatigue:-6,morale:3}},
   // ---- PROCURATORE / CONFIDENTE ----
   {id:"vita_agente_cena",cat:"agente",r:"c",cond:p=>!!p.agent,txt:p=>`🍝 ${_vitaAgName(p,",")} ti porta a cena. Niente contratti stavolta: si parla di calcio visto, di viaggi, del suo primo assistito. «Questa la offro io. Succede una volta ogni mai.»`,ef:{morale:5}},
-  {id:"vita_agente_sponsor",cat:"agente",r:"r",cond:p=>no289()?(!!p.agent&&(p.popularity||20)>=50):uffOk289(p,"sponsor")/* [PO-289] solo se il Procuratore ha davvero un'offerta in corso e non hai ancora sponsor */,txt:p=>{if(!no289()){const sp=sponsorView(p);if(sp)return `📦 ${_vitaAgName(p)}: «${sp.brand} ha chiesto di te: ${sp.label}, ${sp.weekly.toLocaleString("it-IT")}€ a settimana. Ho detto che ci pensavi — cioè che accettavi.» Il contratto lo trovi dal Procuratore.`;}return `📦 ${_vitaAgName(p)}: «Uno sponsor di scarpini ha chiesto di te. Piccolo, ma serio. Ho detto che ci pensavi — cioè che accettavi.»`;},get ef(){return no289()?{bank:15000,popularity:3}:{popularity:3,uff289:"sponsor"};},next:"vita_agente_shooting",mem:"Il primo sponsor"},
+  {id:"vita_agente_sponsor",cat:"agente",r:"r",cond:p=>no289()?(!!p.agent&&(p.popularity||20)>=50):uffOk289(p,"sponsor")/* [PO-289] solo se il Procuratore ha davvero un'offerta in corso e non hai ancora sponsor */,txt:p=>{if(!no289()){const sp=sponsorView(p);if(sp)return `📦 ${_vitaAgName(p)}: «${sp.brand} ha chiesto di te: ${sp.label}, ${fmtEuro23(sp.weekly)} a settimana. Ho detto che ci pensavi — cioè che accettavi.» Il contratto lo trovi dal Procuratore.`;}return `📦 ${_vitaAgName(p)}: «Uno sponsor di scarpini ha chiesto di te. Piccolo, ma serio. Ho detto che ci pensavi — cioè che accettavi.»`;},get ef(){return no289()?{bank:15000,popularity:3}:{popularity:3,uff289:"sponsor"};},next:"vita_agente_shooting",mem:"Il primo sponsor"},
   {id:"vita_agente_shooting",cat:"agente",r:"r",cond:()=>false/* solo via catena */,txt:"📸 Il servizio fotografico dello sponsor: il fotografo ti fa ripetere QUARANTA volte «guarda l'orizzonte con fame». Non sai più dove sia l'orizzonte, né la fame. Le foto, però, spaccano.",ef:{morale:4,popularity:4}},
   {id:"vita_agente_curva",cat:"agente",r:"c",cond:p=>!!p.agent&&(p.form||70)<55,txt:p=>`📞 ${_vitaAgName(p)}, di sera: «Le carriere non sono rette, sono curve. Chi ti giudica su tre partite non ha mai giocato. Dormici su.» Funziona.`,ef:{morale:6}},
   {id:"vita_agente_orgoglio",cat:"agente",r:"r",cond:p=>!!p.agent,txt:p=>`🗣️ ${_vitaAgName(p)}: «Non te lo dico mai, ma questo periodo mi ha convinto. Non per i numeri. Per come ti alleni quando nessuno guarda.»`,ef:{morale:5},mem:"Le parole del procuratore"},
@@ -1305,7 +1323,7 @@ const CAREER_MOMENTS=[
      {txt:"😔 «Quante volte ancora...»",ef:{morale:-5,form:-3},mem:"Quel momento ti scosse nel profondo. Non eri di pietra."},
    ]},
   {id:"cm_nazionale_escluso",name:"La Telefonata del CT",
-   trigger:(p)=>p.proStatus==="pro"&&(p.nationalCaps||0)>=5&&!(p.euroMondiale&&p.euroMondiale.active)&&!(p.nationsCupQueue&&p.nationsCupQueue.active&&!p.nationsCupQueue.done)&&!(p.calendar||[]).some(m=>m&&m.type==="national"&&!m.played)/* [7.161.0 M3] mai «escluso dalla lista» mentre GIOCHI il torneo o hai una convocazione in calendario */,
+   trigger:(p)=>p.proStatus==="pro"&&(p.nationalCaps||0)>=5&&!(p.euroMondiale&&p.euroMondiale.active)&&!(p.nationsCupQueue&&p.nationsCupQueue.active&&!p.nationsCupQueue.done)&&!(p.calendar||[]).some(m=>m&&m.type==="national"&&!m.played)&&fuoriCT1485(p)/* [giro 1485] solo se sei davvero fuori dalla lista */ /* [7.161.0 M3] mai «escluso dalla lista» mentre GIOCHI il torneo o hai una convocazione in calendario */,
    prob:0.04,
    txt:"📞 Il CT ti chiama personalmente: «Non sei nella lista per il prossimo torneo. So che fa male. Devi tornare al top.»",
    choices:[
@@ -1317,7 +1335,9 @@ const CAREER_MOMENTS=[
    prob:0.05,
    txt:"📺 In TV passano le immagini della tua ex squadra: lo stadio pieno, la curva che canta i cori che cantava per te. Una fitta al petto.",/* [7.161.0 A3] il «vince il titolo» era INVENTATO (nessuna verifica sui campioni reali): riformulato su un fatto sempre vero */
    choices:[
-     {txt:"❤️ «Sono felice per loro. Ero lì anch'io.»",ef:{morale:5,popularity:8},mem:"Guardasti il trionfo dell'ex club senza rimpianti."},
+     /* [giro 1488] la scena (7.161 A3) non dice piu' che l'ex club ha vinto, ma la risposta e il ricordo parlavano ancora di «trionfo»
+        e di «felice per loro»: nell'albo dei ricordi restava una vittoria mai avvenuta. Rosso __CPM_NO_G1488 = parole di prima. */
+     {txt:(typeof window!=='undefined'&&window.__CPM_NO_G1488)?"❤️ «Sono felice per loro. Ero lì anch'io.»":"❤️ «Gli voglio ancora bene. Ero lì anch'io.»",ef:{morale:5,popularity:8},mem:(typeof window!=='undefined'&&window.__CPM_NO_G1488)?"Guardasti il trionfo dell'ex club senza rimpianti.":"Rivedesti l'ex club in TV senza rimpianti."},
      {txt:"😔 «Potevo essere lì.»",ef:{morale:-6,form:4},mem:"Quella notte capisti cosa avevi lasciato."},
    ]},
   {id:"cm_fan_lettera",name:"La Lettera della Curva",
@@ -1400,7 +1420,7 @@ const CAREER_MOMENTS=[
    ]},
   // ── STELLA (fama globale) ──
   {id:"cm_stella_brand_globale",name:"La Campagna Mondiale",phase:"stella",tier:"epico",
-   trigger:(p)=>careerPhase(p)==="stella"&&(p.season||1)>=4,
+   trigger:(p)=>careerPhase(p)==="stella"&&(p.season||1)>=4&&stellaVera1487(p),
    prob:0.10,
    txt:"🌍 Un marchio globale ti vuole come volto della prossima campagna mondiale. Cartelloni in ogni città del pianeta. Quasi un milione sul piatto.",/* [7.161.0 M4] «sette zeri» ma l'accredito è 900k → testo allineato al numero vero */
    choices:[
@@ -1408,7 +1428,7 @@ const CAREER_MOMENTS=[
      {txt:"⚽ «Prima il campo, poi le foto.»",ef:{coachTrust:8,form:6,popularity:5},mem:"Rifiutasti la campagna mondiale per non perdere il focus. Rara umiltà da stella."},
    ]},
   {id:"cm_stella_volto_lega",name:"Il Volto della Lega",phase:"stella",tier:"raro",
-   trigger:(p)=>careerPhase(p)==="stella"&&(p.season||1)>=4,
+   trigger:(p)=>careerPhase(p)==="stella"&&(p.season||1)>=4&&stellaVera1487(p),
    prob:0.12,
    txt:"📺 La Lega ti sceglie come immagine ufficiale della stagione: sarai TU su ogni locandina, ogni spot, ogni copertina del campionato.",
    choices:[
@@ -1518,6 +1538,30 @@ const INJURY_REHAB={
   },
   _fallback:{txt:"🏥 Sessione di fisioterapia con il medico del club. Il recupero procede nella norma. Ancora qualche giorno di stop.",ef:{fatigue:-6},icon:"🏥"},
 };
+/* [giro 1481 · PO-1710] LA RIABILITAZIONE RACCONTA L'INFORTUNIO VERO. INJURY_REHAB e' scritto per settimane MANCANTI di un infortunio
+   breve: il primo passo di ogni tipo e' la diagnosi («Risonanza… Inizia il protocollo RICE… Tre settimane e sei a posto», «Intervento in
+   artroscopia… quattro settimane»). Su un infortunio grave di 12-14 settimane quel testo usciva all'undicesima settimana di stop, e le
+   settimane prima prendevano il ripiego «Ancora qualche giorno di stop». Ora, se l'infortunio e' piu' lungo della scaletta del tipo: la
+   prima settimana e' la diagnosi con la durata vera, quelle di mezzo dicono quanto manca, e il primo passo della scaletta diventa «l'ultimo
+   tratto»; il ripiego dice quanto manca. Infortuni brevi: testi di prima. Rosso __CPM_NO_G1481 = la scaletta da sola. */
+const _LUNGO1481=[
+  "🏋️ Palestra differenziata e fisioterapia, due volte al giorno. Il lavoro è lungo: mancano {n}.",
+  "💧 Piscina, cyclette e terapie. Il fisio segna i progressi su un quaderno: mancano {n}.",
+  "🧠 Il recupero è anche testa: rivedi le partite dalla tribuna e lavori con lo staff. Mancano {n}.",
+];
+function rehab1481(type,wk,orig){const R=INJURY_REHAB,base=(R[type]&&R[type][wk])||null;
+  const _w=typeof window!=='undefined'?window:{};if(_w.__CPM_NO_G1481)return base||R._fallback;
+  const sett=n=>(typeof quanti1426==="function")?quanti1426(n,"settimana","settimane"):(n+(n===1?" settimana":" settimane"));
+  const keys=Object.keys(R[type]||{}).map(Number).filter(k=>k>0);const M=keys.length?Math.max(...keys):0;
+  const o=Math.max(orig|0,wk|0);const meta=(typeof INJURY_TYPES_META!=='undefined'&&INJURY_TYPES_META[type])||{label:"Infortunio",icon:"🩹"};
+  if(o>M){
+    if(wk===o)return{txt:"🩻 Gli esami parlano chiaro: "+meta.label.toLowerCase()+", "+sett(o)+" di stop. Il dottore non gira intorno alle cose: «Ci vuole pazienza, un passo alla volta.»",ef:{fatigue:-4,morale:-8},icon:"🩻"};
+    if(wk>M)return{txt:_LUNGO1481[wk%_LUNGO1481.length].replace("{n}",sett(wk)),ef:{fatigue:-6},icon:"🏋️"};
+    if(wk===M&&base)return{...base,txt:"🩺 Il dottore rivede gli esami: il peggio è alle spalle. Ora "+sett(M)+" per tornare in gruppo, con i tempi del campo."};
+  }
+  if(base)return base;
+  if((wk|0)>1)return{...R._fallback,txt:"🏥 Sessione di fisioterapia con il medico del club. Il recupero procede nella norma: mancano "+sett(wk)+"."};
+  return R._fallback;}
 
 const COACH_DIALOGUES=[
   {q:"«Questa settimana mi aspetto il massimo da te. Come ti senti fisicamente?»",tone_pos:"💪 Pronto al 100%",tone_neu:"😐 Nella media, mister.",tone_neg:"😓 Un po' stanco, ma ci sono.",ef_pos:{coachTrust:5,morale:6,fatigue:5},ef_neu:{coachTrust:2,morale:2},ef_neg:{coachTrust:-3,fatigue:-8,morale:-4}},

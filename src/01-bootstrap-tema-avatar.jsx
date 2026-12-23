@@ -311,7 +311,12 @@ const _pt234=(bg)=>_g234()?{position:"sticky",right:0,zIndex:1,background:bg?`li
    Misurato prima col banco (testo-160, braccio anteprima) su 12 schermate x telefono 360/390, tablet 768, PC 1366: nessun testo
    tagliato, nessuno scorrimento orizzontale, nessuna riga persa dal line-clamp; righe +0..+6 per schermata. Rosso: banco fs.caption=11. */
 if(_temaProva&&_temaProva.fs){try{Object.assign(FS,_temaProva.fs);}catch(_e){}}
-const FW={regular:400,medium:500,semibold:600,bold:700,black:800};                                          // pesi
+const FW={regular:400,medium:500,semibold:600,bold:700,black:800};
+/* [giro 1380 · PO-1607] UN SOLO STILE PER LE ETICHETTE DI SEZIONE. Le etichette in maiuscolo spaziato (FS.caption) erano scritte a
+   mano in ~120 punti: le nuove (kit V2, TitoloV2/TagV2, «DA FARE ORA», «PATRIMONIO») in grassetto, le vecchie a peso normale
+   («SFIDE DA GRANDE», «IL PATTO CON LA CURVA», «NOTIZIE DELLA SETTIMANA»): affiancate sembravano due giochi. Ora tutte prendono il
+   peso del kit. Rosso __CPM_NO_G1380 = peso normale come prima. */
+const _W1380=(typeof window!=='undefined'&&window.__CPM_NO_G1380)?undefined:FW.bold;                                          // pesi
 const SP={xs:4,sm:8,md:12,lg:16,xl:20,xxl:24,xxxl:32,box:7};                                                  // 4pt grid · box = lo spazio FRA riquadri fratelli
 /* [giro 91 PO-296 — «Ridurrei anche lo spazio tra i box in tutte le schermate», decisione PO: a meta', circa 8 px (erano 14-16)] PUNTO UNICO: lo spazio fra
    due riquadri fratelli (card, fisarmoniche, finestre) e' SP.box (7 px CSS = ~8 a schermo dentro lo zoom 1,12 dello scroll). `_sb(vecchio)` lo restituisce, e con

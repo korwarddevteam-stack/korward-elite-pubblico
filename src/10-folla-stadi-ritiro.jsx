@@ -294,6 +294,11 @@ const STADIUM_TEMPLATES={
   catino:      {rings:1,standH:1.28,dist:0.92,corner:"curve", roof:"none",   tower:"angolari_alte",fence:"high", mod:0.40,kind:"catino"}, // anello unico ripido e continuo, coronamento in cemento
   mattoni:     {rings:2,standH:0.95,dist:0.90,corner:"open",  roof:"full",   tower:"angolari_alte",fence:"none", mod:0.35,kind:"mattoni"},// storico: mattoni, frontone sulla tribuna principale, quattro torri d'angolo (i pali perimetrali costerebbero 4 luci in piu')
   arena:       {rings:3,standH:1.30,dist:0.95,corner:"closed",roof:"full",   tower:"tetto",        fence:"plexi",mod:0.95,kind:"arena"},  // grande arena: copertura anulare e corona LED nel colore del club
+  /* [giro 1239 PO-1466 — Antonio 22/12 «molto spesso sono tutti uguali». Rosso __CPM_NO_G1239] tre sagome nuove (architettura in buildStadium) */
+  quattro:     {rings:2,standH:1.00,dist:0.92,corner:"open",  roof:"partial",tower:"angolari_alte",fence:"none", mod:0.45,kind:"quattro"},// quattro tribune diverse, angoli aperti
+  ferro:       {rings:2,standH:1.08,dist:0.96,corner:"curve", roof:"full",   tower:"tetto",        fence:"plexi",mod:0.60,kind:"ferro"},  // ferro di cavallo: una curva e' un terrapieno col tabellone
+  collina:     {rings:2,standH:0.95,dist:0.96,corner:"open",  roof:"west",   tower:"traliccio",    fence:"metal",mod:0.30,kind:"collina"},// [giro 1239 parte 2] la tribuna Est scavata in una collina alberata
+  vela:        {rings:2,standH:1.05,dist:0.95,corner:"closed",roof:"west",   tower:"perimetrali",  fence:"plexi",mod:0.80,kind:"vela"},   // arco bianco sopra la tribuna principale
 };
 /* [giro 46 PO-071 fase 3] ASSEGNAZIONE delle nuove tipologie: funzione PURA di (hash del club, lega, capienza, prestigio).
    Un terzo dei club piccoli gioca in un BORGO, un terzo dei grandi in un'ARENA, un club medio su tre in un CATINO o (leghe
@@ -310,13 +315,25 @@ function stadiumKind46(h,lg,capacity,p,isU18){
     if(b===2)return "catino";
     if(b===3&&/Premier|Championship|Lega|Oranje|Belga/.test(lg))return "mattoni";
   }
+  /* [giro 1239 PO-1466] le tre sagome nuove prendono gli spicchi liberi dell'hash: ogni club tiene sempre la sua (nessun campo nel salvataggio) */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1239)){
+    if(capacity<14000){if(b===2)return "quattro";if(b===3)return "ferro";if(b===4&&(typeof window==='undefined'||!window.__CPM_NO_G1239B))return "collina";}
+    else if(capacity<38000){if(b===4)return "quattro";if(b===5)return "ferro";if(b===3)return "vela";if(b===1&&(typeof window==='undefined'||!window.__CPM_NO_G1239B))return "collina";}
+    else{if(b===2||b===3)return "vela";if(b===4)return "ferro";}
+  }
   return null;
 }
 if(typeof window!=='undefined')window.__CPM_STADIUM_KIND46=stadiumKind46;
+/* [giro 1239 parte 3] il FONDALE dietro lo stadio (disegnato in src/12): funzione pura del nome dello stadio. Rosso __CPM_NO_G1239D. */
+function fondo1239(nome,paese,kind){
+  if((typeof window!=='undefined'&&window.__CPM_NO_G1239D)||kind==="collina"||kind==="borgo")return paese?"paese":"citta";
+  const hb=(Math.abs(hashStr(String(nome)+"|fondo1239"))>>>0)%10;
+  return paese?(hb>=6?"montagne":"paese"):(hb<=2?"citta":hb<=4?"mare":hb<=6?"montagne":hb<=8?"duomo":"grattacieli");}
+if(typeof window!=='undefined')window.__CPM_FONDO_DI1239=fondo1239;
 /* [giro 64 PO-071 «etichetta della tipologia dove ha senso» — rosso __CPM_NO_ETI071] le quattro tipologie del giro 46 non
    comparivano in nessuna schermata. Etichetta SOLO per gli impianti che hanno un'architettura propria (kind): gli altri
    template non hanno un nome che il giocatore riconoscerebbe, e un'etichetta generica sarebbe rumore. */
-const STADIUM_KIND_LABEL={borgo:"Campo di paese",catino:"Catino",mattoni:"Storico in mattoni",arena:"Arena"};
+const STADIUM_KIND_LABEL={borgo:"Campo di paese",catino:"Catino",mattoni:"Storico in mattoni",arena:"Arena",quattro:"Quattro tribune",ferro:"Ferro di cavallo",collina:"Stadio sulla collina",vela:"Stadio dell'arco"};
 function stadiumKindLabel(k){if(typeof window!=='undefined'&&window.__CPM_NO_ETI071)return null;return (k&&STADIUM_KIND_LABEL[k])||null;}
 if(typeof window!=='undefined')window.__CPM_STADIUM_KIND_LABEL=stadiumKindLabel;
 // mappa lega → pool di template (variazione per club via hash): l'identità architettonica nazionale
@@ -376,7 +393,7 @@ function stadiumConfigFor(club,evo){
   const cfg={template:tplId,name:isU18?(((typeof getStadiumName==="function")?getStadiumName(club):"Campo")+" · Campo Primavera"):((typeof getStadiumName==="function")?getStadiumName(club):"Stadio"),atmo,
     capacity,prestige:p,modernity,rings:tpl.rings,corner:_cornerJ,roof:tpl.roof,tower:tpl.tower,
     fence:tpl.fence,standH:tpl.standH*_jH,dist:tpl.dist*_jD,roofTone:_roofTone,wallTone:_wallTone,megaCurva:!!tpl.megaCurva,asym:!!tpl.asym,
-    screens:p>82?2:1,ledBoards:modernity>0.55,seatCol:(club&&club.c)||"#8a8a92",seatCol2:(club&&club.c2)||"#3a3a44",
+    screens:p>82?2:1,ledBoards:modernity>0.55,seatCol:(club&&club.c)||"#8a8a92",seatCol2:(club&&club.c2)||"#3a3a44",seatScheme:isU18?0:((h>>>27)%4),tinta1239:isU18?0:(Math.abs(hashStr(String((club&&(club.id||club.n))||'c')+'|tinta1239'))%5),/* [giro 1239 parte 3] colori dei seggiolini */
     style:(typeof getStadiumStyle==="function")?getStadiumStyle(club):0,kind:tpl.kind||null};
   return (club&&club.stadium)?{...cfg,...club.stadium}:cfg;
 }
@@ -931,7 +948,7 @@ const refuseEcho=(p,o)=>{try{
   {const js=(p.journalists||[]).filter(j=>j&&j.name);
    if(js.length&&tier==="storica"){const j=js[(seed>>3)%js.length];
      voices.push({e:"📰",who:(j.paper||sn(j.name)),line:pick([`titola: «Il no che vale una bandiera».`,`apre con la tua faccia e una riga sola: «È rimasto».`],7)});}}
-  const head=tier==="storica"?`Hai detto no al ${cn}`:tier==="importante"?`Rifiutata l'offerta del ${cn}`:`Sondaggio del ${cn} respinto`;
+  const head=tier==="storica"?`Hai detto no ${artClub1426(cn,"a")}`:tier==="importante"?`Rifiutata l'offerta ${artClub1426(cn,"di")}`:`Sondaggio ${artClub1426(cn,"di")} respinto`;
   const body=tier==="storica"
     ?`Sul tavolo c'erano ${(typeof _fmtWageY133==="function")?_fmtWageY133(thW):thW+"€"} l'anno e un club da ${thP} di prestigio. Hai scelto ${myN}: da oggi questa piazza ti guarda in un altro modo.`
     :tier==="importante"?`${cn} ci aveva provato sul serio. Nessun tentennamento: si continua qui.`

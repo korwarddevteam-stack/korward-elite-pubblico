@@ -9,11 +9,15 @@
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { rigori704 } from './sonda-704-rigori.mjs';
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
+/* [giro 1348 PO-1575] terzo braccio: il saltello dell'eroe dopo il suo rigore segnato (manichino nascosto, corpo 3D che rimbalza nella idle)
+   deve tornare col rosso __CPM_NO_G1348: quota sopra 0,05 u, il resto pulito. */
 const [V, R] = await Promise.all([rigori704(b, port, { rosso: false }), rigori704(b, port, { rosso: true })]);
+const R48 = await rigori704(b, port, { rosso: false, flags: { __CPM_NO_G1348: 1 } });/* dopo i primi due: tre pagine insieme fanno scadere la scelta (niente gol) */
 const riga = (n, x) => x.errore ? `${n}: NON GIUDICATO (${x.errore})` : `${n}: ${x.campioni} campioni nella serie · orfani ${x.orf} · mani sopra la testa ${x.braccia} · quota max ${x.yMax} u · suola max ${x.suolaMax} u · clip ${JSON.stringify(x.clip)}${x.errs && x.errs.length ? ' · errori ' + x.errs.length : ''}`;
 const okV = !V.errore && V.campioni >= 10 && V.orf === 0 && V.braccia === 0 && V.yMax <= 0.05 && !(V.errs || []).length;
 const okR = !R.errore && R.campioni >= 10 && R.orf > 0 && R.braccia >= R.campioni / 2;
-console.log(riga('verde', V)); console.log(riga('rosso __CPM_NO_G704', R));
-console.log(`\n  braccia-704: verde ${okV ? 'OK' : 'KO'} · rosso ${okR ? 'il difetto torna (OK)' : 'CIECO (KO)'}`);
-console.log(okV && okR ? '✅ PASS braccia-704' : '❌ FAIL braccia-704');
-await Promise.race([b.close(), new Promise(r => setTimeout(r, 5000))]); srv.close(); setTimeout(() => process.exit(okV && okR ? 0 : 1), 200);
+const okR48 = !R48.errore && R48.campioni >= 10 && R48.yMax > 0.05;
+console.log(riga('verde', V)); console.log(riga('rosso __CPM_NO_G704', R)); console.log(riga('rosso __CPM_NO_G1348', R48));
+console.log(`\n  braccia-704: verde ${okV ? 'OK' : 'KO'} · rosso ${okR ? 'il difetto torna (OK)' : 'CIECO (KO)'} · rosso 1348 ${okR48 ? 'il saltello torna (OK)' : 'CIECO (KO)'}`);
+console.log(okV && okR && okR48 ? '✅ PASS braccia-704' : '❌ FAIL braccia-704');
+await Promise.race([b.close(), new Promise(r => setTimeout(r, 5000))]); srv.close(); setTimeout(() => process.exit(okV && okR && okR48 ? 0 : 1), 200);

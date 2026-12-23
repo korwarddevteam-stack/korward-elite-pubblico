@@ -147,6 +147,14 @@ voce('parata-legibility-test.mjs', ["new Function('homeHex', 'awayHex', 'euroWin
 /* — testi presi dal sorgente del gioco e valutati in node — */
 /* [7.999.279] tolto il difetto noto «e» di catene-possesso.mjs: corretto dal giro 818 (PO-1062, d.daFuorigioco in registra). */
 voce('catene-possesso.mjs', ["new Function('window', '_CPM_TEST', SRC"], 'nodo', () => [['src/14-motore-possesso.jsx', avvolgi(['window', '_CPM_TEST'], SRC('14-motore-possesso.jsx') + '\n;return creaMotorePossesso;'), {}]]);
+/* [giro 1375] i test di logica dei giri 381 e 392 valutano in node un tratto di src/09: liberi solo i nomi che passano come parametri */
+voce('test/logic/piano-mister-381.test.mjs', ["s.indexOf('const _noPiano381=')", "new Function('hashStr'"], 'nodo', () => {
+  const s = SRC('09-audio-scout-anagrafiche.jsx'), i0 = s.indexOf('const _noPiano381='), i1 = s.indexOf('function testo381(');
+  const i2 = s.indexOf('\n', s.indexOf('return {titolo:"Piano del mister seguito a metà"', i1));
+  return [['src/09 piano381', avvolgi(['hashStr'], s.slice(i0, i2) + '\nreturn {PIANI381,PREMIO381,pianoMister381,inLinea381,prova381,giudica381,testo381};'), {}]]; });
+voce('test/logic/studio-avversario-392.test.mjs', ["s.indexOf('const _noStudio392=')", "new Function('scoutActionMod', 'window'"], 'nodo', () => {
+  const s = SRC('09-audio-scout-anagrafiche.jsx'), i0 = s.indexOf('const _noStudio392='), i1 = s.indexOf('const _noPiano381=');
+  return [['src/09 studio392', avvolgi(['scoutActionMod', 'window'], s.slice(i0, i1).replace(/\/\* \[PO-381[\s\S]*$/, '') + '\nreturn {STUDIO392,FRASI392,studiato392,esploitDi392,suggerimento392,scoutMod392};'), {}]]; });
 voce('conferenza-192.mjs', ["const a = S7.indexOf('const INTERVIEW_QS=['", "const _no192=([^;]+);", 'const STUB809 = {'], 'nodo', () => {
   const stub = [...SONDA('conferenza-192.mjs').match(/const STUB809 = \{([^\n]*)\};/)[1].matchAll(/([A-Za-z_$][\w$]*):/g)].map(x => x[1]);   // i nomi che la sonda aggiunge ai parametri
   const S7 = SRC('07-versione-save-interviste.jsx'), S18 = SRC('18-career-app.jsx');
@@ -221,9 +229,9 @@ for (const f of ['controlli-lunghi-541.mjs', 'controlli-lunghi-557.mjs']) voce(f
   return [['MATCH_SPEEDS+readMatchSpeed', s.slice(a, z + 'return 1;}catch(_e){return 1;}}'.length).replace('const MATCH_SPEEDS', 'var MATCH_SPEEDS') + ';var _rd=readMatchSpeed;', { extra: ['localStorage'] /* il contesto vm lo riceve dalla sonda: {localStorage} */ }]];
 });
 /* — archivio (sonde ritirate: si guardano lo stesso, costano meno di una domanda) — */
-voce('archivio/club-project-variety-test.mjs', ["new Function('hashStr', 'LEAGUE_PAIRS', 'confronto530', 'ordinaClassifica259'"], 'nodo', () => {
+voce('archivio/club-project-variety-test.mjs', ["new Function('hashStr', 'LEAGUE_PAIRS', 'confronto530', 'ordinaClassifica259', 'cap1426', 'posto1426'"], 'nodo', () => {
   const i = HTML.indexOf('const clubProject=(p)=>{try{'); const j = HTML.indexOf('}catch(_e){return null;}};', i) + '}catch(_e){return null;}};'.length;
-  return [['clubProject', avvolgi(['hashStr', 'LEAGUE_PAIRS', 'confronto530', 'ordinaClassifica259'], 'return ' + HTML.slice(i + 'const clubProject='.length, j - 1)), {}]]; });
+  return [['clubProject', avvolgi(['hashStr', 'LEAGUE_PAIRS', 'confronto530', 'ordinaClassifica259', 'cap1426', 'posto1426'], 'return ' + HTML.slice(i + 'const clubProject='.length, j - 1)), {}]]; });
 voce('archivio/ledger-club-test.mjs', ["new Function('return ' + pushSrc", "new Function('clamp', 'return ' + dueSrc"], 'nodo', () => {
   const grab = (start, end) => { const i = HTML.indexOf(start); const j = HTML.indexOf(end, i); return HTML.slice(i, j + end.length); };
   const p = grab('const ledgerPush=(p,e)=>(', '.slice(-60)});'), d = grab('const ledgerDue=(p)=>{try{', '}catch(_e){return null;}};');
@@ -232,9 +240,9 @@ voce('archivio/rivale-patto-variety-test.mjs', ["const rivalAngles = new Functio
   const ang = fetta(HTML, 'const _ang=[],_myS=p.goals||0,_rvS=p.rival.goals||0;', 'const _mid=_ang[_rvSeed(11)%_ang.length];');
   const pFrom = HTML.indexOf('  const PACT_K={'), pTo = HTML.indexOf('  }catch(_e){return null;}};', HTML.indexOf('const pactView=(p)=>{try{')) + '  }catch(_e){return null;}};'.length;
   return [['angoli del rivale', avvolgi(['p', '_rvC', 'lh', 'wk', '_myG', '_rvG', '_gp', 'hashStr', '_rvSeed'], ang + '\n return _ang;'), {}], ['pactView', avvolgi(['hashStr', 'clamp'], HTML.slice(pFrom, pTo) + '\n return pactView;'), {}]]; });
-voce('archivio/serial-pacing-test.mjs', ["new Function('clamp', 'hashStr', 'staffNames', 'generateLeagueScorers', 'leagueGoalsOf', 'titoloAllievo359'"], 'nodo', () => {
+voce('archivio/serial-pacing-test.mjs', ["new Function('clamp', 'hashStr', 'staffNames', 'generateLeagueScorers', 'leagueGoalsOf', 'titoloAllievo359', 'rivale1483'"], 'nodo', () => {
   const i0 = HTML.indexOf('const SERIAL_MAXW='), iEnd = HTML.indexOf('}catch(_e){return null;}};', HTML.indexOf('const serialView=(p)=>{try{'));
-  return [['motore delle serie', avvolgi(['clamp', 'hashStr', 'staffNames', 'generateLeagueScorers', 'leagueGoalsOf', 'titoloAllievo359'], HTML.slice(i0, iEnd + '}catch(_e){return null;}};'.length) + '\nreturn {SERIALS,serialView,SERIAL_MAXW};'), {}]]; });
+  return [['motore delle serie', avvolgi(['clamp', 'hashStr', 'staffNames', 'generateLeagueScorers', 'leagueGoalsOf', 'titoloAllievo359', 'rivale1483'/* [giro 1483] */], HTML.slice(i0, iEnd + '}catch(_e){return null;}};'.length) + '\nreturn {SERIALS,serialView,SERIAL_MAXW};'), {}]]; });
 voce('archivio/sim-hero-stats-test.mjs', ["new Function('clamp', `${m[0]}; return _pSimStats;`)", "new Function('clamp', 'playerOvr', '_m'"], 'nodo', () => {
   const m = HTML.match(/function _pSimStats\(sim,ovr,archId,rng\)\{[\s\S]*?\n\}/), r = HTML.match(/const _ovrMod=[^;]+;/); if (!m || !r) throw new Error('_pSimStats/_ovrMod non trovati');
   return [['_pSimStats', avvolgi(['clamp'], `${m[0]}; return _pSimStats;`), {}], ['_ovrMod', avvolgi(['clamp', 'playerOvr', '_m'], `${r[0]} return _ovrMod;`), {}]]; });
@@ -243,12 +251,12 @@ voce('archivio/kit-diversity-test.mjs', ["const G=new Function(parts+"], 'nodo',
   const fine = help.indexOf(".join('\\n');") + ".join('\\n');".length;
   const parts = new Function('SRC', help.slice(0, fine) + '\nreturn parts;')(HTML);
   return [['divise (clubKits/selectMatchKits...)', avvolgi([], parts + '\nreturn {clubKits,selectMatchKits,kitsClash,colorDist,resolveKitConflict,_hueOf,_satOf,KIT_PALETTE,kitPerceived,kitPatternFor};'), {}]]; });
-voce('test/logic/indice-primavera-163.test.mjs', ["const i0 = s.indexOf('const IP153_TACCHE=')", "const j0 = s9.indexOf('function _no259(')", "'_ovrToWageWeekly133', 'hashStr', 'seededRng'"], 'nodo', () => {
+voce('test/logic/indice-primavera-163.test.mjs', ["const i0 = s.indexOf('const IP153_TACCHE=')", "const j0 = s9.indexOf('function _no259(')", "'_ovrToWageWeekly133', 'hashStr', 'seededRng', 'artNaz1426'"], 'nodo', () => {
   const s = SRC('08-panchina-derby-meteo-cori.jsx'), s9 = SRC('09-audio-scout-anagrafiche.jsx');
   const i0 = s.indexOf('const IP153_TACCHE='), i1 = s.indexOf('function partitaChiave163('), i2 = s.indexOf('}catch(_e){return null;}}', i1) + '}catch(_e){return null;}}'.length;
   const j0 = s9.indexOf('function _no259('), j1 = s9.indexOf('\n', s9.indexOf('return a.sort((x,y)=>((y.pts', j0));
   if (i0 < 0 || i1 < i0 || i2 < i1 || j0 < 0 || j1 < j0) throw new Error('fette non trovate');
-  return [['indicePrimavera + partitaChiave163', avvolgi(['CLUBS', 'isDerby', '_ovrToWageWeekly133', 'hashStr', 'seededRng'], s9.slice(j0, j1) + '\n' + s.slice(i0, i2) + '\nreturn {indicePrimavera,partitaChiave163};'), { extra: ['COACH_NAMES', 'COACH_STYLES', 'TH', 'clamp', 'generateSeasonCalendar', 'simulateMatch'] /* [giro 1033] la fetta (da IP153_TACCHE a partitaChiave163) ora contiene anche le funzioni del giro 912 (convocazione/esordio/primoContratto...) che leggono questi nomi; la sonda chiama SOLO indicePrimavera e partitaChiave163, che non li toccano */ }]]; });
+  return [['indicePrimavera + partitaChiave163', avvolgi(['CLUBS', 'isDerby', '_ovrToWageWeekly133', 'hashStr', 'seededRng', 'artNaz1426'], s9.slice(j0, j1) + '\n' + s.slice(i0, i2) + '\nreturn {indicePrimavera,partitaChiave163};'), { extra: ['COACH_NAMES', 'COACH_STYLES', 'TH', 'clamp', 'generateSeasonCalendar', 'simulateMatch'] /* [giro 1033] la fetta (da IP153_TACCHE a partitaChiave163) ora contiene anche le funzioni del giro 912 (convocazione/esordio/primoContratto...) che leggono questi nomi; la sonda chiama SOLO indicePrimavera e partitaChiave163, che non li toccano */ }]]; });
 /* — gia' rotte di loro, in archivio: l'ancora che cercano nel gioco non esiste piu' (la sonda stessa esce «blocco … non trovato»). Non si correggono: sono ritirate */
 const SCADUTE = { 'archivio/rivale-patto-variety-test.mjs': 'cerca `const _ang=[],_myS=p.goals||0,_rvS=p.rival.goals||0;` ma il gioco ora scrive `const _ang=[],_myS=(typeof leagueGoalsOf==="function")?...` (src/18 r.4130): esce «blocco angoli del rivale non trovato» prima di valutare' };
 /* — pulite per costruzione: il testo non nasce dal gioco — */
@@ -262,6 +270,14 @@ for (const f of ['censimento-scene-1029.mjs', 'fluidita-1029.mjs', 'mani-1029.mj
 /* [giro 1133] stessa famiglia del giro 1033: `eval(comp)` risolve il NOME di un componente nella pagina del gioco, nessun testo estratto */
 for (const f of ['capelli-parata-1029.mjs', 'costo-scene-1073.mjs', 'mani-primo-piano-1105.mjs', 'misura-1043.mjs', 'polsini-1105.mjs', 'statura-1096.mjs', 'tuta-1106.mjs', 'volti-1073.mjs'])
   COSTRUZIONE[f] = "eval(<nome di componente>) nella pagina del gioco: il nome lo passa la sonda, non c'e' testo estratto";
+/* [giro 1375 · PO-1602] treno grande 22/12: 15 sonde nuove valutavano codice senza voce. Undici risolvono il NOME di un componente nella
+   pagina del gioco (famiglia 1033); due (giro 1108) valutano il salvataggio scritto in un'altra sonda (bimbi-1095-g), una (giro 1266) una
+   chiamata scritta da lei stessa (APRI); i due test di logica (381, 392) hanno la loro voce piu' sotto. */
+for (const f of ['antiz-1344.mjs', 'apertura-1343.mjs', 'braccia-sf3.mjs', 'compenetrazioni-1342.mjs', 'contesti-mf.mjs', 'lampeggi-1241.mjs', 'memoria-275.mjs', 'misura-scene-memoria.mjs', 'teste-fila-1222.mjs', 'zfight-1241.mjs'])
+  COSTRUZIONE[f] = "eval(<nome di componente>) nella pagina del gioco: il nome lo passa la sonda, non c'e' testo estratto";
+for (const f of ['bimbo-1108.mjs', 'foto-1108.mjs'])
+  COSTRUZIONE[f] = "eval del letterale SAVE scritto nella sonda bimbi-1095-g.mjs (un oggetto di dati): niente estratto dal gioco";
+COSTRUZIONE['testa-1266.mjs'] = 'eval(APRI[...]): una chiamata a __CPM_CAREER scritta nella sonda stessa, niente estratto dal gioco';
 COSTRUZIONE['clip-180.mjs'] = 'valuta GLTFLoader.js da node_modules/three (libreria di terzi, non estratto dal gioco)';
 
 /* ───────── 1. censimento ───────── */
