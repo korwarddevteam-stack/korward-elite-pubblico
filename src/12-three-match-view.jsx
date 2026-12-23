@@ -839,6 +839,38 @@ function _cielo1583(root,w,t,num){try{if(!(w>0))return 0;const PB=_ossa1025(root
   let n=0;if(_ik1025(BL,W.tl,w,W.pl))n++;if(_ik1025(BR,W.tr,w,W.pr))n++;
   BL.F.getWorldPosition(W.a);BL.H.getWorldPosition(W.fl);W.fl.sub(W.a).normalize();BR.F.getWorldPosition(W.a);BR.H.getWorldPosition(W.fr);W.fr.sub(W.a).normalize();
   _mano1583(root,'l',W.fl.clone(),cl,w);_mano1583(root,'r',W.fr.clone(),cr,w);return n;}catch(_e){return 0;}}
+/* [giro 1584 · PO-1811] «festeggiamenti alla vittoria di una coppa» (Antonio 23/12, foto: l'eroe alza la coppa a braccia dritte e
+   parallele, maglia tirata sulle spalle, mani che non prendono i manici). MISURATO (sonda alza-1584, Coppa Nazionale, corpi accesi):
+   mx-victory tiene i gomiti a 171 gradi, braccia parallele (13 gradi fra gli omeri), spalle alzate (articolazione della spalla 0,17
+   larghezze sopra la base del collo, clavicole a 44 gradi verso l'alto) e i polsi a 0,24 u dai manici: la regola del volto porta la
+   coppa sopra la testa e le mani restano sotto. Qui, dopo la clip, chi alza il trofeo lo prende davvero: clavicole giu' (al piu' 22
+   gradi a meta' peso, _clav1031), polsi con l'IK del 1025 ai lati della base (sul bordo per il piatto), gomiti un po' piegati e in
+   fuori, dita chiuse attorno alla base (_mano1583). I manici sono fuori portata: con le braccia tese il polso arriva 0,24 u sotto, e
+   la coppa non puo' scendere (coprirebbe la testa): la si tiene per la base, come si fa con le coppe alzate al cielo. Si disfa in testa al fotogramma. Rosso __CPM_NO_G1584. */
+const _PRESA1584={cup:[0.37,0.40],int:[0.37,0.40],league:[0.55,0.14]};/* [x del polso, quota] nel trofeo senza scala: le coppe per la base (sotto lo stelo), il piatto per il bordo */
+let _w1584=null;
+function _alza1584(root,w,tg){try{if(!(w>0)||!tg)return 0;const PB=_ossa1025(root),BL=_braccio1025(root,'l'),BR=_braccio1025(root,'r');if(!PB||!PB.ba||!BL||!BR)return 0;const T=THREE;
+  const W=_w1584||(_w1584={sl:new T.Vector3(),sr:new T.Vector3(),m:new T.Vector3(),up:new T.Vector3(),r:new T.Vector3(),f:new T.Vector3(),a:new T.Vector3(),b:new T.Vector3(),g0:new T.Vector3(),g1:new T.Vector3(),c:new T.Vector3(),
+    tl:new T.Vector3(),tr:new T.Vector3(),pl:new T.Vector3(),pr:new T.Vector3(),cl:new T.Vector3(),ry:new T.Quaternion()});
+  const P=_PRESA1584[tg._kind24]||_PRESA1584.cup;tg.updateMatrixWorld(true);W.g0.set(-P[0],P[1],0).applyMatrix4(tg.matrixWorld);W.g1.set(P[0],P[1],0).applyMatrix4(tg.matrixWorld);
+  root.updateMatrixWorld(true);BL.U.getWorldPosition(W.sl);BR.U.getWorldPosition(W.sr);W.m.addVectors(W.sl,W.sr).multiplyScalar(0.5);PB.ba.getWorldPosition(W.a);W.up.subVectors(W.m,W.a).normalize();
+  W.r.subVectors(W.sr,W.sl);const sw=W.r.length();if(sw<1e-4)return 0;W.r.addScaledVector(W.up,-W.r.dot(W.up)).normalize();W.f.crossVectors(W.up,W.r);
+  root.getWorldQuaternion(W.ry);W.b.set(0,0,1).applyQuaternion(W.ry);if(W.f.dot(W.b)<0)W.f.negate();
+  /* il manico a sinistra del corpo va alla mano sinistra */
+  if(W.b.subVectors(W.g1,W.g0).dot(W.r)<0){W.c.copy(W.g0);W.g0.copy(W.g1);W.g1.copy(W.c);}
+  W.c.addVectors(W.g0,W.g1).multiplyScalar(0.5);
+  /* il polso sta un palmo sotto e fuori dal punto di presa */
+  W.tl.copy(W.g0).addScaledVector(W.up,-0.04);W.tr.copy(W.g1).addScaledVector(W.up,-0.04);
+  /* spalle giu': la clavicola punta in fuori, poco in su */
+  for(const [B,s,t] of [[BL,-1,W.tl],[BR,1,W.tr]]){if(!B.C)continue;B.C.getWorldPosition(W.a);W.cl.copy(W.r).multiplyScalar(s*0.94).addScaledVector(W.up,0.34).normalize().multiplyScalar(0.2).add(W.a);_clav1031(B,W.cl,w*0.5);}
+  W.pl.copy(W.r).multiplyScalar(-1).addScaledVector(W.up,-0.35).addScaledVector(W.f,0.25);W.pr.copy(W.r).addScaledVector(W.up,-0.35).addScaledVector(W.f,0.25);
+  let n=0;if(_ik1025(BL,W.tl,w,W.pl))n++;if(_ik1025(BR,W.tr,w,W.pr))n++;
+  /* le dita vanno sopra il manico, verso il centro del trofeo */
+  W.a.subVectors(W.c,W.tl);W.a.addScaledVector(W.up,-W.a.dot(W.up)).normalize().multiplyScalar(0.5).addScaledVector(W.up,0.85).normalize();
+  W.b.subVectors(W.c,W.tr);W.b.addScaledVector(W.up,-W.b.dot(W.up)).normalize().multiplyScalar(0.5).addScaledVector(W.up,0.85).normalize();
+  _mano1583(root,'l',W.a.clone(),1.0,w);_mano1583(root,'r',W.b.clone(),1.0,w);
+  if(typeof window!=='undefined'&&(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)){try{const v=new T.Vector3();BL.H.getWorldPosition(v);const d0=v.distanceTo(W.tl);BR.H.getWorldPosition(v);const d1=v.distanceTo(W.tr);window.__CPM_ALZA1584={n:((window.__CPM_ALZA1584||{}).n|0)+1,scarto:+Math.max(d0,d1).toFixed(3)};}catch(_e){}}
+  return n;}catch(_e){return 0;}}
 /* [giro 1031 PO-1221] LA VITA DEL CORPO. Misurato sui provini a 412 (prima): fra un gesto e l'altro i due corpi stanno immobili come
    statue (la base dei gesti e' il primo fotogramma di `idle`, tenuto fermo: DUR577), le braccia vanno da una chiave all'altra a velocita'
    costante e partono e si fermano tutte insieme. Qui, sopra la clip e prima di presa e abbraccio: (1) ogni osso del busto e delle braccia
@@ -18022,6 +18054,11 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           if(_a._ik1582){_dis1025(_r);_a._ik1582=0;}if(_a._gName!=='applauso577'||!_a._gAct||_r.visible===false)continue;const _d=_a._gAct.getClip().duration||1;const _w=clamp((_a._gAct.time/_d-0.2)/0.2,0,1)*clamp(_a._gAct.getEffectiveWeight(),0,1);
           if(_w>0.02){_a._ik1582=_applauso1582(_r,_w,_t82,((_a.proc&&_a.proc._num)||0)*0.9)||0;if(_a._ik1582)_n82++;}}
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_N1582=(window.__CPM_N1582|0)+_n82;}catch(_e1582){}}
+        /* [giro 1584] chi alza il trofeo lo prende per i manici (vedi _alza1584) */
+        if(glbAvatars&&!(typeof window!=='undefined'&&window.__CPM_NO_G1584)){try{for(const _a of glbAvatars){if(!_a)continue;const _r=_a.visualRoot||_a.root;if(!_r)continue;
+          if(_a._ik1584){_dis1583(_r);_dis1025(_r);_a._ik1584=0;}if(_a._gName!=='lift'||!_a._gAct||_r.visible===false||!_a.proc||!trophyGrp||!trophyGrp.visible||trophyGrp.position.y<-10)continue;
+          if(Math.hypot(trophyGrp.position.x-_a.proc.position.x,trophyGrp.position.z-_a.proc.position.z)>0.9)continue;
+          const _w=clamp((_a._gAct.time-0.25)/0.5,0,1)*clamp(_a._gAct.getEffectiveWeight(),0,1);if(_w>0.02)_a._ik1584=_alza1584(_r,_w,trophyGrp)||0;}}catch(_e1584){}}
         /* [giro 1583] le braccia al cielo della premiazione: ognuno la sua (vedi _cielo1583), solo i compagni a cui la cerimonia ha dato cielo577 */
         if(glbAvatars&&!(typeof window!=='undefined'&&window.__CPM_NO_G1583)){try{const _t83=performance.now()/1000;let _n83=0;for(const _a of glbAvatars){if(!_a)continue;const _r=_a.visualRoot||_a.root;if(!_r)continue;
           if(_a._ik1583){_dis1583(_r);_dis1025(_r);_a._ik1583=0;}if(_a._gName!=='cielo577'||!_a._gAct||_r.visible===false||!_a.proc||_a.proc._cel577!=='cielo577')continue;const _d=_a._gAct.getClip().duration||1;const _w=clamp((_a._gAct.time/_d-0.3)/0.3,0,1)*clamp(_a._gAct.getEffectiveWeight(),0,1);

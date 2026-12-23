@@ -421,3 +421,15 @@ l'applauso sopra la testa portava `festa-composta` (alzata) a 0,057 sul tetto di
 cielo»). Risultato: 4 pose diverse su 5 e 2 corpi col pugno chiuso (dita 138-143 gradi); rosso `__CPM_NO_G1583` 1 posa e nessun pugno.
 Guardiano `npm run cielo-1583`. Verdi festa-composta (alzata 0,000), premiazione-132, passaggio-coppa-137; esultanze-577 rosso per le
 ginocchia come sulla base. Foto `coppa-cielo-1583-prima-dopo-412.jpg`.
+
+## Premiazione della coppa: l'eroe alza il trofeo a braccia rigide (giro 1584 · PO-1811)
+
+Misurato con `alza-1584.mjs` (Coppa Nazionale, corpi accesi, ossa del corpo visibile): con `mx-victory` gomiti a 171 gradi, braccia
+parallele (13 gradi fra gli omeri), spalle tirate su (spalla 0,17 larghezze sopra la base del collo, clavicole a 44 gradi), polsi 24 cm
+sotto i manici e 7 cm fuori dalla base. I manici non si possono raggiungere: con le braccia tese il polso arriva 0,24 u sotto, e la
+coppa non può scendere perché coprirebbe la testa (regola del volto). Quindi la coppa si tiene per la base, come si fa con le coppe
+alzate al cielo: `_alza1584` (src/12) abbassa le clavicole (a metà peso), porta i polsi con l'IK ai lati della base (sul bordo per il
+piatto di campionato), gomiti piegati e in fuori, dita chiuse attorno alla base. Dopo: polsi a 0,6 cm dal punto di presa, gomiti a
+138-143 gradi, 30 gradi fra gli omeri, spalla a 0,08. Guardiano `npm run alza-1584` (rosso `__CPM_NO_G1584`: gomiti 171). Verdi
+coppa-mani-191, premiazione-palco-191, cerimonie-192, premiazione-1186 (da solo; con tre prove in parallelo il costo in fotogrammi
+era sotto soglia). Foto `coppa-alza-1584-prima-dopo-412.jpg`.
