@@ -887,6 +887,9 @@ function sponsorRinnovo1091(p,newSeason,clubNew){try{
 function sponsorMaglia1090(club,stagione){try{
   if(typeof window!=='undefined'&&window.__CPM_NO_G1090)return null;
   if(!club||club.isU18)return null;
+  /* [giro 1588 · PO-1815] la NAZIONALE non porta sponsor di club: le squadre nazionali (id «-nt», lega «Nazionale») passavano di qui come un club
+     qualunque e genClubSponsor dava loro un marchio. Rosso window.__CPM_NO_G1588N (come prima). */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1588N)&&(/(^|-)nt$/.test(String(club.id||''))||club.lg==='Nazionale'||club.isNat))return null;
   const cid=club.id||club.n;const E=(typeof window!=='undefined'&&window.__CPM_EROE23)||null;
   if(E&&E.sponsor&&E.sponsor.clubId===cid&&E.sponsor.name)return String(E.sponsor.name);
   return genClubSponsor(club,stagione||(E&&E.stagione)||1,club.p).name;
