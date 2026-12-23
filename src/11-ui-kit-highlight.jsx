@@ -1508,6 +1508,23 @@ function buildFolla129(scene,planes,o){
   return res;
 }
 
+/* [giro 1671 PO-1898] IL PRATO SI LEGGEVA COME UN PANNO VERDE. Misurato a 412 px: rosso del pixel a zero (verde fluorescente), due sole fasce in
+   quadro, chiazze scure ovali ripetute, con la neve tinta unita senza grana. La regola del prato sta qui e la leggono sia il 3D (src/12) sia il
+   campo 2D (src/15), perche' i due non devono essere diversi: verde naturale (la lega e il club ne spostano la tinta), numero di fasce vero
+   (5-6 u l'una), verso e motivo del taglio dal seme del club: 0 fasce in larghezza · 1 fasce in lunghezza · 2 scacchi. `ch`/`sc` = fascia
+   chiara e scura, sRGB 0..1. Rosso __CPM_NO_G1671. */
+const _g1671=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1671);
+function prato1671(club,meteo,big){
+  const pal=getStadiumPalette(club||{}),ga=pal.grassA,R=((ga>>16)&255)/255,G=((ga>>8)&255)/255;
+  const ws=String((meteo&&typeof meteo==="object")?((meteo.id||"")+" "+(meteo.name||"")+" "+(meteo.pitchFx||"")):(meteo||"")).toLowerCase();
+  const neve=/snow|neve/.test(ws),bagnato=/rain|pioggia|temporal|storm|drizzle/.test(ws),sole=/seren|sole|\bsun\b|clear|☀/.test(ws);
+  const sd=Math.abs(hashStr(((club&&(club.id||club.n))||"x")+"_pitch")),motivo=(sd>>3)%5===0?2:((sd>>3)&1)?0:1;
+  const cal=Math.max(0,Math.min(1,(R/Math.max(G,0.01)-0.33)/0.3)),lum=(1+(G-0.33)*0.45)*(bagnato?0.86:sole?1.05:1),d=big?0.12:0.095;
+  const base=[0.265+0.075*cal,0.430,0.175-0.02*cal].map(v=>v*lum);
+  const f=k=>base.map(v=>{const c=Math.min(1,v*k);return neve?c+(0.90-c)*0.22:c;});
+  return {motivo,nx:18,nz:12,ch:f(1+d),sc:f(1-d),d,neve,bagnato,sd};
+}
+
 function getStadiumPalette(club){
   // Helper: hex string/number → {r,g,b} 0-1
   const toRGB=h=>{const n=typeof h==='string'?parseInt(h.replace('#',''),16):h;return{r:((n>>16)&255)/255,g:((n>>8)&255)/255,b:(n&255)/255};};

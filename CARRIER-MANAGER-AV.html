@@ -16891,6 +16891,23 @@ function buildFolla129(scene,planes,o){
   return res;
 }
 
+/* [giro 1671 PO-1898] IL PRATO SI LEGGEVA COME UN PANNO VERDE. Misurato a 412 px: rosso del pixel a zero (verde fluorescente), due sole fasce in
+   quadro, chiazze scure ovali ripetute, con la neve tinta unita senza grana. La regola del prato sta qui e la leggono sia il 3D (src/12) sia il
+   campo 2D (src/15), perche' i due non devono essere diversi: verde naturale (la lega e il club ne spostano la tinta), numero di fasce vero
+   (5-6 u l'una), verso e motivo del taglio dal seme del club: 0 fasce in larghezza · 1 fasce in lunghezza · 2 scacchi. `ch`/`sc` = fascia
+   chiara e scura, sRGB 0..1. Rosso __CPM_NO_G1671. */
+const _g1671=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1671);
+function prato1671(club,meteo,big){
+  const pal=getStadiumPalette(club||{}),ga=pal.grassA,R=((ga>>16)&255)/255,G=((ga>>8)&255)/255;
+  const ws=String((meteo&&typeof meteo==="object")?((meteo.id||"")+" "+(meteo.name||"")+" "+(meteo.pitchFx||"")):(meteo||"")).toLowerCase();
+  const neve=/snow|neve/.test(ws),bagnato=/rain|pioggia|temporal|storm|drizzle/.test(ws),sole=/seren|sole|\bsun\b|clear|☀/.test(ws);
+  const sd=Math.abs(hashStr(((club&&(club.id||club.n))||"x")+"_pitch")),motivo=(sd>>3)%5===0?2:((sd>>3)&1)?0:1;
+  const cal=Math.max(0,Math.min(1,(R/Math.max(G,0.01)-0.33)/0.3)),lum=(1+(G-0.33)*0.45)*(bagnato?0.86:sole?1.05:1),d=big?0.12:0.095;
+  const base=[0.265+0.075*cal,0.430,0.175-0.02*cal].map(v=>v*lum);
+  const f=k=>base.map(v=>{const c=Math.min(1,v*k);return neve?c+(0.90-c)*0.22:c;});
+  return {motivo,nx:18,nz:12,ch:f(1+d),sc:f(1-d),d,neve,bagnato,sd};
+}
+
 function getStadiumPalette(club){
   // Helper: hex string/number → {r,g,b} 0-1
   const toRGB=h=>{const n=typeof h==='string'?parseInt(h.replace('#',''),16):h;return{r:((n>>16)&255)/255,g:((n>>8)&255)/255,b:(n&255)/255};};
@@ -22288,7 +22305,9 @@ function ThreeMatchView(props){
      ma il cemento a bordo campo è peggio: fuori dai lati lunghi si vede una fascia grigia larga fino alle tribune.
      Ora è ERBA — la STESSA tonalità del prato appena scurita (ombra del bordo): continuità totale, nessuna
      striscia estranea. Neve e notte invariate. */
-  const _grdTone99=(wfx==="snow")?0xdde3ea:(tod==="day"?_gA.clone().multiplyScalar(0.86).getHex():0x252831);/* [7.186.0 collaudo PO «c'è una striscia verde più chiara»] il piazzale diurno era VERDE-grigio (0x55604f) → accanto al prato leggeva come una seconda erba di tonalità diversa; ora è cemento scuro, coerente col bordo campo (e con la notte) */
+  const _pr1671=_g1671()&&!(typeof window!=='undefined'&&window.__CPM_NO_ERBA70)?prato1671(club,(wfx||"")+" "+_wStr,isBigGame):null;
+  const _lin1671=(c,k)=>new THREE.Color(c[0],c[1],c[2]).convertSRGBToLinear().multiplyScalar(k*(tod==="day"?1:1));
+  const _grdTone99=(wfx==="snow")?0xdde3ea:(tod==="day"?(_pr1671?_lin1671(_pr1671.sc,0.8).getHex():_gA.clone().multiplyScalar(0.86).getHex()):0x252831);/* [7.186.0 collaudo PO «c'è una striscia verde più chiara»] il piazzale diurno era VERDE-grigio (0x55604f) → accanto al prato leggeva come una seconda erba di tonalità diversa; ora è cemento scuro, coerente col bordo campo (e con la notte) */
     const _ground99=new THREE.Mesh(new THREE.PlaneGeometry(280,200),new THREE.MeshLambertMaterial({color:_grdTone99}));
     _ground99.rotation.x=-Math.PI/2;_ground99.position.y=-0.06;_ground99.receiveShadow=true;scene.add(_ground99);
     // [7.139.0 collaudo PO «il prato deve terminare ai cartelloni pubblicitari»] il prato era 68 di larghezza (z±34) mentre
@@ -22300,6 +22319,33 @@ function ThreeMatchView(props){
     /* [7.999.70 stadi — «migliora la grafica il piu' possibile»: il prato erano strisce a tinta unita. Rosso __CPM_NO_ERBA70]
        GRANA D'ERBA: una texture 256 px di fili e macchie (valori 0,80-1,0, media ~0,91) ripetuta ogni 3,5u su tutte le strisce,
        con il colore compensato (×1/0,91) perche' la luminosita' media del prato NON cambi — solo la grana. Una sola texture. */
+    /* [giro 1671 PO-1898, rosso __CPM_NO_G1671] UN PIANO SOLO AL POSTO DI UNO PER FASCIA (6-10 disegni in meno): le fasce del taglio, la grana e la
+       neve le scrive il materiale. Fascia = verso di taglio: il contrasto e' pieno guardando lungo il taglio e si
+       spegne di traverso, come in tv. Fili d'erba da una trama 256 letta a due scale, che svanisce con la distanza insieme al suo effetto. */
+    if(_pr1671){const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");x.fillStyle="rgb(118,118,118)";x.fillRect(0,0,256,256);
+      let sd=917;const r=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;};
+      for(let i=0;i<5200;i++){const v=(62+r()*118)|0,px=r()*256,py=r()*256,a=(r()-0.5)*1.5,l=3+r()*8;x.strokeStyle="rgba("+(v+((r()*26)|0))+","+v+","+(v-((r()*30)|0))+",0.75)";x.lineWidth=0.7+r()*0.9;
+        for(const ox of px<12?[0,256]:px>244?[0,-256]:[0])for(const oy of py<12?[0,256]:py>244?[0,-256]:[0]){x.beginPath();x.moveTo(px+ox,py+oy);x.lineTo(px+ox+Math.sin(a)*l,py+oy-Math.cos(a)*l);x.stroke();}}
+      const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;
+      const P=_pr1671,m=new THREE.MeshLambertMaterial({map:t}),U={uCh:{value:_lin1671(P.ch,1)},uSc:{value:_lin1671(P.sc,1)},uN:{value:new THREE.Vector4(97.2/P.nx,66.4/P.nz,/* da porta a porta e da linea a linea: un bordo di fascia cade sulla meta' campo e sulle linee, come nel 2D */P.motivo,P.neve?1:0)}};
+      m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader='varying vec3 vP1671;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP1671=(modelMatrix*vec4(position,1.0)).xyz;');
+        sh.fragmentShader=['uniform vec3 uCh,uSc;uniform vec4 uN;varying vec3 vP1671;',
+          'float h71(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
+          'float n71(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h71(i),h71(i+vec2(1.0,0.0)),f.x),mix(h71(i+vec2(0.0,1.0)),h71(i+vec2(1.0,1.0)),f.x),f.y);}',
+          'float s71(float v,float l,float aa){float q=v/l+0.5;float t=abs(fract(q*0.5)*2.0-1.0);return clamp((0.5-t)/max(aa/l,0.02)*1.0,-1.0,1.0);}',''].join('\n')+sh.fragmentShader.replace('#include <map_fragment>',[
+          '{vec2 p=vP1671.xz;vec3 V=cameraPosition-vP1671;float dc=length(V);vec2 vd=V.xz/max(length(V.xz),0.01);float bl=1.0-abs(V.y)/dc;',
+          'float bx=s71(p.x,uN.x,0.10+dc*0.012),bz=s71(p.y,uN.y,0.10+dc*0.012);',
+          'float k=uN.z<0.5?bx*(0.60+0.55*abs(vd.y)*bl):uN.z<1.5?bz*(0.60+0.55*abs(vd.x)*bl):0.62*(bx+bz);',/* lungo il taglio il contrasto e' pieno, di traverso si spegne */
+          'vec3 g=mix(uSc,uCh,0.5+0.5*k);',
+          'vec3 t1=texture2D(map,p*0.42).rgb,t2=texture2D(map,p.yx*0.115+0.37).rgb;float vic=1.0-smoothstep(6.0,46.0,dc);',
+          'g*=mix(vec3(1.0),t1*2.16,0.62*vic+0.10)*mix(vec3(1.0),t2*2.16,0.30);',
+          'float lv=n71(p*0.09)*0.6+n71(p*0.31+4.0)*0.4;g*=0.955+0.09*lv;g.r*=0.97+0.07*lv;',/* il campo non e' una tinta sola, ma nessuna macchia: +-4,5% e sfumato */
+          'if(uN.w>0.5){float nv=smoothstep(0.42,0.86,n71(p*0.23)*0.20+n71(p*1.3+9.0)*0.22+n71(p*4.7)*0.32+t1.g*0.42-0.05);g=mix(g*0.9,vec3(0.50,0.54,0.60),nv*0.60);}',
+          'diffuseColor.rgb*=g;}'].join('\n'));};
+      m.customProgramCacheKey=()=>'prato1671';
+      const g=new THREE.Mesh(new THREE.PlaneGeometry(_GRL,_GRW),m);g.rotation.x=-Math.PI/2;g.receiveShadow=true;g.name='prato1671';scene.add(g);
+      try{if(typeof window!=='undefined'){window.__CPM_ERBA70=true;window.__CPM_PRATO1671={motivo:P.motivo,ch:P.ch,sc:P.sc,neve:P.neve,U};}}catch(_e){}
+    }else{
     const _erba70=!(typeof window!=='undefined'&&window.__CPM_NO_ERBA70)&&wfx!=="snow";
     let _gTex70=null;
     if(_erba70){try{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");
@@ -22314,6 +22360,7 @@ function ThreeMatchView(props){
     grass.rotation.x=-Math.PI/2;grass.receiveShadow=true;scene.add(grass);
     if(_horiz){const _sw=_GRW/_nStr;for(let i=0;i<_nStr;i++){const s=new THREE.Mesh(_gRep70(_GRL,_sw,new THREE.PlaneGeometry(_GRL,_sw)),_gMat70(i%2?_gA:_stB));s.rotation.x=-Math.PI/2;s.position.set(0,0.01,-_GRW/2+_sw*0.5+i*_sw);s.receiveShadow=true;scene.add(s);}}
     else{const _sw=_GRL/_nStr;for(let i=0;i<_nStr;i++){const s=new THREE.Mesh(_gRep70(_sw,_GRW,new THREE.PlaneGeometry(_sw,_GRW)),_gMat70(i%2?_gA:_stB));s.rotation.x=-Math.PI/2;s.position.set(-_GRL/2+_sw*0.5+i*_sw,0.01,0);s.receiveShadow=true;scene.add(s);}}
+    }
     // [7.61.0 collaudo PO «le linee del campo sono disegnate male»] le marcature erano THREE.Line = 1px in
     //   SCREEN-SPACE (larghezza costante a video, WebGL non ispessisce le linee): a distanza/di taglio la linea
     //   di metà campo diventava un FILO storto e le righe apparivano incoerenti in prospettiva. Ora sono NASTRI
@@ -44477,7 +44524,15 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
            Rosso __CPM_NO_PRATO2D23: il verde fisso di prima. */
         const _pr23=!(typeof window!=='undefined'&&window.__CPM_NO_PRATO2D23)&&typeof getStadiumPalette==='function';
         const _ext297=_sp297?_cart297(PX,PY,vert,LUN,LAR,s,W,H).m:{a:0,b:0};/* [giro 92 PO-297] le fasce del taglio continuano oltre le linee, fino ai cartelloni */
-        if(_pr23){try{
+        /* [giro 1671 PO-1898] col prato nuovo del 3D il 2D prende gli stessi colori, lo stesso verso e lo stesso motivo (prato1671, src/11) */
+        const _p71=_pr23&&typeof prato1671==='function'&&_g1671();
+        if(_p71){try{const P=prato1671(clubPrato||{},meteo,bigGame),E=_ext297,css=(c,a)=>"rgba("+c.map(v=>Math.round(v*255)).join(",")+","+a+")";
+          const fascia=(or,i,N,st)=>{const a0=or?-E.a:(i?(i/N)*LUN:-E.a),a1=or?LUN+E.a:(i<N-1?((i+1)/N)*LUN:LUN+E.a),b0=or?(i?(i/N)*LAR:-E.b):-E.b,b1=or?(i<N-1?((i+1)/N)*LAR:LAR+E.b):LAR+E.b;
+            const x1=PX(a0,b0),y1=PY(a0,b0),x2=PX(a1,b1),y2=PY(a1,b1);o.fillStyle=st;o.fillRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1)+0.5,Math.abs(y2-y1)+0.5);};
+          if(P.motivo!==1)for(let i=0;i<P.nx;i++)fascia(false,i,P.nx,css(i%2?P.ch:P.sc,1));
+          if(P.motivo!==0)for(let i=0;i<P.nz;i++)fascia(true,i,P.nz,css(i%2?P.ch:P.sc,P.motivo===2?0.5:1));
+        }catch(_e){}}
+        else if(_pr23){try{
           const pal=getStadiumPalette(clubPrato||{});const rgb=n=>[(n>>16)&255,(n>>8)&255,n&255];
           let A=rgb(pal.grassA),B=rgb(pal.grassB);
           const ws=String((meteo&&((meteo.id||"")+" "+(meteo.name||"")+" "+(meteo.pitchFx||"")))||meteo||"").toLowerCase();
