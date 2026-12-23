@@ -67,13 +67,19 @@ const gioca = async () => {
   return ph === 'ended';
 };
 const leggiIntervista = async () => {
-  for (let k = 0; k < 5; k++) {
+  /* [giro 1375] dal giro 1137 (PO-435, traguardi di gol fino a 500) la festa del traguardo (MilestoneCelebrationModal, «🎉 Fantastico!»)
+     puo' aprirsi sopra la conferenza stampa: il giocatore la chiude e poi risponde. Senza, il clic sulla risposta cadeva sul velo e
+     l'intervista restava sulla stessa domanda (Accetta introvabile, edicola null). Si attende anche che la domanda cambi. */
+  const festa1375 = async () => { try { const f = page.getByRole('button', { name: /Fantastico!/ }); if (await f.count()) { await f.first().click({ timeout: 3000 }); await sleep(600); console.log('festa del traguardo chiusa'); } } catch (e) {} };
+  for (let k = 0; k < 8; k++) {
+    await festa1375();
     const iv = await page.evaluate(() => { const el = document.querySelector('[data-cpm="intervista231"]'); return el ? el.innerText.replace(/\s+/g, ' ').slice(0, 600) : null; });
     console.log('INTERVISTA[' + k + ']', iv, 'blk=', await page.evaluate(() => window.__CPM_IVBLK231));
     if (!iv) return;
     if (/Domani in edicola/i.test(iv)) { console.log('EDICOLA:', (iv.match(/Domani in edicola.{0,40}/i) || [])[0]); return; }
-    try { await page.locator('[data-cpm="intervista231"] button').filter({ hasText: /«/ }).first().click({ timeout: 4000 }); } catch (e) { console.log('click risposta fallito', e.message.slice(0, 80)); return; }
-    await sleep(900);
+    try { await page.locator('[data-cpm="intervista231"] button').filter({ hasText: /«/ }).first().click({ timeout: 4000 }); } catch (e) { console.log('click risposta fallito', e.message.slice(0, 80)); continue; }
+    await page.waitForFunction((prima) => { const el = document.querySelector('[data-cpm="intervista231"]'); return !el || el.innerText.replace(/\s+/g, ' ').slice(0, 600) !== prima; }, iv, { timeout: 8000 }).catch(() => {});
+    await sleep(400);
   }
 };
 /* [giro 268] dal giro 190 (PO-380a, «testi che rompono l'incanto») il tasto di fine partita dice «Torna alla Home»; «dashboard» resta sul rosso __CPM_NO_G190A */
