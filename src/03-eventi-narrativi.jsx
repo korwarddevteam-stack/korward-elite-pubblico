@@ -1525,6 +1525,30 @@ const INJURY_REHAB={
   },
   _fallback:{txt:"🏥 Sessione di fisioterapia con il medico del club. Il recupero procede nella norma. Ancora qualche giorno di stop.",ef:{fatigue:-6},icon:"🏥"},
 };
+/* [giro 1481 · PO-1710] LA RIABILITAZIONE RACCONTA L'INFORTUNIO VERO. INJURY_REHAB e' scritto per settimane MANCANTI di un infortunio
+   breve: il primo passo di ogni tipo e' la diagnosi («Risonanza… Inizia il protocollo RICE… Tre settimane e sei a posto», «Intervento in
+   artroscopia… quattro settimane»). Su un infortunio grave di 12-14 settimane quel testo usciva all'undicesima settimana di stop, e le
+   settimane prima prendevano il ripiego «Ancora qualche giorno di stop». Ora, se l'infortunio e' piu' lungo della scaletta del tipo: la
+   prima settimana e' la diagnosi con la durata vera, quelle di mezzo dicono quanto manca, e il primo passo della scaletta diventa «l'ultimo
+   tratto»; il ripiego dice quanto manca. Infortuni brevi: testi di prima. Rosso __CPM_NO_G1481 = la scaletta da sola. */
+const _LUNGO1481=[
+  "🏋️ Palestra differenziata e fisioterapia, due volte al giorno. Il lavoro è lungo: mancano {n}.",
+  "💧 Piscina, cyclette e terapie. Il fisio segna i progressi su un quaderno: mancano {n}.",
+  "🧠 Il recupero è anche testa: rivedi le partite dalla tribuna e lavori con lo staff. Mancano {n}.",
+];
+function rehab1481(type,wk,orig){const R=INJURY_REHAB,base=(R[type]&&R[type][wk])||null;
+  const _w=typeof window!=='undefined'?window:{};if(_w.__CPM_NO_G1481)return base||R._fallback;
+  const sett=n=>(typeof quanti1426==="function")?quanti1426(n,"settimana","settimane"):(n+(n===1?" settimana":" settimane"));
+  const keys=Object.keys(R[type]||{}).map(Number).filter(k=>k>0);const M=keys.length?Math.max(...keys):0;
+  const o=Math.max(orig|0,wk|0);const meta=(typeof INJURY_TYPES_META!=='undefined'&&INJURY_TYPES_META[type])||{label:"Infortunio",icon:"🩹"};
+  if(o>M){
+    if(wk===o)return{txt:"🩻 Gli esami parlano chiaro: "+meta.label.toLowerCase()+", "+sett(o)+" di stop. Il dottore non gira intorno alle cose: «Ci vuole pazienza, un passo alla volta.»",ef:{fatigue:-4,morale:-8},icon:"🩻"};
+    if(wk>M)return{txt:_LUNGO1481[wk%_LUNGO1481.length].replace("{n}",sett(wk)),ef:{fatigue:-6},icon:"🏋️"};
+    if(wk===M&&base)return{...base,txt:"🩺 Il dottore rivede gli esami: il peggio è alle spalle. Ora "+sett(M)+" per tornare in gruppo, con i tempi del campo."};
+  }
+  if(base)return base;
+  if((wk|0)>1)return{...R._fallback,txt:"🏥 Sessione di fisioterapia con il medico del club. Il recupero procede nella norma: mancano "+sett(wk)+"."};
+  return R._fallback;}
 
 const COACH_DIALOGUES=[
   {q:"«Questa settimana mi aspetto il massimo da te. Come ti senti fisicamente?»",tone_pos:"💪 Pronto al 100%",tone_neu:"😐 Nella media, mister.",tone_neg:"😓 Un po' stanco, ma ci sono.",ef_pos:{coachTrust:5,morale:6,fatigue:5},ef_neu:{coachTrust:2,morale:2},ef_neg:{coachTrust:-3,fatigue:-8,morale:-4}},

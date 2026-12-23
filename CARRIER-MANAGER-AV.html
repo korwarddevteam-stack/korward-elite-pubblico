@@ -3558,6 +3558,30 @@ const INJURY_REHAB={
   },
   _fallback:{txt:"🏥 Sessione di fisioterapia con il medico del club. Il recupero procede nella norma. Ancora qualche giorno di stop.",ef:{fatigue:-6},icon:"🏥"},
 };
+/* [giro 1481 · PO-1710] LA RIABILITAZIONE RACCONTA L'INFORTUNIO VERO. INJURY_REHAB e' scritto per settimane MANCANTI di un infortunio
+   breve: il primo passo di ogni tipo e' la diagnosi («Risonanza… Inizia il protocollo RICE… Tre settimane e sei a posto», «Intervento in
+   artroscopia… quattro settimane»). Su un infortunio grave di 12-14 settimane quel testo usciva all'undicesima settimana di stop, e le
+   settimane prima prendevano il ripiego «Ancora qualche giorno di stop». Ora, se l'infortunio e' piu' lungo della scaletta del tipo: la
+   prima settimana e' la diagnosi con la durata vera, quelle di mezzo dicono quanto manca, e il primo passo della scaletta diventa «l'ultimo
+   tratto»; il ripiego dice quanto manca. Infortuni brevi: testi di prima. Rosso __CPM_NO_G1481 = la scaletta da sola. */
+const _LUNGO1481=[
+  "🏋️ Palestra differenziata e fisioterapia, due volte al giorno. Il lavoro è lungo: mancano {n}.",
+  "💧 Piscina, cyclette e terapie. Il fisio segna i progressi su un quaderno: mancano {n}.",
+  "🧠 Il recupero è anche testa: rivedi le partite dalla tribuna e lavori con lo staff. Mancano {n}.",
+];
+function rehab1481(type,wk,orig){const R=INJURY_REHAB,base=(R[type]&&R[type][wk])||null;
+  const _w=typeof window!=='undefined'?window:{};if(_w.__CPM_NO_G1481)return base||R._fallback;
+  const sett=n=>(typeof quanti1426==="function")?quanti1426(n,"settimana","settimane"):(n+(n===1?" settimana":" settimane"));
+  const keys=Object.keys(R[type]||{}).map(Number).filter(k=>k>0);const M=keys.length?Math.max(...keys):0;
+  const o=Math.max(orig|0,wk|0);const meta=(typeof INJURY_TYPES_META!=='undefined'&&INJURY_TYPES_META[type])||{label:"Infortunio",icon:"🩹"};
+  if(o>M){
+    if(wk===o)return{txt:"🩻 Gli esami parlano chiaro: "+meta.label.toLowerCase()+", "+sett(o)+" di stop. Il dottore non gira intorno alle cose: «Ci vuole pazienza, un passo alla volta.»",ef:{fatigue:-4,morale:-8},icon:"🩻"};
+    if(wk>M)return{txt:_LUNGO1481[wk%_LUNGO1481.length].replace("{n}",sett(wk)),ef:{fatigue:-6},icon:"🏋️"};
+    if(wk===M&&base)return{...base,txt:"🩺 Il dottore rivede gli esami: il peggio è alle spalle. Ora "+sett(M)+" per tornare in gruppo, con i tempi del campo."};
+  }
+  if(base)return base;
+  if((wk|0)>1)return{...R._fallback,txt:"🏥 Sessione di fisioterapia con il medico del club. Il recupero procede nella norma: mancano "+sett(wk)+"."};
+  return R._fallback;}
 
 const COACH_DIALOGUES=[
   {q:"«Questa settimana mi aspetto il massimo da te. Come ti senti fisicamente?»",tone_pos:"💪 Pronto al 100%",tone_neu:"😐 Nella media, mister.",tone_neg:"😓 Un po' stanco, ma ci sono.",ef_pos:{coachTrust:5,morale:6,fatigue:5},ef_neu:{coachTrust:2,morale:2},ef_neg:{coachTrust:-3,fatigue:-8,morale:-4}},
@@ -76913,7 +76937,14 @@ const getThisWeekMatchday=()=>{
        finestre guardava il contratto, questa chiamata no — misurato nel guardiano nazionale-155: svincolato tutta la stagione, CT che
        rifiuta 4 finestre su 4, poi alla W.39 4 presenze, 2 gol e voti 6,7-7,4 in Coppa delle Nazioni. Rosso __CPM_NO_G1052. */
     const _sv1052=!!p.contractExpired&&!(typeof window!=='undefined'&&window.__CPM_NO_G1052);
-    if(_t706==="Coppa delle Nazioni"&&!_sv1052&&(!_e723||wk>=38)&&(p.nationalCaps||0)>=2&&!(p.worldMemory||[]).some(m=>m.type==="nations_cup"&&m.season===season)&&!p.nationsCupQueue?.active&&!(p.euroMondiale?.active&&!p.euroMondiale?.done)){
+    /* [giro 1481 · PO-1711] INFORTUNATO, IL CT NON TI CHIAMA NEMMENO D'ESTATE: le soste lo saltavano gia' (!player.injured), la Coppa
+       delle Nazioni no — misurato (misura-racconti-1480, infortunio di 12 settimane alla W.30): alla W.39, ancora fermo, 3 gare simulate
+       coi suoi gol e assist e la zona mista «Oggi l'assist l'hai fatto tu». Ora niente convocazione finche' e' infortunato (se guarisce
+       entro la W.39 lo chiama), con una riga nel registro una volta sola. Rosso __CPM_NO_G1481 = come prima. */
+    const _inf1481=!!p.injured&&(p.injuryWeeks||0)>0&&!(typeof window!=='undefined'&&window.__CPM_NO_G1481);
+    if(_inf1481&&_t706==="Coppa delle Nazioni"&&!_sv1052&&(!_e723||wk>=38)&&(p.nationalCaps||0)>=2&&p.nc1481!==season&&!(p.worldMemory||[]).some(m=>m.type==="nations_cup"&&m.season===season))
+      return {patch:{nc1481:season,log:["🌍 Coppa delle Nazioni: il CT non ti convoca, sei infortunato.",...(p.log||[])].slice(0,60)},notif:{msg:"🌍 Coppa delle Nazioni: il CT non ti convoca, sei infortunato.",col:TH.warning,delay:700}};
+    if(_t706==="Coppa delle Nazioni"&&!_sv1052&&!_inf1481&&(!_e723||wk>=38)&&(p.nationalCaps||0)>=2&&!(p.worldMemory||[]).some(m=>m.type==="nations_cup"&&m.season===season)&&!p.nationsCupQueue?.active&&!(p.euroMondiale?.active&&!p.euroMondiale?.done)){
       const rng=mkRng((p.nation||"Italia")+season);
       const opps=[...natOppPool10(NAT_POOL_EU.includes(p.nation||"Italia")?"Europeo":"Mondiale").filter(n=>n!==(p.nation||"Italia"))].sort(()=>rng()-.5).slice(0,3);/* [6.46.0] Coppa Nazioni = continentale (europee) · [6.74.0 QA-12] per le nazioni extra-europee usa il pool mondiale (Brasile non gioca un torneo di sole europee) */
       return {patch:{nationsCupQueue:{active:true,opponents:opps,matchIdx:0,pts:0,matches:[],done:false,season}},
@@ -79863,7 +79894,7 @@ const getThisWeekMatchday=()=>{
     if(player.injured){
       const type=player.injuryType||"stiramento";
       const wk=player.injuryWeeks||1;
-      const rehab=(INJURY_REHAB[type]?.[wk])||INJURY_REHAB._fallback;
+      const rehab=rehab1481(type,wk,player.originalInjuryWeeks||wk);/* [giro 1481 · PO-1710] il racconto dell'infortunio vero */
       const ef=rehab.ef||{};
       setPlayer(p=>{
         const newStats={...p.stats};
@@ -83062,7 +83093,7 @@ const getThisWeekMatchday=()=>{
           ?{cardBg:"linear-gradient(135deg,#1a1204,#2a1e06)",cardBd:"1px solid rgba(245,196,66,0.55)",glow:"0 0 40px rgba(245,196,66,0.28)",kicker:"👑 Un Momento Leggendario",kickerCol:"rgba(253,224,71,0.85)",name:"#fff7e0",boxBd:"#f5c542",boxTxt:"#fde9b0",optTxt:"#fff7e0",optBd:"rgba(245,196,66,0.22)",optBdH:"rgba(245,196,66,0.65)",optBgH:"rgba(245,196,66,0.12)",memCol:"rgba(245,196,66,0.55)"}
           :{cardBg:"linear-gradient(135deg,#0f172a,#1a1535)",cardBd:"1px solid rgba(124,58,237,0.4)",glow:"none",kicker:"⚡ Un Momento Che Ricorderai",kickerCol:"rgba(165,180,252,0.7)",name:"#e0e7ff",boxBd:"#7c3aed",boxTxt:"#c7d2fe",optTxt:"#e0e7ff",optBd:"rgba(165,180,252,0.15)",optBdH:"rgba(165,180,252,0.5)",optBgH:"rgba(124,58,237,0.12)",memCol:"rgba(165,180,252,0.5)"};
         return(
-        <div className={"cpm-velo150"+(_g114()?" cpm-foglio114":"")}/* [giro 114 G184-07] il «momento» e' un foglio sul telefono */ style={{position:"fixed",inset:0,background:finestraOn230()?TH.scrim:"rgba(0,0,0,0.78)",zIndex:9998/* [7.999.49 parte A] era 10001: il toast del risultato (9999) restava sotto il velo */,display:"flex",alignItems:"center",justifyContent:"center",padding:20}}>
+        <div role="dialog" aria-modal="true" aria-label={careerMomentModal.name||"Momento di carriera"}/* [giro 1481] e' una finestra: lo dice ai lettori di schermo (e alle sonde, che la lasciavano aperta per settimane) */ className={"cpm-velo150"+(_g114()?" cpm-foglio114":"")}/* [giro 114 G184-07] il «momento» e' un foglio sul telefono */ style={{position:"fixed",inset:0,background:finestraOn230()?TH.scrim:"rgba(0,0,0,0.78)",zIndex:9998/* [7.999.49 parte A] era 10001: il toast del risultato (9999) restava sotto il velo */,display:"flex",alignItems:"center",justifyContent:"center",padding:20}}>
           <Card data-cpm="finestra230" className="cpm-pan150" style={{maxWidth:420,width:"100%",padding:"24px",...(finestraOn230()?finestraStd():{background:_T.cardBg,border:_T.cardBd,boxShadow:_T.glow})}}>
             <div style={{textAlign:"center",marginBottom:10}}>
               <div style={{fontSize:_epic?13:14,letterSpacing:3,textTransform:"uppercase",color:_T.kickerCol,marginBottom:4,fontWeight:_epic?800:400}}>{_T.kicker}</div>
