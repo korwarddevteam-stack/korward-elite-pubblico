@@ -16564,20 +16564,11 @@ sr.current._c1272v=true;
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&window.__CPM_G1413){const W=window.__CPM_G1413;W.c=(W.c|0)+1;}}}
           /* la camera reale (non il bersaglio): il lerp e l'arbitro d'inerzia la portano in ritardo, e chi copre l'eroe lo copre dalla camera vera */
           const _cr6=Math.atan2(camera.position.z-hero.position.z,camera.position.x-hero.position.x);
-          /* [giro 1503 PO-1743, interruttore __CPM_NO_G1503] CHI CORRE VERSO L'EROE SI GUARDA DOVE ARRIVA. MISURATO (esultanza-656 sul runner
-             di GitHub, e qui a CPU x8): un compagno che corre ad abbracciarlo attraversava la linea camera-eroe e lo copriva per 0,3-0,4 s, due
-             volte per esultanza (6-14% dei fotogrammi): la scelta del lato guardava solo dove stava ADESSO, e da li' la camera (al piu' 1,2 rad
-             al secondo) non faceva in tempo. Ora, per chi CORRE (oltre 1 u/s: chi sta fermo pesa gia' dove sta, e pesarlo quattro volte allontanava la camera dall'abbraccio), pesa anche dove sara' fra 0,3, 0,6 e 0,9 s di scena (una volta sola, il passaggio piu' vicino alla linea: sommati, i tre pesi spingevano la camera dietro un avversario fermo) (velocita' smussata, nessuna allocazione per fotogramma). */
-          const _pr15=!(typeof window!=='undefined'&&window.__CPM_NO_G1503)&&_g656;
-          if(_pr15&&dt>0)for(let i6=0;i6<_c6.run.length;i6++){const m=_c6.run[i6];if(!m)continue;const u=m.userData;
-            if(!u._p15||u._p15[2]!==_c6.k){u._p15=u._p15||[0,0,0,0,0];u._p15[0]=m.position.x;u._p15[1]=m.position.z;u._p15[2]=_c6.k;u._p15[3]=0;u._p15[4]=0;continue;}
-            const _k=Math.min(1,dt/0.15),P5=u._p15;P5[3]+=((m.position.x-P5[0])/dt-P5[3])*_k;P5[4]+=((m.position.z-P5[1])/dt-P5[4])*_k;P5[0]=m.position.x;P5[1]=m.position.z;}
           let _best=0,_bs=1e9,_s0=1e9;
           for(let j6=0;j6<7;j6++){const _o=(j6-3)*0.25,_aa=_dd.c+_o,_vx=Math.cos(_aa),_vz=Math.sin(_aa);let _pen=0;
             for(let i6=0;i6<_c6.run.length;i6++){const m=_c6.run[i6];if(!m||!m.visible)continue;const _rx=m.position.x-hero.position.x,_rz=m.position.z-hero.position.z,_al=_rx*_vx+_rz*_vz,_lt=Math.abs(-_rx*_vz+_rz*_vx);
               if(_al>_D6+1)continue;/* oltre la camera: non entra nel quadro */
-              if(_al>0.3&&_lt<1.0)_pen+=10*(1+(1.0-_lt));
-              if(_pr15&&m.userData._p15&&(m.userData._p15[3]*m.userData._p15[3]+m.userData._p15[4]*m.userData._p15[4])>1){const P5=m.userData._p15;let _fm=1;for(let h5=1;h5<=3;h5++){const _fx=_rx+P5[3]*0.3*h5,_fz=_rz+P5[4]*0.3*h5,_fa=_fx*_vx+_fz*_vz,_fl=Math.abs(-_fx*_vz+_fz*_vx);if(_fa>0.3&&_fa<=_D6+1&&_fl<_fm)_fm=_fl;}if(_fm<1)_pen+=10*(1+(1.0-_fm));}}/* sulla linea camera-eroe (corridoio di 1 u in pianta): lo copre, almeno le gambe, e da vicino e' piu' grande di lui */
+              if(_al>0.3&&_lt<1.0)_pen+=10*(1+(1.0-_lt));}/* sulla linea camera-eroe (corridoio di 1 u in pianta): lo copre, almeno le gambe, e da vicino e' piu' grande di lui */
             if(_g656)_pen+=30*_cop656(hero.position.x+_vx*_D6,_py6,hero.position.z+_vz*_D6,hero,sr.current.players||[]);/* [giro 656 PO-842] chiunque (anche chi applaude o un avversario) lo copra DAVVERO dal punto camera, in 3D */
             let _dA=_aa-_dd.a;while(_dA>Math.PI)_dA-=2*Math.PI;while(_dA<-Math.PI)_dA+=2*Math.PI;
             const _sc=_pen+Math.abs(_o)*0.4+Math.abs(_dA)*0.3+((_dd.s&&_o*_dd.s<0)?1.5:0);/* vicino al lato di partenza; non si inverte il verso per poco */
