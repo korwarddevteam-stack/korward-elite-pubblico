@@ -82977,6 +82977,11 @@ const getThisWeekMatchday=()=>{
               {_mot&&(_g198()&&_isPro&&(_mot==="Prima rispondi al rinnovo"||_mot==="prima trova una squadra")
                 /* [giro 198 · PO-446] il motivo che blocca e' un collegamento: porta alla scheda Agente col riquadro «Da fare ora» in vista */
                 ?<button data-cpm="salta163-motivo" data-g198="vai" onClick={_vaiAgente198} className="cpm-press" style={{display:"block",width:"100%",minHeight:44,marginTop:SP.xs,background:"transparent",border:"none",fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,color:TH.brandText,textAlign:"center",cursor:"pointer",textDecoration:"underline",textUnderlineOffset:3}}>{_mot+" → vai all'Agente"}</button>
+                /* [giro 1531 · PO-1758] «prima avvia la stagione» e le due fermate dei giri 1457/1458 dicono di usare un tasto che a 412 px sta SOTTO la piega
+                   (a inizio stagione la Home apre con lo sponsor dello scarpino: «Avvia Stagione» a ~1000 px, misurato giocando una carriera nuova). Come il
+                   motivo del giro 198, il motivo diventa un collegamento: un tocco porta in vista la card «Prossima» col tasto giusto. Rosso __CPM_NO_G1531 */
+                :(!(typeof window!=='undefined'&&window.__CPM_NO_G1531)&&(_mot==="prima avvia la stagione"||/questa settimana: gioca/.test(_mot)))
+                ?<button data-cpm="salta163-motivo" data-g1531="vai" onClick={()=>{try{const el=document.querySelector('[data-cpm="prossima-v2"]');if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}catch(_e){}}} className="cpm-press" style={{display:"block",width:"100%",minHeight:44,marginTop:SP.xs,background:"transparent",border:"none",fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,color:TH.brandText,textAlign:"center",cursor:"pointer",textDecoration:"underline",textUnderlineOffset:3}}>{_mot+" ↓"}</button>
                 :<div data-cpm="salta163-motivo" style={{fontSize:FS.small,color:TH.muted,textAlign:"center",marginTop:SP.xs}}>{_mot}</div>)}
             </>)}
             {_prev&&(<div data-cpm="salta163-conferma" style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
