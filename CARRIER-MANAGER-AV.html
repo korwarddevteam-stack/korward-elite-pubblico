@@ -37097,6 +37097,21 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
              il latch 7.636 non scatta perche' il pallone parte in post-arco, senza arco vivo. Ora chi attacca il cross nella scena
              dell'eroe (dalla seconda meta' del volo) e chi chiede il gesto di conclusione verso la porta (_versoPorta673) girano il CORPO
              verso la porta, prima del contatto; nel gesto la mira e' la porta. Rosso __CPM_NO_G415 = comportamento di prima. */
+          /* [giro 1497 PO-1724 «alle scene 3D aumenta e migliora i dettagli, devono essere di qualita', credibili e realistici», rosso
+             window.__CPM_NO_G1497] CHI SI OPPONE AL TIRO SCIVOLA VERSO IL TIRO, NON VERSO LA SUA PORTA. MISURATO (partita vera, seme 119
+             notte, eroe attaccante, corpi accesi): il difensore della reazione di reparto (7.519, gesto «tackle» del canale _mateFx) monta
+             la clip con la mira latchata del 7.517, che punta il BERSAGLIO DELL'ARCO, cioe' la porta: un difensore fra l'eroe e la porta si
+             gira e scivola con le spalle al pallone (141° al contatto nel gol al 53', finito steso in primo piano verso la camera; 44°
+             diventati 124° nel tiro parato al 33'). Ora la mira di quel gesto e' il punto della linea del tiro (dall'eroe al bersaglio,
+             fissata al contatto) piu' vicino a lui; se ci sta sopra (entro 0,8 u), l'eroe: il pallone arriva da li'. */
+          {const _P97=propsRef.current||{},_mf97=sr.current._mateFx;
+            if(_ai!==0&&!_a._isGk&&hero&&_mf97&&_mf97.mesh===_p&&_mf97.name==='tackle'&&_p._src598&&_p._src598[0]==='519'&&_p._src598[1]===_P97.hlSitKey&&_P97.matchPhase==='hl_result'&&!_P97.hlDef){
+              let L=_p._l1497;const _b97=sr.current.ball;
+              if(!L||L.k!==_P97.hlSitKey||L.mf!==_mf97)L=_p._l1497={k:_P97.hlSitKey,mf:_mf97,ax:hero.position.x,az:hero.position.z,bx:ballArcActive?ballArcTgtX:(_b97?_b97.position.x:AWAY_GOAL_X),bz:ballArcActive?ballArcTgtZ:(_b97?_b97.position.z:0),t:0,a0:null,amax:0,sum:0,n:0};
+              const _vx=L.bx-L.ax,_vz=L.bz-L.az,_vv=(_vx*_vx+_vz*_vz)||1;const _u=Math.max(0,Math.min(1,((_p.position.x-L.ax)*_vx+(_p.position.z-L.az)*_vz)/_vv));
+              let _qx=L.ax+_vx*_u,_qz=L.az+_vz*_u;if(Math.hypot(_qx-_p.position.x,_qz-_p.position.z)<0.8){_qx=L.ax;_qz=L.az;}
+              L.ty=Math.atan2(_qx-_p.position.x,_qz-_p.position.z);
+              if(!(typeof window!=='undefined'&&window.__CPM_NO_G1497)){_a._aim517=L.ty;_a._tgt517=L.ty;}}}
           let _fin415=false;
           if(!_a._isGk&&_ai!==0&&!(typeof window!=='undefined'&&window.__CPM_NO_G415)){const _P415=propsRef.current||{};
             if(_P415.matchPhase==='hl_result'&&!_P415.hlDef){const _mf415=sr.current._mateFx;
@@ -37162,6 +37177,11 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                dal 7.311.0 punta la porta — stesso smorzamento, nessuno snap. */
             let _dsp=((_p.rotation.y-_a.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;_a.root.rotation.y+=_dsp*Math.min(dt*4,1);}
           else if(_a._isGk&&!_a._gName){const _bp166=sr.current.ball&&sr.current.ball.position;if(_bp166){const _ta2=Math.atan2(_bp166.x-_p.position.x,_bp166.z-_p.position.z);let _da2=((_ta2-_a.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;_a.root.rotation.y+=_da2*Math.min(dt*4,1);}}/* [7.166.0 collaudo PO «il portiere a volte è di spalle/in diagonale»] il GK GLB non eredita mai il facing dallo shuffle laterale: guarda SEMPRE la palla (fermo durante il tuffo, come prima) */// item 5 (5.49.1): facing GLB più morbido (turn-rate 8→5.5, soglia 0.02→0.03) → rotazioni fluide, niente twitch
+          /* [giro 1497] testimone (solo collaudo): angolo fra il corpo disegnato e la mira giusta, dal contatto e dopo 0,3 s di gesto */
+          if(_p._l1497&&_p._l1497.ty!=null&&_a._gName&&typeof window!=='undefined'&&(window.__CPM_REC1497||_CPM_TEST)){try{const L=_p._l1497;if(sr.current._mateFx===L.mf){L.t+=dt;
+            let _w97=((L.ty-_a.root.rotation.y)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);if(_w97>Math.PI)_w97=Math.PI*2-_w97;const _ang=_w97*180/Math.PI;if(L.a0==null)L.a0=Math.round(_ang);
+            if(L.t>=0.3){L.n++;L.sum+=_ang;if(_ang>L.amax)L.amax=_ang;}
+            const W=(window.__CPM_G1497=window.__CPM_G1497||{});W[L.k]={chi:_p._name||'?',a0:L.a0,amax:Math.round(L.amax),amed:L.n?Math.round(L.sum/L.n):null,n:L.n,gesto:_a._gName};}}catch(_e1497){}}
           _a.lx=_p.position.x;_a.lz=_p.position.z;
           // Step D: blend locomozione da velocità SMUSSATA (EMA τ≈0.12s) + crossfade (τ≈0.14s) → niente flicker idle↔corsa.
           // Stride (timeScale della corsa) scala con la velocità → meno foot-slide. (Sostituisce il vecchio _gsp*55 grezzo.)
