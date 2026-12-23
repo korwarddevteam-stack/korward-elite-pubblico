@@ -14750,7 +14750,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           /* fermi sul loro punto a ogni fotogramma (misurato col primo braccio: con animOne la barriera scivolava di 2-3 u in 4 s, spinta
              dalle passate di separazione fra corpi vicini — 0,62 u di passo in barriera e' meno della loro distanza minima) */
           W.pos.forEach((v,m)=>{if(m===_km||m===_gkS)return;_snap926(m,v[0],v[1],Math.atan2(_bx-v[0],_bz-v[1]));});
-          const _u=(now-sr.current._p926T0)/1000-0.6;/* la linea del tempo parte dopo lo stacco (0,52 s), come il rigore del giro 191 */
+          let _u=(now-sr.current._p926T0)/1000-0.6;/* la linea del tempo parte dopo lo stacco (0,52 s), come il rigore del giro 191 */
           /* esito del motore -> dove arriva il pallone */
           const _zM=((+_pz.ty)-50)*0.68;let _tx,_ty,_tz;const _e=_k.esito;
           if(_k.scored){_tx=48.9;_ty=1.35;_tz=clamp(_zM,-2.8,2.8);}
@@ -14759,6 +14759,17 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           else if(_k.blocked){_tx=W.c[0];_ty=1.7;_tz=W.c[1];}
           else{_tx=48.0;_ty=1.3;_tz=clamp(_zM,-2.6,2.6);}
           const _TD=Math.hypot(_tx-_bx,_tz-_bz);const _fd=_k.blocked?0.42:(0.55+_TD*0.012);const _fb=Math.min(0.95,8.7/Math.max(_TD,8.8));
+          /* [giro 1440 PO-1667 — rosso __CPM_NO_G1440] I TRE MOMENTI DELLA PUNIZIONE SI DISEGNANO ANCHE SU UN TELEFONO LENTO. La linea del
+             tempo corre sull'orologio da parete; misurato (punizione-926 sul runner del treno, 10-18 fotogrammi per scena, cioe' 2-4 al
+             secondo): un fotogramma lungo saltava il calcio (battitore «n.d.»), il passaggio sopra la barriera (quota letta a 1,80 fra due
+             fotogrammi lontani) e, sulla barriera, il contatto: si passava dal volo al pallone gia' rimbalzato 4 u indietro, che a schermo
+             si ferma prima della barriera senza toccarla. Come il fotogramma fermo del rigore (giro 567): se dall'ultimo fotogramma la linea
+             del tempo ha scavalcato uno dei tre momenti (calcio 1,1 · sopra la barriera · arrivo), questo fotogramma si disegna su quel
+             momento e il successivo torna all'orologio, senza ritardo che si accumula. A 60 fps nessun momento viene scavalcato: resa identica. */
+          if(!(typeof window!=='undefined'&&window.__CPM_NO_G1440)){const _K1440=_k.blocked?[1.1,1.1+_fd]:[1.1,1.1+_fd*_fb,1.1+_fd];
+            let _S1440=sr.current._m1440;if(!_S1440||_S1440.k!==_k.key)_S1440=sr.current._m1440={k:_k.key,v:[],pu:null};
+            for(let i=0;i<_K1440.length;i++){const t=_K1440[i];if(_S1440.v[i]||_u<t)continue;_S1440.v[i]=1;if(_u>t+0.03&&_S1440.pu!=null&&_S1440.pu<t){_u=t+0.006;break;}/* un filo oltre il momento: il testimone arrotonda a 0,01 */}
+            _S1440.pu=_u;}
           const _y0=(f,H)=>0.22+(_ty-0.22)*f+Math.sin(f*Math.PI)*H;
           const _H=_k.blocked?0.5:Math.max(1.1,(2.55-(0.22+(_ty-0.22)*_fb))/Math.max(0.2,Math.sin(_fb*Math.PI)));
           const _ex=_bx-_ux*0.45+_qx*0.3,_ez=_bz-_uz*0.45+_qz*0.3;
