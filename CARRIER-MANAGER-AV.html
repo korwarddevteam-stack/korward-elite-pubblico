@@ -20006,6 +20006,15 @@ if(!(typeof window!=='undefined'&&(window.__CPM_NO_G1025||window.__CPM_NO_G1031)
     {u:1.00,o:{upperarm_r:{R:80,F:-10},lowerarm_r:{R:58},upperarm_l:{R:46,F:12},lowerarm_l:{R:66},spine_01:{R:-8},spine_02:{R:-10,F:-6,U:-5},spine_03:{R:-6,F:-4},head:{R:4,F:-12,U:30}}}];/* [giro 1031, 18:48] busto quasi dritto come nel 1025: si abbraccia stando vicini, non piegandosi */
   CHIAVI868.fermi868=[{u:0},{u:1}];/* la posa ferma dei gesti, gambe comprese: davanti alla stretta e dopo l'abbraccio */}
 Object.assign(CHIAVI577,CHIAVI868);
+/* [giro 1406 PO-1633] LA SCIVOLATA SULLE GINOCCHIA. «knee_slide» non aveva clip: col corpo acceso l'eroe correva e poi restava in piedi
+   fermo (la quota -0,35 del corpo procedurale non arriva al corpo: la sua radice non scende mai sotto zero, src/12 ~17080). Qui la posa:
+   gambe piegate sotto il corpo (coscia verticale, stinco disteso indietro, collo del piede a terra), busto inarcato indietro, braccia
+   larghe e aperte, sguardo al cielo; la quota la mette a terra la correzione del giro 1406 sulla radice dell'eroe (ginocchia sul prato). */
+CHIAVI577.ginocchia577=[{u:0},
+  {u:0.05,o:{thigh_l:{R:4},thigh_r:{R:4},calf_l:{R:-70},calf_r:{R:-70},foot_l:{R:30},foot_r:{R:30},upperarm_l:{F:70,R:10},upperarm_r:{F:-70,R:10},spine_02:{R:4}}},
+  {u:0.11,o:{thigh_l:{R:10},thigh_r:{R:10},calf_l:{R:-112},calf_r:{R:-112},foot_l:{R:48},foot_r:{R:48},upperarm_l:{F:96,R:6},upperarm_r:{F:-96,R:6},lowerarm_l:{F:18},lowerarm_r:{F:-18},spine_01:{R:8},spine_02:{R:12},spine_03:{R:6},head:{R:20}}},
+  {u:0.62,o:{thigh_l:{R:14},thigh_r:{R:14},calf_l:{R:-112},calf_r:{R:-112},foot_l:{R:48},foot_r:{R:48},upperarm_l:{F:108,R:8},upperarm_r:{F:-108,R:8},lowerarm_l:{F:22},lowerarm_r:{F:-22},spine_01:{R:10},spine_02:{R:16},spine_03:{R:8},head:{R:26}}},
+  {u:1.00,o:{thigh_l:{R:14},thigh_r:{R:14},calf_l:{R:-112},calf_r:{R:-112},foot_l:{R:48},foot_r:{R:48},upperarm_l:{F:106,R:8},upperarm_r:{F:-106,R:8},lowerarm_l:{F:24},lowerarm_r:{F:-24},spine_01:{R:10},spine_02:{R:16},spine_03:{R:8},head:{R:24}}}];
 /* lo scambio delle divise. I corpi della partita (CGTrader) vestono la maglia con materiali del pacchetto chiamati «HyperShirt*»,
    condivisi fra i compagni (cache dei kit, _applyHyperKit): non si ritinge un materiale (cambierebbe la squadra intera), si scambiano i
    RIFERIMENTI, nome per nome, su tutti i livelli di dettaglio dei due corpi, e con loro il motivo visibile (mesh HyperShirtPattern-*).
@@ -33232,7 +33241,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               _ctz371=(Math.abs(hero.position.z)<5.5)?_sd371*7:hero.position.z;}
             }
             if(_ctx371!=null){_ctx371=clamp(_ctx371,-GOAL_LINE_X+6,GOAL_LINE_X-6);_ctz371=clamp(_ctz371,-27,27);
-              animOne(hero,_ctx371,_ctz371,aDt,ak,_ctx371,_ctz371);_tgt152=[_ctx371,_ctz371];}}
+              {const _s6=sr.current._ks1406;if(_pl.slide&&_s6&&_s6.k===_pl.key&&_s6.t<0&&_s6.x0!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G1406)){/* [giro 1406] la scivolata vuole la RINCORSA:
+                 misurato un bersaglio a 2,9 u (corsa di 0,25 u prima di cadere). Il bersaglio si allunga fino a 8 u dal punto di partenza, nella stessa direzione, dentro il campo */
+                let _ex6=_ctx371-_s6.x0,_ez6=_ctz371-_s6.z0;const _l6=Math.hypot(_ex6,_ez6);if(_l6<8){if(_l6<0.5){_ex6=(GOAL_LINE_X-8-_s6.x0)>0?-1:-1;_ez6=(_s6.z0>=0?1:-1)*0.6;}const _m6=Math.hypot(_ex6,_ez6)||1;
+                  _ctx371=clamp(_s6.x0+_ex6/_m6*8,-GOAL_LINE_X+6,GOAL_LINE_X-6);_ctz371=clamp(_s6.z0+_ez6/_m6*8,-27,27);}}}
+              if(!(sr.current._ks1406&&sr.current._ks1406.k===_pl.key&&sr.current._ks1406.t>=0))animOne(hero,_ctx371,_ctz371,aDt,ak,_ctx371,_ctz371);/* [giro 1406] in scivolata la corsa e' finita: il corpo scivola da se' (sotto) */_tgt152=[_ctx371,_ctz371];}}
           /* [giro 420] testimone (solo collaudo): per ogni esultanza il punto di partenza, il bersaglio della corsa, dove stanno i tifosi
              dell'eroe e, fotogramma per fotogramma, quale settore sta davanti alla camera (curva propria · curva avversaria · tribuna) */
           if(_act&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&window.__CPM_G420W){try{const W=window.__CPM_G420W,k=(_pl&&_pl.key)||0;
@@ -33255,6 +33268,21 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             sr.current._pv152=[hero.position.x,hero.position.z];
             const _lontano=!!(_tgt152&&Math.hypot(_tgt152[0]-hero.position.x,_tgt152[1]-hero.position.z)>1.5);
             if(sr.current._celLift371===1&&(sr.current._cv152>1.5||_lontano))sr.current._celLift371=0;}
+          /* [giro 1406 PO-1633] LA SCIVOLATA. MISURATO (foto a 412 px, corpi accesi, gol decisivo con «knee_slide» imposta): l'eroe correva 7 u e poi
+             restava in piedi, braccia lungo i fianchi, per tutta l'esultanza (la voce non aveva clip e la quota -0,35 non arriva al corpo). Ora, a meno di
+             3,2 u dal bersaglio con la corsa ancora lanciata (o arrivato), l'eroe si lascia cadere sulle ginocchia e SCIVOLA avanti nella direzione della
+             corsa, frenando in 1 s (3 u, quasi 2 sulle ginocchia), poi resta in ginocchio a braccia larghe (CHIAVI577.ginocchia577; ginocchia a terra dopo il mixer). Rosso __CPM_NO_G1406. */
+          {const _K6=sr.current;const _on6=_act&&_pl&&_pl.slide&&!_scorer373&&_cu<0.96&&!(typeof window!=='undefined'&&window.__CPM_NO_G1406);
+            if(!_on6){if(_K6._ks1406&&(!_pl||_K6._ks1406.k!==_pl.key||!_act))_K6._ks1406=null;}
+            else{let S6=_K6._ks1406;if(!S6||S6.k!==_pl.key)S6=_K6._ks1406={k:_pl.key,t:-1,px:hero.position.x,pz:hero.position.z,x0:hero.position.x,z0:hero.position.z};
+              if(S6.t<0){const _d6=_tgt152?Math.hypot(_tgt152[0]-hero.position.x,_tgt152[1]-hero.position.z):0,_v6=_K6._cv152||0;
+                let _dx6=hero.position.x-S6.px,_dz6=hero.position.z-S6.pz,_n6=Math.hypot(_dx6,_dz6);
+                if(_n6<1e-3&&_tgt152){_dx6=_tgt152[0]-hero.position.x;_dz6=_tgt152[1]-hero.position.z;_n6=Math.hypot(_dx6,_dz6);}
+                if((_d6<3.2&&_v6>2.5)||_d6<0.9||!_tgt152){S6.t=0;S6.v0=clamp(Math.max(_v6,4.5),4.5,7);if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_G1406T={d:+_d6.toFixed(2),v:+_v6.toFixed(2),ct:+celebT.toFixed(2),tg:!!_tgt152,run:+Math.hypot(hero.position.x-(S6.x0!=null?S6.x0:hero.position.x),hero.position.z-(S6.z0!=null?S6.z0:hero.position.z)).toFixed(2)};S6.dx=_n6>1e-3?_dx6/_n6:1;S6.dz=_n6>1e-3?_dz6/_n6:0;}
+                S6.px=hero.position.x;S6.pz=hero.position.z;}
+              if(S6.t>=0){const _T6=1.0,_u6=Math.min(S6.t/_T6,1),_sp6=S6.v0*(1-_u6);S6.t+=aDt;
+                if(_sp6>0){hero.position.x=clamp(hero.position.x+S6.dx*_sp6*aDt,-GOAL_LINE_X+4,GOAL_LINE_X-3);hero.position.z=clamp(hero.position.z+S6.dz*_sp6*aDt,-28,28);hero._px=hero.position.x;hero._pz=hero.position.z;hero._vx=0;hero._vz=0;}
+                hero.rotation.y=Math.atan2(S6.dx,S6.dz);_K6._celLift371=1;_K6._g577='ginocchia577';}}}
           /* (c) CORPO — quota: salto e scivolata si vedono anche col GLB (sono posizione) */
           const _jmp=(_pl&&_pl.jump)?_pl.jump:((_pl&&_pl.run>0)?0:((_pl&&_pl.quiet)?0.35:1.2));
           if(_act&&!(_pl&&_pl.slide))hero.position.y=Math.sin(Math.min(Math.max(celebT-_cdel,0)/0.5,1)*Math.PI)*_jmp*(1-_cp3);
@@ -37119,6 +37147,17 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             {const _gTot=Math.min(1,_a._gw+(_a._gPw||0)),_lbW=_lb*_lb*(3-2*_lb);/* [7.49.0 BL-06] smoothstep sul blend idle↔corsa (estremi morbidi) + il totale gesto include il prev in fade → pesi sempre ≈1 */
             {const _ws=(_ai===0&&_a._spr252)?(_a._ws252||0):0;if(_a.run)_a.run.weight=_lbW*(1-_gTot)*(1-_ws);if(_ws||(_a._spr252&&_a._spr252.weight))_a._spr252.weight=_lbW*(1-_gTot)*_ws;}/* [PO-252/1] la corsa si divide fra jog e scatto */if(_a.idle)_a.idle.weight=(1-_lbW)*(1-_gTot);_attesa32(_a,P,aDt);}
             _updateAvatarMixerLod(_a,aDt,_ai,true);_passi469(_a,aDt,true);/* [giro 469] eroe, portieri e compagni coi gesti: piedi piantati da fermi, la presa si scioglie quando parte un gesto */
+            if(_ai===0&&_a.gestures&&_a.gestures.ginocchia577&&_a.gestures.ginocchia577.getEffectiveWeight()>0.002&&!(typeof window!=='undefined'&&window.__CPM_NO_G1406)){try{/* [giro 1406 PO-1633] GINOCCHIA A TERRA. La radice dell'eroe non scende mai sotto zero
+                 (sopra): con le gambe piegate dalla posa le ginocchia restavano a mezz'aria e i piedi salivano. Dopo il mixer si misura il punto piu' basso
+                 del corpo (ginocchio meno il suo raggio, oppure punta e tallone) e la radice scende di quanto quel punto e' salito rispetto alla posa in piedi
+                 (misurata al primo fotogramma del gesto): le ginocchia toccano il prato. Rosso __CPM_NO_G1406. */
+              const K6=_a._kn1406||(_a._kn1406=['calf_l','calf_r','foot_l','foot_r','ball_l','ball_r'].map(n=>_findBone904(_a.visualRoot||_a.root,new RegExp('^'+n+'$','i'))));
+              const S6=_a._r1406||(_a._r1406={});const v6=_a._v1406||(_a._v1406=new THREE.Vector3());
+              _a.root.updateMatrixWorld(true);const y0=_a.root.position.y;let kn=1e9,pi=1e9;
+              K6.forEach((b,ii)=>{if(!b)return;b.getWorldPosition(v6);const y=v6.y-y0;if(ii<2)kn=Math.min(kn,y);else pi=Math.min(pi,y);});
+              if(kn<1e8&&pi<1e8&&S6){const kr=0.075;const basso=Math.min(kn-kr,pi);if(S6.ref==null)S6.ref=Math.min(pi,kn-kr);
+                const giu=Math.max(0,basso-S6.ref);_a.root.position.y=y0-giu;_a.root.updateMatrixWorld(true);
+                if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){const W6=window.__CPM_G1406||(window.__CPM_G1406={n:0,giuMax:0});W6.n++;W6.giuMax=Math.max(W6.giuMax,+giu.toFixed(3));W6.kn=+(kn-giu).toFixed(3);W6.pi=+(pi-giu).toFixed(3);W6.w=+(_a._gw||0).toFixed(2);W6.ref=+S6.ref.toFixed(3);}}}catch(_e1406){}}
             if(_ai===0&&sr.current._ctx152&&typeof window!=='undefined'&&window.__CPM_G152W&&(_CPM_TEST||_SIT_TEST)){try{/* [giro 152 PO-355 «a volte l'eroe vola con le braccia alzate»] testimone per fotogramma: quota del piede piu' basso sopra il prato, posizione, clip e pausa, pesi */
               const W=window.__CPM_G152W;if(W.length<40000){let _f=null;if(_a._footL&&_a._footR){const _v=new THREE.Vector3();_a._footL.getWorldPosition(_v);const _l=_v.y;_a._footR.getWorldPosition(_v);_f=Math.min(_l,_v.y)-(_a.root?_a.root.position.y:0)-(_a._fs203!=null?_a._fs203:0.118);}
                 const _ga=_a._gAct;W.push({c:sr.current._ctx152,ph:P.matchPhase||null,pk:(P.celebPlan&&P.celebPlan.pick)||(P.celebPlan&&P.celebPlan.id)||(sr.current._celPlan393&&(sr.current._celPlan393.pick||sr.current._celPlan393.id))||null,bk:sr.current._bk57||null,dt:+aDt.toFixed(4),x:+hero.position.x.toFixed(3),z:+hero.position.z.toFixed(3),y:+(hero.position.y||0).toFixed(3),f:_f!=null?+_f.toFixed(3):null,g:_a._gName||null,gn:_ga?_ga.getClip().name:null,gt:_ga?+(_ga.time||0).toFixed(3):null,gp:_ga?(_ga.paused?1:0):null,gw:+(_a._gw||0).toFixed(2),rw:_a.run?+((_a.run.weight||0)+((_a._spr252&&_a._spr252!==_a.run)?(_a._spr252.weight||0):0)).toFixed(2):null,iw:_a.idle?+(_a.idle.weight||0).toFixed(2):null,l371:sr.current._celLift371|0,cl:sr.current._cerLift|0});}}catch(_e152){}}
