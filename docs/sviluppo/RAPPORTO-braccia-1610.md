@@ -1,4 +1,4 @@
-# Braccia nelle altre scene 3D (giri 1610-1616 · PO-1837/1843)
+# Braccia nelle altre scene 3D (giri 1610-1618 · PO-1837/1845)
 
 Richiesta di Antonio, 23/12: «mi raccomando alle scene 3D, al movimento del braccio e relativa posizione umana, in molte scene sembrano controrcersi».
 Scene: ritiro, autografi, parata, festa, spogliatoio (la premiazione e la partita sono di altri thread).
@@ -48,6 +48,22 @@ Strumento: `tests/visual/braccia-passi-1610.mjs`, stesse righe di `braccia-cens-
 - Applausi: eroe, #4 e #5 battevano le mani davanti alla bocca (stesse clip degli autografi). Ora davanti al petto, con una rampa di 0,3 s al cambio di gesto. Letture con le mani in faccia: 44 contro 593-625.
 - Secchio: chi lo porta lo teneva DENTRO la pancia (0,16 m di maglia dentro il cono). La presa passa da 0,3 portate a 0,40 m davanti e 0,27 m di lato: 0,02 m. L'alzata e il getto non cambiano (gavettone-895 verde e rosso come attesi).
 - Interruttore `__CPM_NO_G1616`, guardiano `npm run festa-1616`. Foto: `festa-1616-prima-dopo-412.jpg`.
+
+## Giro 1617 · PO-1844 — Firma: la foto finale (src/16)
+La foto con la sciarpa era così stretta che tagliava eroe, presidente e sciarpa, e i pollici bucavano la stoffa. La camera arretra finché sciarpa e
+teste stanno nel quadro anche sul telefono (sciarpa fino a 0,95 del bordo contro 1,96), i pollici stanno distesi dietro la sciarpa (−1,1 cm contro
++3,4 cm davanti). Guardiano `npm run firma-1617`, rosso `__CPM_NO_G1617`. Foto `firma-1617-prima-dopo-412.jpg`.
+
+## Giro 1618 · PO-1845 — Applausi: viso scoperto e battito che si vede (src/12 `_batte1618`, src/16)
+Nella serata di presentazione chi saluta la tribuna batteva le mani davanti alla bocca, e in tutte le scene il battito era di 4-7 cm: da lontano le mani
+sembravano ferme e in alcune clip non si toccavano mai. Ora l'applauso sta davanti al petto (terzo argomento di `_spalle146`, passato anche da serata e
+mister della parata) e l'apertura si allarga partendo dal punto più stretto degli ultimi battiti, che diventa contatto. Serata: mani sul volto 0 passi su
+60 contro 58, apertura del battito 19,4 cm contro 6,1. Vale anche per autografi e festa. La clip «clap twice hand up» resta a braccia alte.
+Guardiano `npm run applauso-1618`, rosso `__CPM_NO_G1618`. Foto `presentazione-1618-prima-dopo-412.jpg`.
+`presentazione-225` pretendeva le mani sopra le spalle per 1,5 s: ora chiede dal petto in su (−25 cm), perché quella posa era il difetto.
+Controlli: firma-1617, applauso-1618, autografi-1613, festa-1616, firma-1019, firma-1178, serata-261 verdi; presentazione-225 verde sui bracci verde e
+verde256 (bracci rossi non rifatti, oltre il tempo del banco). **spalle-146 rosso** per un solo rilievo, «panchina: nuca 0,005 > 0,005»: al limite, su una
+scena che non passa il terzo argomento; non rifatto sulla base. Non girati: catena completa e partita-vera.
 
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
