@@ -448,3 +448,21 @@ forma 5,4-5,9 (scritta larga), 5 compagni su 6 (il sesto ha il braccio davanti).
 Verdi sponsor-1090, kit-061, maglie-numero, nome-maglia-2112, test:logic. Limite: la trama della maglia è a 256 (scelta del 13/12), e sul
 davanti esterno la scritta è alta 5 texel: si legge, morbida. Restano: punte bianche all'orlo (i pantaloncini passano attraverso la
 maglia), puntini color pelle dove il corpo buca la maglia vicino al collo. Foto `coppa-sponsor-1585-prima-dopo-412.jpg`.
+
+## Giro 1586 · PO-1813 — punte bianche sull'orlo della maglia (premiazione coppa)
+
+**Difetto (foto di Antonio 23/12 20:12):** sull'orlo delle maglie dei compagni salivano punte bianche.
+**Causa misurata:** sono i pantaloncini. Nascosti i pantaloncini l'orlo è dritto; il disegno coi numeri dei triangoli indica
+i triangoli 299 e 304 dei pantaloncini (livello di dettaglio 2), con i vertici sui fianchi già fuori dalla maglia da fermi
+(raggio 0,160-0,167 m contro 0,155-0,166 della maglia). In più la maglia pesa per il 60-68% sulle cosce e i pantaloncini
+sul bacino: in movimento le due superfici si spostano in modo diverso.
+**Correzione:** `_orlo1586` (src/11, in `loadGLB` sul solo kit-adapter): la parte dei pantaloncini coperta dalla maglia
+(da 3 mm sotto l'orlo) prende i pesi del vertice di maglia più vicino, e quella sopra l'orlo sta almeno 12 mm dentro la
+maglia (raggio misurato con un raggio orizzontale dall'asse contro i triangoli della maglia). Sotto l'orlo nessun vertice
+si sposta (un primo tentativo che li spostava faceva strisce di pelle). Interruttore `__CPM_NO_G1586`.
+**Guardiano:** `npm run orlo-1586` — premiazione forzata, 6 compagni, camera davanti, maglia in colori-UV e pantaloncini in
+verde pieno; nella fascia del 12% più basso della maglia si contano i pixel verdi. Verde: media 0,16%, peggiore 0,38%
+(soglie 0,6% / 1,2%). Rosso `__CPM_NO_G1586`: media 2,73% (soglia ≥ 1,5%).
+**Altri verdi:** maglie-1585, kit-061, test:logic.
+**Foto:** `docs/sviluppo/coppa-orlo-1586-prima-dopo-412.jpg`.
+**Resta:** puntini color pelle di 1-3 px vicino al collo (il corpo attraversa la maglia), non toccati.
