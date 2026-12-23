@@ -31,3 +31,15 @@ tutta la serie ogni elemento delle file deve stare dentro lo schermo.
   stampato durate regolari, ma l'esito finale non c'è: dichiarato **non giudicato**.
 
 Foto prima/dopo: `giri/giro1374/rigori-prima-dopo.jpg`.
+
+## 1374b — il coro non copre più il cartello «Sostituito / Espulso»
+È un difetto nato dal giro 1372. La pillola d'uscita è scesa sotto le linguette, che è anche il punto in cui il coro
+scende dal giro 1302. È stato misurato nella Coppa delle Nazioni a 360 e a 412 col testo grande: «¡ÁRBITRO!» copriva
+«Sostituito al 25'».
+- **Correzione.** Quando c'è la pillola d'uscita, il coro la conta fra gli ostacoli e scende sotto di lei.
+- **Interruttore rosso** solo per questo passo: `__CPM_NO_G1374B`.
+- **Guardiano `panchina-1372`.** Ora accende il coro con `__CPM_HUD_FORCE` durante i casi «sostituito» e ha un terzo
+  braccio, `--rosso-coro`.
+  - Verde: 4/4, coro in scena in 11 campioni su 12 per caso, 0 sovrapposizioni.
+  - Rosso coro: 11 su 11 sovrapposti, il braccio cade.
+- **Altro controllo:** `coro-1302` è verde.
