@@ -187,6 +187,7 @@
     "compila-1466": "node compila-1466.mjs && CPM_PROVA_ROSSO=1 node compila-1466.mjs",
     "avvio-1464": "node avvio-1464.mjs",
     "avvio-1467": "node avvio-1467.mjs",
+    "ingresso-1550": "node ingresso-1550.mjs",
     "simula-1520": "node simula-1520.mjs",
     "vesti-1521": "node vesti-1521.mjs",
     "vesti-1522": "CPM_SCENE=ritiro,firma CPM_TETTO=0.75 node vesti-1521.mjs",
