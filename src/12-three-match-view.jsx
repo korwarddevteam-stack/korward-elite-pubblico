@@ -805,6 +805,26 @@ function _abbraccio1025(rA,rB,w,t,ry,basso){try{const T=THREE,PB=_ossa1025(rB);i
     pR=new T.Vector3(0,1,0).addScaledVector(dx,0.7);pL=new T.Vector3(0,-0.6,0).addScaledVector(dx,-1);}
   if(basso>0){tR.y-=basso;tL.y-=basso*0.8;}/* [giro 1279] marcatore a braccia alzate: le mani scendono sulla schiena, sotto le sue braccia */
   let k=0;const BR=_braccio1025(rA,'r'),BL=_braccio1025(rA,'l');if(_n31&&_w1025){_clav1031(BR,tR,w);_clav1031(BL,tL,w);}if(_ik1025(BR,tR,w,pR))k++;if(_ik1025(BL,tL,w,pL))k++;return k;}catch(_e){return 0;}}
+/* [giro 1582 · PO-1809] «festeggiamenti alla vittoria di una coppa» (Antonio 23/12, con la foto: braccia che si contorcono). MISURATO nella
+   premiazione vera (sonda coppa-strip-1582 + ossa dei corpi visibili): applauso577 non chiudeva MAI le mani (distanza minima fra le mani 0,63
+   larghezze di spalle, circa 20 cm) e a fine clip si fermava a mani aperte all'altezza della gola coi gomiti in fuori (0,79 larghezze): i
+   compagni che applaudono e l'eroe che aspetta la coppa tenevano per tutta la festa la posa «mani piatte davanti alla gola». Qui l'applauso e'
+   un applauso: dopo la clip e la regola delle spalle le due mani vanno con l'IK del 1025 davanti al petto (sotto la linea delle spalle) e si
+   battono, palmo contro palmo, a 2,2 battiti al secondo finche' dura il gesto; gomiti in basso e in fuori. Si disfa in testa al fotogramma
+   (_dis1025). Rosso __CPM_NO_G1582. */
+let _w1582=null;
+function _applauso1582(root,w,t,ph){try{if(!(w>0))return 0;const PB=_ossa1025(root),BL=_braccio1025(root,'l'),BR=_braccio1025(root,'r');if(!PB||!PB.ba||!BL||!BR)return 0;const T=THREE;
+  const W=_w1582||(_w1582={sl:new T.Vector3(),sr:new T.Vector3(),m:new T.Vector3(),up:new T.Vector3(),r:new T.Vector3(),f:new T.Vector3(),c:new T.Vector3(),tl:new T.Vector3(),tr:new T.Vector3(),pl:new T.Vector3(),pr:new T.Vector3(),a:new T.Vector3(),b:new T.Vector3()});
+  root.updateMatrixWorld(true);BL.U.getWorldPosition(W.sl);BR.U.getWorldPosition(W.sr);W.m.addVectors(W.sl,W.sr).multiplyScalar(0.5);PB.ba.getWorldPosition(W.a);W.up.subVectors(W.m,W.a).normalize();
+  W.r.subVectors(W.sr,W.sl);const sw=W.r.length();if(sw<1e-4)return 0;W.r.addScaledVector(W.up,-W.r.dot(W.up)).normalize();W.f.crossVectors(W.up,W.r);
+  PB.te.getWorldPosition(W.a);/* il davanti: da dove guarda il corpo (la testa sta un po' avanti rispetto alle spalle) o, se non si capisce, la rotazione del corpo */
+  const ry=root.getWorldQuaternion(new T.Quaternion());W.b.set(0,0,1).applyQuaternion(ry);if(W.f.dot(W.b)<0)W.f.negate();
+  BL.F.getWorldPosition(W.a);const L=W.a.distanceTo(W.sl);BL.H.getWorldPosition(W.b);const L2=W.b.distanceTo(W.a);const arm=L+L2;
+  const k=0.5-0.5*Math.cos(2*Math.PI*2.2*t+ph);/* 0 = mani unite, 1 = aperte */const gap=sw*(0.26+0.42*k);
+  W.c.copy(W.m).addScaledVector(W.f,0.55*arm).addScaledVector(W.up,-0.32*sw);
+  W.tl.copy(W.c).addScaledVector(W.r,-gap/2);W.tr.copy(W.c).addScaledVector(W.r,gap/2);
+  W.pl.copy(W.up).multiplyScalar(-1).addScaledVector(W.r,-0.9);W.pr.copy(W.up).multiplyScalar(-1).addScaledVector(W.r,0.9);
+  let n=0;if(_ik1025(BL,W.tl,w,W.pl))n++;if(_ik1025(BR,W.tr,w,W.pr))n++;return n;}catch(_e){return 0;}}
 /* [giro 1031 PO-1221] LA VITA DEL CORPO. Misurato sui provini a 412 (prima): fra un gesto e l'altro i due corpi stanno immobili come
    statue (la base dei gesti e' il primo fotogramma di `idle`, tenuto fermo: DUR577), le braccia vanno da una chiave all'altra a velocita'
    costante e partono e si fermano tutte insieme. Qui, sopra la clip e prima di presa e abbraccio: (1) ogni osso del busto e delle braccia
@@ -18370,6 +18390,11 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                 const _Vv=sr.current._vit1022;W.dist=_Vv?+Math.hypot(refMesh.position.x-_Vv.p.x,refMesh.position.z-_Vv.p.z).toFixed(2):null;
                 const _pp=refMesh.position.clone();_pp.y=1.2;_pp.project(camera);if(Math.abs(_pp.x)<=1&&_pp.y>-0.45&&_pp.y<=1&&_pp.z<1)W.inQuadro=(W.inQuadro|0)+1;W.vis=_ra.root.visible?1:0;}catch(_e){}}}
           }catch(_eF){}}}}
+        /* [giro 1582] l'applauso batte davvero (vedi _applauso1582): dopo clip e postura, su ogni corpo che suona applauso577 */
+        if(glbAvatars&&!(typeof window!=='undefined'&&window.__CPM_NO_G1582)){try{const _t82=performance.now()/1000;let _n82=0;for(const _a of glbAvatars){if(!_a)continue;const _r=_a.visualRoot||_a.root;if(!_r)continue;
+          if(_a._ik1582){_dis1025(_r);_a._ik1582=0;}if(_a._gName!=='applauso577'||!_a._gAct||_r.visible===false)continue;const _d=_a._gAct.getClip().duration||1;const _w=clamp((_a._gAct.time/_d-0.2)/0.2,0,1)*clamp(_a._gAct.getEffectiveWeight(),0,1);
+          if(_w>0.02){_a._ik1582=_applauso1582(_r,_w,_t82,((_a.proc&&_a.proc._num)||0)*0.9)||0;if(_a._ik1582)_n82++;}}
+          if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_N1582=(window.__CPM_N1582|0)+_n82;}catch(_e1582){}}
         /* [hl-credibili] LE MANI DEL CORO SULLA SCHIENA DEL MARCATORE, dopo clip e postura (come l'abbraccio dello scambio): si disfa in
            testa e si riscrive a ogni fotogramma col peso _w2112 (rampa d'arrivo e di congedo). */
         if(sr.current._coro637&&sr.current._coro637.run){try{const _on2112=_g2112a();const _hA=(glbAvatars||[]).find(a=>a&&a.proc===hero),_rh=_hA&&(_hA.visualRoot||_hA.root);let _n2112=0;
