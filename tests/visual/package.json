@@ -140,7 +140,7 @@
     "portatore-286": "node portatore-286.mjs",
     "avvio-703": "node avvio-703.mjs",
     "rig-1223": "CPM_PROVE=ING node avvio-714.mjs && CPM_PROVE=ING CPM_ROSSO1223=1 node avvio-714.mjs",
-    "avvio-714": "node avvio-714.mjs",
+    "avvio-714": "node avvio-714.mjs && CPM_ROSSO1460=1 node avvio-714.mjs",
     "avvio-1251": "node avvio-1251.mjs && CPM_PROVA_ROSSO=1 node avvio-1251.mjs",
     "vesti-1252": "node vesti-1252.mjs && CPM_PROVA_ROSSO=1 node vesti-1252.mjs",
     "apertura-1330": "node apertura-1330.mjs && CPM_ROSSO1330=1 node apertura-1330.mjs",
