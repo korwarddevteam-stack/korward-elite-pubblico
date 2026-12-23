@@ -170,3 +170,14 @@ completi; la posa di riposo del disappunto (`_B1050`) resta quella CGTrader. Ros
 tetto 5%): non dipende da qui, da guardare.
 **Visto di passaggio:** nello scambio coi corpi di riserva le braccia restano larghe a T e il busto è bianco. È brutto, ma si vede solo
 quando i corpi completi non arrivano.
+
+## Giro 1346 · PO-1573 — nella foto degli autografi nessuno copia la mossa dell'eroe
+
+**Misura (sonda `gesti-1346.mjs`, 20 scene, ossa di braccia/schiena/testa/cosce nei fotogrammi in cui due corpi si muovono entrambi):**
+negli autografi l'eroe e due tifosi della prima fila avevano la stessa clip (rohr-standing-clapping) e differivano di 1,1-1,2 gradi, tre
+copie in fila; altri tre alzavano il pugno con la stessa clip. 5 coppie gemelle. Altrove: ritiro 1 coppia, parata 1-3 (da guardare),
+le altre scene 0.
+**Correzione (src/16 `FE1023`):** clip diverse per ogni tifoso della foto; restano uguali solo i due pugni col telefono agli estremi.
+Rosso `__CPM_NO_G1346`.
+**Guardiano:** `npm run gesti-1346` (autografi, verde <= 1 coppia: 0; rosso >= 3: 4). Verdi anche autografi-1184, autografi-883, test:logic.
+**Foto:** `giri/scene-fuori-partita/giro1346-autografi-gesti-prima-dopo-412.jpg`.
