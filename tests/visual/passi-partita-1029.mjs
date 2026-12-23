@@ -14,13 +14,13 @@ const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.j
 const srv = await startServer(); const b = await launchBrowser();
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
 const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
-await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_CINE = 1; if (r === 1) window.__CPM_NO_G1029P = 1; if (r === 2) window.__CPM_NO_G1501 = 1; window.__CPM_PRESENT = 1; window.__CPM_REALWAIT = 1; try { localStorage.setItem('cpm-v3', s); localStorage.setItem('cpm-match-speed', '2'); } catch (e) {} }, [JSON.stringify(save), process.env.CPM_ROSSO_ARB ? 2 : process.env.CPM_ROSSO1029 ? 1 : 0]);
+await page.addInitScript(([s, r, r2]) => { window.__CPM_GLB = true; window.__CPM_CINE = 1; if (r === 1) window.__CPM_NO_G1029P = 1; if (r === 2) window.__CPM_NO_G1501 = 1; window.__CPM_PRESENT = 1; window.__CPM_REALWAIT = 1; window.__CAD1029 = +(r2 || 0); try { localStorage.setItem('cpm-v3', s); localStorage.setItem('cpm-match-speed', '2'); } catch (e) {} }, [JSON.stringify(save), process.env.CPM_ROSSO_ARB ? 2 : process.env.CPM_ROSSO1029 ? 1 : 0, process.env.CPM_CAD1029 || 0]);
 await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(1000);
 await page.evaluate(() => {
   const P = window.__P1029 = { sk: new Map(), flag: {}, casi: [], tot: {} }; const O = THREE.WebGLRenderer; const v = new THREE.Vector3(), pr = new THREE.Vector3();
   const N = function (o) { const r = new O(o); const R = r.render.bind(r); r.render = (s, c) => { const x = R(s, c); try {
-    const ph = window.__CPM_PHASE ? window.__CPM_PHASE() : '?'; if (!s || !s.isScene || ph === 'playing') return x; const t = performance.now() / 1000;
+    const ph = window.__CPM_PHASE ? window.__CPM_PHASE() : '?'; if (!s || !s.isScene || ph === 'playing') return x; const t = performance.now() / 1000; if (window.__CAD1029 && window.__CAD1029 > 0) { if (t - (P.ultCad || 0) < window.__CAD1029) return x; P.ultCad = t; }/* [giro 1238] CPM_CAD1029: cadenza minima simulata (s) fra due campioni, per riprodurre sul banco il runner lento (mediana 0,245 s) */
     P.tot[ph] = (P.tot[ph] || 0); const vis0 = new Set();
     s.traverse(m => { if (!m.isSkinnedMesh || !m.skeleton) return; const B = m.skeleton.bones, k = B[0] && B[0].uuid; if (!k || vis0.has(k)) return; vis0.add(k);
       for (let p = m; p; p = p.parent) if (p.visible === false) return;
