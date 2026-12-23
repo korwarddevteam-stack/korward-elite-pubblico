@@ -11381,9 +11381,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                da polso (B3, 650 ms) e la scena dopo eredita dove sono rimasti: con 0 s d'attesa prima di gi27 riceve sempre #9, con 4 s sempre #8,
                con 0,6 s (il guardiano) a caso. Il giro 1149 aveva fermato la scena DOPO la scelta, che avviene allo scatto d'apertura. Senza motore
                non c'e' un «dove stanno» ripetibile: si sceglie dal posto del calcio d'inizio (seme della partita, kx/ky da src/15) e lo scatto
-               d'apertura mette comunque il ricevente sul punto. Nella partita vera (chiave senza forzature) resta la posizione del motore.
+               d'apertura mette comunque il ricevente sul punto. Nella partita vera, e nelle scene naturali che seguono una forzatura, resta la posizione del motore (chiave timbrata dalla forzatura: stagedSpot.f1284).
                Rosso __CPM_NO_G1284. */
-            const _f1284=(+P.hlSitKey>=10000)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1284);
+            const _f1284=!!(P.stagedSpot&&P.stagedSpot.f1284===P.hlSitKey)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1284);
             if(ci<0&&P.hlPass424&&!(typeof window!=='undefined'&&window.__CPM_NO_G424)){const _ss=P.stagedSpot&&P.stagedSpot.current;let _bd=1e9;
               for(let j=0;j<ap.length;j++){const q=ap[j];if(j===21||!q||q.team!=='home'||q.gk||q._taker402||(_ss&&_ss.taker===j)||!isFinite(+q.x)||!isFinite(+q.y))continue;
                 const _k84=_f1284&&isFinite(+q.kx)&&isFinite(+q.ky),qx=_k84?+q.kx:+q.x,qy=_k84?+q.ky:+q.y;
