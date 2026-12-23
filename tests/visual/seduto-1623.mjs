@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* [giro 1623, Antonio 23/12 «al movimento del braccio e relativa posizione umana, in molte scene sembrano contorcersi»]
-   GUARDIANO DELL'EROE SEDUTO in infermeria e in fisioterapia (sonda a passi braccia-passi-1610.mjs). Misure sulle ossa disegnate:
+   GUARDIANO DELL'EROE SEDUTO in infermeria, in fisioterapia e in sala stampa (qui mani sul tavolo e nessun cartello: si giudicano collo e spalle) (sonda a passi braccia-passi-1610.mjs). Misure sulle ossa disegnate:
    inclinazione base del collo -> testa rispetto alla verticale, quota delle spalle sotto la base del collo, apertura laterale dei gomiti rispetto alle
    spalle (cm), polso lungo la coscia e sopra il suo asse (cm), cartello del reparto coperto dalla finestra (raggi dalla camera vera).
    VERDE: collo diritto, spalle su, gomiti stretti, mani appoggiate a meta' coscia. ROSSO __CPM_NO_G1623: la posa della clip. */
@@ -13,18 +13,18 @@ P.s.traverseVisible(o=>{if(!o.isSkinnedMesh||visti.has(o.skeleton.bones[0]))retu
  for(const k in q)q[k]=+q[k].toFixed(1);R.push(q);});D.r=R;
 const c=P.s.getObjectByName('cartello1623');if(c){const e=P.c.getWorldPosition(new T.Vector3()),alt=[];P.s.traverseVisible(o=>{if(o.isMesh&&!o.isSkinnedMesh&&o!==c)alt.push(o);});let n=0,cop=0;for(let i=1;i<20;i++)for(let j=1;j<4;j++){const w=c.localToWorld(new T.Vector3(-1.3+2.6*i/20,-0.2+0.4*j/4,0)),d=w.sub(e),L=d.length();n++;const rc=new T.Raycaster(e,d.normalize(),0.05,L-0.005);if(rc.intersectObjects(alt,false).length)cop++;}D.cartello=+(cop/n).toFixed(2);}`;
 const srv = await startServer(), b = await launchBrowser(), port = srv.address().port, R = {};
-for (const sc of ['infermeria', 'fisio']) { const [v, r] = await Promise.all([['v', []], ['r', ['__CPM_NO_G1623']]].map(([e, flag]) => apri(b, port, sc, { sec: 4, eti: '-g1623' + e, flag, conta: CONTA })));
+for (const sc of ['infermeria', 'fisio', 'sala']) { const [v, r] = await Promise.all([['v', []], ['r', ['__CPM_NO_G1623']]].map(([e, flag]) => apri(b, port, sc, { sec: 4, eti: '-g1623' + e, flag, conta: CONTA })));
   const f = q => ({ ...((q.g1623 || {}).r || [])[0], quanti: ((q.g1623 || {}).r || []).length, cartello: (q.g1623 || {}).cartello, pe: (q.pe || []).length }); R[sc] = [f(v), f(r)]; }
 await b.close(); srv.close();
 const why = []; const ok = (c, m) => { console.log((c ? 'OK   ' : 'NO   ') + m); if (!c) why.push(m); };
-for (const sc in R) { const [V, Q] = R[sc]; console.log(`  ${sc} verde: ${JSON.stringify(V)}\n  ${sc} rosso: ${JSON.stringify(Q)}`); const gm = q => Math.max(q.gomito_l, q.gomito_r);
+for (const sc in R) { const [V, Q] = R[sc], tav = sc === 'sala'; CV = tav ? 33 : 42, CR = tav ? 40 : 45; /* in sala stampa lo sguardo ai giornalisti alza gia' la testa: soglie sue */ if (tav) V.cartello = 0; console.log(`  ${sc} verde: ${JSON.stringify(V)}\n  ${sc} rosso: ${JSON.stringify(Q)}`); const gm = q => Math.max(q.gomito_l, q.gomito_r);
   ok(V.quanti === 1 && Q.quanti === 1 && !V.pe && V.cartello != null, `${sc}: giudicato un corpo seduto e il cartello, errori ${V.pe}`);
-  ok(V.collo <= 42, `${sc} VERDE collo a ${V.collo} gradi (<= 42)`);
+  ok(V.collo <= CV, `${sc} VERDE collo a ${V.collo} gradi (<= ${CV})`);
   ok(V.spalle <= 14, `${sc} VERDE spalle ${V.spalle} cm sotto la base del collo (<= 14)`);
-  ok(gm(V) <= 4, `${sc} VERDE gomiti di lato di ${gm(V)} cm (<= 4)`);
-  for (const l of ['l', 'r']) ok(V['lungo_' + l] >= 22 && V['lungo_' + l] <= 38 && V['sopra_' + l] >= 11 && V['sopra_' + l] <= 20, `${sc} VERDE mano ${l} sulla coscia: ${V['lungo_' + l]} cm dall'anca (22-38), ${V['sopra_' + l]} sopra l'osso (11-20)`);
-  ok(V.cartello <= 0.05, `${sc} VERDE cartello coperto per ${V.cartello} (<= 0,05)`);
-  ok(Q.collo > 45 && Q.spalle > 15.5 && Q.cartello > 0.2, `${sc} ROSSO __CPM_NO_G1623: collo ${Q.collo} (> 45), spalle ${Q.spalle} (> 15,5), cartello coperto ${Q.cartello} (> 0,2)`); }
+  if (!tav) ok(gm(V) <= 4, `${sc} VERDE gomiti di lato di ${gm(V)} cm (<= 4)`);
+  if (!tav) for (const l of ['l', 'r']) ok(V['lungo_' + l] >= 22 && V['lungo_' + l] <= 38 && V['sopra_' + l] >= 11 && V['sopra_' + l] <= 20, `${sc} VERDE mano ${l} sulla coscia: ${V['lungo_' + l]} cm dall'anca (22-38), ${V['sopra_' + l]} sopra l'osso (11-20)`);
+  if (!tav) ok(V.cartello <= 0.05, `${sc} VERDE cartello coperto per ${V.cartello} (<= 0,05)`);
+  ok(Q.collo > CR && Q.spalle > 15.5 && (tav || Q.cartello > 0.2), `${sc} ROSSO __CPM_NO_G1623: collo ${Q.collo} (> ${CR}), spalle ${Q.spalle} (> 15,5), ${tav ? 'come nella clip' : `cartello coperto ${Q.cartello} (> 0,2)`}`); }
 console.log(why.length ? '\n❌ SEDUTO-1623: FALLITO' : '\n✅ SEDUTO-1623: verde e rosso come attesi');
 console.log(`BRACCI verde+rosso · MOTIVO ${why.length ? why.join(' · ') : 'nessuno'}`);
 process.exit(why.length ? 1 : 0);
