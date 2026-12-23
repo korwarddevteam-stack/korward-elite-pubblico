@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.664",
-  "precedente": "7.999.663",
-  "quando": "2026-12-23T21:14:35Z",
+  "versione": "7.999.665",
+  "precedente": "7.999.664",
+  "quando": "2026-12-23T21:47:59Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 1590, 1562, 1574, 1601, controlli",
+  "nota": "giri 1591, 1581-1583, 1610-1612, 1563, 1602, 1630",
   "data": "2026-12-21T12:10:00Z"
 }

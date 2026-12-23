@@ -125,6 +125,16 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1789 | 23/12 | giro 1562: lotteria dei rigori a oltranza coi nomi veri, calcia chi e' andato meno | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1562.md |
 | PO-1801 | 23/12 | giro 1574: i suggerimenti del primo giorno si chiudono col tasto Indietro | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1574.md |
 | PO-1828 | 23/12 | giro 1601: Primavera e primo anno da pro raccontati coi fatti veri | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1601.md |
+| PO-1818 | 23/12 | giro 1591: braccia, il cambio di gesto dell'eroe e' una dissolvenza di 0,28 s | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-giro1591.md |
+| PO-1808 | 23/12 | giro 1581: i bambini in ospedale e a scuola applaudono senza incrociare i polsi | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1809 | 23/12 | giro 1582: nella premiazione chi applaude batte le mani davanti al petto | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1810 | 23/12 | giro 1583: braccia al cielo in premiazione, ognuno con la sua posa | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1837 | 23/12 | giro 1610: nel ritiro il braccio destro non trema piu' | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1838 | 23/12 | giro 1611: chi corre non si ferma un fotogramma a ogni falcata | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1839 | 23/12 | giro 1612: il volto non appare a mosaico prima della testa | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1790 | 23/12 | giro 1563: finale persa ai rigori raccontata come finale | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-giro1563.md |
+| PO-1829 | 23/12 | giro 1602: primo anno da pro: firma, armadietto, prima busta e battesimo raccontati all'arrivo | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-giro1602.md |
+| PO-1857 | 23/12 | giro 1630: in partita al telefono 15,2 MiB di modelli (peso-403) | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-peso-403.md |
 
 ## Idee da riprendere (1)
 
