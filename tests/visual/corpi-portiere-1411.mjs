@@ -12,7 +12,7 @@ const BR = (process.env.CPM_BRACCI || 'verde,rosso').split(','); const GIS = (pr
 const why = []; const ok = (c, m) => { console.log((c ? 'ok   ' : 'NO   ') + m); if (!c) why.push(m); return c; };
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(rosso) {
-  const prepara = async p => { await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'day'; window.__CPM_FORCE_INTRO = 1; if (r) window.__CPM_NO_G1411 = 1; }, rosso); };
+  const prepara = async p => { await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'day'; window.__CPM_FORCE_INTRO = 1; window.__CPM_NO_ESIT2112 = 1; /* giro 1325: il timer di scelta e' di parete, sul runner lento scade prima della sonda (ActionTimeout) */ if (r) window.__CPM_NO_G1411 = 1; }, rosso); };
   const ap = await apriPartita780(b, port, { name: rosso ? 'Corpi1411r' : 'Corpi1411' }, { pagina: { viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }, prepara });
   const page = ap.page; const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 140)));
   await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {});
