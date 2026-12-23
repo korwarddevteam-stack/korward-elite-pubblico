@@ -2198,10 +2198,25 @@ const COMMENTI853={
   carico:["SEI UN FENOMENO 🔥🔥","Dai che quest'anno si vince tutto!","Mi hai fatto saltare dal divano 😂","Carica a mille, ci piace!","Un po' esagerato, ma ti vogliamo così","Guarda che la stagione è lunga, calma 😅"],
   polemico:["Ben detto, qualcuno doveva dirlo! 💯","Ma che toni sono? Rispetta i compagni","Il mister non sarà contento di leggere questo...","Hai ragione tu, fuori i nomi!","Un po' di umiltà non guasterebbe","Popcorn pronti 🍿 domani si legge tutto sui giornali"]};
 const UTENTI853=["curva_sud_88","sciarpa_al_collo","nonna_tifosa","bomber_da_divano","mister_del_bar","ragazza_in_tribuna","abbonato_dal_92","ultimo_minuto","cuore_di_gradinata","fischietto_rotto","papà_allo_stadio","pallone_di_cuoio"];
+/* [giro 1604] ogni frase del post dice solo cio' che e' successo: «tre punti» solo su una vittoria di campionato, «il gol» solo se
+   hai segnato, «una sconfitta» / «si perde» solo dopo una sconfitta (uscivano dopo un pareggio). Rosso window.__CPM_NO_G1604. */
+const no1604=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1604;}catch(_e){return false;}};
+const VERO1604={
+  "Tre punti che valgono doppio. Il merito è di tutto il gruppo, io ho solo fatto il mio. Avanti così 🙏":q=>!!q.won&&!q.cup&&!q.euro,
+  "Felice per il gol, ma conta la squadra. Grazie ai compagni e a chi ci ha sostenuto fino alla fine.":q=>(q.g|0)>0,
+  "Ve l'avevo detto: quando entro in campo è per vincere. Prossima! 💪":q=>!!q.won,
+  "Gol, vittoria, brividi. Questa maglia mi dà energia infinita ⚡":q=>!!q.won&&(q.g|0)>0,
+  "Una sconfitta non ci definisce. Ci rivediamo sul campo, carichi come non mai.":q=>!q.won&&!q.drew,
+  "Gol e vittoria. Chi doveva capire, ha capito. Il resto sono chiacchiere.":q=>!!q.won&&(q.g|0)>0,
+  "Mi tenevano in panchina, eh? I numeri parlano da soli.":q=>(q.g|0)>0,
+  "Si perde quando qualcuno non si prende le sue responsabilità. Io le mie me le prendo.":q=>!q.won&&!q.drew};
 function scriviPost853(p,q,tono){
   const seed=(p.name||"")+"|"+(q.sn||1)+"|"+(q.wk||1)+"|"+tono+"|post853";
-  const bene=!!(q.won||(q.g|0)>0||q.r>=7.5);
-  const tt=TESTI853[tono]||TESTI853.umile,lista=tt[bene?"bene":"male"];
+  const no=no1604();
+  const perso=!q.won&&!q.drew;
+  const bene=no?!!(q.won||(q.g|0)>0||q.r>=7.5):(!perso&&!!(q.won||(q.g|0)>0||q.r>=7.5));/* [giro 1604] dopo una sconfitta il post non festeggia, anche col tuo gol */
+  const tt=TESTI853[tono]||TESTI853.umile,tutte=tt[bene?"bene":"male"];
+  const lista=no?tutte:(tutte.filter(t=>{const r=VERO1604[t];return !r||r(q);}).length?tutte.filter(t=>{const r=VERO1604[t];return !r||r(q);}):tutte);
   const txt=lista[hashStr(seed)%lista.length];
   const pool=COMMENTI853[tono]||COMMENTI853.umile,comm=[],usati={};
   for(let i=0;comm.length<3&&i<20;i++){const k=hashStr(seed+"|c"+i)%pool.length;if(usati[k])continue;usati[k]=1;comm.push({u:UTENTI853[hashStr(seed+"|u"+i)%UTENTI853.length],t:pool[k]});}
