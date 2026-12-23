@@ -1120,6 +1120,8 @@
     "coppa-1297": "node coppa-1297.mjs && CPM_ROSSO=1 node coppa-1297.mjs",
     "offerte-1298": "node offerte-1298.mjs && CPM_ROSSO=1 node offerte-1298.mjs",
     "chiusura-1367": "node chiusura-1367.mjs && CPM_ROSSO=1 node chiusura-1367.mjs",
+    "ingresso-1439": "node ingresso-1439.mjs && CPM_ROSSO=1 node ingresso-1439.mjs",
+    "nomi-1438": "node nomi-1438.mjs && CPM_ROSSO=1 node nomi-1438.mjs",
     "scelte-1437": "node scelte-1437.mjs && CPM_ROSSO=1 node scelte-1437.mjs",
     "offerta-1436": "node offerta-1436.mjs && CPM_ROSSO=1 node offerta-1436.mjs",
     "fascia-1435": "node fascia-1435.mjs && CPM_ROSSO=1 node fascia-1435.mjs",
