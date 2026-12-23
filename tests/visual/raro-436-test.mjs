@@ -19,7 +19,7 @@ const R = await page.evaluate(() => {
   const mk = age => ({ name: 'Eroe', season: 5, week: 10, age, proStatus: 'pro', ovr: 76, popularity: 60, form: 70, morale: 70, coachTrust: 60, club: { n: 'Testolonia' }, teammates: [{ name: 'Marco Verdi' }, { name: 'Luca Neri' }] });
   const ok = (p, id) => { const e = EV.find(x => x.id === id); try { return !!e && (!e.cond || !!e.cond(p)); } catch (_) { return false; } };
   const o = {};
-  o.rari = ['vita_raro_centrocampo', 'vita_raro_matrimonio', 'vita_raro_estero'].map(id => ({ id, u: (EV.find(x => x.id === id) || {}).r === 'u', on: ok(mk(25), id) }));
+  o.rari = ['vita_raro_centrocampo', 'vita_raro_matrimonio', 'vita_raro_estero'].map(id => ({ id, u: (EV.find(x => x.id === id) || {}).r === 'u', on: ok(id === 'vita_raro_estero' ? { ...mk(25), week: 19 } : mk(25), id) }));/* [giro 1602] la vacanza lontana esce solo nella sosta di Natale */
   const nozze = EV.find(x => x.id === 'vita_raro_matrimonio'); o.nozze = nozze ? nozze.txt(mk(25)) : '';
   o.nessunCompagno = ok({ ...mk(25), teammates: [] }, 'vita_raro_matrimonio');
   const mat = ['vita_30_recupero', 'vita_30_giovane', 'vita_30_serata_tranquilla'];

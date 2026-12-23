@@ -2053,7 +2053,9 @@ function TeamBadge({team,size=40}) {
    critica pesantemente») e' rimasto pescabile dopo una vittoria con gol, primo in classifica e morale
    100 — che e' esattamente lo screenshot di oggi. Un rimedio applicato a un esemplare invece che alla
    famiglia si ripresenta col nome del fratello. */
-const _criticaOk=(p)=>{try{const l=(p.matchHistory||[]).slice(-1)[0];return !!l&&((l.rating||6.5)<6.1||(!l.won&&!l.drew&&(l.rating||6.5)<6.6));}catch(_e){return false;}};
+/* [giro 1602] la critica per una brutta prestazione vuole una prestazione: usciva dopo una gara saltata per squalifica (voto vuoto =
+   6,5 e sconfitta). Ora solo se l'ultima gara ha un voto, cioe' l'hai giocata. Rosso __CPM_NO_G1602 = come prima. */
+const _criticaOk=(p)=>{try{const l=(p.matchHistory||[]).slice(-1)[0];const _g1602=!(typeof window!=="undefined"&&window.__CPM_NO_G1602);return !!l&&(!_g1602||typeof l.rating==="number")&&((l.rating||6.5)<6.1||(!l.won&&!l.drew&&(l.rating||6.5)<6.6));}catch(_e){return false;}};
 const _mktFresh=(p)=>{try{if(typeof window!=='undefined'&&window.__CPM_NO471M)return false;/* prova del rosso del guardiano (sezione I di retire-announce): rimette la famiglia mercato in pescata per chi e' appena arrivato */const _cid=p.club&&(p.club.id||p.club.n);if(!_cid)return false;const _st=(p.history||[]).filter(h=>h&&h.clubId===_cid).length;return _st<1&&(p.week||1)<19;}catch(_e){return false;}};
 const _mktOk=(p)=>p.retireAnnounced!==(p.season||1)&&!_mktFresh(p);
 /* [giro 352 · PO-613, foto PO «Fuori luogo per l'età dell'eroe, ha oltre 30 anni!»] L'ETA' E GLI ANNI NEL CLUB DELL'EROE.
@@ -2076,6 +2078,14 @@ const no1601=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G160
 /* il mare si fa a inizio o fine stagione (settimana 6 = ottobre, 18 = dicembre: vedi i mesi del Giocatore del mese, src/18) */
 const caldo1601=(p)=>{const w=p.week||1;return w<=6||w>=33;};
 const ingaggio1601=(p)=>!!p&&(p.proStatus||"u18")==="pro"&&!p.contractExpired&&(((p.contract&&p.contract.wage)||0)>0);
+/* [giro 1602] I RACCONTI DELL'ARRIVO SI RACCONTANO ALL'ARRIVO. Misurato su tre carriere nuove (Primavera → pro): la firma del primo
+   contratto («tre copie da firmare») usciva alla 10ª, 4ª e 18ª settimana, quando il contratto si firma prima della stagione; l'armadietto
+   alla 15ª, 13ª e 12ª, la prima busta paga alla 7ª e alla 19ª (lo stipendio arriva dalla prima settimana), il battesimo dello spogliatoio
+   e le regole del veterano oltre la 10ª. Ora ciascuno ha la sua finestra nelle prime settimane. La vacanza in una citta' lontana usciva
+   alla 4ª settimana, in pieno campionato: ora solo nella sosta di Natale (settimana 19). Rosso __CPM_NO_G1602 = condizioni di prima. */
+const no1602=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1602;}catch(_e){return false;}};
+const arrivo1602=(p,max)=>no1602()||(p.week||1)<=max;
+const natale1602=(p)=>no1602()||(p.week||1)===19;
 const primiAnni352=(p)=>{try{if((p.proStatus||"u18")==="pro"&&typeof p.proSeason==="number")return ((p.season||1)-p.proSeason)<=1;return eta352(p)<=21;}catch(_e){return false;}};
 /* [giro 1395 · PO-1622, testi contro fatti] cinque eventi casuali della settimana (WEEKLY_RANDOM_EVENTS) affermavano un fatto senza controllarlo: «un tuo gol va virale»
    a stagione senza gol, «il capitano elogia il tuo impegno» all'eroe capitano, «sei in testa per diverse categorie» con media voto
@@ -2623,7 +2633,7 @@ const WEEKLY_IMPULSES=[
   /* [7.435.0 evolutiva PO «anche il primo anno da calciatore ed il primo da professionista devono
      essere memorabili»] LE PIETRE MILIARI: sei impulsi per la PRIMA STAGIONE (S.1) e sei per il
      PRIMO ANNO DA PRO (proSeason). Una-tantum, privilegiati dal picker come l'addio (flag mile). */
-  {id:"wi_es_busta",once:true,mile:true,cat:"esordio",cond:p=>no1601()?(p.season||1)===1:(p.proSeason===(p.season||1)&&ingaggio1601(p))/* [giro 1601] primo anno da pro, con lo stipendio */,txt:"La prima busta paga vera della tua vita. Non è una cifra da copertina — ma è TUA, e l'hai guadagnata col pallone.",choices:[
+  {id:"wi_es_busta",once:true,mile:true,cat:"esordio",cond:p=>no1601()?(p.season||1)===1:(p.proSeason===(p.season||1)&&ingaggio1601(p)&&arrivo1602(p,6))/* [giro 1601] primo anno da pro, con lo stipendio */,txt:"La prima busta paga vera della tua vita. Non è una cifra da copertina — ma è TUA, e l'hai guadagnata col pallone.",choices:[
     {txt:"📸 Foto alla busta, dritta in famiglia",ef:{morale:6}},
     {txt:"🏦 Da parte, testa bassa: è solo l'inizio",ef:{morale:3,form:2}},
   ]},
@@ -2635,7 +2645,7 @@ const WEEKLY_IMPULSES=[
     {txt:"😂 Firmo con dedica: «Al mio primo tifoso per sbaglio»",ef:{morale:6,popularity:2}},
     {txt:"😤 Un giorno la fila la farà per me",ef:{form:2,morale:2}},
   ]},
-  {id:"wi_es_bar",once:true,mile:true,cat:"esordio",cond:p=>(p.season||1)===1,txt:"Il bar del paese ha incorniciato la tua prima convocazione: sta tra la squadra dell'82 e la foto del sindaco.",choices:[
+  {id:"wi_es_bar",once:true,mile:true,cat:"esordio",cond:p=>(p.season||1)===1&&(no1602()||(p.proStatus||"u18")!=="u18"||(typeof ps153Di912==="function"&&ps153Di912(p).chiamate>0))/* [giro 1602] in Primavera la «prima convocazione» e' quella in prima squadra: usciva alla 6ª settimana con 0 convocazioni */,txt:"Il bar del paese ha incorniciato la tua prima convocazione: sta tra la squadra dell'82 e la foto del sindaco.",choices:[
     {txt:"🥹 Passo a firmare la cornice di persona",ef:{popularity:4,morale:5}},
     {txt:"☕ Caffè pagato per tutti, una volta sola",ef:{popularity:5,bank:-1500,morale:3}},
   ]},
@@ -2647,11 +2657,11 @@ const WEEKLY_IMPULSES=[
     {txt:"⚽ Glielo lascio: è cominciato tutto lì",ef:{morale:6,popularity:3}},
     {txt:"🛒 Ne porto uno NUOVO per tutti, domani",ef:{bank:-1000,popularity:5,morale:4}},
   ]},
-  {id:"wi_pro_firma",once:true,mile:true,cat:"primopro",cond:p=>(p.proStatus||"u18")==="pro"&&p.proSeason===(p.season||1),txt:"Il primo contratto da professionista: tre copie da firmare e la penna del club che non scrive. Firmi con quella del magazziniere.",choices:[
+  {id:"wi_pro_firma",once:true,mile:true,cat:"primopro",cond:p=>(p.proStatus||"u18")==="pro"&&p.proSeason===(p.season||1)&&arrivo1602(p,3),txt:"Il primo contratto da professionista: tre copie da firmare e la penna del club che non scrive. Firmi con quella del magazziniere.",choices:[
     {txt:"✒️ Gliela chiedo in regalo: va in cornice",ef:{morale:6}},
     {txt:"🧊 Conta la firma, non la penna",ef:{form:2,morale:3}},
   ]},
-  {id:"wi_pro_armadietto",once:true,mile:true,cat:"primopro",cond:p=>(p.proStatus||"u18")==="pro"&&p.proSeason===(p.season||1),txt:"Il tuo armadietto era di una bandiera del club. Dentro c'è ancora un suo biglietto: «A chi arriva dopo di me: portalo con onore».",choices:[
+  {id:"wi_pro_armadietto",once:true,mile:true,cat:"primopro",cond:p=>(p.proStatus||"u18")==="pro"&&p.proSeason===(p.season||1)&&arrivo1602(p,6),txt:"Il tuo armadietto era di una bandiera del club. Dentro c'è ancora un suo biglietto: «A chi arriva dopo di me: portalo con onore».",choices:[
     {txt:"🥹 Resta attaccato lì per tutta la mia carriera",ef:{morale:7}},
     {txt:"🖼️ Lo faccio incorniciare per il museo del club",ef:{popularity:4,chem:3}},
   ]},
@@ -2663,11 +2673,11 @@ const WEEKLY_IMPULSES=[
     {txt:"🛍️ Due: una per me e una per mamma",ef:{bank:-3000,morale:7}},
     {txt:"😎 Chiedo al commesso se vende: «benino», dice",ef:{popularity:3,morale:4}},
   ]},
-  {id:"wi_pro_regola",once:true,mile:true,cat:"primopro",cond:p=>(p.proStatus||"u18")==="pro"&&p.proSeason===(p.season||1),txt:"Il veterano ti si siede accanto in pullman: «Regola uno: quello che vedi qui resta qui. Regola due: i cornetti del giovedì li porti tu».",choices:[
+  {id:"wi_pro_regola",once:true,mile:true,cat:"primopro",cond:p=>(p.proStatus||"u18")==="pro"&&p.proSeason===(p.season||1)&&arrivo1602(p,10),txt:"Il veterano ti si siede accanto in pullman: «Regola uno: quello che vedi qui resta qui. Regola due: i cornetti del giovedì li porti tu».",choices:[
     {txt:"🥐 Giovedì: cornetti per tutti, anche il mister",ef:{chem:7,morale:3,bank:-500}},
     {txt:"📓 Prendo appunti. Letteralmente.",ef:{morale:4,coachTrust:3}},
   ]},
-  {id:"wi_pro_battesimo",once:true,mile:true,cat:"primopro",cond:p=>(p.proStatus||"u18")==="pro"&&p.proSeason===(p.season||1),txt:"Battesimo dello spogliatoio dei grandi: scarpe appese al soffitto e borsa nel congelatore. Ridono tutti — aspettano la tua reazione.",choices:[
+  {id:"wi_pro_battesimo",once:true,mile:true,cat:"primopro",cond:p=>(p.proStatus||"u18")==="pro"&&p.proSeason===(p.season||1)&&arrivo1602(p,8),txt:"Battesimo dello spogliatoio dei grandi: scarpe appese al soffitto e borsa nel congelatore. Ridono tutti — aspettano la tua reazione.",choices:[
     {txt:"😂 Rido più forte di loro: adesso sono dentro",ef:{chem:8,morale:5}},
     {txt:"🧊 Recupero tutto in silenzio. Domani mi vendico.",ef:{chem:4,form:2}},
   ]},
@@ -3263,7 +3273,7 @@ const VITA_EVENTS=[
      ALLENAMENTO (mai un gol di campionato inventato); il compagno che si sposa e' un compagno VERO dello spogliatoio. */
   {id:"vita_raro_centrocampo",cat:"raro",r:"u",cond:p=>!_no436()&&(p.proStatus||"u18")==="pro"&&(p.ovr||60)>=62,txt:"🎯 Fine allenamento, scommessa col portiere: tiro dalla linea di centrocampo, caffè pagato per un mese a chi sbaglia. La palla disegna un arco lunghissimo e si infila sotto la traversa. Nessun record, nessuna telecamera: ma al campo se ne parlerà per anni.",ef:{morale:8,chem:3},mem:"Segnasti da centrocampo in allenamento, per scommessa. Nessuno ti credette finché non lo videro."},
   {id:"vita_raro_matrimonio",cat:"raro",r:"u",cond:p=>!_no436()&&(p.proStatus||"u18")==="pro"&&(p.season||1)>=2&&((p.teammates||[]).length>0),txt:p=>{const t=p.teammates||[];const m=t[Math.abs(hashStr((p.name||"x")+"|nozze436"))%t.length]||{};return `💍 ${m.name||"Un compagno"} si sposa e ti vuole al tavolo dei testimoni. Il pranzo dura sei ore, la squadra canta in coro e il mister, in lacrime, brinda «al pallone, ma solo per oggi».`;},ef:{morale:7,chem:6},mem:"Fosti ospite al matrimonio di un compagno di squadra: la festa più lunga della stagione."},
-  {id:"vita_raro_estero",cat:"raro",r:"u",cond:p=>!_no436()&&(p.popularity||20)>=45&&(p.proStatus||"u18")==="pro",txt:"✈️ In vacanza, in una città dove nessuno dovrebbe conoscerti, un signore al ristorante ti fissa, poi si alza: «Sei tu! Ti seguo da quando giocavi con la Primavera». Ha una sciarpa nello zaino. La fai firmare dal cameriere come testimone.",ef:{morale:7,popularity:3},mem:"Un tifoso ti riconobbe all'estero, in vacanza, e ti chiese la firma su una sciarpa."},
+  {id:"vita_raro_estero",cat:"raro",r:"u",cond:p=>!_no436()&&(p.popularity||20)>=45&&(p.proStatus||"u18")==="pro"&&natale1602(p),txt:"✈️ In vacanza, in una città dove nessuno dovrebbe conoscerti, un signore al ristorante ti fissa, poi si alza: «Sei tu! Ti seguo da quando giocavi con la Primavera». Ha una sciarpa nello zaino. La fai firmare dal cameriere come testimone.",ef:{morale:7,popularity:3},mem:"Un tifoso ti riconobbe all'estero, in vacanza, e ti chiese la firma su una sciarpa."},
   // ---- SETTIMANE DA TRENTENNE [giro PO-436]: piu' recupero, consigli ai giovani, meno feste (peso nel motore) ----
   {id:"vita_30_recupero",cat:"maturita",r:"c",cond:p=>!_no436()&&(p.age||18)>=30,txt:"🧊 Il fisioterapista ti ferma a metà seduta: «A trent'anni il lavoro che non si vede conta quanto quello che si vede». Vasca fredda, stretching, a letto presto. Il tuo corpo ti ringrazia, a modo suo.",ef:{fatigue:-8,morale:2}},
   {id:"vita_30_giovane",cat:"maturita",r:"c",cond:p=>!_no436()&&(p.age||18)>=30&&(p.proStatus||"u18")==="pro",txt:"🧑‍🏫 Un ragazzo della Primavera si ferma dopo l'allenamento: «Posso chiederti come ti prepari alle gare?». Gli spieghi il tuo rito del giovedì, i tempi del riscaldamento e perché non si salta mai il defaticante. Ti ascolta con gli occhi spalancati.",ef:{morale:4,chem:3}},
