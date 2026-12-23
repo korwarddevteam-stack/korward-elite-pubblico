@@ -1,4 +1,4 @@
-# Braccia nelle altre scene 3D (giri 1610-1619 · PO-1837/1846)
+# Braccia nelle altre scene 3D (giri 1610-1619 · PO-1837/1846, giro 1710 PO-1937)
 
 Richiesta di Antonio, 23/12: «mi raccomando alle scene 3D, al movimento del braccio e relativa posizione umana, in molte scene sembrano controrcersi».
 Scene: ritiro, autografi, parata, festa, spogliatoio (la premiazione e la partita sono di altri thread).
@@ -73,11 +73,11 @@ nessuno scatto (3,7 cm al massimo in 1/30 s). Guardiano `npm run gala-1619`, ros
 `_ik1581` ha un argomento facoltativo in più (verso del gomito): senza, i bimbi restano come prima.
 Controlli verdi: gala-1619, gala-1029, gala-1175, gala-3d, gala-presentatori-516, mani-bimbi-1581, mappa-unica. Non girati: catena completa, partita-vera.
 
-## Giro 1623 (numero provvisorio, da confermare dal treno) · infermeria, fisioterapia e sala stampa: l'eroe seduto
+## Giro 1710 · PO-1937 · infermeria, fisioterapia e sala stampa: l'eroe seduto
 
 Difetto: l'eroe sul lettino sembrava senza collo, con le spalle enormi e i gomiti larghi. Prima ipotesi (busto piegato in avanti) smentita dalla misura: 2 gradi.
 Causa: la clip porta la testa avanti (collo-testa 51 gradi, il medico in piedi 35), le spalle 16,8 cm sotto la base del collo, le mani in punta di ginocchio.
-Correzione (`_seduto1623`, src/16, una volta sola dopo la clip): collo indietro con lo sguardo invariato, spalle su, mani a meta' coscia sopra la stoffa, gomiti stretti.
+Correzione (`_seduto1710`, src/16, una volta sola dopo la clip): collo indietro con lo sguardo invariato, spalle su, mani a meta' coscia sopra la stoffa, gomiti stretti.
 In piu': il cartello «AREA MEDICA» col nome del club era coperto dalla finestra; ora sta sopra ed e' intero.
 
 | | prima | dopo |
@@ -90,11 +90,11 @@ In piu': il cartello «AREA MEDICA» col nome del club era coperto dalla finestr
 Sala stampa (stessa clip, stessa correzione, mani sul tavolo invariate): collo-testa da 43,4 a 23,1 gradi, spalle da 16,8 a 12,9 cm. Verdi anche sala-1187 e dita-sf5.
 Pullman guardato: nessun difetto.
 
-Guardiano `npm run seduto-1623` (verde e rosso `__CPM_NO_G1623`). Verdi: infermeria-1018, infermeria-1183, infermiera-1049, braccia-sf3, mappa-unica, test:logic. Non girati: catena completa, partita-vera.
+Guardiano `npm run seduto-1710` (verde e rosso `__CPM_NO_G1710`). Verdi: infermeria-1018, infermeria-1183, infermiera-1049, braccia-sf3, mappa-unica, test:logic. Non girati: catena completa, partita-vera.
 
-![sala stampa, prima a sinistra e dopo a destra](sala-stampa-1623-prima-dopo.jpg)
+![sala stampa, prima a sinistra e dopo a destra](sala-stampa-1710-prima-dopo.jpg)
 
-![infermeria e fisioterapia, prima e dopo](infermeria-1623-prima-dopo-412.jpg)
+![infermeria e fisioterapia, prima e dopo](infermeria-1710-prima-dopo-412.jpg)
 
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
