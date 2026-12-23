@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.634",
-  "precedente": "7.999.633",
-  "quando": "2026-12-23T01:04:28Z",
+  "versione": "7.999.635",
+  "precedente": "7.999.634",
+  "quando": "2026-12-23T01:15:20Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "trenino del giro sul ramo",
-  "nota": "portiere in uscita apre davanti all eroe (giro 1405)",
+  "nota": "misure a terra delle scivolate piu leggere (giro 1415)",
   "data": "2026-12-21T12:10:00Z"
 }
