@@ -1590,7 +1590,9 @@
     "testa-1540": "node testa-1540.mjs",
     "infortunio-1544": "node infortunio-1544.mjs",
     "piede-1543": "node piede-1543.mjs",
-    "parata-vicino-1448": "node parata-vicino-1448.mjs"
+    "parata-vicino-1448": "node parata-vicino-1448.mjs",
+    "formaz-1546": "node formaz-1546.mjs",
+    "telecronaca-1545": "node telecronaca-1545.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
