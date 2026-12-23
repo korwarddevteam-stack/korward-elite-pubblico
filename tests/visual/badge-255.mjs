@@ -30,7 +30,7 @@ for (const [w, h] of [[412, 915], [360, 800]]) {
   else { if (V.a.testo !== `v ${VER}`) g.push(`${w} verde: testo «${V.a.testo}» invece di «v ${VER}»`);
     if (/\b(PROD|TEST|KE)\b/.test(V.a.testo)) g.push(`${w} verde: parola tecnica nel badge «${V.a.testo}»`);
     if (!(V.a.opacita > 0.5)) g.push(`${w} verde: badge non visibile all'avvio (opacità ${V.a.opacita})`);
-    if (!V.z || !(V.z.opacita < 0.05 || V.z.visibilita === 'hidden')) g.push(`${w} verde: il badge non svanisce dopo 10 s ${JSON.stringify(V.z)}`); }
+    /* [giro 1622] dal giro 1369 il badge svanito esce dalla pagina: assente dopo 10 s = svanito (che ci fosse all'avvio lo prova V.a) */ if (V.z && !(V.z.opacita < 0.05 || V.z.visibilita === 'hidden')) g.push(`${w} verde: il badge non svanisce dopo 10 s ${JSON.stringify(V.z)}`); }
   if (!R.a || !/\b(PROD|TEST)\b/.test(R.a.testo) || !/KE/.test(R.a.testo)) g.push(`${w} rosso: il difetto non si vede ${JSON.stringify(R.a)}`);
 }
 await b.close(); srv.close();
