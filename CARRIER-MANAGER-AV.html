@@ -27740,7 +27740,17 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           //   «occasione parata», mai una rete che si gonfia senza gol. L'assist vero (gol assegnato) è invariato.
           const _isCh93=P.hlOutcomeKind==="chance";
           const _u3=Math.min(hlPostArcT/0.80,1);
-          ball.position.y=0.22+Math.sin(_u3*Math.PI)*3.2+((sr.current._y100!=null)?(sr.current._y100-0.22)*(1-_u3):0);if(_u3>=1)sr.current._y100=null;/* [giro 100] dopo l'incornata il volo parte dalla quota della testa, non da terra */
+          /* [giro 1448 PO-1675, rosso __CPM_NO_G1448] IL TIRO DEL COMPAGNO NON E' SEMPRE UN PALLONETTO. MISURATO (partita vera, seme 201,
+             notte, scena 5, passaggio e tiro parato): il compagno tira a 1,5 u dal portiere uscito e il pallone sale a 2,8 m (la pancia fissa
+             di 3,2 m su ogni tiro) mentre il portiere fa un tuffo basso 1,2 u di lato: a occhio il pallone gli vola sopra e torna indietro da
+             solo. Ora la pancia cresce con la strada che il tiro deve fare (0,18 per unita', fra 0,5 e 3,2: da 16 u resta circa com'era) e,
+             da vicino (meno di 4 u dal portiere), la parata e' di corpo: il pallone va sul portiere e lui fa il muro, non il tuffo. */
+          const _on48=!(typeof window!=='undefined'&&(window.__CPM_NO_G1448||(_CPM_TEST&&window.__CPM_G145GEO)));/* sotto la geometria di prova del giro 145 vale il volo di prima, come per il 710 */const _o48=(()=>{let o=sr.current._o1448;if(!o||o.k!==sr.current._actSitKey403){const _gx=(_isCh93&&awayGkMesh)?awayGkMesh.position.x:AWAY_GOAL_X;
+              if(_CPM_TEST&&window.__CPM_G1448VICINO&&_isCh93&&awayGkMesh){awayGkMesh.position.x=Math.min(ball.position.x+3,AWAY_GOAL_X+2);}/* solo banco: portiere portato a 3 u dal tiro */
+              o=sr.current._o1448={k:sr.current._actSitKey403,d:Math.max(0,((_CPM_TEST&&window.__CPM_G1448VICINO&&_isCh93&&awayGkMesh)?awayGkMesh.position.x:_gx)-ball.position.x)};}return o;})();
+          const _pk48=_on48?clamp(0.18*_o48.d,0.5,3.2):3.2;
+          ball.position.y=0.22+Math.sin(_u3*Math.PI)*_pk48+((sr.current._y100!=null)?(sr.current._y100-0.22)*(1-_u3):0);if(_u3>=1)sr.current._y100=null;/* [giro 100] dopo l'incornata il volo parte dalla quota della testa, non da terra */
+          if(_o48&&typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{const _W=window.__CPM_G1448;const _same=_W&&_W.k===String(sr.current._actSitKey403);window.__CPM_G1448={k:String(sr.current._actSitKey403),d:+_o48.d.toFixed(2),pk:+_pk48.toFixed(2),ch:_isCh93,ym:+Math.max(_same?_W.ym:0,ball.position.y).toFixed(2),blk:(_same&&_W.blk)||(oppActType==='gk_block'),dive:(_same&&_W.dive)||(oppActType==='gk_dive')};}catch(_e){}}
           /* [giro 93 PO-298, rosso __CPM_NO_ASSIST298] IL COMPAGNO SPRECA COME HA DECISO IL MOTORE. Sul passaggio arrivato e non
              convertito (esito «occasione» con hlMate298) il tiro del compagno finisce come dice giocaScena: parato resta il ramo di
              sempre (tuffo e respinta prima della linea); fuori esce oltre il palo senza tuffo; palo sul legno con il portiere battuto;
@@ -27800,10 +27810,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                geometria di prova del giro 145 (portiere spostato di 20 u, solo sonde) vale il percorso di prima, che e' quello che contatto-103 giudica. */
             const _on710=!!(_gk95&&!(typeof window!=='undefined'&&(window.__CPM_NO_G710||(_CPM_TEST&&window.__CPM_G145GEO))));
             if(_on710&&(!sr.current._z710||sr.current._z710.k!==sr.current._actSitKey403)){const _gz=_gk95.position.z;let _sd=(ball.position.z>=_gz?1:-1);let _zt=_gz+_sd*2.4;
-              if(Math.abs(_zt)>2.9){const _z2=_gz-_sd*2.4;if(Math.abs(_z2)<=2.9||Math.abs(_z2)<Math.abs(_zt)){_sd=-_sd;_zt=_z2;}}sr.current._z710={k:sr.current._actSitKey403,z:_zt,s:_sd,arm:false};
+              if(Math.abs(_zt)>2.9){const _z2=_gz-_sd*2.4;if(Math.abs(_z2)<=2.9||Math.abs(_z2)<Math.abs(_zt)){_sd=-_sd;_zt=_z2;}}
+              const _mu48=!!(_on48&&_o48.d<4);if(_mu48)_zt=_gz+(ball.position.z>=_gz?1:-1)*0.5;/* [giro 1448] da vicino il pallone va sul corpo */
+              sr.current._z710={k:sr.current._actSitKey403,z:_zt,s:_sd,arm:false,mu:_mu48};
               if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const _W=(window.__CPM_Z710=window.__CPM_Z710||[]);if(_W.length<200)_W.push({k:sr.current._actSitKey403,gz:+_gz.toFixed(2),zt:+_zt.toFixed(2)});}catch(_e){}}}
             if(_on710){const _Z=sr.current._z710;ball.position.x+=((Math.min(_gk95.position.x-0.6,AWAY_GOAL_X-1.5))-ball.position.x)*aDt*3.2;ball.position.z+=(_Z.z-ball.position.z)*aDt*3.2;
-              if(!_Z.arm&&_u3>=0.25&&awayGkMesh){_Z.arm=true;oppActType="gk_dive";oppActT=0;oppMesh=awayGkMesh;sr.current._dive603=0;/* il tuffo vero della scena: un gesto del portiere rimasto dalla consegna non lo cancella (filtro 7.603) */
+              if(!_Z.arm&&_u3>=(_Z.mu?0.1:0.25)&&awayGkMesh){_Z.arm=true;oppActType=_Z.mu?"gk_block":"gk_dive";oppActT=0;oppMesh=awayGkMesh;sr.current._dive603=0;/* il tuffo vero della scena: un gesto del portiere rimasto dalla consegna non lo cancella (filtro 7.603) */
                 oppDiveDir=_Z.s;oppMesh._divePz=oppMesh.position.z;oppMesh._diveYaw=oppMesh.rotation.y;oppMesh._diveToZ=_Z.z;oppMesh._diveDur=0.80;oppMesh._diveBallY=0.9;}}
             else if(_gk95){const _kz103=(typeof window!=='undefined'&&window.__CPM_NO_G103D)?2.2:3.2;ball.position.x+=((Math.min(_gk95.position.x-1.1,AWAY_GOAL_X-1.5))-ball.position.x)*aDt*3.2;ball.position.z+=(_gk95.position.z-ball.position.z)*aDt*_kz103;}
             else ball.position.x+=((AWAY_GOAL_X-(_isCh93?7:2))-ball.position.x)*aDt*3.2;}if(!_m298&&!(_isCh93&&awayGkMesh&&!(typeof window!=='undefined'&&window.__CPM_NO_G95D3)))ball.position.z*=(1-aDt*1.6);
