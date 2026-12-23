@@ -13200,9 +13200,19 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         }
         if(typeof window!=='undefined'&&window.__CPM_COL618!==undefined&&sr.current._pkCol415){try{const _g8=window.__CPM_COL618;_g8.drv=(_g8.drv|0);_g8.act=oppActType||null;_g8.res=isResult?1:0;_g8.km=(sr.current._pkCol415.k===P.hlSitKey)?1:0;}catch(_e){}}
         if(sr.current._pkCol415&&sr.current._pkCol415.k===P.hlSitKey&&isResult&&!oppActType){const _pc415=sr.current._pkCol415.m;
-          if(typeof window!=='undefined'&&window.__CPM_COL618!==undefined){try{window.__CPM_COL618.drv=(window.__CPM_COL618.drv|0)+1;}catch(_e){}}
+          if(typeof window!=='undefined'&&window.__CPM_COL618!==undefined){try{window.__CPM_COL618.drv=(window.__CPM_COL618.drv|0)+1}catch(_e){}}
           const _q63=sr.current._c1263,_no63=typeof window!=='undefined'&&!!window.__CPM_NO_G1263;
-          if(_pc415&&!(_q63&&_q63.k===P.hlSitKey&&_q63.m===_pc415)&&Math.hypot(ball.position.x-_pc415.position.x,ball.position.z-_pc415.position.z)>1.2)animOne(_pc415,ball.position.x,ball.position.z,aDt,ak,ball.position.x,ball.position.z);
+          if(_pc415&&!(_q63&&_q63.k===P.hlSitKey&&_q63.m===_pc415)&&Math.hypot(ball.position.x-_pc415.position.x,ball.position.z-_pc415.position.z)>1.2){
+            /* [giro 1496 PO-1723, rosso __CPM_NO_G1496] CHI VA A PRENDERE IL PALLONE VAGANTE CI VA DRITTO E DI CORSA. Misurato (partita vera seme 113,
+               giorno, 52', colpo di testa murato): il raccoglitore partiva a 3,3 u dal pallone ma con la guida dei giocatori di movimento (bersaglio
+               commesso in ritardo, freno per girarsi, sterzata limitata) camminava a ~2 u/s, allargava la curva di 2 u di lato e arrivava sul pallone
+               solo a fine scena (2,4 s): per tutto l'esito il pallone restava solo sul prato. Ora durante l'avvicinamento ha la guida del portatore
+               (_port850 del 7.850: niente bersaglio commesso, niente freno, scatto oltre 3 u): va dritto sul pallone come chi lo deve giocare. */
+            const _pv96=_pc415._port850,_on96=!(typeof window!=='undefined'&&window.__CPM_NO_G1496);if(_on96)_pc415._port850=true;
+            animOne(_pc415,ball.position.x,ball.position.z,aDt,ak,ball.position.x,ball.position.z);_pc415._port850=_pv96;
+            if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1496)){try{const _W96=(window.__CPM_G1496=window.__CPM_G1496||{});const _kk=String(P.hlSitKey);
+              const _d96=Math.hypot(ball.position.x-_pc415.position.x,ball.position.z-_pc415.position.z);const _e=(_W96[_kk]=_W96[_kk]||{d0:+_d96.toFixed(2),t:0,arr:0,dmin:99});
+              if(!_e.arr){_e.t=+(_e.t+aDt).toFixed(3);}_e.dmin=Math.min(_e.dmin,+_d96.toFixed(2));if(_d96<=1.25)_e.arr=1;}catch(_e1496){}}}
           /* [giro 1263 PO-1490, rosso __CPM_NO_G1263] CHI RACCOGLIE IL PALLONE LO GIOCA, NON GLI RESTA ACCANTO. Il raccoglitore del 7.618 andava fino a
              1,2 u dal pallone e li' si fermava: partita vera (seme 44, notte, 51', «Sterzata esterna e cross» intercettato) il pallone restava
              fermo in mezzo all'area fra OKORO e il nostro HUGHES per tutto il resto dell'esito (5 fotogrammi, 89,1/47 logici, nd 0,9-1,2), con la
