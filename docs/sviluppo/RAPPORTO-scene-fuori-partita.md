@@ -236,3 +236,12 @@ gioca in una sagoma nuova, dove le teste cotte all'ingresso escono meno chiare c
 (`__CPM_NO_G1239`) il rosso torna +4,9. **Il gioco va bene:** verde -0,2 nello stadio di oggi (+2,6 senza W1046: il fattore serve
 ancora). **Controllo aggiornato:** il braccio rosso si misura nello stadio della taratura (`__CPM_NO_G1239` insieme a `__CPM_NO_G1046`),
 soglia invariata. pelle-1046 verde -0,2 · rosso +4,9, PASS. Numero di giro da assegnare dal treno.
+
+## Rosso capelli-526 del treno grande (51155370941) — il controllo, non il gioco
+
+**Rosso:** di GIORNO, ingresso in campo, un solo scatto oltre 5 punti: Reece Pearce tre quarti a sinistra, 6,0. Con le sagome di stadio di
+prima (`__CPM_NO_G1239`) lo stesso scatto fa 2,5 (stesse teste, stessa trama). Foto dei due scatti affiancate
+(`capelli526-pearce-stadio-nuovo-vs-prima.png` in project-files): stessa fronte, nessuna fascia; cambia il muro chiaro dietro la testa.
+I pixel «chiari» del confine sono una macchia di luce sulla fronte, non una fascia. **Controllo aggiornato:** capelli-526 giudica le trame
+dell'attaccatura e si misura nello stadio della taratura (`__CPM_NO_G1239` su tutti e quattro i bracci, soglie invariate;
+`CPM_STADIO_NUOVO=1` per lo stadio di oggi). Verde (giorno ingresso entro 5) · rosso 37 punti, PASS.

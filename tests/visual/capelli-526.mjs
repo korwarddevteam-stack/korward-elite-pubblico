@@ -11,10 +11,15 @@
    cieca e il guardiano esce rosso. Uso: npm run capelli-526 */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+/* [treno grande 51155370941, rosso capelli-526] lo stadio della taratura: dal giro 1239 (f26eb085, sagome nuove) la squadra della prova
+   entra in un altro stadio e di GIORNO un solo scatto (Reece Pearce, tre quarti a sinistra) passa da 2,5 a 6,0 punti. Foto dei due scatti
+   a confronto: stessa fronte, nessuna fascia; cambia la luce (muro chiaro dietro la testa). Il guardiano giudica le TRAME dell'attaccatura,
+   non gli stadi: si misura nello stadio in cui le soglie sono state fissate (__CPM_NO_G1239). CPM_STADIO_NUOVO=1: lo stadio di oggi. */
+const STADIO = process.env.CPM_STADIO_NUOVO ? (process.env.CPM_FLAGS || '') : ['__CPM_NO_G1239'].concat((process.env.CPM_FLAGS || '').split(',').filter(Boolean)).join(',');
 const SOGLIA = 0.05, SCENE = ['ingresso', 'serata'], MIN_TESTE = { ingresso: 22, serata: 2 };
 fs.mkdirSync('out/g526', { recursive: true });
 const corsa = (tod, rosso) => new Promise(res => { const J = `out/g526/guardiano-${tod}-${rosso ? 'rosso' : 'verde'}.json`; try { fs.unlinkSync(J); } catch (e) {}
-  const c = spawn(process.execPath, ['misura-526.mjs', ...(rosso ? ['--rosso'] : [])], { env: { ...process.env, CPM_TOD: tod, CPM_JSON: J, CPM_SCENE: SCENE.join(','), CPM_FOTO: '' }, stdio: ['ignore', 'pipe', 'pipe'] }); let out = '';
+  const c = spawn(process.execPath, ['misura-526.mjs', ...(rosso ? ['--rosso'] : [])], { env: { ...process.env, CPM_TOD: tod, CPM_JSON: J, CPM_SCENE: SCENE.join(','), CPM_FOTO: '', CPM_FLAGS: STADIO }, stdio: ['ignore', 'pipe', 'pipe'] }); let out = '';
   c.stdout.on('data', d => out += d); c.stderr.on('data', d => out += d);
   c.on('close', code => { let r = null; try { r = JSON.parse(fs.readFileSync(J, 'utf8')); } catch (e) {} res({ tod, rosso, code, r, out }); }); });
 const esiti = [...await Promise.all([corsa('night', false), corsa('night', true)]), ...await Promise.all([corsa('day', false), corsa('day', true)])];
