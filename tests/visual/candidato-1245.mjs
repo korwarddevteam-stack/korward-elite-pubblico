@@ -12,6 +12,10 @@ import { chromium } from 'playwright';
 import { startServer, installCdnRoutes, sleep } from './lib/harness.mjs';
 
 const N = +(process.env.CPM_PARTITE || 10), SEED = +(process.env.CPM_SEED || 1), GLB = process.env.CPM_GLB === '1';
+/* [giro 1527 PO-1754] la pagina e' ?cpmtest=1, che spegne la preparazione della partita del gioco vero (attesa 703, scena nascosta 714,
+   prova e corpi a pezzi 720/1464/1467): senza __CPM_COMEVERO703 i blocchi misurati all'avvio sono quelli di un percorso che il giocatore
+   non fa (Chrome 161, stessa carriera: 8,1+8,3 s e 11,8 s contro 4,6 e 2,7 s). CPM_BANCO=1 torna al percorso del banco. */
+const VERO = process.env.CPM_BANCO !== '1';
 const HEAP_MAX = +(process.env.CPM_HEAP_MAX || 500), CRESCITA_MAX = +(process.env.CPM_CRESCITA_MAX || 25);
 const BLOCCO_MAX = 8000, ATTESA_MAX = 90000;
 const srv = await startServer(); const port = srv.address().port;
@@ -22,12 +26,12 @@ const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, de
 const page = await ctx.newPage(); const errori = []; const prob = []; const righe = [];
 page.on('pageerror', e => { errori.push('pageerror: ' + String(e.message).slice(0, 200)); console.log('PAGEERROR', String(e.message).slice(0, 200)); });
 page.on('console', m => { if (m.type() === 'error') { const t = m.text().slice(0, 200); if (!/BABEL|in-browser Babel|Failed to load resource/.test(t)) { errori.push('console: ' + t); console.log('CONSOLE-ERROR', t); } } });
-await page.addInitScript(([glb]) => { window.__CPM_GLB = !!glb;
+await page.addInitScript(([glb, vero]) => { window.__CPM_GLB = !!glb; if (vero) window.__CPM_COMEVERO703 = 1;
   window.__MAXGAP = 0; window.__BLOCCHI = []; let u = performance.now(); setInterval(() => { const n = performance.now(); const g = n - u - 250; if (g > window.__MAXGAP) window.__MAXGAP = g;
-    if (g > 1500 && window.__BLOCCHI.length < 60) { let ph = null, tx = ''; try { ph = window.__CPM_PHASE && window.__CPM_PHASE(); tx = (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 50); } catch (e) {} window.__BLOCCHI.push({ t: Math.round(n), ms: Math.round(g), ph, tx }); }
-    u = performance.now(); }, 250); }, [GLB]);
+    if (g > 1500 && window.__BLOCCHI.length < 300) { let ph = null, tx = ''; try { ph = window.__CPM_PHASE && window.__CPM_PHASE(); tx = (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 50); } catch (e) {} window.__BLOCCHI.push({ t: Math.round(n), ms: Math.round(g), ph, tx }); }
+    u = performance.now(); }, 250); }, [GLB, VERO]);
 const log = (...a) => console.log(...a);
-const VERSIONE = (() => { try { return (fs.readFileSync(new URL('../../CARRIER-MANAGER-AV.html', import.meta.url), 'utf8').match(/GAME_VERSION="([0-9.]+)"/) || [])[1] || '?'; } catch (e) { return '?'; } })(); log('RIS VERSIONE PROVATA', VERSIONE);
+const VERSIONE = (() => { try { return (fs.readFileSync(new URL('../../CARRIER-MANAGER-AV.html', import.meta.url), 'utf8').match(/GAME_VERSION="([0-9.]+)"/) || [])[1] || '?'; } catch (e) { return '?'; } })(); log('RIS VERSIONE PROVATA', VERSIONE); log('RIS PERCORSO', VERO ? 'gioco vero (__CPM_COMEVERO703)' : 'banco (CPM_BANCO=1)');
 const cdp = await ctx.newCDPSession(page);
 const mis = async () => { try { await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage'); } catch (e) {}
   return page.evaluate(() => ({ heap: Math.round(performance.memory.usedJSHeapSize / 1e6), dom: document.getElementsByTagName('*').length, tele: document.getElementsByTagName('canvas').length, gap: Math.round(window.__MAXGAP) })).catch(() => null); };
@@ -69,6 +73,7 @@ const sblocca = () => page.evaluate(() => { try { const iv = document.querySelec
   const ph = window.__CPM_PHASE && window.__CPM_PHASE(); if (ph === 'matchday' || ph === 'formations' || ph === 'walkout') { const bs = [...document.querySelectorAll('button')].filter(vis); const x = bs.find(b => /^(.{0,3})(Gioca|Inizia|Entra|Scendi|Avanti|Continua|Vai)/i.test((b.textContent || '').trim())); if (x) { x.click(); return 'prepartita:' + (x.textContent || '').trim().slice(0, 20); } } } catch (e) {} return null; }).catch(() => null);
 async function attendiFase(fasi, ms) { const t = Date.now(); const usati = {}; while (Date.now() - t < ms) { const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (ph && fasi.includes(ph)) return true; const r = await sblocca(); if (r) usati[r] = (usati[r] || 0) + 1; await sleep(1000); } if (Object.keys(usati).length) log('SBLOCCHI', JSON.stringify(usati)); const dg = await page.evaluate(() => ({ ph: window.__CPM_PHASE && window.__CPM_PHASE(), sc: window.__CPM_CAREER && window.__CPM_CAREER.screen(), tasti: [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null).map(b => (b.textContent || '').trim().slice(0, 24)).join(' | ').slice(0, 260), testo: (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 300) })).catch(() => null); log('BLOCCATA-ATTESA', JSON.stringify(dg)); return false; }
 async function partita(n) {
+  const nb0 = await page.evaluate(() => (window.__BLOCCHI || []).length).catch(() => 0);
   const t0 = Date.now(); let avviata = false; let passi = 0, tPassi = 0, tAvvio = 0; const tentativi = []; let screenPrima = '';
   for (let k = 0; k < 60 && !avviata; k++) {
     const md = await C('thisWeekMd');
@@ -86,6 +91,8 @@ async function partita(n) {
   const durata = Date.now() - tp;
   await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(false)).catch(() => {}); await sleep(1500);
   for (let k = 0; k < 12; k++) { await C('chiudi163'); await C('dismiss'); await sleep(500); const ph = await page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null).catch(() => null); if (!ph) break; }
+  const bl = await page.evaluate(k => (window.__BLOCCHI || []).slice(k).map(b => [b.ms, b.ph]), nb0).catch(() => []);
+  log(`BLOCCHI partita ${n}: ${bl.length ? bl.map(b => b[0] + ' ms ' + b[1]).join(' · ') : 'nessuno sopra 1,5 s'}`);
   return { attesa, durata, fine, passi, tPassi, caricamento };
 }
 let giocate = 0;
