@@ -13,7 +13,7 @@ const CLUB = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c
 const OPP = { id: 'opp1029', n: 'Real Montebruno', a: 'RMB', c: '#1d4ed8', c2: '#ffffff', p: 66, lg: 'ita', nat: '🇮🇹' };
 const SCENE = eval('(' + src.slice(src.indexOf('const SCENE = {') + 14, src.indexOf('};', src.indexOf('const SCENE = {')) + 1) + ')');
 const NOMI = (process.env.CPM_SCENE || 'autografi,parata').split(','), CPU = +(process.env.CPU || 4), OSS = +(process.env.OSS || 24);
-const ROSSO = !!process.env.CPM_PROVA_ROSSO;
+const ROSSO = !!process.env.CPM_PROVA_ROSSO, TETTO = +(process.env.CPM_TETTO || 0.6);/* vesti-1522 (ritiro, firma): 0,75, perche' li' dopo i vestiti resta la cottura dei volti (1,2-1,7 s) che questo giro non tocca */
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(nome, rosso) {
   const [comp, props] = SCENE[nome];
@@ -46,10 +46,10 @@ let ok = true; const righe = [];
 for (const nome of NOMI) {
   const v = await braccio(nome, ROSSO), rr = await braccio(nome, true);
   const pezzi = v.w && Object.entries(v.w).filter(([k]) => k.startsWith(nome)).reduce((a, [, x]) => a + x.pezzi, 0) || 0;
-  const c1 = v.max <= 0.6 * rr.max, c2 = pezzi > 1, c3 = v.impronta === rr.impronta && v.corpi === rr.corpi && v.trame > 0;
+  const c1 = v.max <= TETTO * rr.max, c2 = pezzi > 1, c3 = v.impronta === rr.impronta && v.corpi === rr.corpi && v.trame > 0;
   if (!c3 && process.env.CPM_DIFF) { const cnt = (x, k) => x.split(',').reduce((m, q) => (m[q] = (m[q] || 0) + k, m), {}); const a = cnt(v.impronta, 1), z = cnt(rr.impronta, -1); for (const k in z) a[k] = (a[k] || 0) + z[k]; console.log(Object.entries(a).filter(([, n]) => n).slice(0, 20)); }
   if (!(c1 && c2 && c3) || v.err.length || rr.err.length) ok = false;
-  righe.push(`${nome.padEnd(10)} fermo max verde ${v.max} ms · rosso ${rr.max} ms (${c1 ? 'ok' : 'NO'}, tetto 0,6) · pezzi ${pezzi} (${c2 ? 'ok' : 'NO'}) · corpi ${v.corpi}/${rr.corpi} trame ${v.trame}/${rr.trame} impronta ${c3 ? 'uguale' : 'DIVERSA'}${v.err.length || rr.err.length ? ' · ERRORI ' + (v.err[0] || rr.err[0]) : ''}`);
+  righe.push(`${nome.padEnd(10)} fermo max verde ${v.max} ms · rosso ${rr.max} ms (${c1 ? 'ok' : 'NO'}, tetto ${TETTO}) · pezzi ${pezzi} (${c2 ? 'ok' : 'NO'}) · corpi ${v.corpi}/${rr.corpi} trame ${v.trame}/${rr.trame} impronta ${c3 ? 'uguale' : 'DIVERSA'}${v.err.length || rr.err.length ? ' · ERRORI ' + (v.err[0] || rr.err[0]) : ''}`);
 }
 await b.close(); srv.close();
 for (const r of righe) console.log(r);

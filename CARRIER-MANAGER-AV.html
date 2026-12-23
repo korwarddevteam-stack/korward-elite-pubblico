@@ -61567,6 +61567,7 @@ function _pezzi1521(g,vivo,k){_TIENI1521++;let fatto=false;const via=()=>{if(!fa
       try{do{r=g.next();}while(!r.done&&performance.now()-t0<40);}catch(e){r={done:true};try{console.warn('[CPM-1521]',k,e&&e.message);}catch(_e){}}pz++;
       if(!r.done){setTimeout(giro,0);return;}via();try{if(typeof window!=='undefined'){const W=window.__CPM_W1521||(window.__CPM_W1521={});W[k||'scena']={pezzi:pz,t:Math.round(performance.now())};}}catch(_e){}ok(true);};
     setTimeout(giro,0);});}
+function _g1522(){try{return _g1521()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1522);}catch(_e){return true;}}/* [giro 1522] ritiro e firma a pezzi */
 function _voltiInArrivo1029(s){if(_TIENI1521>0)return 1;/* [giro 1521] corpi ancora in preparazione */if(_nessunoInArrivo1073()){try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.salti++;if(window.__CPM_VER1073){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});if(n>0)W.errori=(W.errori|0)+1;}/* collaudo: la visita di prima avrebbe detto 0? */}}catch(_e){}return 0;}
   try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.visite++;}}catch(_e){}let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});return n;}
 /* mentre la tela e' velata, al centro un segno discreto di attesa (tre punti che pulsano), sotto ai testi e a «Salta» della scena */
@@ -64358,9 +64359,11 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         if(_a518&&a489){S.staff=fai({ruolo:'staff',slot:78,nome:null,x:0,z:-60,ry:0});if(S.staff){S.staff.av.visible=false;S.staff.om.visible=false;}}/* [giro 518] il preparatore: solo nelle scene del giro 518 */
         S.squadra=S.squadra.filter(Boolean);
         if(_a518&&_g701()&&A518.spPos&&clipDi('rohr-swaying-arms'))(typeof urlLod233==='function'?loadGLB(urlLod233('lod2')).catch(()=>null):Promise.resolve(null)).then(pk2=>{if(!alive)return;const pkT=pk2||pkg;/* [giro 701 · PO-905/912] i tifosi: corpi veri in tuta, al posto delle sagome; il livello di dettaglio piu' leggero (4.190 triangoli contro 12.244): stanno a bordo campo */
-          S.tif701=[];A518.spPos.forEach((p,i)=>{const alt=1.64+R(7700+i)*0.22,col=TUTE701[(i*3+seme)%TUTE701.length];
-            const av=corpoCG23(pkT,{shirt:col,shorts:col,socks:col,altezza:alt});if(!av)return;
-            try{if(K489){K489._applyHyperKit(av,{shirt:col,shorts:col,socks:col,shoes:'#24262b',pattern:'solid'},null);if(K489._vesti573)K489._vesti573(av,'tuta',{shirt:col,c2:'#f2f2f2'});}}catch(_e){}
+          /* [giro 1522 PO-1749] i tifosi uno per pezzo (_pezzi1521: misurato a processore x4, le loro tute erano 2,7 s in un compito solo);
+             entrano in scena e nell'elenco tutti insieme alla fine, come quando nascevano in un colpo. Rosso __CPM_NO_G1522 */
+          const _nuovi1522=[],_tif1522=[];const _gen1522=function*(){for(let i=0;i<A518.spPos.length;i++){const p=A518.spPos[i];const alt=1.64+R(7700+i)*0.22,col=TUTE701[(i*3+seme)%TUTE701.length];
+            const av=corpoCG23(pkT,{shirt:col,shorts:col,socks:col,altezza:alt});if(!av)continue;
+            try{if(K489){K489._applyHyperKit(av,{shirt:col,shorts:col,socks:col,shoes:'#24262b',pattern:'solid'},null);if(K489._vesti573g&&_g1521())yield* K489._vesti573g(av,'tuta',{shirt:col,c2:'#f2f2f2'});else if(K489._vesti573)K489._vesti573(av,'tuta',{shirt:col,c2:'#f2f2f2'});}}catch(_e){}
             const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('tifoso701/'+seme+'/'+i)):null;const fg968=_g968()&&typeof aspettoFigurina225==='function'?aspettoFigurina225('tifoso968/'+((i+seme)%_NV968)):null;if(ap&&fg968&&fg968.hair)ap.hair=fg968.hair;/* [giro 968] il colore dei capelli e' quello della figurina fin dalla prima scelta della testa (ritiro-489: figurina «neri», testa 3D «brown») */try{if(ap){cgCorporatura(av,ap);cgCapelli142(av,ap);}}catch(_e){}
             /* [giro 968 · PO-933 «volti dei tifosi del ritiro tutti uguali»] ogni tifoso prende capelli, pelle e VOLTO da una figurina (testa cotta 470),
                come i compagni. Per la memoria i volti sono pochi (_NV968) e si ripetono a turno lungo la transenna: due vicini non hanno mai lo stesso,
@@ -64368,9 +64371,11 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
                il testimone 240 che rilegge la figurina dal nome). Rosso window.__CPM_NO_G968 = giro 701 (volto di base del corpo). */
             if(_g968())try{figurina240(av,'tifoso968/'+((i+seme)%_NV968),ora489,'compagno');}catch(_e){}
             const k=alt/1.8;if(p.sed)av.position.set(p.x+0.12,p.y+0.15-0.68*k,p.z);else av.position.set(p.x,p.y,p.z);
-            av.rotation.y=Math.PI/2+(R(7800+i)-0.5)*(p.sed?0.3:0.7);av.userData.tifoso701=1;scene.add(av);
-            S.tif701.push({av,mx:new T.AnimationMixer(av),sed:!!p.sed,i,cur:null,f:null,o:{slot:900+i}});});
-          if(S.tif701.length){(A518.spM701||[]).forEach(m=>{m.visible=false;});A518.off701=true;}});
+            av.rotation.y=Math.PI/2+(R(7800+i)-0.5)*(p.sed?0.3:0.7);av.userData.tifoso701=1;_nuovi1522.push(av);
+            _tif1522.push({av,mx:new T.AnimationMixer(av),sed:!!p.sed,i,cur:null,f:null,o:{slot:900+i}});yield 1;}};
+          const _fine1522=()=>{if(!alive)return;for(const av of _nuovi1522)scene.add(av);S.tif701=_tif1522;
+          if(S.tif701.length){(A518.spM701||[]).forEach(m=>{m.visible=false;});A518.off701=true;}};
+          S.tif701=[];if(_g1522()){_pezzi1521(_gen1522(),()=>alive,'ritiro').then(ok=>{if(ok)_fine1522();});}else{_drena720(_gen1522());_fine1522();}});
         const panca=new T.Mesh(new T.BoxGeometry(5.1,0.46,0.42),new T.MeshStandardMaterial({color:0x8a5a34,roughness:0.9}));panca.position.set(0,0.23,3.45);scene.add(panca);S.panca=panca;
         S.guarda=new T.Vector3(0,1.0,3);
       }
@@ -68545,9 +68550,17 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
       const pv=B.pelvis.getWorldPosition(new T.Vector3());av.position.z+=zB-pv.z;av.position.x-=pv.x;av.updateMatrixWorld(true);B.pelvis.getWorldPosition(pv);
       const dz=Math.cos(ry);/* avanti del corpo in z */sd.position.set(pv.x,pv.y-0.07-0.045,pv.z-dz*0.04);sd.rotation.y=ry+Math.PI;sd.position.y=pv.y-0.07-0.045;/* il piano del sedile 7 cm sotto il centro del bacino, come nell'ufficio */return pv;};
     const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null):Promise.resolve(null);
-    Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!pkg||!alive){stato.errore=pkg?null:'pacchetto';return;}
+    /* [giro 1522 PO-1749] le due tute (eroe e presidente) si disegnano PRIMA della costruzione, a pezzi, su due corpi di prova nella stessa
+       cassa delle trame (_Kf1522): i corpi veri le trovano pronte. Misurato a processore x4: 1,5 s di tute dentro il fermo unico della
+       costruzione (2,5 s). Rosso __CPM_NO_G1522 */
+    let _Kf1522=null;
+    const _primaF1522=(A)=>{try{const pkg=A&&A[0];if(!pkg||!alive||!_g1522()||typeof kitCG489!=='function')return A;const K=kitCG489(new Map());if(!K||!K._vesti573g)return A;_Kf1522=K;
+        const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};
+        const kitPres={shirt:'#262b36',shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'};
+        return _pezzi1521((function*(){for(const kit of [kitCasa,kitPres]){const d=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:1.8});yield 1;if(!d)continue;K._applyHyperKit(d,kit,null);yield 1;yield* K._vesti573g(d,'tuta',kit);}})(),()=>alive,'firma').then(()=>A);}catch(_e){return A;}};
+    Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(_primaF1522).then(([pkg])=>{if(!pkg||!alive){stato.errore=pkg?null:'pacchetto';return;}
       try{const clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||null;const cSed=clipDi('sit-to-stand'),cIdle=clipDi('idle');if(!cSed||!cIdle){stato.errore='clip';return;}
-        const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
+        const K=_Kf1522||((typeof kitCG489==='function')?kitCG489(new Map()):null);
         const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};
         const kitPres={shirt:'#262b36',shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'};
         const nuovo=(o)=>{const av=corpoCG23(pkg,{shirt:o.kit.shirt,shorts:o.kit.shorts,socks:o.kit.socks,altezza:o.alt});if(!av)return null;
