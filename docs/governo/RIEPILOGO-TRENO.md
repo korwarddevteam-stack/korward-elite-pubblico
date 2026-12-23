@@ -1,972 +1,1094 @@
 ## Treno — riepilogo (mappa)
 
-**DA GUARDARE: rossi nuovi o non giudicati** · 833/959 verdi in 72/72 parti · a parete 328 min · somma 4058 min · parti insieme (max) 18
+**DA GUARDARE: rossi nuovi o non giudicati** · 966/1081 verdi in 125/125 parti · a parete 322 min · somma 4204 min · parti insieme (max) 18
 
-- rossi NUOVI (94): trenino-317, rimessa-2112, volti-1053, musica-316, guida-929, ripresa-1045, pullman-1180, classifica-259, tocco-720, estratti-809, rilascio-312, avvio-714, tunnel-245, muro-735, rigori-dischetto, armo-scelte, camera-cut-mask, forza-kind-828, parata-705, piede-598, portiere-1232, stacco-807, pelle-1046, stacchi-811, doppio-gesto-148, pausa-1242, interviste-211, attese-543, esultanza-651, mister-77, passi-1029, salienti-246, esultanza-656, spogliatoio-1177, gioca-188, punizione-746, tuffo-719, scelte-197, assets-731, eroe-gambe-1029, punizione-926, tuffo-740, patto-238, gesti-sguardi-992, passaggio-795, attesa-1200, gavettone-895, rigorista-249, gira-1003, spogliatoio-854, apertura-261, dribbling-226, attaccatura-414, gavettone-887, sguardo-891, mister-215, capelli-526, sguardo-564, camera-nero-792, gigante-212, folla-1312, testo-1232, impulsi-memoria-154, deviazione-628, infermiera-1049, lotteria-191, ferma-salto, festa-387, testa-419, firma-1019, lentezza-540, testo-grande-400, allungo-605, presentazione-1313, memoria-275, salienti-243, bordo-752, ombre-1029, buildup-sync, addosso-668, salto-1100, salto-scena-1231, festa-1185, angolo-653, lunge-845, tiri-726, braccia-704, deviazione-796, panchina-293, salto-scena-758, testata-209, salvezza-394, tunnel-304, portiere-702
-- non giudicati (tetto, non partiti, parte mancante) (6): rigori-296, tasti-498, tunnel-285, sigle-357, nomi-salvati-190, errori-168
-- rossi noti (16): scena-motore-147, barra-221, scena3d-96, schede-260, rigore-191, pagella-75, ruleta, giornale-244, pelle-240, busta-199, tocco3d-219, l7-schermate, prima-partita-237, teste-502, store-236, possesso-209
-- rossi noti del runner (10): volo-482, difesa-220-giro31, ellisse-334, passo-velocita, diagonali-210, esiti-96, macchina-755, avvio-233, tiri-367, portatore-293
-- dichiarati rossi ma verdi qui: nomi-251, pressing-143, portiere-410, render-3d-023, ingresso-285, partita2d-297, tocco-213, piazzato-204, walkout-fermi-197, box-fischio-169, tiro-346, guanti-201, piedi-252
+- rossi NUOVI (89): volti-1053, spogliatoio-854, tiri-726, consegna-103, tunnel-245, gesti-sguardi-992, festa-882, rassegna-202, corpi-portiere-1411, gavettone-930, portiere-252, sguardo-564, badge-255, presa-comoda-1410, contatto-103, forza-kind-828, presa-cross-1408, vesti-1522, festa-387, buildup-sync, intercetto-291, ferma-salto, trenino-317, testa-342, camera-nero-792, rigore-lento-1441, salti-691, interventi-650, momento-185, momento-165b, esultanza-656, portiere-295, momento-165, camera-cut-mask, intervista-1431, eroe-gambe-1029, punizione-lenta-1440, rinnovo-238, gira-1003, rassegna-224, spogliatoio-1026, sessioni-745, volti-1073, cross-origine, corpi-1229, presa-testa-1409, tabellone-214, muro-735, vesti-1252, prestacco-422, premiazione-1186, attese-543, testa-tempismo, portiere-1278, salto-323, aperture-748, firma-1019, rigori-296, trame-1338, tocco-720, festa-1185, peso-403, lufs-402, apertura-punto-1283, passi-1029, ripresa-1045, teste-fila-1222, rimessa-2112, teste-496, parata-843, caduta-664, testa-569, angolo-portiere-1407, capelli-1029, esultanze-577, bordo-752, estratti-809, doppio-gesto-148, impegni-863, raccoglitore-1263, allungo-605, barriera-vera-439, rilascio-312, abbraccio-1279, deviazione-757, deviazione-804, avvio-714, stacchi-811, avviso-1249
+- non giudicati (tetto, non partiti, parte mancante) (3): coreografie-244, tunnel-585, avvicinamento-61
+- rossi noti (12): barra-221, teste-502, scena3d-96, scena-motore-147, pagella-75, ruleta, box-fischio-169, possesso-209, prima-partita-237, tocco3d-219, pelle-240, rigore-191
+- rossi noti del runner (11): volo-482, esiti-96, portatore-293, tiro-346, passo-velocita, avvio-233, macchina-755, ellisse-334, tiri-367, ingresso-285, piedi-252
+- dichiarati rossi ma verdi qui: difesa-220-giro31, tocco-213, store-236, schede-260, l7-schermate, pressing-143, giornale-244, busta-199, guanti-201, render-3d-023, portiere-410, piazzato-204, nomi-251, partita2d-297, diagonali-210, walkout-fermi-197
 - parti ricostruite dal LOG perche' l'artifact mancava (giro 330) (0): —
 
 | parte | guardiano | esito | durata | causa | coda |
 |---|---|---|---|---|---|
-| parte 06 di 72 (9 guardiani, ~70 min) | `esiti-218` | ✅ | 1151 s |  |  |
-| parte 06 di 72 (9 guardiani, ~70 min) | `maglie-639` | ✅ | 17 s |  |  |
-| parte 06 di 72 (9 guardiani, ~70 min) | `parata-1074` | ✅ | 65 s |  |  |
-| parte 06 di 72 (9 guardiani, ~70 min) | `prossima-456` | ✅ | 73 s |  |  |
-| parte 06 di 72 (9 guardiani, ~70 min) | `secondo-push-730` | ✅ | 0 s |  |  |
-| parte 06 di 72 (9 guardiani, ~70 min) | `tocco-670` | ✅ | 236 s |  |  |
-| parte 06 di 72 (9 guardiani, ~70 min) | `nomi-211` | ✅ | 129 s |  |  |
-| parte 06 di 72 (9 guardiani, ~70 min) | `statistiche-228` | ✅ | 135 s |  |  |
-| parte 06 di 72 (9 guardiani, ~70 min) | `trenino-317` | ❌ NUOVO | 10 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ vagone di soli documenti · ✓ ricomposto senza src/ · ✓ file non coperto (lib/harness) · ✓ package.json, solo uno script cambiato · ✓ package.json, dipendenze cambiate · ✗ regola «piu' lento → completo» ricalcolata a 18 · ✗ percorso D interrotto · ✗ ROSSO · (+52)<br>✗ regola «piu' lento → completo» ricalcolata a 18: src/19 (209 guardiani) ~280 min su 4 macchine contro ~280 della mappa (scatterebbe), ~70 su 18 → trenino; src/…<br>✗ percorso D interrotto: fatal: ambiguous argument 'refs/tags/v7.999.580^{commit}': unknown revision or path not in the working tree.<br>✗ ROSSO: 2 controlli falliti<br>❌ ROSSO: 2 controlli falliti |
-| parte 17 di 72 (12 guardiani, ~70 min) | `partita-rigiocata-194` | ✅ | 527 s |  |  |
-| parte 17 di 72 (12 guardiani, ~70 min) | `commento-1030` | ✅ | 18 s |  |  |
-| parte 17 di 72 (12 guardiani, ~70 min) | `ex-compagni-veri` | ✅ | 7 s |  |  |
-| parte 17 di 72 (12 guardiani, ~70 min) | `guida-922` | ✅ | 27 s |  |  |
-| parte 17 di 72 (12 guardiani, ~70 min) | `musica-avvio-430` | ✅ | 239 s |  |  |
-| parte 17 di 72 (12 guardiani, ~70 min) | `pioggia-2112` | ✅ | 85 s |  |  |
-| parte 17 di 72 (12 guardiani, ~70 min) | `rimessa-2112` | ❌ NUOVO | 60 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ rimessa-2112<br>✗ rimessa-2112<br>· verde gi149: battitore nel quadro solo 0/50 |
-| parte 17 di 72 (12 guardiani, ~70 min) | `stempiati-554` | ✅ | 22 s |  |  |
-| parte 17 di 72 (12 guardiani, ~70 min) | `volti-1053` | ❌ NUOVO | 719 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ volti-1053<br>✗ volti-1053<br>· verde · una foto ha 3.04 % di chiari (> 3) |
-| parte 17 di 72 (12 guardiani, ~70 min) | `ingresso-245` | ✅ | 89 s |  |  |
-| parte 17 di 72 (12 guardiani, ~70 min) | `rinnovo-270` | ✅ | 33 s |  |  |
-| parte 17 di 72 (12 guardiani, ~70 min) | `career-nat-sim` | ✅ | 11 s |  |  |
-| parte 01 di 72 (6 guardiani, ~70 min) | `gol-eroe-154` | ✅ | 2707 s |  |  |
-| parte 01 di 72 (6 guardiani, ~70 min) | `tunnel-411` | ✅ | 602 s |  |  |
-| parte 01 di 72 (6 guardiani, ~70 min) | `momento-165b` | ✅ | 111 s |  |  |
-| parte 01 di 72 (6 guardiani, ~70 min) | `svincolato-264` | ✅ | 65 s |  |  |
-| parte 01 di 72 (6 guardiani, ~70 min) | `rinnovo-354` | ✅ | 34 s |  |  |
-| parte 01 di 72 (6 guardiani, ~70 min) | `euro-attesa-181` | ✅ | 13 s |  |  |
-| parte 04 di 72 (8 guardiani, ~70 min) | `nomi-219` | ✅ | 1832 s |  |  |
-| parte 04 di 72 (8 guardiani, ~70 min) | `post-home-1310` | ✅ | 13 s |  |  |
-| parte 04 di 72 (8 guardiani, ~70 min) | `ritiro-971` | ✅ | 75 s |  |  |
-| parte 04 di 72 (8 guardiani, ~70 min) | `testa-1022` | ✅ | 75 s |  |  |
-| parte 04 di 72 (8 guardiani, ~70 min) | `rassegna-202` | ✅ | 399 s |  |  |
-| parte 04 di 72 (8 guardiani, ~70 min) | `home-066` | ✅ | 52 s |  |  |
-| parte 04 di 72 (8 guardiani, ~70 min) | `albo-340` | ✅ | 36 s |  |  |
-| parte 04 di 72 (8 guardiani, ~70 min) | `avversario-106` | ✅ | 2 s |  |  |
-| parte 13 di 72 (12 guardiani, ~70 min) + parte 12 di 72 (12 guardiani, ~70 min) | `highlight-95` | ✅ | 4741 s |  |  |
-| parte 13 di 72 (12 guardiani, ~70 min) | `estratti-808` | ✅ | 0 s |  |  |
-| parte 13 di 72 (12 guardiani, ~70 min) | `gavettone-931` | ✅ | 76 s |  |  |
-| parte 13 di 72 (12 guardiani, ~70 min) | `mister-578` | ✅ | 226 s |  |  |
-| parte 13 di 72 (12 guardiani, ~70 min) | `passaggi-576` | ✅ | 357 s |  |  |
-| parte 13 di 72 (12 guardiani, ~70 min) | `recupero-645` | ✅ | 172 s |  |  |
-| parte 13 di 72 (12 guardiani, ~70 min) | `sorteggio-1021` | ✅ | 25 s |  |  |
-| parte 13 di 72 (12 guardiani, ~70 min) | `tunnel-529` | ✅ | 179 s |  |  |
-| parte 13 di 72 (12 guardiani, ~70 min) | `momento-185` | ✅ | 106 s |  |  |
-| parte 13 di 72 (12 guardiani, ~70 min) | `pallino-278` | ✅ | 61 s |  |  |
-| parte 13 di 72 (12 guardiani, ~70 min) | `fps-249` | ✅ | 24 s |  |  |
-| parte 13 di 72 (12 guardiani, ~70 min) | `finale-202` | ✅ | 6 s |  |  |
-| parte 18 di 72 (12 guardiani, ~70 min) | `coreografie-252` | ✅ | 1937 s |  |  |
-| parte 18 di 72 (12 guardiani, ~70 min) | `collo-1197` | ✅ | 56 s |  |  |
-| parte 18 di 72 (12 guardiani, ~70 min) | `ex-club-1017` | ✅ | 0 s |  |  |
-| parte 18 di 72 (12 guardiani, ~70 min) | `guanti-1022` | ✅ | 56 s |  |  |
-| parte 18 di 72 (12 guardiani, ~70 min) | `musica-316` | ❌ NUOVO | 50 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ musica-316 — statico rosso<br>✗ musica-316 — statico rosso<br>❌ musica-316 — statico rosso |
-| parte 18 di 72 (12 guardiani, ~70 min) | `piedi-1022` | ✅ | 548 s |  |  |
-| parte 18 di 72 (12 guardiani, ~70 min) | `rilasci-546` | ✅ | 1 s |  |  |
-| parte 18 di 72 (12 guardiani, ~70 min) | `statura-eroe-431` | ✅ | 369 s |  |  |
-| parte 18 di 72 (12 guardiani, ~70 min) | `volti-1029` | ✅ | 153 s |  |  |
-| parte 18 di 72 (12 guardiani, ~70 min) | `pallone-278` | ✅ | 331 s |  |  |
-| parte 18 di 72 (12 guardiani, ~70 min) | `prepartita-287` | ✅ | 54 s |  |  |
-| parte 18 di 72 (12 guardiani, ~70 min) | `spogliatoio-182` | ✅ | 16 s |  |  |
-| parte 05 di 72 (8 guardiani, ~70 min) | `tabellone-521` | ✅ | 2808 s |  |  |
-| parte 05 di 72 (8 guardiani, ~70 min) | `parata-1193` | ✅ | 78 s |  |  |
-| parte 05 di 72 (8 guardiani, ~70 min) | `pullman-1020` | ✅ | 49 s |  |  |
-| parte 05 di 72 (8 guardiani, ~70 min) | `seguaci-853` | ✅ | 93 s |  |  |
-| parte 05 di 72 (8 guardiani, ~70 min) | `torri-497` | ✅ | 86 s |  |  |
-| parte 05 di 72 (8 guardiani, ~70 min) | `reazione-252` | ✅ | 439 s |  |  |
-| parte 05 di 72 (8 guardiani, ~70 min) | `salta-163` | ✅ | 115 s |  |  |
-| parte 05 di 72 (8 guardiani, ~70 min) | `rinvio-coppe-107` | ✅ | 19 s |  |  |
-| parte 16 di 72 (12 guardiani, ~70 min) | `difesa-220-scena` | ✅ | 1607 s |  |  |
-| parte 16 di 72 (12 guardiani, ~70 min) | `compagni-437` | ✅ | 30 s |  |  |
-| parte 16 di 72 (12 guardiani, ~70 min) | `falli-818` | ✅ | 2 s |  |  |
-| parte 16 di 72 (12 guardiani, ~70 min) | `guida-929` | ❌ NUOVO | 204 s | da guardare: probabile difetto del gioco o controllo da leggere | ✓ in Home la nuvoletta non ritorna (assente) / ✓ nessun errore di pagina (0) / [VERDE] guida-929: 32 ok · 1 ko |
-| parte 16 di 72 (12 guardiani, ~70 min) | `musica-menu-429` | ✅ | 30 s |  |  |
-| parte 16 di 72 (12 guardiani, ~70 min) | `pizzetto-667` | ✅ | 221 s |  |  |
-| parte 16 di 72 (12 guardiani, ~70 min) | `ripresa-1045` | ❌ NUOVO | 483 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✓ braccio verde · ✓ braccio rosso · ✗ braccio rosso1045 · ✗ ripresa-716 ROSSO<br>✗ braccio rosso1045: non giudicato: nessuna scena a cavallo dell'intervallo provocata<br>✗ ripresa-716 ROSSO<br>❌ ripresa-716 ROSSO |
-| parte 16 di 72 (12 guardiani, ~70 min) | `sterzata-570` | ✅ | 343 s |  |  |
-| parte 16 di 72 (12 guardiani, ~70 min) | `volti-1073` | ✅ | 222 s |  |  |
-| parte 16 di 72 (12 guardiani, ~70 min) | `salienti-253` | ✅ | 204 s |  |  |
-| parte 16 di 72 (12 guardiani, ~70 min) | `kit-061` | ✅ | 28 s |  |  |
-| parte 16 di 72 (12 guardiani, ~70 min) | `classifica-102` | ✅ | 10 s |  |  |
-| parte 08 di 72 (10 guardiani, ~70 min) | `coreografie-244` | ✅ | 2394 s |  |  |
-| parte 08 di 72 (10 guardiani, ~70 min) | `hud-voci` | ✅ | 41 s |  |  |
-| parte 08 di 72 (10 guardiani, ~70 min) | `nazionale-ko-793` | ✅ | 733 s |  |  |
-| parte 08 di 72 (10 guardiani, ~70 min) | `portiere-265` | ✅ | 302 s |  |  |
-| parte 08 di 72 (10 guardiani, ~70 min) | `ritiro-1029` | ✅ | 53 s |  |  |
-| parte 08 di 72 (10 guardiani, ~70 min) | `studio-392` | ✅ | 237 s |  |  |
-| parte 08 di 72 (10 guardiani, ~70 min) | `volti-neri-515` | ✅ | 922 s |  |  |
-| parte 08 di 72 (10 guardiani, ~70 min) | `nomi-251` | ✅ | 48 s |  |  |
-| parte 08 di 72 (10 guardiani, ~70 min) | `staff-356` | ✅ | 25 s |  |  |
-| parte 08 di 72 (10 guardiani, ~70 min) | `test:vision` | ✅ | 2 s |  |  |
-| parte 09 di 72 (11 guardiani, ~70 min) | `chiusura-99` | ✅ | 1084 s |  |  |
-| parte 09 di 72 (11 guardiani, ~70 min) | `fuori-712` | ✅ | 58 s |  |  |
-| parte 09 di 72 (11 guardiani, ~70 min) | `memoria-938` | ✅ | 1110 s |  |  |
-| parte 09 di 72 (11 guardiani, ~70 min) | `parata-838` | ✅ | 151 s |  |  |
-| parte 09 di 72 (11 guardiani, ~70 min) | `punizione-1129` | ✅ | 241 s |  |  |
-| parte 09 di 72 (11 guardiani, ~70 min) | `serata-535` | ✅ | 82 s |  |  |
-| parte 09 di 72 (11 guardiani, ~70 min) | `trofeo-oro` | ✅ | 3 s |  |  |
-| parte 09 di 72 (11 guardiani, ~70 min) | `momento-165` | ✅ | 114 s |  |  |
-| parte 09 di 72 (11 guardiani, ~70 min) | `profilo-369` | ✅ | 95 s |  |  |
-| parte 09 di 72 (11 guardiani, ~70 min) | `calendario-offerte-195` | ✅ | 24 s |  |  |
-| parte 09 di 72 (11 guardiani, ~70 min) | `convocazione-190` | ✅ | 2 s |  |  |
-| parte 03 di 72 (8 guardiani, ~70 min) | `assist-nome-98` | ✅ | 2250 s |  |  |
-| parte 03 di 72 (8 guardiani, ~70 min) | `pullman-1180` | ❌ NUOVO | 51 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ D fotogrammi<br>✗ D fotogrammi: verde 10.3 < 0,85 x rosso 12.3<br>pullman-1180: ROSSO |
-| parte 03 di 72 (8 guardiani, ~70 min) | `senza-scipy-776` | ✅ | 62 s |  |  |
-| parte 03 di 72 (8 guardiani, ~70 min) | `transenne-1029` | ✅ | 12 s |  |  |
-| parte 03 di 72 (8 guardiani, ~70 min) | `coerenza-235` | ✅ | 173 s |  |  |
-| parte 03 di 72 (8 guardiani, ~70 min) | `accessibilita-234` | ✅ | 107 s |  |  |
-| parte 03 di 72 (8 guardiani, ~70 min) | `coppa-prestito-245` | ✅ | 25 s |  |  |
-| parte 03 di 72 (8 guardiani, ~70 min) | `scena-motore-147` | 🟧 noto | 1031 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ scena-motore-147<br>✗ scena-motore-147<br>· zona di partenza senza il punto del motore: {"min":47,"tipo":"conclusione","pr":"low","text":"💥 Palla buona al limit… |
-| parte 07 di 72 (9 guardiani, ~70 min) | `difesa-220` | ✅ | 1577 s |  |  |
-| parte 07 di 72 (9 guardiani, ~70 min) | `macchie-1230` | ✅ | 66 s |  |  |
-| parte 07 di 72 (9 guardiani, ~70 min) | `panchina-2112` | ✅ | 47 s |  |  |
-| parte 07 di 72 (9 guardiani, ~70 min) | `procuratore-772` | ✅ | 16 s |  |  |
-| parte 07 di 72 (9 guardiani, ~70 min) | `scheletri-1029` | ✅ | 20 s |  |  |
-| parte 07 di 72 (9 guardiani, ~70 min) | `tiro-801` | ✅ | 316 s |  |  |
-| parte 07 di 72 (9 guardiani, ~70 min) | `barra-221` | 🟧 noto | 213 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ barra-221 ROSSO<br>✗ barra-221 ROSSO |
-| parte 07 di 72 (9 guardiani, ~70 min) | `licenze-184` | ✅ | 144 s |  |  |
-| parte 07 di 72 (9 guardiani, ~70 min) | `anteprima-212` | ✅ | 119 s |  |  |
-| parte 11 di 72 (12 guardiani, ~70 min) | `assist-298` | ✅ | 1334 s |  |  |
-| parte 11 di 72 (12 guardiani, ~70 min) | `europa-661` | ✅ | 19 s |  |  |
-| parte 11 di 72 (12 guardiani, ~70 min) | `gocce-893` | ✅ | 49 s |  |  |
-| parte 11 di 72 (12 guardiani, ~70 min) | `misura-414` | ✅ | 203 s |  |  |
-| parte 11 di 72 (12 guardiani, ~70 min) | `pausa-417` | ✅ | 71 s |  |  |
-| parte 11 di 72 (12 guardiani, ~70 min) | `rientro-575` | ✅ | 315 s |  |  |
-| parte 11 di 72 (12 guardiani, ~70 min) | `sponsor-offerte-1091` | ✅ | 16 s |  |  |
-| parte 11 di 72 (12 guardiani, ~70 min) | `velo-578` | ✅ | 429 s |  |  |
-| parte 11 di 72 (12 guardiani, ~70 min) | `investimento-223` | ✅ | 160 s |  |  |
-| parte 11 di 72 (12 guardiani, ~70 min) | `premiazione-palco-191` | ✅ | 50 s |  |  |
-| parte 11 di 72 (12 guardiani, ~70 min) | `esultanza-braccia` | ✅ | 44 s |  |  |
-| parte 11 di 72 (12 guardiani, ~70 min) | `calendario-247` | ✅ | 16 s |  |  |
-| parte 02 di 72 (8 guardiani, ~70 min) | `ingresso-206` | ✅ | 3399 s |  |  |
-| parte 02 di 72 (8 guardiani, ~70 min) | `rigoristi-416` | ✅ | 204 s |  |  |
-| parte 02 di 72 (8 guardiani, ~70 min) | `statura-1096` | ✅ | 66 s |  |  |
-| parte 02 di 72 (8 guardiani, ~70 min) | `volo-482` | 🟨 noto runner | 595 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ braccio verde · ✗ braccio rosso · ✗ volo-482 ROSSO<br>✗ braccio verde: corsa — non giudicato: 37 fotogrammi della scena del tiro, 1 della corsa, gesto visto (servono 6 · 3 · visto) / punta — non giudicato: 41 fotogr…<br>✗ braccio rosso: corsa — non giudicato: 87 fotogrammi della scena del tiro, 1 della corsa, gesto visto (servono 6 · 3 · visto) / piazzato — non giudicato: 41 fot…<br>✗ volo-482 ROSSO<br>❌ volo-482 ROSSO |
-| parte 02 di 72 (8 guardiani, ~70 min) | `classifica-259` | ❌ NUOVO | 123 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ classifica-259<br>✗ classifica-259: verde stessa posizione ovunque · rosso posizioni diverse (il rosso vede) · statico NO<br>❌ classifica-259: verde stessa posizione ovunque · rosso posizioni diverse (il rosso vede) · statico NO |
-| parte 02 di 72 (8 guardiani, ~70 min) | `patto-227` | ✅ | 46 s |  |  |
-| parte 02 di 72 (8 guardiani, ~70 min) | `backup-167` | ✅ | 28 s |  |  |
-| parte 02 di 72 (8 guardiani, ~70 min) | `lessico-218` | ✅ | 2 s |  |  |
-| parte 10 di 72 (10 guardiani, ~70 min) | `parata-100` | ✅ | 1510 s |  |  |
-| parte 10 di 72 (10 guardiani, ~70 min) | `formazioni-339` | ✅ | 44 s |  |  |
-| parte 10 di 72 (10 guardiani, ~70 min) | `mappa-unica` | ✅ | 0 s |  |  |
-| parte 10 di 72 (10 guardiani, ~70 min) | `parata-1163` | ✅ | 48 s |  |  |
-| parte 10 di 72 (10 guardiani, ~70 min) | `provini-915` | ✅ | 15 s |  |  |
-| parte 10 di 72 (10 guardiani, ~70 min) | `segni-866` | ✅ | 146 s |  |  |
-| parte 10 di 72 (10 guardiani, ~70 min) | `tocco-720` | ❌ NUOVO | 408 s | da guardare: probabile difetto del gioco o controllo da leggere | braccio rosso (__CPM_NO_G720): ROSSO come atteso · PREP preparazione non a pezzi (0 pezzi) / braccio rosso B (__CPM_NO_G720B): ROSSO come atteso · PREP compito di 1911 ms > 1800 e oltre 1,5 volte il pezzo piu' lungo (858 ms) · PRESTO pezzi prima dell'attesa a schermo: formazione (110 ms, tocco a 120 |
-| parte 10 di 72 (10 guardiani, ~70 min) | `griglia-mobile` | ✅ | 209 s |  |  |
-| parte 10 di 72 (10 guardiani, ~70 min) | `home-199` | ✅ | 136 s |  |  |
-| parte 10 di 72 (10 guardiani, ~70 min) | `goleade` | ✅ | 28 s |  |  |
-| parte 12 di 72 (12 guardiani, ~70 min) | `estate-851` | ✅ | 30 s |  |  |
-| parte 12 di 72 (12 guardiani, ~70 min) | `gavettone-930` | ✅ | 118 s |  |  |
-| parte 12 di 72 (12 guardiani, ~70 min) | `mister-553` | ✅ | 122 s |  |  |
-| parte 12 di 72 (12 guardiani, ~70 min) | `pass-forward` | ✅ | 179 s |  |  |
-| parte 12 di 72 (12 guardiani, ~70 min) | `raro-436` | ✅ | 7 s |  |  |
-| parte 12 di 72 (12 guardiani, ~70 min) | `soprannomi-460` | ✅ | 138 s |  |  |
-| parte 12 di 72 (12 guardiani, ~70 min) | `tunnel-485` | ✅ | 1110 s |  |  |
-| parte 12 di 72 (12 guardiani, ~70 min) | `carriera3-94` | ✅ | 160 s |  |  |
-| parte 12 di 72 (12 guardiani, ~70 min) | `spot-266` | ✅ | 64 s |  |  |
-| parte 12 di 72 (12 guardiani, ~70 min) | `salvataggio-321` | ✅ | 34 s |  |  |
-| parte 12 di 72 (12 guardiani, ~70 min) | `crea-home-295` | ✅ | 9 s |  |  |
-| parte 15 di 72 (11 guardiani, ~70 min) | `difesa-220-giro31` | 🟨 noto runner | 1491 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ difesa-220-giro31 ROSSO<br>✗ difesa-220-giro31 ROSSO<br>❌ difesa-220-giro31 ROSSO |
-| parte 15 di 72 (11 guardiani, ~70 min) | `conferenza-192` | ✅ | 0 s |  |  |
-| parte 15 di 72 (11 guardiani, ~70 min) | `fallo-389` | ✅ | 339 s |  |  |
-| parte 15 di 72 (11 guardiani, ~70 min) | `home-484` | ✅ | 30 s |  |  |
-| parte 15 di 72 (11 guardiani, ~70 min) | `nastro-835` | ✅ | 118 s |  |  |
-| parte 15 di 72 (11 guardiani, ~70 min) | `portiere-1200` | ✅ | 981 s |  |  |
-| parte 15 di 72 (11 guardiani, ~70 min) | `riproduci-784` | ✅ | 101 s |  |  |
-| parte 15 di 72 (11 guardiani, ~70 min) | `storie-1037` | ✅ | 15 s |  |  |
-| parte 15 di 72 (11 guardiani, ~70 min) | `volti-difesa-520` | ✅ | 267 s |  |  |
-| parte 15 di 72 (11 guardiani, ~70 min) | `grafica-v2` | ✅ | 159 s |  |  |
-| parte 15 di 72 (11 guardiani, ~70 min) | `impulsi-289` | ✅ | 21 s |  |  |
-| parte 14 di 72 (12 guardiani, ~70 min) | `riproduci-175` | ✅ | 1433 s |  |  |
-| parte 14 di 72 (12 guardiani, ~70 min) | `estratti-809` | ❌ NUOVO | 6 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ROSSO<br>✗ ROSSO<br>❌ ROSSO |
-| parte 14 di 72 (12 guardiani, ~70 min) | `gesti-884` | ✅ | 48 s |  |  |
-| parte 14 di 72 (12 guardiani, ~70 min) | `mister-583` | ✅ | 10 s |  |  |
-| parte 14 di 72 (12 guardiani, ~70 min) | `passaggio-476` | ✅ | 365 s |  |  |
-| parte 14 di 72 (12 guardiani, ~70 min) | `recupero-coppa-718` | ✅ | 29 s |  |  |
-| parte 14 di 72 (12 guardiani, ~70 min) | `spazio-1204` | ✅ | 525 s |  |  |
-| parte 14 di 72 (12 guardiani, ~70 min) | `tunnel-585` | ✅ | 271 s |  |  |
-| parte 14 di 72 (12 guardiani, ~70 min) | `grafica-168` | ✅ | 128 s |  |  |
-| parte 14 di 72 (12 guardiani, ~70 min) | `intro-292` | ✅ | 89 s |  |  |
-| parte 14 di 72 (12 guardiani, ~70 min) | `piazzati-eroe` | ✅ | 47 s |  |  |
-| parte 14 di 72 (12 guardiani, ~70 min) | `cori-291` | ✅ | 3 s |  |  |
-| parte 19 di 72 (13 guardiani, ~70 min) | `scene-221` | ✅ | 1166 s |  |  |
-| parte 19 di 72 (13 guardiani, ~70 min) | `clip-180` | ✅ | 0 s |  |  |
-| parte 19 di 72 (13 guardiani, ~70 min) | `europa-763` | ✅ | 36 s |  |  |
-| parte 19 di 72 (13 guardiani, ~70 min) | `gradino-1259` | ✅ | 19 s |  |  |
-| parte 19 di 72 (13 guardiani, ~70 min) | `mondiale-713` | ✅ | 22 s |  |  |
-| parte 19 di 72 (13 guardiani, ~70 min) | `peso-403` | ✅ | 44 s |  |  |
-| parte 19 di 72 (13 guardiani, ~70 min) | `rigore-camera-1244` | ✅ | 128 s |  |  |
-| parte 19 di 72 (13 guardiani, ~70 min) | `stadi-1239` | ✅ | 54 s |  |  |
-| parte 19 di 72 (13 guardiani, ~70 min) | `visi-491` | ✅ | 195 s |  |  |
-| parte 19 di 72 (13 guardiani, ~70 min) | `salti-691` | ✅ | 257 s |  |  |
-| parte 19 di 72 (13 guardiani, ~70 min) | `badge-255` | ✅ | 49 s |  |  |
-| parte 19 di 72 (13 guardiani, ~70 min) | `fisarmonica-341` | ✅ | 28 s |  |  |
-| parte 19 di 72 (13 guardiani, ~70 min) | `storia-355` | ✅ | 8 s |  |  |
-| parte 20 di 72 (13 guardiani, ~70 min) | `scena3d-96` | 🟧 noto | 1835 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ scena3d-96 ROSSO (6)<br>✗ scena3d-96 ROSSO (6) |
-| parte 20 di 72 (13 guardiani, ~70 min) | `avviso-1200d` | ✅ | 28 s |  |  |
-| parte 20 di 72 (13 guardiani, ~70 min) | `contesti-1228` | ✅ | 156 s |  |  |
-| parte 20 di 72 (13 guardiani, ~70 min) | `fallo-tattico-2112` | ✅ | 51 s |  |  |
-| parte 20 di 72 (13 guardiani, ~70 min) | `impulsi-769` | ✅ | 18 s |  |  |
-| parte 20 di 72 (13 guardiani, ~70 min) | `nomi-368` | ✅ | 308 s |  |  |
-| parte 20 di 72 (13 guardiani, ~70 min) | `portiere-688` | ✅ | 290 s |  |  |
-| parte 20 di 72 (13 guardiani, ~70 min) | `ritiro-518` | ✅ | 635 s |  |  |
-| parte 20 di 72 (13 guardiani, ~70 min) | `sw-cache-120` | ✅ | 93 s |  |  |
-| parte 20 di 72 (13 guardiani, ~70 min) | `nomi-182` | ✅ | 270 s |  |  |
-| parte 20 di 72 (13 guardiani, ~70 min) | `figurina-199` | ✅ | 45 s |  |  |
-| parte 20 di 72 (13 guardiani, ~70 min) | `calendario-218` | ✅ | 34 s |  |  |
-| parte 20 di 72 (13 guardiani, ~70 min) | `rilascio-312` | ❌ NUOVO | 7 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✓ soli rossi dichiarati (noti + noti del runner) · ✓ un rosso NUOVO · ✓ un NON GIUDICATO (tetto) · ✗ B2 prepara · ✗ B2 conflitto in docs/governo risolto con la ver… · ✗ B2 pubblica · ✗ percorso B interrotto · ✗ ROSSO · (+25)<br>✗ B2 prepara: ⛔ unione in main con conflitti fuori da docs/governo: CARRIER-MANAGER-AV.html, src/07-versione-save-interviste.jsx<br>✗ B2 conflitto in docs/governo risolto con la versione di main<br>✗ B2 pubblica: ⛔ prima «prepara»<br>❌ ROSSO: 4 controlli falliti |
-| parte 21 di 72 (13 guardiani, ~70 min) | `tpose-196` | ✅ | 1042 s |  |  |
-| parte 21 di 72 (13 guardiani, ~70 min) | `avvio-714` | ❌ NUOVO | 450 s | da guardare: probabile difetto del gioco o controllo da leggere | braccio verde: ROSSO · P1 scena non preparata prima del clic · P3 l'ingresso non finisce (fase walkout) / braccio rosso (__CPM_NO_G714): ROSSO come atteso · P1 scena non preparata prima del clic · P3 l'ingresso non finisce (fase walkout) · BACK scena non ripreparata al ritorno / AVVIO-714 ROSSO |
-| parte 21 di 72 (13 guardiani, ~70 min) | `contatto-842` | ✅ | 74 s |  |  |
-| parte 21 di 72 (13 guardiani, ~70 min) | `fallo-763` | ✅ | 170 s |  |  |
-| parte 21 di 72 (13 guardiani, ~70 min) | `impulsi-377` | ✅ | 121 s |  |  |
-| parte 21 di 72 (13 guardiani, ~70 min) | `nome-maglia-2112` | ✅ | 34 s |  |  |
-| parte 21 di 72 (13 guardiani, ~70 min) | `portiere-525` | ✅ | 3198 s |  |  |
-| parte 21 di 72 (13 guardiani, ~70 min) | `ritiro-489` | ✅ | 238 s |  |  |
-| parte 21 di 72 (13 guardiani, ~70 min) | `svincolato-913` | ✅ | 49 s |  |  |
-| parte 21 di 72 (13 guardiani, ~70 min) | `simula-215` | ✅ | 239 s |  |  |
-| parte 21 di 72 (13 guardiani, ~70 min) | `nomi-248` | ✅ | 49 s |  |  |
-| parte 21 di 72 (13 guardiani, ~70 min) | `replay` | ✅ | 33 s |  |  |
-| parte 21 di 72 (13 guardiani, ~70 min) | `eta-352` | ✅ | 17 s |  |  |
-| parte 22 di 72 (12 guardiani, ~70 min) | `bambini-236` | ✅ | 1305 s |  |  |
-| parte 22 di 72 (12 guardiani, ~70 min) | `avvio-1237` | ✅ | 44 s |  |  |
-| parte 22 di 72 (12 guardiani, ~70 min) | `compito-965` | ✅ | 47 s |  |  |
-| parte 22 di 72 (12 guardiani, ~70 min) | `fallo-1022` | ✅ | 240 s |  |  |
-| parte 22 di 72 (12 guardiani, ~70 min) | `hocus-588` | ✅ | 143 s |  |  |
-| parte 22 di 72 (12 guardiani, ~70 min) | `naso-596` | ✅ | 107 s |  |  |
-| parte 22 di 72 (12 guardiani, ~70 min) | `polsini-1105` | ✅ | 130 s |  |  |
-| parte 22 di 72 (12 guardiani, ~70 min) | `ripresa-716` | ✅ | 1342 s |  |  |
-| parte 22 di 72 (12 guardiani, ~70 min) | `stili-098-migrazione` | ✅ | 3 s |  |  |
-| parte 22 di 72 (12 guardiani, ~70 min) | `volti-507` | ✅ | 422 s |  |  |
-| parte 22 di 72 (12 guardiani, ~70 min) | `passaggio-coppa-137` | ✅ | 124 s |  |  |
-| parte 22 di 72 (12 guardiani, ~70 min) | `indice-163` | ✅ | 22 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `consegna-103` | ✅ | 1109 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `avvio-1070` | ✅ | 77 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `coda-744` | ✅ | 1 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `europa-765` | ✅ | 167 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `guance-1047` | ✅ | 75 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `mondiale-ko-849` | ✅ | 11 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `piano-381` | ✅ | 230 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `rigore-posti-2112` | ✅ | 52 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `stati-1260` | ✅ | 125 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `visi-493` | ✅ | 206 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `moves-budget` | ✅ | 129 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `nazionale-155` | ✅ | 39 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `pressing-143` | ✅ | 22 s |  |  |
-| parte 23 di 72 (14 guardiani, ~70 min) | `crediti-254` | ✅ | 6 s |  |  |
-| parte 24 di 72 (14 guardiani, ~70 min) | `tunnel-245` | ❌ NUOVO | 1406 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✓ provincia       provincia · bocca x 0 telescopi… · ✓ comunale        comunale · bocca x 0 telescopic… · ✓ storico_it      storico_it · bocca x 0 telescop… · ✓ moderno_it      moderno_it · bocca x 0 telescop… · ✓ inglese         inglese · bocca x 0 cemento L0.… · ✓ tedesco         tedesco · bocca x 0 telescopico… · ✓ spagnolo        spagnolo · bocca x 0 telescopic… · ✗ sost-inglese    sostituzioni · entra 0/159 da [… · (+12)<br>✗ sost-inglese    sostituzioni · entra 0/159 da [-3.9,-34.4] · esce 0/455 fino a [27.69,-11.95]<br>ROSSO: sost-inglese: non giudicato: nessuna sostituzione «esce» ha attraversato la fascia dei cartelloni (5 tentativi) |
-| parte 24 di 72 (14 guardiani, ~70 min) | `avvio-1200` | ✅ | 1243 s |  |  |
-| parte 24 di 72 (14 guardiani, ~70 min) | `collaudo-471` | ✅ | 44 s |  |  |
-| parte 24 di 72 (14 guardiani, ~70 min) | `event-ledger` | ✅ | 482 s |  |  |
-| parte 24 di 72 (14 guardiani, ~70 min) | `guance-627` | ✅ | 131 s |  |  |
-| parte 24 di 72 (14 guardiani, ~70 min) | `muro-735` | ❌ NUOVO | 501 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ muro-735<br>✗ muro-735<br>· rosso: solo 2 tiri murati in scena: non giudicato |
-| parte 24 di 72 (14 guardiani, ~70 min) | `piede-700` | ✅ | 478 s |  |  |
-| parte 24 di 72 (14 guardiani, ~70 min) | `rigori-dischetto` | ❌ NUOVO | 67 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ rigori-dischetto verde fallito · ✗ il rosso non si distingue<br>✗ rigori-dischetto verde fallito<br>✗ il rosso non si distingue<br>❌ il rosso non si distingue |
-| parte 24 di 72 (14 guardiani, ~70 min) | `stato-rosa-911` | ✅ | 36 s |  |  |
-| parte 24 di 72 (14 guardiani, ~70 min) | `volano-366` | ✅ | 215 s |  |  |
-| parte 24 di 72 (14 guardiani, ~70 min) | `testi-190` | ✅ | 114 s |  |  |
-| parte 24 di 72 (14 guardiani, ~70 min) | `finestra-230` | ✅ | 49 s |  |  |
-| parte 24 di 72 (14 guardiani, ~70 min) | `figurine-208` | ✅ | 30 s |  |  |
-| parte 24 di 72 (14 guardiani, ~70 min) | `gesti-motore-068` | ✅ | 7 s |  |  |
-| parte 25 di 72 (14 guardiani, ~70 min) | `schede-260` | 🟧 noto | 1113 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ schede-260<br>✗ schede-260<br>· rosso: la scheda non compare mai fuori dal gioco, il difetto non si vede |
-| parte 25 di 72 (14 guardiani, ~70 min) | `armo-scelte` | ❌ NUOVO | 176 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ FAIL<br>✗ FAIL<br>· ROSSO: 258 ms netti, dentro il tetto: la sonda non separa i due bracci |
-| parte 25 di 72 (14 guardiani, ~70 min) | `camera-cut-mask` | ❌ NUOVO | 453 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ PASS — 3 salti oltre soglia giudicati (0 immedi… · ✗ CIECO — solo 1 salti oltre soglia giudicati (mi…<br>✗ CIECO — solo 1 salti oltre soglia giudicati (minimo 3): non e' un verde<br>❌ CIECO — solo 1 salti oltre soglia giudicati (minimo 3): non e' un verde |
-| parte 25 di 72 (14 guardiani, ~70 min) | `doppio-572` | ✅ | 368 s |  |  |
-| parte 25 di 72 (14 guardiani, ~70 min) | `forza-kind-828` | ❌ NUOVO | 193 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ braccio verde · ✓ braccio rosso · ✗ forza-kind-828 ROSSO<br>✗ braccio verde: gi0 wide: nessun dispatch (non giudicato) · gi0 saved: nessun dispatch (non giudicato) · gi61 wide: nessun dispatch (non giudicato) · gi61 saved…<br>✗ forza-kind-828 ROSSO<br>❌ forza-kind-828 ROSSO |
-| parte 25 di 72 (14 guardiani, ~70 min) | `maxischermo-458` | ✅ | 1477 s |  |  |
-| parte 25 di 72 (14 guardiani, ~70 min) | `parata-705` | ❌ NUOVO | 21 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ parata-705<br>✗ parata-705<br>· verde B: strada mediana delle mani 19.8% della statura in 2 s (attesa >= 20) |
-| parte 25 di 72 (14 guardiani, ~70 min) | `pullman-1315` | ✅ | 39 s |  |  |
-| parte 25 di 72 (14 guardiani, ~70 min) | `sequenza-483` | ✅ | 165 s |  |  |
-| parte 25 di 72 (14 guardiani, ~70 min) | `treno-tempo-358` | ✅ | 163 s |  |  |
-| parte 25 di 72 (14 guardiani, ~70 min) | `gk-dive-sync` | ✅ | 205 s |  |  |
-| parte 25 di 72 (14 guardiani, ~70 min) | `infortunio-263` | ✅ | 103 s |  |  |
-| parte 25 di 72 (14 guardiani, ~70 min) | `migrazione-194` | ✅ | 31 s |  |  |
-| parte 25 di 72 (14 guardiani, ~70 min) | `debito-190` | ✅ | 1 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `esito-rete-301` | ✅ | 1836 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `arbitro-2112` | ✅ | 115 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `calendario-647` | ✅ | 19 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `dopo-partita-539` | ✅ | 1 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `folla-499` | ✅ | 150 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `maglia-868` | ✅ | 145 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `parata-1029` | ✅ | 37 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `promesse-875` | ✅ | 38 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `scuola-1172` | ✅ | 57 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `titoli-527` | ✅ | 112 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `ripartenza-207` | ✅ | 513 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `palco-corpi-191` | ✅ | 115 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `festa-oro-251` | ✅ | 23 s |  |  |
-| parte 26 di 72 (14 guardiani, ~70 min) | `design-system` | ✅ | 1 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `ball-jump-census` | ✅ | 1132 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `abbraccio-2112` | ✅ | 118 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `avvio-707` | ✅ | 41 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `consegna-1022` | ✅ | 523 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `fallo-652` | ✅ | 61 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `impegni-863` | ✅ | 248 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `nebbia-2112` | ✅ | 66 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `portiere-410` | ✅ | 1234 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `ritiro-1182` | ✅ | 77 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `suola-1072` | ✅ | 94 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `volume-921` | ✅ | 0 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `render-3d-023` | ✅ | 43 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `rigore-79` | ✅ | 19 s |  |  |
-| parte 27 di 72 (14 guardiani, ~70 min) | `scene-190` | ✅ | 0 s |  |  |
-| parte 28 di 72 (14 guardiani, ~70 min) | `piede-598` | ❌ NUOVO | 2697 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ braccio verde · ✗ braccio rosso · ✓ braccio verde626 · ✓ braccio rosso626 · ✓ braccio verde607 · ✓ braccio rosso607 · ✓ braccio verde640 · ✗ piede-598 ROSSO · (+1)<br>✗ braccio rosso: il rosso non riproduce: intercetto mediana 1.46 u (attesa >= 1,5)<br>✗ piede-598 ROSSO<br>❌ piede-598 ROSSO |
-| parte 28 di 72 (14 guardiani, ~70 min) | `testa-146` | ✅ | 354 s |  |  |
-| parte 28 di 72 (14 guardiani, ~70 min) | `avviso-923` | ✅ | 93 s |  |  |
-| parte 28 di 72 (14 guardiani, ~70 min) | `contrasto-517` | ✅ | 128 s |  |  |
-| parte 28 di 72 (14 guardiani, ~70 min) | `ferma-455` | ✅ | 707 s |  |  |
-| parte 28 di 72 (14 guardiani, ~70 min) | `impulsi-contesto` | ✅ | 0 s |  |  |
-| parte 28 di 72 (14 guardiani, ~70 min) | `nomi-scrittori-696` | ✅ | 0 s |  |  |
-| parte 28 di 72 (14 guardiani, ~70 min) | `portiere-715` | ✅ | 265 s |  |  |
-| parte 28 di 72 (14 guardiani, ~70 min) | `ritiro-968` | ✅ | 211 s |  |  |
-| parte 28 di 72 (14 guardiani, ~70 min) | `tasti-747` | ✅ | 1 s |  |  |
-| parte 28 di 72 (14 guardiani, ~70 min) | `piede-cross-p1b2` | ✅ | 281 s |  |  |
-| parte 28 di 72 (14 guardiani, ~70 min) | `ritocchi-302` | ✅ | 67 s |  |  |
-| parte 28 di 72 (14 guardiani, ~70 min) | `stat-279` | ✅ | 69 s |  |  |
-| parte 28 di 72 (14 guardiani, ~70 min) | `treno-330` | ✅ | 1 s |  |  |
-| parte 29 di 72 (14 guardiani, ~70 min) | `presentazione-225` | ✅ | 975 s |  |  |
-| parte 29 di 72 (14 guardiani, ~70 min) | `voto-79` | ✅ | 326 s |  |  |
-| parte 29 di 72 (14 guardiani, ~70 min) | `avvio-703` | ✅ | 57 s |  |  |
-| parte 29 di 72 (14 guardiani, ~70 min) | `confronto-531` | ✅ | 80 s |  |  |
-| parte 29 di 72 (14 guardiani, ~70 min) | `fallo-631` | ✅ | 323 s |  |  |
-| parte 29 di 72 (14 guardiani, ~70 min) | `home-colori-106` | ✅ | 88 s |  |  |
-| parte 29 di 72 (14 guardiani, ~70 min) | `nazionale-giocata-768` | ✅ | 525 s |  |  |
-| parte 29 di 72 (14 guardiani, ~70 min) | `portiere-1232` | ❌ NUOVO | 614 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ verde · ✗ rosso · ✗ portiere-1232 rosso<br>✗ verde: gol della scena 6 non trovato (non giudicato)<br>✗ rosso: gol della scena 6 non trovato (non giudicato)<br>✗ portiere-1232 rosso<br>❌ portiere-1232 rosso |
-| parte 29 di 72 (14 guardiani, ~70 min) | `riquadro-parata-2112` | ✅ | 431 s |  |  |
-| parte 29 di 72 (14 guardiani, ~70 min) | `stranieri-886` | ✅ | 8 s |  |  |
-| parte 29 di 72 (14 guardiani, ~70 min) | `volti-gpu-590` | ✅ | 143 s |  |  |
-| parte 29 di 72 (14 guardiani, ~70 min) | `coppa-mani-191` | ✅ | 104 s |  |  |
-| parte 29 di 72 (14 guardiani, ~70 min) | `neutro-287` | ✅ | 38 s |  |  |
-| parte 29 di 72 (14 guardiani, ~70 min) | `home-riquadri` | ✅ | 7 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `solo-highlight-166` | ✅ | 629 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `esiti-241` | ✅ | 431 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `autografi-883` | ✅ | 51 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `clic-737` | ✅ | 61 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `europa-725` | ✅ | 54 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `gol-zero-563` | ✅ | 70 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `mondiale-706` | ✅ | 11 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `pelle-scura-433` | ✅ | 998 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `righe-cronaca-618` | ✅ | 358 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `stacco-807` | ❌ NUOVO | 77 s | da guardare: probabile difetto del gioco o controllo da leggere | p758 {"k":30006,"att":396,"r":0,"ag":217,"d":794,"fd":91,"pieno":1} / ritardo richiesta->montaggio: mediana 37 · massimo 2568 ms / corse 4 · richieste 34 · PERSE 0 · «persa» del 792 0 · scatti dopo attesa 30 · scoperti 4 · forzati 0 · PROVOCATO (22 provocazioni) · errori 0 |
-| parte 30 di 72 (15 guardiani, ~70 min) | `vincitore-2112` | ✅ | 160 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `schermate-97` | ✅ | 127 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `rimbalzo-189` | ✅ | 52 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `barra-360-72` | ✅ | 31 s |  |  |
-| parte 30 di 72 (15 guardiani, ~70 min) | `analisi-217` | ✅ | 14 s |  |  |
-| parte 31 di 72 (15 guardiani, ~70 min) | `spazio-296` | ✅ | 709 s |  |  |
-| parte 31 di 72 (15 guardiani, ~70 min) | `ingresso-285` | ✅ | 426 s |  |  |
-| parte 31 di 72 (15 guardiani, ~70 min) | `autografi-1184` | ✅ | 64 s |  |  |
-| parte 31 di 72 (15 guardiani, ~70 min) | `classifica-977` | ✅ | 19 s |  |  |
-| parte 31 di 72 (15 guardiani, ~70 min) | `europa-722` | ✅ | 32 s |  |  |
-| parte 31 di 72 (15 guardiani, ~70 min) | `gol-cross-601` | ✅ | 42 s |  |  |
-| parte 31 di 72 (15 guardiani, ~70 min) | `modo-903` | ✅ | 91 s |  |  |
-| parte 31 di 72 (15 guardiani, ~70 min) | `pelle-1046` | ❌ NUOVO | 347 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ pelle-1046<br>✗ pelle-1046<br>· rosso · il difetto non si vede: mediana dL 2.4 <= 2.7 |
-| parte 31 di 72 (15 guardiani, ~70 min) | `righe-899` | ✅ | 333 s |  |  |
-| parte 31 di 72 (15 guardiani, ~70 min) | `stacchi-811` | ❌ NUOVO | 151 s | da guardare: probabile difetto del gioco o controllo da leggere | corsa 3 · ri-tagli 758 3 (attese 2358ms, 786ms, 670ms) · rete 811 3 · scatti 792 scoperti 0/3 · coppie 0 · accorciate 0 / corsa 4 · ri-tagli 758 3 (attese 2381ms A VISTA, 768ms, 663ms) · rete 811 3 · scatti 792 scoperti 0/3 · coppie 0 · accorciate 0 / BRACCIO A · corse 4 · ri-tagli 758 12 · SCOPERTI |
-| parte 31 di 72 (15 guardiani, ~70 min) | `via-poc-338` | ✅ | 0 s |  |  |
-| parte 31 di 72 (15 guardiani, ~70 min) | `pulsanti-263` | ✅ | 123 s |  |  |
-| parte 31 di 72 (15 guardiani, ~70 min) | `squalifica-222` | ✅ | 52 s |  |  |
-| parte 31 di 72 (15 guardiani, ~70 min) | `cerimonie` | ✅ | 36 s |  |  |
-| parte 31 di 72 (15 guardiani, ~70 min) | `trainer-288` | ✅ | 11 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `validate-situations` | ✅ | 766 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `doppio-gesto-148` | ❌ NUOVO | 380 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ doppio-gesto-148<br>✗ doppio-gesto-148<br>· rosso174 generico: il difetto non si vede {"gi":18,"k":0,"label":"🌀 Dribbling netto e assist","seg":["feint","pass",… |
-| parte 32 di 72 (15 guardiani, ~70 min) | `autografi-1023` | ✅ | 27 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `classifica-919` | ✅ | 26 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `europa-717` | ✅ | 18 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `gol-cronaca-608` | ✅ | 696 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `misura-433` | ✅ | 440 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `pelle-1043` | ✅ | 130 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `riepilogo-1243` | ✅ | 18 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `spot-1171` | ✅ | 39 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `verifica-mister-421` | ✅ | 8 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `partita2d-297` | ✅ | 202 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `patrimonio-303` | ✅ | 59 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `presentazione-200` | ✅ | 44 s |  |  |
-| parte 32 di 72 (15 guardiani, ~70 min) | `rigori-190` | ✅ | 13 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `colori-286` | ✅ | 415 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `schede-246` | ✅ | 301 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `audio-avvio-427` | ✅ | 121 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `classifica-480` | ✅ | 153 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `europa-530` | ✅ | 43 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `giudizi-372` | ✅ | 67 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `misura-412` | ✅ | 30 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `pausa-1242` | ❌ NUOVO | 24 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ROSSO<br>✗ ROSSO: la settimana avanza sotto la scena · finita la scena la corsa non riprende<br>❌ ROSSO: la settimana avanza sotto la scena · finita la scena la corsa non riprende |
-| parte 33 di 72 (15 guardiani, ~70 min) | `riduci-909` | ✅ | 66 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `sponsor-1090` | ✅ | 17 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `ufficio-862` | ✅ | 93 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `avviso3d-209` | ✅ | 185 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `occasioni-dinamiche` | ✅ | 335 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `disappunto` | ✅ | 35 s |  |  |
-| parte 33 di 72 (15 guardiani, ~70 min) | `etichette-108` | ✅ | 2 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `intervista-231` | ✅ | 621 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `ellisse-334` | 🟨 noto runner | 366 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ellisse-334 ROSSO — braccio VERDE<br>✗ ellisse-334 ROSSO — braccio VERDE: gi31: 10 corpi fermi oltre il 10% (corpo 5 14%, corpo 6 13%, corpo 7 19%, corpo 8 13%, corpo 9 13%, corpo 12 12%, corpo 15 1…<br>❌ ellisse-334 ROSSO — braccio VERDE: gi31: 10 corpi fermi oltre il 10% (corpo 5 14%, corpo 6 13%, corpo 7 19%, corpo 8 … |
-| parte 34 di 72 (15 guardiani, ~70 min) | `audio-172` | ✅ | 542 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `chiusura-665` | ✅ | 208 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `etichette-95` | ✅ | 0 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `giro-731` | ✅ | 0 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `misura-233` | ✅ | 416 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `patto-880` | ✅ | 71 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `ricevente-424` | ✅ | 737 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `spogliatoio-879` | ✅ | 122 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `ufficio-1311` | ✅ | 40 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `difficolta-156` | ✅ | 993 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `rosa-228` | ✅ | 70 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `filtrante-intercetto` | ✅ | 37 s |  |  |
-| parte 34 di 72 (15 guardiani, ~70 min) | `gesti-copertura-96` | ✅ | 7 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `camera-241` | ✅ | 615 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `rigore-191` | 🟧 noto | 212 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✓ verde-prod · ✓ verde-banco · ✗ rosso __CPM_NO_G191A · ✗ rigore-191 rosso<br>✗ rosso __CPM_NO_G191A: rosso NON visto<br>✗ rigore-191 rosso<br>❌ rigore-191 rosso |
-| parte 35 di 72 (15 guardiani, ~70 min) | `audio-161b` | ✅ | 31 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `chioma-bordocampo-1029` | ✅ | 9 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `esultanze-637` | ✅ | 68 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `giro-671` | ✅ | 0 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `misura-1250` | ✅ | 16 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `patto-872` | ✅ | 398 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `retire-announce` | ✅ | 106 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `spogliatoio-871` | ✅ | 112 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `ufficio-1258` | ✅ | 16 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `pullman-204` | ✅ | 143 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `attesa-241` | ✅ | 64 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `popup-224b` | ✅ | 37 s |  |  |
-| parte 35 di 72 (15 guardiani, ~70 min) | `interviste-211` | ❌ NUOVO | 2 s | da guardare: probabile difetto del gioco o controllo da leggere | ✓ 5) il pannello del dopo-partita porta esito222 e il rilancio lo riceve (src/18) / ✓ nessun errore di pagina (0) / interviste-211: ROSSO (42 ok · 4 ko) |
-| parte 37 di 72 (15 guardiani, ~70 min) | `portiere-252` | ✅ | 768 s |  |  |
-| parte 37 di 72 (15 guardiani, ~70 min) | `portatore-286` | ✅ | 375 s |  |  |
-| parte 37 di 72 (15 guardiani, ~70 min) | `attese-543` | ❌ NUOVO | 0 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ presentazione-522.mjs · ✓ presentazione-522.mjs · ✓ sequenza-483.mjs · ✓ sequenza-483.mjs · ✓ ritiro-489.mjs · ✓ ritiro-489.mjs · ✗ censimento tests/visual · ✗ attese-543 · braccio verde · (+52)<br>✗ censimento tests/visual: 10 attese fisse prima di una lettura in 9 file (tetto 0, fuori dai 38 controlli riparati)<br>✗ attese-543 · braccio verde: 1 difetti — censimento tests/visual: 10 attese fisse prima di una lettura in 9 file (tetto 0, fuori dai 38 controlli riparati)<br>❌ attese-543 · braccio verde: 1 difetti — censimento tests/visual: 10 attese fisse prima di una lettura in 9 file (tett… |
-| parte 37 di 72 (15 guardiani, ~70 min) | `cessione-870` | ✅ | 53 s |  |  |
-| parte 37 di 72 (15 guardiani, ~70 min) | `esultanza-651` | ❌ NUOVO | 81 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ESULTANZA-651<br>✗ ESULTANZA-651: FALLITO<br>BRACCI verde+rosso · MOTIVO VERDE eroe stretto: mediana 2a meta' 0.2602, 0.2372 (>= 0,24) |
-| parte 37 di 72 (15 guardiani, ~70 min) | `gesto-1224` | ✅ | 211 s |  |  |
-| parte 37 di 72 (15 guardiani, ~70 min) | `mister-77` | ❌ NUOVO | 347 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ mister-77 ROSSO<br>✗ mister-77 ROSSO<br>❌ mister-77 ROSSO |
-| parte 37 di 72 (15 guardiani, ~70 min) | `passi-1029` | ❌ NUOVO | 162 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ passi-1029 ROSSO<br>✗ passi-1029 ROSSO<br>❌ passi-1029 ROSSO |
-| parte 37 di 72 (15 guardiani, ~70 min) | `respiro-534` | ✅ | 129 s |  |  |
-| parte 37 di 72 (15 guardiani, ~70 min) | `spogliatoio-1026` | ✅ | 256 s |  |  |
-| parte 37 di 72 (15 guardiani, ~70 min) | `tuta-876` | ✅ | 121 s |  |  |
-| parte 37 di 72 (15 guardiani, ~70 min) | `anteprima-230` | ✅ | 118 s |  |  |
-| parte 37 di 72 (15 guardiani, ~70 min) | `passo-velocita` | 🟨 noto runner | 65 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ FAIL passo-velocita<br>✗ FAIL passo-velocita<br>il passo non segue la velocita': scarto x1.19 |
-| parte 37 di 72 (15 guardiani, ~70 min) | `offerta-249` | ✅ | 26 s |  |  |
-| parte 37 di 72 (15 guardiani, ~70 min) | `tetto-202` | ✅ | 5 s |  |  |
-| parte 36 di 72 (15 guardiani, ~70 min) | `salienti-246` | ❌ NUOVO | 242 s | da guardare: probabile difetto del gioco o controllo da leggere | ✓ panchina (prompt): il tasto c'e' nella pre-partita (giro 253) e solo li' — bottoni ["Torna alla home","Gioca la partita","Gioca solo i momenti salienti","Analisi dell'avversario","Salta formazioni e ingresso"] · fuori [] / VERDE: NON PASSA / ROSSO: CADE (come deve) su ogni percorso |
-| parte 36 di 72 (15 guardiani, ~70 min) | `portiere-223` | ✅ | 500 s |  |  |
-| parte 36 di 72 (15 guardiani, ~70 min) | `audio-149` | ✅ | 93 s |  |  |
-| parte 36 di 72 (15 guardiani, ~70 min) | `cessione-878` | ✅ | 203 s |  |  |
-| parte 36 di 72 (15 guardiani, ~70 min) | `esultanza-656` | ❌ NUOVO | 261 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ESULTANZA-656<br>✗ ESULTANZA-656: FALLITO<br>BRACCI verde+rosso · MOTIVO VERDE nessuno davanti all'eroe: fotogrammi con un punto coperto 0.063, 0.073, 0.073 (<= 0,1… |
-| parte 36 di 72 (15 guardiani, ~70 min) | `giocatore-mese-1015` | ✅ | 0 s |  |  |
-| parte 36 di 72 (15 guardiani, ~70 min) | `mister-tuta` | ✅ | 205 s |  |  |
-| parte 36 di 72 (15 guardiani, ~70 min) | `passi-764` | ✅ | 60 s |  |  |
-| parte 36 di 72 (15 guardiani, ~70 min) | `resto-910` | ✅ | 19 s |  |  |
-| parte 36 di 72 (15 guardiani, ~70 min) | `spogliatoio-1177` | ❌ NUOVO | 54 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ D fotogrammi<br>✗ D fotogrammi: verde 5.7 < 0,85 x rosso 8.7<br>spogliatoio-1177: ROSSO |
-| parte 36 di 72 (15 guardiani, ~70 min) | `twa-120` | ✅ | 14 s |  |  |
-| parte 36 di 72 (15 guardiani, ~70 min) | `momenti-v2` | ✅ | 167 s |  |  |
-| parte 36 di 72 (15 guardiani, ~70 min) | `procuratore-253` | ✅ | 85 s |  |  |
-| parte 36 di 72 (15 guardiani, ~70 min) | `gioca-188` | ❌ NUOVO | 21 s | da guardare: probabile difetto del gioco o controllo da leggere | · fermate prima della partita chiave: — / · riquadro: titolo «Partita chiave · 🏳️ Nazionale» · tasti Gioca [] · Simula true · frase «Hai scelto Simula» false / gioca-188 [verde]: 4 ok, 1 ko |
-| parte 36 di 72 (15 guardiani, ~70 min) | `storia-362` | ✅ | 8 s |  |  |
-| parte 38 di 72 (15 guardiani, ~70 min) | `pagella-75` | 🟧 noto | 810 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ pagella-75<br>✗ pagella-75: verde: nessuna partita con un gol dell'eroe in gioco fluido (il caso non e' esercitato) · rosso: nessuna divergenza (il guardiano guarda a vuoto)<br>❌ pagella-75: verde: nessuna partita con un gol dell'eroe in gioco fluido (il caso non e' esercitato) · rosso: nessuna … |
-| parte 38 di 72 (15 guardiani, ~70 min) | `battito-264` | ✅ | 361 s |  |  |
-| parte 38 di 72 (15 guardiani, ~70 min) | `aspetto-412` | ✅ | 170 s |  |  |
-| parte 38 di 72 (15 guardiani, ~70 min) | `capelli-1029` | ✅ | 25 s |  |  |
-| parte 38 di 72 (15 guardiani, ~70 min) | `elastico-584` | ✅ | 175 s |  |  |
-| parte 38 di 72 (15 guardiani, ~70 min) | `gala-1029` | ✅ | 36 s |  |  |
-| parte 38 di 72 (15 guardiani, ~70 min) | `mento-1107` | ✅ | 4 s |  |  |
-| parte 38 di 72 (15 guardiani, ~70 min) | `parata-843` | ✅ | 57 s |  |  |
-| parte 38 di 72 (15 guardiani, ~70 min) | `punizione-746` | ❌ NUOVO | 387 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ braccio verde · ✓ braccio rosso · ✗ punizione-746 ROSSO<br>✗ braccio verde: gi13 a-giro: (3) spinto a 0.93 m dal bersaglio dell'arco (tetto 0,35) · gi13 a-giro: (4) esce a 1.64 m dal palo (tetto 1,5) · gi78 curva-rientro…<br>✗ punizione-746 ROSSO<br>❌ punizione-746 ROSSO |
-| parte 38 di 72 (15 guardiani, ~70 min) | `sessioni-745` | ✅ | 396 s |  |  |
-| parte 38 di 72 (15 guardiani, ~70 min) | `tuffo-719` | ❌ NUOVO | 1478 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ tuffo-719<br>✗ tuffo-719<br>· rosso: solo 2 tuffi con la clip (pavimento 3): non giudicato |
-| parte 38 di 72 (15 guardiani, ~70 min) | `minuti-202` | ✅ | 182 s |  |  |
-| parte 38 di 72 (15 guardiani, ~70 min) | `occasioni-squadra` | ✅ | 61 s |  |  |
-| parte 38 di 72 (15 guardiani, ~70 min) | `attesa-difesa` | ✅ | 40 s |  |  |
-| parte 38 di 72 (15 guardiani, ~70 min) | `numeri-home` | ✅ | 14 s |  |  |
-| parte 39 di 72 (15 guardiani, ~70 min) | `schede-234` | ✅ | 445 s |  |  |
-| parte 39 di 72 (15 guardiani, ~70 min) | `scelte-197` | ❌ NUOVO | 610 s | non giudicato: scena lenta o copertura mancante sul runner | braccio verde · difetti 1 / - 412x915: NON GIUDICATO (nessun passo di movimento misurato) / ESITO: ROSSO (verde) |
-| parte 39 di 72 (15 guardiani, ~70 min) | `assets-731` | ❌ NUOVO | 1 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ 1 file di assets/ senza riga di mappa (es. asse… · ✓ assets/footballer.glb · ✓ assets/anim-kick.glb · ✓ assets/portraits/ai/indice.json · ✓ assets/audio/x.ogg · ✓ tools/*.txt e sonde nominate solo da commenti · ✓ fixture testi-esultanza-420-49769faf.txt · ✗ assets-731 ROSSO (1) · (+2)<br>✗ 1 file di assets/ senza riga di mappa (es. assets/bimbo-renderhub/LICENZA-renderhub.txt)<br>✗ assets-731 ROSSO (1)<br>❌ assets-731 ROSSO (1) |
-| parte 39 di 72 (15 guardiani, ~70 min) | `capelli-1035` | ✅ | 59 s |  |  |
-| parte 39 di 72 (15 guardiani, ~70 min) | `eroe-gambe-1029` | ❌ NUOVO | 678 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | casi per fase/scena {"hl_result · [object Object]":1} / eroe-gambe-1029 ROSSO: gambe a vuoto con conduzione/disappunto 0.5 s su 129 s di scelta+esito, errori di pagina 0 / ROSSO non riprodotto: il guardiano non vede il difetto |
-| parte 39 di 72 (15 guardiani, ~70 min) | `gala-1175` | ✅ | 52 s |  |  |
-| parte 39 di 72 (15 guardiani, ~70 min) | `mentore-1036` | ✅ | 6 s |  |  |
-| parte 39 di 72 (15 guardiani, ~70 min) | `parata-948` | ✅ | 987 s |  |  |
-| parte 39 di 72 (15 guardiani, ~70 min) | `punizione-926` | ❌ NUOVO | 462 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ goal da [79,56] · ✗ saved da [78,44] · ✓ post da [80,60] · ✗ wide da [76,50] · ✗ blocked da [79,52] · ✗ saved (punto dentro l'area) da [86,63] · ✓ p926-3 · ✗ punizione-926 rosso · (+11)<br>✗ saved da [78,44]: punto [28,-4.08] · barriera 8.8/8.7/8.7/8.8 u (4 GLB) · battitore al calcio 0.54 u · pallone sopra la barriera 1.80 · arrivo [47.12,0.48,1.84…<br>✗ wide da [76,50]: punto [26,0] · barriera 8.7/8.7/8.7/8.7 u (4 GLB) · battitore al calcio 0.54 u · pallone sopra la barriera — · arrivo [49.17,1.1,-6.8] · fine …<br>✗ blocked da [79,52]: punto [29,1.36] · barriera 8.8/8.7/8.7/8.8 u (4 GLB) · battitore al calcio 0.54 u · pallone sopra la barriera — · arrivo [33.7,0.22,3.1] · …<br>… |
-| parte 39 di 72 (15 guardiani, ~70 min) | `settimana-1265` | ✅ | 27 s |  |  |
-| parte 39 di 72 (15 guardiani, ~70 min) | `tuffo-740` | ❌ NUOVO | 997 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ tuffo-740<br>✗ tuffo-740<br>· rosso: solo 2 tiri in scena: non giudicato |
-| parte 39 di 72 (15 guardiani, ~70 min) | `aereo-252` | ✅ | 193 s |  |  |
-| parte 39 di 72 (15 guardiani, ~70 min) | `ruleta` | 🟧 noto | 79 s | da guardare: probabile difetto del gioco o controllo da leggere | ok   #92/0: pallone al piede durante la ruleta (distanza massima 0.55 u) / NO   #92/1 «Finta e scatto»: la finta prima del tiro (sombrero → — → kick) / RULETA: FALLITO (1) |
-| parte 39 di 72 (15 guardiani, ~70 min) | `calendario-nazionale` | ✅ | 28 s |  |  |
-| parte 39 di 72 (15 guardiani, ~70 min) | `brusio-238` | ✅ | 5 s |  |  |
-| parte 40 di 72 (15 guardiani, ~70 min) | `patto-238` | ❌ NUOVO | 618 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ con «piazzati» l'eroe e' il battitore designato… · ✓ angoli invariati entro il 15% (PO-065 · ✓ con «rigorista» ogni rigore è suo (occasione di… · ✓ numero di piazzati invariato entro il 15% (PO-0… · ✓ rosso __CPM_NO_G238 · ✓ partita vera · ✗ rosso __CPM_NO_G238 partita vera · ✗ patto-238 rosso · (+7)<br>✗ rosso __CPM_NO_G238 partita vera: eroe battitore 12/12 punizioni provocate (le batte il compagno piu' vicino, che non e' l'eroe; naturali 4/4) — rosso NON vist…<br>✗ patto-238 rosso<br>❌ patto-238 rosso |
-| parte 40 di 72 (15 guardiani, ~70 min) | `festa-3d` | ✅ | 396 s |  |  |
-| parte 40 di 72 (15 guardiani, ~70 min) | `attesa-1200c` | ✅ | 213 s |  |  |
-| parte 40 di 72 (15 guardiani, ~70 min) | `censimento-opacita-826` | ✅ | 19 s |  |  |
-| parte 40 di 72 (15 guardiani, ~70 min) | `esultanza-420` | ✅ | 1030 s |  |  |
-| parte 40 di 72 (15 guardiani, ~70 min) | `gesti-sguardi-992` | ❌ NUOVO | 219 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ UFFICIO GESTO verde · ✓ UFFICIO BUSTO verde · ✓ UFFICIO POSA verde · ✓ UFFICIO SGUARDO verde · ✓ UFFICIO rosso · ✗ SPOGLIATOIO SGUARDO verde · ✗ FESTA SGUARDO verde · ✗ FESTA rosso · (+7)<br>✗ SPOGLIATOIO SGUARDO verde: 5 campioni a peso pieno, scarto max 0.8° (<= 6) · medio 0.3° · seduti guardati [3,5] (>= 3)<br>✗ FESTA SGUARDO verde: la testa si gira verso il marcatore · scarto medio 0.2° contro 66.1° della clip (almeno 35° in meno; il tetto del collo e' 46°)<br>✗ FESTA rosso: scarto medio 66.1° con la testa della clip (> 75) → il guardiano lo vede<br>ESITO gesti-sguardi-992: FAIL |
-| parte 40 di 72 (15 guardiani, ~70 min) | `mister-622` | ✅ | 78 s |  |  |
-| parte 40 di 72 (15 guardiani, ~70 min) | `passaggio-795` | ❌ NUOVO | 258 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ il bersaglio del passaggio cambia fra due corse…<br>✗ il bersaglio del passaggio cambia fra due corse sullo stesso seme<br>❌ il bersaglio del passaggio cambia fra due corse sullo stesso seme |
-| parte 40 di 72 (15 guardiani, ~70 min) | `replay-739` | ✅ | 0 s |  |  |
-| parte 40 di 72 (15 guardiani, ~70 min) | `spinte-773` | ✅ | 11 s |  |  |
-| parte 40 di 72 (15 guardiani, ~70 min) | `tuta-1106` | ✅ | 42 s |  |  |
-| parte 40 di 72 (15 guardiani, ~70 min) | `diagonali-210` | 🟨 noto runner | 128 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ diagonali-210 ROSSO<br>✗ diagonali-210 ROSSO<br>❌ diagonali-210 ROSSO |
-| parte 40 di 72 (15 guardiani, ~70 min) | `via-ch38-171` | ✅ | 86 s |  |  |
-| parte 40 di 72 (15 guardiani, ~70 min) | `meta-conto-265` | ✅ | 31 s |  |  |
-| parte 40 di 72 (15 guardiani, ~70 min) | `pre-188` | ✅ | 10 s |  |  |
-| parte 42 di 72 (15 guardiani, ~70 min) | `tempo-138` | ✅ | 582 s |  |  |
-| parte 42 di 72 (15 guardiani, ~70 min) | `fila-227` | ✅ | 348 s |  |  |
-| parte 42 di 72 (15 guardiani, ~70 min) | `attesa-1200` | ❌ NUOVO | 221 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ tpose-196<br>✗ tpose-196<br>· campionato-notte: non giudicato (fotogrammi ingresso 180, highlight 10, minimo 20) |
-| parte 42 di 72 (15 guardiani, ~70 min) | `caricamento-1201` | ✅ | 464 s |  |  |
-| parte 42 di 72 (15 guardiani, ~70 min) | `estate-723` | ✅ | 139 s |  |  |
-| parte 42 di 72 (15 guardiani, ~70 min) | `gavettone-895` | ❌ NUOVO | 493 s | da guardare: probabile difetto del gioco o controllo da leggere | [rosso · compagno] {"PETTO":false,"VISO":false,"MURO":false,"GETTO":false,"ERRORI":true} / {"petto":-1.061,"viso":0.024,"visoT":2.67,"muro":0.084,"getto":{"n":10,"min":0.796,"somma":9.697079140114452,"sel":11.39367621893879,"g5":false,"media":0.97,"allung":1.14,"volo":17},"px":{"min":13.6,"max":13.6 |
-| parte 42 di 72 (15 guardiani, ~70 min) | `mister-1248` | ✅ | 40 s |  |  |
-| parte 42 di 72 (15 guardiani, ~70 min) | `partita-1006` | ✅ | 39 s |  |  |
-| parte 42 di 72 (15 guardiani, ~70 min) | `rabona-587` | ✅ | 187 s |  |  |
-| parte 42 di 72 (15 guardiani, ~70 min) | `sombrero-586` | ✅ | 172 s |  |  |
-| parte 42 di 72 (15 guardiani, ~70 min) | `tunnel-1226` | ✅ | 228 s |  |  |
-| parte 42 di 72 (15 guardiani, ~70 min) | `salienti-229` | ✅ | 155 s |  |  |
-| parte 42 di 72 (15 guardiani, ~70 min) | `svincolato-198` | ✅ | 82 s |  |  |
-| parte 42 di 72 (15 guardiani, ~70 min) | `presentazione-214` | ✅ | 25 s |  |  |
-| parte 42 di 72 (15 guardiani, ~70 min) | `popup-224` | ✅ | 20 s |  |  |
-| parte 41 di 72 (14 guardiani, ~69 min) | `giornale-244` | 🟧 noto | 1077 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ giornale-244<br>✗ giornale-244<br>· rosso campionato: il difetto non si vede (null) |
-| parte 41 di 72 (14 guardiani, ~69 min) | `rigorista-249` | ❌ NUOVO | 230 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ A verde (motore, 20 partite) · ✓ A rosso __CPM_NO_G249 · ✗ B verde senza premio · ✓ B verde con premio · ✓ B rosso __CPM_NO_G249 senza premio · ✗ rigorista-249 rosso<br>✗ B verde senza premio: rigori della squadra 1 · scene del compagno 9' SPENCER goal -> «null» nome in pagina si fasi playing · battitore 3D — · rigori dell'eroe:…<br>✗ rigorista-249 rosso<br>❌ rigorista-249 rosso |
-| parte 41 di 72 (14 guardiani, ~69 min) | `audio-161` | ✅ | 444 s |  |  |
-| parte 41 di 72 (14 guardiani, ~69 min) | `chiamanti-709` | ✅ | 35 s |  |  |
-| parte 41 di 72 (14 guardiani, ~69 min) | `esultanze-577` | ✅ | 188 s |  |  |
-| parte 41 di 72 (14 guardiani, ~69 min) | `gira-1003` | ❌ NUOVO | 104 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ gavettone CORPO verde · ✓ gavettone CAMERA verde · ✓ gavettone TESTA verde · ✓ gavettone FERMO verde · ✓ gavettone rosso · ✓ gavettone errori di pagina 0/0 [] · ✓ cerchio CORPO verde · ✗ cerchio TESTA verde · (+4)<br>✗ cerchio TESTA verde: scarto medio undefined° fra sguardo e marcatore (<= 25)<br>ESITO gira-1003: FAIL |
-| parte 41 di 72 (14 guardiani, ~69 min) | `misura-1075` | ✅ | 35 s |  |  |
-| parte 41 di 72 (14 guardiani, ~69 min) | `passo-1071` | ✅ | 0 s |  |  |
-| parte 41 di 72 (14 guardiani, ~69 min) | `rete-2112` | ✅ | 41 s |  |  |
-| parte 41 di 72 (14 guardiani, ~69 min) | `spogliatoio-854` | ❌ NUOVO | 235 s | da guardare: probabile difetto del gioco o controllo da leggere | ✗ SCURI   teste definitive 7/7 · Kouame 18.3 reso 146,114,66 rif 132,77,47 / Moreno 14.4 reso 161,110,58 rif 143,80,47 / Costa 9.9 reso 132,90,54 rif 128,74,52 / ✓ ERRORI / spogliatoio-854: FAIL |
-| parte 41 di 72 (14 guardiani, ~69 min) | `ufficio-1169` | ✅ | 45 s |  |  |
-| parte 41 di 72 (14 guardiani, ~69 min) | `apertura-261` | ❌ NUOVO | 142 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ FAIL apertura-261<br>✗ FAIL apertura-261<br>1 salti del pallone in conclusione non spiegati dalla velocita' |
-| parte 41 di 72 (14 guardiani, ~69 min) | `avvicinamento-61` | ✅ | 87 s |  |  |
-| parte 41 di 72 (14 guardiani, ~69 min) | `strisce-corpo` | ✅ | 19 s |  |  |
-| parte 43 di 72 (15 guardiani, ~70 min) | `dribbling-226` | ❌ NUOVO | 1657 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ dribbling-226 ROSSO · 1657 s<br>✗ dribbling-226 ROSSO · 1657 s<br>❌ dribbling-226 ROSSO · 1657 s |
-| parte 43 di 72 (15 guardiani, ~70 min) | `pelle-240` | 🟧 noto | 771 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ pelle-240<br>✗ pelle-240<br>· rosso630 · metro: non giudicato — nessun viso cotto che il riquadro segni oltre 12 (Samuelito Vairo 4.3/5.6 · Donald … |
-| parte 43 di 72 (15 guardiani, ~70 min) | `attaccatura-414` | ❌ NUOVO | 792 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ attaccatura-414 ROSSO<br>✗ attaccatura-414 ROSSO<br>❌ attaccatura-414 ROSSO |
-| parte 43 di 72 (15 guardiani, ~70 min) | `capelli-parata-1029` | ✅ | 78 s |  |  |
-| parte 43 di 72 (15 guardiani, ~70 min) | `esordio-912` | ✅ | 29 s |  |  |
-| parte 43 di 72 (15 guardiani, ~70 min) | `gavettone-887` | ❌ NUOVO | 98 s | da guardare: probabile difetto del gioco o controllo da leggere | [rosso · compagno] {"PRESA":false,"ALZA":false,"ROVESCIA":false,"TESTA":false,"SCHIENA":false,"REAZIONE":false,"POSA":false,"TERRA":true,"ERRORI":true} / {"q":null,"sopra":0.03,"gocce":[170,170],"piedi":{"max":0.03,"n":0},"fot":75,"errs":[]} / FAIL (verde ROSSO · rosso ROSSO) |
-| parte 43 di 72 (15 guardiani, ~70 min) | `mercato-635` | ✅ | 145 s |  |  |
-| parte 43 di 72 (15 guardiani, ~70 min) | `parate-1351` | ✅ | 12 s |  |  |
-| parte 43 di 72 (15 guardiani, ~70 min) | `punizioni-pun` | ✅ | 43 s |  |  |
-| parte 43 di 72 (15 guardiani, ~70 min) | `sguardo-891` | ❌ NUOVO | 44 s | da guardare: probabile difetto del gioco o controllo da leggere | ERRORI: true / } / FAIL (verde ROSSO · rosso ROSSO) |
-| parte 43 di 72 (15 guardiani, ~70 min) | `tunnel-1055` | ✅ | 128 s |  |  |
-| parte 43 di 72 (15 guardiani, ~70 min) | `notte-206` | ✅ | 186 s |  |  |
-| parte 43 di 72 (15 guardiani, ~70 min) | `home-335` | ✅ | 73 s |  |  |
-| parte 43 di 72 (15 guardiani, ~70 min) | `mister-215` | ❌ NUOVO | 31 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ mister-215<br>✗ mister-215<br>· verde: storico senza figurine per riga {"figurine":5,"icone":0,"righe":6} |
-| parte 43 di 72 (15 guardiani, ~70 min) | `simulata-272` | ✅ | 13 s |  |  |
-| parte 44 di 72 (14 guardiani, ~69 min) | `contatto-103` | ✅ | 590 s |  |  |
-| parte 44 di 72 (14 guardiani, ~69 min) | `fila-206` | ✅ | 286 s |  |  |
-| parte 44 di 72 (14 guardiani, ~69 min) | `assist-574` | ✅ | 518 s |  |  |
-| parte 44 di 72 (14 guardiani, ~69 min) | `capelli-526` | ❌ NUOVO | 658 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ capelli-526 ROSSO<br>✗ capelli-526 ROSSO<br>❌ capelli-526 ROSSO |
-| parte 44 di 72 (14 guardiani, ~69 min) | `esonero-1014` | ✅ | 0 s |  |  |
-| parte 44 di 72 (14 guardiani, ~69 min) | `gala-presentatori-516` | ✅ | 11 s |  |  |
-| parte 44 di 72 (14 guardiani, ~69 min) | `mercato-621` | ✅ | 62 s |  |  |
-| parte 44 di 72 (14 guardiani, ~69 min) | `parata-969` | ✅ | 40 s |  |  |
-| parte 44 di 72 (14 guardiani, ~69 min) | `punizione-932` | ✅ | 411 s |  |  |
-| parte 44 di 72 (14 guardiani, ~69 min) | `sguardo-564` | ❌ NUOVO | 66 s | da guardare: probabile difetto del gioco o controllo da leggere | misura-564 braccio VERDE: 1 rossi / ✗ B casa-mister: sguardo 4.3..10.1° fuori da [-6, 10] / ESITO: ROSSO (il verde deve passare) |
-| parte 44 di 72 (14 guardiani, ~69 min) | `tunnel-1048` | ✅ | 278 s |  |  |
-| parte 44 di 72 (14 guardiani, ~69 min) | `rifiniture-200` | ✅ | 142 s |  |  |
-| parte 44 di 72 (14 guardiani, ~69 min) | `busta-199` | 🟧 noto | 50 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ busta-199<br>✗ busta-199<br>· verde (tutti i premi): il premio perso non ha la sua busta {"altro":true,"sei2":true,"prossimo":false,"premioTuo":fal… |
-| parte 44 di 72 (14 guardiani, ~69 min) | `formazioni-262` | ✅ | 45 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `marcatore-325` | ✅ | 2007 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `esito-282` | ✅ | 381 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `arrivo-889` | ✅ | 52 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `cammini-950` | ✅ | 31 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `double-tap` | ✅ | 119 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `fuori-1165` | ✅ | 272 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `memoria-780` | ✅ | 9 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `parata-833` | ✅ | 31 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `pulsantini-658` | ✅ | 26 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `serata-492` | ✅ | 16 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `trofeo-376` | ✅ | 302 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `cross-218` | ✅ | 176 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `stadi-071` | ✅ | 116 s |  |  |
-| parte 45 di 72 (14 guardiani, ~69 min) | `podio-260` | ✅ | 25 s |  |  |
-| parte 46 di 72 (15 guardiani, ~70 min) | `esiti-96` | 🟨 noto runner | 965 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ esiti-96 FAIL<br>✗ esiti-96 FAIL<br>❌ esiti-96 FAIL |
-| parte 46 di 72 (15 guardiani, ~70 min) | `bambini-294` | ✅ | 320 s |  |  |
-| parte 46 di 72 (15 guardiani, ~70 min) | `arrivo-750` | ✅ | 383 s |  |  |
-| parte 46 di 72 (15 guardiani, ~70 min) | `camera-nero-792` | ❌ NUOVO | 761 s | da guardare: probabile difetto del gioco o controllo da leggere | scatti dopo attesa 16 · SCOPERTI 0 · scene 22 · partite 1 · errori 0 / gi5 sk 20005 · hl_result · esito · salto    12 u · nero 0 · animazione 0/340 ms · attesa 177 ms · richieste 1 · fotogramma 72 ms · SCOPERTO / scatti dopo attesa 1 · SCOPERTI 1 · scene 17 · partite 1 · BRACCIO ROSSO (120 ms di par |
-| parte 46 di 72 (15 guardiani, ~70 min) | `doppio-762` | ✅ | 43 s |  |  |
-| parte 46 di 72 (15 guardiani, ~70 min) | `fumo-1029` | ✅ | 15 s |  |  |
-| parte 46 di 72 (15 guardiani, ~70 min) | `memoria-1076` | ✅ | 57 s |  |  |
-| parte 46 di 72 (15 guardiani, ~70 min) | `parata-710` | ✅ | 812 s |  |  |
-| parte 46 di 72 (15 guardiani, ~70 min) | `pulsante-477` | ✅ | 161 s |  |  |
-| parte 46 di 72 (15 guardiani, ~70 min) | `serata-314` | ✅ | 21 s |  |  |
-| parte 46 di 72 (15 guardiani, ~70 min) | `trofei-721` | ✅ | 17 s |  |  |
-| parte 46 di 72 (15 guardiani, ~70 min) | `gk-miss-229` | ✅ | 186 s |  |  |
-| parte 46 di 72 (15 guardiani, ~70 min) | `conduci-242` | ✅ | 92 s |  |  |
-| parte 46 di 72 (15 guardiani, ~70 min) | `acquisti-281` | ✅ | 26 s |  |  |
-| parte 46 di 72 (15 guardiani, ~70 min) | `manovre-150` | ✅ | 4 s |  |  |
-| parte 47 di 72 (14 guardiani, ~70 min) | `gigante-212` | ❌ NUOVO | 1001 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ FAIL — 81 corpi fuori misura · non giudicate<br>✗ FAIL — 81 corpi fuori misura · non giudicate: nessuna<br>❌ FAIL — 81 corpi fuori misura · non giudicate: nessuna |
-| parte 47 di 72 (14 guardiani, ~70 min) | `serata-261` | ✅ | 458 s |  |  |
-| parte 47 di 72 (14 guardiani, ~70 min) | `arbitro-piazzati-2112` | ✅ | 123 s |  |  |
-| parte 47 di 72 (14 guardiani, ~70 min) | `calze-2112` | ✅ | 41 s |  |  |
-| parte 47 di 72 (14 guardiani, ~70 min) | `dopo-trasferimento-409` | ✅ | 67 s |  |  |
-| parte 47 di 72 (14 guardiani, ~70 min) | `forza-kind-817` | ✅ | 98 s |  |  |
-| parte 47 di 72 (14 guardiani, ~70 min) | `matrimonio-708` | ✅ | 13 s |  |  |
-| parte 47 di 72 (14 guardiani, ~70 min) | `parata-1270` | ✅ | 37 s |  |  |
-| parte 47 di 72 (14 guardiani, ~70 min) | `pullman-1029` | ✅ | 35 s |  |  |
-| parte 47 di 72 (14 guardiani, ~70 min) | `seguaci-859` | ✅ | 33 s |  |  |
-| parte 47 di 72 (14 guardiani, ~70 min) | `torri-504` | ✅ | 79 s |  |  |
-| parte 47 di 72 (14 guardiani, ~70 min) | `forma-239` | ✅ | 177 s |  |  |
-| parte 47 di 72 (14 guardiani, ~70 min) | `npd-756` | ✅ | 113 s |  |  |
-| parte 47 di 72 (14 guardiani, ~70 min) | `provini-201` | ✅ | 20 s |  |  |
-| parte 48 di 72 (14 guardiani, ~69 min) | `schede-259` | ✅ | 517 s |  |  |
-| parte 48 di 72 (14 guardiani, ~69 min) | `tocco3d-219` | 🟧 noto | 421 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ tocco3d-219<br>✗ tocco3d-219<br>ultimo: verde 5/9 · rosso bocciato 6/6 |
-| parte 48 di 72 (14 guardiani, ~69 min) | `apertura-425` | ✅ | 29 s |  |  |
-| parte 48 di 72 (14 guardiani, ~69 min) | `caduta-972` | ✅ | 283 s |  |  |
-| parte 48 di 72 (14 guardiani, ~69 min) | `dita-1029` | ✅ | 24 s |  |  |
-| parte 48 di 72 (14 guardiani, ~69 min) | `folla-1312` | ❌ NUOVO | 43 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ rosso NON SEPARA<br>✗ rosso NON SEPARA: alfa 255<br>folla-1312: ROSSO |
-| parte 48 di 72 (14 guardiani, ~69 min) | `macchina-755` | 🟨 noto runner | 16 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ V verde (minimo di 10) · ✓ R rosso CPM_NO_G755 (mediana di 5)<br>✗ V verde (minimo di 10): 26.8 29.3 26.4 26.7 26 26 ms · escursione 12.7% (≤ 10)<br>macchina-755: 1/2 come atteso — fuori: V |
-| parte 48 di 72 (14 guardiani, ~69 min) | `parata` | ✅ | 38 s |  |  |
-| parte 48 di 72 (14 guardiani, ~69 min) | `promesse-873` | ✅ | 42 s |  |  |
-| parte 48 di 72 (14 guardiani, ~69 min) | `scossa-548` | ✅ | 160 s |  |  |
-| parte 48 di 72 (14 guardiani, ~69 min) | `tiro-murato-1349` | ✅ | 28 s |  |  |
-| parte 48 di 72 (14 guardiani, ~69 min) | `riproduci-187` | ✅ | 140 s |  |  |
-| parte 48 di 72 (14 guardiani, ~69 min) | `momento-194` | ✅ | 92 s |  |  |
-| parte 48 di 72 (14 guardiani, ~69 min) | `pro-rivale-176` | ✅ | 22 s |  |  |
-| parte 49 di 72 (14 guardiani, ~70 min) | `allargati-423` | ✅ | 666 s |  |  |
-| parte 49 di 72 (14 guardiani, ~70 min) | `tabellino-228` | ✅ | 279 s |  |  |
-| parte 49 di 72 (14 guardiani, ~70 min) | `alto-1165` | ✅ | 237 s |  |  |
-| parte 49 di 72 (14 guardiani, ~70 min) | `bordocampo-1173` | ✅ | 56 s |  |  |
-| parte 49 di 72 (14 guardiani, ~70 min) | `deploy-326` | ✅ | 0 s |  |  |
-| parte 49 di 72 (14 guardiani, ~70 min) | `fine-698` | ✅ | 256 s |  |  |
-| parte 49 di 72 (14 guardiani, ~70 min) | `legame-1162` | ✅ | 3 s |  |  |
-| parte 49 di 72 (14 guardiani, ~70 min) | `ombre-morbide-1029` | ✅ | 19 s |  |  |
-| parte 49 di 72 (14 guardiani, ~70 min) | `presidente-1008` | ✅ | 64 s |  |  |
-| parte 49 di 72 (14 guardiani, ~70 min) | `scatto-638` | ✅ | 602 s |  |  |
-| parte 49 di 72 (14 guardiani, ~70 min) | `testo-1232` | ❌ NUOVO | 144 s | da guardare: probabile difetto del gioco o controllo da leggere | NUOVO fine-partita · tagliato · tagliato/div@box-fischio/in casa contro Polisportiva Cent · ellissi · 360/130 / tempo 144 s / ESITO testo-grande-400: ROSSO uscita 1 · MOTIVO 1 difetti nuovi fuori dall'elenco dei noti |
-| parte 49 di 72 (14 guardiani, ~70 min) | `tiro-caricato` | ✅ | 202 s |  |  |
-| parte 49 di 72 (14 guardiani, ~70 min) | `esiti-60` | ✅ | 95 s |  |  |
-| parte 49 di 72 (14 guardiani, ~70 min) | `l7-schermate` | 🟧 noto | 21 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ inizio dashboard@360 · ✗ inizio dashboard@375 · ✗ inizio dashboard@412 · ✗ meta dashboard@360 · ✗ meta dashboard@375 · ✗ meta dashboard@412 · ✗ fine dashboard@360 · ✗ fine dashboard@375 · (+2)<br>✗ inizio dashboard@360: sforo/tagliato<br>✗ inizio dashboard@375: sforo/tagliato<br>✗ inizio dashboard@412: sforo/tagliato<br>✗ GUARDIANO L7: 9 schermate con difetti |
-| parte 50 di 72 (15 guardiani, ~70 min) | `intercetto-291` | ✅ | 700 s |  |  |
-| parte 50 di 72 (15 guardiani, ~70 min) | `scene-178` | ✅ | 467 s |  |  |
-| parte 50 di 72 (15 guardiani, ~70 min) | `aereo-1181` | ✅ | 54 s |  |  |
-| parte 50 di 72 (15 guardiani, ~70 min) | `barriera-73` | ✅ | 178 s |  |  |
-| parte 50 di 72 (15 guardiani, ~70 min) | `coppe-1161` | ✅ | 92 s |  |  |
-| parte 50 di 72 (15 guardiani, ~70 min) | `festa-rigori-980` | ✅ | 3 s |  |  |
-| parte 50 di 72 (15 guardiani, ~70 min) | `ingresso-1121` | ✅ | 128 s |  |  |
-| parte 50 di 72 (15 guardiani, ~70 min) | `offerta-1247` | ✅ | 62 s |  |  |
-| parte 50 di 72 (15 guardiani, ~70 min) | `presa-1022` | ✅ | 100 s |  |  |
-| parte 50 di 72 (15 guardiani, ~70 min) | `salto-1101` | ✅ | 10 s |  |  |
-| parte 50 di 72 (15 guardiani, ~70 min) | `teste-488` | ✅ | 31 s |  |  |
-| parte 50 di 72 (15 guardiani, ~70 min) | `testa-143` | ✅ | 286 s |  |  |
-| parte 50 di 72 (15 guardiani, ~70 min) | `parata-258` | ✅ | 104 s |  |  |
-| parte 50 di 72 (15 guardiani, ~70 min) | `impulsi-memoria-154` | ❌ NUOVO | 54 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ voci senza condizione = universali dichiarate (… · ✓ universali di fatto <= 12 (3) · ✓ pool minimo per profilo >= 12 (20) · ✓ almeno 20 seguiti nel catalogo (26) · ✓ almeno 2 catene di secondo livello (2) · ✗ trasferimento vero avvenuto (b04) · ✗ il seguito del vecchio spogliatoio «wi_seg_lite… · ✗ FAIL impulsi-memoria-154 — 2 guasti · (+12)<br>✗ trasferimento vero avvenuto (b04)<br>✗ il seguito del vecchio spogliatoio «wi_seg_lite_mister» non esce nel club nuovo: USCITO a W13<br>✗ FAIL impulsi-memoria-154 — 2 guasti<br>❌ FAIL impulsi-memoria-154 — 2 guasti |
-| parte 50 di 72 (15 guardiani, ~70 min) | `save-compat` | ✅ | 125 s |  |  |
-| parte 51 di 72 (14 guardiani, ~70 min) | `recupero-202` | ✅ | 353 s |  |  |
-| parte 51 di 72 (14 guardiani, ~70 min) | `riserva2d-205` | ✅ | 438 s |  |  |
-| parte 51 di 72 (14 guardiani, ~70 min) | `alzata-trofeo` | ✅ | 45 s |  |  |
-| parte 51 di 72 (14 guardiani, ~70 min) | `bordocampo-876` | ✅ | 47 s |  |  |
-| parte 51 di 72 (14 guardiani, ~70 min) | `deviazione-628` | ❌ NUOVO | 1843 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✓ braccio verde · ✓ braccio rosso · ✗ braccio verde675 · ✓ braccio rosso675 · ✗ deviazione-628 ROSSO<br>✗ braccio verde675: non giudicato: nessun tocco col piede alzato in due pagine<br>✗ deviazione-628 ROSSO<br>❌ deviazione-628 ROSSO |
-| parte 51 di 72 (14 guardiani, ~70 min) | `fine-arco-711` | ✅ | 711 s |  |  |
-| parte 51 di 72 (14 guardiani, ~70 min) | `leggende-382` | ✅ | 26 s |  |  |
-| parte 51 di 72 (14 guardiani, ~70 min) | `orbite-604` | ✅ | 117 s |  |  |
-| parte 51 di 72 (14 guardiani, ~70 min) | `presidente-724` | ✅ | 8 s |  |  |
-| parte 51 di 72 (14 guardiani, ~70 min) | `scelte-1253` | ✅ | 28 s |  |  |
-| parte 51 di 72 (14 guardiani, ~70 min) | `testo-fuori-2112` | ✅ | 519 s |  |  |
-| parte 51 di 72 (14 guardiani, ~70 min) | `rinvio-252` | ✅ | 247 s |  |  |
-| parte 51 di 72 (14 guardiani, ~70 min) | `avvio-233` | 🟨 noto runner | 179 s | da guardare: probabile difetto del gioco o controllo da leggere | ✓ (3) pc: schermo grande — il livello pieno lod0 si scarica (si) / esito: (1) verde · (2) ROSSO · (3) ROSSO / avvio-233 · ROSSO |
-| parte 51 di 72 (14 guardiani, ~70 min) | `scene-fuori-137` | ✅ | 27 s |  |  |
-| parte 52 di 72 (15 guardiani, ~70 min) | `linee-61` | ✅ | 661 s |  |  |
-| parte 52 di 72 (15 guardiani, ~70 min) | `ingresso-277` | ✅ | 293 s |  |  |
-| parte 52 di 72 (15 guardiani, ~70 min) | `addio-1059` | ✅ | 26 s |  |  |
-| parte 52 di 72 (15 guardiani, ~70 min) | `barba-589` | ✅ | 118 s |  |  |
-| parte 52 di 72 (15 guardiani, ~70 min) | `coppa-666` | ✅ | 49 s |  |  |
-| parte 52 di 72 (15 guardiani, ~70 min) | `festa-882` | ✅ | 289 s |  |  |
-| parte 52 di 72 (15 guardiani, ~70 min) | `infermiera-1049` | ❌ NUOVO | 17 s | da guardare: probabile difetto del gioco o controllo da leggere | gambe 45080 px · dal rovescio 0 (0.00%) · braccio 5511 px · arancio in alto 161 · calzoncini sotto le gambe 1356 px (2.92%, detto) · {"med":true,"abito":"tuta","fronte":2,"dietro":true,"normali":809} / BRACCIO VERDE: C: pelle sul braccio 161 px > 3 → ROSSO |
-| parte 52 di 72 (15 guardiani, ~70 min) | `obiettivo-374` | ✅ | 129 s |  |  |
-| parte 52 di 72 (15 guardiani, ~70 min) | `prepartita-1256` | ✅ | 82 s |  |  |
-| parte 52 di 72 (15 guardiani, ~70 min) | `salto-1060` | ✅ | 238 s |  |  |
-| parte 52 di 72 (15 guardiani, ~70 min) | `teste-1035` | ✅ | 13 s |  |  |
-| parte 52 di 72 (15 guardiani, ~70 min) | `lotteria-191` | ❌ NUOVO | 383 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✓ verde telefono · ✓ verde pc · ✓ verde pc cpu×6 · ✗ rosso __CPM_NO_G567 (pc cpu×6) · ✓ rosso __CPM_NO_G191B · ✓ rosso __CPM_NO_G191C · ✓ rosso __CPM_NO_G191D · ✗ lotteria-191 rosso<br>✗ rosso __CPM_NO_G567 (pc cpu×6): rosso NON visto (fermo diretto 6/6)<br>✗ lotteria-191 rosso<br>❌ lotteria-191 rosso |
-| parte 52 di 72 (15 guardiani, ~70 min) | `passaggi-228` | ✅ | 247 s |  |  |
-| parte 52 di 72 (15 guardiani, ~70 min) | `piccoli-85` | ✅ | 30 s |  |  |
-| parte 52 di 72 (15 guardiani, ~70 min) | `titolo-110` | ✅ | 8 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `pc-tablet-292` | ✅ | 737 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `guardalinee-222` | ✅ | 282 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `abito-573` | ✅ | 153 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `avviso-985` | ✅ | 0 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `contratto-438` | ✅ | 33 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `ferma-salto` | ❌ NUOVO | 12 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ROSSO<br>✗ ROSSO: A tasto della card assente<br>❌ ROSSO: A tasto della card assente |
-| parte 53 di 72 (15 guardiani, ~70 min) | `inciampo-846` | ✅ | 511 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `notte-333` | ✅ | 11 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `predestinato-649` | ✅ | 2 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `rivale-378` | ✅ | 8 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `testa-1266` | ✅ | 58 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `interviste-183` | ✅ | 257 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `ritratto-171-72` | ✅ | 61 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `formazioni-204` | ✅ | 34 s |  |  |
-| parte 53 di 72 (15 guardiani, ~70 min) | `chip-269` | ✅ | 10 s |  |  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `testa-342` | ✅ | 1240 s |  |  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `corpi-073` | ✅ | 498 s |  |  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `accademia-981` | ✅ | 13 s |  |  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `banco-683` | ✅ | 237 s |  |  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `controlli-lunghi-557` | ✅ | 0 s |  |  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `festa-387` | ❌ NUOVO | 47 s | da guardare: probabile difetto del gioco o controllo da leggere | [NO ] rosso 7 EFFETTI — {"cel":true,"morale":5,"pop":3,"voce":true,"foto":false,"fotoKB":0} · riquadro 0 · errori [] / rosso: effetti applicati subito senza foto {"cel":true,"morale":5,"pop":3,"voce":true,"foto":false,"fotoKB":0} / festa-387: ROSSO — verde NON passa · rosso cade sulla scena e sulla  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `infermeria-1018` | ✅ | 169 s |  |  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `notte-519` | ✅ | 12 s |  |  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `premiazione-434` | ✅ | 952 s |  |  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `saghe-877` | ✅ | 0 s |  |  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `testa-419` | ❌ NUOVO | 550 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ testa-419<br>✗ testa-419<br>· T verde: 0 azioni di testa mostrate come tiro di piede, 1 senza «di testa», 1 riquadri diversi dal tasto |
-| parte 54 di 72 (15 guardiani, ~70 min) | `classifica-194` | ✅ | 256 s |  |  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `pillola-58` | ✅ | 74 s |  |  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `parata-198` | ✅ | 49 s |  |  |
-| parte 54 di 72 (15 guardiani, ~70 min) | `tabellino-lati` | ✅ | 8 s |  |  |
-| parte 55 di 72 (14 guardiani, ~70 min) | `riserva-103` | ✅ | 686 s |  |  |
-| parte 55 di 72 (14 guardiani, ~70 min) | `partita-v2` | ✅ | 361 s |  |  |
-| parte 55 di 72 (14 guardiani, ~70 min) | `angoli-2112` | ✅ | 315 s |  |  |
-| parte 55 di 72 (14 guardiani, ~70 min) | `bozza-676` | ✅ | 347 s |  |  |
-| parte 55 di 72 (14 guardiani, ~70 min) | `deviazione-757` | ✅ | 656 s |  |  |
-| parte 55 di 72 (14 guardiani, ~70 min) | `firma-1019` | ❌ NUOVO | 84 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ firma-1019 ROSSO<br>✗ firma-1019 ROSSO<br>❌ firma-1019 ROSSO |
-| parte 55 di 72 (14 guardiani, ~70 min) | `lentezza-540` | ❌ NUOVO | 512 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ pc verde · ✗ tel verde · ✓ rosso (__CPM_NO_G540) cade come deve · ✗ lentezza-540 ROSSO<br>✗ tel verde: fotogramma 29→44 ms (×1.52, soglia 1,5) · s/minuto 1341→1722 ms (×1.28, soglia 1,5) · sfocature/fotogramma max 1 (soglia 1) · celle 40 · 60' · error…<br>✗ lentezza-540 ROSSO<br>❌ lentezza-540 ROSSO |
-| parte 55 di 72 (14 guardiani, ~70 min) | `ospedale-1170` | ✅ | 37 s |  |  |
-| parte 55 di 72 (14 guardiani, ~70 min) | `prestacco-422` | ✅ | 1557 s |  |  |
-| parte 55 di 72 (14 guardiani, ~70 min) | `scene-918` | ✅ | 11 s |  |  |
-| parte 55 di 72 (14 guardiani, ~70 min) | `testo-grande-400` | ❌ NUOVO | 310 s | da guardare: probabile difetto del gioco o controllo da leggere | NUOVO home · tagliato · tagliato/span@home-cta/→ · x 3px · 360/200 / tempo 309 s / ESITO testo-grande-400: ROSSO uscita 1 · MOTIVO 2 difetti nuovi fuori dall'elenco dei noti |
-| parte 55 di 72 (14 guardiani, ~70 min) | `gol-347` | ✅ | 175 s |  |  |
-| parte 55 di 72 (14 guardiani, ~70 min) | `partita-336` | ✅ | 165 s |  |  |
-| parte 55 di 72 (14 guardiani, ~70 min) | `salto-323` | ✅ | 15 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `partita-vera` | ✅ | 393 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `brain-202` | ✅ | 409 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `acquisti-528` | ✅ | 15 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `banco-960` | ✅ | 71 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `convocazione-1236` | ✅ | 49 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `festa-537` | ✅ | 582 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `infermeria-1029` | ✅ | 19 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `notte-867` | ✅ | 38 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `prepartita-1027` | ✅ | 37 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `saghe-986` | ✅ | 0 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `testa-569` | ✅ | 769 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `tocco-213` | ✅ | 245 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `fallo-cercato` | ✅ | 66 s |  |  |
-| parte 56 di 72 (14 guardiani, ~69 min) | `toast-intervista-247` | ✅ | 46 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `riserva-104` | ✅ | 456 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `cerimonie-192` | ✅ | 1396 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `aereo-1348` | ✅ | 19 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `barriera-vera-439` | ✅ | 1300 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `cornice-408` | ✅ | 215 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `festa-rigori-982` | ✅ | 3 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `ingresso-294` | ✅ | 435 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `offerta-633` | ✅ | 19 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `presa-2112` | ✅ | 679 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `salto-660` | ✅ | 178 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `teste-496` | ✅ | 233 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `difesa-252` | ✅ | 280 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `club-337` | ✅ | 71 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `cross-origine` | ✅ | 31 s |  |  |
-| parte 57 di 72 (15 guardiani, ~70 min) | `riquadro-euro-105` | ✅ | 12 s |  |  |
-| parte 58 di 72 (14 guardiani, ~69 min) | `inquadra-273` | ✅ | 508 s |  |  |
-| parte 58 di 72 (14 guardiani, ~69 min) | `piazzato-204` | ✅ | 337 s |  |  |
-| parte 58 di 72 (14 guardiani, ~69 min) | `allungo-605` | ❌ NUOVO | 462 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ braccio verde · ✗ braccio rosso · ✗ allungo-605 ROSSO<br>✗ braccio rosso: il rosso non riproduce: mediana 0.44 u, entro 0,40 u 7/15<br>✗ allungo-605 ROSSO<br>❌ allungo-605 ROSSO |
-| parte 58 di 72 (14 guardiani, ~69 min) | `bimbi-1095` | ✅ | 191 s |  |  |
-| parte 58 di 72 (14 guardiani, ~69 min) | `cronaca-testo-533` | ✅ | 68 s |  |  |
-| parte 58 di 72 (14 guardiani, ~69 min) | `figurina-mister-896` | ✅ | 3 s |  |  |
-| parte 58 di 72 (14 guardiani, ~69 min) | `intro-spalle-428` | ✅ | 165 s |  |  |
-| parte 58 di 72 (14 guardiani, ~69 min) | `ombra-1056` | ✅ | 588 s |  |  |
-| parte 58 di 72 (14 guardiani, ~69 min) | `presentazione-1313` | ❌ NUOVO | 40 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ rosso NON SEPARA<br>✗ rosso NON SEPARA: tifo «sagome», prova 429<br>presentazione-1313: ROSSO |
-| parte 58 di 72 (14 guardiani, ~69 min) | `scambio-1025` | ✅ | 257 s |  |  |
-| parte 58 di 72 (14 guardiani, ~69 min) | `teste-624` | ✅ | 39 s |  |  |
-| parte 58 di 72 (14 guardiani, ~69 min) | `ingresso-camminata-245` | ✅ | 224 s |  |  |
-| parte 58 di 72 (14 guardiani, ~69 min) | `agente-198` | ✅ | 83 s |  |  |
-| parte 58 di 72 (14 guardiani, ~69 min) | `stadi-064` | ✅ | 23 s |  |  |
-| parte 59 di 72 (14 guardiani, ~70 min) | `portiere-295` | ✅ | 1069 s |  |  |
-| parte 59 di 72 (14 guardiani, ~70 min) | `memoria-275` | ❌ NUOVO | 695 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ FAIL memoria-275<br>✗ FAIL memoria-275: scene 1 · renderer 2→2 · corpi animati 874→1090 · cache maglie 13→13 · figurine cotte 28 (tengono la foto 0) · modelli GLB 29 (col file 0) · …<br>❌ FAIL memoria-275: scene 1 · renderer 2→2 · corpi animati 874→1090 · cache maglie 13→13 · figurine cotte 28 (tengono l… |
-| parte 59 di 72 (14 guardiani, ~70 min) | `angolo-2112` | ✅ | 107 s |  |  |
-| parte 59 di 72 (14 guardiani, ~70 min) | `braccio-908` | ✅ | 492 s |  |  |
-| parte 59 di 72 (14 guardiani, ~70 min) | `deviazione-804` | ✅ | 1389 s |  |  |
-| parte 59 di 72 (14 guardiani, ~70 min) | `firma-1178` | ✅ | 56 s |  |  |
-| parte 59 di 72 (14 guardiani, ~70 min) | `lettori-962` | ✅ | 228 s |  |  |
-| parte 59 di 72 (14 guardiani, ~70 min) | `padre-860` | ✅ | 665 s |  |  |
-| parte 59 di 72 (14 guardiani, ~70 min) | `primo-avvio-401` | ✅ | 50 s |  |  |
-| parte 59 di 72 (14 guardiani, ~70 min) | `scene-sito-1202` | ✅ | 150 s |  |  |
-| parte 59 di 72 (14 guardiani, ~70 min) | `timer-738` | ✅ | 82 s |  |  |
-| parte 59 di 72 (14 guardiani, ~70 min) | `salienti-243` | ❌ NUOVO | 278 s | da guardare: probabile difetto del gioco o controllo da leggere | amichevole: pre-partita true · tasto false · tasto dei momenti salienti assente nella schermata pre-partita / VERDE: NON PASSA / ROSSO: CADE (come deve): nessun tasto nella schermata pre-partita, Mondiale e amichevole non apribili a soli salienti |
-| parte 59 di 72 (14 guardiani, ~70 min) | `home-298` | ✅ | 124 s |  |  |
-| parte 59 di 72 (14 guardiani, ~70 min) | `giornata-233` | ✅ | 17 s |  |  |
-| parte 60 di 72 (14 guardiani, ~70 min) | `salti-274` | ✅ | 499 s |  |  |
-| parte 60 di 72 (14 guardiani, ~70 min) | `testa-tempismo` | ✅ | 444 s |  |  |
-| parte 60 di 72 (14 guardiani, ~70 min) | `allungo-629` | ✅ | 172 s |  |  |
-| parte 60 di 72 (14 guardiani, ~70 min) | `bordo-752` | ❌ NUOVO | 358 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ verde · ✗ rosso · ✗ bordo-752 ROSSO<br>✗ verde: NON GIUDICATO — coppie giudicabili 1 (servono 3)<br>✗ rosso: NON GIUDICATO — tratti giudicabili 5+0 (servono 3+3)<br>✗ bordo-752 ROSSO<br>❌ bordo-752 ROSSO |
-| parte 60 di 72 (14 guardiani, ~70 min) | `cross-camera-1261` | ✅ | 45 s |  |  |
-| parte 60 di 72 (14 guardiani, ~70 min) | `figurine-729` | ✅ | 0 s |  |  |
-| parte 60 di 72 (14 guardiani, ~70 min) | `kit-3d-uv` | ✅ | 3 s |  |  |
-| parte 60 di 72 (14 guardiani, ~70 min) | `ombre-1029` | ❌ NUOVO | 68 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ombre-1029<br>✗ ombre-1029:<br>- A firma: nessuna ombra ({"n":0,"p":0,"q":[]}) |
-| parte 60 di 72 (14 guardiani, ~70 min) | `presentazione-522` | ✅ | 53 s |  |  |
-| parte 60 di 72 (14 guardiani, ~70 min) | `scambio-1031` | ✅ | 228 s |  |  |
-| parte 60 di 72 (14 guardiani, ~70 min) | `teste-chiare-532` | ✅ | 359 s |  |  |
-| parte 60 di 72 (14 guardiani, ~70 min) | `rete-252` | ✅ | 226 s |  |  |
-| parte 60 di 72 (14 guardiani, ~70 min) | `momento-173` | ✅ | 108 s |  |  |
-| parte 60 di 72 (14 guardiani, ~70 min) | `nomi-190` | ✅ | 43 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `rassegna-232` | ✅ | 469 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `scelte-201` | ✅ | 608 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `anteprima-1030` | ✅ | 0 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `caduta-664` | ✅ | 471 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `difetti-373` | ✅ | 618 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `fluidita-547` | ✅ | 277 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `macchie-556` | ✅ | 274 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `panchina-glb` | ✅ | 89 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `procuratore-984` | ✅ | 90 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `scivolate-381` | ✅ | 1118 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `tiro-eroe-644` | ✅ | 182 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `rinnovo-238` | ✅ | 120 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `aperture-748` | ✅ | 104 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `convocazione-235` | ✅ | 23 s |  |  |
-| parte 61 di 72 (15 guardiani, ~70 min) | `offerte-351` | ✅ | 5 s |  |  |
-| parte 62 di 72 (14 guardiani, ~70 min) | `goal-postarc` | ✅ | 404 s |  |  |
-| parte 62 di 72 (14 guardiani, ~70 min) | `catalogo-022` | ✅ | 186 s |  |  |
-| parte 62 di 72 (14 guardiani, ~70 min) | `angolo-642` | ✅ | 800 s |  |  |
-| parte 62 di 72 (14 guardiani, ~70 min) | `bug-ovunque` | ✅ | 12 s |  |  |
-| parte 62 di 72 (14 guardiani, ~70 min) | `difesa-1035` | ✅ | 131 s |  |  |
-| parte 62 di 72 (14 guardiani, ~70 min) | `fisico-439` | ✅ | 13 s |  |  |
-| parte 62 di 72 (14 guardiani, ~70 min) | `lufs-402` | ✅ | 202 s |  |  |
-| parte 62 di 72 (14 guardiani, ~70 min) | `paese-395` | ✅ | 7 s |  |  |
-| parte 62 di 72 (14 guardiani, ~70 min) | `privacy-542` | ✅ | 61 s |  |  |
-| parte 62 di 72 (14 guardiani, ~70 min) | `scene-sito-1202b` | ✅ | 40 s |  |  |
-| parte 62 di 72 (14 guardiani, ~70 min) | `tiri-367` | 🟨 noto runner | 1183 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ braccio verde · ✓ braccio rosso · ✗ tiri-367 ROSSO<br>✗ braccio verde: gi8 tiro-da-fuori provocato: (4) dopo l'uscita scivola di 1.24 m (tetto 1,2)<br>✗ tiri-367 ROSSO<br>❌ tiri-367 ROSSO |
-| parte 62 di 72 (14 guardiani, ~70 min) | `walkout-fermi-197` | ✅ | 216 s |  |  |
-| parte 62 di 72 (14 guardiani, ~70 min) | `buildup-sync` | ❌ NUOVO | 165 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ gi 12/az1 · fotogrammi  26 · salto max   2.4u (… · ✗ FAIL — 1<br>✗ gi 12/az1 · fotogrammi  26 · salto max   2.4u (carry→carry)      · palla   13.3u · eroe    6.0u · rapporto 0.18 · conduzione 9 fr (palla 8.3u / eroe 1.5u) · ti…<br>✗ FAIL — 1<br>braccio: VERDE (teatro armato) · GLB acceso |
-| parte 62 di 72 (14 guardiani, ~70 min) | `toast-247` | ✅ | 21 s |  |  |
-| parte 63 di 72 (15 guardiani, ~70 min) | `piedi-203` | ✅ | 518 s |  |  |
-| parte 63 di 72 (15 guardiani, ~70 min) | `post-210` | ✅ | 414 s |  |  |
-| parte 63 di 72 (15 guardiani, ~70 min) | `addosso-668` | ❌ NUOVO | 824 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ braccio verde · ✓ braccio rosso · ✗ addosso-668 ROSSO<br>✗ braccio verde: tiro dentro l'eroe: gi33/0.05 0.583<br>✗ addosso-668 ROSSO<br>❌ addosso-668 ROSSO |
-| parte 63 di 72 (15 guardiani, ~70 min) | `barriera-375` | ✅ | 127 s |  |  |
-| parte 63 di 72 (15 guardiani, ~70 min) | `coppa-soste-728` | ✅ | 59 s |  |  |
-| parte 63 di 72 (15 guardiani, ~70 min) | `festa-composta` | ✅ | 126 s |  |  |
-| parte 63 di 72 (15 guardiani, ~70 min) | `infortuni-914` | ✅ | 50 s |  |  |
-| parte 63 di 72 (15 guardiani, ~70 min) | `obiettivo-646` | ✅ | 47 s |  |  |
-| parte 63 di 72 (15 guardiani, ~70 min) | `prepartita-509` | ✅ | 207 s |  |  |
-| parte 63 di 72 (15 guardiani, ~70 min) | `salto-1100` | ❌ NUOVO | 80 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ROSSO — salto-1100<br>✗ ROSSO — salto-1100: verde A: la finestra della Home la sceglie la corsa (registrata) e non ferma · verde A: la corsa va oltre la W3 (prima fermata w3)<br>❌ ROSSO — salto-1100: verde A: la finestra della Home la sceglie la corsa (registrata) e non ferma · verde A: la corsa … |
-| parte 63 di 72 (15 guardiani, ~70 min) | `teste-470` | ✅ | 544 s |  |  |
-| parte 63 di 72 (15 guardiani, ~70 min) | `ripartenza-235` | ✅ | 336 s |  |  |
-| parte 63 di 72 (15 guardiani, ~70 min) | `box-fischio-169` | ✅ | 166 s |  |  |
-| parte 63 di 72 (15 guardiani, ~70 min) | `livello-79` | ✅ | 35 s |  |  |
-| parte 63 di 72 (15 guardiani, ~70 min) | `stili-098` | ✅ | 24 s |  |  |
-| parte 65 di 72 (15 guardiani, ~70 min) | `gesti-scena-p1b` | ✅ | 479 s |  |  |
-| parte 65 di 72 (15 guardiani, ~70 min) | `prima-partita-237` | 🟧 noto | 225 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ROSSO — la prima partita paga parsing GLB / tex…<br>✗ ROSSO — la prima partita paga parsing GLB / texture che la seconda non paga<br>❌ ROSSO — la prima partita paga parsing GLB / texture che la seconda non paga |
-| parte 65 di 72 (15 guardiani, ~70 min) | `agent-lifecycle` | ✅ | 21 s |  |  |
-| parte 65 di 72 (15 guardiani, ~70 min) | `basetta-620` | ✅ | 61 s |  |  |
-| parte 65 di 72 (15 guardiani, ~70 min) | `corpi-1229` | ✅ | 138 s |  |  |
-| parte 65 di 72 (15 guardiani, ~70 min) | `figlio-850` | ✅ | 88 s |  |  |
-| parte 65 di 72 (15 guardiani, ~70 min) | `interazioni-226` | ✅ | 1035 s |  |  |
-| parte 65 di 72 (15 guardiani, ~70 min) | `offerte-1000` | ✅ | 0 s |  |  |
-| parte 65 di 72 (15 guardiani, ~70 min) | `presa-998` | ✅ | 370 s |  |  |
-| parte 65 di 72 (15 guardiani, ~70 min) | `salto-scena-1231` | ❌ NUOVO | 284 s | da guardare: probabile difetto del gioco o controllo da leggere | p1 sk 3 · scatto pallone  · 14.64 u · nero 0 · stacco da    561 ms (dur 340) · SCOPERTO · dt 0.05 / p1 sk 4 · scatto pallone  ·  5.58 u · nero 0.96 · stacco da    292 ms (dur 340) · coperto · dt 0.05 / ri-tagli dei corpi 0 · scatti del pallone 4 · SCOPERTI 2 · fotogrammi d'apertura 58 · scene 6 · pa |
-| parte 65 di 72 (15 guardiani, ~70 min) | `teste-502` | 🟧 noto | 122 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ I lettura a fette = in un colpo 3/3 · testa dal… · ✓ J corpo vestito serializzabile (clone di three.… · ✗ C grana resa/figurina lisci 249·439·560·631 gio… · ✓ P pronte a 0 s 70/70 · a 5 s 70/70 (verde ≥ 30 … · ✓ D seconda sessione<br>✗ C grana resa/figurina lisci 249·439·560·631 giorno 0.65·0.83·0.79·0.82 mediana 0.79 · notte mediana 0.80 (verde ≥ 0.65) · controlli [[575,3.01],[9,0.55]] (atte…<br>teste-502 braccio VERDE: 4/5 come atteso — fuori: C |
-| parte 65 di 72 (15 guardiani, ~70 min) | `ingresso-276` | ✅ | 348 s |  |  |
-| parte 65 di 72 (15 guardiani, ~70 min) | `primavera-260` | ✅ | 64 s |  |  |
-| parte 65 di 72 (15 guardiani, ~70 min) | `po229-gi38` | ✅ | 31 s |  |  |
-| parte 65 di 72 (15 guardiani, ~70 min) | `witness-frameskip` | ✅ | 13 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `movimento-147` | ✅ | 231 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `tabellino-216` | ✅ | 390 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `acquisti-759` | ✅ | 106 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `banco-sw-555` | ✅ | 17 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `coppa-662` | ✅ | 257 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `festa-848` | ✅ | 104 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `infermeria-1183` | ✅ | 49 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `npd-699` | ✅ | 106 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `prepartita-1240` | ✅ | 32 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `sala-1187` | ✅ | 70 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `testata-475` | ✅ | 123 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `difesa-343` | ✅ | 254 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `posa-sollevamento-191` | ✅ | 104 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `nomi-51` | ✅ | 40 s |  |  |
-| parte 64 di 72 (15 guardiani, ~70 min) | `typing-shortcuts` | ✅ | 11 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `sigle-203` | ✅ | 274 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `tiro-346` | ✅ | 420 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `abito-581` | ✅ | 124 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `bagnato-2112` | ✅ | 62 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `controlli-lunghi-541` | ✅ | 0 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `festa-1185` | ❌ NUOVO | 59 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ B panca<br>✗ B panca: verde 15.81 < 1 x rosso 21.11<br>festa-1185: ROSSO |
-| parte 66 di 72 (15 guardiani, ~70 min) | `incongruenze-659` | ✅ | 26 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `notte-359` | ✅ | 12 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `premiazione-1186` | ✅ | 58 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `rumore-n470` | ✅ | 3 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `testa-380` | ✅ | 440 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `rassegna-224` | ✅ | 284 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `guanti-201` | ✅ | 60 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `toast-256` | ✅ | 49 s |  |  |
-| parte 66 di 72 (15 guardiani, ~70 min) | `stile-unico-75` | ✅ | 10 s |  |  |
-| parte 68 di 72 (14 guardiani, ~70 min) | `rosa-angoli-299` | ✅ | 546 s |  |  |
-| parte 68 di 72 (14 guardiani, ~70 min) | `tabellone-214` | ✅ | 460 s |  |  |
-| parte 68 di 72 (14 guardiani, ~70 min) | `angolo-653` | ❌ NUOVO | 2143 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ braccio verde · ✗ braccio rosso · ✗ angolo-653 ROSSO<br>✗ braccio verde: non giudicato: 0 tiri deviati e usciti con la scena pronta (servono 2)<br>✗ braccio rosso: non giudicato: 0 tiri deviati e usciti con la scena pronta (servono 2)<br>✗ angolo-653 ROSSO<br>❌ angolo-653 ROSSO |
-| parte 68 di 72 (14 guardiani, ~70 min) | `caduta-654` | ✅ | 298 s |  |  |
-| parte 68 di 72 (14 guardiani, ~70 min) | `difesa-582` | ✅ | 389 s |  |  |
-| parte 68 di 72 (14 guardiani, ~70 min) | `fixture-727` | ✅ | 0 s |  |  |
-| parte 68 di 72 (14 guardiani, ~70 min) | `lunge-845` | ❌ NUOVO | 118 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ROSSO lunge-845<br>✗ ROSSO lunge-845<br>❌ ROSSO lunge-845 |
-| parte 68 di 72 (14 guardiani, ~70 min) | `pagella-425` | ✅ | 641 s |  |  |
-| parte 68 di 72 (14 guardiani, ~70 min) | `procuratore-673` | ✅ | 30 s |  |  |
-| parte 68 di 72 (14 guardiani, ~70 min) | `scene-spogliatoio` | ✅ | 182 s |  |  |
-| parte 68 di 72 (14 guardiani, ~70 min) | `tiri-726` | ❌ NUOVO | 475 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ tiri-726<br>✗ tiri-726<br>· rosso1126: solo 0 tiri fuori in scena: non giudicato |
-| parte 68 di 72 (14 guardiani, ~70 min) | `piedi-252` | ✅ | 216 s |  |  |
-| parte 68 di 72 (14 guardiani, ~70 min) | `tecnica-045` | ✅ | 104 s |  |  |
-| parte 68 di 72 (14 guardiani, ~70 min) | `rigori-296` | ⛔ non giudicato | 1000 s | tempo scaduto sul runner (parte interrotta o non partita) | B7 {"tel":true,"tocco":false,"trasferta":true,"rosso":false,"salta":false}: durata 17525 ms (registro della pagina 17524 ms), dopo ended, testimone {"t0":76897,"previstoMs":17500,"kind":"cup","light":false,"chi":"timer","t1":94422,"durataMs":17525,"dopo":"ended"} / striscia shootout: NRZ/NRZ DOPPIA  |
-| parte 67 di 72 (14 guardiani, ~70 min) | `rassegna-200` | ✅ | 305 s |  |  |
-| parte 67 di 72 (14 guardiani, ~70 min) | `fasce-364` | ✅ | 875 s |  |  |
-| parte 67 di 72 (14 guardiani, ~70 min) | `angolo-1271` | ✅ | 20 s |  |  |
-| parte 67 di 72 (14 guardiani, ~70 min) | `braccia-704` | ❌ NUOVO | 120 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ FAIL braccia-704<br>✗ FAIL braccia-704<br>❌ FAIL braccia-704 |
-| parte 67 di 72 (14 guardiani, ~70 min) | `deviazione-796` | ❌ NUOVO | 210 s | da guardare: probabile difetto del gioco o controllo da leggere | MISURA — verde: libro mastro identico, deviazioni uguali · rosso: libro mastro identico, deviazioni uguali · rosso «Collaudo Deviazioni»: libro mastro identico, deviazioni uguali / VERDE: PASSA / ROSSO: NON CADE come deve — il guardiano e' cieco |
-| parte 67 di 72 (14 guardiani, ~70 min) | `firma-1029` | ✅ | 29 s |  |  |
-| parte 67 di 72 (14 guardiani, ~70 min) | `lettori-813` | ✅ | 93 s |  |  |
-| parte 67 di 72 (14 guardiani, ~70 min) | `pad-743` | ✅ | 110 s |  |  |
-| parte 67 di 72 (14 guardiani, ~70 min) | `prima-giornata-371` | ✅ | 49 s |  |  |
-| parte 67 di 72 (14 guardiani, ~70 min) | `scene-919` | ✅ | 71 s |  |  |
-| parte 67 di 72 (14 guardiani, ~70 min) | `tifosi-1029` | ✅ | 30 s |  |  |
-| parte 67 di 72 (14 guardiani, ~70 min) | `panchina-293` | ❌ NUOVO | 230 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ panchina-293<br>✗ panchina-293<br>· verde fps 6.08 < 0.85 x 8.48 (rosso) |
-| parte 67 di 72 (14 guardiani, ~70 min) | `scatto-305` | ✅ | 120 s |  |  |
-| parte 67 di 72 (14 guardiani, ~70 min) | `tema-unico` | ✅ | 16 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `ripresa-202` | ✅ | 242 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `cronaca-nomi-190` | ✅ | 251 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `agente-1007` | ✅ | 16 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `bentornato-383` | ✅ | 64 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `corpi-657` | ✅ | 403 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `figlio-852` | ✅ | 389 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `interventi-650` | ✅ | 236 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `offerte-448` | ✅ | 920 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `presentatori-figurine` | ✅ | 34 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `salto-scena-758` | ❌ NUOVO | 449 s | da guardare: probabile difetto del gioco o controllo da leggere | p1 sk 5 · ri-taglio corpi ·  0.17 u · nero 1 · stacco da    368 ms (dur 1200) · coperto · dt 0.05 / attese del ri-taglio: 5 · 2167 ms/2 FORZATO · 2504 ms/2 FORZATO · 808 ms/1 · 1098 ms/1 · 2517 ms/2 FORZATO / ri-tagli dei corpi 1 · scatti del pallone 0 · SCOPERTI 0 · fotogrammi d'apertura 50 · scene |
-| parte 69 di 72 (15 guardiani, ~70 min) | `teste-568` | ✅ | 57 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `camera-252` | ✅ | 354 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `web-237` | ✅ | 108 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `simula-v2` | ✅ | 27 s |  |  |
-| parte 69 di 72 (15 guardiani, ~70 min) | `scene-disegnabili` | ✅ | 8 s |  |  |
-| parte 70 di 72 (14 guardiani, ~69 min) | `spazio-270` | ✅ | 541 s |  |  |
-| parte 70 di 72 (14 guardiani, ~69 min) | `testata-209` | ❌ NUOVO | 417 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ testata-209<br>✗ testata-209<br>· verde: edicola «null» |
-| parte 70 di 72 (14 guardiani, ~69 min) | `agente-cuore` | ✅ | 18 s |  |  |
-| parte 70 di 72 (14 guardiani, ~69 min) | `big-match-684` | ✅ | 151 s |  |  |
-| parte 70 di 72 (14 guardiani, ~69 min) | `corsa-916` | ✅ | 5 s |  |  |
-| parte 70 di 72 (14 guardiani, ~69 min) | `figlio-857` | ✅ | 26 s |  |  |
-| parte 70 di 72 (14 guardiani, ~69 min) | `intervista-pc-416` | ✅ | 74 s |  |  |
-| parte 70 di 72 (14 guardiani, ~69 min) | `offerte-924` | ✅ | 6 s |  |  |
-| parte 70 di 72 (14 guardiani, ~69 min) | `presentazione-1179` | ✅ | 58 s |  |  |
-| parte 70 di 72 (14 guardiani, ~69 min) | `salvezza-394` | ❌ NUOVO | 43 s | da guardare: probabile difetto del gioco o controllo da leggere | [NO ] rosso 6 SCENA — testata «» · scena undefined · corpi undefined · momenti undefined · fine undefined a undefined s · spalle undefined · piedi undefined · righe {} / [NO ] rosso 7 EFFETTI — {} · riquadro dopo undefined · errori [] / salvezza-394: ROSSO — verde NON passa · rosso cade su calendari |
-| parte 70 di 72 (14 guardiani, ~69 min) | `teste-597` | ✅ | 62 s |  |  |
-| parte 70 di 72 (14 guardiani, ~69 min) | `colla-103` | ✅ | 401 s |  |  |
-| parte 70 di 72 (14 guardiani, ~69 min) | `piede-preferito` | ✅ | 90 s |  |  |
-| parte 70 di 72 (14 guardiani, ~69 min) | `store-236` | 🟧 noto | 27 s | da guardare: probabile difetto del gioco o controllo da leggere | ✓ S8 — TWA versionName 1.0 · twa-manifest 1.0/1.0 · versionCode 2001/2001 · GAME_VERSION 7.999.569 (ammesso solo un numero d'app a due parti, mai la GAME_VERSION) / ✓ S7 — dist/index.html 7666858 byte · script da CDN 0 · voci in dist/assets 39 / STORE-236 ROSSO: S2 |
-| parte 71 di 72 (15 guardiani, ~70 min) | `career-critical` | ✅ | 359 s |  |  |
-| parte 71 di 72 (15 guardiani, ~70 min) | `possesso-209` | 🟧 noto | 595 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ possesso-209<br>✗ possesso-209<br>· rosso: il difetto non si vede {"fase":"ended","s":228,"riquadro":null,"tabellino":46,"loro":54} |
-| parte 71 di 72 (15 guardiani, ~70 min) | `rigorista-257` | ✅ | 229 s |  |  |
-| parte 71 di 72 (15 guardiani, ~70 min) | `bordocampo-1029` | ✅ | 16 s |  |  |
-| parte 71 di 72 (15 guardiani, ~70 min) | `ct-595` | ✅ | 39 s |  |  |
-| parte 71 di 72 (15 guardiani, ~70 min) | `finalizzatore-415` | ✅ | 825 s |  |  |
-| parte 71 di 72 (15 guardiani, ~70 min) | `led-2112` | ✅ | 37 s |  |  |
-| parte 71 di 72 (15 guardiani, ~70 min) | `ombre-2112` | ✅ | 68 s |  |  |
-| parte 71 di 72 (15 guardiani, ~70 min) | `presentazione-550` | ✅ | 65 s |  |  |
-| parte 71 di 72 (15 guardiani, ~70 min) | `scarpino-1016` | ✅ | 16 s |  |  |
-| parte 71 di 72 (15 guardiani, ~70 min) | `teste-fila-1222` | ✅ | 50 s |  |  |
-| parte 71 di 72 (15 guardiani, ~70 min) | `rincorsa-144` | ✅ | 255 s |  |  |
-| parte 71 di 72 (15 guardiani, ~70 min) | `fasce-345` | ✅ | 154 s |  |  |
-| parte 71 di 72 (15 guardiani, ~70 min) | `recupero-103` | ✅ | 29 s |  |  |
-| parte 71 di 72 (15 guardiani, ~70 min) | `test:logic` | ✅ | 5 s |  |  |
-| parte 72 di 72 (15 guardiani, ~70 min) | `esito-280` | ✅ | 251 s |  |  |
-| parte 72 di 72 (15 guardiani, ~70 min) | `portatore-293` | 🟨 noto runner | 529 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ portatore-293 ROSSO — braccio VERDE<br>✗ portatore-293 ROSSO — braccio VERDE: 0 difetti su 14 scene · braccio ROSSO: casi «foto» in scelta col difetto 4 su 5 (attesi almeno 5; tutti i «foto» 4 su 5), …<br>❌ portatore-293 ROSSO — braccio VERDE: 0 difetti su 14 scene · braccio ROSSO: casi «foto» in scelta col difetto 4 su 5 … |
-| parte 72 di 72 (15 guardiani, ~70 min) | `tunnel-304` | ❌ NUOVO | 352 s | non giudicato: scena lenta o copertura mancante sul runner | ESITO no=[] uscite 3 · interruzioni della partita 4 · piazzati saltati 2 · partita finita (ended) · con l'eroe dentro un oggetto 0 · errori [] / non giudicato: 3 uscite intere arrivate alla fascia degli oggetti su 8 partenze (minimo 4) / ROSSO: non giudicato |
-| parte 72 di 72 (15 guardiani, ~70 min) | `avviso-1249` | ✅ | 38 s |  |  |
-| parte 72 di 72 (15 guardiani, ~70 min) | `contesti-mf` | ✅ | 479 s |  |  |
-| parte 72 di 72 (15 guardiani, ~70 min) | `fascia-434` | ✅ | 49 s |  |  |
-| parte 72 di 72 (15 guardiani, ~70 min) | `impulsi-775` | ✅ | 10 s |  |  |
-| parte 72 di 72 (15 guardiani, ~70 min) | `nomi-453` | ✅ | 22 s |  |  |
-| parte 72 di 72 (15 guardiani, ~70 min) | `portiere-702` | ❌ NUOVO | 4116 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ portiere-702 ROSSO<br>✗ portiere-702 ROSSO<br>❌ portiere-702 ROSSO |
-| parte 72 di 72 (15 guardiani, ~70 min) | `ritiro-701` | ✅ | 632 s |  |  |
-| parte 72 di 72 (15 guardiani, ~70 min) | `tasti-498` | ⛔ non giudicato | 120 s | tempo scaduto sul runner (parte interrotta o non partita) | log: [] / } / Node.js v22.24.0 |
-| parte 72 di 72 (15 guardiani, ~70 min) | `tunnel-285` | ⛔ non giudicato | 0 s | tempo scaduto sul runner (parte interrotta o non partita) | bilancio della parte esaurito prima della partenza |
-| parte 72 di 72 (15 guardiani, ~70 min) | `sigle-357` | ⛔ non giudicato | 0 s | tempo scaduto sul runner (parte interrotta o non partita) | bilancio della parte esaurito prima della partenza |
-| parte 72 di 72 (15 guardiani, ~70 min) | `nomi-salvati-190` | ⛔ non giudicato | 0 s | tempo scaduto sul runner (parte interrotta o non partita) | bilancio della parte esaurito prima della partenza |
-| parte 72 di 72 (15 guardiani, ~70 min) | `errori-168` | ⛔ non giudicato | 0 s | tempo scaduto sul runner (parte interrotta o non partita) | bilancio della parte esaurito prima della partenza |
+| parte 03 di 125 (1 guardiani, ~49 min) | `assist-nome-98` | ✅ | 2202 s |  |  |
+| parte 02 di 125 (1 guardiani, ~51 min) | `ingresso-206` | ✅ | 2493 s |  |  |
+| parte 05 di 125 (3 guardiani, ~45 min) | `tabellone-521` | ✅ | 2278 s |  |  |
+| parte 05 di 125 (3 guardiani, ~45 min) | `backup-167` | ✅ | 26 s |  |  |
+| parte 05 di 125 (3 guardiani, ~45 min) | `manovre-150` | ✅ | 3 s |  |  |
+| parte 16 di 125 (6 guardiani, ~45 min) | `difesa-220-scena` | ✅ | 1595 s |  |  |
+| parte 16 di 125 (6 guardiani, ~45 min) | `pelle-1046` | ✅ | 554 s |  |  |
+| parte 16 di 125 (6 guardiani, ~45 min) | `ritiro-518` | ✅ | 776 s |  |  |
+| parte 16 di 125 (6 guardiani, ~45 min) | `tiro-801` | ✅ | 286 s |  |  |
+| parte 16 di 125 (6 guardiani, ~45 min) | `salienti-253` | ✅ | 202 s |  |  |
+| parte 16 di 125 (6 guardiani, ~45 min) | `parata-198` | ✅ | 45 s |  |  |
+| parte 15 di 125 (7 guardiani, ~45 min) | `difesa-220-giro31` | ✅ | 1491 s |  |  |
+| parte 15 di 125 (7 guardiani, ~45 min) | `piedi-1022` | ✅ | 456 s |  |  |
+| parte 15 di 125 (7 guardiani, ~45 min) | `saghe-986` | ✅ | 0 s |  |  |
+| parte 15 di 125 (7 guardiani, ~45 min) | `tocco-670` | ✅ | 269 s |  |  |
+| parte 15 di 125 (7 guardiani, ~45 min) | `npd-756` | ✅ | 106 s |  |  |
+| parte 15 di 125 (7 guardiani, ~45 min) | `coppa-prestito-245` | ✅ | 22 s |  |  |
+| parte 15 di 125 (7 guardiani, ~45 min) | `save-compat` | ✅ | 109 s |  |  |
+| parte 10 di 125 (5 guardiani, ~45 min) | `parata-100` | ✅ | 1464 s |  |  |
+| parte 10 di 125 (5 guardiani, ~45 min) | `serata-535` | ✅ | 82 s |  |  |
+| parte 10 di 125 (5 guardiani, ~45 min) | `volti-1053` | ❌ NUOVO | 1420 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ volti-1053<br>✗ volti-1053<br>· verde · mediana degli scuri 2.23 % > 2.2 |
+| parte 10 di 125 (5 guardiani, ~45 min) | `calendario-nazionale` | ✅ | 23 s |  |  |
+| parte 10 di 125 (5 guardiani, ~45 min) | `typing-shortcuts` | ✅ | 12 s |  |  |
+| parte 01 di 125 (1 guardiani, ~60 min) | `gol-eroe-154` | ✅ | 2663 s |  |  |
+| parte 13 di 125 (5 guardiani, ~45 min) + parte 12 di 125 (5 guardiani, ~45 min) | `highlight-95` | ✅ | 5678 s |  |  |
+| parte 13 di 125 (5 guardiani, ~45 min) | `profilo-1293` | ✅ | 24 s |  |  |
+| parte 13 di 125 (5 guardiani, ~45 min) | `spogliatoio-854` | ❌ NUOVO | 231 s | da guardare: probabile difetto del gioco o controllo da leggere | ✗ SCURI   teste definitive 7/7 · Kouame 18.3 reso 146,114,66 rif 132,77,47 / Moreno 14.4 reso 161,110,58 rif 143,80,47 / Costa 9.9 reso 132,90,54 rif 128,74,52  · fuori misura: Ousmane Ba(senza riferimento senza resa, pixel di pelle 0), Malik Johnson(senza riferimento senza resa, pixel di pelle 0) / |
+| parte 13 di 125 (5 guardiani, ~45 min) | `tocco-213` | ✅ | 257 s |  |  |
+| parte 13 di 125 (5 guardiani, ~45 min) | `indice-163` | ✅ | 17 s |  |  |
+| parte 12 di 125 (5 guardiani, ~45 min) | `procuratore-984` | ✅ | 66 s |  |  |
+| parte 12 di 125 (5 guardiani, ~45 min) | `spogliatoio-1292` | ✅ | 19 s |  |  |
+| parte 12 di 125 (5 guardiani, ~45 min) | `classifica-194` | ✅ | 251 s |  |  |
+| parte 12 di 125 (5 guardiani, ~45 min) | `anteprima-212` | ✅ | 99 s |  |  |
+| parte 04 di 125 (1 guardiani, ~49 min) | `nomi-219` | ✅ | 1789 s |  |  |
+| parte 06 di 125 (4 guardiani, ~45 min) | `esiti-218` | ✅ | 1168 s |  |  |
+| parte 06 di 125 (4 guardiani, ~45 min) | `volti-1029` | ✅ | 144 s |  |  |
+| parte 06 di 125 (4 guardiani, ~45 min) | `rinnovo-270` | ✅ | 36 s |  |  |
+| parte 06 di 125 (4 guardiani, ~45 min) | `simulata-272` | ✅ | 13 s |  |  |
+| parte 14 di 125 (5 guardiani, ~45 min) | `riproduci-175` | ✅ | 1372 s |  |  |
+| parte 14 di 125 (5 guardiani, ~45 min) | `promesse-873` | ✅ | 42 s |  |  |
+| parte 14 di 125 (5 guardiani, ~45 min) | `spogliatoio-871` | ✅ | 108 s |  |  |
+| parte 14 di 125 (5 guardiani, ~45 min) | `difesa-343` | ✅ | 233 s |  |  |
+| parte 14 di 125 (5 guardiani, ~45 min) | `store-236` | ✅ | 33 s |  |  |
+| parte 07 di 125 (3 guardiani, ~45 min) | `difesa-220` | ✅ | 1549 s |  |  |
+| parte 07 di 125 (3 guardiani, ~45 min) | `vincitore-2112` | ✅ | 176 s |  |  |
+| parte 07 di 125 (3 guardiani, ~45 min) | `ritocchi-302` | ✅ | 74 s |  |  |
+| parte 17 di 125 (6 guardiani, ~45 min) | `partita-rigiocata-194` | ✅ | 538 s |  |  |
+| parte 17 di 125 (6 guardiani, ~45 min) | `pelle-1043` | ✅ | 138 s |  |  |
+| parte 17 di 125 (6 guardiani, ~45 min) | `ritiro-489` | ✅ | 289 s |  |  |
+| parte 17 di 125 (6 guardiani, ~45 min) | `tiri-726` | ❌ NUOVO | 1634 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ tiri-726<br>✗ tiri-726<br>· verde: tiri fuori oltre la linea di fondo 1 su 3 (giro 1126: tutti) |
+| parte 17 di 125 (6 guardiani, ~45 min) | `ingresso-245` | ✅ | 158 s |  |  |
+| parte 17 di 125 (6 guardiani, ~45 min) | `rosa-228` | ✅ | 62 s |  |  |
+| parte 11 di 125 (6 guardiani, ~45 min) | `assist-298` | ✅ | 1324 s |  |  |
+| parte 11 di 125 (6 guardiani, ~45 min) | `punizione-fuori-1442` | ✅ | 346 s |  |  |
+| parte 11 di 125 (6 guardiani, ~45 min) | `stili-098-migrazione` | ✅ | 3 s |  |  |
+| parte 11 di 125 (6 guardiani, ~45 min) | `barra-221` | 🟧 noto | 211 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ barra-221 ROSSO<br>✗ barra-221 ROSSO |
+| parte 11 di 125 (6 guardiani, ~45 min) | `albo-340` | ✅ | 38 s |  |  |
+| parte 11 di 125 (6 guardiani, ~45 min) | `numeri-home` | ✅ | 11 s |  |  |
+| parte 09 di 125 (4 guardiani, ~45 min) | `chiusura-99` | ✅ | 1070 s |  |  |
+| parte 09 di 125 (4 guardiani, ~45 min) | `sotto-1368` | ✅ | 15 s |  |  |
+| parte 09 di 125 (4 guardiani, ~45 min) | `tunnel-285` | ✅ | 250 s |  |  |
+| parte 09 di 125 (4 guardiani, ~45 min) | `stadi-064` | ✅ | 23 s |  |  |
+| parte 18 di 125 (6 guardiani, ~45 min) | `coreografie-252` | ✅ | 1663 s |  |  |
+| parte 18 di 125 (6 guardiani, ~45 min) | `partita-1006` | ✅ | 35 s |  |  |
+| parte 18 di 125 (6 guardiani, ~45 min) | `rigori-1374` | ✅ | 168 s |  |  |
+| parte 18 di 125 (6 guardiani, ~45 min) | `teste-502` | 🟧 noto | 124 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ I lettura a fette = in un colpo 3/3 · testa dal… · ✓ J corpo vestito serializzabile (clone di three.… · ✗ C grana resa/figurina lisci 249·439·560·631 gio… · ✗ P pronte a 0 s 70/70 · a 5 s 70/70 (verde ≥ 30 … · ✓ D seconda sessione<br>✗ C grana resa/figurina lisci 249·439·560·631 giorno 0.65·0.83·0.79·0.82 mediana 0.79 · notte mediana 0.80 (verde ≥ 0.65) · controlli [[575,3.01],[9,0.55]] (atte…<br>✗ P pronte a 0 s 70/70 · a 5 s 70/70 (verde ≥ 30 e ≥ 60; rosso a 5 s ≤ 5) · prepartita 35 s · battito max nelle schermate d'attesa 314 ms (verde ≤ 250) · pre {"c…<br>teste-502 braccio VERDE: 3/5 come atteso — fuori: C P |
+| parte 18 di 125 (6 guardiani, ~45 min) | `pullman-204` | ✅ | 183 s |  |  |
+| parte 18 di 125 (6 guardiani, ~45 min) | `stat-279` | ✅ | 69 s |  |  |
+| parte 19 di 125 (7 guardiani, ~45 min) | `scene-221` | ✅ | 1137 s |  |  |
+| parte 19 di 125 (7 guardiani, ~45 min) | `panchina-1372` | ✅ | 183 s |  |  |
+| parte 19 di 125 (7 guardiani, ~45 min) | `recupero-coppa-718` | ✅ | 24 s |  |  |
+| parte 19 di 125 (7 guardiani, ~45 min) | `sw-cache-120` | ✅ | 93 s |  |  |
+| parte 19 di 125 (7 guardiani, ~45 min) | `gk-dive-sync` | ✅ | 193 s |  |  |
+| parte 19 di 125 (7 guardiani, ~45 min) | `neutro-287` | ✅ | 34 s |  |  |
+| parte 19 di 125 (7 guardiani, ~45 min) | `tabellino-lati` | ✅ | 6 s |  |  |
+| parte 20 di 125 (6 guardiani, ~45 min) | `scena3d-96` | 🟧 noto | 2348 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ scena3d-96 ROSSO (5)<br>✗ scena3d-96 ROSSO (5) |
+| parte 20 di 125 (6 guardiani, ~45 min) | `misura-433` | ✅ | 538 s |  |  |
+| parte 20 di 125 (6 guardiani, ~45 min) | `premiazione-434` | ✅ | 995 s |  |  |
+| parte 20 di 125 (6 guardiani, ~45 min) | `scene-sito-1202b` | ✅ | 67 s |  |  |
+| parte 20 di 125 (6 guardiani, ~45 min) | `ufficio-1169` | ✅ | 53 s |  |  |
+| parte 20 di 125 (6 guardiani, ~45 min) | `procuratore-253` | ✅ | 65 s |  |  |
+| parte 21 di 125 (6 guardiani, ~45 min) | `tpose-196` | ✅ | 734 s |  |  |
+| parte 21 di 125 (6 guardiani, ~45 min) | `misura-412` | ✅ | 27 s |  |  |
+| parte 21 di 125 (6 guardiani, ~45 min) | `premi-1533` | ✅ | 23 s |  |  |
+| parte 21 di 125 (6 guardiani, ~45 min) | `scene-919` | ✅ | 63 s |  |  |
+| parte 21 di 125 (6 guardiani, ~45 min) | `tuta-876` | ✅ | 108 s |  |  |
+| parte 21 di 125 (6 guardiani, ~45 min) | `intro-292` | ✅ | 85 s |  |  |
+| parte 22 di 125 (8 guardiani, ~45 min) | `bambini-236` | ✅ | 1304 s |  |  |
+| parte 22 di 125 (8 guardiani, ~45 min) | `mappa-unica` | ✅ | 0 s |  |  |
+| parte 22 di 125 (8 guardiani, ~45 min) | `piede-1371` | ✅ | 390 s |  |  |
+| parte 22 di 125 (8 guardiani, ~45 min) | `rumore-n470` | ✅ | 3 s |  |  |
+| parte 22 di 125 (8 guardiani, ~45 min) | `toast-scena-1307` | ✅ | 28 s |  |  |
+| parte 22 di 125 (8 guardiani, ~45 min) | `grafica-v2` | ✅ | 164 s |  |  |
+| parte 22 di 125 (8 guardiani, ~45 min) | `nomi-51` | ✅ | 41 s |  |  |
+| parte 22 di 125 (8 guardiani, ~45 min) | `chip-269` | ✅ | 11 s |  |  |
+| parte 23 di 125 (8 guardiani, ~45 min) | `consegna-103` | ❌ NUOVO | 1804 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ consegna-103 ROSSO<br>✗ consegna-103 ROSSO<br>· verde: 0 ingressi oltre 3u, 0 sospensioni oltre 3u, 2 salti D11 |
+| parte 23 di 125 (8 guardiani, ~45 min) | `inciampo-846` | ✅ | 565 s |  |  |
+| parte 23 di 125 (8 guardiani, ~45 min) | `panchina-2112` | ✅ | 40 s |  |  |
+| parte 23 di 125 (8 guardiani, ~45 min) | `replay-739` | ✅ | 0 s |  |  |
+| parte 23 di 125 (8 guardiani, ~45 min) | `sw-modelli-1417` | ✅ | 12 s |  |  |
+| parte 23 di 125 (8 guardiani, ~45 min) | `gk-miss-229` | ✅ | 174 s |  |  |
+| parte 23 di 125 (8 guardiani, ~45 min) | `presentazione-214` | ✅ | 19 s |  |  |
+| parte 23 di 125 (8 guardiani, ~45 min) | `witness-frameskip` | ✅ | 12 s |  |  |
+| parte 24 di 125 (8 guardiani, ~45 min) | `tunnel-245` | ❌ NUOVO | 1363 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✓ provincia       provincia · bocca x 0 telescopi… · ✓ comunale        comunale · bocca x 0 telescopic… · ✓ storico_it      storico_it · bocca x 0 telescop… · ✓ moderno_it      moderno_it · bocca x 0 telescop… · ✓ inglese         inglese · bocca x 0 cemento L0.… · ✓ tedesco         tedesco · bocca x 0 telescopico… · ✓ spagnolo        spagnolo · bocca x 0 telescopic… · ✗ sost-inglese    sostituzioni · entra 0/152 da [… · (+12)<br>✗ sost-inglese    sostituzioni · entra 0/152 da [-3.9,-34.4] · esce 0/453 fino a [27.69,-11.95]<br>ROSSO: sost-inglese: non giudicato: nessuna sostituzione «esce» ha attraversato la fascia dei cartelloni (5 tentativi) |
+| parte 24 di 125 (8 guardiani, ~45 min) | `incongruenze-659` | ✅ | 25 s |  |  |
+| parte 24 di 125 (8 guardiani, ~45 min) | `panchina-glb` | ✅ | 88 s |  |  |
+| parte 24 di 125 (8 guardiani, ~45 min) | `respinta-1275` | ✅ | 36 s |  |  |
+| parte 24 di 125 (8 guardiani, ~45 min) | `tabellone-1373` | ✅ | 48 s |  |  |
+| parte 24 di 125 (8 guardiani, ~45 min) | `cross-218` | ✅ | 189 s |  |  |
+| parte 24 di 125 (8 guardiani, ~45 min) | `cerimonie` | ✅ | 40 s |  |  |
+| parte 24 di 125 (8 guardiani, ~45 min) | `titolo-110` | ✅ | 9 s |  |  |
+| parte 25 di 125 (7 guardiani, ~45 min) | `schede-260` | ✅ | 1075 s |  |  |
+| parte 25 di 125 (7 guardiani, ~45 min) | `gesti-sguardi-992` | ❌ NUOVO | 180 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ UFFICIO GESTO verde · ✓ UFFICIO BUSTO verde · ✗ UFFICIO POSA verde · ✓ UFFICIO SGUARDO verde · ✓ UFFICIO rosso · ✓ UFFICIO errori di pagina 0/0 [] · ✗ FESTA SGUARDO verde · ✗ FESTA rosso · (+7)<br>✗ UFFICIO POSA verde: dopo il gesto polsi a [0.816,0.829] m (0,79-0,87), fermi: mani 1.47 cm · testa 0 cm (<= 0,5)<br>✗ FESTA SGUARDO verde: la testa si gira verso il marcatore · scarto medio 0.6° contro 67.9° della clip (almeno 35° in meno; il tetto del collo e' 46°)<br>✗ FESTA rosso: scarto medio 67.9° con la testa della clip (> 75) → il guardiano lo vede<br>ESITO gesti-sguardi-992: FAIL |
+| parte 25 di 125 (7 guardiani, ~45 min) | `nomi-368` | ✅ | 307 s |  |  |
+| parte 25 di 125 (7 guardiani, ~45 min) | `primo-avvio-401` | ✅ | 46 s |  |  |
+| parte 25 di 125 (7 guardiani, ~45 min) | `sorteggio-1021` | ✅ | 27 s |  |  |
+| parte 25 di 125 (7 guardiani, ~45 min) | `nomi-182` | ✅ | 272 s |  |  |
+| parte 25 di 125 (7 guardiani, ~45 min) | `l7-schermate` | ✅ | 21 s |  |  |
+| parte 26 di 125 (8 guardiani, ~45 min) | `esito-rete-301` | ✅ | 1436 s |  |  |
+| parte 26 di 125 (8 guardiani, ~45 min) | `gala-1029` | ✅ | 33 s |  |  |
+| parte 26 di 125 (8 guardiani, ~45 min) | `naz-1382` | ✅ | 21 s |  |  |
+| parte 26 di 125 (8 guardiani, ~45 min) | `presentazione-522` | ✅ | 50 s |  |  |
+| parte 26 di 125 (8 guardiani, ~45 min) | `serata-492` | ✅ | 18 s |  |  |
+| parte 26 di 125 (8 guardiani, ~45 min) | `volo-482` | 🟨 noto runner | 572 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ braccio verde · ✗ braccio rosso · ✗ volo-482 ROSSO<br>✗ braccio verde: corsa — non giudicato: 56 fotogrammi della scena del tiro, 1 della corsa, gesto visto (servono 6 · 3 · visto) / piazzato — non giudicato: 41 fot…<br>✗ braccio rosso: corsa — non giudicato: 64 fotogrammi della scena del tiro, 1 della corsa, gesto visto (servono 6 · 3 · visto) / piazzato — non giudicato: 48 fot…<br>✗ volo-482 ROSSO<br>❌ volo-482 ROSSO |
+| parte 26 di 125 (8 guardiani, ~45 min) | `disappunto` | ✅ | 34 s |  |  |
+| parte 26 di 125 (8 guardiani, ~45 min) | `crea-home-295` | ✅ | 8 s |  |  |
+| parte 28 di 125 (8 guardiani, ~45 min) | `piede-598` | ✅ | 2028 s |  |  |
+| parte 28 di 125 (8 guardiani, ~45 min) | `finalizzatore-415` | ✅ | 496 s |  |  |
+| parte 28 di 125 (8 guardiani, ~45 min) | `mister-583` | ✅ | 6 s |  |  |
+| parte 28 di 125 (8 guardiani, ~45 min) | `portiere-525` | ✅ | 1277 s |  |  |
+| parte 28 di 125 (8 guardiani, ~45 min) | `scambio-1025` | ✅ | 155 s |  |  |
+| parte 28 di 125 (8 guardiani, ~45 min) | `tunnel-1048` | ✅ | 308 s |  |  |
+| parte 28 di 125 (8 guardiani, ~45 min) | `momento-173` | ✅ | 102 s |  |  |
+| parte 28 di 125 (8 guardiani, ~45 min) | `crediti-254` | ✅ | 6 s |  |  |
+| parte 27 di 125 (7 guardiani, ~45 min) | `ball-jump-census` | ✅ | 1254 s |  |  |
+| parte 27 di 125 (7 guardiani, ~45 min) | `firma-1029` | ✅ | 40 s |  |  |
+| parte 27 di 125 (7 guardiani, ~45 min) | `misura-233` | ✅ | 191 s |  |  |
+| parte 27 di 125 (7 guardiani, ~45 min) | `predestinato-649` | ✅ | 3 s |  |  |
+| parte 27 di 125 (7 guardiani, ~45 min) | `scene-918` | ✅ | 12 s |  |  |
+| parte 27 di 125 (7 guardiani, ~45 min) | `tuta-1106` | ✅ | 42 s |  |  |
+| parte 27 di 125 (7 guardiani, ~45 min) | `conduci-242` | ✅ | 100 s |  |  |
+| parte 30 di 125 (9 guardiani, ~45 min) | `solo-highlight-166` | ✅ | 619 s |  |  |
+| parte 30 di 125 (9 guardiani, ~45 min) | `dita-1029` | ✅ | 26 s |  |  |
+| parte 30 di 125 (9 guardiani, ~45 min) | `guance-1047` | ✅ | 110 s |  |  |
+| parte 30 di 125 (9 guardiani, ~45 min) | `offerte-1000` | ✅ | 0 s |  |  |
+| parte 30 di 125 (9 guardiani, ~45 min) | `pulsante-477` | ✅ | 162 s |  |  |
+| parte 30 di 125 (9 guardiani, ~45 min) | `stat-1385` | ✅ | 21 s |  |  |
+| parte 30 di 125 (9 guardiani, ~45 min) | `tiro-caricato` | ✅ | 217 s |  |  |
+| parte 30 di 125 (9 guardiani, ~45 min) | `presentazione-200` | ✅ | 39 s |  |  |
+| parte 30 di 125 (9 guardiani, ~45 min) | `offerte-351` | ✅ | 4 s |  |  |
+| parte 29 di 125 (8 guardiani, ~45 min) | `presentazione-225` | ✅ | 970 s |  |  |
+| parte 29 di 125 (8 guardiani, ~45 min) | `festa-882` | ❌ NUOVO | 276 s | da guardare: probabile difetto del gioco o controllo da leggere | ✗ MUSICA    0/0 / ✓ ERRORI    [] / festa-882: FAIL |
+| parte 29 di 125 (8 guardiani, ~45 min) | `memoria-780` | ✅ | 10 s |  |  |
+| parte 29 di 125 (8 guardiani, ~45 min) | `pizzetto-667` | ✅ | 172 s |  |  |
+| parte 29 di 125 (8 guardiani, ~45 min) | `saltato-1288` | ✅ | 135 s |  |  |
+| parte 29 di 125 (8 guardiani, ~45 min) | `torri-504` | ✅ | 60 s |  |  |
+| parte 29 di 125 (8 guardiani, ~45 min) | `partita-336` | ✅ | 101 s |  |  |
+| parte 29 di 125 (8 guardiani, ~45 min) | `toast-247` | ✅ | 18 s |  |  |
+| parte 31 di 125 (9 guardiani, ~45 min) | `spazio-296` | ✅ | 722 s |  |  |
+| parte 31 di 125 (9 guardiani, ~45 min) | `ct-595` | ✅ | 27 s |  |  |
+| parte 31 di 125 (9 guardiani, ~45 min) | `giro-671` | ✅ | 0 s |  |  |
+| parte 31 di 125 (9 guardiani, ~45 min) | `notte-519` | ✅ | 11 s |  |  |
+| parte 31 di 125 (9 guardiani, ~45 min) | `promesse-875` | ✅ | 37 s |  |  |
+| parte 31 di 125 (9 guardiani, ~45 min) | `spogliatoio-879` | ✅ | 120 s |  |  |
+| parte 31 di 125 (9 guardiani, ~45 min) | `lotteria-191` | ✅ | 417 s |  |  |
+| parte 31 di 125 (9 guardiani, ~45 min) | `calendario-offerte-195` | ✅ | 23 s |  |  |
+| parte 31 di 125 (9 guardiani, ~45 min) | `test:logic` | ✅ | 3 s |  |  |
+| parte 32 di 125 (9 guardiani, ~45 min) | `validate-situations` | ✅ | 777 s |  |  |
+| parte 32 di 125 (9 guardiani, ~45 min) | `cross-area-1281` | ✅ | 516 s |  |  |
+| parte 32 di 125 (9 guardiani, ~45 min) | `ginocchia-1406` | ✅ | 105 s |  |  |
+| parte 32 di 125 (9 guardiani, ~45 min) | `nomi-scrittori-696` | ✅ | 0 s |  |  |
+| parte 32 di 125 (9 guardiani, ~45 min) | `proc-1387` | ✅ | 23 s |  |  |
+| parte 32 di 125 (9 guardiani, ~45 min) | `spinte-773` | ✅ | 8 s |  |  |
+| parte 32 di 125 (9 guardiani, ~45 min) | `rassegna-202` | ❌ NUOVO | 408 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ rassegna-202 ROSSO<br>✗ rassegna-202 ROSSO |
+| parte 32 di 125 (9 guardiani, ~45 min) | `piazzati-eroe` | ✅ | 47 s |  |  |
+| parte 32 di 125 (9 guardiani, ~45 min) | `lessico-218` | ✅ | 3 s |  |  |
+| parte 33 di 125 (9 guardiani, ~45 min) | `colori-286` | ✅ | 408 s |  |  |
+| parte 33 di 125 (9 guardiani, ~45 min) | `cronaca-testo-533` | ✅ | 66 s |  |  |
+| parte 33 di 125 (9 guardiani, ~45 min) | `gesto-1224` | ✅ | 201 s |  |  |
+| parte 33 di 125 (9 guardiani, ~45 min) | `nomi-453` | ✅ | 21 s |  |  |
+| parte 33 di 125 (9 guardiani, ~45 min) | `privacy-542` | ✅ | 59 s |  |  |
+| parte 33 di 125 (9 guardiani, ~45 min) | `spazio-1204` | ✅ | 515 s |  |  |
+| parte 33 di 125 (9 guardiani, ~45 min) | `piede-cross-p1b2` | ✅ | 270 s |  |  |
+| parte 33 di 125 (9 guardiani, ~45 min) | `pressing-143` | ✅ | 23 s |  |  |
+| parte 33 di 125 (9 guardiani, ~45 min) | `gesti-copertura-96` | ✅ | 8 s |  |  |
+| parte 34 di 125 (9 guardiani, ~45 min) | `intervista-231` | ✅ | 623 s |  |  |
+| parte 34 di 125 (9 guardiani, ~45 min) | `crea-1295` | ✅ | 19 s |  |  |
+| parte 34 di 125 (9 guardiani, ~45 min) | `gesti-884` | ✅ | 45 s |  |  |
+| parte 34 di 125 (9 guardiani, ~45 min) | `nomi-1438` | ✅ | 59 s |  |  |
+| parte 34 di 125 (9 guardiani, ~45 min) | `prima-giornata-371` | ✅ | 49 s |  |  |
+| parte 34 di 125 (9 guardiani, ~45 min) | `soprannomi-460` | ✅ | 135 s |  |  |
+| parte 34 di 125 (9 guardiani, ~45 min) | `simula-215` | ✅ | 243 s |  |  |
+| parte 34 di 125 (9 guardiani, ~45 min) | `staff-356` | ✅ | 25 s |  |  |
+| parte 34 di 125 (9 guardiani, ~45 min) | `gesti-motore-068` | ✅ | 7 s |  |  |
+| parte 35 di 125 (9 guardiani, ~45 min) | `camera-241` | ✅ | 668 s |  |  |
+| parte 35 di 125 (9 guardiani, ~45 min) | `corpi-portiere-1411` | ❌ NUOVO | 285 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ CORPI-PORTIERE-1411<br>✗ CORPI-PORTIERE-1411: FALLITO<br>BRACCI verde+rosso · MOTIVO VERDE gi0 giudicato: 0 campioni col portiere nel gesto, esito undefined · VERDE gi0 distanz… |
+| parte 35 di 125 (9 guardiani, ~45 min) | `gavettone-930` | ❌ NUOVO | 91 s | da guardare: probabile difetto del gioco o controllo da leggere | ROSSO tu       fot 17 inc 273 · NASCOSTE 0.179 ✗ · DAVANTI 0.017 ✗ · BOCCA 0.17 · CIMA null ✗ / ROSSO compagno fot 15 inc 266 · NASCOSTE 0.041 · DAVANTI 0.022 ✗ · BOCCA 0.81 · CIMA null ✗ / FAIL |
+| parte 35 di 125 (9 guardiani, ~45 min) | `nebbia-2112` | ✅ | 66 s |  |  |
+| parte 35 di 125 (9 guardiani, ~45 min) | `pressione-1492` | ✅ | 617 s |  |  |
+| parte 35 di 125 (9 guardiani, ~45 min) | `simula-1520` | ✅ | 31 s |  |  |
+| parte 35 di 125 (9 guardiani, ~45 min) | `volti-neri-515` | ✅ | 903 s |  |  |
+| parte 35 di 125 (9 guardiani, ~45 min) | `convocazione-235` | ✅ | 20 s |  |  |
+| parte 35 di 125 (9 guardiani, ~45 min) | `scena-motore-147` | 🟧 noto | 1008 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ scena-motore-147<br>✗ scena-motore-147<br>· zona di partenza senza il punto del motore: {"min":47,"tipo":"conclusione","pr":"low","text":"💥 Palla buona al limit… |
+| parte 08 di 125 (3 guardiani, ~45 min) | `coreografie-244` | ⛔ non giudicato | 2760 s | tempo scaduto sul runner (parte interrotta o non partita) | esiti: ✗ coreografie-244<br>✗ coreografie-244<br>· fps non misurati {"verde":1.79,"fotogrammi":[350,null]} |
+| parte 08 di 125 (3 guardiani, ~45 min) | `tunnel-585` | ⛔ non giudicato | 0 s | tempo scaduto sul runner (parte interrotta o non partita) | bilancio della parte esaurito prima della partenza |
+| parte 08 di 125 (3 guardiani, ~45 min) | `avvicinamento-61` | ⛔ non giudicato | 0 s | tempo scaduto sul runner (parte interrotta o non partita) | bilancio della parte esaurito prima della partenza |
+| parte 36 di 125 (9 guardiani, ~45 min) | `salienti-246` | ✅ | 770 s |  |  |
+| parte 36 di 125 (9 guardiani, ~45 min) | `corpi-657` | ✅ | 336 s |  |  |
+| parte 36 di 125 (9 guardiani, ~45 min) | `gavettone-895` | ✅ | 446 s |  |  |
+| parte 36 di 125 (9 guardiani, ~45 min) | `nazionale-ko-793` | ✅ | 694 s |  |  |
+| parte 36 di 125 (9 guardiani, ~45 min) | `pressing-alto-1286` | ✅ | 377 s |  |  |
+| parte 36 di 125 (9 guardiani, ~45 min) | `sguardo-891` | ✅ | 54 s |  |  |
+| parte 36 di 125 (9 guardiani, ~45 min) | `volti-gpu-590` | ✅ | 131 s |  |  |
+| parte 36 di 125 (9 guardiani, ~45 min) | `fisarmonica-341` | ✅ | 22 s |  |  |
+| parte 36 di 125 (9 guardiani, ~45 min) | `riquadro-euro-105` | ✅ | 11 s |  |  |
+| parte 37 di 125 (9 guardiani, ~45 min) | `portiere-252` | ❌ NUOVO | 896 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ portiere-252 ROSSO — verde KO su gi67 success (…<br>✗ portiere-252 ROSSO — verde KO su gi67 success (verso) · rosso gi16 non giudicato: bruciapelo (< 0.2 s)<br>BRACCIO verde+rosso · MOTIVO verde KO su gi67 success (verso) · rosso gi16 non giudicato: bruciapelo (< 0.2 s) |
+| parte 37 di 125 (9 guardiani, ~45 min) | `corpi-1525` | ✅ | 149 s |  |  |
+| parte 37 di 125 (9 guardiani, ~45 min) | `gavettone-887` | ✅ | 92 s |  |  |
+| parte 37 di 125 (9 guardiani, ~45 min) | `nazionale-giocata-768` | ✅ | 525 s |  |  |
+| parte 37 di 125 (9 guardiani, ~45 min) | `presidente-724` | ✅ | 7 s |  |  |
+| parte 37 di 125 (9 guardiani, ~45 min) | `sguardo-564` | ❌ NUOVO | 73 s | da guardare: probabile difetto del gioco o controllo da leggere | misura-564 braccio VERDE: 1 rossi / ✗ B casa-mister: sguardo 4.4..10.3° fuori da [-6, 10] / ESITO: ROSSO (il verde deve passare) |
+| parte 37 di 125 (9 guardiani, ~45 min) | `volti-difesa-520` | ✅ | 250 s |  |  |
+| parte 37 di 125 (9 guardiani, ~45 min) | `offerta-249` | ✅ | 23 s |  |  |
+| parte 37 di 125 (9 guardiani, ~45 min) | `stile-unico-75` | ✅ | 10 s |  |  |
+| parte 38 di 125 (8 guardiani, ~45 min) | `pagella-75` | 🟧 noto | 802 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ pagella-75<br>✗ pagella-75: verde: nessuna partita con un gol dell'eroe in gioco fluido (il caso non e' esercitato) · rosso: nessuna divergenza (il guardiano guarda a vuoto)<br>❌ pagella-75: verde: nessuna partita con un gol dell'eroe in gioco fluido (il caso non e' esercitato) · rosso: nessuna … |
+| parte 38 di 125 (8 guardiani, ~45 min) | `cornice-408` | ✅ | 165 s |  |  |
+| parte 38 di 125 (8 guardiani, ~45 min) | `fuori-712` | ✅ | 68 s |  |  |
+| parte 38 di 125 (8 guardiani, ~45 min) | `nastro-835` | ✅ | 123 s |  |  |
+| parte 38 di 125 (8 guardiani, ~45 min) | `presentazione-1313` | ✅ | 47 s |  |  |
+| parte 38 di 125 (8 guardiani, ~45 min) | `serata-314` | ✅ | 23 s |  |  |
+| parte 38 di 125 (8 guardiani, ~45 min) | `volano-366` | ✅ | 192 s |  |  |
+| parte 38 di 125 (8 guardiani, ~45 min) | `badge-255` | ❌ NUOVO | 49 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ badge-255<br>✗ badge-255<br>· 360 verde: il badge non svanisce dopo 10 s null |
+| parte 39 di 125 (8 guardiani, ~45 min) | `schede-234` | ✅ | 425 s |  |  |
+| parte 39 di 125 (8 guardiani, ~45 min) | `coppa-soste-728` | ✅ | 61 s |  |  |
+| parte 39 di 125 (8 guardiani, ~45 min) | `fumo-1029` | ✅ | 16 s |  |  |
+| parte 39 di 125 (8 guardiani, ~45 min) | `mvp-1432` | ✅ | 17 s |  |  |
+| parte 39 di 125 (8 guardiani, ~45 min) | `presentatori-figurine` | ✅ | 28 s |  |  |
+| parte 39 di 125 (8 guardiani, ~45 min) | `senza-scipy-776` | ✅ | 71 s |  |  |
+| parte 39 di 125 (8 guardiani, ~45 min) | `visi-491` | ✅ | 279 s |  |  |
+| parte 39 di 125 (8 guardiani, ~45 min) | `squalifica-222` | ✅ | 55 s |  |  |
+| parte 41 di 125 (8 guardiani, ~45 min) | `giornale-244` | ✅ | 1073 s |  |  |
+| parte 41 di 125 (8 guardiani, ~45 min) | `coppa-1297` | ✅ | 32 s |  |  |
+| parte 41 di 125 (8 guardiani, ~45 min) | `forza-kind-817` | ✅ | 81 s |  |  |
+| parte 41 di 125 (8 guardiani, ~45 min) | `musica-316` | ✅ | 48 s |  |  |
+| parte 41 di 125 (8 guardiani, ~45 min) | `presa-comoda-1410` | ❌ NUOVO | 290 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ PRESA-COMODA-1410<br>✗ PRESA-COMODA-1410: FALLITO<br>BRACCI verde+rosso · MOTIVO VERDE gi7 giudicato: 148 campioni, esito undefined, pallone alle mani false · VERDE gi7 all… |
+| parte 41 di 125 (8 guardiani, ~45 min) | `segni-866` | ✅ | 140 s |  |  |
+| parte 41 di 125 (8 guardiani, ~45 min) | `vesti-1521` | ✅ | 112 s |  |  |
+| parte 41 di 125 (8 guardiani, ~45 min) | `ruleta` | 🟧 noto | 70 s | da guardare: probabile difetto del gioco o controllo da leggere | ok   #92/0: pallone al piede durante la ruleta (distanza massima 0.56 u) / NO   #92/1 «Finta e scatto»: la finta prima del tiro (sombrero → — → kick → —) / RULETA: FALLITO (1) |
+| parte 43 di 125 (8 guardiani, ~45 min) | `dribbling-226` | ✅ | 1939 s |  |  |
+| parte 43 di 125 (8 guardiani, ~45 min) | `contratto-1532` | ✅ | 44 s |  |  |
+| parte 43 di 125 (8 guardiani, ~45 min) | `fluidita-1331` | ✅ | 150 s |  |  |
+| parte 43 di 125 (8 guardiani, ~45 min) | `mondiale-713` | ✅ | 19 s |  |  |
+| parte 43 di 125 (8 guardiani, ~45 min) | `prepartita-1256` | ✅ | 89 s |  |  |
+| parte 43 di 125 (8 guardiani, ~45 min) | `scheletri-1029` | ✅ | 47 s |  |  |
+| parte 43 di 125 (8 guardiani, ~45 min) | `ufficio-862` | ✅ | 88 s |  |  |
+| parte 43 di 125 (8 guardiani, ~45 min) | `pallino-278` | ✅ | 78 s |  |  |
+| parte 44 di 125 (8 guardiani, ~45 min) | `contatto-103` | ❌ NUOVO | 579 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ contatto-103 ROSSO<br>✗ contatto-103 ROSSO<br>BRACCIO verde+rosso · MOTIVO rosso: il difetto non si vede |
+| parte 44 di 125 (8 guardiani, ~45 min) | `contrasto-camera-1280` | ✅ | 55 s |  |  |
+| parte 44 di 125 (8 guardiani, ~45 min) | `fixture-727` | ✅ | 0 s |  |  |
+| parte 44 di 125 (8 guardiani, ~45 min) | `mondiale-706` | ✅ | 8 s |  |  |
+| parte 44 di 125 (8 guardiani, ~45 min) | `prepartita-1240` | ✅ | 32 s |  |  |
+| parte 44 di 125 (8 guardiani, ~45 min) | `schede-1369` | ✅ | 73 s |  |  |
+| parte 44 di 125 (8 guardiani, ~45 min) | `ufficio-1311` | ✅ | 32 s |  |  |
+| parte 44 di 125 (8 guardiani, ~45 min) | `web-237` | ✅ | 73 s |  |  |
+| parte 42 di 125 (8 guardiani, ~45 min) | `tempo-138` | ✅ | 559 s |  |  |
+| parte 42 di 125 (8 guardiani, ~45 min) | `controlli-lunghi-541` | ✅ | 0 s |  |  |
+| parte 42 di 125 (8 guardiani, ~45 min) | `folla-1312` | ✅ | 38 s |  |  |
+| parte 42 di 125 (8 guardiani, ~45 min) | `motivo-1531` | ✅ | 36 s |  |  |
+| parte 42 di 125 (8 guardiani, ~45 min) | `presa-1022` | ✅ | 76 s |  |  |
+| parte 42 di 125 (8 guardiani, ~45 min) | `scossa-548` | ✅ | 174 s |  |  |
+| parte 42 di 125 (8 guardiani, ~45 min) | `velo-578` | ✅ | 393 s |  |  |
+| parte 42 di 125 (8 guardiani, ~45 min) | `home-335` | ✅ | 44 s |  |  |
+| parte 40 di 125 (8 guardiani, ~45 min) | `patto-238` | ✅ | 584 s |  |  |
+| parte 40 di 125 (8 guardiani, ~45 min) | `coppa-662` | ✅ | 258 s |  |  |
+| parte 40 di 125 (8 guardiani, ~45 min) | `forza-kind-828` | ❌ NUOVO | 194 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ braccio verde · ✓ braccio rosso · ✗ forza-kind-828 ROSSO<br>✗ braccio verde: gi0 wide: nessun dispatch (non giudicato) · gi61 wide: nessun dispatch (non giudicato)<br>✗ forza-kind-828 ROSSO<br>❌ forza-kind-828 ROSSO |
+| parte 40 di 125 (8 guardiani, ~45 min) | `musica-avvio-430` | ✅ | 244 s |  |  |
+| parte 40 di 125 (8 guardiani, ~45 min) | `presa-cross-1408` | ❌ NUOVO | 296 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ PRESA-CROSS-1408<br>✗ PRESA-CROSS-1408: FALLITO<br>BRACCI verde+rosso · MOTIVO VERDE gi16 giudicato: 137 campioni, esito undefined, pallone alle mani false · VERDE gi16 a… |
+| parte 40 di 125 (8 guardiani, ~45 min) | `seguaci-853` | ✅ | 92 s |  |  |
+| parte 40 di 125 (8 guardiani, ~45 min) | `vesti-1522` | ❌ NUOVO | 115 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ vesti-1521 ROSSO<br>✗ vesti-1521 ROSSO<br>❌ vesti-1521 ROSSO |
+| parte 40 di 125 (8 guardiani, ~45 min) | `busta-199` | ✅ | 52 s |  |  |
+| parte 46 di 125 (8 guardiani, ~45 min) | `esiti-96` | 🟨 noto runner | 993 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ esiti-96 FAIL<br>✗ esiti-96 FAIL<br>❌ esiti-96 FAIL |
+| parte 46 di 125 (8 guardiani, ~45 min) | `conferma-1541` | ✅ | 8 s |  |  |
+| parte 46 di 125 (8 guardiani, ~45 min) | `fine-1296` | ✅ | 27 s |  |  |
+| parte 46 di 125 (8 guardiani, ~45 min) | `mister-622` | ✅ | 83 s |  |  |
+| parte 46 di 125 (8 guardiani, ~45 min) | `portiere-688` | ✅ | 313 s |  |  |
+| parte 46 di 125 (8 guardiani, ~45 min) | `scambio-1031` | ✅ | 279 s |  |  |
+| parte 46 di 125 (8 guardiani, ~45 min) | `tunnel-1055` | ✅ | 152 s |  |  |
+| parte 46 di 125 (8 guardiani, ~45 min) | `agente-198` | ✅ | 68 s |  |  |
+| parte 45 di 125 (8 guardiani, ~45 min) | `marcatore-325` | ✅ | 2060 s |  |  |
+| parte 45 di 125 (8 guardiani, ~45 min) | `confronto-531` | ✅ | 60 s |  |  |
+| parte 45 di 125 (8 guardiani, ~45 min) | `fine-1304` | ✅ | 405 s |  |  |
+| parte 45 di 125 (8 guardiani, ~45 min) | `mister-77` | ✅ | 343 s |  |  |
+| parte 45 di 125 (8 guardiani, ~45 min) | `portiere-702` | ✅ | 2525 s |  |  |
+| parte 45 di 125 (8 guardiani, ~45 min) | `scarpino-1016` | ✅ | 14 s |  |  |
+| parte 45 di 125 (8 guardiani, ~45 min) | `tunnel-1226` | ✅ | 181 s |  |  |
+| parte 45 di 125 (8 guardiani, ~45 min) | `piede-preferito` | ✅ | 89 s |  |  |
+| parte 47 di 125 (9 guardiani, ~45 min) | `gigante-212` | ✅ | 904 s |  |  |
+| parte 47 di 125 (9 guardiani, ~45 min) | `compila-1466` | ✅ | 14 s |  |  |
+| parte 47 di 125 (9 guardiani, ~45 min) | `figlio-857` | ✅ | 25 s |  |  |
+| parte 47 di 125 (9 guardiani, ~45 min) | `mister-1248` | ✅ | 28 s |  |  |
+| parte 47 di 125 (9 guardiani, ~45 min) | `portiere-1405` | ✅ | 32 s |  |  |
+| parte 47 di 125 (9 guardiani, ~45 min) | `salto-scena-1231` | ✅ | 656 s |  |  |
+| parte 47 di 125 (9 guardiani, ~45 min) | `trofeo-oro` | ✅ | 2 s |  |  |
+| parte 47 di 125 (9 guardiani, ~45 min) | `momento-194` | ✅ | 112 s |  |  |
+| parte 47 di 125 (9 guardiani, ~45 min) | `rinvio-coppe-107` | ✅ | 17 s |  |  |
+| parte 48 di 125 (9 guardiani, ~45 min) | `schede-259` | ✅ | 540 s |  |  |
+| parte 48 di 125 (9 guardiani, ~45 min) | `club-1381` | ✅ | 22 s |  |  |
+| parte 48 di 125 (9 guardiani, ~45 min) | `festa-848` | ✅ | 113 s |  |  |
+| parte 48 di 125 (9 guardiani, ~45 min) | `memoria-1076` | ✅ | 63 s |  |  |
+| parte 48 di 125 (9 guardiani, ~45 min) | `pixel-1461` | ✅ | 17 s |  |  |
+| parte 48 di 125 (9 guardiani, ~45 min) | `sala-1360` | ✅ | 74 s |  |  |
+| parte 48 di 125 (9 guardiani, ~45 min) | `torri-497` | ✅ | 84 s |  |  |
+| parte 48 di 125 (9 guardiani, ~45 min) | `scatto-305` | ✅ | 130 s |  |  |
+| parte 48 di 125 (9 guardiani, ~45 min) | `nomi-190` | ✅ | 47 s |  |  |
+| parte 49 di 125 (10 guardiani, ~45 min) | `allargati-423` | ✅ | 724 s |  |  |
+| parte 49 di 125 (10 guardiani, ~45 min) | `clic-737` | ✅ | 60 s |  |  |
+| parte 49 di 125 (10 guardiani, ~45 min) | `festa-387` | ❌ NUOVO | 121 s | da guardare: probabile difetto del gioco o controllo da leggere | [NO ] rosso 7 EFFETTI — {"cel":true,"morale":5,"pop":3,"voce":true,"foto":false,"fotoKB":0} · riquadro 0 · errori [] / rosso: effetti applicati subito senza foto {"cel":true,"morale":5,"pop":3,"voce":true,"foto":false,"fotoKB":0} / festa-387: ROSSO — verde NON passa · rosso cade sulla scena e sulla  |
+| parte 49 di 125 (10 guardiani, ~45 min) | `matrimonio-708` | ✅ | 11 s |  |  |
+| parte 49 di 125 (10 guardiani, ~45 min) | `piede-700` | ✅ | 367 s |  |  |
+| parte 49 di 125 (10 guardiani, ~45 min) | `saghe-877` | ✅ | 0 s |  |  |
+| parte 49 di 125 (10 guardiani, ~45 min) | `toast-scene-1308` | ✅ | 25 s |  |  |
+| parte 49 di 125 (10 guardiani, ~45 min) | `buildup-sync` | ❌ NUOVO | 166 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ gi  8/az0 · fotogrammi  23 · salto max  26.8u (… · ✗ gi 12/az1 · fotogrammi  26 · salto max  16.9u (… · ✗ gi 40/az0 · fotogrammi  24 · salto max  25.1u (… · ✗ gi 40/az1 · fotogrammi  34 · salto max  14.6u (… · ✗ gi 83/az0 · fotogrammi  37 · salto max   4.0u (… · ✗ gi 84/az0 · fotogrammi  40 · salto max  37.8u (… · ✗ FAIL — 6<br>✗ gi  8/az0 · fotogrammi  23 · salto max  26.8u (INGRESSO→pass)    · palla   16.0u · eroe   10.1u · rapporto 0.88 · conduzione 5 fr (palla 3.3u / eroe 2.9u) · ti…<br>✗ gi 12/az1 · fotogrammi  26 · salto max  16.9u (INGRESSO→carry)   · palla    8.2u · eroe    7.7u · rapporto 1.00 · conduzione 9 fr (palla 1.2u / eroe 1.2u) · ti…<br>… |
+| parte 49 di 125 (10 guardiani, ~45 min) | `replay` | ✅ | 34 s |  |  |
+| parte 49 di 125 (10 guardiani, ~45 min) | `avversario-106` | ✅ | 3 s |  |  |
+| parte 50 di 125 (10 guardiani, ~45 min) | `intercetto-291` | ❌ NUOVO | 635 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ intercetto-291 · verde<br>✗ intercetto-291 · verde: 8 scene su 10 verso la porta avversaria (sbagliate 0, ferme 2) · rosso CIECO: solo 4 scene sbagliate su 10 con __CPM_NO_G291<br>❌ intercetto-291 · verde: 8 scene su 10 verso la porta avversaria (sbagliate 0, ferme 2) · rosso CIECO: solo 4 scene sb… |
+| parte 50 di 125 (10 guardiani, ~45 min) | `classifica-919` | ✅ | 13 s |  |  |
+| parte 50 di 125 (10 guardiani, ~45 min) | `ferma-salto` | ❌ NUOVO | 7 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ROSSO<br>✗ ROSSO: A avvio: tasto spento / B avvio: tasto spento<br>❌ ROSSO: A avvio: tasto spento / B avvio: tasto spento |
+| parte 50 di 125 (10 guardiani, ~45 min) | `maglia-868` | ✅ | 144 s |  |  |
+| parte 50 di 125 (10 guardiani, ~45 min) | `piano-381` | ✅ | 238 s |  |  |
+| parte 50 di 125 (10 guardiani, ~45 min) | `rivale-378` | ✅ | 6 s |  |  |
+| parte 50 di 125 (10 guardiani, ~45 min) | `titolo-1434` | ✅ | 35 s |  |  |
+| parte 50 di 125 (10 guardiani, ~45 min) | `home-298` | ✅ | 120 s |  |  |
+| parte 50 di 125 (10 guardiani, ~45 min) | `figurine-208` | ✅ | 25 s |  |  |
+| parte 50 di 125 (10 guardiani, ~45 min) | `trenino-317` | ❌ NUOVO | 10 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ vagone di soli documenti · ✓ ricomposto senza src/ · ✓ file non coperto (lib/harness) · ✓ package.json, solo uno script cambiato · ✓ package.json, dipendenze cambiate · ✓ ci-runner.mjs · ✗ percorso D interrotto · ✗ ROSSO · (+52)<br>✗ percorso D interrotto: fatal: ambiguous argument 'refs/tags/v7.999.657^{commit}': unknown revision or path not in the working tree.<br>✗ ROSSO: 1 controlli falliti<br>❌ ROSSO: 1 controlli falliti |
+| parte 51 di 125 (10 guardiani, ~45 min) | `recupero-202` | ✅ | 350 s |  |  |
+| parte 51 di 125 (10 guardiani, ~45 min) | `chiusura-665` | ✅ | 240 s |  |  |
+| parte 51 di 125 (10 guardiani, ~45 min) | `fascia-434` | ✅ | 48 s |  |  |
+| parte 51 di 125 (10 guardiani, ~45 min) | `macchie-556` | ✅ | 257 s |  |  |
+| parte 51 di 125 (10 guardiani, ~45 min) | `pers-1388` | ✅ | 22 s |  |  |
+| parte 51 di 125 (10 guardiani, ~45 min) | `ritiro-968` | ✅ | 237 s |  |  |
+| parte 51 di 125 (10 guardiani, ~45 min) | `tiro-murato-1349` | ✅ | 30 s |  |  |
+| parte 51 di 125 (10 guardiani, ~45 min) | `home-199` | ✅ | 84 s |  |  |
+| parte 51 di 125 (10 guardiani, ~45 min) | `formazioni-204` | ✅ | 29 s |  |  |
+| parte 51 di 125 (10 guardiani, ~45 min) | `interviste-211` | ✅ | 7 s |  |  |
+| parte 53 di 125 (9 guardiani, ~45 min) | `pc-tablet-292` | ✅ | 878 s |  |  |
+| parte 53 di 125 (9 guardiani, ~45 min) | `cessione-870` | ✅ | 46 s |  |  |
+| parte 53 di 125 (9 guardiani, ~45 min) | `fallo-631` | ✅ | 416 s |  |  |
+| parte 53 di 125 (9 guardiani, ~45 min) | `lettori-813` | ✅ | 110 s |  |  |
+| parte 53 di 125 (9 guardiani, ~45 min) | `patto-872` | ✅ | 409 s |  |  |
+| parte 53 di 125 (9 guardiani, ~45 min) | `riquadro-parata-2112` | ✅ | 478 s |  |  |
+| parte 53 di 125 (9 guardiani, ~45 min) | `testo-grande-400` | ✅ | 326 s |  |  |
+| parte 53 di 125 (9 guardiani, ~45 min) | `moves-budget` | ✅ | 138 s |  |  |
+| parte 53 di 125 (9 guardiani, ~45 min) | `finestra-230` | ✅ | 35 s |  |  |
+| parte 54 di 125 (9 guardiani, ~45 min) | `testa-342` | ❌ NUOVO | 461 s | da guardare: probabile difetto del gioco o controllo da leggere | ok   gi134 a0 (difensivo): dCont 0.21 · scPicco 0 · peso 0.98 · scatto 8.99 · scivolo 0.03 / NO   gi171 a0 (tuffo): frustata della clip a 0.23 s dal contatto (oltre ±0.08) · peso del gesto al contatto 0.42 < 0.6 · scatto della testa 977.65 u/s > 14 / braccio VERDE: 6/11 scene dentro le soglie — FALL |
+| parte 54 di 125 (9 guardiani, ~45 min) | `camera-nero-792` | ❌ NUOVO | 1014 s | da guardare: probabile difetto del gioco o controllo da leggere | scatti dopo attesa 17 · SCOPERTI 0 · scene 22 · partite 1 · errori 0 / gi5 sk 20005 · hl_result · esito · salto  13.2 u · nero 1 · animazione 67/340 ms · attesa 175 ms · richieste 1 · fotogramma 65 ms · coperto / scatti dopo attesa 1 · SCOPERTI 0 · scene 26 · partite 1 · BRACCIO ROSSO (120 ms di par |
+| parte 54 di 125 (9 guardiani, ~45 min) | `europa-725` | ✅ | 45 s |  |  |
+| parte 54 di 125 (9 guardiani, ~45 min) | `intervista-pc-416` | ✅ | 56 s |  |  |
+| parte 54 di 125 (9 guardiani, ~45 min) | `parata-969` | ✅ | 45 s |  |  |
+| parte 54 di 125 (9 guardiani, ~45 min) | `rigore-lento-1441` | ❌ NUOVO | 223 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ rosso __CPM_NO_G1441 (CPU x4) · ✓ verde (CPU x4) · ✗ rigore-lento-1441 rosso<br>✗ rosso __CPM_NO_G1441 (CPU x4): rigori del compagno 9' SPENCER goal -> «GOOOL!» fasi playing · fotogrammi col pallone arrivato 3 (battitore compagno)<br>✗ rigore-lento-1441 rosso<br>❌ rigore-lento-1441 rosso |
+| parte 54 di 125 (9 guardiani, ~45 min) | `teste-488` | ✅ | 21 s |  |  |
+| parte 54 di 125 (9 guardiani, ~45 min) | `momenti-v2` | ✅ | 157 s |  |  |
+| parte 54 di 125 (9 guardiani, ~45 min) | `nazionale-155` | ✅ | 47 s |  |  |
+| parte 52 di 125 (10 guardiani, ~45 min) | `linee-61` | ✅ | 706 s |  |  |
+| parte 52 di 125 (10 guardiani, ~45 min) | `censimento-opacita-826` | ✅ | 18 s |  |  |
+| parte 52 di 125 (10 guardiani, ~45 min) | `fallo-389` | ✅ | 356 s |  |  |
+| parte 52 di 125 (10 guardiani, ~45 min) | `lentezza-540` | ✅ | 517 s |  |  |
+| parte 52 di 125 (10 guardiani, ~45 min) | `passo-1071` | ✅ | 0 s |  |  |
+| parte 52 di 125 (10 guardiani, ~45 min) | `riproduci-784` | ✅ | 105 s |  |  |
+| parte 52 di 125 (10 guardiani, ~45 min) | `testo-fuori-2112` | ✅ | 534 s |  |  |
+| parte 52 di 125 (10 guardiani, ~45 min) | `salti-691` | ❌ NUOVO | 120 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ SEPARAZIONE [giro 691]<br>✗ SEPARAZIONE [giro 691]: 1 salti veri SCOPERTI (8.2u arco)<br>❌ SEPARAZIONE [giro 691]: 1 salti veri SCOPERTI (8.2u arco) |
+| parte 52 di 125 (10 guardiani, ~45 min) | `filtrante-intercetto` | ✅ | 38 s |  |  |
+| parte 52 di 125 (10 guardiani, ~45 min) | `home-riquadri` | ✅ | 7 s |  |  |
+| parte 56 di 125 (9 guardiani, ~45 min) | `partita-vera` | ✅ | 378 s |  |  |
+| parte 56 di 125 (9 guardiani, ~45 min) | `calendario-647` | ✅ | 16 s |  |  |
+| parte 56 di 125 (9 guardiani, ~45 min) | `europa-661` | ✅ | 21 s |  |  |
+| parte 56 di 125 (9 guardiani, ~45 min) | `interventi-650` | ❌ NUOVO | 237 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ braccio verde · ✓ braccio rosso · ✗ interventi-650 ROSSO<br>✗ braccio verde: entro 45° solo 12/15<br>✗ interventi-650 ROSSO<br>❌ interventi-650 ROSSO |
+| parte 56 di 125 (9 guardiani, ~45 min) | `parata-838` | ✅ | 154 s |  |  |
+| parte 56 di 125 (9 guardiani, ~45 min) | `righe-899` | ✅ | 375 s |  |  |
+| parte 56 di 125 (9 guardiani, ~45 min) | `testata-475` | ✅ | 129 s |  |  |
+| parte 56 di 125 (9 guardiani, ~45 min) | `grafica-168` | ✅ | 131 s |  |  |
+| parte 56 di 125 (9 guardiani, ~45 min) | `box-fischio-169` | 🟧 noto | 80 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ FAIL<br>✗ FAIL<br>❌ FAIL |
+| parte 57 di 125 (9 guardiani, ~45 min) | `riserva-104` | ✅ | 425 s |  |  |
+| parte 57 di 125 (9 guardiani, ~45 min) | `caduta-972` | ✅ | 297 s |  |  |
+| parte 57 di 125 (9 guardiani, ~45 min) | `europa-530` | ✅ | 43 s |  |  |
+| parte 57 di 125 (9 guardiani, ~45 min) | `interazioni-226` | ✅ | 1007 s |  |  |
+| parte 57 di 125 (9 guardiani, ~45 min) | `parata-833` | ✅ | 35 s |  |  |
+| parte 57 di 125 (9 guardiani, ~45 min) | `riepilogo-1243` | ✅ | 18 s |  |  |
+| parte 57 di 125 (9 guardiani, ~45 min) | `testa-consegna-1282` | ✅ | 128 s |  |  |
+| parte 57 di 125 (9 guardiani, ~45 min) | `momento-185` | ❌ NUOVO | 56 s | da guardare: probabile difetto del gioco o controllo da leggere | · salvezza corsa vera (verde): da W28 17°/18 a 16° · corse 2 · tocchi 6 · fermate {"partita chiave":2} · partite chiave 2 · gare di lega giocate 3 · partite fatte dal tasto 1 · 15 s / · salvezza perché: W29 🆘 Lotta salvezza — scontro diretto / W31 🆘 Lotta salvezza — scontro diretto / momento-185 [ |
+| parte 57 di 125 (9 guardiani, ~45 min) | `svincolato-198` | ✅ | 55 s |  |  |
+| parte 58 di 125 (9 guardiani, ~45 min) | `inquadra-273` | ✅ | 556 s |  |  |
+| parte 58 di 125 (9 guardiani, ~45 min) | `caduta-654` | ✅ | 336 s |  |  |
+| parte 58 di 125 (9 guardiani, ~45 min) | `etichette-1380` | ✅ | 57 s |  |  |
+| parte 58 di 125 (9 guardiani, ~45 min) | `ingresso-1439` | ✅ | 41 s |  |  |
+| parte 58 di 125 (9 guardiani, ~45 min) | `parata-705` | ✅ | 26 s |  |  |
+| parte 58 di 125 (9 guardiani, ~45 min) | `riduci-909` | ✅ | 80 s |  |  |
+| parte 58 di 125 (9 guardiani, ~45 min) | `testa-419` | ✅ | 534 s |  |  |
+| parte 58 di 125 (9 guardiani, ~45 min) | `momento-165b` | ❌ NUOVO | 105 s | da guardare: probabile difetto del gioco o controllo da leggere | · rinnovo: finestra del presidente (giro 198) aperta al caricamento, chiusa con «Ci penso» / momento-165b [verde atteso]: 20 verdi, 2 rossi / ESITO: ROSSO |
+| parte 58 di 125 (9 guardiani, ~45 min) | `svincolato-264` | ✅ | 66 s |  |  |
+| parte 60 di 125 (9 guardiani, ~45 min) | `salti-274` | ✅ | 478 s |  |  |
+| parte 60 di 125 (9 guardiani, ~45 min) | `bordocampo-876` | ✅ | 34 s |  |  |
+| parte 60 di 125 (9 guardiani, ~45 min) | `esultanza-656` | ❌ NUOVO | 260 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ESULTANZA-656<br>✗ ESULTANZA-656: FALLITO<br>BRACCI verde+rosso+base15 · MOTIVO VERDE uscita senza frustata: picco 32.6, 227.6, 186.6 gradi/s (<= 90) · VERDE nessun… |
+| parte 60 di 125 (9 guardiani, ~45 min) | `infermeria-1029` | ✅ | 16 s |  |  |
+| parte 60 di 125 (9 guardiani, ~45 min) | `parata-1029` | ✅ | 34 s |  |  |
+| parte 60 di 125 (9 guardiani, ~45 min) | `resto-910` | ✅ | 14 s |  |  |
+| parte 60 di 125 (9 guardiani, ~45 min) | `tasti-747` | ✅ | 1 s |  |  |
+| parte 60 di 125 (9 guardiani, ~45 min) | `minuti-202` | ✅ | 173 s |  |  |
+| parte 60 di 125 (9 guardiani, ~45 min) | `sigle-357` | ✅ | 54 s |  |  |
+| parte 59 di 125 (10 guardiani, ~45 min) | `portiere-295` | ❌ NUOVO | 973 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ portiere-295 ROSSO — VERDE braccio 1 «una guida…<br>✗ portiere-295 ROSSO — VERDE braccio 1 «una guida per fotogramma»: 0 difetti su 6 giudicate, 0 non giudicate → NON VERDE · ROSSO braccio 1 «una guida per fotogra…<br>❌ portiere-295 ROSSO — VERDE braccio 1 «una guida per fotogramma»: 0 difetti su 6 giudicate, 0 non giudicate → NON VERD… |
+| parte 59 di 125 (10 guardiani, ~45 min) | `bordocampo-1173` | ✅ | 77 s |  |  |
+| parte 59 di 125 (10 guardiani, ~45 min) | `esultanza-651` | ✅ | 128 s |  |  |
+| parte 59 di 125 (10 guardiani, ~45 min) | `infermeria-1018` | ✅ | 163 s |  |  |
+| parte 59 di 125 (10 guardiani, ~45 min) | `parata` | ✅ | 43 s |  |  |
+| parte 59 di 125 (10 guardiani, ~45 min) | `respiro-534` | ✅ | 123 s |  |  |
+| parte 59 di 125 (10 guardiani, ~45 min) | `tasti-498` | ✅ | 260 s |  |  |
+| parte 59 di 125 (10 guardiani, ~45 min) | `momento-165` | ❌ NUOVO | 106 s | da guardare: probabile difetto del gioco o controllo da leggere | · rinnovo: finestra del presidente (giro 198) aperta al caricamento, chiusa con «Ci penso» / momento-165 [verde atteso]: 33 verdi, 1 rossi / ESITO: ROSSO |
+| parte 59 di 125 (10 guardiani, ~45 min) | `popup-224b` | ✅ | 36 s |  |  |
+| parte 59 di 125 (10 guardiani, ~45 min) | `rigori-190` | ✅ | 12 s |  |  |
+| parte 55 di 125 (9 guardiani, ~45 min) | `riserva-103` | ✅ | 822 s |  |  |
+| parte 55 di 125 (9 guardiani, ~45 min) | `camera-cut-mask` | ❌ NUOVO | 228 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ CIECO — solo 2 salti oltre soglia giudicati (mi…<br>✗ CIECO — solo 2 salti oltre soglia giudicati (minimo 3): non e' un verde<br>❌ CIECO — solo 2 salti oltre soglia giudicati (minimo 3): non e' un verde |
+| parte 55 di 125 (9 guardiani, ~45 min) | `europa-722` | ✅ | 34 s |  |  |
+| parte 55 di 125 (9 guardiani, ~45 min) | `intervista-1431` | ❌ NUOVO | 42 s | da guardare: probabile difetto del gioco o controllo da leggere | 360x740/130%: 3 risposte, l'ultima finisce a 680 su 740 → ok / 412x915/100%: 3 risposte, l'ultima finisce a 758 su 915 → ok / [rosso] intervista-1431: VERDE |
+| parte 55 di 125 (9 guardiani, ~45 min) | `parata-948` | ✅ | 979 s |  |  |
+| parte 55 di 125 (9 guardiani, ~45 min) | `rigore-camera-1244` | ✅ | 133 s |  |  |
+| parte 55 di 125 (9 guardiani, ~45 min) | `teste-470` | ✅ | 625 s |  |  |
+| parte 55 di 125 (9 guardiani, ~45 min) | `anteprima-230` | ✅ | 130 s |  |  |
+| parte 55 di 125 (9 guardiani, ~45 min) | `guanti-201` | ✅ | 77 s |  |  |
+| parte 61 di 125 (9 guardiani, ~45 min) | `rassegna-232` | ✅ | 444 s |  |  |
+| parte 61 di 125 (9 guardiani, ~45 min) | `bordocampo-1029` | ✅ | 14 s |  |  |
+| parte 61 di 125 (9 guardiani, ~45 min) | `esultanza-420` | ✅ | 780 s |  |  |
+| parte 61 di 125 (9 guardiani, ~45 min) | `impulsi-contesto` | ✅ | 0 s |  |  |
+| parte 61 di 125 (9 guardiani, ~45 min) | `pagella-425` | ✅ | 643 s |  |  |
+| parte 61 di 125 (9 guardiani, ~45 min) | `recupero-645` | ✅ | 174 s |  |  |
+| parte 61 di 125 (9 guardiani, ~45 min) | `svincolato-913` | ✅ | 43 s |  |  |
+| parte 61 di 125 (9 guardiani, ~45 min) | `coerenza-235` | ✅ | 175 s |  |  |
+| parte 61 di 125 (9 guardiani, ~45 min) | `figurina-199` | ✅ | 31 s |  |  |
+| parte 62 di 125 (10 guardiani, ~45 min) | `goal-postarc` | ✅ | 596 s |  |  |
+| parte 62 di 125 (10 guardiani, ~45 min) | `barriera-73` | ✅ | 185 s |  |  |
+| parte 62 di 125 (10 guardiani, ~45 min) | `eroe-gambe-1029` | ❌ NUOVO | 516 s | non giudicato: scena lenta o copertura mancante sul runner | casi per fase/scena {"hl_result · [object Object]":1} / eroe-gambe-1029 VERDE: gambe a vuoto con conduzione/disappunto 0.0 s su 42 s di scelta+esito, errori di pagina 0 / NON GIUDICATO: meno di 60 s di scelta+esito |
+| parte 62 di 125 (10 guardiani, ~45 min) | `home-484` | ✅ | 33 s |  |  |
+| parte 62 di 125 (10 guardiani, ~45 min) | `ombre-morbide-1029` | ✅ | 21 s |  |  |
+| parte 62 di 125 (10 guardiani, ~45 min) | `punizione-lenta-1440` | ❌ NUOVO | 183 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ rosso __CPM_NO_G1440 (CPU x3) · ✓ verde (CPU x3) · ✗ punizione-lenta-1440 rosso<br>✗ rosso __CPM_NO_G1440 (CPU x3): 0 scene bocciate su 6 (servono almeno 3 su 6)<br>✗ punizione-lenta-1440 rosso<br>❌ punizione-lenta-1440 rosso |
+| parte 62 di 125 (10 guardiani, ~45 min) | `storia-1537` | ✅ | 14 s |  |  |
+| parte 62 di 125 (10 guardiani, ~45 min) | `rinnovo-238` | ❌ NUOVO | 105 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ dopo il rifiuto nessuna fermata «rinnovo» in 3 … · ✗ i due richiami arrivano · ✗ la finestra del presidente si vede a corsa fini… · ✗ la stagione arriva in fondo (S3 W27, 43 s) · ✓ nessun errore di pagina · ✓ rosso __CPM_NO_G238 · ✗ rinnovo-238 rosso<br>✗ i due richiami arrivano: salvataggio n=1, righe di registro 1<br>✗ la finestra del presidente si vede a corsa finita: n1@W20<br>✗ la stagione arriva in fondo (S3 W27, 43 s)<br>❌ rinnovo-238 rosso |
+| parte 62 di 125 (10 guardiani, ~45 min) | `piccoli-85` | ✅ | 37 s |  |  |
+| parte 62 di 125 (10 guardiani, ~45 min) | `calendario-247` | ✅ | 14 s |  |  |
+| parte 64 di 125 (10 guardiani, ~45 min) | `movimento-147` | ✅ | 228 s |  |  |
+| parte 64 di 125 (10 guardiani, ~45 min) | `banco-sw-555` | ✅ | 16 s |  |  |
+| parte 64 di 125 (10 guardiani, ~45 min) | `doppio-572` | ✅ | 256 s |  |  |
+| parte 64 di 125 (10 guardiani, ~45 min) | `guida-1365` | ✅ | 15 s |  |  |
+| parte 64 di 125 (10 guardiani, ~45 min) | `offerte-924` | ✅ | 5 s |  |  |
+| parte 64 di 125 (10 guardiani, ~45 min) | `punizione-1272` | ✅ | 32 s |  |  |
+| parte 64 di 125 (10 guardiani, ~45 min) | `statura-1096` | ✅ | 51 s |  |  |
+| parte 64 di 125 (10 guardiani, ~45 min) | `panchina-293` | ✅ | 218 s |  |  |
+| parte 64 di 125 (10 guardiani, ~45 min) | `barra-360-72` | ✅ | 21 s |  |  |
+| parte 64 di 125 (10 guardiani, ~45 min) | `giornata-233` | ✅ | 11 s |  |  |
+| parte 66 di 125 (10 guardiani, ~45 min) | `sigle-203` | ✅ | 285 s |  |  |
+| parte 66 di 125 (10 guardiani, ~45 min) | `bagnato-2112` | ✅ | 71 s |  |  |
+| parte 66 di 125 (10 guardiani, ~45 min) | `difetti-373` | ✅ | 415 s |  |  |
+| parte 66 di 125 (10 guardiani, ~45 min) | `gruppi-1386` | ✅ | 54 s |  |  |
+| parte 66 di 125 (10 guardiani, ~45 min) | `offerta-nomi-1305` | ✅ | 388 s |  |  |
+| parte 66 di 125 (10 guardiani, ~45 min) | `pullman-1401` | ✅ | 31 s |  |  |
+| parte 66 di 125 (10 guardiani, ~45 min) | `stagione-1389` | ✅ | 20 s |  |  |
+| parte 66 di 125 (10 guardiani, ~45 min) | `rincorsa-144` | ✅ | 226 s |  |  |
+| parte 66 di 125 (10 guardiani, ~45 min) | `attesa-difesa` | ✅ | 34 s |  |  |
+| parte 66 di 125 (10 guardiani, ~45 min) | `pre-188` | ✅ | 7 s |  |  |
+| parte 67 di 125 (10 guardiani, ~45 min) | `rassegna-200` | ✅ | 320 s |  |  |
+| parte 67 di 125 (10 guardiani, ~45 min) | `avviso-985` | ✅ | 0 s |  |  |
+| parte 67 di 125 (10 guardiani, ~45 min) | `difesa-582` | ✅ | 486 s |  |  |
+| parte 67 di 125 (10 guardiani, ~45 min) | `gradino-1259` | ✅ | 20 s |  |  |
+| parte 67 di 125 (10 guardiani, ~45 min) | `offerta-club-1370` | ✅ | 222 s |  |  |
+| parte 67 di 125 (10 guardiani, ~45 min) | `pullman-1362` | ✅ | 29 s |  |  |
+| parte 67 di 125 (10 guardiani, ~45 min) | `stagione-1290` | ✅ | 27 s |  |  |
+| parte 67 di 125 (10 guardiani, ~45 min) | `rete-252` | ✅ | 298 s |  |  |
+| parte 67 di 125 (10 guardiani, ~45 min) | `salvataggio-321` | ✅ | 34 s |  |  |
+| parte 67 di 125 (10 guardiani, ~45 min) | `career-nat-sim` | ✅ | 11 s |  |  |
+| parte 68 di 125 (10 guardiani, ~45 min) | `rosa-angoli-299` | ✅ | 582 s |  |  |
+| parte 68 di 125 (10 guardiani, ~45 min) | `avviso-923` | ✅ | 100 s |  |  |
+| parte 68 di 125 (10 guardiani, ~45 min) | `difesa-1337` | ✅ | 169 s |  |  |
+| parte 68 di 125 (10 guardiani, ~45 min) | `gradini-1384` | ✅ | 28 s |  |  |
+| parte 68 di 125 (10 guardiani, ~45 min) | `offerta-633` | ✅ | 19 s |  |  |
+| parte 68 di 125 (10 guardiani, ~45 min) | `pullman-1361` | ✅ | 22 s |  |  |
+| parte 68 di 125 (10 guardiani, ~45 min) | `stadi-1239` | ✅ | 55 s |  |  |
+| parte 68 di 125 (10 guardiani, ~45 min) | `ingresso-camminata-245` | ✅ | 286 s |  |  |
+| parte 68 di 125 (10 guardiani, ~45 min) | `meta-conto-265` | ✅ | 29 s |  |  |
+| parte 68 di 125 (10 guardiani, ~45 min) | `eta-352` | ✅ | 22 s |  |  |
+| parte 63 di 125 (9 guardiani, ~45 min) | `piedi-203` | ✅ | 510 s |  |  |
+| parte 63 di 125 (9 guardiani, ~45 min) | `barba-589` | ✅ | 137 s |  |  |
+| parte 63 di 125 (9 guardiani, ~45 min) | `doppio-762` | ✅ | 13 s |  |  |
+| parte 63 di 125 (9 guardiani, ~45 min) | `guida-922` | ✅ | 28 s |  |  |
+| parte 63 di 125 (9 guardiani, ~45 min) | `ombra-1056` | ✅ | 710 s |  |  |
+| parte 63 di 125 (9 guardiani, ~45 min) | `punizione-746` | ✅ | 301 s |  |  |
+| parte 63 di 125 (9 guardiani, ~45 min) | `statura-eroe-431` | ✅ | 354 s |  |  |
+| parte 63 di 125 (9 guardiani, ~45 min) | `salienti-243` | ✅ | 256 s |  |  |
+| parte 63 di 125 (9 guardiani, ~45 min) | `render-3d-023` | ✅ | 45 s |  |  |
+| parte 65 di 125 (9 guardiani, ~45 min) | `gesti-scena-p1b` | ✅ | 488 s |  |  |
+| parte 65 di 125 (9 guardiani, ~45 min) | `banco-683` | ✅ | 235 s |  |  |
+| parte 65 di 125 (9 guardiani, ~45 min) | `dopo-partita-539` | ✅ | 1 s |  |  |
+| parte 65 di 125 (9 guardiani, ~45 min) | `guance-627` | ✅ | 138 s |  |  |
+| parte 65 di 125 (9 guardiani, ~45 min) | `offerte-1298` | ✅ | 9 s |  |  |
+| parte 65 di 125 (9 guardiani, ~45 min) | `pulsantini-658` | ✅ | 30 s |  |  |
+| parte 65 di 125 (9 guardiani, ~45 min) | `stati-1260` | ✅ | 131 s |  |  |
+| parte 65 di 125 (9 guardiani, ~45 min) | `rinvio-252` | ✅ | 277 s |  |  |
+| parte 65 di 125 (9 guardiani, ~45 min) | `patto-227` | ✅ | 36 s |  |  |
+| parte 69 di 125 (9 guardiani, ~45 min) | `ripresa-202` | ✅ | 229 s |  |  |
+| parte 69 di 125 (9 guardiani, ~45 min) | `avvio-1464` | ✅ | 73 s |  |  |
+| parte 69 di 125 (9 guardiani, ~45 min) | `cross-murato-1287` | ✅ | 198 s |  |  |
+| parte 69 di 125 (9 guardiani, ~45 min) | `gira-1003` | ❌ NUOVO | 99 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ gavettone CORPO verde · ✓ gavettone CAMERA verde · ✓ gavettone TESTA verde · ✓ gavettone FERMO verde · ✓ gavettone rosso · ✓ gavettone errori di pagina 0/0 [] · ✓ cerchio CORPO verde · ✗ cerchio TESTA verde · (+4)<br>✗ cerchio TESTA verde: scarto medio undefined° fra sguardo e marcatore (<= 25)<br>ESITO gira-1003: FAIL |
+| parte 69 di 125 (9 guardiani, ~45 min) | `notte-359` | ✅ | 12 s |  |  |
+| parte 69 di 125 (9 guardiani, ~45 min) | `procuratore-772` | ✅ | 13 s |  |  |
+| parte 69 di 125 (9 guardiani, ~45 min) | `spogliatoio-1177` | ✅ | 125 s |  |  |
+| parte 69 di 125 (9 guardiani, ~45 min) | `rassegna-224` | ❌ NUOVO | 286 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ rassegna-224 ROSSO<br>✗ rassegna-224 ROSSO |
+| parte 69 di 125 (9 guardiani, ~45 min) | `impulsi-289` | ✅ | 21 s |  |  |
+| parte 70 di 125 (10 guardiani, ~45 min) | `spazio-270` | ✅ | 540 s |  |  |
+| parte 70 di 125 (10 guardiani, ~45 min) | `avvio-1366` | ✅ | 16 s |  |  |
+| parte 70 di 125 (10 guardiani, ~45 min) | `cross-camera-1261` | ✅ | 52 s |  |  |
+| parte 70 di 125 (10 guardiani, ~45 min) | `giocatore-mese-1015` | ✅ | 0 s |  |  |
+| parte 70 di 125 (10 guardiani, ~45 min) | `notte-333` | ✅ | 11 s |  |  |
+| parte 70 di 125 (10 guardiani, ~45 min) | `procuratore-673` | ✅ | 28 s |  |  |
+| parte 70 di 125 (10 guardiani, ~45 min) | `spogliatoio-1026` | ❌ NUOVO | 278 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ spogliatoio-1026 ROSSO<br>✗ spogliatoio-1026 ROSSO<br>- rosso non rosso: seduti all'applauso 7.4 cm (atteso oltre 8) |
+| parte 70 di 125 (10 guardiani, ~45 min) | `interviste-183` | ✅ | 254 s |  |  |
+| parte 70 di 125 (10 guardiani, ~45 min) | `rigore-79` | ✅ | 21 s |  |  |
+| parte 70 di 125 (10 guardiani, ~45 min) | `test:vision` | ✅ | 2 s |  |  |
+| parte 72 di 125 (10 guardiani, ~45 min) | `esito-280` | ✅ | 240 s |  |  |
+| parte 72 di 125 (10 guardiani, ~45 min) | `avvio-1200` | ✅ | 864 s |  |  |
+| parte 72 di 125 (10 guardiani, ~45 min) | `coro-1302` | ✅ | 59 s |  |  |
+| parte 72 di 125 (10 guardiani, ~45 min) | `gala-1175` | ✅ | 50 s |  |  |
+| parte 72 di 125 (10 guardiani, ~45 min) | `nazionale-1291` | ✅ | 18 s |  |  |
+| parte 72 di 125 (10 guardiani, ~45 min) | `presentazione-550` | ✅ | 46 s |  |  |
+| parte 72 di 125 (10 guardiani, ~45 min) | `sessioni-745` | ❌ NUOVO | 386 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ FAIL sessioni-745<br>✗ FAIL sessioni-745<br>❌ FAIL sessioni-745 |
+| parte 72 di 125 (10 guardiani, ~45 min) | `volti-1073` | ❌ NUOVO | 107 s | da guardare: probabile difetto del gioco o controllo da leggere | [verde] parata: velo 1/1 · errori 0 · ultimi 5 s: visite 0, salti 0 / [rosso] parata: velo 1/1 · errori 0 · ultimi 5 s: visite 0, salti 0 / braccio VERDE · FAIL |
+| parte 72 di 125 (10 guardiani, ~45 min) | `cross-origine` | ❌ NUOVO | 28 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ FAIL cross-origine<br>✗ FAIL cross-origine<br>angolo: in scelta pallone a 76.7 u dal crossatore |
+| parte 72 di 125 (10 guardiani, ~45 min) | `spogliatoio-182` | ✅ | 12 s |  |  |
+| parte 73 di 125 (10 guardiani, ~45 min) | `portatore-293` | 🟨 noto runner | 532 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ portatore-293 ROSSO — braccio VERDE<br>✗ portatore-293 ROSSO — braccio VERDE: 0 difetti su 14 scene · braccio ROSSO: casi «foto» in scelta col difetto 3 su 5 (attesi almeno 5; tutti i «foto» 3 su 5), …<br>❌ portatore-293 ROSSO — braccio VERDE: 0 difetti su 14 scene · braccio ROSSO: casi «foto» in scelta col difetto 3 su 5 … |
+| parte 73 di 125 (10 guardiani, ~45 min) | `avvio-1237` | ✅ | 80 s |  |  |
+| parte 73 di 125 (10 guardiani, ~45 min) | `corpi-1229` | ❌ NUOVO | 109 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ corpi-657 VERDE (verde col verde, rosso col ros…<br>✅ corpi-657 VERDE (verde col verde, rosso col rosso) · 108 s |
+| parte 73 di 125 (10 guardiani, ~45 min) | `gala-presentatori-516` | ✅ | 11 s |  |  |
+| parte 73 di 125 (10 guardiani, ~45 min) | `nazionale-1333` | ✅ | 54 s |  |  |
+| parte 73 di 125 (10 guardiani, ~45 min) | `presidente-1008` | ✅ | 64 s |  |  |
+| parte 73 di 125 (10 guardiani, ~45 min) | `settimana-1265` | ✅ | 24 s |  |  |
+| parte 73 di 125 (10 guardiani, ~45 min) | `volti-507` | ✅ | 358 s |  |  |
+| parte 73 di 125 (10 guardiani, ~45 min) | `fps-249` | ✅ | 28 s |  |  |
+| parte 73 di 125 (10 guardiani, ~45 min) | `brusio-238` | ✅ | 4 s |  |  |
+| parte 75 di 125 (9 guardiani, ~45 min) | `testata-209` | ✅ | 416 s |  |  |
+| parte 75 di 125 (9 guardiani, ~45 min) | `avvia-1534` | ✅ | 20 s |  |  |
+| parte 75 di 125 (9 guardiani, ~45 min) | `coppa-666` | ✅ | 49 s |  |  |
+| parte 75 di 125 (9 guardiani, ~45 min) | `freccia-1276` | ✅ | 974 s |  |  |
+| parte 75 di 125 (9 guardiani, ~45 min) | `musica-menu-429` | ✅ | 20 s |  |  |
+| parte 75 di 125 (9 guardiani, ~45 min) | `presa-testa-1409` | ❌ NUOVO | 259 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ PRESA-TESTA-1409<br>✗ PRESA-TESTA-1409: FALLITO<br>BRACCI verde+rosso · MOTIVO VERDE gi7 giudicato: 152 campioni, esito undefined, pallone alle mani false, 0 campioni dop… |
+| parte 75 di 125 (9 guardiani, ~45 min) | `seguaci-859` | ✅ | 30 s |  |  |
+| parte 75 di 125 (9 guardiani, ~45 min) | `via-poc-338` | ✅ | 0 s |  |  |
+| parte 75 di 125 (9 guardiani, ~45 min) | `parata-258` | ✅ | 92 s |  |  |
+| parte 74 di 125 (9 guardiani, ~45 min) | `possesso-209` | 🟧 noto | 592 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ possesso-209<br>✗ possesso-209<br>· rosso: il difetto non si vede {"fase":"ended","s":224,"riquadro":null,"tabellino":46,"loro":54} |
+| parte 74 di 125 (9 guardiani, ~45 min) | `avvio-1070` | ✅ | 90 s |  |  |
+| parte 74 di 125 (9 guardiani, ~45 min) | `coppe-1161` | ✅ | 76 s |  |  |
+| parte 74 di 125 (9 guardiani, ~45 min) | `fuori-1165` | ✅ | 349 s |  |  |
+| parte 74 di 125 (9 guardiani, ~45 min) | `naso-596` | ✅ | 106 s |  |  |
+| parte 74 di 125 (9 guardiani, ~45 min) | `presentazione-1179` | ✅ | 57 s |  |  |
+| parte 74 di 125 (9 guardiani, ~45 min) | `sequenza-483` | ✅ | 162 s |  |  |
+| parte 74 di 125 (9 guardiani, ~45 min) | `visi-493` | ✅ | 284 s |  |  |
+| parte 74 di 125 (9 guardiani, ~45 min) | `nomi-248` | ✅ | 49 s |  |  |
+| parte 76 di 125 (9 guardiani, ~45 min) | `cronaca-nomi-190` | ✅ | 255 s |  |  |
+| parte 76 di 125 (9 guardiani, ~45 min) | `autografi-883` | ✅ | 43 s |  |  |
+| parte 76 di 125 (9 guardiani, ~45 min) | `controlli-lunghi-557` | ✅ | 0 s |  |  |
+| parte 76 di 125 (9 guardiani, ~45 min) | `folla-499` | ✅ | 145 s |  |  |
+| parte 76 di 125 (9 guardiani, ~45 min) | `motore-1336` | ✅ | 36 s |  |  |
+| parte 76 di 125 (9 guardiani, ~45 min) | `presa-2112` | ✅ | 371 s |  |  |
+| parte 76 di 125 (9 guardiani, ~45 min) | `scuola-1172` | ✅ | 54 s |  |  |
+| parte 76 di 125 (9 guardiani, ~45 min) | `verifica-mister-421` | ✅ | 6 s |  |  |
+| parte 76 di 125 (9 guardiani, ~45 min) | `passaggi-228` | ✅ | 170 s |  |  |
+| parte 77 di 125 (9 guardiani, ~45 min) | `tabellone-214` | ❌ NUOVO | 507 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ verde A telefono, in casa · ✗ verde B PC, in trasferta · ✓ rosso C __CPM_NO_G214 · ✓ verde D telefono, in trasferta · ✓ rosso E __CPM_NO_G216 (= 214), telefono, in tra… · ✗ tabellone-214 rosso<br>✗ verde B PC, in trasferta: striscia «RIGORI» 3/3 · minuto 0 · serie 3/3 · «1–1» della partita 0 · capovolta 0 · letture RIGORI/0–0/serie 0–0 , RIGORI/1–1/serie …<br>✗ tabellone-214 rosso<br>❌ tabellone-214 rosso |
+| parte 77 di 125 (9 guardiani, ~45 min) | `avversario-1299` | ✅ | 17 s |  |  |
+| parte 77 di 125 (9 guardiani, ~45 min) | `convocazione-1236` | ✅ | 53 s |  |  |
+| parte 77 di 125 (9 guardiani, ~45 min) | `formazioni-339` | ✅ | 32 s |  |  |
+| parte 77 di 125 (9 guardiani, ~45 min) | `muro-735` | ❌ NUOVO | 496 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ muro-735<br>✗ muro-735<br>· rosso: solo 1 tiri murati in scena: non giudicato |
+| parte 77 di 125 (9 guardiani, ~45 min) | `presa-998` | ✅ | 399 s |  |  |
+| parte 77 di 125 (9 guardiani, ~45 min) | `secondo-push-730` | ✅ | 0 s |  |  |
+| parte 77 di 125 (9 guardiani, ~45 min) | `vesti-1252` | ❌ NUOVO | 34 s | da guardare: probabile difetto del gioco o controllo da leggere | riferimento: fase matchday · pezzi panchina [599,425,75] (max 599 ms) / vestiti identici: false · 5 trame / 5 trame / 5 trame / 5 trame / braccio VERDE · FAIL (pezzo 178 contro 599 ms · identici false) |
+| parte 77 di 125 (9 guardiani, ~45 min) | `club-337` | ✅ | 71 s |  |  |
+| parte 79 di 125 (9 guardiani, ~45 min) | `tiro-346` | 🟨 noto runner | 615 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ tiro-346 ROSSO<br>✗ tiro-346 ROSSO<br>- A verde: pallone tornato indietro >= 12 u in 1 scene (G9:0:post 13.7) |
+| parte 79 di 125 (9 guardiani, ~45 min) | `autografi-1023` | ✅ | 26 s |  |  |
+| parte 79 di 125 (9 guardiani, ~45 min) | `contrasto-517` | ✅ | 127 s |  |  |
+| parte 79 di 125 (9 guardiani, ~45 min) | `fisico-439` | ✅ | 14 s |  |  |
+| parte 79 di 125 (9 guardiani, ~45 min) | `modo-903` | ✅ | 97 s |  |  |
+| parte 79 di 125 (9 guardiani, ~45 min) | `prepartita-1027` | ✅ | 38 s |  |  |
+| parte 79 di 125 (9 guardiani, ~45 min) | `scene-spogliatoio` | ✅ | 181 s |  |  |
+| parte 79 di 125 (9 guardiani, ~45 min) | `ufficio-1258` | ✅ | 18 s |  |  |
+| parte 79 di 125 (9 guardiani, ~45 min) | `via-ch38-171` | ✅ | 74 s |  |  |
+| parte 71 di 125 (9 guardiani, ~45 min) | `career-critical` | ✅ | 437 s |  |  |
+| parte 71 di 125 (9 guardiani, ~45 min) | `avvio-1251` | ✅ | 61 s |  |  |
+| parte 71 di 125 (9 guardiani, ~45 min) | `corsa-916` | ✅ | 3 s |  |  |
+| parte 71 di 125 (9 guardiani, ~45 min) | `gavettone-931` | ✅ | 75 s |  |  |
+| parte 71 di 125 (9 guardiani, ~45 min) | `nome-maglia-2112` | ✅ | 33 s |  |  |
+| parte 71 di 125 (9 guardiani, ~45 min) | `prestacco-422` | ❌ NUOVO | 154 s | da guardare: probabile difetto del gioco o controllo da leggere | NO  gi48 a1 (rimbalzo, naturale): dCont 4.96 · scPicco -0.01 · scClip -0.23 · peso 0.42 · scatto 976.86 · scivolo 0.22 — testa-pallone al contatto 4.96 u > 0.45 · frustata della clip a 0.23 s dal contatto (oltre ±0.08) · peso del gesto al contatto 0.42 < 0.6 · scatto della testa 976.86 u/s > 14 / NO |
+| parte 71 di 125 (9 guardiani, ~45 min) | `sombrero-586` | ✅ | 108 s |  |  |
+| parte 71 di 125 (9 guardiani, ~45 min) | `volume-921` | ✅ | 0 s |  |  |
+| parte 71 di 125 (9 guardiani, ~45 min) | `tema-unico` | ✅ | 15 s |  |  |
+| parte 80 di 125 (9 guardiani, ~45 min) | `prima-partita-237` | 🟧 noto | 245 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ROSSO — la prima partita paga parsing GLB / tex…<br>✗ ROSSO — la prima partita paga parsing GLB / texture che la seconda non paga<br>❌ ROSSO — la prima partita paga parsing GLB / texture che la seconda non paga |
+| parte 80 di 125 (9 guardiani, ~45 min) | `audio-avvio-427` | ✅ | 129 s |  |  |
+| parte 80 di 125 (9 guardiani, ~45 min) | `contesti-mf` | ✅ | 486 s |  |  |
+| parte 80 di 125 (9 guardiani, ~45 min) | `firma-1178` | ✅ | 58 s |  |  |
+| parte 80 di 125 (9 guardiani, ~45 min) | `misura-414` | ✅ | 325 s |  |  |
+| parte 80 di 125 (9 guardiani, ~45 min) | `premiazione-1186` | ❌ NUOVO | 69 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ C fotogrammi<br>✗ C fotogrammi: verde 4 < 0,85 x rosso 5<br>premiazione-1186: ROSSO |
+| parte 80 di 125 (9 guardiani, ~45 min) | `scene-sito-1202` | ✅ | 145 s |  |  |
+| parte 80 di 125 (9 guardiani, ~45 min) | `twa-120` | ✅ | 14 s |  |  |
+| parte 80 di 125 (9 guardiani, ~45 min) | `passo-velocita` | 🟨 noto runner | 66 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ FAIL passo-velocita<br>✗ FAIL passo-velocita<br>il passo non segue la velocita': scarto xInfinity |
+| parte 83 di 125 (9 guardiani, ~45 min) | `catalogo-022` | ✅ | 195 s |  |  |
+| parte 83 di 125 (9 guardiani, ~45 min) | `audio-161` | ✅ | 440 s |  |  |
+| parte 83 di 125 (9 guardiani, ~45 min) | `consegna-1022` | ✅ | 608 s |  |  |
+| parte 83 di 125 (9 guardiani, ~45 min) | `fine-698` | ✅ | 426 s |  |  |
+| parte 83 di 125 (9 guardiani, ~45 min) | `mister-tuta` | ✅ | 180 s |  |  |
+| parte 83 di 125 (9 guardiani, ~45 min) | `portiere-715` | ✅ | 288 s |  |  |
+| parte 83 di 125 (9 guardiani, ~45 min) | `scatto-638` | ✅ | 1107 s |  |  |
+| parte 83 di 125 (9 guardiani, ~45 min) | `tunnel-411` | ✅ | 715 s |  |  |
+| parte 83 di 125 (9 guardiani, ~45 min) | `profilo-369` | ✅ | 82 s |  |  |
+| parte 84 di 125 (10 guardiani, ~45 min) | `scelte-201` | ✅ | 475 s |  |  |
+| parte 84 di 125 (10 guardiani, ~45 min) | `audio-149` | ✅ | 87 s |  |  |
+| parte 84 di 125 (10 guardiani, ~45 min) | `conferenza-192` | ✅ | 0 s |  |  |
+| parte 84 di 125 (10 guardiani, ~45 min) | `figurine-729` | ✅ | 0 s |  |  |
+| parte 84 di 125 (10 guardiani, ~45 min) | `mister-578` | ✅ | 229 s |  |  |
+| parte 84 di 125 (10 guardiani, ~45 min) | `portiere-410` | ✅ | 1026 s |  |  |
+| parte 84 di 125 (10 guardiani, ~45 min) | `salvezza-394` | ✅ | 78 s |  |  |
+| parte 84 di 125 (10 guardiani, ~45 min) | `tuffo-740` | ✅ | 684 s |  |  |
+| parte 84 di 125 (10 guardiani, ~45 min) | `fasce-345` | ✅ | 64 s |  |  |
+| parte 84 di 125 (10 guardiani, ~45 min) | `storia-362` | ✅ | 6 s |  |  |
+| parte 85 di 125 (10 guardiani, ~45 min) | `memoria-275` | ✅ | 599 s |  |  |
+| parte 85 di 125 (10 guardiani, ~45 min) | `attese-543` | ❌ NUOVO | 0 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ presentazione-522.mjs · ✓ presentazione-522.mjs · ✓ sequenza-483.mjs · ✓ sequenza-483.mjs · ✓ ritiro-489.mjs · ✓ ritiro-489.mjs · ✗ censimento tests/visual · ✗ attese-543 · braccio verde · (+52)<br>✗ censimento tests/visual: 12 attese fisse prima di una lettura in 11 file (tetto 0, fuori dai 38 controlli riparati)<br>✗ attese-543 · braccio verde: 1 difetti — censimento tests/visual: 12 attese fisse prima di una lettura in 11 file (tetto 0, fuori dai 38 controlli riparati)<br>❌ attese-543 · braccio verde: 1 difetti — censimento tests/visual: 12 attese fisse prima di una lettura in 11 file (tet… |
+| parte 85 di 125 (10 guardiani, ~45 min) | `compito-965` | ✅ | 39 s |  |  |
+| parte 85 di 125 (10 guardiani, ~45 min) | `figurina-mister-896` | ✅ | 3 s |  |  |
+| parte 85 di 125 (10 guardiani, ~45 min) | `mister-553` | ✅ | 115 s |  |  |
+| parte 85 di 125 (10 guardiani, ~45 min) | `portiere-265` | ✅ | 316 s |  |  |
+| parte 85 di 125 (10 guardiani, ~45 min) | `salto-scena-758` | ✅ | 680 s |  |  |
+| parte 85 di 125 (10 guardiani, ~45 min) | `tuffo-719` | ✅ | 489 s |  |  |
+| parte 85 di 125 (10 guardiani, ~45 min) | `accessibilita-234` | ✅ | 109 s |  |  |
+| parte 85 di 125 (10 guardiani, ~45 min) | `goleade` | ✅ | 21 s |  |  |
+| parte 86 di 125 (10 guardiani, ~45 min) | `testa-tempismo` | ❌ NUOVO | 420 s | da guardare: probabile difetto del gioco o controllo da leggere | ok   gi171: il pallone arriva alla testa (0.121 u) / ok   gi171: salto umano (0.25 u) / TESTA TEMPISMO: FALLITO (4) |
+| parte 86 di 125 (10 guardiani, ~45 min) | `attesa-1200c` | ✅ | 214 s |  |  |
+| parte 86 di 125 (10 guardiani, ~45 min) | `compagni-437` | ✅ | 30 s |  |  |
+| parte 86 di 125 (10 guardiani, ~45 min) | `figlio-852` | ✅ | 377 s |  |  |
+| parte 86 di 125 (10 guardiani, ~45 min) | `mercato-635` | ✅ | 118 s |  |  |
+| parte 86 di 125 (10 guardiani, ~45 min) | `portiere-1278` | ❌ NUOVO | 523 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ portiere-1278 braccio VERDE<br>✗ portiere-1278 braccio VERDE: KO 1 su 4<br>❌ portiere-1278 braccio VERDE: KO 1 su 4 |
+| parte 86 di 125 (10 guardiani, ~45 min) | `salto-660` | ✅ | 216 s |  |  |
+| parte 86 di 125 (10 guardiani, ~45 min) | `trofeo-376` | ✅ | 525 s |  |  |
+| parte 86 di 125 (10 guardiani, ~45 min) | `palco-corpi-191` | ✅ | 118 s |  |  |
+| parte 86 di 125 (10 guardiani, ~45 min) | `salto-323` | ❌ NUOVO | 15 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ROSSO salto-323<br>✗ ROSSO salto-323: 22 ok · 1 ko<br>falliti: i tre percorsi chiamano applySaltoGennaio323 (false,true,true) |
+| parte 87 di 125 (10 guardiani, ~45 min) | `piazzato-204` | ✅ | 376 s |  |  |
+| parte 87 di 125 (10 guardiani, ~45 min) | `attesa-1200` | ✅ | 326 s |  |  |
+| parte 87 di 125 (10 guardiani, ~45 min) | `commento-1030` | ✅ | 25 s |  |  |
+| parte 87 di 125 (10 guardiani, ~45 min) | `figlio-850` | ✅ | 87 s |  |  |
+| parte 87 di 125 (10 guardiani, ~45 min) | `mercato-621` | ✅ | 54 s |  |  |
+| parte 87 di 125 (10 guardiani, ~45 min) | `portiere-1232` | ✅ | 459 s |  |  |
+| parte 87 di 125 (10 guardiani, ~45 min) | `salto-1457` | ✅ | 21 s |  |  |
+| parte 87 di 125 (10 guardiani, ~45 min) | `trofei-721` | ✅ | 18 s |  |  |
+| parte 87 di 125 (10 guardiani, ~45 min) | `aperture-748` | ❌ NUOVO | 106 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ SEPARAZIONE [giro 691]<br>✗ SEPARAZIONE [giro 691]: 1 salti veri SCOPERTI (13.4u scena)<br>❌ SEPARAZIONE [giro 691]: 1 salti veri SCOPERTI (13.4u scena) |
+| parte 87 di 125 (10 guardiani, ~45 min) | `provini-201` | ✅ | 20 s |  |  |
+| parte 81 di 125 (9 guardiani, ~45 min) | `tabellino-216` | ✅ | 390 s |  |  |
+| parte 81 di 125 (9 guardiani, ~45 min) | `audio-172` | ✅ | 510 s |  |  |
+| parte 81 di 125 (9 guardiani, ~45 min) | `contesti-1228` | ✅ | 149 s |  |  |
+| parte 81 di 125 (9 guardiani, ~45 min) | `firma-1019` | ❌ NUOVO | 71 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ firma-1019 ROSSO<br>✗ firma-1019 ROSSO<br>❌ firma-1019 ROSSO |
+| parte 81 di 125 (9 guardiani, ~45 min) | `misura-1250` | ✅ | 16 s |  |  |
+| parte 81 di 125 (9 guardiani, ~45 min) | `postura-1334` | ✅ | 41 s |  |  |
+| parte 81 di 125 (9 guardiani, ~45 min) | `scelte-1437` | ✅ | 45 s |  |  |
+| parte 81 di 125 (9 guardiani, ~45 min) | `tunnel-529` | ✅ | 223 s |  |  |
+| parte 81 di 125 (9 guardiani, ~45 min) | `stadi-071` | ✅ | 110 s |  |  |
+| parte 82 di 125 (9 guardiani, ~45 min) | `post-210` | ✅ | 418 s |  |  |
+| parte 82 di 125 (9 guardiani, ~45 min) | `audio-161b` | ✅ | 36 s |  |  |
+| parte 82 di 125 (9 guardiani, ~45 min) | `contatto-842` | ✅ | 73 s |  |  |
+| parte 82 di 125 (9 guardiani, ~45 min) | `fine-arco-711` | ✅ | 635 s |  |  |
+| parte 82 di 125 (9 guardiani, ~45 min) | `misura-1075` | ✅ | 34 s |  |  |
+| parte 82 di 125 (9 guardiani, ~45 min) | `post-home-1310` | ✅ | 13 s |  |  |
+| parte 82 di 125 (9 guardiani, ~45 min) | `scelte-1253` | ✅ | 27 s |  |  |
+| parte 82 di 125 (9 guardiani, ~45 min) | `tunnel-485` | ✅ | 1086 s |  |  |
+| parte 82 di 125 (9 guardiani, ~45 min) | `infortunio-263` | ✅ | 92 s |  |  |
+| parte 78 di 125 (9 guardiani, ~45 min) | `fasce-364` | ✅ | 740 s |  |  |
+| parte 78 di 125 (9 guardiani, ~45 min) | `autografi-1184` | ✅ | 61 s |  |  |
+| parte 78 di 125 (9 guardiani, ~45 min) | `contratto-438` | ✅ | 28 s |  |  |
+| parte 78 di 125 (9 guardiani, ~45 min) | `fluidita-547` | ✅ | 264 s |  |  |
+| parte 78 di 125 (9 guardiani, ~45 min) | `mondiale-ko-849` | ✅ | 9 s |  |  |
+| parte 78 di 125 (9 guardiani, ~45 min) | `prepartita-509` | ✅ | 185 s |  |  |
+| parte 78 di 125 (9 guardiani, ~45 min) | `scivolate-381` | ✅ | 818 s |  |  |
+| parte 78 di 125 (9 guardiani, ~45 min) | `vai-1530` | ✅ | 28 s |  |  |
+| parte 78 di 125 (9 guardiani, ~45 min) | `spot-266` | ✅ | 61 s |  |  |
+| parte 88 di 125 (10 guardiani, ~45 min) | `cerimonie-192` | ✅ | 1416 s |  |  |
+| parte 88 di 125 (10 guardiani, ~45 min) | `attaccatura-414` | ✅ | 1173 s |  |  |
+| parte 88 di 125 (10 guardiani, ~45 min) | `collo-1197` | ✅ | 58 s |  |  |
+| parte 88 di 125 (10 guardiani, ~45 min) | `festa-rigori-982` | ✅ | 3 s |  |  |
+| parte 88 di 125 (10 guardiani, ~45 min) | `mentore-1036` | ✅ | 7 s |  |  |
+| parte 88 di 125 (10 guardiani, ~45 min) | `portiere-1200` | ✅ | 980 s |  |  |
+| parte 88 di 125 (10 guardiani, ~45 min) | `salto-1101` | ✅ | 9 s |  |  |
+| parte 88 di 125 (10 guardiani, ~45 min) | `treno-tempo-358` | ✅ | 163 s |  |  |
+| parte 88 di 125 (10 guardiani, ~45 min) | `esiti-60` | ✅ | 144 s |  |  |
+| parte 88 di 125 (10 guardiani, ~45 min) | `rigori-296` | ❌ NUOVO | 1131 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ rigori-296<br>✗ rigori-296<br>· C: ripartenza-piazzato-27 (compagno) e' uscito 1:   · compagno verde: la ripresa non e' passata dalla regola del giro… |
+| parte 89 di 125 (10 guardiani, ~45 min) | `brain-202` | ✅ | 412 s |  |  |
+| parte 89 di 125 (10 guardiani, ~45 min) | `assist-574` | ✅ | 513 s |  |  |
+| parte 89 di 125 (10 guardiani, ~45 min) | `collaudo-471` | ✅ | 41 s |  |  |
+| parte 89 di 125 (10 guardiani, ~45 min) | `festa-rigori-980` | ✅ | 2 s |  |  |
+| parte 89 di 125 (10 guardiani, ~45 min) | `mento-1107` | ✅ | 3 s |  |  |
+| parte 89 di 125 (10 guardiani, ~45 min) | `pop-1301` | ✅ | 268 s |  |  |
+| parte 89 di 125 (10 guardiani, ~45 min) | `salto-1100` | ✅ | 100 s |  |  |
+| parte 89 di 125 (10 guardiani, ~45 min) | `transenne-1029` | ✅ | 11 s |  |  |
+| parte 89 di 125 (10 guardiani, ~45 min) | `licenze-184` | ✅ | 111 s |  |  |
+| parte 89 di 125 (10 guardiani, ~45 min) | `scene-fuori-137` | ✅ | 18 s |  |  |
+| parte 90 di 125 (11 guardiani, ~45 min) | `partita-v2` | ✅ | 305 s |  |  |
+| parte 90 di 125 (11 guardiani, ~45 min) | `assets-731` | ✅ | 2 s |  |  |
+| parte 90 di 125 (11 guardiani, ~45 min) | `coda-744` | ✅ | 1 s |  |  |
+| parte 90 di 125 (11 guardiani, ~45 min) | `festa-composta` | ✅ | 85 s |  |  |
+| parte 90 di 125 (11 guardiani, ~45 min) | `memoria-938` | ✅ | 1141 s |  |  |
+| parte 90 di 125 (11 guardiani, ~45 min) | `polsini-1105` | ✅ | 130 s |  |  |
+| parte 90 di 125 (11 guardiani, ~45 min) | `salto-1060` | ✅ | 258 s |  |  |
+| parte 90 di 125 (11 guardiani, ~45 min) | `trame-1338` | ❌ NUOVO | 42 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ FAIL trame-1338<br>✗ FAIL trame-1338<br>❌ FAIL trame-1338 |
+| parte 90 di 125 (11 guardiani, ~45 min) | `avvio-233` | 🟨 noto runner | 163 s | da guardare: probabile difetto del gioco o controllo da leggere | ✓ (3) pc: schermo grande — il livello pieno lod0 si scarica (si) / esito: (1) verde · (2) ROSSO · (3) ROSSO / avvio-233 · ROSSO |
+| parte 90 di 125 (11 guardiani, ~45 min) | `festa-oro-251` | ✅ | 18 s |  |  |
+| parte 90 di 125 (11 guardiani, ~45 min) | `convocazione-190` | ✅ | 2 s |  |  |
+| parte 91 di 125 (11 guardiani, ~45 min) | `corpi-073` | ✅ | 459 s |  |  |
+| parte 91 di 125 (11 guardiani, ~45 min) | `aspetto-412` | ✅ | 162 s |  |  |
+| parte 91 di 125 (11 guardiani, ~45 min) | `clip-180` | ✅ | 0 s |  |  |
+| parte 91 di 125 (11 guardiani, ~45 min) | `festa-537` | ✅ | 576 s |  |  |
+| parte 91 di 125 (11 guardiani, ~45 min) | `maxischermo-458` | ✅ | 1211 s |  |  |
+| parte 91 di 125 (11 guardiani, ~45 min) | `pioggia-2112` | ✅ | 91 s |  |  |
+| parte 91 di 125 (11 guardiani, ~45 min) | `sala-1187` | ✅ | 67 s |  |  |
+| parte 91 di 125 (11 guardiani, ~45 min) | `tocco-720` | ❌ NUOVO | 229 s | da guardare: probabile difetto del gioco o controllo da leggere | braccio rosso (__CPM_NO_G720): ROSSO come atteso · PREP preparazione non a pezzi (0 pezzi) / braccio rosso B (__CPM_NO_G720B): ROSSO come atteso · TOCCO l'ingresso si ferma (scena immobile a -1 s, 45 s dopo il pronto) · PRESTO pezzi prima dell'attesa a schermo: formazione (103 ms, tocco a 1200 ms) / |
+| parte 91 di 125 (11 guardiani, ~45 min) | `salta-163` | ✅ | 110 s |  |  |
+| parte 91 di 125 (11 guardiani, ~45 min) | `pro-rivale-176` | ✅ | 22 s |  |  |
+| parte 91 di 125 (11 guardiani, ~45 min) | `cori-291` | ✅ | 2 s |  |  |
+| parte 92 di 125 (11 guardiani, ~45 min) | `ingresso-277` | ✅ | 408 s |  |  |
+| parte 92 di 125 (11 guardiani, ~45 min) | `arrivo-889` | ✅ | 51 s |  |  |
+| parte 92 di 125 (11 guardiani, ~45 min) | `classifica-977` | ✅ | 20 s |  |  |
+| parte 92 di 125 (11 guardiani, ~45 min) | `festa-1185` | ❌ NUOVO | 134 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ C fotogrammi<br>✗ C fotogrammi: verde 4.7 < 0,85 x rosso 8<br>festa-1185: ROSSO |
+| parte 92 di 125 (11 guardiani, ~45 min) | `maglie-639` | ✅ | 25 s |  |  |
+| parte 92 di 125 (11 guardiani, ~45 min) | `piazzati-1303` | ✅ | 49 s |  |  |
+| parte 92 di 125 (11 guardiani, ~45 min) | `rosa-1294` | ✅ | 21 s |  |  |
+| parte 92 di 125 (11 guardiani, ~45 min) | `titolo-1535` | ✅ | 25 s |  |  |
+| parte 92 di 125 (11 guardiani, ~45 min) | `tecnica-045` | ✅ | 97 s |  |  |
+| parte 92 di 125 (11 guardiani, ~45 min) | `po229-gi38` | ✅ | 32 s |  |  |
+| parte 92 di 125 (11 guardiani, ~45 min) | `errori-168` | ✅ | 9 s |  |  |
+| parte 93 di 125 (11 guardiani, ~45 min) | `guardalinee-222` | ✅ | 266 s |  |  |
+| parte 93 di 125 (11 guardiani, ~45 min) | `arrivo-750` | ✅ | 269 s |  |  |
+| parte 93 di 125 (11 guardiani, ~45 min) | `classifica-480` | ✅ | 144 s |  |  |
+| parte 93 di 125 (11 guardiani, ~45 min) | `ferma-455` | ✅ | 649 s |  |  |
+| parte 93 di 125 (11 guardiani, ~45 min) | `macchina-755` | 🟨 noto runner | 16 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ V verde (minimo di 10) · ✓ R rosso CPM_NO_G755 (mediana di 5)<br>✗ V verde (minimo di 10): 30.8 26.8 30.7 30.5 28.5 31.7 ms · escursione 18.3% (≤ 10)<br>macchina-755: 1/2 come atteso — fuori: V |
+| parte 93 di 125 (11 guardiani, ~45 min) | `peso-403` | ❌ NUOVO | 19 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ peso-403 · 1 rossi<br>✗ peso-403 · 1 rossi<br>❌ peso-403 · 1 rossi |
+| parte 93 di 125 (11 guardiani, ~45 min) | `ritiro-971` | ✅ | 61 s |  |  |
+| parte 93 di 125 (11 guardiani, ~45 min) | `titoli-527` | ✅ | 102 s |  |  |
+| parte 93 di 125 (11 guardiani, ~45 min) | `statistiche-228` | ✅ | 118 s |  |  |
+| parte 93 di 125 (11 guardiani, ~45 min) | `gioca-188` | ✅ | 20 s |  |  |
+| parte 93 di 125 (11 guardiani, ~45 min) | `popup-224` | ✅ | 14 s |  |  |
+| parte 94 di 125 (11 guardiani, ~45 min) | `riserva2d-205` | ✅ | 419 s |  |  |
+| parte 94 di 125 (11 guardiani, ~45 min) | `armo-scelte` | ✅ | 206 s |  |  |
+| parte 94 di 125 (11 guardiani, ~45 min) | `chiusura-1367` | ✅ | 15 s |  |  |
+| parte 94 di 125 (11 guardiani, ~45 min) | `fascia-1435` | ✅ | 23 s |  |  |
+| parte 94 di 125 (11 guardiani, ~45 min) | `macchie-1230` | ✅ | 39 s |  |  |
+| parte 94 di 125 (11 guardiani, ~45 min) | `pelle-scura-433` | ✅ | 739 s |  |  |
+| parte 94 di 125 (11 guardiani, ~45 min) | `ritiro-701` | ✅ | 425 s |  |  |
+| parte 94 di 125 (11 guardiani, ~45 min) | `tiro-eroe-644` | ✅ | 184 s |  |  |
+| parte 94 di 125 (11 guardiani, ~45 min) | `passaggio-coppa-137` | ✅ | 116 s |  |  |
+| parte 94 di 125 (11 guardiani, ~45 min) | `calendario-218` | ✅ | 33 s |  |  |
+| parte 94 di 125 (11 guardiani, ~45 min) | `analisi-217` | ✅ | 13 s |  |  |
+| parte 95 di 125 (10 guardiani, ~45 min) | `scene-178` | ✅ | 456 s |  |  |
+| parte 95 di 125 (10 guardiani, ~45 min) | `arbitro-2112` | ✅ | 116 s |  |  |
+| parte 95 di 125 (10 guardiani, ~45 min) | `chiamanti-709` | ✅ | 31 s |  |  |
+| parte 95 di 125 (10 guardiani, ~45 min) | `fallo-763` | ✅ | 181 s |  |  |
+| parte 95 di 125 (10 guardiani, ~45 min) | `lufs-402` | ❌ NUOVO | 204 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ lufs-402 ROSSO — verde fuori obiettivo (I -14.9…<br>✗ lufs-402 ROSSO — verde fuori obiettivo (I -14.9, TP -1.4)<br>❌ lufs-402 ROSSO — verde fuori obiettivo (I -14.9, TP -1.4) |
+| parte 95 di 125 (10 guardiani, ~45 min) | `pausa-1242` | ✅ | 45 s |  |  |
+| parte 95 di 125 (10 guardiani, ~45 min) | `ritiro-1029` | ✅ | 53 s |  |  |
+| parte 95 di 125 (10 guardiani, ~45 min) | `timer-738` | ✅ | 91 s |  |  |
+| parte 95 di 125 (10 guardiani, ~45 min) | `classifica-259` | ✅ | 123 s |  |  |
+| parte 95 di 125 (10 guardiani, ~45 min) | `coppa-mani-191` | ✅ | 107 s |  |  |
+| parte 97 di 125 (10 guardiani, ~45 min) | `tocco3d-219` | 🟧 noto | 491 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ tocco3d-219<br>✗ tocco3d-219<br>ultimo: verde 3/9 · rosso bocciato 6/6 |
+| parte 97 di 125 (10 guardiani, ~45 min) | `apertura-punto-1283` | ❌ NUOVO | 467 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ apertura-punto-1283 (braccio verde)<br>✗ apertura-punto-1283 (braccio verde)<br>❌ apertura-punto-1283 (braccio verde) |
+| parte 97 di 125 (10 guardiani, ~45 min) | `cessione-878` | ✅ | 188 s |  |  |
+| parte 97 di 125 (10 guardiani, ~45 min) | `fallo-652` | ✅ | 62 s |  |  |
+| parte 97 di 125 (10 guardiani, ~45 min) | `lettori-962` | ✅ | 230 s |  |  |
+| parte 97 di 125 (10 guardiani, ~45 min) | `patto-880` | ✅ | 62 s |  |  |
+| parte 97 di 125 (10 guardiani, ~45 min) | `riserva-1416` | ✅ | 105 s |  |  |
+| parte 97 di 125 (10 guardiani, ~45 min) | `tifosi-1029` | ✅ | 40 s |  |  |
+| parte 97 di 125 (10 guardiani, ~45 min) | `testi-190` | ✅ | 112 s |  |  |
+| parte 97 di 125 (10 guardiani, ~45 min) | `rimbalzo-189` | ✅ | 49 s |  |  |
+| parte 98 di 125 (10 guardiani, ~45 min) | `serata-261` | ✅ | 376 s |  |  |
+| parte 98 di 125 (10 guardiani, ~45 min) | `apertura-425` | ✅ | 31 s |  |  |
+| parte 98 di 125 (10 guardiani, ~45 min) | `catena-gol-1262` | ✅ | 163 s |  |  |
+| parte 98 di 125 (10 guardiani, ~45 min) | `fallo-1022` | ✅ | 251 s |  |  |
+| parte 98 di 125 (10 guardiani, ~45 min) | `leggende-382` | ✅ | 20 s |  |  |
+| parte 98 di 125 (10 guardiani, ~45 min) | `passi-764` | ✅ | 59 s |  |  |
+| parte 98 di 125 (10 guardiani, ~45 min) | `ripresa-716` | ✅ | 1358 s |  |  |
+| parte 98 di 125 (10 guardiani, ~45 min) | `testo-1232` | ✅ | 304 s |  |  |
+| parte 98 di 125 (10 guardiani, ~45 min) | `schermate-97` | ✅ | 121 s |  |  |
+| parte 98 di 125 (10 guardiani, ~45 min) | `prepartita-287` | ✅ | 47 s |  |  |
+| parte 99 di 125 (10 guardiani, ~45 min) | `bambini-294` | ✅ | 375 s |  |  |
+| parte 99 di 125 (10 guardiani, ~45 min) | `apertura-1536` | ✅ | 36 s |  |  |
+| parte 99 di 125 (10 guardiani, ~45 min) | `caricamento-1201` | ✅ | 420 s |  |  |
+| parte 99 di 125 (10 guardiani, ~45 min) | `falli-818` | ✅ | 2 s |  |  |
+| parte 99 di 125 (10 guardiani, ~45 min) | `legame-1162` | ✅ | 4 s |  |  |
+| parte 99 di 125 (10 guardiani, ~45 min) | `passi-1029` | ❌ NUOVO | 652 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ passi-1029 ROSSO<br>✗ passi-1029 ROSSO<br>❌ passi-1029 ROSSO |
+| parte 99 di 125 (10 guardiani, ~45 min) | `ripresa-1045` | ❌ NUOVO | 474 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✓ braccio verde · ✓ braccio rosso · ✗ braccio rosso1045 · ✗ ripresa-716 ROSSO<br>✗ braccio rosso1045: non giudicato: nessuna scena a cavallo dell'intervallo provocata<br>✗ ripresa-716 ROSSO<br>❌ ripresa-716 ROSSO |
+| parte 99 di 125 (10 guardiani, ~45 min) | `teste-fila-1222` | ❌ NUOVO | 20 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ FAIL teste-fila-1222<br>✗ FAIL teste-fila-1222: non giudicato, nessuna testa in fila allo smontaggio<br>❌ FAIL teste-fila-1222: non giudicato, nessuna testa in fila allo smontaggio |
+| parte 99 di 125 (10 guardiani, ~45 min) | `pulsanti-263` | ✅ | 128 s |  |  |
+| parte 99 di 125 (10 guardiani, ~45 min) | `nomi-251` | ✅ | 51 s |  |  |
+| parte 100 di 125 (11 guardiani, ~45 min) | `esito-282` | ✅ | 493 s |  |  |
+| parte 100 di 125 (11 guardiani, ~45 min) | `apertura-1330` | ✅ | 20 s |  |  |
+| parte 100 di 125 (11 guardiani, ~45 min) | `capelli-526` | ✅ | 1224 s |  |  |
+| parte 100 di 125 (11 guardiani, ~45 min) | `ex-club-1017` | ✅ | 0 s |  |  |
+| parte 100 di 125 (11 guardiani, ~45 min) | `laterale-1450` | ✅ | 34 s |  |  |
+| parte 100 di 125 (11 guardiani, ~45 min) | `passaggio-476` | ✅ | 358 s |  |  |
+| parte 100 di 125 (11 guardiani, ~45 min) | `rilasci-546` | ✅ | 1 s |  |  |
+| parte 100 di 125 (11 guardiani, ~45 min) | `teste-624` | ✅ | 42 s |  |  |
+| parte 100 di 125 (11 guardiani, ~45 min) | `investimento-223` | ✅ | 131 s |  |  |
+| parte 100 di 125 (11 guardiani, ~45 min) | `livello-79` | ✅ | 26 s |  |  |
+| parte 100 di 125 (11 guardiani, ~45 min) | `trainer-288` | ✅ | 12 s |  |  |
+| parte 101 di 125 (10 guardiani, ~45 min) | `fila-206` | ✅ | 356 s |  |  |
+| parte 101 di 125 (10 guardiani, ~45 min) | `apertura-1430` | ✅ | 33 s |  |  |
+| parte 101 di 125 (10 guardiani, ~45 min) | `capelli-parata-1029` | ✅ | 75 s |  |  |
+| parte 101 di 125 (10 guardiani, ~45 min) | `ex-compagni-veri` | ✅ | 10 s |  |  |
+| parte 101 di 125 (10 guardiani, ~45 min) | `led-2112` | ✅ | 37 s |  |  |
+| parte 101 di 125 (10 guardiani, ~45 min) | `passaggio-795` | ✅ | 257 s |  |  |
+| parte 101 di 125 (10 guardiani, ~45 min) | `rimessa-2112` | ❌ NUOVO | 75 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ rimessa-2112<br>✗ rimessa-2112<br>· verde gi149: battitore nel quadro solo 20/44 |
+| parte 101 di 125 (10 guardiani, ~45 min) | `teste-chiare-532` | ✅ | 484 s |  |  |
+| parte 101 di 125 (10 guardiani, ~45 min) | `partita2d-297` | ✅ | 211 s |  |  |
+| parte 101 di 125 (10 guardiani, ~45 min) | `toast-intervista-247` | ✅ | 44 s |  |  |
+| parte 102 di 125 (11 guardiani, ~45 min) | `pelle-240` | 🟧 noto | 856 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ pelle-240<br>✗ pelle-240<br>· rosso630 · metro: non giudicato — nessun viso cotto che il riquadro segni oltre 12 (Samuelito Vairo 4.1/5.8 · Donald … |
+| parte 102 di 125 (11 guardiani, ~45 min) | `anteprima-1030` | ✅ | 0 s |  |  |
+| parte 102 di 125 (11 guardiani, ~45 min) | `capelli-1035` | ✅ | 57 s |  |  |
+| parte 102 di 125 (11 guardiani, ~45 min) | `event-ledger` | ✅ | 479 s |  |  |
+| parte 102 di 125 (11 guardiani, ~45 min) | `kit-3d-uv` | ✅ | 3 s |  |  |
+| parte 102 di 125 (11 guardiani, ~45 min) | `passaggi-576` | ✅ | 506 s |  |  |
+| parte 102 di 125 (11 guardiani, ~45 min) | `rigoristi-416` | ✅ | 194 s |  |  |
+| parte 102 di 125 (11 guardiani, ~45 min) | `teste-597` | ✅ | 62 s |  |  |
+| parte 102 di 125 (11 guardiani, ~45 min) | `avviso3d-209` | ✅ | 178 s |  |  |
+| parte 102 di 125 (11 guardiani, ~45 min) | `toast-256` | ✅ | 45 s |  |  |
+| parte 102 di 125 (11 guardiani, ~45 min) | `scene-disegnabili` | ✅ | 6 s |  |  |
+| parte 104 di 125 (10 guardiani, ~45 min) | `rigorista-249` | ✅ | 244 s |  |  |
+| parte 104 di 125 (10 guardiani, ~45 min) | `angolo-eroe-1446` | ✅ | 56 s |  |  |
+| parte 104 di 125 (10 guardiani, ~45 min) | `cammini-950` | ✅ | 31 s |  |  |
+| parte 104 di 125 (10 guardiani, ~45 min) | `europa-763` | ✅ | 34 s |  |  |
+| parte 104 di 125 (10 guardiani, ~45 min) | `intro-spalle-428` | ✅ | 163 s |  |  |
+| parte 104 di 125 (10 guardiani, ~45 min) | `parate-1351` | ✅ | 10 s |  |  |
+| parte 104 di 125 (10 guardiani, ~45 min) | `rigore-posti-2112` | ✅ | 69 s |  |  |
+| parte 104 di 125 (10 guardiani, ~45 min) | `teste-496` | ❌ NUOVO | 194 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✓ A buco piu' lungo del filo principale durante l… · ✓ B trama a fette = trama sincrona 3/3 · ✓ C luminanza capelli resa/figurina mediana giorn… · ✓ R grana resa/figurina ricci corti 575·846·483 3… · ✓ P teste di default · ✗ A buco piu' lungo del filo principale durante l… · ✓ C luminanza capelli resa/figurina mediana giorn… · ✓ R grana resa/figurina ricci corti 575·846·483 4…<br>✗ A buco piu' lungo del filo principale durante la cottura 100 ms [[858,100],[575,46],[12,28]] (verde ≤ 700, rosso > 700)<br>teste-496 braccio ROSSO: 2/3 come atteso — fuori: A |
+| parte 104 di 125 (10 guardiani, ~45 min) | `apertura-261` | ✅ | 129 s |  |  |
+| parte 104 di 125 (10 guardiani, ~45 min) | `premiazione-palco-191` | ✅ | 41 s |  |  |
+| parte 105 di 125 (10 guardiani, ~45 min) | `festa-3d` | ✅ | 395 s |  |  |
+| parte 105 di 125 (10 guardiani, ~45 min) | `angolo-653` | ✅ | 586 s |  |  |
+| parte 105 di 125 (10 guardiani, ~45 min) | `calze-2112` | ✅ | 33 s |  |  |
+| parte 105 di 125 (10 guardiani, ~45 min) | `europa-717` | ✅ | 16 s |  |  |
+| parte 105 di 125 (10 guardiani, ~45 min) | `intervista-1309` | ✅ | 41 s |  |  |
+| parte 105 di 125 (10 guardiani, ~45 min) | `parata-843` | ❌ NUOVO | 34 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ parata-843<br>✗ parata-843<br>· rosso: il difetto non si vede (tele a due colori 0, schermo 0.274) |
+| parte 105 di 125 (10 guardiani, ~45 min) | `righe-cronaca-618` | ✅ | 331 s |  |  |
+| parte 105 di 125 (10 guardiani, ~45 min) | `teste-1035` | ✅ | 12 s |  |  |
+| parte 105 di 125 (10 guardiani, ~45 min) | `diagonali-210` | ✅ | 103 s |  |  |
+| parte 105 di 125 (10 guardiani, ~45 min) | `ritratto-171-72` | ✅ | 51 s |  |  |
+| parte 106 di 125 (10 guardiani, ~45 min) | `scelte-197` | ✅ | 351 s |  |  |
+| parte 106 di 125 (10 guardiani, ~45 min) | `angolo-642` | ✅ | 868 s |  |  |
+| parte 106 di 125 (10 guardiani, ~45 min) | `caduta-664` | ❌ NUOVO | 499 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ braccio verde · ✓ braccio rosso · ✗ caduta-664 ROSSO<br>✗ braccio verde: a fine rialzata non e' in piedi: slide-tackle —, mx-soccer-tackle —, mx-soccer-tackle-3 —<br>✗ caduta-664 ROSSO<br>❌ caduta-664 ROSSO |
+| parte 106 di 125 (10 guardiani, ~45 min) | `etichette-95` | ✅ | 0 s |  |  |
+| parte 106 di 125 (10 guardiani, ~45 min) | `ingresso-294` | ✅ | 406 s |  |  |
+| parte 106 di 125 (10 guardiani, ~45 min) | `parata-710` | ✅ | 850 s |  |  |
+| parte 106 di 125 (10 guardiani, ~45 min) | `rientro-575` | ✅ | 419 s |  |  |
+| parte 106 di 125 (10 guardiani, ~45 min) | `testa-569` | ❌ NUOVO | 418 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ FAIL testa-569<br>✗ FAIL testa-569<br>❌ FAIL testa-569 |
+| parte 106 di 125 (10 guardiani, ~45 min) | `carriera3-94` | ✅ | 160 s |  |  |
+| parte 106 di 125 (10 guardiani, ~45 min) | `primavera-260` | ✅ | 62 s |  |  |
+| parte 103 di 125 (10 guardiani, ~45 min) | `fila-227` | ✅ | 351 s |  |  |
+| parte 103 di 125 (10 guardiani, ~45 min) | `angolo-portiere-1407` | ❌ NUOVO | 325 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ANGOLO-PORTIERE-1407<br>✗ ANGOLO-PORTIERE-1407: FALLITO<br>BRACCI verde+rosso · MOTIVO VERDE gi9 giudicato: 140 campioni, esito undefined · VERDE gi9 tuffo del portiere: peso 0 ·… |
+| parte 103 di 125 (10 guardiani, ~45 min) | `capelli-1029` | ❌ NUOVO | 26 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ capelli-1029 ROSSO<br>✗ capelli-1029 ROSSO<br>❌ capelli-1029 ROSSO |
+| parte 103 di 125 (10 guardiani, ~45 min) | `europa-765` | ✅ | 157 s |  |  |
+| parte 103 di 125 (10 guardiani, ~45 min) | `invest-1383` | ✅ | 25 s |  |  |
+| parte 103 di 125 (10 guardiani, ~45 min) | `pass-forward` | ✅ | 179 s |  |  |
+| parte 103 di 125 (10 guardiani, ~45 min) | `rigori-dischetto` | ✅ | 77 s |  |  |
+| parte 103 di 125 (10 guardiani, ~45 min) | `teste-568` | ✅ | 44 s |  |  |
+| parte 103 di 125 (10 guardiani, ~45 min) | `difficolta-156` | ✅ | 873 s |  |  |
+| parte 103 di 125 (10 guardiani, ~45 min) | `formazioni-262` | ✅ | 45 s |  |  |
+| parte 108 di 125 (10 guardiani, ~45 min) | `portatore-286` | ✅ | 547 s |  |  |
+| parte 108 di 125 (10 guardiani, ~45 min) | `angolo-1274` | ✅ | 26 s |  |  |
+| parte 108 di 125 (10 guardiani, ~45 min) | `braccia-704` | ✅ | 221 s |  |  |
+| parte 108 di 125 (10 guardiani, ~45 min) | `esultanza-fronte-1413` | ✅ | 295 s |  |  |
+| parte 108 di 125 (10 guardiani, ~45 min) | `infermiera-1049` | ✅ | 44 s |  |  |
+| parte 108 di 125 (10 guardiani, ~45 min) | `parata-1163` | ✅ | 56 s |  |  |
+| parte 108 di 125 (10 guardiani, ~45 min) | `retire-announce` | ✅ | 114 s |  |  |
+| parte 108 di 125 (10 guardiani, ~45 min) | `testa-1266` | ✅ | 50 s |  |  |
+| parte 108 di 125 (10 guardiani, ~45 min) | `rifiniture-200` | ✅ | 113 s |  |  |
+| parte 108 di 125 (10 guardiani, ~45 min) | `occasioni-dinamiche` | ✅ | 352 s |  |  |
+| parte 107 di 125 (10 guardiani, ~45 min) | `battito-264` | ✅ | 359 s |  |  |
+| parte 107 di 125 (10 guardiani, ~45 min) | `angolo-1273` | ✅ | 21 s |  |  |
+| parte 107 di 125 (10 guardiani, ~45 min) | `bozza-676` | ✅ | 307 s |  |  |
+| parte 107 di 125 (10 guardiani, ~45 min) | `esultanza-avversari-1414` | ✅ | 175 s |  |  |
+| parte 107 di 125 (10 guardiani, ~45 min) | `infermeria-1183` | ✅ | 47 s |  |  |
+| parte 107 di 125 (10 guardiani, ~45 min) | `parata-1074` | ✅ | 65 s |  |  |
+| parte 107 di 125 (10 guardiani, ~45 min) | `rete-2112` | ✅ | 37 s |  |  |
+| parte 107 di 125 (10 guardiani, ~45 min) | `testa-1022` | ✅ | 74 s |  |  |
+| parte 107 di 125 (10 guardiani, ~45 min) | `aereo-252` | ✅ | 158 s |  |  |
+| parte 107 di 125 (10 guardiani, ~45 min) | `home-066` | ✅ | 46 s |  |  |
+| parte 109 di 125 (10 guardiani, ~45 min) | `portiere-223` | ✅ | 405 s |  |  |
+| parte 109 di 125 (10 guardiani, ~45 min) | `angolo-1277` | ✅ | 21 s |  |  |
+| parte 109 di 125 (10 guardiani, ~45 min) | `braccio-908` | ✅ | 360 s |  |  |
+| parte 109 di 125 (10 guardiani, ~45 min) | `esultanze-577` | ❌ NUOVO | 184 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ESULTANZE-577<br>✗ ESULTANZE-577: FALLITO<br>BRACCI verde+rosso · MOTIVO VERDE pose: ginocchia577: piedi su 58.4 cm |
+| parte 109 di 125 (10 guardiani, ~45 min) | `infortuni-914` | ✅ | 43 s |  |  |
+| parte 109 di 125 (10 guardiani, ~45 min) | `parata-1193` | ✅ | 80 s |  |  |
+| parte 109 di 125 (10 guardiani, ~45 min) | `ricevente-1284` | ✅ | 58 s |  |  |
+| parte 109 di 125 (10 guardiani, ~45 min) | `testa-1540` | ✅ | 9 s |  |  |
+| parte 109 di 125 (10 guardiani, ~45 min) | `notte-206` | ✅ | 156 s |  |  |
+| parte 109 di 125 (10 guardiani, ~45 min) | `attesa-241` | ✅ | 70 s |  |  |
+| parte 110 di 125 (10 guardiani, ~45 min) | `rigore-191` | 🟧 noto | 225 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✓ verde-prod · ✓ verde-banco · ✗ rosso __CPM_NO_G191A · ✗ rigore-191 rosso<br>✗ rosso __CPM_NO_G191A: rosso NON visto<br>✗ rigore-191 rosso<br>❌ rigore-191 rosso |
+| parte 110 di 125 (10 guardiani, ~45 min) | `angolo-2112` | ✅ | 59 s |  |  |
+| parte 110 di 125 (10 guardiani, ~45 min) | `bug-ovunque` | ✅ | 12 s |  |  |
+| parte 110 di 125 (10 guardiani, ~45 min) | `esultanze-637` | ✅ | 82 s |  |  |
+| parte 110 di 125 (10 guardiani, ~45 min) | `ingresso-1121` | ✅ | 126 s |  |  |
+| parte 110 di 125 (10 guardiani, ~45 min) | `parata-1270` | ✅ | 31 s |  |  |
+| parte 110 di 125 (10 guardiani, ~45 min) | `ricevente-424` | ✅ | 576 s |  |  |
+| parte 110 di 125 (10 guardiani, ~45 min) | `testa-380` | ✅ | 478 s |  |  |
+| parte 110 di 125 (10 guardiani, ~45 min) | `salienti-229` | ✅ | 150 s |  |  |
+| parte 110 di 125 (10 guardiani, ~45 min) | `occasioni-squadra` | ✅ | 43 s |  |  |
+| parte 111 di 125 (11 guardiani, ~45 min) | `ellisse-334` | 🟨 noto runner | 436 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ ellisse-334 ROSSO — braccio VERDE<br>✗ ellisse-334 ROSSO — braccio VERDE: gi31: non giudicato (solo 0 corpi in attesa attiva (minimo 4)) / gi36: non giudicato (solo 2 corpi in attesa attiva (minimo …<br>❌ ellisse-334 ROSSO — braccio VERDE: gi31: non giudicato (solo 0 corpi in attesa attiva (minimo 4)) / gi36: non giudica… |
+| parte 111 di 125 (11 guardiani, ~45 min) | `angolo-1271` | ✅ | 25 s |  |  |
+| parte 111 di 125 (11 guardiani, ~45 min) | `bordo-752` | ❌ NUOVO | 515 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✓ V1 verde · ✓ V2 verde · ✓ V3 verde · ✗ rosso · ✗ bordo-752 ROSSO<br>✗ rosso: NON GIUDICATO — coppie giudicabili 1 (servono 3)<br>✗ bordo-752 ROSSO<br>❌ bordo-752 ROSSO |
+| parte 111 di 125 (11 guardiani, ~45 min) | `estratti-809` | ❌ NUOVO | 6 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ROSSO<br>✗ ROSSO<br>❌ ROSSO |
+| parte 111 di 125 (11 guardiani, ~45 min) | `impulsi-775` | ✅ | 8 s |  |  |
+| parte 111 di 125 (11 guardiani, ~45 min) | `paese-395` | ✅ | 8 s |  |  |
+| parte 111 di 125 (11 guardiani, ~45 min) | `recupero-1418` | ✅ | 46 s |  |  |
+| parte 111 di 125 (11 guardiani, ~45 min) | `suola-1415` | ✅ | 152 s |  |  |
+| parte 111 di 125 (11 guardiani, ~45 min) | `forma-239` | ✅ | 171 s |  |  |
+| parte 111 di 125 (11 guardiani, ~45 min) | `impulsi-memoria-154` | ✅ | 41 s |  |  |
+| parte 111 di 125 (11 guardiani, ~45 min) | `debito-190` | ✅ | 1 s |  |  |
+| parte 96 di 125 (10 guardiani, ~45 min) | `tabellino-228` | ✅ | 291 s |  |  |
+| parte 96 di 125 (10 guardiani, ~45 min) | `arbitro-piazzati-2112` | ✅ | 117 s |  |  |
+| parte 96 di 125 (10 guardiani, ~45 min) | `chioma-bordocampo-1029` | ✅ | 11 s |  |  |
+| parte 96 di 125 (10 guardiani, ~45 min) | `fallo-tattico-2112` | ✅ | 55 s |  |  |
+| parte 96 di 125 (10 guardiani, ~45 min) | `lunge-845` | ✅ | 121 s |  |  |
+| parte 96 di 125 (10 guardiani, ~45 min) | `pausa-417` | ✅ | 60 s |  |  |
+| parte 96 di 125 (10 guardiani, ~45 min) | `ritiro-1182` | ✅ | 77 s |  |  |
+| parte 96 di 125 (10 guardiani, ~45 min) | `tiri-367` | 🟨 noto runner | 917 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ braccio verde · ✓ braccio rosso · ✗ tiri-367 ROSSO<br>✗ braccio verde: gi8 tiro-da-fuori provocato: (4) dopo l'uscita scivola di 1.26 m (tetto 1,2) · gi0 pallonetto provocato: (3) esce a 7.45 m dal palo da 8 m (tett…<br>✗ tiri-367 ROSSO<br>❌ tiri-367 ROSSO |
+| parte 96 di 125 (10 guardiani, ~45 min) | `pallone-278` | ✅ | 205 s |  |  |
+| parte 96 di 125 (10 guardiani, ~45 min) | `patrimonio-303` | ✅ | 55 s |  |  |
+| parte 112 di 125 (10 guardiani, ~45 min) | `schede-246` | ✅ | 314 s |  |  |
+| parte 112 di 125 (10 guardiani, ~45 min) | `angoli-2112` | ✅ | 347 s |  |  |
+| parte 112 di 125 (10 guardiani, ~45 min) | `bimbi-1095` | ✅ | 195 s |  |  |
+| parte 112 di 125 (10 guardiani, ~45 min) | `estratti-808` | ✅ | 1 s |  |  |
+| parte 112 di 125 (10 guardiani, ~45 min) | `impulsi-769` | ✅ | 16 s |  |  |
+| parte 112 di 125 (10 guardiani, ~45 min) | `padre-860` | ✅ | 675 s |  |  |
+| parte 112 di 125 (10 guardiani, ~45 min) | `recupero-1335` | ✅ | 38 s |  |  |
+| parte 112 di 125 (10 guardiani, ~45 min) | `suola-1072` | ✅ | 131 s |  |  |
+| parte 112 di 125 (10 guardiani, ~45 min) | `reazione-252` | ✅ | 481 s |  |  |
+| parte 112 di 125 (10 guardiani, ~45 min) | `fallo-cercato` | ✅ | 73 s |  |  |
+| parte 113 di 125 (10 guardiani, ~45 min) | `doppio-gesto-148` | ❌ NUOVO | 366 s | controllo: il braccio rosso non separa (da aggiornare o ritarare) | esiti: ✗ doppio-gesto-148<br>✗ doppio-gesto-148<br>· rosso174 generico: il difetto non si vede {"gi":18,"k":0,"label":"🌀 Dribbling netto e assist","seg":["feint","pass",… |
+| parte 113 di 125 (10 guardiani, ~45 min) | `alzata-trofeo` | ✅ | 40 s |  |  |
+| parte 113 di 125 (10 guardiani, ~45 min) | `big-match-684` | ✅ | 151 s |  |  |
+| parte 113 di 125 (10 guardiani, ~45 min) | `estate-851` | ✅ | 29 s |  |  |
+| parte 113 di 125 (10 guardiani, ~45 min) | `impulsi-377` | ✅ | 105 s |  |  |
+| parte 113 di 125 (10 guardiani, ~45 min) | `pad-743` | ✅ | 110 s |  |  |
+| parte 113 di 125 (10 guardiani, ~45 min) | `raro-436` | ✅ | 6 s |  |  |
+| parte 113 di 125 (10 guardiani, ~45 min) | `studio-392` | ✅ | 236 s |  |  |
+| parte 113 di 125 (10 guardiani, ~45 min) | `griglia-mobile` | ✅ | 191 s |  |  |
+| parte 113 di 125 (10 guardiani, ~45 min) | `pillola-58` | ✅ | 62 s |  |  |
+| parte 114 di 125 (10 guardiani, ~45 min) | `ingresso-285` | 🟨 noto runner | 747 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ingresso-285<br>✗ ingresso-285<br>· rosso503 (__CPM_NO_G503, dt alterno): il passo oltre il tetto nel tunnel non si vede (2.2 u/s) |
+| parte 114 di 125 (10 guardiani, ~45 min) | `alto-1165` | ✅ | 372 s |  |  |
+| parte 114 di 125 (10 guardiani, ~45 min) | `bentornato-383` | ✅ | 64 s |  |  |
+| parte 114 di 125 (10 guardiani, ~45 min) | `estate-723` | ✅ | 138 s |  |  |
+| parte 114 di 125 (10 guardiani, ~45 min) | `impegni-863` | ❌ NUOVO | 99 s | da guardare: probabile difetto del gioco o controllo da leggere | scuola       tempo  velo true · corpi 5 · pelle 7 · palla 7/1.03 · durata 8136 tempo · scarti {"morale":11,"popularity":5,"fatigue":0,"bankBalance":0,"coachTrust":0,"form":0,"value":0.05} / beneficenza  tempo  velo true · corpi 1 · pelle 3.4 · palla - · durata 8088 tempo · scarti {"morale":8,"popula |
+| parte 114 di 125 (10 guardiani, ~45 min) | `ospedale-1170` | ✅ | 44 s |  |  |
+| parte 114 di 125 (10 guardiani, ~45 min) | `raccoglitore-1263` | ❌ NUOVO | 108 s | da guardare: probabile difetto del gioco o controllo da leggere | gi13: campioni 66, raccoglitore armato si, presa no, corsa 0 u, pallone dal piede null, strada del pallone 0.0 u, pallone negli ultimi 5 s 0.00 u NO / gi6: campioni 36, raccoglitore armato si, presa si, corsa 8.1 u, pallone dal piede 0, strada del pallone 7.7 u, pallone negli ultimi 5 s 2.64 u OK /  |
+| parte 114 di 125 (10 guardiani, ~45 min) | `strisce-1433` | ✅ | 21 s |  |  |
+| parte 114 di 125 (10 guardiani, ~45 min) | `nomi-211` | ✅ | 182 s |  |  |
+| parte 114 di 125 (10 guardiani, ~45 min) | `posa-sollevamento-191` | ✅ | 118 s |  |  |
+| parte 116 di 125 (11 guardiani, ~45 min) | `voto-79` | ✅ | 343 s |  |  |
+| parte 116 di 125 (11 guardiani, ~45 min) | `allungo-629` | ✅ | 320 s |  |  |
+| parte 116 di 125 (11 guardiani, ~45 min) | `basetta-620` | ✅ | 79 s |  |  |
+| parte 116 di 125 (11 guardiani, ~45 min) | `esordio-912` | ✅ | 24 s |  |  |
+| parte 116 di 125 (11 guardiani, ~45 min) | `hud-voci` | ✅ | 42 s |  |  |
+| parte 116 di 125 (11 guardiani, ~45 min) | `orizzontale-1452` | ✅ | 63 s |  |  |
+| parte 116 di 125 (11 guardiani, ~45 min) | `rabona-587` | ✅ | 197 s |  |  |
+| parte 116 di 125 (11 guardiani, ~45 min) | `stranieri-886` | ✅ | 12 s |  |  |
+| parte 116 di 125 (11 guardiani, ~45 min) | `ripartenza-207` | ✅ | 513 s |  |  |
+| parte 116 di 125 (11 guardiani, ~45 min) | `esultanza-braccia` | ✅ | 56 s |  |  |
+| parte 116 di 125 (11 guardiani, ~45 min) | `euro-attesa-181` | ✅ | 14 s |  |  |
+| parte 115 di 125 (11 guardiani, ~45 min) | `esiti-241` | ✅ | 336 s |  |  |
+| parte 115 di 125 (11 guardiani, ~45 min) | `allungo-605` | ❌ NUOVO | 585 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ braccio verde · ✓ braccio rosso · ✗ allungo-605 ROSSO<br>✗ braccio verde: pallone basso solo 13/15<br>✗ allungo-605 ROSSO<br>❌ allungo-605 ROSSO |
+| parte 115 di 125 (11 guardiani, ~45 min) | `barriera-vera-439` | ❌ NUOVO | 1110 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ barriera-vera-439 ROSSO<br>✗ barriera-vera-439 ROSSO: v603-1 30': 0 in barriera · c439-5 29': 1 in barriera, centro a 8.74 m, 1.85 m fuori linea, un uomo di barriera a 8.74 m, avversario f…<br>❌ barriera-vera-439 ROSSO: v603-1 30': 0 in barriera · c439-5 29': 1 in barriera, centro a 8.74 m, 1.85 m fuori linea, … |
+| parte 115 di 125 (11 guardiani, ~45 min) | `esonero-1014` | ✅ | 0 s |  |  |
+| parte 115 di 125 (11 guardiani, ~45 min) | `home-colori-106` | ✅ | 86 s |  |  |
+| parte 115 di 125 (11 guardiani, ~45 min) | `orbite-604` | ✅ | 87 s |  |  |
+| parte 115 di 125 (11 guardiani, ~45 min) | `punizioni-pun` | ✅ | 29 s |  |  |
+| parte 115 di 125 (11 guardiani, ~45 min) | `storie-1037` | ✅ | 11 s |  |  |
+| parte 115 di 125 (11 guardiani, ~45 min) | `riproduci-187` | ✅ | 142 s |  |  |
+| parte 115 di 125 (11 guardiani, ~45 min) | `simula-v2` | ✅ | 24 s |  |  |
+| parte 115 di 125 (11 guardiani, ~45 min) | `etichette-108` | ✅ | 2 s |  |  |
+| parte 117 di 125 (11 guardiani, ~45 min) | `testa-146` | ✅ | 285 s |  |  |
+| parte 117 di 125 (11 guardiani, ~45 min) | `aiuto-1456` | ✅ | 35 s |  |  |
+| parte 117 di 125 (11 guardiani, ~45 min) | `barriera-375` | ✅ | 119 s |  |  |
+| parte 117 di 125 (11 guardiani, ~45 min) | `elastico-584` | ✅ | 150 s |  |  |
+| parte 117 di 125 (11 guardiani, ~45 min) | `hocus-588` | ✅ | 144 s |  |  |
+| parte 117 di 125 (11 guardiani, ~45 min) | `ombre-2112` | ✅ | 75 s |  |  |
+| parte 117 di 125 (11 guardiani, ~45 min) | `punizione-932` | ✅ | 419 s |  |  |
+| parte 117 di 125 (11 guardiani, ~45 min) | `sterzata-570` | ✅ | 283 s |  |  |
+| parte 117 di 125 (11 guardiani, ~45 min) | `piedi-252` | 🟨 noto runner | 228 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ piedi-252 ROSSO (verde 0.289 soglia 0.4 · rosso…<br>✗ piedi-252 ROSSO (verde 0.289 soglia 0.4 · rosso 0.345)<br>❌ piedi-252 ROSSO (verde 0.289 soglia 0.4 · rosso 0.345) |
+| parte 117 di 125 (11 guardiani, ~45 min) | `nomi-salvati-190` | ✅ | 194 s |  |  |
+| parte 117 di 125 (11 guardiani, ~45 min) | `finale-202` | ✅ | 6 s |  |  |
+| parte 118 di 125 (11 guardiani, ~45 min) | `tunnel-304` | ✅ | 699 s |  |  |
+| parte 118 di 125 (11 guardiani, ~45 min) | `agente-cuore` | ✅ | 17 s |  |  |
+| parte 118 di 125 (11 guardiani, ~45 min) | `barra-1538` | ✅ | 9 s |  |  |
+| parte 118 di 125 (11 guardiani, ~45 min) | `double-tap` | ✅ | 235 s |  |  |
+| parte 118 di 125 (11 guardiani, ~45 min) | `guida-929` | ✅ | 420 s |  |  |
+| parte 118 di 125 (11 guardiani, ~45 min) | `ombre-1029` | ✅ | 66 s |  |  |
+| parte 118 di 125 (11 guardiani, ~45 min) | `punizione-926` | ✅ | 428 s |  |  |
+| parte 118 di 125 (11 guardiani, ~45 min) | `stempiati-554` | ✅ | 24 s |  |  |
+| parte 118 di 125 (11 guardiani, ~45 min) | `walkout-fermi-197` | ✅ | 188 s |  |  |
+| parte 118 di 125 (11 guardiani, ~45 min) | `rinnovo-354` | ✅ | 26 s |  |  |
+| parte 118 di 125 (11 guardiani, ~45 min) | `classifica-102` | ✅ | 8 s |  |  |
+| parte 119 di 125 (11 guardiani, ~45 min) | `rigorista-257` | ✅ | 257 s |  |  |
+| parte 119 di 125 (11 guardiani, ~45 min) | `agente-1007` | ✅ | 15 s |  |  |
+| parte 119 di 125 (11 guardiani, ~45 min) | `banco-960` | ✅ | 74 s |  |  |
+| parte 119 di 125 (11 guardiani, ~45 min) | `dopo-trasferimento-409` | ✅ | 62 s |  |  |
+| parte 119 di 125 (11 guardiani, ~45 min) | `guanti-1022` | ✅ | 59 s |  |  |
+| parte 119 di 125 (11 guardiani, ~45 min) | `offerte-448` | ✅ | 833 s |  |  |
+| parte 119 di 125 (11 guardiani, ~45 min) | `punizione-1129` | ✅ | 261 s |  |  |
+| parte 119 di 125 (11 guardiani, ~45 min) | `stato-rosa-911` | ✅ | 36 s |  |  |
+| parte 119 di 125 (11 guardiani, ~45 min) | `gol-347` | ✅ | 183 s |  |  |
+| parte 119 di 125 (11 guardiani, ~45 min) | `kit-061` | ✅ | 28 s |  |  |
+| parte 119 di 125 (11 guardiani, ~45 min) | `rilascio-312` | ❌ NUOVO | 8 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✓ soli rossi dichiarati (noti + noti del runner) · ✓ un rosso NUOVO · ✓ un NON GIUDICATO (tetto) · ✗ B2 prepara · ✗ B2 conflitto in docs/governo risolto con la ver… · ✗ B2 pubblica · ✗ percorso B interrotto · ✗ ROSSO · (+25)<br>✗ B2 prepara: ⛔ unione in main con conflitti fuori da docs/governo: CARRIER-MANAGER-AV.html, src/07-versione-save-interviste.jsx<br>✗ B2 conflitto in docs/governo risolto con la versione di main<br>✗ B2 pubblica: ⛔ prima «prepara»<br>❌ ROSSO: 4 controlli falliti |
+| parte 120 di 125 (11 guardiani, ~45 min) | `abbraccio-1279` | ❌ NUOVO | 200 s | da guardare: probabile difetto del gioco o controllo da leggere | esiti: ✗ ABBRACCIO-1279<br>✗ ABBRACCIO-1279: FALLITO<br>BRACCI verde+rosso · MOTIVO VERDE braccia dentro le braccia del marcatore: alzate 0.086, 0.021 (<= 0,20) · tutta l'esul… |
+| parte 120 di 125 (11 guardiani, ~45 min) | `acquisti-759` | ✅ | 107 s |  |  |
+| parte 120 di 125 (11 guardiani, ~45 min) | `avvio-1467` | ✅ | 84 s |  |  |
+| parte 120 di 125 (11 guardiani, ~45 min) | `deploy-326` | ✅ | 0 s |  |  |
+| parte 120 di 125 (11 guardiani, ~45 min) | `giro-731` | ✅ | 0 s |  |  |
+| parte 120 di 125 (11 guardiani, ~45 min) | `notte-867` | ✅ | 32 s |  |  |
+| parte 120 di 125 (11 guardiani, ~45 min) | `prossima-456` | ✅ | 82 s |  |  |
+| parte 120 di 125 (11 guardiani, ~45 min) | `sponsor-1090` | ✅ | 20 s |  |  |
+| parte 120 di 125 (11 guardiani, ~45 min) | `ripartenza-235` | ✅ | 332 s |  |  |
+| parte 120 di 125 (11 guardiani, ~45 min) | `migrazione-194` | ✅ | 26 s |  |  |
+| parte 120 di 125 (11 guardiani, ~45 min) | `design-system` | ✅ | 1 s |  |  |
+| parte 121 di 125 (11 guardiani, ~45 min) | `abbraccio-2112` | ✅ | 189 s |  |  |
+| parte 121 di 125 (11 guardiani, ~45 min) | `addio-1059` | ✅ | 27 s |  |  |
+| parte 121 di 125 (11 guardiani, ~45 min) | `avvio-703` | ✅ | 182 s |  |  |
+| parte 121 di 125 (11 guardiani, ~45 min) | `deviazione-628` | ✅ | 2785 s |  |  |
+| parte 121 di 125 (11 guardiani, ~45 min) | `giudizi-372` | ✅ | 66 s |  |  |
+| parte 121 di 125 (11 guardiani, ~45 min) | `npd-699` | ✅ | 111 s |  |  |
+| parte 121 di 125 (11 guardiani, ~45 min) | `provini-915` | ✅ | 15 s |  |  |
+| parte 121 di 125 (11 guardiani, ~45 min) | `sponsor-offerte-1091` | ✅ | 14 s |  |  |
+| parte 121 di 125 (11 guardiani, ~45 min) | `testa-143` | ✅ | 284 s |  |  |
+| parte 121 di 125 (11 guardiani, ~45 min) | `podio-260` | ✅ | 29 s |  |  |
+| parte 121 di 125 (11 guardiani, ~45 min) | `scene-190` | ✅ | 1 s |  |  |
+| parte 122 di 125 (11 guardiani, ~45 min) | `abito-573` | ✅ | 166 s |  |  |
+| parte 122 di 125 (11 guardiani, ~45 min) | `addosso-668` | ✅ | 826 s |  |  |
+| parte 122 di 125 (11 guardiani, ~45 min) | `avvio-707` | ✅ | 44 s |  |  |
+| parte 122 di 125 (11 guardiani, ~45 min) | `deviazione-757` | ❌ NUOVO | 1210 s | non giudicato: scena lenta o copertura mancante sul runner | esiti: ✗ braccio verde · ✓ braccio rosso · ✗ deviazione-757 ROSSO<br>✗ braccio verde: non giudicato: nessun difensore fuori portata arrivato alla regola in due pagine<br>✗ deviazione-757 ROSSO<br>❌ deviazione-757 ROSSO |
+| parte 122 di 125 (11 guardiani, ~45 min) | `gocce-893` | ✅ | 50 s |  |  |
+| parte 122 di 125 (11 guardiani, ~45 min) | `obiettivo-374` | ✅ | 135 s |  |  |
+| parte 122 di 125 (11 guardiani, ~45 min) | `pullman-1020` | ✅ | 46 s |  |  |
+| parte 122 di 125 (11 guardiani, ~45 min) | `spot-1171` | ✅ | 38 s |  |  |
+| parte 122 di 125 (11 guardiani, ~45 min) | `difesa-252` | ✅ | 266 s |  |  |
+| parte 122 di 125 (11 guardiani, ~45 min) | `strisce-corpo` | ✅ | 18 s |  |  |
+| parte 122 di 125 (11 guardiani, ~45 min) | `treno-330` | ✅ | 1 s |  |  |
+| parte 124 di 125 (11 guardiani, ~45 min) | `accademia-981` | ✅ | 21 s |  |  |
+| parte 124 di 125 (11 guardiani, ~45 min) | `aereo-1348` | ✅ | 16 s |  |  |
+| parte 124 di 125 (11 guardiani, ~45 min) | `avviso-1200d` | ✅ | 28 s |  |  |
+| parte 124 di 125 (11 guardiani, ~45 min) | `deviazione-804` | ❌ NUOVO | 809 s | non giudicato: scena lenta o copertura mancante sul runner | mostrate col piede <= 0,6 u: 2 su 3 (NON GIUDICATO) / VERDE: NON PASSA / ROSSO: NON CADE come deve — il guardiano e' cieco |
+| parte 124 di 125 (11 guardiani, ~45 min) | `gol-cross-601` | ✅ | 41 s |  |  |
+| parte 124 di 125 (11 guardiani, ~45 min) | `offerta-1247` | ✅ | 33 s |  |  |
+| parte 124 di 125 (11 guardiani, ~45 min) | `pullman-1180` | ✅ | 51 s |  |  |
+| parte 124 di 125 (11 guardiani, ~45 min) | `stacco-807` | ✅ | 223 s |  |  |
+| parte 124 di 125 (11 guardiani, ~45 min) | `camera-252` | ✅ | 193 s |  |  |
+| parte 124 di 125 (11 guardiani, ~45 min) | `recupero-103` | ✅ | 21 s |  |  |
+| parte 124 di 125 (11 guardiani, ~45 min) | `storia-355` | ✅ | 6 s |  |  |
+| parte 123 di 125 (11 guardiani, ~45 min) | `abito-581` | ✅ | 199 s |  |  |
+| parte 123 di 125 (11 guardiani, ~45 min) | `aereo-1181` | ✅ | 54 s |  |  |
+| parte 123 di 125 (11 guardiani, ~45 min) | `avvio-714` | ❌ NUOVO | 388 s | da guardare: probabile difetto del gioco o controllo da leggere | braccio verde: ROSSO · P3 l'ingresso si ferma (scena immobile a -1 s, fase walkout) / braccio rosso (__CPM_NO_G714): ROSSO come atteso · P1 scena non preparata prima del clic · P3 l'ingresso si ferma (scena immobile a -1 s, fase walkout) · BACK scena non ripreparata al ritorno / AVVIO-714 ROSSO |
+| parte 123 di 125 (11 guardiani, ~45 min) | `deviazione-796` | ✅ | 642 s |  |  |
+| parte 123 di 125 (11 guardiani, ~45 min) | `gol-cronaca-608` | ✅ | 690 s |  |  |
+| parte 123 di 125 (11 guardiani, ~45 min) | `obiettivo-646` | ✅ | 31 s |  |  |
+| parte 123 di 125 (11 guardiani, ~45 min) | `pullman-1029` | ✅ | 43 s |  |  |
+| parte 123 di 125 (11 guardiani, ~45 min) | `stacchi-811` | ❌ NUOVO | 135 s | da guardare: probabile difetto del gioco o controllo da leggere | corsa 3 · ri-tagli 758 3 (attese 2864ms A VISTA, 1049ms, 1204ms) · rete 811 3 · scatti 792 scoperti 0/3 · coppie 0 · accorciate 0 / corsa 4 · ri-tagli 758 3 (attese 2827ms A VISTA, 954ms, 1202ms) · rete 811 3 · scatti 792 scoperti 0/2 · coppie 0 · accorciate 0 / BRACCIO A · corse 4 · ri-tagli 758 12 |
+| parte 123 di 125 (11 guardiani, ~45 min) | `ingresso-276` | ✅ | 455 s |  |  |
+| parte 123 di 125 (11 guardiani, ~45 min) | `acquisti-281` | ✅ | 30 s |  |  |
+| parte 123 di 125 (11 guardiani, ~45 min) | `tetto-202` | ✅ | 6 s |  |  |
+| parte 125 di 125 (11 guardiani, ~45 min) | `acquisti-528` | ✅ | 34 s |  |  |
+| parte 125 di 125 (11 guardiani, ~45 min) | `agent-lifecycle` | ✅ | 63 s |  |  |
+| parte 125 di 125 (11 guardiani, ~45 min) | `avviso-1249` | ❌ NUOVO | 47 s | sonda: errore dello strumento (eccezione, tasto non trovato, dipendenza) | name: 'TimeoutError' / } / Node.js v22.24.0 |
+| parte 125 di 125 (11 guardiani, ~45 min) | `difesa-1035` | ✅ | 132 s |  |  |
+| parte 125 di 125 (11 guardiani, ~45 min) | `gol-zero-563` | ✅ | 69 s |  |  |
+| parte 125 di 125 (11 guardiani, ~45 min) | `offerta-1436` | ✅ | 21 s |  |  |
+| parte 125 di 125 (11 guardiani, ~45 min) | `pullman-1315` | ✅ | 35 s |  |  |
+| parte 125 di 125 (11 guardiani, ~45 min) | `stacco-area-1285` | ✅ | 162 s |  |  |
+| parte 125 di 125 (11 guardiani, ~45 min) | `colla-103` | ✅ | 389 s |  |  |
+| parte 125 di 125 (11 guardiani, ~45 min) | `mister-215` | ✅ | 26 s |  |  |
+| parte 125 di 125 (11 guardiani, ~45 min) | `stili-098` | ✅ | 16 s |  |  |

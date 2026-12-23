@@ -408,3 +408,43 @@ maglia). Misura sui 4 compagni che applaudono: distanza minima 0,24-0,27, mani 0
 passaggio-coppa-137 (al primo giro rosso per un campionamento vuoto dopo l'attesa di memoria, verde al secondo). Foto
 `coppa-applauso-1582-prima-dopo-412.jpg`. Restano: braccia al cielo tutte uguali coi polsi molli, presa della coppa dell'eroe,
 macchie chiare sulle maglie, altre coppe e dopo i rigori.
+
+## Premiazione della coppa: braccia al cielo tutte uguali (giro 1583 · PO-1810)
+
+Misurato con la sonda `cielo-1583.mjs` (premiazione forzata, ossa dei corpi visibili, nel riferimento del corpo): i cinque compagni con
+`cielo577` erano copie (direzioni di omero e avambraccio uguali entro 0,02), omero dritto in su e avambraccio piegato avanti e verso il
+centro di circa 33 gradi, mani aperte e molli (dita a 16 gradi). `_cielo1583` (src/12) dà a ciascuno una posa sua, scelta dal numero di
+maglia con piccole differenze: V a pugni chiusi, un pugno al cielo con l'altro braccio giu', braccia larghe a mani aperte, mani giunte
+sopra la testa. Braccia con l'IK del 1025, polso in linea con l'avambraccio, dita chiuse a pugno attorno all'asse del palmo misurato
+sulle ossa (`_mano1583`, si disfa in testa al fotogramma con `_dis1583`). Pose ferme: un primo tentativo col pugno che spingeva e
+l'applauso sopra la testa portava `festa-composta` (alzata) a 0,057 sul tetto di 0,05 (decisione PO 10/12 «fermi, al più braccia al
+cielo»). Risultato: 4 pose diverse su 5 e 2 corpi col pugno chiuso (dita 138-143 gradi); rosso `__CPM_NO_G1583` 1 posa e nessun pugno.
+Guardiano `npm run cielo-1583`. Verdi festa-composta (alzata 0,000), premiazione-132, passaggio-coppa-137; esultanze-577 rosso per le
+ginocchia come sulla base. Foto `coppa-cielo-1583-prima-dopo-412.jpg`.
+
+## Premiazione della coppa: l'eroe alza il trofeo a braccia rigide (giro 1584 · PO-1811)
+
+Misurato con `alza-1584.mjs` (Coppa Nazionale, corpi accesi, ossa del corpo visibile): con `mx-victory` gomiti a 171 gradi, braccia
+parallele (13 gradi fra gli omeri), spalle tirate su (spalla 0,17 larghezze sopra la base del collo, clavicole a 44 gradi), polsi 24 cm
+sotto i manici e 7 cm fuori dalla base. I manici non si possono raggiungere: con le braccia tese il polso arriva 0,24 u sotto, e la
+coppa non può scendere perché coprirebbe la testa (regola del volto). Quindi la coppa si tiene per la base, come si fa con le coppe
+alzate al cielo: `_alza1584` (src/12) abbassa le clavicole (a metà peso), porta i polsi con l'IK ai lati della base (sul bordo per il
+piatto di campionato), gomiti piegati e in fuori, dita chiuse attorno alla base. Dopo: polsi a 0,6 cm dal punto di presa, gomiti a
+138-143 gradi, 30 gradi fra gli omeri, spalla a 0,08. Guardiano `npm run alza-1584` (rosso `__CPM_NO_G1584`: gomiti 171). Verdi
+coppa-mani-191, premiazione-palco-191, cerimonie-192, premiazione-1186 (da solo; con tre prove in parallelo il costo in fotogrammi
+era sotto soglia). Foto `coppa-alza-1584-prima-dopo-412.jpg`.
+
+## Premiazione della coppa: la «macchia bianca» sul petto dei compagni (giro 1585 · PO-1812)
+
+Guardata da vicino (camera davanti al petto, corpi accesi) e misurata con un disegno a colori-UV (ogni pixel della maglia dice quale
+pixel della sua trama mostra): la macchia bianca bordata di scuro a metà petto sono i pixel 76-79, 151-153 della trama, cioè la scritta
+dello sponsor. Sui tre livelli del corpo (lod0/lod1/lod2, stessi UV) il davanti della maglia ha due strati: fuori (UV u 0,64-0,82,
+normali verso fuori, due pannelli con la cucitura al centro del petto) e la fodera (UV u 0,3 v 0,6, normali verso dentro, 5 mm più
+indietro). Il giro 1090 dipingeva il marchio a (310,622)/1024, che è la fodera: da fuori il marchio non si vedeva mai, e ne usciva solo
+la striscia che passa dalla cucitura (e una seconda di lato). Ora il marchio si dipinge dalla mappa del corpo (angolo attorno al busto,
+altezza, come i motivi del 061), nel fondo della squadra (una volta, non per numero), con 4x4 campioni per texel: finisce sul davanti di
+tutti e due gli strati. Misura (6 compagni): prima scritta 0,6% del petto e forma 0,34-0,41 (striscia alta e stretta); dopo 4,8-6,1% e
+forma 5,4-5,9 (scritta larga), 5 compagni su 6 (il sesto ha il braccio davanti). Rosso `__CPM_NO_G1585`. Guardiano `npm run maglie-1585`.
+Verdi sponsor-1090, kit-061, maglie-numero, nome-maglia-2112, test:logic. Limite: la trama della maglia è a 256 (scelta del 13/12), e sul
+davanti esterno la scritta è alta 5 texel: si legge, morbida. Restano: punte bianche all'orlo (i pantaloncini passano attraverso la
+maglia), puntini color pelle dove il corpo buca la maglia vicino al collo. Foto `coppa-sponsor-1585-prima-dopo-412.jpg`.

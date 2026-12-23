@@ -3,6 +3,7 @@
    altro paese, casa = club della tua nazione, il primo se e' li'); da svincolato la strada scelta porta subito l'offerta di quel club; sotto
    contratto la scelta resta in attesa; nella stagione d'addio la card «Il dopo» salva la scelta e il fine carriera ne scrive «Un anno dopo».
    Rosso: CPM_NO_G438=1 (durate di prima, nessuna card). */
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 import { apri } from './misura-309-sonda.mjs';
 import { sleep } from './lib/harness.mjs';
 const ROSSO = !!process.env.CPM_NO_G438;
@@ -58,7 +59,7 @@ const D = await giro({ ...BASE, history: H, contractExpired: false, contract: { 
   await page.getByText(/^\s*continua/i).last().click().catch(() => {}); await sleep(2500);
   const r = await page.evaluate(() => { const c = document.querySelector('[data-cpm="dopo-438"]'); return { card: !!c, n: c ? c.querySelectorAll('[data-dopo438]').length : 0 }; });
   { const el = page.locator('[data-cpm="dopo-438"]'); if (await el.count()) { await el.evaluate(e => e.scrollIntoView({ block: 'center' })); await sleep(300); await page.screenshot({ path: process.env.CPM_SHOT2 || '/tmp/dopo-438.png' }); } }
-  await page.evaluate(() => { const b = document.querySelector('[data-dopo438="giovanili"]'); if (b) b.click(); }); await sleep(1200);
+  await page.evaluate(() => { const b = document.querySelector('[data-dopo438="giovanili"]'); if (b) b.click(); }); await attendiSalvataggio543(page, { motivo: 'contratto-438 r.61' });
   r.salvato = await page.evaluate(() => { try { const p = JSON.parse(localStorage.getItem('cpm-v3')).player; return p.dopo438 ? p.dopo438.ruolo : null; } catch (e) { return null; } });
   r.errors = errors.slice(); return r; });
 console.log('dopo', JSON.stringify(D));

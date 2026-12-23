@@ -1143,6 +1143,11 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
   const starPerf=goals>=2||assists>=2||rating>=8;
   const badPerf=goals===0&&assists===0&&rating<6;
   const isDerby=(matchResult.isDerby)||false;
+  /* [giro 1605] in una gara a eliminazione (coppa nazionale, turni KO delle coppe europee e dei tornei della Nazionale) non ci sono
+     punti: la rassegna diceva «conquista 3 punti», «+3pts», «tre punti d'oro», «la classifica non sorride», «un punto è un punto».
+     E nel pareggio «a quota N gol stagionali» usava i gol della PARTITA (0 su un pari senza gol). Rosso window.__CPM_NO_G1605. */
+  const _no1605=(typeof window!=="undefined"&&!!window.__CPM_NO_G1605);
+  const _ko1605=!_no1605&&!!playerCtx.ko1605;
 
   // Historical memory context
   const arc=archDi(playerCtx.archetype);
@@ -1193,12 +1198,14 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
   // CRONACA (critico/analitico)
   const headB=won
     ?(isYoungGB?`Miglior Giovane ${name} ancora decisivo: ${goals>0?goals+" gol":"assist"} e ${club} avanti S.${season}`
-      :goals>0?`${name} decide — ${goals===1?'una rete':goals+' reti'} e ${club} conquista 3 punti (voto ${rating})`
+      :goals>0?`${name} decide — ${goals===1?'una rete':goals+' reti'} e ${club} ${_ko1605?"vince":"conquista 3 punti"} (voto ${rating})`
       :as===0?`Solidità premia ${artClub1426(club,"")}: clean sheet e vittoria ${score} su ${opp}`
       :`${cap1426(artClub1426(club,""))} la spunta ${score} su ${opp}: vittoria di carattere`)/* [7.8.28 QA] «clean sheet» solo se davvero non si è subito gol (usciva anche sul 3-2) */
     :drew
-    ?(recs.topSeasonGoals>0?`${name} a quota ${goals} gol stagionali ma ${artClub1426(club,"")} non va oltre ${score}`
+    ?(_no1605?(recs.topSeasonGoals>0?`${name} a quota ${goals} gol stagionali ma ${artClub1426(club,"")} non va oltre ${score}`
       :`Equilibrio totale: ${club}–${opp} ${score}, la classifica non sorride`)
+      :goals>0?`${name} a segno ma ${artClub1426(club,"")} non va oltre ${score}`
+      :_ko1605?`Equilibrio totale: ${club}–${opp} ${score}, nessuno cede`:`Equilibrio totale: ${club}–${opp} ${score}, la classifica non sorride`)
     :(badPerf?`Sotto analisi: ${name} al minimo (${rating}/10), ${artClub1426(club,"")} deve reagire`
       :`${cap1426(artClub1426(club,""))} cede ${score} a ${opp}: il mister è sotto esame`);
 
@@ -1206,7 +1213,7 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
   const headC=won
     ?(isDerby?`RIVALI KO! ${score} — ${artClub1426(club,"")} domina il derby, che ${_serata}!`
       :starPerf?`SPETTACOLO! ${name} è un fenomeno: ${club} vince ${score}`
-      :`VITTORIA FONDAMENTALE! ${club} ${score} — tre punti d'oro!`)
+      :_ko1605?`VITTORIA FONDAMENTALE! ${club} ${score} contro ${opp}!`:`VITTORIA FONDAMENTALE! ${club} ${score} — tre punti d'oro!`)
     :drew
     ?`Rimpianto enorme! ${cap1426(artClub1426(club,""))} non sfonda: finisce ${score} con ${opp}`
     :(onStreak&&streakLen>=2?`SPIRALE NEGATIVA: ${streakLen}ª senza vittoria — ${score} la condanna`
@@ -1217,14 +1224,14 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
   const headD=_par852?_par852.titolo:won
     ?(goals>0&&assists>0?`Dati: ${name} con ${goals}G+${assists}A — efficienza da top player per ${artClub1426(club,"")}`
       :goals>0?`Analisi: ${goals===1?'una rete':goals+' reti'} e posizionamento premiato nel ${score}`
-      :`Tattica vincente: ${artClub1426(club,"")} domina e porta a casa i 3 punti vs ${opp}`)
+      :_ko1605?`Tattica vincente: ${artClub1426(club,"")} domina e porta a casa la sfida con ${opp}`:`Tattica vincente: ${artClub1426(club,"")} domina e porta a casa i 3 punti vs ${opp}`)
     :drew
     ?`Il ${score} riflette l'equilibrio tattico: ${club} e ${opp} si equivalgono`
     :`Studio: lacune difensive ${artClub1426(club,"di")} sfruttate ${artNaz1426(opp,"da")}, ${score}`;
 
   // DIRETTA TV (diretto/telegraphic)
   const headE=won
-    ?`✅ ${club} ${score} ${opp}${goals>0?` | ${name} x${goals}`:""} | +3pts`
+    ?`✅ ${club} ${score} ${opp}${goals>0?` | ${name} x${goals}`:""}${_ko1605?"":" | +3pts"}`
     :drew
     ?`🟡 ${club} ${score} ${opp} | Pari | ${name} ${rating}★`
     :`❌ ${club} ${score} ${opp} | Sconfitta | ${name} ${rating}★`;
@@ -1252,8 +1259,8 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
     :`${opp} ha sfruttato le transizioni rapide. ${cap1426(artClub1426(club,""))} ha sofferto in fase difensiva.`;
 
   const fanReactions=won
-    ?[`I tifosi esultano: ${_serata} perfetta!`,"Tre punti che valgono oro! Avanti così!"]
-    :drew?["Tifosi divisi: punto guadagnato o due persi?","Si poteva vincere, ma un punto è pur sempre un punto."]
+    ?[`I tifosi esultano: ${_serata} perfetta!`,_ko1605?"Che vittoria! Avanti così!":"Tre punti che valgono oro! Avanti così!"]
+    :drew?(_ko1605?["Tifosi col fiato sospeso: nessuno ha ceduto.","Si poteva vincere, ma la sfida è ancora aperta."]:["Tifosi divisi: punto guadagnato o due persi?","Si poteva vincere, ma un punto è pur sempre un punto."])
     :["Fischi a fine partita — i tifosi chiedono di più.","Delusione in curva: servono risposte immediate."];
 
   const _mWin=[`"${name} ha fatto la differenza ${_stasera}. Sono orgoglioso della squadra."`,`"Prestazione maiuscola. Questo gruppo non smette mai di sorprendermi."`,`"Tre punti meritatissimi. ${name} ha giocato a un livello superiore."`,`"Avevamo preparato bene la partita e si è visto in campo."`,`"Non era semplice, ma i ragazzi hanno risposto presente. Bravi tutti."`,`"${name} è in un momento di grazia. Continuiamo così."`];
@@ -1274,6 +1281,7 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
     else{_mLoss.push(`"Sconfitta che fa male. Analizzeremo gli errori prima del prossimo raduno."`,`"Non era la nostra ${_serata}. Ci rivediamo al prossimo impegno della Nazionale."`,`"Abbiamo sbagliato troppo. Ci prendiamo le responsabilita'."`);
       _pLoss.push(`"Sconfitta che brucia. Torno al club e lavoro per meritarmi la prossima convocazione."`,`"Con questa maglia si deve dare di piu'. Io per primo."`,`"Serata storta. Adesso testa al club, poi di nuovo qui."`);}
   }
+  if(_ko1605){for(const L of [_mWin,_pWin,_mDraw,_pDraw]){const k=L.filter(x=>!/punt/i.test(x));if(k.length){L.length=0;L.push(...k);}}}
   const quotes=won
     ?[_prPick(_mWin,"m")+` — Mister`,_prPick(_pWin,"p")+` — ${name}`]
     :drew

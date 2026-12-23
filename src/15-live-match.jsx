@@ -3162,8 +3162,26 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
         const _G416=gerarchia416(player,context,_xi416||[]);if(_G416){_ord416=_G416.rig.filter(v=>!v.eroe).map(v=>v.nome);if(_G416.eroeRig<=2)_hIx416=_G416.eroeRig-1;
           if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO416={ordine:_G416.rig.map(v=>v.eroe?"*EROE*":v.nome),eroeRig:_G416.eroeRig};}}}catch(_e416){}
       const _nH416=_ord416||_nH;
+      /* [giro 1562 PO-1789, rosso __CPM_NO_G1562] OLTRE L'UNDICESIMO RIGORE SI RICOMINCIA DAL PRIMO. Misurato (finale di coppa, serie 9-8 a
+         oltranza): finiti i nomi la serie scriveva «Compagno 12 sul dischetto» e «Avversario 13 sul dischetto» mentre in campo calciava un
+         giocatore col suo nome sulla maglia. Ora ogni squadra ha l'ordine dei suoi in campo (casa: la gerarchia del giro 416 con l'eroe al suo
+         posto; ospiti: i nove di prima, poi gli altri di movimento, poi il portiere) e lo ripete da capo, come vuole il regolamento. */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G1562)){
+        /* i nomi vengono dagli undici IN CAMPO, gli stessi dei corpi (homeRoster/awayRoster): la serie pescava da un'altra rosa del club
+           (in Nazionale addirittura quella del club) e il 3D non trovava il corpo del rigorista annunciato */
+        const _nm62=x=>String((x&&x.name)||"").trim();
+        const _xiH=(_heroSideRoster||[]).slice(0,10).map(_nm62),_xiA=((isMatchHome?awayRoster:homeRoster)||[]).slice(0,11).map(_nm62);
+        const _ordina=(pref,xi)=>{const fuori=xi.slice(1).filter(Boolean),pr=(pref||[]).filter(n=>fuori.includes(n));return pr.concat(fuori.filter(n=>!pr.includes(n)),xi[0]?[xi[0]]:[]);};
+        const _oA=_xiA.filter(Boolean).length>=8?_ordina(_nA,_xiA):_nA.slice();
+        const _bH=_xiH.filter(Boolean).length>=8?_ordina(_nH416,_xiH):(_nH416||[]).filter(Boolean).slice(0,10);let _oH=_bH.slice();
+        if(!_heroOut178){const _p=Math.max(0,Math.min(_hIx416>=0?_hIx416:_hLast,_bH.length));_oH.splice(_p,0,null);}
+        let i62=0,j62=0;
+        seq.forEach(k=>{if(k.side==="H"){const _n=_oH.length?_oH[i62%_oH.length]:undefined;k.hero=_n===null;k.kicker=k.hero?(player.name||"Tu"):(_n||("Compagno "+(i62+1)));i62++;}
+          else{k.kicker=_oA.length?_oA[j62%_oA.length]:("Avversario "+(j62+1));j62++;}});
+      }else
       seq.forEach(k=>{if(k.side==="H"){k.hero=(_hIx416>=0?hIx===_hIx416:hIx===_hLast)&&!_heroOut178;k.kicker=k.hero?(player.name||"Tu"):(_nH416[hi++]||("Compagno "+(hi+1)));hIx++;}else{k.kicker=_nA[ai++]||("Avversario "+(ai+1));}});
       if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO416K=seq.filter(k=>k.side==="H").map(k=>k.hero?"*EROE*":k.kicker);
+      if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO1562=seq.map(k=>({s:k.side,n:k.kicker,h:!!k.hero}));/* [giro 1562] testimone: tutta la serie con i nomi */
       soDoneRef.current=false;
       setSoState({seq,won,step:-2,hs:0,as:0,cur:null,done:false});
       setSoFx(null);
@@ -3187,7 +3205,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     const t=setTimeout(()=>{
       if(st>=0&&kickN>=soState.seq.length){setSoState(s=>({...s,step:st,cur:null,done:true}));return;}
       if(st<0){setSoState(s=>({...s,step:st}));return;}
-      if(st%2===0){const k=soState.seq[kickN];setSoFx({key:kickN,side:k.side,dir:k.dir,high:k.high,scored:k.scored,wide:k.wide,hero:!!k.hero});setSoState(s=>({...s,step:st,cur:kickN}));}
+      if(st%2===0){const k=soState.seq[kickN];setSoFx({key:kickN,side:k.side,dir:k.dir,high:k.high,scored:k.scored,wide:k.wide,hero:!!k.hero,kicker:k.kicker||null});setSoState(s=>({...s,step:st,cur:kickN}));}
       else{const k=soState.seq[kickN];setSoState(s=>({...s,step:st,hs:s.hs+(k.side==="H"&&k.scored?1:0),as:s.as+(k.side==="A"&&k.scored?1:0)}));}
     },delay);
     return()=>clearTimeout(t);
@@ -7523,7 +7541,14 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
                tolto per il rigore dell'eroe (la regola stretta del giro 35 schiera solo dopo il gol dell'eroe in scena). Ora schiera anche
                quando il gol della squadra dell'eroe arriva da un rigore calciato da un compagno (ultimo tiro del motore: rigore, non
                dell'eroe, negli ultimi 3 minuti). Gli altri gol fuori scena restano come li ha lasciati il giro 35. */
-            let _rig296=false;try{if(_c207&&_l207==="away"&&!(typeof window!=='undefined'&&window.__CPM_NO_G296)){const _u296=_M&&_M._S?_M._S._ultTiro191:null;_rig296=!!(_u296&&_u296.intent==="penalty"&&_u296.lato==="home"&&!_u296.eroe&&((clockRef.current|0)-(_u296.min|0))<=3&&((clockRef.current|0)-(_u296.min|0))>=0);}}catch(_e296){}
+            let _rig296=false;try{if(_c207&&_l207==="away"&&!(typeof window!=='undefined'&&window.__CPM_NO_G296)){const _u296=_M&&_M._S?_M._S._ultTiro191:null;const _ok1620=(q)=>!!(q&&q.intent==="penalty"&&q.lato==="home"&&!q.eroe&&((clockRef.current|0)-(q.min|0))<=3&&((clockRef.current|0)-(q.min|0))>=0);_rig296=_ok1620(_u296);
+              /* [giro 1620 PO-1847, rosso window.__CPM_NO_G1620] SE DOPO IL GOL SI TIRA ANCORA NELLO STESSO MINUTO, IL RIGORE SI PERDEVA. MISURATO
+                 (braccio «compagno» di ripartenza-piazzato-27, 12 partite: 6 gol su rigore del compagno, 6 volte su 6): il motore segna all'11' e continua a
+                 giocare fino al battito che muove il tabellone; al 12' un avversario ha gia' tirato e «l'ultimo tiro» non e' piu' il rigore. La regola del 296 non
+                 scattava: battuta dopo 2 passi con 6 giocatori nella meta' sbagliata. Ora il motore tiene l'ultimo rigore a parte: vale se e' entrato
+                 e una volta sola (il gol su azione dei minuti dopo non lo ritrova). */
+              if(!_rig296&&!window.__CPM_NO_G1620){const _r1620=_M&&_M._S?_M._S._ultRig1620:null;if(_ok1620(_r1620)&&_r1620.esito==="goal"&&!_r1620.usato1620)_rig296=true;}
+              if(_rig296&&_M&&_M._S&&_M._S._ultRig1620)_M._S._ultRig1620.usato1620=1;}}catch(_e296){}
             if(_c207){const _w207={min:clockRef.current|0,lato:_l207,scena:!!_st0.scena,eroe:_er235,sch:(_st0.scena||_sch235||_rig296),rig296:_rig296};_wFine207=_w207;try{(window.__CPM_KO207=window.__CPM_KO207||[]).push(_w207);}catch(_e){}
               if(!_st0.scena){try{_M.chiedi.riprendi({centro:true,lato:_l207,schiera:(_sch235||_rig296)/* [giro 27 PO-207] il gol nato in scena o da piazzato: i ventidue schierati per il calcio d'inizio. [giro 35] solo quello */});const _sd=_M.stato();_w207.dopo=_sd&&_sd.poss?_sd.poss.stato:null;_w207.palla=_sd&&_sd.palla?[Math.round(_sd.palla.x),Math.round(_sd.palla.y)]:null;try{_w207.fuori=(_M._g||[]).filter(q=>q&&!q.gk&&(q.team==='home'?q.x>51:q.x<49)).length;_w207.hold=(_M._S&&_M._S.kickoff)?(_M._S.kickoff.hold|0):null;}catch(_e235){}/* [giro 35] testimone dell'EFFETTO: giocatori di movimento nella meta' sbagliata subito dopo la ripresa (0 se schierati) */}catch(_e207){}}}}
           /* [7.999.129 PO-202 «partite troppo sbilanciate, non sono tirate»] MISURATO (sonda gol202, S12, 6 partite): dopo una scena
@@ -13283,7 +13308,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 const _dH=_dots("H"),_dA=_dots("A");
                 const _cur=(soState.cur!=null&&soState.step%2===0&&!soState.done)?soState.seq[soState.cur]:null;
                 const _lastRev=(!_cur&&_revealed>0&&!soState.done)?soState.seq[_revealed-1]:null;
-                const _finTxt=soState.won?((context==="cup"&&(player.cup?.round||0)>=4)||((context==="euro_ko"&&player.euro?.phase==="final"))||((context==="euroMondiale_ko"&&player.euroMondiale?.koPhase==="final"))||((context==="nationsCup"&&!!player.nationsCupQueue?.isFinal))?"🏆 DAL DISCHETTO ALLA GLORIA!":"✅ PASSI IL TURNO!"):"❌ ELIMINATI AI RIGORI";
+                const _finTxt=soState.won?((context==="cup"&&(player.cup?.round||0)>=4)||((context==="euro_ko"&&player.euro?.phase==="final"))||((context==="euroMondiale_ko"&&player.euroMondiale?.koPhase==="final"))||((context==="nationsCup"&&!!player.nationsCupQueue?.isFinal))?"🏆 DAL DISCHETTO ALLA GLORIA!":"✅ PASSI IL TURNO!"):((_isNeutralFinal&&!(typeof window!=='undefined'&&window.__CPM_NO_G1563))?"❌ FINALE PERSA AI RIGORI":"❌ ELIMINATI AI RIGORI");/* [giro 1563 PO-1790, rosso __CPM_NO_G1563] in finale non si e' «eliminati»: si perde la finale */
                 return(<React.Fragment>
                 {st191!=null&&!soState.done&&<div data-cpm="stacco191" style={{position:"absolute",inset:0,zIndex:23,pointerEvents:"none",background:(typeof window!=="undefined"&&window.__CPM_NERO191)?"#050a16":"rgba(5,10,22,0.97)"}}/>}{/* [giro 191 B] il nero dello stacco: sopra resta il tabellino */}
                 <div data-cpm="tabellone214" style={{position:"absolute",top:0,left:0,right:0,zIndex:24,pointerEvents:"none",padding:"12px 10px",textAlign:"center",background:(typeof window!=="undefined"&&window.__CPM_NO_G214)?"linear-gradient(180deg,rgba(5,10,22,0.86),rgba(5,10,22,0))":TINTE.bg,...((typeof window!=="undefined"&&window.__CPM_NO_G214)?{}:{borderBottom:"1px solid "+TINTE.bordo})}}>{/* [giro 214 PO-477 — rosso __CPM_NO_G214] decisione PO 15/11: il tabellone della lotteria e' OPACO — prima era una sfumatura trasparente e dietro il punteggio si leggeva la scritta «RIGORI» del maxischermo 3D (misurato sonda-214: 1.253-96.301 pixel del rettangolo cambiavano col 3D) */}
@@ -14331,8 +14356,12 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           <div data-scheda200="3" style={_v200(2)}>
           {(()=>{const _pw=(player.name||"L'eroe").trim().split(/\s+/).filter(w=>!/^(jr|sr|ii|iii|iv)\.?$/i.test(w));const _hn=(_pw[_pw.length-1]||player.name||"L'EROE").toUpperCase();const _g=mStats.goals,_a=mStats.assists;
             /* [7.293.0 #120] su un turno KO deciso dal dischetto il titolo racconta il TURNO, non il punteggio */
-            const _hl=_drawShootout?(_shootoutWon?`DAL DISCHETTO ALLA GLORIA: ${_hn} E COMPAGNI PASSANO`:`FUORI AI RIGORI: ${_hn} E COMPAGNI ELIMINATI`)
+            /* [giro 1563 PO-1790, rosso __CPM_NO_G1563] FINALE DECISA DAI RIGORI: il titolo diceva «PASSANO» su una coppa alzata ed «ELIMINATI» su una
+               finale persa (misurato: finale del Mondiale persa 7-8, tabellone «ELIMINATI AI RIGORI»). In finale non c'e' un turno da passare. */
+            const _fin1563=!!_isNeutralFinal&&!(typeof window!=='undefined'&&window.__CPM_NO_G1563);
+            const _hl=_drawShootout?(_fin1563?(_shootoutWon?`DAL DISCHETTO ALLA GLORIA: ${_hn} E COMPAGNI ALZANO LA COPPA`:`FINALE PERSA AI RIGORI: ${_hn} E COMPAGNI SECONDI`):_shootoutWon?`DAL DISCHETTO ALLA GLORIA: ${_hn} E COMPAGNI PASSANO`:`FUORI AI RIGORI: ${_hn} E COMPAGNI ELIMINATI`)
               :winning?(_g>=4?`POKER DI ${_hn}!`:_g>=2?`${_hn} SHOW: ${_g} GOL`:_g>=1?`${_hn} DECIDE IL MATCH`:_a>=1?`${_hn} ILLUMINA: ${_a} ASSIST`:"VITTORIA DI CARATTERE"):(!winning&&!losing)?(_g>=1?`${_hn} SEGNA, FINISCE PARI`:"PAREGGIO COMBATTUTO"):(_g>=1?`${_hn} NON BASTA`:"KO AMARO");
+            if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_G1563T=_hl;
             const _paper=((player.journalists||[])[0]&&(player.journalists[0].paper||player.journalists[0].name))||((typeof NEWSPAPERS!=="undefined"&&NEWSPAPERS[0]&&NEWSPAPERS[0].name)||"Sport Korward");
             const _serif="inherit";/* [23/09 POC — richiesta PO «uniforma la grafica come le altre schermate»] il carattere del gioco (Barlow), non piu' con grazie */
             return(<div style={{margin:"-22px -22px 14px",padding:"14px 18px 12px",background:TH.card,borderBottom:`1px solid ${TH.divider}`,textAlign:"left"}}>
@@ -14757,7 +14786,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             const _press=generateLocalPressAnalysis(
               {won:winning,drew:!winning&&!losing,opponent:_oppN,homeScore:score.home,awayScore:score.away,isDerby:!!drby},
               {goals:mStats.goals,assists:mStats.assists,rating:_ratP,name:player.name,club:(_isNatCtx?(player.nation||"Italia"):(player.club?.n||player.club?.name||"la squadra")),homeRoster:(isMatchHome?homeRoster:awayRoster)||[]},/* [7.118.0 collaudo PO «FC Salernum–Germania in una gara di nazionale!»] squadra = NAZIONE in nat-ctx, non il club */
-              {season:player.season,week:player.week,age:player.age,matchHistory:player.matchHistory,isDerby:!!drby,archetype:player.archetype,records:{topSeasonGoals:0,topSeasonAssists:0,topOvr:player.ovr||60},koPen:_koPenEnded,kickoffHour,motm1555:(()=>{try{const pg=(motoreRef.current&&motoreRef.current.pagelle)?motoreRef.current.pagelle():[];let b=null;for(const x of pg){if(!x||typeof x.voto!=='number')continue;if(!b||x.voto>b.voto||(x.voto===b.voto&&x.eroe))b=x;}if(!b)return null;if(b.eroe)return{eroe:true};const cg=String((typeof _surnBG==='function'?_surnBG(b.nome):'')||b.nome||'').toLowerCase().replace(/(^|[\s'-])(\p{L})/gu,(m,a,c)=>a+c.toUpperCase());if(!cg)return null;const _e=pg.find(x=>x&&x.eroe);const mioLato=_e?_e.team:(isMatchHome?'home':'away');return{nome:b.team===mioLato?cg:cg+' · '+((opponent&&opponent.a)||_oppN)};}catch(_e){return null;}})()/* [giro 1555] il migliore in campo dalle pagelle del motore */,paragone852:(typeof paragonePadre852==="function"?paragonePadre852(player,{g:mStats.goals|0,m:1}):null)/* [giro 852] */}
+              {season:player.season,week:player.week,age:player.age,matchHistory:player.matchHistory,isDerby:!!drby,ko1605:(context==="cup"||context==="euro_ko"||context==="euroMondiale_ko"),archetype:player.archetype,records:{topSeasonGoals:0,topSeasonAssists:0,topOvr:player.ovr||60},koPen:_koPenEnded,kickoffHour,motm1555:(()=>{try{const pg=(motoreRef.current&&motoreRef.current.pagelle)?motoreRef.current.pagelle():[];let b=null;for(const x of pg){if(!x||typeof x.voto!=='number')continue;if(!b||x.voto>b.voto||(x.voto===b.voto&&x.eroe))b=x;}if(!b)return null;if(b.eroe)return{eroe:true};const cg=String((typeof _surnBG==='function'?_surnBG(b.nome):'')||b.nome||'').toLowerCase().replace(/(^|[\s'-])(\p{L})/gu,(m,a,c)=>a+c.toUpperCase());if(!cg)return null;const _e=pg.find(x=>x&&x.eroe);const mioLato=_e?_e.team:(isMatchHome?'home':'away');return{nome:b.team===mioLato?cg:cg+' · '+((opponent&&opponent.a)||_oppN)};}catch(_e){return null;}})()/* [giro 1555] il migliore in campo dalle pagelle del motore */,paragone852:(typeof paragonePadre852==="function"?paragonePadre852(player,{g:mStats.goals|0,m:1}):null)/* [giro 852] */}
             );
             const _serif="inherit";/* [23/09 POC — richiesta PO «uniforma la grafica come le altre schermate»] il carattere del gioco (Barlow), non piu' con grazie */
             const _clubP=player.club?.p||player.club?.prestige||60,_oppP=opponent?.p||opponent?.prestige||65;

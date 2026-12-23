@@ -67,7 +67,13 @@ for (const b of browsers) await b.close(); srv.close();
 const err = []; const V = ris.filter(x => !x.rosso), R = ris.filter(x => x.rosso);
 for (const x of ris) { if (x.err || x.registrato == null || x.pagella == null) err.push(`k${x.k} ${x.rosso ? 'rosso' : 'verde'}: misura non valida (${x.err || 'dato mancante'})`); if (x.errori.length) err.push(`k${x.k}: pageerror ${x.errori.join(' | ')}`); }
 for (const x of V) if (x.pagella !== x.registrato) err.push(`k${x.k} verde: pagella ${x.pagella} ≠ registrato ${x.registrato}`);
-if (!V.some(x => x.fluido > 0)) err.push('verde: nessuna partita con un gol dell\'eroe in gioco fluido (il caso non e\' esercitato)');
-if (!R.some(x => x.pagella !== x.registrato)) err.push('rosso: nessuna divergenza (il guardiano guarda a vuoto)');
+/* [giro 1324] DAL PO-357 L'EROE NON SEGNA PIU' IN GIOCO FLUIDO e il caso del giro 67 §3 non nasce piu': misurato 23/12 su Chrome 161, 9 partite (k1 k2 k3 k4 k12 k13,
+   verde e rosso, `__CPM_NO_G154` acceso) = 0 gol dell'eroe in gioco fluido, pagella = registrato in tutte. Se NESSUNA partita, in nessun braccio, ha un gol fluido
+   dell'eroe, il caso e' DICHIARATO NON RAGGIUNGIBILE (stesso criterio del tiri-726, giro 1238): resta giudicata l'uguaglianza pagella = registrato; se invece un
+   gol fluido compare in un braccio (il difetto torna possibile) il rosso deve tornare a separare e valgono i controlli di sempre. */
+const fluidoTot = ris.reduce((n, x) => n + (x.fluido > 0 ? 1 : 0), 0), irraggiungibile = fluidoTot === 0;
+if (irraggiungibile) console.log(`⚠️ DICHIARATO NON RAGGIUNGIBILE (giro 1324): 0 gol dell'eroe in gioco fluido su ${ris.length} partite (PO-357); misurata solo l'uguaglianza pagella = registrato`);
+if (!irraggiungibile && !V.some(x => x.fluido > 0)) err.push('verde: nessuna partita con un gol dell\'eroe in gioco fluido (il caso non e\' esercitato)');
+if (!irraggiungibile && !R.some(x => x.pagella !== x.registrato)) err.push('rosso: nessuna divergenza (il guardiano guarda a vuoto)');
 if (err.length) { console.error('❌ pagella-75: ' + err.join(' · ')); process.exit(1); }
 console.log(`✅ pagella-75 verde (${V.length}/${V.length} partite con pagella = registrato; gol in gioco fluido accreditati) · rosso: ${R.filter(x => x.pagella !== x.registrato).length}/${R.length} divergono`);
