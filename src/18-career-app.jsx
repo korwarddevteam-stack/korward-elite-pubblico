@@ -4085,7 +4085,7 @@ const getThisWeekMatchday=()=>{
   // [7.28.0 ONDA 3 — §S12] LA MAGLIA NUMERO 9 — la lista del CT: gerarchia VIVA del tuo ruolo in Nazionale.
   //   3 NPC persistenti per ciclo di 4 stagioni (nomi/score SEEDATI da nazione+ciclo, stabili tra reload);
   //   il tuo rank deriva da OVR + caps + gol di lega REALI + squadRole. L'esclusione ha sempre un PERCHÉ.
-  const NAT_CALL_LEVEL={"Brasile":92,"Francia":91,"Argentina":90,"Spagna":89,"Inghilterra":89,"Germania":87,"Portogallo":87,"Italia":86,"Olanda":85,"Belgio":84};/* [7.999.49 parte A] livello della nazionale: soglia OVR di convocazione = livello - 8 (nazioni minori 72) */
+  const NAT_CALL_LEVEL=NAT_CALL_LEVEL_1485;/* [giro 1485] la tabella vive in src/17, la legge anche la telefonata del CT *//* [7.999.49 parte A] livello della nazionale: soglia OVR di convocazione = livello - 8 (nazioni minori 72) */
   /* [giro 595 · PO-766 «Che senso ha questa classifica??»] LA LISTA DEL CT SEGUE LA SUA REGOLA.
      Misurato (foto del PO, Italia): eroe OVR 74 con soglia 78 e 0 presenze al 3° posto davanti a uno da 29 presenze, con la frase
      «Sei tra i convocabili». Due cause: (1) gli avversari in lista avevano un punteggio = un «livello» seedato (nd.p-3-5i+0..5,

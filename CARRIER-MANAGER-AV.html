@@ -3345,7 +3345,7 @@ const CAREER_MOMENTS=[
      {txt:"😔 «Quante volte ancora...»",ef:{morale:-5,form:-3},mem:"Quel momento ti scosse nel profondo. Non eri di pietra."},
    ]},
   {id:"cm_nazionale_escluso",name:"La Telefonata del CT",
-   trigger:(p)=>p.proStatus==="pro"&&(p.nationalCaps||0)>=5&&!(p.euroMondiale&&p.euroMondiale.active)&&!(p.nationsCupQueue&&p.nationsCupQueue.active&&!p.nationsCupQueue.done)&&!(p.calendar||[]).some(m=>m&&m.type==="national"&&!m.played)/* [7.161.0 M3] mai «escluso dalla lista» mentre GIOCHI il torneo o hai una convocazione in calendario */,
+   trigger:(p)=>p.proStatus==="pro"&&(p.nationalCaps||0)>=5&&!(p.euroMondiale&&p.euroMondiale.active)&&!(p.nationsCupQueue&&p.nationsCupQueue.active&&!p.nationsCupQueue.done)&&!(p.calendar||[]).some(m=>m&&m.type==="national"&&!m.played)&&fuoriCT1485(p)/* [giro 1485] solo se sei davvero fuori dalla lista */ /* [7.161.0 M3] mai «escluso dalla lista» mentre GIOCHI il torneo o hai una convocazione in calendario */,
    prob:0.04,
    txt:"📞 Il CT ti chiama personalmente: «Non sei nella lista per il prossimo torneo. So che fa male. Devi tornare al top.»",
    choices:[
@@ -72279,6 +72279,13 @@ function rivale1483(p){try{const wk=p.week||1;const now=generateLeagueScorers(p,
   if(typeof window!=='undefined'&&window.__CPM_NO_G1483){const o=now.filter(x=>!x.isPlayer)[0];return o?{n:o.name,g:o.goals||0}:{n:"il capocannoniere",g:0};}
   const fin=(generateLeagueScorers(p,{week:38,all:true})||[]).filter(x=>!x.isPlayer)[0];if(!fin)return{n:"il capocannoniere",g:0};
   const o=now.find(x=>!x.isPlayer&&x.name===fin.name&&x.club===fin.club);return{n:fin.name,g:o?(o.goals||0):0};}catch(_e){return{n:"il capocannoniere",g:0};}}
+const NAT_CALL_LEVEL_1485={"Brasile":92,"Francia":91,"Argentina":90,"Spagna":89,"Inghilterra":89,"Germania":87,"Portogallo":87,"Italia":86,"Olanda":85,"Belgio":84};/* [7.999.49 parte A] livello della nazionale: soglia OVR di convocazione = livello - 8 (nazioni minori 72) */
+/* [giro 1485 · PO-1715] «La Telefonata del CT» («Non sei nella lista per il prossimo torneo») partiva anche col giocatore sopra la
+   soglia del CT: tre settimane dopo giocava la qualificazione (sonda misura-racconti-1480, carriera C stagione 3: telefonata alla 3ª,
+   «Italia 3-2 Francia (con te in campo)» alla 9ª). Ora parte solo se sei davvero fuori dalla lista: OVR sotto la soglia di convocazione,
+   la stessa che usano la convocazione e la scheda Nazionale. Rosso __CPM_NO_G1485 = la telefonata anche sopra la soglia. */
+function fuoriCT1485(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1485)return true;
+  return (p&&p.ovr||70)<(NAT_CALL_LEVEL_1485[p&&p.nation]||72)-8;}
 const generateLeagueScorers=(player,opts)=>{
   const week=Math.min((opts&&opts.week)||player.week||1,38);/* [7.9.2 collaudo PO] opts.week → i PREMI leggono la classifica a W38 */
   const season=player.season||1;
@@ -78032,7 +78039,7 @@ const getThisWeekMatchday=()=>{
   // [7.28.0 ONDA 3 — §S12] LA MAGLIA NUMERO 9 — la lista del CT: gerarchia VIVA del tuo ruolo in Nazionale.
   //   3 NPC persistenti per ciclo di 4 stagioni (nomi/score SEEDATI da nazione+ciclo, stabili tra reload);
   //   il tuo rank deriva da OVR + caps + gol di lega REALI + squadRole. L'esclusione ha sempre un PERCHÉ.
-  const NAT_CALL_LEVEL={"Brasile":92,"Francia":91,"Argentina":90,"Spagna":89,"Inghilterra":89,"Germania":87,"Portogallo":87,"Italia":86,"Olanda":85,"Belgio":84};/* [7.999.49 parte A] livello della nazionale: soglia OVR di convocazione = livello - 8 (nazioni minori 72) */
+  const NAT_CALL_LEVEL=NAT_CALL_LEVEL_1485;/* [giro 1485] la tabella vive in src/17, la legge anche la telefonata del CT *//* [7.999.49 parte A] livello della nazionale: soglia OVR di convocazione = livello - 8 (nazioni minori 72) */
   /* [giro 595 · PO-766 «Che senso ha questa classifica??»] LA LISTA DEL CT SEGUE LA SUA REGOLA.
      Misurato (foto del PO, Italia): eroe OVR 74 con soglia 78 e 0 presenze al 3° posto davanti a uno da 29 presenze, con la frase
      «Sei tra i convocabili». Due cause: (1) gli avversari in lista avevano un punteggio = un «livello» seedato (nd.p-3-5i+0..5,
