@@ -25545,6 +25545,7 @@ function ThreeMatchView(props){
       window.__CPM_ALTEZZA1022=function(){try{const _h=(renderer&&renderer.domElement&&renderer.domElement.clientHeight)||915;camera.updateMatrixWorld(true);/* [giro 1022, solo sonde] altezza apparente (frazione dello schermo) e quadro di portiere avversario, eroe e pallone */
         const alt=(m)=>{if(!m)return null;const a=new THREE.Vector3(m.position.x,0,m.position.z).project(camera),b=new THREE.Vector3(m.position.x,1.75,m.position.z).project(camera);return{x:+a.x.toFixed(3),y:+a.y.toFixed(3),h:+(Math.abs(b.y-a.y)/2).toFixed(3),on:Math.abs(a.x)<=1&&Math.abs(b.y)<=1&&Math.abs(a.y)<=1&&a.z<1};};
         const bp=ball.position.clone().project(camera);return{gk:alt(awayGkMesh),eroe:alt(hero),pal:{on:Math.abs(bp.x)<=1&&Math.abs(bp.y)<=1&&bp.z<1,x:+bp.x.toFixed(2),y:+bp.y.toFixed(2)},arco:!!ballArcActive,aT:+(+ballArcT||0).toFixed(2),pat:hlPostArcType||null,ws:(sr.current._bj0&&sr.current._bj0.src)||null};}catch(_e){return null;}};
+      
       window.__CPM_MANI1022=function(chi,dist){try{/* [giro 1022 PO-1211, solo sonde] PRIMO PIANO DELLE MANI di un corpo (0 = eroe, o indice in glbAvatars) dal fotogramma vivo, e angoli delle dita: richiesta PO 16/12 «occhio alle mani, al numero di dita» */
         const av=(chi==null||chi===0)?(glbAvatars||[]).find(a=>a&&a.proc===hero):chi==='gk'?(glbAvatars||[]).find(a=>a&&a.proc===awayGkMesh):(glbAvatars||[])[chi];if(!av||!av.root)return null;
         const ossa={};av.root.traverse(o=>{if(o.isBone&&/^(hand|thumb|index|middle|ring|pinky)_(0[123]_)?[lr]$/i.test(o.name))ossa[o.name.toLowerCase()]=o;});
@@ -33467,7 +33468,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                  _n291.x=_q31.l1498.x;_n291.z=_q31.l1498.z;}}
              if(_q31.vx==null){_q31.vx=_n291.x;_q31.vz=_n291.z;}else{const _k291=Math.min(1,aDt*5);let _ax=_q31.vx+(_n291.x-_q31.vx)*_k291,_az=(_q31.vz||0)+(_n291.z-(_q31.vz||0))*_k291;const _al=Math.hypot(_ax,_az);if(_al>0.05){_q31.vx=_ax/_al;_q31.vz=_az/_al;}else{_q31.vx=_n291.x;_q31.vz=_n291.z;}}}
            const _vx=(_q31.vx!=null?_q31.vx:_q31.dir),_vz=(_q31.vz!=null?_q31.vz:0);
-           if(_dd>1.2&&!_q31.pres){_q31.tx=ball.position.x-_vx*0.6;_q31.tz=ball.position.z-_vz*0.6;}
+           /* [giro 1593 PO-1820, rosso __CPM_NO_G1593] CHI HA VINTO IL DUELLO NON SI FERMA ACCANTO AL PALLONE. Misurato (banco gi137 «Tackle in corsa»
+              perso, esito beaten; partite vere semi 134 e 135 h02, eroe attaccante saltato da Mitchell e Okoro): il bersaglio del vincitore e' 0,6 u
+              dietro il pallone, ma il corpo si ferma a ~0,6 u dal suo bersaglio, cioe' a 1,2-1,3 u dal pallone, proprio sul confine della presa (1,2):
+              restava li' fermo 0,6-1,0 s col pallone morto davanti ai piedi, e a schermo il contrasto perso sembrava un pallone di nessuno. Ora la
+              presa scatta anche quando il vincitore e' arrivato sul suo punto (entro 0,8 u dal bersaglio) col pallone a meno di 2 u. */
+           const _ar1593=!(typeof window!=='undefined'&&window.__CPM_NO_G1593)&&!_q31.pres&&_dd<2&&_q31.tx!=null&&Math.hypot(_wm.position.x-_q31.tx,_wm.position.z-_q31.tz)<0.8;
+           if(_dd>1.2&&!_q31.pres&&!_ar1593){_q31.tx=ball.position.x-_vx*0.6;_q31.tz=ball.position.z-_vz*0.6;}
            else{const _pr998=!_q31.pres;_q31.pres=1;/* palla al piede: davanti al vincitore nel suo verso (noi: lontano dal portatore battuto; loro: verso la nostra porta), il corpo avanza a passo di conduzione */
              _q31.tx=clamp(_wm.position.x+_vx*3,-47,47);_q31.tz=clamp(_wm.position.z+_vz*3,-31,31);
              /* [giro hl2112 pezzo 12, rosso __CPM_NO_G2112L] CHI TI HA SALTATO NON VA DA SOLO FINO ALLA LINEA DI FONDO. MISURATO (gi137
