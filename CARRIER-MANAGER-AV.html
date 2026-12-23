@@ -55508,6 +55508,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 const _rif1302=(el)=>{if(!el||(typeof window!=='undefined'&&window.__CPM_NO_G1302))return;try{const par=el.offsetParent;if(!par)return;
                   const pr=par.getBoundingClientRect(),k=par.offsetHeight>0?pr.height/par.offsetHeight:1,me=el.getBoundingClientRect();
                   const cmd=['striscia918','linguette918'].map(n=>document.querySelector('[data-cpm="'+n+'"]')).filter(Boolean).map(e=>e.getBoundingClientRect()).filter(r=>r.height>0&&r.bottom>pr.top&&r.top<pr.bottom);
+                  /* [giro 1374b · PO-1601] dal giro 1372 la pillola «Sostituito/Espulso» sta sotto le linguette, cioe' proprio dove scende il coro:
+                     misurato nella Coppa delle Nazioni a 360 e 412 col testo grande, «¡ÁRBITRO!» copriva «Sostituito al 25'». Se c'e', il coro scende
+                     anche sotto di lei. Rosso __CPM_NO_G1374B (solo questo passo) */
+                  {const _u=!(typeof window!=='undefined'&&(window.__CPM_NO_G1372||window.__CPM_NO_G1374B))&&document.querySelector('[data-cpm="uscito1372"]');const _ur=_u&&_u.firstElementChild&&_u.firstElementChild.getBoundingClientRect();if(_ur&&_ur.height>0&&cmd.length)cmd.push(_ur);}
                   if(!cmd.some(r=>me.top<r.bottom&&me.bottom>r.top))return;
                   let giu=Math.max(...cmd.map(r=>r.bottom))-pr.top+6;
                   /* pannello APERTO: sotto le linguette resta poco campo e passa la cronaca (com661, che puo' arrivare mentre il coro e' in scena;

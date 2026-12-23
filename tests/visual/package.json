@@ -1137,7 +1137,7 @@
     "offerta-nomi-1305": "node offerta-nomi-1305.mjs && node offerta-nomi-1305.mjs --rosso",
     "rigori-1374": "node rigori-1374.mjs && node rigori-1374.mjs --rosso",
     "tabellone-1373": "node tabellone-1373.mjs && node tabellone-1373.mjs --rosso",
-    "panchina-1372": "node panchina-1372.mjs && node panchina-1372.mjs --rosso",
+    "panchina-1372": "node panchina-1372.mjs && node panchina-1372.mjs --rosso && node panchina-1372.mjs --rosso-coro",
     "piede-1371": "node piede-1371.mjs && node piede-1371.mjs --rosso",
     "fine-1304": "node fine-1304.mjs && node fine-1304.mjs --rosso",
     "piazzati-1303": "node piazzati-1303.mjs && node piazzati-1303.mjs --rosso",
