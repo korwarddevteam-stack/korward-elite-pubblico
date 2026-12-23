@@ -45,7 +45,7 @@ async function braccio(rosso) {
   const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
   const pg = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(pg);
   const errs = []; pg.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-  await pg.addInitScript(([r, r1147]) => { window.__CPM_GLB = true; if (r) window.__CPM_NO_G926 = 1; if (r1147) window.__CPM_NO_G1147 = 1; }, [rosso, !!process.env.CPM_NO_G1147]);/* [giro 1147] prova del rosso del battitore lasciato indietro da un fotogramma lungo (con CPM_CPU_LENTO) */
+  await pg.addInitScript(([r, r1147, r1440]) => { window.__CPM_GLB = true; if (r) window.__CPM_NO_G926 = 1; if (r1147) window.__CPM_NO_G1147 = 1; if (r1440) window.__CPM_NO_G1440 = 1; }, [rosso, !!process.env.CPM_NO_G1147, !!process.env.CPM_NO_G1440]);/* [giro 1440] prova del rosso dei momenti scavalcati da un fotogramma lungo (con CPM_CPU_LENTO) *//* [giro 1147] prova del rosso del battitore lasciato indietro da un fotogramma lungo (con CPM_CPU_LENTO) */
   await openMatch(pg, port, { name: 'Pun926' });
   const t0 = Date.now(); while (Date.now() - t0 < 60000 && (await matchPhase(pg)) !== 'playing') await sleep(400);
   const glb = await pg.evaluate(() => !!window.__CPM_GLB && (window.__CPM_MXCLIP | 0) > 0);

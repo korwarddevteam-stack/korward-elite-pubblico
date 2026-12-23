@@ -28,7 +28,7 @@ async function braccio(port, nome) {
   const lavori = []; for (const sc of SC) for (let r = 0; r < REP; r++) lavori.push(sc);
   const ris = []; let nx = 0;
   await Promise.all(Array.from({ length: PAR }, async () => { while (nx < lavori.length) { const sc = lavori[nx++];
-    let o = await tiro(null, port, sc, {}); if (o.skip && /^errore/.test(o.skip)) o = await tiro(null, port, sc, {}); /* un guasto del browser si riprova una volta */
+    let o = await tiro(null, port, sc, { bandiera: process.env.CPM_BANDIERA })/* [giro 1442] CPM_BANDIERA: interruttore di un altro guardiano */; if (o.skip && /^errore/.test(o.skip)) o = await tiro(null, port, sc, { bandiera: process.env.CPM_BANDIERA })/* [giro 1442] CPM_BANDIERA: interruttore di un altro guardiano */; /* un guasto del browser si riprova una volta */
     const m = misura(o); ris.push({ sc, o, m });
     console.log(`  [${nome}] gi${sc.gi} ${sc.fam.padEnd(14)} ` + (m.nonGiud ? 'NON GIUDICATO: ' + m.nonGiud : m.nonLinea ? `non arriva alla linea (x max ${f(m.xMax, 1)})` : `bersaglio z ${f(m.atz)} · fine arco x ${f(m.ax, 1)} z ${f(m.az)} · uscita z ${f(m.cz)} → ${f(m.lato)} m dal palo · spinta ${f(m.spinta)} m · post-arco ${m.post.join('/')}`)); } }));
   return ris;

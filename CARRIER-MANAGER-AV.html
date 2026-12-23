@@ -27504,7 +27504,7 @@ function ThreeMatchView(props){
                        la z segue solo il verso del tiro (il difetto che il giro 367 aveva chiuso resta chiuso). */
                     const _d65=Math.max(ballArcDur||0.5,0.25),_sx65=hero?hero.position.x:ballArcTgtX-18,_sz65=hero?hero.position.z:ballArcTgtZ*0.5;
                     let _vx65=(ballArcTgtX-_sx65)/_d65,_vz65=(ballArcTgtZ-_sz65)/_d65;const _sp65=Math.hypot(_vx65,_vz65);if(_sp65>34){_vx65*=34/_sp65;_vz65*=34/_sp65;}
-                    hlPostVX=Math.max(_alto65?10:5,_vx65*0.6);hlPostVZ=_vz65*0.6;hlPostVY=_alto65?4.5:ball.position.y>0.6?-1.5:0;sr.current._z367=null;sr.current._w1165={k:P.hlSitKey,rimb:0,alto:_alto65?1:0,x0:+ball.position.x.toFixed(2),z0:+ball.position.z.toFixed(2)};
+                    hlPostVX=Math.max(_alto65?10:5,_vx65*0.6);hlPostVZ=_vz65*0.6;hlPostVY=_alto65?4.5:ball.position.y>0.6?-1.5:0;sr.current._z367=null;sr.current._w1165={k:P.hlSitKey,rimb:0,alto:_alto65?1:0,x0:+ball.position.x.toFixed(2),z0:+ball.position.z.toFixed(2),zT:(!_alto65&&ball.position.x<GOAL_LINE_X-0.5&&!(typeof window!=='undefined'&&window.__CPM_NO_G1442))?ballArcTgtZ:null};/* [giro 1442] arco chiuso prima della linea: la z va al punto deciso */
                   }
                   else{hlPostVX=0;hlPostVZ=0;hlPostVY=Math.min(2.2,1.2+(ballArcH||1.5)*0.5);sr.current._z367={k:P.hlSitKey,z:ballArcTgtZ};}
                 }
@@ -28098,6 +28098,15 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            const _w1165=_wide83&&_sf83&&!P.hlDef&&sr.current._w1165&&sr.current._w1165.k===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G1165);
            if(_w1165){/* [giro 1165] il tiro fuori prosegue oltre la linea fino al cartellone di fondo, e non rientra in campo */
              const W=sr.current._w1165;ball.position.x+=hlPostVX*aDt;hlPostVX*=(1-aDt*(ball.position.y>0.35?0.35:1.4));if(!W.alto&&ball.position.x>GOAL_LINE_X)hlPostVZ*=Math.max(0,1-aDt*6);/* oltre la linea il largo non scivola lungo il fondo (tiri-367: tetto 1,2 m) */
+             /* [giro 1442 PO-1669 — rosso __CPM_NO_G1442] LA PUNIZIONE FUORI NON SI ALLARGA DOPO L'ARCO. punizione-746 rosso sul treno grande dal
+                giro 1165: sulla punizione a giro (gi13/78/81, esito «fuori») l'arco si chiude a x 45-46, prima della linea, gia' piegato oltre il
+                bersaglio (z 4,95 contro 4,53), e la corsa del 1165 ci aggiungeva il 60% della velocita' di lato del volo: pallone spinto 0,6-0,94 m
+                oltre il punto deciso e fuori a 1,64 m dal palo (misurato in locale, Chrome 161, 6 tiri su 6; col rosso del 1165 spinta 0,00).
+                Ora, se l'arco si chiude prima della linea, la z scivola in proporzione alla strada fatta verso la linea e ci arriva sul punto deciso
+                al calcio; oltre la linea corre dritto al cartellone (come il 1165, senza deriva di lato). I tiri che arrivano sulla linea (x 48,5) non cambiano. */
+             if(W.zT!=null){const _px=(W.px1442!=null)?W.px1442:W.x0;hlPostVZ=0;
+               if(_px<GOAL_LINE_X){const _dx=GOAL_LINE_X-_px;ball.position.z=(ball.position.x>=GOAL_LINE_X)?W.zT:W.zT+(ball.position.z-W.zT)*Math.max(0,(GOAL_LINE_X-ball.position.x)/_dx);}
+               else ball.position.z=W.zT;W.px1442=ball.position.x;}
              if(W.alto&&ball.position.x>51.8){ball.position.x=51.8;hlPostVX=0;hlPostVZ*=0.5;}/* il tiro alto vola oltre il cartellone e ricade dietro (51,8 = 101,8 logico: il gate tiene il pallone entro 102) */
              if(ball.position.x>49.95&&!(W.alto&&ball.position.y>2.1)&&!(W.alto&&ball.position.x>50.4)){ball.position.x=49.95;hlPostVX=-Math.abs(hlPostVX)*0.3;hlPostVZ*=0.3;W.rimb++;}
              if(ball.position.x>GOAL_LINE_X-0.1&&Math.abs(ball.position.z)<3.95&&Math.abs(W.z0)>=3.9){ball.position.z=(W.z0>=0?1:-1)*3.95;if(hlPostVZ*W.z0<0){hlPostVZ=0;hlPostVX*=0.5;W.rete=1;}}/* chi esce di poco attraversando lo specchio da fuori sbatte sull'esterno della rete, non ci entra */
@@ -34396,7 +34405,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           /* fermi sul loro punto a ogni fotogramma (misurato col primo braccio: con animOne la barriera scivolava di 2-3 u in 4 s, spinta
              dalle passate di separazione fra corpi vicini — 0,62 u di passo in barriera e' meno della loro distanza minima) */
           W.pos.forEach((v,m)=>{if(m===_km||m===_gkS)return;_snap926(m,v[0],v[1],Math.atan2(_bx-v[0],_bz-v[1]));});
-          const _u=(now-sr.current._p926T0)/1000-0.6;/* la linea del tempo parte dopo lo stacco (0,52 s), come il rigore del giro 191 */
+          let _u=(now-sr.current._p926T0)/1000-0.6;/* la linea del tempo parte dopo lo stacco (0,52 s), come il rigore del giro 191 */
+          if(!(typeof window!=='undefined'&&window.__CPM_NO_G1441)){let _c41=sr.current._sov1441;/* [giro 1441] come il rigore di sola visione: passi da 0,25 s al massimo */
+            if(!_c41||_c41.k!==_k.key)_c41=sr.current._sov1441={k:_k.key,u:Math.min(0.25,Math.max(0,(now-sr.current._p926T0)/1000)),t:now};
+            else{_c41.u+=Math.min(0.25,Math.max(0,(now-_c41.t)/1000));_c41.t=now;}
+            _u=_c41.u-0.6;}
           /* esito del motore -> dove arriva il pallone */
           const _zM=((+_pz.ty)-50)*0.68;let _tx,_ty,_tz;const _e=_k.esito;
           if(_k.scored){_tx=48.9;_ty=1.35;_tz=clamp(_zM,-2.8,2.8);}
@@ -34405,6 +34418,17 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           else if(_k.blocked){_tx=W.c[0];_ty=1.7;_tz=W.c[1];}
           else{_tx=48.0;_ty=1.3;_tz=clamp(_zM,-2.6,2.6);}
           const _TD=Math.hypot(_tx-_bx,_tz-_bz);const _fd=_k.blocked?0.42:(0.55+_TD*0.012);const _fb=Math.min(0.95,8.7/Math.max(_TD,8.8));
+          /* [giro 1440 PO-1667 — rosso __CPM_NO_G1440] I TRE MOMENTI DELLA PUNIZIONE SI DISEGNANO ANCHE SU UN TELEFONO LENTO. La linea del
+             tempo corre sull'orologio da parete; misurato (punizione-926 sul runner del treno, 10-18 fotogrammi per scena, cioe' 2-4 al
+             secondo): un fotogramma lungo saltava il calcio (battitore «n.d.»), il passaggio sopra la barriera (quota letta a 1,80 fra due
+             fotogrammi lontani) e, sulla barriera, il contatto: si passava dal volo al pallone gia' rimbalzato 4 u indietro, che a schermo
+             si ferma prima della barriera senza toccarla. Come il fotogramma fermo del rigore (giro 567): se dall'ultimo fotogramma la linea
+             del tempo ha scavalcato uno dei tre momenti (calcio 1,1 · sopra la barriera · arrivo), questo fotogramma si disegna su quel
+             momento e il successivo torna all'orologio, senza ritardo che si accumula. A 60 fps nessun momento viene scavalcato: resa identica. */
+          if(!(typeof window!=='undefined'&&window.__CPM_NO_G1440)){const _K1440=_k.blocked?[1.1,1.1+_fd]:[1.1,1.1+_fd*_fb,1.1+_fd];
+            let _S1440=sr.current._m1440;if(!_S1440||_S1440.k!==_k.key)_S1440=sr.current._m1440={k:_k.key,v:[],pu:null};
+            for(let i=0;i<_K1440.length;i++){const t=_K1440[i];if(_S1440.v[i]||_u<t)continue;_S1440.v[i]=1;if(_u>t+0.03&&_S1440.pu!=null&&_S1440.pu<t){_u=t+0.006;break;}/* un filo oltre il momento: il testimone arrotonda a 0,01 */}
+            _S1440.pu=_u;}
           const _y0=(f,H)=>0.22+(_ty-0.22)*f+Math.sin(f*Math.PI)*H;
           const _H=_k.blocked?0.5:Math.max(1.1,(2.55-(0.22+(_ty-0.22)*_fb))/Math.max(0.2,Math.sin(_fb*Math.PI)));
           const _ex=_bx-_ux*0.45+_qx*0.3,_ez=_bz-_uz*0.45+_qz*0.3;
@@ -34436,7 +34460,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(sr.current.ball)sr.current.ball.position.set(_bp[0],_bp[1],_bp[2]);
           sr.current._b926=_bp;
           sr.current._cam926=[_bx-_ux*11+_qx*0.2,4.6,_bz-_uz*11+_qz*0.2,_bx+_ux*13,0.2,_bz+_uz*13];/* 11 u dietro il pallone, quasi sulla sua retta verso la porta (misurato: 8,6 u dietro, il pallone stava sul bordo basso del quadro; 1,2 u dal lato opposto al battitore, il battitore stava a ndc 0,9, sul bordo destro) */
-          sr.current._u926=_u;sr.current._fd926=_fd;
+          sr.current._u926=_u;sr.current._fd926=_fd;if(P.cineBusy&&P.cineBusy.current)P.cineBusy.current.vis1441={k:_k.key,u:_u,arr:1.1+_fd};/* [giro 1441 PO-1668] idem per la punizione del compagno */
         } else
         if(P.shootout){
           const _bl=sr.current.ball;const _k=P.shootout.kick;
@@ -34501,7 +34525,16 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              if(!_W191.__CPM_NO_G191D)sr.current.players.forEach((pp,ii)=>{const s0=(P.allPlayers||[])[ii];if(!s0||!s0.gk||!pp.mesh||pp.mesh===_gkS)return;_snap191(pp.mesh,-8,(!_no58&&s0.team==='away')?-14:14);});}
           }
           if(_k&&sr.current._soT0!=null){
-            let _u=(now-sr.current._soT0)/1000-(+sr.current._sh191||0);/* [giro 191 B] la linea del tempo del rigore parte dopo lo stacco */const _km=sr.current._soKicker||hero;
+            let _u=(now-sr.current._soT0)/1000-(+sr.current._sh191||0);/* [giro 191 B] la linea del tempo del rigore parte dopo lo stacco */
+            /* [giro 1441 PO-1668 — rosso __CPM_NO_G1441] NELLA SCENA DI SOLA VISIONE LA LINEA DEL TEMPO AVANZA A PASSI. Misurato (sonda-rigore-139
+               con la CPU x4, Chrome 161): il 3D della visione nasce col rigore e il suo SECONDO fotogramma arriva 6 s dopo il primo (u 5,7):
+               sull'orologio da parete il calcio era gia' finito, a schermo il pallone era in rete senza rincorsa ne' volo. Qui (solo visione,
+               mai la lotteria, che resta legata ai tempi del tabellino) ogni fotogramma fa avanzare la linea del tempo al massimo di 0,25 s:
+               a 60 fps identica all'orologio; su un telefono che s'impunta il calcio si vede a passi, e l'esito in pagina lo aspetta (src/15). */
+            if(P.shootout.visione&&!(typeof window!=='undefined'&&window.__CPM_NO_G1441)){let _c41=sr.current._sov1441;
+              if(!_c41||_c41.k!==_k.key)_c41=sr.current._sov1441={k:_k.key,u:Math.min(0.25,Math.max(0,(now-sr.current._soT0)/1000)),t:now};
+              else{_c41.u+=Math.min(0.25,Math.max(0,(now-_c41.t)/1000));_c41.t=now;}
+              _u=_c41.u-(+sr.current._sh191||0);}const _km=sr.current._soKicker||hero;
             /* [giro 567, lotteria-191 su telefono lento] IL FOTOGRAMMA FERMO E' DOVUTO. La linea del tempo corre sull'orologio da parete
                (resta legata ai tempi del tabellino nel DOM), ma con fotogrammi oltre 0,85 s (misurato a CPU x6, vista da PC) nessun fotogramma
                cadeva nella finestra «fermo e girato» [0; 0,55) fuori dal nero: si passava dal nero direttamente alla rincorsa o al tiro.
@@ -34513,6 +34546,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               else if(_u>=0.55){if(_st567)_u=0;else{_u=0.30;sr.current._fermo567=_k.key;}}}
             if(typeof window!=='undefined'&&window.__CPM_SO_FERMO&&_u>=0.30&&_u<0.55)_u=0.40;/* solo test: foto ferme */
             sr.current._soU567={k:_k.key,u:_u+(+sr.current._sh191||0)};
+            if(P.shootout.visione&&P.cineBusy&&P.cineBusy.current)P.cineBusy.current.vis1441={k:_k.key,u:_u,arr:1.35};/* [giro 1441 PO-1668] la scena di sola visione del rigore dichiara a che punto e' il calcio (arrivo a 1,35): l'esito in pagina lo aspetta */
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const _av80=(glbAvatars||[]).find(a=>a&&a.proc===_km);const _gk80=(glbAvatars||[]).find(a=>a&&a.proc===_gkS);(window.__CPM_SO80=window.__CPM_SO80||[]).push({key:_k.key,u:+_u.toFixed(2),kx:+_km.position.x.toFixed(1),kz:+_km.position.z.toFixed(1),hero:_km===hero,av:_av80?{vis:!!_av80.root.visible,x:+_av80.root.position.x.toFixed(1),z:+_av80.root.position.z.toFixed(1)}:null,gk:_gk80?{vis:!!_gk80.root.visible,x:+_gk80.root.position.x.toFixed(1),z:+_gk80.root.position.z.toFixed(1),g:_gk80._gName||null}:null,inq:(()=>{try{const f=(o,y)=>{if(!o||typeof camera==='undefined')return null;const v=new THREE.Vector3(o.position.x,(o.position.y||0)+y,o.position.z).project(camera);return Math.abs(v.x)<=0.98&&Math.abs(v.y)<=0.98&&v.z<1;};return{k:f(_km,1.0),g:f(_gkS,1.0)};}catch(_e){return null;}})(),ball:sr.current.ball?[+sr.current.ball.position.x.toFixed(1),+sr.current.ball.position.y.toFixed(2),+sr.current.ball.position.z.toFixed(1)]:null,cam:(typeof camera!=='undefined'&&camera)?[+camera.position.x.toFixed(1),+camera.position.y.toFixed(1),+camera.position.z.toFixed(1)]:null,fov:(typeof camera!=='undefined'&&camera)?+camera.fov.toFixed(0):null,asp:(typeof camera!=='undefined'&&camera)?+camera.aspect.toFixed(2):null});if(window.__CPM_SO80.length>400)window.__CPM_SO80.shift();}catch(_e80){}}/* [7.999.58] testimone di prova: rigorista e portiere */
             _km.rotation.y=Math.atan2(46-_km.position.x,0-_km.position.z);
             sr.current._soHold58=(_u<0.85&&!(typeof window!=='undefined'&&window.__CPM_NO_RIGORI58));if(sr.current._soHold58&&_bl){_bl.position.set(35+_sp,0.35,0);}/* [7.999.58] MISURATO: prima del calcio un altro scrittore trascinava il pallone dal dischetto verso la camera (x 35→25 in 0,8 s) — resta sul dischetto finche' non parte il tiro */
@@ -45671,6 +45705,19 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const VIS204_MS=4200,VIS204_ESITO_MS=2300;/* l'esito si legge dopo che il pallone e' arrivato (rincorsa 0,6+0,85 s, volo 0,5 s nel 3D) */
   const [vis204Rev,setVis204Rev]=useState(false);
   useEffect(()=>{if(!vis204){setVis204Rev(false);return;}setVis204Rev(false);const _pz926=!!vis204.pun926;/* [giro 926] la punizione ha rincorsa e volo piu' lunghi: esito a 2,9 s, scena 5 s */
+    /* [giro 1441 PO-1668 — rosso __CPM_NO_G1441] SUL TELEFONO LENTO LA SCENA DEL RIGORE (E DELLA PUNIZIONE) DEL COMPAGNO ASPETTA IL 3D.
+       Esito e chiusura erano due timer da parete (2,3 e 4,2 s). Misurato (rigorista-249 rosso sul treno grande, Chrome 161; sul banco con
+       la CPU rallentata x4 e x8, sonda-rigore-139 s12 seme 12, rigore di SPENCER al 9'): il 3D della visione nasce in quel momento e su un
+       telefono lento disegna il primo fotogramma del calcio quando la scena e' gia' chiusa: zero fotogrammi col pallone arrivato, e
+       l'esito scritto per un istante solo (la sonda non lo legge mai). Ora il 3D dichiara a che punto e' il calcio (cineBusy.vis1441:
+       chiave, linea del tempo, istante d'arrivo) e l'esito si scrive quando sono passati i 2,3 s E il pallone e' arrivato; la scena si
+       chiude dopo i 4,2 s E 1,9 s di esito in pagina. Tetti: senza 3D (nessuna dichiarazione) l'esito arriva al massimo 3 s dopo il
+       solito, col 3D al massimo 6 s dopo; l'esito resta in pagina sempre 1,9 s (2,1 la punizione). A 60 fps il pallone arriva prima dei 2,3 s: tempi identici a prima. */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G1441)){const _ES=_pz926?2900:VIS204_ESITO_MS,_FI=_pz926?5000:VIS204_MS,_k=vis204.key;let _rv=null,_fine=false,w=0,_tl=Date.now();/* w = tempo VIVO della scena: fra due giri dell'intervallo conta al massimo 250 ms (il primo 3D della partita che si monta e blocca la pagina 14 s non consuma i tetti) */
+      const _iv=setInterval(()=>{if(_fine)return;const _n=Date.now();w+=Math.min(250,Math.max(0,_n-_tl));_tl=_n;let v=null;try{const c=cineBusyRef.current;v=(c&&c.vis1441&&c.vis1441.k===_k)?c.vis1441:null;}catch(_e){}
+        if(_rv==null){if(w>=_ES&&(v?v.u>=v.arr:w>=_ES+3000)||w>=_ES+6000){_rv=w;setVis204Rev(true);if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{(window.__CPM_VIS1441=window.__CPM_VIS1441||[]).push({k:_k,rev:w,u:v?+v.u.toFixed(2):null});}catch(_e){}}}return;}
+        if(w>=_FI&&w-_rv>=_FI-_ES){_fine=true;clearInterval(_iv);if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{const W=window.__CPM_VIS1441||[];const q=W[W.length-1];if(q&&q.k===_k)q.fine=w;}catch(_e){}}try{chiediStacco811(520);}catch(_e){}vis204Ref.current=null;setVis204(null);}},60);
+      return()=>{clearInterval(_iv);};}
     const t1=setTimeout(()=>setVis204Rev(true),_pz926?2900:VIS204_ESITO_MS);
     const t2=setTimeout(()=>{try{chiediStacco811(520);}catch(_e){}vis204Ref.current=null;setVis204(null);},_pz926?5000:VIS204_MS);
     return()=>{clearTimeout(t1);clearTimeout(t2);};},[vis204]);// eslint-disable-line
