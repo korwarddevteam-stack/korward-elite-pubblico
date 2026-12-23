@@ -39,3 +39,134 @@ Foto prima e dopo, a 412 px, in project-files `giri/scene-fuori-partita/`.
 - (SF5, SF7, SF8 fatti; SF6 senza difetto.) Verdi anche dita-sf5, pavimento-sf7, palleggio-sf8, gala-1029, gala-3d, impegni-863.
 - Mani in primo piano (firma, infermeria, spot, spogliatoio, bordo campo): nessun difetto grave; l'eroe dello spot tiene le dita un po' chiuse ad anello (clip), lieve.
 - Intervista 3D: eroe a manichino bianco in posa a T, ma la scena e' codice morto (si monta solo col rosso `__CPM_NO963`): non toccata.
+
+## Giro 1241 · PO-1468 — oggetti che lampeggiano sui muri (Antonio 22/12 17:23)
+
+- **Difetto riprodotto:** in infermeria il cartello 0,42 m e la striscia «Area medica» stanno sullo stesso piano a z -2,37 (e il fondo piastrelle a 5 mm dal muro): con la camera in movimento le due facce si contendono la profondita' e il cartello «buca» la striscia a ogni passo (sonda `lampeggi-1241.mjs`, 16 foto a 60 ms: striscia magenta sul bordo cartello/striscia).
+- **Censimento in tutte le scene fuori partita** (`zfight-1241.mjs`, superfici ferme, facce entro 1° e 12 mm, oltre 4 cm², meno di 3 passi di una profondita' a 16 bit): senza correzione 231 coppie in 13 scene su 17 (pullman 100, presentazione 29, infermeria 27, fisio 25, firma 16, …).
+- **Correzione unica** `_antiZ1241` (src/16), chiamata prima del disegno in 15 scene: a 0,8 s, 4 s e 10 s (e quando entra un oggetto o una geometria nuova, al massimo 8 volte) trova le coppie e porta davanti con il `polygonOffset` la faccia che gia' sta davanti (a pari profondita' la piu' piccola). I solidi non prendono il termine di pendenza: la prima stesura spingeva i fianchi della cassetta del pronto soccorso dentro il coperchio e creava un lampeggio nuovo (visto in foto, corretto). Costo 3-55 ms per passata sul banco, 91 ms al massimo con CPU 4 volte piu' lenta, niente per fotogramma.
+- **Guardiano** `npm run lampeggi-1241`: verde 0 coppie in 17 scene; rosso `__CPM_NO_G1241` 52 coppie (infermeria + fisio).
+- **Altri verdi:** test:logic 81/81, partita-vera 2/2, infermeria-1018 (tutti i bracci).
+- **Da sapere:** `infermeria-1029` e' instabile anche senza questa modifica (2 rossi su 3 sulla base): la quota di bianco della foto e' 0 o 0,07 a seconda della corsa. Il ritiro non si disegna montato da solo, non misurato.
+- Foto: `giri/scene-fuori-partita/giro1241-infermeria-lampeggi-prima-dopo-412.png` (a sinistra senza correzione, in magenta i pixel che lampeggiano).
+
+## Giro 1340 · PO-1567 — il prato del filmato d'avvio a zig-zag
+
+- **Lavagna e grafici dell'infermeria** (richiesta del coordinatore): misurati con `lampeggi-1241.mjs CPM_CHI=1`, che risale all'oggetto di ogni pixel che lampeggia. Restano 33-41 pixel isolati sui bordi (pavimento, armadietto, cornici), nessuna trama che sfarfalla: niente da correggere.
+- **Galà vincitore, festa nello spogliatoio, ritiro (campo vivo)**: ora sono nel censimento. Senza correzione: ritiro 15 coppie, galà 3, festa 0. Con il 1241 sono tutte a 0, perché la correzione le copriva già.
+- **Filmato d'avvio (IntroCinematic, src/19)**: non passava dal rimedio. Le 8 strisce del prato stanno 1 cm sopra il campo e le linee 2 cm sopra: 23 coppie a 9-12 m. Sul banco (profondità a 24 bit) non si vede. Con la profondità di un telefono a 16 bit, emulata con `CPM_16=1` (piano vicino diviso per 256), le strisce si rompono a zig-zag. Ora `_antiZ1241(scene,'intro',renderer)` gira anche lì.
+- **Guardiano** `npm run lampeggi-1340`: verde 0 coppie, rosso `__CPM_NO_G1340` con 23 coppie. `lampeggi-1241` ora conta 21 scene, tutte a 0 (343 s).
+- **Altri verdi:** test:logic 81/81, intro-292, intro-118 e intro-spalle-428.
+- Foto: `giri/scene-fuori-partita/giro1340-intro-prato-prima-dopo-412.png`. Sopra prima, sotto dopo, con profondità da telefono.
+
+## Giro 1341 · PO-1568 — lampeggi dentro la partita 3D, profondità a 16 bit
+
+**Misura.** Stessa inquadratura disegnata due volte: profondità vera (24 bit) e profondità da telefono a 16 bit (piano vicino / 256). Un pixel che cambia è una faccia sbagliata che vince, e con la camera in moto è un lampeggio. Sei camere fisse in ogni stadio, corpi accesi.
+- A 24 bit non c'è niente da correggere: con la camera ferma spostata di 1 mm cambiano 150-280 pixel, ed è l'aliasing dei bordi sottili, uguale nei due bracci.
+- A 16 bit, di notte, i pixel sbagliati erano: quattro tribune 22.503 · ferro di cavallo 17.728 · arco 16.619 · collina 22.187 · borgo 12.460 · catino 22.943 · mattoni 26.093 · arena 20.001. Di giorno (arco) 42.441, con la pioggia (arco) 20.515. Sbagliano tetto e copertura, scale, maxischermo, sedili, cartelloni e sciarpate.
+
+**Causa.** La camera della partita ha il piano vicino a 10 cm e guarda tribune a 40-70 m: a 16 bit, a 60 m, un passo di profondità vale circa mezzo metro.
+
+**Correzione** (`_near1341`, src/12, prima del disegno). Negli highlight il piano vicino si allontana fino a 50 cm. Non supera mai il 40% della distanza dalla cosa più vicina alla camera: i 22 giocatori, l'arbitro, il pallone, le porte, il prato e i cartelloni di bordo. Con la camera fuori dal rettangolo del campo, o fuori dagli highlight (ingresso, cerimonie), resta a 10 cm.
+- Dopo, di notte: 11.712 · 7.669 · 9.080 · 13.021 · 3.368 · 8.066 · 9.670 · 11.224, cioè tra −44% e −73%.
+- Di giorno 17.896 (−58%), con la pioggia 6.170 (−70%).
+- Foto: `giro1341-partita-16bit-prima-dopo-412.png`.
+
+**Provato e tolto.**
+- polygonOffset sulle facce dello stadio sullo stesso piano (il rimedio del 1241): azzerava le coppie del censimento, ma a 16 bit faceva sparire le righe del campo sotto le strisce del prato e copriva file di sedili.
+- Strati del prato spinti indietro e sciarpate tirate avanti: nessun effetto misurabile una volta allontanato il piano vicino.
+
+**Guardiano** `npm run lampeggi-1341` (~5 min). Ha due controlli, ognuno con il suo braccio rosso.
+1. `near-1341.mjs`: 24 scene vere, 144 pose della regia. Ogni posa è disegnata col piano del gioco e con 10 cm; conta i pixel diversi quando un oggetto sta più vicino del piano. Risultato: 0 tagliati, piano allontanato in 136 pose su 144. Il braccio rosso (`__CPM_NEAR1341X=3`) taglia.
+2. `zfight-partita-1341.mjs CPM_DIFF=1`: ferro e arco sotto il tetto di 12.000 pixel. Il rosso è `__CPM_NO_G1341C`: 17.710 e 16.572.
+
+**Altre verifiche.**
+- Fotogrammi al secondo: nessun calo (rosso 11 e 10,5, verde 10 e 14, nel rumore del banco).
+- Verdi: test:logic 81/81, partita-vera 2/2.
+
+**Sonde.**
+- `zfight-partita-1341.mjs`: censimento analitico, `CPM_DIFF`, `CPM_CHI` (chi sbaglia), `CPM_JIT`, `CPM_TOD`/`CPM_WFX`, tipi di stadio.
+- `lib/zfight-1341.mjs`: analisi condivisa con `zfight-1241`.
+
+**Resta.** A 16 bit restano 3.400-13.000 pixel sbagliati per stadio: sciarpate appoggiate ai gradoni, facce delle tribune lontane, folla. Toglierli tutti vorrebbe una profondità logaritmica, che costa sui telefoni. Non posso confermare quanti telefoni veri abbiano la profondità a 16 bit: i recenti di solito hanno 24 bit.
+
+## Giro 1342 · PO-1569 — mani, dita e compenetrazioni fuori partita: nessun difetto riprodotto
+
+**Dita** (`mani-1029.mjs`): 16 scene, 8 s ciascuna, corpi accesi, 412 px.
+- La sonda ora legge anche lo scheletro Biped dei corpi del galà (`Bip01_*`). Prima li saltava, quindi «corpi 0».
+- Risultato: nessuna falange piegata oltre 115°, nessuna coppia di dita fuse (minimo 0,17 palmi), nessuno scatto. Nella parata ci sono 2 scatti su 914 passi, già noti al giro 1029.
+
+**Compenetrazioni** (sonda nuova `compenetrazioni-1342.mjs`): 21 scene. Ogni due fotogrammi misura cinque casi.
+- Mano dentro un mobile a scatola: 0, la più vicina sta a 4 cm sulla scrivania dell'ufficio, quindi la misura vede.
+- Mano dentro il proprio busto: 0, minimo 0,064·H nella festa.
+- Mano dentro la propria gamba: 0, minimo 0,065·H.
+- Mano dentro un altro corpo: 0, minimo 0,134·H negli autografi.
+- Corpi fusi: 0.
+- Le foto a 412 di firma, festa, autografi, galà vincitore e fisioterapia confermano.
+
+Niente da correggere, quindi nessuna modifica al gioco. Pullman, aereo e sorteggio non hanno corpi con scheletro.
+
+## Giro 1343 · PO-1570: apertura delle scene fuori partita, velo dal primo fotogramma
+
+**Censimento** con la sonda nuova `apertura-1343.mjs`: 20 scene, processore ×4, 412 px, corpi accesi, a freddo e a caldo. Per ogni scena misura velo, compiti lunghi, intervalli fra fotogrammi, memoria all'uscita e «Salta».
+- **Memoria all'uscita:** a caldo resta al massimo 0,8 MB, quindi torna tutta. A freddo restano 2-25 MB: è la cache dei modelli, voluta.
+- **Difetto riprodotto** in 12 scene coi corpi (firma, spogliatoio, ufficio, impegni, ospedale, scuola, infermeria, autografi, fisio, festa, spot, beneficenza):
+  - prima si vede la stanza VUOTA: a freddo per 3-10 s, a caldo per 1,2-7,3 s;
+  - poi la scena diventa NERA (velo del giro 1029) finché i volti non sono pronti;
+  - solo dopo compare la scena.
+- **«Salta» a caldo** arrivava dopo 1,3-5,4 s, perché i corpi si costruivano nello stesso compito del montaggio.
+- **Più lente** (da trattare a parte): ritiro, autografi, parata e festa, con fotogrammi oltre 200 ms a ×4.
+
+**Correzione** (src/16):
+- Una scena che chiede i volti (`voltiPronti225`) mette il velo già dal primo fotogramma. Lo toglie solo quando c'è un corpo in scena e i volti sono pronti.
+- Tetto dei volti: 10 s da quando arrivano i corpi, e 10 s anche se i corpi non arrivano mai.
+- La preparazione delle teste della partita non conta come scena.
+- I volti «già pronti» rispondono dopo un fotogramma disegnato, così testi, «Salta» e puntini compaiono prima della costruzione dei corpi.
+
+**Misure** (stanza vuota visibile):
+- Rosso: firma 3,9 s a freddo e 2,1 s a caldo; spogliatoio 3,9 s a freddo e 1,0 s a caldo.
+- Verde: 0 ms in tutte e 12 le scene.
+- La durata del nero finale non cresce. Esempi a caldo: ospedale da 5,0 a 4,9 s, scuola da 4,0 a 2,9 s.
+- «Salta» a caldo, verde: firma da 2,8 a 0,6 s, autografi da 5,4 a 0,4 s. Fra un giro e l'altro questo tempo varia molto, quindi non entra nel braccio rosso.
+
+**Guardiano** `npm run apertura-1343`: verde sotto 500 ms di stanza vuota, rosso con `__CPM_NO_G1343` + `__CPM_NO_G1343S`.
+- Verdi anche volti-1029, volti-1073, infermeria-1018, autografi-1184 e test:logic.
+- Non girati: censimento-1029, ritiro-1029/1182, infermeria-1183, infermiera-1049, figurina-mister-896.
+
+Foto: `giro1343-apertura-prima-dopo-412.png`. Firma a freddo dopo 2 s: prima stanza vuota, dopo velo coi puntini; a 20 s, scena completa.
+
+## Giro 1344 · PO-1571 — il controllo anti-lampeggi non rilegge chi è fermo
+
+**Misura (processore x4, scene montate da sole):** il controllo del giro 1241 fa fino a 8 passate per scena e ognuna rileggeva tutti i
+triangoli di tutti gli oggetti: una passata bloccava fino a 360 ms nel ritiro, 250 nella firma e nella parata.
+**Correzione (src/16 `_antiZ1241`):** i piani di un oggetto con la stessa geometria e la stessa matrice della passata prima si riusano.
+Il risultato è identico per costruzione (stesse coppie, stessi strati: stringa dei livelli uguale nei due bracci).
+**Numeri:** triangoli riletti ritiro 10.190 contro 50.938-61.128 (20%), firma 10.522-13.070 contro 45.050 (23-29%); tempo totale delle
+passate ritiro 0,8 s contro 1,2 s e firma 0,6 contro 0,8 in un giro a x4 (il tempo varia fra giri, non si giudica). La parata ha il
+mondo che scorre: lì non cambia niente.
+**Guardiano:** `npm run antiz-1344` (ritiro e firma, verde: strati uguali e triangoli riletti <= 60%; braccio rosso `CPM_ROSSO=1`, cioè
+`__CPM_NO_G1344` anche nel verde, esce rosso con 80%). Verdi anche `lampeggi-1241` (21 scene, 0 coppie) e `test:logic`.
+**Foto:** nessuna, l'immagine non cambia (stessi strati, stesso polygonOffset).
+**Eroe che passeggia sul posto (Antonio 22/12 23:24):** non riprodotto. Misurati piedi, ginocchia e bacino di tutti i corpi visibili
+dal fischio finale vero (cerimonia compresa, non saltata) e nello scambio, anche a processore x4, e nella premiazione della coppa:
+scambio 1 mm; l'unico movimento da fermo sono due piegamenti di 13-20° delle ginocchia dei due giocatori nell'abbraccio, senza alternare
+le gambe (non è un passo). Festa, autografi, parata, spogliatoio: 0. Aspetto il momento preciso da Antonio.
+**Restano le aperture lente:** la pittura delle maglie (`_vesti573`, src/12) rifatta a ogni apertura (1,6 s a caldo nella firma a x4) e la
+cottura delle teste: sono i compiti lunghi più grossi (1,8-5,5 s a x4).
+
+## Giro 1345 · PO-1572 — l'eroe che passeggia sul posto: i corpi di riserva
+
+**Segnalazione:** Antonio 22/12 23:24 «Eroe passeggia sul posto senza senso in alcune scene 3d come scambio maglia e festeggiamenti».
+**Perché il banco non lo vedeva:** coi corpi completi (CGTrader) le gambe della idle sono ferme dal giro 1029 e la misura dava 0. Sul
+telefono, se quei corpi non arrivano (rete lenta, caricamento fallito), la partita mostra il corpo «regular» con la sua idle
+(`regular-anim-idle.glb`: ginocchia 52-62 gradi, bacino 36 cm di lato) e la correzione del 1029 non passava di lì (solo URL «cgtrader»).
+**Misura (partita vera, fischio finale, cerimonia e scambio senza saltarli, corpi completi rifiutati dal banco):** finestre di 1,5 s
+sul posto con il corpo in quadro: 176-187 prima, 0 dopo.
+**Correzione (src/11 `loadGLB` + `_idleCalmo1029(g,reg)`):** la idle dei corpi di riserva ha le gambe ferme come quella dei corpi
+completi; la posa di riposo del disappunto (`_B1050`) resta quella CGTrader. Rosso `__CPM_NO_G1345`.
+**Guardiano:** `npm run passi-riserva-1345` (verde <= 3 finestre, rosso >= 20: misurati 0 e 187). Foto
+`giri/scene-fuori-partita/giro1345-passi-riserva-prima-dopo-412.jpg` (quattro fotogrammi della cerimonia, prima e dopo).
+**Altri controlli:** test:logic verde. `passi-1029` è rosso anche sulla base senza questa modifica (quota negli highlight 6,0% contro il
+tetto 5%): non dipende da qui, da guardare.
+**Visto di passaggio:** nello scambio coi corpi di riserva le braccia restano larghe a T e il busto è bianco. È brutto, ma si vede solo
+quando i corpi completi non arrivano.

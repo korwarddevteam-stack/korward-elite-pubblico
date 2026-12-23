@@ -484,8 +484,13 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
 function VersioneTestata269({col,style}){
   const[n,setN]=useState(()=>_modali256.n);
   useEffect(()=>{const f=(k)=>setN(k);_modali256.ascolta.add(f);return()=>{_modali256.ascolta.delete(f);};},[]);
+  /* [giro 1369 · PO-1596] finita la dissolvenza (9 s) il chip spariva ma teneva il suo posto: nella testata della carriera a 360 px
+     col testo grande stringeva la riga del titolo e «CALENDARIO»/«NAZIONALE» mandavano a capo l'ora, cosi' quella scheda era piu'
+     alta delle altre e le schede sotto saltavano. Finita la dissolvenza il chip si toglie. Rosso __CPM_NO_G1369. */
+  const[via1369,setVia1369]=useState(false);
   if(typeof window!=='undefined'&&(window.__CPM_NO_CHIP269||window.__CPM_NO_BADGE255))return null;
-  return(<div data-cpm="badge269" aria-hidden style={{pointerEvents:"none",fontFamily:"monospace",fontSize:FS.caption,letterSpacing:"0.05em",whiteSpace:"nowrap",lineHeight:1,animation:"cpmBadgeFade 9s ease forwards",...(style||{})}}><span data-cpm="badge255" style={{color:col,visibility:n>0?"hidden":undefined}}>v {GAME_VERSION}</span></div>);
+  if(via1369&&!(typeof window!=='undefined'&&window.__CPM_NO_G1369))return null;
+  return(<div data-cpm="badge269" aria-hidden onAnimationEnd={e=>{if(e.target===e.currentTarget)setVia1369(true);}} style={{pointerEvents:"none",fontFamily:"monospace",fontSize:FS.caption,letterSpacing:"0.05em",whiteSpace:"nowrap",lineHeight:1,animation:"cpmBadgeFade 9s ease forwards",...(style||{})}}><span data-cpm="badge255" style={{color:col,visibility:n>0?"hidden":undefined}}>v {GAME_VERSION}</span></div>);
 }
 // Logo "Rise" riutilizzabile (marchio app) — usato su tutte le schermate
 function LogoMark({size=32,shadow=true}){
@@ -739,7 +744,7 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
         </div>
       </div>{/* end cpm-create */}
       </Card>
-      {_g401()&&<div data-cpm="crea401-barra" style={{position:"sticky",bottom:0,zIndex:5,maxWidth:900,margin:SP.sm+"px auto 0",padding:SP.sm+"px 0 "+SP.xs+"px",background:TINTE.bg,boxShadow:"0 -14px 18px -6px "+TINTE.bg}}>{/* [giro 401 · PO-672] l'azione principale sta sempre a schermo: al telefono era a 1.217 px su 915 (misurato), sotto tutta la creazione */}
+      {_g401()&&<div data-cpm="crea401-barra" style={{position:"sticky",bottom:0,zIndex:5,maxWidth:900,margin:SP.sm+"px auto 0",padding:SP.sm+"px 0 "+SP.xs+"px",background:TINTE.bg,boxShadow:"0 -14px 18px -6px "+TINTE.bg+((typeof window!=='undefined'&&window.__CPM_NO_G1295)?"":(", 0 40px 0 0 "+TINTE.bg))}}>{/* [giro 1295] sotto la barra, nel margine dello scorritore, si vedevano i tasti «Destro / Sinistro» che passavano: il fondo continua fino al bordo */}{/* [giro 401 · PO-672] l'azione principale sta sempre a schermo: al telefono era a 1.217 px su 915 (misurato), sotto tutta la creazione */}
         <Btn onClick={go} disabled={!name.trim()} fw data-cpm="crea-avanti-v2" style={{padding:"14px",minHeight:54,fontSize:FS.bodyLg,background:TINTE.testo,color:TINTE.bg,fontFamily:FONT_TV,fontWeight:800,textTransform:"uppercase",letterSpacing:".06em"}}>Inizia i provini →</Btn>
         <div aria-live="polite" style={{textAlign:"center",fontSize:FS.caption,color:TH.muted,marginTop:4,minHeight:"1.3em"}}>{name.trim()?"Passo 2: tre provini davanti agli osservatori":"Scrivi il tuo nome per iniziare"}</div>
       </div>}
@@ -806,9 +811,11 @@ function OffersScreen({player,trialStats,onChoose}){
   const _mot201=perf>50
     ?`Con ${_gol201} e media ${_media201} ti cercano tre club fra i più forti${_lg201?" ("+_lg201+")":""}.`
     :`Con ${_gol201} e media ${_media201} ti cercano due club${_inLg201}. Per i club più forti serviva un provino migliore.`;
-  const[selIdx,setSelIdx]=useState(0);
   /* [7.999.49 parte A] «Consigliata» alla squadra di prestigio PIÙ ALTO (a pari merito nessuna), non alla prima di una lista ordinata con rumore */
   const _maxP49=Math.max(...offers.map(o=>o.p||0)),_top49=offers.filter(o=>(o.p||0)===_maxP49).length===1?offers.findIndex(o=>(o.p||0)===_maxP49):-1;
+  /* [giro 1298 · PO-1525] al primo avvio la carta evidenziata (bordo, tasto pieno) era la PRIMA della lista e la «⭐ Consigliata» stava
+     sotto con un tasto spento: chi non sa nulla toccava quella evidenziata. Ora l'evidenza parte dalla consigliata. Rosso __CPM_NO_G1298. */
+  const[selIdx,setSelIdx]=useState(()=>(!(typeof window!=="undefined"&&window.__CPM_NO_G1298)&&_top49>=0)?_top49:0);
   useEffect(()=>{
     const onKey=e=>{
       if(_scrive386(e))return;/* [7.386.0] chi scrive tiene la tastiera */
@@ -958,7 +965,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
           <Card key={s.l} style={{padding:"14px 8px",textAlign:"center"}}>
             <div style={{fontSize:FS.title}}>{s.e}</div>
             <div style={{fontSize:FS.h,fontWeight:900,color:s.c||TH.text,marginTop:2}}>{s.v}</div>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:0.5,marginTop:2}}>{s.l}</div>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:0.5,marginTop:2,fontWeight:_W1380}}>{s.l}</div>
           </Card>
         ))}
       </div>
@@ -1037,7 +1044,7 @@ function AISettingsCard({player}){
   };
   return(
     <Card style={{padding:"14px"}}>
-      <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>🤖 Impostazioni AI</div>
+      <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>🤖 Impostazioni AI</div>
       <div style={{marginBottom:8}}>
         <div style={{fontSize:FS.caption,color:TH.text,marginBottom:4}}>Anthropic API Key</div>
         <div style={{display:"flex",gap:6}}>
@@ -1189,6 +1196,27 @@ function creaCammino440(nation,tipo,sT){
   return{v:1254,tipo,sT,nation:n,squadre:[n,...opp],turni,fatto:false,esito:null,visto:false};
 }
 const _no1254=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1254;
+/* [giro 1351 · PO-1578] LA QUALIFICAZIONE NON E' UN'AMICHEVOLE. Misurato in carriera vera: la gara della sosta col CT (voce di calendario
+   con q440) giocata con «Simula» o «Avanza» lasciava nelle Notizie «🏳️ Amichevole (sim): 1-0 vs Svizzera» accanto a «Qualificazioni
+   Europeo, giornata 1: Italia 1-0 Svizzera», e nello storico della Nazionale la stessa gara come «Amichevole»; giocata dal vivo, la
+   lobby del CT diceva «Amichevole internazionale» e l'avviso «· Amichevole», e lo storico scriveva «(andata)» anche al ritorno.
+   Ora si usa il nome che la voce di calendario porta gia' (md.competition) e, nello storico, andata per le giornate 1-4 e ritorno per
+   le 5-8 (le prime quattro si giocano nella stagione prima). Rosso window.__CPM_NO_G1351 = le parole di prima. */
+const _no1351=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1351;
+/* [giro 1353 · PO-1580] carriera lunga contro i fatti: chi resta svincolato TUTTA la stagione (contratto scaduto, «non puoi
+   giocare con il club», giri 94/198/913) riceveva lo stesso nel palmares lo scudetto e la Coppa vinti dal club che lo aveva lasciato
+   (misurato: tre stagioni svincolato a 0 presenze, 2 campionati e 2 coppe in bacheca) e l'albo segnava quel titolo come suo.
+   svincAnno1353 = la stagione s ha gare registrate e sono TUTTE da svincolato. Rosso: window.__CPM_NO_G1353. */
+const _no1353=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1353;
+function svincAnno1353(p,s){if(_no1353()||!p||(p.proStatus||"u18")!=="pro")return false;const sn=s==null?(p.season||1):s;
+  const m=(p.matchHistory||[]).filter(x=>x&&(x.season||1)===sn&&!x.national);return m.length>0&&m.every(x=>!!x.svincolato);}
+/* i trofei di club della stagione s tolti (restano quelli della Nazionale) */
+function trofeiSvinc1353(p,tr,s){if(!svincAnno1353(p,s))return tr;const sn=s==null?(p.season||1):s;
+  return (tr||[]).filter(t=>!(t&&(t.season||0)===sn&&!t.isNational&&t.type!=="int"));}
+function compNaz1351(md,vecchio){if(_no1351()||!md||!md.q440)return vecchio;return md.competition||vecchio;}
+function storiaNaz1351(p,md,vecchio){if(_no1351()||!md||!md.q440)return vecchio;const c=p&&p.cammino440;
+  const t=(c&&c.sT===md.s440&&c.tipo)||(String(md.competition||"").match(/Qualificazioni (\S+)/)||[])[1]||"Europeo";
+  return "Qualif. "+t+" ("+(md.q440<=4?"andata":"ritorno")+")";}
 /* [giro 1254] un salvataggio col girone vecchio si rifa' da solo: stesse avversarie, stesso ordine, i tuoi risultati restano (quelli
    giocati col CT e quelli simulati, che hanno lo stesso seme); le altre partite si rigiocano sul calendario nuovo. Se il girone era
    gia' chiuso, l'esito (qualificata o fuori) non cambia: le altre partite si rigiocano con un seme diverso finche' lo confermano. */
@@ -1328,7 +1356,7 @@ function CardAlbo441({player}){
   if(_no441()||!player)return null;const a=albo441(player.nation);const io=player.name||"Tu";
   const fatti=player.trag441||[];
   const riga=(lista,mio,lbl)=>{const r=[...lista.map(x=>({...x,io:false})),{nome:io,n:mio,anni:player.addioNaz441?`fino alla stagione ${player.addioNaz441.s}`:"in attività",io:true}].sort((x,y)=>y.n-x.n);
-    return <div style={{marginTop:6}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:.5,marginBottom:2}}>{lbl}</div>
+    return <div style={{marginTop:6}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:.5,marginBottom:2,fontWeight:_W1380}}>{lbl}</div>
       {r.map((x,i)=><div key={i} data-albo441={x.io?"io":"altro"} style={{display:"flex",justifyContent:"space-between",fontSize:FS.small,color:x.io?TH.text:TH.muted,fontWeight:x.io?FW.bold:400,padding:"1px 0"}}><span>{i+1}. {x.nome} <span style={{fontSize:FS.caption,color:TH.muted,fontWeight:400}}>{x.anni}</span></span><span className="cpm-num">{x.n}</span></div>)}</div>;};
   return <Card data-cpm="albo-441" style={{padding:"12px 14px"}}>
     <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.txBlue,textTransform:"uppercase",letterSpacing:.5}}>La tua Nazionale · traguardi e albo</div>
@@ -1365,7 +1393,7 @@ function NationalCallupScreen(props){
           <div style={{fontSize:FS.display,lineHeight:1,flexShrink:0}}>{nd.flag}</div>
           <div style={{minWidth:0,flex:1}}>
             <div style={{fontSize:FS.title,fontWeight:FW.bold,color:TH.text,lineHeight:1.2}}>Nazionale {nation}</div>
-            <div style={{fontSize:FS.small,color:TH.muted}}>Presenza n. {newCaps} · Amichevole internazionale</div>
+            <div style={{fontSize:FS.small,color:TH.muted}}>Presenza n. {newCaps} · {(!_no1351()&&data.comp)||"Amichevole internazionale"}</div>
           </div>
           <svg width="46" height="52" viewBox="0 0 92 104" aria-hidden style={{flexShrink:0}}>
             <path d="M23 13 Q11 16 7 26 L2 47 L21 49 L21 92 L71 92 L71 49 L90 47 L85 26 Q81 16 69 13 Q59 7 46 6 Q33 7 23 13Z" fill={nd.col} stroke={TH.cardBorder} strokeWidth="2"/>
@@ -1422,6 +1450,7 @@ function convocazione848(p,k){/* k: {tipo:'national'|'nationsCup'|'euroMondiale'
       else if(em.phase==="qualificazioni"){comp="Qualificazioni "+t;inizio=(em.qualMatchIdx||0)===0;}
       else{comp=t+" · eliminazione diretta";inizio=false;}}
     else if(k.tipo==="nationsCup"){const q=p.nationsCupQueue||{};comp="Coppa delle Nazioni";inizio=(q.matchIdx||0)===0;}
+    else if(k.tipo==="national"){const md=(p.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(p.week||1)&&m.q440);comp=compNaz1351(md,comp);}/* [giro 1351] */
     if(caps===0&&!fatte.prima)chiavi.push("prima");
     if(torneo&&!(fatte.tornei||[]).includes(torneo))chiavi.push("t:"+torneo);
     if(chiavi.length){const prima=chiavi[0]==="prima",tt=torneo?torneo.split("|")[0]:null;
@@ -1453,7 +1482,7 @@ function _NationalCallupScreenOld235({data,onPlay}){
     <div style={{width:"100%",background:`linear-gradient(160deg,${col}30 0%,#050810 55%)`,minHeight:"100vh",display:"flex",flexDirection:"column",alignItems:"center",padding:"24px 16px 32px",boxSizing:"border-box",opacity:shown?1:0,transition:"opacity 0.45s",overflowY:"auto"}}>
       {isFirst&&<div style={{background:`${TH.accent}20`,border:`1px solid ${TH.accent}55`,borderRadius:RAD.sm,padding:"7px 18px",marginBottom:18,fontSize:FS.caption,color:TH.accentText,letterSpacing:2,textTransform:"uppercase",fontWeight:800,textAlign:"center"}}>★ Traguardo di Carriera — Prima Convocazione ★</div>}
       <div style={{fontSize:54,marginBottom:4,lineHeight:1}}>{flag}</div>
-      <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:2.5,textTransform:"uppercase",marginBottom:4}}>Convocazione Nazionale</div>
+      <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:2.5,textTransform:"uppercase",marginBottom:4,fontWeight:_W1380}}>Convocazione Nazionale</div>
       <div style={{fontSize:FS.h,fontWeight:900,color:"#fff",marginBottom:2}}>Nazionale {nation}</div>
       <div style={{fontSize:FS.small,color:TH.muted,marginBottom:22}}>Cap #{newCaps} · Amichevole Internazionale</div>
       {/* Jersey */}
@@ -1472,7 +1501,7 @@ function _NationalCallupScreenOld235({data,onPlay}){
       </div>
       {/* Pre-match info */}
       <Card style={{width:"100%",maxWidth:360,padding:"7px 12px",marginBottom:20}}>
-        <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:2,textTransform:"uppercase",textAlign:"center",marginBottom:9}}>Prossima Partita</div>
+        <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:2,textTransform:"uppercase",textAlign:"center",marginBottom:9,fontWeight:_W1380}}>Prossima Partita</div>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8}}>
           <div style={{textAlign:"center",flex:1}}>
             <div style={{fontSize:FS.h,lineHeight:1,marginBottom:4}}>{flag}</div>
@@ -1489,7 +1518,7 @@ function _NationalCallupScreenOld235({data,onPlay}){
       </Card>
       {/* Boosts preview */}
       <Card style={{width:"100%",maxWidth:360,padding:"9px 14px",marginBottom:24}}>
-        <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:2,textTransform:"uppercase",marginBottom:8}}>Bonus dopo la partita</div>
+        <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:2,textTransform:"uppercase",marginBottom:8,fontWeight:_W1380}}>Bonus dopo la partita</div>
         <div style={{display:"flex",justifyContent:"space-around"}}>
           {[{l:"Popolarità",v:"+8",e:"📈",c:TH.success},{l:"Valore",v:"+€0.15M",e:"💶",c:TH.warning},{l:"Morale",v:"+12",e:"😊",c:TH.accent}].map(b=>(
             <div key={b.l} style={{textAlign:"center"}}>
@@ -1650,7 +1679,7 @@ function cartolina383(p,s){const h=(p.history||[]).find(x=>x&&x.season===s);if(!
     momento:m?(m.headline||""):"",compagni:(p.teammates||[]).slice(0,4).map(t=>t&&(t.name||t.n)).filter(Boolean)};}
 function CardCartoline383({player}){const v=(player.cartoline383||[]);if(!v.length||(typeof window!=="undefined"&&window.__CPM_NO_G383))return null;
   return(<Card data-cpm="cartoline-383" style={{padding:"12px 14px"}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:SP.sm}}>📮 Cartoline di fine stagione</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:SP.sm,fontWeight:_W1380}}>📮 Cartoline di fine stagione</div>
     {v.slice().reverse().slice(0,6).map(c=>(<div key={c.s} data-cartolina={c.s} style={{padding:"9px 0",borderTop:"1px solid "+TH.cardBorder}}>
       <div style={{display:"flex",gap:SP.md,alignItems:"center"}}>
         <TeamBadge team={[...CLUBS,...U18_CLUBS,...U18_CLUBS_P2].find(x=>x.id===c.clubId||x.n===c.club)||{n:c.club,a:"",c:"#475569",c2:"#fff"}} size={30}/>
@@ -1822,7 +1851,7 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
       {(function(){var lp=legacyPatrimonio24(p);var ac=p.academy24,bn=(p.beni24||[]);if(!lp.netto&&!ac&&!bn.length)return null;
         var k=function(v){return v>=1000000?String(Math.round(v/100000)/10).replace(".",",")+"M€":Math.round(v/1000)+"k€";};
         return(<Card style={{marginBottom:9,padding:"7px 12px"}}><div data-cpm="eredita24" data-pts={lp.pts}>
-          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>🏛️ L'eredità fuori dal campo · +{lp.pts} al Legacy</div>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>🏛️ L'eredità fuori dal campo · +{lp.pts} al Legacy</div>
           <div style={{display:"flex",flexDirection:"column",gap:4,fontSize:FS.small,color:TH.text}}>
             <div style={{display:"flex",justifyContent:"space-between"}}><span>Patrimonio netto</span><b className="cpm-num">{k(lp.netto)} · +{lp.ric}</b></div>
             {ac&&<div style={{display:"flex",justifyContent:"space-between"}}><span>{ac.name||"Accademia"}: {ac.tot|0} ragazzi usciti</span><b className="cpm-num">+{lp.rag}</b></div>}
@@ -1963,7 +1992,7 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
 
       {(()=>{/* [PO-438] «Un anno dopo»: la pagina la scrive la scelta del dopo fatta nella stagione d'addio */const d=(typeof paginaDopo438==="function")?paginaDopo438(p):null;if(!d)return null;
         return(<Card data-cpm="annodopo-438" style={{marginBottom:12,padding:"12px 14px"}}>
-          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:4}}>Un anno dopo</div>
+          <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:4,fontWeight:_W1380}}>Un anno dopo</div>
           <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text,marginBottom:4}}>{d.e} {d.t} · {d.dove}</div>
           <p style={{fontSize:FS.small,color:TH.text,lineHeight:1.5,margin:0}}>{d.testo}</p>
         </Card>);})()}
@@ -2200,7 +2229,7 @@ const passoSfide390=p=>{const at=sfide390Attive(p);if(!at.length)return null;con
   return{p:{...q,sfide390:{aperte,fatte}},msgs};};
 function CardSfide390({player}){const at=sfide390Attive(player);if(!at.length)return null;const n=at.filter(a=>a.fatta).length;
   return(<Card data-cpm="sfide-390" style={{padding:"12px 14px"}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>Sfide da grande</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>Sfide da grande</div>
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{n} su {at.length} compiute · aperte dalla stagione 5</div>
     {at.map(a=>(<div key={a.id} data-sfida={a.id+(a.fatta?":ok":"")} style={{padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
       <div style={{fontSize:FS.small,fontWeight:FW.bold,color:a.fatta?TH.txGreen:TH.text}}>{a.e} {a.t}{a.fatta?" ✓":""}</div>
@@ -2230,7 +2259,7 @@ const aggiungiTappa435=(p,m)=>{if(typeof window!=="undefined"&&window.__CPM_NO_G
     diary:capDiary([...(p.diary||[]),{season:t.season,week:t.week,type:"milestone",e:"🎽",headline:"Maglia dei "+gol+" gol",body:msg,color:TH.goldText}])};};
 function CardGolTappe435({player}){const v=(player.golTappe435||[]);if(!v.length||(typeof window!=="undefined"&&window.__CPM_NO_G435))return null;
   return(<Card data-cpm="gol-tappe-435" style={{padding:"12px 14px"}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>Albo dei gol</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>Albo dei gol</div>
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{player.totalGoals||0} gol in carriera · {v.length} maglie celebrative</div>
     {v.slice().reverse().map(t=>(<div key={t.gol} data-tappa={t.gol} style={{display:"flex",gap:SP.md,alignItems:"center",padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
       <div style={{flex:"0 0 56px"}}><Maglia435 c={t.c} c2={t.c2} gol={t.gol} size={56}/></div>
@@ -2262,15 +2291,15 @@ function DieciAnniCorpo447({r}){const R=r;const riga=(l,v)=>(<div style={{displa
     <div style={{display:"flex",gap:SP.sm,marginBottom:SP.sm}}>{[[R.gol,"gol"],[R.ast,"assist"],[R.pr,"presenze"]].map(([v,l])=>(<div key={l} style={{flex:1,textAlign:"center",background:TH.cardBorder,borderRadius:RAD.md,padding:"8px 4px"}}><div style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text}}>{v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{l}</div></div>))}</div>
     {riga("Stagioni",R.stagioni+(R.club.length?" · "+R.club.length+" club":""))}
     {R.striscia>0&&riga("Serie di gol piu' lunga",R.striscia+" partite")}{R.hattrick>0&&riga("Triplette",R.hattrick)}
-    {R.migliori.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Le stagioni migliori</div>{R.migliori.map(m=>riga("S."+m.season+" · "+m.club,m.goals+" gol · "+m.assists+" assist"))}</div>}
-    <div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Trofei ({T})</div>
+    {R.migliori.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2,fontWeight:_W1380}}>Le stagioni migliori</div>{R.migliori.map(m=>riga("S."+m.season+" · "+m.club,m.goals+" gol · "+m.assists+" assist"))}</div>}
+    <div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2,fontWeight:_W1380}}>Trofei ({T})</div>
       {T?R.trofei.slice(-6).map((t,i)=>riga("S."+t.season+" · "+t.club,t.league)):(_g1260()?<Stato1260 compatto tipo="vuoto" icona="🏆" titolo="Nessun trofeo ancora" testo="Il meglio può venire."/>:<div style={{fontSize:FS.small,color:TH.muted}}>Nessun trofeo ancora: il meglio puo' venire.</div>)}</div>
-    {R.compagni.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>I compagni piu' importanti</div>{R.compagni.map(c=>riga(c.name,"legame "+c.bond+"%"))}</div>}
+    {R.compagni.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2,fontWeight:_W1380}}>I compagni piu' importanti</div>{R.compagni.map(c=>riga(c.name,"legame "+c.bond+"%"))}</div>}
     <div style={{marginTop:SP.md,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🏟️ {R.msgClub}</div>
     <div style={{marginTop:SP.sm,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🎺 {R.msgTifosi}</div></div>);}
 function CardDieciAnni447({player,onApri}){const v=(player.dieciAnni447||[]);if(!v.length||(typeof window!=="undefined"&&window.__CPM_NO_G447))return null;const u=v[v.length-1];
   return(<Card data-cpm="dieci-anni-447" style={{padding:"12px 14px"}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>{u.season===15?"Quindici":"Dieci"} anni di te</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>{u.season===15?"Quindici":"Dieci"} anni di te</div>
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{u.gol} gol · {u.ast} assist · {u.pr} presenze · {u.trofei.length} trofei</div>
     <Btn v="outline" fw onClick={()=>onApri&&onApri(u)}>Rivedi il riassunto</Btn></Card>);}
 /* Sprint 59 — Classifica Marcatori Live (Sprint 81: fix week guard + name dedup) */
@@ -2838,6 +2867,25 @@ const VERIFICA_FREDDA421={perf:"excellent",lines:[
   {txt:"💪 Ricevuto. Alla prossima verifica avrà meno da obiettare.",ef:{coachTrust:7,morale:4,form:3}},
 ]};
 
+/* [giro 1393 · PO-1620, testi contro fatti] IL TONO DELLA VERIFICA SENTE ANCHE I VOTI. Il mazzo si sceglieva solo dalla forma
+   (>=72 «eccellente»): misurato in carriera vera, 3 verifiche su 8 «eccellenti» con media voto 6,1-6,6 e l'eroe riserva, e il
+   mister diceva «I numeri parlano chiaro: sei tra i migliori» o «e' il nostro faro». Ora «eccellente» vuole anche la media delle
+   ultime 4 gare della stagione (almeno 2 con voto) >= 6,8; altrimenti il mazzo e' quello medio. Rosso __CPM_NO_G1393. */
+function perfVerifica1393(p){const f=(p&&p.form)||70;let perf=f>=72?"excellent":f>=55?"medium":"bad";
+  try{if(perf==="excellent"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1393)){const sn=(p&&p.season)||1;
+    const g4=((p&&p.matchHistory)||[]).filter(m=>m&&!m.national&&(m.season||1)===sn).slice(-4);
+    const r=g4.filter(m=>typeof m.rating==="number"&&isFinite(m.rating)).map(m=>m.rating);
+    /* coordinatore 22/12 23:57: anche chi nelle ultime gare ha giocato poco o niente non e' «eccellente» (almeno 3 delle ultime 4 col voto) */
+    if(g4.length>=2&&(r.length<Math.min(3,g4.length)||r.reduce((a,b)=>a+b,0)/r.length<6.8))perf="medium";}}catch(_e){}
+  return perf;}
+/* [giro 1393, coordinatore 22/12 23:57] le battute sul RUOLO in squadra solo a chi e' titolare (o leader) */
+const RUOLO1393=new Set([
+  "Il presidente mi ha chiesto di te. Gli ho detto una cosa sola: è il nostro faro.",
+  "Quando il pallone scotta lo vuoi tu. È questa la differenza tra un buon giocatore e un leader.",
+  "I compagni ti guardano diverso, ora. Il peso della squadra inizia a passare dai tuoi piedi.",
+  "Non ricordo un giocatore così determinante da quando alleno. Godiamocelo, ma con la fame di sempre.",
+  "La stampa ti incorona ogni domenica. Io ti chiedo solo di non leggere i giornali e di ascoltare me.",
+]);
 function pickCoachReview(p,perf,week){
   const _g421=!(typeof window!=='undefined'&&window.__CPM_NO_G421);
   const _rap421=_g421?rapportoMister421(p):null;
@@ -2850,6 +2898,7 @@ function pickCoachReview(p,perf,week){
   }else _rev={..._rev,choicePool:(_rev.choicePool||_rev.choices||[]).filter(c=>!c.soloNuovo421)};
   const _sd=hashStr("cmc|"+(p.season||1)+"|"+(week||1)+"|"+perf);
   const _seenL=(p.recentCoachLines||[]);
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1393)&&!(p&&(p.squadRole==="titolare"||p.squadRole==="leader"))){const _lr=_rev.lines.filter(l=>!RUOLO1393.has(l));if(_lr.length)_rev={..._rev,lines:_lr};}
   const _lShuf0=seededShuffle(_rev.lines,_sd);const _lAmm372=_lShuf0.filter(l=>rigaAmmessa372(p,l));
   const _lShuf=_lAmm372.length?_lAmm372:_lShuf0;
   const _lFresh=_lShuf.filter(l=>!_seenL.includes(l));
@@ -2917,7 +2966,7 @@ const generateBio=(p)=>{
    data-cpm="guida922-rivedi"); non si apre sopra il wizard d'apertura stagione (regola 7.491). Rosso window.__CPM_NO_G922 = le
    sei schede di prima, niente tasto per rivederla, nessuna attesa del wizard. */
 const _g922=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G922);
-const TUTORIAL_STEPS=_g922()?[
+const TUTORIAL_STEPS=_g922()?(window.__CPM_NO_G1365?[
   {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento con il sogno di diventare campione. Ogni settimana conta — allenati, gioca le partite e scrivi la tua storia. In pochi passi ti mostriamo cosa fare dal primo giorno."},
   {icon:"🏠",title:"La Home",text:"Il tasto grande in cima alla Home è sempre la tua prossima mossa: se non sai cosa fare, premi quello. Sotto trovi statistiche, obiettivi e la tua settimana; la barra in basso ti porta su Stagione (classifica, calendario e coppe), Club, Carriera, Agente e Ufficio."},
   {icon:"🏁",title:"La tua settimana",text:"Il primo giorno il tasto dice «Avvia Stagione»: le cose d'inizio stagione, come la presentazione e il numero di maglia, arrivano una alla volta. Poi ogni settimana ha lo stesso giro: «Vivi la Settimana» (allenamento, eventi e scelte), la partita se c'è, e «Avanza Settimana» per passare alla successiva."},
@@ -2927,6 +2976,17 @@ const TUTORIAL_STEPS=_g922()?[
   {icon:"💪",title:"Allenamento e fatica",text:"Ogni settimana il mister prepara il piano di allenamento: vivendo le settimane i tuoi attributi crescono. Tieni d'occhio la barra FATICA: oltre 80 rischi un infortunio e salti le partite."},
   {icon:"💰",title:"Mercato e offerte",text:"Ogni tanto arrivano offerte di trasferimento: valuta minutaggio, crescita e prestigio del club prima di decidere, puoi sempre rifiutare. Questa guida la rivedi quando vuoi dall'ingranaggio ⚙️ in alto a destra. Buona carriera!"},
 ]:[
+  /* [giro 1365 · PO-1592] la guida del primo giorno detta a chi non sa nulla: frasi piu' corte, niente «2D»/«3D» ne' «attributi»,
+     stessi otto passi e stessi nomi dei tasti (guardiano guida-922). Rosso __CPM_NO_G1365 = i testi di prima. */
+  {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento che sogna di diventare campione. In pochi passi ti mostriamo cosa fare dal primo giorno."},
+  {icon:"🏠",title:"La Home",text:"Il tasto grande in cima è sempre la tua prossima mossa: se non sai cosa fare, premi quello. La barra in basso ti porta a Stagione, Club, Carriera, Agente e Ufficio."},
+  {icon:"🏁",title:"La tua settimana",text:"Il primo giorno premi «Avvia Stagione»: presentazione e numero di maglia arrivano uno alla volta. Poi ogni settimana: «Vivi la Settimana» (allenamento e scelte), la partita se c'è, e «Avanza Settimana» per passare alla successiva."},
+  {icon:"⚽",title:"Gioca le partite",text:"Quando c'è una partita il tasto in cima diventa «Gioca». Puoi seguirla tutta, con la cronaca, oppure scegliere «Gioca solo i momenti salienti»: giochi solo le tue azioni e il resto scorre veloce."},
+  {icon:"🎯",title:"I momenti salienti",text:"Quando l'azione arriva a te la partita si ferma e decidi tu: a volte prima ti sposti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta a te e al punto del campo in cui sei."},
+  {icon:"⏩",title:"Avanzamento veloce",text:"Hai poco tempo? «Simula e avanza la settimana», accanto al tasto in cima, fa giocare la partita da sola. «Vai al prossimo momento» va avanti da solo e si ferma solo su partite, scelte e offerte importanti."},
+  {icon:"💪",title:"Allenamento e fatica",text:"Vivendo le settimane cresci. Tieni d'occhio la fatica: oltre 80 rischi un infortunio e salti le partite."},
+  {icon:"💰",title:"Mercato e offerte",text:"Ogni tanto altri club ti cercano: guarda quanto giocheresti, quanto cresceresti e il prestigio del club. Puoi sempre rifiutare. Rivedi questa guida dall'ingranaggio ⚙️ in alto a destra. Buona carriera!"},
+]):[
   {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento con il sogno di diventare campione. Ogni settimana conta — allenati, gioca le partite e scrivi la tua storia."},
   {icon:"📋",title:_no190("A")?"La Dashboard":"La Home",text:_no190("A")?"Qui trovi statistiche, obiettivi e la tua settimana. La barra in basso ti porta su Stagione (classifica, calendario e coppe), Club, Carriera, Agente e Opzioni.":"Qui trovi statistiche, obiettivi e la tua settimana. La barra in basso ti porta su Stagione (classifica, calendario e coppe), Club, Carriera, Agente e Ufficio."},/* [7.331.0 collaudo PO «il wizard va aggiornato»] via i nomi inglesi di tab che non esistono più */
   {icon:"⚽",title:"Gioca le Partite",text:"Quando in settimana c'è una partita, il tasto GIOCA ti porta in campo: vivi i momenti decisivi in 3D e decidi tu il risultato. Ogni gol, assist e trofeo resta nel tuo diario di carriera."},/* [7.331.0 collaudo PO «le partite non si possono saltare, non è corretta la scritta»] */
@@ -3788,13 +3848,25 @@ if(typeof window!=='undefined'){window.__CPM_MIGRATE=migratePlayer;}
        (sorgente unica, deterministica sullo stato, mai Math.random), null finché lo stato non è valido;
    (3) stanceShift — rileva la TRANSIZIONE verso uno stato FORTE rispetto a stanceSeen (baseline), priorità
        pres>mister>curva, cid-gated (reset a cambio club) → l'evento «cambio di clima» una-tantum. */
+/* [giro 1397, ripetizioni e testi] «Mi manca la tua fisico / dribbling / posizionamento»: l'articolo andava accordato alla dote.
+   tuaDote1397(k) = la dote con l'articolo giusto. Rosso __CPM_NO_G1397 (torna «la tua» per tutte). Guardiano voci-1397. */
+const _DOTI1397={"velocità":"la tua velocità","tecnica":"la tua tecnica","fisico":"il tuo fisico","mentalità":"la tua mentalità","tiro":"il tuo tiro","passaggio":"il tuo passaggio","dribbling":"il tuo dribbling","posizionamento":"il tuo posizionamento","condizione":"la tua condizione"};
+function tuaDote1397(k){if(typeof window!=='undefined'&&window.__CPM_NO_G1397)return "la tua "+k;return _DOTI1397[k]||("la tua "+k);}
 const DRIVER_MORALE={rivincita:-1,conferma:2,orgoglio:1,storia:2,futuro:-1,vetrina:1,fame:-2,riscatto:-1,costanza:0};
+/* [giro 1391 · PO-1618, coordinatore 22/12 «testi contro fatti: dialoghi con agente, mister e presidente»] seasonObjectives e' un
+   ELENCO (generateSeasonObjectives: gol · «Finisci nei primi N» · terzo obiettivo), mai un oggetto con .position: il presidente
+   delle voci di club e del cambio di clima confrontava la classifica con un obiettivo «da 9°» che non esisteva. Misurato in carriera
+   vera: club da primi 3, eroe 5°, «In tribuna sorride: 5° con un obiettivo da 9°». Ora l'obiettivo e' quello dichiarato (type
+   standing). Rosso __CPM_NO_G1391 = la meta' classifica di prima. */
+function objPos1391(p,n){try{const so=p&&p.seasonObjectives;
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1391)){const t=Array.isArray(so)?((so.find(o=>o&&o.type==="standing")||{}).target):(so&&so.position);if(t>0)return t;}
+  return (so&&so.position)||Math.ceil((n||18)/2);}catch(_e){return Math.ceil((n||18)/2);}}
 function deriveStances(p){try{
   if(!p||(p.proStatus||"u18")!=="pro"||!p.club)return null;
   const cid=p.club.id||p.club.n;
   const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0));
   const my=st.findIndex(r=>r&&r.id===cid);const pos=my>=0?my+1:null;
-  const objPos=(p.seasonObjectives&&p.seasonObjectives.position)||Math.ceil((st.length||18)/2);
+  const objPos=objPos1391(p,st.length);
   let pres=null;if(pos!=null&&(p.week||1)>=6){const d=objPos-pos;pres=d>=3?"contento":d<=-4?"freddo":"neutro";}
   const tr=p.coachTrust||70;const mister=tr>=85?"esempio":tr<50?"freddo":"neutro";
   let curva=null;

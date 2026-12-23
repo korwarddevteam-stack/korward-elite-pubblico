@@ -130,8 +130,8 @@ const AvvisoSalienti290=({style})=>{
    Sul banco (?cpmtest=1) sono spente: le accende solo window.__CPM_TIP929 (il guardiano). Rosso __CPM_NO_G929 = nessun suggerimento. */
 const _g929=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G929)&&(!_CPM_TEST||!!(typeof window!=='undefined'&&window.__CPM_TIP929));
 const TESTI929={
-  partita:{icona:"⚽",titolo:"Prima del calcio d'inizio: due strade",testo:"«Gioca la partita» te la fa vivere tutta: formazioni, ingresso in campo e campo 2D con la cronaca, che si ferma quando l'azione arriva a te. «Gioca solo i momenti salienti» salta il resto: giochi solo le tue azioni e la partita scorre veloce. Il risultato lo decide la stessa partita."},
-  saliente:{icona:"🎯",titolo:"I tuoi momenti salienti",testo:"Quando l'azione arriva a te la scena passa in 3D e la partita si ferma: a volte puoi prima spostarti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta ai tuoi attributi e al punto del campo in cui sei."},
+  partita:{icona:"⚽",titolo:"Prima del calcio d'inizio: due strade",testo:"«Gioca la partita» te la fa vivere tutta: formazioni, ingresso in campo e la partita con la cronaca, che si ferma quando l'azione arriva a te. «Gioca solo i momenti salienti» salta il resto: giochi solo le tue azioni e la partita scorre veloce. Il risultato lo decide la stessa partita."},
+  saliente:{icona:"🎯",titolo:"I tuoi momenti salienti",testo:"Quando l'azione arriva a te la partita si ferma e la scena si avvicina: a volte puoi prima spostarti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta ai tuoi attributi e al punto del campo in cui sei."},
   veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», accanto al tasto in cima, fa giocare da sola la partita di questa settimana e ti dà subito il risultato. In Home c'è anche «Vai al prossimo momento»: fa scorrere da solo le settimane di routine e si ferma sulle partite che contano, sulle scelte e sulle offerte. Lo puoi fermare quando vuoi."},
 };
 const Suggerimento929=({k,onChiudi,dentro=false,sopra=false})=>{/* sopra: la nuvoletta in alto, per lasciare visibili i tasti di cui parla */
@@ -345,6 +345,24 @@ function NomeSquadra182({team,fb,testo,style={},as="div",cpm,adatta,...rest}){
   return(<T ref={ref} data-cpm={cpm||"nome-squadra-182"} data-nome182={L} data-intero182={cand[0]} data-cand182={key} data-corto296={cand.corto296>=0?cand[cand.corto296]:undefined} title={cand[0]} {...rest}
     data-corpo203={ad203&&fs203?fs203:undefined}
     style={{...style,...(ad203&&fs203?{fontSize:fs203}:{}),...(ad203&&fs203&&cand.corto296>=0&&L===cand.corto296&&!_no783()?{letterSpacing:0}:{}),overflow:"hidden",whiteSpace:"nowrap",textOverflow:rosso?"ellipsis":"clip",minWidth:0}}>{rosso?cand[0]:cand[L]}</T>);
+}
+/* [giro 1304 · PO-1531] IL NOME SU DUE RIGHE, MAI SPEZZATO A META' PAROLA. Dove il nome di squadra ha due righe (tabellone di fine
+   partita) il testo andava a capo con overflowWrap:break-word: a 360 px col testo grande «POLISPORTI / VA CENTRO». Qui si va a capo
+   solo fra le parole; se una parola non entra nella colonna, o servono piu' di `righe` righe, si scende lungo la stessa scala di
+   NomeSquadra182 (intero → abbreviato → senza sigla → nome corto → sigla). Rosso __CPM_NO_G1304 = il nome intero spezzato come prima. */
+function NomeSquadraRighe1304({team,fb,righe=2,style={},cpm,...rest}){
+  const cand=candidatiSquadra182(team,fb);const key=cand.join("|");
+  const rosso=typeof window!=='undefined'&&!!window.__CPM_NO_G1304;
+  const[liv,setLiv]=useState(0);const ref=useRef(null);
+  useEffect(()=>{setLiv(0);},[key]);
+  (React.useLayoutEffect||useEffect)(()=>{if(rosso)return;const el=ref.current;if(!el||liv>=cand.length-1)return;
+    const lh=parseFloat(getComputedStyle(el).lineHeight)||((parseFloat(getComputedStyle(el).fontSize)||16)*1.15);
+    const parola=el.scrollWidth>el.clientWidth+0.5,troppe=el.scrollHeight>lh*righe+1.5;
+    if(parola||troppe)setLiv(liv+1);});
+  useEffect(()=>{if(rosso)return;const on=()=>setLiv(0);window.addEventListener("resize",on);return()=>window.removeEventListener("resize",on);},[rosso]);
+  const L=rosso?0:Math.min(liv,cand.length-1);
+  return(<div ref={ref} data-cpm={cpm||"nome-righe-1304"} data-nome1304={L} title={cand[0]} {...rest}
+    style={rosso?{...style,overflowWrap:"break-word",display:"-webkit-box",WebkitLineClamp:righe,WebkitBoxOrient:"vertical",overflow:"hidden"}:{...style,overflowWrap:"normal",wordBreak:"normal",hyphens:"manual",whiteSpace:"normal",overflow:"hidden"}}>{cand[L]}</div>);
 }
 if(typeof window!=='undefined'){window.__CPM_NOMI182={abbrevia:abbreviaSquadra182,candidati:candidatiSquadra182};}
 /* [giro 190 · PO-380a · G181-01 «consiglio tagliato coi puntini: Nessun taglio in profondita':…»] UN TESTO DI FRASI INTERE.
@@ -623,6 +641,11 @@ function EmptyState({icon="📭",title,sub,action,style={}}){
    · completo — fatto: fondo verde, spunta.
    compatto=true per stare dentro un elenco o una scheda gia' incorniciata. Rosso window.__CPM_NO_G1260: i chiamanti tornano al testo di prima. */
 const _g1260=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1260);
+/* [giro 1291 · PO-1518] Carriera > Nazionale leggibile col testo grande (etichette corte, lista del CT senza puntini). */
+const _g1291=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1291);
+/* [giro 1293 · PO-1520] Carriera > Profilo: statistiche e proiezione leggibili col testo grande. */
+const _g1293=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1293);
+const _g1297=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1297);
 function Stato1260({tipo="vuoto",icona,titolo,testo,quando,requisito,avanz,azione,compatto=false,style={},...rest}){
   const T={vuoto:{ic:"📭",bg:"transparent",bd:"1px dashed "+TH.cardBorder,acc:TH.muted},attesa:{ic:"⏳",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.brandText},
     bloccato:{ic:"🔒",bg:TH.surface2,bd:"1px solid "+TH.cardBorder,acc:TH.txAmber},completo:{ic:"✅",bg:TH.winBg,bd:"1px solid "+TH.bdGreen,acc:TH.txGreen}}[tipo]||{};
@@ -2943,14 +2966,22 @@ const _GAMBE1029=/^(pelvis|thigh_[lr]|calf_[lr]|foot_[lr]|ball_[lr]|thigh_twist_
 const _B1050={idle:null,dis:[]};
 function _gambeRiposo1050(){try{if(!_B1050.idle||!_B1050.dis.length||(typeof window!=='undefined'&&(window.__CPM_NO_G1050D||window.__CPM_NO_G1029E)))return;
   _B1050.dis.splice(0).forEach(c=>{c.tracks.forEach(t=>{const v=_B1050.idle[t.name];if(!v||!_GAMBE1029.test(t.name)||v.length!==t.getValueSize()||t.values.length!==2*v.length)return;t.values.set(v,0);t.values.set(v,v.length);});c.userData1050=1;});}catch(_e){}}
-function _idleCalmo1029(g){if(typeof window!=='undefined'&&window.__CPM_NO_G1029P)return 0;const L=(g&&g.animations)||[];let n=0;
+/* [giro 1345 · PO-1572, Antonio 22/12 23:24 «Eroe passeggia sul posto senza senso in alcune scene 3d come scambio maglia e festeggiamenti»]
+   I CORPI DI RISERVA HANNO LE GAMBE FERME COME QUELLI COMPLETI. Il giro 1029 fermava le gambe della idle solo nei pacchetti CGTrader. Quando
+   sul telefono quei corpi non arrivano (rete lenta, caricamento fallito), la partita mostra il corpo «regular» con la sua idle
+   (regular-anim-idle.glb: ginocchia 52-62 gradi, bacino 36 cm di lato): nello scambio di maglia e nella cerimonia i due giocatori
+   «camminano» sul posto. Misurato col banco che rifiuta i corpi CGTrader (tmp-cer: 176 finestre sul posto nella cerimonia, 0 coi corpi completi).
+   Stesse ossa (pelvis/thigh/calf/foot): la stessa correzione, ma senza toccare la posa di riposo del disappunto (_B1050), che resta
+   quella dei corpi CGTrader. Rosso __CPM_NO_G1345. */
+function _idleCalmo1029(g,reg){if(typeof window!=='undefined'&&window.__CPM_NO_G1029P)return 0;const L=(g&&g.animations)||[];let n=0;
   const _e1029=!(typeof window!=='undefined'&&window.__CPM_NO_G1029E);/* [giro 1029, Antonio 16/12 23:19 «Perche' l'eroe muove sempre all'impazzata piedi e gambe?» «Anche dopo un cross o dopo un gol»] anche il DISAPPUNTO dell'eroe (mx-disappunto, «Golf Bad Shot») ha le gambe ferme: misurato (sonda-eroe-gambe-1029, partita vera) piedi a 0,3-0,5 di strada col bacino fermo, 6 s su 26 dell'esito. Mani alla testa e busto restano. Rosso __CPM_NO_G1029E */
-  L.forEach(c=>{if(!c||!(c.name==='idle'||(_e1029&&c.name==='mx-disappunto'))||c.userData1029)return;
-    if(c.name==='idle'&&!_B1050.idle){_B1050.idle={};c.tracks.forEach(t=>{if(_GAMBE1029.test(t.name)){const k=t.getValueSize();_B1050.idle[t.name]=Array.from(t.values.slice(0,k));}});}
+  L.forEach(c=>{if(!c||!(c.name==='idle'||(!reg&&_e1029&&c.name==='mx-disappunto'))||c.userData1029)return;
+    if(!reg&&c.name==='idle'&&!_B1050.idle){_B1050.idle={};c.tracks.forEach(t=>{if(_GAMBE1029.test(t.name)){const k=t.getValueSize();_B1050.idle[t.name]=Array.from(t.values.slice(0,k));}});}
     c.tracks=c.tracks.map(t=>{if(!_GAMBE1029.test(t.name)||t.times.length<3)return t;const k=t.getValueSize(),v=Array.from(t.values.slice(0,k));n++;return new t.constructor(t.name,[0,c.duration],v.concat(v));});c.userData1029=n;
     if(c.name==='mx-disappunto')_B1050.dis.push(c);});
-  _gambeRiposo1050();
-  try{if(typeof window!=='undefined')(window.__CPM_IDLE1029=window.__CPM_IDLE1029||[]).push(n);}catch(_e){}return n;}
+  if(!reg)_gambeRiposo1050();
+  try{if(typeof window!=='undefined'&&reg)window.__CPM_IDLE1345=n;}catch(_e){}
+  try{if(typeof window!=='undefined'&&!reg)(window.__CPM_IDLE1029=window.__CPM_IDLE1029||[]).push(n);}catch(_e){}return n;}
 function loadGLB(url){
   // [7.8.1 collaudo PO «mai burattini»] NON cachare i FALLIMENTI: prima un errore transitorio (rete mobile
   //   durante il prefetch al boot) restava cachato come promise RIFIUTATA → ogni retry (incluso il caricamento
@@ -2959,7 +2990,7 @@ function loadGLB(url){
   if(!_glbCache[url])_glbCache[url]=new Promise((res,rej)=>{
     if(typeof THREE.GLTFLoader==='undefined'){rej(new Error('no GLTFLoader'));return;}
     new THREE.GLTFLoader().load(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e233){}/* [ottimizzazione memoria 12/12, rosso __CPM_NO_GLBP] il modello in cache teneva il suo lettore (g.parser) e con lui il file GLB intero
-      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/cgtrader/i.test(url))_idleCalmo1029(g);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
+      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
   }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});
   return _glbCache[url];
 }
@@ -2994,7 +3025,15 @@ function _g1035c(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G10
 const LATO1035=1024;
 function rid1035(im){try{if(!_g1035c()||!im||typeof createImageBitmap!=='function')return null;const w=(im.naturalWidth|0)||(im.width|0);if(w<=LATO1035)return null;
   const C=window.__CPM_RID1035=window.__CPM_RID1035||{n:0,pronte:0,ko:0,m:new Map()};let r=C.m.get(im);
-  if(!r){r={b:null,p:null};C.m.set(im,r);C.n++;r.p=createImageBitmap(im,{resizeWidth:LATO1035,resizeHeight:Math.round(LATO1035*((im.naturalHeight|0)||(im.height|0)||w)/w),resizeQuality:'high',premultiplyAlpha:'none',colorSpaceConversion:'none'}).then(b=>{try{b._src1035=im.currentSrc||im.src||'';}catch(_e){}r.b=b;C.pronte++;return b;}).catch(()=>{C.ko++;return null;});}
+  if(!r){r={b:null,p:null};C.m.set(im,r);C.n++;const o1035={resizeWidth:LATO1035,resizeHeight:Math.round(LATO1035*((im.naturalHeight|0)||(im.height|0)||w)/w),resizeQuality:'high',premultiplyAlpha:'none',colorSpaceConversion:'none'};
+    /* [giro 1330 · PO-1557 «apertura dell'app»] createImageBitmap su un <img> riduce la trama SUL FILO PRINCIPALE: misurato a processore x4
+       quattro compiti da ~450 ms appena compare la Home della carriera (le quattro teste che prepara233('partita') scarica entrando), 2 s
+       di tocchi in attesa. Dal file (Blob) il browser decodifica e riduce in un filo a parte: stessi parametri, stessa trama, Home libera.
+       Il file e' gia' nella cache del browser (l'<img> lo ha appena scaricato). Se il file non si legge si torna al percorso di prima.
+       Rosso window.__CPM_NO_G1330 = riduzione dall'<img>. Guardiano npm run apertura-1330. */
+    const _src1330=(typeof window!=='undefined'&&!window.__CPM_NO_G1330&&typeof fetch==='function')?(im.currentSrc||im.src||''):'';
+    const _img1330=()=>createImageBitmap(im,o1035);
+    r.p=(_src1330?fetch(_src1330,{cache:'force-cache'}).then(x=>{if(!x.ok)throw 0;return x.blob();}).then(bl=>createImageBitmap(bl,o1035)).then(b=>{C.blob1330=(C.blob1330|0)+1;return b;},_img1330):_img1330()).then(b=>{try{b._src1035=im.currentSrc||im.src||'';}catch(_e){}r.b=b;C.pronte++;return b;}).catch(()=>{C.ko++;return null;});}
   return r;}catch(_e){return null;}}
 /* la trama della testa a 1024: con la bitmap gia' pronta la usa subito, altrimenti la cambia appena arriva (needsUpdate: three ricarica
    la trama alla nuova misura e la scheda libera la vecchia) */
@@ -3029,7 +3068,7 @@ function _pillola233(){try{if(typeof document==='undefined')return;const vivi=_v
     el.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9000;pointer-events:none;background:rgba(5,8,20,0.94);color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;padding-top:env(safe-area-inset-top, 0px);white-space:nowrap;overflow:hidden;border-bottom:1px solid rgba(245,158,11,0.45);';
     el.innerHTML='<span data-b style="position:absolute;left:0;bottom:0;height:18px;width:0;background:rgba(245,158,11,0.38);transition:width .3s linear"></span><span data-t style="position:relative"></span>';}document.body.appendChild(el);}
   const U=[];vivi.forEach(g=>g.urls.forEach(u=>{if(U.indexOf(u)<0)U.push(u);}));const p=_vol233.max=Math.max(_vol233.max|0,Math.round(avanz233(U)*100));/* mai all'indietro: la dimensione di un file si conosce solo quando comincia ad arrivare */
-  el.style.display=coperta?'none':'block';el.setAttribute('data-pct',String(p));el.querySelector('[data-t]').textContent='Scarico i giocatori 3D · '+p+'%';{const _b302=el.querySelector('[data-b]');_b302.style.width=Math.max(2,p)+'%';if(el.hasAttribute('data-tema302'))_b302.style.background=_sfum302();}/* [giro 302] il colore del club puo' arrivare a scarico in corso */
+  el.style.display=coperta?'none':'block';el.setAttribute('data-pct',String(p));el.querySelector('[data-t]').textContent=(window.__CPM_NO_G1365?'Scarico i giocatori 3D · ':'Preparo i giocatori · ')+p+'%'/* [giro 1365] parola tecnica fuori dalla vista del giocatore */;{const _b302=el.querySelector('[data-b]');_b302.style.width=Math.max(2,p)+'%';if(el.hasAttribute('data-tema302'))_b302.style.background=_sfum302();}/* [giro 302] il colore del club puo' arrivare a scarico in corso */
   try{(window.__CPM_G233=window.__CPM_G233||{}).pillola={pct:p,visibile:!coperta,t:Date.now()};}catch(_e){}
   if(!_vol233.iv)_vol233.iv=setInterval(_pillola233,250);}catch(_e){}}
 /* chiede un gruppo di modelli (stesse URL esatte delle scene, cosi' _glbCache le riconosce), sei in volo insieme (PO-241) */

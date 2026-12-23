@@ -26,6 +26,15 @@ const GUSCIO = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', '.
 const AUDIO149 = ['./assets/audio/sfx/ball/calcio-1.ogg','./assets/audio/sfx/ball/calcio-2.ogg','./assets/audio/sfx/ball/calcio-3.ogg','./assets/audio/sfx/ball/calcio-4.ogg','./assets/audio/sfx/ball/passaggio-1.ogg','./assets/audio/sfx/ball/passaggio-2.ogg','./assets/audio/sfx/ball/passaggio-3.ogg','./assets/audio/sfx/ball/testa-1.ogg','./assets/audio/sfx/ball/testa-2.ogg','./assets/audio/sfx/ball/palo-1.ogg','./assets/audio/sfx/ball/palo-2.ogg','./assets/audio/sfx/ball/rete-1.ogg','./assets/audio/sfx/ball/contrasto-1.ogg','./assets/audio/sfx/ball/contrasto-2.ogg','./assets/audio/sfx/ball/parata-1.ogg','./assets/audio/sfx/ball/parata-2.ogg','./assets/audio/sfx/referee/fischio-1.ogg','./assets/audio/sfx/referee/fischio-2.ogg','./assets/audio/sfx/referee/fischio-doppio.ogg','./assets/audio/sfx/referee/fischio-finale.ogg','./assets/audio/sfx/crowd/boato-1.ogg','./assets/audio/sfx/crowd/boato-2.ogg','./assets/audio/sfx/crowd/applausi-1.ogg','./assets/audio/sfx/crowd/applausi-2.ogg','./assets/audio/sfx/crowd/esulta-1.ogg','./assets/audio/sfx/crowd/fischi-1.ogg','./assets/audio/sfx/crowd/ohh-1.ogg','./assets/audio/sfx/ui/click-1.ogg','./assets/audio/sfx/ui/click-2.ogg','./assets/audio/sfx/ui/click-3.ogg','./assets/audio/sfx/ui/nav-1.ogg','./assets/audio/sfx/ui/indietro-1.ogg','./assets/audio/sfx/ui/conferma-1.ogg','./assets/audio/sfx/ui/errore-1.ogg','./assets/audio/sfx/ui/popup-1.ogg','./assets/audio/sfx/ui/chiudi-1.ogg','./assets/audio/sfx/notifications/positiva-1.ogg','./assets/audio/sfx/notifications/negativa-1.ogg','./assets/audio/sfx/notifications/info-1.ogg','./assets/audio/sfx/ui/settimana-1.ogg','./assets/audio/sfx/career/busta-1.ogg','./assets/audio/sfx/career/contratto-1.ogg','./assets/audio/sfx/career/rinnovo-1.ogg','./assets/audio/sfx/career/record-1.ogg','./assets/audio/sfx/career/convocazione-1.ogg','./assets/audio/sfx/career/traguardo-1.ogg','./assets/audio/sfx/career/livello-1.ogg','./assets/audio/sfx/career/retrocessione-1.ogg','./assets/audio/sfx/career/rivelazione-1.ogg','./assets/audio/music/awards/fanfara-1.ogg','./assets/audio/music/menu/spiaggia-loop.ogg','./assets/audio/music/career/avventura-loop.ogg','./assets/audio/music/awards/trionfo.ogg','./assets/audio/music/ceremony/il-mondo-e-nostro.ogg','./assets/audio/music/ceremony/cacciatori-di-tempeste.ogg','./assets/audio/music/menu/429-a-orchestra.ogg','./assets/audio/music/ceremony/inno-centrocampo.ogg','./assets/audio/sfx/crowd/letto-1.ogg','./assets/audio/sfx/crowd/letto-2.ogg','./assets/audio/sfx/crowd/caldo-1.ogg','./assets/audio/sfx/crowd/caldo-2.ogg','./assets/audio/sfx/crowd/esulta-2.ogg','./assets/audio/sfx/crowd/fischi-2.ogg','./assets/audio/sfx/crowd/ohh-2.ogg','./assets/audio/sfx/ui/conferma-morbida.ogg','./assets/audio/sfx/ui/apri-morbida.ogg','./assets/audio/sfx/notifications/positiva-morbida.ogg','./assets/audio/sfx/notifications/negativa-morbida.ogg','./assets/audio/sfx/notifications/info-morbida.ogg','./assets/audio/sfx/ui/settimana-morbida.ogg'];
 
 const inCorso1070 = new Map();/* [giro 1070] url -> copia in cache non ancora finita */
+// [giro 1417 · PO-1644, «i modelli gia' scaricati restano sul telefono fra un avvio e l'altro e dopo un aggiornamento?» — guardiano
+//   sw-modelli-1417] I FILE DI assets/ (corpi 3D, teste, audio, trame) STANNO IN UNA CACHE CHE NON SI CHIAMA CON LA VERSIONE. Prima
+//   tutto viveva in `korward-<versione>` e l'attivazione di ogni versione nuova (tre al giorno) la cancellava: dopo un aggiornamento,
+//   senza rete o con la rete che non risponde, i modelli non c'erano piu' (la cache del browser non aiuta: il sito li dichiara
+//   max-age=0, must-revalidate). Ora: con la rete resta NETWORK-FIRST (si vede sempre il file pubblicato); la copia va in
+//   `korward-modelli-1`, che l'attivazione non tocca; se la rete non da' risposta entro 6 s e la copia c'e', si usa la copia (la rete
+//   intanto finisce e la aggiorna); senza rete la copia. Registrato senza `?v=` tutto come prima.
+const MODELLI1417 = 'korward-modelli-1';
+const isModello1417 = u => { try { const x = new URL(u); return x.origin === self.location.origin && /\/assets\//.test(x.pathname); } catch (_e) { return false; } };
 
 self.addEventListener('install', e => {
   if (!VERSIONE) { self.skipWaiting(); return; }
@@ -41,7 +50,7 @@ self.addEventListener('activate', e =>
   e.waitUntil(
     // cache-busting: rimuove ogni cache non corrente, poi prende il controllo di tutte le tab aperte
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && !(VERSIONE && k === MODELLI1417)).map(k => caches.delete(k))))/* [giro 1417] la cache dei modelli resta */
       .then(() => self.clients.claim())
   )
 );
@@ -50,8 +59,9 @@ self.addEventListener('activate', e =>
 self.addEventListener('message', e => {
   const d = e.data;
   if (!VERSIONE || !d || d.tipo !== 'cpm-cache' || !Array.isArray(d.urls)) return;
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(d.urls.slice(0, 400).map(u => {
+  e.waitUntil(Promise.all([caches.open(CACHE), caches.open(MODELLI1417)]).then(([c0, cm]) => Promise.all(d.urls.slice(0, 400).map(u => {
     try { if (new URL(u).origin !== self.location.origin) return null; } catch (_e) { return null; }
+    const c = isModello1417(u) ? cm : c0;/* [giro 1417] */
     return (inCorso1070.get(u) || Promise.resolve()).then(() => c.match(u)).then(h => h || fetch(u).then(r => { if (r.ok) return c.put(u, r); }).catch(() => {}));
   }))).catch(() => {}));
 });
@@ -69,6 +79,17 @@ self.addEventListener('fetch', e => {
   if (VERSIONE && req.method === 'GET' && /\/(app|lib)-[0-9a-f]{12}\.js$/.test(new URL(url).pathname)) {
     e.respondWith(caches.open(CACHE).then(c => c.match(req).then(h => h || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; })))
       .catch(() => fetch(req)));
+    return;
+  }
+  if (VERSIONE && req.method === 'GET' && isModello1417(url)) {/* [giro 1417] modelli: rete prima, copia stabile, copia se la rete tace 6 s */
+    const rete = fetch(req).then(r => { if (r.ok) { const clone = r.clone(); const p = caches.open(MODELLI1417).then(c => c.put(req, clone)).catch(() => {}).then(() => { inCorso1070.delete(req.url); }); inCorso1070.set(req.url, p); } return r; });
+    const copia = () => caches.match(req, { ignoreVary: true });
+    e.respondWith(new Promise(res => {
+      let fatto = false; const dai = r => { if (!fatto && r) { fatto = true; res(r); } };
+      const t = setTimeout(() => { copia().then(h => dai(h)).catch(() => {}); }, 6000);
+      rete.then(r => { clearTimeout(t); if (r.ok || fatto) return dai(r); return copia().then(h => dai(h || r)); },
+        () => { clearTimeout(t); copia().then(h => { if (h) dai(h); else if (!fatto) { fatto = true; res(Response.error()); } }); });
+    }));
     return;
   }
   const isDoc = req.mode === 'navigate' || url.includes('CARRIER-MANAGER-AV.html') || url.endsWith('/');
