@@ -409,6 +409,7 @@ if(typeof window!=="undefined"){window.__CPM_RIGA298=(p,st)=>rigaObiettivo298(p,
 /* [giro 904 · PO-594 punto 1, decisione PO sui dubbi 298/301] LA TESTATA DICE LA GIORNATA E LA SETTIMANA: «G. 25/34 · Sett. 28» (prima «Sett. 28/38»).
    Giornata = partite di lega giocate dal club in classifica · totale = 2×(squadre−1). Senza classifica resta solo «Sett. N». Rosso __CPM_NO_G904 = «Sett. N/38». */
 const _g1369=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1369);
+const _g1436=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1436);const _n1436=()=>_g1436()&&typeof window!=='undefined'&&(window.innerWidth||412)<400;const _b1436=()=>_g1436()&&typeof window!=='undefined'&&(window.innerHeight||900)<760;
 const _b1431=()=>typeof window!=='undefined'&&!window.__CPM_NO_G1431&&(window.innerHeight||900)<760;
 const _g1389=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1389);
 const _g1387=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1387);
@@ -9528,11 +9529,11 @@ const getThisWeekMatchday=()=>{
               const _oc=transferOffer.club||{},_cc=_oc.c||"#8e1f33",_ink=inkSu945(_cc);
               return(<section data-cpm="offerta-v2" style={{position:"relative",borderRadius:RAD.xl,overflow:"hidden",background:_cc,color:_ink,marginBottom:_sb(SP.sm)}}>
                 <div aria-hidden="true" style={{position:"absolute",inset:0,background:"repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 18px, rgba(255,255,255,0) 18px 36px)"}}/>
-                <div style={{position:"relative",display:"flex",alignItems:"center",gap:14,padding:16}}>
-                  <div style={{width:64,height:64,borderRadius:RAD.lg,background:TINTE.inc,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><TeamBadge team={_oc} size={48}/></div>
+                <div style={{position:"relative",display:"flex",alignItems:"center",gap:14,padding:_b1436()?"10px 14px":16}}>{/* [giro 1436 · PO-1663] sotto i 760 px d'altezza la fascia del club si abbassa (stemma 48, nome un passo piu' piccolo): a 360x640 col testo grande prendeva 180 px e il confronto restava sotto */}
+                  <div style={{width:_b1436()?48:64,height:_b1436()?48:64,borderRadius:RAD.lg,background:TINTE.inc,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><TeamBadge team={_oc} size={_b1436()?36:48}/></div>
                   <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:3}}>
                     <span style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:"0.16em",textTransform:"uppercase"}}>{transferOffer.isRenewal?"Proposta di rinnovo":"Offerta ufficiale"}</span>
-                    <span style={{...fsTV(FS.h,FW.bold),textTransform:"uppercase",letterSpacing:"0.04em",overflowWrap:"anywhere"}}>{_oc.n}</span>
+                    <span style={{...fsTV(_b1436()?FS.title:FS.h,FW.bold),textTransform:"uppercase",letterSpacing:"0.04em",overflowWrap:"anywhere"}}>{_oc.n}</span>
                     <span style={{fontSize:FS.small,fontWeight:FW.semibold}}>{_oc.nat} · {_oc.lg}</span>
                   </div>
                 </div>
@@ -9544,20 +9545,20 @@ const getThisWeekMatchday=()=>{
               const _rNow={primavera:"Primavera",riserva:"Riserva",rotazione:"In rotazione",titolare:"Titolare",leader:"Leader"}[player.squadRole||""]||null;
               const _rv={Primavera:0,Riserva:1,"In rotazione":2,Titolare:3,Leader:4};
               const rows=[
-                o.wage>0&&ct.wage>0?["Stipendio",_fmtWageY133(ct.wage)+"/anno",_fmtWageY133(o.wage)+"/anno",o.wage>ct.wage]:o.wage>0?["Stipendio","\u2013",_fmtWageY133(o.wage)+"/anno",false]:null,
+                o.wage>0&&ct.wage>0?["Stipendio",_g1436()?_fmtWageY133(ct.wage).replace(/ /g,"\u00a0"):_fmtWageY133(ct.wage)+"/anno",_g1436()?_fmtWageY133(o.wage).replace(/ /g,"\u00a0"):_fmtWageY133(o.wage)+"/anno",o.wage>ct.wage]:o.wage>0?["Stipendio","\u2013",_g1436()?_fmtWageY133(o.wage).replace(/ /g,"\u00a0"):_fmtWageY133(o.wage)+"/anno",false]:null,/* [giro 1436 · PO-1663] «/anno» passa sotto l'etichetta: «€19,2 mln/anno» andava a capo a 360 */
                 o.duration?["Durata",ct.duration?ct.duration+" st.":"\u2013",o.duration+" st.",!!ct.duration&&o.duration>ct.duration]:null,
                 o.minutaggio!=null&&_rNow?["Ruolo",_rNow,_rNew,(_rv[_rNew]||0)>(_rv[_rNow]||0)]:null,
                 o.club&&o.club.p!=null&&cl.p!=null?["Prestigio",String(cl.p),String(o.club.p),o.club.p>cl.p]:null,
               ].filter(Boolean);
               if(!rows.length)return null;
-              return(<section data-cpm="confronto-v2" style={{background:TH.card,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,padding:"6px 14px",marginBottom:_sb(SP.sm)}}>
-                <div style={{display:"grid",gridTemplateColumns:"66px minmax(0,1fr) 14px minmax(0,1fr)",columnGap:10,alignItems:"center",fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:"0.12em",textTransform:"uppercase",color:TH.muted,padding:"6px 0 2px"}}>
+              return(<section data-cpm="confronto-v2" style={{background:TH.card,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,padding:_n1436()?"6px 8px":"6px 14px",marginBottom:_sb(SP.sm)}}>
+                <div style={{display:"grid",gridTemplateColumns:_n1436()?"66px minmax(0,1fr) 16px minmax(0,1fr)":"66px minmax(0,1fr) 14px minmax(0,1fr)",columnGap:_n1436()?4:10,alignItems:"center",fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:"0.12em",textTransform:"uppercase",color:TH.muted,padding:"6px 0 2px"}}>
                   <span/><span style={{textAlign:"right"}}>Oggi</span><span/><span>{(transferOffer.club&&transferOffer.club.a)||"Nuovo"}</span></div>
-                {rows.map(([l,a,b2,meglio],k)=>(<div key={l} style={{display:"grid",gridTemplateColumns:"66px minmax(0,1fr) 14px minmax(0,1fr)",columnGap:10,alignItems:"center",minHeight:40,borderTop:k?"1px solid "+TH.divider:"none"}}>
-                  <span style={{fontSize:FS.small,color:TH.muted}}>{l}</span>
-                  <span className="cpm-num" style={{fontSize:FS.body,color:TH.text,textAlign:"right"}}>{a}</span>
-                  <span aria-hidden="true" style={{color:TH.muted}}>{"\u2192"}</span>
-                  <span className="cpm-num" data-cpm={meglio?"meglio-v2":undefined} style={{fontSize:FS.body,fontWeight:FW.bold,color:meglio?TH.success:TH.text}}>{b2}</span>
+                {rows.map(([l,a,b2,meglio],k)=>(<div key={l} style={{display:"grid",gridTemplateColumns:_n1436()?"66px minmax(0,1fr) 16px minmax(0,1fr)":"66px minmax(0,1fr) 14px minmax(0,1fr)",columnGap:_n1436()?4:10,alignItems:"center",minHeight:40,borderTop:k?"1px solid "+TH.divider:"none"}}>
+                  <span style={{fontSize:FS.small,color:TH.muted}}>{l}{_g1436()&&l==="Stipendio"&&<span data-cpm="anno1436" style={{display:"block",fontSize:FS.caption,color:TH.faint}}>all'anno</span>}</span>
+                  <span className="cpm-num" style={{fontSize:_n1436()?FS.small:FS.body,color:TH.text,textAlign:"right"}}>{a}</span>
+                  <span aria-hidden="true" style={{color:TH.muted,...(_n1436()?{fontSize:FS.small,textAlign:"center"}:{})}}>{"\u2192"}</span>
+                  <span className="cpm-num" data-cpm={meglio?"meglio-v2":undefined} style={{fontSize:_n1436()?FS.small:FS.body/* [giro 1436] a meno di 400 px le cifre un passo piu' piccole e i margini stretti: «€19,2 mln» intero nella sua colonna */,fontWeight:FW.bold,color:meglio?TH.success:TH.text}}>{b2}</span>
                 </div>))}
               </section>);})()}
             {(()=>{try{const c=transferOffer.club||{};const lg=((player.leagueOverrides||{})[c.id])||c.lg;
