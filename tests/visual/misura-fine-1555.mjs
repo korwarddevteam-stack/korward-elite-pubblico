@@ -63,8 +63,8 @@ for (let it = 0; it < 400 && giocate < N; it++) {
   await page.evaluate(s => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: s, policy: 'seeded', tickMs: 150 }), SEED + giocate * 97);
   const t0 = Date.now(); let ph, ora = null; while (Date.now() - t0 < 480000) { ph = await page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null); if (ph === 'ended' || ph === 'ceremony') break; if (!ora) ora = await page.evaluate(() => { const m = (document.body.innerText || '').match(/🕐\s*(\d{1,2}):00/); return m ? +m[1] : null; }); await sleep(1000); }
   const tab = await page.evaluate(() => { try { const ev = ((typeof window.__CPM_EV === 'function' ? window.__CPM_EV() : window.__CPM_EV) || []);
-    let top = null; try { const pg = window.__CPM_MOTORE_OBJ().pagelle(); for (const x of pg) if (x && typeof x.voto === 'number' && (!top || x.voto > top.voto || (x.voto === top.voto && x.eroe))) top = { nome: x.nome, voto: x.voto, eroe: !!x.eroe, team: x.team }; } catch (e) {}
-    return { ...window.__CPM_SCORE(), top, gol: ev.filter(e => e && /"goal"/.test(JSON.stringify(e))) }; } catch (e) { return null; } });
+    let top = null; try { const pg = window.__CPM_MOTORE_OBJ().pagelle(); for (const x of pg) if (x && typeof x.voto === 'number' && (!top || x.voto > top.voto || (x.voto === top.voto && x.eroe))) top = { nome: x.nome, voto: x.voto, eroe: !!x.eroe, team: x.team }; var med = {}; for (const t of ['home', 'away']) { const v = pg.filter(p => p && p.team === t && typeof p.voto === 'number').map(p => p.voto); med[t] = v.length ? +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(2) : null; } var mio = (pg.find(p => p && p.eroe) || {}).team || null; } catch (e) {}
+    return { ...window.__CPM_SCORE(), top, med: (typeof med !== 'undefined') ? med : null, mio: (typeof mio !== 'undefined') ? mio : null, gol: ev.filter(e => e && /"goal"/.test(JSON.stringify(e))) }; } catch (e) { return null; } });
   let ultimo = ''; let ferme = 0;
   for (let k = 0; k < 60; k++) { await sleep(1100); const v = await visibile();
     const home = v.scr === 'home' || v.scr === 'dashboard';

@@ -5,14 +5,15 @@
    C vice-mister: da 50 con le ultime 4 gare a voto 7,4 sale (prima fermo: serviva forma >= 72).
    D rinnovo: l'offerta del club (trattativa vera, nego1008) e' almeno il 60% della stima del procuratore meno l'8% del presidente.
    E sponsor: la stessa offerta (popolarita' 80) in un club p52 vale circa la meta' che in un club p90 (x0,70 contro x1,4).
-   Rosso: CPM_ROSSO=1 (arma __CPM_NO_G1518, __CPM_NO_G1518R, __CPM_NO_G1518S) → deve fallire su tutte e cinque. */
+   F [giro 1519] forma che torna verso 70 del 10% a gara (scelta di Antonio 23/12 «Torna piano verso 70»).
+   Rosso: CPM_ROSSO=1 (arma __CPM_NO_G1518, __CPM_NO_G1518R, __CPM_NO_G1518S, __CPM_NO_G1519) → deve fallire su tutte e cinque. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = !!process.env.CPM_ROSSO;
 const fail = []; const esito = {}; const ok = (k, m) => { esito[k] = true; console.log('  ✓ ' + k + ' ' + m); }; const ko = (k, m) => { esito[k] = false; fail.push(k); console.log('  ✗ ' + k + ' ' + m); };
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
 const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-await page.addInitScript(R => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (R) { window.__CPM_NO_G1518 = 1; window.__CPM_NO_G1518R = 1; window.__CPM_NO_G1518S = 1; }
+await page.addInitScript(R => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (R) { window.__CPM_NO_G1518 = 1; window.__CPM_NO_G1518R = 1; window.__CPM_NO_G1518S = 1; window.__CPM_NO_G1519 = 1; }
   const st = {}; ['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].forEach(k => st[k] = 85);
   if (!sessionStorage.getItem('s1518')) { sessionStorage.setItem('s1518', '1'); localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: 'Guido Scelte', nation: 'Italia', avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: 25, ovr: 85, position: 'Attaccante', tutorialDone: true, popularity: 40,
     club: { id: 'nap', n: 'FC Partenope', a: 'PAR', p: 88, c: '#0ea5e9', c2: '#fff', nat: '🇮🇹', lg: 'Lega A' }, stats: st, form: 70, morale: 70, coachTrust: 75, fatigue: 10, contract: { duration: 1, wage: 5000, expiresAtSeason: 1 } } })); } }, ROSSO);
@@ -56,9 +57,19 @@ if (!d.neg || annuo == null) ko('D', 'trattativa non aperta o cifra non letta: c
 const e = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const base = { ...p, popularity: 80, sponsors: [], sponsorDecl: null };
   const a = sponsorView({ ...base, club: { ...p.club, p: 52 } }), z = sponsorView({ ...base, club: { ...p.club, p: 90 } }); return { a: a && a.weekly, z: z && z.weekly, t: a && a.tier }; });
 if (!e.a || !e.z) ko('E', 'nessuna offerta di sponsor: cieco'); else (e.a / e.z < 0.6 ? ok : ko)('E', `sponsor ${e.t}: club p52 ${e.a}/sett, club p90 ${e.z}/sett (rapporto ${(e.a / e.z).toFixed(2)})`);
+/* F [giro 1519 · PO-1736] forma che torna verso 70: da 90 una sconfitta toglie almeno 7 (-5 e -2 di richiamo), da 50 una vittoria da' almeno 10 (+8 e +2) */
+const cF = []; try { await page.keyboard.press('Escape'); } catch (e) {} await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(300);/* dopo la trattativa di D */
+for (let i = 0; i < 24 && cF.length < 8; i++) { const f0 = cF.length % 2 ? 50 : 90; await page.evaluate(f => window.__CPM_CAREER.patch({ form: f, returnPenaltyWeeks: 0, injured: false, isSuspended: false }), f0); await sleep(150);
+  const a = await snap(); await step(); const z = await snap();
+  if (z.nmh > a.nmh && z.m && typeof z.m.rating === 'number') cF.push({ f0, esito: z.m.won ? 'V' : z.m.drew ? 'N' : 'P', d: z.form - f0 }); }
+console.log('F coppie', JSON.stringify(cF));
+const att = c => (c.esito === 'V' ? 8 : c.esito === 'N' ? 2 : -5) + Math.round((70 - c.f0) * 0.10);
+const fuori = cF.filter(c => Math.abs(c.d - att(c)) > 1);
+if (cF.length < 4) ko('F', `solo ${cF.length} gare: cieco`);
+else (!fuori.length ? ok : ko)('F', `${cF.length} gare: risultato + richiamo verso 70 (±1) ${cF.length - fuori.length}/${cF.length}` + (fuori.length ? ' · fuori: ' + fuori.map(c => `da ${c.f0} ${c.esito} ${c.d} (atteso ${att(c)})`).join(', ') : ''));
 if (errs.length) ko('X', 'errori pagina: ' + errs.slice(0, 2).join(' | '));
 await b.close(); srv.close();
-const tutti = ['A', 'B', 'C', 'D', 'E'];
+const tutti = ['A', 'B', 'C', 'D', 'E', 'F'];
 if (ROSSO) { const rossi = tutti.filter(k => esito[k] === false); const tuttiRossi = rossi.length === tutti.length && !esito.X;
   console.log(tuttiRossi ? '✅ ROSSO come atteso: ' + rossi.join(',') : '❌ il braccio rosso non fallisce su: ' + tutti.filter(k => esito[k] !== false).join(',')); process.exit(tuttiRossi ? 0 : 1); }
 console.log(fail.length ? '❌ ROSSO: ' + fail.join(',') : '✅ VERDE: forma, preparatore, vice-mister, rinnovo e sponsor come scelti'); process.exit(fail.length ? 1 : 0);

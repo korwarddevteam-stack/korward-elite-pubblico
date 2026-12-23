@@ -15,7 +15,8 @@ const OUT = process.env.OUT || '/tmp/r1480.jsonl'; const TRASF = +(process.env.T
 const srv = await startServer(process.env.MROOT || undefined);/* MROOT: pagina con le scritture del morale annotate (__MLOG) */ const port = srv.address().port; const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
 const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 160)));
-await page.addInitScript(() => { window.__CPM_POP224 = 1; });/* le card della home che chiedono una presa d'atto diventano finestre, come in gioco */
+await page.addInitScript(() => { window.__CPM_POP224 = 1; });
+if (process.env.FLAG) await page.addInitScript(F => { for (const k of F.split(',')) window[k] = 1; }, process.env.FLAG);/* [giro 1519] interruttori di prova (es. FLAG=__CPM_NO_G1519) *//* le card della home che chiedono una presa d'atto diventano finestre, come in gioco */
 await page.addInitScript(([REC, REV, CAP]) => { if (CAP !== '') window.__RECCAP = +CAP; if (REC !== '') window.__REC = +REC; if (REV !== '') window.__REV = +REV; }, [process.env.REC || '', process.env.REV || '', process.env.RECCAP || '']);/* taratura simulata (solo con MROOT) */
 await page.addInitScript(([CLUB, OVR, TRUST, MOR0, NOME, ETA0, WAGE0]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1;
   const st = {}; ['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].forEach(k => st[k] = OVR);
