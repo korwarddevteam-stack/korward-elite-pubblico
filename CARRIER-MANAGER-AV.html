@@ -19410,7 +19410,7 @@ function intentLabel(lbl){
      e 5 passaggi o interventi di testa mostrati come «Attacca il pallone». Ora un'azione aerea dice sempre «di testa» (con lo stile),
      e una sponda, un passaggio o un intervento difensivo di testa resta col suo testo. Solo l'etichetta mostrata: act.label, deriveHL
      e il gate non cambiano. Rosso window.__CPM_NO_G419. */
-  if(!(typeof window!=='undefined'&&window.__CPM_NO_G419)&&/\btesta\b|incornat|\bstacco\b|spizzat/.test(l)){
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G419)&&(/\btesta\b|incornat|\bstacco\b|spizzat/.test(l)||(/taglio sul (primo |secondo )?palo/.test(l)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1490)))){/* [giro 1490 PO-1717, rosso __CPM_NO_G1490] dal giro 1271 «✈️ Taglio sul secondo palo» (corner gi80, fisico) e' un colpo di testa (deriveHL header), ma il tasto e i riquadri lo mostravano senza «di testa» (testa-419 rosso sul treno, corsa 51308380410): ora «✈️ Colpo di testa sul secondo palo». «… e sponda» resta col suo testo (regola sponda qui sotto). */
     if(/compagn|smista|indirizz|sponda|difensiv/.test(l))return lbl;
     if(/profondit/.test(l))return "✈️ Colpo di testa in profondità";
     if(/in corsa|tuffo|piombo/.test(l))return "✈️ Colpo di testa in corsa";/* deriveHL: header_diving. Prima di «potente»: nella stessa scena del motore «Stacco in corsa potente» e «Testa di potenza» diventavano due «Colpo di testa potente» e lo scarto dei doppioni riportava la seconda al testo di prima */
