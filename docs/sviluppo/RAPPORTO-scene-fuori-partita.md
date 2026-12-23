@@ -433,3 +433,18 @@ piatto di campionato), gomiti piegati e in fuori, dita chiuse attorno alla base.
 138-143 gradi, 30 gradi fra gli omeri, spalla a 0,08. Guardiano `npm run alza-1584` (rosso `__CPM_NO_G1584`: gomiti 171). Verdi
 coppa-mani-191, premiazione-palco-191, cerimonie-192, premiazione-1186 (da solo; con tre prove in parallelo il costo in fotogrammi
 era sotto soglia). Foto `coppa-alza-1584-prima-dopo-412.jpg`.
+
+## Premiazione della coppa: la «macchia bianca» sul petto dei compagni (giro 1585 · PO-1812)
+
+Guardata da vicino (camera davanti al petto, corpi accesi) e misurata con un disegno a colori-UV (ogni pixel della maglia dice quale
+pixel della sua trama mostra): la macchia bianca bordata di scuro a metà petto sono i pixel 76-79, 151-153 della trama, cioè la scritta
+dello sponsor. Sui tre livelli del corpo (lod0/lod1/lod2, stessi UV) il davanti della maglia ha due strati: fuori (UV u 0,64-0,82,
+normali verso fuori, due pannelli con la cucitura al centro del petto) e la fodera (UV u 0,3 v 0,6, normali verso dentro, 5 mm più
+indietro). Il giro 1090 dipingeva il marchio a (310,622)/1024, che è la fodera: da fuori il marchio non si vedeva mai, e ne usciva solo
+la striscia che passa dalla cucitura (e una seconda di lato). Ora il marchio si dipinge dalla mappa del corpo (angolo attorno al busto,
+altezza, come i motivi del 061), nel fondo della squadra (una volta, non per numero), con 4x4 campioni per texel: finisce sul davanti di
+tutti e due gli strati. Misura (6 compagni): prima scritta 0,6% del petto e forma 0,34-0,41 (striscia alta e stretta); dopo 4,8-6,1% e
+forma 5,4-5,9 (scritta larga), 5 compagni su 6 (il sesto ha il braccio davanti). Rosso `__CPM_NO_G1585`. Guardiano `npm run maglie-1585`.
+Verdi sponsor-1090, kit-061, maglie-numero, nome-maglia-2112, test:logic. Limite: la trama della maglia è a 256 (scelta del 13/12), e sul
+davanti esterno la scritta è alta 5 texel: si legge, morbida. Restano: punte bianche all'orlo (i pantaloncini passano attraverso la
+maglia), puntini color pelle dove il corpo buca la maglia vicino al collo. Foto `coppa-sponsor-1585-prima-dopo-412.jpg`.

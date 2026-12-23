@@ -21443,7 +21443,7 @@ function kitCG489(_hyperKitMaterialCache){
         /* [7.999.59 collaudo PO «ingresso in campo pesante, va a scatti»] MISURATO col profilo CPU dell'ingresso: 2,5 s nel dipingere le
            maglie, perche' OGNI numero rifaceva da capo la pittura pixel per pixel delle strisce (getImageData 512x512). Il fondo e' lo
            stesso per tutta la squadra: si dipinge una volta e si copia, sopra si scrive solo il numero. Rosso __CPM_NO_MAGLIE74. */
-        const _no74=(typeof window!=='undefined'&&window.__CPM_NO_MAGLIE74);const _bk74=[shirt,c2,pattern,_gid74(_g25)].join('|');const _b74=_no74?null:_hyperShirtBase74.get(_bk74);
+        const _no74=(typeof window!=='undefined'&&window.__CPM_NO_MAGLIE74);const _sp1585=!!(spons&&_g25&&_g25.S===S&&!(typeof window!=='undefined'&&window.__CPM_NO_G1585));/* [giro 1585] il marchio dalla mappa del corpo e' uguale per tutta la squadra: si dipinge nel fondo */const _bk74=[shirt,c2,pattern,_gid74(_g25),_sp1585?spons:''].join('|');const _b74=_no74?null:_hyperShirtBase74.get(_bk74);
         if(_b74){x.drawImage(_b74,0,0);}else{x.fillStyle=shirt;x.fillRect(0,0,S,S);x.fillStyle=c2||'#f0f0f0';
         if(_g25&&_fam61&&_shirtGeoPaint(x,S,_g25,pattern,shirt,c2)){if(_k61)_shirtGeoPaint061(x,S,_g25,pattern,shirt,c2);}else if(_g25&&!_fam61&&_k61&&_shirtGeoPaint061(x,S,_g25,pattern,shirt,c2)){}else if(pattern==='stripes'){for(let y=0;y<1024;y+=64)x.fillRect(0,(y+16)*f,S,32*f);}
         else if(pattern==='stripesw'){for(let y=0;y<1024;y+=48)x.fillRect(0,(y+19)*f,S,10*f);}
@@ -21452,11 +21452,36 @@ function kitCG489(_hyperKitMaterialCache){
         else if(pattern==='vband'){x.fillRect(0,596*f,S,88*f);}
         else if(pattern==='band'){x.fillRect(640*f,0,70*f,S);}
         else if(pattern==='sash'){x.save();x.translate(740*f,625*f);x.rotate(0.9);x.fillRect(-600*f,-40*f,1200*f,80*f);x.restore();}
+        /* [giro 1585 · PO-1812 «macchie bianche e buchi sulle maglie» nella premiazione] MISURATO sui tre livelli del corpo (lod0/lod1/lod2,
+           stessi UV): il davanti della maglia ha DUE strati, l'esterno (UV u 0,64-0,82, normali verso fuori, due pannelli con la cucitura al
+           centro del petto) e la fodera (UV u 0,3 v 0,6, normali verso dentro, 5 mm dietro). Il 1090 dipingeva il marchio a (310,622)/1024,
+           cioe' sulla FODERA: da fuori il marchio non si vedeva mai, e dalla cucitura del petto ne usciva una striscia bianca bordata di scuro
+           = il «buco» della foto (colore di quei pixel misurato col passaggio a colori-UV: 76-79,151-153 = la scritta). Ora il marchio si
+           dipinge dalla mappa del corpo (angolo attorno al busto, altezza: _g25), come i motivi del 061: finisce sul davanti di TUTTI e due
+           gli strati, quindi dove la fodera si vede dalla cucitura continua la scritta di fuori. Senza mappa del corpo si resta come prima.
+           Rosso __CPM_NO_G1585 (il marchio sulla fodera). */
+        if(_sp1585){try{const L1=(()=>{const h=String(shirt).replace('#','');return 0.2126*parseInt(h.slice(0,2),16)/255+0.7152*parseInt(h.slice(2,4),16)/255+0.0722*parseInt(h.slice(4,6),16)/255;})();
+          const g=_g25,N=S*S;let hT=0;for(let o=0;o<N;o++)if(g.cov[o]===1&&g.hy[o]>hT)hT=g.hy[o];
+          /* il riquadro del marchio in unita' del corpo (raggio del busto): largo 1,5 (circa 20 cm), alto 0,42, centro all'altezza 0,6 del busto */
+          const BW=1.5,BH=0.42,hc=0.6*hT,TW=192,TH=Math.round(TW*BH/BW),tc=document.createElement('canvas');tc.width=TW;tc.height=TH;const tx=tc.getContext('2d');
+          tx.textAlign='center';tx.textBaseline='middle';tx.lineJoin='round';let fz=TH*0.78;tx.font=`bold ${fz}px Arial, sans-serif`;const w1=tx.measureText(String(spons)).width;if(w1>TW*0.94){fz*=TW*0.94/w1;tx.font=`bold ${fz}px Arial, sans-serif`;}
+          tx.lineWidth=Math.max(2,fz*0.16);tx.strokeStyle=L1>0.62?'rgba(255,255,255,0.85)':'rgba(7,9,16,0.85)';tx.strokeText(String(spons),TW/2,TH/2);tx.fillStyle=L1>0.62?'#111827':'#ffffff';tx.fillText(String(spons),TW/2,TH/2);
+          const T=tx.getImageData(0,0,TW,TH).data,img=x.getImageData(0,0,S,S),D=img.data;let n1585=0;
+          const smp=(fx,fy,k)=>{const x0=Math.floor(fx),y0=Math.floor(fy),ax=fx-x0,ay=fy-y0;let r=0;for(const [dx,dy,w] of [[0,0,(1-ax)*(1-ay)],[1,0,ax*(1-ay)],[0,1,(1-ax)*ay],[1,1,ax*ay]]){const X=x0+dx,Y=y0+dy;if(X<0||Y<0||X>=TW||Y>=TH)continue;const q=4*(Y*TW+X);r+=(k===3?T[q+3]:T[q+k]*T[q+3]/255)*w;}return r;};
+          /* un texel del davanti copre parecchi pixel del riquadro (misurato: ~5 texel per l'altezza della scritta): si media su 4x4 punti
+             della sua impronta (differenze col vicino a destra e sotto, se sono dello stesso pezzo), non un punto solo che fa i gradini */
+          const FX=o=>(g.th[o]/BW+0.5)*TW-0.5,FY=o=>((hc-g.hy[o])/BH+0.5)*TH-0.5,nb=(o,q)=>q>=0&&q<N&&g.cov[q]===1&&Math.abs(g.th[q]-g.th[o])<0.3&&Math.abs(g.hy[q]-g.hy[o])<0.6;
+          for(let o=0;o<N;o++){if(g.cov[o]!==1)continue;const th=g.th[o];if(Math.abs(th)>BW/2+0.3)continue;const fx=FX(o),fy=FY(o);if(fx<-TW*0.2||fy<-TH||fx>TW*1.2||fy>TH*2)continue;
+            const px=o%S;const qx=px<S-1&&nb(o,o+1)?o+1:(px>0&&nb(o,o-1)?o-1:-1),qy=nb(o,o+S)?o+S:(nb(o,o-S)?o-S:-1);const sx=qx<0?0:(qx>o?1:-1),sy=qy<0?0:(qy>o?1:-1);
+            const ax=qx<0?0:(FX(qx)-fx)*sx,ay=qx<0?0:(FY(qx)-fy)*sx,bx=qy<0?0:(FX(qy)-fx)*sy,by=qy<0?0:(FY(qy)-fy)*sy;
+            let A=0,R=[0,0,0];for(let i=0;i<4;i++)for(let j=0;j<4;j++){const a1=(i+0.5)/4-0.5,b1=(j+0.5)/4-0.5,X=fx+ax*a1+bx*b1,Y=fy+ay*a1+by*b1;const w=smp(X,Y,3);if(w<=0)continue;A+=w;for(let k=0;k<3;k++)R[k]+=smp(X,Y,k);}
+            const a=A/16/255;if(a<=0.01)continue;n1585++;for(let k=0;k<3;k++){const c=R[k]/A*255;D[4*o+k]+=(c-D[4*o+k])*a;}}
+          x.putImageData(img,0,0);try{if(typeof window!=='undefined')window.__CPM_SP1585=(window.__CPM_SP1585|0)+n1585;}catch(_eW){}}catch(_e1585){}}
         if(!_no74){try{const bc=document.createElement('canvas');bc.width=bc.height=S;bc.getContext('2d').drawImage(c,0,0);_hyperShirtBase74.set(_bk74,bc);}catch(_e74){}}}
         /* [giro 1090] MARCHIO DELLO SPONSOR sul petto, misurato con la griglia di prova sui corpi kit-adapter (lod0/lod1/lod2 hanno le stesse UV): sul davanti
            u cresce verso l'alto del busto e v verso destra di chi guarda; il petto sta a u 0,25-0,38, v 0,5-0,75, centro (310,622)/1024. Testo dritto =
            rotazione +90 (il numero dietro e' -90). Largo al massimo 170/1024, con il bordo come il numero. Rosso __CPM_NO_G1090 (sponsorMaglia1090 da' null). */
-        if(spons){const L1=(()=>{const h=String(shirt).replace('#','');return 0.2126*parseInt(h.slice(0,2),16)/255+0.7152*parseInt(h.slice(2,4),16)/255+0.0722*parseInt(h.slice(4,6),16)/255;})();
+        if(spons&&!_sp1585){const L1=(()=>{const h=String(shirt).replace('#','');return 0.2126*parseInt(h.slice(0,2),16)/255+0.7152*parseInt(h.slice(2,4),16)/255+0.0722*parseInt(h.slice(4,6),16)/255;})();
           x.save();x.translate(310*f,622*f);x.rotate(Math.PI/2);x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';let fs=56*f;x.font=`bold ${fs}px Arial, sans-serif`;const w1=x.measureText(String(spons)).width,mx=170*f;if(w1>mx){fs*=mx/w1;x.font=`bold ${fs}px Arial, sans-serif`;}
           x.lineWidth=Math.max(2,fs*0.16);x.strokeStyle=L1>0.62?'rgba(255,255,255,0.85)':'rgba(7,9,16,0.85)';x.strokeText(String(spons),0,0);x.fillStyle=L1>0.62?'#111827':'#ffffff';x.fillText(String(spons),0,0);x.restore();}
         if(num!=null&&num!==''){const lum=(()=>{const h=String(shirt).replace('#','');const r=parseInt(h.slice(0,2),16)/255,g=parseInt(h.slice(2,4),16)/255,b=parseInt(h.slice(4,6),16)/255;return 0.2126*r+0.7152*g+0.0722*b;})();
