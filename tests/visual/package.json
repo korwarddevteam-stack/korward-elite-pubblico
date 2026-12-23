@@ -1585,7 +1585,9 @@
     "titolo-1535": "node titolo-1535.mjs && CPM_ROSSO=1 node titolo-1535.mjs",
     "barra-1538": "node barra-1538.mjs",
     "conferma-1541": "node conferma-1541.mjs",
-    "testa-1540": "node testa-1540.mjs"
+    "testa-1540": "node testa-1540.mjs",
+    "infortunio-1544": "node infortunio-1544.mjs",
+    "piede-1543": "node piede-1543.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
