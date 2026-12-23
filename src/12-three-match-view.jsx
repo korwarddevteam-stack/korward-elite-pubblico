@@ -7882,7 +7882,7 @@ function ThreeMatchView(props){
                        la z segue solo il verso del tiro (il difetto che il giro 367 aveva chiuso resta chiuso). */
                     const _d65=Math.max(ballArcDur||0.5,0.25),_sx65=hero?hero.position.x:ballArcTgtX-18,_sz65=hero?hero.position.z:ballArcTgtZ*0.5;
                     let _vx65=(ballArcTgtX-_sx65)/_d65,_vz65=(ballArcTgtZ-_sz65)/_d65;const _sp65=Math.hypot(_vx65,_vz65);if(_sp65>34){_vx65*=34/_sp65;_vz65*=34/_sp65;}
-                    hlPostVX=Math.max(_alto65?10:5,_vx65*0.6);hlPostVZ=_vz65*0.6;hlPostVY=_alto65?4.5:ball.position.y>0.6?-1.5:0;sr.current._z367=null;sr.current._w1165={k:P.hlSitKey,rimb:0,alto:_alto65?1:0,x0:+ball.position.x.toFixed(2),z0:+ball.position.z.toFixed(2)};
+                    hlPostVX=Math.max(_alto65?10:5,_vx65*0.6);hlPostVZ=_vz65*0.6;hlPostVY=_alto65?4.5:ball.position.y>0.6?-1.5:0;sr.current._z367=null;sr.current._w1165={k:P.hlSitKey,rimb:0,alto:_alto65?1:0,x0:+ball.position.x.toFixed(2),z0:+ball.position.z.toFixed(2),zT:(!_alto65&&ball.position.x<GOAL_LINE_X-0.5&&!(typeof window!=='undefined'&&window.__CPM_NO_G1442))?ballArcTgtZ:null};/* [giro 1442] arco chiuso prima della linea: la z va al punto deciso */
                   }
                   else{hlPostVX=0;hlPostVZ=0;hlPostVY=Math.min(2.2,1.2+(ballArcH||1.5)*0.5);sr.current._z367={k:P.hlSitKey,z:ballArcTgtZ};}
                 }
@@ -8476,6 +8476,15 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            const _w1165=_wide83&&_sf83&&!P.hlDef&&sr.current._w1165&&sr.current._w1165.k===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G1165);
            if(_w1165){/* [giro 1165] il tiro fuori prosegue oltre la linea fino al cartellone di fondo, e non rientra in campo */
              const W=sr.current._w1165;ball.position.x+=hlPostVX*aDt;hlPostVX*=(1-aDt*(ball.position.y>0.35?0.35:1.4));if(!W.alto&&ball.position.x>GOAL_LINE_X)hlPostVZ*=Math.max(0,1-aDt*6);/* oltre la linea il largo non scivola lungo il fondo (tiri-367: tetto 1,2 m) */
+             /* [giro 1442 PO-1669 — rosso __CPM_NO_G1442] LA PUNIZIONE FUORI NON SI ALLARGA DOPO L'ARCO. punizione-746 rosso sul treno grande dal
+                giro 1165: sulla punizione a giro (gi13/78/81, esito «fuori») l'arco si chiude a x 45-46, prima della linea, gia' piegato oltre il
+                bersaglio (z 4,95 contro 4,53), e la corsa del 1165 ci aggiungeva il 60% della velocita' di lato del volo: pallone spinto 0,6-0,94 m
+                oltre il punto deciso e fuori a 1,64 m dal palo (misurato in locale, Chrome 161, 6 tiri su 6; col rosso del 1165 spinta 0,00).
+                Ora, se l'arco si chiude prima della linea, la z scivola in proporzione alla strada fatta verso la linea e ci arriva sul punto deciso
+                al calcio; oltre la linea corre dritto al cartellone (come il 1165, senza deriva di lato). I tiri che arrivano sulla linea (x 48,5) non cambiano. */
+             if(W.zT!=null){const _px=(W.px1442!=null)?W.px1442:W.x0;hlPostVZ=0;
+               if(_px<GOAL_LINE_X){const _dx=GOAL_LINE_X-_px;ball.position.z=(ball.position.x>=GOAL_LINE_X)?W.zT:W.zT+(ball.position.z-W.zT)*Math.max(0,(GOAL_LINE_X-ball.position.x)/_dx);}
+               else ball.position.z=W.zT;W.px1442=ball.position.x;}
              if(W.alto&&ball.position.x>51.8){ball.position.x=51.8;hlPostVX=0;hlPostVZ*=0.5;}/* il tiro alto vola oltre il cartellone e ricade dietro (51,8 = 101,8 logico: il gate tiene il pallone entro 102) */
              if(ball.position.x>49.95&&!(W.alto&&ball.position.y>2.1)&&!(W.alto&&ball.position.x>50.4)){ball.position.x=49.95;hlPostVX=-Math.abs(hlPostVX)*0.3;hlPostVZ*=0.3;W.rimb++;}
              if(ball.position.x>GOAL_LINE_X-0.1&&Math.abs(ball.position.z)<3.95&&Math.abs(W.z0)>=3.9){ball.position.z=(W.z0>=0?1:-1)*3.95;if(hlPostVZ*W.z0<0){hlPostVZ=0;hlPostVX*=0.5;W.rete=1;}}/* chi esce di poco attraversando lo specchio da fuori sbatte sull'esterno della rete, non ci entra */
