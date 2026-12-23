@@ -29221,6 +29221,21 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                conclusione — lo stesso filtrante — dal pallone ormai a 22u dall'eroe; sull'intercetto il pallone tornava indietro. Sul passaggio la
                costruzione si ferma PRIMA dell'ultima giocata dell'eroe: quella e' la conclusione, e parte dai suoi piedi. */
             if(_tlKind==="pass"&&!(typeof window!=='undefined'&&window.__CPM_NO_PASS65)){let _lh65=-1;const _lim65=(_cn>0)?_cn:tlSeg.length;for(let _i=0;_i<_lim65;_i++){const g=tlSeg[_i];if(g&&g.fromId==='HERO'&&g.kind!=='carry'&&g.kind!=='give')_lh65=_i;}if(_lh65>=0&&_lh65<tlBuildN)tlBuildN=_lh65;if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_PASS65={k:P.hlSitKey,n:tlBuildN,lh:_lh65};}
+            /* [giro 1282 PO-1509, segnalazione del thread delle parate su gi52 «Lancio lungo! Il portiere esce»] IL CROSS E' GIA' ARRIVATO.
+               Su una ricezione aerea la consegna d'apertura (7.350/7.383) porta il pallone dal crossatore all'eroe durante l'intro: il cross
+               lo si e' gia' visto. Poi, all'esito, la costruzione del catalogo (HEADER_ATTACK: corsa del crossatore, cross, controllo)
+               riportava il pallone dall'eroe al crossatore e lo crossava una seconda volta. MISURATO con __CPM_WS38_REC su 9 scene di
+               ricezione aerea (gi1, 7, 48, 52, 53, 55, 64, 86, 90): andata di 7,9-32,4 u e ritorno, in tutte. Sotto forzatura (niente intro) il pallone
+               nasce gia' sull'eroe: stesso difetto, stessa regola. Se il pallone e' ancora addosso all'eroe e la costruzione lo porterebbe via, la costruzione non si gioca: l'eroe colpisce
+               il pallone che ha. Rosso __CPM_NO_G1282; testimone __CPM_G1282. */
+            try{const _dv82=P.deliver&&P.deliver.current;
+              if(!P.hlDef&&!P.hlSetPiece&&tlBuildN>0&&hero&&(P.hlBall==='aerial'||(_dv82&&_dv82.kind==='aerial'&&_dv82.key===P.hlSitKey))){
+                const _hx82=hero.position.x+50,_hy82=hero.position.z/0.68+50,_bd82=Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z);
+                let _via82=0;for(let _i=0;_i<tlBuildN&&_i<tlSeg.length;_i++){const g=tlSeg[_i];if(!g)continue;[g.from,g.to].forEach(q=>{if(q)_via82=Math.max(_via82,Math.hypot(q[0]-_hx82,q[1]-_hy82));});}
+                const _no82=(typeof window!=='undefined'&&!!window.__CPM_NO_G1282),_sk82=(_bd82<4&&_via82>4&&_tlKind!=='cross'&&_tlKind!=='pass'&&tlSeg[0]&&tlSeg[0].fromId!=='HERO');/* solo se la costruzione toglie il pallone all'eroe: la corsa in fascia di chi crossa (giro 364) resta */
+                if(_sk82&&!_no82)tlBuildN=0;
+                if(typeof window!=='undefined'){const _w82=(window.__CPM_G1282=window.__CPM_G1282||[]);if(_w82.length<60)_w82.push({k:P.hlSitKey,bd:+_bd82.toFixed(2),via:+_via82.toFixed(1),salta:_sk82?1:0,da:(tlSeg[0]&&tlSeg[0].fromId)||null,tk:_tlKind||null,no:_no82?1:0,pat:(_tlc.meta&&_tlc.meta.pattern)||null});}
+              }}catch(_e82){}
             tlMap=mapCineActors(_tlc);tlOn=tlBuildN>0;tlT=0;
             /* [giro 364 PO-650 «poi interviene magicamente il compagno», rosso __CPM_NO_G364B] CHI ATTACCA IL CROSS E' CHI PUO' ARRIVARCI.
                La mappa degli attori da' MATE1/MATE2 ai due compagni piu' vicini all'EROE: sul cross dalla fascia erano loro a essere
