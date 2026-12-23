@@ -1,0 +1,107 @@
+#!/usr/bin/env node
+/* [giro 1245 · PO-1472, seguito] PROVA DA CANDIDATO ALLA PRODUZIONE (ripetibile, da lanciare a mano su Actions prima del 3 gennaio).
+   Una carriera NUOVA giocata come farebbe un giocatore: prima apertura (home), «Nuova carriera», creazione, provino/offerte, poi
+   N partite VERE di fila (autoplay seedato: tick reali, highlight, scene, fischio finale) e il resto della prima stagione fino al bilancio.
+   Misura dalla prima all'ultima partita: memoria (heap dopo GC), nodi DOM, tele WebGL, attesa fino al campo, durata partita,
+   BLOCCHI (ritardo massimo del ciclo eventi della pagina, misurato DENTRO la pagina), errori di pagina/console.
+   Uso: CPM_GLB=1 CPM_PARTITE=10 CPM_SEED=1 node candidato-1245.mjs     Esce 0 verde, 1 rosso, 2 non giudicato (percorso non completato).
+   Soglie (stampate): heap finale <= CPM_HEAP_MAX (500 MB) e crescita media <= CPM_CRESCITA_MAX (25 MB/partita); blocco <= 8 s;
+   attesa al campo <= 90 s; zero errori di pagina. ⚠️ Sul runner (grafica software) i tempi sono lenti: i numeri servono al confronto fra corse. */
+import fs from 'node:fs';
+import { chromium } from 'playwright';
+import { startServer, installCdnRoutes, sleep } from './lib/harness.mjs';
+
+const N = +(process.env.CPM_PARTITE || 10), SEED = +(process.env.CPM_SEED || 1), GLB = process.env.CPM_GLB === '1';
+const HEAP_MAX = +(process.env.CPM_HEAP_MAX || 500), CRESCITA_MAX = +(process.env.CPM_CRESCITA_MAX || 25);
+const BLOCCO_MAX = 8000, ATTESA_MAX = 90000;
+const srv = await startServer(); const port = srv.address().port;
+const opts = { headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--ignore-gpu-blocklist', '--no-sandbox', '--enable-precise-memory-info'] };
+if (process.env.CPM_CHROME) opts.executablePath = process.env.CPM_CHROME;
+const browser = await chromium.launch(opts);
+const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }); await installCdnRoutes(ctx);
+const page = await ctx.newPage(); const errori = []; const prob = []; const righe = [];
+page.on('pageerror', e => { errori.push('pageerror: ' + String(e.message).slice(0, 200)); console.log('PAGEERROR', String(e.message).slice(0, 200)); });
+page.on('console', m => { if (m.type() === 'error') { const t = m.text().slice(0, 200); if (!/BABEL|in-browser Babel|Failed to load resource/.test(t)) { errori.push('console: ' + t); console.log('CONSOLE-ERROR', t); } } });
+await page.addInitScript(([glb]) => { window.__CPM_GLB = !!glb;
+  window.__MAXGAP = 0; let u = performance.now(); setInterval(() => { const n = performance.now(); const g = n - u - 250; if (g > window.__MAXGAP) window.__MAXGAP = g; u = n; }, 250); }, [GLB]);
+const log = (...a) => console.log(...a);
+const cdp = await ctx.newCDPSession(page);
+const mis = async () => { try { await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage'); } catch (e) {}
+  return page.evaluate(() => ({ heap: Math.round(performance.memory.usedJSHeapSize / 1e6), dom: document.getElementsByTagName('*').length, tele: document.getElementsByTagName('canvas').length, gap: Math.round(window.__MAXGAP) })).catch(() => null); };
+const testo = () => page.evaluate(() => document.body.innerText).catch(() => '');
+const t00 = Date.now();
+
+/* ── 1. prima apertura ── */
+await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
+await page.waitForFunction(() => document.getElementById('root')?.children.length > 0, null, { timeout: 120000 });
+const tHome = Date.now() - t00; await sleep(1500);
+const m0 = await mis(); log('RIS apertura: home in', tHome, 'ms ·', JSON.stringify(m0));
+if (!/Nuova carriera/i.test(await testo())) prob.push('la home non mostra «Nuova carriera»');
+
+/* ── 2. creazione guidata: si clicca come un giocatore, si registra ogni schermata ── */
+const prioritari = /^(Nuova carriera|Inizia|Crea|Conferma|Avanti|Continua|Prosegui|Accetta|Firma|Entra|Vai|Gioca|Ho capito|OK)/i;
+let dentro = false;
+for (let i = 0; i < 80 && !dentro; i++) {
+  dentro = await page.evaluate(() => !!window.__CPM_CAREER).catch(() => false); if (dentro) break;
+  const r = await page.evaluate((src) => { const re = new RegExp(src, 'i');
+    for (const inp of document.querySelectorAll('input[type=text],input:not([type])')) { if (inp.offsetParent !== null && !inp.value) { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(inp, 'Prova Candidato'); inp.dispatchEvent(new Event('input', { bubbles: true })); } }
+    const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null && !b.disabled);
+    const x = bs.find(b => re.test((b.textContent || '').trim())) || bs.find(b => !/Indietro|Annulla|Esci|Impostazioni|Elimina|Cancella|Importa|Esporta/i.test(b.textContent || ''));
+    if (!x) return { esito: 'nessun-tasto', t: document.body.innerText.slice(0, 160) }; const lab = (x.textContent || '').trim().slice(0, 40); x.click(); return { esito: 'click', lab }; }, prioritari.source).catch(e => ({ esito: 'errore ' + e.message }));
+  if (i < 12 || r.esito !== 'click') log('PASSO', i, JSON.stringify(r)); await sleep(1100);
+}
+if (!dentro) { log('NON GIUDICATO: la creazione guidata non porta alla carriera. Ultima schermata:\n' + (await testo()).slice(0, 400)); process.exit(2); }
+log('RIS in carriera dopo', Math.round((Date.now() - t00) / 1000), 's');
+const C = (f, ...a) => page.evaluate(([f, a]) => { try { return window.__CPM_CAREER[f](...a); } catch (e) { return 'error:' + e.message; } }, [f, a]).catch(e => 'error:' + e.message);
+const snap = () => page.evaluate(() => { try { return window.__CPM_CAREER.snapshot(); } catch (e) { return null; } }).catch(() => null);
+
+/* ── 3. N partite vere di fila ── */
+const base = await mis(); righe.push({ n: 0, ...base, attesa: 0, durata: 0 }); log('RIS base in carriera', JSON.stringify(base));
+async function partita(n) {
+  const t0 = Date.now(); let avviata = false;
+  for (let k = 0; k < 60 && !avviata; k++) {
+    const md = await C('thisWeekMd');
+    if (md && typeof md === 'object') { await C('chiudi163'); await C('dismiss'); await C('playMatch'); await sleep(2000);
+      avviata = await page.waitForFunction(() => window.__CPM_PHASE && ['matchday', 'formations', 'walkout', 'playing'].includes(window.__CPM_PHASE()), null, { timeout: 20000 }).then(() => true).catch(() => false); if (avviata) break; }
+    await C('step'); await C('dismiss'); await sleep(150);
+  }
+  if (!avviata) return null;
+  await page.evaluate(sd => typeof window.__CPM_AUTOPLAY === 'function' && window.__CPM_AUTOPLAY(true, { seed: sd, policy: 'seeded', tickMs: 300 }), SEED * 100 + n);
+  const tp = Date.now(); await page.waitForFunction(() => window.__CPM_PHASE && ['playing', 'hl_intro'].includes(window.__CPM_PHASE()), null, { timeout: 240000 }).catch(() => {});
+  const attesa = Date.now() - t0;
+  let fine = false; for (let w = 0; w < 700 && !fine; w++) { const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (ph === 'ended' || ph === 'ceremony' || ph === null) fine = true; else await sleep(1000); }
+  const durata = Date.now() - tp;
+  await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(false)).catch(() => {}); await sleep(1500);
+  for (let k = 0; k < 12; k++) { await C('chiudi163'); await C('dismiss'); await sleep(500); const ph = await page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null).catch(() => null); if (!ph) break; }
+  return { attesa, durata, fine };
+}
+let giocate = 0;
+for (let n = 1; n <= N; n++) {
+  const r = await partita(n); if (!r) { prob.push(`partita ${n}: non avviabile`); break; }
+  const m = await mis(); righe.push({ n, ...m, attesa: r.attesa, durata: r.durata }); giocate++;
+  log(`RIS partita ${n}: attesa ${Math.round(r.attesa / 1000)}s · durata ${Math.round(r.durata / 1000)}s · fine ${r.fine} · ${JSON.stringify(m)}`);
+  if (!r.fine) prob.push(`partita ${n}: non e' arrivata al fischio finale`);
+  if (r.attesa > ATTESA_MAX) prob.push(`partita ${n}: ${Math.round(r.attesa / 1000)} s per arrivare al campo (> ${ATTESA_MAX / 1000})`);
+  const dead = await page.evaluate(() => 1).catch(() => 0); if (!dead) { prob.push('la pagina non risponde dopo la partita ' + n); break; }
+}
+
+/* ── 4. il resto della stagione fino al bilancio ── */
+let finestagione = false; let sch = null;
+for (let i = 0; i < 400 && !finestagione; i++) { const r = await C('step'); await C('dismiss'); sch = await C('screen'); if (sch === 'seasonAwards') { await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /bilancio|Continua|Avanti/i.test(x.textContent || '')); b && b.click(); }); await sleep(800); sch = await C('screen'); }
+  if (sch === 'seasonEnd') finestagione = true; if (typeof r === 'string' && r.startsWith('error:')) { prob.push('step: ' + r); break; } }
+const mf = await mis(); const pf = await snap();
+log('RIS fine stagione:', finestagione ? 'bilancio raggiunto' : 'NON raggiunto (' + sch + ')', JSON.stringify(mf), pf ? `partite ${pf.totalMatches} gol ${pf.totalGoals} voto-forma ${pf.form}` : '');
+if (!finestagione) prob.push('la stagione non arriva al bilancio');
+const tx = await testo(); if (/undefined|\bNaN\b|\[object Object\]|Infinity/.test(tx)) prob.push('testo rotto in pagina: ' + (tx.match(/undefined|\bNaN\b|\[object Object\]|Infinity/) || [''])[0]);
+
+/* ── verdetto ── */
+const fin = righe[righe.length - 1]; const gap = Math.max(...righe.map(r => r.gap || 0), mf ? mf.gap : 0);
+if (fin && fin.heap > HEAP_MAX) prob.push(`heap finale ${fin.heap} MB > ${HEAP_MAX}`);
+if (giocate >= 3) { const cr = (fin.heap - righe[1].heap) / Math.max(1, giocate - 1); log('RIS crescita media heap dalla 1ª partita:', cr.toFixed(1), 'MB/partita'); if (cr > CRESCITA_MAX) prob.push(`crescita heap ${cr.toFixed(1)} MB/partita > ${CRESCITA_MAX}`); }
+if (gap > BLOCCO_MAX) prob.push(`blocco della pagina di ${Math.round(gap)} ms (> ${BLOCCO_MAX})`);
+errori.forEach(e => prob.push(e));
+log('TABELLA n | heap MB | dom | tele | attesa s | durata s | blocco max ms'); righe.forEach(r => log(`${r.n} | ${r.heap} | ${r.dom} | ${r.tele} | ${Math.round(r.attesa / 1000)} | ${Math.round(r.durata / 1000)} | ${r.gap}`));
+log('MAX-BLOCCO-MS', Math.round(gap), 'PARTITE-GIOCATE', giocate, 'GLB', GLB);
+if (process.env.CPM_OUT) fs.writeFileSync(process.env.CPM_OUT, JSON.stringify({ righe, prob, giocate, gap, glb: GLB, tHome }, null, 1));
+prob.forEach(p => log('PROBLEMA', p)); log(prob.length ? `ROSSO: ${prob.length} problemi` : 'VERDE');
+await browser.close(); srv.close(); process.exit(prob.length ? 1 : 0);
