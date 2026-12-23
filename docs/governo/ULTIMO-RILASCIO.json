@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.625",
-  "precedente": "7.999.624",
-  "quando": "2026-12-23T00:13:57Z",
+  "versione": "7.999.626",
+  "precedente": "7.999.625",
+  "quando": "2026-12-23T00:16:24Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "trenino del giro sul ramo",
-  "nota": "eventi della settimana coerenti coi fatti (giro 1395)",
+  "nota": "revoca giro 1394 (procuratore per ruolo)",
   "data": "2026-12-21T12:10:00Z"
 }
