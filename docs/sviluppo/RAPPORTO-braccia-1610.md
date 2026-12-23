@@ -1,4 +1,4 @@
-# Braccia nelle altre scene 3D (giri 1610-1612 · PO-1837/1838/1839)
+# Braccia nelle altre scene 3D (giri 1610-1615 · PO-1837/1842)
 
 Richiesta di Antonio, 23/12: «mi raccomando alle scene 3D, al movimento del braccio e relativa posizione umana, in molte scene sembrano controrcersi».
 Scene: ritiro, autografi, parata, festa, spogliatoio (la premiazione e la partita sono di altri thread).
@@ -22,7 +22,28 @@ Strumento: `tests/visual/braccia-passi-1610.mjs`, stesse righe di `braccia-cens-
 - Misura (ritiro, file trattenuti 2,5 s): 22 fotogrammi, fino a 3 visi insieme → 0. Rosso `__CPM_NO_G1612`.
 - Foto: `volto-1612-prima-dopo-412.jpg`.
 
-## Controlli
+## 1613 · Autografi: mani sulla faccia e sciarpe come tavole (src/12 `_mani1613`, src/16 `_sciarpa1613`)
+- Sciarpa: due assi rigide agganciate con gli assi dell'osso del collo, di traverso davanti ai volti (156 letture storte su 156 → 0). Ora e' una
+  striscia a bande coi colori del club, sulle quote misurate del petto, che segue il busto.
+- Applauso: due clip battono le mani davanti alla bocca. `_spalle146` ha un terzo argomento facoltativo che abbassa le due mani davanti al petto
+  quando sono vicine; lo usano solo gli autografi (partita e altre scene identiche). Letture con le mani sulla faccia 209 → 47 (resta la clip che alza la mano).
+- Guardiano `autografi-1613`, rosso `__CPM_NO_G1613`. Foto: `autografi-1613-prima-dopo-412.jpg`.
+- Verdi: autografi-1613, autografi-1023, autografi-1184, spalle-146, mappa-unica, check-src.
+
+## 1614 · Parata: il braccio che scattava (src/12 `_spalle146`)
+- Causa: la spalla alta scende sotto il tetto solo se la mano della clip resta a portata. Con la mano sotto la spalla e il braccio quasi disteso la
+  risposta passava da zero a tutto in un fotogramma: gomito 10 → 63 → 10 gradi, omero 27 gradi.
+- Ora scende sempre, e a braccio quasi disteso la mano scende con lei. Colpi in 9 s: 5 → 0. Toglie da sola anche quasi tutti i gomiti storti del 1610.
+- Vale per ogni corpo che passa da `_spalle146`, anche in partita. Guardiano `spalla-1614`, rosso `__CPM_NO_G1614`.
+
+## 1615 · Parata: maglie del colore del club (src/16 `_maglia1615`)
+- Il colore passava due volte in lineare e la curva dei toni schiacciava i colori scuri: il granata #8a1c2b si vedeva #5f312c, marrone.
+- La curva si inverte e il riflesso frontale sul cotone e' ridotto: granata #92252c, blu #1d4ed8 → #2d56cb, rosso acceso come prima (pullman-204 verde).
+- Guardiano `maglia-1615`, rosso `__CPM_NO_G1615`. Foto: `maglia-1615-prima-dopo-412.jpg`.
+- Verdi per 1614-1615: spalla-1614, maglia-1615, pullman-204 (M), braccia-1610 (rosso A ora con entrambi gli interruttori), autografi-1613, spalle-146,
+  mappa-unica. Non finito qui per il tempo: braccia-1580 (tre partite).
+
+## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
 passi-1029: bracci verdi buoni (1,9%), i bracci rossi non cadono abbastanza sul banco; gia' segnalato debole sulla base prima di questi giri.

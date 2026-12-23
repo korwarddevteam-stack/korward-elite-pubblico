@@ -1432,7 +1432,16 @@ function _polo1610(W,U,a1,b1){const T=THREE,X=_w1610||(_w1610={h:new T.Vector3()
   _qW908(U,X.q);X.h.set(0,0,-1).applyQuaternion(X.q);const l=W.nr.length();if(l>1e-9)W.nr.multiplyScalar(1/l);else W.nr.copy(X.h);
   const k=S(pg,25,40),w=S(pg,8,25)*(k+(1-k)*S(W.nr.dot(X.h),-0.2,0.5));if(w>=1)return true;
   W.nr.multiplyScalar(w).addScaledVector(X.h,1-w);W.pp.crossVectors(W.D,W.nr);if(W.pp.lengthSq()<1e-10)return false;W.pp.normalize();return true;}
-function _spalle146(B,F){if(typeof window!=='undefined'&&window.__CPM_NO_G146)return false;const FS=F||_SPALLE146;if(typeof window!=='undefined'&&window.__CPM_NO_G146B)return _spalle146a(B);
+/* [giro 1613 · PO-1840] L'APPLAUSO DAVANTI AL PETTO. Le clip di applauso battono le mani all'altezza della bocca: quando le due mani sono vicine
+   e stanno sopra il petto, il bersaglio dell'IK (le mani della clip) scende davanti al petto; una mano alzata da sola (distanza oltre 1,7
+   larghezze di spalle) resta dov'e'. Solo se la scena lo chiede (terzo argomento di _spalle146). Le mani seguono per sette decimi la rotazione dell'avambraccio. */
+function _mani1613(W,UL,UR,peso){UL.getWorldPosition(W.a);UR.getWorldPosition(W.b);const sw=W.a.distanceTo(W.b);if(!(sw>1e-4))return false;const dm=W.h0.l.distanceTo(W.h0.r)/sw,k=Math.max(0,Math.min(1,(1.7-dm)/0.8)),w=peso*k*k*(3-2*k);if(!(w>0))return false;
+  const q=((W.h0.l.y+W.h0.r.y)-(W.a.y+W.b.y))/2/sw,giu=Math.min(0,-0.42-q)*w*sw;if(!(giu<-1e-4))return false;W.h0.l.y+=giu;W.h0.r.y+=giu;return true;}
+/* [giro 1614 · PO-1841] LA SPALLA NON SCATTA. La spalla alta scende sotto il tetto solo se la mano della clip resta a portata: con la mano sotto la
+   spalla e il braccio quasi disteso la risposta passava da zero a tutto in un fotogramma (parata: gomito 10 -> 63 -> 10 gradi, omero 27 gradi).
+   Rosso window.__CPM_NO_G1614. */
+function _g1614(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1614);}
+function _spalle146(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_G146)return false;const FS=F||_SPALLE146;if(typeof window!=='undefined'&&window.__CPM_NO_G146B)return _spalle146a(B);
   let _fin=null,_gel=null;try{if(!B||typeof THREE==='undefined')return false;
   const CL=B.clavicle_l,CR=B.clavicle_r,UL=B.upperarm_l,UR=B.upperarm_r,TL=B.thigh_l,TR=B.thigh_r,NK=B.neck_01;if(!CL||!CR||!UL||!UR||!TL||!TR||!TL.parent||!NK)return false;
   const LA={l:B.lowerarm_l,r:B.lowerarm_r},HA={l:B.hand_l,r:B.hand_r};
@@ -1448,6 +1457,7 @@ function _spalle146(B,F){if(typeof window!=='undefined'&&window.__CPM_NO_G146)re
   TL.getWorldPosition(W.a);TR.getWorldPosition(W.b);const Aj=W.a.distanceTo(W.b);if(!(Aj>1e-4))return false;
   W.m.subVectors(W.a,W.b).normalize();W.y.set(0,1,0).addScaledVector(W.m,-W.m.y).normalize();NK.getWorldPosition(W.n);
   for(const k of ['l','r']){if(HA[k]){HA[k].getWorldPosition(W.h0[k]);_qW908(HA[k],W.hq[k]);}}/* le mani come le ha messe la clip */
+  let forza1613=false;if(petto&&HA.l&&HA.r)forza1613=_mani1613(W,UL,UR,petto);
   const tetto=_SPALLE146B.tetto*Aj;let mosso=false;const R={l:0,r:0};
   for(const [U,k] of [[UL,'l'],[UR,'r']]){const F=LA[k],Hd=HA[k];if(!F||!Hd)continue;U.getWorldPosition(W.s);F.getWorldPosition(W.el);Hd.getWorldPosition(W.hn);R[k]=(W.el.distanceTo(W.s)+W.hn.distanceTo(W.el))*0.995;}/* portata del braccio */
   /* (1)+(2) la testa dell'omero: di lato fino alla fascia, sotto il tetto di quota; avanti/indietro intatto */
@@ -1460,7 +1470,9 @@ function _spalle146(B,F){if(typeof window!=='undefined'&&window.__CPM_NO_G146)re
       const pv=W.t.subVectors(W.P,W.n).dot(W.y);let dv=Math.min(0,tetto-pv);
       /* la spalla scende verso il tetto solo finche' la mano della clip resta a portata (braccia alzate: trofeo) */
       if(dv<0&&R[k0]>0&&!(typeof window!=='undefined'&&window.__CPM_PROVA146B_NOREACH)){W.t.copy(W.h0[k0]).sub(W.P).addScaledVector(W.m,-sg*dS/2);const wy=W.t.dot(W.y),ww=W.t.lengthSq(),R2=R[k0]*R[k0];
-        if(ww>R2)dv=0;else dv=Math.max(dv,Math.min(0,wy-Math.sqrt(Math.max(0,wy*wy-ww+R2))));}
+        if(wy<0&&_g1614()){/* mano sotto la spalla: la spalla scende sempre, e se il braccio e' quasi disteso la mano scende con lei (niente salto fra «non scende» e «scende e piega il gomito») */
+          dv=Math.max(dv,wy-Math.sqrt(Math.max(0,wy*wy-ww+R2)));const g=Math.max(0,Math.min(1,(R2-ww)/(0.1*R2)));W.h0[k0].addScaledVector(W.y,dv*(1-g*g*(3-2*g)));}
+        else if(ww>R2)dv=0;else dv=Math.max(dv,Math.min(0,wy-Math.sqrt(Math.max(0,wy*wy-ww+R2))));}
       W.e.copy(W.d).addScaledVector(W.m,sg*dS/2).addScaledVector(W.y,dv);
       let Le=W.e.length();if(Le<1e-5)continue;const k=Math.max(_SPALLE146B.lmin,Math.min(_SPALLE146B.lmax,Le/L));
       W.q.setFromUnitVectors(W.d.normalize(),W.e.normalize());
@@ -1470,9 +1482,9 @@ function _spalle146(B,F){if(typeof window!=='undefined'&&window.__CPM_NO_G146)re
       _qW908(C,W.cw);U.quaternion.copy(W.cw.invert().multiply(W.uw));_umw1334(U);mosso=true;}
   }
   /* (3) le mani restano dove le ha messe la clip: IK a due ossa nel piano del gomito della clip */
-  if(mosso)for(const [U,k] of [[UL,'l'],[UR,'r']]){const F=LA[k],Hd=HA[k];if(!F||!Hd||!F.parent||!Hd.parent)continue;
+  if(mosso||forza1613)for(const [U,k] of [[UL,'l'],[UR,'r']]){const F=LA[k],Hd=HA[k];if(!F||!Hd||!F.parent||!Hd.parent)continue;
     U.getWorldPosition(W.s);F.getWorldPosition(W.el);Hd.getWorldPosition(W.hn);
-    const a1=W.el.distanceTo(W.s),b1=W.hn.distanceTo(W.el);if(a1<1e-5||b1<1e-5)continue;
+    const a1=W.el.distanceTo(W.s),b1=W.hn.distanceTo(W.el);if(a1<1e-5||b1<1e-5)continue;if(forza1613)(W.av0||(W.av0=new T.Vector3())).subVectors(W.hn,W.el).normalize();
     W.D.subVectors(W.h0[k],W.s);let dl=W.D.length();if(dl<1e-5)continue;W.D.multiplyScalar(1/dl);dl=Math.max(Math.abs(a1-b1)+1e-4,Math.min(a1+b1-1e-4,dl));
     W.nr.crossVectors(W.e2.subVectors(W.el,W.s),W.t.subVectors(W.hn,W.s));if(W.nr.lengthSq()<1e-10){W.nr.crossVectors(W.D,W.m);if(W.nr.lengthSq()<1e-10)W.nr.crossVectors(W.D,W.y);}
     W.pp.crossVectors(W.nr,W.D);if(W.pp.lengthSq()<1e-12&&!_g1610())continue;W.pp.normalize();if(W.pp.dot(W.e2)<0)W.pp.negate();
@@ -1483,6 +1495,7 @@ function _spalle146(B,F){if(typeof window!=='undefined'&&window.__CPM_NO_G146)re
     U.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.uw));_umw1334(U);
     F.getWorldPosition(W.el);Hd.getWorldPosition(W.hn);W.e2.subVectors(W.hn,W.el);W.t.copy(W.s).addScaledVector(W.D,dl).sub(W.el);
     if(W.e2.lengthSq()>1e-10&&W.t.lengthSq()>1e-10){W.q.setFromUnitVectors(W.e2.normalize(),W.t.normalize());_qW908(F,W.lw);_qW908(F.parent,W.pw);F.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));_umw1334(F);}
+    if(forza1613){F.getWorldPosition(W.el);Hd.getWorldPosition(W.hn);W.q.setFromUnitVectors(W.av0,W.hn.sub(W.el).normalize());W.lw.identity().slerp(W.q,0.7);W.hq[k].premultiply(W.lw);}/* [giro 1613] la mano accompagna l'avambraccio che scende: il polso non si spezza */
     _qW908(Hd.parent,W.pw);Hd.quaternion.copy(W.pw.invert().multiply(W.hq[k]));_umw1334(Hd);}
   for(const U of [UL,UR]){const u=U.userData;if(u.f146b)u.p23o.copy(U.position);else u.p146bo.copy(U.position);}/* l'uscita la registra chi ha preso l'ingresso */
   for(const b of tutte){const u=b.userData;if(!u.q146bo)u.q146bo=new T.Quaternion();u.q146bo.copy(b.quaternion);}
