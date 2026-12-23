@@ -24,7 +24,7 @@ const FORZA = process.env.CPM_VERE !== '1', GIS = (process.env.CPM_GI || '2,5,6,
 /* [rossi del treno 23/12, corsa 51283292527] il braccio rosso (120 ms di parete) aspetta poco e quindi registra pochi scatti dopo attesa: sul
    runner 3 in 19 scene, sotto il minimo di 4, e il braccio usciva «cieco» (2) con 3 SCOPERTI su 3. Il rosso continua oltre le 22 scene finche'
    non ha i suoi CPM_MIN scatti giudicati (al piu' il doppio delle scene, tetto di parete +60%); verde, soglie e minimo invariati. */
-const piuRosso = () => NO && righe.length < MIN && scene < 2 * TARGET && Date.now() - t0 < BUDGET * 1.6;
+const piuRosso = () => NO && righe.length < MIN && !righe.some(r => !(r.op != null && r.op >= 0.9)) && scene < 2 * TARGET && Date.now() - t0 < BUDGET * 1.6;
 if (FORZA) for (let n = 0; (scene < TARGET && Date.now() - t0 < BUDGET) || piuRosso(); n++) {
   const gi = GIS[n % GIS.length], es = ESITI[Math.floor(n / GIS.length) % ESITI.length];
   await page.evaluate(e => { window.__CPM_FORCE_OUTCOME = e; }, es).catch(() => {});
@@ -61,4 +61,7 @@ let scop = 0;
 for (const r of righe) { const v = r.op != null && r.op >= 0.9; if (!v) scop++; console.log(`  ${r.gi != null ? 'gi' + r.gi : 'p' + r.p} sk ${r.k} · ${r.ph} · ${r.src} · salto ${String(r.d).padStart(5)} u · nero ${r.op} · animazione ${r.ag}/${r.dur} ms · attesa ${r.att} ms · richieste ${r.r + 1}${r.forz ? ' FORZATO' : ''} · fotogramma ${r.fd} ms · ${v ? 'coperto' : 'SCOPERTO'}`); }
 console.log(`\nscatti dopo attesa ${righe.length} · SCOPERTI ${scop} · scene ${scene} · partite ${partita}${NO ? ' · BRACCIO ROSSO (120 ms di parete)' : ''} · errori ${errs.length}${errs.length ? ' · ' + errs.slice(0, 3).join(' | ') : ''}`);
 if (process.env.CPM_JSON) fs.writeFileSync(process.env.CPM_JSON, JSON.stringify(righe));
-process.exit(righe.length < MIN ? 2 : (scop ? 1 : 0));
+/* [rossi del treno 23/12, corsa 51297044317] uno SCOPERTO e' il difetto visto, quanti che siano gli scatti giudicati: il rosso del runner
+   ne ha avuti 2 su 3 in 28 scene e usciva «cieco» (2) perche' il minimo si guardava prima. Il minimo resta per dire «cieco» solo quando
+   nessuno scatto e' scoperto (verde con pochi campioni). */
+process.exit(scop ? 1 : (righe.length < MIN ? 2 : 0));

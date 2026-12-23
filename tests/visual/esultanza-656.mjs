@@ -10,6 +10,10 @@
    ROSSO __CPM_NO_G656 (dissolvenza e lato in 3D spenti = giro 651): cade se il picco d'uscita supera 110 gradi al secondo su almeno un'esultanza.
    Misurato (giro 656): verde picco 1,1-3,5 gradi a fotogramma (22-70 gradi/s), coperto 0-8%; rosso picco 5-28 gradi a fotogramma (100-550
    gradi/s), coperto 1-27%.
+   [rossi del treno 23/12, giro 1503] Sul runner di GitHub (fotogrammi lenti) un compagno che correva ad abbracciare l'eroe gli passava davanti:
+   verde coperto 6-7% dei fotogrammi, quota media 0,028-0,033 (oltre 0,03). Riprodotto qui con CPM_CPU_LENTO=8: run_to_crowd coperto 16,5-17,4%,
+   quota 0,089-0,091; con la scelta del lato che guarda dove arriva chi corre 0-4,6%, quota 0-0,009. Prova del rosso a mano:
+   CPM_CPU_LENTO=8 CPM_BRACCI=verde CPM_PICKS=run_to_crowd CPM_NO15=1 node esultanza-656.mjs  (deve uscire rosso: interruttore __CPM_NO_G1503).
    «Non giudicato» = rosso. Braccio e motivo stampati per ultimi.
    Uso: node esultanza-656.mjs · CPM_BRACCI=verde|rosso · CPM_FOTO=1 (fotogrammi attorno alla fine in out/foto-656/) */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
@@ -33,7 +37,7 @@ async function braccio(rosso) {
 async function braccio1(rosso, solo) {
   const CASI1 = [solo];
   const page = await b.newPage({ viewport: { width: 412, height: 600 } }); await installCdnRoutes(page);
-  await page.addInitScript(([r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'day'; window.__CPM_G637W = {}; window.__CPM_G651W = {}; window.__CPM_G656W = {}; if (r) { window.__CPM_NO_G656 = 1; window.__CPM_NO_G2112A = 1; } }, [rosso]);/* [hl-credibili 21/12] il rosso e' il giro 651 intero: anche l'abbraccio di prima (col coro stretto attorno all'eroe la camera non frusta piu' all'uscita neanche senza dissolvenza: misurato picco 19-33 gradi/s) */
+  await page.addInitScript(([r, n15]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'day'; window.__CPM_G637W = {}; window.__CPM_G651W = {}; window.__CPM_G656W = {}; if (r) { window.__CPM_NO_G656 = 1; window.__CPM_NO_G2112A = 1; } if (n15) window.__CPM_NO_G1503 = 1; }, [rosso, !!process.env.CPM_NO15]);/* [hl-credibili 21/12] il rosso e' il giro 651 intero: anche l'abbraccio di prima (col coro stretto attorno all'eroe la camera non frusta piu' all'uscita neanche senza dissolvenza: misurato picco 19-33 gradi/s) */
   const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 140)));
   await openMatch(page, port, { name: rosso ? 'Esulta656r' : 'Esulta656' }); await sleep(1400);
   await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 60000 }).catch(() => {});
@@ -60,6 +64,7 @@ async function braccio1(rosso, solo) {
         const ang = Math.acos(Math.min(1, a[7] * c[7] + a[8] * c[8] + a[9] * c[9])) * 180 / Math.PI / dt; if (ang > picco) picco = ang; }
       const j = F.findIndex((x, i) => i > iE && x[3] === 0); wFine = j > 0 ? +(F[j][0] - F[iE][0]).toFixed(2) : null; }
     const C = F.filter(x => x[1]), tc0 = C.length ? C[0][0] : 0, C2 = C.filter(x => x[0] - tc0 > 1.2);
+    if (process.env.CPM_DUMP656) { try { fs.appendFileSync(process.env.CPM_DUMP656, JSON.stringify({ rosso, pick, C: C.filter(x => x[0] - tc0 > 1.0).map(x => [x[0] - tc0, x[3], x[13], x[14], x[15], x[4], x[5], x[6]]) }) + "\n"); } catch (e) {} }
     const e = W.e, h2 = e ? e.h.slice(Math.floor(e.h.length / 2)) : [];
     const r = { pick, fine: W.fine, coro: !!(W.c && W.c.coro), n: F.length, nOk, picco: picco == null ? null : +picco.toFixed(1), nW, wFine,
       cop: C2.length ? +(C2.filter(x => x[13] > 0).length / C2.length).toFixed(3) : null, copMed: C2.length ? +(C2.reduce((s, x) => s + Math.max(0, x[13]), 0) / C2.length).toFixed(3) : null, nC2: C2.length,
