@@ -33,3 +33,10 @@ Righe MAPPA `src/14-` e file.
 ## Altri controlli
 Verdi: gol-347, catene-possesso (node), replay, career-critical, save-compat, test:logic, mappa-unica.
 Non girati: validate-situations, partita-vera, e gli altri guardiani della riga src/14 (li gira il treno).
+
+## Aggiunta (dopo il giro 1337): Avanza settimana nel gioco, CPU x4
+Salvataggio S.12 sett. 38 → 39, una partita simulata, pagina nuova per ogni corsa (sonda «Avanza settimana» con le attese lunghe):
+- verde: partita simulata 446 · 390 · 522 ms (settimana occupata 571 · 492 · 1017 ms);
+- rosso `__CPM_NO_G1336`: 478 · 796 ms (settimana occupata 565 · 921 ms).
+Nel gioco la partita simulata costa ~20-35 % in meno; la settimana intera ne risente meno (resto del lavoro di settimana).
+Il recupero all'apertura (7 partite in un compito) era stato misurato una volta sola: 3,0 → 2,9 s, dentro il rumore.
