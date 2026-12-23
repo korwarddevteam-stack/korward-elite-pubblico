@@ -46,7 +46,7 @@ const MAPPA = [/* [giro 308 PO-527] MAPPA UNICA: una riga per gruppo di file (le
    commenti conservati sulla prima voce). Chi aggiunge un guardiano lo mette nella riga che esiste gia': npm run mappa-unica lo controlla. */
   /* [giro 955 PO-731, decisione PO: opzione A] assets/ ha 4 righe, una per famiglia (prima: 0 righe, ogni ritocco a un modello = TRENO COMPLETO).
      corpi · clip · teste/ritratti · audio. Dentro ci sono anche guardiani che prima non giravano in nessun treno. */
-  [/^assets\/(footballer|korward-regular|cgtrader-|hyper-casual|actor-|hair-colors\/)/, ['via-ch38-171', 'licenze-184', 'peso-403', 'avvio-233', 'guanti-201', 'mister-77', 'panchina-glb', 'kit-3d-uv', 'sw-cache-120', 'misura-233']],
+  [/^assets\/(footballer|korward-regular|cgtrader-|hyper-casual|actor-|hair-colors\/|bimbo-renderhub\/)/, ['via-ch38-171', 'licenze-184', 'peso-403', 'avvio-233', 'guanti-201', 'mister-77', 'panchina-glb', 'kit-3d-uv', 'sw-cache-120', 'misura-233']],
   [/^assets\/(anim-|korward-regular-anims\/|mixamo\/)/, ['clip-180', 'via-ch38-171', 'ingresso-277', 'simula-215', 'avviso3d-209', 'sw-cache-120']],
   [/^assets\/(teste470\/|portraits\/|aspetto\/|avatar-|hero-highlight)/, ['teste-470', 'teste-488', 'teste-496', 'teste-502', 'teste-597', 'teste-624', 'visi-491', 'visi-493', 'volti-507', 'basetta-620', 'pizzetto-667', 'senza-scipy-776', 'ritratto-171-72', 'presentazione-225', 'store-236', 'misura-412', 'misura-433', 'misura-414', 'sw-cache-120']],
   [/^assets\/(audio\/|dicebear)/, ['audio-149', 'audio-161', 'audio-161b', 'audio-172', 'brusio-238', 'musica-316', 'musica-menu-429', 'sw-cache-120']],
