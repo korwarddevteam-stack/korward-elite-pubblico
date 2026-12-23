@@ -148,6 +148,7 @@
     "postura-1334": "node postura-1334.mjs && ! CPM_ROSSO1334=1 node postura-1334.mjs",
     "recupero-1335": "node recupero-1335.mjs && ! CPM_ROSSO1335=1 node recupero-1335.mjs",
     "motore-1336": "node motore-1336.mjs && ! CPM_ROSSO1336=1 node motore-1336.mjs",
+    "difesa-1337": "node difesa-1337.mjs && ! CPM_ROSSO1337=1 node difesa-1337.mjs",
     "fluidita-1331": "node fluidita-1331.mjs && CPM_ROSSO1331=1 node fluidita-1331.mjs",
     "avvio-1237": "node avvio-1237.mjs",
     "tocco-720": "node tocco-720.mjs",

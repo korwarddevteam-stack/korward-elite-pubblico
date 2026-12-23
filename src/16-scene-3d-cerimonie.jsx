@@ -3155,7 +3155,7 @@ function _salto1222(){try{const W=typeof window!=='undefined'&&window.__CPM_T122
 /* testa470(corpo, figurina, opzioni): figurina = {n, file, p} (aspettoFigurina225) oppure {n, file, p} dato a mano (banco). Asincrona. */
 function testa470(av,fig,opz){try{if(!av||!fig||typeof THREE==='undefined'||typeof document==='undefined')return false;const n=typeof fig==='object'?fig.n:fig;if(n==null)return false;
     const gia=av.userData.testa470;if(gia&&gia.n===n){_veste470(av);return true;}
-    const U=_nasc508(av.userData,'testa470',{n,pelle:(opz&&opz.pelle)||(typeof fig==='object'&&fig.p)||null,tex:null,mod:null,rit:null}),_r1073=_arrivo1073(U,av,'testa470'),file=(()=>{/* [giro 511] unione 502+508: la voce e' NON enumerabile (508, C1) e la testa non si serializza comunque (502, toJSON): due difese, la stessa causa */
+    _reg1337(av);/* [giro 1337] */const U=_nasc508(av.userData,'testa470',{n,pelle:(opz&&opz.pelle)||(typeof fig==='object'&&fig.p)||null,tex:null,mod:null,rit:null}),_r1073=_arrivo1073(U,av,'testa470'),file=(()=>{/* [giro 511] unione 502+508: la voce e' NON enumerabile (508, C1) e la testa non si serializza comunque (502, toJSON): due difese, la stessa causa */
       /* [giro 502] la testa NON si serializza: three.js clona un corpo copiando userData con JSON, e la testa e' circolare (R.mod.R). Misurato in
          partita: col corpo gia' vestito ogni SkeletonUtils.clone falliva, _passoNaturale7 (src/12) non memorizzava la cadenza e riclonava il corpo
          A OGNI FOTOGRAMMA (80 % della CPU dell'ingresso, fotogrammi da 0,2 a 1,5 s). Il clone ora riesce e nasce senza testa. */
@@ -3418,8 +3418,23 @@ function _ricuoci520(av,U,perche,giro){const S=TESTE470,k=U.n+'',F=U.fig520;DIF5
   const R=S.rit[k];if(R&&R.tex===U.tex){delete S.rit[k];try{R.tex.dispose();}catch(_e){}}
   via470(av);DIF520.native++;/* i tre livelli di dettaglio dello stesso giocatore sono tre corpi con la stessa figurina: una perdita = un tentativo */if(!giro.has(k)){giro.add(k);DIF520.tent[k]=(DIF520.tent[k]|0)+1;}const t=DIF520.tent[k];
   if(t>2||!F||!F.fig){DIF520.rinunce++;return;}try{if(testa470(av,F.fig,F.opz||undefined))DIF520.ricotte++;}catch(_e){}}
+/* [giro 1337 PO-1564] L'AUTODIFESA DELLE TESTE NON VISITA PIU' TUTTA LA SCENA. difesa520 gira ogni 1,5 s durante la partita e
+   cercava le teste visitando l'intera scena (13.600 nodi negli highlight): misurato a CPU x4 ~25 ms in un fotogramma solo, ogni
+   1,5 s. Le teste nascono tutte in testa470 (unico punto che scrive userData.testa470): li' si annota il corpo (riferimento debole,
+   niente memoria trattenuta) e qui si tengono quelli ancora appesi alla scena, nell'ordine in cui la visita li incontrerebbe
+   (percorso di indici dei figli: l'ordine conta per il giro a turno dei campioni). Stessa lista di prima. Rosso __CPM_NO_G1337. */
+const _REG1337=[],_VISTI1337=(typeof WeakSet!=='undefined')?new WeakSet():null;
+function _g1337(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1337)&&typeof WeakRef!=='undefined'&&!!_VISTI1337;}
+function _reg1337(o){try{if(!o||!_VISTI1337||typeof WeakRef==='undefined'||_VISTI1337.has(o))return;_VISTI1337.add(o);_REG1337.push(new WeakRef(o));}catch(_e){}}
+function _lista1337(sc){if(!_g1337()||!sc)return null;const L=[];
+  for(let i=_REG1337.length-1;i>=0;i--){const o=_REG1337[i].deref();if(!o){_REG1337.splice(i,1);continue;}
+    const U=o.userData&&o.userData.testa470;if(!(U&&U.tex&&U.pronta))continue;
+    const via=[];let x=o,ok=false;for(let q=0;x&&q<64;q++){if(x===sc){ok=true;break;}const p=x.parent;if(!p)break;via.push(p.children.indexOf(x));x=p;}
+    if(ok)L.push([o,U,via.reverse()]);}
+  L.sort((a,b)=>{const A=a[2],B=b[2];for(let k=0;k<A.length&&k<B.length;k++)if(A[k]!==B[k])return A[k]-B[k];return A.length-B.length;});
+  return L.map(e=>[e[0],e[1]]);}
 function difesa520(rn,sc,cam){if(rn)_V520={rn,sc,cam};if(!_g520()||!rn||!sc)return 0;DIF520.giri++;const S=TESTE470,per=new Map();let lista=[];
-  try{sc.traverse(o=>{const U=o.userData&&o.userData.testa470;if(U&&U.tex&&U.pronta)lista.push([o,U]);});}catch(_e){return 0;}
+  {const _l1337=_lista1337(sc);if(_l1337)lista=_l1337;else try{sc.traverse(o=>{const U=o.userData&&o.userData.testa470;if(U&&U.tex&&U.pronta)lista.push([o,U]);});}catch(_e){return 0;}}
   const tex=[];lista.forEach(([o,U])=>{if(tex.indexOf(U.tex)<0)tex.push(U.tex);});
   const viv=_vivi1035(rn);tex.forEach(t=>{DIF520.controlli++;let m=_tela520(t.image);if(!m&&viv&&_glVivo520(rn,t)===false){try{t.dispose();DIF520.glTex++;}catch(_e){}}if(m)per.set(t,m);});
   const asc1039=_g1039()&&!!_asc1035(rn)&&_g590();/* [giro 1039] con la lettura asincrona e la riga di riferimento la tela vuota la vede il confronto sulla scheda: niente campione */
