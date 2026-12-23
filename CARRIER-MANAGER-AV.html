@@ -23333,7 +23333,13 @@ function ThreeMatchView(props){
        compilazione di due programmi che solo lui usa (colori per vertice), con «Salta» gia' a schermo. Ora parte coi corpi, al
        montaggio: una copia NASCOSTA entra in scena e il fotogramma di prova la compila e ne carica le texture sotto il velo
        dell'attesa; la cerimonia trova modello, programmi e texture pronti. Nulla di visibile cambia. Rosso __CPM_NO_G219. */
-    if(_useGLB&&typeof loadGLB==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G219)&&THREE.SkeletonUtils&&THREE.SkeletonUtils.clone){try{sr.current._misterP219=loadGLB('./assets/actor-presenter.glb').then(_g219=>{try{if(!_g219||!_g219.scene||!sr.current||sr.current._tex16Stop||sr.current._caldo219)return;const _w219=THREE.SkeletonUtils.clone(_g219.scene);_w219.name='caldo219';_w219.visible=false;_w219.traverse(m=>{if(m.isMesh)m.frustumCulled=false;});scene.add(_w219);sr.current._caldo219=_w219;try{window.__CPM_CALDO219=1;}catch(_e){}}catch(_e){}},()=>{});}catch(_e219){}}
+    /* [peso-403, voce nuova, 23/12] MISURATO (peso-403, partita al telefono fino alla prima scena): 31 modelli, 16,03 MiB contro il tetto 16;
+       i 0,65 MiB di actor-presenter.glb li scaricava SOLO questo riscaldamento, e il fotogramma di prova lo aspettava fino a 2,5 s. Dal giro 553
+       il mister della cerimonia e' il corpo del pacchetto dei giocatori con la sua figurina (_misterCg553): nel modo CGTrader l'attore non si
+       vede, e se mai servisse (figurina assente) si scarica al momento, come prima del giro 219. Fuori dal modo CGTrader resta tutto com'era.
+       Rosso __CPM_NO_G403P = riscaldamento sempre. */
+    const _salta403p=!(typeof window!=='undefined'&&(window.__CPM_NO_G403P||window.__CPM_NO_G553))&&typeof _g233==='function'&&_g233()&&typeof _hyperQ23==='function'&&_hyperQ23()==='cgtrader-highlight-optimized';
+    if(_useGLB&&!_salta403p&&typeof loadGLB==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G219)&&THREE.SkeletonUtils&&THREE.SkeletonUtils.clone){try{sr.current._misterP219=loadGLB('./assets/actor-presenter.glb').then(_g219=>{try{if(!_g219||!_g219.scene||!sr.current||sr.current._tex16Stop||sr.current._caldo219)return;const _w219=THREE.SkeletonUtils.clone(_g219.scene);_w219.name='caldo219';_w219.visible=false;_w219.traverse(m=>{if(m.isMesh)m.frustumCulled=false;});scene.add(_w219);sr.current._caldo219=_w219;try{window.__CPM_CALDO219=1;}catch(_e){}}catch(_e){}},()=>{});}catch(_e219){}}
     if(_useGLB&&typeof loadGLB==='function'){const _optGLB=u=>u?loadGLB(u).catch(()=>null):Promise.resolve(null);
       /* [giro 233 PO-453] nel modo CGTrader il corpo «regular» non si vede mai (giro 196: mai corpi non CGTrader): le sue due varianti di corporatura (4,2 MB) non si scaricano. Rosso __CPM_NO_G233 */
       const _noVar233=typeof _g233==='function'&&_g233()&&typeof _hyperQ23==='function'&&_hyperQ23()==='cgtrader-highlight-optimized';
