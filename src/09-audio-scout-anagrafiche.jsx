@@ -2792,7 +2792,20 @@ function avversarioDiGiornata(lc,md,p){if(!md)return null;const L=lc||[];
   if(typeof window!=='undefined'&&window.__CPM_NO_AVV106)return null;
   const C=(typeof CLUBS!=='undefined')?CLUBS:[];
   return C.find(c=>c.id===md.opponentId&&!c.isU18)||C.find(c=>c.n===md.opponentName&&!c.isU18)||C.find(c=>c.id===md.opponentId)||((p&&p.standings)||[]).find(r=>r&&(r.id===md.opponentId||r.n===md.opponentName))||null;}
-function recuperaGiornateMancate(p,isStale){try{
+/* [giro 1335 · PO-1562 «aprire una carriera lunga non deve fermare la pagina»] MISURATO all'apertura del salvataggio S.12 (7 giornate
+   da recuperare): la stessa ricostruzione girava 4 volte (il controllo dell'effetto, l'aggiornamento di React e di nuovo al giro dopo),
+   7 partite col motore ogni volta: 2,1 s col processore normale, pagina ferma 9 s + 4 s + 4 s a x4. Il risultato dipende solo dal
+   salvataggio (oggetto immutabile) e dal giudice dei doppioni. Ora: il controllo (soloVerifica) guarda solo se c'e' qualcosa da
+   recuperare, senza giocare; per lo STESSO oggetto si calcola una volta sola; e il chiamante aspetta la migrazione del salvataggio
+   (src/18), che sostituiva lo stato e buttava via il primo recupero. Rosso __CPM_NO_G1335. */
+function _g1335(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1335);}
+const _rec1335=new WeakMap();
+function recuperaGiornateMancate(p,isStale,soloVerifica){
+  if(soloVerifica&&_g1335())return _recupera1335(p,isStale,true);
+  if(p&&typeof p==='object'&&_g1335()){const c=_rec1335.get(p);if(c&&c.f===isStale)return c.r;
+    const r=_recupera1335(p,isStale);_rec1335.set(p,{f:isStale,r});return r;}
+  return _recupera1335(p,isStale);}
+function _recupera1335(p,isStale,sv){try{
   if(!p||!p.club||!(p.standings||[]).length)return null;
   const myId=p.club.id||p.club.n;const sn=p.season||1;const wk=p.week||1;
   if(!(p.standings||[]).some(r=>r&&(r.id===myId||r.n===p.club.n)))return null;
@@ -2812,6 +2825,7 @@ function recuperaGiornateMancate(p,isStale){try{
     try{if(typeof window!=='undefined')window.__CPM_G321={cand:cand.length,passate:_pas321,contate:(_me321&&_me321.played)|0,max:_max321};}catch(_e){}
     if(cand.length>_max321)cand.splice(_max321);
     if(!cand.length)return null;}
+  if(sv)return{verifica:true,n:cand.length};
   const sh=p.clubPrestigeShifts||{};let st=p.standings;const ris={};const voci=[];
   for(const m of cand){
     const opp=(typeof CLUBS!=='undefined'&&CLUBS.find(c=>c.id===m.opponentId))||(p.standings||[]).find(r=>r&&r.id===m.opponentId)||(typeof CLUBS!=='undefined'&&CLUBS.find(c=>c.n===m.opponentName));

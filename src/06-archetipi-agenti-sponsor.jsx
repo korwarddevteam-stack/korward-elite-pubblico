@@ -957,7 +957,7 @@ function paginaDopo438(p){try{if(_no438()||!p||!p.dopo438)return null;const D=DO
 function CardUltimo438({player,onScegli}){
   if(!ultimo438Aperto(player))return null;const S=strade438(player);const att=player.ultimo438&&player.ultimo438.attesa&&player.ultimo438.s===(player.season||1)?player.ultimo438:null;
   return(<Card data-cpm="ultimo-438" style={{padding:"12px 14px",marginBottom:8}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>L'ultimo contratto</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>L'ultimo contratto</div>
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:8,lineHeight:1.4}}>{player.age} anni{player.contractExpired?" · sei svincolato":" · ultimo anno di contratto"}. Ogni offerta adesso dura al massimo {(player.age||18)>=34?"un anno":"due anni"}: scegli come vuoi chiudere.</div>
     {S.map(x=>(<button key={x.id} data-strada438={x.id} data-club438={x.club?x.club.n:""} disabled={!x.club} onClick={()=>x.club&&onScegli(x.id)} className={x.club?"cpm-press":""}
       style={{display:"block",width:"100%",textAlign:"left",padding:"10px 12px",marginTop:6,borderRadius:RAD.md,border:"1px solid "+(att&&att.strada===x.id?TH.primary:TH.cardBorder),background:att&&att.strada===x.id?TH.primaryTint:TH.surface2,color:TH.text,cursor:x.club?"pointer":"not-allowed",opacity:x.club?1:0.55}}>
@@ -968,7 +968,7 @@ function CardUltimo438({player,onScegli}){
 function CardDopo438({player,onScegli}){
   if(!dopo438Aperto(player))return null;
   return(<Card data-cpm="dopo-438" style={{padding:"12px 14px",marginBottom:8}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>Il dopo</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>Il dopo</div>
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:8,lineHeight:1.4}}>Hai annunciato l'addio e il telefono non smette di suonare: tre proposte per quando appenderai le scarpe.</div>
     {DOPO438.map(x=>(<button key={x.id} data-dopo438={x.id} onClick={()=>onScegli(x.id,x.dove(player))} className="cpm-press"
       style={{display:"block",width:"100%",textAlign:"left",padding:"10px 12px",marginTop:6,borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer"}}>
@@ -993,7 +993,7 @@ function fisico439Aperto(p){return !_no439()&&!!p&&(p.proStatus||"u18")==="pro"&
 function CardFisico439({player,onScegli}){
   if(!fisico439Aperto(player))return null;
   return(<Card data-cpm="fisico-439" style={{padding:"12px 14px",marginBottom:8}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2}}>La tua stagione fisica</div>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>La tua stagione fisica</div>
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:8,lineHeight:1.4}}>{player.age} anni. Lo staff ti chiede come preparare la stagione: la scelta vale fino all'estate.</div>
     {PIANI439.map(x=>(<button key={x.id} data-piano439={x.id} onClick={()=>onScegli(x.id)} className="cpm-press"
       style={{display:"block",width:"100%",textAlign:"left",padding:"10px 12px",marginTop:6,borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer"}}>

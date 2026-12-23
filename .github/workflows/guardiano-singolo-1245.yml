@@ -1,0 +1,40 @@
+name: Guardiano singolo (giro 1245)
+# [giro 1245] Solo a mano, sola lettura: lancia UN guardiano npm col suo nome, con gli asset privati scaricati (le sessioni cloud non li hanno).
+on:
+  workflow_dispatch:
+    inputs:
+      guardiano:
+        description: 'nome dello script npm (es. festa-387)'
+        default: 'festa-387'
+  push:
+    branches: [claude/project-thread-1hqbdu]
+    paths: [".github/workflows/guardiano-singolo-1245.yml"]
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: tests/visual
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - name: Chromium
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Guardiano
+        env:
+          G: ${{ inputs.guardiano || 'festa-387' }}
+        run: npm run "$G" 2>&1 | tail -60

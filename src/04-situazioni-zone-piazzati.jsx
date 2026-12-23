@@ -106,6 +106,8 @@ const S=(text,zones,mz,sz,actions,lock=false,mm=-1,intro="",type="off",ctx=null,
     if(type==="def")return "opp";
     const t=String(text||"");
     if(/\bcorner\b|calcio d.angolo|dalla bandierina/i.test(t))return "corner";
+    if(/(^|[^a-z])angolo sul (primo |secondo )?palo/i.test(t)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1271))return "corner";/* [giro 1271 PO-1498, rosso __CPM_NO_G1271] «Angolo sul secondo palo!» (gi80) non diceva «corner»: nasceva come gioco aperto, pallone ai piedi dell'eroe al limite laterale dell'area, un compagno gli passava la palla e «Taglio sul secondo palo» diventava un tiro da 20 u. Ora e' un calcio d'angolo: battitore sulla bandierina, area piena (_ang2112) */
+    if(/(^|[^a-z])angolo corto/i.test(t)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1277))return "corner";/* [giro 1277 PO-1504, rosso __CPM_NO_G1277] «🏳️ Angolo corto — triangola!» (gi82) non diceva «corner»: nasceva come gioco aperto, l'eroe a 25 u dalla bandierina col pallone gia' ai piedi e nessuno a batterlo. Ora e' un calcio d'angolo: un compagno lo batte corto dalla bandierina dal lato dell'eroe, come «Schema corto da corner» (gi50). */
     if(/rimessa laterale|fallo laterale|rimessa dalla linea/i.test(t))return "throw";
     if(/rimessa (rapida )?del compagno/i.test(t)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2112F))return "throw";/* [giro hl2112 pezzo 6] «Ricevi la rimessa del compagno» (gi83) e «Rimessa rapida del compagno» (gi149) nascevano col pallone ai piedi dell'eroe, nessuno sulla linea: ora il compagno batte la rimessa (battitore piazzato giro 43, lancio in src/12). Rosso __CPM_NO_G2112F */
     if(/rinvio|rilancio del portiere|il portiere rilancia|costruzione dal basso|dal portiere/i.test(t))return "gk";
@@ -196,8 +198,8 @@ S("🔴 RIGORE! Sul dischetto.",["area"],{x:[88,89],y:[48,52]},{x:[88,89],y:[49,
   A("💥 Angolato rasoterra","tiro",10,"goal","miss",10),A("🎯 Cucchiaio","tecnica",-4,"goal","miss_easy",8),A("⚡ Centro-alto","tiro",5,"goal","miss",10)],true,0,"🤫 Il silenzio dello stadio è assordante. Tutto fermo. Solo tu e il portiere.",`off`,null,{pressure:"none",support:0,nearby_def:0,lanes:[]}),
 
 /* === AREA — SET PIECES === */
-S("🏳️ Corner! Attacca il secondo palo.",["area"],{x:[76,96],y:[20,80]},{x:[78,88],y:[30,70]},[
-  A("✈️ Stacco di testa","fisico",5,"goal","miss",16),A("🦵 Tiro al volo","tiro",-4,"goal","miss",14),A("🤝 Sponda per compagno","passaggio",5,"assist","nothing",7)],false,-1,"","off",null,{pressure:"high",support:3,nearby_def:3,lanes:[],cn:{fpCross:true,fpHeader:true}}),
+S("🏳️ Corner! Attacca il secondo palo.",["area"],...((typeof window!=="undefined"&&window.__CPM_NO_G1274)?[{x:[76,96],y:[20,80]},{x:[78,88],y:[30,70]}]:[{x:[80,96],y:[50,68]},{x:[86,92],y:[55,63]}]),[/* [giro 1274 PO-1501, rosso __CPM_NO_G1274] l'eroe nasceva in y 30-70 e la bandierina si metteva DAL SUO LATO: «Attacca il secondo palo» si giocava sempre sul primo palo (misurato: eroe a y 30 con corner da y 2,5). Ora l'eroe sta oltre il secondo palo e il corner arriva dalla bandierina opposta (tactic.far, come gi80). */
+  A("✈️ Stacco di testa","fisico",5,"goal","miss",16),A("🦵 Tiro al volo","tiro",-4,"goal","miss",14),A("🤝 Sponda per compagno","passaggio",5,"assist","nothing",7)],false,-1,"","off",null,{pressure:"high",support:3,nearby_def:3,lanes:[],cn:{fpCross:true,fpHeader:true},...((typeof window!=="undefined"&&window.__CPM_NO_G1274)?{}:{far:true})}),
 S("✈️ Cross in area! Attacca il pallone.",["area"],{x:[74,96],y:[18,82]},{x:[76,86],y:[28,72]},[
   A("✈️ Colpo di testa","fisico",5,"goal","miss",15),A("🦵 Tiro di prima","tiro",-2,"goal","miss",13),A("🤸 Deviazione di prima","tecnica",-8,"goal","miss",10)],false,-1,"","off",null,{pressure:"high",support:2,nearby_def:3,lanes:[]}),
 
@@ -388,7 +390,7 @@ S("😱 Il portiere lascia sfuggire la palla! Approfitta.",["area"],{x:[84,98],y
   A("🦵 Prima intenzione subito!","tiro",16,"goal","miss_easy",8),A("🎯 Tocco preciso per il gol","tecnica",12,"goal","miss",10),A("🌀 Dribbla il portiere e segna","dribbling",8,"goal","miss",14)],false,-1,"","off",null,{pressure:"medium",support:0,nearby_def:1,lanes:[]}),
 
 /* SET PIECES — VARIAZIONI */
-S("🏳️ Corner sul primo palo!",["area","bordo"],{x:[76,96],y:[75,90]},{x:[78,88],y:[76,88]},[
+S("🏳️ Corner sul primo palo!",["area","bordo"],...((typeof window!=="undefined"&&window.__CPM_NO_G1273)?[{x:[76,96],y:[75,90]},{x:[78,88],y:[76,88]}]:[{x:[84,96],y:[52,66]},{x:[89,93],y:[55,61]}]),[/* [giro 1273 PO-1500, rosso __CPM_NO_G1273] «Corner sul primo palo»: l'eroe nasceva a (88,88), FUORI dall'area disegnata (|y-50|<=29,65), vicino alla linea laterale a un passo dalla bandierina, e «Stacco sul primo palo»/«Tiro di prima all'angolino» partivano da li'. Ora l'eroe aspetta il pallone davanti al primo palo (x 89-93, y 55-61: il palo e' a |y-50|~5). */
   A("🦵 Tiro di prima all'angolino","tiro",4,"goal","miss",16),A("🔄 Appoggio di prima verso il compagno","tecnica",-2,"assist","intercept",12),A("✈️ Stacco sul primo palo","fisico",5,"goal","miss",14)],false,-1,"","off",null,{pressure:"high",support:3,nearby_def:3,lanes:["central_run"]}),
 S("⚡ Corner basso teso — devia!",["area"],{x:[78,96],y:[25,75]},{x:[80,90],y:[30,70]},[
   A("🦵 Deviazione rasoterra","tecnica",6,"goal","miss",14),A("💥 Prima intenzione potente","tiro",4,"goal","miss",13),A("🤝 Sponda per il compagno","passaggio",5,"assist","intercept",8)],false,-1,"","off",null,{pressure:"high",support:2,nearby_def:3,lanes:[]}),
@@ -396,8 +398,8 @@ S("📐 Punizione a effetto — curva!",["trequarti"],{x:[72,78],y:[40,60]},{x:[
   A("📐 Curva a rientrare","tiro",8,"goal","miss",12),A("💥 Tiro piatto rasoterra","tiro",5,"goal","miss",11),A("↗️ Palla sul secondo palo","passaggio",6,"assist","miss",8)],true,-1,"","off",null,{pressure:"none",support:2,nearby_def:0,lanes:[]}),
 S("⚡ Rimessa rapida dal portiere!",["difesa","centro"],{x:[5,30],y:[30,70]},{x:[8,22],y:[38,62]},[
   A("⚡ Scatto in profondità e ultimo passaggio","velocità",7,"assist","intercept",18),A("🎯 Posizionamento smarcato","posizionamento",5,"recovery","intercept",14),A("🔄 Schema combinato rapido","passaggio",4,"assist","intercept",10)],false,-1,"","off",null,{pressure:"low",support:2,nearby_def:0,lanes:[]}),
-S("📐 Angolo sul secondo palo!",["area"],{x:[76,96],y:[20,30]},{x:[78,88],y:[22,28]},[
-  A("✈️ Taglio sul secondo palo","fisico",7,"goal","miss",16),A("💥 Tiro di prima al volo","tiro",3,"goal","miss",14),A("🤝 Sponda verso il centro dell'area","passaggio",4,"assist","intercept",8)],false,-1,"","off",null,{pressure:"high",support:3,nearby_def:3,lanes:["central_run"],cn:{fpCross:true,fpHeader:true}}),
+S("📐 Angolo sul secondo palo!",["area"],{x:[80,96],y:[50,62]},{x:[86,92],y:[53,58]},[
+  A("✈️ Taglio sul secondo palo","fisico",7,"goal","miss",16),A("💥 Tiro di prima al volo","tiro",3,"goal","miss",14),A("🤝 Sponda verso il centro dell'area","passaggio",4,"assist","intercept",8)],false,-1,"","off",null,{pressure:"high",support:3,nearby_def:3,lanes:["central_run"],cn:{fpCross:true,fpHeader:true},far:true}),/* [giro 1271 PO-1498] l'eroe SUL secondo palo (prima al limite laterale dell'area, y 22-28) e corner dalla bandierina opposta (tactic.far, hlBallSpot) */
 S("📐 Punizione — muro a 9 metri!",["trequarti","bordo"],{x:[68,76],y:[44,56]},{x:[70,75],y:[46,54]},[
   A("💥 Botta sopra la barriera","tiro",6,"goal","miss",13),A("↗️ Tocco per il compagno","passaggio",5,"assist","miss",8),A("🎯 Tiro a girare sul palo","tecnica",2,"goal","miss",14)],true,-1,"","off",null,{pressure:"none",support:2,nearby_def:0,lanes:[]}),
 S("🏳️ Angolo corto — triangola!",["trequarti","bordo"],{x:[60,80],y:[88,97]},{x:[62,74],y:[89,96]},[
