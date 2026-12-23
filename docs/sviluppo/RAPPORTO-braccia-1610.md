@@ -1,4 +1,4 @@
-# Braccia nelle altre scene 3D (giri 1610-1618 · PO-1837/1845)
+# Braccia nelle altre scene 3D (giri 1610-1619 · PO-1837/1846)
 
 Richiesta di Antonio, 23/12: «mi raccomando alle scene 3D, al movimento del braccio e relativa posizione umana, in molte scene sembrano controrcersi».
 Scene: ritiro, autografi, parata, festa, spogliatoio (la premiazione e la partita sono di altri thread).
@@ -64,6 +64,14 @@ Guardiano `npm run applauso-1618`, rosso `__CPM_NO_G1618`. Foto `presentazione-1
 Controlli: firma-1617, applauso-1618, autografi-1613, festa-1616, firma-1019, firma-1178, serata-261 verdi; presentazione-225 verde sui bracci verde e
 verde256 (bracci rossi non rifatti, oltre il tempo del banco). **spalle-146 rosso** per un solo rilievo, «panchina: nuca 0,005 > 0,005»: al limite, su una
 scena che non passa il terzo argomento; non rifatto sulla base. Non girati: catena completa e partita-vera.
+
+## Giro 1619 · PO-1846 — Galà: i presentatori non sono più statue (src/16 `_posa1619`, `_busta1619`)
+Chi presentava teneva la busta di lato a braccio teso, con le dita che la bucavano, e l'altra mano ferma a mezz'aria; il collega non si muoveva mai, nemmeno
+al vincitore. Ora chi presenta tiene la busta davanti a sé con due mani e la guarda ogni tanto; l'altro aspetta con le mani una sull'altra e al vincitore
+si volta verso il trofeo e applaude. Busta di lato dal petto: 0 larghezze di spalle contro 0,85; polsi di chi applaude da 0,28 a 0,79 contro fermi a 1,29;
+nessuno scatto (3,7 cm al massimo in 1/30 s). Guardiano `npm run gala-1619`, rosso `__CPM_NO_G1619`. Foto `gala-1619-prima-dopo-412.jpg`.
+`_ik1581` ha un argomento facoltativo in più (verso del gomito): senza, i bimbi restano come prima.
+Controlli verdi: gala-1619, gala-1029, gala-1175, gala-3d, gala-presentatori-516, mani-bimbi-1581, mappa-unica. Non girati: catena completa, partita-vera.
 
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
