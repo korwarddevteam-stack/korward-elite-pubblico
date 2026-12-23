@@ -4,7 +4,7 @@
 import fs from 'fs';
 import { startServer, launchBrowser, apriPartita780 } from './lib/harness.mjs';
 const N = +(process.env.CPM_PARTITE || 4), OUT = process.env.OUT || '/tmp/cr1354.json', PAR = +(process.env.CPM_PAR || 2);
-const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
+const srv = await startServer(process.env.MROOT || undefined);/* [giro 1426] MROOT = pagina coi testi composti registrati (lib/testi-1426.mjs, con CPM_BABEL_BROWSER=1) */ const port = srv.address().port; const b = await launchBrowser();
 const NOMI = ['Marco Ferri', 'Luca Benassi', 'Paolo Arcuri', 'Dario Velli', 'Enzo Moretti', 'Sandro Galli', 'Nicola Ruggeri', 'Tito Lanza'];
 async function partita(i) {
   const errs = []; let page;
@@ -17,7 +17,7 @@ async function partita(i) {
   try { await page.waitForFunction(() => { const p = window.__CPM_PHASE && window.__CPM_PHASE(); return p === 'ended' || p === 'ceremony'; }, null, { timeout: 420000, polling: 500 }); await page.waitForTimeout(2500); }
   catch (e) { errs.push('attesa ' + String(e.message).slice(0, 80)); }
   const d = await page.evaluate(() => ({ cro: window.__CPM_CRO802 || [], c1390: window.__CPM_C1390 || null, tl: window.__TL1354, ev: ((typeof window.__CPM_EV === "function" ? window.__CPM_EV() : window.__CPM_EV) || []).filter(e => e && /gol|goal|fine|rosso|espuls|infort|rigore/i.test(String(e.k || e.type || e.tipo || ''))).slice(0, 80),
-    fine: document.body.innerText.slice(0, 3000) }));
+    fine: document.body.innerText.slice(0, 3000), t1426: window.__T1426S || null }));
   await page.close(); return { i, errs, ...d };
 }
 const tutte = [];

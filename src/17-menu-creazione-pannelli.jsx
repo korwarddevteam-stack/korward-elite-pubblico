@@ -2561,23 +2561,23 @@ const generateLeagueNews=(player)=>{
   const bestAtk=[...sd].sort((a,b)=>(b.gf||0)-(a.gf||0))[0];
   if(bestAtk&&(bestAtk.gf||0)>0)items.push({e:"⚽",txt:`Miglior attacco della lega: ${nm(bestAtk)} con ${bestAtk.gf} gol fatti.`});
   const bestDef=[...sd].sort((a,b)=>(a.ga||0)-(b.ga||0))[0];
-  if(bestDef)items.push({e:"🧤",txt:`La difesa più solida è del ${nm(bestDef)}: ${bestDef.ga||0} gol subiti in ${bestDef.played||0} giornate.`});
+  if(bestDef)items.push({e:"🧤",txt:`La difesa più solida è del ${nm(bestDef)}: ${bestDef.ga||0} gol subiti in ${quanti1426(bestDef.played||0,"giornata","giornate")}.`});
   const last=sd[sd.length-1];
-  if(last&&last.id!==myId&&(last.played||0)>3)items.push({e:"📉",txt:`Momento nero per ${nm(last)}: ultimo posto a ${last.pts||0} punti dopo ${last.played||0} giornate.`});
+  if(last&&last.id!==myId&&(last.played||0)>3)items.push({e:"📉",txt:`Momento nero per ${nm(last)}: ultimo posto a ${quanti1426(last.pts||0,"punto","punti")} dopo ${quanti1426(last.played||0,"giornata","giornate")}.`});
   try{const sc=(typeof generateLeagueScorers==="function")?generateLeagueScorers(player):null;const top=sc&&sc[0];
     if(top&&top.name&&(top.goals||0)>0)items.push({e:"🎯",txt:(top.isPlayer||top.name===player.name)?`Classifica marcatori: in vetta ci sei TU con ${top.goals} reti!`:`${top.name} guida la classifica marcatori con ${top.goals} reti.`});
   }catch(_e){}
   const mineIx=sd.findIndex(t=>t.id===myId||(t.n||t.name)===player.club?.n);
-  if(mineIx>=0){const m=sd[mineIx];items.push({e:"📊",txt:`${nm(m)} ${mineIx===0?"in vetta alla classifica":`al ${mineIx+1}° posto`} con ${m.pts||0} punti (${m.wins||0}V ${m.draws||0}N ${m.losses||0}P).`});}
+  if(mineIx>=0){const m=sd[mineIx];items.push({e:"📊",txt:`${nm(m)} ${mineIx===0?"in vetta alla classifica":`${alPosto1426(mineIx+1)} posto`} con ${quanti1426(m.pts||0,"punto","punti")} (${m.wins||0}V ${m.draws||0}N ${m.losses||0}P).`});}
   if(!items.length)return[];
   const s0=Math.abs(hashStr(`${player.season||1}_${wk}_ln731`));
   const out=[];for(let i=0;i<Math.min(3,items.length);i++)out.push(items[(s0+i*2)%items.length]);
   /* [PO-394] con la lotta salvezza aperta la prima notizia e' della piazza: tifosi in ansia o in contestazione, con i punti veri */
   try{const L=typeof lottaSalvezza394==="function"?lottaSalvezza394(player,wk):null;
     if(L&&L.attiva){const club=player.club?.n||"la squadra",d=L.distanza,pt=x=>x===1?"un punto":x+" punti";
-      const TIF={contestazione:[`Contestazione sotto la sede: i tifosi del ${club} chiedono «tirate fuori gli attributi», la salvezza è a ${pt(d)}.`,`Striscione al campo d'allenamento: «Questa maglia non si retrocede». Il ${club} è a ${pt(d)} dalla salvezza.`],
-        preoccupati:[`Piazza in ansia: il ${club} è in zona retrocessione${d>0?", a "+pt(d)+" dalla salvezza":" a pari punti con chi si salva"}. Allenamento a porte aperte per il sostegno dei tifosi.`,`I tifosi del ${club} scrivono alla squadra: «Ci crediamo fino all'ultima giornata». Si è al ${L.pos}° posto, in zona retrocessione.`],
-        "fiato sospeso":[`Fiato sospeso in città: il ${club} è appena sopra la zona retrocessione${d>0?", con "+pt(d)+" di margine":", a pari punti"}.`,`Radio locali in fermento: «Ogni partita ora è una finale». Il ${club} ${d>0?"ha "+pt(d)+" sulla terzultima":"è a pari punti con la terzultima"}.`]}[L.umore]||[];
+      const TIF={contestazione:[`Contestazione sotto la sede: i tifosi ${artClub1426(club,"di")} chiedono «tirate fuori gli attributi», la salvezza è a ${pt(d)}.`,`Striscione al campo d'allenamento: «Questa maglia non si retrocede». ${cap1426(artClub1426(club,""))} è a ${pt(d)} dalla salvezza.`],
+        preoccupati:[`Piazza in ansia: ${artClub1426(club,"")} è in zona retrocessione${d>0?", a "+pt(d)+" dalla salvezza":" a pari punti con chi si salva"}. Allenamento a porte aperte per il sostegno dei tifosi.`,`I tifosi ${artClub1426(club,"di")} scrivono alla squadra: «Ci crediamo fino all'ultima giornata». Si è ${alPosto1426(L.pos)} posto, in zona retrocessione.`],
+        "fiato sospeso":[`Fiato sospeso in città: ${artClub1426(club,"")} è appena sopra la zona retrocessione${d>0?", con "+pt(d)+" di margine":", a pari punti"}.`,`Radio locali in fermento: «Ogni partita ora è una finale». ${cap1426(artClub1426(club,""))} ${d>0?"ha "+pt(d)+" sulla terzultima":"è a pari punti con la terzultima"}.`]}[L.umore]||[];
       if(TIF.length){out.unshift({e:L.umore==="contestazione"?"📢":"🆘",txt:TIF[s0%TIF.length],k:"tifosi394"});out.length=Math.min(out.length,3);}}}catch(_e){}
   return out.filter((x,i)=>out.findIndex(y=>y.txt===x.txt)===i);
 };
@@ -2640,10 +2640,10 @@ const generateMarketNews=(player)=>{
     const lead=sd[0],last=sd[sd.length-1],pen=sd[sd.length-2];
     const atk=[...sd].sort((a,b)=>(b.gf||0)-(a.gf||0))[0];
     const pool=[
-      {txt:`💼 ${nm(last)}, ultimo a ${last.pts||0} punti: la piazza chiede rinforzi ${inWin?"in questa finestra":"per gennaio"}.`,col:"#64748b"},
+      {txt:`💼 ${nm(last)}, ultimo a ${quanti1426(last.pts||0,"punto","punti")}: la piazza chiede rinforzi ${inWin?"in questa finestra":"per gennaio"}.`,col:"#64748b"},
       {txt:`🛡️ ${nm(lead)} capolista lavora per blindare i suoi titolari: nessuna cessione all'orizzonte.`,col:"#3b82f6"},
       {txt:`🔥 I bomber del ${nm(atk)} — miglior attacco con ${atk.gf||0} gol — fanno gola alle big.`,col:"#ef4444"},
-      {txt:`📉 ${nm(pen)} in zona rossa (${pen.pts||0} punti): il DS valuta correttivi sul mercato.`,col:"#b45309"},
+      {txt:`📉 ${nm(pen)} in zona rossa (${quanti1426(pen.pts||0,"punto","punti")}): il DS valuta correttivi sul mercato.`,col:"#b45309"},
     ];
     const s0=Math.abs(hashStr(`mn731_${ss}_${wk}`));
     for(let i=0;i<3;i++)out.push(pool[(s0+i)%pool.length]);
@@ -3850,6 +3850,30 @@ if(typeof window!=='undefined'){window.__CPM_MIGRATE=migratePlayer;}
        pres>mister>curva, cid-gated (reset a cambio club) → l'evento «cambio di clima» una-tantum. */
 /* [giro 1397, ripetizioni e testi] «Mi manca la tua fisico / dribbling / posizionamento»: l'articolo andava accordato alla dote.
    tuaDote1397(k) = la dote con l'articolo giusto. Rosso __CPM_NO_G1397 (torna «la tua» per tutte). Guardiano voci-1397. */
+/* [giro 1426, coordinatore 23/12 «errori di italiano nei testi composti»] Numeri e posizioni dentro le frasi:
+   quanti1426(n,"punto","punti") = «1 punto» / «3 punti»; alPosto1426(n) = «all'8°» / «all'11°» / «al 3°» (otto e undici
+   cominciano per vocale). Rosso __CPM_NO_G1426 (prima: sempre plurale e sempre «al»). Guardiano lingua-1426. */
+function _no1426(){return typeof window!=='undefined'&&!!window.__CPM_NO_G1426;}
+function quanti1426(n,sing,plur){const v=n||0;if(_no1426())return v+" "+plur;return v+" "+(v===1?sing:plur);}
+function posto1426(n,prep){const P={"":["il ","l'"],"a":["al ","all'"],"di":["del ","dell'"],"da":["dal ","dall'"],"in":["nel ","nell'"]}[prep||""];if(_no1426())return P[0]+n+"°";return ((+n===8||+n===11)?P[1]:P[0])+n+"°";}
+function alPosto1426(n){return posto1426(n,"a");}
+/* [giro 1426] Le nazionali vogliono l'articolo: «contro la Francia», «dal Portogallo», «contro gli Stati Uniti»
+   (prima «contro Francia», «Sconfitti in FINALE da Francia»). I club restano come sono («contro FC Sardo»). */
+const _NAZ1426={"Italia":"f","Spagna":"f","Francia":"f","Germania":"f","Inghilterra":"fv","Portogallo":"m","Brasile":"m","Argentina":"fv","Olanda":"fv","Belgio":"m","Uruguay":"mv","Croazia":"f","Messico":"m","Colombia":"f","Svizzera":"f","Danimarca":"f","Marocco":"m","Senegal":"m","Giappone":"m","Stati Uniti":"p","Serbia":"f","Polonia":"f","Svezia":"f","Turchia":"f","Corea del Sud":"f","Nigeria":"f","Cile":"m","Australia":"fv","Camerun":"m","Egitto":"mv","Ghana":"m","Canada":"m"};
+const _ART1426={"":{f:"la ",m:"il ",fv:"l'",mv:"l'",p:"gli "},"contro":{f:"contro la ",m:"contro il ",fv:"contro l'",mv:"contro l'",p:"contro gli "},"da":{f:"dalla ",m:"dal ",fv:"dall'",mv:"dall'",p:"dagli "},"di":{f:"della ",m:"del ",fv:"dell'",mv:"dell'",p:"degli "},"a":{f:"alla ",m:"al ",fv:"all'",mv:"all'",p:"agli "},"con":{f:"con la ",m:"con il ",fv:"con l'",mv:"con l'",p:"con gli "}};
+function artNaz1426(nome,prep){const pr=prep||"";const g=_NAZ1426[String(nome==null?"":nome).trim()];if(!g||_no1426())return (pr?pr+" ":"")+(nome==null?"":nome);return _ART1426[pr][g]+String(nome).trim();}
+/* [giro 1426] «${artClub1426(club,"")}» / «${artClub1426(club,"di")}» con un nome qualsiasi: club («il FC Sardo», «dell'AT Manzanares»), nazionale
+   («l'Italia», «della Francia», quando si gioca in Nazionale il nome della squadra e' la nazione) o ripiego gia' articolato
+   («la squadra»: prima «il la squadra»). */
+const _PRE1426={"":["il ","la ","l'","gli "],"di":["del ","della ","dell'","degli "],"a":["al ","alla ","all'","agli "],"da":["dal ","dalla ","dall'","dagli "],"in":["nel ","nella ","nell'","negli "],"con":["con il ","con la ","con l'","con gli "],"su":["sul ","sulla ","sull'","sugli "],"contro":["contro il ","contro la ","contro l'","contro gli "]};
+function cap1426(t){t=String(t);return t.charAt(0).toUpperCase()+t.slice(1);}
+function artClub1426(nome,prep){const pr=prep||"",n=String(nome==null?"":nome).trim(),P=_PRE1426[pr]||_PRE1426[""];
+  if(_no1426())return ({"":"il ","di":"del ","a":"al ","da":"dal ","in":"nel ","con":"col ","su":"sul ","contro":"contro il "}[pr]||"il ")+n;
+  const g=_NAZ1426[n];if(g)return P[g==="m"?0:g==="p"?3:(g==="fv"||g==="mv")?2:1]+n;
+  let m=n.match(/^(il|lo|la|i|gli|le) (.*)$/);if(m)return P[m[1]==="la"||m[1]==="le"?1:m[1]==="gli"||m[1]==="i"?3:0]+m[2];
+  m=n.match(/^l'(.*)$/);if(m)return P[2]+m[1];
+  if(/^[AEIOUaeiouÀ-Ü]/.test(n))return P[2]+n;
+  return P[0]+n;}
 const _DOTI1397={"velocità":"la tua velocità","tecnica":"la tua tecnica","fisico":"il tuo fisico","mentalità":"la tua mentalità","tiro":"il tuo tiro","passaggio":"il tuo passaggio","dribbling":"il tuo dribbling","posizionamento":"il tuo posizionamento","condizione":"la tua condizione"};
 function tuaDote1397(k){if(typeof window!=='undefined'&&window.__CPM_NO_G1397)return "la tua "+k;return _DOTI1397[k]||("la tua "+k);}
 const DRIVER_MORALE={rivincita:-1,conferma:2,orgoglio:1,storia:2,futuro:-1,vetrina:1,fame:-2,riscatto:-1,costanza:0};
