@@ -63,8 +63,11 @@ const MISURA = (larg) => {
   const tutti = [...document.querySelectorAll('body *')].filter(vis);
   const sfora = tutti.filter(el => el.getBoundingClientRect().right > larg + 0.5 && !clippa(el));
   const sforaClip = tutti.filter(el => el.getBoundingClientRect().right > larg + 0.5 && clippa(el));
-  const troncoH = tutti.filter(el => testoProprio(el) && (getComputedStyle(el).overflowX !== 'visible' || getComputedStyle(el).textOverflow === 'ellipsis') && el.scrollWidth > el.clientWidth + 1);
-  const troncoV = tutti.filter(el => testoProprio(el) && getComputedStyle(el).overflowY === 'hidden' && el.scrollHeight > el.clientHeight + 1);
+  /* [giro 1375] fuori dal giudizio cio' che e' nascosto o troncato per scelta: il titolo per i lettori di schermo (h1.cpm-sr, giro 234,
+     nascosto a vista per costruzione) e il dettaglio in una riga coi puntini (data-tronca263, giro 263 PO-514, testo intero nel title) */
+  const voluto = el => el.classList.contains('cpm-sr') || el.hasAttribute('data-tronca263');
+  const troncoH = tutti.filter(el => !voluto(el) && testoProprio(el) && (getComputedStyle(el).overflowX !== 'visible' || getComputedStyle(el).textOverflow === 'ellipsis') && el.scrollWidth > el.clientWidth + 1);
+  const troncoV = tutti.filter(el => !voluto(el) && testoProprio(el) && getComputedStyle(el).overflowY === 'hidden' && el.scrollHeight > el.clientHeight + 1);
   const piccoli = tutti.filter(el => testoProprio(el) && parseFloat(getComputedStyle(el).fontSize) < 11);
   /* S5 sovrapposizioni: due blocchi di testo visibili che si incrociano senza essere l'uno dentro l'altro */
   /* esclusi: la barra d'ambiente di collaudo («TEST» · «KE versione», src/19 r.879) e il contenuto che

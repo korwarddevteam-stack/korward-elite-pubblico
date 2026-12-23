@@ -13,25 +13,33 @@ import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harne
 import { cartellaTesti1426 } from './lib/testi-1426.mjs';
 import { errori1426 } from './lib/lingua-1426.mjs';
 import path from 'path'; import { fileURLToPath } from 'url';
-const ROSSO = process.env.CPM_ROSSO1426 === '1', PASSI = +(process.env.PASSI || 90);
+const R1377 = process.env.CPM_ROSSO1377 === '1';/* [giro 1377] rosso dei nomi femminili («il Polisportiva Centro») */
+const ROSSO = process.env.CPM_ROSSO1426 === '1' || R1377, PASSI = +(process.env.PASSI || 90);
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'out', '.lingua-1426');
 await cartellaTesti1426(REPO, DIR);
 process.env.CPM_BABEL_BROWSER = '1';/* la pagina e' gia' tradotta (e strumentata): servirla com'e' */
 const srv = await startServer(DIR); const port = srv.address().port; const browser = await launchBrowser();
+const errs = [];
+/* [giro 1428] due carriere: attaccante italiano al FC Bologna e attaccante argentino all'AT Manzanares (Liga Iberica):
+   i testi della Nazionale e del club con nomi che non sono italiani ne' «FC …». */
+const CARRIERE = [{ nome: 'Lingua Vera', naz: 'Italia', club: { id: 'bol', n: 'FC Bologna', a: 'BOL', p: 74, c: '#1e3a8a', c2: '#dc2626', nat: '🇮🇹', lg: 'Lega A' } },
+  { nome: 'Lingua Lontana', naz: 'Argentina', club: { id: 'atm', n: 'AT Manzanares', a: 'ATM', p: 92, c: '#dc2626', c2: '#f5f5f5', nat: '🇪🇸', lg: 'Liga Ibérica' } }];
+const schermo = []; const T = {}; let enumA = [];
+for (const [ci, CA] of CARRIERE.entries()) {
 const page = await browser.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-await page.addInitScript(R => { if (R) window.__CPM_NO_G1426 = 1; window.__CPM_POP224 = 1; window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1;
+page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
+await page.addInitScript(([R, CA]) => { if (R === 1377) window.__CPM_NO_G1377 = 1; else if (R) window.__CPM_NO_G1426 = 1; window.__CPM_POP224 = 1; window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1;
   const st = {}; ['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].forEach(k => st[k] = 72);
-  localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: 'Lingua Vera', nation: 'Italia', avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: 21, ovr: 72, position: 'Attaccante', tutorialDone: true, popularity: 30,
-    club: { id: 'bol', n: 'FC Bologna', a: 'BOL', p: 74, c: '#1e3a8a', c2: '#dc2626', nat: '🇮🇹', lg: 'Lega A' }, stats: st, form: 70, morale: 70, coachTrust: 60, fatigue: 10, contract: { duration: 4, wage: 20000, expiresAtSeason: 5 } } })); }, ROSSO);
+  localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: CA.nome, nation: CA.naz, avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: 21, ovr: 72, position: 'Attaccante', tutorialDone: true, popularity: 30,
+    club: CA.club, stats: st, form: 70, morale: 70, coachTrust: 60, fatigue: 10, contract: { duration: 4, wage: 20000, expiresAtSeason: 5 } } })); }, [R1377 ? 1377 : ROSSO, CA]);
 await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 120000 }); await sleep(1500);
 try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
 await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(800);
-/* A) enumerazione */
-const enumA = await page.evaluate(() => { const o = [];
-  const NAZ = Object.keys(NAT_CLUB_DATA), CL = (typeof CLUBS !== 'undefined' ? CLUBS : []).map(c => c.n).filter(Boolean);
+/* A) enumerazione (una volta) */
+if (ci === 0) enumA = await page.evaluate(() => { const o = [];
+  const NAZ = Object.keys(NAT_CLUB_DATA), CL = [...(typeof CLUBS !== 'undefined' ? CLUBS : []), ...(typeof TRIAL_OPPONENTS !== 'undefined' ? TRIAL_OPPONENTS : [])].map(c => c.n).filter(Boolean).concat(['Selezione Montagna']);/* [giro 1377] anche gli avversari del provino e le selezioni delle amichevoli del ritiro («la Polisportiva Centro», «la Selezione …») */
   for (const n of NAZ) for (const p of ['', 'contro', 'da', 'di', 'a', 'con']) o.push('Partita ' + artNaz1426(n, p) + ' finita.');
   for (const n of [...NAZ, ...CL, 'la squadra']) for (const p of ['', 'di', 'a', 'da', 'in', 'con', 'su', 'contro']) o.push('Notizia: ' + artClub1426(n, p) + ' oggi.');
   for (let i = 1; i <= 20; i++) for (const p of ['', 'a', 'di', 'da', 'in']) o.push('Squadra ' + posto1426(i, p) + ' posto.');
@@ -45,7 +53,6 @@ const enumA = await page.evaluate(() => { const o = [];
       (function cammina(v) { if (typeof v === 'string') o.push(v); else if (Array.isArray(v)) v.forEach(cammina); else if (v && typeof v === 'object') Object.values(v).forEach(cammina); })(t); } catch (e) { o.push('ERRORE ' + e.message); } }
   return o; });
 /* B) carriera vera */
-const schermo = [];
 for (let i = 0; i < PASSI; i++) {
   const r = await page.evaluate(() => window.__CPM_CAREER.step()); await sleep(200);
   schermo.push(...await page.evaluate(() => document.body.innerText.split('\n').map(x => x.trim()).filter(x => x.length >= 20)));
@@ -56,17 +63,20 @@ for (let i = 0; i < PASSI; i++) {
   await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(60);
   if (r === 'seasonEnd' || String(r).startsWith('error')) break;
 }
-const T = await page.evaluate(() => window.__T1426S || {});
+const Tp = await page.evaluate(() => window.__T1426S || {});
+for (const [k, v] of Object.entries(Tp)) T[k + (ci ? '·' + CA.naz : '')] = v;
+await page.close();
+}
 await browser.close(); srv.close();
 const trov = []; const vedi = (src, t) => { for (const [k, m] of errori1426(t)) trov.push({ k, m, src, t: String(t).slice(0, 140) }); };
 enumA.forEach(t => { vedi('enum', t); if (/^ERRORE /.test(t)) trov.push({ k: 'eccezione nel generatore', m: t.slice(7, 60), src: 'enum', t }); }); schermo.forEach(t => vedi('schermo', t));
-let nT = 0; for (const [s, v] of Object.entries(T)) { if (/^19:/.test(s)) continue;/* src/19 = fogli di stile */ for (const t of Object.keys(v)) { nT++; vedi(s, t); } }
+let nT = 0; for (const [s, v] of Object.entries(T)) { if (/^(19|11):/.test(s)) continue;/* src/19 = fogli di stile */ for (const t of Object.keys(v)) { nT++; vedi(s, t); } }
 const tipi = {}; for (const x of trov) { const key = x.k + '|' + x.src + '|' + x.m; if (!tipi[key]) tipi[key] = x; }
-console.log(`[lingua-1426] braccio ${ROSSO ? 'ROSSO' : 'VERDE'} · enumerazione ${enumA.length} testi · carriera ${PASSI} passi: ${nT} testi composti, ${schermo.length} righe a schermo · errori pagina ${errs.length}`);
+console.log(`[lingua-1426] braccio ${ROSSO ? 'ROSSO' : 'VERDE'} · enumerazione ${enumA.length} testi · 2 carriere (Italia, Argentina) da ${PASSI} passi: ${nT} testi composti, ${schermo.length} righe a schermo · errori pagina ${errs.length}`);
 for (const x of Object.values(tipi).slice(0, 40)) console.log('  ✗', x.k.padEnd(26), ('«' + x.m + '»').padEnd(24), x.src.padEnd(8), '|', x.t);
 const enumErr = trov.filter(x => x.src === 'enum').length;
 if (ROSSO) { const ok = enumErr > 0; console.log(ok ? `✅ ROSSO: senza le correzioni ${enumErr} errori nell'enumerazione` : '❌ ROSSO: nessun errore senza le correzioni (il controllo non vede)'); process.exit(ok ? 0 : 1); }
-const cieco = nT < 200 || enumA.length < 500;
+const cieco = nT < 400 || enumA.length < 500;
 const ok = !trov.length && !cieco && !errs.length;
 console.log(ok ? '✅ VERDE: nessun errore d\'italiano nei testi composti' : cieco ? '❌ CIECO: troppo pochi testi raccolti' : `❌ ${Object.keys(tipi).length} errori d'italiano${errs.length ? ' · errori pagina: ' + errs.join(' | ') : ''}`);
 process.exit(ok ? 0 : 1);

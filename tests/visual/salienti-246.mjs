@@ -209,7 +209,7 @@ async function percorso(P, rosso) {
         : (p => p.evaluate(() => { const e = (JSON.parse(localStorage.getItem('cpm-v3') || '{}').player || {}).euroMondiale; return !!e && (e.groupMatchIdx | 0) >= 1; }));
     }
     out.pp = !!(r && r.pp && !r.fuoriPre); out.r = r;
-    out.tasto = out.pp && r.solo && /solo le tue azioni/.test(r.nota) && r.bottoni.some(b => /^Gioca solo i momenti salienti$/.test(b));
+    out.tasto = out.pp && r.solo && /solo le tue azioni/i.test(r.nota)/* [giro 1375] dal 21/12 (prepartita senza scroll, e6310aa8) la nota comincia con la maiuscola */ && r.bottoni.some(b => /^Gioca solo i momenti salienti$/.test(b));
     out.fuori = fuori;
     if (out.tasto) out.g = await gioca(A.page, { finoAlFischio: fischio, registrata });
   } catch (e) { out.err = String(e.message).slice(0, 180); }
@@ -237,7 +237,7 @@ async function panchina(rosso) {
     r = await daPrompt(A.page, A.W, null, fuori, CAL0); } catch (e) { r = { nonGiudicato: String(e.message).slice(0, 120) }; }
   await A.b.close(); A.srv.close();
   const g = r && r.pp && /panchina/.test(r.ingresso || '');
-  return { nome: 'panchina (prompt): il tasto c\'e\' nella pre-partita (giro 253) e solo li\'', ok: g && r.solo && /solo le tue azioni/.test(r.nota) && fuori.length === 0, info: g ? `bottoni ${J(r.bottoni)} · fuori ${J(fuori)}` : `NON GIUDICATO: ${J(r).slice(0, 160)}` };
+  return { nome: 'panchina (prompt): il tasto c\'e\' nella pre-partita (giro 253) e solo li\'', ok: g && r.solo && /solo le tue azioni/i.test(r.nota)/* [giro 1375] dal 21/12 (prepartita senza scroll, e6310aa8) la nota comincia con la maiuscola */ && fuori.length === 0, info: g ? `bottoni ${J(r.bottoni)} · fuori ${J(fuori)}` : `NON GIUDICATO: ${J(r).slice(0, 160)}` };
 }
 
 async function braccio(rosso) {

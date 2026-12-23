@@ -15,7 +15,11 @@ const AP = { campDone: true, presidentModalSeason: 3, jerseyNumSeason: 3, drawSe
 const salva = (w) => { const s = 64; return { name: 'Marco Sonda', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: 3, week: w, weekLived: false, age: 21, ovr: s, tutorialDone: true, position: 'ATT',
   club: ALA, stats: { 'velocità': s, tecnica: s, fisico: s, 'mentalità': s, tiro: s, passaggio: s, dribbling: s, posizionamento: s },
   form: 65, morale: 65, fatigue: 10, coachTrust: 65, popularity: 30, contract: { duration: 3, wage: 3000, expiresAtSeason: 6 }, matchHistory: [], bankBalance: 20000, u18Seasons: 1,
-  history: [], worldMemory: [], rival: null, totalMatches: 50, totalGoals: 12, log: [], hasAgent: true, agent: { name: 'Agente Prova', skill: 60 }, ...AP }; };
+  history: [], worldMemory: [], rival: null, totalMatches: 50, totalGoals: 12, log: [], hasAgent: true, agent: { name: 'Agente Prova', skill: 60 },
+  /* [giro 1375] mercato di questa stagione gia' chiuso: nella finestra estiva (W1-5) un'offerta spontanea esce dal dado (_rnd745) e apre la saga di mercato,
+     una fermata giusta della corsa ma estranea a questa prova. Ogni giro che aggiunge un sorteggio sposta la sequenza: sul treno del 23/12 la saga e' uscita
+     alla W3 prima della finestra pop224 (verde A rosso). Una saga gia' consegnata non ha card e non ferma (condizione della home, giro 163). */
+  transferSaga: { season: 3, week: 1, club: 'FC Prova', delivered: true, tone: null }, ...AP }; };
 const srv = await startServer(); const port = srv.address().port; const browser = await launchBrowser();
 async function corsa(w, apri, flag) {
   const page = await browser.newPage({ viewport: { width: 412, height: 900 } }); await installCdnRoutes(page);

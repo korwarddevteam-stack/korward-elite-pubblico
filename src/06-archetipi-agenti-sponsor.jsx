@@ -554,7 +554,7 @@ function valutaClubAgente(p,clubId){
   if(!club)return{esito:"no",testo:"Non conosco questo club."};
   const cur=_p.club||{};const curP=+cur.p||60;const ovr=+_p.ovr||60;const S=+_p.season||1;const M=+_p.totalMatches||0;
   const out={club,esito:"no",testo:"",ovrServe:null};
-  if(cur.id===club.id){out.esito="gia";out.testo=`Ci giochi già, nel ${club.n}. Goditela: è una cosa che capita a pochi.`;return out;}
+  if(cur.id===club.id){out.esito="gia";out.testo=`Ci giochi già, ${artClub1426(club.n,"in")}. Goditela: è una cosa che capita a pochi.`;return out;}
   if((_p.proStatus||"u18")!=="pro"){out.testo="Prima devi diventare professionista. In Primavera il mercato lo decide il campo, non io.";return out;}
   if(_p.loan){out.testo="Sei in prestito: finché non rientri al club madre non posso trattare con nessuno.";return out;}
   if(_p.retireAnnounced===S){out.testo="Hai annunciato il ritiro: nessun club ingaggia chi a fine stagione appende gli scarpini.";return out;}
@@ -563,18 +563,18 @@ function valutaClubAgente(p,clubId){
   if(!cred){
     let o2=null;for(let o=ovr+1;o<=99;o++){if(transferCredibility(o,S,M,club.p,curP)){o2=o;break;}}
     out.esito="nonora";out.ovrServe=o2;
-    out.testo=o2?`Oggi il ${club.n} non ti prende: è un club di prestigio ${club.p} e cerca giocatori più pronti. Quando arrivi intorno a ${o2} di valutazione, la chiamata la faccio io.`
-      :`Oggi il ${club.n} non ti prende: vogliono vederti ancora qualche stagione tra i professionisti. Continua così e ci riproviamo.`;
+    out.testo=o2?`Oggi ${artClub1426(club.n,"")} non ti prende: è un club di prestigio ${club.p} e cerca giocatori più pronti. Quando arrivi intorno a ${o2} di valutazione, la chiamata la faccio io.`
+      :`Oggi ${artClub1426(club.n,"")} non ti prende: vogliono vederti ancora qualche stagione tra i professionisti. Continua così e ci riproviamo.`;
     return out;}
   const val=+_p.value||0,cassa=cassaClubAg(club);
   if(!_scadeAg(_p)&&val>cassa){
     out.esito="nonora";out.costo=true;
-    out.testo=`Il livello ce l'hai, ma il tuo cartellino (circa ${val.toFixed(1)} milioni) è troppo per le casse del ${club.n} (circa ${cassa} milioni). Diventa possibile quando il contratto va in scadenza: a parametro zero ti prendono volentieri.`;
+    out.testo=`Il livello ce l'hai, ma il tuo cartellino (circa ${val.toFixed(1)} milioni) è troppo per le casse ${artClub1426(club.n,"di")} (circa ${cassa} milioni). Diventa possibile quando il contratto va in scadenza: a parametro zero ti prendono volentieri.`;
     return out;}
   out.esito="si";
   const giu=club.p<=curP-8;const quando=prossimaFinestraAg(_p);
   out.ora=quando==="adesso";
-  out.testo=`Si può fare. Il ${club.n} ha il livello giusto per te${giu?": è un passo indietro sportivo, ma se è quello che vuoi ha senso":""}.`
+  out.testo=`Si può fare. ${cap1426(artClub1426(club.n,""))} ha il livello giusto per te${giu?": è un passo indietro sportivo, ma se è quello che vuoi ha senso":""}.`
     +(out.ora?" Il mercato è aperto: li chiamo adesso.":` Li chiamo ${quando}.`);
   return out;}
 /* i campionati esteri: le prime divisioni con una bandiera diversa da quella del tuo club (le seconde restano il ripiego delle proposte) */
@@ -624,7 +624,7 @@ function ritornoAg(p){
   if((_p.proStatus||"u18")!=="pro"||(+_p.age||0)<30||_p.loan||!_p.hasAgent)return null;
   const cuore=_p.cuoreClub&&typeof CLUBS!=="undefined"?CLUBS.find(c=>c.id===_p.cuoreClub):null;
   if(cuore&&_p.club&&_p.club.id===cuore.id)return null;
-  if(cuore)return{tipo:"cuore",club:cuore,testo:`Hai ${_p.age} anni. Se un giorno vuoi chiudere al ${cuore.n}, la squadra che tifavi da bambino, è il momento di parlarne.`};
+  if(cuore)return{tipo:"cuore",club:cuore,testo:`Hai ${_p.age} anni. Se un giorno vuoi chiudere ${artClub1426(cuore.n,"a")}, la squadra che tifavi da bambino, è il momento di parlarne.`};
   return{tipo:"scegli",club:null,testo:`Hai ${_p.age} anni. C'è una squadra a cui sei legato da bambino? Se vuoi tornare a casa, dimmi quale.`};}
 /* il contatto: l'offerta vera, dal generatore di sempre, sul club della pista (null se oggi non si puo') */
 function contattoClubAgente(p,clubId){
@@ -936,8 +936,8 @@ function strade438(p){
   const casa=primoC||scegli(vic(casaL,cp-10,cp+2),"casa");
   return[
     {id:"cuore",e:"❤️",t:"Chiudere nel club del cuore",club:cuore,d:cuore?(cuore.id===cur.id?"Resti nel club dove hai giocato più stagioni: un rinnovo breve per chiudere lì.":"Torni dove hai lasciato il cuore: lì ti aspettano da anni."):"Non hai ancora un club del cuore."},
-    {id:"estero",e:"✈️",t:"Un'avventura all'estero",club:estero,d:estero?("Un campionato nuovo, una lingua nuova: il "+estero.n+" ti offre un ingaggio più alto."):"Nessun club all'estero ti cerca."},
-    {id:"casa",e:"🏠",t:"Tornare a casa",club:casa,d:casa?(primoC?"Il club dove hai cominciato da professionista ti rivuole.":"Un club del tuo paese, vicino alla famiglia: il "+casa.n+"."):"Nessun club del tuo paese ti cerca."}];
+    {id:"estero",e:"✈️",t:"Un'avventura all'estero",club:estero,d:estero?("Un campionato nuovo, una lingua nuova: "+artClub1426(estero.n,"")+" ti offre un ingaggio più alto."):"Nessun club all'estero ti cerca."},
+    {id:"casa",e:"🏠",t:"Tornare a casa",club:casa,d:casa?(primoC?"Il club dove hai cominciato da professionista ti rivuole.":"Un club del tuo paese, vicino alla famiglia: "+artClub1426(casa.n,"")+"."):"Nessun club del tuo paese ti cerca."}];
 }
 /* l'offerta della strada scelta (null se la strada e' il rinnovo col club attuale: lo gestisce la trattativa) */
 function offerta438(p,strada){try{const S=strade438(p).find(x=>x.id===strada);if(!S||!S.club)return null;

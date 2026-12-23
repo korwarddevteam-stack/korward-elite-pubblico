@@ -958,7 +958,7 @@ function exCompagno437(p,opp){try{if(_no437()||!p||!opp)return null;const oid=op
 function applicaPartenze437(p,newSeason,newTeammates){
   const L=partenze437(p,newSeason);if(!L.length)return{teammates:newTeammates};
   const tms=(newTeammates||[]).map(n=>{const o=L.find(x=>x.arch===n.archetype&&x.nome!==n.name);return o?{...n,bond:40,bondMilestones:[]}:n;});
-  const diario=L.map(x=>({season:p.season||1,week:38,type:"story",e:x.tipo==="ritiro"?"👋":"✈️",headline:x.tipo==="ritiro"?(x.nome+" si ritira a "+x.eta+" anni"):(x.nome+" passa al "+x.club),body:saluto437(x),color:"#0891b2"}));
+  const diario=L.map(x=>({season:p.season||1,week:38,type:"story",e:x.tipo==="ritiro"?"👋":"✈️",headline:x.tipo==="ritiro"?(x.nome+" si ritira a "+x.eta+" anni"):(x.nome+" passa "+artClub1426(x.club,"a")),body:saluto437(x),color:"#0891b2"}));
   return{teammates:tms,saluti437:{s:newSeason,list:L,letto:false},exCompagni437:[...(p.exCompagni437||[]),...L].slice(-12),diario};
 }
 /* [PO-437] i saluti di inizio stagione: chi si e' ritirato e chi e' stato ceduto, con le sue parole. Un tocco e la card si chiude (morale +2). */
@@ -971,7 +971,7 @@ function CardSaluti437({player,onChiudi}){
         <div style={{flexShrink:0}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={x.nome} larg={40}/>;}catch(_e){return null;}})()}</div>
         <div style={{flex:1,minWidth:0}}>
           <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{x.tipo==="ritiro"?"👋 ":"✈️ "}{x.nome} <span style={{fontSize:FS.caption,color:TH.muted,fontWeight:FW.medium}}>· {ar.name||"Compagno"} · {x.eta} anni</span></div>
-          <div style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>{x.tipo==="ritiro"?"Si ritira dopo l'ultima stagione al "+x.da+".":"Ceduto al "+x.club+": lo ritroverai da avversario."}</div>
+          <div style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>{x.tipo==="ritiro"?"Si ritira dopo l'ultima stagione al "+x.da+".":"Ceduto "+artClub1426(x.club,"a")+": lo ritroverai da avversario."}</div>
           <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.4,marginTop:4,fontStyle:"italic"}}>{saluto437(x)}</div>
         </div></div>);})}
     <Btn v="outline" fw onClick={onChiudi} style={{marginTop:8}}>Ricambia il saluto</Btn>

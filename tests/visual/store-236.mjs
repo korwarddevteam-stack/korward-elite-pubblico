@@ -61,7 +61,7 @@ function parteS(R, distDir) {
       if (!m.name || !m.short_name || !m.start_url) pb.push(mf + ': name/short_name/start_url');
       for (const ic of m.icons || []) { nIc++; if (/maskable/.test(ic.purpose || '')) mask++;
         /* percorsi del SITO (manifest TWA): /Carrier-manager-/x → x; /Carrier-manager-/twa/x → twa/icone/x (copia di deploy-pages.yml) */
-        const sito = ic.src.replace(/^\/Carrier-manager-\//, ''); const daSito = /^twa\//.test(sito) ? sito.replace(/^twa\//, 'twa/icone/') : sito;
+        const sito = ic.src.replace(/^\/Carrier-manager-\//, '').replace(/^\//, '');/* [giro 1375] il sito vive alla radice (manifest «/twa/…» dal 15/12, nuovo indirizzo): si toglie anche la sola barra iniziale */ const daSito = /^twa\//.test(sito) ? sito.replace(/^twa\//, 'twa/icone/') : sito;
         const f = [path.join(base, ic.src), path.join(R, ic.src.replace(/^(\.\.\/)+/, '')), path.join(R, daSito)].find(x => fs.existsSync(x));
         if (!f) { pb.push(mf + ': manca ' + ic.src); continue; } const p = png(f);
         if (!p || `${p.w}x${p.h}` !== ic.sizes) pb.push(`${mf}: ${ic.src} dichiara ${ic.sizes}, misura ${p ? p.w + 'x' + p.h : 'non PNG'}`); } }

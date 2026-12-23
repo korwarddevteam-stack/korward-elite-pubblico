@@ -1,0 +1,45 @@
+name: Sequenza della cronaca (giro 1425)
+# [giro 1425, PO-1652] match-sequence sul vagone dei giri 1397-1398 (seconda voce 6 -> 16 frasi per zona): in sessione la prima corsa
+# e' uscita «cieca» su un confronto e la seconda e' stata interrotta da un riavvio. Qui due corse su macchine diverse + i due guardiani
+# del vagone. Solo misura. Parte al push di questo file sul ramo del giro, o a mano.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/project-thread-grbl3n']
+    paths: ['.github/workflows/cronaca-1425.yml']
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        lavoro: [match-sequence-1, match-sequence-2, commento-1398, voci-1397]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati (modelli 3D fuori dal repo pubblico)
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze di tests/visual
+        working-directory: tests/visual
+        run: npm install --no-audit --no-fund
+      - name: Chromium
+        working-directory: tests/visual
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Guardiano
+        working-directory: tests/visual
+        run: |
+          case "${{ matrix.lavoro }}" in
+            match-sequence-*) npm run -s match-sequence ;;
+            *) npm run -s "${{ matrix.lavoro }}" ;;
+          esac

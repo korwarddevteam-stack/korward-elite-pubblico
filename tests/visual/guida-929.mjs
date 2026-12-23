@@ -70,7 +70,9 @@ try {
   await page.evaluate(() => { window.__G929 = { hl: 0, primaScena: null, tip: null }; const G = window.__G929;
     setInterval(() => { const f = window.__CPM_PHASE ? window.__CPM_PHASE() : null; const t = !!document.querySelector('[data-cpm="sugg929"][data-sugg929="saliente"]');
       if (t && /^hl_/.test(String(f))) G.hl++; if (t && !G.tip) G.tip = { f, at: Date.now() }; if (/^hl_/.test(String(f)) && !G.primaScena) G.primaScena = { at: Date.now() }; }, 20); });
-  for (let i = 0; i < 80; i++) { const f = await fase(); if (f === 'playing') break;
+  /* [giro 1375] si aspetta l'evento (gioco fluido) fino a 150 s, non 80 giri da mezzo secondo: sul runner lento del treno grande
+     (22/12) l'ingresso in campo non era finito in 40 s e la prova diceva «non in gioco fluido» */
+  for (const t0 = Date.now(); Date.now() - t0 < 150000;) { const f = await fase(); if (f === 'playing') break;
     await page.evaluate(() => { const B = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null && /^(Gioca la partita|Vedi le formazioni|Continua|Avanti|Vai in campo|In campo|Entra in campo|Ingresso in campo)/i.test((x.textContent || '').trim())); const b = B[B.length - 1]; if (b) b.click(); }).catch(() => {});
     await sleep(500); }
   ok((await fase()) === 'playing', 'la partita e\' in gioco fluido');
