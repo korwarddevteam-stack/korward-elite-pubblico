@@ -233,7 +233,8 @@ const sponsorView=(p)=>{try{
   if(!t)return null;
   const seed=hashStr((p.name||"x")+"_sp_"+t.k+"_"+Math.floor((sn-1)/3));
   const brand=t.brands[seed%t.brands.length];
-  const weekly0=Math.round(t.wk*(0.9+((seed>>>3)%21)/100));/* [7.147.0] >>> (con segno il jitter poteva diventare negativo) */
+  const _cp1518=(p.club&&p.club.p)||60;const _pm1518=(typeof window!=="undefined"&&window.__CPM_NO_G1518S)?1:(_cp1518>=90?1.4:_cp1518>=80?1.2:_cp1518>=70?1.0:_cp1518>=60?0.85:_cp1518>=50?0.70:0.55);/* [giro 1518, scelta Antonio 23/12 «Anche dal prestigio del club»] stessa scala degli ingaggi (_ovrToWageWeekly133): x0,55 nei club piccoli, x1,4 nei grandi. Vale per le offerte nuove: i contratti firmati restano. Rosso __CPM_NO_G1518S */
+  const weekly0=Math.round(t.wk*(0.9+((seed>>>3)%21)/100)*_pm1518);/* [7.147.0] >>> (con segno il jitter poteva diventare negativo) */
   if(!_sg859)return{tier:t.k,e:t.e,label:t.n,brand,weekly:weekly0};
   const f=fattoreSeguaci859(_sg859.n,t);/* [giro 859] l'offerta guarda il contatore: fra x0,8 e x1,5 */
   return{tier:t.k,e:t.e,label:t.n,brand,weekly:Math.round(weekly0*f),seg859:{n:_sg859.n,f,prima:pop<(t.min-shift)}};
