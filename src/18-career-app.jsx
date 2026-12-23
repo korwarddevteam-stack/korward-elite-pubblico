@@ -13414,7 +13414,7 @@ const getThisWeekMatchday=()=>{
                 </div>
                 <div style={{marginBottom:_isGB?8:0}}>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:2}}>
-                    <span style={{fontSize:FS.caption,fontWeight:700,color:"#4338ca"}}>🏅 MVP Stagione</span>
+                    <span data-cpm="mvp1432" style={{fontSize:FS.caption,fontWeight:700,color:(typeof window!=='undefined'&&window.__CPM_NO_G1432)?"#4338ca":TH.txBlue}}>🏅 MVP Stagione</span>{/* [giro 1432 · PO-1659] indaco scuro su fondo scuro: contrasto 2,1. Ora l'azzurro chiaro del tema (come «Giovane dell'Anno» usa il viola chiaro). Rosso __CPM_NO_G1432 */}
                     <span style={{fontSize:FS.caption,color:TH.muted}}>{_g} gol · {_a} assist · OVR {_ovr}</span>
                   </div>
                   {_bar(_mvpPct,"#6366f1")}
