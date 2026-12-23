@@ -1557,6 +1557,28 @@ function _ringhiera1672(){const m=new THREE.MeshLambertMaterial({color:0xb4bac2,
     sh.fragmentShader=_GL1672+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float dc=length(cameraPosition-vP72),aa=0.012+dc*0.0014,y=vO72.y;float cm=1.0-smoothstep(0.045,0.045+aa,abs(y-0.44));float co=1.0-smoothstep(0.018,0.018+aa,min(abs(y-0.16),abs(y+0.12)));float mo=1.0-smoothstep(0.035,0.035+aa,abs(fract(vO72.x/1.5)-0.5)*1.5);float fi=1.0-smoothstep(0.03,0.03+aa,abs(y+0.42));float vic=1.0-smoothstep(30.0,90.0,dc);diffuseColor.a=max(max(cm,fi*0.9),max(co*0.75,mo*0.9)*vic+0.16*(1.0-vic))*0.95+0.05;}');};
   m.customProgramCacheKey=()=>'ringhiera1672';return m;}
 
+/* [giro 1673 PO-1900] CIELO E RIFLETTORI. Il cielo di giorno era una tinta unita, quello di notte un nero con puntini tutti uguali; negli stadi con le
+   luci sul tetto le testate erano scatole bianche appese nel cielo degli angoli, dove il tetto non c'e'; l'alone era un disco grigio. Il cielo si
+   dipinge una volta sola nella tela del fondale (nessun costo per fotogramma). Generatore suo: il profilo della citta' resta quello di prima.
+   Rosso __CPM_NO_G1673. */
+const _g1673=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1673);
+function cielo1673(x,W,hz,tod,wfx,seme){
+  let sd=(Math.abs(seme|0)*31+77)>>>0||7;const r=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;};
+  const notte=tod!=="day"&&tod!=="dusk",cop=/rain|storm|snow/.test(wfx||""),info={nuvole:0,stelle:0,luna:false};if(wfx==="fog")return info;
+  const puf=c=>{const k=document.createElement("canvas");k.width=k.height=64;const g=k.getContext("2d"),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,"rgba("+c+",0.55)");q.addColorStop(0.45,"rgba("+c+",0.30)");q.addColorStop(1,"rgba("+c+",0)");g.fillStyle=q;g.fillRect(0,0,64,64);return k;};
+  const dis=(k,cx,cy,w,h)=>{x.drawImage(k,cx-w/2,cy-h/2,w,h);if(cx<w)x.drawImage(k,cx-w/2+W,cy-h/2,w,h);if(cx>W-w)x.drawImage(k,cx-w/2-W,cy-h/2,w,h);};
+  if(notte&&!cop){
+    for(let i=0;i<620;i++){const y=Math.pow(r(),1.25)*(hz-90),m=Math.pow(r(),5),a=(0.16+0.75*m)*(1-0.75*y/hz),cx=r()*W,c=r()<0.2?"255,226,190":r()<0.4?"190,212,255":"236,240,255";x.fillStyle="rgba("+c+","+a.toFixed(2)+")";const d=0.8+1.3*m;x.beginPath();x.arc(cx,y,d,0,6.29);x.fill();info.stelle++;
+      if(m>0.72){x.fillStyle="rgba("+c+",0.07)";x.beginPath();x.arc(cx,y,d*2.1,0,6.29);x.fill();}}
+    const lx=(0.12+r()*0.76)*W,ly=70+r()*70,R=15,g=x.createRadialGradient(lx,ly,R*0.8,lx,ly,R*7);g.addColorStop(0,"rgba(214,226,255,0.34)");g.addColorStop(0.3,"rgba(190,208,255,0.10)");g.addColorStop(1,"rgba(190,208,255,0)");x.fillStyle=g;x.fillRect(lx-R*7,ly-R*7,R*14,R*14);
+    x.fillStyle="#eef1f6";x.beginPath();x.arc(lx,ly,R,0,6.29);x.fill();x.save();x.beginPath();x.arc(lx,ly,R,0,6.29);x.clip();for(let i=0;i<9;i++){x.fillStyle="rgba(150,160,180,"+(0.14+r()*0.16).toFixed(2)+")";x.beginPath();x.arc(lx+(r()-0.5)*R*1.6,ly+(r()-0.5)*R*1.6,2+r()*4,0,6.29);x.fill();}x.restore();info.luna=true;}
+  const col=cop?(notte?["26,30,42","44,48,62"]:tod==="dusk"?["84,62,78","138,98,98"]:["132,143,156","186,194,204"]):notte?["14,20,38","40,48,70"]:tod==="dusk"?["112,52,78","255,176,120"]:["176,196,216","255,255,255"];
+  const om=puf(col[0]),lu=puf(col[1]),N=cop?46:notte?9:17;
+  for(let i=0;i<N;i++){const lont=r(),cy=cop?40+r()*(hz-110):60+Math.pow(lont,0.8)*(hz-190),sc=(cop?1.5:1)*(1.15-0.75*cy/hz),w=(150+r()*210)*sc,cx=r()*W,n=cop?16:22;x.globalAlpha=(cop?0.62:notte?0.42:0.80)*Math.min(1,cy/70);
+    for(let q=0;q<n;q++){const t=r()*2-1,al=(1-t*t),px=cx+t*w*0.5,py=cy-r()*al*w*0.17,d=(0.16+r()*0.20)*w*(0.5+0.5*al);dis(om,px,py+d*0.16,d*1.5,d*0.62);dis(lu,px,py-d*0.05,d*1.3,d*0.60);}info.nuvole++;}
+  if(!cop&&!notte)for(let i=0;i<7;i++){const cy=30+r()*150,cx=r()*W;x.globalAlpha=0.22;for(let q=0;q<9;q++)dis(lu,cx+q*26+r()*18,cy-q*2.2+r()*7,120+r()*90,7+r()*8);}/* velature alte */
+  x.globalAlpha=1;return info;}
+
 function getStadiumPalette(club){
   // Helper: hex string/number → {r,g,b} 0-1
   const toRGB=h=>{const n=typeof h==='string'?parseInt(h.replace('#',''),16):h;return{r:((n>>16)&255)/255,g:((n>>8)&255)/255,b:(n&255)/255};};
@@ -2054,6 +2076,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     return t;
   }catch(_e){return null;}})();
   const frontRows=[];
+  const _gronde1673=[];/* [giro 1673] fili delle coperture vere: le testate a tetto stanno li' */
   const _tst2112=[];/* [giro hl2112 N] profili delle tribune per le testate */
   const addStand=(cx,cz,rotY,standW,standD,standH,crowdObj,frontFill,isHome,isAway,opts)=>{
     opts=opts||{};const _nt=opts.tiers||2,_roofOn=opts.roofOn!==false;// anelli variabili + tetto per-settore (S2)
@@ -2165,7 +2188,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
         const under=new THREE.Mesh(new THREE.PlaneGeometry(standW+7.6,_dp*0.96),_roofDarkM);
         under.position.set(0,_rTop-0.34+Math.sin(_slope)*_dp*0.5,_zBack-_dp/2);under.rotation.x=Math.PI/2+_slope;g.add(under);
         /* fascia di gronda sul filo (bordo visibile dalla broadcast) */
-        const fascia=new THREE.Mesh(new THREE.BoxGeometry(standW+8,1.1,0.35),stM);
+        const fascia=new THREE.Mesh(new THREE.BoxGeometry(standW+8,1.1,0.35),stM);_gronde1673.push({g,y:_rTop+0.65,z:_zFront,w:standW});
         fascia.position.set(0,_rTop+0.1,_zFront);g.add(fascia);
         /* [7.439.0 collaudo PO «tralicci sulle coperture brutti e senza senso»] le aste diagonali
            spuntavano SOPRA la falda dalle inquadrature basse. Ora CENTINE sotto-falda: costole
@@ -2536,13 +2559,27 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      Di notte (stadCfg.notte206) ogni testata ha il suo alone (sprite additivo, la stessa trama del giro 23: una texture sola, nessuna
      luce nuova) e gli aloni delle torri moderne sono piu' larghi e pieni. Testimone __CPM_FARI206 (teste, aloni). */
   const _N206=!!stadCfg.notte206;let _nAl206=0;
-  const _alone206=(ax,ay,az,aw,aop)=>{try{if(!buildStadium._alone23){const c=document.createElement('canvas');c.width=c.height=128;const g2=c.getContext('2d');const rg=g2.createRadialGradient(64,64,0,64,64,64);
+  const _a73=_g1673(),_giorno73=_a73&&stadCfg.tod1673==="day";
+  /* bagliore: nucleo stretto, caduta esponenziale e sei raggi sottili — niente disco dal bordo netto */
+  const _tAlone1673=()=>{const n=128,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),D=g.createImageData(n,n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=(x+0.5)/n*2-1,v=(y+0.5)/n*2-1,d=Math.hypot(u,v),a=Math.atan2(v,u),b=Math.max(0,1-d);
+    const f=Math.min(1,(0.85*Math.exp(-d*9)+0.24*Math.exp(-d*3.1)+0.30*Math.pow(Math.abs(Math.cos(a*3)),60)*Math.exp(-d*4))*Math.min(1,b*2.4)),i=4*(y*n+x);D.data[i]=255;D.data[i+1]=246;D.data[i+2]=222;D.data[i+3]=Math.round(255*f);}g.putImageData(D,0,0);return new THREE.CanvasTexture(c);};
+  const _alone206=(ax,ay,az,aw,aop)=>{try{if(!buildStadium._alone23&&_a73)buildStadium._alone23=_tAlone1673();if(!buildStadium._alone23){const c=document.createElement('canvas');c.width=c.height=128;const g2=c.getContext('2d');const rg=g2.createRadialGradient(64,64,0,64,64,64);
       rg.addColorStop(0,'rgba(255,248,225,0.95)');rg.addColorStop(0.25,'rgba(255,240,200,0.45)');rg.addColorStop(1,'rgba(255,240,200,0)');g2.fillStyle=rg;g2.fillRect(0,0,128,128);buildStadium._alone23=new THREE.CanvasTexture(c);}
     const s=new THREE.Sprite(new THREE.SpriteMaterial({map:buildStadium._alone23,color:lightColor,transparent:true,opacity:aop,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
     s.position.set(ax,ay,az);s.scale.set(aw,aw*0.78,1);s.userData.alone206=true;scene.add(s);_nAl206++;}catch(_e206){}};
   const _roofLit=_onRoof?[[-sideX*0.7,-endZ+3,1],[sideX*0.7,-endZ+3,1],[-sideX*0.7,endZ-3,1],[sideX*0.7,endZ-3,1],
                           [-sideX+4,-endZ+4,0],[sideX-4,-endZ+4,0],[-sideX+4,endZ-4,0],[sideX-4,endZ-4,0]]:_towPos;
-  if(_onRoof){try{
+  let _banchi73=0;
+  if(_onRoof&&_a73&&_gronde1673.length){try{/* [giro 1673] due testate per copertura, montate sul filo vero della falda: telaio scuro e due file di fari tondi volti al campo (due disegni in tutto) */
+    const nx=9,ny=2,B=[];scene.updateMatrixWorld(true);for(const q of _gronde1673){q.g.updateMatrixWorld(true);for(const k of(q.w<34?[0]:[-0.27,0.27]))B.push([q,k*q.w]);}
+    const tel=new THREE.InstancedMesh(new THREE.BoxGeometry(8.2,1.7,0.34),new THREE.MeshLambertMaterial({color:0x20242b}),B.length),far=new THREE.InstancedMesh(new THREE.CircleGeometry(0.33,14),new THREE.MeshBasicMaterial({color:_giorno73?0xd6dce2:0xfff6dc}),B.length*nx*ny);
+    const L=new THREE.Matrix4(),M=new THREE.Matrix4(),O=new THREE.Matrix4(),v=new THREE.Vector3();let n=0;
+    B.forEach(([q,x],i)=>{L.makeRotationFromEuler(new THREE.Euler(0.42,Math.PI,0,'YXZ'));L.setPosition(x,q.y+0.85,q.z-0.25);M.multiplyMatrices(q.g.matrixWorld,L);tel.setMatrixAt(i,M);
+      for(let a=0;a<nx;a++)for(let b=0;b<ny;b++){O.makeTranslation((a-(nx-1)/2)*0.88,(b-0.5)*0.78,0.19);O.premultiply(M);far.setMatrixAt(n++,O);}
+      if(_N206){v.set(0,0,4).applyMatrix4(M);_alone206(v.x,v.y,v.z,20,0.9);}});
+    tel.frustumCulled=far.frustumCulled=false;tel.name='telai1673';far.name='fari1673';scene.add(tel);scene.add(far);_banchi73=B.length;
+  }catch(_e73){_banchi73=0;}}
+  if(_onRoof&&!_banchi73){try{
     const _ledG=new THREE.BoxGeometry(1.5,0.34,0.5),_ledM=new THREE.MeshBasicMaterial({color:0xfffdf2});
     const _pts=[];const _stepX=Math.max(3,(sideX*2)/16),_stepZ=Math.max(3,(endZ*2)/10);
     for(let x=-sideX;x<=sideX;x+=_stepX){_pts.push([x,-endZ+2.2,0]);_pts.push([x,endZ-2.2,0]);}
@@ -2564,9 +2601,9 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     const a=irr(_fH2+dy),b=irr(floodH2+dy);return b>0?a/b:1;};
   _roofLit.forEach(([x,z,_dir])=>{
     if(_onRoof){// bank luminosi sul bordo del tetto (stadi moderni): niente pali
-      const head=new THREE.Mesh(new THREE.BoxGeometry(_dir?7:3.2,0.9,_dir?2.2:3.2),new THREE.MeshBasicMaterial({color:0xfffff0}));
-      head.position.set(x,endH+4.2,z);scene.add(head);
-      if(_N206)_alone206(x,endH+4.4,z,_dir?19:10,_dir?0.85:0.6);
+      if(!_banchi73){const head=new THREE.Mesh(new THREE.BoxGeometry(_dir?7:3.2,0.9,_dir?2.2:3.2),new THREE.MeshBasicMaterial({color:0xfffff0}));
+      head.position.set(x,endH+4.2,z);scene.add(head);}
+      if(_N206&&!_banchi73)_alone206(x,endH+4.4,z,_dir?19:10,_dir?0.85:0.6);
       if(_dir){const spot=new THREE.SpotLight(lightColor,1.4,180,Math.PI/5,0.3,1.2);
         spot.position.set(x,endH+5,z);spot.target.position.set(0,0,0);scene.add(spot);scene.add(spot.target);}
       else{const fl=new THREE.PointLight(lightColor,0.50,280);fl.position.set(x,endH+4,z);scene.add(fl);}
@@ -2592,7 +2629,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
          quindi un materiale condiviso si scurisce una volta sola. Rosso __CPM_NO_G497: una copia per torre, come prima. */
       const _sh=(_g497&&_tm497)||{mastM:new THREE.MeshLambertMaterial({color:0x5b6270}),mastG:new THREE.CylinderGeometry(0.28,0.62,floodH2,12),
         frameG:new THREE.BoxGeometry(_gw+0.3,_gh+0.3,0.32),frameM:new THREE.MeshLambertMaterial({color:0x22262e}),neckG:new THREE.BoxGeometry(0.5,0.9,0.5),
-        lampG:new THREE.CircleGeometry(Math.min(_cw,_ch)*0.36,14),lampM:new THREE.MeshBasicMaterial({color:0xfff4d6})};if(_g497)_tm497=_sh;
+        lampG:new THREE.CircleGeometry(Math.min(_cw,_ch)*0.36,14),lampM:new THREE.MeshBasicMaterial({color:_giorno73?0xd6dce2:0xfff4d6})};if(_g497)_tm497=_sh;
       const _mastM=_sh.mastM;
       const mast=new THREE.Mesh(_sh.mastG,_mastM);mast.position.set(x,floodH2/2,z);mast.userData.faro492="palo";mast.userData.torre497=1;scene.add(mast);
       const frame=new THREE.Mesh(_sh.frameG,_sh.frameM);
@@ -2603,11 +2640,11 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       for(let rr=0;rr<_rows;rr++)for(let cc2=0;cc2<_cols;cc2++){const _off=new THREE.Vector3((cc2+0.5-_cols/2)*_cw,(rr+0.5-_rows/2)*_ch,0.17).applyQuaternion(_fq);
         _pm.makeRotationFromQuaternion(_fq);_pm.setPosition(x+_off.x,floodH2+_gh/2+_off.y,z+_off.z);lamps.setMatrixAt(_li++,_pm);}
       lamps.userData.torre497=1;scene.add(lamps);
-      try{if(!buildStadium._alone23){const c=document.createElement('canvas');c.width=c.height=128;const g2=c.getContext('2d');const rg=g2.createRadialGradient(64,64,0,64,64,64);
+      try{if(!buildStadium._alone23&&_a73)buildStadium._alone23=_tAlone1673();if(!buildStadium._alone23){const c=document.createElement('canvas');c.width=c.height=128;const g2=c.getContext('2d');const rg=g2.createRadialGradient(64,64,0,64,64,64);
           rg.addColorStop(0,'rgba(255,248,225,0.95)');rg.addColorStop(0.25,'rgba(255,240,200,0.45)');rg.addColorStop(1,'rgba(255,240,200,0)');g2.fillStyle=rg;g2.fillRect(0,0,128,128);
           buildStadium._alone23=new THREE.CanvasTexture(c);}
         const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:buildStadium._alone23,color:lightColor,transparent:true,opacity:0.55,depthWrite:false,blending:THREE.AdditiveBlending}));
-        const _hp=new THREE.Vector3(0,0,0.6).applyQuaternion(_fq);halo.position.set(x+_hp.x,floodH2+_gh/2+_hp.y,z+_hp.z);halo.scale.set(_gw*2.6,_gw*2.0,1);if(_N206){halo.scale.multiplyScalar(1.55);halo.material.opacity=0.9;halo.material.fog=false;}halo.userData.alone206=true;_nAl206++;scene.add(halo);}catch(_e){}
+        const _hp=new THREE.Vector3(0,0,0.6).applyQuaternion(_fq);halo.position.set(x+_hp.x,floodH2+_gh/2+_hp.y,z+_hp.z);halo.scale.set(_gw*2.6,_gw*2.0,1);if(_a73&&_N206)halo.scale.multiplyScalar(1.25);if(_N206){halo.scale.multiplyScalar(1.55);halo.material.opacity=0.9;halo.material.fog=false;}halo.userData.alone206=true;_nAl206++;if(_giorno73)halo.material.opacity=0.22;/* di giorno solo un velo */scene.add(halo);}catch(_e){}
     } else if(_latt){
       const _lw=_towerT==="angolari_alte"?1.7:1.2;/* semi-lato base */
       for(const [lx,lz] of [[-1,-1],[1,-1],[-1,1],[1,1]]){
@@ -2652,7 +2689,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     const fl=new THREE.PointLight(lightColor,0.50*_k504(x,z,4,280,1),280);fl.position.set(x+(x>0?-5:5),floodH2+4,z);scene.add(fl);// 3DV-10: 1.0→0.50
   });
   try{if(typeof window!=='undefined'&&window.__CPM_LUCI504&&floodH2!==_fH2)window.__CPM_LUCI504.k=_towPos.map(q=>[+_k504(q[0],q[1],5,180,1.2).toFixed(3),+_k504(q[0],q[1],4,280,1).toFixed(3)]);}catch(_e504k){}
-  try{if(typeof window!=='undefined')window.__CPM_FARI206={notte:_N206,tipo:_onRoof?'tetto':_towerT,teste:_roofLit.length,aloni:_nAl206};}catch(_e206w){}
+  try{if(typeof window!=='undefined')window.__CPM_FARI206={notte:_N206,tipo:_onRoof?'tetto':_towerT,teste:_banchi73||_roofLit.length,banchi1673:_banchi73,aloni:_nAl206};}catch(_e206w){}
 
   // Goal nets (wireframe-style transparent planes)
   // [7.9.2 collaudo PO «pali e traversa non ancora disegnati bene, risolvi definitivamente»] la "rete" era un
