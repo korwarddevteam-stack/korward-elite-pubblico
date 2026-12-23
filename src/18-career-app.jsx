@@ -354,6 +354,14 @@ function exCap1514(tms,ex){const V=tms.map(t=>t&&t.archetype==="capitano"?{...t,
 function addio1514(p){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G1514)&&!!p&&p.retireAnnounced===(p.season||1)&&!p.retired;}catch(_e){return false;}}
 /* [giro 1514] i punti delle qualificazioni nella card del torneo sono quelli del girone vero (cammino440, andata compresa), come
    nell'avviso del giro 1351 (misurato: «Italia prima nel girone con 15 punti» e sotto «Qualificati ✓ · 7 pt», i soli 4 del ritorno). */
+/* [giro 1662] LA QUALIFICAZIONE HA OTTO GIORNATE, NON QUATTRO. Col cammino (PO-440) il girone di qualificazione si gioca su due stagioni
+   (andata nelle soste di quella prima, ritorno in queste): l'etichetta contava solo le gare rimaste («Qualificazione 4/4 · 9 pt») e la
+   riga di chiusura diceva «prima nel girone con 20 punti». Ora giornata e punti vengono dal girone intero (8 gare, classifica440).
+   Senza cammino (vecchi salvataggi) resta il conto di prima. Rosso __CPM_NO_G1662. */
+function qual1662(p,em){const n=(em&&em.qualOpponents||[]).length||2,i=(em&&em.qualMatchIdx||0);const v={g:i+1,tot:n,pt:(em&&em.qualPts)||0,max:n*3};
+  try{if((typeof window!=="undefined"&&window.__CPM_NO_G1662)||!p||!p.cammino440||!em||(em.type&&p.cammino440.tipo&&em.type!==p.cammino440.tipo)||(p.cammino440.sT!==(em.season||p.season)))return v;
+    const T=p.cammino440.turni||[];if(!T.length)return v;const gioc=T.filter(t=>t&&t.ris).length;
+    return{g:Math.min(T.length,gioc+1),tot:T.length,pt:ptQual1514(p,em),max:T.length*3};}catch(_e){return v;}}
 function ptQual1514(p,em){const v=(em&&em.qualPts)||0;try{if((typeof window!=="undefined"&&window.__CPM_NO_G1514)||!p||!p.cammino440||typeof classifica440!=="function"||(em&&em.type&&p.cammino440.tipo&&em.type!==p.cammino440.tipo))return v;
   const r=(classifica440(p.cammino440)||[]).find(x=>x&&x.n===p.cammino440.nation);return r&&r.pt!=null?r.pt:v;}catch(_e){return v;}}
 function promozione434(p,rosa){try{if(!_g434()||!p||p.isCaptain===true||(p.proStatus||"u18")!=="pro"||p.loan||p.transferListed)return null;
@@ -1408,7 +1416,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
         value:Math.max(0.5,(p.value||0.8)+(ef.v||0)),
         teamChemistry:clamp((p.teamChemistry||60)+_tcDelta,0,100),
         ...((!auto194&&["diplomatico","diretto","umile"].indexOf(ans.tone)>=0)?{ivToni194:{...(p.ivToni194||{}),[ans.tone]:((p.ivToni194||{})[ans.tone]||0)+1}}:{}),/* [giro 194] lo storico del tono abituale */
-        log:[`🎙️ [${ans.tone}] "${ans.txt.substring(0,45)}…"`,...(p.log||[])].slice(0,60),
+        log:[`🎙️ [${ans.tone}] "${((typeof window!=="undefined"&&window.__CPM_NO_G1660)?ans.txt:(ans.txt||"").replace(/\{club\}/g,((interviewModal&&interviewModal.club)||p.club)?.n||((interviewModal&&interviewModal.club)||p.club)?.name||"il club").replace(/\{opp\}/g,(interviewModal&&interviewModal.opponent)||"l'avversario").replace(/\{nome\}/g,p.name||"")).substring(0,45)}…"`,...(p.log||[])].slice(0,60),/* [giro 1660] la riga delle notizie riempie {club}/{opp}/{nome} come il riquadro dell'intervista (prima: «Sono concentrato su {club}» nelle Ultime notizie). Rosso __CPM_NO_G1660 */
       };
     });
     if(isPolemic)setTimeout(()=>notify(`🔥 POLEMICA! ${curJ?.name||"Il giornalista"} risponde duramente. Il caso esplode sui social.`,"#ef4444"),600);
@@ -2919,6 +2927,7 @@ const getThisWeekMatchday=()=>{
         const pp=Math.max(0,fs.findIndex(t=>t.id===ci||(t.n||t.name)===(player.club&&player.club.n)));
         setSeasonEndData({season:player.season,club:player.club,finalStandings:fs,playerStats:{goals:player.goals||0,assists:player.assists||0,matches:player.matches||0,ovr:player.ovr||60},champion:fs[0]||null,playerPos:pp,isChampion:pp===0,awards:(player.lastAwards&&player.lastAwards.aw)||null,seasonObjectives:player.seasonObjectives||[],rival:null,euro:player.euro||null,leagueOverrides:player.leagueOverrides||{}});
         setScreen("seasonEnd");return true;}catch(e){return "error:"+(e&&e.message);}},
+      forceIv1660:(q)=>{try{setInterviewModal({q,paper:NEWSPAPERS[0],opponent:"FC Test",matchCtx:"weekly"});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 1660] apre un'intervista con la domanda data (guardiano testi-1660) */
       forceIv183:(i,ctx,part)=>{try{const q=IV_FATTI183[i|0];if(!q)return "nessuna";setInterviewModal({q,paper:NEWSPAPERS[(i|0)%NEWSPAPERS.length],opponent:"FC Test",matchCtx:ctx||"win",partita24:part||{hs:2,as:1,casa:true,voto:7.9,gol:2}});return q.q;}catch(e){return "error:"+(e&&e.message);}},/* [giro 183] foto delle domande nuove sui fatti (solo sonde) */
       forceInterview:(ctx,fuori,x1360)=>{try{const iw=pickInterviewByCtx({...player,lastMatchCtx:ctx||"win"});setInterviewModal({...(x1360?{casa1360:x1360.casa,comp1360:(typeof compIntervista1360==="function")?compIntervista1360(player,x1360.context||"league"):null}:{})/* [giro 1360] solo banco: chi ospita e competizione */,q:iw.q,paper:(player.journalists||[])[0]||null,journalistId:((player.journalists||[])[0]||{}).id,opponent:"FC Test",matchCtx:ctx||"win",partita24:(ctx||"win")==="loss"?{hs:0,as:2,casa:true,voto:5.5,gol:0}:(ctx==="draw")?{hs:1,as:1,casa:true,voto:6.5,gol:1}:{hs:2,as:1,casa:true,voto:7.5,gol:1},...(fuori?{partita24:{hs:2,as:1,casa:false,voto:7.5,gol:1}}:{})});return true;}catch(e){return "error:"+(e&&e.message);}},/* [7.43.0] collaudo mixed zone 3D */
       notify247:(m)=>{try{notify(m||"💪 +3 ⚡+14 ⭐+12");return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 19 PO-247] solo il guardiano toast-247 */
@@ -5303,9 +5312,9 @@ const getThisWeekMatchday=()=>{
       const _clubMd=getThisWeekMatchday();
       if(_em.phase==="qualificazioni"&&!_em.qualDone){
         const _emQOpp=(_em.qualOpponents||[])[_em.qualMatchIdx||0]||"?";
-        const _turno=`Qualificazione ${(_em.qualMatchIdx||0)+1}/${(_em.qualOpponents||[]).length||2}`;
+        const _q1662=qual1662(player,_em);const _turno=`Qualificazione ${_q1662.g}/${_q1662.tot}`;
         return{kind:"euroMondiale",opp:_emQOpp,comp:`Qualif. ${_emType}`,turno:_turno,clubMd:_clubMd,
-          label:`🌍 Qualif. ${_emType} — vs ${_emQOpp}`,sub:`${_turno} · ${_em.qualPts||0}pt${_clubMd?` · poi: ${poiWN137(_clubMd.opponentName,_clubMd.week)}`:""}`,color:TH.txBlue,action:"euroMondiale"};
+          label:`🌍 Qualif. ${_emType} — vs ${_emQOpp}`,sub:`${_turno} · ${_q1662.pt}pt${_clubMd?` · poi: ${poiWN137(_clubMd.opponentName,_clubMd.week)}`:""}`,color:TH.txBlue,action:"euroMondiale"};
       }
       const _emOpp=_em.phase==="group"?(_em.groupOpponents||[])[_em.groupMatchIdx||0]:_em.koOpponent;
       const _emCol=_emType==="Mondiale"?"#4f46e5":"#0369a1";
@@ -11842,10 +11851,10 @@ const getThisWeekMatchday=()=>{
               <div style={{fontSize:FS.caption,color:emCol,textTransform:"uppercase",letterSpacing:1.5,flex:1,fontWeight:_W1380}}>{em.type==="Mondiale"?"🌍 Coppa del Mondo":"🏆 Europeo"} · S.{em.season} · {phaseLabel}</div>
               <div style={{fontSize:FS.caption,background:_att105?TH.muted:emCol,color:"#fff",borderRadius:RAD.sm,padding:"2px 8px",fontWeight:700}}>{_att105?"IN ATTESA":"PRIORITÀ"}</div>
             </div>
-            {_att105?<div style={{fontSize:FS.small,color:TH.text,fontWeight:700,marginBottom:2}}>{(_g723()&&em.phase==="qualificazioni"&&!em.qualDone)?`Qualificazione ${(em.qualMatchIdx||0)+1}/${(em.qualOpponents||[]).length} vs ${oppName||"?"} · sosta della settimana ${(em.qualWeeks||[])[em.qualMatchIdx||0]||"?"}`:_g723()?`${em.qualDone||em.phase!=="qualificazioni"?`Qualificati ✓ · ${ptQual1514(player,em)} pt`:"Qualificazioni chiuse"} · la fase finale si gioca in estate, dopo la W.38`:`${em.qualQualified?`Qualificati ✓ · ${em.qualPts||0} pt`:"Qualificazioni chiuse"} · il girone inizia alla settimana 24`}</div>
+            {_att105?<div style={{fontSize:FS.small,color:TH.text,fontWeight:700,marginBottom:2}}>{(_g723()&&em.phase==="qualificazioni"&&!em.qualDone)?`Qualificazione ${qual1662(player,em).g}/${qual1662(player,em).tot} vs ${oppName||"?"} · sosta della settimana ${(em.qualWeeks||[])[em.qualMatchIdx||0]||"?"}`:_g723()?`${em.qualDone||em.phase!=="qualificazioni"?`Qualificati ✓ · ${ptQual1514(player,em)} pt`:"Qualificazioni chiuse"} · la fase finale si gioca in estate, dopo la W.38`:`${em.qualQualified?`Qualificati ✓ · ${em.qualPts||0} pt`:"Qualificazioni chiuse"} · il girone inizia alla settimana 24`}</div>
               :<div style={{fontSize:FS.small,color:TH.text,fontWeight:700,marginBottom:2}}>vs {oppName||"?"}</div>}
             {em.phase==="group"&&<div style={{fontSize:FS.caption,color:TH.muted,marginBottom:_clubMd?8:0}}>Punti gironi: {em.groupPts||0}/{((em.groupOpponents||[]).length||3)*3} · {_no1254()?"Serve min. 4pt per qualificarsi":"Passano le prime due del girone"}</div>}
-            {_q105&&<div style={{fontSize:FS.caption,color:TH.muted,marginBottom:_clubMd?8:0}}>Qualificazione {(em.qualMatchIdx||0)+1}/{(em.qualOpponents||[]).length||2} · {em.qualPts||0} pt</div>}
+            {_q105&&<div style={{fontSize:FS.caption,color:TH.muted,marginBottom:_clubMd?8:0}}>Qualificazione {qual1662(player,em).g}/{qual1662(player,em).tot} · {qual1662(player,em).pt} pt nel girone</div>}
             {_att105&&<div style={{fontSize:FS.caption,color:TH.muted,marginBottom:_clubMd?8:0}}>Intanto si gioca il campionato.</div>}
             {em.phase!=="group"&&!_q105&&!_att105&&<div style={{fontSize:FS.caption,color:TH.muted,marginBottom:_clubMd?8:0}}>Partita da eliminazione diretta · Nessun pareggio</div>}
             {_clubMd&&<div style={{fontSize:FS.caption,color:TH.muted,background:"rgba(0,0,0,0.04)",borderRadius:RAD.xs,padding:"4px 8px"}}>⏭️ {_att105?"Prossima":"Dopo"}: {_clubMd.opponentName} · {_clubMd.isHome?"in casa":"in trasferta"} · sett. {_clubMd.week}</div>}
@@ -15361,7 +15370,7 @@ const getThisWeekMatchday=()=>{
                   <div style={{marginBottom:8}}>
                     <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>Qualificazioni</div>
                     {(em.qualOpponents||[]).map((opp,i)=>{const played=i<(em.qualMatchIdx||0);const isNext=i===(em.qualMatchIdx||0)&&!em.qualDone;return(<div key={i} style={{display:"flex",alignItems:"center",gap:6,padding:"3px 0",borderTop:i>0?"1px solid "+TH.cardBorder:"none"}}>{played?<><span style={{fontSize:FS.caption,color:TH.txGreen,width:12}}>●</span><span style={{flex:1,fontSize:FS.caption,color:TH.text}}>vs {opp}</span><span style={{fontSize:FS.caption,color:TH.txGreen,fontWeight:700}}>Giocata</span></>:isNext?<><span style={{fontSize:FS.caption,color:TH.goldText,width:12}}>▶</span><span style={{flex:1,fontSize:FS.caption,color:TH.text,fontWeight:700}}>vs {opp}</span><span style={{fontSize:FS.caption,background:TH.bgAmber,color:TH.txAmber,padding:"1px 6px",borderRadius:RAD.xs,fontWeight:700}}>prossima</span></>:<><span style={{fontSize:FS.caption,color:TH.muted,width:12}}>○</span><span style={{flex:1,fontSize:FS.caption,color:TH.muted}}>vs {opp}</span><span style={{fontSize:FS.caption,background:TH.surface2,color:TH.muted,padding:"1px 6px",borderRadius:RAD.xs}}>da giocare</span></>/* [7.121.0 rifiniture] chip «da giocare» → TH.surface2 (come il gemello del girone 26547): era #f1f5f9 fisso + TH.muted = illeggibile in dark */}</div>);})}
-                    <div style={{marginTop:6,fontSize:FS.caption,color:"#0891b2"}}>Punti qualif.: <strong>{em.qualPts||0}/6</strong>{em.qualDone?(em.qualQualified?" — ✅ Qualificati!":" — ❌ Non qualificati"):" — in corso"}</div>
+                    <div style={{marginTop:6,fontSize:FS.caption,color:"#0891b2"}}>Punti qualif.: <strong>{qual1662(player,em).pt}/{qual1662(player,em).max}</strong>{em.qualDone?(em.qualQualified?" — ✅ Qualificati!":" — ❌ Non qualificati"):" — in corso"}</div>
                   </div>
                 )}
                 {/* Gironi */}
@@ -15418,7 +15427,7 @@ const getThisWeekMatchday=()=>{
                 {!em.champion&&!em.eliminated&&!em.done&&(
                   <div style={{display:"flex",gap:8,alignItems:"stretch"}}>
                     <Btn v="primary" fw onClick={()=>startEuroMondialeMatch()} style={{flex:1}}>
-                      ⚽ Gioca {em.phase==="qualificazioni"?`Qualificazione ${(em.qualMatchIdx||0)+1}/${(em.qualOpponents||[]).length||2}`:em.phase==="group"?`Girone · Giornata ${(em.groupMatchIdx||0)+1}/3`:(EM_KO_LABEL[em.koPhase]||"Fase KO")}
+                      ⚽ Gioca {em.phase==="qualificazioni"?`Qualificazione ${qual1662(player,em).g}/${qual1662(player,em).tot}`:em.phase==="group"?`Girone · Giornata ${(em.groupMatchIdx||0)+1}/3`:(EM_KO_LABEL[em.koPhase]||"Fase KO")}
                     </Btn>
                     {/* [6.56.0 collaudo PO «le partite della nazionale perché non si possono simulare??»] */}
                     <Btn v="ghost" onClick={simulateEuroMondialeMatch} style={{flexShrink:0,whiteSpace:"nowrap"}}>⏩ Simula</Btn>
