@@ -22,7 +22,7 @@ const srv = await startServer(), port = srv.address().port, browser = await laun
 async function apertura(NO, eroe) {
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }), page = await ctx.newPage();
   await installCdnRoutes(page); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-  await page.addInitScript((no) => { window.__CPM_GLB = true; window.__CPM_PASSO854 = 1 / 30; /* [giro 1040] orologio a passo fisso: i testimoni per-fotogramma non dipendono dalla velocita' della macchina */ localStorage.setItem('cpm-intro-seen', '1'); if (no === 'g1350') window.__CPM_NO_G1350 = 1; else if (no) window.__CPM_NO_G895 = 1; }, NO);
+  await page.addInitScript((no) => { window.__CPM_GLB = true; window.__CPM_PASSO854 = 1 / 30; /* [giro 1040] orologio a passo fisso: i testimoni per-fotogramma non dipendono dalla velocita' della macchina */ localStorage.setItem('cpm-intro-seen', '1'); if (no === 'g1500') window.__CPM_NO_G1500 = 1; else if (no) window.__CPM_NO_G895 = 1; }, NO);
   try {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
@@ -40,10 +40,10 @@ const giudica = (r) => ({
   GETTO: !!r.getto && r.getto.n >= 2 && r.getto.media >= 0.85 && r.getto.allung >= 2,
   ERRORI: !(r.errs && r.errs.length) && !r.errore && r.fine === 'fine' });
 const esiti = {};
-for (const braccio of ['verde', 'rosso', 'rosso1350']) {
-  if (SOLO && SOLO !== braccio) continue; if (SOLO && braccio === 'rosso1350') continue; esiti[braccio] = {};
+for (const braccio of ['verde', 'rosso', 'rosso1500']) {
+  if (SOLO && SOLO !== braccio) continue; if (SOLO && braccio === 'rosso1500') continue; esiti[braccio] = {};
   for (const eroe of [true, false]) {
-    const r = await apertura(braccio === 'rosso' ? true : braccio === 'rosso1350' ? 'g1350' : false, eroe), c = r.err ? { BANCO: false } : giudica(r);
+    const r = await apertura(braccio === 'rosso' ? true : braccio === 'rosso1500' ? 'g1500' : false, eroe), c = r.err ? { BANCO: false } : giudica(r);
     esiti[braccio][eroe ? 'tu' : 'compagno'] = c;
     console.log(`[${braccio} · ${eroe ? 'tu' : 'compagno'}]`, JSON.stringify(c), '\n   ', JSON.stringify(r));
   }
@@ -52,8 +52,8 @@ await browser.close(); srv.close();
 const tutti = (b) => b && Object.values(b).every(c => Object.values(c).every(Boolean));
 const rossi = (b) => b && Object.values(b).every(c => ['PETTO', 'VISO', 'MURO', 'GETTO'].every(k => c[k] === false) && c.ERRORI !== false);
 const V = tutti(esiti.verde), R = rossi(esiti.rosso);
-/* [rosso del treno grande 51155370941] terzo braccio: con gli archi di prima (__CPM_NO_G1350) il secchio torna dentro la faccia di chi lo porta: VISO rosso */
-const R50 = !SOLO && esiti.rosso1350 && Object.values(esiti.rosso1350).every(c => c.VISO === false && c.ERRORI !== false); if (!SOLO) console.log('rosso1350:', R50 ? 'VISO rosso come atteso' : 'CIECO');
+/* [rosso del treno grande 51155370941] terzo braccio: con gli archi di prima (__CPM_NO_G1500) il secchio torna dentro la faccia di chi lo porta: VISO rosso */
+const R50 = !SOLO && esiti.rosso1500 && Object.values(esiti.rosso1500).every(c => c.VISO === false && c.ERRORI !== false); if (!SOLO) console.log('rosso1500:', R50 ? 'VISO rosso come atteso' : 'CIECO');
 if (SOLO) { console.log(`PARZIALE (${SOLO}) verde ${V ? 'VERDE' : 'ROSSO'} · rosso ${R ? 'ROSSO' : 'NON ROSSO'} — non vale come esito`); process.exit(SOLO === 'verde' ? (V ? 0 : 1) : (R ? 0 : 1)); }
 console.log(V && R && R50 ? 'PASS (verde VERDE · rosso ROSSO su PETTO/VISO/MURO/GETTO)' : `FAIL (verde ${V ? 'VERDE' : 'ROSSO'} · rosso ${R ? 'ROSSO' : 'NON ROSSO'})`);
 process.exit(V && R && R50 ? 0 : 1);

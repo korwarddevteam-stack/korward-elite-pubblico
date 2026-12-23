@@ -272,9 +272,9 @@ nella sola foto con le luci, dentro il riquadro del braccio e sopra il taglio: l
 respira). Verde 0 · con `__CPM_NO_GSF3` 0. Il rosso del guardiano resta B (gambe dal rovescio 2,1-2,3%); C non aveva un rosso proprio
 neanche prima (con la posa di prima e `__CPM_NO_G1049` C = 0): lo dico.
 
-## gavettone-895 (numero da assegnare, interruttore provvisorio `__CPM_NO_G1350`)
+## Giro 1500 / PO-1727: gavettone-895 (interruttore `__CPM_NO_G1500`)
 - Difetto vero: mentre versa, il secchio passava a 0,09-0,10 m dal centro della testa di chi lo porta (raggio della testa 0,11): entrava nella faccia. Rosso anche sulle basi c83313ba e 6fd93d45.
 - Causa: in cima all'arco (src/16, giro 895) il secchio si portava a `GAV887.versa` (0,46 dietro la testa del festeggiato), cioe' troppo vicino al portatore.
-- Correzione: in cima il punto e' `VERSA1350`=0,40 (6 cm piu' verso il festeggiato). Distanza dalla testa del portatore 0,127 m (eroe) e 0,119 m (compagno); l'acqua cade piu' vicina al festeggiato di prima (foto). Scartata una prima prova con spostamento di lato in cima: l'acqua cadeva accanto al festeggiato.
-- Controlli: gavettone-895 terzo braccio `rosso1350` (VISO rosso col vecchio punto), verdi gavettone-887 e gavettone-930 (il suo braccio rosso arma anche `__CPM_NO_G1350`).
+- Correzione: in cima il punto e' `VERSA1500`=0,40 (6 cm piu' verso il festeggiato). Distanza dalla testa del portatore 0,127 m (eroe) e 0,119 m (compagno); l'acqua cade piu' vicina al festeggiato di prima (foto). Scartata una prima prova con spostamento di lato in cima: l'acqua cadeva accanto al festeggiato.
+- Controlli: gavettone-895 terzo braccio `rosso1500` (VISO rosso col vecchio punto), verdi gavettone-887 e gavettone-930 (il suo braccio rosso arma anche `__CPM_NO_G1500`).
 - Foto 412 px: giri/scene-fuori-partita/gavettone895-prima-dopo-412.jpg.
