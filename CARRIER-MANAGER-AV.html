@@ -18121,14 +18121,22 @@ const _GAMBE1029=/^(pelvis|thigh_[lr]|calf_[lr]|foot_[lr]|ball_[lr]|thigh_twist_
 const _B1050={idle:null,dis:[]};
 function _gambeRiposo1050(){try{if(!_B1050.idle||!_B1050.dis.length||(typeof window!=='undefined'&&(window.__CPM_NO_G1050D||window.__CPM_NO_G1029E)))return;
   _B1050.dis.splice(0).forEach(c=>{c.tracks.forEach(t=>{const v=_B1050.idle[t.name];if(!v||!_GAMBE1029.test(t.name)||v.length!==t.getValueSize()||t.values.length!==2*v.length)return;t.values.set(v,0);t.values.set(v,v.length);});c.userData1050=1;});}catch(_e){}}
-function _idleCalmo1029(g){if(typeof window!=='undefined'&&window.__CPM_NO_G1029P)return 0;const L=(g&&g.animations)||[];let n=0;
+/* [giro 1345 · PO-1572, Antonio 22/12 23:24 «Eroe passeggia sul posto senza senso in alcune scene 3d come scambio maglia e festeggiamenti»]
+   I CORPI DI RISERVA HANNO LE GAMBE FERME COME QUELLI COMPLETI. Il giro 1029 fermava le gambe della idle solo nei pacchetti CGTrader. Quando
+   sul telefono quei corpi non arrivano (rete lenta, caricamento fallito), la partita mostra il corpo «regular» con la sua idle
+   (regular-anim-idle.glb: ginocchia 52-62 gradi, bacino 36 cm di lato): nello scambio di maglia e nella cerimonia i due giocatori
+   «camminano» sul posto. Misurato col banco che rifiuta i corpi CGTrader (tmp-cer: 176 finestre sul posto nella cerimonia, 0 coi corpi completi).
+   Stesse ossa (pelvis/thigh/calf/foot): la stessa correzione, ma senza toccare la posa di riposo del disappunto (_B1050), che resta
+   quella dei corpi CGTrader. Rosso __CPM_NO_G1345. */
+function _idleCalmo1029(g,reg){if(typeof window!=='undefined'&&window.__CPM_NO_G1029P)return 0;const L=(g&&g.animations)||[];let n=0;
   const _e1029=!(typeof window!=='undefined'&&window.__CPM_NO_G1029E);/* [giro 1029, Antonio 16/12 23:19 «Perche' l'eroe muove sempre all'impazzata piedi e gambe?» «Anche dopo un cross o dopo un gol»] anche il DISAPPUNTO dell'eroe (mx-disappunto, «Golf Bad Shot») ha le gambe ferme: misurato (sonda-eroe-gambe-1029, partita vera) piedi a 0,3-0,5 di strada col bacino fermo, 6 s su 26 dell'esito. Mani alla testa e busto restano. Rosso __CPM_NO_G1029E */
-  L.forEach(c=>{if(!c||!(c.name==='idle'||(_e1029&&c.name==='mx-disappunto'))||c.userData1029)return;
-    if(c.name==='idle'&&!_B1050.idle){_B1050.idle={};c.tracks.forEach(t=>{if(_GAMBE1029.test(t.name)){const k=t.getValueSize();_B1050.idle[t.name]=Array.from(t.values.slice(0,k));}});}
+  L.forEach(c=>{if(!c||!(c.name==='idle'||(!reg&&_e1029&&c.name==='mx-disappunto'))||c.userData1029)return;
+    if(!reg&&c.name==='idle'&&!_B1050.idle){_B1050.idle={};c.tracks.forEach(t=>{if(_GAMBE1029.test(t.name)){const k=t.getValueSize();_B1050.idle[t.name]=Array.from(t.values.slice(0,k));}});}
     c.tracks=c.tracks.map(t=>{if(!_GAMBE1029.test(t.name)||t.times.length<3)return t;const k=t.getValueSize(),v=Array.from(t.values.slice(0,k));n++;return new t.constructor(t.name,[0,c.duration],v.concat(v));});c.userData1029=n;
     if(c.name==='mx-disappunto')_B1050.dis.push(c);});
-  _gambeRiposo1050();
-  try{if(typeof window!=='undefined')(window.__CPM_IDLE1029=window.__CPM_IDLE1029||[]).push(n);}catch(_e){}return n;}
+  if(!reg)_gambeRiposo1050();
+  try{if(typeof window!=='undefined'&&reg)window.__CPM_IDLE1345=n;}catch(_e){}
+  try{if(typeof window!=='undefined'&&!reg)(window.__CPM_IDLE1029=window.__CPM_IDLE1029||[]).push(n);}catch(_e){}return n;}
 function loadGLB(url){
   // [7.8.1 collaudo PO «mai burattini»] NON cachare i FALLIMENTI: prima un errore transitorio (rete mobile
   //   durante il prefetch al boot) restava cachato come promise RIFIUTATA → ogni retry (incluso il caricamento
@@ -18137,7 +18145,7 @@ function loadGLB(url){
   if(!_glbCache[url])_glbCache[url]=new Promise((res,rej)=>{
     if(typeof THREE.GLTFLoader==='undefined'){rej(new Error('no GLTFLoader'));return;}
     new THREE.GLTFLoader().load(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e233){}/* [ottimizzazione memoria 12/12, rosso __CPM_NO_GLBP] il modello in cache teneva il suo lettore (g.parser) e con lui il file GLB intero
-      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/cgtrader/i.test(url))_idleCalmo1029(g);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
+      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
   }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});
   return _glbCache[url];
 }
