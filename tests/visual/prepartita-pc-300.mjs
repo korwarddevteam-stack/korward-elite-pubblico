@@ -82,13 +82,20 @@ async function parteBA(b, port, W, H, tipo, rosso, et) {
     if (!await clickByText(page, 'INIZIA I PROVINI')) throw new Error('"INIZIA I PROVINI" non trovato');
     if (!await attendi(page, () => !!document.querySelector('[data-cpm="provino-pre"]'), null, 40)) throw new Error('schermata del provino mai raggiunta');
     await sleep(700);
-    r.B = await page.evaluate(() => { const pp = document.querySelector('[data-cpm="provino-pre"]'); const sc = pp.closest('.cpm-scroll') || document.scrollingElement; sc.scrollTop = 0;
+    const misuraB = () => { const pp = document.querySelector('[data-cpm="provino-pre"]'); const sc = pp.closest('.cpm-scroll') || document.scrollingElement; sc.scrollTop = 0;
       const vis = el => { const cs = getComputedStyle(el); const q = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && q.width > 0 && q.height > 0; };
       const btn = [...pp.querySelectorAll('button')].find(x => /Inizia il provino/.test(x.textContent || '')); if (!btn) return null;
       const blocco = [...pp.children].find(c => c.getAttribute('data-cpm') !== 'audio-avvio427');/* [giro 510] dal giro 427 il primo figlio e' il tasto dell'audio: il blocco del contenuto e' il primo dopo */ const figli = [...blocco.children].filter(vis); const ult = figli[figli.length - 1].getBoundingClientRect(); const qb = btn.getBoundingClientRect();
       const coda = [...pp.children].filter(vis).pop().getBoundingClientRect(); const qs = sc.getBoundingClientRect(); const cs = getComputedStyle(sc);
       const fondoUtile = qs.bottom - (parseFloat(cs.paddingBottom) || 0);
-      return { testo: (btn.textContent || '').trim(), vuoto: Math.round(qb.top - ult.bottom), scorre: sc.scrollHeight > sc.clientHeight + 2, sottoCoda: Math.round(fondoUtile - coda.bottom), hBtn: Math.round(qb.height), hint: /Enter|Invio|\[/.test(btn.textContent || '') }; });
+      return { testo: (btn.textContent || '').trim(), vuoto: Math.round(qb.top - ult.bottom), scorre: sc.scrollHeight > sc.clientHeight + 2, sottoCoda: Math.round(fondoUtile - coda.bottom), hBtn: Math.round(qb.height), hint: /Enter|Invio|\[/.test(btn.textContent || '') }; };
+    r.B = await page.evaluate(misuraB);
+    /* [giro 1454 · PO-1681] la schermata del provino e' cresciuta e a 1366x768 riempie gia' la finestra: il vuoto fra il contenuto e il
+       tasto del giro 300 non c'era piu' neanche nel rosso (17 px) e B non cadeva. Da PC si misura anche su uno schermo alto 1080
+       (stessa larghezza), dove il difetto c'e' (rosso 173 px, verde 8): conta il vuoto piu' grande dei due. */
+    if (tipo === 'pc' && r.B) { await page.setViewportSize({ width: W, height: 1080 }); await sleep(700);
+      const alto = await page.evaluate(misuraB); await page.setViewportSize({ width: W, height: H }); await sleep(700);
+      if (alto) { r.B.vuoto768 = r.B.vuoto; r.B.vuoto1080 = alto.vuoto; r.B.vuoto = Math.max(r.B.vuoto, alto.vuoto); } }
     await foto(page, `${et}-provino-${W}x${H}`);
     await clickByText(page, 'Inizia il provino');
     if (!await attendi(page, () => !!document.querySelector('[data-cpm="prepartita23"] [data-cpm="solo-243"]'), null, 80, 400)) throw new Error('pre-partita col tasto dei salienti mai raggiunta');
