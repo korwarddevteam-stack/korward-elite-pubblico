@@ -12615,6 +12615,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   const _hl94=!(typeof window!=='undefined'&&window.__CPM_NO_HL94);/* [7.999.83 #94] nuova veste degli highlight (scheda del movimento, D-pad, barra «in corso»). Rosso __CPM_NO_HL94 = la veste della 7.905 */
   /* [giro 1439 · PO-1666] scheda d'ingresso sui telefoni stretti: etichetta della barra corta, scheda sopra «Salta ingresso» (la striscia
      DIRETTA · stadio finiva sotto il tasto), «Ultime 5» su una riga. Rosso __CPM_NO_G1439 = come prima. */
+  /* [giro 1452 · PO-1679] telefono in orizzontale (844x390): la scheda della partita aveva minHeight 500 in uno schermo alto 390, la vista 3D
+     finiva 125 px sotto il bordo e con lei «Salta ingresso» e il fondo del campo. Sotto i 580 px d'altezza la scheda prende l'altezza dello
+     schermo. Rosso __CPM_NO_G1452 = come prima. */
+  const _g1452=!(typeof window!=='undefined'&&window.__CPM_NO_G1452);
   const _g1439=!(typeof window!=='undefined'&&window.__CPM_NO_G1439);const _n1439=_g1439&&typeof window!=='undefined'&&(window.innerWidth||412)<400;
   const _compTag901=(()=>{
     if(phase==="walkout")return _n1439?"In campo":"Ingresso in campo";/* [giro 1439 · PO-1666] a 360 col testo al 130% «INGRESSO IN …» era tagliato (149 px in 118) */
@@ -12715,7 +12719,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       {phase==="formations"&&<FormationView tinta1120={(isNatCtx&&!(typeof window!=="undefined"&&window.__CPM_NO_G1120))?((isMatchHome===false?awayTeamObj:homeTeamObj)||{}).c||null:null}/* [giro 1120] il tasto «Ingresso in campo» della Nazionale nel colore della squadra per cui si gioca. Rosso __CPM_NO_G1120 */ homeTeam={homeTeamObj} awayTeam={awayTeamObj} player={player} rig257={rig257?rig257.nome:null} rigLato257={isMatchHome===false?"away":"home"} homeRoster={_rosaVista112(homeRoster,!isMatchHome)} awayRoster={_rosaVista112(awayRoster,isMatchHome)} onContinue={()=>_avvia703("walkout")} onSkip={()=>_avvia703("playing")}/* [giro 703] */ onBack={_g294?_indietro294:null}/* [giro 294 PO-566] */ oppTactic={oppTactic} oppTacticLoading={oppTacticLoading} homeKitCol={scoreHomeCol} awayKitCol={scoreAwayCol} competition={(context==="euro_group"||context==="euro_ko")?(player.euro?.competition||null):null} euroRound={_roundLabel}/* [7.32.7] etichetta turno UNIFICATA (giornata campionato · turno coppa · fase euro/nazionale) — per euro produce le stesse stringhe di prima */ contextLabel={(!_leagueCtx&&context!=="euro_group"&&context!=="euro_ko")?_compLabel:null}/>}{/* [6.42.0] passa l'etichetta competizione per coppa/nazionale (euro ha già il suo path via competition) */}
 
       {(show3D||phase==="walkout"||_pre714v)&&(
-        <Card style={{padding:0,overflow:"hidden",display:"flex",flexDirection:"column",...isNarrow?{flex:1,minHeight:0}:{height:"calc(100vh - 80px)",minHeight:500},...(_pre714v?{position:"fixed",left:-30000,top:0,width:"100vw",height:"100vh",visibility:"hidden",pointerEvents:"none"}:{})/* [giro 714] in preparazione: fuori schermo e nascosta */}} shadow>
+        <Card style={{padding:0,overflow:"hidden",display:"flex",flexDirection:"column",...isNarrow?{flex:1,minHeight:0}:(_g1452&&(window.innerHeight||900)<580)?{height:"calc(100vh - 36px)",minHeight:0}:{height:"calc(100vh - 80px)",minHeight:500},...(_pre714v?{position:"fixed",left:-30000,top:0,width:"100vw",height:"100vh",visibility:"hidden",pointerEvents:"none"}:{})/* [giro 714] in preparazione: fuori schermo e nascosta */}} shadow>
           {/* ── Scoreboard Premium ── */}
           {/* [7.893.0 — NEL SECONDO TEMPO LA BARRA SI SPECCHIA. PO 14/09: «nella barra superiore la posizione degli scudetti e delle relative statistiche devono essere invertite tra il primo ed il secondo tempo». Le squadre cambiano campo al 45': scudetti, nomi, punteggio, barra del possesso e momentum si specchiano dal 46'. Rosso __CPM_NO893 = barra fissa. */}
           {_no901?(
@@ -13315,7 +13319,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                     </div>
                     ):_leagueCtx?(<React.Fragment>
                     {/* CAMPIONATO: righe statistiche delle due squadre */}
-                    {[["Punti",_tvHome.pts,_tvAway.pts],["Vittorie",_tvHome.w,_tvAway.w],["Pareggi",_tvHome.d,_tvAway.d],["Sconfitte",_tvHome.l,_tvAway.l],["Gol fatti",_tvHome.gf,_tvAway.gf],["Gol subiti",_tvHome.ga,_tvAway.ga]].map(([lab,hv,av],i)=>(
+                    {[["Punti",_tvHome.pts,_tvAway.pts],["Vittorie",_tvHome.w,_tvAway.w],["Pareggi",_tvHome.d,_tvAway.d],["Sconfitte",_tvHome.l,_tvAway.l],["Gol fatti",_tvHome.gf,_tvAway.gf],["Gol subiti",_tvHome.ga,_tvAway.ga]].filter((_r,i)=>!(_g1452&&!isNarrow&&(window.innerHeight||900)<580)||i===0)/* [giro 1452] in orizzontale basso la scheda non entra nella vista 3D (270 px in 289, sotto la testata): restano punti, forma e diretta */.map(([lab,hv,av],i)=>(
                       <div key={lab} style={{display:"flex",alignItems:"center",padding:"4px 12px",background:i%2?"rgba(255,255,255,0.03)":"transparent"}}>
                         <div style={{flex:1,fontSize:FS.small,fontWeight:800,color:"#fff",textAlign:"left"}}>{hv==null?"–":hv}</div>
                         <div style={{flex:1.4,fontSize:FS.caption,fontWeight:600,color:"rgba(255,255,255,0.5)",textAlign:"center",textTransform:"uppercase",letterSpacing:0.5}}>{lab}</div>
