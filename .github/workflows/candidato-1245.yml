@@ -12,7 +12,7 @@ on:
         default: '10'
   push:
     branches: [claude/project-thread-1hqbdu]
-    paths: [".github/workflows/maldestro-1245.yml"]
+    paths: [".github/workflows/candidato-1245.yml"]
 permissions:
   contents: read
 jobs:
