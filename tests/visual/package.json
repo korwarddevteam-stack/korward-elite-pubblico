@@ -1614,6 +1614,7 @@
     "titolo-1434": "node titolo-1434.mjs && CPM_ROSSO=1 node titolo-1434.mjs",
     "strisce-1433": "node strisce-1433.mjs && CPM_ROSSO=1 node strisce-1433.mjs",
     "mvp-1432": "node mvp-1432.mjs && CPM_ROSSO=1 node mvp-1432.mjs",
+    "tasto-1579": "node tasto-1579.mjs && CPM_ROSSO=1 node tasto-1579.mjs",
     "pannelli-1578": "node pannelli-1578.mjs && CPM_ROSSO=1 node pannelli-1578.mjs",
     "conferenza-1577": "node conferenza-1577.mjs && CPM_ROSSO=1 node conferenza-1577.mjs",
     "intervista-1431": "node intervista-1431.mjs && CPM_ROSSO=1 node intervista-1431.mjs",
