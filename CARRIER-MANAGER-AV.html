@@ -35805,11 +35805,11 @@ sr.current._c1272v=true;
          {const _dd=S6._d651;if(_dd.c==null)_dd.c=_dd.a;
           /* la camera reale (non il bersaglio): il lerp e l'arbitro d'inerzia la portano in ritardo, e chi copre l'eroe lo copre dalla camera vera */
           const _cr6=Math.atan2(camera.position.z-hero.position.z,camera.position.x-hero.position.x);
-          /* [giro 15xx, interruttore provvisorio __CPM_NO_G15XX] CHI CORRE VERSO L'EROE SI GUARDA DOVE ARRIVA. MISURATO (esultanza-656 sul runner
+          /* [giro 1503 PO-1743, interruttore __CPM_NO_G1503] CHI CORRE VERSO L'EROE SI GUARDA DOVE ARRIVA. MISURATO (esultanza-656 sul runner
              di GitHub, e qui a CPU x8): un compagno che corre ad abbracciarlo attraversava la linea camera-eroe e lo copriva per 0,3-0,4 s, due
              volte per esultanza (6-14% dei fotogrammi): la scelta del lato guardava solo dove stava ADESSO, e da li' la camera (al piu' 1,2 rad
              al secondo) non faceva in tempo. Ora, per chi CORRE (oltre 1 u/s: chi sta fermo pesa gia' dove sta, e pesarlo quattro volte allontanava la camera dall'abbraccio), pesa anche dove sara' fra 0,3, 0,6 e 0,9 s di scena (una volta sola, il passaggio piu' vicino alla linea: sommati, i tre pesi spingevano la camera dietro un avversario fermo) (velocita' smussata, nessuna allocazione per fotogramma). */
-          const _pr15=!(typeof window!=='undefined'&&window.__CPM_NO_G15XX)&&_g656;
+          const _pr15=!(typeof window!=='undefined'&&window.__CPM_NO_G1503)&&_g656;
           if(_pr15&&dt>0)for(let i6=0;i6<_c6.run.length;i6++){const m=_c6.run[i6];if(!m)continue;const u=m.userData;
             if(!u._p15||u._p15[2]!==_c6.k){u._p15=u._p15||[0,0,0,0,0];u._p15[0]=m.position.x;u._p15[1]=m.position.z;u._p15[2]=_c6.k;u._p15[3]=0;u._p15[4]=0;continue;}
             const _k=Math.min(1,dt/0.15),P5=u._p15;P5[3]+=((m.position.x-P5[0])/dt-P5[3])*_k;P5[4]+=((m.position.z-P5[1])/dt-P5[4])*_k;P5[0]=m.position.x;P5[1]=m.position.z;}
