@@ -3848,6 +3848,10 @@ if(typeof window!=='undefined'){window.__CPM_MIGRATE=migratePlayer;}
        (sorgente unica, deterministica sullo stato, mai Math.random), null finché lo stato non è valido;
    (3) stanceShift — rileva la TRANSIZIONE verso uno stato FORTE rispetto a stanceSeen (baseline), priorità
        pres>mister>curva, cid-gated (reset a cambio club) → l'evento «cambio di clima» una-tantum. */
+/* [giro 1397, ripetizioni e testi] «Mi manca la tua fisico / dribbling / posizionamento»: l'articolo andava accordato alla dote.
+   tuaDote1397(k) = la dote con l'articolo giusto. Rosso __CPM_NO_G1397 (torna «la tua» per tutte). Guardiano voci-1397. */
+const _DOTI1397={"velocità":"la tua velocità","tecnica":"la tua tecnica","fisico":"il tuo fisico","mentalità":"la tua mentalità","tiro":"il tuo tiro","passaggio":"il tuo passaggio","dribbling":"il tuo dribbling","posizionamento":"il tuo posizionamento","condizione":"la tua condizione"};
+function tuaDote1397(k){if(typeof window!=='undefined'&&window.__CPM_NO_G1397)return "la tua "+k;return _DOTI1397[k]||("la tua "+k);}
 const DRIVER_MORALE={rivincita:-1,conferma:2,orgoglio:1,storia:2,futuro:-1,vetrina:1,fame:-2,riscatto:-1,costanza:0};
 /* [giro 1391 · PO-1618, coordinatore 22/12 «testi contro fatti: dialoghi con agente, mister e presidente»] seasonObjectives e' un
    ELENCO (generateSeasonObjectives: gol · «Finisci nei primi N» · terzo obiettivo), mai un oggetto con .position: il presidente
