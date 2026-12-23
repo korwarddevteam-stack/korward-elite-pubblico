@@ -693,6 +693,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
           const yp=Math.min(B.foot_l?B.foot_l.getWorldPosition(_v).y:0,B.foot_r?B.foot_r.getWorldPosition(_v).y:0);av.position.y+=0.126*alt/1.8-yp+PY;av.updateMatrixWorld(true);
           const pv=B.pelvis?B.pelvis.getWorldPosition(new T.Vector3()):new T.Vector3(0,PY+0.55,ZE);
           sedile.position.set(pv.x,pv.y-0.07-0.04,pv.z-0.04);schienale.position.set(pv.x,pv.y-0.07+0.26,pv.z-0.3);/* schienale basso: dietro la testa resta il pannello */
+          stato.seduto1623=_seduto1623(av,B);/* [giro 1623] collo e spalle, prima di posare le mani sul tavolo */
           try{stato.mani=_maniScrivaniaUff(av,DY,-0.2);}catch(_e){stato.mani={errore:String(_e&&_e.message||_e).slice(0,80)};}
           baseSed=[];av.traverse(o=>{if(o.isBone)baseSed.push([o,o.quaternion.clone(),o.position.clone()]);});stato.seduto={bacino:+pv.y.toFixed(3)};}
         SQ=(typeof _sguardo891==='function')?_sguardo891(av):null;
@@ -3697,13 +3698,13 @@ function _risolvi256(av,pkg,opt){try{/* [giro 1592] opt.cont (solo partita): con
    intera come prima. La memoria della regola (uscita registrata) viene allineata alla posa mescolata, cosi' al fotogramma dopo riparte
    dall'ingresso giusto e niente si accumula. Rosso __CPM_NO_G261 (e __CPM_NO_G261C per la sola rampa): la regola entra di colpo. */
 const RAMPA261=0.40;
-function _spalleRampa261(av,lin){const B=_ossa23(av);const no=(typeof window!=='undefined'&&(window.__CPM_NO_G261||window.__CPM_NO_G261C));
+function _spalleRampa261(av,lin,petto){const B=_ossa23(av);const no=(typeof window!=='undefined'&&(window.__CPM_NO_G261||window.__CPM_NO_G261C));
   const R0=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_RAMPA261>0)?+window.__CPM_RAMPA261:RAMPA261;/* solo sonde: prova un'altra durata */let r=Math.max(0,Math.min(1,(lin||0)/R0));r=r*r*(3-2*r);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)av.userData.r261v=no?1:r;
-  if(no||r>=1||!B||typeof THREE==='undefined'){const m0=_spalle146(B);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)av.userData.m261=m0?1:0;return m0;}
+  if(no||r>=1||!B||typeof THREE==='undefined'){const m0=_spalle146(B,null,petto);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)av.userData.m261=m0?1:0;return m0;}
   const T=THREE,M=av.userData._r261||(av.userData._r261=(()=>{const o=[B.clavicle_l,B.clavicle_r,B.upperarm_l,B.upperarm_r,B.lowerarm_l,B.lowerarm_r,B.hand_l,B.hand_r].filter(Boolean),U=[B.upperarm_l,B.upperarm_r].filter(Boolean);
     return{o,q:o.map(()=>new T.Quaternion()),U,p:U.map(()=>new T.Vector3()),tq:new T.Quaternion(),ta:new T.Quaternion(),tp:new T.Vector3()};})());
   for(let i=0;i<M.o.length;i++)M.q[i].copy(M.o[i].quaternion);for(let i=0;i<M.U.length;i++)M.p[i].copy(M.U[i].position);
-  const mosso=_spalle146(B);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)av.userData.m261=mosso?1:0;
+  const mosso=_spalle146(B,null,petto);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)av.userData.m261=mosso?1:0;
   for(let i=0;i<M.o.length;i++){const b=M.o[i],u=b.userData;M.tq.copy(b.quaternion);const n0=M.q[i].length(),n1=M.tq.length();if(!(n0>1e-6)||!(n1>1e-6))continue;
     /* i quaternioni che la regola scrive vengono da orientazioni di mondo di ossa con scala non uniforme: NON sono unitari (lezione del giro 256). Si mescolano
        la direzione (unitaria) e la norma separatamente, cosi' a r=1 la posa e' ESATTAMENTE quella della regola (misurato: senza, 3-4 gradi di gradino a fine rampa) */
@@ -4194,7 +4195,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
         if(typeof _spalle146==='function')for(let i=0;i<men.length;i++){try{_spalle146(_ossa23(men[i]));}catch(_e){}}
         for(let i=0;i<men.length;i++){const m=men[i],u=m.userData,S=u.st225,cm=u.cam225;
           if(!_no192c){try{_posa192(m,i,0,cm?cm.osc:0,_g261?2:0);}catch(_e){}}
-          if(u.sal240){try{u.sal240.applica(S.w,S.ts);if(S.w>0&&typeof _spalle146==='function')_spalleRampa261(m,S.lin);}catch(_e){}if(u.ris256){try{u.ris256(S.w);}catch(_e){}}/* [giro 256] il gomito torna una cerniera, a ossa ferme (chiamata anche a peso 0: rimette a posto cio' che ha scritto) */}/* [giro 240 PO-499] clip Rohr, poi la regola delle spalle */
+          if(u.sal240){try{u.sal240.applica(S.w,S.ts);if(S.w>0&&typeof _spalle146==='function')_spalleRampa261(m,S.lin,_g1618()?_petto1613(u.sal240.nome):0);}catch(_e){}if(u.ris256){try{u.ris256(S.w);}catch(_e){}}/* [giro 256] il gomito torna una cerniera, a ossa ferme (chiamata anche a peso 0: rimette a posto cio' che ha scritto) */}/* [giro 240 PO-499] clip Rohr, poi la regola delle spalle */
           else if(S.w>0&&u.sal225){try{u.sal225(S.w,S.ts);}catch(_e){}}
           if(cm)cm.terra();}
         _w144=(called&&men[pi]&&men[pi].userData.st225)?men[pi].userData.st225.w:0;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_PRES142)window.__CPM_PRES142.ts240=(called&&men[pi]&&men[pi].userData.st225)?men[pi].userData.st225.ts:0;}catch(_e){}
@@ -5384,7 +5385,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       wheels.forEach(w=>{w.rotation.x+=SPEED*dt/1.05;});/* [7.469.0] con l'asse ruota su x, avanzare verso +z vuol dire rotazione CRESCENTE: col segno vecchio le ruote giravano al contrario del moto — coerenti con la marcia indietro, non col rotolamento */
       if(eroe23)alzataRipristina(eroe23);/* [alzata] gli angoli d'ingresso prima della clip */
       if(eroe23&&_g838){const _s838=Math.sin(el2*0.70);eroe23.rotation.y=0.5*Math.sign(_s838)*Math.pow(Math.abs(_s838),0.6);cup.rotation.y=eroe23.rotation.y;}/* il trofeo si volta con lui: fermo, una mano arrivava tesa e l'altra piegata (alzata-trofeo: gomiti 170/137) *//* [giro 838 PO-655] l'eroe non resta impalato verso la camera: mostra il trofeo ora a un lato della via ora all'altro (±29 gradi, sosta sui lati, periodo ~9 s). Assoluto, mai accumulato */
-      men.forEach(m=>{const c=m._cg23;if(!c)return;if(c.loop705){c.mx.update(dt);try{const B=_ossa23(m);if(typeof _corrPostura23==='function')_corrPostura23(B);if(typeof _spalle146==='function')_spalle146(B);}catch(_e){}return;}const a=c.apice||c.d*0.34;c.act.time=c.eroe?a:Math.max(0,a-c.d*(0.05+0.05*Math.sin(el2*c.sp+c.ph)));c.mx.update(dt);
+      men.forEach(m=>{const c=m._cg23;if(!c)return;if(c.loop705){c.mx.update(dt);try{const B=_ossa23(m);if(typeof _corrPostura23==='function')_corrPostura23(B);if(typeof _spalle146==='function')_spalle146(B,null,_g1618()?_petto1613(c.clip705):0);}catch(_e){}return;}const a=c.apice||c.d*0.34;c.act.time=c.eroe?a:Math.max(0,a-c.d*(0.05+0.05*Math.sin(el2*c.sp+c.ph)));c.mx.update(dt);
         try{if(typeof _corrPostura23==='function')_corrPostura23(_ossa23(m));}catch(_e){}});
       if(men.length&&men[0]._s1163){const q=(Math.floor(el2*60))%3;for(let i=0;i<men.length;i++)if(i%3===q||men[i]._cg23&&men[i]._cg23.eroe)_appoggia1163(men[i],bus);}/* [giro 1163] le suole sul piano del tetto (un terzo dei corpi per fotogramma, l'eroe sempre) */
       if(eroe23&&eroe23._mani23&&eroe23._mani23.length===2){try{eroe23.updateMatrixWorld(true);_v23a.set(0,0,0);eroe23._mani23[0].getWorldPosition(_v23a);eroe23._mani23[1].getWorldPosition(_v23b);_v23a.add(_v23b).multiplyScalar(0.5);bus.worldToLocal(_v23a);
@@ -5798,7 +5799,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
       av.traverse(bb=>{if(!bb.isBone)return;const fn=(bb.name||"").replace(/[^a-zA-Z0-9]/g,"").toLowerCase();
         if(fn.indexOf('finger')<0)return;const isTh=/finger0\d?$/.test(fn);
         const isL=fn.indexOf('lfinger')>=0||fn.indexOf('leftfinger')>=0;
-        bb.rotation.z+=(isL?0.42:0.30)*(isTh?0.3:1);});/* sx pugno morbido (regge la busta), dx rilassato */
+        const q19=bb.quaternion.clone();bb.rotation.z+=(isL?0.42:0.30)*(isTh?0.3:1);(rec.dita1619=rec.dita1619||[]).push([bb,q19,bb.quaternion.clone()]);});/* sx pugno morbido (regge la busta), dx rilassato */
       rec.axes={left:_axL,up:new THREE.Vector3(0,1,0)};
       rec.pose0={hq:rec.bones.head?rec.bones.head.quaternion.clone():null,sq:rec.bones.spine?rec.bones.spine.quaternion.clone():null};
       if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{(window.__CPM_ACTOR_G=window.__CPM_ACTOR_G||[]).push({hh:hh,sc:sc,bones:Object.keys(rec.bones)});}catch(_e){}}/* [7.144.0] array: uomo+donna */
@@ -5873,6 +5874,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
       return rec;};
     // ── loop: beat → regia + busta + reazioni ──
     let raf=0,t0=performance.now(),_tPrevG=0,openT=0,heroIn=0,_cued={};
+    const _axZ1619=new THREE.Vector3(0,0,1);
     const _nodG=(t,per,ph,amp)=>{const u2=((t+ph)%per)/per;return u2<0.10?Math.sin(u2/0.10*Math.PI)*amp:0;};
     const loop=()=>{
       raf=requestAnimationFrame(loop);
@@ -5888,17 +5890,19 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
       const actP=(((st.current.act|0)%2===0)?presF:presM)||presF||presM;
       [presM,presF].forEach(P=>{if(!P)return;const isAct=P===actP;const ph=(P===presF?1.7:0);
         if(P.pose0&&P.pose0.hq&&P.bones.head){const hd=P.bones.head;hd.quaternion.copy(P.pose0.hq);
-          P.axisRot(hd,P.axes.left,(isAct?(b===2?0.30:0.04):0.02)+_nodG(t,6.2,ph*3+R(11)*4,0.08));/* l'ATTIVO al beat busta GUARDA giù (legge) */
-          P.axisRot(hd,P.axes.up,Math.sin(t*0.3+ph)*0.06+(isAct&&winB?(P===presF?0.30:-0.30):0));/* al reveal si volta verso il podio (specchiato per lato) */
+          P.axisRot(hd,P.axes.left,(isAct?(b===2?0.30:P.w1619&&!winB?0.04+0.24*Math.max(0,Math.min(1,0.5+2.2*Math.sin(t*0.75+0.6))):0.04):0.02)+_nodG(t,6.2,ph*3+R(11)*4,0.08));/* l'ATTIVO al beat busta GUARDA giù (legge) */
+          P.axisRot(hd,P.axes.up,Math.sin(t*0.3+ph)*0.06+((isAct||P.w1619)&&winB?(P===presF?0.30:-0.30):0));/* al reveal si volta verso il podio (specchiato per lato) */
         }
-        if(P.pose0&&P.pose0.sq&&P.bones.spine){const sp=P.bones.spine;sp.quaternion.copy(P.pose0.sq);P.axisRot(sp,P.axes.left,Math.sin(t*1.0+ph)*0.011);}
+        if(P.pose0&&P.pose0.sq&&P.bones.spine){const sp=P.bones.spine;sp.quaternion.copy(P.pose0.sq);P.axisRot(sp,P.axes.left,Math.sin(t*1.0+ph)*0.011);if(_g1619()){P.axisRot(sp,P.axes.up,Math.sin(t*0.37+ph)*0.035);P.axisRot(sp,_axZ1619,Math.sin(t*0.53+ph*2)*0.014);}}if(_g1619())_riposo1619(P);
         /* [giro spalle-scene] la regola unica delle spalle anche sui presentatori (scheletro Biped, letto da _ossa23): l'uomo era gia' a 2,38,
            la donna a 1,95 → fascia della donna (src/12 _SPALLE_DONNA). Dopo il respiro del busto, prima della busta (la mano resta dove
            la mette la posa). Rosso __CPM_NO_GSPALLE2 */
-        if(!(typeof window!=='undefined'&&window.__CPM_NO_GSPALLE2)&&typeof _spalle146==='function'&&P.root){try{_spalle146(_ossa23(P.root),P===presF?_SPALLE_DONNA:null);}catch(_e){}}});
+        if(!(typeof window!=='undefined'&&window.__CPM_NO_GSPALLE2)&&typeof _spalle146==='function'&&P.root){try{_spalle146(_ossa23(P.root),P===presF?_SPALLE_DONNA:null);}catch(_e){}}
+        if(_g1619())try{_posa1619(P,isAct?'busta':winB?'applauso':'attesa',t,dt,ph);}catch(_e){}});
       // ── BUSTA: PARENTATA alla mano sinistra di CHI PRESENTA (lezione mic 7.128.0) e PASSA DI MANO
       //    al cambio atto (re-parent); grip oltre le dita, faccia alla camera. Al reveal si APRE. ──
-      if(actP&&actP.bones.lHand&&actP.bones.lFore){
+      if(_g1619()&&actP&&actP.w1619){if(env.parent!==scene){scene.add(env);env._holder=null;}_busta1619(actP,env);}
+      else if(actP&&actP.bones.lHand&&actP.bones.lFore){
         if(env._holder!==actP){
           if(env._holder&&env._holder.bones.lHand){try{env._holder.bones.lHand.remove(env);}catch(_e){}}
           actP.bones.lHand.add(env);actP.bones.lHand.getWorldScale(_gv);env._ws=(_gv.x||1);env.scale.setScalar(1/env._ws);env._holder=actP;}
@@ -10668,14 +10672,70 @@ function _tieni1108(R){try{const {q,q2,q3,v,m4}=R;for(const m of R.mesh)if(m.vis
    meta' e si incrociavano davanti alla bocca (ospedale: 2 bimbi su 3 incrociati in 122-140 fotogrammi su 140). Qui la posizione di lato della mano,
    misurata dal centro del petto in larghezze di spalle, si riporta a quella del pilota, con un IK a due ossa che tiene il piano del gomito e la
    rotazione della mano. Solo con la mano entro 0,75 larghezze dal centro (a braccia lungo i fianchi non cambia nulla). Rosso __CPM_NO_G1581. */
-function _ik1581(U,F,H,t,W){const {a,b,c,d,e,n,q,q2,m}=W;const rq=(o,qq)=>qq.setFromRotationMatrix(m.extractRotation(o.matrixWorld));
+function _ik1581(U,F,H,t,W,polo){const {a,b,c,d,e,n,q,q2,m}=W;const rq=(o,qq)=>qq.setFromRotationMatrix(m.extractRotation(o.matrixWorld));
   a.setFromMatrixPosition(U.matrixWorld);b.setFromMatrixPosition(F.matrixWorld);c.setFromMatrixPosition(H.matrixWorld);const hq=rq(H,W.hq);
   const l1=a.distanceTo(b),l2=b.distanceTo(c);d.subVectors(t,a);let L=d.length();if(L<1e-4||l1<1e-4||l2<1e-4)return;d.divideScalar(L);L=Math.min(l1+l2-1e-4,Math.max(Math.abs(l1-l2)+1e-4,L));
-  n.subVectors(b,a);n.addScaledVector(d,-n.dot(d));if(n.lengthSq()<1e-10)return;n.normalize();const cA=Math.max(-1,Math.min(1,(l1*l1+L*L-l2*l2)/(2*l1*L))),sA=Math.sqrt(1-cA*cA);
+  if(polo)n.copy(polo);else n.subVectors(b,a);n.addScaledVector(d,-n.dot(d));if(n.lengthSq()<1e-10)return;/* [giro 1619] polo: dove deve andare il gomito */n.normalize();const cA=Math.max(-1,Math.min(1,(l1*l1+L*L-l2*l2)/(2*l1*L))),sA=Math.sqrt(1-cA*cA);
   e.copy(a).addScaledVector(d,l1*cA).addScaledVector(n,l1*sA);/* gomito nuovo */
   const gira=(o,da,a2)=>{q.setFromUnitVectors(da.normalize(),a2.normalize());rq(o,q2).premultiply(q);o.parent.updateWorldMatrix(true,false);o.quaternion.copy(rq(o.parent,W.qp).invert().multiply(q2));o.updateMatrixWorld(true);};
   gira(U,W.f.subVectors(b,a),W.g.subVectors(e,a));b.setFromMatrixPosition(F.matrixWorld);c.setFromMatrixPosition(H.matrixWorld);
   gira(F,W.f.subVectors(c,b),W.g.copy(a).addScaledVector(d,L).sub(b));H.quaternion.copy(rq(F,W.qp).invert().multiply(hq));H.updateMatrixWorld(true);}
+/* [giro 1619 · PO-1846] «braccia… posizione umana» (Antonio 23/12): i due presentatori del gala' erano statue — la busta tenuta di lato a braccio
+   teso, bucata dalle dita, l'altra mano ferma a mezz'aria, e nessun gesto quando esce il vincitore. Tre pose nel sistema delle spalle (misure in
+   larghezze di spalle), che si mescolano senza scatti: chi presenta tiene la busta davanti al petto con tutte e due le mani, l'altro ha le mani una
+   sull'altra davanti alla vita e al vincitore applaude. Si scrive ogni fotogramma dalla posa di partenza (nessuna deriva), dopo la regola delle
+   spalle. Rosso __CPM_NO_G1619. */
+const _g1619=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1619);
+/* per lato: polso [fuori, su, avanti], dita [fuori, su, avanti], palmo [fuori, su, avanti]; «fuori» e' dalla parte del braccio */
+const POSE1619={busta:{p:[0.40,-0.86,0.62],d:[-0.55,0.20,0.80],n:[-0.45,0.85,0.05]},
+  attesa:{p:[0.22,-1.24,0.56],d:[-0.70,-0.62,0.25],n:[-0.15,-0.05,-1]},
+  applauso:{p:[0.10,-0.66,0.70],d:[-0.10,0.78,0.58],n:[-1,0,0.05]}};
+function _prep1619(P){const T=THREE,B=P.bones,V=()=>new T.Vector3();const need=['lArm','lFore','lHand','rArm','rFore','rHand'];if(!need.every(k=>B[k]))return null;
+  const W={q0:need.map(k=>[B[k],B[k].quaternion.clone()]),w:{busta:0,attesa:1,applauso:0},ini:false,a:V(),b:V(),c:V(),d:V(),e:V(),n:V(),f:V(),g:V(),t:V(),S:V(),x:V(),y:V(),z:V(),po:V(),fd:V(),pn:V(),v1:V(),v2:V(),
+    q:new T.Quaternion(),q2:new T.Quaternion(),qp:new T.Quaternion(),hq:new T.Quaternion(),m:new T.Matrix4(),lati:{}};
+  P.root.updateMatrixWorld(true);
+  for(const l of ['l','r']){const H=B[l+'Hand'],D={};H.traverse(o=>{const k=(o.name||'').replace(/[^a-zA-Z0-9]/g,'').toLowerCase();const m=/finger([1-4])$/.exec(k);if(m)D[m[1]]=o;});if(!D[1]||!D[2]||!D[4])return null;
+    const h=H.getWorldPosition(V()),f=D[2].getWorldPosition(V()).sub(h).normalize(),s=D[1].getWorldPosition(V()).sub(D[4].getWorldPosition(V())).normalize();
+    const n=l==='l'?V().crossVectors(f,s):V().crossVectors(s,f);n.normalize();const qi=H.getWorldQuaternion(new T.Quaternion()).invert();
+    W.lati[l]={U:B[l+'Arm'],F:B[l+'Fore'],H,base:new T.Matrix4().makeBasis(f.applyQuaternion(qi),n.applyQuaternion(qi),V().crossVectors(f,n)),med:D[2]};}
+  return W;}
+function _riposo1619(P){const W=P.w1619===undefined?(P.w1619=_prep1619(P)):P.w1619;if(W)for(const [b,q] of W.q0)b.quaternion.copy(q);return W;}
+function _posa1619(P,quale,t,dt,fase){const W=P.w1619;if(!W)return;const {S,x,y,z}=W;
+  const k=W.ini?1-Math.exp(-dt*3.4):1;W.ini=true;for(const n of Object.keys(W.w))W.w[n]+=((n===quale?1:0)-W.w[n])*k;const sm=W.w.busta+W.w.attesa+W.w.applauso;
+  const wa=W.w.applauso/sm;if(P.dita1619)for(const [b,dr,cu] of P.dita1619)b.quaternion.copy(cu).slerp(dr,wa*0.85);/* applaudendo la mano si apre */
+  P.root.updateMatrixWorld(true);W.v1.setFromMatrixPosition(W.lati.l.U.matrixWorld);W.v2.setFromMatrixPosition(W.lati.r.U.matrixWorld);const sw=W.v1.distanceTo(W.v2);S.addVectors(W.v1,W.v2).multiplyScalar(0.5);
+  x.subVectors(W.v1,W.v2);x.y=0;x.normalize();y.set(0,1,0);z.crossVectors(x,y);
+  const colpo=t*2.35*Math.PI+fase,ap=0.30*Math.pow(Math.abs(Math.sin(colpo)),0.8)*(0.85+0.15*Math.sin(t*0.9+fase));/* l'applauso: 2,35 battiti al secondo, ampiezza mai uguale */
+  for(const l of ['l','r']){const L=W.lati[l],sg=l==='l'?1:-1,A=[0,0,0],D=[0,0,0],N=[0,0,0];
+    for(const n of Object.keys(POSE1619)){const w=W.w[n]/sm,q=POSE1619[n];for(let i=0;i<3;i++){A[i]+=q.p[i]*w;D[i]+=q.d[i]*w;N[i]+=q.n[i]*w;}
+      if(n==='applauso')A[0]+=ap*w;if(n==='attesa'&&l==='r'){A[2]+=0.10*w;A[1]+=0.05*w;}/* la destra sopra la sinistra */
+      if(n==='busta'){A[1]+=0.02*Math.sin(t*0.8+fase)*w;}}
+    const in3=(o,a)=>o.set(0,0,0).addScaledVector(x,a[0]*sg).addScaledVector(y,a[1]).addScaledVector(z,a[2]);
+    in3(W.t,A).multiplyScalar(sw).add(S);in3(W.po,[0.55,-0.8,-0.25]);_ik1581(L.U,L.F,L.H,W.t,W,W.po);
+    in3(W.fd,D).normalize();in3(W.pn,N);W.pn.addScaledVector(W.fd,-W.pn.dot(W.fd)).normalize();W.v1.crossVectors(W.fd,W.pn);
+    W.m.makeBasis(W.fd,W.pn,W.v1);const inv=L.inv||(L.inv=L.base.clone().transpose());W.m.multiply(inv);W.hq.setFromRotationMatrix(W.m);
+    L.F.getWorldQuaternion(W.qp);L.H.quaternion.copy(W.qp.invert().multiply(W.hq));L.H.updateMatrixWorld(true);}}
+/* la busta poggia sulle dita delle due mani, inclinata verso chi legge: centro fra le dita medie, base della busta appena sopra le dita */
+function _busta1619(P,env){const W=P.w1619;if(!W)return false;W.v1.setFromMatrixPosition(W.lati.l.med.matrixWorld);W.v2.setFromMatrixPosition(W.lati.r.med.matrixWorld);
+  W.t.addVectors(W.v1,W.v2).multiplyScalar(0.5).addScaledVector(W.y,0.082).addScaledVector(W.z,0.04);env.position.copy(W.t);W.m.makeBasis(W.x,W.y,W.z);env.quaternion.setFromRotationMatrix(W.m).multiply(W.q.setFromAxisAngle(W.v1.set(1,0,0),-0.32));env.scale.setScalar(1);return true;}
+/* [giro 1623] infermeria, fisioterapia e sala stampa: l'eroe seduto sembrava senza collo e con le spalle enormi. Misurato: il busto e' dritto (2 gradi), ma la clip
+   porta la testa avanti (collo-testa 51 gradi dalla verticale, il medico in piedi 35), le spalle cadono di 16,8 cm sotto la base del collo e le mani in punta
+   di ginocchio aprono i gomiti di lato. Una volta sola, dopo la clip: collo indietro (la testa tiene il suo sguardo), spalle su, mani a meta' coscia coi gomiti
+   giu' e indietro. Rosso __CPM_NO_G1623. */
+const POSA1623={collo:36,spalla:0.13,coscia:0.31,su:0.145,fuori:0.03};
+function _seduto1623(av,B){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1623)return null;const T=THREE,V=()=>new T.Vector3(),Q=()=>new T.Quaternion(),P=(o)=>o.getWorldPosition(V());
+  if(!B.neck_01||!B.pelvis||!B.head)return null;av.updateMatrixWorld(true);const qa=av.getWorldQuaternion(Q()),X=V().set(1,0,0).applyQuaternion(qa),Z=V().set(0,0,1).applyQuaternion(qa),Y=V().set(0,1,0);
+  const gira=(b,ax,rad)=>{const pw=b.parent.getWorldQuaternion(Q()),q=Q().setFromAxisAngle(ax,rad);b.quaternion.premultiply(pw.clone().invert().multiply(q).multiply(pw)).normalize();b.updateMatrixWorld(true);};
+  const collo=()=>{const d=P(B.head).sub(P(B.neck_01));return Math.atan2(d.dot(Z),d.y);},mani={};for(const l of ['l','r'])if(B['hand_'+l])mani[l]={p:P(B['hand_'+l]),q:B['hand_'+l].getWorldQuaternion(Q())};
+  const c0=collo(),qh=B.head.getWorldQuaternion(Q());gira(B.neck_01,X,Math.min(0,POSA1623.collo*Math.PI/180-c0));
+  B.head.quaternion.copy(B.head.parent.getWorldQuaternion(Q()).invert().multiply(qh)).normalize();B.head.updateMatrixWorld(true);
+  const W={a:V(),b:V(),c:V(),d:V(),e:V(),n:V(),f:V(),g:V(),q:Q(),q2:Q(),qp:Q(),hq:Q(),m:new T.Matrix4()},es={},nk=P(B.neck_01);
+  for(const l of ['l','r']){const C=B['clavicle_'+l],U=B['upperarm_'+l],F=B['lowerarm_'+l],H=B['hand_'+l],A=B['thigh_'+l],G=B['calf_'+l];if(!C||!U||!F||!H||!A||!G)continue;const sg=l==='l'?1:-1;
+    for(let i=0;i<3;i++){const u=P(U),su=(nk.y-POSA1623.spalla)-u.y;if(su<0.002)break;gira(C,Z,sg*Math.min(0.4,su/Math.max(0.05,Math.abs(u.clone().sub(P(C)).dot(X)))));}
+    const cs=P(G).sub(P(A)).normalize(),lungo=mani[l].p.clone().sub(P(A)).dot(cs),t=mani[l].p.clone().addScaledVector(cs,Math.min(0,POSA1623.coscia-lungo)).addScaledVector(X,sg*POSA1623.fuori);{const v=t.clone().sub(P(A));t.y+=Math.max(0,POSA1623.su-(v.y-cs.y*v.dot(cs)));}/* la mano scorre lungo la coscia e resta sopra la stoffa */
+    const polo=V().addScaledVector(Z,-1).addScaledVector(Y,-0.6).addScaledVector(X,sg*0.35).normalize();
+    _ik1581(U,F,H,t,W,polo);H.quaternion.copy(H.parent.getWorldQuaternion(Q()).invert().multiply(mani[l].q)).normalize();H.updateMatrixWorld(true);es[l]=+lungo.toFixed(3);}
+  return {collo:[Math.round(c0*57.3),Math.round(collo()*57.3)],mani:es};}catch(_e){return {err:String(_e&&_e.message||_e)};}}
 function _mani1581(R){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1581)return;const T=THREE;
   let W=R.w1581;if(W===undefined){const S={},K={};R.drv.traverse(o=>{if(o.isBone&&!S[o.name])S[o.name]=o;});R.kid.traverse(o=>{if(o.isBone&&!K[o.name])K[o.name]=o;});
     const ok=['spine_03','upperarm_l','upperarm_r','hand_l','hand_r'].every(k=>S[k])&&['Spine02','L_Upperarm','R_Upperarm','L_Forearm','R_Forearm','L_Hand','R_Hand'].every(k=>K[k]);
@@ -11375,10 +11435,10 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
     box(12,0.12,0.02,homeHex,0,1.02,-2.38);/* la fascia nel colore del club */
     box(12,0.14,0.03,0xb9c6cb,0,0.07,-2.38);/* il battiscopa */
     {const t=tela(128,128,(g,w,h)=>{g.fillStyle="#ffffff";g.fillRect(0,0,w,h);g.fillStyle="#1f9d55";g.fillRect(w*0.38,h*0.12,w*0.24,h*0.76);g.fillRect(w*0.12,h*0.38,w*0.76,h*0.24);});
-      const m=new T.Mesh(new T.PlaneGeometry(0.42,0.42),new T.MeshStandardMaterial({map:t,roughness:0.8}));m.position.set(-0.4,2.35,-2.37);scene.add(m);}
+      const m=new T.Mesh(new T.PlaneGeometry(0.42,0.42),new T.MeshStandardMaterial({map:t,roughness:0.8}));m.position.set(-0.4-(typeof window!=='undefined'&&window.__CPM_NO_G1623?0:0.4),(typeof window!=='undefined'&&window.__CPM_NO_G1623?2.35:2.76),-2.37);scene.add(m);}/* [giro 1623] croce e cartello sopra la finestra: a 2,35 il vetro copriva meta' del nome del club */
     /* il cartello del reparto, col nome del club */
     {const nomeC=String((club&&(club.n||club.a))||"").toUpperCase();const t=tela(1024,160,(g,w,h)=>{g.fillStyle=homeHex;g.fillRect(0,0,w,h);g.fillStyle=awayHex;g.font="900 84px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(("AREA MEDICA "+nomeC).trim(),w/2,h*0.54,w*0.92);});
-      const m=new T.Mesh(new T.PlaneGeometry(2.6,0.4),new T.MeshStandardMaterial({map:t,roughness:0.8}));m.position.set(1.0,2.35,-2.37);scene.add(m);}
+      const m=new T.Mesh(new T.PlaneGeometry(2.6,0.4),new T.MeshStandardMaterial({map:t,roughness:0.8}));m.position.set(1.0-(typeof window!=='undefined'&&window.__CPM_NO_G1623?0:0.4),(typeof window!=='undefined'&&window.__CPM_NO_G1623?2.35:2.76),-2.37);m.name='cartello1623';scene.add(m);}
     /* il poster dei muscoli della gamba: sagoma e fasce colorate (disegno semplice, nessuna immagine presa da fuori) */
     {const t=tela(256,384,(g,w,h)=>{g.fillStyle="#fbfaf6";g.fillRect(0,0,w,h);g.strokeStyle="#64748b";g.lineWidth=4;
       g.beginPath();g.moveTo(w*0.38,h*0.06);g.lineTo(w*0.62,h*0.06);g.lineTo(w*0.60,h*0.48);g.lineTo(w*0.58,h*0.90);g.lineTo(w*0.44,h*0.90);g.lineTo(w*0.42,h*0.48);g.closePath();g.stroke();
@@ -11513,7 +11573,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
           const cs=clipDi('sit-to-stand');
           if(cs){/* la posa seduta: primo fotogramma di sit-to-stand, FERMA (come il mister seduto dell'ufficio e lo spogliatoio 854) */
             const mx=new T.AnimationMixer(av);const a=mx.clipAction(cs);a.play();a.time=0.02;a.paused=true;mx.update(0);
-            const B={};av.traverse(o=>{if(o.isBone)B[o.name]=o;});const _v=new T.Vector3();av.updateMatrixWorld(true);
+            const B={};av.traverse(o=>{if(o.isBone)B[o.name]=o;});stato.seduto1623=_seduto1623(av,B);const _v=new T.Vector3();av.updateMatrixWorld(true);
             const pv=B.pelvis?B.pelvis.getWorldPosition(new T.Vector3()):new T.Vector3(-0.3,0.55,0);
             const SED=(typeof window!=='undefined'&&window.__CPM_SED1018!=null)?+window.__CPM_SED1018:0.07;/* il piano sotto il centro del bacino (lo stesso dell'ufficio); ritarato dal testimone «dentro» */
             const BORDO=(typeof window!=='undefined'&&window.__CPM_BORDO1018!=null)?+window.__CPM_BORDO1018:0.16;/* dal bacino al bordo davanti del lettino: le cosce appoggiano, le gambe pendono fuori */
@@ -11657,6 +11717,17 @@ function firma1019On(){try{if(!_g1019()||typeof window==='undefined'||typeof THR
 /* una mano su un punto del mondo: IK a due ossa (omero, avambraccio) col gomito verso «polo», poi il palmo: dita lungo «a», lato del pollice
    lungo «c» (direzioni nel riferimento del CORPO, quindi valgono a qualunque rotazione), dita distese se «dita». Stessa matematica di
    _maniScrivaniaUff (giro 862/1026), generalizzata alla rotazione del corpo: quella resta com'e' per il mister. */
+/* [giro 1617 · PO-1844] LA FOTO DELLA FIRMA: sul telefono (quadro stretto) la foto tagliava la sciarpa a meta' del nome del club e il presidente a meta'
+   del viso, e i pollici dell'eroe bucavano il tessuto. La camera si allontana quanto serve perche' ci stiano tutti e due (mezza larghezza MZ1617),
+   la sciarpa sta davanti ai pollici. */
+function _g1617(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1617);}
+const AV1617=0.065,MZ1617=0.75;
+function _dist1617(cam){return Math.min(4.6,MZ1617/(Math.tan(cam.fov*Math.PI/360)*cam.aspect));}
+/* il pollice disteso accanto alle dita, dietro la sciarpa: ogni falange prende la direzione polso -> medio, un poco all'indietro */
+function _pollici1617(B,fw){const T=THREE,a=new T.Vector3(),b=new T.Vector3(),d=new T.Vector3(),q=new T.Quaternion(),pw=new T.Quaternion();
+  for(const l of ['l','r']){const H=B['hand_'+l],M=B['middle_01_'+l],P=[B['thumb_01_'+l],B['thumb_02_'+l],B['thumb_03_'+l]];if(!H||!M||!P[0]||!P[1]||!P[2])continue;
+    H.updateWorldMatrix(true,true);d.subVectors(M.getWorldPosition(b),H.getWorldPosition(a)).normalize().addScaledVector(fw,-0.15).normalize();
+    for(let i=0;i<2;i++){P[i].getWorldPosition(a);P[i+1].getWorldPosition(b).sub(a).normalize();q.setFromUnitVectors(b,d);P[i].parent.getWorldQuaternion(pw).normalize();P[i].quaternion.premultiply(pw).premultiply(q).premultiply(pw.invert());P[i].updateMatrixWorld(true);}}}
 function _mano1019(av,l,tW,aL,cL,poleL,dita){const T=THREE;let sk=av.userData.sk1019;if(!sk){av.traverse(o=>{if(!sk&&o.isSkinnedMesh&&o.visible&&o.skeleton)sk=o.skeleton;});av.userData.sk1019=sk;}if(!sk)return null;
   const nb=av.userData.nb1019||(av.userData.nb1019=(()=>{const n={};for(const b of sk.bones)n[b.name]=b;return n;})());
   const U=nb['upperarm_'+l],F=nb['lowerarm_'+l],Hd=nb['hand_'+l],M=nb['middle_01_'+l],I=nb['index_01_'+l],Pk=nb['pinky_01_'+l];if(!U||!F||!Hd||!M||!I||!Pk)return null;
@@ -11872,7 +11943,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
     const lampo=new T.PointLight(0xffffff,0,12);scene.add(lampo);
     /* ── le inquadrature ── */
     const SH={largo:{p:[2.7,1.75,2.4],p2:[2.45,1.65,2.15],g:[0,0.92,0]},primo:_g1029m()?{p:[1.0,1.42,-0.18],p2:[0.92,1.34,-0.1],g:[0.22,0.8,0.27]}:{p:[0.66,1.1,-0.02],p2:[0.6,1.06,0.02],g:[0.22,0.8,0.27]},foto:{p:[0,1.42,3.4],p2:[0,1.4,3.15],g:[0,1.25,0.9]}};
-    const setCam=(k,e)=>{const s=SH[k];cam.position.set(s.p[0]+(s.p2[0]-s.p[0])*e,s.p[1]+(s.p2[1]-s.p[1])*e,s.p[2]+(s.p2[2]-s.p[2])*e);cam.lookAt(s.g[0],s.g[1],s.g[2]);};
+    const setCam=(k,e)=>{const s=SH[k];cam.position.set(s.p[0]+(s.p2[0]-s.p[0])*e,s.p[1]+(s.p2[1]-s.p[1])*e,s.p[2]+(s.p2[2]-s.p[2])*e);let gx=s.g[0];if(k==='foto'&&_g1617()){gx+=0.05;cam.position.x+=0.05;cam.position.z=Math.max(cam.position.z,0.9+_dist1617(cam)*(1.05-0.05*e));}cam.lookAt(gx,s.g[1],s.g[2]);};
     setCam('largo',0);stato.stanza=true;
     if(_g1178()){try{_firma1178({T,scene,muroM,homeHex,nomeClub,sigla,escludi:[foglio,pav]});}catch(_e){try{console.warn('firma1178',_e);}catch(_e2){}}}
     /* ── i corpi ── */
@@ -11947,6 +12018,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
       const fw=new T.Vector3(0,0,1).applyQuaternion(E0.av.quaternion),dx=new T.Vector3(1,0,0).applyQuaternion(E0.av.quaternion);const mid=sl.clone().add(sr).multiplyScalar(0.5);mid.y=yC;mid.addScaledVector(fw,0.3);
         const tL=mid.clone().addScaledVector(dx,0.3),tR=mid.clone().addScaledVector(dx,-0.3);
       stato.ik.sciarpaL=_mano1019(E0.av,'l',tL,[0.15,1,0.25],[-1,0,0],[0.8,-1,-0.4],true);stato.ik.sciarpaR=_mano1019(E0.av,'r',tR,[-0.15,1,0.25],[1,0,0],[-0.8,-1,-0.4],true);
+      if(_g1617()){try{_pollici1617(ossa(E0),fw);}catch(_e){}}
       /* il presidente: la mano interna sulla spalla dell'eroe (sopra la spalla, poco dietro), dita verso il collo */
       const sp=B.upperarm_r.getWorldPosition(new T.Vector3());/* la spalla dell'eroe dal lato del presidente */sp.y+=0.08;sp.addScaledVector(fw,-0.04);
       stato.ik.spalla=_mano1019(P0.av,'r',sp,[1,-0.3,0.15],[0,0.3,1],[-0.2,-1,-0.6],true);
@@ -11955,10 +12027,10 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
       const hl=E0.B.hand_l.getWorldPosition(new T.Vector3()),hr=E0.B.hand_r.getWorldPosition(new T.Vector3());const ml=E0.B.middle_01_l.getWorldPosition(new T.Vector3()),mr=E0.B.middle_01_r.getWorldPosition(new T.Vector3());
       const a=hl.clone().lerp(ml,0.7),b=hr.clone().lerp(mr,0.7);const L=a.distanceTo(b)+0.1;
       const g=new T.PlaneGeometry(L,0.17,24,2);const pa=g.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i)/(L/2);pa.setY(i,pa.getY(i)-0.035*(1-x*x));pa.setZ(i,0.012*Math.sin(x*9));}g.computeVertexNormals();
-      sciarpa=new T.Group();const tesa=new T.Mesh(g,new T.MeshStandardMaterial({map:scTex,roughness:0.95,side:T.DoubleSide}));sciarpa.add(tesa);
+      sciarpa=new T.Group();sciarpa.userData.sciarpa1019=true;const tesa=new T.Mesh(g,new T.MeshStandardMaterial({map:scTex,roughness:0.95,side:T.DoubleSide}));sciarpa.add(tesa);
       for(const s of [-1,1]){const cg=new T.PlaneGeometry(0.15,0.34,2,8);const cp=cg.attributes.position;for(let i=0;i<cp.count;i++){const y=cp.getY(i);cp.setZ(i,0.015*Math.sin((y+0.17)*12));}cg.computeVertexNormals();
         const coda=new T.Mesh(cg,new T.MeshStandardMaterial({map:scCoda,roughness:0.95,side:T.DoubleSide}));coda.position.set(s*(L/2-0.03),-0.24,-0.008);coda.rotation.z=s*0.06;sciarpa.add(coda);}
-      sciarpa.position.copy(a).add(b).multiplyScalar(0.5).addScaledVector(fw,0.035);sciarpa.lookAt(sciarpa.position.clone().add(fw));
+      sciarpa.position.copy(a).add(b).multiplyScalar(0.5).addScaledVector(fw,_g1617()?AV1617:0.035);sciarpa.lookAt(sciarpa.position.clone().add(fw));
       {const d=new T.Vector3().subVectors(b,a);const ang=Math.atan2(d.y,Math.hypot(d.x,d.z));sciarpa.rotateZ(-ang*Math.sign(d.dot(dx)||1));}
       scene.add(sciarpa);stato.sciarpa={larga:+L.toFixed(2),mani:+a.distanceTo(b).toFixed(2)};
       E0.sg=(typeof _sguardo891==='function')?_sguardo891(E0.av):null;P0.sg=(typeof _sguardo891==='function')?_sguardo891(P0.av):null;};
@@ -12519,6 +12591,8 @@ function _g1613(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1613);}
    PRESA1616 = mezzeria delle mani prima dell'alzata: f avanti e l di lato in metri, d sotto le spalle in portate del braccio. */
 function _g1616(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1616);}
 const PRESA1616={f:0.4,l:0.27,d:0.58};
+/* [giro 1618 · PO-1845] SERATA DI PRESENTAZIONE: i compagni e il mister che applaudono battono davanti al petto, non davanti al volto. */
+function _g1618(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1618);}
 function _petto1613(nome){return _g1613()&&(nome==='rohr-standing-clapping'||nome==='rohr-clapping-hands-up')?1:0;}
 function _sciarpa1613(av,c1,c2){try{const T=THREE;let ch=null,nk=null;av.traverse(o=>{if(!o.isBone)return;if(!ch&&o.name==='spine_03')ch=o;if(!nk&&o.name==='neck_01')nk=o;});if(!ch||!nk)return false;
   /* mezza striscia, dal capo sinistro alla nuca: [di lato, in su, avanti, normale di lato, in su, avanti] rispetto alla base del collo */
