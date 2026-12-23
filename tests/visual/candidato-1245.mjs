@@ -63,6 +63,11 @@ const snap = () => page.evaluate(() => { try { return window.__CPM_CAREER.snapsh
 
 /* ── 3. N partite vere di fila ── */
 const base = await mis(); righe.push({ n: 0, ...base, attesa: 0, durata: 0 }); log('RIS base in carriera', JSON.stringify(base));
+/* un giocatore risponde alla conferenza stampa e preme «Gioca»: senza, la partita resta ferma sulla scheda prepartita (stagioni da professionista) */
+const sblocca = () => page.evaluate(() => { try { const iv = document.querySelector('[data-cpm="intervista231"]'); const vis = (b) => b.offsetParent !== null && !b.disabled;
+  if (iv) { const bs = [...iv.querySelectorAll('button')].filter(vis); const x = bs.find(b => !/Chiudi|Salta|Esci/i.test(b.textContent || '')) || bs[0]; if (x) { x.click(); return 'intervista'; } }
+  const ph = window.__CPM_PHASE && window.__CPM_PHASE(); if (ph === 'matchday' || ph === 'formations' || ph === 'walkout') { const bs = [...document.querySelectorAll('button')].filter(vis); const x = bs.find(b => /^(.{0,3})(Gioca|Inizia|Entra|Scendi|Avanti|Continua|Vai)/i.test((b.textContent || '').trim())); if (x) { x.click(); return 'prepartita:' + (x.textContent || '').trim().slice(0, 20); } } } catch (e) {} return null; }).catch(() => null);
+async function attendiFase(fasi, ms) { const t = Date.now(); const usati = {}; while (Date.now() - t < ms) { const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (ph && fasi.includes(ph)) return true; const r = await sblocca(); if (r) usati[r] = (usati[r] || 0) + 1; await sleep(1000); } if (Object.keys(usati).length) log('SBLOCCHI', JSON.stringify(usati)); return false; }
 async function partita(n) {
   const t0 = Date.now(); let avviata = false; let passi = 0, tPassi = 0, tAvvio = 0; const tentativi = []; let screenPrima = '';
   for (let k = 0; k < 60 && !avviata; k++) {
@@ -75,9 +80,9 @@ async function partita(n) {
   if (tentativi.length > 1) { const tx0 = await testo(); log('TENTATIVI partita', n, JSON.stringify(tentativi), '· schermata:', tx0.replace(/\s+/g, ' ').slice(0, 120)); }
   const tCamp0 = Date.now();
   await page.evaluate(sd => typeof window.__CPM_AUTOPLAY === 'function' && window.__CPM_AUTOPLAY(true, { seed: sd, policy: 'seeded', tickMs: 300 }), SEED * 100 + n);
-  const tp = Date.now(); await page.waitForFunction(() => window.__CPM_PHASE && ['playing', 'hl_intro'].includes(window.__CPM_PHASE()), null, { timeout: 240000 }).catch(() => {});
+  const tp = Date.now(); await attendiFase(['playing', 'hl_intro'], 240000);
   const attesa = Date.now() - t0; const caricamento = Date.now() - tCamp0;
-  let fine = false; for (let w = 0; w < 700 && !fine; w++) { const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (ph === 'ended' || ph === 'ceremony' || ph === null) fine = true; else await sleep(1000); }
+  let fine = false; for (let w = 0; w < 700 && !fine; w++) { const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (ph === 'ended' || ph === 'ceremony' || ph === null) fine = true; else { if (w % 4 === 0) await sblocca(); await sleep(1000); } }
   const durata = Date.now() - tp;
   await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(false)).catch(() => {}); await sleep(1500);
   for (let k = 0; k < 12; k++) { await C('chiudi163'); await C('dismiss'); await sleep(500); const ph = await page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null).catch(() => null); if (!ph) break; }
