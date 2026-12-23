@@ -53,6 +53,35 @@ function _g1338(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G133
 function _conMateriale1338(scene,C){/* C: {v,g,l} cache per scena */if(C.l&&C.v===_VER1338&&(C.g++%8)!==0)return C.l;
   const l=[];scene.traverse(o=>{if(o.material)l.push(o);});C.l=l;C.v=_VER1338;C.g=1;C.rifatti=(C.rifatti|0)+1;return l;}
 function _g1186(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1186);}catch(_e){return true;}}
+/* [giro 1525 PO-1752] I CORPI FUORI QUADRO NON SI DISEGNANO, A IMMAGINE IDENTICA. Ogni maglia scheletrata dei corpi aveva
+   frustumCulled=false (la sfera di three e' quella della posa di riposo e non segue le ossa): misurato negli highlight, in
+   OGNI tipo di stadio, 21-30 chiamate di corpi su 250-290 (13-17 mila triangoli su 94-130 mila) disegnate fuori dal quadro.
+   Qui, solo nel disegno principale della partita (_ATT1525), la prova del quadro di una maglia scheletrata usa la sfera
+   delle sue OSSA in quel fotogramma (le stesse matrici che usa la pelle): centro nel riquadro delle ossa, raggio 1,6 volte
+   la meta' della sua diagonale (piu' largo di qualunque vertice: punta del piede, dita, capelli). Fuori dal disegno
+   principale (prova 720b, foto, altre scene) la maglia si disegna come prima. Le ossa di una maglia saltata si aggiornano
+   lo stesso (boneTransform delle misure della suola le legge). Vale anche per la passata d'ombra (stesse ossa, quadro della
+   luce). Rosso __CPM_NO_G1525 (= tutto disegnato come prima), testimone __CPM_W1525 (prove, saltate). */
+let _ATT1525=0,_FR1525=0;const _W1525={prove:0,saltate:0,ultimo:0};
+function _K1525(){try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window.__CPM_K1525==='number'&&window.__CPM_K1525!==0)return window.__CPM_K1525;}catch(_e){}return 1.6;}/* solo banco: raggio sbagliato apposta per provare che il guardiano lo vede */
+function _g1525(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1525);}catch(_e){return true;}}
+const _SF1525=(typeof THREE!=='undefined'&&THREE.Sphere)?new THREE.Sphere():null;
+function _sfera1525(sk){/* una volta per scheletro e per fotogramma */const c=sk._s1525||(sk._s1525={f:-1,x:0,y:0,z:0,r:0});if(c.f===_FR1525)return c;
+  let a=1e9,b=1e9,d=1e9,A=-1e9,B=-1e9,D=-1e9;const bs=sk.bones;for(let i=0;i<bs.length;i++){const e=bs[i].matrixWorld.elements,x=e[12],y=e[13],z=e[14];
+    if(x<a)a=x;if(x>A)A=x;if(y<b)b=y;if(y>B)B=y;if(z<d)d=z;if(z>D)D=z;}
+  c.x=(a+A)/2;c.y=(b+B)/2;c.z=(d+D)/2;c.r=_K1525()*0.5*Math.sqrt((A-a)*(A-a)+(B-b)*(B-b)+(D-d)*(D-d));c.f=_FR1525;return c;}
+(function(){try{const P=(typeof THREE!=='undefined')&&THREE.Frustum&&THREE.Frustum.prototype;if(!P||P._f1525||!_SF1525)return;
+  Object.defineProperty(P,'_f1525',{value:1,enumerable:false});const f=P.intersectsObject;
+  P.intersectsObject=function(o){if(o&&o._c1525){if(!_ATT1525)return true;const sk=o.skeleton;if(!sk||!sk.bones||!sk.bones.length)return true;
+    const c=_sfera1525(sk);if(!(Math.abs(c.r)>0)||Math.abs(c.r)>1e6)return true;_SF1525.center.set(c.x,c.y,c.z);_SF1525.radius=c.r;_W1525.prove++;
+    const ok=_K1525()<0?false:this.intersectsSphere(_SF1525);/* K<0 solo banco: salta tutto, per provare che il confronto dei pixel vede */if(!ok){_W1525.saltate++;if(sk._u1525!==_FR1525){sk._u1525=_FR1525;try{sk.update();}catch(_e){}}}return ok;}
+    return f.call(this,o);};}catch(_e){}})();
+function _disegna1525(renderer,scene,camera,R){/* R: cache per scena {v,l} delle maglie scheletrate */
+  const on=_g1525();if(on||R.l){if(!R.l||R.v!==_VER1338){const l=[];scene.traverse(o=>{if(o.isSkinnedMesh)l.push(o);});R.l=l;R.v=_VER1338;}
+    for(let i=0;i<R.l.length;i++){const o=R.l[i];if(!o._c1525)Object.defineProperty(o,'_c1525',{value:1,enumerable:false,writable:true});o.frustumCulled=on;}
+    if(!on)R.l=null;}
+  _FR1525++;_W1525.ultimo=_W1525.saltate;_ATT1525=on?1:0;try{renderer.render(scene,camera);}finally{_ATT1525=0;}
+  try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_W1525=_W1525;}catch(_e){}}
 function _premia1186(T,podiumGrp,goldMat,podMat){try{if(!podiumGrp||!podiumGrp._rett24)return null;
   const W={led:0,scintille:0,nastrini:0,chiave:null,kind:null};
   const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const t=new T.CanvasTexture(c);t.anisotropy=1;const r={c,t,g:c.getContext('2d'),w,h,f};r.disegna=(...a)=>{f(r.g,w,h,...a);t.needsUpdate=true;};return r;};
@@ -18762,7 +18791,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       }catch(_e548){}}
       sr.current._sc548r=null;
       if(sr.current._cut204!=null&&now-sr.current._cut204<300)renderer.clear();/* [giro 204] lo stacco della premiazione: 0,3 s di nero (il colore di sfondo e' quasi nero) */
-      else if(!(typeof window!=='undefined'&&window.__CPM_ATT196===true&&!window.__CPM_NO_G196)&&!_sotto1237()){if(sr.current._noDis219)sr.current._noDis219=0;else if(!_pend219()){try{_segni866();}catch(_e866){}renderer.render(scene,camera);_vp469.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_vpOk469=true;/* [giro 469] la camera DISEGNATA, per il ritmo del mixer */}/* [giro 219] un tocco in coda passa prima del disegno */}/* [giro 196 PO-449] durante l'attesa dei corpi non si disegna: nessun fotogramma con corpi di riserva o in T-pose, nemmeno prima che la schermata opaca arrivi a schermo */
+      else if(!(typeof window!=='undefined'&&window.__CPM_ATT196===true&&!window.__CPM_NO_G196)&&!_sotto1237()){if(sr.current._noDis219)sr.current._noDis219=0;else if(!_pend219()){try{_segni866();}catch(_e866){}_disegna1525(renderer,scene,camera,sr.current._r1525||(sr.current._r1525={}));try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_DIS1525=()=>_disegna1525(renderer,scene,camera,sr.current._r1525||(sr.current._r1525={}));}catch(_e){}_vp469.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_vpOk469=true;/* [giro 469] la camera DISEGNATA, per il ritmo del mixer */}/* [giro 219] un tocco in coda passa prima del disegno */}/* [giro 196 PO-449] durante l'attesa dei corpi non si disegna: nessun fotogramma con corpi di riserva o in T-pose, nemmeno prima che la schermata opaca arrivi a schermo */
       /* [giro 710 PO-922, solo sonde: window.__CPM_REC710] TESTIMONE DELLA PARATA SUL TIRO DEL COMPAGNO. Sul fotogramma DISEGNATO (dopo
          il render, prima di togliere la scossa) annota, dall'istante in cui parte il tiro del compagno (post-arco assist_shot) fino a 8 s di parete (il banco gira a pochi fotogrammi al secondo)
          dopo: tempo di scena, tipo e avanzamento del post-arco, gesto del portiere avversario e suo tempo, distanza pallone-portiere,
