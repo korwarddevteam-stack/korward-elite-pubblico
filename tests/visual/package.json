@@ -1214,6 +1214,7 @@
     "esultanza-lenta-1560": "node esultanza-lenta-1560.mjs && CPM_ROSSO=1 node esultanza-lenta-1560.mjs",
     "premiazione-1561": "node premiazione-1561.mjs && CPM_ROSSO=1 node premiazione-1561.mjs",
     "rigoristi-1562": "node rigoristi-1562.mjs && CPM_ROSSO=1 node rigoristi-1562.mjs",
+    "finale-persa-1563": "node finale-persa-1563.mjs && CPM_ROSSO=1 node finale-persa-1563.mjs",
     "ginocchia-1406": "node ginocchia-1406.mjs",
     "abbraccio-1279": "node abbraccio-1279.mjs",
     "portiere-1278": "node portiere-1278.mjs",
