@@ -5285,6 +5285,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
                if(_c1.length<300)_c1.push({d:+Math.hypot(sp.x-_pv.x,sp.y-_pv.y).toFixed(1),in:_in?1:0,ch:_isChain?1:0});}catch(_e){}} }
       setPPos(sp);stagedRef45.current=true;
       stageSitPositions(situations[hlIdx],sp);/* [7.224.0] estratto in helper — lo chiama anche __CPM_FORCE_SIT */
+      _stagedSpotRef.k1283=hlIdx+(_forceSeqRef.current||0)*10000;/* [giro 1283] lo staging di QUESTA scena e' pronto: il renderer aspetta questo timbro prima dello scatto del pallone */
     }
     // Coro folla all'ingresso del momento clou
     if(phase==="hl_intro"){

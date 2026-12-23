@@ -26084,6 +26084,18 @@ function ThreeMatchView(props){
                 else if(_n31-H.t0<600)_tien1231=true;}}}
           if(_tien1231&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){const W=(window.__CPM_W1231=window.__CPM_W1231||[]);if(W.length<400)W.push({k:P.hlSitKey,d:+_d31.toFixed(2),t:Math.round(performance.now())});}
         }catch(_e){}}
+      /* [giro 1283 PO-1510] IL PALLONE NASCE SUL PUNTO DELLA SCENA, NON DOVE ERA UN COMMIT PRIMA. Lo scatto di scena si arma al cambio di
+         `hlSitKey` e legge `P.ballX/Y`; ma la scena nuova la prepara un effetto di React (staging in src/15: punto-palla e pallone) che gira
+         DOPO il commit che porta la chiave, e un fotogramma 3D ci puo' cadere in mezzo. MISURATO in partita vera (seme 31, colpo di testa
+         dal cross del motore, scrittori __CPM_WS38_REC): in 2 corse su 6 lo scatto ha messo il pallone dove era nel gioco fluido, accanto
+         all'eroe (84,5; 36,6), e il pallone e' poi strisciato 13 u fino al crossatore (72,9; 26,5) davanti agli occhi prima del cross:
+         andata e ritorno. Ora, in apertura e fuori dal banco nudo, lo scatto aspetta che lo staging abbia timbrato la sua chiave
+         (`stagedSpot.k1283`) e che il pallone dei props sia arrivato sul punto (tetto 400 ms) e, se la scena ha un punto-palla lontano dall'eroe (fascia, angolo, compagno), il pallone nasce
+         li'. Rosso __CPM_NO_G1283; testimone __CPM_G1283. */
+      if(!_tien1231&&sr.current._ballSnap&&isHL&&P.matchPhase==='hl_intro'&&P.stagedSpot&&(!_CPM_TEST||(typeof window!=='undefined'&&window.__CPM_PRESENT===1))&&!(typeof window!=='undefined'&&window.__CPM_NO_G1283)){
+        const _sc83=P.stagedSpot.current,_fr83=P.stagedSpot.k1283===P.hlSitKey&&(!_sc83||_sc83.at==='hero'||_sc83.x==null||Math.hypot((P.ballX==null?50:P.ballX)-_sc83.x,(P.ballY==null?50:P.ballY)-_sc83.y)<1.5);/* pronto = staging timbrato E il pallone dei props gia' sul punto (altrimenti l'inseguitore lo tira verso il punto vecchio per un paio di fotogrammi: misurato 3,9 u) */
+        if(!_fr83){const _n83=performance.now(),H=sr.current._h1283;
+          if(!H||H.k!==P.hlSitKey){sr.current._h1283={k:P.hlSitKey,t0:_n83};_tien1231=true;}else if(_n83-H.t0<400)_tien1231=true;}}
       if(sr.current._ballSnap&&isHL&&!_tien1231){sr.current._ballSnap=false;
         ballArcActive=false;hlPostArcT=-1;hlPostArcType=null;sr.current._netOk535=false;/* [7.530.0] scena nuova = certificato-rete azzerato *//* [7.227.0 #45] un arco/post-arco ancora vivo QUI è della scena PRECEDENTE (lo snap si arma solo al cambio di chiave-scena): il wizard salta hl_intro — dove il 7.42.1 annullava gli archi — e il volo residuo bloccava lo snap e attraversava la scena nuova (misurato: frame d'apertura a y 3.3 in volo) */
         sr.current._preStrike=true;/* [7.220.0] nuova scena: il colpo deve ancora arrivare */
@@ -26098,7 +26110,14 @@ function ThreeMatchView(props){
            stageSitPositions) arriva il commit DOPO, ~30 unita' piu' in la' — e' l'intera scena che trasla,
            non il pallone. Il fix vero e' ri-armare lo snap dei ventidue E della palla sul commit di staging:
            in coda con questa nota. */
-        ball.position.x=G2X(P.ballX==null?50:P.ballX);ball.position.z=G2Z(P.ballY==null?50:P.ballY);ball.position.y=(_sy!=null&&!(typeof _ORIG26!=='undefined'&&_ORIG26&&_ORIG26.active&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_ORIG26)))?_sy:0.22;/* [7.999.26] con l'origine del brain il pallone nasce sul piede del crossatore, non in aria */if(typeof window!=='undefined'&&window.__CPM_WS38_REC){try{(window.__CPM_SNAP42=window.__CPM_SNAP42||[]).push([+performance.now().toFixed(0),+ball.position.x.toFixed(2),+ball.position.z.toFixed(2)]);}catch(_e42){}}/* [7.999.42 strumento] dove lo scatto di scena mette il pallone: e' il fotogramma che resta a schermo mentre l'apertura blocca il disegno */if((sr.current._ws524=1)&&sr.current._bj0)(sr.current._bj0.src='scena',sr.current._bj0.srcs.push('scena'));}
+        let _bx83=(P.ballX==null?50:P.ballX),_by83=(P.ballY==null?50:P.ballY);
+        if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_PROV1283&&P.matchPhase==='hl_intro'){_bx83=ball.position.x+50;_by83=ball.position.z/0.68+50;}/* [giro 1283] PROVOCAZIONE solo banco: lo scatto legge il pallone di prima, come nel fotogramma fra il commit della chiave e lo staging */
+        try{const _SS=P.stagedSpot,_sc=_SS&&_SS.current,_on83=!!(_SS&&_SS.k1283===P.hlSitKey&&_sc&&_sc.at!=='hero'&&_sc.x!=null&&P.matchPhase==='hl_intro');
+          if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){const W=(window.__CPM_G1283=window.__CPM_G1283||[]);if(W.length<200)W.push({k:P.hlSitKey,ph:P.matchPhase||null,on:_on83?1:0,no:window.__CPM_NO_G1283?1:0,ritardo:sr.current._h1283&&sr.current._h1283.k===P.hlSitKey?Math.round(performance.now()-sr.current._h1283.t0):0,p:[+_bx83.toFixed(1),+_by83.toFixed(1)],s:_sc?[+_sc.x.toFixed(1),+_sc.y.toFixed(1),_sc.at]:null});}
+          if(_on83&&!(typeof window!=='undefined'&&window.__CPM_NO_G1283)){_bx83=_sc.x;_by83=_sc.y;}
+          if(_on83&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))sr.current._m1283={k:P.hlSitKey,sx:_sc.x,sy:_sc.y,t0:performance.now(),i:(window.__CPM_G1283||[]).length-1};}catch(_e83){}
+        ball.position.x=G2X(_bx83);ball.position.z=G2Z(_by83);ball.position.y=(_sy!=null&&!(typeof _ORIG26!=='undefined'&&_ORIG26&&_ORIG26.active&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_ORIG26)))?_sy:0.22;/* [7.999.26] con l'origine del brain il pallone nasce sul piede del crossatore, non in aria */if(typeof window!=='undefined'&&window.__CPM_WS38_REC){try{(window.__CPM_SNAP42=window.__CPM_SNAP42||[]).push([+performance.now().toFixed(0),+ball.position.x.toFixed(2),+ball.position.z.toFixed(2)]);}catch(_e42){}}/* [7.999.42 strumento] dove lo scatto di scena mette il pallone: e' il fotogramma che resta a schermo mentre l'apertura blocca il disegno */if((sr.current._ws524=1)&&sr.current._bj0)(sr.current._bj0.src='scena',sr.current._bj0.srcs.push('scena'));}
+      if(sr.current._m1283){try{const M=sr.current._m1283,W=window.__CPM_G1283;if(M.k!==P.hlSitKey||P.matchPhase!=='hl_intro'||performance.now()-M.t0>1500)sr.current._m1283=null;else if(W&&W[M.i]){const d=Math.hypot(ball.position.x+50-M.sx,ball.position.z/0.68+50-M.sy);if(!(W[M.i].dmax>=d))W[M.i].dmax=+d.toFixed(1);W[M.i].nf=(W[M.i].nf|0)+1;}}catch(_e){}}/* [giro 1283] testimone: quanto si allontana il pallone dal punto della scena nel primo 1,5 s d'apertura */
       const obx=ball.position.x,oby=ball.position.y,obz=ball.position.z;
       // ATE-2: durante arco BG usa destinazione 3D esatta + velocità sync con durata arco
       // 3DV-10: skip lerp x/z durante post-arco (deflect/cross_goal/in_net gestiscono x/z propri)
@@ -47114,6 +47133,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
                if(_c1.length<300)_c1.push({d:+Math.hypot(sp.x-_pv.x,sp.y-_pv.y).toFixed(1),in:_in?1:0,ch:_isChain?1:0});}catch(_e){}} }
       setPPos(sp);stagedRef45.current=true;
       stageSitPositions(situations[hlIdx],sp);/* [7.224.0] estratto in helper — lo chiama anche __CPM_FORCE_SIT */
+      _stagedSpotRef.k1283=hlIdx+(_forceSeqRef.current||0)*10000;/* [giro 1283] lo staging di QUESTA scena e' pronto: il renderer aspetta questo timbro prima dello scatto del pallone */
     }
     // Coro folla all'ingresso del momento clou
     if(phase==="hl_intro"){
