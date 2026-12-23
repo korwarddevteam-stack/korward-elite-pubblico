@@ -10303,7 +10303,12 @@ const getThisWeekMatchday=()=>{
         if(_noIP&&_noSa)return null;
         const ip=_noIP?null:indicePrimavera(player);
         const _mot=_saltaMotivo163();const _corsa=!!(salta163&&salta163.fase==="corsa");
-        const _prev=(salta163&&salta163.fase==="conferma")?_saltaPrev163(player):null;
+        /* [giro 1541 · PO-1768] la conferma di «Vai al prossimo momento» restava aperta anche dopo «Avanza settimana»: a sett. 36, con la
+           partita chiave ormai QUESTA settimana, diceva «0 partite simulate» con un tasto spento e spingeva la card «Gioca» a 1500 px
+           (trovato giocando la carriera a 412x915, testo 200%). Ora la conferma vale solo per la settimana in cui l'hai aperta e mai
+           quando il salto e' fermo per un motivo: torna la card col motivo e il collegamento alla partita. Rosso __CPM_NO_G1541. */
+        const _no1541=typeof window!=="undefined"&&!!window.__CPM_NO_G1541;
+        const _prev=(salta163&&salta163.fase==="conferma"&&(_no1541||(!_mot&&(salta163.w1541==null||(salta163.w1541===player.week&&salta163.s1541===player.season)))))?_saltaPrev163(player):null;
         const _lab=(t)=><div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.5,textTransform:"uppercase",color:TH.muted}}>{t}</div>;
         const _MOT={"partita chiave":"⚽ Partita chiave","mercato":"📩 Mercato","chiamata":"🏳️ Chiamata","momento importante":"⭐ Momento importante","intervista":"🎙️ Intervista","infortunio":"🩹 Infortunio","fine stagione":"🏁 Fine stagione","scelta da fare":"⚡ Scelta da fare","hai cambiato schermata":"⏸️ Interrotto","nessun progresso":"⏸️ Fermo","apertura di stagione":"🏁 Apertura di stagione","fuori dalla Primavera":"🌱 Fuori dalla Primavera","errore":"⏸️ Fermo","spento":"⏸️ Fermo","fermato da te":"⏸️ Fermato da te","rinnovo":"📋 Rinnovo","cambio di stato":"⏸️ Fermo"};
         const fn=saltaFine163;
@@ -10322,7 +10327,7 @@ const getThisWeekMatchday=()=>{
           </div>)}
           {!_noSa&&(<div data-cpm="salta163" data-salta163={_corsa?"corsa":(salta163&&salta163.fase)||"fermo"}>
             {!_corsa&&!_prev&&(<>
-              {(typeof window!=='undefined'&&window.__CPM_NO_G194C)?<Btn data-cpm="salta163-tasto" data-g173={_rinnAperto173(player)?"rinnovo":undefined} v="secondary" fw size="lg" disabled={!!_mot&&!_rinnAperto173(player)} aria-disabled={_mot?"true":undefined} style={_rinnAperto173(player)?{opacity:0.55}:undefined} onClick={_rinnAperto173(player)?openNegoModal/* [giro 173 punto 6] spento col motivo, ma il tocco apre la trattativa del rinnovo */:_mot?undefined:()=>{setSaltaFine163(null);setSalta163({fase:"conferma"});}}>{_isPro?"⏩ Vai al prossimo momento":"⏩ Vai al prossimo momento importante"}</Btn>
+              {(typeof window!=='undefined'&&window.__CPM_NO_G194C)?<Btn data-cpm="salta163-tasto" data-g173={_rinnAperto173(player)?"rinnovo":undefined} v="secondary" fw size="lg" disabled={!!_mot&&!_rinnAperto173(player)} aria-disabled={_mot?"true":undefined} style={_rinnAperto173(player)?{opacity:0.55}:undefined} onClick={_rinnAperto173(player)?openNegoModal/* [giro 173 punto 6] spento col motivo, ma il tocco apre la trattativa del rinnovo */:_mot?undefined:()=>{setSaltaFine163(null);setSalta163({fase:"conferma",w1541:player.week,s1541:player.season});}}>{_isPro?"⏩ Vai al prossimo momento":"⏩ Vai al prossimo momento importante"}</Btn>
               :(()=>{/* [giro 194 · PO-411, decisione PO] IL TASTO PIENO NEL COLORE DEL CLUB, come il riquadro «Prossima»: testo in grassetto e
                   sotto, in piccolo, dove si fermera' (la stessa proiezione del pannello di conferma). L'inchiostro e' quello del kit
                   (inkSu945: bianco o notte, il piu' contrastato sul colore), quindi i club chiari hanno il testo scuro. Spento: fondo
@@ -10336,7 +10341,7 @@ const getThisWeekMatchday=()=>{
                   prossimo momento»: lo cercano otto sonde) e una riga breve che dice cosa salta. Stesso tocco, stesso pannello di conferma. Rosso __CPM_NO_G335 = il tasto pieno del giro 194. */
                   let _salta="";if(!_mot){const _pv=_saltaPrev163(player);const _n=_pv.routine||0;_salta=_pv.chiave?((_n?("salta "+_n+" partit"+(_n===1?"a":"e")+" di routine · "):"")+"stop alla partita chiave, sett. "+_pv.chiave.w):"salta fino a fine stagione";}
                   return(<button data-cpm="salta163-tasto" data-g335="secondario" data-g173={_rin?"rinnovo":undefined} disabled={_off} aria-disabled={_mot?"true":undefined} className={_off?"":"cpm-press"}
-                    onClick={_rin?openNegoModal:_mot?undefined:()=>{setSaltaFine163(null);setSalta163({fase:"conferma"});}}
+                    onClick={_rin?openNegoModal:_mot?undefined:()=>{setSaltaFine163(null);setSalta163({fase:"conferma",w1541:player.week,s1541:player.season});}}
                     style={{width:"100%",minHeight:52,borderRadius:RAD.md,border:"1px solid "+(_off?TINTE.bordo:TINTE.sec),background:"transparent",color:_off?TH.faint:TINTE.testo,opacity:_rin?0.55:1,cursor:_off?"not-allowed":"pointer",display:"flex",alignItems:"center",gap:SP.sm,padding:"8px 12px",fontFamily:"inherit",textAlign:"left"}}>
                     <span aria-hidden="true" style={{fontSize:FS.subhead,lineHeight:1}}>🎯</span>
                     <span style={{display:"flex",flexDirection:"column",gap:2,flex:1,minWidth:0}}>
@@ -10346,7 +10351,7 @@ const getThisWeekMatchday=()=>{
                     <span aria-hidden="true" style={{fontSize:FS.subhead,color:TINTE.sec}}>›</span>
                   </button>);}
                 return(<button data-cpm="salta163-tasto" data-g194={_cc} data-g173={_rin?"rinnovo":undefined} disabled={_off} aria-disabled={_mot?"true":undefined} className={_off?"":"cpm-press"}
-                  onClick={_rin?openNegoModal/* [giro 173 punto 6] */:_mot?undefined:()=>{setSaltaFine163(null);setSalta163({fase:"conferma"});}}
+                  onClick={_rin?openNegoModal/* [giro 173 punto 6] */:_mot?undefined:()=>{setSaltaFine163(null);setSalta163({fase:"conferma",w1541:player.week,s1541:player.season});}}
                   style={{width:"100%",minHeight:56,borderRadius:RAD.md,border:(_g235()&&!_off)?tasto235(false).bordo/* [giro 235] il filo chiaro quando il colore del club si confonde col fondo */:"none",background:_bg,color:_ink,opacity:_rin?0.55:1,cursor:_off?"not-allowed":"pointer",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,padding:"8px 12px",fontFamily:"inherit"}}>
                   <span data-cpm="salta163-titolo" style={{...fsTV(FS.subhead,FW.black),letterSpacing:"0.04em",textTransform:"uppercase",textAlign:"center",lineHeight:1.1,color:_ink}}>{_isPro?"⏩ Vai al prossimo momento":"⏩ Vai al prossimo momento importante"}</span>
                   {_dove&&<span data-cpm="salta163-dove" className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,textAlign:"center",lineHeight:1.2,color:_ink}}>{_dove}</span>}
