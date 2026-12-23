@@ -2305,6 +2305,27 @@ const NAT_CALL_LEVEL_1485={"Brasile":92,"Francia":91,"Argentina":90,"Spagna":89,
    soglia del CT: tre settimane dopo giocava la qualificazione (sonda misura-racconti-1480, carriera C stagione 3: telefonata alla 3ª,
    «Italia 3-2 Francia (con te in campo)» alla 9ª). Ora parte solo se sei davvero fuori dalla lista: OVR sotto la soglia di convocazione,
    la stessa che usano la convocazione e la scheda Nazionale. Rosso __CPM_NO_G1485 = la telefonata anche sopra la soglia. */
+/* [giro 1511, PO-1733] POPOLARITA' PIU' LENTA IN ALTO (scelta di Antonio 23/12 10:04 ora di Roma, «Più lenta in alto»): fino a 72
+   cresce come prima; sopra 72 ogni rialzo vale la meta'; oltre il tetto del merito non sale piu'. Il tetto parte da 72 e sale con
+   le stagioni forti (miglior stagione da 15 gol +6, da 22 +12) e coi trofei (+4 l'uno, al massimo +16): a 82 arriva chi ha fatto
+   una stagione da 22 gol, o una da 15 e un trofeo, o tre trofei. Le fonti di popolarita' sono decine (eventi, premi, partite):
+   il freno si applica a ogni cambio (settimana o popolarita': anche i premi di fine stagione) rispetto all'ultimo valore frenato (popRif1511).
+   Salvataggi gia' oltre il tetto: niente calo di colpo, -1 ogni due settimane fino al tetto. Rosso __CPM_NO_G1511 = come prima. */
+function tettoPop1511(p){const H=(p&&p.history)||[];let best=(p&&p.goals)||0;for(const h of H)if(h&&(h.goals||0)>best)best=h.goals||0;
+  const tr=((p&&p.trophies)||[]).length;return Math.min(100,72+(best>=22?12:best>=15?6:0)+Math.min(16,tr*4));}
+function frenoPop1511(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1511)return p;}catch(_e){}
+  if(!p||p.proStatus!=='pro')return p;const cur=p.popularity||0;const prev=typeof p.popRif1511==='number'?p.popRif1511:cur;
+  let v=cur;if(v>prev&&v>72){const lo=Math.max(prev,72);v=lo+Math.round((v-lo)/2);}
+  const T=tettoPop1511(p);if(v>T)v=Math.max(T,Math.min(prev,v));
+  const wk=(p.season||1)*100+(p.week||1);let cal=p.popCalo1511||0;
+  if(v>T&&prev>T&&((p.week||1)%2===0)&&cal!==wk){v=Math.max(T,v-1);cal=wk;}/* una volta sola per settimana */
+  if(v===cur&&p.popRif1511===v&&(p.popCalo1511||0)===cal)return p;return {...p,popularity:v,popRif1511:v,popCalo1511:cal};}
+/* [giro 1510, PO-1732] gol della stagione segnati col club attuale: nella stagione del trasferimento si tolgono quelli segnati
+   prima col club lasciato (gPrima1510 sulla memoria ex_club). Salvataggio vecchio senza il dato: 0 (non si sa, quindi nessun
+   «record col club»). Rosso __CPM_NO_G1510: tutti i gol della stagione, come prima. */
+function golColClub1510(p){const g=(p&&p.goals)||0;try{if(typeof window!=='undefined'&&window.__CPM_NO_G1510)return g;}catch(_e){}
+  const ex=((p&&p.worldMemory)||[]).filter(m=>m&&m.type==='ex_club'&&m.season===p.season);if(!ex.length)return g;
+  const u=ex[ex.length-1];return typeof u.gPrima1510==='number'?Math.max(0,g-u.gPrima1510):0;}
 function fuoriCT1485(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1485)return true;
   return (p&&p.ovr||70)<(NAT_CALL_LEVEL_1485[p&&p.nation]||72)-8;}
 const generateLeagueScorers=(player,opts)=>{

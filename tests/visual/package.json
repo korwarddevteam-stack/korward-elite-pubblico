@@ -1135,6 +1135,7 @@
     "testi-1487": "node testi-1487.mjs",
     "testi-1488": "node testi-1488.mjs",
     "testi-1510": "node testi-1510.mjs",
+    "testi-1511": "node testi-1511.mjs",
     "spogliatoio-182": "node spogliatoio-182.mjs",
     "nomi-182": "node nomi-182.mjs && (CPM_ROSSO258=1 node nomi-182.mjs; test $? -eq 1) && (CPM_ROSSO332=1 node nomi-182.mjs; test $? -eq 1)",
     "nomi-190": "node nomi-190.mjs && (CPM_ROSSO495=1 node nomi-190.mjs; test $? -eq 1)",
