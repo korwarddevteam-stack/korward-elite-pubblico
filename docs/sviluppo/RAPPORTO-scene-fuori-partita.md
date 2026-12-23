@@ -283,3 +283,9 @@ neanche prima (con la posa di prima e `__CPM_NO_G1049` C = 0): lo dico.
 - Il gioco va bene: la festa aggiunge le stesse cose di prima (3 chiamate, 0,01 Mpx).
 - Il rosso veniva dal confronto fra due pagine: le mappe testa+capelli dei corpi finiscono a 512 o a 1024 secondo l'ordine in cui arrivano la riduzione a 1024 (giro 1035) e la tinta della pelle, da 6,7 a 9,9 Mpx in tutto anche nello stesso braccio; e il primo braccio pagava il carico del banco (8,3 contro 11,7 fotogrammi/s con un altro guardiano accanto).
 - Ora C conta le trame senza le mappe testa+capelli (stampate a parte) e i bracci girano verde-rosso-rosso-verde, con la pagina migliore per i fotogrammi. Soglie invariate. Verde con un altro guardiano accanto (11,7 contro 12,3; 4,66 contro 4,65 Mpx).
+
+## passi-1029: l'arbitro che sobbalza (interruttore provvisorio `__CPM_NO_GARB`, numero chiesto al treno)
+- Difetto vero, riprodotto: in fase di scelta il controllo segnava 7-8% di secondi-corpo «sul posto» (soglia 5%, alla nascita 1,5%). Quasi tutti venivano dall'arbitro: bacino da 0,99 a 1,06 m e piedi da 0,11 a 0,18 m insieme, una volta al secondo, cioe' il corpo intero che si stacca da terra di 6,5 cm.
+- Causa: l'ondeggio procedurale del 7.x (`refMesh.position.y=|sin|*0,07`, piu' un'inclinazione) si copiava sul corpo vero dell'arbitro, che ha gia' la sua clip di respiro.
+- Correzione (src/12): col corpo vero (`_glbDriven`) niente sobbalzo e niente inclinazione. Misura: 8% -> 1,0-1,7%, arbitro 0.
+- Controllo: passi-1029 ha un terzo braccio (`CPM_ROSSO_ARB`, arbitro di prima): verde arbitro 0, rosso arbitro 5,4%. Il difetto e' un movimento verticale di pochi centimetri: in un fotogramma fermo non si vede, i numeri sono quelli sopra.

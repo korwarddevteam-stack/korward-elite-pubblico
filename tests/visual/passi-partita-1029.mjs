@@ -14,7 +14,7 @@ const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.j
 const srv = await startServer(); const b = await launchBrowser();
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
 const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
-await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_CINE = 1; if (r) window.__CPM_NO_G1029P = 1; window.__CPM_PRESENT = 1; window.__CPM_REALWAIT = 1; try { localStorage.setItem('cpm-v3', s); localStorage.setItem('cpm-match-speed', '2'); } catch (e) {} }, [JSON.stringify(save), !!process.env.CPM_ROSSO1029]);
+await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_CINE = 1; if (r === 1) window.__CPM_NO_G1029P = 1; if (r === 2) window.__CPM_NO_GARB = 1; window.__CPM_PRESENT = 1; window.__CPM_REALWAIT = 1; try { localStorage.setItem('cpm-v3', s); localStorage.setItem('cpm-match-speed', '2'); } catch (e) {} }, [JSON.stringify(save), process.env.CPM_ROSSO_ARB ? 2 : process.env.CPM_ROSSO1029 ? 1 : 0]);
 await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(1000);
 await page.evaluate(() => {
@@ -32,7 +32,7 @@ await page.evaluate(() => {
       let st = [0, 0], al = [0, 0]; const ym = [Infinity, Infinity], su = [false, false]; for (const r of e.q) { ym[0] = Math.min(ym[0], r[5]); ym[1] = Math.min(ym[1], r[8]); }
       for (let i = 1; i < e.q.length; i++) for (let p = 0; p < 2; p++) { const o = 4 + p * 3; st[p] += Math.hypot(e.q[i][o] - e.q[i - 1][o], e.q[i][o + 2] - e.q[i - 1][o + 2]); const h = e.q[i][o + 1] - ym[p]; if (!su[p] && h > 0.04) { su[p] = true; al[p]++; } else if (su[p] && h < 0.015) su[p] = false; }
       const dt = z[0] - e.ult; e.ult = z[0]; P.tot[ph] += Math.min(dt, 0.5);
-      if (net < 0.15 && (Math.max(st[0], st[1]) > 0.25 || Math.max(al[0], al[1]) >= 2)) { P.flag[ph] = (P.flag[ph] || 0) + Math.min(dt, 0.5);
+      if (net < 0.15 && (Math.max(st[0], st[1]) > 0.25 || Math.max(al[0], al[1]) >= 2)) { P.flag[ph] = (P.flag[ph] || 0) + Math.min(dt, 0.5); try { const GA = window.__CPM_AV1029 && window.__CPM_AV1029(); if (GA) { let arb = false; for (let p = m; p && !arb; p = p.parent) arb = GA.some(g => g && g._isRef && g.root === p); if (arb) { P.flagArb = P.flagArb || {}; P.flagArb[ph] = (P.flagArb[ph] || 0) + Math.min(dt, 0.5); } } } catch (_e) {}
         if (P.casi.length < 400) P.casi.push({ ph, min: window.__CPM_CLOCK ? window.__CPM_CLOCK() : null, sit: window.__CPM_CURSIT ? String(window.__CPM_CURSIT()).slice(0, 40) : null, chi: (()=>{const GA=window.__CPM_AV1029&&window.__CPM_AV1029();if(!GA)return null;let A=null,i=-1;for(let p=m;p&&!A;p=p.parent){i=GA.findIndex(g=>g&&g.root===p);if(i>=0)A=GA[i];}if(!A)return {i:-1};const w=x=>x&&x.getEffectiveWeight?+x.getEffectiveWeight().toFixed(2):null;const pc=A.proc||{};return {i,eroe:!!pc._isHero,lato:pc._side!=null?pc._side:(pc.userData&&pc.userData.side),gk:!!(pc._isGK||pc._gk),g:A._gName||null,run:w(A.run),idle:w(A.idle),runNome:A.run&&A.run.getClip?A.run.getClip().name:null,att:(A.mx&&A.mx._actions||[]).filter(a=>a.getEffectiveWeight()>0.15).map(a=>a.getClip().name+':'+a.getEffectiveWeight().toFixed(2)+(a.paused?'p':'')+(a.timeScale!==1?'x'+a.timeScale.toFixed(2):'')).join(' '),vel:pc._spd!=null?+(+pc._spd).toFixed(2):null};})(),alt:+(()=>{const hb=B.find(bb=>bb.name==='head');if(!hb)return 0;v.setFromMatrixPosition(hb.matrixWorld);return v.y-Math.min(row[5],row[8]);})().toFixed(2), net: +net.toFixed(2), strada: +Math.max(st[0], st[1]).toFixed(2), alz: al, sch: [+pr.x.toFixed(2), +pr.y.toFixed(2)] }); } });
   } catch (_e) {} return x; }; return r; };
   N.prototype = O.prototype; THREE.WebGLRenderer = N;
@@ -46,12 +46,12 @@ while (Date.now() - t0 < TMAX) {
   const ph = await page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null).catch(() => null);
   if (ph !== ult) { fasi.push(`${Math.round((Date.now() - t0) / 1000)}s:${ph}`); ult = ph; }
   if (!auto && ph && await page.evaluate(() => typeof window.__CPM_AUTOPLAY === 'function').catch(() => false)) { await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 11, policy: 'mano', tickMs: 150 })).catch(() => {}); auto = true; }
-  if (ph === 'hl_choose' && !fotoFatta) { fotoFatta = true; await sleep(3500); await page.screenshot({ path: new URL(`scelta-${process.env.CPM_ROSSO1029 ? 'rosso' : 'verde'}.jpg`, OUT).pathname, type: 'jpeg', quality: 82 }); }
+  if (ph === 'hl_choose' && !fotoFatta) { fotoFatta = true; await sleep(3500); await page.screenshot({ path: new URL(`scelta-${process.env.CPM_ROSSO_ARB ? 'arb' : process.env.CPM_ROSSO1029 ? 'rosso' : 'verde'}.jpg`, OUT).pathname, type: 'jpeg', quality: 82 }); }
   if (ph === 'ended') break; await sleep(1000);
 }
-const R = await page.evaluate(() => { const P = window.__P1029; return { tot: P.tot, flag: P.flag, casi: P.casi }; });
+const R = await page.evaluate(() => { const P = window.__P1029; return { tot: P.tot, flag: P.flag, flagArb: P.flagArb || {}, casi: P.casi }; });
 await page.screenshot({ path: new URL('partita-fine.jpg', OUT).pathname, type: 'jpeg', quality: 70 });
-R.fasi = fasi; R.pageerror = pe; R.rosso = !!process.env.CPM_ROSSO1029; R.idle1029 = await page.evaluate(() => window.__CPM_IDLE1029 || null).catch(() => null); fs.writeFileSync(new URL(process.env.CPM_ROSSO1029 ? 'partita-rosso.json' : 'partita.json', OUT), JSON.stringify(R, null, 1));
+R.fasi = fasi; R.pageerror = pe; R.rosso = !!process.env.CPM_ROSSO1029; R.idle1029 = await page.evaluate(() => window.__CPM_IDLE1029 || null).catch(() => null); fs.writeFileSync(new URL(process.env.CPM_ROSSO_ARB ? 'partita-arb.json' : process.env.CPM_ROSSO1029 ? 'partita-rosso.json' : 'partita.json', OUT), JSON.stringify(R, null, 1));
 const per = {}; for (const c of R.casi) { const k = c.ph + ' · ' + (c.sit || '') ; per[k] = (per[k] || 0) + 1; }
 console.log('secondi-corpo misurati per fase', JSON.stringify(Object.fromEntries(Object.entries(R.tot).map(([k, x]) => [k, +x.toFixed(1)]))));
 console.log('secondi-corpo SUL POSTO per fase', JSON.stringify(Object.fromEntries(Object.entries(R.flag).map(([k, x]) => [k, +x.toFixed(1)]))));
