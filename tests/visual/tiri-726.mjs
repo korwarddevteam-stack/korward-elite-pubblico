@@ -18,7 +18,11 @@ const corri = (arm) => new Promise((res) => {
   p.stdout.on('data', d => out += d); p.stderr.on('data', d => err += d); p.on('close', (c) => res({ arm, c, out, err }));
 });
 const g = [];
-for (const r of await Promise.all(ARMI.map(corri))) {
+/* [giro 1238 PO-1465] I BRACCI GIRANO UNO ALLA VOLTA: su Actions (2 processori) i quattro in parallelo con due semi ciascuno non arrivavano mai a un tiro in scena
+   entro il tetto di 420 s (corsa 51155356400: «provocati 7, in scena 0» in TUTTI i bracci; il 22/12 mattina «solo 1 tiri fuori»). Lezione muro-735:
+   i guardiani lunghi in parallelo danno «non giudicato». CPM_PARALLELO=1 torna a prima. */
+const RIS = []; if (process.env.CPM_PARALLELO) RIS.push(...await Promise.all(ARMI.map(corri))); else for (const a of ARMI) RIS.push(await corri(a));
+for (const r of RIS) {
   const riga = r.out.split('\n').find(l => l.startsWith('RIEPILOGO '));
   if (!riga) { g.push(r.arm + ': sonda senza riepilogo (uscita ' + r.c + ') ' + r.err.slice(-300)); continue; }
   const R = JSON.parse(riga.slice(10)); const pe = R.perEsito;
