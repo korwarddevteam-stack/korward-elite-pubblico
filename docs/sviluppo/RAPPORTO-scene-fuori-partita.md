@@ -331,7 +331,7 @@ Il difetto c'è, ma solo sul runner. Fra 2,2 e 2,65 s dall'inizio dell'esultanza
 
 Fra una corsa e l'altra la differenza è dentro il rumore: il compagno arriva comunque sulla linea, e il giro attorno non lo devia. Entrambi i tentativi sono ritirati. Il passo successivo è capire, sul runner, perché il compagno non segue il punto di passaggio. Serve un testimone col bersaglio del compagno a ogni fotogramma.
 
-## Esultanza su dispositivi lenti, tentativo 3: il compagno entra di fianco (23/12, interruttore provvisorio __CPM_NO_G15YY)
+## Esultanza su dispositivi lenti, tentativo 3: il compagno entra di fianco (23/12, interruttore provvisorio __CPM_NO_G1506)
 
 **Causa**, misurata col testimone W15 (`window.__CPM_W15`: per ogni compagno del coro a ogni fotogramma il bersaglio, la velocità e lo spostamento fatto da altri scrittori). Il compagno del posto 0 arriva dalla parte della camera, lungo la sua linea: da 20 a 9 u davanti all'eroe, 1-2 u di lato, a 7,9 u/s. Il giro attorno di prima scattava solo sotto 1,1 u di lato, quindi non partiva mai. Su un telefono lento la camera non fa in tempo a girare, e il compagno copre l'eroe per 5-8 fotogrammi.
 
@@ -347,7 +347,7 @@ In entrambe le corse sono verdi esultanza-651, abbraccio-2112 ed esultanze-637. 
 
 Foto: `docs/sviluppo/esultanza-lenti-prima-dopo-412.jpg` (CPU x6, 412 px; prima il 27 copre l'eroe, dopo entra dal lato destro).
 
-## Teste di misura sbagliata nella presentazione (23/12, interruttore provvisorio __CPM_NO_G15ZZ)
+## Teste di misura sbagliata nella presentazione (23/12, interruttore provvisorio __CPM_NO_G1505)
 
 **Come l'ho trovato.** Ho fatto il censimento di mani e fluidità sulle 16 scene fuori partita (`mani-1029`, `fluidita-1029`). Mani e dita sono a posto in tutte. `fluidita-1029` segnalava 9 «scatti della testa» di 38-40° nella presentazione, ma erano un errore della sonda: misurava l'angolo fra due quaternioni NON unitari come se lo fossero. Ho corretto la sonda (chiave per osso). Ha però mostrato il difetto vero: dopo il mixer la testa ha norma 1,000, ma al disegno ha norma 0,958-1,066.
 
@@ -355,10 +355,10 @@ Foto: `docs/sviluppo/esultanza-lenti-prima-dopo-412.jpg` (CPU x6, 412 px; prima 
 
 **Correzione.** In `metti` e `giro0` si normalizza il quaternione del genitore prima di invertirlo, e il risultato dopo.
 
-**Guardiano** `npm run teste-norma-15zz`:
+**Guardiano** `npm run teste-norma-1505`:
 - verde: in presentazione, spogliatoio e parata le norme di bacino, colonna, collo e testa restano in [0,98 · 1,02];
 - misurato: presentazione 0,996-1,004 (testa 1,000), spogliatoio 1,000-1,013, parata 0,994-1,005;
-- rosso: `__CPM_NO_G15ZZ` riporta la testa a 0,958-1,066.
+- rosso: `__CPM_NO_G1505` riporta la testa a 0,958-1,066.
 
 **Altri controlli verdi qui:** spalle-146, presentazione-225 (in tre gruppi di bracci, perché tutti insieme superano i 10 minuti) e serata-261. serata-261 al primo giro ha dato un gradino al limite all'inizio del saluto (4,3° contro una soglia di 4°); al secondo giro era verde, e anche la base ha un gradino di 3-5,6° sul suo braccio rosso.
 
