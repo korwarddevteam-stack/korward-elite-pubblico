@@ -10,6 +10,7 @@ const srv = await startServer(process.env.MROOT || undefined);/* MROOT: pagina c
 const page = await browser.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
 const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 160)));
 await page.addInitScript(([REC, REV, CAP]) => { if (CAP !== '') window.__RECCAP = +CAP; if (REC !== '') window.__REC = +REC; if (REV !== '') window.__REV = +REV; }, [process.env.REC || '', process.env.REV || '', process.env.RECCAP || '']);/* taratura simulata (solo con MROOT) */
+if (process.env.NO1504) await page.addInitScript(() => { window.__CPM_NO_G1504 = 1; });/* [giro 1504] braccio di prima: recupero +6 sempre */
 await page.addInitScript(([CLUB, OVR, TRUST, MOR0]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1;
   const st = {}; ['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].forEach(k => st[k] = OVR);
   localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: 'Morale Vero', nation: 'Italia', avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: 21, ovr: OVR, position: 'Attaccante', tutorialDone: true, popularity: 30,

@@ -3330,6 +3330,7 @@ const getThisWeekMatchday=()=>{
   //   d'età dipendeva dal path con cui vivevi la settimana). Logica IDENTICA ai blocchi storici 5.80.0/5.86.0
   //   (che ora delegano qui). `base` = valori post-partita del path chiamante (stats/morale/fatigue/form/history);
   //   ritorna {stats,ovr,morale,value,fatigueDelta,didTrain} da mergiare SOLO quando la settimana avanza davvero.
+  const RECUPERO_TETTO_1504=55;/* [giro 1504] tetto del morale dato dal recupero */
   const weeklyGrowthFields=(p,base)=>{
     const b=base||{};
     let stats={...(b.stats||p.stats||{})};
@@ -3358,7 +3359,7 @@ const getThisWeekMatchday=()=>{
       const _mult=(statoPausa913(p)==="ferma"?PAUSA913.crescita:1)/* [giro 913] anno fermo: ti alleni da solo, crescita a meta' */*(_avg>=7.5?1.2:_avg>=6.5?1:_avg>=5.5?0.88:0.75)*(frm>=75?1.1:frm<=35?0.9:1)*((p.coachTrust||60)>=80?1.12:(p.coachTrust||60)>=65?1:0.92)*_acM*TRAIN_BASE_EFF*trainAgeMult(p.age)*archGrowthMult(p)*offerGrowthMult(p)*(typeof window!=='undefined'&&window.__CPM_NO_STAFF24?(p.perkTrainer?1.10:1):trainerFocus281(p)?1:(1+[0,0.10,0.15,0.20][staffLv24(p,"perkTrainer")]));/* [PO-281] col piano mirato il trainer lavora sull'attributo scelto (trainerPiano281 qui sotto), non sul moltiplicatore generico */
       const _dim=(sv)=>{const v=sv||60;return v>=92?0.015:v>=90?0.03:v>=88?0.05:v>=84?0.11:v>=80?0.18:v>=75?0.28:v>=70?0.35:v>=65?0.45:0.55;};/* [7.9.1 collaudo PO «ritara»] rendimento decrescente INDURITO nella fascia élite (84+ ridotto, 90+ quasi piatto): con la crescita ora attiva su tutti i path (7.9.0) il profilo top toccava 93 a 28 anni — il tetto converge a ~90-92 (picco di progetto 5.80); fasce ≤80 INVARIATE → criterio §10 (50→85 in 8-10 stagioni) intatto */
       _plan.forEach(tid=>{
-        if(tid==="rec"){fatigueDelta-=18;morale=clamp(morale+6,0,100);return;}
+        if(tid==="rec"){fatigueDelta-=18;morale=(typeof window!=="undefined"&&window.__CPM_NO_G1504)?clamp(morale+6,0,100):(morale<RECUPERO_TETTO_1504?Math.min(RECUPERO_TETTO_1504,morale+6):morale);return;}/* [giro 1504 PO-1744, scelta di Antonio 23/12 15:44 «Recupero solo fino a 55»] la sessione di recupero rialza il morale solo fino a 55; sopra lo fanno risultati ed eventi (misura giro 1396: con +6 sempre, 92-100 anche con 26 sconfitte). Rosso __CPM_NO_G1504 */
         const s=_TT[tid];if(!s)return;
         if(Math.random()<Math.min(0.85,_dim(stats[s.a])*_mult))stats[s.a]=clamp((stats[s.a]||60)+1,1,99);
         if(Math.random()<Math.min(0.55,_dim(stats[s.b])*0.5*_mult))stats[s.b]=clamp((stats[s.b]||60)+1,1,99);
