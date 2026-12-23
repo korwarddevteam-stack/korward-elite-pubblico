@@ -245,3 +245,10 @@ prima (`__CPM_NO_G1239`) lo stesso scatto fa 2,5 (stesse teste, stessa trama). F
 I pixel «chiari» del confine sono una macchia di luce sulla fronte, non una fascia. **Controllo aggiornato:** capelli-526 giudica le trame
 dell'attaccatura e si misura nello stadio della taratura (`__CPM_NO_G1239` su tutti e quattro i bracci, soglie invariate;
 `CPM_STADIO_NUOVO=1` per lo stadio di oggi). Verde (giorno ingresso entro 5) · rosso 37 punti, PASS.
+
+## Rosso attaccatura-414 del treno grande (51155370941) — il controllo, non il gioco
+
+**Rosso:** di NOTTE un solo scatto oltre 5 punti: l'eroe (testa rasata) tre quarti a sinistra, 7,2. Con le sagome di stadio di prima
+(`__CPM_NO_G1239`) lo stesso scatto fa 0,3. Foto affiancate (`attaccatura414-eroe-stadio-nuovo-vs-prima.png`): stessa testa, nessuna
+fascia, cambia la luce dall'alto sulla calotta. **Controllo aggiornato** come capelli-526: si misura nello stadio delle soglie
+(misura-414 ora legge `CPM_FLAGS`), soglie invariate. Verde notte e giorno entro 5 · rosso 7,0-11,4, PASS.

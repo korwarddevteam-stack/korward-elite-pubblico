@@ -9,10 +9,15 @@
    la misura e' cieca e il guardiano esce rosso. */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+/* [treno grande 51155370941, rosso attaccatura-414] lo stadio della taratura: dal giro 1239 (f26eb085, sagome nuove) la squadra della prova
+   entra in un altro stadio e di NOTTE l'eroe (testa rasata, tre quarti a sinistra) passa da 0,3 a 7,2 punti. Foto affiancate: stessa
+   testa, nessuna fascia; cambia la luce dall'alto sulla calotta. Come capelli-526 si misura nello stadio delle soglie (__CPM_NO_G1239,
+   misura-414 legge CPM_FLAGS); CPM_STADIO_NUOVO=1 per lo stadio di oggi. */
+const STADIO = process.env.CPM_STADIO_NUOVO ? (process.env.CPM_FLAGS || '') : ['__CPM_NO_G1239'].concat((process.env.CPM_FLAGS || '').split(',').filter(Boolean)).join(',');
 const SOGLIA = 0.05, ATTESI = 66;
 fs.mkdirSync('out/g414', { recursive: true });
 const corsa = (tod, rosso) => new Promise(res => { const J = `out/g414/guardiano-${tod}-${rosso ? 'rosso' : 'verde'}.json`; try { fs.unlinkSync(J); } catch (e) {}
-  const c = spawn(process.execPath, ['misura-414.mjs', ...(rosso ? ['--rosso'] : [])], { env: { ...process.env, CPM_TOD: tod, CPM_JSON: J }, stdio: ['ignore', 'pipe', 'pipe'] }); let out = '';
+  const c = spawn(process.execPath, ['misura-414.mjs', ...(rosso ? ['--rosso'] : [])], { env: { ...process.env, CPM_TOD: tod, CPM_JSON: J, CPM_FLAGS: STADIO }, stdio: ['ignore', 'pipe', 'pipe'] }); let out = '';
   c.stdout.on('data', d => out += d); c.stderr.on('data', d => out += d);
   c.on('close', code => { let r = null; try { r = JSON.parse(fs.readFileSync(J, 'utf8')); } catch (e) {} res({ tod, rosso, code, r, out }); }); });
 /* due pagine alla volta (notte, poi giorno). Con quattro insieme, nel giro del 26/11 aspetto-412 accanto e' uscito rosso due volte (Daniel White 193 cm, fuori ±3%); da solo, e accanto a questo guardiano a due pagine, verde */
