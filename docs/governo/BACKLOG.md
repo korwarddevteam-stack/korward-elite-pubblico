@@ -171,6 +171,10 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1836 | 23/12 | giro 1609: vincitori dei premi del galà coerenti (misura) | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1609.md |
 | PO-1888 | 23/12 | giro 1661: telefonate e messaggi coerenti (misura) | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1661.md |
 | PO-1890 | 23/12 | giro 1663: record personale e albo d'oro coerenti (misura) | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1663.md |
+| PO-1805 | 23/12 | giro 1578: ufficio del mister, infermeria e bordo campo, pannello alto quanto il contenuto | giro (treno 23/12) | FATTO — su main con la 7.999.669 (23/12) | — | — | — | RAPPORTO-giro1578.md |
+| PO-1820 | 23/12 | giro 1593: chi vince il duello prende il pallone invece di fermarsi accanto | giro (treno 23/12) | FATTO — su main con la 7.999.669 (23/12) | — | — | — | RAPPORTO-giro1593.md |
+| PO-1899 | 23/12 | giro 1672: gradinate con cemento a pannelli, scale vere, ringhiere e coperture | giro (treno 23/12) | FATTO — su main con la 7.999.669 (23/12) | — | — | — | RAPPORTO-giro1672.md |
+| PO-1815 | 23/12 | giro 1588: sponsor sul petto grande e nitido, la Nazionale senza sponsor di club | giro (treno 23/12) | FATTO — su main con la 7.999.669 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
 
 ## Idee da riprendere (1)
 
