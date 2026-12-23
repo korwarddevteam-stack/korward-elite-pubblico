@@ -73128,6 +73128,9 @@ function RiepilogoCorsa1243({fn,titolo,clubCol}){const r=fn.rec1243||{};const sq
       {eb("Perché mi sono fermato")}
       <div style={{fontSize:FS.subhead,fontWeight:FW.black,color:TH.text,lineHeight:1.25}}>{titolo}</div>
       {AZIONE1243[fn.motivo]&&<div style={{fontSize:FS.body,color:TH.muted,lineHeight:1.4}}>{AZIONE1243[fn.motivo]}</div>}
+      {/* [giro 1530 · PO-1757] fermata su una partita che giochi tu (chiave o convocazione): a 412 px il riepilogo spinge la card «Prossima» col tasto GIOCA sotto la piega
+          (misurato giocando una carriera nuova: il tasto principale non si vedeva senza scorrere). Un tocco porta alla partita. Rosso __CPM_NO_G1530 */}
+      {(fn.motivo==="partita chiave"||fn.motivo==="chiamata")&&!(typeof window!=='undefined'&&window.__CPM_NO_G1530)&&<div style={{marginTop:SP.xs}}><Btn data-cpm="vai-partita1530" v="secondary" fw onClick={()=>{try{const el=document.querySelector('[data-cpm="prossima-v2"]');if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}catch(_e){}}}>⚽ Vai alla partita</Btn></div>}
     </div>
     {fn.sett<=0&&!sq&&!tu&&<div style={{...sez,fontSize:FS.body,color:TH.muted}}>Nessuna settimana saltata.</div>}
     {sq&&<div data-cpm="riepilogo1243-squadra" style={sez}>
