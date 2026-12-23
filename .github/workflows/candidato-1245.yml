@@ -1,0 +1,56 @@
+name: Candidato alla produzione (giro 1245)
+# [giro 1245, PO-1472] Sonda sola, nessuna scrittura nel repo. Fa giocare carriere complete e diverse con gli handler veri
+# (tests/visual/carriere-intere-1245.mjs) e raccoglie i difetti. Solo a mano; il push sul ramo del giro parte solo se cambia questo file.
+on:
+  workflow_dispatch:
+    inputs:
+      glb:
+        description: 'modelli 3D veri (1) o spenti (0)'
+        default: '1'
+      partite:
+        description: 'partite vere di fila'
+        default: '10'
+  push:
+    branches: [claude/project-thread-1hqbdu]
+    paths: [".github/workflows/candidato-1245.yml"]
+permissions:
+  contents: read
+jobs:
+  casi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze
+        working-directory: tests/visual
+        run: npm install --no-audit --no-fund
+      - name: Chromium
+        working-directory: tests/visual
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Prova del candidato
+        working-directory: tests/visual
+        run: |
+          CPM_GLB="${{ inputs.glb || '1' }}" CPM_PARTITE="${{ inputs.partite || '10' }}" CPM_OUT=../../candidato.json node candidato-1245.mjs 2>&1 | tee ../../candidato.log
+      - name: Riepilogo
+        if: always()
+        run: |
+          { echo "### Candidato alla produzione"; grep -E "^(RIS|ATTESA|BLOCCO|FASE|TABELLA|[0-9]+ \\||PROBLEMA|VERDE|ROSSO|NON GIUDICATO|MAX-BLOCCO|PAGEERROR|CONSOLE-ERROR)" candidato.log | cut -c1-300 | head -80 | sed 's/^/    /'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidato
+          path: |
+            candidato.log
+            candidato.json
+# prova ripetibile: lanciare a mano prima del 3 gennaio (Run workflow)
