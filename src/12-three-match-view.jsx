@@ -11744,6 +11744,17 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         }catch(_e628){}}}
         // item 2 (5.49.6): INGRESSO DEL SUBENTRANTE — l'eroe parte dalla LINEA LATERALE (area tecnica), riceve le ultime indicazioni
         //   (si gira verso la panchina), poi cammina IN CAMPO fino alla sua posizione. Override del target eroe durante la sequenza.
+        /* [giro 1564 PO-1791 — rosso __CPM_NO_G1564] L'INGRESSO DEL SUBENTRANTE NON ENTRA NELL'HIGHLIGHT. In gioco fluido la carriera
+           mostra il campo 2D e la scena 3D non corre: la cerimonia d'ingresso (4,2 s di scena, attesa alla linea laterale accanto alla
+           panchina) partiva al primo fotogramma dell'highlight successivo e lo occupava. Misurato in partita vera dalla panchina (seme
+           721, entrato al 60', CPU x3): al 65' «Contrasto pulito senza fallo» giocato dall'eroe fermo sulla linea laterale (x 46,1 ·
+           y -0,6 logici) con pallone e avversario a x 21-24 · y 39, per tutta la scena. Ora un highlight chiude la cerimonia: l'eroe
+           prende la sua posizione di scena (stesso scatto dell'avvio, sotto il velo dell'intro). Testimone __CPM_G1564. */
+        if(subEntryT>=0&&/^hl_/.test(String(P.matchPhase||''))){
+          const _r1564=(typeof window!=='undefined'&&window.__CPM_NO_G1564);
+          try{if(typeof window!=='undefined'){const W=window.__CPM_G1564||(window.__CPM_G1564={chiuse:0,fr:0});if(_r1564)W.fr++;else W.chiuse++;}}catch(_e){}
+          if(!_r1564){subEntryT=-1;const _shx=G2X(_hxg),_shz=G2Z(_hyg);hero.position.x=_shx;hero.position.z=_shz;hero._hvx=0;hero._hvz=0;hero._px=_shx;hero._pz=_shz;}
+        }
         if(subEntryT>=0){
           // [7.126.0 collaudo PO «crea DIVERSE animazioni 3D per l'ingresso dalla panchina + alternanza per importanza»]
           //   5 VARIANTI d'ingresso (V da hero._subVar, seedata+importance-aware in LiveMatch): differiscono per
