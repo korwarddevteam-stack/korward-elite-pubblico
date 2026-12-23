@@ -73030,6 +73030,7 @@ if(typeof window!=="undefined"){window.__CPM_RIGA298=(p,st)=>rigaObiettivo298(p,
 /* [giro 904 · PO-594 punto 1, decisione PO sui dubbi 298/301] LA TESTATA DICE LA GIORNATA E LA SETTIMANA: «G. 25/34 · Sett. 28» (prima «Sett. 28/38»).
    Giornata = partite di lega giocate dal club in classifica · totale = 2×(squadre−1). Senza classifica resta solo «Sett. N». Rosso __CPM_NO_G904 = «Sett. N/38». */
 const _g1369=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1369);
+const _g1387=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1387);
 const _g904=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G904);
 function giornataSett904(player,week){
   const st=(player&&player.standings)||[],cid=player&&player.club&&player.club.id;const me=st.find(x=>x&&x.id===cid);
@@ -87077,15 +87078,18 @@ const getThisWeekMatchday=()=>{
                     </div>
                   </Modal>);})()}
                 <Fisarmonica id="staff-procuratore" titolo="Il tuo procuratore" aperta={true}>{/* [7.993.0 PO fisarmoniche ovunque] */}<Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"9px 12px"}}>
-                  <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
-                    <div style={{flex:1}}>
+                  {/* [giro 1387 · PO-1614] a 360 px col testo grande la colonna del procuratore restava stretta accanto al riquadro
+                     «Mercato»: tre righe a capo e «Licenzia il procuratore» spezzato in due. Ora il riquadro scende sotto quando non c'e' posto
+                     e il tasto sta su una riga. Rosso __CPM_NO_G1387. */}
+                  <div data-cpm="proc1387" style={{display:"flex",alignItems:"center",gap:8,marginBottom:8,...(_g1387()?{flexWrap:"wrap"}:{})}}>
+                    <div style={_g1387()?{flex:"1 1 170px",minWidth:0}:{flex:1}}>
                       <div style={{fontSize:FS.body,fontWeight:900,color:TH.text}}>{agentName}</div>
                       {/* [7.999.49 parte A] la data d'ingaggio e' quella memorizzata (agent.since); se manca non si inventa */}
                       <div style={{fontSize:FS.caption,color:TH.muted}}>Procuratore{player.agent&&player.agent.since&&player.agent.since.s?" · dalla stagione "+player.agent.since.s:""}</div>
                       <div style={{fontSize:FS.caption,color:TH.muted}}>Commissione: {player.agentStyle==='boutique'?8:10}% del tuo stipendio</div>
-                      <button onClick={function(){setPlayer(function(p){return{...p,hasAgent:false,agentTask:null,agentRenewalBonus:0}/* [7.178.0 RC-12] la rescissione azzera il bonus rinnovo accumulato: sopravviveva e si applicava SENZA agente (exploit ingaggia→accumula→rescindi) */;});notify("✂️ Rapporto chiuso: stop alla commissione sullo stipendio (e ai bonus contrattuali).",TH.warning);}} className="cpm-t40" style={{marginTop:4,background:"transparent",border:"1px solid "+TH.cardBorder,borderRadius:RAD.xs,color:TH.muted,fontSize:FS.caption,padding:_tocco292()?"13px 12px":"3px 8px",cursor:"pointer",fontFamily:"inherit"}}>✂️ Licenzia il procuratore</button>{/* [5.98.0 EC-10] l'agente non era licenziabile: costo perpetuo */}
+                      <button onClick={function(){setPlayer(function(p){return{...p,hasAgent:false,agentTask:null,agentRenewalBonus:0}/* [7.178.0 RC-12] la rescissione azzera il bonus rinnovo accumulato: sopravviveva e si applicava SENZA agente (exploit ingaggia→accumula→rescindi) */;});notify("✂️ Rapporto chiuso: stop alla commissione sullo stipendio (e ai bonus contrattuali).",TH.warning);}} className="cpm-t40" data-cpm="licenzia1387" style={{marginTop:4,background:"transparent",border:"1px solid "+TH.cardBorder,borderRadius:RAD.xs,color:TH.muted,fontSize:FS.caption,padding:_tocco292()?"13px 12px":"3px 8px",cursor:"pointer",fontFamily:"inherit",...(_g1387()?{whiteSpace:"nowrap"}:{})}}>✂️ Licenzia il procuratore</button>{/* [5.98.0 EC-10] l'agente non era licenziabile: costo perpetuo */}
                     </div>
-                    <div style={{background:txOpen?TH.winBg:TH.surface2,border:"1px solid "+(txOpen?TH.winBd:TH.divider),borderRadius:RAD.sm,padding:"6px 10px",textAlign:"center",flexShrink:0}}>
+                    <div data-cpm="mercato1387" style={{background:txOpen?TH.winBg:TH.surface2,border:"1px solid "+(txOpen?TH.winBd:TH.divider),borderRadius:RAD.sm,padding:"6px 10px",textAlign:"center",flexShrink:0,...(_g1387()?{flexGrow:1,maxWidth:"100%"}:{})}}>
                       <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>Mercato</div>
                       <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:txOpen?TH.winFg:TH.muted}}>{txOpen?"🟢 Aperto":"🔴 Chiuso"}</div>
                       {!txOpen&&<div style={{fontSize:FS.caption,color:TH.muted}}>{week<19?"riapre alla sett. 19":"riapre a inizio stagione"}</div>}{/* [7.999.49 parte A] quando riapre */}
