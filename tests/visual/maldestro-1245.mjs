@@ -67,16 +67,18 @@ async function prestito() {
   ris(c, `dopo accettazione: club ${s0 && s0.club && s0.club.n} · loan ${JSON.stringify(s0 && s0.loan).slice(0, 160)}`);
   if (!s0 || !s0.loan) dif(c, 'accettato il prestito ma player.loan e\' vuoto');
   const classe = (s0 && s0.standings) || []; if (s0 && s0.club && !classe.find(t => t.id === s0.club.id)) dif(c, 'club in prestito assente dalla classifica');
-  const stag0 = s0 && s0.season; let rit = false;
+  const stag0 = s0 && s0.season; let rit = false; let tipoLoan = (s0 && s0.loan && s0.loan.type) || '';
   for (let i = 0; i < 700; i++) {
     if ((await H.screen()) === 'seasonAwards') await gala(H);
     if ((await H.screen()) === 'seasonEnd') { const ok = await H.page.evaluate(() => window.__CPM_CAREER.startNewSeason()).catch(e => 'error:' + e.message); if (ok !== true) dif(c, 'startNewSeason: ' + String(ok).slice(0, 120)); await sleep(800); }
     const r = await H.step(); if (typeof r === 'string' && r.startsWith('error:')) { dif(c, 'step ' + r); break; }
     const s = await H.snap(); if (!s) continue;
+    if (s.loan && s.loan.type) tipoLoan = s.loan.type;
     if (i % 60 === 0) ris(c, `diag passo ${i}: S${s.season}W${s.week} r=${r} schermata=${await H.screen()} club=${s.club && s.club.n} svincolato=${s.contractExpired} loan=${!!s.loan}`);
     if (s.season > stag0) { rit = true; ris(c, `rollover S${s.season}: club ${s.club && s.club.n} · loan ${JSON.stringify(s.loan)} · contratto ${JSON.stringify(s.contract)} · classifica ${(s.standings || []).length}`);
       if (s.loan && s.loan.type === 'prestito') dif(c, 'prestito semplice ancora attivo dopo il rollover');
-      if (s.club && s.club.id !== clubPrima && !s.loan) dif(c, `fine prestito: non e' tornato al club madre (${s.club.n})`);
+      /* il tipo del prestito si legge PRIMA del rollover: con obbligo/opzione di riscatto restare al club (loan nullo, contratto nuovo) e' l'acquisto, non un difetto */
+      if (s.club && s.club.id !== clubPrima && !s.loan) { if (/riscatto/i.test(tipoLoan)) ris(c, `riscatto scattato: resta a ${s.club.n} (tipo «${tipoLoan}»)`); else dif(c, `fine prestito: non e' tornato al club madre (${s.club.n}) · tipo «${tipoLoan}»`); }
       if (s.club && !(s.standings || []).find(t => t.id === s.club.id)) dif(c, 'dopo il rientro il club non e\' nella classifica');
       const t = await H.testo(); if (BAD.test(t)) dif(c, 'testo rotto a schermo dopo il rientro: ' + (t.match(BAD) || [''])[0]);
       break; }
