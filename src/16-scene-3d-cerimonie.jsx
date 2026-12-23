@@ -6202,7 +6202,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
       {_g51&&(()=>{const mie=_vinti51.map(x=>x.a);const xi=!!leagueTeamOfYear;const gv=!!((leagueYoung||youngPlayer)&&(leagueYoung||youngPlayer).playerWins)&&!mie.some(a=>a.key==="young");
         return(<Card data-cpm="premi-miei51" style={{marginBottom:10,padding:"12px 14px"}}>
           <SectionLabel>I tuoi premi</SectionLabel>
-          {mie.length===0&&!xi&&!gv&&(_g1260()?<Stato1260 compatto tipo="vuoto" icona="🏅" titolo="Nessun premio individuale" testo="Questa stagione i premi sono andati ad altri: la prossima puoi prenderteli tu."/>:<div style={{fontSize:FS.small,color:TH.muted}}>Nessun premio individuale questa stagione.</div>)}
+          {mie.length===0&&!xi&&!gv&&(_g1260()?<Stato1260 compatto tipo="vuoto" icona="🏅" titolo="Nessun premio individuale" testo={(player&&player.retireAnnounced&&player.retireAnnounced===(player.season||season)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1514))?"Questa stagione i premi sono andati ad altri. Era l'ultima: quello che hai vinto prima resta.":"Questa stagione i premi sono andati ad altri: la prossima puoi prenderteli tu."/* [giro 1514] nella stagione d'addio non c'e' una «prossima» */}/>:<div style={{fontSize:FS.small,color:TH.muted}}>Nessun premio individuale questa stagione.</div>)}
           <div style={{display:"flex",flexDirection:"column",gap:8}}>
             {mie.map(a=>{const me=a.rows&&a.rows[0];return(<div key={a.key} style={{display:"flex",alignItems:"center",gap:10}}>
               {(()=>{try{return <Figurina tipo="giocatore" chiave={(player&&player.name)||"eroe"} larg={30}/>;}catch(_e){return null;}})()}

@@ -2213,9 +2213,17 @@ const _natClub390=n=>{const c=CLUBS.find(x=>x.n===n);return c?c.nat:null;};
 const _origine390=p=>{const h=(p.history||[]).find(x=>x&&!/Primavera/i.test(String(x.league||""))&&x.clubId);const c=h?CLUBS.find(x=>x.id===h.clubId):null;return c?c.nat:(p.club&&_natClub390(p.club.n))||null;};
 const sfide390Attive=p=>{if(typeof window!=="undefined"&&window.__CPM_NO_G390)return[];if((p.proStatus||"u18")!=="pro"||(p.season||1)<5)return[];
   const f=((p.sfide390&&p.sfide390.fatte)||[]);return SFIDE390.map(d=>{const g=f.find(x=>x.id===d.id),r=d.prog(p);return{...d,fatta:!!g||r.v>=r.m,season:g&&g.season,v:r.v,m:r.m};});};
+/* [giro 1514] l'annuncio delle sfide elenca solo quelle ancora da fare: una fascia gia' al braccio non e' un'impresa che «ti aspetta»
+   (misurato: capitano dalla 4ª stagione, alla 5ª il diario diceva «ti aspettano ... la fascia» e subito «Sfida compiuta»). Rosso __CPM_NO_G1514. */
+const _NOMI1514={estero:"titolo all'estero",capitano:"la fascia",coppa_piccolo:"una coppa europea con un club piccolo",caps100:"cento presenze in Nazionale"};
+function corpoSfide1514(at){const V="Dopo anni di carriera ti aspettano quattro imprese piu' grandi: titolo all'estero, la fascia, una coppa europea con un club piccolo, cento presenze in Nazionale.";
+  try{if(typeof window!=="undefined"&&window.__CPM_NO_G1514)return V;const da=(at||[]).filter(a=>!a.fatta),gia=(at||[]).filter(a=>a.fatta);if(!gia.length)return V;
+    const el=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" e "+l[l.length-1];const N=["","una","due","tre","quattro"];
+    if(!da.length)return "Dopo anni di carriera le imprese piu' grandi le hai gia' compiute tutte: "+el(gia.map(a=>_NOMI1514[a.id]))+".";
+    return "Dopo anni di carriera ti "+(da.length===1?"aspetta un'impresa piu' grande: ":"aspettano "+N[da.length]+" imprese piu' grandi: ")+el(da.map(a=>_NOMI1514[a.id]))+". "+(gia.length===1?"Una":N[gia.length].replace(/^./,c=>c.toUpperCase()))+" l'hai gia' fatt"+(gia.length===1?"a":"e")+": "+el(gia.map(a=>_NOMI1514[a.id]))+".";}catch(_e){return V;}}
 /* UN passo: apre le sfide alla 5ª stagione e chiude quelle compiute (premio: popolarita', morale, voce nel diario). Ritorna {p,msgs} o null se nulla cambia. */
 const passoSfide390=p=>{const at=sfide390Attive(p);if(!at.length)return null;const s0=p.sfide390||{aperte:0,fatte:[]};const msgs=[];let q=p,fatte=s0.fatte||[];let aperte=s0.aperte||0;
-  if(!aperte){aperte=p.season||5;msgs.push("🎯 Nuove sfide da grande: apri il Profilo.");q={...q,diary:capDiary([...(q.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🎯",headline:"Nuove sfide da grande",body:"Dopo anni di carriera ti aspettano quattro imprese piu' grandi: titolo all'estero, la fascia, una coppa europea con un club piccolo, cento presenze in Nazionale.",color:TH.goldText}])};}
+  if(!aperte){aperte=p.season||5;msgs.push("🎯 Nuove sfide da grande: apri il Profilo.");q={...q,diary:capDiary([...(q.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🎯",headline:"Nuove sfide da grande",body:corpoSfide1514(at),color:TH.goldText}])};}
   at.forEach(a=>{if(a.fatta&&!fatte.some(x=>x.id===a.id)){fatte=[...fatte,{id:a.id,season:p.season||1}];msgs.push(a.e+" Sfida compiuta: "+a.t+"!");
     q={...q,popularity:clamp((q.popularity||20)+a.premio.pop,0,100),morale:clamp((q.morale||70)+a.premio.mor,0,100),diary:capDiary([...(q.diary||[]),{season:p.season||1,week:p.week||1,type:"milestone",e:a.e,headline:"Sfida compiuta: "+a.t,body:"S."+(p.season||1)+" · "+a.d,color:TH.goldText}])};}});
   if(aperte===s0.aperte&&fatte.length===(s0.fatte||[]).length)return null;

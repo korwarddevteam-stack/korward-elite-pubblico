@@ -933,7 +933,7 @@ function partenze437(p,newSeason){
       const eta=etaRosa437(club,sn,i);if(eta==null)continue;
       const vet=(t.archetype==="mentore"||t.archetype==="capitano"||t.archetype==="ex_capitano")?31:33;
       const d=eta>=vet?null:_dest437(club,t.name,sn);
-      out.push({nome:t.name,arch:t.archetype,eta,tipo:d?"ceduto":"ritiro",s:sn,da:club.n||club.name||"",clubId:d?d.id:null,club:d?d.n:null,bond:t.bond!=null?t.bond:40});
+      out.push({nome:t.name,arch:t.archetype,eta,te:p.age||null,tipo:d?"ceduto":"ritiro",s:sn,da:club.n||club.name||"",clubId:d?d.id:null,club:d?d.n:null,bond:t.bond!=null?t.bond:40});
     }
     return out;
   }catch(_e){return[];}
@@ -949,7 +949,10 @@ const SALUTO437={
     ex_capitano:"«Riparto dal {club}. Ci vediamo in campo, ex compagno.»",
     amico:"«Mi hanno ceduto al {club}. Ci sentiamo tutti i giorni, ma quando ci affrontiamo non aspettarti regali.»",
     conflittuale:"«Vado al {club}: lì il posto è mio. Quando ci affrontiamo vedremo chi aveva ragione.»"}};
-function saluto437(x){const T=(SALUTO437[x.tipo]||{})[x.arch]||(x.tipo==="ritiro"?"«Smetto. È stato un onore giocare con te.»":"«Vado al {club}. Ci vediamo in campo.»");return T.replace("{club}",x.club||"nuovo club");}
+/* [giro 1514] il «mentore» che ti saluta da maestro («quello che ti ho insegnato») non puo' essere piu' giovane di te: misurato in sei
+   carriere da veterano, mentori di 30-31 anni salutavano eroi di 33-36. Allora saluta da compagno. Rosso __CPM_NO_G1514. */
+function _giovane1514(x){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G1514)&&x&&x.arch==="mentore"&&x.te!=null&&x.eta!=null&&x.eta<=x.te;}catch(_e){return false;}}
+function saluto437(x){const T=(!_giovane1514(x)&&(SALUTO437[x.tipo]||{})[x.arch])||(x.tipo==="ritiro"?"«Smetto. È stato un onore giocare con te.»":"«Vado al {club}. Ci vediamo in campo.»");return T.replace("{club}",x.club||"nuovo club");}
 /* l'ex compagno ceduto che gioca nella squadra che stai per affrontare (il piu' recente), o null */
 function exCompagno437(p,opp){try{if(_no437()||!p||!opp)return null;const oid=opp.id||opp.opponentId,on=opp.n||opp.name||opp.opponentName;
   const L=(p.exCompagni437||[]).filter(x=>x&&x.tipo==="ceduto"&&((oid&&x.clubId===oid)||(on&&x.club===on)));
