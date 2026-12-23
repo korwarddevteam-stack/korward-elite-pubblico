@@ -15162,7 +15162,7 @@ function simulateMatch(playerClub,opponent,playerOvr,isHome=true,seed,shifts,opz
     const _r=simulaPartitaMotore({dettaglio:!(typeof window!=='undefined'&&window.__CPM_NO_G158),/* [giro 158] la pagella della stessa esecuzione */seed:(seed>>>0)^0x5a17,forzaH:clamp(clubP+_fz156,30,99),/* [giro 69 PO-156] */forzaA:oppP,stadio:isHome?'home':'away',ovr:playerOvr||65,stile:(opz&&opz.stileEroe)||null,/* [giro 67 PO-098] */tattica:(typeof TATTICHE_MOTORE!=='undefined')?{home:(opz.stile&&TATTICHE_MOTORE.mister[opz.stile])||null,away:(_pe5&&TATTICHE_MOTORE.persona[_pe5.id])||null}:null});
     hG=_r.home;aG=_r.away;_pag158=(_r.pag||[]).find(e=>e&&e.eroe)||null;
     if(typeof window!=='undefined'){try{const _ms=((typeof performance!=='undefined')?performance.now():0)-_t0;window.__CPM_SIM_MS=Math.round(_ms);(window.__CPM_SIM_LOG=window.__CPM_SIM_LOG||[]).push(Math.round(_ms));if(window.__CPM_SIM_LOG.length>40)window.__CPM_SIM_LOG.shift();}catch(_e){}}
-  }catch(_eSM){}}
+  }catch(_eSM){if(typeof _TOK1520!=='undefined'&&_eSM===_TOK1520)throw _eSM;/* [giro 1520] la cattura della Simula a pezzi esce di qui */}}
   const _m=hG-aG;
   const _baseRat=_m>0?(6.2+Math.min(_m*0.25,0.8)):(_m===0?5.8:(5.5-Math.min(-_m*0.18,0.5)));
   const _ovrMod=_m>0?clamp(((playerOvr||65)-65)/200,-0.1,0.3):clamp(((playerOvr||65)-65)/260,-0.08,0.22);/* [7.261.0 collaudo PO «non essere severo con le simulazioni»] la qualità contava SOLO nelle vittorie: un fuoriclasse che pareggia prendeva 5.8 tondo come una riserva. Ora pesa (meno) anche su pari e sconfitta — bounded ±0.22, e resta NEGATIVA per chi è sotto la media: il voto non è un regalo, è il riconoscimento del livello */
@@ -42720,7 +42720,18 @@ if(typeof window!=='undefined'){try{window.__CPM_MOTORE_CREA=creaMotorePossesso;
    per la stessa partita. Qui il motore v2 gioca 90 minuti a 22 decisioni al minuto come nel live, con ripresa dal centro
    all'intervallo. Recupero fisso (1' nel primo tempo, 3' nel secondo): regola mia, dichiarata, non da fonte.
    «home» nel motore e' sempre la squadra dell'eroe; lo stadio dice chi gioca davvero in casa. */
+/* [giro 1520 PO-1747] «SIMULA» A PEZZI. La partita simulata dell'eroe (simulateMatch -> qui) girava tutta dentro il tocco: misurato a
+   meta' carriera, processore x4, 270-720 ms di pagina ferma a ogni «Simula», il 90% qui dentro. Il corpo e' ora un generatore
+   (_simMotoreG1520) che si ferma dopo ogni minuto; simulaPartitaMotore lo consuma tutto in una volta, quindi chi la chiama ha lo
+   stesso risultato di prima per costruzione (stessi tick, stesso ordine). preparaSimula1520 (src/18, tasto «Simula») cattura l'`o`
+   della partita che sta per giocarsi, gioca il generatore a pezzi da _BUD1520 ms fra un compito e l'altro e lascia il risultato in
+   _pronti1520: quando la Simula vera parte, la chiamata con lo stesso `o` (chiave JSON) lo prende gia' fatto. Rosso __CPM_NO_G1520. */
+const _pronti1520=new Map();let _catt1520=null;const _TOK1520={giro1520:true};const _BUD1520=40;
 function simulaPartitaMotore(o){o=o||{};
+  if(_catt1520){_catt1520.o=o;throw _TOK1520;}
+  if(_pronti1520.size){let k=null;try{k=JSON.stringify(o);}catch(_e){}const r=k!=null?_pronti1520.get(k):null;if(r){_pronti1520.delete(k);return r;}}
+  const g=_simMotoreG1520(o);let x=g.next();while(!x.done)x=g.next();return x.value;}
+function* _simMotoreG1520(o){o=o||{};
   const P=[[8,50,1],[18,12],[18,38],[18,62],[18,88],[38,25],[38,50],[38,75],[55,22],[55,78]];
   const Q=[[95,50,1],[82,12],[82,38],[82,62],[82,88],[62,25],[62,50],[62,75],[48,20],[48,50],[48,80]];
   const R=i=>i===0?'GK':i<=4?'DF':i<=7?'MF':'AT';/* [7.999.6] i ruoli del gioco: con POR/DIF/CEN/ATT il motore non riconosceva i reparti */
@@ -42736,11 +42747,22 @@ function simulaPartitaMotore(o){o=o||{};
   const M=creaMotorePossesso({unaLettura1336:true/* [giro 1336] */,v2:true,occasioniV2:true,seed:(o.seed>>>0)||7,stadio:o.stadio==='away'?'away':'home',giocatori:gio,
     eroe:{name:'EROE',x:58,y:50,attivo:o.eroeAttivo!==false,ovr:+o.ovr||70,stile:o.stile||null},forza:{home:_fH157,away:_fA157},tattica:o.tattica||null,lato:'home',gol347:true/* [giro 347 PO-599] */});
   const B=22;
-  for(let m=1;m<=46;m++)for(let b=0;b<B;b++)M.tick({min:Math.min(m,45),dt:1/B,dec:true});
+  for(let m=1;m<=46;m++){for(let b=0;b<B;b++)M.tick({min:Math.min(m,45),dt:1/B,dec:true});yield m;}
   M.chiedi.riprendi({centro:true,lato:'away'});
-  for(let m=46;m<=93;m++)for(let b=0;b<B;b++)M.tick({min:Math.min(m,90),dt:1/B,dec:true});
+  for(let m=46;m<=93;m++){for(let b=0;b<B;b++)M.tick({min:Math.min(m,90),dt:1/B,dec:true});yield m;}
   const t=M.tabellino();if(o.dettaglio)return{home:t.home.gol|0,away:t.away.gol|0,tab:t,pag:M.pagelle(),scelte:(M._S.conta&&M._S.conta.scelte67)||{}};/* [giro 67 PO-098] solo per le sonde */return{home:t.home.gol|0,away:t.away.gol|0,tab:t};}
 if(typeof window!=='undefined'){try{window.__CPM_SIM_MOTORE=simulaPartitaMotore;}catch(_e){}}
+/* [giro 1520] fn() esegue la Simula sullo stato corrente fino alla partita del motore (catturata, nessun effetto dopo); fine() parte quando il
+   risultato e' pronto. false = niente da preparare (si simula subito, come prima). */
+function _g1520(){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1520)return false;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_SI1520))return false;}catch(_e){}return true;}
+function preparaSimula1520(fn,fine){if(!_g1520())return false;
+  _catt1520={o:null};let preso=false;try{fn();}catch(e){preso=e===_TOK1520;}const o=_catt1520.o;_catt1520=null;
+  if(!preso||!o)return false;let k;try{k=JSON.stringify(o);}catch(_e){return false;}
+  const g=_simMotoreG1520(o);let pz=0;
+  const passo=()=>{const t0=performance.now();let x;try{do{x=g.next();}while(!x.done&&performance.now()-t0<_BUD1520);}catch(_e){fine();return;}pz++;
+    if(!x.done){setTimeout(passo,0);return;}
+    _pronti1520.clear();_pronti1520.set(k,x.value);try{if(typeof window!=='undefined')window.__CPM_W1520={pezzi:pz,n:(window.__CPM_W1520&&window.__CPM_W1520.n||0)+1};}catch(_e){}fine();};
+  setTimeout(passo,0);return true;}
 /* CMAV-MOTORE-END */
 /* [giro 241] «Stacco sul palo lontano» (gi55): l'esito «palo» si mostra come «fuori» — misura e motivo dove viene usata (handleAction). Rosso __CPM_NO_G241. */
 function esitoPalo241(kind,label){return(kind==="post"&&/Stacco sul palo lontano/.test(String(label||""))&&!(typeof window!=='undefined'&&window.__CPM_NO_G241))?"wide":kind;}
@@ -62168,7 +62190,20 @@ function _arrivo1073(U,av,k){try{const forte=typeof window!=='undefined'&&window
   const id=++_AR1073.n;_AR1073.m.set(id,forte?{u:{deref:()=>U},a:{deref:()=>av},k,t:Date.now()}:{u:new WeakRef(U),a:new WeakRef(av),k,t:Date.now()});}catch(_e){}return 0;}
 function _nessunoInArrivo1073(){try{if(_AR1073.sempre||(typeof window!=='undefined'&&(window.__CPM_NO_G1073||window.__CPM_NO_G508C)))return false;const now=Date.now();
   for(const [id,e] of _AR1073.m){const U=e.u.deref(),av=e.a.deref();if(!U||U.pronta||!av||!av.userData||av.userData[e.k]!==U||now-e.t>120000)_AR1073.m.delete(id);}return _AR1073.m.size===0;}catch(_e){return false;}}
-function _voltiInArrivo1029(s){if(_nessunoInArrivo1073()){try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.salti++;if(window.__CPM_VER1073){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});if(n>0)W.errori=(W.errori|0)+1;}/* collaudo: la visita di prima avrebbe detto 0? */}}catch(_e){}return 0;}
+/* [giro 1521 PO-1748] I CORPI DI UNA SCENA FUORI PARTITA A PEZZI. Misurato (censimento delle 17 scene, 412x816, processore x4): quasi ogni
+   scena apriva con un fermo unico di 2,5-7 s, e in cinque il pezzo grosso e' il vestito dei corpi (_vesti573: le trame della tuta disegnate
+   pixel per pixel, ~0,5 s a corpo a x4; autografi 8 tifosi in tute di colori diversi = 5 s). Qui i corpi si fanno uno per compito
+   (_pezzi1521: il generatore della scena cede dopo ogni corpo, pezzi da 40 ms) e il resto della preparazione parte quando hanno finito: stessi
+   corpi, stesso ordine, stessa scena finita. Intanto la scena resta sotto il velo dei volti (giro 1029): _TIENI1521 lo tiene su come un
+   volto in arrivo, cosi' non si vede la scena a meta' (tetto del velo invariato, 10 s). Rosso __CPM_NO_G1521 = tutti i corpi in un colpo. */
+let _TIENI1521=0;
+function _g1521(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1521);}catch(_e){return true;}}
+function _pezzi1521(g,vivo,k){_TIENI1521++;let fatto=false;const via=()=>{if(!fatto){fatto=true;_TIENI1521=Math.max(0,_TIENI1521-1);}};
+  return new Promise(ok=>{let pz=0;const giro=()=>{if(vivo&&!vivo()){via();ok(false);return;}const t0=performance.now();let r;
+      try{do{r=g.next();}while(!r.done&&performance.now()-t0<40);}catch(e){r={done:true};try{console.warn('[CPM-1521]',k,e&&e.message);}catch(_e){}}pz++;
+      if(!r.done){setTimeout(giro,0);return;}via();try{if(typeof window!=='undefined'){const W=window.__CPM_W1521||(window.__CPM_W1521={});W[k||'scena']={pezzi:pz,t:Math.round(performance.now())};}}catch(_e){}ok(true);};
+    setTimeout(giro,0);});}
+function _voltiInArrivo1029(s){if(_TIENI1521>0)return 1;/* [giro 1521] corpi ancora in preparazione */if(_nessunoInArrivo1073()){try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.salti++;if(window.__CPM_VER1073){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});if(n>0)W.errori=(W.errori|0)+1;}/* collaudo: la visita di prima avrebbe detto 0? */}}catch(_e){}return 0;}
   try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.visite++;}}catch(_e){}let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});return n;}
 /* mentre la tela e' velata, al centro un segno discreto di attesa (tre punti che pulsano), sotto ai testi e a «Salta» della scena */
 function _attesa1029(cv){try{const host=cv&&cv.parentElement;if(!host)return null;if(!document.getElementById('st1029v')){const st=document.createElement('style');st.id='st1029v';
@@ -62667,7 +62702,15 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
          giro 191: in piedi, braccia tese sopra la testa). La clip «throwin» all'apice e' la rimessa laterale: mani DIETRO la testa e gomiti
          piegati — la coppa finiva sul viso. Rosso __CPM_NO_G192D. */
       const _pr233=loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb');if(typeof copri233==='function')copri233(el,['./assets/cgtrader-review-lod1-kit-adapter.glb'],_pr233,'parata');/* [giro 233 PO-453] */
-      Promise.all([_pr233,(!(typeof window!=='undefined'&&window.__CPM_NO_G192D))?loadGLB('./assets/cgtrader-clip-po.glb').catch(()=>null):Promise.resolve(null),_g705?loadGLB('./assets/cgtrader-clip-rohr.glb').catch(()=>null):Promise.resolve(null),(_g1163()&&typeof urlLod233==='function')?loadGLB(urlLod233('lod2')).catch(()=>null):Promise.resolve(null)]).then(([pkg,po192,rohr705,pkg63])=>{
+      /* [giro 1521 PO-1748] la tuta del MISTER si disegna PRIMA, a pezzi: un corpo di prova uguale al suo si veste col suo kit nella sua
+         stessa cassa delle trame (_Kmi1521) e il corpo vero, nella costruzione, le trova pronte. Misurato a processore x4: la tuta era
+         1,1 s dentro il fermo unico della costruzione. Rosso __CPM_NO_G1521 = trame disegnate dentro la costruzione come prima. */
+      let _Kmi1521=null;
+      const _prima1521=(A)=>{try{const pkg=A&&A[0];if(!pkg||!_g1521()||!(_g1163()&&_g705)||typeof kitCG489!=='function')return A;const K=kitCG489(new Map());if(!K||!K._vesti573g)return A;_Kmi1521=K;
+          const _ch=String(coachName||('mister-'+((club&&club.id)||'x')));const _sf=(typeof staff553==='function')?staff553(_ch,null):null,_mm=_sf&&_sf.casaM;
+          const kitMi={shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},kitCasa={shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418',pattern:(club&&club.kitPattern)||'solid',c2:awayHex};
+          return _pezzi1521((function*(){const d=corpoCG23(pkg,{shirt:kitMi.shirt,shorts:kitMi.shorts,socks:kitMi.socks,altezza:(_mm&&_mm.h)||1.78});yield 1;if(d){K._applyHyperKit(d,kitMi,null);yield 1;yield* K._vesti573g(d,'tuta',kitCasa);}})(),()=>alive,'parata-mister').then(()=>A);}catch(_e){return A;}};
+      Promise.all([_pr233,(!(typeof window!=='undefined'&&window.__CPM_NO_G192D))?loadGLB('./assets/cgtrader-clip-po.glb').catch(()=>null):Promise.resolve(null),_g705?loadGLB('./assets/cgtrader-clip-rohr.glb').catch(()=>null):Promise.resolve(null),(_g1163()&&typeof urlLod233==='function')?loadGLB(urlLod233('lod2')).catch(()=>null):Promise.resolve(null)]).then(_prima1521).then(([pkg,po192,rohr705,pkg63])=>{if(!alive)return;
         const _A=n=>pkg&&(pkg.animations||[]).find(c=>c&&c.name===n);const clip0=_A('throwin'),idle0=_A('idle');
         if(!pkg||!clip0||!idle0){placeMen(mkFallback);return;}
         /* la POSA: gambe e busto dall'idle (in piedi, fermi), BRACCIA dal throwin (sopra la testa). Le due clip sono filtrate per
@@ -62706,7 +62749,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
           const _ch=String(coachName||('mister-'+((club&&club.id)||'x')));const _sf=(typeof staff553==='function')?staff553(_ch,null):null,_mm=_sf&&_sf.casaM;
           const kitMi={shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},kitCasa={shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418',pattern:(club&&club.kitPattern)||'solid',c2:awayHex};
           const av=corpoCG23(pkg,{shirt:kitMi.shirt,shorts:kitMi.shorts,socks:kitMi.socks,altezza:(_mm&&_mm.h)||1.78});
-          if(av){const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;try{if(K){K._applyHyperKit(av,kitMi,null);if(K._vesti573)K._vesti573(av,'tuta',kitCasa);}}catch(_e){}
+          if(av){const K=_Kmi1521||((typeof kitCG489==='function')?kitCG489(new Map()):null);try{if(K){K._applyHyperKit(av,kitMi,null);if(K._vesti573)K._vesti573(av,'tuta',kitCasa);}}catch(_e){}
             const ap=(_mm&&_mm.ap)||((typeof appearanceFromSeed==='function'&&typeof _slugVolto==='function')?appearanceFromSeed(hashStr('mister/'+_slugVolto(_ch))):null);
             try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:(ap&&ap.girth)||1});}catch(_e){}
             const fg=(typeof figurina240==='function')?figurina240(av,_ch,'parata','tetto-sx','mister'):null;if(!fg){try{if(ap&&typeof cgCapelli142==='function')cgCapelli142(av,ap);}catch(_e){}}
@@ -62730,19 +62773,25 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
           loadGLB(urlLod233('lod2')).catch(()=>null).then(pk2=>{if(!alive)return;const pkT=pk2||pkg,N=36;let K705=null;try{K705=(typeof kitCG489==='function')?kitCG489(new Map()):null;}catch(_e){}
             const cols=[homeHex,homeHex,awayHex,'#2b3445','#e9e2d4','#5a2a2a'],pant=['#1f2937','#334155','#1e3a8a','#3f3f46'];
             const _NL969=side=>(typeof window!=='undefined'&&window.__CPM_NO_G969)?N:(side<0?48:24);/* [giro 969] stessi 72 corpi, ridistribuiti: a sinistra (il marciapiede che la camera dal marciapiede ha davanti) 48, a destra 24 (nessuna inquadratura li vede da vicino: misura-969) */
+            /* [giro 1521] i 72 tifosi uno per pezzo (_pezzi1521), entrano in scena tutti insieme alla fine come prima; rosso __CPM_NO_G1521 */
+            const _nuovi1521=[];const _gen1521=function*(){
             for(const side of [-1,1])for(let i=0,NL=_NL969(side);i<NL;i++){try{const k=(side<0?0:500)+i,row=i%2,alt=1.6+R(k*7+1)*0.28,_si=Math.floor(R(k*11+3)*cols.length),sh=cols[_si],pa=_g1029k()?pant[_si%pant.length]:pant[k%pant.length];/* [giro 1029 PO-1219] pantaloni legati alla maglia: le trame ricolorate (512 px, una per coppia di colori) scendono da 50 a ~16 per 72 tifosi. Rosso __CPM_NO_G1029K */
               const av=corpoCG23(pkT,{shirt:sh,shorts:pa,socks:pa,altezza:alt});if(!av)continue;_kit204(av);
-              try{if(K705){K705._applyHyperKit(av,{shirt:sh,shorts:pa,socks:pa,shoes:'#24262b',pattern:'solid'},null);if(K705._vesti573)K705._vesti573(av,'tuta',{shirt:sh,c2:pa});}}catch(_e){}/* come i tifosi del ritiro (giro 701): pantaloni lunghi, non calzettoni da calciatore */
+              try{if(K705){K705._applyHyperKit(av,{shirt:sh,shorts:pa,socks:pa,shoes:'#24262b',pattern:'solid'},null);if(K705._vesti573g&&_g1521())yield* K705._vesti573g(av,'tuta',{shirt:sh,c2:pa});else if(K705._vesti573)K705._vesti573(av,'tuta',{shirt:sh,c2:pa});}}catch(_e){}/* come i tifosi del ritiro (giro 701): pantaloni lunghi, non calzettoni da calciatore */
               try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('tifoso705/'+((club&&club.id)||'x')+'/'+k)):null;if(ap){if(typeof cgCorporatura==='function')cgCorporatura(av,ap);if(typeof cgCapelli142==='function')cgCapelli142(av,ap);}}catch(_e){}
               av.position.set(side*(row?13.0:10.8)+(R(k*5)-0.5)*0.5,row?0.25:0,-54+((i+R(k*3)*0.8)/NL)*96);av.rotation.y=(side<0?1:-1)*Math.PI/2+(R(k*13)-0.5)*0.7;
               const mx=new THREE.AnimationMixer(av),nm=TIFO705[Math.floor(R(k*19)*TIFO705.length)],c=(rohr705.animations||[]).find(a=>a&&a.name===nm);if(c){const a=mx.clipAction(c);a.play();a.time=R(k*29)*c.duration;a.timeScale=0.78+R(k*31)*0.4;mx.update(0);}
               av.traverse(o=>{if(!o.isMesh||!o.geometry)return;const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();if(g.boundingSphere&&!g.userData.bs705){g.userData.bs705=1;g.boundingSphere.radius*=1.4;}o.frustumCulled=true;});
-              av.userData.tifoso705=1;_spento1074(av);scene.add(av);tif705.push({av,mx,s0:av.scale.clone(),k:1,acc:0,bimbo:(_g1163()&&!row&&R(k*41+7)<0.24)?{shirt:sh,shorts:pa,socks:sh,shoes:'#24262b',pattern:'solid',c2:pa,alt:1.12+R(k*43+5)*0.26,k}:null});}catch(_e){}}
+              av.userData.tifoso705=1;_spento1074(av);_nuovi1521.push(av);tif705.push({av,mx,s0:av.scale.clone(),k:1,acc:0,bimbo:(_g1163()&&!row&&R(k*41+7)<0.24)?{shirt:sh,shorts:pa,socks:sh,shoes:'#24262b',pattern:'solid',c2:pa,alt:1.12+R(k*43+5)*0.26,k}:null});}catch(_e){}yield 1;}
+            };
+            const _fine1521=()=>{if(!alive)return;for(const av of _nuovi1521)scene.add(av);
             if(_g1163()&&typeof bimbo1108==='function'&&typeof URL_BIMBO_LOD1109!=='undefined'){loadGLB(URL_BIMBO_LOD1109).catch(()=>null).then(pB=>{if(!alive||!pB)return;let n=0;/* [giro 1163] i bimbi fra i tifosi: il tifoso scelto resta pilota invisibile e muove il bimbo (come le mascotte, giro 1108) */
               for(const f of tif705){if(!f.bimbo)continue;try{const b=f.bimbo,ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('bimbo1163/'+((club&&club.id)||'x')+'/'+b.k)):null;f.R=bimbo1108(scene,pB,f.av,b,ap,b.alt);if(f.R){n++;f.R.kid.userData.bimbo1163=1;}}catch(_e){}}
               bimbi1163.n=n;try{if(window.__CPM_PARATA)window.__CPM_PARATA.bimbi1163=n;}catch(_e){}});}
             if(tif705.length)pannelli705.forEach(p=>{p.visible=false;});
-            try{if(window.__CPM_PARATA&&window.__CPM_PARATA.g705)Object.assign(window.__CPM_PARATA.g705,{pronta:true,tifosi:tif705.length,pannelli:pannelli705.filter(p=>p.visible).length});}catch(_e){}});}
+            try{if(window.__CPM_PARATA&&window.__CPM_PARATA.g705)Object.assign(window.__CPM_PARATA.g705,{pronta:true,tifosi:tif705.length,pannelli:pannelli705.filter(p=>p.visible).length});}catch(_e){}            };
+            if(_g1521()){_pezzi1521(_gen1521(),()=>alive,'parata').then(ok=>{if(ok)_fine1521();});}else{_drena720(_gen1521());_fine1521();}
+});}
         else{try{if(window.__CPM_PARATA&&window.__CPM_PARATA.g705)window.__CPM_PARATA.g705.pronta=true;}catch(_e){}}
         try{if(window.__CPM_PARATA){window.__CPM_PARATA.glb=true;window.__CPM_PARATA.cg23=men.length;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){window.__CPM_PARATA.men23=men.filter(m=>!(m.userData&&m.userData.mister1163));window.__CPM_PARATA.tutti1163=men;}}}catch(_e){}/* [giro 204] men23: i corpi del tetto, solo collaudo (la sonda pullman-204 misura il colore delle maglie) */
       }).catch(()=>{placeMen(mkFallback);});
@@ -69984,10 +70033,10 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const TUTA1023=[homeHex,'#1f3a5f','#3b3b46',awayHex,'#7a1f2b','#2f4f3a',homeHex,'#8a6d3b'];
     const attacca=(av,osso,mesh,pos)=>{try{let b=null;av.traverse(o=>{if(!b&&o.isBone&&o.name===osso)b=o;});if(!b)return false;av.updateMatrixWorld(true);const ws=new T.Vector3();b.getWorldScale(ws);
       mesh.scale.set(mesh.scale.x/(ws.x||1),mesh.scale.y/(ws.y||1),mesh.scale.z/(ws.z||1));mesh.position.set(pos[0]/(ws.x||1),pos[1]/(ws.y||1),pos[2]/(ws.z||1));b.add(mesh);return true;}catch(_e){return false;}};
-    const tifosi1023=(pkg)=>{stato.vestiti=[];stato.sciarpe=0;stato.telefoni=0;
+    const tifosi1023=function*(pkg){stato.vestiti=[];stato.sciarpe=0;stato.telefoni=0;/* [giro 1521] un tifoso per pezzo */
       for(let i=0;i<P1023.length;i++){const col=TUTA1023[(i+seme)%TUTA1023.length],alt=1.64+R(60+i)*0.22;
         const b=corpoCG23(pkg,{shirt:col,shorts:col,socks:col,altezza:alt});if(!b)continue;
-        try{if(K){K._applyHyperKit(b,{shirt:col,shorts:col,socks:col,shoes:'#24262b',pattern:'solid'},null);if(K._vesti573)K._vesti573(b,'tuta',{shirt:col,c2:'#f2f2f2'});}}catch(_e){}
+        try{if(K){K._applyHyperKit(b,{shirt:col,shorts:col,socks:col,shoes:'#24262b',pattern:'solid'},null);if(K._vesti573){if(K._vesti573g&&_g1521())yield* K._vesti573g(b,'tuta',{shirt:col,c2:'#f2f2f2'});else K._vesti573(b,'tuta',{shirt:col,c2:'#f2f2f2'});}}}catch(_e){}
         try{cgCorporatura(b,{girth:0.96+R(65+i)*0.1});}catch(_e){}
         stato.maglie.push(null);stato.vestiti.push({tuta:col});
         const fb=(typeof figurina240==='function')?figurina240(b,'tifoso1023|'+seme+'|'+(i%6),'autografi-883','tifoso'):null;if(fb)stato.figBambini++;
@@ -69997,7 +70046,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
           [-0.045,0.045].forEach((x,k)=>{const c=new T.Mesh(new T.BoxGeometry(0.06,0.3,0.018),new T.MeshStandardMaterial({color:k?awayHex:homeHex,roughness:0.95}));c.position.set(x,-0.17,0.075);g.add(c);});
           if(attacca(b,'neck_01',g,[0,0,0]))stato.sciarpe++;g.userData.sciarpa1023=true;}
         if(TEL1023.indexOf(i)>=0){const tel=new T.Mesh(new T.BoxGeometry(0.075,0.15,0.012),new T.MeshStandardMaterial({color:0x15171c,roughness:0.35,metalness:0.4}));if(attacca(b,'hand_r',tel,[0,0.09,0.03]))stato.telefoni++;}
-        const f=P1023[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.3-f[1]),CL1023[i],0.75+R(70+i)*0.3,R(80+i)*2);u.i=i;bimbi.push(u);}};
+        const f=P1023[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.3-f[1]),CL1023[i],0.75+R(70+i)*0.3,R(80+i)*2);u.i=i;bimbi.push(u);yield 1;}};
     const ATTESA=['idle','idle','idle','idle','idle','idle']/* in fila si aspetta fermi (le clip d'attesa con le braccia alzavano il viso verso la luce: pelle bimodale 0,81 / 1,2) */,FESTA=['rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-pointing-up-cheering','rohr-hands-up-swaying','rohr-clapping-hands-up','rohr-fist-up-cheering'];
     Promise.all([_pr,_pr2,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg,rohr])=>{if(!pkg||!alive)return;
       clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr&&(rohr.animations||[]).find(c=>c&&c.name===n))||null;
@@ -70011,7 +70060,17 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
         /* il pennarello in mano (osso della mano destra), con la scala del mondo annullata: 14 cm in ogni corpo */
         try{let mano=null;av.traverse(o=>{if(!mano&&o.isBone&&/^hand_r$/i.test(o.name))mano=o;});if(mano){av.updateMatrixWorld(true);const ws=new T.Vector3();mano.getWorldScale(ws);
           const pen=new T.Mesh(new T.CylinderGeometry(0.009,0.009,0.14,8),new T.MeshStandardMaterial({color:0x111318,roughness:0.4}));pen.scale.set(1/(ws.x||1),1/(ws.y||1),1/(ws.z||1));pen.position.set(0,0.08/(ws.y||1),0.03/(ws.z||1));mano.add(pen);stato.pennarello=true;}}catch(_e){}}
-      if(_g1023())tifosi1023(pkg);else{
+      const _resto1521=()=>{if(!alive)return;/* [giro 1521] il resto della preparazione, a corpi fatti */
+      uomini.forEach(u=>{u.av.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});});
+      stato.corpi=uomini.length;stato.bambini=bimbi.length;try{const hb=(u)=>{u.av.updateMatrixWorld(true);let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});const v=new T.Vector3();if(h)h.getWorldPosition(v);return +v.y.toFixed(2);};/* quota della testa (osso), in metri */stato._alt={eroe:eroe?hb(eroe):0,bimbiMax:Math.max(0,...bimbi.map(hb))};}catch(_e){}stato.pronta=true;stato.tPronta=performance.now();
+      /* [giro 991 · PO-1191] testimone: per corpo quota della testa e dei piedi (m), altezza a schermo (frazione) e se sta nel quadro */
+      stato._mis=()=>{try{const vh=new T.Vector3(),vp=new T.Vector3();cam.updateMatrixWorld(true);const una=(u)=>{u.av.updateMatrixWorld(true);let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});if(h)h.getWorldPosition(vh);
+          const pm=piedi(u),py=pm==null?0:pm+u.av.position.y;vp.set(u.av.position.x,py,u.av.position.z);const a=vh.clone().project(cam),c=vp.clone().project(cam);
+          return {clip:u.clip,x:+u.av.position.x.toFixed(2),z:+u.av.position.z.toFixed(2),testa:+vh.y.toFixed(3),piedi:+py.toFixed(3),schermo:+((a.y-c.y)/2).toFixed(3),dentro:Math.abs(a.x)<=1&&Math.abs(c.x)<=1&&a.y<=1&&c.y>=-1};};
+        return {fase:stato.fase,fila:!_g1023(),sciarpe:stato.sciarpe|0,telefoni:stato.telefoni|0,eroe:eroe?una(eroe):null,bimbi:bimbi.map(una),maglie:stato.maglie.slice(),vestiti:(stato.vestiti||[]).slice(),clip:eroe&&eroe.clip};}catch(e){return {errore:String(e&&e.message||e)};}};
+      };
+      if(_g1023()&&_g1521()){_pezzi1521(tifosi1023(pkg),()=>alive,'autografi').then(ok=>{if(ok)_resto1521();});return;}
+      if(_g1023())_drena720(tifosi1023(pkg));else{
       const N80=_g991(),PANT=['#3d5a80','#6b7078','#b49a6e','#2b2f36','#3d5a80','#8a5a44'],MAGL=[homeHex,'#e8414a',homeHex,'#2f7dd1',awayHex,'#f2c230'],SCARPE=['#f2f2f2','#e85d3a','#2f7dd1','#f2f2f2','#1d1f24','#3cb371'];
       stato.vestiti=[];
       for(let i=0;i<6;i++){const kb=N80?{shirt:MAGL[(i+(seme%3))%6],c2:'#f2f2f2',shorts:PANT[(i+(seme%5))%6],socks:'#f2f2f2',shoes:SCARPE[i],pattern:'solid'}:kitCasa;
@@ -70022,13 +70081,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
         else{try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('autografi883/'+seme+'/'+i)):null;if(ap)cgCapelli142(b,ap);}catch(_e){}b.userData.chi240={nome:null,ruolo:'bambino'};}
         b.traverse(o=>{if(o.isBone&&o.name==='head')o.scale.setScalar(N80?1.32:1.14);});/* proporzioni da bambino: la testa conta di piu' sul corpo */
         const f=FILA[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.45-f[1])+(R(100+i)-0.5)*0.3,ATTESA[i],0.7+R(70+i)*0.3,R(80+i)*2);u.i=i;bimbi.push(u);}}
-      uomini.forEach(u=>{u.av.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});});
-      stato.corpi=uomini.length;stato.bambini=bimbi.length;try{const hb=(u)=>{u.av.updateMatrixWorld(true);let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});const v=new T.Vector3();if(h)h.getWorldPosition(v);return +v.y.toFixed(2);};/* quota della testa (osso), in metri */stato._alt={eroe:eroe?hb(eroe):0,bimbiMax:Math.max(0,...bimbi.map(hb))};}catch(_e){}stato.pronta=true;stato.tPronta=performance.now();
-      /* [giro 991 · PO-1191] testimone: per corpo quota della testa e dei piedi (m), altezza a schermo (frazione) e se sta nel quadro */
-      stato._mis=()=>{try{const vh=new T.Vector3(),vp=new T.Vector3();cam.updateMatrixWorld(true);const una=(u)=>{u.av.updateMatrixWorld(true);let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});if(h)h.getWorldPosition(vh);
-          const pm=piedi(u),py=pm==null?0:pm+u.av.position.y;vp.set(u.av.position.x,py,u.av.position.z);const a=vh.clone().project(cam),c=vp.clone().project(cam);
-          return {clip:u.clip,x:+u.av.position.x.toFixed(2),z:+u.av.position.z.toFixed(2),testa:+vh.y.toFixed(3),piedi:+py.toFixed(3),schermo:+((a.y-c.y)/2).toFixed(3),dentro:Math.abs(a.x)<=1&&Math.abs(c.x)<=1&&a.y<=1&&c.y>=-1};};
-        return {fase:stato.fase,fila:!_g1023(),sciarpe:stato.sciarpe|0,telefoni:stato.telefoni|0,eroe:eroe?una(eroe):null,bimbi:bimbi.map(una),maglie:stato.maglie.slice(),vestiti:(stato.vestiti||[]).slice(),clip:eroe&&eroe.clip};}catch(e){return {errore:String(e&&e.message||e)};}};
+      _resto1521();
     }).catch(()=>{});
     /* ── il ciclo: clip, regola delle spalle (giro 146), regia a due tempi, lampo e foto ── */
     let tPrev=performance.now(),fot=0,faseOra='fila';
@@ -74696,6 +74749,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   // [6.73.0] RETE DI SICUREZZA anti-loop «stessa partita»: traccia i matchday REALMENTE committati questa sessione.
   //   getThisWeekMatchday non ri-serve mai un matchday già giocato, anche se un desync di stato lo mostrasse «non giocato».
   const _committedMdRef=useRef(new Set());
+  const _corsa1520Ref=useRef(false);/* [giro 1520] Simula a pezzi in corsa */
   /* [7.312.0] …e da qui il registro finisce NEL SALVATAGGIO. Un effect di specchiatura invece di toccare i
      ~10 path che committano una gara: ogni volta che il player cambia (cioe' subito dopo ogni commit, che e'
      anche il momento in cui scatta l'autosave) le giornate marcate in memoria vengono fuse nel campo
@@ -76090,6 +76144,7 @@ const getThisWeekMatchday=()=>{
   };
   const doOpeningPledge=(tone)=>{setPlayer(p=>({...p,seasonPledge:{season:p.season||1,tone},...ledgerPush(p,{t:"promessa",who:"la piazza",what:`Conferenza d'apertura: tono ${tone}`}),/* [7.26.0 S2] la parola data entra nel registro */popularity:clamp((p.popularity||20)+(tone==="ambizioso"?4:tone==="equilibrato"?1:0),0,100),morale:clamp((p.morale||70)+(tone==="prudente"?3:tone==="equilibrato"?2:0),0,100),log:[`🎙️ Conferenza d'apertura S.${p.season||1}: hai scelto un tono ${tone}`,...(p.log||[])].slice(0,60)}));notify(tone==="ambizioso"?"🎙️ Parole forti in conferenza: la piazza sogna (+popolarità). Ora mantienile.":tone==="prudente"?"🤫 Basso profilo: zero pressione — e spazio per sorprendere tutti.":"🎯 Messaggio equilibrato: obiettivi chiari, piazza con te.",TH.accent);};
   const startMatch=(resumeSnap=null)=>{
+    if(_corsa1520Ref.current)return;/* [giro 1520] la Simula a pezzi sta finendo questa partita: «Gioca» non la riapre */
     soloHL166Ref.current=(resumeSnap&&resumeSnap.v)?!!resumeSnap.s166:!!soloChiesta166Ref.current;soloChiesta166Ref.current=false;
     modo903Ref.current=(resumeSnap&&resumeSnap.v)?null:modoChiesto903Ref.current;modoChiesto903Ref.current=null;/* [giro 903] ogni altro ingresso (tastiera, «Cambia», Gioca senza memoria) passa dalla pre-partita *//* [giro 166] ogni altro ingresso (tastiera, Gioca) apre la partita intera; la ripresa rientra nella modalita' in cui si giocava */
     matchResumeRef.current=(resumeSnap&&resumeSnap.v)?resumeSnap:null;/* [7.150.0] ripresa dentro la partita: pulisce eventuale snapshot stantio nel path normale */
@@ -79093,9 +79148,17 @@ const getThisWeekMatchday=()=>{
   };
 
   // Simulate current week's match then advance
-  const simulateAndAdvance=()=>{
+  const simulateAndAdvance=(_pronto1520)=>{
     if(openingGate())return;/* [7.16.0] W1 vincolante */
-    setShowMatchPrompt(null);
+    if(_corsa1520Ref.current&&!_pronto1520)return;/* [giro 1520] una Simula a pezzi e' gia' in corsa: il secondo tocco non conta */
+    if(!_pronto1520&&typeof preparaSimula1520==='function'&&!player.isSuspended&&!chiamata912(player)){
+      /* [giro 1520 PO-1747] la partita del motore si gioca a pezzi PRIMA (src/14): qui sotto la Simula vera la trova pronta.
+         Si prepara sullo stato del tocco con l'aggiornamento vero (_upd1520), che si ferma alla partita senza effetti. Squalifica e
+         chiamata in prima squadra restano subito, come prima (stato che cambia nello stesso tocco / partita dei grandi prima). */
+      let _avv1520=false;try{_avv1520=preparaSimula1520(()=>simulateAndAdvance("cattura1520"),()=>{_corsa1520Ref.current=false;simulateAndAdvance(true);});}catch(_e){_avv1520=false;}
+      if(_avv1520){_corsa1520Ref.current=true;return;}}
+    const _catt1520=_pronto1520==="cattura1520";/* [giro 1520] giro di cattura: niente effetti, l'aggiornamento gira sullo stato del tocco */
+    if(!_catt1520)setShowMatchPrompt(null);
     /* [PO-222 · giro 33, eccezione PO 15/10] LO SQUALIFICATO NON FA PRESENZA. Il bottone «Simula» azzera isSuspended nello stesso
        gestore PRIMA di chiamare questa funzione: dentro l'updater p.isSuspended e' gia' false, quindi la squalifica si legge qui,
        dalla chiusura del render (che e' lo stato su cui il giocatore ha cliccato). Lega/coppa/europa: niente presenza, gol, assist
@@ -79111,8 +79174,8 @@ const getThisWeekMatchday=()=>{
        voce marcata primaSquadra912); se la partita dei grandi non e' stata giocata dal vivo si simula qui, prima della giornata. */
     const _ps912=!_sq222&&!!chiamata912(player);
     const _out222=_sq222||_nc222||_ps912,_mk222=_sq222?{squalificato:true,rating:null}:_ps912?{primaSquadra912:true,rating:null}:_nc222?{nonConvocato:true,rating:null}:null;
-    try{const _sm=(player.calendar||[]).find(m=>m.week===(player.week||1)&&!m.played&&!_isStaleMd(player,m));if(_sm&&_sm.matchday!=null)_committedMdRef.current.add((player.season||1)+"|"+_sm.matchday);}catch(_e){}// [6.73.0] anche la SIMULA marca il matchday committato (anti re-serve dal vivo)
-    setPlayer(p=>{
+    if(!_catt1520)try{const _sm=(player.calendar||[]).find(m=>m.week===(player.week||1)&&!m.played&&!_isStaleMd(player,m));if(_sm&&_sm.matchday!=null)_committedMdRef.current.add((player.season||1)+"|"+_sm.matchday);}catch(_e){}// [6.73.0] anche la SIMULA marca il matchday committato (anti re-serve dal vivo)
+    (_catt1520?(f=>f(player)):setPlayer)(p=>{
       if(_ps912)p=esordioSimulato912(p);/* [giro 912] no-op se la partita dei grandi e' gia' stata giocata */
       const md2=(p.calendar||[]).find(m=>m.week===(p.week||1)&&!m.played&&!_isStaleMd(p,m));/* [7.418.0] LA SIMULA PESCAVA DAL CALENDARIO GREZZO: una gemella stantia che il vivo rifiutava veniva RISIMULATA qui, ricontata in classifica e storico — il vero motore della recidiva */
       const isInjured=p.injured&&(p.injuryWeeks||0)>0;
@@ -79266,6 +79329,7 @@ const getThisWeekMatchday=()=>{
       const _growS79=(_pendingEuro||_injSim79.injured)?null:weeklyGrowthFields(p,{stats:p.stats,morale:clamp((p.morale||70)+moD,0,100),fatigue:_fatS79,form:_formS79,matchHistory:newHistory});/* [7.9.0 direttiva PO] allenamento+declino+drift+valore anche sul path SIMULA */
       return{...p,..._injSim79,...(_g310E()&&_sq222?{isSuspended:false}:cartellini310(p,sim,!(p.contractExpired||_out222))),standings:newSt,calendar:newCal,matchHistory:newHistory,matches:(p.matches||0)+((p.contractExpired||_out222)?0:1),goals:(p.goals||0)+_sPS131.goals,totalGoals:(p.totalGoals||0)+_sPS131.goals,assists:(p.assists||0)+_sPS131.assists,totalAssists:(p.totalAssists||0)+_sPS131.assists,totalMatches:(p.totalMatches||0)+((p.contractExpired||_out222)?0:1),/* [7.419.0] «non vieni schierato» (5.98 EC-1) vale ANCHE per la presenza: 13 partite 0 gol era l'eroe-fantasma — gol azzerati ma presenza accreditata *//* [6.44.0 RC] presenza di carriera anche SIMULANDO la lega (prima solo gol/assist entravano nei totali → conteggio presenze corrotto, milestone presenze bloccate) */morale:_growS79?_growS79.morale:clamp((p.morale||70)+moD,0,100),...(_growS79?{stats:_growS79.stats,ovr:_growS79.ovr,value:_growS79.value,trainingStreak:((p.sessionsThisWeek||0)>0||_growS79.didTrain)?(p.trainingStreak||0)+(_growS79.didTrain?1:0):0}:{}),...(!_pendingEuro?weeklyEconomyFields(p):{}),...(!_pendingEuro?{fitnessCoachRel:weeklyStaffRel(p).fitnessCoachRel}:{})/* [7.162.0 ECO-F5] parità live/sim: le settimane di PARTITA non driftano fiducia/chimica (7.8.22 vale per le settimane senza gara) */,...(!_pendingEuro?{teamChemistry:clamp((p.teamChemistry||60)+(sim.won?2:sim.drew?0:-2),0,100)}:{}),/* [7.162.0 ECO-F2] chimica reattiva anche sul ramo lega SANO simulato */...(!_pendingEuro?{fatigue:clamp(_fatS79+(_growS79?_growS79.fatigueDelta:0),0,100),form:(_growS79&&_growS79.form913!=null?_growS79.form913:_formS79)}:{}),/* [6.45.0 RC] recupero fatica + drift forma anche sul path SIMULA (prima congelati → divergenza da doAdvanceWeek) *//* [6.35.0 STAB-7] stipendio sul path SIMULA (partita di lega) · [6.43.0] relazioni staff */week:_pendingEuro?(p.week||1):(p.week||1)+1,weekLived:_pendingEuro?true:false,returnPenaltyWeeks:_pendingEuro?(p.returnPenaltyWeeks||0):Math.max(0,(p.returnPenaltyWeeks||0)-1),...(!_pendingEuro?{sessionsThisWeek:0,sessionLog:[],weeklyFocusType:null}:{})};
     });
+    if(_catt1520)return;/* [giro 1520] la cattura non tocca altro */
     // [6.32.0 STAB-2] SIMULANDO la partita di W20 la settimana avanza qui (fuori da doAdvanceWeek) → il
     // torneo Nazionale non partiva mai. Ora il trigger condiviso scatta anche su questo path (idempotente).
     applyNatTournamentTrigger(player);

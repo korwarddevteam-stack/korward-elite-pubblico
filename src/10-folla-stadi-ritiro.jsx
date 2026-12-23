@@ -999,7 +999,7 @@ function simulateMatch(playerClub,opponent,playerOvr,isHome=true,seed,shifts,opz
     const _r=simulaPartitaMotore({dettaglio:!(typeof window!=='undefined'&&window.__CPM_NO_G158),/* [giro 158] la pagella della stessa esecuzione */seed:(seed>>>0)^0x5a17,forzaH:clamp(clubP+_fz156,30,99),/* [giro 69 PO-156] */forzaA:oppP,stadio:isHome?'home':'away',ovr:playerOvr||65,stile:(opz&&opz.stileEroe)||null,/* [giro 67 PO-098] */tattica:(typeof TATTICHE_MOTORE!=='undefined')?{home:(opz.stile&&TATTICHE_MOTORE.mister[opz.stile])||null,away:(_pe5&&TATTICHE_MOTORE.persona[_pe5.id])||null}:null});
     hG=_r.home;aG=_r.away;_pag158=(_r.pag||[]).find(e=>e&&e.eroe)||null;
     if(typeof window!=='undefined'){try{const _ms=((typeof performance!=='undefined')?performance.now():0)-_t0;window.__CPM_SIM_MS=Math.round(_ms);(window.__CPM_SIM_LOG=window.__CPM_SIM_LOG||[]).push(Math.round(_ms));if(window.__CPM_SIM_LOG.length>40)window.__CPM_SIM_LOG.shift();}catch(_e){}}
-  }catch(_eSM){}}
+  }catch(_eSM){if(typeof _TOK1520!=='undefined'&&_eSM===_TOK1520)throw _eSM;/* [giro 1520] la cattura della Simula a pezzi esce di qui */}}
   const _m=hG-aG;
   const _baseRat=_m>0?(6.2+Math.min(_m*0.25,0.8)):(_m===0?5.8:(5.5-Math.min(-_m*0.18,0.5)));
   const _ovrMod=_m>0?clamp(((playerOvr||65)-65)/200,-0.1,0.3):clamp(((playerOvr||65)-65)/260,-0.08,0.22);/* [7.261.0 collaudo PO «non essere severo con le simulazioni»] la qualità contava SOLO nelle vittorie: un fuoriclasse che pareggia prendeva 5.8 tondo come una riserva. Ora pesa (meno) anche su pari e sconfitta — bounded ±0.22, e resta NEGATIVA per chi è sotto la media: il voto non è un regalo, è il riconoscimento del livello */
