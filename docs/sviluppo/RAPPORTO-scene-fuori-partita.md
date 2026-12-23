@@ -278,3 +278,8 @@ neanche prima (con la posa di prima e `__CPM_NO_G1049` C = 0): lo dico.
 - Correzione: in cima il punto e' `VERSA1500`=0,40 (6 cm piu' verso il festeggiato). Distanza dalla testa del portatore 0,127 m (eroe) e 0,119 m (compagno); l'acqua cade piu' vicina al festeggiato di prima (foto). Scartata una prima prova con spostamento di lato in cima: l'acqua cadeva accanto al festeggiato.
 - Controlli: gavettone-895 terzo braccio `rosso1500` (VISO rosso col vecchio punto), verdi gavettone-887 e gavettone-930 (il suo braccio rosso arma anche `__CPM_NO_G1500`).
 - Foto 412 px: giri/scene-fuori-partita/gavettone895-prima-dopo-412.jpg.
+
+## festa-1185 (solo il controllo)
+- Il gioco va bene: la festa aggiunge le stesse cose di prima (3 chiamate, 0,01 Mpx).
+- Il rosso veniva dal confronto fra due pagine: le mappe testa+capelli dei corpi finiscono a 512 o a 1024 secondo l'ordine in cui arrivano la riduzione a 1024 (giro 1035) e la tinta della pelle, da 6,7 a 9,9 Mpx in tutto anche nello stesso braccio; e il primo braccio pagava il carico del banco (8,3 contro 11,7 fotogrammi/s con un altro guardiano accanto).
+- Ora C conta le trame senza le mappe testa+capelli (stampate a parte) e i bracci girano verde-rosso-rosso-verde, con la pagina migliore per i fotogrammi. Soglie invariate. Verde con un altro guardiano accanto (11,7 contro 12,3; 4,66 contro 4,65 Mpx).
