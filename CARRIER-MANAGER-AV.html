@@ -59350,9 +59350,14 @@ let _UNO240=null;
    shader della testa tinge solo dove la maschera vale 1.
    Finche' non e' pronta la maschera e' tutta bianca (= comportamento del giro 225). */
 const _MASC240={u:{value:null},stato:0,cap:null};
+/* [giro 1551 · PO-1778] i due ritratti da cui nasce la maschera dei capelli (PNG 2048x2048) si decodificano fuori dal filo principale: file → Blob →
+   createImageBitmap, come la Home dal giro 1330 (stesso file dell'<img> gia' scaricato, di solito il webp). Prima il disegno dall'<img> li decodificava sul filo, dentro getImageData (misurato: 290-412 ms per
+   ritratto, due in fila nello stesso compito delle Formazioni a CPU x4, e il tocco su «Ingresso in campo» aspettava). Maschera identica (impronta dei
+   pixel uguale nei due bracci). Se fetch o la decodifica falliscono, si torna all'<img>. Rosso __CPM_NO_G1551: <img> come prima. */
+function _g1551(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1551);}catch(_e){return true;}}
 function _maschera240(){try{const T=THREE;if(!_MASC240.u.value){const t=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1,T.RGBAFormat);t.needsUpdate=true;_MASC240.u.value=t;}
   if(_MASC240.stato||typeof document==='undefined')return _MASC240.u;_MASC240.stato=1;
-  const fai=(a,b)=>{try{const N=256,mk=im=>{const c=document.createElement('canvas');c.width=N;c.height=N;const g=c.getContext('2d');g.drawImage(im,0,0,N,N);return g.getImageData(0,0,N,N).data;};
+  const fai=(a,b)=>{try{const N=256,mk=im=>{const c=document.createElement('canvas');c.width=N;c.height=N;const _bm=typeof ImageBitmap!=='undefined'&&im instanceof ImageBitmap,g=c.getContext('2d',_bm?{willReadFrequently:true}:undefined);if(_bm)g.imageSmoothingQuality='medium';/* [giro 1551] dal ritratto decodificato a parte: tela «da leggere» (niente attesa della scheda grafica in getImageData, misurato su Chrome 161) e riduzione 'medium', che rende la stessa maschera dell'<img> su Chrome 158 (0 byte diversi su 262.144) */g.drawImage(im,0,0,N,N);return g.getImageData(0,0,N,N).data;};
       const A=mk(a),B=mk(b),cv=document.createElement('canvas');cv.width=N;cv.height=N;const g=cv.getContext('2d'),O=g.createImageData(N,N);let cap=0;
       /* SOLO LA CALOTTA. Le texture differiscono anche in macchie piccole sul viso (sopracciglia, contorno degli occhi, narici, barba): lasciarle fuori dalla tinta
          faceva chiazze chiare sulle carnagioni scure e, in partita, occhi e narici neri (misurato sui primi piani). Resta «capelli» solo cio' che sta in una zona
@@ -59364,7 +59369,8 @@ function _maschera240(){try{const T=THREE;if(!_MASC240.u.value){const t=new T.Da
       for(let i=0,j=0;i<A.length;i+=4,j++){const v=(D[j]&&Zd[j]>0)?0:255;if(!v)cap++;O.data[i]=O.data[i+1]=O.data[i+2]=v;O.data[i+3]=255;}
       g.putImageData(O,0,0);const t=new T.CanvasTexture(cv);t.flipY=false;t.needsUpdate=true;_MASC240.u.value=t;_MASC240.cap=+(cap/(N*N)).toFixed(4);_MASC240.stato=2;}catch(_e){_MASC240.stato=3;}};
   const P=(typeof window!=='undefined'&&window.__CPM_TESTE237)||{},carica=v=>new Promise(res=>{const p=P[v];if(p&&p.complete&&p.naturalWidth>0)return res(p);const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='./assets/hair-colors/source-textures/HEAD_hair_'+v+'.png';});
-  Promise.all([carica('black'),carica('blond')]).then(([a,b])=>{if(a&&b)fai(a,b);else _MASC240.stato=3;});
+  const _bm1551=v=>{try{if(_g1551()&&typeof createImageBitmap==='function'&&typeof fetch==='function'){const p=P[v];const u=(p&&(p.currentSrc||p.src))||('./assets/hair-colors/source-textures/HEAD_hair_'+v+'.png');return fetch(u,{cache:'force-cache'}).then(r=>r.ok?r.blob():Promise.reject(0)).then(b=>createImageBitmap(b)).catch(()=>carica(v));}}catch(_e){}return carica(v);};
+  Promise.all([_bm1551('black'),_bm1551('blond')]).then(([a,b])=>{if(a&&b)fai(a,b);else _MASC240.stato=3;});
   return _MASC240.u;}catch(_e){return _MASC240.u;}}
 /* [giro 276 · riparazione di memoria-275, rosso window.__CPM_NO_G276] LA MASCHERA DEL VISO TRATTENEVA LA PARTITA SMONTATA. Dal giro 240 la
    maschera e' una texture di MODULO (una per pagina) passata allo shader della testa come uniform: il renderer della partita la carica e
