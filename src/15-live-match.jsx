@@ -2629,6 +2629,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
        basta — e il motore del possesso non puo' scegliere un ricevente «da regista» o «da ala».
        Il ruolo nasce dallo SLOT di formazione (la disposizione qui sopra e' gia' per reparti):
        0/10 GK · 1-4/11-14 DF · 5-7/15-17 MF · 8-9/18-20 AT. E' l'anagrafe del Match Engine. */
+    _mp.forEach(e=>{e.kx=e.x;e.ky=e.y;});/* [giro 1284 PO-1511] il posto del calcio d'inizio resta scritto (kx/ky viaggiano con `{...pl,x,y}`): una scena forzata sceglie il ricevente da li', vedi src/12 */
     _mp.forEach((e,i)=>{const _k=(i===0||i===10)?"GK":((i>=1&&i<=4)||(i>=11&&i<=14))?"DF":((i>=5&&i<=7)||(i>=15&&i<=17))?"MF":"AT";e.rl=_k;});
     if(!_leg112)_mp.forEach((e,i)=>{e.rl=i<10?repartoSlot112(modCasa112Ref.current,i):repartoSlot112(modOsp112Ref.current,i-10);});/* [giro 112b] il reparto segue il modulo */
     return _mp;
@@ -4029,6 +4030,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       _hlActionFiredRef.current=false; setOutcome(null); setChosenAct(null); pendingChainSitRef.current=null; pendingActionRef.current=null; _rvwChainArmRef.current=false;/* [7.227.0 #44] una nuova forzatura disinnesca la continuazione-catena della scena precedente */
       setSituations(SITUATIONS.slice());// [5.90.0] le CHAIN (assist-chance/dribbling) splice-ano l'array tra un force e l'altro → gli indici slittavano e la timeline confrontava sit diverse: riparti sempre dalla base statica // reset (consenti nuova risoluzione, niente azione "pending" residua che si auto-risolverebbe entrando in hl_choose)
       setHlIdx(gi); const _sp224=ppos||getStartPos(sit)||{x:58,y:50}; setPPos(_sp224);stagedRef45.current=true;// 5.43.1: ppos opzionale (Situation Test Mode → avanza l'eroe per rivelare le azioni rew=goal filtrate da px<55). Gate usa 2 arg → retro-compatibile.
+      _stagedSpotRef.f1284=gi+(_forceSeqRef.current||0)*10000;/* [giro 1284] la chiave della scena aperta DA QUESTA forzatura: le scene naturali che seguono non sono forzate */
       stageSitPositions(sit,_sp224);/* [7.224.0] il wizard/gate entra a hl_choose saltando hl_intro: senza questa chiamata la scena forzata NON aveva regia posizionale (attori della scena a 30-43u dall'eroe) */
       /* [giro 305 — corpi-073 braccio 284f instabile (seme 29, codice 001 in 16/16 campioni di un'apertura). Rosso __CPM_NO_G305]
          MISURATO (24 aperture sull'unione, registro __CPM_SNAP42): la forzatura chiama la messa in scena QUI, quindi il timbro di staging
@@ -5325,6 +5327,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
                if(_c1.length<300)_c1.push({d:+Math.hypot(sp.x-_pv.x,sp.y-_pv.y).toFixed(1),in:_in?1:0,ch:_isChain?1:0});}catch(_e){}} }
       setPPos(sp);stagedRef45.current=true;
       stageSitPositions(situations[hlIdx],sp);/* [7.224.0] estratto in helper — lo chiama anche __CPM_FORCE_SIT */
+      _stagedSpotRef.k1283=hlIdx+(_forceSeqRef.current||0)*10000;/* [giro 1283] lo staging di QUESTA scena e' pronto: il renderer aspetta questo timbro prima dello scatto del pallone */
     }
     // Coro folla all'ingresso del momento clou
     if(phase==="hl_intro"){

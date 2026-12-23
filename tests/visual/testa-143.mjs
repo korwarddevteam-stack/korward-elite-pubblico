@@ -15,7 +15,7 @@ import { execFileSync } from 'node:child_process'; import path from 'node:path';
 const DIR = path.dirname(fileURLToPath(import.meta.url)); const CASI = '126:1:success,64:0:success,126:0:success';
 const gira = (extra, casi = CASI) => execFileSync(process.execPath, [path.join(DIR, 'sonda-testa-126.mjs')], { env: { ...process.env, CPM_CASI: casi, CPM_EXTRA: extra, CPM_SERIE: '', CPM_WS: '', CPM_BU: '' }, encoding: 'utf8', maxBuffer: 1 << 26 })
   .split('\n').filter(l => l.startsWith('{')).map(l => JSON.parse(l));
-const V = gira(''), R = gira('__CPM_NO_TESTA43'), RB = gira('__CPM_NO_TESTA43B', '126:1:success');/* [giro 50] i due rossi separati: con lo scarico la costruzione si allunga e il colpo di testa non parte nella finestra */
+const V = gira(''), R = gira('__CPM_NO_TESTA43,__CPM_NO_G1282'),/* [giro 1282] sul #64 col pallone gia' sull'eroe la costruzione non si gioca piu': il rosso A la riaccende per vedere lo scarico */ RB = gira('__CPM_NO_TESTA43B', '126:1:success');/* [giro 50] i due rossi separati: con lo scarico la costruzione si allunga e il colpo di testa non parte nella finestra */
 for (const [n, A] of [['verde', V], ['rosso A', R], ['rosso B', RB]]) for (const r of A) console.log(n + ' ' + JSON.stringify({ caso: r.caso, scarico: r.scarico, postarchi: r.postarchi, ultimo: r.ultimo, arretraFila: r.arretraFila, bersaglio: r.hdr && r.hdr.tx }));
 const rec = (A) => A.find(r => r.caso === '126:1:success'), g = [];
 if (V.length !== 3 || R.length !== 3 || RB.length !== 1) g.push('scene non giocate: verde ' + V.length + ', rosso A ' + R.length + ' su 3, rosso B ' + RB.length + ' su 1');
