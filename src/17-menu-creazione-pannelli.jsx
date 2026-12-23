@@ -1222,6 +1222,7 @@ const _no1351=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1351;
    (misurato: tre stagioni svincolato a 0 presenze, 2 campionati e 2 coppe in bacheca) e l'albo segnava quel titolo come suo.
    svincAnno1353 = la stagione s ha gare registrate e sono TUTTE da svincolato. Rosso: window.__CPM_NO_G1353. */
 const _no1353=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1353;
+const _no1601s=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1601;/* [giro 1601] rosso del salto da pro (src/18) */
 function svincAnno1353(p,s){if(_no1353()||!p||(p.proStatus||"u18")!=="pro")return false;const sn=s==null?(p.season||1):s;
   const m=(p.matchHistory||[]).filter(x=>x&&(x.season||1)===sn&&!x.national);return m.length>0&&m.every(x=>!!x.svincolato);}
 /* i trofei di club della stagione s tolti (restano quelli della Nazionale) */
@@ -3121,7 +3122,7 @@ function pulisciNomiReali190(pl){
     return v;};
   const out=giro(pl,0);return{p:out,n};}
 if(typeof window!=='undefined'){window.__CPM_NOMI190={pulisci:pulisciNomiReali190};}
-function migratePlayer(player){
+function migratePlayer(player){if(typeof window!=="undefined"&&window.__CPM_NO_G1516)return{player,changed:false};/* [giro 1516] rosso del guardiano salvataggi-1516: migrazione spenta */
     let changed=false;
     let newP={...player};
     // Sprint 174 (moved first): refresh U18 club data before getLeagueClubs runs
@@ -3547,7 +3548,7 @@ function migratePlayer(player){
       const _cmv41=calcMarketValue(newP);
       if((newP.value||0)<_cmv41*0.5){
         const _nv41=Math.round(_cmv41*0.8*100)/100;
-        const _nvS41=_nv41>=1?(Math.round(_nv41*10)/10)+"M":Math.round(_nv41*1000)+"k";
+        const _nvS41=_nv41>=1?virgola1559(Math.round(_nv41*10)/10)+"M":Math.round(_nv41*1000)+"k";
         newP={...newP,value:_nv41,agentPlan:null,log:[`📈 Rivalutazione di mercato: il tuo cartellino ora vale €${_nvS41} — le tue stagioni e i tuoi gol pesano.`,...(newP.log||[])].slice(0,60)};
         changed=true;
       }

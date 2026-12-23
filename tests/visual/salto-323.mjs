@@ -155,7 +155,7 @@ try {
   console.log('C) tri-path');
   {
     const src = fs.readFileSync(new URL('../../CARRIER-MANAGER-AV.html', import.meta.url), 'utf8').split('\n');
-    const sig = [/^  const simulateAndAdvance=\(\)=>\{/, /^  const onMatchEnd=result=>\{/, /^  const doAdvanceWeek=\(\)=>\{/];
+    const sig = [/^  const simulateAndAdvance=\(\w*\)=>\{/, /^  const onMatchEnd=result=>\{/, /^  const doAdvanceWeek=\(\)=>\{/];
     const sib = [/^  const simulateAndAdvance=/, /^  const onMatchEnd=result=>/, /^  const doAdvanceWeek=/, /^  const doRetire=/, /^  const doStartNewSeason=/, /^  const startNationalMatch=/, /^  const handleEnd=/, /^  const startMatch=/, /^  const liveCurrentWeek=/];
     const res = sig.map(re => { const i = src.findIndex(l => re.test(l)); if (i < 0) return false; let e = src.length; for (let j = i + 1; j < src.length; j++) if (sib.some(r => r.test(src[j]))) { e = j; break; } return src.slice(i, e).join('\n').includes('applySaltoGennaio323(player)'); });
     ok(res.every(Boolean), `i tre percorsi chiamano applySaltoGennaio323 (${res.join(',')})`);

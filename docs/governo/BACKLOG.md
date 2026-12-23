@@ -24,16 +24,149 @@ Riordino del 23/12 (giro 1429, richiesta del coordinatore): le 68 righe che stav
 
 | ID | Data | Titolo | Tipo | Stato | Lotto | Release | Guardiano | Fonte/citazione |
 |---|---|---|---|---|---|---|---|---|
-| PO-1634 | 23/12 02:04 | il tiro deviato in angolo lo devia il portiere | giro 1407 | SUL RAMO claude/project-thread-gyn9z4 · non ancora su main | — | — | — | commit f2941dee |
-| PO-1645 | 23/12 02:09 | recupero delle giornate a pezzi, una partita per compito | giro 1418 | SUL RAMO claude/project-thread-7gfdz0 · non ancora su main | — | — | — | commit 738168c2 |
-| PO-1652 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | SUL RAMO claude/project-thread-grbl3n, claude/project-thread-xupdk5 · non ancora su main | — | — | — | commit b5d615f6, c395f27a |
-| PO-1653 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | SUL RAMO claude/project-thread-grbl3n, claude/project-thread-xupdk5 · non ancora su main | — | — | — | commit b5d615f6, c395f27a |
-| PO-1654 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | SUL RAMO claude/project-thread-grbl3n · non ancora su main | — | — | — | commit 25b3116a |
-| PO-1655 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | SUL RAMO claude/project-thread-grbl3n · non ancora su main | — | — | — | commit 25b3116a |
+| PO-1634 | 23/12 02:04 | il tiro deviato in angolo lo devia il portiere | giro 1407 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit f2941dee |
+| PO-1645 | 23/12 02:09 | recupero delle giornate a pezzi, una partita per compito | giro 1418 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit 738168c2 |
+| PO-1652 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit b5d615f6, c395f27a |
+| PO-1653 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit b5d615f6, c395f27a |
+| PO-1654 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit 25b3116a |
+| PO-1655 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit 25b3116a |
 
-## Idee da riprendere (30)
+## Uscite e lavori del 23/12 (treno unico, righe aggiunte il 23/12 sera)
+
+Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe aggiunte quando il giro consegna). I numeri PO sono quelli dei rapporti dove ci sono, altrimenti giro+227 (blocchi del coordinatore): 1550-1554/PO-1777-1781 (velocita', telefono lento), 1555-1559/PO-1782-1786 (testi e fatti), 1561-1569/PO-1788-1796 (parate, piazzati, esultanze), 1570-1579/PO-1797-1806 (schermate).
+
+| ID | Data | Titolo | Tipo | Stato | Lotto | Release | Guardiano | Fonte/citazione |
+|---|---|---|---|---|---|---|---|---|
+| PO-1512 | 23/12 | giro 1285: stacco sull'area dei compagni negli highlights | giro (treno 23/12) | FATTO — su main con la 7.999.645 (23/12) | — | — | — | RAPPORTO-giro1285.md |
+| PO-1513 | 23/12 | giro 1286: pressing alto negli highlights | giro (treno 23/12) | FATTO — su main con la 7.999.645 (23/12) | — | — | — | RAPPORTO-giro1286.md |
+| PO-1683 | 23/12 | giro 1456: aiuto sui piazzati | giro (treno 23/12) | FATTO — su main con la 7.999.645 (23/12) | — | — | — | RAPPORTO-giro1456.md |
+| PO-1694 | 23/12 | giro 1467: avvio a pezzi (1/3) | giro (treno 23/12) | FATTO — su main con la 7.999.645 (23/12) | — | — | — | RAPPORTO-giro1467.md |
+| PO-1695 | 23/12 | giro 1468: avvio a pezzi (2/3) | giro (treno 23/12) | FATTO — su main con la 7.999.645 (23/12) | — | — | — | RAPPORTO-giro1468.md |
+| PO-1696 | 23/12 | giro 1469: avvio a pezzi (3/3) | giro (treno 23/12) | FATTO — su main con la 7.999.645 (23/12) | — | — | — | RAPPORTO-giro1469.md |
+| PO-1731 | 23/12 | giro 1489: salvezza-394 riparato | giro (treno 23/12) | FATTO — su main con la 7.999.645 (23/12) | — | — | — | RAPPORTO-giro1489.md |
+| PO-1732 | 23/12 | giro 1510: record di gol col club | giro (treno 23/12) | FATTO — su main con la 7.999.645 (23/12) | — | — | — | RAPPORTO-giro1510.md |
+| PO-1733 | 23/12 | giro 1511: popolarita' piu' lenta in alto (scelta di Antonio 23/12) | giro (treno 23/12) | FATTO — su main con la 7.999.645 (23/12) | — | — | — | RAPPORTO-giro1511.md |
+| PO-1514 | 23/12 | giro 1287: cross respinto si ferma sul difensore | giro (treno 23/12) | FATTO — su main con la 7.999.646 (23/12) | — | — | — | RAPPORTO-giro1287.md |
+| PO-1670 | 23/12 | giro 1443: avvio a pezzi: simula | giro (treno 23/12) | FATTO — su main con la 7.999.646 (23/12) | — | — | — | RAPPORTO-giro1443.md |
+| PO-1671 | 23/12 | giro 1444: avvio a pezzi: autografi | giro (treno 23/12) | FATTO — su main con la 7.999.646 (23/12) | — | — | — | RAPPORTO-giro1444.md |
+| PO-1672 | 23/12 | giro 1445: avvio a pezzi: parata | giro (treno 23/12) | FATTO — su main con la 7.999.646 (23/12) | — | — | — | RAPPORTO-giro1445.md |
+| PO-1734 | 23/12 | giro 1512: testi di carriera (1/2) | giro (treno 23/12) | FATTO — su main con la 7.999.646 (23/12) | — | — | — | RAPPORTO-giro1512.md |
+| PO-1735 | 23/12 | giro 1513: testi di carriera (2/2) | giro (treno 23/12) | FATTO — su main con la 7.999.646 (23/12) | — | — | — | RAPPORTO-giro1513.md |
+| PO-1747 | 23/12 | giro 1520: avvio a pezzi (1/2) | giro (treno 23/12) | FATTO — su main con la 7.999.646 (23/12) | — | — | — | RAPPORTO-giro1520.md |
+| PO-1748 | 23/12 | giro 1521: avvio a pezzi (2/2) | giro (treno 23/12) | FATTO — su main con la 7.999.646 (23/12) | — | — | — | RAPPORTO-giro1521.md |
+| PO-1673 | 23/12 | giro 1446: corner e punizione: nessuno incollato all'eroe | giro (treno 23/12) | FATTO — su main con la 7.999.647 (23/12) | — | — | — | RAPPORTO-giro1446.md |
+| PO-1684 | 23/12 | giro 1457: partita chiave: tasto Simula spento, «Vai alla partita» | giro (treno 23/12) | FATTO — su main con la 7.999.647 (23/12) | — | — | — | RAPPORTO-giro1457.md |
+| PO-1685 | 23/12 | giro 1458: convocazione: tasto Simula spento | giro (treno 23/12) | FATTO — su main con la 7.999.647 (23/12) | — | — | — | RAPPORTO-giro1458.md |
+| PO-1757 | 23/12 | giro 1530: convocazione e partita chiave col testo grande | giro (treno 23/12) | FATTO — su main con la 7.999.647 (23/12) | — | — | — | RAPPORTO-giro1530.md |
+| PO-1741 | 23/12 | giro 1514: testi d'addio: Fedelissimo, ritiro scorrevole al 200%, niente mercato | giro (treno 23/12) | FATTO — su main con la 7.999.648 (23/12) | — | — | — | RAPPORTO-giro1514.md |
+| PO-1749 | 23/12 | giro 1522: ritiro e firma a pezzi | giro (treno 23/12) | FATTO — su main con la 7.999.647 (23/12) | — | — | — | RAPPORTO-giro1522.md |
+| PO-1758 | 23/12 | giro 1531: motivo «avvia la stagione» cliccabile | giro (treno 23/12) | FATTO — su main con la 7.999.648 (23/12) | — | — | — | RAPPORTO-giro1531.md |
+| PO-1750 | 23/12 | giro 1523: controlli riparati (1/2) | giro (treno 23/12) | FATTO — su main con la 7.999.648 (23/12) | — | — | — | RAPPORTO-giro1523.md |
+| PO-1751 | 23/12 | giro 1524: controlli riparati (2/2) | giro (treno 23/12) | FATTO — su main con la 7.999.648 (23/12) | — | — | — | RAPPORTO-giro1524.md |
+| PO-1515 | 23/12 | giro 1288: il difensore saltato nel dribbling rincorre l'eroe | giro (treno 23/12) | FATTO — su main con la 7.999.649 (23/12) | — | — | — | RAPPORTO-giro1288.md |
+| PO-1752 | 23/12 | giro 1525: highlights: corpi fuori quadro non disegnati, -11% chiamate | giro (treno 23/12) | FATTO — su main con la 7.999.649 (23/12) | — | — | — | RAPPORTO-giro1525.md |
+| PO-1759 | 23/12 | giro 1532: avviso contratto dopo il prestito | giro (treno 23/12) | FATTO — su main con la 7.999.649 (23/12) | — | — | — | RAPPORTO-giro1532.md |
+| PO-1760 | 23/12 | giro 1533: Premi con tasto in vista | giro (treno 23/12) | FATTO — su main con la 7.999.649 (23/12) | — | — | — | RAPPORTO-giro1533.md |
+| PO-1761 | 23/12 | giro 1534: Avvia stagione non coperto | giro (treno 23/12) | FATTO — su main con la 7.999.649 (23/12) | — | — | — | RAPPORTO-giro1534.md |
+| PO-1516 | 23/12 | giro 1289: scatto di scena sul nero anche su telefoni lenti | giro (treno 23/12) | FATTO — su main con la 7.999.650 (23/12) | — | — | — | RAPPORTO-giro1289.md |
+| PO-1717 | 23/12 | giro 1490: «Colpo di testa sul secondo palo» | giro (treno 23/12) | FATTO — su main con la 7.999.650 (23/12) | — | — | — | RAPPORTO-giro1490.md |
+| PO-1762 | 23/12 | giro 1535: titolo col testo al 200% | giro (treno 23/12) | FATTO — su main con la 7.999.650 (23/12) | — | — | — | RAPPORTO-giro1535.md |
+| PO-1763 | 23/12 | giro 1536: apertura col testo al 200% | giro (treno 23/12) | FATTO — su main con la 7.999.650 (23/12) | — | — | — | RAPPORTO-giro1536.md |
+| PO-1764 | 23/12 | giro 1537: «Inizia la tua storia» col testo al 200% | giro (treno 23/12) | FATTO — su main con la 7.999.650 (23/12) | — | — | — | RAPPORTO-giro1537.md |
+| PO-1674 | 23/12 | giro 1447: gol del compagno col portiere vicino al palo: il pallone passa dall'altra parte | giro (treno 23/12) | FATTO — su main con la 7.999.651 (23/12) | — | — | — | RAPPORTO-giro1447.md |
+| PO-1718 | 23/12 | giro 1491: difensore del duello al suo posto sui telefoni lenti | giro (treno 23/12) | FATTO — su main con la 7.999.651 (23/12) | — | — | — | RAPPORTO-giro1491.md |
+| PO-1765 | 23/12 | giro 1538: barra delle schede a vista col testo al 200% | giro (treno 23/12) | FATTO — su main con la 7.999.651 (23/12) | — | — | — | RAPPORTO-giro1538.md |
+| PO-1767 | 23/12 | giro 1540: card «Prossima» col testo grande | giro (treno 23/12) | FATTO — su main con la 7.999.652 (23/12) | — | — | — | RAPPORTO-giro1540.md |
+| PO-1754 | 23/12 | giro 1527: candidato alla produzione sul percorso vero | giro (treno 23/12) | FATTO — su main con la 7.999.652 (23/12) | — | — | — | RAPPORTO-giro1527.md |
+| PO-1719 | 23/12 | giro 1492: la pressione negli highlights e' un pressing, non una scivolata | giro (treno 23/12) | FATTO — su main con la 7.999.653 (23/12) | — | — | — | RAPPORTO-giro1492.md |
+| PO-1768 | 23/12 | giro 1541: la conferma di «Vai al prossimo momento» non resta a schermo | giro (treno 23/12) | FATTO — su main con la 7.999.653 (23/12) | — | — | — | RAPPORTO-giro1541.md |
+| PO-1769 | 23/12 | giro 1542: schermate col testo grande (controlli) | giro (treno 23/12) | FATTO — su main con la 7.999.653 (23/12) | — | — | — | RAPPORTO-giro1542.md |
+| PO-1720 | 23/12 | giro 1493: «Scarico a X libero» va al compagno nominato | giro (treno 23/12) | FATTO — su main con la 7.999.654 (23/12) | — | — | — | RAPPORTO-giro1493.md |
+| PO-1675 | 23/12 | giro 1448: tiro del compagno parato da vicino: il portiere para con il corpo | giro (treno 23/12) | FATTO — su main con la 7.999.654 (23/12) | — | — | — | RAPPORTO-giro1448.md |
+| PO-1770 | 23/12 | giro 1543: conferma col testo al 200% | giro (treno 23/12) | FATTO — su main con la 7.999.654 (23/12) | — | — | — | RAPPORTO-giro1543.md |
+| PO-1771 | 23/12 | giro 1544: da infortunato la partita chiave non ferma il salto | giro (treno 23/12) | FATTO — su main con la 7.999.654 (23/12) | — | — | — | RAPPORTO-giro1544.md |
+| PO-1772 | 23/12 | giro 1545: telecronaca sotto il campo col testo grande | giro (treno 23/12) | FATTO — su main con la 7.999.655 (23/12) | — | — | — | RAPPORTO-giro1545.md |
+| PO-1773 | 23/12 | giro 1546: Formazioni: tasti d'ingresso in vista | giro (treno 23/12) | FATTO — su main con la 7.999.655 (23/12) | — | — | — | RAPPORTO-giro1546.md |
+| PO-1721 | 23/12 | giro 1494: chi recupera al limite dell'area non resta incollato | giro (treno 23/12) | FATTO — su main con la 7.999.655 (23/12) | — | — | — | RAPPORTO-giro1494.md |
+| PO-1755 | 23/12 | giro 1528: rapporto di misura | giro (treno 23/12) | FATTO — su main con la 7.999.655 (23/12) | — | — | — | RAPPORTO-giro1528.md |
+| PO-1722 | 23/12 | giro 1495: dopo un contrasto perso l'eroe rincorre il portatore | giro (treno 23/12) | FATTO — su main con la 7.999.656 (23/12) | — | — | — | RAPPORTO-giro1495.md |
+| PO-1774 | 23/12 | giro 1547: barra delle schede a 360 px | giro (treno 23/12) | FATTO — su main con la 7.999.656 (23/12) | — | — | — | RAPPORTO-giro1547.md |
+| PO-1756 | 23/12 | giro 1529: rapporto di misura | giro (treno 23/12) | FATTO — su main con la 7.999.656 (23/12) | — | — | — | RAPPORTO-giro1529.md |
+| PO-1676 | 23/12 | giro 1449: targhetta col nome sopra la testa dell'eroe | giro (treno 23/12) | FATTO — su main con la 7.999.657 (23/12) | — | — | — | RAPPORTO-giro1449.md |
+| PO-1744 | 23/12 | giro 1504: morale: recupero solo fino a 55; titolo «Stagione da promessa» col solo Giovane dell'Anno (scelte di Antonio 23/12) | giro (treno 23/12) | FATTO — su main con la 7.999.655 (23/12) | — | — | — | RAPPORTO-giro1504.md |
+| PO-1743 | 23/12 | giro 1503: camera sull'esultanza corale: ritirata e ripresentata come 1506 | giro (treno 23/12) | FATTO — su main con la 7.999.648, ritirata nella 649; torna col giro 1506 | — | — | — | RAPPORTO-giro1503.md |
+| PO-1723 | 23/12 | giro 1496: chi raccoglie il pallone vagante dopo un tiro murato ci va di corsa (0,44 s invece di 2,04 s senza arrivare) | giro (treno 23/12) | FATTO — su main con la 7.999.658 (23/12) | — | — | — | RAPPORTO-giro1496.md |
+| PO-1775 | 23/12 | giro 1548: avvisi di fine stagione in un riquadro solo, «Inizia Stagione» attivo dopo 4 s (scelta di Antonio) | giro (treno 23/12) | FATTO — su main con la 7.999.658 (23/12) | — | — | — | RAPPORTO-giro1548.md |
+| PO-1777 | 23/12 | giro 1550: «Ingresso in campo» senza attese sul telefono lento (pezzo piu' lungo 2,0-2,6 s -> 0,4-0,5 s) | giro (treno 23/12) | FATTO — su main con la 7.999.658 (23/12) | — | — | — | RAPPORTO-giro1550.md |
+| PO-1782 | 23/12 | giro 1555: testi di fine partita: «Migliore in campo» dalle pagelle del motore; «serata» solo dalle 18 | giro (treno 23/12) | FATTO — su main con la 7.999.658 (23/12) | — | — | — | RAPPORTO-giro1555.md |
+| PO-1783 | 23/12 | giro 1556: conferenza stampa: il rilancio dell'intervista della settimana non parla piu' della partita di oggi | giro (treno 23/12) | FATTO — su main con la 7.999.658 (23/12) | — | — | — | RAPPORTO-giro1556.md |
+| PO-1787 | 23/12 | giro 1560: l'esultanza non viene piu' tagliata a meta' sul telefono lento (tetto 14 s) | giro (treno 23/12) | FATTO — su main con la 7.999.659 (23/12) | — | — | — | RAPPORTO-giro1560.md |
+| PO-1745 | 23/12 | giro 1505: teste della presentazione: rotazioni normalizzate, la testa non e' piu' scalata 0,92-1,14 | giro (treno 23/12) | FATTO — su main con la 7.999.659 (23/12) | — | — | — | RAPPORTO-giro1505.md |
+| PO-1746 | 23/12 | giro 1506: coro dell'abbraccio: il compagno che arriva dalla camera non copre l'eroe (in attesa della terza corsa) | giro (treno 23/12) | IN CORSO — giro 1506 sul ramo eexqna (23/12) | — | — | — | RAPPORTO-giro1506.md |
+| PO-1740 | 23/12 | giro 1518: cinque scelte di Antonio (forma «Come le partite giocate», preparatore «Torna piano verso 60», vice-mister «I tuoi voti recenti», rinnovi «Almeno il 60% della stima», sponsor «Anche dal prestigio del club») | giro (treno 23/12) | FATTO — su main con la 7.999.658 (23/12) | — | — | — | RAPPORTO-giro1518.md |
+| PO-1738 | 23/12 | giro 1516: le carriere concluse prima della 478 entrano in «Le tue leggende» (23 salvataggi vecchi riaperti) | giro (treno 23/12) | FATTO — su main con la 7.999.656 (23/12) | — | — | — | RAPPORTO-giro1516.md |
+| PO-1739 | 23/12 | giro 1517: sola misura dell'economia (grbl3n) | giro (treno 23/12) | IN CORSO — giro 1517 (23/12) | — | — | — | RAPPORTO-giro1517.md |
+| PO-1724 | 23/12 | giro 1497: chi si oppone al tiro scivola verso il tiro, non con le spalle al pallone | giro (treno 23/12) | FATTO — su main con la 7.999.660 (23/12) | — | — | — | RAPPORTO-giro1497.md |
+| PO-1736 | 23/12 | giro 1519: la forma torna piano verso 70 dopo ogni gara, giocata o simulata (scelta di Antonio 23/12 18:53) | giro (treno 23/12) | FATTO — su main con la 7.999.660 (23/12) | — | — | — | RAPPORTO-giro1519.md |
+| PO-1778 | 23/12 | giro 1551: «Ingresso in campo» senza la pausa da 1,5 s (maschera dei capelli a passi) | giro (treno 23/12) | FATTO — su main con la 7.999.660 (23/12) | — | — | — | RAPPORTO-giro1551.md |
+| PO-1784 | 23/12 | giro 1557: misura: le pagelle seguono il risultato (68 partite dal vivo, 240 simulate) | giro (treno 23/12) | FATTO — su main con la 7.999.660 (23/12) | — | — | — | RAPPORTO-giro1557.md |
+| PO-1725 | 23/12 | giro 1498: chi ruba palla in area non la porta sul portiere, la riporta indietro | giro (treno 23/12) | FATTO — su main con la 7.999.661 (23/12) | — | — | — | RAPPORTO-giro1498.md |
+| PO-1797 | 23/12 | giro 1570: tasto Indietro di Android: chiude le finestre, mette in pausa, poi esce (scelta del coordinatore 23/12) | giro (treno 23/12) | FATTO — su main con la 7.999.661 (23/12) | — | — | — | RAPPORTO-giro1570.md |
+| PO-1798 | 23/12 | giro 1571: sfondo-ritorno riparato (era cieco per i tempi) | giro (treno 23/12) | FATTO — su main con la 7.999.661 (23/12) | — | — | — | RAPPORTO-giro1571.md |
+| PO-1785 | 23/12 | giro 1558: misura: pareggi dal vivo 14% contro 24-26% simulate; Antonio: «Lasciare com'è» | giro (treno 23/12) | FATTO — su main con la 7.999.661 (23/12) | — | — | — | RAPPORTO-giro1558.md |
+| PO-1788 | 23/12 | giro 1561: la premiazione non inquadra mai il retro del fondale del palco | giro (treno 23/12) | FATTO — su main con la 7.999.662 (23/12) | — | — | — | RAPPORTO-giro1561.md |
+| PO-1786 | 23/12 | giro 1559: prestito: la controproposta non promette la seconda stagione; milioni con la virgola | giro (treno 23/12) | FATTO — su main con la 7.999.662 (23/12) | — | — | — | RAPPORTO-giro1559.md |
+| PO-1827 | 23/12 | giro 1600: offerta di prestito racconta minuti ed esperienza, non «hai superato il livello» | giro (treno 23/12) | FATTO — su main con la 7.999.662 (23/12) | — | — | — | RAPPORTO-giro1600.md |
+| PO-1799 | 23/12 | giro 1572: primo avvio su rete lenta: splash con «Rete lenta», niente pagina bianca di 15 s | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1572.md |
+| PO-1800 | 23/12 | giro 1573: «Segnala un problema» e «Problemi e idee», testo visibile prima di mandarlo; privacy e scheda Play su korward-elite.pages.dev (scelta del coordinatore) | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1573.md |
+| PO-1779 | 23/12 | giro 1552: modelli 3D dalla copia gzip: primo avvio su rete lenta da 45 a 25 s (Cloudflare deve portare i .glb.gz) | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1552.md |
+| PO-1807 | 23/12 | giro 1580: braccia dell'abbraccio nello scambio di maglia come cerniere umane (richiesta di Antonio 23/12 18:57) | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1580.md |
+| PO-1817 | 23/12 | giro 1590: il disappunto dell'eroe senza la mazza da golf (mani alla testa 0,6 s) | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1590.md |
+| PO-1789 | 23/12 | giro 1562: lotteria dei rigori a oltranza coi nomi veri, calcia chi e' andato meno | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1562.md |
+| PO-1801 | 23/12 | giro 1574: i suggerimenti del primo giorno si chiudono col tasto Indietro | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1574.md |
+| PO-1828 | 23/12 | giro 1601: Primavera e primo anno da pro raccontati coi fatti veri | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1601.md |
+| PO-1818 | 23/12 | giro 1591: braccia, il cambio di gesto dell'eroe e' una dissolvenza di 0,28 s | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-giro1591.md |
+| PO-1808 | 23/12 | giro 1581: i bambini in ospedale e a scuola applaudono senza incrociare i polsi | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1809 | 23/12 | giro 1582: nella premiazione chi applaude batte le mani davanti al petto | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1810 | 23/12 | giro 1583: braccia al cielo in premiazione, ognuno con la sua posa | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1837 | 23/12 | giro 1610: nel ritiro il braccio destro non trema piu' | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1838 | 23/12 | giro 1611: chi corre non si ferma un fotogramma a ogni falcata | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1839 | 23/12 | giro 1612: il volto non appare a mosaico prima della testa | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1790 | 23/12 | giro 1563: finale persa ai rigori raccontata come finale | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-giro1563.md |
+| PO-1829 | 23/12 | giro 1602: primo anno da pro: firma, armadietto, prima busta e battesimo raccontati all'arrivo | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-giro1602.md |
+| PO-1857 | 23/12 | giro 1630: in partita al telefono 15,2 MiB di modelli (peso-403) | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-peso-403.md |
+| PO-1811 | 23/12 | giro 1584: la coppa si alza tenendola per la base, gomiti piegati | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1840 | 23/12 | giro 1613: autografi, sciarpe sul petto e applauso davanti al petto | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1841 | 23/12 | giro 1614: parata sul pullman scoperto, il braccio non scatta per un fotogramma | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1842 | 23/12 | giro 1615: maglie del colore del club anche quando e' scuro | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1830 | 23/12 | giro 1603: carriere intere, cena col procuratore una volta sola e fisioterapista dopo i 32 | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1603.md |
+| PO-1831 | 23/12 | giro 1604: post sui social dopo la partita coerente con il risultato | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1604.md |
+| PO-1847 | 23/12 | giro 1620: calcio d'inizio dopo il rigore di un compagno solo con tutti nella propria meta' | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1620.md |
+| PO-1848 | 23/12 | giro 1621: il tiro fuori col portiere vicino esce a meno di 2 m dal palo | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1621.md |
+| PO-1849 | 23/12 | giro 1622: controlli rimessi in pari col gioco | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1622.md |
+| PO-1819 | 23/12 | giro 1592: il gomito dei gesti in partita resta una cerniera | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1812 | 23/12 | giro 1585: sponsor di maglia sul davanti vero, non sulla fodera | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1843 | 23/12 | giro 1616: festa nello spogliatoio, applausi davanti al petto e secchio fuori dalla pancia | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1802 | 23/12 | giro 1575: col testo grande la testata e la striscia bassa stanno su una riga | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1575.md |
+| PO-1803 | 23/12 | giro 1576: l'avviso «scrivi un post» esce solo se il post c'e' | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1576.md |
+| PO-1791 | 23/12 | giro 1564: l'ingresso dalla panchina non occupa l'highlight | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1564.md |
+| PO-1850 | 23/12 | giro 1623: il portiere si tuffa sui tiri raggiungibili anche se partono mentre torna al suo posto | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1623.md |
+| PO-1832 | 23/12 | giro 1605: rassegna stampa senza punti nelle gare a eliminazione | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1605.md |
+| PO-1833 | 23/12 | giro 1606: promessa del presidente del club lasciato decade, titolarita' non promessa al leader | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1606.md |
+| PO-1834 | 23/12 | giro 1607: premi di fine stagione coerenti (solo misura) | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1607.md |
+| PO-1835 | 23/12 | giro 1608: presidente-1008 legge l'offerta esatta | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1608.md |
+
+## Idee da riprendere (1)
 
 Decisione PO 05/12 (pulizia, domanda 1): le idee dei questionari di novembre (PO-381…447) escono dalla coda attiva e si riprendono quando il PO lo chiede.
+
+| ID | Data | Titolo | Tipo | Stato | Lotto | Release | Guardiano | Fonte/citazione |
+|---|---|---|---|---|---|---|---|---|
+| PO-429 | 14/11 11:40 | PO dal giro 189 (G189-17), questionario «194 difetti, 195 idee»: Partita su PC a tutto schermo: colonna destra con cronaca e pagelle vive, etichette in italiano | miglioramento (PC) | RIMANDATA · scelta di Antonio sulla scheda 21/12 («più avanti») | in coda | — | — | rilascio 05/12 |
+
+## Idee dei questionari già chiuse (storico, spostate il 23/12)
+
+FATTE, SCARTATE o CHIUSE da Antonio sulle schede del 15/12 e del 21/12: non sono più da riprendere.
 
 | ID | Data | Titolo | Tipo | Stato | Lotto | Release | Guardiano | Fonte/citazione |
 |---|---|---|---|---|---|---|---|---|
@@ -57,7 +190,6 @@ Decisione PO 05/12 (pulizia, domanda 1): le idee dei questionari di novembre (PO
 | PO-424 | 14/11 11:40 | PO dal giro 189 (G189-12), questionario «194 difetti, 195 idee»: Valore di mercato credibile in Primavera, con tetto per categoria ed età (tocca economia chiusa il 20/10: decisione PO di riaprirla per questo) | miglioramento (economia) | FATTA · idea approvata da Antonio sulla scheda 21/12 e uscita il 21/12 (coda idee esaurita; presenza su main controllata il 22/12 dal codice e dal log, non rigiocata una per una) | in coda | — | — | rilascio 05/12 |
 | PO-425 | 14/11 11:40 | PO dal giro 189 (G189-13), questionario «194 difetti, 195 idee»: Apertura di stagione in due velocità: dalla 2ª stagione riassunto e solo le scelte vere | miglioramento (stagione) | FATTA · idea approvata da Antonio sulla scheda 21/12 e uscita il 21/12 (coda idee esaurita; presenza su main controllata il 22/12 dal codice e dal log, non rigiocata una per una) | in coda | — | — | rilascio 05/12 |
 | PO-426 | 14/11 11:40 | PO dal giro 189 (G189-14), questionario «194 difetti, 195 idee»: Amichevole del ritiro giocabile in breve (un tempo, 3-4 azioni), facoltativa | nuova funzione (ritiro) | SCARTATA · scelta di Antonio sulla scheda 21/12 | in coda | — | — | rilascio 05/12 |
-| PO-429 | 14/11 11:40 | PO dal giro 189 (G189-17), questionario «194 difetti, 195 idee»: Partita su PC a tutto schermo: colonna destra con cronaca e pagelle vive, etichette in italiano | miglioramento (PC) | RIMANDATA · scelta di Antonio sulla scheda 21/12 («più avanti») | in coda | — | — | rilascio 05/12 |
 | PO-434 | 14/11 13:00 | PO dal giro 193 (G193-04), questionario: Capitano per merito: la fascia si vede avvicinare e si conquista | nuova funzione (carriera) | FATTA · idea approvata da Antonio sulla scheda 21/12 e uscita il 21/12 (coda idee esaurita; presenza su main controllata il 22/12 dal codice e dal log, non rigiocata una per una) | in coda | — | — | rilascio 05/12 |
 | PO-435 | 14/11 13:00 | PO dal giro 193 (G193-05), questionario: Traguardi fino a 500 gol col conto alla rovescia | nuova funzione (traguardi) | FATTA · idea approvata da Antonio sulla scheda 21/12 e uscita il 21/12 (coda idee esaurita; presenza su main controllata il 22/12 dal codice e dal log, non rigiocata una per una) | in coda | — | — | rilascio 05/12 |
 | PO-436 | 14/11 13:00 | PO dal giro 193 (G193-06), questionario: Fatti che capitano una volta e settimane da trentenne (tocca PO-154) | miglioramento (eventi) | FATTA · idea approvata da Antonio sulla scheda 21/12 e uscita il 21/12 (coda idee esaurita; presenza su main controllata il 22/12 dal codice e dal log, non rigiocata una per una) | in coda | — | — | rilascio 05/12 |
@@ -1221,7 +1353,7 @@ Numeri assegnati dal treno il 14/12 (PO-1134…PO-1166). Le voci FATTE sono già
 | PO-1172 | 09/12 | Scelte da registrare in DECISIONI.md con le parole di Antonio: 813, 837, 855, serie B (coppa), «Quasi tutto da solo» (660), giri 916/919/927, PO-841 popolarità, PO-1068 accademia, PO-835 pannello nastro; il treno vuole la frase di Antonio («registra le scelte») | processo (decisioni) | FATTO · scelte registrate in DECISIONI.md il 14/12 21:03 (solo quelle con traccia; PO-837, finestra pre-partita, mercato, PO-841, PO-1068, PO-554 senza parole di Antonio) | — | — | — | richiesta di Antonio, recupero 14/12 |
 | PO-1173 | 09/12 | Domande in sospeso da riproporre (questionario a schede): inno (host opengameart o file ogg: PO-476), controlli modelli 3D (PO-731), codice morto Sprint 26B (PO-872), frequenze saghe 'La fascia'/'Il ragazzo' (PO-1093), conferma scelte notturne dell'estate (PO-955), TeamFormation togliere o lasciare (PO-1075) | decisioni (Antonio) | CHIUSA 17/12 · decise tutte (PO-731, 872, 1093, 955, 1075); PO-476 inno FATTA 7.999.361 (sito della musica consentito) | — | — | — | richiesta di Antonio, recupero 14/12 |
 | PO-1174 | 13/12 13:02 | ESCLUSI da Antonio: cache teste 48→28 e Worker teste («proviamo solo 2, le altre da escludere») | decisione | CHIUSO · esclusi (decisione di Antonio 13/12) | — | — | — | richiesta di Antonio, recupero 14/12 |
-| PO-1175 | 15/12 | Play: prima della richiesta di produzione del 19/12 servono nuovo AAB con il nuovo host (strings.xml, AndroidManifest, twa-manifest.json oggi su github.io 404), assetlinks.json con lo SHA-256 di Play App Signing sul nuovo host, URL privacy sul nuovo host; test chiuso 12 tester verso il 20/12 | Play (rilascio) | IN ATTESA · AAB 2004 pubblicato in test chiuso e URL privacy approvato su Play (15/12 11:05); resta solo la richiesta di produzione verso il 19-20/12 (la fa Antonio) | — | — | — | giro 952, RAPPORTO-giro952 |
+| PO-1175 | 15/12 | Play: prima della richiesta di produzione del 19/12 servono nuovo AAB con il nuovo host (strings.xml, AndroidManifest, twa-manifest.json oggi su github.io 404), assetlinks.json con lo SHA-256 di Play App Signing sul nuovo host, URL privacy sul nuovo host; test chiuso 12 tester verso il 20/12 | Play (rilascio) | IN ATTESA · AAB 2004 pubblicato in test chiuso e URL privacy approvato su Play (15/12 11:05); assetlinks.json su main; resta solo la nuova richiesta di produzione (la fa Antonio), possibile da circa il 3/1/2027 dopo il rifiuto del 20/12 (servono 14 giorni di test con almeno 12 tester) | — | — | — | giro 952, RAPPORTO-giro952 |
 | PO-1176 | 15/12 | Nel nuovo repo i workflow sono diversi dal vecchio: i guardiani treno-330 e deploy-326 risultano rossi (nota del giro 955); da riallineare o dichiarare | controlli (guardiani) | FATTO · giro 959 (commit 632ce16, treno-330 e deploy-326 riallineati al nuovo repo, solo guardiani; nessuna versione di gioco) | — | — | treno-330, deploy-326 | giro 955 |
 | PO-1177 | 15/12 07:14 UTC | Antonio: «Vai al prossimo momento» deve mettersi in pausa mentre c'è una scena 3D e riprendere quando finisce | difetto (carriera, avanzamento) | FATTO · 7.999.325 (giro scena-pausa, commit f7846a8; guardiano scena-pausa, rosso __CPM_NO_GSCENA) | — | 7.999.325 | scena-pausa | richiesta di Antonio 15/12 |
 | PO-1178 | 15/12 08:34 | Antonio: «Spiegazione troppo incasinata» (testo delle offerte dopo i provini): una frase breve, senza formule | difetto (testi) | FATTO · 7.999.327 (giro 958, commit e6d2622; provini-201 verde) | — | 7.999.327 | provini-201 | richiesta di Antonio 15/12 |
@@ -1539,15 +1671,15 @@ I numeri fra PO-1300 e PO-1655 che non compaiono in nessun commit non sono regis
 | PO-1628 | 22/12 23:28 | stadio dell'arrivo uguale a quello del club e pullman moderno | giro 1400 | FATTA · 7.999.617 | — | 7.999.617 | — | commit 5a2296b4, de75a52d |
 | PO-1632 | 23/12 01:04 | nelle scene «portiere in uscita» il portiere apre la scena davanti all'eroe | giro 1405 | FATTA · 7.999.634 | — | 7.999.634 | — | commit 26960bda, 6bfbe4bb |
 | PO-1633 | 23/12 01:29 | esultanza «scivolata sulle ginocchia» vera | giro 1406 | FATTA · 7.999.637 | — | 7.999.637 | — | commit 33208f19, f02dde93 |
-| PO-1634 | 23/12 02:04 | il tiro deviato in angolo lo devia il portiere | giro 1407 | SUL RAMO claude/project-thread-gyn9z4 · non ancora su main | — | — | — | commit f2941dee |
+| PO-1634 | 23/12 02:04 | il tiro deviato in angolo lo devia il portiere | giro 1407 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit f2941dee |
 | PO-1642 | 23/12 01:14 | misure a terra delle clip solo sui pezzi di vertici utili (tracce identiche, -35%) | giro 1415 | FATTA · 7.999.635 | — | 7.999.635 | — | commit a248630d, ce031e9b |
 | PO-1643 | 23/12 01:40 | corpi di riserva contati col motivo nel riepilogo «📊 Misura» | giro 1416 | FATTA · 7.999.638 | — | 7.999.638 | — | commit 7247269a, 9ed7b8d6 |
 | PO-1644 | 23/12 01:47 | i modelli 3D restano nella cache dopo un aggiornamento | giro 1417 | FATTA · 7.999.640 | — | 7.999.640 | — | commit 45d77102, b1f03167 |
-| PO-1645 | 23/12 02:09 | recupero delle giornate a pezzi, una partita per compito | giro 1418 | SUL RAMO claude/project-thread-7gfdz0 · non ancora su main | — | — | — | commit 738168c2 |
-| PO-1652 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | SUL RAMO claude/project-thread-grbl3n, claude/project-thread-xupdk5 · non ancora su main | — | — | — | commit b5d615f6, c395f27a |
-| PO-1653 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | SUL RAMO claude/project-thread-grbl3n, claude/project-thread-xupdk5 · non ancora su main | — | — | — | commit b5d615f6, c395f27a |
-| PO-1654 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | SUL RAMO claude/project-thread-grbl3n · non ancora su main | — | — | — | commit 25b3116a |
-| PO-1655 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | SUL RAMO claude/project-thread-grbl3n · non ancora su main | — | — | — | commit 25b3116a |
+| PO-1645 | 23/12 02:09 | recupero delle giornate a pezzi, una partita per compito | giro 1418 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit 738168c2 |
+| PO-1652 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit b5d615f6, c395f27a |
+| PO-1653 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit b5d615f6, c395f27a |
+| PO-1654 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit 25b3116a |
+| PO-1655 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit 25b3116a |
 
 ## Ricostruzione (fonti e regole di stato)
 

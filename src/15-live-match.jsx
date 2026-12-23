@@ -65,6 +65,16 @@ function adattaCronaca533(el){
   fai();
   try{if(!el.__ro533&&typeof ResizeObserver!=='undefined'){el.__ro533=new ResizeObserver(()=>{if(el.__ro533busy)return;el.__ro533busy=1;fai();requestAnimationFrame(()=>{el.__ro533busy=0;});});el.__ro533.observe(el);}}catch(_e){}
 }
+/* [giro 1545 · PO-1772, scelta di Antonio 23/12 15:45 «Sotto il campo (3)»] COL TESTO GRANDE LA TELECRONACA STA SOTTO IL CAMPO.
+   Col testo del telefono grande (o il testo grande delle Opzioni) il sottopancia sopra il prato copriva tre giocatori e l'area
+   dell'eroe. Ora nel gioco fluido del campo 2D al telefono il campo lascia in basso una fascia sua, alta quanto la riga di
+   telecronaca (cresce soltanto: il campo non balla a ogni battuta), e la riga sta li', a sinistra del tasto «Salienti».
+   Col testo normale non cambia niente. Rosso __CPM_NO_G1545. */
+let _sc1545=null;
+function scalaTesto1545(){try{if(_sc1545==null||_sc1545.w!==window.innerWidth){let e=document.getElementById('cpm-sc1545');
+  if(!e){e=document.createElement('span');e.id='cpm-sc1545';e.setAttribute('aria-hidden','true');e.style.cssText='position:absolute;left:-9999px;top:0;font-size:20px;line-height:1;visibility:hidden';e.textContent='M';document.body.appendChild(e);}
+  _sc1545={w:window.innerWidth,k:(parseFloat(getComputedStyle(e).fontSize)||20)/20};}return _sc1545.k;}catch(_e){return 1;}}
+function testoGrande1545(){if(typeof window==='undefined'||window.__CPM_NO_G1545)return false;try{return (typeof testoGrande234==='function'&&testoGrande234())||scalaTesto1545()>=1.15;}catch(_e){return false;}}
 function durataEsitazione221(dd){return dd>60?16000:dd>35?12000:9000;}
 function _tocco292(){try{return _pctab292()&&window.innerWidth>=640&&!!(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches);}catch(_e){return false;}}
 /* [7.662.0 — L2 DELLA LIBRERIA AZIONI SALIENTI: IL COMPOSITORE, DIETRO IL VETRO.
@@ -881,7 +891,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
            porta in alto tornava sotto la striscia. Ora il margine in alto si rispetta sempre; quello in basso finche' al campo resta almeno il 40% dell'altezza.
            Rosso __CPM_NO_CAMPO19 = la sicura vecchia. */
         if(typeof window!=='undefined'&&window.__CPM_NO_CAMPO19){if(M.t12+M.b12>H*0.5){M.t12=0;M.b12=0;}}
-        else{if(M.b12>H*0.25)M.b12=0;if(M.t12>H*0.35)M.t12=0;}}/* [7.999.22 collaudo PO «campo 2D inizializzato piccolo»] con le linguette a meta' schermo il margine in basso NON si riserva: il campo usa tutta l'altezza sotto la striscia (la regola 0,6 del 7.999.19 lo schiacciava nella meta' alta) */_t12=M.t12||0;_b12=M.b12||0;}catch(_e12){}}
+        else{if(M.b12>H*0.25)M.b12=0;if(M.t12>H*((cv.parentElement&&cv.parentElement.getAttribute('data-fascia1545')==='1')?0.45:0.35))M.t12=0;}}/* [giro 1545] con la fascia della telecronaca sotto il campo il canvas e' piu' basso: la striscia in alto si rispetta fino al 45% *//* [7.999.22 collaudo PO «campo 2D inizializzato piccolo»] con le linguette a meta' schermo il margine in basso NON si riserva: il campo usa tutta l'altezza sotto la striscia (la regola 0,6 del 7.999.19 lo schiacciava nella meta' alta) */_t12=M.t12||0;_b12=M.b12||0;}catch(_e12){}}
       if(M.t12o!=null&&Math.abs(M.t12o-_t12)<3&&Math.abs(M.b12o-_b12)<3){_t12=M.t12o;_b12=M.b12o;}/* variazioni sotto i 3 px non ridisegnano il campo */
       if(M.sfondo&&(M.t12o!==_t12||M.b12o!==_b12))M.sfondo=null;M.t12o=_t12;M.b12o=_b12;
       {const _rv=!_no141()&&!_no143()&&tempoRef.current===2;if(M.sfondo&&M.rov143!==_rv)M.sfondo=null;M.rov143=_rv;}/* [giro 143] al cambio di tempo lo sfondo si ridisegna una volta */
@@ -3152,8 +3162,26 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
         const _G416=gerarchia416(player,context,_xi416||[]);if(_G416){_ord416=_G416.rig.filter(v=>!v.eroe).map(v=>v.nome);if(_G416.eroeRig<=2)_hIx416=_G416.eroeRig-1;
           if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO416={ordine:_G416.rig.map(v=>v.eroe?"*EROE*":v.nome),eroeRig:_G416.eroeRig};}}}catch(_e416){}
       const _nH416=_ord416||_nH;
+      /* [giro 1562 PO-1789, rosso __CPM_NO_G1562] OLTRE L'UNDICESIMO RIGORE SI RICOMINCIA DAL PRIMO. Misurato (finale di coppa, serie 9-8 a
+         oltranza): finiti i nomi la serie scriveva «Compagno 12 sul dischetto» e «Avversario 13 sul dischetto» mentre in campo calciava un
+         giocatore col suo nome sulla maglia. Ora ogni squadra ha l'ordine dei suoi in campo (casa: la gerarchia del giro 416 con l'eroe al suo
+         posto; ospiti: i nove di prima, poi gli altri di movimento, poi il portiere) e lo ripete da capo, come vuole il regolamento. */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G1562)){
+        /* i nomi vengono dagli undici IN CAMPO, gli stessi dei corpi (homeRoster/awayRoster): la serie pescava da un'altra rosa del club
+           (in Nazionale addirittura quella del club) e il 3D non trovava il corpo del rigorista annunciato */
+        const _nm62=x=>String((x&&x.name)||"").trim();
+        const _xiH=(_heroSideRoster||[]).slice(0,10).map(_nm62),_xiA=((isMatchHome?awayRoster:homeRoster)||[]).slice(0,11).map(_nm62);
+        const _ordina=(pref,xi)=>{const fuori=xi.slice(1).filter(Boolean),pr=(pref||[]).filter(n=>fuori.includes(n));return pr.concat(fuori.filter(n=>!pr.includes(n)),xi[0]?[xi[0]]:[]);};
+        const _oA=_xiA.filter(Boolean).length>=8?_ordina(_nA,_xiA):_nA.slice();
+        const _bH=_xiH.filter(Boolean).length>=8?_ordina(_nH416,_xiH):(_nH416||[]).filter(Boolean).slice(0,10);let _oH=_bH.slice();
+        if(!_heroOut178){const _p=Math.max(0,Math.min(_hIx416>=0?_hIx416:_hLast,_bH.length));_oH.splice(_p,0,null);}
+        let i62=0,j62=0;
+        seq.forEach(k=>{if(k.side==="H"){const _n=_oH.length?_oH[i62%_oH.length]:undefined;k.hero=_n===null;k.kicker=k.hero?(player.name||"Tu"):(_n||("Compagno "+(i62+1)));i62++;}
+          else{k.kicker=_oA.length?_oA[j62%_oA.length]:("Avversario "+(j62+1));j62++;}});
+      }else
       seq.forEach(k=>{if(k.side==="H"){k.hero=(_hIx416>=0?hIx===_hIx416:hIx===_hLast)&&!_heroOut178;k.kicker=k.hero?(player.name||"Tu"):(_nH416[hi++]||("Compagno "+(hi+1)));hIx++;}else{k.kicker=_nA[ai++]||("Avversario "+(ai+1));}});
       if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO416K=seq.filter(k=>k.side==="H").map(k=>k.hero?"*EROE*":k.kicker);
+      if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO1562=seq.map(k=>({s:k.side,n:k.kicker,h:!!k.hero}));/* [giro 1562] testimone: tutta la serie con i nomi */
       soDoneRef.current=false;
       setSoState({seq,won,step:-2,hs:0,as:0,cur:null,done:false});
       setSoFx(null);
@@ -3177,7 +3205,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     const t=setTimeout(()=>{
       if(st>=0&&kickN>=soState.seq.length){setSoState(s=>({...s,step:st,cur:null,done:true}));return;}
       if(st<0){setSoState(s=>({...s,step:st}));return;}
-      if(st%2===0){const k=soState.seq[kickN];setSoFx({key:kickN,side:k.side,dir:k.dir,high:k.high,scored:k.scored,wide:k.wide,hero:!!k.hero});setSoState(s=>({...s,step:st,cur:kickN}));}
+      if(st%2===0){const k=soState.seq[kickN];setSoFx({key:kickN,side:k.side,dir:k.dir,high:k.high,scored:k.scored,wide:k.wide,hero:!!k.hero,kicker:k.kicker||null});setSoState(s=>({...s,step:st,cur:kickN}));}
       else{const k=soState.seq[kickN];setSoState(s=>({...s,step:st,hs:s.hs+(k.side==="H"&&k.scored?1:0),as:s.as+(k.side==="A"&&k.scored?1:0)}));}
     },delay);
     return()=>clearTimeout(t);
@@ -3297,7 +3325,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const cineBusyRef=useRef(null);/* [7.461.0 direttiva PO «le azioni/scene/highlights possono prendersi anche piu' tempo»] IL RENDERER DICHIARA SE HA ANCORA QUALCOSA DA MOSTRARE. Il 7.460 aveva lasciato aperto, e portato al PO, un conflitto fra due sistemi: la finestra d'esito e' un `setTimeout` in tempo REALE mentre la catena cinematica (build-up → arco → post-arco) gira sul CLOCK DI SCENA, che `dt` tappa a 0.05 — a fps bassi, headless o telefono lento, il clock di scena avanza meno della meta' del reale e la finestra si chiudeva con l'arco ancora in volo, lasciando il pallone a meta' campo su un gol contato. La precedenza l'ha decisa il PO: e' la SCENA ad avere la precedenza. Qui il renderer scrive, ogni fotogramma, se build-up/arco/post-arco sono vivi; l'auto-avanzamento (r.~20360) non chiude finche' non ha finito. */
   const goalCelebRef=useRef(null);
   const [celebPlan,setCelebPlan]=useState(null);/* [7.371.0] il PIANO d'esultanza deciso alla conferma del gol */
-  const _celEndRef=useRef(0);/* [7.384.0] QUANDO l'esultanza finisce, in tempo reale: l'auto-avanzamento deve saperlo per non tagliarla */
+  const _celEndRef=useRef(0);const _celCk1560=useRef(null);/* [7.384.0] QUANDO l'esultanza finisce, in tempo reale: l'auto-avanzamento deve saperlo per non tagliarla */
   const _celKillRef392=useRef(null);/* [7.392.0] l'azzeramento DIFFERITO del piano: uno solo in volo, cosi' due gol ravvicinati non si spengono a vicenda */
   const celebRecentRef=useRef([]);/* [7.371.0] ultime esultanze della partita: se l'eroe segna due volte non rifa la stessa */
   /* [7.373.0 direttiva PO §14/§15 «gestire specificamente rigori e punizioni»] LA COSTRUZIONE DEL
@@ -3345,6 +3373,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
            follow-through del tiro prima di muovere qualsiasi cosa. */
         delay:0.38});
       try{_celEndRef.current=performance.now()+(0.38+_dur)*1000+300;}catch(_e84){}/* [7.384.0] vedi l'auto-avanzamento */
+      try{const _c60=cineBusyRef.current;_celCk1560.current={ck:(_c60&&typeof _c60.ck==='number')?_c60.ck+(0.38+_dur)+0.3:null,t0:performance.now(),need:(0.38+_dur)+0.3};}catch(_e60){}/* [giro 1560] la fine dell'esultanza anche in tempo di SCENA: vedi _avanza461 */
       if(typeof window!=="undefined"&&(_CPM_TEST||_SIT_TEST)){try{window.__CPM_CELEB={ctx:_ctx,pick:_pick.id,dur:_dur,coro:_coro637,gesto:_gst637};}catch(_e){}}
     }catch(_e){}
   },[]);// eslint-disable-line
@@ -3587,6 +3616,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      salienti si appoggia SOPRA di lui con SP.sm di stacco. Rosso window.__CPM_NO_G498 = la disposizione di prima. */
   const _g498=!(typeof window!=='undefined'&&window.__CPM_NO_G498);
   const _rifSalta498=el=>{try{if(_g498&&el&&el.parentElement)el.parentElement.style.setProperty('--salta498h',el.offsetHeight+'px');}catch(_e){}};
+  const [ris1545,setRis1545]=useState(0);/* [giro 1545] altezza della fascia della telecronaca sotto il campo (cresce soltanto) */
   const [salienti476,setSalienti476]=useState(null);const salienti476Ref=useRef(null);useEffect(()=>{salienti476Ref.current=salienti476;},[salienti476]);
   const _base166=!!(soloHL||(_g243&&soloScelto243)||(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_SOLO166));
   const _solo166=!!((_g476&&salienti476!==null)?salienti476:_base166)&&!(typeof window!=='undefined'&&window.__CPM_NO_G166);
@@ -7511,7 +7541,14 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
                tolto per il rigore dell'eroe (la regola stretta del giro 35 schiera solo dopo il gol dell'eroe in scena). Ora schiera anche
                quando il gol della squadra dell'eroe arriva da un rigore calciato da un compagno (ultimo tiro del motore: rigore, non
                dell'eroe, negli ultimi 3 minuti). Gli altri gol fuori scena restano come li ha lasciati il giro 35. */
-            let _rig296=false;try{if(_c207&&_l207==="away"&&!(typeof window!=='undefined'&&window.__CPM_NO_G296)){const _u296=_M&&_M._S?_M._S._ultTiro191:null;_rig296=!!(_u296&&_u296.intent==="penalty"&&_u296.lato==="home"&&!_u296.eroe&&((clockRef.current|0)-(_u296.min|0))<=3&&((clockRef.current|0)-(_u296.min|0))>=0);}}catch(_e296){}
+            let _rig296=false;try{if(_c207&&_l207==="away"&&!(typeof window!=='undefined'&&window.__CPM_NO_G296)){const _u296=_M&&_M._S?_M._S._ultTiro191:null;const _ok1620=(q)=>!!(q&&q.intent==="penalty"&&q.lato==="home"&&!q.eroe&&((clockRef.current|0)-(q.min|0))<=3&&((clockRef.current|0)-(q.min|0))>=0);_rig296=_ok1620(_u296);
+              /* [giro 1620 PO-1847, rosso window.__CPM_NO_G1620] SE DOPO IL GOL SI TIRA ANCORA NELLO STESSO MINUTO, IL RIGORE SI PERDEVA. MISURATO
+                 (braccio «compagno» di ripartenza-piazzato-27, 12 partite: 6 gol su rigore del compagno, 6 volte su 6): il motore segna all'11' e continua a
+                 giocare fino al battito che muove il tabellone; al 12' un avversario ha gia' tirato e «l'ultimo tiro» non e' piu' il rigore. La regola del 296 non
+                 scattava: battuta dopo 2 passi con 6 giocatori nella meta' sbagliata. Ora il motore tiene l'ultimo rigore a parte: vale se e' entrato
+                 e una volta sola (il gol su azione dei minuti dopo non lo ritrova). */
+              if(!_rig296&&!window.__CPM_NO_G1620){const _r1620=_M&&_M._S?_M._S._ultRig1620:null;if(_ok1620(_r1620)&&_r1620.esito==="goal"&&!_r1620.usato1620)_rig296=true;}
+              if(_rig296&&_M&&_M._S&&_M._S._ultRig1620)_M._S._ultRig1620.usato1620=1;}}catch(_e296){}
             if(_c207){const _w207={min:clockRef.current|0,lato:_l207,scena:!!_st0.scena,eroe:_er235,sch:(_st0.scena||_sch235||_rig296),rig296:_rig296};_wFine207=_w207;try{(window.__CPM_KO207=window.__CPM_KO207||[]).push(_w207);}catch(_e){}
               if(!_st0.scena){try{_M.chiedi.riprendi({centro:true,lato:_l207,schiera:(_sch235||_rig296)/* [giro 27 PO-207] il gol nato in scena o da piazzato: i ventidue schierati per il calcio d'inizio. [giro 35] solo quello */});const _sd=_M.stato();_w207.dopo=_sd&&_sd.poss?_sd.poss.stato:null;_w207.palla=_sd&&_sd.palla?[Math.round(_sd.palla.x),Math.round(_sd.palla.y)]:null;try{_w207.fuori=(_M._g||[]).filter(q=>q&&!q.gk&&(q.team==='home'?q.x>51:q.x<49)).length;_w207.hold=(_M._S&&_M._S.kickoff)?(_M._S.kickoff.hold|0):null;}catch(_e235){}/* [giro 35] testimone dell'EFFETTO: giocatori di movimento nella meta' sbagliata subito dopo la ripresa (0 se schierati) */}catch(_e207){}}}}
           /* [7.999.129 PO-202 «partite troppo sbilanciate, non sono tirate»] MISURATO (sonda gol202, S12, 6 partite): dopo una scena
@@ -12187,6 +12224,19 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             _avanza461._d4=1;}
           else{const _min282=(_g282&&_avanza461._q282)?1600:1400;
             if(Date.now()-_r<_min282){_avanza461._d4=1;t2=setTimeout(_avanza461,_min282-(Date.now()-_r));return;}}}}catch(_e95){}
+      /* [giro 1560 PO-1787, rosso __CPM_NO_G1560] L'ESULTANZA NON SI TAGLIA SUL TELEFONO LENTO. MISURATO (partita vera seme 505, giorno,
+         volée sul corner, «jump_arms_up» da 2,8 s, banco a pochi fotogrammi al secondo): il pallone entra in rete tardi in tempo di
+         parete, l'attesa del gol (7.163: tre tentativi da 1,9 s) si esaurisce e chiama questo avanzamento DIRETTAMENTE, senza l'attesa
+         dell'esultanza del 7.384 (che sta solo sul ramo principale e conta in tempo di parete). La festa partiva e la scena si chiudeva
+         dopo 25-31 fotogrammi, con la camera ancora a 20 u: l'eroe un puntino sotto la porta. Ora OGNI chiusura automatica passa di qui:
+         se c'e' un'esultanza armata da meno di 14 s reali, si aspetta che abbia avuto i suoi secondi di SCENA (orologio ck del renderer,
+         giro 229) e di parete. A 20 fotogrammi al secondo e oltre scena e parete coincidono. Lo skip manuale resta libero. */
+      try{const _q60=_celCk1560.current;
+        if(_q60&&_q60.ck!=null&&!window.__CPM_NO_G1560&&((!_CPM_TEST&&!_SIT_TEST)||window.__CPM_REALWAIT)&&performance.now()-_q60.t0<14000){
+          const _c60=cineBusyRef.current,_sc60=(_c60&&typeof _c60.ck==='number')?(_q60.ck-_c60.ck)*1000:0,_w60=(_celEndRef.current||0)-performance.now();
+          if(_sc60>80||_w60>80){t2=setTimeout(_avanza461,Math.min(180,Math.max(40,_sc60,_w60)));return;}}
+        if(_q60&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)&&performance.now()-_q60.t0<20000){const _c60=cineBusyRef.current;
+          window.__CPM_G1560={parete:Math.round(performance.now()-_q60.t0),scena:(_q60.ck!=null&&_c60&&typeof _c60.ck==='number')?+(_c60.ck-(_q60.ck-_q60.need)).toFixed(2):null,serve:+_q60.need.toFixed(2)};}}catch(_e60){}
       handleContinue();
     };
     const t=setTimeout(()=>{
@@ -12372,6 +12422,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
      38 % dell'altezza, sopra i corpi: con i ventidue visibili (7.889) copriva la partita. Ora il sottopancia
      e' la regola; il centro-campo resta il rosso. */
   const _sot695=(_sal689||!(typeof window!=='undefined'&&window.__CPM_NO892))&&!(typeof window!=='undefined'&&window.__CPM_NO695);/* [7.695.0] la cronaca in sottopancia: era acceso solo dentro la scena saliente; [7.892] sempre */
+  const _f1545b=isNarrow&&phase==="playing"&&_sot695&&!vis204&&!(typeof window!=='undefined'&&window.__CPM_NO917)&&!(subbedOff||(benchStart&&onBench))&&testoGrande1545();/* [giro 1545] telecronaca sotto il campo col testo grande */
   const _isFinalKO=(context==="euroMondiale_ko"&&player.euroMondiale?.koPhase==="final")||(context==="euro_ko"&&player.euro?.phase==="final")||(context==="cup"&&(player.cup?.round||0)>=4)||(context==="nationsCup"&&_isNeutralFinal);/* [7.72.2] finale Coppa delle Nazioni → festa big-win */
   const pct=Math.round((clock/90)*100);
   const show3D=["playing","hl_move","hl_choose","hl_result","hl_intro","ceremony","shootout"].includes(phase);
@@ -13029,7 +13080,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 try{if(typeof window!=='undefined')window.__CPM_SOSP917=_c2d;}catch(_e){}
                 if(!_c2d)return null;
                 if(modo2D196&&(phase==="shootout"||phase==="ceremony")&&!(typeof window!=='undefined'&&window.__CPM_NO_G205))return(<Riserva2D205 fase={phase} soState={soState} soFx={soFx} ceremony={ceremony} kitCasa={heroKitCol||"#8e1f33"} kitOspiti={awayKitCol||"#e2e8f0"} golCasa={_hVal901} golOsp={isMatchHome?score.away:score.home} siglaCasa={((homeTeamObj&&(homeTeamObj.a||homeTeamObj.n))||"").toString().slice(0,3).toUpperCase()} siglaOsp={((awayTeamObj&&(awayTeamObj.a||awayTeamObj.n))||"").toString().slice(0,3).toUpperCase()} squadra={(_heroClubObj&&(_heroClubObj.n||_heroClubObj.name))||""} stretto={isNarrow}/>);/* [giro 205] in 2D rigori e premiazione hanno la loro vista, non il campo congelato */
-                return(<div data-cpm="vista2d" style={{position:"absolute",inset:0,zIndex:1,overflow:"hidden"}}>
+                const _f1545=_f1545b;
+                return(<div data-cpm="vista2d" data-fascia1545={_f1545?"1":undefined} style={_f1545?{position:"absolute",inset:0,zIndex:1,overflow:"hidden",boxSizing:"border-box",paddingBottom:Math.max(88,ris1545),background:"#071019"}:{position:"absolute",inset:0,zIndex:1,overflow:"hidden"}}>
                   {/* [7.918.0 — LA MAGLIA GIUSTA AL PALLINO GIUSTO] Nel motore «casa» non e' la squadra di casa
                       dello stadio: e' il verso del campo, cioe' SEMPRE la squadra dell'eroe (per questo
                       `homeKitCol` e' `heroKitCol`). La prima stesura passava i colori e le sigle dello
@@ -13120,7 +13172,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                    </div>
                  </div>);})()}
                {phase==="playing"&&coms[0]&&!(typeof window!=="undefined"&&window.__CPM_NO661)&&!(onBench&&benchPhase==="entering"&&!(typeof window!=="undefined"&&window.__CPM_NO_G1372))/* [giro 1372 · PO-1599] mentre entri dalla panchina il cartello «Entri in campo» sta dove sta la cronaca: misurato a 360 col testo grande, le due righe si scrivevano una sopra l'altra. Per i pochi secondi dell'ingresso parla il cartello */&&!(_g578()&&!(typeof window!=='undefined'&&window.__CPM_NO919)&&coms[0].sc&&coms[0].sci==null)/* [giro 578] mentre la scheda della scelta e' aperta la sua frase non si ripete nella cronaca */&&(
-                 <div data-cpm="com661"/* [7.681.0] etichetta stabile: senza, per misurare il banner servivano selettori sullo STILE, che si rompono al primo ritocco grafico */ key={"com661-"+coms[0].t+"-"+String(coms[0].text||"").slice(0,18)} style={_sot695?{position:"absolute",left:"4%",right:"4%",bottom:(((subbedOff||(benchStart&&onBench))&&!(typeof window!=='undefined'&&(window.__CPM_NO565||window.__CPM_NO899B)))?"calc(11% + 46px)":"11%")/* [7.899] col tasto «Salta al fischio finale» la colonna delle voci sale di 46 px (7.543) e il riquadro della panchina entrava nel sottopancia: foto del PO all'80', da sostituito. Il sottopancia sale con lei. */,zIndex:5,pointerEvents:"none",textAlign:"center",animation:"cpmComIn661 .55s ease-out"}:{position:"absolute",left:"7%",right:"7%",top:"38%",zIndex:5,pointerEvents:"none",textAlign:"center",animation:"cpmComIn661 .55s ease-out"}}>
+                 <div data-cpm="com661"/* [7.681.0] etichetta stabile: senza, per misurare il banner servivano selettori sullo STILE, che si rompono al primo ritocco grafico */ key={"com661-"+coms[0].t+"-"+String(coms[0].text||"").slice(0,18)} ref={(el)=>{/* [giro 1545] sotto il campo: a sinistra di «Salienti», e la fascia cresce se la riga non ci sta */if(!el||!_f1545b)return;try{const box=el.closest('[data-cpm="vista3d-box"]');if(!box)return;const bq=box.getBoundingClientRect();
+                   const sal=[...box.querySelectorAll('button.cpm-t477,button')].find(x=>/Salienti|Campo 2D/.test(x.textContent||'')&&!x.dataset.discreto490);
+                   if(sal){const sq=sal.getBoundingClientRect();el.style.right=Math.max(8,Math.round(bq.right-sq.left+8))+'px';}
+                   const need=Math.ceil(el.offsetHeight+SP.sm*2);const _st=box.querySelector('[data-cpm="striscia918"]');const _pan=_st?Math.max(0,_st.getBoundingClientRect().bottom-bq.top+4):0;const tetto=Math.round(Math.min(bq.height*0.34,bq.height-_pan/0.45-2));if(need>ris1545&&ris1545<tetto)setRis1545(Math.min(tetto,need));}catch(_e){}}}
+                   data-fascia1545={_f1545b?"1":undefined} style={_f1545b?{position:"absolute",left:SP.sm,right:110,bottom:SP.sm,zIndex:5,pointerEvents:"none",textAlign:"left",animation:"cpmComIn661 .55s ease-out"}:_sot695?{position:"absolute",left:"4%",right:"4%",bottom:(((subbedOff||(benchStart&&onBench))&&!(typeof window!=='undefined'&&(window.__CPM_NO565||window.__CPM_NO899B)))?"calc(11% + 46px)":"11%")/* [7.899] col tasto «Salta al fischio finale» la colonna delle voci sale di 46 px (7.543) e il riquadro della panchina entrava nel sottopancia: foto del PO all'80', da sostituito. Il sottopancia sale con lei. */,zIndex:5,pointerEvents:"none",textAlign:"center",animation:"cpmComIn661 .55s ease-out"}:{position:"absolute",left:"7%",right:"7%",top:"38%",zIndex:5,pointerEvents:"none",textAlign:"center",animation:"cpmComIn661 .55s ease-out"}}>
                    <style>{"@keyframes cpmComIn661{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}@keyframes cpmPop919{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}@keyframes cpmPop919Velo{from{opacity:0}to{opacity:1}}@keyframes cpmFesta942{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(112vh) rotate(420deg)}}@keyframes cpmPop919Tempo{from{transform:scaleX(1)}to{transform:scaleX(0)}}"}</style>
                    <div /* [7.695.0] sottopancia: il contenitore prende tutta la larghezza e la riga si taglia con i puntini, invece di uscire dallo schermo come faceva la prima stesura (fotografata) */ style={_sot695?{display:"block",width:"100%",boxSizing:"border-box",padding:"7px 12px",borderRadius:RAD.sm,background:"linear-gradient(90deg, rgba(5,8,16,0) 0%, rgba(5,8,16,0.78) 12%, rgba(5,8,16,0.78) 88%, rgba(5,8,16,0) 100%)"}:{display:"inline-block",padding:"10px 16px",borderRadius:RAD.md,background:"radial-gradient(ellipse at center, rgba(5,8,16,0.62) 0%, rgba(5,8,16,0.28) 70%, transparent 100%)"}}>
                      {(()=>{/* [23/09 POC] la seconda voce ha la sua FIGURINA: prima era solo «🎧 Nome:» nel testo. Rosso __CPM_NO_TC23 */
@@ -13252,7 +13308,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 const _dH=_dots("H"),_dA=_dots("A");
                 const _cur=(soState.cur!=null&&soState.step%2===0&&!soState.done)?soState.seq[soState.cur]:null;
                 const _lastRev=(!_cur&&_revealed>0&&!soState.done)?soState.seq[_revealed-1]:null;
-                const _finTxt=soState.won?((context==="cup"&&(player.cup?.round||0)>=4)||((context==="euro_ko"&&player.euro?.phase==="final"))||((context==="euroMondiale_ko"&&player.euroMondiale?.koPhase==="final"))||((context==="nationsCup"&&!!player.nationsCupQueue?.isFinal))?"🏆 DAL DISCHETTO ALLA GLORIA!":"✅ PASSI IL TURNO!"):"❌ ELIMINATI AI RIGORI";
+                const _finTxt=soState.won?((context==="cup"&&(player.cup?.round||0)>=4)||((context==="euro_ko"&&player.euro?.phase==="final"))||((context==="euroMondiale_ko"&&player.euroMondiale?.koPhase==="final"))||((context==="nationsCup"&&!!player.nationsCupQueue?.isFinal))?"🏆 DAL DISCHETTO ALLA GLORIA!":"✅ PASSI IL TURNO!"):((_isNeutralFinal&&!(typeof window!=='undefined'&&window.__CPM_NO_G1563))?"❌ FINALE PERSA AI RIGORI":"❌ ELIMINATI AI RIGORI");/* [giro 1563 PO-1790, rosso __CPM_NO_G1563] in finale non si e' «eliminati»: si perde la finale */
                 return(<React.Fragment>
                 {st191!=null&&!soState.done&&<div data-cpm="stacco191" style={{position:"absolute",inset:0,zIndex:23,pointerEvents:"none",background:(typeof window!=="undefined"&&window.__CPM_NERO191)?"#050a16":"rgba(5,10,22,0.97)"}}/>}{/* [giro 191 B] il nero dello stacco: sopra resta il tabellino */}
                 <div data-cpm="tabellone214" style={{position:"absolute",top:0,left:0,right:0,zIndex:24,pointerEvents:"none",padding:"12px 10px",textAlign:"center",background:(typeof window!=="undefined"&&window.__CPM_NO_G214)?"linear-gradient(180deg,rgba(5,10,22,0.86),rgba(5,10,22,0))":TINTE.bg,...((typeof window!=="undefined"&&window.__CPM_NO_G214)?{}:{borderBottom:"1px solid "+TINTE.bordo})}}>{/* [giro 214 PO-477 — rosso __CPM_NO_G214] decisione PO 15/11: il tabellone della lotteria e' OPACO — prima era una sfumatura trasparente e dietro il punteggio si leggeva la scritta «RIGORI» del maxischermo 3D (misurato sonda-214: 1.253-96.301 pixel del rettangolo cambiavano col 3D) */}
@@ -14300,8 +14356,12 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           <div data-scheda200="3" style={_v200(2)}>
           {(()=>{const _pw=(player.name||"L'eroe").trim().split(/\s+/).filter(w=>!/^(jr|sr|ii|iii|iv)\.?$/i.test(w));const _hn=(_pw[_pw.length-1]||player.name||"L'EROE").toUpperCase();const _g=mStats.goals,_a=mStats.assists;
             /* [7.293.0 #120] su un turno KO deciso dal dischetto il titolo racconta il TURNO, non il punteggio */
-            const _hl=_drawShootout?(_shootoutWon?`DAL DISCHETTO ALLA GLORIA: ${_hn} E COMPAGNI PASSANO`:`FUORI AI RIGORI: ${_hn} E COMPAGNI ELIMINATI`)
+            /* [giro 1563 PO-1790, rosso __CPM_NO_G1563] FINALE DECISA DAI RIGORI: il titolo diceva «PASSANO» su una coppa alzata ed «ELIMINATI» su una
+               finale persa (misurato: finale del Mondiale persa 7-8, tabellone «ELIMINATI AI RIGORI»). In finale non c'e' un turno da passare. */
+            const _fin1563=!!_isNeutralFinal&&!(typeof window!=='undefined'&&window.__CPM_NO_G1563);
+            const _hl=_drawShootout?(_fin1563?(_shootoutWon?`DAL DISCHETTO ALLA GLORIA: ${_hn} E COMPAGNI ALZANO LA COPPA`:`FINALE PERSA AI RIGORI: ${_hn} E COMPAGNI SECONDI`):_shootoutWon?`DAL DISCHETTO ALLA GLORIA: ${_hn} E COMPAGNI PASSANO`:`FUORI AI RIGORI: ${_hn} E COMPAGNI ELIMINATI`)
               :winning?(_g>=4?`POKER DI ${_hn}!`:_g>=2?`${_hn} SHOW: ${_g} GOL`:_g>=1?`${_hn} DECIDE IL MATCH`:_a>=1?`${_hn} ILLUMINA: ${_a} ASSIST`:"VITTORIA DI CARATTERE"):(!winning&&!losing)?(_g>=1?`${_hn} SEGNA, FINISCE PARI`:"PAREGGIO COMBATTUTO"):(_g>=1?`${_hn} NON BASTA`:"KO AMARO");
+            if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_G1563T=_hl;
             const _paper=((player.journalists||[])[0]&&(player.journalists[0].paper||player.journalists[0].name))||((typeof NEWSPAPERS!=="undefined"&&NEWSPAPERS[0]&&NEWSPAPERS[0].name)||"Sport Korward");
             const _serif="inherit";/* [23/09 POC — richiesta PO «uniforma la grafica come le altre schermate»] il carattere del gioco (Barlow), non piu' con grazie */
             return(<div style={{margin:"-22px -22px 14px",padding:"14px 18px 12px",background:TH.card,borderBottom:`1px solid ${TH.divider}`,textAlign:"left"}}>
@@ -14726,7 +14786,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             const _press=generateLocalPressAnalysis(
               {won:winning,drew:!winning&&!losing,opponent:_oppN,homeScore:score.home,awayScore:score.away,isDerby:!!drby},
               {goals:mStats.goals,assists:mStats.assists,rating:_ratP,name:player.name,club:(_isNatCtx?(player.nation||"Italia"):(player.club?.n||player.club?.name||"la squadra")),homeRoster:(isMatchHome?homeRoster:awayRoster)||[]},/* [7.118.0 collaudo PO «FC Salernum–Germania in una gara di nazionale!»] squadra = NAZIONE in nat-ctx, non il club */
-              {season:player.season,week:player.week,age:player.age,matchHistory:player.matchHistory,isDerby:!!drby,archetype:player.archetype,records:{topSeasonGoals:0,topSeasonAssists:0,topOvr:player.ovr||60},koPen:_koPenEnded,paragone852:(typeof paragonePadre852==="function"?paragonePadre852(player,{g:mStats.goals|0,m:1}):null)/* [giro 852] */}
+              {season:player.season,week:player.week,age:player.age,matchHistory:player.matchHistory,isDerby:!!drby,ko1605:(context==="cup"||context==="euro_ko"||context==="euroMondiale_ko"),archetype:player.archetype,records:{topSeasonGoals:0,topSeasonAssists:0,topOvr:player.ovr||60},koPen:_koPenEnded,kickoffHour,motm1555:(()=>{try{const pg=(motoreRef.current&&motoreRef.current.pagelle)?motoreRef.current.pagelle():[];let b=null;for(const x of pg){if(!x||typeof x.voto!=='number')continue;if(!b||x.voto>b.voto||(x.voto===b.voto&&x.eroe))b=x;}if(!b)return null;if(b.eroe)return{eroe:true};const cg=String((typeof _surnBG==='function'?_surnBG(b.nome):'')||b.nome||'').toLowerCase().replace(/(^|[\s'-])(\p{L})/gu,(m,a,c)=>a+c.toUpperCase());if(!cg)return null;const _e=pg.find(x=>x&&x.eroe);const mioLato=_e?_e.team:(isMatchHome?'home':'away');return{nome:b.team===mioLato?cg:cg+' · '+((opponent&&opponent.a)||_oppN)};}catch(_e){return null;}})()/* [giro 1555] il migliore in campo dalle pagelle del motore */,paragone852:(typeof paragonePadre852==="function"?paragonePadre852(player,{g:mStats.goals|0,m:1}):null)/* [giro 852] */}
             );
             const _serif="inherit";/* [23/09 POC — richiesta PO «uniforma la grafica come le altre schermate»] il carattere del gioco (Barlow), non piu' con grazie */
             const _clubP=player.club?.p||player.club?.prestige||60,_oppP=opponent?.p||opponent?.prestige||65;

@@ -233,7 +233,8 @@ const sponsorView=(p)=>{try{
   if(!t)return null;
   const seed=hashStr((p.name||"x")+"_sp_"+t.k+"_"+Math.floor((sn-1)/3));
   const brand=t.brands[seed%t.brands.length];
-  const weekly0=Math.round(t.wk*(0.9+((seed>>>3)%21)/100));/* [7.147.0] >>> (con segno il jitter poteva diventare negativo) */
+  const _cp1518=(p.club&&p.club.p)||60;const _pm1518=(typeof window!=="undefined"&&window.__CPM_NO_G1518S)?1:(_cp1518>=90?1.4:_cp1518>=80?1.2:_cp1518>=70?1.0:_cp1518>=60?0.85:_cp1518>=50?0.70:0.55);/* [giro 1518, scelta Antonio 23/12 «Anche dal prestigio del club»] stessa scala degli ingaggi (_ovrToWageWeekly133): x0,55 nei club piccoli, x1,4 nei grandi. Vale per le offerte nuove: i contratti firmati restano. Rosso __CPM_NO_G1518S */
+  const weekly0=Math.round(t.wk*(0.9+((seed>>>3)%21)/100)*_pm1518);/* [7.147.0] >>> (con segno il jitter poteva diventare negativo) */
   if(!_sg859)return{tier:t.k,e:t.e,label:t.n,brand,weekly:weekly0};
   const f=fattoreSeguaci859(_sg859.n,t);/* [giro 859] l'offerta guarda il contatore: fra x0,8 e x1,5 */
   return{tier:t.k,e:t.e,label:t.n,brand,weekly:Math.round(weekly0*f),seg859:{n:_sg859.n,f,prima:pop<(t.min-shift)}};
@@ -1521,6 +1522,11 @@ const storage={
       if(d&&(d._corrupted||d._error))out.push({slot:i,corrupted:!!d._corrupted,error:!!d._error});/* [6.44.0 RC-crit] _error (storage non accessibile) trattato come _corrupted: prima cadeva nel ramo else e dereferenziava d.player.name su {_error:true} → TypeError → listSlots rigetta → boot bloccato sullo spinner */
       else out.push(d&&d.player?{slot:i,name:d.player.name,club:d.player.club?.name||d.player.club?.n||"–",season:d.player.season||1,week:d.player.week||1,ovr:d.player.ovr||60,avatarId:d.player.avatarId||0,savedAt:d.savedAt||0,retired:!!d.player.retired,figlioDi:(d.player.famiglia&&d.player.famiglia.padre&&d.player.famiglia.padre.nome)||null/* [giro 857] «Figlio di …» nella scheda del salvataggio */}:null);/* [7.258.0] flag ritiro → badge in Home */
     }
+    /* [giro 1516] chi aggiorna l'app da una versione senza l'albo (prima della 7.999.478) ha la carriera conclusa nel salvataggio ma non fra
+       «Le tue leggende»: la iscrive qui, una volta sola (stesso id e stessa scheda della schermata dell'addio). Rosso __CPM_NO_G1516B. */
+    try{if(!(typeof window!=="undefined"&&window.__CPM_NO_G1516B)&&typeof leggendaRegistra382==="function"){const _ids=new Set(leggendeLeggi382().map(x=>x.id));
+      for(let i=0;i<SLOT_KEYS.length;i++){if(!(out[i]&&out[i].retired))continue;const d=await storage.load(i);const _p=d&&d.player;if(!_p)continue;
+        const _r=leggendaDa382(_p,0);if(_ids.has(_r.id))continue;leggendaRegistra382(_p,calcLegacyScore(_p));}}}catch(_e){}
     return out;
   },
 };

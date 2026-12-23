@@ -16,11 +16,16 @@ await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, {
 await sleep(+(process.env.CPM_SEC || 60) * 1000);
 const d = await page.evaluate(() => ({ p7: window.__CPM_PASSO7 || null, st: (window.__CPM_STRIDE || []).slice(-600) }));
 await b.close(); srv.close();
-const fasce = {}; for (const [v, ts] of d.st) { if (v < 2) continue; const f = v < 4 ? '2-4' : v < 6 ? '4-6' : '>6'; (fasce[f] = fasce[f] || []).push(v / ts); }
+/* [giro 1320] un campione con cadenza 0 (ts <= 0) dava v/0 = Infinity e il rosso di runner lento «xInfinity»: non e' un rapporto, e' un campione senza cadenza.
+   Lo si esclude dal rapporto MA lo si conta e lo si dichiara: se piu' di un quarto dei campioni sopra 2 u/s ha cadenza 0 (gambe ferme mentre il corpo corre) e' un difetto, non rumore. */
+let zeri = 0, mossi = 0; for (const [v, ts] of d.st) { if (v < 2) continue; mossi++; if (!(ts > 0)) zeri++; }
+console.log(`campioni sopra 2 u/s: ${mossi} · con cadenza 0 (esclusi dal rapporto): ${zeri}`);
+const fasce = {}; for (const [v, ts] of d.st) { if (v < 2 || !(ts > 0)) continue; const f = v < 4 ? '2-4' : v < 6 ? '4-6' : '>6'; (fasce[f] = fasce[f] || []).push(v / ts); }
 const med = Object.entries(fasce).filter(([, a]) => a.length >= 20).map(([k, a]) => [k, a.reduce((x, y) => x + y, 0) / a.length]);
 console.log('velocita\' naturale della clip:', JSON.stringify(d.p7), '· velocita\'/cadenza per fascia:', med.map(([k, v]) => `${k} u/s ${v.toFixed(2)}`).join(' · '));
 const fails = [];
 if (errs.length) fails.push('errori di pagina: ' + errs.slice(0, 2).join(' | '));
+if (!ROSSO && mossi && zeri / mossi > 0.25) fails.push(`gambe ferme mentre il corpo corre: ${zeri} campioni su ${mossi} con cadenza 0 (> 25%)`);
 if (med.length < 2) fails.push(`misura non fatta: solo ${med.length} fasce con almeno 20 campioni`);
 const vals = med.map(m => m[1]); const scarto = vals.length ? Math.max(...vals) / Math.min(...vals) : 0;
 console.log(`scarto fra le fasce: x${scarto.toFixed(2)} (soglia x1,15)`);

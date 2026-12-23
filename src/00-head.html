@@ -395,6 +395,7 @@ html.cpm-riduci234 *,html.cpm-riduci234 *::before,html.cpm-riduci234 *::after{an
   // [7.102.0] barra + % animate via CSS (compositor/@property) → «spingono» anche mentre Babel blocca il main thread.
   //   Qui solo: rotazione messaggi (best-effort) + SNAP a 100% quando React monta (window._hide).
   var done=false,mi=0,mt=0;
+  var lento1572=false,LENTI1572=["Rete lenta: stiamo ancora scaricando il gioco…","Il primo avvio è il più lungo: poi parte subito"];
   mt=setInterval(function(){ if(done||!msg)return; mi=(mi+1)%MSGS.length; msg.style.opacity="0"; setTimeout(function(){ if(done)return; msg.textContent=MSGS[mi]; msg.style.opacity=""; },240); },1150);
   window._hide=function(){
     if(done)return; done=true; try{clearInterval(mt);}catch(_e){}
@@ -402,7 +403,18 @@ html.cpm-riduci234 *,html.cpm-riduci234 *::before,html.cpm-riduci234 *::after{an
     if(msg){msg.style.opacity="";msg.textContent="Si scende in campo! ⚽";}
     var e=document.getElementById("ld"); if(e){ setTimeout(function(){ e.style.opacity="0"; setTimeout(function(){ e.style.display="none"; },440); },230); }
   };
-  setTimeout(window._hide,15000);
+  /* [giro 1572 · PO-1799] PRIMO AVVIO CON RETE LENTA. MISURATO (sonda primi10, sito pubblicato, rete 1,6 Mbit/s + CPU 4x, telefono
+     vergine): la rete di sicurezza dei 15 s toglieva la schermata di caricamento anche se il gioco non era ancora arrivato, e il tester
+     restava 15 s davanti a una pagina VUOTA (25 s -> 40 s), con la barra ferma al 95% prima. Ora a 15 s la schermata resta finche' la
+     pagina non ha il gioco (#root con figli), dice che la rete e' lenta e che solo il primo avvio e' cosi'; tetto 120 s. Rosso
+     window.__CPM_NO_G1572 = si toglie a 15 s come prima. */
+  setTimeout(function(){
+    if(window.__CPM_NO_G1572){window._hide();return;}
+    var r0=document.getElementById("root");if(r0&&r0.children.length){window._hide();return;}
+    lento1572=true;try{clearInterval(mt);}catch(_e){}mi=0;if(msg&&!done){msg.textContent=LENTI1572[0];}
+    mt=setInterval(function(){ if(done||!msg)return; mi=(mi+1)%LENTI1572.length; msg.textContent=LENTI1572[mi]; },3200);
+    var t0=Date.now(),iv=setInterval(function(){var r=document.getElementById("root");if(done||(r&&r.children.length)||Date.now()-t0>105000){clearInterval(iv);window._hide();}},500);
+  },15000);
 })();
 </script>
 <script type="text/babel" data-presets="react">

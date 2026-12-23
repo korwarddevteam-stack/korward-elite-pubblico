@@ -30,7 +30,7 @@ const LENTO = +(process.env.CPM_LENTO || 0);
 const KINDS = (process.env.CPM_KINDS || 'wide,post').split(',');
 /* scene: gi:ai:famiglia (dal censimento delle scene: gi88 a0 e' proprio «Volée di collo potente» del taccuino;
    «girata» e' la scena del motore «Spalle alla porta», costruita in pagina con scenaDalMotoreSpalle come la costruisce il gioco) */
-const SCENE = (process.env.CPM_SCENE_FILE ? (await import('node:fs')).readFileSync(process.env.CPM_SCENE_FILE, 'utf8').trim() : (process.env.CPM_SCENE || 'P6C:prima:prima,1:0:volee,62:1:prima,165:0:potenza,17:2:giro,90:0:primo-palo,86:0:secondo-palo')).split(',').map(s => { const [gi, ai, fam, y] = s.split(':'); return { gi, ai, fam, y }; });
+const SCENE = (process.env.CPM_SCENE_FILE ? (await import('node:fs')).readFileSync(process.env.CPM_SCENE_FILE, 'utf8').trim() : (process.env.CPM_SCENE || 'P6C:prima:prima,1:0:volee,62:1:prima,165:0:potenza,17:2:giro,90:0:primo-palo,86:0:secondo-palo')).split(',').map(s => { const [gi, ai, fam, y, lat] = s.split(':'); return { gi, ai, fam, y, lat }; });
 /* il braccio «palo, lato e basso fps» (giro 12) resta in gk-miss-229: qui CPM_GEO=<n> lo riaccende, spento di default */
 const GEO = +(process.env.CPM_GEO || 0); /* il braccio geometrico del palo appartiene a gk-miss-229 */
 const LENTO_GEO = +(process.env.CPM_LENTO_GEO || 4);
@@ -57,7 +57,7 @@ async function scena(sc, kind) {
   const lento = sc.geo ? LENTO_GEO : LENTO;
   if (lento > 1) { const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: lento }); }
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(([r, glb, geo]) => { window.__CPM_GLB = !!glb; window.__CPM_REC = true; window.__CPM_CINE = 1; window.__CPM_CAMSTEP93ON = 1; if (r === 1) window.__CPM_NO_G223 = 1; if (r === 2) window.__CPM_NO_GK229L = 1; if (geo) window.__CPM_GK229GEO = geo; }, [ROSSO_L ? 2 : ROSSO ? 1 : 0, process.env.CPM_GLB ? 1 : 0, sc.geo || null]);
+  await page.addInitScript(([r, glb, geo, lat, no1623]) => { window.__CPM_GLB = !!glb; window.__CPM_REC = true; window.__CPM_CINE = 1; window.__CPM_CAMSTEP93ON = 1; if (r === 1) window.__CPM_NO_G223 = 1; if (r === 2) window.__CPM_NO_GK229L = 1; if (geo) window.__CPM_GK229GEO = geo; if (lat) window.__CPM_LAT295 = lat;/* [giro 1623] quinto campo della scena: distanza di lato chiesta all'armo (solo palo) */ if (no1623) window.__CPM_NO_G1623 = 1; }, [ROSSO_L ? 2 : ROSSO ? 1 : 0, process.env.CPM_GLB ? 1 : 0, sc.geo || null, +(sc.lat || 0), !!process.env.CPM_NO1623]);
   try {
     await openMatch(page, port); await sleep(800);
     let gi = sc.gi, ai = /^\d+$/.test(String(sc.ai)) ? +sc.ai : sc.ai;
@@ -147,6 +147,7 @@ function analizza(o) {
   if (iP < 0) return { ...o, nonGiud: 'il pallone non parte dal piede (o non arriva sulla linea)' };
   let P = { ck: R[iP].ck, z: R[iP].bz, y: R[iP].by, gz: gz0k, passo: iP > iK ? R[iP].ck - R[iP - 1].ck : 0 };
   if (iP > iK && iP + 1 < R.length) { let best = dist(R[iP]); for (const [a, c] of [[R[iP - 1], R[iP]], [R[iP], R[iP + 1]]]) for (let w = 0.1; w < 1; w += 0.1) {
+    if (a.ck + w * (c.ck - a.ck) > ckFine) break;/* [giro 1623 PO-1850] mai oltre la soglia di linea: il raffinamento seguiva il pallone fino al fotogramma dopo, e su un tiro obliquo lo contava 1 u piu' vicino al portiere (gi62: 4,3 invece di 5,0) */
     const f = { bx: a.bx + w * (c.bx - a.bx), bz: a.bz + w * (c.bz - a.bz) }; const d = dist(f); if (d < best) { best = d; P = { ck: a.ck + w * (c.ck - a.ck), z: f.bz, y: a.by + w * (c.by - a.by), gz: gz0k, passo: c.ck - a.ck }; } } }
   if (P.passo > 0.15) return { ...o, nonGiud: `passaggio dal portiere fra due fotogrammi distanti ${P.passo.toFixed(2)}s di scena` };
   const dPiano = dist({ bx: R[iP].bx, bz: P.z }) , portata = Math.abs(P.z - P.gz) <= PORTATA && P.y <= 2.6 && dPiano <= PORTATA + 1;

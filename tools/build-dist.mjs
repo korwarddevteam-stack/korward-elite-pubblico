@@ -100,7 +100,13 @@ if (WEB && !BABEL_BROWSER && !process.env.CPM_DIST_INLINE) {
   const nLib = _nome('lib', libCode), nApp = _nome('app', compiled);
   const gTag = '<script>\n' + compiled + '\n</script>';
   if (htmlOut.split(inlined).length !== 2 || htmlOut.split(gTag).length !== 2) { console.error('FATAL [1070]: blocchi da esternare non trovati una volta sola'); process.exit(3); }
-  htmlOut = htmlOut.replace(gTag, () => `<script src="./${nApp}"></script>`).replace(inlined, () => `<!-- [giro 1070] librerie in ${nLib} (offline, niente CDN). JSX precompilato in ${nApp}. -->\n<script src="./${nLib}"></script>`);
+  /* [giro 1572 · PO-1799] lo script delle librerie (834 KB) stava nella testa della pagina, PRIMA della schermata di caricamento: il
+     browser non disegna nulla finche' non l'ha scaricato ed eseguito. MISURATO (rete 1,6 Mbit/s + CPU 4x, telefono vergine): 9 s di
+     pagina vuota prima del logo. Ora nella testa resta solo l'annuncio dello scaricamento (preload: parte subito, in parallelo) e lo
+     script si esegue subito prima di quello del gioco, dopo la schermata di caricamento; l'ordine librerie -> gioco non cambia.
+     Rosso CPM_NO_G1572=1 = posizione di prima. */
+  if (process.env.CPM_NO_G1572) htmlOut = htmlOut.replace(gTag, () => `<script src="./${nApp}"></script>`).replace(inlined, () => `<!-- [giro 1070] librerie in ${nLib} (offline, niente CDN). JSX precompilato in ${nApp}. -->\n<script src="./${nLib}"></script>`);
+  else htmlOut = htmlOut.replace(gTag, () => `<script src="./${nLib}"></script>\n<script src="./${nApp}"></script>`).replace(inlined, () => `<!-- [giro 1070] librerie in ${nLib} (offline, niente CDN). JSX precompilato in ${nApp}. [giro 1572] eseguite dopo la schermata di caricamento. -->\n<link rel="preload" as="script" href="./${nLib}">\n<link rel="preload" as="script" href="./${nApp}">`);
   _esterni1070.push([nLib, libCode], [nApp, compiled]);
 }
 fs.writeFileSync(path.join(DIST, 'index.html'), htmlOut);

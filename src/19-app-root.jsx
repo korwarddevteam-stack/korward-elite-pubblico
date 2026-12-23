@@ -724,6 +724,28 @@ function _cpmDev49(){try{return typeof window!=='undefined'&&/[?&]dev=1(&|$)/.te
    come i Crediti) col testo di PRIVACY134 — generato da privacy.html, mai scritto a mano (tools/privacy-testo.mjs, controllo in check-src.mjs).
    Il testo e' nel gioco: funziona senza rete. La mail e' ricomposta da _feedbackTo(). Esc chiude solo la finestra (cattura su window, prima
    del gestore di Opzioni) e si torna a Opzioni. Rosso __CPM_NO_G134P: torna openPrivacy() fuori dall'app. */
+/* [giro 1573 · PO-1800] la finestra «Segnala un problema»: il testo si vede prima di mandarlo, si copia o diventa una mail (src/07). */
+function Segnala1573(){
+  const[aperta,setAperta]=useState(false);const[tipo,setTipo]=useState("problema");const[copiato,setCopiato]=useState(false);
+  useEffect(()=>{const f=()=>{setTipo("problema");setCopiato(false);setAperta(true);};window.addEventListener("cpm-segnala1573",f);return()=>window.removeEventListener("cpm-segnala1573",f);},[]);
+  if(!aperta)return null;
+  const testo=testoSegnala1573(tipo);
+  const copia=()=>{const ok=()=>{setCopiato(true);try{(window.__CPM_G1573=window.__CPM_G1573||[]).push({a:"copia",tipo});}catch(_e){}};
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(testo).then(ok,()=>{if(_copiaVecchia1573(testo))ok();});return;}}catch(_e){}
+    if(_copiaVecchia1573(testo))ok();};
+  const scheda=(k,et)=><button data-cpm={"segnala1573-"+k} aria-pressed={tipo===k} onClick={()=>{setTipo(k);setCopiato(false);}} className="cpm-press cpm-focus" style={{flex:"1 1 0",minWidth:0,minHeight:44,padding:"8px 10px",borderRadius:RAD.md,border:"1px solid "+(tipo===k?TH.brandText:TH.divider),background:tipo===k?TH.surface3:"transparent",color:TH.text,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>{et}</button>;
+  return(<Modal open onClose={()=>setAperta(false)} title="Segnala un problema" width={480} z={10001} cpm="segnala1573" pannelloCpm="segnala1573-pannello" foglio
+    footer={<div style={{display:"flex",flexDirection:"column",gap:SP.sm,width:"100%"}}>
+      <Btn data-cpm="segnala1573-copia" onClick={copia} v="primary" fw>{copiato?"✓ Copiato: incollalo dove vuoi":"📋 Copia il testo"}</Btn>
+      <Btn data-cpm="segnala1573-mail" onClick={()=>{try{(window.__CPM_G1573=window.__CPM_G1573||[]).push({a:"mail",tipo});}catch(_e){}mailSegnala1573(tipo);}} v="secondary" fw>✉️ Scrivi una mail</Btn>
+    </div>}>
+    <div style={{display:"flex",gap:SP.sm,marginBottom:SP.md}}>{scheda("problema","🛠️ Problema")}{scheda("idea","💡 Idea")}</div>
+    <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginBottom:SP.sm}}>Mandalo dove preferisci (WhatsApp, Facebook, Instagram o mail), se puoi con una foto dello schermo.</div>
+    <pre data-cpm="segnala1573-testo" style={{margin:0,padding:"10px 12px",borderRadius:RAD.md,background:TH.surface2,border:"1px solid "+TH.divider,color:TH.text,fontFamily:"inherit",fontSize:FS.small,lineHeight:1.45,whiteSpace:"pre-wrap",overflowWrap:"anywhere",userSelect:"text",WebkitUserSelect:"text"}}>{testo.trim()}</pre>
+    <div data-cpm="segnala1573-privacy" style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.4,marginTop:SP.sm}}>🔒 Nessun nome né contatto: solo versione, tipo di telefono e punto del gioco. Non parte niente da solo.</div>
+  </Modal>);
+}
+function _copiaVecchia1573(t){try{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");document.body.removeChild(a);return !!ok;}catch(_e){return false;}}
 function Privacy134({onClose}){
   useEffect(()=>{const f=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();onClose&&onClose();}};window.addEventListener("keydown",f,true);return()=>window.removeEventListener("keydown",f,true);},[onClose]);
   const _mail=_feedbackTo();
@@ -791,6 +813,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti}){
               <Btn v="ghost" onClick={()=>imposta471(false)} style={{flexShrink:0}}>Nascondi</Btn>
             </div>
           </Card>)}
+        {_g1573()&&<Btn data-cpm="segnala1573-opzioni" onClick={apriSegnala1573} v="secondary" fw style={{marginBottom:SP.sm}}>🛠️ Segnala un problema</Btn>}{/* [giro 1573] anche da Opzioni, accanto alla versione */}
         {_g234()&&<div data-cpm="versione234" className="cpm-num" onClick={tocca471} style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'0 0 10px',userSelect:'none',WebkitUserSelect:'none'}}>Versione {GAME_VERSION}</div>}{/* [giro 234 PO-459 · G195-15] la versione si legge anche qui, dove la cerca chi deve segnalarla */}
       </div>
       {privacy134&&<Privacy134 onClose={()=>setPrivacy134(false)}/>}
@@ -1082,6 +1105,10 @@ function App(){
   const[slots,setSlots]=useState([null,null,null]);
   const[currentSlot,setCurrentSlot]=useState(0);
   const[appMsg,setAppMsg]=useState(null);
+  /* [giro 1570] l'avviso del tasto Indietro ha una pillola sua sopra la barra delle schede: come avviso del gioco (Notif) finiva sotto
+     gli altri avvisi della carriera (foto: «Premi di nuovo Indietro» coperto da «Sfida compiuta») e arrivava a pressione gia' fatta */
+  const[avv1570,setAvv1570]=useState(null);const avvT1570=useRef(null);
+  const _avv1570=(t)=>{setAvv1570(t);try{clearTimeout(avvT1570.current);}catch(_e){}avvT1570.current=setTimeout(()=>setAvv1570(null),2600);};
   const[lang,setLang]=useState(()=>safeLS.get("cpm-lang")||"IT");
   const[legacyBonus,setLegacyBonus]=useState(null);
   const toggleLang=()=>{const nl=lang==="IT"?"EN":"IT";setLang(nl);safeLS.set("cpm-lang",nl);const msg=nl==="EN"?"Language: English 🇬🇧":"Lingua: Italiano 🇮🇹";setAppMsg({msg,color:"#1e40af"});setTimeout(()=>setAppMsg(null),2200);};
@@ -1160,10 +1187,33 @@ function App(){
      alla Home, dalla Home si esce, provini/offerte/partita restano dove sono. Solo modalita' app (src/00-head.html). Rosso __CPM_NO_G120. */
   useEffect(()=>{if(typeof window==="undefined"||!window.__CPM_APP_TWA)return;
     window.__CPM_BACK_APP=()=>{
+      /* [giro 1570 · PO-1797, scelta 23/12 «Chiude, mette in pausa, poi esce»] MISURATO (sonda indietro-1570): con una finestra aperta
+         sulla Home della carriera («Dieci anni di te») Indietro rispondeva «exit» senza toccarla e il secondo Indietro chiudeva l'app con
+         la finestra ancora li'; in partita non succedeva niente; l'uscita arrivava senza avviso. Ora, prima delle regole di fase: (1) la
+         finestra in primo piano (role=dialog) si chiude col suo «Chiudi», o col suo UNICO tasto se e' una presa d'atto; una finestra con
+         una scelta (due o piu' tasti, o un tasto di firma/accetta/conferma) resta aperta e l'avviso chiede la risposta; (2) in partita
+         Indietro mette in pausa (se gia' in pausa lo dice); (3) quando la prossima pressione uscira' dall'app, lo si dice. Rosso
+         window.__CPM_NO_G1570 = regole del giro 120 come prima. Guardiano tests/visual/indietro-1570.mjs. */
+      const _g1570=!window.__CPM_NO_G1570;
+      if(_g1570){try{
+        const _vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
+        const _dl=[...document.querySelectorAll('[role="dialog"]')].filter(_vis);const _d=_dl[_dl.length-1];
+        if(_d){const _bt=[..._d.querySelectorAll("button")].filter(_vis);
+          const _x=_bt.find(b=>b.getAttribute("aria-label")==="Chiudi"||/^(chiudi|[×✕])$/i.test((b.textContent||"").trim()));
+          const _unico=_bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(_bt[0].textContent||"")?_bt[0]:null;
+          if(_x||_unico){(_x||_unico).click();return "handled";}
+          _avv1570("Scegli una risposta per chiudere la finestra.");return "stay";}
+        const _p=document.querySelector('[data-cpm="pausa475"]');
+        if(_p&&_vis(_p)){if(_p.getAttribute("aria-pressed")!=="true"){_p.click();return "handled";}
+          _avv1570("Partita in pausa: tocca Riprendi per continuare.");return "stay";}
+      }catch(_e){}}
+      const _esito1570=(()=>{
       if(phase==="career"){const h=window.__CPM_BACK_CAREER;return typeof h==="function"?(h()||"exit"):"exit";}
       if(phase==="create"){setPhase("home");return "handled";}
       if(phase==="home"||phase==="loading")return "exit";
-      return "stay";};});// eslint-disable-line
+      return "stay";})();
+      if(_g1570&&_esito1570==="exit"){try{_avv1570("Premi di nuovo Indietro per uscire dal gioco.");}catch(_e){}}
+      return _esito1570;};});// eslint-disable-line
   useEffect(()=>{try{if(typeof window!=="undefined"&&!window.__CPM_STORE_BUILD)window.__CPM_CUR_SLOT=currentSlot;}catch(_e){}},[currentSlot]);/* [7.332.0] diagnostica: lo slot corrente osservabile dal guardiano trial-persist (mai in store build) */
   const deleteSlot=async(slot)=>{await storage.del(slot);await refreshSlots();};
   const ripristinaSlot=async(slot)=>{const ok=await storage.ripristina(slot);await refreshSlots();
@@ -1225,6 +1275,7 @@ function App(){
   };
   const wrap=ch=>(
     <div className="cpm-root" style={{background:TH.bgGrad,color:TH.text,colorScheme:"dark",/* [G1.6 grafica] i controlli nativi (select/option, scrollbar) seguono il tema: senza color-scheme le <option> restano nere sul fondo scuro (541 nodi a 1,29:1 nella Creazione, tema scuro) */fontFamily:"'Barlow','Segoe UI',sans-serif"}}>
+      {_g1573()&&<Segnala1573/>}{/* [giro 1573] una finestra sola per tutte le fasi */}
       {showIntro&&<IntroCinematic riascolto nome={player&&player.name} avatarId={player&&player.avatarId} onDone={()=>setShowIntro(false)}/>}{/* [7.32.0] replay on-demand sopra ogni fase */}
       {/* [7.331.0 direttiva PO «questo pulsante opzioni deve essere visibile solo nella home e a carriera avviata»]
           il bottone fisso ⚙️ (7.104/7.134) è RIMOSSO da creazione/provini/offerte: Opzioni vive solo nella nav
@@ -1407,6 +1458,7 @@ function App(){
            d'altezza voci da 36 e strisce da 34 (x1,12 di zoom a schermo: 40 e 38): tutto a vista. Rosso __CPM_NO_G1450 = come prima. */`}
       `}</style>
       <Notif msg={appMsg?.msg} color={appMsg?.color}/>
+      {avv1570&&<div data-cpm="indietro1570" role="status" aria-live="polite" style={{position:"fixed",left:"50%",transform:"translateX(-50%)",bottom:"calc(132px + env(safe-area-inset-bottom,0px))",zIndex:10060,maxWidth:"calc(100vw - 32px)",padding:`${SP.sm}px ${SP.lg}px`,borderRadius:RAD.pill,background:TH.surface3,color:TH.text,border:`1px solid ${TH.divider}`,boxShadow:TH.el3,fontSize:FS.small,fontWeight:FW.semibold,textAlign:"center",pointerEvents:"none"}}>{avv1570}</div>}
       <div className="cpm-scroll">{ch}</div>
       {phase==="home"&&<HomeNavBar onImport={importSave} onSettings={()=>setShowSettings(true)}/>}{/* [7.134.0 collaudo PO «riproporre la navbar anche in home con pulsanti diversi»] */}
     </div>

@@ -4,6 +4,7 @@
    girone nasce da solo, le giornate passate senza di te si giocano senza di te, quella giocata col CT resta col tuo risultato; nella
    stagione del torneo le qualificazioni (natTournamentPatch, handler vero) sono le giornate di ritorno e il girone finale pesca
    fuori dal girone di qualificazione; fuori dal girone = nessun torneo. Rosso: CPM_NO_G440=1 (qualificazioni di prima). */
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 import { apri } from './misura-309-sonda.mjs';
 import { sleep } from './lib/harness.mjs';
 const ROSSO = !!process.env.CPM_NO_G440;
@@ -73,7 +74,7 @@ const P = await page.evaluate(() => {
   o.fin = fin;
   return o; });
 console.log('puro', JSON.stringify(P));
-await page.getByText(/^\s*continua/i).last().click().catch(() => {}); await sleep(3500);
+await page.getByText(/^\s*continua/i).last().click().catch(() => {}); await attendiSalvataggio543(page, { motivo: 'cammino-440 r.76' });
 const G = await page.evaluate(() => { try { const p = JSON.parse(localStorage.getItem('cpm-v3')).player; const c = p.cammino440; return c ? { sT: c.sT, tipo: c.tipo, turni: c.turni.map(t => ({ r: t.r, ris: t.ris, tu: !!t.tu, sim: !!t.sim })), log: (p.log || []).filter(l => /qualificazion/i.test(l)).slice(0, 3) } : null; } catch (e) { return 'err ' + e.message; } });
 console.log('gioco', JSON.stringify(G));
 const card = await page.evaluate(() => { const c = document.querySelector('[data-cpm="cammino-440"]'); return c ? { righe: c.querySelectorAll('[data-riga440]').length, esito: c.getAttribute('data-esito440') } : null; });

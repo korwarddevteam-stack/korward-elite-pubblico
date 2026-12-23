@@ -318,3 +318,133 @@ Segnalato da fuori-1165 sulla scena gi7 («Stacco sul primo palo»): col banco c
 ## Giro 1503 PO-1743 ritirato (23/12)
 
 La camera dell'esultanza che guardava dove arriva chi corre verso l'eroe (commit 7eca6eb4 e 19af0cda) è stata tolta. Sulla corsa di prova 51321223903 esultanza-656 andava peggio di prima. badge_tap aveva il 19,5% di fotogrammi coperti, con quota 0,13 (prima 6,3% e 0,028). Lo sguardo in uscita girava a 178 gradi/s, contro un tetto di 90. In locale, a CPU ×8, sembrava migliorare (0-4,6% contro 13,8-17,4%), ma il runner non si comporta così. La copertura dipende dai tempi, e il banco qui non la riproduce come il runner. Il difetto resta aperto, da riprendere misurando sul runner.
+
+## Esultanza su dispositivi lenti: due tentativi sul runner, nessuno tenuto (23/12)
+
+Il difetto c'è, ma solo sul runner. Fra 2,2 e 2,65 s dall'inizio dell'esultanza corale, il compagno del posto 0 arriva al suo posto camminando sulla linea camera-eroe: a 0,8-3 u dall'eroe e 0-0,5 u di lato. Copre l'eroe per 5-8 fotogrammi.
+
+| corsa | coperti (run/badge/airplane) | quota media | esito |
+|---|---|---|---|
+| base 51330964416 | 0,081 · 0,071 · 0,054 | 0,035 · 0,030 · 0,025 | rosso |
+| tentativo 1 (4439ac42): giro attorno fino a 0,5 u | 0,063 · 0,045 · 0,054 | 0,026 · 0,022 · 0,025 | verde |
+| tentativo 2 (d64a11ef): + lato verso cui va la camera | 0,073 · 0,045 · 0 | 0,036 · 0,022 · 0 | rosso |
+
+Fra una corsa e l'altra la differenza è dentro il rumore: il compagno arriva comunque sulla linea, e il giro attorno non lo devia. Entrambi i tentativi sono ritirati. Il passo successivo è capire, sul runner, perché il compagno non segue il punto di passaggio. Serve un testimone col bersaglio del compagno a ogni fotogramma.
+
+## Esultanza su dispositivi lenti, tentativo 3: il compagno entra di fianco (23/12, interruttore provvisorio __CPM_NO_G1506)
+
+**Causa**, misurata col testimone W15 (`window.__CPM_W15`: per ogni compagno del coro a ogni fotogramma il bersaglio, la velocità e lo spostamento fatto da altri scrittori). Il compagno del posto 0 arriva dalla parte della camera, lungo la sua linea: da 20 a 9 u davanti all'eroe, 1-2 u di lato, a 7,9 u/s. Il giro attorno di prima scattava solo sotto 1,1 u di lato, quindi non partiva mai. Su un telefono lento la camera non fa in tempo a girare, e il compagno copre l'eroe per 5-8 fotogrammi.
+
+**Correzione** (src/12, blocco del coro 2112). Se il compagno sta dalla parte della camera, a più di 1 u davanti all'eroe e a meno di 3,2 u dalla linea, corre verso un punto 3,4 u di lato (dal lato dove già sta). Quel punto sta 3 u più vicino all'eroe, al massimo un passo dietro di lui; da lì il compagno va al suo posto. Asse e lato si fissano al primo fotogramma: in una prima stesura il bersaglio girava con la camera dell'abbraccio e la inseguiva, e l'eroe diventava piccolo (0,07 contro 0,27).
+
+**Misure sul runner** (esultanza-656, braccio di confronto `base15` sulla stessa macchina; fotogrammi con un punto coperto per run_to_crowd · badge_tap · airplane):
+| corsa | correzione | base |
+|---|---|---|
+| 51354733554 | 0 · 0 · 0 | 0,063 · 0,063 · 0,072 |
+| 51354762463 | 0 · 0 · 0 | 0,117 · 0,072 · 0,063 |
+
+In entrambe le corse sono verdi esultanza-651, abbraccio-2112 ed esultanze-637. Qui, con la CPU rallentata x6, la base sta a 0,147-0,165 e la correzione fra 0 e 0,064. Resta il caso di chi parte largo e taglia la linea a metà strada (run_to_crowd 0,064): allargare la regola rompeva l'abbraccio (651, 2112 e 637 rossi), quindi è stata lasciata fuori.
+
+Foto: `docs/sviluppo/esultanza-lenti-prima-dopo-412.jpg` (CPU x6, 412 px; prima il 27 copre l'eroe, dopo entra dal lato destro).
+
+## Teste di misura sbagliata nella presentazione (23/12, interruttore provvisorio __CPM_NO_G1505)
+
+**Come l'ho trovato.** Ho fatto il censimento di mani e fluidità sulle 16 scene fuori partita (`mani-1029`, `fluidita-1029`). Mani e dita sono a posto in tutte. `fluidita-1029` segnalava 9 «scatti della testa» di 38-40° nella presentazione, ma erano un errore della sonda: misurava l'angolo fra due quaternioni NON unitari come se lo fossero. Ho corretto la sonda (chiave per osso). Ha però mostrato il difetto vero: dopo il mixer la testa ha norma 1,000, ma al disegno ha norma 0,958-1,066.
+
+**Causa.** La postura della serata (`vita142`, src/16: il raddrizzamento con `metti` e le rotazioni con `giro0`) riporta una rotazione di mondo nello spazio del genitore. Con la corporatura le ossa hanno una scala non uniforme, quindi il quaternione di mondo del genitore non è unitario, e il suo `invert()` (che in three r128 è il coniugato) non è l'inverso. Un quaternione non unitario scala l'osso di |q|²: la testa diventava grande fra 0,92 e 1,14, diversa da un giocatore all'altro. Lo stesso valeva, in misura minore, per bacino, colonna e collo.
+
+**Correzione.** In `metti` e `giro0` si normalizza il quaternione del genitore prima di invertirlo, e il risultato dopo.
+
+**Guardiano** `npm run teste-norma-1505`:
+- verde: in presentazione, spogliatoio e parata le norme di bacino, colonna, collo e testa restano in [0,98 · 1,02];
+- misurato: presentazione 0,996-1,004 (testa 1,000), spogliatoio 1,000-1,013, parata 0,994-1,005;
+- rosso: `__CPM_NO_G1505` riporta la testa a 0,958-1,066.
+
+**Altri controlli verdi qui:** spalle-146, presentazione-225 (in tre gruppi di bracci, perché tutti insieme superano i 10 minuti) e serata-261. serata-261 al primo giro ha dato un gradino al limite all'inizio del saluto (4,3° contro una soglia di 4°); al secondo giro era verde, e anche la base ha un gradino di 3-5,6° sul suo braccio rosso.
+
+Foto: `docs/sviluppo/teste-norma-prima-dopo-412.jpg` (412 px; sotto c'è l'ingrandimento: prima la testa è più grande).
+
+## Braccia che si contorcono (giro 1580 · PO-1807, Antonio 23/12 «al movimento del braccio e relativa posizione umana, in molte scene sembrano contorcersi»)
+
+Censimento con la sonda `braccia-cens-1580.mjs`: per ogni disegno, corpo e lato la piega del gomito nel suo piano, il gomito all'indietro, il polso, le braccia dentro il proprio busto o in quello di un altro, gli scatti. Le scene: 15 montate da sole (presentazione, spogliatoio, festa, infermeria, fisio, firma, ufficio, autografi, parata, spot, ospedale, scuola, beneficenza, bordocampo, ritiro), la cerimonia di campionato e il fischio vero con lo scambio di maglia, coi corpi completi e con quelli di riserva. Nelle scene montate da sole i corpi di riserva non compaiono, perché la scena aspetta i corpi completi.
+
+Il difetto più grande era l'abbraccio dello scambio di maglia. Le mani avevano il bersaglio sulla retta del petto dell'altro, col gomito in basso, e per 2,5 s l'avambraccio destro di entrambi attraversava il busto dell'altro, a 6-8% della larghezza delle spalle dal suo asse. Correzione in `_abbraccio1025` / `_ik1025` (src/12):
+- la destra va sulla scapola sinistra dell'altro, col gomito che passa sopra la spalla;
+- la sinistra va dietro il suo fianco destro, col gomito sotto l'ascella;
+- l'omero ruota sul suo asse finché la cerniera del gomito, quella della posa della clip, non sta nel piano spalla-gomito-mano.
+
+Senza la rotazione dell'omero il gomito si piegava di lato o all'indietro (14-22 fotogrammi per braccio). Dopo la correzione la distanza minima dall'asse del busto dell'altro sale a 0,23 e non resta nessun gomito fuori dal suo piano.
+
+Guardiano unico `npm run braccia-1580`, che gioca tre partite in parallelo:
+- verde: 0 gomiti fuori dal piano, 0 braccia dentro un altro busto;
+- rosso A `__CPM_NO_G1580`: 42 fotogrammi con un braccio dentro un altro busto, minimo 0,064;
+- rosso B `__CPM_NO_G1580B`: 76 gomiti fuori dal piano.
+
+Foto `abbraccio-1580-prima-dopo-412.jpg`. Il codice è in comune con il coro dell'esultanza in partita. Verdi: abbraccio-2112, abbraccio-1279, scambio-1025, scambio-1031, maglia-868, test:logic. `esultanze-577` è rosso anche sulla base («ginocchia577: piedi su 58,4 cm»), non per le braccia.
+
+Restano da guardare:
+- con i corpi di riserva l'abbraccio viene dalla clip, non dall'IK, e il braccio entra ancora nel busto: distanza minima 0,11;
+- autografi: un corpo col gomito fuori dal piano fino a 90° verso i 12 s;
+- parata: polsi a 91-100°;
+- ritiro: due gomiti piegati all'indietro a piega bassa (22-26°).
+
+## Bambini che applaudono a polsi incrociati (giro 1581 · PO-1808)
+
+Strisce di fotogrammi di 17 scene a CPU x4 (sonda `strisce-braccia-1580.mjs`): l'unico difetto netto era l'applauso dei bambini
+in ospedale e a scuola. Causa misurata: il bimbo copia le rotazioni del pilota adulto, ma ha braccia lunghe 1,41 larghezze di
+spalle contro 0,98, quindi le mani passavano oltre il centro (2 bimbi su 3, 122-140 fotogrammi incrociati su 140). `_mani1581`
+(src/16, in coda a `_tieni1108`) riporta la mano alla posizione di lato del pilota con un IK a due ossa. Guardiano
+`npm run mani-bimbi-1581`: verde 0 incroci su 87 fotogrammi, rosso `__CPM_NO_G1581` 64 su 96. Foto
+`bimbi-applauso-1581-prima-dopo-412.jpg`. Vale solo per i bambini: gli adulti che applaudono negli autografi li segue l'altro thread.
+
+## Premiazione della coppa: l'applauso non batte (giro 1582 · PO-1809, Antonio 23/12 «festeggiamenti alla vittoria di una coppa»)
+
+Riprodotto con la premiazione forzata (Coppa Nazionale, corpi accesi, camera del gioco, sonda `coppa-strip-1582.mjs`). Chi suona
+`applauso577` (l'eroe prima del passaggio, i compagni con `ci%3===1`) resta fermo sull'ultimo fotogramma della clip: mani aperte
+all'altezza della gola, gomiti in fuori; nella clip le mani non si toccano mai (distanza minima 0,63 larghezze di spalle, alla fine
+0,79). `_applauso1582` (src/12) porta le mani con l'IK davanti al petto e le fa battere (2,2 battiti al secondo, fase diversa per
+maglia). Misura sui 4 compagni che applaudono: distanza minima 0,24-0,27, mani 0,38 sotto le spalle; rosso `__CPM_NO_G1582`
+0,76-0,77 e mani all'altezza delle spalle. Guardiano `npm run applauso-1582`. Verdi anche festa-composta, premiazione-132,
+passaggio-coppa-137 (al primo giro rosso per un campionamento vuoto dopo l'attesa di memoria, verde al secondo). Foto
+`coppa-applauso-1582-prima-dopo-412.jpg`. Restano: braccia al cielo tutte uguali coi polsi molli, presa della coppa dell'eroe,
+macchie chiare sulle maglie, altre coppe e dopo i rigori.
+
+## Premiazione della coppa: braccia al cielo tutte uguali (giro 1583 · PO-1810)
+
+Misurato con la sonda `cielo-1583.mjs` (premiazione forzata, ossa dei corpi visibili, nel riferimento del corpo): i cinque compagni con
+`cielo577` erano copie (direzioni di omero e avambraccio uguali entro 0,02), omero dritto in su e avambraccio piegato avanti e verso il
+centro di circa 33 gradi, mani aperte e molli (dita a 16 gradi). `_cielo1583` (src/12) dà a ciascuno una posa sua, scelta dal numero di
+maglia con piccole differenze: V a pugni chiusi, un pugno al cielo con l'altro braccio giu', braccia larghe a mani aperte, mani giunte
+sopra la testa. Braccia con l'IK del 1025, polso in linea con l'avambraccio, dita chiuse a pugno attorno all'asse del palmo misurato
+sulle ossa (`_mano1583`, si disfa in testa al fotogramma con `_dis1583`). Pose ferme: un primo tentativo col pugno che spingeva e
+l'applauso sopra la testa portava `festa-composta` (alzata) a 0,057 sul tetto di 0,05 (decisione PO 10/12 «fermi, al più braccia al
+cielo»). Risultato: 4 pose diverse su 5 e 2 corpi col pugno chiuso (dita 138-143 gradi); rosso `__CPM_NO_G1583` 1 posa e nessun pugno.
+Guardiano `npm run cielo-1583`. Verdi festa-composta (alzata 0,000), premiazione-132, passaggio-coppa-137; esultanze-577 rosso per le
+ginocchia come sulla base. Foto `coppa-cielo-1583-prima-dopo-412.jpg`.
+
+## Premiazione della coppa: l'eroe alza il trofeo a braccia rigide (giro 1584 · PO-1811)
+
+Misurato con `alza-1584.mjs` (Coppa Nazionale, corpi accesi, ossa del corpo visibile): con `mx-victory` gomiti a 171 gradi, braccia
+parallele (13 gradi fra gli omeri), spalle tirate su (spalla 0,17 larghezze sopra la base del collo, clavicole a 44 gradi), polsi 24 cm
+sotto i manici e 7 cm fuori dalla base. I manici non si possono raggiungere: con le braccia tese il polso arriva 0,24 u sotto, e la
+coppa non può scendere perché coprirebbe la testa (regola del volto). Quindi la coppa si tiene per la base, come si fa con le coppe
+alzate al cielo: `_alza1584` (src/12) abbassa le clavicole (a metà peso), porta i polsi con l'IK ai lati della base (sul bordo per il
+piatto di campionato), gomiti piegati e in fuori, dita chiuse attorno alla base. Dopo: polsi a 0,6 cm dal punto di presa, gomiti a
+138-143 gradi, 30 gradi fra gli omeri, spalla a 0,08. Guardiano `npm run alza-1584` (rosso `__CPM_NO_G1584`: gomiti 171). Verdi
+coppa-mani-191, premiazione-palco-191, cerimonie-192, premiazione-1186 (da solo; con tre prove in parallelo il costo in fotogrammi
+era sotto soglia). Foto `coppa-alza-1584-prima-dopo-412.jpg`.
+
+## Premiazione della coppa: la «macchia bianca» sul petto dei compagni (giro 1585 · PO-1812)
+
+Guardata da vicino (camera davanti al petto, corpi accesi) e misurata con un disegno a colori-UV (ogni pixel della maglia dice quale
+pixel della sua trama mostra): la macchia bianca bordata di scuro a metà petto sono i pixel 76-79, 151-153 della trama, cioè la scritta
+dello sponsor. Sui tre livelli del corpo (lod0/lod1/lod2, stessi UV) il davanti della maglia ha due strati: fuori (UV u 0,64-0,82,
+normali verso fuori, due pannelli con la cucitura al centro del petto) e la fodera (UV u 0,3 v 0,6, normali verso dentro, 5 mm più
+indietro). Il giro 1090 dipingeva il marchio a (310,622)/1024, che è la fodera: da fuori il marchio non si vedeva mai, e ne usciva solo
+la striscia che passa dalla cucitura (e una seconda di lato). Ora il marchio si dipinge dalla mappa del corpo (angolo attorno al busto,
+altezza, come i motivi del 061), nel fondo della squadra (una volta, non per numero), con 4x4 campioni per texel: finisce sul davanti di
+tutti e due gli strati. Misura (6 compagni): prima scritta 0,6% del petto e forma 0,34-0,41 (striscia alta e stretta); dopo 4,8-6,1% e
+forma 5,4-5,9 (scritta larga), 5 compagni su 6 (il sesto ha il braccio davanti). Rosso `__CPM_NO_G1585`. Guardiano `npm run maglie-1585`.
+Verdi sponsor-1090, kit-061, maglie-numero, nome-maglia-2112, test:logic. Limite: la trama della maglia è a 256 (scelta del 13/12), e sul
+davanti esterno la scritta è alta 5 texel: si legge, morbida. Restano: punte bianche all'orlo (i pantaloncini passano attraverso la
+maglia), puntini color pelle dove il corpo buca la maglia vicino al collo. Foto `coppa-sponsor-1585-prima-dopo-412.jpg`.

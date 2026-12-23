@@ -13,7 +13,10 @@
    e il testimone della ripresa `__CPM_KO207` (riparte dal centro, palla a chi ha subito il gol).
    VERDE: ripresa dal centro, fuori <= 2, hold >= 8. ROSSO (__CPM_NO_SCHIERA27): fuori >= 5 (MISURATO prima della correzione:
    8-10 su 20, battuta dopo 2 passi = 270-470 ms reali, eroe ancora sul dischetto avversario).
-   Uso: node ripartenza-piazzato-27.mjs   (CPM_CASI=rigore,punizione · CPM_SOLO=verde|rosso) */
+   Uso: node ripartenza-piazzato-27.mjs   (CPM_CASI=rigore,punizione · CPM_SOLO=verde|rosso)
+   [giro 1620 PO-1847] CPM_DOPO1620=1 (guardiano `ripartenza-1620`, solo caso compagno): dopo il gol del compagno un avversario tira
+   ancora prima che il tabellone si muova, come il gioco fa da solo in 6 corse su 6 col gol all'11' (seme K0). La sonda lo provoca: appena
+   il rigore e' segnato mette un tiro avversario come «ultimo tiro» del motore. Rosso __CPM_NO_G1620: 6 giocatori fuori posto, 2 passi. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
@@ -24,7 +27,8 @@ const CASI = { rigore: { kind: 'pen', x: 89, y: 50, stile: 'pen_power', intent: 
      un altro seme (fino a 5). Si giudica la battuta del calcio d'inizio dopo il SUO gol, con le stesse soglie del rigore dell'eroe:
      ripresa dal centro con la palla a chi ha subito, fuori <= 2, hold >= 8. Rosso __CPM_NO_G296 = prima della correzione. */
   compagno: { kind: 'pen', x: 89, y: 50, stile: null, intent: 'penalty', compagno: true } };
-const casi = (process.env.CPM_CASI || 'rigore,punizione,compagno').split(',');
+const D1620 = process.env.CPM_DOPO1620 === '1';
+const casi = D1620 ? ['compagno'] : (process.env.CPM_CASI || 'rigore,punizione,compagno').split(',');
 const bracci = process.env.CPM_SOLO ? [process.env.CPM_SOLO] : ['verde', 'rosso'];
 const srv = await startServer(); const b = await launchBrowser(); const esito = {};
 
@@ -44,7 +48,7 @@ async function giro(caso, braccio, tent) {
        premio E dietro ai compagni nella gerarchia (tiro e mentalita' 50: punteggio sotto 10, il primo compagno attaccante sta a 10-14). */
     pl.stats = { ...(pl.stats || {}), tiro: 50, 'mentalità': 50 }; }
   if (caso === 'rigore' && !process.env.CPM_SENZA_PREMIO272) pl.premiPatto227 = { ...(pl.premiPatto227 || {}), rig: pl.club.id };
-  await page.addInitScript(s => { window.__CPM_GLB = false; window.__CPM_REC = true; if (s.r === 'rosso') { if (s.c296) window.__CPM_NO_G296 = 1; else window.__CPM_NO_SCHIERA27 = 1; } localStorage.setItem('cpm-match-speed', '1'); const c = { ...s }; delete c.r; delete c.c296; localStorage.setItem('cpm-v3', JSON.stringify(c)); }, { ...sv, r: braccio, c296: !!C.compagno });
+  await page.addInitScript(s => { window.__CPM_GLB = false; window.__CPM_REC = true; if (s.r === 'rosso') { if (s.d1620) window.__CPM_NO_G1620 = 1; else if (s.c296) window.__CPM_NO_G296 = 1; else window.__CPM_NO_SCHIERA27 = 1; } localStorage.setItem('cpm-match-speed', '1'); const c = { ...s }; delete c.r; delete c.c296; delete c.d1620; localStorage.setItem('cpm-v3', JSON.stringify(c)); }, { ...sv, r: braccio, c296: !!C.compagno, d1620: D1620 });
   try {
     await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
     await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 60000 }); await sleep(1200);
@@ -66,9 +70,12 @@ async function giro(caso, braccio, tent) {
              provoca): l'esito del SOLO rigore del compagno, gia' diretto nello specchio, diventa gol nel momento in cui parte. */
           if (C.compagno && C.provoca && !M._S.poss.__t296) { const P = M._S.poss; P.__t296 = 1; let v = P.esito; Object.defineProperty(P, 'esito', { configurable: true, enumerable: true, get() { return v; }, set(x) { const u = M._S._ultTiro191; if (window.__CPM_DADO296 && x && x !== 'goal' && u && u.intent === 'penalty' && u.lato === 'home' && !u.eroe) { window.__CPM_DADO296 = 0; window.__CPM_PROV296 = x; v = 'goal'; } else v = x; } }); }
           if (C.compagno && C.provoca) window.__CPM_DADO296 = 1;
-          M.chiedi.piazzato({ kind: C.kind, x: C.x, y: C.y, lato: 'home', batt: M.HERO, hold: 3 }); }, { ...C, provoca: !!C.compagno && tent >= 2 });
+          M.chiedi.piazzato({ kind: C.kind, x: C.x, y: C.y, lato: 'home', batt: M.HERO, hold: 3 }); }, { ...C, provoca: !!C.compagno && (D1620 || tent >= 2) });
         fase = 'chiesto';
-      } else if (C.compagno && fase === 'chiesto' && s.ult && s.ult.intent === 'penalty' && s.ult.lato === 'home' && s.ult.min >= minChiesto) { tiro296 = s.ult; fase = 'calciato'; /* [giro 296] il rigore e' partito dal piede di chi ha scelto il motore */
+        if (D1620) await page.evaluate(() => { if (window.__T1620) return; window.__T1620 = setInterval(() => { const M = window.__CPM_MOTORE_OBJ && window.__CPM_MOTORE_OBJ(), u = M && M._S._ultTiro191;
+          if (!window.__VISTO1620 || !u || u.intent !== 'penalty' || M._S.poss.esito !== 'goal') return;
+          clearInterval(window.__T1620); u.esito = 'goal'; M._S._ultTiro191 = { min: u.min, tick: u.tick + 1, lato: 'away', eroe: false, intent: 'shot', esito: 'wide', nome: 'PROVA', to: { x: 0, y: 60 }, from: { x: 26, y: 41 } }; window.__SOST1620 = { casa: window.__CPM_SCORE().home }; }, 20); });
+      } else if (C.compagno && fase === 'chiesto' && s.ult && s.ult.intent === 'penalty' && s.ult.lato === 'home' && s.ult.min >= minChiesto) { tiro296 = s.ult; fase = 'calciato'; if (D1620) await page.evaluate(() => { window.__VISTO1620 = 1; }); /* [giro 296] il rigore e' partito dal piede di chi ha scelto il motore */
       } else if (C.compagno && fase === 'calciato' && s.golCasa > gol0) { fase = 'gol'; nKo27 = s.ko27; nKo207 = s.ko207; tGol = Date.now(); await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 2071, policy: 'seeded', tickMs: 150 }));
       } else if (C.compagno && fase === 'calciato' && s.ph === 'playing' && s.min >= tiro296.min + 2 && s.golCasa === gol0) { break; /* rigore del compagno senza gol: si ritenta con un altro seme */
       } else if (!C.compagno && fase === 'chiesto' && s.intent === C.intent && s.ph === 'hl_choose') {
@@ -82,7 +89,7 @@ async function giro(caso, braccio, tent) {
       await sleep(100);
     }
     const W = await page.evaluate(() => ({ ko27: (window.__CPM_KO27 || []).slice(), ko207: (window.__CPM_KO207 || []).slice() }));
-    const fine = await page.evaluate(() => ({ ph: window.__CPM_PHASE(), min: window.__CPM_CLOCK(), sc: window.__CPM_SCORE(), ev: (window.__CPM_EV ? window.__CPM_EV() : []).filter(e => e.ev === 'goal').map(e => e.src + '@' + e.min), oc: window.__CPM_OUTCOME ? window.__CPM_OUTCOME.outKind : null, provocato296: window.__CPM_PROV296 || null, ponte257: (() => { try { return window.__CPM_MOTORE_OBJ().stato().conta.ponte257 || 0; } catch (e) { return null; } })() }));/* [giro 272] quante volte il ponte ha negato il dischetto all'eroe (giro 257) */
+    const fine = await page.evaluate(() => ({ ph: window.__CPM_PHASE(), min: window.__CPM_CLOCK(), sc: window.__CPM_SCORE(), ev: (window.__CPM_EV ? window.__CPM_EV() : []).filter(e => e.ev === 'goal').map(e => e.src + '@' + e.min), oc: window.__CPM_OUTCOME ? window.__CPM_OUTCOME.outKind : null, provocato296: window.__CPM_PROV296 || null, sost1620: window.__SOST1620 || null, ponte257: (() => { try { return window.__CPM_MOTORE_OBJ().stato().conta.ponte257 || 0; } catch (e) { return null; } })() }));/* [giro 272] quante volte il ponte ha negato il dischetto all'eroe (giro 257) */
     const bat = fase === 'battuta' ? (W.ko27[nKo27] || null) : null, rip = W.ko207.slice(nKo207).find(k => k.fine === 'kickoff' || k.dopo === 'kickoff') || W.ko207[W.ko207.length - 1] || null;
     return { caso, braccio, fase, fine, nChieste, tiro296, stile: stile && (stile.label || stile.err), battuta: bat, ripresa: rip ? { lato: rip.lato, fine: rip.fine || rip.dopo, palla: rip.pallaFine || rip.palla, sch: rip.sch, eroe: rip.eroe, scena: rip.scena, rig296: rip.rig296, min: rip.min } : null, ko207: W.ko207.slice(nKo207).map(k => ({ min: k.min, sch: k.sch, scena: k.scena, eroe: k.eroe, rig: k.rig296, fine: k.fine || k.dopo })), errs: errs.slice(0, 2) };
   } catch (e) { return { caso, braccio, fase: 'errore ' + String(e.message || e).slice(0, 120) }; }
@@ -95,7 +102,7 @@ for (const caso of casi) for (const br of bracci) {
      entra mentre il motore e' ancora in scena, la ripresa schiera i ventidue per la regola del giro 27 (`sch` da `scena`) in ENTRAMBI i
      bracci: il rosso usciva «fuori 0» (il difetto non si vede) e il verde passava senza aver esercitato la correzione del 296. Quella corsa
      ora e' «non valida» e si ritenta con il tentativo successivo, come gia' si faceva col rigore parato. Nessuna soglia cambiata. */
-  const valida = (r) => !!(r && r.battuta && (!CASI[caso].compagno || (r.ripresa && r.ripresa.scena === false && r.ripresa.eroe === false)));
+  const valida = (r) => !!(r && r.battuta && (!CASI[caso].compagno || (r.ripresa && r.ripresa.scena === false && r.ripresa.eroe === false && (!D1620 || (r.fine.sost1620 && r.fine.sost1620.casa < r.fine.sc.home)))));
   let r = null; for (let t = 0; t < (CASI[caso].compagno ? 6 : 3); t++) { r = await giro(caso, br, t); console.log(`${caso} ${br} tentativo ${t + 1}: ${JSON.stringify(r)}`); if (valida(r)) break;
     if (r && r.battuta) { console.log(`  (tentativo ${t + 1} non valido: gol del compagno caduto in scena o dopo un gol dell'eroe in scena — si ritenta)`); r = { ...r, battuta: null, fase: 'non valido (gol in scena)' }; } }
   esito[caso + '/' + br] = r;

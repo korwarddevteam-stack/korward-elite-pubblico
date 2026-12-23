@@ -141,7 +141,11 @@ const Suggerimento929=({k,onChiudi,dentro=false,sopra=false})=>{/* sopra: la nuv
     <div data-cpm="sugg929-nuvola" style={{width:"100%",maxWidth:380,background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:SP.lg,textAlign:"left"}}>
       <div style={{display:"flex",gap:SP.sm,alignItems:"center",marginBottom:SP.sm}}><span aria-hidden="true" style={{fontSize:FS.title,lineHeight:1}}>{t.icona}</span><b style={{fontSize:FS.bodyLg,fontWeight:FW.black,lineHeight:1.25}}>{t.titolo}</b></div>
       <div style={{fontSize:FS.body,lineHeight:1.5,color:TH.text}}>{t.testo}</div>
-      <div data-cpm="sugg929-chiudi" style={{marginTop:SP.md,fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textAlign:"center",letterSpacing:"0.04em"}}>Tocca per continuare</div>
+      {/* [giro 1574 · PO-1801] «Tocca per continuare» e' un TASTO vero (era un testo): col tasto Indietro di Android la regola del giro 1570
+         trovava una finestra senza tasti e diceva «Scegli una risposta per chiudere la finestra», lasciando il tester nuovo bloccato sul suo
+         primo suggerimento; da tastiera non si raggiungeva. Il clic risale alla nuvoletta e la chiude una volta sola. Rosso __CPM_NO_G1574. */}
+      {(typeof window!=='undefined'&&window.__CPM_NO_G1574)?<div data-cpm="sugg929-chiudi" style={{marginTop:SP.md,fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textAlign:"center",letterSpacing:"0.04em"}}>Tocca per continuare</div>
+      :<button type="button" data-cpm="sugg929-chiudi" className="cpm-focus" style={{display:"block",width:"100%",minHeight:44,marginTop:SP.sm,padding:0,background:"none",border:"none",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textAlign:"center",letterSpacing:"0.04em"}}>Tocca per continuare</button>}
     </div></div>;
 };
 /* [giro 531 · PO-728, foto PO 01/12 «evita Scroll»] LE FINESTRE-DIALOGO STANNO IN UNA SCHERMATA. Nel confronto col procuratore (e nel
@@ -3020,6 +3024,17 @@ function _carica1552(url,onLoad,onProg,onErr){const ld=new THREE.GLTFLoader();co
   .then(ab=>ab,()=>null).then(ab=>{if(!ab){ld.load(url,onLoad,onProg,onErr);return;}
     try{(window.__CPM_GZ1552N=window.__CPM_GZ1552N||{})[url]=ab.byteLength;}catch(_e){}
     try{ld.parse(ab,THREE.LoaderUtils.extractUrlBase(url),onLoad,onErr);}catch(e){onErr(e);}});}
+/* [giro 1611 · PO-1838, Antonio 23/12 «al movimento del braccio... in molte scene sembrano contorcersi»] LA CORSA NON SI FERMA A OGNI PASSO.
+   Le clip del pacchetto dei corpi hanno la prima chiave a 1/24 di secondo, non a zero: quando il giro ricomincia la posa resta ferma 0,042 s
+   e poi riparte di colpo. MISURATO (braccia-passi-1610, ritiro, passi di 1/30 s): braccia e gambe di chi corre fanno un fotogramma fermo e poi
+   uno scatto di 11-14 gradi a ogni falcata (ogni 0,7 s). Nelle clip che girano in tondo (passo, corsa, passi di lato e all'indietro) il primo e
+   l'ultimo fotogramma sono la stessa posa: si tolgono quei 0,042 s in testa. Le altre clip (gesti) non si toccano: i loro tempi di contatto
+   sono tarati cosi'. Rosso window.__CPM_NO_G1611. */
+function _giro1611(g){if(typeof window!=='undefined'&&window.__CPM_NO_G1611)return 0;let n=0;
+  for(const c of (g&&g.animations)||[]){if(!/^(walk|jog|jogging|jog-back|running|recovery-run|strafe-left|strafe-right)$/.test(c.name))continue;
+    let t0=Infinity;for(const t of c.tracks)t0=Math.min(t0,t.times[0]);if(!(t0>0.001&&t0<0.06))continue;
+    for(const t of c.tracks)t.times=t.times.map(x=>x-t0);c.resetDuration();n++;}
+  return n;}
 function loadGLB(url){
   // [7.8.1 collaudo PO «mai burattini»] NON cachare i FALLIMENTI: prima un errore transitorio (rete mobile
   //   durante il prefetch al boot) restava cachato come promise RIFIUTATA → ogni retry (incluso il caricamento
@@ -3028,7 +3043,7 @@ function loadGLB(url){
   if(!_glbCache[url])_glbCache[url]=new Promise((res,rej)=>{
     if(typeof THREE.GLTFLoader==='undefined'){rej(new Error('no GLTFLoader'));return;}
     _carica1552(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e233){}/* [ottimizzazione memoria 12/12, rosso __CPM_NO_GLBP] il modello in cache teneva il suo lettore (g.parser) e con lui il file GLB intero
-      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
+      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/cgtrader/i.test(url))_giro1611(g);}catch(_e1611){}try{if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
   }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});
   return _glbCache[url];
 }
@@ -3794,7 +3809,7 @@ function deriveHL(sit,act){
        la regex sul testo resta solo dove il dato tace. */
     const _itP=sit&&sit.intent;
     pattern=(_itP==="through")?"THROUGH_BALL":(_itP==="switch")?"SWITCH":(_itP==="onetwo")?"COMBINATION"
-      :/filtrante|imbucata|profond|scavalc/.test(lbl)?"THROUGH_BALL":/scarico|cambia campo|allarg|ribalt|fascia|sventagliat/.test(lbl)?"SWITCH":"COMBINATION";/* [7.784.0] due consegne arrivate qui dalla regola sopra avevano il pattern sbagliato per assenza di parola: «Missile a SCAVALCARE la difesa» e' un lancio in profondita' (THROUGH_BALL), la «SVENTAGLIATA improvvisa» e' un cambio di fronte (SWITCH). Senza queste due parole finivano entrambe su COMBINATION, cioe' un uno-due corto. */
+      :/filtrante|imbucata|profond|scavalc/.test(lbl)?"THROUGH_BALL":(/scarico|cambia campo|allarg|ribalt|fascia|sventagliat/.test(lbl)&&!(/^\W*scarico a \S.* libero$/i.test(String(lbl).trim())&&!(typeof window!=="undefined"&&window.__CPM_NO_G1493)))?"SWITCH"/* [giro 1493 PO-1720] «Scarico a X libero» (opzione del motore, src/04) e' un appoggio al compagno NOMINATO, non un cambio di gioco: era SWITCH per la parola «scarico» e il 3D mandava il pallone al largo sul lato debole a 20 u da X (seme 107). Ora COMBINATION: il ricevente lo dichiara il motore (B4). Rosso __CPM_NO_G1493 */:"COMBINATION";/* [7.784.0] due consegne arrivate qui dalla regola sopra avevano il pattern sbagliato per assenza di parola: «Missile a SCAVALCARE la difesa» e' un lancio in profondita' (THROUGH_BALL), la «SVENTAGLIATA improvvisa» e' un cambio di fronte (SWITCH). Senza queste due parole finivano entrambe su COMBINATION, cioe' un uno-due corto. */
   }// 5.43.3: SWITCH = scarico/cambio gioco → palla diagonale verso un compagno sulla fascia (distinto dal passaggio verticale)
   const pre=(act&&(type==="shot"||type==="pass"||type==="cross"))?hlPreDribble(lbl):null;/* [7.999.145 PO-068] dribbling di preparazione */
   return{type,pattern,variant,pre};

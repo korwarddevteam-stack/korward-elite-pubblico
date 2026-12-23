@@ -32,6 +32,23 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 23/12 | 7.999.667 giri 1592 (gomito), 1585 (sponsor sul petto), 1616 (festa), 1575 (testo grande), 1576 (avviso post), 1564 (ingresso dalla panchina), 1623 (portiere), 1605-1608 (testi, presidente) | gate completo verde su 64d6b546 |
+| 23/12 | 7.999.666 giri 1584 (coppa per la base), 1613 (autografi), 1614 (parata pullman), 1615 (colori maglie), 1603-1604 (testi), 1620-1622 (ripartenza dopo rigore, tiro fuori, controlli) | gate completo verde su 7a6072c8 |
+| 23/12 | 7.999.665 giri 1591 (braccia nei cambi di gesto), 1581-1583 (scene fuori partita), 1610-1612 (braccia, corsa, volto), 1563 (finale persa ai rigori), 1602 (primo anno da pro), 1630 (peso modelli) | gate completo verde su 8d88dbd7 |
+| 23/12 | 7.999.664 giri 1590 (disappunto senza mazza), 1562 (rigori a oltranza), 1574 (Indietro nei suggerimenti), 1601 (Primavera e primo anno da pro), controlli | gate completo verde su 2645aa59 |
+| 23/12 | 7.999.663 giri 1572, 1573 (Segnala un problema, Play/privacy), 1552 (gzip), 1580 (braccia) | gate completo verde su 14006221 |
+| 23/12 | 7.999.662 giri 1561 (premiazione), 1559, 1600 (prestiti) | gate completo verde su e5fdb887 |
+| 23/12 | 7.999.661 giri 1570 (Indietro di Android), 1571, 1498, 1558 | gate completo verde su 4dd835b2 |
+| 23/12 | 7.999.660 giri 1519 (forma verso 70), 1551, 1497, 1557 | gate completo verde su 3359052b |
+| 23/12 | 7.999.659 giri 1505 (teste presentazione), 1560 (esultanza telefono lento) | gate completo verde su f1cf04b4 |
+| 23/12 | 7.999.658 giri 1496, 1518 (cinque scelte di Antonio), 1548, 1550, 1555-1556 | gate completo verde su 2073cde4 |
+| 23/12 | 7.999.657 giro 1449 targhetta del nome | gate completo verde su e43c6c5e |
+| 23/12 | 7.999.656 giri 1495, 1516, 1547, esultanza, 1529 | gate completo verde su 10d3b96d; vincitore-2112 e intercetto-291 verdi |
+| 23/12 | 7.999.655 giri 1545, 1546, 1504, 1494, 1528 | gate completo verde su e9f30ebe; vincitore-2112 e intercetto-291 verdi su Actions |
+| 23/12 | 7.999.654 giri 1493, 1448, 1543-1544 | gate completo verde su 344320f7 |
+| 23/12 | 7.999.653 giri 1492, 1541, 1542 e controlli | gate completo verde su b1553573 |
+| 23/12 | 7.999.652 giri 1540, 1527 e controlli | gate completo verde su 0b7092c5 |
+| 23/12 | 7.999.651 giri 1447, 1491, 1538 e controlli | gate completo verde su f6f1bc12 |
 | 23/12 | 7.999.650 giri 1289, 1490, 1535-1537 | gate completo verde su 919fe807 |
 | 23/12 | 7.999.649 giri 1288, 1525, 1532-1534 (ritirato il 1503) | gate completo verde su 7c05a478 |
 | 23/12 | 7.999.648 giri 1503, 1514, 1531-1533, 1522-1524 | gate completo verde su df045bac |
