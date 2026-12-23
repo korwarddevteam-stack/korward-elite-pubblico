@@ -1554,7 +1554,8 @@
     "ingresso-1439": "node ingresso-1439.mjs && CPM_ROSSO=1 node ingresso-1439.mjs",
     "nomi-1438": "node nomi-1438.mjs && CPM_ROSSO=1 node nomi-1438.mjs",
     "laterale-1450": "node laterale-1450.mjs && CPM_ROSSO=1 node laterale-1450.mjs",
-    "orizzontale-1452": "node orizzontale-1452.mjs && CPM_ROSSO=1 node orizzontale-1452.mjs"
+    "orizzontale-1452": "node orizzontale-1452.mjs && CPM_ROSSO=1 node orizzontale-1452.mjs",
+    "aiuto-1456": "node aiuto-1456.mjs && CPM_ROSSO=1 node aiuto-1456.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
