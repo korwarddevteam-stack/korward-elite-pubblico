@@ -25,7 +25,7 @@ async function braccio(rosso) {
     await sleep(600);
     await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_FORCE_KIND = 'saved'; window.__CPM_RESOLVE(0); });
     const S = []; const t0 = Date.now();
-    while (Date.now() - t0 < 14000) {
+    while (Date.now() - t0 < 90000) {/* giro 1325: si aspetta la FINE della scena (fase playing), il tetto di parete e solo una sicurezza: a 14 s la scena lenta veniva tagliata col pallone ancora in volo */
       const s = await page.evaluate(() => { try { const bb = window.__CPM_BALL(); const B = { x: bb.x - 50, y: bb.worldY, z: (bb.y - 50) * 0.68 };
         const g = window.__CPM_GLBPOSE675().gk; const k = window.__CPM_AV1029()[g.i]; const v = new k.root.position.constructor(); let hd = 1e9, hy = -9;
         (k.visualRoot || k.root).traverse(o => { if (o.isBone && /^hand_[lr]$/i.test(o.name)) { o.getWorldPosition(v); hy = Math.max(hy, v.y); hd = Math.min(hd, Math.hypot(v.x - B.x, v.y - B.y, v.z - B.z)); } });
