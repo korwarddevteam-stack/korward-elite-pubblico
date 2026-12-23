@@ -695,6 +695,7 @@
     "zero-288": "node zero-288.mjs",
     "folla": "node folla-129.mjs",
     "folla-499": "node folla-499.mjs",
+    "folla-1670": "node folla-1670.mjs",
     "folla-1312": "CPM_PROVA_ROSSO=1 node folla-1312.mjs",
     "presentazione-1313": "CPM_PROVA_ROSSO=1 node presentazione-1313.mjs",
     "segni-866": "node segni-866.mjs",
