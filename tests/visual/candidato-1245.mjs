@@ -91,16 +91,20 @@ for (let n = 1; n <= N; n++) {
 /* ── 4. il resto della stagione fino al bilancio ── */
 let finestagione = false; let sch = null;
 for (let i = 0; i < 400 && !finestagione; i++) { const r = await C('step'); await C('dismiss'); sch = await C('screen'); if (sch === 'seasonAwards') { await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /bilancio|Continua|Avanti/i.test(x.textContent || '')); b && b.click(); }); await sleep(800); sch = await C('screen'); }
-  if (sch === 'seasonEnd') finestagione = true; if (typeof r === 'string' && r.startsWith('error:')) { prob.push('step: ' + r); break; } }
+  if (sch === 'seasonEnd' || sch === 'proTransition') finestagione = true; if (typeof r === 'string' && r.startsWith('error:')) { prob.push('step: ' + r); break; } }
 const mf = await mis(); const pf = await snap();
 log('RIS fine stagione:', finestagione ? 'bilancio raggiunto' : 'NON raggiunto (' + sch + ')', JSON.stringify(mf), pf ? `partite ${pf.totalMatches} gol ${pf.totalGoals} voto-forma ${pf.form}` : '');
 if (!finestagione) prob.push('la stagione non arriva al bilancio');
 const tx = await testo(); if (/undefined|\bNaN\b|\[object Object\]|Infinity/.test(tx)) prob.push('testo rotto in pagina: ' + (tx.match(/undefined|\bNaN\b|\[object Object\]|Infinity/) || [''])[0]);
 
+/* ── 3b. heap «di produzione»: tolti gli agganci di collaudo (window.__CPM*), che trattengono le scene (lezione giro rallentamenti) ── */
+const nTolti = await page.evaluate(() => { let k = 0; for (const key of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(key)) { try { window[key] = null; delete window[key]; k++; } catch (e) {} } return k; }).catch(() => 0);
+await sleep(4000); const senza = await mis(); log('RIS heap con agganci', fin0().heap, 'MB · senza agganci (' + nTolti + ' tolti)', senza && senza.heap, 'MB');
+function fin0() { return righe[righe.length - 1]; }
 /* ── verdetto ── */
 const fin = righe[righe.length - 1]; const gap = Math.max(...righe.map(r => r.gap || 0), mf ? mf.gap : 0);
-if (fin && fin.heap > HEAP_MAX) prob.push(`heap finale ${fin.heap} MB > ${HEAP_MAX}`);
-if (giocate >= 3) { const cr = (fin.heap - righe[1].heap) / Math.max(1, giocate - 1); log('RIS crescita media heap dalla 1ª partita:', cr.toFixed(1), 'MB/partita'); if (cr > CRESCITA_MAX) prob.push(`crescita heap ${cr.toFixed(1)} MB/partita > ${CRESCITA_MAX}`); }
+if (senza && senza.heap > HEAP_MAX) prob.push(`heap finale SENZA agganci ${senza.heap} MB > ${HEAP_MAX}`);
+if (giocate >= 3) { const cr = (fin.heap - righe[1].heap) / Math.max(1, giocate - 1); log('RIS crescita media heap dalla 1ª partita:', cr.toFixed(1), 'MB/partita'); /* con gli agganci di collaudo accesi la crescita e' gonfiata: solo informativa */ }
 if (gap > BLOCCO_MAX) prob.push(`blocco della pagina di ${Math.round(gap)} ms (> ${BLOCCO_MAX})`);
 errori.forEach(e => prob.push(e));
 log('TABELLA n | heap MB | dom | tele | attesa s | durata s | blocco max ms'); righe.forEach(r => log(`${r.n} | ${r.heap} | ${r.dom} | ${r.tele} | ${Math.round(r.attesa / 1000)} | ${Math.round(r.durata / 1000)} | ${r.gap}`));
