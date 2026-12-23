@@ -330,3 +330,19 @@ Il difetto c'è, ma solo sul runner. Fra 2,2 e 2,65 s dall'inizio dell'esultanza
 | tentativo 2 (d64a11ef): + lato verso cui va la camera | 0,073 · 0,045 · 0 | 0,036 · 0,022 · 0 | rosso |
 
 Fra una corsa e l'altra la differenza è dentro il rumore: il compagno arriva comunque sulla linea, e il giro attorno non lo devia. Entrambi i tentativi sono ritirati. Il passo successivo è capire, sul runner, perché il compagno non segue il punto di passaggio. Serve un testimone col bersaglio del compagno a ogni fotogramma.
+
+## Esultanza su dispositivi lenti, tentativo 3: il compagno entra di fianco (23/12, interruttore provvisorio __CPM_NO_G15YY)
+
+**Causa**, misurata col testimone W15 (`window.__CPM_W15`: per ogni compagno del coro a ogni fotogramma il bersaglio, la velocità e lo spostamento fatto da altri scrittori). Il compagno del posto 0 arriva dalla parte della camera, lungo la sua linea: da 20 a 9 u davanti all'eroe, 1-2 u di lato, a 7,9 u/s. Il giro attorno di prima scattava solo sotto 1,1 u di lato, quindi non partiva mai. Su un telefono lento la camera non fa in tempo a girare, e il compagno copre l'eroe per 5-8 fotogrammi.
+
+**Correzione** (src/12, blocco del coro 2112). Se il compagno sta dalla parte della camera, a più di 1 u davanti all'eroe e a meno di 3,2 u dalla linea, corre verso un punto 3,4 u di lato (dal lato dove già sta). Quel punto sta 3 u più vicino all'eroe, al massimo un passo dietro di lui; da lì il compagno va al suo posto. Asse e lato si fissano al primo fotogramma: in una prima stesura il bersaglio girava con la camera dell'abbraccio e la inseguiva, e l'eroe diventava piccolo (0,07 contro 0,27).
+
+**Misure sul runner** (esultanza-656, braccio di confronto `base15` sulla stessa macchina; fotogrammi con un punto coperto per run_to_crowd · badge_tap · airplane):
+| corsa | correzione | base |
+|---|---|---|
+| 51354733554 | 0 · 0 · 0 | 0,063 · 0,063 · 0,072 |
+| 51354762463 | 0 · 0 · 0 | 0,117 · 0,072 · 0,063 |
+
+In entrambe le corse sono verdi esultanza-651, abbraccio-2112 ed esultanze-637. Qui, con la CPU rallentata x6, la base sta a 0,147-0,165 e la correzione fra 0 e 0,064. Resta il caso di chi parte largo e taglia la linea a metà strada (run_to_crowd 0,064): allargare la regola rompeva l'abbraccio (651, 2112 e 637 rossi), quindi è stata lasciata fuori.
+
+Foto: `docs/sviluppo/esultanza-lenti-prima-dopo-412.jpg` (CPU x6, 412 px; prima il 27 copre l'eroe, dopo entra dal lato destro).
