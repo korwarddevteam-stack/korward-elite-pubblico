@@ -14751,6 +14751,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              dalle passate di separazione fra corpi vicini — 0,62 u di passo in barriera e' meno della loro distanza minima) */
           W.pos.forEach((v,m)=>{if(m===_km||m===_gkS)return;_snap926(m,v[0],v[1],Math.atan2(_bx-v[0],_bz-v[1]));});
           let _u=(now-sr.current._p926T0)/1000-0.6;/* la linea del tempo parte dopo lo stacco (0,52 s), come il rigore del giro 191 */
+          if(!(typeof window!=='undefined'&&window.__CPM_NO_G1441)){let _c41=sr.current._sov1441;/* [giro 1441] come il rigore di sola visione: passi da 0,25 s al massimo */
+            if(!_c41||_c41.k!==_k.key)_c41=sr.current._sov1441={k:_k.key,u:Math.min(0.25,Math.max(0,(now-sr.current._p926T0)/1000)),t:now};
+            else{_c41.u+=Math.min(0.25,Math.max(0,(now-_c41.t)/1000));_c41.t=now;}
+            _u=_c41.u-0.6;}
           /* esito del motore -> dove arriva il pallone */
           const _zM=((+_pz.ty)-50)*0.68;let _tx,_ty,_tz;const _e=_k.esito;
           if(_k.scored){_tx=48.9;_ty=1.35;_tz=clamp(_zM,-2.8,2.8);}
@@ -14801,7 +14805,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(sr.current.ball)sr.current.ball.position.set(_bp[0],_bp[1],_bp[2]);
           sr.current._b926=_bp;
           sr.current._cam926=[_bx-_ux*11+_qx*0.2,4.6,_bz-_uz*11+_qz*0.2,_bx+_ux*13,0.2,_bz+_uz*13];/* 11 u dietro il pallone, quasi sulla sua retta verso la porta (misurato: 8,6 u dietro, il pallone stava sul bordo basso del quadro; 1,2 u dal lato opposto al battitore, il battitore stava a ndc 0,9, sul bordo destro) */
-          sr.current._u926=_u;sr.current._fd926=_fd;
+          sr.current._u926=_u;sr.current._fd926=_fd;if(P.cineBusy&&P.cineBusy.current)P.cineBusy.current.vis1441={k:_k.key,u:_u,arr:1.1+_fd};/* [giro 1441 PO-1668] idem per la punizione del compagno */
         } else
         if(P.shootout){
           const _bl=sr.current.ball;const _k=P.shootout.kick;
@@ -14866,7 +14870,16 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              if(!_W191.__CPM_NO_G191D)sr.current.players.forEach((pp,ii)=>{const s0=(P.allPlayers||[])[ii];if(!s0||!s0.gk||!pp.mesh||pp.mesh===_gkS)return;_snap191(pp.mesh,-8,(!_no58&&s0.team==='away')?-14:14);});}
           }
           if(_k&&sr.current._soT0!=null){
-            let _u=(now-sr.current._soT0)/1000-(+sr.current._sh191||0);/* [giro 191 B] la linea del tempo del rigore parte dopo lo stacco */const _km=sr.current._soKicker||hero;
+            let _u=(now-sr.current._soT0)/1000-(+sr.current._sh191||0);/* [giro 191 B] la linea del tempo del rigore parte dopo lo stacco */
+            /* [giro 1441 PO-1668 — rosso __CPM_NO_G1441] NELLA SCENA DI SOLA VISIONE LA LINEA DEL TEMPO AVANZA A PASSI. Misurato (sonda-rigore-139
+               con la CPU x4, Chrome 161): il 3D della visione nasce col rigore e il suo SECONDO fotogramma arriva 6 s dopo il primo (u 5,7):
+               sull'orologio da parete il calcio era gia' finito, a schermo il pallone era in rete senza rincorsa ne' volo. Qui (solo visione,
+               mai la lotteria, che resta legata ai tempi del tabellino) ogni fotogramma fa avanzare la linea del tempo al massimo di 0,25 s:
+               a 60 fps identica all'orologio; su un telefono che s'impunta il calcio si vede a passi, e l'esito in pagina lo aspetta (src/15). */
+            if(P.shootout.visione&&!(typeof window!=='undefined'&&window.__CPM_NO_G1441)){let _c41=sr.current._sov1441;
+              if(!_c41||_c41.k!==_k.key)_c41=sr.current._sov1441={k:_k.key,u:Math.min(0.25,Math.max(0,(now-sr.current._soT0)/1000)),t:now};
+              else{_c41.u+=Math.min(0.25,Math.max(0,(now-_c41.t)/1000));_c41.t=now;}
+              _u=_c41.u-(+sr.current._sh191||0);}const _km=sr.current._soKicker||hero;
             /* [giro 567, lotteria-191 su telefono lento] IL FOTOGRAMMA FERMO E' DOVUTO. La linea del tempo corre sull'orologio da parete
                (resta legata ai tempi del tabellino nel DOM), ma con fotogrammi oltre 0,85 s (misurato a CPU x6, vista da PC) nessun fotogramma
                cadeva nella finestra «fermo e girato» [0; 0,55) fuori dal nero: si passava dal nero direttamente alla rincorsa o al tiro.
@@ -14878,6 +14891,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               else if(_u>=0.55){if(_st567)_u=0;else{_u=0.30;sr.current._fermo567=_k.key;}}}
             if(typeof window!=='undefined'&&window.__CPM_SO_FERMO&&_u>=0.30&&_u<0.55)_u=0.40;/* solo test: foto ferme */
             sr.current._soU567={k:_k.key,u:_u+(+sr.current._sh191||0)};
+            if(P.shootout.visione&&P.cineBusy&&P.cineBusy.current)P.cineBusy.current.vis1441={k:_k.key,u:_u,arr:1.35};/* [giro 1441 PO-1668] la scena di sola visione del rigore dichiara a che punto e' il calcio (arrivo a 1,35): l'esito in pagina lo aspetta */
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const _av80=(glbAvatars||[]).find(a=>a&&a.proc===_km);const _gk80=(glbAvatars||[]).find(a=>a&&a.proc===_gkS);(window.__CPM_SO80=window.__CPM_SO80||[]).push({key:_k.key,u:+_u.toFixed(2),kx:+_km.position.x.toFixed(1),kz:+_km.position.z.toFixed(1),hero:_km===hero,av:_av80?{vis:!!_av80.root.visible,x:+_av80.root.position.x.toFixed(1),z:+_av80.root.position.z.toFixed(1)}:null,gk:_gk80?{vis:!!_gk80.root.visible,x:+_gk80.root.position.x.toFixed(1),z:+_gk80.root.position.z.toFixed(1),g:_gk80._gName||null}:null,inq:(()=>{try{const f=(o,y)=>{if(!o||typeof camera==='undefined')return null;const v=new THREE.Vector3(o.position.x,(o.position.y||0)+y,o.position.z).project(camera);return Math.abs(v.x)<=0.98&&Math.abs(v.y)<=0.98&&v.z<1;};return{k:f(_km,1.0),g:f(_gkS,1.0)};}catch(_e){return null;}})(),ball:sr.current.ball?[+sr.current.ball.position.x.toFixed(1),+sr.current.ball.position.y.toFixed(2),+sr.current.ball.position.z.toFixed(1)]:null,cam:(typeof camera!=='undefined'&&camera)?[+camera.position.x.toFixed(1),+camera.position.y.toFixed(1),+camera.position.z.toFixed(1)]:null,fov:(typeof camera!=='undefined'&&camera)?+camera.fov.toFixed(0):null,asp:(typeof camera!=='undefined'&&camera)?+camera.aspect.toFixed(2):null});if(window.__CPM_SO80.length>400)window.__CPM_SO80.shift();}catch(_e80){}}/* [7.999.58] testimone di prova: rigorista e portiere */
             _km.rotation.y=Math.atan2(46-_km.position.x,0-_km.position.z);
             sr.current._soHold58=(_u<0.85&&!(typeof window!=='undefined'&&window.__CPM_NO_RIGORI58));if(sr.current._soHold58&&_bl){_bl.position.set(35+_sp,0.35,0);}/* [7.999.58] MISURATO: prima del calcio un altro scrittore trascinava il pallone dal dischetto verso la camera (x 35→25 in 0,8 s) — resta sul dischetto finche' non parte il tiro */

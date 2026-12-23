@@ -3081,6 +3081,19 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const VIS204_MS=4200,VIS204_ESITO_MS=2300;/* l'esito si legge dopo che il pallone e' arrivato (rincorsa 0,6+0,85 s, volo 0,5 s nel 3D) */
   const [vis204Rev,setVis204Rev]=useState(false);
   useEffect(()=>{if(!vis204){setVis204Rev(false);return;}setVis204Rev(false);const _pz926=!!vis204.pun926;/* [giro 926] la punizione ha rincorsa e volo piu' lunghi: esito a 2,9 s, scena 5 s */
+    /* [giro 1441 PO-1668 — rosso __CPM_NO_G1441] SUL TELEFONO LENTO LA SCENA DEL RIGORE (E DELLA PUNIZIONE) DEL COMPAGNO ASPETTA IL 3D.
+       Esito e chiusura erano due timer da parete (2,3 e 4,2 s). Misurato (rigorista-249 rosso sul treno grande, Chrome 161; sul banco con
+       la CPU rallentata x4 e x8, sonda-rigore-139 s12 seme 12, rigore di SPENCER al 9'): il 3D della visione nasce in quel momento e su un
+       telefono lento disegna il primo fotogramma del calcio quando la scena e' gia' chiusa: zero fotogrammi col pallone arrivato, e
+       l'esito scritto per un istante solo (la sonda non lo legge mai). Ora il 3D dichiara a che punto e' il calcio (cineBusy.vis1441:
+       chiave, linea del tempo, istante d'arrivo) e l'esito si scrive quando sono passati i 2,3 s E il pallone e' arrivato; la scena si
+       chiude dopo i 4,2 s E 1,9 s di esito in pagina. Tetti: senza 3D (nessuna dichiarazione) l'esito arriva al massimo 3 s dopo il
+       solito, col 3D al massimo 6 s dopo; l'esito resta in pagina sempre 1,9 s (2,1 la punizione). A 60 fps il pallone arriva prima dei 2,3 s: tempi identici a prima. */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G1441)){const _ES=_pz926?2900:VIS204_ESITO_MS,_FI=_pz926?5000:VIS204_MS,_k=vis204.key;let _rv=null,_fine=false,w=0,_tl=Date.now();/* w = tempo VIVO della scena: fra due giri dell'intervallo conta al massimo 250 ms (il primo 3D della partita che si monta e blocca la pagina 14 s non consuma i tetti) */
+      const _iv=setInterval(()=>{if(_fine)return;const _n=Date.now();w+=Math.min(250,Math.max(0,_n-_tl));_tl=_n;let v=null;try{const c=cineBusyRef.current;v=(c&&c.vis1441&&c.vis1441.k===_k)?c.vis1441:null;}catch(_e){}
+        if(_rv==null){if(w>=_ES&&(v?v.u>=v.arr:w>=_ES+3000)||w>=_ES+6000){_rv=w;setVis204Rev(true);if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{(window.__CPM_VIS1441=window.__CPM_VIS1441||[]).push({k:_k,rev:w,u:v?+v.u.toFixed(2):null});}catch(_e){}}}return;}
+        if(w>=_FI&&w-_rv>=_FI-_ES){_fine=true;clearInterval(_iv);if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{const W=window.__CPM_VIS1441||[];const q=W[W.length-1];if(q&&q.k===_k)q.fine=w;}catch(_e){}}try{chiediStacco811(520);}catch(_e){}vis204Ref.current=null;setVis204(null);}},60);
+      return()=>{clearInterval(_iv);};}
     const t1=setTimeout(()=>setVis204Rev(true),_pz926?2900:VIS204_ESITO_MS);
     const t2=setTimeout(()=>{try{chiediStacco811(520);}catch(_e){}vis204Ref.current=null;setVis204(null);},_pz926?5000:VIS204_MS);
     return()=>{clearTimeout(t1);clearTimeout(t2);};},[vis204]);// eslint-disable-line
