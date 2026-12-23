@@ -9,7 +9,7 @@
 import { spawn } from 'node:child_process';
 const ARMI = (process.env.CPM_ARMI || 'verde,rosso').split(',');
 const corri = (arm) => new Promise((res) => {
-  const env = { ...process.env, CPM_GLB: '1', CPM_ESITO: 'fp', CPM_SEMI: process.env.CPM_SEMI || '7,2021,1234,99'/* [giro 1133] sul runner (fps 2-10) due partite danno 2 tiri in scena su 4 richiesti e il verde usciva «non giudicato» in entrambi i bracci: quattro semi, due alla volta */, CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G740' : '' };
+  const env = { ...process.env, CPM_GLB: '1', CPM_ESITO: 'fp', ...(process.env.CPM_NO_G1443 ? {} : { CPM_BASTA740: '6' })/* [giro 1443 PO-1670] fuori e palo scelti fra i tiri gia' in scena, e la sonda si ferma a 6 tiri in scena (rosso CPM_NO_G1443 = controllo di prima: alternanza cieca e tetto di parete per partita, sul runner «fuori 3 · palo 0» e «2 tiri», non giudicato) */, CPM_SEMI: process.env.CPM_SEMI || '7,2021,1234,99'/* [giro 1133] sul runner (fps 2-10) due partite danno 2 tiri in scena su 4 richiesti e il verde usciva «non giudicato» in entrambi i bracci: quattro semi, due alla volta */, CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G740' : '' };
   const p = spawn(process.execPath, [new URL('./misura-740.mjs', import.meta.url).pathname], { env }); let out = '', err = '';
   p.stdout.on('data', d => out += d); p.stderr.on('data', d => err += d); p.on('close', (c) => res({ arm, c, out, err }));
 });
