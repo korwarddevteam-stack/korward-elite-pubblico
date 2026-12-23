@@ -54,7 +54,7 @@ await page.waitForFunction(() => !!document.querySelector('[data-cpm="busta199"]
   await sleep(1500);
   for (let k = 0; k < 3; k++) { try { await page.getByRole('button', { name: /Svela il|E il vincitore/i }).first().click({ timeout: 2000 }); } catch (_e) {} await sleep(700); }
   esito[rossoT ? 'tuttiRosso' : 'tutti'] = await page.evaluate(() => ({ altro: !!document.querySelector('[data-cpm="busta199-altro"]'), sei2: /Tu sei 2°/.test(document.body.innerText || ''),
-    prossimo: /Prossimo premio/.test(document.body.innerText || ''), premioTuo: /Il premio è tuo/.test(document.body.innerText || '') }));
+    prossimo: /Prossimo premio/i.test(document.body.innerText || ''), premioTuo: /Il premio è tuo/i.test(document.body.innerText || '') }));/* [giro 1375] i tasti pieni ora sono in maiuscolo (innerText segue text-transform): «PROSSIMO PREMIO →» */
   await ctx.close();
 }
 await browser.close(); server.close();

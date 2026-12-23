@@ -13,7 +13,8 @@ import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harne
 import { cartellaTesti1426 } from './lib/testi-1426.mjs';
 import { errori1426 } from './lib/lingua-1426.mjs';
 import path from 'path'; import { fileURLToPath } from 'url';
-const ROSSO = process.env.CPM_ROSSO1426 === '1', PASSI = +(process.env.PASSI || 90);
+const R1377 = process.env.CPM_ROSSO1377 === '1';/* [giro 1377] rosso dei nomi femminili («il Polisportiva Centro») */
+const ROSSO = process.env.CPM_ROSSO1426 === '1' || R1377, PASSI = +(process.env.PASSI || 90);
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'out', '.lingua-1426');
 await cartellaTesti1426(REPO, DIR);
@@ -28,17 +29,17 @@ const schermo = []; const T = {}; let enumA = [];
 for (const [ci, CA] of CARRIERE.entries()) {
 const page = await browser.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
 page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-await page.addInitScript(([R, CA]) => { if (R) window.__CPM_NO_G1426 = 1; window.__CPM_POP224 = 1; window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1;
+await page.addInitScript(([R, CA]) => { if (R === 1377) window.__CPM_NO_G1377 = 1; else if (R) window.__CPM_NO_G1426 = 1; window.__CPM_POP224 = 1; window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1;
   const st = {}; ['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].forEach(k => st[k] = 72);
   localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: CA.nome, nation: CA.naz, avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: 21, ovr: 72, position: 'Attaccante', tutorialDone: true, popularity: 30,
-    club: CA.club, stats: st, form: 70, morale: 70, coachTrust: 60, fatigue: 10, contract: { duration: 4, wage: 20000, expiresAtSeason: 5 } } })); }, [ROSSO, CA]);
+    club: CA.club, stats: st, form: 70, morale: 70, coachTrust: 60, fatigue: 10, contract: { duration: 4, wage: 20000, expiresAtSeason: 5 } } })); }, [R1377 ? 1377 : ROSSO, CA]);
 await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 120000 }); await sleep(1500);
 try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
 await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(800);
 /* A) enumerazione (una volta) */
 if (ci === 0) enumA = await page.evaluate(() => { const o = [];
-  const NAZ = Object.keys(NAT_CLUB_DATA), CL = (typeof CLUBS !== 'undefined' ? CLUBS : []).map(c => c.n).filter(Boolean);
+  const NAZ = Object.keys(NAT_CLUB_DATA), CL = [...(typeof CLUBS !== 'undefined' ? CLUBS : []), ...(typeof TRIAL_OPPONENTS !== 'undefined' ? TRIAL_OPPONENTS : [])].map(c => c.n).filter(Boolean).concat(['Selezione Montagna']);/* [giro 1377] anche gli avversari del provino e le selezioni delle amichevoli del ritiro («la Polisportiva Centro», «la Selezione …») */
   for (const n of NAZ) for (const p of ['', 'contro', 'da', 'di', 'a', 'con']) o.push('Partita ' + artNaz1426(n, p) + ' finita.');
   for (const n of [...NAZ, ...CL, 'la squadra']) for (const p of ['', 'di', 'a', 'da', 'in', 'con', 'su', 'contro']) o.push('Notizia: ' + artClub1426(n, p) + ' oggi.');
   for (let i = 1; i <= 20; i++) for (const p of ['', 'a', 'di', 'da', 'in']) o.push('Squadra ' + posto1426(i, p) + ' posto.');

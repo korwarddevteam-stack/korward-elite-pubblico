@@ -376,7 +376,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
       <div className="cpm-slots" style={{marginBottom:_sb(10)}}>
         {/* [7.999.49 parte A] a carriera zero un solo bottone (usa il primo salvataggio libero); le righe vuote solo se almeno uno è occupato */}
         {!hasAny?(
-          (_homeStadio()?<Btn data-cpm="home-cta" onClick={()=>onNew(0)} v="primary" fw icon={<span aria-hidden="true" style={{fontSize:"1.15em",lineHeight:0}}>⚽</span>} style={{position:"relative",overflow:"hidden",padding:"16px 18px",fontSize:FS.h,borderRadius:RAD.lg,boxShadow:"0 10px 30px -8px rgba(232,180,74,0.55), 0 0 0 1px rgba(232,180,74,0.55), inset 0 1px 0 #fff"}}><span className="lampo510" aria-hidden="true" style={{position:"absolute",inset:0,borderRadius:"inherit",overflow:"hidden",pointerEvents:"none"}}><span className="lampo510-s" style={{position:"absolute",top:0,bottom:0,left:0,width:"38%",background:"linear-gradient(100deg,rgba(232,180,74,0) 0%,rgba(232,180,74,0.35) 50%,rgba(232,180,74,0) 100%)"}}/></span><span style={{position:"relative"}}>Nuova carriera</span><span aria-hidden="true" style={{position:"relative",marginLeft:SP.sm}}>→</span></Btn>
+          (_homeStadio()?<Btn data-cpm="home-cta" onClick={()=>onNew(0)} v="primary" fw icon={<span aria-hidden="true" style={{fontSize:"1.15em",lineHeight:0}}>⚽</span>} style={{position:"relative",overflow:"hidden",...((typeof window!=="undefined"&&window.__CPM_NO_G1377C)?{}:{flexWrap:"wrap",rowGap:SP.xs}),/* [giro 1377] col testo al 200% su 360 px «⚽ Nuova carriera →» stava 3 px oltre il bordo e il tasto (overflow nascosto, per il lampo) tagliava pallone e freccia (treno grande 22/12, testo-grande-400): ora la freccia va a capo. Rosso __CPM_NO_G1377C */padding:"16px 18px",fontSize:FS.h,borderRadius:RAD.lg,boxShadow:"0 10px 30px -8px rgba(232,180,74,0.55), 0 0 0 1px rgba(232,180,74,0.55), inset 0 1px 0 #fff"}}><span className="lampo510" aria-hidden="true" style={{position:"absolute",inset:0,borderRadius:"inherit",overflow:"hidden",pointerEvents:"none"}}><span className="lampo510-s" style={{position:"absolute",top:0,bottom:0,left:0,width:"38%",background:"linear-gradient(100deg,rgba(232,180,74,0) 0%,rgba(232,180,74,0.35) 50%,rgba(232,180,74,0) 100%)"}}/></span><span style={{position:"relative"}}>Nuova carriera</span><span aria-hidden="true" style={{position:"relative",marginLeft:SP.sm}}>→</span></Btn>
           :<Btn onClick={()=>onNew(0)} v="primary" fw style={{padding:"12px 14px",fontSize:FS.bodyLg}}>Nuova carriera</Btn>)
         ):slots.map((s,i)=>s&&s.corrupted?(
           <div key={i} style={{border:`2px solid #fca5a5`,borderRadius:RAD.md,padding:"10px 16px",display:"flex",alignItems:"center",justifyContent:"space-between",background:TH.lossBg}}>
@@ -3847,14 +3847,17 @@ function artNaz1426(nome,prep){const pr=prep||"";const g=_NAZ1426[String(nome==n
 /* [giro 1426] «${artClub1426(club,"")}» / «${artClub1426(club,"di")}» con un nome qualsiasi: club («il FC Sardo», «dell'AT Manzanares»), nazionale
    («l'Italia», «della Francia», quando si gioca in Nazionale il nome della squadra e' la nazione) o ripiego gia' articolato
    («la squadra»: prima «il la squadra»). */
-const _PRE1426={"":["il ","la ","l'","gli "],"di":["del ","della ","dell'","degli "],"a":["al ","alla ","all'","agli "],"da":["dal ","dalla ","dall'","dagli "],"in":["nel ","nella ","nell'","negli "],"con":["col ","con la ","con l'","con gli "],"su":["sul ","sulla ","sull'","sugli "],"contro":["contro il ","contro la ","contro l'","contro gli "]};
+const _PRE1426={"":["il ","la ","l'","gli ","le "],"di":["del ","della ","dell'","degli ","delle "],"a":["al ","alla ","all'","agli ","alle "],"da":["dal ","dalla ","dall'","dagli ","dalle "],"in":["nel ","nella ","nell'","negli ","nelle "],"con":["col ","con la ","con l'","con gli ","con le "],"su":["sul ","sulla ","sull'","sugli ","sulle "],"contro":["contro il ","contro la ","contro l'","contro gli ","contro le "]};
+/* [giro 1377] le squadre col nome femminile («la Polisportiva Centro», «la Selezione Sud», «le Giovanili Élite»): prima «il Polisportiva Centro». Rosso __CPM_NO_G1377 */
+const _FEM1377=/^(Polisportiva|Selezione|Rappresentativa|Società|Unione|Associazione|Virtus)\b/,_FP1377=/^Giovanili\b/;
 function cap1426(t){t=String(t);return t.charAt(0).toUpperCase()+t.slice(1);}
 function artClub1426(nome,prep){const pr=prep||"",n=String(nome==null?"":nome).trim(),P=_PRE1426[pr]||_PRE1426[""];
   if(_no1426())return ({"":"il ","di":"del ","a":"al ","da":"dal ","in":"nel ","con":"col ","su":"sul ","contro":"contro il "}[pr]||"il ")+n;
   const g=_NAZ1426[n];if(g)return P[g==="m"?0:g==="p"?3:(g==="fv"||g==="mv")?2:1]+n;
-  let m=n.match(/^(il|lo|la|i|gli|le) (.*)$/);if(m)return P[m[1]==="la"||m[1]==="le"?1:m[1]==="gli"||m[1]==="i"?3:0]+m[2];
+  let m=n.match(/^(il|lo|la|i|gli|le) (.*)$/);if(m)return P[m[1]==="la"?1:m[1]==="le"?4:m[1]==="gli"||m[1]==="i"?3:0]+m[2];
   m=n.match(/^l'(.*)$/);if(m)return P[2]+m[1];
   if(/^[AEIOUaeiouÀ-Ü]/.test(n))return P[2]+n;
+  if(!(typeof window!=="undefined"&&window.__CPM_NO_G1377)){if(_FEM1377.test(n))return P[1]+n;if(_FP1377.test(n))return P[4]+n;}
   return P[0]+n;}
 const _DOTI1397={"velocità":"la tua velocità","tecnica":"la tua tecnica","fisico":"il tuo fisico","mentalità":"la tua mentalità","tiro":"il tuo tiro","passaggio":"il tuo passaggio","dribbling":"il tuo dribbling","posizionamento":"il tuo posizionamento","condizione":"la tua condizione"};
 function tuaDote1397(k){if(typeof window!=='undefined'&&window.__CPM_NO_G1397)return "la tua "+k;return _DOTI1397[k]||("la tua "+k);}

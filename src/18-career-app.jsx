@@ -436,7 +436,7 @@ function _g1232s(){return !(typeof window!=="undefined"&&window.__CPM_NO_G1232);
    voto, e forma/fiducia/valore SOLO se cambiati davvero), da ricordare (al massimo tre fatti, in ordine d'importanza). Dati veri,
    nessun sorteggio. Rosso __CPM_NO_G1243 = il riepilogo di prima. */
 function _g1243(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1243);}catch(_e){return true;}}
-function _ord1243(st){try{return ordinaClassifica259(st||[],(a,b)=>(b.pts-a.pts)||((b.gd||0)-(a.gd||0))||((b.gf||0)-(a.gf||0)));}catch(_e){return (st||[]).slice().sort((a,b)=>(b.pts||0)-(a.pts||0));}}
+function _ord1243(st){try{return ordinaClassifica259(st||[],(a,b)=>(b.pts-a.pts)||((b.gd||0)-(a.gd||0))||((b.gf||0)-(a.gf||0)));}catch(_e){return (st||[]).slice();}}/* [giro 1375] niente secondo ordinamento di ripiego: la classifica si ordina solo con ordinaClassifica259 (invariante del giro 259, statico di classifica-259) */
 function fotoCorsa1243(p){try{const st=p.standings||[],me=(p.club&&p.club.id)||null,so=_ord1243(st),pts={};so.forEach(x=>{if(x&&x.id)pts[x.id]=x.pts||0;});
   return {s:p.season||1,w:p.week||1,club:me,pos:me?so.findIndex(x=>x.id===me):-1,pts,caps:p.nationalCaps||0,ng:p.nationalGoals||0,
     form:p.form||0,trust:p.coachTrust||0,ovr:p.ovr||0,troph:(p.trophies||[]).length,inj:!!p.injured};}catch(_e){return null;}}
