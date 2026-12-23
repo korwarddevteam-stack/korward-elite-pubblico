@@ -117,6 +117,10 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1788 | 23/12 | giro 1561: la premiazione non inquadra mai il retro del fondale del palco | giro (treno 23/12) | FATTO — su main con la 7.999.662 (23/12) | — | — | — | RAPPORTO-giro1561.md |
 | PO-1786 | 23/12 | giro 1559: prestito: la controproposta non promette la seconda stagione; milioni con la virgola | giro (treno 23/12) | FATTO — su main con la 7.999.662 (23/12) | — | — | — | RAPPORTO-giro1559.md |
 | PO-1827 | 23/12 | giro 1600: offerta di prestito racconta minuti ed esperienza, non «hai superato il livello» | giro (treno 23/12) | FATTO — su main con la 7.999.662 (23/12) | — | — | — | RAPPORTO-giro1600.md |
+| PO-1799 | 23/12 | giro 1572: primo avvio su rete lenta: splash con «Rete lenta», niente pagina bianca di 15 s | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1572.md |
+| PO-1800 | 23/12 | giro 1573: «Segnala un problema» e «Problemi e idee», testo visibile prima di mandarlo; privacy e scheda Play su korward-elite.pages.dev (scelta del coordinatore) | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1573.md |
+| PO-1779 | 23/12 | giro 1552: modelli 3D dalla copia gzip: primo avvio su rete lenta da 45 a 25 s (Cloudflare deve portare i .glb.gz) | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1552.md |
+| PO-1807 | 23/12 | giro 1580: braccia dell'abbraccio nello scambio di maglia come cerniere umane (richiesta di Antonio 23/12 18:57) | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1580.md |
 
 ## Idee da riprendere (1)
 
