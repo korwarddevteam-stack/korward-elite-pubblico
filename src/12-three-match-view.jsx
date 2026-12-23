@@ -13146,7 +13146,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         linRef1.position.x+=(bx*0.5-linRef1.position.x)*Math.min(aDt*0.9,1);
         linRef2.position.x+=(bx*0.5-linRef2.position.x)*Math.min(aDt*0.9,1);}
         // Sprint 3D-H3 MT-4: staff vivaci — idle sway arbitro, facing guardalinee, panchine reagiscono al gol
-        refMesh.rotation.z=Math.sin(now*0.0040)*0.032;refMesh.position.y=Math.abs(Math.sin(now*0.0032))*0.07;
+        {const _arbGlb=refMesh._glbDriven&&!(typeof window!=='undefined'&&window.__CPM_NO_G1501);/* [rossi treno grande 23/12, passi-1029 — giro 1501 / PO-1728, interruttore __CPM_NO_G1501] MISURATO (passi-partita-1029, fase di scelta): l'arbitro CH38 saliva e scendeva tutto intero di 6,5 cm una volta al secondo, piedi compresi (bacino 0,99-1,06, piedi 0,11-0,18): l'ondeggio procedurale di 7.x si copiava sul corpo vero, che ha gia' la sua clip di respiro. Col corpo vero niente sobbalzo ne' inclinazione */
+        refMesh.rotation.z=_arbGlb?0:Math.sin(now*0.0040)*0.032;refMesh.position.y=_arbGlb?0:Math.abs(Math.sin(now*0.0032))*0.07;}
         linRef1.rotation.y=Math.sin(now*0.0022+0.8)*0.055;linRef1.rotation.z=Math.sin(now*0.0018+0.5)*0.025;
         linRef2.rotation.y=Math.PI+Math.sin(now*0.0022+2.3)*0.055;linRef2.rotation.z=Math.sin(now*0.0018+1.9)*0.025;
         /* [giro spalle-scene · PO 14/12 «In tutte tutte le scene 3d sistema la proporzione delle spalle»] MISURATO (spalle-scene-misura.mjs,
