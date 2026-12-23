@@ -298,7 +298,7 @@ neanche prima (con la posa di prima e `__CPM_NO_G1049` C = 0): lo dico.
 - Il rosso non si riproduceva (1,7 s, serve >= 3) perche' la sonda restava ferma sulla prima punizione: dalla 7.999.460 i piazzati li batte il compagno e la loro scheda non scade, e con la politica «mano» nessuno premeva (scelta dal 105° al 330° secondo, 18 s di esito in tutto). Ora dopo 20 s sulla scheda di un piazzato la sonda la risolve come misura-304. Verde 0,4 s su 166 s, rosso 10,3 s. Soglie invariate.
 - Altri verdi qui, senza modifiche: volti-1053, tunnel-245 (verde e due rossi, da solo: insieme supera i 9 minuti), tunnel-285, tunnel-304, bordo-752 (da solo; con tre controlli accanto il costo per fotogramma esce a 1,36 contro 1,15).
 
-## Giro 367T (numero provvisorio): il colpo di testa fuori esce di poco anche col portiere uscito
+## Giro 1502 PO-1742: il colpo di testa fuori esce di poco anche col portiere uscito
 
 Segnalato da fuori-1165 sulla scena gi7 («Stacco sul primo palo»): col banco carico il pallone si fermava a 4-6 m dal palo.
 
@@ -309,8 +309,8 @@ Segnalato da fuori-1165 sulla scena gi7 («Stacco sul primo palo»): col banco c
   Tutti i punti da 0,7 a 3,4 m fuori dal primo palo erano liberi dal portiere (3,6-4,9 u) ma «ambigui» per la sola quota; il primo
   «fuori vero» stava a 3,4-7,5 m dal palo, oltre il tetto del giro 367 (2,25 m da 12,5 m).
 - **Correzione** (src/12, blocco del giro 367): se il «fuori vero» supera il tetto, vince il punto libero dal portiere (`_ok367`, la
-  stessa condizione: il tuffo, se parte, non lo tocca) piu' vicino al palo sotto il tetto. Interruttore provvisorio `__CPM_NO_G367T`.
-- **Guardiano** `npm run testa-fuori-367t` (scelta dopo 4 giri del pressing, tre tiri per braccio): verde 3/3 a 0,72 m dal palo, rosso
+  stessa condizione: il tuffo, se parte, non lo tocca) piu' vicino al palo sotto il tetto. Interruttore `__CPM_NO_G1502`.
+- **Guardiano** `npm run testa-fuori-1502` (scelta dopo 4 giri del pressing, tre tiri per braccio): verde 3/3 a 0,72 m dal palo, rosso
   3/3 a 4,0-5,0 m. Verdi anche fuori-1165 (7+7), tiri-367, portiere-223, portiere-265, portiere-295.
-- Foto `giri/scene-fuori-partita/testa-fuori-367t-prima-dopo-412.jpg`: prima pallone fermo a 7,45 m dal palo contro il cartellone,
+- Foto `giri/scene-fuori-partita/testa-fuori-1502-prima-dopo-412.jpg`: prima pallone fermo a 7,45 m dal palo contro il cartellone,
   dopo 0,72 m, accanto al palo (il testo dell'esito dice gia' «Tiro fuori di poco»).

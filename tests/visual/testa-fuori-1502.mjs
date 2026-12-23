@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* [giro 367T, numero provvisorio] GUARDIANO «il colpo di testa fuori esce di poco anche col portiere uscito».
+/* [giro 1502 PO-1742] GUARDIANO «il colpo di testa fuori esce di poco anche col portiere uscito».
    fuori-1165 vedeva su gi7 («Stacco sul primo palo») il pallone fermo a 4-6 m dal palo solo col banco carico. MISURATO: non e' il carico,
    e' DOVE STA IL PORTIERE quando l'eroe sceglie. Sul banco senza attesa il portiere e' ancora sulla linea (0-1 giri del pressing di scena);
    in partita vera, dove la scena si legge per qualche secondo, la scena lo porta a x 93 logico (5,5 u fuori). Da li' il colpo di testa gli
@@ -7,8 +7,8 @@
    Per ogni tiro (pagina nuova, esito «fuori» provocato, scelta dopo 4 giri del pressing di scena: tiro() di misura-367 con tempoScena/giri):
      verde: tre tiri su tre giudicati, bersaglio sotto il tetto del giro 367 (testimone __CPM_TIRI367 oltre:0) e, dopo l'uscita, mai piu'
             di 3,2 m dal palo (la soglia di fuori-1165);
-     rosso (__CPM_NO_G367T): il difetto si rivede, oltre il tetto e oltre 3,2 m in almeno due tiri su tre.
-   Uso: CPM_CHROME=… node testa-fuori-367t.mjs [CPM_SOLO=verde|rosso] [CPM_N=3] */
+     rosso (__CPM_NO_G1502): il difetto si rivede, oltre il tetto e oltre 3,2 m in almeno due tiri su tre.
+   Uso: CPM_CHROME=… node testa-fuori-1502.mjs [CPM_SOLO=verde|rosso] [CPM_N=3] */
 import { startServer } from './lib/harness.mjs';
 import { tiro, misura } from './misura-367.mjs';
 const BRACCI = process.env.CPM_SOLO ? [process.env.CPM_SOLO] : ['verde', 'rosso'];
@@ -19,7 +19,7 @@ const esiti = {}; const righe = [];
 await Promise.all(BRACCI.map(async br => {
   const L = [];
   for (let k = 0; k < N; k++) {
-    const opz = { bandiera: br === 'rosso' ? '__CPM_NO_G367T' : null, tempoScena: true, prima: 0.3, giri: 4 };
+    const opz = { bandiera: br === 'rosso' ? '__CPM_NO_G1502' : null, tempoScena: true, prima: 0.3, giri: 4 };
     let o = await tiro(null, port, sc, opz); if (o.skip && /^errore/.test(o.skip)) o = await tiro(null, port, sc, opz);
     const m = o.skip ? { nonGiud: o.skip } : misura(o); const w = o.w367 || {};
     if (!o.skip && (!o.w367 || !o.sc680 || o.sc680.giri < 4)) m.nonGiud = 'testimone del tiro o giri del pressing mancanti';
@@ -39,5 +39,5 @@ if (esiti.rosso) { const g = giud(esiti.rosso); const visto = g.filter(r => r.w.
   const v = g.length === N && visto >= Math.min(2, N); ok = ok && v;
   msg.push(`ROSSO ${v ? 'ok' : 'KO'}: largo oltre il tetto e oltre 3,2 m in ${visto} tiri su ${g.length}, ${N - g.length} non giudicati`); }
 console.log('\n' + msg.join('\n'));
-console.log(ok ? '✅ testa-fuori-367t VERDE (verde col verde, rosso col rosso): il colpo di testa fuori esce di poco anche col portiere uscito.' : '❌ testa-fuori-367t ROSSO');
+console.log(ok ? '✅ testa-fuori-1502 VERDE (verde col verde, rosso col rosso): il colpo di testa fuori esce di poco anche col portiere uscito.' : '❌ testa-fuori-1502 ROSSO');
 process.exit(ok ? 0 : 1);
