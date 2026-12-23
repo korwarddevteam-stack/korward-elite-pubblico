@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.639",
-  "precedente": "7.999.638",
-  "quando": "2026-12-23T01:45:34Z",
+  "versione": "7.999.640",
+  "precedente": "7.999.639",
+  "quando": "2026-12-23T01:48:10Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "trenino del giro sul ramo",
-  "nota": "articolo del mister al panchinaro; commento tecnico a 16 frasi (giri 1397-1398)",
+  "nota": "modelli 3D nella cache del service worker che sopravvive agli aggiornamenti (giro 1417)",
   "data": "2026-12-21T12:10:00Z"
 }
