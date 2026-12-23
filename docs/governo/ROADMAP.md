@@ -32,7 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
-| 23/12 | 7.999.645 (sul ramo, rituali in corso) giri 1286, 1456, 1467-1469, 1489, 1510-1511 (record gol col club, popolarita' piu' lenta in alto), 1285 e controlli riparati | gate completo su Actions in corso
+| 23/12 | 7.999.645 giri 1286, 1456, 1467-1469, 1489, 1510-1511 (record gol col club, popolarita' piu' lenta in alto), 1285 e controlli riparati | gate completo verde (carriera + validate) su 86c5b099; mappa-unica, test:logic 81/0
 | 23/12 09:19 | 7.999.644 unione notturna dei giri 1278-1502 (parate/piazzati 1440-1442 e 1502, scene fuori partita, schermate a telefono piccolo e in orizzontale, testi contro i fatti 1480-1488, velocita' 1460-1466). Pubblicata col via libera di Antonio 09:01 pur col blocco del treno grande acceso | gate completo verde (carriera + validate) su 6c0dcd70; partita-vera e match-sequence verdi su 3ac395fa; mappa-unica, test:logic 81/0, design-system
 | 14/12 | 7.999.303 «I tuoi seguaci sui social» (giri 853+859, PO-956): contatore seguaci, post dopo le partite importanti a tre toni coi loro effetti, sponsor dai seguaci. Rilascio a mano (la 302 e' su un altro ramo) | seguaci-853 e seguaci-859 verdi + rossi attesi · test:logic 51/51 · save-compat 15/15 · career-critical · deploy-326; non girati gate, catena, partita-vera |
 | 14/12 07:40 | 7.999.301 tuta del mister: chiuse le due fessure sotto la vita ai lati del cavallo (PO «Vedo ancora un buco sotto la vita»). Rilascio a mano | tuta-876 verde + rossi V/F e B · mister-tuta, test:logic, save-compat, deploy-326 verdi; non girati gate, catena, career-critical, partita-vera |
