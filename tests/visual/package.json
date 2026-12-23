@@ -1536,7 +1536,9 @@
     "gruppi-1386": "node gruppi-1386.mjs && CPM_ROSSO=1 node gruppi-1386.mjs",
     "stat-1385": "node stat-1385.mjs && CPM_ROSSO=1 node stat-1385.mjs",
     "gradini-1384": "node gradini-1384.mjs && CPM_ROSSO=1 node gradini-1384.mjs",
-    "invest-1383": "node invest-1383.mjs && CPM_ROSSO=1 node invest-1383.mjs"
+    "invest-1383": "node invest-1383.mjs && CPM_ROSSO=1 node invest-1383.mjs",
+    "ingresso-1439": "node ingresso-1439.mjs && CPM_ROSSO=1 node ingresso-1439.mjs",
+    "nomi-1438": "node nomi-1438.mjs && CPM_ROSSO=1 node nomi-1438.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",

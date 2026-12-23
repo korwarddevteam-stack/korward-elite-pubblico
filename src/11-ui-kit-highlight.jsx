@@ -318,7 +318,11 @@ function NomeSquadra182({team,fb,testo,style={},as="div",cpm,adatta,...rest}){
        sigla» finche' il nome corto ci sta. Se a 12 px non entra si scende alla sigla col corpo pieno. */
     if(e254.fuori&&ad203&&cand.corto296>=0&&liv===cand.corto296&&liv<cand.length-1){
       const cur=parseFloat(getComputedStyle(el).fontSize)||13;const nuovo=Math.max(ADATTA203_MIN,Math.floor(cur*e254.box/e254.testo*10)/10);
-      if(nuovo<cur-0.05){if(!dec.current)dec.current=(el.parentElement&&el.parentElement.clientWidth)||0;setFs203(nuovo);return;}
+      /* [giro 1438 · PO-1665] col testo grande del telefono (text-size-adjust 130%) il corpo CALCOLATO e' 1,3 volte quello scritto: chiesti
+         12 px se ne leggono 15,6, «nuovo < cur» resta vero per sempre e la scala non scendeva mai alla sigla («ALTOAD» tagliato nella
+         barra). Se il corpo scritto e' gia' quello che si chiederebbe, si scende al gradino dopo. Rosso __CPM_NO_G1438 = come prima. */
+      const _fermo1438=!(typeof window!=='undefined'&&window.__CPM_NO_G1438)&&fs203>0&&nuovo>=fs203-0.05;
+      if(nuovo<cur-0.05&&!_fermo1438){if(!dec.current)dec.current=(el.parentElement&&el.parentElement.clientWidth)||0;setFs203(nuovo);return;}
       dec.current=(el.parentElement&&el.parentElement.clientWidth)||0;setFs203(0);setLiv(liv+1);return;}
     if(e254.fuori&&liv<cand.length-1){dec.current=(el.parentElement&&el.parentElement.clientWidth)||0;setLiv(liv+1);}
     else if(ad203&&liv>=cand.length-1&&e254.fuori){/* [giro 203] ultimo gradino che non entra: si riduce il corpo, mai sotto il minimo */
