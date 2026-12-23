@@ -138,7 +138,7 @@ function datiSegnala1573(){const r=[];try{
   const c=(typeof window!=='undefined'&&window.__CPM_CTX1573)||null;
   if(c&&c.s)r.push("Nel gioco: stagione "+c.s+", settimana "+(c.w||1)+(c.tab?" · "+(_SCHEDE1573[c.tab]||c.tab):"")+(c.pro==="u18"?" · Primavera":""));else r.push("Nel gioco: fuori dalla carriera");
 }catch(_e){}return r;}
-const testoSegnala1573=(tipo)=>(tipo==="idea"?"La mia idea:\n\n\n":"Cosa è successo (e cosa stavi facendo):\n\n\n")+"— Dati per gli sviluppatori —\n"+datiSegnala1573().join("\n");
+const testoSegnala1573=(tipo)=>(tipo==="idea"?"La mia idea:\n\n":"Cosa è successo (e cosa stavi facendo):\n\n")+"— Dati per gli sviluppatori —\n"+datiSegnala1573().join("\n");
 const mailSegnala1573=(tipo)=>{try{const s=encodeURIComponent(tipo==="idea"?"💡 Idea — Korward Elite":"🛠️ Problema — Korward Elite");window.open("mailto:"+_feedbackTo()+"?subject="+s+"&body="+encodeURIComponent(testoSegnala1573(tipo)),"_blank");}catch(e){}};
 const apriSegnala1573=()=>{if(!_g1573())return openFeedback();try{window.dispatchEvent(new CustomEvent("cpm-segnala1573"));}catch(_e){openFeedback();}};
 // Sprint ENV — ambiente rilevato automaticamente dal runtime (non gestito manualmente).
