@@ -7435,7 +7435,13 @@ function campionatoNonIniziato1024(p){try{if(_noG1024()||!p)return false;
   return true;}catch(e){return false;}}
 const _PASSATO1024=/(?:ultim[eio] (?:\w+ )?(?:partit|gare|giornat)|ultima|classifica|punti|finora|periodo recente|partita di oggi|\boggi\b|stasera|di fila|in campionato|zona europea|zona calda|retroced)/i;
 function senzaPassato1024(r){return !_PASSATO1024.test(String(r.q||"")+" "+(r.a||[]).map(x=>x&&x.txt).join(" "));}
-function rilancio24(tone,seed,es){if(es&&es.turno==="qualificato"&&!_no239iv()){const Q=RILANCIO239[tone]||RILANCIO239.diplomatico;const x=Q[hashIv24(seed)%Q.length];return {q:x.q,a:[...x.a,IV_NOCOMMENT24]};}
+/* [giro 1555 · rosso __CPM_NO_G1555] IL RILANCIO DELL'INTERVISTA DELLA SETTIMANA NON PARLA DELLA «PARTITA DI OGGI». Misurato (sonda
+   misura-fine-1555): intervista settimanale sui social, il giornalista incalza «Una risposta piu' personale: cosa ti e' piaciuto di te
+   oggi?» con le risposte «ho fatto le cose semplici per novanta minuti», in una settimana senza partita quel giorno. Nell'intervista
+   della settimana (quarto argomento) si tolgono i rilanci che presuppongono una gara appena giocata; lista vuota = lista intera. */
+const _OGGI1555=/\boggi\b|stasera|partita di oggi|novanta minuti|in campo oggi|questa partita/i;
+function _no1555iv(){return typeof window!=='undefined'&&!!window.__CPM_NO_G1555;}
+function rilancio24(tone,seed,es,sett1555){if(sett1555&&!es&&!_no1555iv()){const L0=(RILANCIO24[tone]||RILANCIO24.diplomatico).filter(r=>!_OGGI1555.test(String(r.q||"")+" "+(r.a||[]).map(x=>x&&x.txt).join(" ")));if(L0.length){const r=L0[hashIv24(seed)%L0.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}}if(es&&es.turno==="qualificato"&&!_no239iv()){const Q=RILANCIO239[tone]||RILANCIO239.diplomatico;const x=Q[hashIv24(seed)%Q.length];return {q:x.q,a:[...x.a,IV_NOCOMMENT24]};}
   let L=RILANCIO24[tone]||RILANCIO24.diplomatico;if(es&&es.nonIniziato&&!_noG1024()){const F0=L.filter(senzaPassato1024);if(F0.length)L=F0;}else if(es&&!_no222iv()){const F=L.filter(r=>coerenteRil222(r,es));if(F.length)L=F;}const r=L[hashIv24(seed)%L.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}
 const PRIMA24={
   win:{diretto:"{nome}: «Non ci fermiamo qui»",diplomatico:"{nome} divide i meriti: «Vittoria di tutti»",umile:"{nome} vola basso dopo il successo sul {opp}"},
@@ -12429,6 +12435,11 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
   const opp=matchResult.opponent||"l'avversario";
   const hs=matchResult.homeScore??0,as=matchResult.awayScore??0;
   const score=`${hs}-${as}`;
+  /* [giro 1555, testi contro fatti a fine partita] «serata»/«stasera» solo se la gara e' di sera: misurato 13 «serata perfetta» su 23,
+     10 delle quali in gare delle 14 o delle 15. Ora del calcio d'inizio da playerCtx.kickoffHour (senza: «giornata»). Rosso __CPM_NO_G1555 */
+  const _no1555=(typeof window!=="undefined"&&window.__CPM_NO_G1555);
+  const _sera1555=_no1555||((typeof playerCtx.kickoffHour==="number")&&playerCtx.kickoffHour>=18);
+  const _serata=_sera1555?"serata":"giornata",_stasera=_sera1555?"stasera":"oggi";
   const starPerf=goals>=2||assists>=2||rating>=8;
   const badPerf=goals===0&&assists===0&&rating<6;
   const isDerby=(matchResult.isDerby)||false;
@@ -12493,7 +12504,7 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
 
   // CALCIO TOTALE (drammatico/emotivo)
   const headC=won
-    ?(isDerby?`RIVALI KO! ${score} — ${artClub1426(club,"")} domina il derby, che serata!`
+    ?(isDerby?`RIVALI KO! ${score} — ${artClub1426(club,"")} domina il derby, che ${_serata}!`
       :starPerf?`SPETTACOLO! ${name} è un fenomeno: ${club} vince ${score}`
       :`VITTORIA FONDAMENTALE! ${club} ${score} — tre punti d'oro!`)
     :drew
@@ -12524,7 +12535,9 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
 
   // MVP: real surname from roster when possible
   const motmSurname=pickSurname("motm");
-  const motm=starPerf?name:won?motmSurname:motmSurname;
+  /* [giro 1555] il migliore in campo e' il voto piu' alto delle pagelle del motore (playerCtx.motm1555, anche un avversario), non un compagno a caso:
+     misurato 21 partite su 23 con un compagno sorteggiato, anche col tuo 7,9 e un gol e un assist. Senza pagelle resta la regola di prima. */
+  const motm=(!_no1555&&playerCtx.motm1555)?(playerCtx.motm1555.eroe?name:playerCtx.motm1555.nome):(starPerf?name:won?motmSurname:motmSurname);
 
   // Flop
   const flopMsg=badPerf?`${name} — prestazione opaca, fatica a incidere`
@@ -12539,11 +12552,11 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
     :`${opp} ha sfruttato le transizioni rapide. ${cap1426(artClub1426(club,""))} ha sofferto in fase difensiva.`;
 
   const fanReactions=won
-    ?["I tifosi esultano: serata perfetta!","Tre punti che valgono oro! Avanti così!"]
+    ?[`I tifosi esultano: ${_serata} perfetta!`,"Tre punti che valgono oro! Avanti così!"]
     :drew?["Tifosi divisi: punto guadagnato o due persi?","Si poteva vincere, ma un punto è pur sempre un punto."]
     :["Fischi a fine partita — i tifosi chiedono di più.","Delusione in curva: servono risposte immediate."];
 
-  const _mWin=[`"${name} ha fatto la differenza stasera. Sono orgoglioso della squadra."`,`"Prestazione maiuscola. Questo gruppo non smette mai di sorprendermi."`,`"Tre punti meritatissimi. ${name} ha giocato a un livello superiore."`,`"Avevamo preparato bene la partita e si è visto in campo."`,`"Non era semplice, ma i ragazzi hanno risposto presente. Bravi tutti."`,`"${name} è in un momento di grazia. Continuiamo così."`];
+  const _mWin=[`"${name} ha fatto la differenza ${_stasera}. Sono orgoglioso della squadra."`,`"Prestazione maiuscola. Questo gruppo non smette mai di sorprendermi."`,`"Tre punti meritatissimi. ${name} ha giocato a un livello superiore."`,`"Avevamo preparato bene la partita e si è visto in campo."`,`"Non era semplice, ma i ragazzi hanno risposto presente. Bravi tutti."`,`"${name} è in un momento di grazia. Continuiamo così."`];
   const _pWin=[`"Vittoria di squadra. Andiamo avanti step by step."`,`"Tre punti fondamentali. Il lavoro paga sempre."`,`"Dedico questa vittoria ai tifosi che ci hanno sostenuto."`,`"Volevamo questi tre punti e li abbiamo conquistati con sacrificio."`,`"Stiamo crescendo come gruppo. È bello farne parte."`,`"Il mister ci ha dato le indicazioni giuste. Abbiamo eseguito alla perfezione."`];
   const _mDraw=[`"Ci mancava quel guizzo finale. Portiamo a casa un punto."`,`"Pareggio che può starci, ma sappiamo di poter fare di più."`,`"Non siamo stati cinici sotto porta. Dobbiamo migliorare lì."`,`"Un punto in trasferta ha il suo valore. Testa alla prossima."`,`"La squadra ha lottato fino alla fine. Posso rimproverare poco."`,`"Avremmo meritato di più, ma il calcio è anche questo."`];
   const _pDraw=[`"Non sono soddisfatto del pareggio, ma la squadra ha lottato."`,`"Volevamo i tre punti. Dobbiamo essere più concreti."`,`"Un punto è un punto. Guardiamo avanti con fiducia."`,`"Mi aspettavo di vincere, ma rispetto il risultato. Prossima volta."`,`"Abbiamo creato tanto, ci è mancato il gol. Continueremo a provarci."`,`"Il pareggio brucia, ma la prestazione c'è stata. Testa bassa e lavoro."`];
@@ -12558,7 +12571,7 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
       _pLoss.push(`"Eliminati. Fa malissimo: avevamo il sogno di arrivare in fondo."`,`"Torno al club con l'amaro in bocca. Ma questa maglia la voglio ancora."`,`"Non ci sono parole. Chiedo scusa ai tifosi: ci riproveremo."`);}
     else if(_E){_mLoss.push(`"Eliminati. Fa male, ma adesso la testa va al campionato."`,`"La coppa finisce qui. Nessun alibi: abbiamo sbagliato noi."`,`"Uscire cosi' brucia. Adesso dobbiamo rialzarci in campionato."`);
       _pLoss.push(`"Eliminati. Brucia tanto: ci tenevamo a questa coppa."`,`"Fuori dalla coppa. Adesso tutte le energie sul campionato."`,`"Serata amara. Chiedo scusa ai tifosi: in campionato dobbiamo rispondere."`);}
-    else{_mLoss.push(`"Sconfitta che fa male. Analizzeremo gli errori prima del prossimo raduno."`,`"Non era la nostra serata. Ci rivediamo al prossimo impegno della Nazionale."`,`"Abbiamo sbagliato troppo. Ci prendiamo le responsabilita'."`);
+    else{_mLoss.push(`"Sconfitta che fa male. Analizzeremo gli errori prima del prossimo raduno."`,`"Non era la nostra ${_serata}. Ci rivediamo al prossimo impegno della Nazionale."`,`"Abbiamo sbagliato troppo. Ci prendiamo le responsabilita'."`);
       _pLoss.push(`"Sconfitta che brucia. Torno al club e lavoro per meritarmi la prossima convocazione."`,`"Con questa maglia si deve dare di piu'. Io per primo."`,`"Serata storta. Adesso testa al club, poi di nuovo qui."`);}
   }
   const quotes=won
@@ -57662,7 +57675,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             const _press=generateLocalPressAnalysis(
               {won:winning,drew:!winning&&!losing,opponent:_oppN,homeScore:score.home,awayScore:score.away,isDerby:!!drby},
               {goals:mStats.goals,assists:mStats.assists,rating:_ratP,name:player.name,club:(_isNatCtx?(player.nation||"Italia"):(player.club?.n||player.club?.name||"la squadra")),homeRoster:(isMatchHome?homeRoster:awayRoster)||[]},/* [7.118.0 collaudo PO «FC Salernum–Germania in una gara di nazionale!»] squadra = NAZIONE in nat-ctx, non il club */
-              {season:player.season,week:player.week,age:player.age,matchHistory:player.matchHistory,isDerby:!!drby,archetype:player.archetype,records:{topSeasonGoals:0,topSeasonAssists:0,topOvr:player.ovr||60},koPen:_koPenEnded,paragone852:(typeof paragonePadre852==="function"?paragonePadre852(player,{g:mStats.goals|0,m:1}):null)/* [giro 852] */}
+              {season:player.season,week:player.week,age:player.age,matchHistory:player.matchHistory,isDerby:!!drby,archetype:player.archetype,records:{topSeasonGoals:0,topSeasonAssists:0,topOvr:player.ovr||60},koPen:_koPenEnded,kickoffHour,motm1555:(()=>{try{const pg=(motoreRef.current&&motoreRef.current.pagelle)?motoreRef.current.pagelle():[];let b=null;for(const x of pg){if(!x||typeof x.voto!=='number')continue;if(!b||x.voto>b.voto||(x.voto===b.voto&&x.eroe))b=x;}if(!b)return null;if(b.eroe)return{eroe:true};const cg=String((typeof _surnBG==='function'?_surnBG(b.nome):'')||b.nome||'').toLowerCase().replace(/(^|[\s'-])(\p{L})/gu,(m,a,c)=>a+c.toUpperCase());if(!cg)return null;const _e=pg.find(x=>x&&x.eroe);const mioLato=_e?_e.team:(isMatchHome?'home':'away');return{nome:b.team===mioLato?cg:cg+' · '+((opponent&&opponent.a)||_oppN)};}catch(_e){return null;}})()/* [giro 1555] il migliore in campo dalle pagelle del motore */,paragone852:(typeof paragonePadre852==="function"?paragonePadre852(player,{g:mStats.goals|0,m:1}):null)/* [giro 852] */}
             );
             const _serif="inherit";/* [23/09 POC — richiesta PO «uniforma la grafica come le altre schermate»] il carattere del gioco (Barlow), non piu' con grazie */
             const _clubP=player.club?.p||player.club?.prestige||60,_oppP=opponent?.p||opponent?.prestige||65;
@@ -75789,7 +75802,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
        risposta si applicano subito, come prima: chiudere la finestra non li annulla. Rosso __CPM_NO_IV24. */
     if(!(typeof window!=='undefined'&&window.__CPM_NO_IV24)&&interviewModal){
       const _m=interviewModal,_t0=_m.tot||{},_tot={m:(_t0.m||0)+(ef.m||0),p:(_t0.p||0)+(ef.p||0),t:(_t0.t||0)+(ef.t||0),f:(_t0.f||0)+(ef.f||0)};
-      if(_m.step!=="rilancio"){setInterviewModal({..._m,step:"rilancio",tone1:ans.tone,q0:_m.q,q:(_m.matchCtx==="presentazione"&&!(typeof window!=="undefined"&&window.__CPM_NO_PRES214))?rilPres214(ans.tone,(player.club&&player.club.id)||"c"):rilancio24(ans.tone,((_m.q&&_m.q.q)||"")+((typeof window!=='undefined'&&window.__CPM_NO_RIL12)?"":"|"+(player.season||1)+"|"+(player.week||1)),_m.esito222||(campionatoNonIniziato1024(player)?{nonIniziato:true}:null))/* [giro 1024] [7.999.12 collaudo PO «seconda domanda sempre uguale»] il seme cambia a ogni partita */,tot:_tot});return;}
+      if(_m.step!=="rilancio"){setInterviewModal({..._m,step:"rilancio",tone1:ans.tone,q0:_m.q,q:(_m.matchCtx==="presentazione"&&!(typeof window!=="undefined"&&window.__CPM_NO_PRES214))?rilPres214(ans.tone,(player.club&&player.club.id)||"c"):rilancio24(ans.tone,((_m.q&&_m.q.q)||"")+((typeof window!=='undefined'&&window.__CPM_NO_RIL12)?"":"|"+(player.season||1)+"|"+(player.week||1)),_m.esito222||(campionatoNonIniziato1024(player)?{nonIniziato:true}:null),_m.matchCtx==="weekly")/* [giro 1555] [giro 1024] [7.999.12 collaudo PO «seconda domanda sempre uguale»] il seme cambia a ogni partita */,tot:_tot});return;}
       setInterviewModal({..._m,step:"esito",tone2:ans.tone,tot:_tot});return;
     }
     setInterviewFeedback({tone:ans.tone,label:toneLabel,ef});
