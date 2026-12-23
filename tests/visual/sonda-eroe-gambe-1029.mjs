@@ -62,6 +62,7 @@ while (Date.now() - t0 < TMAX) {
   if (ph === 'ended') break; await sleep(1000);
 }
 console.log(`piazzati risolti dalla sonda: ${piazzati}`);
+console.log('fasi (secondi reali:fase)', fasi.join(' '));
 const R = await page.evaluate(() => { const P = window.__P1029; return { tot: P.tot, flag: P.flag, casi: P.casi, clip: P.clip || {}, S: P.S || {} }; });
 await page.screenshot({ path: new URL('partita-fine.jpg', OUT).pathname, type: 'jpeg', quality: 70 });
 R.fasi = fasi; R.pageerror = pe; R.rosso = !!process.env.CPM_ROSSO1029; R.idle1029 = await page.evaluate(() => window.__CPM_IDLE1029 || null).catch(() => null); fs.writeFileSync(new URL(process.env.CPM_ROSSOE ? 'partita-rossoE.json' : process.env.CPM_ROSSO1029 ? 'partita-rosso.json' : 'partita.json', OUT), JSON.stringify(R, null, 1));

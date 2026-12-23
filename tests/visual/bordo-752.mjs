@@ -100,7 +100,10 @@ try {
     const mom = i % 2 ? 95 : 50; const t0 = await page.evaluate(m => { window.__CPM_SET_MOM752(m); return performance.now(); }, mom);
     let ph = 'playing';
     let lp = null, dC = 0, dN = 0;
-    for (let k = 0; k < 20; k++) { await sleep(500); await page.evaluate(m => { window.__CPM_SET_MOM752(m); }, mom); const lc = await leggi847();
+    /* [rossi del treno 23/12] sul runner un fotogramma costa 130-360 ms: in 20 pezzetti da 0,5 s, tolti i primi tre e quelli con un
+       highlight, restavano meno dei 40 fotogrammi che servono e il tratto usciva non giudicato in entrambi i bracci (corsa 51283292527:
+       «coppie giudicabili 0»). Il tratto ora continua finche' ha i suoi 40 fotogrammi puliti, fino a 60 pezzetti (30 s); soglia invariata. */
+    for (let k = 0; k < 60 && !(k >= 20 && dN >= 40); k++) { await sleep(500); await page.evaluate(m => { window.__CPM_SET_MOM752(m); }, mom); const lc = await leggi847();
       /* [giro 847] COSTO PER FOTOGRAMMA SENZA IL TETTO DI rAF: tempo di CPU di TUTTI i processi del browser diviso per i fotogrammi disegnati, sommati sui
          pezzetti da mezzo secondo (dal 4o in poi) in cui non c'e' stato nessun highlight ne' un suo strascico (nok invariato). */
       if (k >= 3 && lp && lc.cpu != null && lp.cpu != null && lc.nok === lp.nok && lc.cnt > lp.cnt) { dC += lc.cpu - lp.cpu; dN += lc.cnt - lp.cnt; } lp = lc; }

@@ -27,6 +27,8 @@ ok.arbitro = av != null && av <= 0.005; const arbOk = qa.mis >= 60 && aa != null
 console.log(`arbitro sul posto in scelta: verde ${av} · rosso arbitro ${aa} (${arbOk ? 'rosso come atteso' : 'NON ROSSO'})`);
 console.log(JSON.stringify({ verde: { ...qv, idle1029: V && V.idle1029, esito: V && V.flag, pageerror: V && V.pageerror }, rosso: { ...qr, esito: R && R.flag }, uscite: [v.c, r.c] }));
 if (v.c || r.c || ra.c) console.log(v.o.slice(-600), r.o.slice(-600), ra.o.slice(-600));
+/* fasi viste da ogni braccio (secondi reali:fase): senza, un braccio che non arriva alla scelta (mis 0) non dice dove si e' fermato */
+for (const [n, X] of [['verde', V], ['rosso', R], ['arbitro', RA]]) console.log(`fasi ${n}:`, X ? (X.fasi || []).join(' ') + ' · tot ' + JSON.stringify(Object.fromEntries(Object.entries(X.tot || {}).map(([k, x]) => [k, +x.toFixed(1)]))) : 'nessun esito');
 console.log('esiti', JSON.stringify(ok), 'rosso', rossoOk ? 'ok' : 'NON ROSSO');
 const tutti = Object.values(ok).every(Boolean) && rossoOk && arbOk;
 console.log(tutti ? `✅ passi-1029 VERDE: sul posto in scelta ${(qv.quota * 100).toFixed(1)}% (rosso ${(qr.quota * 100).toFixed(1)}%)` : '❌ passi-1029 ROSSO');
