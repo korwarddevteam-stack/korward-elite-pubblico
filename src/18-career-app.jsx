@@ -2311,7 +2311,7 @@ const getThisWeekMatchday=()=>{
             const _lateWin=(isSummerWin&&curW>=4)||(isWinterWin&&curW>=22)||!inWindow;
             const _bigMove=_outgrowth>=13&&(offer.club?.p||60)>=(p.club?.p||60)+6;
             if(_lateWin){setTransferOffer(offer);}
-            else if(_bigMove){setTransferOffer(offer);setPlayer(q=>({...q,transferSaga:{offer,week:curW,season:(q.season||1),club:offer.club?.n||"Un club",tone:null,delivered:true},log:[`📩 ${offer.club?.n||"Un grande club"} presenta un'offerta ufficiale: hai superato il livello del tuo club.`,...(q.log||[])].slice(0,60)}));setTimeout(()=>notify(`📩 Offerta ufficiale: ${offer.club?.n||"un grande club"} ti vuole!`,"#22c55e"),350);}
+            else if(_bigMove){setTransferOffer(offer);setPlayer(q=>({...q,transferSaga:{offer,week:curW,season:(q.season||1),club:offer.club?.n||"Un club",tone:null,delivered:true},log:[logOfferta1600(offer),...(q.log||[])].slice(0,60)}));setTimeout(()=>notify(`📩 Offerta ufficiale: ${offer.club?.n||"un grande club"} ti vuole!`,"#22c55e"),350);}
             else{setPlayer(q=>({...q,transferSaga:{offer,week:curW,season:(q.season||1),club:offer.club?.n||"Un club",tone:null},log:[`📡 Radio mercato: ${offer.club?.n||"un club"} ha chiesto informazioni su di te. L'agente conferma i contatti.`,...(q.log||[])].slice(0,60)}));setTimeout(()=>notify(`📡 Indiscrezione: ${offer.club?.n||"un club"} ti osserva…`,"#0ea5e9"),350);}
           }
         }
@@ -6659,7 +6659,7 @@ const getThisWeekMatchday=()=>{
         const _lateWin=(isSummerWin&&wk>=4)||(isWinterWin&&wk>=22)||!inWindow;
         const _bigMove=_outgrowth>=13&&(offer.club?.p||60)>=(p.club?.p||60)+6;/* [7.109.0] pretendente nettamente più grande + tu l'hai meritato → offerta ufficiale SUBITO (delivered:true → salta la card-saga, tiene la guardia stagionale) */
         if(_lateWin){setTransferOffer(offer);}
-        else if(_bigMove){setTransferOffer(offer);updP={...updP,transferSaga:{offer,week:wk,season:(p.season||1),club:offer.club?.n||"Un club",tone:null,delivered:true},log:[`📩 ${offer.club?.n||"Un grande club"} presenta un'offerta ufficiale: hai superato il livello del tuo club.`,...(updP.log||p.log||[])].slice(0,60)};setTimeout(()=>notify(`📩 Offerta ufficiale: ${offer.club?.n||"un grande club"} ti vuole!`,"#22c55e"),350);}
+        else if(_bigMove){setTransferOffer(offer);updP={...updP,transferSaga:{offer,week:wk,season:(p.season||1),club:offer.club?.n||"Un club",tone:null,delivered:true},log:[logOfferta1600(offer),...(updP.log||p.log||[])].slice(0,60)};setTimeout(()=>notify(`📩 Offerta ufficiale: ${offer.club?.n||"un grande club"} ti vuole!`,"#22c55e"),350);}
         else{updP={...updP,transferSaga:{offer,week:wk,season:(p.season||1),club:offer.club?.n||"Un club",tone:null},log:[`📡 Radio mercato: ${offer.club?.n||"un club"} ha chiesto informazioni su di te. L'agente conferma i contatti.`,...(updP.log||p.log||[])].slice(0,60)};setTimeout(()=>notify(`📡 Indiscrezione: ${offer.club?.n||"un club"} ti osserva…`,"#0ea5e9"),350);}
       }}
       if(wk===1)setTimeout(()=>notify("🏷️ Mercato estivo aperto! Settimane 1-5.","#0ea5e9"),200);

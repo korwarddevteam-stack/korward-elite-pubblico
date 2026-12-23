@@ -919,6 +919,12 @@ function _no438(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G438
    la controproposta tocca solo lo stipendio. Rosso __CPM_NO_G1559 = durata +1 anche sul prestito, come prima. */
 /* [giro 1559] i milioni nei testi si scrivono con la virgola («€10,7M», non «€10.7M»): rosso __CPM_NO_G1559 = punto come prima */
 function virgola1559(x){const t=String(x);return (typeof window!=="undefined"&&window.__CPM_NO_G1559)?t:t.replace(".",",");}
+/* [giro 1600] la riga del registro per un'offerta «grande» (src/18, _bigMove): su un PRESTITO non si dice «hai superato il livello del tuo club»
+   (spesso e' un prestito da riserva), si dice il vantaggio vero: i minuti stimati e l'esperienza nel club che ti chiede. Rosso __CPM_NO_G1600. */
+function logOfferta1600(o){const n=(o&&o.club&&o.club.n)||"Un grande club";
+  if((typeof window!=="undefined"&&window.__CPM_NO_G1600)||!/prest/.test((o&&o.type)||""))return `📩 ${n} presenta un'offerta ufficiale: hai superato il livello del tuo club.`;
+  const m=+(o.minutaggio)||0;const min=m>=65?`minuti veri, circa il ${m}% delle partite`:m>=45?`spazio a rotazione, circa il ${m}% delle partite`:`pochi minuti, circa il ${m}% delle partite, ma un'esperienza in un club più grande`;
+  return `📩 ${n} ti chiede in prestito: ${min}.`;}
 function durataContro1559(p,o){const d=(o&&o.duration)||2;if(!(typeof window!=="undefined"&&window.__CPM_NO_G1559)&&/prest/.test((o&&o.type)||""))return d;return durata438(p,d+1);}
 function durata438(p,d){if(_no438()||!p||(p.proStatus||"u18")!=="pro")return d;const a=p.age||18;if(a>=34)return 1;if(a>=32)return Math.min(d,2);return d;}
 function ultimo438Aperto(p){try{if(_no438()||!p||(p.proStatus||"u18")!=="pro"||(p.age||18)<32||p.loan||p.retired||p.retireAnnounced===(p.season||1))return false;

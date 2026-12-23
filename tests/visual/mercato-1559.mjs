@@ -3,14 +3,16 @@
      (acceptTransfer: untilSeason = stagione+1). Finestra vera dell'offerta: il testo dice 1 stagione e, toccato «Fai la controproposta»,
      l'offerta resta di 1 stagione. Controllo: sul trasferimento definitivo la controproposta allunga ancora di uno (2 → 3).
    B i milioni nei testi con la virgola: piano del procuratore, rivalutazione, bonus sponsor, clausola del prestito (virgola1559).
-   Rosso: CPM_ROSSO=1 (arma __CPM_NO_G1559) → A e B falliscono. */
+   C [giro 1600] l'offerta «grande» in prestito non dice «hai superato il livello del tuo club»: dice minuti ed esperienza veri
+     (logOfferta1600, src/06; i due punti di src/18 la usano). Il trasferimento definitivo resta «offerta ufficiale».
+   Rosso: CPM_ROSSO=1 (arma __CPM_NO_G1559 e __CPM_NO_G1600) → A, B e C falliscono. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = !!process.env.CPM_ROSSO;
 const fail = []; const ok = (k, m) => console.log('  ✓ ' + k + ' ' + m); const ko = (k, m) => { fail.push(k); console.log('  ✗ ' + k + ' ' + m); };
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-await page.addInitScript(R => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (R) window.__CPM_NO_G1559 = 1;
+await page.addInitScript(R => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (R) { window.__CPM_NO_G1559 = 1; window.__CPM_NO_G1600 = 1; }
   const st = {}; ['velocità','tecnica','fisico','mentalità','tiro','passaggio','dribbling','posizionamento'].forEach(k => st[k] = 76);
   if (sessionStorage.getItem('g1559')) return; sessionStorage.setItem('g1559', '1');
   localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: 'Mercato Prova', nation: 'Italia', avatarId: 0, proStatus: 'pro', proSeason: 2, season: 2, week: 3, age: 24, ovr: 76, position: 'Attaccante', tutorialDone: true, popularity: 50, hasAgent: true,
@@ -39,6 +41,10 @@ const v = await page.evaluate(() => [virgola1559(10.7), virgola1559((4800000 / 1
 const s18 = fs.readFileSync(new URL('../../src/18-career-app.jsx', import.meta.url), 'utf8'), s17 = fs.readFileSync(new URL('../../src/17-menu-creazione-pannelli.jsx', import.meta.url), 'utf8');
 const siti = [/virgola1559\(Math\.round\(v\*10\)\/10\)\+"M"/.test(s18), /bonus di €\$\{virgola1559\(/.test(s18), /Clausola: €\{virgola1559\(/.test(s18), /€\{virgola1559\(\(ln\.buyClause/.test(s18), /_nvS41=_nv41>=1\?virgola1559\(/.test(s17)];
 (v[0] === '10,7' && v[1] === '4,8' && siti.every(Boolean) ? ok : ko)('B', `milioni nei testi: ${v.join(' · ')} · siti ${siti.filter(Boolean).length}/5`);
+const c = await page.evaluate(() => { const club = { n: 'FC Canario' };
+  return [logOfferta1600({ club, type: 'prestito', minutaggio: 37 }), logOfferta1600({ club, type: 'prestito con opzione', minutaggio: 70 }), logOfferta1600({ club, type: 'trasferimento definitivo', minutaggio: 80 })]; });
+const nC = (s18.match(/log:\[logOfferta1600\(offer\),/g) || []).length;
+(!/superato il livello/.test(c[0] + c[1]) && /37%/.test(c[0]) && /70%/.test(c[1]) && /offerta ufficiale/.test(c[2]) && nC === 2 ? ok : ko)('C', `${c.join(' | ')} · punti in src/18: ${nC}/2`);
 await b.close(); srv.close();
 console.log(fail.length ? `✗ mercato-1559 ROSSO (${fail.join(',')})${ROSSO ? ' — atteso col rosso' : ''}` : '✅ mercato-1559 VERDE');
 process.exit(fail.length ? 1 : 0);
