@@ -53,7 +53,9 @@ for (const arm of ARMI) {
   for (const gi of GIS) {
     const r = ris.find(x => x.arm === arm && x.gi === gi); if (!r || r.err) { console.log(`  ${arm} gi${gi} NON GIUDICATO: ${r && r.err}`); if (arm === 'verde') g.push(`verde gi${gi}: non giudicato`); continue; }
     giud++;
-    const fasi = [...new Set(r.A.map(a => a.f))], mano = r.A.slice(Math.max(0, r.A.findIndex(a => a.ph === 'hl_intro'))).filter(a => a.f === 'mano' && a.ph !== 'hl_intro'), volo = r.A.filter(a => a.f === 'volo'), fine = r.A.filter(a => a.f === 'fine' || a.f === 'petto');
+    /* [giro 1238] su un runner lento (2 fps) i pochi fotogrammi in fase «mano» cadono tutti dentro hl_intro: il filtro li scartava e il verde usciva «fasi incomplete» con 76/76 del battitore nel quadro (corsa 51269880805). Si preferiscono i fotogrammi fuori dall'intro (come prima); se non ce ne sono si giudicano quelli dell'intro, che sono della stessa rimessa (distanza mani-pallone 0,12-0,14 contro soglia 0,35). Nessuna soglia cambiata. */
+    const manoTutti = r.A.slice(Math.max(0, r.A.findIndex(a => a.ph === 'hl_intro'))).filter(a => a.f === 'mano'), manoFuori = manoTutti.filter(a => a.ph !== 'hl_intro');
+    const fasi = [...new Set(r.A.map(a => a.f))], mano = manoFuori.length ? manoFuori : manoTutti, volo = r.A.filter(a => a.f === 'volo'), fine = r.A.filter(a => a.f === 'fine' || a.f === 'petto');
     const dm = mano.length ? Math.max(...mano.map(a => a.dm)) : null, bm = mano.length ? Math.min(...mano.map(a => a.by)) : null;
     const apice = volo.length ? Math.max(...volo.map(a => a.by)) : null, arr = fine.length ? fine[fine.length - 1].dh : null;
     const vis = r.C.filter(c => c.ph !== 'hl_intro' && ['mano', 'lancio', 'volo'].includes(c.f) && c.nd);
