@@ -30336,6 +30336,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             else if(isHL&&_awG&&!P.shootout&&(P.hlType==="penalty"||P.hlPattern==="PENALTY")&&!(typeof window!=='undefined'&&window.__CPM_NO_RIG69)){_gx=98;_gy=50;/* [7.999.68 taccuino PO #58 «il portiere non e' sulla linea» (rigore in partita). Rosso __CPM_NO_RIG69] MISURATO: sul rigore il portiere restava sul bersaglio della situazione, x 93,6 — cinque unita' davanti alla linea (98,6) e a 7,5 dal dischetto. Sul rigore il portiere sta SULLA LINEA, al centro. */}
             else if(isHL&&_awG&&propsRef.current&&propsRef.current.hlGkOut){/* [7.248.0 gi52 «Non si vede il portiere che esce»] la regola «GK fermo sulla linea durante l'HL» (5.49.0) vale per i tiri normali — ma la scena che DICHIARA l'uscita (flag factory gkOutSit) la deve MOSTRARE: il GK avversario esce incontro alla palla per tutto l'highlight. Bound del gate rispettati (away GK ≥80) e uscita deterministica dalla posizione palla. */
               _gx=clamp(_bGX+7,80,92);_gy=clamp(50+(_bGY-50)*0.35,36,64);
+              /* [giro 1405 PO-1632 «Pallonetto su portiere in uscita», «Scarta il portiere in uscita», «Lancio lungo! Il portiere esce»] MISURATO
+                 (sonda f2-hp, GLB acceso, teatro attivo): all'apertura il pallone sta ancora dove nasce la costruzione (gi10: 76,4 contro l'eroe a 84),
+                 e lo scatto di scena mette il portiere su QUESTO bersaglio, poi lo congela per la lettura: portiere a 83,4, alle spalle o di fianco
+                 all'eroe (gi10 80 / 84, gi97 82,6 / 84, gi0 85,6 / 84). Il pallonetto passava sopra nessuno e la parata la faceva un portiere
+                 dietro il tiratore. Il portiere esce incontro a CHI ATTACCA: il punto di partenza e' il piu' avanzato fra pallone ed eroe. Rosso __CPM_NO_G1405. */
+              if(!(typeof window!=='undefined'&&window.__CPM_NO_G1405)&&P.playerX!=null&&P.playerX>_bGX){_gx=clamp(P.playerX+7,80,92);_gy=clamp(50+(((P.playerY!=null?P.playerY:_bGY)+_bGY)/2-50)*0.35,36,64);}
             }
             if(isHL&&_awG&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_GKAT119){_gx=+window.__CPM_GKAT119.x;_gy=+window.__CPM_GKAT119.y;}/* [giro 119, solo ?cpmtest=1] la sonda volee-d3-119 piazza il portiere USCITO come lo mette il brain in scena (scenaMuovi), che nelle scene forzate non gira */
             {const _ob=_tgPool[_tgN]||(_tgPool[_tgN]={});_tgN++;_ob.x=_gx;_ob.y=_gy;_ob.gk=true;_ob.hm=i<10;_ob.li=0;_ob.att=false;_ob.def=false;_tg.push(_ob);
