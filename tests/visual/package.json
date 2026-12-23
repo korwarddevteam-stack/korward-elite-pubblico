@@ -135,6 +135,7 @@
     "cross-area-1281": "node cross-area-1281.mjs",
     "testa-consegna-1282": "node testa-consegna-1282.mjs",
     "ricevente-1284": "node ricevente-1284.mjs && CPM_ROSSO1284=1 node ricevente-1284.mjs",
+    "stacco-area-1285": "node stacco-area-1285.mjs && CPM_ROSSO1285=1 node stacco-area-1285.mjs",
     "apertura-punto-1283": "node apertura-punto-1283.mjs && CPM_ROSSO1283=1 node apertura-punto-1283.mjs",
     "vincitore-2112": "node vincitore-2112.mjs",
     "portiere-410": "node portiere-410.mjs",

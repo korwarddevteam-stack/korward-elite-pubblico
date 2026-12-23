@@ -18987,12 +18987,31 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
         if(!_on81)S81._a1281=null;
         else{if(!S81._a1281||S81._a1281.k!==_P81.hlSitKey)S81._a1281={k:_P81.hlSitKey,on:0,n:0};
           const A=S81._a1281;
-          if(!A.on&&Math.hypot(ball.position.x-hero81.position.x,ball.position.z-hero81.position.z)>5){
+          if(!A.on&&!A.q85&&!(typeof window!=='undefined'&&window.__CPM_NO_G1285)&&Math.hypot(ball.position.x-hero81.position.x,ball.position.z-hero81.position.z)>5){const now=performance.now(),fd=Math.min(900,Math.max(16,((typeof _raw708!=='undefined')?_raw708:0.05)*1000));A.q85={t0:now,tq:now,r:0};try{if(_P81.onCutNeeded)_P81.onCutNeeded(Math.round(Math.min(1200,Math.max(340,8*fd))));S81._cutAt471=now;}catch(_e){}}
+          /* [giro 1285 PO-1512 — LO STACCO SULL'AREA PASSA DAL NERO, rosso __CPM_NO_G1285] Lo stacco del giro 1281 cambiava camera nel
+             fotogramma stesso in cui il pallone partiva: 11,9 u di camera a vista, senza nero (dribbling-226, gi100 «roulette» + cross,
+             2 esecuzioni su 2 sul treno grande e qui su Chrome 161). Ora chiede lo stacco nero (come le macchine 758/792) e cambia camera
+             nel primo fotogramma in cui il nero VERO (animazione sullo stacco `data-cut758`) e' opaco fino al dipinto: 18%-52% della
+             durata, meno un fotogramma. Nero mancato: lo richiede (al piu' 2 volte), poi cambia; tetto 2,5 s. Fino al cambio resta la regia. */
+          const _no85=!!(typeof window!=='undefined'&&window.__CPM_NO_G1285);
+          if(!A.on&&!_no85&&A.q85&&!A.ok85){const now=performance.now(),fd=Math.min(900,Math.max(16,((typeof _raw708!=='undefined')?_raw708:0.05)*1000));
+            let ag=-1,dd=0;try{const e=document.querySelector('[data-cut758]');const An=e&&e.getAnimations?e.getAnimations():null;const a=An&&An[0];if(a&&a.currentTime!=null){const tg=a.effect&&a.effect.getTiming();ag=+a.currentTime-((tg&&+tg.delay)||0);dd=+((tg&&tg.duration)||_CUT471.dur||0);}else if(e&&!An){ag=now-_CUT471.at;dd=_CUT471.dur||0;}}catch(_e){}
+            const com=_CUT471.at>=A.q85.tq,pieno=com&&dd>0&&ag>=0.18*dd&&ag+fd<=0.52*dd;
+            const chiedi=()=>{try{if(_P81.onCutNeeded)_P81.onCutNeeded(Math.round(Math.min(1200,Math.max(340,8*fd))));S81._cutAt471=now;}catch(_e){}A.q85.tq=now;A.q85.r++;};
+            if(pieno||now-A.q85.t0>2500||A.q85.r>2)A.ok85=1;
+            else if(com&&dd>0&&ag+fd>0.52*dd)chiedi();
+            else if(!com&&now-A.q85.tq>Math.max(400,4*fd))chiedi();
+            if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1281)&&A.ok85){try{(window.__CPM_W1285=window.__CPM_W1285||[]).push({k:A.k,pieno:pieno?1:0,att:Math.round(now-A.q85.t0),r:A.q85.r});}catch(_e){}}}
+          if(!A.on&&(_no85||A.ok85)&&Math.hypot(ball.position.x-hero81.position.x,ball.position.z-hero81.position.z)>5){
             const lx=clamp(ballArcTgtX,-46,47),lz=clamp(ballArcTgtZ,-30,30);
             let dx=lx-hero81.position.x,dz=lz-hero81.position.z,dl=Math.hypot(dx,dz)||1;dx/=dl;dz/=dl;dx+=0.3;dl=Math.hypot(dx,dz)||1;dx/=dl;dz/=dl;
             const back=Math.max(16,(lx-ball.position.x)*dx+(lz-ball.position.z)*dz+9);
             A.on=1;A.lx=lx;A.lz=lz;A.dx=dx;A.dz=dz;A.p=new THREE.Vector3(clamp(lx-dx*back,-52,44),8.5,clamp(lz-dz*back,-38,38));
-            A.L=new THREE.Vector3(ball.position.x,Math.max(0.4,Math.min(1.6,ball.position.y*0.35+0.3)),ball.position.z);/* al taglio si guarda il pallone: poi lo sguardo scivola verso il punto di caduta */
+            /* [giro 1285] al taglio lo sguardo nasce gia' fra pallone (0,6) e punto di caduta (0,4), dove poi resta mentre il pallone vola:
+               partendo dal pallone, il compagno che attacca il cross restava fuori dal quadro per 6 fotogrammi (cross-area-1281 su Chrome 161,
+               82,9%). Rosso __CPM_NO_G1285 = sguardo sul pallone (giro 1281). */
+            const _m85=(typeof window!=='undefined'&&window.__CPM_NO_G1285)?0:0.4;
+            A.L=new THREE.Vector3(ball.position.x*(1-_m85)+lx*_m85,Math.max(0.4,Math.min(1.6,ball.position.y*0.35+0.3)),ball.position.z*(1-_m85)+lz*_m85);
             if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1281)&&!_no81)window.__CPM_C1281=(window.__CPM_C1281|0)+1;}
           if(A.on){A.n++;const dl81=Math.hypot(ball.position.x-A.lx,ball.position.z-A.lz);A.dm=Math.min(A.dm==null?1e9:A.dm,dl81);
             const fly=dl81>2.5&&dl81<A.dm+1.5&&A.n<400&&!A.arr;if(!fly)A.arr=1;/* arrivato, o il pallone si allontana dal punto di caduta (respinta, deviazione): da qui lo sguardo segue lui */
@@ -19003,6 +19022,9 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
               {const hx=A.p.x-hero81.position.x,hz=A.p.z-hero81.position.z,hd=Math.hypot(hx,hz);if(hd<8){const ux=hd>0.01?hx/hd:-A.dz,uz=hd>0.01?hz/hd:A.dx;A.p.x=hero81.position.x+ux*8;A.p.z=hero81.position.z+uz*8;}}/* mai addosso all'eroe: sui cross dal fondo la retta del cross gli passa sopra (scena3d-96 gi16: eroe gigante in primo piano) */}
             const k=1-Math.exp(-Math.max(dt,0.001)*7);A.L.x+=(tx-A.L.x)*k;A.L.y+=(ty-A.L.y)*k;A.L.z+=(tz-A.L.z)*k;
             if(!_no81){camera.position.copy(A.p);camera.lookAt(A.L);camera.updateMatrixWorld(true);}
+            /* [giro 1285] il testimone del dribbling (__CPM_G226W, scritto PRIMA di questo blocco) legge la camera della regia: da qui la
+               camera disegnata e' questa. La riga del fotogramma prende la posizione vera (regola 241: si misura lo schermo). */
+            if(!_no81&&typeof window!=='undefined'&&window.__CPM_G226W){try{const W=window.__CPM_G226W,w=W[W.length-1];if(w&&w.ck===+(S81._ck226||0).toFixed(3))w.c=[+A.p.x.toFixed(2),+A.p.y.toFixed(2),+A.p.z.toFixed(2)];}catch(_e){}}
             /* testimone (solo collaudo, in entrambi i bracci): pallone e compagno che attacca il cross nel fotogramma DISEGNATO, e l'altezza
                apparente del compagno (frazione dell'altezza dello schermo) */
             if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1281)){try{const W=window.__CPM_W1281||(window.__CPM_W1281=[]);if(W.length<5000){
