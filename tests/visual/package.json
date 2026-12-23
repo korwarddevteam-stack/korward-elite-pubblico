@@ -1180,6 +1180,7 @@
     "testi-1511": "node testi-1511.mjs",
     "testi-1513": "node testi-1513.mjs",
     "testi-1514": "node testi-1514.mjs",
+    "stagione-1504": "node stagione-1504.mjs",
     "ritiro-1514": "node ritiro-1514.mjs",
     "spogliatoio-182": "node spogliatoio-182.mjs",
     "nomi-182": "node nomi-182.mjs && (CPM_ROSSO258=1 node nomi-182.mjs; test $? -eq 1) && (CPM_ROSSO332=1 node nomi-182.mjs; test $? -eq 1)",
