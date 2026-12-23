@@ -744,12 +744,21 @@ function _ik1025(B,tgt,w,giu){try{if(!B||!(w>0))return false;const T=THREE;const
   const a1=W.el.distanceTo(W.s),b1=W.hn.distanceTo(W.el);if(a1<1e-5||b1<1e-5)return false;
   W.D.subVectors(W.t,W.s);let dl=W.D.length();if(dl<1e-5)return false;W.D.multiplyScalar(1/dl);dl=Math.max(Math.abs(a1-b1)+1e-4,Math.min(a1+b1-1e-3,dl));
   W.e2.subVectors(W.el,W.s);W.nr.crossVectors(W.e2,W.e.subVectors(W.hn,W.s));if(W.nr.lengthSq()<1e-10)W.nr.set(0,1,0).cross(W.D);
-  if(giu){/* [giro 1031] gomito verso il basso: col braccio quasi teso il piano preso dalla clip si ribaltava da un fotogramma all'altro (mano che saltava di 7 cm, misurato) */W.pp.set(0,-1,0).addScaledVector(W.D,W.D.y);if(W.pp.lengthSq()<1e-8)W.pp.copy(W.e2).addScaledVector(W.D,-W.e2.dot(W.D));}else{
+  if(giu&&giu.isVector3){/* [giro 1580] polo dato: il gomito va da quella parte (sopra la spalla dell'altro, o sotto il suo braccio) */W.pp.copy(giu).addScaledVector(W.D,-giu.dot(W.D));}else if(giu){/* [giro 1031] gomito verso il basso: col braccio quasi teso il piano preso dalla clip si ribaltava da un fotogramma all'altro (mano che saltava di 7 cm, misurato) */W.pp.set(0,-1,0).addScaledVector(W.D,W.D.y);if(W.pp.lengthSq()<1e-8)W.pp.copy(W.e2).addScaledVector(W.D,-W.e2.dot(W.D));}else{
   W.pp.crossVectors(W.nr,W.D);if(W.pp.lengthSq()<1e-12)return false;W.pp.normalize();if(W.pp.dot(W.e2)<0)W.pp.negate();}if(W.pp.lengthSq()<1e-12)return false;W.pp.normalize();
   const ca=Math.max(-1,Math.min(1,(a1*a1+dl*dl-b1*b1)/(2*a1*dl))),sa=Math.sqrt(Math.max(0,1-ca*ca));
   W.e.copy(W.D).multiplyScalar(ca*a1).addScaledVector(W.pp,sa*a1);
   W.q.setFromUnitVectors(W.e2.normalize(),W.nr.copy(W.e).normalize());B.U.getWorldQuaternion(W.uw);B.U.parent.getWorldQuaternion(W.pw);
+  const _h80=giu&&giu.isVector3&&!(typeof window!=='undefined'&&window.__CPM_NO_G1580B);let hl=null;
+  if(_h80){/* [giro 1580] la cerniera del gomito nella posa della clip, nel sistema dell'omero (prima di muoverlo) */const u=B.U.userData;const fo=new T.Vector3().subVectors(W.hn,W.el);hl=new T.Vector3().crossVectors(W.e2,fo);
+    if(hl.length()>0.2*fo.length()){hl.normalize().applyQuaternion(W.uw.clone().normalize().invert());(u.h1580||(u.h1580=new T.Vector3())).copy(hl);}else hl=u.h1580||null;}
   B.U.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.uw));B.U.updateMatrixWorld(true);
+  if(hl){/* [giro 1580] L'OMERO RUOTA SUL SUO ASSE finche' la cerniera del gomito non sta nel piano spalla-gomito-mano: senza, col gomito portato
+     dal polo (sopra la spalla) l'avambraccio si piegava di lato e all'indietro rispetto al gomito (misurato: 14-22 fotogrammi rovesciati) */
+    B.F.getWorldPosition(W.el);const a=W.el.clone().sub(W.s).normalize(),nd=new T.Vector3().crossVectors(a,W.t.clone().sub(W.el));
+    B.U.getWorldQuaternion(W.uw);const hw=hl.clone().applyQuaternion(W.uw.normalize());hw.addScaledVector(a,-hw.dot(a));nd.addScaledVector(a,-nd.dot(a));
+    if(hw.lengthSq()>1e-8&&nd.lengthSq()>1e-8){hw.normalize();nd.normalize();const ang=Math.atan2(a.dot(new T.Vector3().crossVectors(hw,nd)),hw.dot(nd));
+      B.U.getWorldQuaternion(W.uw);B.U.parent.getWorldQuaternion(W.pw);W.q.setFromAxisAngle(a,ang);B.U.quaternion.copy(W.pw.normalize().invert().multiply(W.q).multiply(W.uw.normalize())).normalize();B.U.updateMatrixWorld(true);}}
   B.F.getWorldPosition(W.el);B.H.getWorldPosition(W.hn);W.e2.subVectors(W.hn,W.el);W.e.copy(W.s).addScaledVector(W.D,dl).sub(W.el);
   if(W.e2.lengthSq()>1e-10&&W.e.lengthSq()>1e-10){W.q.setFromUnitVectors(W.e2.normalize(),W.e.normalize());B.F.getWorldQuaternion(W.lw);B.F.parent.getWorldQuaternion(W.pw);B.F.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));B.F.updateMatrixWorld(true);}
   for(const b of [B.U,B.F]){const u=b.userData;(u.q1025o||(u.q1025o=new T.Quaternion())).copy(b.quaternion);}return true;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_E1025=String(_e&&_e.message||_e);}catch(_e2){}return false;}}
@@ -785,8 +794,17 @@ function _abbraccio1025(rA,rB,w,t,ry,basso){try{const T=THREE,PB=_ossa1025(rB);i
   const pat=(t>7.35&&t<8.05)?0.035*Math.max(0,Math.sin((t-7.35)/0.35*Math.PI*2)):0;
   const tR=b.clone().addScaledVector(n,_g1031()?0.11:0.11).addScaledVector(dx,0.02);/* [giro 1031] braccia lunghe 0,43: a piedi fermi la scapola si prende appena oltre il petto */tR.y-=0.01-pat;/* sopra la sua spalla sinistra, sulla scapola */
   const _n31=_g1031();const tL=b.clone().addScaledVector(n,0.08).addScaledVector(dx,-0.12);tL.y+=-0.06;/* [giro 1031] a piedi fermi i petti stanno a 0,39: la sinistra va sotto l'ascella, piu' vicina alla schiena *//* sotto il suo braccio destro, a meta' schiena */
+  /* [giro 1580 · PO-1807, Antonio 23/12 «al movimento del braccio e relativa posizione umana, in molte scene sembrano contorcersi»] LE BRACCIA
+     DELL'ABBRACCIO GIRANO ATTORNO ALL'ALTRO, NON GLI PASSANO DENTRO. Misurato (sonda braccia-cens-1580, scambio di maglia vero): le due mani
+     avevano il bersaglio sulla RETTA del petto dell'altro (destra a 2 cm dal suo asse, sinistra a 12), col gomito in basso: per 2,5 s
+     l'avambraccio destro di entrambi attraversava il busto dell'altro, a 6-8% della larghezza delle spalle dal suo asse (corpi di riserva
+     compresi). Ora la destra va sulla scapola SINISTRA dell'altro (13 cm di lato, 5 piu' in alto) col gomito in alto e in fuori, cosi'
+     l'avambraccio scavalca la spalla; la sinistra va dietro il suo fianco destro (15 cm di lato, piu' in basso) col gomito in basso e in
+     fuori, sotto la sua ascella. Rosso __CPM_NO_G1580: bersagli e gomiti del giro 1031. */
+  let pR=_n31,pL=_n31;if(!(typeof window!=='undefined'&&window.__CPM_NO_G1580)){tR.copy(b).addScaledVector(n,0.10).addScaledVector(dx,0.13);tR.y+=0.05+pat;tL.copy(b).addScaledVector(n,0.09).addScaledVector(dx,-0.15);tL.y-=0.10;
+    pR=new T.Vector3(0,1,0).addScaledVector(dx,0.7);pL=new T.Vector3(0,-0.6,0).addScaledVector(dx,-1);}
   if(basso>0){tR.y-=basso;tL.y-=basso*0.8;}/* [giro 1279] marcatore a braccia alzate: le mani scendono sulla schiena, sotto le sue braccia */
-  let k=0;const BR=_braccio1025(rA,'r'),BL=_braccio1025(rA,'l');if(_n31&&_w1025){_clav1031(BR,tR,w);_clav1031(BL,tL,w);}if(_ik1025(BR,tR,w,_n31))k++;if(_ik1025(BL,tL,w,_n31))k++;return k;}catch(_e){return 0;}}
+  let k=0;const BR=_braccio1025(rA,'r'),BL=_braccio1025(rA,'l');if(_n31&&_w1025){_clav1031(BR,tR,w);_clav1031(BL,tL,w);}if(_ik1025(BR,tR,w,pR))k++;if(_ik1025(BL,tL,w,pL))k++;return k;}catch(_e){return 0;}}
 /* [giro 1031 PO-1221] LA VITA DEL CORPO. Misurato sui provini a 412 (prima): fra un gesto e l'altro i due corpi stanno immobili come
    statue (la base dei gesti e' il primo fotogramma di `idle`, tenuto fermo: DUR577), le braccia vanno da una chiave all'altra a velocita'
    costante e partono e si fermano tutte insieme. Qui, sopra la clip e prima di presa e abbraccio: (1) ogni osso del busto e delle braccia
@@ -15850,8 +15868,26 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         if(_ctc<2.5){tPx=_hxc-12*_cs;tPy=6.4;tPz=_hzc+7;tLx=_hxc;tLy=2.4;tLz=_hzc;}// davanti/basso sull'alzata trofeo
         else if(_ctc<7.0){tPx=_hxc-9*_cs;tPy=7.6;tPz=_hzc+15;tLx=_hxc+5*_cs;tLy=2.0;tLz=_hzc;}// side-track sul giro di campo
         else if(_ctc<10.2){tPx=_hxc-17*_cs;tPy=9.5;tPz=_hzc*0.4;tLx=_hxc+22*_cs;tLy=3.6;tLz=_hzc*0.3;}// dietro la squadra verso la Curva Sud
-        else{const _oa=(_ctc-10.2)*0.65;tPx=Math.cos(_oa)*16;tPy=7.2;tPz=Math.sin(_oa)*12;tLx=0;tLy=2.6;tLz=0;}// orbita attorno al podio
-        kp=Math.min(dt*1.7,1);kl=Math.min(dt*2.0,1);}
+        else{/* [giro 1561 PO-1788, rosso __CPM_NO_G1561] L'ORBITA RESTA DAVANTI AL FONDALE. Il fondale della premiazione (giro 64: parete 7,4 x 3,3
+             accanto al palco) guarda la camera della consegna (-segno*10, 8); il giro completo attorno al palco partiva da (16, 0) e
+             passava DIETRO la parete: retro scuro senza scritte che riempiva il quadro e nascondeva palco e squadra. Ora un arco di
+             ±0,9 rad attorno alla direzione del fondale, che parte dal suo centro (vicino alla terza ripresa, nessuna traversata). */
+          const _g61=!(typeof window!=='undefined'&&window.__CPM_NO_G1561);
+          const _oa=_g61?Math.atan2(8/12,(-_cs*10)/16)+0.9*Math.sin((_ctc-10.2)*0.4):(_ctc-10.2)*0.65;tPx=Math.cos(_oa)*16;tPy=7.2;tPz=Math.sin(_oa)*12;tLx=0;tLy=2.6;tLz=0;}// orbita attorno al podio
+        kp=Math.min(dt*1.7,1);kl=Math.min(dt*2.0,1);
+        /* [giro 1561] LA PREMIAZIONE SI APRE CON UNO STACCO. Misurato (finale di coppa vinta ai rigori, telefono lento): la camera partiva dal
+           dischetto (23,5; 3,8; 2,4) e col lerp attraversava il campo fino alla prima ripresa, passando 5-7 u dietro il fondale: per piu'
+           secondi il quadro era il retro viola della parete. Come in TV, al primo fotogramma della cerimonia la camera e' gia' in posto. */
+        {const _k61=String(P.ceremony.name||'')+'|'+String(P.ceremony.kind||'');if(sr.current._cer1561!==_k61){sr.current._cer1561=_k61;if(!(typeof window!=='undefined'&&window.__CPM_NO_G1561)){kp=1;kl=1;}
+           if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_G1561={n:0,dietro:0,dmin:99,stacco:kp===1?1:0,cs:_cs};}
+         /* testimone: fotogrammi con la camera dietro il piano del fondale (entro la sua larghezza piu' 2 u) */
+         if(typeof window!=='undefined'&&window.__CPM_G1561){try{const _gB=podiumGrp._banner23,W=window.__CPM_G1561;if(_gB&&_gB.visible!==false&&podiumGrp.visible){
+           const _nx=-_cs*10,_nz=8,_nl=Math.hypot(_nx,_nz),_dx=camera.position.x-_gB.position.x,_dz=camera.position.z-_gB.position.z,_f=(_dx*_nx+_dz*_nz)/_nl,_l=Math.abs((-_dx*_nz+_dz*_nx)/_nl);
+           W.n++;/* camera dietro il piano E fondale nel quadro (centro della parete proiettato con lo schermo della regia) */
+           let _inq=false;if(_f<0.3){const _v=sr.current._v1561||(sr.current._v1561=new THREE.Vector3());camera.updateMatrixWorld(true);_v.set(_gB.position.x,1.65,_gB.position.z).project(camera);_inq=_v.z<1&&Math.abs(_v.x)<1.3&&Math.abs(_v.y)<1.3;}
+           if(_inq)W.dietro++;if(_inq||_l<5.7)W.dmin=Math.min(W.dmin,+_f.toFixed(2));
+           /* bersaglio della regia dietro il fondale (entro 12 u di lato): misura l'intenzione anche quando il lerp lento non ci arriva */
+           const _tx=tPx-_gB.position.x,_tz=tPz-_gB.position.z;if((_tx*_nx+_tz*_nz)/_nl<0.3&&Math.abs((-_tx*_nz+_tz*_nx)/_nl)<12)W.tdietro=(W.tdietro||0)+1;W.t=+_ctc.toFixed(2);}}catch(_e61){}}}}
       // [7.31.0] REGIA RIGORI — camera arretrata e leggermente laterale: kicker, dischetto e porta nello stesso quadro
       if(P.shootout){if(!(typeof window!=='undefined'&&window.__CPM_NO_RIGORI58)){tPx=23.5;tPy=3.8;tPz=2.4;tLx=46.5;tLy=1.0;tLz=-0.3;}/* [7.999.58] dietro il rigorista: rigorista, porta e pali dentro il quadro anche col telefono in verticale */else{tPx=23.5;tPy=7.2;tPz=11.5;tLx=43.5;tLy=1.3;tLz=-0.4;}
         kp=Math.min(dt*2.0,1);kl=Math.min(dt*2.4,1);}

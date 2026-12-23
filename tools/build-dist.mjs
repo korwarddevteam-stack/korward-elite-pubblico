@@ -100,7 +100,13 @@ if (WEB && !BABEL_BROWSER && !process.env.CPM_DIST_INLINE) {
   const nLib = _nome('lib', libCode), nApp = _nome('app', compiled);
   const gTag = '<script>\n' + compiled + '\n</script>';
   if (htmlOut.split(inlined).length !== 2 || htmlOut.split(gTag).length !== 2) { console.error('FATAL [1070]: blocchi da esternare non trovati una volta sola'); process.exit(3); }
-  htmlOut = htmlOut.replace(gTag, () => `<script src="./${nApp}"></script>`).replace(inlined, () => `<!-- [giro 1070] librerie in ${nLib} (offline, niente CDN). JSX precompilato in ${nApp}. -->\n<script src="./${nLib}"></script>`);
+  /* [giro 1572 · PO-1799] lo script delle librerie (834 KB) stava nella testa della pagina, PRIMA della schermata di caricamento: il
+     browser non disegna nulla finche' non l'ha scaricato ed eseguito. MISURATO (rete 1,6 Mbit/s + CPU 4x, telefono vergine): 9 s di
+     pagina vuota prima del logo. Ora nella testa resta solo l'annuncio dello scaricamento (preload: parte subito, in parallelo) e lo
+     script si esegue subito prima di quello del gioco, dopo la schermata di caricamento; l'ordine librerie -> gioco non cambia.
+     Rosso CPM_NO_G1572=1 = posizione di prima. */
+  if (process.env.CPM_NO_G1572) htmlOut = htmlOut.replace(gTag, () => `<script src="./${nApp}"></script>`).replace(inlined, () => `<!-- [giro 1070] librerie in ${nLib} (offline, niente CDN). JSX precompilato in ${nApp}. -->\n<script src="./${nLib}"></script>`);
+  else htmlOut = htmlOut.replace(gTag, () => `<script src="./${nLib}"></script>\n<script src="./${nApp}"></script>`).replace(inlined, () => `<!-- [giro 1070] librerie in ${nLib} (offline, niente CDN). JSX precompilato in ${nApp}. [giro 1572] eseguite dopo la schermata di caricamento. -->\n<link rel="preload" as="script" href="./${nLib}">\n<link rel="preload" as="script" href="./${nApp}">`);
   _esterni1070.push([nLib, libCode], [nApp, compiled]);
 }
 fs.writeFileSync(path.join(DIST, 'index.html'), htmlOut);
@@ -148,6 +154,30 @@ console.log(`Sorgenti/non referenziati esclusi: ${(_srcEsclusi / 1048576).toFixe
    Nella WebView Capacitor e' una richiesta fallita a ogni lancio; se la dist viene servita come PWA
    e' proprio l'installabilita' a saltare, perche' il manifest non c'e'. */
 for (const f of ['sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']) { const s = path.join(ROOT, f); if (fs.existsSync(s)) fs.copyFileSync(s, path.join(DIST, f)); }
+
+/* [giro 1552 PO-1779] I MODELLI 3D DEL SITO VIAGGIANO COMPRESSI. MISURATO (sonda di prima apertura: dist-web servita in HTTP/2 come il
+   sito, banda condivisa 400 KB/s, latenza 150 ms, processore x4, cache vuota): un tester nuovo arriva al calcio d'inizio del provino a
+   ~77 s dall'apertura dopo 22,9 MB, e il sito vero (korward-elite.pages.dev, letto il 23/12) serve i .glb come model/gltf-binary SENZA
+   compressione. Gli stessi file in gzip pesano il 28-71% (corpo regular 2,2 -> 0,63 MB, lod1 3,7 -> 2,1). Qui, solo per il sito, accanto
+   a ogni .glb che scende almeno del 10% si scrive <file>.glb.gz e la pagina riceve l'elenco (window.__CPM_GZ1552): loadGLB (src/11)
+   scarica il .gz e lo apre con DecompressionStream nel browser. Byte del modello identici (controllo qui sotto), quindi grafica identica.
+   Il .glb resta: ripiego se il .gz manca o il browser non decomprime, e copia gia' in cache di chi ha il gioco. Ritirata CPM_NO_GZ1552=1
+   (build) o window.__CPM_NO_G1552 (pagina). Guardiano npm run gz-1552. */
+if (WEB && !BABEL_BROWSER && !process.env.CPM_NO_GZ1552) {
+  const _zlib = await import('node:zlib'); const _gz = []; let _a = 0, _b = 0;
+  const _giro = d => { for (const f of fs.readdirSync(d)) { const q = path.join(d, f); if (fs.statSync(q).isDirectory()) _giro(q); else if (/\.glb$/i.test(f)) {
+    const raw = fs.readFileSync(q), z = _zlib.gzipSync(raw, { level: 9 });
+    if (z.length > raw.length * 0.9) continue;
+    if (!_zlib.gunzipSync(z).equals(raw)) { console.error('FATAL [1552]: gzip non reversibile su ' + q); process.exit(3); }
+    fs.writeFileSync(q + '.gz', z); _a += raw.length; _b += z.length; _gz.push('./' + path.relative(DIST, q).split(path.sep).join('/')); } } };
+  _giro(path.join(DIST, 'assets')); _gz.sort();
+  const _ip = path.join(DIST, 'index.html'); let _h = fs.readFileSync(_ip, 'utf8');
+  const _tag = `<script>window.__CPM_GZ1552=${JSON.stringify(_gz)};</script>\n`;
+  const _at = _h.indexOf('<script src="./lib-') >= 0 ? _h.indexOf('<script src="./lib-') : _h.indexOf('</head>');
+  if (_at < 0) { console.error('FATAL [1552]: punto della pagina per l\'elenco non trovato'); process.exit(3); }
+  _h = _h.slice(0, _at) + _tag + _h.slice(_at); fs.writeFileSync(_ip, _h);
+  console.log(`[1552] modelli compressi: ${_gz.length} file · ${(_a / 1048576).toFixed(1)} -> ${(_b / 1048576).toFixed(1)} MB`);
+}
 
 /* [giro 923 PO-636] AVVISO DI AGGIORNAMENTO: il sito pubblica accanto alla pagina un file minuscolo con la versione di questa build.
    La pagina gia' aperta lo rilegge (senza cache) e, se e' piu' nuova della sua, offre «Aggiorna». Solo la build WEB (lo store

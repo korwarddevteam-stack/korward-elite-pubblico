@@ -21,6 +21,8 @@
     "albo-340": "node albo-340.mjs",
     "twa-120": "node twa-120.mjs",
     "indietro-1570": "node indietro-1570.mjs && CPM_ROSSO=1 node indietro-1570.mjs",
+    "avvio-1572": "node ../../tools/build-dist.mjs --web && node avvio-1572.mjs && CPM_ROSSO=1 node avvio-1572.mjs",
+    "segnala-1573": "node segnala-1573.mjs && CPM_ROSSO=1 node segnala-1573.mjs",
     "audio-149": "node audio-149.mjs",
     "audio-161": "node audio-161.mjs",
     "inno-1010": "node inno-1010.mjs",
@@ -192,6 +194,7 @@
     "avvio-1467": "node avvio-1467.mjs",
     "ingresso-1550": "node ingresso-1550.mjs",
     "maschera-1551": "node maschera-1551.mjs",
+    "gz-1552": "node gz-1552.mjs && ! CPM_ROSSO1552=1 CPM_GZ_NOBUILD=1 node gz-1552.mjs",
     "simula-1520": "node simula-1520.mjs",
     "vesti-1521": "node vesti-1521.mjs",
     "vesti-1522": "CPM_SCENE=ritiro,firma CPM_TETTO=0.75 node vesti-1521.mjs",
@@ -1190,6 +1193,7 @@
     "salvataggi-1516": "node salvataggi-1516.mjs",
     "scelte-1518": "node scelte-1518.mjs",
     "fine-1555": "node fine-1555.mjs",
+    "mercato-1559": "node mercato-1559.mjs",
     "stagione-1504": "node stagione-1504.mjs",
     "ritiro-1514": "node ritiro-1514.mjs",
     "spogliatoio-182": "node spogliatoio-182.mjs",
@@ -1505,6 +1509,7 @@
     "antiz-1344": "node antiz-1344.mjs && ! CPM_ROSSO=1 CPM_SC=ritiro node antiz-1344.mjs",
     "passi-cer-prova": "node passi-riserva-1345.mjs; CPM_BLOCCA=cgtrader-review node passi-riserva-1345.mjs",
     "teste-norma-1505": "node teste-norma-1505.mjs",
+    "braccia-1580": "node braccia-1580.mjs",
     "passi-riserva-1345": "CPM_BLOCCA=cgtrader-review CPM_MAX=3 node passi-riserva-1345.mjs && CPM_BLOCCA=cgtrader-review CPM_MIN=20 CPM_FLAGS='{\"__CPM_NO_G1345\":1}' node passi-riserva-1345.mjs",
     "riserva-1347": "node riserva-1347.mjs && CPM_ROSSO=A node riserva-1347.mjs && CPM_ROSSO=B node riserva-1347.mjs && CPM_ROSSO=C node riserva-1347.mjs",
     "gesti-1346": "CPM_MAX=1 node gesti-1346.mjs autografi && CPM_MIN=3 CPM_FLAGS='{\"__CPM_NO_G1346\":1}' node gesti-1346.mjs autografi",
@@ -1608,7 +1613,8 @@
     "barra-1547": "node barra-1547.mjs",
     "targhetta-1449": "node targhetta-1449.mjs && CPM_ROSSO=1 node targhetta-1449.mjs",
     "avvisi-1548": "node avvisi-1548.mjs",
-    "esultanza-lenta-1560": "node esultanza-lenta-1560.mjs && CPM_ROSSO=1 node esultanza-lenta-1560.mjs"
+    "esultanza-lenta-1560": "node esultanza-lenta-1560.mjs && CPM_ROSSO=1 node esultanza-lenta-1560.mjs",
+    "premiazione-1561": "node premiazione-1561.mjs && CPM_ROSSO=1 node premiazione-1561.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
