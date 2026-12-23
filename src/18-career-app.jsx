@@ -8617,7 +8617,7 @@ const getThisWeekMatchday=()=>{
      presentazione e «Da decidere» e sopra il tasto principale, la scheda giocatore e Fiducia/Popolarita'; testo e tasto invariati.
      Rosso __CPM_NO_G621 = dov'era (dopo forma/fiducia). */
   const _g621=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G621);
-  const _mercVis621=!!(tab==="dashboard"&&(player.proStatus||"u18")==="pro"&&((player.week||1)===19||(player.week||1)===23)&&!player.contractExpired);
+  const _mercVis621=!!(tab==="dashboard"&&!addio1514(player)/* [giro 1514] nella stagione d'addio nessuna finestra di mercato per te */&&(player.proStatus||"u18")==="pro"&&((player.week||1)===19||(player.week||1)===23)&&!player.contractExpired);
   const _merc621=()=>{if(!_mercVis621)return null;
         const _listed=!!player.transferListed;const _ult=(player.week||1)===23;/* [7.999.49 parte A] la W19 e' l'APERTURA della finestra (19-23), non l'ultimo giorno: «ultima settimana» solo alla W23 */
         return(

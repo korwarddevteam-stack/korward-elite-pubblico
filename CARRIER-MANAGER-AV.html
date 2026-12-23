@@ -2166,10 +2166,10 @@ const WEEKLY_EVENTS=[
   {w:5,txt:"🩹 Fastidio muscolare in allenamento. Nulla di grave — ma un campanello d'allarme.",ef:{fatigue:10,form:-4,morale:-3}},
   // ── MERCATO & TRASFERIMENTI ──────────────────────────────────────────────
   {w:6,cond:p=>!!p.hasAgent&&_mktOk(p)/* [7.161.0 M1] */,txt:"💼 Il tuo agente annuncia pubblicamente che valuterà offerte a fine stagione.",ef:{popularity:8,morale:5,value:0.15}},
-  {w:5,txt:"🔄 Notizia bomba: un grande club segue da settimane i tuoi allenamenti.",ef:{morale:9,popularity:10,value:0.2}},
-  {w:5,txt:"📋 Il direttore sportivo ti convoca: vuole rinnovarti prima della finestra invernale.",ef:{morale:7,coachTrust:6},cond:p=>p.proStatus==="pro"&&p.coachTrust>=50},
-  {w:4,txt:"✈️ Osservatori stranieri in tribuna. Il club li vede e inizia a preoccuparsi.",ef:{value:0.25,popularity:9,morale:8},cond:p=>p.ovr>=68&&p.proStatus==="pro"},
-  {w:4,txt:"💰 Rumors: una proposta da 15M€ respinta dalla dirigenza. Il tuo valore esplode.",ef:{value:0.3,popularity:12,morale:7},cond:p=>p.ovr>=72&&(p.value||0)>=5&&p.proStatus==="pro"},
+  {w:5,txt:"🔄 Notizia bomba: un grande club segue da settimane i tuoi allenamenti.",ef:{morale:9,popularity:10,value:0.2},cond:p=>!addioEv1514(p)},
+  {w:5,txt:"📋 Il direttore sportivo ti convoca: vuole rinnovarti prima della finestra invernale.",ef:{morale:7,coachTrust:6},cond:p=>p.proStatus==="pro"&&p.coachTrust>=50&&!addioEv1514(p)},
+  {w:4,txt:"✈️ Osservatori stranieri in tribuna. Il club li vede e inizia a preoccuparsi.",ef:{value:0.25,popularity:9,morale:8},cond:p=>p.ovr>=68&&p.proStatus==="pro"&&!addioEv1514(p)},
+  {w:4,txt:"💰 Rumors: una proposta da 15M€ respinta dalla dirigenza. Il tuo valore esplode.",ef:{value:0.3,popularity:12,morale:7},cond:p=>p.ovr>=72&&(p.value||0)>=5&&p.proStatus==="pro"&&!addioEv1514(p)},
   {w:4,cond:p=>!!p.hasAgent&&_mktOk(p)/* [7.161.0 M1] */,txt:"🤝 L'agente negozia con discrezione. Possibile addio a fine anno.",ef:{morale:6,popularity:7,value:0.2}},
   {w:3,txt:"🚨 Flash di mercato: il tuo nome accostato a una big europea. Spogliatoio in subbuglio.",ef:{morale:4,coachTrust:-3,popularity:15,value:0.35},cond:p=>p.ovr>=75&&p.proStatus==="pro"&&_mktOk(p)},
   {w:3,cond:_mktOk,txt:"🔒 Il club blocca qualsiasi cessione. 'È incedibile' — dichiarano in conferenza.",ef:{morale:10,coachTrust:5,popularity:6}},
@@ -2248,6 +2248,9 @@ function cashAgente85(p){try{if(typeof window!=="undefined"&&window.__CPM_NO_AGE
   const own=(p.sponsors||[]).reduce((a,x)=>a+((x&&x.weekly)||0),0);
   let base=own;if(!base){const sv=typeof sponsorView==="function"?sponsorView(p):null;base=sv?sv.weekly:400;}
   return Math.round(4*base/10)*10;}catch(_e){return 0;}}
+/* [giro 1514] stagione d'addio annunciata: niente voci di club che ti seguono, osservatori, offerte respinte o rinnovi (misurato:
+   35 anni, addio annunciato, «Notizia bomba: un grande club segue da settimane i tuoi allenamenti»). Rosso __CPM_NO_G1514. */
+function addioEv1514(p){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G1514)&&!!p&&p.retireAnnounced===(p.season||1)&&!p.retired;}catch(_e){return false;}}
 const WEEKLY_RANDOM_EVENTS=[
   {cond:(p)=>_no1395()||((p)=>!!(p.hasAgent&&p.agent))(p),/* [giro 1395] */txt:"🤝 Il tuo agente chiama: interesse concreto da un club importante. Sei motivato!",ef:{morale:9,popularity:6}},
   {txt:"🎽 Il club presenta la nuova maglia. Sei in prima fila per la foto. Grande hype!",ef:{popularity:8,morale:5},cond:p=>(p.week||1)<=5/* [7.161.0 BASSA] la maglia si presenta a inizio stagione, non a W25 */},
@@ -82336,7 +82339,7 @@ const getThisWeekMatchday=()=>{
      presentazione e «Da decidere» e sopra il tasto principale, la scheda giocatore e Fiducia/Popolarita'; testo e tasto invariati.
      Rosso __CPM_NO_G621 = dov'era (dopo forma/fiducia). */
   const _g621=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G621);
-  const _mercVis621=!!(tab==="dashboard"&&(player.proStatus||"u18")==="pro"&&((player.week||1)===19||(player.week||1)===23)&&!player.contractExpired);
+  const _mercVis621=!!(tab==="dashboard"&&!addio1514(player)/* [giro 1514] nella stagione d'addio nessuna finestra di mercato per te */&&(player.proStatus||"u18")==="pro"&&((player.week||1)===19||(player.week||1)===23)&&!player.contractExpired);
   const _merc621=()=>{if(!_mercVis621)return null;
         const _listed=!!player.transferListed;const _ult=(player.week||1)===23;/* [7.999.49 parte A] la W19 e' l'APERTURA della finestra (19-23), non l'ultimo giorno: «ultima settimana» solo alla W23 */
         return(

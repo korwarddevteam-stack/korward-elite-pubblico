@@ -53,3 +53,16 @@ girone con 13 punti: il Mondiale si guarda da casa».
 testi-1514 VERDE (verde e rosso su sei bracci) · fascia-434 verde (rosso la prima volta per un clic coperto dalla finestra
 «L'Ultimo Ballo», verde al secondo giro: stesso caso del giro 1489 con «Il Sorpasso») · sfide-390 · cammino-440 · agente-198
 · svincolato-198 · compagni-437 · contratto-438 · testi-1351 · career-critical · test:logic · save-compat · lingua-1426: tutti 0.
+
+## 1514b — carriere di conferma
+Due carriere nuove con le correzioni (FC Partenope dai 31 anni con addio a 35, FC Felsineo dai 32 con addio a 35): le sei
+correzioni si vedono in gioco («Vincenzo Terzi si ritira a 34 anni · «Smetto. È stato un onore giocare con te.»» con l'eroe di
+35; «ti aspettano tre imprese ... Una l'hai gia' fatta: la fascia»). Un'ultima famiglia, stessa causa del punto 3:
+7. **Il mercato nella stagione d'addio** (src/03 `addioEv1514`, src/18 `_mercVis621`). A 35 anni, addio annunciato: «Notizia
+   bomba: un grande club segue da settimane i tuoi allenamenti» e il riquadro «Sei sulla lista di mercato e la finestra chiude
+   questa settimana: le prossime ore possono cambiare la tua carriera», mentre il procuratore dice «nessun club ingaggia chi a
+   fine stagione appende gli scarpini». Ora nella stagione d'addio niente riquadro del mercato invernale e niente quattro voci
+   di WEEKLY_EVENTS (grande club che ti segue, osservatori stranieri, offerta da 15M respinta, rinnovo del direttore sportivo).
+   Le voci col procuratore avevano gia' `_mktOk`.
+testi-1514 ha il braccio G (verde 0 voci su 4, rosso 4 su 4). Verdi: mercato-621, mercato-635, voci-1395, career-critical,
+test:logic, save-compat, lingua-1426.

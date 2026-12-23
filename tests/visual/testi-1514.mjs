@@ -5,6 +5,7 @@
    C addio1514: stagione d'addio annunciata = il club non chiama per il rinnovo (nel gioco vero: settimana 34, contratto all'ultimo anno).
    D ptQual1514: la card del torneo dice i punti del girone di qualificazione vero (cammino440), non i soli punti del ritorno.
    E saluto437: un «mentore» piu' giovane dell'eroe non saluta da maestro. F galà della stagione d'addio: niente «la prossima puoi prenderteli tu».
+   G stagione d'addio: niente «un grande club ti segue», osservatori, offerte respinte, rinnovo del ds (WEEKLY_EVENTS) ne' riquadro del mercato invernale.
    Rosso window.__CPM_NO_G1514: tutto come prima (il braccio rosso deve ritrovare i quattro difetti). */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -33,8 +34,11 @@ async function braccio(rosso) {
     const c = { nation: 'Italia', tipo: 'Europeo', sT: 2, turni: [] };
     let D = null; try { const row = { n: 'Italia', pt: 15 }; const orig = window.classifica440; window.classifica440 = () => [row]; D = ptQual1514({ cammino440: c }, { type: 'Europeo', qualPts: 7 }); window.classifica440 = orig; } catch (e) { D = 'err ' + e.message; }
     const E = saluto437({ arch: 'mentore', tipo: 'ritiro', eta: 31, te: 34 }), E2 = saluto437({ arch: 'mentore', tipo: 'ritiro', eta: 36, te: 30 });
+    const pA = { proStatus: 'pro', season: 3, retireAnnounced: 3, ovr: 85, value: 20, coachTrust: 80 };
+    const EV = WEEKLY_EVENTS.filter(e => /Notizia bomba: un grande club|vuole rinnovarti prima|Osservatori stranieri in tribuna|proposta da 15M/.test(e.txt || ''));
+    const G = { n: EV.length, ok: EV.filter(e => e.cond && e.cond(pA)).length, prima: EV.filter(e => !e.cond || e.cond({ ...pA, retireAnnounced: null })).length };
     const snap = window.__CPM_CAREER.snapshot() || {}; const log = (snap.log || []).join(' | ');
-    return { E, E2, fontana: ruolo('Ibrahim Fontana'), carbone: ruolo('Valerio Carbone'), B, D, richiama: /Il presidente ti richiama|scade a fine stagione/.test(log), addio: addio1514(snap), w: snap.week };
+    return { G, E, E2, fontana: ruolo('Ibrahim Fontana'), carbone: ruolo('Valerio Carbone'), B, D, richiama: /Il presidente ti richiama|scade a fine stagione/.test(log), addio: addio1514(snap), w: snap.week };
   });
   await page.close(); return { r, err };
 }
@@ -45,11 +49,12 @@ const vA = V.r.fontana === 'ex_capitano' && V.r.carbone === 'mentore', rA = R.r.
 const vB = !/aspettano quattro/.test(V.r.B) && /la fascia/.test(V.r.B) && /gia' fatta/.test(V.r.B), rB = /aspettano quattro imprese/.test(R.r.B);
 const vC = V.r.addio === true && V.r.richiama === false, rC = R.r.richiama === true;
 const vD = V.r.D === 15, rD = R.r.D === 7;
+const vG = V.r.G.n === 4 && V.r.G.ok === 0 && V.r.G.prima === 4, rG = R.r.G.ok === 4;
 const vE = !/ti ho insegnato/.test(V.r.E) && /ti ho insegnato/.test(V.r.E2), rE = /ti ho insegnato/.test(R.r.E);
 const SRC16 = fs.readFileSync(new URL('../../src/16-scene-3d-cerimonie.jsx', import.meta.url), 'utf8');
 const vF = /retireAnnounced===\(player\.season\|\|season\)[^?]*\?"Questa stagione i premi sono andati ad altri\. Era l'ultima/.test(SRC16);
 console.log('VERDE', JSON.stringify(V.r), V.err.length ? 'errori ' + V.err.join('|') : '');
 console.log('ROSSO', JSON.stringify(R.r), R.err.length ? 'errori ' + R.err.join('|') : '');
-console.log(`A ex capitano ${vA ? 'ok' : 'NO'}/${rA ? 'ok' : 'NO'} · B sfide ${vB ? 'ok' : 'NO'}/${rB ? 'ok' : 'NO'} · C rinnovo ${vC ? 'ok' : 'NO'}/${rC ? 'ok' : 'NO (non giudicato)'} · D punti ${vD ? 'ok' : 'NO'}/${rD ? 'ok' : 'NO'} · E saluto del mentore ${vE ? 'ok' : 'NO'}/${rE ? 'ok' : 'NO'} · F galà d'addio (statico) ${vF ? 'ok' : 'NO'}`);
-const tutto = vA && rA && vB && rB && vC && rC && vD && rD && vE && rE && vF && !V.err.length;
+console.log(`A ex capitano ${vA ? 'ok' : 'NO'}/${rA ? 'ok' : 'NO'} · B sfide ${vB ? 'ok' : 'NO'}/${rB ? 'ok' : 'NO'} · C rinnovo ${vC ? 'ok' : 'NO'}/${rC ? 'ok' : 'NO (non giudicato)'} · D punti ${vD ? 'ok' : 'NO'}/${rD ? 'ok' : 'NO'} · E saluto del mentore ${vE ? 'ok' : 'NO'}/${rE ? 'ok' : 'NO'} · F galà d'addio (statico) ${vF ? 'ok' : 'NO'} · G voci di mercato nell'addio ${vG ? 'ok' : 'NO'}/${rG ? 'ok' : 'NO'}`);
+const tutto = vA && rA && vB && rB && vC && rC && vD && rD && vE && rE && vF && vG && rG && !V.err.length;
 console.log(tutto ? 'VERDE testi-1514' : 'ROSSO testi-1514'); process.exit(tutto ? 0 : 1);
