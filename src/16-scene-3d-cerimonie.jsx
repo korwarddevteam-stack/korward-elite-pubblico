@@ -5209,9 +5209,10 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
            (misura prima/dopo: pullman-204). Stesso rimedio della livrea: il colore del kit (maglia, pantaloncini, calzettoni) si scrive in
            lineare e scalato per la luce che riceve (_KIT204, tarato con la sonda: 0,5, non lo 0,3 della livrea — la maglia e' in ombra piu' della fiancata). */
         const _KIT204=(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_KIT204)?+window.__CPM_KIT204:0.5;/* taratura misurata (pullman-204, FC Merseyside): k 0,3 -> luminosita' 0,57 (troppo scura), 0,5 -> 0,835 contro 0,863 del club, 0,6 -> 0,93, 0,7 -> 0,996 (bruciata) */
+        const _LUCE1615=(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_LUCE1615)?+window.__CPM_LUCE1615:9;/* luce che arriva al busto di chi sta sul tetto con la luce x4 della parata; tarato su sei colori (granata, rosso, blu, bianco, nero, giallo) */
         const _kit204=(av)=>{if(typeof window!=='undefined'&&window.__CPM_NO_G204)return;try{av.traverse(m=>{if(!m.isMesh||!m.material)return;const L=Array.isArray(m.material)?m.material:[m.material];
           const _re208=(typeof window!=='undefined'&&window.__CPM_NO_G208)?/^Hyper(Shirt|Shorts|Socks)$/:/^HyperShirt$/;/* [giro 208 PO-469 — rosso __CPM_NO_G208] decisione PO 15/11: la correzione del colore vale SOLO per la maglia; pantaloncini e calzettoni tornano come prima del giro 204 (misurato pullman-204: pantaloncini bianchi luminosita' 0,890 col 204 contro 0,984 prima) */
-          for(const c of L){if(!c||!_re208.test(c.name||'')||!c.color||c._k204)continue;c._k204=1;c.color.convertSRGBToLinear().multiplyScalar(_KIT204);if(c.emissive)c.emissive.convertSRGBToLinear().multiplyScalar(_KIT204);if('metalness' in c)c.metalness=0;c.needsUpdate=true;}});}catch(_e){}};
+          for(const c of L){if(!c||!_re208.test(c.name||'')||!c.color||c._k204)continue;c._k204=1;if(_g1615()&&/^HyperShirt$/.test(c.name||''))_maglia1615(c.color,_LUCE1615,c);else c.color.convertSRGBToLinear().multiplyScalar(_KIT204);if(c.emissive)c.emissive.convertSRGBToLinear().multiplyScalar(_KIT204);if('metalness' in c)c.metalness=0;c.needsUpdate=true;}});}catch(_e){}};
         const _ce431=corpoEroe431(avatarId),_alt431=i=>(i===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G431))?_ce431.height:1.78+R(i*31)*0.12;/* [giro 431 PO-685] l'eroe (davanti) con la statura della figurina */
         const _G63=_g1163()&&_g705,_NC63=_G63?1+POSTI1163.length:NM;for(let i=0;i<_NC63;i++){const _P63=(_G63&&i>0)?POSTI1163[i-1]:null;/* [giro 1163] le quattro file dietro meta tetto (lontane dalle camere) col corpo leggero: misurato, il costo dei compagni in piu' e' il disegno (nascosti 5,3 -> 7,0 fps sul banco), non lo scheletro */
           const av=corpoCG23((_P63&&_P63[1]<0&&pkg63)?pkg63:pkg,{shirt:homeHex,shorts:awayHex,socks:homeHex,altezza:_alt431(i)});if(!av)continue;_kit204(av);
@@ -12489,6 +12490,16 @@ function _aut1184(o){const {T,scene,piazzale,muro,vetro,porta,homeHex,escludi}=o
     per.forEach(Li=>{if(Li.length<2)return;const s=Li[0].material;const m=new T.Mesh(fondi(Li),new T.MeshStandardMaterial({vertexColors:true,roughness:s.roughness,metalness:s.metalness,emissive:s.emissive.clone(),side:s.side}));m.userData.s1184u=1;scene.add(m);W.chiamateUnite++;});
     if(luci.length>1){const m=new T.Mesh(fondi(luci),new T.MeshBasicMaterial({vertexColors:true}));m.userData.s1184u=1;scene.add(m);W.chiamateUnite++;}}
   try{window.__CPM_AUT1184=W;}catch(_e){}return W;}
+/* [giro 1615 · PO-1842] LE MAGLIE SCURE SUL PULLMAN SCOPERTO NON DIVENTANO MARRONI. Il fattore 0,5 del giro 204 e' tarato su un rosso acceso: la curva
+   dei toni (ACES) schiaccia i colori scuri e li sporca di grigio, e il granata usciva marrone. Qui la curva si inverte: dal colore che si vuole vedere
+   si ricava quello da dare al tessuto sotto la luce `luce`. Vale per ogni club. Rosso window.__CPM_NO_G1615. */
+function _g1615(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1615);}
+function _maglia1615(c,luce,mat){const M=new THREE.Matrix3().set(0.59719,0.35458,0.04823,0.076,0.90834,0.01566,0.0284,0.13383,0.83777),O=new THREE.Matrix3().set(1.60475,-0.53108,-0.07367,-0.10208,1.10813,-0.00605,-0.00327,-0.07276,1.07602);
+  c.convertSRGBToLinear();const v=new THREE.Vector3(Math.min(c.r,0.9),Math.min(c.g,0.9),Math.min(c.b,0.9)).applyMatrix3(O.invert());
+  const f=y=>{y=Math.max(0,Math.min(0.98,y));/* v(v+p)-q = y(v(s v+t)+u) */const A=1-y*0.983729,B=0.0245786-y*0.432951,C=-0.000090537-y*0.238081;return (-B+Math.sqrt(Math.max(0,B*B-4*A*C)))/(2*A);};
+  v.set(f(v.x),f(v.y),f(v.z)).applyMatrix3(M.invert()).divideScalar(luce);const k=x=>Math.max(0,Math.min(1,x));c.setRGB(k(v.x),k(v.y),k(v.z));
+  /* il velo grigio sul petto e' il riflesso della luce frontale, x4 nella parata: il cotone ne rimanda poco */
+  if(mat){const p0=mat.onBeforeCompile,k0=mat.customProgramCacheKey?mat.customProgramCacheKey():'';mat.onBeforeCompile=function(sh,r){if(p0)p0.call(this,sh,r);sh.fragmentShader=sh.fragmentShader.replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\n material.specularColor*=0.1;');};mat.customProgramCacheKey=()=>k0+'|m1615';}}
 /* [giro 1613 · PO-1840, Antonio 23/12 «al movimento del braccio e relativa posizione umana, in molte scene sembrano contorcersi»] AUTOGRAFI DA VICINO.
    (a) LA SCIARPA. Era un anello con due assi rigide agganciate al collo con gli assi dell'osso, che non sono quelli del corpo: i capi stavano
        di traverso davanti alla faccia come due tavole. Ora e' una striscia sola che gira dietro il collo e scende sul petto, coi colori del club a

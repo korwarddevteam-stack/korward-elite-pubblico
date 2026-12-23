@@ -3,13 +3,13 @@
    GUARDIANO DEL BRACCIO CHE NON TREMA E DELLA CORSA CHE NON SI FERMA, nella scena del ritiro (corpi in piedi e corpi che corrono), con la sonda a
    passi di 1/30 s braccia-passi-1610.mjs. Tre bracci in parallelo:
    VERDE: nessun gomito di lato o all'indietro (piega oltre 15 gradi, asse contro la moda del corpo) e nessun colpo di fermo nella falcata.
-   ROSSO A __CPM_NO_G1610: il gomito quasi disteso prende un piano a caso -> gomiti fuori cerniera (>= 10 fotogrammi).
+   ROSSO A __CPM_NO_G1610 (con __CPM_NO_G1614: la spalla del giro 1614 da sola ne toglie quasi tutti): il gomito quasi disteso prende un piano a caso -> gomiti fuori cerniera (>= 10 fotogrammi).
    ROSSO B __CPM_NO_G1611: la clip che gira in tondo sta ferma 1/24 s a ogni giro -> braccia ferme un fotogramma in mezzo alla corsa (>= 10). */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { apri } from './braccia-passi-1610.mjs';
 const srv = await startServer(), b = await launchBrowser();
 const corsa = (eti, flag) => apri(b, srv.address().port, 'ritiro', { sec: 6, eti: '-g' + eti, flag });
-const E = await Promise.all([corsa('v', []), corsa('a', ['__CPM_NO_G1610']), corsa('b', ['__CPM_NO_G1611'])]); await b.close(); srv.close();
+const E = await Promise.all([corsa('v', []), corsa('a', ['__CPM_NO_G1610', '__CPM_NO_G1614']), corsa('b', ['__CPM_NO_G1611'])]); await b.close(); srv.close();
 const ang = (p, q) => Math.acos(Math.max(-1, Math.min(1, p.reduce((s, x, i) => s + x * q[i], 0) / (Math.hypot(...p) * Math.hypot(...q))))) * 180 / Math.PI;
 const giudica = r => { const R = (r.righe || []).filter(x => x.length > 31), g = {}; for (const x of R) (g[x[1] + '|' + x[2]] = g[x[1] + '|' + x[2]] || []).push(x);
   let storti = 0, piegati = 0, fermi = 0, inCorsa = 0; for (const k in g) { const A = g[k], P = A.filter(x => x[9] > 15); piegati += P.length;

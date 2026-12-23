@@ -1355,6 +1355,10 @@ function _polo1610(W,U,a1,b1){const T=THREE,X=_w1610||(_w1610={h:new T.Vector3()
    larghezze di spalle) resta dov'e'. Solo se la scena lo chiede (terzo argomento di _spalle146). Le mani seguono per sette decimi la rotazione dell'avambraccio. */
 function _mani1613(W,UL,UR,peso){UL.getWorldPosition(W.a);UR.getWorldPosition(W.b);const sw=W.a.distanceTo(W.b);if(!(sw>1e-4))return false;const dm=W.h0.l.distanceTo(W.h0.r)/sw,k=Math.max(0,Math.min(1,(1.7-dm)/0.8)),w=peso*k*k*(3-2*k);if(!(w>0))return false;
   const q=((W.h0.l.y+W.h0.r.y)-(W.a.y+W.b.y))/2/sw,giu=Math.min(0,-0.42-q)*w*sw;if(!(giu<-1e-4))return false;W.h0.l.y+=giu;W.h0.r.y+=giu;return true;}
+/* [giro 1614 · PO-1841] LA SPALLA NON SCATTA. La spalla alta scende sotto il tetto solo se la mano della clip resta a portata: con la mano sotto la
+   spalla e il braccio quasi disteso la risposta passava da zero a tutto in un fotogramma (parata: gomito 10 -> 63 -> 10 gradi, omero 27 gradi).
+   Rosso window.__CPM_NO_G1614. */
+function _g1614(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1614);}
 function _spalle146(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_G146)return false;const FS=F||_SPALLE146;if(typeof window!=='undefined'&&window.__CPM_NO_G146B)return _spalle146a(B);
   let _fin=null,_gel=null;try{if(!B||typeof THREE==='undefined')return false;
   const CL=B.clavicle_l,CR=B.clavicle_r,UL=B.upperarm_l,UR=B.upperarm_r,TL=B.thigh_l,TR=B.thigh_r,NK=B.neck_01;if(!CL||!CR||!UL||!UR||!TL||!TR||!TL.parent||!NK)return false;
@@ -1384,7 +1388,9 @@ function _spalle146(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_G
       const pv=W.t.subVectors(W.P,W.n).dot(W.y);let dv=Math.min(0,tetto-pv);
       /* la spalla scende verso il tetto solo finche' la mano della clip resta a portata (braccia alzate: trofeo) */
       if(dv<0&&R[k0]>0&&!(typeof window!=='undefined'&&window.__CPM_PROVA146B_NOREACH)){W.t.copy(W.h0[k0]).sub(W.P).addScaledVector(W.m,-sg*dS/2);const wy=W.t.dot(W.y),ww=W.t.lengthSq(),R2=R[k0]*R[k0];
-        if(ww>R2)dv=0;else dv=Math.max(dv,Math.min(0,wy-Math.sqrt(Math.max(0,wy*wy-ww+R2))));}
+        if(wy<0&&_g1614()){/* mano sotto la spalla: la spalla scende sempre, e se il braccio e' quasi disteso la mano scende con lei (niente salto fra «non scende» e «scende e piega il gomito») */
+          dv=Math.max(dv,wy-Math.sqrt(Math.max(0,wy*wy-ww+R2)));const g=Math.max(0,Math.min(1,(R2-ww)/(0.1*R2)));W.h0[k0].addScaledVector(W.y,dv*(1-g*g*(3-2*g)));}
+        else if(ww>R2)dv=0;else dv=Math.max(dv,Math.min(0,wy-Math.sqrt(Math.max(0,wy*wy-ww+R2))));}
       W.e.copy(W.d).addScaledVector(W.m,sg*dS/2).addScaledVector(W.y,dv);
       let Le=W.e.length();if(Le<1e-5)continue;const k=Math.max(_SPALLE146B.lmin,Math.min(_SPALLE146B.lmax,Le/L));
       W.q.setFromUnitVectors(W.d.normalize(),W.e.normalize());
