@@ -41,12 +41,14 @@ if (!/Nuova carriera/i.test(await testo())) prob.push('la home non mostra «Nuov
 /* ── 2. creazione guidata: si clicca come un giocatore, si registra ogni schermata ── */
 const prioritari = /^(Nuova carriera|Inizia|Crea|Conferma|Avanti|Continua|Prosegui|Accetta|Firma|Entra|Vai|Gioca|Ho capito|OK)/i;
 let dentro = false;
-for (let i = 0; i < 80 && !dentro; i++) {
+for (let i = 0; i < 400 && !dentro; i++) {
   dentro = await page.evaluate(() => !!window.__CPM_CAREER).catch(() => false); if (dentro) break;
+  await page.evaluate(sd => { try { const ph = window.__CPM_PHASE && window.__CPM_PHASE(); if (ph && typeof window.__CPM_AUTOPLAY === 'function' && !window.__AP) { window.__AP = 1; window.__CPM_AUTOPLAY(true, { seed: sd, policy: 'seeded', tickMs: 300 }); } } catch (e) {} }, SEED).catch(() => {});
+  const phc = await page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null).catch(() => null); if (phc && phc !== 'ended') { await sleep(2500); continue; }
   const r = await page.evaluate((src) => { const re = new RegExp(src, 'i');
     for (const inp of document.querySelectorAll('input[type=text],input:not([type])')) { if (inp.offsetParent !== null && !inp.value) { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(inp, 'Prova Candidato'); inp.dispatchEvent(new Event('input', { bubbles: true })); } }
     const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null && !b.disabled);
-    const x = bs.find(b => re.test((b.textContent || '').trim())) || bs.find(b => !/Indietro|Annulla|Esci|Impostazioni|Elimina|Cancella|Importa|Esporta/i.test(b.textContent || ''));
+    const ok = bs.filter(b => !/^🔊|^🔇|Indietro|Annulla|Esci|Impostazioni|Elimina|Cancella|Importa|Esporta/i.test((b.textContent || '').trim())); const x = ok.find(b => re.test((b.textContent || '').trim())) || ok[0];
     if (!x) return { esito: 'nessun-tasto', t: document.body.innerText.slice(0, 160) }; const lab = (x.textContent || '').trim().slice(0, 40); x.click(); return { esito: 'click', lab }; }, prioritari.source).catch(e => ({ esito: 'errore ' + e.message }));
   if (i < 12 || r.esito !== 'click') log('PASSO', i, JSON.stringify(r)); await sleep(1100);
 }
