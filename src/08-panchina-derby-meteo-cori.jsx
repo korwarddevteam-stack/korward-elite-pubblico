@@ -855,7 +855,7 @@ function salutoPrimavera1135(p){
     amico:"«Abbiamo riso e sofferto insieme. Il giorno in cui segni fra i grandi, io sono in tribuna a urlare.»",
     capitano:"«Hai portato la maglia con rispetto. In Primavera ti consideriamo uno di noi, per sempre.»",
     ex_capitano:"«La fascia l'hai onorata. Ora è il momento di fare il salto.»"};
-  const msgs=["mentore","conflittuale","amico","capitano","ex_capitano"].map(a=>{const t=tm.find(x=>x.archetype===a);if(!t)return null;const ar=(typeof TEAMMATE_ARCHETYPES!=="undefined"&&TEAMMATE_ARCHETYPES.find(z=>z.id===a))||{};return{name:t.name,ruolo:ar.name||"Compagno",icon:ar.icon||"👤",testo:T[a]};}).filter(Boolean);
+  const msgs=["mentore","conflittuale","amico","capitano","ex_capitano"].map(a=>{const t=tm.find(x=>x.archetype===a);if(!t)return null;const ar=archDi1514(a,p,t.name)||{};return{name:t.name,ruolo:ar.name||"Compagno",icon:ar.icon||"👤",testo:T[a]};}).filter(Boolean);
   return{season:p.season||1,club:club.n||club.name||"Primavera",clubId:club.id||null,mates:tm.map(t=>t.name),msgs};
 }
 function generateTeammates(player,keepBond){
@@ -916,6 +916,13 @@ function etaRosa437(club,season,i){
 /* eta' di un compagno per nome nella rosa del club (null se non c'e' o col rosso) */
 function etaCompagno437(p,nome){try{if(_no437()||!p||!p.club||!nome)return null;const R=generateTeamRoster(p.club,p.season||1)||[];
   const i=R.findIndex(q=>q&&q.name===nome);return i<0?null:etaRosa437(p.club,p.season||1,i);}catch(_e){return null;}}
+/* [giro 1514d] «Il Mentore» e' un veterano che ti insegna: se ha la tua eta' o meno (misurato: «Franco Gonzalez · Il Mentore · 31 anni»
+   con l'eroe di 35) l'etichetta diventa «Il Fedelissimo». Solo il nome mostrato: archetipo, legame e storie salvate restano quelli.
+   Eta' dalla stessa regola della rosa (etaCompagno437) o quella passata. Rosso __CPM_NO_G1514. */
+const _FEDELE1514={id:"mentore",name:"Il Fedelissimo",icon:"🧠",desc:"Gioca con te da anni e ti conosce come pochi. Un consiglio suo vale un allenamento.",bond_bonus:{form:4}};
+function archDi1514(id,p,nome,eta){try{const a=(typeof TEAMMATE_ARCHETYPES!=="undefined"&&TEAMMATE_ARCHETYPES.find(z=>z.id===id))||null;
+  if(id!=="mentore"||!a||(typeof window!=="undefined"&&window.__CPM_NO_G1514)||!p||p.age==null)return a;
+  const e=eta!=null?eta:etaCompagno437(p,nome);return(e!=null&&e<=p.age)?_FEDELE1514:a;}catch(_e){return (typeof TEAMMATE_ARCHETYPES!=="undefined"&&TEAMMATE_ARCHETYPES.find(z=>z.id===id))||null;}}
 function _dest437(club,nome,s){try{const lg=club&&club.lg,cid=club&&club.id;
   let pool=CLUBS.filter(c=>c&&!c.isU18&&c.id!==cid&&c.lg===lg&&!/-nt$/.test(String(c.id||"")));
   if(!pool.length)pool=CLUBS.filter(c=>c&&!c.isU18&&c.id!==cid&&c.nat===(club&&club.nat)&&!/-nt$/.test(String(c.id||"")));
@@ -933,7 +940,7 @@ function partenze437(p,newSeason){
       const eta=etaRosa437(club,sn,i);if(eta==null)continue;
       const vet=(t.archetype==="mentore"||t.archetype==="capitano"||t.archetype==="ex_capitano")?31:33;
       const d=eta>=vet?null:_dest437(club,t.name,sn);
-      out.push({nome:t.name,arch:t.archetype,eta,tipo:d?"ceduto":"ritiro",s:sn,da:club.n||club.name||"",clubId:d?d.id:null,club:d?d.n:null,bond:t.bond!=null?t.bond:40});
+      out.push({nome:t.name,arch:t.archetype,eta,te:p.age||null,tipo:d?"ceduto":"ritiro",s:sn,da:club.n||club.name||"",clubId:d?d.id:null,club:d?d.n:null,bond:t.bond!=null?t.bond:40});
     }
     return out;
   }catch(_e){return[];}
@@ -949,7 +956,10 @@ const SALUTO437={
     ex_capitano:"«Riparto dal {club}. Ci vediamo in campo, ex compagno.»",
     amico:"«Mi hanno ceduto al {club}. Ci sentiamo tutti i giorni, ma quando ci affrontiamo non aspettarti regali.»",
     conflittuale:"«Vado al {club}: lì il posto è mio. Quando ci affrontiamo vedremo chi aveva ragione.»"}};
-function saluto437(x){const T=(SALUTO437[x.tipo]||{})[x.arch]||(x.tipo==="ritiro"?"«Smetto. È stato un onore giocare con te.»":"«Vado al {club}. Ci vediamo in campo.»");return T.replace("{club}",x.club||"nuovo club");}
+/* [giro 1514] il «mentore» che ti saluta da maestro («quello che ti ho insegnato») non puo' essere piu' giovane di te: misurato in sei
+   carriere da veterano, mentori di 30-31 anni salutavano eroi di 33-36. Allora saluta da compagno. Rosso __CPM_NO_G1514. */
+function _giovane1514(x){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G1514)&&x&&x.arch==="mentore"&&x.te!=null&&x.eta!=null&&x.eta<=x.te;}catch(_e){return false;}}
+function saluto437(x){const T=(!_giovane1514(x)&&(SALUTO437[x.tipo]||{})[x.arch])||(x.tipo==="ritiro"?"«Smetto. È stato un onore giocare con te.»":"«Vado al {club}. Ci vediamo in campo.»");return T.replace("{club}",x.club||"nuovo club");}
 /* l'ex compagno ceduto che gioca nella squadra che stai per affrontare (il piu' recente), o null */
 function exCompagno437(p,opp){try{if(_no437()||!p||!opp)return null;const oid=opp.id||opp.opponentId,on=opp.n||opp.name||opp.opponentName;
   const L=(p.exCompagni437||[]).filter(x=>x&&x.tipo==="ceduto"&&((oid&&x.clubId===oid)||(on&&x.club===on)));
@@ -966,7 +976,7 @@ function CardSaluti437({player,onChiudi}){
   const S=player&&player.saluti437;if(_no437()||!S||S.letto||S.s!==(player.season||1)||(player.week||1)>6||!(S.list||[]).length)return null;
   return(<Card data-cpm="saluti-437" style={{padding:"12px 14px",marginBottom:8}}>
     <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>Lo spogliatoio cambia</div>
-    {S.list.map(x=>{const ar=(typeof TEAMMATE_ARCHETYPES!=="undefined"&&TEAMMATE_ARCHETYPES.find(z=>z.id===x.arch))||{};
+    {S.list.map(x=>{const ar=archDi1514(x.arch,{age:x.te},x.nome,x.eta)||{};
       return(<div key={x.nome} data-saluto437={x.tipo} style={{display:"flex",gap:10,alignItems:"flex-start",padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
         <div style={{flexShrink:0}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={x.nome} larg={40}/>;}catch(_e){return null;}})()}</div>
         <div style={{flex:1,minWidth:0}}>

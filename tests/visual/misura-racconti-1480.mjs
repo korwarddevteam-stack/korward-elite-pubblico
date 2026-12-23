@@ -8,6 +8,7 @@
    nuova e l'ultima gara. Env: CLUB (JSON), OVR, TRUST, MOR0 (morale iniziale), STAG, OUT (JSONL). Nessuna scelta: i pop-up si chiudono. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import fs from 'fs';
+const ETA0 = process.env.ETA || ''; /* [giro 1514] eta' iniziale (carriere da veterano) */
 const OVR = +(process.env.OVR || 70), TRUST = +(process.env.TRUST || 60), MOR0 = +(process.env.MOR0 || 72), STAG = +(process.env.STAG || 1);
 const CLUB = process.env.CLUB || JSON.stringify({ id: 'bol', n: 'FC Bologna', a: 'BOL', p: 74, c: '#1e3a8a', c2: '#dc2626', nat: '🇮🇹', lg: 'Lega A' });
 const OUT = process.env.OUT || '/tmp/r1480.jsonl'; const TRASF = +(process.env.TRASF || 0); const LEGA_DEST = process.env.LEGA_DEST || 'Liga Ibérica'; const NOME = process.env.NOME || 'Racconto Vero';
@@ -16,10 +17,13 @@ const page = await browser.newPage({ viewport: { width: 412, height: 915 } }); a
 const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 160)));
 await page.addInitScript(() => { window.__CPM_POP224 = 1; });/* le card della home che chiedono una presa d'atto diventano finestre, come in gioco */
 await page.addInitScript(([REC, REV, CAP]) => { if (CAP !== '') window.__RECCAP = +CAP; if (REC !== '') window.__REC = +REC; if (REV !== '') window.__REV = +REV; }, [process.env.REC || '', process.env.REV || '', process.env.RECCAP || '']);/* taratura simulata (solo con MROOT) */
-await page.addInitScript(([CLUB, OVR, TRUST, MOR0, NOME]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1;
+await page.addInitScript(([CLUB, OVR, TRUST, MOR0, NOME, ETA0]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1;
   const st = {}; ['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].forEach(k => st[k] = OVR);
-  localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: NOME, nation: 'Italia', avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: 21, ovr: OVR, position: 'Attaccante', tutorialDone: true, popularity: 30,
-    club: JSON.parse(CLUB), stats: st, form: 70, morale: MOR0, coachTrust: TRUST, fatigue: 10, contract: { duration: 4, wage: 20000, expiresAtSeason: 5 } } })); }, [CLUB, OVR, TRUST, MOR0, NOME]);
+  localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: NOME, nation: 'Italia', avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: +(ETA0 || 21), ovr: OVR, position: 'Attaccante', tutorialDone: true, popularity: 30,
+    club: JSON.parse(CLUB), stats: st, form: 70, morale: MOR0, coachTrust: TRUST, fatigue: 10, contract: { duration: 4, wage: 20000, expiresAtSeason: 5 } } })); }, [CLUB, OVR, TRUST, MOR0, NOME, ETA0]);
+/* [giro 1514e] SAVE_FILE: tutto il localStorage di una carriera vera (es. quella del figlio, da misura-figlio-1514) al posto della carriera sintetica */
+if (process.env.SAVE_FILE) await page.addInitScript(ls => { if (sessionStorage.getItem('sf1514')) return; for (const [k, v] of Object.entries(ls)) localStorage.setItem(k, v);
+  try { const s = JSON.parse(localStorage.getItem('cpm-v3')); s.player.tutorialDone = true; localStorage.setItem('cpm-v3', JSON.stringify(s)); } catch (e) {} sessionStorage.setItem('sf1514', '1'); }, JSON.parse(fs.readFileSync(process.env.SAVE_FILE, 'utf8')));
 await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
 await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1500);
 try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
@@ -32,7 +36,7 @@ const snap = () => page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(
     inj: p.injury ? (p.injury.type || '') + ' ' + (p.injury.weeksRemaining || '') : null, eta: p.age, club: p.club && p.club.n, lega: p.club && p.club.lg, naz: p.nation, trof: (p.trophies || p.honours || []).length };
   return { fatti, s: p.season, w: p.week, mor: p.morale, form: p.form, trust: p.coachTrust, role: p.squadRole, log0: (p.log || [])[0] || '', nmh: (p.matchHistory || []).length,
     m: m && { won: m.won, drew: m.drew, g: m.goals, r: m.rating, sq: !!m.squalificato, inj: !!m.injured }, scr: window.__CPM_CAREER.screen() }; });
-for (let i = 0; i < 90 * STAG && stag < STAG; i++) {
+for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
   if (TRASF && stag + 1 === TRASF && (await page.evaluate(() => window.__CPM_CAREER.snapshot().week)) === 5 && !globalThis.__fatto1480) { globalThis.__fatto1480 = 1;
     const tr = await page.evaluate((LEGA) => { const C = window.__CPM_CAREER; const p = C.snapshot(); const c = CLUBS.filter(x => x.lg === LEGA).sort((a, b) => b.p - a.p)[2]; if (!c) return null;
       const o = generateTransferOffer(p) || {}; Object.assign(o, { club: c, type: 'trasferimento definitivo', minutaggio: 70, moralBonus: 5, growthBonus: 5, prestigeRatio: 1, wage: 30000, duration: 3 }); C.setOffer(o); return c.n + ' (' + c.lg + ')'; }, LEGA_DEST);
@@ -43,8 +47,16 @@ for (let i = 0; i < 90 * STAG && stag < STAG; i++) {
     if (cur[0] === is && cur[1] >= iw) { infDone = true; await page.evaluate((n) => window.__CPM_CAREER.patch({ injured: true, injuryWeeks: n, originalInjuryWeeks: n, injuryType: 'distorsione', injurySeverity: 'grave', returnPenaltyWeeks: 0, justRecovered: false }), iN);
       out.write(JSON.stringify({ k: 'infort', s: is, w: cur[1], n: iN }) + '\n'); await sleep(300); } }
   const a = await snap();
+  if (i === 0 && process.env.PATCH) { await page.evaluate((o) => window.__CPM_CAREER.patch(o), JSON.parse(process.env.PATCH)); await sleep(600); }/* [giro 1514] stato iniziale (es. Mondiale gia' qualificato) */
   const r = await page.evaluate(() => window.__CPM_CAREER.step()); await sleep(220);
+  /* [giro 1514] dai 34 anni l'apertura chiede «e' l'ultima stagione?» e il banco (resolveOpening) non la chiude: la risponde il giocatore.
+     ADDIO = eta' a cui annuncia il ritiro (prima: «Non ancora»). */
+  if (r === 'opening-resolved') await page.evaluate((ea) => { const p = window.__CPM_CAREER.snapshot(); const sn = p.season || 1;
+    if ((p.proStatus || 'u18') !== 'pro' || (p.age || 17) < 34 || p.retireAnnounced || (p.retireAskedSeason || 0) >= sn || p.retired) return;
+    window.__CPM_CAREER.patch((p.age || 0) >= ea ? { retireAnnounced: sn, retireAskedSeason: sn } : { retireAskedSeason: sn }); }, +(process.env.ADDIO || 36));
   const b = await snap();
+  /* [giro 1514e] fine Primavera: il giocatore firma l'offerta selezionata (la consigliata, Invio), come chi gioca */
+  if (b && b.scr === 'proTransition') { await page.keyboard.press('Enter'); await sleep(1500); }
   const tb = await page.evaluate(() => document.body.innerText.split('\n').map(x => x.trim()).filter(x => x.length >= 25));
   /* Il giocatore risponde: finche' c'e' una finestra aperta clicca il suo primo pulsante (non «Chiudi»), come farebbe chi gioca.
      Senza questo le card che si chiudono solo col loro pulsante (spogliatoio, esonero, saghe) tornano ogni settimana: falsa ripetizione. */
@@ -67,6 +79,12 @@ for (let i = 0; i < 90 * STAG && stag < STAG; i++) {
       if (!bt.length) return null; const b = bt[0]; const tx = (b.innerText || '').trim().slice(0, 60); b.click(); return tx || '?'; });
     if (!t) break; if (t !== '(apro)') clic.push('scelta: ' + t); await sleep(250);
   }
+  /* [giro 1514] l'intervista (finestra con «Scegli il tono della risposta») la risponde il giocatore: senza, resta aperta per settimane (falsa ripetizione) */
+  for (let g = 0; g < 4; g++) { const t = await page.evaluate(() => { if (!/Scegli il tono della risposta|Domani in edicola/.test(document.body.innerText)) return null;
+      const bt = [...document.querySelectorAll('button')].filter(b => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !b.disabled; });
+      const a = bt.find(b => /^«/.test((b.innerText || '').trim())) || bt.find(b => /^(continua|chiudi|fatto|ok|torna)/i.test((b.innerText || '').trim()));
+      if (!a) return null; const tx = (a.innerText || '').trim().slice(0, 60); a.click(); return tx; });
+    if (!t) break; clic.push('intervista: ' + t); await sleep(300); }
   await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(60);
   const c = await snap();
   const th = await page.evaluate(() => document.body.innerText.split('\n').map(x => x.trim()).filter(x => x.length >= 25));
