@@ -11146,9 +11146,20 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              corner offensivo ogni corpo ha il suo posto (_ang2112): avversari in area (due sui pali, sei fra area piccola e dischetto, uno al
              limite), da noi due difensori a meta' campo, uno sulla trequarti, gli altri in area su primo palo, centro e secondo palo. Il
              battitore, l'eroe, i portieri e il marcatore nominato dal motore restano ai loro canali. */
-          {const _a2112=_ang2112(i);if(_a2112){tx=_a2112.x;ty=_a2112.y;}}
+          {const _a2112=_ang2112(i);if(_a2112){tx=_a2112.x;ty=_a2112.y;}
+           /* [giro 1446 PO-1673, rosso __CPM_NO_G1446] NESSUN POSTO DEL PIAZZATO SOPRA L'EROE. MISURATO (partita vera, seme 104, giorno, 67',
+              corner «Colpo di testa potente»): l'eroe aspetta a (85 · 39,7) e il posto fisso [86,10] dei nostri cade a (86 · 40): il compagno 8
+              arrivava a 0,2-0,8 u dal suo centro e i due corpi restavano incollati per tutta la costruzione. Un posto di corner o di punizione
+              larga che cade a meno di 2,6 u (in metri di campo; 1,4 per un avversario, che marca) dal punto dell'eroe si sposta sul bordo di quel cerchio, dalla parte opposta
+              all'eroe (o verso la nostra porta se coincide). Testimone __CPM_G1446: per scena la distanza minima fra l'eroe e un posto dei nostri,
+              in entrambi i bracci. */
+           if(_a2112){const _R46=_hm?2.6:1.4,_ddx=tx-_hxg,_ddy=(ty-_hyg)*0.68,_dd=Math.hypot(_ddx,_ddy);let _df=_dd;
+             if(_dd<_R46&&!(typeof window!=='undefined'&&window.__CPM_NO_G1446)){const _ux=_dd>1e-3?_ddx/_dd:-1,_uy=_dd>1e-3?_ddy/_dd:0;tx=_hxg+_ux*_R46;ty=_hyg+_uy*_R46/0.68;_df=_R46;}
+             if(_hm&&typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{const G=(window.__CPM_G1446=window.__CPM_G1446||{});const k=String(P.hlSitKey);const g=G[k]||(G[k]={min:99,n:0});g.n++;if(_df<g.min)g.min=+_df.toFixed(2);}catch(_e){}}}}
           {const _r2=_rig2112(i);if(_r2){tx=_r2.x;ty=_r2.y;}}
-          {const _p2=_pun1272(i);if(_p2){tx=_p2.x;ty=_p2.y;}}/* [giro 1272] punizione dalla fascia con l'area piena */
+          {const _p2=_pun1272(i);if(_p2){tx=_p2.x;ty=_p2.y;
+           if(!(typeof window!=='undefined'&&window.__CPM_NO_G1446)){const _R46=_hm?2.6:1.4,_ddx=tx-_hxg,_ddy=(ty-_hyg)*0.68,_dd=Math.hypot(_ddx,_ddy);
+             if(_dd<_R46){const _ux=_dd>1e-3?_ddx/_dd:-1,_uy=_dd>1e-3?_ddy/_dd:0;tx=_hxg+_ux*_R46;ty=_hyg+_uy*_R46/0.68;}}}}/* [giro 1272] punizione dalla fascia con l'area piena */
           {const _ob=_tgPool[_tgN]||(_tgPool[_tgN]={});_tgN++;_ob.x=tx;_ob.y=ty;_ob.gk=false;_ob.hm=_hm;_ob.li=_li;_ob.att=_li>=8;_ob.def=_li>=1&&_li<=4;_ob.mur72=!(typeof window!=='undefined'&&window.__CPM_NO_MURO72)&&!_hm&&_li>=1&&_li<=4&&(P.hlType==="freekick"||P.hlSetPiece==="freekick");/* [7.999.73 collaudo Codex 001 gi81 «muro a 9 metri» ma difensori sparsi] i quattro della barriera: esenti dalla repulsione FRA DI LORO */_ob.m706=_m706f;_ob.b592=_b592;_ob.a592=_a592;_ob.r592=_r592;_ob.c592=tx;_tg.push(_ob);}
         }
         // HL STAGING (#1/#3) — PRIMO POSIZIONAMENTO coerente: all'avvio di un highlight la scena deve MOSTRARE i giocatori
