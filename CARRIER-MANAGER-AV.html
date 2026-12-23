@@ -6660,15 +6660,6 @@ function agentInit(o){
 /* Il CONSIGLIO, puro: legge il contesto che il gioco gia' tiene (minuti, morale, fiducia del
    mister, contratto, valutazione) e lo traduce in una lettura. Qui non decide NIENTE — la §28 dice
    che il procuratore consiglia e l'Eroe decide — e infatti torna un giudizio, non un'azione. */
-/* [giro 1394 · PO-1621, testi contro fatti] «I numeri non stanno arrivando» giudicava ogni ruolo come un attaccante (0,35 gol+assist
-   a gara): misurato in carriera vera, un difensore con 2 gol e 1 assist in 8 gare (media 6,5) se lo sentiva dire 10 settimane su 79.
-   La soglia segue il ruolo (la stessa scala di _ipRuolo153: difensore 0,10 · centrocampista 0,225 · attaccante 0,35) e a chi non e'
-   attaccante bastano voti all'altezza (media stagione >= 6,6). Tocca solo il tema del discorso, non la voglia di muoversi. */
-function rendScarso1394(p,rendi){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1394)return true;
-  const k=(typeof _ipRuolo153==="function")?_ipRuolo153(p&&p.position):0.7;if(rendi>=0.35*k/0.7)return false;
-  if(k<0.7){const sn=(p&&p.season)||1;const r=((p&&p.matchHistory)||[]).filter(m=>m&&!m.national&&(m.season||1)===sn&&typeof m.rating==="number"&&isFinite(m.rating)).map(m=>m.rating);
-    if(r.length&&r.reduce((a,b)=>a+b,0)/r.length>=6.6)return false;}
-  return true;}catch(_e){return true;}}
 function agentAdvice(p,ag){
   const _p=p||{};const a=ag||_p.agent||null;
   const arch=a?AGENT_ARCH_BY_ID(a.arch||a.id):null;
@@ -6683,7 +6674,7 @@ function agentAdvice(p,ag){
   const bene=rendi>=0.35;
   const temi=[];
   if(poco&&bene)temi.push("spazio");            /* non e' il rendimento, e' il minutaggio */
-  else if(!bene&&m>=5&&rendScarso1394(_p,rendi))temi.push("rendimento");
+  else if(!bene&&m>=5)temi.push("rendimento");
   if(contrattoInScadenza772(_p))temi.push("scadenza");/* [giro 772] */
   if(_sottopagato378(val,wage))temi.push("stipendio");/* [7.378.0] unita' corrette: vedi _sottopagato378 */
   if(mor<40)temi.push("morale");
