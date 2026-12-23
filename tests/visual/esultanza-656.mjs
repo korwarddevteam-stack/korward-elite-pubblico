@@ -60,6 +60,7 @@ async function braccio1(rosso, solo) {
         const ang = Math.acos(Math.min(1, a[7] * c[7] + a[8] * c[8] + a[9] * c[9])) * 180 / Math.PI / dt; if (ang > picco) picco = ang; }
       const j = F.findIndex((x, i) => i > iE && x[3] === 0); wFine = j > 0 ? +(F[j][0] - F[iE][0]).toFixed(2) : null; }
     const C = F.filter(x => x[1]), tc0 = C.length ? C[0][0] : 0, C2 = C.filter(x => x[0] - tc0 > 1.2);
+    /* [rossi del treno 23/12] diagnosi sul runner: i fotogrammi coperti dopo 1,2 s (tempo di scena, quota, il corpo piu vicino alla linea: scarto di lato, frazione camera-eroe, chi, salita della camera) */ { const cc = C.filter(x => x[0] - tc0 > 1.2 && x[13] > 0); if (cc.length) console.log(`  ${rosso ? "rosso" : "verde"} ${pick} coperti: ` + cc.slice(0, 24).map(x => `${(x[0] - tc0).toFixed(2)}:${x[13]}:${Array.isArray(x[14]) ? x[14].join("/") : ""}`).join(" ")); }
     const e = W.e, h2 = e ? e.h.slice(Math.floor(e.h.length / 2)) : [];
     const r = { pick, fine: W.fine, coro: !!(W.c && W.c.coro), n: F.length, nOk, picco: picco == null ? null : +picco.toFixed(1), nW, wFine,
       cop: C2.length ? +(C2.filter(x => x[13] > 0).length / C2.length).toFixed(3) : null, copMed: C2.length ? +(C2.reduce((s, x) => s + Math.max(0, x[13]), 0) / C2.length).toFixed(3) : null, nC2: C2.length,
