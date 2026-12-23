@@ -30,7 +30,7 @@
    stessa fase ma calcia col destro: varieta' senza toccare la sincronia. Per ogni istante: rotazione mondiale di ogni osso, la sua
    variazione dal riposo si riflette sul piano sagittale e si applica all'osso gemello (_l <-> _r); gli spostamenti (bacino) si
    riflettono allo stesso modo. Autoverifica: posizione dei piedi specchiati contro i piedi originali riflessi (errore massimo, m). */
-/* [giro 1186 · PO-1412, Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli, devono essere di qualità, credibili e realistici»]
+/* [giro 1186 · PO-1413, Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli, devono essere di qualità, credibili e realistici»]
    LA PREMIAZIONE COME IN TV. Prima il palco era un parallelepipedo blu con una lastra d'oro piatta sopra, il piedistallo un cilindro grigio,
    i coriandoli quadrati da 70 cm e la freccia dell'eroe galleggiava nel cielo dietro la squadra. Ora:
    · palco vestito: fascia LED col nome della competizione davanti e dietro, fianchi con le stelle, moquette scura col bordo e lo stemma
@@ -2666,7 +2666,8 @@ function ThreeMatchView(props){
     heroMark.rotation.x=Math.PI;scene.add(heroMark);
     // ===== 1.0b-CH38 — CALCIATORE GLB reale (CH38 Mixamo) per TUTTI (eroe + 21). ORA DEFAULT. Fallback automatico al procedurale se il GLB non carica. =====
     let glbAvatars=null; // [{root,mx,idle,run,proc,lx,lz}]
-    try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_AV1029=()=>glbAvatars;}catch(_e1029){}/* [giro 1029] solo banco: la sonda dei passi sul posto riconosce i corpi (eroe, lato, clip) */
+    try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_AV1029=()=>glbAvatars;}catch(_e1029){}
+    try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_CAM1413=()=>({x:camera.position.x,y:camera.position.y,z:camera.position.z});}catch(_e1413){}/* [giro 1413] solo banco: dove sta la camera (guardiano esultanza-fronte-1413) *//* [giro 1029] solo banco: la sonda dei passi sul posto riconosce i corpi (eroe, lato, clip) */
     /* Animation-audit: sola osservabilità. Non legge né scrive lo stato del match;
        espone il costo istantaneo del renderer per il banco mobile. */
     const _animLodStats={frames:0,mixerUpdates:0,fullRate:0,halfRate:0,quarterRate:0,protected:0,lastFrameUpdates:0};
@@ -16235,6 +16236,25 @@ sr.current._c1272v=true;
               const s0=((m.position.x-cx)*dx+(m.position.z-cz)*dz)/dd;if(s0<=0.02||s0>=1-0.25/Math.sqrt(dd))continue;const qx=cx+dx*s0-m.position.x,qz=cz+dz*s0-m.position.z;if(qx*qx+qz*qz>0.09)continue;
               const yy=cy+(py-cy)*s0;if(yy>0&&yy<1.85)bl=1;}
             nb+=bl;}}return nb/15;});
+      /* [giro 1413 PO-1640] l'eroe che esulta ha finito la corsa? (fermo da 0,25 s di scena, gesto da fermo: non la scivolata, non la
+         corsa incontro al compagno che ha segnato). Al primo fotogramma fermo fissa il lato di tre quarti DAVANTI a lui (verso del corpo
+         disegnato, spalle + anche, +-0,5 rad: il lato piu' vicino alla camera di adesso). Angolo «di rotta» (x = sin, z = cos). */
+      let _qs1413=null;
+      const _fr1413=()=>{const S6=sr.current,_pp=P.celebPlan||S6._celPlan393;
+        if(!hero||!isResult||celebT<0||S6._cel501!==1||!_pp||_pp.slide||_pp.by==='mate'||P.ceremony||P.shootout||(typeof window!=='undefined'&&window.__CPM_NO_G1413))return null;
+        const _q=S6._q1413&&S6._q1413.sk===P.hlSitKey?S6._q1413:(S6._q1413={sk:P.hlSitKey,x:hero.position.x,z:hero.position.z,f:0,th:null,t:0});
+        const _v=Math.hypot(hero.position.x-_q.x,hero.position.z-_q.z)/Math.max(dt,1e-3);_q.x=hero.position.x;_q.z=hero.position.z;
+        if(_q.th==null){_q.f=_v<0.8?_q.f+dt:0;
+          if(_q.f>=0.25){let _hA=S6._hA1413;if(!_hA||_hA.proc!==hero)_hA=S6._hA1413=(glbAvatars||[]).find(a=>a&&a.proc===hero)||null;
+            let _ps=hero.rotation.y;if(_hA){const _y=_yaw650(_hA);_ps=_y==null?_hA.root.rotation.y:_y;}
+            const _tc=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z),_df=(a)=>{let d=a-_tc;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d;};
+            const _a1=_ps+0.5,_a2=_ps-0.5;_q.tt=Math.abs(_df(_a1))<=Math.abs(_df(_a2))?_a1:_a2;_q.th=_tc;_q.th0=_tc;_q.r=clamp(Math.hypot(camera.position.x-hero.position.x,camera.position.z-hero.position.z),4,16);
+            if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&window.__CPM_G1413){const W=window.__CPM_G1413;W.k=(W.k|0)+1;W.ps=+_ps.toFixed(3);W.tc=+_tc.toFixed(3);W.tt=+_q.tt.toFixed(3);}}}
+        if(_q.th!=null){/* il ritorno: la regia dell'esito riprende con la dissolvenza del giro 656 dal lato da cui guardava. Per non farle fare
+           mezzo giro in 1,6 s (frustata), la camera torna al lato di partenza PRIMA che l'esultanza finisca, a 1,3 rad al secondo */
+          const _dur=(_pp.dur||2.4);let _dr=_q.tt-_q.th0;while(_dr>Math.PI)_dr-=2*Math.PI;while(_dr<-Math.PI)_dr+=2*Math.PI;
+          _q.ret=(_dur-celebT)<=Math.abs(_dr)/1.3+0.35;_q.goal=_q.ret?_q.th0:_q.tt;_q.vel=_q.ret?1.3:2;}
+        return _q;};
       {const S6=sr.current,_c6=S6._cel651;S6._on651=0;S6._xo656=0;S6._w656=0;
        if(_c6&&hero&&isResult&&!P.ceremony&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G651)){
          const _G6=S6._G651||(S6._G651=[]);_G6.length=0;
@@ -16259,6 +16279,9 @@ sr.current._c1272v=true;
             all'eroe fuori dalla linea peggiora (compagno sulla linea 29% invece di 0): con quattro compagni in cerchio qualcuno davanti c'e' sempre. */
          const _g656=!(typeof window!=='undefined'&&window.__CPM_NO_G656);
          {const _dd=S6._d651;if(_dd.c==null)_dd.c=_dd.a;
+          {const _q2=_fr1413();if(_q2&&_q2.th!=null){/* [giro 1413] anche nell'esultanza corale, finita la corsa, la camera gira (2 rad/s) fino ai tre quarti davanti all'eroe: l'ancora del lato diventa quella */
+            _dd.a=Math.PI/2-_q2.goal;let _d2=_dd.a-_dd.c;while(_d2>Math.PI)_d2-=2*Math.PI;while(_d2<-Math.PI)_d2+=2*Math.PI;_dd.c+=clamp(_d2,-_q2.vel*dt,_q2.vel*dt);
+            if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&window.__CPM_G1413){const W=window.__CPM_G1413;W.c=(W.c|0)+1;}}}
           /* la camera reale (non il bersaglio): il lerp e l'arbitro d'inerzia la portano in ritardo, e chi copre l'eroe lo copre dalla camera vera */
           const _cr6=Math.atan2(camera.position.z-hero.position.z,camera.position.x-hero.position.x);
           let _best=0,_bs=1e9,_s0=1e9;
@@ -16288,6 +16311,26 @@ sr.current._c1272v=true;
           Ora, finche' la stessa scena d'esito dura, il bersaglio di camera e sguardo resta quello dell'ultimo fotogramma dell'esultanza
           e lo si lascia in DISSOLVENZA in 1,6 s di scena (curva morbida a entrambi i capi: parte e arriva ferma); la correzione del
           fotogramma (giro 96a) tiene l'abbraccio e riapre l'ottica col peso della dissolvenza. Cambio di scena: nessuna dissolvenza. */
+       /* [giro 1413 PO-1640, rosso __CPM_NO_G1413, guardiano esultanza-fronte-1413] L'ESULTANZA DA FERMO SI VEDE DI FRONTE. MISURATO (sonda
+          f2-cel, 412 px, corpi accesi, gol forzato con l'esultanza imposta): nelle esultanze da solo (braccia al cielo, batte lo stemma,
+          orecchie, applauso, pugni, aeroplano) l'eroe corre verso il fondo e si ferma girato verso la porta, la regia del gol resta alle sue
+          spalle: lo si vede di schiena, lo stemma battuto e le mani alle orecchie non si vedono. La regia del gruppo (giro 651) vale solo per
+          l'esultanza corale e resta dal lato da cui gia' guarda. Ora, quando l'eroe ha finito la corsa (fermo da 0,25 s di scena) e il
+          gesto e' da fermo (non la scivolata, non la corsa incontro al compagno che ha segnato), la camera gli gira attorno (al piu' 2 rad
+          al secondo di scena, mai un salto) fino a tre quarti davanti a lui, sul lato piu' vicino a dove sta, a 6,5 u, all'altezza di un
+          piano americano; il verso si fissa quando si ferma. Finita l'esultanza torna alla regia con la dissolvenza del giro 656. */
+       else if(!_c6&&(_qs1413=_fr1413())){
+         const _q=_qs1413;
+         if(_q&&_q.th!=null){_q.t+=dt;let _d=_q.goal-_q.th;while(_d>Math.PI)_d-=2*Math.PI;while(_d<-Math.PI)_d+=2*Math.PI;_q.th+=clamp(_d,-_q.vel*dt,_q.vel*dt);
+           if(_q.r0==null)_q.r0=_q.r;_q.r+=((_q.ret?_q.r0:6.5)-_q.r)*Math.min(1,dt*1.5);
+           const _px=clamp(hero.position.x+Math.sin(_q.th)*_q.r,-GOAL_LINE_X+1,GOAL_LINE_X-1.1),_pz=clamp(hero.position.z+Math.cos(_q.th)*_q.r,-34,34);
+           let _py=1.6+_q.r*0.24;
+           {const _cv=_cop656(camera.position.x,camera.position.y,camera.position.z,hero,sr.current.players||[]);const _lf=S6._lf656||0;S6._lf656=_lf+((_cv>0?1.6:0)-_lf)*Math.min(1,dt/(_cv>0?0.4:1.5));_py+=S6._lf656;}
+           const _u=clamp(_q.t/0.6,0,1),_w=_u*_u*(3-2*_u);
+           tPx+=(_px-tPx)*_w;tPy+=(_py-tPy)*_w;tPz+=(_pz-tPz)*_w;
+           S6._on651=1;S6._G651=[];S6._L651=[hero.position.x,1.05,hero.position.z,_w];S6._D651=_q.r;
+           S6._x656=!(typeof window!=='undefined'&&window.__CPM_NO_G656)?{k:'s1413',sk:P.hlSitKey,px:tPx,py:tPy,pz:tPz,L:S6._L651.slice(0,3),t:0}:null;
+           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&window.__CPM_G1413){const W=window.__CPM_G1413;W.n=(W.n|0)+1;W.th=+_q.th.toFixed(3);W.tt=+_q.tt.toFixed(3);}}}
        else if(S6._x656){const _x6=S6._x656;
          if(isResult&&_x6.sk===P.hlSitKey&&!P.ceremony&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G656)){_x6.t+=dt;
            const _u6=clamp(_x6.t/1.6,0,1),_w6=1-_u6*_u6*(3-2*_u6);
