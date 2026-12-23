@@ -2351,7 +2351,7 @@ const getThisWeekMatchday=()=>{
             const _lateWin=(isSummerWin&&curW>=4)||(isWinterWin&&curW>=22)||!inWindow;
             const _bigMove=_outgrowth>=13&&(offer.club?.p||60)>=(p.club?.p||60)+6;
             if(_lateWin){setTransferOffer(offer);}
-            else if(_bigMove){setTransferOffer(offer);setPlayer(q=>({...q,transferSaga:{offer,week:curW,season:(q.season||1),club:offer.club?.n||"Un club",tone:null,delivered:true},log:[`📩 ${offer.club?.n||"Un grande club"} presenta un'offerta ufficiale: hai superato il livello del tuo club.`,...(q.log||[])].slice(0,60)}));setTimeout(()=>notify(`📩 Offerta ufficiale: ${offer.club?.n||"un grande club"} ti vuole!`,"#22c55e"),350);}
+            else if(_bigMove){setTransferOffer(offer);setPlayer(q=>({...q,transferSaga:{offer,week:curW,season:(q.season||1),club:offer.club?.n||"Un club",tone:null,delivered:true},log:[logOfferta1600(offer),...(q.log||[])].slice(0,60)}));setTimeout(()=>notify(`📩 Offerta ufficiale: ${offer.club?.n||"un grande club"} ti vuole!`,"#22c55e"),350);}
             else{setPlayer(q=>({...q,transferSaga:{offer,week:curW,season:(q.season||1),club:offer.club?.n||"Un club",tone:null},log:[`📡 Radio mercato: ${offer.club?.n||"un club"} ha chiesto informazioni su di te. L'agente conferma i contatti.`,...(q.log||[])].slice(0,60)}));setTimeout(()=>notify(`📡 Indiscrezione: ${offer.club?.n||"un club"} ti osserva…`,"#0ea5e9"),350);}
           }
         }
@@ -3307,7 +3307,7 @@ const getThisWeekMatchday=()=>{
       setPlayer(p=>((p.proStatus||"u18")==="pro"&&p.hasAgent&&(!p.agentPlan||p.agentPlan.season!==(p.season||1)))?{...p,agentPlan:calcPianoAgente673(p,p.season||1)}:p);
   }catch(_e){}},[player&&player.hasAgent,player&&player.proStatus,player&&player.season,player&&player.agentPlan]);
   const agentPlanOutcome=(p)=>{const ap=p.agentPlan;if(!p.hasAgent||!ap||ap.season!==(p.season||1))return null;/* niente agente ⇒ niente piano */
-    const ok=(p.value||0)>=ap.target;const _f=(v)=>v>=1?String(Math.round(v*10)/10)+"M":Math.round(v*1000)+"k";
+    const ok=(p.value||0)>=ap.target;const _f=(v)=>v>=1?virgola1559(Math.round(v*10)/10)+"M":Math.round(v*1000)+"k";
     return{ok,dPop:ok?2:0,log:ok?`🤵 Il procuratore esulta: valutazione a €${_f(ap.target)} come da piano — il telefono squilla.`:`🤵 Il piano del procuratore (€${_f(ap.target)}) resta sulla lavagna: «ci arriviamo, serve continuità».`};};
   const pledgeOutcome=(p)=>{
     const pl=p.seasonPledge;if(!pl||pl.season!==(p.season||1))return null;
@@ -6718,7 +6718,7 @@ const getThisWeekMatchday=()=>{
         const _lateWin=(isSummerWin&&wk>=4)||(isWinterWin&&wk>=22)||!inWindow;
         const _bigMove=_outgrowth>=13&&(offer.club?.p||60)>=(p.club?.p||60)+6;/* [7.109.0] pretendente nettamente più grande + tu l'hai meritato → offerta ufficiale SUBITO (delivered:true → salta la card-saga, tiene la guardia stagionale) */
         if(_lateWin){setTransferOffer(offer);}
-        else if(_bigMove){setTransferOffer(offer);updP={...updP,transferSaga:{offer,week:wk,season:(p.season||1),club:offer.club?.n||"Un club",tone:null,delivered:true},log:[`📩 ${offer.club?.n||"Un grande club"} presenta un'offerta ufficiale: hai superato il livello del tuo club.`,...(updP.log||p.log||[])].slice(0,60)};setTimeout(()=>notify(`📩 Offerta ufficiale: ${offer.club?.n||"un grande club"} ti vuole!`,"#22c55e"),350);}
+        else if(_bigMove){setTransferOffer(offer);updP={...updP,transferSaga:{offer,week:wk,season:(p.season||1),club:offer.club?.n||"Un club",tone:null,delivered:true},log:[logOfferta1600(offer),...(updP.log||p.log||[])].slice(0,60)};setTimeout(()=>notify(`📩 Offerta ufficiale: ${offer.club?.n||"un grande club"} ti vuole!`,"#22c55e"),350);}
         else{updP={...updP,transferSaga:{offer,week:wk,season:(p.season||1),club:offer.club?.n||"Un club",tone:null},log:[`📡 Radio mercato: ${offer.club?.n||"un club"} ha chiesto informazioni su di te. L'agente conferma i contatti.`,...(updP.log||p.log||[])].slice(0,60)};setTimeout(()=>notify(`📡 Indiscrezione: ${offer.club?.n||"un club"} ti osserva…`,"#0ea5e9"),350);}
       }}
       if(wk===1)setTimeout(()=>notify("🏷️ Mercato estivo aperto! Settimane 1-5.","#0ea5e9"),200);
@@ -7339,7 +7339,7 @@ const getThisWeekMatchday=()=>{
       const _spOld=(p.clubSponsor&&p.clubSponsor.clubId===_evoClubId)?p.clubSponsor:null;
       _budget+=(_spOld?(_spOld.annual||0):0);
       const _spBonus=(_spOld&&_highSeason)?Math.round((_spOld.annual||0)*0.4):0;_budget+=_spBonus;
-      const _spBonusLog=_spBonus>0?`💰 Lo sponsor ${_spOld.name} premia la stagione: bonus di €${(_spBonus/1000000).toFixed(1)}M nelle casse del club.`:null;
+      const _spBonusLog=_spBonus>0?`💰 Lo sponsor ${_spOld.name} premia la stagione: bonus di €${virgola1559((_spBonus/1000000).toFixed(1))}M nelle casse del club.`:null;
       const _expCost=[9000000,22000000][_stadTier]||1e12;// costo ampliamento 0→1, 1→2
       if(_stadTier<2&&_seasTop>=3&&_fanbase>=(_stadTier===0?10:18)&&_budget>=_expCost){_budget-=_expCost;_stadTier++;}// AMPLIAMENTO: solo successo sostenuto + fanbase + budget
       const _stadEvoLog=(_stadTier>(_prevEvo.stadiumTier||0))?`🏟️ ${p.club?.n||"Il club"} amplia lo stadio! Anni di crescita ripagati — nuova capienza.`:null;
@@ -9836,8 +9836,8 @@ const getThisWeekMatchday=()=>{
             {player.hasAgent&&!transferOffer.isRenewal&&!transferOffer._counter&&(
               <div style={{background:TH.bgBlue,borderRadius:_g299()?RAGGI299.annidato:RAD.sm/* [giro 299 PO-564] il riquadro (8) conteneva un tasto piu' tondo di lui (12): regola 1, il figlio non supera il padre */,padding:"9px 12px",marginBottom:8,border:"1px solid "+TH.bdBlue}}>
                 <div style={{fontSize:FS.caption,color:TH.brandText,fontWeight:700,marginBottom:4}}>🤵 Il tuo procuratore propone una controproposta:</div>
-                <div style={{fontSize:FS.caption,color:TH.text}}>Stipendio: <strong>{_fmtWageY133(Math.round((transferOffer.wage||577)*1.20))}/anno</strong> · Durata: <strong>{durata438(player,(transferOffer.duration||2)+1)} stagion{durata438(player,(transferOffer.duration||2)+1)===1?"e":"i"}</strong>{/* [PO-438] dai 32 anni il rilancio non allunga oltre il tetto */}</div>
-                <button onClick={()=>setTransferOffer(o=>{if(!no249()&&(!o||o._counter))return o;/* [giro 249, dubbio 7 del 238 — rosso __CPM_NO_G249] l'offerta chiusa nello stesso fotogramma (o gia' rilanciata da un secondo tocco) resta com'e': prima o era null e CareerApp andava in crash (TypeError su o.club) */const _okC=seededRng((Math.abs(hashStr((o.club?.id||"x")+"|counter|"+(player.season||1)))>>>0)||1)()<0.62;/* [5.98.0 EC-7] il club può DIRE NO */return _okC?{...o,wage:Math.round((o.wage||500)*1.20),duration:durata438(player,(o.duration||2)+1),_counter:true}:{...o,_counter:"rejected"};})} data-cpm="controproposta-v2" style={{marginTop:8,minHeight:44,padding:"8px 14px",borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TINTE.tasto,color:TH.text,fontSize:FS.small,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}/* [PO-302 tappa 2b] era bianco con testo rosa chiaro (2,13:1) e alto 27 px: tasto secondario V2, 44 px */>Fai la controproposta →</button>
+                <div style={{fontSize:FS.caption,color:TH.text}}>Stipendio: <strong>{_fmtWageY133(Math.round((transferOffer.wage||577)*1.20))}/anno</strong> · Durata: <strong>{durataContro1559(player,transferOffer)} stagion{durataContro1559(player,transferOffer)===1?"e":"i"}</strong>{/* [PO-438] dai 32 anni il rilancio non allunga oltre il tetto */}</div>
+                <button onClick={()=>setTransferOffer(o=>{if(!no249()&&(!o||o._counter))return o;/* [giro 249, dubbio 7 del 238 — rosso __CPM_NO_G249] l'offerta chiusa nello stesso fotogramma (o gia' rilanciata da un secondo tocco) resta com'e': prima o era null e CareerApp andava in crash (TypeError su o.club) */const _okC=seededRng((Math.abs(hashStr((o.club?.id||"x")+"|counter|"+(player.season||1)))>>>0)||1)()<0.62;/* [5.98.0 EC-7] il club può DIRE NO */return _okC?{...o,wage:Math.round((o.wage||500)*1.20),duration:durataContro1559(player,o),_counter:true}:{...o,_counter:"rejected"};})} data-cpm="controproposta-v2" style={{marginTop:8,minHeight:44,padding:"8px 14px",borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TINTE.tasto,color:TH.text,fontSize:FS.small,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}/* [PO-302 tappa 2b] era bianco con testo rosa chiaro (2,13:1) e alto 27 px: tasto secondario V2, 44 px */>Fai la controproposta →</button>
               </div>
             )}
             {transferOffer._counter===true&&<div style={{fontSize:FS.small,color:TH.txGreen,fontWeight:700,marginBottom:8,textAlign:"center"}}>✅ Controproposta accettata dal club! Stipendio e durata aggiornati.</div>}{transferOffer._counter==="rejected"&&<div style={{fontSize:FS.small,color:TH.txRed,fontWeight:700,marginBottom:8,textAlign:"center"}}>❌ Il club non rilancia: restano i termini originali.</div>}
@@ -14285,7 +14285,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{flex:1}}>
                   <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txPurple}}>In prestito</div>
                   <div style={{fontSize:FS.caption,color:TH.txPurple,opacity:0.85,marginTop:2}}>{player.loan.type==="prestito con opzione"?"Con opzione di riscatto":player.loan.type==="prestito con obbligo"?"Con obbligo di riscatto":"Prestito semplice"} · Club madre: {player.loan.parentClub?.n||"–"} · Rientra S.{player.loan.untilSeason||"?"}</div>
-                  {player.loan.buyClause&&<div style={{fontSize:FS.caption,color:TH.txPurple,marginTop:1}}>Clausola: €{(player.loan.buyClause/1e6).toFixed(1)}M{player.loan.minMatches?` · Obbligo se ≥${player.loan.minMatches} presenze`:""}</div>}
+                  {player.loan.buyClause&&<div style={{fontSize:FS.caption,color:TH.txPurple,marginTop:1}}>Clausola: €{virgola1559((player.loan.buyClause/1e6).toFixed(1))}M{player.loan.minMatches?` · Obbligo se ≥${player.loan.minMatches} presenze`:""}</div>}
                 </div>
               </div>
             </Card>
@@ -15052,7 +15052,7 @@ const getThisWeekMatchday=()=>{
                         </div>
                         {ln.buyClause?<div style={{flex:1,background:TH.surface3,borderRadius:RAD.sm,padding:"7px 9px"}}>
                           <div style={{fontSize:FS.caption,color:TH.txPurple,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>CLAUSOLA</div>
-                          <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txPurple}}>€{(ln.buyClause/1e6).toFixed(1)}M</div>
+                          <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txPurple}}>€{virgola1559((ln.buyClause/1e6).toFixed(1))}M</div>
                         </div>:null}
                       </div>
                       {ln.minMatches?<div style={{marginTop:8,padding:"6px 10px",borderRadius:RAD.xs,background:TH.surface3,fontSize:FS.caption,color:TH.txPurple,fontWeight:600}}>⚽ Obbligo riscatto se ≥{ln.minMatches} presenze</div>:null}
