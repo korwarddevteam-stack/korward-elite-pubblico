@@ -1923,7 +1923,7 @@ function PannelloLive2D({motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosa
           </div>
           <span style={{fontSize:FS.caption,fontWeight:FW.black,color:_sigla970(colDx),letterSpacing:.6}}>{siglaDx}</span>
         </div>
-        <div style={{display:"flex",justifyContent:"space-between",marginTop:5,gap:SP.xs}}>
+        <div style={{display:"flex",justifyContent:"space-between",marginTop:5,gap:SP.xs,...((typeof window!=='undefined'&&window.__CPM_NO_G1455)?{}:{flexWrap:"wrap",rowGap:2})}}>{/* [giro 1455 · PO-1682] col testo al 200% su 360-375 px le quattro colonne su una riga (valori senza a-capo, giro 1373) si sovrapponevano: ora una colonna che non ci sta passa alla riga sotto, intera. Rosso __CPM_NO_G1455 */}
           {[["possesso",_poco110?"–":(A.possesso||50)+"%",_poco110?"–":(100-(A.possesso||50))+"%"],
             ["tiri",_num918(A.tiri),_num918(B.tiri)],
             ["in porta",_num918(A.inPorta),_num918(B.inPorta)],
