@@ -2070,6 +2070,13 @@ const giovane352=(p)=>eta352(p)<=25;
 const veterano352=(p)=>eta352(p)>=30;
 const nuovo352=(p)=>anniClub352(p)===0;
 const primiAnni352=(p)=>{try{if((p.proStatus||"u18")==="pro"&&typeof p.proSeason==="number")return ((p.season||1)-p.proSeason)<=1;return eta352(p)<=21;}catch(_e){return false;}};
+/* [giro 1395 · PO-1622, testi contro fatti] cinque eventi casuali della settimana (WEEKLY_RANDOM_EVENTS) affermavano un fatto senza controllarlo: «un tuo gol va virale»
+   a stagione senza gol, «il capitano elogia il tuo impegno» all'eroe capitano, «sei in testa per diverse categorie» con media voto
+   qualunque, «il tuo agente chiama» senza procuratore, «il club ti considera intoccabile» con l'eroe in lista trasferimenti. Ora
+   hanno la condizione del loro fatto. Rosso __CPM_NO_G1395. */
+function _no1395(){return typeof window!=='undefined'&&!!window.__CPM_NO_G1395;}
+function media1395(p){try{const sn=(p&&p.season)||1;const r=((p&&p.matchHistory)||[]).filter(m=>m&&!m.national&&(m.season||1)===sn&&typeof m.rating==="number"&&isFinite(m.rating)).map(m=>m.rating);
+  return r.length?r.reduce((a,b)=>a+b,0)/r.length:0;}catch(_e){return 0;}}
 const WEEKLY_EVENTS=[
   // ── TRAINING — POSITIVE ──────────────────────────────────────────────────
   {w:12,txt:"💪 Allenamento eccellente! Il mister ti nota.",ef:{morale:10,form:6,coachTrust:8,fatigue:-6}},
@@ -2242,16 +2249,16 @@ function cashAgente85(p){try{if(typeof window!=="undefined"&&window.__CPM_NO_AGE
   let base=own;if(!base){const sv=typeof sponsorView==="function"?sponsorView(p):null;base=sv?sv.weekly:400;}
   return Math.round(4*base/10)*10;}catch(_e){return 0;}}
 const WEEKLY_RANDOM_EVENTS=[
-  {txt:"🤝 Il tuo agente chiama: interesse concreto da un club importante. Sei motivato!",ef:{morale:9,popularity:6}},
+  {cond:(p)=>_no1395()||((p)=>!!(p.hasAgent&&p.agent))(p),/* [giro 1395] */txt:"🤝 Il tuo agente chiama: interesse concreto da un club importante. Sei motivato!",ef:{morale:9,popularity:6}},
   {txt:"🎽 Il club presenta la nuova maglia. Sei in prima fila per la foto. Grande hype!",ef:{popularity:8,morale:5},cond:p=>(p.week||1)<=5/* [7.161.0 BASSA] la maglia si presenta a inizio stagione, non a W25 */},
   {txt:"🌧️ Settimana di carichi pesanti. Lo spogliatoio è stanco ma unito.",ef:{fatigue:10,morale:-3}},
   {txt:"🎂 Compleanno di un compagno. Cena di squadra: il gruppo si compatta.",ef:{morale:9,fatigue:-4}},
-  {txt:"📱 Un tuo gol va virale sui social. La popolarità cresce di molto.",ef:{popularity:13,morale:6}},
+  {cond:(p)=>_no1395()||((p)=>(p.goals||0)>0)(p),/* [giro 1395] */txt:"📱 Un tuo gol va virale sui social. La popolarità cresce di molto.",ef:{popularity:13,morale:6}},
   {txt:"🧑‍⚕️ Visita medica di routine: risultati ottimi. Sei in piena forma.",ef:{fatigue:-12,morale:5,form:4}},
   {txt:"😤 Tensione negli allenamenti dopo una brutta settimana. Serve concentrazione.",ef:{morale:-7,fatigue:5}},
   {txt:"🌟 Uno scout europeo ti osserva nell'allenamento aperto. La voce si diffonde.",ef:{morale:11,popularity:9,value:0.1}},
   {txt:"📰 Un grande quotidiano sportivo ti dedica un articolo. La notorietà cresce.",ef:{popularity:10,morale:5,value:0.05}},
-  {txt:"💬 Il capitano elogia il tuo impegno davanti a tutto il gruppo. Il mister annuisce.",ef:{morale:10,coachTrust:6}},
+  {cond:(p)=>_no1395()||((p)=>!p.isCaptain)(p),/* [giro 1395] */txt:"💬 Il capitano elogia il tuo impegno davanti a tutto il gruppo. Il mister annuisce.",ef:{morale:10,coachTrust:6}},
   {txt:"🏆 Nomina a sorpresa: sei in lista per il premio mensile del club!",ef:{morale:12,popularity:8,value:0.1}},
   {txt:"🎙️ Intervista flash post-allenamento. Rispondi con classe. I tifosi ti amano di più.",ef:{popularity:9,morale:6}},
   {txt:"🍕 Pizza e relax col gruppo. La settimana finisce bene.",ef:{morale:8,fatigue:-8}},
@@ -2270,7 +2277,7 @@ const WEEKLY_RANDOM_EVENTS=[
   // Sprint 33 C8 — gossip, press, sponsor
   {txt:"🗣️ Si vocifera di tensioni tra tecnico e dirigenza. L'ambiente è carico.",ef:{morale:-5,fatigue:5}},
   {cond:_mktOk,txt:"📲 Il tuo nome rimbalza online in chiave mercato. Interesse concreto.",ef:{popularity:12,morale:7,value:0.08}},
-  {txt:"🤫 Il ds ti confida: il club ti considera intoccabile. Euforia totale.",ef:{morale:12,coachTrust:7,value:0.06}},
+  {cond:(p)=>_no1395()||((p)=>!p.transferListed)(p),/* [giro 1395] */txt:"🤫 Il ds ti confida: il club ti considera intoccabile. Euforia totale.",ef:{morale:12,coachTrust:7,value:0.06}},
   {txt:"🎭 Clima pesante dopo voci su un big che vuole andarsene. Unità a rischio.",ef:{morale:-6,coachTrust:-2}},
   {txt:"🎤 Conferenza stampa: il mister ti elogia davanti ai giornalisti. Visibilità.",ef:{popularity:10,morale:8,coachTrust:3}},
   {txt:"📡 Diretta TV ti dedica uno speciale. I tuoi numeri vengono analizzati in diretta.",ef:{popularity:11,value:0.07,morale:6}},
@@ -2286,7 +2293,7 @@ const WEEKLY_RANDOM_EVENTS=[
   {txt:"👁️ Uno scout tedesco ti segue da tre settimane. Lo staff ne parla.",ef:{morale:10,popularity:6,value:0.09}},
   // Sprint 111 — nuovi eventi tematici
   {txt:"⚖️ Protesta per un rigore negato. Il club presenta ricorso. Ambiente teso ma unito.",ef:{morale:-4,coachTrust:5}},
-  {txt:"📊 Il club pubblica le statistiche stagionali: sei in testa per diverse categorie. Orgoglio.",ef:{morale:11,popularity:8,value:0.06}},
+  {cond:(p)=>_no1395()||((p)=>media1395(p)>=7&&(p.matches||0)>=6)(p),/* [giro 1395] */txt:"📊 Il club pubblica le statistiche stagionali: sei in testa per diverse categorie. Orgoglio.",ef:{morale:11,popularity:8,value:0.06}},
   {txt:"🔥 Virale su Twitter/X: un tuo dribbling viene visto 3 milioni di volte in 24 ore.",ef:{popularity:14,morale:8,value:0.07}},
   {txt:"🌅 Mercato estivo: trattativa sfumata per un big. Lo spogliatoio si concentra sul campo.",ef:{morale:-3,coachTrust:4},cond:p=>(p.week||1)<=6&&(p.proStatus||"u18")==="pro"},
   {txt:"📈 Record storico del club in vista: mancano pochissimo per raggiungerlo.",ef:{morale:12,form:7}},
