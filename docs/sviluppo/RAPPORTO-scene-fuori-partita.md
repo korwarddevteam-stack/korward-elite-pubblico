@@ -181,3 +181,30 @@ le altre scene 0.
 Rosso `__CPM_NO_G1346`.
 **Guardiano:** `npm run gesti-1346` (autografi, verde <= 1 coppia: 0; rosso >= 3: 4). Verdi anche autografi-1184, autografi-883, test:logic.
 **Foto:** `giri/scene-fuori-partita/giro1346-autografi-gesti-prima-dopo-412.jpg`.
+
+## Giro 1347 · PO-1574 — i corpi di riserva nello scambio di maglia
+
+**Riproduzione:** partita vera con i corpi CGTrader rifiutati (`CPM_BLOCCA=cgtrader-review`, come un telefono su cui non arrivano), fischio
+con `__CPM_FINE868`: in campo il corpo «regular». Tre difetti misurati, tre cause.
+
+- **Braccia a T.** L'omero di ogni scheletro visibile stava a 1-10 gradi dall'orizzontale. La idle di riserva
+  (`regular-anim-idle.glb`) ha le braccia sulla posa di riposo del corpo, che e' una T; anche jog/running restano vicine all'orizzontale,
+  mentre presa alta, colpo di testa, calcio e rimessa muovono davvero le braccia. Correzione solo sulla idle di riserva (`_braccia1347`,
+  src/11, dentro `_idleCalmo1029`): omero ruotato nel suo asse locale z (sinistro 80, destro 68) e gomito piegato di 15 gradi. Dopo: -71/-80.
+- **Nessun gesto.** `_sterzata570` (src/12) voleva l'osso `head`; il corpo di riserva lo chiama `Head`, quindi stretta, scambio, abbraccio
+  ed esultanze non nascevano e i due stavano fermi nella idle. Ora `Head` vale come `head`: si suonano fermi868, stretta868, togli868,
+  scambio868, indossa868, abbraccio868.
+- **Pelle bianca.** Il corpo di riserva non ha la trama della pelle: il colore del materiale e' la pelle. `appr.skin` e' una tinta da
+  moltiplicare per una trama (fff2e8, ffe9d8...) e veniva letta come colore lineare: mani e viso bianchi come la maglia bianca (luminanza
+  lineare 0,93). Ora: tono base `#e0b08e` per la tinta, tutti e due da sRGB a lineare (0,425).
+
+**Guardiano** `npm run riserva-1347` (`riserva-1347.mjs`): A mediana omero <= -45° (verde -70,7, rosso `__CPM_NO_G1347` 0,8) · B l'eroe
+suona stretta868 (rosso `__CPM_NO_G1347B`: nessun gesto) · C luminanza pelle <= 0,45 (verde 0,425, rosso `__CPM_NO_G1347C` 0,927). Ogni
+braccio rosso esce 0 solo se la sua parte si accende.
+
+**Verdi:** passi-riserva-1345 (0 finestre; il rosso scende da 187 a 32 perche' ora ci sono i gesti), sterzata-570, maglia-868,
+scambio-1031, test:logic 81/0, tpose-196 braccio verde (3 scenari). **Non girati:** braccio rosso di tpose-196 (fuori tempo),
+partita-vera, catena completa. Il corpo con la testa `Head` riceve ora anche le altre clip costruite da `_sterzata570` (finte del
+dribbling, esultanze): da guardare dal vivo coi corpi di riserva.
+
+Foto: `giri/scene-fuori-partita/giro1347-riserva-scambio-prima-dopo-412.jpg`.
