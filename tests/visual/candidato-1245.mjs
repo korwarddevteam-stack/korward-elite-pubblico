@@ -102,6 +102,30 @@ log('RIS fine stagione:', finestagione ? 'bilancio raggiunto' : 'NON raggiunto (
 if (!finestagione) prob.push('la stagione non arriva al bilancio');
 const tx = await testo(); if (/undefined|\bNaN\b|\[object Object\]|Infinity/.test(tx)) prob.push('testo rotto in pagina: ' + (tx.match(/undefined|\bNaN\b|\[object Object\]|Infinity/) || [''])[0]);
 
+/* ── 4b. oltre la prima stagione: transizione al professionismo, contratto, trasferimenti, coppa, Nazionale, qualche partita vera per stagione ── */
+const EXTRA = +(process.env.CPM_STAGIONI_EXTRA || 2), PARTITE_ST = +(process.env.CPM_PARTITE_STAGIONE || 3);
+const confermaSchermata = () => page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null && !x.disabled && !/ritir|elimina|cancella|reset|rifiut|^🔊|^🔇/i.test(x.textContent || '')); const x = bs.find(b => /accett|firma|scegli|continua|inizia|avanti|conferma|ok\b|vai|entra|prosegui/i.test(b.textContent || '')) || bs[0]; if (x) { x.click(); return (x.textContent || '').trim().slice(0, 30); } return null; }).catch(() => null);
+const stagioni = [];
+if (finestagione) {
+  const sig = (p) => p ? { s: p.season, eta: p.age, pro: p.proStatus, club: p.club && p.club.n, lega: p.club && p.club.lg, ovr: p.ovr, contr: p.contract && p.contract.duration, caps: p.nationalCaps | 0, partite: p.totalMatches | 0, coppa: p.cup ? (p.cup.champion ? 'vinta' : p.cup.eliminated ? 'eliminata' : p.cup.active ? 'in corso r' + p.cup.round : 'no') : 'no', sq: (p.standings || []).length, tro: (p.trophies || []).length } : null;
+  let p0 = await snap(); log('RIS stagione 1 chiusa', JSON.stringify(sig(p0)));
+  for (let k = 0; k < EXTRA; k++) {
+    /* chiudo la schermata di fine stagione e le transizioni, come un giocatore */
+    let sc = await C('screen'); for (let i = 0; i < 60 && sc && sc !== 'career' && sc !== 'home'; i++) { if (sc === 'seasonAwards' || sc === 'seasonEnd') { const ok = await C('startNewSeason'); if (ok !== true) { await confermaSchermata(); } } else { const c = await confermaSchermata(); if (!c) { prob.push(`stagione ${k + 2}: schermata «${sc}» senza tasto da premere`); break; } } await sleep(900); sc = await C('screen'); const p = await snap(); if (p && p.season > (p0 ? p0.season : 0) && !/^(proTransition|offers|clubPresentation|nationalCallup|seasonAwards|seasonEnd)$/.test(sc || '')) break; }
+    const p1 = await snap(); if (!p1) { prob.push('stato non leggibile dopo il cambio stagione'); break; }
+    const s1 = sig(p1); log(`RIS stagione ${k + 2} aperta`, JSON.stringify(s1));
+    if (p1.season <= (p0 ? p0.season : 0)) { prob.push(`stagione ${k + 2}: non si apre (schermata ${sc})`); break; }
+    if (p1.proStatus !== 'pro') prob.push(`stagione ${k + 2}: dopo la transizione l'eroe non e' professionista (${p1.proStatus})`);
+    if (s1.sq < 12) prob.push(`stagione ${k + 2}: classifica con ${s1.sq} squadre`);
+    if (p1.club && !(p1.standings || []).some(x => x.id === p1.club.id)) prob.push(`stagione ${k + 2}: il club ${p1.club.n} non e' nella classifica`);
+    if (p0 && p0.club && p1.club && p0.club.id !== p1.club.id) log('RIS trasferimento/cambio club:', p0.club.n, '→', p1.club.n);
+    let ok = 0; for (let n = 1; n <= PARTITE_ST; n++) { const r = await partita(100 + k * 10 + n); if (!r) { prob.push(`stagione ${k + 2}: partita ${n} non avviabile`); break; } ok++; log(`ATTESA stagione ${k + 2} partita ${n}: settimane ${r.passi} (${Math.round(r.tPassi / 1000)}s) + campo ${Math.round(r.caricamento / 1000)}s · durata ${Math.round(r.durata / 1000)}s · fine ${r.fine}`); if (!r.fine) prob.push(`stagione ${k + 2} partita ${n}: niente fischio finale`); }
+    log(`RIS stagione ${k + 2}: ${ok} partite vere`, JSON.stringify(sig(await snap())));
+    let fine2 = false; for (let i = 0; i < 400 && !fine2; i++) { const r = await C('step'); await C('dismiss'); const sc2 = await C('screen'); if (sc2 === 'seasonAwards') { await confermaSchermata(); await sleep(600); } if (sc2 === 'seasonEnd' || sc2 === 'careerEnd') fine2 = true; if (typeof r === 'string' && r.startsWith('error:')) { prob.push('step: ' + r); break; } }
+    if (!fine2) { prob.push(`stagione ${k + 2}: non arriva al bilancio`); break; }
+    p0 = await snap(); stagioni.push(sig(p0));
+  }
+}
 /* ── 3b. heap «di produzione»: tolti gli agganci di collaudo (window.__CPM*), che trattengono le scene (lezione giro rallentamenti) ── */
 const nTolti = await page.evaluate(() => { let k = 0; for (const key of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(key)) { try { window[key] = null; delete window[key]; k++; } catch (e) {} } return k; }).catch(() => 0);
 await sleep(4000); const senza = await mis(); log('RIS heap con agganci', fin0().heap, 'MB · senza agganci (' + nTolti + ' tolti)', senza && senza.heap, 'MB');
