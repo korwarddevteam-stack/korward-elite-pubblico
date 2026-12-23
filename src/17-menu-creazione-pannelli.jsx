@@ -3873,6 +3873,8 @@ function cap1426(t){t=String(t);return t.charAt(0).toUpperCase()+t.slice(1);}
    tali e quali nel diario e nel registro. turnoCoppa1480(n,"a") = «agli ottavi di finale» · «ai quarti di finale» · «in semifinale» ·
    «in finale»; senza preposizione l'articolo («gli ottavi di finale», «la semifinale»). Rosso __CPM_NO_G1480 = la frase di prima. */
 const _TC1480=[null,["gli ottavi di finale","agli ottavi di finale"],["i quarti di finale","ai quarti di finale"],["la semifinale","in semifinale"],["la finale","in finale"]];
+/* [giro 1482] la gara della Nazionale si gioca senza l'eroe se e' infortunato (rosso __CPM_NO_G1482 = di prima) */
+function assente1482(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1482)return false;return !!(p&&p.injured&&(p.injuryWeeks||0)>0);}
 function turnoCoppa1480(n,prep){const t=_TC1480[n|0];const _w=typeof window!=='undefined'?window:{};
   if(!t||_w.__CPM_NO_G1480){const N=["","Ottavi di Finale","Quarti di Finale","Semifinale","FINALE"][n|0]||"KO";return prep==="a"?"ai "+N:"i "+N;}
   return prep==="a"?t[1]:t[0];}
