@@ -1418,6 +1418,7 @@
     "fine-stagione-1354": "node fine-stagione-1354.mjs",
     "voci-1391": "node voci-1391.mjs",
     "voci-1392": "node voci-1392.mjs",
+    "voci-1393": "node voci-1393.mjs",
     "cronaca-1390": "node cronaca-1390.mjs"
   },
   "dependencies": {
