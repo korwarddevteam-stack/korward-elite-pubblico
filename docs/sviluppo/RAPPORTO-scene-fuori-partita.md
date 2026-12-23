@@ -363,3 +363,27 @@ Foto: `docs/sviluppo/esultanza-lenti-prima-dopo-412.jpg` (CPU x6, 412 px; prima 
 **Altri controlli verdi qui:** spalle-146, presentazione-225 (in tre gruppi di bracci, perché tutti insieme superano i 10 minuti) e serata-261. serata-261 al primo giro ha dato un gradino al limite all'inizio del saluto (4,3° contro una soglia di 4°); al secondo giro era verde, e anche la base ha un gradino di 3-5,6° sul suo braccio rosso.
 
 Foto: `docs/sviluppo/teste-norma-prima-dopo-412.jpg` (412 px; sotto c'è l'ingrandimento: prima la testa è più grande).
+
+## Braccia che si contorcono (giro 1580 · PO-1807, Antonio 23/12 «al movimento del braccio e relativa posizione umana, in molte scene sembrano contorcersi»)
+
+Censimento con la sonda `braccia-cens-1580.mjs`: per ogni disegno, corpo e lato la piega del gomito nel suo piano, il gomito all'indietro, il polso, le braccia dentro il proprio busto o in quello di un altro, gli scatti. Le scene: 15 montate da sole (presentazione, spogliatoio, festa, infermeria, fisio, firma, ufficio, autografi, parata, spot, ospedale, scuola, beneficenza, bordocampo, ritiro), la cerimonia di campionato e il fischio vero con lo scambio di maglia, coi corpi completi e con quelli di riserva. Nelle scene montate da sole i corpi di riserva non compaiono, perché la scena aspetta i corpi completi.
+
+Il difetto più grande era l'abbraccio dello scambio di maglia. Le mani avevano il bersaglio sulla retta del petto dell'altro, col gomito in basso, e per 2,5 s l'avambraccio destro di entrambi attraversava il busto dell'altro, a 6-8% della larghezza delle spalle dal suo asse. Correzione in `_abbraccio1025` / `_ik1025` (src/12):
+- la destra va sulla scapola sinistra dell'altro, col gomito che passa sopra la spalla;
+- la sinistra va dietro il suo fianco destro, col gomito sotto l'ascella;
+- l'omero ruota sul suo asse finché la cerniera del gomito, quella della posa della clip, non sta nel piano spalla-gomito-mano.
+
+Senza la rotazione dell'omero il gomito si piegava di lato o all'indietro (14-22 fotogrammi per braccio). Dopo la correzione la distanza minima dall'asse del busto dell'altro sale a 0,23 e non resta nessun gomito fuori dal suo piano.
+
+Guardiano unico `npm run braccia-1580`, che gioca tre partite in parallelo:
+- verde: 0 gomiti fuori dal piano, 0 braccia dentro un altro busto;
+- rosso A `__CPM_NO_G1580`: 42 fotogrammi con un braccio dentro un altro busto, minimo 0,064;
+- rosso B `__CPM_NO_G1580B`: 76 gomiti fuori dal piano.
+
+Foto `abbraccio-1580-prima-dopo-412.jpg`. Il codice è in comune con il coro dell'esultanza in partita. Verdi: abbraccio-2112, abbraccio-1279, scambio-1025, scambio-1031, maglia-868, test:logic. `esultanze-577` è rosso anche sulla base («ginocchia577: piedi su 58,4 cm»), non per le braccia.
+
+Restano da guardare:
+- con i corpi di riserva l'abbraccio viene dalla clip, non dall'IK, e il braccio entra ancora nel busto: distanza minima 0,11;
+- autografi: un corpo col gomito fuori dal piano fino a 90° verso i 12 s;
+- parata: polsi a 91-100°;
+- ritiro: due gomiti piegati all'indietro a piega bassa (22-26°).
