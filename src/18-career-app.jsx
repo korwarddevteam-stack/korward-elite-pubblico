@@ -453,7 +453,8 @@ function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boo
   const g=mh.reduce((s,m)=>s+(m.goals||0),0),a=mh.reduce((s,m)=>s+(m.assists||0),0),rt=mh.map(m=>m.rating).filter(x=>typeof x==='number'&&x>0);
   const tu={g,a,voto:rt.length?Math.round(rt.reduce((s,x)=>s+x,0)/rt.length*10)/10:null,cambi:[]};
   const dF=(p.form||0)-f.form,dT=(p.coachTrust||0)-f.trust,dO=(p.ovr||0)-f.ovr;
-  if(Math.abs(dO)>=1)tu.cambi.push({k:"Valore",d:dO});if(Math.abs(dT)>=5)tu.cambi.push({k:"Fiducia del mister",d:dT});if(Math.abs(dF)>=8)tu.cambi.push({k:"Forma",d:dF});
+  /* [giro 1376 · PO-1603] i cambi sono numeri interi: la fiducia del mister cresce a decimali e il riquadro scriveva «Fiducia del mister +15.299999999999997» (treno grande 22/12, foto di gioca-188). Rosso __CPM_NO_G1376 */const _r1376=x=>(typeof window!=="undefined"&&window.__CPM_NO_G1376)?x:Math.round(x);
+  if(Math.abs(dO)>=1)tu.cambi.push({k:"Valore",d:_r1376(dO)});if(Math.abs(dT)>=5)tu.cambi.push({k:"Fiducia del mister",d:_r1376(dT)});if(Math.abs(dF)>=8)tu.cambi.push({k:"Forma",d:_r1376(dF)});
   if(mh.length||tu.cambi.length)R.tu=tu;
   /* da ricordare: al massimo tre, in ordine d'importanza */
   const F=[];const tr=(p.trophies||[]).slice(f.troph);
