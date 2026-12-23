@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.640",
-  "precedente": "7.999.639",
-  "quando": "2026-12-23T01:48:10Z",
+  "versione": "7.999.641",
+  "precedente": "7.999.640",
+  "quando": "2026-12-23T01:52:14Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "trenino del giro sul ramo",
-  "nota": "modelli 3D nella cache del service worker che sopravvive agli aggiornamenti (giro 1417)",
+  "nota": "serie di rigori leggibile a 360 col testo grande (giro 1374)",
   "data": "2026-12-21T12:10:00Z"
 }
