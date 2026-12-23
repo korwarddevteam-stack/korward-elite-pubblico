@@ -23,6 +23,7 @@
     "indietro-1570": "node indietro-1570.mjs && CPM_ROSSO=1 node indietro-1570.mjs",
     "avvio-1572": "node ../../tools/build-dist.mjs --web && node avvio-1572.mjs && CPM_ROSSO=1 node avvio-1572.mjs",
     "segnala-1573": "node segnala-1573.mjs && CPM_ROSSO=1 node segnala-1573.mjs",
+    "compatta-1575": "node compatta-1575.mjs && CPM_ROSSO=1 node compatta-1575.mjs",
     "sugg-1574": "node sugg-1574.mjs && CPM_ROSSO=1 node sugg-1574.mjs",
     "audio-149": "node audio-149.mjs",
     "audio-161": "node audio-161.mjs",
