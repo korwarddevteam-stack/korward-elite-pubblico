@@ -2300,6 +2300,13 @@ function rivale1483(p){try{const wk=p.week||1;const now=generateLeagueScorers(p,
   if(typeof window!=='undefined'&&window.__CPM_NO_G1483){const o=now.filter(x=>!x.isPlayer)[0];return o?{n:o.name,g:o.goals||0}:{n:"il capocannoniere",g:0};}
   const fin=(generateLeagueScorers(p,{week:38,all:true})||[]).filter(x=>!x.isPlayer)[0];if(!fin)return{n:"il capocannoniere",g:0};
   const o=now.find(x=>!x.isPlayer&&x.name===fin.name&&x.club===fin.club);return{n:fin.name,g:o?(o.goals||0):0};}catch(_e){return{n:"il capocannoniere",g:0};}}
+const NAT_CALL_LEVEL_1485={"Brasile":92,"Francia":91,"Argentina":90,"Spagna":89,"Inghilterra":89,"Germania":87,"Portogallo":87,"Italia":86,"Olanda":85,"Belgio":84};/* [7.999.49 parte A] livello della nazionale: soglia OVR di convocazione = livello - 8 (nazioni minori 72) */
+/* [giro 1485 · PO-1715] «La Telefonata del CT» («Non sei nella lista per il prossimo torneo») partiva anche col giocatore sopra la
+   soglia del CT: tre settimane dopo giocava la qualificazione (sonda misura-racconti-1480, carriera C stagione 3: telefonata alla 3ª,
+   «Italia 3-2 Francia (con te in campo)» alla 9ª). Ora parte solo se sei davvero fuori dalla lista: OVR sotto la soglia di convocazione,
+   la stessa che usano la convocazione e la scheda Nazionale. Rosso __CPM_NO_G1485 = la telefonata anche sopra la soglia. */
+function fuoriCT1485(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1485)return true;
+  return (p&&p.ovr||70)<(NAT_CALL_LEVEL_1485[p&&p.nation]||72)-8;}
 const generateLeagueScorers=(player,opts)=>{
   const week=Math.min((opts&&opts.week)||player.week||1,38);/* [7.9.2 collaudo PO] opts.week → i PREMI leggono la classifica a W38 */
   const season=player.season||1;
