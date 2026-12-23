@@ -1,6 +1,7 @@
 /* [giro 1138 · PO-383] GUARDIANO «Bentornato» + cartolina di fine stagione. Verde: riaprendo dopo 3 giorni compare il riquadro con stagione, prossima partita
    e classifica (412 px, senza scroll orizzontale), si chiude; la stagione chiusa lascia la sua cartolina (gol/assist/presenze/trofei) nel salvataggio e nel
    Profilo; dopo meno di 2 giorni il riquadro NON compare. Rosso: CPM_NO_G383=1 (niente riquadro ne' cartolina). */
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 import { apri, EROE } from './misura-309-sonda.mjs';
 import { sleep } from './lib/harness.mjs';
 const ROSSO = !!process.env.CPM_NO_G383;
@@ -18,7 +19,7 @@ async function riapri(giorni) {
 await riapri(3);
 const B = await page.evaluate(() => { const e = document.querySelector('[data-cpm="bentornato-383"]'); return { has: !!e, txt: e ? e.innerText : '', over: document.documentElement.scrollWidth > 412 }; });
 if (!ROSSO && B.has) await page.screenshot({ path: process.env.CPM_SHOT || '/tmp/bentornato-383.png' });
-await page.getByText(/riprendi da qui/i).last().click().catch(() => {}); await sleep(600);
+await page.getByText(/riprendi da qui/i).last().click().catch(() => {}); await attendiSalvataggio543(page, { motivo: 'bentornato-383 r.21' });
 const chiuso = await page.evaluate(() => !document.querySelector('[data-cpm="bentornato-383"]'));
 const S = await page.evaluate(() => { try { const p = JSON.parse(localStorage.getItem('cpm-v3')).player; return (p.cartoline383 || []).map(c => ({ s: c.s, gol: c.gol, ast: c.ast, pres: c.pres, tr: c.trofei.length, mom: c.momento })); } catch (e) { return 'err'; } });
 await page.getByText(/^\s*carriera\s*$/i).last().click().catch(() => {}); await sleep(1500);

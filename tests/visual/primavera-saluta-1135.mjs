@@ -1,6 +1,7 @@
 /* [giro 1135 · PO-422] GUARDIANO: «La Primavera saluta» (solo testo e foto). Verde: salutoPrimavera1135 dai compagni veri produce >=2 messaggi
    coi nomi della rosa; i due punti di passaggio a pro (promozione e trasferimento) scrivono primaveraSaluta1135; il Profilo di un eroe che lo
    porta mostra la card con testi e figurine. Rosso: CPM_NO_G1135=1 (card assente). */
+import { attendiEvento543 } from './lib/attese-543.mjs';
 import { readFileSync } from 'node:fs';
 import { apri } from './misura-309-sonda.mjs';
 import { sleep } from './lib/harness.mjs';
@@ -15,7 +16,7 @@ const { page, browser, srv, errors } = await apri(U);
 const cons = []; page.on('console', m => { if (m.type() === 'error') cons.push(m.text().slice(0, 120)); });
 const S = await page.evaluate((TM) => salutoPrimavera1135({ season: 1, club: { n: 'FC Partenope Primavera', id: 'n' }, teammates: TM }), TM);
 await page.evaluate(([S, r]) => { window.__S = S; if (r) window.__CPM_NO_G1135 = 1; }, [S, ROSSO]);
-await sleep(500);
+await attendiEvento543(page, () => { const r = document.getElementById('root'); return !!(r && r.children.length > 0); }, { motivo: 'primavera-saluta-1135 r.18: pagina montata' });
 // sostituisce il salvataggio col saluto vero e ricarica
 await page.evaluate(S => { const o = JSON.parse(localStorage.getItem('cpm-v3')); o.player.primaveraSaluta1135 = S; localStorage.setItem('cpm-v3', JSON.stringify(o)); }, S);
 await page.getByText(/^\s*continua/i).last().click(); await sleep(2500);
