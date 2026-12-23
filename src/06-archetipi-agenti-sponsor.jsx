@@ -914,6 +914,12 @@ if(typeof window!=='undefined'){window.PAUSA913=PAUSA913;window.statoPausa913=st
    TV; la scelta scrive la pagina «Un anno dopo» del fine carriera. Salvato: p.ultimo438={s,strada,club,attesa}, p.dopo438={ruolo,dove,s}
    (facoltativi). Rosso window.__CPM_NO_G438: durate, card e pagina di prima. */
 function _no438(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G438;}catch(_e){return false;}}
+/* [giro 1559] la controproposta del procuratore su un PRESTITO non allunga la durata: il prestito finisce comunque a fine stagione
+   (untilSeason = stagione+1 in acceptTransfer), quindi «Durata: 2 stagioni» era una promessa che il gioco non manteneva. Sul prestito
+   la controproposta tocca solo lo stipendio. Rosso __CPM_NO_G1559 = durata +1 anche sul prestito, come prima. */
+/* [giro 1559] i milioni nei testi si scrivono con la virgola («€10,7M», non «€10.7M»): rosso __CPM_NO_G1559 = punto come prima */
+function virgola1559(x){const t=String(x);return (typeof window!=="undefined"&&window.__CPM_NO_G1559)?t:t.replace(".",",");}
+function durataContro1559(p,o){const d=(o&&o.duration)||2;if(!(typeof window!=="undefined"&&window.__CPM_NO_G1559)&&/prest/.test((o&&o.type)||""))return d;return durata438(p,d+1);}
 function durata438(p,d){if(_no438()||!p||(p.proStatus||"u18")!=="pro")return d;const a=p.age||18;if(a>=34)return 1;if(a>=32)return Math.min(d,2);return d;}
 function ultimo438Aperto(p){try{if(_no438()||!p||(p.proStatus||"u18")!=="pro"||(p.age||18)<32||p.loan||p.retired||p.retireAnnounced===(p.season||1))return false;
   const u=p.ultimo438;if(u&&u.s===(p.season||1)&&!u.attesa)return false;
