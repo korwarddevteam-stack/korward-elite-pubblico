@@ -144,6 +144,17 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1847 | 23/12 | giro 1620: calcio d'inizio dopo il rigore di un compagno solo con tutti nella propria meta' | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1620.md |
 | PO-1848 | 23/12 | giro 1621: il tiro fuori col portiere vicino esce a meno di 2 m dal palo | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1621.md |
 | PO-1849 | 23/12 | giro 1622: controlli rimessi in pari col gioco | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1622.md |
+| PO-1819 | 23/12 | giro 1592: il gomito dei gesti in partita resta una cerniera | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1812 | 23/12 | giro 1585: sponsor di maglia sul davanti vero, non sulla fodera | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1843 | 23/12 | giro 1616: festa nello spogliatoio, applausi davanti al petto e secchio fuori dalla pancia | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1802 | 23/12 | giro 1575: col testo grande la testata e la striscia bassa stanno su una riga | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1575.md |
+| PO-1803 | 23/12 | giro 1576: l'avviso «scrivi un post» esce solo se il post c'e' | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1576.md |
+| PO-1791 | 23/12 | giro 1564: l'ingresso dalla panchina non occupa l'highlight | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1564.md |
+| PO-1850 | 23/12 | giro 1623: il portiere si tuffa sui tiri raggiungibili anche se partono mentre torna al suo posto | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1623.md |
+| PO-1832 | 23/12 | giro 1605: rassegna stampa senza punti nelle gare a eliminazione | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1605.md |
+| PO-1833 | 23/12 | giro 1606: promessa del presidente del club lasciato decade, titolarita' non promessa al leader | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1606.md |
+| PO-1834 | 23/12 | giro 1607: premi di fine stagione coerenti (solo misura) | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1607.md |
+| PO-1835 | 23/12 | giro 1608: presidente-1008 legge l'offerta esatta | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1608.md |
 
 ## Idee da riprendere (1)
 
