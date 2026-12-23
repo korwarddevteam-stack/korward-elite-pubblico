@@ -45,7 +45,7 @@ jobs:
       - name: Riepilogo
         if: always()
         run: |
-          { echo "### Candidato alla produzione"; grep -E "^(RIS|TABELLA|[0-9]+ \\||PROBLEMA|VERDE|ROSSO|NON GIUDICATO|MAX-BLOCCO|PAGEERROR|CONSOLE-ERROR)" candidato.log | cut -c1-300 | head -80 | sed 's/^/    /'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "### Candidato alla produzione"; grep -E "^(RIS|ATTESA|BLOCCO|FASE|TABELLA|[0-9]+ \\||PROBLEMA|VERDE|ROSSO|NON GIUDICATO|MAX-BLOCCO|PAGEERROR|CONSOLE-ERROR)" candidato.log | cut -c1-300 | head -80 | sed 's/^/    /'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

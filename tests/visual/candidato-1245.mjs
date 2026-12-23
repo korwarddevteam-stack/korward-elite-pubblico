@@ -23,7 +23,9 @@ const page = await ctx.newPage(); const errori = []; const prob = []; const righ
 page.on('pageerror', e => { errori.push('pageerror: ' + String(e.message).slice(0, 200)); console.log('PAGEERROR', String(e.message).slice(0, 200)); });
 page.on('console', m => { if (m.type() === 'error') { const t = m.text().slice(0, 200); if (!/BABEL|in-browser Babel|Failed to load resource/.test(t)) { errori.push('console: ' + t); console.log('CONSOLE-ERROR', t); } } });
 await page.addInitScript(([glb]) => { window.__CPM_GLB = !!glb;
-  window.__MAXGAP = 0; let u = performance.now(); setInterval(() => { const n = performance.now(); const g = n - u - 250; if (g > window.__MAXGAP) window.__MAXGAP = g; u = n; }, 250); }, [GLB]);
+  window.__MAXGAP = 0; window.__BLOCCHI = []; let u = performance.now(); setInterval(() => { const n = performance.now(); const g = n - u - 250; if (g > window.__MAXGAP) window.__MAXGAP = g;
+    if (g > 1500 && window.__BLOCCHI.length < 60) { let ph = null, tx = ''; try { ph = window.__CPM_PHASE && window.__CPM_PHASE(); tx = (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 50); } catch (e) {} window.__BLOCCHI.push({ t: Math.round(n), ms: Math.round(g), ph, tx }); }
+    u = performance.now(); }, 250); }, [GLB]);
 const log = (...a) => console.log(...a);
 const cdp = await ctx.newCDPSession(page);
 const mis = async () => { try { await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage'); } catch (e) {}
@@ -61,27 +63,29 @@ const snap = () => page.evaluate(() => { try { return window.__CPM_CAREER.snapsh
 /* ── 3. N partite vere di fila ── */
 const base = await mis(); righe.push({ n: 0, ...base, attesa: 0, durata: 0 }); log('RIS base in carriera', JSON.stringify(base));
 async function partita(n) {
-  const t0 = Date.now(); let avviata = false;
+  const t0 = Date.now(); let avviata = false; let passi = 0, tPassi = 0, tAvvio = 0;
   for (let k = 0; k < 60 && !avviata; k++) {
     const md = await C('thisWeekMd');
     if (md && typeof md === 'object') { await C('chiudi163'); await C('dismiss'); await C('playMatch'); await sleep(2000);
       avviata = await page.waitForFunction(() => window.__CPM_PHASE && ['matchday', 'formations', 'walkout', 'playing'].includes(window.__CPM_PHASE()), null, { timeout: 20000 }).then(() => true).catch(() => false); if (avviata) break; }
-    await C('step'); await C('dismiss'); await sleep(150);
+    const ts = Date.now(); await C('step'); await C('dismiss'); await sleep(150); passi++; tPassi += Date.now() - ts;
   }
   if (!avviata) return null;
+  const tCamp0 = Date.now();
   await page.evaluate(sd => typeof window.__CPM_AUTOPLAY === 'function' && window.__CPM_AUTOPLAY(true, { seed: sd, policy: 'seeded', tickMs: 300 }), SEED * 100 + n);
   const tp = Date.now(); await page.waitForFunction(() => window.__CPM_PHASE && ['playing', 'hl_intro'].includes(window.__CPM_PHASE()), null, { timeout: 240000 }).catch(() => {});
-  const attesa = Date.now() - t0;
+  const attesa = Date.now() - t0; const caricamento = Date.now() - tCamp0;
   let fine = false; for (let w = 0; w < 700 && !fine; w++) { const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (ph === 'ended' || ph === 'ceremony' || ph === null) fine = true; else await sleep(1000); }
   const durata = Date.now() - tp;
   await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(false)).catch(() => {}); await sleep(1500);
   for (let k = 0; k < 12; k++) { await C('chiudi163'); await C('dismiss'); await sleep(500); const ph = await page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null).catch(() => null); if (!ph) break; }
-  return { attesa, durata, fine };
+  return { attesa, durata, fine, passi, tPassi, caricamento };
 }
 let giocate = 0;
 for (let n = 1; n <= N; n++) {
   const r = await partita(n); if (!r) { prob.push(`partita ${n}: non avviabile`); break; }
   const m = await mis(); righe.push({ n, ...m, attesa: r.attesa, durata: r.durata }); giocate++;
+  log(`ATTESA partita ${n}: totale ${Math.round(r.attesa / 1000)}s = settimane simulate ${r.passi} passi (${Math.round(r.tPassi / 1000)}s) + dall'avvio al campo ${Math.round(r.caricamento / 1000)}s`);
   log(`RIS partita ${n}: attesa ${Math.round(r.attesa / 1000)}s · durata ${Math.round(r.durata / 1000)}s · fine ${r.fine} · ${JSON.stringify(m)}`);
   if (!r.fine) prob.push(`partita ${n}: non e' arrivata al fischio finale`);
   if (r.attesa > ATTESA_MAX) prob.push(`partita ${n}: ${Math.round(r.attesa / 1000)} s per arrivare al campo (> ${ATTESA_MAX / 1000})`);
@@ -101,6 +105,7 @@ const tx = await testo(); if (/undefined|\bNaN\b|\[object Object\]|Infinity/.tes
 const nTolti = await page.evaluate(() => { let k = 0; for (const key of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(key)) { try { window[key] = null; delete window[key]; k++; } catch (e) {} } return k; }).catch(() => 0);
 await sleep(4000); const senza = await mis(); log('RIS heap con agganci', fin0().heap, 'MB · senza agganci (' + nTolti + ' tolti)', senza && senza.heap, 'MB');
 function fin0() { return righe[righe.length - 1]; }
+const blocchi = await page.evaluate(() => window.__BLOCCHI || []).catch(() => []); blocchi.forEach(b => log('BLOCCO', JSON.stringify(b)));
 /* ── verdetto ── */
 const fin = righe[righe.length - 1]; const gap = Math.max(...righe.map(r => r.gap || 0), mf ? mf.gap : 0);
 if (senza && senza.heap > HEAP_MAX) prob.push(`heap finale SENZA agganci ${senza.heap} MB > ${HEAP_MAX}`);
