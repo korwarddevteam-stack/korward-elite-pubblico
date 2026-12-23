@@ -547,7 +547,12 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   /* [giro 853 · PO-956] i seguaci si allineano allo stato a ogni cambio di partite, popolarita' o club: un solo punto, i tre
      percorsi della settimana (giocata, simulata, avanzata) passano tutti da qui. allinea853 e' idempotente. */
   useEffect(()=>{setPlayer(p=>allinea853(p));},[player.matchHistory,player.popularity,player.club,player.season,player.contractExpired,player.transferListed,player.loan]);/* [giro 1059] scadenza, lista cessioni e prestito entrano nell'istantanea del saluto */
-  const _pk853=(player.social&&player.social.pend)?(player.social.pend.sn+"|"+player.social.pend.wk+"|"+player.social.pend.opp):"";
+  /* [giro 1576 · PO-1803] l'avviso «Partita importante: scrivi un post… lo trovi qui nella Home» usciva a OGNI apertura dell'app finche' il post
+     restava in sospeso, anche quando il post non c'era piu' (postAperto853: stessa stagione e al massimo 3 settimane): misurato a fine
+     stagione (sett. 39) per una partita di Coppa della sett. 18, con l'avviso sopra la classifica e nessuna «Prossima» sotto cui cercarlo.
+     Ora l'avviso segue il post: esce solo se il post e' davvero aperto. Rosso __CPM_NO_G1576 = come prima. */
+  const _q1576=(typeof window!=="undefined"&&window.__CPM_NO_G1576)?(player.social&&player.social.pend):postAperto853(player);
+  const _pk853=_q1576?(_q1576.sn+"|"+_q1576.wk+"|"+_q1576.opp):"";
   useEffect(()=>{if(_pk853&&_g853())notify((typeof window!=="undefined"&&window.__CPM_NO_G1310)?"📱 Partita importante: nel Profilo puoi scrivere un post per i tuoi seguaci.":"📱 Partita importante: scrivi un post per i tuoi seguaci, lo trovi qui nella Home sotto la Prossima partita.",TINTE.blu);},[_pk853]);/* [giro 1080 · PO-1310] l'avviso dice dove trovare il post */
   /* [giro 985 · PO-1098] avviso a W22: la cessione del senatore aspetta che tu apra il riquadro (src/09 avviso985). Un solo punto: i tre percorsi della settimana cambiano `week`. */
   useEffect(()=>{const _t=avviso985(player);if(_t){setTimeout(()=>notify(_t,"#fb923c"),500);try{cpmEv&&cpmEv("avviso985",{w:player.week});}catch(_e){}}},[player.week,player.season]);
