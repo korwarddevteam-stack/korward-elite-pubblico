@@ -1257,8 +1257,17 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      (c) i toast MINORI di una settimana ormai passata vengono SCARTATI invece di inseguirti in quella nuova,
      che e' esattamente l'accavallamento visto a schermo. Le notizie restano comunque nel registro. */
   const notifQRef=useRef([]);const notifBusyRef=useRef(false);const notifWkRef=useRef(0);
-  const[notifPending,setNotifPending]=useState(false);/* [7.286.0 direttiva PO] la cascata di fine stagione TRATTIENE il pulsante della stagione nuova */
+  const[notifPending,setNotifPending]=useState(false);
+  /* [giro 1548 · PO-1775, scelta di Antonio 23/12 17:30 «Avvisi in un riquadro solo»] sul bilancio di fine stagione gli avvisi uscivano
+     uno alla volta (4,9 s con uno, 15,9 s con sei, misura del giro 1529) e, peggio, il toast NON e' disegnato su quella schermata: si
+     aspettava «Riepilogo in corso…» per avvisi invisibili. Ora sul bilancio la coda si svuota in un riquadro solo, tutti insieme e
+     leggibili, e «Inizia Stagione» si attiva 4 s dopo che il riquadro compare, quanti che siano gli avvisi. Il riquadro non passa
+     alla stagione nuova (si svuota uscendo dal bilancio). Rosso __CPM_NO_G1548 = coda di prima. */
+  const[riep1548,setRiep1548]=useState([]);const[attesa1548,setAttesa1548]=useState(false);const t1548Ref=useRef(null);const scr1548Ref=useRef(null);
+  const _g1548=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1548);/* [7.286.0 direttiva PO] la cascata di fine stagione TRATTIENE il pulsante della stagione nuova */
   useEffect(()=>{notifWkRef.current=(player.season||1)*100+(player.week||1);},[player.season,player.week]);
+  useEffect(()=>{scr1548Ref.current=screen;if(screen==="seasonEnd"){if(_g1548()&&notifQRef.current.length&&!notifBusyRef.current)setTimeout(_drainNotif,0);}
+    else{if(t1548Ref.current){clearTimeout(t1548Ref.current);t1548Ref.current=null;}setAttesa1548(false);setRiep1548(r=>r.length?[]:r);}},[screen]);/* [giro 1548] */
   /* [giro 879 · PO-1008] L'EFFETTO DELLO SPOGLIATOIO DOPO LA SCONFITTA PESANTE, una volta a ogni cambio di settimana (tre settimane dopo quella
      della partita). Qui e non nei tre percorsi della settimana: misurato, nelle settimane con partita (simulata o giocata) i percorsi non
      passano intesa/morale da weeklyStaffRel (7.162.0), quindi l'effetto sarebbe arrivato solo nelle settimane senza gara. Una chiave
@@ -1278,6 +1287,12 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     if(ivAperta247Ref.current&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247)){if(notifQRef.current.length)setNotifPending(true);return;}
     if((scena1307Ref.current&&!(typeof window!=='undefined'&&window.__CPM_NO_G1307))||scenaDom1308()){if(notifQRef.current.length)setNotifPending(true);return;}/* [giro 1307 · PO-1534] una scena a tutto schermo e' aperta: la coda aspetta la sua chiusura */
     if(modaleAperto256()){if(notifQRef.current.length)setNotifPending(true);return;}/* [giro 26 PO-256] un Modal e' aperto: la coda aspetta la sua chiusura (il registro la riavvia) */
+    if(scr1548Ref.current==="seasonEnd"&&_g1548()){const _tutti=notifQRef.current.splice(0);if(_tutti.length){
+        if(_CPM_TEST)try{for(const x of _tutti)(window.__CPM_TOAST223=window.__CPM_TOAST223||[]).push(String(x.msg));}catch(_t){}
+        try{AudioMgr.notifyCue(_tutti[0].msg,_tutti[0].color);}catch(_a){}
+        setRiep1548(r=>[...r,..._tutti.map(x=>({msg:x.msg,color:x.color}))].slice(-8));
+        if(!t1548Ref.current){setAttesa1548(true);t1548Ref.current=setTimeout(()=>{setAttesa1548(false);},4000);}}
+      setNotifPending(false);return;}/* [giro 1548] sul bilancio: tutti gli avvisi in un riquadro, tasto attivo dopo 4 s */
     let nx=notifQRef.current.shift();
     while(nx&&!nx.prio&&!nx.iv247&&nx.wk&&nx.wk<notifWkRef.current)nx=notifQRef.current.shift();/* stantio: la settimana e' cambiata */
     if(!nx){setNotifPending(false);return;}
@@ -8328,7 +8343,7 @@ const getThisWeekMatchday=()=>{
 
   if(screen==="seasonEnd"&&seasonEndData)return(
     <div style={{width:"100%"}}>
-      <SeasonEndScreen data={seasonEndData} player={player} notifBusy={notifPending} onNewSeason={doStartNewSeason} onRetire={(player.retireAnnounced===(player.season||1)||(player.age||17)>=35)?doRetire:undefined} farewell={player.retireAnnounced===(player.season||1)}/>
+      <SeasonEndScreen data={seasonEndData} player={player} notifBusy={notifPending||attesa1548} avvisi1548={riep1548} onChiudiAvvisi1548={()=>setRiep1548([])} onNewSeason={doStartNewSeason} onRetire={(player.retireAnnounced===(player.season||1)||(player.age||17)>=35)?doRetire:undefined} farewell={player.retireAnnounced===(player.season||1)}/>
     </div>
   );
 
