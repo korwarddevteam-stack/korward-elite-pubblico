@@ -408,3 +408,16 @@ maglia). Misura sui 4 compagni che applaudono: distanza minima 0,24-0,27, mani 0
 passaggio-coppa-137 (al primo giro rosso per un campionamento vuoto dopo l'attesa di memoria, verde al secondo). Foto
 `coppa-applauso-1582-prima-dopo-412.jpg`. Restano: braccia al cielo tutte uguali coi polsi molli, presa della coppa dell'eroe,
 macchie chiare sulle maglie, altre coppe e dopo i rigori.
+
+## Premiazione della coppa: braccia al cielo tutte uguali (giro 1583 · PO-1810)
+
+Misurato con la sonda `cielo-1583.mjs` (premiazione forzata, ossa dei corpi visibili, nel riferimento del corpo): i cinque compagni con
+`cielo577` erano copie (direzioni di omero e avambraccio uguali entro 0,02), omero dritto in su e avambraccio piegato avanti e verso il
+centro di circa 33 gradi, mani aperte e molli (dita a 16 gradi). `_cielo1583` (src/12) dà a ciascuno una posa sua, scelta dal numero di
+maglia con piccole differenze: V a pugni chiusi, un pugno al cielo con l'altro braccio giu', braccia larghe a mani aperte, mani giunte
+sopra la testa. Braccia con l'IK del 1025, polso in linea con l'avambraccio, dita chiuse a pugno attorno all'asse del palmo misurato
+sulle ossa (`_mano1583`, si disfa in testa al fotogramma con `_dis1583`). Pose ferme: un primo tentativo col pugno che spingeva e
+l'applauso sopra la testa portava `festa-composta` (alzata) a 0,057 sul tetto di 0,05 (decisione PO 10/12 «fermi, al più braccia al
+cielo»). Risultato: 4 pose diverse su 5 e 2 corpi col pugno chiuso (dita 138-143 gradi); rosso `__CPM_NO_G1583` 1 posa e nessun pugno.
+Guardiano `npm run cielo-1583`. Verdi festa-composta (alzata 0,000), premiazione-132, passaggio-coppa-137; esultanze-577 rosso per le
+ginocchia come sulla base. Foto `coppa-cielo-1583-prima-dopo-412.jpg`.

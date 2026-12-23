@@ -1498,6 +1498,7 @@
     "braccia-1580": "node braccia-1580.mjs",
     "mani-bimbi-1581": "node mani-bimbi-1581.mjs ospedale && FL=__CPM_NO_G1581 node mani-bimbi-1581.mjs ospedale",
     "applauso-1582": "node applauso-1582.mjs && FL=__CPM_NO_G1582 node applauso-1582.mjs",
+    "cielo-1583": "node cielo-1583.mjs && FL=__CPM_NO_G1583 node cielo-1583.mjs",
     "passi-riserva-1345": "CPM_BLOCCA=cgtrader-review CPM_MAX=3 node passi-riserva-1345.mjs && CPM_BLOCCA=cgtrader-review CPM_MIN=20 CPM_FLAGS='{\"__CPM_NO_G1345\":1}' node passi-riserva-1345.mjs",
     "riserva-1347": "node riserva-1347.mjs && CPM_ROSSO=A node riserva-1347.mjs && CPM_ROSSO=B node riserva-1347.mjs && CPM_ROSSO=C node riserva-1347.mjs",
     "gesti-1346": "CPM_MAX=1 node gesti-1346.mjs autografi && CPM_MIN=3 CPM_FLAGS='{\"__CPM_NO_G1346\":1}' node gesti-1346.mjs autografi",
