@@ -78,7 +78,7 @@ async function prestito() {
     if (s.season > stag0) { rit = true; ris(c, `rollover S${s.season}: club ${s.club && s.club.n} · loan ${JSON.stringify(s.loan)} · contratto ${JSON.stringify(s.contract)} · classifica ${(s.standings || []).length}`);
       if (s.loan && s.loan.type === 'prestito') dif(c, 'prestito semplice ancora attivo dopo il rollover');
       /* il tipo del prestito si legge PRIMA del rollover: con obbligo/opzione di riscatto restare al club (loan nullo, contratto nuovo) e' l'acquisto, non un difetto */
-      if (s.club && s.club.id !== clubPrima && !s.loan) { if (/riscatto/i.test(tipoLoan)) ris(c, `riscatto scattato: resta a ${s.club.n} (tipo «${tipoLoan}»)`); else dif(c, `fine prestito: non e' tornato al club madre (${s.club.n}) · tipo «${tipoLoan}»`); }
+      if (s.club && s.club.id !== clubPrima && !s.loan) { if (/riscatto|opzione|obbligo/i.test(tipoLoan)) ris(c, `riscatto scattato: resta a ${s.club.n} (tipo «${tipoLoan}»)`); else dif(c, `fine prestito: non e' tornato al club madre (${s.club.n}) · tipo «${tipoLoan}»`); }
       if (s.club && !(s.standings || []).find(t => t.id === s.club.id)) dif(c, 'dopo il rientro il club non e\' nella classifica');
       const t = await H.testo(); if (BAD.test(t)) dif(c, 'testo rotto a schermo dopo il rientro: ' + (t.match(BAD) || [''])[0]);
       break; }
