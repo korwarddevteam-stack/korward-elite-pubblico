@@ -607,7 +607,7 @@ const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 // Le penalità (valori <=0) restano piene, così le scelte sbagliate pesano sempre.
 /* [giro 155 B6] la popolarita' che un avviso dichiara e' quella che si applica: popGain (freno d'inizio carriera e rendimenti
    decrescenti) + il tetto 0..100, non il valore grezzo dell'evento. */
-function deltaPop155(p,amt){if(!amt)return 0;const cur=(p&&p.popularity)||20;return clamp(cur+popGain(p||{},amt),0,100)-cur;}
+function deltaPop155(p,amt){if(!amt)return 0;const cur=(p&&p.popularity)||20;let nv=clamp(cur+popGain(p||{},amt),0,100);if(nv>cur&&p&&typeof frenoPop1511==='function')nv=frenoPop1511({...p,popularity:nv,popRif1511:cur,popCalo1511:(p.season||1)*100+(p.week||1)}).popularity;/* [giro 1512] anche il freno in alto del giro 1511: l'avviso dice il rialzo vero */return nv-cur;}
 function popAvviso155(p,amt){return _g155("B6")?(amt||0):deltaPop155(p,amt);}/* il numero che l'avviso dell'impulso scrive. Rosso __CPM_NO_G155_B6 */
 function _g993(){try{return typeof window!=="undefined"&&!!(window.__CPM_NO_G993);}catch(_e){return false;}}
 function popGain(p,amt){

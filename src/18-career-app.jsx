@@ -546,11 +546,11 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   _TP235.c=_g235()?((player&&player.club&&player.club.c)||null):null;/* [giro 235 · PO-458] il colore del tasto principale: quello del club del giocatore (src/11, tasto235) */
   /* [giro 853 · PO-956] i seguaci si allineano allo stato a ogni cambio di partite, popolarita' o club: un solo punto, i tre
      percorsi della settimana (giocata, simulata, avanzata) passano tutti da qui. allinea853 e' idempotente. */
+  useEffect(()=>{setPlayer(p=>frenoPop1511(p));},[player.week,player.season,player.popularity]);/* [giro 1511] popolarita' piu' lenta in alto: a ogni rialzo, da qualunque fonte. [giro 1512] PRIMA dei seguaci (allinea853): leggono la popolarita' gia' frenata, niente «sale» e poi «cala» nella stessa settimana */
   useEffect(()=>{setPlayer(p=>allinea853(p));},[player.matchHistory,player.popularity,player.club,player.season,player.contractExpired,player.transferListed,player.loan]);/* [giro 1059] scadenza, lista cessioni e prestito entrano nell'istantanea del saluto */
   const _pk853=(player.social&&player.social.pend)?(player.social.pend.sn+"|"+player.social.pend.wk+"|"+player.social.pend.opp):"";
   useEffect(()=>{if(_pk853&&_g853())notify((typeof window!=="undefined"&&window.__CPM_NO_G1310)?"📱 Partita importante: nel Profilo puoi scrivere un post per i tuoi seguaci.":"📱 Partita importante: scrivi un post per i tuoi seguaci, lo trovi qui nella Home sotto la Prossima partita.",TINTE.blu);},[_pk853]);/* [giro 1080 · PO-1310] l'avviso dice dove trovare il post */
   /* [giro 985 · PO-1098] avviso a W22: la cessione del senatore aspetta che tu apra il riquadro (src/09 avviso985). Un solo punto: i tre percorsi della settimana cambiano `week`. */
-  useEffect(()=>{setPlayer(p=>frenoPop1511(p));},[player.week,player.season,player.popularity]);/* [giro 1511] popolarita' piu' lenta in alto: a ogni rialzo, da qualunque fonte */
   useEffect(()=>{const _t=avviso985(player);if(_t){setTimeout(()=>notify(_t,"#fb923c"),500);try{cpmEv&&cpmEv("avviso985",{w:player.week});}catch(_e){}}},[player.week,player.season]);
   const[festa387,setFesta387]=useState(null);/* [PO-387] la festa del titolo nello spogliatoio: {festa,rosa,mister,applica} finche' la scena e' aperta */
   const[fascia434,setFascia434]=useState(null);/* [PO-434] la consegna della fascia nello spogliatoio: {fascia,rosa,mister} finche' la scena e' aperta */
