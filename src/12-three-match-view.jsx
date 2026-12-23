@@ -167,7 +167,10 @@ const CHIAVI570=[
   {u:1.00}];
 function _sterzata570(base,root,lato,nome,K){try{K=K||CHIAVI570;/* [giro 572] la tabella delle chiavi e' un parametro: il doppio passo passa CHIAVI572 */
   if(!base||!root)return null;const B={};root.traverse(o=>{if(o.isBone&&!B[o.name])B[o.name]=o;});
-  if(!B.pelvis||!B.thigh_l||!B.thigh_r||!B.head)return null;
+  /* [giro 1347 PO-1574] il corpo di riserva («regular») chiama la testa «Head»: senza questo nessun gesto costruito qui nasceva su di lui
+     (scambio di maglia, esultanze: stava fermo nella sua idle). La riga «head» delle tabelle vale per «Head». Rosso __CPM_NO_G1347B. */
+  const _H=B.head?'head':((B.Head&&!(typeof window!=='undefined'&&window.__CPM_NO_G1347B))?'Head':null);
+  if(!B.pelvis||!B.thigh_l||!B.thigh_r||!_H)return null;
   const sw=n=>lato<0?(/_r$/.test(n)?n.slice(0,-2)+'_l':(/_l$/.test(n)?n.slice(0,-2)+'_r':n)):n;
   const par=n=>{const p=B[n].parent;return (p&&p.isBone&&B[p.name]===p)?p.name:null;};
   const dep=n=>{let d=0,p=par(n);while(p){d++;p=par(p);}return d;};const ord=Object.keys(B).sort((a,b)=>dep(a)-dep(b));
@@ -177,7 +180,7 @@ function _sterzata570(base,root,lato,nome,K){try{K=K||CHIAVI570;/* [giro 572] la
   const pose=t=>{const q={},W={},P={};ord.forEach(n=>{const iq=TR[n]&&TR[n].quaternion,ip=TR[n]&&TR[n].position;q[n]=iq?Q().fromArray(iq.evaluate(t)).normalize():B[n].quaternion.clone();
     const p=ip?V().fromArray(ip.evaluate(t)):B[n].position.clone();const pa=par(n);W[n]=pa?W[pa].clone().multiply(q[n]):q[n].clone();P[n]=pa?P[pa].clone().add(p.applyQuaternion(W[pa])):p;});return {q,W,P};};
   /* assi del corpo dal primo fotogramma della base */
-  const P0=pose(0).P;const U=P0.head.clone().sub(P0.pelvis).normalize();const Rv=P0.thigh_r.clone().sub(P0.thigh_l);Rv.addScaledVector(U,-Rv.dot(U)).normalize();const F=V().crossVectors(U,Rv).normalize();
+  const P0=pose(0).P;const U=P0[_H].clone().sub(P0.pelvis).normalize();const Rv=P0.thigh_r.clone().sub(P0.thigh_l);Rv.addScaledVector(U,-Rv.dot(U)).normalize();const F=V().crossVectors(U,Rv).normalize();
   const AX={F,U,R:Rv},SEGNO={F:lato<0?-1:1,U:lato<0?-1:1,R:1};
   const ease=x=>x*x*(3-2*x);
   const ang=(bn,ax,u)=>{let k=1;while(k<K.length-1&&K[k].u<u)k++;const a=K[k-1],b=K[k];const va=(a.o&&a.o[bn]&&a.o[bn][ax])||0,vb=(b.o&&b.o[bn]&&b.o[bn][ax])||0;
@@ -185,7 +188,7 @@ function _sterzata570(base,root,lato,nome,K){try{K=K||CHIAVI570;/* [giro 572] la
   const OSSA=[];K.forEach(c=>{for(const bn in (c.o||{}))if(OSSA.indexOf(bn)<0)OSSA.push(bn);});
   const out={};const last={};
   for(let fi=0;fi<NF;fi++){const t=T[fi],u=t/Math.max(1e-4,D),{q}=pose(t),W2={};
-    ord.forEach(n=>{const pa=par(n);const R=Q();const src=sw(n);/* n e' l'osso del corpo; src la riga della tabella (gemello se specchio) */
+    ord.forEach(n=>{const pa=par(n);const R=Q();const src=sw(n===_H?'head':n);/* n e' l'osso del corpo; src la riga della tabella (gemello se specchio) */
       if(OSSA.indexOf(src)>=0){for(const ax of ['U','F','R']){const a=ang(src,ax,u);if(a)R.premultiply(Q().setFromAxisAngle(AX[ax],a*SEGNO[ax]));}}
       W2[n]=R.multiply(pa?W2[pa].clone().multiply(q[n]):q[n].clone());
       if(OSSA.indexOf(src)>=0){const lq=pa?W2[pa].clone().invert().multiply(W2[n]):W2[n].clone();lq.normalize();if(last[n]&&last[n].dot(lq)<0){lq.x=-lq.x;lq.y=-lq.y;lq.z=-lq.z;lq.w=-lq.w;}last[n]=lq;(out[n]=out[n]||[]).push(lq.x,lq.y,lq.z,lq.w);}});}
@@ -1198,7 +1201,7 @@ function misuraCorpi212(scena,scene,camera,chi){try{if(typeof window==='undefine
     const pel=via[Math.floor(via.length/2)]||bs[0];pel.getWorldPosition(V.a);o.getWorldScale(V.s);
     let c=null;try{c=chi?chi(o):null;}catch(_e){}
     const cat=[];for(let x=o.parent,k=0;x&&k<7;x=x.parent,k++)cat.push((x.name||x.type||'').slice(0,14)+(x.scale&&Math.abs(x.scale.y-1)>0.001?'*'+x.scale.y.toFixed(3):''));
-    out.corpi.push({ix:c&&c.ix!=null?c.ix:-1,ruolo:(c&&c.ruolo)||'sconosciuto',nome:(o.name||'').slice(0,20),cat:cat.join('<'),hU:+(L*R).toFixed(3),hM:+(L*R*(()=>{/* [giro 1096] corpo scalato alla cima della testa: la statura e' ossa x cima/osso head */for(let x=o,k=0;x&&k<12;x=x.parent,k++)if(x.userData&&x.userData.cima1096)return (x.userData.cima1096>=1&&x.userData.cima1096<=1.2)?x.userData.cima1096:1.126;return 1;})()).toFixed(2),scala:+V.s.y.toFixed(4),
+    out.corpi.push({ix:c&&c.ix!=null?c.ix:-1,ruolo:(c&&c.ruolo)||((()=>{if(window.__CPM_NO_G212B)return null;for(let x=o,k=0;x&&k<12;x=x.parent,k++)if(x.userData&&x.userData.bimbo1108)return 'bambino';return null;})())||'sconosciuto',/* [treno grande 51155370941, rosso gigante-212] i bimbi fra i tifosi della parata (giro 1163, bimbo1108 scrive userData.bimbo1108) sono bambini, non adulti fuori misura: le scene senza «chi» li riconoscono dalla radice. Rosso __CPM_NO_G212B */nome:(o.name||'').slice(0,20),cat:cat.join('<'),hU:+(L*R).toFixed(3),hM:+(L*R*(()=>{/* [giro 1096] corpo scalato alla cima della testa: la statura e' ossa x cima/osso head */for(let x=o,k=0;x&&k<12;x=x.parent,k++)if(x.userData&&x.userData.cima1096)return (x.userData.cima1096>=1&&x.userData.cima1096<=1.2)?x.userData.cima1096:1.126;return 1;})()).toFixed(2),scala:+V.s.y.toFixed(4),
       d:+V.a.distanceTo(cp).toFixed(2),dmin:+dmin.toFixed(2),pos:[+V.a.x.toFixed(1),+V.a.y.toFixed(1),+V.a.z.toFixed(1)],yMin:+yMin.toFixed(2),quota:+quota.toFixed(3),hScr:+((cy1-cy0)/2).toFixed(3),dentroNear,dietro,cg:!!(o.userData&&o.userData.cg196)});});
   W.push(out);}catch(_e){}}
 function _scalaCorpo21(){try{return(typeof window!=='undefined'&&window.__CPM_NO_SCALA21)?1:0.9;}catch(_e){return 0.9;}}
@@ -3616,7 +3619,12 @@ function ThreeMatchView(props){
               const _hsl={};_c.getHSL(_hsl);const _dim=1-_hsl.s*0.60*(0.45+0.55*(1-_hsl.l));const _cd=_c.clone().multiplyScalar(_dim);/* [7.529.0 R5] il darkening 7.8.2 RESTA pieno anche sotto ACES: il tentativo di dimezzarlo (0,30) schiariva il bordeaux in rosa acceso (foto finale2 gi12/gi75) — il rosa era un rosso CHIARO, non un rosso desaturato; contro la desaturazione ACES basta il pre-boost +0,30 a monte */
               const _ef533=_no533k?0.14:0.06;/* [7.529.0 R5] il floor 0,14 era la compensazione «mai nero pieno di notte» pre-tonemapping: con ACES a 0,14 i kit brillano — 0,06 tarato sulle foto */o.material=new THREE.MeshLambertMaterial({color:_cd,emissive:_cd.clone().multiplyScalar(_ef533),skinning:true});}}// parte kit → tinta unita (o pattern su maglia)
           else if(_nm.includes('hair')){const _hs=appr.hairStyle||'short';const _variant=_nm.includes('hair_side')?'side':_nm.includes('hair_curly')?'curly':_nm.includes('hair_long')?'long':_nm.includes('hair_buzz')?'buzz':_nm.includes('hair_crop')?'crop':_nm.includes('hair_fade')?'fade':_nm.includes('hair_wavy')?'wavy':_nm.includes('hair_afro')?'afro':_nm.includes('hair_mohawk')?'mohawk':'short';if(appr.bald||_variant!==_hs){o.visible=false;}else{o.material=new THREE.MeshLambertMaterial({color:new THREE.Color(appr.hair||'#2d1800'),skinning:true});}}// 5.68.0: capelli a TINTA UNITA (come la foto profilo) → il colore scelto (es. biondo) è FEDELE in campo, non più mescolato con la texture scura del GLB (coerenza selezione↔live match)
-          else if(_nm.includes('body')||_nm.includes('regularmale')||_nm.includes('face')){o.material=(o.material&&o.material.clone)?o.material.clone():new THREE.MeshLambertMaterial({skinning:true});const _sk=new THREE.Color(appr.skin||0xffffff);o.material.color=_sk;if('emissive'in o.material){o.material.emissive=_sk.clone().multiplyScalar(_CPM_FACESOFT?0.34:0.22);}
+          else if(_nm.includes('body')||_nm.includes('regularmale')||_nm.includes('face')){o.material=(o.material&&o.material.clone)?o.material.clone():new THREE.MeshLambertMaterial({skinning:true});const _sk=new THREE.Color(appr.skin||0xffffff);
+            /* [giro 1347 PO-1574] il corpo di riserva («regular») non ha la trama della pelle: il colore del materiale E' la pelle. appr.skin e' una
+               TINTA pensata per moltiplicare una trama (fff2e8, ffe9d8...: quasi bianchi) e il materiale la legge come lineare: misurato, mani e
+               viso a schermo bianchi come la maglia bianca. Senza trama: tono base di pelle × tinta, tutti e due da sRGB a lineare. Rosso __CPM_NO_G1347C. */
+            if(!o.material.map&&!(typeof window!=='undefined'&&window.__CPM_NO_G1347C)){_sk.convertSRGBToLinear().multiply(new THREE.Color('#e0b08e').convertSRGBToLinear());try{window.__CPM_PELLE1347=(window.__CPM_PELLE1347|0)+1;}catch(_e){}}
+            o.material.color=_sk;if('emissive'in o.material){o.material.emissive=_sk.clone().multiplyScalar(_CPM_FACESOFT?0.34:0.22);}
             if(_CPM_FACESOFT){if(o.material.normalScale&&o.material.normalScale.set)o.material.normalScale.set(0.38,0.38);if('roughness'in o.material)o.material.roughness=Math.min(1,(o.material.roughness!=null?o.material.roughness:0.7)+0.15);}
             if(kit&&kit.guanti&&!_nm.includes('face')){try{_guanti201(o,kit.guanti);}catch(_eG){}}/* [7.999.126 PO-201] i guanti del portiere: le facce delle mani passano al materiale guanto */}// pelle: tono variabile + floor emissivo; cpmface: normal map attenuato (meno fronte corrucciata) + rough alto (meno hotspot duri) → volto meno severo
           else if(!o.material||!o.material.map){o.material=new THREE.MeshLambertMaterial({color:new THREE.Color(0xb0b0b0),skinning:true});}});// fallback (mesh senza texture)
@@ -15026,7 +15034,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               }
               if(_f>=1&&_u>=1.35){const _e=Math.min((_u-1.35)/0.6,1);
                 if(_km._aL&&_km._aR){
-                  if(_k.scored){_km._aL.rotation.x=-2.2*_e;_km._aR.rotation.x=-2.2*_e;_km.position.y=Math.abs(Math.sin(_u*6))*0.18*_e;}
+                  if(_k.scored){_km._aL.rotation.x=-2.2*_e;_km._aR.rotation.x=-2.2*_e;_km.position.y=(_km._glbDriven&&!(typeof window!=='undefined'&&window.__CPM_NO_G1348))?0:Math.abs(Math.sin(_u*6))*0.18*_e;/* [giro 1348 PO-1575, rosso braccia-704 del treno grande 51155370941] MISURATO (trappola sulla quota dell'eroe nella serie): dopo il suo rigore segnato l'eroe saltellava fino a 0,18 u, ma col corpo 3D le braccia alzate qui sono del manichino nascosto: a schermo il corpo nella idle rimbalzava a braccia giu' (suola a 0,095). Col corpo 3D la quota resta a terra, come al giro 482. Rosso __CPM_NO_G1348. */}
                   else{if(_km._hd)_km._hd.rotation.x=-0.8*_e;}
                 }
               }

@@ -18142,12 +18142,25 @@ function _gambeRiposo1050(){try{if(!_B1050.idle||!_B1050.dis.length||(typeof win
    «camminano» sul posto. Misurato col banco che rifiuta i corpi CGTrader (tmp-cer: 176 finestre sul posto nella cerimonia, 0 coi corpi completi).
    Stesse ossa (pelvis/thigh/calf/foot): la stessa correzione, ma senza toccare la posa di riposo del disappunto (_B1050), che resta
    quella dei corpi CGTrader. Rosso __CPM_NO_G1345. */
+/* [giro 1347 PO-1574, il coordinatore 23/12: «i corpi di riserva nello scambio di maglia, braccia a T e busto bianco: quando i modelli
+   completi tardano il giocatore li vede davvero»] MISURATO (corpo «regular» con la sua idle, CGTrader rifiutati): l'omero sta a 1-10 gradi
+   dall'orizzontale per tutta la clip (riposo del corpo = T, la clip ci resta sopra di pochi gradi), sui cinque corpi in quadro. La posa ferma
+   di riserva porta le braccia lungo i fianchi: omero ruotato nel suo asse locale z (sinistro 80, destro 68: il destro della clip parte gia'
+   piu' basso) e gomito piegato di 15 gradi in avanti. Si tocca solo la idle di riserva: le altre clip «regular» muovono davvero le braccia.
+   Rosso __CPM_NO_G1347. */
+function _braccia1347(c){try{const Z=new THREE.Vector3(0,0,1),X=new THREE.Vector3(1,0,0),q=new THREE.Quaternion();let n=0;
+  const R={upperarm_l:new THREE.Quaternion().setFromAxisAngle(Z,-80*Math.PI/180),upperarm_r:new THREE.Quaternion().setFromAxisAngle(Z,68*Math.PI/180),
+    lowerarm_l:new THREE.Quaternion().setFromAxisAngle(X,15*Math.PI/180),lowerarm_r:new THREE.Quaternion().setFromAxisAngle(X,15*Math.PI/180)};
+  c.tracks.forEach(t=>{const i=t.name.lastIndexOf('.');if(t.name.slice(i+1)!=='quaternion')return;const r=R[t.name.slice(0,i)];if(!r)return;
+    for(let k=0;k<t.values.length;k+=4){q.fromArray(t.values,k).multiply(r).normalize();q.toArray(t.values,k);}n++;});
+  c.userData1347=n;try{window.__CPM_BR1347=(window.__CPM_BR1347|0)+n;}catch(_e){}}catch(_e1347){}}
 function _idleCalmo1029(g,reg){if(typeof window!=='undefined'&&window.__CPM_NO_G1029P)return 0;const L=(g&&g.animations)||[];let n=0;
   const _e1029=!(typeof window!=='undefined'&&window.__CPM_NO_G1029E);/* [giro 1029, Antonio 16/12 23:19 «Perche' l'eroe muove sempre all'impazzata piedi e gambe?» «Anche dopo un cross o dopo un gol»] anche il DISAPPUNTO dell'eroe (mx-disappunto, «Golf Bad Shot») ha le gambe ferme: misurato (sonda-eroe-gambe-1029, partita vera) piedi a 0,3-0,5 di strada col bacino fermo, 6 s su 26 dell'esito. Mani alla testa e busto restano. Rosso __CPM_NO_G1029E */
   L.forEach(c=>{if(!c||!(c.name==='idle'||(!reg&&_e1029&&c.name==='mx-disappunto'))||c.userData1029)return;
     if(!reg&&c.name==='idle'&&!_B1050.idle){_B1050.idle={};c.tracks.forEach(t=>{if(_GAMBE1029.test(t.name)){const k=t.getValueSize();_B1050.idle[t.name]=Array.from(t.values.slice(0,k));}});}
     c.tracks=c.tracks.map(t=>{if(!_GAMBE1029.test(t.name)||t.times.length<3)return t;const k=t.getValueSize(),v=Array.from(t.values.slice(0,k));n++;return new t.constructor(t.name,[0,c.duration],v.concat(v));});c.userData1029=n;
-    if(c.name==='mx-disappunto')_B1050.dis.push(c);});
+    if(c.name==='mx-disappunto')_B1050.dis.push(c);
+    if(reg&&c.name==='idle'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1347))_braccia1347(c);});
   if(!reg)_gambeRiposo1050();
   try{if(typeof window!=='undefined'&&reg)window.__CPM_IDLE1345=n;}catch(_e){}
   try{if(typeof window!=='undefined'&&!reg)(window.__CPM_IDLE1029=window.__CPM_IDLE1029||[]).push(n);}catch(_e){}return n;}
@@ -19622,7 +19635,10 @@ const CHIAVI570=[
   {u:1.00}];
 function _sterzata570(base,root,lato,nome,K){try{K=K||CHIAVI570;/* [giro 572] la tabella delle chiavi e' un parametro: il doppio passo passa CHIAVI572 */
   if(!base||!root)return null;const B={};root.traverse(o=>{if(o.isBone&&!B[o.name])B[o.name]=o;});
-  if(!B.pelvis||!B.thigh_l||!B.thigh_r||!B.head)return null;
+  /* [giro 1347 PO-1574] il corpo di riserva («regular») chiama la testa «Head»: senza questo nessun gesto costruito qui nasceva su di lui
+     (scambio di maglia, esultanze: stava fermo nella sua idle). La riga «head» delle tabelle vale per «Head». Rosso __CPM_NO_G1347B. */
+  const _H=B.head?'head':((B.Head&&!(typeof window!=='undefined'&&window.__CPM_NO_G1347B))?'Head':null);
+  if(!B.pelvis||!B.thigh_l||!B.thigh_r||!_H)return null;
   const sw=n=>lato<0?(/_r$/.test(n)?n.slice(0,-2)+'_l':(/_l$/.test(n)?n.slice(0,-2)+'_r':n)):n;
   const par=n=>{const p=B[n].parent;return (p&&p.isBone&&B[p.name]===p)?p.name:null;};
   const dep=n=>{let d=0,p=par(n);while(p){d++;p=par(p);}return d;};const ord=Object.keys(B).sort((a,b)=>dep(a)-dep(b));
@@ -19632,7 +19648,7 @@ function _sterzata570(base,root,lato,nome,K){try{K=K||CHIAVI570;/* [giro 572] la
   const pose=t=>{const q={},W={},P={};ord.forEach(n=>{const iq=TR[n]&&TR[n].quaternion,ip=TR[n]&&TR[n].position;q[n]=iq?Q().fromArray(iq.evaluate(t)).normalize():B[n].quaternion.clone();
     const p=ip?V().fromArray(ip.evaluate(t)):B[n].position.clone();const pa=par(n);W[n]=pa?W[pa].clone().multiply(q[n]):q[n].clone();P[n]=pa?P[pa].clone().add(p.applyQuaternion(W[pa])):p;});return {q,W,P};};
   /* assi del corpo dal primo fotogramma della base */
-  const P0=pose(0).P;const U=P0.head.clone().sub(P0.pelvis).normalize();const Rv=P0.thigh_r.clone().sub(P0.thigh_l);Rv.addScaledVector(U,-Rv.dot(U)).normalize();const F=V().crossVectors(U,Rv).normalize();
+  const P0=pose(0).P;const U=P0[_H].clone().sub(P0.pelvis).normalize();const Rv=P0.thigh_r.clone().sub(P0.thigh_l);Rv.addScaledVector(U,-Rv.dot(U)).normalize();const F=V().crossVectors(U,Rv).normalize();
   const AX={F,U,R:Rv},SEGNO={F:lato<0?-1:1,U:lato<0?-1:1,R:1};
   const ease=x=>x*x*(3-2*x);
   const ang=(bn,ax,u)=>{let k=1;while(k<K.length-1&&K[k].u<u)k++;const a=K[k-1],b=K[k];const va=(a.o&&a.o[bn]&&a.o[bn][ax])||0,vb=(b.o&&b.o[bn]&&b.o[bn][ax])||0;
@@ -19640,7 +19656,7 @@ function _sterzata570(base,root,lato,nome,K){try{K=K||CHIAVI570;/* [giro 572] la
   const OSSA=[];K.forEach(c=>{for(const bn in (c.o||{}))if(OSSA.indexOf(bn)<0)OSSA.push(bn);});
   const out={};const last={};
   for(let fi=0;fi<NF;fi++){const t=T[fi],u=t/Math.max(1e-4,D),{q}=pose(t),W2={};
-    ord.forEach(n=>{const pa=par(n);const R=Q();const src=sw(n);/* n e' l'osso del corpo; src la riga della tabella (gemello se specchio) */
+    ord.forEach(n=>{const pa=par(n);const R=Q();const src=sw(n===_H?'head':n);/* n e' l'osso del corpo; src la riga della tabella (gemello se specchio) */
       if(OSSA.indexOf(src)>=0){for(const ax of ['U','F','R']){const a=ang(src,ax,u);if(a)R.premultiply(Q().setFromAxisAngle(AX[ax],a*SEGNO[ax]));}}
       W2[n]=R.multiply(pa?W2[pa].clone().multiply(q[n]):q[n].clone());
       if(OSSA.indexOf(src)>=0){const lq=pa?W2[pa].clone().invert().multiply(W2[n]):W2[n].clone();lq.normalize();if(last[n]&&last[n].dot(lq)<0){lq.x=-lq.x;lq.y=-lq.y;lq.z=-lq.z;lq.w=-lq.w;}last[n]=lq;(out[n]=out[n]||[]).push(lq.x,lq.y,lq.z,lq.w);}});}
@@ -20653,7 +20669,7 @@ function misuraCorpi212(scena,scene,camera,chi){try{if(typeof window==='undefine
     const pel=via[Math.floor(via.length/2)]||bs[0];pel.getWorldPosition(V.a);o.getWorldScale(V.s);
     let c=null;try{c=chi?chi(o):null;}catch(_e){}
     const cat=[];for(let x=o.parent,k=0;x&&k<7;x=x.parent,k++)cat.push((x.name||x.type||'').slice(0,14)+(x.scale&&Math.abs(x.scale.y-1)>0.001?'*'+x.scale.y.toFixed(3):''));
-    out.corpi.push({ix:c&&c.ix!=null?c.ix:-1,ruolo:(c&&c.ruolo)||'sconosciuto',nome:(o.name||'').slice(0,20),cat:cat.join('<'),hU:+(L*R).toFixed(3),hM:+(L*R*(()=>{/* [giro 1096] corpo scalato alla cima della testa: la statura e' ossa x cima/osso head */for(let x=o,k=0;x&&k<12;x=x.parent,k++)if(x.userData&&x.userData.cima1096)return (x.userData.cima1096>=1&&x.userData.cima1096<=1.2)?x.userData.cima1096:1.126;return 1;})()).toFixed(2),scala:+V.s.y.toFixed(4),
+    out.corpi.push({ix:c&&c.ix!=null?c.ix:-1,ruolo:(c&&c.ruolo)||((()=>{if(window.__CPM_NO_G212B)return null;for(let x=o,k=0;x&&k<12;x=x.parent,k++)if(x.userData&&x.userData.bimbo1108)return 'bambino';return null;})())||'sconosciuto',/* [treno grande 51155370941, rosso gigante-212] i bimbi fra i tifosi della parata (giro 1163, bimbo1108 scrive userData.bimbo1108) sono bambini, non adulti fuori misura: le scene senza «chi» li riconoscono dalla radice. Rosso __CPM_NO_G212B */nome:(o.name||'').slice(0,20),cat:cat.join('<'),hU:+(L*R).toFixed(3),hM:+(L*R*(()=>{/* [giro 1096] corpo scalato alla cima della testa: la statura e' ossa x cima/osso head */for(let x=o,k=0;x&&k<12;x=x.parent,k++)if(x.userData&&x.userData.cima1096)return (x.userData.cima1096>=1&&x.userData.cima1096<=1.2)?x.userData.cima1096:1.126;return 1;})()).toFixed(2),scala:+V.s.y.toFixed(4),
       d:+V.a.distanceTo(cp).toFixed(2),dmin:+dmin.toFixed(2),pos:[+V.a.x.toFixed(1),+V.a.y.toFixed(1),+V.a.z.toFixed(1)],yMin:+yMin.toFixed(2),quota:+quota.toFixed(3),hScr:+((cy1-cy0)/2).toFixed(3),dentroNear,dietro,cg:!!(o.userData&&o.userData.cg196)});});
   W.push(out);}catch(_e){}}
 function _scalaCorpo21(){try{return(typeof window!=='undefined'&&window.__CPM_NO_SCALA21)?1:0.9;}catch(_e){return 0.9;}}
@@ -23071,7 +23087,12 @@ function ThreeMatchView(props){
               const _hsl={};_c.getHSL(_hsl);const _dim=1-_hsl.s*0.60*(0.45+0.55*(1-_hsl.l));const _cd=_c.clone().multiplyScalar(_dim);/* [7.529.0 R5] il darkening 7.8.2 RESTA pieno anche sotto ACES: il tentativo di dimezzarlo (0,30) schiariva il bordeaux in rosa acceso (foto finale2 gi12/gi75) — il rosa era un rosso CHIARO, non un rosso desaturato; contro la desaturazione ACES basta il pre-boost +0,30 a monte */
               const _ef533=_no533k?0.14:0.06;/* [7.529.0 R5] il floor 0,14 era la compensazione «mai nero pieno di notte» pre-tonemapping: con ACES a 0,14 i kit brillano — 0,06 tarato sulle foto */o.material=new THREE.MeshLambertMaterial({color:_cd,emissive:_cd.clone().multiplyScalar(_ef533),skinning:true});}}// parte kit → tinta unita (o pattern su maglia)
           else if(_nm.includes('hair')){const _hs=appr.hairStyle||'short';const _variant=_nm.includes('hair_side')?'side':_nm.includes('hair_curly')?'curly':_nm.includes('hair_long')?'long':_nm.includes('hair_buzz')?'buzz':_nm.includes('hair_crop')?'crop':_nm.includes('hair_fade')?'fade':_nm.includes('hair_wavy')?'wavy':_nm.includes('hair_afro')?'afro':_nm.includes('hair_mohawk')?'mohawk':'short';if(appr.bald||_variant!==_hs){o.visible=false;}else{o.material=new THREE.MeshLambertMaterial({color:new THREE.Color(appr.hair||'#2d1800'),skinning:true});}}// 5.68.0: capelli a TINTA UNITA (come la foto profilo) → il colore scelto (es. biondo) è FEDELE in campo, non più mescolato con la texture scura del GLB (coerenza selezione↔live match)
-          else if(_nm.includes('body')||_nm.includes('regularmale')||_nm.includes('face')){o.material=(o.material&&o.material.clone)?o.material.clone():new THREE.MeshLambertMaterial({skinning:true});const _sk=new THREE.Color(appr.skin||0xffffff);o.material.color=_sk;if('emissive'in o.material){o.material.emissive=_sk.clone().multiplyScalar(_CPM_FACESOFT?0.34:0.22);}
+          else if(_nm.includes('body')||_nm.includes('regularmale')||_nm.includes('face')){o.material=(o.material&&o.material.clone)?o.material.clone():new THREE.MeshLambertMaterial({skinning:true});const _sk=new THREE.Color(appr.skin||0xffffff);
+            /* [giro 1347 PO-1574] il corpo di riserva («regular») non ha la trama della pelle: il colore del materiale E' la pelle. appr.skin e' una
+               TINTA pensata per moltiplicare una trama (fff2e8, ffe9d8...: quasi bianchi) e il materiale la legge come lineare: misurato, mani e
+               viso a schermo bianchi come la maglia bianca. Senza trama: tono base di pelle × tinta, tutti e due da sRGB a lineare. Rosso __CPM_NO_G1347C. */
+            if(!o.material.map&&!(typeof window!=='undefined'&&window.__CPM_NO_G1347C)){_sk.convertSRGBToLinear().multiply(new THREE.Color('#e0b08e').convertSRGBToLinear());try{window.__CPM_PELLE1347=(window.__CPM_PELLE1347|0)+1;}catch(_e){}}
+            o.material.color=_sk;if('emissive'in o.material){o.material.emissive=_sk.clone().multiplyScalar(_CPM_FACESOFT?0.34:0.22);}
             if(_CPM_FACESOFT){if(o.material.normalScale&&o.material.normalScale.set)o.material.normalScale.set(0.38,0.38);if('roughness'in o.material)o.material.roughness=Math.min(1,(o.material.roughness!=null?o.material.roughness:0.7)+0.15);}
             if(kit&&kit.guanti&&!_nm.includes('face')){try{_guanti201(o,kit.guanti);}catch(_eG){}}/* [7.999.126 PO-201] i guanti del portiere: le facce delle mani passano al materiale guanto */}// pelle: tono variabile + floor emissivo; cpmface: normal map attenuato (meno fronte corrucciata) + rough alto (meno hotspot duri) → volto meno severo
           else if(!o.material||!o.material.map){o.material=new THREE.MeshLambertMaterial({color:new THREE.Color(0xb0b0b0),skinning:true});}});// fallback (mesh senza texture)
@@ -34481,7 +34502,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               }
               if(_f>=1&&_u>=1.35){const _e=Math.min((_u-1.35)/0.6,1);
                 if(_km._aL&&_km._aR){
-                  if(_k.scored){_km._aL.rotation.x=-2.2*_e;_km._aR.rotation.x=-2.2*_e;_km.position.y=Math.abs(Math.sin(_u*6))*0.18*_e;}
+                  if(_k.scored){_km._aL.rotation.x=-2.2*_e;_km._aR.rotation.x=-2.2*_e;_km.position.y=(_km._glbDriven&&!(typeof window!=='undefined'&&window.__CPM_NO_G1348))?0:Math.abs(Math.sin(_u*6))*0.18*_e;/* [giro 1348 PO-1575, rosso braccia-704 del treno grande 51155370941] MISURATO (trappola sulla quota dell'eroe nella serie): dopo il suo rigore segnato l'eroe saltellava fino a 0,18 u, ma col corpo 3D le braccia alzate qui sono del manichino nascosto: a schermo il corpo nella idle rimbalzava a braccia giu' (suola a 0,095). Col corpo 3D la quota resta a terra, come al giro 482. Rosso __CPM_NO_G1348. */}
                   else{if(_km._hd)_km._hd.rotation.x=-0.8*_e;}
                 }
               }
@@ -66041,8 +66062,8 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         G.sguardo891={w:0,sec:0,giu0:null,giu:null,giuT:null,err0:null,err:null,errMax:0,yaw:null,rip:0,guardati:[],n:0};}
       P891.w=vuole?Math.min(1,P891.w+dts/0.5):Math.max(0,P891.w-dts/0.6);if(P891.w>0)P891.el+=dts;
       const sed=uomini.filter(x=>x!==S.cap&&x!==S.mister&&x.B.head).sort((x,y)=>x.av.position.x-y.av.position.x);
-      let tgt=null;if(sed.length){const i=Math.round(SEQ891[Math.floor(P891.el/1.7)%SEQ891.length]*(sed.length-1));const h=sed[i].B.head.getWorldPosition(_v);
-        if(P891.i<0){P891.tg.copy(h);}else P891.tg.lerp(h,Math.min(1,dts/0.3));const W=G.sguardo891;if(i!==P891.i&&W.guardati.indexOf(i)<0)W.guardati.push(i);P891.i=i;tgt=P891.tg;}
+      let tgt=null;if(sed.length){const i=Math.round(SEQ891[Math.floor(P891.el/((typeof window!=='undefined'&&window.__CPM_NO_G1349)?1.7:1.15))%SEQ891.length]*(sed.length-1));/* [giro 1349 PO-1576, rosso sguardo-891 del treno grande 51155370941] MISURATO: il capitano parla 3,6 s (TEMPI879 cap->scelta) e cambiava compagno ogni 1,7 s: il terzo sguardo cadeva a 3,4 s, l'ultimo fotogramma utile (el 3,36 sul banco): guardava due compagni su tre. Ogni 1,15 s: tre compagni in ogni beat, anche a fotogrammi lenti. Rosso __CPM_NO_G1349 (1,7 s). */const h=sed[i].B.head.getWorldPosition(_v);
+        if(P891.i<0){P891.tg.copy(h);}else P891.tg.lerp(h,Math.min(1,dts/0.3));const W=G.sguardo891;if(i!==P891.i&&W.guardati.indexOf(i)<0){W.guardati.push(i);if(W.guardati.length===3)W.t3=+P891.el.toFixed(2);/* [giro 1349] quando arriva il terzo compagno */}P891.i=i;tgt=P891.tg;}
       const k=P891.w*P891.w*(3-2*P891.w),r=P891.f(k,tgt),W=G.sguardo891;W.w=r.w;W.sec=+P891.el.toFixed(2);W.rip+=r.rip;
       if(k>0.9&&r.err!=null){W.n++;W.giu0=r.giu0;W.giu=r.giu;W.giuT=r.giuT;W.err0=r.err0;W.err=r.err;W.errMax=Math.max(W.errMax,r.err);W.yaw=W.yaw?[Math.min(W.yaw[0],r.yaw),Math.max(W.yaw[1],r.yaw)]:[r.yaw,r.yaw];}};
     /* [giro 992 · PO-1105] lo sguardo del mister verso chi ascolta: nel discorso prima della partita (scena «mister») guarda i seduti uno alla volta
@@ -69757,7 +69778,12 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const P1023=[[0.78,0.6],[-0.78,0.62],[1.12,0.12],[-1.18,-0.05],[0.52,-0.62],[-0.42,-0.78],[1.5,-0.72],[-1.52,-0.82]];
     const F1023=[[-0.56,0.22],[0.56,0.22],[-1.08,0.02],[1.08,0.02],[-0.32,-0.46],[0.34,-0.48],[-0.86,-0.52],[0.9,-0.54]];
     const CL1023=['rohr-clapping-and-agree','rohr-standing-clapping','rohr-fist-up-cheering','rohr-clapping-and-agree','rohr-clap-twice-hand-up','rohr-fist-up-cheering','rohr-standing-clapping','rohr-fist-up-cheering'];/* niente selfie: la clip piega e torce il busto */
-    const FE1023=['rohr-standing-clapping','rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-standing-clapping','rohr-clap-twice-hand-up','rohr-fist-up-cheering','rohr-clapping-hands-up','rohr-fist-up-cheering'],TEL1023=[2,5,7];/* i telefoni alzati nel pugno */
+    const FE1023=['rohr-standing-clapping','rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-standing-clapping','rohr-clap-twice-hand-up','rohr-fist-up-cheering','rohr-clapping-hands-up','rohr-fist-up-cheering'],TEL1023=[2,5,7];
+    /* [giro 1346 · PO-1573, coordinatore 22/12 «movimenti ripetuti uguali»] NELLA FOTO NESSUNO FA LA STESSA MOSSA DELL'EROE. Due tifosi della prima
+       fila (0 e 3) battevano le mani con la stessa clip dell'eroe (rohr-standing-clapping): misurato (tmp-sincro, ossa di braccia/schiena/testa
+       nei fotogrammi in cui si muovono) eroe e quei due differivano di 1,1-1,2 gradi, cioe' tre copie in fila. Ora 0 e 3 fanno «applaude e annuisce»
+       e «applaude due volte e alza la mano», e gli altri prendono clip diverse fra loro (il telefono del 5 ora e' alzato indicando, non nel pugno). Una clip sola per corpo, salvo i pugni col telefono dei due agli estremi (2 e 7). Rosso __CPM_NO_G1346. */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G1346)){FE1023[0]='rohr-clapping-and-agree';FE1023[3]='rohr-clap-twice-hand-up';FE1023[4]='rohr-swaying-arms';FE1023[5]='rohr-pointing-up-cheering';FE1023[6]='rohr-hands-up-swaying';}/* i telefoni alzati nel pugno */
     const TUTA1023=[homeHex,'#1f3a5f','#3b3b46',awayHex,'#7a1f2b','#2f4f3a',homeHex,'#8a6d3b'];
     const attacca=(av,osso,mesh,pos)=>{try{let b=null;av.traverse(o=>{if(!b&&o.isBone&&o.name===osso)b=o;});if(!b)return false;av.updateMatrixWorld(true);const ws=new T.Vector3();b.getWorldScale(ws);
       mesh.scale.set(mesh.scale.x/(ws.x||1),mesh.scale.y/(ws.y||1),mesh.scale.z/(ws.z||1));mesh.position.set(pos[0]/(ws.x||1),pos[1]/(ws.y||1),pos[2]/(ws.z||1));b.add(mesh);return true;}catch(_e){return false;}};

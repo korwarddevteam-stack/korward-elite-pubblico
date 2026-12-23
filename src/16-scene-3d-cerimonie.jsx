@@ -8751,8 +8751,8 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         G.sguardo891={w:0,sec:0,giu0:null,giu:null,giuT:null,err0:null,err:null,errMax:0,yaw:null,rip:0,guardati:[],n:0};}
       P891.w=vuole?Math.min(1,P891.w+dts/0.5):Math.max(0,P891.w-dts/0.6);if(P891.w>0)P891.el+=dts;
       const sed=uomini.filter(x=>x!==S.cap&&x!==S.mister&&x.B.head).sort((x,y)=>x.av.position.x-y.av.position.x);
-      let tgt=null;if(sed.length){const i=Math.round(SEQ891[Math.floor(P891.el/1.7)%SEQ891.length]*(sed.length-1));const h=sed[i].B.head.getWorldPosition(_v);
-        if(P891.i<0){P891.tg.copy(h);}else P891.tg.lerp(h,Math.min(1,dts/0.3));const W=G.sguardo891;if(i!==P891.i&&W.guardati.indexOf(i)<0)W.guardati.push(i);P891.i=i;tgt=P891.tg;}
+      let tgt=null;if(sed.length){const i=Math.round(SEQ891[Math.floor(P891.el/((typeof window!=='undefined'&&window.__CPM_NO_G1349)?1.7:1.15))%SEQ891.length]*(sed.length-1));/* [giro 1349 PO-1576, rosso sguardo-891 del treno grande 51155370941] MISURATO: il capitano parla 3,6 s (TEMPI879 cap->scelta) e cambiava compagno ogni 1,7 s: il terzo sguardo cadeva a 3,4 s, l'ultimo fotogramma utile (el 3,36 sul banco): guardava due compagni su tre. Ogni 1,15 s: tre compagni in ogni beat, anche a fotogrammi lenti. Rosso __CPM_NO_G1349 (1,7 s). */const h=sed[i].B.head.getWorldPosition(_v);
+        if(P891.i<0){P891.tg.copy(h);}else P891.tg.lerp(h,Math.min(1,dts/0.3));const W=G.sguardo891;if(i!==P891.i&&W.guardati.indexOf(i)<0){W.guardati.push(i);if(W.guardati.length===3)W.t3=+P891.el.toFixed(2);/* [giro 1349] quando arriva il terzo compagno */}P891.i=i;tgt=P891.tg;}
       const k=P891.w*P891.w*(3-2*P891.w),r=P891.f(k,tgt),W=G.sguardo891;W.w=r.w;W.sec=+P891.el.toFixed(2);W.rip+=r.rip;
       if(k>0.9&&r.err!=null){W.n++;W.giu0=r.giu0;W.giu=r.giu;W.giuT=r.giuT;W.err0=r.err0;W.err=r.err;W.errMax=Math.max(W.errMax,r.err);W.yaw=W.yaw?[Math.min(W.yaw[0],r.yaw),Math.max(W.yaw[1],r.yaw)]:[r.yaw,r.yaw];}};
     /* [giro 992 · PO-1105] lo sguardo del mister verso chi ascolta: nel discorso prima della partita (scena «mister») guarda i seduti uno alla volta
@@ -12467,7 +12467,12 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const P1023=[[0.78,0.6],[-0.78,0.62],[1.12,0.12],[-1.18,-0.05],[0.52,-0.62],[-0.42,-0.78],[1.5,-0.72],[-1.52,-0.82]];
     const F1023=[[-0.56,0.22],[0.56,0.22],[-1.08,0.02],[1.08,0.02],[-0.32,-0.46],[0.34,-0.48],[-0.86,-0.52],[0.9,-0.54]];
     const CL1023=['rohr-clapping-and-agree','rohr-standing-clapping','rohr-fist-up-cheering','rohr-clapping-and-agree','rohr-clap-twice-hand-up','rohr-fist-up-cheering','rohr-standing-clapping','rohr-fist-up-cheering'];/* niente selfie: la clip piega e torce il busto */
-    const FE1023=['rohr-standing-clapping','rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-standing-clapping','rohr-clap-twice-hand-up','rohr-fist-up-cheering','rohr-clapping-hands-up','rohr-fist-up-cheering'],TEL1023=[2,5,7];/* i telefoni alzati nel pugno */
+    const FE1023=['rohr-standing-clapping','rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-standing-clapping','rohr-clap-twice-hand-up','rohr-fist-up-cheering','rohr-clapping-hands-up','rohr-fist-up-cheering'],TEL1023=[2,5,7];
+    /* [giro 1346 · PO-1573, coordinatore 22/12 «movimenti ripetuti uguali»] NELLA FOTO NESSUNO FA LA STESSA MOSSA DELL'EROE. Due tifosi della prima
+       fila (0 e 3) battevano le mani con la stessa clip dell'eroe (rohr-standing-clapping): misurato (tmp-sincro, ossa di braccia/schiena/testa
+       nei fotogrammi in cui si muovono) eroe e quei due differivano di 1,1-1,2 gradi, cioe' tre copie in fila. Ora 0 e 3 fanno «applaude e annuisce»
+       e «applaude due volte e alza la mano», e gli altri prendono clip diverse fra loro (il telefono del 5 ora e' alzato indicando, non nel pugno). Una clip sola per corpo, salvo i pugni col telefono dei due agli estremi (2 e 7). Rosso __CPM_NO_G1346. */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G1346)){FE1023[0]='rohr-clapping-and-agree';FE1023[3]='rohr-clap-twice-hand-up';FE1023[4]='rohr-swaying-arms';FE1023[5]='rohr-pointing-up-cheering';FE1023[6]='rohr-hands-up-swaying';}/* i telefoni alzati nel pugno */
     const TUTA1023=[homeHex,'#1f3a5f','#3b3b46',awayHex,'#7a1f2b','#2f4f3a',homeHex,'#8a6d3b'];
     const attacca=(av,osso,mesh,pos)=>{try{let b=null;av.traverse(o=>{if(!b&&o.isBone&&o.name===osso)b=o;});if(!b)return false;av.updateMatrixWorld(true);const ws=new T.Vector3();b.getWorldScale(ws);
       mesh.scale.set(mesh.scale.x/(ws.x||1),mesh.scale.y/(ws.y||1),mesh.scale.z/(ws.z||1));mesh.position.set(pos[0]/(ws.x||1),pos[1]/(ws.y||1),pos[2]/(ws.z||1));b.add(mesh);return true;}catch(_e){return false;}};

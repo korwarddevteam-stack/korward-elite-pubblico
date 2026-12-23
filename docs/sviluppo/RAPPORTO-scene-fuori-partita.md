@@ -170,3 +170,104 @@ completi; la posa di riposo del disappunto (`_B1050`) resta quella CGTrader. Ros
 tetto 5%): non dipende da qui, da guardare.
 **Visto di passaggio:** nello scambio coi corpi di riserva le braccia restano larghe a T e il busto è bianco. È brutto, ma si vede solo
 quando i corpi completi non arrivano.
+
+## Giro 1346 · PO-1573 — nella foto degli autografi nessuno copia la mossa dell'eroe
+
+**Misura (sonda `gesti-1346.mjs`, 20 scene, ossa di braccia/schiena/testa/cosce nei fotogrammi in cui due corpi si muovono entrambi):**
+negli autografi l'eroe e due tifosi della prima fila avevano la stessa clip (rohr-standing-clapping) e differivano di 1,1-1,2 gradi, tre
+copie in fila; altri tre alzavano il pugno con la stessa clip. 5 coppie gemelle. Altrove: ritiro 1 coppia, parata 1-3 (da guardare),
+le altre scene 0.
+**Correzione (src/16 `FE1023`):** clip diverse per ogni tifoso della foto; restano uguali solo i due pugni col telefono agli estremi.
+Rosso `__CPM_NO_G1346`.
+**Guardiano:** `npm run gesti-1346` (autografi, verde <= 1 coppia: 0; rosso >= 3: 4). Verdi anche autografi-1184, autografi-883, test:logic.
+**Foto:** `giri/scene-fuori-partita/giro1346-autografi-gesti-prima-dopo-412.jpg`.
+
+## Giro 1347 · PO-1574 — i corpi di riserva nello scambio di maglia
+
+**Riproduzione:** partita vera con i corpi CGTrader rifiutati (`CPM_BLOCCA=cgtrader-review`, come un telefono su cui non arrivano), fischio
+con `__CPM_FINE868`: in campo il corpo «regular». Tre difetti misurati, tre cause.
+
+- **Braccia a T.** L'omero di ogni scheletro visibile stava a 1-10 gradi dall'orizzontale. La idle di riserva
+  (`regular-anim-idle.glb`) ha le braccia sulla posa di riposo del corpo, che e' una T; anche jog/running restano vicine all'orizzontale,
+  mentre presa alta, colpo di testa, calcio e rimessa muovono davvero le braccia. Correzione solo sulla idle di riserva (`_braccia1347`,
+  src/11, dentro `_idleCalmo1029`): omero ruotato nel suo asse locale z (sinistro 80, destro 68) e gomito piegato di 15 gradi. Dopo: -71/-80.
+- **Nessun gesto.** `_sterzata570` (src/12) voleva l'osso `head`; il corpo di riserva lo chiama `Head`, quindi stretta, scambio, abbraccio
+  ed esultanze non nascevano e i due stavano fermi nella idle. Ora `Head` vale come `head`: si suonano fermi868, stretta868, togli868,
+  scambio868, indossa868, abbraccio868.
+- **Pelle bianca.** Il corpo di riserva non ha la trama della pelle: il colore del materiale e' la pelle. `appr.skin` e' una tinta da
+  moltiplicare per una trama (fff2e8, ffe9d8...) e veniva letta come colore lineare: mani e viso bianchi come la maglia bianca (luminanza
+  lineare 0,93). Ora: tono base `#e0b08e` per la tinta, tutti e due da sRGB a lineare (0,425).
+
+**Guardiano** `npm run riserva-1347` (`riserva-1347.mjs`): A mediana omero <= -45° (verde -70,7, rosso `__CPM_NO_G1347` 0,8) · B l'eroe
+suona stretta868 (rosso `__CPM_NO_G1347B`: nessun gesto) · C luminanza pelle <= 0,45 (verde 0,425, rosso `__CPM_NO_G1347C` 0,927). Ogni
+braccio rosso esce 0 solo se la sua parte si accende.
+
+**Verdi:** passi-riserva-1345 (0 finestre; il rosso scende da 187 a 32 perche' ora ci sono i gesti), sterzata-570, maglia-868,
+scambio-1031, test:logic 81/0, tpose-196 braccio verde (3 scenari). **Non girati:** braccio rosso di tpose-196 (fuori tempo),
+partita-vera, catena completa. Il corpo con la testa `Head` riceve ora anche le altre clip costruite da `_sterzata570` (finte del
+dribbling, esultanze): da guardare dal vivo coi corpi di riserva.
+
+Foto: `giri/scene-fuori-partita/giro1347-riserva-scambio-prima-dopo-412.jpg`.
+
+## Giro 1348 · PO-1575 — rosso braccia-704 del treno grande: l'eroe saltellava dopo il suo rigore
+
+**Rosso:** braccia-704 verde KO sul treno (corsa 51155370941) e anche sul banco: quota dell'eroe 0,167-0,18 u nella serie dei rigori
+(limite 0,05). **Causa misurata** (trappola sulla quota dell'eroe, sorgente: il blocco della serie in src/12): dopo il rigore segnato
+il tiratore fa il saltello procedurale (0,18 u) a braccia alzate; col corpo 3D le braccia sono del manichino nascosto, a schermo il
+corpo nella idle rimbalza a braccia giù (suola a 0,095). **Correzione:** col corpo 3D (`_glbDriven`) la quota resta a terra, come al
+giro 482. Rosso `__CPM_NO_G1348`. **Guardiano:** braccia-704 ha un terzo braccio (dopo i primi due: tre pagine insieme facevano
+scadere la scelta) che col rosso 1348 deve rivedere il saltello: verde quota 0,018 · rosso 0,13. Nessuna foto: il difetto è un
+movimento verticale di 18 cm, il numero lo dice meglio di un fotogramma.
+
+## Giro 1349 · PO-1576 — rosso sguardo-891 del treno grande: il capitano guardava due compagni su tre
+
+**Rosso:** sguardo-891 SPAZIA (almeno 3 compagni guardati) falso sul treno e sul banco (guardati [3,1], sguardo 3,36 s). **Causa
+misurata:** nello spogliatoio della sconfitta il capitano parla 3,6 s (TEMPI879, cap→scelta) e cambiava compagno ogni 1,7 s di
+sguardo: il terzo arrivava a 3,4 s, cioe' c'era o no secondo i fotogrammi (sul banco 3,36 → due, 3,57 → tre). Difetto vero anche sul
+telefono: l'ultimo sguardo durava 0,2 s. **Correzione:** cambio ogni 1,15 s (tre-quattro compagni per discorso). Testimone `t3` (quando
+arriva il terzo). **Guardiano:** sguardo-891 SPAZIA vuole il terzo compagno entro 3,0 s; terzo braccio rosso `__CPM_NO_G1349`
+(1,7 s): t3 3,48 → SPAZIA rosso. Verde t3 2,35, quattro compagni. Verde anche gesti-sguardi-992 (rosso sul treno, verde qui due volte).
+
+## Rosso pelle-1046 del treno grande (51155370941) — il controllo, non il gioco
+
+**Rosso:** il braccio rosso non separava (mediana dL 2,4 in CI, 2,6 sul banco, soglia 2,7). **Bisezione sul banco** (solo braccio rosso,
+due volte agli estremi): 6fd93d45 +4,4 · f26eb085 +2,3. f26eb085 = giro 1239, tre sagome nuove degli stadi: la squadra della prova ora
+gioca in una sagoma nuova, dove le teste cotte all'ingresso escono meno chiare col fattore di prima. Con le sagome di prima
+(`__CPM_NO_G1239`) il rosso torna +4,9. **Il gioco va bene:** verde -0,2 nello stadio di oggi (+2,6 senza W1046: il fattore serve
+ancora). **Controllo aggiornato:** il braccio rosso si misura nello stadio della taratura (`__CPM_NO_G1239` insieme a `__CPM_NO_G1046`),
+soglia invariata. pelle-1046 verde -0,2 · rosso +4,9, PASS. Numero di giro da assegnare dal treno.
+
+## Rosso capelli-526 del treno grande (51155370941) — il controllo, non il gioco
+
+**Rosso:** di GIORNO, ingresso in campo, un solo scatto oltre 5 punti: Reece Pearce tre quarti a sinistra, 6,0. Con le sagome di stadio di
+prima (`__CPM_NO_G1239`) lo stesso scatto fa 2,5 (stesse teste, stessa trama). Foto dei due scatti affiancate
+(`capelli526-pearce-stadio-nuovo-vs-prima.png` in project-files): stessa fronte, nessuna fascia; cambia il muro chiaro dietro la testa.
+I pixel «chiari» del confine sono una macchia di luce sulla fronte, non una fascia. **Controllo aggiornato:** capelli-526 giudica le trame
+dell'attaccatura e si misura nello stadio della taratura (`__CPM_NO_G1239` su tutti e quattro i bracci, soglie invariate;
+`CPM_STADIO_NUOVO=1` per lo stadio di oggi). Verde (giorno ingresso entro 5) · rosso 37 punti, PASS.
+
+## Rosso attaccatura-414 del treno grande (51155370941) — il controllo, non il gioco
+
+**Rosso:** di NOTTE un solo scatto oltre 5 punti: l'eroe (testa rasata) tre quarti a sinistra, 7,2. Con le sagome di stadio di prima
+(`__CPM_NO_G1239`) lo stesso scatto fa 0,3. Foto affiancate (`attaccatura414-eroe-stadio-nuovo-vs-prima.png`): stessa testa, nessuna
+fascia, cambia la luce dall'alto sulla calotta. **Controllo aggiornato** come capelli-526: si misura nello stadio delle soglie
+(misura-414 ora legge `CPM_FLAGS`), soglie invariate. Verde notte e giorno entro 5 · rosso 7,0-11,4, PASS.
+
+## Rosso gigante-212 del treno grande (51155370941) — il controllo, non il gioco
+
+**Rosso:** «81 corpi fuori misura» nella parata col pullman, tutti `Body<Bimbo<bimbo` a 1,15-1,24 m: sono i bimbi fra i tifosi del giro
+1163 (bimbo1108, `userData.bimbo1108`), voluti. Il testimone `misuraCorpi212` (src/12) nelle scene senza funzione «chi» li dava
+«sconosciuti», quindi adulti con statura minima 1,45. Sul banco non usciva perche' il clone locale degli asset non aveva `bimbo-lod.glb`
+(rifatto `asset-prendi`). **Controllo aggiornato:** un corpo sotto una radice con `userData.bimbo1108` e' «bambino» ([1,05 · 1,45] m).
+Rosso `__CPM_NO_G212B` (terzo braccio di `npm run gigante-212`, `CPM_ROSSO_BIMBI=1` sulla parata): 6 bimbi fuori misura → visto.
+Verdi le quattro parti (trasferta-tel, casa-pc, festa-vera-tel, cerimonie-tel) e il rosso del gigante; test:logic verde.
+
+## Rosso infermiera-1049 C del treno grande (51155370941) — causato dal mio SF4, corretto il controllo
+
+**Rosso:** C «pelle sul braccio» 161-167 px (soglia 3) nel braccio verde. **Causa misurata:** il pezzo SF4 (f9230466, braccia a riposo
+anche sul medico) tiene il braccio a 12°: la mano sale nel riquadro del braccio e il taglio fisso al 65% prendeva il polso, sotto la fine
+diagonale della manica (`infermiera1049-polso-sotto-manica.png`). Con `__CPM_NO_GSF3` C = 0. Non e' pelle sotto la manica (il difetto
+del giro 1049): e' il polso. **Controllo aggiornato:** conta la pelle che ha MANICA SOTTO nella stessa colonna (manica grigia scura cercata
+nella sola foto con le luci, dentro il riquadro del braccio e sopra il taglio: le due foto non sono lo stesso fotogramma, il medico
+respira). Verde 0 · con `__CPM_NO_GSF3` 0. Il rosso del guardiano resta B (gambe dal rovescio 2,1-2,3%); C non aveva un rosso proprio
+neanche prima (con la posa di prima e `__CPM_NO_G1049` C = 0): lo dico.

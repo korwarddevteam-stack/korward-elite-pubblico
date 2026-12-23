@@ -14,10 +14,10 @@ const mkSave = () => ({ phase: 'career', player: { name: 'Rigori Probe', nation:
   stats: { 'velocità': 80, tecnica: 79, fisico: 78, 'mentalità': 80, tiro: 82, passaggio: 79, dribbling: 81, posizionamento: 80 },
   form: 70, fatigue: 10, morale: 68, contract: { duration: 3, wage: 12000, expiresAtSeason: 7 } } });
 
-export async function rigori704(browser, port, { rosso = false, foto = null, sec = 40, vista = { width: 915, height: 412 }, fine = 'rigori' } = {}) {
+export async function rigori704(browser, port, { rosso = false, foto = null, sec = 40, vista = { width: 915, height: 412 }, fine = 'rigori', flags = {} } = {}) {
   const pg = await browser.newPage({ viewport: vista, deviceScaleFactor: foto ? 2 : 1 }); await installCdnRoutes(pg);
   const errs = []; pg.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-  await pg.addInitScript(([sv, r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_W704 = {}; if (r) window.__CPM_NO_G704 = 1; window.__CPM_REC = 1; localStorage.setItem('cpm-v3', JSON.stringify(sv)); }, [mkSave(), rosso]);
+  await pg.addInitScript(([sv, r, F]) => { Object.assign(window, F || {}); window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_W704 = {}; if (r) window.__CPM_NO_G704 = 1; window.__CPM_REC = 1; localStorage.setItem('cpm-v3', JSON.stringify(sv)); }, [mkSave(), rosso, flags]);/* [giro 1348] flags: interruttori di altri rossi (es. __CPM_NO_G1348) */
   await pg.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await pg.waitForFunction(() => document.getElementById('root')?.children.length > 0, null, { timeout: 90000 }); await sleep(1500);
   try { await pg.getByText('Continua', { exact: false }).first().click({ timeout: 6000 }); } catch (e) {}

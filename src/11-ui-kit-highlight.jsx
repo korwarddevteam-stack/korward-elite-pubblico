@@ -2973,12 +2973,25 @@ function _gambeRiposo1050(){try{if(!_B1050.idle||!_B1050.dis.length||(typeof win
    «camminano» sul posto. Misurato col banco che rifiuta i corpi CGTrader (tmp-cer: 176 finestre sul posto nella cerimonia, 0 coi corpi completi).
    Stesse ossa (pelvis/thigh/calf/foot): la stessa correzione, ma senza toccare la posa di riposo del disappunto (_B1050), che resta
    quella dei corpi CGTrader. Rosso __CPM_NO_G1345. */
+/* [giro 1347 PO-1574, il coordinatore 23/12: «i corpi di riserva nello scambio di maglia, braccia a T e busto bianco: quando i modelli
+   completi tardano il giocatore li vede davvero»] MISURATO (corpo «regular» con la sua idle, CGTrader rifiutati): l'omero sta a 1-10 gradi
+   dall'orizzontale per tutta la clip (riposo del corpo = T, la clip ci resta sopra di pochi gradi), sui cinque corpi in quadro. La posa ferma
+   di riserva porta le braccia lungo i fianchi: omero ruotato nel suo asse locale z (sinistro 80, destro 68: il destro della clip parte gia'
+   piu' basso) e gomito piegato di 15 gradi in avanti. Si tocca solo la idle di riserva: le altre clip «regular» muovono davvero le braccia.
+   Rosso __CPM_NO_G1347. */
+function _braccia1347(c){try{const Z=new THREE.Vector3(0,0,1),X=new THREE.Vector3(1,0,0),q=new THREE.Quaternion();let n=0;
+  const R={upperarm_l:new THREE.Quaternion().setFromAxisAngle(Z,-80*Math.PI/180),upperarm_r:new THREE.Quaternion().setFromAxisAngle(Z,68*Math.PI/180),
+    lowerarm_l:new THREE.Quaternion().setFromAxisAngle(X,15*Math.PI/180),lowerarm_r:new THREE.Quaternion().setFromAxisAngle(X,15*Math.PI/180)};
+  c.tracks.forEach(t=>{const i=t.name.lastIndexOf('.');if(t.name.slice(i+1)!=='quaternion')return;const r=R[t.name.slice(0,i)];if(!r)return;
+    for(let k=0;k<t.values.length;k+=4){q.fromArray(t.values,k).multiply(r).normalize();q.toArray(t.values,k);}n++;});
+  c.userData1347=n;try{window.__CPM_BR1347=(window.__CPM_BR1347|0)+n;}catch(_e){}}catch(_e1347){}}
 function _idleCalmo1029(g,reg){if(typeof window!=='undefined'&&window.__CPM_NO_G1029P)return 0;const L=(g&&g.animations)||[];let n=0;
   const _e1029=!(typeof window!=='undefined'&&window.__CPM_NO_G1029E);/* [giro 1029, Antonio 16/12 23:19 «Perche' l'eroe muove sempre all'impazzata piedi e gambe?» «Anche dopo un cross o dopo un gol»] anche il DISAPPUNTO dell'eroe (mx-disappunto, «Golf Bad Shot») ha le gambe ferme: misurato (sonda-eroe-gambe-1029, partita vera) piedi a 0,3-0,5 di strada col bacino fermo, 6 s su 26 dell'esito. Mani alla testa e busto restano. Rosso __CPM_NO_G1029E */
   L.forEach(c=>{if(!c||!(c.name==='idle'||(!reg&&_e1029&&c.name==='mx-disappunto'))||c.userData1029)return;
     if(!reg&&c.name==='idle'&&!_B1050.idle){_B1050.idle={};c.tracks.forEach(t=>{if(_GAMBE1029.test(t.name)){const k=t.getValueSize();_B1050.idle[t.name]=Array.from(t.values.slice(0,k));}});}
     c.tracks=c.tracks.map(t=>{if(!_GAMBE1029.test(t.name)||t.times.length<3)return t;const k=t.getValueSize(),v=Array.from(t.values.slice(0,k));n++;return new t.constructor(t.name,[0,c.duration],v.concat(v));});c.userData1029=n;
-    if(c.name==='mx-disappunto')_B1050.dis.push(c);});
+    if(c.name==='mx-disappunto')_B1050.dis.push(c);
+    if(reg&&c.name==='idle'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1347))_braccia1347(c);});
   if(!reg)_gambeRiposo1050();
   try{if(typeof window!=='undefined'&&reg)window.__CPM_IDLE1345=n;}catch(_e){}
   try{if(typeof window!=='undefined'&&!reg)(window.__CPM_IDLE1029=window.__CPM_IDLE1029||[]).push(n);}catch(_e){}return n;}
