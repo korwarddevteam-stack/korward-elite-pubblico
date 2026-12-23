@@ -5,7 +5,7 @@
        finale» — prima «eliminati ai Semifinale», «giochi i Ottavi di Finale».
    B · obiettivo personale di fine stagione (persGoals VERI, __CPM_CAREER.persGoals646): con la riga della stagione appena chiusa gia'
        nella storia, il record da battere e' la stagione PRIMA — prima «Batti il tuo record: 16+ gol (S.2: 15)», sempre mancato, e
-       alla prima stagione «13+ gol (S.1: 12)» invece di «La prima stagione da pro».
+       alla prima stagione «13+ gol (S.1: 12)» invece di «La prima stagione da pro». Il record e' la stagione MIGLIORE gia' chiusa.
    C · cammino di coppa lasciato al club vecchio (corpoCammino1480): con 0 gare niente «0 gare … Fanno parte della tua stagione».
    D · (statico) nessun importo scritto a mano «19.584€»: gli euro passano da fmtEuro23 («19.584 €»).
    Verde: tutte le frasi giuste. Rosso window.__CPM_NO_G1480 (com'era): le tre famiglie devono tornare sbagliate. Esce 0 solo se
@@ -39,10 +39,13 @@ async function braccio(rosso) {
     /* fine della prima stagione da pro: la storia ha solo la riga S.1 */
     const s1 = gol({ season: 1, goals: 12, persBase646: null, seasonCarry: null, seasonObjectives: [{ type: 'goals', target: 14 }],
       history: [{ season: 1, club: club.n, clubId: club.id, goals: 12 }] });
+    /* il record e' la stagione migliore, non l'ultima: 20 gol in S.1, 10 in S.2, a fine S.3 */
+    const s3 = gol({ season: 3, goals: 18, persBase646: null, seasonCarry: null, seasonObjectives: [{ type: 'goals', target: 14 }],
+      history: [{ season: 1, club: club.n, clubId: club.id, goals: 20 }, { season: 2, club: club.n, clubId: club.id, goals: 10 }, { season: 3, club: club.n, clubId: club.id, goals: 18 }] });
     const turni = [1, 2, 3, 4].map(n => 'eliminati ' + window.turnoCoppa1480(n, 'a')).concat([1, 2, 3].map(n => 'giochi ' + window.turnoCoppa1480(n, '')));
     const cam0 = window.corpoCammino1480({ tipo: 'cup', gare: 0, club: 'FC Felsineo' }, 'FC Werkstadt', null);
     const cam1 = window.corpoCammino1480({ tipo: 'cup', gare: 1, club: 'FC Felsineo' }, 'FC Werkstadt', null);
-    return { s2, s1, turni, cam0, cam1 };
+    return { s2, s1, s3, turni, cam0, cam1 };
   }, { club: CLUB });
   await page.close(); return { r, err };
 }
@@ -51,14 +54,14 @@ await browser.close(); srv.close();
 const ATT = ['eliminati agli ottavi di finale', 'eliminati ai quarti di finale', 'eliminati in semifinale', 'eliminati in finale', 'giochi gli ottavi di finale', 'giochi i quarti di finale', 'giochi la semifinale'];
 const fam = x => {
   const A = JSON.stringify(x.turni) === JSON.stringify(ATT);
-  const B = !!(x.s2 && /\(S\.1: 12\)/.test(x.s2.label) && x.s2.target === 13 && x.s2.done && x.s1 && /prima stagione da pro/i.test(x.s1.label));
+  const B = !!(x.s2 && /\(S\.1: 12\)/.test(x.s2.label) && x.s2.target === 13 && x.s2.done && x.s1 && /prima stagione da pro/i.test(x.s1.label) && x.s3 && /\(S\.1: 20\)/.test(x.s3.label) && x.s3.target === 21 && !x.s3.done);
   const C = /non avevi ancora giocato/.test(x.cam0) && !/0 gare/.test(x.cam0) && /1 gara /.test(x.cam1) && /Fa parte/.test(x.cam1);
   return { A, B, C };
 };
 const fv = fam(V.r), fr = fam(R.r);
 console.log('  verde:', JSON.stringify(fv), '· errori', V.err.length);
 console.log('    turni', V.r.turni.join(' | '));
-console.log('    S.2', V.r.s2 && V.r.s2.label, '· fatto', V.r.s2 && V.r.s2.done, '· S.1', V.r.s1 && V.r.s1.label);
+console.log('    S.2', V.r.s2 && V.r.s2.label, '· fatto', V.r.s2 && V.r.s2.done, '· S.1', V.r.s1 && V.r.s1.label, '· S.3', V.r.s3 && V.r.s3.label);
 console.log('    cammino', V.r.cam0, '·', V.r.cam1);
 console.log('  rosso __CPM_NO_G1480:', JSON.stringify(fr));
 console.log('    turni', R.r.turni.join(' | '), '· S.2', R.r.s2 && R.r.s2.label, '· cammino', R.r.cam0);

@@ -41,6 +41,10 @@ Carriere (l'eroe è sempre «Attaccante», giro 1394 revocato: al posto del dife
 `persGoals646`, C cammino lasciato; D statico, nessun `toLocaleString("it-IT")}€` nei sorgenti. Esito: verde, e il rosso vede le tre famiglie.
 Rigirati: obiettivo-646 (verde + rosso), lingua-1426 (verde + rosso), career-critical, test:logic, save-compat, agent-lifecycle.
 
-## Voce nuova
-- «Batti il tuo record» si confronta con l'ultima stagione, non con la migliore: dopo una stagione buona e una cattiva il «record» è quella
-  cattiva. Cambiare il bersaglio è una regola di gioco: non toccata, da decidere.
+## Il «record» è la stagione migliore (giro 1480b, decisione del coordinatore 23/12)
+«Batti il tuo record» si confrontava con l'ultima stagione: dopo una stagione buona e una cattiva il «record» era quella cattiva. Il
+coordinatore: far valere la stagione migliore, salvo che diventi quasi irraggiungibile. Conto sulle tre carriere della seconda passata
+(gol a stagione A 16/13/15 · B 3/5/2/3 · C 10/14/15/15), 9 fine stagione dalla seconda in poi: col migliore l'obiettivo è centrato 3 volte,
+con l'ultima 5; lo scarto fra i due bersagli è di 1-3 gol. Non è irraggiungibile: vale la stagione **migliore** già chiusa (a pari gol la più
+recente). Il guardiano ha un caso in più: 20 gol in S.1, 10 in S.2 → a fine S.3 «21+ gol (S.1: 20)».
+Rischio da guardare: a fine carriera, dopo una stagione da record, il bersaglio resta alto per sempre (qui non misurato: 4 stagioni).
