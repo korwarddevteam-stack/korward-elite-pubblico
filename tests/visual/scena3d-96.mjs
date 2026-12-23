@@ -45,7 +45,7 @@ const INIT = (rossi) => {
   window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1;
   for (const r of rossi) { if (/^__CPM_/.test(r)) window[r] = 1; else window['__CPM_NO_G96' + r] = 1; }/* [giro 103] voce che comincia con __CPM_ = interruttore extra (CPM_FLAG) */
   window.__G96 = { on: false, fr: [] };
-  const loop = () => { try { const B = window.__G96; if (B.on && B.fr.length < 5000 && window.__CPM_G96) { const o = window.__CPM_G96(); o.ck = typeof window.__CPM_SCENET === 'number' ? window.__CPM_SCENET : null; o.cut = window.__CPM_CUTLIVE ? !!window.__CPM_CUTLIVE() : false; o.phx = window.__CPM_PHASE ? window.__CPM_PHASE() : null; B.fr.push(o); } } catch (e) {} requestAnimationFrame(loop); };
+  const loop = () => { try { const B = window.__G96; if (B.on && B.fr.length < 5000 && window.__CPM_G96) { const o = window.__CPM_G96(); o.ck = typeof window.__CPM_SCENET === 'number' ? window.__CPM_SCENET : null; o.cut = window.__CPM_CUTLIVE ? !!window.__CPM_CUTLIVE() : false; o.x81 = window.__CPM_X1281 | 0; o.phx = window.__CPM_PHASE ? window.__CPM_PHASE() : null; B.fr.push(o); } } catch (e) {} requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 };
 
@@ -93,14 +93,14 @@ function analizza(fr, rig, esito) {
   const F = fr.filter(x => x && !x.err && x.ck != null && /^hl_/.test(x.ph || ''));
   const a = { n: F.length };
   /* D2/D3: fuori quadro (piedi o testa) fuori dagli stacchi */
-  let fu = 0, tot = 0; F.forEach(x => { if (x.cut || !x.hf) return; tot++; if (!(dentro(x.hf) && dentro(x.hh))) fu++; });
+  let fu = 0, tot = 0; F.forEach(x => { if (x.cut || x.x81 || !x.hf) return; tot++;/* [giro 1281] dopo il tuo cross riuscito la regia stacca sull'area e ti lascia fuori per scelta (eccezione dichiarata, guardiano cross-area-1281) */ if (!(dentro(x.hf) && dentro(x.hh))) fu++; });
   a.fuori = tot ? +(fu / tot).toFixed(3) : null;
   const fin = F.filter(x => !x.cut).slice(-Math.max(3, Math.round(F.length * 0.2)));
   a.pallaFineFuori = fin.length ? +(fin.filter(x => x.b && !dentro(x.b)).length / fin.length).toFixed(2) : null;
   /* D8 */
   const cm = F.filter(x => !x.cut && x.campo != null).map(x => x.campo).sort((p, q) => p - q);
   a.campo = cm.length ? cm[Math.floor(cm.length / 2)] : null; { const oz = F.filter(x => !x.cut && x.oriz != null).map(x => x.oriz).sort((p, q) => p - q); a.cielo = oz.length ? oz[Math.floor(oz.length * 0.9)] : 0; }
-  const tg = fin.filter(x => x.hf && x.hh).map(x => Math.abs(x.hh[1] - x.hf[1]) / 2); a.tagliaFine = tg.length ? +Math.min(...tg).toFixed(3) : null;
+  const tg = fin.filter(x => x.hf && x.hh && !x.x81).map(x => Math.abs(x.hh[1] - x.hf[1]) / 2); a.tagliaFine = tg.length ? +Math.min(...tg).toFixed(3) : null;
   /* D5: compenetrazione */
   let comp = 0, cmin = 99, cex = null; F.forEach(x => { const c = x.corpi || []; let dm = 99, pr = null;
     for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) { const d = Math.hypot(c[i][0] - c[j][0], c[i][1] - c[j][1]); if (d < dm) { dm = d; pr = c[i][2] + '-' + c[j][2]; } }

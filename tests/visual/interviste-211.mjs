@@ -160,12 +160,21 @@ try {
       const t = euroGroupTable(full, club); const pos = t.findIndex(x => x.isPlayer);
       return { p, r, fuori: pos > 1, nome: 'coppa europea · girone ' + prima + '+' + ris + ' (posto ' + (pos + 1) + ')' };
     };
-    const casoNaz = (pts0, ris) => {
-      const p = { name: 'Collaudo Girone', season: 3, week: 25, proStatus: 'pro', ovr: 72, morale: 60, nation: 'Italia', club, standings: [], matchHistory: [], history: [], calendar: [],
-        euroMondiale: { type: 'Europeo', phase: 'group', groupOpponents: ['Valdenia', 'Orvalia', 'Montebria'], groupMatchIdx: 2, groupPts: pts0, groupMatches: [] } };
+    /* [giro 1352] dal giro 1254 (PO-1481) passa il turno chi chiude PRIMO o SECONDO nella classifica vera del girone
+       (qualGirone1254, la stessa del gioco), non piu' chi arriva a 4 punti: il caso porta le due gare giocate in groupMatches
+       e «fuori» lo dice quella classifica. sea = stagione del torneo (seme della classifica). */
+    const GM0 = { 0: 'LL', 1: 'DL', 4: 'WD', 6: 'WW' };
+    const casoNaz = (pts0, ris, sea = 3) => {
+      const go = ['Valdenia', 'Orvalia', 'Montebria'];
+      const gm = GM0[pts0].split('').map((x, i) => ({ opp: go[i], won: x === 'W', drew: x === 'D', homeScore: x === 'W' ? 2 : x === 'D' ? 1 : 0, awayScore: x === 'L' ? 2 : x === 'D' ? 1 : 0 }));
+      const p = { name: 'Collaudo Girone', season: sea, week: 25, proStatus: 'pro', ovr: 72, morale: 60, nation: 'Italia', club, standings: [], matchHistory: [], history: [], calendar: [],
+        euroMondiale: { type: 'Europeo', season: sea, phase: 'group', groupOpponents: go, groupMatchIdx: 2, groupPts: pts0, groupMatches: gm } };
       const r = { context: 'euroMondiale_group', won: ris === 'W', drew: ris === 'D', homeScore: ris === 'W' ? 2 : ris === 'D' ? 1 : 0, awayScore: ris === 'L' ? 2 : ris === 'D' ? 1 : 0, isHome: true, goals: 0, assists: 0, rating: 6.1, opponent: 'Montebria' };
-      return { p, r, fuori: pts0 + (r.won ? 3 : r.drew ? 1 : 0) < 4, nome: 'Europeo · girone ' + pts0 + ' pt + ' + ris };
+      const fuori = !qualGirone1254('Italia', go, [...gm, { opp: r.opponent, won: r.won, drew: r.drew, homeScore: r.homeScore, awayScore: r.awayScore }], 'Europeo|' + sea);
+      return { p, r, fuori, nome: 'Europeo · girone ' + pts0 + ' pt + ' + ris + ' (stagione ' + sea + ')' };
     };
+    /* la sconfitta che qualifica: la prima stagione in cui la classifica vera manda avanti con quei punti */
+    const casoNazQ = (pts0, ris) => { for (let s = 3; s < 40; s++) { const c = casoNaz(pts0, ris, s); if (!c.fuori) return c; } return casoNaz(pts0, ris); };
     const casiG = [casoEuro('LLLLL', 'L'), casoEuro('LLLLL', 'D'), casoEuro('DLLLL', 'L'), casoEuro('WWWWW', 'W'), casoNaz(0, 'L'), casoNaz(1, 'D'), casoNaz(0, 'D'), casoNaz(6, 'W')];
     for (const c of casiG) {
       const res = c.r.won ? 'win' : c.r.drew ? 'draw' : 'loss';
@@ -203,7 +212,7 @@ try {
     out.gir = gir;
     /* ---------- 6. [giro 239 · PO-497] la sconfitta all'ultima giornata che QUALIFICA ---------- */
     const q239 = [];
-    const casiQ = [casoEuro('WWWWW', 'L'), casoEuro('WWWDW', 'L'), casoNaz(4, 'L'), casoNaz(6, 'L')];
+    const casiQ = [casoEuro('WWWWW', 'L'), casoEuro('WWWDW', 'L'), casoNazQ(4, 'L'), casoNazQ(6, 'L')];
     for (const c of casiQ) {
       const mali = []; if (c.fuori) mali.push('caso costruito male: la classifica lo elimina');
       const es = esitoTurno211(c.p, c.r);

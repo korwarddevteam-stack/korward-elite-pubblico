@@ -29,6 +29,7 @@ jobs:
           - { profilo: veterano, seed: 4 }
           - { profilo: veterano, seed: 14 }
           - { profilo: fondo, seed: 5 }
+          - { profilo: nazionale, seed: 6 }
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:

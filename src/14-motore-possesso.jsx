@@ -331,7 +331,21 @@ function falloCercato389(adv,y){adv=+adv;y=+y;const dy=Math.abs(y-50);
   const dentro=adv>=AREA343.adv-AREA343.riga&&dy<=AREA343.hy+AREA343.riga;
   return dentro?{kind:'pen',adv:adv,y:y}:{kind:'foul',adv:adv,y:y};}
 if(typeof window!=='undefined'){try{window.__CPM_FALLO389=falloCercato389;}catch(_e){}}
-function creaMotorePossesso(cfg){
+/* [giro 1336 PO-1563] GLI INTERRUTTORI DI PROVA DEL MOTORE SI LEGGONO UNA VOLTA PER PARTITA SIMULATA. Misurato: leggere una
+   proprieta' che non c'e' da `window` costa 64 ns (da un oggetto qualunque 1,3 ns), e il motore ne leggeva un centinaio nei
+   giri sui ventidue a ogni sotto-tick: 23 % della simulazione rapida (60 partite 5,0 -> 3,8 s, stessi risultati). La partita
+   simulata gira tutta dentro una chiamata sincrona, quindi nessuno puo' cambiare un interruttore a meta': li si copia
+   all'inizio (`unaLettura1336`, solo da simulaPartitaMotore). La partita vissuta legge ancora `window` dal vivo
+   (`_W14` = window), come prima. I nomi si ricavano dal testo della funzione: un interruttore nuovo scritto `_W14.__CPM_X`
+   entra da solo. Senza `window` (motore in node) ogni interruttore vale undefined: le letture di prima davano false
+   per `typeof window` e confrontavano dopo (`!=null`, `!==undefined`, `>0`), quindi gli esiti non cambiano. Rosso __CPM_NO_G1336. */
+let _N1336=null;const _NOWIN1336=Object.freeze({});
+function _interruttori1336(cfg){
+  if(typeof window==='undefined'||!window)return _NOWIN1336;
+  if(!(cfg&&cfg.unaLettura1336)||window.__CPM_NO_G1336)return window;
+  if(!_N1336){const m=String(creaMotorePossesso).match(/_W14\.__CPM_[A-Za-z0-9_]+/g)||[];_N1336=Array.from(new Set(m.map(x=>x.slice(5))));}
+  const o={};for(const k of _N1336){const v=window[k];if(v!==undefined)o[k]=v;}return o;}/* solo gli interruttori accesi: un oggetto piccolo resta veloce (con cento chiavi vuote si perdeva tutto il guadagno, misurato) */
+function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336 PO-1563] interruttori di prova: vedi sopra */
   cfg=cfg||{};
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const hyp=(ax,ay,bx,by)=>Math.hypot(ax-bx,ay-by);
@@ -339,7 +353,7 @@ function creaMotorePossesso(cfg){
   /* [22/09 testimone · sola lettura] QUANTI SORTEGGI CONSUMA IL MOTORE IN OGNI MINUTO. Il flusso e' CON
      STATO (LCG seedato alla costruzione): se in un giro un ramo consuma un sorteggio in piu', tutta la
      partita che segue e' un'altra partita. La sonda `prima-divergenza` accende `window.__CPM_RND14`. */
-  const rnd=()=>{if(typeof window!=='undefined'&&window.__CPM_RND14){try{const _m=(S&&S.min)|0;window.__CPM_RND14[_m]=(window.__CPM_RND14[_m]|0)+1;}catch(_e14){}}_s=(Math.imul(_s,1664525)+1013904223)>>>0;return _s/4294967296;};
+  const rnd=()=>{if(_W14.__CPM_RND14){try{const _m=(S&&S.min)|0;window.__CPM_RND14[_m]=(window.__CPM_RND14[_m]|0)+1;}catch(_e14){}}_s=(Math.imul(_s,1664525)+1013904223)>>>0;return _s/4294967296;};
   const seme32=()=>(Math.floor(rnd()*4294967295)>>>0)||1;
   const decidi=(typeof cfg.decidi==='function')?cfg.decidi:((typeof decideExecution==='function')?decideExecution:null);
   const GOAL_Y0=45,GOAL_Y1=55;
@@ -362,12 +376,12 @@ function creaMotorePossesso(cfg){
      Prima, chiesta la scena, i compagni davano all'eroe +26 come ricevente, il suo corpo veniva portato su punti fissi e il motore
      aspettava fino a 8 occasioni del «tipo» chiesto: l'occasione era fabbricata. Ora i compagni lo cercano per la FIDUCIA del mister
      e la FORMA (senza questi dati il bonus resta 2, come prima) e un difensore avversario lo marca: le occasioni sono quelle che nascono. */
-  const _EG=!!cfg.v2&&!(typeof window!=='undefined'&&window.__CPM_NO_EROEGIOCO);
+  const _EG=!!cfg.v2&&!(_W14.__CPM_NO_EROEGIOCO);
   /* [giro 345 PO-376] la richiesta «fascia» della partita vissuta sposta l'eroe (vedi il passo dei giocatori). Rosso __CPM_NO_G345 */
-  const _si345=()=>_EG&&!!cfg.brainLive&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G345);
+  const _si345=()=>_EG&&!!cfg.brainLive&&!(_W14.__CPM_NO_G345);
   /* [giro 423 PO-642 — rosso __CPM_NO_G423] l'eroe allargato dalla scheda del mister: fino al minuto l423.fino tiene la corsia larga (lo stesso
      passo della richiesta «fascia» del giro 345, sul lato fissato alla scelta). _lato423 = il lato della corsia che vale adesso. */
-  const _no423=()=>!!(typeof window!=='undefined'&&window&&window.__CPM_NO_G423);
+  const _no423=()=>!!(_W14.__CPM_NO_G423);
   const _l423=()=>{const L=S.richieste.l423;return !!(L&&!_no423()&&(S.min|0)<L.fino);};
   const _largo423=()=>_g345()||_l423();
   const _lato423=()=>_g345()?S.richieste.lato345:(S.richieste.l423?S.richieste.l423.lato:1);
@@ -379,13 +393,13 @@ function creaMotorePossesso(cfg){
      progetto, dichiarato), poi vale la prima occasione che capita: un highlight non si perde. Nessun sorteggio. */
   const V345=11;/* la corsa dell'eroe verso la fascia, unita' al minuto: sotto il tetto di 12 del passo umano. Misurato al banco (1.000 partite): a 9 la quota «fascia» e' 7,6 %, a 11 e' 9,4 % */
   const _aspetta345=(q)=>_g345()&&S.richieste.t345!=null&&((S.min|0)-S.richieste.t345)<12&&Math.abs(q.y-50)<22;
-  const _eroeNonTira14=(P)=>!!(P&&P.eroe&&cfg.v2&&_EG&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_TIRO14));/* [7.999.13] l'eroe tira solo nelle sue scene (vedi il ramo del tiro) */
+  const _eroeNonTira14=(P)=>!!(P&&P.eroe&&cfg.v2&&_EG&&!(_W14.__CPM_NO_TIRO14));/* [7.999.13] l'eroe tira solo nelle sue scene (vedi il ramo del tiro) */
   /* [giro 154, decisione PO PO-357 «i gol dell'eroe nascono solo negli highlight». Rosso __CPM_NO_G154] Nella partita vissuta (brainLive)
      l'eroe non segna e non serve assist in gioco fluido. I suoi piazzati restano scene (_piaz27); quando la scena non e' possibile
      (richiesta spenta, oltre l'89', tetto di quattro) il rigore e la punizione dal limite li batte un compagno, il gol decretato lo
      chiude un compagno, e il gol di un compagno servito dall'eroe in gioco fluido resta del compagno, senza assist. La simulazione
      rapida (senza brainLive) e' fuori: li' le occasioni dell'eroe SONO gioco fluido (eseguiOccV2). Guardiano gol-eroe-154. */
-  const _g154=()=>!!cfg.brainLive&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G154);
+  const _g154=()=>!!cfg.brainLive&&!(_W14.__CPM_NO_G154);
   /* [giro 238 PO-496, decisione PO «Collegarli nella 197»] I PREMI DEL PATTO COL MISTER NEL MOTORE. cfg.eroe.premi={rig,piaz} lo passa il
      live (src/15, premiMotore238: solo partite del club in cui il premio e' stato promesso). rig: l'eroe e' il battitore designato dei
      rigori qualunque sia il resto della squadra (misurato sonda-piazzati-238: lo era gia' per effetto del ruolo «AT» + 6, 4 rigori su 4
@@ -403,7 +417,7 @@ function creaMotorePossesso(cfg){
      (la rosa porta solo nome e ruolo, nessun attributo: dichiarato nel rapporto) — altrimenti il miglior attaccante in campo, con
      un'attitudine al tiro dal dischetto FISSA per giocatore (dal nome, quindi la stessa partita dopo partita: un rigorista vero, non un
      sorteggio). L'eroe solo se nessun compagno puo' calciare. CON il premio tira l'eroe (+100, giro 238). Rosso window.__CPM_NO_G249. */
-  const _g249=()=>!(typeof window!=='undefined'&&window&&window.__CPM_NO_G249);
+  const _g249=()=>!(_W14.__CPM_NO_G249);
   const _att249=(q)=>{const s=String(q.name||"");let h=5381;for(let k=0;k<s.length;k++){h=(((h<<5)+h)^s.charCodeAt(k))>>>0;}return (h%1000)/250;};/* attitudine 0..4 dal nome (stessa scala del vecchio sorteggio) */
   /* [giro 257] il rigorista dal live (rigorista257): {eroe:true} in Nazionale, nel provino e col premio -> la regola di prima della 197
      (l'eroe vince la scelta, ruolo «AT» + 6); {i,nome} -> quel compagno, se e' in campo con lo stesso nome (cambi ed espulsioni: torna la
@@ -423,20 +437,20 @@ function creaMotorePossesso(cfg){
   /* [PO-416 — rosso window.__CPM_NO_G416] la GERARCHIA dei rigoristi: col primo fuori dal campo (cambio, espulsione) tira il SECONDO, che
      puo' essere l'eroe; con l'eroe primo in gerarchia (g416) tira l'eroe se e' in campo, come col premio del patto. Solo la squadra dell'eroe;
      nessun sorteggio in piu' (il rnd del 249 si consuma comunque). */
-  const _g416m=()=>!!(_R257&&_R257.g416)&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G416);
+  const _g416m=()=>!!(_R257&&_R257.g416)&&!(_W14.__CPM_NO_G416);
   const _sec416=(q)=>{if(!_g416m()||!_R257.sec)return false;const s2=_R257.sec;return s2.eroe?!!q.eroe:(!q.eroe&&q.i===(s2.i|0)&&String(q.name||"")===String(s2.cog||""));};
   const _eroePrimo416=()=>_g416m()&&!!_R257.eroe;
-  const _P416=()=>!!(_P_PUN&&_P_PUN.g416&&_P_PUN.eroe)&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G416);/* l'eroe primo nelle punizioni */
-  const _pr238=(k)=>!!(cfg.eroe&&cfg.eroe.premi&&cfg.eroe.premi[k])&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G238);
+  const _P416=()=>!!(_P_PUN&&_P_PUN.g416&&_P_PUN.eroe)&&!(_W14.__CPM_NO_G416);/* l'eroe primo nelle punizioni */
+  const _pr238=(k)=>!!(cfg.eroe&&cfg.eroe.premi&&cfg.eroe.premi[k])&&!(_W14.__CPM_NO_G238);
   const BONUS_EROE=(()=>{const e=cfg.eroe||{};if(e.fiducia==null&&e.forma==null)return 2;const fi=clamp(+(e.fiducia!=null?e.fiducia:60),0,100),fo=clamp(+(e.forma!=null?e.forma:70),0,100);return clamp(2+5*(fi-50)/50+3*(fo-60)/40,-2,9);})();
   /* [7.999.130 PO-202, decisione PO 04/10 «alzare il tetto a 99»] Il tetto a 95 rendeva identici in campo tutti i club fra 95 e 99
      (la squadra dell'eroe a 96 valeva come la prima della lega a 98). Rosso __CPM_NO_TETTO202 (torna 95). */
-  const _T202=(typeof window!=='undefined'&&window&&window.__CPM_NO_TETTO202)?95:99;
+  const _T202=(_W14.__CPM_NO_TETTO202)?95:99;
   const forza={home:clamp(+(cfg.forza&&cfg.forza.home)||68,40,_T202),away:clamp(+(cfg.forza&&cfg.forza.away)||68,40,_T202)};
   /* [giro 67 PO-098] LO STILE DELL'EROE NEL MOTORE (src/06 ARCHETYPES[].motore, via stileMotore). Tre leve deterministiche, nessun
      sorteggio in piu': zona (quanto i compagni lo cercano secondo dove si trova), scena (la scelta automatica nella sim rapida) e
      squadra (il Trascinatore in campo alza la forza della sua squadra). Rosso __CPM_NO_STILI: lo stile si ignora. */
-  const STILE67=(cfg.eroe&&cfg.eroe.stile&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_STILI))?cfg.eroe.stile:null;
+  const STILE67=(cfg.eroe&&cfg.eroe.stile&&!(_W14.__CPM_NO_STILI))?cfg.eroe.stile:null;
   const _fH67=forza.home;const _trasc67=(on)=>{if(STILE67&&(+STILE67.squadra||0))forza.home=on?clamp(_fH67+(+STILE67.squadra),40,_T202):_fH67;};_trasc67(eroeAttivo);/* segue l'eroe in campo/fuori (chiedi.eroe) */
   const _zonaStile67=(q)=>{if(!STILE67||!STILE67.zona)return 1;const a=advDi(q.x,q.team),zz=STILE67.zona;return a>=84&&Math.abs(q.y-50)<=22?(+zz.area||1):a>=70?(+zz.limite||1):a>=56?(+zz.trequarti||1):(+zz.meta||1);};
   const _bStile67=(q)=>STILE67?10*(_zonaStile67(q)-1):0;/* premio additivo: x1,7 in area vale +7 su un punteggio dove la marcatura ne toglie fino a 14 */
@@ -444,7 +458,7 @@ function creaMotorePossesso(cfg){
   /* [v2] lo STADIO: nel motore «home» e' sempre la squadra dell'eroe (il verso del campo); qui si dice chi gioca davvero in casa */
   const STADIO=(cfg.stadio==='home'||cfg.stadio==='away')?cfg.stadio:null;
   const K2=Object.assign({/* taratura del banco da 1000 partite (fase 2): ogni valore e' misurato, non preso da una fonte */pTiro:0.3,pAtt:0.05,sete:2.0,xg0:-1.4,xgAng:1.0,xgDist:0.06,testa:0.55,pOn0:0.17,pOnXg:1.1,forzaTiro:0.012,forzaXg:0.006,perdita:0.03,forzaPerdita:0.004,perditaMax:0.2,forzaPass:0.02,campo:6,gestione:0.03,gestioneAdv:70,cornerParata:0.38,cornerMurato:0.45,cornerSpazzata:0.28,rossoDiretto:0.004,gialli:1.2},cfg.k2||{});
-  const _TN0={press:0,linea:0,amp:0,ment:0,diretto:0};const _noTat=(typeof window!=='undefined'&&window.__CPM_NO_TATTICA);
+  const _TN0={press:0,linea:0,amp:0,ment:0,diretto:0};const _noTat=(_W14.__CPM_NO_TATTICA);
   const TAT={home:Object.assign({},_TN0,(!_noTat&&cfg.tattica&&cfg.tattica.home)||{}),away:Object.assign({},_TN0,(!_noTat&&cfg.tattica&&cfg.tattica.away)||{})};
   const pressDi=(l)=>TAT[l].press*((S&&S.min>75)?0.2:(S&&S.min>55)?0.5:1);/* [7.999.5] il pressing costa: dopo il 55' la squadra ne ha la meta', dopo il 75' un quinto */
   const vantDi=(l)=>V2?((forza[l]-forza[l==='home'?'away':'home'])+(STADIO===l?K2.campo:STADIO&&STADIO!==l?-K2.campo:0)):0;
@@ -488,7 +502,7 @@ function creaMotorePossesso(cfg){
      e il tabellino si avvicina al vero: tiri 3,5 -> 7,3 (vero 12,8), tiri in porta 2,2 -> 4,2 (vero 4,3), falli
      12,5 -> 16,4 (vero 13). Oltre il quadruplo i tiri non crescono piu' (7,30 -> 7,28 a x8), quindi quattro e'
      il punto. Un passaggio di 15 unita' smette di durare mezzo minuto di gioco. Rosso __CPM_NO912. */
-  const _v912=()=>(typeof window!=='undefined'&&window&&window.__CPM_NO912)?1:4;
+  const _v912=()=>(_W14.__CPM_NO912)?1:4;
   /* [7.914.0 — IL TABELLINO LO TIENE IL MOTORE] Le statistiche di gara vivevano nel live e venivano da due
      sorgenti diverse (le righe di cronaca e le azioni dell'eroe): quattro voci, nessuna delle quali contava
      davvero cio' che succedeva in campo. Il PO, guardando il post-partita: «ci deve essere il tabellino delle
@@ -519,7 +533,7 @@ function creaMotorePossesso(cfg){
         if(e.esito==='goal'||e.esito==='saved')A.inPorta++;else if(e.esito==='post')A.legni++;else if(e.esito==='blocked')A.murati++;else A.fuori++;break;
       case 'gol': if(S.fischio228)break;/* [7.999.161 PO-228 k4] dopo il fischio il motore non conta gol (lo accende il live match, rosso __CPM_NO_TAB228) */A.gol++;if(e.assist&&e.assist.team&&S.tab[e.assist.team])S.tab[e.assist.team].assist++;try{(S._golLog=S._golLog||[]).push({min:S.min,tick:S.tick,lato:e.lato||l||null,scena:!!e.scena,chi:e.chi?e.chi.i:null,as:e.assist?e.assist.i:null,int:(S.poss&&S.poss.kind)||null});}catch(_eG){}/* [giro 154] + chi ha servito l'assist e il tipo di conclusione (solo lettura, per gol-eroe-154) *//* [7.999.10] registro dei gol del motore, solo lettura: serve a confrontarlo col tabellone */break;
       case 'corner': A.corner++;break;
-      case 'fallo': if(!e.daFuorigioco||(typeof window!=='undefined'&&window&&window.__CPM_NO_FALLOFG23))A.falli++;break;/* [24/09 POC] la punizione per fuorigioco non e' un fallo (1,55 a squadra al banco). Rosso __CPM_NO_FALLOFG23 */
+      case 'fallo': if(!e.daFuorigioco||(_W14.__CPM_NO_FALLOFG23))A.falli++;break;/* [24/09 POC] la punizione per fuorigioco non e' un fallo (1,55 a squadra al banco). Rosso __CPM_NO_FALLOFG23 */
       case 'rigore': A.rigori++;break;
       case 'rimessa': A.rimesse++;break;
       case 'fuorigioco': A.fuorigioco++;break;/* [7.932] la voce esiste anche nel tabellino a schermo, non solo al banco */
@@ -570,13 +584,13 @@ function creaMotorePossesso(cfg){
      nessuna occasione nasce a centrocampo, ma il 91,8% arriva dopo almeno un passaggio della stessa squadra (media 2,7), lo uno-due c'e'
      nel 21% (37% fra le linee). Il motore ricorda gli ultimi 4 passaggi del possesso in corso e li consegna con l'occasione (preludio):
      la scena racconta la manovra che e' davvero successa. Sola lettura: nessun rnd(), il flusso dei sorteggi non si sposta. Rosso __CPM_NO_P6M. */
-  const _prelOn149=!(typeof window!=='undefined'&&window&&window.__CPM_NO_P6M);let _prelBuf149=[];
+  const _prelOn149=!(_W14.__CPM_NO_P6M);let _prelBuf149=[];
   const _prel149=(e)=>{if(!_prelOn149)return;const t=e.t;
     if(t==='passaggio'){if(e.fuorigioco){_prelBuf149=[];return;}const tm=e.da&&e.da.team;if(_prelBuf149.length&&_prelBuf149[_prelBuf149.length-1].team!==tm)_prelBuf149=[];
       _prelBuf149.push({team:tm,kind:e.kind||null,da:e.da?{i:e.da.i,nome:e.da.nome,eroe:!!e.da.eroe}:null,a:e.a?{i:e.a.i,nome:e.a.nome,eroe:!!e.a.eroe}:null});if(_prelBuf149.length>4)_prelBuf149.shift();return;}
     if(t==='occasione_eroe'){const tm=e.chi&&e.chi.team;e.preludio=_prelBuf149.filter(q=>q.team===tm).map(q=>({kind:q.kind,da:q.da,a:q.a}));return;}
     if(/^(intercetto|contrasto|recupero|fallo|rimessa|corner|rinvio|tiro|gol|parata|presa|spazzata|murato)$/.test(t))_prelBuf149=[];};
-  const ev=(t,o)=>{const e={t,tick:S.tick,min:S.min,lato:S.poss.lato};if(o)for(const k in o)e[k]=o[k];if(!o||o.lato==null){const w=e.chi||e.gk;if(w&&w.team&&/^(contrasto|intercetto|recupero|spazzata|parata|presa|murato)$/.test(t))e.lato=w.team;}_prel149(e);S.eventi.push(e);_conta914(e);if(t==='tiro'&&typeof window!=='undefined'&&window&&window.__CPM_TIRI202){try{const _T=window.__CPM_TIRI202;if(_T.length<4000)_T.push({min:S.min,lato:(e.chi&&e.chi.team)||e.lato,scena:!!e.scena,vivo:!cfg.occasioniV2,seed:cfg.seed>>>0});}catch(_e202){}}/* [7.999.130 PO-202 testimone] ogni tiro col suo minuto e lato, nella vissuta e nella simulata */return e;};
+  const ev=(t,o)=>{const e={t,tick:S.tick,min:S.min,lato:S.poss.lato};if(o)for(const k in o)e[k]=o[k];if(!o||o.lato==null){const w=e.chi||e.gk;if(w&&w.team&&/^(contrasto|intercetto|recupero|spazzata|parata|presa|murato)$/.test(t))e.lato=w.team;}_prel149(e);S.eventi.push(e);_conta914(e);if(t==='tiro'&&_W14.__CPM_TIRI202){try{const _T=window.__CPM_TIRI202;if(_T.length<4000)_T.push({min:S.min,lato:(e.chi&&e.chi.team)||e.lato,scena:!!e.scena,vivo:!cfg.occasioniV2,seed:cfg.seed>>>0});}catch(_e202){}}/* [7.999.130 PO-202 testimone] ogni tiro col suo minuto e lato, nella vissuta e nella simulata */return e;};
   const nome=(p)=>p?(p.eroe?"{P}":(p.name||(p.gk?"il portiere":"un giocatore"))):"";
   const chi=(p)=>p?{i:p.i,nome:nome(p),eroe:!!p.eroe,gk:!!p.gk,team:p.team,x:+p.x.toFixed(1),y:+p.y.toFixed(1)}:null;
 
@@ -607,7 +621,7 @@ function creaMotorePossesso(cfg){
        Qui si impone quello: la velocita' e' ALMENO quella che copre la distanza in un battito. */
     {const _dd=hyp(S.palla.x,S.palla.y,o.x,o.y),_dt=S.dt||1;
       const _min=(_dd/Math.max(1e-6,_dt))*1.04;/* 4 % di margine: la soglia d'arrivo e' un confronto, non un'uguaglianza */
-      if(!(typeof window!=='undefined'&&window.__CPM_NO928)&&(o.tipo==="passaggio"||o.tipo==="cross"||o.tipo==="fuori"))o.v=Math.max(+o.v||22,_min);}
+      if(!(_W14.__CPM_NO928)&&(o.tipo==="passaggio"||o.tipo==="cross"||o.tipo==="fuori"))o.v=Math.max(+o.v||22,_min);}
     S.poss.v=o.v||22;S.poss.t=0;S.poss.icpt=o.icpt!=null?o.icpt:null;S.poss.icptA=o.icptA||0;S.poss.tiratore=o.tiratore!=null?o.tiratore:null;S.poss.kind=o.kind||null;
     S.arco={type:o.arco||"pass",from:{x:+S.palla.x.toFixed(1),y:+S.palla.y.toFixed(1)},to:{x:+o.x.toFixed(1),y:+o.y.toFixed(1)},actor:o.actor||null,rcv:o.rcv||null,lato:S.poss.lato,dur:+(Math.ceil(hyp(S.palla.x,S.palla.y,o.x,o.y)/((o.v||22)*(S.dt||1))-1e-9)*(S.dt||1)).toFixed(3)};/* [7.898] dur: minuti di volo attesi */
     {const _le=S.eventi[S.eventi.length-1];if(_le&&/^(passaggio|cross|tiro)$/.test(_le.t)&&_le.dur==null)_le.dur=S.arco.dur;}/* [7.898] il fatto che ha lanciato il pallone porta la durata del volo: il renderer fa durare l'arco quanto il volo logico */
@@ -662,12 +676,12 @@ function creaMotorePossesso(cfg){
       if(Math.abs(q.y-50)>=24&&fw>-4)sc+=(advDi(P.x,l)>=50?9:6)+(pressioneSu(P)<3?5:0)+5*TAT[l].amp;
       if(golReq){sc+=Math.max(0,advQ-advDi(P.x,l))*0.8+(advQ>=70?8:0);}
       if(q.eroe&&_EG){if(!_aspetta345(q))sc+=BONUS_EROE+_cerca44()+_bStile67(q);}/* [giro 67 PO-098] + lo stile *//* [7.999.6] l'eroe si cerca per fiducia e forma, non per decreto */
-      else if(q.eroe){let _b879=(S.richieste.scenaEroe&&!cfg.brainLive&&!(typeof window!=='undefined'&&window&&window.__CPM_COLL_NOB879))?26:0;/* [collaudo PO-202, solo sonda] */
+      else if(q.eroe){let _b879=(S.richieste.scenaEroe&&!cfg.brainLive&&!(_W14.__CPM_COLL_NOB879))?26:0;/* [collaudo PO-202, solo sonda] */
         /* [23/09 POC — punto 4] con un TIPO chiesto il bonus pieno scatta solo quando l'eroe e' gia' dove quel tipo nasce (entro 9u dal
            suo punto): prima gli arrivava il pallone ovunque fosse, e l'occasione nasceva sempre sulla soglia della trequarti.
            Rosso __CPM_NO_B7POS. */
         const _tq=S.richieste.scenaEroe&&S.richieste.scenaTipo;
-        if(_tq&&!(typeof window!=='undefined'&&window.__CPM_NO_B7POS)){const l=q.team;const a=advDi(q.x,l);
+        if(_tq&&!(_W14.__CPM_NO_B7POS)){const l=q.team;const a=advDi(q.x,l);
           const pronto=_tq==="conclusione"?a>=80:_tq==="fascia"?(a>=62&&Math.abs(q.y-50)>=24):_tq==="spalle"?a>=74:_tq==="fra-le-linee"?(a>=60&&a<76):a<60;
           if(!pronto)_b879=2;}
         sc+=((cfg.eroe&&cfg.eroe.bonus)||2)+_b879+_cerca44();}/* [7.879] chiesta la scena, l'eroe diventa la prima scelta */
@@ -682,7 +696,7 @@ function creaMotorePossesso(cfg){
          ma il fuorigioco 5,08x — superlineare, perche' l'attaccante piu' avanti passa da 8 unita' dietro
          la linea a 1,9 e quindi vive sul filo. Prima avevo accusato la spinta anti-ammucchiata non scalata
          da dt: REVOCATA, non batteva la misura (5,08x -> 4,80x, cioe' il 5 % dell'effetto). */
-      if(!(typeof window!=='undefined'&&window&&window.__CPM_NO943)&&!q.gk&&advQ>50){
+      if(!(_W14.__CPM_NO943)&&!q.gk&&advQ>50){
         if(_pen943==null){const _av=[];for(const z of g){if(mio(z,l)||!attivo(z))continue;_av.push(advDi(z.x,l));}
           _av.sort((a,b)=>b-a);_pen943=_av.length>=2?_av[1]:999;}
         /* due casi diversi, e vanno trattati diversamente: chi e' NETTAMENTE oltre la linea non
@@ -690,7 +704,7 @@ function creaMotorePossesso(cfg){
            chi e' SUL FILO lo riceve ancora spesso — ed e' li' che il fuorigioco nasce davvero, dai
            tempi sbagliati. Un veto secco su tutt'e due porterebbe la voce a zero, che e' il difetto
            opposto e altrettanto falso. */
-        if(advQ>_pen943+1.5)sc-=40; else if(advQ>_pen943)sc-=((typeof window!=='undefined'&&window&&window.__CPM_NO_FILO23)?18:28);/* [24/09 POC] con meno cross dalla fascia (7.980) i palloni in profondita' sul filo sono cresciuti: fuorigioco 3,4 contro 1,69 della Premier 2024-25 (StatMuse). Rosso __CPM_NO_FILO23 */
+        if(advQ>_pen943+1.5)sc-=40; else if(advQ>_pen943)sc-=((_W14.__CPM_NO_FILO23)?18:28);/* [24/09 POC] con meno cross dalla fascia (7.980) i palloni in profondita' sul filo sono cresciuti: fuorigioco 3,4 contro 1,69 della Premier 2024-25 (StatMuse). Rosso __CPM_NO_FILO23 */
       }
       if(sc>bs){bs=sc;best=q;}}
     if(!best&&opt.conGk!==true){const gk=portiereDi(l);if(gk&&hyp(gk.x,gk.y,P.x,P.y)<=40&&!P.gk)best=gk;}
@@ -708,7 +722,7 @@ function creaMotorePossesso(cfg){
        dal punto dintercetto quando la palla ci passa - ma nel frattempo tutti si sono mossi. Risultato:
        0,7 per cento dei passaggi contro il 10 per cento di una partita vera. Si allargano tutti e tre i
        numeri insieme, perche allargarne uno solo lascia laltro a fare da tappo. Rosso __CPM_NO923. */
-    const _no923i=(typeof window!=='undefined'&&window.__CPM_NO923);
+    const _no923i=(_W14.__CPM_NO923);
     const pIcpt=(_no923i?(kind==="lancio"?0.11:kind==="filtrante"?0.12:kind==="cambio"?0.07:0.04):(kind==="lancio"?0.22:kind==="filtrante"?0.24:kind==="cambio"?0.15:0.11))+(pressioneSu(P)<2?0.05:0)+corsiaLibera(P.x,P.y,R.x,R.y,l)*0.10;
     let icpt=null,icptA=0;const pIcpt2=(V2?Math.min(0.6,pIcpt*Math.exp(-K2.forzaPass*vantDi(l))):pIcpt)*(advDi(P.x,l)<50?(1+1.2*pressDi(altro(l))):Math.max(0.3,1-(pressDi(altro(l))<0?1.1:0.6)*pressDi(altro(l))));/* [7.999.5] chi pressa legge e intercetta nella meta' avversaria */
     if(!opt.sicuro&&rnd()<pIcpt2){const m=piuVicino((P.x+R.x)/2,(P.y+R.y)/2,altro(l),{noGk:true});if(m&&m.d<(_no923i?9:12)){icpt=m.p.i;icptA=0.45+rnd()*0.35;}}/* [7.923] il candidato si cerca piu largo: a 9 unita dal mezzo della linea di passaggio restava fuori mezzo reparto */
@@ -723,7 +737,7 @@ function creaMotorePossesso(cfg){
        avversario (il portiere conta come uno dei due). Vale solo oltre meta' campo e solo se il ricevente
        e' davanti al pallone: un passaggio all'indietro non e' mai fuorigioco. Rosso __CPM_NO932
        (il 931 non si riusa: e' il numero della corsa verso l'area, revocata poche righe piu' sotto). */
-    if(!(typeof window!=='undefined'&&window&&window.__CPM_NO932)&&!opt.sicuro&&kind!=="appoggio"){
+    if(!(_W14.__CPM_NO932)&&!opt.sicuro&&kind!=="appoggio"){
       const _aR=advDi(R.x,l),_aP=advDi(P.x,l);
       if(_aR>50&&_aR>_aP+1){
         const _av=[];for(const q of g){if(mio(q,l)||!attivo(q))continue;_av.push(advDi(q.x,l));}
@@ -743,29 +757,29 @@ function creaMotorePossesso(cfg){
      l'eroe (bonus +3/+4 contro uno scarto di 6), mai a scena chiesta. Stessa logica del +26 dei passaggi (7.879): a richiesta aperta
      l'eroe in posizione plausibile (avanzato, non troppo largo) diventa il bersaglio preferito. Nessun sorteggio in piu'. */
   const _puo26=()=>!S.scena&&(S.richieste.scenaEroe||(S.richieste.origini&&((S.min|0)-((S._ult26==null)?-99:S._ult26))>=(S.richieste.gap26||6)));
-  const _bonusCross26=(q,l)=>(q.eroe&&!S.scena&&S.richieste.scenaEroe&&!cfg.brainLive&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_ORIG26)&&advDi(q.x,l)>=58&&Math.abs(q.y-50)<=32)?30:0;
+  const _bonusCross26=(q,l)=>(q.eroe&&!S.scena&&S.richieste.scenaEroe&&!cfg.brainLive&&!(_W14.__CPM_NO_ORIG26)&&advDi(q.x,l)>=58&&Math.abs(q.y-50)<=32)?30:0;
   const cross=(P,R,opt)=>{opt=opt||{};const l=P.team;
-    try{if(typeof window!=='undefined'&&window&&window.__CPM_CROSS26){const W=window.__CPM_CROSS26;W.tot++;if(P.eroe)W.daEroe++;if(R&&R.eroe){W.versoEroe++;if(S.richieste.scenaEroe)W.conRichiesta++;}if(opt.corner)W.angoli++;if(opt.corner&&R&&R.eroe)W.angoliEroe++;if(S.richieste.scenaEroe)W.aRichiesta=(W.aRichiesta|0)+1;const H=g.find(q=>q.eroe);if(H&&W.dove&&W.dove.length<40)W.dove.push([S.richieste.scenaEroe?1:0,H.team===l?1:0,Math.round(advDi(H.x,l)),Math.round(Math.abs(H.y-50))]);}}catch(_e){}/* [7.999.26 testimone, solo sonda] */
+    try{if(_W14.__CPM_CROSS26){const W=window.__CPM_CROSS26;W.tot++;if(P.eroe)W.daEroe++;if(R&&R.eroe){W.versoEroe++;if(S.richieste.scenaEroe)W.conRichiesta++;}if(opt.corner)W.angoli++;if(opt.corner&&R&&R.eroe)W.angoliEroe++;if(S.richieste.scenaEroe)W.aRichiesta=(W.aRichiesta|0)+1;const H=g.find(q=>q.eroe);if(H&&W.dove&&W.dove.length<40)W.dove.push([S.richieste.scenaEroe?1:0,H.team===l?1:0,Math.round(advDi(H.x,l)),Math.round(Math.abs(H.y-50))]);}}catch(_e){}/* [7.999.26 testimone, solo sonda] */
     /* [7.999.26 collaudo PO «tutto deve essere deciso dal brain, anche il render 3D degli highlights con l'eroe» · «poche azioni dalla
        fascia, da calci d'angolo, punizioni: se ne devono vedere di piu'»] IL CROSS PER L'EROE E' UN'OCCASIONE DEL BRAIN. Misurato su 6
        partite vere: 17 scene, 14 col pallone gia' ai piedi dell'eroe, zero da cross di un compagno, zero da punizione, 2 da angolo —
        perche' la scena si apriva solo con l'eroe in possesso. Ora, a richiesta di scena aperta, il cross (anche da angolo o punizione)
        destinato all'eroe si ferma sul piede del crossatore e diventa l'occasione, con la sua ORIGINE (chi crossa, da dove): il live
        apre la scena e il 3D fa partire il cross da li'. Nessun sorteggio in piu'. Rosso __CPM_NO_ORIG26. */
-    if(R&&R.eroe&&_puo26()&&!opt.noScena&&!(_g345()&&!opt.corner&&!opt.punizione)/* [giro 345 PO-376] chiesta la fascia, il cross in gioco aperto verso l'eroe che si sta allargando non e' la sua scena: il pallone gli arriva e l'occasione nasce da li' (misurato: 85 richieste «fascia» su 237 chiuse da un cross verso l'eroe largo) */&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_ORIG26)){
+    if(R&&R.eroe&&_puo26()&&!opt.noScena&&!(_g345()&&!opt.corner&&!opt.punizione)/* [giro 345 PO-376] chiesta la fascia, il cross in gioco aperto verso l'eroe che si sta allargando non e' la sua scena: il pallone gli arriva e l'occasione nasce da li' (misurato: 85 richieste «fascia» su 237 chiuse da un cross verso l'eroe largo) */&&!(_W14.__CPM_NO_ORIG26)){
       const _k26=opt.corner?"angolo":(opt.punizione?"punizione":"cross");S.conta.occEroe=(S.conta.occEroe|0)+1;S._ult26=S.min|0;
       const D=piuVicino(R.x,R.y,altro(l),{noGk:true});const K=g.find(q=>q.gk&&q.team===altro(l)&&attivo(q))||null;
       ev("occasione_eroe",{chi:chi(R),zona:zonaDi(advDi(R.x,l),R.y),press:+pressioneSu(R).toFixed(1),x:+R.x.toFixed(1),y:+R.y.toFixed(1),chiesto:S.richieste.scenaTipo||null,attese:S.richieste.scenaAttese|0,
         tipo:_k26==="angolo"?"angolo":"cross",origine:{kind:_k26,chi:chi(P),x:+P.x.toFixed(1),y:+P.y.toFixed(1)},finestra:!!S.richieste.scenaEroe,liberi:0,cast:{ricevente:chi(P),difensore:D?chi(D.p):null,portiere:chi(K),crossatore:chi(P)}});
       /* niente fermo: il cross parte come sarebbe partito. Misurato col fermo (tenuta del crossatore): tiri della squadra 8-11 -> 14-19 a partita, gol 2,25 -> 4,75 — il crossatore sul fondo, rimasto col pallone, al passo dopo tirava. */
-      if(cfg.brainLive&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_FERMO138)){S.scena=true;S._scenaAuto138=S.min|0;S.richieste.verso=null;S.arco=null;}/* [7.999.138] modo brain: il motore si ferma subito (nessun passo dopo, quindi il crossatore non tira) e il cross lo gioca solo la scena; la ripresa ricolloca il pallone */}
+      if(cfg.brainLive&&!(_W14.__CPM_NO_FERMO138)){S.scena=true;S._scenaAuto138=S.min|0;S.richieste.verso=null;S.arco=null;}/* [7.999.138] modo brain: il motore si ferma subito (nessun passo dopo, quindi il crossatore non tira) e il cross lo gioca solo la scena; la ripresa ricolloca il pallone */}
     S.poss.ultimoPassatore=P.i;S.conta.passaggi++;
     let tx=clamp(xDa(88+rnd()*6,l),2,98),ty=clamp(50+(rnd()-0.5)*16,3,97);
     /* [24/09 POC — BRAIN] IL CROSS CERCA UN UOMO. Mirava a un punto a caso dell'area (88-94, y 42-58) qualunque fosse la
        posizione del compagno: al banco pochissimi cross trovavano qualcuno (6 colpi di testa in 10 partite su ~470 cross).
        Ora il punto e' dove il ricevente sta andando (davanti a lui, dentro l'area), con lo stesso scarto di prima; nessun
        sorteggio in piu'. Rosso __CPM_NO_CROSS23. */
-    if(R&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_CROSS23)){const ra=clamp(advDi(R.x,l)+3,86,94);tx=clamp(xDa(ra,l),2,98);ty=clamp(R.y+(ty-50)*0.35,38,62);}
+    if(R&&!(_W14.__CPM_NO_CROSS23)){const ra=clamp(advDi(R.x,l)+3,86,94);tx=clamp(xDa(ra,l),2,98);ty=clamp(R.y+(ty-50)*0.35,38,62);}
     ev("cross",{da:chi(P),a:chi(R),from:{x:+P.x.toFixed(1),y:+P.y.toFixed(1)},to:{x:+tx.toFixed(1),y:+ty.toFixed(1)},corner:!!opt.corner});
     volo({tipo:"cross",kind:"cross",x:tx,y:ty,ricevente:R?R.i:null,v:48*_v912(),arco:"cross",actor:nome(P),rcv:R?nome(R):null});};
   /* [v2] xG del tiro: logistica su angolo della porta e distanza in metri (campo 105 x 68). Coefficienti TARATI sulle bande
@@ -787,8 +801,8 @@ function creaMotorePossesso(cfg){
        pressione e dalla forza della squadra, e un eroe da 93 tirava come un compagno qualunque (misurato: 0,36 gol a partita contro
        l'obiettivo PO 0,6-0,9). Un solo parametro, qui, uguale in vissuta e simulata: i tiri dell'eroe valgono 1+K·(OVR-60)/40 volte
        (nessun effetto sotto 60). Rigore e punizione diretta restano il loro xG. Rosso __CPM_NO_TAL202; __CPM_TAL202_K solo per tarare. */
-    if(P.eroe&&intent!=='penalty'&&intent!=='freekick'&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_TAL202)){
-      const _k=(typeof window!=='undefined'&&window&&window.__CPM_TAL202_K!=null)?+window.__CPM_TAL202_K:TAL202_K;const _o=+((cfg.eroe&&cfg.eroe.ovr)||70);
+    if(P.eroe&&intent!=='penalty'&&intent!=='freekick'&&!(_W14.__CPM_NO_TAL202)){
+      const _k=(_W14.__CPM_TAL202_K!=null)?+window.__CPM_TAL202_K:TAL202_K;const _o=+((cfg.eroe&&cfg.eroe.ovr)||70);
       xg=clamp(xg*(1+_k*Math.max(0,_o-60)/40),0.005,0.9);}
     /* [giro 347 PO-599, PO 21/11 «Tarare i gol del motore». Rosso __CPM_NO_G347 = taratura di oggi] SOLO LA SIMULAZIONE RAPIDA
        (cfg.gol347, passato da simulaPartitaMotore). [giro 844 PO-644] Dal giro 844 anche la partita VISSUTA (src/15, rosso __CPM_NO_G844). MISURATO prima (17.136 partite, 14 leghe, percorso
@@ -796,25 +810,25 @@ function creaMotorePossesso(cfg){
        su ogni tiro su azione (rigore e punizione diretta restano il loro xG): il rapporto fra le pericolosita' delle due squadre non cambia,
        e nessun sorteggio in piu' (stessa sequenza di numeri a parita' di esiti). Gestione del vantaggio e debito dell'eroe restano a valle.
        Tabelle prima/dopo in docs/sviluppo/RAPPORTO-giro347.md. __CPM_GOL347_K solo per tarare. */
-    if(cfg.gol347&&intent!=='penalty'&&intent!=='freekick'&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G347)){
-      const _k347=(typeof window!=='undefined'&&window&&window.__CPM_GOL347_K!=null)?+window.__CPM_GOL347_K:(typeof cfg.gol347==='number'?cfg.gol347:GOL347_K);xg=clamp(xg*_k347,0.005,0.9);}
+    if(cfg.gol347&&intent!=='penalty'&&intent!=='freekick'&&!(_W14.__CPM_NO_G347)){
+      const _k347=(_W14.__CPM_GOL347_K!=null)?+window.__CPM_GOL347_K:(typeof cfg.gol347==='number'?cfg.gol347:GOL347_K);xg=clamp(xg*_k347,0.005,0.9);}
     if(ctx&&ctx.res221&&ctx.res221!==1)xg=clamp(xg*ctx.res221,0.005,0.9);/* [7.999.156 PO-221] resa del tiro nelle SCENE dell'eroe (solo giocaScena, non la simulazione rapida) */
     /* [7.999.19 collaudo PO «risultato assurdo»: 10-0 al 86'] MISURATO (200 partite, squadra dell'eroe 95 contro 50): media 2,7 gol ma
        CODA di goleade — 7 o piu' gol nel 5% delle partite, scarto di 5+ nel 12,5%. Nel calcio chi vince largo gestisce: con 3 gol di
        vantaggio la pericolosita' dei tiri scende al 60%, con 5+ al 40%. Rosso __CPM_NO_GEST19. */
-    if(!(typeof window!=='undefined'&&window&&window.__CPM_NO_GEST19)){const _o19=P.team===HOME?AWAY:HOME,_vn19=(S.conta.gol[P.team===HOME?'home':'away']|0)-(S.conta.gol[_o19===HOME?'home':'away']|0);/* [7.999.98 PO-179, decisione PO 01/10 «stesse soglie»] Collaudo Codex (700 partite) riprodotto su 600 per braccio: con
+    if(!(_W14.__CPM_NO_GEST19)){const _o19=P.team===HOME?AWAY:HOME,_vn19=(S.conta.gol[P.team===HOME?'home':'away']|0)-(S.conta.gol[_o19===HOME?'home':'away']|0);/* [7.999.98 PO-179, decisione PO 01/10 «stesse soglie»] Collaudo Codex (700 partite) riprodotto su 600 per braccio: con
        l'eroe nella squadra DEBOLE lo scarto di 5+ arrivava al 15,5% (fuori casa) e il 7+ al 2,0%, contro 3,2-5,8% e 0,2-0,7%
        con l'eroe nella forte — la squadra forte senza eroe segna 2,6-2,9 gol, quella con l'eroe 2,2-2,4. La gestione del
        vantaggio diventa a tre gradini (3 gol 0,45 · 4 gol 0,30 · 5+ 0,20): caso peggiore 7,0% e 0,2%, la squadra forte
        dell'eroe segna ancora 2,1-2,3. __CPM_NO_G98 = vecchi gradini (0,6 / 0,4); __CPM_G19=[k3,k4,k5] solo per tarare. */
-    const _K19=(typeof window!=='undefined'&&window&&window.__CPM_G19)||((typeof window!=='undefined'&&window&&window.__CPM_NO_G98)?[0.6,0.6,0.4]:[0.45,0.3,0.2]);if(_vn19>=5)xg*=_K19[2];else if(_vn19>=4)xg*=_K19[1];else if(_vn19>=3)xg*=_K19[0];}
+    const _K19=(_W14.__CPM_G19)||((_W14.__CPM_NO_G98)?[0.6,0.6,0.4]:[0.45,0.3,0.2]);if(_vn19>=5)xg*=_K19[2];else if(_vn19>=4)xg*=_K19[1];else if(_vn19>=3)xg*=_K19[0];}
     /* [7.999.36 — LE OCCASIONI DELL'EROE FANNO PARTE DELLA SQUADRA. Collaudo PO «risultato esagerato»: Europeo, Spagna-Francia 7-1.
        Rosso __CPM_NO_PUNT36.] MISURATO: al banco il motore segna quanto il suo xG (1,55 gol su 1,54 a partita, 90 contro 85); nella partita
        VISSUTA le scene dell'eroe (una grande occasione ciascuna) si SOMMAVANO alla produzione normale: 4 partite con l'eroe a 93,
        1,5 gol a partita dal motore + 1,25 dalle scene. Nella simulazione rapida le occasioni dell'eroe stanno invece dentro la produzione
        (1,73 in tutto). Qui ogni scena dell'eroe apre un DEBITO pari ai gol attesi della sua giocata, e i tiri successivi della squadra
        dell'eroe lo ripagano con il loro xG: in media la squadra segna quanto segnerebbe, e una parte di quei gol li fa l'eroe. */
-    if(P.team===HOME&&S.debito36>0&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_PUNT36)){const a=Math.min(S.debito36,xg);S.debito36=Math.round((S.debito36-a)*1000)/1000;xg=Math.max(0,xg-a);S.conta.assorbito36=Math.round(((S.conta.assorbito36||0)+a)*1000)/1000;}
+    if(P.team===HOME&&S.debito36>0&&!(_W14.__CPM_NO_PUNT36)){const a=Math.min(S.debito36,xg);S.debito36=Math.round((S.debito36-a)*1000)/1000;xg=Math.max(0,xg-a);S.conta.assorbito36=Math.round(((S.conta.assorbito36||0)+a)*1000)/1000;}
     S._xgV2=xg;
     if(rnd()<xg)return "goal";
     const pOn=clamp(K2.pOn0+xg*K2.pOnXg,0.12,0.8);if(rnd()<pOn)return "saved";
@@ -827,7 +841,7 @@ function creaMotorePossesso(cfg){
        ma con 7,9 tiri a partita restava mascherato (0,43 legni, 1,44x); portati i tiri a 12,6 con la 7.928
        e' venuto fuori intero: 0,97 contro 0,30, TRE VOLTE E MEZZO il vero. La soglia scende da 0,78 a
        0,7225 (2,25 % dei tiri); la quota tolta va a «wide», che e' dove finisce davvero un tiro sbagliato. */
-    if(!out){const r=rnd();const _sPost=(typeof window!=='undefined'&&window&&window.__CPM_NO929B)?0.78:0.7225;
+    if(!out){const r=rnd();const _sPost=(_W14.__CPM_NO929B)?0.78:0.7225;
       out=r<0.28?"goal":r<0.58?"saved":r<0.70?"blocked":r<_sPost?"post":"wide";}
     if(out==="wall_blocked")out="blocked";
     /* [7.925 - LA MIRA DIPENDE DA DOVE SI TIRA. Direttiva REAL MATCH ENGINE §9.] MISURATO: 5,57 tiri in
@@ -838,14 +852,14 @@ function creaMotorePossesso(cfg){
        per cento delle volte, dall area il 45, dal limite il 30, da fuori il 18 — e sotto pressione si
        sbaglia di piu. Non e un dado nuovo: e il dado di prima corretto dal CONTESTO, che e quello che la
        direttiva chiede. Rosso __CPM_NO925. */
-    if(!(typeof window!=='undefined'&&window.__CPM_NO925)&&(out==='goal'||out==='saved')){
+    if(!(_W14.__CPM_NO925)&&(out==='goal'||out==='saved')){
       const _advT=advDi(P.x,P.team);const _zT=zonaDi(_advT,P.y);const _prT=(ctx&&ctx.pressure)||2;
       let _pOn=(_zT==='areaPiccola')?0.70:(_zT==='area')?0.56:(_zT==='limite')?0.40:0.31;/* [7.925 taratura] la prima prova (0,62/0,45/0,30/0,18) portava i tiri fuori a 3,25 ma faceva crollare le PARATE da 3,93 a 0,73 contro 3,2 vere: il 34 per cento vero e la MEDIA su tutte le zone, e questo motore tira quasi solo da fuori, quindi il valore di fuori deve stare vicino a quella media. */
       _pOn*=(_prT===1?0.80:_prT===2?0.92:1);
       /* [7.987 — BRAIN «partita vera», risposta PO al questionario: «tiri e precisione»] La taratura 7.925 e' nata quando il motore
          tirava «quasi solo da fuori»; oggi il 66-70 % dei tiri parte dall'area e al banco il 23 % va in porta (8,6 fuori a squadra)
          contro il 35 % della Premier League 2024-25 (StatMuse: 4,55 in porta su 12,96). La mira sale x1,2 (tetto 0,88; x1,35 dava 5,58 in porta, troppi). Rosso __CPM_NO_MIRA24. */
-      if(!(typeof window!=='undefined'&&window.__CPM_NO_MIRA24))_pOn=Math.min(0.88,_pOn*1.2);
+      if(!(_W14.__CPM_NO_MIRA24))_pOn=Math.min(0.88,_pOn*1.2);
       if(rnd()>_pOn)out=(rnd()<0.72)?'wide':'blocked';
     }
     if(golReq){if(golReq.t>=3||rnd()<0.62){out="goal";}else if(out==="saved"||out==="wide"||out==="goal"){out=rnd()<0.5?"post":"blocked";}}
@@ -896,7 +910,7 @@ function creaMotorePossesso(cfg){
      un'azione promettente (avversario gia' avanzato) pesa di piu'; alla SECONDA ammonizione e' rosso, e i rossi
      veri sono 0,11 a squadra. Chi e' gia' espulso non puo' prendere altri cartellini. Rosso __CPM_NO913. */
   const _cart913=(W,P,adv)=>{try{
-    if(typeof window!=='undefined'&&window&&window.__CPM_NO913)return;
+    if(_W14.__CPM_NO913)return;
     if(!W||W.gk)return;/* il portiere prende cartellini troppo di rado perche' valga la pena */
     S.cartellini=S.cartellini||{};const _k=W.i;let _st=S.cartellini[_k]||(S.cartellini[_k]={g:0,r:false});
     if(_st.r)return;
@@ -917,7 +931,7 @@ function creaMotorePossesso(cfg){
        duello. Ora il suo PRIMO giallo resta suo con probabilita' 0,413 (tarata: 0,15/0,275 = 0,545 dopo i passaggi che non trovano un compagno libero, misurati al 22%); altrimenti il cartellino va al compagno di
        movimento piu' vicino ancora senza ammonizioni (il fallo l'ha fatto il reparto). Il totale della squadra non cambia, e nessun
        sorteggio in piu': la scelta viene da un hash di seme e passo, non da rnd(). */
-    if(W.eroe&&_st.g===0&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G310E)){
+    if(W.eroe&&_st.g===0&&!(_W14.__CPM_NO_G310E)){
       const _h310=(((cfg.seed>>>0)^Math.imul(((S.tick|0)+1)>>>0,2654435761))>>>0)%1000;
       if(_h310>=413){const T=piuVicino(W.x,W.y,W.team,{noGk:true,escl:W.i});
         if(T&&T.p){const _s2=S.cartellini[T.p.i]||(S.cartellini[T.p.i]={g:0,r:false});if(_s2.g===0&&!_s2.r){W=T.p;_st=_s2;}}}}
@@ -958,7 +972,7 @@ function creaMotorePossesso(cfg){
      per decisione si moltiplicano per il tempo che quella decisione rappresenta, preso a 11 battiti al
      minuto (la cadenza della produzione di oggi). A 11 battiti il fattore vale 1 e NIENTE cambia — la
      7.933.1 in produzione resta numero per numero; a 22 ogni decisione pesa meta'. Rosso __CPM_NO936. */
-  const _cad936=()=>{if(typeof window!=='undefined'&&window&&window.__CPM_NO936)return 1;
+  const _cad936=()=>{if(_W14.__CPM_NO936)return 1;
     /* Il fattore non sale MAI sopra 1: normalizza chi chiama piu' spesso di 11 volte al minuto, non
        amplifica chi chiama di meno. Cosi' i due regimi gia' spediti — il banco di test/logic a una
        decisione al minuto e la produzione a undici — restano identici al numero, e un metro spedito non
@@ -966,7 +980,7 @@ function creaMotorePossesso(cfg){
        resta vero ed e' dichiarato: non serve a nessuno oggi, perche' la produzione sta a 11. */
     const _dt=S.dt||1;return Math.min(1,clamp(_dt*11,0.25,4));};
   const ramo=(k)=>{S.conta.rami[k]=(S.conta.rami[k]|0)+1;};
-  const _no228=()=>!V2||!!(typeof window!=='undefined'&&window&&window.__CPM_NO_PASS228);/* solo il motore v2 (produzione e simulazione rapida): il v1 dei test di meccanica resta com'era */
+  const _no228=()=>!V2||!!(_W14.__CPM_NO_PASS228);/* solo il motore v2 (produzione e simulazione rapida): il v1 dei test di meccanica resta com'era */
   /* [7.999.161 PO-228 ritaratura, decisione PO 12/10: passaggi verso il reale (850-900 a partita, Premier League 2024/25: 893),
      cross verso ~25; gol, tiri, xG, possesso e voti fermi] Le manopole, tarate al banco (tests/visual/statistiche-228.mjs):
      advC = fin dove si gioca di prima dopo una ricezione (67: oltre, le occasioni dell'eroe nascevano prima della trequarti e i
@@ -989,7 +1003,7 @@ function creaMotorePossesso(cfg){
      scartato: a 71 tiri -8 % e xG -7 %. La simulazione rapida resta quella tarata dal giro 16 (bit per bit: guardiano passaggi-228).
      Rosso __CPM_NO_PASSVIVO228 = motore della 7.999.170. */
   const _K228V=Object.assign({},_K228,{adv:76}),_PATT228V=0.06/0.05;/* [giro 35] ritarata sulla misura dopo la restrizione della ripresa del giro 27: dal vivo 779,7 passaggi su 40 partite, al bersaglio ~814 manca il +4,4 %. Banco (N=1500): adv 76 + pAtt 0,06 (contro 0,05) = passaggi +4,4 %, tiri +0,2 %, xG +1,4 %, gol +0,1 %. Scartate: la variante +9 % del giro 32 (advC 72 · adv 80 · pAtt 0,08: dal vivo ~850, fuori tolleranza) e advC 71-72 (tiri -2,3 % a +7,4 %) */
-  const _vivo228=()=>!!cfg.brainLive&&!_no228()&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_PASSVIVO228);
+  const _vivo228=()=>!!cfg.brainLive&&!_no228()&&!(_W14.__CPM_NO_PASSVIVO228);
   const _KV228=()=>_vivo228()?_K228V:_K228;
   function decidiTenuta(){
     const P=g[S.poss.padrone];if(!P){libero(S.palla.x,S.palla.y);return;}
@@ -1000,11 +1014,11 @@ function creaMotorePossesso(cfg){
        4 u dall'eroe 5,2 volte a partita (pressing alto, quasi sempre nella meta' campo avversaria). La prima di queste, dal 5' in poi,
        diventa l'occasione dell'eroe di tipo «difesa»: cast dichiarato (il portatore e' l'avversario da fermare), il motore si ferma come
        per le altre scene. Nessun rnd(): una lettura della posizione. Solo nel modo brain (partita vissuta). Rosso __CPM_NO_P6D. */
-    if(cfg.brainLive&&(!S._dif152||(typeof window!=='undefined'&&window&&window.__CPM_DIF220_OGNI>0&&(S.min|0)-(S._dif152m|0)>=window.__CPM_DIF220_OGNI))&&!P.eroe&&!P.gk&&(S.min|0)>=5&&!(typeof window!=='undefined'&&window&&(window.__CPM_NO_P6D||window.__CPM_NO_P6))){const H=g[HERO];
+    if(cfg.brainLive&&(!S._dif152||(_W14.__CPM_DIF220_OGNI>0&&(S.min|0)-(S._dif152m|0)>=window.__CPM_DIF220_OGNI))&&!P.eroe&&!P.gk&&(S.min|0)>=5&&!(typeof window!=='undefined'&&window&&(window.__CPM_NO_P6D||window.__CPM_NO_P6))){const H=g[HERO];
       if(H&&attivo(H)&&H.team!==l&&hyp(P.x,P.y,H.x,H.y)<=4){S._dif152=1;S._dif152m=S.min|0;/* [giro 16 PO-220] __CPM_DIF220_OGNI (solo sonde): una scena difensiva ogni N minuti invece di una a partita, per misurare la chiusura su piu' scene vere */S.conta.occEroe=(S.conta.occEroe|0)+1;const K=g.find(q=>q.gk&&q.team===l&&attivo(q))||null;
         ev("occasione_eroe",{chi:chi(H),zona:zonaDi(advDi(H.x,H.team),H.y),press:+press.toFixed(1),x:+H.x.toFixed(1),y:+H.y.toFixed(1),chiesto:null,attese:0,tipo:"difesa",finestra:false,liberi:0,
           cast:{ricevente:null,difensore:chi(P),portiere:chi(K),portatore:chi(P)}});
-        if(!(typeof window!=='undefined'&&window&&window.__CPM_NO_FERMO138)){S.scena=true;S._scenaAuto138=S.min|0;S.richieste.verso=null;S.arco=null;}return;}}
+        if(!(_W14.__CPM_NO_FERMO138)){S.scena=true;S._scenaAuto138=S.min|0;S.richieste.verso=null;S.arco=null;}return;}}
     const golReq=(S.richieste.gol&&S.richieste.gol.lato===l)?S.richieste.gol:null;
     if(golReq)golReq.t++;
     const _f226=(lt)=>INT226.attivo()?Math.max(0.2,1+INT226.K*(S.richieste.att226[lt]||0)):1;/* [PO-226] fattore della scelta sull'ordine del mister (1 col rosso __CPM_NO_INT226) */
@@ -1041,13 +1055,13 @@ function creaMotorePossesso(cfg){
         cast:(()=>{try{let R=null,rs=-1e9;for(const q of g){if(!mio(q,l)||q.gk||q.i===P.i)continue;const lib=(piuVicino(q.x,q.y,altro(l),{noGk:true})||{d:99}).d>=4;const sc=advDi(q.x,l)-0.5*hyp(q.x,q.y,P.x,P.y)+(lib?20:0);if(sc>rs){rs=sc;R=q;}}
           const D=piuVicino(P.x,P.y,altro(l),{noGk:true});const K=g.find(q=>q.gk&&q.team===altro(l)&&attivo(q))||null;
           return {ricevente:chi(R),difensore:D?chi(D.p):null,portiere:chi(K)};}catch(_eC){return null;}})()});
-      ev("controllo",{chi:chi(P),press:_pr,zona:_z});if(cfg.brainLive&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_FERMO138)){S.scena=true;S._scenaAuto138=S.min|0;S.richieste.verso=null;S.arco=null;}/* [7.999.138 PO-202, decisione PO 05/10] dichiarata l'occasione il motore si ferma su quel fatto: l'azione la gioca solo la scena */return;}
+      ev("controllo",{chi:chi(P),press:_pr,zona:_z});if(cfg.brainLive&&!(_W14.__CPM_NO_FERMO138)){S.scena=true;S._scenaAuto138=S.min|0;S.richieste.verso=null;S.arco=null;}/* [7.999.138 PO-202, decisione PO 05/10] dichiarata l'occasione il motore si ferma su quel fatto: l'azione la gioca solo la scena */return;}
     /* [7.894] IL PRIMO TOCCO NON E' SEMPRE UNA SOSTA. Il «controllo» al primo tick di ogni possesso (7.870) fermava
        il pallone ai piedi per un minuto intero in un possesso su due: banco 8 partite, rami.controllo 19 su 92
        tick, 21 passaggi e 2,9 tiri a partita, 0 azioni da tre passaggi — e sul telefono il PO vede «un pallone
        senza proprietario e nessuna azione». Nel calcio vero il primo tocco e il passaggio stanno nello stesso
        secondo: la sosta resta solo sotto pressione o quando non c'e' nessuno a cui dare la palla. Rosso __CPM_NO894. */
-    const _sosta894=(typeof window!=='undefined'&&window&&window.__CPM_NO894)?true:(press>=2.6||rnd()<0.22||!scegliRicevente(P,{}));
+    const _sosta894=(_W14.__CPM_NO894)?true:(press>=2.6||rnd()<0.22||!scegliRicevente(P,{}));
     if(S.poss.t===1&&!golReq&&_sosta894&&!(press>=4&&adv>=56&&rnd()<0.6)){ramo("controllo");
       if(zona==="area"&&press>=2.2&&!_eroeNonTira14(P)&&rnd()<0.55){ramo("tiro1");tira(P);return;}
       if(press<1.8&&rnd()<0.12){ramo("persa1");perdi(P);return;}
@@ -1065,22 +1079,22 @@ function creaMotorePossesso(cfg){
        senza nessuno vicino. Qui: (a) il fallo pesa 0,18 sotto pressione (un avversario entro 3u) e 0,05 altrimenti;
        (b) al limite e in area il fallo si sorteggia DOPO il tiro; (c) al limite con la strada libera la conduzione punta la
        porta (passo +4u, rientro al centro). Metro al banco: tiri, tiri dall'area, falli, decisioni in area. */
-    const _no900=(typeof window!=='undefined'&&window&&window.__CPM_NO900);
+    const _no900=(_W14.__CPM_NO900);
     const _dopo900=!_no900&&(zona==="limite"||zona==="area")&&!golReq;
-    const _no903=(typeof window!=='undefined'&&window&&window.__CPM_NO903);/* [7.903] l'arbitro esiste: la 7.900 aveva portato la banda «arbitro-esiste» del ci sul filo (6 → 4-6 interruzioni in 2 partite); sotto pressione 0,18 → 0,22, libero 0,05 → 0,08 (decisione PO 15/09: costa 0,3 tiri a partita al banco) */
+    const _no903=(_W14.__CPM_NO903);/* [7.903] l'arbitro esiste: la 7.900 aveva portato la banda «arbitro-esiste» del ci sul filo (6 → 4-6 interruzioni in 2 partite); sotto pressione 0,18 → 0,22, libero 0,05 → 0,08 (decisione PO 15/09: costa 0,3 tiri a partita al banco) */
     /* [7.929 — IL CONTO DEI FALLI DOPO M1a] Il fallo si sorteggia a OGNI decisione di tenuta. La 7.928 ha
        portato le decisioni di tenuta dal 34,9 % al 50,1 % delle chiamate (×1,436) e i falli sono saliti da
        13,3 a 19,1 per squadra: 13,3 × 1,436 = 19,1, il conto torna alla virgola. Non e' cambiato niente
        nell'arbitro — sono cambiate le occasioni di fischiare. La probabilita' per singola decisione va
        quindi riportata indietro dello stesso fattore: 13,0 / 19,1 = 0,68. I rami dei rossi storici
        (__CPM_NO900, __CPM_NO903) restano com'erano, altrimenti non riprodurrebbero piu' il loro difetto. */
-    const _k929=(typeof window!=='undefined'&&window&&window.__CPM_NO929)?1:0.68;
+    const _k929=(_W14.__CPM_NO929)?1:0.68;
     const _fallo900=()=>{const r=rnd();const pFb=(_no900?((press<3?0.26:0.10)+(adv>=56?0.04:0)):(_no903?((press<3?0.18:0.05)+(adv>=56?0.03:0)):((press<3?0.22:0.08)+(adv>=56?0.03:0))*_k929))*_cad936()*(adv<50?(1+1.2*Math.max(0,pressDi(altro(l)))):1);/* [7.999.5] chi pressa ferma anche col fallo tattico nella meta' avversaria: azione difensiva senza regalare tiri */
       /* [24/09 POC — BRAIN «partita vera»] I FALLI VERI ERANO 16,2 A SQUADRA contro 11,04 della Premier League 2024-25 (StatMuse,
          media delle 20 squadre su 38 giornate): 5,45 sulla conduzione, 4,53 sul controllo, 3,48 sulla ricezione. Si riduce SOLO il
          fallo (x0,68); la fascia del contrasto pulito resta calcolata sulla probabilita' di prima, cosi' i contrasti vinti non
          scendono insieme ai falli. Rosso __CPM_NO_FALLI23. */
-      const _k23f=(typeof window!=='undefined'&&window&&window.__CPM_NO_FALLI23)?1:0.68;
+      const _k23f=(_W14.__CPM_NO_FALLI23)?1:0.68;
       const pF=golReq?((golReq.t|0)<=3?pFb*0.5*_k23f:0):pFb*_k23f;
       if(pF>0&&r<pF){ramo(golReq?"falloGol":"fallo");fallo(P);return true;}
       /* [7.933 — L'INTERVENTO PULITO ESISTE, non solo il fallo]
@@ -1090,7 +1104,7 @@ function creaMotorePossesso(cfg){
          contro 13 falli). La fascia che porta al contrasto era larga 0,06 fisso e chiedeva un avversario
          entro 2,2 unita'; ora e' proporzionale a quella del fallo (x1,27, il rapporto vero fra le due voci)
          e usa la stessa soglia di pressione del fallo. Rosso __CPM_NO933. */
-      const _no933=(typeof window!=='undefined'&&window&&window.__CPM_NO933);
+      const _no933=(_W14.__CPM_NO933);
       const _pT933=_no933?0.06:pFb*1.27;/* 1,27 e il rapporto vero fra contrasti vinti (16,5) e falli (13); provato anche 0,85, peggiore su tutti i fronti */
       if(!golReq&&press<(_no933?2.2:3)&&r<pF+_pT933){ramo("contrasto");perdi(P);return true;}return false;};
     if(!_dopo900&&_fallo900())return;
@@ -1101,15 +1115,15 @@ function creaMotorePossesso(cfg){
        ancora a 0,50x. Nel calcio vero da dentro l'area si passa eccome, e la direttiva del motore dice
        che gli eventi sono CONSEGUENZE di una scelta, non l'esito ordinario dell'essere in una zona.
        Le quote scendono e cio' che si toglie al tiro torna al passaggio, che e' la voce affamata. */
-    const _t950=(typeof window!=='undefined'&&window&&window.__CPM_NO950);
-    let pTiro=(zona==="area"?(_t950?0.85:((typeof window!=="undefined"&&window&&window.__CPM_NO_TIRI23)?0.55:0.30)):zona==="limite"?(_t950?0.45:0.30):zona==="trequarti"?(_t950?0.12:0.08):0)*_cad936();
+    const _t950=(_W14.__CPM_NO950);
+    let pTiro=(zona==="area"?(_t950?0.85:((_W14.__CPM_NO_TIRI23)?0.55:0.30)):zona==="limite"?(_t950?0.45:0.30):zona==="trequarti"?(_t950?0.12:0.08):0)*_cad936();
     pTiro*=(1+0.35*att);pTiro*=_f226(l);pTiro*=1+K259.tiro*_esp259(l);/* [PO-226] la scelta dell'eroe sull'ordine del mister. Rosso __CPM_NO_INT226 */if(V2)pTiro*=K2.pTiro*Math.exp(K2.forzaTiro*vantDi(l));if(press<2.4)pTiro*=0.6;if(verso)pTiro*=0.3;
     /* [24/09 POC — BRAIN «PARTITA VERA», secondo difetto misurato] SI TIRA TROPPO DA FUORI. Banco 10 partite: tiri dal limite
        65 %, trequarti 18 %, area 16 % (anche contando l'area vera, 40 m di larghezza: 16 %) e 17,4 tiri a squadra. In Premier
        League 2024-25 i tiri da fuori sono il 31,7 % (8,3 a partita, Opta Analyst): la conclusione nasce in area. Qui il tiro
        al limite e dalla trequarti diventa un'eccezione (x0,40 e x0,30): chi arriva al limite passa o entra, e il tiro resta
        pieno in area. Rosso __CPM_NO_TIRI23. */
-    if(!(typeof window!=='undefined'&&window&&window.__CPM_NO_TIRI23)&&!golReq){if(zona==="limite")pTiro*=0.40;else if(zona==="trequarti")pTiro*=0.30;}
+    if(!(_W14.__CPM_NO_TIRI23)&&!golReq){if(zona==="limite")pTiro*=0.40;else if(zona==="trequarti")pTiro*=0.30;}
     /* [7.884.0 — IL TIRO GUARDA L'ANGOLO. MISURATO al banco (48 partite, che cosa fa il portatore banda
        per banda): sotto 70 il portatore controlla, passa e conduce; appena supera 70 il 35 % delle sue
        decisioni e' un TIRO (tiroGol 20 % + tiro 15 %) e la conduzione crolla dal 16 al 10 %. Oltre
@@ -1121,7 +1135,7 @@ function creaMotorePossesso(cfg){
        Qui non si abbassa una costante: si aggiunge la grandezza che mancava. Dal fondo non si tira —
        si mette in mezzo o si rientra — e piu' si e' larghi meno la porta e' un bersaglio. Dentro il
        corridoio centrale (|y-50| <= 12) nulla cambia. Rosso appaiato: __CPM_NO884. */
-    {const _no884=(typeof window!=='undefined'&&window&&window.__CPM_NO884);
+    {const _no884=(_W14.__CPM_NO884);
      if(!_no884&&zona!=="area"){const _lar=Math.abs(P.y-50);
        if(_lar>12)pTiro*=Math.max(0.12,1-(_lar-12)/26);}}
     /* [7.888.0 — DAL LIMITE SI TIRA QUANDO NON SI PUO' ENTRARE.
@@ -1132,7 +1146,7 @@ function creaMotorePossesso(cfg){
        PRIMA di sapere se ha strada per entrare in area. Non si abbassa la probabilita' del limite:
        le si da' l'informazione che le mancava. Con la strada libera davanti si entra; murati, si
        calcia. Rosso appaiato: __CPM_NO888. */
-    {const _no888=(typeof window!=='undefined'&&window&&window.__CPM_NO888);
+    {const _no888=(_W14.__CPM_NO888);
      if(!_no888&&zona==="limite"&&!golReq){const _sp888=spazioAvanti(P);
        if(_sp888>=4)pTiro*=0.35;else if(_sp888>=2)pTiro*=0.6;}}
     /* [v2] L'IMPAZIENZA: piu' minuti senza tirare, piu' si cerca la conclusione. Misurato: gli 0-0 erano partite «morte» (16 tiri, xG 1,25
@@ -1160,7 +1174,7 @@ function creaMotorePossesso(cfg){
        questi tre contatori dicono quale delle tre manca, invece di farlo indovinare. */
     if(!golReq&&adv>=72)ramo("cross_avanti");
     if(!golReq&&adv>=72&&largo)ramo("cross_largo");
-    if(!golReq&&adv>=72&&largo&&rnd()<((typeof window!=="undefined"&&window&&window.__CPM_NO_CROSS23)?0.55:0.40)){/* [24/09 POC] cross mirati: frequenza 0,55 -> 0,40 per non gonfiare tiri e colpi di testa */if(_ricicla228(P))return;let R=null,bs=-1e9;for(const q of g){if(!mio(q,l)||q.i===P.i||q.gk)continue;const aq=advDi(q.x,l);if(aq<(V2?66:78)||Math.abs(q.y-50)>(V2?28:20))continue;const sc=aq+(q.eroe?4:0)+_bonusCross26(q,l)+rnd()*6;if(sc>bs){bs=sc;R=q;}}if(R){ramo("cross");cross(P,R);return;}ramo("cross_senzaRicevente");}
+    if(!golReq&&adv>=72&&largo&&rnd()<((_W14.__CPM_NO_CROSS23)?0.55:0.40)){/* [24/09 POC] cross mirati: frequenza 0,55 -> 0,40 per non gonfiare tiri e colpi di testa */if(_ricicla228(P))return;let R=null,bs=-1e9;for(const q of g){if(!mio(q,l)||q.i===P.i||q.gk)continue;const aq=advDi(q.x,l);if(aq<(V2?66:78)||Math.abs(q.y-50)>(V2?28:20))continue;const sc=aq+(q.eroe?4:0)+_bonusCross26(q,l)+rnd()*6;if(sc>bs){bs=sc;R=q;}}if(R){ramo("cross");cross(P,R);return;}ramo("cross_senzaRicevente");}
     if(verso&&!golReq){const dv=hyp(P.x,P.y,verso.x,verso.y);if(dv>10){let R=null,bs=1e9;for(const q of g){if(!mio(q,l)||q.i===P.i||q.gk)continue;const dq=hyp(q.x,q.y,verso.x,verso.y);const dd=hyp(q.x,q.y,P.x,P.y);if(dd<5||dd>40)continue;if(dq<bs){bs=dq;R=q;}}if(R&&bs<dv-4){passa(P,R,{sicuro:true});return;}}}
     /* [7.888 v2 — CHI ARRIVA AL LIMITE CON LA STRADA LIBERA PUO' ENTRARE.
        MISURATO al banco (48 partite, 188 conclusioni): trequarti 22 % · limite 61 % · area 17 %, cioe'
@@ -1171,7 +1185,7 @@ function creaMotorePossesso(cfg){
        puo' solo passare o calciare — e nell'area non ci entra mai nessuno palla al piede.
        Qui la conduzione resta come prima, MA chi e' al limite con la strada davvero libera (spazio >= 4)
        puo' portarla dentro anche oltre il terzo tick, fino ad avanzamento 90. Rosso: __CPM_NO888. */
-    const _no888b=(typeof window!=='undefined'&&window&&window.__CPM_NO888);
+    const _no888b=(_W14.__CPM_NO888);
     const _entra888=!_no888b&&zona==="limite"&&spazio>=4&&adv<90;
     const pCond=(_entra888||(S.poss.t<=3&&adv<86))?((spazio>=2?(S.poss.t===2?0.55:0.32):(S.poss.t===2?0.40:0.20))+(golReq?0.10:0)+(P.eroe?0.08:0)+(_entra888?0.30:0)):0;
     if(rnd()<pCond){if(_appoggio228(P,adv,press))return;const _T23=(press<3&&S.tab)?S.tab[P.team]:null;if(_T23)_T23.dribbling++;/* [23/09 POC] conduzione con l'avversario addosso = dribbling tentato */
@@ -1180,7 +1194,7 @@ function creaMotorePossesso(cfg){
          36,7 % di media della Premier League 2025-26 (Opta Analyst). Ora con l'avversario addosso la riuscita dipende
          dall'uomo contro uomo — dribbling di chi porta palla contro fisico/posizionamento di chi difende, piu' lo spazio
          che ha davanti — con base ~42 %. Chi perde il duello: fallo subito (30 %) o palla persa. Rosso __CPM_NO_DRIB23. */
-      if(press<3&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_DRIB23)){
+      if(press<3&&!(_W14.__CPM_NO_DRIB23)){
         let _D=null,_dd=99;for(const q of g){if(!attivo(q)||q.team===P.team||q.gk)continue;const d=hyp(q.x,q.y,P.x,P.y);if(d<_dd){_dd=d;_D=q;}}
         const _a=attrsDi(P),_b=_D?attrsDi(_D):_a;
         const _pOk=clamp(0.42+((_a.dribbling+_a.velocità)/2-(_b.fisico+_b.posizionamento)/2)*0.012+(spazio>=2?0.08:-0.06)+(P.eroe?0.04:0),0.18,0.72);
@@ -1199,12 +1213,12 @@ function creaMotorePossesso(cfg){
     if(_aspetta345(P))return false;/* [giro 345 PO-376] chiesta la fascia, l'occasione aspetta che l'eroe ci sia arrivato */
     /* [7.999.13] come le scene della partita vera: almeno 12 minuti fra due occasioni e al massimo 6 a partita (prima 5 minuti e nessun tetto:
        fino a 13 occasioni, 13 tiri dell'eroe nella simulazione rapida). Rosso __CPM_NO_TIRO14 */
-    const _v14=!(typeof window!=='undefined'&&window&&window.__CPM_NO_TIRO14);
+    const _v14=!(_W14.__CPM_NO_TIRO14);
     /* [7.999.15 PO «perche' un tetto predefinito? le occasioni dovrebbero seguire l'andamento reale»] MISURATO sul tetto fisso
        (300 partite per incrocio di forza): 0-6 occasioni, tetto toccato nell'8-16% delle gare. Via il 6: il ritmo segue il
        punteggio — 12' di base, 9' se la squadra dell'eroe e' sotto nella ripresa (spinge), 16' se conduce di 2+ (gestisce).
        Il limite resta la fisica della partita: palla all'eroe nell'ultimo terzo. Rosso __CPM_NO_DIN15 = tetto fisso 7.999.13 */
-    const _din15=_v14&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_DIN15);
+    const _din15=_v14&&!(_W14.__CPM_NO_DIN15);
     const _g221=!!cfg.brainLive&&!(typeof window!=='undefined'&&window&&(window.__CPM_NO_221||window.__CPM_NO_GAP221));/* solo la partita vissuta: la simulazione rapida resta al suo passo (brain-202 A: il talento alzava i gol 1,19 volte invece di >=1,2 col passo nuovo anche in simulazione) *//* [7.999.156 PO-221, decisione PO 09/10] 16' fra due occasioni invece di 12' (sotto nella ripresa 13', avanti di 2+ 20'): le scene erano 9,2 a partita, obiettivo 5-7 */
     let _gap=_v14?(_g221?16:12):5;if(_din15){const _o=P.team==="home"?"away":"home",_df=(S.conta.gol[P.team]|0)-(S.conta.gol[_o]|0);
       if(_df<0&&S.min>=46)_gap=_g221?13:9;else if(_df>=2)_gap=_g221?20:16;}
@@ -1214,7 +1228,7 @@ function creaMotorePossesso(cfg){
        Finche' la promessa e' aperta la palla buona e' quella ricevuta dalla trequarti (56). Valore di progetto dichiarato. */
     /* [7.999.172] SPENTA per decisione (DECISIONI 17/10, giri 50-57): il PO ha approvato le interazioni 2D col mister (PO-226 VERIFICATO)
        e il giro 52 non doveva cambiarle. Il codice resta; per riaccenderla in prova: window.__CPM_SI_PROM52=1. */
-    const _soglia52=((typeof window!=='undefined'&&window&&window.__CPM_SI_PROM52)&&S.richieste.s259&&S.richieste.s259.cerca&&!(typeof window!=='undefined'&&window&&(window.__CPM_NO_PROM52||window.__CPM_NO_PROM44)))?56:64;
+    const _soglia52=((_W14.__CPM_SI_PROM52)&&S.richieste.s259&&S.richieste.s259.cerca&&!(typeof window!=='undefined'&&window&&(window.__CPM_NO_PROM52||window.__CPM_NO_PROM44)))?56:64;
     return advDi(P.x,P.team)>=_soglia52&&(S.min-(S._ultOccV2==null?-99:S._ultOccV2))>=_gap&&(!_v14||_din15||(S._nOccV2|0)<6);}
   /* la scelta automatica: la giocata che il profilo dell'eroe rende piu' sensata in quel punto. Regola MIA, dichiarata */
   function sceltaAutoV2(P){const l=P.team,adv=advDi(P.x,l),zona=zonaDi(adv,P.y),press=pressioneSu(P),spazio=spazioAvanti(P);
@@ -1262,7 +1276,7 @@ function creaMotorePossesso(cfg){
      La partita vissuta (brainLive) non passa di qui. */
   const _x158=(k)=>!!(typeof window!=='undefined'&&window&&window[k]);
   const _o158=()=>!!cfg.occasioniV2&&!cfg.brainLive&&!_x158('__CPM_NO_G158')&&!_x158('__CPM_NO_G158O');
-  const _res158=()=>(_x158('__CPM_NO_221')||_x158('__CPM_NO_RES221'))?1:((typeof window!=='undefined'&&window&&window.__CPM_RES221_K!=null)?+window.__CPM_RES221_K:1.8);
+  const _res158=()=>(_x158('__CPM_NO_221')||_x158('__CPM_NO_RES221'))?1:((_W14.__CPM_RES221_K!=null)?+window.__CPM_RES221_K:1.8);
   function _assist158(P,alta){const l=P.team;let R=null,bs=-1e9;for(const q of g){if(!mio(q,l)||q.i===P.i||q.gk||!attivo(q))continue;const aq=advDi(q.x,l);if(aq<78||Math.abs(q.y-50)>20)continue;const dq=hyp(q.x,q.y,P.x,P.y);if(dq<3)continue;const s2=aq-Math.abs(q.y-50)*0.3-corsiaLibera(P.x,P.y,q.x,q.y,l)*6;if(s2>bs){bs=s2;R=q;}}
     if(!R)return false;/* nessun compagno gia' in area (avanzamento >= 78, entro 20 dal centro: la soglia dei cross del motore): resta il passaggio di prima */
     let D=null,dd=99;for(const q of g){if(!attivo(q)||q.team===l||q.gk)continue;const d=hyp(q.x,q.y,P.x,P.y);if(d<dd){dd=d;D=q;}}
@@ -1277,13 +1291,13 @@ function creaMotorePossesso(cfg){
     const R=p.ricevente!=null?g[p.ricevente]:null;
     if(p.tipo==="passaggio"&&R&&attivo(R)){const _k=Math.pow(0.5,_dt);p.a.x=clamp(R.x+(p.a.x-R.x)*_k,2,98);p.a.y=clamp(R.y+(p.a.y-R.y)*_k,3,97);}
     /* [24/09 POC — BRAIN] sul cross il ricevente ATTACCA il punto d'arrivo (nessun sorteggio). Rosso __CPM_NO_CROSS23. [7.984] corsa 40 -> 20 u/min: sommata al driver di formazione superava il tetto dei «passi umani» di test:logic (12,7u per battito contro 12) — difetto latente dalla 7.980, emerso quando meno falli hanno cambiato la partita di prova */
-    if(p.tipo==="cross"&&R&&attivo(R)&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_CROSS23)){const dx=p.a.x-R.x,dy=p.a.y-R.y,dd=Math.hypot(dx,dy),st=Math.min(dd,20*_dt);if(dd>0.01){R.x+=dx/dd*st;R.y+=dy/dd*st;}
+    if(p.tipo==="cross"&&R&&attivo(R)&&!(_W14.__CPM_NO_CROSS23)){const dx=p.a.x-R.x,dy=p.a.y-R.y,dd=Math.hypot(dx,dy),st=Math.min(dd,20*_dt);if(dd>0.01){R.x+=dx/dd*st;R.y+=dy/dd*st;}
       /* e il difensore piu' vicino al punto d'arrivo lo va a contendere, alla stessa corsa */const _Dm=piuVicino(p.a.x,p.a.y,altro(p.lato),{noGk:true});if(_Dm&&_Dm.p){const Dq=_Dm.p,ex=p.a.x-Dq.x,ey=p.a.y-Dq.y,ed=Math.hypot(ex,ey),es=Math.min(ed,20*_dt);if(ed>0.01){Dq.x+=ex/ed*es;Dq.y+=ey/ed*es;}}}
     const dx=p.a.x-S.palla.x,dy=p.a.y-S.palla.y,dd=Math.hypot(dx,dy);
     const passo=Math.min(dd,p.v*_dt);
     let arrivato=false;
     if(p.icpt!=null){const tot=hyp(p.da.x,p.da.y,p.a.x,p.a.y)||1;const fatto=hyp(p.da.x,p.da.y,S.palla.x,S.palla.y);const frazDopo=(fatto+passo)/tot;
-      if(frazDopo>=p.icptA){const W=g[p.icpt];const ix=p.da.x+(p.a.x-p.da.x)*p.icptA,iy=p.da.y+(p.a.y-p.da.y)*p.icptA;if(W&&attivo(W)&&hyp(W.x,W.y,ix,iy)<=((typeof window!=='undefined'&&window.__CPM_NO923)?4.5:7)){/* [7.923] da 4,5 a 7: il difensore ALLUNGA la gamba, non aspetta che il pallone gli arrivi addosso */W.x=clamp(ix,2,98);W.y=clamp(iy,3,97);S.conta.intercetti++;ev("intercetto",{chi:chi(W),da:chi(g[p.ultimoPassatore]),x:+ix.toFixed(1),y:+iy.toFixed(1)});tenuta(W,null);return;}}}
+      if(frazDopo>=p.icptA){const W=g[p.icpt];const ix=p.da.x+(p.a.x-p.da.x)*p.icptA,iy=p.da.y+(p.a.y-p.da.y)*p.icptA;if(W&&attivo(W)&&hyp(W.x,W.y,ix,iy)<=((_W14.__CPM_NO923)?4.5:7)){/* [7.923] da 4,5 a 7: il difensore ALLUNGA la gamba, non aspetta che il pallone gli arrivi addosso */W.x=clamp(ix,2,98);W.y=clamp(iy,3,97);S.conta.intercetti++;ev("intercetto",{chi:chi(W),da:chi(g[p.ultimoPassatore]),x:+ix.toFixed(1),y:+iy.toFixed(1)});tenuta(W,null);return;}}}
     if(dd<=p.v*_dt+0.01){S.palla.x=p.a.x;S.palla.y=p.a.y;arrivato=true;}
     else{S.palla.x+=dx/dd*passo;S.palla.y+=dy/dd*passo;}
     if(!arrivato){if(p.t>=4-1e-9){libero(S.palla.x,S.palla.y);}return;}
@@ -1330,7 +1344,7 @@ function creaMotorePossesso(cfg){
      di prima sale da avanzamento 67 a 70 (mai oltre: a 71-72 tiri -6/-18 %, si entra nella zona del limite).
      MISURATO (3.000 partite per braccio, statistiche-228): gol dell'eroe 0,123 -> 0,126 (+2,7 %), suoi tiri 0,48 -> 0,47;
      senza questa regola 0,123 -> 0,121 / 0,134 -> 0,115 su due serie da 1.500 (fino a -14 %). */
-  function _eroeDavanti228(P,adv){if(adv<56||(typeof window!=='undefined'&&window&&window.__CPM_NO_EROE228))return false;/* [giro 16] __CPM_NO_EROE228: rosso della sola regola eroe-davanti (prova che statistiche-228 morde sui tiri dell'eroe) */const H=g[HERO];if(!H||H===P||H.team!==P.team||!attivo(H)||advDi(H.x,P.team)<adv-3)return false;
+  function _eroeDavanti228(P,adv){if(adv<56||(_W14.__CPM_NO_EROE228))return false;/* [giro 16] __CPM_NO_EROE228: rosso della sola regola eroe-davanti (prova che statistiche-228 morde sui tiri dell'eroe) */const H=g[HERO];if(!H||H===P||H.team!==P.team||!attivo(H)||advDi(H.x,P.team)<adv-3)return false;
     const d=hyp(H.x,H.y,P.x,P.y);return d>=5&&d<=46;}
   function _appoggio228(P,adv,press){if(_no228()||P.eroe||adv>=_KV228().adv||press<3||_eroeDavanti228(P,adv))return false;const Q=_compagno228(P,_K228.cfw);if(!Q)return false;
     ramo("appoggio228");passa(P,Q,{circ228:true});return true;}
@@ -1350,7 +1364,7 @@ function creaMotorePossesso(cfg){
        1,45 per squadra contro i 4,9 veri. Nel calcio vero il corner nasce quasi sempre da una deviazione: un
        tiro murato che sbatte sul difensore e finisce sul fondo, un palo che rimbalza fuori, una spazzata di
        testa in angolo. Qui il tiro MURATO e il PALO possono finire in angolo, come succede in campo. */
-    const _no913c=(typeof window!=='undefined'&&window&&window.__CPM_NO913);
+    const _no913c=(_W14.__CPM_NO913);
     if(out==="post"){ev("palo",{chi:chi(P)});if(!_no913c&&rnd()<0.34){fuoriCampo(S.palla.x,S.palla.y,l,"corner");return;}libero(xDa(93,l),clamp(S.palla.y+(rnd()-0.5)*14,30,70));return;}
     if(out==="blocked"){const m=piuVicino(S.palla.x,S.palla.y,altro(l),{noGk:true});ev("murato",{chi:chi(m?m.p:null),su:chi(P)});
       if(!_no913c&&rnd()<(V2?K2.cornerMurato:0.40)){fuoriCampo(S.palla.x,S.palla.y,l,"corner");return;}/* [7.913 A8] la deviazione in angolo */
@@ -1369,7 +1383,7 @@ function creaMotorePossesso(cfg){
       if(D.d<4)ramo("spazz_difVicino"); else if(D.d<8)ramo("spazz_dif4_8"); else ramo("spazz_difLontano");}
     else ramo("spazz_nessunDif");
     if(dif&&(!att||rnd()<0.5)){dif.x=S.palla.x;dif.y=S.palla.y;const corner=rnd()<(V2?K2.cornerSpazzata:0.30);const _lat=!corner&&rnd()<0.20;ev("spazzata",{chi:chi(dif),corner});if(corner)fuoriCampo(S.palla.x,S.palla.y,l,"corner");else if(_lat){/* [7.878] la spazzata finisce spesso in rimessa laterale */fuoriCampo(clamp(S.palla.x-dirDi(l)*(6+rnd()*10),6,94),S.palla.y,l,"throw");return;}else libero(clamp(S.palla.x-dirDi(l)*(14+rnd()*10),4,96),clamp(S.palla.y+(rnd()-0.5)*30,6,94));return;}
-    if(att){att.x=S.palla.x;att.y=S.palla.y;if(!_eroeNonTira14(att)&&rnd()<((typeof window!=="undefined"&&window&&window.__CPM_NO_CROSS23)?0.62:((typeof window!=="undefined"&&window&&window.__CPM_NO_TESTA24)?0.24:0.16))){tira(att,{intent:"header"});return;}/* [7.987] 0,24 -> 0,16 insieme alla mira (sola, toglieva anche tiri in porta). Rosso __CPM_NO_TESTA24 *//* [24/09 POC] con cross mirati la conclusione di testa immediata scende 0,62 -> 0,38: spesso si controlla */tenuta(att,null);ev("ricezione",{chi:chi(att),kind:"cross"});return;}
+    if(att){att.x=S.palla.x;att.y=S.palla.y;if(!_eroeNonTira14(att)&&rnd()<((_W14.__CPM_NO_CROSS23)?0.62:((_W14.__CPM_NO_TESTA24)?0.24:0.16))){tira(att,{intent:"header"});return;}/* [7.987] 0,24 -> 0,16 insieme alla mira (sola, toglieva anche tiri in porta). Rosso __CPM_NO_TESTA24 *//* [24/09 POC] con cross mirati la conclusione di testa immediata scende 0,62 -> 0,38: spesso si controlla */tenuta(att,null);ev("ricezione",{chi:chi(att),kind:"cross"});return;}
     const gk=portiereDi(altro(l));if(hyp(gk.x,gk.y,S.palla.x,S.palla.y)<9){ev("presa",{gk:chi(gk)});gk.x=xDa(5,altro(l));gk.y=clamp(S.palla.y,42,58);tenuta(gk,null);return;}
     libero(S.palla.x,S.palla.y);
   }
@@ -1384,11 +1398,11 @@ function creaMotorePossesso(cfg){
      all'eroe rigori e punizioni senza scena (misurato: 0 rigori e 0 punizioni fra le scene di 6 partite). Ora, se il battitore e'
      l'eroe e il live lo chiede, il brain dichiara l'occasione con la sua origine e ASPETTA la scena col pallone sul punto (tetto 40
      passi: se la scena non si apre, calcia lui come prima). Il pallone fermo sul dischetto non genera tiri spuri. Rosso __CPM_NO_PIAZ27. */
-  const _piaz27=(f,T,kind)=>{if(!T||!T.eroe||(!S.richieste.piazzati&&!(f&&f._o27&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G139)))||S.scena||(typeof window!=='undefined'&&window&&window.__CPM_NO_PIAZ27))return false;
+  const _piaz27=(f,T,kind)=>{if(!T||!T.eroe||(!S.richieste.piazzati&&!(f&&f._o27&&!(_W14.__CPM_NO_G139)))||S.scena||(_W14.__CPM_NO_PIAZ27))return false;
     if(!f._o27){f._o27=1;S.conta.occEroe=(S.conta.occEroe|0)+1;const l=T.team;const K=g.find(q=>q.gk&&q.team===altro(l)&&attivo(q))||null;
       ev("occasione_eroe",{chi:chi(T),zona:zonaDi(advDi(f.x,l),f.y),press:0,x:+f.x.toFixed(1),y:+f.y.toFixed(1),chiesto:null,attese:0,tipo:kind,origine:{kind,chi:chi(T),x:+f.x.toFixed(1),y:+f.y.toFixed(1)},finestra:false,liberi:0,cast:{ricevente:null,difensore:null,portiere:chi(K)}});return true;}
-    if(typeof window!=='undefined'&&window&&window.__CPM_PROVA_GIACALCIATO204&&window.__CPM_PROVA_GIACALCIATO1040&&f._o27>=3)return false;/* [giro 1040] SOLO STRUMENTO DI PROVA del ramo «gia' calciato» (giro 204): il motore calcia al terzo passo, prima che la scena possa aprirsi. Dal giro 204 la scena del rigore si apre entro i 40 passi anche senza ponte, e la sola assenza del ponte non provocava piu' il ramo (piazzato-204 non giudicato in CI e sul banco) */
-    if(f._o27<40||(f._acc94&&f._o27<400&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_C3D2))||(f._p191&&f._o27<f._p191&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G191A))){f._o27++;return true;}return false;};/* [giro 191 PO-399] _p191: il PONTE — il live ha fatto suo il piazzato come fatto corrente ma non ha potuto inserirlo subito (tetto): il motore aspetta ancora fino al passo _p191 perche' la scena si apra al battito dopo *//* [giro 94 D2] _acc94: il live ha accettato la scena (inserita): il motore la aspetta, non calcia lui dopo 40 passi (tetto di sicurezza 400) */
+    if(_W14.__CPM_PROVA_GIACALCIATO204&&window.__CPM_PROVA_GIACALCIATO1040&&f._o27>=3)return false;/* [giro 1040] SOLO STRUMENTO DI PROVA del ramo «gia' calciato» (giro 204): il motore calcia al terzo passo, prima che la scena possa aprirsi. Dal giro 204 la scena del rigore si apre entro i 40 passi anche senza ponte, e la sola assenza del ponte non provocava piu' il ramo (piazzato-204 non giudicato in CI e sul banco) */
+    if(f._o27<40||(f._acc94&&f._o27<400&&!(_W14.__CPM_NO_C3D2))||(f._p191&&f._o27<f._p191&&!(_W14.__CPM_NO_G191A))){f._o27++;return true;}return false;};/* [giro 191 PO-399] _p191: il PONTE — il live ha fatto suo il piazzato come fatto corrente ma non ha potuto inserirlo subito (tetto): il motore aspetta ancora fino al passo _p191 perche' la scena si apra al battito dopo *//* [giro 94 D2] _acc94: il live ha accettato la scena (inserita): il motore la aspetta, non calcia lui dopo 40 passi (tetto di sicurezza 400) */
   /* [giro 139] UN RIGORE GIA' OFFERTO ALLA SCENA NON LO CALCIA IL MOTORE PERCHE' LA RICHIESTA SI E' SPENTA. MISURATO (sonda-rigore-139,
      partita «k1d-11» seme 12, 2 su 2 identiche): rigore all'88', occasione d'eroe all'89'; il live spegne i piazzati dell'eroe dal 90'
      (origini(...,nx<=89)) e al battito del 90' inserisce la scena: ma nello stesso battito _piaz27 trovava la richiesta spenta e restituiva
@@ -1403,15 +1417,15 @@ function creaMotorePossesso(cfg){
     if(f.kind==="throw"){const T=(B0&&attivo(B0))?{p:B0}:piuVicino(f.x,f.y,l,{noGk:true});if(!T){libero(f.x,f.y);return;}T.p.x=f.x;T.p.y=clamp(f.y,2,98);S.fermo=null;const R=scegliRicevente(T.p,{})||(piuVicino(f.x,f.y,l,{noGk:true,escl:T.p.i})||{}).p;ev("battuta",{kind:"throw",chi:chi(T.p)});if(R){S.palla.x=f.x;S.palla.y=f.y;passa(T.p,R,{sicuro:true,kind:"corto"});}else tenuta(T.p,null);return;}
     if(f.kind==="goal_kick"){const gk=portiereDi(l);gk.x=f.x;gk.y=f.y;S.fermo=null;ev("battuta",{kind:"goal_kick",chi:chi(gk)});S.palla.x=f.x;S.palla.y=f.y;const R=scegliRicevente(gk,{});if(R)passa(gk,R,{sicuro:true,kind:hyp(R.x,R.y,gk.x,gk.y)>26?"lancio":"corto"});else tenuta(gk,null);return;}
     if(f.kind==="corner"){const T=(B0&&attivo(B0))?{p:B0}:piuVicino(f.x,f.y,l,{noGk:true});if(!T){libero(f.x,f.y);return;}T.p.x=f.x;T.p.y=f.y;S.fermo=null;S.palla.x=f.x;S.palla.y=f.y;let R=null,bs=-1e9;for(const q of g){if(!mio(q,l)||q.i===T.p.i||q.gk)continue;const sc=advDi(q.x,l)-Math.abs(q.y-50)*0.5+(q.eroe?3:0)+_bonusCross26(q,l)+rnd()*5;if(sc>bs){bs=sc;R=q;}}ev("battuta",{kind:"corner",chi:chi(T.p)});cross(T.p,R,{corner:true});return;}
-    if(f.kind==="pen"){const T=(B0&&attivo(B0))?B0:null;if(!T){libero(f.x,f.y);return;}if(T.eroe&&S.noPiaz94!=null&&(S.min|0)<S.noPiaz94&&!(typeof window!=="undefined"&&window&&window.__CPM_NO_C3D2)){S.fermo=null;const K94=portiereDi(altro(l));if(K94){S.palla.x=K94.x;S.palla.y=K94.y;tenuta(K94,null);}return;}/* [giro 94 D2] niente secondo rigore dell'eroe dopo quello giocato in scena */if(_piaz27(f,T,"rigore"))return;if(T.eroe&&_g154()){const _s416=(_g416m()&&_R257.sec&&!_R257.sec.eroe)?g.find(q=>_sec416(q)&&mio(q,l)&&attivo(q)&&!q.gk):null;/* [PO-416] fuori scena tira il SECONDO della gerarchia, non il piu' vicino */const _c154=_s416?{p:_s416}:piuVicino(f.x,f.y,l,{noGk:true,escl:T.i});if(_c154){S.conta.g154=(S.conta.g154|0)+1;return _rig154(f,_c154.p,l);}}/* [giro 154] fuori scena il rigore lo batte un compagno */T.x=f.x-dirDi(l)*1.5;T.y=f.y;S.fermo=null;S.palla.x=f.x;S.palla.y=f.y;ev("battuta",{kind:"pen",chi:chi(T)});tira(T,{intent:"penalty"});return;}
+    if(f.kind==="pen"){const T=(B0&&attivo(B0))?B0:null;if(!T){libero(f.x,f.y);return;}if(T.eroe&&S.noPiaz94!=null&&(S.min|0)<S.noPiaz94&&!(_W14.__CPM_NO_C3D2)){S.fermo=null;const K94=portiereDi(altro(l));if(K94){S.palla.x=K94.x;S.palla.y=K94.y;tenuta(K94,null);}return;}/* [giro 94 D2] niente secondo rigore dell'eroe dopo quello giocato in scena */if(_piaz27(f,T,"rigore"))return;if(T.eroe&&_g154()){const _s416=(_g416m()&&_R257.sec&&!_R257.sec.eroe)?g.find(q=>_sec416(q)&&mio(q,l)&&attivo(q)&&!q.gk):null;/* [PO-416] fuori scena tira il SECONDO della gerarchia, non il piu' vicino */const _c154=_s416?{p:_s416}:piuVicino(f.x,f.y,l,{noGk:true,escl:T.i});if(_c154){S.conta.g154=(S.conta.g154|0)+1;return _rig154(f,_c154.p,l);}}/* [giro 154] fuori scena il rigore lo batte un compagno */T.x=f.x-dirDi(l)*1.5;T.y=f.y;S.fermo=null;S.palla.x=f.x;S.palla.y=f.y;ev("battuta",{kind:"pen",chi:chi(T)});tira(T,{intent:"penalty"});return;}
     /* punizione */
-    const _tir27=advDi(f.x,l)>=78&&Math.abs(f.y-50)<=18;const _dPun=_battPun(f.x,f.y,l);if(_dPun)S.conta.pun=(S.conta.pun|0)+1;/* [giro PUN] senza il premio la punizione vicino all'area la batte il punizionista */const _H27=_tir27&&!_dPun&&S.richieste.piazzati&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_PIAZ27)?g.find(q=>q.eroe&&q.team===l&&attivo(q)):null;/* [7.999.27] dal limite, tirabile: la batte l'eroe */
+    const _tir27=advDi(f.x,l)>=78&&Math.abs(f.y-50)<=18;const _dPun=_battPun(f.x,f.y,l);if(_dPun)S.conta.pun=(S.conta.pun|0)+1;/* [giro PUN] senza il premio la punizione vicino all'area la batte il punizionista */const _H27=_tir27&&!_dPun&&S.richieste.piazzati&&!(_W14.__CPM_NO_PIAZ27)?g.find(q=>q.eroe&&q.team===l&&attivo(q)):null;/* [7.999.27] dal limite, tirabile: la batte l'eroe */
     const T=(_dPun?{p:_dPun}:null)||(_H27?{p:_H27}:null)||((B0&&attivo(B0))?{p:B0}:piuVicino(f.x,f.y,l,{noGk:true}));if(!T){libero(f.x,f.y);return;}if(_tir27&&_piaz27(f,T.p,"punizione"))return;if(_tir27&&T.p.eroe&&_g154()){const _c154=piuVicino(f.x,f.y,l,{noGk:true,escl:T.p.i});if(_c154){S.conta.g154=(S.conta.g154|0)+1;T.p=_c154.p;}}/* [giro 154] fuori scena la punizione dal limite la batte un compagno */T.p.x=f.x-dirDi(l)*1.2;T.p.y=f.y;S.fermo=null;S.palla.x=f.x;S.palla.y=f.y;
     const adv=advDi(f.x,l);ev("battuta",{kind:"foul",chi:chi(T.p),adv:+adv.toFixed(0)});
     /* [24/09 POC — BRAIN] LA PUNIZIONE DAL LIMITE NON E' SEMPRE UN TIRO. Banco 10 partite: 87 tiri su 236 (37 %) erano punizioni
        dirette, perche' ogni fallo oltre 72 di avanzamento e centrale diventava tiro al 70 %. Ora il tiro diretto si prova solo da
        vicino e centrale (>= 78 e entro 18: 45 %), altrimenti la palla va in mezzo o si gioca corta. Rosso __CPM_NO_PUNIZ23. */
-    const _p23=(typeof window!=='undefined'&&window&&window.__CPM_NO_PUNIZ23)?((adv>=72&&Math.abs(f.y-50)<=26)?0.7:0):((adv>=78&&Math.abs(f.y-50)<=18)?0.45:0);
+    const _p23=(_W14.__CPM_NO_PUNIZ23)?((adv>=72&&Math.abs(f.y-50)<=26)?0.7:0):((adv>=78&&Math.abs(f.y-50)<=18)?0.45:0);
     if(_p23>0&&rnd()<_p23){tira(T.p,{intent:"freekick"});return;}
     if(adv>=62&&rnd()<0.5){let R=null,bs=-1e9;for(const q of g){if(!mio(q,l)||q.i===T.p.i||q.gk)continue;const aq=advDi(q.x,l);if(aq<76&&!_bonusCross26(q,l))continue;const sc=aq+_bonusCross26(q,l)+rnd()*6;if(sc>bs){bs=sc;R=q;}}if(R){cross(T.p,R,{punizione:true});return;}}
     const R=scegliRicevente(T.p,{});if(R)passa(T.p,R,{sicuro:true});else tenuta(T.p,null);
@@ -1422,7 +1436,7 @@ function creaMotorePossesso(cfg){
     const l=k.lato;let A=null,B=null,da=1e9,db=1e9;for(const q of g){if(!mio(q,l)||q.gk)continue;const d=hyp(q.x,q.y,50,50);if(d<da){db=da;B=A;da=d;A=q;}else if(d<db){db=d;B=q;}}
     if(!A){libero(50,50);return;}
     if(hyp(A.x,A.y,50,50)>6&&k.t<5)return;
-    if(cfg.brainLive&&typeof window!=='undefined'&&window&&window.__CPM_REC){try{const W=(window.__CPM_KO27=window.__CPM_KO27||[]);if(W.length<40)W.push({lato:k.lato,t:k.t,hold:k.hold||2,fuori:g.filter(q=>attivo(q)&&!q.gk&&(q.team===HOME?q.x>51:q.x<49)).length,eroe:[Math.round(g[HERO].x),Math.round(g[HERO].y)]});}catch(_e27){}}/* [giro 27] testimone alla BATTUTA, solo il motore della partita vera (il banco non passa brainLive): quanti di movimento nella meta' sbagliata */
+    if(cfg.brainLive&&_W14.__CPM_REC){try{const W=(window.__CPM_KO27=window.__CPM_KO27||[]);if(W.length<40)W.push({lato:k.lato,t:k.t,hold:k.hold||2,fuori:g.filter(q=>attivo(q)&&!q.gk&&(q.team===HOME?q.x>51:q.x<49)).length,eroe:[Math.round(g[HERO].x),Math.round(g[HERO].y)]});}catch(_e27){}}/* [giro 27] testimone alla BATTUTA, solo il motore della partita vera (il banco non passa brainLive): quanti di movimento nella meta' sbagliata */
     A.x=50-dirDi(l)*0.8;A.y=50;if(B&&hyp(B.x,B.y,50,50)<=8){B.x=50-dirDi(l)*3;B.y=53;}else B=null;
     S.poss.padrone=A.i;S.poss.stato="tenuta";ev("calcio_inizio",{chi:chi(A),lato:l});
     if(B)passa(A,B,{sicuro:true,kind:"appoggio"});else tenuta(A,null);
@@ -1441,7 +1455,7 @@ function creaMotorePossesso(cfg){
     S.inseguitore=ins?ins.i:null;
     /* appoggi: i due compagni piu' vicini al padrone, davanti a lui */
     /* [7.924 M1] IL SOSTEGNO SI FORMA MENTRE LA PALLA VIAGGIA, non dopo. Misurato: il sostegno esisteva solo con qualcuno che teneva il pallone (33 per cento del tempo) e il passaggio partiva subito dopo, quindi i compagni non facevano in tempo ad avvicinarsi — a 5 unita al minuto si spostano di mezza unita per battito. Ora il riferimento e il RICEVENTE quando la palla e in volo: i compagni si mettono a posto mentre arriva. */
-    const _m924=!(typeof window!=='undefined'&&window.__CPM_NO924);
+    const _m924=!(_W14.__CPM_NO924);
     const _rif924=padrone||((_m924&&st==="volo"&&S.poss.ricevente!=null)?g[S.poss.ricevente]:null);
     const app=[];if(_rif924&&(st==="tenuta"||(_m924&&st==="volo"))){const c=[];for(const q of g){if(!mio(q,l)||q.gk||q.i===_rif924.i)continue;if(q.eroe&&_l423())continue;/* [giro 423] l'eroe allargato dal mister non torna dentro a fare sostegno: misurato in partita vera (misura-423), con lui nel sostegno restava a 16-20 dal centro, senza a 26-28 */c.push({q,d:hyp(q.x,q.y,_rif924.x,_rif924.y)});}c.sort((a,b)=>a.d-b.d);for(let i=0;i<Math.min(_m924?3:2,c.length);i++)app.push(c[i].q);}
     const advB=advDi(bx,l);
@@ -1471,7 +1485,7 @@ function creaMotorePossesso(cfg){
            sulla soglia della trequarti. Con la scena chiesta e la squadra in possesso, l'eroe senza palla va dove quel tipo nasce:
            in area (conclusione), largo sul suo lato (fascia), al limite (spalle), fra le linee o piu' indietro (costruzione). */
         {const tq=!_EG&&S.richieste.scenaEroe&&S.richieste.scenaTipo;
-         if(tq&&p.eroe&&inPoss&&st!=="fermo"&&!(typeof window!=='undefined'&&window.__CPM_NO_B7POS)){
+         if(tq&&p.eroe&&inPoss&&st!=="fermo"&&!(_W14.__CPM_NO_B7POS)){
            if(tq==="conclusione"){tx=xDa(84,p.team);ty=50+(p.y>=50?6:-6);}
            else if(tq==="fascia"){tx=xDa(72,p.team);ty=p.y>=50?84:16;}
            else if(tq==="spalle"){tx=xDa(79,p.team);ty=50;}
@@ -1504,7 +1518,7 @@ function creaMotorePossesso(cfg){
            (0,35 contro 0,31). Quella revoca era sbagliata, e la sua spiegazione pure.
            MISURE APPAIATE, 48 partite, sonda ripetibile — cross in gioco aperto · condizione · occasioni
            senza ricevente:  rosso 0,31 · 3,15 · 58 %   |   v1 0,35 · 3,21 · 49 %   |   v2 0,48 · 3,19 · 43 %. */
-        {const _no883=(typeof window!=='undefined'&&window&&window.__CPM_NO883);
+        {const _no883=(_W14.__CPM_NO883);
          const _oppo=(by>50)?(sl.y<=50):(sl.y>=50);
          if(!_no883&&inPoss&&st!=="fermo"&&advB>=70&&Math.abs(by-50)>=20&&_oppo&&(p.rl==="AT"||p.rl==="MF")){
            const _po=(p.rl==="AT")?{a:85,y:(by>50?44:56)}:{a:80,y:50};
@@ -1518,7 +1532,7 @@ function creaMotorePossesso(cfg){
               ragione, ma per un altro motivo: misurava a una decisione al minuto una partita che se ne gioca
               undici. Sistemato quello (7.938) e tolto il teletrasporto del battitore, il tetto vero e' 12
               unita' PER BATTITO — 2,2 m/s — e la corsa in area ci sta sotto: 11 u/battito, 2,0 m/s. */
-           const _v939=(typeof window!=='undefined'&&window&&window.__CPM_NO939)?6:Math.min(60,12/(S.dt||1));/* [7.939 v2] META' della corsa massima: a 121 il pallone restava senza padrone il 57 % del tempo e la banda del guardiano ne chiede almeno il 60 — quella soglia non e' fra quelle che il PO ha autorizzato a toccare */
+           const _v939=(_W14.__CPM_NO939)?6:Math.min(60,12/(S.dt||1));/* [7.939 v2] META' della corsa massima: a 121 il pallone restava senza padrone il 57 % del tempo e la banda del guardiano ne chiede almeno il 60 — quella soglia non e' fra quelle che il PO ha autorizzato a toccare */
            if(advDi(tx,p.team)<_po.a-2){tx=xDa(_po.a,p.team);ty=_po.y;v=_v939;}}}
         /* [7.945 — SUL CROSS I DIFENSORI ATTACCANO IL PALLONE. Rosso __CPM_NO945]
            Le spazzate stavano a 0,17 contro 17 vere, e non per una taratura: l'unico punto che ne produce
@@ -1529,12 +1543,12 @@ function creaMotorePossesso(cfg){
            Qui i DUE difensori piu' vicini al punto d'arrivo ci vanno, con lo stesso passo concesso alla
            corsa in area (meta' del tetto del guardiano «un pallone, un padrone»), e solo mentre un cross
            e' davvero in volo verso la nostra meta' campo. */
-        if(!(typeof window!=='undefined'&&window&&window.__CPM_NO945)&&st==="volo"&&S.poss.tipo==="cross"
+        if(!(_W14.__CPM_NO945)&&st==="volo"&&S.poss.tipo==="cross"
                 &&p.team!==l&&!p.gk&&S.poss.a&&advDi(S.poss.a.x,p.team)<=30){
           const _bx=S.poss.a.x,_by=S.poss.a.y;
           let _rango=0;for(const q of g){if(q.team!==p.team||q.gk||!attivo(q)||q.i===p.i)continue;
             if(hyp(q.x,q.y,_bx,_by)<hyp(p.x,p.y,_bx,_by))_rango++;}
-          if(_rango<2){const _v945=(typeof window!=='undefined'&&window&&window.__CPM_NO945)?4.5:Math.min(60,12/(S.dt||1));
+          if(_rango<2){const _v945=(_W14.__CPM_NO945)?4.5:Math.min(60,12/(S.dt||1));
             tx=_bx;ty=_by;v=_v945;}
         }
       }
@@ -1586,7 +1600,11 @@ function creaMotorePossesso(cfg){
       else{p.x=clamp(p.x+dx/dd*v+jx,2,98);p.y=clamp(p.y+dy/dd*v+jy,3,97);}
     }
     /* anti-ammucchiata: due compagni mai a meno di 2,2u */
-for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=a+1;b<g.length;b++){const q=g[b];if(!attivo(q)||q.gk||q.team!==p.team)continue;const dd=hyp(p.x,p.y,q.x,q.y);if(dd<2.2&&dd>0.001){const push=(2.2-dd)/2;const ux=(q.x-p.x)/dd,uy=(q.y-p.y)/dd;if(q.i!==S.poss.padrone){q.x=clamp(q.x+ux*push,2,98);q.y=clamp(q.y+uy*push,3,97);}if(p.i!==S.poss.padrone){p.x=clamp(p.x-ux*push,2,98);p.y=clamp(p.y-uy*push,3,97);}}}}
+/* [giro 1336 PO-1563] la separazione guarda 231 coppie a sotto-tick (22 a minuto): chi e' in campo si chiede una volta sola per
+   giocatore (nessuno entra o esce durante muoviTutti) e due compagni lontani piu' di 2,3 su un asse non arrivano mai a 2,2,
+   quindi si saltano senza Math.hypot. Stesse coppie spinte, stessi numeri. Rosso __CPM_NO_G1336. */
+const _vA1336=_W14.__CPM_NO_G1336?null:g.map(attivo);
+for(let a=0;a<g.length;a++){const p=g[a];if(!(_vA1336?_vA1336[a]:attivo(p))||p.gk)continue;for(let b=a+1;b<g.length;b++){const q=g[b];if(_vA1336){if(q.team!==p.team||!_vA1336[b]||q.gk)continue;const _ex=q.x-p.x,_ey=q.y-p.y;if(_ex>2.3||_ex<-2.3||_ey>2.3||_ey<-2.3)continue;}else if(!attivo(q)||q.gk||q.team!==p.team)continue;const dd=hyp(p.x,p.y,q.x,q.y);if(dd<2.2&&dd>0.001){const push=(2.2-dd)/2;const ux=(q.x-p.x)/dd,uy=(q.y-p.y)/dd;if(q.i!==S.poss.padrone){q.x=clamp(q.x+ux*push,2,98);q.y=clamp(q.y+uy*push,3,97);}if(p.i!==S.poss.padrone){p.x=clamp(p.x-ux*push,2,98);p.y=clamp(p.y-uy*push,3,97);}}}}
     if(padrone&&st==="tenuta"){S.palla.x=clamp(padrone.x+d*0.5,0,100);S.palla.y=padrone.y;}
   }
 
@@ -1604,7 +1622,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
        12,35u qui) perche' nello stesso battito un giocatore puo' essere mosso da piu' routine (pilota generale, corse programmate,
        posizionamenti del piazzato) e i tetti erano per routine, non per uomo. Ora, chiunque l'abbia mosso, nessuno si sposta piu' di
        11,5u per battito (1/11 di minuto; il tetto scala con dt). Rosso __CPM_NO_PASSO24. */
-    const _cap24=!(typeof window!=='undefined'&&window&&window.__CPM_NO_PASSO24);const _p0x=_cap24?g.map(q=>q.x):null,_p0y=_cap24?g.map(q=>q.y):null;
+    const _cap24=!(_W14.__CPM_NO_PASSO24);const _p0x=_cap24?g.map(q=>q.x):null,_p0y=_cap24?g.map(q=>q.y):null;
     const _fine=()=>{if(_cap24){const _cap=11.5*11*_dt;for(let i=0;i<g.length;i++){const q=g[i];const ex=q.x-_p0x[i],ey=q.y-_p0y[i],ed=Math.hypot(ex,ey);if(ed>_cap){q.x=_p0x[i]+ex/ed*_cap;q.y=_p0y[i]+ey/ed*_cap;}}}
       S.fase+=_dt;if(S.fase>=1-1e-9)S.fase=0;const out=S.eventi;S.eventi=[];return out;};
     /* [7.898 A2 v3] SOTTO-TICK (fase>0): nessuna decisione, nessun contatore; solo la fisica del minuto in corso */
@@ -1646,7 +1664,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
      l'occasione nasce quando l'eroe ha palla nell'ultimo terzo, e se i compagni non gliela danno l'attesa non conta (sonda: finestra aperta dal 60'
      al 92', zero palloni utili). Finche' l'occasione promessa non arriva, nel punteggio del passaggio l'eroe vale K259.cerca in piu': e' il prezzo
      dichiarato sulla scheda («tutto passa da te: i compagni tirano meno»). */
-  const _cerca44=()=>(S.richieste.s259&&S.richieste.s259.cerca&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_PROM44))?K259.cerca:0;
+  const _cerca44=()=>(S.richieste.s259&&S.richieste.s259.cerca&&!(_W14.__CPM_NO_PROM44))?K259.cerca:0;
   function _esp259(lt){const R=S.richieste.s259;if(!R||lt!==AWAY)return 0;const T=TAT[HOME];return Math.max(0,T.linea-R.base.linea)+K259.press*Math.max(0,T.press-R.base.press);}
   function _fine259(){const R=S.richieste.s259;if(!R)return;const T=TAT[HOME];T.press=R.base.press;T.linea=R.base.linea;T.diretto=R.base.diretto;if(R.att)S.richieste.att226[HOME]=0;S.richieste.s259=null;}
   const chiedi={
@@ -1672,7 +1690,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
         return g.slice(0,21).map(q=>({x:+q.x.toFixed(2),y:+q.y.toFixed(2)}));
       }catch(_e){return null;}
       finally{for(let i=0;i<g.length;i++){if(g[i]&&_foto[i]){for(const k in g[i])if(!(k in _foto[i]))delete g[i][k];Object.assign(g[i],_foto[i]);}}S.poss.padrone=salva.padrone;S.poss.stato=salva.stato;S.poss.lato=salva.lato;S.poss.ricevente=salva.ricevente;S.dt=salva.dt;S.palla.x=salva.px;S.palla.y=salva.py;S.inseguitore=salva.ins;S._rjScena=null;}},
-    scenaEroe(on,tipo){if(on&&typeof window!=='undefined'&&window&&window.__CPM_COLL_NOSCENA202)on=false;/* [7.999.131 collaudo PO-202, solo sonda] */if(on&&S.richieste.l423&&S.richieste.l423.fascia&&!_no423()){S.richieste.l423.fascia=false;if(S.w423&&!S.w423.richiesta)S.w423.richiesta={min:S.min|0,tipo:"fascia",chiesto:tipo||null};tipo="fascia";}/* [giro 423 PO-642] la prossima richiesta dopo «Seguo le indicazioni» e' «fascia» */S.richieste.scenaEroe=!!on;S.richieste.scenaTipo=on?(tipo||null):null;S.richieste.scenaAttese=0;S.richieste.lato345=null;S.richieste.t345=null;if(!on)S.conta.occEroe=0;},/* [23/09 POC] il live puo' chiedere un TIPO di occasione */
+    scenaEroe(on,tipo){if(on&&_W14.__CPM_COLL_NOSCENA202)on=false;/* [7.999.131 collaudo PO-202, solo sonda] */if(on&&S.richieste.l423&&S.richieste.l423.fascia&&!_no423()){S.richieste.l423.fascia=false;if(S.w423&&!S.w423.richiesta)S.w423.richiesta={min:S.min|0,tipo:"fascia",chiesto:tipo||null};tipo="fascia";}/* [giro 423 PO-642] la prossima richiesta dopo «Seguo le indicazioni» e' «fascia» */S.richieste.scenaEroe=!!on;S.richieste.scenaTipo=on?(tipo||null):null;S.richieste.scenaAttese=0;S.richieste.lato345=null;S.richieste.t345=null;if(!on)S.conta.occEroe=0;},/* [23/09 POC] il live puo' chiedere un TIPO di occasione */
     urgenza(){if(S.richieste.gol)S.richieste.gol.t=Math.max(S.richieste.gol.t|0,9);},
     turno(lato){const l=lato===AWAY?AWAY:HOME;if(S.poss.lato!==l)S.richieste.turno=l;},
     verso(o){S.richieste.verso=o?{x:clamp(+o.x||50,2,98),y:clamp(+o.y||50,3,97)}:null;if(o&&o.lato)chiedi.turno(o.lato);},
@@ -1703,7 +1721,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
            fotografia il pallone esce dal cerchio prima che il calcio d'inizio si veda. Qui la ripresa dopo un gol nato in SCENA o da
            piazzato (il campo era coperto dall'highlight: e' lo stacco di regia, come lo SNAP del 3D) schiera i ventidue con la stessa
            regola del calcio d'inizio (riga «st==="kickoff"» del passo) e tiene la palla ferma 11 passi. Rosso __CPM_NO_SCHIERA27. */
-        if(o.schiera&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_SCHIERA27)){S.kickoff.hold=11;const c=[];
+        if(o.schiera&&!(_W14.__CPM_NO_SCHIERA27)){S.kickoff.hold=11;const c=[];
           for(const q of g){if(!attivo(q))continue;const sl=slotDi(q);if(q.gk){q.x=sl.x;q.y=50;continue;}q.x=clamp(q.team===HOME?Math.min(sl.x,46):Math.max(sl.x,54),2,98);q.y=clamp(sl.y,3,97);if(q.team===l)c.push(q);}
           c.sort((a,b)=>hyp(a.x,a.y,50,50)-hyp(b.x,b.y,50,50));if(c[0]){c[0].x=50-dirDi(l)*0.8;c[0].y=50;}if(c[1]){c[1].x=50-dirDi(l)*3;c[1].y=53;}}
         return;}
@@ -1735,10 +1753,10 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
        aprendo la scena, chiede se il piazzato e' ancora sul dischetto o gia' calciato (con chi e con che esito). */
     ponte191(n){if(typeof window!=='undefined'&&window&&(window.__CPM_NO_G191A||window.__CPM_PROVA_GIACALCIATO204))return false;/* [giro 204] __CPM_PROVA_GIACALCIATO204: SOLO STRUMENTO DI PROVA — niente ponte, il motore calcia prima che la scena si apra: provoca il ramo «gia' calciato» (src/15) che il ponte nel gioco previene */const f=S.fermo;if(!f||!f._o27)return false;f._p191=Math.max(f._p191|0,(f._o27|0)+Math.max(1,n|0));S.conta.ponte191=(S.conta.ponte191|0)+1;return true;},
     piazzatoStato191(){const f=S.fermo;return{attesa:!!(f&&f._o27),kind:f?f.kind:null,min:S.min|0,ult:S._ultTiro191?{...S._ultTiro191}:null};},
-    attendiPiazzato(){if(typeof window!=='undefined'&&window&&window.__CPM_NO_C3D2)return false;const f=S.fermo;if(!f||!f._o27)return false;f._acc94=1;return true;},/* [giro 94 D2] misura 3 (sonda-rigore-94 k13): la scena del rigore inserita al 34' si apriva al 35', quando il motore aveva gia' finito i 40 passi d'attesa e calciato nei sotto-passi: il suo gol arrivava al 36' come secondo gol dell'eroe */
-    piazzatoGiocato(){if(typeof window!=='undefined'&&window&&window.__CPM_NO_C3D2)return false;S.noPiaz94=(S.min|0)+4;const f=S.fermo;if(!f||!f._o27)return false;
+    attendiPiazzato(){if(_W14.__CPM_NO_C3D2)return false;const f=S.fermo;if(!f||!f._o27)return false;f._acc94=1;return true;},/* [giro 94 D2] misura 3 (sonda-rigore-94 k13): la scena del rigore inserita al 34' si apriva al 35', quando il motore aveva gia' finito i 40 passi d'attesa e calciato nei sotto-passi: il suo gol arrivava al 36' come secondo gol dell'eroe */
+    piazzatoGiocato(){if(_W14.__CPM_NO_C3D2)return false;S.noPiaz94=(S.min|0)+4;const f=S.fermo;if(!f||!f._o27)return false;
       S.conta.piaz94=(S.conta.piaz94|0)+1;S.fermo=null;const K=portiereDi(altro(f.lato));if(K){S.palla.x=K.x;S.palla.y=K.y;tenuta(K,null);}return true;},
-    piazzato(o){o=o||{};if(S.noPiaz94!=null&&(S.min|0)<S.noPiaz94&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_C3D2)){S.conta.piazNo94=(S.conta.piazNo94|0)+1;return;}/* [giro 94 D2] il ponte non rifischia il piazzato appena giocato in scena */const l=o.lato===AWAY?AWAY:HOME;const kind=(o.kind==="pen"||o.kind==="corner")?o.kind:"foul";
+    piazzato(o){o=o||{};if(S.noPiaz94!=null&&(S.min|0)<S.noPiaz94&&!(_W14.__CPM_NO_C3D2)){S.conta.piazNo94=(S.conta.piazNo94|0)+1;return;}/* [giro 94 D2] il ponte non rifischia il piazzato appena giocato in scena */const l=o.lato===AWAY?AWAY:HOME;const kind=(o.kind==="pen"||o.kind==="corner")?o.kind:"foul";
       S.richieste.verso=null;fermoSet(kind,l,+o.x||50,+o.y||50,{scena:1});
       if(S.fermo){S.fermo.tot=Math.max(S.fermo.tot|0,o.hold?clamp(o.hold|0,1,12):6);
         /* [giro 257, dubbio 4 del 249 — rosso window.__CPM_NO_G257] IL PONTE NON NOMINA L'EROE SUL DISCHETTO SENZA PREMIO. Il ponte verso
@@ -1764,7 +1782,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
        pallone) e i passaggi contati evento per evento divergevano: banco 48 partite, scarto mediano 10 punti, massimo 21, 23 su 48 oltre 10.
        Il possesso che si legge nel tabellino e' quello delle statistiche vere (quota dei passaggi): una sola misura per due righe. */
     const _pp=(h.passaggi|0)+(a.passaggi|0);
-    if(_pp>=40&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_C3D4)){const ph=Math.round(100*(h.passaggi|0)/_pp);return{home:Object.assign({},h,{possesso:ph,possessoTempo:_p(h.possesso||0)}),away:Object.assign({},a,{possesso:100-ph,possessoTempo:_p(a.possesso||0)})};}
+    if(_pp>=40&&!(_W14.__CPM_NO_C3D4)){const ph=Math.round(100*(h.passaggi|0)/_pp);return{home:Object.assign({},h,{possesso:ph,possessoTempo:_p(h.possesso||0)}),away:Object.assign({},a,{possesso:100-ph,possessoTempo:_p(a.possesso||0)})};}
     return{home:Object.assign({},h,{possesso:_p(h.possesso||0)}),away:Object.assign({},a,{possesso:_p(a.possesso||0)})};};
   /* [7.915.0 — IL TABELLINO VEDE ANCHE GLI HIGHLIGHT] Il PO ha fotografato una partita vinta 3-0 con il
      tabellino che dichiarava 4 tiri e 2 in porta per la sua squadra: i suoi tre gol non erano contati. Non era
@@ -1798,8 +1816,8 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
       case 'fallo': {/* [giro 818 PO-1062] qui l'evento si chiama `d`, non `e`: la riga del 24/09 copiata da `_conta914` leggeva
            `e.daFuorigioco`, `e` non esiste in questo ponte, il ReferenceError lo raccoglieva il try di `registra` e il fallo
            dell'eroe arrivava nella pagella ma MAI nel tabellino di squadra (`registra` rendeva false). Rosso __CPM_NO_G818. */
-        const _no818=typeof window!=='undefined'&&window&&window.__CPM_NO_G818;if(_no818)return false;/* come prima del giro 818 */
-        const _fg818=!!d.daFuorigioco&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_FALLOFG23);if(!_fg818)A.falli++;
+        const _no818=_W14.__CPM_NO_G818;if(_no818)return false;/* come prima del giro 818 */
+        const _fg818=!!d.daFuorigioco&&!(_W14.__CPM_NO_FALLOFG23);if(!_fg818)A.falli++;
         try{if(typeof window!=='undefined'&&window&&Array.isArray(window.__CPM_FALLI818))window.__CPM_FALLI818.push({lato,fg:!!d.daFuorigioco,contato:!_fg818,falli:A.falli});}catch(_e818){}/* testimone, solo sonda */
         break;}
       case 'falloSubito': if(B)B.falli++;break;
@@ -1845,7 +1863,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
          gol si sommava tutto il volume (passaggi, ricezioni, contrasti: fino a +1,5). Ora gol e assist valgono a scalare (0,75 · 0,55 · 0,55 ·
          0,30; assist 0,50 poi 0,35), il tiro in porta 0,05, e per l'attaccante il volume ha un tetto unico di +0,5. Il 10 resta solo per
          chi segna quattro gol. */
-      const _v29=!(typeof window!=='undefined'&&window&&window.__CPM_NO_VOTO29);
+      const _v29=!(_W14.__CPM_NO_VOTO29);
       if(_v29){const _gs=[0.75,0.55,0.55];let _g29=0;for(let j=0;j<(q.gol|0);j++)_g29+=(j<3?_gs[j]:0.30);
         let _a29=0;for(let j=0;j<(q.assist|0);j++)_a29+=(j<1?0.50:0.35);
         v+=_g29+_a29+q.inPorta*0.05-Math.max(0,q.tiri-q.inPorta)*0.04;}
@@ -1854,7 +1872,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
          con voto >= 8 (massimo 8,5), e sempre per VOLUME: 55 passaggi riusciti valevano +1,65 e 78 palloni ricevuti +0,94 — oltre due
          punti e mezzo per aver toccato palla. Il volume ora ha un tetto (passaggi -0,8/+0,6, ricezioni +0,3, contrasti e intercetti
          +0,6): a decidere il voto restano gol, assist, errori e il risultato. Rosso __CPM_NO_VOTO16 = volume senza tetto. */
-      const _vt16=!(typeof window!=='undefined'&&window&&window.__CPM_NO_VOTO16);
+      const _vt16=!(_W14.__CPM_NO_VOTO16);
       const _c228=_no228()?0:(1-_K228.vw);const _pOk=q.passOk-_c228*q.g228ok,_pTot=q.passaggi-_c228*q.g228;const _pa16=_pOk*0.03-Math.max(0,_pTot-_pOk)*0.05,_ri16=(q.ricezioni-_c228*q.r228)*0.012,_di16=(q.contrasti+q.intercetti)*0.07;
       if(_v29&&r==='A'){v+=Math.max(-0.8,Math.min(0.5,Math.max(-0.8,Math.min(0.6,_pa16))+Math.min(0.3,_ri16)+Math.min(0.6,_di16)+q.spazzate*0.04));}/* [7.999.29] l'attaccante: un tetto unico al volume */
       else{
@@ -1864,7 +1882,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
       /* [giro 1138 · PO-415, scelta PO 21/12 «Sì, falla»] IL PASSAGGIO CHE CONTA. Un filtrante riuscito che mette un compagno davanti
          alla porta vale +0,20 sul voto di chi l'ha dato (tetto +0,40) anche se il compagno poi sbaglia: l'assist vero ha gia' il suo
          peso e non si somma (il filtrante e' marcato solo quando il compagno non segna). Rosso __CPM_NO_G415. */
-      if(!(typeof window!=='undefined'&&window&&window.__CPM_NO_G415))v+=Math.min(0.4,0.2*(q.filtranti|0));
+      if(!(_W14.__CPM_NO_G415))v+=Math.min(0.4,0.2*(q.filtranti|0));
       if(p.eroe&&S.bonus381)v+=S.bonus381;/* [PO-381] il piano del mister rispettato: +0,1/+0,2 (lo scrive LiveMatch dopo ogni scena giudicata; 0 col rosso __CPM_NO_PIANO381) */
       v=Math.max(4,Math.min((_v29&&(q.gol|0)>=4)?10:9.5,Math.round(v*10)/10));
       out.push({i:i,team:p.team,gk:!!p.gk,eroe:!!p.eroe,rl:p.rl||"",rep:r,nome:p.name||"",voto:v,
@@ -1898,17 +1916,17 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
          senza assist in pagella); sull'assist dell'eroe senza ricevente dal cast la riga nominava un compagno sorteggiato dalla rosa e qui
          segnava il piu' vicino (3 su 13 con un altro marcatore in pagella). Ora il gioco passa il nome che ha scelto (d.nome437): se quel
          compagno e' in campo e' lui; altrimenti resta il piu' vicino, e il gioco rilegge da qui chi ha segnato e chi ha servito. */
-      const _g437=!(typeof window!=='undefined'&&window.__CPM_NO_G437);
+      const _g437=!(_W14.__CPM_NO_G437);
       const _lc437=x=>String(x||'').trim().toLowerCase(),_ut437=x=>_lc437(x).split(/\s+/).pop();
       const perNome437=(nm)=>{if(!_g437||!nm)return null;const a=_lc437(nm),u=_ut437(nm);let f=null;for(const q of g){if(!q||q.eroe||q.gk||q.team!==H.team||!attivo(q))continue;const n=_lc437(q.name);if(n===a){f=q;break;}if(!f&&n&&_ut437(q.name)===u)f=q;}return f;};
       const vicino437=()=>{const w=piuVicino(H.x,H.y,H.team,{noGk:true,escl:HERO});return w&&w.p?w.p:null;};
-      const R=R0||((key!=='assist'||(typeof window!=='undefined'&&window.__CPM_NO_TAB10))?null:(_g437&&perNome437(d.nome437))||(()=>{/* solo sull'ASSIST: su un «goal» da passaggio (dai e vai) il gol lo segna la catena, non il primo tocco — misurato, motore-unico 4-0 contro tabellone 3-0 */const w=piuVicino(H.x,H.y,H.team,{noGk:true,escl:HERO});return w&&w.p?w.p:null;})());
+      const R=R0||((key!=='assist'||(_W14.__CPM_NO_TAB10))?null:(_g437&&perNome437(d.nome437))||(()=>{/* solo sull'ASSIST: su un «goal» da passaggio (dai e vai) il gol lo segna la catena, non il primo tocco — misurato, motore-unico 4-0 contro tabellone 3-0 */const w=piuVicino(H.x,H.y,H.team,{noGk:true,escl:HERO});return w&&w.p?w.p:null;})());
       const E=(t,o)=>{const e=ev(t,Object.assign({scena:true,fam:d.tipo||null,variante:d.variante||null},o));out.push(e);return e;};/* famiglia e variante della scena: il gesto che il giocatore ha scelto */
       const da=q=>({x:+q.x.toFixed(1),y:+q.y.toFixed(1)});const rew=d.rew||'';const ok=!!d.ok;
       /* [23/09 POC — punto 3] la FAMIGLIA del gesto della scena (scelta dal giocatore) entra negli eventi: il tiro porta la sua
          intenzione (testa/volee/rigore/punizione), il dribbling e' una conduzione, un passaggio riuscito ha la sua ricezione. */
       const fam=d.tipo||'',vr=d.variante||'';
-      const _ok218=!(typeof window!=='undefined'&&window&&window.__CPM_NO_ESITI218)?(d.outKind||null):null;
+      const _ok218=!(_W14.__CPM_NO_ESITI218)?(d.outKind||null):null;
       const _fam218=!_ok218?null:(_ok218==='saved'||_ok218==='save')?'saved':_ok218==='post'?'post':(_ok218==='blocked'||_ok218==='wall_blocked')?'blocked':(_ok218==='fouled'||_ok218==='win_freekick')?'foul':(/^(wide|out|overhit|missed|deflected_out|shielded_out|lost|stopped)$/.test(_ok218))?'fuori':null;
       if(!d.intent)d.intent=(fam==='header'||/header/.test(vr))?'header':fam==='penalty'?'penalty':fam==='freekick'?'freekick':/volley/.test(vr)?'volley':null;
       /* [23/09 POC — punto 3, v2] PRIMA IL GESTO SCELTO, POI LE CONSEGUENZE. Misurato (scena-gesti): l'eroe passava la palla in
@@ -1918,13 +1936,13 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
       /* il PUNTO NELLO SPECCHIO lo decide il motore (dado seedato): gol verso un angolo, parata vicino al centro, palo sul
          legno, fuori oltre il palo. y in coordinate di campo (0-100), pali a 50±4,9 (= |z| 3,35 del 3D, G2Z=(y-50)·0,68). */
       const porta=(es)=>{const s=rnd()<0.5?-1:1;const y=es==='goal'?50+s*(2.0+rnd()*2.4):es==='saved'?50+s*rnd()*2.4:es==='post'?50+s*4.9:es==='fuori'?50+s*(5.9+rnd()*6):50;return{x:100,y:+y.toFixed(2)};};
-      const _x218=!(typeof window!=='undefined'&&window.__CPM_NO_CROSS218);const _fkx218=_x218&&!ok&&fam==='freekick'&&/cross/.test(vr)&&rew==='assist';/* [giro 11 PO-218 cross] il cross da punizione sbagliato e' un cross, non un tiro dell'eroe */
+      const _x218=!(_W14.__CPM_NO_CROSS218);const _fkx218=_x218&&!ok&&fam==='freekick'&&/cross/.test(vr)&&rew==='assist';/* [giro 11 PO-218 cross] il cross da punizione sbagliato e' un cross, non un tiro dell'eroe */
       /* [giro 60 PO-218 «esiti bugiardi», rosso __CPM_NO_DIF60] LA SCENA DIFENSIVA NON E' UN TIRO DELL'EROE. Misurato (censimento esiti-241 con
          CPM_DIF=1, scene difensive prima escluse): gi36/gi44 «Muro invalicabile — il tiro non passa» / «SALVATO!» riusciti -> il motore
          scriveva tiro:saved dell'EROE + parata + rammarico (la famiglia del gesto e' «header», non «tackle», e cadeva nel ramo del tiro);
          gi136 cross difensivo sbagliato -> «cross, fuori» dell'eroe. Ora la scena difensiva (sit.type def) di testa o di cross e' una
          spazzata dell'eroe se riesce, l'avversario che prosegue se fallisce (il gol subito resta del blocco goal_against qui sotto). */
-      const famDefX=!!d.def&&(fam==='header'||fam==='cross')&&!(typeof window!=='undefined'&&window.__CPM_NO_DIF60);/* solo testa e cross: le scene difensive generate dal motore possono avere famiglia vuota e restano contrasti (misurato con difesa-220-giro31: con fam!=='tackle' il contrasto riuscito diventava spazzata, forti 29-36% contro 15% della base) */
+      const famDefX=!!d.def&&(fam==='header'||fam==='cross')&&!(_W14.__CPM_NO_DIF60);/* solo testa e cross: le scene difensive generate dal motore possono avere famiglia vuota e restano contrasti (misurato con difesa-220-giro31: con fam!=='tackle' il contrasto riuscito diventava spazzata, forti 29-36% contro 15% della base) */
       const famPass=!famDefX&&(fam==='pass'||fam==='cross'||(!fam&&rew==='assist')||_fkx218),famDrib=fam==='dribble',famDef=fam==='tackle';const _crx218=fam==='cross'||_fkx218;
       /* [23/09 POC — gesti evoluti] contrasto in piedi o in scivolata: deciso dalla situazione (distanza dalla porta propria di chi
          interviene, niente sorteggio). In scivolata quando si difende vicino alla propria area, in piedi altrove. */
@@ -1935,11 +1953,11 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
          posizioni di scena) e il live ne faceva una ripresa del motore (calcio d'angolo, lato di riprendi): coi corpi accesi la partita era
          un'altra. Ora la decide QUI, dalle posizioni del motore, senza dado (il flusso seedato non cambia): l'avversario di movimento piu'
          vicino alla linea del tiro dell'eroe, fra l'8% e il 75% della corsa, entro 1,6 m di lato (campo 105 x 68). Il 3D la mostra. */
-      const dev796=(es,to)=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_G796)return null;if(!to||es==='blocked'||d.def||d.intent||/volley|chip|lob|rovesc|bicycle|scorpion/.test(vr))return null;/* solo il tiro rasoterra: al volo e a pallonetto il pallone passa alto (come il 3D, ballArcY0 > 0,8) */
+      const dev796=(es,to)=>{try{if(_W14.__CPM_NO_G796)return null;if(!to||es==='blocked'||d.def||d.intent||/volley|chip|lob|rovesc|bicycle|scorpion/.test(vr))return null;/* solo il tiro rasoterra: al volo e a pallonetto il pallone passa alto (come il 3D, ballArcY0 > 0,8) */
         const O=(d.eroe796&&isFinite(+d.eroe796.x)&&isFinite(+d.eroe796.y))?{x:+d.eroe796.x,y:+d.eroe796.y}:H;/* l'eroe della scena (misurato: quello del motore restava fino a 15 indietro) */
         const ax=(to.x-O.x)*1.05,ay=(to.y-O.y)*0.68,L2=ax*ax+ay*ay;if(L2<25)return null;let best=null;
         for(const q of g){if(!q||q.gk||q.team===H.team||!attivo(q))continue;const rx=(q.x-O.x)*1.05,ry=(q.y-O.y)*0.68,s=(rx*ax+ry*ay)/L2;if(s<0.08||s>0.75)continue;const lat=Math.abs(rx*ay-ry*ax)/Math.sqrt(L2);if(lat>((_CPM_TEST&&typeof window!=='undefined'&&+window.__CPM_DEV804_LARGO)?+window.__CPM_DEV804_LARGO:1.6))continue;/* [giro 804, solo collaudo] __CPM_DEV804_LARGO=m allarga la fascia per provocare piu' deviazioni del motore */if(!best||lat<best.lat)best={q,lat,s};}
-        if(best&&typeof window!=='undefined'&&window.__CPM_MOT804!==undefined){try{if(window.__CPM_MOT804.length<80)window.__CPM_MOT804.push({o:[+O.x.toFixed(1),+O.y.toFixed(1)],q:[+best.q.x.toFixed(1),+best.q.y.toFixed(1)],to:[to.x,to.y],i:chi(best.q).i});}catch(_e){}}/* [giro 804] testimone solo-collaudo: le posizioni del motore dietro la decisione */
+        if(best&&_W14.__CPM_MOT804!==undefined){try{if(window.__CPM_MOT804.length<80)window.__CPM_MOT804.push({o:[+O.x.toFixed(1),+O.y.toFixed(1)],q:[+best.q.x.toFixed(1),+best.q.y.toFixed(1)],to:[to.x,to.y],i:chi(best.q).i});}catch(_e){}}/* [giro 804] testimone solo-collaudo: le posizioni del motore dietro la decisione */
         return best?{chi:chi(best.q),lat:+best.lat.toFixed(2),s:+best.s.toFixed(2)}:null;}catch(_e796){return null;}};
       const tiroEroe=(es,extra)=>{const to=es==='blocked'?null:porta(es);if(K&&es!=='blocked'&&es!=='saved'&&to&&Math.abs(to.y-50)<=12)E('tuffo',{gk:chi(K)});/* il portiere reagisce se il pallone passa entro 12 unita' dal centro porta */const _d796=dev796(es,to);E('tiro',Object.assign({chi:chi(H),zona:d.zona||null,intent:d.intent||null,from:da(H),to,esito:es},_d796?{dev:_d796}:null,extra||{}));};
       /* [giro 93 PO-298 «un buon 90/95% degli assist dell'eroe falliscono!», rosso __CPM_NO_ASSIST298] IL PASSAGGIO ARRIVATO E IL TIRO
@@ -1947,16 +1965,16 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
          passaggio arriva e il compagno non segna, il live mandava qui la chiave di fallimento dell'assist e il motore scriveva
          «intercetto» del difensore (misurato: 4 passaggi arrivati su 8 scene raccontati come intercetti). Ora: passaggio riuscito,
          tiro del compagno con l'esito deciso (parata, fuori, palo, murato), nessun rammarico dell'eroe. */
-      const _sp298=(d.spreca298&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_ASSIST298))?String(d.spreca298):null;
+      const _sp298=(d.spreca298&&!(_W14.__CPM_NO_ASSIST298))?String(d.spreca298):null;
       const Rs=_sp298?(R0||(()=>{const w=piuVicino(H.x,H.y,H.team,{noGk:true,escl:HERO});return w&&w.p?w.p:null;})()):null;
       if(_sp298&&Rs){
-        E(_crx218?'cross':'passaggio',{da:chi(H),a:chi(Rs),kind:'corto',from:da(H),to:da(Rs),fuori:false,chiave415:!!d.filtr415&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G415)});
+        E(_crx218?'cross':'passaggio',{da:chi(H),a:chi(Rs),kind:'corto',from:da(H),to:da(Rs),fuori:false,chiave415:!!d.filtr415&&!(_W14.__CPM_NO_G415)});
         const es=_sp298==='wide'?'fuori':_sp298;const to=es==='blocked'?null:porta(es);
         if(K&&es!=='blocked'&&es!=='saved'&&to&&Math.abs(to.y-50)<=12)E('tuffo',{gk:chi(K)});
         E('tiro',{chi:chi(Rs),from:da(Rs),intent:_crx218?'header':null,to,esito:es});
         if(es==='saved'&&K)E('parata',{gk:chi(K),chi:chi(Rs),corner:false});else if(es==='post')E('palo',{chi:chi(Rs)});else if(es==='blocked'&&D)E('murato',{chi:chi(D),su:chi(Rs)});
       }
-      else if(famPass&&ok&&key==='goal'&&!(typeof window!=='undefined'&&window.__CPM_NO_G601)){
+      else if(famPass&&ok&&key==='goal'&&!(_W14.__CPM_NO_G601)){
         /* [giro 601 PO-628, caso aperto del giro 574 — LA SCENA DI CROSS O PASSAGGIO CHE VALE «TUO GOL». Rosso __CPM_NO_G601]
            Misurato (misura-601.mjs, scena provocata «Tiro cross teso», esito riuscito): il gioco dice «Tuo gol» (riquadro, momento
            chiave, tabellone) e qui il ramo del passaggio scriveva solo il cross: nessun gol nel motore, quindi niente gol in pagella
@@ -2011,7 +2029,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
          esito goal_against alza il tabellone del live (away+1) ma qui non generava nulla: il motore contava un gol in meno
          dell'avversario. Ora il tiro e il gol si scrivono come fatti del motore. Marcatore: il duellante del cast se e'
          avversario, altrimenti l'avversario di movimento piu' vicino all'eroe. */
-      if(key==='goal_against'&&!ok&&!(typeof window!=='undefined'&&window.__CPM_NO_RISOLVI)){const _lA=H.team===HOME?AWAY:HOME;
+      if(key==='goal_against'&&!ok&&!(_W14.__CPM_NO_RISOLVI)){const _lA=H.team===HOME?AWAY:HOME;
         let Sx=(D&&D.team===_lA)?D:null;if(!Sx){const w=piuVicino(H.x,H.y,_lA,{noGk:true});Sx=w&&w.p?w.p:null;}
         if(Sx){E('tiro',{chi:chi(Sx),from:da(Sx),esito:'goal'});E('gol',{chi:chi(Sx),assist:null,lato:Sx.team,x:+Sx.x.toFixed(1),y:+Sx.y.toFixed(1)});}}
       if(K&&out.some(e=>e.t==='tiro'))out.unshift((()=>{const e=ev('pronto',{scena:true,fam:d.tipo||null,gk:chi(K)});return e;})());/* il portiere si mette in posizione prima del tiro */
@@ -2030,13 +2048,13 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
         /* [7.999.9 CARTELLINO — Passo 4. Rosso __CPM_NO_CARTA9] chi ferma l'eroe col fallo rischia il cartellino con la STESSA regola
            di ogni fallo della partita (_cart913: un giallo ogni 5-6 falli, di piu' se l'azione era avanzata). Prima il fallo
            subito in scena non passava mai dall'arbitro. Colpevole: il duellante del cast se avversario, altrimenti il piu' vicino. */
-        if(!(typeof window!=='undefined'&&window.__CPM_NO_CARTA9)){const _lA=H.team===HOME?AWAY:HOME;let F=(D&&D.team===_lA)?D:null;if(!F){const w=piuVicino(H.x,H.y,_lA,{noGk:true});F=w&&w.p?w.p:null;}
-          if(F){const _n9=S.eventi.length;const _fz=(typeof window!=='undefined'&&window.__CPM_FORZA_CARTA9)||null;/* solo collaudo: il cartellino a comando */
+        if(!(_W14.__CPM_NO_CARTA9)){const _lA=H.team===HOME?AWAY:HOME;let F=(D&&D.team===_lA)?D:null;if(!F){const w=piuVicino(H.x,H.y,_lA,{noGk:true});F=w&&w.p?w.p:null;}
+          if(F){const _n9=S.eventi.length;const _fz=(_W14.__CPM_FORZA_CARTA9)||null;/* solo collaudo: il cartellino a comando */
             if(_fz)ev(_fz==='red'?'espulsione':'ammonizione',{chi:chi(F),su:chi(H),lato:F.team});else _cart913(F,H,advDi(H.x,H.team));
             for(const e of S.eventi.slice(_n9)){e.scena=true;out.push(e);}}}}
       else if(key==='foul'){E('fallo',{chi:chi(H),x:+H.x.toFixed(1),y:+H.y.toFixed(1)});
         /* [7.999.9] il cartellino dell'eroe lo decide la partita (carriera: squalifica) e qui diventa un fatto del motore */
-        if(d.carta&&!(typeof window!=='undefined'&&window.__CPM_NO_CARTA9))E(d.carta==='yellow'?'ammonizione':'espulsione',{chi:chi(H),lato:H.team});}
+        if(d.carta&&!(_W14.__CPM_NO_CARTA9))E(d.carta==='yellow'?'ammonizione':'espulsione',{chi:chi(H),lato:H.team});}
       if(d.corner)E('corner',{per:H.team,x:+H.x.toFixed(1),y:+H.y.toFixed(1)});
     }catch(_eR){}
     /* MISURATO (tabellino-coerenza, prima stesura): lasciati in S.eventi, questi fatti uscivano dal tick successivo, la cronaca
@@ -2049,7 +2067,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
   const espulsi=()=>Object.keys(S.cartellini||{}).filter(k=>S.cartellini[k].r).map(Number);
   /* [7.999.2] l'xG di un punto del campo per la squadra dell'eroe (verso di attacco = x crescente): lo usa l'highlight per decidere
      la sua giocata con lo STESSO modello che decide i tiri di tutti gli altri */
-  const addebita=(x)=>{if((typeof window!=='undefined'&&window&&window.__CPM_NO_PUNT36))return;const v=+x*((typeof window!=='undefined'&&window&&window.__CPM_DEB36_K!=null&&(new URLSearchParams(window.location.search||'')).get('cpmtest')==='1')?+window.__CPM_DEB36_K:((typeof window!=='undefined'&&window&&window.__CPM_NO_DEB190)?1:0.25));/* [7.999.122 PO-190 seconda parte, decisione PO 03/10 «alleggerire il debito»] MISURATO dal salvataggio S12 dopo la 7.999.121 (stessi avversari e semi, ~21 partite per braccio): debito pieno 1,38 gol a partita (compagni 0,19, quota eroe 86%), 50% 1,65 (0,35, 79%), 25% 2,00 (0,67, 67%), nessuna partita da 6 gol. La scena dell'eroe toglie ai compagni un quarto dei suoi gol attesi. Rosso __CPM_NO_DEB190 *//* [7.999.120 PO-190] __CPM_DEB36_K: solo collaudo (cpmtest), scala del debito per misurare la taratura */if(v>0&&isFinite(v)){S.debito36=Math.round(((S.debito36||0)+v)*1000)/1000;S.conta.addebitato36=Math.round(((S.conta.addebitato36||0)+v)*1000)/1000;}};/* [7.999.36] gol attesi di una scena dell'eroe */
+  const addebita=(x)=>{if((_W14.__CPM_NO_PUNT36))return;const v=+x*((_W14.__CPM_DEB36_K!=null&&(new URLSearchParams(window.location.search||'')).get('cpmtest')==='1')?+window.__CPM_DEB36_K:((_W14.__CPM_NO_DEB190)?1:0.25));/* [7.999.122 PO-190 seconda parte, decisione PO 03/10 «alleggerire il debito»] MISURATO dal salvataggio S12 dopo la 7.999.121 (stessi avversari e semi, ~21 partite per braccio): debito pieno 1,38 gol a partita (compagni 0,19, quota eroe 86%), 50% 1,65 (0,35, 79%), 25% 2,00 (0,67, 67%), nessuna partita da 6 gol. La scena dell'eroe toglie ai compagni un quarto dei suoi gol attesi. Rosso __CPM_NO_DEB190 *//* [7.999.120 PO-190] __CPM_DEB36_K: solo collaudo (cpmtest), scala del debito per misurare la taratura */if(v>0&&isFinite(v)){S.debito36=Math.round(((S.debito36||0)+v)*1000)/1000;S.conta.addebitato36=Math.round(((S.conta.addebitato36||0)+v)*1000)/1000;}};/* [7.999.36] gol attesi di una scena dell'eroe */
   const xgPunto=(x,y,intent,press)=>{try{if(!V2)return null;return xgV2({team:HOME,x:clamp(+x||50,0,100),y:clamp(+y||50,0,100)},intent||null,press==null?4:+press);}catch(_e){return null;}};
   /* [7.999.82 — BRAIN UNICO. Direttiva PO 30/09: «succRate deve essere calcolato da brain, deve essere l'unico cervello / motore del gioco»]
      La probabilita' della giocata dell'eroe nella scena non viene piu' da una formula della partita vissuta (succRate + moltiplicatore q
@@ -2085,7 +2103,7 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
     det.base=+p.toFixed(3);p=(p+(+o.mods||0))*(o.mult==null?1:+o.mult);
     /* [prima stesura misurata: il taglio sulla BASE arrivava diluito dai modificatori di contesto, base -26% ma p finale -12%, gol
        dell'eroe invariati su 21 partite (1,33 -> 1,38). Il taglio va sulla probabilita' FINALE, dopo contesto e freni di partita.] */
-    if((fam==='tiro'||fam==='assist')&&o.intent!=='penalty'&&o.intent!=='freekick'&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_SCENE190))p*=0.75;
+    if((fam==='tiro'||fam==='assist')&&o.intent!=='penalty'&&o.intent!=='freekick'&&!(_W14.__CPM_NO_SCENE190))p*=0.75;
     p=clamp(p,0.03,0.85);det.p=+p.toFixed(3);return{p,det};}catch(_e){return null;}};
   /* [7.999.137 PO-202, direttiva PO 05/10 «il brain deve decidere tutto durante la partita»] LA SCENA LA GIOCA IL MOTORE.
      Misurato (docs/governo/misure/2026-10-05-po202-brain-da-solo.md): con lo stesso numero di scene (6,6 contro 6,2) la scena rendeva
@@ -2103,38 +2121,38 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!attivo(p)||p.gk)continue;for(let b=
        vale ±K346.sp per unita' sui gol attesi del tiro, ±K346.pas sulla riuscita del passaggio (o del duello di protezione) e
        ±K346.ass sul tiro del compagno servito (il passaggio gia' buono era al tetto: staccarsi non dava niente, misurato +0,6%).
        Senza passi (mov nullo) il conto e' identico a prima, sorteggi compresi. __CPM_K346 solo per tarare. */
-    const _mv346=(o.mov&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G346B))?o.mov:null;
-    const K346=(typeof window!=='undefined'&&window&&window.__CPM_K346)||{pos:1,sp:0.10,pas:0.03,ass:0.05};
+    const _mv346=(o.mov&&!(_W14.__CPM_NO_G346B))?o.mov:null;
+    const K346=(_W14.__CPM_K346)||{pos:1,sp:0.10,pas:0.03,ass:0.05};
     const _sm346=_mv346?clamp(+_mv346.sm||0,-2,2):0,_sp346=1+K346.sp*_sm346;
     const x=clamp((+o.x||60)+(_mv346?K346.pos*(+_mv346.dx||0):0),0,100),y=clamp((+o.y||50)+(_mv346?K346.pos*(+_mv346.dy||0):0),0,100);const x0=H.x,y0=H.y;H.x=x;H.y=y;
     try{const press=pressioneSu(H);const intent=o.intent||(o.fam==='tiro'?'shot':null);
-      if(o.fam==='tiro'){const _r221=(!(typeof window!=='undefined'&&window&&(window.__CPM_NO_221||window.__CPM_NO_RES221))&&intent!=='penalty'&&intent!=='freekick')?((typeof window!=='undefined'&&window&&window.__CPM_RES221_K!=null)?+window.__CPM_RES221_K:1.8):1;/* [7.999.159] 1,4 → 1,8: col tetto di 7 scene i gol dell'eroe erano scesi a 0,50 su 60 partite (collaudatrice 2), sotto 0,6-0,9; misura su 16 partite: 0,62 → 0,75 *//* [7.999.156 PO-221, decisione PO 09/10 «se i gol restano sotto 0,6 alzo la resa»] MISURATO su 12 partite per braccio: con 16' fra le occasioni l'eroe passa da 8,0 a 7,0 scene e da 0,75 a 0,50 gol a partita (obiettivo 0,6-0,9). I tiri su azione delle scene valgono 1,4 volte; rigore e punizione diretta restano il loro xG. Rosso __CPM_NO_RES221, __CPM_RES221_K solo per tarare */const es=esitoTiroV2(H,intent,{pressRaw:press,res221:_r221*_sp346});return{ok:es==='goal',esito:es,xg:+(S._xgV2||0).toFixed(3),fam:'tiro',mov:_mv346?{x:+x.toFixed(1),y:+y.toFixed(1),sp:+_sp346.toFixed(3)}:null};}
+      if(o.fam==='tiro'){const _r221=(!(typeof window!=='undefined'&&window&&(window.__CPM_NO_221||window.__CPM_NO_RES221))&&intent!=='penalty'&&intent!=='freekick')?((_W14.__CPM_RES221_K!=null)?+window.__CPM_RES221_K:1.8):1;/* [7.999.159] 1,4 → 1,8: col tetto di 7 scene i gol dell'eroe erano scesi a 0,50 su 60 partite (collaudatrice 2), sotto 0,6-0,9; misura su 16 partite: 0,62 → 0,75 *//* [7.999.156 PO-221, decisione PO 09/10 «se i gol restano sotto 0,6 alzo la resa»] MISURATO su 12 partite per braccio: con 16' fra le occasioni l'eroe passa da 8,0 a 7,0 scene e da 0,75 a 0,50 gol a partita (obiettivo 0,6-0,9). I tiri su azione delle scene valgono 1,4 volte; rigore e punizione diretta restano il loro xG. Rosso __CPM_NO_RES221, __CPM_RES221_K solo per tarare */const es=esitoTiroV2(H,intent,{pressRaw:press,res221:_r221*_sp346});return{ok:es==='goal',esito:es,xg:+(S._xgV2||0).toFixed(3),fam:'tiro',mov:_mv346?{x:+x.toFixed(1),y:+y.toFixed(1),sp:+_sp346.toFixed(3)}:null};}
       if(o.fam==='assist'){let D=null,dd=99;for(const q of g){if(!attivo(q)||q.team===H.team||q.gk)continue;const d=hyp(q.x,q.y,H.x,H.y);if(d<dd){dd=d;D=q;}}
         const b=D?attrsDi(D):{posizionamento:forza.away};const _i221=!(typeof window!=='undefined'&&window&&(window.__CPM_NO_221||window.__CPM_NO_INT221))?Math.max(0,A(o.stat==='dribbling'?'dribbling':'passaggio')-70)*0.006:0;/* [7.999.156 PO-221] uno-due, finta e filtrante intercettati meno se l'eroe ha passaggio/dribbling buoni */const pas=clamp(clamp(0.80+(A('passaggio')-b.posizionamento)*0.008+_i221,0.5,_i221>0?0.97:0.95)+K346.pas*_sm346,0.4,0.97);/* [giro 346] lo stacco apre (o chiude) la linea di passaggio */
         /* [giro 98 D3-bis, collaudo carriera 177 n.4: «Proteggi palla e scarica» giocata come un passaggio, 11 intercetti su 11] LA PROTEZIONE
            E' UN DUELLO FISICO COL MARCATORE: si perde (palla portata via, duello:true) secondo fisico dell'eroe contro fisico del marcatore,
            non secondo passaggio contro posizionamento; vinto il duello lo scarico corto arriva e il compagno conclude come in ogni assist.
            Rosso __CPM_NO_G98D3 */
-        if(o.prot&&!(typeof window!=='undefined'&&window&&window.__CPM_NO_G98D3)){const _du98=clamp(clamp(0.82+(A('fisico')-b.fisico)*0.008,0.55,0.95)+K346.pas*_sm346,0.45,0.97);if(rnd()>=_du98)return{ok:false,esito:'intercettato',duello:true,fam:'assist'};}
+        if(o.prot&&!(_W14.__CPM_NO_G98D3)){const _du98=clamp(clamp(0.82+(A('fisico')-b.fisico)*0.008,0.55,0.95)+K346.pas*_sm346,0.45,0.97);if(rnd()>=_du98)return{ok:false,esito:'intercettato',duello:true,fam:'assist'};}
         else if(rnd()>=pas)return{ok:false,esito:'intercettato',fam:'assist'};
         const _p221=!(typeof window!=='undefined'&&window&&(window.__CPM_NO_221||window.__CPM_NO_POS221));/* [7.999.157 PO-221, decisione PO 10/10 «compagno in posizione da gol»] il passaggio riuscito di un assist mette il compagno davanti alla porta: almeno 88 di avanzamento e quasi centrale (prima: 10 piu' avanti dell'eroe e solo un poco verso il centro, anche da fuori area larghi). Misurato su 7.999.156: compagno a segno 2 volte su 34 */const Rv={team:H.team,eroe:false,x:_p221?Math.min(92,Math.max(88,x+10)):Math.min(94,x+10),y:_p221?50+(y-50)*0.15:50+(y-50)*0.3,i:-1};const _a221=!(typeof window!=='undefined'&&window&&(window.__CPM_NO_221||window.__CPM_NO_ASS221));/* [7.999.156 PO-221, decisione PO 09/10] un assist vero mette il compagno davanti alla porta: dopo il passaggio riuscito tira con pressione 1 invece di 3 (misurato: passaggio arrivato 8 volte su 9, compagno a segno 1 volta su 8) *//* [giro 93 PO-298, rosso __CPM_NO_ASSIST298] IL COMPAGNO SERVITO DAVANTI ALLA PORTA HA UNA GRANDE OCCASIONE. Misurato (12 partite,
    politica «assist»): passaggio arrivato 42 volte su 44, compagno a segno 8 volte su 42 (19%) — il suo tiro era un tiro qualunque del
    motore (xG del punto, con la frenata dei compagni nella partita vissuta). Ora vale la «grande occasione» della decisione PO 7.999.2:
    0,28+0,8·xG del punto, tetto 0,6 (prima della gestione del vantaggio e del debito, che restano). */
 const _pr298=_a221?1:3,_in298=o.intent==='header'?'header':'shot';let _r298=1;
-if(!(typeof window!=='undefined'&&window&&window.__CPM_NO_ASSIST298)){const _x0=xgV2(Rv,_in298,_pr298);const _fi=(cfg.fin202&&+cfg.fin202.home)||1;_r298=clamp(clamp(0.28+0.8*_x0,0.28,0.6)/Math.max(0.01,_x0*_fi),1,12);}
+if(!(_W14.__CPM_NO_ASSIST298)){const _x0=xgV2(Rv,_in298,_pr298);const _fi=(cfg.fin202&&+cfg.fin202.home)||1;_r298=clamp(clamp(0.28+0.8*_x0,0.28,0.6)/Math.max(0.01,_x0*_fi),1,12);}
 let es=esitoTiroV2(Rv,_in298,{pressRaw:_pr298,res221:_r298*(1+(+K346.ass||0)*_sm346)});
 /* [giro 349 · esiti-241] GANCIO DI COLLAUDO (solo sonde, spento in gioco): __CPM_COMPAGNO_SBAGLIA349 fa sbagliare il tiro del compagno
    DOPO averlo sorteggiato (stessi sorteggi consumati), cosi' la sonda provoca la scena che giudica — la consegna riuscita che resta in
    area («chance») — invece di sperare di trovarla: con la grande occasione del PO-298 il compagno segna spesso e tre pagine «assist» di
    fila davano un «non giudicato» (treno 45255159673). */
-if(es==='goal'&&typeof window!=='undefined'&&window&&window.__CPM_COMPAGNO_SBAGLIA349)es='saved';
+if(es==='goal'&&_W14.__CPM_COMPAGNO_SBAGLIA349)es='saved';
         return{ok:es==='goal',esito:es,xg:+(S._xgV2||0).toFixed(3),fam:'assist'};}
       return null;}finally{H.x=x0;H.y=y0;}}catch(_e){return null;}};
   /* [7.999.131 PO-202 strumento] REGISTRATORE della partita vissuta: con window.__CPM_REG202 acceso (solo sonde) ogni chiamata dall'esterno
      al motore viene annotata con i suoi argomenti, per rigiocarla fuori dal browser e attribuire la differenza vissuta/simulata. Le
      chiamate interne restano fuori (si avvolge una COPIA degli oggetti). Spento, non cambia nulla. */
-  const _reg202=((!cfg.occasioniV2||cfg.brainLive)&&typeof window!=='undefined'&&window&&window.__CPM_REG202)?window.__CPM_REG202:null;
+  const _reg202=((!cfg.occasioniV2||cfg.brainLive)&&_W14.__CPM_REG202)?window.__CPM_REG202:null;
   if(_reg202){const _cl=(x)=>{try{const seen=new WeakSet();return JSON.parse(JSON.stringify(x,(k,v)=>{if(typeof v==='function')return undefined;if(v&&typeof v==='object'){if(v.isObject3D||seen.has(v))return undefined;seen.add(v);}return v;}));}catch(_e){return null;}};
     _reg202.cfg=_cl(cfg);_reg202.log=[];const L=_reg202.log;const W=(n,f)=>function(){if(L.length<60000)L.push([n,_cl(Array.prototype.slice.call(arguments))]);return f.apply(this,arguments);};
     const ch={};for(const k in chiedi)ch[k]=typeof chiedi[k]==='function'?W('chiedi.'+k,chiedi[k]):chiedi[k];
@@ -2161,7 +2179,7 @@ function simulaPartitaMotore(o){o=o||{};
      a portare la piu' debole a 40, e la differenza resta quella vera. Solo la simulazione rapida: il live non passa di qui. */
   let _fH157=+o.forzaH||65,_fA157=+o.forzaA||65;
   if(!(typeof window!=='undefined'&&window.__CPM_NO_G157)){const _lo157=Math.min(_fH157,_fA157);if(_lo157<40){_fH157+=40-_lo157;_fA157+=40-_lo157;}}
-  const M=creaMotorePossesso({v2:true,occasioniV2:true,seed:(o.seed>>>0)||7,stadio:o.stadio==='away'?'away':'home',giocatori:gio,
+  const M=creaMotorePossesso({unaLettura1336:true/* [giro 1336] */,v2:true,occasioniV2:true,seed:(o.seed>>>0)||7,stadio:o.stadio==='away'?'away':'home',giocatori:gio,
     eroe:{name:'EROE',x:58,y:50,attivo:o.eroeAttivo!==false,ovr:+o.ovr||70,stile:o.stile||null},forza:{home:_fH157,away:_fA157},tattica:o.tattica||null,lato:'home',gol347:true/* [giro 347 PO-599] */});
   const B=22;
   for(let m=1;m<=46;m++)for(let b=0;b<B;b++)M.tick({min:Math.min(m,45),dt:1/B,dec:true});
