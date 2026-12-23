@@ -1419,6 +1419,7 @@
     "voci-1391": "node voci-1391.mjs",
     "voci-1392": "node voci-1392.mjs",
     "voci-1393": "node voci-1393.mjs",
+    "voci-1394": "node voci-1394.mjs",
     "cronaca-1390": "node cronaca-1390.mjs"
   },
   "dependencies": {
