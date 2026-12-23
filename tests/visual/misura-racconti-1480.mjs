@@ -10,7 +10,7 @@ import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harne
 import fs from 'fs';
 const OVR = +(process.env.OVR || 70), TRUST = +(process.env.TRUST || 60), MOR0 = +(process.env.MOR0 || 72), STAG = +(process.env.STAG || 1);
 const CLUB = process.env.CLUB || JSON.stringify({ id: 'bol', n: 'FC Bologna', a: 'BOL', p: 74, c: '#1e3a8a', c2: '#dc2626', nat: '🇮🇹', lg: 'Lega A' });
-const OUT = process.env.OUT || '/tmp/r1480.jsonl'; const TRASF = +(process.env.TRASF || 0); const LEGA_DEST = process.env.LEGA_DEST || 'Liga Iberica'; const NOME = process.env.NOME || 'Racconto Vero';
+const OUT = process.env.OUT || '/tmp/r1480.jsonl'; const TRASF = +(process.env.TRASF || 0); const LEGA_DEST = process.env.LEGA_DEST || 'Liga Ibérica'; const NOME = process.env.NOME || 'Racconto Vero';
 const srv = await startServer(process.env.MROOT || undefined);/* MROOT: pagina con le scritture del morale annotate (__MLOG) */ const port = srv.address().port; const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
 const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 160)));
