@@ -29,6 +29,8 @@ for (const e of esiti) {
   const G = e.r.righe.filter(x => x.giudicato), ecc = G.map(x => ({ n: x.nome, a: x.ang, e: x.quota - x.quotaInt, q: x.quota }));
   const fuori = ecc.filter(x => x.e > SOGLIA), mx = ecc.reduce((m, x) => x.e > m.e ? x : m, { e: -1 });
   const msg = `${nome}: scatti giudicati ${G.length}/${e.r.righe.length} · eccesso massimo ${(mx.e * 100).toFixed(1)} punti (${mx.n} ${mx.a}) · scatti oltre ${SOGLIA * 100} punti: ${fuori.length}`;
+  /* i tre scatti peggiori con le due quote (fascia, pelle lontana): sul runner il rosso di giorno arrivava a 4,2 punti contro 6-7 sul banco */
+  righe.push(`  ${nome} peggiori: ` + [...ecc].sort((a, b) => b.e - a.e).slice(0, 3).map(x => `${x.n} ${x.a} ${(x.e * 100).toFixed(1)} (fascia ${(x.q * 100).toFixed(1)})`).join(' · '));
   if (G.length < ATTESI) { ok = false; righe.push(msg + ' — NON GIUDICATO: scatti mancanti'); continue; }
   if (!e.rosso && fuori.length) { ok = false; righe.push(msg + ' — ROSSO: fascia chiara all\'attaccatura ' + fuori.map(x => `${x.n} ${x.a} ${(x.e * 100).toFixed(1)}`).join(' · ')); continue; }
   if (e.rosso && !fuori.length) { ok = false; righe.push(msg + ' — il braccio rosso non mostra il difetto: misura CIECA'); continue; }
