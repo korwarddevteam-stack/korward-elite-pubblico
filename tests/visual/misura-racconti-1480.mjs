@@ -21,6 +21,9 @@ await page.addInitScript(([CLUB, OVR, TRUST, MOR0, NOME, ETA0]) => { window.__CP
   const st = {}; ['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].forEach(k => st[k] = OVR);
   localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: NOME, nation: 'Italia', avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: +(ETA0 || 21), ovr: OVR, position: 'Attaccante', tutorialDone: true, popularity: 30,
     club: JSON.parse(CLUB), stats: st, form: 70, morale: MOR0, coachTrust: TRUST, fatigue: 10, contract: { duration: 4, wage: 20000, expiresAtSeason: 5 } } })); }, [CLUB, OVR, TRUST, MOR0, NOME, ETA0]);
+/* [giro 1514e] SAVE_FILE: tutto il localStorage di una carriera vera (es. quella del figlio, da misura-figlio-1514) al posto della carriera sintetica */
+if (process.env.SAVE_FILE) await page.addInitScript(ls => { if (sessionStorage.getItem('sf1514')) return; for (const [k, v] of Object.entries(ls)) localStorage.setItem(k, v);
+  try { const s = JSON.parse(localStorage.getItem('cpm-v3')); s.player.tutorialDone = true; localStorage.setItem('cpm-v3', JSON.stringify(s)); } catch (e) {} sessionStorage.setItem('sf1514', '1'); }, JSON.parse(fs.readFileSync(process.env.SAVE_FILE, 'utf8')));
 await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
 await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1500);
 try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
@@ -52,6 +55,8 @@ for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
     if ((p.proStatus || 'u18') !== 'pro' || (p.age || 17) < 34 || p.retireAnnounced || (p.retireAskedSeason || 0) >= sn || p.retired) return;
     window.__CPM_CAREER.patch((p.age || 0) >= ea ? { retireAnnounced: sn, retireAskedSeason: sn } : { retireAskedSeason: sn }); }, +(process.env.ADDIO || 36));
   const b = await snap();
+  /* [giro 1514e] fine Primavera: il giocatore firma l'offerta selezionata (la consigliata, Invio), come chi gioca */
+  if (b && b.scr === 'proTransition') { await page.keyboard.press('Enter'); await sleep(1500); }
   const tb = await page.evaluate(() => document.body.innerText.split('\n').map(x => x.trim()).filter(x => x.length >= 25));
   /* Il giocatore risponde: finche' c'e' una finestra aperta clicca il suo primo pulsante (non «Chiudi»), come farebbe chi gioca.
      Senza questo le card che si chiudono solo col loro pulsante (spogliatoio, esonero, saghe) tornano ogni settimana: falsa ripetizione. */

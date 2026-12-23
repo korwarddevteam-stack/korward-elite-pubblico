@@ -93,3 +93,15 @@ interviste-211. Il blocco veterani si chiude qui: la seconda coppia di carriere 
 Guardiano nuovo `npm run ritiro-1514` (360x800 al 200 %: tributo nello schermo, lettera senza finale inventata, home con carriera
 conclusa; rosso __CPM_NO_G1514 ritrova 3 tagliati e la finale) + braccio H di testi-1514. Verdi: ritiro-1514, testi-1514,
 compagni-437, career-critical, design-system, griglia-mobile, test:logic, save-compat, lingua-1426.
+
+## 1514e — la carriera del figlio (mandato del coordinatore 11:35 UTC)
+Sonda nuova `misura-figlio-1514.mjs`: il padre della fixture S12 (431 gol, 18 trofei, sei club) si ritira col ritiro vero del gioco;
+poi «Inizia la carriera di tuo figlio», creazione vera («Luca»), offerte dopo i provini (esiti dati come in figlio-850) e la prima
+offerta; scrive il localStorage della carriera nuova. `misura-racconti-1480` ora accetta `SAVE_FILE` (quel localStorage) e alla fine
+della Primavera firma l'offerta consigliata. Due stagioni giocate (Primavera FC Partenope, poi prima squadra).
+Testi contro fatti: cognome e nazionalita' del padre in creazione, «Figlio di Marco Ferrante» in home, «Il club di tuo padre» sulla
+Primavera del suo ultimo club con un vivaio, nessun trofeo, gol, record, rivale, Nazionale, soldi o diario del padre nel salvataggio
+del figlio (confronto campo per campo: uguali solo nazione, ruolo e i campi a zero), il record personale e' quello del figlio
+(«Batti il tuo record: 9+ gol (S.1: 8)»), il padre resta in «Le tue leggende». Nessun difetto da correggere.
+Non sono difetti: l'eta' del padre (28) viene dalla fixture; la presentazione alla stampa arriva alla S.3 solo perche' il banco
+simula le partite senza passare da «Gioca», dove il gioco la apre prima della prima partita.
