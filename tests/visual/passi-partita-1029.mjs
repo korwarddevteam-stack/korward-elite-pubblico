@@ -22,6 +22,7 @@ await page.evaluate(() => {
   const N = function (o) { const r = new O(o); const R = r.render.bind(r); r.render = (s, c) => { const x = R(s, c); try {
     const ph = window.__CPM_PHASE ? window.__CPM_PHASE() : '?'; if (!s || !s.isScene || ph === 'playing') return x; const t = performance.now() / 1000;
     P.tot[ph] = (P.tot[ph] || 0); const vis0 = new Set();
+    /* intervallo fra due fotogrammi in scelta (diagnosi sul runner: la misura dei passi dipende dalla cadenza) */ if (ph === 'hl_choose') { if (P.uf != null) { const d = t - P.uf; if (d < 5) (P.fi = P.fi || []).length < 4000 && P.fi.push(d); } P.uf = t; } else P.uf = null;
     s.traverse(m => { if (!m.isSkinnedMesh || !m.skeleton) return; const B = m.skeleton.bones, k = B[0] && B[0].uuid; if (!k || vis0.has(k)) return; vis0.add(k);
       for (let p = m; p; p = p.parent) if (p.visible === false) return;
       let e = P.sk.get(k); if (!e) { const f = n => B.find(bb => bb.name === n); e = { pel: f('pelvis') || f('Hips') || f('mixamorigHips'), fl: f('foot_l') || f('LeftFoot') || f('mixamorigLeftFoot'), fr: f('foot_r') || f('RightFoot') || f('mixamorigRightFoot'), q: [], ult: 0 }; P.sk.set(k, e); }
@@ -60,6 +61,7 @@ await page.screenshot({ path: new URL('partita-fine.jpg', OUT).pathname, type: '
 R.fasi = fasi; R.pageerror = pe; R.rosso = !!process.env.CPM_ROSSO1029; R.idle1029 = await page.evaluate(() => window.__CPM_IDLE1029 || null).catch(() => null); fs.writeFileSync(new URL(process.env.CPM_ROSSO_ARB ? 'partita-arb.json' : process.env.CPM_ROSSO1029 ? 'partita-rosso.json' : 'partita.json', OUT), JSON.stringify(R, null, 1));
 const per = {}; for (const c of R.casi) { const k = c.ph + ' · ' + (c.sit || '') ; per[k] = (per[k] || 0) + 1; }
 console.log('secondi-corpo misurati per fase', JSON.stringify(Object.fromEntries(Object.entries(R.tot).map(([k, x]) => [k, +x.toFixed(1)]))));
+{ const fi = await page.evaluate(() => (window.__P1029 && window.__P1029.fi) || []).catch(() => []); const q = f => { const a = [...fi].sort((x, y) => x - y); return a.length ? +a[Math.floor(f * (a.length - 1))].toFixed(3) : null; }; console.log(`cadenza in scelta: fotogrammi ${fi.length} · mediana ${q(0.5)} s · p90 ${q(0.9)} s · oltre 1 s ${fi.filter(x => x > 1).length}`); }
 console.log('secondi-corpo SUL POSTO per fase', JSON.stringify(Object.fromEntries(Object.entries(R.flag).map(([k, x]) => [k, +x.toFixed(1)]))));
 console.log('fasi', fasi.join(' '));
 console.log('casi per fase/scena', JSON.stringify(per));
