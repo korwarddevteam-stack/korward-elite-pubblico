@@ -41918,6 +41918,16 @@ function adattaCronaca533(el){
   fai();
   try{if(!el.__ro533&&typeof ResizeObserver!=='undefined'){el.__ro533=new ResizeObserver(()=>{if(el.__ro533busy)return;el.__ro533busy=1;fai();requestAnimationFrame(()=>{el.__ro533busy=0;});});el.__ro533.observe(el);}}catch(_e){}
 }
+/* [giro 1545 · PO-1772, scelta di Antonio 23/12 15:45 «Sotto il campo (3)»] COL TESTO GRANDE LA TELECRONACA STA SOTTO IL CAMPO.
+   Col testo del telefono grande (o il testo grande delle Opzioni) il sottopancia sopra il prato copriva tre giocatori e l'area
+   dell'eroe. Ora nel gioco fluido del campo 2D al telefono il campo lascia in basso una fascia sua, alta quanto la riga di
+   telecronaca (cresce soltanto: il campo non balla a ogni battuta), e la riga sta li', a sinistra del tasto «Salienti».
+   Col testo normale non cambia niente. Rosso __CPM_NO_G1545. */
+let _sc1545=null;
+function scalaTesto1545(){try{if(_sc1545==null||_sc1545.w!==window.innerWidth){let e=document.getElementById('cpm-sc1545');
+  if(!e){e=document.createElement('span');e.id='cpm-sc1545';e.setAttribute('aria-hidden','true');e.style.cssText='position:absolute;left:-9999px;top:0;font-size:20px;line-height:1;visibility:hidden';e.textContent='M';document.body.appendChild(e);}
+  _sc1545={w:window.innerWidth,k:(parseFloat(getComputedStyle(e).fontSize)||20)/20};}return _sc1545.k;}catch(_e){return 1;}}
+function testoGrande1545(){if(typeof window==='undefined'||window.__CPM_NO_G1545)return false;try{return (typeof testoGrande234==='function'&&testoGrande234())||scalaTesto1545()>=1.15;}catch(_e){return false;}}
 function durataEsitazione221(dd){return dd>60?16000:dd>35?12000:9000;}
 function _tocco292(){try{return _pctab292()&&window.innerWidth>=640&&!!(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches);}catch(_e){return false;}}
 /* [7.662.0 — L2 DELLA LIBRERIA AZIONI SALIENTI: IL COMPOSITORE, DIETRO IL VETRO.
@@ -42734,7 +42744,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
            porta in alto tornava sotto la striscia. Ora il margine in alto si rispetta sempre; quello in basso finche' al campo resta almeno il 40% dell'altezza.
            Rosso __CPM_NO_CAMPO19 = la sicura vecchia. */
         if(typeof window!=='undefined'&&window.__CPM_NO_CAMPO19){if(M.t12+M.b12>H*0.5){M.t12=0;M.b12=0;}}
-        else{if(M.b12>H*0.25)M.b12=0;if(M.t12>H*0.35)M.t12=0;}}/* [7.999.22 collaudo PO «campo 2D inizializzato piccolo»] con le linguette a meta' schermo il margine in basso NON si riserva: il campo usa tutta l'altezza sotto la striscia (la regola 0,6 del 7.999.19 lo schiacciava nella meta' alta) */_t12=M.t12||0;_b12=M.b12||0;}catch(_e12){}}
+        else{if(M.b12>H*0.25)M.b12=0;if(M.t12>H*((cv.parentElement&&cv.parentElement.getAttribute('data-fascia1545')==='1')?0.45:0.35))M.t12=0;}}/* [giro 1545] con la fascia della telecronaca sotto il campo il canvas e' piu' basso: la striscia in alto si rispetta fino al 45% *//* [7.999.22 collaudo PO «campo 2D inizializzato piccolo»] con le linguette a meta' schermo il margine in basso NON si riserva: il campo usa tutta l'altezza sotto la striscia (la regola 0,6 del 7.999.19 lo schiacciava nella meta' alta) */_t12=M.t12||0;_b12=M.b12||0;}catch(_e12){}}
       if(M.t12o!=null&&Math.abs(M.t12o-_t12)<3&&Math.abs(M.b12o-_b12)<3){_t12=M.t12o;_b12=M.b12o;}/* variazioni sotto i 3 px non ridisegnano il campo */
       if(M.sfondo&&(M.t12o!==_t12||M.b12o!==_b12))M.sfondo=null;M.t12o=_t12;M.b12o=_b12;
       {const _rv=!_no141()&&!_no143()&&tempoRef.current===2;if(M.sfondo&&M.rov143!==_rv)M.sfondo=null;M.rov143=_rv;}/* [giro 143] al cambio di tempo lo sfondo si ridisegna una volta */
@@ -45417,6 +45427,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      salienti si appoggia SOPRA di lui con SP.sm di stacco. Rosso window.__CPM_NO_G498 = la disposizione di prima. */
   const _g498=!(typeof window!=='undefined'&&window.__CPM_NO_G498);
   const _rifSalta498=el=>{try{if(_g498&&el&&el.parentElement)el.parentElement.style.setProperty('--salta498h',el.offsetHeight+'px');}catch(_e){}};
+  const [ris1545,setRis1545]=useState(0);/* [giro 1545] altezza della fascia della telecronaca sotto il campo (cresce soltanto) */
   const [salienti476,setSalienti476]=useState(null);const salienti476Ref=useRef(null);useEffect(()=>{salienti476Ref.current=salienti476;},[salienti476]);
   const _base166=!!(soloHL||(_g243&&soloScelto243)||(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_SOLO166));
   const _solo166=!!((_g476&&salienti476!==null)?salienti476:_base166)&&!(typeof window!=='undefined'&&window.__CPM_NO_G166);
@@ -54161,6 +54172,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
      38 % dell'altezza, sopra i corpi: con i ventidue visibili (7.889) copriva la partita. Ora il sottopancia
      e' la regola; il centro-campo resta il rosso. */
   const _sot695=(_sal689||!(typeof window!=='undefined'&&window.__CPM_NO892))&&!(typeof window!=='undefined'&&window.__CPM_NO695);/* [7.695.0] la cronaca in sottopancia: era acceso solo dentro la scena saliente; [7.892] sempre */
+  const _f1545b=isNarrow&&phase==="playing"&&_sot695&&!vis204&&!(typeof window!=='undefined'&&window.__CPM_NO917)&&!(subbedOff||(benchStart&&onBench))&&testoGrande1545();/* [giro 1545] telecronaca sotto il campo col testo grande */
   const _isFinalKO=(context==="euroMondiale_ko"&&player.euroMondiale?.koPhase==="final")||(context==="euro_ko"&&player.euro?.phase==="final")||(context==="cup"&&(player.cup?.round||0)>=4)||(context==="nationsCup"&&_isNeutralFinal);/* [7.72.2] finale Coppa delle Nazioni → festa big-win */
   const pct=Math.round((clock/90)*100);
   const show3D=["playing","hl_move","hl_choose","hl_result","hl_intro","ceremony","shootout"].includes(phase);
@@ -54816,7 +54828,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 try{if(typeof window!=='undefined')window.__CPM_SOSP917=_c2d;}catch(_e){}
                 if(!_c2d)return null;
                 if(modo2D196&&(phase==="shootout"||phase==="ceremony")&&!(typeof window!=='undefined'&&window.__CPM_NO_G205))return(<Riserva2D205 fase={phase} soState={soState} soFx={soFx} ceremony={ceremony} kitCasa={heroKitCol||"#8e1f33"} kitOspiti={awayKitCol||"#e2e8f0"} golCasa={_hVal901} golOsp={isMatchHome?score.away:score.home} siglaCasa={((homeTeamObj&&(homeTeamObj.a||homeTeamObj.n))||"").toString().slice(0,3).toUpperCase()} siglaOsp={((awayTeamObj&&(awayTeamObj.a||awayTeamObj.n))||"").toString().slice(0,3).toUpperCase()} squadra={(_heroClubObj&&(_heroClubObj.n||_heroClubObj.name))||""} stretto={isNarrow}/>);/* [giro 205] in 2D rigori e premiazione hanno la loro vista, non il campo congelato */
-                return(<div data-cpm="vista2d" style={{position:"absolute",inset:0,zIndex:1,overflow:"hidden"}}>
+                const _f1545=_f1545b;
+                return(<div data-cpm="vista2d" data-fascia1545={_f1545?"1":undefined} style={_f1545?{position:"absolute",inset:0,zIndex:1,overflow:"hidden",boxSizing:"border-box",paddingBottom:Math.max(88,ris1545),background:"#071019"}:{position:"absolute",inset:0,zIndex:1,overflow:"hidden"}}>
                   {/* [7.918.0 — LA MAGLIA GIUSTA AL PALLINO GIUSTO] Nel motore «casa» non e' la squadra di casa
                       dello stadio: e' il verso del campo, cioe' SEMPRE la squadra dell'eroe (per questo
                       `homeKitCol` e' `heroKitCol`). La prima stesura passava i colori e le sigle dello
@@ -54907,7 +54920,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                    </div>
                  </div>);})()}
                {phase==="playing"&&coms[0]&&!(typeof window!=="undefined"&&window.__CPM_NO661)&&!(_g578()&&!(typeof window!=='undefined'&&window.__CPM_NO919)&&coms[0].sc&&coms[0].sci==null)/* [giro 578] mentre la scheda della scelta e' aperta la sua frase non si ripete nella cronaca */&&(
-                 <div data-cpm="com661"/* [7.681.0] etichetta stabile: senza, per misurare il banner servivano selettori sullo STILE, che si rompono al primo ritocco grafico */ key={"com661-"+coms[0].t+"-"+String(coms[0].text||"").slice(0,18)} style={_sot695?{position:"absolute",left:"4%",right:"4%",bottom:(((subbedOff||(benchStart&&onBench))&&!(typeof window!=='undefined'&&(window.__CPM_NO565||window.__CPM_NO899B)))?"calc(11% + 46px)":"11%")/* [7.899] col tasto «Salta al fischio finale» la colonna delle voci sale di 46 px (7.543) e il riquadro della panchina entrava nel sottopancia: foto del PO all'80', da sostituito. Il sottopancia sale con lei. */,zIndex:5,pointerEvents:"none",textAlign:"center",animation:"cpmComIn661 .55s ease-out"}:{position:"absolute",left:"7%",right:"7%",top:"38%",zIndex:5,pointerEvents:"none",textAlign:"center",animation:"cpmComIn661 .55s ease-out"}}>
+                 <div data-cpm="com661"/* [7.681.0] etichetta stabile: senza, per misurare il banner servivano selettori sullo STILE, che si rompono al primo ritocco grafico */ key={"com661-"+coms[0].t+"-"+String(coms[0].text||"").slice(0,18)} ref={(el)=>{/* [giro 1545] sotto il campo: a sinistra di «Salienti», e la fascia cresce se la riga non ci sta */if(!el||!_f1545b)return;try{const box=el.closest('[data-cpm="vista3d-box"]');if(!box)return;const bq=box.getBoundingClientRect();
+                   const sal=[...box.querySelectorAll('button.cpm-t477,button')].find(x=>/Salienti|Campo 2D/.test(x.textContent||'')&&!x.dataset.discreto490);
+                   if(sal){const sq=sal.getBoundingClientRect();el.style.right=Math.max(8,Math.round(bq.right-sq.left+8))+'px';}
+                   const need=Math.ceil(el.offsetHeight+SP.sm*2);const _st=box.querySelector('[data-cpm="striscia918"]');const _pan=_st?Math.max(0,_st.getBoundingClientRect().bottom-bq.top+4):0;const tetto=Math.round(Math.min(bq.height*0.34,bq.height-_pan/0.45-2));if(need>ris1545&&ris1545<tetto)setRis1545(Math.min(tetto,need));}catch(_e){}}}
+                   data-fascia1545={_f1545b?"1":undefined} style={_f1545b?{position:"absolute",left:SP.sm,right:110,bottom:SP.sm,zIndex:5,pointerEvents:"none",textAlign:"left",animation:"cpmComIn661 .55s ease-out"}:_sot695?{position:"absolute",left:"4%",right:"4%",bottom:(((subbedOff||(benchStart&&onBench))&&!(typeof window!=='undefined'&&(window.__CPM_NO565||window.__CPM_NO899B)))?"calc(11% + 46px)":"11%")/* [7.899] col tasto «Salta al fischio finale» la colonna delle voci sale di 46 px (7.543) e il riquadro della panchina entrava nel sottopancia: foto del PO all'80', da sostituito. Il sottopancia sale con lei. */,zIndex:5,pointerEvents:"none",textAlign:"center",animation:"cpmComIn661 .55s ease-out"}:{position:"absolute",left:"7%",right:"7%",top:"38%",zIndex:5,pointerEvents:"none",textAlign:"center",animation:"cpmComIn661 .55s ease-out"}}>
                    <style>{"@keyframes cpmComIn661{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}@keyframes cpmPop919{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}@keyframes cpmPop919Velo{from{opacity:0}to{opacity:1}}@keyframes cpmFesta942{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(112vh) rotate(420deg)}}@keyframes cpmPop919Tempo{from{transform:scaleX(1)}to{transform:scaleX(0)}}"}</style>
                    <div /* [7.695.0] sottopancia: il contenitore prende tutta la larghezza e la riga si taglia con i puntini, invece di uscire dallo schermo come faceva la prima stesura (fotografata) */ style={_sot695?{display:"block",width:"100%",boxSizing:"border-box",padding:"7px 12px",borderRadius:RAD.sm,background:"linear-gradient(90deg, rgba(5,8,16,0) 0%, rgba(5,8,16,0.78) 12%, rgba(5,8,16,0.78) 88%, rgba(5,8,16,0) 100%)"}:{display:"inline-block",padding:"10px 16px",borderRadius:RAD.md,background:"radial-gradient(ellipse at center, rgba(5,8,16,0.62) 0%, rgba(5,8,16,0.28) 70%, transparent 100%)"}}>
                      {(()=>{/* [23/09 POC] la seconda voce ha la sua FIGURINA: prima era solo «🎧 Nome:» nel testo. Rosso __CPM_NO_TC23 */
