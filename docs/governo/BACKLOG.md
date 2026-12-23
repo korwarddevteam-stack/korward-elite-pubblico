@@ -106,6 +106,10 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1740 | 23/12 | giro 1518: cinque scelte di Antonio (forma «Come le partite giocate», preparatore «Torna piano verso 60», vice-mister «I tuoi voti recenti», rinnovi «Almeno il 60% della stima», sponsor «Anche dal prestigio del club») | giro (treno 23/12) | FATTO — su main con la 7.999.658 (23/12) | — | — | — | RAPPORTO-giro1518.md |
 | PO-1738 | 23/12 | giro 1516: le carriere concluse prima della 478 entrano in «Le tue leggende» (23 salvataggi vecchi riaperti) | giro (treno 23/12) | FATTO — su main con la 7.999.656 (23/12) | — | — | — | RAPPORTO-giro1516.md |
 | PO-1739 | 23/12 | giro 1517: sola misura dell'economia (grbl3n) | giro (treno 23/12) | IN CORSO — giro 1517 (23/12) | — | — | — | RAPPORTO-giro1517.md |
+| PO-1724 | 23/12 | giro 1497: chi si oppone al tiro scivola verso il tiro, non con le spalle al pallone | giro (treno 23/12) | FATTO — su main con la 7.999.660 (23/12) | — | — | — | RAPPORTO-giro1497.md |
+| PO-1736 | 23/12 | giro 1519: la forma torna piano verso 70 dopo ogni gara, giocata o simulata (scelta di Antonio 23/12 18:53) | giro (treno 23/12) | FATTO — su main con la 7.999.660 (23/12) | — | — | — | RAPPORTO-giro1519.md |
+| PO-1778 | 23/12 | giro 1551: «Ingresso in campo» senza la pausa da 1,5 s (maschera dei capelli a passi) | giro (treno 23/12) | FATTO — su main con la 7.999.660 (23/12) | — | — | — | RAPPORTO-giro1551.md |
+| PO-1784 | 23/12 | giro 1557: misura: le pagelle seguono il risultato (68 partite dal vivo, 240 simulate) | giro (treno 23/12) | FATTO — su main con la 7.999.660 (23/12) | — | — | — | RAPPORTO-giro1557.md |
 
 ## Idee da riprendere (1)
 
