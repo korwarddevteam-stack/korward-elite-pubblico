@@ -20,7 +20,7 @@ const srv = await startServer(), port = srv.address().port, browser = await laun
 const apri = async (eroe, rosso) => {
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }), page = await ctx.newPage();
   await installCdnRoutes(page); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-  await page.addInitScript((r) => { window.__CPM_GLB = true; localStorage.setItem('cpm-intro-seen', '1'); if (r) window.__CPM_NO_G930 = 1; }, rosso);
+  await page.addInitScript((r) => { window.__CPM_GLB = true; localStorage.setItem('cpm-intro-seen', '1'); if (r) { window.__CPM_NO_G930 = 1; window.__CPM_NO_G1350 = 1; } }, rosso);/* [rosso gavettone-895 del treno grande] il rosso del 930 si misura con gli archi del secchio della sua taratura: il secchio di lato in cima (archi nuovi) da solo toglie gocce da dietro le teste */
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
   await page.evaluate(p => { window.__CPM_FERMA854 = 0.01; window.__CPM_APRI854(p); }, props(eroe));

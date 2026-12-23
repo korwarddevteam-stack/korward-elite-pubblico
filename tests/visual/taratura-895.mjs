@@ -22,8 +22,8 @@ const misura = () => page.evaluate(() => { const D = window.__CPM_G854_DBG, S = 
   bone(S.secchio, 'head').getWorldPosition(A); bone(S.marc, 'head').getWorldPosition(Bc); sg.updateMatrixWorld(true); if (!sg.visible) return null; let mv = 9, mt = 9;
   for (let j = 0; j <= 4; j++) { const y = -0.14 + 0.07 * j, r = 0.13 + 0.04 * (j / 4); for (let i = 0; i < 16; i++) { const th = i * Math.PI / 8; V.set(r * Math.cos(th), y, r * Math.sin(th)); sg.localToWorld(V); mv = Math.min(mv, V.distanceTo(A)); mt = Math.min(mt, V.distanceTo(Bc)); } }
   return [+mv.toFixed(3), +mt.toFixed(3)]; });
-for (const [fu, lu, fg, lg, ag = 1, dg = 0.2] of SET) {
-  await page.evaluate(p => { window.__CPM_P895 = p; }, { fu, lu, fg, lg, ag, dg }); let wv = [9, 0], wt = [9, 0];
+for (const [fu, lu, fg, lg, ag = 1, dg = 0.2, lt = 0] of SET) {
+  await page.evaluate(p => { window.__CPM_P895 = p; }, { fu, lu, fg, lg, ag, dg, lt }); let wv = [9, 0], wt = [9, 0];
   for (const t of TEMPI) { await page.evaluate(t => { window.__CPM_FERMA854 = t; }, t);
     await page.waitForFunction(t => window.__CPM_G854.tScena >= t - 0.001, t, { timeout: 60000 }); const f0 = await page.evaluate(() => window.__CPM_G854.fot); await page.waitForFunction(f => window.__CPM_G854.fot >= f + 2, f0, { timeout: 60000 });
     const m = await misura(); if (!m) continue; if (m[0] < wv[0]) wv = [m[0], t]; if (m[1] < wt[0]) wt = [m[1], t]; }
