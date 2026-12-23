@@ -3295,6 +3295,22 @@ function ThreeMatchView(props){
       if(c.noCg||c.tpose||c.proc)return {pronti:false,motivo:'corpi',pct:0.95,...c};
       return {pronti:true,motivo:st,pct:1,...c};}catch(_e){return {pronti:false,motivo:'errore',pct:0};}};
     try{window.__CPM_PRONTI196=_pronti196;}catch(_e){}
+    /* [giro 1416 · PO-1643, Antonio 22/12 23:24 «Eroe passeggia sul posto ... scambio maglia e festeggiamenti» — rosso __CPM_NO_G1416,
+       guardiano riserva-1416] QUANTE VOLTE SI VEDONO I CORPI DI RISERVA, E PERCHE'. Il passo sul posto compariva solo col corpo «regular»
+       (giro 1345). MISURATO sul banco, percorso vero con l'attesa 196 accesa: rete a 2 Mbit/s (attesa 78 s, poi solo corpi completi),
+       contesto grafico perso e ripristinato a meta' partita, cerimonia e scambio di maglia a CPU x4: 0 fotogrammi con un corpo di riserva.
+       Il banco non trova la strada: la dice il telefono. Una volta al secondo, sui fotogrammi DISEGNATI di una scena 3D della partita
+       (non nel gioco fluido, che e' 2D), si contano i corpi visibili non CGTrader (_conta196); i secondi si sommano per motivo (modelli
+       in arrivo, caricamento fallito, pronti ma non ancora montati) e per circostanza (partenza dopo 20 s del giro 1200, contesto grafico
+       ripristinato). Va nel riepilogo «📊 Misura» (src/19). Nessun costo fuori da qui: _conta196 una volta al secondo. */
+    const _ris1416=(now)=>{try{if(typeof window==='undefined'||window.__CPM_NO_G1416)return;const ph=(propsRef.current&&propsRef.current.matchPhase)||'';if(!ph||ph==='playing'){sr.current._r1416=0;return;}
+      const t0=sr.current._r1416||0;if(t0&&now-t0<1000)return;const dt=t0?Math.min(2,(now-t0)/1000):0;sr.current._r1416=now;
+      const c=_conta196();const R=window.__CPM_RIS1416=window.__CPM_RIS1416||{s:0,volte:0,mot:{},chi:{},fasi:{}};
+      if(!c.noCg){sr.current._r1416in=0;return;}
+      const st=String(window.__CPM_HYPER_CASUAL_STATUS||'');let m=st==='loading'?'modelli in arrivo':(/^fallback/.test(st)?'caricamento fallito':(/^ready/.test(st)?'pronti ma non montati':(st||'senza stato')));
+      if(window.__CPM_VIA1200)m+=' · partenza dopo 20 s';if(window.__CPM_GLRESTORED)m+=' · contesto ripristinato';
+      if(!sr.current._r1416in){sr.current._r1416in=1;R.volte++;try{cpmEv("riserva1416",{motivo:m,fase:ph,chi:c.chi});}catch(_e){}}
+      R.s+=dt;R.mot[m]=(R.mot[m]||0)+dt;R.fasi[ph]=(R.fasi[ph]||0)+dt;for(const k0 of c.chi){const k=String(k0).split('@')[0];R.chi[k]=(R.chi[k]||0)+1;}}catch(_e){}};
     const _t196=()=>{try{const W=window.__CPM_T196W;if(!Array.isArray(W)||W.length>=(+window.__CPM_T196MAX||20000))return;
       const P=propsRef.current||{};const sk=new Set(),pr=new Set();const out={t:+(performance.now()/1000).toFixed(2),ph:P.matchPhase||'',v:!!(window.__CPM_ATT196||window.__CPM_2D196),st:String(window.__CPM_HYPER_CASUAL_STATUS||''),cg:0,noCg:0,tpose:0,proc:0,chi:[]};
       scene.traverseVisible(o=>{if(!o.isMesh)return;
@@ -18752,6 +18768,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       sr.current._ap261f=0;sr.current._snapF261=null;if(sr.current._sosp261&&/^hl_/.test(P.matchPhase||'')&&!sr.current._sceneCut&&!sr.current._cutSnap)sr.current._sosp261=0;/* [giro 40 PO-261] la scena e' a schermo: da qui un salto torna visibile */
       if(sr.current._w232p){const _p232=sr.current._w232p;sr.current._w232p=null;_w232(_p232);}/* [7.999.162 PO-232] */
       if(typeof window!=='undefined'&&window.__CPM_T196W&&!(window.__CPM_ATT196===true&&!window.__CPM_NO_G196))_t196();/* [giro 196] testimone per fotogramma DISEGNATO */
+      if(!(typeof window!=='undefined'&&window.__CPM_ATT196===true&&!window.__CPM_NO_G196)&&!_sotto1237())_ris1416(now);/* [giro 1416] corpi di riserva a schermo, una volta al secondo */
       if(typeof window!=='undefined'&&window.__CPM_G212W)_w212();if(typeof window!=='undefined'&&window.__CPM_G240W){if(sr.current&&sr.current._resa240)sr.current._resa240();/* solo banco: rilegge la taratura di prova */const P240=propsRef.current||{};misuraPelle240('partita:'+(P240.matchPhase||'')+(P240.ceremony?(P240.ceremony.light?':festa':':premiazione'):''),renderer,scene,camera);}/* [giro 240 PO-500] testimone di pelle e capelli, solo con __CPM_G240W *//* [giro 212 PO-474] testimone dei corpi: altezza, distanza, quota d'inquadratura */
       if(typeof window!=='undefined'&&window.__CPM_G222W)_w222();/* [giro 222 PO-481] testimone dei guardalinee */
       if(typeof window!=='undefined'&&window.__CPM_G245W)_w245();/* [giro 245 PO-510] testimone del tunnel */
