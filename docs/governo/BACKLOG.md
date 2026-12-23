@@ -135,6 +135,15 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1790 | 23/12 | giro 1563: finale persa ai rigori raccontata come finale | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-giro1563.md |
 | PO-1829 | 23/12 | giro 1602: primo anno da pro: firma, armadietto, prima busta e battesimo raccontati all'arrivo | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-giro1602.md |
 | PO-1857 | 23/12 | giro 1630: in partita al telefono 15,2 MiB di modelli (peso-403) | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-peso-403.md |
+| PO-1811 | 23/12 | giro 1584: la coppa si alza tenendola per la base, gomiti piegati | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1840 | 23/12 | giro 1613: autografi, sciarpe sul petto e applauso davanti al petto | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1841 | 23/12 | giro 1614: parata sul pullman scoperto, il braccio non scatta per un fotogramma | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1842 | 23/12 | giro 1615: maglie del colore del club anche quando e' scuro | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1830 | 23/12 | giro 1603: carriere intere, cena col procuratore una volta sola e fisioterapista dopo i 32 | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1603.md |
+| PO-1831 | 23/12 | giro 1604: post sui social dopo la partita coerente con il risultato | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1604.md |
+| PO-1847 | 23/12 | giro 1620: calcio d'inizio dopo il rigore di un compagno solo con tutti nella propria meta' | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1620.md |
+| PO-1848 | 23/12 | giro 1621: il tiro fuori col portiere vicino esce a meno di 2 m dal palo | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1621.md |
+| PO-1849 | 23/12 | giro 1622: controlli rimessi in pari col gioco | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1622.md |
 
 ## Idee da riprendere (1)
 
