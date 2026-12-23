@@ -554,6 +554,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const _pk853=(player.social&&player.social.pend)?(player.social.pend.sn+"|"+player.social.pend.wk+"|"+player.social.pend.opp):"";
   useEffect(()=>{if(_pk853&&_g853())notify((typeof window!=="undefined"&&window.__CPM_NO_G1310)?"📱 Partita importante: nel Profilo puoi scrivere un post per i tuoi seguaci.":"📱 Partita importante: scrivi un post per i tuoi seguaci, lo trovi qui nella Home sotto la Prossima partita.",TINTE.blu);},[_pk853]);/* [giro 1080 · PO-1310] l'avviso dice dove trovare il post */
   /* [giro 985 · PO-1098] avviso a W22: la cessione del senatore aspetta che tu apra il riquadro (src/09 avviso985). Un solo punto: i tre percorsi della settimana cambiano `week`. */
+  useEffect(()=>{setPlayer(p=>frenoPop1511(p));},[player.week,player.season,player.popularity]);/* [giro 1511] popolarita' piu' lenta in alto: a ogni rialzo, da qualunque fonte */
   useEffect(()=>{const _t=avviso985(player);if(_t){setTimeout(()=>notify(_t,"#fb923c"),500);try{cpmEv&&cpmEv("avviso985",{w:player.week});}catch(_e){}}},[player.week,player.season]);
   const[festa387,setFesta387]=useState(null);/* [PO-387] la festa del titolo nello spogliatoio: {festa,rosa,mister,applica} finche' la scena e' aperta */
   const[fascia434,setFascia434]=useState(null);/* [PO-434] la consegna della fascia nello spogliatoio: {fascia,rosa,mister} finche' la scena e' aperta */
@@ -6399,7 +6400,7 @@ const getThisWeekMatchday=()=>{
         let newMem=[...(p.worldMemory||[])];
         const seasonGoals=p.goals||0;
         const oldGoalRec=(p.records||{}).topSeasonGoals||0;
-        if(seasonGoals>0&&seasonGoals>oldGoalRec){newMem=[...newMem,{type:"record_club",stat:"gol_stagione",value:seasonGoals,club:p.club?.n,clubId:p.club?.id,season:p.season}];}
+        if(seasonGoals>0&&seasonGoals>oldGoalRec){const _gc1510=golColClub1510(p);if(_gc1510>0)newMem=[...newMem,{type:"record_club",stat:"gol_stagione",value:_gc1510,club:p.club?.n,clubId:p.club?.id,season:p.season}];}/* [giro 1510] il record «col club» conta solo i gol segnati con quella maglia */
         // Update rival parallel career
         let rivalUpdate={};
         if(p.rival){
@@ -8064,7 +8065,7 @@ const getThisWeekMatchday=()=>{
         }else if(_g950&&_updCup7&&_updCup7.champion&&p.club){_updCup7={..._updCup7,club:p.club.id||_updCup7.club||""};}
       }
       // worldMemory: record old club as ex-club when transferring away
-      const oldClubMem=p.club&&(p.proStatus==="pro")?[...(p.worldMemory||[]),{type:"ex_club",clubId:p.club.id,club:p.club.n,season:p.season,lg:p.club.lg}].slice(-40):(p.worldMemory||[]);
+      const oldClubMem=p.club&&(p.proStatus==="pro")?[...(p.worldMemory||[]),{type:"ex_club",clubId:p.club.id,club:p.club.n,season:p.season,lg:p.club.lg,gPrima1510:p.goals||0}/* [giro 1510] gol della stagione segnati fin qui, col club che lasci */].slice(-40):(p.worldMemory||[]);
       // Generate rival if becoming pro for first time
       const needsRival=!p.rival&&p.proStatus!=="pro";
       const newRival=needsRival?generateRival({...p,club:newClub,proStatus:"pro"}):p.rival;
