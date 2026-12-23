@@ -1574,7 +1574,8 @@
     "contratto-1532": "node contratto-1532.mjs && CPM_ROSSO=1 node contratto-1532.mjs",
     "motivo-1531": "node motivo-1531.mjs && CPM_ROSSO=1 node motivo-1531.mjs",
     "vai-1530": "node vai-1530.mjs && CPM_ROSSO=1 node vai-1530.mjs",
-    "salto-1457": "node salto-1457.mjs && CPM_ROSSO=1 node salto-1457.mjs"
+    "salto-1457": "node salto-1457.mjs && CPM_ROSSO=1 node salto-1457.mjs",
+    "avvia-1534": "node avvia-1534.mjs && CPM_ROSSO=1 node avvia-1534.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
