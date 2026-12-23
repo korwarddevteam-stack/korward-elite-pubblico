@@ -3165,6 +3165,8 @@ function predestinato649(p){const v=predestinatoVecchio649(p);if(typeof window!=
    quella in corso). La taratura della popolarita' resta com'e' (decide Antonio). Rosso __CPM_NO_G1487 = solo la popolarita'. */
 function stellaVera1487(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1487)return true;
   const best=Math.max(p&&p.goals||0,...((p&&p.history)||[]).map(h=>(h&&h.goals)||0));return best>=15;}
+function primoTrofeoFresco1488(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1488)return true;
+  const t=(p.trophies||[])[0];if(!t)return false;const s=p.season||1,w=p.week||1,ts=t.season||0;return ts===s||(ts===s-1&&w<=8);}
 function careerPhase(p){try{
   if(!p||(p.proStatus||"u18")!=="pro")return "astro";
   const age=p.age||18,pop=p.popularity||20,role=p.squadRole||"rotazione",trust=p.coachTrust||60;
@@ -3242,7 +3244,10 @@ const VITA_EVENTS=[
   {id:"vita_paese_bar_perso",cat:"paese",r:"r",cond:p=>{const l=ultima395(p);return !!(l&&!l.won&&!l.drew);},txt:p=>{const l=ultima395(p);return `📺 Il bar del paese ha seguito la gara con ${l.opponent}, anche stavolta tutto esaurito. Dopo il fischio il barista ti difende con chiunque: «Era fuori posizione per colpa del centrocampo». Ti scrive tua madre: «Mangia, che domenica va meglio».`;},ef:{morale:3},mem:"Anche dopo una sconfitta il bar del tuo paese ti difese."},
   {id:"vita_paese_famiglia_gara",cat:"paese",r:"r",cond:p=>{const l=ultima395(p);return !!(l&&importante395(l));},txt:p=>{const l=ultima395(p);return l.won?`📱 Messaggio in famiglia, alle undici di sera: «Abbiamo visto tutto. Tuo padre non ha detto una parola per dieci minuti, poi ha chiamato la nonna». Contro ${l.opponent} una di quelle gare che si ricordano.`:`📱 Un messaggio di casa dopo la gara con ${l.opponent}: «Non è andata, ma ti abbiamo visto correre fino alla fine. Siamo orgogliosi uguale».`;},ef:{morale:6},mem:"Dopo una gara importante la famiglia ti scrisse da casa."},
   {id:"vita_paese_festa_gol",cat:"paese",r:"u",cond:p=>!_no395()&&(p.totalGoals||0)>=100,txt:"🎉 Il paese ha fatto festa per i tuoi 100 gol in carriera: striscione sul municipio, la banda sul sagrato e il sindaco con la fascia tricolore che legge un discorso troppo lungo. Qualcuno ha rifatto la tua prima maglia con il pennarello.",ef:{morale:10,popularity:5},mem:"Il tuo paese fece festa per i 100 gol: banda, striscione e il sindaco col discorso."},
-  {id:"vita_paese_festa_titolo",cat:"paese",r:"u",cond:p=>!_no395()&&(p.trophies||[]).length>=1,txt:"🏆 Al paese è arrivata la notizia del tuo primo trofeo: le campane suonano a mezzogiorno, il bar offre da bere e sulla piazza hanno steso un lenzuolo col tuo nome. Ti chiamano in videochiamata: non senti niente, ma vedi tutti.",ef:{morale:9,popularity:4},mem:"Il paese festeggiò il tuo primo trofeo: campane e lenzuolo con il tuo nome."},
+  /* [giro 1488] «è arrivata la notizia del tuo primo trofeo» usciva fino a stagioni dopo (sonda misura-racconti-1480, carriera H:
+     Coppa delle Nazioni a fine stagione 1, festa del paese alla 20ª settimana della 2): ora solo nella stagione del primo trofeo
+     o nelle prime 8 settimane della successiva (i trofei di fine stagione). Rosso __CPM_NO_G1488 = qualsiasi momento. */
+  {id:"vita_paese_festa_titolo",cat:"paese",r:"u",cond:p=>!_no395()&&(p.trophies||[]).length>=1&&primoTrofeoFresco1488(p),txt:"🏆 Al paese è arrivata la notizia del tuo primo trofeo: le campane suonano a mezzogiorno, il bar offre da bere e sulla piazza hanno steso un lenzuolo col tuo nome. Ti chiamano in videochiamata: non senti niente, ma vedi tutti.",ef:{morale:9,popularity:4},mem:"Il paese festeggiò il tuo primo trofeo: campane e lenzuolo con il tuo nome."},
   // ---- FATTI CHE CAPITANO UNA VOLTA SOLA [giro PO-436, scelta di Antonio 21/12 «Sì, falla»] ----
   /* r:"u" = una sola volta in carriera (motore anti-ripetizione di sempre). Il gol da centrocampo e' una SCOMMESSA DI
      ALLENAMENTO (mai un gol di campionato inventato); il compagno che si sposa e' un compagno VERO dello spogliatoio. */
@@ -3363,7 +3368,9 @@ const CAREER_MOMENTS=[
    prob:0.05,
    txt:"📺 In TV passano le immagini della tua ex squadra: lo stadio pieno, la curva che canta i cori che cantava per te. Una fitta al petto.",/* [7.161.0 A3] il «vince il titolo» era INVENTATO (nessuna verifica sui campioni reali): riformulato su un fatto sempre vero */
    choices:[
-     {txt:"❤️ «Sono felice per loro. Ero lì anch'io.»",ef:{morale:5,popularity:8},mem:"Guardasti il trionfo dell'ex club senza rimpianti."},
+     /* [giro 1488] la scena (7.161 A3) non dice piu' che l'ex club ha vinto, ma la risposta e il ricordo parlavano ancora di «trionfo»
+        e di «felice per loro»: nell'albo dei ricordi restava una vittoria mai avvenuta. Rosso __CPM_NO_G1488 = parole di prima. */
+     {txt:(typeof window!=='undefined'&&window.__CPM_NO_G1488)?"❤️ «Sono felice per loro. Ero lì anch'io.»":"❤️ «Gli voglio ancora bene. Ero lì anch'io.»",ef:{morale:5,popularity:8},mem:(typeof window!=='undefined'&&window.__CPM_NO_G1488)?"Guardasti il trionfo dell'ex club senza rimpianti.":"Rivedesti l'ex club in TV senza rimpianti."},
      {txt:"😔 «Potevo essere lì.»",ef:{morale:-6,form:4},mem:"Quella notte capisti cosa avevi lasciato."},
    ]},
   {id:"cm_fan_lettera",name:"La Lettera della Curva",
