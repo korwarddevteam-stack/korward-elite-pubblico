@@ -73,3 +73,23 @@ saluti, niente rinnovo ne' voci di mercato nell'addio. Un solo testo ancora cont
 annunciato, il giornalista chiede «Con questa forma smagliante, il mercato estivo si scalda. Ne sei consapevole?». Ora la domanda
 (src/07 INTERVIEW_QS) non esce nella stagione d'addio; testi-1514 braccio G conta 5 testi. Verdi: testi-1514, domande-1352,
 interviste-211. Il blocco veterani si chiude qui: la seconda coppia di carriere non ha trovato altre famiglie.
+
+## 1514d — le due voci rimaste (mandato del coordinatore 11:20 UTC)
+1. **«Il Mentore» piu' giovane dell'eroe** (src/08 `archDi1514`): se il compagno ha l'eta' dell'eroe o meno, l'etichetta mostrata e'
+   «Il Fedelissimo» (descrizione sua). Solo il nome mostrato: archetipo, legame, bonus e storie salvate restano quelli, cosi' nessuna
+   storia aperta cambia. Usato in tutti i posti dove compare il ruolo (saluti 437, scheda compagni, spogliatoio, Profilo, festa
+   dei compagni dopo la partita). Eta' dalla regola della rosa (`etaCompagno437`).
+2. **La schermata del ritiro.** Sonda nuova `misura-ritiro-1514.mjs`: banco V2 trasformato in un veterano di 35 anni all'ultima
+   stagione, ritiro vero del gioco (`apriFine302('carriera')`), tre pagine (tributo · lettera · riepilogo) a 360x800 e 412x915,
+   carattere 100/130/200 %, misurate con MISURA400 di testo-grande-400. Foto e testi in docs/sviluppo/giro1514/.
+   - Tributo al 200 %: 6 testi tagliati a 360 (scarpa sopra, grado e frase ai lati) e «Continua» 73 px sotto lo schermo, irraggiungibile;
+     2 a 412. Ora la pagina si scorre, si centra solo quando ci sta, il grado va a capo: 0 a ogni formato.
+   - Lettera d'addio: «le notti in cui non riuscivo a dormire prima di una finale» anche a chi una finale non l'ha vinta; ora
+     «una partita che contava» se fra i trofei non c'e' una coppa, una coppa europea o un torneo con la Nazionale.
+   - Lettera e riepilogo, 130 e 200 %: 0 difetti. Testi contro fatti: club, stagioni, gol, presenze, maglia ritirata giusti.
+     «· » senza testata e «Relazione:» vuota vengono dal salvataggio di prova (usa `outlet` e una relazione che il gioco non scrive).
+   - Passaggi: «Torna al Menu Principale» → home con «🏁 Carriera conclusa · S.12» e «Rivivi il finale»; «Inizia la carriera di
+     tuo figlio» → creazione del calciatore. A posto.
+Guardiano nuovo `npm run ritiro-1514` (360x800 al 200 %: tributo nello schermo, lettera senza finale inventata, home con carriera
+conclusa; rosso __CPM_NO_G1514 ritrova 3 tagliati e la finale) + braccio H di testi-1514. Verdi: ritiro-1514, testi-1514,
+compagni-437, career-critical, design-system, griglia-mobile, test:logic, save-compat, lingua-1426.
