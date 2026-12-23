@@ -25,6 +25,7 @@ await page.waitForFunction(() => { const r = document.getElementById('root'); re
 try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
 await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); await sleep(1000);
 const out = fs.createWriteStream(OUT); let stag = 0;
+let infDone = false;
 const snap = () => page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const m = (p.matchHistory || []).slice(-1)[0] || null;
   const st = (typeof ordinaClassifica259 === 'function' ? ordinaClassifica259(p.standings || [], (a, b) => (b.pts || 0) - (a.pts || 0)) : (p.standings || []));
   const fatti = { pos: st.findIndex(t => t && t.id === (p.club && p.club.id)) + 1, n: st.length, pts: (st.find(t => t && t.id === (p.club && p.club.id)) || {}).pts, gol: p.goals, ass: p.assists, pres: p.matches, golTot: p.totalGoals,
@@ -37,6 +38,10 @@ for (let i = 0; i < 90 * STAG && stag < STAG; i++) {
       const o = generateTransferOffer(p) || {}; Object.assign(o, { club: c, type: 'trasferimento definitivo', minutaggio: 70, moralBonus: 5, growthBonus: 5, prestigeRatio: 1, wage: 30000, duration: 3 }); C.setOffer(o); return c.n + ' (' + c.lg + ')'; }, LEGA_DEST);
     await sleep(600); if (tr) { await page.evaluate(() => window.__CPM_CAREER.acceptOffer && window.__CPM_CAREER.acceptOffer()); await sleep(1000); }
     out.write(JSON.stringify({ k: 'trasf', s: stag + 1, verso: tr }) + '\n'); await page.evaluate(() => window.__CPM_CAREER.dismiss()); }
+  /* [giro 1481] INFORT="s:w:settimane": infortunio grave provocato a quella settimana (racconti durante e dopo l'infortunio lungo) */
+  if (process.env.INFORT && !infDone) { const [is, iw, iN] = process.env.INFORT.split(':').map(Number); const cur = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); return [p.season || 1, p.week || 1]; });
+    if (cur[0] === is && cur[1] >= iw) { infDone = true; await page.evaluate((n) => window.__CPM_CAREER.patch({ injured: true, injuryWeeks: n, originalInjuryWeeks: n, injuryType: 'distorsione', injurySeverity: 'grave', returnPenaltyWeeks: 0, justRecovered: false }), iN);
+      out.write(JSON.stringify({ k: 'infort', s: is, w: cur[1], n: iN }) + '\n'); await sleep(300); } }
   const a = await snap();
   const r = await page.evaluate(() => window.__CPM_CAREER.step()); await sleep(220);
   const b = await snap();
