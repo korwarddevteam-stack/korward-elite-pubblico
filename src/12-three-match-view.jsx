@@ -18724,10 +18724,16 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           const _ex=(_w.x-a.proc.position.x)-a._ox1200;a._k1200=[Math.abs(_ex)>0.25?-(_ex-Math.sign(_ex)*0.25):0,-((_w.z-a.proc.position.z)-a._o410)];}catch(_e1200b){}}
         for(const a of glbAvatars){if(a&&a.root&&a.root.visible&&a.proc){const _c=(_k1200on&&a._k1200)||null;a._sx96=a.proc.position.x+(_c?_c[0]:0);a._sz96=a.proc.position.z+(_c?_c[1]:0);_L96.push(a);}}/* [giro 1001 PO-1200] il portiere nel tuffo parte dal punto logico PIU' la correzione del gesto (giri 410 e 1001): senza, D5 la cancellava e il corpo disegnato andava dove lo portava la clip */
         const _MIN96=0.62;
+        const _on1411=!(typeof window!=='undefined'&&window.__CPM_NO_G1411)&&P.matchPhase==='hl_result'&&!!awayGkMesh&&!!hero&&(oppActType==='gk_catch'||oppActType==='gk_block'||oppActType==='gk_dive'||ballArcActive||sr.current._l1411===P.hlSitKey);
+        if(_on1411)sr.current._l1411=P.hlSitKey;/* acceso una volta, resta acceso fino a fine esito: il gesto del portiere finisce prima della scena */
         for(let it=0;it<3;it++){let mv=0;
           for(let i=0;i<_L96.length;i++)for(let j=i+1;j<_L96.length;j++){const A=_L96[i],B=_L96[j];let dx=B._sx96-A._sx96,dz=B._sz96-A._sz96,d=Math.hypot(dx,dz);
-            if(d>=_MIN96)continue;if(d<1e-3){dx=(i%2?1:-1);dz=0.3;d=Math.hypot(dx,dz);}const ux=dx/d,uz=dz/d,g=_MIN96-d;
-            const eA=A.proc===hero,eB=B.proc===hero;const kA=eA?0:(eB?1:0.5),kB=eB?0:(eA?1:0.5);
+            /* [giro 1411 PO-1638, rosso __CPM_NO_G1411] EROE E PORTIERE NON FINISCONO UNO DENTRO L'ALTRO. MISURATO (gi0 1 contro 1,
+               parato, corpi accesi): dopo il tiro l'eroe continuava la corsa verso il pallone e si fermava a 0,62 u dal portiere (questa soglia),
+               coi due corpi compenetrati per tutta la presa. Nell'esito, col portiere gia' nel suo gesto (o il pallone in volo), fra eroe e portiere la distanza minima e' 1,15 u e a cedere e' l'EROE, perche' il portiere sta prendendo il pallone. */
+            const _gk11=_on1411&&((A.proc===hero&&B.proc===awayGkMesh)||(B.proc===hero&&A.proc===awayGkMesh)),_M11=_gk11?1.15:_MIN96;
+            if(d>=_M11)continue;if(d<1e-3){dx=(i%2?1:-1);dz=0.3;d=Math.hypot(dx,dz);}const ux=dx/d,uz=dz/d,g=_M11-d;
+            const eA=A.proc===hero,eB=B.proc===hero;const kA=_gk11?(eA?1:0):(eA?0:(eB?1:0.5)),kB=_gk11?(eB?1:0):(eB?0:(eA?1:0.5));
             A._sx96-=ux*g*kA;A._sz96-=uz*g*kA;B._sx96+=ux*g*kB;B._sz96+=uz*g*kB;mv++;}
           if(!mv)break;}
         for(const a of _L96){a.root.position.x=a._sx96;a.root.position.z=a._sz96;}
