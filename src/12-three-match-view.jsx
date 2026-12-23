@@ -1385,6 +1385,21 @@ function _qW908(o,out){o.updateWorldMatrix(true,false);if(typeof window!=='undef
   for(let c=0;c<3;c++){const l=Math.hypot(e[3*c],e[3*c+1],e[3*c+2])||1;e[3*c]/=l;e[3*c+1]/=l;e[3*c+2]/=l;}
   for(let it=0;it<3;it++){W.b.copy(W.a).invert().transpose();const f=W.b.elements;for(let j=0;j<9;j++)e[j]=0.5*(e[j]+f[j]);}
   W.m.setFromMatrix3(W.a);return out.setFromRotationMatrix(W.m);}
+/* [giro 1610 · PO-1837, Antonio 23/12 «al movimento del braccio e relativa posizione umana, in molte scene sembrano contorcersi»]
+   IL BRACCIO QUASI DISTESO NON SALTA FRA DUE GOMITI. La regola tiene la mano della clip e sposta la spalla: un braccio che nella clip e' disteso
+   (rohr-swaying-arms, destro: piega 1-3 gradi) si deve piegare di 6-20 gradi, e il piano della piega era quello della clip. A 1-3 gradi quel
+   piano e' rumore: MISURATO a passi di 1/30 s (braccia-passi-1610, ritiro) il gomito destro di chi sta fermo passava da un fotogramma
+   all'altro da piegato in avanti a piegato all'indietro, con omero e avambraccio che saltavano di 20-26 gradi. Ora sotto i 25 gradi di piega
+   il piano passa con continuita' a quello della CERNIERA del gomito (asse -z dell'omero, lo stesso su tutti i corpi CGTrader, misurato sulle
+   pieghe oltre 40 gradi); sopra resta quello della clip. Rosso window.__CPM_NO_G1610. */
+function _g1610(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1610);}
+let _w1610=null;
+function _polo1610(W,U,a1,b1){const T=THREE,X=_w1610||(_w1610={h:new T.Vector3(),q:new T.Quaternion()}),S=(x,a,b)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k);};
+  /* W.e2 = gomito - spalla, W.t = mano - spalla (la clip); piega = angolo fra omero e avambraccio */
+  const pg=Math.acos(Math.max(-1,Math.min(1,(W.t.dot(W.e2)-a1*a1)/(a1*b1))))*180/Math.PI;if(pg>=40)return true;
+  _qW908(U,X.q);X.h.set(0,0,-1).applyQuaternion(X.q);const l=W.nr.length();if(l>1e-9)W.nr.multiplyScalar(1/l);else W.nr.copy(X.h);
+  const k=S(pg,25,40),w=S(pg,8,25)*(k+(1-k)*S(W.nr.dot(X.h),-0.2,0.5));if(w>=1)return true;
+  W.nr.multiplyScalar(w).addScaledVector(X.h,1-w);W.pp.crossVectors(W.D,W.nr);if(W.pp.lengthSq()<1e-10)return false;W.pp.normalize();return true;}
 function _spalle146(B,F){if(typeof window!=='undefined'&&window.__CPM_NO_G146)return false;const FS=F||_SPALLE146;if(typeof window!=='undefined'&&window.__CPM_NO_G146B)return _spalle146a(B);
   let _fin=null,_gel=null;try{if(!B||typeof THREE==='undefined')return false;
   const CL=B.clavicle_l,CR=B.clavicle_r,UL=B.upperarm_l,UR=B.upperarm_r,TL=B.thigh_l,TR=B.thigh_r,NK=B.neck_01;if(!CL||!CR||!UL||!UR||!TL||!TR||!TL.parent||!NK)return false;
@@ -1428,7 +1443,8 @@ function _spalle146(B,F){if(typeof window!=='undefined'&&window.__CPM_NO_G146)re
     const a1=W.el.distanceTo(W.s),b1=W.hn.distanceTo(W.el);if(a1<1e-5||b1<1e-5)continue;
     W.D.subVectors(W.h0[k],W.s);let dl=W.D.length();if(dl<1e-5)continue;W.D.multiplyScalar(1/dl);dl=Math.max(Math.abs(a1-b1)+1e-4,Math.min(a1+b1-1e-4,dl));
     W.nr.crossVectors(W.e2.subVectors(W.el,W.s),W.t.subVectors(W.hn,W.s));if(W.nr.lengthSq()<1e-10){W.nr.crossVectors(W.D,W.m);if(W.nr.lengthSq()<1e-10)W.nr.crossVectors(W.D,W.y);}
-    W.pp.crossVectors(W.nr,W.D);if(W.pp.lengthSq()<1e-12)continue;W.pp.normalize();if(W.pp.dot(W.e2)<0)W.pp.negate();
+    W.pp.crossVectors(W.nr,W.D);if(W.pp.lengthSq()<1e-12&&!_g1610())continue;W.pp.normalize();if(W.pp.dot(W.e2)<0)W.pp.negate();
+    if(_g1610()&&!_polo1610(W,U,a1,b1))continue;
     const ca=Math.max(-1,Math.min(1,(a1*a1+dl*dl-b1*b1)/(2*a1*dl))),sa=Math.sqrt(Math.max(0,1-ca*ca));
     W.e.copy(W.D).multiplyScalar(ca*a1).addScaledVector(W.pp,sa*a1);/* gomito nuovo, relativo alla spalla */
     W.q.setFromUnitVectors(W.e2.normalize(),W.t.copy(W.e).normalize());_qW908(U,W.uw);_qW908(U.parent,W.pw);
