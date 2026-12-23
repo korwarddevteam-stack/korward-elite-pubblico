@@ -1519,7 +1519,22 @@
     "piede-1371": "node piede-1371.mjs && node piede-1371.mjs --rosso",
     "fine-1304": "node fine-1304.mjs && node fine-1304.mjs --rosso",
     "piazzati-1303": "node piazzati-1303.mjs && node piazzati-1303.mjs --rosso",
-    "prepartita-1256": "node prepartita-1256.mjs"
+    "prepartita-1256": "node prepartita-1256.mjs",
+    "scelte-1437": "node scelte-1437.mjs && CPM_ROSSO=1 node scelte-1437.mjs",
+    "offerta-1436": "node offerta-1436.mjs && CPM_ROSSO=1 node offerta-1436.mjs",
+    "fascia-1435": "node fascia-1435.mjs && CPM_ROSSO=1 node fascia-1435.mjs",
+    "titolo-1434": "node titolo-1434.mjs && CPM_ROSSO=1 node titolo-1434.mjs",
+    "strisce-1433": "node strisce-1433.mjs && CPM_ROSSO=1 node strisce-1433.mjs",
+    "mvp-1432": "node mvp-1432.mjs && CPM_ROSSO=1 node mvp-1432.mjs",
+    "intervista-1431": "node intervista-1431.mjs && CPM_ROSSO=1 node intervista-1431.mjs",
+    "apertura-1430": "node apertura-1430.mjs && CPM_ROSSO=1 node apertura-1430.mjs",
+    "stagione-1389": "node stagione-1389.mjs && CPM_ROSSO=1 node stagione-1389.mjs",
+    "pers-1388": "node pers-1388.mjs && CPM_ROSSO=1 node pers-1388.mjs",
+    "proc-1387": "node proc-1387.mjs && CPM_ROSSO=1 node proc-1387.mjs",
+    "gruppi-1386": "node gruppi-1386.mjs && CPM_ROSSO=1 node gruppi-1386.mjs",
+    "stat-1385": "node stat-1385.mjs && CPM_ROSSO=1 node stat-1385.mjs",
+    "gradini-1384": "node gradini-1384.mjs && CPM_ROSSO=1 node gradini-1384.mjs",
+    "invest-1383": "node invest-1383.mjs && CPM_ROSSO=1 node invest-1383.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",

@@ -24,8 +24,9 @@ for (const [w, h, pc] of [[360, 740, 130], [412, 915, 100]]) {
   for (let k = 0; k < 2; k++) { await page.evaluate(() => { for (const x of document.querySelectorAll('[aria-expanded="false"]')) { if (!x.closest('nav')) try { x.click(); } catch (e) {} } }); await sleep(500); }
   const m = await page.evaluate(() => {
     // le sei caselle: la griglia a tre colonne che contiene «Gol carriera»
-    const lab = [...document.querySelectorAll('div')].find(d => !d.children.length && d.innerText.trim() === 'Gol carriera'); if (!lab) return null;
-    const griglia = lab.parentElement.parentElement; const cas = [...griglia.children];
+    // [giro 1385] le caselle si trovano dalla cifra (data-cpm="stat1293"): dal 1385 l'etichetta e' «Gol» sotto il titoletto «In carriera»
+    const v0 = document.querySelector('[data-cpm="stat1293"]'); if (!v0) return null;
+    const griglia = v0.parentElement.parentElement; const cas = [...griglia.children].filter(c => c.querySelector('[data-cpm="stat1293"]'));
     const cifre = cas.map(c => { const v = c.lastElementChild; const fs = parseFloat(getComputedStyle(v).fontSize); const vr = v.getBoundingClientRect(), cr = c.getBoundingClientRect();
       return { t: v.innerText.trim(), righe: vr.height > fs * 1.6 ? 2 : 1, fuori: v.scrollWidth > c.clientWidth || vr.right > cr.right + 1 }; });
     // la proiezione: la riga con «~N»
@@ -33,7 +34,7 @@ for (const [w, h, pc] of [[360, 740, 130], [412, 915, 100]]) {
     if (pr) { const riga = pr.parentElement; const et = [...riga.children].filter(x => x !== pr && !/📈/.test(x.innerText)); prE = { righeMax: Math.max(...et.map(x => { const fs = parseFloat(getComputedStyle(x).fontSize); return Math.round(x.getBoundingClientRect().height / (fs * 1.35)); })), colonne: et.length }; }
     return { cifre, pr: prE, oriz: document.documentElement.scrollWidth - document.documentElement.clientWidth };
   });
-  if (process.env.CPM_FOTO) { await page.evaluate(() => { const e = [...document.querySelectorAll('div')].find(d => !d.children.length && d.innerText.trim() === 'Gol carriera'); if (e) e.scrollIntoView({ block: 'start' }); }); await sleep(300); await page.screenshot({ path: `${OUT}/${ROSSO ? 'rosso' : 'verde'}-${w}.png` }); }
+  if (process.env.CPM_FOTO) { await page.evaluate(() => { const e = [...document.querySelectorAll('div')].find(d => d.dataset && d.dataset.cpm === 'stat1293'); if (e) e.scrollIntoView({ block: 'start' }); }); await sleep(300); await page.screenshot({ path: `${OUT}/${ROSSO ? 'rosso' : 'verde'}-${w}.png` }); }
   const male = m ? m.cifre.filter(c => c.righe > 1 || c.fuori) : [];
   const ok = !!m && m.cifre.length === 6 && !male.length && m.pr && m.pr.righeMax <= 2 && m.pr.colonne === 1 && m.oriz <= 0;
   if (!ok) tutteVerdi = false;
