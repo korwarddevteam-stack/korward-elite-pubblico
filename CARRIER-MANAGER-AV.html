@@ -19637,6 +19637,12 @@ function _conMateriale1338(scene,C){/* C: {v,g,l} cache per scena */if(C.l&&C.v=
    atterra col pallone al petto a 2,4; catch-4 mani in alto a 0,9, a terra col pallone al petto a 1,8. */
 const _TC1408={'mx-goalkeeper-catch-2':[0.45,0.9]/* [giro 1410] presa comoda al petto: mani al pallone 0,4-0,5, al petto a 0,9 */,'gk-high-catch':[1.1,1.3],'mx-goalkeeper-catch-3':[1.6,2.4],'mx-goalkeeper-catch-4':[0.9,1.8]};
 function _tc1408(A){try{const c=A.getClip(),r=_TC1408[c.name];if(r)return r;const d=c.duration||1.2;return [Math.min(1.1,d*0.33),Math.min(d-0.05,d*0.5)];}catch(_e){return [1.1,1.3];}}
+/* [giro 1623 PO-1850] dove sara' il portiere fra T secondi di scena: la stessa corsa di animOne in highlight (bersaglio senza ritardo, rampa
+   d'arrivo, accelerazione limitata), senza toccare il corpo. */
+function _corsaPortiere1623(m,T){let x=m.position.x,z=m.position.z,vx=m._vx||0,vz=m._vz||0;const re=m._react||0.6,am=5.3+(m._acc||2)*1.5,vm=m._vmax||8,h=1/60;
+  for(let t=0;t<T-1e-6;t+=h){const dx=m._tx1623-x,dz=m._tz1623-z,d=Math.hypot(dx,dz)||1e-3,k=Math.max(0,Math.min(1,(d-0.26-re*0.34)/1.15)),v=Math.min(d*3,vm)*k*k*(3-2*k);
+    const ax=dx/d*v-vx,az=dz/d*v-vz,a=Math.hypot(ax,az),l=am*h;if(a>l){vx+=ax/a*l;vz+=az/a*l;}else{vx+=ax;vz+=az;}x+=vx*h;z+=vz*h;}
+  return{x,z};}
 function _c1407(P){try{return !!(P&&P.hlOutcomeKind==="corner"&&!P.hlDef&&(P.hlType==="shot"||P.hlType==="header"||P.hlType==="freekick"||P.hlType==="penalty")&&!(typeof window!=='undefined'&&window.__CPM_NO_G1407));}catch(_e){return false;}}
 function _g1186(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1186);}catch(_e){return true;}}
 /* [giro 1525 PO-1752] I CORPI FUORI QUADRO NON SI DISEGNANO, A IMMAGINE IDENTICA. Ogni maglia scheletrata dei corpi aveva
@@ -29670,7 +29676,16 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(!(typeof window!=='undefined'&&window.__CPM_NO_G223)&&awayGkMesh&&t==="shot"&&P.hlVariant==="shot_curled"&&P.hlSuccess===false&&!P.hlDef&&(P.hlOutcomeKind==="wide"||P.hlOutcomeKind==="out"||P.hlOutcomeKind==="post")&&ballArcTgtX>awayGkMesh.position.x&&ball.position.x<awayGkMesh.position.x){
             const _zc=_curvaZ223(ball.position.x,ball.position.z,ballArcTgtX,ballArcTgtZ,true,awayGkMesh.position.x);if(_zc!=null)_zp229=_zc;}
           /* [giro 223] quanto il pallone passa vicino al portiere, in pianta, lungo la traiettoria disegnata: decide se sul fuori/palo ci prova */
-          const _dG223=(awayGkMesh&&!(typeof window!=='undefined'&&window.__CPM_NO_G223)&&(t==="shot"||t==="header")&&ballArcTgtX>ball.position.x)?(_portata223(ball.position.x,ball.position.z,ballArcTgtX,ballArcTgtZ,t==="shot"&&P.hlVariant==="shot_curled",awayGkMesh.position.x,awayGkMesh.position.z)?1:0):null;/* 1 = a portata */
+          let _dG223=(awayGkMesh&&!(typeof window!=='undefined'&&window.__CPM_NO_G223)&&(t==="shot"||t==="header")&&ballArcTgtX>ball.position.x)?(_portata223(ball.position.x,ball.position.z,ballArcTgtX,ballArcTgtZ,t==="shot"&&P.hlVariant==="shot_curled",awayGkMesh.position.x,awayGkMesh.position.z)?1:0):null;/* 1 = a portata */
+          /* [giro 1623 PO-1850, rosso __CPM_NO_G1623, guardiano portiere-calcio-1623] IL PORTIERE GIUDICA DA DOVE SARA' AL CALCIO. Il verdetto si dava
+             all'armo dell'arco, ma il pallone parte dopo il caricamento (0,24 s) e in quel tempo il portiere, appena finita la lettura, corre al suo
+             punto. MISURATO (gi1 rovesciata sul palo): all'armo il pallone gli passava a 5,2-5,4 u, al calcio a 4,3-4,5 u, dentro la portata, e
+             lui restava fermo. Qui si rifa' la sua corsa per la durata del caricamento con le regole di animOne (accelerazione, rampa d'arrivo) e il
+             pallone e' a portata se lo e' da uno dei due punti. Sul fuori solo se esce entro 2 m dal palo: su uno piu' largo lo guarda uscire. */
+          if(_dG223===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G1623)&&awayGkMesh._tz1623!=null&&(P.hlOutcomeKind==="post"||((P.hlOutcomeKind==="wide"||P.hlOutcomeKind==="out")&&Math.abs(ballArcTgtZ)<=5.66))){
+            const _p23=_corsaPortiere1623(awayGkMesh,Math.max(0,-ballArcT));
+            if(_portata223(ball.position.x,ball.position.z,ballArcTgtX,ballArcTgtZ,t==="shot"&&P.hlVariant==="shot_curled",_p23.x,_p23.z))_dG223=1;
+            if(_CPM_TEST&&typeof window!=='undefined'){try{(window.__CPM_G1623=window.__CPM_G1623||[]).push({k:P.hlSitKey,z0:+awayGkMesh.position.z.toFixed(2),z1:+_p23.z.toFixed(2),pre:+(-ballArcT).toFixed(2),si:_dG223});}catch(_e){}}}
           if(t==="cross"&&awayGkMesh&&!P.hlDef&&(P.hlOutcomeKind==="saved"||P.hlOutcomeKind==="save")){
             oppActType=_tuffoTesto23(P)?"gk_dive":"gk_catch";oppActT=0;oppMesh=awayGkMesh;
             oppMesh._divePz=oppMesh.position.z;oppMesh._diveYaw=oppMesh.rotation.y;oppMesh._diveToZ=clamp(ballArcTgtZ,oppMesh.position.z-4,oppMesh.position.z+4);oppDiveDir=ballArcTgtZ>=oppMesh.position.z?1:-1;
@@ -31889,6 +31904,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(_CPM_TEST&&gm===awayGkMesh&&sr.current._g145z!=null&&hlPostArcType==="assist_shot"&&typeof window!=='undefined'&&window.__CPM_G145GEO&&!window.__CPM_NO_G1051){gm.position.z=sr.current._g145z;gm._ctz=gm.position.z;gm._vz=0;continue;}const _gx=G2X(clamp(t.x,2,98)),_gz=G2Z(clamp(t.y,2,98));
           // 5.49.10: il PORTIERE è freezato come gli altri all'avvio dell'highlight — SNAP in posizione poi FERMO durante la fase di lettura,
           //   in attesa dei 2 eventi (conclusione movimenti eroe + scelta). La posa di pronto resta applicata. Sotto cpmtest il freeze è off (gate).
+          gm._tx1623=_gx;gm._tz1623=_gz;/* [giro 1623] il punto dove il portiere sta andando, scritto anche mentre la lettura lo tiene fermo */
           if(_doSnap){gm.position.x=_gx;gm.position.z=_gz;gm._ctx=_gx;gm._ctz=_gz;gm._vx=0;gm._vz=0;gm._px=_gx;gm._pz=_gz;if(gm===awayGkMesh)sr.current._snap265=1;gm._gd295=sr.current._fr295;}
           else if(!_readFreeze||(typeof window!=='undefined'&&window.__CPM_NO_G295&&isHL))/* [giro 295 PO-519] MISURATO nel gioco vero (misura-295, stacco e congelamento attivi): nella lettura il portiere non riceve nessuna guida (strada 0 u): lo tiene fermo il congelamento del 5.49.10, e non serve altro. Il rosso __CPM_NO_G295 toglie il congelamento AL SOLO PORTIERE, per provare che il guardiano portiere-295 (braccio 2) vede la scivolata */{gm._gd295=sr.current._fr295;gm._g265=isHL&&!(typeof window!=='undefined'&&window.__CPM_NO_G265);let _gz715=_gz;{const _X=sr.current._x715;if(_X&&gm===awayGkMesh&&isResult&&_X.k===sr.current._actSitKey403&&!(typeof window!=='undefined'&&window.__CPM_NO_G715)){const _p=ballArcActive&&ballArcDur>0?clamp(ballArcT/ballArcDur,0,1):1;const _zt=crossRcvMesh?clamp(crossRcvMesh.position.z*0.55,-2.5,2.5):_X.zt;_gz715=_X.z0+(_zt-_X.z0)*_p*_p*(3-2*_p);}}/* [giro 715] piazzamento durante il volo del cross: verso il lato di chi attacca il pallone (il rifinitore, dove avverra' l'incornata), dentro i pali, pesato sul progresso del volo */animOne(gm,_gx,_gz715,aDt,ak,bx,bz);gm._g265=false;/* [giro 265] la regola vale per QUESTA guida (il punto del portiere); il copione del build-up, che lo chiama dopo nello stesso fotogramma, resta com'era */}
           gm._runB=0;// azzera il blend di corsa → niente pompaggio gambe
