@@ -18675,6 +18675,45 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           if(!mv)break;}
         for(const a of _L96){a.root.position.x=a._sx96;a.root.position.z=a._sz96;}
       }}catch(_e96s){}
+      /* [giro 1281 PO-1508 — STACCO SULL'AREA DOPO IL TUO CROSS, rosso __CPM_NO_G1281] Dopo un cross riuscito dell'eroe la regia restava
+         dietro di lui e la conclusione del compagno (testa, parata) si vedeva minuscola in cima allo schermo. Decisione di regia (22/12):
+         UNO stacco netto quando il pallone e' partito (oltre 5 u dall'eroe), camera sulla retta del cross 16 u prima del punto di
+         caduta, 9 u dietro il pallone (mai a meno di 11 u da lui, anche sulla respinta che torna verso la camera) finche' e' piu' lontano (carrello che lo segue fino all'area, poi ferma), 8,5 u d'altezza (piu' prato, meno tribuna nel quadro verticale), direzione del cross piegata verso la porta (0,3) perche'
+         l'attacco resti leggibile; lo sguardo va fra pallone (0,6) e punto di caduta (0,4) finche' il pallone vola, poi segue il pallone. ECCEZIONE
+         DICHIARATA alle regole della regia (241 «mai attraverso l'eroe», sguardo 7.507, bisezione, tribuna 650, quadro dell'eroe 96a D2):
+         sta QUI, dopo tutte (e prima delle targhette dei nomi, che si misurano sulla camera vera), sul fotogramma DISEGNATO, e vale solo dal cross partito alla fine della scena (hl_result della stessa chiave).
+         Le prove dentro la regia (blocco 96a D3, prima del lerp) erano riportate sull'eroe da quelle regole: prato vuoto in partita vera. */
+      {const _P81=propsRef.current||{},S81=sr.current,hero81=hero;
+        const _no81=!!(typeof window!=='undefined'&&window.__CPM_NO_G1281);
+        const _on81=camera&&ball&&hero81&&_P81.matchPhase==='hl_result'&&!_P81.hlDef&&!_P81.ceremony&&!_P81.shootout&&_P81.hlType==="cross"&&_P81.hlSuccess===true;
+        if(!_on81)S81._a1281=null;
+        else{if(!S81._a1281||S81._a1281.k!==_P81.hlSitKey)S81._a1281={k:_P81.hlSitKey,on:0,n:0};
+          const A=S81._a1281;
+          if(!A.on&&Math.hypot(ball.position.x-hero81.position.x,ball.position.z-hero81.position.z)>5){
+            const lx=clamp(ballArcTgtX,-46,47),lz=clamp(ballArcTgtZ,-30,30);
+            let dx=lx-hero81.position.x,dz=lz-hero81.position.z,dl=Math.hypot(dx,dz)||1;dx/=dl;dz/=dl;dx+=0.3;dl=Math.hypot(dx,dz)||1;dx/=dl;dz/=dl;
+            const back=Math.max(16,(lx-ball.position.x)*dx+(lz-ball.position.z)*dz+9);
+            A.on=1;A.lx=lx;A.lz=lz;A.dx=dx;A.dz=dz;A.p=new THREE.Vector3(clamp(lx-dx*back,-52,44),8.5,clamp(lz-dz*back,-38,38));
+            A.L=new THREE.Vector3(ball.position.x,Math.max(0.4,Math.min(1.6,ball.position.y*0.35+0.3)),ball.position.z);/* al taglio si guarda il pallone: poi lo sguardo scivola verso il punto di caduta */
+            if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1281)&&!_no81)window.__CPM_C1281=(window.__CPM_C1281|0)+1;}
+          if(A.on){A.n++;const dl81=Math.hypot(ball.position.x-A.lx,ball.position.z-A.lz);A.dm=Math.min(A.dm==null?1e9:A.dm,dl81);
+            const fly=dl81>2.5&&dl81<A.dm+1.5&&A.n<400&&!A.arr;if(!fly)A.arr=1;/* arrivato, o il pallone si allontana dal punto di caduta (respinta, deviazione): da qui lo sguardo segue lui */
+            const tx=fly?ball.position.x*0.6+A.lx*0.4:ball.position.x,ty=Math.max(0.4,Math.min(1.6,ball.position.y*0.35+0.3)),tz=fly?ball.position.z*0.6+A.lz*0.4:ball.position.z;
+            {const bk=Math.max(16,(A.lx-ball.position.x)*A.dx+(A.lz-ball.position.z)*A.dz+9),kp=1-Math.exp(-Math.max(dt,0.001)*4);
+              A.p.x+=(clamp(A.lx-A.dx*bk,-52,44)-A.p.x)*kp;A.p.z+=(clamp(A.lz-A.dz*bk,-38,38)-A.p.z)*kp;
+              const ex=A.p.x-ball.position.x,ez=A.p.z-ball.position.z,ed=Math.hypot(ex,ez);if(ed<11&&ed>0.01){A.p.x=ball.position.x+ex/ed*11;A.p.z=ball.position.z+ez/ed*11;}
+              {const hx=A.p.x-hero81.position.x,hz=A.p.z-hero81.position.z,hd=Math.hypot(hx,hz);if(hd<8){const ux=hd>0.01?hx/hd:-A.dz,uz=hd>0.01?hz/hd:A.dx;A.p.x=hero81.position.x+ux*8;A.p.z=hero81.position.z+uz*8;}}/* mai addosso all'eroe: sui cross dal fondo la retta del cross gli passa sopra (scena3d-96 gi16: eroe gigante in primo piano) */}
+            const k=1-Math.exp(-Math.max(dt,0.001)*7);A.L.x+=(tx-A.L.x)*k;A.L.y+=(ty-A.L.y)*k;A.L.z+=(tz-A.L.z)*k;
+            if(!_no81){camera.position.copy(A.p);camera.lookAt(A.L);camera.updateMatrixWorld(true);}
+            /* testimone (solo collaudo, in entrambi i bracci): pallone e compagno che attacca il cross nel fotogramma DISEGNATO, e l'altezza
+               apparente del compagno (frazione dell'altezza dello schermo) */
+            if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1281)){try{const W=window.__CPM_W1281||(window.__CPM_W1281=[]);if(W.length<5000){
+              camera.updateMatrixWorld(true);const pr=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return[+v.x.toFixed(3),+v.y.toFixed(3),+v.z.toFixed(3)];};
+              const rm=crossRcvMesh||passTargetMesh||null,b=pr(ball.position.x,ball.position.y,ball.position.z);let r=null,h=null;
+              if(rm){const f=pr(rm.position.x,0.05,rm.position.z),t=pr(rm.position.x,1.85,rm.position.z);r=[+((f[0]+t[0])/2).toFixed(3),+((f[1]+t[1])/2).toFixed(3),f[2]];h=+(Math.abs(t[1]-f[1])/2).toFixed(3);}
+              let e=null;{const f=pr(hero81.position.x,0.05,hero81.position.z),t=pr(hero81.position.x,1.85,hero81.position.z);if(f[2]<1&&t[2]<1&&Math.abs(f[0])<=1.2&&f[1]>=-1.5&&t[1]<=1.5)e=+(Math.abs(t[1]-f[1])/2).toFixed(3);}
+              W.push({k:A.k,n:A.n,no:_no81?1:0,b,r,h,e});}}catch(_e81){}}}}
+        if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1281))window.__CPM_X1281=(_on81&&S81._a1281&&S81._a1281.on&&!_no81)?1:0;/* testimone per le sonde dell'eroe nel quadro (scena3d-96): dopo lo stacco sull'area l'eroe resta fuori per scelta */}
       /* [7.999.97 PO-051 «il nome dei giocatori degli highlights in piccolo sarebbe carino»] targhette piccole (numero + cognome)
          sopra i giocatori, SOLO nelle fasi hl_* e solo per chi sta entro 18u dal pallone (piu' l'eroe, in oro): in cronaca e nel
          resto del campo nessuna scritta, per non affollare il quadro. Sprite in scena (non figli della mesh procedurale, che col
