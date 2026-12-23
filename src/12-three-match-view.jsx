@@ -11882,6 +11882,16 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               const dx=pi.mesh.position.x-pj.mesh.position.x,dz=pi.mesh.position.z-pj.mesh.position.z,d=Math.hypot(dx,dz);
               if(d<_MINSEP&&d>0.001){const push=(_MINSEP-d)*0.25,ux=dx/d,uz=dz/d;
                 pi.mesh.position.x+=ux*push;pi.mesh.position.z+=uz*push;pj.mesh.position.x-=ux*push;pj.mesh.position.z-=uz*push;}}}}
+        /* [giro 1414 PO-1641, rosso __CPM_NO_G1414, guardiano esultanza-avversari-1414] CHI HA SUBITO IL GOL NON ATTRAVERSA LA FESTA.
+           La separazione qui sopra vale fra i ventuno di _players, l'eroe non c'e': MISURATO (sonda esultanze, notte, intensita' 3) su
+           «applausi» un avversario di movimento passava a 0,65 u dal marcatore a 2,4 s e di nuovo a 1,65 u in chiusura, e nelle foto di
+           «pugni» e «corsa larga» un avversario camminava dentro il gruppo che festeggia. Durante l'esultanza gli avversari di movimento
+           restano fuori da un cerchio di 3,4 u attorno all'eroe (il coro abbraccia entro 2,4 u): spinta radiale smorzata, come la
+           separazione, senza toccare i loro bersagli (si girano attorno alla festa e proseguono). Il portiere resta dov'e'. */
+        if(celebT>=0&&isResult&&!P.ceremony&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G1414)){const _R1414=3.4,_k1414=Math.min(1,aDt*10);
+          for(let i=0;i<_players.length;i++){const pi=_players[i],s=all[i];if(!pi||!pi.mesh||!s||s.gk||s.team!=='away')continue;
+            const dx=pi.mesh.position.x-hero.position.x,dz=pi.mesh.position.z-hero.position.z,d=Math.hypot(dx,dz);
+            if(d<_R1414){const ux=d>0.001?dx/d:1,uz=d>0.001?dz/d:0,push=(_R1414-d)*_k1414;pi.mesh.position.x+=ux*push;pi.mesh.position.z+=uz*push;}}}
         /* [7.383.0 collaudo PO — nove segnalazioni: #163 #114 #12 #11 #103 #4 #63 #27 #180
            «la scena deve iniziare con il pallone nei piedi del compagno»] LA CONSEGNA LA SCEGLIE CHI VEDE.
            Fino a qui l'origine della consegna la calcolava React, dentro l'effetto che apre l'highlight,
