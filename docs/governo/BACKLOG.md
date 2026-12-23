@@ -103,6 +103,9 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1787 | 23/12 | giro 1560: l'esultanza non viene piu' tagliata a meta' sul telefono lento (tetto 14 s) | giro (treno 23/12) | SUL RAMO — pronto, non ancora in gate (23/12) | — | — | — | RAPPORTO-giro1560.md |
 | PO-1745 | 23/12 | giro 1505: teste della presentazione: rotazioni normalizzate, la testa non e' piu' scalata 0,92-1,14 | giro (treno 23/12) | SUL RAMO — pronto, non ancora in gate (23/12) | — | — | — | RAPPORTO-giro1505.md |
 | PO-1746 | 23/12 | giro 1506: coro dell'abbraccio: il compagno che arriva dalla camera non copre l'eroe (in attesa della terza corsa) | giro (treno 23/12) | IN CORSO — giro 1506 sul ramo eexqna (23/12) | — | — | — | RAPPORTO-giro1506.md |
+| PO-1740 | 23/12 | giro 1518: cinque scelte di Antonio (forma «Come le partite giocate», preparatore «Torna piano verso 60», vice-mister «I tuoi voti recenti», rinnovi «Almeno il 60% della stima», sponsor «Anche dal prestigio del club») | giro (treno 23/12) | SUL RAMO — in gate per la 7.999.658 (23/12) | — | — | — | RAPPORTO-giro1518.md |
+| PO-1738 | 23/12 | giro 1516: le carriere concluse prima della 478 entrano in «Le tue leggende» (23 salvataggi vecchi riaperti) | giro (treno 23/12) | FATTO — su main con la 7.999.656 (23/12) | — | — | — | RAPPORTO-giro1516.md |
+| PO-1739 | 23/12 | giro 1517: sola misura dell'economia (grbl3n) | giro (treno 23/12) | IN CORSO — giro 1517 (23/12) | — | — | — | RAPPORTO-giro1517.md |
 
 ## Idee da riprendere (30)
 
