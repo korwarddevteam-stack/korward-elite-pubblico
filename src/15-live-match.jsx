@@ -1937,9 +1937,9 @@ function PannelloLive2D({motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosa
             ["tiri",_num918(A.tiri),_num918(B.tiri)],
             ["in porta",_num918(A.inPorta),_num918(B.inPorta)],
             ["xG",_dec918(A.xg),_dec918(B.xg)]].map(c=>(
-            <div key={c[0]} style={{flex:1,textAlign:"center"}}>
-              <div style={{fontSize:FS.caption,color:_COL918.fioco,textTransform:"uppercase",letterSpacing:.5,fontWeight:FW.semibold}}>{c[0]}</div>
-              <div style={{fontSize:FS.small,fontWeight:FW.bold,color:_COL918.testo,fontVariantNumeric:"tabular-nums"}}>
+            <div key={c[0]} style={(typeof window!=='undefined'&&window.__CPM_NO_G1373)?{flex:1,textAlign:"center"}:{flex:"1 1 auto",minWidth:0,textAlign:"center"}}>{/* [giro 1373 · PO-1600] quattro colonne uguali: a 360 col testo grande «0,00 · 0,11» dell'xG non ci stava e andava a capo (la riga cresceva di 16 px e l'xG ospite finiva sotto, staccato). Ora ogni colonna prende lo spazio del suo contenuto e il valore resta su una riga. Rosso __CPM_NO_G1373 */}
+              <div style={{fontSize:FS.caption,color:_COL918.fioco,textTransform:"uppercase",letterSpacing:.5,fontWeight:FW.semibold,whiteSpace:"nowrap"}}>{c[0]}</div>
+              <div data-cpm="val1373" style={{fontSize:FS.small,fontWeight:FW.bold,color:_COL918.testo,fontVariantNumeric:"tabular-nums",...((typeof window!=='undefined'&&window.__CPM_NO_G1373)?{}:{whiteSpace:"nowrap"})}}>
                 <span>{c[1]}</span><span style={{color:_COL918.fioco,fontWeight:FW.medium}}> · </span><span>{c[2]}</span></div>
             </div>))}
         </div>
@@ -12854,8 +12854,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                     <button data-pausa417ok="" onClick={()=>{setPaused(true);const _c=_pickDefaultScene();let _d="";try{_d=(typeof draftBugNote==="function")?draftBugNote((window.__CPM_WATCH_SNAP&&window.__CPM_WATCH_SNAP())||null,_c):"";}catch(_e){}setBugNote({ctx:_c,txt:_d,auto:!!_d});}} className="cpm-t40m" style={{background:"none",border:"none",cursor:"pointer",fontSize:FS.caption,padding:"11px 4px",margin:"-9px -3px",color:TINTE.sec,lineHeight:1,...(_hb292?{..._hb292,margin:"-14px -3px"}:{})}} title="Segna un'azione sbagliata (mette in pausa)">⚠️</button>
                   )}
                 </div>
-                <div style={{position:"relative",marginTop:_g475?0:1}}>
-                  <div style={{fontSize:FS.caption,color:TINTE.sec,letterSpacing:.5,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:118,..._g475?{lineHeight:1.15}:{}}}>{_compTag901}</div>
+                <div style={{position:"relative",marginTop:_g475?0:1,...((typeof window!=='undefined'&&window.__CPM_NO_G1373)?{}:{alignSelf:"stretch"})/* [giro 1373] la riga della competizione prende la larghezza della colonna del minuto */}}>
+                  {(typeof window!=='undefined'&&window.__CPM_NO_G1373)?<div style={{fontSize:FS.caption,color:TINTE.sec,letterSpacing:.5,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:118,..._g475?{lineHeight:1.15}:{}}}>{_compTag901}</div>
+                  :<div style={{width:0,minWidth:"100%"}}>{/* [giro 1373 · PO-1600] il nome della competizione sotto il minuto aveva un tetto fisso di 118 px: col testo grande «PREMIER DIVISION» diventava «PREMIER DIVI…» a 360 e a 412, mentre la colonna del minuto (pausa · velocita' · risultato · audio) e' larga piu' del doppio. Ora prende tutta la colonna senza allargarla (larghezza 0 + minimo 100%: non spinge gli scudetti); i puntini restano solo se il nome non ci sta davvero. Rosso __CPM_NO_G1373 */}
+                    <div data-cpm="comp1373" style={{fontSize:FS.caption,color:TINTE.sec,letterSpacing:.5,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",textAlign:"center",..._g475?{lineHeight:1.15}:{}}}>{_compTag901}</div></div>}
                   {(_swap893||(_fisse297&&_ripresa297&&!(typeof window!=='undefined'&&window.__CPM_NO893)))&&(clock|0)<=50&&<div data-cpm="cambio-campo" style={{position:"absolute",inset:0,textAlign:"center",fontSize:FS.caption,fontWeight:800,letterSpacing:.6,textTransform:"uppercase",color:"#fbbf24",background:"#0d1a33",borderRadius:RAD.xs,whiteSpace:"nowrap",animation:"cpmCambio905 3s ease forwards"}}>cambio campo</div>}
                 </div>
               </div>

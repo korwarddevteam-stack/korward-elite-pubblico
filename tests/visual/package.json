@@ -1161,6 +1161,7 @@
     "toast-scene-1308": "node toast-scene-1308.mjs && node toast-scene-1308.mjs --rosso",
     "toast-scena-1307": "node toast-scena-1307.mjs && node toast-scena-1307.mjs --rosso",
     "offerta-nomi-1305": "node offerta-nomi-1305.mjs && node offerta-nomi-1305.mjs --rosso",
+    "tabellone-1373": "node tabellone-1373.mjs && node tabellone-1373.mjs --rosso",
     "panchina-1372": "node panchina-1372.mjs && node panchina-1372.mjs --rosso",
     "piede-1371": "node piede-1371.mjs && node piede-1371.mjs --rosso",
     "fine-1304": "node fine-1304.mjs && node fine-1304.mjs --rosso",
