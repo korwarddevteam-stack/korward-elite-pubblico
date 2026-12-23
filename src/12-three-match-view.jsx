@@ -14886,6 +14886,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             let _km=hero;
             if(_k.side==="A"){const arr=_pickT('away');_km=arr.length?arr[_idx%arr.length]:hero;}
             else{const arr=_pickT('home');const _h=(typeof window!=='undefined'&&window.__CPM_NO_GRIG)?(_idx%5===4):!!_k.hero;_km=(_h||!arr.length)?hero:arr[_idx%arr.length];}
+            /* [giro 1562 PO-1789, rosso __CPM_NO_G1562] CALCIA CHI E' SCRITTO SUL TABELLONE: il rigorista non e' piu' «l'i-esimo di movimento»
+               ma il corpo col nome che la serie annuncia («Norman Lawson sul dischetto» con un altro nome sulla maglia, misurato in finale).
+               Se il nome non e' in campo resta la scelta per indice. */
+            if(!(typeof window!=='undefined'&&window.__CPM_NO_G1562)&&_k.kicker&&!_k.hero){/* anche il portiere: l'undicesimo della serie e' lui */const _tm=_k.side==="A"?'away':'home',arr=[];sr.current.players.forEach((pp,ii)=>{const s=(P.allPlayers||[])[ii];if(s&&s.team===_tm&&pp.mesh)arr.push(pp.mesh);});const _m62=arr.find(m=>m._nf===_k.kicker);if(_m62)_km=_m62;}
+            if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{const W=(window.__CPM_G1562=window.__CPM_G1562||[]);if(W.length<80)W.push({key:_k.key,side:_k.side,testo:_k.kicker||null,eroe:!!_k.hero,corpo:_km===hero?'*EROE*':(_km._nf||null)});}catch(_e62){}}
             const _old=sr.current._soKicker;
             if(_old&&_old!==_km){if(_old._hd)_old._hd.rotation.x=0;if(_old._aL){_old._aL.rotation.x=-0.5;_old._aR.rotation.x=-0.5;}_old.position.y=0;}
             sr.current._soKicker=_km;

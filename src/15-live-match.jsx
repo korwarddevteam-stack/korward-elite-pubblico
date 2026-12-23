@@ -3151,8 +3151,26 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
         const _G416=gerarchia416(player,context,_xi416||[]);if(_G416){_ord416=_G416.rig.filter(v=>!v.eroe).map(v=>v.nome);if(_G416.eroeRig<=2)_hIx416=_G416.eroeRig-1;
           if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO416={ordine:_G416.rig.map(v=>v.eroe?"*EROE*":v.nome),eroeRig:_G416.eroeRig};}}}catch(_e416){}
       const _nH416=_ord416||_nH;
+      /* [giro 1562 PO-1789, rosso __CPM_NO_G1562] OLTRE L'UNDICESIMO RIGORE SI RICOMINCIA DAL PRIMO. Misurato (finale di coppa, serie 9-8 a
+         oltranza): finiti i nomi la serie scriveva «Compagno 12 sul dischetto» e «Avversario 13 sul dischetto» mentre in campo calciava un
+         giocatore col suo nome sulla maglia. Ora ogni squadra ha l'ordine dei suoi in campo (casa: la gerarchia del giro 416 con l'eroe al suo
+         posto; ospiti: i nove di prima, poi gli altri di movimento, poi il portiere) e lo ripete da capo, come vuole il regolamento. */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G1562)){
+        /* i nomi vengono dagli undici IN CAMPO, gli stessi dei corpi (homeRoster/awayRoster): la serie pescava da un'altra rosa del club
+           (in Nazionale addirittura quella del club) e il 3D non trovava il corpo del rigorista annunciato */
+        const _nm62=x=>String((x&&x.name)||"").trim();
+        const _xiH=(_heroSideRoster||[]).slice(0,10).map(_nm62),_xiA=((isMatchHome?awayRoster:homeRoster)||[]).slice(0,11).map(_nm62);
+        const _ordina=(pref,xi)=>{const fuori=xi.slice(1).filter(Boolean),pr=(pref||[]).filter(n=>fuori.includes(n));return pr.concat(fuori.filter(n=>!pr.includes(n)),xi[0]?[xi[0]]:[]);};
+        const _oA=_xiA.filter(Boolean).length>=8?_ordina(_nA,_xiA):_nA.slice();
+        const _bH=_xiH.filter(Boolean).length>=8?_ordina(_nH416,_xiH):(_nH416||[]).filter(Boolean).slice(0,10);let _oH=_bH.slice();
+        if(!_heroOut178){const _p=Math.max(0,Math.min(_hIx416>=0?_hIx416:_hLast,_bH.length));_oH.splice(_p,0,null);}
+        let i62=0,j62=0;
+        seq.forEach(k=>{if(k.side==="H"){const _n=_oH.length?_oH[i62%_oH.length]:undefined;k.hero=_n===null;k.kicker=k.hero?(player.name||"Tu"):(_n||("Compagno "+(i62+1)));i62++;}
+          else{k.kicker=_oA.length?_oA[j62%_oA.length]:("Avversario "+(j62+1));j62++;}});
+      }else
       seq.forEach(k=>{if(k.side==="H"){k.hero=(_hIx416>=0?hIx===_hIx416:hIx===_hLast)&&!_heroOut178;k.kicker=k.hero?(player.name||"Tu"):(_nH416[hi++]||("Compagno "+(hi+1)));hIx++;}else{k.kicker=_nA[ai++]||("Avversario "+(ai+1));}});
       if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO416K=seq.filter(k=>k.side==="H").map(k=>k.hero?"*EROE*":k.kicker);
+      if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO1562=seq.map(k=>({s:k.side,n:k.kicker,h:!!k.hero}));/* [giro 1562] testimone: tutta la serie con i nomi */
       soDoneRef.current=false;
       setSoState({seq,won,step:-2,hs:0,as:0,cur:null,done:false});
       setSoFx(null);
@@ -3176,7 +3194,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     const t=setTimeout(()=>{
       if(st>=0&&kickN>=soState.seq.length){setSoState(s=>({...s,step:st,cur:null,done:true}));return;}
       if(st<0){setSoState(s=>({...s,step:st}));return;}
-      if(st%2===0){const k=soState.seq[kickN];setSoFx({key:kickN,side:k.side,dir:k.dir,high:k.high,scored:k.scored,wide:k.wide,hero:!!k.hero});setSoState(s=>({...s,step:st,cur:kickN}));}
+      if(st%2===0){const k=soState.seq[kickN];setSoFx({key:kickN,side:k.side,dir:k.dir,high:k.high,scored:k.scored,wide:k.wide,hero:!!k.hero,kicker:k.kicker||null});setSoState(s=>({...s,step:st,cur:kickN}));}
       else{const k=soState.seq[kickN];setSoState(s=>({...s,step:st,hs:s.hs+(k.side==="H"&&k.scored?1:0),as:s.as+(k.side==="A"&&k.scored?1:0)}));}
     },delay);
     return()=>clearTimeout(t);
