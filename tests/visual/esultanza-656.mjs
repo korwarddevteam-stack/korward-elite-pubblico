@@ -14,7 +14,7 @@
    Uso: node esultanza-656.mjs · CPM_BRACCI=verde|rosso · CPM_FOTO=1 (fotogrammi attorno alla fine in out/foto-656/) */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
 import fs from 'node:fs';
-const BR = (process.env.CPM_BRACCI || 'verde,rosso,base15').split(','); let N15 = !!process.env.CPM_NO15YY;/* [esultanza lenti, PROVVISORIO] braccio base15 = verde senza la correzione del giro 1506 · PO-1746, misurato ma non giudicato: base e correzione sullo stesso runner nella stessa corsa */ const FOTO = !!process.env.CPM_FOTO;
+const BR = (process.env.CPM_BRACCI || 'verde,rosso').split(','); let N15 = !!process.env.CPM_NO15YY;/* [giro 1506 · PO-1746] il braccio base15 (verde senza la correzione) resta solo a mano: CPM_BRACCI=verde,rosso,base15. Corsa 51368393179 sul runner: copertura 0 con la correzione contro 0,06-0,07 senza */ const FOTO = !!process.env.CPM_FOTO;
 const why = []; const ok = (c, m) => { console.log((c ? 'ok   ' : 'NO   ') + m); if (!c) why.push(m); return c; };
 const CASI = (process.env.CPM_PICKS || 'run_to_crowd,badge_tap,airplane').split(',');
 const SCATTI = [-0.4, 0.1, 0.25, 0.4, 0.6, 0.9, 1.3, 1.8];
