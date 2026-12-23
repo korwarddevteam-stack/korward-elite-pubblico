@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        caso: [scena-intervista2, scena-rigori]
+        caso: [prestito, esonero, cambio-gennaio, infortunio-lungo, scena-festa, scena-cerimonia, scena-spogliatoio, "438", cento, sfondo, ricarica, doppio, vecchio, scena-rigori, scena-intervista2]
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
