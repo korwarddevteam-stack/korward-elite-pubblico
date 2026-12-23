@@ -1636,6 +1636,7 @@ function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M)
     timers.push(setInterval(()=>{try{const a=window.__CPM_ATT703V;if(!a||a.clic==null||a.tolta==null||a.m1250)return;a.m1250=1;const W=window.__CPM_W720,pr={},dp={};
       if(W&&W.log){for(const [k,ms,t] of W.log){if(t>a.tolta+50)continue;const o=t<a.clic?pr:dp;o[k]=(o[k]||0)+ms;}W.log=W.log.filter(x=>x[2]>a.tolta+50);}
       M.avvii.push({s:(a.tolta-a.clic)/1000,pr,dp});if(M.avvii.length>12)M.avvii.shift();}catch(_e){}},500));}
+  if(!window.__CPM_NO_G1416){try{const G=M.glb1416={tel:0,rete:0,mb:0,lenti:0};const ob2=new PerformanceObserver(l=>{if(M.spento){try{ob2.disconnect();}catch(_e){}return;}for(const x of l.getEntries()){if(!/\.(glb|webp)(\?|$)/i.test(x.name||''))continue;const d=x.decodedBodySize||0,t=x.transferSize||0;if(d>0&&t<0.05*d)G.tel++;else{G.rete++;G.mb+=t/1048576;}if(x.duration>10000)G.lenti++;}});ob2.observe({type:'resource',buffered:true});}catch(_e){}}/* [giro 1416] modelli dal telefono (cache, o solo ricontrollati) o scaricati */
   timers.push(setInterval(()=>{try{const m=performance.memory&&performance.memory.usedJSHeapSize;if(m&&m>M.mem)M.mem=m;}catch(_e){}},5000));
   const testo=()=>{const r=[];const n=navigator;r.push('Korward Elite '+M.v+' · misura giro 1075');
     r.push('telefono: '+(n.userAgent||'').replace(/^Mozilla\/5\.0 \(/,'').slice(0,90));
@@ -1644,6 +1645,10 @@ function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M)
     for(const [k,e] of Object.entries(M.k)){if(!e.n)continue;const p=x=>(100*x/e.n).toFixed(0)+'%';
       r.push(k+': '+e.n+' fot · media '+(e.ms/e.n).toFixed(0)+' ms ('+(1000*e.n/e.ms).toFixed(0)+' fps) · lenti >50 '+p(e.b[1])+' >100 '+p(e.b[2])+' >250 '+p(e.b[3])+' · blocchi '+e.lt+' ('+(e.ltMs/1000).toFixed(1)+' s, max '+Math.round(e.ltMax)+' ms)');}
     const pz=o=>Object.entries(o).sort((x,y)=>y[1]-x[1]).map(([k,ms])=>k+' '+(ms/1000).toFixed(1)).join(', ')||'-';
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G1416)){/* [giro 1416 · PO-1643] corpi di riserva a schermo (src/12 _ris1416) e modelli 3D dal telefono o dalla rete */
+      const R=window.__CPM_RIS1416;r.push(R&&R.volte?('corpi di riserva a schermo: '+R.volte+' volte, '+R.s.toFixed(0)+' s · perché: '+Object.entries(R.mot).map(([k,v])=>k+' '+v.toFixed(0)+' s').join(', ')+' · dove: '+Object.entries(R.fasi).map(([k,v])=>k+' '+v.toFixed(0)+' s').join(', ')+' · chi: '+Object.keys(R.chi).slice(0,4).join(', ')):'corpi di riserva a schermo: mai');
+      const G=M.glb1416;if(G)r.push('modelli 3D: '+G.tel+' dal telefono, '+G.rete+' dalla rete ('+(G.mb).toFixed(1)+' MB)'+(G.lenti?' · '+G.lenti+' file oltre 10 s':''));
+      if(window.__CPM_VIA1200)r.push('partita partita dopo 20 s di attesa coi modelli quasi pronti: '+window.__CPM_VIA1200+' volte');if(window.__CPM_GLLOST)r.push('contesto grafico perso: '+window.__CPM_GLLOST+' volte, ripristinato '+(window.__CPM_GLRESTORED|0));}
     (M.avvii||[]).forEach((a,i)=>r.push('avvio partita '+(i+1)+': attesa '+a.s.toFixed(1)+' s · dopo il tocco: '+pz(a.dp)+' · prima del tocco: '+pz(a.pr)));
     return r.join('\n');};
   M.testo=testo;
