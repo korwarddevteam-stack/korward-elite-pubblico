@@ -1653,7 +1653,8 @@
     "firma-1617": "node firma-1617.mjs",
     "applauso-1618": "node applauso-1618.mjs",
     "gala-1619": "node gala-1619.mjs",
-    "seduto-1623": "node seduto-1623.mjs"
+    "seduto-1623": "node seduto-1623.mjs",
+    "seduto-1710": "node seduto-1710.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
