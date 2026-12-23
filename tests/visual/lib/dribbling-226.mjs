@@ -29,7 +29,7 @@ export const S = {
   D_DUELLO: 3.5,    // u: una finta si legge come DUELLO solo se l'avversario e' entro ~3,5 m; oltre, e' una finta nel vuoto
   MIN_FOTOGRAMMI: 20,  // sotto, l'esecuzione e' «non giudicata» (= rosso)
 };
-export const GLX = 48.6, PALO = 3.35;
+export const GLX = 48.6, PALO = 3.35, FONDO = 49.8; /* [giro 1285] FONDO: oltre la rete di fondo (49,4) il pallone e' dietro la porta, non dentro */
 
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 const median = a => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
@@ -163,7 +163,10 @@ export function analizza({ dati, nPre, ...ex }) {
   const senzaGesto = GE.length >= 3 ? GE.filter(f => !(f.g && f.g[0] && (f.g[1] || 0) >= 0.3)).length / GE.length : null;
   /* ── fine scena: di chi e' il pallone, e' entrato in rete? ── */
   const U = F.slice(-Math.max(3, Math.floor(F.length * 0.08))); const uf = U[U.length - 1];
-  const inRete = F.some(f => f.b[0] > GLX && Math.abs(f.b[2]) <= PALO && f.b[1] < 2.6);
+  /* [giro 1285] «in rete» vuole anche il FONDO. Dal giro 1165 il tiro fuori ALTO passa sopra la traversa e ricade DIETRO la porta
+     (x 50,3-51,8, fra i pali in z): senza il fondo questo controllo lo chiamava gol (gi92 «sombrero» fallito, 3 esecuzioni su 3 sul
+     treno grande, Chrome 161). Misurato sul grezzo: alla linea il pallone e' a 3,07 di quota, sopra la rete di fondo (49,4) a 3,08. */
+  const inRete = F.some(f => f.b[0] > GLX && f.b[0] <= FONDO && Math.abs(f.b[2]) <= PALO && f.b[1] < 2.6);
   const dhF = median(U.map(hb)), dnF = median(U.map(f => f.n1 ? Math.hypot(f.b[0] - f.n1[0], f.b[2] - f.n1[1]) : 99));
   /* un uomo a terra non ha il pallone: se a fine scena l'eroe e' caduto (clip trip/fallen), il pallone vicino a lui non e' «suo» */
   const aTerra = U.every(f => f.g && /^(trip|fallen)$/.test(String(f.g[0])) && (f.g[1] || 0) > 0.5) || (F.some(f => f.g && f.g[0] === 'fallen' && (f.g[1] || 0) > 0.8) && !F.slice(-3).some(f => f.at));

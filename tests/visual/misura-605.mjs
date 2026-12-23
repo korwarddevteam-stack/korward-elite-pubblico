@@ -7,7 +7,7 @@
    Per ogni intervento: min (3D), hmin (pianta), uMin (tempo di clip al minimo), ang (gradi fra la direzione radice→piede e
    radice→pallone al minimo), passa (il pallone e' passato entro 2 u in pianta dalla radice durante la clip).
    Uso: node misura-605.mjs · CPM_SCENE=45,132 · CPM_ESITO=success,fail · CPM_FLAG=__CPM_NO_G605 · CPM_MAX=40 */
-import { startServer, launchBrowser, installCdnRoutes, openMatch, forceSituation, sleep } from './lib/harness.mjs';
+import { startServer, launchBrowser, installCdnRoutes, openMatch, forceSituation, sleep, waitBallSettle } from './lib/harness.mjs';
 export async function scene605(b, port, { flags = '', scene = null, esiti = ['success', 'fail'], nome = 'Allungo605', max = 40 } = {}) {
   const ctx = await b.newContext({ viewport: { width: 1062, height: 549 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const errori = []; page.on('pageerror', e => errori.push(String(e.message).slice(0, 160)));
@@ -26,9 +26,15 @@ export async function scene605(b, port, { flags = '', scene = null, esiti = ['su
   const giri = [];
   for (const [gi, k] of sel) for (const es of esiti) {
     await page.evaluate((t) => { window.__CPM_FROZEN = false; window.__CPM_R605.tag = t; }, `gi${gi}/${es}`);
-    await forceSituation(page, gi, { settle: 900, choose: true }); await sleep(1500);
+    await forceSituation(page, gi, { settle: 900, choose: true }); await waitBallSettle(page, { maxMs: 6000, quietMs: 600, minMs: 1500, pollMs: 110 });/* [giro 1285] era sleep(1500): su Chrome 161 (grafica ~2x piu' lenta, come su GitHub) la scena non era ancora assestata */
     await page.evaluate(([e, k]) => { window.__CPM_FORCE_OUTCOME = e; window.__CPM_RESOLVE(k); }, [es, k]);
     const t0 = Date.now(); while (Date.now() - t0 < 9000) { await sleep(300); const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()); if (ph !== 'hl_result' && Date.now() - t0 > 1500) break; }
+    /* [giro 1285] si passa alla scena dopo solo quando l'allungo di QUESTA scena e' finito (clip montata e poi scesa sotto 0,5, o nessuna riga nuova
+       da 1,5 s): a orologio fisso, con la grafica lenta, la forzatura successiva tagliava l'allungo prima del tocco. Tetto 15 s. */
+    { const t1 = Date.now(); let n0 = -1, ferma = Date.now(); while (Date.now() - t1 < 15000) {
+        const st = await page.evaluate(t => { const r = window.__CPM_R605.righe.filter(x => x.g === t); return { n: r.length, su: r.some(x => x.w >= 0.5), giu: r.length > 0 && r[r.length - 1].w < 0.5 }; }, `gi${gi}/${es}`);
+        if (st.n !== n0) { n0 = st.n; ferma = Date.now(); }
+        if (st.su && (st.giu || Date.now() - ferma > 1500)) break; if (!st.n && Date.now() - t1 > 4000) break; await sleep(200); } }
     giri.push(`gi${gi}/${es}`);
   }
   const R = await page.evaluate(() => ({ righe: window.__CPM_R605.righe, err: window.__CPM_R605.err || null }));

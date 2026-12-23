@@ -19,6 +19,9 @@ import path from 'node:path';
 import { ROOT, startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
+/* [treno grande 51155370941] CPM_ROSSO_BIMBI=1 (+ CPM_SCENARI=cerimonie-tel): __CPM_NO_G212B, i bimbi fra i tifosi della parata (giro 1163) tornano
+   «sconosciuti» e il guardiano deve contarli fuori misura (era il rosso del treno: 81 corpi a 1,15-1,24 m) */
+const ROSSO_BIMBI = !!process.env.CPM_ROSSO_BIMBI;
 const ROSSO = !!process.env.CPM_PROVA_ROSSO, MISURA = !!process.env.CPM_MISURA;
 const H_MIN = 1.45, H_MAX = 2.05, B_MIN = 1.05, B_MAX = 1.45, Q_MAX = 0.60, MINF = +(process.env.CPM_MINF || 8);
 const SCENARI = (process.env.CPM_SCENARI || 'trasferta-tel,casa-pc,festa-vera-tel,cerimonie-tel').split(',').filter(Boolean);
@@ -65,8 +68,8 @@ async function foto(page, nome) { await page.screenshot({ path: path.join(FOTO, 
 async function nuovaPagina(v, init) {
   const ctx = await b.newContext({ viewport: { width: VP[v].width, height: VP[v].height }, deviceScaleFactor: 1, isMobile: !!VP[v].isMobile, hasTouch: !!VP[v].hasTouch, serviceWorkers: 'block' });
   await installCdnRoutes(ctx); const page = await ctx.newPage(); if (+process.env.CPM_CPU_LENTO > 1) { /* [giro 435] solo misura: CPU rallentata come un runner conteso */ const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: +process.env.CPM_CPU_LENTO }); } const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(o => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_G212W = []; window.__CPM_G212MAX = 3000; if (o.r) { window.__CPM_NO_G212 = 1; window.__CPM_NO_G206 = 1; }/* [7.999.195 madre] dopo l'unione col giro 206 il gigante ha due correzioni (212 causa, 206 rete di sicurezza): il rosso le spegne entrambe */
-    try { localStorage.setItem('cpm-intro-seen', '1'); if (o.ls) for (const k in o.ls) localStorage.setItem(k, o.ls[k]); } catch (e) {} }, { r: ROSSO, ls: init || null });
+  await page.addInitScript(o => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_G212W = []; window.__CPM_G212MAX = 3000; if (o.rb) window.__CPM_NO_G212B = 1; if (o.r) { window.__CPM_NO_G212 = 1; window.__CPM_NO_G206 = 1; }/* [7.999.195 madre] dopo l'unione col giro 206 il gigante ha due correzioni (212 causa, 206 rete di sicurezza): il rosso le spegne entrambe */
+    try { localStorage.setItem('cpm-intro-seen', '1'); if (o.ls) for (const k in o.ls) localStorage.setItem(k, o.ls[k]); } catch (e) {} }, { r: ROSSO, rb: ROSSO_BIMBI, ls: init || null });
   return { ctx, page, errs };
 }
 async function carriera(page, sv) {
@@ -209,6 +212,7 @@ for (const k of attese) {
 guasti.forEach(g => console.log('  ✗ ' + g));
 fs.writeFileSync(path.join(FOTO, `misura-${TAG}.json`), JSON.stringify({ scene, log, guasti }, null, 1));
 let ok;
-if (ROSSO) { ok = giganti > 0; console.log(ok ? `\n✅ difetto riprodotto — col rosso __CPM_NO_G212 tornano ${giganti} corpi sopra ${H_MAX} m (il gigante della foto)` : '\n❌ FAIL — col rosso il gigante NON ricompare: il guardiano non vede il difetto'); }
+if (ROSSO_BIMBI) { const nb = Object.values(scene).reduce((a, S) => a + (S.cattivi || []).filter(c => /Bimbo/.test(c)).length, 0); ok = nb > 0; console.log(ok ? `\n✅ rosso bimbi — senza il riconoscimento ${nb} bimbi della parata escono fuori misura: il guardiano li vede` : '\n❌ FAIL — rosso bimbi: nessun bimbo fuori misura, la prova e\' cieca'); }
+else if (ROSSO) { ok = giganti > 0; console.log(ok ? `\n✅ difetto riprodotto — col rosso __CPM_NO_G212 tornano ${giganti} corpi sopra ${H_MAX} m (il gigante della foto)` : '\n❌ FAIL — col rosso il gigante NON ricompare: il guardiano non vede il difetto'); }
 else { ok = !nonGiudicate.length && !male && !guasti.length; console.log(ok ? `\n✅ PASS — ${attese.length} scene giudicate, nessun corpo fuori misura, nessuno dentro il near, nessuno oltre il ${Q_MAX * 100}% dell'inquadratura` : `\n❌ FAIL — ${male} corpi fuori misura · non giudicate: ${nonGiudicate.join(', ') || 'nessuna'}`); }
 process.exit(MISURA ? 0 : (ok ? 0 : 1));

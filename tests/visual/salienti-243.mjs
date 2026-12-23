@@ -96,7 +96,7 @@ const NC = s => ({ nationalCaps: Math.max(2, s.nationalCaps | 0), nationsCupQueu
 async function percorsi(rosso) {
   const P = []; const A = await apriCarriera166({ init: rosso ? { __CPM_NO_G243: true } : {}, nome: NOME });
   const giudica = (nome, r, atteso) => {
-    const g = r && !r.nonGiudicato && !r.fuori; const ha = g && r.solo && /solo le tue azioni/.test(r.nota) && r.bottoni.some(b => /^Gioca solo i momenti salienti$/.test(b));
+    const g = r && !r.nonGiudicato && !r.fuori; const ha = g && r.solo && /solo le tue azioni/i.test(r.nota)/* [giro 1375] dal 21/12 (prepartita senza scroll, e6310aa8) la nota comincia con la maiuscola */ && r.bottoni.some(b => /^Gioca solo i momenti salienti$/.test(b));
     P.push({ nome, ok: g && (atteso ? ha : !r.solo), info: g ? `bottoni ${J(r.bottoni)} · nota «${r.nota}» · ${r.testo.slice(0, 60)}` : `NON GIUDICATO: ${r ? (r.nonGiudicato || 'fase ' + r.f) : 'nessuna risposta'}` });
   };
   try {

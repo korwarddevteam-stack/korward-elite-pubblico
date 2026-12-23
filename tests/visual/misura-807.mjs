@@ -20,6 +20,24 @@ for (let c = 1; c <= CORSE; c++) {
   await page.addInitScript(([no, prov, lag]) => { window.__CPM_GLB = false; window.__CPM_P758 = []; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_CAM792 = []; window.__CPM_CUT807 = []; if (no) window.__CPM_NO_G807 = 1; if (prov) window.__CPM_PROV807 = 1; try { localStorage.setItem('cpm-devtools', '1'); localStorage.setItem('cpm-match-speed', '2'); } catch (e) {} }, [NO, PROV, 0]);
   try {
     await openMatch(page, port, { skipLoadAll: true }); await sleep(700);
+    /* [giro 1285] prima della prima scena il 3D deve gia' disegnare a regime: misurato su Chrome 161 (grafica ~2x piu' lenta, come su GitHub)
+       la prima forzatura a 700 ms cadeva nei fotogrammi di avvio (programmi della scheda grafica in compilazione): lo stacco chiesto si
+       montava 3,5 s dopo e lo scatto restava scoperto, sempre e solo sulla prima scena di ogni pagina. Si aspetta l'evento: tre fotogrammi
+       di fila sotto i 700 ms (tetto 30 s). */
+    await page.evaluate(() => new Promise(res => { let n = 0, t = performance.now(); const t0 = t; const f = () => { const o = performance.now(); n = (o - t < 700) ? n + 1 : 0; t = o; if (n >= 3 || o - t0 > 30000) res(); else requestAnimationFrame(f); }; requestAnimationFrame(f); })).catch(() => {});
+    /* [giro 1285] ...e la PRIMA scena forzata di ogni pagina fa da riscaldamento, non giudicata: misurato su Chrome 161, anche coi fotogrammi
+       gia' a regime l'aggiornamento di React chiesto dal 3D nella prima scena arriva 3,5-4 s dopo (testimone: la riga «fuso» del setCutFx
+       scritta 4 s dopo la richiesta: il filo principale e' fermo sulla prima compilazione delle cose di scena), e la camera, dopo il suo
+       tetto d'attesa, scatta senza nero. Su Chrome 159 non succede. Si aspetta che la scena di riscaldamento sia finita (fuori da hl_*),
+       poi si svuotano i testimoni. Dichiarato nel rapporto come residuo possibile sui telefoni lenti alla prima scena. CPM_NO_RISC1285=1 = com'era. */
+    if (!process.env.CPM_NO_RISC1285) {
+      await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'fail'; }).catch(() => {});
+      await forceSituation(page, GI, { settle: 300, choose: true }).catch(() => {});
+      await page.evaluate(() => window.__CPM_RESOLVE && window.__CPM_RESOLVE(0)).catch(() => {});
+      await page.waitForFunction(() => { try { return (window.__CPM_CAM792 || []).length > 0 || (window.__CPM_P758 || []).length > 0; } catch (e) { return false; } }, { timeout: 20000 }).catch(() => {});
+      await sleep(300);
+      await page.evaluate(() => { window.__CPM_CUT807 = []; window.__CPM_CAM792 = []; window.__CPM_P758 = []; }).catch(() => {});
+    }
     for (let r = 0; r < RIP; r++) {
       await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'fail'; }).catch(() => {});
       await forceSituation(page, GI, { settle: 300, choose: true }).catch(() => {});

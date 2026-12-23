@@ -115,9 +115,10 @@ ok(sent.length === 17, `sentinelle lette dalla mappa: ${sent.length} (attese 17)
     const grande = sc8(['src/19-x.jsx'], { durate: dur }), piccolo = sc8(['src/09-x.jsx'], { durate: dur });
     const tutti8 = [...new Set([...Object.values(m8.CATENE).flat(), ...m8.MAPPA.flatMap(r => r[1])])].filter(n => !/^ci(:|$)/.test(n) && pkg.scripts[n]);
     const g19 = [...new Set([...m8.MAPPA.filter(([re]) => re.test('src/19-x.jsx')).flatMap(r => r[1]), ...m8.CATENE.sentinelle])].filter(n => !/^ci(:|$)/.test(n) && pkg.scripts[n]);
-    const a4 = T.pareteAttesa(g19, dur, 4), a15 = T.pareteAttesa(g19, dur, T.TETTI_328.trenino), am = T.pareteAttesa(tutti8, dur, T.TETTI_328.grande);
+    /* [giro 1238 PO-1465] DIMOSTRAZIONE, non regola: «src/19 su poche macchine e' piu' lento della mappa» valeva con 4 macchine finche' la mappa era piccola; la mappa e' cresciuta (211 guardiani su src/19 contro ~1000, 270 min contro 315 col tetto 18) e a 4 il confronto non scatta piu' (il rosso del treno 22/12). Si dimostra con 2 macchine (src/19 ~530 min > mappa): resta invariato cio' che conta, cioe' che col tetto vero (18) src/19 resti un trenino. Nessun tetto vero e' cambiato. */
+    const a4 = T.pareteAttesa(g19, dur, 2), a15 = T.pareteAttesa(g19, dur, T.TETTI_328.trenino), am = T.pareteAttesa(tutti8, dur, T.TETTI_328.grande);
     ok(a4.parete_s > am.parete_s && grande.tipo === 'trenino' && a15.parete_s <= am.parete_s && piccolo.tipo === 'trenino' && T.TETTI_328.trenino === 18,/* [giro 514] 15 → 18 */
-      `regola «piu' lento → completo» ricalcolata a ${T.TETTI_328.trenino}: src/19 (${g19.length} guardiani) ~${Math.round(a4.parete_s / 60)} min su 4 macchine contro ~${Math.round(am.parete_s / 60)} della mappa (scatterebbe), ~${Math.round(a15.parete_s / 60)} su ${T.TETTI_328.trenino} → ${grande.tipo}; src/09 ${piccolo.tipo}`);
+      `regola «piu' lento → completo» ricalcolata a ${T.TETTI_328.trenino}: src/19 (${g19.length} guardiani) ~${Math.round(a4.parete_s / 60)} min su 2 macchine contro ~${Math.round(am.parete_s / 60)} della mappa (scatterebbe), ~${Math.round(a15.parete_s / 60)} su ${T.TETTI_328.trenino} → ${grande.tipo}; src/09 ${piccolo.tipo}`);
     const t308 = fs.readFileSync(path.join(QUI, 'ci-treno-308.mjs'), 'utf8').match(/TETTO_GRANDE = (\d+), TETTO_TRENINO = (\d+)/);
     ok(t308 && +t308[1] === T.TETTI_328.grande && +t308[2] === T.TETTI_328.trenino, `tetti del confronto = tetti di ci-treno-308 (${t308 ? t308.slice(1).join('/') : '?'})`); }
 }

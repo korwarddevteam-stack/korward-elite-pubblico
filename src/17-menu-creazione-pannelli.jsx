@@ -376,7 +376,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
       <div className="cpm-slots" style={{marginBottom:_sb(10)}}>
         {/* [7.999.49 parte A] a carriera zero un solo bottone (usa il primo salvataggio libero); le righe vuote solo se almeno uno è occupato */}
         {!hasAny?(
-          (_homeStadio()?<Btn data-cpm="home-cta" onClick={()=>onNew(0)} v="primary" fw icon={<span aria-hidden="true" style={{fontSize:"1.15em",lineHeight:0}}>⚽</span>} style={{position:"relative",overflow:"hidden",padding:"16px 18px",fontSize:FS.h,borderRadius:RAD.lg,boxShadow:"0 10px 30px -8px rgba(232,180,74,0.55), 0 0 0 1px rgba(232,180,74,0.55), inset 0 1px 0 #fff"}}><span className="lampo510" aria-hidden="true" style={{position:"absolute",inset:0,borderRadius:"inherit",overflow:"hidden",pointerEvents:"none"}}><span className="lampo510-s" style={{position:"absolute",top:0,bottom:0,left:0,width:"38%",background:"linear-gradient(100deg,rgba(232,180,74,0) 0%,rgba(232,180,74,0.35) 50%,rgba(232,180,74,0) 100%)"}}/></span><span style={{position:"relative"}}>Nuova carriera</span><span aria-hidden="true" style={{position:"relative",marginLeft:SP.sm}}>→</span></Btn>
+          (_homeStadio()?<Btn data-cpm="home-cta" onClick={()=>onNew(0)} v="primary" fw icon={<span aria-hidden="true" style={{fontSize:"1.15em",lineHeight:(typeof window!=="undefined"&&window.__CPM_NO_G1455)?0:1}}>⚽</span>/* [giro 1455 · PO-1682] col testo al 200% il tasto va a capo (giro 1377) e un pallone con riga alta 0 finiva sopra la scritta e tagliato dal bordo: ora la sua riga e' alta quanto lui. Rosso __CPM_NO_G1455 */} style={{position:"relative",overflow:"hidden",...((typeof window!=="undefined"&&window.__CPM_NO_G1377C)?{}:{flexWrap:"wrap",rowGap:SP.xs}),/* [giro 1377] col testo al 200% su 360 px «⚽ Nuova carriera →» stava 3 px oltre il bordo e il tasto (overflow nascosto, per il lampo) tagliava pallone e freccia (treno grande 22/12, testo-grande-400): ora la freccia va a capo. Rosso __CPM_NO_G1377C */padding:"16px 18px",fontSize:FS.h,borderRadius:RAD.lg,boxShadow:"0 10px 30px -8px rgba(232,180,74,0.55), 0 0 0 1px rgba(232,180,74,0.55), inset 0 1px 0 #fff"}}><span className="lampo510" aria-hidden="true" style={{position:"absolute",inset:0,borderRadius:"inherit",overflow:"hidden",pointerEvents:"none"}}><span className="lampo510-s" style={{position:"absolute",top:0,bottom:0,left:0,width:"38%",background:"linear-gradient(100deg,rgba(232,180,74,0) 0%,rgba(232,180,74,0.35) 50%,rgba(232,180,74,0) 100%)"}}/></span><span style={{position:"relative"}}>Nuova carriera</span><span aria-hidden="true" style={{position:"relative",marginLeft:SP.sm}}>→</span></Btn>
           :<Btn onClick={()=>onNew(0)} v="primary" fw style={{padding:"12px 14px",fontSize:FS.bodyLg}}>Nuova carriera</Btn>)
         ):slots.map((s,i)=>s&&s.corrupted?(
           <div key={i} style={{border:`2px solid #fca5a5`,borderRadius:RAD.md,padding:"10px 16px",display:"flex",alignItems:"center",justifyContent:"space-between",background:TH.lossBg}}>
@@ -2303,6 +2303,17 @@ function CardDieciAnni447({player,onApri}){const v=(player.dieciAnni447||[]);if(
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{u.gol} gol · {u.ast} assist · {u.pr} presenze · {u.trofei.length} trofei</div>
     <Btn v="outline" fw onClick={()=>onApri&&onApri(u)}>Rivedi il riassunto</Btn></Card>);}
 /* Sprint 59 — Classifica Marcatori Live (Sprint 81: fix week guard + name dedup) */
+function rivale1483(p){try{const wk=p.week||1;const now=generateLeagueScorers(p,{week:wk,all:true})||[];
+  if(typeof window!=='undefined'&&window.__CPM_NO_G1483){const o=now.filter(x=>!x.isPlayer)[0];return o?{n:o.name,g:o.goals||0}:{n:"il capocannoniere",g:0};}
+  const fin=(generateLeagueScorers(p,{week:38,all:true})||[]).filter(x=>!x.isPlayer)[0];if(!fin)return{n:"il capocannoniere",g:0};
+  const o=now.find(x=>!x.isPlayer&&x.name===fin.name&&x.club===fin.club);return{n:fin.name,g:o?(o.goals||0):0};}catch(_e){return{n:"il capocannoniere",g:0};}}
+const NAT_CALL_LEVEL_1485={"Brasile":92,"Francia":91,"Argentina":90,"Spagna":89,"Inghilterra":89,"Germania":87,"Portogallo":87,"Italia":86,"Olanda":85,"Belgio":84};/* [7.999.49 parte A] livello della nazionale: soglia OVR di convocazione = livello - 8 (nazioni minori 72) */
+/* [giro 1485 · PO-1715] «La Telefonata del CT» («Non sei nella lista per il prossimo torneo») partiva anche col giocatore sopra la
+   soglia del CT: tre settimane dopo giocava la qualificazione (sonda misura-racconti-1480, carriera C stagione 3: telefonata alla 3ª,
+   «Italia 3-2 Francia (con te in campo)» alla 9ª). Ora parte solo se sei davvero fuori dalla lista: OVR sotto la soglia di convocazione,
+   la stessa che usano la convocazione e la scheda Nazionale. Rosso __CPM_NO_G1485 = la telefonata anche sopra la soglia. */
+function fuoriCT1485(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1485)return true;
+  return (p&&p.ovr||70)<(NAT_CALL_LEVEL_1485[p&&p.nation]||72)-8;}
 const generateLeagueScorers=(player,opts)=>{
   const week=Math.min((opts&&opts.week)||player.week||1,38);/* [7.9.2 collaudo PO] opts.week → i PREMI leggono la classifica a W38 */
   const season=player.season||1;
@@ -2561,23 +2572,23 @@ const generateLeagueNews=(player)=>{
   const bestAtk=[...sd].sort((a,b)=>(b.gf||0)-(a.gf||0))[0];
   if(bestAtk&&(bestAtk.gf||0)>0)items.push({e:"⚽",txt:`Miglior attacco della lega: ${nm(bestAtk)} con ${bestAtk.gf} gol fatti.`});
   const bestDef=[...sd].sort((a,b)=>(a.ga||0)-(b.ga||0))[0];
-  if(bestDef)items.push({e:"🧤",txt:`La difesa più solida è del ${nm(bestDef)}: ${bestDef.ga||0} gol subiti in ${bestDef.played||0} giornate.`});
+  if(bestDef)items.push({e:"🧤",txt:`La difesa più solida è ${artClub1426(nm(bestDef),"di")}: ${bestDef.ga||0} gol subiti in ${quanti1426(bestDef.played||0,"giornata","giornate")}.`});
   const last=sd[sd.length-1];
-  if(last&&last.id!==myId&&(last.played||0)>3)items.push({e:"📉",txt:`Momento nero per ${nm(last)}: ultimo posto a ${last.pts||0} punti dopo ${last.played||0} giornate.`});
+  if(last&&last.id!==myId&&(last.played||0)>3)items.push({e:"📉",txt:`Momento nero per ${nm(last)}: ultimo posto a ${quanti1426(last.pts||0,"punto","punti")} dopo ${quanti1426(last.played||0,"giornata","giornate")}.`});
   try{const sc=(typeof generateLeagueScorers==="function")?generateLeagueScorers(player):null;const top=sc&&sc[0];
     if(top&&top.name&&(top.goals||0)>0)items.push({e:"🎯",txt:(top.isPlayer||top.name===player.name)?`Classifica marcatori: in vetta ci sei TU con ${top.goals} reti!`:`${top.name} guida la classifica marcatori con ${top.goals} reti.`});
   }catch(_e){}
   const mineIx=sd.findIndex(t=>t.id===myId||(t.n||t.name)===player.club?.n);
-  if(mineIx>=0){const m=sd[mineIx];items.push({e:"📊",txt:`${nm(m)} ${mineIx===0?"in vetta alla classifica":`al ${mineIx+1}° posto`} con ${m.pts||0} punti (${m.wins||0}V ${m.draws||0}N ${m.losses||0}P).`});}
+  if(mineIx>=0){const m=sd[mineIx];items.push({e:"📊",txt:`${nm(m)} ${mineIx===0?"in vetta alla classifica":`${alPosto1426(mineIx+1)} posto`} con ${quanti1426(m.pts||0,"punto","punti")} (${m.wins||0}V ${m.draws||0}N ${m.losses||0}P).`});}
   if(!items.length)return[];
   const s0=Math.abs(hashStr(`${player.season||1}_${wk}_ln731`));
   const out=[];for(let i=0;i<Math.min(3,items.length);i++)out.push(items[(s0+i*2)%items.length]);
   /* [PO-394] con la lotta salvezza aperta la prima notizia e' della piazza: tifosi in ansia o in contestazione, con i punti veri */
   try{const L=typeof lottaSalvezza394==="function"?lottaSalvezza394(player,wk):null;
     if(L&&L.attiva){const club=player.club?.n||"la squadra",d=L.distanza,pt=x=>x===1?"un punto":x+" punti";
-      const TIF={contestazione:[`Contestazione sotto la sede: i tifosi del ${club} chiedono «tirate fuori gli attributi», la salvezza è a ${pt(d)}.`,`Striscione al campo d'allenamento: «Questa maglia non si retrocede». Il ${club} è a ${pt(d)} dalla salvezza.`],
-        preoccupati:[`Piazza in ansia: il ${club} è in zona retrocessione${d>0?", a "+pt(d)+" dalla salvezza":" a pari punti con chi si salva"}. Allenamento a porte aperte per il sostegno dei tifosi.`,`I tifosi del ${club} scrivono alla squadra: «Ci crediamo fino all'ultima giornata». Si è al ${L.pos}° posto, in zona retrocessione.`],
-        "fiato sospeso":[`Fiato sospeso in città: il ${club} è appena sopra la zona retrocessione${d>0?", con "+pt(d)+" di margine":", a pari punti"}.`,`Radio locali in fermento: «Ogni partita ora è una finale». Il ${club} ${d>0?"ha "+pt(d)+" sulla terzultima":"è a pari punti con la terzultima"}.`]}[L.umore]||[];
+      const TIF={contestazione:[`Contestazione sotto la sede: i tifosi ${artClub1426(club,"di")} chiedono «tirate fuori gli attributi», la salvezza è a ${pt(d)}.`,`Striscione al campo d'allenamento: «Questa maglia non si retrocede». ${cap1426(artClub1426(club,""))} è a ${pt(d)} dalla salvezza.`],
+        preoccupati:[`Piazza in ansia: ${artClub1426(club,"")} è in zona retrocessione${d>0?", a "+pt(d)+" dalla salvezza":" a pari punti con chi si salva"}. Allenamento a porte aperte per il sostegno dei tifosi.`,`I tifosi ${artClub1426(club,"di")} scrivono alla squadra: «Ci crediamo fino all'ultima giornata». Si è ${alPosto1426(L.pos)} posto, in zona retrocessione.`],
+        "fiato sospeso":[`Fiato sospeso in città: ${artClub1426(club,"")} è appena sopra la zona retrocessione${d>0?", con "+pt(d)+" di margine":", a pari punti"}.`,`Radio locali in fermento: «Ogni partita ora è una finale». ${cap1426(artClub1426(club,""))} ${d>0?"ha "+pt(d)+" sulla terzultima":"è a pari punti con la terzultima"}.`]}[L.umore]||[];
       if(TIF.length){out.unshift({e:L.umore==="contestazione"?"📢":"🆘",txt:TIF[s0%TIF.length],k:"tifosi394"});out.length=Math.min(out.length,3);}}}catch(_e){}
   return out.filter((x,i)=>out.findIndex(y=>y.txt===x.txt)===i);
 };
@@ -2640,10 +2651,10 @@ const generateMarketNews=(player)=>{
     const lead=sd[0],last=sd[sd.length-1],pen=sd[sd.length-2];
     const atk=[...sd].sort((a,b)=>(b.gf||0)-(a.gf||0))[0];
     const pool=[
-      {txt:`💼 ${nm(last)}, ultimo a ${last.pts||0} punti: la piazza chiede rinforzi ${inWin?"in questa finestra":"per gennaio"}.`,col:"#64748b"},
+      {txt:`💼 ${nm(last)}, ultimo a ${quanti1426(last.pts||0,"punto","punti")}: la piazza chiede rinforzi ${inWin?"in questa finestra":"per gennaio"}.`,col:"#64748b"},
       {txt:`🛡️ ${nm(lead)} capolista lavora per blindare i suoi titolari: nessuna cessione all'orizzonte.`,col:"#3b82f6"},
-      {txt:`🔥 I bomber del ${nm(atk)} — miglior attacco con ${atk.gf||0} gol — fanno gola alle big.`,col:"#ef4444"},
-      {txt:`📉 ${nm(pen)} in zona rossa (${pen.pts||0} punti): il DS valuta correttivi sul mercato.`,col:"#b45309"},
+      {txt:`🔥 I bomber ${artClub1426(nm(atk),"di")} — miglior attacco con ${atk.gf||0} gol — fanno gola alle big.`,col:"#ef4444"},
+      {txt:`📉 ${nm(pen)} in zona rossa (${quanti1426(pen.pts||0,"punto","punti")}): il DS valuta correttivi sul mercato.`,col:"#b45309"},
     ];
     const s0=Math.abs(hashStr(`mn731_${ss}_${wk}`));
     for(let i=0;i<3;i++)out.push(pool[(s0+i)%pool.length]);
@@ -2941,9 +2952,9 @@ const generateBio=(p)=>{
   lines.push(`In carriera ${tg} gol e ${ta} assist in ${tm} presenze, ${seasons} stagion${seasons>1?"i":"e"} da professionista.`);
   // considerazioni identitarie (bandiera / capitano / una sola squadra)
   const tags=[];
-  if(isBandiera)tags.push(`bandiera del ${clubN}`);
-  if(isCap)tags.push(`capitano del ${clubN}`);
-  if(!isCap&&typeof premio238==="function"&&premio238(p,"vice"))tags.push(`vice-capitano del ${clubN}`);/* [giro 238 PO-496] la fascia da vice del patto col mister */
+  if(isBandiera)tags.push(`bandiera ${artClub1426(clubN,"di")}`);
+  if(isCap)tags.push(`capitano ${artClub1426(clubN,"di")}`);
+  if(!isCap&&typeof premio238==="function"&&premio238(p,"vice"))tags.push(`vice-capitano ${artClub1426(clubN,"di")}`);/* [giro 238 PO-496] la fascia da vice del patto col mister */
   if(oneClub)tags.push(`fedele a un solo club in ${seasons} stagioni`);
   if(tags.length)lines.push(cap1(tags.join(" · "))+".");
   // trofei (numero REALE)
@@ -3314,7 +3325,7 @@ function migratePlayer(player){
               groupResults:(newP.euro.groupResults||[]).map(r=>(r&&r.opp===_mc.n)?{...r,opp:_so.n}:r)},
             calendar:(newP.calendar||[]).map(m=>(m&&(m.type==="euro_group"||m.type==="euro")&&!m.played&&((m.opponentId&&m.opponentId===_mc.id)||(m.opponentName&&m.opponentName===_mc.n)))
               ?{...m,opponentId:_so.id,opponentName:_so.n,opponentData:_so}:m),
-            log:[`🌍 Girone corretto: nella tua ex casella entra il ${_so.n} — non si gioca contro se stessi.`,...(newP.log||[])].slice(0,60)};
+            log:[`🌍 Girone corretto: nella tua ex casella entra ${artClub1426(_so.n,"")} — non si gioca contro se stessi.`,...(newP.log||[])].slice(0,60)};
           changed=true;
         }
       }
@@ -3850,6 +3861,50 @@ if(typeof window!=='undefined'){window.__CPM_MIGRATE=migratePlayer;}
        pres>mister>curva, cid-gated (reset a cambio club) → l'evento «cambio di clima» una-tantum. */
 /* [giro 1397, ripetizioni e testi] «Mi manca la tua fisico / dribbling / posizionamento»: l'articolo andava accordato alla dote.
    tuaDote1397(k) = la dote con l'articolo giusto. Rosso __CPM_NO_G1397 (torna «la tua» per tutte). Guardiano voci-1397. */
+/* [giro 1426, coordinatore 23/12 «errori di italiano nei testi composti»] Numeri e posizioni dentro le frasi:
+   quanti1426(n,"punto","punti") = «1 punto» / «3 punti»; alPosto1426(n) = «all'8°» / «all'11°» / «al 3°» (otto e undici
+   cominciano per vocale). Rosso __CPM_NO_G1426 (prima: sempre plurale e sempre «al»). Guardiano lingua-1426. */
+function _no1426(){return typeof window!=='undefined'&&!!window.__CPM_NO_G1426;}
+function quanti1426(n,sing,plur){const v=n||0;if(_no1426())return v+" "+plur;return v+" "+(v===1?sing:plur);}
+function posto1426(n,prep){const P={"":["il ","l'"],"a":["al ","all'"],"di":["del ","dell'"],"da":["dal ","dall'"],"in":["nel ","nell'"]}[prep||""];if(_no1426())return P[0]+n+"°";return ((+n===8||+n===11)?P[1]:P[0])+n+"°";}
+function alPosto1426(n){return posto1426(n,"a");}
+/* [giro 1426] Le nazionali vogliono l'articolo: «contro la Francia», «dal Portogallo», «contro gli Stati Uniti»
+   (prima «contro Francia», «Sconfitti in FINALE da Francia»). I club restano come sono («contro FC Sardo»). */
+const _NAZ1426={"Italia":"f","Spagna":"f","Francia":"f","Germania":"f","Inghilterra":"fv","Portogallo":"m","Brasile":"m","Argentina":"fv","Olanda":"fv","Belgio":"m","Uruguay":"mv","Croazia":"f","Messico":"m","Colombia":"f","Svizzera":"f","Danimarca":"f","Marocco":"m","Senegal":"m","Giappone":"m","Stati Uniti":"p","Serbia":"f","Polonia":"f","Svezia":"f","Turchia":"f","Corea del Sud":"f","Nigeria":"f","Cile":"m","Australia":"fv","Camerun":"m","Egitto":"mv","Ghana":"m","Canada":"m"};
+const _ART1426={"":{f:"la ",m:"il ",fv:"l'",mv:"l'",p:"gli "},"contro":{f:"contro la ",m:"contro il ",fv:"contro l'",mv:"contro l'",p:"contro gli "},"da":{f:"dalla ",m:"dal ",fv:"dall'",mv:"dall'",p:"dagli "},"di":{f:"della ",m:"del ",fv:"dell'",mv:"dell'",p:"degli "},"a":{f:"alla ",m:"al ",fv:"all'",mv:"all'",p:"agli "},"con":{f:"con la ",m:"con il ",fv:"con l'",mv:"con l'",p:"con gli "}};
+function artNaz1426(nome,prep){const pr=prep||"";const g=_NAZ1426[String(nome==null?"":nome).trim()];if(!g||_no1426())return (pr?pr+" ":"")+(nome==null?"":nome);return _ART1426[pr][g]+String(nome).trim();}
+/* [giro 1426] «${artClub1426(club,"")}» / «${artClub1426(club,"di")}» con un nome qualsiasi: club («il FC Sardo», «dell'AT Manzanares»), nazionale
+   («l'Italia», «della Francia», quando si gioca in Nazionale il nome della squadra e' la nazione) o ripiego gia' articolato
+   («la squadra»: prima «il la squadra»). */
+const _PRE1426={"":["il ","la ","l'","gli ","le "],"di":["del ","della ","dell'","degli ","delle "],"a":["al ","alla ","all'","agli ","alle "],"da":["dal ","dalla ","dall'","dagli ","dalle "],"in":["nel ","nella ","nell'","negli ","nelle "],"con":["col ","con la ","con l'","con gli ","con le "],"su":["sul ","sulla ","sull'","sugli ","sulle "],"contro":["contro il ","contro la ","contro l'","contro gli ","contro le "]};
+/* [giro 1377] le squadre col nome femminile («la Polisportiva Centro», «la Selezione Sud», «le Giovanili Élite»): prima «il Polisportiva Centro». Rosso __CPM_NO_G1377 */
+const _FEM1377=/^(Polisportiva|Selezione|Rappresentativa|Società|Unione|Associazione|Virtus)\b/,_FP1377=/^Giovanili\b/;
+function cap1426(t){t=String(t);return t.charAt(0).toUpperCase()+t.slice(1);}
+/* [giro 1480 · PO-1707] IL TURNO DI COPPA CON LA SUA PREPOSIZIONE: «eliminati ai Semifinale», «giochi i Ottavi di Finale» uscivano
+   tali e quali nel diario e nel registro. turnoCoppa1480(n,"a") = «agli ottavi di finale» · «ai quarti di finale» · «in semifinale» ·
+   «in finale»; senza preposizione l'articolo («gli ottavi di finale», «la semifinale»). Rosso __CPM_NO_G1480 = la frase di prima. */
+const _TC1480=[null,["gli ottavi di finale","agli ottavi di finale"],["i quarti di finale","ai quarti di finale"],["la semifinale","in semifinale"],["la finale","in finale"]];
+/* [giro 1482] la gara della Nazionale si gioca senza l'eroe se e' infortunato (rosso __CPM_NO_G1482 = di prima) */
+function assente1482(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1482)return false;return !!(p&&p.injured&&(p.injuryWeeks||0)>0);}
+function turnoCoppa1480(n,prep){const t=_TC1480[n|0];const _w=typeof window!=='undefined'?window:{};
+  if(!t||_w.__CPM_NO_G1480){const N=["","Ottavi di Finale","Quarti di Finale","Semifinale","FINALE"][n|0]||"KO";return prep==="a"?"ai "+N:"i "+N;}
+  return prep==="a"?t[1]:t[0];}
+/* [giro 1480 · PO-1709] il cammino di coppa lasciato al club vecchio: con zero gare non «fanno parte della tua stagione», si dice che
+   non l'avevi ancora giocata; con una gara «1 gara … Fa parte». Rosso __CPM_NO_G1480 = la frase di prima («0 gare … Fanno parte»). */
+function corpoCammino1480(x,nuovo,euroSig){const _w=typeof window!=='undefined'?window:{};const g=x.gare||0;
+  const comp=x.tipo==="cup"?"Coppa Nazionale":((typeof euroSig==="function"&&euroSig(x.competition))||"Europa");
+  if(_w.__CPM_NO_G1480)return comp+": "+g+" gare "+artClub1426(x.club,"con")+(x.eliminated?", eliminati":"")+". Fanno parte della tua stagione, ma il cammino è del club: "+artClub1426(nuovo,"con")+" segui il suo.";
+  const col=artClub1426(nuovo,"con");const Col=col.charAt(0).toUpperCase()+col.slice(1);
+  if(g>0)return comp+": "+quanti1426(g,"gara","gare")+" "+artClub1426(x.club,"con")+(x.eliminated?", eliminati":"")+". "+(g===1?"Fa":"Fanno")+" parte della tua stagione, ma il cammino è del club: "+col+" segui il suo.";
+  return "In "+comp+" non avevi ancora giocato "+artClub1426(x.club,"con")+(x.eliminated?", ed erano già fuori":"")+": il cammino è del club. "+Col+" segui il suo.";}
+function artClub1426(nome,prep){const pr=prep||"",n=String(nome==null?"":nome).trim(),P=_PRE1426[pr]||_PRE1426[""];
+  if(_no1426())return ({"":"il ","di":"del ","a":"al ","da":"dal ","in":"nel ","con":"col ","su":"sul ","contro":"contro il "}[pr]||"il ")+n;
+  const g=_NAZ1426[n];if(g)return P[g==="m"?0:g==="p"?3:(g==="fv"||g==="mv")?2:1]+n;
+  let m=n.match(/^(il|lo|la|i|gli|le) (.*)$/);if(m)return P[m[1]==="la"?1:m[1]==="le"?4:m[1]==="gli"||m[1]==="i"?3:0]+m[2];
+  m=n.match(/^l'(.*)$/);if(m)return P[2]+m[1];
+  if(/^[AEIOUaeiouÀ-Ü]/.test(n))return P[2]+n;
+  if(!(typeof window!=="undefined"&&window.__CPM_NO_G1377)){if(_FEM1377.test(n))return P[1]+n;if(_FP1377.test(n))return P[4]+n;}
+  return P[0]+n;}
 const _DOTI1397={"velocità":"la tua velocità","tecnica":"la tua tecnica","fisico":"il tuo fisico","mentalità":"la tua mentalità","tiro":"il tuo tiro","passaggio":"il tuo passaggio","dribbling":"il tuo dribbling","posizionamento":"il tuo posizionamento","condizione":"la tua condizione"};
 function tuaDote1397(k){if(typeof window!=='undefined'&&window.__CPM_NO_G1397)return "la tua "+k;return _DOTI1397[k]||("la tua "+k);}
 const DRIVER_MORALE={rivincita:-1,conferma:2,orgoglio:1,storia:2,futuro:-1,vetrina:1,fame:-2,riscatto:-1,costanza:0};

@@ -23,7 +23,7 @@ const R = await page.evaluate(() => {
   out.vinta = ids(gara(true)); out.persa = ids(gara(false)); out.imp = ids(gara(true, { euro: true }));
   out.vecchia = ids({ ...base, matchHistory: [{ season: 2, week: 9, opponent: 'Rivalia', won: true }] });
   out.nessuna = ids(base);
-  out.cento = ids({ ...base, totalGoals: 101 }); out.trofeo = ids({ ...base, trophies: [{}] });
+  out.cento = ids({ ...base, totalGoals: 101 }); out.trofeo = ids({ ...base, trophies: [{ season: base.season || 1 }] });/* [giro 1488] il trofeo ha la sua stagione: la festa vale per il primo trofeo appena vinto */
   out.txtVinta = out.vinta.length ? txt(gara(true), out.vinta[0]) : '';
   return out;
 });

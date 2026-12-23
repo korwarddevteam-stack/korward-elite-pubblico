@@ -6,7 +6,7 @@
    (A) testimone __CPM_FESTA1185: almeno 10 bottiglie, 10 bicchieri, 3 sciarpe, 10 stelle filanti, 800 coriandoli per terra e 200 in volo (rosso: assente);
    (B) DETTAGLIO sul pavimento (righe 62-90%, dove cadono i coriandoli) e nella fascia della panca (righe 30-50%): gradiente medio di luminanza,
        verde almeno SOGLIA_B volte il rosso;
-   (C) COSTO: chiamate di disegno verde <= rosso + 6; fotogrammi (il migliore di quattro finestre da 3 s) verde >= 0,85 x rosso; texture entro
+   (C) COSTO: chiamate di disegno verde <= rosso + 6; fotogrammi (il migliore di quattro finestre da 3 s) verde >= 0,85 x rosso; texture (senza le mappe testa+capelli dei corpi: misurate da 6,7 a 9,9 Mpx fra due pagine dello STESSO braccio) entro
        +1,0 Mpx; heap dopo due raccolte forzate entro +15 MB. Errori di pagina = rosso. Foto in out/festa-1185/{verde,rosso}.png. */
 import fs from 'node:fs';
 import { PNG } from 'pngjs';
@@ -37,12 +37,17 @@ async function braccio(rosso) {
   const png = PNG.sync.read(fs.readFileSync(f));
   const R = { rosso, panca: gradiente(png, 0.30, 0.50), pavimento: gradiente(png, 0.62, 0.90) };
   Object.assign(R, await page.evaluate(async () => { const fin = []; for (let k = 0; k < 4; k++) { const n0 = window.__R1185.n; await new Promise(r => setTimeout(r, 3000)); fin.push((window.__R1185.n - n0) / 3); }/* il migliore di quattro finestre: il banco condiviso rallenta a scatti */
-    return { festa: window.__CPM_FESTA1185 || null, scena: (window.__CPM_G854 || {}).scena, calls: window.__R1185.calls, fps: +Math.max(...fin).toFixed(1), fin: fin.map(v => +v.toFixed(1)), heapMB: (window.gc && (window.gc(), window.gc()), performance.memory) ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, mpx: (() => { const tx = new Set(); let px = 0; if (window.__R1185.sc) window.__R1185.sc.traverse(o => { if (o.isMesh) [].concat(o.material || []).forEach(m => { for (const k in m) if (m[k] && m[k].isTexture) tx.add(m[k]); }); }); tx.forEach(t => { const im = t.image; if (im && im.width) px += im.width * im.height; }); return +(px / 1e6).toFixed(2); })() }; }));
+    return { festa: window.__CPM_FESTA1185 || null, scena: (window.__CPM_G854 || {}).scena, calls: window.__R1185.calls, fps: +Math.max(...fin).toFixed(1), fin: fin.map(v => +v.toFixed(1)), heapMB: (window.gc && (window.gc(), window.gc()), performance.memory) ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, mpx: (() => { const tx = new Set(), tt = new Set(); let px = 0, pt = 0; if (window.__R1185.sc) window.__R1185.sc.traverse(o => { if (o.isMesh) [].concat(o.material || []).forEach(m => { for (const k in m) if (m[k] && m[k].isTexture) { if (!/^KorwardNativeHair_/.test(m.name || '')) tx.add(m[k]); else tt.add(m[k]); } }); }); tx.forEach(t => { const im = t.image; if (im && im.width) px += im.width * im.height; }); tt.forEach(t => { const im = t.image; if (im && im.width) pt += im.width * im.height; }); window.__T1185 = +(pt / 1e6).toFixed(2); return +(px / 1e6).toFixed(2); })(), mpxTeste: window.__T1185 }; }));
   R.pe = pe; await ctx.close(); console.log(JSON.stringify(R)); return R;
 }
 let ok = true; const no = m => { ok = false; console.log('✗ ' + m); };
 try {
-  const V = await braccio(false), Rr = await braccio(true);
+  /* [rossi del treno grande, 23/12] due pagine per braccio in ordine verde-rosso-rosso-verde: il banco condiviso rallenta a scatti e il primo braccio
+     pagava il carico (misurato: 8,3 contro 11,7 fotogrammi/s con un altro guardiano accanto, 12 contro 12,7 da solo). Per i
+     fotogrammi vale la pagina migliore di ciascun braccio; il resto si legge dalla prima. */
+  const V = await braccio(false), Rr = await braccio(true), Rr2 = await braccio(true), V2 = await braccio(false);
+  V.fps = Math.max(V.fps, V2.fps); Rr.fps = Math.max(Rr.fps, Rr2.fps); V.pe = V.pe.concat(V2.pe); Rr.pe = Rr.pe.concat(Rr2.pe);
+  console.log(`trame delle teste (fuori dal conto C, cambiano fra due pagine dello stesso braccio: la riduzione a 1024 e la tinta della pelle arrivano in ordine diverso): verde ${V.mpxTeste}/${V2.mpxTeste} rosso ${Rr.mpxTeste}/${Rr2.mpxTeste} Mpx`);
   if (V.pe.length || Rr.pe.length) no('errori di pagina: ' + (V.pe[0] || Rr.pe[0]));
   if (V.scena !== 'gavettone') no(`scena aperta: ${V.scena} (attesa gavettone)`);
   const F = V.festa; if (!(F && F.bottiglie >= 10 && F.bicchieri >= 10 && F.sciarpe >= 3 && F.filanti >= 10 && F.terra >= 800 && F.volo >= 200)) no(`A verde: ${JSON.stringify(F)}`);

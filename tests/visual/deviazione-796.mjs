@@ -56,7 +56,7 @@ async function braccio(rosso, nome = NOME) {
      (niente tetto del piede): il 3D VORREBBE deviare ogni tiro che ha un avversario davanti. Misurato (sonda, rosso, corpi accesi): senza i due
      ganci il 3D non arriva mai entro il 70' («lontano»), con i due ganci devia al 54' (palo) e al 74' (gol). Nel verde non cambia la partita:
      decide il motore, il 3D sceglie solo quale corpo la mostra. __CPM_DEV628: testimone del 3D. */
-  const base = Object.assign({ __CPM_DEV642_LARGO: true, __CPM_NO_G757: true, __CPM_DEV628: [] }, process.env.CPM_NO_DTALT1127 ? {} : { __CPM_DTALT503: true }, rosso ? { __CPM_NO_G796: true } : {});
+  const base = Object.assign({ __CPM_DEV642_LARGO: true, __CPM_NO_G757: true, __CPM_DEV628: [], __CPM_REALWAIT: true }, process.env.CPM_NO_DTALT1127 ? {} : { __CPM_DTALT503: true }, rosso ? { __CPM_NO_G796: true } : {});
   const P = await Promise.all([partita(base, false, 0, nome), partita(base, true, 1, nome)]);
   const giud = P.every(p => p.minMax >= FERMA && p.scene >= 3 && p.seq.length >= 100 && p.errs.length === 0);
   const dic = P.map(p => p.d642.filter(t => (parseInt(t) | 0) <= CONFR));/* le deviazioni che il GIOCO dichiara (cronaca, riquadro, ripresa) */

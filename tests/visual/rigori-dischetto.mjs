@@ -24,7 +24,10 @@ async function braccio(rosso) {
   await pg.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(false));
   await pg.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 60000 }).catch(() => {});
   await pg.evaluate(() => window.__CPM_SO_FORCE && window.__CPM_SO_FORCE());
-  await sleep(14000);
+  /* [giro 1238 PO-1465] SI ATTENDE L'EVENTO, NON 14 s DI PARETE: sul runner (piu lento) in 14 s la serie arrivava a 2 rigori su 3 («verde fallito» del treno
+     22/12; col Chromium del runner anche in locale: rigori 2). Si aspetta che almeno 3 rigori diversi abbiano un fotogramma fermo, tetto 100 s; scaduto il tetto
+     il giudizio resta quello di sempre (rigori < 3 = rosso: non si abbassa la soglia). */
+  { const t0 = Date.now(); while (Date.now() - t0 < 100000) { const n = await pg.evaluate(() => new Set((window.__CPM_SO_BD || []).filter(w => w.u >= 0.30 && w.u < 0.55).map(w => w.key)).size).catch(() => 0); if (n >= 3) break; await sleep(1000); } await sleep(500); }
   const W = await pg.evaluate(() => (window.__CPM_SO_BD || []).filter(w => w.u >= 0.30 && w.u < 0.55));
   await pg.close();
   const keys = [...new Set(W.map(w => w.key))];

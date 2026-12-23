@@ -1175,13 +1175,13 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
   // SPRINT (epico)
   const headA=won
     ?(isDerby?`🔥 DERBY VINTO! ${club} domina ${opp} ${score} — la città esplode`
-      :onStreak?`${streakLen}ª VITTORIA DI FILA! Il ${club} è inarrestabile: ${score}`
-      :starPerf&&arcName?`${arcName} in stato di grazia: ${name} trascina il ${club} ${score}`
+      :onStreak?`${streakLen}ª VITTORIA DI FILA! ${cap1426(artClub1426(club,""))} è inarrestabile: ${score}`
+      :starPerf&&arcName?`${arcName} in stato di grazia: ${name} trascina ${artClub1426(club,"")} ${score}`
       :`Vittoria di carattere: ${club} supera ${opp} ${score}`)
     :drew
     ?(starPerf?`${name} salva il pari: ${club}–${opp} ${score} con una giocata decisiva`
       :`Pari combattuto: ${club} e ${opp} dividono la posta ${score}`)
-    :(isDerby?`🖤 Derby perso ${score} — giornata nera per il ${club}`
+    :(isDerby?`🖤 Derby perso ${score} — giornata nera per ${artClub1426(club,"")}`
       :badPerf?`Serata da dimenticare: ${club} cede ${score}, serve di più da ${name}`
       :`Sconfitta che brucia: ${opp} vince ${score}`);
 
@@ -1189,33 +1189,33 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
   const headB=won
     ?(isYoungGB?`Miglior Giovane ${name} ancora decisivo: ${goals>0?goals+" gol":"assist"} e ${club} avanti S.${season}`
       :goals>0?`${name} decide — ${goals===1?'una rete':goals+' reti'} e ${club} conquista 3 punti (voto ${rating})`
-      :as===0?`Solidità premia il ${club}: clean sheet e vittoria ${score} su ${opp}`
-      :`Il ${club} la spunta ${score} su ${opp}: vittoria di carattere`)/* [7.8.28 QA] «clean sheet» solo se davvero non si è subito gol (usciva anche sul 3-2) */
+      :as===0?`Solidità premia ${artClub1426(club,"")}: clean sheet e vittoria ${score} su ${opp}`
+      :`${cap1426(artClub1426(club,""))} la spunta ${score} su ${opp}: vittoria di carattere`)/* [7.8.28 QA] «clean sheet» solo se davvero non si è subito gol (usciva anche sul 3-2) */
     :drew
-    ?(recs.topSeasonGoals>0?`${name} a quota ${goals} gol stagionali ma il ${club} non va oltre ${score}`
+    ?(recs.topSeasonGoals>0?`${name} a quota ${goals} gol stagionali ma ${artClub1426(club,"")} non va oltre ${score}`
       :`Equilibrio totale: ${club}–${opp} ${score}, la classifica non sorride`)
-    :(badPerf?`Sotto analisi: ${name} al minimo (${rating}/10), il ${club} deve reagire`
-      :`Il ${club} cede ${score} a ${opp}: il mister è sotto esame`);
+    :(badPerf?`Sotto analisi: ${name} al minimo (${rating}/10), ${artClub1426(club,"")} deve reagire`
+      :`${cap1426(artClub1426(club,""))} cede ${score} a ${opp}: il mister è sotto esame`);
 
   // CALCIO TOTALE (drammatico/emotivo)
   const headC=won
-    ?(isDerby?`RIVALI KO! ${score} — il ${club} domina il derby, che serata!`
+    ?(isDerby?`RIVALI KO! ${score} — ${artClub1426(club,"")} domina il derby, che serata!`
       :starPerf?`SPETTACOLO! ${name} è un fenomeno: ${club} vince ${score}`
       :`VITTORIA FONDAMENTALE! ${club} ${score} — tre punti d'oro!`)
     :drew
-    ?`Rimpianto enorme! Il ${club} non sfonda: finisce ${score} con ${opp}`
+    ?`Rimpianto enorme! ${cap1426(artClub1426(club,""))} non sfonda: finisce ${score} con ${opp}`
     :(onStreak&&streakLen>=2?`SPIRALE NEGATIVA: ${streakLen}ª senza vittoria — ${score} la condanna`
       :`ALLARME ROSSO! ${club} cade ${score} — serve una scossa`);
 
   // RETE SPORT (analitico/tattico)
   const _par852=playerCtx.paragone852||null;/* [giro 852] la testata dei numeri paragona il figlio al padre alla stessa eta' */
   const headD=_par852?_par852.titolo:won
-    ?(goals>0&&assists>0?`Dati: ${name} con ${goals}G+${assists}A — efficienza da top player per il ${club}`
+    ?(goals>0&&assists>0?`Dati: ${name} con ${goals}G+${assists}A — efficienza da top player per ${artClub1426(club,"")}`
       :goals>0?`Analisi: ${goals===1?'una rete':goals+' reti'} e posizionamento premiato nel ${score}`
-      :`Tattica vincente: il ${club} domina e porta a casa i 3 punti vs ${opp}`)
+      :`Tattica vincente: ${artClub1426(club,"")} domina e porta a casa i 3 punti vs ${opp}`)
     :drew
     ?`Il ${score} riflette l'equilibrio tattico: ${club} e ${opp} si equivalgono`
-    :`Studio: lacune difensive del ${club} sfruttate da ${opp}, ${score}`;
+    :`Studio: lacune difensive ${artClub1426(club,"di")} sfruttate ${artNaz1426(opp,"da")}, ${score}`;
 
   // DIRETTA TV (diretto/telegraphic)
   const headE=won
@@ -1242,7 +1242,7 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
     ?(goals>0?`Il pressing alto ha soffocato ${opp}. ${name} ha sfruttato ogni spazio.`
       :`Blocco difensivo impeccabile. Il contropiede ha fatto la differenza.`)
     :drew?`Partita tatticamente chiusa. Entrambe le squadre hanno preferito non rischiare.`
-    :`${opp} ha sfruttato le transizioni rapide. Il ${club} ha sofferto in fase difensiva.`;
+    :`${opp} ha sfruttato le transizioni rapide. ${cap1426(artClub1426(club,""))} ha sofferto in fase difensiva.`;
 
   const fanReactions=won
     ?["I tifosi esultano: serata perfetta!","Tre punti che valgono oro! Avanti così!"]
@@ -1281,10 +1281,10 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
   //   se la partita VINCE una competizione (finale KO), la rassegna titola la conquista, non un generico "vittoria".
   const titleWon=!!playerCtx.titleWon,titleName=playerCtx.titleName||"il trofeo";
   const _titleHeads=titleWon?[
-    `🏆 CAMPIONI! ${club} CONQUISTA ${String(titleName).toUpperCase()}! ${score} contro ${opp}`,
+    `🏆 CAMPIONI! ${club} CONQUISTA ${String(titleName).toUpperCase()}! ${score} ${artNaz1426(opp,"contro")}`,
     `${club} CAMPIONE: ${titleName} è realtà — ${score} su ${opp}`,
     `TRIONFO! ${name} alza ${titleName} al cielo: ${club} piega ${opp} ${score}`,
-    `NOTTE DA LEGGENDA: il ${club} vince ${titleName} (${score}). Città in delirio!`,
+    `NOTTE DA LEGGENDA: ${artClub1426(club,"")} vince ${titleName} (${score}). Città in delirio!`,
     `🏆 ${club} ${score} ${opp} | ${titleName} CONQUISTATA${goals>0?` | ${name} x${goals}`:""}`,
   ]:null;
   // [6.85.0 collaudo PO «non mi ha comunicato chi ha vinto la semifinale ai rigori»] KO pareggiato ⇒ la rassegna
@@ -1295,9 +1295,9 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
     `${club} AVANTI AI RIGORI! La lotteria degli undici metri premia i ragazzi dopo lo ${score} con ${opp}`,
     `Decide il dischetto: ${club} passa, ${opp} eliminato — ${score} dopo 90' di battaglia`,
   ]:[
-    `BEFFA DAL DISCHETTO: ${club} eliminato ai rigori da ${opp} dopo lo ${score}`,
+    `BEFFA DAL DISCHETTO: ${club} eliminato ai rigori ${artNaz1426(opp,"da")} dopo lo ${score}`,
     `${club} fuori ai rigori — la lotteria degli undici metri premia ${opp} (${score})`,
-    `Rigori fatali: il cammino del ${club} si ferma dagli undici metri contro ${opp}`,
+    `Rigori fatali: il cammino ${artClub1426(club,"di")} si ferma dagli undici metri ${artNaz1426(opp,"contro")}`,
   ]):null;
   return artClub236Obj(artNaz94Obj({/* [giro 94 D6] articoli delle nazionali · [giro 236] articoli di punteggi e sigle dei club */
     headlines:_titleHeads||_koHeads||[headA,headB,headC,headD,headE],
@@ -2805,7 +2805,20 @@ function recuperaGiornateMancate(p,isStale,soloVerifica){
   if(p&&typeof p==='object'&&_g1335()){const c=_rec1335.get(p);if(c&&c.f===isStale)return c.r;
     const r=_recupera1335(p,isStale);_rec1335.set(p,{f:isStale,r});return r;}
   return _recupera1335(p,isStale);}
-function _recupera1335(p,isStale,sv){try{
+/* [giro 1418 · PO-1645 «recupero delle giornate a pezzi, pagina viva, salvataggio identico» — guardiano recupero-1418] MISURATO
+   dopo il giro 1335: l'apertura del salvataggio S.12 gioca le 7 giornate da recuperare in UN compito solo (~3 s a x4, pagina ferma).
+   Il calcolo ora e' un generatore che si ferma dopo ogni partita simulata: la versione sincrona (_recupera1335) lo esegue tutto di
+   fila come prima; il chiamante della carriera (src/18, recupero1418) lo fa avanzare una partita per volta fra un fotogramma e
+   l'altro e mette il risultato nella memoria del giro 1335 per lo STESSO oggetto, che setPlayer ritrova senza rigiocare. Stesso
+   codice, stesso ordine, stessi semi: stesso salvataggio. Rosso __CPM_NO_G1418 = tutto in un compito come al giro 1335. */
+function _recupera1335(p,isStale,sv){const g=_recupera1418g(p,isStale,sv);let x=g.next();while(!x.done)x=g.next();return x.value;}
+function recuperaAPezzi1418(p,isStale,cb){/* [giro 1418] una partita per pezzo; cb(risultato) quando ha finito, mai per un oggetto diverso */
+  let g;try{g=_recupera1418g(p,isStale,false);}catch(_e){return null;}let fermo=false;
+  const passo=()=>{if(fermo)return;let x;try{x=g.next();}catch(_e){x={done:true,value:null};}
+    if(!x.done){setTimeout(passo,0);return;}
+    try{if(p&&typeof p==='object')_rec1335.set(p,{f:isStale,r:x.value});}catch(_e){}cb(x.value);};
+  setTimeout(passo,0);return()=>{fermo=true;};}
+function* _recupera1418g(p,isStale,sv){try{
   if(!p||!p.club||!(p.standings||[]).length)return null;
   const myId=p.club.id||p.club.n;const sn=p.season||1;const wk=p.week||1;
   if(!(p.standings||[]).some(r=>r&&(r.id===myId||r.n===p.club.n)))return null;
@@ -2834,7 +2847,7 @@ function _recupera1335(p,isStale,sv){try{
     const sim=simulateMatch(p.club,opp,p.ovr||65,m.isHome,(sd+(m.matchday||0)*31+1)>>>0,sh,{motore:true,stileEroe:(typeof stileMotore==='function'?stileMotore(p):null),stile:(p.coach&&p.coach.style)||null});
     const r={homeScore:sim.homeScore,awayScore:sim.awayScore,won:sim.won,drew:sim.drew};
     st=updateStandings(st,myId,r,sh,{opponentId:m.opponentId||opp.id,seed:sd});
-    ris[m.matchday]=r;voci.push({matchday:m.matchday,week:m.week,opp:m.opponentName,r});}
+    ris[m.matchday]=r;voci.push({matchday:m.matchday,week:m.week,opp:m.opponentName,r});yield voci.length;}
   if(!voci.length)return null;
   const calendar=(p.calendar||[]).map(m=>(m&&!m.type&&ris[m.matchday]&&!m.result)?(({healed418,...k})=>({...k,played:true,result:ris[m.matchday],simulated:true,recupero103:true}))(m):m);
   return{calendar,standings:st,voci};

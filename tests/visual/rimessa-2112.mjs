@@ -40,7 +40,7 @@ const prova = async (L) => {
       C.push(w); if (w.f === 'fine' || (w.ph === 'hl_choose' && !w.f && Date.now() - t0 > 12000)) break;
     }
     const A = await page.evaluate(() => window.__CPM_R2112 || []);
-    if (process.env.CPM_DUMP) console.log(L.arm, L.gi, JSON.stringify(C.map(c => [c.ph, c.f, c.nd && c.nd.map(v => +v.toFixed(2))])), JSON.stringify(A.filter(a => a.f === "mano").map(a => [a.ph[3], a.dm, a.by])));
+    if (process.env.CPM_DUMP || process.env.GITHUB_ACTIONS) console.log(L.arm, L.gi, JSON.stringify(C.map(c => [c.ph, c.f, c.nd && c.nd.map(v => +v.toFixed(2))])), JSON.stringify(A.filter(a => a.f === "mano").map(a => [a.ph[3], a.dm, a.by])));
     return { C, A, errs };
   } finally { await b.close(); }
 };

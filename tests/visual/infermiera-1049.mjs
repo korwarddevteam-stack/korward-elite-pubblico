@@ -20,6 +20,7 @@ import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harne
 import fs from 'node:fs';
 import { PNG } from 'pngjs';
 const ROSSO = process.env.CPM_ROSSO === '1', W = ROSSO ? { __CPM_NO_G1049: true } : {}, SCURO = 0.002, ARANCIO = 3, MINB = 3000, MINA = 800, CLIP = { x: 200, y: 120, width: 140, height: 340 };
+if (process.env.CPM_W) Object.assign(W, JSON.parse(process.env.CPM_W));/* solo sonda: interruttori in piu' */
 const base = { name: 'Marco Ferrante', nation: 'Italia', avatarId: 5, proStatus: 'pro', season: 6, week: 12, weekLived: false, age: 24, ovr: 78, tutorialDone: true,
   position: 'Attaccante', campDone: true, mercatoSeen: 6, presidentModalSeason: 6, jerseyNumSeason: 6, presentSeason: 6, drawSeen: 6, jerseyNum: 9,
   squadRole: 'titolare', coachTrust: 70, value: 30, popularity: 55, goals: 0, assists: 0, matches: 0, matchHistory: [], diary: [], bankBalance: 400000,
@@ -71,7 +72,18 @@ let nG = 0, scuri = 0; for (let q = 0; q < Wd * Hd; q++) { const i = 4 * q, r = 
 const G = { length: nG }, qScuri = scuri / Math.max(1, nG);
 /* C: pelle sul braccio sopra la mano */
 let A = 0, aran = 0; const yMano = by0 + 0.65 * (by1 - by0);
-for (let y = 0; y < Hd; y++) for (let x = 0; x < Wd; x++) { const i = 4 * (y * Wd + x); if (chi(i) !== 'b') continue; A++; if (y > yMano) continue; const r = L.data[i], g = L.data[i + 1], b2 = L.data[i + 2]; if (r > b2 + 20 && r > g + 8) aran++; }
+/* [treno grande 51155370941, rosso infermiera-1049 C] dal pezzo SF4 (f9230466, braccia_SF3 anche sul medico: braccio che pende a 12 gradi)
+   la mano sta piu' in alto nel riquadro del braccio e il taglio fisso al 65% prendeva il dorso della mano accanto al polsino (163-166 px:
+   con __CPM_NO_GSF3 0). La pelle «sul braccio» e' quella che ha MANICA SOTTO nella stessa colonna: un'isola di pelle sopra la fine della
+   manica, il difetto del giro 1049 (zone della mano sotto la manica); la mano sta sotto la manica e non conta. Il taglio al 65% resta. */
+const isAr = i => { const r = L.data[i], g = L.data[i + 1], b2 = L.data[i + 2]; return r > b2 + 20 && r > g + 8; };
+const isGr = i => { const r = L.data[i], g = L.data[i + 1], b2 = L.data[i + 2]; return Math.abs(r - b2) < 16 && Math.abs(r - g) < 16 && r < 180; };/* manica grigia scura (86-110): senza tinta e piu' scura del muro (220), che le due foto non allineate al pixel mettono sotto la mano */
+const manicaSotto = new Int32Array(Wd).fill(-1); { let bx0 = 1e9, bx1 = -1; for (let q = 0; q < Wd * Hd; q++) if (chi(4 * q) === 'b') { const x = q % Wd; bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x); }
+  /* la manica si cerca nella SOLA foto con le luci (le due foto non sono lo stesso fotogramma: il medico respira), dentro il riquadro del braccio e sopra il taglio della mano (sotto ci sono i pantaloni scuri) */
+  for (let x = Math.max(0, bx0 - 4); x <= Math.min(Wd - 1, bx1 + 4); x++) for (let y = Math.min(Hd - 1, Math.floor(yMano)); y >= by0; y--) { const i = 4 * (y * Wd + x); if (isGr(i) && L.data[i] < 140) { manicaSotto[x] = y; break; } } }
+let aran65 = 0;
+for (let y = 0; y < Hd; y++) for (let x = 0; x < Wd; x++) { const i = 4 * (y * Wd + x); if (chi(i) !== 'b') continue; A++; if (y > yMano) continue; if (isAr(i)) { aran65++; if (process.env.CPM_TAGLIO65 || y < manicaSotto[x]) { aran++; if (process.env.CPM_MASK) { L.data[i] = 255; L.data[i + 1] = 0; L.data[i + 2] = 255; } } } }
+if (process.env.CPM_MASK) fs.writeFileSync(process.env.CPM_MASK, PNG.sync.write(L));
 const guasti = [];
 if (!info.med || info.abito !== 'tuta') guasti.push('A: medico in tuta non trovato ' + JSON.stringify(info));
 else if (!ROSSO && !(info.fronte >= 2 && info.dietro && info.normali > 0)) guasti.push('A: rimedi 1049 assenti ' + JSON.stringify(info));
@@ -80,6 +92,6 @@ if (A < MINA) guasti.push('C: non giudicato (braccio ' + A + ' px)'); else if (a
 if (err.length) guasti.push('errori pagina: ' + err.join(' | '));
 await b.close(); srv.close();
 const ok = guasti.length === 0;
-console.log(`gambe ${G.length} px · dal rovescio ${scuri} (${(qScuri * 100).toFixed(2)}%) · braccio ${A} px · arancio in alto ${aran} · calzoncini sotto le gambe ${Rs} px (${(Rs / Math.max(1, Rs + Bs) * 100).toFixed(2)}%, detto) · ${JSON.stringify(info)}`);
+console.log(`gambe ${G.length} px · dal rovescio ${scuri} (${(qScuri * 100).toFixed(2)}%) · braccio ${A} px · arancio in alto ${aran} (sopra la fine della manica; al 65% ${aran65}) · calzoncini sotto le gambe ${Rs} px (${(Rs / Math.max(1, Rs + Bs) * 100).toFixed(2)}%, detto) · ${JSON.stringify(info)}`);
 if (ROSSO) { console.log(`BRACCIO ROSSO (__CPM_NO_G1049): ${ok ? 'NON cade → il guardiano e\' cieco' : 'cade come deve (' + guasti.join('; ') + ')'} → ${ok ? 'ROSSO' : 'VERDE'}`); process.exit(ok ? 1 : 0); }
 console.log(`BRACCIO VERDE: ${guasti.length ? guasti.join('; ') : 'nessun guasto'} → ${ok ? 'VERDE' : 'ROSSO'}`); process.exit(ok ? 0 : 1);

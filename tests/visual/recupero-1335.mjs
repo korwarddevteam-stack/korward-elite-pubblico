@@ -13,7 +13,7 @@ const ROSSO = !!process.env.CPM_ROSSO1335;
 const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser();
 async function braccio(rosso) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(({ s, r }) => { localStorage.setItem('cpm-v3', s); if (r) window.__CPM_NO_G1335 = 1; window.__SIM1335 = 0;
+  await page.addInitScript(({ s, r }) => { localStorage.setItem('cpm-v3', s); if (r) window.__CPM_NO_G1335 = 1; window.__CPM_NO_G1418 = 1;/* [giro 1418] qui si giudica il recupero fatto una volta (1335): a pezzi un cambio di stato a meta' lo fa ripartire (recupero-1418) */ window.__SIM1335 = 0;
     const iv = setInterval(() => { if (typeof simulateMatch !== 'function') return; clearInterval(iv); const SM = simulateMatch; window.simulateMatch = function (...a) { window.__SIM1335++; return SM.apply(this, a); }; }, 1); }, { s: SAVE, r: rosso });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /Continua/i.test(x.textContent || '')), null, { timeout: 90000 });

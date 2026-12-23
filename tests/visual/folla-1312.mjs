@@ -20,10 +20,13 @@ async function braccio(rosso) {
   await page.evaluate(() => window.__CPM_FORCE_SIT(13, true)); await sleep(5000);
   const r = await page.evaluate(() => { const A = _folla129Atlas(); const p = A.p1312;
     /* la perdita: le tele tornano vuote e trasparenti */
-    A.cv.getContext('2d').clearRect(0, 0, A.cv.width, A.cv.height); A.mk.getContext('2d').clearRect(0, 0, A.mk.width, A.mk.height);
+    /* [giro 1421 · PO-1648] la perdita si simula finche' la tela e' davvero vuota (al massimo tre pulizie, il numero va nel risultato): con
+       Chrome 161, quello del runner di GitHub, la prima clearRect su questa tela restava senza effetto (letta subito dopo: alfa 255) e il rosso
+       «NON SEPARA» era la sonda; con Chrome 158 del banco basta una pulizia. */
+    const svuota = t => { const c = t.getContext('2d'); let k = 0, pieni = 1; while (pieni && k < 3) { c.clearRect(0, 0, t.width, t.height); k++; const d = c.getImageData(0, 0, t.width, t.height).data; pieni = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) { pieni = 1; break; } } return pieni ? -k : k; }; const pulizie = [svuota(A.cv), svuota(A.mk)];
     const res = window.__CPM_FOLLA499_RES; const ok = res && res.aSagome();
     const A2 = _folla129Atlas(); const a = p ? A2.cv.getContext('2d').getImageData(p[0], p[1], 1, 1).data[3] : -1; const m = A2.mk.getContext('2d').getImageData(0, 0, 1, 1).data[3];
-    return { p, aSagome: ok, forma: res && res.mesh && res.mesh.userData.forma499, alfa: a, maschera: m, ridisegni: window.__CPM_RIDISEGNI1312 | 0 }; });
+    return { p, aSagome: ok, forma: res && res.mesh && res.mesh.userData.forma499, alfa: a, maschera: m, ridisegni: window.__CPM_RIDISEGNI1312 | 0, pulizie }; });
   await sleep(2500);
   await page.screenshot({ path: path.join(OUT, (rosso ? 'rosso' : 'verde') + '.jpg'), type: 'jpeg', quality: 70, clip: { x: 0, y: 90, width: 412, height: 260 } });
   r.pe = pe; await ctx.close(); return r;
@@ -37,6 +40,7 @@ if (V.ridisegni !== 1) e.push(`verde: ridisegni ${V.ridisegni} (atteso 1)`);
 if (V.forma !== 'sagome') e.push(`verde: forma ${V.forma}`);
 if (V.pe.length) e.push('verde: errori di pagina ' + V.pe.join(' | '));
 if (process.env.CPM_PROVA_ROSSO) { const R = await braccio(true); console.log('rosso', JSON.stringify(R));
+  if (!(R.pulizie[0] > 0 && R.pulizie[1] > 0)) e.push(`rosso: la sonda non riesce a svuotare le tele (${R.pulizie})`);
   if (!(R.alfa === 0)) e.push(`rosso NON SEPARA: alfa ${R.alfa}`); }
 await b.close(); srv.close();
 if (e.length) { console.log('✗ ' + e.join('\n✗ ')); console.log('folla-1312: ROSSO'); process.exit(1); }

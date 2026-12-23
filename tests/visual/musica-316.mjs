@@ -27,7 +27,8 @@ const DIST = path.resolve(process.env.CPM_DIST || path.join(ROOT, 'dist-web'));
 const REG = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/audio/LICENZE.json'), 'utf8'));
 const NOME = 'music/ceremony/cacciatori-di-tempeste';
 const SHA_ORIG = '76b19d2dab0d21e302534d28d3000ac9121225f78449e0b21708cd8f64e71714';
-const SHA_FILE = { ogg: 'a7a6f6d786807143349ce9c63bf66e3564ee38d62a6f2dca8174f136f8841d07', mp3: 'b6717c16e4320dacf325ef68daa48f8fbdabd5488be42f0ebadf9567be8cb12c' };
+/* [giro 1238 PO-1465] sha dei file RICODIFICATI dal giro 1133 (ogg 56k, mp3 96k; pesi nel registro LICENZE.json: 553956 / 1018964): erano quelli di prima della ricodifica. Il registro e il file coincidono. */
+const SHA_FILE = { ogg: '7d5dea6c0c15571caa49fda999536fd993865760de14bb794bf5e320c3b1fbb7', mp3: '9a9dc2f1bfb6a3c4653789946c3ef53d098d5d99d515f829237f5b172ab4c943' };
 
 /* ---------------- A. statico ---------------- */
 const st = []; const ok = (nome, cond, info) => st.push({ nome, ok: !!cond, info });

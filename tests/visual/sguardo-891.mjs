@@ -2,7 +2,7 @@
    VERDE (beat 1, peso pieno):
      ALZA    lo sguardo misurato sulle ossa sale di almeno 8° rispetto a idle (giu0 - giu >= 8) e non sta piu' di 6° sotto il bersaglio
      MIRA    fra lo sguardo e la testa del compagno guardato <= 8° in ogni campione a peso pieno (errMax), e meno di prima (err < err0)
-     SPAZIA  guarda almeno 3 compagni diversi e la testa gira di almeno 15° di lato (yaw max - min)
+     SPAZIA  guarda almeno 3 compagni diversi, il terzo entro 3,0 s di sguardo (giro 1349), e la testa gira di almeno 15° di lato (yaw max - min)
      ASSOLUTO ripartenze dalla base contate (invariante 261) e nessuna deriva: err stabile (errMax <= 8)
      GESTO   le braccia del 884 restano (G.parla884 peso 1, mani sopra il bacino)
      CALO    dopo la scelta il peso dello sguardo torna a 0
@@ -31,10 +31,10 @@ const DOPO = { io: 0, lo: 4, eroeCap: false, capNome: 'Paolo Greco', capNum: 5, 
 const PROPS = { club: CLUB, avatarId: 2, heroNum: 9, heroName: 'Giro Prova', compagni: COMP, tipo: 'sconfitta', dopo: DOPO };
 const srv = await startServer(), port = srv.address().port, browser = await launchBrowser();
 
-async function braccio(NO, tag) {
+async function braccio(NO, tag, F = {}) {
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: FOTO ? 2 : 1 }), page = await ctx.newPage();
   await installCdnRoutes(page); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(no => { window.__CPM_GLB = true; localStorage.setItem('cpm-intro-seen', '1'); if (no) window.__CPM_NO_G891 = 1; }, NO);
+  await page.addInitScript(([no, F]) => { Object.assign(window, F); window.__CPM_GLB = true; localStorage.setItem('cpm-intro-seen', '1'); if (no) window.__CPM_NO_G891 = 1; }, [NO, F]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
   const ok = await page.evaluate(p => { window.__CPM_FINE854 = null; return typeof window.__CPM_APRI854 === 'function' ? window.__CPM_APRI854(p) : 'assente'; }, PROPS);
@@ -59,20 +59,24 @@ async function braccio(NO, tag) {
 const giudica = (o) => { const P = o.P1 || {}, G = o.SG1 || {}; const r = {};
   r.ALZA = !!(o.SG1 && G.n > 0 && G.giu0 - G.giu >= 8 && G.giu - G.giuT <= 6);
   r.MIRA = !!(o.SG1 && G.n > 0 && G.errMax <= 8 && G.err < G.err0);
-  r.SPAZIA = !!(o.SG1 && (G.guardati || []).length >= 3 && G.yaw && G.yaw[1] - G.yaw[0] >= 15);
+  /* [giro 1349] il terzo compagno entro 3,0 s di sguardo (il beat ne dura 3,6): prima arrivava a 3,4 e c'era o no secondo i fotogrammi */
+  r.SPAZIA = !!(o.SG1 && (G.guardati || []).length >= 3 && G.t3 != null && G.t3 <= 3.0 && G.yaw && G.yaw[1] - G.yaw[0] >= 15);
   r.ASSOLUTO = !!(o.SG1 && G.sec >= 1.5 && G.w >= 0.99);
   r.GESTO = !!(o.P1 && P.w >= 0.99 && P.mani && P.mani[1] >= 0.12);
   r.CALO = o.SG1 ? o.sgDopo === 0 : null;
   r.ERRORI = o.errs.length === 0 && !o.errore && o.aperta;
   return r; };
 const V = await braccio(false, 'verde'), R = await braccio(true, 'rosso');
-const gv = giudica(V), gr = giudica(R);
+/* [giro 1349 PO-1576] terzo braccio: col cambio di compagno ogni 1,7 s (rosso __CPM_NO_G1349) il capitano ne guarda solo due nel suo beat */
+const R49 = await braccio(false, 'rosso1349', { __CPM_NO_G1349: 1 });
+const gv = giudica(V), gr = giudica(R), g49 = giudica(R49);
 console.log('VERDE', JSON.stringify({ SG: V.SG1, P: V.P1 && { w: V.P1.w, mani: V.P1.mani }, sgDopo: V.sgDopo, errs: V.errs, err: V.errore }));
 console.log('ROSSO', JSON.stringify({ SG: R.SG1, P: R.P1 && { w: R.P1.w, mani: R.P1.mani }, errs: R.errs }));
 console.log('verde:', gv); console.log('rosso:', gr);
 const verde = Object.values(gv).every(x => x === true);
-const rosso = !R.SG1 && gr.GESTO === true && gr.ERRORI === true;/* il rosso e' il capitano del 884: gesticola ma con la testa di idle */
+const rosso = !R.SG1 && gr.GESTO === true && gr.ERRORI === true;
+const rosso49 = g49.SPAZIA === false && g49.ERRORI === true; console.log('rosso1349:', JSON.stringify({ guardati: R49.SG1 && R49.SG1.guardati, t3: R49.SG1 && R49.SG1.t3, sec: R49.SG1 && R49.SG1.sec }), rosso49 ? 'SPAZIA rosso come atteso' : 'CIECO');/* il rosso e' il capitano del 884: gesticola ma con la testa di idle */
 await browser.close(); srv.close();
 if (FOTO) { console.log('FOTO: corsa di sole foto, non giudicata (le schermate a 2x rallentano i fotogrammi sotto i 4 al secondo)'); process.exit(0); }
-console.log(`${verde && rosso ? 'PASS' : 'FAIL'} (verde ${verde ? 'VERDE' : 'ROSSO'} · rosso ${rosso ? 'ROSSO' : 'NON ROSSO'})`);
-process.exit(verde && rosso ? 0 : 1);
+console.log(`${verde && rosso && rosso49 ? 'PASS' : 'FAIL'} (verde ${verde ? 'VERDE' : 'ROSSO'} · rosso ${rosso ? 'ROSSO' : 'NON ROSSO'})`);
+process.exit(verde && rosso && rosso49 ? 0 : 1);

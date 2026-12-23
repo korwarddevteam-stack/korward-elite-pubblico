@@ -318,7 +318,11 @@ function NomeSquadra182({team,fb,testo,style={},as="div",cpm,adatta,...rest}){
        sigla» finche' il nome corto ci sta. Se a 12 px non entra si scende alla sigla col corpo pieno. */
     if(e254.fuori&&ad203&&cand.corto296>=0&&liv===cand.corto296&&liv<cand.length-1){
       const cur=parseFloat(getComputedStyle(el).fontSize)||13;const nuovo=Math.max(ADATTA203_MIN,Math.floor(cur*e254.box/e254.testo*10)/10);
-      if(nuovo<cur-0.05){if(!dec.current)dec.current=(el.parentElement&&el.parentElement.clientWidth)||0;setFs203(nuovo);return;}
+      /* [giro 1438 · PO-1665] col testo grande del telefono (text-size-adjust 130%) il corpo CALCOLATO e' 1,3 volte quello scritto: chiesti
+         12 px se ne leggono 15,6, «nuovo < cur» resta vero per sempre e la scala non scendeva mai alla sigla («ALTOAD» tagliato nella
+         barra). Se il corpo scritto e' gia' quello che si chiederebbe, si scende al gradino dopo. Rosso __CPM_NO_G1438 = come prima. */
+      const _fermo1438=!(typeof window!=='undefined'&&window.__CPM_NO_G1438)&&fs203>0&&nuovo>=fs203-0.05;
+      if(nuovo<cur-0.05&&!_fermo1438){if(!dec.current)dec.current=(el.parentElement&&el.parentElement.clientWidth)||0;setFs203(nuovo);return;}
       dec.current=(el.parentElement&&el.parentElement.clientWidth)||0;setFs203(0);setLiv(liv+1);return;}
     if(e254.fuori&&liv<cand.length-1){dec.current=(el.parentElement&&el.parentElement.clientWidth)||0;setLiv(liv+1);}
     else if(ad203&&liv>=cand.length-1&&e254.fuori){/* [giro 203] ultimo gradino che non entra: si riduce il corpo, mai sotto il minimo */
@@ -400,8 +404,10 @@ const GRADINI235={fiducia:{s:SOGLIE_FIDUCIA372/* [giro 372] la stessa sorgente d
 function GradiniV235({k,l,v}){
   const g=GRADINI235[k]||GRADINI235.fiducia;const x=Math.round(+v||0);const n=1+g.s.filter(t=>x>=t).length;
   return(<div data-gradini235={k} role="img" aria-label={l+": "+g.p[n-1]+", "+x+" su 100"} style={{background:TINTE.sup,border:"1px solid "+TINTE.bordo,borderRadius:RAD.lg,padding:"10px 12px",display:"flex",flexDirection:"column",gap:6,minWidth:0}}>
-    <span style={{fontSize:FS.caption,fontWeight:FW.semibold,letterSpacing:"0.06em",textTransform:"uppercase",color:TINTE.sec}}>{l}</span>
-    <span style={{display:"flex",gap:4}}>{[1,2,3,4,5].map(i=><span key={i} style={{flex:"1 1 0",height:8,borderRadius:RAD.xs,background:i<=n?g.col:TINTE.anello}}/>)}</span>
+    {/* [giro 1384 · PO-1611] «Fiducia del mister» va su due righe e «Popolarità» su una: tacche e parole stavano ad altezze diverse
+       nelle due caselle affiancate. L'etichetta prende lo spazio in piu', tacche e parola stanno in fondo, alla stessa altezza. Rosso __CPM_NO_G1384. */}
+    <span style={{fontSize:FS.caption,fontWeight:FW.semibold,letterSpacing:"0.06em",textTransform:"uppercase",color:TINTE.sec,...((typeof window!=='undefined'&&window.__CPM_NO_G1384)?{}:{flex:"1 0 auto"})}}>{l}</span>
+    <span data-cpm="tacche1384" style={{display:"flex",gap:4}}>{[1,2,3,4,5].map(i=><span key={i} style={{flex:"1 1 0",height:8,borderRadius:RAD.xs,background:i<=n?g.col:TINTE.anello}}/>)}</span>
     <span style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:6}}><span style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.testo}}>{g.p[n-1]}</span><span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:TINTE.sec}}>{x}/100</span></span>
   </div>);}
 /* Sprint 33 C4 — SVG Sparkline */
@@ -475,6 +481,7 @@ function GruppoProfilo235({id,titolo,nota,aperta=false,children}){
   const cambia=()=>{setApr(p=>{const n=!p;try{safeLS.set(_k,n?"1":"0");}catch(_e){}return n;});};
   if(!_g235())return <>{figli}</>;
   if(!figli.length)return null;
+  const _no1386=typeof window!=='undefined'&&!!window.__CPM_NO_G1386;const _sez1386=figli.length===1?"1 sezione":figli.length+" sezioni";
   return(
     <section data-gruppo235={titolo} aria-label={titolo} style={{display:"flex",flexDirection:"column"}}>
       <button onClick={cambia} aria-expanded={apr} className="cpm-press cpm-t40 cpm-t40h"
@@ -482,9 +489,11 @@ function GruppoProfilo235({id,titolo,nota,aperta=false,children}){
           background:TINTE.sup,border:"1px solid "+TINTE.bordo,borderRadius:apr?(RAD.lg+"px "+RAD.lg+"px 0 0"):(RAD.lg+"px"),fontFamily:"inherit",textAlign:"left"}}>
         <span style={{display:"flex",flexDirection:"column",gap:2,minWidth:0,flex:1}}>
           <span role="heading" aria-level={2} style={{...fsTV(FS.subhead,FW.bold),textTransform:"uppercase",letterSpacing:"0.04em",color:TINTE.testo}}>{titolo}</span>
-          {nota&&<span style={{fontSize:FS.caption,color:TINTE.sec,lineHeight:1.3}}>{nota}</span>}
+          {/* [giro 1386 · PO-1613] «3 sezioni» stava in una colonna a destra e rubava ~70 px al titolo: a 360 px col testo grande
+             «CONTRATTO E ATTRIBUTI» andava su due righe. Il conto passa in coda alla riga di spiegazione. Rosso __CPM_NO_G1386. */}
+          {(nota||!_no1386)&&<span data-cpm="nota1386" style={{fontSize:FS.caption,color:TINTE.sec,lineHeight:1.3}}>{nota}{_no1386?null:<span className="cpm-num" style={{fontWeight:FW.bold,whiteSpace:"nowrap"}}>{(nota?" · ":"")+_sez1386}</span>}</span>}
         </span>
-        <span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TINTE.sec,flexShrink:0}}>{figli.length===1?"1 sezione":figli.length+" sezioni"}</span>
+        {_no1386&&<span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TINTE.sec,flexShrink:0}}>{_sez1386}</span>}
         <span aria-hidden style={{fontSize:FS.subhead,color:TINTE.sec,lineHeight:1,transform:apr?"rotate(90deg)":"none",transition:"transform "+MO.fast+"ms"}}>&#8250;</span>
       </button>
       {apr&&<div style={{display:"flex",flexDirection:"column",gap:_sb(9),padding:"10px 8px 8px",border:"1px solid "+TINTE.bordo,borderTop:"none",borderRadius:"0 0 "+RAD.lg+"px "+RAD.lg+"px"}}>
@@ -2973,12 +2982,25 @@ function _gambeRiposo1050(){try{if(!_B1050.idle||!_B1050.dis.length||(typeof win
    «camminano» sul posto. Misurato col banco che rifiuta i corpi CGTrader (tmp-cer: 176 finestre sul posto nella cerimonia, 0 coi corpi completi).
    Stesse ossa (pelvis/thigh/calf/foot): la stessa correzione, ma senza toccare la posa di riposo del disappunto (_B1050), che resta
    quella dei corpi CGTrader. Rosso __CPM_NO_G1345. */
+/* [giro 1347 PO-1574, il coordinatore 23/12: «i corpi di riserva nello scambio di maglia, braccia a T e busto bianco: quando i modelli
+   completi tardano il giocatore li vede davvero»] MISURATO (corpo «regular» con la sua idle, CGTrader rifiutati): l'omero sta a 1-10 gradi
+   dall'orizzontale per tutta la clip (riposo del corpo = T, la clip ci resta sopra di pochi gradi), sui cinque corpi in quadro. La posa ferma
+   di riserva porta le braccia lungo i fianchi: omero ruotato nel suo asse locale z (sinistro 80, destro 68: il destro della clip parte gia'
+   piu' basso) e gomito piegato di 15 gradi in avanti. Si tocca solo la idle di riserva: le altre clip «regular» muovono davvero le braccia.
+   Rosso __CPM_NO_G1347. */
+function _braccia1347(c){try{const Z=new THREE.Vector3(0,0,1),X=new THREE.Vector3(1,0,0),q=new THREE.Quaternion();let n=0;
+  const R={upperarm_l:new THREE.Quaternion().setFromAxisAngle(Z,-80*Math.PI/180),upperarm_r:new THREE.Quaternion().setFromAxisAngle(Z,68*Math.PI/180),
+    lowerarm_l:new THREE.Quaternion().setFromAxisAngle(X,15*Math.PI/180),lowerarm_r:new THREE.Quaternion().setFromAxisAngle(X,15*Math.PI/180)};
+  c.tracks.forEach(t=>{const i=t.name.lastIndexOf('.');if(t.name.slice(i+1)!=='quaternion')return;const r=R[t.name.slice(0,i)];if(!r)return;
+    for(let k=0;k<t.values.length;k+=4){q.fromArray(t.values,k).multiply(r).normalize();q.toArray(t.values,k);}n++;});
+  c.userData1347=n;try{window.__CPM_BR1347=(window.__CPM_BR1347|0)+n;}catch(_e){}}catch(_e1347){}}
 function _idleCalmo1029(g,reg){if(typeof window!=='undefined'&&window.__CPM_NO_G1029P)return 0;const L=(g&&g.animations)||[];let n=0;
   const _e1029=!(typeof window!=='undefined'&&window.__CPM_NO_G1029E);/* [giro 1029, Antonio 16/12 23:19 «Perche' l'eroe muove sempre all'impazzata piedi e gambe?» «Anche dopo un cross o dopo un gol»] anche il DISAPPUNTO dell'eroe (mx-disappunto, «Golf Bad Shot») ha le gambe ferme: misurato (sonda-eroe-gambe-1029, partita vera) piedi a 0,3-0,5 di strada col bacino fermo, 6 s su 26 dell'esito. Mani alla testa e busto restano. Rosso __CPM_NO_G1029E */
   L.forEach(c=>{if(!c||!(c.name==='idle'||(!reg&&_e1029&&c.name==='mx-disappunto'))||c.userData1029)return;
     if(!reg&&c.name==='idle'&&!_B1050.idle){_B1050.idle={};c.tracks.forEach(t=>{if(_GAMBE1029.test(t.name)){const k=t.getValueSize();_B1050.idle[t.name]=Array.from(t.values.slice(0,k));}});}
     c.tracks=c.tracks.map(t=>{if(!_GAMBE1029.test(t.name)||t.times.length<3)return t;const k=t.getValueSize(),v=Array.from(t.values.slice(0,k));n++;return new t.constructor(t.name,[0,c.duration],v.concat(v));});c.userData1029=n;
-    if(c.name==='mx-disappunto')_B1050.dis.push(c);});
+    if(c.name==='mx-disappunto')_B1050.dis.push(c);
+    if(reg&&c.name==='idle'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1347))_braccia1347(c);});
   if(!reg)_gambeRiposo1050();
   try{if(typeof window!=='undefined'&&reg)window.__CPM_IDLE1345=n;}catch(_e){}
   try{if(typeof window!=='undefined'&&!reg)(window.__CPM_IDLE1029=window.__CPM_IDLE1029||[]).push(n);}catch(_e){}return n;}

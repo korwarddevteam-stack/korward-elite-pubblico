@@ -47,14 +47,21 @@ try { await page.getByText('Continua', { exact: false }).first().click({ timeout
 await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 });
 try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
 await page.evaluate(() => window.__CPM_CAREER.playMatch());
-let auto = false, fotoFatta = false; const t0 = Date.now(), fasi = []; let ult = '';
+let auto = false, fotoFatta = false, tScelta = 0, piazzati = 0; const t0 = Date.now(), fasi = []; let ult = '';
 while (Date.now() - t0 < TMAX) {
   const ph = await page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null).catch(() => null);
   if (ph !== ult) { fasi.push(`${Math.round((Date.now() - t0) / 1000)}s:${ph}`); ult = ph; }
   if (!auto && ph && await page.evaluate(() => typeof window.__CPM_AUTOPLAY === 'function').catch(() => false)) { await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 11, policy: 'mano', tickMs: 150 })).catch(() => {}); auto = true; }
   if (ph === 'hl_choose' && !fotoFatta) { fotoFatta = true; await sleep(3500); await page.screenshot({ path: new URL(`scelta-${process.env.CPM_ROSSO1029 ? 'rosso' : 'verde'}.jpg`, OUT).pathname, type: 'jpeg', quality: 82 }); }
+  /* [rossi del treno grande 23/12] dalla 7.999.460 i piazzati li batte il compagno della gerarchia e la loro scheda non ha il tempo che
+     scade: con la politica «mano» nessuno preme e la partita restava ferma sulla prima punizione (misurato: scelta dal 105° secondo
+     al 330°, 18 s di esito in tutto, rosso a 1,7 s «non riprodotto»). Dopo 20 s sulla stessa scheda di un piazzato la sonda la risolve
+     come misura-304 (giro 1226); le schede normali le chiude il gioco. */
+  if (ph === 'hl_choose') { if (!tScelta) tScelta = Date.now(); else if (Date.now() - tScelta > 20000) { const it = await page.evaluate(() => { try { const c = window.__CPM_CURSIT && window.__CPM_CURSIT(); return c && c.intent; } catch (e) { return null; } }).catch(() => null);
+    if (/^(freekick|penalty|corner)$/.test(it || '')) { piazzati++; await page.evaluate(() => { setTimeout(() => { try { window.__CPM_RESOLVE && window.__CPM_RESOLVE(0); } catch (e) {} }, 0); }).catch(() => {}); } tScelta = Date.now(); } } else tScelta = 0;
   if (ph === 'ended') break; await sleep(1000);
 }
+console.log(`piazzati risolti dalla sonda: ${piazzati}`);
 const R = await page.evaluate(() => { const P = window.__P1029; return { tot: P.tot, flag: P.flag, casi: P.casi, clip: P.clip || {}, S: P.S || {} }; });
 await page.screenshot({ path: new URL('partita-fine.jpg', OUT).pathname, type: 'jpeg', quality: 70 });
 R.fasi = fasi; R.pageerror = pe; R.rosso = !!process.env.CPM_ROSSO1029; R.idle1029 = await page.evaluate(() => window.__CPM_IDLE1029 || null).catch(() => null); fs.writeFileSync(new URL(process.env.CPM_ROSSOE ? 'partita-rossoE.json' : process.env.CPM_ROSSO1029 ? 'partita-rosso.json' : 'partita.json', OUT), JSON.stringify(R, null, 1));

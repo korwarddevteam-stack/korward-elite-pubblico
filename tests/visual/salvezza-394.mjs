@@ -46,7 +46,7 @@ async function giro(rosso) {
   const o = { braccio: rosso ? 'rosso' : 'verde', err: [] };
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, hasTouch: true }); const page = await ctx.newPage();
   await installCdnRoutes(page); page.on('pageerror', e => o.err.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = true; window.__CPM_FESTA387 = 1; if (rosso) window.__CPM_NO_G394 = 1;
+  await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = true; window.__CPM_FESTA387 = 1; window.__CPM_PASSO854 = 0.05; /* [giro 1375] orologio di scena a passo fisso, come festa-387 dal giro 1310: sul runner lento un fotogramma lungo salta un momento */ if (rosso) window.__CPM_NO_G394 = 1;
     localStorage.setItem('cpm-intro-seen', '1'); localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: s })); }, { s: BASE, rosso });
   for (let t = 0; t < 3; t++) { try { await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); break; } catch (e) { if (t === 2) throw e; } }
@@ -82,14 +82,14 @@ async function giro(rosso) {
   if (o.scena) {
     await page.waitForFunction(() => window.__CPM_G854 && (window.__CPM_G854.pronta || window.__CPM_G854.errore), null, { timeout: 90000 }).catch(() => {});
     o.testata = await page.evaluate(() => { const d = document.querySelector('[data-festa882="1"]'); const t = d && d.querySelector('div[style*="uppercase"]'); return t ? t.textContent : ''; });
-    o.beat = []; o.righe = {}; const foto = {}; const t0 = Date.now();
+    o.beat = []; o.righe = {}; o.seq = []; const foto = {}; const t0 = Date.now();
     while (Date.now() - t0 < 90000) {
       const c = await page.evaluate(() => { const G = window.__CPM_G854 || {}, f = document.querySelector('[data-cpm="frase882"]');
         return { b: G.beat, s: G.tScena, fine: G.fine || null, fineS: G.fineS || null, riga: f && getComputedStyle(f).opacity > 0.5 ? f.textContent : '', scena: G.scena, corpi: G.corpi,
           spalle: G.spalle, piedi: G.piedi, beats: G.beats || null, polG: !!G.polaroid, viva: !!document.querySelector('[data-festa882="1"]') }; });
       if (c.beats) o.beats = c.beats; Object.assign(o, { scenaTipo: c.scena, corpi: c.corpi, spalle: c.spalle, piedi: c.piedi });
       if (c.fine || !c.viva) { o.fine = c.fine; o.fineS = c.fineS; break; }
-      if (c.b != null && o.beat[o.beat.length - 1] !== c.b) o.beat.push(c.b); if (c.b != null && c.riga && !o.righe[c.b]) o.righe[c.b] = c.riga;
+      if (c.b != null && o.beat[o.beat.length - 1] !== c.b) o.beat.push(c.b); if (c.b != null && c.riga && !o.righe[c.b]) o.righe[c.b] = c.riga; if (c.riga && o.seq[o.seq.length - 1] !== c.riga) o.seq.push(c.riga);/* [giro 1375] React disegna la riga DOPO il contatore del momento: si giudica l'ORDINE delle righe (come festa-387, giro 1310) */
       if (FOTO && !rosso) for (const [k, ok] of [['4-musica', c.b === 0 && c.s > 1.0], ['5-abbracci', c.b === 1 && c.s > 4.4], ['6-mister', c.b === 2 && c.s > 6.7], ['7-foto', c.b === 3 && c.polG && c.s > 8.25]])
         if (ok && !foto[k]) { foto[k] = 1; await page.screenshot({ path: DIR + `394-${k}.jpg`, type: 'jpeg', quality: 82 }); }
       await sleep(120);
@@ -116,8 +116,8 @@ function giudica(o) {
   add(b, '4 MEMORIA', !!((o.lotta || {}).salv && (o.lotta || {}).salv.s === 3), `salv394 ${JSON.stringify((o.lotta || {}).salv)}`);
   add(b, '5 RIQUADRO', !!o.tasto && /SALVI!/.test(o.riq || '') && new RegExp((((o.f2||{}).n||18)-3)+"° posto").test(o.riq || ''), `«${(o.riq || '').slice(0, 160)}»${o.motivo ? ' · ' + o.motivo : ''}`);
   add(b, '6 SCENA', !!o.scena && /Salvi all'ultima giornata/.test(o.testata || '') && o.scenaTipo === 'cerchio' && o.corpi >= 7 && JSON.stringify(o.beats) === '[0,1,2,3,4]'
-    && /Salvezza! Abbracci/.test(R[1] || '') && /Carlo Bruni/.test(R[2] || '') && o.fine && o.fine.come === 'fine' && o.spalle > 0 && !!o.piedi && o.piedi.n === 0,
-    `testata «${o.testata || ''}» · scena ${o.scenaTipo} · corpi ${o.corpi} · momenti ${JSON.stringify(o.beats)} · fine ${o.fine && o.fine.come} a ${o.fineS} s · spalle ${JSON.stringify(o.spalle)} · piedi ${JSON.stringify(o.piedi)} · righe ${JSON.stringify(R).slice(0, 220)}`);
+    && (() => { const Q = o.seq || [], iA = Q.findIndex(x => /Salvezza! Abbracci/.test(x)), iB = Q.findIndex(x => /Carlo Bruni/.test(x)); return iA >= 0 && iB > iA; })() && o.fine && o.fine.come === 'fine' && o.spalle > 0 && !!o.piedi && o.piedi.n === 0,
+    `testata «${o.testata || ''}» · scena ${o.scenaTipo} · corpi ${o.corpi} · momenti ${JSON.stringify(o.beats)} · fine ${o.fine && o.fine.come} a ${o.fineS} s · spalle ${JSON.stringify(o.spalle)} · piedi ${JSON.stringify(o.piedi)} · righe ${JSON.stringify(o.seq || R).slice(0, 220)}`);
   const e = o.effetti || {};
   add(b, '7 EFFETTI', e.morale === 6 && e.pop === 2 && e.voce && e.foto && e.festa && o.riquadroDopo === 0 && !o.err.length, `${JSON.stringify(e)} · riquadro dopo ${o.riquadroDopo} · errori ${JSON.stringify(o.err)}`);
 }

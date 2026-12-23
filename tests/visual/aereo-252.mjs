@@ -10,7 +10,7 @@ const CASI = [[65, 'success', null], [65, 'fail', null], [65, 'fail', 'saved']];
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const ris = { verde: [], rosso: [] };
 for (const br of ['verde', 'rosso']) for (const [gi, out, kind] of CASI) {
-  const page = await pagina252(b, port, br === 'rosso' ? { __CPM_NO_AER252: 1 } : {});
+  const page = await pagina252(b, port, br === 'rosso' ? { __CPM_NO_AER252: 1, __CPM_NO_G1282: 1 } : { __CPM_NO_G1282: 1 }/* [giro 1282] sul banco il pallone nasce sull'eroe e la costruzione aerea non si gioca piu': la si riaccende per giudicarne la fine */);
   const r = await scena252(page, { gi, k: 0, out, kind, secondi: 3.5, prima: () => { window.__CPM_AER252 = []; }, raccogli: () => ({ fr: window.__S252.fr.slice(), aer: window.__CPM_AER252 || [] }) });
   await page.close();
   const P = passiPalla((r && r.fr) || []).map((p, i, A) => ({ ...p, vic: Math.max(A[i - 1] ? A[i - 1].d : 0, A[i + 1] ? A[i + 1].d : 0) }));
