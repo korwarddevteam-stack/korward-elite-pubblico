@@ -17,10 +17,10 @@ const page = await browser.newPage({ viewport: { width: 412, height: 915 } }); a
 const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 160)));
 await page.addInitScript(() => { window.__CPM_POP224 = 1; });/* le card della home che chiedono una presa d'atto diventano finestre, come in gioco */
 await page.addInitScript(([REC, REV, CAP]) => { if (CAP !== '') window.__RECCAP = +CAP; if (REC !== '') window.__REC = +REC; if (REV !== '') window.__REV = +REV; }, [process.env.REC || '', process.env.REV || '', process.env.RECCAP || '']);/* taratura simulata (solo con MROOT) */
-await page.addInitScript(([CLUB, OVR, TRUST, MOR0, NOME, ETA0]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1;
+await page.addInitScript(([CLUB, OVR, TRUST, MOR0, NOME, ETA0, WAGE0]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1;
   const st = {}; ['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].forEach(k => st[k] = OVR);
   localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: NOME, nation: 'Italia', avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: +(ETA0 || 21), ovr: OVR, position: 'Attaccante', tutorialDone: true, popularity: 30,
-    club: JSON.parse(CLUB), stats: st, form: 70, morale: MOR0, coachTrust: TRUST, fatigue: 10, contract: { duration: 4, wage: 20000, expiresAtSeason: 5 } } })); }, [CLUB, OVR, TRUST, MOR0, NOME, ETA0]);
+    club: JSON.parse(CLUB), stats: st, form: 70, morale: MOR0, coachTrust: TRUST, fatigue: 10, contract: { duration: 4, wage: +(WAGE0 || 20000), expiresAtSeason: 5 } } })); }, [CLUB, OVR, TRUST, MOR0, NOME, ETA0, process.env.WAGE0 || '']);/* [giro 1517] WAGE0: ingaggio iniziale */
 /* [giro 1514e] SAVE_FILE: tutto il localStorage di una carriera vera (es. quella del figlio, da misura-figlio-1514) al posto della carriera sintetica */
 if (process.env.SAVE_FILE) await page.addInitScript(ls => { if (sessionStorage.getItem('sf1514')) return; for (const [k, v] of Object.entries(ls)) localStorage.setItem(k, v);
   try { const s = JSON.parse(localStorage.getItem('cpm-v3')); s.player.tutorialDone = true; localStorage.setItem('cpm-v3', JSON.stringify(s)); } catch (e) {} sessionStorage.setItem('sf1514', '1'); }, JSON.parse(fs.readFileSync(process.env.SAVE_FILE, 'utf8')));
@@ -33,7 +33,8 @@ let infDone = false;
 const snap = () => page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const m = (p.matchHistory || []).slice(-1)[0] || null;
   const st = (typeof ordinaClassifica259 === 'function' ? ordinaClassifica259(p.standings || [], (a, b) => (b.pts || 0) - (a.pts || 0)) : (p.standings || []));
   const fatti = { pos: st.findIndex(t => t && t.id === (p.club && p.club.id)) + 1, n: st.length, pts: (st.find(t => t && t.id === (p.club && p.club.id)) || {}).pts, gol: p.goals, ass: p.assists, pres: p.matches, golTot: p.totalGoals,
-    inj: p.injury ? (p.injury.type || '') + ' ' + (p.injury.weeksRemaining || '') : null, eta: p.age, club: p.club && p.club.n, lega: p.club && p.club.lg, naz: p.nation, trof: (p.trophies || p.honours || []).length };
+    inj: p.injury ? (p.injury.type || '') + ' ' + (p.injury.weeksRemaining || '') : null, eta: p.age, club: p.club && p.club.n, lega: p.club && p.club.lg, naz: p.nation, trof: (p.trophies || p.honours || []).length,
+    eco: { ovr: p.ovr, pr: p.club && p.club.p, wage: p.contract && p.contract.wage, scad: p.contract && p.contract.expiresAtSeason, val: p.value, bank: p.bankBalance, patr: (typeof patrimonioNetto24 === 'function' ? patrimonioNetto24(p) : null), sp: (p.sponsors || []).reduce((a, x) => a + ((x && x.weekly) || 0), 0), nsp: (p.sponsors || []).length, staff: (typeof staffCostTot24 === 'function' ? staffCostTot24(p) : null), beni: (p.beni24 || []).length, agente: !!p.hasAgent, svinc: !!p.contractExpired } };/* [giro 1517] economia */
   return { fatti, s: p.season, w: p.week, mor: p.morale, form: p.form, trust: p.coachTrust, role: p.squadRole, log0: (p.log || [])[0] || '', nmh: (p.matchHistory || []).length,
     m: m && { won: m.won, drew: m.drew, g: m.goals, r: m.rating, sq: !!m.squalificato, inj: !!m.injured }, scr: window.__CPM_CAREER.screen() }; });
 for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
