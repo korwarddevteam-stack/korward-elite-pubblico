@@ -32,6 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 23/12 | 7.999.647 giri 1446, 1457-1458, 1530, 1514, 1522 | gate completo verde su 13284613 |
 | 23/12 | 7.999.646 giri 1287 (cross respinto si ferma sul difensore), 1443-1445, 1512-1513, 1520-1521 (avvio a pezzi) | gate completo verde (carriera + validate) su dfc20d3e |
 | 23/12 | 7.999.645 giri 1286, 1456, 1467-1469, 1489, 1510-1511 (record gol col club, popolarita' piu' lenta in alto), 1285 e controlli riparati | gate completo verde (carriera + validate) su 86c5b099; mappa-unica, test:logic 81/0
 | 23/12 09:19 | 7.999.644 unione notturna dei giri 1278-1502 (parate/piazzati 1440-1442 e 1502, scene fuori partita, schermate a telefono piccolo e in orizzontale, testi contro i fatti 1480-1488, velocita' 1460-1466). Pubblicata col via libera di Antonio 09:01 pur col blocco del treno grande acceso | gate completo verde (carriera + validate) su 6c0dcd70; partita-vera e match-sequence verdi su 3ac395fa; mappa-unica, test:logic 81/0, design-system
