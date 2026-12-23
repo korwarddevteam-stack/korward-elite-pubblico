@@ -7065,7 +7065,22 @@ function ThreeMatchView(props){
       if(sr.current._ballSnap&&isHL&&typeof window!=='undefined'&&window.__CPM_PROV1231&&(_CPM_TEST||_SIT_TEST)&&sr.current._p1231!==P.hlSitKey){sr.current._p1231=P.hlSitKey;_tien1231=true;}
       if(!_tien1231&&sr.current._ballSnap&&isHL&&/^hl_(intro|move|choose)$/.test(P.matchPhase||'')&&(!_CPM_TEST||(typeof window!=='undefined'&&window.__CPM_PRESENT===1))&&!(typeof window!=='undefined'&&window.__CPM_NO_G1231)){
         try{const _d31=Math.hypot(G2X(P.ballX==null?50:P.ballX)-ball.position.x,G2Z(P.ballY==null?50:P.ballY)-ball.position.z);
-          if(_d31>2){const e=document.querySelector('[data-cut758]');const A=e&&e.getAnimations?e.getAnimations():null;const a=A&&A[0];
+          if(_d31>2&&!(typeof window!=='undefined'&&window.__CPM_NO_G1289)){
+            /* [giro 1289 PO-1516] LO SCATTO DEL PALLONE ASPETTA IL NERO PIENO, COME IL RI-TAGLIO DEI CORPI (758). MISURATO sul server lento
+               (corsa 51283292527 e 51308380410) e qui con CPU 6x + Chrome 161: la regola 1231 copriva solo lo stacco in salita con
+               l'animazione GIA' montata; 2 scatti su 5 uscivano scoperti a 22-25 ms dall'inizio (animazione non ancora creata dal ricalcolo
+               degli stili: nero 0 e 0,88) e 1 su 7 a 386 ms (stacco gia' in uscita, nero 0,12). Ora lo scatto oltre 2 u in lettura parte
+               solo nel fotogramma in cui il nero e' opaco anche per il fotogramma dopo (18%-52% della durata, meno 1,5 fotogrammi); se il
+               nero manca o e' gia' passato chiede uno stacco (al piu' 2, lunghi da contenere due fotogrammi, 340-1200 ms); tetto 2,5 s. */
+            const _n31=performance.now(),_fd31=Math.min(900,Math.max(16,_raw708*1000));
+            const e=document.querySelector('[data-cut758]');const A=e&&e.getAnimations?e.getAnimations():null;const a=A&&A[0];
+            const dd=a?(+(a.effect&&a.effect.getTiming().duration)||(_CUT471.dur||0)):0,ag=(a&&a.currentTime!=null)?+a.currentTime:-1;
+            const _pieno31=!!a&&dd>0&&ag>=0.18*dd&&ag+1.5*_fd31<=0.52*dd;
+            if(!_pieno31){let H=sr.current._h1231;if(!H||H.k!==P.hlSitKey)H=sr.current._h1231={k:P.hlSitKey,t0:_n31,r:0,rq:-1e9};
+              if(_n31-H.t0<2500){_tien1231=true;const _gap31=Math.max(400,4*_fd31);
+                const _passato31=a?(ag>=0&&ag+1.5*_fd31>0.52*dd):(_n31-Math.max(H.t0,H.rq)>_gap31);
+                if(_passato31&&_n31-H.rq>_gap31){if(H.r<2){H.r++;H.rq=_n31;try{if(P.onCutNeeded)P.onCutNeeded(Math.round(Math.min(1200,Math.max(340,8*_fd31))));}catch(_e){}}else _tien1231=false;}}}}
+          else if(_d31>2){const e=document.querySelector('[data-cut758]');const A=e&&e.getAnimations?e.getAnimations():null;const a=A&&A[0];
             if(a){const dd=+(a.effect&&a.effect.getTiming().duration)||(_CUT471.dur||0),ag=a.currentTime==null?-1:+a.currentTime;
               if(dd>0&&ag<0.18*dd){const _n31=performance.now();const H=sr.current._h1231;
                 if(!H||H.k!==P.hlSitKey){sr.current._h1231={k:P.hlSitKey,t0:_n31};_tien1231=true;}

@@ -7086,9 +7086,13 @@ function ClubPresentationScreen({club,contractType,playerName,onContinue}){
       <div style={{height:2,background:TH.cardBorder,borderRadius:RAD.pill,marginBottom:14,overflow:"hidden"}}>
         <div style={{height:"100%",width:`${pct}%`,background:`linear-gradient(90deg,${col},#f59e0b)`,transition:"width .07s"}}/>
       </div>
+      {/* [giro 1537 · PO-1764] col testo al 200% le card (stadio, mister, curva) spingevano «Inizia la tua storia» sotto la piega e la
+         schermata non diceva come andare avanti: il tasto sta in un piede fisso come i premi (giro 1533). Rosso __CPM_NO_G1537. */}
+      <div data-cpm="pres-piede1537" ref={(p)=>{try{if(!p||window.__CPM_NO_G1537)return;const sc=p.closest(".cpm-scroll");if(!sc)return;const pb=parseFloat(getComputedStyle(sc).paddingBottom)||0;p.style.bottom=(-pb)+"px";p.style.marginBottom=(-pb)+"px";}catch(_e){}}} style={(typeof window!=='undefined'&&window.__CPM_NO_G1537)?undefined:{position:"sticky",bottom:0,zIndex:5,padding:"12px 0 calc(12px + env(safe-area-inset-bottom,0px))",background:`linear-gradient(to top, ${TH.bg} 70%, transparent)`}}>
       <Btn onClick={onContinue} v="primary" fw style={{padding:"16px",fontSize:FS.bodyLg}}>
         🏟️ Inizia la tua storia a {club?.n||"questo club"} →
       </Btn>
+      </div>
     </div>
   );
 }
