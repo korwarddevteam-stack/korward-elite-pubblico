@@ -1493,6 +1493,7 @@
     "lampeggi-1341": "node near-1341.mjs && (CPM_N=12 CPM_FLAGS='{\"__CPM_NEAR1341X\":3}' node near-1341.mjs; test $? -ne 0) && CPM_GLB=1 CPM_WAIT=8000 CPM_DIFF=1 CPM_DIFF_MAX=12000 node zfight-partita-1341.mjs ferro,vela && (CPM_GLB=1 CPM_WAIT=8000 CPM_DIFF=1 CPM_DIFF_MAX=12000 CPM_FLAGS='{\"__CPM_NO_G1341C\":1}' node zfight-partita-1341.mjs ferro,vela; test $? -ne 0)",
     "apertura-1343": "CPM_GIUDICE=1 CPM_SEC=2 node apertura-1343.mjs firma,spogliatoio && ! CPM_FLAGS='{\"__CPM_NO_G1343\":1,\"__CPM_NO_G1343S\":1}' CPM_SOLO_VUOTA=1 CPM_GIUDICE=1 CPM_SEC=2 CPM_TAG=rosso node apertura-1343.mjs firma,spogliatoio",
     "antiz-1344": "node antiz-1344.mjs && ! CPM_ROSSO=1 CPM_SC=ritiro node antiz-1344.mjs",
+    "passi-cer-prova": "node passi-riserva-1345.mjs; CPM_BLOCCA=cgtrader-review node passi-riserva-1345.mjs",
     "passi-riserva-1345": "CPM_BLOCCA=cgtrader-review CPM_MAX=3 node passi-riserva-1345.mjs && CPM_BLOCCA=cgtrader-review CPM_MIN=20 CPM_FLAGS='{\"__CPM_NO_G1345\":1}' node passi-riserva-1345.mjs",
     "riserva-1347": "node riserva-1347.mjs && CPM_ROSSO=A node riserva-1347.mjs && CPM_ROSSO=B node riserva-1347.mjs && CPM_ROSSO=C node riserva-1347.mjs",
     "gesti-1346": "CPM_MAX=1 node gesti-1346.mjs autografi && CPM_MIN=3 CPM_FLAGS='{\"__CPM_NO_G1346\":1}' node gesti-1346.mjs autografi",
