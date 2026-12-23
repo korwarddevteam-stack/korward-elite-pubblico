@@ -64,14 +64,15 @@ const snap = () => page.evaluate(() => { try { return window.__CPM_CAREER.snapsh
 /* ── 3. N partite vere di fila ── */
 const base = await mis(); righe.push({ n: 0, ...base, attesa: 0, durata: 0 }); log('RIS base in carriera', JSON.stringify(base));
 async function partita(n) {
-  const t0 = Date.now(); let avviata = false; let passi = 0, tPassi = 0, tAvvio = 0;
+  const t0 = Date.now(); let avviata = false; let passi = 0, tPassi = 0, tAvvio = 0; const tentativi = []; let screenPrima = '';
   for (let k = 0; k < 60 && !avviata; k++) {
     const md = await C('thisWeekMd');
-    if (md && typeof md === 'object') { await C('chiudi163'); await C('dismiss'); await C('playMatch'); await sleep(2000);
-      avviata = await page.waitForFunction(() => window.__CPM_PHASE && ['matchday', 'formations', 'walkout', 'playing'].includes(window.__CPM_PHASE()), null, { timeout: 20000 }).then(() => true).catch(() => false); if (avviata) break; }
+    if (md && typeof md === 'object') { const tt = Date.now(); await C('chiudi163'); await C('dismiss'); const esito = await C('playMatch'); tentativi.push(String(esito).slice(0, 24)); await sleep(2000);
+      avviata = await page.waitForFunction(() => window.__CPM_PHASE && ['matchday', 'formations', 'walkout', 'playing'].includes(window.__CPM_PHASE()), null, { timeout: 20000 }).then(() => true).catch(async () => { screenPrima = (await testo()).replace(/\s+/g, ' ').slice(0, 140); log('TENTATIVO-FALLITO partita', n, 'dopo', Math.round((Date.now() - tt) / 1000) + 's', 'esito', esito, '· schermata:', screenPrima); return false; }); if (avviata) break; }
     const ts = Date.now(); await C('step'); await C('dismiss'); await sleep(150); passi++; tPassi += Date.now() - ts;
   }
   if (!avviata) return null;
+  if (tentativi.length > 1) { const tx0 = await testo(); log('TENTATIVI partita', n, JSON.stringify(tentativi), '· schermata:', tx0.replace(/\s+/g, ' ').slice(0, 120)); }
   const tCamp0 = Date.now();
   await page.evaluate(sd => typeof window.__CPM_AUTOPLAY === 'function' && window.__CPM_AUTOPLAY(true, { seed: sd, policy: 'seeded', tickMs: 300 }), SEED * 100 + n);
   const tp = Date.now(); await page.waitForFunction(() => window.__CPM_PHASE && ['playing', 'hl_intro'].includes(window.__CPM_PHASE()), null, { timeout: 240000 }).catch(() => {});
