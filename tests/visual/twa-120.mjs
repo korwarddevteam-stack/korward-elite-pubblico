@@ -57,8 +57,15 @@ async function braccio(nome, query, rossi) {
     const evento = await attendi(page, n => (window.__CPM_G120_LOG || []).length > n, n0, 5000);
     const home = await attendi(page, () => localStorage.getItem('cpm-active-tab') === 'dashboard', null, 8000);
     R.indietro = { tocca, via, evento, home, stessaPagina: page.url().split('#')[0] === url0.split('#')[0], log: await page.evaluate(() => window.__CPM_G120_LOG || null) };
-    if (evento) { await page.goBack({ timeout: 5000 }).catch(() => null); await sleep(300);
-      R.uscita = await page.evaluate(() => { const l = window.__CPM_G120_LOG || []; return l[l.length - 1] || null; }).catch(() => 'pagina lasciata'); }
+    /* [giro 1570] dalla Home Indietro chiude prima le finestre aperte («Lo spogliatoio» sulla carriera di prova): si ripete finche' il
+       gioco risponde «handled» (al massimo 8 volte; a una finestra con una scelta, che resta aperta, la sonda risponde col primo tasto) e si giudica la prima risposta che non lo e' */
+    if (evento) for (let k = 0; k < 8; k++) { await page.goBack({ timeout: 5000 }).catch(() => null); await sleep(600);
+      R.uscita = await page.evaluate(() => { const l = window.__CPM_G120_LOG || []; return l[l.length - 1] || null; }).catch(() => 'pagina lasciata');
+      R.fin1570 = await page.evaluate(() => [...document.querySelectorAll('[role=dialog]')].filter(d => d.getBoundingClientRect().width > 0).map(d => (d.innerText || '').slice(0, 50).replace(/\n/g, ' ') + ' [' + d.querySelectorAll('button').length + ']')).catch(() => null);
+      console.log('   indietro dalla Home', k + 1, R.uscita, JSON.stringify(R.fin1570));
+      /* una finestra con una scelta resta aperta (giro 1570): la sonda risponde col primo tasto e riprova */
+      if (R.uscita === 'stay' && R.fin1570 && R.fin1570.length) { await page.evaluate(() => { const d = [...document.querySelectorAll('[role=dialog]')].filter(d => d.getBoundingClientRect().width > 0).pop(); const x = d && d.querySelector('button'); x && x.click(); }).catch(() => null); await sleep(1200); continue; }
+      if (R.uscita !== 'handled') break; }
   }
   R.esterne = est; R.errori = errs;
   await ctx.close();
