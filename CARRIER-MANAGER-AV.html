@@ -76080,6 +76080,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       if(showMatchPrompt){setShowMatchPrompt(null);return "handled";}
       if(showAdvanceConfirm){setShowAdvanceConfirm(false);return "handled";}
       if(transferOffer)return "stay";
+      if(!window.__CPM_NO_G1570&&salta163&&salta163.fase==="conferma"){setSalta163(null);return "handled";}/* [giro 1570] la conferma di «Vai al prossimo momento» (nel riquadro, non e' una finestra) si annulla come col suo «Annulla» */
       if(screen==="postmatch"||screen==="press"){setScreen("dashboard");setTab("dashboard");return "handled";}
       if(screen==="dashboard")return "exit";
       if(["stagione","standings","calendar","coppe","club","carriera","profile","nazionale","agente","ufficio"].includes(screen)){goTab("dashboard");return "handled";}
@@ -91393,6 +91394,10 @@ function App(){
   const[slots,setSlots]=useState([null,null,null]);
   const[currentSlot,setCurrentSlot]=useState(0);
   const[appMsg,setAppMsg]=useState(null);
+  /* [giro 1570] l'avviso del tasto Indietro ha una pillola sua sopra la barra delle schede: come avviso del gioco (Notif) finiva sotto
+     gli altri avvisi della carriera (foto: «Premi di nuovo Indietro» coperto da «Sfida compiuta») e arrivava a pressione gia' fatta */
+  const[avv1570,setAvv1570]=useState(null);const avvT1570=useRef(null);
+  const _avv1570=(t)=>{setAvv1570(t);try{clearTimeout(avvT1570.current);}catch(_e){}avvT1570.current=setTimeout(()=>setAvv1570(null),2600);};
   const[lang,setLang]=useState(()=>safeLS.get("cpm-lang")||"IT");
   const[legacyBonus,setLegacyBonus]=useState(null);
   const toggleLang=()=>{const nl=lang==="IT"?"EN":"IT";setLang(nl);safeLS.set("cpm-lang",nl);const msg=nl==="EN"?"Language: English 🇬🇧":"Lingua: Italiano 🇮🇹";setAppMsg({msg,color:"#1e40af"});setTimeout(()=>setAppMsg(null),2200);};
@@ -91471,10 +91476,33 @@ function App(){
      alla Home, dalla Home si esce, provini/offerte/partita restano dove sono. Solo modalita' app (src/00-head.html). Rosso __CPM_NO_G120. */
   useEffect(()=>{if(typeof window==="undefined"||!window.__CPM_APP_TWA)return;
     window.__CPM_BACK_APP=()=>{
+      /* [giro 1570 · PO-1797, scelta 23/12 «Chiude, mette in pausa, poi esce»] MISURATO (sonda indietro-1570): con una finestra aperta
+         sulla Home della carriera («Dieci anni di te») Indietro rispondeva «exit» senza toccarla e il secondo Indietro chiudeva l'app con
+         la finestra ancora li'; in partita non succedeva niente; l'uscita arrivava senza avviso. Ora, prima delle regole di fase: (1) la
+         finestra in primo piano (role=dialog) si chiude col suo «Chiudi», o col suo UNICO tasto se e' una presa d'atto; una finestra con
+         una scelta (due o piu' tasti, o un tasto di firma/accetta/conferma) resta aperta e l'avviso chiede la risposta; (2) in partita
+         Indietro mette in pausa (se gia' in pausa lo dice); (3) quando la prossima pressione uscira' dall'app, lo si dice. Rosso
+         window.__CPM_NO_G1570 = regole del giro 120 come prima. Guardiano tests/visual/indietro-1570.mjs. */
+      const _g1570=!window.__CPM_NO_G1570;
+      if(_g1570){try{
+        const _vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
+        const _dl=[...document.querySelectorAll('[role="dialog"]')].filter(_vis);const _d=_dl[_dl.length-1];
+        if(_d){const _bt=[..._d.querySelectorAll("button")].filter(_vis);
+          const _x=_bt.find(b=>b.getAttribute("aria-label")==="Chiudi"||/^(chiudi|[×✕])$/i.test((b.textContent||"").trim()));
+          const _unico=_bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(_bt[0].textContent||"")?_bt[0]:null;
+          if(_x||_unico){(_x||_unico).click();return "handled";}
+          _avv1570("Scegli una risposta per chiudere la finestra.");return "stay";}
+        const _p=document.querySelector('[data-cpm="pausa475"]');
+        if(_p&&_vis(_p)){if(_p.getAttribute("aria-pressed")!=="true"){_p.click();return "handled";}
+          _avv1570("Partita in pausa: tocca Riprendi per continuare.");return "stay";}
+      }catch(_e){}}
+      const _esito1570=(()=>{
       if(phase==="career"){const h=window.__CPM_BACK_CAREER;return typeof h==="function"?(h()||"exit"):"exit";}
       if(phase==="create"){setPhase("home");return "handled";}
       if(phase==="home"||phase==="loading")return "exit";
-      return "stay";};});// eslint-disable-line
+      return "stay";})();
+      if(_g1570&&_esito1570==="exit"){try{_avv1570("Premi di nuovo Indietro per uscire dal gioco.");}catch(_e){}}
+      return _esito1570;};});// eslint-disable-line
   useEffect(()=>{try{if(typeof window!=="undefined"&&!window.__CPM_STORE_BUILD)window.__CPM_CUR_SLOT=currentSlot;}catch(_e){}},[currentSlot]);/* [7.332.0] diagnostica: lo slot corrente osservabile dal guardiano trial-persist (mai in store build) */
   const deleteSlot=async(slot)=>{await storage.del(slot);await refreshSlots();};
   const ripristinaSlot=async(slot)=>{const ok=await storage.ripristina(slot);await refreshSlots();
@@ -91718,6 +91746,7 @@ function App(){
            d'altezza voci da 36 e strisce da 34 (x1,12 di zoom a schermo: 40 e 38): tutto a vista. Rosso __CPM_NO_G1450 = come prima. */`}
       `}</style>
       <Notif msg={appMsg?.msg} color={appMsg?.color}/>
+      {avv1570&&<div data-cpm="indietro1570" role="status" aria-live="polite" style={{position:"fixed",left:"50%",transform:"translateX(-50%)",bottom:"calc(132px + env(safe-area-inset-bottom,0px))",zIndex:10060,maxWidth:"calc(100vw - 32px)",padding:`${SP.sm}px ${SP.lg}px`,borderRadius:RAD.pill,background:TH.surface3,color:TH.text,border:`1px solid ${TH.divider}`,boxShadow:TH.el3,fontSize:FS.small,fontWeight:FW.semibold,textAlign:"center",pointerEvents:"none"}}>{avv1570}</div>}
       <div className="cpm-scroll">{ch}</div>
       {phase==="home"&&<HomeNavBar onImport={importSave} onSettings={()=>setShowSettings(true)}/>}{/* [7.134.0 collaudo PO «riproporre la navbar anche in home con pulsanti diversi»] */}
     </div>

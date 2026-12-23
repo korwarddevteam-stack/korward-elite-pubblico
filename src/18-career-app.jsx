@@ -1637,6 +1637,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       if(showMatchPrompt){setShowMatchPrompt(null);return "handled";}
       if(showAdvanceConfirm){setShowAdvanceConfirm(false);return "handled";}
       if(transferOffer)return "stay";
+      if(!window.__CPM_NO_G1570&&salta163&&salta163.fase==="conferma"){setSalta163(null);return "handled";}/* [giro 1570] la conferma di «Vai al prossimo momento» (nel riquadro, non e' una finestra) si annulla come col suo «Annulla» */
       if(screen==="postmatch"||screen==="press"){setScreen("dashboard");setTab("dashboard");return "handled";}
       if(screen==="dashboard")return "exit";
       if(["stagione","standings","calendar","coppe","club","carriera","profile","nazionale","agente","ufficio"].includes(screen)){goTab("dashboard");return "handled";}
