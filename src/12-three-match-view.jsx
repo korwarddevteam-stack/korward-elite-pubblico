@@ -39,6 +39,19 @@
    · pioggia di nastrini di carta attorno al palco (strisce che girano e svolazzano, colori della competizione) al posto dei quadrati;
    · piedistallo nero lucido con anelli d'oro; niente freccia dell'eroe durante la premiazione.
    Rosso __CPM_NO_G1186 (= premiazione di prima), testimone __CPM_PREM1186, guardiano premiazione-1186. */
+/* [giro 1338 PO-1565] IL GIRO DELLE TRAME OGNI 250 ms NON VISITA PIU' TUTTA LA SCENA. Il controllo del giro 16/219 (trame da
+   caricare sulla scheda prima che servano + firma dei materiali) visitava i 13.600 nodi della scena a ogni giro: misurato a CPU x4
+   ~8 ms ogni 250 ms negli highlight, il 5 % della pagina. Quasi tutti sono ossa senza materiale. Qui si tiene l'elenco dei soli
+   oggetti con materiale, nell'ordine della visita, e lo si rifa' quando la scena cambia forma (add/remove/clear di three contano
+   un numero di versione: il gioco non tocca mai `children` a mano) e comunque ogni 8 giri (2 s), per prudenza. I materiali si
+   leggono dal vivo dagli oggetti dell'elenco: firma e trame uguali a prima. Rosso __CPM_NO_G1338. */
+let _VER1338=0;
+function _g1338(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1338);}catch(_e){return true;}}
+(function(){try{const P=(typeof THREE!=='undefined')&&THREE.Object3D&&THREE.Object3D.prototype;if(!P||P._ver1338)return;
+  Object.defineProperty(P,'_ver1338',{value:1,enumerable:false});
+  for(const k of ['add','remove','clear']){const f=P[k];if(typeof f!=='function')continue;P[k]=function(){_VER1338++;return f.apply(this,arguments);};}}catch(_e){}})();
+function _conMateriale1338(scene,C){/* C: {v,g,l} cache per scena */if(C.l&&C.v===_VER1338&&(C.g++%8)!==0)return C.l;
+  const l=[];scene.traverse(o=>{if(o.material)l.push(o);});C.l=l;C.v=_VER1338;C.g=1;C.rifatti=(C.rifatti|0)+1;return l;}
 function _g1186(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1186);}catch(_e){return true;}}
 function _premia1186(T,podiumGrp,goldMat,podMat){try{if(!podiumGrp||!podiumGrp._rett24)return null;
   const W={led:0,scintille:0,nastrini:0,chiave:null,kind:null};
@@ -3592,7 +3605,11 @@ function ThreeMatchView(props){
               const _tb=performance.now();let _stop=false;
               if(_g219){/* [giro 219] MISURATO (profilo delle allocazioni, dal clic su «Gioca» a fine ingresso): 417 MB allocati da questo giro — un vettore per oggetto e l'elenco di TUTTE le proprieta' di ogni materiale, quattro volte al secondo. Stesso lavoro senza allocare: si leggono solo le caselle che possono contenere una texture, e nello stesso passaggio si calcola la firma dei materiali */
                 let _sg=0;const _un=(m)=>{if(!m)return;_sg+=(m.id|0)*7+(m.version|0)+1;if(_stop)return;for(let i=0;i<_SLOT219.length;i++){const t=m[_SLOT219[i]];if(t&&t.isTexture&&!_done16.has(t)){_done16.add(t);if(!(renderer.properties.get(t)||{}).__webglTexture&&t.image){renderer.initTexture(t);if(typeof window!=='undefined')window.__CPM_TEX16B=(window.__CPM_TEX16B|0)+1;if(performance.now()-_tb>12){_stop=true;return;}}}}};
-                scene.traverse(o=>{const mm=o.material;if(!mm)return;if(Array.isArray(mm)){for(let i=0;i<mm.length;i++)_un(mm[i]);}else _un(mm);});sr.current._sg219=_sg;
+                const _gm1338=_g1338(),_giro1338=(sr.current._n1338=(sr.current._n1338|0)+1),_W1338=_gm1338?(sr.current._w1338||(sr.current._w1338=new WeakMap())):null;/* [giro 1338] un materiale condiviso da piu' oggetti si scorre una volta per giro (le sue trame sono gia' in _done16 dopo la prima): la firma somma ancora ogni oggetto */
+                const _un1338=(m)=>{if(!m)return;if(_W1338&&_W1338.get(m)===_giro1338){_sg+=(m.id|0)*7+(m.version|0)+1;return;}if(_W1338)_W1338.set(m,_giro1338);_un(m);};
+                const _vis1338=(o)=>{const mm=o.material;if(!mm)return;if(Array.isArray(mm)){for(let i=0;i<mm.length;i++)_un1338(mm[i]);}else _un1338(mm);};const _t1338=performance.now();
+                if(_g1338()){const L=_conMateriale1338(scene,sr.current._c1338||(sr.current._c1338={}));for(let i=0;i<L.length;i++)_vis1338(L[i]);}else scene.traverse(_vis1338);sr.current._sg219=_sg;
+                if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'){const W=window.__CPM_T1338||(window.__CPM_T1338={n:0,ms:0,sg:0});W.n++;W.ms+=performance.now()-_t1338;W.sg=_sg;W.rifatti=(sr.current._c1338&&sr.current._c1338.rifatti)|0;}/* [giro 1338] testimone del banco */
               }else
               scene.traverse(o=>{if(_stop)return;const _ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of _ms){for(const k in m){const t=m[k];if(t&&t.isTexture&&!_done16.has(t)){_done16.add(t);if(!(renderer.properties.get(t)||{}).__webglTexture&&t.image){renderer.initTexture(t);if(typeof window!=='undefined')window.__CPM_TEX16B=(window.__CPM_TEX16B|0)+1;if(performance.now()-_tb>12){_stop=true;break;}}}}if(_stop)break;}});}catch(_e){}},250);}}catch(_e16c){}
           if(typeof window!=='undefined')window.__CPM_PROGS16=()=>{try{return (renderer.info.programs||[]).map(p=>({n:p.name,k:String(p.cacheKey||'')}));}catch(_e){return null;}};
