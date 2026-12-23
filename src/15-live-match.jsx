@@ -970,7 +970,15 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
            Rosso __CPM_NO_PRATO2D23: il verde fisso di prima. */
         const _pr23=!(typeof window!=='undefined'&&window.__CPM_NO_PRATO2D23)&&typeof getStadiumPalette==='function';
         const _ext297=_sp297?_cart297(PX,PY,vert,LUN,LAR,s,W,H).m:{a:0,b:0};/* [giro 92 PO-297] le fasce del taglio continuano oltre le linee, fino ai cartelloni */
-        if(_pr23){try{
+        /* [giro 1671 PO-1898] col prato nuovo del 3D il 2D prende gli stessi colori, lo stesso verso e lo stesso motivo (prato1671, src/11) */
+        const _p71=_pr23&&typeof prato1671==='function'&&_g1671();
+        if(_p71){try{const P=prato1671(clubPrato||{},meteo,bigGame),E=_ext297,css=(c,a)=>"rgba("+c.map(v=>Math.round(v*255)).join(",")+","+a+")";
+          const fascia=(or,i,N,st)=>{const a0=or?-E.a:(i?(i/N)*LUN:-E.a),a1=or?LUN+E.a:(i<N-1?((i+1)/N)*LUN:LUN+E.a),b0=or?(i?(i/N)*LAR:-E.b):-E.b,b1=or?(i<N-1?((i+1)/N)*LAR:LAR+E.b):LAR+E.b;
+            const x1=PX(a0,b0),y1=PY(a0,b0),x2=PX(a1,b1),y2=PY(a1,b1);o.fillStyle=st;o.fillRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1)+0.5,Math.abs(y2-y1)+0.5);};
+          if(P.motivo!==1)for(let i=0;i<P.nx;i++)fascia(false,i,P.nx,css(i%2?P.ch:P.sc,1));
+          if(P.motivo!==0)for(let i=0;i<P.nz;i++)fascia(true,i,P.nz,css(i%2?P.ch:P.sc,P.motivo===2?0.5:1));
+        }catch(_e){}}
+        else if(_pr23){try{
           const pal=getStadiumPalette(clubPrato||{});const rgb=n=>[(n>>16)&255,(n>>8)&255,n&255];
           let A=rgb(pal.grassA),B=rgb(pal.grassB);
           const ws=String((meteo&&((meteo.id||"")+" "+(meteo.name||"")+" "+(meteo.pitchFx||"")))||meteo||"").toLowerCase();
