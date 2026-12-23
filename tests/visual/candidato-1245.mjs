@@ -27,6 +27,7 @@ await page.addInitScript(([glb]) => { window.__CPM_GLB = !!glb;
     if (g > 1500 && window.__BLOCCHI.length < 60) { let ph = null, tx = ''; try { ph = window.__CPM_PHASE && window.__CPM_PHASE(); tx = (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 50); } catch (e) {} window.__BLOCCHI.push({ t: Math.round(n), ms: Math.round(g), ph, tx }); }
     u = performance.now(); }, 250); }, [GLB]);
 const log = (...a) => console.log(...a);
+const VERSIONE = (() => { try { return (fs.readFileSync(new URL('../../CARRIER-MANAGER-AV.html', import.meta.url), 'utf8').match(/GAME_VERSION="([0-9.]+)"/) || [])[1] || '?'; } catch (e) { return '?'; } })(); log('RIS VERSIONE PROVATA', VERSIONE);
 const cdp = await ctx.newCDPSession(page);
 const mis = async () => { try { await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage'); } catch (e) {}
   return page.evaluate(() => ({ heap: Math.round(performance.memory.usedJSHeapSize / 1e6), dom: document.getElementsByTagName('*').length, tele: document.getElementsByTagName('canvas').length, gap: Math.round(window.__MAXGAP) })).catch(() => null); };
@@ -115,5 +116,5 @@ errori.forEach(e => prob.push(e));
 log('TABELLA n | heap MB | dom | tele | attesa s | durata s | blocco max ms'); righe.forEach(r => log(`${r.n} | ${r.heap} | ${r.dom} | ${r.tele} | ${Math.round(r.attesa / 1000)} | ${Math.round(r.durata / 1000)} | ${r.gap}`));
 log('MAX-BLOCCO-MS', Math.round(gap), 'PARTITE-GIOCATE', giocate, 'GLB', GLB);
 if (process.env.CPM_OUT) fs.writeFileSync(process.env.CPM_OUT, JSON.stringify({ righe, prob, giocate, gap, glb: GLB, tHome }, null, 1));
-prob.forEach(p => log('PROBLEMA', p)); log(prob.length ? `ROSSO: ${prob.length} problemi` : 'VERDE');
+prob.forEach(p => log('PROBLEMA', p)); log(prob.length ? `ROSSO: ${prob.length} problemi` : 'VERDE', '· versione provata', VERSIONE);
 await browser.close(); srv.close(); process.exit(prob.length ? 1 : 0);
