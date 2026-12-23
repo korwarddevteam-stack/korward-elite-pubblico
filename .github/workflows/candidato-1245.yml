@@ -53,3 +53,4 @@ jobs:
           path: |
             candidato.log
             candidato.json
+# prova ripetibile: lanciare a mano prima del 3 gennaio (Run workflow)
