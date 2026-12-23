@@ -136,6 +136,7 @@
     "testa-consegna-1282": "node testa-consegna-1282.mjs",
     "ricevente-1284": "node ricevente-1284.mjs && CPM_ROSSO1284=1 node ricevente-1284.mjs",
     "pressione-1492": "node pressione-1492.mjs",
+    "scarico-1493": "node scarico-1493.mjs",
     "saltato-1288": "node saltato-1288.mjs",
     "salto-scena-1289": "CPM_CPU=6 CPM_FLAGS=__CPM_PROV1231,__CPM_NO_G1289 node misura-758.mjs; test $? -eq 1",
     "cross-murato-1287": "node cross-murato-1287.mjs && CPM_ROSSO1287=1 node cross-murato-1287.mjs",

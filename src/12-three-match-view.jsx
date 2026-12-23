@@ -9442,6 +9442,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 dalla bocca della porta; largo, dove non c'è porta da bucare, nessun limite. */
              /* [7.386.0] la promessa dell'etichetta vale sulla traiettoria: «rasoterra» e' un pallone che
                 non si stacca dall'erba, «lancio/parabola» e' un pallone che la scavalca. */
+             /* [giro 1493 PO-1720, solo sonde] testimone: etichetta, pattern, ricevente nominato dal motore, chi riceve e distanza del bersaglio dal nominato */
+             if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1493)){try{const _C3=propsRef.current&&propsRef.current.castBrain&&propsRef.current.castBrain.current;const _r3=_C3&&_C3.ricevente?_C3.ricevente.i:null;const _pl3=sr.current.players||[];const _m3=(_r3!=null&&_pl3[_r3])?_pl3[_r3].mesh:null;
+               const _W3=(window.__CPM_G1493=window.__CPM_G1493||[]);if(_W3.length<60)_W3.push({k:String(P.hlSitKey||''),lbl:String(P.hlActLbl||''),pat:P.hlPattern||null,ok:!!_fwd,ri:_r3,tg:passTargetMesh?_pl3.findIndex(pp=>pp&&pp.mesh===passTargetMesh):-1,d:_m3?+Math.hypot(ballArcTgtX-_m3.position.x,ballArcTgtZ-_m3.position.z).toFixed(2):null});}catch(_e1493){}}
              if(P.hlVariant==="pass_ground"&&ballArcH>0.32)ballArcH=0.32;
              else if(P.hlVariant==="pass_lofted"&&ballArcH<1.6)ballArcH=1.6;
              if(Math.abs(ballArcTgtZ)<4.6){const _capP=GOAL_LINE_X-5.2;if(ballArcTgtX>_capP)ballArcTgtX=_capP;}}_rst798();}// la palla converge sul punto di intercetto dove il difensore scivola

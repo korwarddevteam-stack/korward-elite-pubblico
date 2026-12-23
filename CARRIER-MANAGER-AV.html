@@ -19018,7 +19018,7 @@ function deriveHL(sit,act){
        la regex sul testo resta solo dove il dato tace. */
     const _itP=sit&&sit.intent;
     pattern=(_itP==="through")?"THROUGH_BALL":(_itP==="switch")?"SWITCH":(_itP==="onetwo")?"COMBINATION"
-      :/filtrante|imbucata|profond|scavalc/.test(lbl)?"THROUGH_BALL":/scarico|cambia campo|allarg|ribalt|fascia|sventagliat/.test(lbl)?"SWITCH":"COMBINATION";/* [7.784.0] due consegne arrivate qui dalla regola sopra avevano il pattern sbagliato per assenza di parola: «Missile a SCAVALCARE la difesa» e' un lancio in profondita' (THROUGH_BALL), la «SVENTAGLIATA improvvisa» e' un cambio di fronte (SWITCH). Senza queste due parole finivano entrambe su COMBINATION, cioe' un uno-due corto. */
+      :/filtrante|imbucata|profond|scavalc/.test(lbl)?"THROUGH_BALL":(/scarico|cambia campo|allarg|ribalt|fascia|sventagliat/.test(lbl)&&!(/^\W*scarico a \S.* libero$/i.test(String(lbl).trim())&&!(typeof window!=="undefined"&&window.__CPM_NO_G1493)))?"SWITCH"/* [giro 1493 PO-1720] «Scarico a X libero» (opzione del motore, src/04) e' un appoggio al compagno NOMINATO, non un cambio di gioco: era SWITCH per la parola «scarico» e il 3D mandava il pallone al largo sul lato debole a 20 u da X (seme 107). Ora COMBINATION: il ricevente lo dichiara il motore (B4). Rosso __CPM_NO_G1493 */:"COMBINATION";/* [7.784.0] due consegne arrivate qui dalla regola sopra avevano il pattern sbagliato per assenza di parola: «Missile a SCAVALCARE la difesa» e' un lancio in profondita' (THROUGH_BALL), la «SVENTAGLIATA improvvisa» e' un cambio di fronte (SWITCH). Senza queste due parole finivano entrambe su COMBINATION, cioe' un uno-due corto. */
   }// 5.43.3: SWITCH = scarico/cambio gioco → palla diagonale verso un compagno sulla fascia (distinto dal passaggio verticale)
   const pre=(act&&(type==="shot"||type==="pass"||type==="cross"))?hlPreDribble(lbl):null;/* [7.999.145 PO-068] dribbling di preparazione */
   return{type,pattern,variant,pre};
@@ -28990,6 +28990,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 dalla bocca della porta; largo, dove non c'è porta da bucare, nessun limite. */
              /* [7.386.0] la promessa dell'etichetta vale sulla traiettoria: «rasoterra» e' un pallone che
                 non si stacca dall'erba, «lancio/parabola» e' un pallone che la scavalca. */
+             /* [giro 1493 PO-1720, solo sonde] testimone: etichetta, pattern, ricevente nominato dal motore, chi riceve e distanza del bersaglio dal nominato */
+             if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1493)){try{const _C3=propsRef.current&&propsRef.current.castBrain&&propsRef.current.castBrain.current;const _r3=_C3&&_C3.ricevente?_C3.ricevente.i:null;const _pl3=sr.current.players||[];const _m3=(_r3!=null&&_pl3[_r3])?_pl3[_r3].mesh:null;
+               const _W3=(window.__CPM_G1493=window.__CPM_G1493||[]);if(_W3.length<60)_W3.push({k:String(P.hlSitKey||''),lbl:String(P.hlActLbl||''),pat:P.hlPattern||null,ok:!!_fwd,ri:_r3,tg:passTargetMesh?_pl3.findIndex(pp=>pp&&pp.mesh===passTargetMesh):-1,d:_m3?+Math.hypot(ballArcTgtX-_m3.position.x,ballArcTgtZ-_m3.position.z).toFixed(2):null});}catch(_e1493){}}
              if(P.hlVariant==="pass_ground"&&ballArcH>0.32)ballArcH=0.32;
              else if(P.hlVariant==="pass_lofted"&&ballArcH<1.6)ballArcH=1.6;
              if(Math.abs(ballArcTgtZ)<4.6){const _capP=GOAL_LINE_X-5.2;if(ballArcTgtX>_capP)ballArcTgtX=_capP;}}_rst798();}// la palla converge sul punto di intercetto dove il difensore scivola
