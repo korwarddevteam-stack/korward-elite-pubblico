@@ -10648,7 +10648,32 @@ function _tieni1108(R){try{const {q,q2,q3,v,m4}=R;for(const m of R.mesh)if(m.vis
   const qk=rq(K,R.qk||(R.qk=new THREE.Quaternion()));
   for(const p of R.coppie){for(const c of p.catena){c.updateMatrix();c.matrixWorld.multiplyMatrices(c.parent.matrixWorld,c.matrix);}
     rq(p.s,q).premultiply(q3).multiply(p.rsi).multiply(p.rt).premultiply(qk);rq(p.t.parent,q2).invert();p.t.quaternion.copy(q2.multiply(q));p.t.updateMatrix();p.t.matrixWorld.multiplyMatrices(p.t.parent.matrixWorld,p.t.matrix);}
-  K.updateMatrixWorld(true);}catch(_e){}}
+  K.updateMatrixWorld(true);_mani1581(R);}catch(_e){}}
+/* [giro 1581 · PO-1808] «braccia che si contorcono» (Antonio 23/12): il bimbo copia le ROTAZIONI del pilota adulto, ma ha le braccia lunghe
+   1,41 larghezze di spalle contro 0,98 dell'adulto. Su ogni gesto con le mani davanti (applauso, mani giunte) le mani del bimbo passavano oltre la
+   meta' e si incrociavano davanti alla bocca (ospedale: 2 bimbi su 3 incrociati in 122-140 fotogrammi su 140). Qui la posizione di lato della mano,
+   misurata dal centro del petto in larghezze di spalle, si riporta a quella del pilota, con un IK a due ossa che tiene il piano del gomito e la
+   rotazione della mano. Solo con la mano entro 0,75 larghezze dal centro (a braccia lungo i fianchi non cambia nulla). Rosso __CPM_NO_G1581. */
+function _ik1581(U,F,H,t,W){const {a,b,c,d,e,n,q,q2,m}=W;const rq=(o,qq)=>qq.setFromRotationMatrix(m.extractRotation(o.matrixWorld));
+  a.setFromMatrixPosition(U.matrixWorld);b.setFromMatrixPosition(F.matrixWorld);c.setFromMatrixPosition(H.matrixWorld);const hq=rq(H,W.hq);
+  const l1=a.distanceTo(b),l2=b.distanceTo(c);d.subVectors(t,a);let L=d.length();if(L<1e-4||l1<1e-4||l2<1e-4)return;d.divideScalar(L);L=Math.min(l1+l2-1e-4,Math.max(Math.abs(l1-l2)+1e-4,L));
+  n.subVectors(b,a);n.addScaledVector(d,-n.dot(d));if(n.lengthSq()<1e-10)return;n.normalize();const cA=Math.max(-1,Math.min(1,(l1*l1+L*L-l2*l2)/(2*l1*L))),sA=Math.sqrt(1-cA*cA);
+  e.copy(a).addScaledVector(d,l1*cA).addScaledVector(n,l1*sA);/* gomito nuovo */
+  const gira=(o,da,a2)=>{q.setFromUnitVectors(da.normalize(),a2.normalize());rq(o,q2).premultiply(q);o.parent.updateWorldMatrix(true,false);o.quaternion.copy(rq(o.parent,W.qp).invert().multiply(q2));o.updateMatrixWorld(true);};
+  gira(U,W.f.subVectors(b,a),W.g.subVectors(e,a));b.setFromMatrixPosition(F.matrixWorld);c.setFromMatrixPosition(H.matrixWorld);
+  gira(F,W.f.subVectors(c,b),W.g.copy(a).addScaledVector(d,L).sub(b));H.quaternion.copy(rq(F,W.qp).invert().multiply(hq));H.updateMatrixWorld(true);}
+function _mani1581(R){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1581)return;const T=THREE;
+  let W=R.w1581;if(W===undefined){const S={},K={};R.drv.traverse(o=>{if(o.isBone&&!S[o.name])S[o.name]=o;});R.kid.traverse(o=>{if(o.isBone&&!K[o.name])K[o.name]=o;});
+    const ok=['spine_03','upperarm_l','upperarm_r','hand_l','hand_r'].every(k=>S[k])&&['Spine02','L_Upperarm','R_Upperarm','L_Forearm','R_Forearm','L_Hand','R_Hand'].every(k=>K[k]);
+    W=R.w1581=ok?{S,K,v:[0,1,2,3,4,5,6,7,8].map(()=>new T.Vector3()),a:new T.Vector3(),b:new T.Vector3(),c:new T.Vector3(),d:new T.Vector3(),e:new T.Vector3(),n:new T.Vector3(),f:new T.Vector3(),g:new T.Vector3(),t:new T.Vector3(),
+      q:new T.Quaternion(),q2:new T.Quaternion(),qp:new T.Quaternion(),hq:new T.Quaternion(),m:new T.Matrix4(),n1581:0}:null;}
+  if(!W)return;const {S,K,v}=W;const P=(o,x)=>x.setFromMatrixPosition(o.matrixWorld);
+  const pw=P(S.upperarm_l,v[0]).distanceTo(P(S.upperarm_r,v[1]));const pax=v[2].subVectors(v[0],v[1]).divideScalar(Math.max(1e-4,pw));P(S.spine_03,v[3]);
+  const kw=P(K.L_Upperarm,v[4]).distanceTo(P(K.R_Upperarm,v[5]));const kax=v[6].subVectors(v[4],v[5]).divideScalar(Math.max(1e-4,kw));P(K.Spine02,v[7]);
+  for(const[hs,hk,uk,fk]of[[S.hand_l,K.L_Hand,K.L_Upperarm,K.L_Forearm],[S.hand_r,K.R_Hand,K.R_Upperarm,K.R_Forearm]]){
+    const xp=P(hs,v[8]).sub(v[3]).dot(pax)/pw;const w=Math.max(0,Math.min(1,(0.75-Math.abs(xp))/0.3));if(w<=0)continue;
+    P(hk,W.t);const xk=v[8].copy(W.t).sub(v[7]).dot(kax)/kw;const sp=(xp-xk)*kw*w;if(Math.abs(sp)<0.002)continue;
+    W.t.addScaledVector(kax,sp);_ik1581(uk,fk,hk,W.t,W);W.n1581++;}}catch(_e){}}
 /* la pelle sotto i vestiti (posa di legame) bucava maglia e pantaloncini in movimento (punti scuri sui bambini di pelle scura): si tolgono i
    triangoli coperti, con un margine di due anelli all'orlo perche' la gamba sotto i pantaloncini non si apra. Una volta per modello. */
 function _sottoVestiti1108(root,COP,SOT){COP=COP||/Shirt|Shorts/;SOT=SOT||/Skin_(Arm|Leg|Head)/;const T=THREE;root.updateMatrixWorld(true);const C=[],N=[];const v=new T.Vector3(),n=new T.Vector3();const nm=new T.Matrix3();

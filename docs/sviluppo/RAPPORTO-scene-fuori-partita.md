@@ -387,3 +387,37 @@ Restano da guardare:
 - autografi: un corpo col gomito fuori dal piano fino a 90° verso i 12 s;
 - parata: polsi a 91-100°;
 - ritiro: due gomiti piegati all'indietro a piega bassa (22-26°).
+
+## Bambini che applaudono a polsi incrociati (giro 1581 · PO-1808)
+
+Strisce di fotogrammi di 17 scene a CPU x4 (sonda `strisce-braccia-1580.mjs`): l'unico difetto netto era l'applauso dei bambini
+in ospedale e a scuola. Causa misurata: il bimbo copia le rotazioni del pilota adulto, ma ha braccia lunghe 1,41 larghezze di
+spalle contro 0,98, quindi le mani passavano oltre il centro (2 bimbi su 3, 122-140 fotogrammi incrociati su 140). `_mani1581`
+(src/16, in coda a `_tieni1108`) riporta la mano alla posizione di lato del pilota con un IK a due ossa. Guardiano
+`npm run mani-bimbi-1581`: verde 0 incroci su 87 fotogrammi, rosso `__CPM_NO_G1581` 64 su 96. Foto
+`bimbi-applauso-1581-prima-dopo-412.jpg`. Vale solo per i bambini: gli adulti che applaudono negli autografi li segue l'altro thread.
+
+## Premiazione della coppa: l'applauso non batte (giro 1582 · PO-1809, Antonio 23/12 «festeggiamenti alla vittoria di una coppa»)
+
+Riprodotto con la premiazione forzata (Coppa Nazionale, corpi accesi, camera del gioco, sonda `coppa-strip-1582.mjs`). Chi suona
+`applauso577` (l'eroe prima del passaggio, i compagni con `ci%3===1`) resta fermo sull'ultimo fotogramma della clip: mani aperte
+all'altezza della gola, gomiti in fuori; nella clip le mani non si toccano mai (distanza minima 0,63 larghezze di spalle, alla fine
+0,79). `_applauso1582` (src/12) porta le mani con l'IK davanti al petto e le fa battere (2,2 battiti al secondo, fase diversa per
+maglia). Misura sui 4 compagni che applaudono: distanza minima 0,24-0,27, mani 0,38 sotto le spalle; rosso `__CPM_NO_G1582`
+0,76-0,77 e mani all'altezza delle spalle. Guardiano `npm run applauso-1582`. Verdi anche festa-composta, premiazione-132,
+passaggio-coppa-137 (al primo giro rosso per un campionamento vuoto dopo l'attesa di memoria, verde al secondo). Foto
+`coppa-applauso-1582-prima-dopo-412.jpg`. Restano: braccia al cielo tutte uguali coi polsi molli, presa della coppa dell'eroe,
+macchie chiare sulle maglie, altre coppe e dopo i rigori.
+
+## Premiazione della coppa: braccia al cielo tutte uguali (giro 1583 · PO-1810)
+
+Misurato con la sonda `cielo-1583.mjs` (premiazione forzata, ossa dei corpi visibili, nel riferimento del corpo): i cinque compagni con
+`cielo577` erano copie (direzioni di omero e avambraccio uguali entro 0,02), omero dritto in su e avambraccio piegato avanti e verso il
+centro di circa 33 gradi, mani aperte e molli (dita a 16 gradi). `_cielo1583` (src/12) dà a ciascuno una posa sua, scelta dal numero di
+maglia con piccole differenze: V a pugni chiusi, un pugno al cielo con l'altro braccio giu', braccia larghe a mani aperte, mani giunte
+sopra la testa. Braccia con l'IK del 1025, polso in linea con l'avambraccio, dita chiuse a pugno attorno all'asse del palmo misurato
+sulle ossa (`_mano1583`, si disfa in testa al fotogramma con `_dis1583`). Pose ferme: un primo tentativo col pugno che spingeva e
+l'applauso sopra la testa portava `festa-composta` (alzata) a 0,057 sul tetto di 0,05 (decisione PO 10/12 «fermi, al più braccia al
+cielo»). Risultato: 4 pose diverse su 5 e 2 corpi col pugno chiuso (dita 138-143 gradi); rosso `__CPM_NO_G1583` 1 posa e nessun pugno.
+Guardiano `npm run cielo-1583`. Verdi festa-composta (alzata 0,000), premiazione-132, passaggio-coppa-137; esultanze-577 rosso per le
+ginocchia come sulla base. Foto `coppa-cielo-1583-prima-dopo-412.jpg`.

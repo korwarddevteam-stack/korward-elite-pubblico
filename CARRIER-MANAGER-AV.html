@@ -20447,6 +20447,76 @@ function _abbraccio1025(rA,rB,w,t,ry,basso){try{const T=THREE,PB=_ossa1025(rB);i
     pR=new T.Vector3(0,1,0).addScaledVector(dx,0.7);pL=new T.Vector3(0,-0.6,0).addScaledVector(dx,-1);}
   if(basso>0){tR.y-=basso;tL.y-=basso*0.8;}/* [giro 1279] marcatore a braccia alzate: le mani scendono sulla schiena, sotto le sue braccia */
   let k=0;const BR=_braccio1025(rA,'r'),BL=_braccio1025(rA,'l');if(_n31&&_w1025){_clav1031(BR,tR,w);_clav1031(BL,tL,w);}if(_ik1025(BR,tR,w,pR))k++;if(_ik1025(BL,tL,w,pL))k++;return k;}catch(_e){return 0;}}
+/* [giro 1582 · PO-1809] «festeggiamenti alla vittoria di una coppa» (Antonio 23/12, con la foto: braccia che si contorcono). MISURATO nella
+   premiazione vera (sonda coppa-strip-1582 + ossa dei corpi visibili): applauso577 non chiudeva MAI le mani (distanza minima fra le mani 0,63
+   larghezze di spalle, circa 20 cm) e a fine clip si fermava a mani aperte all'altezza della gola coi gomiti in fuori (0,79 larghezze): i
+   compagni che applaudono e l'eroe che aspetta la coppa tenevano per tutta la festa la posa «mani piatte davanti alla gola». Qui l'applauso e'
+   un applauso: dopo la clip e la regola delle spalle le due mani vanno con l'IK del 1025 davanti al petto (sotto la linea delle spalle) e si
+   battono, palmo contro palmo, a 2,2 battiti al secondo finche' dura il gesto; gomiti in basso e in fuori. Si disfa in testa al fotogramma
+   (_dis1025). Rosso __CPM_NO_G1582. */
+let _w1582=null;
+function _applauso1582(root,w,t,ph){try{if(!(w>0))return 0;const PB=_ossa1025(root),BL=_braccio1025(root,'l'),BR=_braccio1025(root,'r');if(!PB||!PB.ba||!BL||!BR)return 0;const T=THREE;
+  const W=_w1582||(_w1582={sl:new T.Vector3(),sr:new T.Vector3(),m:new T.Vector3(),up:new T.Vector3(),r:new T.Vector3(),f:new T.Vector3(),c:new T.Vector3(),tl:new T.Vector3(),tr:new T.Vector3(),pl:new T.Vector3(),pr:new T.Vector3(),a:new T.Vector3(),b:new T.Vector3()});
+  root.updateMatrixWorld(true);BL.U.getWorldPosition(W.sl);BR.U.getWorldPosition(W.sr);W.m.addVectors(W.sl,W.sr).multiplyScalar(0.5);PB.ba.getWorldPosition(W.a);W.up.subVectors(W.m,W.a).normalize();
+  W.r.subVectors(W.sr,W.sl);const sw=W.r.length();if(sw<1e-4)return 0;W.r.addScaledVector(W.up,-W.r.dot(W.up)).normalize();W.f.crossVectors(W.up,W.r);
+  PB.te.getWorldPosition(W.a);/* il davanti: da dove guarda il corpo (la testa sta un po' avanti rispetto alle spalle) o, se non si capisce, la rotazione del corpo */
+  const ry=root.getWorldQuaternion(new T.Quaternion());W.b.set(0,0,1).applyQuaternion(ry);if(W.f.dot(W.b)<0)W.f.negate();
+  BL.F.getWorldPosition(W.a);const L=W.a.distanceTo(W.sl);BL.H.getWorldPosition(W.b);const L2=W.b.distanceTo(W.a);const arm=L+L2;
+  const k=0.5-0.5*Math.cos(2*Math.PI*2.2*t+ph);/* 0 = mani unite, 1 = aperte */const gap=sw*(0.26+0.42*k);
+  W.c.copy(W.m).addScaledVector(W.f,0.55*arm).addScaledVector(W.up,-0.32*sw);
+  W.tl.copy(W.c).addScaledVector(W.r,-gap/2);W.tr.copy(W.c).addScaledVector(W.r,gap/2);
+  W.pl.copy(W.up).multiplyScalar(-1).addScaledVector(W.r,-0.9);W.pr.copy(W.up).multiplyScalar(-1).addScaledVector(W.r,0.9);
+  let n=0;if(_ik1025(BL,W.tl,w,W.pl))n++;if(_ik1025(BR,W.tr,w,W.pr))n++;return n;}catch(_e){return 0;}}
+/* [giro 1583 · PO-1810] «festeggiamenti alla vittoria di una coppa» (Antonio 23/12). MISURATO nella premiazione vera (sonda cielo-1583, ossa
+   dei corpi visibili): i compagni con cielo577 erano CLONI (cinque corpi, direzioni di omero e avambraccio uguali entro 0,02) nella stessa
+   posa a «U»: omero dritto in su, avambraccio piegato avanti e verso il centro di 33 gradi, mani aperte e molli sopra la testa (dita a
+   16 gradi, il pugno non c'era). Qui, dopo la clip, ogni compagno della premiazione che alza le braccia fa una cosa sua, scelta dal
+   numero di maglia: V a pugni chiusi, un pugno al cielo con l'altro braccio giu', braccia larghe a mani aperte, mani giunte
+   sopra la testa, con piccole differenze per maglia; pose FERME (festa composta, PO 10/12: «fermi, al piu' braccia al cielo», guardiano
+   festa-composta: col pugno che spingeva e l'applauso sopra la testa l'alzata arrivava a 0,057 sul tetto di 0,05). Le braccia vanno con l'IK del 1025 (gomito in fuori), il polso torna in linea con
+   l'avambraccio e le dita si chiudono (pugno) o restano distese, piegate attorno all'asse del palmo misurato sulle ossa della mano.
+   Mano e dita si disfano in testa al fotogramma (_dis1583), omero e avambraccio con _dis1025. Rosso __CPM_NO_G1583. */
+let _w1583=null;
+function _dis1583(root){try{const L=root&&root.userData&&root.userData.c1583;if(!L)return;for(const o of L){if(o.b.quaternion.equals(o.qo))o.b.quaternion.copy(o.qi);}L.length=0;}catch(_e){}}
+function _mano1583(root,lato,fa,curl,w){try{const T=THREE,W=_w1583;const u=root.userData;const K='m1583'+lato;let M=u[K];
+  if(!M||!M.vis||!M.vis.visible){M=null;root.traverse(o=>{if(M||!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const B={vis:o};for(const b of o.skeleton.bones)B[b.name]=b;
+      if(B['hand_'+lato]&&B['middle_01_'+lato])M={vis:o,H:B['hand_'+lato],d:[['index','middle','ring','pinky'].map(f=>[1,2,3].map(k=>B[f+'_0'+k+'_'+lato]).filter(Boolean)),[2,3].map(k=>B['thumb_0'+k+'_'+lato]).filter(Boolean)],
+        i1:B['index_01_'+lato],p1:B['pinky_01_'+lato],m1:B['middle_01_'+lato],t1:B['thumb_01_'+lato]};});u[K]=M;}
+  if(!M)return false;const L=u.c1583||(u.c1583=[]);const tieni=b=>{L.push({b,qi:b.quaternion.clone(),qo:null});return L[L.length-1];};
+  const H=M.H;H.updateMatrixWorld(true);
+  /* polso in linea: la direzione nocche (mano -> middle_01) va sull'avambraccio */
+  H.getWorldPosition(W.a);M.m1.getWorldPosition(W.b);W.b.sub(W.a).normalize();W.q.setFromUnitVectors(W.b,fa);W.q2.identity().slerp(W.q,w);
+  H.getWorldQuaternion(W.hw);H.parent.getWorldQuaternion(W.pw);const oh=tieni(H);H.quaternion.copy(W.pw.invert().multiply(W.q2).multiply(W.hw));H.updateMatrixWorld(true);oh.qo=H.quaternion.clone();
+  if(!(curl>0)||!M.i1||!M.p1)return true;
+  /* asse del palmo: dita (d), traverso (indice -> mignolo), normale dal lato del pollice */
+  H.getWorldPosition(W.a);M.m1.getWorldPosition(W.d).sub(W.a).normalize();M.i1.getWorldPosition(W.b);M.p1.getWorldPosition(W.c);W.c.sub(W.b);W.n.crossVectors(W.d,W.c).normalize();
+  if(M.t1){M.t1.getWorldPosition(W.b);W.b.sub(W.a);if(W.b.dot(W.n)<0)W.n.negate();}
+  W.ax.crossVectors(W.d,W.n).normalize();/* ruotare attorno a d x n porta le dita verso n (il palmo) */
+  const ang=[curl*1.0,curl*1.15,curl*0.75],dita=M.d[0];for(const f of dita)f.forEach((b,i)=>{b.getWorldQuaternion(W.hw);W.e.copy(W.ax).applyQuaternion(W.hw.invert());const o=tieni(b);b.quaternion.multiply(W.q.setFromAxisAngle(W.e,ang[i]*w));o.qo=b.quaternion.clone();});
+  if(M.t1&&curl>0.6){M.t1.getWorldPosition(W.b);const tb=M.d[1];if(tb.length){tb[0].getWorldPosition(W.c);W.c.sub(W.b).normalize();W.e.crossVectors(W.c,W.n).normalize();
+    for(const b of tb){b.getWorldQuaternion(W.hw);W.f.copy(W.e).applyQuaternion(W.hw.invert());const o=tieni(b);b.quaternion.multiply(W.q.setFromAxisAngle(W.f,0.6*w));o.qo=b.quaternion.clone();}}}
+  return true;}catch(_e){return false;}}
+function _cielo1583(root,w,t,num){try{if(!(w>0))return 0;const PB=_ossa1025(root),BL=_braccio1025(root,'l'),BR=_braccio1025(root,'r');if(!PB||!PB.ba||!BL||!BR)return 0;const T=THREE;
+  const W=_w1583||(_w1583={sl:new T.Vector3(),sr:new T.Vector3(),m:new T.Vector3(),up:new T.Vector3(),r:new T.Vector3(),f:new T.Vector3(),c:new T.Vector3(),a:new T.Vector3(),b:new T.Vector3(),d:new T.Vector3(),e:new T.Vector3(),n:new T.Vector3(),ax:new T.Vector3(),
+    tl:new T.Vector3(),tr:new T.Vector3(),pl:new T.Vector3(),pr:new T.Vector3(),fl:new T.Vector3(),fr:new T.Vector3(),q:new T.Quaternion(),q2:new T.Quaternion(),hw:new T.Quaternion(),pw:new T.Quaternion(),ry:new T.Quaternion()});
+  root.updateMatrixWorld(true);BL.U.getWorldPosition(W.sl);BR.U.getWorldPosition(W.sr);W.m.addVectors(W.sl,W.sr).multiplyScalar(0.5);PB.ba.getWorldPosition(W.a);W.up.subVectors(W.m,W.a).normalize();
+  W.r.subVectors(W.sr,W.sl);const sw=W.r.length();if(sw<1e-4)return 0;W.r.addScaledVector(W.up,-W.r.dot(W.up)).normalize();W.f.crossVectors(W.up,W.r);
+  root.getWorldQuaternion(W.ry);W.b.set(0,0,1).applyQuaternion(W.ry);if(W.f.dot(W.b)<0)W.f.negate();
+  BL.F.getWorldPosition(W.a);BL.H.getWorldPosition(W.b);const arm=W.a.distanceTo(W.sl)+W.b.distanceTo(W.a);
+  const v=((num|0)*5+3)%4,j=(((num|0)*37)%11)/10-0.5,dx=(o,s,x,y,z)=>o.copy(W.r).multiplyScalar(s*x).addScaledVector(W.up,y).addScaledVector(W.f,z).normalize();
+  let cl=0,cr=0;/* curvatura delle dita: ~1,45 = pugno */
+  if(v===0){/* V a pugni chiusi */const k=0.965;dx(W.a,-1,0.42+0.12*j,0.9,0.12-0.08*j);dx(W.b,1,0.42+0.12*j,0.9,0.12+0.08*j);W.tl.copy(W.sl).addScaledVector(W.a,k*arm);W.tr.copy(W.sr).addScaledVector(W.b,k*arm);cl=cr=1.45;
+    W.pl.copy(W.r).multiplyScalar(-1).addScaledVector(W.f,-0.3);W.pr.copy(W.r).addScaledVector(W.f,-0.3);}
+  else if(v===1){/* un pugno al cielo (il destro se dispari), l'altro braccio giu' */const de=(num|0)%2===1,s=de?1:-1;const k=0.9;
+    const S1=de?W.sr:W.sl,S2=de?W.sl:W.sr;const T1=de?W.tr:W.tl,T2=de?W.tl:W.tr;dx(W.a,s,0.14+0.1*j,0.98,0.16);T1.copy(S1).addScaledVector(W.a,k*arm);dx(W.b,-s,0.2,-0.97,0.1);T2.copy(S2).addScaledVector(W.b,0.96*arm);
+    (de?W.pr:W.pl).copy(W.r).multiplyScalar(s).addScaledVector(W.f,-0.3);(de?W.pl:W.pr).copy(W.f).multiplyScalar(-1).addScaledVector(W.r,-s*0.3);if(de){cr=1.45;cl=0.35;}else{cl=1.45;cr=0.35;}}
+  else if(v===2){/* braccia larghe, mani aperte, ferme */dx(W.a,-1,0.62+0.1*j,0.75,0.2);dx(W.b,1,0.62+0.1*j,0.75,0.2-0.1*j);W.tl.copy(W.sl).addScaledVector(W.a,0.975*arm);W.tr.copy(W.sr).addScaledVector(W.b,0.975*arm);cl=cr=0.18;
+    W.pl.copy(W.r).multiplyScalar(-0.4).addScaledVector(W.up,-1);W.pr.copy(W.r).multiplyScalar(0.4).addScaledVector(W.up,-1);}
+  else{/* mani giunte sopra la testa */const gap=sw*0.2;W.c.copy(W.m).addScaledVector(W.up,(0.93-0.04*Math.abs(j))*arm).addScaledVector(W.f,(0.14+0.08*j)*arm).addScaledVector(W.r,0.1*j*sw);
+    W.tl.copy(W.c).addScaledVector(W.r,-gap/2);W.tr.copy(W.c).addScaledVector(W.r,gap/2);cl=cr=0.1;W.pl.copy(W.r).multiplyScalar(-1).addScaledVector(W.f,-0.2);W.pr.copy(W.r).addScaledVector(W.f,-0.2);}
+  let n=0;if(_ik1025(BL,W.tl,w,W.pl))n++;if(_ik1025(BR,W.tr,w,W.pr))n++;
+  BL.F.getWorldPosition(W.a);BL.H.getWorldPosition(W.fl);W.fl.sub(W.a).normalize();BR.F.getWorldPosition(W.a);BR.H.getWorldPosition(W.fr);W.fr.sub(W.a).normalize();
+  _mano1583(root,'l',W.fl.clone(),cl,w);_mano1583(root,'r',W.fr.clone(),cr,w);return n;}catch(_e){return 0;}}
 /* [giro 1031 PO-1221] LA VITA DEL CORPO. Misurato sui provini a 412 (prima): fra un gesto e l'altro i due corpi stanno immobili come
    statue (la base dei gesti e' il primo fotogramma di `idle`, tenuto fermo: DUR577), le braccia vanno da una chiave all'altra a velocita'
    costante e partono e si fermano tutte insieme. Qui, sopra la clip e prima di presa e abbraccio: (1) ogni osso del busto e delle braccia
@@ -38025,6 +38095,16 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                 const _Vv=sr.current._vit1022;W.dist=_Vv?+Math.hypot(refMesh.position.x-_Vv.p.x,refMesh.position.z-_Vv.p.z).toFixed(2):null;
                 const _pp=refMesh.position.clone();_pp.y=1.2;_pp.project(camera);if(Math.abs(_pp.x)<=1&&_pp.y>-0.45&&_pp.y<=1&&_pp.z<1)W.inQuadro=(W.inQuadro|0)+1;W.vis=_ra.root.visible?1:0;}catch(_e){}}}
           }catch(_eF){}}}}
+        /* [giro 1582] l'applauso batte davvero (vedi _applauso1582): dopo clip e postura, su ogni corpo che suona applauso577 */
+        if(glbAvatars&&!(typeof window!=='undefined'&&window.__CPM_NO_G1582)){try{const _t82=performance.now()/1000;let _n82=0;for(const _a of glbAvatars){if(!_a)continue;const _r=_a.visualRoot||_a.root;if(!_r)continue;
+          if(_a._ik1582){_dis1025(_r);_a._ik1582=0;}if(_a._gName!=='applauso577'||!_a._gAct||_r.visible===false)continue;const _d=_a._gAct.getClip().duration||1;const _w=clamp((_a._gAct.time/_d-0.2)/0.2,0,1)*clamp(_a._gAct.getEffectiveWeight(),0,1);
+          if(_w>0.02){_a._ik1582=_applauso1582(_r,_w,_t82,((_a.proc&&_a.proc._num)||0)*0.9)||0;if(_a._ik1582)_n82++;}}
+          if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_N1582=(window.__CPM_N1582|0)+_n82;}catch(_e1582){}}
+        /* [giro 1583] le braccia al cielo della premiazione: ognuno la sua (vedi _cielo1583), solo i compagni a cui la cerimonia ha dato cielo577 */
+        if(glbAvatars&&!(typeof window!=='undefined'&&window.__CPM_NO_G1583)){try{const _t83=performance.now()/1000;let _n83=0;for(const _a of glbAvatars){if(!_a)continue;const _r=_a.visualRoot||_a.root;if(!_r)continue;
+          if(_a._ik1583){_dis1583(_r);_dis1025(_r);_a._ik1583=0;}if(_a._gName!=='cielo577'||!_a._gAct||_r.visible===false||!_a.proc||_a.proc._cel577!=='cielo577')continue;const _d=_a._gAct.getClip().duration||1;const _w=clamp((_a._gAct.time/_d-0.3)/0.3,0,1)*clamp(_a._gAct.getEffectiveWeight(),0,1);
+          if(_w>0.02){_a._ik1583=_cielo1583(_r,_w,_t83,_a.proc._num|0)||0;if(_a._ik1583)_n83++;}}
+          if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_N1583=(window.__CPM_N1583|0)+_n83;}catch(_e1583){}}
         /* [hl-credibili] LE MANI DEL CORO SULLA SCHIENA DEL MARCATORE, dopo clip e postura (come l'abbraccio dello scambio): si disfa in
            testa e si riscrive a ogni fotogramma col peso _w2112 (rampa d'arrivo e di congedo). */
         if(sr.current._coro637&&sr.current._coro637.run){try{const _on2112=_g2112a();const _hA=(glbAvatars||[]).find(a=>a&&a.proc===hero),_rh=_hA&&(_hA.visualRoot||_hA.root);let _n2112=0;
@@ -68588,7 +68668,32 @@ function _tieni1108(R){try{const {q,q2,q3,v,m4}=R;for(const m of R.mesh)if(m.vis
   const qk=rq(K,R.qk||(R.qk=new THREE.Quaternion()));
   for(const p of R.coppie){for(const c of p.catena){c.updateMatrix();c.matrixWorld.multiplyMatrices(c.parent.matrixWorld,c.matrix);}
     rq(p.s,q).premultiply(q3).multiply(p.rsi).multiply(p.rt).premultiply(qk);rq(p.t.parent,q2).invert();p.t.quaternion.copy(q2.multiply(q));p.t.updateMatrix();p.t.matrixWorld.multiplyMatrices(p.t.parent.matrixWorld,p.t.matrix);}
-  K.updateMatrixWorld(true);}catch(_e){}}
+  K.updateMatrixWorld(true);_mani1581(R);}catch(_e){}}
+/* [giro 1581 · PO-1808] «braccia che si contorcono» (Antonio 23/12): il bimbo copia le ROTAZIONI del pilota adulto, ma ha le braccia lunghe
+   1,41 larghezze di spalle contro 0,98 dell'adulto. Su ogni gesto con le mani davanti (applauso, mani giunte) le mani del bimbo passavano oltre la
+   meta' e si incrociavano davanti alla bocca (ospedale: 2 bimbi su 3 incrociati in 122-140 fotogrammi su 140). Qui la posizione di lato della mano,
+   misurata dal centro del petto in larghezze di spalle, si riporta a quella del pilota, con un IK a due ossa che tiene il piano del gomito e la
+   rotazione della mano. Solo con la mano entro 0,75 larghezze dal centro (a braccia lungo i fianchi non cambia nulla). Rosso __CPM_NO_G1581. */
+function _ik1581(U,F,H,t,W){const {a,b,c,d,e,n,q,q2,m}=W;const rq=(o,qq)=>qq.setFromRotationMatrix(m.extractRotation(o.matrixWorld));
+  a.setFromMatrixPosition(U.matrixWorld);b.setFromMatrixPosition(F.matrixWorld);c.setFromMatrixPosition(H.matrixWorld);const hq=rq(H,W.hq);
+  const l1=a.distanceTo(b),l2=b.distanceTo(c);d.subVectors(t,a);let L=d.length();if(L<1e-4||l1<1e-4||l2<1e-4)return;d.divideScalar(L);L=Math.min(l1+l2-1e-4,Math.max(Math.abs(l1-l2)+1e-4,L));
+  n.subVectors(b,a);n.addScaledVector(d,-n.dot(d));if(n.lengthSq()<1e-10)return;n.normalize();const cA=Math.max(-1,Math.min(1,(l1*l1+L*L-l2*l2)/(2*l1*L))),sA=Math.sqrt(1-cA*cA);
+  e.copy(a).addScaledVector(d,l1*cA).addScaledVector(n,l1*sA);/* gomito nuovo */
+  const gira=(o,da,a2)=>{q.setFromUnitVectors(da.normalize(),a2.normalize());rq(o,q2).premultiply(q);o.parent.updateWorldMatrix(true,false);o.quaternion.copy(rq(o.parent,W.qp).invert().multiply(q2));o.updateMatrixWorld(true);};
+  gira(U,W.f.subVectors(b,a),W.g.subVectors(e,a));b.setFromMatrixPosition(F.matrixWorld);c.setFromMatrixPosition(H.matrixWorld);
+  gira(F,W.f.subVectors(c,b),W.g.copy(a).addScaledVector(d,L).sub(b));H.quaternion.copy(rq(F,W.qp).invert().multiply(hq));H.updateMatrixWorld(true);}
+function _mani1581(R){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1581)return;const T=THREE;
+  let W=R.w1581;if(W===undefined){const S={},K={};R.drv.traverse(o=>{if(o.isBone&&!S[o.name])S[o.name]=o;});R.kid.traverse(o=>{if(o.isBone&&!K[o.name])K[o.name]=o;});
+    const ok=['spine_03','upperarm_l','upperarm_r','hand_l','hand_r'].every(k=>S[k])&&['Spine02','L_Upperarm','R_Upperarm','L_Forearm','R_Forearm','L_Hand','R_Hand'].every(k=>K[k]);
+    W=R.w1581=ok?{S,K,v:[0,1,2,3,4,5,6,7,8].map(()=>new T.Vector3()),a:new T.Vector3(),b:new T.Vector3(),c:new T.Vector3(),d:new T.Vector3(),e:new T.Vector3(),n:new T.Vector3(),f:new T.Vector3(),g:new T.Vector3(),t:new T.Vector3(),
+      q:new T.Quaternion(),q2:new T.Quaternion(),qp:new T.Quaternion(),hq:new T.Quaternion(),m:new T.Matrix4(),n1581:0}:null;}
+  if(!W)return;const {S,K,v}=W;const P=(o,x)=>x.setFromMatrixPosition(o.matrixWorld);
+  const pw=P(S.upperarm_l,v[0]).distanceTo(P(S.upperarm_r,v[1]));const pax=v[2].subVectors(v[0],v[1]).divideScalar(Math.max(1e-4,pw));P(S.spine_03,v[3]);
+  const kw=P(K.L_Upperarm,v[4]).distanceTo(P(K.R_Upperarm,v[5]));const kax=v[6].subVectors(v[4],v[5]).divideScalar(Math.max(1e-4,kw));P(K.Spine02,v[7]);
+  for(const[hs,hk,uk,fk]of[[S.hand_l,K.L_Hand,K.L_Upperarm,K.L_Forearm],[S.hand_r,K.R_Hand,K.R_Upperarm,K.R_Forearm]]){
+    const xp=P(hs,v[8]).sub(v[3]).dot(pax)/pw;const w=Math.max(0,Math.min(1,(0.75-Math.abs(xp))/0.3));if(w<=0)continue;
+    P(hk,W.t);const xk=v[8].copy(W.t).sub(v[7]).dot(kax)/kw;const sp=(xp-xk)*kw*w;if(Math.abs(sp)<0.002)continue;
+    W.t.addScaledVector(kax,sp);_ik1581(uk,fk,hk,W.t,W);W.n1581++;}}catch(_e){}}
 /* la pelle sotto i vestiti (posa di legame) bucava maglia e pantaloncini in movimento (punti scuri sui bambini di pelle scura): si tolgono i
    triangoli coperti, con un margine di due anelli all'orlo perche' la gamba sotto i pantaloncini non si apra. Una volta per modello. */
 function _sottoVestiti1108(root,COP,SOT){COP=COP||/Shirt|Shorts/;SOT=SOT||/Skin_(Arm|Leg|Head)/;const T=THREE;root.updateMatrixWorld(true);const C=[],N=[];const v=new T.Vector3(),n=new T.Vector3();const nm=new T.Matrix3();
