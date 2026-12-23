@@ -1137,6 +1137,45 @@ function formaFolla499(){
   const k=q.get('fps');if(k==="1")localStorage.setItem('cpm-fps-collaudo','1');else if(k==="0")localStorage.removeItem('cpm-fps-collaudo');
   /* il contatore e' uno strumento di collaudo: in pubblico si vede solo con gli strumenti del PO sbloccati (gesto del giro 471) */
   if(localStorage.getItem('cpm-fps-collaudo')==='1'&&((typeof _CPM_TEST!=='undefined'&&_CPM_TEST)||(typeof strumentiPO471==='function'&&strumentiPO471())))window.__CPM_SHOW_FPS=1;}catch(_e){}})();
+/* [giro 1632 · coordinatore 24/12 notte, dopo Antonio 23/12 «Migliora la grafica degli stadi» e «la grafica degli highlights eroe deve essere
+   bella spinta, devono dire WOW»] UNA QUALITA' SOLA CHE SI ADATTA AL TELEFONO. Prima c'erano tre adattamenti separati e nessun punto per
+   gli effetti nuovi: risoluzione che scende sui fotogrammi lenti (giro 547), folla 3D che diventa sagome sotto 22 fps (giro 499), corpo
+   piu' leggero sui dispositivi piccoli (giro 233). Qui il quarto, per tutti gli effetti CARI che i thread grafici aggiungono:
+     effetto1632('caro')  -> true = disegnalo, false = lascialo spento (il resto della scena resta uguale).
+   Due livelli: 'piena' (tutti gli effetti) e 'ridotta' (spenti gli effetti cari). Si parte da 'piena'. Si misurano gli fps dei soli
+   fotogrammi DISEGNATI negli highlight, finestre di 5 s di scena (la prima di ogni partita si butta: compilazione); due finestre di fila
+   sotto 24 fps -> 'ridotta'; in 'ridotta' tre finestre di fila sopra 45 fps -> torna 'piena'. MAI a meta' azione: il livello nuovo resta
+   in attesa e si applica quando cambia l'azione (inizio del prossimo highlight o ritorno al gioco fluido) o alla partita dopo; la scelta si ricorda fra le partite
+   (localStorage 'cpm-qualita-auto'). Forzatura a mano: ?qualita=piena|ridotta (si ricorda in 'cpm-qualita-forma'; niente automatico),
+   ?qualita=auto la cancella. Banco: window.__CPM_QUAL1632='piena'|'ridotta'; sotto ?cpmtest=1 l'automatico e' spento salvo
+   __CPM_Q1632_ON, e __CPM_Q1632_FPS dichiara gli fps (il banco headless non ha un telefono). Rosso __CPM_NO_G1632 = sempre 'piena', mai
+   un cambio. Testimone window.__CPM_Q1632. Zero allocazioni a fotogramma. Guardiano npm run qualita-1632. */
+const Q1632={liv:null,scena:null,chiave:null,da:'',on:false,fr:0,t:0,last:0,fin:0,bassi:0,alti:0,fps:0,fase:'',cambi:[]};
+function _g1632(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1632);}catch(_e){return true;}}
+function _parte1632(){const W=typeof window!=='undefined'?window:null;
+  try{if(W&&(W.__CPM_QUAL1632==='piena'||W.__CPM_QUAL1632==='ridotta'))return {liv:W.__CPM_QUAL1632,auto:!!W.__CPM_Q1632_ON,da:'banco'};}catch(_e){}
+  let f=null;try{f=localStorage.getItem('cpm-qualita-forma');}catch(_e){}if(f==='piena'||f==='ridotta')return {liv:f,auto:false,da:'scelta'};
+  let a=null;try{a=localStorage.getItem('cpm-qualita-auto');}catch(_e){}
+  const auto=!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)||!!(W&&W.__CPM_Q1632_ON);
+  return {liv:a==='ridotta'?'ridotta':'piena',auto,da:a==='ridotta'?'ricordata':'automatica'};}
+function qualita1632(){if(!_g1632())return 'piena';if(Q1632.scena==null){const p=_parte1632();Q1632.liv=Q1632.scena=p.liv;Q1632.on=p.auto;Q1632.da=p.da;}return Q1632.scena;}
+function effetto1632(costo){return costo==='caro'?qualita1632()==='piena':true;}
+/* all'apertura di ogni scena 3D di partita: il livello in attesa diventa quello della partita, si riparte a contare */
+function inizio1632(){Q1632.scena=null;qualita1632();if(Q1632.liv!==Q1632.scena)Q1632.scena=Q1632.liv;Q1632.fr=0;Q1632.t=0;Q1632.last=0;Q1632.fin=0;Q1632.bassi=0;Q1632.alti=0;Q1632.fase='';
+  try{if(typeof window!=='undefined')window.__CPM_Q1632=Q1632;}catch(_e){}}
+/* una chiamata a fotogramma disegnato dal giro della partita (src/12) */
+function passo1632(now,fase,chiave){if(!_g1632())return;const Q=Q1632;if(Q.scena==null)inizio1632();
+  const nuova=chiave!==Q.chiave;Q.chiave=chiave;/* chiave = l'highlight in corso (hlSitKey di LiveMatch, -1 in gioco fluido): cambia solo fra un'azione e l'altra */
+  if(nuova&&Q.liv!==Q.scena){Q.cambi.length<40&&Q.cambi.push({da:Q.scena,a:Q.liv,t:Math.round(now),k:chiave});Q.scena=Q.liv;}/* il cambio entra solo quando cambia l'azione */
+  Q.fase=fase;const hl=fase==='hl_intro'||fase==='hl_move'||fase==='hl_choose'||fase==='hl_result';
+  if(!Q.on||!hl){Q.last=0;return;}
+  const g=Q.last?(now-Q.last)/1000:0;Q.last=now;if(!(g>0&&g<0.6))return;Q.fr++;Q.t+=g;if(Q.t<5)return;
+  let fps=Q.fr/Q.t;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&+window.__CPM_Q1632_FPS>0)fps=+window.__CPM_Q1632_FPS;}catch(_e){}
+  Q.fr=0;Q.t=0;Q.fin++;Q.fps=+fps.toFixed(1);if(Q.fin<2)return;
+  if(Q.liv==='piena'){Q.bassi=fps<24?Q.bassi+1:0;if(Q.bassi>=2){Q.liv='ridotta';Q.bassi=0;Q.alti=0;try{if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.setItem('cpm-qualita-auto','ridotta');}catch(_e){}}}
+  else{Q.alti=fps>45?Q.alti+1:0;if(Q.alti>=3){Q.liv='piena';Q.alti=0;Q.bassi=0;try{if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.removeItem('cpm-qualita-auto');}catch(_e){}}}}
+(function(){try{if(typeof window==='undefined'||!window.location)return;const q=new URLSearchParams(window.location.search||"").get('qualita');
+  if(q==='piena'||q==='ridotta')localStorage.setItem('cpm-qualita-forma',q);else if(q==='auto'){localStorage.removeItem('cpm-qualita-forma');localStorage.removeItem('cpm-qualita-auto');}}catch(_e){}})();
 let _F129_ATLAS=null;
 /* [giro 1082 · PO-1312] «Mancano i tifosi!» (Antonio 17/12, foto: sedili e sciarpe sui muretti, nessun tifoso; gia' il 13/12 a Istanbul).
    L'atlante delle sagome e' UNA tela 2D tenuta per tutta la sessione. Sul telefono Chrome puo' perdere il contenuto delle tele 2D
