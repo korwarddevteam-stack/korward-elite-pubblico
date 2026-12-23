@@ -11,13 +11,19 @@ const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 
 await page.addInitScript(r => { window.__CPM_GLB = false; if (r) window.__CPM_NO_SFONDO12 = 1; }, ROSSO);
 await openMatch(page, port, { skipLoadAll: true, name: 'Sfondo12' });
 await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: 12, policy: 'seeded', tickMs: 300 }));
-for (let k = 0; k < 40; k++) { await sleep(500); if ((await matchPhase(page)) === 'playing') break; }
-await sleep(2000);
+/* [giro 1571 · PO-1798] la sonda era cieca: aspettava «playing» e poi 2 s fissi, ma dal giro 716 gli highlight si incatenano subito e
+   dopo 2 s la tela del campo 2D non c'era piu' («prato prima null»: il guardiano era rosso per lo strumento, non per il gioco). Ora si
+   aspetta l'EVENTO «tela del campo 2D in gioco fluido con il prato verde» (fino a 60 s, regola PROCESSO.md), si mette in pausa (nessuna
+   scena porta via la tela) e da li' si provoca il danno. */
+const isV = c => c && c.g > c.r + 15 && c.g > c.b + 15;
 /* il colore del prato su un quadratino della tela del campo 2D (media, per non cadere su un pallino) */
 const verde = () => page.evaluate(() => { const cv = window.__CPM_CAMPO2D_CV && window.__CPM_CAMPO2D_CV(); if (!cv) return null; const g = cv.getContext('2d');
   const x0 = Math.round(cv.width * 0.18), y0 = Math.round(cv.height * 0.55); const d = g.getImageData(x0, y0, 12, 12).data; let r = 0, gg = 0, bb = 0, n = 0;
   for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; bb += d[i + 2]; n++; } return { r: Math.round(r / n), g: Math.round(gg / n), b: Math.round(bb / n) }; });
-const prima = await verde();
+let prima = null; for (let k = 0; k < 120 && !isV(prima); k++) { await sleep(500); if ((await matchPhase(page)) === 'playing') prima = await verde(); }
+/* in pausa nessun highlight porta via la tela durante la prova (il campo 2D continua a disegnarsi) */
+await page.evaluate(() => { const p = document.querySelector('[data-cpm="pausa475"]'); if (p && p.getAttribute('aria-pressed') !== 'true') p.click(); });
+await sleep(600);
 /* il danno che fa il telefono: la tela di servizio dello sfondo viene svuotata */
 await page.evaluate(() => window.__CPM_DANNO12 && window.__CPM_DANNO12());
 await sleep(800);

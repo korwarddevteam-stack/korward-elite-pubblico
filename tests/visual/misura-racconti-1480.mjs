@@ -15,7 +15,8 @@ const OUT = process.env.OUT || '/tmp/r1480.jsonl'; const TRASF = +(process.env.T
 const srv = await startServer(process.env.MROOT || undefined);/* MROOT: pagina con le scritture del morale annotate (__MLOG) */ const port = srv.address().port; const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
 const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 160)));
-await page.addInitScript(() => { window.__CPM_POP224 = 1; });/* le card della home che chiedono una presa d'atto diventano finestre, come in gioco */
+await page.addInitScript(() => { window.__CPM_POP224 = 1; });
+if (process.env.FLAG) await page.addInitScript(F => { for (const k of F.split(',')) window[k] = 1; }, process.env.FLAG);/* [giro 1519] interruttori di prova (es. FLAG=__CPM_NO_G1519) *//* le card della home che chiedono una presa d'atto diventano finestre, come in gioco */
 await page.addInitScript(([REC, REV, CAP]) => { if (CAP !== '') window.__RECCAP = +CAP; if (REC !== '') window.__REC = +REC; if (REV !== '') window.__REV = +REV; }, [process.env.REC || '', process.env.REV || '', process.env.RECCAP || '']);/* taratura simulata (solo con MROOT) */
 await page.addInitScript(([CLUB, OVR, TRUST, MOR0, NOME, ETA0, WAGE0]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1;
   const st = {}; ['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].forEach(k => st[k] = OVR);
@@ -34,7 +35,7 @@ const snap = () => page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(
   const st = (typeof ordinaClassifica259 === 'function' ? ordinaClassifica259(p.standings || [], (a, b) => (b.pts || 0) - (a.pts || 0)) : (p.standings || []));
   const fatti = { pos: st.findIndex(t => t && t.id === (p.club && p.club.id)) + 1, n: st.length, pts: (st.find(t => t && t.id === (p.club && p.club.id)) || {}).pts, gol: p.goals, ass: p.assists, pres: p.matches, golTot: p.totalGoals,
     inj: p.injury ? (p.injury.type || '') + ' ' + (p.injury.weeksRemaining || '') : null, eta: p.age, club: p.club && p.club.n, lega: p.club && p.club.lg, naz: p.nation, trof: (p.trophies || p.honours || []).length,
-    eco: { ovr: p.ovr, pr: p.club && p.club.p, wage: p.contract && p.contract.wage, scad: p.contract && p.contract.expiresAtSeason, val: p.value, bank: p.bankBalance, patr: (typeof patrimonioNetto24 === 'function' ? patrimonioNetto24(p) : null), sp: (p.sponsors || []).reduce((a, x) => a + ((x && x.weekly) || 0), 0), nsp: (p.sponsors || []).length, staff: (typeof staffCostTot24 === 'function' ? staffCostTot24(p) : null), beni: (p.beni24 || []).length, agente: !!p.hasAgent, svinc: !!p.contractExpired } };/* [giro 1517] economia */
+    eco: { fit: p.fitnessCoachRel, vice: p.assistantCoachRel, ovr: p.ovr, pr: p.club && p.club.p, wage: p.contract && p.contract.wage, scad: p.contract && p.contract.expiresAtSeason, val: p.value, bank: p.bankBalance, patr: (typeof patrimonioNetto24 === 'function' ? patrimonioNetto24(p) : null), sp: (p.sponsors || []).reduce((a, x) => a + ((x && x.weekly) || 0), 0), nsp: (p.sponsors || []).length, staff: (typeof staffCostTot24 === 'function' ? staffCostTot24(p) : null), beni: (p.beni24 || []).length, agente: !!p.hasAgent, svinc: !!p.contractExpired } };/* [giro 1517] economia */
   return { fatti, s: p.season, w: p.week, mor: p.morale, form: p.form, trust: p.coachTrust, role: p.squadRole, log0: (p.log || [])[0] || '', nmh: (p.matchHistory || []).length,
     m: m && { won: m.won, drew: m.drew, g: m.goals, r: m.rating, sq: !!m.squalificato, inj: !!m.injured }, scr: window.__CPM_CAREER.screen() }; });
 for (let i = 0; i < 140 * STAG && stag < STAG; i++) {

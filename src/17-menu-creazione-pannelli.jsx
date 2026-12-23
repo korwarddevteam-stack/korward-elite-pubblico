@@ -3547,7 +3547,7 @@ function migratePlayer(player){if(typeof window!=="undefined"&&window.__CPM_NO_G
       const _cmv41=calcMarketValue(newP);
       if((newP.value||0)<_cmv41*0.5){
         const _nv41=Math.round(_cmv41*0.8*100)/100;
-        const _nvS41=_nv41>=1?(Math.round(_nv41*10)/10)+"M":Math.round(_nv41*1000)+"k";
+        const _nvS41=_nv41>=1?virgola1559(Math.round(_nv41*10)/10)+"M":Math.round(_nv41*1000)+"k";
         newP={...newP,value:_nv41,agentPlan:null,log:[`📈 Rivalutazione di mercato: il tuo cartellino ora vale €${_nvS41} — le tue stagioni e i tuoi gol pesano.`,...(newP.log||[])].slice(0,60)};
         changed=true;
       }

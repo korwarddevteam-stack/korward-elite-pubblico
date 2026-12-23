@@ -1530,7 +1530,7 @@ function _posa142(av,mx,act,clip,seme){try{if(!av||!mx||!act||!clip||typeof THRE
   const tb=buoni.length?buoni[Math.floor(R(1)*buoni.length)%buoni.length]:0;
   mx.setTime(tb);act.paused=true;av.updateMatrixWorld(true);
   /* (2) collo e testa in asse col busto, come a riposo */
-  const metti=(b,qW)=>{b.parent.updateMatrixWorld(true);b.parent.getWorldQuaternion(qa);b.quaternion.copy(qa.invert().multiply(qW));b.updateMatrixWorld(true);};
+  const metti=(b,qW)=>{const _u=!(typeof window!=='undefined'&&window.__CPM_NO_G1505);b.parent.updateMatrixWorld(true);b.parent.getWorldQuaternion(qa);if(_u)qa.normalize();b.quaternion.copy(qa.invert().multiply(qW));if(_u)b.quaternion.normalize();/* [giro 1505 · PO-1745] vedi giro0 sotto: quaternione di mondo di un osso con scala non uniforme */b.updateMatrixWorld(true);};
   wq(B.spine_03,qb);metti(B.neck_01,qb.clone().multiply(rN));wq(B.spine_03,qb);metti(B.head,qb.clone().multiply(rH));
   /* [giro 1197 · PO-1423] IL COLLO UN FILO PIU' DRITTO. La nuca dell'eroe (base della testa davanti alle teste degli omeri, frazione di H, metro di
      spalle-146) stava in media a +0,0049 con l'oscillazione del respiro fra +0,0035 e +0,0062: sopra la soglia 0,005 del giro 146b meta' del
@@ -1561,8 +1561,9 @@ function _posa142(av,mx,act,clip,seme){try{if(!av||!mx||!act||!clip||typeof THRE
   const ph=k=>R(10+k)*Math.PI*2,fr=(k,a,b)=>a+R(20+k)*(b-a),D=Math.PI/180;
   const P={fRes:fr(1,0.22,0.30),pRes:ph(1),fPeso:fr(2,0.10,0.16),pPeso:ph(2),fSg:fr(3,0.07,0.12),pSg:ph(3),sg:6+R(4)*5,fBr:fr(5,0.18,0.26),pBr:ph(5)};
   const X=new T.Vector3(1,0,0),Y=new T.Vector3(0,1,0),Z=new T.Vector3(0,0,1),qq=new T.Quaternion(),qw=new T.Quaternion();
-  const giro0=(b,asse,ang)=>{if(!b||!ang)return;b.parent.getWorldQuaternion(qa);qq.setFromAxisAngle(asse,ang);/* rotazione intorno a un asse del MONDO, riportata nello spazio del genitore */
-    qw.copy(qa).multiply(b.quaternion);qw.premultiply(qq);b.quaternion.copy(qa.invert().multiply(qw));};
+  const _u15=!(typeof window!=='undefined'&&window.__CPM_NO_G1505);/* [mani e fluidita' 23/12, giro 1505 · PO-1745] le ossa hanno scala non uniforme (corporatura): il quaternione di mondo del genitore NON e' unitario, e la rotazione riportata indietro nemmeno. Misurato nella presentazione: testa a norma 0,97-1,066, cioe' scalata di |q|^2 = 0,94-1,13 (teste di misure diverse da un fotogramma all'altro). Si normalizza prima e dopo. Rosso __CPM_NO_G1505 */
+  const giro0=(b,asse,ang)=>{if(!b||!ang)return;b.parent.getWorldQuaternion(qa);if(_u15)qa.normalize();qq.setFromAxisAngle(asse,ang);/* rotazione intorno a un asse del MONDO, riportata nello spazio del genitore */
+    qw.copy(qa).multiply(b.quaternion);qw.premultiply(qq);b.quaternion.copy(qa.invert().multiply(qw));if(_u15)b.quaternion.normalize();};
   const vita=(el,ww)=>{const kv=1-(ww>0?Math.min(1,ww):0);/* [giro 225] mentre cammina (ww) la posa e' della clip walk: la base rientra in dissolvenza */
     if(kv<1){for(const n in base)B[n].quaternion.slerp(base[n],kv);}else{for(const n in base)B[n].quaternion.copy(base[n]);}
     const g261=!(typeof window!=='undefined'&&window.__CPM_NO_G261);if(g261){if(kv<1){for(const n in base261)B[n].quaternion.slerp(base261[n],kv);}else{for(const n in base261)B[n].quaternion.copy(base261[n]);}}
@@ -1738,9 +1739,14 @@ let _UNO240=null;
    shader della testa tinge solo dove la maschera vale 1.
    Finche' non e' pronta la maschera e' tutta bianca (= comportamento del giro 225). */
 const _MASC240={u:{value:null},stato:0,cap:null};
+/* [giro 1551 · PO-1778] i due ritratti da cui nasce la maschera dei capelli (PNG 2048x2048) si decodificano fuori dal filo principale: file → Blob →
+   createImageBitmap, come la Home dal giro 1330 (stesso file dell'<img> gia' scaricato, di solito il webp). Prima il disegno dall'<img> li decodificava sul filo, dentro getImageData (misurato: 290-412 ms per
+   ritratto, due in fila nello stesso compito delle Formazioni a CPU x4, e il tocco su «Ingresso in campo» aspettava). Maschera identica (impronta dei
+   pixel uguale nei due bracci). Se fetch o la decodifica falliscono, si torna all'<img>. Rosso __CPM_NO_G1551: <img> come prima. */
+function _g1551(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1551);}catch(_e){return true;}}
 function _maschera240(){try{const T=THREE;if(!_MASC240.u.value){const t=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1,T.RGBAFormat);t.needsUpdate=true;_MASC240.u.value=t;}
   if(_MASC240.stato||typeof document==='undefined')return _MASC240.u;_MASC240.stato=1;
-  const fai=(a,b)=>{try{const N=256,mk=im=>{const c=document.createElement('canvas');c.width=N;c.height=N;const g=c.getContext('2d');g.drawImage(im,0,0,N,N);return g.getImageData(0,0,N,N).data;};
+  const fai=(a,b)=>{try{const N=256,mk=im=>{const c=document.createElement('canvas');c.width=N;c.height=N;const _bm=typeof ImageBitmap!=='undefined'&&im instanceof ImageBitmap,g=c.getContext('2d',_bm?{willReadFrequently:true}:undefined);if(_bm)g.imageSmoothingQuality='medium';/* [giro 1551] dal ritratto decodificato a parte: tela «da leggere» (niente attesa della scheda grafica in getImageData, misurato su Chrome 161) e riduzione 'medium', che rende la stessa maschera dell'<img> su Chrome 158 (0 byte diversi su 262.144) */g.drawImage(im,0,0,N,N);return g.getImageData(0,0,N,N).data;};
       const A=mk(a),B=mk(b),cv=document.createElement('canvas');cv.width=N;cv.height=N;const g=cv.getContext('2d'),O=g.createImageData(N,N);let cap=0;
       /* SOLO LA CALOTTA. Le texture differiscono anche in macchie piccole sul viso (sopracciglia, contorno degli occhi, narici, barba): lasciarle fuori dalla tinta
          faceva chiazze chiare sulle carnagioni scure e, in partita, occhi e narici neri (misurato sui primi piani). Resta «capelli» solo cio' che sta in una zona
@@ -1752,7 +1758,8 @@ function _maschera240(){try{const T=THREE;if(!_MASC240.u.value){const t=new T.Da
       for(let i=0,j=0;i<A.length;i+=4,j++){const v=(D[j]&&Zd[j]>0)?0:255;if(!v)cap++;O.data[i]=O.data[i+1]=O.data[i+2]=v;O.data[i+3]=255;}
       g.putImageData(O,0,0);const t=new T.CanvasTexture(cv);t.flipY=false;t.needsUpdate=true;_MASC240.u.value=t;_MASC240.cap=+(cap/(N*N)).toFixed(4);_MASC240.stato=2;}catch(_e){_MASC240.stato=3;}};
   const P=(typeof window!=='undefined'&&window.__CPM_TESTE237)||{},carica=v=>new Promise(res=>{const p=P[v];if(p&&p.complete&&p.naturalWidth>0)return res(p);const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='./assets/hair-colors/source-textures/HEAD_hair_'+v+'.png';});
-  Promise.all([carica('black'),carica('blond')]).then(([a,b])=>{if(a&&b)fai(a,b);else _MASC240.stato=3;});
+  const _bm1551=v=>{try{if(_g1551()&&typeof createImageBitmap==='function'&&typeof fetch==='function'){const p=P[v];const u=(p&&(p.currentSrc||p.src))||('./assets/hair-colors/source-textures/HEAD_hair_'+v+'.png');return fetch(u,{cache:'force-cache'}).then(r=>r.ok?r.blob():Promise.reject(0)).then(b=>createImageBitmap(b)).catch(()=>carica(v));}}catch(_e){}return carica(v);};
+  Promise.all([_bm1551('black'),_bm1551('blond')]).then(([a,b])=>{if(a&&b)fai(a,b);else _MASC240.stato=3;});
   return _MASC240.u;}catch(_e){return _MASC240.u;}}
 /* [giro 276 · riparazione di memoria-275, rosso window.__CPM_NO_G276] LA MASCHERA DEL VISO TRATTENEVA LA PARTITA SMONTATA. Dal giro 240 la
    maschera e' una texture di MODULO (una per pagina) passata allo shader della testa come uniform: il renderer della partita la carica e
@@ -6420,7 +6427,7 @@ function RigaCoppa666({c,color}){const n=(c.w&&(c.w.n||c.w.name))||"";
     <span style={{flex:1,color:c.me?TH.primary:TH.text,fontWeight:c.me?700:400}}>{n}{c.me?" 👈":""}</span>
     <span style={{color:TH.muted,fontSize:FS.caption}}>Coppa Nazionale</span>
   </div>);}
-function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell}){/* [7.432.0] farewell = ritiro ANNUNCIATO a inizio stagione: la fine stagione onora l'annuncio */
+function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,avvisi1548,onChiudiAvvisi1548}){/* [7.432.0] farewell = ritiro ANNUNCIATO a inizio stagione: la fine stagione onora l'annuncio */
   /* [giro 1296 · PO-1523] lo scorritore .cpm-scroll tiene 80 px in fondo per la barra delle schede, che qui non c'e': il piede fisso
      «Inizia stagione» si fermava 90 px sopra il bordo e sotto il tasto scorreva la fine stagione (misurato a 360/130%). Come la
      creazione (giro 401): il piede scende di quanto e' quel padding (resta l'area sicura, che il piede ha gia' sua). Rosso __CPM_NO_G1296. */
@@ -7004,6 +7011,19 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell}){
       {/* [giro 155 B12, collaudo 177: «Il giorno dell'addio» sotto la piega, dopo 7 fisarmoniche] il tasto che chiude la stagione
           (o la carriera) resta FISSO in fondo allo schermo, come il piede dell'analisi 217. Rosso __CPM_NO_G155_B12. */}
       <div data-cpm="fine155-piede" ref={_pie1296} style={_g155("B12")?{}:{position:"sticky",bottom:0,zIndex:5,paddingTop:SP.xl,paddingBottom:`calc(${SP.sm}px + env(safe-area-inset-bottom, 0px))`,background:"linear-gradient(to bottom,transparent 0,"+TH.bg+" "+SP.lg+"px)"/* [Voce nuova: KCC] la striscia piena tagliava di netto l'ultima card («Classifica finale» coperta): ora sfuma */}}>
+      {(avvisi1548&&avvisi1548.length>0)&&(/* [giro 1548 · PO-1775] gli avvisi della fine stagione tutti insieme, sopra il tasto */
+        <div data-cpm="avvisi1548" role="status" aria-live="polite" style={{background:TH.surface3,border:"1px solid "+TH.divider,borderLeft:"4px solid "+TH.primary,borderRadius:RAD.md,padding:"8px 6px 8px 12px",marginBottom:SP.sm,boxShadow:TH.el3}}>
+          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:SP.sm}}>
+            <div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:"0.08em",textTransform:"uppercase",color:TH.muted}}>{avvisi1548.length===1?"Un avviso":`${avvisi1548.length} avvisi`}</div>
+            {!notifBusy&&onChiudiAvvisi1548&&<button onClick={onChiudiAvvisi1548} aria-label="Chiudi gli avvisi" style={{minWidth:44,minHeight:44,border:"none",background:"transparent",color:TH.muted,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>✕</button>}
+          </div>
+          <div style={{maxHeight:"min(46vh, 420px)",overflowY:"auto",paddingRight:6}}>
+            {avvisi1548.map((a,i)=>{const m=String(a.msg).match(/^\s*((?:\p{Extended_Pictographic}|\p{Emoji_Presentation})(?:\uFE0F|\u200D(?:\p{Extended_Pictographic}|\p{Emoji_Presentation}))*)\s*/u);const ic=m?m[1]:"•",tx=m?String(a.msg).slice(m[0].length):String(a.msg);
+              return(<div key={i} data-cpm="avviso1548" style={{display:"flex",gap:SP.sm,alignItems:"flex-start",padding:"5px 0",borderTop:i?"1px solid "+TH.divider:"none"}}>
+                <span aria-hidden style={{width:22,flexShrink:0,textAlign:"center",fontSize:FS.small,lineHeight:1.35}}>{ic}</span>
+                <span style={{fontSize:FS.small,fontWeight:FW.semibold,color:TH.text,lineHeight:1.35,minWidth:0,overflowWrap:"anywhere"}}>{tx}</span></div>);})}
+          </div>
+        </div>)}
       {farewell&&onRetire?(
         <Btn onClick={onRetire} v="danger" fw disabled={!!notifBusy} style={{padding:"16px",fontSize:FS.bodyLg,marginTop:4,...(notifBusy?{opacity:.55}:{})}}>
           {notifBusy?"📣 Riepilogo in corso…":"🏁 Il giorno dell'addio →"}
