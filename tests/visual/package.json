@@ -991,6 +991,7 @@
     "moduli-112": "node moduli-112.mjs",
     "ripartenza-207": "node ripartenza-207.mjs",
     "ripartenza-piazzato": "node ripartenza-piazzato-27.mjs",
+    "ripartenza-1620": "CPM_DOPO1620=1 node ripartenza-piazzato-27.mjs",
     "ripartenza-235": "node ripartenza-235.mjs",
     "finta-257": "node finta-257.mjs",
     "titolo-110:rosso": "CPM_RED=1 node titolo-110-test.mjs",
