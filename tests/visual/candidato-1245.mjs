@@ -39,7 +39,7 @@ const m0 = await mis(); log('RIS apertura: home in', tHome, 'ms ·', JSON.string
 if (!/Nuova carriera/i.test(await testo())) prob.push('la home non mostra «Nuova carriera»');
 
 /* ── 2. creazione guidata: si clicca come un giocatore, si registra ogni schermata ── */
-const prioritari = /^(.{0,3}(Zona Mista|Prosegui|Prossimo|Vedi le offerte|Offerte)|Nuova carriera|Inizia|Crea|Conferma|Avanti|Continua|Prosegui|Accetta|Firma|Entra|Vai|Gioca|Ho capito|OK)/i;
+const prioritari = /^(.{0,3}(Risultati provino|Zona Mista|Prosegui|Prossimo|Vedi le offerte|Offerte)|Nuova carriera|Inizia|Crea|Conferma|Avanti|Continua|Prosegui|Accetta|Firma|Entra|Vai|Gioca|Ho capito|OK)/i;
 let dentro = false; let ultimo = '';
 for (let i = 0; i < 400 && !dentro; i++) {
   dentro = await page.evaluate(() => !!window.__CPM_CAREER).catch(() => false); if (dentro) break;
@@ -48,7 +48,7 @@ for (let i = 0; i < 400 && !dentro; i++) {
   const r = await page.evaluate((src) => { const re = new RegExp(src, 'i');
     for (const inp of document.querySelectorAll('input[type=text],input:not([type])')) { if (inp.offsetParent !== null && !inp.value) { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(inp, 'Prova Candidato'); inp.dispatchEvent(new Event('input', { bubbles: true })); } }
     const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null && !b.disabled);
-    const ok = bs.filter(b => !/^🔊|^🔇|Indietro|Annulla|Esci|Impostazioni|Elimina|Cancella|Importa|Esporta/i.test((b.textContent || '').trim())); const x = ok.find(b => re.test((b.textContent || '').trim())) || ok[0];
+    const ok = bs.filter(b => !/^🔊|^🔇|tabellino|Statistiche|Pagelle|Salienti|^1×|Indietro|Annulla|Esci|Impostazioni|Elimina|Cancella|Importa|Esporta/i.test((b.textContent || '').trim())); const x = ok.find(b => re.test((b.textContent || '').trim())) || ok[0];
     if (!x) return { esito: 'nessun-tasto', t: document.body.innerText.slice(0, 160) }; const lab = (x.textContent || '').trim().slice(0, 40); x.click(); return { esito: 'click', lab }; }, prioritari.source).catch(e => ({ esito: 'errore ' + e.message }));
   const tasti = await page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null && !b.disabled).map(b => (b.textContent || '').trim().slice(0, 26)).join(' | ')).catch(() => '');
   if (r.esito !== 'click' || r.lab !== ultimo || i % 20 === 0) log('PASSO', i, JSON.stringify(r), '· tasti:', tasti.slice(0, 220)); ultimo = r.lab; await sleep(1100);
