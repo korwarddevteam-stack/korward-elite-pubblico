@@ -3307,7 +3307,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const cineBusyRef=useRef(null);/* [7.461.0 direttiva PO «le azioni/scene/highlights possono prendersi anche piu' tempo»] IL RENDERER DICHIARA SE HA ANCORA QUALCOSA DA MOSTRARE. Il 7.460 aveva lasciato aperto, e portato al PO, un conflitto fra due sistemi: la finestra d'esito e' un `setTimeout` in tempo REALE mentre la catena cinematica (build-up → arco → post-arco) gira sul CLOCK DI SCENA, che `dt` tappa a 0.05 — a fps bassi, headless o telefono lento, il clock di scena avanza meno della meta' del reale e la finestra si chiudeva con l'arco ancora in volo, lasciando il pallone a meta' campo su un gol contato. La precedenza l'ha decisa il PO: e' la SCENA ad avere la precedenza. Qui il renderer scrive, ogni fotogramma, se build-up/arco/post-arco sono vivi; l'auto-avanzamento (r.~20360) non chiude finche' non ha finito. */
   const goalCelebRef=useRef(null);
   const [celebPlan,setCelebPlan]=useState(null);/* [7.371.0] il PIANO d'esultanza deciso alla conferma del gol */
-  const _celEndRef=useRef(0);/* [7.384.0] QUANDO l'esultanza finisce, in tempo reale: l'auto-avanzamento deve saperlo per non tagliarla */
+  const _celEndRef=useRef(0);const _celCk1560=useRef(null);/* [7.384.0] QUANDO l'esultanza finisce, in tempo reale: l'auto-avanzamento deve saperlo per non tagliarla */
   const _celKillRef392=useRef(null);/* [7.392.0] l'azzeramento DIFFERITO del piano: uno solo in volo, cosi' due gol ravvicinati non si spengono a vicenda */
   const celebRecentRef=useRef([]);/* [7.371.0] ultime esultanze della partita: se l'eroe segna due volte non rifa la stessa */
   /* [7.373.0 direttiva PO §14/§15 «gestire specificamente rigori e punizioni»] LA COSTRUZIONE DEL
@@ -3355,6 +3355,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
            follow-through del tiro prima di muovere qualsiasi cosa. */
         delay:0.38});
       try{_celEndRef.current=performance.now()+(0.38+_dur)*1000+300;}catch(_e84){}/* [7.384.0] vedi l'auto-avanzamento */
+      try{const _c60=cineBusyRef.current;_celCk1560.current={ck:(_c60&&typeof _c60.ck==='number')?_c60.ck+(0.38+_dur)+0.3:null,t0:performance.now(),need:(0.38+_dur)+0.3};}catch(_e60){}/* [giro 1560] la fine dell'esultanza anche in tempo di SCENA: vedi _avanza461 */
       if(typeof window!=="undefined"&&(_CPM_TEST||_SIT_TEST)){try{window.__CPM_CELEB={ctx:_ctx,pick:_pick.id,dur:_dur,coro:_coro637,gesto:_gst637};}catch(_e){}}
     }catch(_e){}
   },[]);// eslint-disable-line
@@ -12198,6 +12199,19 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             _avanza461._d4=1;}
           else{const _min282=(_g282&&_avanza461._q282)?1600:1400;
             if(Date.now()-_r<_min282){_avanza461._d4=1;t2=setTimeout(_avanza461,_min282-(Date.now()-_r));return;}}}}catch(_e95){}
+      /* [giro 1560 PO-1787, rosso __CPM_NO_G1560] L'ESULTANZA NON SI TAGLIA SUL TELEFONO LENTO. MISURATO (partita vera seme 505, giorno,
+         volée sul corner, «jump_arms_up» da 2,8 s, banco a pochi fotogrammi al secondo): il pallone entra in rete tardi in tempo di
+         parete, l'attesa del gol (7.163: tre tentativi da 1,9 s) si esaurisce e chiama questo avanzamento DIRETTAMENTE, senza l'attesa
+         dell'esultanza del 7.384 (che sta solo sul ramo principale e conta in tempo di parete). La festa partiva e la scena si chiudeva
+         dopo 25-31 fotogrammi, con la camera ancora a 20 u: l'eroe un puntino sotto la porta. Ora OGNI chiusura automatica passa di qui:
+         se c'e' un'esultanza armata da meno di 14 s reali, si aspetta che abbia avuto i suoi secondi di SCENA (orologio ck del renderer,
+         giro 229) e di parete. A 20 fotogrammi al secondo e oltre scena e parete coincidono. Lo skip manuale resta libero. */
+      try{const _q60=_celCk1560.current;
+        if(_q60&&_q60.ck!=null&&!window.__CPM_NO_G1560&&((!_CPM_TEST&&!_SIT_TEST)||window.__CPM_REALWAIT)&&performance.now()-_q60.t0<14000){
+          const _c60=cineBusyRef.current,_sc60=(_c60&&typeof _c60.ck==='number')?(_q60.ck-_c60.ck)*1000:0,_w60=(_celEndRef.current||0)-performance.now();
+          if(_sc60>80||_w60>80){t2=setTimeout(_avanza461,Math.min(180,Math.max(40,_sc60,_w60)));return;}}
+        if(_q60&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)&&performance.now()-_q60.t0<20000){const _c60=cineBusyRef.current;
+          window.__CPM_G1560={parete:Math.round(performance.now()-_q60.t0),scena:(_q60.ck!=null&&_c60&&typeof _c60.ck==='number')?+(_c60.ck-(_q60.ck-_q60.need)).toFixed(2):null,serve:+_q60.need.toFixed(2)};}}catch(_e60){}
       handleContinue();
     };
     const t=setTimeout(()=>{

@@ -1603,7 +1603,8 @@
     "telecronaca-1545": "node telecronaca-1545.mjs",
     "barra-1547": "node barra-1547.mjs",
     "targhetta-1449": "node targhetta-1449.mjs && CPM_ROSSO=1 node targhetta-1449.mjs",
-    "avvisi-1548": "node avvisi-1548.mjs"
+    "avvisi-1548": "node avvisi-1548.mjs",
+    "esultanza-lenta-1560": "node esultanza-lenta-1560.mjs && CPM_ROSSO=1 node esultanza-lenta-1560.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
