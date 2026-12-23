@@ -54,7 +54,7 @@ for (const nome of scelte) {
       if (taglio) S.tagli++;
       const visti = new Set();
       scene.traverse(o => { if (!o.isSkinnedMesh || !o.skeleton) return; let vis = true; for (let p = o; p; p = p.parent) if (!p.visible) { vis = false; break; } const sk = o.skeleton; if (visti.has(sk)) return; visti.add(sk);
-        for (const bn of sk.bones) { if (!RE.test(bn.name)) continue; const k = bn.uuid; const q = bn.quaternion; const pv = prev.get(k);
+        for (const bn of sk.bones) { if (!RE.test(bn.name)) continue; const k = bn;/* [mani e fluidita' 23/12] chiave = l'osso stesso: nella presentazione corpi diversi hanno ossa con lo stesso uuid (misurato: 38 gradi = la differenza fra le teste di due giocatori, non uno scatto) */ const q = bn.quaternion; const pv = prev.get(k);
           if (pv && vis && !taglio && pv.f === S.fot - 1) { const dot = Math.min(1, Math.abs(pv.x * q.x + pv.y * q.y + pv.z * q.z + pv.w * q.w)); const deg = 2 * Math.acos(dot) * 57.2958; const v = deg / dt; S.misure++;
             if (deg > 25 && v > 900) { S.scatti++; if (S.peggio.length < 12 || deg > S.peggio[S.peggio.length - 1].deg) { S.peggio.push({ osso: bn.name, deg: +deg.toFixed(1), v: Math.round(v), dt: +dt.toFixed(3), f: S.fot, clip: clipDi(sk) }); S.peggio.sort((a, b) => b.deg - a.deg); S.peggio.length = Math.min(12, S.peggio.length); } } }
           prev.set(k, { x: q.x, y: q.y, z: q.z, w: q.w, f: S.fot }); } }); };
