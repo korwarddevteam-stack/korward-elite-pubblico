@@ -1,4 +1,4 @@
-# Braccia nelle altre scene 3D (giri 1610-1612 · PO-1837/1838/1839)
+# Braccia nelle altre scene 3D (giri 1610-1613 · PO-1837/1838/1839/1840)
 
 Richiesta di Antonio, 23/12: «mi raccomando alle scene 3D, al movimento del braccio e relativa posizione umana, in molte scene sembrano controrcersi».
 Scene: ritiro, autografi, parata, festa, spogliatoio (la premiazione e la partita sono di altri thread).
@@ -22,7 +22,15 @@ Strumento: `tests/visual/braccia-passi-1610.mjs`, stesse righe di `braccia-cens-
 - Misura (ritiro, file trattenuti 2,5 s): 22 fotogrammi, fino a 3 visi insieme → 0. Rosso `__CPM_NO_G1612`.
 - Foto: `volto-1612-prima-dopo-412.jpg`.
 
-## Controlli
+## 1613 · Autografi: mani sulla faccia e sciarpe come tavole (src/12 `_mani1613`, src/16 `_sciarpa1613`)
+- Sciarpa: due assi rigide agganciate con gli assi dell'osso del collo, di traverso davanti ai volti (156 letture storte su 156 → 0). Ora e' una
+  striscia a bande coi colori del club, sulle quote misurate del petto, che segue il busto.
+- Applauso: due clip battono le mani davanti alla bocca. `_spalle146` ha un terzo argomento facoltativo che abbassa le due mani davanti al petto
+  quando sono vicine; lo usano solo gli autografi (partita e altre scene identiche). Letture con le mani sulla faccia 209 → 47 (resta la clip che alza la mano).
+- Guardiano `autografi-1613`, rosso `__CPM_NO_G1613`. Foto: `autografi-1613-prima-dopo-412.jpg`.
+- Verdi: autografi-1613, autografi-1023, autografi-1184, spalle-146, mappa-unica, check-src.
+
+## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
 passi-1029: bracci verdi buoni (1,9%), i bracci rossi non cadono abbastanza sul banco; gia' segnalato debole sulla base prima di questi giri.

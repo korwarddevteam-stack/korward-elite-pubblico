@@ -12489,6 +12489,28 @@ function _aut1184(o){const {T,scene,piazzale,muro,vetro,porta,homeHex,escludi}=o
     per.forEach(Li=>{if(Li.length<2)return;const s=Li[0].material;const m=new T.Mesh(fondi(Li),new T.MeshStandardMaterial({vertexColors:true,roughness:s.roughness,metalness:s.metalness,emissive:s.emissive.clone(),side:s.side}));m.userData.s1184u=1;scene.add(m);W.chiamateUnite++;});
     if(luci.length>1){const m=new T.Mesh(fondi(luci),new T.MeshBasicMaterial({vertexColors:true}));m.userData.s1184u=1;scene.add(m);W.chiamateUnite++;}}
   try{window.__CPM_AUT1184=W;}catch(_e){}return W;}
+/* [giro 1613 · PO-1840, Antonio 23/12 «al movimento del braccio e relativa posizione umana, in molte scene sembrano contorcersi»] AUTOGRAFI DA VICINO.
+   (a) LA SCIARPA. Era un anello con due assi rigide agganciate al collo con gli assi dell'osso, che non sono quelli del corpo: i capi stavano
+       di traverso davanti alla faccia come due tavole. Ora e' una striscia sola che gira dietro il collo e scende sul petto, coi colori del club a
+       bande; le quote (dal collo, in metri) sono misurate sul petto dei corpi vestiti e la striscia segue il petto (spine_03), non la testa.
+   (b) L'APPLAUSO. Le clip di applauso battono le mani all'altezza della bocca (0,28 larghezze di spalle sopra le spalle): da vicino la gente si
+       copriva la faccia. _petto1613 dice a _spalle146 quali clip riportare davanti al petto (src/12); «clap twice hand up»
+       resta com'e': fra un battito e l'altro alza la mano, e abbassarla le storce il braccio. Rosso window.__CPM_NO_G1613. */
+function _g1613(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1613);}
+function _petto1613(nome){return _g1613()&&(nome==='rohr-standing-clapping'||nome==='rohr-clapping-hands-up')?1:0;}
+function _sciarpa1613(av,c1,c2){try{const T=THREE;let ch=null,nk=null;av.traverse(o=>{if(!o.isBone)return;if(!ch&&o.name==='spine_03')ch=o;if(!nk&&o.name==='neck_01')nk=o;});if(!ch||!nk)return false;
+  /* mezza striscia, dal capo sinistro alla nuca: [di lato, in su, avanti, normale di lato, in su, avanti] rispetto alla base del collo */
+  const M=[[0.075,-0.37,0.150,0,0,1],[0.076,-0.27,0.162,0,0,1],[0.078,-0.17,0.156,0,0.1,1],[0.082,-0.09,0.126,0.1,0.35,1],[0.086,-0.03,0.088,0.3,0.6,0.8],[0.088,0.015,0.040,0.7,0.7,0.35],[0.082,0.038,-0.010,0.9,0.5,-0.1],[0.056,0.052,-0.052,0.65,0.4,-0.7],[0,0.058,-0.070,0,0.3,-1]];
+  const L=M.concat(M.slice(0,-1).reverse().map(a=>[-a[0],a[1],a[2],-a[3],a[4],a[5]])),pos=new T.CatmullRomCurve3(L.map(a=>new T.Vector3(a[0],a[1],a[2]))),nor=new T.CatmullRomCurve3(L.map(a=>new T.Vector3(a[3],a[4],a[5])));
+  const N=44,P=[],C=[],I=[],t=new T.Vector3(),n=new T.Vector3(),w=new T.Vector3(),p=new T.Vector3(),q=new T.Vector3(),col=[new T.Color(c1),new T.Color(c2)];
+  const S=[[-1,0],[-0.55,1],[0.55,1],[1,0]];/* sezione: bordo, dorso, dorso, bordo */
+  for(let i=0;i<N;i++){const c=col[Math.floor(i/4)%2],b0=P.length/3;for(const k of [i,i+1]){const u=k/N;pos.getPoint(u,p);pos.getTangent(u,t);nor.getPoint(u,n);n.addScaledVector(t,-n.dot(t)).normalize();w.crossVectors(t,n).normalize();
+      const l=Math.abs(u-0.5)*2,hw=0.026+0.012*l;for(const [a,h] of S){q.copy(p).addScaledVector(w,a*hw).addScaledVector(n,h*0.011);P.push(q.x,q.y,q.z);C.push(c.r,c.g,c.b);}}
+    for(let k=0;k<3;k++){const a=b0+k,b=a+1,d=a+4,e=a+5;I.push(a,d,b,b,d,e);}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();
+  const me=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:0.95,side:T.DoubleSide}));me.userData.sciarpa1023=true;me.userData.sciarpa1613=true;
+  av.updateMatrixWorld(true);const mv=new T.Matrix4(),o=new T.Vector3().setFromMatrixPosition(nk.matrixWorld),qa=new T.Quaternion();av.getWorldQuaternion(qa);mv.compose(o,qa,new T.Vector3(1,1,1));
+  me.matrixAutoUpdate=false;me.matrix.copy(ch.matrixWorld).invert().multiply(mv);ch.add(me);return true;}catch(_e){return false;}}
 function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gradino=2,onFoto}){
   const ref=React.useRef(null);const fotoCb=React.useRef(onFoto);fotoCb.current=onFoto;
   React.useEffect(()=>{
@@ -12589,7 +12611,8 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
         stato.maglie.push(null);stato.vestiti.push({tuta:col});
         const fb=(typeof figurina240==='function')?figurina240(b,'tifoso1023|'+seme+'|'+(i%6),'autografi-883','tifoso'):null;if(fb)stato.figBambini++;
         else{try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('autografi1023/'+seme+'/'+i)):null;if(ap)cgCapelli142(b,ap);}catch(_e){}b.userData.chi240={nome:null,ruolo:'tifoso'};}
-        if(i%2===0){/* la sciarpa del club: un anello al collo e i due capi che pendono sul petto */
+        if(i%2===0&&_g1613()){if(_sciarpa1613(b,homeHex,awayHex))stato.sciarpe++;}
+        else if(i%2===0){/* la sciarpa del club: un anello al collo e i due capi che pendono sul petto */
           const g=new T.Group();const sc=new T.Mesh(new T.TorusGeometry(0.075,0.028,6,16),new T.MeshStandardMaterial({color:homeHex,roughness:0.95}));sc.rotation.x=Math.PI/2;g.add(sc);
           [-0.045,0.045].forEach((x,k)=>{const c=new T.Mesh(new T.BoxGeometry(0.06,0.3,0.018),new T.MeshStandardMaterial({color:k?awayHex:homeHex,roughness:0.95}));c.position.set(x,-0.17,0.075);g.add(c);});
           if(attacca(b,'neck_01',g,[0,0,0]))stato.sciarpe++;g.userData.sciarpa1023=true;}
@@ -12639,7 +12662,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
         sposta(eroe,0,0,0);suona(eroe,CLIP_FOTO_EROE,0.9,0.2);tavolo991.forEach(m=>{m.visible=false;});stato.clipEroe.push(eroe.clip);
         if(_g1023()){sposta(eroe,0,0.15,0);bimbi.forEach((u,k)=>{const p=F1023[k%F1023.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.7);suona(u,FE1023[k%FE1023.length],0.8+R(120+k)*0.3,R(130+k)*1.5);});}
         else bimbi.forEach((u,k)=>{const p=FOTO[k%FOTO.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.6);suona(u,FESTA[k%FESTA.length],0.8+R(120+k)*0.3,R(130+k)*1.5);});}
-      for(const u of uomini){u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}if(_g991())aTerra(u);}
+      for(const u of uomini){u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av),null,_petto1613(u.clip));}catch(_e){}}if(_g991())aTerra(u);}
       const C=CAM[fase],t0=fase==='fila'?0:FASE883,t1=fase==='fila'?FASE883:DURATA883,k=Math.max(0,Math.min(1,(el-t0)/(t1-t0))),e=k*k*(3-2*k);
       cam.position.set(C.a[0]+(C.b[0]-C.a[0])*e,C.a[1]+(C.b[1]-C.a[1])*e,C.a[2]+(C.b[2]-C.a[2])*e);cam.lookAt(C.g[0],C.g[1],C.g[2]);
       _antiZ1241(scene,'autografi',renderer);renderer.render(scene,cam);stato.fotogrammi=fot;

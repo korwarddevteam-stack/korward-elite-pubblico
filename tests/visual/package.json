@@ -1507,6 +1507,7 @@
     "passi-cer-prova": "node passi-riserva-1345.mjs; CPM_BLOCCA=cgtrader-review node passi-riserva-1345.mjs",
     "teste-norma-1505": "node teste-norma-1505.mjs",
     "braccia-1580": "node braccia-1580.mjs",
+    "autografi-1613": "node autografi-1613.mjs",
     "volto-1612": "node volto-1612.mjs",
     "braccia-1610": "node braccia-1610.mjs",
     "braccia-passi-1610": "node braccia-passi-1610.mjs",
