@@ -8109,7 +8109,7 @@ const INTERVIEW_QS=[
   {tone:"umile",txt:"Imparando ogni giorno. Il professionismo ti insegna molto in poco tempo.",ef:{m:3,p:4,t:8}},
 ]},
 // === WIN - extra ===
-{ctx:["win","good_form"],q:"Con questa forma smagliante, il mercato estivo si scalda. Ne sei consapevole?",a:[
+{ctx:["win","good_form"],cond:p=>!(typeof addio1514==="function"&&addio1514(p))/* [giro 1514c] niente mercato nella stagione d'addio */,q:"Con questa forma smagliante, il mercato estivo si scalda. Ne sei consapevole?",a:[
   {tone:"diplomatico",txt:"Non ne so nulla. Sono concentrato su {club} e sulla stagione. Il resto non esiste.",ef:{m:4,p:5,t:6,v:0.10}},
   {tone:"diretto",txt:"L'interesse è logico quando giochi così. Ma ora sono qui e voglio vincere qualcosa.",ef:{m:7,p:7,t:-4,v:0.20}},
   {tone:"umile",txt:"Penso solo al prossimo allenamento. Il mercato è lontano. Ora c'è solo {club}.",ef:{m:3,p:4,t:7,v:0.05}},

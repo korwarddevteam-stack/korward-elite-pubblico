@@ -35,7 +35,7 @@ async function braccio(rosso) {
     let D = null; try { const row = { n: 'Italia', pt: 15 }; const orig = window.classifica440; window.classifica440 = () => [row]; D = ptQual1514({ cammino440: c }, { type: 'Europeo', qualPts: 7 }); window.classifica440 = orig; } catch (e) { D = 'err ' + e.message; }
     const E = saluto437({ arch: 'mentore', tipo: 'ritiro', eta: 31, te: 34 }), E2 = saluto437({ arch: 'mentore', tipo: 'ritiro', eta: 36, te: 30 });
     const pA = { proStatus: 'pro', season: 3, retireAnnounced: 3, ovr: 85, value: 20, coachTrust: 80 };
-    const EV = WEEKLY_EVENTS.filter(e => /Notizia bomba: un grande club|vuole rinnovarti prima|Osservatori stranieri in tribuna|proposta da 15M/.test(e.txt || ''));
+    const EV = WEEKLY_EVENTS.filter(e => /Notizia bomba: un grande club|vuole rinnovarti prima|Osservatori stranieri in tribuna|proposta da 15M/.test(e.txt || '')).concat(INTERVIEW_QS.filter(q => /il mercato estivo si scalda/.test(q.q || '')));
     const G = { n: EV.length, ok: EV.filter(e => e.cond && e.cond(pA)).length, prima: EV.filter(e => !e.cond || e.cond({ ...pA, retireAnnounced: null })).length };
     const snap = window.__CPM_CAREER.snapshot() || {}; const log = (snap.log || []).join(' | ');
     return { G, E, E2, fontana: ruolo('Ibrahim Fontana'), carbone: ruolo('Valerio Carbone'), B, D, richiama: /Il presidente ti richiama|scade a fine stagione/.test(log), addio: addio1514(snap), w: snap.week };
@@ -49,7 +49,7 @@ const vA = V.r.fontana === 'ex_capitano' && V.r.carbone === 'mentore', rA = R.r.
 const vB = !/aspettano quattro/.test(V.r.B) && /la fascia/.test(V.r.B) && /gia' fatta/.test(V.r.B), rB = /aspettano quattro imprese/.test(R.r.B);
 const vC = V.r.addio === true && V.r.richiama === false, rC = R.r.richiama === true;
 const vD = V.r.D === 15, rD = R.r.D === 7;
-const vG = V.r.G.n === 4 && V.r.G.ok === 0 && V.r.G.prima === 4, rG = R.r.G.ok === 4;
+const vG = V.r.G.n === 5 && V.r.G.ok === 0 && V.r.G.prima === 5, rG = R.r.G.ok === 5;
 const vE = !/ti ho insegnato/.test(V.r.E) && /ti ho insegnato/.test(V.r.E2), rE = /ti ho insegnato/.test(R.r.E);
 const SRC16 = fs.readFileSync(new URL('../../src/16-scene-3d-cerimonie.jsx', import.meta.url), 'utf8');
 const vF = /retireAnnounced===\(player\.season\|\|season\)[^?]*\?"Questa stagione i premi sono andati ad altri\. Era l'ultima/.test(SRC16);

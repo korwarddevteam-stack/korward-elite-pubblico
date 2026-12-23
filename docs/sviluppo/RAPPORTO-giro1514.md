@@ -66,3 +66,10 @@ correzioni si vedono in gioco («Vincenzo Terzi si ritira a 34 anni · «Smetto.
    Le voci col procuratore avevano gia' `_mktOk`.
 testi-1514 ha il braccio G (verde 0 voci su 4, rosso 4 su 4). Verdi: mercato-621, mercato-635, voci-1395, career-critical,
 test:logic, save-compat, lingua-1426.
+
+## 1514c — ultima coppia di carriere
+Due carriere nuove (FC Zebre dai 31 a 35 con fascia per merito; FC Felsineo dai 33 a 35): corretti in gioco ex capitano, sfide,
+saluti, niente rinnovo ne' voci di mercato nell'addio. Un solo testo ancora contro i fatti: dopo una vittoria a 35 anni, addio
+annunciato, il giornalista chiede «Con questa forma smagliante, il mercato estivo si scalda. Ne sei consapevole?». Ora la domanda
+(src/07 INTERVIEW_QS) non esce nella stagione d'addio; testi-1514 braccio G conta 5 testi. Verdi: testi-1514, domande-1352,
+interviste-211. Il blocco veterani si chiude qui: la seconda coppia di carriere non ha trovato altre famiglie.
