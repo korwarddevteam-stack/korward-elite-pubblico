@@ -34423,7 +34423,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               }
               if(_f>=1&&_u>=1.35){const _e=Math.min((_u-1.35)/0.6,1);
                 if(_km._aL&&_km._aR){
-                  if(_k.scored){_km._aL.rotation.x=-2.2*_e;_km._aR.rotation.x=-2.2*_e;_km.position.y=Math.abs(Math.sin(_u*6))*0.18*_e;}
+                  if(_k.scored){_km._aL.rotation.x=-2.2*_e;_km._aR.rotation.x=-2.2*_e;_km.position.y=(_km._glbDriven&&!(typeof window!=='undefined'&&window.__CPM_NO_G1348))?0:Math.abs(Math.sin(_u*6))*0.18*_e;/* [giro 1348 PO-1575, rosso braccia-704 del treno grande 51155370941] MISURATO (trappola sulla quota dell'eroe nella serie): dopo il suo rigore segnato l'eroe saltellava fino a 0,18 u, ma col corpo 3D le braccia alzate qui sono del manichino nascosto: a schermo il corpo nella idle rimbalzava a braccia giu' (suola a 0,095). Col corpo 3D la quota resta a terra, come al giro 482. Rosso __CPM_NO_G1348. */}
                   else{if(_km._hd)_km._hd.rotation.x=-0.8*_e;}
                 }
               }

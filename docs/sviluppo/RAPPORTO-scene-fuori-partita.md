@@ -208,3 +208,13 @@ partita-vera, catena completa. Il corpo con la testa `Head` riceve ora anche le 
 dribbling, esultanze): da guardare dal vivo coi corpi di riserva.
 
 Foto: `giri/scene-fuori-partita/giro1347-riserva-scambio-prima-dopo-412.jpg`.
+
+## Giro 1348 · PO-1575 — rosso braccia-704 del treno grande: l'eroe saltellava dopo il suo rigore
+
+**Rosso:** braccia-704 verde KO sul treno (corsa 51155370941) e anche sul banco: quota dell'eroe 0,167-0,18 u nella serie dei rigori
+(limite 0,05). **Causa misurata** (trappola sulla quota dell'eroe, sorgente: il blocco della serie in src/12): dopo il rigore segnato
+il tiratore fa il saltello procedurale (0,18 u) a braccia alzate; col corpo 3D le braccia sono del manichino nascosto, a schermo il
+corpo nella idle rimbalza a braccia giù (suola a 0,095). **Correzione:** col corpo 3D (`_glbDriven`) la quota resta a terra, come al
+giro 482. Rosso `__CPM_NO_G1348`. **Guardiano:** braccia-704 ha un terzo braccio (dopo i primi due: tre pagine insieme facevano
+scadere la scelta) che col rosso 1348 deve rivedere il saltello: verde quota 0,018 · rosso 0,13. Nessuna foto: il difetto è un
+movimento verticale di 18 cm, il numero lo dice meglio di un fotogramma.
