@@ -9870,7 +9870,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:4}}>Proposta del club</div>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                   <div>
-                    <div style={{fontSize:FS.body,fontWeight:800,color:TH.txGreen}}>{annK(baseWage)} / anno</div>
+                    <div data-cpm-base1608={baseWage} style={{fontSize:FS.body,fontWeight:800,color:TH.txGreen}}>{annK(baseWage)} / anno</div>{/* [giro 1608] l'importo esatto per il guardiano presidente-1008: col pavimento del rinnovo (1518) le offerte superano il milione e «1 mln» arrotonda di ±5% */}
                     <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{baseDuration} ann{baseDuration===1?"o":"i"} · {annK(baseWage)}/anno{player.hasAgent&&<span style={{color:TH.accentText}}> → +15% agente</span>}</div>{/* [7.36.1] solo annuale */}
                     {step!=="refused"&&rigaRinnovo1008(player)&&<div data-cpm="rinnovo1008" style={{fontSize:FS.caption,color:TH.text,marginTop:4,lineHeight:1.4}}>{rigaRinnovo1008(player)}</div>}{/* [giro 1008] il perche' dell'offerta */}
                   </div>
