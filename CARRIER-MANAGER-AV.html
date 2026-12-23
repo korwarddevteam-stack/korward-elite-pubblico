@@ -69139,6 +69139,20 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
   const[copia331,setCopia331]=useState(null);
   const[confirmDel,setConfirmDel]=useState(null);
   const[crediti238,setCrediti238]=useState(false);/* [PO-238] */
+  /* [giro 1535 · PO-1762] col testo grande (200%) la testata col logo cresceva fino a 700 px e «Continua» finiva SOTTO la barra in basso
+     (845-898 px, barra da 847): la schermata d'avvio non diceva come entrare. Se il tasto principale (Continua, o la prima «Nuova
+     carriera») non e' a vista e scoperto, la testata si stringe: logo su una riga, meno margine sotto. Col testo normale non cambia
+     niente (il tasto e' a vista). Si rimisura solo a finestra cambiata. Rosso __CPM_NO_G1535. */
+  const rad1535=React.useRef(null);const[stretto1535,setStretto1535]=useState(false);
+  React.useLayoutEffect(()=>{if(window.__CPM_NO_G1535||stretto1535)return;let vivo=true;
+    const misura=()=>{try{if(!vivo)return;const r=rad1535.current;if(!r)return;const b=r.querySelector('[data-main1535]')||[...r.querySelectorAll('button')].find(x=>/nuova carriera/i.test(x.textContent||''));if(!b)return;
+      const q=b.getBoundingClientRect();if(q.height<1)return;const H=window.innerHeight||0;
+      /* la barra in basso: l'antenato fisso dell'elemento a 30 px dal fondo (le sovrapposizioni d'apertura non contano: si guarda la geometria) */
+      let fondo=H;try{let e=document.elementFromPoint((window.innerWidth||0)/2,H-30);while(e&&e!==document.body){const ps=getComputedStyle(e).position;if(ps==="fixed"||ps==="sticky"){const tp=e.getBoundingClientRect().top;if(tp>H*0.5){fondo=Math.min(fondo,tp);break;}}e=e.parentElement;}}catch(_n){}
+      if(q.bottom>fondo-2)setStretto1535(true);}catch(_e){}};
+    const t=setTimeout(misura,350);const t2=setTimeout(misura,1500);return()=>{vivo=false;clearTimeout(t);clearTimeout(t2);};},[stretto1535,slots]);
+  React.useEffect(()=>{const f=()=>setStretto1535(false);window.addEventListener("resize",f);return()=>window.removeEventListener("resize",f);},[]);
+  const _s1535=stretto1535&&!window.__CPM_NO_G1535;
   const fmtDate=ts=>ts?new Date(ts).toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}):"–";
   useEffect(()=>{
     const onKey=e=>{
@@ -69162,7 +69176,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
   const hasAny=slots.some(Boolean);
   const allFull=slots.every(Boolean);// card di sovrascrittura solo quando non c'è alcuno slot vuoto
   return(
-    <div className={piena114()/* [giro 114 G184-04] menu iniziale a schermata piena */+" cpm-home284"/* [giro 284 PO-542] colonna della Home da PC: regole in src/19, solo da 900 px */} style={{width:"100%"}}>
+    <div ref={rad1535} data-stretto1535={_s1535?"1":undefined} className={piena114()/* [giro 114 G184-04] menu iniziale a schermata piena */+" cpm-home284"/* [giro 284 PO-542] colonna della Home da PC: regole in src/19, solo da 900 px */} style={{width:"100%"}}>
       {confirmDel!==null&&(
         <Modal open dismissable={false} width={340} style={{textAlign:"center"}}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
             <div style={{fontSize:FS.h,marginBottom:8}}>🗑️</div>
@@ -69180,9 +69194,9 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
         <div aria-hidden style={{position:"absolute",inset:0,background:"radial-gradient(130% 85% at 84% -12%,rgba(255,255,255,0.22),transparent 55%)"}}/>
         <div aria-hidden style={{position:"absolute",left:-30,bottom:-40,width:180,height:180,borderRadius:"50%",border:"18px solid rgba(255,255,255,0.05)"}}/></>}
         <VersioneTestata269 col="rgba(255,255,255,0.85)" style={{position:"absolute",top:9,right:12,zIndex:1}}/>
-        <div style={{position:"relative",textAlign:"center",padding:_homeStadio()?"34px 20px 128px":"28px 20px 24px"}}>
+        <div style={{position:"relative",textAlign:"center",padding:_s1535?"44px 12px 16px"/* sotto la versione, che col testo grande arriva al logo */:_homeStadio()?"34px 20px 128px":"28px 20px 24px"}}>
           <div className="lrise" style={{display:"inline-block",marginBottom:11,lineHeight:0}}>
-            <svg width={_homeStadio()?68:60} height={_homeStadio()?68:60} viewBox="0 0 100 100" style={{filter:_homeStadio()?"drop-shadow(0 0 18px rgba(232,180,74,0.45)) drop-shadow(0 6px 16px rgba(0,0,0,0.5))":"drop-shadow(0 6px 16px rgba(0,0,0,0.35))"}}>
+            <svg width={_s1535?40:_homeStadio()?68:60} height={_s1535?40:_homeStadio()?68:60} viewBox="0 0 100 100" style={{filter:_homeStadio()?"drop-shadow(0 0 18px rgba(232,180,74,0.45)) drop-shadow(0 6px 16px rgba(0,0,0,0.5))":"drop-shadow(0 6px 16px rgba(0,0,0,0.35))"}}>
               <rect className="lb lb1" x="24" y="46" width="15" height="26" rx="7" fill="#fff"/>
               <rect className="lb lb2" x="43" y="36" width="15" height="36" rx="7" fill="#fff"/>
               <rect className="lb lb3" x="62" y="24" width="15" height="48" rx="7" fill="#fff"/>
@@ -69190,8 +69204,8 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
             </svg>
           </div>
           <div {...(_g401()?{role:"heading","aria-level":1,"aria-label":"Korward Elite","data-cpm":"home401-titolo"}:{})} style={{display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",lineHeight:1}}>
-            <span style={{fontFamily:"'Barlow','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif",fontWeight:900,fontSize:_homeStadio()?46:40,letterSpacing:.5,color:"#fff",textShadow:_homeStadio()?"0 2px 14px rgba(0,0,0,0.75), 0 0 28px rgba(255,244,208,0.18)":"0 2px 8px rgba(0,0,0,0.3)",lineHeight:1}}>K<span style={{fontSize:_homeStadio()?36:31,verticalAlign:"baseline"}}>⚽</span>rward</span>
-            <span style={{fontFamily:"'KWScript','Segoe Script','Snell Roundhand','Apple Chancery',cursive",fontWeight:400,fontSize:_homeStadio()?34:30,letterSpacing:1,color:TH.goldText,textShadow:_homeStadio()?"0 2px 10px rgba(0,0,0,0.8), 0 0 18px rgba(232,180,74,0.35)":"0 2px 8px rgba(0,0,0,0.3)",marginTop:0,lineHeight:1}}>Elite</span>
+            <span style={{fontFamily:"'Barlow','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif",fontWeight:900,fontSize:_s1535?26:_homeStadio()?46:40,letterSpacing:.5,whiteSpace:_s1535?"nowrap":undefined,color:"#fff",textShadow:_homeStadio()?"0 2px 14px rgba(0,0,0,0.75), 0 0 28px rgba(255,244,208,0.18)":"0 2px 8px rgba(0,0,0,0.3)",lineHeight:1}}>K<span style={{fontSize:_homeStadio()?36:31,verticalAlign:"baseline"}}>⚽</span>rward</span>
+            <span style={{fontFamily:"'KWScript','Segoe Script','Snell Roundhand','Apple Chancery',cursive",fontWeight:400,fontSize:_s1535?20:_homeStadio()?34:30,letterSpacing:1,color:TH.goldText,textShadow:_homeStadio()?"0 2px 10px rgba(0,0,0,0.8), 0 0 18px rgba(232,180,74,0.35)":"0 2px 8px rgba(0,0,0,0.3)",marginTop:0,lineHeight:1}}>Elite</span>
           </div>
           {_homeStadio()?<div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:SP.sm,margin:"12px 0 4px"}}><span aria-hidden="true" style={{flex:"0 1 28px",minWidth:8,height:1,background:"linear-gradient(90deg,transparent,"+TINTE.oro+")"}}/><p style={{color:"rgba(255,255,255,0.92)",fontSize:FS.caption,margin:0,letterSpacing:1.6,whiteSpace:"normal",textAlign:"center",minWidth:0,textTransform:"uppercase",fontWeight:FW.black,textShadow:"0 1px 6px rgba(0,0,0,0.8)"}}>Simulatore di carriera calcistica</p><span aria-hidden="true" style={{flex:"0 1 28px",minWidth:8,height:1,background:"linear-gradient(90deg,"+TINTE.oro+",transparent)"}}/></div>
           :<p style={{color:"rgba(255,255,255,0.86)",fontSize:FS.caption,margin:"8px 0 3px",letterSpacing:2,textTransform:"uppercase",fontWeight:FW.black}}>Simulatore di carriera calcistica</p>}
@@ -69235,7 +69249,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
                 <OvrRing value={s.ovr} size={40}/>
               </div>
               <div style={{display:"flex",flexDirection:"column",gap:5,flexShrink:0,marginLeft:"auto"}}>
-                <Btn onClick={()=>onLoad(i)} v="primary" style={{padding:"8px 14px",fontSize:FS.body}}>{s.retired?"🏛️ Rivivi il finale →":"Continua →"}</Btn>
+                <Btn data-main1535={i===slots.findIndex(Boolean)?"1":undefined} onClick={()=>onLoad(i)} v="primary" style={{padding:"8px 14px",fontSize:FS.body}}>{s.retired?"🏛️ Rivivi il finale →":"Continua →"}</Btn>
                 <button onClick={()=>setConfirmDel(i)} style={{padding:_tocco292()?"13px":"5px",borderRadius:RAD.xs,border:"1px solid "+TH.cardBorder,background:"transparent",cursor:"pointer",color:TH.faint,fontSize:FS.caption}}>🗑️ Elimina</button>
               </div>
             </div>
