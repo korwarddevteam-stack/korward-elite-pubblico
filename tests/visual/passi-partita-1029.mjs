@@ -42,7 +42,13 @@ await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 }
 try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
 await page.evaluate(() => window.__CPM_CAREER.playMatch());
 let auto = false, fotoFatta = false; const t0 = Date.now(), fasi = []; let ult = '';
-while (Date.now() - t0 < TMAX) {
+/* [rossi del treno 23/12, corsa 51283292527] SI ASPETTA LA MISURA, NON UN TEMPO: sul runner (due core, piu' pagine insieme) in secondi-corpo in scelta
+   la sonda chiudeva con 0-26 s misurati dopo il suo tempo fisso, e il guardiano usciva non giudicato. Con CPM_MIS_MIN la partita continua
+   oltre il tempo dato finche' la misura non e' arrivata, al piu' due volte quel tempo. */
+const MISMIN = +(process.env.CPM_MIS_MIN || 0);
+const misura0 = () => page.evaluate(() => { const P = window.__P1029; return P ? (P.tot.hl_choose||0) : 0; }).catch(() => 0);
+while (Date.now() - t0 < (MISMIN ? 2 * TMAX : TMAX)) {
+  if (MISMIN && Date.now() - t0 >= TMAX && await misura0() >= MISMIN) break;
   const ph = await page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null).catch(() => null);
   if (ph !== ult) { fasi.push(`${Math.round((Date.now() - t0) / 1000)}s:${ph}`); ult = ph; }
   if (!auto && ph && await page.evaluate(() => typeof window.__CPM_AUTOPLAY === 'function').catch(() => false)) { await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 11, policy: 'mano', tickMs: 150 })).catch(() => {}); auto = true; }
