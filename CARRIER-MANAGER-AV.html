@@ -3159,6 +3159,12 @@ function rendimentoTitolare649(p){const mh=((p&&p.matchHistory)||[]).filter(m=>m
 function predestinatoVecchio649(p){return !!p&&(p.proStatus||"u18")==="pro"&&careerPhase(p)==="astro"&&(p.ovr||60)>=72&&(p.season||1)>=2;}/* [7.161.0 M2] gate pro: careerPhase ritorna «astro» anche per gli U18 */
 function predestinato649(p){const v=predestinatoVecchio649(p);if(typeof window!=="undefined"&&window.__CPM_NO_G649)return v;
   return v&&(p.popularity||0)>=POP_PRED649&&rendimentoTitolare649(p);}
+/* [giro 1487] «Il Volto della Lega» e «La Campagna Mondiale» dicono che sei la stella del campionato e del mondo: con la sola
+   popolarita' (fase «stella», 82+) arrivavano anche a un giocatore di Lega B 16° in classifica con 1 gol (sonda misura-racconti-1480,
+   carriera E stagione 4) o con 8-14 gol a stagione. Ora servono anche i numeri: almeno una stagione da 15 gol (fra quelle chiuse e
+   quella in corso). La taratura della popolarita' resta com'e' (decide Antonio). Rosso __CPM_NO_G1487 = solo la popolarita'. */
+function stellaVera1487(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1487)return true;
+  const best=Math.max(p&&p.goals||0,...((p&&p.history)||[]).map(h=>(h&&h.goals)||0));return best>=15;}
 function careerPhase(p){try{
   if(!p||(p.proStatus||"u18")!=="pro")return "astro";
   const age=p.age||18,pop=p.popularity||20,role=p.squadRole||"rotazione",trust=p.coachTrust||60;
@@ -3440,7 +3446,7 @@ const CAREER_MOMENTS=[
    ]},
   // ── STELLA (fama globale) ──
   {id:"cm_stella_brand_globale",name:"La Campagna Mondiale",phase:"stella",tier:"epico",
-   trigger:(p)=>careerPhase(p)==="stella"&&(p.season||1)>=4,
+   trigger:(p)=>careerPhase(p)==="stella"&&(p.season||1)>=4&&stellaVera1487(p),
    prob:0.10,
    txt:"🌍 Un marchio globale ti vuole come volto della prossima campagna mondiale. Cartelloni in ogni città del pianeta. Quasi un milione sul piatto.",/* [7.161.0 M4] «sette zeri» ma l'accredito è 900k → testo allineato al numero vero */
    choices:[
@@ -3448,7 +3454,7 @@ const CAREER_MOMENTS=[
      {txt:"⚽ «Prima il campo, poi le foto.»",ef:{coachTrust:8,form:6,popularity:5},mem:"Rifiutasti la campagna mondiale per non perdere il focus. Rara umiltà da stella."},
    ]},
   {id:"cm_stella_volto_lega",name:"Il Volto della Lega",phase:"stella",tier:"raro",
-   trigger:(p)=>careerPhase(p)==="stella"&&(p.season||1)>=4,
+   trigger:(p)=>careerPhase(p)==="stella"&&(p.season||1)>=4&&stellaVera1487(p),
    prob:0.12,
    txt:"📺 La Lega ti sceglie come immagine ufficiale della stagione: sarai TU su ogni locandina, ogni spot, ogni copertina del campionato.",
    choices:[
