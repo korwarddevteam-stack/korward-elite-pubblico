@@ -95,6 +95,10 @@ jobs:
           done
           # [giro 923 PO-636] la versione online, letta dall'avviso di aggiornamento della pagina gia' aperta (scritta da build-dist --web)
           cp dist-web/version.json _site/version.json
+          # [giro 1552 PO-1779] copie gzip dei modelli 3D scritte da build-dist --web (la pagina le conosce dall'elenco __CPM_GZ1552):
+          # senza di loro il gioco torna ai .glb interi, ma con una richiesta in piu' per modello.
+          (cd dist-web && find assets -name '*.glb.gz' -exec cp --parents {} ../_site/ \;)
+          n=$(find _site/assets -name '*.glb.gz' | wc -l); echo "copie gzip dei modelli: $n"; [ "$n" -gt 0 ] || { echo "::error::nessuna copia .glb.gz nel sito"; exit 1; }
           touch _site/.nojekyll
           # [21/09] il deploy non puo' dirsi riuscito senza il file che serve la radice: se un domani
           # la copia cambia e index.html non c'e', il passo si ferma QUI invece di pubblicare un sito
