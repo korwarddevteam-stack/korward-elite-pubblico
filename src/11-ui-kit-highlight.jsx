@@ -3004,6 +3004,17 @@ function _idleCalmo1029(g,reg){if(typeof window!=='undefined'&&window.__CPM_NO_G
   if(!reg)_gambeRiposo1050();
   try{if(typeof window!=='undefined'&&reg)window.__CPM_IDLE1345=n;}catch(_e){}
   try{if(typeof window!=='undefined'&&!reg)(window.__CPM_IDLE1029=window.__CPM_IDLE1029||[]).push(n);}catch(_e){}return n;}
+/* [giro 1611 · PO-1838, Antonio 23/12 «al movimento del braccio... in molte scene sembrano contorcersi»] LA CORSA NON SI FERMA A OGNI PASSO.
+   Le clip del pacchetto dei corpi hanno la prima chiave a 1/24 di secondo, non a zero: quando il giro ricomincia la posa resta ferma 0,042 s
+   e poi riparte di colpo. MISURATO (braccia-passi-1610, ritiro, passi di 1/30 s): braccia e gambe di chi corre fanno un fotogramma fermo e poi
+   uno scatto di 11-14 gradi a ogni falcata (ogni 0,7 s). Nelle clip che girano in tondo (passo, corsa, passi di lato e all'indietro) il primo e
+   l'ultimo fotogramma sono la stessa posa: si tolgono quei 0,042 s in testa. Le altre clip (gesti) non si toccano: i loro tempi di contatto
+   sono tarati cosi'. Rosso window.__CPM_NO_G1611. */
+function _giro1611(g){if(typeof window!=='undefined'&&window.__CPM_NO_G1611)return 0;let n=0;
+  for(const c of (g&&g.animations)||[]){if(!/^(walk|jog|jogging|jog-back|running|recovery-run|strafe-left|strafe-right)$/.test(c.name))continue;
+    let t0=Infinity;for(const t of c.tracks)t0=Math.min(t0,t.times[0]);if(!(t0>0.001&&t0<0.06))continue;
+    for(const t of c.tracks)t.times=t.times.map(x=>x-t0);c.resetDuration();n++;}
+  return n;}
 function loadGLB(url){
   // [7.8.1 collaudo PO «mai burattini»] NON cachare i FALLIMENTI: prima un errore transitorio (rete mobile
   //   durante il prefetch al boot) restava cachato come promise RIFIUTATA → ogni retry (incluso il caricamento
@@ -3012,7 +3023,7 @@ function loadGLB(url){
   if(!_glbCache[url])_glbCache[url]=new Promise((res,rej)=>{
     if(typeof THREE.GLTFLoader==='undefined'){rej(new Error('no GLTFLoader'));return;}
     new THREE.GLTFLoader().load(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e233){}/* [ottimizzazione memoria 12/12, rosso __CPM_NO_GLBP] il modello in cache teneva il suo lettore (g.parser) e con lui il file GLB intero
-      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
+      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/cgtrader/i.test(url))_giro1611(g);}catch(_e1611){}try{if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
   }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});
   return _glbCache[url];
 }

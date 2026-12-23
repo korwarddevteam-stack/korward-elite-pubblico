@@ -1,0 +1,29 @@
+# Braccia nelle altre scene 3D (giri 1610-1612 · PO-1837/1838/1839)
+
+Richiesta di Antonio, 23/12: «mi raccomando alle scene 3D, al movimento del braccio e relativa posizione umana, in molte scene sembrano controrcersi».
+Scene: ritiro, autografi, parata, festa, spogliatoio (la premiazione e la partita sono di altri thread).
+
+Strumento: `tests/visual/braccia-passi-1610.mjs`, stesse righe di `braccia-cens-1580` ma con l'orologio della pagina a passi di 1/30 s
+(400-480 disegni in 45 s invece di 10-20) e foto ingrandita di un corpo dalla camera vera del gioco.
+
+## 1610 · Il braccio quasi disteso tremava (src/12 `_spalle146`)
+- Causa: con la clip a 1-3 gradi di piega la regola delle spalle deve piegare il gomito di 6-20 gradi, e il piano del gomito era rumore.
+- Misura (ritiro, 6 s): gomiti di lato o all'indietro 77 fotogrammi → 0; l'omero saltava di 20-26 gradi fra due fotogrammi.
+- Sotto 25 gradi il piano passa in modo continuo alla cerniera dell'osso; sopra 40 e' quello della clip, come prima.
+- Rosso `__CPM_NO_G1610`. In foto ferma non si vede: e' un tremolio.
+
+## 1611 · La corsa si fermava un fotogramma a ogni falcata (src/11 `loadGLB`)
+- Causa: le clip che girano in tondo hanno la prima chiave a 1/24 s: a ogni giro 0,042 s di posa ferma, poi lo scatto.
+- Misura (ritiro, 6 s): fotogrammi fermi in mezzo alla corsa 50 → 0. Vale anche in partita (passo, corsa, passi di lato e all'indietro).
+- I gesti non sono toccati. Rosso `__CPM_NO_G1611`.
+
+## 1612 · Il volto a mosaico (src/16 `_veste470`)
+- Visto guardando il ritiro da vicino: la trama del ritratto finiva sulla testa vecchia finche' non arrivava il file della geometria.
+- Misura (ritiro, file trattenuti 2,5 s): 22 fotogrammi, fino a 3 visi insieme → 0. Rosso `__CPM_NO_G1612`.
+- Foto: `volto-1612-prima-dopo-412.jpg`.
+
+## Controlli
+Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
+passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
+passi-1029: bracci verdi buoni (1,9%), i bracci rossi non cadono abbastanza sul banco; gia' segnalato debole sulla base prima di questi giri.
+Non girati: catena completa, presentazione-225, serata-261, partita-vera (li gioca il trenino).
