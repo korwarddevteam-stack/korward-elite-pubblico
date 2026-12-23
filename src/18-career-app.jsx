@@ -627,6 +627,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   // [6.73.0] RETE DI SICUREZZA anti-loop «stessa partita»: traccia i matchday REALMENTE committati questa sessione.
   //   getThisWeekMatchday non ri-serve mai un matchday già giocato, anche se un desync di stato lo mostrasse «non giocato».
   const _committedMdRef=useRef(new Set());
+  const _corsa1520Ref=useRef(false);/* [giro 1520] Simula a pezzi in corsa */
   /* [7.312.0] …e da qui il registro finisce NEL SALVATAGGIO. Un effect di specchiatura invece di toccare i
      ~10 path che committano una gara: ogni volta che il player cambia (cioe' subito dopo ogni commit, che e'
      anche il momento in cui scatta l'autosave) le giornate marcate in memoria vengono fuse nel campo
@@ -1989,6 +1990,7 @@ const getThisWeekMatchday=()=>{
   };
   const doOpeningPledge=(tone)=>{setPlayer(p=>({...p,seasonPledge:{season:p.season||1,tone},...ledgerPush(p,{t:"promessa",who:"la piazza",what:`Conferenza d'apertura: tono ${tone}`}),/* [7.26.0 S2] la parola data entra nel registro */popularity:clamp((p.popularity||20)+(tone==="ambizioso"?4:tone==="equilibrato"?1:0),0,100),morale:clamp((p.morale||70)+(tone==="prudente"?3:tone==="equilibrato"?2:0),0,100),log:[`🎙️ Conferenza d'apertura S.${p.season||1}: hai scelto un tono ${tone}`,...(p.log||[])].slice(0,60)}));notify(tone==="ambizioso"?"🎙️ Parole forti in conferenza: la piazza sogna (+popolarità). Ora mantienile.":tone==="prudente"?"🤫 Basso profilo: zero pressione — e spazio per sorprendere tutti.":"🎯 Messaggio equilibrato: obiettivi chiari, piazza con te.",TH.accent);};
   const startMatch=(resumeSnap=null)=>{
+    if(_corsa1520Ref.current)return;/* [giro 1520] la Simula a pezzi sta finendo questa partita: «Gioca» non la riapre */
     soloHL166Ref.current=(resumeSnap&&resumeSnap.v)?!!resumeSnap.s166:!!soloChiesta166Ref.current;soloChiesta166Ref.current=false;
     modo903Ref.current=(resumeSnap&&resumeSnap.v)?null:modoChiesto903Ref.current;modoChiesto903Ref.current=null;/* [giro 903] ogni altro ingresso (tastiera, «Cambia», Gioca senza memoria) passa dalla pre-partita *//* [giro 166] ogni altro ingresso (tastiera, Gioca) apre la partita intera; la ripresa rientra nella modalita' in cui si giocava */
     matchResumeRef.current=(resumeSnap&&resumeSnap.v)?resumeSnap:null;/* [7.150.0] ripresa dentro la partita: pulisce eventuale snapshot stantio nel path normale */
@@ -4960,9 +4962,17 @@ const getThisWeekMatchday=()=>{
   };
 
   // Simulate current week's match then advance
-  const simulateAndAdvance=()=>{
+  const simulateAndAdvance=(_pronto1520)=>{
     if(openingGate())return;/* [7.16.0] W1 vincolante */
-    setShowMatchPrompt(null);
+    if(_corsa1520Ref.current&&!_pronto1520)return;/* [giro 1520] una Simula a pezzi e' gia' in corsa: il secondo tocco non conta */
+    if(!_pronto1520&&typeof preparaSimula1520==='function'&&!player.isSuspended&&!chiamata912(player)){
+      /* [giro 1520 PO-1747] la partita del motore si gioca a pezzi PRIMA (src/14): qui sotto la Simula vera la trova pronta.
+         Si prepara sullo stato del tocco con l'aggiornamento vero (_upd1520), che si ferma alla partita senza effetti. Squalifica e
+         chiamata in prima squadra restano subito, come prima (stato che cambia nello stesso tocco / partita dei grandi prima). */
+      let _avv1520=false;try{_avv1520=preparaSimula1520(()=>simulateAndAdvance("cattura1520"),()=>{_corsa1520Ref.current=false;simulateAndAdvance(true);});}catch(_e){_avv1520=false;}
+      if(_avv1520){_corsa1520Ref.current=true;return;}}
+    const _catt1520=_pronto1520==="cattura1520";/* [giro 1520] giro di cattura: niente effetti, l'aggiornamento gira sullo stato del tocco */
+    if(!_catt1520)setShowMatchPrompt(null);
     /* [PO-222 · giro 33, eccezione PO 15/10] LO SQUALIFICATO NON FA PRESENZA. Il bottone «Simula» azzera isSuspended nello stesso
        gestore PRIMA di chiamare questa funzione: dentro l'updater p.isSuspended e' gia' false, quindi la squalifica si legge qui,
        dalla chiusura del render (che e' lo stato su cui il giocatore ha cliccato). Lega/coppa/europa: niente presenza, gol, assist
@@ -4978,8 +4988,8 @@ const getThisWeekMatchday=()=>{
        voce marcata primaSquadra912); se la partita dei grandi non e' stata giocata dal vivo si simula qui, prima della giornata. */
     const _ps912=!_sq222&&!!chiamata912(player);
     const _out222=_sq222||_nc222||_ps912,_mk222=_sq222?{squalificato:true,rating:null}:_ps912?{primaSquadra912:true,rating:null}:_nc222?{nonConvocato:true,rating:null}:null;
-    try{const _sm=(player.calendar||[]).find(m=>m.week===(player.week||1)&&!m.played&&!_isStaleMd(player,m));if(_sm&&_sm.matchday!=null)_committedMdRef.current.add((player.season||1)+"|"+_sm.matchday);}catch(_e){}// [6.73.0] anche la SIMULA marca il matchday committato (anti re-serve dal vivo)
-    setPlayer(p=>{
+    if(!_catt1520)try{const _sm=(player.calendar||[]).find(m=>m.week===(player.week||1)&&!m.played&&!_isStaleMd(player,m));if(_sm&&_sm.matchday!=null)_committedMdRef.current.add((player.season||1)+"|"+_sm.matchday);}catch(_e){}// [6.73.0] anche la SIMULA marca il matchday committato (anti re-serve dal vivo)
+    (_catt1520?(f=>f(player)):setPlayer)(p=>{
       if(_ps912)p=esordioSimulato912(p);/* [giro 912] no-op se la partita dei grandi e' gia' stata giocata */
       const md2=(p.calendar||[]).find(m=>m.week===(p.week||1)&&!m.played&&!_isStaleMd(p,m));/* [7.418.0] LA SIMULA PESCAVA DAL CALENDARIO GREZZO: una gemella stantia che il vivo rifiutava veniva RISIMULATA qui, ricontata in classifica e storico — il vero motore della recidiva */
       const isInjured=p.injured&&(p.injuryWeeks||0)>0;
@@ -5133,6 +5143,7 @@ const getThisWeekMatchday=()=>{
       const _growS79=(_pendingEuro||_injSim79.injured)?null:weeklyGrowthFields(p,{stats:p.stats,morale:clamp((p.morale||70)+moD,0,100),fatigue:_fatS79,form:_formS79,matchHistory:newHistory});/* [7.9.0 direttiva PO] allenamento+declino+drift+valore anche sul path SIMULA */
       return{...p,..._injSim79,...(_g310E()&&_sq222?{isSuspended:false}:cartellini310(p,sim,!(p.contractExpired||_out222))),standings:newSt,calendar:newCal,matchHistory:newHistory,matches:(p.matches||0)+((p.contractExpired||_out222)?0:1),goals:(p.goals||0)+_sPS131.goals,totalGoals:(p.totalGoals||0)+_sPS131.goals,assists:(p.assists||0)+_sPS131.assists,totalAssists:(p.totalAssists||0)+_sPS131.assists,totalMatches:(p.totalMatches||0)+((p.contractExpired||_out222)?0:1),/* [7.419.0] «non vieni schierato» (5.98 EC-1) vale ANCHE per la presenza: 13 partite 0 gol era l'eroe-fantasma — gol azzerati ma presenza accreditata *//* [6.44.0 RC] presenza di carriera anche SIMULANDO la lega (prima solo gol/assist entravano nei totali → conteggio presenze corrotto, milestone presenze bloccate) */morale:_growS79?_growS79.morale:clamp((p.morale||70)+moD,0,100),...(_growS79?{stats:_growS79.stats,ovr:_growS79.ovr,value:_growS79.value,trainingStreak:((p.sessionsThisWeek||0)>0||_growS79.didTrain)?(p.trainingStreak||0)+(_growS79.didTrain?1:0):0}:{}),...(!_pendingEuro?weeklyEconomyFields(p):{}),...(!_pendingEuro?{fitnessCoachRel:weeklyStaffRel(p).fitnessCoachRel}:{})/* [7.162.0 ECO-F5] parità live/sim: le settimane di PARTITA non driftano fiducia/chimica (7.8.22 vale per le settimane senza gara) */,...(!_pendingEuro?{teamChemistry:clamp((p.teamChemistry||60)+(sim.won?2:sim.drew?0:-2),0,100)}:{}),/* [7.162.0 ECO-F2] chimica reattiva anche sul ramo lega SANO simulato */...(!_pendingEuro?{fatigue:clamp(_fatS79+(_growS79?_growS79.fatigueDelta:0),0,100),form:(_growS79&&_growS79.form913!=null?_growS79.form913:_formS79)}:{}),/* [6.45.0 RC] recupero fatica + drift forma anche sul path SIMULA (prima congelati → divergenza da doAdvanceWeek) *//* [6.35.0 STAB-7] stipendio sul path SIMULA (partita di lega) · [6.43.0] relazioni staff */week:_pendingEuro?(p.week||1):(p.week||1)+1,weekLived:_pendingEuro?true:false,returnPenaltyWeeks:_pendingEuro?(p.returnPenaltyWeeks||0):Math.max(0,(p.returnPenaltyWeeks||0)-1),...(!_pendingEuro?{sessionsThisWeek:0,sessionLog:[],weeklyFocusType:null}:{})};
     });
+    if(_catt1520)return;/* [giro 1520] la cattura non tocca altro */
     // [6.32.0 STAB-2] SIMULANDO la partita di W20 la settimana avanza qui (fuori da doAdvanceWeek) → il
     // torneo Nazionale non partiva mai. Ora il trigger condiviso scatta anche su questo path (idempotente).
     applyNatTournamentTrigger(player);
