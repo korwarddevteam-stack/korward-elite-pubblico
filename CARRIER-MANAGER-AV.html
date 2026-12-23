@@ -82450,13 +82450,16 @@ const getThisWeekMatchday=()=>{
               <Btn v="ghost" fw data-cpm="apertura-425-completa" onClick={()=>setOpModo425({s:_snW,m:"completa"})}>🎬 Completa — un passo alla volta</Btn>
             </div></Modal>);
         if(_on425&&_modo425==="veloce"&&_auto425.length>0)return(
-          <Modal open dismissable={false} width={430} cpm="apertura-425-veloce" title="⚡ Apertura veloce">
+          <Modal open dismissable={false} width={430} cpm="apertura-425-veloce" title="⚡ Apertura veloce" footer={(typeof window!=='undefined'&&window.__CPM_NO_G1430)?undefined:<div data-cpm="apertura1430" style={{display:"flex",flexDirection:"column",gap:8,width:"100%"}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" fw onClick={()=>setOpModo425({s:_snW,m:"completa"})}>Completa</Btn></div>}>
             <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>Tutto deciso con i valori predefiniti. Cambiare idea? Scegli «Completa».</div>
             <div style={{display:"flex",flexDirection:"column",gap:4,marginBottom:SP.md}}>
               {_auto425.map(x=>(<div key={x} data-voce425={x} style={{fontSize:FS.small,color:TH.text,padding:"6px 8px",borderRadius:RAD.xs,border:"1px solid "+TH.cardBorder}}><b>{OPENING_LBL[x]}</b><div style={{fontSize:FS.caption,color:TH.muted}}>{VEL425_TXT(x,player)}</div></div>))}
               {pend.filter(x=>!VEL425.includes(x)).length>0&&<div style={{fontSize:FS.caption,color:TH.faint}}>Ti chiederemo ancora: {pend.filter(x=>!VEL425.includes(x)).map(x=>OPENING_LBL[x]).join(" · ")}.</div>}
             </div>
-            <div style={{display:"flex",gap:8}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" onClick={()=>setOpModo425({s:_snW,m:"completa"})} style={{flexShrink:0}}>Completa</Btn></div>
+            {/* [giro 1430 · PO-1657] a 360x640 col testo grande il tasto principale stava accanto a «Completa» (tre righe) e in fondo a un elenco
+               di sei voci, sotto la piega: ora i due tasti stanno uno sotto l'altro nel piede fisso della finestra, sempre in vista, e l'elenco
+               scorre sopra. Rosso __CPM_NO_G1430 = tasti affiancati in fondo al corpo. */}
+            {(typeof window!=='undefined'&&window.__CPM_NO_G1430)&&<div data-cpm="apertura1430" style={{display:"flex",gap:8}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" onClick={()=>setOpModo425({s:_snW,m:"completa"})} style={{flexShrink:0}}>Completa</Btn></div>}
           </Modal>);
         const _ecNW={UCL:"Coppa dei Campioni",UEL:"Coppa Europa",UECL:"Coppa Conference"}[_euW?.competition]||"Coppa Europea";
         return(
