@@ -101,6 +101,13 @@ async function misuraTendine(page) {
   });
 }
 
+/* [giro 1453 · PO-1680] due foto VERDI della stessa Home a 412 px differiscono gia' di 2 pixel (spigolo arrotondato della barra
+   in basso, x 18, ±2 livelli: misurato 3 volte su 4 caricamenti). Il confronto contava quel rumore come «la Home cambia». Ora un pixel
+   conta solo se la foto rossa e' diversa da ENTRAMBE le foto verdi (prima e dopo la rossa): il rumore del disegno non passa, un
+   cambiamento vero si' (la soglia resta 0). */
+function pngDiff3(v1, r, v2) { const A = PNG.sync.read(v1), B = PNG.sync.read(r), C = PNG.sync.read(v2); if (A.width !== B.width || A.height !== B.height || C.width !== B.width) return { diversi: -1, tot: 0, rumore: 0 };
+  const ne = (X, Y, i) => X.data[i] !== Y.data[i] || X.data[i + 1] !== Y.data[i + 1] || X.data[i + 2] !== Y.data[i + 2];
+  let d = 0, n = 0; for (let i = 0; i < A.data.length; i += 4) { if (ne(A, C, i)) n++; if (ne(A, B, i) && ne(C, B, i)) d++; } return { diversi: d, tot: A.width * A.height, rumore: n }; }
 function pngDiff(a, b) { const A = PNG.sync.read(a), B = PNG.sync.read(b); if (A.width !== B.width || A.height !== B.height) return { diversi: -1, tot: 0 };
   let d = 0; for (let i = 0; i < A.data.length; i += 4) if (A.data[i] !== B.data[i] || A.data[i + 1] !== B.data[i + 1] || A.data[i + 2] !== B.data[i + 2]) d++; return { diversi: d, tot: A.width * A.height }; }
 
@@ -141,10 +148,10 @@ if (FOTO) {
 } else {
   const verde = await braccio(false); stampa('BRACCIO VERDE', verde);
   if (verde.some(e => !e.pass)) fallito = true;
-  const telV = await fotoTelefono(false), telR = await fotoTelefono(true);
+  const telV = await fotoTelefono(false), telR = await fotoTelefono(true), telV2 = await fotoTelefono(false);
   console.log('\n== TELEFONO: verde contro rosso (la 7.999.197) ==');
-  for (const [w] of TEL) { const d = pngDiff(telV[w], telR[w]); const pass = d.diversi === 0; if (!pass) fallito = true;
-    console.log(`  ${pass ? 'OK ' : 'NO '} ${w} px: ${d.diversi < 0 ? 'misure diverse' : d.diversi + ' pixel diversi su ' + d.tot} (deve essere 0)`); }
+  for (const [w] of TEL) { const d = pngDiff3(telV[w], telR[w], telV2[w]); const pass = d.diversi === 0; if (!pass) fallito = true;
+    console.log(`  ${pass ? 'OK ' : 'NO '} ${w} px: ${d.diversi < 0 ? 'misure diverse' : d.diversi + ' pixel diversi su ' + d.tot} (deve essere 0; ${d.rumore} pixel diversi fra le due foto verdi)`); }
   if (process.env.CPM_PROVA_ROSSO) {
     const rosso = await braccio(true); stampa('BRACCIO ROSSO (__CPM_NO_G284)', rosso);
     for (const id of ['H1', 'H2', 'H3', 'T1']) /* H4 (Crediti in vista a 1366x768) era gia' vero sulla 7.999.197: si giudica solo nel verde; H5 dal giro 302 e' l'assenza della riga e col rosso del 284 non cambia */ { const cade = rosso.some(e => e.id === id && !e.pass);

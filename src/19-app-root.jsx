@@ -1315,6 +1315,7 @@ function App(){
           .cpm-root:has(.cpm-home284) .cpm-scroll{padding-left:calc(220px / 1.12 + 24px)!important;padding-right:24px!important;}
           .cpm-home284{max-width:720px;margin-left:auto;margin-right:auto;justify-content:center;}
           .cpm-home284>.cpm-logo284{flex:0 0 auto!important;min-height:calc(32vh / 1.12);}
+          ${(typeof window!=="undefined"&&window.__CPM_NO_G1453)?"":`@media(max-height:900px){.cpm-home284>.cpm-logo284>div:last-child{padding-top:20px!important;padding-bottom:36px!important;}}`}/* [giro 1453 · PO-1680] la testata con lo stadio (padding sotto 128 per il prato) era alta 411 px anche su un PC da 768: 53,6% della finestra contro il 40% della scelta PO-542 «logo compatto, azioni in vista». Sotto i 900 px d'altezza meno prato. Rosso __CPM_NO_G1453 */
           .cpm-slots>:only-child{grid-column:1/-1;}
           .cpm-tasti284{display:flex;align-items:center;justify-content:center;gap:${SP.sm}px;font-size:${FS.body}px!important;}
           .cpm-tasti284 .kbd{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 ${SP.sm}px;font-size:${FS.bodyLg}px;border-radius:${RAD.sm}px;}
