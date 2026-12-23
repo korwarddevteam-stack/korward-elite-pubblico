@@ -1580,7 +1580,10 @@
     "avvia-1534": "node avvia-1534.mjs && CPM_ROSSO=1 node avvia-1534.mjs",
     "storia-1537": "node storia-1537.mjs && CPM_ROSSO=1 node storia-1537.mjs",
     "apertura-1536": "node apertura-1536.mjs && CPM_ROSSO=1 node apertura-1536.mjs",
-    "titolo-1535": "node titolo-1535.mjs && CPM_ROSSO=1 node titolo-1535.mjs"
+    "titolo-1535": "node titolo-1535.mjs && CPM_ROSSO=1 node titolo-1535.mjs",
+    "barra-1538": "node barra-1538.mjs",
+    "conferma-1541": "node conferma-1541.mjs",
+    "testa-1540": "node testa-1540.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
