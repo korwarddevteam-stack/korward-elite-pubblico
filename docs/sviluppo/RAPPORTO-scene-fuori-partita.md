@@ -261,3 +261,13 @@ fascia, cambia la luce dall'alto sulla calotta. **Controllo aggiornato** come ca
 (rifatto `asset-prendi`). **Controllo aggiornato:** un corpo sotto una radice con `userData.bimbo1108` e' «bambino» ([1,05 · 1,45] m).
 Rosso `__CPM_NO_G212B` (terzo braccio di `npm run gigante-212`, `CPM_ROSSO_BIMBI=1` sulla parata): 6 bimbi fuori misura → visto.
 Verdi le quattro parti (trasferta-tel, casa-pc, festa-vera-tel, cerimonie-tel) e il rosso del gigante; test:logic verde.
+
+## Rosso infermiera-1049 C del treno grande (51155370941) — causato dal mio SF4, corretto il controllo
+
+**Rosso:** C «pelle sul braccio» 161-167 px (soglia 3) nel braccio verde. **Causa misurata:** il pezzo SF4 (f9230466, braccia a riposo
+anche sul medico) tiene il braccio a 12°: la mano sale nel riquadro del braccio e il taglio fisso al 65% prendeva il polso, sotto la fine
+diagonale della manica (`infermiera1049-polso-sotto-manica.png`). Con `__CPM_NO_GSF3` C = 0. Non e' pelle sotto la manica (il difetto
+del giro 1049): e' il polso. **Controllo aggiornato:** conta la pelle che ha MANICA SOTTO nella stessa colonna (manica grigia scura cercata
+nella sola foto con le luci, dentro il riquadro del braccio e sopra il taglio: le due foto non sono lo stesso fotogramma, il medico
+respira). Verde 0 · con `__CPM_NO_GSF3` 0. Il rosso del guardiano resta B (gambe dal rovescio 2,1-2,3%); C non aveva un rosso proprio
+neanche prima (con la posa di prima e `__CPM_NO_G1049` C = 0): lo dico.
