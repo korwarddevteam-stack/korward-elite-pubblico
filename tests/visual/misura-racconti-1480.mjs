@@ -1,0 +1,78 @@
+/* [giro 1480 · coerenza dei racconti su piu' stagioni] Base: misura-ripetizioni-1397 (testo visibile dopo ogni passo e dopo le finestre,
+   il giocatore clicca il primo pulsante). In piu': TRASF=<stagione> trasferimento alla settimana 5 verso un club di un'altra nazione
+   (NAZ_DEST, sigla di lega), fatti a ogni passo (posizione in classifica, gol di stagione e totali, infortunio, eta', club, trofei) e a fine
+   stagione il diario intero, i post, la storia e i premi. Env: CLUB, OVR, TRUST, MOR0, STAG, OUT, TRASF, LEGA_DEST, NOME.
+   Nessuna modifica al gioco. */
+/* [giro 1397 · ripetizioni dei testi] Come la sonda del morale 1396, in piu' il testo visibile (body.innerText) dopo il passo e dopo la chiusura dei pop-up: righe b (pop-up) e h (home). Stesso OUT (JSONL). Prima: [giro 1396 · misura del morale, coordinatore 23/12] Sonda: una stagione vera coi gestori veri (__CPM_CAREER.step), il morale
+   prima e dopo ogni passo, il tipo di passo (settimana vissuta / gara simulata / avanzamento / apertura), la prima riga di diario
+   nuova e l'ultima gara. Env: CLUB (JSON), OVR, TRUST, MOR0 (morale iniziale), STAG, OUT (JSONL). Nessuna scelta: i pop-up si chiudono. */
+import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import fs from 'fs';
+const OVR = +(process.env.OVR || 70), TRUST = +(process.env.TRUST || 60), MOR0 = +(process.env.MOR0 || 72), STAG = +(process.env.STAG || 1);
+const CLUB = process.env.CLUB || JSON.stringify({ id: 'bol', n: 'FC Bologna', a: 'BOL', p: 74, c: '#1e3a8a', c2: '#dc2626', nat: '🇮🇹', lg: 'Lega A' });
+const OUT = process.env.OUT || '/tmp/r1480.jsonl'; const TRASF = +(process.env.TRASF || 0); const LEGA_DEST = process.env.LEGA_DEST || 'Liga Iberica'; const NOME = process.env.NOME || 'Racconto Vero';
+const srv = await startServer(process.env.MROOT || undefined);/* MROOT: pagina con le scritture del morale annotate (__MLOG) */ const port = srv.address().port; const browser = await launchBrowser();
+const page = await browser.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
+const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 160)));
+await page.addInitScript(() => { window.__CPM_POP224 = 1; });/* le card della home che chiedono una presa d'atto diventano finestre, come in gioco */
+await page.addInitScript(([REC, REV, CAP]) => { if (CAP !== '') window.__RECCAP = +CAP; if (REC !== '') window.__REC = +REC; if (REV !== '') window.__REV = +REV; }, [process.env.REC || '', process.env.REV || '', process.env.RECCAP || '']);/* taratura simulata (solo con MROOT) */
+await page.addInitScript(([CLUB, OVR, TRUST, MOR0, NOME]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1;
+  const st = {}; ['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].forEach(k => st[k] = OVR);
+  localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: NOME, nation: 'Italia', avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: 21, ovr: OVR, position: 'Attaccante', tutorialDone: true, popularity: 30,
+    club: JSON.parse(CLUB), stats: st, form: 70, morale: MOR0, coachTrust: TRUST, fatigue: 10, contract: { duration: 4, wage: 20000, expiresAtSeason: 5 } } })); }, [CLUB, OVR, TRUST, MOR0, NOME]);
+await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
+await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1500);
+try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
+await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); await sleep(1000);
+const out = fs.createWriteStream(OUT); let stag = 0;
+const snap = () => page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const m = (p.matchHistory || []).slice(-1)[0] || null;
+  const st = (typeof ordinaClassifica259 === 'function' ? ordinaClassifica259(p.standings || [], (a, b) => (b.pts || 0) - (a.pts || 0)) : (p.standings || []));
+  const fatti = { pos: st.findIndex(t => t && t.id === (p.club && p.club.id)) + 1, n: st.length, pts: (st.find(t => t && t.id === (p.club && p.club.id)) || {}).pts, gol: p.goals, ass: p.assists, pres: p.matches, golTot: p.totalGoals,
+    inj: p.injury ? (p.injury.type || '') + ' ' + (p.injury.weeksRemaining || '') : null, eta: p.age, club: p.club && p.club.n, lega: p.club && p.club.lg, naz: p.nation, trof: (p.trophies || p.honours || []).length };
+  return { fatti, s: p.season, w: p.week, mor: p.morale, form: p.form, trust: p.coachTrust, role: p.squadRole, log0: (p.log || [])[0] || '', nmh: (p.matchHistory || []).length,
+    m: m && { won: m.won, drew: m.drew, g: m.goals, r: m.rating, sq: !!m.squalificato, inj: !!m.injured }, scr: window.__CPM_CAREER.screen() }; });
+for (let i = 0; i < 90 * STAG && stag < STAG; i++) {
+  if (TRASF && stag + 1 === TRASF && (await page.evaluate(() => window.__CPM_CAREER.snapshot().week)) === 5 && !globalThis.__fatto1480) { globalThis.__fatto1480 = 1;
+    const tr = await page.evaluate((LEGA) => { const C = window.__CPM_CAREER; const p = C.snapshot(); const c = CLUBS.filter(x => x.lg === LEGA).sort((a, b) => b.p - a.p)[2]; if (!c) return null;
+      const o = generateTransferOffer(p) || {}; Object.assign(o, { club: c, type: 'trasferimento definitivo', minutaggio: 70, moralBonus: 5, growthBonus: 5, prestigeRatio: 1, wage: 30000, duration: 3 }); C.setOffer(o); return c.n + ' (' + c.lg + ')'; }, LEGA_DEST);
+    await sleep(600); if (tr) { await page.evaluate(() => window.__CPM_CAREER.acceptOffer && window.__CPM_CAREER.acceptOffer()); await sleep(1000); }
+    out.write(JSON.stringify({ k: 'trasf', s: stag + 1, verso: tr }) + '\n'); await page.evaluate(() => window.__CPM_CAREER.dismiss()); }
+  const a = await snap();
+  const r = await page.evaluate(() => window.__CPM_CAREER.step()); await sleep(220);
+  const b = await snap();
+  const tb = await page.evaluate(() => document.body.innerText.split('\n').map(x => x.trim()).filter(x => x.length >= 25));
+  /* Il giocatore risponde: finche' c'e' una finestra aperta clicca il suo primo pulsante (non «Chiudi»), come farebbe chi gioca.
+     Senza questo le card che si chiudono solo col loro pulsante (spogliatoio, esonero, saghe) tornano ogni settimana: falsa ripetizione. */
+  const clic = [];
+  for (let g = 0; g < 10; g++) {
+    const t = await page.evaluate(() => { const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+      const dl = [...document.querySelectorAll('[role=dialog],[data-cpm="pop224"]')].filter(vis).pop(); if (!dl) return null;
+      const bt = [...dl.querySelectorAll('button')].filter(b => vis(b) && !b.disabled && !/^(chiudi|×|✕)$/i.test((b.getAttribute('aria-label') || b.innerText || '').trim()));
+      if (!bt.length) return null; const b = bt[0]; const tx = (b.innerText || '').trim().slice(0, 60); b.click(); return tx || '?'; });
+    if (!t) break; clic.push(t); await sleep(250);
+  }
+  /* [giro 1480] il giocatore risponde anche alle scelte «Da decidere» della Home (scelte199: shooting, capitoli d'eta', saghe…): senza,
+     restano in sospeso e ricompaiono ogni settimana (falsa ripetizione, come le finestre del giro 1397) */
+  for (let g = 0; g < 10; g++) {
+    const t = await page.evaluate(() => { const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+      const sc = document.querySelector('section[data-cpm="scelte199"]'); if (!sc) return null;
+      const chiusi = [...sc.querySelectorAll('button[aria-expanded="false"]')].filter(vis);
+      if (chiusi.length) { chiusi.forEach(h => { try { h.click(); } catch (_e) {} }); return '(apro)'; }
+      const bt = [...sc.querySelectorAll('button')].filter(b => vis(b) && !b.disabled && !b.hasAttribute('aria-expanded') && !/^(scegli|chiudi)/i.test((b.innerText || '').trim()) && !/^dec1253/.test(b.getAttribute('data-cpm') || ''));
+      if (!bt.length) return null; const b = bt[0]; const tx = (b.innerText || '').trim().slice(0, 60); b.click(); return tx || '?'; });
+    if (!t) break; if (t !== '(apro)') clic.push('scelta: ' + t); await sleep(250);
+  }
+  await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(60);
+  const c = await snap();
+  const th = await page.evaluate(() => document.body.innerText.split('\n').map(x => x.trim()).filter(x => x.length >= 25));
+  const ml = await page.evaluate(() => { const x = (window.__MLOG || []).slice(); if (window.__MLOG) window.__MLOG.length = 0; return x; });
+  const lg = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const t = x => typeof x === 'string' ? x : (x && (x.t || x.txt || x.text || x.title)) || JSON.stringify(x); return { log: (p.log || []).slice(0, 15).map(t), diary: (p.diary || []).slice(-8).map(t), inbox: (p.inbox || p.messages || []).slice(-8).map(t) }; });
+  out.write(JSON.stringify({ r, a, b, c, ml, tb, th, clic, lg }) + '\n');
+  if (r === 'seasonEnd') { const F = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const t = x => typeof x === 'string' ? x : (x && (x.t || x.txt || x.text || x.title || x.msg)) || JSON.stringify(x);
+      return { diary: (p.diary || []).map(t), social: JSON.stringify(p.social || p.posts || null).slice(0, 8000), news: JSON.stringify(p.news || p.newsFeed || p.worldMemory || null).slice(0, 6000), history: (p.history || []).slice(-3), awards: p.awards || p.seasonAwards || null, schermo: document.body.innerText.slice(0, 5000) }; });
+    out.write(JSON.stringify({ k: 'fine', s: stag + 1, F }) + '\n');
+    stag++; if (stag >= STAG) break; await page.evaluate(() => window.__CPM_CAREER.startNewSeason()); await sleep(1200); await page.evaluate(() => window.__CPM_CAREER.dismiss()); }
+  if (String(r).startsWith('error')) { console.log('ERR', r); break; }
+}
+if (process.env.TOUT) { const T = await page.evaluate(() => window.__T1426S || null); fs.writeFileSync(process.env.TOUT, JSON.stringify(T)); }/* [giro 1426] testi composti registrati (pagina di lib/testi-1426.mjs) */
+out.end(); console.log('errori', errors.length ? errors.join('|') : 0); await browser.close(); srv.close();

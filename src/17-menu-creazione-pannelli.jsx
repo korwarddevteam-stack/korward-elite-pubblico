@@ -3869,6 +3869,21 @@ const _PRE1426={"":["il ","la ","l'","gli ","le "],"di":["del ","della ","dell'"
 /* [giro 1377] le squadre col nome femminile («la Polisportiva Centro», «la Selezione Sud», «le Giovanili Élite»): prima «il Polisportiva Centro». Rosso __CPM_NO_G1377 */
 const _FEM1377=/^(Polisportiva|Selezione|Rappresentativa|Società|Unione|Associazione|Virtus)\b/,_FP1377=/^Giovanili\b/;
 function cap1426(t){t=String(t);return t.charAt(0).toUpperCase()+t.slice(1);}
+/* [giro 1480 · PO-1707] IL TURNO DI COPPA CON LA SUA PREPOSIZIONE: «eliminati ai Semifinale», «giochi i Ottavi di Finale» uscivano
+   tali e quali nel diario e nel registro. turnoCoppa1480(n,"a") = «agli ottavi di finale» · «ai quarti di finale» · «in semifinale» ·
+   «in finale»; senza preposizione l'articolo («gli ottavi di finale», «la semifinale»). Rosso __CPM_NO_G1480 = la frase di prima. */
+const _TC1480=[null,["gli ottavi di finale","agli ottavi di finale"],["i quarti di finale","ai quarti di finale"],["la semifinale","in semifinale"],["la finale","in finale"]];
+function turnoCoppa1480(n,prep){const t=_TC1480[n|0];const _w=typeof window!=='undefined'?window:{};
+  if(!t||_w.__CPM_NO_G1480){const N=["","Ottavi di Finale","Quarti di Finale","Semifinale","FINALE"][n|0]||"KO";return prep==="a"?"ai "+N:"i "+N;}
+  return prep==="a"?t[1]:t[0];}
+/* [giro 1480 · PO-1709] il cammino di coppa lasciato al club vecchio: con zero gare non «fanno parte della tua stagione», si dice che
+   non l'avevi ancora giocata; con una gara «1 gara … Fa parte». Rosso __CPM_NO_G1480 = la frase di prima («0 gare … Fanno parte»). */
+function corpoCammino1480(x,nuovo,euroSig){const _w=typeof window!=='undefined'?window:{};const g=x.gare||0;
+  const comp=x.tipo==="cup"?"Coppa Nazionale":((typeof euroSig==="function"&&euroSig(x.competition))||"Europa");
+  if(_w.__CPM_NO_G1480)return comp+": "+g+" gare "+artClub1426(x.club,"con")+(x.eliminated?", eliminati":"")+". Fanno parte della tua stagione, ma il cammino è del club: "+artClub1426(nuovo,"con")+" segui il suo.";
+  const col=artClub1426(nuovo,"con");const Col=col.charAt(0).toUpperCase()+col.slice(1);
+  if(g>0)return comp+": "+quanti1426(g,"gara","gare")+" "+artClub1426(x.club,"con")+(x.eliminated?", eliminati":"")+". "+(g===1?"Fa":"Fanno")+" parte della tua stagione, ma il cammino è del club: "+col+" segui il suo.";
+  return "In "+comp+" non avevi ancora giocato "+artClub1426(x.club,"con")+(x.eliminated?", ed erano già fuori":"")+": il cammino è del club. "+Col+" segui il suo.";}
 function artClub1426(nome,prep){const pr=prep||"",n=String(nome==null?"":nome).trim(),P=_PRE1426[pr]||_PRE1426[""];
   if(_no1426())return ({"":"il ","di":"del ","a":"al ","da":"dal ","in":"nel ","con":"col ","su":"sul ","contro":"contro il "}[pr]||"il ")+n;
   const g=_NAZ1426[n];if(g)return P[g==="m"?0:g==="p"?3:(g==="fv"||g==="mv")?2:1]+n;
