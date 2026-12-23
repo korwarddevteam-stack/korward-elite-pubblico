@@ -1201,6 +1201,7 @@ const _no1351=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1351;
    (misurato: tre stagioni svincolato a 0 presenze, 2 campionati e 2 coppe in bacheca) e l'albo segnava quel titolo come suo.
    svincAnno1353 = la stagione s ha gare registrate e sono TUTTE da svincolato. Rosso: window.__CPM_NO_G1353. */
 const _no1353=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1353;
+const _no1601s=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1601;/* [giro 1601] rosso del salto da pro (src/18) */
 function svincAnno1353(p,s){if(_no1353()||!p||(p.proStatus||"u18")!=="pro")return false;const sn=s==null?(p.season||1):s;
   const m=(p.matchHistory||[]).filter(x=>x&&(x.season||1)===sn&&!x.national);return m.length>0&&m.every(x=>!!x.svincolato);}
 /* i trofei di club della stagione s tolti (restano quelli della Nazionale) */

@@ -59,6 +59,13 @@ for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
   const b = await snap();
   /* [giro 1514e] fine Primavera: il giocatore firma l'offerta selezionata (la consigliata, Invio), come chi gioca */
   if (b && b.scr === 'proTransition') { await page.keyboard.press('Enter'); await sleep(1500); }
+  /* [giro 1601] dopo la firma resta la pagina «Primo contratto professionistico»: senza il suo tasto la prima stagione da pro
+     scorre sotto quella pagina e non si legge niente (squadRole fermo a «primavera», nessuna presentazione) */
+  /* [giro 1601] la presentazione al club nuovo il gioco la fa prima della prima partita (anche con «Simula», simula522 src/18); il banco
+     simula senza passare di li', e la presentazione restava in sospeso per tutta la stagione. Qui la si chiude come dopo la sala stampa. */
+  await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const cid = p.club && p.club.id;
+    if ((p.proStatus || 'u18') === 'pro' && cid && p.presentedClub !== cid && window.__CPM_CAREER.screen() === 'dashboard') window.__CPM_CAREER.patch({ presentedClub: cid }); });
+  try { const ini = page.getByRole('button', { name: /inizia la tua storia/i }).first(); if (await ini.isVisible({ timeout: 300 })) { await ini.click(); await sleep(1500); } } catch (e) {}
   const tb = await page.evaluate(() => document.body.innerText.split('\n').map(x => x.trim()).filter(x => x.length >= 25));
   /* Il giocatore risponde: finche' c'e' una finestra aperta clicca il suo primo pulsante (non «Chiudi»), come farebbe chi gioca.
      Senza questo le card che si chiudono solo col loro pulsante (spogliatoio, esonero, saghe) tornano ogni settimana: falsa ripetizione. */
@@ -67,7 +74,11 @@ for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
     const t = await page.evaluate(() => { const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
       const dl = [...document.querySelectorAll('[role=dialog],[data-cpm="pop224"]')].filter(vis).pop(); if (!dl) return null;
       const bt = [...dl.querySelectorAll('button')].filter(b => vis(b) && !b.disabled && !/^(chiudi|×|✕)$/i.test((b.getAttribute('aria-label') || b.innerText || '').trim()));
-      if (!bt.length) return null; const b = bt[0]; const tx = (b.innerText || '').trim().slice(0, 60); b.click(); return tx || '?'; });
+      /* [giro 1601] una finestra che ha solo «Chiudi» (il confronto col procuratore, dopo la risposta) la chiude chi gioca: lasciata aperta
+         copriva tutte le settimane seguenti e la prima stagione da pro passava senza un solo evento della settimana */
+      if (!bt.length) { const cx = [...dl.querySelectorAll('button')].find(b => vis(b) && !b.disabled && /^(chiudi|×|✕)$/i.test((b.getAttribute('aria-label') || b.innerText || '').trim()));
+        if (cx) { cx.click(); return 'chiudi'; } return null; }
+      const b = bt[0]; const tx = (b.innerText || '').trim().slice(0, 60); b.click(); return tx || '?'; });
     if (!t) break; clic.push(t); await sleep(250);
   }
   /* [giro 1480] il giocatore risponde anche alle scelte «Da decidere» della Home (scelte199: shooting, capitoli d'eta', saghe…): senza,

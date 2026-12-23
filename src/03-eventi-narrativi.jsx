@@ -36,6 +36,13 @@ const anniClub352=(p)=>{try{const c=p&&p.club;if(!c)return 0;const h=(p.history)
 const giovane352=(p)=>eta352(p)<=25;
 const veterano352=(p)=>eta352(p)>=30;
 const nuovo352=(p)=>anniClub352(p)===0;
+/* [giro 1601] un ingaggio vero: in Primavera (u18) il club non paga nessuno stipendio (weeklyEconomyFields src/18 esce subito), e
+   il ragazzo leggeva «la prima busta paga vera della tua vita» alla seconda settimana e un orologio che «costa quanto un mese
+   del tuo ingaggio» con 0 € sul conto. Rosso __CPM_NO_G1601 = condizioni di prima. */
+const no1601=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1601;}catch(_e){return false;}};
+/* il mare si fa a inizio o fine stagione (settimana 6 = ottobre, 18 = dicembre: vedi i mesi del Giocatore del mese, src/18) */
+const caldo1601=(p)=>{const w=p.week||1;return w<=6||w>=33;};
+const ingaggio1601=(p)=>!!p&&(p.proStatus||"u18")==="pro"&&!p.contractExpired&&(((p.contract&&p.contract.wage)||0)>0);
 const primiAnni352=(p)=>{try{if((p.proStatus||"u18")==="pro"&&typeof p.proSeason==="number")return ((p.season||1)-p.proSeason)<=1;return eta352(p)<=21;}catch(_e){return false;}};
 /* [giro 1395 · PO-1622, testi contro fatti] cinque eventi casuali della settimana (WEEKLY_RANDOM_EVENTS) affermavano un fatto senza controllarlo: «un tuo gol va virale»
    a stagione senza gol, «il capitano elogia il tuo impegno» all'eroe capitano, «sei in testa per diverse categorie» con media voto
@@ -583,7 +590,7 @@ const WEEKLY_IMPULSES=[
   /* [7.435.0 evolutiva PO «anche il primo anno da calciatore ed il primo da professionista devono
      essere memorabili»] LE PIETRE MILIARI: sei impulsi per la PRIMA STAGIONE (S.1) e sei per il
      PRIMO ANNO DA PRO (proSeason). Una-tantum, privilegiati dal picker come l'addio (flag mile). */
-  {id:"wi_es_busta",once:true,mile:true,cat:"esordio",cond:p=>(p.season||1)===1,txt:"La prima busta paga vera della tua vita. Non è una cifra da copertina — ma è TUA, e l'hai guadagnata col pallone.",choices:[
+  {id:"wi_es_busta",once:true,mile:true,cat:"esordio",cond:p=>no1601()?(p.season||1)===1:(p.proSeason===(p.season||1)&&ingaggio1601(p))/* [giro 1601] primo anno da pro, con lo stipendio */,txt:"La prima busta paga vera della tua vita. Non è una cifra da copertina — ma è TUA, e l'hai guadagnata col pallone.",choices:[
     {txt:"📸 Foto alla busta, dritta in famiglia",ef:{morale:6}},
     {txt:"🏦 Da parte, testa bassa: è solo l'inizio",ef:{morale:3,form:2}},
   ]},
@@ -659,7 +666,7 @@ const WEEKLY_IMPULSES=[
     {txt:"⚽ Un pomeriggio intero, palloni per tutti",ef:{morale:8,popularity:6,fatigue:3}},
     {txt:"📅 Dopo il ritiro avremo tutto il tempo — promesso",ef:{morale:2}},
   ]},
-  {id:"wi_orologio",once:true,cat:"conseguenza",cond:p=>!p.isCaptain/* [7.161.0 M1] */&&(no352()||nuovo352(p))/* [giro 352] «l'unico senza»: e' il nuovo arrivato */,txt:"Il capitano ti prende in giro: sei l'unico senza «l'orologio della squadra». Costa quanto un mese del tuo ingaggio."/* [7.161.0 BASSA] via il riferimento allo «stipendio» settimanale (display solo annuale, 7.36.1) */,choices:[
+  {id:"wi_orologio",once:true,cat:"conseguenza",cond:p=>!p.isCaptain/* [7.161.0 M1] */&&(no352()||nuovo352(p))&&(no1601()||ingaggio1601(p))/* [giro 1601] «un mese del tuo ingaggio» solo a chi ha un ingaggio *//* [giro 352] «l'unico senza»: e' il nuovo arrivato */,txt:"Il capitano ti prende in giro: sei l'unico senza «l'orologio della squadra». Costa quanto un mese del tuo ingaggio."/* [7.161.0 BASSA] via il riferimento allo «stipendio» settimanale (display solo annuale, 7.36.1) */,choices:[
     {txt:"⌚ Lo compro — rito di passaggio",ef:{bank:-30000,chem:7,morale:4}},
     {txt:"💸 Follia — passo",ef:{chem:-3,morale:1}},
   ]},
@@ -841,7 +848,7 @@ const WEEKLY_IMPULSES=[
     {txt:"⚽ Ci metto faccia e soldi",ef:{bank:-30000,popularity:9,morale:6},v289:{txt:"⚽ Ci metto faccia e soldi: apro l'Accademia ({COSTO} per aprirla, {SETT}) — la trovi nell'Ufficio",ef:{popularity:3},uff289:"accademia"}},
     {txt:"🤝 Presto solo il nome",ef:{popularity:3,bank:6000},v289:{txt:"🤝 Presto solo il nome: una licenza, nessuna scuola è mia",ef:{popularity:3,bank:6000}}},
   ]},
-  {id:"wi_giornata_libera",cond:_cx154(p=>_vinte154(p,1)>=1/* il giorno libero si concede dopo una vittoria */),cat:"scelta",txt:"Il mister concede un giorno libero: mare coi compagni o palestra da solo per limare i dettagli?",choices:[
+  {id:"wi_giornata_libera",cond:_cx154(p=>_vinte154(p,1)>=1/* il giorno libero si concede dopo una vittoria */&&(no1601()||caldo1601(p))/* [giro 1601] niente mare a dicembre */),cat:"scelta",txt:"Il mister concede un giorno libero: mare coi compagni o palestra da solo per limare i dettagli?",choices:[
     {txt:"🏖 Mare col gruppo",ef:{chem:7,morale:6,fatigue:3}},
     {txt:"🏋️ Palestra e focus",ef:{form:5,fatigue:5,chem:-2}},
   ]},
@@ -885,7 +892,7 @@ const WEEKLY_IMPULSES=[
     {txt:"⌚ Li prendo per tutti",ef:{bank:-22000,chem:10,morale:3}},
     {txt:"🍻 Basta una cena insieme",ef:{bank:-4000,chem:4}},
   ]},
-  {id:"wi_opinionista",cat:"tensione",cond:p=>!!p.hasAgent&&_criticaOk(p)/* [7.161.0 M1] «il tuo agente» solo se ce l'hai · [7.472.0 collaudo PO «dopo una vittoria con gol e' strano»] e un opinionista non ti stronca in diretta dopo che hai vinto segnando: stesso criterio del gemello wi_polemica */,txt:"Un opinionista TV ti critica pesantemente in diretta. Il tuo agente vuole rispondere.",choices:[
+  {id:"wi_opinionista",cat:"tensione",cond:p=>!!p.hasAgent&&_criticaOk(p)&&(no1601()||(p.proStatus||"u18")==="pro")/* [giro 1601] la TV nazionale non stronca un ragazzo della Primavera *//* [7.161.0 M1] «il tuo agente» solo se ce l'hai · [7.472.0 collaudo PO «dopo una vittoria con gol e' strano»] e un opinionista non ti stronca in diretta dopo che hai vinto segnando: stesso criterio del gemello wi_polemica */,txt:"Un opinionista TV ti critica pesantemente in diretta. Il tuo agente vuole rispondere.",choices:[
     {txt:"🔥 Rispondo in conferenza",ef:{popularity:3,coachTrust:-4,morale:-2}},
     {txt:"💪 Uso la rabbia in campo",ef:{form:4,morale:3}},
   ]},
