@@ -7610,6 +7610,14 @@ function ThreeMatchView(props){
              la palla «striscia» verso la meta e può arrivare quando l'azione è già finita (il Live Match Validator
              lo ha misurato: gol con il pallone ancora a 10u dalla porta). Ora è un moto a VELOCITÀ LIMITATA, come
              un passaggio vero: parte deciso, rallenta in arrivo, e il tempo di percorrenza dipende dalla distanza. */
+          /* [giro 1565 PO-1792 — rosso __CPM_NO_G1565] SOTTO IL VELO DELL'INTRO IL PALLONE LONTANO VA AL SUO PUNTO D'UN COLPO. A pochi
+             fotogrammi (runner, telefono lento) l'inseguitore tappato (1,7 u a fotogramma) o la colla a un corpo lo tenevano dove l'aveva
+             lasciato la scena prima: misurato col browser del runner su cross-origine, in scelta a 52-76 u dal crossatore. Solo in
+             attacco, solo nell'introduzione (velo scuro con la domanda), solo oltre 12 u. Testimone __CPM_G1565. */
+          {const _q1565=Math.hypot(_btX-ball.position.x,_btZ-ball.position.z);
+           if(_q1565>12&&P.matchPhase==='hl_intro'&&!P.hlDef&&!ballArcActive&&(!_CPM_TEST||(typeof window!=='undefined'&&window.__CPM_PRESENT===1))&&!(typeof window!=='undefined'&&window.__CPM_NO_G1565)){
+             ball.position.x=_btX;ball.position.z=_btZ;if(sr.current._bj0){sr.current._bj0.src='velo1565';sr.current._bj0.srcs.push('velo1565');}
+             if(typeof window!=='undefined'){try{const W=window.__CPM_G1565||(window.__CPM_G1565={n:0,dmax:0});W.n++;if(_q1565>W.dmax)W.dmax=+_q1565.toFixed(1);}catch(_e){}}}}
           const _dx=_btX-ball.position.x,_dz=_btZ-ball.position.z,_dd=Math.hypot(_dx,_dz);
           /* [7.515.0 R2/4 — ARBITRO LEGGERO INSEGUITORE/COLLA: audit «62 scrittori, vince l'ultimo»] La firma
              F2 ha scoperchiato 605 fotogrammi/3 partite in cui l'inseguitore muoveva la palla e la COLLA della
@@ -19019,7 +19027,15 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
          su 16 — quindi non e' un effetto di questa riga; vedi RAPPORTO-giro364.) */
       if(/^hl_(intro|move|choose)$/.test(P.matchPhase||"")&&!P.hlDef&&P.hlType!=="tackle"&&ball&&sr.current._f103x!=null&&!ballArcActive&&sr.current._ws524!==1&&!sr.current._ap261f&&(!_CPM_TEST||(typeof window!=='undefined'&&window.__CPM_PRESENT===1))){
         const _dx4=ball.position.x-sr.current._f103x,_dz4=ball.position.z-sr.current._f103z,_dd4=Math.hypot(_dx4,_dz4),_mx4=48*Math.max(aDt,1e-3)+0.5;
-        if(_dd4>Math.max(_mx4,3)&&!((performance.now()-Math.max(_CUT471.at,(sr.current._cutAt471||-1e9)))<Math.max(300,_CUT471.dur||0))){
+        /* [giro 1565 PO-1792 — rosso __CPM_NO_G1565] SOTTO IL VELO DELL'INTRO IL PALLONE VA AL SUO POSTO. Il passo da pallone vale per cio'
+           che si vede: nell'introduzione la scena sta sotto il velo scuro con la domanda («Tocca per iniziare»), e lo scatto di scena
+           mette il pallone sul punto del commit vecchio (7.400). Sul telefono lento lo stacco di 300 ms dura un fotogramma o due, poi
+           il passo tappato (~2,9 u a fotogramma) gli faceva attraversare il campo durante la lettura: misurato col browser del
+           runner (Chrome 161) su cross-origine, pallone in scelta a 76 u dal crossatore, che strisciava di 2,5 u a campione. Ora
+           nell'introduzione uno scarto oltre 12 u si chiude d'un colpo (sotto il velo, come la camera della rimessa, giro 1412). */
+        const _vel1565=P.matchPhase==='hl_intro'&&_dd4>12&&!(typeof window!=='undefined'&&window.__CPM_NO_G1565);
+        if(_vel1565&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)){try{const W=window.__CPM_G1565||(window.__CPM_G1565={n:0,dmax:0});W.n++;if(_dd4>W.dmax)W.dmax=+_dd4.toFixed(1);}catch(_e){}}
+        if(!_vel1565&&_dd4>Math.max(_mx4,3)&&!((performance.now()-Math.max(_CUT471.at,(sr.current._cutAt471||-1e9)))<Math.max(300,_CUT471.dur||0))){
           const _noC=_no364('C');if(!_noC){ball.position.x=sr.current._f103x+_dx4/_dd4*_mx4;ball.position.z=sr.current._f103z+_dz4/_dd4*_mx4;if(sr.current._bj0){sr.current._bj0.src='passo364';sr.current._bj0.srcs.push('passo364');}}
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const _w=(window.__CPM_C364=window.__CPM_C364||[]);if(_w.length<200)_w.push({k:P.hlSitKey,ph:P.matchPhase,d:+_dd4.toFixed(1),tagliato:_noC?0:1,ws:sr.current._ws524|0});}catch(_e){}}}}
       if(typeof window!=='undefined'&&window.__CPM_SALTO274&&P.matchPhase==='hl_result'&&ballArcActive&&ballArcT>0.2*ballArcDur&&sr.current._s274!==P.hlSitKey&&sr.current._bj0){
