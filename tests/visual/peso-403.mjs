@@ -44,7 +44,7 @@ await ctx.route(/\/assets\/.*\.glb(\?|$)/, async r => {
 });
 page.on('pageerror', e => errs.push('pageerror ' + e.message.slice(0, 160)));
 page.on('console', m => { if (m.type() === 'error' && /GLTF|glb|WebP|texture|Draco|meshopt/i.test(m.text())) errs.push('console ' + m.text().slice(0, 160)); });
-await page.addInitScript(() => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; });
+await page.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; if (r) window.__CPM_NO_G403P = 1; }, !!process.env.CPM_ROSSO403P);
 let scena = false, pronti = null, fatti = [];
 try {
   await openMatch(page, port, { skipLoadAll: true, name: 'Peso 403' });
@@ -73,6 +73,12 @@ else if (pesoPt > TETTO_PARTITA) rosso('B', `${mb(pesoPt)} MiB > tetto ${mb(TETT
 if (nonArrivati.length) rosso('C', `${nonArrivati.length} GLB chiesti e mai caricati: ${nonArrivati.map(u => path.basename(u)).slice(0, 4).join(', ')}`);
 if (errs.length) rosso('C', `${errs.length} errori: ${errs.slice(0, 3).join(' | ')}`);
 if (!pronti) rosso('C', 'corpi mai pronti (__CPM_CORPI232)');
+/* [voce nuova 23/12, «16,03 contro 16»] D. l'attore actor-presenter.glb non si scarica prima della prima scena: dal giro 553 il mister della
+   cerimonia e' il corpo dei giocatori, l'attore lo chiedeva solo il riscaldamento del giro 219 (0,65 MiB). Rosso CPM_ROSSO403P=1
+   (= __CPM_NO_G403P, riscaldamento sempre): il guardiano deve vederlo chiesto. */
+const attore = rete.some(x => /actor-presenter\.glb$/.test(x.u));
+if (process.env.CPM_ROSSO403P) { console.log(`${attore ? '✅' : '❌'} peso-403 · rosso D: attore ${attore ? 'chiesto come atteso' : 'NON chiesto: il rosso non riproduce'} · partita ${mb(pesoPt)} MiB`); process.exit(attore ? 0 : 1); }
+if (attore) rosso('D', 'actor-presenter.glb scaricato prima della prima scena (serve solo se manca la figurina del mister)');
 
 if (ROSSO) {
   const visti = ['A', 'C'].map(k => g.some(m => m.startsWith(k + ':')));

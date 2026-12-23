@@ -1141,7 +1141,7 @@
     "web-237": "node web-237.mjs && CPM_PROVA_ROSSO=1 node web-237.mjs",
     "passo-1071": "node passo-1071.mjs && CPM_PROVA_ROSSO=1 node passo-1071.mjs",
     "avvio-1070": "node avvio-1070.mjs && CPM_PROVA_ROSSO=1 node avvio-1070.mjs",
-    "peso-403": "node peso-403.mjs && CPM_PROVA_ROSSO=1 node peso-403.mjs",
+    "peso-403": "node peso-403.mjs && CPM_PROVA_ROSSO=1 node peso-403.mjs && CPM_ROSSO403P=1 node peso-403.mjs",
     "indice-163": "node indice-163.mjs",
     "salta-163": "node salta-163.mjs",
     "scena-pausa": "node scena-pausa.mjs",
