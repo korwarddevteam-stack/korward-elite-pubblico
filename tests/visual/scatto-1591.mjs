@@ -10,7 +10,11 @@
    prima e quella del fotogramma dopo (almeno 5 gradi). Uno scatto e' un picco isolato, una dissolvenza no.
    Partita vera (salvataggio S12, ruolo attaccante, pilota che tira, tramonto, corpi accesi), seme CPM_SEMI (default 123), primi
    CPM_MAXHL highlight (default 2).
-   VERDE: almeno un cambio giudicato, picco massimo <= 2,5. ROSSO (__CPM_NO_G1591): almeno un picco >= 4. Senza cambi = non giudicato
+   Poi, nei 0,45 s di scena dopo il cambio, la velocita' piu' alta di quelle ossa in gradi al secondo di SCENA (non per fotogramma:
+   al banco un fotogramma dura 0,05 s, sul telefono 0,017). Dopo il ritocco chiesto dal coordinatore la dissolvenza dura 0,28 s con
+   partenza e arrivo morbidi: misurato verde 916 gradi/s (41-46 gradi ogni 0,05 s), rosso 2281 (114 in un fotogramma), corsa
+   normale vicina ~450-500.
+   VERDE: almeno un cambio giudicato, picco massimo <= 2,5 e velocita' <= 1300. ROSSO (__CPM_NO_G1591): picco >= 4 e velocita' >= 1800. Senza cambi = non giudicato
    = rosso. Esce 0 solo con verde verde E rosso rosso.
    USO: CPM_CHROME=/opt/pw-browsers/chromium node scatto-1591.mjs   (CPM_SOLO_VERDE=1 / CPM_SOLO_ROSSO=1) */
 import fs from 'node:fs';
@@ -34,8 +38,11 @@ async function gioca(sd, rosso) {
       const nomi = ['upperarm_l', 'lowerarm_l', 'upperarm_r', 'lowerarm_r']; if (!nomi.every(k => B[k])) return; r.updateMatrixWorld(true);
       const qR = r.getWorldQuaternion(new THREE.Quaternion()).normalize().invert(), cur = nomi.map(k => qR.clone().multiply(B[k].getWorldQuaternion(new THREE.Quaternion()).normalize()));
       let j = 0; if (prev) for (let i = 0; i < 4; i++) j = Math.max(j, cur[i].angleTo(prev[i]) * 57.2958); prev = cur; W.n++;
-      if (pend) { pend.dopo = +j.toFixed(1); pend.picco = +(pend.j / Math.max(5, pend.prima, pend.dopo)).toFixed(2); W.cambi.push(pend); pend = null; }
-      const nAct = a._gAct || null; if (nAct !== act) { if (act && gn && a._gName && (a._gw || 0) > 0.5) pend = { da: gn, a: a._gName, j: +j.toFixed(1), prima: +lastJ.toFixed(1) }; act = nAct; }
+      const T = +window.__CPM_SCENET || 0, dT = T - (W.t0 || T); W.t0 = T;
+      if (pend) { if (pend.dopo == null) { pend.dopo = +j.toFixed(1); pend.picco = +(pend.j / Math.max(5, pend.prima, pend.dopo)).toFixed(2); }
+        if (dT > 0.005) { pend.vel = Math.max(pend.vel || 0, Math.round(j / dT)); pend.seq.push(Math.round(j)); }
+        if (T - pend.T >= 0.45) { W.cambi.push(pend); pend = null; } }
+      const nAct = a._gAct || null; if (nAct !== act) { if (act && gn && a._gName && (a._gw || 0) > 0.5) { if (pend) W.cambi.push(pend); pend = { da: gn, a: a._gName, j: +j.toFixed(1), prima: +lastJ.toFixed(1), T, seq: [Math.round(j)], vel: dT > 0.005 ? Math.round(j / dT) : 0 }; }; act = nAct; }
       gn = a._gName || null; lastJ = j; } catch (e) { W.err = String(e && e.message || e); } };
     requestAnimationFrame(giro); localStorage.setItem('cpm-match-speed', '1');
     if (!sessionStorage.getItem('__p1591')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p1591', '1'); } }, [sv, rosso]);
@@ -61,7 +68,8 @@ function braccio(rosso) { return (async () => { const cambi = []; let hl = 0, er
   cambi.push(...(r.W.cambi || [])); if (r.W.err) console.log('errore sonda', r.W.err); }
   const nome = rosso ? 'ROSSO' : 'VERDE', mx = cambi.reduce((m, c) => Math.max(m, c.picco), 0);
   console.log(`${nome}: highlight ${hl} · errori ${err} · cambi di gesto ${cambi.length} ${JSON.stringify(cambi)}`);
-  const ok = rosso ? mx >= 4 : (cambi.length >= 1 && mx <= 2.5);
+  const vel = cambi.reduce((m, c) => Math.max(m, c.vel || 0), 0); console.log(`${nome}: velocita' massima delle braccia nei 0,45 s dopo il cambio ${vel} gradi/s di scena`);
+  const ok = rosso ? (mx >= 4 && vel >= 1800) : (cambi.length >= 1 && mx <= 2.5 && vel <= 1300);
   console.log(`${nome}: picco massimo ${mx} → ${ok ? 'come atteso' : (!cambi.length ? 'NON GIUDICATO: nessun cambio di gesto' : (rosso ? 'il rosso non si vede' : 'scatto fra due gesti'))}`);
   return ok; })(); }
 let ok = true;
