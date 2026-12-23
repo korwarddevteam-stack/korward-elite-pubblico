@@ -318,3 +318,15 @@ Segnalato da fuori-1165 sulla scena gi7 («Stacco sul primo palo»): col banco c
 ## Giro 1503 PO-1743 ritirato (23/12)
 
 La camera dell'esultanza che guardava dove arriva chi corre verso l'eroe (commit 7eca6eb4 e 19af0cda) è stata tolta. Sulla corsa di prova 51321223903 esultanza-656 andava peggio di prima. badge_tap aveva il 19,5% di fotogrammi coperti, con quota 0,13 (prima 6,3% e 0,028). Lo sguardo in uscita girava a 178 gradi/s, contro un tetto di 90. In locale, a CPU ×8, sembrava migliorare (0-4,6% contro 13,8-17,4%), ma il runner non si comporta così. La copertura dipende dai tempi, e il banco qui non la riproduce come il runner. Il difetto resta aperto, da riprendere misurando sul runner.
+
+## Esultanza su dispositivi lenti: due tentativi sul runner, nessuno tenuto (23/12)
+
+Il difetto c'è, ma solo sul runner. Fra 2,2 e 2,65 s dall'inizio dell'esultanza corale, il compagno del posto 0 arriva al suo posto camminando sulla linea camera-eroe: a 0,8-3 u dall'eroe e 0-0,5 u di lato. Copre l'eroe per 5-8 fotogrammi.
+
+| corsa | coperti (run/badge/airplane) | quota media | esito |
+|---|---|---|---|
+| base 51330964416 | 0,081 · 0,071 · 0,054 | 0,035 · 0,030 · 0,025 | rosso |
+| tentativo 1 (4439ac42): giro attorno fino a 0,5 u | 0,063 · 0,045 · 0,054 | 0,026 · 0,022 · 0,025 | verde |
+| tentativo 2 (d64a11ef): + lato verso cui va la camera | 0,073 · 0,045 · 0 | 0,036 · 0,022 · 0 | rosso |
+
+Fra una corsa e l'altra la differenza è dentro il rumore: il compagno arriva comunque sulla linea, e il giro attorno non lo devia. Entrambi i tentativi sono ritirati. Il passo successivo è capire, sul runner, perché il compagno non segue il punto di passaggio. Serve un testimone col bersaglio del compagno a ogni fotogramma.

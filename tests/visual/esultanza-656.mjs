@@ -14,7 +14,7 @@
    Uso: node esultanza-656.mjs · CPM_BRACCI=verde|rosso · CPM_FOTO=1 (fotogrammi attorno alla fine in out/foto-656/) */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
 import fs from 'node:fs';
-const BR = (process.env.CPM_BRACCI || 'verde,rosso').split(','); const FOTO = !!process.env.CPM_FOTO;
+const BR = (process.env.CPM_BRACCI || 'verde,rosso,base15').split(','); let N15 = !!process.env.CPM_NO15YY;/* [esultanza lenti, PROVVISORIO] braccio base15 = verde senza la correzione del giro 15yy, misurato ma non giudicato: base e correzione sullo stesso runner nella stessa corsa */ const FOTO = !!process.env.CPM_FOTO;
 const why = []; const ok = (c, m) => { console.log((c ? 'ok   ' : 'NO   ') + m); if (!c) why.push(m); return c; };
 const CASI = (process.env.CPM_PICKS || 'run_to_crowd,badge_tap,airplane').split(',');
 const SCATTI = [-0.4, 0.1, 0.25, 0.4, 0.6, 0.9, 1.3, 1.8];
@@ -33,7 +33,7 @@ async function braccio(rosso) {
 async function braccio1(rosso, solo) {
   const CASI1 = [solo];
   const page = await b.newPage({ viewport: { width: 412, height: 600 } }); await installCdnRoutes(page);
-  await page.addInitScript(([r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'day'; window.__CPM_G637W = {}; window.__CPM_G651W = {}; window.__CPM_G656W = {}; if (r) { window.__CPM_NO_G656 = 1; window.__CPM_NO_G2112A = 1; } }, [rosso]);/* [hl-credibili 21/12] il rosso e' il giro 651 intero: anche l'abbraccio di prima (col coro stretto attorno all'eroe la camera non frusta piu' all'uscita neanche senza dissolvenza: misurato picco 19-33 gradi/s) */
+  await page.addInitScript(([r, n15]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'day'; window.__CPM_G637W = {}; window.__CPM_G651W = {}; window.__CPM_G656W = {}; if (r) { window.__CPM_NO_G656 = 1; window.__CPM_NO_G2112A = 1; } if (n15) window.__CPM_NO_G15YY = 1; }, [rosso, N15]);/* [hl-credibili 21/12] il rosso e' il giro 651 intero: anche l'abbraccio di prima (col coro stretto attorno all'eroe la camera non frusta piu' all'uscita neanche senza dissolvenza: misurato picco 19-33 gradi/s) */
   const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 140)));
   await openMatch(page, port, { name: rosso ? 'Esulta656r' : 'Esulta656' }); await sleep(1400);
   await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 60000 }).catch(() => {});
@@ -43,7 +43,7 @@ async function braccio1(rosso, solo) {
   const ris = [];
   for (const pick of CASI1) {
     if (gi < 0) break;
-    await page.evaluate(([g, p]) => { window.__CPM_G637W = {}; window.__CPM_G651W = {}; window.__CPM_G656W = {}; window.__G656_PICK = p; window.__CPM_CELEB = null; window.__CPM_CELDONE84 = 0; window.__CPM_FORCED_MODE = true; window.__CPM_FORCE_SIT(g, true); }, [gi, pick]);
+    await page.evaluate(([g, p]) => { window.__CPM_G637W = {}; window.__CPM_G651W = {}; window.__CPM_G656W = {}; window.__CPM_W15 = []; window.__G656_PICK = p; window.__CPM_CELEB = null; window.__CPM_CELDONE84 = 0; window.__CPM_FORCED_MODE = true; window.__CPM_FORCE_SIT(g, true); }, [gi, pick]);
     await sleep(700);
     await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; try { window.__CPM_RESOLVE(0); } catch (e) {} });
     const t0 = Date.now(); let tf = null, si = 0, tDur = null;
@@ -60,6 +60,8 @@ async function braccio1(rosso, solo) {
         const ang = Math.acos(Math.min(1, a[7] * c[7] + a[8] * c[8] + a[9] * c[9])) * 180 / Math.PI / dt; if (ang > picco) picco = ang; }
       const j = F.findIndex((x, i) => i > iE && x[3] === 0); wFine = j > 0 ? +(F[j][0] - F[iE][0]).toFixed(2) : null; }
     const C = F.filter(x => x[1]), tc0 = C.length ? C[0][0] : 0, C2 = C.filter(x => x[0] - tc0 > 1.2);
+    /* [esultanza su dispositivi lenti, testimone W15] il compagno del posto 0 fra 1,6 e 3 s di esultanza: t, distanza, posizione e bersaglio (avanti/lato
+       rispetto alla camera), mosso qui, mosso FUORI da qui, velocita', passo di scena */ { const w = await page.evaluate(() => window.__CPM_W15 || []); const w0 = w.filter(x => x.s === 0 && x.t >= 1.6 && x.t <= 3); if (w.length) console.log(`  ${rosso ? "rosso" : "verde"} ${pick} W15 n=${w.length} posti=${[...new Set(w.map(x => x.s))].join(",")} p0: ` + w0.map(x => `${x.t}:${x.d}:${x.p.join(",")}>${x.tg.join(",")}:${x.mv}/${x.fu}:${x.v}:${x.dt}`).join(" ")); }
     /* [rossi del treno 23/12] diagnosi sul runner: i fotogrammi coperti dopo 1,2 s (tempo di scena, quota, il corpo piu vicino alla linea: scarto di lato, frazione camera-eroe, chi, salita della camera) */ { const cc = C.filter(x => x[0] - tc0 > 1.2 && x[13] > 0); if (cc.length) console.log(`  ${rosso ? "rosso" : "verde"} ${pick} coperti: ` + cc.slice(0, 24).map(x => `${(x[0] - tc0).toFixed(2)}:${x[13]}:${Array.isArray(x[14]) ? x[14].join("/") : ""}`).join(" ")); }
     const e = W.e, h2 = e ? e.h.slice(Math.floor(e.h.length / 2)) : [];
     const r = { pick, fine: W.fine, coro: !!(W.c && W.c.coro), n: F.length, nOk, picco: picco == null ? null : +picco.toFixed(1), nW, wFine,
@@ -71,8 +73,9 @@ async function braccio1(rosso, solo) {
   return { ris, errors };
 }
 const out = {};
-for (const br of BR) { const rosso = br === 'rosso'; console.log(`\n── ${rosso ? 'ROSSO __CPM_NO_G656' : 'VERDE'} ──`); out[br] = await braccio(rosso); }
+for (const br of BR) { const rosso = br === 'rosso'; N15 = br === 'base15' || !!process.env.CPM_NO15YY; console.log(`\n── ${rosso ? 'ROSSO __CPM_NO_G656' : 'VERDE'} ──`); out[br] = await braccio(rosso); }
 await Promise.race([b.close(), sleep(5000)]); srv.close();
+for (const br of ['verde', 'base15']) if (out[br]) console.log(`  CONFRONTO15 ${br} ` + out[br].ris.map(r => `${r.pick} cop ${r.cop} med ${r.copMed} stretta ${r.med2}`).join(' · '));
 console.log('');
 if (out.verde) { const v = out.verde.ris;
   ok(v.length === CASI.length && v.every(r => r.fine && r.coro && r.picco != null && r.nOk >= 15 && r.nC2 >= 30), `VERDE giudicato: ${v.map(r => `${r.pick} fine ${r.fine} coro ${r.coro} uscita ${r.nOk} fotogrammi, esultanza ${r.nC2}`).join(' · ')}`);
