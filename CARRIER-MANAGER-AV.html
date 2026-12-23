@@ -76815,11 +76815,13 @@ const getThisWeekMatchday=()=>{
      obiettivo `clubScoped`) il bersaglio e' t×r e il conto e' quello della sola maglia attuale, da subito. Campo additivo,
      scade da solo al cambio di stagione (nessun bump SAVE). Rosso __CPM_NO_G646 = com'era. Guardiano `npm run obiettivo-646`. */
   const _g646=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G646);
-  /* [giro 1480 · PO-1708] il «record» da battere e' la stagione PRIMA: a fine stagione (doStartNewSeason) la storia ha gia' la riga
+  /* [giro 1480 · PO-1708] il «record» da battere e' una stagione GIA' CHIUSA: a fine stagione (doStartNewSeason) la storia ha gia' la riga
      della stagione appena chiusa, e il bilancio si misurava contro se stesso — «Batti il tuo record: 16+ gol (S.2: 15)», sempre ❌, e
      alla prima stagione «13+ gol (S.1: 12)» invece di «La prima stagione da pro». Rosso __CPM_NO_G1480 = l'ultima riga qualunque. */
   const _histPrima1480=(p)=>{const h=p.history||[];if(typeof window!=='undefined'&&window.__CPM_NO_G1480)return h.slice(-1)[0];
-    const sn=p.season||1;return h.filter(x=>x&&(x.season||0)<sn).slice(-1)[0];};
+    /* e' la stagione MIGLIORE fra quelle chiuse (coordinatore 23/12: «fai valere la stagione migliore, e' quello che il giocatore
+       legge»); a pari gol la piu' recente */
+    const sn=p.season||1;let b=null;for(const x of h){if(x&&(x.season||0)<sn&&(!b||(x.goals||0)>=(b.goals||0)))b=x;}return b||undefined;};
   const _persBase646=(p)=>{const hist=_histPrima1480(p);
     const clubGoalT=((p.seasonObjectives||[]).find(o=>o.type==="goals")||{}).target||8;
     return hist?Math.max(4,(hist.goals||0)+1):Math.max(4,clubGoalT-2);};
