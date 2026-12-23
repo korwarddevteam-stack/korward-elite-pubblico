@@ -161,6 +161,7 @@
     "sw-modelli-1417": "node sw-modelli-1417.mjs && ! CPM_ROSSO1417=1 node sw-modelli-1417.mjs",
     "riserva-1416": "node riserva-1416.mjs && ! CPM_ROSSO1416=1 node riserva-1416.mjs",
     "suola-1415": "node suola-1415.mjs && ! CPM_ROSSO1415=1 node suola-1415.mjs",
+    "corpi-1525": "node corpi-1525.mjs && ! CPM_PROVA_ROSSO=1 node corpi-1525.mjs && ! CPM_PROVA_ROSSO=B CPM_STADI=storico_it CPM_GI=14 node corpi-1525.mjs",
     "trame-1338": "node trame-1338.mjs && ! CPM_ROSSO1338=1 node trame-1338.mjs",
     "fluidita-1331": "node fluidita-1331.mjs && CPM_ROSSO1331=1 node fluidita-1331.mjs",
     "recupero-1418": "node recupero-1418.mjs && ! CPM_ROSSO1418=1 node recupero-1418.mjs",
