@@ -24,12 +24,12 @@ Riordino del 23/12 (giro 1429, richiesta del coordinatore): le 68 righe che stav
 
 | ID | Data | Titolo | Tipo | Stato | Lotto | Release | Guardiano | Fonte/citazione |
 |---|---|---|---|---|---|---|---|---|
-| PO-1634 | 23/12 02:04 | il tiro deviato in angolo lo devia il portiere | giro 1407 | SUL RAMO claude/project-thread-gyn9z4 · non ancora su main | — | — | — | commit f2941dee |
-| PO-1645 | 23/12 02:09 | recupero delle giornate a pezzi, una partita per compito | giro 1418 | SUL RAMO claude/project-thread-7gfdz0 · non ancora su main | — | — | — | commit 738168c2 |
-| PO-1652 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | SUL RAMO claude/project-thread-grbl3n, claude/project-thread-xupdk5 · non ancora su main | — | — | — | commit b5d615f6, c395f27a |
-| PO-1653 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | SUL RAMO claude/project-thread-grbl3n, claude/project-thread-xupdk5 · non ancora su main | — | — | — | commit b5d615f6, c395f27a |
-| PO-1654 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | SUL RAMO claude/project-thread-grbl3n · non ancora su main | — | — | — | commit 25b3116a |
-| PO-1655 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | SUL RAMO claude/project-thread-grbl3n · non ancora su main | — | — | — | commit 25b3116a |
+| PO-1634 | 23/12 02:04 | il tiro deviato in angolo lo devia il portiere | giro 1407 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit f2941dee |
+| PO-1645 | 23/12 02:09 | recupero delle giornate a pezzi, una partita per compito | giro 1418 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit 738168c2 |
+| PO-1652 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit b5d615f6, c395f27a |
+| PO-1653 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit b5d615f6, c395f27a |
+| PO-1654 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit 25b3116a |
+| PO-1655 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit 25b3116a |
 
 ## Idee da riprendere (30)
 
@@ -1539,15 +1539,15 @@ I numeri fra PO-1300 e PO-1655 che non compaiono in nessun commit non sono regis
 | PO-1628 | 22/12 23:28 | stadio dell'arrivo uguale a quello del club e pullman moderno | giro 1400 | FATTA · 7.999.617 | — | 7.999.617 | — | commit 5a2296b4, de75a52d |
 | PO-1632 | 23/12 01:04 | nelle scene «portiere in uscita» il portiere apre la scena davanti all'eroe | giro 1405 | FATTA · 7.999.634 | — | 7.999.634 | — | commit 26960bda, 6bfbe4bb |
 | PO-1633 | 23/12 01:29 | esultanza «scivolata sulle ginocchia» vera | giro 1406 | FATTA · 7.999.637 | — | 7.999.637 | — | commit 33208f19, f02dde93 |
-| PO-1634 | 23/12 02:04 | il tiro deviato in angolo lo devia il portiere | giro 1407 | SUL RAMO claude/project-thread-gyn9z4 · non ancora su main | — | — | — | commit f2941dee |
+| PO-1634 | 23/12 02:04 | il tiro deviato in angolo lo devia il portiere | giro 1407 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit f2941dee |
 | PO-1642 | 23/12 01:14 | misure a terra delle clip solo sui pezzi di vertici utili (tracce identiche, -35%) | giro 1415 | FATTA · 7.999.635 | — | 7.999.635 | — | commit a248630d, ce031e9b |
 | PO-1643 | 23/12 01:40 | corpi di riserva contati col motivo nel riepilogo «📊 Misura» | giro 1416 | FATTA · 7.999.638 | — | 7.999.638 | — | commit 7247269a, 9ed7b8d6 |
 | PO-1644 | 23/12 01:47 | i modelli 3D restano nella cache dopo un aggiornamento | giro 1417 | FATTA · 7.999.640 | — | 7.999.640 | — | commit 45d77102, b1f03167 |
-| PO-1645 | 23/12 02:09 | recupero delle giornate a pezzi, una partita per compito | giro 1418 | SUL RAMO claude/project-thread-7gfdz0 · non ancora su main | — | — | — | commit 738168c2 |
-| PO-1652 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | SUL RAMO claude/project-thread-grbl3n, claude/project-thread-xupdk5 · non ancora su main | — | — | — | commit b5d615f6, c395f27a |
-| PO-1653 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | SUL RAMO claude/project-thread-grbl3n, claude/project-thread-xupdk5 · non ancora su main | — | — | — | commit b5d615f6, c395f27a |
-| PO-1654 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | SUL RAMO claude/project-thread-grbl3n · non ancora su main | — | — | — | commit 25b3116a |
-| PO-1655 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | SUL RAMO claude/project-thread-grbl3n · non ancora su main | — | — | — | commit 25b3116a |
+| PO-1645 | 23/12 02:09 | recupero delle giornate a pezzi, una partita per compito | giro 1418 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit 738168c2 |
+| PO-1652 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit b5d615f6, c395f27a |
+| PO-1653 | 23/12 02:02 | match-sequence verde su Actions; errori d'italiano nei testi composti | giro 1425 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit b5d615f6, c395f27a |
+| PO-1654 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit 25b3116a |
+| PO-1655 | 23/12 02:13 | articolo giusto davanti a ogni nome di club; lingua-1426 anche con eroe argentino | giro 1427 | FATTO — su main con le versioni 7.999.644-655 (23/12) | — | — | — | commit 25b3116a |
 
 ## Ricostruzione (fonti e regole di stato)
 
