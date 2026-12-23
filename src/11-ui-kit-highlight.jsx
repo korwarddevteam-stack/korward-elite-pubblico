@@ -3091,7 +3091,7 @@ function prepara233(gruppo){try{if(typeof window==='undefined'||window.__CPM_GLB
    riflesso che scorre. Nessuna immagine: solo CSS e testo (peso ~0). Barra, percentuale e attributi (data-b, data-p, data-binario302) sono quelli di
    prima: i guardiani 233/302 leggono quelli. Con prefers-reduced-motion niente animazione. Chi aggiunge una scena 3D con attesa passa da qui. */
 const _TIT1175a={intro:"Si entra in campo",presentazione:"La presentazione",parata:"La festa",ritiro:"Il ritiro",spogliatoio854:"Lo spogliatoio",partita:"Si va in campo"};
-const _TIP1175a=["Nei momenti chiave della partita la scelta e' tua: leggi la situazione prima di toccare.","La forma e il morale cambiano da una partita all'altra: guarda la Home prima di scendere in campo.","Ogni stagione ha le sue sfide: le trovi nella scheda Carriera.","Un buon allenamento oggi e' un voto in piu' domani."];
+const _TIP1175a=["Nei momenti chiave della partita la scelta è tua: leggi la situazione prima di toccare.","La forma e il morale cambiano da una partita all'altra: guarda la Home prima di scendere in campo.","Ogni stagione ha le sue sfide: le trovi nella scheda Carriera.","Un buon allenamento oggi è un voto in più domani."];
 function _g1175a(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1175a);}
 function _col1175a(){try{const c=_TP235&&_TP235.c;return(typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c))?c:'#f59e0b';}catch(_e){return '#f59e0b';}}
 function _css1175a(){try{if(typeof document==='undefined'||document.getElementById('cpm-att1175a'))return;const st=document.createElement('style');st.id='cpm-att1175a';

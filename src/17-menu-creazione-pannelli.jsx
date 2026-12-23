@@ -126,7 +126,7 @@ const CREDITI238=[
   {sez:"Librerie software",voci:[
     {n:"React e ReactDOM 18.2.0",d:"Interfaccia del gioco.",lic:"MIT",fonte:"src/00-head.html · tests/visual/node_modules/react/package.json"},
     {n:"Three.js r128 (con GLTFLoader e SkeletonUtils)",d:"Grafica 3D della partita e delle scene. Autore indicato: mrdoob.",lic:"MIT",fonte:"src/00-head.html · tests/visual/node_modules/three/package.json"},
-    {n:"Babel standalone 7.23.6",d:"Traduzione del codice nel browser (versione sorgente; la build per lo store e' precompilata). The Babel Team.",lic:"MIT",fonte:"src/00-head.html · tests/visual/node_modules/@babel/standalone/package.json"},
+    {n:"Babel standalone 7.23.6",d:"Traduzione del codice nel browser (versione sorgente; la build per lo store è precompilata). The Babel Team.",lic:"MIT",fonte:"src/00-head.html · tests/visual/node_modules/@babel/standalone/package.json"},
     {n:"DiceBear",d:"Generatore degli avatar illustrati. Copyright (c) 2024 Florian Körner.",lic:"MIT — github.com/dicebear/dicebear",manca:"versione del pacchetto",fonte:"assets/dicebear-avatars.min.js"}]},
   {sez:"Illustrazioni e immagini",voci:[
     {n:"Avataaars — Pablo Stanley",d:"Stile dell'avatar dell'eroe (via DiceBear). avataaars.com",lic:"Free for personal and commercial use",fonte:"assets/dicebear-avatars.min.js"},
@@ -1598,9 +1598,9 @@ function generateRetirementBio(p,legacyScore){
     const _elenco=_voci.length>1?_voci.slice(0,-1).join(", ")+" e "+_voci[_voci.length-1]:_voci[0];
     bio+=trophies===1?` In bacheca ${_elenco}.`:` In bacheca ${trophies} trofei: ${_elenco}.`;
   }
-  if(caps>0)bio+=` ${caps} cap${caps>1?"s":""} con la Nazionale.`;
+  if(caps>0)bio+=t1665(` ${caps} presenz${caps>1?"e":"a"} con la Nazionale.`,` ${caps} cap${caps>1?"s":""} con la Nazionale.`);
   if(clubs.length>1)bio+=` Ha vestito la maglia di ${clubs.slice(-3).join(", ")}.`;
-  bio+=` Ultima squadra: ${lastClub}. Legacy score: ${legacyScore} — "${grade.label}".`;
+  bio+=` Ultima squadra: ${lastClub}. ${t1665("Punteggio di carriera","Legacy score")}: ${legacyScore} — "${grade.label}".`;
   return bio;
 }
 
@@ -1819,7 +1819,7 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
         /* il percorso: stagioni consecutive con lo stesso club diventano un tratto */
         const _tr=[];(history||[]).forEach(h=>{if(!h)return;const k=h.clubId||h.club;const u=_tr[_tr.length-1];if(u&&u.k===k){u.to=h.season;u.n++;}else _tr.push({k,club:h.club||"\u2013",clubId:h.clubId,from:h.season,to:h.season,n:1});});
         const _max=Math.max(1,..._tr.map(t=>t.n));const _col=id=>{try{const c=(CLUBS||[]).find(x=>x.id===id);return (c&&c.c)||TH.primary;}catch(_e){return TH.primary;}};
-        const _tot=[{l:"Presenze",v:p.totalMatches||0},{l:"Gol",v:p.totalGoals||0,oro:1},{l:"Assist",v:p.totalAssists||0},{l:"Trofei",v:trophies.length,oro:1},{l:"Stagioni",v:stagioniGiocate94(p)},{l:"Caps Naz.",v:p.nationalCaps||0},...((p.nationalCaps||0)>0?[{l:"Gol Naz.",v:p.nationalGoals||0}]:[])];
+        const _tot=[{l:"Presenze",v:p.totalMatches||0},{l:"Gol",v:p.totalGoals||0,oro:1},{l:"Assist",v:p.totalAssists||0},{l:"Trofei",v:trophies.length,oro:1},{l:"Stagioni",v:stagioniGiocate94(p)},{l:t1665("Presenze Naz.","Caps Naz."),v:p.nationalCaps||0},...((p.nationalCaps||0)>0?[{l:"Gol Naz.",v:p.nationalGoals||0}]:[])];
         return(<>
         <section data-cpm="finecarriera-v2" style={{display:"flex",flexDirection:"column",gap:4,padding:"20px 2px 4px",marginBottom:_sb(SP.sm)}}>
           <span style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:"0.18em",textTransform:"uppercase",color:TH.goldText}}>👟 Fine di un'era</span>
@@ -1828,7 +1828,7 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
           <span style={{fontSize:FS.body,color:TH.muted}}>{stagioniGiocate94(p)} stagioni · {clubs.length||1} club · ritirato a {p.age} anni</span>
           <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",marginTop:8}}>
             <span style={{display:"inline-flex",alignItems:"center",gap:6,minHeight:32,padding:"4px 12px",borderRadius:RAD.pill,background:TH.card,border:"1px solid "+TH.cardBorder,fontSize:FS.small,fontWeight:FW.bold,color:TH.goldText}}>{grade.e} {grade.label}</span>
-            <span className="cpm-num" style={{fontSize:FS.small,color:TH.muted}}>Legacy Score: {legacyScore} / 1000</span>
+            <span className="cpm-num" style={{fontSize:FS.small,color:TH.muted}}>{t1665("Punteggio di carriera","Legacy Score")}: {legacyScore} / 1000</span>
           </div>
           <div style={{background:TH.track,borderRadius:RAD.pill,height:6,overflow:"hidden",marginTop:4}}><div style={{width:`${pct}%`,height:"100%",background:TH.goldText,borderRadius:RAD.pill}}/></div>
         </section>
@@ -2224,11 +2224,11 @@ const sfide390Attive=p=>{if(typeof window!=="undefined"&&window.__CPM_NO_G390)re
 /* [giro 1514] l'annuncio delle sfide elenca solo quelle ancora da fare: una fascia gia' al braccio non e' un'impresa che «ti aspetta»
    (misurato: capitano dalla 4ª stagione, alla 5ª il diario diceva «ti aspettano ... la fascia» e subito «Sfida compiuta»). Rosso __CPM_NO_G1514. */
 const _NOMI1514={estero:"titolo all'estero",capitano:"la fascia",coppa_piccolo:"una coppa europea con un club piccolo",caps100:"cento presenze in Nazionale"};
-function corpoSfide1514(at){const V="Dopo anni di carriera ti aspettano quattro imprese piu' grandi: titolo all'estero, la fascia, una coppa europea con un club piccolo, cento presenze in Nazionale.";
+function corpoSfide1514(at){const V="Dopo anni di carriera ti aspettano quattro imprese più grandi: titolo all'estero, la fascia, una coppa europea con un club piccolo, cento presenze in Nazionale.";
   try{if(typeof window!=="undefined"&&window.__CPM_NO_G1514)return V;const da=(at||[]).filter(a=>!a.fatta),gia=(at||[]).filter(a=>a.fatta);if(!gia.length)return V;
     const el=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" e "+l[l.length-1];const N=["","una","due","tre","quattro"];
-    if(!da.length)return "Dopo anni di carriera le imprese piu' grandi le hai gia' compiute tutte: "+el(gia.map(a=>_NOMI1514[a.id]))+".";
-    return "Dopo anni di carriera ti "+(da.length===1?"aspetta un'impresa piu' grande: ":"aspettano "+N[da.length]+" imprese piu' grandi: ")+el(da.map(a=>_NOMI1514[a.id]))+". "+(gia.length===1?"Una":N[gia.length].replace(/^./,c=>c.toUpperCase()))+" l'hai gia' fatt"+(gia.length===1?"a":"e")+": "+el(gia.map(a=>_NOMI1514[a.id]))+".";}catch(_e){return V;}}
+    if(!da.length)return "Dopo anni di carriera le imprese più grandi le hai già compiute tutte: "+el(gia.map(a=>_NOMI1514[a.id]))+".";
+    return "Dopo anni di carriera ti "+(da.length===1?"aspetta un'impresa più grande: ":"aspettano "+N[da.length]+" imprese più grandi: ")+el(da.map(a=>_NOMI1514[a.id]))+". "+(gia.length===1?"Una":N[gia.length].replace(/^./,c=>c.toUpperCase()))+" l'hai già fatt"+(gia.length===1?"a":"e")+": "+el(gia.map(a=>_NOMI1514[a.id]))+".";}catch(_e){return V;}}
 /* UN passo: apre le sfide alla 5ª stagione e chiude quelle compiute (premio: popolarita', morale, voce nel diario). Ritorna {p,msgs} o null se nulla cambia. */
 const passoSfide390=p=>{const at=sfide390Attive(p);if(!at.length)return null;const s0=p.sfide390||{aperte:0,fatte:[]};const msgs=[];let q=p,fatte=s0.fatte||[];let aperte=s0.aperte||0;
   if(!aperte){aperte=p.season||5;msgs.push("🎯 Nuove sfide da grande: apri il Profilo.");q={...q,diary:capDiary([...(q.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🎯",headline:"Nuove sfide da grande",body:corpoSfide1514(at),color:TH.goldText}])};}
@@ -2249,11 +2249,11 @@ function CardSfide390({player}){const at=sfide390Attive(player);if(!at.length)re
 /* [giro 1137 · PO-435] TRAGUARDI DI GOL FINO A 500 (decisione di Antonio 21/12, «Si, falla»). A 150/200/300/400/500 gol di carriera:
    messaggio (modale del traguardo), MAGLIA CELEBRATIVA nei colori del club del momento, VOCE NELL'ALBO (card del Profilo + diario) e FESTA DEI TIFOSI
    (popolarita' e morale). Salvato p.golTappe435=[{gol,season,week,club,c,c2,msg}] (facoltativo; idempotente per gol). Rosso: __CPM_NO_G435. */
-const FESTA435={150:["{c}: lo stadio canta il tuo nome. Centocinquanta gol, e la curva non smette piu'.","Centocinquanta reti con questa maglia: i tifosi di {c} ti aspettano fuori per ringraziarti."],
- 200:["Duecento gol! Lo stadio di {c} si ferma per applaudirti e la curva srotola uno striscione solo per te.","I tifosi di {c} accendono i fumogeni colorati: sono duecento gol e ognuno e' una festa."],
- 300:["Trecento gol: la citta' ti dedica un coro nuovo e {c} ti consegna la maglia celebrativa davanti a tutto lo stadio.","Lo stadio di {c} si ferma. Trecento gol e un boato che non finisce piu'."],
+const FESTA435={150:["{c}: lo stadio canta il tuo nome. Centocinquanta gol, e la curva non smette più.","Centocinquanta reti con questa maglia: i tifosi di {c} ti aspettano fuori per ringraziarti."],
+ 200:["Duecento gol! Lo stadio di {c} si ferma per applaudirti e la curva srotola uno striscione solo per te.","I tifosi di {c} accendono i fumogeni colorati: sono duecento gol e ognuno è una festa."],
+ 300:["Trecento gol: la città ti dedica un coro nuovo e {c} ti consegna la maglia celebrativa davanti a tutto lo stadio.","Lo stadio di {c} si ferma. Trecento gol e un boato che non finisce più."],
  400:["Quattrocento gol! I tifosi di {c} riempiono il campo di sciarpe e ti portano in trionfo.","{c} ti dedica un murale: quattrocento gol sono storia, non statistica."],
- 500:["Cinquecento gol! {c} e tutta la citta' in piazza per te: e' la festa piu' grande che si ricordi.","Mezzo migliaio di gol. {c} ti consegna la maglia d'oro, e i tifosi cantano fino a notte."]};
+ 500:["Cinquecento gol! {c} e tutta la città in piazza per te: è la festa più grande che si ricordi.","Mezzo migliaio di gol. {c} ti consegna la maglia d'oro, e i tifosi cantano fino a notte."]};
 const festaMsg435=(p,gol)=>{if(typeof window!=="undefined"&&window.__CPM_NO_G435)return"";const L=FESTA435[gol];if(!L)return"";const cl=(p.club&&(p.club.n||p.club.name))||"club";return L[hashStr(String(p.name||"")+"|"+gol)%L.length].replace("{c}",cl);};
 function Maglia435({c="#16a34a",c2="#ffffff",gol,size=64}){return(<svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={"Maglia celebrativa dei "+gol+" gol"}>
   <path d="M30 8 L8 24 L19 43 L28 37 L28 92 L72 92 L72 37 L81 43 L92 24 L70 8 Q50 24 30 8Z" fill={c} stroke={c2} strokeWidth="2.5" strokeLinejoin="round"/>
@@ -2279,7 +2279,7 @@ function CardGolTappe435({player}){const v=(player.golTappe435||[]);if(!v.length
    i numeri del decennio (da p.history: gol/assist/presenze/club), le stagioni migliori, i trofei, i compagni piu' importanti (legame piu' alto) e un
    messaggio del club e dei tifosi. Salvato p.dieciAnni447=[{season,...,visto}] (facoltativo). Le «stagioni migliori» sono per gol di stagione:
    il gioco non registra ogni singolo gol, quindi non si inventano gol «piu' belli». Rosso: __CPM_NO_G447. */
-const MSG_CLUB447=["{n}, in {k} anni sei diventato una parte di questa storia. Grazie da tutto il club: porta aperta, sempre.","Il presidente: «{k} anni di {n}. Dire grazie e' poco: qui sarai sempre di casa.»","{k} stagioni, {g} gol: il club ti dedica questo riconoscimento. Orgogliosi di averti avuto."];
+const MSG_CLUB447=["{n}, in {k} anni sei diventato una parte di questa storia. Grazie da tutto il club: porta aperta, sempre.","Il presidente: «{k} anni di {n}. Dire grazie è poco: qui sarai sempre di casa.»","{k} stagioni, {g} gol: il club ti dedica questo riconoscimento. Orgogliosi di averti avuto."];
 const MSG_TIFOSI447=["La curva: «{n}, {k} anni di emozioni. Ti abbiamo cantato nei giorni belli e brutti, e continueremo.»","I tifosi ti scrivono: «Grazie per ogni gol, ogni corsa, ogni sorriso. {k} anni insieme non si scordano.»","Uno striscione in curva: «{k} ANNI DI TE». Sotto, migliaia di firme."];
 const riassuntoDecennio447=(p,k)=>{const H=(p.history||[]).filter(h=>h&&(h.season|0)<=k);if(!H.length)return null;
   const somma=c=>H.reduce((x,h)=>x+(h[c]|0),0),gol=somma("goals"),ast=somma("assists"),pr=somma("matches");
@@ -2299,11 +2299,11 @@ function DieciAnniCorpo447({r}){const R=r;const riga=(l,v)=>(<div style={{displa
   const T=R.trofei.length;return(<div data-cpm="dieci-anni-corpo-447">
     <div style={{display:"flex",gap:SP.sm,marginBottom:SP.sm}}>{[[R.gol,"gol"],[R.ast,"assist"],[R.pr,"presenze"]].map(([v,l])=>(<div key={l} style={{flex:1,textAlign:"center",background:TH.cardBorder,borderRadius:RAD.md,padding:"8px 4px"}}><div style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text}}>{v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{l}</div></div>))}</div>
     {riga("Stagioni",R.stagioni+(R.club.length?" · "+R.club.length+" club":""))}
-    {R.striscia>0&&riga("Serie di gol piu' lunga",R.striscia+" partite")}{R.hattrick>0&&riga("Triplette",R.hattrick)}
+    {R.striscia>0&&riga("Serie di gol più lunga",R.striscia+" partite")}{R.hattrick>0&&riga("Triplette",R.hattrick)}
     {R.migliori.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Le stagioni migliori</div>{R.migliori.map(m=>riga("S."+m.season+" · "+m.club,m.goals+" gol · "+m.assists+" assist"))}</div>}
     <div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>Trofei ({T})</div>
-      {T?R.trofei.slice(-6).map((t,i)=>riga("S."+t.season+" · "+t.club,t.league)):<div style={{fontSize:FS.small,color:TH.muted}}>Nessun trofeo ancora: il meglio puo' venire.</div>}</div>
-    {R.compagni.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>I compagni piu' importanti</div>{R.compagni.map(c=>riga(c.name,"legame "+c.bond+"%"))}</div>}
+      {T?R.trofei.slice(-6).map((t,i)=>riga("S."+t.season+" · "+t.club,t.league)):<div style={{fontSize:FS.small,color:TH.muted}}>Nessun trofeo ancora: il meglio può venire.</div>}</div>
+    {R.compagni.length>0&&<div style={{marginTop:SP.sm}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:2}}>I compagni più importanti</div>{R.compagni.map(c=>riga(c.name,"legame "+c.bond+"%"))}</div>}
     <div style={{marginTop:SP.md,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🏟️ {R.msgClub}</div>
     <div style={{marginTop:SP.sm,fontSize:FS.small,color:TH.text,lineHeight:1.5,fontStyle:"italic"}}>🎺 {R.msgTifosi}</div></div>);}
 function CardDieciAnni447({player,onApri}){const v=(player.dieciAnni447||[]);if(!v.length||(typeof window!=="undefined"&&window.__CPM_NO_G447))return null;const u=v[v.length-1];

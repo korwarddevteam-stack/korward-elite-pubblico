@@ -1274,12 +1274,12 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
   if(!won&&!drew&&(playerCtx.elim||playerCtx.nat)){
     const _E=playerCtx.elim;
     _mLoss.length=0;_pLoss.length=0;
-    if(_E&&playerCtx.nat){_mLoss.push(`"Il torneo finisce qui. Fa male, ma questo gruppo ha dato tutto."`,`"Eliminati. Ci prendiamo le responsabilita': la maglia merita di piu'."`,`"Uscire cosi' brucia. Da domani si pensa gia' al prossimo impegno della Nazionale."`);
+    if(_E&&playerCtx.nat){_mLoss.push(`"Il torneo finisce qui. Fa male, ma questo gruppo ha dato tutto."`,`"Eliminati. Ci prendiamo le responsabilità: la maglia merita di più."`,`"Uscire così brucia. Da domani si pensa già al prossimo impegno della Nazionale."`);
       _pLoss.push(`"Eliminati. Fa malissimo: avevamo il sogno di arrivare in fondo."`,`"Torno al club con l'amaro in bocca. Ma questa maglia la voglio ancora."`,`"Non ci sono parole. Chiedo scusa ai tifosi: ci riproveremo."`);}
-    else if(_E){_mLoss.push(`"Eliminati. Fa male, ma adesso la testa va al campionato."`,`"La coppa finisce qui. Nessun alibi: abbiamo sbagliato noi."`,`"Uscire cosi' brucia. Adesso dobbiamo rialzarci in campionato."`);
+    else if(_E){_mLoss.push(`"Eliminati. Fa male, ma adesso la testa va al campionato."`,`"La coppa finisce qui. Nessun alibi: abbiamo sbagliato noi."`,`"Uscire così brucia. Adesso dobbiamo rialzarci in campionato."`);
       _pLoss.push(`"Eliminati. Brucia tanto: ci tenevamo a questa coppa."`,`"Fuori dalla coppa. Adesso tutte le energie sul campionato."`,`"Serata amara. Chiedo scusa ai tifosi: in campionato dobbiamo rispondere."`);}
-    else{_mLoss.push(`"Sconfitta che fa male. Analizzeremo gli errori prima del prossimo raduno."`,`"Non era la nostra ${_serata}. Ci rivediamo al prossimo impegno della Nazionale."`,`"Abbiamo sbagliato troppo. Ci prendiamo le responsabilita'."`);
-      _pLoss.push(`"Sconfitta che brucia. Torno al club e lavoro per meritarmi la prossima convocazione."`,`"Con questa maglia si deve dare di piu'. Io per primo."`,`"Serata storta. Adesso testa al club, poi di nuovo qui."`);}
+    else{_mLoss.push(`"Sconfitta che fa male. Analizzeremo gli errori prima del prossimo raduno."`,`"Non era la nostra ${_serata}. Ci rivediamo al prossimo impegno della Nazionale."`,`"Abbiamo sbagliato troppo. Ci prendiamo le responsabilità."`);
+      _pLoss.push(`"Sconfitta che brucia. Torno al club e lavoro per meritarmi la prossima convocazione."`,`"Con questa maglia si deve dare di più. Io per primo."`,`"Serata storta. Adesso testa al club, poi di nuovo qui."`);}
   }
   if(_ko1605){for(const L of [_mWin,_pWin,_mDraw,_pDraw]){const k=L.filter(x=>!/punt/i.test(x));if(k.length){L.length=0;L.push(...k);}}}
   const quotes=won

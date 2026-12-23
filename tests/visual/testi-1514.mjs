@@ -47,7 +47,7 @@ const V = await braccio(false), R = await braccio(true);
 await browser.close(); srv.close();
 const ok = x => x.r;
 const vA = V.r.fontana === 'ex_capitano' && V.r.carbone === 'mentore', rA = R.r.carbone === 'ex_capitano' && R.r.fontana === 'mentore';
-const vB = !/aspettano quattro/.test(V.r.B) && /la fascia/.test(V.r.B) && /gia' fatta/.test(V.r.B), rB = /aspettano quattro imprese/.test(R.r.B);
+const vB = !/aspettano quattro/.test(V.r.B) && /la fascia/.test(V.r.B) && /gi(a'|à) fatta/.test(V.r.B)/* [giro 1665] «già» con l'accento */, rB = /aspettano quattro imprese/.test(R.r.B);
 const vC = V.r.addio === true && V.r.richiama === false, rC = R.r.richiama === true;
 const vD = V.r.D === 15, rD = R.r.D === 7;
 const vG = V.r.G.n === 5 && V.r.G.ok === 0 && V.r.G.prima === 5, rG = R.r.G.ok === 5;
