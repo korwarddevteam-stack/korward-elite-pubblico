@@ -55,10 +55,12 @@ try {
       await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 60000 });
       await sleep(1200);
       try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
-      await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 });
+      /* [giro 1238] il salvataggio del galà (gala-1354, preso dal giro 1354 dopo questo guardiano) si apre sulla serata dei premi, che non espone mai __CPM_CAREER (misurato: nemmeno a 120 s sul Chrome 161): la schermata aperta si scansiona lo stesso, i quattro tab no, e lo si dichiara. Il salvataggio riscritto si giudica comunque per intero. */
+      let senzaTab = false;
+      try { await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); } catch (e) { senzaTab = true; console.log(`  (${f}: __CPM_CAREER assente, scansione della sola schermata aperta)`); }
       await sleep(2500);
       const visti = [];
-      for (const t of ['dashboard', 'club', 'profile', 'dashboard']) {
+      for (const t of (senzaTab ? ['aperta'] : ['dashboard', 'club', 'profile', 'dashboard'])) {
         try { await page.evaluate((t) => window.__CPM_CAREER.goTab(t), t); } catch (e) {}
         await sleep(900);
         const v = await page.evaluate((s) => { const sc = eval('(' + s + ')')(); return sc(document.body.innerText); }, SCAN.toString());
