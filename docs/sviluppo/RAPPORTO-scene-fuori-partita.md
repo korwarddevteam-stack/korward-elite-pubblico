@@ -134,3 +134,22 @@ Niente da correggere, quindi nessuna modifica al gioco. Pullman, aereo e sortegg
 - Non girati: censimento-1029, ritiro-1029/1182, infermeria-1183, infermiera-1049, figurina-mister-896.
 
 Foto: `giro1343-apertura-prima-dopo-412.png`. Firma a freddo dopo 2 s: prima stanza vuota, dopo velo coi puntini; a 20 s, scena completa.
+
+## Giro 1344 · PO-1571 — il controllo anti-lampeggi non rilegge chi è fermo
+
+**Misura (processore x4, scene montate da sole):** il controllo del giro 1241 fa fino a 8 passate per scena e ognuna rileggeva tutti i
+triangoli di tutti gli oggetti: una passata bloccava fino a 360 ms nel ritiro, 250 nella firma e nella parata.
+**Correzione (src/16 `_antiZ1241`):** i piani di un oggetto con la stessa geometria e la stessa matrice della passata prima si riusano.
+Il risultato è identico per costruzione (stesse coppie, stessi strati: stringa dei livelli uguale nei due bracci).
+**Numeri:** triangoli riletti ritiro 10.190 contro 50.938-61.128 (20%), firma 10.522-13.070 contro 45.050 (23-29%); tempo totale delle
+passate ritiro 0,8 s contro 1,2 s e firma 0,6 contro 0,8 in un giro a x4 (il tempo varia fra giri, non si giudica). La parata ha il
+mondo che scorre: lì non cambia niente.
+**Guardiano:** `npm run antiz-1344` (ritiro e firma, verde: strati uguali e triangoli riletti <= 60%; braccio rosso `CPM_ROSSO=1`, cioè
+`__CPM_NO_G1344` anche nel verde, esce rosso con 80%). Verdi anche `lampeggi-1241` (21 scene, 0 coppie) e `test:logic`.
+**Foto:** nessuna, l'immagine non cambia (stessi strati, stesso polygonOffset).
+**Eroe che passeggia sul posto (Antonio 22/12 23:24):** non riprodotto. Misurati piedi, ginocchia e bacino di tutti i corpi visibili
+dal fischio finale vero (cerimonia compresa, non saltata) e nello scambio, anche a processore x4, e nella premiazione della coppa:
+scambio 1 mm; l'unico movimento da fermo sono due piegamenti di 13-20° delle ginocchia dei due giocatori nell'abbraccio, senza alternare
+le gambe (non è un passo). Festa, autografi, parata, spogliatoio: 0. Aspetto il momento preciso da Antonio.
+**Restano le aperture lente:** la pittura delle maglie (`_vesti573`, src/12) rifatta a ogni apertura (1,6 s a caldo nella firma a x4) e la
+cottura delle teste: sono i compiti lunghi più grossi (1,8-5,5 s a x4).
