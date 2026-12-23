@@ -13938,7 +13938,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 al piu' 12 u dalla presa e mai dentro l'area verso cui conduce (x nel suo verso <= 30): poi rallenta e si ferma col pallone al piede, testa alta. Vale anche per
                 l'eroe vincitore: la ripartenza del giro 291 resta verso la porta, ma non e' piu' una cavalcata solitaria di 45 m. */
              if(!(typeof window!=='undefined'&&window.__CPM_NO_G2112L)){/* anche l'eroe che vince il duello (gi31: da x 46 a x 92, dentro l'area avversaria, solo e sul bordo del quadro) */if(_q31.p0x==null){_q31.p0x=_wm.position.x;_q31.p0z=_wm.position.z;}
-               const _st2112=Math.hypot(_wm.position.x-_q31.p0x,_wm.position.z-_q31.p0z)>=12||_wm.position.x*(_q31.dir||1)>=30;/* solo l'area verso cui conduce: chi riparte dalla propria area (gi36, x -40) non si ferma subito */
+               const _cs1494=Math.hypot(_wm.position.x-_q31.p0x,_wm.position.z-_q31.p0z);
+               /* [giro 1494 PO-1721, rosso __CPM_NO_G1494] CHI RECUPERA AL LIMITE DELL'AREA NON RESTA INCOLLATO AL BATTUTO. Misurato (partita vera seme
+                  108, notte, h03 «Anticipo sul primo controllo» riuscito su Okoro): l'eroe prendeva il pallone a x 33,7 (gia' oltre il limite 30 della
+                  regola sopra), si fermava subito sul posto e restava a 0,8 u da Okoro, corpo contro corpo, finche' la scena si chiudeva. Ora l'eroe che
+                  prende il pallone gia' oltre il limite fa comunque i suoi 5 u di conduzione (nel verso del giro 291, lontano dal battuto), poi si ferma. */
+               const _st2112=_cs1494>=12||(_wm.position.x*(_q31.dir||1)>=30&&(_wm!==hero||typeof window!=='undefined'&&window.__CPM_NO_G1494||_q31.p0x*(_q31.dir||1)<30||_cs1494>=5));
+               if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1494)){try{const _S94=sr.current._c31;const _m94=_S94&&_S94.k===P.hlSitKey&&_S94.i>=0&&sr.current.players[_S94.i]&&sr.current.players[_S94.i].mesh;const _W94=(window.__CPM_G1494=window.__CPM_G1494||{});
+                 _W94[String(_q31.k)]={eroe:_wm===hero?1:0,p0x:+(_q31.p0x+50).toFixed(1),corsa:+_cs1494.toFixed(2),dB:_m94?+Math.hypot(_wm.position.x-_m94.position.x,_wm.position.z-_m94.position.z).toFixed(2):null,fermo:_q31.f2112?1:0};}catch(_e1494){}}/* solo l'area verso cui conduce: chi riparte dalla propria area (gi36, x -40) non si ferma subito */
                if(_st2112||_q31.f2112){if(!_q31.f2112){_q31.f2112=1;_q31.fx2112=_wm.position.x+_vx*0.3;_q31.fz2112=_wm.position.z+_vz*0.3;}_q31.tx=_q31.fx2112;_q31.tz=_q31.fz2112;}/* il punto d'arresto si fissa una volta: riscritto ogni fotogramma davanti al corpo lo faceva strisciare avanti */
                if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{window.__CPM_VIN2112={k:String(_q31.k),corsa:+Math.hypot(_wm.position.x-_q31.p0x,_wm.position.z-_q31.p0z).toFixed(1),x:+_wm.position.x.toFixed(1),bx:+ball.position.x.toFixed(1),fermo:_q31.f2112?1:0};}catch(_e){}}}
              /* [giro 998 PO-1193, rosso __CPM_NO_G998] LA PRESA NON E' UN TELETRASPORTO. La presa scatta col pallone a 1,2 u dal corpo, ma il
