@@ -1616,7 +1616,8 @@
     "targhetta-1449": "node targhetta-1449.mjs && CPM_ROSSO=1 node targhetta-1449.mjs",
     "avvisi-1548": "node avvisi-1548.mjs",
     "esultanza-lenta-1560": "node esultanza-lenta-1560.mjs && CPM_ROSSO=1 node esultanza-lenta-1560.mjs",
-    "premiazione-1561": "node premiazione-1561.mjs && CPM_ROSSO=1 node premiazione-1561.mjs"
+    "premiazione-1561": "node premiazione-1561.mjs && CPM_ROSSO=1 node premiazione-1561.mjs",
+    "rigoristi-1562": "node rigoristi-1562.mjs && CPM_ROSSO=1 node rigoristi-1562.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
