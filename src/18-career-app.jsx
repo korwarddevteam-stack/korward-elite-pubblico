@@ -8728,7 +8728,11 @@ const getThisWeekMatchday=()=>{
     if(k==="serie"){const sv=serialView(player);return{e:sv.e||"🌱",t:sv.lab||"La saga",s:"Capitolo "+(sv.ep+1)+" di "+(sv.tot||4)+" · "+(sv.t||""),nuova:true};}
     if(k==="fase"){const pa=phaseArc(player);const lab=pa.f==="esordiente"?"I primi passi":pa.f==="titolare"?"Nel pieno della carriera":"L'ultimo tratto";return{e:pa.e||"⏳",t:pa.t||lab,s:lab,nuova:true};}
   }catch(_e){}return{e:"⚡",t:"Una scelta da fare",s:""};};
-  const _elenco1253=_g1253&&_sc199N.length>1;
+  /* [giro 1534 · PO-1761] a inizio stagione, con l'apertura ancora da fare, l'unica azione vera e' «Avvia stagione»: anche UNA sola scelta
+     (es. l'offerta di sponsor, ~220 px aperta) diventa una riga chiusa, e il tasto della card «Prossima» non finisce sotto la striscia
+     in basso (misurato a 412x915: tasto a 765-830 px, striscia da 788). Rosso __CPM_NO_G1534. */
+  const _apert1534=(()=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_G1534)return false;const o=openingPending();return !!(o&&o.length);}catch(_e){return false;}})();
+  const _elenco1253=_g1253&&(_sc199N.length>1||(_apert1534&&_sc199N.length===1));
   const _riga1253=(k)=>{const d=_tit1253(k);const ap=decAperta1253===k;
     return(<button type="button" data-cpm={"dec1253-"+k} aria-expanded={ap} className="cpm-press cpm-focus"
       onClick={(ev)=>{const el=ev.currentTarget;setDecAperta1253(ap?null:k);if(!ap)setTimeout(()=>{try{el.scrollIntoView({block:"start",behavior:"smooth"});}catch(_e){}},60);}}
