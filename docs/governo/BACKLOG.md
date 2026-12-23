@@ -110,6 +110,10 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1736 | 23/12 | giro 1519: la forma torna piano verso 70 dopo ogni gara, giocata o simulata (scelta di Antonio 23/12 18:53) | giro (treno 23/12) | FATTO — su main con la 7.999.660 (23/12) | — | — | — | RAPPORTO-giro1519.md |
 | PO-1778 | 23/12 | giro 1551: «Ingresso in campo» senza la pausa da 1,5 s (maschera dei capelli a passi) | giro (treno 23/12) | FATTO — su main con la 7.999.660 (23/12) | — | — | — | RAPPORTO-giro1551.md |
 | PO-1784 | 23/12 | giro 1557: misura: le pagelle seguono il risultato (68 partite dal vivo, 240 simulate) | giro (treno 23/12) | FATTO — su main con la 7.999.660 (23/12) | — | — | — | RAPPORTO-giro1557.md |
+| PO-1725 | 23/12 | giro 1498: chi ruba palla in area non la porta sul portiere, la riporta indietro | giro (treno 23/12) | FATTO — su main con la 7.999.661 (23/12) | — | — | — | RAPPORTO-giro1498.md |
+| PO-1797 | 23/12 | giro 1570: tasto Indietro di Android: chiude le finestre, mette in pausa, poi esce (scelta del coordinatore 23/12) | giro (treno 23/12) | FATTO — su main con la 7.999.661 (23/12) | — | — | — | RAPPORTO-giro1570.md |
+| PO-1798 | 23/12 | giro 1571: sfondo-ritorno riparato (era cieco per i tempi) | giro (treno 23/12) | FATTO — su main con la 7.999.661 (23/12) | — | — | — | RAPPORTO-giro1571.md |
+| PO-1785 | 23/12 | giro 1558: misura: pareggi dal vivo 14% contro 24-26% simulate; Antonio: «Lasciare com'è» | giro (treno 23/12) | FATTO — su main con la 7.999.661 (23/12) | — | — | — | RAPPORTO-giro1558.md |
 
 ## Idee da riprendere (1)
 
