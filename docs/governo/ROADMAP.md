@@ -32,6 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 23/12 | 7.999.657 giro 1449 targhetta del nome | gate completo verde su e43c6c5e |
 | 23/12 | 7.999.656 giri 1495, 1516, 1547, esultanza, 1529 | gate completo verde su 10d3b96d; vincitore-2112 e intercetto-291 verdi |
 | 23/12 | 7.999.655 giri 1545, 1546, 1504, 1494, 1528 | gate completo verde su e9f30ebe; vincitore-2112 e intercetto-291 verdi su Actions |
 | 23/12 | 7.999.654 giri 1493, 1448, 1543-1544 | gate completo verde su 344320f7 |
