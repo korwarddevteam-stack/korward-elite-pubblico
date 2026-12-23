@@ -47,13 +47,17 @@ export async function scene642(b, port, { flags = '', scene, esiti = ['fail'], n
     await forceSituation(page, gi, { settle: 900, choose: true }); await sleep(1500);
     await page.evaluate((e) => { window.__CPM_FORCE_OUTCOME = e; window.__CPM_RESOLVE(0); }, es);
     /* la scena forzata non si chiude da sola: si aspetta che il pallone abbia finito (testimone 628 «fine», o 6 s di scena) e si tocca «Continua» */
-    { const t1 = Date.now(); while (Date.now() - t1 < 8000) { await sleep(200); const ok = await page.evaluate(() => { const d = (window.__CPM_DEV628 || []).find(x => !x.no); return !!(d && d.fine != null) || ((window.__CPM_DEV628 || []).length > 0 && !(window.__CPM_DEV628 || []).some(x => !x.no)); }); if (ok && Date.now() - t1 > 2500) break; } }
+    { const t1 = Date.now(); while (Date.now() - t1 < ((continua && !process.env.CPM_NO_G1444) ? 40000 : 8000)) { await sleep(200);/* [giro 1444 PO-1671] con «continua» si aspetta la fine della deviazione (rete 40 s): a 8 s di parete sul runner lento il tiro deviato non era ancora uscito, i ganci 653 non si armavano e l'angolo arrivava senza scena pronta */ const ok = await page.evaluate(() => { const d = (window.__CPM_DEV628 || []).find(x => !x.no); return !!(d && d.fine != null) || ((window.__CPM_DEV628 || []).length > 0 && !(window.__CPM_DEV628 || []).some(x => !x.no)); }); if (ok && Date.now() - t1 > 2500) break; } }
     await sleep(600);
     }
     if (foto) await foto(page, gi, 'esito');
     await page.evaluate((cf) => { if ((window.__CPM_D642 || []).some(x => x.ang)) (cf || '').split(',').filter(Boolean).forEach(f => { window[f] = 1; }); /* [giro 653] ganci armati sul tocco di «Continua», solo dopo un tiro deviato e uscito (le altre scene restano come nel giro 642) */ window.__CPM_A642 = []; window.__CPM_A653 = []; window.__CPM_FORCED_MODE = false; /* la scena forzata e' un campione statico (6.78): qui la si lascia chiudere come in partita */ const b = document.querySelector('[data-cpm="continua-hl-v2"]') || document.querySelector('[data-cpm="esito"]'); if (b) b.click(); }, continua);
+    const N1444 = !continua || !!process.env.CPM_NO_G1444; /* [giro 1444 PO-1671] con «continua» (angolo-653) si tocca «Continua» finche' il riquadro dell'esito non si chiude: sul runner lento
+       (Chrome 161) il tasto non c'era ancora al primo tocco e la scena restava in hl_result per tutti i 20 s di parete (0 scene pronte). Poi la ripresa si aspetta come evento, rete 60 s. Rosso CPM_NO_G1444 = un tocco e 20 s */
+    if (!N1444) { const tc = Date.now(); while (Date.now() - tc < 60000) { if ((await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE())) !== 'hl_result') break; await sleep(400);
+      await page.evaluate(() => { const b = document.querySelector('[data-cpm="continua-hl-v2"]') || document.querySelector('[data-cpm="esito"]'); if (b) b.click(); }); } }
     const fasi = []; let ferm = [], ph = '';
-    const t0 = Date.now(); while (Date.now() - t0 < 20000) { await sleep(150);
+    const t0 = Date.now(); while (Date.now() - t0 < (N1444 ? 20000 : 60000)) { await sleep(150);
       const s = await page.evaluate(() => { const st = window.__CPM_MOTORE && window.__CPM_MOTORE(); return { ph: window.__CPM_PHASE && window.__CPM_PHASE(), f: st && st.fermo ? st.fermo.kind + ':' + st.fermo.lato : null, p: st && st.poss ? st.poss.stato + ':' + st.poss.lato : null, sc: st ? !!st.scena : null }; });
       ph = s.ph; if (fasi[fasi.length - 1] !== ph) fasi.push(ph);
       if (ph === 'playing') { const k = (s.f || '-') + '|' + s.p; if (ferm[ferm.length - 1] !== k) ferm.push(k); }

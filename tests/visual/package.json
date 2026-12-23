@@ -135,6 +135,7 @@
     "cross-area-1281": "node cross-area-1281.mjs",
     "testa-consegna-1282": "node testa-consegna-1282.mjs",
     "ricevente-1284": "node ricevente-1284.mjs && CPM_ROSSO1284=1 node ricevente-1284.mjs",
+    "cross-murato-1287": "node cross-murato-1287.mjs && CPM_ROSSO1287=1 node cross-murato-1287.mjs",
     "pressing-alto-1286": "node pressing-alto-1286.mjs && CPM_ROSSO1286=1 node pressing-alto-1286.mjs",
     "stacco-area-1285": "node stacco-area-1285.mjs && CPM_ROSSO1285=1 node stacco-area-1285.mjs",
     "apertura-punto-1283": "node apertura-punto-1283.mjs && CPM_ROSSO1283=1 node apertura-punto-1283.mjs",
@@ -178,6 +179,8 @@
     "compila-1466": "node compila-1466.mjs && CPM_PROVA_ROSSO=1 node compila-1466.mjs",
     "avvio-1464": "node avvio-1464.mjs",
     "avvio-1467": "node avvio-1467.mjs",
+    "simula-1520": "node simula-1520.mjs",
+    "vesti-1521": "node vesti-1521.mjs",
     "piede-700": "node piede-700.mjs && { CPM_NO_G700=1 node piede-700.mjs; test $? -eq 1; }",
     "salto-scena-758": "node misura-758.mjs && { CPM_NO_G758=1 node misura-758.mjs; test $? -eq 1; }",
     "salto-scena-1231": "CPM_FLAGS=__CPM_PROV1231 node misura-758.mjs && { CPM_FLAGS=__CPM_PROV1231,__CPM_NO_G1231 node misura-758.mjs; test $? -eq 1; }",
@@ -1168,6 +1171,7 @@
     "testi-1488": "node testi-1488.mjs",
     "testi-1510": "node testi-1510.mjs",
     "testi-1511": "node testi-1511.mjs",
+    "testi-1513": "node testi-1513.mjs",
     "spogliatoio-182": "node spogliatoio-182.mjs",
     "nomi-182": "node nomi-182.mjs && (CPM_ROSSO258=1 node nomi-182.mjs; test $? -eq 1) && (CPM_ROSSO332=1 node nomi-182.mjs; test $? -eq 1)",
     "nomi-190": "node nomi-190.mjs && (CPM_ROSSO495=1 node nomi-190.mjs; test $? -eq 1)",
@@ -1560,7 +1564,8 @@
     "nomi-1438": "node nomi-1438.mjs && CPM_ROSSO=1 node nomi-1438.mjs",
     "laterale-1450": "node laterale-1450.mjs && CPM_ROSSO=1 node laterale-1450.mjs",
     "orizzontale-1452": "node orizzontale-1452.mjs && CPM_ROSSO=1 node orizzontale-1452.mjs",
-    "aiuto-1456": "node aiuto-1456.mjs && CPM_ROSSO=1 node aiuto-1456.mjs"
+    "aiuto-1456": "node aiuto-1456.mjs && CPM_ROSSO=1 node aiuto-1456.mjs",
+    "angolo-eroe-1446": "node angolo-eroe-1446.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",

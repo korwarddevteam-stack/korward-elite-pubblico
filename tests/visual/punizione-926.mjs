@@ -52,10 +52,16 @@ async function braccio(rosso) {
   const out = [];
   for (const [i, c] of CASI.entries()) {
     let ph = await matchPhase(pg); const t1 = Date.now(); while (ph !== 'playing' && Date.now() - t1 < 30000) { await sleep(400); ph = await matchPhase(pg); }
+    const N1445 = !!process.env.CPM_NO_G1445; const vis = () => pg.evaluate(() => !!document.querySelector('[data-cpm="visione204"]'));
+    /* [giro 1445 PO-1672] la scena di visione gira IN playing: aspettare playing non aspetta la fine della punizione di prima. Sul runner lento
+       (Chrome 161, Actions 51283292527) il caso «wide da [76,50]» partiva con la punizione sul palo ancora in scena e misurava i suoi campioni
+       (stesso punto [30,6.8], pallone in moto «prima del calcio»). Ora si aspetta che la visione precedente sia chiusa, e si campiona fino alla
+       chiusura di QUESTA (evento, rete 40 s) invece di 6,2 s di parete. Rosso CPM_NO_G1445 = il controllo di prima. */
+    if (!N1445) { const tv = Date.now(); while (Date.now() - tv < 60000 && await vis()) await sleep(250); }
     await pg.evaluate(() => { window.__CPM_PUN926 = []; });
     const ap = await pg.evaluate((q) => (window.__CPM_VIS926_FORCE ? window.__CPM_VIS926_FORCE(q.e, q.x, q.y, q.ty) : 'manca'), c);
     const dom = []; const tS = Date.now(); let foto = 0;
-    while (Date.now() - tS < 6200) {
+    let visto = false; while (N1445 ? Date.now() - tS < 6200 : (Date.now() - tS < 40000 && !(visto && Date.now() - tS > 1500 && !(await vis())))) { if (!N1445 && await vis()) visto = true;
       const d = await pg.evaluate(() => { const v = document.querySelector('[data-cpm="visione204"]'); return v ? v.innerText.replace(/\s+/g, ' ') : null; });
       dom.push(d);
       if (FOTO && !rosso && foto < 2) { const u = await pg.evaluate(() => { const W = window.__CPM_PUN926 || []; return W.length ? W[W.length - 1].u : -1; });

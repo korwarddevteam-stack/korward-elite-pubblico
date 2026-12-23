@@ -4661,7 +4661,20 @@ function _arrivo1073(U,av,k){try{const forte=typeof window!=='undefined'&&window
   const id=++_AR1073.n;_AR1073.m.set(id,forte?{u:{deref:()=>U},a:{deref:()=>av},k,t:Date.now()}:{u:new WeakRef(U),a:new WeakRef(av),k,t:Date.now()});}catch(_e){}return 0;}
 function _nessunoInArrivo1073(){try{if(_AR1073.sempre||(typeof window!=='undefined'&&(window.__CPM_NO_G1073||window.__CPM_NO_G508C)))return false;const now=Date.now();
   for(const [id,e] of _AR1073.m){const U=e.u.deref(),av=e.a.deref();if(!U||U.pronta||!av||!av.userData||av.userData[e.k]!==U||now-e.t>120000)_AR1073.m.delete(id);}return _AR1073.m.size===0;}catch(_e){return false;}}
-function _voltiInArrivo1029(s){if(_nessunoInArrivo1073()){try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.salti++;if(window.__CPM_VER1073){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});if(n>0)W.errori=(W.errori|0)+1;}/* collaudo: la visita di prima avrebbe detto 0? */}}catch(_e){}return 0;}
+/* [giro 1521 PO-1748] I CORPI DI UNA SCENA FUORI PARTITA A PEZZI. Misurato (censimento delle 17 scene, 412x816, processore x4): quasi ogni
+   scena apriva con un fermo unico di 2,5-7 s, e in cinque il pezzo grosso e' il vestito dei corpi (_vesti573: le trame della tuta disegnate
+   pixel per pixel, ~0,5 s a corpo a x4; autografi 8 tifosi in tute di colori diversi = 5 s). Qui i corpi si fanno uno per compito
+   (_pezzi1521: il generatore della scena cede dopo ogni corpo, pezzi da 40 ms) e il resto della preparazione parte quando hanno finito: stessi
+   corpi, stesso ordine, stessa scena finita. Intanto la scena resta sotto il velo dei volti (giro 1029): _TIENI1521 lo tiene su come un
+   volto in arrivo, cosi' non si vede la scena a meta' (tetto del velo invariato, 10 s). Rosso __CPM_NO_G1521 = tutti i corpi in un colpo. */
+let _TIENI1521=0;
+function _g1521(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1521);}catch(_e){return true;}}
+function _pezzi1521(g,vivo,k){_TIENI1521++;let fatto=false;const via=()=>{if(!fatto){fatto=true;_TIENI1521=Math.max(0,_TIENI1521-1);}};
+  return new Promise(ok=>{let pz=0;const giro=()=>{if(vivo&&!vivo()){via();ok(false);return;}const t0=performance.now();let r;
+      try{do{r=g.next();}while(!r.done&&performance.now()-t0<40);}catch(e){r={done:true};try{console.warn('[CPM-1521]',k,e&&e.message);}catch(_e){}}pz++;
+      if(!r.done){setTimeout(giro,0);return;}via();try{if(typeof window!=='undefined'){const W=window.__CPM_W1521||(window.__CPM_W1521={});W[k||'scena']={pezzi:pz,t:Math.round(performance.now())};}}catch(_e){}ok(true);};
+    setTimeout(giro,0);});}
+function _voltiInArrivo1029(s){if(_TIENI1521>0)return 1;/* [giro 1521] corpi ancora in preparazione */if(_nessunoInArrivo1073()){try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.salti++;if(window.__CPM_VER1073){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});if(n>0)W.errori=(W.errori|0)+1;}/* collaudo: la visita di prima avrebbe detto 0? */}}catch(_e){}return 0;}
   try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.visite++;}}catch(_e){}let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});return n;}
 /* mentre la tela e' velata, al centro un segno discreto di attesa (tre punti che pulsano), sotto ai testi e a «Salta» della scena */
 function _attesa1029(cv){try{const host=cv&&cv.parentElement;if(!host)return null;if(!document.getElementById('st1029v')){const st=document.createElement('style');st.id='st1029v';
@@ -5160,7 +5173,15 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
          giro 191: in piedi, braccia tese sopra la testa). La clip «throwin» all'apice e' la rimessa laterale: mani DIETRO la testa e gomiti
          piegati — la coppa finiva sul viso. Rosso __CPM_NO_G192D. */
       const _pr233=loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb');if(typeof copri233==='function')copri233(el,['./assets/cgtrader-review-lod1-kit-adapter.glb'],_pr233,'parata');/* [giro 233 PO-453] */
-      Promise.all([_pr233,(!(typeof window!=='undefined'&&window.__CPM_NO_G192D))?loadGLB('./assets/cgtrader-clip-po.glb').catch(()=>null):Promise.resolve(null),_g705?loadGLB('./assets/cgtrader-clip-rohr.glb').catch(()=>null):Promise.resolve(null),(_g1163()&&typeof urlLod233==='function')?loadGLB(urlLod233('lod2')).catch(()=>null):Promise.resolve(null)]).then(([pkg,po192,rohr705,pkg63])=>{
+      /* [giro 1521 PO-1748] la tuta del MISTER si disegna PRIMA, a pezzi: un corpo di prova uguale al suo si veste col suo kit nella sua
+         stessa cassa delle trame (_Kmi1521) e il corpo vero, nella costruzione, le trova pronte. Misurato a processore x4: la tuta era
+         1,1 s dentro il fermo unico della costruzione. Rosso __CPM_NO_G1521 = trame disegnate dentro la costruzione come prima. */
+      let _Kmi1521=null;
+      const _prima1521=(A)=>{try{const pkg=A&&A[0];if(!pkg||!_g1521()||!(_g1163()&&_g705)||typeof kitCG489!=='function')return A;const K=kitCG489(new Map());if(!K||!K._vesti573g)return A;_Kmi1521=K;
+          const _ch=String(coachName||('mister-'+((club&&club.id)||'x')));const _sf=(typeof staff553==='function')?staff553(_ch,null):null,_mm=_sf&&_sf.casaM;
+          const kitMi={shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},kitCasa={shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418',pattern:(club&&club.kitPattern)||'solid',c2:awayHex};
+          return _pezzi1521((function*(){const d=corpoCG23(pkg,{shirt:kitMi.shirt,shorts:kitMi.shorts,socks:kitMi.socks,altezza:(_mm&&_mm.h)||1.78});yield 1;if(d){K._applyHyperKit(d,kitMi,null);yield 1;yield* K._vesti573g(d,'tuta',kitCasa);}})(),()=>alive,'parata-mister').then(()=>A);}catch(_e){return A;}};
+      Promise.all([_pr233,(!(typeof window!=='undefined'&&window.__CPM_NO_G192D))?loadGLB('./assets/cgtrader-clip-po.glb').catch(()=>null):Promise.resolve(null),_g705?loadGLB('./assets/cgtrader-clip-rohr.glb').catch(()=>null):Promise.resolve(null),(_g1163()&&typeof urlLod233==='function')?loadGLB(urlLod233('lod2')).catch(()=>null):Promise.resolve(null)]).then(_prima1521).then(([pkg,po192,rohr705,pkg63])=>{if(!alive)return;
         const _A=n=>pkg&&(pkg.animations||[]).find(c=>c&&c.name===n);const clip0=_A('throwin'),idle0=_A('idle');
         if(!pkg||!clip0||!idle0){placeMen(mkFallback);return;}
         /* la POSA: gambe e busto dall'idle (in piedi, fermi), BRACCIA dal throwin (sopra la testa). Le due clip sono filtrate per
@@ -5199,7 +5220,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
           const _ch=String(coachName||('mister-'+((club&&club.id)||'x')));const _sf=(typeof staff553==='function')?staff553(_ch,null):null,_mm=_sf&&_sf.casaM;
           const kitMi={shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},kitCasa={shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418',pattern:(club&&club.kitPattern)||'solid',c2:awayHex};
           const av=corpoCG23(pkg,{shirt:kitMi.shirt,shorts:kitMi.shorts,socks:kitMi.socks,altezza:(_mm&&_mm.h)||1.78});
-          if(av){const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;try{if(K){K._applyHyperKit(av,kitMi,null);if(K._vesti573)K._vesti573(av,'tuta',kitCasa);}}catch(_e){}
+          if(av){const K=_Kmi1521||((typeof kitCG489==='function')?kitCG489(new Map()):null);try{if(K){K._applyHyperKit(av,kitMi,null);if(K._vesti573)K._vesti573(av,'tuta',kitCasa);}}catch(_e){}
             const ap=(_mm&&_mm.ap)||((typeof appearanceFromSeed==='function'&&typeof _slugVolto==='function')?appearanceFromSeed(hashStr('mister/'+_slugVolto(_ch))):null);
             try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:(ap&&ap.girth)||1});}catch(_e){}
             const fg=(typeof figurina240==='function')?figurina240(av,_ch,'parata','tetto-sx','mister'):null;if(!fg){try{if(ap&&typeof cgCapelli142==='function')cgCapelli142(av,ap);}catch(_e){}}
@@ -5223,19 +5244,25 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
           loadGLB(urlLod233('lod2')).catch(()=>null).then(pk2=>{if(!alive)return;const pkT=pk2||pkg,N=36;let K705=null;try{K705=(typeof kitCG489==='function')?kitCG489(new Map()):null;}catch(_e){}
             const cols=[homeHex,homeHex,awayHex,'#2b3445','#e9e2d4','#5a2a2a'],pant=['#1f2937','#334155','#1e3a8a','#3f3f46'];
             const _NL969=side=>(typeof window!=='undefined'&&window.__CPM_NO_G969)?N:(side<0?48:24);/* [giro 969] stessi 72 corpi, ridistribuiti: a sinistra (il marciapiede che la camera dal marciapiede ha davanti) 48, a destra 24 (nessuna inquadratura li vede da vicino: misura-969) */
+            /* [giro 1521] i 72 tifosi uno per pezzo (_pezzi1521), entrano in scena tutti insieme alla fine come prima; rosso __CPM_NO_G1521 */
+            const _nuovi1521=[];const _gen1521=function*(){
             for(const side of [-1,1])for(let i=0,NL=_NL969(side);i<NL;i++){try{const k=(side<0?0:500)+i,row=i%2,alt=1.6+R(k*7+1)*0.28,_si=Math.floor(R(k*11+3)*cols.length),sh=cols[_si],pa=_g1029k()?pant[_si%pant.length]:pant[k%pant.length];/* [giro 1029 PO-1219] pantaloni legati alla maglia: le trame ricolorate (512 px, una per coppia di colori) scendono da 50 a ~16 per 72 tifosi. Rosso __CPM_NO_G1029K */
               const av=corpoCG23(pkT,{shirt:sh,shorts:pa,socks:pa,altezza:alt});if(!av)continue;_kit204(av);
-              try{if(K705){K705._applyHyperKit(av,{shirt:sh,shorts:pa,socks:pa,shoes:'#24262b',pattern:'solid'},null);if(K705._vesti573)K705._vesti573(av,'tuta',{shirt:sh,c2:pa});}}catch(_e){}/* come i tifosi del ritiro (giro 701): pantaloni lunghi, non calzettoni da calciatore */
+              try{if(K705){K705._applyHyperKit(av,{shirt:sh,shorts:pa,socks:pa,shoes:'#24262b',pattern:'solid'},null);if(K705._vesti573g&&_g1521())yield* K705._vesti573g(av,'tuta',{shirt:sh,c2:pa});else if(K705._vesti573)K705._vesti573(av,'tuta',{shirt:sh,c2:pa});}}catch(_e){}/* come i tifosi del ritiro (giro 701): pantaloni lunghi, non calzettoni da calciatore */
               try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('tifoso705/'+((club&&club.id)||'x')+'/'+k)):null;if(ap){if(typeof cgCorporatura==='function')cgCorporatura(av,ap);if(typeof cgCapelli142==='function')cgCapelli142(av,ap);}}catch(_e){}
               av.position.set(side*(row?13.0:10.8)+(R(k*5)-0.5)*0.5,row?0.25:0,-54+((i+R(k*3)*0.8)/NL)*96);av.rotation.y=(side<0?1:-1)*Math.PI/2+(R(k*13)-0.5)*0.7;
               const mx=new THREE.AnimationMixer(av),nm=TIFO705[Math.floor(R(k*19)*TIFO705.length)],c=(rohr705.animations||[]).find(a=>a&&a.name===nm);if(c){const a=mx.clipAction(c);a.play();a.time=R(k*29)*c.duration;a.timeScale=0.78+R(k*31)*0.4;mx.update(0);}
               av.traverse(o=>{if(!o.isMesh||!o.geometry)return;const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();if(g.boundingSphere&&!g.userData.bs705){g.userData.bs705=1;g.boundingSphere.radius*=1.4;}o.frustumCulled=true;});
-              av.userData.tifoso705=1;_spento1074(av);scene.add(av);tif705.push({av,mx,s0:av.scale.clone(),k:1,acc:0,bimbo:(_g1163()&&!row&&R(k*41+7)<0.24)?{shirt:sh,shorts:pa,socks:sh,shoes:'#24262b',pattern:'solid',c2:pa,alt:1.12+R(k*43+5)*0.26,k}:null});}catch(_e){}}
+              av.userData.tifoso705=1;_spento1074(av);_nuovi1521.push(av);tif705.push({av,mx,s0:av.scale.clone(),k:1,acc:0,bimbo:(_g1163()&&!row&&R(k*41+7)<0.24)?{shirt:sh,shorts:pa,socks:sh,shoes:'#24262b',pattern:'solid',c2:pa,alt:1.12+R(k*43+5)*0.26,k}:null});}catch(_e){}yield 1;}
+            };
+            const _fine1521=()=>{if(!alive)return;for(const av of _nuovi1521)scene.add(av);
             if(_g1163()&&typeof bimbo1108==='function'&&typeof URL_BIMBO_LOD1109!=='undefined'){loadGLB(URL_BIMBO_LOD1109).catch(()=>null).then(pB=>{if(!alive||!pB)return;let n=0;/* [giro 1163] i bimbi fra i tifosi: il tifoso scelto resta pilota invisibile e muove il bimbo (come le mascotte, giro 1108) */
               for(const f of tif705){if(!f.bimbo)continue;try{const b=f.bimbo,ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('bimbo1163/'+((club&&club.id)||'x')+'/'+b.k)):null;f.R=bimbo1108(scene,pB,f.av,b,ap,b.alt);if(f.R){n++;f.R.kid.userData.bimbo1163=1;}}catch(_e){}}
               bimbi1163.n=n;try{if(window.__CPM_PARATA)window.__CPM_PARATA.bimbi1163=n;}catch(_e){}});}
             if(tif705.length)pannelli705.forEach(p=>{p.visible=false;});
-            try{if(window.__CPM_PARATA&&window.__CPM_PARATA.g705)Object.assign(window.__CPM_PARATA.g705,{pronta:true,tifosi:tif705.length,pannelli:pannelli705.filter(p=>p.visible).length});}catch(_e){}});}
+            try{if(window.__CPM_PARATA&&window.__CPM_PARATA.g705)Object.assign(window.__CPM_PARATA.g705,{pronta:true,tifosi:tif705.length,pannelli:pannelli705.filter(p=>p.visible).length});}catch(_e){}            };
+            if(_g1521()){_pezzi1521(_gen1521(),()=>alive,'parata').then(ok=>{if(ok)_fine1521();});}else{_drena720(_gen1521());_fine1521();}
+});}
         else{try{if(window.__CPM_PARATA&&window.__CPM_PARATA.g705)window.__CPM_PARATA.g705.pronta=true;}catch(_e){}}
         try{if(window.__CPM_PARATA){window.__CPM_PARATA.glb=true;window.__CPM_PARATA.cg23=men.length;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){window.__CPM_PARATA.men23=men.filter(m=>!(m.userData&&m.userData.mister1163));window.__CPM_PARATA.tutti1163=men;}}}catch(_e){}/* [giro 204] men23: i corpi del tetto, solo collaudo (la sonda pullman-204 misura il colore delle maglie) */
       }).catch(()=>{placeMen(mkFallback);});
@@ -12477,10 +12504,10 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const TUTA1023=[homeHex,'#1f3a5f','#3b3b46',awayHex,'#7a1f2b','#2f4f3a',homeHex,'#8a6d3b'];
     const attacca=(av,osso,mesh,pos)=>{try{let b=null;av.traverse(o=>{if(!b&&o.isBone&&o.name===osso)b=o;});if(!b)return false;av.updateMatrixWorld(true);const ws=new T.Vector3();b.getWorldScale(ws);
       mesh.scale.set(mesh.scale.x/(ws.x||1),mesh.scale.y/(ws.y||1),mesh.scale.z/(ws.z||1));mesh.position.set(pos[0]/(ws.x||1),pos[1]/(ws.y||1),pos[2]/(ws.z||1));b.add(mesh);return true;}catch(_e){return false;}};
-    const tifosi1023=(pkg)=>{stato.vestiti=[];stato.sciarpe=0;stato.telefoni=0;
+    const tifosi1023=function*(pkg){stato.vestiti=[];stato.sciarpe=0;stato.telefoni=0;/* [giro 1521] un tifoso per pezzo */
       for(let i=0;i<P1023.length;i++){const col=TUTA1023[(i+seme)%TUTA1023.length],alt=1.64+R(60+i)*0.22;
         const b=corpoCG23(pkg,{shirt:col,shorts:col,socks:col,altezza:alt});if(!b)continue;
-        try{if(K){K._applyHyperKit(b,{shirt:col,shorts:col,socks:col,shoes:'#24262b',pattern:'solid'},null);if(K._vesti573)K._vesti573(b,'tuta',{shirt:col,c2:'#f2f2f2'});}}catch(_e){}
+        try{if(K){K._applyHyperKit(b,{shirt:col,shorts:col,socks:col,shoes:'#24262b',pattern:'solid'},null);if(K._vesti573){if(K._vesti573g&&_g1521())yield* K._vesti573g(b,'tuta',{shirt:col,c2:'#f2f2f2'});else K._vesti573(b,'tuta',{shirt:col,c2:'#f2f2f2'});}}}catch(_e){}
         try{cgCorporatura(b,{girth:0.96+R(65+i)*0.1});}catch(_e){}
         stato.maglie.push(null);stato.vestiti.push({tuta:col});
         const fb=(typeof figurina240==='function')?figurina240(b,'tifoso1023|'+seme+'|'+(i%6),'autografi-883','tifoso'):null;if(fb)stato.figBambini++;
@@ -12490,7 +12517,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
           [-0.045,0.045].forEach((x,k)=>{const c=new T.Mesh(new T.BoxGeometry(0.06,0.3,0.018),new T.MeshStandardMaterial({color:k?awayHex:homeHex,roughness:0.95}));c.position.set(x,-0.17,0.075);g.add(c);});
           if(attacca(b,'neck_01',g,[0,0,0]))stato.sciarpe++;g.userData.sciarpa1023=true;}
         if(TEL1023.indexOf(i)>=0){const tel=new T.Mesh(new T.BoxGeometry(0.075,0.15,0.012),new T.MeshStandardMaterial({color:0x15171c,roughness:0.35,metalness:0.4}));if(attacca(b,'hand_r',tel,[0,0.09,0.03]))stato.telefoni++;}
-        const f=P1023[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.3-f[1]),CL1023[i],0.75+R(70+i)*0.3,R(80+i)*2);u.i=i;bimbi.push(u);}};
+        const f=P1023[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.3-f[1]),CL1023[i],0.75+R(70+i)*0.3,R(80+i)*2);u.i=i;bimbi.push(u);yield 1;}};
     const ATTESA=['idle','idle','idle','idle','idle','idle']/* in fila si aspetta fermi (le clip d'attesa con le braccia alzavano il viso verso la luce: pelle bimodale 0,81 / 1,2) */,FESTA=['rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-pointing-up-cheering','rohr-hands-up-swaying','rohr-clapping-hands-up','rohr-fist-up-cheering'];
     Promise.all([_pr,_pr2,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg,rohr])=>{if(!pkg||!alive)return;
       clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr&&(rohr.animations||[]).find(c=>c&&c.name===n))||null;
@@ -12504,7 +12531,17 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
         /* il pennarello in mano (osso della mano destra), con la scala del mondo annullata: 14 cm in ogni corpo */
         try{let mano=null;av.traverse(o=>{if(!mano&&o.isBone&&/^hand_r$/i.test(o.name))mano=o;});if(mano){av.updateMatrixWorld(true);const ws=new T.Vector3();mano.getWorldScale(ws);
           const pen=new T.Mesh(new T.CylinderGeometry(0.009,0.009,0.14,8),new T.MeshStandardMaterial({color:0x111318,roughness:0.4}));pen.scale.set(1/(ws.x||1),1/(ws.y||1),1/(ws.z||1));pen.position.set(0,0.08/(ws.y||1),0.03/(ws.z||1));mano.add(pen);stato.pennarello=true;}}catch(_e){}}
-      if(_g1023())tifosi1023(pkg);else{
+      const _resto1521=()=>{if(!alive)return;/* [giro 1521] il resto della preparazione, a corpi fatti */
+      uomini.forEach(u=>{u.av.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});});
+      stato.corpi=uomini.length;stato.bambini=bimbi.length;try{const hb=(u)=>{u.av.updateMatrixWorld(true);let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});const v=new T.Vector3();if(h)h.getWorldPosition(v);return +v.y.toFixed(2);};/* quota della testa (osso), in metri */stato._alt={eroe:eroe?hb(eroe):0,bimbiMax:Math.max(0,...bimbi.map(hb))};}catch(_e){}stato.pronta=true;stato.tPronta=performance.now();
+      /* [giro 991 · PO-1191] testimone: per corpo quota della testa e dei piedi (m), altezza a schermo (frazione) e se sta nel quadro */
+      stato._mis=()=>{try{const vh=new T.Vector3(),vp=new T.Vector3();cam.updateMatrixWorld(true);const una=(u)=>{u.av.updateMatrixWorld(true);let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});if(h)h.getWorldPosition(vh);
+          const pm=piedi(u),py=pm==null?0:pm+u.av.position.y;vp.set(u.av.position.x,py,u.av.position.z);const a=vh.clone().project(cam),c=vp.clone().project(cam);
+          return {clip:u.clip,x:+u.av.position.x.toFixed(2),z:+u.av.position.z.toFixed(2),testa:+vh.y.toFixed(3),piedi:+py.toFixed(3),schermo:+((a.y-c.y)/2).toFixed(3),dentro:Math.abs(a.x)<=1&&Math.abs(c.x)<=1&&a.y<=1&&c.y>=-1};};
+        return {fase:stato.fase,fila:!_g1023(),sciarpe:stato.sciarpe|0,telefoni:stato.telefoni|0,eroe:eroe?una(eroe):null,bimbi:bimbi.map(una),maglie:stato.maglie.slice(),vestiti:(stato.vestiti||[]).slice(),clip:eroe&&eroe.clip};}catch(e){return {errore:String(e&&e.message||e)};}};
+      };
+      if(_g1023()&&_g1521()){_pezzi1521(tifosi1023(pkg),()=>alive,'autografi').then(ok=>{if(ok)_resto1521();});return;}
+      if(_g1023())_drena720(tifosi1023(pkg));else{
       const N80=_g991(),PANT=['#3d5a80','#6b7078','#b49a6e','#2b2f36','#3d5a80','#8a5a44'],MAGL=[homeHex,'#e8414a',homeHex,'#2f7dd1',awayHex,'#f2c230'],SCARPE=['#f2f2f2','#e85d3a','#2f7dd1','#f2f2f2','#1d1f24','#3cb371'];
       stato.vestiti=[];
       for(let i=0;i<6;i++){const kb=N80?{shirt:MAGL[(i+(seme%3))%6],c2:'#f2f2f2',shorts:PANT[(i+(seme%5))%6],socks:'#f2f2f2',shoes:SCARPE[i],pattern:'solid'}:kitCasa;
@@ -12515,13 +12552,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
         else{try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('autografi883/'+seme+'/'+i)):null;if(ap)cgCapelli142(b,ap);}catch(_e){}b.userData.chi240={nome:null,ruolo:'bambino'};}
         b.traverse(o=>{if(o.isBone&&o.name==='head')o.scale.setScalar(N80?1.32:1.14);});/* proporzioni da bambino: la testa conta di piu' sul corpo */
         const f=FILA[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.45-f[1])+(R(100+i)-0.5)*0.3,ATTESA[i],0.7+R(70+i)*0.3,R(80+i)*2);u.i=i;bimbi.push(u);}}
-      uomini.forEach(u=>{u.av.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});});
-      stato.corpi=uomini.length;stato.bambini=bimbi.length;try{const hb=(u)=>{u.av.updateMatrixWorld(true);let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});const v=new T.Vector3();if(h)h.getWorldPosition(v);return +v.y.toFixed(2);};/* quota della testa (osso), in metri */stato._alt={eroe:eroe?hb(eroe):0,bimbiMax:Math.max(0,...bimbi.map(hb))};}catch(_e){}stato.pronta=true;stato.tPronta=performance.now();
-      /* [giro 991 · PO-1191] testimone: per corpo quota della testa e dei piedi (m), altezza a schermo (frazione) e se sta nel quadro */
-      stato._mis=()=>{try{const vh=new T.Vector3(),vp=new T.Vector3();cam.updateMatrixWorld(true);const una=(u)=>{u.av.updateMatrixWorld(true);let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});if(h)h.getWorldPosition(vh);
-          const pm=piedi(u),py=pm==null?0:pm+u.av.position.y;vp.set(u.av.position.x,py,u.av.position.z);const a=vh.clone().project(cam),c=vp.clone().project(cam);
-          return {clip:u.clip,x:+u.av.position.x.toFixed(2),z:+u.av.position.z.toFixed(2),testa:+vh.y.toFixed(3),piedi:+py.toFixed(3),schermo:+((a.y-c.y)/2).toFixed(3),dentro:Math.abs(a.x)<=1&&Math.abs(c.x)<=1&&a.y<=1&&c.y>=-1};};
-        return {fase:stato.fase,fila:!_g1023(),sciarpe:stato.sciarpe|0,telefoni:stato.telefoni|0,eroe:eroe?una(eroe):null,bimbi:bimbi.map(una),maglie:stato.maglie.slice(),vestiti:(stato.vestiti||[]).slice(),clip:eroe&&eroe.clip};}catch(e){return {errore:String(e&&e.message||e)};}};
+      _resto1521();
     }).catch(()=>{});
     /* ── il ciclo: clip, regola delle spalle (giro 146), regia a due tempi, lampo e foto ── */
     let tPrev=performance.now(),fot=0,faseOra='fila';

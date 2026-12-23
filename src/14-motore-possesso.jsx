@@ -2166,7 +2166,18 @@ if(typeof window!=='undefined'){try{window.__CPM_MOTORE_CREA=creaMotorePossesso;
    per la stessa partita. Qui il motore v2 gioca 90 minuti a 22 decisioni al minuto come nel live, con ripresa dal centro
    all'intervallo. Recupero fisso (1' nel primo tempo, 3' nel secondo): regola mia, dichiarata, non da fonte.
    «home» nel motore e' sempre la squadra dell'eroe; lo stadio dice chi gioca davvero in casa. */
+/* [giro 1520 PO-1747] «SIMULA» A PEZZI. La partita simulata dell'eroe (simulateMatch -> qui) girava tutta dentro il tocco: misurato a
+   meta' carriera, processore x4, 270-720 ms di pagina ferma a ogni «Simula», il 90% qui dentro. Il corpo e' ora un generatore
+   (_simMotoreG1520) che si ferma dopo ogni minuto; simulaPartitaMotore lo consuma tutto in una volta, quindi chi la chiama ha lo
+   stesso risultato di prima per costruzione (stessi tick, stesso ordine). preparaSimula1520 (src/18, tasto «Simula») cattura l'`o`
+   della partita che sta per giocarsi, gioca il generatore a pezzi da _BUD1520 ms fra un compito e l'altro e lascia il risultato in
+   _pronti1520: quando la Simula vera parte, la chiamata con lo stesso `o` (chiave JSON) lo prende gia' fatto. Rosso __CPM_NO_G1520. */
+const _pronti1520=new Map();let _catt1520=null;const _TOK1520={giro1520:true};const _BUD1520=40;
 function simulaPartitaMotore(o){o=o||{};
+  if(_catt1520){_catt1520.o=o;throw _TOK1520;}
+  if(_pronti1520.size){let k=null;try{k=JSON.stringify(o);}catch(_e){}const r=k!=null?_pronti1520.get(k):null;if(r){_pronti1520.delete(k);return r;}}
+  const g=_simMotoreG1520(o);let x=g.next();while(!x.done)x=g.next();return x.value;}
+function* _simMotoreG1520(o){o=o||{};
   const P=[[8,50,1],[18,12],[18,38],[18,62],[18,88],[38,25],[38,50],[38,75],[55,22],[55,78]];
   const Q=[[95,50,1],[82,12],[82,38],[82,62],[82,88],[62,25],[62,50],[62,75],[48,20],[48,50],[48,80]];
   const R=i=>i===0?'GK':i<=4?'DF':i<=7?'MF':'AT';/* [7.999.6] i ruoli del gioco: con POR/DIF/CEN/ATT il motore non riconosceva i reparti */
@@ -2182,9 +2193,20 @@ function simulaPartitaMotore(o){o=o||{};
   const M=creaMotorePossesso({unaLettura1336:true/* [giro 1336] */,v2:true,occasioniV2:true,seed:(o.seed>>>0)||7,stadio:o.stadio==='away'?'away':'home',giocatori:gio,
     eroe:{name:'EROE',x:58,y:50,attivo:o.eroeAttivo!==false,ovr:+o.ovr||70,stile:o.stile||null},forza:{home:_fH157,away:_fA157},tattica:o.tattica||null,lato:'home',gol347:true/* [giro 347 PO-599] */});
   const B=22;
-  for(let m=1;m<=46;m++)for(let b=0;b<B;b++)M.tick({min:Math.min(m,45),dt:1/B,dec:true});
+  for(let m=1;m<=46;m++){for(let b=0;b<B;b++)M.tick({min:Math.min(m,45),dt:1/B,dec:true});yield m;}
   M.chiedi.riprendi({centro:true,lato:'away'});
-  for(let m=46;m<=93;m++)for(let b=0;b<B;b++)M.tick({min:Math.min(m,90),dt:1/B,dec:true});
+  for(let m=46;m<=93;m++){for(let b=0;b<B;b++)M.tick({min:Math.min(m,90),dt:1/B,dec:true});yield m;}
   const t=M.tabellino();if(o.dettaglio)return{home:t.home.gol|0,away:t.away.gol|0,tab:t,pag:M.pagelle(),scelte:(M._S.conta&&M._S.conta.scelte67)||{}};/* [giro 67 PO-098] solo per le sonde */return{home:t.home.gol|0,away:t.away.gol|0,tab:t};}
 if(typeof window!=='undefined'){try{window.__CPM_SIM_MOTORE=simulaPartitaMotore;}catch(_e){}}
+/* [giro 1520] fn() esegue la Simula sullo stato corrente fino alla partita del motore (catturata, nessun effetto dopo); fine() parte quando il
+   risultato e' pronto. false = niente da preparare (si simula subito, come prima). */
+function _g1520(){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1520)return false;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_SI1520))return false;}catch(_e){}return true;}
+function preparaSimula1520(fn,fine){if(!_g1520())return false;
+  _catt1520={o:null};let preso=false;try{fn();}catch(e){preso=e===_TOK1520;}const o=_catt1520.o;_catt1520=null;
+  if(!preso||!o)return false;let k;try{k=JSON.stringify(o);}catch(_e){return false;}
+  const g=_simMotoreG1520(o);let pz=0;
+  const passo=()=>{const t0=performance.now();let x;try{do{x=g.next();}while(!x.done&&performance.now()-t0<_BUD1520);}catch(_e){fine();return;}pz++;
+    if(!x.done){setTimeout(passo,0);return;}
+    _pronti1520.clear();_pronti1520.set(k,x.value);try{if(typeof window!=='undefined')window.__CPM_W1520={pezzi:pz,n:(window.__CPM_W1520&&window.__CPM_W1520.n||0)+1};}catch(_e){}fine();};
+  setTimeout(passo,0);return true;}
 /* CMAV-MOTORE-END */
