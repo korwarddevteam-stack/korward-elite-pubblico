@@ -293,3 +293,7 @@ neanche prima (con la posa di prima e `__CPM_NO_G1049` C = 0): lo dico.
 ## mister-215 (solo il controllo)
 - Il gioco va bene: 5 allenatori, 5 figurine, nessuna icona. Il controllo contava le righe con la parola «Fiducia» e il riquadro che legge comprende ora anche la sfida «Fiducia del mister 90 o più» (6 contro 5). Ora conta «Fiducia» seguita da un numero. Verde 5/5, rosso 5 icone.
 - esultanza-651 e esultanza-656: verdi qui, verde e rosso come attesi, senza modifiche.
+
+## eroe-gambe-1029 (solo il controllo)
+- Il rosso non si riproduceva (1,7 s, serve >= 3) perche' la sonda restava ferma sulla prima punizione: dalla 7.999.460 i piazzati li batte il compagno e la loro scheda non scade, e con la politica «mano» nessuno premeva (scelta dal 105° al 330° secondo, 18 s di esito in tutto). Ora dopo 20 s sulla scheda di un piazzato la sonda la risolve come misura-304. Verde 0,4 s su 166 s, rosso 10,3 s. Soglie invariate.
+- Altri verdi qui, senza modifiche: volti-1053, tunnel-245 (verde e due rossi, da solo: insieme supera i 9 minuti), tunnel-285, tunnel-304, bordo-752 (da solo; con tre controlli accanto il costo per fotogramma esce a 1,36 contro 1,15).
