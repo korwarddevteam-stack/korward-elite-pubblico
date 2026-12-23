@@ -12817,7 +12817,7 @@ const getThisWeekMatchday=()=>{
                   </div>);})}
                 </div>}
                 {!no873()&&(()=>{/* [giro 873 · PO-1006] LE PROMESSE DEL PRESIDENTE: impegni con scadenza della stagione (aperti e verificati) */
-                  const sn=player.season||1,L=(Array.isArray(player.promPres873)?player.promPres873:[]).filter(x=>x&&PROM873[x.t]&&(x.s===sn||x.esito==null));
+                  const sn=player.season||1,L=(Array.isArray(player.promPres873)?player.promPres873:[]).filter(x=>x&&PROM873[x.t]&&(x.s===sn||x.esito==null)&&(no1606()||(x.esito!=="decaduta"&&!(x.cid&&x.cid!==cid1008(player)))))/* [giro 1606] nella scheda del club nuovo non restano le promesse del presidente di prima */;
                   if(!L.length)return null;
                   return(<div data-cpm="promesse873" style={{display:"flex",flexDirection:"column",gap:6,borderTop:"1px solid "+TINTE.bordo,paddingTop:8}}>
                     <div style={{fontSize:FS.small,fontWeight:FW.semibold,letterSpacing:"0.06em",textTransform:"uppercase",color:TINTE.sec}}>Le promesse del presidente</div>
