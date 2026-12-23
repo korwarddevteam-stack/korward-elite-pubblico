@@ -153,3 +153,20 @@ scambio 1 mm; l'unico movimento da fermo sono due piegamenti di 13-20° delle gi
 le gambe (non è un passo). Festa, autografi, parata, spogliatoio: 0. Aspetto il momento preciso da Antonio.
 **Restano le aperture lente:** la pittura delle maglie (`_vesti573`, src/12) rifatta a ogni apertura (1,6 s a caldo nella firma a x4) e la
 cottura delle teste: sono i compiti lunghi più grossi (1,8-5,5 s a x4).
+
+## Giro 1345 · PO-1572 — l'eroe che passeggia sul posto: i corpi di riserva
+
+**Segnalazione:** Antonio 22/12 23:24 «Eroe passeggia sul posto senza senso in alcune scene 3d come scambio maglia e festeggiamenti».
+**Perché il banco non lo vedeva:** coi corpi completi (CGTrader) le gambe della idle sono ferme dal giro 1029 e la misura dava 0. Sul
+telefono, se quei corpi non arrivano (rete lenta, caricamento fallito), la partita mostra il corpo «regular» con la sua idle
+(`regular-anim-idle.glb`: ginocchia 52-62 gradi, bacino 36 cm di lato) e la correzione del 1029 non passava di lì (solo URL «cgtrader»).
+**Misura (partita vera, fischio finale, cerimonia e scambio senza saltarli, corpi completi rifiutati dal banco):** finestre di 1,5 s
+sul posto con il corpo in quadro: 176-187 prima, 0 dopo.
+**Correzione (src/11 `loadGLB` + `_idleCalmo1029(g,reg)`):** la idle dei corpi di riserva ha le gambe ferme come quella dei corpi
+completi; la posa di riposo del disappunto (`_B1050`) resta quella CGTrader. Rosso `__CPM_NO_G1345`.
+**Guardiano:** `npm run passi-riserva-1345` (verde <= 3 finestre, rosso >= 20: misurati 0 e 187). Foto
+`giri/scene-fuori-partita/giro1345-passi-riserva-prima-dopo-412.jpg` (quattro fotogrammi della cerimonia, prima e dopo).
+**Altri controlli:** test:logic verde. `passi-1029` è rosso anche sulla base senza questa modifica (quota negli highlight 6,0% contro il
+tetto 5%): non dipende da qui, da guardare.
+**Visto di passaggio:** nello scambio coi corpi di riserva le braccia restano larghe a T e il busto è bianco. È brutto, ma si vede solo
+quando i corpi completi non arrivano.
