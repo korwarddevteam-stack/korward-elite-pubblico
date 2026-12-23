@@ -12589,9 +12589,23 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 if(!_sd)_sd=(_bm&&_bm.position.z<hero.position.z)?-1:1;
                 S6._du226={k:P.hlSitKey,m:_bm,sd:_sd,bx:null,by:0,bi:bi,ai:_ai6,cx:_bm?_bm.position.x:0,cz:_bm?_bm.position.z:0};
                 /* nello stacco nero d'apertura il difensore del duello e' gia' al suo posto (regia, come il pallone del 7.218): fuori dallo stacco ci va di corsa */
-                if(_bm&&(performance.now()-_CUT471.at)<Math.max(300,_CUT471.dur||0)){const _x6=clamp(hero.position.x+2.3,-47,47),_z6=clamp(hero.position.z+_sd*0.6*0.68,-29,29);_bm.position.x=_x6;_bm.position.z=_z6;_bm._px=_x6;_bm._pz=_z6;_bm._hvx=0;_bm._hvz=0;_bm._ctx=_x6;_bm._ctz=_z6;S6._du226.cx=_x6;S6._du226.cz=_z6;}}
+                if(_bm&&(performance.now()-_CUT471.at)<Math.max(300,_CUT471.dur||0)){const _x6=clamp(hero.position.x+2.3,-47,47),_z6=clamp(hero.position.z+_sd*0.6*0.68,-29,29);_bm.position.x=_x6;_bm.position.z=_z6;_bm._px=_x6;_bm._pz=_z6;_bm._hvx=0;_bm._hvz=0;_bm._ctx=_x6;_bm._ctz=_z6;S6._du226.cx=_x6;S6._du226.cz=_z6;}
+                /* [giro 1491 PO-1718, rosso __CPM_NO_G1491] FUORI dallo stacco l'uomo del duello ci andava di corsa: sul dispositivo lento lo stacco
+                   d'apertura finisce prima che il copione arrivi al dribbling, e il difensore partiva da 16 u (dribbling-226 rosso sul treno, corsa
+                   51308380410: gi21 doppio passo fallito, finta a 4,5-5 u). Se e' lontano dal suo posto si chiede uno stacco (come il ri-taglio 758)
+                   e lo si mette al posto a nero pieno (blocco qui sotto); tetto 2,5 s, al piu' due richieste. */
+                else if(_bm&&!(typeof window!=='undefined'&&window.__CPM_NO_G1491)&&Math.hypot(_bm.position.x-hero.position.x-2.3,_bm.position.z-hero.position.z-_sd*0.6*0.68)>4.5){S6._du226.pc1491={t0:performance.now(),r:0,rq:-1e9};}}
               /* un secondo tratto di dribbling nella stessa scena (il «beat» prima del cross) riapre il duello solo se l'uomo e' ancora li' */
               if(S6._du226.m&&S6._du226.bi!==bi){S6._du226.bi=bi;if(sg.tag!=='burst'&&Math.hypot(S6._du226.m.position.x-hero.position.x-2.3,S6._du226.m.position.z-hero.position.z)<6)S6._du226.bx=null;}
+              {const _q1=S6._du226;if(_q1&&_q1.pc1491&&_q1.m){const _n1=performance.now(),_fd1=Math.min(900,Math.max(16,_raw708*1000));
+                const _e1=document.querySelector('[data-cut758]');const _A1=_e1&&_e1.getAnimations?_e1.getAnimations():null;const _a1=_A1&&_A1[0];
+                const _dd1=_a1?(+(_a1.effect&&_a1.effect.getTiming().duration)||(_CUT471.dur||0)):0,_ag1=(_a1&&_a1.currentTime!=null)?+_a1.currentTime:-1;
+                
+                if(_a1&&_dd1>0&&_ag1>=0.18*_dd1&&_ag1+1.5*_fd1<=0.52*_dd1){const _m1=_q1.m,_x1=clamp(hero.position.x+2.3,-47,47),_z1=clamp(hero.position.z+_q1.sd*0.6*0.68,-29,29);
+                  _m1.position.x=_x1;_m1.position.z=_z1;_m1._px=_x1;_m1._pz=_z1;_m1._hvx=0;_m1._hvz=0;_m1._ctx=_x1;_m1._ctz=_z1;_q1.cx=_x1;_q1.cz=_z1;_q1.bx=null;_q1.pc1491=null;
+                  if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_G1491=(window.__CPM_G1491|0)+1;}
+                else if(_n1-_q1.pc1491.t0>2500)_q1.pc1491=null;
+                else if((!_a1||_ag1+1.5*_fd1>0.52*_dd1)&&_n1-_q1.pc1491.rq>Math.max(400,4*_fd1)){if(_q1.pc1491.r<2){_q1.pc1491.r++;_q1.pc1491.rq=_n1;try{if(P.onCutNeeded)P.onCutNeeded(Math.round(Math.min(1200,Math.max(340,8*_fd1))));}catch(_e){}}else _q1.pc1491=null;}}}
               if(S6._du226.m){_du226=S6._du226;const _hb=sg.before.HERO,_ha=sg.after.HERO;_du226.fermo=!(_hb&&_ha)||Math.hypot(_ha[0]-_hb[0],_ha[1]-_hb[1])<0.5;
                 const m=_du226.m,_hx6=hero.position.x+50,_hy6=hero.position.z/0.68+50;
                 const _morde=(sg.tag==='burst')||(sg.tag==='feint'&&_du226.fermo&&p>=0.55)||(sg.tag!=='slow'&&sg.tag!=='feint'&&sg.tag!=='burst'&&p>=0.5);
