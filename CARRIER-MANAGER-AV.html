@@ -57178,11 +57178,17 @@ function _antiZ1241(scene,nome,rd){try{if(!scene||!_g1241()||typeof THREE==='und
   const dovuta=u.z1241<PASSI.length?now-u.t1241>=PASSI[u.z1241]:(u.z1241<8&&nf!==u.f1241&&now-(u.u1241||0)>=800);if(!dovuta)return;u.z1241++;u.f1241=nf;u.u1241=now;const t0=performance.now();
   const T=THREE;scene.updateMatrixWorld(true);const F=[],a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3(),n=new T.Vector3(),UP=new T.Vector3(0,1,0),X=new T.Vector3(1,0,0);
   scene.traverse(o=>{const m0=Array.isArray(o.material)?o.material[0]:o.material;if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||!m0||m0.depthTest===false||m0.depthWrite===false)return;const g=o.geometry;if(!g||!g.attributes||!g.attributes.position)return;/* un modello con piu' materiali si legge dal primo, come la sonda */
-    const pos=g.attributes.position,ix=g.index,nt=ix?ix.count/3:pos.count/3;if(nt>4000)return;const m=m0,mw=o.matrixWorld,pl=new Map();
-    for(let t=0;t<nt;t++){a.fromBufferAttribute(pos,ix?ix.getX(3*t):3*t).applyMatrix4(mw);b.fromBufferAttribute(pos,ix?ix.getX(3*t+1):3*t+1).applyMatrix4(mw);c.fromBufferAttribute(pos,ix?ix.getX(3*t+2):3*t+2).applyMatrix4(mw);
+    const pos=g.attributes.position,ix=g.index,nt=ix?ix.count/3:pos.count/3;if(nt>4000)return;const m=m0,mw=o.matrixWorld;let pl=new Map();
+    /* [giro 1344 · PO-1571] LE PASSATE SUCCESSIVE NON RIFANNO I PIANI DI CHI NON SI E' MOSSO. Ogni passata (fino a 8 per scena) rileggeva
+       ogni triangolo di ogni oggetto: a processore x4 una passata costava fino a 367 ms (ritiro) e 238 (parata), cioe' un fotogramma
+       bloccato ogni volta. I piani di un oggetto dipendono solo dalla sua geometria e dalla sua matrice: se sono le stesse della passata
+       prima, si riusano. Il risultato (coppie, strati, polygonOffset) e' identico per costruzione. Rosso __CPM_NO_G1344. */
+    const C=o.userData.c1241,riusa=C&&C.g===g&&C.v===(pos.version|0)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1344)&&(()=>{const E=mw.elements;for(let i=0;i<16;i++)if(E[i]!==C.mw[i])return false;return true;})();
+    if(riusa)pl=C.pl;else{u.tri1344=(u.tri1344|0)+nt;}if(!riusa)for(let t=0;t<nt;t++){a.fromBufferAttribute(pos,ix?ix.getX(3*t):3*t).applyMatrix4(mw);b.fromBufferAttribute(pos,ix?ix.getX(3*t+1):3*t+1).applyMatrix4(mw);c.fromBufferAttribute(pos,ix?ix.getX(3*t+2):3*t+2).applyMatrix4(mw);
       e1.subVectors(b,a);e2.subVectors(c,a);n.crossVectors(e1,e2);const ar=n.length()/2;if(ar<1e-5)continue;n.normalize();const d=n.dot(a);
       const k=Math.round(n.x*50)+','+Math.round(n.y*50)+','+Math.round(n.z*50)+','+Math.round(d*1000);let q=pl.get(k);if(!q){const U=(Math.abs(n.y)<0.9?UP:X).clone().cross(n).normalize();q={n:n.clone(),d,ar:0,U,V:new T.Vector3().crossVectors(n,U),r:[1e9,-1e9,1e9,-1e9]};pl.set(k,q);}q.ar+=ar;/* il rettangolo si allarga vertice per vertice: nessuna copia */
       for(const p of [a,b,c]){const x=p.dot(q.U),y=p.dot(q.V),r=q.r;if(x<r[0])r[0]=x;if(x>r[1])r[1]=x;if(y<r[2])r[2]=y;if(y>r[3])r[3]=y;}}
+    if(!riusa)o.userData.c1241={g,v:pos.version|0,mw:Float64Array.from(mw.elements),pl};
     o.userData.p1241=pl.size;/* quanti piani ha: 1 = un cartello, una striscia; di piu' = un solido */
     const look=(m.color?m.color.getHex():-1)+'|'+(m.map?m.map.uuid:'')+'|'+(m.emissive?m.emissive.getHex():-1);
     for(const q of pl.values()){F.push({o,look,n:q.n,d:q.d,ar:q.ar,U:q.U,V:q.V,r:q.r,nk:Math.round(q.n.x*25)+','+Math.round(q.n.y*25)+','+Math.round(q.n.z*25)});}});
@@ -57197,7 +57203,7 @@ function _antiZ1241(scene,nome,rd){try{if(!scene||!_g1241()||typeof THREE==='und
       const dd=B.d-A.d;const [pic,gra]=Math.abs(dd)>0.0005?(dd>0?[B,A]:[A,B]):(A.ar<=B.ar?[A,B]:[B,A]);/* passa davanti chi gia' sta davanti; a pari profondita' la piu' piccola (il cartello sul muro) */
       coppie++;const lg=lev.get(gra.o)|0;lev.set(pic.o,Math.min(4,Math.max(lev.get(pic.o)|0,lg+1)));}}}/* un gradino per strato (l'ordine per profondita' porta prima gli strati di dietro), al massimo 4 */
   for(const [o,v] of lev){if(!o.userData.m1241){o.material=Array.isArray(o.material)?o.material.map(x=>x.clone()):o.material.clone();o.userData.m1241=1;}for(const m of (Array.isArray(o.material)?o.material:[o.material])){m.polygonOffset=true;const piano=(o.userData.p1241|0)<=1;m.polygonOffsetFactor=piano?-1*v:0;m.polygonOffsetUnits=-4*v;/* un solido non prende il termine di pendenza: di taglio spingerebbe le sue facce laterali attraverso quelle del vicino (la cassetta del pronto soccorso); niente needsUpdate: e' uno stato del disegno, lo shader non cambia */}}
-  try{const W=window.__CPM_Z1241||(window.__CPM_Z1241={});const prima=W[nome]&&W[nome].passata<u.z1241?W[nome]:null;W[nome]={coppie,spostati:lev.size,passata:u.z1241,ms:+(performance.now()-t0).toFixed(1),msMax:Math.max(prima?prima.msMax:0,+(performance.now()-t0).toFixed(1))};}catch(_e){}}catch(_e){}}
+  try{const W=window.__CPM_Z1241||(window.__CPM_Z1241={});const prima=W[nome]&&W[nome].passata<u.z1241?W[nome]:null;W[nome]={coppie,spostati:lev.size,passata:u.z1241,ms:+(performance.now()-t0).toFixed(1),tot:+((prima?prima.tot:0)+(performance.now()-t0)).toFixed(1),lv:[...lev.values()].join(''),tri:u.tri1344|0,msMax:Math.max(prima?prima.msMax:0,+(performance.now()-t0).toFixed(1))};}catch(_e){}}catch(_e){}}
 function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,opp=null,eroe="",testate=[],scala416=null,casa,comp=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
   React.useEffect(()=>{
