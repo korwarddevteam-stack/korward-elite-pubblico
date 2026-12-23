@@ -35,10 +35,15 @@ async function partita(tipo, rosso) {
     await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: 2441, policy: 'seeded', tickMs: 150 }));
     const t0 = Date.now(); let ph; while (Date.now() - t0 < 400000) { ph = await page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null); if (ph === 'ended') break; if (ph === 'ceremony') { await page.mouse.click(206, 460).catch(() => {}); await page.keyboard.press('Enter').catch(() => {}); } await sleep(800); }/* la festa del titolo si chiude con un tocco, come fa il giocatore */
     out.fine = ph; await sleep(1500);
+    /* [giro 1375] dal giro 200 (PO-385) la rassegna e' a schede: il giornale (testata «Stag. · G.») e' la scheda 3 e le altre stanno in display:none,
+       quindi fuori da innerText. Si scorre con «Avanti» come il giocatore finche' il giornale e' a schermo (rosso dichiarato dal 22/11 per questo). */
+    const T1 = await page.evaluate(() => document.body.innerText);/* la testata della fase (scheda 1) si legge prima di scorrere */
+    for (let i = 0; i < 4 && !(await page.evaluate(() => { const e = document.querySelector('[data-scheda200="3"]'); return !!(e && e.offsetParent !== null); })); i++) {
+      try { await page.locator('[data-cpm="avanti200"]').first().click({ timeout: 4000 }); await sleep(700); } catch (e) { break; } }
     const T = await page.evaluate(() => document.body.innerText);
     out.stag = (T.match(/Stag\. \d+ · (G|Sett)\. \d+/) || [null])[0];
-    out.testata = (T.split('\n').find(l => /NAZIONI|NAZIONALE|COPPA|FISCHIO/i.test(l) && /·/.test(l)) || '').trim().slice(0, 90);
-    out.elim = /eliminazione/i.test(T);
+    out.testata = ((T1 + '\n' + T).split('\n').find(l => /NAZIONI|NAZIONALE|COPPA|FISCHIO/i.test(l) && /·/.test(l)) || '').trim().slice(0, 90);
+    out.elim = /eliminazione/i.test(T1 + '\n' + T);
     await page.screenshot({ path: new URL('./out/giornale-244-' + tipo + (rosso ? '-rosso' : '') + '.png', import.meta.url).pathname }).catch(() => {});
   } catch (e) { out.errore = String(e.message).slice(0, 160); }
   out.errori = errs.slice(0, 3); await page.close(); return out;
