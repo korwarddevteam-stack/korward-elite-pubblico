@@ -684,10 +684,25 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      rimette lo stato com'era al caricamento e il recupero calcolato prima si perdeva, per poi rifarsi da capo (misurato: 4 volte 7
      partite col motore all'apertura del salvataggio S.12). Il controllo e' leggero (soloVerifica): si gioca solo dentro setPlayer. */
   const _mig1335=useRef(false);
+  const _pz1418=useRef(null);/* [giro 1418] recupero a pezzi in corso: {pl, stop} */
   const _recupero1335=(pl)=>{try{
     if(typeof window!=='undefined'&&window.__CPM_NO103)return;
     try{if(localStorage.getItem('cpm-pending-mr'))return;}catch(_e3){}
     if(!recuperaGiornateMancate(pl,_isStaleMd,true))return;
+    /* [giro 1418 · PO-1645] le giornate si giocano una per volta fra un fotogramma e l'altro; a fine calcolo setPlayer ritrova il
+       risultato per lo stesso oggetto (memoria del giro 1335). Se nel frattempo lo stato e' cambiato, il calcolo si scarta: l'effetto
+       riparte da solo sullo stato nuovo. Rosso __CPM_NO_G1418. */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G1418)&&_g1335()&&typeof recuperaAPezzi1418==='function'){
+      if(_pz1418.current&&_pz1418.current.pl===pl)return;
+      if(_pz1418.current)_pz1418.current.stop();
+      const _io={pl,stop:null};_pz1418.current=_io;try{window.__CPM_REC1418=1;}catch(_e){}/* testimone: recupero in corso (le sonde aspettano 0) */
+      _io.stop=recuperaAPezzi1418(pl,_isStaleMd,()=>{if(_pz1418.current!==_io)return;_pz1418.current=null;try{window.__CPM_REC1418=0;}catch(_e){}
+        setPlayer(p=>{if(p!==pl)return p;const r=recuperaGiornateMancate(p,_isStaleMd);if(!r)return p;
+          try{window.__CPM_RECUPERO103={n:r.voci.length,voci:r.voci.map(v=>v.matchday),pezzi1418:true};}catch(_e){}
+          const _lbl=r.voci.map(v=>`G${v.matchday} vs ${v.opp} ${v.r.homeScore}-${v.r.awayScore}`).join(" · ");
+          return{...p,calendar:r.calendar,standings:r.standings,
+            log:[`📋 Recupero campionato: ${r.voci.length===1?"una giornata saltata e' stata giocata":r.voci.length+" giornate saltate sono state giocate"} senza di te — ${_lbl}.`,...(p.log||[])].slice(0,60)};});});
+      if(!_io.stop){_pz1418.current=null;try{window.__CPM_REC1418=0;}catch(_e){}}else return;}
     setPlayer(p=>{const r=recuperaGiornateMancate(p,_isStaleMd);if(!r)return p;
       try{window.__CPM_RECUPERO103={n:r.voci.length,voci:r.voci.map(v=>v.matchday)};}catch(_e){}
       const _lbl=r.voci.map(v=>`G${v.matchday} vs ${v.opp} ${v.r.homeScore}-${v.r.awayScore}`).join(" · ");

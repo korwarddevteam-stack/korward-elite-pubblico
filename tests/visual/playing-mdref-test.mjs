@@ -48,6 +48,8 @@ async function apri(rompi = false, rompi2 = false) {
   try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
   await page.waitForFunction(() => !!(window.__CPM_CAREER && window.__CPM_CAREER.mdRef), { timeout: 20000 });
   await sleep(1200);
+  await page.waitForFunction(() => window.__CPM_REC1418 !== 1, null, { timeout: 30000 }).catch(() => {});/* [giro 1418] il recupero delle giornate e' a pezzi: si fotografa lo stato a recupero finito e salvato */
+  await sleep(1500);
   return page;
 }
 /* apre il pre-partita come farebbe il giocatore: CTA «Gioca vs …» → modal → «Gioca la partita».

@@ -5,7 +5,7 @@
            il compito piu' lungo del filo principale (PerformanceObserver longtask) resta sotto CPM_MAXLUNGO (1800 ms);
      TOCCO clic VERO su «Ingresso in campo» a CPM_ISTANTE ms (2500) dall'arrivo, cioe' a preparazione in corso: il clic e' gestito
            entro 1000 ms dal dito (timeStamp dell'evento), l'attesa del 703 e' disegnata entro 1500 ms, la scena arriva pronta
-           (walkout, compilata, attesa tolta) entro 40 s e l'ingresso finisce da solo («playing» entro 180 s).
+           (walkout, compilata, attesa tolta) entro 40 s e l'ingresso finisce da solo («playing» col tempo di scena che avanza: giro 1424).
    ROSSO (__CPM_NO_G720): preparazione in due blocchi da 4 s → il guardiano deve dire ROSSO.
    Tempi del banco (grafica software): soglie larghe, i valori del telefono non si giudicano qui. Uscita 0 solo se verde E rosso. */
 /* [giro 720b] PRESTO  tocco a CPM_ISTANTE_P ms (1200) dalle formazioni: l'attesa «Si entra in campo» deve essere A SCHERMO entro CPM_DIS_P
@@ -25,7 +25,7 @@ async function prova(tipo, rosso, rossoB) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const out = { tipo, errori: [] }; page.on('pageerror', e => out.errori.push(String(e.message).slice(0, 120)));
   try {
-    await page.addInitScript(o => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_WALKTEST74 = 1; window.__CPM_COMEVERO703 = 1; window.__CPM_W720 = { n: 0, log: [] }; if (o.r) window.__CPM_NO_G720 = 1; if (o.rb) window.__CPM_NO_G720B = 1;
+    await page.addInitScript(o => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_WALKTEST74 = 1; window.__CPM_COMEVERO703 = 1; window.__CPM_W720 = { n: 0, log: [] }; window.__CPM_WALK245 = [];/* [giro 1424] tempo di scena dell'ingresso */ if (o.r) window.__CPM_NO_G720 = 1; if (o.rb) window.__CPM_NO_G720B = 1;
       if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(o.s));
       const T = window.__G720 = { L: [], ts: null, dis: null, pronto: null, pc: null, c74: null };
       try { new PerformanceObserver(l => { for (const e of l.getEntries()) T.L.push([e.startTime, e.duration]); }).observe({ entryTypes: ['longtask'] }); } catch (e) {}
@@ -60,7 +60,16 @@ async function prova(tipo, rosso, rossoB) {
       out.clicMs = T.ts != null ? Math.round(T.ts - tF) : null; out.gestito = T.ts != null ? Math.round(T.gestito - T.ts) : null; out.disegnata = T.dis > 0 ? Math.round(T.dis - T.ts) : null; out.pronto = T.pronto != null ? Math.round(T.pronto - T.ts) : null;
       /* [giro 1051] pezzi della preparazione (testimone __CPM_W720: [chi, ms, fine]) partiti dopo il dito e prima del clic gestito, e dopo il clic e prima dell'attesa a schermo */
       if (T.ts != null) { const P = (await page.evaluate(() => window.__CPM_W720.log)).map(x => ({ k: x[0], st: x[2] - x[1] })); out.pezziAlClic = P.filter(x => x.st >= T.ts && x.st < T.gestito).length; out.pezziPrimaAttesa = T.dis > 0 ? P.filter(x => x.st >= T.gestito && x.st < T.dis).map(x => x.k) : null; out.pezziDopo = T.dis > 0 ? P.filter(x => x.st >= T.dis).length : null; }
-      if (out.pronto != null && tipo !== 'PRESTO') { const t1 = Date.now(); while (Date.now() - t1 < 180000) { await sleep(500); out.fase = await page.evaluate(() => window.__CPM_PHASE()).catch(() => null); if (out.fase === 'playing') { out.playing = Math.round((Date.now() - t1) / 1000); break; } } }
+      /* [giro 1424 · PO-1651] «l'ingresso finisce da solo» si giudica sul TEMPO DI SCENA (regola dei controlli instabili, PO-311), non su 180 s di
+         parete: col Chrome 161 del runner la pagina disegna ~1,8 fotogrammi al secondo durante l'ingresso (158 del banco: ~3,2) e la scena, che
+         avanza al massimo di 0,05 s a fotogramma, finiva dopo 102-156 s qui e oltre i 180 s sul runner. Rosso = l'ingresso non arriva a «playing»
+         con la scena FERMA (tempo di scena immobile per 45 s di parete) o oltre i 600 s. */
+      if (out.pronto != null && tipo !== 'PRESTO') { const t1 = Date.now(); let ultimo = -1, tUlt = Date.now(); while (Date.now() - t1 < 600000) { await sleep(500);
+        if (process.env.CPM_ROSSO1424) await page.evaluate(() => { window.__CPM_GLB_READY = false; }).catch(() => {});/* rosso 1424: l'ingresso trattenuto al tunnel (giro 74) = scena ferma */
+        const st = await page.evaluate(() => { const L = window.__CPM_WALK245; return { f: window.__CPM_PHASE(), w: L && L.length ? L[L.length - 1].t : -1 }; }).catch(() => null); if (!st) continue; out.fase = st.f;
+        if (st.w > ultimo) { ultimo = st.w; tUlt = Date.now(); } out.scena = +ultimo.toFixed(2);
+        if (out.fase === 'playing') { out.playing = Math.round((Date.now() - t1) / 1000); break; }
+        if (Date.now() - tUlt > 45000) { out.ferma = Math.round((Date.now() - t1) / 1000); break; } } }
     }
   } catch (e) { out.errore = String(e.message).slice(0, 160); }
   await ctx.close(); return out;
@@ -69,10 +78,12 @@ const giudica = X => { const m = [];
   const p = X.PREP; if (!p.formazioni) m.push('PREP formazioni non raggiunte'); if (p.finita == null) m.push('PREP preparazione non finita in 45 s'); if (!(p.pezzi >= 20)) m.push('PREP preparazione non a pezzi (' + p.pezzi + ' pezzi)'); else if (!(p.maxLungo <= Math.max(MAXL, 1.5 * p.maxPezzo))) m.push('PREP compito di ' + p.maxLungo + ' ms > ' + MAXL + ' e oltre 1,5 volte il pezzo piu\' lungo (' + p.maxPezzo + ' ms)');
   const t = X.TOCCO; if (t.gestito == null) m.push('TOCCO clic mai gestito'); else if (t.pezziAlClic > 0) m.push('TOCCO ' + t.pezziAlClic + ' pezzi partiti fra il dito e il clic gestito (' + t.gestito + ' ms)');
   if (t.disegnata == null) m.push('TOCCO attesa mai disegnata'); else if (t.pezziPrimaAttesa.length) m.push('TOCCO pezzi prima dell\'attesa a schermo: ' + t.pezziPrimaAttesa.join(',') + ' (' + t.disegnata + ' ms)');
-  if (t.pronto == null) m.push('TOCCO scena mai pronta'); else if (!t.playing) m.push('TOCCO l\'ingresso non finisce');
+  if (t.pronto == null) m.push('TOCCO scena mai pronta'); else if (!t.playing) m.push(t.ferma ? `TOCCO l'ingresso si ferma (scena immobile a ${t.scena} s, ${t.ferma} s dopo il pronto)` : `TOCCO l'ingresso non finisce in 600 s (scena a ${t.scena} s)`);
   const q = X.PRESTO; if (q) { if (q.gestito == null) m.push('PRESTO clic mai gestito'); if (q.disegnata == null) m.push('PRESTO attesa mai disegnata'); else if (q.pezziPrimaAttesa.length) m.push('PRESTO pezzi prima dell\'attesa a schermo: ' + q.pezziPrimaAttesa.join(',') + ' (' + q.disegnata + ' ms, tocco a ' + IST_P + ' ms)'); else if (!q.aPezzi || !(q.pezziDopo > 0)) m.push('PRESTO non giudicato: tocco non arrivato a preparazione in corso'); if (q.pronto == null) m.push('PRESTO scena mai pronta'); if (q.errore) m.push('PRESTO ' + q.errore); if (q.errori.length) m.push('PRESTO errori ' + q.errori.join(' | ')); }
   for (const x of [p, t]) { if (x.errore) m.push(x.tipo + ' ' + x.errore); if (x.errori.length) m.push(x.tipo + ' errori ' + x.errori.join(' | ')); }
   return m; };
+if (process.env.CPM_ROSSO1424) { const t = await prova('TOCCO', false); console.log('ROSSO1424 TOCCO ' + JSON.stringify(t)); const ok = t.pronto != null && !t.playing && !!t.ferma;
+  console.log(ok ? 'ROSSO1424 RICONOSCIUTO: con la scena ferma la sonda dice «l\'ingresso si ferma»' : 'ROSSO1424 NON RICONOSCIUTO'); await b.close(); srv.close(); process.exit(ok ? 0 : 1); }
 const V = { PREP: await prova('PREP', false), TOCCO: await prova('TOCCO', false), PRESTO: await prova('PRESTO', false) };
 const R = { PREP: await prova('PREP', true), TOCCO: await prova('TOCCO', true) };
 const RB = { PREP: V.PREP, TOCCO: V.TOCCO, PRESTO: await prova('PRESTO', false, true) };/* [720b] solo il cedere al primo giro spento */

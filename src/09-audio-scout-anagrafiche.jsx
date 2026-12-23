@@ -2805,7 +2805,20 @@ function recuperaGiornateMancate(p,isStale,soloVerifica){
   if(p&&typeof p==='object'&&_g1335()){const c=_rec1335.get(p);if(c&&c.f===isStale)return c.r;
     const r=_recupera1335(p,isStale);_rec1335.set(p,{f:isStale,r});return r;}
   return _recupera1335(p,isStale);}
-function _recupera1335(p,isStale,sv){try{
+/* [giro 1418 · PO-1645 «recupero delle giornate a pezzi, pagina viva, salvataggio identico» — guardiano recupero-1418] MISURATO
+   dopo il giro 1335: l'apertura del salvataggio S.12 gioca le 7 giornate da recuperare in UN compito solo (~3 s a x4, pagina ferma).
+   Il calcolo ora e' un generatore che si ferma dopo ogni partita simulata: la versione sincrona (_recupera1335) lo esegue tutto di
+   fila come prima; il chiamante della carriera (src/18, recupero1418) lo fa avanzare una partita per volta fra un fotogramma e
+   l'altro e mette il risultato nella memoria del giro 1335 per lo STESSO oggetto, che setPlayer ritrova senza rigiocare. Stesso
+   codice, stesso ordine, stessi semi: stesso salvataggio. Rosso __CPM_NO_G1418 = tutto in un compito come al giro 1335. */
+function _recupera1335(p,isStale,sv){const g=_recupera1418g(p,isStale,sv);let x=g.next();while(!x.done)x=g.next();return x.value;}
+function recuperaAPezzi1418(p,isStale,cb){/* [giro 1418] una partita per pezzo; cb(risultato) quando ha finito, mai per un oggetto diverso */
+  let g;try{g=_recupera1418g(p,isStale,false);}catch(_e){return null;}let fermo=false;
+  const passo=()=>{if(fermo)return;let x;try{x=g.next();}catch(_e){x={done:true,value:null};}
+    if(!x.done){setTimeout(passo,0);return;}
+    try{if(p&&typeof p==='object')_rec1335.set(p,{f:isStale,r:x.value});}catch(_e){}cb(x.value);};
+  setTimeout(passo,0);return()=>{fermo=true;};}
+function* _recupera1418g(p,isStale,sv){try{
   if(!p||!p.club||!(p.standings||[]).length)return null;
   const myId=p.club.id||p.club.n;const sn=p.season||1;const wk=p.week||1;
   if(!(p.standings||[]).some(r=>r&&(r.id===myId||r.n===p.club.n)))return null;
@@ -2834,7 +2847,7 @@ function _recupera1335(p,isStale,sv){try{
     const sim=simulateMatch(p.club,opp,p.ovr||65,m.isHome,(sd+(m.matchday||0)*31+1)>>>0,sh,{motore:true,stileEroe:(typeof stileMotore==='function'?stileMotore(p):null),stile:(p.coach&&p.coach.style)||null});
     const r={homeScore:sim.homeScore,awayScore:sim.awayScore,won:sim.won,drew:sim.drew};
     st=updateStandings(st,myId,r,sh,{opponentId:m.opponentId||opp.id,seed:sd});
-    ris[m.matchday]=r;voci.push({matchday:m.matchday,week:m.week,opp:m.opponentName,r});}
+    ris[m.matchday]=r;voci.push({matchday:m.matchday,week:m.week,opp:m.opponentName,r});yield voci.length;}
   if(!voci.length)return null;
   const calendar=(p.calendar||[]).map(m=>(m&&!m.type&&ris[m.matchday]&&!m.result)?(({healed418,...k})=>({...k,played:true,result:ris[m.matchday],simulated:true,recupero103:true}))(m):m);
   return{calendar,standings:st,voci};
