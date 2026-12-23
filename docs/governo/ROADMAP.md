@@ -32,6 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 23/12 | 7.999.662 giri 1561 (premiazione), 1559, 1600 (prestiti) | gate completo verde su e5fdb887 |
 | 23/12 | 7.999.661 giri 1570 (Indietro di Android), 1571, 1498, 1558 | gate completo verde su 4dd835b2 |
 | 23/12 | 7.999.660 giri 1519 (forma verso 70), 1551, 1497, 1557 | gate completo verde su 3359052b |
 | 23/12 | 7.999.659 giri 1505 (teste presentazione), 1560 (esultanza telefono lento) | gate completo verde su f1cf04b4 |
