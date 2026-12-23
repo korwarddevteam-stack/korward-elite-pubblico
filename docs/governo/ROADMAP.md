@@ -32,6 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 23/12 | 7.999.652 giri 1540, 1527 e controlli | gate completo verde su 0b7092c5 |
 | 23/12 | 7.999.651 giri 1447, 1491, 1538 e controlli | gate completo verde su f6f1bc12 |
 | 23/12 | 7.999.650 giri 1289, 1490, 1535-1537 | gate completo verde su 919fe807 |
 | 23/12 | 7.999.649 giri 1288, 1525, 1532-1534 (ritirato il 1503) | gate completo verde su 7c05a478 |
