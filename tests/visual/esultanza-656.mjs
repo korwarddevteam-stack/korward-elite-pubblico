@@ -64,7 +64,7 @@ async function braccio1(rosso, solo) {
        rispetto alla camera), mosso qui, mosso FUORI da qui, velocita', passo di scena */ { const w = await page.evaluate(() => window.__CPM_W15 || []); const w0 = w.filter(x => x.s === 0 && x.t >= 1.6 && x.t <= 3); if (w.length) console.log(`  ${rosso ? "rosso" : "verde"} ${pick} W15 n=${w.length} posti=${[...new Set(w.map(x => x.s))].join(",")} p0: ` + w0.map(x => `${x.t}:${x.d}:${x.p.join(",")}>${x.tg.join(",")}:${x.mv}/${x.fu}:${x.v}:${x.dt}`).join(" ")); }
     /* [rossi del treno 23/12] diagnosi sul runner: i fotogrammi coperti dopo 1,2 s (tempo di scena, quota, il corpo piu vicino alla linea: scarto di lato, frazione camera-eroe, chi, salita della camera) */ { const cc = C.filter(x => x[0] - tc0 > 1.2 && x[13] > 0); if (cc.length) console.log(`  ${rosso ? "rosso" : "verde"} ${pick} coperti: ` + cc.slice(0, 24).map(x => `${(x[0] - tc0).toFixed(2)}:${x[13]}:${Array.isArray(x[14]) ? x[14].join("/") : ""}`).join(" ")); }
     const e = W.e, h2 = e ? e.h.slice(Math.floor(e.h.length / 2)) : [];
-    const r = { pick, fine: W.fine, coro: !!(W.c && W.c.coro), n: F.length, nOk, picco: picco == null ? null : +picco.toFixed(1), nW, wFine,
+    const r = { pick, fine: W.fine, coro: !!(W.c && W.c.coro), n: F.length, nOk, picco: picco == null ? null : +picco.toFixed(1), nW, wFine, tenuta: iE > 0 && F.slice(iE).every(x => x[3] > 0.99), /* [giro 1700] il primo piano resta fino allo stacco: niente ritorno, quindi niente dissolvenza da finire */
       cop: C2.length ? +(C2.filter(x => x[13] > 0).length / C2.length).toFixed(3) : null, copMed: C2.length ? +(C2.reduce((s, x) => s + Math.max(0, x[13]), 0) / C2.length).toFixed(3) : null, nC2: C2.length,
       med2: med(h2), dentro: e && e.n ? +(e.dentro / e.n).toFixed(3) : null };
     ris.push(r); console.log(`  ${rosso ? 'rosso' : 'verde'} ${JSON.stringify(r)}`);
@@ -80,7 +80,7 @@ console.log('');
 if (out.verde) { const v = out.verde.ris;
   ok(v.length === CASI.length && v.every(r => r.fine && r.coro && r.picco != null && r.nOk >= 15 && r.nC2 >= 30), `VERDE giudicato: ${v.map(r => `${r.pick} fine ${r.fine} coro ${r.coro} uscita ${r.nOk} fotogrammi, esultanza ${r.nC2}`).join(' · ')}`);
   ok(v.length && v.every(r => r.picco <= 90), `VERDE uscita senza frustata: picco ${v.map(r => r.picco).join(', ')} gradi/s (<= 90)`);
-  ok(v.length && v.every(r => r.nW >= 10 && r.wFine != null && r.wFine <= 2.0), `VERDE dissolvenza: fotogrammi ${v.map(r => r.nW).join(', ')} (>= 10), finita a ${v.map(r => r.wFine).join(', ')} s (<= 2)`);
+  ok(v.length && v.every(r => r.nW >= 10 && (r.tenuta || (r.wFine != null && r.wFine <= 2.0))), `VERDE dissolvenza (o primo piano tenuto fino allo stacco: ${v.map(r => r.tenuta).join(', ')}): fotogrammi ${v.map(r => r.nW).join(', ')} (>= 10), finita a ${v.map(r => r.wFine).join(', ')} s (<= 2)`);
   ok(v.length && v.every(r => r.cop != null && r.cop <= 0.10 && r.copMed <= 0.03), `VERDE nessuno davanti all'eroe: fotogrammi con un punto coperto ${v.map(r => r.cop).join(', ')} (<= 0,10), quota media ${v.map(r => r.copMed).join(', ')} (<= 0,03)`);
   ok(v.length && v.every(r => r.med2 >= 0.24 && r.dentro >= 0.90), `VERDE stretta del 651: mediana ${v.map(r => r.med2).join(', ')} (>= 0,24), eroe dentro ${v.map(r => r.dentro).join(', ')} (>= 0,90)`);
   ok(!out.verde.errors.length, `VERDE pageerror ${out.verde.errors.length}${out.verde.errors.length ? ': ' + out.verde.errors[0] : ''}`); }

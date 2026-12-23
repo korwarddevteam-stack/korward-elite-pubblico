@@ -54,7 +54,7 @@ for (let k = 0; k < 400; k++) { const pronti = await page.evaluate(async () => {
 if (E.CPM_CEL || E.CPM_HEAT) await page.evaluate(([id, h]) => { /* esultanza e peso del gol imposti (come esultanza-fronte-1413) */
   if (h != null) { const g = window.goalContext; window.goalContext = c => { const r = g(c); return r && r.tier !== 'OWN_GOAL' ? { ...r, heat: h } : r; }; }
   if (id) { const o = window.pickCelebration; window.pickCelebration = (c, opt) => (window.CELEBRATIONS || []).find(y => y.id === id) || o(c, opt); } }, [E.CPM_CEL || null, E.CPM_HEAT == null ? null : +E.CPM_HEAT]);
-if (E.CPM_ARRAY) await page.evaluate(k => { window[k] = []; }, E.CPM_ARRAY); /* registro per fotogramma del gioco, salvato in array.json */
+if (E.CPM_ARRAY) await page.evaluate(k => { for (const q of k.split(',')) window[q] = []; }, E.CPM_ARRAY); /* registro per fotogramma del gioco, salvato in array.json */
 let n = 0, hl = 0, prev = ''; const idx = [], t0 = Date.now(), MAX = +(E.CPM_MAXF || 900), leggi = (E.CPM_LEGGI || '').split(',').filter(Boolean);
 await page.evaluate(() => window.__FILM.on());
 while (Date.now() - t0 < +(E.CPM_TETTO || 500000)) {
@@ -68,6 +68,6 @@ while (Date.now() - t0 < +(E.CPM_TETTO || 500000)) {
     if (++n > MAX) break; }
   else await page.evaluate(d => window.__FILM.passo(d, true), inHl ? DT : 100);
 }
-if (E.CPM_ARRAY) fs.writeFileSync(OUT + '/array.json', JSON.stringify(await page.evaluate(k => window[k], E.CPM_ARRAY)));
+if (E.CPM_ARRAY) fs.writeFileSync(OUT + '/array.json', JSON.stringify(await page.evaluate(k => k.includes(',') ? Object.fromEntries(k.split(',').map(q => [q, window[q]])) : window[k], E.CPM_ARRAY)));
 fs.writeFileSync(OUT + '/indice.json', JSON.stringify(idx)); console.log('highlight', hl, 'fotogrammi', n, 'salvati', idx.length, 's', ((Date.now() - t0) / 1000) | 0);
 seg('filmato'); await b.close(); srv.close(); seg('chiuso');

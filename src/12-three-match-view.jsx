@@ -2648,7 +2648,7 @@ function ThreeMatchView(props){
          senza questo il template forzato sul provino del banco restava sempre un impianto grande, e gli stadi piccoli non si misuravano */
       if(_c&&typeof window!=="undefined"&&!window.__CPM_STORE_BUILD&&(+window.__CPM_STADIUM_CAP_FORCE>0))_c={..._c,capacity:+window.__CPM_STADIUM_CAP_FORCE};
       try{if(_c)sr.current._stad455={tpl:_c.template||null,cap:_c.capacity||null,kind:(!(typeof window!=='undefined'&&window.__CPM_NO_STADI246)&&_c.kind)||null,nome:_c.name||""};}catch(_e){}
-      return _c;})()});if(_sc){sr.current.crowdMats=_sc;sr.current._tun46=_sc.tunnel||null;/* [giro 46] bocca del tunnel per la camera dell'ingresso */sr.current._vip860=_sc.vip860||null;/* [giro 860] il palco VIP per il padre */sr.current.goalNet=_sc.goalNet;sr.current._stands127=_sc.stands127||null;/* [giro 127 PO-329] volumi delle tribune per il testimone __CPM_G127 */sr.current._curveGeo=_sc.curve||null;/* [7.185.0] geometria REALE delle curve per la scenografia tifo */}}
+      return _c;})()});if(_sc){sr.current.crowdMats=_sc;sr.current._tun46=_sc.tunnel||null;/* [giro 46] bocca del tunnel per la camera dell'ingresso */sr.current._vip860=_sc.vip860||null;/* [giro 860] il palco VIP per il padre */sr.current.goalNet=_sc.goalNet;sr.current._reti1701=_sc.reti1701||[];sr.current._stands127=_sc.stands127||null;/* [giro 127 PO-329] volumi delle tribune per il testimone __CPM_G127 */sr.current._curveGeo=_sc.curve||null;/* [7.185.0] geometria REALE delle curve per la scenografia tifo */}}
     catch(e){/* [7.535.0 collaudo PO «cartelloni, striscioni, bandiere, sciarpe non ci sono più» — IL CATCH
        CHE NASCONDEVA LO STADIO ROTTO] Questo catch era VUOTO: se `buildStadium` si interrompe a metà, la
        scena resta con le parti già aggiunte (gradinate e folla: ecco perché lo stadio sembra abitato) ma
@@ -4796,6 +4796,23 @@ function ThreeMatchView(props){
     _atGeo.setAttribute('color',new THREE.BufferAttribute(_atCol,3).setUsage(THREE.DynamicDrawUsage));
     _atGeo.setDrawRange(0,0);
     const _atMat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false});
+    /* [giro 1701 PO-1928 · Antonio 23/12 «la grafica degli highlights eroe deve essere bella spinta»] RETE, SCIA, ZOLLE. Rosso __CPM_NO_G1701.
+       SCIA: prima 14 palline bianche in fila (si leggevano come perle) piu' una linea ambra da 1 px; ora un solo nastro che nasce largo
+       quanto il pallone e si assottiglia, lungo 0,22 s di volo, solo quando il pallone corre davvero.
+       ZOLLE: al calcio da terra partono ciuffi d'erba (48 lame in un solo disegno) al posto dell'anello grigio. */
+    const _g1701=!(typeof window!=='undefined'&&window.__CPM_NO_G1701);
+    const _fx1701=!_g1701?null:(()=>{
+      const N=20,pos=new Float32Array(N*6),col=new Float32Array(N*8),idx=[];for(let i=0;i<N-1;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3).setUsage(THREE.DynamicDrawUsage));g.setAttribute('color',new THREE.BufferAttribute(col,4).setUsage(THREE.DynamicDrawUsage));g.setIndex(idx);
+      const nastro=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,fog:false}));nastro.frustumCulled=false;nastro.renderOrder=22;nastro.visible=false;scene.add(nastro);
+      const M=48,lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-0.018,0,0,0.018,0,0,0.004,0.13,0.02]),3));lg.setAttribute('normal',new THREE.BufferAttribute(new Float32Array([0,1,0,0,1,0,0,1,0]),3));
+      const zolle=new THREE.InstancedMesh(lg,new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide}),M);zolle.frustumCulled=false;zolle.visible=false;scene.add(zolle);
+      const P=[],o=new THREE.Object3D(),c=new THREE.Color();for(let i=0;i<M;i++){P.push({v:0});zolle.setColorAt(i,c.setHex([0x3f7d24,0x5c9a30,0x2f6a1c,0x54432a][i%4]).convertSRGBToLinear());}
+      return{N,pos,col,g,nastro,M,zolle,P,o,k:0,st:[],vite:0,t:0,v:new THREE.Vector3(),
+        /* n ciuffi dal punto (x,z), spinti verso (dx,dz) */
+        spara(x,z,dx,dz,n,f){const l=Math.hypot(dx,dz)||1;for(let i=0;i<n;i++){const p=P[this.k=(this.k+1)%M],a=((i*137.5)%360)/57.3,q=((i*61)%17)/17;
+          p.v=1;p.d=0.55+q*0.35;p.x=x+Math.cos(a)*0.12;p.y=0.05;p.z=z+Math.sin(a)*0.12;p.vx=(dx/l*(1.6+q*2.6)+Math.cos(a)*1.1)*f;p.vz=(dz/l*(1.6+q*2.6)+Math.sin(a)*1.1)*f;p.vy=(1.7+((i*29)%13)/13*2.3)*f;p.r=a;p.w=6+q*10;p.s=0.7+q*0.9;}
+          this.colpi=(this.colpi|0)+1;}};})();
     const arcTrail=new THREE.Line(_atGeo,_atMat);arcTrail.frustumCulled=false;arcTrail.renderOrder=3;arcTrail.visible=false;scene.add(arcTrail);
     const _atHist=[];let _atFade=0;
     const _skyL=(((skyCol>>16&255)*0.3+(skyCol>>8&255)*0.59+(skyCol&255)*0.11)/255);const _atBoost=1.7+_skyL*1.5;// notte ~1.75× · giorno ~2.6× → l'additivo su prato/cielo chiaro non si lava (verify: head altrimenti invisibile di giorno)
@@ -5981,6 +5998,32 @@ function ThreeMatchView(props){
     const confGeo=new THREE.BufferGeometry();confGeo.setAttribute('position',new THREE.BufferAttribute(confPos,3));
     const confMat=new THREE.PointsMaterial({color:0xffd700,size:0.7,transparent:true,opacity:0,depthWrite:false});
     const confPts=new THREE.Points(confGeo,confMat);scene.add(confPts);
+    /* [giro 1702 PO-1929] IL BOATO. Rosso __CPM_NO_G1702. Prima il gol accendeva un velo bianco a tutto schermo (src/15) e una luce ambra sul
+       prato, che diventava giallo-verde per 1,8 s: proprio nel momento in cui la rete si gonfia non si vedeva niente. Ora il quadro resta
+       pulito e la festa sta dove deve stare: lampi dei telefoni fra i tifosi (punti presi dalle persone vere della folla, un solo disegno,
+       luce che si accende a caso per posto) e coriandoli di carta nei colori della squadra che scendono attorno all'eroe (un solo disegno).
+       Con «riduci movimento/lampi» (giro 909) niente lampi. */
+    const _g1702=!(typeof window!=='undefined'&&window.__CPM_NO_G1702);
+    const _bo1702=!_g1702?null:(()=>{const M=110,g=new THREE.PlaneGeometry(0.085,0.13),mt=new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide});
+      const carta=new THREE.InstancedMesh(g,mt,M);carta.frustumCulled=false;carta.visible=false;carta.name="carta1702";const c=new THREE.Color(),P=[];
+      for(let i=0;i<M;i++){P.push({v:0});carta.setColorAt(i,i%3===1?c.setHex(0xf2f2f2):c.set(_hCol).convertSRGBToLinear());}scene.add(carta);
+      return{M,carta,P,o:new THREE.Object3D(),su:0,lampi:null,lt:-1,
+        lancia(x,z,fx,fz){const F=(k,q)=>{const a=Math.sin(k*12.9898+q*78.233)*43758.5453;return a-Math.floor(a);};this.su=1;carta.visible=true;
+          for(let i=0;i<M;i++){const p=P[i],a=F(i,1)*6.283,d=1.2+F(i,2)*6.5;p.v=1;p.x=x+Math.cos(a)*d-fx*1.5;p.z=z+Math.sin(a)*d-fz*1.5;p.y=3.2+F(i,3)*5.5;p.vy=-(0.9+F(i,4)*0.8);p.a=F(i,5)*6.283;p.w=2.5+F(i,6)*5;p.f=0.5+F(i,7)*0.9;}},
+        accendi(){if(!this.lampi){const L=[],v=new THREE.Vector3(),m=new THREE.Matrix4();let tot=0;const Q=[];scene.traverse(q=>{if(q.isInstancedMesh&&q.name==="folla129"&&q.count>0){Q.push(q);tot+=q.count;}});if(!tot)return;
+            const N=Math.min(420,tot),pos=new Float32Array(N*3),f=new Float32Array(N*2);let k=0;
+            for(let i=0;i<N;i++){let j=((i*7919+13)%N)/N*tot|0;j=(j+i*31)%tot;let w=0;while(w<Q.length-1&&j>=Q[w].count){j-=Q[w].count;w++;}Q[w].updateWorldMatrix(true,false);Q[w].getMatrixAt(j,m);m.premultiply(Q[w].matrixWorld);v.setFromMatrixPosition(m);{const l=Math.hypot(v.x,v.z)||1;pos[k*3]=v.x-v.x/l*0.45;pos[k*3+1]=v.y+1.6;pos[k*3+2]=v.z-v.z/l*0.45;}/* il telefono sta davanti al viso, verso il campo */f[k*2]=((i*37)%101)/101*0.9;f[k*2+1]=0.6+((i*53)%97)/97*1.5;k++;}
+            const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('f',new THREE.BufferAttribute(f,2));
+            const M2=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:{value:-1},px:{value:1}},
+              vertexShader:"attribute vec2 f;uniform float t;uniform float px;varying float k;void main(){vec4 p=modelViewMatrix*vec4(position,1.0);gl_Position=projectionMatrix*p;float d=mod(t-f.x+f.y*4.0,f.y);k=(t>f.x&&t<3.4)?exp(-d*8.0)*(1.0-smoothstep(2.4,3.4,t)):0.0;gl_PointSize=k<0.03?0.0:clamp(1000.0/-p.z,14.0,44.0)*px*(0.65+0.5*k);}",
+              fragmentShader:"varying float k;void main(){vec2 q=gl_PointCoord*2.0-1.0;float r=length(q);float a=exp(-r*r*7.0)+0.55*exp(-abs(q.x)*13.0-abs(q.y)*2.6)+0.55*exp(-abs(q.y)*13.0-abs(q.x)*2.6);a*=1.0-smoothstep(0.8,1.0,r);gl_FragColor=vec4(vec3(0.93,0.97,1.0)*a*k*2.2,1.0);}"});
+            M2.uniforms.px.value=renderer.getPixelRatio();this.lampi=new THREE.Points(G,M2);this.lampi.name="lampi1702";this.lampi.frustumCulled=false;this.lampi.renderOrder=6;scene.add(this.lampi);this.n=N;}
+          this.lt=0;this.lampi.visible=true;},
+        passo(h,on,hx,hz,hl){if(on&&!this.on&&celebT>=0){const l=Math.hypot(camera.position.x-hx,camera.position.z-hz)||1;this.lancia(hx,hz,(camera.position.x-hx)/l,(camera.position.z-hz)/l);}this.on=on;
+          if(this.lt>=0&&this.lampi){this.lt+=h;this.lampi.material.uniforms.t.value=this.lt;if(this.lt>3.5){this.lt=-1;this.lampi.visible=false;}}
+          if(this.su){let n=0;const o=this.o;for(let i=0;i<M;i++){const p=P[i];if(p.v){p.a+=p.w*h;p.y+=p.vy*h;p.x+=Math.sin(p.a*0.6+i)*p.f*h;p.z+=Math.cos(p.a*0.5+i*2)*p.f*h;if(p.y<0.03){p.y=0.03;p.v=0;o.rotation.set(-1.57,0,p.a);}else{o.rotation.set(p.a,p.a*0.6,p.a*0.3);n++;}o.position.set(p.x,p.y,p.z);o.scale.setScalar(1);o.updateMatrix();carta.setMatrixAt(i,o.matrix);}}
+            carta.instanceMatrix.needsUpdate=true;if(!hl){this.su=0;carta.visible=false;}}
+          if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_G1702W={lampi:this.lt>=0?this.n:0,lt:+this.lt.toFixed(2),carta:this.su?M:0,luce:+goalBurstLight.intensity.toFixed(2)};}};})();
     let confActive=false;
     // 5.49.23: CERIMONIA TROFEO 3D — trofeo dorato (nascosto finché la premiazione non parte) + fuochi d'artificio
     const trophyGrp=new THREE.Group();
@@ -6490,6 +6533,46 @@ function ThreeMatchView(props){
     let subEntryT=-1,_lastSubEntry=0;const SUB_DUR=4.2; // item 2 (5.49.6): timer cerimonia 3D d'ingresso del subentrante
     let subExitT=-1,_lastSubExit=0;const _EXIT_DUR=[4.6,4.0,4.4,5.2,5.0];// [7.127.0] timer coreografia 3D d'USCITA (sostituzione) + durata per variante
     let _chooseT=-1,_hlSnap=false; // FREEZE #2: timer della fase di LETTURA + flag di SNAP iniziale (i giocatori off-ball si posizionano e restano fermi finché l'eroe non sceglie o scatta il timer)
+    const _aggiorna1701=(h,hl)=>{const F=_fx1701,b=ball.position,L=F.st;F.t+=h;const vp=sr.current._vp1701,veloce=hl&&ball.visible&&vp&&vp.s>9&&vp.s<70;
+      F.w=(F.w||0)+((veloce?1:0)-(F.w||0))*Math.min(1,h*(veloce?18:9));
+      const u=L[L.length-1];if(u&&Math.hypot(u.x-b.x,u.y-b.y,u.z-b.z)>4)L.length=0;/* salto di scena: la scia non lo attraversa */
+      if(h>0)L.push({x:b.x,y:b.y,z:b.z,t:F.t});while(L.length>F.N||(L.length&&F.t-L[0].t>0.24))L.shift();
+      const n=L.length,su=F.w>0.02&&n>=3;F.nastro.visible=su;
+      if(su){const r=Math.max(0.05,0.2*ball.scale.x);let ox=0,oy=1,oz=0;for(let i=0;i<F.N;i++){const p=L[Math.min(i,n-1)],a=L[Math.max(0,Math.min(i,n-1)-1)],d=L[Math.min(n-1,Math.min(i,n-1)+1)],k=i/(n-1),kk=Math.min(1,k);
+          const tx=d.x-a.x,ty=d.y-a.y,tz=d.z-a.z,cx=camera.position.x-p.x,cy=camera.position.y-p.y,cz=camera.position.z-p.z;let nx=ty*cz-tz*cy,ny=tz*cx-tx*cz,nz=tx*cy-ty*cx;const l=Math.hypot(nx,ny,nz);if(l>1e-5){ox=nx/l;oy=ny/l;oz=nz/l;}
+          const w=r*0.92*Math.pow(kk,0.8),j=i*6,c=i*8,o=F.w*0.6*kk*kk*kk;F.pos[j]=p.x+ox*w;F.pos[j+1]=p.y+oy*w;F.pos[j+2]=p.z+oz*w;F.pos[j+3]=p.x-ox*w;F.pos[j+4]=p.y-oy*w;F.pos[j+5]=p.z-oz*w;
+          for(const q of [c,c+4]){F.col[q]=F.col[q+1]=F.col[q+2]=1;F.col[q+3]=o;}}
+        F.g.attributes.position.needsUpdate=true;F.g.attributes.color.needsUpdate=true;}
+      let vivi=0;if(F.vite||F.P.some(p=>p.v>0))for(let i=0;i<F.M;i++){const p=F.P[i];if(!(p.v>0)){F.o.scale.setScalar(0);F.o.position.set(0,-5,0);}
+        else{p.v-=h/p.d;p.vy-=9.8*h;p.x+=p.vx*h;p.y+=p.vy*h;p.z+=p.vz*h;p.vx*=1-1.6*h;p.vz*=1-1.6*h;if(p.y<0.02){p.y=0.02;p.vy=0;p.vx*=0.6;p.vz*=0.6;p.w*=0.7;}p.r+=p.w*h;vivi++;
+          F.o.position.set(p.x,p.y,p.z);F.o.rotation.set(p.r,p.r*0.7,p.r*0.4);F.o.scale.setScalar(p.s*Math.min(1,Math.max(0,p.v)*3));}
+        F.o.updateMatrix();F.zolle.setMatrixAt(i,F.o.matrix);}
+      F.zolle.visible=vivi>0;if(vivi||F.vite)F.zolle.instanceMatrix.needsUpdate=true;F.vite=vivi;
+      if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_FX1701={scia:su?n:0,zolle:vivi,colpi:F.colpi|0};};
+    /* [giro 1701] IL PALLONE NELLA RETE: arriva con la velocita' del tiro (prima rallentava gia' sulla linea e si fermava prima della rete),
+       la spinge indietro, la rete lo rimanda e lui cade sul prato. La rete segue la spinta punto per punto e poi ondeggia. */
+    const _RX1701=49.4,_s1701={k:null,vx:0,vy:0,vz:0,d:0,dv:0,t:-1,y:1,z:0,rete:null,max:0};
+    const _inRete1701=(h,alto)=>{const S=_s1701,b=ball.position,v=sr.current._vp1701||{x:0,y:0};
+      if(hlPostArcT<=h*1.5||S.k!==propsRef.current.hlSitKey){S.k=propsRef.current.hlSitKey;S.vx=clamp(v.x,15,24);S.vy=clamp(v.y,-5,3);S.max=0;S.t=-1;}
+      const zt=clamp(ballArcTgtZ,-3.3,3.3),n=Math.max(1,Math.ceil(h/0.006)),q=h/n;
+      for(let i=0;i<n;i++){const dentro=b.x-_RX1701;
+        if(b.x<GOAL_LINE_X){const m=Math.max(q,(GOAL_LINE_X-b.x)/S.vx);b.z+=(zt-b.z)*Math.min(1,q/m);const yt=alto?clamp(b.y,1.7,2.1):Math.min(b.y,2.05);b.y+=(yt-b.y)*Math.min(1,q/m);}
+        else{S.vy-=13*q;if(dentro>0){S.vx+=(-700*dentro-13*S.vx)*q;S.vy*=1-2.5*q;}else if(S.vx<0)S.vx*=1-6*q;b.y+=S.vy*q;if(b.y<0.22){b.y=0.22;S.vy=S.vy<-1?-S.vy*0.38:0;S.vx*=1-4*q;}}
+        b.x+=S.vx*q;if(b.x<GOAL_LINE_X+0.3&&S.vx<0){b.x=Math.max(b.x,GOAL_LINE_X+0.28);S.vx=0;}}
+      if(b.x>_RX1701&&S.t<0){S.t=0;S.y=b.y;S.z=b.z;}};
+    /* la rete di fondo dell'attacco: alla ripresa lo stadio e' girato, quindi si sceglie quella che sta davvero a x positivo */
+    const _rete1701=h=>{const S=_s1701;if(S.t<0)return;
+      if(!S.rete){const p=new THREE.Vector3();for(const r of(sr.current._reti1701||[])){r.updateWorldMatrix(true,false);p.setFromMatrixPosition(r.matrixWorld);if(p.x>0)S.rete=r;}if(!S.rete){S.t=-1;return;}S.base=Float32Array.from(S.rete.geometry.attributes.position.array);}
+      const R=S.rete,A=R.geometry.attributes.position,B=S.base,e=R.matrixWorld.elements,sx=e[8]>0?1:-1,sz=e[2]>0?1:-1;S.t+=h;
+      const sp=Math.max(0,ball.position.x-_RX1701);if(sp>0){S.z+=(ball.position.z-S.z)*0.5;S.y+=(ball.position.y-S.y)*0.5;}
+      if(sp>=S.d){S.d=sp;S.dv=0;}else{const n=Math.max(1,Math.ceil(h/0.01)),q=h/n;for(let i=0;i<n;i++){S.dv+=(-150*S.d-5.5*S.dv)*q;S.d+=S.dv*q;}}
+      const fine=S.t>2.2,am=fine?0:0.16*Math.exp(-2.1*S.t)*Math.min(1,S.t*8);
+      for(let i=0;i<A.count;i++){const j=i*3,lx=B[j],ly=B[j+1],wy=ly+1.22,wz=lx*sz,r=Math.hypot(wz-S.z,(wy-S.y)*1.15);
+        const bordo=Math.min(1,(3.66-Math.abs(lx))/0.7)*Math.min(1,(1.22-ly)/0.45)*Math.min(1,0.25+(ly+1.22)/0.6);
+        A.array[j+2]=fine?0:sx*bordo*(S.d*(0.62*Math.exp(-r*r/0.9)+0.38*Math.exp(-r*r/7))+am*Math.sin(r*3.4-S.t*17)*Math.exp(-r*0.28));}
+      A.needsUpdate=true;S.max=Math.max(S.max,S.d);
+      if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){let mx=0,mn=9;for(let i=0;i<A.count;i++){const q=A.array[i*3+2]*sx;if(q>mx)mx=q;if(q<mn)mn=q;}(window.__CPM_G1701W=window.__CPM_G1701W||[]).push({t:+S.t.toFixed(3),rete:+mx.toFixed(3),piega:+(mx-mn).toFixed(3),half:propsRef.current.half|0,bx:+ball.position.x.toFixed(2),by:+ball.position.y.toFixed(2)});if(window.__CPM_G1701W.length>400)window.__CPM_G1701W.shift();}
+      if(fine){S.t=-1;S.d=0;S.dv=0;}};
     let netBulgeT=-1,prevInNet=false,concededT=-1; // CINE-6: gonfiamento rete + delusione portiere al gol subìto
     let passTargetMesh=null; // 3DV-14b: mesh compagno che riceve il passaggio (triangolo)
     /* [giro 424 PO-653] il ricevente della scena scelto all'apertura (_r99: nominato dal motore o, senza cast, scelto li') e' quello che riceve
@@ -7888,7 +7971,7 @@ function ThreeMatchView(props){
         {const S343=sr.current;S343._clk343=(S343._clk343||0)+aDt;const _q343=S343._pend343;/* [giro 343 PO-587] la coda degli interventi difensivi si esegue al contatto */
           if(_q343){if(_q343.k!==P.hlSitKey)S343._pend343=null;else if(ballArcT>0&&isResult){S343._pend343=null;for(let _i343=0;_i343<_q343.q.length;_i343++)_q343.q[_i343]();}}
           if(_preT74<=0&&ballArcT>0&&isResult&&typeof window!=='undefined'&&window.__CPM_DIF343!==undefined){try{const _k343=String(P.hlSitKey);for(const _w343 of window.__CPM_DIF343){if(_w343.k===_k343&&_w343.cont==null)_w343.cont=+S343._clk343.toFixed(3);}}catch(_e343){}}}
-        if(_preT74<0&&ballArcT>=0)contactFlashT=0;if(_preT74<0&&ballArcT>=0&&P.hlType==='header'&&typeof window!=='undefined'&&window.__CPM_TESTA33_REC){try{(window.__CPM_Y063=window.__CPM_Y063||[]).push(+(+ballArcY0).toFixed(2));}catch(_e){}}/* [7.999.64] testimone: quota del pallone all'impatto di testa */// [6.74.0 3D-8] flash all'IMPATTO reale (fine wind-up), non al frame 0
+        if(_preT74<0&&ballArcT>=0)contactFlashT=0;if(_g1701&&_preT74<0&&ballArcT>=0&&isResult&&ball.position.y<0.6&&P.hlType!=='header'){const _tx=ballArcTgtX-ball.position.x,_tz=ballArcTgtZ-ball.position.z;_fx1701.spara(ball.position.x,ball.position.z,_tx,_tz,P.hlType==='pass'||P.hlType==='cross'?14:26,P.hlType==='pass'?0.75:1);}if(_preT74<0&&ballArcT>=0&&P.hlType==='header'&&typeof window!=='undefined'&&window.__CPM_TESTA33_REC){try{(window.__CPM_Y063=window.__CPM_Y063||[]).push(+(+ballArcY0).toFixed(2));}catch(_e){}}/* [7.999.64] testimone: quota del pallone all'impatto di testa */// [6.74.0 3D-8] flash all'IMPATTO reale (fine wind-up), non al frame 0
         const u=Math.min(Math.max(ballArcT,0)/ballArcDur,1);
         /* [7.534.0 MP-1] LA PANCIA HA UN PROFILO: «tesa» = sin^0.7 (spalle larghe, il tiro sale presto e
            viaggia piatto), «campana» = sin(u^0.72·π) (apice anticipato a u~0,38, discesa lunga del
@@ -8340,10 +8423,11 @@ function ThreeMatchView(props){
           //   la linea SENZA fermarsi/scattare, converge nello specchio NELLA DIREZIONE del tiro (continuità, non
           //   un recentering a z=0 «di lato»), poi si ABBASSA nella rete (niente hop verso l'alto = niente rimbalzo
           //   irreale). Un solo obiettivo (goal+2.6 · z=target-tiro clampato tra i pali · y bassa) → traiettoria pulita.
+          if(_g1701)_inRete1701(aDt,false);else{
           ball.position.x+=((GOAL_LINE_X+0.55)-ball.position.x)*Math.min(aDt*4.6,1);/* [6.74.0 3D-1] dentro la rete (49.15, fondo a 49.4) — prima si fermava asintotica SUL piano dei pali */
           {const _zt90=clamp(ballArcTgtZ,-3.35,3.35);ball.position.z+=(_zt90-ball.position.z)*Math.min(aDt*4.6,1);}// [6.45.0 RC] ±3.35 (semi-larghezza porta 3.66): i gol d'angolo entrano più vicino al palo (prima ±3.0 = solo l'82% centrale della porta) lasciando margine al raggio palla
           const _yn90=ball.position.x>GOAL_LINE_X?0.45:ball.position.y;// oltre la linea REALE → si assesta nella rete
-          ball.position.y+=(_yn90-ball.position.y)*Math.min(aDt*3.4,1);
+          ball.position.y+=(_yn90-ball.position.y)*Math.min(aDt*3.4,1);}
           if(!hlInNetFlashed&&ball.position.x>GOAL_LINE_X-0.05){hlInNetFlashed=true;contactFlashT=0;shakePow=0.20;}// flash quando la palla supera il piano dei pali (non 2.6u prima)
           if(hlPostArcT>1.9){hlPostArcT=-1;hlPostArcType=null;hlInNetFlashed=false;}}
         else if(hlPostArcType==="in_net_high"){
@@ -8352,10 +8436,11 @@ function ThreeMatchView(props){
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&sr.current._netLog546!==P.hlSitKey+"|in_net_high"){sr.current._netLog546=P.hlSitKey+"|in_net_high";try{const _n5=(window.__CPM_NET546=window.__CPM_NET546||[]);if(_n5.length<60)_n5.push({ch:"in_net_high",ht:P.hlType||null,rew:P.hlReward||null,ok:P.hlOutcomeKind||null,cert:_cert546h?1:0});}catch(_e){}}}
           // [6.6.0 R3 ball] chip/volley — entra ALTA e pulita: converge nello specchio
           //   (verso del tiro, tra i pali) mantenendo la quota fino alla linea, poi cala dolcemente nella rete alta.
+          if(_g1701)_inRete1701(aDt,true);else{
           ball.position.x+=((GOAL_LINE_X+0.55)-ball.position.x)*Math.min(aDt*4.4,1);/* [6.74.0 3D-1] dentro la rete */
           {const _zt91=clamp(ballArcTgtZ,-3.35,3.35);ball.position.z+=(_zt91-ball.position.z)*Math.min(aDt*4.4,1);}/* [6.45.0 RC] ±3.35 come in_net */
           const _tgtY=ball.position.x>GOAL_LINE_X?1.5:Math.max(ball.position.y,2.0);// mantiene la quota fino all'ingresso REALE, poi cala nella rete alta
-          ball.position.y+=(_tgtY-ball.position.y)*Math.min(aDt*3,1);
+          ball.position.y+=(_tgtY-ball.position.y)*Math.min(aDt*3,1);}
           if(!hlInNetFlashed&&ball.position.x>GOAL_LINE_X-0.05){hlInNetFlashed=true;contactFlashT=0;shakePow=0.15;}
           if(hlPostArcT>1.9){hlPostArcT=-1;hlPostArcType=null;hlInNetFlashed=false;}}
         else if(hlPostArcType==="in_net_own"){/* [7.530.0 NO535] gemello speculare di in_net per la PROPRIA porta:
@@ -8994,6 +9079,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
       const moved=Math.hypot(ball.position.x-obx,ball.position.y-oby,ball.position.z-obz);
       // QW-B: rotazione fisica — asse determinato dalla direzione di movimento
       const _bvx=ball.position.x-obx,_bvz=ball.position.z-obz;
+      if(_g1701&&dt>0.001&&moved<4){const _vp=sr.current._vp1701||(sr.current._vp1701={x:0,y:0,z:0,s:0});_vp.x=_bvx/dt;_vp.y=(ball.position.y-oby)/dt;_vp.z=_bvz/dt;_vp.s=moved/dt;}
       const _rotF=2.4+moved*0.8;ball.rotation.z-=_bvx*_rotF;ball.rotation.x+=_bvz*_rotF;ball.rotation.y+=0.015;
       // QW-A: contact flash — impulso di scala pallone al kick/header (0.18s)
       /* [7.529.0 collaudo PO «e' molto piccolo» — rosso __CPM_NO534] Il 3DV-12 renderizzava il pallone al
@@ -9004,7 +9090,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
       if(contactFlashT>=0){contactFlashT+=dt;const _cf=Math.max(0,1-contactFlashT/0.12);
         ball.scale.setScalar(_no534?(1+_cf*0.22):(_bBase534*(1+_cf*0.30)));ballHalo.material.opacity=Math.max(ballHalo.material.opacity,_cf*0.28);// 3DV-1: flash più sottile (NO534: assoluto storico; nuovo: relativo alla base, cosi' il flash INGRANDISCE sempre)
         // LT-1: ring espande da 1× a 3.8× e svanisce in 0.20s
-        ctFlash.position.x=ball.position.x;ctFlash.position.z=ball.position.z;ctFlash.scale.setScalar(1+(1-_cf)*2.8);ctFlash.material.opacity=_cf*0.60;
+        ctFlash.position.x=ball.position.x;ctFlash.position.z=ball.position.z;ctFlash.scale.setScalar(1+(1-_cf)*2.8);ctFlash.material.opacity=_g1701?0:_cf*0.60;
         if(contactFlashT>0.20)contactFlashT=-1;}
       else{ball.scale.setScalar(_bBase534);ctFlash.material.opacity=0;}
       if(!_no278){ballHalo.scale.setScalar(Math.max(0.2,(0.20*ball.scale.x*1.12)/0.29));ballHalo.material.opacity=Math.min(ballHalo.material.opacity,0.045);}/* [giro 55 PO-278] l'alone resta (fa vedere il pallone dietro i corpi) ma aderisce al pallone: raggio 1,12 volte quello reso, non 0,29 fisso, e quasi trasparente — era lui la sfocatura del bordo */
@@ -10718,9 +10804,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         if(goalBurstHome){concededT=0;}/* [7.384.0] l'attesa del piano riparte a ogni gol */// CINE-6: gol di casa → il portiere avversario si dispera
         // [7.98.0] coriandoli SOLO sul gol della squadra dell'EROE (celebrazione player-centrica): prima esplodevano anche sul gol AVVERSARIO (in trasferta = gol della squadra di CASA) → sembrava che il gioco festeggiasse un gol SUBITO. Il tint dei settori (goalBurstStadHome) resta venue-aware.
         if(goalBurstHome){const _cx=AWAY_GOAL_X;
-          for(let i=0;i<CONF_N;i++){confPos[i*3]=_cx+(Math.random()-0.5)*14;confPos[i*3+1]=1+Math.random()*4;confPos[i*3+2]=(Math.random()-0.5)*20;
+          if(_g1702){if(!riduciScossa909())_bo1702.accendi();}else{for(let i=0;i<CONF_N;i++){confPos[i*3]=_cx+(Math.random()-0.5)*14;confPos[i*3+1]=1+Math.random()*4;confPos[i*3+2]=(Math.random()-0.5)*20;
             confVel[i*3]=(Math.random()-0.5)*10;confVel[i*3+1]=6+Math.random()*12;confVel[i*3+2]=(Math.random()-0.5)*10;}
-          confGeo.attributes.position.needsUpdate=true;confMat.opacity=0.92;confActive=true;confMat.color.set(_hColInt);}}
+          confGeo.attributes.position.needsUpdate=true;confMat.opacity=0.92;confActive=true;confMat.color.set(_hColInt);}}}
       /* [7.384.0 collaudo PO «le esultanze non funzionano»] L'ESULTANZA SI ARMA DAL PIANO, NON DALL'ONDA.
          Il gol produce DUE aggiornamenti di stato distinti: l'onda del pubblico (`waveEvent`) e il piano
          d'esultanza (`celebPlan`). Il cronometro si armava dalla prima, e il renderer la vede per primo:
@@ -10752,7 +10838,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
          sr.current._celPlan393=P.celebPlan;/* [7.393.0] L'ESULTANZA SI TIENE UNA COPIA DEL PIANO. Il piano vive nello stato React e chiunque puo' azzerarlo; l'azzeramento differito del 7.392 e' in tempo d'OROLOGIO, ma l'esultanza vive in tempo di SCENA — e headless GLB-ON un secondo d'orologio compra una frazione di secondo di gioco: misurato, il piano raggiungeva il renderer per 4 fotogrammi su 47 di esultanza, e la clip non si montava mai (0%). Con la copia scattata QUI, all'armamento, nessun azzeramento esterno puo' piu' spegnere un'esultanza in corso: la copia muore con lei. *//* [7.392.0] QUANDO e' nata: serve a non ucciderla nello stesso fotogramma in cui nasce */
          if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{window.__CPM_CELDX=0;window.__CPM_CELSTEP=0;window.__CPM_CELY=0;window.__CPM_CELN=0;window.__CPM_CELPOS=null;window.__CPM_CELFR=0;window.__CPM_CELGST=0;window.__CPM_CELTS=0;window.__CPM_CELARM=0;window.__CPM_CELPREV=null;}catch(_e84){}}/* i contatori appartengono a UNA esultanza */}}
       if(goalBurstT>=0){goalBurstT+=dt;const _u=Math.min(goalBurstT/1.8,1);
-        goalBurstLight.intensity=riduciScossa909()?0:(1-_u*_u)*2.8;/* [giro 909] niente lampo di luce sullo stadio */goalBurstLight.position.x=goalBurstHome?AWAY_GOAL_X:HOME_GOAL_X;
+        goalBurstLight.intensity=riduciScossa909()?0:(1-_u*_u)*(_g1702?0.35:2.8);/* [giro 909] niente lampo di luce sullo stadio */goalBurstLight.position.x=goalBurstHome?AWAY_GOAL_X:HOME_GOAL_X;
         if(_u>=1){goalBurstLight.intensity=0;goalBurstT=-1;}}
       // ATE-1/2: arco palla BG durante "playing" — cattura destinazione 3D esatta per sync orizzontale
       {const _ba=P.bgAction;
@@ -15486,9 +15572,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         // CINE-6: gonfiamento rete al gol — rilevamento fronte di salita su hlInNetFlashed (vale per ogni handler in_net)
         if(hlInNetFlashed&&!prevInNet){netBulgeT=0;const _ogn=propsRef.current.onGoalInNet;if(_ogn)try{_ogn();}catch(e){}}// 5.43.4: segnala alla UI che la palla è ENTRATA → l'esultanza/"GOL" parte solo ora (no accavallamento con l'azione)
         prevInNet=hlInNetFlashed;
-        if(netBulgeT>=0&&sr.current.goalNet){netBulgeT+=aDt;const _nu=Math.min(netBulgeT/0.8,1);
+        if(_g1701)_rete1701(aDt);
+        else if(netBulgeT>=0&&sr.current.goalNet){netBulgeT+=aDt;const _nu=Math.min(netBulgeT/0.8,1);
           const _bulge=Math.sin(Math.min(_nu,0.5)*Math.PI)*Math.exp(-_nu*2.0);// spinge in fuori poi si calma
           const _gn=sr.current.goalNet,_rx=_gn._restX!==undefined?_gn._restX:_gn.position.x;
+          if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))(window.__CPM_G1701W=window.__CPM_G1701W||[]).push({t:+netBulgeT.toFixed(3),rete:+(_bulge*1.5).toFixed(3),piega:0,bx:+ball.position.x.toFixed(2),by:+ball.position.y.toFixed(2)});
           _gn.position.x=_rx+_bulge*1.5;_gn.material.opacity=Math.min(0.95,(_gn._op2112||0.42)+_bulge*0.45);
           if(_nu>=1){_gn.position.x=_rx;_gn.material.opacity=(_gn._op2112||0.42);netBulgeT=-1;}}
         // CINE-6: delusione portiere avversario al gol subìto — testa bassa + braccia sconsolate
@@ -16860,8 +16948,8 @@ sr.current._c1272v=true;
          const _qx6=-S6._d651.az,_qz6=S6._d651.ax;let _lat6=Math.abs((hero.position.x-_cx6)*_qx6+(hero.position.z-_cz6)*_qz6)+0.45;
          for(let i6=0;i6<_G6.length;i6++){const m=_G6[i6];if(Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z)<3.4)_lat6=Math.max(_lat6,Math.abs((m.position.x-_cx6)*_qx6+(m.position.z-_cz6)*_qz6)+0.45);}
          const _g17c=!(typeof window!=='undefined'&&window.__CPM_NO_G1700);/* [giro 1700] anche l'abbraccio da piu' vicino e piu' basso: dietro si vedono gli spalti, non il prato (se qualcuno copre l'eroe la camera sale come prima) */
-         const _D6=clamp(Math.max(1.75/(2*0.30*_tf6),_lat6/(_tf6*_as6)),_g17c?4.2:6,_g17c?4.8:7);/* tetto 7 u: eroe mai sotto ~0,25 del quadro (misurato); un compagno all'estremo dell'abbraccio puo' toccare il bordo */
-         let _py6=_g17c?1.35:1.6+_D6*0.24;/* piano americano leggermente dall'alto: il raggio verso il petto dell'eroe passa sopra le spalle di chi gli sta davanti */
+         const _D6=clamp(Math.max(1.75/(2*0.30*_tf6),_lat6/(_tf6*_as6)),_g17c?4.7:6,_g17c?5.6:7);/* tetto 7 u: eroe mai sotto ~0,25 del quadro (misurato); un compagno all'estremo dell'abbraccio puo' toccare il bordo */
+         let _py6=_g17c?1.55:1.6+_D6*0.24;/* piano americano leggermente dall'alto: il raggio verso il petto dell'eroe passa sopra le spalle di chi gli sta davanti */
          /* ...salvo per non avere un compagno DAVANTI all'eroe. MISURATO (prima stesura, foto del guardiano): a 7 u un compagno
             dell'abbraccio si fermava fra camera ed eroe e lo copriva per meta' dell'esultanza (si fermano attorno a lui, a 2,6 u, anche
             dal lato della camera), e chi correva da lui gli passava davanti. A ogni fotogramma si provano i lati vicini (±0,75 rad dal lato attuale) e la camera scivola
@@ -17531,7 +17619,10 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
       trailHist.push(ball.position.x,ball.position.y,ball.position.z);
       if(trailHist.length>TRAIL_N*3)trailHist.splice(0,trailHist.length-TRAIL_N*3);
       // 3DV-1: scia sempre bianca — rimossi arancione/giallo/cyan; scale e opacità ridotti (no palla di fuoco)
-      const _showTrail=isHL||(P.matchPhase==="playing"&&moved>0.5);
+      const _showTrail=!_g1701&&(isHL||(P.matchPhase==="playing"&&moved>0.5));
+      if(_g1701)_aggiorna1701(dt,isHL);
+      if(goalBurstT>=0&&isHL&&typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){const W=(window.__CPM_G1702A=window.__CPM_G1702A||[]);if(W.length<400)W.push({t:+goalBurstT.toFixed(2),luce:+goalBurstLight.intensity.toFixed(2),velo:document.querySelector('[style*="fadeFlash"]')?1:0,lampi:_g1702&&_bo1702.lt>=0?_bo1702.n|0:0,carta:_g1702&&_bo1702.su?_bo1702.M:0});}/* testimone nei due bracci */
+      if(_g1702)_bo1702.passo(dt,!!sr.current._on1700,hero.position.x,hero.position.z,isHL);
       for(let i=0;i<TRAIL_N;i++){const d=trailDots[i],j=i*3;
         if(_showTrail&&j<trailHist.length){d.visible=true;d.position.set(trailHist[j],trailHist[j+1],trailHist[j+2]);d.material.color.setHex(0xffffff);
           const age=(i+1)/TRAIL_N;
@@ -17539,7 +17630,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           else{d.material.opacity=0.03+age*0.10;d.scale.setScalar(0.12+age*0.20);}
         }else d.visible=false;}
       // === [6.71.0] SCIA "banana" — update per-frame (ball.position già definitiva: x/z sopra, y dall'arco). Legge _struckArc VERBATIM, nessuno stato logico scritto. ===
-      if(_TRAIL_ON){
+      if(_TRAIL_ON&&!_g1701){
         const _atHt=(propsRef.current&&propsRef.current.hlType)||null;// [6.71.0] in hl_result la conclusione vola con ballArcIsBG=true (arco flaggato BG) → NON usare _struckArc (che lo esclude): in hl_result l'arco È la conclusione; la cronaca ambientale sta in "playing" (isResult=false)
         const _atActive=isResult&&ballArcActive&&(_atHt==="shot"||_atHt==="header"||_atHt==="penalty"||_atHt==="freekick");// SOLO conclusioni COLPITE, robusto al flag BG
         _atFade+=((_atActive?1:0)-_atFade)*Math.min(1,aDt*(_atActive?14:6));// envelope: salita rapida, discesa dolce → dissolvenza pulita
