@@ -218,3 +218,12 @@ corpo nella idle rimbalza a braccia giù (suola a 0,095). **Correzione:** col co
 giro 482. Rosso `__CPM_NO_G1348`. **Guardiano:** braccia-704 ha un terzo braccio (dopo i primi due: tre pagine insieme facevano
 scadere la scelta) che col rosso 1348 deve rivedere il saltello: verde quota 0,018 · rosso 0,13. Nessuna foto: il difetto è un
 movimento verticale di 18 cm, il numero lo dice meglio di un fotogramma.
+
+## Giro 1349 · PO-1576 — rosso sguardo-891 del treno grande: il capitano guardava due compagni su tre
+
+**Rosso:** sguardo-891 SPAZIA (almeno 3 compagni guardati) falso sul treno e sul banco (guardati [3,1], sguardo 3,36 s). **Causa
+misurata:** nello spogliatoio della sconfitta il capitano parla 3,6 s (TEMPI879, cap→scelta) e cambiava compagno ogni 1,7 s di
+sguardo: il terzo arrivava a 3,4 s, cioe' c'era o no secondo i fotogrammi (sul banco 3,36 → due, 3,57 → tre). Difetto vero anche sul
+telefono: l'ultimo sguardo durava 0,2 s. **Correzione:** cambio ogni 1,15 s (tre-quattro compagni per discorso). Testimone `t3` (quando
+arriva il terzo). **Guardiano:** sguardo-891 SPAZIA vuole il terzo compagno entro 3,0 s; terzo braccio rosso `__CPM_NO_G1349`
+(1,7 s): t3 3,48 → SPAZIA rosso. Verde t3 2,35, quattro compagni. Verde anche gesti-sguardi-992 (rosso sul treno, verde qui due volte).
