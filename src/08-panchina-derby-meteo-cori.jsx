@@ -751,7 +751,7 @@ function fraseConvocazione190(player,status,base,f){
     if(f.matchWeight>=7&&avv)c.push(`Contro ${avv} si decide molto: il mister conta su di te dal primo minuto.`);
     if(avv&&f.ovrEdge>=8)c.push(`Contro ${avv} il mister non ci pensa due volte: sei tra i migliori della rosa, titolare.`);
     if(avv&&(_g372()?gradoFiducia372(f.trust)>=4:f.trust>=80))c.push(`Il mister ha scritto il tuo nome per primo sulla lavagna${avv?" per la gara con "+avv:""}. Titolare.`);
-    if(avv&&f.form>=75)c.push(`In settimana in allenamento sei stato il più brillante: contro ${avv} giochi dall'inizio.`);
+    if(avv&&f.form>=75)c.push(`In settimana in allenamento sei stato il più brillante: ${artNaz1426(avv,"contro")} giochi dall'inizio.`);
     if(avv)c.push(`Contro ${avv} parti dal primo minuto: il mister ti ha comunicato la formazione dopo la rifinitura.`);
   }else if(status==="bench"){
     if(f.fatigue>78)c.push(`Hai nelle gambe tutte le partite delle ultime settimane: ${avv?"contro "+avv+" ":""}parti dalla panchina, tieniti pronto.`);
@@ -1779,7 +1779,7 @@ function esordioFatto912(p,r,sim){try{
   const dia=[...(p.diary||[])];
   const _ris=`${c.club.n} ${hs}-${as} ${c.opp.n}`;
   if(primo)dia.push({season:sn,week:w,type:"story",e:"🌟",esordio912:true,headline:`Esordio in prima squadra: ${c.opp.n}`,body:`${_ris} · entrato al ${rec.entrata}'${voto!=null?` · voto ${voto}`:""}${sim?" (simulata)":""}. Il primo passo fra i grandi, con la Primavera ancora tua.`,color:TH.goldText});
-  if(primoGol)dia.push({season:sn,week:w,type:"story",e:"⚽",esordio912:true,headline:"Il primo gol tra i grandi",body:`${g>1?g+" gol":"Un gol"} contro ${c.opp.n} con la maglia della prima squadra (${_ris}).`,color:TH.goldText});
+  if(primoGol)dia.push({season:sn,week:w,type:"story",e:"⚽",esordio912:true,headline:"Il primo gol tra i grandi",body:`${g>1?g+" gol":"Un gol"} ${artNaz1426(c.opp.n,"contro")} con la maglia della prima squadra (${_ris}).`,color:TH.goldText});
   const gb=(primo&&!(p.growthBoost&&(p.growthBoost.until||0)>=sn))?{growthBoost:{pct:5,until:sn}}:{};
   const fat=sim?0:4+(Math.abs(hashStr("ps153|fatica|"+(p.name||"?")+"|"+sn+"|"+w))%5);
   return{...p,ps153:nx,totalMatches:(p.totalMatches||0)+1,totalGoals:(p.totalGoals||0)+g,totalAssists:(p.totalAssists||0)+a,
