@@ -2921,7 +2921,27 @@ function ThreeMatchView(props){
        davvero disegnate (visibili con tutti gli antenati), con le ossa come stanno ora. E' la quota a cui il corpo tocca il prato. */
     const _w366=new THREE.Vector3();
     const _bm1072=new THREE.Matrix4(),_pm1072=new THREE.Matrix4();let _st1072=new Int32Array(0),_ry1072=new Float64Array(0),_giro1072=0;
-    const _suola366=(radice,tutto)=>{let lo=null,n=0,m=0;radice.traverse(o=>{if(!o.isSkinnedMesh||!o.geometry||!o.skeleton)return;for(let q=o;q&&q!==radice.parent;q=q.parent)if(!q.visible)return;
+    /* [giro 1415 PO-1642 «primo corpo della formazione a cache fredde» — rosso __CPM_NO_G1415, guardiano suola-1415] MISURATO (profilo
+       CPU x2, prima partita a telefono vuoto): il primo corpo della formazione blocca la pagina 1,05 s, e 0,68 s sono le misure
+       «a terra» delle clip (_alza366: 5 scivolate col corpo intero + 2 pose, 8 misure), quasi tutte nel giro sui vertici di _suola366
+       (1500 vertici per maglia, ~80 istanti per clip). Serve SOLO il vertice piu' basso: i vertici della stessa maglia si dividono una
+       volta per geometria in pezzi vicini da 48 (centro, raggio, ossa, somma dei pesi minima e massima); per ogni pezzo una quota
+       minima garantita (quota dell'osso peggiore sulla sfera del pezzo per la somma dei pesi; un pezzo con pesi negativi si valuta sempre), e si valutano
+       i pezzi dal piu' basso finche' la loro quota minima supera il minimo trovato. Ogni vertice valutato fa lo STESSO conto di prima
+       nello stesso ordine: il minimo e' lo stesso numero, bit per bit. Solo nelle misure delle clip (_alza366x), mai nei testimoni. */
+    let _bd1415=new Float64Array(0),_ix1415=new Int32Array(0);const _c1415={pezzi:0,visti:0};try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_T1415=_c1415;}catch(_e){}
+    let _PZ1415=48;const _no1415=()=>{try{return typeof window!=='undefined'&&!!window.__CPM_NO_G1415;}catch(_e){return false;}};
+    const _pezzi1415=(D)=>{const nv=D.length/11;const parti=[];
+      const X=new Int32Array(nv);for(let v=0;v<nv;v++)X[v]=v;
+      const taglia=(i0,i1)=>{if(i1-i0<=_PZ1415){parti.push(X.subarray(i0,i1));return;}let ax=0,bx=-1;for(let d=0;d<3;d++){let mn=Infinity,mx=-Infinity;for(let i=i0;i<i1;i++){const x=D[11*X[i]+d];if(x<mn)mn=x;if(x>mx)mx=x;}if(mx-mn>bx){bx=mx-mn;ax=d;}}
+        X.subarray(i0,i1).sort((p1,p2)=>D[11*p1+ax]-D[11*p2+ax]);const h=(i0+i1)>>1;taglia(i0,h);taglia(h,i1);};
+      taglia(0,nv);
+      const E=new Float64Array(D.length),M=new Float64Array(10*parti.length),OB=[];let o=0;
+      parti.forEach((L,h)=>{const a0=10*h;M[a0]=o;let cx=0,cy=0,cz=0;for(const v of L){cx+=D[11*v];cy+=D[11*v+1];cz+=D[11*v+2];}cx/=L.length;cy/=L.length;cz/=L.length;let rd=0,wl=Infinity,wh=-Infinity,ng=0;const ob=new Set();
+        for(const v of L){const j=11*v;for(let q=0;q<11;q++)E[o+q]=D[j+q];o+=11;const dd=Math.sqrt((D[j]-cx)**2+(D[j+1]-cy)**2+(D[j+2]-cz)**2);if(dd>rd)rd=dd;let ws=0;for(let c=0;c<4;c++){const w=D[j+7+c];if(w===0)continue;if(w<0)ng=1;ws+=w;ob.add(D[j+3+c]);}if(ws<wl)wl=ws;if(ws>wh)wh=ws;}
+        M[a0+1]=o;M[a0+2]=cx;M[a0+3]=cy;M[a0+4]=cz;M[a0+5]=rd*(1+1e-9)+1e-9;M[a0+6]=wl;M[a0+7]=wh;M[a0+8]=ng?-1:OB.length;for(const b of ob)OB.push(b);M[a0+9]=ng?-1:OB.length;});
+      return {D:E,M,OB:Int32Array.from(OB),nc:parti.length};};
+    const _suola366=(radice,tutto,pota)=>{let lo=null,n=0,m=0;radice.traverse(o=>{if(!o.isSkinnedMesh||!o.geometry||!o.skeleton)return;for(let q=o;q&&q!==radice.parent;q=q.parent)if(!q.visible)return;
       const g=o.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight;if(!si||!sw)return;
       if(!g._piedi366){const ok=o.skeleton.bones.map(b=>/^(?:foot|ball)[._][lr]/i.test(b.name||''));const L=[];for(let i=0;i<si.count;i++){const w=(ok[si.getX(i)]?sw.getX(i):0)+(ok[si.getY(i)]?sw.getY(i):0)+(ok[si.getZ(i)]?sw.getZ(i):0)+(ok[si.getW(i)]?sw.getW(i):0);if(w>0.5)L.push(i);}
         const st=Math.max(1,Math.floor(L.length/400));g._piedi366=L.filter((_,j)=>j%st===0);}
@@ -2935,6 +2955,17 @@ function ThreeMatchView(props){
       const B=o.skeleton.bones,I=o.skeleton.boneInverses,pos=g.attributes.position,ch=tutto?'_d1072t':'_d1072p';_giro1072++;if(_st1072.length<B.length){_st1072=new Int32Array(B.length+16);_ry1072=new Float64Array(4*(B.length+16));}
       let D=g[ch];if(!D||D.length!==11*_L.length){D=g[ch]=new Float64Array(11*_L.length);let j=0;for(const i of _L){D[j]=pos.getX(i);D[j+1]=pos.getY(i);D[j+2]=pos.getZ(i);D[j+3]=si.getX(i);D[j+4]=si.getY(i);D[j+5]=si.getZ(i);D[j+6]=si.getW(i);D[j+7]=sw.getX(i);D[j+8]=sw.getY(i);D[j+9]=sw.getZ(i);D[j+10]=sw.getW(i);j+=11;}}
       _pm1072.multiplyMatrices(o.matrixWorld,o.bindMatrixInverse);const _pe=_pm1072.elements,ty=_pe[13];_pe[12]=_pe[13]=_pe[14]=0;/* la traslazione della maglia si somma una volta (pesi che non fanno 1: stesso conto di boneTransform) */const R=_ry1072,st=_st1072,gi=_giro1072;
+      if(pota&&!_no1415()){/* [giro 1415 PO-1642] vedi _pezzi1415: si valutano solo i pezzi che possono stare sotto il minimo trovato */
+        let P=g[ch+'P'];if(!P||P.src!==D){P=g[ch+'P']=_pezzi1415(D);P.src=D;}const M=P.M,E=P.D,nc=P.nc;if(_bd1415.length<nc){_bd1415=new Float64Array(nc+32);_ix1415=new Int32Array(nc+32);}const bd=_bd1415;
+        const rr=b=>{const r=4*b;if(st[b]!==gi){st[b]=gi;_bm1072.multiplyMatrices(B[b].matrixWorld,I[b]);_bm1072.premultiply(_pm1072);_bm1072.multiply(o.bindMatrix);const e=_bm1072.elements;R[r]=e[1];R[r+1]=e[5];R[r+2]=e[9];R[r+3]=e[13];}return r;};
+        const OB=P.OB;for(let h=0;h<nc;h++){const a0=10*h;if(M[a0+8]<0){bd[h]=-Infinity;continue;}let am=Infinity;for(let q=M[a0+8];q<M[a0+9];q++){const r=rr(OB[q]);const a=R[r]*M[a0+2]+R[r+1]*M[a0+3]+R[r+2]*M[a0+4]+R[r+3]-Math.sqrt(R[r]*R[r]+R[r+1]*R[r+1]+R[r+2]*R[r+2])*M[a0+5];if(a<am)am=a;}bd[h]=Math.min(M[a0+6]*am,M[a0+7]*am)+ty;}/* ogni vertice: somma dei pesi x (quota dell'osso peggiore sulla sfera del pezzo) */
+        let h0=0;for(let h=1;h<nc;h++)if(bd[h]<bd[h0])h0=h;_c1415.pezzi+=nc;/* il pezzo piu' basso per primo, poi gli altri nell'ordine, saltando quelli che non possono stare sotto */
+        for(let u=-1;u<nc;u++){const h=u<0?h0:u;if(u===h0)continue;if(lo!=null&&bd[h]>lo+1e-6*(1+Math.abs(lo)))continue;_c1415.visti++;const j0=M[10*h],j1=M[10*h+1];
+          for(let j=j0;j<j1;j+=11){const x=E[j],y=E[j+1],z=E[j+2];let q=0;
+            for(let c=0;c<4;c++){const w=E[j+7+c];if(w===0)continue;const b=E[j+3+c];const r=4*b;if(st[b]!==gi){st[b]=gi;_bm1072.multiplyMatrices(B[b].matrixWorld,I[b]);_bm1072.premultiply(_pm1072);_bm1072.multiply(o.bindMatrix);const e=_bm1072.elements;R[r]=e[1];R[r+1]=e[5];R[r+2]=e[9];R[r+3]=e[13];}
+              q+=w*(R[r]*x+R[r+1]*y+R[r+2]*z+R[r+3]);}
+            q+=ty;if(lo==null||q<lo)lo=q;n++;}}
+        return;}
       for(let j=0;j<D.length;j+=11){const x=D[j],y=D[j+1],z=D[j+2];let q=0;
         for(let c=0;c<4;c++){const w=D[j+7+c];if(w===0)continue;const b=D[j+3+c];const r=4*b;if(st[b]!==gi){st[b]=gi;_bm1072.multiplyMatrices(B[b].matrixWorld,I[b]);_bm1072.premultiply(_pm1072);_bm1072.multiply(o.bindMatrix);const e=_bm1072.elements;R[r]=e[1];R[r+1]=e[5];R[r+2]=e[9];R[r+3]=e[13];}
           q+=w*(R[r]*x+R[r+1]*y+R[r+2]*z+R[r+3]);}
@@ -2946,12 +2977,12 @@ function ThreeMatchView(props){
     const _alza366=(av,clip,tempi,anche)=>{const _t1072=performance.now();try{return _alza366x(av,clip,tempi,anche);}finally{try{const W=(window.__CPM_T1072=window.__CPM_T1072||{ms:0,n:0});W.ms+=performance.now()-_t1072;W.n++;}catch(_e){}}};/* [giro 1072] testimone del costo (ms totali delle misure delle clip) */
     const _alza366x=(av,clip,tempi,anche)=>{const src=av.visualRoot||av.root;const c=THREE.SkeletonUtils.clone(src);c.position.set(0,0,0);c.rotation.set(0,0,0);c.updateMatrixWorld(true);
       const bl=_findBone904(c,/^(?:ball\.l_|ball_l)$/i),br=_findBone904(c,/^(?:ball\.r_|ball_r)$/i),pv=_findBone904(c,/^pelvis$/i),hd=_findBone904(c,/head$/i);if(!bl||!br||!pv||!pv.parent)return null;
-      const v=new THREE.Vector3();const basso=()=>{c.updateMatrixWorld(true);const u=_suola366(c);if(u.y!=null)return u.y;v.setFromMatrixPosition(bl.matrixWorld);const l=v.y;v.setFromMatrixPosition(br.matrixWorld);return Math.min(l,v.y);};
+      const v=new THREE.Vector3();const basso=()=>{c.updateMatrixWorld(true);const u=_suola366(c,false,true);if(u.y!=null)return u.y;v.setFromMatrixPosition(bl.matrixWorld);const l=v.y;v.setFromMatrixPosition(br.matrixWorld);return Math.min(l,v.y);};
       const mx=new THREE.AnimationMixer(c);let f0=null,alt=1;
       if(av.idle&&av.idle.getClip){const ai=mx.clipAction(av.idle.getClip());ai.play();mx.setTime(0);f0=basso();if(hd){v.setFromMatrixPosition(hd.matrixWorld);alt=v.y-f0;}ai.stop();mx.uncacheAction(av.idle.getClip());}
       if(f0==null)return null;
       const k=pv.parent.matrixWorld.elements[5];const act=mx.clipAction(clip);act.play();const out=[],corpo=[];
-      for(const t of tempi){mx.setTime(t);out.push(basso()-f0);if(anche){const u=_suola366(c,true);corpo.push(u.y==null?0:u.y-f0);}}
+      for(const t of tempi){mx.setTime(t);out.push(basso()-f0);if(anche){const u=_suola366(c,true,true);corpo.push(u.y==null?0:u.y-f0);}}
       act.stop();mx.uncacheRoot(c);return {alza:out,corpo,k,alt,f0};};
     /* [giro 366, PO-649 «i giocatori volano sul campo» (foto docs/collaudo-po/208-giocatori-volano.png) — rosso __CPM_NO_G366, guardiano
        volano-366] LA POSA DI GUARDIA TIENE I PIEDI SUL PRATO. MISURATO (misura-366, partite vere, corpi accesi, ossa dei corpi disegnati):
