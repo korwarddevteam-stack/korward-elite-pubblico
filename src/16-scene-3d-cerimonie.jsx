@@ -3636,11 +3636,11 @@ function saluto256Scegli(chiave,chi){
     const ks=Object.keys(M);if(ks.length>6){ks.sort((a,b)=>((M[a].n|0)-(M[b].n|0)));delete M[ks[0]];}
     localStorage.setItem("cpm-saluto256",JSON.stringify(M));}catch(_e){mem=false;}
   return{i,nome:_CLIP240[i],mem};}
-function _risolvi256(av,pkg){try{const T=THREE,B={};av.traverse(o=>{if(o.isBone&&/^(upperarm|lowerarm|hand|upperarm_twist_01|lowerarm_twist_01)_[lr]$/.test(o.name))B[o.name]=o;});
+function _risolvi256(av,pkg,opt){try{/* [giro 1592] opt.cont (solo partita): continuita' fra fotogrammi, vedi sotto; senza opt il comportamento della serata e' identico */const T=THREE,B={};av.traverse(o=>{if(o.isBone&&/^(upperarm|lowerarm|hand|upperarm_twist_01|lowerarm_twist_01)_[lr]$/.test(o.name))B[o.name]=o;});
   const lati=[];for(const k of ['l','r']){const cal=_gomito225(pkg,k),U=B['upperarm_'+k],L=B['lowerarm_'+k],H=B['hand_'+k];if(!cal||!cal.asse||!U||!L||!H||!U.parent)continue;
     const aF=H.position.clone().normalize(),rF=aF.clone().applyQuaternion(cal.ref),aU=L.position.clone().normalize();
     const TU=B['upperarm_twist_01_'+k]||null,TL=B['lowerarm_twist_01_'+k]||null,oo=[U,L,H,TU,TL].filter(Boolean);
-    lati.push({cal,U,L,H,TU,TL,aF,rF,aU,s0:rF.dot(cal.asse),oo,pre:oo.map(()=>new T.Quaternion()),post:oo.map(()=>new T.Quaternion()),fatto:false});}
+    lati.push({cal,U,L,H,TU,TL,aF,rF,aU,s0:rF.dot(cal.asse),thp:null,oo,pre:oo.map(()=>new T.Quaternion()),post:oo.map(()=>new T.Quaternion()),fatto:false});}
   if(!lati.length)return null;
   const Qp=new T.Quaternion(),Qu=new T.Quaternion(),Lw=new T.Quaternion(),Hw=new T.Quaternion(),TUw=new T.Quaternion(),TLw=new T.Quaternion(),Q1=new T.Quaternion(),Q2=new T.Quaternion(),Bw=new T.Quaternion(),Rt=new T.Quaternion(),
     u=new T.Vector3(),dF=new T.Vector3(),aw=new T.Vector3(),ap=new T.Vector3(),fp=new T.Vector3(),cr=new T.Vector3(),a1=new T.Vector3(),r1=new T.Vector3(),rp=new T.Vector3(),dp=new T.Vector3();
@@ -3651,17 +3651,24 @@ function _risolvi256(av,pkg){try{const T=THREE,B={};av.traverse(o=>{if(o.isBone&
      (porta ancora il valore scritto qui) torna a com'era prima della risoluzione. */
   const _eq=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y)+Math.abs(a.z-b.z)+Math.abs(a.w-b.w)<1e-7;
   const riparti=()=>{for(const A of lati){if(!A.fatto)continue;for(let i=0;i<A.oo.length;i++)if(_eq(A.oo[i].quaternion,A.post[i]))A.oo[i].quaternion.copy(A.pre[i]);A.fatto=false;}};
-  return function(w){riparti();if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)av.userData.d256=null;if(!(w>0))return;const kw=sm(0,0.5,w);
+  const CONT=!!(opt&&opt.cont);
+  return function(w,dtc){riparti();if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)av.userData.d256=null;if(!(w>0)){if(w!==-1)for(const A of lati)A.thp=null;return;}/* -1 = disfa soltanto (testa del fotogramma), tiene la memoria */const kw=sm(0,0.5,w);
     for(const A of lati){A.U.parent.updateWorldMatrix(true,false);A.U.parent.getWorldQuaternion(Qp).normalize();/* la corporatura scala le ossa in modo non uniforme: il quaternione di mondo letto dalla matrice non e' unitario (misurato: norma 0,993 a sinistra) */Qu.copy(Qp).multiply(A.U.quaternion);Lw.copy(Qu).multiply(A.L.quaternion);Hw.copy(Lw).multiply(A.H.quaternion);
       if(A.TU)TUw.copy(Qu).multiply(A.TU.quaternion);if(A.TL)TLw.copy(Lw).multiply(A.TL.quaternion);
       u.copy(A.aU).applyQuaternion(Qu).normalize();dF.copy(A.aF).applyQuaternion(Lw).normalize();aw.copy(A.cal.asse).applyQuaternion(Qu).normalize();
-      const au=aw.dot(u),fu=dF.dot(u);ap.copy(aw).addScaledVector(u,-au);fp.copy(dF).addScaledVector(u,-fu);const la=ap.length(),lf=fp.length();if(la<1e-4||lf<1e-4)continue;
-      const k=kw*sm(8,18,Math.atan2(lf,fu)*180/Math.PI);/* a braccio quasi disteso il piano della cerniera non e' definito: la risoluzione entra fra 8 e 18 gradi di flessione */if(!(k>0))continue;
-      const c=(A.s0-au*fu)/(la*lf);if(!(Math.abs(c)<=1))continue;for(let i=0;i<A.oo.length;i++)A.pre[i].copy(A.oo[i].quaternion);const be=Math.acos(c),al=Math.atan2(u.dot(cr.crossVectors(ap,fp)),ap.dot(fp));
+      const au=aw.dot(u),fu=dF.dot(u);ap.copy(aw).addScaledVector(u,-au);fp.copy(dF).addScaledVector(u,-fu);const la=ap.length(),lf=fp.length();if(la<1e-4||lf<1e-4){A.thp=null;continue;}
+      const k=kw*sm(8,18,Math.atan2(lf,fu)*180/Math.PI);/* a braccio quasi disteso il piano della cerniera non e' definito: la risoluzione entra fra 8 e 18 gradi di flessione */if(!(k>0)){A.thp=null;continue;}
+      const c=(A.s0-au*fu)/(la*lf);if(!(Math.abs(c)<=1)){A.thp=null;continue;}for(let i=0;i<A.oo.length;i++)A.pre[i].copy(A.oo[i].quaternion);const be=Math.acos(c),al=Math.atan2(u.dot(cr.crossVectors(ap,fp)),ap.dot(fp));
       let th=0,best=null;for(const t of [giro(al-be),giro(al+be)]){Rt.setFromAxisAngle(u,t);Q1.copy(Rt).multiply(Qu);a1.copy(A.cal.asse).applyQuaternion(Q1);r1.copy(A.rF).applyQuaternion(Q1);
         const pos=cr.crossVectors(a1,u).dot(dF)>0;/* la flessione e' la rotazione POSITIVA intorno all'asse, contata dal braccio DISTESO (non dal riferimento, che e' gia' un po' flesso): il gomito piega da una parte sola */
         if(best===null||(pos&&!best.pos)||(pos===best.pos&&Math.abs(t)<Math.abs(best.t)))best={t,pos};}
-      th=best.t;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){(av.userData.d256||(av.userData.d256={}))[A.U.name]=[+c.toFixed(4),+(th*57.2958).toFixed(1),+k.toFixed(3),+(al*57.2958).toFixed(1),+(be*57.2958).toFixed(1),best.pos?1:0];}/* [giro 261] solo sonde: cosa ha scelto la risoluzione */Rt.setFromAxisAngle(u,th);Q1.copy(Rt).multiply(Qu);a1.copy(A.cal.asse).applyQuaternion(Q1).normalize();r1.copy(A.rF).applyQuaternion(Q1);
+      th=best.t;
+      /* [giro 1592 · PO-1819] in partita le clip dei gesti portano l'avambraccio a passare dietro la cerniera mentre si muove: la soluzione
+         «senza gomito rovesciato» salta allora dall'una all'altra parte e l'omero si ribaltava di 160-170 gradi in un fotogramma (seme 123,
+         scivolata mx-soccer-tackle-2). Con opt.cont la torsione dell'omero insegue la soluzione buona a non piu' di 600 gradi al secondo di
+         scena: il ribaltamento diventa una rotazione di 0,25-0,3 s. */
+      if(CONT&&A.thp!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G1592B)){const mx=10.5*Math.max(0.008,Math.min(0.07,+dtc||0.016)),d=giro(th-A.thp);if(Math.abs(d)>mx)th=giro(A.thp+Math.sign(d)*mx);}
+      A.thp=th;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){(av.userData.d256||(av.userData.d256={}))[A.U.name]=[+c.toFixed(4),+(th*57.2958).toFixed(1),+k.toFixed(3),+(al*57.2958).toFixed(1),+(be*57.2958).toFixed(1),best.pos?1:0];}/* [giro 261] solo sonde: cosa ha scelto la risoluzione */Rt.setFromAxisAngle(u,th);Q1.copy(Rt).multiply(Qu);a1.copy(A.cal.asse).applyQuaternion(Q1).normalize();r1.copy(A.rF).applyQuaternion(Q1);
       rp.copy(r1).addScaledVector(a1,-a1.dot(r1));dp.copy(dF).addScaledVector(a1,-a1.dot(dF));const ph=Math.atan2(a1.dot(cr.crossVectors(rp,dp)),rp.dot(dp));
       Bw.setFromAxisAngle(a1,ph).multiply(Q1).multiply(A.cal.ref);/* avambraccio = riferimento + flessione pura, nel mondo */
       Rt.setFromAxisAngle(u,th*k);Q2.copy(Rt).multiply(Qu);/* omero ruotato sul proprio asse (peso k) */

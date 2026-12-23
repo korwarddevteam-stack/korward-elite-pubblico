@@ -144,6 +144,7 @@
     "conduzione-1498": "node conduzione-1498.mjs",
     "disappunto-1590": "node disappunto-1590.mjs",
     "scatto-1591": "node scatto-1591.mjs",
+    "gomito-1592": "node gomito-1592.mjs",
     "saltato-1288": "node saltato-1288.mjs",
     "salto-scena-1289": "CPM_CPU=6 CPM_FLAGS=__CPM_PROV1231,__CPM_NO_G1289 node misura-758.mjs; test $? -eq 1",
     "cross-murato-1287": "node cross-murato-1287.mjs && CPM_ROSSO1287=1 node cross-murato-1287.mjs",
