@@ -52,6 +52,22 @@ const stato = (page) => page.evaluate(() => { const p = window.__CPM_CAREER.snap
   return { s: p.season || 1, w: p.week || 1, lived: !!p.weekLived, mh: (p.matchHistory || []).length, calPlayed: (p.calendar || []).filter(m => m.played).length, pro: p.proStatus,
     salta: (document.querySelector('[data-cpm="salta163"]') || {}).getAttribute ? document.querySelector('[data-cpm="salta163"]').getAttribute('data-salta163') : null,
     tasto: !!document.querySelector('[data-cpm="salta163-tasto"]'), screen: window.__CPM_CAREER.screen() }; });
+/* [giro 1542 · PO-1769] dal giro 1457 «Vai al prossimo momento» e' spento quando la partita chiave e' QUESTA settimana (motivo «giocala qui
+   sotto»): il banco la simula dalla Home col tasto Simula della card, come farebbe il giocatore, e poi riprende col tasto del salto. */
+const sblocca1542 = async (page) => { let fatto = false; for (let g = 0; g < 4; g++) { if (!(await sblocca1542uno(page))) break; fatto = true; } return fatto; };
+const sblocca1542uno = async (page) => {
+  const ferma = () => page.evaluate(() => { const t = document.querySelector('[data-cpm="salta163-tasto"]'), mo = document.querySelector('[data-cpm="salta163-motivo"]');
+    return !!(t && t.disabled && mo && /questa settimana: gioca/i.test(mo.innerText || '')); });
+  if (!(await ferma())) return false;
+  /* settimana non ancora vissuta: Simula chiede prima «Vivi la settimana»; il banco la segna vissuta (qui si giudica il salto, non la settimana) */
+  if (await page.evaluate(() => { const b = document.querySelector('[data-cpm="simula-v2"]'); return !!(b && b.disabled); })) {
+    await page.evaluate(() => { try { window.__CPM_CAREER.patch({ weekLived: true }); } catch (e) {} }); await sleep(700); }
+  const el = await page.$('[data-cpm="simula-v2"]'); if (!el) return false;
+  try { await el.scrollIntoViewIfNeeded(); await el.click({ timeout: 4000 }); } catch (e) { return false; }
+  await sleep(600); const c = await page.$('[data-cpm="simula-conferma"]'); if (c) { try { await c.click({ timeout: 4000 }); } catch (e) {} }
+  for (let i = 0; i < 40 && (await ferma()); i++) await sleep(400);
+  await sleep(800); return true;
+};
 const clicca = async (page, sel, prova = 0) => { const el = await page.$(sel); if (!el) return false; if (await el.isDisabled().catch(() => false)) return false; try { await el.scrollIntoViewIfNeeded(); await el.click({ timeout: 8000 }); return true; } catch (e) { if (prova < 3) { await sleep(400); return clicca(page, sel, prova + 1); } throw e; } };
 async function aspettaFine(page, maxMs = 240000) {
   const t0 = Date.now();
@@ -88,6 +104,7 @@ try {
   while (giri++ < 80) {
     const st = await stato(page);
     if (st.pro !== 'u18' || st.w > 38 || st.screen !== 'dashboard') break;
+    await sblocca1542(page);
     if (!(await clicca(page, '[data-cpm="salta163-tasto"]'))) { note.push(`ultime fermate: ${JSON.stringify(await page.evaluate(() => (window.__CPM_SALTA153 || []).slice(-3)))} · modali: ${await page.evaluate(() => [...document.querySelectorAll('[role=dialog],[data-cpm=settimana23],[data-cpm=partita23]')].map(e => (e.getAttribute('data-cpm') || 'dialog') + ':' + e.innerText.replace(/\s+/g, ' ').slice(0, 80)).join(' | '))}`); note.push(`tasto non cliccabile a S${st.s} W${st.w}: ${await page.evaluate(() => (document.querySelector('[data-cpm="salta163-motivo"]') || {}).innerText || '?')}`); break; }
     tocchi++; await sleep(500);
     if (!(await clicca(page, '[data-cpm="salta163-vai"]'))) { note.push('pannello senza «Vai»'); break; }

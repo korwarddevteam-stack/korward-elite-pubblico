@@ -30,7 +30,7 @@ const CLUB = {
 const AP = { campDone: true, presidentModalSeason: 3, jerseyNumSeason: 3, drawSeen: 3, mercatoSeen: 3, presentSeason: 3 };
 function salva(over = {}) {
   const s = 80;
-  return { name: 'Guardiano Momento', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: 3, week: 5, weekLived: false, age: 24, ovr: s, tutorialDone: true, position: 'ATT',
+  return { name: 'Guardiano Momento', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: 3, week: +(process.env.CPM_W194 || 16) /* [giro 1542] era 5: dal giro 1457 la sett. 5 di questo salvataggio ha la partita chiave e il tasto e' spento finche' non la giochi; la 16 no */, weekLived: false, age: 24, ovr: s, tutorialDone: true, position: 'ATT',
     club: CLUB.mer, stats: { 'velocità': s, tecnica: s, fisico: s, 'mentalità': s, tiro: s, passaggio: s, dribbling: s, posizionamento: s },
     form: 70, morale: 72, fatigue: 10, coachTrust: 80, popularity: 40, contract: { duration: 3, wage: 9000, expiresAtSeason: 6 }, matchHistory: [], bankBalance: 80000, u18Seasons: 1,
     history: [], worldMemory: [], rival: null, totalMatches: 61, totalGoals: 31, log: [], ...AP, ...over };
@@ -57,6 +57,22 @@ async function apri(player, flag, w = 412) {
   await sleep(500);
   return { page, errors };
 }
+/* [giro 1542 · PO-1769] dal giro 1457 «Vai al prossimo momento» e' spento quando la partita chiave e' QUESTA settimana (motivo «giocala qui
+   sotto»): il banco la simula dalla Home col tasto Simula della card, come farebbe il giocatore, e poi riprende col tasto del salto. */
+const sblocca1542 = async (page) => { let fatto = false; for (let g = 0; g < 4; g++) { if (!(await sblocca1542uno(page))) break; fatto = true; } return fatto; };
+const sblocca1542uno = async (page) => {
+  const ferma = () => page.evaluate(() => { const t = document.querySelector('[data-cpm="salta163-tasto"]'), mo = document.querySelector('[data-cpm="salta163-motivo"]');
+    return !!(t && t.disabled && mo && /questa settimana: gioca/i.test(mo.innerText || '')); });
+  if (!(await ferma())) return false;
+  /* settimana non ancora vissuta: Simula chiede prima «Vivi la settimana»; il banco la segna vissuta (qui si giudica il salto, non la settimana) */
+  if (await page.evaluate(() => { const b = document.querySelector('[data-cpm="simula-v2"]'); return !!(b && b.disabled); })) {
+    await page.evaluate(() => { try { window.__CPM_CAREER.patch({ weekLived: true }); } catch (e) {} }); await sleep(700); }
+  const el = await page.$('[data-cpm="simula-v2"]'); if (!el) return false;
+  try { await el.scrollIntoViewIfNeeded(); await el.click({ timeout: 4000 }); } catch (e) { return false; }
+  await sleep(600); const c = await page.$('[data-cpm="simula-conferma"]'); if (c) { try { await c.click({ timeout: 4000 }); } catch (e) {} }
+  for (let i = 0; i < 40 && (await ferma()); i++) await sleep(400);
+  await sleep(800); return true;
+};
 const clicca = async (page, sel) => { const el = await page.$(sel); if (!el) return false; if (await el.isDisabled().catch(() => false)) return false; try { await el.scrollIntoViewIfNeeded(); await el.click({ timeout: 4000 }); return true; } catch (e) { return false; } };
 const statoSalta = (page) => page.evaluate(() => { const el = document.querySelector('[data-cpm="salta163"]'); return el ? el.getAttribute('data-salta163') : 'assente'; });
 async function aspettaFine(page, maxMs) { const t0 = Date.now(); await sleep(400); while (Date.now() - t0 < maxMs) { if ((await statoSalta(page)) !== 'corsa') return true; await sleep(300); } return false; }
@@ -64,7 +80,7 @@ async function aspettaFine(page, maxMs) { const t0 = Date.now(); await sleep(400
 /* una corsa con l'intervista settimanale aperta subito dopo «Vai» */
 async function corsaConIntervista(player, flag) {
   const { page, errors } = await apri(player, flag);
-  const premuto = (await clicca(page, '[data-cpm="salta163-tasto"]')) && (await sleep(450), await clicca(page, '[data-cpm="salta163-vai"]'));
+  await sblocca1542(page); const premuto = (await clicca(page, '[data-cpm="salta163-tasto"]')) && (await sleep(450), await clicca(page, '[data-cpm="salta163-vai"]'));
   if (!premuto) { const mot = await page.evaluate(() => { const m = document.querySelector('[data-cpm="salta163-motivo"]'); return m ? m.innerText : '?'; }); await page.close(); return { premuto: false, mot }; }
   await page.evaluate(() => window.__CPM_CAREER.forceInterview('weekly'));
   const finita = await aspettaFine(page, 90000); await sleep(600);
@@ -109,7 +125,7 @@ try {
     console.log('B) PO-410 · il riepilogo senza «Ok» sparisce alla prossima azione');
     for (const [flag, rosso] of [[null, false], ['__CPM_NO_G194B', true]]) {
       const { page, errors } = await apri(salva(), flag, 375);
-      const premuto = (await clicca(page, '[data-cpm="salta163-tasto"]')) && (await sleep(450), await clicca(page, '[data-cpm="salta163-vai"]'));
+      await sblocca1542(page); const premuto = (await clicca(page, '[data-cpm="salta163-tasto"]')) && (await sleep(450), await clicca(page, '[data-cpm="salta163-vai"]'));
       const finita = premuto && await aspettaFine(page, 90000);
       await sleep(600);
       const leggi = () => page.evaluate(() => { const rp = document.querySelector('[data-cpm="salta163-riepilogo"]'); return rp ? { c: true, ok: [...rp.querySelectorAll('button')].some(b => /^ok$/i.test(b.innerText.trim())), t: rp.innerText.split('\n')[0] } : { c: false }; });

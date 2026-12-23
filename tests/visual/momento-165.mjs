@@ -70,6 +70,22 @@ async function apri(vp, player, extra = {}) {
 const stato = (page) => page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const t = document.querySelector('[data-cpm="salta163-tasto"]');
   return { s: p.season || 1, w: p.week || 1, lived: !!p.weekLived, mh: (p.matchHistory || []).length, calPlayed: (p.calendar || []).filter(m => m.played).length, pro: p.proStatus,
     tasto: !!t, testo: t ? t.innerText.replace(/\s+/g, ' ').trim() : null, screen: window.__CPM_CAREER.screen() }; });
+/* [giro 1542 · PO-1769] dal giro 1457 «Vai al prossimo momento» e' spento quando la partita chiave e' QUESTA settimana (motivo «giocala qui
+   sotto»): il banco la simula dalla Home col tasto Simula della card, come farebbe il giocatore, e poi riprende col tasto del salto. */
+const sblocca1542 = async (page) => { let fatto = false; for (let g = 0; g < 4; g++) { if (!(await sblocca1542uno(page))) break; fatto = true; } return fatto; };
+const sblocca1542uno = async (page) => {
+  const ferma = () => page.evaluate(() => { const t = document.querySelector('[data-cpm="salta163-tasto"]'), mo = document.querySelector('[data-cpm="salta163-motivo"]');
+    return !!(t && t.disabled && mo && /questa settimana: gioca/i.test(mo.innerText || '')); });
+  if (!(await ferma())) return false;
+  /* settimana non ancora vissuta: Simula chiede prima «Vivi la settimana»; il banco la segna vissuta (qui si giudica il salto, non la settimana) */
+  if (await page.evaluate(() => { const b = document.querySelector('[data-cpm="simula-v2"]'); return !!(b && b.disabled); })) {
+    await page.evaluate(() => { try { window.__CPM_CAREER.patch({ weekLived: true }); } catch (e) {} }); await sleep(700); }
+  const el = await page.$('[data-cpm="simula-v2"]'); if (!el) return false;
+  try { await el.scrollIntoViewIfNeeded(); await el.click({ timeout: 4000 }); } catch (e) { return false; }
+  await sleep(600); const c = await page.$('[data-cpm="simula-conferma"]'); if (c) { try { await c.click({ timeout: 4000 }); } catch (e) {} }
+  for (let i = 0; i < 40 && (await ferma()); i++) await sleep(400);
+  await sleep(800); return true;
+};
 const clicca = async (page, sel, prova = 0) => { const el = await page.$(sel); if (!el) return false; if (await el.isDisabled().catch(() => false)) return false; try { await el.scrollIntoViewIfNeeded(); await el.click({ timeout: 4000 }); return true; } catch (e) { if (prova < 2) { await sleep(400); return clicca(page, sel, prova + 1); }
   velo.push(await page.evaluate(() => [...document.querySelectorAll('.cpm-velo150')].map(v => (v.getAttribute('data-cpm') || (v.firstElementChild && v.firstElementChild.getAttribute('data-cpm')) || '?') + ':' + v.innerText.replace(/\s+/g, ' ').slice(0, 90)).join(' | ')));
   return false; } };
@@ -176,6 +192,7 @@ try {
       await page.evaluate(() => { window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.chiudi163(); });
       await sleep(600);
     }
+    if (await sblocca1542(page)) { chiaviAperte++; chiaviOk++; perche['partita chiave di questa settimana (tasto spento, giro 1457)'] = (perche['partita chiave di questa settimana (tasto spento, giro 1457)'] || 0) + 1; }/* [giro 1542] la fermata c'e': il tasto e' spento finche' non la giochi */
     if (!(await clicca(page, '[data-cpm="salta163-tasto"]'))) { note.push(`tasto non cliccabile a W${st.w}: ${JSON.stringify(await page.evaluate(() => { const m = document.querySelector('[data-cpm="salta163-motivo"]'); return m ? m.innerText : null; }))} · ultime fermate ${JSON.stringify(await page.evaluate(() => (window.__CPM_SALTA153 || []).slice(-2)))}`); break; }
     tocchi++; await sleep(450);
     if (!(await clicca(page, '[data-cpm="salta163-vai"]'))) { note.push('pannello senza «Vai»'); break; }
