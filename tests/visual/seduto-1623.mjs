@@ -17,7 +17,7 @@ for (const sc of ['infermeria', 'fisio', 'sala']) { const [v, r] = await Promise
   const f = q => ({ ...((q.g1623 || {}).r || [])[0], quanti: ((q.g1623 || {}).r || []).length, cartello: (q.g1623 || {}).cartello, pe: (q.pe || []).length }); R[sc] = [f(v), f(r)]; }
 await b.close(); srv.close();
 const why = []; const ok = (c, m) => { console.log((c ? 'OK   ' : 'NO   ') + m); if (!c) why.push(m); };
-for (const sc in R) { const [V, Q] = R[sc], tav = sc === 'sala'; CV = tav ? 33 : 42, CR = tav ? 40 : 45; /* in sala stampa lo sguardo ai giornalisti alza gia' la testa: soglie sue */ if (tav) V.cartello = 0; console.log(`  ${sc} verde: ${JSON.stringify(V)}\n  ${sc} rosso: ${JSON.stringify(Q)}`); const gm = q => Math.max(q.gomito_l, q.gomito_r);
+for (const sc in R) { const [V, Q] = R[sc], tav = sc === 'sala', CV = tav ? 33 : 42, CR = tav ? 40 : 45; /* in sala stampa lo sguardo ai giornalisti alza gia' la testa: soglie sue */ if (tav) V.cartello = 0; console.log(`  ${sc} verde: ${JSON.stringify(V)}\n  ${sc} rosso: ${JSON.stringify(Q)}`); const gm = q => Math.max(q.gomito_l, q.gomito_r);
   ok(V.quanti === 1 && Q.quanti === 1 && !V.pe && V.cartello != null, `${sc}: giudicato un corpo seduto e il cartello, errori ${V.pe}`);
   ok(V.collo <= CV, `${sc} VERDE collo a ${V.collo} gradi (<= ${CV})`);
   ok(V.spalle <= 14, `${sc} VERDE spalle ${V.spalle} cm sotto la base del collo (<= 14)`);
