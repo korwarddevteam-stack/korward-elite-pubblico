@@ -10,10 +10,10 @@ const OUT = process.env.OUT || '/tmp/c1353.jsonl';
 const srv = await startServer(); const port = srv.address().port; const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
 const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 160)));
-await page.addInitScript(([CLUB, OVR, ETA, POS]) => { window.__CPM_GLB = false; window.__CPM_FIS_APERTE = 1; window.__CPM_SIM_NAT = 1;
+await page.addInitScript(([CLUB, OVR, ETA]) => { window.__CPM_GLB = false; window.__CPM_FIS_APERTE = 1; window.__CPM_SIM_NAT = 1;
   const st = {}; ['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].forEach(k => st[k] = OVR);
-  localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: 'Sonda Lunga', nation: 'Italia', avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: ETA, ovr: OVR, position: POS, tutorialDone: true, popularity: 40,
-    club: JSON.parse(CLUB), stats: st, form: 70, morale: 72, fatigue: 10, contract: { duration: 4, wage: 20000, expiresAtSeason: 5 } } })); }, [CLUB, OVR, ETA, process.env.POS || 'ATT']);
+  localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: 'Sonda Lunga', nation: 'Italia', avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: ETA, ovr: OVR, position: 'ATT', tutorialDone: true, popularity: 40,
+    club: JSON.parse(CLUB), stats: st, form: 70, morale: 72, fatigue: 10, contract: { duration: 4, wage: 20000, expiresAtSeason: 5 } } })); }, [CLUB, OVR, ETA]);
 await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 60000 });
 await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, { timeout: 90000 }); await sleep(1500);
 try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
@@ -49,7 +49,7 @@ for (let i = 0; i < 80 * SEASONS && stag < SEASONS; i++) {
       const st = ordinaClassifica259(p.standings || [], (a, b) => (b.pts || 0) - (a.pts || 0)); const pos = st.findIndex(t => t && t.id === (p.club && p.club.id)) + 1;
       const last = (p.matchHistory || []).filter(m => m && !m.injured).slice(-1)[0] || null;
       const txt = document.body.innerText; const righe = txt.split('\n').filter(l => l.length > 25).slice(0, 200);
-      return { k: 'voci', s: p.season, w: p.week, pos, n: st.length, obj: (p.seasonObjectives || []).map(o => o.label), trust: p.coachTrust, temi: (p.agent && typeof agentAdvice === 'function') ? agentAdvice(p, p.agent).temi : null, mm: p.matches, aa: p.assists, media: (() => { const r = (p.matchHistory || []).filter(m => m && (m.season || 1) === p.season && typeof m.rating === 'number'); return r.length ? +(r.reduce((x, m) => x + m.rating, 0) / r.length).toFixed(2) : null; })(), form: p.form, morale: p.morale, r4: (p.matchHistory || []).filter(m => m && typeof m.rating === 'number' && (m.season || 1) === p.season).slice(-4).map(m => m.rating), gol: p.goals, cap: !!p.isCaptain, age: p.age, role: p.squadRole, agent: !!p.hasAgent,
+      return { k: 'voci', s: p.season, w: p.week, pos, n: st.length, obj: (p.seasonObjectives || []).map(o => o.label), trust: p.coachTrust, form: p.form, morale: p.morale, r4: (p.matchHistory || []).filter(m => m && typeof m.rating === 'number' && (m.season || 1) === p.season).slice(-4).map(m => m.rating), gol: p.goals, cap: !!p.isCaptain, age: p.age, role: p.squadRole, agent: !!p.hasAgent,
         last: last && { opp: last.opponent, won: last.won, drew: last.drew, g: last.goals, a: last.assists, r: last.rating, min: last.minutes, wk: last.week, s: last.season }, righe }; });
     out.write(JSON.stringify(V) + '\n'); }/* [giro 1391] VOCI=1: le voci della Home accanto ai fatti */
   if (r.startsWith('error')) { console.log('ERR', r); break; }
