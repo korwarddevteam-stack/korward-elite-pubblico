@@ -258,7 +258,13 @@ function campionatoNonIniziato1024(p){try{if(_noG1024()||!p)return false;
   return true;}catch(e){return false;}}
 const _PASSATO1024=/(?:ultim[eio] (?:\w+ )?(?:partit|gare|giornat)|ultima|classifica|punti|finora|periodo recente|partita di oggi|\boggi\b|stasera|di fila|in campionato|zona europea|zona calda|retroced)/i;
 function senzaPassato1024(r){return !_PASSATO1024.test(String(r.q||"")+" "+(r.a||[]).map(x=>x&&x.txt).join(" "));}
-function rilancio24(tone,seed,es){if(es&&es.turno==="qualificato"&&!_no239iv()){const Q=RILANCIO239[tone]||RILANCIO239.diplomatico;const x=Q[hashIv24(seed)%Q.length];return {q:x.q,a:[...x.a,IV_NOCOMMENT24]};}
+/* [giro 1555 · rosso __CPM_NO_G1555] IL RILANCIO DELL'INTERVISTA DELLA SETTIMANA NON PARLA DELLA «PARTITA DI OGGI». Misurato (sonda
+   misura-fine-1555): intervista settimanale sui social, il giornalista incalza «Una risposta piu' personale: cosa ti e' piaciuto di te
+   oggi?» con le risposte «ho fatto le cose semplici per novanta minuti», in una settimana senza partita quel giorno. Nell'intervista
+   della settimana (quarto argomento) si tolgono i rilanci che presuppongono una gara appena giocata; lista vuota = lista intera. */
+const _OGGI1555=/\boggi\b|stasera|partita di oggi|novanta minuti|in campo oggi|questa partita/i;
+function _no1555iv(){return typeof window!=='undefined'&&!!window.__CPM_NO_G1555;}
+function rilancio24(tone,seed,es,sett1555){if(sett1555&&!es&&!_no1555iv()){const L0=(RILANCIO24[tone]||RILANCIO24.diplomatico).filter(r=>!_OGGI1555.test(String(r.q||"")+" "+(r.a||[]).map(x=>x&&x.txt).join(" ")));if(L0.length){const r=L0[hashIv24(seed)%L0.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}}if(es&&es.turno==="qualificato"&&!_no239iv()){const Q=RILANCIO239[tone]||RILANCIO239.diplomatico;const x=Q[hashIv24(seed)%Q.length];return {q:x.q,a:[...x.a,IV_NOCOMMENT24]};}
   let L=RILANCIO24[tone]||RILANCIO24.diplomatico;if(es&&es.nonIniziato&&!_noG1024()){const F0=L.filter(senzaPassato1024);if(F0.length)L=F0;}else if(es&&!_no222iv()){const F=L.filter(r=>coerenteRil222(r,es));if(F.length)L=F;}const r=L[hashIv24(seed)%L.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}
 const PRIMA24={
   win:{diretto:"{nome}: «Non ci fermiamo qui»",diplomatico:"{nome} divide i meriti: «Vittoria di tutti»",umile:"{nome} vola basso dopo il successo sul {opp}"},
