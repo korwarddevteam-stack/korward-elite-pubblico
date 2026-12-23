@@ -19,7 +19,9 @@ let righe = [], partita = 1, attese = [];
 const raccogli = async () => { try { const r = await page.evaluate(() => ({ a: (window.__CPM_SC758 || []).splice(0), b: (window.__CPM_P758 || []).splice(0) })); righe = righe.concat(r.a.map(x => ({ ...x, p: partita }))); attese = attese.concat(r.b); } catch (e) {} };
 await openMatch(page, port, { skipLoadAll: true }); await sleep(700);
 let scene = 0; const t0 = Date.now();
-while (scene < TARGET && Date.now() - t0 < BUDGET) {
+/* [giro 1238] il numero di ri-tagli per sei scene cambia da corsa a corsa (0-3): il verde usciva «cieco» (exit 2) e il braccio rosso senza SCOPERTI (exit 2 al posto di 1) per puro caso, su runner lento. Si continua oltre le sei scene finche' i ri-tagli giudicati sono 2 (la stessa soglia del verdetto), fino a 2x le scene e al budget. Soglie del verdetto invariate. */
+const rsOra = () => righe.filter(r => !r.ap && r.rs).length;
+while ((scene < TARGET || (rsOra() < 2 && scene < 2 * TARGET)) && Date.now() - t0 < BUDGET) {
   const ph = await matchPhase(page);
   if (ph === 'ended' || ph === 'ceremony' || ph === 'shootout' || ph == null) { await raccogli(); partita++; await openMatch(page, port, { skipLoadAll: true }); await sleep(700); continue; }
   if (ph === 'playing') await page.evaluate(() => { window.__CPM_QUEUE_REACTIVE && window.__CPM_QUEUE_REACTIVE(); });
