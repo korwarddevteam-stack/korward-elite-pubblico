@@ -3,6 +3,7 @@
    giovane e' ceduto a un club della stessa lega; il nuovo titolare del ruolo non eredita il legame; l'ex ceduto si ritrova da avversario
    (exCompagno437). A 412 px: card «Lo spogliatoio cambia» nella Home, eta' nello spogliatoio e nella Rosa, riga «Ritrovi» nella Prossima.
    Rosso: CPM_NO_G437=1 (nessuna eta', nessuna partenza, nessuna card). */
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 import { apri } from './misura-309-sonda.mjs';
 import { sleep } from './lib/harness.mjs';
 const ROSSO = !!process.env.CPM_NO_G437;
@@ -37,7 +38,7 @@ const ced = T.ced || { nome: 'Luca Bassi', arch: 'amico', eta: 26, tipo: 'ceduto
 const U = { ...BASE, saluti437: { s: 6, list: [rit, ced], letto: false }, exCompagni437: [ced] };
 ({ page, browser, srv, errors } = await apri(U));
 if (ROSSO) await page.evaluate(() => { window.__CPM_NO_G437 = 1; });
-await page.getByText(/^\s*continua/i).last().click().catch(() => {}); await sleep(2500);
+await page.getByText(/^\s*continua/i).last().click().catch(() => {}); await attendiSalvataggio543(page, { motivo: 'compagni-437 r.40' });
 // la prossima avversaria diventa il club dell'ex (solo per la prova della riga «Ritrovi»)
 const opp = await page.evaluate(() => { try { const p = JSON.parse(localStorage.getItem('cpm-v3')).player; const md = (p.calendar || []).find(m => m && !m.played && m.week >= (p.week || 1)); return md ? { id: md.opponentId, n: md.opponentName } : null; } catch (e) { return null; } });
 const H = await page.evaluate(() => { const c = document.querySelector('[data-cpm="saluti-437"]'); return { card: !!c, voci: c ? c.querySelectorAll('[data-saluto437]').length : 0, over: document.documentElement.scrollWidth > 412 }; });

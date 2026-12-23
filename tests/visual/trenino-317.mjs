@@ -35,7 +35,11 @@ const T = await import(TT), R = await import(TR);
    passava alla 7.999.201). Base = la piu' alta fra il gioco del ramo e quello di origin/main. */
 const _vBase = [R.leggiVersione(fs.readFileSync(path.join(ROOT, R.FILE_VERSIONE), 'utf8'))];
 try { _vBase.push(R.leggiVersione(execFileSync('git', ['show', 'origin/main:' + R.FILE_VERSIONE], { cwd: ROOT, encoding: 'utf8' }))); } catch {}
-const V1 = R.prossimaVersione(_vBase.filter(Boolean)), V2 = R.prossimaVersione([V1]);
+/* [giro 1322] V1 e' la versione che il rilascio finto sceglie davvero: parte dal gioco del RAMO (il clone W nasce da HEAD), +1. Prima la base era
+   il piu' alto fra ramo e origin/main: quando main era piu' avanti del ramo (ramo indietro, o corsa del treno rimasta in coda per ore con main
+   che intanto si muoveva: 653 → 656) il guardiano si aspettava il tag v657 mentre il rilascio finto creava v654 («ambiguous argument
+   refs/tags/v7.999.657», rosso sul treno del 23/12). _vBase resta per la versione dello scenario (V751, ULTIMO-RILASCIO del main finto). */
+const V1 = R.prossimaVersione([_vBase[0]].filter(Boolean)), V2 = R.prossimaVersione([V1]);
 
 const NO = process.env.CPM_NO_G317 === '1';
 let fall = 0; const ok = (c, m) => { console.log(`${c ? '✅' : '❌'} ${m}`); if (!c) fall++; };
