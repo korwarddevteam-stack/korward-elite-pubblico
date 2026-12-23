@@ -1562,6 +1562,11 @@ function _ringhiera1672(){const m=new THREE.MeshLambertMaterial({color:0xb4bac2,
    dipinge una volta sola nella tela del fondale (nessun costo per fotogramma). Generatore suo: il profilo della citta' resta quello di prima.
    Rosso __CPM_NO_G1673. */
 const _g1673=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1673);
+/* [giro 1674 PO-1901] CARTELLONI CHE SI LEGGONO INTERI. Tre file di scritte una davanti all'altra: la striscia LED a terra copriva la meta' bassa dei
+   cartelloni (il motto), i cartelloni e il nastro coprivano la meta' bassa della fascia sul muretto («PROV/PROVINI» tagliata in orizzontale). Ora ogni
+   scritta sta nella parte che si vede: fascia del muretto a una riga sopra il bordo dei cartelloni, senza testo dove davanti c'e' gia' il nastro
+   (lati lunghi); cartelloni dei lati lunghi col testo sopra la striscia LED; trame con mipmap (da lontano non sfarfallano). Rosso __CPM_NO_G1674. */
+const _g1674=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1674);
 function cielo1673(x,W,hz,tod,wfx,seme){
   let sd=(Math.abs(seme|0)*31+77)>>>0||7;const r=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;};
   const notte=tod!=="day"&&tod!=="dusk",cop=/rain|storm|snow/.test(wfx||""),info={nuvole:0,stelle:0,luna:false};if(wfx==="fog")return info;
@@ -2062,6 +2067,12 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       const fs=_fit(_sig,R*1.02,Math.round(R*0.62),"900");x.font="900 "+fs+"px system-ui,Segoe UI,Arial";
       x.fillText(_sig,cx,cy+1);
       x.restore();};
+    if(_g1674()){/* due motivi per canvas, una riga sola: emblema e nome intero, centrati nella piastrella */
+      cv.width=1024;cv.height=80;x.fillStyle=g;x.setTransform(1,0,0,80/128,0,0);x.fillRect(0,0,1024,128);x.setTransform(1,0,0,1,0,0);x.fillStyle=col;x.globalAlpha=0.9;x.fillRect(0,0,1024,5);x.fillRect(0,75,1024,5);x.globalAlpha=1;
+      const R=29,f=_fit(nm,512-2*R-70,40,"900"),w=x.measureText(nm).width,W=2*R+16+w;
+      for(let u=0;u<2;u++){const ox=u*512+(512-W)/2;_emblem(ox+R,40,R);x.textAlign="left";x.textBaseline="middle";x.font="900 "+f+"px system-ui,Segoe UI,Arial";x.fillStyle="#f2f5fa";x.fillText(nm,ox+2*R+16,42);
+        x.fillStyle=col;x.globalAlpha=0.55;x.fillRect(u*512+509,20,3,40);x.globalAlpha=1;}
+      const t=new THREE.CanvasTexture(cv);t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;t.anisotropy=8;return t;}
     const unit=1024/2;/* due piastrelle per canvas: il motivo resta leggibile anche sui settori stretti */
     for(let u=0;u<2;u++){const ox=u*unit;
       const R=42,ex=ox+16+R,tx=ox+16+R*2+18,tw=unit-(tx-ox)-26;/* margine 26px a destra: mai a filo del bordo */
@@ -2148,7 +2159,11 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       [-1,1].forEach(sd=>{const b=new THREE.Mesh(new THREE.BoxGeometry(_sw,3,_BD),_bm);b.position.set(sd*(_cw/2+_sw/2),1.5,0);g.add(b);});
       const bk=new THREE.Mesh(new THREE.BoxGeometry(_cw,3,_BD-_cd),_bm);bk.position.set(0,1.5,-_BD/2+_cd+(_BD-_cd)/2);g.add(bk);
       const cl=new THREE.Mesh(new THREE.BoxGeometry(_cw,0.25,_cd),_bm);cl.position.set(0,2.875,-_BD/2+_cd/2);g.add(cl);}
-    if(_compBanner){/* [7.301.0] striscione della competizione sulla FACCIA CAMPO del muretto (in locale il campo
+    if(_compBanner&&_g1674()){/* [giro 1674] sopra il bordo dei cartelloni (y 1,95-2,93). Lati lunghi (rotY 0 e π): davanti corre il nastro col nome, qui resta la fascia nei colori, senza una seconda scritta coperta a meta' */
+      const _bw=standW+2,_lungo=Math.abs(Math.sin(rotY))<0.5,_tr=_v411?[-1,1].map(sd=>[(_bw-_v411.w)/2,sd*(_v411.w/2+(_bw-_v411.w)/4)]):[[_bw,0]];
+      _tr.forEach(([w,xc])=>{const _t=_compBanner.clone();_t.wrapS=THREE.RepeatWrapping;if(_lungo){_t.repeat.set(0.004,1);_t.offset.set(0.004,0);}else _t.repeat.set(Math.max(1,Math.round(w/12.5))/2,1);_t.needsUpdate=true;
+        const m=new THREE.Mesh(new THREE.PlaneGeometry(w,0.98),new THREE.MeshBasicMaterial({map:_t}));m.position.set(xc,2.44,-(standD+3)/2-0.06);m.rotation.y=Math.PI;m.name='fascia1674';m.userData.testo1674=_lungo?0:1;g.add(m);});
+    }else if(_compBanner){/* [7.301.0] striscione della competizione sulla FACCIA CAMPO del muretto (in locale il campo
         sta a -z: stessa convenzione dei gradoni, che partono da -standD/2) */
       const _bw=standW+2,_bh=1.7,_m=_compBanner.clone();
       _m.wrapS=THREE.RepeatWrapping;_m.repeat.set(Math.max(1,Math.round(_bw/26)),1);_m.needsUpdate=true;
@@ -2826,9 +2841,9 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   /* [giro 46] cartelloni coerenti con la tipologia: nel borgo tavole dipinte degli sponsor di paese (crema, verde, ruggine,
      colore del club); nell'arena e nel catino i pannelli restano quelli del club (LED dove l'impianto e' moderno). */
   const _BORGO46=[new THREE.Color(0xd8ccb0),_hC,new THREE.Color(0x2f5a36),new THREE.Color(0x9a4a2a)];
-  const _str1086=[];
+  const _str1086=[];const _scuro74=new THREE.Color(0x15181f);/* [giro 1674] in partita questa fila sta DIETRO quella dei marchi: negli angoli ne spuntavano pezzi granata e rosa senza scritta. Ora e' il retro scuro */
   const addAd=(ax,az,aw,ah,rotY,idx)=>{
-    const col=K46==="borgo"?_BORGO46[idx%4]:idx%3===0?_hC:idx%3===1?hLight:hDark;
+    const col=(_g1674()&&stadCfg.tod1673&&!stadCfg.sponsor)?_scuro74:K46==="borgo"?_BORGO46[idx%4]:idx%3===0?_hC:idx%3===1?hLight:hDark;
     const m=new THREE.Mesh(new THREE.BoxGeometry(aw,ah,0.22),stadCfg&&stadCfg.sponsor?_spMat(col,(idx>>1)%2?"k":"s"):(_led?new THREE.MeshBasicMaterial({color:col}):new THREE.MeshLambertMaterial({color:col})));
     m.position.set(ax,ah/2,az);m.rotation.y=rotY;m.userData.ost245='cartellone-stadio';/* [giro 245] etichetta inerte per il testimone tunnel-245 */scene.add(m);
     // Small text-like stripe on top

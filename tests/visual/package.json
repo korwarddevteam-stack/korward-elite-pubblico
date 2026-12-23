@@ -699,6 +699,7 @@
     "prato-1671": "node prato-1671.mjs",
     "tribune-1672": "node tribune-1672.mjs",
     "cielo-1673": "node cielo-1673.mjs",
+    "cartelloni-1674": "node cartelloni-1674.mjs",
     "folla-1312": "CPM_PROVA_ROSSO=1 node folla-1312.mjs",
     "presentazione-1313": "CPM_PROVA_ROSSO=1 node presentazione-1313.mjs",
     "segni-866": "node segni-866.mjs",
