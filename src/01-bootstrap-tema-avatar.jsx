@@ -290,6 +290,38 @@ const _g260=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G260);
 const _g1134=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1134);/* [giro 1134 · PO-386] Ufficio in Primavera con contenuti */
 function livelloTesto235(){try{const v=localStorage.getItem('cpm-testo-grande');if(v==='15')return _g235()?15:30;if(v==='1'||v==='30')return 30;return 0;}catch(_e){return 0;}}
 function testoGrande234(){return livelloTesto235()>0;}
+/* [giro 1575 · PO-1802] UNA RIGA SOLA ANCHE COL TESTO GRANDE. Col testo grande del telefono (130%) E quello del gioco, a 360 px la testata
+   della carriera andava su sei righe (nome del club, lega/stagione/posto, titolo/ora/versione) e la striscia «Sostieni»/«Problemi e
+   idee» su due: misurato, ~250 px utili su 640. Ora queste righe, se non ci stanno, si rimpiccioliscono quanto basta per stare su una
+   riga (zoom sulla sola riga), mai sotto `minPx` a schermo; se nemmeno cosi' ci stanno vanno a capo come prima (niente testo tagliato).
+   Col testo normale ci stanno gia' e non cambia niente. Si ricalcola a ogni disegno, al cambio di misura e al cambio del testo grande.
+   Rosso __CPM_NO_G1575 = come prima. */
+function _g1575(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1575);}
+function adatta1575(el,minPx){
+  try{
+    if(!el||!_g1575())return;
+    const fit=()=>{try{
+      if(!el.isConnected)return;
+      el.style.removeProperty('zoom');el.style.whiteSpace='nowrap';el.style.flexWrap='nowrap';el.setAttribute('data-a1575','1');
+      const fig=[...el.children].filter(c=>c._w1575||getComputedStyle(c).flexWrap==='wrap');fig.forEach(c=>{c._w1575=1;c.style.flexWrap='nowrap';});/* la riga del titolo ha dentro un gruppo che va a capo da se' */
+      const cw=el.clientWidth;const cs=getComputedStyle(el);
+      /* in una riga flessibile i figli si stringono (minWidth 0) e il loro testo trabocca DENTRO di loro: la misura e' la somma delle larghezze piene */
+      const piena=(c)=>{let w=c.scrollWidth;if(getComputedStyle(c).display.indexOf('flex')>=0&&c.children.length){let t=0;const g=parseFloat(getComputedStyle(c).columnGap)||0;for(const d of c.children)t+=d.scrollWidth;w=Math.max(w,t+g*Math.max(0,c.children.length-1));}return w;};
+      let sw=el.scrollWidth;if(cs.display.indexOf('flex')>=0&&cs.flexDirection.indexOf('column')<0&&el.children.length){let t=0;const g=parseFloat(cs.columnGap)||0;for(const c of el.children)if(getComputedStyle(c).display!=='none')t+=piena(c);sw=Math.max(sw,t+g*Math.max(0,el.children.length-1));}
+      if(!(cw>0)){el.style.whiteSpace='';el.style.flexWrap='';fig.forEach(c=>{c.style.flexWrap='';});el.removeAttribute('data-k1575');el.setAttribute('data-a1575','attesa');if((el._t1575=(el._t1575||0)+1)<8)setTimeout(fit,350);return;}/* non ancora disegnata: resta com'era e si riprova */
+      if(sw<=cw+1){el.removeAttribute('data-k1575');return;}
+      const fs=parseFloat(getComputedStyle(el.querySelector('[data-a1575-fs]')||el).fontSize)||14;
+      let k=Math.floor(cw/sw*100)/100;
+      if(fs*k<(minPx||13)){el.style.whiteSpace='';el.style.flexWrap='';fig.forEach(c=>{c.style.flexWrap='';});el.removeAttribute('data-k1575');el.setAttribute('data-a1575','a-capo');return;}
+      el.style.zoom=String(k);el.setAttribute('data-k1575',String(k));
+      for(let i=0;i<3&&el.scrollWidth>el.clientWidth+1;i++){k=Math.floor(k*0.97*100)/100;if(fs*k<(minPx||13))break;el.style.zoom=String(k);el.setAttribute('data-k1575',String(k));}
+    }catch(_f){}};
+    fit();
+    if(!el._a1575){el._a1575=1;const r=()=>fit();window.addEventListener('resize',r);window.addEventListener('cpm-testo234',()=>{setTimeout(fit,60);setTimeout(fit,400);setTimeout(fit,1200);});
+      try{if(window.ResizeObserver&&el.parentElement){let lw=-1;const ro=new ResizeObserver(()=>{const w=el.parentElement?Math.round(el.parentElement.getBoundingClientRect().width):0;if(w!==lw){lw=w;fit();}});ro.observe(el.parentElement);}}catch(_e){}/* la larghezza della casa cambia (testo grande dalle Opzioni, rotazione): si rifa' la misura */
+      try{document.fonts&&document.fonts.ready&&document.fonts.ready.then(fit);}catch(_e){}setTimeout(fit,900);}
+  }catch(_e){}
+}
 /* [giro 909 PO-574] RIDUCI SCOSSA E LAMPI IN PARTITA: preferenza del DISPOSITIVO (localStorage cpm-riduci-scossa, non il salvataggio:
    nessun SAVE bump). Scelta esplicita ('1'/'0') vince; senza scelta segue prefers-reduced-motion (che con «Riduci animazioni» acceso
    risponde gia' «reduce», src/00). Attiva: niente scossa della camera (fotogramma disegnato, src/12), niente lampi a schermo intero
