@@ -107,9 +107,17 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1738 | 23/12 | giro 1516: le carriere concluse prima della 478 entrano in «Le tue leggende» (23 salvataggi vecchi riaperti) | giro (treno 23/12) | FATTO — su main con la 7.999.656 (23/12) | — | — | — | RAPPORTO-giro1516.md |
 | PO-1739 | 23/12 | giro 1517: sola misura dell'economia (grbl3n) | giro (treno 23/12) | IN CORSO — giro 1517 (23/12) | — | — | — | RAPPORTO-giro1517.md |
 
-## Idee da riprendere (30)
+## Idee da riprendere (1)
 
 Decisione PO 05/12 (pulizia, domanda 1): le idee dei questionari di novembre (PO-381…447) escono dalla coda attiva e si riprendono quando il PO lo chiede.
+
+| ID | Data | Titolo | Tipo | Stato | Lotto | Release | Guardiano | Fonte/citazione |
+|---|---|---|---|---|---|---|---|---|
+| PO-429 | 14/11 11:40 | PO dal giro 189 (G189-17), questionario «194 difetti, 195 idee»: Partita su PC a tutto schermo: colonna destra con cronaca e pagelle vive, etichette in italiano | miglioramento (PC) | RIMANDATA · scelta di Antonio sulla scheda 21/12 («più avanti») | in coda | — | — | rilascio 05/12 |
+
+## Idee dei questionari già chiuse (storico, spostate il 23/12)
+
+FATTE, SCARTATE o CHIUSE da Antonio sulle schede del 15/12 e del 21/12: non sono più da riprendere.
 
 | ID | Data | Titolo | Tipo | Stato | Lotto | Release | Guardiano | Fonte/citazione |
 |---|---|---|---|---|---|---|---|---|
@@ -133,7 +141,6 @@ Decisione PO 05/12 (pulizia, domanda 1): le idee dei questionari di novembre (PO
 | PO-424 | 14/11 11:40 | PO dal giro 189 (G189-12), questionario «194 difetti, 195 idee»: Valore di mercato credibile in Primavera, con tetto per categoria ed età (tocca economia chiusa il 20/10: decisione PO di riaprirla per questo) | miglioramento (economia) | FATTA · idea approvata da Antonio sulla scheda 21/12 e uscita il 21/12 (coda idee esaurita; presenza su main controllata il 22/12 dal codice e dal log, non rigiocata una per una) | in coda | — | — | rilascio 05/12 |
 | PO-425 | 14/11 11:40 | PO dal giro 189 (G189-13), questionario «194 difetti, 195 idee»: Apertura di stagione in due velocità: dalla 2ª stagione riassunto e solo le scelte vere | miglioramento (stagione) | FATTA · idea approvata da Antonio sulla scheda 21/12 e uscita il 21/12 (coda idee esaurita; presenza su main controllata il 22/12 dal codice e dal log, non rigiocata una per una) | in coda | — | — | rilascio 05/12 |
 | PO-426 | 14/11 11:40 | PO dal giro 189 (G189-14), questionario «194 difetti, 195 idee»: Amichevole del ritiro giocabile in breve (un tempo, 3-4 azioni), facoltativa | nuova funzione (ritiro) | SCARTATA · scelta di Antonio sulla scheda 21/12 | in coda | — | — | rilascio 05/12 |
-| PO-429 | 14/11 11:40 | PO dal giro 189 (G189-17), questionario «194 difetti, 195 idee»: Partita su PC a tutto schermo: colonna destra con cronaca e pagelle vive, etichette in italiano | miglioramento (PC) | RIMANDATA · scelta di Antonio sulla scheda 21/12 («più avanti») | in coda | — | — | rilascio 05/12 |
 | PO-434 | 14/11 13:00 | PO dal giro 193 (G193-04), questionario: Capitano per merito: la fascia si vede avvicinare e si conquista | nuova funzione (carriera) | FATTA · idea approvata da Antonio sulla scheda 21/12 e uscita il 21/12 (coda idee esaurita; presenza su main controllata il 22/12 dal codice e dal log, non rigiocata una per una) | in coda | — | — | rilascio 05/12 |
 | PO-435 | 14/11 13:00 | PO dal giro 193 (G193-05), questionario: Traguardi fino a 500 gol col conto alla rovescia | nuova funzione (traguardi) | FATTA · idea approvata da Antonio sulla scheda 21/12 e uscita il 21/12 (coda idee esaurita; presenza su main controllata il 22/12 dal codice e dal log, non rigiocata una per una) | in coda | — | — | rilascio 05/12 |
 | PO-436 | 14/11 13:00 | PO dal giro 193 (G193-06), questionario: Fatti che capitano una volta e settimane da trentenne (tocca PO-154) | miglioramento (eventi) | FATTA · idea approvata da Antonio sulla scheda 21/12 e uscita il 21/12 (coda idee esaurita; presenza su main controllata il 22/12 dal codice e dal log, non rigiocata una per una) | in coda | — | — | rilascio 05/12 |
