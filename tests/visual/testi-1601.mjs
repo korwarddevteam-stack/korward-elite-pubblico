@@ -31,7 +31,7 @@ async function braccio(rosso) {
     const club = { id: 'juve', n: 'FC Zebre', a: 'ZBR', p: 80, lg: 'Lega A', nat: '🇮🇹' };
     const brutta = [{ season: 1, week: 3, won: false, drew: false, rating: 5.6, goals: 0 }], vinta = [{ season: 1, week: 19, won: true, drew: false, rating: 7, goals: 1 }];
     const prim = { name: 'Sonda Primavera', season: 1, week: 8, age: 17, proStatus: 'u18', isU18: true, squadRole: 'primavera', club: { ...club, n: 'FC Zebre Primavera', isU18: true, lg: 'Primavera 1' }, bankBalance: 0, hasAgent: true, history: [], matchHistory: brutta, isCaptain: false };
-    const pro = { ...prim, proStatus: 'pro', isU18: false, squadRole: 'riserva', season: 2, proSeason: 2, age: 18, club, contract: { duration: 3, wage: 6400, expiresAtSeason: 4 }, bankBalance: 25000 };
+    const pro = { ...prim, proStatus: 'pro', isU18: false, squadRole: 'riserva', season: 2, proSeason: 2, age: 18, week: 3 /* [giro 1602] la prima busta esce nelle prime 6 settimane */, club, contract: { duration: 3, wage: 6400, expiresAtSeason: 4 }, bankBalance: 25000 };
     return {
       bustaPrim: c('wi_es_busta', prim), bustaPro: c('wi_es_busta', pro), bustaPro2: c('wi_es_busta', { ...pro, season: 3 }),
       orologioPrim: c('wi_orologio', prim), orologioPro: c('wi_orologio', pro),
