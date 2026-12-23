@@ -51,6 +51,8 @@ const ingaggio1601=(p)=>!!p&&(p.proStatus||"u18")==="pro"&&!p.contractExpired&&(
 const no1602=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1602;}catch(_e){return false;}};
 const arrivo1602=(p,max)=>no1602()||(p.week||1)<=max;
 const natale1602=(p)=>no1602()||(p.week||1)===19;
+const no1606=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1606;}catch(_e){return false;}};
+const no1603=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1603;}catch(_e){return false;}};
 const primiAnni352=(p)=>{try{if((p.proStatus||"u18")==="pro"&&typeof p.proSeason==="number")return ((p.season||1)-p.proSeason)<=1;return eta352(p)<=21;}catch(_e){return false;}};
 /* [giro 1395 · PO-1622, testi contro fatti] cinque eventi casuali della settimana (WEEKLY_RANDOM_EVENTS) affermavano un fatto senza controllarlo: «un tuo gol va virale»
    a stagione senza gol, «il capitano elogia il tuo impegno» all'eroe capitano, «sei in testa per diverse categorie» con media voto
@@ -100,7 +102,7 @@ const WEEKLY_EVENTS=[
   {w:3,txt:"🤩 Un tuo fan ti ferma per strada. Ti senti una star.",ef:{morale:9,popularity:5}},
   {w:3,txt:"🏆 Citato in una top list di giovani europei.",ef:{popularity:12,value:0.2,morale:9},cond:p=>(p.age||18)<=23/* [7.161.0 A5] */},
   // ── TEAM / CLUB — POSITIVE ───────────────────────────────────────────────
-  {w:5,txt:"🍽️ Cena col presidente. Ti promette un futuro da titolare.",pres873:"titolare"/* [giro 873] diventa un impegno con scadenza */,ef:{morale:12,coachTrust:6,popularity:5},cond:p=>promette1008(p)/* [giro 1008] rapporti tesi = nessuna promessa */&&(p.squadRole||"rotazione")!=="titolare"&&!p.isCaptain/* [7.161.0 M1] non «prometti la titolarità» al titolare/capitano */&&(no352()||eta352(p)<=27)/* [giro 352] il «futuro» si promette a chi ce l'ha davanti */},
+  {w:5,txt:"🍽️ Cena col presidente. Ti promette un futuro da titolare.",pres873:"titolare"/* [giro 873] diventa un impegno con scadenza */,ef:{morale:12,coachTrust:6,popularity:5},cond:p=>promette1008(p)/* [giro 1008] rapporti tesi = nessuna promessa */&&(p.squadRole||"rotazione")!=="titolare"&&(no1606()||p.squadRole!=="leader")/* [giro 1606] nemmeno al leader, che per la verifica e' gia' titolare */&&!p.isCaptain/* [7.161.0 M1] non «prometti la titolarità» al titolare/capitano */&&(no352()||eta352(p)<=27)/* [giro 352] il «futuro» si promette a chi ce l'ha davanti */},
   {w:4,txt:"💬 Il capitano ti porta in giro per la città. Amicizia solida.",ef:{morale:10,coachTrust:5},cond:p=>no352()||(nuovo352(p)&&!p.isCaptain)/* [giro 352] la citta' si mostra a chi e' appena arrivato */},
   {w:4,txt:"🌄 Ritiro pre-campionato fantastico. Gruppo unito come mai.",ef:{morale:11,form:7,fatigue:-8},cond:p=>(p.week||1)<=3},
   {w:4,txt:"🏠 Ambiente familiare sereno. Testa libera, gambe leggere.",ef:{morale:9,fatigue:-10,form:6}},
@@ -765,7 +767,7 @@ const WEEKLY_IMPULSES=[
     {txt:"🔥 Mi supero — voglio essere visto",ef:{form:8,coachTrust:4,fatigue:6}},
     {txt:"😐 Mi alleno normalmente",ef:{form:2}},
   ]},
-  {id:"wi_giornalista_mercato",cat:"tensione",cond:p=>{if(!_mktOk(p))return false;const w=p.week||1;return(w<=5||(w>=19&&w<=23))||!!p.transferSaga||!!p.transferListed;},txt:"Un giornalista ti chiede in conferenza se vuoi essere ceduto. Le telecamere sono puntate su di te.",choices:[
+  {id:"wi_giornalista_mercato",cat:"tensione",cond:p=>{if(!_mktOk(p))return false;if((p.proStatus||"u18")!=="pro"&&!(typeof window!=="undefined"&&window.__CPM_NO_G1664B))return false;/* [giro 1664] in Primavera nessuno ti cede (il salto lo decide il merito, giro 323): «vuoi essere ceduto?» a un diciassettenne primo in classifica era fuori luogo. Rosso __CPM_NO_G1664B */const w=p.week||1;return(w<=5||(w>=19&&w<=23))||!!p.transferSaga||!!p.transferListed;},txt:"Un giornalista ti chiede in conferenza se vuoi essere ceduto. Le telecamere sono puntate su di te.",choices:[
     {txt:"🤐 Resto focalizzato sulla squadra",ef:{coachTrust:6,popularity:3,morale:2}},
     {txt:"📢 Ammetto che ci sto pensando",ef:{coachTrust:-8,popularity:7,morale:-4}},
     {txt:"😏 Dico che decido a fine stagione",ef:{coachTrust:-2,popularity:4}},
@@ -1240,11 +1242,11 @@ const VITA_EVENTS=[
   {id:"vita_raro_matrimonio",cat:"raro",r:"u",cond:p=>!_no436()&&(p.proStatus||"u18")==="pro"&&(p.season||1)>=2&&((p.teammates||[]).length>0),txt:p=>{const t=p.teammates||[];const m=t[Math.abs(hashStr((p.name||"x")+"|nozze436"))%t.length]||{};return `💍 ${m.name||"Un compagno"} si sposa e ti vuole al tavolo dei testimoni. Il pranzo dura sei ore, la squadra canta in coro e il mister, in lacrime, brinda «al pallone, ma solo per oggi».`;},ef:{morale:7,chem:6},mem:"Fosti ospite al matrimonio di un compagno di squadra: la festa più lunga della stagione."},
   {id:"vita_raro_estero",cat:"raro",r:"u",cond:p=>!_no436()&&(p.popularity||20)>=45&&(p.proStatus||"u18")==="pro"&&natale1602(p),txt:"✈️ In vacanza, in una città dove nessuno dovrebbe conoscerti, un signore al ristorante ti fissa, poi si alza: «Sei tu! Ti seguo da quando giocavi con la Primavera». Ha una sciarpa nello zaino. La fai firmare dal cameriere come testimone.",ef:{morale:7,popularity:3},mem:"Un tifoso ti riconobbe all'estero, in vacanza, e ti chiese la firma su una sciarpa."},
   // ---- SETTIMANE DA TRENTENNE [giro PO-436]: piu' recupero, consigli ai giovani, meno feste (peso nel motore) ----
-  {id:"vita_30_recupero",cat:"maturita",r:"c",cond:p=>!_no436()&&(p.age||18)>=30,txt:"🧊 Il fisioterapista ti ferma a metà seduta: «A trent'anni il lavoro che non si vede conta quanto quello che si vede». Vasca fredda, stretching, a letto presto. Il tuo corpo ti ringrazia, a modo suo.",ef:{fatigue:-8,morale:2}},
+  {id:"vita_30_recupero",cat:"maturita",r:"c",cond:p=>!_no436()&&(p.age||18)>=30,txt:p=>`🧊 Il fisioterapista ti ferma a metà seduta: «${(!no1603()&&(p.age||18)>=32)?"Dopo i trent'anni":"A trent'anni"} il lavoro che non si vede conta quanto quello che si vede». Vasca fredda, stretching, a letto presto. Il tuo corpo ti ringrazia, a modo suo.`/* [giro 1603] a 34 anni «A trent'anni» suonava sbagliato: dai 32 «Dopo i trent'anni» */,ef:{fatigue:-8,morale:2}},
   {id:"vita_30_giovane",cat:"maturita",r:"c",cond:p=>!_no436()&&(p.age||18)>=30&&(p.proStatus||"u18")==="pro",txt:"🧑‍🏫 Un ragazzo della Primavera si ferma dopo l'allenamento: «Posso chiederti come ti prepari alle gare?». Gli spieghi il tuo rito del giovedì, i tempi del riscaldamento e perché non si salta mai il defaticante. Ti ascolta con gli occhi spalancati.",ef:{morale:4,chem:3}},
   {id:"vita_30_serata_tranquilla",cat:"maturita",r:"c",cond:p=>!_no436()&&(p.age||18)>=30,txt:"🛋️ Gli altri organizzano la solita serata fuori. Tu resti a casa: cena leggera, due episodi, luci spente alle dieci. La mattina dopo il preparatore ti guarda e sorride: «Si vede».",ef:{fatigue:-6,morale:3}},
   // ---- PROCURATORE / CONFIDENTE ----
-  {id:"vita_agente_cena",cat:"agente",r:"c",cond:p=>!!p.agent,txt:p=>`🍝 ${_vitaAgName(p,",")} ti porta a cena. Niente contratti stavolta: si parla di calcio visto, di viaggi, del suo primo assistito. «Questa la offro io. Succede una volta ogni mai.»`,ef:{morale:5}},
+  {id:"vita_agente_cena",cat:"agente",r:"c",cond:p=>!!p.agent&&(no1603()||!(((p.vitaSeen||{}).vita_agente_cena||{}).n))/* [giro 1603] «Succede una volta ogni mai»: la cena era un evento comune e tornava (misurato: S4 e S7 della stessa carriera); ora una volta sola */,txt:p=>`🍝 ${_vitaAgName(p,",")} ti porta a cena. Niente contratti stavolta: si parla di calcio visto, di viaggi, del suo primo assistito. «Questa la offro io. Succede una volta ogni mai.»`,ef:{morale:5}},
   {id:"vita_agente_sponsor",cat:"agente",r:"r",cond:p=>no289()?(!!p.agent&&(p.popularity||20)>=50):uffOk289(p,"sponsor")/* [PO-289] solo se il Procuratore ha davvero un'offerta in corso e non hai ancora sponsor */,txt:p=>{if(!no289()){const sp=sponsorView(p);if(sp)return `📦 ${_vitaAgName(p)}: «${sp.brand} ha chiesto di te: ${sp.label}, ${fmtEuro23(sp.weekly)} a settimana. Ho detto che ci pensavi — cioè che accettavi.» Il contratto lo trovi dal Procuratore.`;}return `📦 ${_vitaAgName(p)}: «Uno sponsor di scarpini ha chiesto di te. Piccolo, ma serio. Ho detto che ci pensavi — cioè che accettavi.»`;},get ef(){return no289()?{bank:15000,popularity:3}:{popularity:3,uff289:"sponsor"};},next:"vita_agente_shooting",mem:"Il primo sponsor"},
   {id:"vita_agente_shooting",cat:"agente",r:"r",cond:()=>false/* solo via catena */,txt:"📸 Il servizio fotografico dello sponsor: il fotografo ti fa ripetere QUARANTA volte «guarda l'orizzonte con fame». Non sai più dove sia l'orizzonte, né la fame. Le foto, però, spaccano.",ef:{morale:4,popularity:4}},
   {id:"vita_agente_curva",cat:"agente",r:"c",cond:p=>!!p.agent&&(p.form||70)<55,txt:p=>`📞 ${_vitaAgName(p)}, di sera: «Le carriere non sono rette, sono curve. Chi ti giudica su tre partite non ha mai giocato. Dormici su.» Funziona.`,ef:{morale:6}},
@@ -1658,7 +1660,9 @@ function scadute873(p){if(no873()||!p||!Array.isArray(p.promPres873))return[];co
 /* verifica sui fatti e applica: ritorna i campi da scrivere e le righe di diario (puro) */
 function risolvi873(p){try{const due=scadute873(p);if(!due.length)return null;let mor=p.morale||70,tr=p.coachTrust||60;const righe=[];
   const _buono1008=rapporto1008(p)>=30;let _d1008=0;/* [giro 1008] */
-  const L=p.promPres873.map(x=>{if(!due.includes(x))return x;const d=PROM873[x.t],ok=!!d.ok(p);
+  const L=p.promPres873.map(x=>{if(!due.includes(x))return x;
+    if(!no1606()&&x.cid&&x.cid!==cid1008(p))return{...x,esito:"decaduta",wE:p.week||1,sE:p.season||1};/* [giro 1606] la promessa era del presidente del club che hai lasciato: decade in silenzio, niente «ha mantenuto la parola» del club nuovo */
+    const d=PROM873[x.t],ok=!!d.ok(p);
     if(ok){mor+=PROM873_OK.morale;tr+=PROM873_OK.coachTrust;}else mor+=(_buono1008?-2:PROM873_NO.morale);
     if(!(x.cid&&x.cid!==cid1008(p)))_d1008+=ok?RAPP1008.promOk:RAPP1008.promNo;/* [giro 1008] solo la promessa del club attuale */
     righe.push({ok,txt:(ok?d.okMsg:d.noMsg)+(!ok&&_buono1008?" Il presidente ti chiama per scusarsi: il colpo pesa meno.":"")});return{...x,esito:ok?"ok":"no",wE:p.week||1,sE:p.season||1};});

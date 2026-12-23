@@ -32,6 +32,9 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 23/12 | 7.999.668 giri 1577 (conferenza stampa non copre la sala 3D), 1586 (orlo maglie), 1617-1619 (firma, applausi, galà), 1710 (eroe seduto), 1670-1671 (folla, prato), 1660/1662/1664 (testi), misure 1553-1554/1609/1661/1663 | gate completo verde su dd29bad8 |
+| 23/12 | 7.999.667 giri 1592 (gomito), 1585 (sponsor sul petto), 1616 (festa), 1575 (testo grande), 1576 (avviso post), 1564 (ingresso dalla panchina), 1623 (portiere), 1605-1608 (testi, presidente) | gate completo verde su 64d6b546 |
+| 23/12 | 7.999.666 giri 1584 (coppa per la base), 1613 (autografi), 1614 (parata pullman), 1615 (colori maglie), 1603-1604 (testi), 1620-1622 (ripartenza dopo rigore, tiro fuori, controlli) | gate completo verde su 7a6072c8 |
 | 23/12 | 7.999.665 giri 1591 (braccia nei cambi di gesto), 1581-1583 (scene fuori partita), 1610-1612 (braccia, corsa, volto), 1563 (finale persa ai rigori), 1602 (primo anno da pro), 1630 (peso modelli) | gate completo verde su 8d88dbd7 |
 | 23/12 | 7.999.664 giri 1590 (disappunto senza mazza), 1562 (rigori a oltranza), 1574 (Indietro nei suggerimenti), 1601 (Primavera e primo anno da pro), controlli | gate completo verde su 2645aa59 |
 | 23/12 | 7.999.663 giri 1572, 1573 (Segnala un problema, Play/privacy), 1552 (gzip), 1580 (braccia) | gate completo verde su 14006221 |

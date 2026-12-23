@@ -70,6 +70,9 @@ for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
   /* Il giocatore risponde: finche' c'e' una finestra aperta clicca il suo primo pulsante (non «Chiudi»), come farebbe chi gioca.
      Senza questo le card che si chiudono solo col loro pulsante (spogliatoio, esonero, saghe) tornano ogni settimana: falsa ripetizione. */
   const clic = [];
+  /* [giro 1603] la festa del titolo (titleCeleb, a tutto schermo, senza role=dialog) la chiude chi gioca con «Festeggia»: lasciata aperta
+     teneva in fila il procuratore e la settimana per due stagioni intere */
+  try { const fe = await page.evaluate(() => { const b = document.querySelector('[data-cpm="festeggia251"]'); if (!b) return null; b.click(); return 'festa'; }); if (fe) { clic.push(fe); await sleep(400); } } catch (e) {}
   for (let g = 0; g < 10; g++) {
     const t = await page.evaluate(() => { const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
       const dl = [...document.querySelectorAll('[role=dialog],[data-cpm="pop224"]')].filter(vis).pop(); if (!dl) return null;
