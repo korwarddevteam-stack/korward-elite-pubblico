@@ -10710,6 +10710,24 @@ function _posa1619(P,quale,t,dt,fase){const W=P.w1619;if(!W)return;const {S,x,y,
 /* la busta poggia sulle dita delle due mani, inclinata verso chi legge: centro fra le dita medie, base della busta appena sopra le dita */
 function _busta1619(P,env){const W=P.w1619;if(!W)return false;W.v1.setFromMatrixPosition(W.lati.l.med.matrixWorld);W.v2.setFromMatrixPosition(W.lati.r.med.matrixWorld);
   W.t.addVectors(W.v1,W.v2).multiplyScalar(0.5).addScaledVector(W.y,0.082).addScaledVector(W.z,0.04);env.position.copy(W.t);W.m.makeBasis(W.x,W.y,W.z);env.quaternion.setFromRotationMatrix(W.m).multiply(W.q.setFromAxisAngle(W.v1.set(1,0,0),-0.32));env.scale.setScalar(1);return true;}
+/* [giro 1623] infermeria e fisioterapia: l'eroe seduto sembrava senza collo e con le spalle enormi. Misurato: il busto e' dritto (2 gradi), ma la clip
+   porta la testa avanti (collo-testa 51 gradi dalla verticale, il medico in piedi 35), le spalle cadono di 16,8 cm sotto la base del collo e le mani in punta
+   di ginocchio aprono i gomiti di lato. Una volta sola, dopo la clip: collo indietro (la testa tiene il suo sguardo), spalle su, mani a meta' coscia coi gomiti
+   giu' e indietro. Rosso __CPM_NO_G1623. */
+const POSA1623={collo:36,spalla:0.13,coscia:0.31,su:0.145,fuori:0.03};
+function _seduto1623(av,B){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1623)return null;const T=THREE,V=()=>new T.Vector3(),Q=()=>new T.Quaternion(),P=(o)=>o.getWorldPosition(V());
+  if(!B.neck_01||!B.pelvis||!B.head)return null;av.updateMatrixWorld(true);const qa=av.getWorldQuaternion(Q()),X=V().set(1,0,0).applyQuaternion(qa),Z=V().set(0,0,1).applyQuaternion(qa),Y=V().set(0,1,0);
+  const gira=(b,ax,rad)=>{const pw=b.parent.getWorldQuaternion(Q()),q=Q().setFromAxisAngle(ax,rad);b.quaternion.premultiply(pw.clone().invert().multiply(q).multiply(pw)).normalize();b.updateMatrixWorld(true);};
+  const collo=()=>{const d=P(B.head).sub(P(B.neck_01));return Math.atan2(d.dot(Z),d.y);},mani={};for(const l of ['l','r'])if(B['hand_'+l])mani[l]={p:P(B['hand_'+l]),q:B['hand_'+l].getWorldQuaternion(Q())};
+  const c0=collo(),qh=B.head.getWorldQuaternion(Q());gira(B.neck_01,X,Math.min(0,POSA1623.collo*Math.PI/180-c0));
+  B.head.quaternion.copy(B.head.parent.getWorldQuaternion(Q()).invert().multiply(qh)).normalize();B.head.updateMatrixWorld(true);
+  const W={a:V(),b:V(),c:V(),d:V(),e:V(),n:V(),f:V(),g:V(),q:Q(),q2:Q(),qp:Q(),hq:Q(),m:new T.Matrix4()},es={},nk=P(B.neck_01);
+  for(const l of ['l','r']){const C=B['clavicle_'+l],U=B['upperarm_'+l],F=B['lowerarm_'+l],H=B['hand_'+l],A=B['thigh_'+l],G=B['calf_'+l];if(!C||!U||!F||!H||!A||!G)continue;const sg=l==='l'?1:-1;
+    for(let i=0;i<3;i++){const u=P(U),su=(nk.y-POSA1623.spalla)-u.y;if(su<0.002)break;gira(C,Z,sg*Math.min(0.4,su/Math.max(0.05,Math.abs(u.clone().sub(P(C)).dot(X)))));}
+    const cs=P(G).sub(P(A)).normalize(),lungo=mani[l].p.clone().sub(P(A)).dot(cs),t=mani[l].p.clone().addScaledVector(cs,Math.min(0,POSA1623.coscia-lungo)).addScaledVector(X,sg*POSA1623.fuori);{const v=t.clone().sub(P(A));t.y+=Math.max(0,POSA1623.su-(v.y-cs.y*v.dot(cs)));}/* la mano scorre lungo la coscia e resta sopra la stoffa */
+    const polo=V().addScaledVector(Z,-1).addScaledVector(Y,-0.6).addScaledVector(X,sg*0.35).normalize();
+    _ik1581(U,F,H,t,W,polo);H.quaternion.copy(H.parent.getWorldQuaternion(Q()).invert().multiply(mani[l].q)).normalize();H.updateMatrixWorld(true);es[l]=+lungo.toFixed(3);}
+  return {collo:[Math.round(c0*57.3),Math.round(collo()*57.3)],mani:es};}catch(_e){return {err:String(_e&&_e.message||_e)};}}
 function _mani1581(R){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1581)return;const T=THREE;
   let W=R.w1581;if(W===undefined){const S={},K={};R.drv.traverse(o=>{if(o.isBone&&!S[o.name])S[o.name]=o;});R.kid.traverse(o=>{if(o.isBone&&!K[o.name])K[o.name]=o;});
     const ok=['spine_03','upperarm_l','upperarm_r','hand_l','hand_r'].every(k=>S[k])&&['Spine02','L_Upperarm','R_Upperarm','L_Forearm','R_Forearm','L_Hand','R_Hand'].every(k=>K[k]);
@@ -11409,10 +11427,10 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
     box(12,0.12,0.02,homeHex,0,1.02,-2.38);/* la fascia nel colore del club */
     box(12,0.14,0.03,0xb9c6cb,0,0.07,-2.38);/* il battiscopa */
     {const t=tela(128,128,(g,w,h)=>{g.fillStyle="#ffffff";g.fillRect(0,0,w,h);g.fillStyle="#1f9d55";g.fillRect(w*0.38,h*0.12,w*0.24,h*0.76);g.fillRect(w*0.12,h*0.38,w*0.76,h*0.24);});
-      const m=new T.Mesh(new T.PlaneGeometry(0.42,0.42),new T.MeshStandardMaterial({map:t,roughness:0.8}));m.position.set(-0.4,2.35,-2.37);scene.add(m);}
+      const m=new T.Mesh(new T.PlaneGeometry(0.42,0.42),new T.MeshStandardMaterial({map:t,roughness:0.8}));m.position.set(-0.4-(typeof window!=='undefined'&&window.__CPM_NO_G1623?0:0.4),(typeof window!=='undefined'&&window.__CPM_NO_G1623?2.35:2.76),-2.37);scene.add(m);}/* [giro 1623] croce e cartello sopra la finestra: a 2,35 il vetro copriva meta' del nome del club */
     /* il cartello del reparto, col nome del club */
     {const nomeC=String((club&&(club.n||club.a))||"").toUpperCase();const t=tela(1024,160,(g,w,h)=>{g.fillStyle=homeHex;g.fillRect(0,0,w,h);g.fillStyle=awayHex;g.font="900 84px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(("AREA MEDICA "+nomeC).trim(),w/2,h*0.54,w*0.92);});
-      const m=new T.Mesh(new T.PlaneGeometry(2.6,0.4),new T.MeshStandardMaterial({map:t,roughness:0.8}));m.position.set(1.0,2.35,-2.37);scene.add(m);}
+      const m=new T.Mesh(new T.PlaneGeometry(2.6,0.4),new T.MeshStandardMaterial({map:t,roughness:0.8}));m.position.set(1.0-(typeof window!=='undefined'&&window.__CPM_NO_G1623?0:0.4),(typeof window!=='undefined'&&window.__CPM_NO_G1623?2.35:2.76),-2.37);m.name='cartello1623';scene.add(m);}
     /* il poster dei muscoli della gamba: sagoma e fasce colorate (disegno semplice, nessuna immagine presa da fuori) */
     {const t=tela(256,384,(g,w,h)=>{g.fillStyle="#fbfaf6";g.fillRect(0,0,w,h);g.strokeStyle="#64748b";g.lineWidth=4;
       g.beginPath();g.moveTo(w*0.38,h*0.06);g.lineTo(w*0.62,h*0.06);g.lineTo(w*0.60,h*0.48);g.lineTo(w*0.58,h*0.90);g.lineTo(w*0.44,h*0.90);g.lineTo(w*0.42,h*0.48);g.closePath();g.stroke();
@@ -11547,7 +11565,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
           const cs=clipDi('sit-to-stand');
           if(cs){/* la posa seduta: primo fotogramma di sit-to-stand, FERMA (come il mister seduto dell'ufficio e lo spogliatoio 854) */
             const mx=new T.AnimationMixer(av);const a=mx.clipAction(cs);a.play();a.time=0.02;a.paused=true;mx.update(0);
-            const B={};av.traverse(o=>{if(o.isBone)B[o.name]=o;});const _v=new T.Vector3();av.updateMatrixWorld(true);
+            const B={};av.traverse(o=>{if(o.isBone)B[o.name]=o;});stato.seduto1623=_seduto1623(av,B);const _v=new T.Vector3();av.updateMatrixWorld(true);
             const pv=B.pelvis?B.pelvis.getWorldPosition(new T.Vector3()):new T.Vector3(-0.3,0.55,0);
             const SED=(typeof window!=='undefined'&&window.__CPM_SED1018!=null)?+window.__CPM_SED1018:0.07;/* il piano sotto il centro del bacino (lo stesso dell'ufficio); ritarato dal testimone «dentro» */
             const BORDO=(typeof window!=='undefined'&&window.__CPM_BORDO1018!=null)?+window.__CPM_BORDO1018:0.16;/* dal bacino al bordo davanti del lettino: le cosce appoggiano, le gambe pendono fuori */
