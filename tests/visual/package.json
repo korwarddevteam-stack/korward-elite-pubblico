@@ -167,6 +167,7 @@
     "parata-1074": "node parata-1074.mjs && CPM_PROVA_ROSSO=1 node parata-1074.mjs",
     "misura-1075": "node misura-1075.mjs && CPM_PROVA_ROSSO=1 node misura-1075.mjs",
     "misura-1250": "node misura-1250.mjs && CPM_PROVA_ROSSO=1 node misura-1250.mjs",
+    "pixel-1461": "node pixel-1461.mjs && CPM_PROVA_ROSSO=1 node pixel-1461.mjs",
     "piede-700": "node piede-700.mjs && { CPM_NO_G700=1 node piede-700.mjs; test $? -eq 1; }",
     "salto-scena-758": "node misura-758.mjs && { CPM_NO_G758=1 node misura-758.mjs; test $? -eq 1; }",
     "salto-scena-1231": "CPM_FLAGS=__CPM_PROV1231 node misura-758.mjs && { CPM_FLAGS=__CPM_PROV1231,__CPM_NO_G1231 node misura-758.mjs; test $? -eq 1; }",

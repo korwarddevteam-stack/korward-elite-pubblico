@@ -90348,6 +90348,12 @@ function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M)
       if(W&&W.log){for(const [k,ms,t] of W.log){if(t>a.tolta+50)continue;const o=t<a.clic?pr:dp;o[k]=(o[k]||0)+ms;}W.log=W.log.filter(x=>x[2]>a.tolta+50);}
       M.avvii.push({s:(a.tolta-a.clic)/1000,pr,dp});if(M.avvii.length>12)M.avvii.shift();}catch(_e){}},500));}
   if(!window.__CPM_NO_G1416){try{const G=M.glb1416={tel:0,rete:0,mb:0,lenti:0};const ob2=new PerformanceObserver(l=>{if(M.spento){try{ob2.disconnect();}catch(_e){}return;}for(const x of l.getEntries()){if(!/\.(glb|webp)(\?|$)/i.test(x.name||''))continue;const d=x.decodedBodySize||0,t=x.transferSize||0;if(d>0&&t<0.05*d)G.tel++;else{G.rete++;G.mb+=t/1048576;}if(x.duration>10000)G.lenti++;}});ob2.observe({type:'resource',buffered:true});}catch(_e){}}/* [giro 1416] modelli dal telefono (cache, o solo ricontrollati) o scaricati */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1461)){/* [giro 1461 · PO-1688] letture di pixel: col Chrome 161 simulato la PRIMA getImageData da una tela della scheda costa ~2 s (giro 1424); qui si misura sul telefono vero. Solo con la misura accesa, tolto da M.ferma */
+    try{const L=M.pix1461={};const avv=(P,nome,k)=>{const o=P&&P[nome];if(!o||o.__m1461)return;const w=function(){const t=performance.now();try{return o.apply(this,arguments);}finally{const d=performance.now()-t,e=L[k]||(L[k]={n:0,prima:d,dove:chiave(),max:0,tot:0});e.n++;e.tot+=d;if(d>e.max)e.max=d;}};w.__m1461=true;P[nome]=w;(M.tolti1461=M.tolti1461||[]).push(()=>{P[nome]=o;});};
+      avv(window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype,'getImageData','tela 2D');
+      avv(window.WebGLRenderingContext&&WebGLRenderingContext.prototype,'readPixels','3D');
+      avv(window.WebGL2RenderingContext&&WebGL2RenderingContext.prototype,'readPixels','3D');
+      const F=M.ferma;M.ferma=()=>{(M.tolti1461||[]).forEach(x=>{try{x();}catch(_e){}});F();};}catch(_e){}}
   timers.push(setInterval(()=>{try{const m=performance.memory&&performance.memory.usedJSHeapSize;if(m&&m>M.mem)M.mem=m;}catch(_e){}},5000));
   const testo=()=>{const r=[];const n=navigator;r.push('Korward Elite '+M.v+' · misura giro 1075');
     r.push('telefono: '+(n.userAgent||'').replace(/^Mozilla\/5\.0 \(/,'').slice(0,90));
@@ -90360,6 +90366,7 @@ function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M)
       const R=window.__CPM_RIS1416;r.push(R&&R.volte?('corpi di riserva a schermo: '+R.volte+' volte, '+R.s.toFixed(0)+' s · perché: '+Object.entries(R.mot).map(([k,v])=>k+' '+v.toFixed(0)+' s').join(', ')+' · dove: '+Object.entries(R.fasi).map(([k,v])=>k+' '+v.toFixed(0)+' s').join(', ')+' · chi: '+Object.keys(R.chi).slice(0,4).join(', ')):'corpi di riserva a schermo: mai');
       const G=M.glb1416;if(G)r.push('modelli 3D: '+G.tel+' dal telefono, '+G.rete+' dalla rete ('+(G.mb).toFixed(1)+' MB)'+(G.lenti?' · '+G.lenti+' file oltre 10 s':''));
       if(window.__CPM_VIA1200)r.push('partita partita dopo 20 s di attesa coi modelli quasi pronti: '+window.__CPM_VIA1200+' volte');if(window.__CPM_GLLOST)r.push('contesto grafico perso: '+window.__CPM_GLLOST+' volte, ripristinato '+(window.__CPM_GLRESTORED|0));}
+    if(M.pix1461){const P=Object.entries(M.pix1461);r.push(P.length?'letture di pixel: '+P.map(([k,e])=>k+' prima '+Math.round(e.prima)+' ms ('+e.dove+') · '+e.n+' volte, max '+Math.round(e.max)+' ms, totale '+(e.tot/1000).toFixed(1)+' s').join(' · '):'letture di pixel: nessuna');}
     (M.avvii||[]).forEach((a,i)=>r.push('avvio partita '+(i+1)+': attesa '+a.s.toFixed(1)+' s · dopo il tocco: '+pz(a.dp)+' · prima del tocco: '+pz(a.pr)));
     return r.join('\n');};
   M.testo=testo;
