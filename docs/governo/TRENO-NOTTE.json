@@ -1,13 +1,18 @@
 {
   "_": "giro 333 (PO-631): esito del treno grande di notte, scritto dal custode (.github/workflows/treno-notte-330.yml) su main. Lo legge tools/governo-html.mjs. «non_partito» = il custode non e' riuscito ad accodarsi entro la scadenza; un record che manca dopo la scadenza vuol dire che il custode non e' nemmeno partito.",
-  "notte": "2026-12-22",
+  "notte": "2026-12-23",
   "esito": "partito",
-  "perche": "treno grande 50941874567 partito",
-  "treno": 50941874567,
-  "custode": "50962955680",
-  "url": "https://github.com/korwarddevteam-stack/korward-elite-pubblico/actions/runs/50962955680",
-  "scritto": "2026-12-22T05:03:00.653Z",
+  "perche": "treno grande 51221546639 partito",
+  "treno": 51221546639,
+  "custode": "51221512816",
+  "url": "https://github.com/korwarddevteam-stack/korward-elite-pubblico/actions/runs/51221512816",
+  "scritto": "2026-12-23T02:00:35.935Z",
   "storia": [
+    {
+      "notte": "2026-12-23",
+      "esito": "partito",
+      "treno": 51221546639
+    },
     {
       "notte": "2026-12-22",
       "esito": "partito",
@@ -72,11 +77,6 @@
       "notte": "2026-12-05",
       "esito": "partito",
       "treno": 47459424024
-    },
-    {
-      "notte": "2026-12-04",
-      "esito": "partito",
-      "treno": 47240862075
     }
   ]
 }
