@@ -38302,9 +38302,20 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             const _fw=_R51._fw96||(_R51._fw96=new THREE.Vector3()),_pv=_R51._pv96||(_R51._pv96=new THREE.Vector3());camera.getWorldDirection(_fw);
             const _vis=_R51._tag51.filter(g=>g.sp.visible).map(g=>{const av=_R51._av102&&_R51._av102.get(g.m);const r=(av&&av.root)?av.root.position:g.m.position;return{g,x:r.x,z:r.z,db:g.gold?-1:Math.hypot(r.x-bx,r.z-bz)};}).sort((a,b)=>a.db-b.db);
             const _placed=[];
-            for(const t of _vis){const px=_tpx*(t.g.gold?1.12:1);let y=2.35;
+            /* [giro 1449 PO-1676, rosso __CPM_NO_G1449] LA TARGHETTA STA SOPRA LA TESTA ANCHE CON LA CAMERA VICINA E BASSA. MISURATO
+               (partita vera seme 404, notte, punizione a giro, 412 px): la targhetta dell'eroe stava a quota fissa 2,35 u; con la camera
+               dietro il battitore a 6 u e all'altezza della testa, quei 50 cm in piu' sulla testa finivano sull'orizzonte e a schermo il
+               «77» galleggiava 70 px sopra di lui, fra i giocatori della barriera, come se fosse il nome di un altro. Ora la quota si
+               misura sul corpo DISEGNATO (osso della testa + 0,14 u) e la targhetta ci sta sopra di 0,62 volte la sua altezza: a 30 u
+               dalla camera la quota resta quella di prima (2,3), da vicino la targhetta tocca la testa. */
+            const _hd49=_R51._hd49||(_R51._hd49=new THREE.Vector3());const _no49=typeof window!=='undefined'&&window.__CPM_NO_G1449;
+            for(const t of _vis){const px=_tpx*(t.g.gold?1.12:1);let y=2.35;let _hy49=null;
+              {try{const av=_R51._av102&&_R51._av102.get(t.g.m);if(av&&av.root){if(av._hb1449===undefined)av._hb1449=_findBone904(av.visualRoot||av.root,/head$/i)||null;
+                if(av._hb1449){av._hb1449.getWorldPosition(_hd49);_hy49=_hd49.y+0.14;}}}catch(_e49){}if(_hy49==null||!(_hy49>0.8&&_hy49<2.6))_hy49=1.95;}
               _pv.set(t.x,y,t.z);const d=_pv.clone().sub(camera.position).dot(_fw);if(d<0.3){t.g.sp.visible=false;continue;}
-              const hW=px/_Hp*2*d*_tV;t.g.sp.scale.set(hW*2.1/0.39,hW,1);
+              const hW=px/_Hp*2*d*_tV;t.g.sp.scale.set(hW*2.1/0.39,hW,1);if(_hy49!=null&&!_no49)y=_hy49+hW*0.62;
+              if(t.g.gold&&(_CPM_TEST||(typeof window!=='undefined'&&window.__CPM_REC))){try{const _hh=_hy49!=null?_hy49:1.95;_pv.set(t.x,_hh,t.z).project(camera);const _a=_pv.y;_pv.set(t.x,y-hW/2,t.z).project(camera);
+                window.__CPM_G1449={y:+y.toFixed(2),hy:+_hh.toFixed(2),d:+d.toFixed(1),gap:+((_pv.y-_a)*_Hp/2).toFixed(1),px:+px.toFixed(1),ph:_ph51};}catch(_e){}}
               const hN=2*px/_Hp,wN=2*px*(2.1/0.39)*(t.g.sp._w96||1)/_Wp;
               const box=(yy)=>{_pv.set(t.x,yy,t.z).project(camera);return[_pv.x-wN/2,_pv.y-hN/2,_pv.x+wN/2,_pv.y+hN/2,_pv.z];};
               const hit=(b)=>_placed.some(q=>{const ox=Math.max(0,Math.min(b[2],q[2])-Math.max(b[0],q[0])),oy=Math.max(0,Math.min(b[3],q[3])-Math.max(b[1],q[1]));return ox*oy>0.12*(b[2]-b[0])*(b[3]-b[1]);});
