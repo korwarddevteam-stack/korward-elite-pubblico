@@ -1625,7 +1625,8 @@
     "rigoristi-1562": "node rigoristi-1562.mjs && CPM_ROSSO=1 node rigoristi-1562.mjs",
     "volto-1612": "node volto-1612.mjs",
     "braccia-1610": "node braccia-1610.mjs",
-    "braccia-passi-1610": "node braccia-passi-1610.mjs"
+    "braccia-passi-1610": "node braccia-passi-1610.mjs",
+    "finale-persa-1563": "node finale-persa-1563.mjs && CPM_ROSSO=1 node finale-persa-1563.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
