@@ -2669,3 +2669,7 @@ Antonio 21/12 07:50 UTC: «Non ricordo le idee, proponi una ad una»; le rispost
 - Antonio 21/12 20:51 (scheda, giro 1165 pezzo 19): «Sì, cognome che sta sempre dentro» → cognome in maiuscolo sopra il numero sulle maglie dei corpi 3D, dipinto e rimpicciolito finché sta nella schiena; niente scritte che strasbordano come nella 7.132.
 
 - Antonio 21/12 21:49: «Lo sponsor del club non lo deve scegliere assolutamente l eroe, non ha voce in capitolo, come nella realta.» → tolta la scelta dello sponsor di maglia (giro 1091); il club rinnova da solo (giro 1192, PO-1418).
+
+- Antonio 23/12 10:01 (scheda «Pubblico su main anche col blocco del treno grande acceso?»): «Sì, pubblica comunque» → si pubblica su main anche col BLOCCO-RILASCI acceso (il blocco ferma solo il rilascio automatico), finche' il blocco resta e con il gate completo verde sulla punta. Prima uscita: 7.999.644.
+
+- Antonio 23/12 10:04 (scheda, giro 1511 PO-1733): «Più lenta in alto» → la popolarita' sale piu' lenta in alto: fino a 72 come prima, sopra 72 meta' rialzo; tetto 72 + stagione da 15 gol (+6) o 22 (+12) + 4 a trofeo (max +16); salvataggi oltre il tetto -1 ogni due settimane (campi popRif1511/popCalo1511).
