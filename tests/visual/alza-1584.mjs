@@ -11,7 +11,7 @@ await page.waitForFunction(() => window.__CPM_PHASE && ['matchday','formations',
 await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: 1, policy: 'seeded', tickMs: 300 }));
 await page.waitForFunction(() => window.__CPM_PHASE() === 'playing', null, { timeout: 180000 });
 await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(false)); await sleep(800);
-await page.evaluate(() => window.__CPM_FORCE_CEREMONY({ kind: 'cup', name: 'COPPA NAZIONALE' }));
+await page.evaluate((k) => window.__CPM_FORCE_CEREMONY({ kind: k, name: k === 'int' ? 'KORWARD CHAMPIONS CUP' : k === 'league' ? "CAMPIONI D'ITALIA" : 'COPPA NAZIONALE' }), process.env.CPM_KIND || 'cup')/* CPM_KIND: cup | int | league */;
 {const t0=Date.now();while(Date.now()-t0<150000){const ok=await page.evaluate(()=>{const A=window.__CPM_AV1029&&window.__CPM_AV1029();return !!A&&A.some(a=>a&&a.proc&&a.proc._isHero&&a._gName==='lift'&&a._gAct&&a._gAct.time>(+window.__LT||1.2));});if(ok)break;await sleep(300);}console.log('lift dopo',(Date.now()-t0)/1000);}
 await page.evaluate(t=>window.__LT=t,process.env.LT||'1.2');
 const R=[];for(let k=0;k<+(process.env.NS||10);k++){R.push(await page.evaluate(()=>{const T=THREE;const A=window.__CPM_AV1029();const a=A.find(a=>a&&a.proc&&a.proc._isHero);if(!a)return null;let tg=null;window.__SC.traverse(o=>{if(!tg&&o._kind24!==undefined)tg=o;});
