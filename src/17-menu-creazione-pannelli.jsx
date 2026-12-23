@@ -1704,6 +1704,9 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
      e ≥60 gol con la stessa maglia — stesso criterio dell'arco «La bandiera» 7.18). Zero campi save. */
   const _flagClub=(()=>{try{const by={};(p.history||[]).forEach(h=>{if(!h||!h.clubId)return;by[h.clubId]=by[h.clubId]||{id:h.clubId,n:h.club,seasons:0,goals:0};by[h.clubId].seasons++;by[h.clubId].goals+=(h.goals||0);});const best=Object.values(by).sort((a,b)=>(b.seasons*100+b.goals)-(a.seasons*100+a.goals))[0];if(best){const _db56=(typeof CLUBS!=="undefined")&&CLUBS.find(c=>c.id===best.id);if(_db56)best.n=_db56.n;}/* [7.257.0 screenshot PO «squadra sbagliata!»] le stagioni U18 condividono l'id del club madre e il nome veniva dalla PRIMA entry dello storico («FC Salernum Primavera», quella del provino): il club del cuore e la maglia ritirata sono del club SENIOR — nome risolto dal DB per id */return best&&best.seasons>=5&&best.goals>=60?best:null;}catch(_e){return null;}})();
   const _firstClub=(p.history||[])[0]?.club||p.club?.n||"il mio primo club";
+  /* [giro 1514d] «le notti prima di una finale» solo a chi una finale l'ha vinta (coppa, coppa europea, torneo con la Nazionale): i trofei
+     sono l'unica traccia salvata delle finali; a chi ha solo campionati o niente, «una partita che contava». Rosso __CPM_NO_G1514. */
+  const _finale1514=(typeof window!=="undefined"&&window.__CPM_NO_G1514)||(p.trophies||[]).some(t=>t&&(t.isNational||/^(cup|euro|int)$/.test(String(t.type||""))));
   const _totG=p.totalGoals||p.goals||0,_totM=p.totalMatches||p.matches||0,_totS=stagioniLettera155(p);
   const trophies=p.trophies||[];
   const history=p.history||[];
@@ -1753,17 +1756,21 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
     const _tCount=Math.min(8,(p.trophies||[]).length);const _tTot94=(p.trophies||[]).length;
     const _cSeasons=stagioniGiocate94(p);
     const _cGoals=p.totalGoals||p.goals||0,_cMatches=p.totalMatches||p.matches||0;
+    /* [giro 1514d] col carattere di sistema al 200% il tributo usciva dallo schermo: sopra la scarpa tagliata, ai lati il grado e la
+       frase, sotto «Continua» irraggiungibile (misurato a 360x800: 6 testi tagliati, il tasto 73 px fuori). Ora si scorre, si centra
+       solo quando ci sta (margin auto) e il grado va a capo. Rosso __CPM_NO_G1514. */
+    const _fit1514=!(typeof window!=="undefined"&&window.__CPM_NO_G1514);
     const _conf=Array.from({length:16},(_,i)=>({left:(i*61+13)%100,delay:((i%8)*0.24).toFixed(2),dur:(2.6+(i%5)*0.4).toFixed(2),col:["#f0b33a","#a3263a","#e0526a","#ffffff"][i%4]}));
     return(
-      <div style={{position:"fixed",inset:0,zIndex:60,background:"radial-gradient(circle at 50% 40%,#5e0f1d 0%,#2b0810 82%)",display:"flex",alignItems:"center",justifyContent:"center",padding:24,overflow:"hidden",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"}}>
+      <div style={{position:"fixed",inset:0,zIndex:60,background:"radial-gradient(circle at 50% 40%,#5e0f1d 0%,#2b0810 82%)",display:"flex",...(_fit1514?{overflowX:"hidden",overflowY:"auto"}:{alignItems:"center",justifyContent:"center",overflow:"hidden"}),padding:24,fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"}}>
         {_conf.map((c,i)=><div key={i} style={{position:"absolute",top:"-8vh",left:c.left+"%",width:9,height:14,borderRadius:3,background:c.col,opacity:0,animation:`confettiFall ${c.dur}s linear ${c.delay}s infinite`}}/>)}
         <div style={{position:"absolute",width:380,height:380,borderRadius:"50%",background:"radial-gradient(circle,rgba(240,179,58,0.20),transparent 70%)",animation:"trophyGlow 3.2s ease-in-out infinite",pointerEvents:"none"}}/>
-        <div style={{position:"relative",textAlign:"center",maxWidth:440}}>
+        <div style={{position:"relative",textAlign:"center",maxWidth:440,...(_fit1514?{margin:"auto",minWidth:0,width:"100%"}:{})}}>
           <div style={{fontSize:64,lineHeight:1,animation:"trophyRise 1s ease-out both"}}>👟</div>
           <div style={{fontSize:FS.small,letterSpacing:6,color:"#f0b33a",fontWeight:800,marginTop:8,animation:"celebTitle .8s ease-out .3s both"}}>FINE DI UN'ERA</div>
           <div style={{fontSize:30,fontWeight:900,color:"#fff",marginTop:6,animation:"celebTitle .8s ease-out .5s both"}}>Grazie, {p.name}</div>
           <div style={{fontSize:FS.body,color:"rgba(255,255,255,0.82)",marginTop:8,animation:"celebTitle .8s ease-out .7s both"}}>{_cSeasons} stagion{_cSeasons===1?"e":"i"} · {_cGoals} gol · {_cMatches} presenze{(p.age||0)?` · ${p.age} anni`:""}</div>
-          <div style={{marginTop:12,display:"inline-flex",alignItems:"center",gap:8,padding:"8px 16px",borderRadius:RAD.pill,background:grade.color+"22",border:`1.5px solid ${grade.color}`,animation:"celebTitle .8s ease-out .9s both"}}>
+          <div style={{marginTop:12,display:"inline-flex",alignItems:"center",gap:8,padding:"8px 16px",...(_fit1514?{flexWrap:"wrap",justifyContent:"center",maxWidth:"100%",boxSizing:"border-box"}:{}),borderRadius:RAD.pill,background:grade.color+"22",border:`1.5px solid ${grade.color}`,animation:"celebTitle .8s ease-out .9s both"}}>
             <span style={{fontSize:FS.title}}>{grade.e}</span>
             <span style={{fontSize:FS.body,fontWeight:900,color:"#fff"}}>{grade.label}</span>{/* [giro 94 D21] viola su viola: l'etichetta in bianco, il colore resta nel bordo */}
             <span style={{fontSize:FS.caption,color:"rgba(255,255,255,0.65)"}}>· {legacyScore}/1000</span>
@@ -1788,7 +1795,7 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
           <div style={{textAlign:"left",background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.12)",borderRadius:RAD.md,padding:"11px 15px",animation:"celebTitle .8s ease-out .2s both"}}>
             <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.88)",lineHeight:1.75,fontStyle:"italic"}}>
               «Cari tifosi,<br/>
-              tutto è cominciato con un pallone e un provino al {_firstClub}. Da quel giorno sono passate {_totS} stagioni, {presenzeLettera159(p).testo} e {_totG} gol — ma i numeri non raccontano gli abbracci, i cori sotto la curva, le notti in cui non riuscivo a dormire prima di una finale.<br/>
+              tutto è cominciato con un pallone e un provino al {_firstClub}. Da quel giorno sono passate {_totS} stagioni, {presenzeLettera159(p).testo} e {_totG} gol — ma i numeri non raccontano gli abbracci, i cori sotto la curva, le notti in cui non riuscivo a dormire prima di {_finale1514?"una finale":"una partita che contava"}.<br/>
               {(_flagClub?`Al ${_flagClub.n} lascio il pezzo più grande del mio cuore: ${_flagClub.seasons} stagioni e ${_flagClub.goals} gol insieme non si dimenticano. `:"A ogni maglia che ho vestito lascio un pezzo di cuore. ")}
               {(p.life&&(p.life.stage==="sposato"||p.life.stage==="genitore"))?`Il grazie più grande va a ${p.life.name}${p.life.stage==="genitore"?" e ai nostri figli":""}: le notti difficili le avete vinte voi, prima di me. `:""}{/* [7.29.0 ONDA 4 §S14] payoff della vita privata */}
               Oggi appendo le scarpette al chiodo. Grazie di tutto — siete stati voi la mia carriera.»
@@ -2220,9 +2227,17 @@ const _natClub390=n=>{const c=CLUBS.find(x=>x.n===n);return c?c.nat:null;};
 const _origine390=p=>{const h=(p.history||[]).find(x=>x&&!/Primavera/i.test(String(x.league||""))&&x.clubId);const c=h?CLUBS.find(x=>x.id===h.clubId):null;return c?c.nat:(p.club&&_natClub390(p.club.n))||null;};
 const sfide390Attive=p=>{if(typeof window!=="undefined"&&window.__CPM_NO_G390)return[];if((p.proStatus||"u18")!=="pro"||(p.season||1)<5)return[];
   const f=((p.sfide390&&p.sfide390.fatte)||[]);return SFIDE390.map(d=>{const g=f.find(x=>x.id===d.id),r=d.prog(p);return{...d,fatta:!!g||r.v>=r.m,season:g&&g.season,v:r.v,m:r.m};});};
+/* [giro 1514] l'annuncio delle sfide elenca solo quelle ancora da fare: una fascia gia' al braccio non e' un'impresa che «ti aspetta»
+   (misurato: capitano dalla 4ª stagione, alla 5ª il diario diceva «ti aspettano ... la fascia» e subito «Sfida compiuta»). Rosso __CPM_NO_G1514. */
+const _NOMI1514={estero:"titolo all'estero",capitano:"la fascia",coppa_piccolo:"una coppa europea con un club piccolo",caps100:"cento presenze in Nazionale"};
+function corpoSfide1514(at){const V="Dopo anni di carriera ti aspettano quattro imprese piu' grandi: titolo all'estero, la fascia, una coppa europea con un club piccolo, cento presenze in Nazionale.";
+  try{if(typeof window!=="undefined"&&window.__CPM_NO_G1514)return V;const da=(at||[]).filter(a=>!a.fatta),gia=(at||[]).filter(a=>a.fatta);if(!gia.length)return V;
+    const el=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" e "+l[l.length-1];const N=["","una","due","tre","quattro"];
+    if(!da.length)return "Dopo anni di carriera le imprese piu' grandi le hai gia' compiute tutte: "+el(gia.map(a=>_NOMI1514[a.id]))+".";
+    return "Dopo anni di carriera ti "+(da.length===1?"aspetta un'impresa piu' grande: ":"aspettano "+N[da.length]+" imprese piu' grandi: ")+el(da.map(a=>_NOMI1514[a.id]))+". "+(gia.length===1?"Una":N[gia.length].replace(/^./,c=>c.toUpperCase()))+" l'hai gia' fatt"+(gia.length===1?"a":"e")+": "+el(gia.map(a=>_NOMI1514[a.id]))+".";}catch(_e){return V;}}
 /* UN passo: apre le sfide alla 5ª stagione e chiude quelle compiute (premio: popolarita', morale, voce nel diario). Ritorna {p,msgs} o null se nulla cambia. */
 const passoSfide390=p=>{const at=sfide390Attive(p);if(!at.length)return null;const s0=p.sfide390||{aperte:0,fatte:[]};const msgs=[];let q=p,fatte=s0.fatte||[];let aperte=s0.aperte||0;
-  if(!aperte){aperte=p.season||5;msgs.push("🎯 Nuove sfide da grande: apri il Profilo.");q={...q,diary:capDiary([...(q.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🎯",headline:"Nuove sfide da grande",body:"Dopo anni di carriera ti aspettano quattro imprese piu' grandi: titolo all'estero, la fascia, una coppa europea con un club piccolo, cento presenze in Nazionale.",color:TH.goldText}])};}
+  if(!aperte){aperte=p.season||5;msgs.push("🎯 Nuove sfide da grande: apri il Profilo.");q={...q,diary:capDiary([...(q.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🎯",headline:"Nuove sfide da grande",body:corpoSfide1514(at),color:TH.goldText}])};}
   at.forEach(a=>{if(a.fatta&&!fatte.some(x=>x.id===a.id)){fatte=[...fatte,{id:a.id,season:p.season||1}];msgs.push(a.e+" Sfida compiuta: "+a.t+"!");
     q={...q,popularity:clamp((q.popularity||20)+a.premio.pop,0,100),morale:clamp((q.morale||70)+a.premio.mor,0,100),diary:capDiary([...(q.diary||[]),{season:p.season||1,week:p.week||1,type:"milestone",e:a.e,headline:"Sfida compiuta: "+a.t,body:"S."+(p.season||1)+" · "+a.d,color:TH.goldText}])};}});
   if(aperte===s0.aperte&&fatte.length===(s0.fatte||[]).length)return null;

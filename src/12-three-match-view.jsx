@@ -60,6 +60,35 @@ const _TC1408={'mx-goalkeeper-catch-2':[0.45,0.9]/* [giro 1410] presa comoda al 
 function _tc1408(A){try{const c=A.getClip(),r=_TC1408[c.name];if(r)return r;const d=c.duration||1.2;return [Math.min(1.1,d*0.33),Math.min(d-0.05,d*0.5)];}catch(_e){return [1.1,1.3];}}
 function _c1407(P){try{return !!(P&&P.hlOutcomeKind==="corner"&&!P.hlDef&&(P.hlType==="shot"||P.hlType==="header"||P.hlType==="freekick"||P.hlType==="penalty")&&!(typeof window!=='undefined'&&window.__CPM_NO_G1407));}catch(_e){return false;}}
 function _g1186(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1186);}catch(_e){return true;}}
+/* [giro 1525 PO-1752] I CORPI FUORI QUADRO NON SI DISEGNANO, A IMMAGINE IDENTICA. Ogni maglia scheletrata dei corpi aveva
+   frustumCulled=false (la sfera di three e' quella della posa di riposo e non segue le ossa): misurato negli highlight, in
+   OGNI tipo di stadio, 21-30 chiamate di corpi su 250-290 (13-17 mila triangoli su 94-130 mila) disegnate fuori dal quadro.
+   Qui, solo nel disegno principale della partita (_ATT1525), la prova del quadro di una maglia scheletrata usa la sfera
+   delle sue OSSA in quel fotogramma (le stesse matrici che usa la pelle): centro nel riquadro delle ossa, raggio 1,6 volte
+   la meta' della sua diagonale (piu' largo di qualunque vertice: punta del piede, dita, capelli). Fuori dal disegno
+   principale (prova 720b, foto, altre scene) la maglia si disegna come prima. Le ossa di una maglia saltata si aggiornano
+   lo stesso (boneTransform delle misure della suola le legge). Vale anche per la passata d'ombra (stesse ossa, quadro della
+   luce). Rosso __CPM_NO_G1525 (= tutto disegnato come prima), testimone __CPM_W1525 (prove, saltate). */
+let _ATT1525=0,_FR1525=0;const _W1525={prove:0,saltate:0,ultimo:0};
+function _K1525(){try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window.__CPM_K1525==='number'&&window.__CPM_K1525!==0)return window.__CPM_K1525;}catch(_e){}return 1.6;}/* solo banco: raggio sbagliato apposta per provare che il guardiano lo vede */
+function _g1525(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1525);}catch(_e){return true;}}
+const _SF1525=(typeof THREE!=='undefined'&&THREE.Sphere)?new THREE.Sphere():null;
+function _sfera1525(sk){/* una volta per scheletro e per fotogramma */const c=sk._s1525||(sk._s1525={f:-1,x:0,y:0,z:0,r:0});if(c.f===_FR1525)return c;
+  let a=1e9,b=1e9,d=1e9,A=-1e9,B=-1e9,D=-1e9;const bs=sk.bones;for(let i=0;i<bs.length;i++){const e=bs[i].matrixWorld.elements,x=e[12],y=e[13],z=e[14];
+    if(x<a)a=x;if(x>A)A=x;if(y<b)b=y;if(y>B)B=y;if(z<d)d=z;if(z>D)D=z;}
+  c.x=(a+A)/2;c.y=(b+B)/2;c.z=(d+D)/2;c.r=_K1525()*0.5*Math.sqrt((A-a)*(A-a)+(B-b)*(B-b)+(D-d)*(D-d));c.f=_FR1525;return c;}
+(function(){try{const P=(typeof THREE!=='undefined')&&THREE.Frustum&&THREE.Frustum.prototype;if(!P||P._f1525||!_SF1525)return;
+  Object.defineProperty(P,'_f1525',{value:1,enumerable:false});const f=P.intersectsObject;
+  P.intersectsObject=function(o){if(o&&o._c1525){if(!_ATT1525)return true;const sk=o.skeleton;if(!sk||!sk.bones||!sk.bones.length)return true;
+    const c=_sfera1525(sk);if(!(Math.abs(c.r)>0)||Math.abs(c.r)>1e6)return true;_SF1525.center.set(c.x,c.y,c.z);_SF1525.radius=c.r;_W1525.prove++;
+    const ok=_K1525()<0?false:this.intersectsSphere(_SF1525);/* K<0 solo banco: salta tutto, per provare che il confronto dei pixel vede */if(!ok){_W1525.saltate++;if(sk._u1525!==_FR1525){sk._u1525=_FR1525;try{sk.update();}catch(_e){}}}return ok;}
+    return f.call(this,o);};}catch(_e){}})();
+function _disegna1525(renderer,scene,camera,R){/* R: cache per scena {v,l} delle maglie scheletrate */
+  const on=_g1525();if(on||R.l){if(!R.l||R.v!==_VER1338){const l=[];scene.traverse(o=>{if(o.isSkinnedMesh)l.push(o);});R.l=l;R.v=_VER1338;}
+    for(let i=0;i<R.l.length;i++){const o=R.l[i];if(!o._c1525)Object.defineProperty(o,'_c1525',{value:1,enumerable:false,writable:true});o.frustumCulled=on;}
+    if(!on)R.l=null;}
+  _FR1525++;_W1525.ultimo=_W1525.saltate;_ATT1525=on?1:0;try{renderer.render(scene,camera);}finally{_ATT1525=0;}
+  try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_W1525=_W1525;}catch(_e){}}
 function _premia1186(T,podiumGrp,goldMat,podMat){try{if(!podiumGrp||!podiumGrp._rett24)return null;
   const W={led:0,scintille:0,nastrini:0,chiave:null,kind:null};
   const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const t=new T.CanvasTexture(c);t.anisotropy=1;const r={c,t,g:c.getContext('2d'),w,h,f};r.disegna=(...a)=>{f(r.g,w,h,...a);t.needsUpdate=true;};return r;};
@@ -12599,8 +12628,19 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 const m=_du226.m,_hx6=hero.position.x+50,_hy6=hero.position.z/0.68+50;
                 const _morde=(sg.tag==='burst')||(sg.tag==='feint'&&_du226.fermo&&p>=0.55)||(sg.tag!=='slow'&&sg.tag!=='feint'&&sg.tag!=='burst'&&p>=0.5);
                 if(_tn585d){sr.current._sep585={m,k:P.hlSitKey};/* [giro 585] tunnel: davanti all'eroe sulla sua linea finche' parte il tocco, poi piantato dove sta (il pallone gli passa fra i piedi) */if((sg.kind!=='tunnel'||(S6._h226&&S6._h226.k===P.hlSitKey&&S6._h226.on))&&sg.tag!=='burst'){/* durante l'attesa del tunnel continua ad arrivare */if(_du226.hx585==null)_du226.hx585=m.position.x+50;_du226.gx=clamp(Math.max(_du226.hx585,_hx6+3.2),2,97);_du226.gy=clamp(_hy6,3,97);}else{if(_du226.bx==null){_du226.bx=clamp(m.position.x+50,2,97);_du226.by=clamp(m.position.z/0.68+50,3,97);}_du226.gx=_du226.bx;_du226.gy=_du226.by;}}else
+                if(sg.tag==='feint')_du226.f1288=1;/* [giro 1288] la rincorsa vale solo DOPO una finta: prima della finta il difensore deve stare davanti (dribbling-226, criterio 6) */
                 if(!_morde&&_du226.bx==null){_du226.gx=clamp(_hx6+2.3,2,97);_du226.gy=clamp(_hy6+_du226.sd*0.6,3,97);}
-                else{if(_du226.bx==null){_du226.bx=clamp(m.position.x+50-0.3,2,97);_du226.by=clamp(_hy6+_du226.sd*4.6,3,97);}_du226.gx=_du226.bx;_du226.gy=_du226.by;}
+                else{if(_du226.bx==null){_du226.bx=clamp(m.position.x+50-0.3,2,97);_du226.by=clamp(_hy6+_du226.sd*4.6,3,97);}_du226.gx=_du226.bx;_du226.gy=_du226.by;
+                  /* [giro 1288 PO-1515 · Antonio 21/12 «credibili e realistici»] IL DIFENSORE SALTATO RINCORRE. MISURATO (partita vera seme 101,
+                     «Roulette e tiro» al 62'): dopo la finta il difensore del duello si piantava sul punto dell'abbocco (bx/by) e ci restava per
+                     tutto lo scatto e il tiro: l'eroe arrivava sul fondo a x 94, lui fermo a x 85,5, 8-9 u dietro, e la regia lo metteva in
+                     primo piano come una statua fra la camera e l'azione. Ora, finita la finta, appena l'eroe gli e' passato davanti di 1 u
+                     si gira e lo insegue: bersaglio 1,4 u dietro l'eroe dal lato da cui ha abboccato, col suo modello di corsa (arriva in
+                     ritardo, non lo riprende). Esclusi tunnel (585) e sombrero (586), che hanno il loro copione. Rosso __CPM_NO_G1288. */
+                  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1288)&&!_tn585d&&!(S6._fnt39&&S6._fnt39.k===P.hlSitKey&&S6._fnt39.c==='sombrero')&&sg.tag!=='feint'&&sg.tag!=='slow'&&_du226.f1288){
+                    if(!_du226.c1288&&(_hx6-(m.position.x+50))>1)_du226.c1288=1;
+                    if(_du226.c1288){_du226.gx=clamp(_hx6-1.4,2,97);_du226.gy=clamp(_hy6+(_du226.sd||1)*1.2,3,97);}}
+                  if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1288)){try{const W=window.__CPM_G1288=(window.__CPM_G1288&&window.__CPM_G1288.k===P.hlSitKey)?window.__CPM_G1288:{k:P.hlSitKey,max:0,n:0,no:window.__CPM_NO_G1288?1:0};const g=Math.hypot(_hx6-(m.position.x+50),_hy6-(m.position.z/0.68+50));W.n++;if(sg.tag!=='feint'&&sg.tag!=='slow'&&g>W.max)W.max=+g.toFixed(2);W.tag=sg.tag;W.c=_du226.c1288?1:0;Object.defineProperty(W,'m',{value:m,enumerable:false,configurable:true});}catch(_e){}}}
                 if(sg.tag==='feint'&&S6._fnt39&&S6._fnt39.k===P.hlSitKey&&S6._fnt39.c==='sombrero'&&!(typeof window!=='undefined'&&window.__CPM_NO_G586)){if(_du226.s586x==null){_du226.s586x=clamp(Math.max(_du226.m.position.x+50,_hx6+2.6),2,97);_du226.s586y=clamp(_hy6-(_du226.sd||1)*1.0,3,97);}/* un passo dal lato opposto a quello da cui l'eroe lo aggira (sd = verso del tratto di finta) */_du226.gx=_du226.s586x;_du226.gy=_du226.s586y;}/* [giro 586 PO-759] nel sombrero il difensore si pianta DAVANTI all'eroe, sulla sua linea (almeno 2,6 avanti, misurato: col punto del duello stava 1,2 u di lato e a meta' volo l'eroe gli era gia' accanto) e li' resta: il pallone gli passa sopra la testa e l'eroe gli gira attorno (il duello 226 lo avrebbe tenuto 2,3 u davanti all'eroe in corsa) */
                 _du226.fr=(S6._fr226|0);}}
             /* [giro 295 PO-518 «Logica di gioco comanda», decisione PO 18/11. Rosso __CPM_NO_G295, guardiano portiere-295 braccio 1]
@@ -19175,7 +19215,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       }catch(_e548){}}
       sr.current._sc548r=null;
       if(sr.current._cut204!=null&&now-sr.current._cut204<300)renderer.clear();/* [giro 204] lo stacco della premiazione: 0,3 s di nero (il colore di sfondo e' quasi nero) */
-      else if(!(typeof window!=='undefined'&&window.__CPM_ATT196===true&&!window.__CPM_NO_G196)&&!_sotto1237()){if(sr.current._noDis219)sr.current._noDis219=0;else if(!_pend219()){try{_segni866();}catch(_e866){}try{_near1341();}catch(_e1341){}renderer.render(scene,camera);_vp469.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_vpOk469=true;/* [giro 469] la camera DISEGNATA, per il ritmo del mixer */}/* [giro 219] un tocco in coda passa prima del disegno */}/* [giro 196 PO-449] durante l'attesa dei corpi non si disegna: nessun fotogramma con corpi di riserva o in T-pose, nemmeno prima che la schermata opaca arrivi a schermo */
+      else if(!(typeof window!=='undefined'&&window.__CPM_ATT196===true&&!window.__CPM_NO_G196)&&!_sotto1237()){if(sr.current._noDis219)sr.current._noDis219=0;else if(!_pend219()){try{_segni866();}catch(_e866){}try{_near1341();}catch(_e1341){}_disegna1525(renderer,scene,camera,sr.current._r1525||(sr.current._r1525={}));try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_DIS1525=()=>_disegna1525(renderer,scene,camera,sr.current._r1525||(sr.current._r1525={}));}catch(_e){}_vp469.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_vpOk469=true;/* [giro 469] la camera DISEGNATA, per il ritmo del mixer */}/* [giro 219] un tocco in coda passa prima del disegno */}/* [giro 196 PO-449] durante l'attesa dei corpi non si disegna: nessun fotogramma con corpi di riserva o in T-pose, nemmeno prima che la schermata opaca arrivi a schermo */
       /* [giro 710 PO-922, solo sonde: window.__CPM_REC710] TESTIMONE DELLA PARATA SUL TIRO DEL COMPAGNO. Sul fotogramma DISEGNATO (dopo
          il render, prima di togliere la scossa) annota, dall'istante in cui parte il tiro del compagno (post-arco assist_shot) fino a 8 s di parete (il banco gira a pochi fotogrammi al secondo)
          dopo: tempo di scena, tipo e avanzamento del post-arco, gesto del portiere avversario e suo tempo, distanza pallone-portiere,

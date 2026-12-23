@@ -314,3 +314,7 @@ Segnalato da fuori-1165 sulla scena gi7 («Stacco sul primo palo»): col banco c
   3/3 a 4,0-5,0 m. Verdi anche fuori-1165 (7+7), tiri-367, portiere-223, portiere-265, portiere-295.
 - Foto `giri/scene-fuori-partita/testa-fuori-1502-prima-dopo-412.jpg`: prima pallone fermo a 7,45 m dal palo contro il cartellone,
   dopo 0,72 m, accanto al palo (il testo dell'esito dice gia' «Tiro fuori di poco»).
+
+## Giro 1503 PO-1743 ritirato (23/12)
+
+La camera dell'esultanza che guardava dove arriva chi corre verso l'eroe (commit 7eca6eb4 e 19af0cda) è stata tolta. Sulla corsa di prova 51321223903 esultanza-656 andava peggio di prima. badge_tap aveva il 19,5% di fotogrammi coperti, con quota 0,13 (prima 6,3% e 0,028). Lo sguardo in uscita girava a 178 gradi/s, contro un tetto di 90. In locale, a CPU ×8, sembrava migliorare (0-4,6% contro 13,8-17,4%), ma il runner non si comporta così. La copertura dipende dai tempi, e il banco qui non la riproduce come il runner. Il difetto resta aperto, da riprendere misurando sul runner.

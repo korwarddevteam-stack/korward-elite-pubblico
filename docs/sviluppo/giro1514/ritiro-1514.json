@@ -1,0 +1,74 @@
+{
+ "pagine": {
+  "tributo-t360-100": {
+   "bottoni": [
+    "Continua →"
+   ],
+   "difetti": []
+  },
+  "lettera-t360-100": {
+   "bottoni": [
+    "Rivivi la carriera →"
+   ],
+   "difetti": []
+  },
+  "atto3-t360-100": {
+   "bottoni": [
+    "🏟️ Hall of Fame — Lega›",
+    "✨ Momenti Indimenticabili›",
+    "📰 Verdetto della Stampa›",
+    "🆚 Il Verdetto Finale — Tu vs Bruno Salvatori›",
+    "🏟️ Club della Carriera›",
+    "🏆 Albo d'Oro›",
+    "📖 Biografia›",
+    "📋 Copia Riepilogo Carriera",
+    "🌟 Nuova Partita+ — Bonus Leggenda (+3 stats)",
+    "👨‍👦 Inizia la carriera di tuo figlio",
+    "🏠 Torna al Menu Principale"
+   ],
+   "difetti": [],
+   "ultima": true
+  },
+  "tributo-t412-100": {
+   "bottoni": [
+    "Continua →"
+   ],
+   "difetti": []
+  },
+  "lettera-t412-100": {
+   "bottoni": [
+    "Rivivi la carriera →"
+   ],
+   "difetti": []
+  },
+  "atto3-t412-100": {
+   "bottoni": [
+    "🏟️ Hall of Fame — Lega›",
+    "✨ Momenti Indimenticabili›",
+    "📰 Verdetto della Stampa›",
+    "🆚 Il Verdetto Finale — Tu vs Bruno Salvatori›",
+    "🏟️ Club della Carriera›",
+    "🏆 Albo d'Oro›",
+    "📖 Biografia›",
+    "📋 Copia Riepilogo Carriera",
+    "🌟 Nuova Partita+ — Bonus Leggenda (+3 stats)",
+    "👨‍👦 Inizia la carriera di tuo figlio",
+    "🏠 Torna al Menu Principale"
+   ],
+   "difetti": [],
+   "ultima": true
+  }
+ },
+ "difetti": [],
+ "passaggi": {
+  "menu": {
+   "salvato": true,
+   "tasto": true,
+   "dopo": "🔊\nv 7.999.642\nK⚽rward\nElite\n\nSIMULATORE DI CARRIERA CALCISTICA\n\nDa promessa a leggenda\n\nGrafica Probe\n🏁 Carriera conclusa · S.12\n💾 23/12/26, 11:28\n86\nOVR\n🏛️ RIVIVI IL FINALE →\n🗑️ Elimina\nSalvataggio 2 — libero\nNuova carriera\nSalvataggio 3 — libero\nNuova carriera\n🏛️ Le tue leggende (1)\n💾\nSalva"
+  },
+  "figlio": {
+   "tasto": "👨‍👦 Inizia la carriera di tuo figlio",
+   "dopo": "🔊\n← Home\nNUOVA CARRIERA · CHI SEI\nCREA IL TUO CALCIATORE\nPASSO 1 DI 3 · CREA IL CALCIATORE\n1\nCrea il calciatore\n2\nI provini\n3\nScegli il club\nScrivi il tuo nome e scegli l'aspetto: tutto il resto è facoltativo.\n👤 IDENTITÀ\nIL NOME DI TUO FIGLIO (OBBLIGATORIO)\nCognome: Probe · come tuo padre\n \n0/16\nK"
+  }
+ }
+}

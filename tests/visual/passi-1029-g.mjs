@@ -11,7 +11,11 @@ import fs from 'node:fs';
 const T = process.env.CPM_T1029 || '150';
 const corri = (rosso, arb) => new Promise(ok => { const p = spawn(process.execPath, [new URL('./passi-partita-1029.mjs', import.meta.url).pathname, T], { env: { CPM_MIS_MIN: '70', ...process.env, ...(rosso ? { CPM_ROSSO1029: '1' } : {}), ...(arb ? { CPM_ROSSO_ARB: '1' } : {}) }, stdio: ['ignore', 'pipe', 'pipe'] });
   let o = ''; p.stdout.on('data', d => o += d); p.stderr.on('data', d => o += d); p.on('close', c => ok({ c, o })); });
-const [v, r, ra] = await Promise.all([corri(false), new Promise(ok => setTimeout(() => corri(true).then(ok), 4000)), new Promise(ok => setTimeout(() => corri(false, true).then(ok), 8000))]);
+/* [rossi del treno 23/12, corsa 51297044317] I TRE BRACCI UNO DOPO L'ALTRO. In parallelo, sul runner (due core, piu' guardiani insieme), i
+   fotogrammi coi corpi accesi arrivavano a piu' di un secondo l'uno dall'altro: la misura azzera la coda di un corpo dopo 1 s senza fotogrammi
+   (e' la sua regola contro velocita' x intervallo), quindi in 16 s di scelta misurava 6 secondi-corpo e il sobbalzo dell'arbitro (un periodo
+   di 0,98 s) non si vedeva mai: «rosso arbitro 0». Da soli i fotogrammi tornano sotto il secondo. Soglie e misura invariate. */
+const v = await corri(false), r = await corri(true), ra = await corri(false, true);
 /* [rossi del treno grande 23/12] terzo braccio: l'arbitro col sobbalzo procedurale di prima (__CPM_NO_G1501). Misurato: l'arbitro da solo
    faceva 7-8 dei secondi-corpo sul posto su 100 in scelta (bacino e piedi su e giu' di 6,5 cm insieme); con la correzione 0. */
 const leggi = f => { try { return JSON.parse(fs.readFileSync(new URL('./out/passi-1029/' + f, import.meta.url))); } catch (e) { return null; } };
