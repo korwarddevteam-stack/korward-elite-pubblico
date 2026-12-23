@@ -75766,10 +75766,16 @@ const getThisWeekMatchday=()=>{
     const _curG=_split?Math.max(0,(p.goals||0)-(_spP.g||0)):(p.goals||0);
     const rated=(p.matchHistory||[]).filter(m=>m&&typeof m.rating==="number");
     const avg=rated.length?Math.round(rated.reduce((s,m)=>s+m.rating,0)/rated.length*100)/100:null;
+    const _sc1388=hist?((hist.season===(p.season||1)-1)?"la stagione scorsa":("nella stagione "+hist.season)):"";
     return[
+      /* [giro 1388 · PO-1615] le etichette parlavano in sigle e chiamavano «record» la sola stagione scorsa: «Batti il tuo record:
+         4+ gol (S.3: 0)», «Media voto ≥ 6.7». Ora frasi intere col numero all'italiana. Rosso __CPM_NO_G1388 = etichette di prima. */
+      (typeof window!=='undefined'&&window.__CPM_NO_G1388)?
       {k:"gol",label:_split?(hist?`Ritmo da record: ${gT}+ gol col nuovo club (S.${hist.season}: ${hist.goals||0})`:`Da qui a fine stagione: ${gT}+ gol col nuovo club`)
-        :(hist?`Batti il tuo record: ${gT}+ gol (S.${hist.season}: ${hist.goals||0})`:`La prima stagione da pro: ${gT}+ gol`),cur:_curG,target:gT,done:_curG>=gT},
-      {k:"voto",label:"Media voto ≥ 6.7 (almeno 5 gare)",cur:avg,target:6.7,done:avg!=null&&rated.length>=5&&avg>=6.7,n:rated.length}
+        :(hist?`Batti il tuo record: ${gT}+ gol (S.${hist.season}: ${hist.goals||0})`:`La prima stagione da pro: ${gT}+ gol`),cur:_curG,target:gT,done:_curG>=gT}
+      :{k:"gol",label:_split?(hist?`Almeno ${gT} gol col nuovo club (${_sc1388}: ${hist.goals||0})`:`Almeno ${gT} gol col nuovo club da qui a fine stagione`)
+        :(hist?`Almeno ${gT} gol (${_sc1388}: ${hist.goals||0})`:`Prima stagione da pro: almeno ${gT} gol`),cur:_curG,target:gT,done:_curG>=gT},
+      {k:"voto",label:(typeof window!=='undefined'&&window.__CPM_NO_G1388)?"Media voto ≥ 6.7 (almeno 5 gare)":"Media voto di almeno 6,7 (su 5 partite o più)",cur:avg,target:6.7,done:avg!=null&&rated.length>=5&&avg>=6.7,n:rated.length}
     ];
   }catch(_e){return null;}};
   const persGoalsOutcome=(p)=>{const gs=persGoals(p);if(!gs)return null;const met=gs.filter(g=>g.done).length;
@@ -84247,10 +84253,10 @@ const getThisWeekMatchday=()=>{
           {gs.map((g,i)=>{
             const pct=g.k==="voto"?(g.cur!=null?Math.min(100,Math.round((g.cur/g.target)*100)):0):Math.min(100,Math.round(((g.cur||0)/Math.max(1,g.target))*100));
             return(
-            <div key={g.k} style={{marginBottom:i<gs.length-1?10:6}}>
-              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:3}}>
+            <div key={g.k} data-cpm="pers1388" style={{marginBottom:i<gs.length-1?10:6}}>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:3,gap:(typeof window!=='undefined'&&window.__CPM_NO_G1388)?undefined:8}}>
                 <div style={{fontSize:FS.caption,color:g.done?TH.txGreen:TH.text,fontWeight:g.done?700:400}}>{g.done?"✅ ":"🏹 "}{g.label}</div>
-                {g.done?<span style={{fontSize:FS.caption,background:TH.winBg,color:TH.winFg,padding:"1px 7px",borderRadius:RAD.pill,fontWeight:FW.bold,flexShrink:0}}>FATTO</span>:<div className="cpm-num" style={{fontSize:FS.caption,color:TH.muted,fontWeight:FW.semibold}}>{g.k==="voto"?(g.cur!=null?`${g.cur} (${g.n} gare)`:"—"):`${g.cur} / ${g.target}`}</div>}
+                {g.done?<span style={{fontSize:FS.caption,background:TH.winBg,color:TH.winFg,padding:"1px 7px",borderRadius:RAD.pill,fontWeight:FW.bold,flexShrink:0}}>FATTO</span>:<div className="cpm-num" style={{fontSize:FS.caption,color:TH.muted,fontWeight:FW.semibold}}>{g.k==="voto"?(g.cur!=null?((typeof window!=='undefined'&&window.__CPM_NO_G1388)?`${g.cur} (${g.n} gare)`:`${String(g.cur).replace(".",",")} · ${g.n} ${g.n===1?"partita":"partite"}`):"—"):`${g.cur} / ${g.target}`}</div>}
               </div>
               <div style={{height:5,background:TH.track,borderRadius:RAD.pill,overflow:"hidden"}}>
                 <div style={{height:"100%",width:`${pct}%`,background:g.done?TH.success:TH.accent,borderRadius:RAD.pill,transition:"width .4s"}}/>
