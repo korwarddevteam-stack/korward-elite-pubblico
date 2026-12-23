@@ -738,8 +738,8 @@ function Segnala1573(){
       <Btn data-cpm="segnala1573-copia" onClick={copia} v="primary" fw>{copiato?"✓ Copiato: incollalo dove vuoi":"📋 Copia il testo"}</Btn>
       <Btn data-cpm="segnala1573-mail" onClick={()=>{try{(window.__CPM_G1573=window.__CPM_G1573||[]).push({a:"mail",tipo});}catch(_e){}mailSegnala1573(tipo);}} v="secondary" fw>✉️ Scrivi una mail</Btn>
     </div>}>
-    <div style={{display:"flex",gap:SP.sm,marginBottom:SP.md}}>{scheda("problema","🛠️ Un problema")}{scheda("idea","💡 Un'idea")}</div>
-    <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginBottom:SP.sm}}>Copia il testo e mandalo dove preferisci (WhatsApp, Facebook, Instagram o mail), se puoi con una foto dello schermo. Scrivi tu cosa è successo: il resto aiuta a ritrovare il problema.</div>
+    <div style={{display:"flex",gap:SP.sm,marginBottom:SP.md}}>{scheda("problema","🛠️ Problema")}{scheda("idea","💡 Idea")}</div>
+    <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginBottom:SP.sm}}>Mandalo dove preferisci (WhatsApp, Facebook, Instagram o mail), se puoi con una foto dello schermo.</div>
     <pre data-cpm="segnala1573-testo" style={{margin:0,padding:"10px 12px",borderRadius:RAD.md,background:TH.surface2,border:"1px solid "+TH.divider,color:TH.text,fontFamily:"inherit",fontSize:FS.small,lineHeight:1.45,whiteSpace:"pre-wrap",overflowWrap:"anywhere",userSelect:"text",WebkitUserSelect:"text"}}>{testo.trim()}</pre>
     <div data-cpm="segnala1573-privacy" style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.4,marginTop:SP.sm}}>🔒 Nessun nome né contatto: solo versione, tipo di telefono e punto del gioco. Non parte niente da solo.</div>
   </Modal>);

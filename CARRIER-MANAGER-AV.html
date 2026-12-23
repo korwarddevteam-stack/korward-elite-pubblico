@@ -7264,7 +7264,7 @@ function datiSegnala1573(){const r=[];try{
   const c=(typeof window!=='undefined'&&window.__CPM_CTX1573)||null;
   if(c&&c.s)r.push("Nel gioco: stagione "+c.s+", settimana "+(c.w||1)+(c.tab?" · "+(_SCHEDE1573[c.tab]||c.tab):"")+(c.pro==="u18"?" · Primavera":""));else r.push("Nel gioco: fuori dalla carriera");
 }catch(_e){}return r;}
-const testoSegnala1573=(tipo)=>(tipo==="idea"?"La mia idea:\n\n\n":"Cosa è successo (e cosa stavi facendo):\n\n\n")+"— Dati per gli sviluppatori —\n"+datiSegnala1573().join("\n");
+const testoSegnala1573=(tipo)=>(tipo==="idea"?"La mia idea:\n\n":"Cosa è successo (e cosa stavi facendo):\n\n")+"— Dati per gli sviluppatori —\n"+datiSegnala1573().join("\n");
 const mailSegnala1573=(tipo)=>{try{const s=encodeURIComponent(tipo==="idea"?"💡 Idea — Korward Elite":"🛠️ Problema — Korward Elite");window.open("mailto:"+_feedbackTo()+"?subject="+s+"&body="+encodeURIComponent(testoSegnala1573(tipo)),"_blank");}catch(e){}};
 const apriSegnala1573=()=>{if(!_g1573())return openFeedback();try{window.dispatchEvent(new CustomEvent("cpm-segnala1573"));}catch(_e){openFeedback();}};
 // Sprint ENV — ambiente rilevato automaticamente dal runtime (non gestito manualmente).
@@ -89133,8 +89133,8 @@ function Segnala1573(){
       <Btn data-cpm="segnala1573-copia" onClick={copia} v="primary" fw>{copiato?"✓ Copiato: incollalo dove vuoi":"📋 Copia il testo"}</Btn>
       <Btn data-cpm="segnala1573-mail" onClick={()=>{try{(window.__CPM_G1573=window.__CPM_G1573||[]).push({a:"mail",tipo});}catch(_e){}mailSegnala1573(tipo);}} v="secondary" fw>✉️ Scrivi una mail</Btn>
     </div>}>
-    <div style={{display:"flex",gap:SP.sm,marginBottom:SP.md}}>{scheda("problema","🛠️ Un problema")}{scheda("idea","💡 Un'idea")}</div>
-    <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginBottom:SP.sm}}>Copia il testo e mandalo dove preferisci (WhatsApp, Facebook, Instagram o mail), se puoi con una foto dello schermo. Scrivi tu cosa è successo: il resto aiuta a ritrovare il problema.</div>
+    <div style={{display:"flex",gap:SP.sm,marginBottom:SP.md}}>{scheda("problema","🛠️ Problema")}{scheda("idea","💡 Idea")}</div>
+    <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginBottom:SP.sm}}>Mandalo dove preferisci (WhatsApp, Facebook, Instagram o mail), se puoi con una foto dello schermo.</div>
     <pre data-cpm="segnala1573-testo" style={{margin:0,padding:"10px 12px",borderRadius:RAD.md,background:TH.surface2,border:"1px solid "+TH.divider,color:TH.text,fontFamily:"inherit",fontSize:FS.small,lineHeight:1.45,whiteSpace:"pre-wrap",overflowWrap:"anywhere",userSelect:"text",WebkitUserSelect:"text"}}>{testo.trim()}</pre>
     <div data-cpm="segnala1573-privacy" style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.4,marginTop:SP.sm}}>🔒 Nessun nome né contatto: solo versione, tipo di telefono e punto del gioco. Non parte niente da solo.</div>
   </Modal>);
