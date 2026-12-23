@@ -2554,7 +2554,7 @@ const generateLeagueNews=(player)=>{
   const bestAtk=[...sd].sort((a,b)=>(b.gf||0)-(a.gf||0))[0];
   if(bestAtk&&(bestAtk.gf||0)>0)items.push({e:"⚽",txt:`Miglior attacco della lega: ${nm(bestAtk)} con ${bestAtk.gf} gol fatti.`});
   const bestDef=[...sd].sort((a,b)=>(a.ga||0)-(b.ga||0))[0];
-  if(bestDef)items.push({e:"🧤",txt:`La difesa più solida è del ${nm(bestDef)}: ${bestDef.ga||0} gol subiti in ${quanti1426(bestDef.played||0,"giornata","giornate")}.`});
+  if(bestDef)items.push({e:"🧤",txt:`La difesa più solida è ${artClub1426(nm(bestDef),"di")}: ${bestDef.ga||0} gol subiti in ${quanti1426(bestDef.played||0,"giornata","giornate")}.`});
   const last=sd[sd.length-1];
   if(last&&last.id!==myId&&(last.played||0)>3)items.push({e:"📉",txt:`Momento nero per ${nm(last)}: ultimo posto a ${quanti1426(last.pts||0,"punto","punti")} dopo ${quanti1426(last.played||0,"giornata","giornate")}.`});
   try{const sc=(typeof generateLeagueScorers==="function")?generateLeagueScorers(player):null;const top=sc&&sc[0];
@@ -2635,7 +2635,7 @@ const generateMarketNews=(player)=>{
     const pool=[
       {txt:`💼 ${nm(last)}, ultimo a ${quanti1426(last.pts||0,"punto","punti")}: la piazza chiede rinforzi ${inWin?"in questa finestra":"per gennaio"}.`,col:"#64748b"},
       {txt:`🛡️ ${nm(lead)} capolista lavora per blindare i suoi titolari: nessuna cessione all'orizzonte.`,col:"#3b82f6"},
-      {txt:`🔥 I bomber del ${nm(atk)} — miglior attacco con ${atk.gf||0} gol — fanno gola alle big.`,col:"#ef4444"},
+      {txt:`🔥 I bomber ${artClub1426(nm(atk),"di")} — miglior attacco con ${atk.gf||0} gol — fanno gola alle big.`,col:"#ef4444"},
       {txt:`📉 ${nm(pen)} in zona rossa (${quanti1426(pen.pts||0,"punto","punti")}): il DS valuta correttivi sul mercato.`,col:"#b45309"},
     ];
     const s0=Math.abs(hashStr(`mn731_${ss}_${wk}`));
@@ -2934,9 +2934,9 @@ const generateBio=(p)=>{
   lines.push(`In carriera ${tg} gol e ${ta} assist in ${tm} presenze, ${seasons} stagion${seasons>1?"i":"e"} da professionista.`);
   // considerazioni identitarie (bandiera / capitano / una sola squadra)
   const tags=[];
-  if(isBandiera)tags.push(`bandiera del ${clubN}`);
-  if(isCap)tags.push(`capitano del ${clubN}`);
-  if(!isCap&&typeof premio238==="function"&&premio238(p,"vice"))tags.push(`vice-capitano del ${clubN}`);/* [giro 238 PO-496] la fascia da vice del patto col mister */
+  if(isBandiera)tags.push(`bandiera ${artClub1426(clubN,"di")}`);
+  if(isCap)tags.push(`capitano ${artClub1426(clubN,"di")}`);
+  if(!isCap&&typeof premio238==="function"&&premio238(p,"vice"))tags.push(`vice-capitano ${artClub1426(clubN,"di")}`);/* [giro 238 PO-496] la fascia da vice del patto col mister */
   if(oneClub)tags.push(`fedele a un solo club in ${seasons} stagioni`);
   if(tags.length)lines.push(cap1(tags.join(" · "))+".");
   // trofei (numero REALE)
@@ -3296,7 +3296,7 @@ function migratePlayer(player){
               groupResults:(newP.euro.groupResults||[]).map(r=>(r&&r.opp===_mc.n)?{...r,opp:_so.n}:r)},
             calendar:(newP.calendar||[]).map(m=>(m&&(m.type==="euro_group"||m.type==="euro")&&!m.played&&((m.opponentId&&m.opponentId===_mc.id)||(m.opponentName&&m.opponentName===_mc.n)))
               ?{...m,opponentId:_so.id,opponentName:_so.n,opponentData:_so}:m),
-            log:[`🌍 Girone corretto: nella tua ex casella entra il ${_so.n} — non si gioca contro se stessi.`,...(newP.log||[])].slice(0,60)};
+            log:[`🌍 Girone corretto: nella tua ex casella entra ${artClub1426(_so.n,"")} — non si gioca contro se stessi.`,...(newP.log||[])].slice(0,60)};
           changed=true;
         }
       }
@@ -3847,7 +3847,7 @@ function artNaz1426(nome,prep){const pr=prep||"";const g=_NAZ1426[String(nome==n
 /* [giro 1426] «${artClub1426(club,"")}» / «${artClub1426(club,"di")}» con un nome qualsiasi: club («il FC Sardo», «dell'AT Manzanares»), nazionale
    («l'Italia», «della Francia», quando si gioca in Nazionale il nome della squadra e' la nazione) o ripiego gia' articolato
    («la squadra»: prima «il la squadra»). */
-const _PRE1426={"":["il ","la ","l'","gli "],"di":["del ","della ","dell'","degli "],"a":["al ","alla ","all'","agli "],"da":["dal ","dalla ","dall'","dagli "],"in":["nel ","nella ","nell'","negli "],"con":["con il ","con la ","con l'","con gli "],"su":["sul ","sulla ","sull'","sugli "],"contro":["contro il ","contro la ","contro l'","contro gli "]};
+const _PRE1426={"":["il ","la ","l'","gli "],"di":["del ","della ","dell'","degli "],"a":["al ","alla ","all'","agli "],"da":["dal ","dalla ","dall'","dagli "],"in":["nel ","nella ","nell'","negli "],"con":["col ","con la ","con l'","con gli "],"su":["sul ","sulla ","sull'","sugli "],"contro":["contro il ","contro la ","contro l'","contro gli "]};
 function cap1426(t){t=String(t);return t.charAt(0).toUpperCase()+t.slice(1);}
 function artClub1426(nome,prep){const pr=prep||"",n=String(nome==null?"":nome).trim(),P=_PRE1426[pr]||_PRE1426[""];
   if(_no1426())return ({"":"il ","di":"del ","a":"al ","da":"dal ","in":"nel ","con":"col ","su":"sul ","contro":"contro il "}[pr]||"il ")+n;

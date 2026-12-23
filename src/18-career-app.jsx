@@ -4288,7 +4288,7 @@ const getThisWeekMatchday=()=>{
              (Stessa classe del 7.71: la lettera d'addio che citava la Primavera al posto del club senior.) */
           const _cn314=(st[ix]&&(st[ix].n||st[ix].name))||h.club;
           if(pos<=3||pos>=st.length-2){
-            out.push({k:"exClub",e:"🏟️",t:pos<=3?`Il ${_cn314} vola`:`Il ${_cn314} è nei guai`,
+            out.push({k:"exClub",e:"🏟️",t:pos<=3?`${cap1426(artClub1426(_cn314,""))} vola`:`${cap1426(artClub1426(_cn314,""))} è nei guai`,
               d:pos<=3?`${pos}° posto per il club dove sei cresciuto. Un cronista ti ferma: «Le fa piacere?» — e la risposta onesta è sì, anche se oggi giochi contro di loro.`
                 :`${pos}° posto: la piazza dove hai imparato tutto sta soffrendo. Ti chiedono un commento e non riesci a essere freddo come vorresti.`,
               fx:(q)=>({morale:clamp((q.morale||70)+(pos<=3?1:-1),0,100)})});
@@ -4725,7 +4725,7 @@ const getThisWeekMatchday=()=>{
           const _open=[`Settimana di ${_rvC.n}, ${_at}: dall'altra parte c'è ${p.rival.name}.`,
             `${_rvC.n} all'orizzonte, e con loro ${p.rival.name}: la gara che senti diversa dal risveglio.`,
             _visti355?`Il calendario rimette di fronte te e ${p.rival.name} (${_rvC.n}), ${_at}.`:`Il calendario mette per la prima volta di fronte te e ${p.rival.name} (${_rvC.n}), ${_at}.`,
-            _visti355?`${p.rival.name} torna sulla tua strada con la maglia del ${_rvC.n}.`:`${p.rival.name} si mette per la prima volta sulla tua strada, con la maglia del ${_rvC.n}.`,
+            _visti355?`${p.rival.name} torna sulla tua strada con la maglia ${artClub1426(_rvC.n,"di")}.`:`${p.rival.name} si mette per la prima volta sulla tua strada, con la maglia ${artClub1426(_rvC.n,"di")}.`,
             `Si gioca ${_at}: c'è ${_rvC.n}, c'è ${p.rival.name}, e non serve aggiungere altro.`,
             `Una settimana come le altre, salvo che domenica ${_at} incroci ${_visti355?"di nuovo":"per la prima volta"} ${p.rival.name}.`];
           /* [7.267.0 #83 collaudo PO «questa storia del rivale è un po' noiosa e ripetitiva»] il CUORE del
@@ -4789,9 +4789,9 @@ const getThisWeekMatchday=()=>{
         }
         const plR=lh.find(m=>m.week===wk&&m.opponent===_rvC.n);
         if(plR&&!seen[K("rivw2_w"+wk)])return (plR.goals||0)>0
-          ?{key:K("rivw2_w"+wk),e:"🏆",title:_pk(["Il duello è tuo","Round tuo","Gliel'hai messa in faccia"],3),body:_pk([`${(plR.goals||0)>1?(plR.goals||0)+" gol":"Gol"} alla squadra di ${p.rival.name}${plR.won?" e vittoria":""}: stavolta il confronto l'hai vinto tu, e lui lo sa.`,`Hai segnato contro ${p.rival.name}${plR.won?" portando a casa i punti":""}: certe soddisfazioni valgono doppio.`,`${(plR.goals||0)} in porta contro il ${_rvC.n}: quando c'è lui dall'altra parte, il gol pesa di più.`],4),fx:{morale:4,popularity:3}}
+          ?{key:K("rivw2_w"+wk),e:"🏆",title:_pk(["Il duello è tuo","Round tuo","Gliel'hai messa in faccia"],3),body:_pk([`${(plR.goals||0)>1?(plR.goals||0)+" gol":"Gol"} alla squadra di ${p.rival.name}${plR.won?" e vittoria":""}: stavolta il confronto l'hai vinto tu, e lui lo sa.`,`Hai segnato contro ${p.rival.name}${plR.won?" portando a casa i punti":""}: certe soddisfazioni valgono doppio.`,`${(plR.goals||0)} in porta ${artClub1426(_rvC.n,"contro")}: quando c'è lui dall'altra parte, il gol pesa di più.`],4),fx:{morale:4,popularity:3}}
           :(plR.won
-            ?{key:K("rivw2_w"+wk),e:"🤝",title:"Round alla squadra",body:_pk([`Vittoria contro la squadra di ${p.rival.name}, anche senza il tuo gol: i punti parlano.`,`Battuto il ${_rvC.n}: il duello personale resta aperto, ma la classifica sorride a te.`],5),fx:{morale:2}}
+            ?{key:K("rivw2_w"+wk),e:"🤝",title:"Round alla squadra",body:_pk([`Vittoria contro la squadra di ${p.rival.name}, anche senza il tuo gol: i punti parlano.`,`Battuto ${artClub1426(_rvC.n,"")}: il duello personale resta aperto, ma la classifica sorride a te.`],5),fx:{morale:2}}
             :{key:K("rivw2_w"+wk),e:"😤",title:_pk(["Round al rivale","Stavolta ride lui"],6),body:_pk([`Stavolta il confronto con ${p.rival.name} l'ha vinto lui. Segnati la data: i grandi duelli si decidono alla distanza.`,`${p.rival.name} esulta, tu mastichi amaro. La rivincita è già in calendario.`],7),fx:{morale:-2}});
       }
       if(_volata164)return _volata164;/* [7.164.0 M6] la volata esce solo quando nessun capitolo one-shot è pendente */
@@ -5101,7 +5101,7 @@ const getThisWeekMatchday=()=>{
        nella finestra residua, e il recovery al mount ricommitta se il save e' rimasto indietro. Il
        «doppio dispatch» che il [7.24.3] temeva non esiste: il recovery gira solo al mount. */
     try{safeLS.set("cpm-match-resume","");}catch(_e){}matchResumeRef.current=null;/* [7.150.0] partita conclusa → snapshot di ripresa consumato */
-    try{const _x=result&&result.exAffetto1017;if(_x&&_x.id&&_x.delta)setPlayer(p=>{const m={...(p.affettoEx||{})};m[_x.id]=Math.max(-10,Math.min(10,(m[_x.id]|0)+_x.delta));return{...p,affettoEx:m,popularity:clamp((p.popularity||20)+_x.delta,0,100),log:[...(p.log||[]).slice(-60),_x.delta>0?`I vecchi tifosi del ${_x.club} ti ricorderanno con affetto.`:`I vecchi tifosi del ${_x.club} non ti hanno perdonato.`]};});}catch(_e1017){}/* [giro 1017 PO-1206] l'affetto della curva dell'ex */
+    try{const _x=result&&result.exAffetto1017;if(_x&&_x.id&&_x.delta)setPlayer(p=>{const m={...(p.affettoEx||{})};m[_x.id]=Math.max(-10,Math.min(10,(m[_x.id]|0)+_x.delta));return{...p,affettoEx:m,popularity:clamp((p.popularity||20)+_x.delta,0,100),log:[...(p.log||[]).slice(-60),_x.delta>0?`I vecchi tifosi ${artClub1426(_x.club,"di")} ti ricorderanno con affetto.`:`I vecchi tifosi ${artClub1426(_x.club,"di")} non ti hanno perdonato.`]};});}catch(_e1017){}/* [giro 1017 PO-1206] l'affetto della curva dell'ex */
     try{const _m868=result&&result.maglia868;if(_m868&&_m868.nome&&_g868())setPlayer(p=>{const L=Array.isArray(p.maglie868)?p.maglie868:[];const k=(_m868.s|0)+"|"+(_m868.w|0)+"|"+_m868.club+"|"+_m868.nome;if(L.some(x=>x&&((x.s|0)+"|"+(x.w|0)+"|"+x.club+"|"+x.nome)===k))return p;return {...p,maglie868:[{..._m868}].concat(L).slice(0,60)};});}catch(_e868){}/* [giro 868 PO-1011] la maglia scambiata entra nella parete (piu' recente prima, al massimo 60; il ripasso dal sidecar non la doppia). Campo facoltativo, nessun bump del salvataggio */
     try{if(result&&result.spog879&&typeof _g879==='function'&&_g879()&&_ctxClub879(result))setPlayer(p=>({...p,spog879:{k:result.spog879.k,scelta:result.spog879.scelta||null,i:0,s:p.season||1,w:p.week||1,ult:null}}));}catch(_e879){}/* [giro 879 · PO-1008] la scelta dello spogliatoio dopo la sconfitta pesante: l'effetto lo da' weeklyStaffRel per tre settimane. Campo facoltativo, nessun bump del salvataggio */
     try{if(result&&result.festa882&&typeof _g882==='function'&&_g882()&&_ctxClub879(result))setPlayer(p=>({...p,diary:capFoto882(capDiary([...(p.diary||[]),vocefesta882(p,result.festa882)]))}));}catch(_e882){}/* [giro 882 · PO-1009] la festa nello spogliatoio nel diario, con la foto (al massimo 4 foto tenute). Campo facoltativo, nessun bump del salvataggio */
@@ -6850,24 +6850,24 @@ const getThisWeekMatchday=()=>{
         const _lp91=_loanE3;const _pcn91=()=>((typeof window!=='undefined'&&window.__CPM_NO_PRESTITO91)?_loanE3:_lp91).parentClub?.n;
         if(_lt3==="prestito"){
           _loanReturnClub=_loanE3.parentClub;_loanRestC=_loanE3.parentContract||null;
-          setTimeout(()=>notify(`↩️ Fine prestito — rientri al ${_pcn91()||"club madre"}.`,"#6366f1"),400);
+          setTimeout(()=>notify(`↩️ Fine prestito — rientri ${artClub1426(_pcn91()||"club madre","a")}.`,"#6366f1"),400);
         }else if(_lt3==="prestito con opzione"){
           if((p.matches||0)>=8&&(p.coachTrust||60)>=50){
             _loanStayClub={...(p.club||{}),transferType:"trasferimento definitivo"};
             _loanNewDeal={duration:2,wage:Math.round(((p.contract&&p.contract.wage)||600)*1.10),expiresAtSeason:newSeason+2};
-            setTimeout(()=>notify(`💰 Opzione esercitata — rimani al ${p.club?.n||"club"} a titolo definitivo!`,"#16a34a"),400);
+            setTimeout(()=>notify(`💰 Opzione esercitata — rimani ${artClub1426(p.club?.n||"club","a")} a titolo definitivo!`,"#16a34a"),400);
           }else{
             _loanReturnClub=_loanE3.parentClub;_loanRestC=_loanE3.parentContract||null;
-            setTimeout(()=>notify(`↩️ Opzione non esercitata — rientri al ${_pcn91()||"club madre"}.`,"#6366f1"),400);
+            setTimeout(()=>notify(`↩️ Opzione non esercitata — rientri ${artClub1426(_pcn91()||"club madre","a")}.`,"#6366f1"),400);
           }
         }else if(_lt3==="prestito con obbligo"){
           if((p.matches||0)>=(_loanE3.minMatches||10)){
             _loanStayClub={...(p.club||{}),transferType:"trasferimento definitivo"};
             _loanNewDeal={duration:2,wage:Math.round(((p.contract&&p.contract.wage)||600)*1.10),expiresAtSeason:newSeason+2};
-            setTimeout(()=>notify(`💰 Obbligo scattato — rimani al ${p.club?.n||"club"} a titolo definitivo!`,"#16a34a"),400);
+            setTimeout(()=>notify(`💰 Obbligo scattato — rimani ${artClub1426(p.club?.n||"club","a")} a titolo definitivo!`,"#16a34a"),400);
           }else{
             _loanReturnClub=_loanE3.parentClub;_loanRestC=_loanE3.parentContract||null;
-            setTimeout(()=>notify(`↩️ Obbligo non scattato — rientri al ${_pcn91()||"club madre"}.`,"#6366f1"),400);
+            setTimeout(()=>notify(`↩️ Obbligo non scattato — rientri ${artClub1426(_pcn91()||"club madre","a")}.`,"#6366f1"),400);
           }
         }
         _loanE3=null;
@@ -7426,7 +7426,7 @@ const getThisWeekMatchday=()=>{
   const sceltaUltimo438=(strada)=>{try{const S=strade438(player).find(x=>x.id===strada);if(!S||!S.club)return;
     if(strada==="cuore"&&player.club&&S.club.id===player.club.id){setPlayer(p=>({...p,ultimo438:{s:p.season||1,strada,club:S.club.n,attesa:false}}));openNegoModal();return;}
     if(player.contractExpired){const o=offerta438(player,strada);if(o){setPlayer(p=>({...p,ultimo438:{s:p.season||1,strada,club:S.club.n,attesa:false}}));setTransferOffer(o);}else notify("📵 "+S.club.n+" non risponde: prova un'altra strada.",TH.warning);return;}
-    setPlayer(p=>({...p,ultimo438:{s:p.season||1,strada,club:S.club.n,attesa:true}}));notify("🤝 Deciso: a fine contratto parlerai solo con il "+S.club.n+".",TH.accentText);}catch(_e438){}};
+    setPlayer(p=>({...p,ultimo438:{s:p.season||1,strada,club:S.club.n,attesa:true}}));notify("🤝 Deciso: a fine contratto parlerai solo con "+artClub1426(S.club.n,"")+".",TH.accentText);}catch(_e438){}};
   useEffect(()=>{try{const u=player.ultimo438;if(!u||!u.attesa||!player.contractExpired||transferOffer||_no438())return;
     const o=offerta438(player,u.strada);setPlayer(p=>({...p,ultimo438:{...p.ultimo438,s:p.season||1,attesa:false}}));if(o)setTimeout(()=>setTransferOffer(o),600);}catch(_e){}},[player.contractExpired,player.season]);// eslint-disable-line
   // Sprint 54: Contract negotiation helpers
@@ -7525,7 +7525,7 @@ const getThisWeekMatchday=()=>{
         morale:clamp((p.morale||70)+(fx.morale||0),0,100),
         diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:ec.tier==="storica"?"🛡️":"✋",headline:ec.head,body:ec.body,color:ec.tier==="storica"?"#b45309":TH.muted}]),
         log:[`${ec.tier==="storica"?"🛡️":"✋"} ${ec.head}${ec.tier==="storica"?" — la piazza te ne rende merito.":"."}`,...(p.log||[])].slice(0,60),
-        ...(ec.tier==="storica"?ledgerPush(p,{t:"promessa",who:"la piazza",what:`ha rifiutato il ${ec.club} per restare`}):{})};
+        ...(ec.tier==="storica"?ledgerPush(p,{t:"promessa",who:"la piazza",what:`ha rifiutato ${artClub1426(ec.club,"")} per restare`}):{})};
     });
     if(ec&&ec.tier!=="normale")setRefuseEvent(ec);
     else if(ec)notify(`✋ ${ec.head}.`,TH.muted);
@@ -7661,7 +7661,7 @@ const getThisWeekMatchday=()=>{
           const _fu=_o.eliminated||_o.phase==="eliminated";
           const _fase=_fu?(((_o.koResults||[]).length)?"eliminato nella fase a eliminazione diretta":"eliminato nel girone"):("in corsa, "+(_EPN950[_o.phase]||_o.phase||"girone"));
           _lasc950.push({tipo:"euro",season:p.season||1,week:currentWeek,club:p.club.n,clubId:p.club.id||p.club.n,competition:_o.competition,phase:_o.phase||null,eliminated:!!_fu,pts:_o.pts|0,gare:(_o.groupResults||[]).length+(_o.koResults||[]).length});
-          _compLog7.push(`🌍 ${_sg}: il cammino col ${p.club.n} (${_fase}) resta al club — col ${newClub.n} segui il suo percorso`+(_euTier287?"":", e il tuo nuovo club non gioca le coppe"));
+          _compLog7.push(`🌍 ${_sg}: il cammino ${artClub1426(p.club.n,"con")} (${_fase}) resta al club — ${artClub1426(newClub.n,"con")} segui il suo percorso`+(_euTier287?"":", e il tuo nuovo club non gioca le coppe"));
           _updEuro7=null;
         }
         /* [giro 722] e la campagna del club vecchio non si porta dietro: girone nuovo per il club nuovo (ramo d'ingresso qui sotto),
@@ -7705,7 +7705,7 @@ const getThisWeekMatchday=()=>{
                 groupResults:(_updEuro7.groupResults||[]).map(r=>(r&&r.opp===newClub.n)?{...r,opp:_oldC291.n}:r)};
               _keptComp7=_keptComp7.map(m=>(m&&(m.type==="euro_group"||m.type==="euro")&&((m.opponentId&&m.opponentId===newClub.id)||(m.opponentName&&m.opponentName===newClub.n)))
                 ?{...m,opponentId:_oldC291.id,opponentName:_oldC291.n,opponentData:_oldC291}:m);
-              _compLog7.push(`🌍 Nel girone prendi il posto del tuo nuovo club: il ${_oldC291.n} diventa avversario`);
+              _compLog7.push(`🌍 Nel girone prendi il posto del tuo nuovo club: ${artClub1426(_oldC291.n,"")} diventa avversario`);
             }
           }
         }else if(_euTier287&&!(_updEuro7&&(_updEuro7.champion||_updEuro7.eliminated))){
@@ -7773,10 +7773,10 @@ const getThisWeekMatchday=()=>{
           if(_messo){
             const _br=[newClub.id,..._pool.slice(0,15).map(c=>c.id)];
             _updCup7={active:true,round:_rd,champion:false,eliminated:false,results:[],bracket:_br,cupSurvivors:_br.slice(0,Math.max(2,16>>(_rd-1))),cupBracketMatches:{},season:p.season||1,nextWeek:_keptComp7[_keptComp7.length-1].week,club:newClub.id};
-            _compLog7.push(`🏆 Coppa Nazionale: il cammino col ${p.club.n} resta al club — col ${newClub.n} giochi i ${_CRN[_rd]}`);
+            _compLog7.push(`🏆 Coppa Nazionale: il cammino ${artClub1426(p.club.n,"con")} resta al club — ${artClub1426(newClub.n,"con")} giochi i ${_CRN[_rd]}`);
           }else{
             _updCup7={..._updCup7,active:false,club:_oid,lasciata950:true};
-            _compLog7.push(_fuori?`🏆 Coppa Nazionale: il ${newClub.n} è già fuori (${_CRN[_fuori]}) — il cammino col ${p.club.n} resta al club`:`🏆 Coppa Nazionale: il cammino col ${p.club.n} resta al club`);
+            _compLog7.push(_fuori?`🏆 Coppa Nazionale: ${artClub1426(newClub.n,"")} è già fuori (${_CRN[_fuori]}) — il cammino ${artClub1426(p.club.n,"con")} resta al club`:`🏆 Coppa Nazionale: il cammino ${artClub1426(p.club.n,"con")} resta al club`);
           }
         }else if(_updCup7&&_updCup7.active&&!_updCup7.eliminated&&!_updCup7.champion){
           const _cu7=(p.calendar||[]).filter(m=>!m.played&&m.type==="cup").sort((x,y)=>(x.week||0)-(y.week||0)).slice(0,1);
@@ -7885,8 +7885,8 @@ const getThisWeekMatchday=()=>{
       if(!_lasc950.length)return _r950;
       return{..._r950,camminiLasciati950:[...(p.camminiLasciati950||[]),..._lasc950].slice(-20),
         diary:capDiary([...(_r950.diary||p.diary||[]),..._lasc950.map(x=>({season:x.season,week:x.week,type:"story",e:x.tipo==="cup"?"🏆":"🌍",
-          headline:x.tipo==="cup"?"La Coppa resta al "+x.club:"Il cammino europeo resta al "+x.club,
-          body:(x.tipo==="cup"?"Coppa Nazionale":(euroSig(x.competition)||"Europa"))+": "+x.gare+" gare col "+x.club+(x.eliminated?", eliminati":"")+". Fanno parte della tua stagione, ma il cammino è del club: col "+newClub.n+" segui il suo.",color:TH.muted}))])};
+          headline:x.tipo==="cup"?"La Coppa resta "+artClub1426(x.club,"a"):"Il cammino europeo resta "+artClub1426(x.club,"a"),
+          body:(x.tipo==="cup"?"Coppa Nazionale":(euroSig(x.competition)||"Europa"))+": "+x.gare+" gare "+artClub1426(x.club,"con")+(x.eliminated?", eliminati":"")+". Fanno parte della tua stagione, ma il cammino è del club: "+artClub1426(newClub.n,"con")+" segui il suo.",color:TH.muted}))])};
     });
     setTransferOffer(null);
     if(_g483())setInterviewModal(m=>(m&&m.matchCtx!=="presentazione")?null:m);/* [giro 483 · PO-710] firmato: nessuna intervista del vecchio club resta in coda */
@@ -8451,13 +8451,13 @@ const getThisWeekMatchday=()=>{
   const _muro870=()=>{const cs=cess870;if(!cs)return;setCess870(null);
     setPlayer(p=>({...p,coachTrust:clamp((p.coachTrust||60)+4,0,100),morale:clamp((p.morale||70)-4,0,100),pres870:_pres870(p,cs.cid,-15),
       dich769:{v:"restare",a:absW154(p),f:"offerta"},
-      diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🧱",headline:`Muro sulla cessione al ${cs.o.club.n}`,body:`Il club aveva detto sì a ${_mln870(cs.fee)}. Hai detto no: resti al ${cs.cn}. Il mister è con te, il presidente no.`,color:TH.muted}]),
-      log:[`🧱 Hai fatto muro: il ${cs.o.club.n} offriva ${_mln870(cs.fee)} e il club aveva detto sì. Il mister è con te (fiducia +4), il presidente no; settimana tesa (morale -4).`,...(p.log||[])].slice(0,60)}));
-    notify(`🧱 Resti al ${cs.cn}: il presidente non l'ha presa bene.`,TH.muted);};
+      diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🧱",headline:`Muro sulla cessione ${artClub1426(cs.o.club.n,"a")}`,body:`Il club aveva detto sì a ${_mln870(cs.fee)}. Hai detto no: resti ${artClub1426(cs.cn,"a")}. Il mister è con te, il presidente no.`,color:TH.muted}]),
+      log:[`🧱 Hai fatto muro: ${artClub1426(cs.o.club.n,"")} offriva ${_mln870(cs.fee)} e il club aveva detto sì. Il mister è con te (fiducia +4), il presidente no; settimana tesa (morale -4).`,...(p.log||[])].slice(0,60)}));
+    notify(`🧱 Resti ${artClub1426(cs.cn,"a")}: il presidente non l'ha presa bene.`,TH.muted);};
   const _accetta870=()=>{const cs=cess870;if(!cs)return;setCess870(null);
     setPlayer(p=>({...p,pres870:_pres870(p,cs.cid,8),
-      diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"✈️",headline:`Ceduto al ${cs.o.club.n}`,body:`Nella notte del mercato il ${cs.cn} ha accettato ${_mln870(cs.fee)} per il tuo cartellino, e tu hai detto sì.`,color:TH.primary}]),
-      log:[`✈️ Cessione accettata: il ${cs.cn} ti vende al ${cs.o.club.n} per ${_mln870(cs.fee)}. Il presidente ti saluta in buoni rapporti.`,...(p.log||[])].slice(0,60)}));
+      diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"✈️",headline:`Ceduto ${artClub1426(cs.o.club.n,"a")}`,body:`Nella notte del mercato ${artClub1426(cs.cn,"")} ha accettato ${_mln870(cs.fee)} per il tuo cartellino, e tu hai detto sì.`,color:TH.primary}]),
+      log:[`✈️ Cessione accettata: ${artClub1426(cs.cn,"")} ti vende ${artClub1426(cs.o.club.n,"a")} per ${_mln870(cs.fee)}. Il presidente ti saluta in buoni rapporti.`,...(p.log||[])].slice(0,60)}));
     acceptTransfer({...cs.o,cessione870:true});};
   const _modale870=()=>{const cs=cess870;if(!cs||!_g870())return null;const cl=cs.o.club||{};
     return(
@@ -10072,7 +10072,7 @@ const getThisWeekMatchday=()=>{
         if(!fa||fa.vista||fa.s!==(player.season||1)||player.isCaptain!==true||(fa.club&&player.club&&fa.club!==player.club.id))return null;
         const _cn=player.club?.n||"il club";
         const _applica434=()=>setPlayer(p=>({...p,fascia434:{...(p.fascia434||{}),vista:true},morale:clamp((p.morale||70)+4,0,100),
-          diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🎖️",headline:`Capitano del ${_cn}`,body:`${fa.ex||"Il capitano"} ti consegna la fascia davanti a tutto lo spogliatoio. Te la sei presa con gli anni, le partite e il rispetto dei compagni.`,color:TH.goldText}])}));
+          diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🎖️",headline:`Capitano ${artClub1426(_cn,"di")}`,body:`${fa.ex||"Il capitano"} ti consegna la fascia davanti a tutto lo spogliatoio. Te la sei presa con gli anni, le partite e il rispetto dei compagni.`,color:TH.goldText}])}));
         const _vai=()=>{if(fascia434)return;let ok=false;try{ok=typeof THREE!=='undefined'&&(!_CPM_TEST||!!window.__CPM_FASCIA434);}catch(_e){ok=false;}
           if(ok){try{const rosa=rosaClub434(player).filter(x=>x&&x.name&&x.name!==player.name).map(x=>({...x,num:x.jerseyNum}));
             setFascia434({fascia:datiFascia434(player,fa.ex,fa.exNum),rosa,mister:player.coach||null,applica:_applica434});return;}catch(_e){}}
@@ -14420,7 +14420,7 @@ const getThisWeekMatchday=()=>{
                     _corpo=(<>{_riga(<span data-cpm="agente-esito" data-esito={_vE.esito}>«{_vE.testo}»</span>)}</>);
                     _piede=(<>{_vE.esito==="si"&&_vE.ora&&<Btn data-cpm="agente-contatta" v="primary" size="lg" fw onClick={function(){_contatta(_idE,"europa");}}>📞 Chiamali adesso</Btn>}
                       {_vE.esito==="si"&&!_vE.ora&&<Btn data-cpm="agente-pista" v="primary" size="lg" fw onClick={function(){_segnaPista(_idE,"europa",_vE.club&&_vE.club.lg);setChiedi(null);notify("🤵 Pista aperta: "+_vE.club.n+". Ti avviso quando apre il mercato.",TH.primary);}}>Va bene, aspettiamo il mercato</Btn>}
-                      {_vE.esito==="nonora"&&<Btn data-cpm="agente-pista" v="secondary" size="lg" fw onClick={function(){_segnaPista(_idE,"europa",_vE.club&&_vE.club.lg);setChiedi(null);notify("🤵 Il procuratore tiene d'occhio il "+_vE.club.n+".",TH.primary);}}>Tienilo d'occhio</Btn>}
+                      {_vE.esito==="nonora"&&<Btn data-cpm="agente-pista" v="secondary" size="lg" fw onClick={function(){_segnaPista(_idE,"europa",_vE.club&&_vE.club.lg);setChiedi(null);notify("🤵 Il procuratore tiene d'occhio "+artClub1426(_vE.club.n,"")+".",TH.primary);}}>Tienilo d'occhio</Btn>}
                       <Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"europa",passo:"proposte"});}}>Vediamo gli altri</Btn>
                       <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Chiudi</Btn></>);
                   }else if(_x&&_x.tipo==="europa"){
@@ -14443,7 +14443,7 @@ const getThisWeekMatchday=()=>{
                       <div style={{height:SP.sm}}/>{_riga(<span data-cpm="agente-esito" data-esito={_v.esito}>«{_v.testo}»</span>)}</>);
                     _piede=(<>{_v.esito==="si"&&_v.ora&&<Btn data-cpm="agente-contatta" v="primary" size="lg" fw onClick={function(){_contatta(_id,_x.tipo);}}>📞 Chiamali adesso</Btn>}
                       {_v.esito==="si"&&!_v.ora&&<Btn data-cpm="agente-pista" v="primary" size="lg" fw onClick={function(){_segnaPista(_id,_x.tipo,_v.club&&_v.club.lg);setChiedi(null);notify("🤵 Pista aperta: "+_v.club.n+". Ti avviso quando apre il mercato.",TH.primary);}}>Va bene, aspettiamo il mercato</Btn>}
-                      {_v.esito==="nonora"&&<Btn data-cpm="agente-pista" v="secondary" size="lg" fw onClick={function(){_segnaPista(_id,_x.tipo,_v.club&&_v.club.lg);setChiedi(null);notify("🤵 Il procuratore tiene d'occhio il "+_v.club.n+".",TH.primary);}}>Tienilo d'occhio</Btn>}
+                      {_v.esito==="nonora"&&<Btn data-cpm="agente-pista" v="secondary" size="lg" fw onClick={function(){_segnaPista(_id,_x.tipo,_v.club&&_v.club.lg);setChiedi(null);notify("🤵 Il procuratore tiene d'occhio "+artClub1426(_v.club.n,"")+".",TH.primary);}}>Tienilo d'occhio</Btn>}
                       {_x.tipo==="cuore"&&_v.esito!=="gia"&&<Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"cuore",passo:"scegli",sel:_id});}}>Ho sbagliato squadra</Btn>}
                       {_x.tipo==="estero"&&<Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"estero",passo:"proposte",lg:_x.lg});}}>Vediamo gli altri</Btn>}
                       <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Chiudi</Btn></>);

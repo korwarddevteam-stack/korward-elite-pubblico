@@ -931,7 +931,7 @@ const refuseEcho=(p,o)=>{try{
   {const js=(p.journalists||[]).filter(j=>j&&j.name);
    if(js.length&&tier==="storica"){const j=js[(seed>>3)%js.length];
      voices.push({e:"📰",who:(j.paper||sn(j.name)),line:pick([`titola: «Il no che vale una bandiera».`,`apre con la tua faccia e una riga sola: «È rimasto».`],7)});}}
-  const head=tier==="storica"?`Hai detto no al ${cn}`:tier==="importante"?`Rifiutata l'offerta del ${cn}`:`Sondaggio del ${cn} respinto`;
+  const head=tier==="storica"?`Hai detto no ${artClub1426(cn,"a")}`:tier==="importante"?`Rifiutata l'offerta ${artClub1426(cn,"di")}`:`Sondaggio ${artClub1426(cn,"di")} respinto`;
   const body=tier==="storica"
     ?`Sul tavolo c'erano ${(typeof _fmtWageY133==="function")?_fmtWageY133(thW):thW+"€"} l'anno e un club da ${thP} di prestigio. Hai scelto ${myN}: da oggi questa piazza ti guarda in un altro modo.`
     :tier==="importante"?`${cn} ci aveva provato sul serio. Nessun tentennamento: si continua qui.`
