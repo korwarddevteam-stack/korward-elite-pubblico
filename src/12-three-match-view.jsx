@@ -9731,6 +9731,17 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                   if(_a367==null&&_b367==null){_a367=_cerca(_ok367,_s,_m367);_b367=_cerca(_ok367,-_s,4.36);}
                   let _n367=null;
                   if(_a367!=null&&(Math.abs(_a367)<=_tetto367+0.001||_b367==null||Math.abs(_a367)<=Math.abs(_b367)))_n367=_a367;else if(_b367!=null)_n367=_b367;
+                  /* [giro 1502 PO-1742, rosso __CPM_NO_G1502 — controllo fuori-1165 su gi7 «il colpo di testa fuori si allarga di 4-6 m»] MISURATO
+                     (testimone dei candidati, gi7 «Stacco sul primo palo», portiere dove lo mette la scena dopo 4 giri del pressing, x 93 logico): il
+                     colpo di testa passa davanti al portiere a quota 2,63-2,70, cioe' sul filo della soglia di quota della portata (2,6 ± 0,25). Tutti i
+                     punti sul primo palo da 0,7 a 3,4 m fuori erano liberi dal portiere (`_ok367`, 3,6-4,9 u in pianta) ma «ambigui» per la sola quota,
+                     e il primo «fuori vero» stava dove l'ambiguita' finisce per il lato (oltre 4,75 u): 3,4-7,5 m dal palo. Sul banco senza attesa non si
+                     vedeva perche' il portiere era ancora sulla linea (0-1 giri); in partita vera, dove si legge la scena per qualche secondo, ci arriva
+                     sempre. Ora, se il «fuori vero» supera il tetto, vince il punto LIBERO dal portiere piu' vicino al palo sotto il tetto: il tuffo,
+                     se parte, non lo tocca (stessa condizione `_ok367`), e se non parte il pallone esce lo stesso di poco. */
+                  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1502)&&_n367!=null&&Math.abs(_n367)>_tetto367+0.001){
+                    const _c1=_cerca(_ok367,_s,_m367),_c2=_cerca(_ok367,-_s,4.36),_in=(z)=>z!=null&&Math.abs(z)<=_tetto367+0.001;
+                    const _t367=_in(_c1)&&(!_in(_c2)||Math.abs(_c1)<=Math.abs(_c2))?_c1:(_in(_c2)?_c2:null);if(_t367!=null)_n367=_t367;}
                   /* oltre il tetto, mai piu' largo di quanto sceglieva il giro 223: se il suo punto (anche quello di ripiego, libero dal portiere ma non
                      «fuori vero») sta piu' vicino al palo, resta quello. MISURATO: pallonetto gi0, il «fuori vero» piu' vicino era a 7,45 m dal palo, il ripiego del 223 a 1,45. */
                   const _v367=_z223;if(_n367!=null)_z223=_n367;else _z223=_s*_m367;
