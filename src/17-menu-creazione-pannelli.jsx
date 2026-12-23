@@ -2867,6 +2867,25 @@ const VERIFICA_FREDDA421={perf:"excellent",lines:[
   {txt:"💪 Ricevuto. Alla prossima verifica avrà meno da obiettare.",ef:{coachTrust:7,morale:4,form:3}},
 ]};
 
+/* [giro 1393 · PO-1620, testi contro fatti] IL TONO DELLA VERIFICA SENTE ANCHE I VOTI. Il mazzo si sceglieva solo dalla forma
+   (>=72 «eccellente»): misurato in carriera vera, 3 verifiche su 8 «eccellenti» con media voto 6,1-6,6 e l'eroe riserva, e il
+   mister diceva «I numeri parlano chiaro: sei tra i migliori» o «e' il nostro faro». Ora «eccellente» vuole anche la media delle
+   ultime 4 gare della stagione (almeno 2 con voto) >= 6,8; altrimenti il mazzo e' quello medio. Rosso __CPM_NO_G1393. */
+function perfVerifica1393(p){const f=(p&&p.form)||70;let perf=f>=72?"excellent":f>=55?"medium":"bad";
+  try{if(perf==="excellent"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1393)){const sn=(p&&p.season)||1;
+    const g4=((p&&p.matchHistory)||[]).filter(m=>m&&!m.national&&(m.season||1)===sn).slice(-4);
+    const r=g4.filter(m=>typeof m.rating==="number"&&isFinite(m.rating)).map(m=>m.rating);
+    /* coordinatore 22/12 23:57: anche chi nelle ultime gare ha giocato poco o niente non e' «eccellente» (almeno 3 delle ultime 4 col voto) */
+    if(g4.length>=2&&(r.length<Math.min(3,g4.length)||r.reduce((a,b)=>a+b,0)/r.length<6.8))perf="medium";}}catch(_e){}
+  return perf;}
+/* [giro 1393, coordinatore 22/12 23:57] le battute sul RUOLO in squadra solo a chi e' titolare (o leader) */
+const RUOLO1393=new Set([
+  "Il presidente mi ha chiesto di te. Gli ho detto una cosa sola: è il nostro faro.",
+  "Quando il pallone scotta lo vuoi tu. È questa la differenza tra un buon giocatore e un leader.",
+  "I compagni ti guardano diverso, ora. Il peso della squadra inizia a passare dai tuoi piedi.",
+  "Non ricordo un giocatore così determinante da quando alleno. Godiamocelo, ma con la fame di sempre.",
+  "La stampa ti incorona ogni domenica. Io ti chiedo solo di non leggere i giornali e di ascoltare me.",
+]);
 function pickCoachReview(p,perf,week){
   const _g421=!(typeof window!=='undefined'&&window.__CPM_NO_G421);
   const _rap421=_g421?rapportoMister421(p):null;
@@ -2879,6 +2898,7 @@ function pickCoachReview(p,perf,week){
   }else _rev={..._rev,choicePool:(_rev.choicePool||_rev.choices||[]).filter(c=>!c.soloNuovo421)};
   const _sd=hashStr("cmc|"+(p.season||1)+"|"+(week||1)+"|"+perf);
   const _seenL=(p.recentCoachLines||[]);
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1393)&&!(p&&(p.squadRole==="titolare"||p.squadRole==="leader"))){const _lr=_rev.lines.filter(l=>!RUOLO1393.has(l));if(_lr.length)_rev={..._rev,lines:_lr};}
   const _lShuf0=seededShuffle(_rev.lines,_sd);const _lAmm372=_lShuf0.filter(l=>rigaAmmessa372(p,l));
   const _lShuf=_lAmm372.length?_lAmm372:_lShuf0;
   const _lFresh=_lShuf.filter(l=>!_seenL.includes(l));

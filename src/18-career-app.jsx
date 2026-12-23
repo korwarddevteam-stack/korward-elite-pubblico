@@ -2799,7 +2799,7 @@ const getThisWeekMatchday=()=>{
         return out;}catch(e){return "error:"+(e&&e.message);}},
       verifica421:(q,perf,w)=>{try{const r=pickCoachReview(q||player,perf,w||8);return {line:r.line,ch:r.choices.map(c=>c.txt),rap:r.rap421||null};}catch(e){return "error:"+(e&&e.message);}},/* [giro 421 PO-684] la scelta VERA della verifica trimestrale per un giocatore qualunque: la sonda combina rendimento, fiducia e mister nuovo */
       insiemi421:()=>{try{return {calde:[...CALDE421],storiche:[...STORICHE421],fredde:VERIFICA_FREDDA421.lines.slice(),tutte:MONTHLY_COACH_REVIEWS.flatMap(r=>r.lines)};}catch(e){return "error:"+(e&&e.message);}},
-      apriVerifica421:()=>{try{const w=player.week||8,f=player.form||70,perf=f>=72?"excellent":f>=55?"medium":"bad";const r=pickCoachReview(player,perf,w);setMonthlyReviewModal({perf,line:r.line,choices:r.choices,coachName:(player.coach?.name||"Il Mister"),week:w,season:player.season||1});return {line:r.line,ch:r.choices.map(c=>c.txt)};}catch(e){return "error:"+(e&&e.message);}},/* [giro 421] la foto: la stessa finestra dell'handler, con la scelta dell'handler */
+      apriVerifica421:()=>{try{const w=player.week||8,f=player.form||70,perf=perfVerifica1393(player);const r=pickCoachReview(player,perf,w);setMonthlyReviewModal({perf,line:r.line,choices:r.choices,coachName:(player.coach?.name||"Il Mister"),week:w,season:player.season||1});return {line:r.line,ch:r.choices.map(c=>c.txt)};}catch(e){return "error:"+(e&&e.message);}},/* [giro 421] la foto: la stessa finestra dell'handler, con la scelta dell'handler */
       critPool:()=>{try{const _ids=["wi_opinionista","wi_polemica","wi_fan_aggression","wi_intervista_scomoda"];return WEEKLY_IMPULSES.filter(im=>_ids.indexOf(im.id)>=0&&(!im.cond||im.cond(player))).map(im=>im.id);}catch(e){return "error:"+(e&&e.message);}},/* [7.472.0 collaudo PO «dopo una vittoria con gol e' strano»] la sonda della famiglia CRITICA: quali impulsi «ti criticano» sono pescabili per il giocatore corrente */
       mktPool:()=>{try{const _t=/mercato|estero|cession|offerte|ceduto|trasferiment|vali di più/i;return{ev:WEEKLY_EVENTS.filter(e=>_t.test(e.txt||"")&&(!e.cond||e.cond(player))).length,rnd:WEEKLY_RANDOM_EVENTS.filter(e=>_t.test(e.txt||"")&&(!e.cond||e.cond(player))).length,imp:WEEKLY_IMPULSES.filter(im=>(im.id==="wi_procuratore_push"||im.id==="wi_giornalista_mercato")&&(!im.cond||im.cond(player))).length};}catch(e){return "error:"+(e&&e.message);}},/* [collaudo PO «assurdo a poche settimane dal ritiro»] la sonda della famiglia mercato: quanti item a tema mercato/cessione sono ancora pescabili per il giocatore corrente */
       presBeats:()=>{try{return presBeats();}catch(e){return null;}},
@@ -5998,7 +5998,7 @@ const getThisWeekMatchday=()=>{
     const _curW=player.week||1;
     if(_reviewWeeks.includes(_curW)&&_curW!==(player.lastMonthlyReview||0)&&(player.proStatus||"u18")==="pro"&&!player.injured){
       const _form=player.form||70;
-      const _perf=_form>=72?"excellent":_form>=55?"medium":"bad";
+      const _perf=perfVerifica1393(player);/* [giro 1393] forma E voti */
       const _rev=MONTHLY_COACH_REVIEWS.find(r=>r.perf===_perf)||MONTHLY_COACH_REVIEWS[1];
       // [7.107.0 collaudo PO «dialoghi mister ripetitivi, sempre le stesse risposte»] battuta mai tra le ultime 10
       //   + le RISPOSTE non sono più le solite 3 fisse: 3 scelte estratte dal choicePool (rotate per settimana,
