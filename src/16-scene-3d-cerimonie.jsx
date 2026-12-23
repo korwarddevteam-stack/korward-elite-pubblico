@@ -1530,7 +1530,7 @@ function _posa142(av,mx,act,clip,seme){try{if(!av||!mx||!act||!clip||typeof THRE
   const tb=buoni.length?buoni[Math.floor(R(1)*buoni.length)%buoni.length]:0;
   mx.setTime(tb);act.paused=true;av.updateMatrixWorld(true);
   /* (2) collo e testa in asse col busto, come a riposo */
-  const metti=(b,qW)=>{b.parent.updateMatrixWorld(true);b.parent.getWorldQuaternion(qa);b.quaternion.copy(qa.invert().multiply(qW));b.updateMatrixWorld(true);};
+  const metti=(b,qW)=>{const _u=!(typeof window!=='undefined'&&window.__CPM_NO_G15ZZ);b.parent.updateMatrixWorld(true);b.parent.getWorldQuaternion(qa);if(_u)qa.normalize();b.quaternion.copy(qa.invert().multiply(qW));if(_u)b.quaternion.normalize();/* [giro 15zz] vedi giro0 sotto: quaternione di mondo di un osso con scala non uniforme */b.updateMatrixWorld(true);};
   wq(B.spine_03,qb);metti(B.neck_01,qb.clone().multiply(rN));wq(B.spine_03,qb);metti(B.head,qb.clone().multiply(rH));
   /* [giro 1197 · PO-1423] IL COLLO UN FILO PIU' DRITTO. La nuca dell'eroe (base della testa davanti alle teste degli omeri, frazione di H, metro di
      spalle-146) stava in media a +0,0049 con l'oscillazione del respiro fra +0,0035 e +0,0062: sopra la soglia 0,005 del giro 146b meta' del
@@ -1561,8 +1561,9 @@ function _posa142(av,mx,act,clip,seme){try{if(!av||!mx||!act||!clip||typeof THRE
   const ph=k=>R(10+k)*Math.PI*2,fr=(k,a,b)=>a+R(20+k)*(b-a),D=Math.PI/180;
   const P={fRes:fr(1,0.22,0.30),pRes:ph(1),fPeso:fr(2,0.10,0.16),pPeso:ph(2),fSg:fr(3,0.07,0.12),pSg:ph(3),sg:6+R(4)*5,fBr:fr(5,0.18,0.26),pBr:ph(5)};
   const X=new T.Vector3(1,0,0),Y=new T.Vector3(0,1,0),Z=new T.Vector3(0,0,1),qq=new T.Quaternion(),qw=new T.Quaternion();
-  const giro0=(b,asse,ang)=>{if(!b||!ang)return;b.parent.getWorldQuaternion(qa);qq.setFromAxisAngle(asse,ang);/* rotazione intorno a un asse del MONDO, riportata nello spazio del genitore */
-    qw.copy(qa).multiply(b.quaternion);qw.premultiply(qq);b.quaternion.copy(qa.invert().multiply(qw));};
+  const _u15=!(typeof window!=='undefined'&&window.__CPM_NO_G15ZZ);/* [mani e fluidita' 23/12, giro 15zz] le ossa hanno scala non uniforme (corporatura): il quaternione di mondo del genitore NON e' unitario, e la rotazione riportata indietro nemmeno. Misurato nella presentazione: testa a norma 0,97-1,066, cioe' scalata di |q|^2 = 0,94-1,13 (teste di misure diverse da un fotogramma all'altro). Si normalizza prima e dopo. Rosso __CPM_NO_G15ZZ */
+  const giro0=(b,asse,ang)=>{if(!b||!ang)return;b.parent.getWorldQuaternion(qa);if(_u15)qa.normalize();qq.setFromAxisAngle(asse,ang);/* rotazione intorno a un asse del MONDO, riportata nello spazio del genitore */
+    qw.copy(qa).multiply(b.quaternion);qw.premultiply(qq);b.quaternion.copy(qa.invert().multiply(qw));if(_u15)b.quaternion.normalize();};
   const vita=(el,ww)=>{const kv=1-(ww>0?Math.min(1,ww):0);/* [giro 225] mentre cammina (ww) la posa e' della clip walk: la base rientra in dissolvenza */
     if(kv<1){for(const n in base)B[n].quaternion.slerp(base[n],kv);}else{for(const n in base)B[n].quaternion.copy(base[n]);}
     const g261=!(typeof window!=='undefined'&&window.__CPM_NO_G261);if(g261){if(kv<1){for(const n in base261)B[n].quaternion.slerp(base261[n],kv);}else{for(const n in base261)B[n].quaternion.copy(base261[n]);}}

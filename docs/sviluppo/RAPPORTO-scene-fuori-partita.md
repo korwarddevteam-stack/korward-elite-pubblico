@@ -346,3 +346,20 @@ Fra una corsa e l'altra la differenza è dentro il rumore: il compagno arriva co
 In entrambe le corse sono verdi esultanza-651, abbraccio-2112 ed esultanze-637. Qui, con la CPU rallentata x6, la base sta a 0,147-0,165 e la correzione fra 0 e 0,064. Resta il caso di chi parte largo e taglia la linea a metà strada (run_to_crowd 0,064): allargare la regola rompeva l'abbraccio (651, 2112 e 637 rossi), quindi è stata lasciata fuori.
 
 Foto: `docs/sviluppo/esultanza-lenti-prima-dopo-412.jpg` (CPU x6, 412 px; prima il 27 copre l'eroe, dopo entra dal lato destro).
+
+## Teste di misura sbagliata nella presentazione (23/12, interruttore provvisorio __CPM_NO_G15ZZ)
+
+**Come l'ho trovato.** Ho fatto il censimento di mani e fluidità sulle 16 scene fuori partita (`mani-1029`, `fluidita-1029`). Mani e dita sono a posto in tutte. `fluidita-1029` segnalava 9 «scatti della testa» di 38-40° nella presentazione, ma erano un errore della sonda: misurava l'angolo fra due quaternioni NON unitari come se lo fossero. Ho corretto la sonda (chiave per osso). Ha però mostrato il difetto vero: dopo il mixer la testa ha norma 1,000, ma al disegno ha norma 0,958-1,066.
+
+**Causa.** La postura della serata (`vita142`, src/16: il raddrizzamento con `metti` e le rotazioni con `giro0`) riporta una rotazione di mondo nello spazio del genitore. Con la corporatura le ossa hanno una scala non uniforme, quindi il quaternione di mondo del genitore non è unitario, e il suo `invert()` (che in three r128 è il coniugato) non è l'inverso. Un quaternione non unitario scala l'osso di |q|²: la testa diventava grande fra 0,92 e 1,14, diversa da un giocatore all'altro. Lo stesso valeva, in misura minore, per bacino, colonna e collo.
+
+**Correzione.** In `metti` e `giro0` si normalizza il quaternione del genitore prima di invertirlo, e il risultato dopo.
+
+**Guardiano** `npm run teste-norma-15zz`:
+- verde: in presentazione, spogliatoio e parata le norme di bacino, colonna, collo e testa restano in [0,98 · 1,02];
+- misurato: presentazione 0,996-1,004 (testa 1,000), spogliatoio 1,000-1,013, parata 0,994-1,005;
+- rosso: `__CPM_NO_G15ZZ` riporta la testa a 0,958-1,066.
+
+**Altri controlli verdi qui:** spalle-146, presentazione-225 (in tre gruppi di bracci, perché tutti insieme superano i 10 minuti) e serata-261. serata-261 al primo giro ha dato un gradino al limite all'inizio del saluto (4,3° contro una soglia di 4°); al secondo giro era verde, e anche la base ha un gradino di 3-5,6° sul suo braccio rosso.
+
+Foto: `docs/sviluppo/teste-norma-prima-dopo-412.jpg` (412 px; sotto c'è l'ingrandimento: prima la testa è più grande).
