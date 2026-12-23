@@ -8652,7 +8652,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
           /* la presa: bassa davanti alla pancia -> alzata DIETRO la testa del marcatore (mai dentro) -> avanti mentre versa -> giu' al petto. In alto: quanto arriva il braccio */
           if(Q.tx==null&&s>=GAV887.su0-0.05){Q.tx=hx;Q.tz=hz;}const qx=Q.tx!=null?Q.tx:hx,qz=Q.tz!=null?Q.tz:hz;
           const so=((u.av.position.x-C882.x)*rx+(u.av.position.z-C882.z)*rz)>=0?1:-1;/* il fianco lontano dal marcatore */
-          const lx=A.P.x+fx*0.3*Rb+rx*so*0.12,lz=A.P.z+fz*0.3*Rb+rz*so*0.12,ly=A.P.y-0.72*Rb;/* bassa, un poco di lato: non tocca la schiena del marcatore */
+          const g16=_g1616(),H16=g16&&typeof window!=='undefined'&&window.__P1616||PRESA1616,lf=g16?H16.f:0.3*Rb,ll=g16?H16.l:0.12,lx=A.P.x+fx*lf+rx*so*ll,lz=A.P.z+fz*lf+rz*so*ll,ly=A.P.y-(g16?H16.d:0.72)*Rb;/* [giro 1616 · PO-1843] a 0,3 portate davanti il secchio (raggio 0,19 m) stava DENTRO la pancia di chi lo portava: ora la presa sta fuori dal busto *//* bassa, un poco di lato: non tocca la schiena del marcatore */
           const dz=GAV887.dietro+(((typeof window!=='undefined'&&window.__CPM_NO_G1500)?GAV887.versa:VERSA1500)-GAV887.dietro)*c.kt,ax=qx-fx*dz,az=qz-fz*dz;/* alta, dietro la testa (fissata quando parte l'alzata) */
           let cx=lx+(ax-lx)*c.ku,cz=lz+(az-lz)*c.ku;const hh=Math.hypot(cx-A.P.x,cz-A.P.z),yTop=A.P.y+Math.sqrt(Math.max(0,(0.985*Rb)**2-hh*hh));
           let cy=ly+(yTop-ly)*c.ku;const ex=A.P.x+fx*0.42*Rb,ez=A.P.z+fz*0.42*Rb,ey=A.P.y-0.25*Rb;cx+=(ex-cx)*c.kg;cz+=(ez-cz)*c.kg;cy+=(ey-cy)*c.kg;/* giu', al petto */
@@ -8968,7 +8968,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         if(D&&S.cap){const a=S.cap.av,cx=S.cap.casa434?S.cap.casa434.x:-1.6,cz=S.cap.casa434?S.cap.casa434.z:0.6;if(G.capDeriva==null)G.capDeriva=0;G.capDeriva=Math.max(G.capDeriva,+Math.hypot(a.position.x-cx,a.position.z-cz).toFixed(2));a.position.x=cx;a.position.z=cz;/* [PO-434] dopo lo stacco il capitano uscente sta accanto a te */G.capQuota=Math.max(G.capQuota||0,+Math.abs(a.position.y).toFixed(3));}PARLA884();SGUARDO891();/* [giro 891] lo sguardo dopo le braccia *//* [giro 884] G.capQuota: quota del capitano (|y| dopo la suola del fotogramma prima), in tutti e due i bracci *//* [giro 879] il capitano resta sul suo punto anche se una clip porta la radice a spasso. Testimone G.capDeriva (prima del ritorno) */
         for(const u of uomini){if(u.chino){alza858(u);china(u);}terra(u);u.om.position.set(u.av.position.x,0.012,u.av.position.z+0.15);}
         for(const u of uomini){try{if(u.cur&&/^idle(-sopra1026)?$/.test(u.cur.getClip().name)){const r=braccia_SF3(u.av,12);if(r&&u===S.mister)G.bracciaSF3=r;}}catch(_e){}}/* [SF3] braccia a riposo di chi sta in piedi fermo, prima della regola delle spalle */
-        if(typeof _spalle146==='function'&&typeof _ossa23==='function')for(const u of uomini){try{if(_spalle146(_ossa23(u.av)))G.spalle++;}catch(_e){}}
+        if(typeof _spalle146==='function'&&typeof _ossa23==='function')for(const u of uomini){try{let pt=0;if(F&&_g1616()){const v=u.cur?_petto1613(u.cur.getClip().name.replace(/-sopra1026$/,'')):0;/* [giro 1616] applauso davanti al petto anche nella festa, in rampa al cambio di clip; chi porta il secchio ha le braccia dell'IK */const k=u===S.secchio&&curva887(s).w>0.001?0:v;u.pt1616=u.pt1616==null?k:u.pt1616+Math.max(-dt/0.3,Math.min(dt/0.3,k-u.pt1616));pt=u.pt1616;}if(_spalle146(_ossa23(u.av),null,pt))G.spalle++;}catch(_e){}}
         if(D&&D.f434)fascia434Dopo(s);/* [PO-434] la fascia sull'osso vero, dopo spalle e suola */
         if(F&&_g887())gav887Dopo(s,dt);if(F&&S.tel)telVar(s);/* [giro 887] il secchio fra le mani vere, dopo spalle e suola */
         if(S.eroe&&S.eroe.B.pelvis&&(fot%6)===0){S.eroe.av.updateMatrixWorld(true);G.eroe.push([+s.toFixed(2),+S.eroe.B.pelvis.getWorldPosition(_v).y.toFixed(3)]);if(G.eroe.length>200)G.eroe.shift();}
@@ -12515,6 +12515,10 @@ function _maglia1615(c,luce,mat){const M=new THREE.Matrix3().set(0.59719,0.35458
        copriva la faccia. _petto1613 dice a _spalle146 quali clip riportare davanti al petto (src/12); «clap twice hand up»
        resta com'e': fra un battito e l'altro alza la mano, e abbassarla le storce il braccio. Rosso window.__CPM_NO_G1613. */
 function _g1613(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1613);}
+/* [giro 1616 · PO-1843] FESTA NELLO SPOGLIATOIO: applausi davanti al petto (come gli autografi) e secchio tenuto davanti alla pancia, non dentro.
+   PRESA1616 = mezzeria delle mani prima dell'alzata: f avanti e l di lato in metri, d sotto le spalle in portate del braccio. */
+function _g1616(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1616);}
+const PRESA1616={f:0.4,l:0.27,d:0.58};
 function _petto1613(nome){return _g1613()&&(nome==='rohr-standing-clapping'||nome==='rohr-clapping-hands-up')?1:0;}
 function _sciarpa1613(av,c1,c2){try{const T=THREE;let ch=null,nk=null;av.traverse(o=>{if(!o.isBone)return;if(!ch&&o.name==='spine_03')ch=o;if(!nk&&o.name==='neck_01')nk=o;});if(!ch||!nk)return false;
   /* mezza striscia, dal capo sinistro alla nuca: [di lato, in su, avanti, normale di lato, in su, avanti] rispetto alla base del collo */

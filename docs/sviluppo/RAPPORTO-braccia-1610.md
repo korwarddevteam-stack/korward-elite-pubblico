@@ -1,4 +1,4 @@
-# Braccia nelle altre scene 3D (giri 1610-1615 · PO-1837/1842)
+# Braccia nelle altre scene 3D (giri 1610-1616 · PO-1837/1843)
 
 Richiesta di Antonio, 23/12: «mi raccomando alle scene 3D, al movimento del braccio e relativa posizione umana, in molte scene sembrano controrcersi».
 Scene: ritiro, autografi, parata, festa, spogliatoio (la premiazione e la partita sono di altri thread).
@@ -42,6 +42,12 @@ Strumento: `tests/visual/braccia-passi-1610.mjs`, stesse righe di `braccia-cens-
 - Guardiano `maglia-1615`, rosso `__CPM_NO_G1615`. Foto: `maglia-1615-prima-dopo-412.jpg`.
 - Verdi per 1614-1615: spalla-1614, maglia-1615, pullman-204 (M), braccia-1610 (rosso A ora con entrambi gli interruttori), autografi-1613, spalle-146,
   mappa-unica. Non finito qui per il tempo: braccia-1580 (tre partite).
+
+## Giro 1616 · PO-1843 — Festa nello spogliatoio
+
+- Applausi: eroe, #4 e #5 battevano le mani davanti alla bocca (stesse clip degli autografi). Ora davanti al petto, con una rampa di 0,3 s al cambio di gesto. Letture con le mani in faccia: 44 contro 593-625.
+- Secchio: chi lo porta lo teneva DENTRO la pancia (0,16 m di maglia dentro il cono). La presa passa da 0,3 portate a 0,40 m davanti e 0,27 m di lato: 0,02 m. L'alzata e il getto non cambiano (gavettone-895 verde e rosso come attesi).
+- Interruttore `__CPM_NO_G1616`, guardiano `npm run festa-1616`. Foto: `festa-1616-prima-dopo-412.jpg`.
 
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.

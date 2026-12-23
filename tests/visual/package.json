@@ -1637,7 +1637,8 @@
     "finale-persa-1563": "node finale-persa-1563.mjs && CPM_ROSSO=1 node finale-persa-1563.mjs",
     "autografi-1613": "node autografi-1613.mjs",
     "spalla-1614": "node spalla-1614.mjs",
-    "maglia-1615": "node maglia-1615.mjs"
+    "maglia-1615": "node maglia-1615.mjs",
+    "festa-1616": "node festa-1616.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
