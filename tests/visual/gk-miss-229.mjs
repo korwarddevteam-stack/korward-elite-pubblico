@@ -136,6 +136,7 @@ function analizza(o) {
   if (iP < 0) return { ...o, nonGiud: 'il pallone non parte dal piede (o non arriva sulla linea)' };
   let P = { ck: R[iP].ck, z: R[iP].bz, y: R[iP].by, gz: gz0k, passo: iP > iK ? R[iP].ck - R[iP - 1].ck : 0 };
   if (iP > iK && iP + 1 < R.length) { let best = dist(R[iP]); for (const [a, c] of [[R[iP - 1], R[iP]], [R[iP], R[iP + 1]]]) for (let w = 0.1; w < 1; w += 0.1) {
+    if (a.ck + w * (c.ck - a.ck) > ckFine) break;/* [giro 1623 PO-1850] mai oltre la soglia di linea: il raffinamento seguiva il pallone fino al fotogramma dopo, e su un tiro obliquo lo contava 1 u piu' vicino al portiere (gi62: 4,3 invece di 5,0) */
     const f = { bx: a.bx + w * (c.bx - a.bx), bz: a.bz + w * (c.bz - a.bz) }; const d = dist(f); if (d < best) { best = d; P = { ck: a.ck + w * (c.ck - a.ck), z: f.bz, y: a.by + w * (c.by - a.by), gz: gz0k, passo: c.ck - a.ck }; } } }
   if (P.passo > 0.15) return { ...o, nonGiud: `passaggio dal portiere fra due fotogrammi distanti ${P.passo.toFixed(2)}s di scena` };
   const dPiano = dist({ bx: R[iP].bx, bz: P.z }) , portata = Math.abs(P.z - P.gz) <= PORTATA && P.y <= 2.6 && dPiano <= PORTATA + 1;
