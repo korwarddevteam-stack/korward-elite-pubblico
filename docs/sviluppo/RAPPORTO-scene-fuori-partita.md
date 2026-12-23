@@ -252,3 +252,12 @@ dell'attaccatura e si misura nello stadio della taratura (`__CPM_NO_G1239` su tu
 (`__CPM_NO_G1239`) lo stesso scatto fa 0,3. Foto affiancate (`attaccatura414-eroe-stadio-nuovo-vs-prima.png`): stessa testa, nessuna
 fascia, cambia la luce dall'alto sulla calotta. **Controllo aggiornato** come capelli-526: si misura nello stadio delle soglie
 (misura-414 ora legge `CPM_FLAGS`), soglie invariate. Verde notte e giorno entro 5 · rosso 7,0-11,4, PASS.
+
+## Rosso gigante-212 del treno grande (51155370941) — il controllo, non il gioco
+
+**Rosso:** «81 corpi fuori misura» nella parata col pullman, tutti `Body<Bimbo<bimbo` a 1,15-1,24 m: sono i bimbi fra i tifosi del giro
+1163 (bimbo1108, `userData.bimbo1108`), voluti. Il testimone `misuraCorpi212` (src/12) nelle scene senza funzione «chi» li dava
+«sconosciuti», quindi adulti con statura minima 1,45. Sul banco non usciva perche' il clone locale degli asset non aveva `bimbo-lod.glb`
+(rifatto `asset-prendi`). **Controllo aggiornato:** un corpo sotto una radice con `userData.bimbo1108` e' «bambino» ([1,05 · 1,45] m).
+Rosso `__CPM_NO_G212B` (terzo braccio di `npm run gigante-212`, `CPM_ROSSO_BIMBI=1` sulla parata): 6 bimbi fuori misura → visto.
+Verdi le quattro parti (trasferta-tel, casa-pc, festa-vera-tel, cerimonie-tel) e il rosso del gigante; test:logic verde.
