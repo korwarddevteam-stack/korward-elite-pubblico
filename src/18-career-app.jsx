@@ -3807,7 +3807,7 @@ const getThisWeekMatchday=()=>{
        return{cap:cap.name};},
      eps:[
        {gap:0,t:(d)=>`${d.cap} si ferma`,
-        b:(p,d)=>`Crociato, si teme. ${d.cap} esce dal campo d'allenamento sulle spalle dei magazzinieri e lo spogliatoio ammutolisce. Il mister ti cerca dopo la doccia: «Serve qualcuno che tenga insieme il gruppo. Te la senti?»`,
+        b:(p,d)=>`${(typeof window!=="undefined"&&window.__CPM_NO_G1782)?"Crociato, si teme.":"Distorsione al ginocchio: almeno un mese fuori."} ${d.cap} esce dal campo d'allenamento sulle spalle dei magazzinieri e lo spogliatoio ammutolisce. Il mister ti cerca dopo la doccia: «Serve qualcuno che tenga insieme il gruppo. Te la senti?»`,
         ch:[{l:"🎖️ «Me la prendo io»",k:"prendo",fx:(p)=>({coachTrust:clamp((p.coachTrust||60)+5,0,100),morale:clamp((p.morale||70)+3,0,100),teamChemistry:clamp((p.teamChemistry||60)+2,0,100)})},
             {l:"🤝 «C'è chi la merita più di me»",k:"cedo",fx:(p)=>({teamChemistry:clamp((p.teamChemistry||60)+4,0,100),morale:clamp((p.morale||70)-1,0,100)})}]},
        {gap:2,t:()=>"Lo strappo",
@@ -4715,7 +4715,12 @@ const getThisWeekMatchday=()=>{
          bottega. Il mentore lo si diventa dopo: 25 anni, un centinaio di partite vere alle spalle e un
          livello che giustifichi l'ammirazione. */
       can:(p)=>(p.age||18)>=25&&(p.season||1)>=3&&(p.ovr||0)>=74&&(p.totalMatches||0)>=100&&((p.teammates||[]).length>0)&&(p.week||1)<=28,
-      who:(p)=>{const t=(p.teammates||[]);return (t[hashStr((p.name||"x")+"_giov")%Math.max(1,t.length)]||{}).name||"il ragazzo";},
+      /* [giro 1784 · PO-2011] l'allievo e' il ragazzo della rosa, non un compagno qualunque. MISURATO (carriera vera, S5): «Fabio Pisani ti
+         aspetta a bordo campo... ti guardo da quando ero nelle giovanili», poi «L'esordio di Fabio Pisani» — ma Pisani era il mediano
+         titolare dalla stagione 1 (infortunato in squadra nelle stagioni 1 e 2). Il nome veniva da uno dei tre compagni del legame
+         (capitano, mentore...). Ora e' l'Under-21 della rosa vera del club in quella stagione. Rosso window.__CPM_NO_G1784. */
+      who:(p)=>{if(!(typeof window!=="undefined"&&window.__CPM_NO_G1784)){try{const _u=(generateTeamRoster(p.club||{},p.season||1)||[]).find(x=>x&&/under/i.test(x.role||"")&&x.name&&x.name!==p.name);if(_u)return _u.name;}catch(_e){}}
+        const t=(p.teammates||[]);return (t[hashStr((p.name||"x")+"_giov")%Math.max(1,t.length)]||{}).name||"il ragazzo";},
       eps:[
         (p,S)=>({t:`${S.who} ti aspetta a bordo campo`,d:`Finito l'allenamento resta lì col pallone sotto il braccio. «Mi fai vedere come calci quello a giro? Ti guardo da quando ero nelle giovanili.» Ha gli occhi di chi ci crede davvero.`,
           choices:[{l:"Resto e glielo insegno",c:"resto",fx:(q)=>({fatigue:clamp((q.fatigue||0)+5,0,100),teamChemistry:clamp((q.teamChemistry||60)+3,0,100)})},
@@ -4964,7 +4969,9 @@ const getThisWeekMatchday=()=>{
       if(_cid){
         const _clubApps=(p.history||[]).filter(h=>h&&h.clubId===_cid).reduce((s,h)=>s+(h.matches||0),0)+(p.matches||0);
         const _thr=[300,200,100,50].find(t=>_clubApps>=t&&_clubApps<t+6&&!seen["trib"+t+"_"+_cid]);/* [7.164.0 M6] finestra +3→+6: il tributo non si perde più se la settimana era occupata da un altro capitolo */
-        if(_thr)return{key:"trib"+_thr+"_"+_cid,e:"🎖️",title:`${_thr} volte questa maglia`,body:`${_clubApps} presenze con ${p.club?.n||"il club"}: prima del fischio d'inizio il capitano ti consegna una maglia celebrativa, lo stadio in piedi. ${_thr>=200?"Sei parte della storia di questo club.":"La strada per diventare bandiera passa da notti così."}`,fx:{morale:4,popularity:3}};
+        /* [giro 1785 · PO-2012] «200 volte questa maglia: il capitano ti consegna una maglia celebrativa» — MISURATO (carriera vera, S5 W34)
+           con l'eroe capitano dalla prima settimana. Se la fascia e' tua, la maglia te la consegna il presidente. Rosso window.__CPM_NO_G1785. */
+        if(_thr)return{key:"trib"+_thr+"_"+_cid,e:"🎖️",title:`${_thr} volte questa maglia`,body:`${_clubApps} presenze con ${p.club?.n||"il club"}: prima del fischio d'inizio ${(p.isCaptain&&!(typeof window!=="undefined"&&window.__CPM_NO_G1785))?"il presidente scende in campo e ti consegna una maglia celebrativa":"il capitano ti consegna una maglia celebrativa"}, lo stadio in piedi. ${_thr>=200?"Sei parte della storia di questo club.":"La strada per diventare bandiera passa da notti così."}`,fx:{morale:4,popularity:3}};
         // — ARCO «LA BANDIERA» (militanza pluriennale + gol REALI col club) — una volta per club —
         const _clubSeasons=(p.history||[]).filter(h=>h&&h.clubId===_cid).length+1;
         const _clubGoals=(p.history||[]).filter(h=>h&&h.clubId===_cid).reduce((s,h)=>s+(h.goals||0),0)+(p.goals||0);
@@ -11079,6 +11086,8 @@ const getThisWeekMatchday=()=>{
             const nch=[..._ch];nch[ix]=c.k;
             const last=ix>=_tot-1;
             const fx=(typeof c.fx==="function"?c.fx(q,d,nch):null)||{};
+            /* [giro 1782] il capitano che «si ferma» e' fuori anche per la rosa, per le settimane fino al suo rientro */
+            if(A.id==="capitano"&&ix===0&&d&&d.cap&&typeof fermo1782==="function"){const _f1782=fermo1782({...q,...fx},d.cap,5);if(_f1782)Object.assign(fx,_f1782);}
             const _end=last&&typeof ep.end==="function"?ep.end({...q,...fx},d,nch):null;
             const head=`${A.e} ${A.lbl} · ${typeof ep.t==="function"?ep.t(d,q,nch):ep.t}`;
             const nx={...(q.sagas||{}),[A.id]:{s:(st&&st.s)||(q.season||1),st:last?_tot:ix+1,w:q.week||1,ch:nch,d,done:!!last,...(last?{e:q.season||1}:{})}};

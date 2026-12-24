@@ -2061,7 +2061,7 @@ function passoRosa914(p,rischio){try{
       diario.push({season:s,week:wk,type:"story",e:"🚑",headline:`Infortunio in squadra: ${x.name}`,body:`${x.name} (${x.role}) si è fermato per ${tipo==="contusione"?"una contusione":tipo==="stiramento"?"uno stiramento":tipo==="frattura"?"una frattura":"una distorsione"}: fuori ${sett===1?"una settimana":sett+" settimane"}. Il mister schiera una riserva.`,color:"#dc2626"});});}
     /* (b) a fine settimana chi era fuori scala di una (non chi si e' fatto male in questa), i sani recuperano */
     Object.keys(g).forEach(k=>{const v=g[k];if(v.i&&!(v.i.s===s&&v.i.w===wk)){const tot=v.i.tot|0;v.i.sett=Math.max(0,(v.i.sett|0)-1);
-      if(!v.i.sett){v.i=null;if(tot>=3)diario.push({season:s,week:wk+1,type:"story",e:"💪",headline:`${k} torna disponibile`,body:`Dopo ${tot} settimane fuori, il compagno (${ruolo[k]||"compagno"}) rientra in gruppo.`,color:"#16a34a"});}}
+      if(!v.i.sett){const _sg1782=!!v.i.saga1782;v.i=null;if(tot>=3&&!_sg1782)diario.push({season:s,week:wk+1,type:"story",e:"💪",headline:`${k} torna disponibile`,body:`Dopo ${tot} settimane fuori, il compagno (${ruolo[k]||"compagno"}) rientra in gruppo.`,color:"#16a34a"});}}
       else if(!v.i)v.c=Math.min(100,(v.c|0)+16);});
   }
   try{if(typeof window!=='undefined'&&(window.__CPM_INF914||(typeof _CPM_TEST!=="undefined"&&_CPM_TEST)))(window.__CPM_INF914=window.__CPM_INF914||[]).push(...nuovi);}catch(_e){}
@@ -2071,6 +2071,15 @@ if(typeof window!=='undefined'){window.__CPM_ROSA914={campo:rosaInCampo914,passo
    intera, senza passare dalla lista dei disponibili del giro 914. Ora: ferito918(p,nome) dice se il compagno e' fuori (stesso stato statoRosa911 di
    rosaInCampo914); disponibili918(rosa,p) = la rosa di rosaInCampo914 senza nessun infortunato (anche fra le riserve). Un'altra rosa torna identica.
    Rosso window.__CPM_NO_G918: le scene tornano alla rosa di prima (anche i guardiani, che provano l'esito rosso). */
+/* [giro 1782 · PO-2009] IL CAPITANO DELLA SAGA «LA FASCIA» E' DAVVERO FUORI. MISURATO (carriera vera, S5 W23-28): la saga diceva
+   «Crociato, si teme» e lo faceva rientrare dopo cinque settimane, mentre la rosa non sapeva niente: il capitano giocava e la
+   settimana dopo il diario lo dava fuori «per una contusione: 2 settimane». Ora fermo1782(p,nome,sett) lo segna infortunato nello
+   stato della rosa (stesso statoRosa911 dei giri 911/914: esce dall'undici, nessun secondo infortunio) per le settimane della saga, e il
+   rientro lo racconta la saga (niente «torna disponibile» doppio). Rosso window.__CPM_NO_G1782. */
+function fermo1782(p,nome,sett){try{if((typeof window!=='undefined'&&window.__CPM_NO_G1782)||_no914()||!p||!p.club||!nome)return null;
+  const al=allineaStatoRosa911(p),q=al||p,st=q.statoRosa911;if(!st||st.v!==1||!st.g||!st.g[nome])return null;
+  const g={...st.g},s=q.season||1,w=q.week||1;g[nome]={...g[nome],i:{tipo:"distorsione",sett,tot:sett,s,w,saga1782:true}};
+  return {statoRosa911:{...st,g}};}catch(_e){return null;}}
 function _no918(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G918;}catch(_e){return false;}}
 function ferito918(p,nome){try{if(_no918()||_no914()||!p||!p.club||!nome)return false;const st=p.statoRosa911;
   if(!st||st.v!==1||st.club!==String(p.club.id||p.club.n||"x"))return false;return _ferito914(st,nome);}catch(_e){return false;}}
