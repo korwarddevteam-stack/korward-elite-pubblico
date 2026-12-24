@@ -3111,7 +3111,7 @@ function _veste470(av){try{const U=av&&av.userData&&av.userData.testa470;if(!U||
       const _met1612=()=>{m.material=Array.isArray(m.material)?nx:nx[0];},_lod1612=_lod470(m.userData.geo0_470||m.geometry),
         _ora1612=!_lod1612||!!(S.geo[_lod1612]&&S.geo[_lod1612].isBufferGeometry)||(typeof window!=='undefined'&&!!window.__CPM_NO_G1612);if(_ora1612)_met1612();
       if(!m.userData.geo0_470)_nasc508(m.userData,'geo0_470',m.geometry);const lod=_lod470(m.userData.geo0_470);if(!lod||m.userData.chioma470===U.n)return;m.userData.chioma470=U.n;
-      _geo470(lod,geo=>{const U2=av.userData.testa470;if(!U2||U2.n!==U.n)return;try{if(typeof _collo1740==='function')_collo1740(geo);/* il banco teste-470 carica solo questo blocco */const kf491=_corp491(m);m.geometry=_chioma470(geo,U2.mod,kf491);if(!_ora1612)_met1612();U2.g491=kf491||U2.g491||null;U2.geo=(U2.geo||0)+1;if(lod!=='lod2')_nodo470(av,m,U2);_ricci478(av,m,U2,lod);_tenda624(av,m,U2,lod);}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}}});});
+      _geo470(lod,geo=>{const U2=av.userData.testa470;if(!U2||U2.n!==U.n)return;try{if(typeof _collo1740==='function')_collo1740(geo);/* il banco teste-470 carica solo questo blocco */const kf491=_corp491(m);if(typeof _colletto1817==='function')_colletto1817(av,geo,m);/* [giro 1817] */m.geometry=_chioma470(geo,U2.mod,kf491);if(!_ora1612)_met1612();U2.g491=kf491||U2.g491||null;U2.geo=(U2.geo||0)+1;if(lod!=='lod2')_nodo470(av,m,U2);_ricci478(av,m,U2,lod);_tenda624(av,m,U2,lod);}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}}});});
     return fatti;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_ERR470=String(_e&&_e.stack||_e);}catch(_e2){}return 0;}}
 /* «lunghi raccolti»: il NODO dietro la testa. Geometria nostra (icosfera con rilievo di ciocche, 320 triangoli), figlia dell'osso della testa. */
 function _nodo470(av,sm,U){try{const S=TESTE470,T=THREE;if(!U.mod||U.mod.cls!=='L'||!sm.isSkinnedMesh||!sm.skeleton)return;const i=sm.skeleton.bones.findIndex(b=>/^head$/i.test(b.name));if(i<0)return;const osso=sm.skeleton.bones[i];
@@ -8654,6 +8654,25 @@ function _piedi1716(av,suolo){if(!av||!_g1716()||typeof THREE==='undefined')retu
     const s=Math.max(-1,Math.min(0.2,giu/L)),c=Math.sqrt(1-s*s);P.t.set(d.x/h*c,s,d.z/h*c);P.d.setFromUnitVectors(d.multiplyScalar(1/L),P.t);
     f.parent.getWorldQuaternion(P.p).normalize();f.getWorldQuaternion(P.q).normalize().premultiply(P.d);f.quaternion.copy(P.p.invert().multiply(P.q)).normalize();f.updateMatrixWorld(true);n++;}
   return n;}
+/* [giro 1820 · PO-2047] CHI STA IN PIEDI FERMO NON STA A GAMBE LARGHE. La clip da fermo del pacchetto dei corpi tiene le caviglie a piu' di
+   mezzo metro l'una dall'altra: nella foto della firma eroe e presidente sembravano due portieri. Qui le due cosce ruotano sul piano frontale
+   finche' le caviglie stanno a `larga` metri; il piede resta orientato com'era e il bacino sale di quanto le gambe si raddrizzano, cosi' le
+   caviglie restano alla loro quota. Si chiama dopo la clip (che riscrive le ossa) e prima delle mani. Non stringe chi e' gia' piu' stretto.
+   Ritorna [prima,dopo] in metri (testimone). Rosso __CPM_NO_G1820. */
+function _g1820(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1820);}catch(_e){return true;}}
+function _gambe1820(av,larga){if(!av||!_g1820()||typeof THREE==='undefined')return null;const T=THREE;let B=av.userData.gambe1820;
+  if(!B){B={};av.traverse(o=>{if(o.isBone&&/^(pelvis|(thigh|foot)_[lr])$/.test(o.name)&&!B[o.name])B[o.name]=o;});av.userData.gambe1820=B;}
+  if(!B.thigh_l||!B.thigh_r||!B.foot_l||!B.foot_r||!B.pelvis)return null;av.updateMatrixWorld(true);
+  const W=o=>o.getWorldPosition(new T.Vector3()),Q=o=>o.getWorldQuaternion(new T.Quaternion()).normalize();
+  const qa=Q(av),lat=new T.Vector3(1,0,0).applyQuaternion(qa),av1=new T.Vector3(0,0,1).applyQuaternion(qa);
+  const fl=W(B.foot_l),fr=W(B.foot_r),d0=fl.clone().sub(fr).dot(lat),D=Math.abs(d0);if(!(D>larga+0.005))return [+D.toFixed(3),+D.toFixed(3)];
+  const y0=Math.min(fl.y,fr.y),taglio=(D-larga)/2;
+  for(const l of ['l','r']){const th=B['thigh_'+l],ft=B['foot_'+l],h=W(th),f=l==='l'?fl:fr,qf=Q(ft);const v=f.clone().sub(h);const s=(l==='l'?1:-1)*Math.sign(d0);
+    const x0=v.dot(lat),x1=x0-s*taglio,R=Math.hypot(x0,v.y);const ang=Math.atan2(x1,Math.sqrt(Math.max(1e-6,R*R-x1*x1)))-Math.atan2(x0,-v.y);
+    const q=new T.Quaternion().setFromAxisAngle(av1,ang);th.quaternion.copy(Q(th.parent).invert().multiply(q.multiply(Q(th)))).normalize();th.updateMatrixWorld(true);
+    ft.quaternion.copy(Q(ft.parent).invert().multiply(qf)).normalize();ft.updateMatrixWorld(true);}
+  const su=y0-Math.min(W(B.foot_l).y,W(B.foot_r).y);if(B.pelvis.parent){const p=W(B.pelvis);p.y+=su;B.pelvis.parent.worldToLocal(p);B.pelvis.position.copy(p);}
+  av.updateMatrixWorld(true);return [+D.toFixed(3),+Math.abs(W(B.foot_l).sub(W(B.foot_r)).dot(lat)).toFixed(3)];}
 function braccia_SF3(av,target){if(!_gSF3()||!av||typeof THREE==='undefined')return null;const T=THREE;const S=_SF3;if(!S.v){S.v=new T.Vector3();S.w=new T.Vector3();S.q=new T.Quaternion();S.qp=new T.Quaternion();S.qd=new T.Quaternion();S.ax=new T.Vector3();S.giu=new T.Vector3(0,-1,0);}
   const B=(typeof _ossa23==='function')?_ossa23(av):null;if(!B)return null;const tg=(target==null?12:target)*Math.PI/180;const out=[];av.updateMatrixWorld(true);
   for(const sd of ['l','r']){const ua=B['upperarm_'+sd],la=B['lowerarm_'+sd];if(!ua||!la||!ua.parent){out.push(null);continue;}
@@ -12045,7 +12064,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       stato._bimbi1108=()=>(stato.rigs1108||[]).map(R=>testimone1108(R,cam));stato._teste1095=()=>uomini.map(u=>{let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});const v=new T.Vector3();if(h){u.av.updateMatrixWorld(true);h.getWorldPosition(v);}const f=u.av.userData.fig240,pr=w=>{const q=w.clone().project(cam);return [+q.x.toFixed(3),+q.y.toFixed(3)];};cam.updateMatrixWorld(true);return {bimbo:!!(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'),p:[+v.x.toFixed(3),+v.y.toFixed(3),+v.z.toFixed(3)],ry:+u.av.rotation.y.toFixed(3),clip:u.clip,volto:f?f.n:null,eta:f?f.e:null,ndcTesta:h?pr(v):null,ndcPiedi:pr(u.av.position),camVerso:(()=>{const dx=cam.position.x-u.av.position.x,dz=cam.position.z-u.av.position.z;let a=Math.atan2(dx,dz)-u.av.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));return +Math.abs(a*180/Math.PI).toFixed(1);})()};});
     }).catch(()=>{});
     /* ── il ciclo: clip, regola delle spalle (giro 146), palleggio, carrellata della camera ── */
-    let tPrev=performance.now(),fot=0;const vP=new T.Vector3();
+    let tPrev=performance.now(),fot=0;const vP=new T.Vector3(),SG1816={};
     const PUL1234=new Map(),_pul1234=_g1234P();/* [PO-1234] trame del viso da bambino di questa scena: muoiono con lei */
     const VL1029={};const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);/* [giro 1029] la carrellata parte quando il velo si alza */
       for(const u of uomini){u.mx.update(dt);if(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){_bimboTieni1234(u.av);_bimboCotto1095(u.av,stato);}if(_pul1234&&!u.av.userData.rig1108&&!u.av.userData.pul1234&&!u.av.userData.fig240&&u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){const r=_visoPulito1234(u.av,PUL1234);if(r)stato.pulito1234=(stato.pulito1234||[]).concat([r]);}if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}if(u.av.userData.rig1108)_tieni1108(u.av.userData.rig1108);}
@@ -12055,7 +12074,10 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
         p.x+=(best.x-p.x)*Math.min(1,dt*6);p.z+=((best.z+0.08)-p.z)*Math.min(1,dt*6);
         if(p.y<=pianoPiede&&vy<0){p.y=pianoPiede;vy=2.9+((stato.palla.tocchi%3)===2?0.7:0);stato.palla.tocchi++;}
         if(_gSF8())try{stato.compSF8=_pallaFuoriSF8(eroe.av,p,stato.compSF8);}catch(_e){}
-        palla.userData.vy=vy;palla.rotation.x+=dt*5;stato.palla.maxY=Math.max(stato.palla.maxY,+p.y.toFixed(2));}
+        palla.userData.vy=vy;palla.rotation.x+=dt*5;stato.palla.maxY=Math.max(stato.palla.maxY,+p.y.toFixed(2));
+        /* [giro 1816 · PO-2043] chi palleggia guarda il pallone: la clip teneva gli occhi dritti davanti. La mira segue il pallone smorzata (tau 0,25 s), senno' la testa annuisce a ogni tocco; ruota _sguardo891 (collo 40% + testa, riscritti in assoluto) per sei decimi della strada: il resto lo fanno gli occhi, e il viso si vede ancora */
+        if(!SG1816.off&&typeof _sguardo891==='function'){try{if(!SG1816.f){SG1816.f=_sguardo891(eroe.av);if(!SG1816.f)SG1816.off=true;else SG1816.p=p.clone();}
+          if(SG1816.f){SG1816.p.lerp(p,1-Math.exp(-dt/0.25));const no=typeof window!=='undefined'&&window.__CPM_NO_G1816,r=SG1816.f(no?1e-6:0.6,SG1816.p);if(r)stato.sguardo1816={err0:r.err0,err:r.err,giu0:r.giu0,giu:r.giu,rip:r.rip,n:((stato.sguardo1816&&stato.sguardo1816.n)||0)+1};}}catch(_e){SG1816.off=true;stato.err1816=String(_e&&_e.message||_e).slice(0,80);}}}
       if(stato._rec)stato._rec.visible=(Math.floor(now/500)%2)===0;
       const k=Math.min(1,(now-stato.t0)/DURATA863),e=k*k*(3-2*k);
       cam.position.set(camA[0]+(camB[0]-camA[0])*e,camA[1]+(camB[1]-camA[1])*e,camA[2]+(camB[2]-camA[2])*e);cam.lookAt(guarda[0],guarda[1],guarda[2]);
@@ -12647,6 +12669,13 @@ function _presa1019(av,l,k){try{const T=THREE,nb=av.userData.nb1019;if(!nb)retur
 /* [giro 1029 · PO-1219] primo piano della firma credibile: camera piu' lontana (la mano non riempie lo schermo: a quella distanza si vedevano i poligoni e le dita storte) e penna tenuta fra pollice e indice. Rosso __CPM_NO_G1029M. */
 function _g1029m(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029M);}catch(_e){return true;}}
 let _v1029m=null;
+/* [giro 1819 · PO-2046] LA PENNA NON TRAPASSA LA MANO. Nel primo piano della firma l'asta puntava all'osso della nocca dell'indice: entrava dal
+   palmo e usciva dal dorso. Ora poggia nell'incavo fra pollice e indice, FUORI dalla mano: la nocca dell'indice spostata verso il pollice e
+   verso il dorso (R, D metri). La punta (l'inchiostro) non cambia. Rosso __CPM_NO_G1819. */
+const PENNA1819={R:0.036,D:0.002};let _v1819=null;
+function _penna1819(B,tip,dir){const T=THREE,V=_v1819||(_v1819=[0,1,2,3,4].map(()=>new T.Vector3()));if(!B||!B.index_01_r||!B.pinky_01_r||!B.middle_01_r||!B.hand_r)return;
+  const [i,a,c,d,h]=V;B.index_01_r.getWorldPosition(i);B.hand_r.getWorldPosition(h);B.middle_01_r.getWorldPosition(a);a.sub(h).normalize();B.pinky_01_r.getWorldPosition(c);c.subVectors(i,c);c.addScaledVector(a,-c.dot(a)).normalize();/* verso il pollice */
+  d.crossVectors(a,c);/* il dorso della destra (misura in _presa1019) */i.addScaledVector(c,PENNA1819.R).addScaledVector(d,PENNA1819.D).sub(tip);if(i.lengthSq()>1e-6)dir.copy(i.normalize());}
 function _g1178(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1178);}catch(_e){return true;}}
 /* [giro 1178 · PO-1404, Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli, devono essere di qualita', credibili e realistici»;
    coordinatore 17:43 «stesso metodo e stesso tetto di costo»] LA FIRMA NELL'UFFICIO DEL PRESIDENTE. Prima: sedie a scatole (lo schienale
@@ -12955,6 +12984,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
       const pk=(u,x,z)=>{const av=u.av;av.position.set(x,0,z);av.rotation.set(0,0,0);riposo(u);av.updateMatrixWorld(true);};
       pk(E0,-0.22,0.92);pk(P0,0.36,0.84);P0.av.rotation.y=-0.3;E0.av.rotation.y=0.08;
       const ic=E0.idle;if(ic){clipPosa(E0,ic,0.4);clipPosa(P0,ic,1.3);}
+      if(_g1820()){try{stato.gambe1820=[_gambe1820(E0.av,0.3),_gambe1820(P0.av,0.28)];stato.braccia1820=braccia_SF3(P0.av,10);}catch(_e){}}/* [giro 1820] gambe da foto e braccio libero del presidente lungo il fianco (la mano sulla spalla la rimette l'IK qui sotto) */
       E0.av.updateMatrixWorld(true);P0.av.updateMatrixWorld(true);
       for(const u of [E0,P0]){const B=ossa(u);const yp=Math.min(B.foot_l.getWorldPosition(_v).y,B.foot_r.getWorldPosition(_v).y);u.yp0=yp;}
       sediaE.position.set(-1.35,sediaE.position.y,1.2);sediaE.rotation.y=0.6;penna.visible=false;
@@ -13006,7 +13036,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
         else{E0.sg(1,hP);P0.sg(1,hE);}}catch(_e){}}
       /* la penna fra pollice e indice, la punta sul foglio; l'inchiostro resta dove la punta tocca */
       if(E0&&E0.B&&fase>=1&&fase<=3&&penna.visible){try{E0.B.index_03_r.getWorldPosition(tip);E0.B.thumb_03_r.getWorldPosition(dirP);tip.lerp(dirP,0.4);tip.z-=0.025;
-        const sopra=(E0.lift||0)+(k1019()>=1||k1019()<=0?0.02:0);tip.y=DY+0.0085+sopra;if(_g1029m()){/* [giro 1029 · PO-1219] la penna sale dalla punta sul foglio al pizzico fra le punte di pollice e indice e piega verso l'incavo della mano, cosi' la mano la tiene invece di starle accanto (prima: direzione fissa, la penna attraversava le dita) */const V=_v1029m||(_v1029m=[new T.Vector3(),new T.Vector3(),new T.Vector3()]);E0.B.index_03_r.getWorldPosition(V[0]);E0.B.thumb_03_r.getWorldPosition(V[1]);V[0].lerp(V[1],0.5);/* il pizzico: fra le punte di pollice e indice */E0.B.index_01_r.getWorldPosition(V[1]);E0.B.thumb_02_r.getWorldPosition(V[2]);V[1].lerp(V[2],0.5).sub(V[0]);/* dal pizzico all'incavo della mano */dirP.copy(V[0]).sub(tip);if(dirP.lengthSq()>1e-6)dirP.normalize();if(V[1].lengthSq()>1e-6)dirP.addScaledVector(V[1].normalize(),0.7);if(dirP.lengthSq()>1e-6)dirP.normalize();else dirP.set(0.25,0.85,0.5).normalize();try{const w=window.__CPM_F1029M||(window.__CPM_F1029M={n:0,ang:0});w.n++;w.ang=Math.max(w.ang,+(Math.acos(Math.max(-1,Math.min(1,dirP.y)))*57.3).toFixed(1));}catch(_e){}}else dirP.set(0.25,0.85,0.5).normalize();penna.position.copy(tip);_q.setFromUnitVectors(UP,dirP);penna.quaternion.copy(_q);
+        const sopra=(E0.lift||0)+(k1019()>=1||k1019()<=0?0.02:0);tip.y=DY+0.0085+sopra;if(_g1029m()){/* [giro 1029 · PO-1219] la penna sale dalla punta sul foglio al pizzico fra le punte di pollice e indice e piega verso l'incavo della mano, cosi' la mano la tiene invece di starle accanto (prima: direzione fissa, la penna attraversava le dita) */const V=_v1029m||(_v1029m=[new T.Vector3(),new T.Vector3(),new T.Vector3()]);E0.B.index_03_r.getWorldPosition(V[0]);E0.B.thumb_03_r.getWorldPosition(V[1]);V[0].lerp(V[1],0.5);/* il pizzico: fra le punte di pollice e indice */E0.B.index_01_r.getWorldPosition(V[1]);E0.B.thumb_02_r.getWorldPosition(V[2]);V[1].lerp(V[2],0.5).sub(V[0]);/* dal pizzico all'incavo della mano */dirP.copy(V[0]).sub(tip);if(dirP.lengthSq()>1e-6)dirP.normalize();if(V[1].lengthSq()>1e-6)dirP.addScaledVector(V[1].normalize(),0.7);if(dirP.lengthSq()>1e-6)dirP.normalize();else dirP.set(0.25,0.85,0.5).normalize();try{const w=window.__CPM_F1029M||(window.__CPM_F1029M={n:0,ang:0});w.n++;w.ang=Math.max(w.ang,+(Math.acos(Math.max(-1,Math.min(1,dirP.y)))*57.3).toFixed(1));}catch(_e){}}else dirP.set(0.25,0.85,0.5).normalize();if(!(typeof window!=='undefined'&&window.__CPM_NO_G1819))_penna1819(E0.B,tip,dirP);penna.position.copy(tip);_q.setFromUnitVectors(UP,dirP);penna.quaternion.copy(_q);
         const kf=(el-TEMPI1019.firma[0])/(TEMPI1019.firma[1]-TEMPI1019.firma[0]);
         if(kf>0&&kf<1&&sopra<0.002){const lo=foglio.worldToLocal(tip.clone());const cx=(lo.x/0.21+0.5)*CW,cy=(0.5-lo.y/0.28)*CH;
           if(inkPrec){gC.strokeStyle="#16214f";gC.lineWidth=2.2;gC.lineCap="round";gC.beginPath();gC.moveTo(inkPrec[0],inkPrec[1]);gC.lineTo(cx,cy);gC.stroke();texC.needsUpdate=true;stato.inchiostro++;}inkPrec=[cx,cy];}else inkPrec=null;}catch(_e){}}
