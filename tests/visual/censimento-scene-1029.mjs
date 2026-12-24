@@ -56,7 +56,7 @@ for (const nome of scelte) {
       const C = window[comp] || (typeof eval(comp) === 'function' ? eval(comp) : null); if (!C) return 'manca ' + comp;
       const W = window.__R1029 = { r: [], n: 0, sc: null };
       const Orig = THREE.WebGLRenderer;
-      const Nuovo = function (o) { const rr = new Orig(o); W.r.push(rr); const Or = rr.render.bind(rr); rr.render = function (s, c) { W.n++; if (s && s.isScene) { W.sc = s; W.ul = rr; } return Or(s, c); }; return rr; };
+      const Nuovo = function (o) { const rr = new Orig(o); W.r.push(rr); const Or = rr.render.bind(rr); rr.render = function (s, c) { if (s && s.isScene && s.userData.sagome1895) return Or(s, c); /* [giro 1895] la tela delle sagome non e' un fotogramma */ W.n++; if (s && s.isScene) { W.sc = s; W.ul = rr; } return Or(s, c); }; return rr; };
       Nuovo.prototype = Orig.prototype; try { THREE.WebGLRenderer = Nuovo; } catch (e) { return 'THREE bloccato'; } if (THREE.WebGLRenderer !== Nuovo) return 'THREE non scrivibile';
       document.getElementById('root').style.display = 'none';
       const el = document.createElement('div'); el.id = 'banco1029'; el.style.cssText = 'position:fixed;inset:0;background:#000;overflow:hidden' + (alto ? ';bottom:auto;height:' + alto + 'px' : '');/* CPM_ALTO: altezza del riquadro vero della scena (es. bordocampo 46%) */
