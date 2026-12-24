@@ -65314,11 +65314,19 @@ const RESA240_SPOG854={compagno:[2.8,2.6,2.1],eroe:[4.7,4.0,3.5],mister:[2.5,1.8
    Rosso window.__CPM_NO_G602 = valori di prima. */
 const RESA240_PARATA_331={eroe:[0.362,0.267,0.255],'tetto-sx':[0.47,0.37,0.355],'tetto-dx':[0.179,0.111,0.090]};
 function resa240(scena,tod,fase){try{const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_RESA240)||null;if(t)return t;const r=(scena==='parata'&&typeof window!=='undefined'&&window.__CPM_NO_G602)?RESA240_PARATA_331:(scena==='spogliatoio'&&typeof window!=='undefined'&&window.__CPM_NO_G858)?RESA240_SPOG854:RESA240[scena];if(Array.isArray(r))return r;if(scena!=='partita')return (r&&(r[fase]||r.eroe))||[1,1,1];return (r&&(r[tod]||r.night))||[1,1,1];}catch(_e){return [1,1,1];}}
+/* [giro 1879 · PO-2106] BRACCIA E GAMBE DEL COLORE DEL VISO. La compensazione delle luci di ogni scena e' tarata sul VISO; le braccia prendono piu' luce (guardano in
+   alto) e uscivano molto piu' chiare del viso (fino a +24 di luminosita'): fuori dal viso si applica un fattore per scena e ruolo, MISURATO col guardiano
+   viso-braccia-1879 (rapporto viso/avambraccio in lineare, dalla camera vera). Rosso __CPM_NO_G1879. */
+const CORPO1879={'impegno-spot':{eroe:[0.69,0.57,0.62]},'impegno-scuola':{eroe:[0.70,0.61,0.68]},infermeria:{eroe:[0.46,0.32,0.27],medico:[0.84,0.57,0.45]},'autografi-883':{eroe:[0.50,0.46,0.48]},
+  festa:{eroe:[1.29,1.30,1.84],compagno:[1.15,1.25,1.6]},spogliatoio:{eroe:[0.60,0.625,0.92],compagno:[0.66,0.62,0.78]},'ritiro-day':{tutti:[0.57,0.40,0.32]},'ritiro-dusk':{tutti:[0.65,0.74,0.61]}};
+const _cr1879=new Map();
+function resaCorpo1879(scena,ruolo,luci){const r=resa240(luci||scena,null,ruolo);/* `luci` = la scena delle luci: la festa usa quelle dello spogliatoio ma ha braccia sue */try{if(typeof window!=='undefined'&&window.__CPM_NO_G1879)return r;const P=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CORPO1879,t=(P&&P[scena])||CORPO1879[scena];if(!t)return r;
+  const f=Array.isArray(t)?t:(t[ruolo]||t.tutti);if(!f)return r;const c=_cr1879.get(r)||{};const k=scena+"|"+ruolo;if(c[k])return c[k];const b=r.corpo||r,n=[r[0],r[1],r[2]];n.corpo=[b[0]*f[0],b[1]*f[1],b[2]*f[2]];c[k]=n;_cr1879.set(r,c);return n;}catch(_e){return r;}}
 /* un corpo CGTrader delle cerimonie (corpoCG23) prende capelli e pelle della figurina di `chiave`; ritorna l'aspetto o null */
 function figurina240(av,chiave,scena,ruolo,tipo){try{if(!av)return null;av.userData.chi240={nome:chiave||null,ruolo:ruolo||null};if(!_g240()||!chiave)return null;const fg=aspettoFigurina225(chiave,tipo);if(!fg)return null;
-  av.userData.fig240=fg;av.userData.scena240=scena;if(fg.hair){try{cgCapelli142(av,{hair:fg.hair});}catch(_e){}}if(fg.p)_pelle225(av,fg.p,true,resa240(scena,null,ruolo),true,ESP240,fg.k);if(_g470())testa470(av,fg);/* [giro 470] testa definitiva anche nelle cerimonie (accesa di default dal 496) */return fg;/* come la serata: materiali in lineare (_linMat178) + compensazione delle luci della scena */}catch(_e){return null;}}
+  av.userData.fig240=fg;av.userData.scena240=scena;if(fg.hair){try{cgCapelli142(av,{hair:fg.hair});}catch(_e){}}if(fg.p)_pelle225(av,fg.p,true,resaCorpo1879(av.userData.corpo1879||scena,ruolo,scena),true,ESP240,fg.k);if(_g470())testa470(av,fg);/* [giro 470] testa definitiva anche nelle cerimonie (accesa di default dal 496) */return fg;/* come la serata: materiali in lineare (_linMat178) + compensazione delle luci della scena */}catch(_e){return null;}}
 /* la mappa dei capelli puo' arrivare dopo e sostituire il materiale della testa: si richiama ogni tanto (costa un confronto) */
-function rifaiPelle240(av){try{const u=av&&av.userData;if(u&&u.fig240&&u.fig240.p)_pelle225(av,u.fig240.p,true,resa240(u.scena240,null,u.chi240&&u.chi240.ruolo),true,ESP240,u.fig240.k);}catch(_e){}}
+function rifaiPelle240(av){try{const u=av&&av.userData;if(u&&u.fig240&&u.fig240.p)_pelle225(av,u.fig240.p,true,resaCorpo1879(u.corpo1879||u.scena240,u.chi240&&u.chi240.ruolo,u.scena240),true,ESP240,u.fig240.k);}catch(_e){}}
 /* TESTIMONE (solo con window.__CPM_G240W={chiedi:true}, armato dalla sonda/guardiano pelle-240): per ogni corpo CGTrader visibile della
    scena, chi e' (userData.chi240 sul corpo o su un genitore), che testa ha (variante dei capelli) e il COLORE RESO del viso: primo piano
    del viso con le luci e lo sviluppo della scena, mediana dei pixel di pelle al centro. Sola lettura: un fotogramma di prova per corpo. */
@@ -70669,6 +70677,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         if(mi){try{if(K&&K._vesti573)K._vesti573(av,(typeof abitoMister==='function')?abitoMister('giacca'):'giacca',kitCasa);}catch(_e){}}/* [mister in tuta 09/12] *//* il mister del giorno di partita in giacca, come in panchina (giro 573) */
         const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(mi?('mister/'+_slugVolto(o.nome||'mister')):('giocatore/'+_slugVolto(o.nome||('s854_'+o.slot))))):null;
         try{cgCorporatura(av,{girth:o.eroe?ce431.girth:(f412?f412.girth:(ap&&ap.girth)||1)});}catch(_e){}
+        if(festa)av.userData.corpo1879='festa';/* [giro 1879] */
         const fg=(typeof figurina240==='function')?figurina240(av,o.eroe?(o.nome||'eroe'):o.nome,'spogliatoio',o.eroe?'eroe':(mi?'mister':'compagno'),mi?'mister':undefined):null;
         if(fg)G.figurine++;else{try{if(ap)cgCapelli142(av,ap);}catch(_e){}}
         if(mi&&av.userData.chi240)av.userData.chi240.tipo='mister';
@@ -73072,13 +73081,23 @@ function _maglia1109(x,w,h,k){const s=k.shirt||'#cccccc',c2=k.c2||'#f0f0f0',p=k.
   else if(p==='sleeves'){x.fillRect(0,0,X(-17),h);x.fillRect(X(17),0,w-X(17),h);}
   else if(p==='vband')x.fillRect(X(-5),0,X(5)-X(-5),h);
   else if(p==='band')x.fillRect(0,Y(104),w,Y(114)-Y(104));}
+/* [giro 1880 · PO-2107] LE GAMBE DEI BAMBINI DEL COLORE DELLE BRACCIA. La gamba e' una trama (pelle e calzettone), braccia e viso un colore del materiale: lo sviluppo del
+   colore delle scene (sviluppoColore178) converte i colori dei materiali DOPO che la trama e' stata dipinta, e le gambe restavano pallide su un bambino di pelle scura.
+   La trama si ridipinge quando il colore del braccio cambia (un confronto per fotogramma; le trame sono condivise per colore). Rosso __CPM_NO_G1880. */
+function _gambe1880(o,mm,kid,k,socks0,C){if(typeof window!=='undefined'&&window.__CPM_NO_G1880)return;let br=null,cal=null,fatto=null;const pelli=[],srgb=c=>'#'+c.clone().convertLinearToSRGB().getHexString();
+  const passa=()=>{if(!br){kid.traverse(q=>{if(q.isMesh)[].concat(q.material).forEach(z=>{const n=(z&&z.name)||'';if(/Skin_(Arm|Head)|Nails/.test(n))pelli.push(z);if(/Skin_Arm/.test(n))br=z;if(/Shorts/.test(n))cal=z;});});if(!br)return;}
+    /* pelle chiara: nelle scene sviluppate le luci portavano i due toni piu' chiari al bianco carta; si scuriscono e si scaldano i soli toni chiari, una volta per materiale */
+    for(const z of pelli){const u=z.userData||{};if(u._c178===undefined||u.c1880)continue;const t=Math.max(0,Math.min(1,(z.color.g-0.22)/0.28));z.color.r*=1-0.24*t;z.color.g*=1-0.42*t;z.color.b*=1-0.5*t;u.c1880=1;u._c178=z.color.getHex();}
+    const socks=k.lisce1095&&cal?srgb(cal.color):socks0/* pigiama: gamba lunga e calzoncini sono la stessa stoffa */,h=br.color.getHex()+socks;if(h===fatto)return;fatto=h;const pel=srgb(br.color),key='g1880|'+[socks,pel,k.lisce1095?'L':''].join(',');let t=C.get(key);
+    if(!t){t=_trama1109(4,64,(x,w,hh)=>{x.fillStyle=pel;x.fillRect(0,0,w,hh);x.fillStyle=socks;x.fillRect(0,0,w,Math.round((k.lisce1095?54:_GIN1109)/70*hh));});C.set(key,t);}mm.map=t;};
+  kid.traverse(q=>{if(q.isMesh)q.onBeforeRender=passa;});/* il primo pezzo disegnato basta: braccia e viso non restano indietro di un fotogramma */}
 function _divisa1109(kid,pkgB,kit,pelle){try{const k=kit||{},C=pkgB.userData1109=pkgB.userData1109||new Map();const socks=k.socks||k.shirt||'#ffffff',pel='#'+pelle.clone().convertLinearToSRGB().getHexString();
   const chiave=n=>n+'|'+(n==='m'?[k.shirt,k.c2,k.pattern].join(','):[socks,pel,k.lisce1095?'L':''].join(','));
   kid.traverse(o=>{if(!o.isMesh)return;const mats=Array.isArray(o.material)?o.material:[o.material];const nome=(mats[0]&&mats[0].name)||'';const m=/MainShirt/.test(nome)?'m':/Std_Skin_Leg/.test(nome)?'g':null;if(!m)return;
     const key=chiave(m)+'|'+o.geometry.uuid;let e=C.get(key);
     if(!e){e={g:m==='m'?_uvPiana1109(o.geometry,v=>(v-_X1109[0])/(_X1109[1]-_X1109[0]),v=>(v-_Y1109[0])/(_Y1109[1]-_Y1109[0])):_uvPiana1109(o.geometry,()=>0.5,v=>v/70),
       t:m==='m'?_trama1109(128,128,(x,w,h)=>_maglia1109(x,w,h,k)):_trama1109(4,64,(x,w,h)=>{x.fillStyle=pel;x.fillRect(0,0,w,h);x.fillStyle=socks;x.fillRect(0,0,w,Math.round((k.lisce1095?54:_GIN1109)/70*h));})};/* in reparto (pigiama, lisce1095) la gamba e' il pantalone lungo del pigiama, fin sotto i pantaloncini */C.set(key,e);}
-    o.geometry=e.g;const mm=mats[0];mm.map=e.t;mm.color.set(0xffffff);if(m==='g'&&mm.normalMap&&_g1777()){mm.normalMap=null;_rev1775('gambe',1);}/* [giro 1777] la trama dei rilievi seguiva le coordinate di prima: con quelle piane le gambe diventavano grigie */mm.needsUpdate=true;});
+    o.geometry=e.g;const mm=mats[0];mm.map=e.t;mm.color.set(0xffffff);if(m==='g'&&mm.normalMap&&_g1777()){mm.normalMap=null;_rev1775('gambe',1);}if(m==='g')_gambe1880(o,mm,kid,k,socks,C);/* [giro 1777] la trama dei rilievi seguiva le coordinate di prima: con quelle piane le gambe diventavano grigie */mm.needsUpdate=true;});
   kid.userData.divisa1109=true;}catch(_e){}}
 /* [giro 1223 · PO-1450] IL RIG DEL BAMBINO NON SI COPIA COL PILOTA. Object3D.copy (ogni clone, SkeletonUtils.clone compreso) copia userData
    con JSON: rig1108 porta il corpo del bambino, e con lui materiali e trame, che JSON trasforma in immagini (Texture.toJSON -> toDataURL
@@ -73769,6 +73788,8 @@ if(typeof D532!=='undefined'&&!D532.infermeria&&!(typeof window!=='undefined'&&w
    riquadro, e sullo schermo il fattore che li «correggeva» sbiancava il viso), beneficenza (3,6). Corpo, collo, mani, capelli e le altre scene
    non cambiano; ospedale (6,8/7,7) nemmeno: il fattore migliorava le due misure ma sullo schermo ingrigiva il viso. Rosso window.__CPM_NO_G1043 (fattore 1). */
 if(typeof D532!=='undefined'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1043))Object.assign(D532,{'impegno-spot':[1.16,0.94,0.92],'impegno-scuola':[1.10,0.89,0.87],'autografi-883':[0.95,0.81,0.86]});
+/* [giro 1879 · PO-2106] il viso dell'eroe, piu' chino sul pallone di quando fu tarato, era sceso a 12-16 dalla figurina (scuro): ritarato con pelle-1043. Rosso __CPM_NO_G1879 */
+if(typeof D532!=='undefined'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G1043||window.__CPM_NO_G1879)))Object.assign(D532,{'impegno-spot':[1.84,1.5,1.58],'impegno-scuola':[1.65,1.38,1.47]});
 function infermeria1018(tipo){try{if(!_g1018()||!TITOLI1018[tipo]||typeof window==='undefined')return null;
   if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_INFERMERIA1018)return null;
   if(window.__CPM_GLB===false)return null;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test(window.location.search||''))return null;}catch(_e){}

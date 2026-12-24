@@ -1861,6 +1861,8 @@
     "riccioli-1841": "node riccioli-1841.mjs",
     "mani-1876": "node mani-1876.mjs",
     "polso-1878": "node polso-1878.mjs",
+    "viso-braccia-1879": "node viso-braccia-1879.mjs",
+    "bimbi-pelle-1880": "node bimbi-pelle-1880.mjs",
     "autografi-1877": "node autografi-1877.mjs"
   },
   "dependencies": {
