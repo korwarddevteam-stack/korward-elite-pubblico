@@ -8379,7 +8379,63 @@ function _g1177(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G117
    coni, seconda fila di plafoniere. Il costo: i pezzi fermi piccoli (armadietti compresi) diventano UNA maglia Lambert coi colori nei
    vertici, le luci UNA maglia, i palloni UNA; le superfici grandi (pavimento, pareti, tappeto) restano Standard per la luce delle
    plafoniere a pixel. Rosso __CPM_NO_G1177 = la stanza di prima. Testimone window.__CPM_SPOG1177. */
-function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,R}=o;const W={pezzi:0,unite:0,chiamateUnite:0,scarpini:0,borse:0};
+function _g1752(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1752);}catch(_e){return true;}}
+/* [giro 1752 · PO-1979, Antonio 24/12 00:28 «migliora tutti i dettagli 3D»] LO SPOGLIATOIO DA VICINO: legno con la venatura, armadietti illuminati dall'alto con lo
+   sportello, asciugamani e maglie che cadono a pieghe, gres lucido che riflette le lampade, ombre dove i mobili toccano terra, isola luminosa sopra il tappeto.
+   Va chiamata prima dell'unione del 1177, che fonde anche questi pezzi. Rosso __CPM_NO_G1752, testimone __CPM_SPOG1752. */
+function _spog1752(o){const {T,scene,homeHex,awayHex,posti,R,tela,bx,ag,L,B,sig,scuro}=o,W={legni:0,pieghe:0,sportelli:0,ombre:0,isola:0};
+  const leg=scene.userData._leg1752;if(!leg)return null;
+  /* le assi: venatura lungo il lato lungo di ogni pezzo, sfalsata pezzo per pezzo */
+  const venato=(base,scura,seme)=>{const t=tela(256,512,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let k=0;k<150;k++){const x=(k*47+seme*13)%w,a=0.05+((k*31)%10)/70,am=2+((k*17)%7);g.strokeStyle=(k%3)?`rgba(${scura},${a})`:`rgba(255,214,160,${a*0.6})`;g.lineWidth=0.6+((k*7)%5)*0.45;
+        g.beginPath();for(let y=-8;y<=h+8;y+=16)g.lineTo(x+Math.sin(y*Math.PI*2/h+(k%9))*am,y);g.stroke();}
+      for(let k=0;k<3;k++){const x=40+k*84,y=90+((k*191+seme*41)%330);for(let q=5;q>0;q--){g.strokeStyle=`rgba(${scura},0.22)`;g.lineWidth=1.2;g.beginPath();g.ellipse(x,y,q*2.4,q*6,0,0,Math.PI*2);g.stroke();}}});
+    t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t;};
+  leg.mLeg.map=venato("#a9743f","58,30,10",1);leg.mLeg.color.set(0xffffff);leg.mLeg.roughness=0.55;leg.mLeg.needsUpdate=true;
+  const uvLegno=(m,n)=>{const g=m.geometry,q=g.parameters;if(!q||q.width==null)return;const P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,d=[q.width,q.height,q.depth],lungo=d.indexOf(Math.max(...d)),of=R(1752+n);
+    for(let i=0;i<P.count;i++){const v=[P.getX(i),P.getY(i),P.getZ(i)],nn=[Math.abs(N.getX(i)),Math.abs(N.getY(i)),Math.abs(N.getZ(i))],asse=nn.indexOf(Math.max(...nn));let l=lungo,a=[0,1,2].find(k=>k!==asse&&k!==l);if(asse===l){const z=[0,1,2].filter(k=>k!==asse);l=z[0];a=z[1];}
+      U.setXY(i,v[a]/0.5+of*3,v[l]/1.5+of);}U.needsUpdate=true;W.legni++;};
+  /* il fondo dell'armadietto: doghe verticali e la luce del led che scende e si spegne */
+  leg.mDen.map=null;const mFon=new T.MeshLambertMaterial({map:tela(128,256,(g,w,h)=>{g.fillStyle="#8a5d34";g.fillRect(0,0,w,h);for(let k=0;k<90;k++){const x=(k*37)%w;g.fillStyle=(k%2)?"rgba(40,20,6,0.10)":"rgba(255,220,170,0.07)";g.fillRect(x,0,1+(k%3),h);}
+      for(let k=0;k<=6;k++){g.fillStyle="rgba(20,9,2,0.75)";g.fillRect(k*w/6-1,0,2,h);g.fillStyle="rgba(255,226,180,0.16)";g.fillRect(k*w/6+1,0,1,h);}
+      const s=g.createLinearGradient(0,0,0,h);s.addColorStop(0,"rgba(255,236,200,0.42)");s.addColorStop(0.15,"rgba(255,226,180,0.12)");s.addColorStop(0.155,"rgba(10,5,2,0.55)");s.addColorStop(0.24,"rgba(10,5,2,0.18)");s.addColorStop(0.55,"rgba(10,5,2,0.42)");s.addColorStop(1,"rgba(8,4,2,0.86)");g.fillStyle=s;g.fillRect(0,0,w,h);
+      for(const x of [0,w]){const l=g.createLinearGradient(x,0,x?w-26:26,0);l.addColorStop(0,"rgba(6,3,1,0.6)");l.addColorStop(1,"rgba(6,3,1,0)");g.fillStyle=l;g.fillRect(x?w-26:0,0,26,h);}})});
+  let n=0;const L0=[];scene.traverse(m=>{if(m.isMesh)L0.push(m);});
+  for(const m of L0){if(m.material===leg.mLeg)uvLegno(m,n++);else if(m.material===leg.mDen&&m.geometry.parameters&&m.geometry.parameters.width===1.04)m.material=mFon;
+    else if(m.userData.maglia1752){/* la maglia sulla gruccia: spalle avanti, pieghe che si aprono verso l'orlo */const g=new T.PlaneGeometry(0.64,0.75,14,8),P=g.attributes.position,f=R(1790+n)*6;n++;
+      for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),q=(0.375-y)/0.75;P.setZ(i,0.07*(1-Math.pow(Math.abs(x)/0.32,2))+0.02*q*Math.sin(x*26+f)+0.012*q*Math.sin(x*47+f*2));}g.computeVertexNormals();m.geometry.dispose();m.geometry=g;W.pieghe++;
+      const gr=bx(0.02,0.07,0.012,leg.mGan,0,1.64,0,m.parent);gr.position.z=-0.03;}}
+  const mSp=leg.mLeg,mScu=L(0x1a120b),mBia=L(0xeeeeea),mBan=L(awayHex),mSac=L(homeHex);
+  const telo=(w,h,mat,x,y,z,f,par)=>{const g=new T.PlaneGeometry(w,h,16,6),P=g.attributes.position;for(let i=0;i<P.count;i++){const a=P.getX(i),q=(h/2-P.getY(i))/h;P.setZ(i,0.012+(0.006+0.022*q)*Math.sin(a*34+f)+0.008*Math.sin(a*71+f*2));P.setX(i,a*(1-0.10*(1-q))+0.01*Math.sin(q*4+f));if(q>0.99)P.setY(i,P.getY(i)+0.012*Math.sin(a*19+f));}g.computeVertexNormals();const m=new T.Mesh(g,mat);m.position.set(x,y,z);W.pieghe++;return ag(m,par);};
+  posti.forEach((p,i)=>{const gr=new T.Group();gr.position.set(p.x,0,p.z);gr.rotation.y=p.ry;scene.add(gr);
+    /* lo sportello del vano alto, con le feritoie e la serratura */
+    const s=bx(0.47,0.27,0.02,mSp,0.25,1.93,0.2,gr);uvLegno(s,900+i);[0,1,2].forEach(k=>bx(0.26,0.01,0.006,mScu,0.25,1.99-k*0.026,0.212,gr));bx(0.05,0.05,0.012,leg.mGan,0.07,1.9,0.214,gr);bx(0.012,0.022,0.006,mScu,0.07,1.9,0.222,gr);bx(0.02,0.3,0.42,mSp,0.01,1.93,-0.02,gr);W.sportelli++;
+    /* il bordo di metallo del ripiano e le cimase */
+    bx(0.98,0.014,0.012,leg.mGan,0,1.772,0.236,gr);
+    if(o.SEDE.indexOf(i)>=0){const x=(R(730+i)-0.5)*0.2,mt=(i%2)?mBia:mBan,f=R(735+i)*6;telo(0.36,0.62,mt,x,1.35,-0.03,f,gr);[-0.2,-0.235].forEach(y=>telo(0.352,0.02,mSac,x,1.35+y,-0.024,f,gr));const r=new T.Mesh(new T.CylinderGeometry(0.022,0.022,0.33,8),mt);r.rotation.z=Math.PI/2;r.position.set(x,1.665,-0.045);ag(r,gr);}});
+  /* il gres: lastre da 60, fuga sottile, nuvole leggere, lucido (riflette le lampade) */
+  const pav=scene.userData._pav1177;if(pav){const S=512,t=tela(S,S,g=>{g.fillStyle="#7b828d";g.fillRect(0,0,S,S);for(let i=0;i<2;i++)for(let j=0;j<2;j++){const v=70+((i*5+j*3)%4)*3;g.fillStyle=`rgb(${v},${v+5},${v+13})`;g.fillRect(i*256+2.5,j*256+2.5,251,251);}
+      for(let k=0;k<6000;k++){g.fillStyle=(k%2)?"rgba(255,255,255,0.045)":"rgba(0,0,0,0.07)";g.fillRect((k*73+k*k)%S,(k*151+k*k*3)%S,1,1);}});
+    t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(10,6.67);t.anisotropy=4;if(pav.material.map)pav.material.map.dispose();pav.material.map=t;pav.material.roughness=0.4;pav.material.metalness=0.12;pav.material.needsUpdate=true;}
+  /* il muro dove si esce: zoccolo di legno, filetto e la scritta del club (era intonaco nudo per tutta la camminata) */
+  {const mu=scene.userData._dx1752;if(mu){const nm=String(o.nome||"").slice(0,22);const t=tela(1024,396,(g,w,h)=>{g.fillStyle="#9aa2ae";g.fillRect(0,0,w,h);const y=h*0.64;g.fillStyle="#8d6138";g.fillRect(0,y,w,h-y);
+      for(let k=0;k<64;k++){g.fillStyle=(k%2)?"rgba(255,220,170,0.08)":"rgba(40,20,6,0.10)";g.fillRect(k*16,y,16,h);g.fillStyle="rgba(20,9,2,0.6)";g.fillRect(k*16,y,1.5,h);}
+      g.fillStyle=homeHex;g.fillRect(0,y-14,w,14);g.fillStyle=awayHex;g.fillRect(0,y-18,w,4);g.fillStyle="#23262c";g.fillRect(0,h-12,w,12);const q=g.createLinearGradient(0,h-60,0,h);q.addColorStop(0,"rgba(0,0,0,0)");q.addColorStop(1,"rgba(0,0,0,0.5)");g.fillStyle=q;g.fillRect(0,h-60,w,60);
+      g.textAlign="center";g.textBaseline="middle";g.fillStyle="#"+scuro.getHexString();g.font="900 92px 'Barlow Condensed',Arial,sans-serif";g.fillText("SEMPRE INSIEME",w/2,118,w-120);g.fillStyle="#4a515c";g.font="700 40px 'Barlow Condensed',Arial,sans-serif";g.fillText(nm,w/2,188,w-200);});
+    t.anisotropy=2;mu.material=new T.MeshLambertMaterial({map:t});W.muro=1;}}
+  /* le ombre di contatto: sotto le panche, sotto gli armadietti, lungo i muri e intorno al tappeto, in una tela sola */
+  {const S=40,X=x=>(x+6)*S,Z=z=>(z+4)*S;const t=tela(480,320,(g,w,h)=>{const f=(x0,z0,x1,z1,b,a)=>{g.save();g.shadowColor=`rgba(0,0,0,${a})`;g.shadowBlur=b*S;g.shadowOffsetX=4000;g.fillStyle="#000";g.fillRect(X(x0)-4000,Z(z0),(x1-x0)*S,(z1-z0)*S);g.restore();};
+      f(-5,-3.4,5.05,-2.12,0.55,0.75);f(-4.85,-2.62,4.85,-2.1,0.28,0.55);f(-6,-1.9,-4.85,0.75,0.5,0.7);f(-6,3.35,6,4,0.7,0.55);f(5.55,-4,6,4,0.7,0.5);f(-6,-4,-5.6,4,0.7,0.5);f(-1.92,-1.72,2.22,0.92,0.16,0.7);});
+    const m=new T.Mesh(new T.PlaneGeometry(12,8),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=0.004;m.renderOrder=-1;ag(m);W.ombre=1;}
+  /* l'isola del soffitto sopra il tappeto: cassettone di legno, stemma del club, luce che corre lungo il bordo */
+  if(o.sf2){const y=2.9,cx=0,cz=-0.55,w=4.6,d=2.5;const st=tela(512,280,(g,W0,H0)=>{const s=g.createLinearGradient(0,0,0,H0);g.fillStyle="#8d6138";g.fillRect(0,0,W0,H0);for(let k=0;k<32;k++){g.fillStyle=(k%2)?"rgba(255,220,170,0.10)":"rgba(40,20,6,0.10)";g.fillRect(k*16,0,16,H0);g.fillStyle="rgba(14,6,2,0.85)";g.fillRect(k*16,0,3,H0);}
+      s.addColorStop(0,"rgba(255,236,200,0.35)");s.addColorStop(0.2,"rgba(0,0,0,0.05)");s.addColorStop(0.8,"rgba(0,0,0,0.05)");s.addColorStop(1,"rgba(255,236,200,0.35)");g.fillStyle=s;g.fillRect(0,0,W0,H0);});
+    const pn=new T.Mesh(new T.PlaneGeometry(w-0.1,d-0.1),new T.MeshLambertMaterial({map:st,emissive:new T.Color(0x2a1c10)}));pn.rotation.x=Math.PI/2;pn.position.set(cx,y-0.002,cz);ag(pn);
+    const mB=L(0xf0f1f2),mLu=B(0xfff4e0);[[w,0.09,0.09,0,-d/2],[w,0.09,0.09,0,d/2]].forEach(q=>bx(q[0],q[1],q[2],mB,cx,y+0.02,cz+q[4]));[-w/2,w/2].forEach(x=>bx(0.09,0.09,d,mB,cx+x,y+0.02,cz));
+    [-d/2+0.09,d/2-0.09].forEach(z=>bx(w-0.2,0.012,0.05,mLu,cx,y-0.01,cz+z));[-w/2+0.09,w/2-0.09].forEach(x=>bx(0.05,0.012,d-0.2,mLu,cx+x,y-0.01,cz));
+    [-0.62,0.62].forEach(z=>{bx(3.0,0.03,0.12,mB,cx,y-0.012,cz+z);bx(2.94,0.012,0.08,mLu,cx,y-0.03,cz+z);});
+    [[-3.6,1.0],[3.6,1.0],[3.5,-2.3],[-3.5,-2.3]].forEach(q=>{for(let k=0;k<5;k++)bx(0.46,0.012,0.03,L(0x8f959c),q[0],3.088,q[1]-0.16+k*0.08);});W.isola=1;}
+  try{window.__CPM_SPOG1752=W;}catch(_e){}return W;}
+function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,R}=o;const on1752=_g1752()&&!!scene.userData._leg1752;const W={pezzi:0,unite:0,chiamateUnite:0,scarpini:0,borse:0};
   const tela=(w,h,f,rx,ry)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=1;if(rx){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);}return t;};
   const L=(c,x)=>new T.MeshLambertMaterial(Object.assign({color:new T.Color(c)},x||{}));const B=c=>new T.MeshBasicMaterial({color:new T.Color(c)});
   const ag=(m,par)=>{m.userData.s1177=1;(par||scene).add(m);W.pezzi++;return m;};
@@ -8408,9 +8464,9 @@ function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,
   const mLed=B(0xfff1d6),mBia=L(0xeeeeea),mSac=L(homeHex),mBan=L(awayHex),mNer=L(0x17191e),mSuo=L(0xe9e9e4),mMan=L(0x2a2d33);
   posti.forEach((p,i)=>{const gr=new T.Group();gr.position.set(p.x,0,p.z);gr.rotation.y=p.ry;scene.add(gr);
     bx(0.92,0.012,0.03,mLed,0,2.06,0.2,gr);bx(0.96,0.014,0.04,mMan,0,2.072,0.2,gr);
-    const ac2=(R(700+i)<0.5)?mBia:mBan;bx(0.34,0.07,0.26,ac2,(R(710+i)-0.5)*0.3,1.83,0.02,gr);bx(0.3,0.05,0.24,mBia,(R(710+i)-0.5)*0.3,1.89,0.02,gr);
-    if(R(720+i)<0.6){cy(0.035,0.035,0.17,8,(i%2)?mSac:mBan,0.36,1.88,0.08,gr);}
-    if(SEDE.indexOf(i)>=0){const tg=new T.Group();tg.position.set((R(730+i)-0.5)*0.2,1.66,-0.03);tg.rotation.z=(R(731+i)-0.5)*0.08;gr.add(tg);const mt=(i%2)?mBia:mBan;/* l'asciugamano appeso al gancio: risvolto sopra, due righe del club in fondo */
+    const ac2=(R(700+i)<0.5)?mBia:mBan;{const x=on1752?-0.25:(R(710+i)-0.5)*0.3;bx(0.34,0.07,0.26,ac2,x,1.83,0.02,gr);bx(0.3,0.05,0.24,mBia,x,1.89,0.02,gr);}
+    if(R(720+i)<0.6){cy(0.035,0.035,0.17,8,(i%2)?mSac:mBan,on1752?-0.04:0.36,1.88,0.08,gr);}
+    if(!on1752&&SEDE.indexOf(i)>=0){const tg=new T.Group();tg.position.set((R(730+i)-0.5)*0.2,1.66,-0.03);tg.rotation.z=(R(731+i)-0.5)*0.08;gr.add(tg);const mt=(i%2)?mBia:mBan;/* l'asciugamano appeso al gancio: risvolto sopra, due righe del club in fondo */
       bx(0.32,0.6,0.02,mt,0,-0.32,0,tg);bx(0.33,0.1,0.035,mt,0,-0.03,0.012,tg);[-0.5,-0.54].forEach(y=>bx(0.322,0.022,0.024,mSac,0,y,0,tg));}
     /* la sacca: cilindro sdraiato con le due bande e le maniglie */
     {const sx=(R(300+i)-0.5)*0.4,sg=new T.Group();sg.position.set(sx,0.13,0.04);sg.rotation.y=(R(740+i)-0.5)*0.5;gr.add(sg);
@@ -8446,6 +8502,7 @@ function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,
   /* la seconda fila di plafoniere, verso la porta */
   if(sf2){[-3.2,0,3.2].forEach(x=>{bx(1.72,0.03,0.34,L(0xd9dcdf),x,3.085,1.9);bx(1.6,0.02,0.24,B(0xfff6e6),x,3.068,1.9);});
     [-2.0,2.0].forEach(x=>{const g=bx(0.6,0.02,0.6,L(0xb3b8bf),x,3.09,-2.2);});}
+  if(on1752){try{_spog1752({T,scene,homeHex,awayHex,posti,SEDE,R,sf2,nome,tela,bx,ag,L,B,sig,scuro});}catch(_e){try{console.warn('spog1752',_e);}catch(_e2){}}}
   /* GEOMETRIE UNITE: i pezzi piccoli fermi (armadietti, panche corte, sacche, scarpini, cornici) Standard o Lambert a tinta unita diventano UNA
      maglia Lambert coi colori nei vertici, le luci Basic UNA maglia, i palloni UNA. Le superfici grandi restano come sono. */
   {scene.updateMatrixWorld(true);const tinta=[],luci=[],perMat=new Map();
@@ -8517,7 +8574,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       const pav=new T.Mesh(new T.PlaneGeometry(12,8),new T.MeshStandardMaterial({map:tp,roughness:0.55,metalness:0.05}));pav.rotation.x=-Math.PI/2;scene.add(pav);scene.userData._pav1177=pav;
       const mP=new T.MeshStandardMaterial({color:0x9aa2ae,roughness:0.9}),mS=new T.MeshStandardMaterial({color:0x4a515c,roughness:0.9});
       const muro=(w,h,x,z,ry,m)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),m||mP);o.position.set(x,h/2,z);o.rotation.y=ry;scene.add(o);return o;};
-      muro(12,3.1,0,-3.3,0);muro(8,3.1,-5.8,0,Math.PI/2);muro(8,3.1,5.8,0,-Math.PI/2);muro(12,3.1,0,3.6,Math.PI);
+      muro(12,3.1,0,-3.3,0);muro(8,3.1,-5.8,0,Math.PI/2);scene.userData._dx1752=muro(8,3.1,5.8,0,-Math.PI/2);muro(12,3.1,0,3.6,Math.PI);
       const fascia=new T.Mesh(new T.BoxGeometry(12,0.5,0.04),new T.MeshStandardMaterial({color:new T.Color(homeHex),roughness:0.7}));fascia.position.set(0,2.75,-3.27);scene.add(fascia);scene.userData._fascia1177=fascia;/* la fascia del colore del club sopra gli armadietti */
       /* [scene fuori partita · pezzo SF2, Antonio 21/12 «credibilita' delle scene 3D»] IL SOFFITTO. Era un piano grigio scuro (0x4a515c) che le
          plafoniere, appese 25 cm sotto, non illuminavano: in foto un vuoto nero con una tavola chiara sospesa (la plafoniera). Ora controsoffitto a
@@ -8544,7 +8601,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     const posti=[];for(let i=0;i<9;i++)posti.push({x:-4.4+i*1.1,z:-3.0,ry:0});posti.push({x:-5.5,z:-1.2,ry:Math.PI/2},{x:-5.5,z:-0.1,ry:Math.PI/2});
     const SEDE=[2,3,4,5,6,7];/* i posti con qualcuno seduto davanti: l'eroe al 5 (x 0) */const P_EROE=5;
     const titolari=[];{const cg=(compagni||[]).filter(c=>c&&c.name&&c.name!==heroName&&!(D&&c.name===D.capNome)&&!(scP==='capitano'&&V.cap&&c.name===V.cap.name)).slice(0,10);/* [giro 879] il capitano sta in piedi al centro, non sulla panca */let k=0;for(let i=0;i<11;i++){if(i===P_EROE)titolari.push({name:heroName||"",num:heroNum||10,eroe:true});else titolari.push(cg[k++]||{name:"",num:null});}}
-    const mLeg=new T.MeshStandardMaterial({color:0x7a5534,roughness:0.75}),mDen=new T.MeshStandardMaterial({color:0x3a2a1c,roughness:0.85}),mGan=new T.MeshStandardMaterial({color:0x9aa0a8,roughness:0.3,metalness:0.8});
+    const mLeg=new T.MeshStandardMaterial({color:0x7a5534,roughness:0.75}),mDen=new T.MeshStandardMaterial({color:0x3a2a1c,roughness:0.85}),mGan=new T.MeshStandardMaterial({color:0x9aa0a8,roughness:0.3,metalness:0.8});scene.userData._leg1752={mLeg,mDen,mGan};
     const maglia=(num,nome)=>tela(256,300,g=>{const c=homeHex,c2=awayHex;g.clearRect(0,0,256,300);g.fillStyle=c;g.beginPath();
       g.moveTo(78,20);g.lineTo(178,20);g.lineTo(250,62);g.lineTo(226,118);g.lineTo(198,104);g.lineTo(198,292);g.lineTo(58,292);g.lineTo(58,104);g.lineTo(30,118);g.lineTo(6,62);g.closePath();g.fill();
       g.fillStyle=c2;g.fillRect(58,284,140,8);g.beginPath();g.ellipse(128,22,26,10,0,0,Math.PI);g.fill();
@@ -8560,7 +8617,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       const targa=new T.Mesh(new T.PlaneGeometry(0.9,0.2),new T.MeshBasicMaterial({map:tela(256,56,g=>{g.fillStyle="#16181d";g.fillRect(0,0,256,56);g.fillStyle=homeHex;g.fillRect(0,0,52,56);g.fillStyle="#fff";g.font="900 30px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(ti.num!=null?String(ti.num):"",26,30);g.textAlign="left";g.fillStyle="#eceef2";g.font="700 26px 'Barlow Condensed',Arial,sans-serif";g.fillText(cn.slice(0,13),62,30,186);})}));
       targa.position.set(0,2.27,0.26);gr.add(targa);G.targhe.push((ti.num!=null?ti.num+" ":"")+cn);
       if(SEDE.indexOf(i)<0&&ti.name!==undefined){/* il titolare non e' in quadro: la sua maglia e' appesa, girata col numero */
-        const m=new T.Mesh(new T.PlaneGeometry(0.64,0.75),new T.MeshStandardMaterial({map:maglia(ti.num,ti.name),transparent:true,alphaTest:0.5,roughness:0.85,side:T.DoubleSide}));m.position.set(0,1.27,-0.02);m.rotation.x=0.03;gr.add(m);
+        const m=new T.Mesh(new T.PlaneGeometry(0.64,0.75),new T.MeshStandardMaterial({map:maglia(ti.num,ti.name),transparent:true,alphaTest:0.5,roughness:0.85,side:T.DoubleSide}));m.position.set(0,1.27,-0.02);m.rotation.x=0.03;m.userData.maglia1752=1;gr.add(m);
         G.maglie.push({num:ti.num,nome:cn});}
       /* scarpini e borsa a terra davanti all'armadietto: piccoli, scuri */
       const bo=new T.Mesh(new T.BoxGeometry(0.42,0.2,0.24),new T.MeshStandardMaterial({color:0x1b1e25,roughness:0.9}));bo.position.set((R(300+i)-0.5)*0.4,0.1,0.05);gr.add(bo);});
