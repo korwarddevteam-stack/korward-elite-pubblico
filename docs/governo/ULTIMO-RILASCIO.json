@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.674",
-  "precedente": "7.999.673",
-  "quando": "2026-12-24T03:59:41Z",
+  "versione": "7.999.675",
+  "precedente": "7.999.674",
+  "quando": "2026-12-24T04:51:57Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 1596, 1569, 1683, 1707, 1714-1715, 1746-1748",
+  "nota": "correzione urgente volti a mosaico fuori partita (giro 1746-bis)",
   "data": "2026-12-21T12:10:00Z"
 }
