@@ -12498,7 +12498,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   const _myNatData=isNatCtx?(NAT_CLUB_DATA[player.nation||"Italia"]||{id:"it-nt",a:"ITA",p:82,c:"#003399",c2:"#ffffff",nat:"🇮🇹"}):null;
   // [6.2.0 KIT-1] Guardaroba per club + selezione automatica pre-partita: la VERA squadra di casa veste
   // la Home; l ospite la prima divisa del suo guardaroba che garantisce contrasto (Home poi Away poi Third).
-  const _kitTrueHome=isNatCtx?{id:_myNatData?.id||"nt",n:player.nation||"Italia",c:_myNatData?.c||"#003399",c2:_myNatData?.c2||"#ffffff"}:isMatchHome?(player.club||opponent||{}):(opponent||{});
+  const _kitTrueHome=isNatCtx?{id:_myNatData?.id||"nt",n:player.nation||"Italia",a:_myNatData?.a,c:_myNatData?.c||"#003399",c2:_myNatData?.c2||"#ffffff"}:isMatchHome?(player.club||opponent||{}):(opponent||{});
   const _kitTrueAway=isNatCtx?(opponent||{}):isMatchHome?(opponent||{}):(player.club||opponent||{});
   const _mkits=selectMatchKits(_kitTrueHome,_kitTrueAway);
   const _plIsKitHome=isNatCtx||isMatchHome;

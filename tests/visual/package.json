@@ -1811,7 +1811,8 @@
     "gambe-1821": "node gambe-1821.mjs",
     "forza-mister-1822": "node forza-mister-1822.mjs",
     "corpo-eroe-1823": "node corpo-eroe-1823.mjs",
-    "corsa-ritiro-1824": "node corsa-ritiro-1824.mjs"
+    "corsa-ritiro-1824": "node corsa-ritiro-1824.mjs",
+    "stemma-1838": "node stemma-1838.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
