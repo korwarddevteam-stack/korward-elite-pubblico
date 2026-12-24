@@ -310,3 +310,52 @@ Richiesta (Antonio, 24/12 08:40): «mi raccomando alla naturalezza dei gesti, in
 - **Rossi non di questo giro**: coppa-mani-191 (il suo braccio rosso non cade piu' nemmeno sulla base di prima del 1718, i verdi sono a posto);
   difesa-343 (verde a posto, nel braccio rosso 1 intervento non giudicato).
 - **Non girati**: presentazione-225 (oltre il tempo massimo di 9 minuti, due volte), catena completa, partita-vera, validate-situations.
+
+## Giro 1876 / PO-2103: le mani hanno il colore degli avambracci
+- Sintomo: da vicino (festa, spogliatoio, autografi) le mani sembravano guanti piu' scuri.
+- Causa misurata: la trama del pacchetto dei corpi dipinge le mani a 181,117,96 e l'avambraccio a circa 212,152,122.
+- Correzione: in `_pelle225` (src/16) la trama delle braccia si riporta verso il suo colore di base prima della tinta (rapporto fra 0,6 e 1,7). Vale in ogni scena, partita compresa.
+- Guardiano `npm run mani-1876`: un corpo alla volta con la sola luce d'ambiente. Scarto mediano mano/avambraccio 8 (peggiore 19) contro 20 (peggiore 46-48) col rosso `__CPM_NO_G1876`.
+
+## Giro 1877 / PO-2104: autografi, telefono nella mano e foto naturale
+- Sintomi: telefono per aria sopra il polso; nella foto le braccia dell'eroe tese a T; mani dei tifosi davanti ai visi.
+- Correzione (src/16): `_telefono1877` mette il telefono nel palmo a ogni fotogramma con le dita chiuse; i due tifosi accanto a 0,49 m e la mano dell'eroe piu' in basso dietro la spalla; clip della foto scelte misurando ogni posto; i due agli estremi a 0,98 m restano nel quadro.
+- Guardiano `npm run autografi-1877`: telefono a 0,01 m dal centro della presa (rosso 0,155), braccia in discesa di almeno 23 gradi (rosso 3-4), mani davanti ai visi 1 ogni 100 fotogrammi (rosso 218). Rosso `__CPM_NO_G1877`.
+- Foto: `autografi-1877-prima-dopo.jpg`.
+
+Rosso gia' presente sulla base 1850602e: `pelle-1043` (viso dell'eroe nello spot 15 e alla scuola calcio 11, soglia 6): e' un difetto a parte.
+
+## Giro 1878 / PO-2105 — il polso del portiere nel tuffo
+Segnalato dal thread degli highlight. Nel tuffo la piega fra avambraccio e mano arrivava a 116 gradi (misurato qui; 125-141 da loro): la regola delle spalle spostava l'avambraccio e la mano restava ferma, il filtro del giro 1875 (0,12 s) non ci arrivava. Tetto rigido a 75 gradi nello stesso fotogramma. Guardiano `polso-1878`: verde 75,2, rosso `__CPM_NO_G1878` 116.
+
+## Giro 1879 / PO-2106 — braccia del colore del viso
+Misura dalla camera vera, viso contro avambraccio dello stesso corpo (CIE76, prima → dopo): infermeria 35 → 5, spot 27 → 2, scuola calcio 25 → 2, autografi 24 → 4, ritiro di giorno 17 → 6; spogliatoio e festa tarati (eroe 15 → 1 e 13 → 1). Causa: la testa ha una correzione di luce per scena (D532) che il corpo non aveva. Ora `CORPO1879` per scena e ruolo.
+Nello spot e alla scuola calcio il viso dell'eroe era sceso a 12-17 dalla figurina: ritarato, `pelle-1043` torna verde.
+Guardiano `viso-braccia-1879`, rosso `__CPM_NO_G1879`. Foto `viso-braccia-1879-prima-dopo.jpg`.
+Limite: ritiro al tramonto ancora 17 su due compagni col viso in ombra; in festa l'acqua sul viso falsa la misura a fine scena.
+Verdi: viso-braccia-1879, pelle-1043, corpo-eroe-1823, mani-1876, spogliatoio-854, infermeria-1018, autografi-883, festa-1616, braccia-1875, autografi-1877, firma-1617, mappa-unica, test:logic. impegni-863: braccio verde verde, un braccio rosso (barba) chiuso a tempo. Oltre il tempo: pelle-1046, pelle-scura-433, portiere-265 (non giudicati). Non girati: catena completa, partita-vera, validate-situations.
+
+## Giro 1880 / PO-2107 — bambini con la pelle di un colore solo
+Sintomo: alla scuola calcio i bambini di pelle scura avevano le gambe pallide, quello di pelle chiara era bianco carta; in ospedale lo stesso bianco sul bambino seduto e calzamaglia piu' chiara dei calzoncini del pigiama.
+Causa: la gamba e' una trama dipinta prima che la scena converta i colori dei materiali; braccia e viso sono colori convertiti, le gambe no. I toni chiari erano troppo alti per la luce 1,6 di queste scene.
+Correzione: `_gambe1880` (src/16) ridipinge la gamba dal colore vero del braccio, scurisce e scalda i soli toni chiari, e nel pigiama la gamba prende il colore dei calzoncini.
+Guardiano `bimbi-pelle-1880`: scarto gamba/braccio 1-9 (rosso `__CPM_NO_G1880` 12-30), blu/rosso del viso piu' chiaro 0,66 e 0,71 (rosso 0,81 e 0,87). Foto `bimbi-pelle-1880-prima-dopo.jpg`.
+Verdi: bimbi-pelle-1880, bimbo-1108, mani-bimbi-1581, mappa-unica, test:logic, pelle-scura-433 (rifatto in sottofondo, in parte sul codice del 1880). bimbo-1109: braccio verde verde, i due bracci rossi oltre il tempo. Non giudicati: pelle-1046, portiere-265. Non girati: catena completa, partita-vera, validate-situations.
+
+## Giro 1881 / PO-2108 — in ospedale e alla beneficenza l'eroe ha le braccia sciolte e saluta
+Sintomo: per tutta la scena mani congiunte sulla pancia, spalle alte e squadrate (clip di applauso Rohr sul corpo in tuta).
+Correzione (`_vivo1881`, src/16): clip di attesa, braccia lungo i fianchi, gambe alla larghezza naturale, due saluti con la destra (gomito basso, palmo avanti, avambraccio che ondeggia), sguardo che passa sui bambini davanti o sulla platea. La mira della mano si corregge a passi: con le ossa a scala non uniforme un passo solo sbagliava di 1-2 cm e la mano scattava.
+Guardiano `saluto-1881`: polsi distanti 1,28 larghezze di spalle (rosso `__CPM_NO_G1881` 0,33), saluto oltre 3 s sopra la spalla, polso piegato al massimo 29 gradi, scatti 1-2,7 cm per passo (soglia 3,5). Foto `saluto-1881-prima-dopo.jpg`.
+
+## Giro 1882 / PO-2109 — alla firma le mani posano sulla scrivania
+Sintomo: le due mani del presidente e la sinistra dell'eroe tese a mezz'aria sopra il piano.
+Causa misurata sulla pelle: punto piu' basso 6-15 mm sopra il sottomano, dita fino a 50 mm; il pollice della posa distesa pende 6 cm e teneva su la mano.
+Correzione (`_posaMano1882`): mano in piano, dita appena piegate, pollice accanto all'indice, polso che scende finche' la pelle tocca, ombra di contatto. 86 ms una volta sola all'apertura.
+Guardiano `mani-firma-1882`: pelle a 1,4-1,6 mm, dita entro 12 mm (rosso `__CPM_NO_G1882` 14-50). Foto `mani-firma-1882-prima-dopo.jpg`.
+Verdi per i due giri: saluto-1881, mani-firma-1882, ospedale-1170, ospedale-1772, impegni-863 (braccio verde), pelle-1043, bimbi-pelle-1880, braccia-1875, polso-1878, viso-braccia-1879, firma-1019 (da solo), firma-1029, firma-1178 (attesa aggiornata: una applique dal giro 1775), firma-1617, firma-1754, penna-firma-1819, foto-firma-1820, test:logic, mappa-unica. Pelle-1046 verde sul 1880.
+Rossi gia' presenti sulla base 1f1bb2a4 (rifatti li'): bimbi-1095 B (teste cotte 0/4 e 0/3), piedi-a-terra-1716 (il braccio rosso non cade piu'). Non girati: catena completa, partita-vera, validate-situations.
+
+## Giro 1883 · PO-2110 · le dita della mano che firma
+Nel primo piano della firma l'anulare usciva a pezzi fra medio e mignolo. Causa: `_presa1019` somma la chiusura alla piega che la mano ha gia' (dita a 108° dal palmo), e tutte attorno allo stesso asse. Ora le dita si accostano (`_ditaSF5`), ognuna si piega attorno al suo asse e la chiusura e' quella di chi scrive (78°). Vale anche per gli autografi. Rosso `__CPM_NO_G1883`.
+Guardiano `dita-firma-1883` (soglia 90°). Foto `dita-firma-1883-prima-dopo.jpg`.
+Verdi: dita-firma-1883, penna-firma-1819, mani-firma-1882, foto-firma-1820, firma-1019, firma-1029, firma-1178, firma-1617, autografi-1613, autografi-1719, autografi-1877, test:logic, mappa-unica. Non girati: catena completa, partita-vera, validate-situations.

@@ -255,7 +255,7 @@ if(_CPM_TEST&&typeof window!=="undefined"){window.journalistIsFemale=journalistI
    Lo sponsor non esiste nei dati del gioco: si inventa, deterministico sull'id del club (stesso club =
    stesso sponsor per sempre, nessun campo nuovo nel salvataggio) e con nomi di fantasia — il gate del
    copyright (`node tools/audit-copyright.mjs`) deve restare a zero. */
-const _SPONSOR947=["Marelluce","Vesta Assicura","Caff\u00e8 Orvino","Banca Pontebianco","Terranova Energia",
+const _SPONSOR947=["Marelluce","Portolargo Assicura"/* [giro 1971] era «Vesta Assicura»: Vesta e' un assicuratore vero (Norvegia, TrygVesta) */,"Caff\u00e8 Orvino","Banca Pontebianco","Terranova Energia",
   "Selvamare","Ferrogrigio","Lampara Mobile","Cordamarina","Nivalis","Ottobrenove","Vetrarossa"];
 function sponsorDi947(club){try{const k=String((club&&(club.id||club.n))||"x");
   let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;
@@ -460,7 +460,63 @@ const EMITTENTI_1187=[{s:"KS",n:"Korward Sport",c:"#1d4ed8"},{s:"RE",n:"Rete Eli
    davanti (a pari profondita' la PIU' PICCOLA: il cartello, non il muro) passa davanti con il polygonOffset del suo materiale (copiato, cosi' non tocca chi lo
    condivide), un gradino per ogni strato su cui poggia. Nessun costo per fotogramma. Rosso window.__CPM_NO_G1241. Testimone window.__CPM_Z1241. */
 function _g1241(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1241);}catch(_e){return true;}}
-function _antiZ1241(scene,nome,rd){if(typeof _ultima1875==='function')_ultima1875();try{if(!scene||!_g1241()||typeof THREE==='undefined')return;const u=scene.userData,now=performance.now();if(u.t1241==null){u.t1241=now;u.z1241=0;}const PASSI=[800,4000,10000],nf=scene.children.length+((rd&&rd.info&&rd.info.memory)?rd.info.memory.geometries*1000:0);/* passate fisse, poi una nuova se entra un oggetto o una geometria nuova (un modello caricato tardi, un oggetto creato a meta' scena), al massimo 8 in tutto */
+/* [giro 1895 · PO-2122, Antonio 24/12 «spingi tanto sulla grafica soprattutto!»] OMBRE VERE A TERRA NELLE SCENE FUORI DAL CAMPO. Censimento: nessuna delle
+   27 scene faceva ombre (solo una macchia tonda sotto i piedi): corpi e mobili sembravano incollati sul pavimento. Un aiuto solo per tutte, chiamato prima
+   di ogni disegno (dove gia' passa _antiZ1241). La prima stesura con la luce a ombre di three costava fino al 40% dei fotogrammi (ogni materiale della
+   scena calcola una luce in piu'): qui invece si disegna la SAGOMA nera di corpi e arredi vista dalla luce, in una tela piccola e un fotogramma ogni
+   tre, e un velo trasparente sul pavimento la legge. Nessun materiale e nessuna luce della scena cambiano: i visi restano quelli misurati (giro 240).
+   Le copie da sagoma usano geometria, ossa e matrici degli originali. Negli interni, in piu', lo scuro degli angoli (stanza).
+   Tabella: da = la luce rispetto al centro c · r = mezzo lato coperto · o = scuro dell'ombra · y = quota del velo · alto = sopra questa quota un arredo non
+   fa ombra (soffitto) · solo = solo i corpi (stadio grande) · stanza = [x0,x1,altezza,z0,z1]. Rosso __CPM_NO_G1895, testimone __CPM_LUCE1895. */
+function _g1895(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1895);}catch(_e){return true;}}
+const LUCI1895={
+  spogliatoio:{da:[3.2,5,-1.6],c:[0,0,-0.6],r:6,o:0.5,alto:2.5,stanza:[-5.8,5.8,3.1,-3.3,3.6]},
+  infermeria:{da:[3.8,6,-1.6],c:[-0.4,0,0],r:4.2,o:0.36,alto:2.6,stanza:[-3.4,6.6,3.0,-2.4,7]},
+  ufficio:{da:[3.4,4.4,2.2],c:[0,0,-0.6],r:3.2,o:0.4,alto:2.4},
+  firma:{da:[3.2,4.6,2.2],c:[0,0,0],r:3.4,o:0.4,alto:2.4},
+  ospedale:{da:[4,6,-1.8],c:[0,0,-0.6],r:4.6,o:0.4,y:0.03,alto:3.2},
+  spot:{da:[3.6,6,-2.4],c:[0,0,0],r:4,o:0.42,alto:0.9},
+  scuola:{da:[6.5,8,-4],c:[0,0,-1.5],r:7.5,o:0.42,y:0.045,alto:3.2},
+  bordocampo:{da:[-6,8,3],c:[0,0,-0.5],r:6,o:0.45,y:0.03,alto:3.2},
+  gala:{da:[-3.2,6.5,2.4],c:[0,0,-0.8],r:5,o:0.7,y:0.04,alto:3.2},
+  presentazione:{da:[7,12,-8],c:[0,0,6.5],r:11,o:0.6,y:0.03,alto:3,solo:1},
+  autografi:{da:[5,7,-5.5],c:[0,0,-1],r:8,o:0.48,alto:4.6},
+};
+function _luce1895(scene,nome,rd){try{if(!scene||!rd||typeof THREE==='undefined'||!_g1895())return;const u=scene.userData,T=THREE;let S=u.luce1895;
+  if(S===undefined){const L=LUCI1895[u.tipo1895||nome];if(!L){u.luce1895=null;return;}
+    const D=Math.hypot(...L.da),cam=new T.OrthographicCamera(-L.r,L.r,L.r,-L.r,0.1,D+L.r*1.8);cam.position.set(L.c[0]+L.da[0],L.c[1]+L.da[1],L.c[2]+L.da[2]);cam.lookAt(...L.c);cam.updateMatrixWorld(true);cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
+    const lato=L.r>7?1024:640,rt=new T.WebGLRenderTarget(lato,lato,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,generateMipmaps:false,stencilBuffer:false,depthBuffer:false});
+    const M=new T.Matrix4().set(0.5,0,0,0.5,0,0.5,0,0.5,0,0,0.5,0.5,0,0,0,1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
+    const v=new T.Mesh(new T.PlaneGeometry(L.r*2.4,L.r*2.4),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:rt.texture},M:{value:M},o:{value:L.o},p:{value:0.017/L.r}},
+      vertexShader:'uniform mat4 M;varying vec2 q;void main(){vec4 w=modelMatrix*vec4(position,1.0);q=(M*w).xy;gl_Position=projectionMatrix*viewMatrix*w;}',
+      fragmentShader:'uniform sampler2D t;uniform float o;uniform float p;varying vec2 q;void main(){vec2 b=min(q,1.0-q);float e=smoothstep(0.0,0.06,min(b.x,b.y));if(e<=0.0)discard;float s=texture2D(t,q).r*0.2+(texture2D(t,q+vec2(p,0.0)).r+texture2D(t,q-vec2(p,0.0)).r+texture2D(t,q+vec2(0.0,p)).r+texture2D(t,q-vec2(0.0,p)).r+texture2D(t,q+vec2(p,p)*0.5).r+texture2D(t,q-vec2(p,p)*0.5).r+texture2D(t,q+vec2(p,-p)*0.5).r+texture2D(t,q+vec2(-p,p)*0.5).r)*0.1;if(s<0.004)discard;gl_FragColor=vec4(0.012,0.016,0.03,s*o*e);}'}));
+    v.name='velo1895';v.rotation.x=-Math.PI/2;v.position.set(L.c[0],L.y||0.016,L.c[2]);v.renderOrder=2;scene.add(v);
+    const so=new T.Group();/* non una Scene: chi guarda i disegni della scena (sonde, velo) la salta */so.userData.noVelo1029=true;so.userData.sagome1895=1;
+    S=u.luce1895={L,cam,rt,so,mS:new T.MeshBasicMaterial({color:0xffffff,skinning:true,side:T.DoubleSide,toneMapped:false,fog:false,depthTest:false}),mR:new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide,toneMapped:false,fog:false,depthTest:false}),C:[],n:0,visti:new WeakSet([v]),figli:-1,cc:new T.Color()};
+    scene.traverse(o=>{const m=o.material;if(o.isMesh&&m&&m.map&&m.map===_omb1029sT&&!m.userData.g1895){m.userData.g1895=1;m.opacity*=0.55;}});
+    if(L.stanza)_angoli1895(T,scene,L.stanza);}
+  if(!S)return;const L=S.L;
+  /* i corpi e gli arredi arrivano a scena gia' accesa: si riguarda chi c'e' quando cambia il numero dei figli, e comunque ogni pochi fotogrammi */
+  if(S.figli!==scene.children.length||S.n%(S.n<400?8:40)===0){S.figli=scene.children.length;const b=new T.Box3();
+    scene.traverse(o=>{if(!o.isMesh||S.visti.has(o))return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m)return;
+      if(o.isSkinnedMesh){if(m.transparent||!o.skeleton)return;S.visti.add(o);const k=new T.SkinnedMesh(o.geometry,S.mS);k.skeleton=o.skeleton;k.bindMode=o.bindMode;k.bindMatrix=o.bindMatrix;k.bindMatrixInverse=o.bindMatrixInverse;k.morphTargetInfluences=undefined;S.C.push([o,k]);}
+      else{S.visti.add(o);if(L.solo||o.name==='angoli1895'||o.isInstancedMesh||(o.geometry&&o.geometry.isInstancedBufferGeometry)||m.isMeshBasicMaterial||m.isShaderMaterial||m.transparent||m.alphaTest>0||m.side===T.BackSide||o.geometry.type==='PlaneGeometry')return;
+        b.setFromObject(o);if(b.isEmpty()||b.max.y>L.alto||b.max.y<0.03||Math.max(b.max.x-b.min.x,b.max.z-b.min.z)>L.r*2.2)return;S.C.push([o,new T.Mesh(o.geometry,S.mR)]);}
+      const k=S.C[S.C.length-1][1];k.matrixAutoUpdate=false;k.matrixWorld=o.matrixWorld;k.frustumCulled=false;S.so.add(k);});}
+  if(S.n%3===0||S.n<3){let q=0;for(const [o,k] of S.C){let p=o,vis=true;while(p&&p!==scene){if(!p.visible){vis=false;break;}p=p.parent;}if(!p||(o.material&&o.material.visible===false))vis=false;k.visible=vis;if(vis)q++;}
+    const rt0=rd.getRenderTarget(),a0=rd.getClearAlpha();rd.getClearColor(S.cc);const c0=S.cc.getHex(),ac=rd.autoClear;try{rd.autoClear=true;rd.setClearColor(0x000000,1);rd.setRenderTarget(S.rt);rd.render(S.so,S.cam);}finally{rd.setRenderTarget(rt0);rd.setClearColor(c0,a0);rd.autoClear=ac;}
+    try{(window.__CPM_LUCE1895||(window.__CPM_LUCE1895={}))[u.tipo1895||nome]={sagome:q,corpi:S.C.filter(x=>x[0].isSkinnedMesh&&x[1].visible).length,n:S.n};}catch(_e){}}
+  S.n++;
+}catch(_e){try{const S=scene.userData.luce1895;if(S)S.rt.dispose();scene.userData.luce1895=null;console.warn('luce1895',_e);}catch(_e2){}}}
+/* gli angoli della stanza: la luce rimbalzata che manca dove muro, soffitto e pavimento si incontrano. Una trama sola, sei pannelli al massimo. */
+function _angoli1895(T,scene,[x0,x1,h,z0,z1]){const c=document.createElement('canvas');c.width=8;c.height=64;const g=c.getContext('2d'),q=g.createLinearGradient(0,0,0,64);q.addColorStop(0,'rgba(6,8,14,0.5)');q.addColorStop(0.25,'rgba(6,8,14,0.24)');q.addColorStop(0.6,'rgba(6,8,14,0.07)');q.addColorStop(1,'rgba(6,8,14,0)');g.fillStyle=q;g.fillRect(0,0,8,64);
+  const P=[],U=[],I=[],e=0.012;const f=(a,b,d,s)=>{/* striscia lungo a-b che sfuma verso d per s metri */const n=P.length/3;const p=[a,b,[b[0]+d[0]*s,b[1]+d[1]*s,b[2]+d[2]*s],[a[0]+d[0]*s,a[1]+d[1]*s,a[2]+d[2]*s]];for(const v of p)P.push(...v);U.push(0,1,1,1,1,0,0,0);I.push(n,n+1,n+2,n,n+2,n+3);};
+  const X0=x0+e,X1=x1-e,Z0=z0+e,Z1=z1-e,H=h-e,s=0.85,t=0.55;
+  for(const z of [Z0,Z1]){const d=z===Z0?1:-1;f([X0,H,z],[X1,H,z],[0,-1,0],t);f([X0,e,z],[X1,e,z],[0,1,0],t);f([X0,H,z],[X1,H,z],[0,0,d],s);f([X0,e,z],[X1,e,z],[0,0,d],s);}
+  for(const x of [X0,X1]){const d=x===X0?1:-1;f([x,H,Z0],[x,H,Z1],[0,-1,0],t);f([x,e,Z0],[x,e,Z1],[0,1,0],t);f([x,H,Z0],[x,H,Z1],[d,0,0],s);f([x,e,Z0],[x,e,Z1],[d,0,0],s);for(const z of [Z0,Z1]){f([x,0,z],[x,h,z],[0,0,z===Z0?1:-1],t);f([x,0,z],[x,h,z],[d,0,0],t);}}
+  const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('uv',new T.Float32BufferAttribute(U,2));G.setIndex(I);
+  const m=new T.Mesh(G,new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false}));m.name='angoli1895';m.renderOrder=-1;scene.add(m);}
+function _antiZ1241(scene,nome,rd){_luce1895(scene,nome,rd);if(typeof _ultima1875==='function')_ultima1875();try{if(!scene||!_g1241()||typeof THREE==='undefined')return;const u=scene.userData,now=performance.now();if(u.t1241==null){u.t1241=now;u.z1241=0;}const PASSI=[800,4000,10000],nf=scene.children.length+((rd&&rd.info&&rd.info.memory)?rd.info.memory.geometries*1000:0);/* passate fisse, poi una nuova se entra un oggetto o una geometria nuova (un modello caricato tardi, un oggetto creato a meta' scena), al massimo 8 in tutto */
   const dovuta=u.z1241<PASSI.length?now-u.t1241>=PASSI[u.z1241]:(u.z1241<8&&nf!==u.f1241&&now-(u.u1241||0)>=800);if(!dovuta)return;u.z1241++;u.f1241=nf;u.u1241=now;const t0=performance.now();
   const T=THREE;scene.updateMatrixWorld(true);const F=[],a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3(),n=new T.Vector3(),UP=new T.Vector3(0,1,0),X=new T.Vector3(1,0,0);
   scene.traverse(o=>{const m0=Array.isArray(o.material)?o.material[0]:o.material;if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||!m0||m0.depthTest===false||m0.depthWrite===false)return;const g=o.geometry;if(!g||!g.attributes||!g.attributes.position||g.isInstancedBufferGeometry)return;/* [giro 1738] le stoffe a istanze hanno la geometria base nell'origine: confrontarle fra loro non ha senso, e il materiale copiato perdeva il suo shader (bandiere sparite, un riquadro in mezzo alla strada) *//* un modello con piu' materiali si legge dal primo, come la sonda */
@@ -545,7 +601,8 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
       else if(cp){st(128,88,112);emblemaComp1360(g,384,92,58,cp,FONT);}/* [giro 1360] stemma di chi ospita e logo della competizione */
       else{st(128,88,112);marchio(g,384,88,46,"#f4f6fb");}
       const nm=nomeClub.toUpperCase();g.textAlign="center";g.textBaseline="middle";g.fillStyle=cLuce;const f=fit(g,nm,232,44);g.font="900 "+f+"px "+FONT;g.fillText(nm,256,264);
-      g.fillStyle="rgba(226,232,240,0.86)";const f2=fit(g,spons,200,40,"700");for(const x of [0,TW]){g.font="700 italic "+f2+"px "+FONT;g.fillText(spons,x,264);}};
+      if(typeof _g1926==='function'&&_g1926()&&typeof disegnaMarchio1926==='function'){/* [giro 1926 / PO-2153] il logo dello sponsor, lo stesso della maglia, a cavallo delle tessere */for(const x of [0,TW])disegnaMarchio1926(g,spons,x,264,270,true,"#"+cScuro.getHexString());}
+      else{g.fillStyle="rgba(226,232,240,0.86)";const f2=fit(g,spons,200,40,"700");for(const x of [0,TW]){g.font="700 italic "+f2+"px "+FONT;g.fillText(spons,x,264);}}};
     const tessT=tela(TW,TH2,(g)=>disegnaTessera(g));tessT.wrapS=tessT.wrapT=T.RepeatWrapping;tessT.anisotropy=4;
     const PW=7.2,PH=3.5,PZ=-1.75,TPW=1.05,TPH=0.72;tessT.repeat.set(PW/TPW,PH/TPH);tessT.offset.set(0.5-((PW/TPW)%1)/2,0.18);/* una tessera = 1,05 x 0,72 m: marchi da 25-45 cm, come i pannelli veri */
     const pann=new T.Mesh(new T.PlaneGeometry(PW,PH),new T.MeshStandardMaterial({map:tessT,emissiveMap:tessT,emissive:0xffffff,emissiveIntensity:0.36,roughness:0.5,metalness:0.1}));
@@ -589,7 +646,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
       g.fillStyle=c1;g.fillRect(0,0,w,14);g.fillStyle=c2;g.fillRect(0,14,w,4);
       if(neutro)emblemaComp1360(g,w/2,112,64,cp,FONT);else if(stemmaImg)g.drawImage(stemmaImg,w/2-62,46,124,136);else{g.fillStyle=c1;g.beginPath();g.arc(w/2,112,58,0,Math.PI*2);g.fill();}
       g.textAlign="center";g.textBaseline="middle";g.fillStyle="#f4f6fb";const nm=nomeClub.toUpperCase();const f=fit(g,nm,360,40);g.font="900 "+f+"px "+FONT;g.fillText(nm,w/2,216);
-      if(cp&&!neutro)emblemaComp1360(g,w*0.19,124,66,cp,FONT);else marchio(g,w*0.19,128,54,"#f4f6fb");g.fillStyle="rgba(226,232,240,0.9)";const f2=fit(g,spons,300,48,"700");g.font="700 italic "+f2+"px "+FONT;g.fillText(spons,w*0.81,128);
+      if(cp&&!neutro)emblemaComp1360(g,w*0.19,124,66,cp,FONT);else marchio(g,w*0.19,128,54,"#f4f6fb");if(typeof _g1926==='function'&&_g1926()&&typeof disegnaMarchio1926==='function')disegnaMarchio1926(g,spons,w*0.81,128,330,true,"#111520");/* [giro 1926] il logo dello sponsor anche sul tavolo */else{g.fillStyle="rgba(226,232,240,0.9)";const f2=fit(g,spons,300,48,"700");g.font="700 italic "+f2+"px "+FONT;g.fillText(spons,w*0.81,128);}
       g.fillStyle="rgba(255,255,255,0.04)";for(let x=0;x<w;x+=6)g.fillRect(x,0,1,h);};
     const gonna=tela(1024,272,(g)=>disegnaGonna(g));
     {const gm=new T.Mesh(new T.PlaneGeometry(2.9,DY-PY-0.05),new T.MeshStandardMaterial({map:gonna,emissiveMap:gonna,emissive:0xffffff,emissiveIntensity:0.22,roughness:0.55}));gm.position.set(0,PY+(DY-PY-0.05)/2,0.482);ag(gm);
@@ -729,7 +786,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!alive)return;if(!pkg){stato.errore='pacchetto';stato.pronta=true;return;}
       try{const clipSed=(pkg.animations||[]).find(c=>c&&c.name==='sit-to-stand');
         const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};const alt=Math.min(1.95,ce.height||1.86);
-        const kitCasa=(typeof buildKit==='function')?buildKit(h1):{shirt:h1,shorts:h2,socks:h1,shoes:'#141418'};
+        const kitCasa=(typeof buildKit==='function')?buildKit(h1):{shirt:h1,shorts:h2,socks:h1,shoes:'#141418'};kitCasa.stemma=club;
         const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:alt});if(!av){stato.errore='corpo';stato.pronta=true;return;}
         const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
         try{if(K)K._applyHyperKit(av,kitCasa,null);}catch(_e){}try{if(K&&K._vesti573)K._vesti573(av,'tuta',kitCasa);}catch(_e){}
@@ -1834,11 +1891,17 @@ function _maschera240(){try{const T=THREE;if(!_MASC240.u.value){const t=new T.Da
    intera (misurato: una tela 412x915 in piu' a ogni ufficio/spogliatoio/infermeria/firma/galà/intervista; catena dall'istantanea dell'heap
    _cgCapTex142 -> Texture._listeners.dispose -> chiusura del renderer -> WebGL2RenderingContext). Qui ogni renderer annota gli ascoltatori che
    registra mentre disegna (render/compile/setRenderTarget/initTexture) e chiudiContestoMF li toglie. Rosso __CPM_NO_GMF2. */
+/* [giro 1636] initTexture di three r128 carica SEMPRE come immagine piana (setTexture2D). Misurato (percorso vero, 7.999.678): i riflessi
+   del giro 1750 sono una CubeTexture (sei tele) e le preparazioni a pezzi (_texA720, _tex16) la passavano a initTexture: «texImage2D:
+   Overload resolution failed» una volta per partita, e la texture restava segnata come caricata ma legata come piana, quindi il cubo dei
+   riflessi non saliva piu' sulla scheda grafica. Qui le texture non piane (cubo, 3D, strati) non si anticipano: salgono al primo disegno,
+   come prima del giro 720. Testimone __CPM_SALTA1636, rosso __CPM_NO_G1636. */
+function _solo2d1636(t){try{if(!t||!(t.isCubeTexture||t.isDataTexture3D||t.isDataTexture2DArray)||(typeof window!=='undefined'&&window.__CPM_NO_G1636))return false;if(typeof window!=='undefined')window.__CPM_SALTA1636=(window.__CPM_SALTA1636|0)+1;return true;}catch(_e){return false;}}
 let _rCorrMF=null;
 (function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__mf2)return;const ED=THREE.EventDispatcher.prototype,add=ED.addEventListener;
   ED.addEventListener=function(t,f){try{const r=_rCorrMF;if(t==='dispose'&&r&&r.__regMF){const L=r.__regMF;L.push([new WeakRef(this),f]);if(L.length>4000)r.__regMF=L.filter(e=>e[0].deref());}}catch(_e){}return add.call(this,t,f);};
   const O=THREE.WebGLRenderer;const N=function(o){const r=new O(o);try{r.__regMF=[];for(const k of ['render','compile','setRenderTarget','initTexture']){const F=r[k];if(typeof F!=='function')continue;
-    r[k]=function(){const pr=_rCorrMF;_rCorrMF=r;try{return F.apply(this,arguments);}finally{_rCorrMF=pr;}};}}catch(_e){}return r;};
+    r[k]=function(){if(k==='initTexture'&&_solo2d1636(arguments[0]))return;const pr=_rCorrMF;_rCorrMF=r;try{return F.apply(this,arguments);}finally{_rCorrMF=pr;}};}}catch(_e){}return r;};
   N.prototype=O.prototype;for(const k of Object.keys(O))N[k]=O[k];N.__mf2=true;THREE.WebGLRenderer=N;}catch(_e){}})();
 function staccaRendererMF(r){try{if(!r||!r.__regMF||(typeof window!=='undefined'&&window.__CPM_NO_GMF2))return 0;let n=0;for(const [w,f] of r.__regMF){const o=w.deref();if(o){try{o.removeEventListener('dispose',f);n++;}catch(_e){}}}r.__regMF=[];return n;}catch(_e){return 0;}}
 function chiudiContestoMF(r){try{staccaRendererMF(r);if(!r||(typeof window!=='undefined'&&window.__CPM_NO_GMF1))return false;setTimeout(()=>{try{if(r.forceContextLoss)r.forceContextLoss();}catch(_e){}},0);return true;}catch(_e){return false;}}
@@ -1867,9 +1930,12 @@ function _pelle225(av,hex,lineare0,resa,uscitaLin,esp,k433){try{if(!av||!hex||ty
       const oc1796=dec&&!(typeof window!=='undefined'&&window.__CPM_NO_G1796);/* [giro 1796] occhi non velati: vedi OCCHI1796 */
       const g414=_g414(),sc433=k433==='s'&&_g433();/* [giro 433] il fattore delle scure vale per TUTTA la testa: pixel poco saturi (k225 basso) e lato capelli della maschera (c240). La texture dei capelli dipinge alle tempie un cuoio capelluto chiaro: con la sola pelle scurita, accanto a una fronte piu' scura risaltava, e attaccatura-414 vedeva tornare la fascia chiara (Connor Quinn 5,1 punti di notte; il pixel chiaro del confine scendeva di 2 L* contro i 5 della pelle). Effetto dichiarato: sulle scure anche i capelli scendono del 20 % in luce lineare. Codice compilato SOLO per le scure: le altre carnagioni hanno lo shader di prima, byte per byte */
       const sc1790=typeof _iniettaScarpa1790==='function'&&/^HyperLeg/.test(nome)&&b.userData&&b.userData.scarpa1790||null;/* [giro 1790] lo scarpino colorato resta anche con la tinta della pelle */
-      c.onBeforeCompile=sh=>{if(sc1790)_iniettaScarpa1790(sh,sc1790,lineare);sh.uniforms.uPelle225={value:u};sh.uniforms.uResa240={value:viva?resa:_UNO240};if(ab573)sh.uniforms.uAbito573={value:ab573};if(masc)sh.uniforms.uMasc240=masc;if(sc433)sh.uniforms.uScura433={value:new T.Vector3(SCURA433[0],SCURA433[1],SCURA433[2])};sh.fragmentShader='uniform vec3 uPelle225;\nuniform vec3 uResa240;\n'+(ab573?'uniform sampler2D uAbito573;\n':'')+(masc?'uniform sampler2D uMasc240;\n':'')+(sc433?'uniform vec3 uScura433;\n':'')+(oc1796?OCCHI1796:'')+sh.fragmentShader.replace('#include <map_fragment>',
-        '#include <map_fragment>\n{'+(ab573?'vec3 o573=diffuseColor.rgb;':'')+'float mx225=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)),mn225=min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b));float k225=smoothstep('+s0+','+s1+',(mx225-mn225)/max(mx225,0.0001))*step(diffuseColor.b,diffuseColor.r);'+(masc?'float m240=texture2D(uMasc240,vUv).r;'+(dec&&g414?'':'k225*=m240;'):'')+(dec?'vec3 c240=pow(max(diffuseColor.rgb,vec3(0.0)),vec3(2.2))'+(sc433?'*uScura433':'')+';':'')+(sc433?'diffuseColor.rgb*=mix(uScura433,uPelle225*uResa240,k225);':'diffuseColor.rgb*=mix(vec3(1.0),uPelle225*uResa240,k225);')+(dec?'diffuseColor.rgb=mix(c240,diffuseColor.rgb,m240'+(oc1796?'*(1.0-max(1.0-k225,1.0-smoothstep(0.42,0.62,mx225))*max(oc1796(vUv,vec2(0.7725,0.6079),vec2(-0.22,0.976)),oc1796(vUv,vec2(0.6079,0.7422),vec2(0.797,-0.604))))':'')+');':'')+(ab573?'diffuseColor.rgb=mix(diffuseColor.rgb,o573,texture2D(uAbito573,vUv).r);':'')+'}');};
-      c.customProgramCacheKey=()=>'pelle225'+(lineare?'L':'S')+(masc?'M':'')+(ab573?'A':'')+(dec?'D':'')+(dec&&g414?'G':'')+(oc1796?'O':'')+(sc433?'S':'')+(sc1790?'B':'');if(sc1790)c.extensions=Object.assign({},c.extensions,{derivatives:true});c.userData.auto240=auto240;c.needsUpdate=true;fatti++;return c;});
+      /* [giro 1876 · PO-2103] MANI E AVAMBRACCI DELLO STESSO COLORE. La trama delle braccia del pacchetto dipinge le mani piu' scure e rosse dell'avambraccio
+         (mediane 181,117,96 contro 212,152,122): in primo piano sembravano guanti. Lo scarto dalla pelle media si riduce del 60%, le pieghe restano. Rosso __CPM_NO_G1876. */
+      const br1876=nome==='Material.001'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1876)?new T.Vector3(f(bs[0]),f(bs[1]),f(bs[2])):null;
+      c.onBeforeCompile=sh=>{if(sc1790)_iniettaScarpa1790(sh,sc1790,lineare);sh.uniforms.uPelle225={value:u};sh.uniforms.uResa240={value:viva?resa:_UNO240};if(ab573)sh.uniforms.uAbito573={value:ab573};if(masc)sh.uniforms.uMasc240=masc;if(br1876)sh.uniforms.uBase1876={value:br1876};if(sc433)sh.uniforms.uScura433={value:new T.Vector3(SCURA433[0],SCURA433[1],SCURA433[2])};sh.fragmentShader='uniform vec3 uPelle225;\nuniform vec3 uResa240;\n'+(br1876?'uniform vec3 uBase1876;\n':'')+(ab573?'uniform sampler2D uAbito573;\n':'')+(masc?'uniform sampler2D uMasc240;\n':'')+(sc433?'uniform vec3 uScura433;\n':'')+(oc1796?OCCHI1796:'')+sh.fragmentShader.replace('#include <map_fragment>',
+        '#include <map_fragment>\n{'+(ab573?'vec3 o573=diffuseColor.rgb;':'')+'float mx225=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)),mn225=min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b));float k225=smoothstep('+s0+','+s1+',(mx225-mn225)/max(mx225,0.0001))*step(diffuseColor.b,diffuseColor.r);'+(masc?'float m240=texture2D(uMasc240,vUv).r;'+(dec&&g414?'':'k225*=m240;'):'')+(dec?'vec3 c240=pow(max(diffuseColor.rgb,vec3(0.0)),vec3(2.2))'+(sc433?'*uScura433':'')+';':'')+(br1876?'diffuseColor.rgb*=mix(vec3(1.0),clamp(pow(uBase1876/max(diffuseColor.rgb,vec3(0.02)),vec3(0.6)),0.6,1.7),k225);':'')+(sc433?'diffuseColor.rgb*=mix(uScura433,uPelle225*uResa240,k225);':'diffuseColor.rgb*=mix(vec3(1.0),uPelle225*uResa240,k225);')+(dec?'diffuseColor.rgb=mix(c240,diffuseColor.rgb,m240'+(oc1796?'*(1.0-max(1.0-k225,1.0-smoothstep(0.42,0.62,mx225))*max(oc1796(vUv,vec2(0.7725,0.6079),vec2(-0.22,0.976)),oc1796(vUv,vec2(0.6079,0.7422),vec2(0.797,-0.604))))':'')+');':'')+(ab573?'diffuseColor.rgb=mix(diffuseColor.rgb,o573,texture2D(uAbito573,vUv).r);':'')+'}');};
+      c.customProgramCacheKey=()=>'pelle225'+(lineare?'L':'S')+(masc?'M':'')+(ab573?'A':'')+(dec?'D':'')+(dec&&g414?'G':'')+(oc1796?'O':'')+(sc433?'S':'')+(sc1790?'B':'')+(br1876?'C':'');if(sc1790)c.extensions=Object.assign({},c.extensions,{derivatives:true});c.userData.auto240=auto240;c.needsUpdate=true;fatti++;return c;});
     m.material=Array.isArray(m.material)?nx:nx[0];});
   av.userData.pelle225=hex;return fatti;}catch(_e){return 0;}}
 /*TESTE467-INIZIO*/
@@ -3008,6 +3074,9 @@ function _volto1047(pos,nor,n){const S=TESTE470,ss=_ss470,K=1,F=1;for(let i=0;i<
   const dz=z-S.CZ,l=Math.hypot(x,dz)||1;let tx=x/l*(1-F),tz=dz/l*(1-F)+F;const tl=Math.hypot(tx,tz)||1;tx/=tl;tz/=tl;
   let a=nor[i*3]*(1-k)+tx*k,b=nor[i*3+1]*(1-k),c=nor[i*3+2]*(1-k)+tz*k;const q=Math.hypot(a,b,c)||1;nor[i*3]=a/q;nor[i*3+1]=b/q;nor[i*3+2]=c/q;}}
 const _lin470=v=>{v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4);};
+/* [giro 1841 · PO-2068 «migliora tutti i dettagli 3D», rosso __CPM_NO_G1841] i colori per vertice dei capelli aggiunti (riccioli, nodo, tenda) sono GIA' lineari; lo sviluppo colore delle scene
+   (sviluppoColore178, src/11) li prendeva per sRGB e li convertiva una seconda volta: riccioli quasi neri, cinque volte piu' scuri della chioma su cui stanno. Il segno dice che e' gia' fatto. */
+const _lin1841=g=>{if(!(typeof window!=='undefined'&&window.__CPM_NO_G1841))g.userData._v178=1;return g;};
 /* il materiale: quello della testa gia' tinto dal giro 225/240 (stessa compensazione delle luci), con la trama cotta al posto di quella del pacchetto */
 /* [giro 532 · PO-730, decisione PO 02/12 «Rosso noto ora, correggi poi»] LE TESTE COTTE USCIVANO PIU' CHIARE DEL RITRATTO. La compensazione
    delle luci (RESA240 → uK470) e' tarata sulla pelle del CORPO e sulla mediana del riquadro della figurina (ombre comprese); la testa cotta
@@ -3080,11 +3149,15 @@ function _materiale470(base,U,av){const S=TESTE470,T=THREE,gia=S.fatti.get(base)
   let mk496=null;if(_v496x('C')&&U.rit&&U.rit.cotta&&U.rit.cotta.cov8){const R=U.rit;if(!R.mk496){const t=new T.DataTexture(R.cotta.cov8,S.S,S.S,T.LuminanceFormat,T.UnsignedByteType);t.flipY=false;t.magFilter=T.LinearFilter;t.minFilter=T.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;R.mk496=t;}mk496=R.mk496;}
   const d532v=(sotto.userData&&sotto.userData.auto240)?(_D532P||(d532Partita('night'),_D532P)):(()=>{const sc=(av&&av.userData&&av.userData.scena240)||'',q=(sc==='spogliatoio'&&_g861())?_spog861(av.userData.chi240&&av.userData.chi240.ruolo,pg):(sc==='ufficio'&&_g1311())?_uff1311(pg):_d532(sc);return new T.Vector3(q[0],q[1],q[2]);})();/* [giro 861] spogliatoio: fattore per viso (vedi SPOG861) */S.fatti.get(c).d532=d532v;/* [giro 532] */const c869v=(()=>{const q=_c869((av&&av.userData&&av.userData.scena240)||'');return new T.Vector3(q[0],q[1],q[2]);})();/* [giro 869] */
   const w1047=(_g1047()&&!(sotto.userData&&sotto.userData.auto240)&&/-dusk$/.test((av&&av.userData&&av.userData.scena240)||''))?{value:1}:(_g1047()&&_g1053()&&sotto.userData&&sotto.userData.auto240)?_W1053:null;/* [giro 1053] in partita l'interruttore condiviso (1 di giorno e al tramonto, 0 di notte) *//* [giro 1047] solo col sole basso del ritiro al tramonto (la partita resta com'era, vedi _volto1047) */S.fatti.get(c).w1047=w1047;/* per le sonde: prima/dopo sulla stessa posa */
-  const h1311=!!(mk496&&_g1311()&&((av&&av.userData&&av.userData.scena240)||'')==='ufficio');/* [giro 1081] bordo della chioma: solo ufficio */
+  const h1311=!!(mk496&&_g1311()&&((av&&av.userData&&av.userData.scena240)||'')==='ufficio'),/* [giro 1081] bordo della chioma: solo ufficio */
+    /* [giro 1837 / PO-2064 «migliora tutti i dettagli 3D»] LA RIGA ARANCIONE FRA FRONTE E CAPELLI. Vale ovunque la pelle ha un fattore di luce suo, lontano da quello dei capelli (spogliatoio 0,44-0,69 contro 1,
+       ritiro 0,56-0,77 contro 1): la copertura della chioma sborda di qualche millimetro sulla fronte e quella striscia di pelle usciva fino a due volte piu' chiara. In partita i due fattori quasi coincidono e lo shader
+       resta quello di prima. Il peso dei capelli e' quanto capello c'e' nel punto (proiezione del colore fra capello e pelle), non un taglio netto. Rosso __CPM_NO_G1837 */
+    h1837=!h1311&&!!(mk496&&!(typeof window!=='undefined'&&window.__CPM_NO_G1837)&&!(sotto.userData&&sotto.userData.auto240)&&Math.max(Math.abs(d532v.x-c869v.x),Math.abs(d532v.y-c869v.y),Math.abs(d532v.z-c869v.z))>0.15);
   const prima=sotto.onBeforeCompile,chiave=sotto.customProgramCacheKey?sotto.customProgramCacheKey():'';c.map=U.tex;const g556=true;_U556.value=(typeof window!=='undefined'&&window.__CPM_NO_G556)?0:1;if(c.color)c.color.set(0xffffff);
   c.onBeforeCompile=(sh,r)=>{try{if(prima)prima.call(sotto,sh,r);}catch(_e){}sh.uniforms.uK470={value:K};sh.uniforms.uResa470=sh.uniforms.uResa240||{value:new T.Vector3(1,1,1)};sh.uniforms.uD532={value:d532v};if(mk496)sh.uniforms.uMk532={value:mk496};sh.uniforms.uC869={value:c869v};sh.uniforms.uPe1311={value:new T.Vector3(pg[0]/255,pg[1]/255,pg[2]/255)};{const ca=(U.rit&&U.rit.ca)||[40,30,25];sh.uniforms.uCa1311={value:new T.Vector3(ca[0]/255,ca[1]/255,ca[2]/255)};}
     if(_g1056()&&sotto.userData&&sotto.userData.auto240&&sh.vertexShader.indexOf('#include <begin_vertex>')>=0&&sh.fragmentShader.indexOf('#include <aomap_fragment>')>=0){sh.uniforms.uA1056=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_A1056)||_A1056;sh.vertexShader='attribute float o1056;\nvarying float vO1056;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvO1056=o1056;');sh.fragmentShader='uniform float uA1056;\nvarying float vO1056;\n'+sh.fragmentShader.replace('#include <aomap_fragment>','{float a1056=1.0-uA1056*clamp(vO1056,0.0,1.0);reflectedLight.directDiffuse*=a1056;reflectedLight.indirectDiffuse*=a1056;reflectedLight.directSpecular*=a1056;reflectedLight.indirectSpecular*=a1056;}\n#include <aomap_fragment>');}/* [giro 1056] ombra di contatto sotto il mento (vedi _ombra1056); la geometria senza o1056 legge 0: niente ombra */if(w1047&&sh.vertexShader.indexOf('#include <beginnormal_vertex>')>=0){sh.uniforms.uW1047=w1047;sh.vertexShader='attribute vec3 n1047;\nuniform float uW1047;\n'+sh.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nif(uW1047>0.0&&dot(n1047,n1047)>0.5)objectNormal=normalize(mix(objectNormal,n1047,uW1047));');}/* [giro 1047] la geometria senza n1047 (testa non ancora cotta) legge 0: resta la normale */
-    sh.fragmentShader='uniform vec3 uK470;\nuniform vec3 uResa470;\nuniform vec3 uD532;\nuniform vec3 uC869;\nuniform vec3 uPe1311;\nuniform vec3 uCa1311;\n'+(mk496?'uniform sampler2D uMk532;\n':'')+sh.fragmentShader.replace('#include <color_fragment>','{vec3 t470=texture2D(map,vUv).rgb;diffuseColor.rgb=pow(t470,vec3(2.2))*uK470*uResa470*'+(mk496?(h1311?'mix(uD532,uC869,texture2D(uMk532,vUv).r*smoothstep(-0.04,0.04,length(t470-uPe1311)-length(t470-uCa1311)))':'mix(uD532,uC869,texture2D(uMk532,vUv).r)'):'uD532')+';diffuseColor.a=1.0;}\n#include <color_fragment>');
+    sh.fragmentShader='uniform vec3 uK470;\nuniform vec3 uResa470;\nuniform vec3 uD532;\nuniform vec3 uC869;\nuniform vec3 uPe1311;\nuniform vec3 uCa1311;\n'+(mk496?'uniform sampler2D uMk532;\n':'')+sh.fragmentShader.replace('#include <color_fragment>','{vec3 t470=texture2D(map,vUv).rgb;diffuseColor.rgb=pow(t470,vec3(2.2))*uK470*uResa470*'+(mk496?(h1837?'mix(uD532,uC869,texture2D(uMk532,vUv).r*(1.0-smoothstep(0.0,0.30,dot(t470-uCa1311,uPe1311-uCa1311)/max(dot(uPe1311-uCa1311,uPe1311-uCa1311),0.02))))':h1311?'mix(uD532,uC869,texture2D(uMk532,vUv).r*smoothstep(-0.04,0.04,length(t470-uPe1311)-length(t470-uCa1311)))':'mix(uD532,uC869,texture2D(uMk532,vUv).r)'):'uD532')+';diffuseColor.a=1.0;}\n#include <color_fragment>');
     /* [giro 496 · PO-713] IL VELO SUI CAPELLI SCURI. Misurato (misura-496-capelli.mjs): l'albedo della chioma a luce piatta e' gia' piu' scuro
        della figurina (×0,76), ma sotto le luci del giorno la chioma esce ×1,83: un velo ADDITIVO di +16-20 di luminanza, la speculare del
        materiale della pelle, che su un capello scuro domina e lo fa «marrone». Dove la cottura dice chioma (cov8, la stessa copertura)
@@ -3099,7 +3172,7 @@ function _materiale470(base,U,av){const S=TESTE470,T=THREE,gia=S.fatti.get(base)
        (terreno grigio; tinta orizzontale su tutte le normali) spostavano la tinta di TUTTO il viso verso il rosso di 4-5 gradi. Corpo, capelli, teste non cotte: invariati. Rosso window.__CPM_NO_G556. */
     if(g556){const L=T.ShaderChunk.lights_pars_begin,a='vec3 irradiance = mix( hemiLight.groundColor, hemiLight.skyColor, hemiDiffuseWeight );';
       if(L&&L.indexOf(a)>=0&&sh.fragmentShader.indexOf('#include <lights_pars_begin>')>=0){sh.uniforms.uG556=_U556;sh.fragmentShader='uniform float uG556;\n'+sh.fragmentShader.replace('#include <lights_pars_begin>',L.replace(a,'vec3 g556=hemiLight.groundColor;g556=mix(g556,vec3(dot(g556,vec3(0.2126,0.7152,0.0722))),uG556'+(mk496?'*(1.0-texture2D(uMk532,vUv).r)':'')+');vec3 irradiance = mix( g556, hemiLight.skyColor, hemiDiffuseWeight );'));const F=S.fatti.get(c);if(F)F.g556=1;}}};
-  c.customProgramCacheKey=()=>chiave+'|t470'+(mk496?'|s496':'')+(g556?'|g556':'')+(w1047?'|w1047':'')+((_g1056()&&sotto.userData&&sotto.userData.auto240)?'|o1056':'')+(h1311?'|h1311':'');c.needsUpdate=true;return c;}
+  c.customProgramCacheKey=()=>chiave+'|t470'+(mk496?'|s496':'')+(g556?'|g556':'')+(w1047?'|w1047':'')+((_g1056()&&sotto.userData&&sotto.userData.auto240)?'|o1056':'')+(h1311?'|h1311':h1837?'|h1837':'');c.needsUpdate=true;return c;}
 function _veste470(av){try{const U=av&&av.userData&&av.userData.testa470;if(!U||!U.tex||!U.mod||typeof THREE==='undefined')return 0;const S=TESTE470;let fatti=0;
     av.traverse(m=>{if(!m.isMesh||!m.material)return;const src=Array.isArray(m.material)?m.material:[m.material];let testa=false;
       const nx=src.map(b=>{if(!b)return b;const nome=(b.userData&&b.userData.base225)||(/^KorwardNativeHair_/.test(b.name)?'Material.002':b.name);if(nome!=='Material.002')return b;testa=true;return _materiale470(b,U,av);});
@@ -3119,7 +3192,7 @@ function _nodo470(av,sm,U){try{const S=TESTE470,T=THREE;if(!U.mod||U.mod.cls!=='
     const g=new T.IcosahedronGeometry(1,2),p=g.attributes.position,col=new Float32Array(p.count*3),ca=U.rit.ca;
     for(let k=0;k<p.count;k++){const x=p.getX(k),y=p.getY(k),z=p.getZ(k),th=Math.atan2(y,x),r=1+0.10*(_n470(th*3.2+z*2.0,z*4.0,2.2)-0.5)*2+0.05*(_n470(x*7,y*7,z*7)-0.5);p.setXYZ(k,x*r,y*r,z*r*0.82);
       const l=0.62+0.6*_n470(th*9+z*5,z*3,7.7);col[k*3]=_lin470(Math.min(255,ca[0]*l));col[k*3+1]=_lin470(Math.min(255,ca[1]*l));col[k*3+2]=_lin470(Math.min(255,ca[2]*l));}
-    g.setAttribute('color',new T.BufferAttribute(col,3));g.computeVertexNormals();
+    g.setAttribute('color',new T.BufferAttribute(col,3));g.computeVertexNormals();_lin1841(g);
     const me=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:0.85,metalness:0}));me.userData.nodo470=true;me.frustumCulled=false;
     const r=0.026,M=new T.Matrix4().makeTranslation(S.CX,S.CY+0.034,S.CZ-0.098);M.multiply(new T.Matrix4().makeRotationX(-0.5)).multiply(new T.Matrix4().makeScale(r,r,r));me.matrixAutoUpdate=false;me.matrix.copy(sm.skeleton.boneInverses[i]).multiply(M);osso.add(me);}catch(_e){}}
 /* [giro 478 · PO-700] I RICCI SONO GEOMETRIA. Nel 474 i ricci erano celle dipinte nella trama (1,4 mm per texel in cima): da vicino un
@@ -3187,7 +3260,7 @@ function _ricci478(av,sm,U,lod){try{const S=TESTE470,T=THREE,M=U.mod;if(!sm.isSk
           let qx=mx+bx*dx*0.55+axx*(su?0.3:-0.3),qy=my+by*dx*0.55+axy*(su?0.3:-0.3),qz=mz+bz*dx*0.55+axz*(su?0.3:-0.3),ql=Math.hypot(qx,qy,qz)||1;nor.push(qx/ql,qy/ql,qz/ql);
           uv.push(cu+((q&1)?0.25:0),cw+(su?0:0.25));const lu=lv*(su?1.22:0.90)*1.75;col.push(cl[0]*lu*tin,cl[1]*lu,cl[2]*lu*(2-tin));}
         ind.push(b0,b0+1,b0+2,b0+1,b0+3,b0+2,b0,b0+2,b0+1,b0+1,b0+2,b0+3);nc++;const hp=L*0.74*sn;alt+=hp;if(hp>altMax)altMax=hp;}}
-    if(!nc)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(nor),3));g.setAttribute('uv',new T.BufferAttribute(new Float32Array(uv),2));g.setAttribute('color',new T.BufferAttribute(new Float32Array(col),3));g.setIndex(ind);g.computeBoundingSphere();
+    if(!nc)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(nor),3));g.setAttribute('uv',new T.BufferAttribute(new Float32Array(uv),2));g.setAttribute('color',new T.BufferAttribute(new Float32Array(col),3));g.setIndex(ind);g.computeBoundingSphere();_lin1841(g);
     const me=new T.Mesh(g,mat);me.userData.ricci478={n:nc,tri:nc*4,altMm:+(alt/nc*1000).toFixed(2),altMaxMm:+(altMax*1000).toFixed(2),lod};me.frustumCulled=false;me.matrixAutoUpdate=false;me.matrix.copy(sm.skeleton.boneInverses[io]);osso.add(me);U.ricci=me.userData.ricci478;}catch(_e){try{window.__CPM_ERR470=String(_e&&_e.stack||_e);}catch(_e2){}}}
 /* [giro 624 · PO-776] CAPELLI LUNGHI E CASCHETTI. Il cranio del 470 e' l'unica geometria della chioma («nessun guscio»): finisce dove finisce il
    cuoio capelluto, sopra l'orecchio. Le 12 figurine della classe F (caschetti, lunghi mossi, ricci lunghi: tutte donne) hanno i capelli
@@ -3233,7 +3306,7 @@ function _tenda624(av,sm,U,lod){try{const S=TESTE470,T=THREE,M=U.mod;if(!sm.isSk
     for(let ia=0;ia<=NA;ia++){const a=aF+(6.2832-2*aF)*ia/NA,sx=Math.sin(a),cz=Math.cos(a),w=sx>0?_ss470(-1,1,sx):_ss470(-1,1,sx),yE=ySx+(yDx-ySx)*_ss470(-0.9,0.9,sx);
       for(let j=0;j<=NY;j++){const t=j/NY,y=yTop+(yE-yTop)*t,r=(rEnv(a,y)+0.001+0.003*_ss470(0,0.35,t))*(1-0.07*_ss470(0.72,1,t))/* in alto aderisce, in fondo le punte rientrano come un caschetto */;pos.push(S.CX+sx*r,y,S.CZ+cz*r);uv.push(ia/NA*7,t);const lu=1.70*(0.88+0.24*_n470(a*3.1,0.7,1.9))*(1-0.18*t);col.push(cl[0]*lu,cl[1]*lu,cl[2]*lu);}}
     for(let ia=0;ia<NA;ia++)for(let j=0;j<NY;j++){const a0=ia*(NY+1)+j,b0=a0+NY+1;ind.push(a0,a0+1,b0,a0+1,b0+1,b0);}
-    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(pos),3));g.setAttribute('uv',new T.BufferAttribute(new Float32Array(uv),2));g.setAttribute('color',new T.BufferAttribute(new Float32Array(col),3));g.setIndex(ind);g.computeVertexNormals();g.computeBoundingSphere();
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(pos),3));g.setAttribute('uv',new T.BufferAttribute(new Float32Array(uv),2));g.setAttribute('color',new T.BufferAttribute(new Float32Array(col),3));g.setIndex(ind);g.computeVertexNormals();g.computeBoundingSphere();_lin1841(g);
     const me=new T.Mesh(g,mat);me.userData.tenda624={lod,tri:NA*NY*2,y:[+ySx.toFixed(4),+yDx.toFixed(4)]};me.frustumCulled=false;me.matrixAutoUpdate=false;me.matrix.copy(sm.skeleton.boneInverses[io]);osso.add(me);U.tenda=me.userData.tenda624;}catch(_e){try{window.__CPM_ERR470=String(_e&&_e.stack||_e);}catch(_e2){}}}
 /* [giro 1222 · PO-1448] LA FILA DELLE TESTE NON TIENE IN VITA UNA SCENA CHIUSA. Ogni testa 470 aspetta il suo turno in _TURNO496
    (lettura del ritratto + cottura, una alla volta): il lavoro in fila chiudeva il corpo, e con lui scena, materiali e maglie. Misurato
@@ -3864,11 +3937,19 @@ const RESA240_SPOG854={compagno:[2.8,2.6,2.1],eroe:[4.7,4.0,3.5],mister:[2.5,1.8
    Rosso window.__CPM_NO_G602 = valori di prima. */
 const RESA240_PARATA_331={eroe:[0.362,0.267,0.255],'tetto-sx':[0.47,0.37,0.355],'tetto-dx':[0.179,0.111,0.090]};
 function resa240(scena,tod,fase){try{const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_RESA240)||null;if(t)return t;const r=(scena==='parata'&&typeof window!=='undefined'&&window.__CPM_NO_G602)?RESA240_PARATA_331:(scena==='spogliatoio'&&typeof window!=='undefined'&&window.__CPM_NO_G858)?RESA240_SPOG854:RESA240[scena];if(Array.isArray(r))return r;if(scena!=='partita')return (r&&(r[fase]||r.eroe))||[1,1,1];return (r&&(r[tod]||r.night))||[1,1,1];}catch(_e){return [1,1,1];}}
+/* [giro 1879 · PO-2106] BRACCIA E GAMBE DEL COLORE DEL VISO. La compensazione delle luci di ogni scena e' tarata sul VISO; le braccia prendono piu' luce (guardano in
+   alto) e uscivano molto piu' chiare del viso (fino a +24 di luminosita'): fuori dal viso si applica un fattore per scena e ruolo, MISURATO col guardiano
+   viso-braccia-1879 (rapporto viso/avambraccio in lineare, dalla camera vera). Rosso __CPM_NO_G1879. */
+const CORPO1879={'impegno-spot':{eroe:[0.69,0.57,0.62]},'impegno-scuola':{eroe:[0.70,0.61,0.68]},infermeria:{eroe:[0.46,0.32,0.27],medico:[0.84,0.57,0.45]},'autografi-883':{eroe:[0.50,0.46,0.48]},
+  festa:{eroe:[1.29,1.30,1.84],compagno:[1.15,1.25,1.6]},spogliatoio:{eroe:[0.60,0.625,0.92],compagno:[0.66,0.62,0.78]},'ritiro-day':{tutti:[0.57,0.40,0.32]},'ritiro-dusk':{tutti:[0.65,0.74,0.61]}};
+const _cr1879=new Map();
+function resaCorpo1879(scena,ruolo,luci){const r=resa240(luci||scena,null,ruolo);/* `luci` = la scena delle luci: la festa usa quelle dello spogliatoio ma ha braccia sue */try{if(typeof window!=='undefined'&&window.__CPM_NO_G1879)return r;const P=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CORPO1879,t=(P&&P[scena])||CORPO1879[scena];if(!t)return r;
+  const f=Array.isArray(t)?t:(t[ruolo]||t.tutti);if(!f)return r;const c=_cr1879.get(r)||{};const k=scena+"|"+ruolo;if(c[k])return c[k];const b=r.corpo||r,n=[r[0],r[1],r[2]];n.corpo=[b[0]*f[0],b[1]*f[1],b[2]*f[2]];c[k]=n;_cr1879.set(r,c);return n;}catch(_e){return r;}}
 /* un corpo CGTrader delle cerimonie (corpoCG23) prende capelli e pelle della figurina di `chiave`; ritorna l'aspetto o null */
 function figurina240(av,chiave,scena,ruolo,tipo){try{if(!av)return null;av.userData.chi240={nome:chiave||null,ruolo:ruolo||null};if(!_g240()||!chiave)return null;const fg=aspettoFigurina225(chiave,tipo);if(!fg)return null;
-  av.userData.fig240=fg;av.userData.scena240=scena;if(fg.hair){try{cgCapelli142(av,{hair:fg.hair});}catch(_e){}}if(fg.p)_pelle225(av,fg.p,true,resa240(scena,null,ruolo),true,ESP240,fg.k);if(_g470())testa470(av,fg);/* [giro 470] testa definitiva anche nelle cerimonie (accesa di default dal 496) */return fg;/* come la serata: materiali in lineare (_linMat178) + compensazione delle luci della scena */}catch(_e){return null;}}
+  av.userData.fig240=fg;av.userData.scena240=scena;if(fg.hair){try{cgCapelli142(av,{hair:fg.hair});}catch(_e){}}if(fg.p)_pelle225(av,fg.p,true,resaCorpo1879(av.userData.corpo1879||scena,ruolo,scena),true,ESP240,fg.k);if(_g470())testa470(av,fg);/* [giro 470] testa definitiva anche nelle cerimonie (accesa di default dal 496) */return fg;/* come la serata: materiali in lineare (_linMat178) + compensazione delle luci della scena */}catch(_e){return null;}}
 /* la mappa dei capelli puo' arrivare dopo e sostituire il materiale della testa: si richiama ogni tanto (costa un confronto) */
-function rifaiPelle240(av){try{const u=av&&av.userData;if(u&&u.fig240&&u.fig240.p)_pelle225(av,u.fig240.p,true,resa240(u.scena240,null,u.chi240&&u.chi240.ruolo),true,ESP240,u.fig240.k);}catch(_e){}}
+function rifaiPelle240(av){try{const u=av&&av.userData;if(u&&u.fig240&&u.fig240.p)_pelle225(av,u.fig240.p,true,resaCorpo1879(u.corpo1879||u.scena240,u.chi240&&u.chi240.ruolo,u.scena240),true,ESP240,u.fig240.k);}catch(_e){}}
 /* TESTIMONE (solo con window.__CPM_G240W={chiedi:true}, armato dalla sonda/guardiano pelle-240): per ogni corpo CGTrader visibile della
    scena, chi e' (userData.chi240 sul corpo o su un genitore), che testa ha (variante dei capelli) e il COLORE RESO del viso: primo piano
    del viso con le luci e lo sviluppo della scena, mediana dei pixel di pelle al centro. Sola lettura: un fotogramma di prova per corpo. */
@@ -4242,6 +4323,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
           if(!av)continue;av.position.set((i-(N-1)/2)*SP,0,LZ);av.rotation.y=0;line.add(av);men.push(av);
           /* [giro 1588 · PO-1815] lo sponsor di maglia del club sul petto, nitido come in partita: la maglia della serata era a tinta unita,
              senza marchio (misurato: nessuna trama sulle 4 maglie dei primi piani). Il portiere ha la sua divisa e non lo porta. */
+          try{av.traverse(m=>{const b=m.material;if(m.isMesh&&b&&!Array.isArray(b)&&b.name==='HyperShirt')_stemma1838(b,club);});}catch(_e1838){}/* [giro 1838] lo stemma, portieri compresi */
           if(!isGk)try{const _sp88=(typeof sponsorMaglia1090==='function')?sponsorMaglia1090(club):null;const K88=_sp88&&(typeof kitCG489==='function')?(window.__K1588||(window.__K1588=kitCG489(new Map()))):null;
             if(K88&&K88._decal1588)av.traverse(m=>{const b=m.material;if(m.isSkinnedMesh&&m.visible&&b&&!Array.isArray(b)&&b.name==='HyperShirt')K88._decal1588(m,_sp88,homeHex,b);});}catch(_e88){}
           /* [giro 225] capelli e pelle dalla figurina di chi sta in questo posto della fila (nomi[i]: i chiamati nell'ordine dei battiti, l'eroe per ultimo) */
@@ -4796,7 +4878,7 @@ function _ombre1029(scene,suoli,K){if(!_g1029o()||typeof THREE==='undefined'||!s
       let m=lista[i];if(!m){m=new T.Mesh(geo,new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));m.rotation.x=-Math.PI/2;m.renderOrder=1;scene.add(m);lista[i]=m;}
       i++;ray.set(v,giu);ray.far=4;const h=suoli&&suoli.length?ray.intersectObjects(suoli,false)[0]:null;if(suoli&&suoli.length&&!h){m.visible=false;st.n++;st.quote.push(null);return;}/* nessun suolo sotto: niente ombra sospesa o a terra */const y0=h?h.point.y:0;
       const alto=Math.max(0,v.y-y0);const f=Math.max(0.25,Math.min(1,1.6-alto*0.62));
-      m.position.set(v.x,y0+0.012,v.z);m.scale.set(0.95*K*(0.7+0.3*f),0.75*K*(0.7+0.3*f),1);m.material.opacity=f;m.visible=true;
+      m.position.set(v.x,y0+0.012,v.z);m.scale.set(0.95*K*(0.7+0.3*f),0.75*K*(0.7+0.3*f),1);m.material.opacity=scene.userData.luce1895?f*0.5:f;/* [giro 1895] con l'ombra vera resta solo il contatto */m.visible=true;
       st.n++;if(h)st.posate++;st.quote.push(+y0.toFixed(3));});
     for(let j=i;j<lista.length;j++)lista[j].visible=false;
     try{if(typeof window!=='undefined')window.__CPM_OMB1029=st;}catch(_e){}}};}
@@ -5506,7 +5588,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       let _Kmi1521=null;
       const _prima1521=(A)=>{try{const pkg=A&&A[0];if(!pkg||!_g1521()||!(_g1163()&&_g705)||typeof kitCG489!=='function')return A;const K=kitCG489(new Map());if(!K||!K._vesti573g)return A;_Kmi1521=K;
           const _ch=String(coachName||('mister-'+((club&&club.id)||'x')));const _sf=(typeof staff553==='function')?staff553(_ch,null):null,_mm=_sf&&_sf.casaM;
-          const kitMi={shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},kitCasa={shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418',pattern:(club&&club.kitPattern)||'solid',c2:awayHex};
+          const kitMi={shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},kitCasa={shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418',pattern:(club&&club.kitPattern)||'solid',c2:awayHex,stemma:club};
           return _pezzi1521((function*(){const d=corpoCG23(pkg,{shirt:kitMi.shirt,shorts:kitMi.shorts,socks:kitMi.socks,altezza:(_mm&&_mm.h)||1.78});yield 1;if(d){K._applyHyperKit(d,kitMi,null);yield 1;yield* K._vesti573g(d,'tuta',kitCasa);}})(),()=>alive,'parata-mister').then(()=>A);}catch(_e){return A;}};
       Promise.all([_pr233,(!(typeof window!=='undefined'&&window.__CPM_NO_G192D))?loadGLB('./assets/cgtrader-clip-po.glb').catch(()=>null):Promise.resolve(null),_g705?loadGLB('./assets/cgtrader-clip-rohr.glb').catch(()=>null):Promise.resolve(null),(_g1163()&&typeof urlLod233==='function')?loadGLB(urlLod233('lod2')).catch(()=>null):Promise.resolve(null)]).then(_prima1521).then(([pkg,po192,rohr705,pkg63])=>{if(!alive)return;
         const _A=n=>pkg&&(pkg.animations||[]).find(c=>c&&c.name===n);const clip0=_A('throwin'),idle0=_A('idle');
@@ -5528,7 +5610,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
           for(const c of L){if(!c||!_re208.test(c.name||'')||!c.color||c._k204)continue;c._k204=1;if(_g1615()&&/^HyperShirt$/.test(c.name||''))_maglia1615(c.color,_LUCE1615,c);else c.color.convertSRGBToLinear().multiplyScalar(_KIT204);if(c.emissive)c.emissive.convertSRGBToLinear().multiplyScalar(_KIT204);if('metalness' in c)c.metalness=0;c.needsUpdate=true;}});}catch(_e){}};
         const _ce431=corpoEroe431(avatarId),_alt431=i=>(i===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G431))?_ce431.height:1.78+R(i*31)*0.12;/* [giro 431 PO-685] l'eroe (davanti) con la statura della figurina */
         const _G63=_g1163()&&_g705,_NC63=_G63?1+POSTI1163.length:NM;for(let i=0;i<_NC63;i++){const _P63=(_G63&&i>0)?POSTI1163[i-1]:null;/* [giro 1163] le quattro file dietro meta tetto (lontane dalle camere) col corpo leggero: misurato, il costo dei compagni in piu' e' il disegno (nascosti 5,3 -> 7,0 fps sul banco), non lo scheletro */
-          const av=corpoCG23((_P63&&_P63[1]<0&&pkg63)?pkg63:pkg,{shirt:homeHex,shorts:awayHex,socks:homeHex,altezza:_alt431(i)});if(!av)continue;_kit204(av);
+          const av=corpoCG23((_P63&&_P63[1]<0&&pkg63)?pkg63:pkg,{shirt:homeHex,shorts:awayHex,socks:homeHex,altezza:_alt431(i)});if(!av)continue;_kit204(av);try{av.traverse(m=>{const b=m.material;if(m.isMesh&&b&&!Array.isArray(b)&&b.name==='HyperShirt')_stemma1838(b,club,0.5);});}catch(_e1838){}
           /* [giro 240 PO-500] pelle e capelli dalla figurina: l'eroe la sua; i compagni sul tetto hanno le chiavi della parata disegnata (ParataScena2D: «parata-<club>-<i>») */
           figurina240(av,i===0?'eroe-'+(avatarId|0):'parata-'+((club&&club.id)||'x')+'-'+(i-1),'parata',i===0?'eroe':((_P63?_P63[0]:slots[i].x)<0?'tetto-sx':'tetto-dx'));
           const eroe=i===0;const sx=eroe?0:(_P63?_P63[0]:slots[i].x),sz=eroe?5.0:(_P63?_P63[1]:slots[i].z-0.6);
@@ -5546,7 +5628,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
           if(eroe&&po192){try{const _vc=(po192.animations||[]).find(c=>c&&c.name==='mx-victory');if(_vc){act.stop();ia.stop();const _va=mx.clipAction(_g705?new THREE.AnimationClip(_vc.name+'-705',_vc.duration,_vc.tracks.filter(t=>!/^root\./.test(t.name))):_vc);/* [giro 705] senza le tracce root.*: legate al corpo intero, lo portavano a quota 0 dentro il pullman */_va.play();_va.paused=true;_va.time=_vc.duration*0.45;mx.update(0);av._cg23.act=_va;av._cg23.d=_vc.duration;av._cg23.vit192=_vc.duration*0.45;}}catch(_e){}}}
         if(_G63){try{/* [giro 1163] il MISTER in tuta del club, accanto all'eroe davanti, che applaude (clip rohr ferma su un tratto, come i compagni) */
           const _ch=String(coachName||('mister-'+((club&&club.id)||'x')));const _sf=(typeof staff553==='function')?staff553(_ch,null):null,_mm=_sf&&_sf.casaM;
-          const kitMi={shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},kitCasa={shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418',pattern:(club&&club.kitPattern)||'solid',c2:awayHex};
+          const kitMi={shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},kitCasa={shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418',pattern:(club&&club.kitPattern)||'solid',c2:awayHex,stemma:club};
           const av=corpoCG23(pkg,{shirt:kitMi.shirt,shorts:kitMi.shorts,socks:kitMi.socks,altezza:(_mm&&_mm.h)||1.78});
           if(av){const K=_Kmi1521||((typeof kitCG489==='function')?kitCG489(new Map()):null);try{if(K){K._applyHyperKit(av,kitMi,null);if(K._vesti573)K._vesti573(av,'tuta',kitCasa);}}catch(_e){}
             const ap=(_mm&&_mm.ap)||((typeof appearanceFromSeed==='function'&&typeof _slugVolto==='function')?appearanceFromSeed(hashStr('mister/'+_slugVolto(_ch))):null);
@@ -6800,8 +6882,8 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
           oltre 1000 px sotto la piega e la schermata non diceva come uscire (trovato giocando tre stagioni di una carriera nuova). Ora il piede resta
           fermo in basso sopra il contenuto, come i piedi delle altre schermate di fine stagione. Rosso __CPM_NO_G1533 */}
       <div data-cpm="premi-piede1533" ref={(p)=>{/* come il giro 1296: lo scorritore tiene 80 px per la barra delle schede, che qui non c'e': il piede scende di quel padding */try{if(!p||window.__CPM_NO_G1533)return;const sc=p.closest(".cpm-scroll");if(!sc)return;const pb=parseFloat(getComputedStyle(sc).paddingBottom)||0;p.style.bottom=(-pb)+"px";p.style.marginBottom=(-pb)+"px";}catch(_e){}}} style={(typeof window!=='undefined'&&window.__CPM_NO_G1533)?undefined:{position:"sticky",bottom:0,zIndex:5,margin:"4px 0 0",padding:"12px 0 calc(12px + env(safe-area-inset-bottom,0px))",background:`linear-gradient(to top, ${TH.bg} 70%, transparent)`}}>
-      <Btn onClick={onContinue} v="primary" fw style={{padding:"16px",fontSize:FS.bodyLg,marginTop:4}}>
-        Vai al bilancio della stagione →
+      <Btn onClick={onContinue} v="primary" fw style={{padding:"16px",fontSize:FS.bodyLg,marginTop:4,...((typeof window!=='undefined'&&window.__CPM_NO_G1931)?{}:{textWrap:"balance"})}}>
+        {(typeof window!=='undefined'&&window.__CPM_NO_G1931)?"Vai al bilancio della stagione →":"Vai al bilancio della stagione\u00a0→"/* [giro 1931 · PO-2158] col testo grande la freccia andava da sola sulla seconda riga: ora resta attaccata all'ultima parola */}
       </Btn>
       </div>
     </div>
@@ -7422,7 +7504,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
         </Btn>
       ):(
       <Btn onClick={onNewSeason} v="primary" fw disabled={!!notifBusy} style={{padding:"14px",minHeight:54,...fsTV(FS.title,FW.bold),textTransform:"uppercase",letterSpacing:"0.08em",marginTop:4,...(notifBusy?{opacity:.55}:{})}}>{/* [PO-302 tappa 2b] tasto chiaro in carattere TV */}
-        {notifBusy?"📣 Riepilogo in corso…":`🆕 Inizia Stagione ${season+1} →`}
+        {notifBusy?((!(typeof window!=='undefined'&&window.__CPM_NO_G1931)&&typeof livelloTesto235==='function'&&livelloTesto235()>0&&(typeof window!=='undefined'?window.innerWidth:999)<420)?"📣 Riepilogo…":"📣 Riepilogo in corso…"):`🆕 Inizia Stagione ${season+1} →`}{/* [giro 1931 · PO-2158] su un telefono stretto col testo grande «Riepilogo in corso…» andava su due righe: il tasto era alto 92 px e quando diventava «Inizia Stagione» scendeva a 62, cioe' il tasto che stai per toccare si spostava di 30 px proprio allo scadere dei 4 s. Ora l'attesa sta su una riga. Rosso __CPM_NO_G1931 */}
       </Btn>
       )}
       </div>
@@ -8026,10 +8108,10 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
     const key=(club&&(club.id||club.n))||'H';
     /* [giro 489] le maglie come in partita: buildKit sul colore del club, motivo del club (kitPatternFor) col secondo colore */
     const K489=(a489&&typeof kitCG489==='function')?kitCG489(new Map()):null;
-    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};
+    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
     {const pt=(club&&typeof kitPatternFor==='function'&&kitPatternFor(club))||null;if(pt){kitCasa.pattern=pt;kitCasa.c2=awayHex;}}
-    const kitSt518={shirt:'#334155',shorts:'#1e293b',socks:'#1e293b',shoes:'#141418',pattern:'solid'};/* [giro 518] il preparatore: tuta grigia, nessuna figurina (non e' un giocatore con un nome) */
-    const kitGk={shirt:gkCol,shorts:gkCol,socks:gkCol,shoes:'#141418',pattern:'solid'},kitMi={shirt:'#1c2330',shorts:'#1c2330',socks:'#1c2330',shoes:'#141418',pattern:'solid'};
+    const kitSt518={stemma:club,shirt:'#334155',shorts:'#1e293b',socks:'#1e293b',shoes:'#141418',pattern:'solid'};/* [giro 518] il preparatore: tuta grigia, nessuna figurina (non e' un giocatore con un nome) */
+    const kitGk={stemma:club,shirt:gkCol,shorts:gkCol,socks:gkCol,shoes:'#141418',pattern:'solid'},kitMi={shirt:'#1c2330',shorts:'#1c2330',socks:'#1c2330',shoes:'#141418',pattern:'solid'};
     const NM=(st.current.nomi)||{};const ora489='ritiro-'+_tod;
     const calmo701=(u)=>{const s=(u&&u.o&&u.o.slot)|0;return (u&&u.o&&u.o.ruolo==='mister')?['rohr-swaying-arms',0.5]:CALMI701[s%CALMI701.length];};
     const suona=(u,nome,o)=>{o=o||{};if(nome==='idle'&&campoV&&_g701()&&u&&u.o&&st.current.modo!=='foto'/* la foto di squadra resta com'era: i visi sono tarati su quella posa (ritiro-489) */){const k=calmo701(u);if(clipDi(k[0])){nome=k[0];o=Object.assign({},o,{vel:k[1]});}}const c=clipDi(nome);if(!c||!u)return null;const a=u.mx.clipAction(c);a.reset();a.setLoop(o.una?T.LoopOnce:T.LoopRepeat,o.una?1:Infinity);a.clampWhenFinished=!!o.una;a.timeScale=o.vel||1;
@@ -8973,6 +9055,37 @@ function _spog1752(o){const {T,scene,homeHex,awayHex,posti,R,tela,bx,ag,L,B,sig,
     [-0.62,0.62].forEach(z=>{bx(3.0,0.03,0.12,mB,cx,y-0.012,cz+z);bx(2.94,0.012,0.08,mLu,cx,y-0.03,cz+z);});
     [[-3.6,1.0],[3.6,1.0],[3.5,-2.3],[-3.5,-2.3]].forEach(q=>{for(let k=0;k<5;k++)bx(0.46,0.012,0.03,L(0x8f959c),q[0],3.088,q[1]-0.16+k*0.08);});W.isola=1;}
   try{window.__CPM_SPOG1752=W;}catch(_e){}return W;}
+/* [giro 1896 · PO-2123, Antonio 24/12 «spingi tanto sulla grafica soprattutto!»] LO SPOGLIATOIO SENZA MURI NUDI: dietro il mister c'erano due pareti grigie vuote. Ora lo
+   zoccolo di legno col filetto gira tutta la stanza, sopra corre il disegno a bande del club, e nell'angolo ci sono le cose di una squadra vera: il baule da
+   trasferta con lo stemma, il frigo delle bevande, le pettorine appese, la lavagna con la cornice, la porta col telaio. Prima dell'unione del 1177.
+   Rosso __CPM_NO_G1896, testimone __CPM_SPOG1896. */
+function _g1896(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1896);}catch(_e){return true;}}
+function _spog1896(o){const {T,scene,homeHex,awayHex,sig,scuro,tela,bx,cy,ag,L,B}=o,W={muri:0,oggetti:0};
+  const parete=(largo,passo)=>tela(1024,Math.round(1024*3.1/largo),(g,w,h)=>{const u=w/largo,y=h*0.64;const s=g.createLinearGradient(0,0,0,y);s.addColorStop(0,"#8d95a1");s.addColorStop(1,"#a3abb6");g.fillStyle=s;g.fillRect(0,0,w,y);
+    /* le bande del club, inclinate, che sfumano verso il centro del muro */
+    g.save();g.beginPath();g.rect(0,0,w,y-10);g.clip();for(const [x,l,c,a] of [[0.2,0.75,homeHex,0.92],[1.1,0.16,awayHex,0.9],[1.4,0.32,homeHex,0.7],[1.86,0.1,homeHex,0.45]])for(const lato of [0,1]){const X=lato?w-x*u:x*u,d=lato?-1:1,k=y*0.42;g.globalAlpha=a;g.fillStyle=c;g.beginPath();g.moveTo(X+d*k,0);g.lineTo(X+d*(k+l*u),0);g.lineTo(X+d*(l*u-k*0.2),y);g.lineTo(X-d*k*0.2,y);g.fill();}g.restore();
+    const p=passo*u;g.fillStyle="#8d6138";g.fillRect(0,y,w,h-y);for(let k=0;k*p<w;k++){g.fillStyle=(k%2)?"rgba(255,220,170,0.08)":"rgba(40,20,6,0.10)";g.fillRect(k*p,y,p,h);g.fillStyle="rgba(20,9,2,0.6)";g.fillRect(k*p,y,1.5,h);}
+    g.fillStyle=homeHex;g.fillRect(0,y-10,w,10);g.fillStyle=awayHex;g.fillRect(0,y-13,w,3);g.fillStyle="#23262c";g.fillRect(0,h-9,w,9);const q=g.createLinearGradient(0,h-44,0,h);q.addColorStop(0,"rgba(0,0,0,0)");q.addColorStop(1,"rgba(0,0,0,0.5)");g.fillStyle=q;g.fillRect(0,h-44,w,44);});
+  for(const [m,l] of [[scene.userData._sx1896,8],[scene.userData._po1896,12]])if(m){const t=parete(l,0.125);t.anisotropy=2;m.material=new T.MeshLambertMaterial({map:t});W.muri++;}
+  const mN=L(0x16181d),mA=L(0xaab0b8),mC=L(homeHex),mB=L(awayHex),mW=L(0xeeeeea),mG=L(0x3a3f47);
+  /* la porta: telaio, maniglia, targa in basso */
+  [[2.77,1.13,0.08,2.3],[4.03,1.13,0.08,2.3],[3.4,2.25,1.34,0.08]].forEach(([x,y,w,h])=>bx(w,h,0.06,mA,x,y,3.565));bx(1.0,0.22,0.01,mA,3.4,0.16,3.572);bx(0.04,0.2,0.03,mA,2.92,1.05,3.56);bx(0.14,0.025,0.05,mA,2.96,1.08,3.545);
+  /* la lavagna: cornice, vaschetta coi pennarelli, cassino */
+  [[-1.4,2.37,2.5,0.05],[-1.4,0.93,2.5,0.05],[-2.62,1.65,0.05,1.48],[-0.18,1.65,0.05,1.48]].forEach(([x,y,w,h])=>bx(w,h,0.04,mA,x,y,3.565));bx(0.9,0.02,0.09,mA,-1.4,0.9,3.52);[0x1f4fbf,0xc0392b,0x1c1e22].forEach((c,k)=>bx(0.12,0.018,0.018,L(c),-1.62+k*0.16,0.92,3.51));bx(0.13,0.04,0.05,mG,-1.08,0.93,3.51);
+  /* il baule da trasferta: spigoli di metallo, chiusure, stemma sul fronte, asciugamani puliti sopra */
+  {const X=-5.12,Z=3.14,w=1.15,h=0.72,d=0.6;bx(w,h,d,mC,X,h/2+0.09,Z);for(const y of [0.1,0.55,h+0.08])bx(w+0.03,0.035,d+0.03,mA,X,y,Z);for(const a of [-1,1])for(const b of [-1,1]){bx(0.045,h,0.045,mA,X+a*w/2,h/2+0.09,Z+b*d/2);cy(0.045,0.045,0.04,10,mN,X+a*(w/2-0.1),0.045,Z+b*(d/2-0.1)).rotation.z=Math.PI/2;}
+    for(const a of [-0.36,0.36]){bx(0.1,0.12,0.02,mA,X+a,0.55,Z-d/2-0.02);bx(0.05,0.05,0.03,mN,X+a,0.55,Z-d/2-0.025);}
+    const t=tela(160,96,(g,W0,H0)=>{g.fillStyle=homeHex;g.fillRect(0,0,W0,H0);g.strokeStyle=awayHex;g.lineWidth=5;g.beginPath();g.arc(80,48,38,0,Math.PI*2);g.stroke();g.fillStyle=awayHex;g.textAlign="center";g.textBaseline="middle";g.font="900 34px 'Barlow Condensed',Arial,sans-serif";g.fillText(sig.slice(0,3),80,50);});
+    const p=new T.Mesh(new T.PlaneGeometry(0.62,0.37),new T.MeshLambertMaterial({map:t}));p.position.set(X,0.33,Z-d/2-0.004);p.rotation.y=Math.PI;ag(p);
+    for(let k=0;k<3;k++)bx(0.36,0.065,0.3,k%2?mB:mW,X-0.28,0.87+k*0.068,Z);for(let k=0;k<2;k++)bx(0.36,0.065,0.3,k%2?mW:mB,X+0.2,0.87+k*0.068,Z+0.02);W.oggetti++;}
+  /* il frigo delle bevande: vetro acceso, tre ripiani di bottiglie */
+  {const X=-3.2,Z=3.28,h=1.25;bx(0.62,h,0.5,mN,X,h/2,Z);bx(0.5,h-0.26,0.01,B(0xdfeefa),X,h/2+0.04,Z-0.25);bx(0.62,0.12,0.02,mC,X,h-0.07,Z-0.256);const cc=[L(0x8cc7ea),L(homeHex),L(0xf2a33a)];
+    for(let r=0;r<3;r++){bx(0.5,0.012,0.03,mA,X,0.2+r*0.32,Z-0.262);for(let k=0;k<6;k++){cy(0.03,0.03,0.17,8,cc[(r+(k>3))%3],X-0.2+k*0.08,0.295+r*0.32,Z-0.27);cy(0.012,0.014,0.04,6,mW,X-0.2+k*0.08,0.4+r*0.32,Z-0.27);}}
+    bx(0.02,0.5,0.03,mA,X-0.27,0.7,Z-0.275);W.oggetti++;}
+  /* le pettorine appese vicino alla porta del tunnel, sul muro di fianco */
+  {bx(0.03,0.09,1.5,mA,5.77,1.86,2.45);const cl=[L(0xd7ff3e,{side:T.DoubleSide}),L(0xff7a1a,{side:T.DoubleSide})];for(let k=0;k<5;k++){const z=1.85+k*0.3;const m=cy(0.012,0.012,0.08,6,mN,5.72,1.84,z);m.rotation.z=Math.PI/2;
+      const g=new T.PlaneGeometry(0.27,0.56,8,6),P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),q=(0.28-P.getY(i))/0.56;P.setX(i,x*(0.35+0.65*Math.min(1,q*2.2)));P.setZ(i,0.03+0.022*q*Math.sin(x*42+k*2));}g.computeVertexNormals();const p=new T.Mesh(g,cl[k<3?0:1]);p.position.set(5.74,1.56,z);p.rotation.y=-Math.PI/2;ag(p);}W.oggetti++;}
+  try{window.__CPM_SPOG1896=W;}catch(_e){}return W;}
 function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,R}=o;const on1752=_g1752()&&!!scene.userData._leg1752;const W={pezzi:0,unite:0,chiamateUnite:0,scarpini:0,borse:0};
   const tela=(w,h,f,rx,ry)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=1;if(rx){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);}return t;};
   const L=(c,x)=>new T.MeshLambertMaterial(Object.assign({color:new T.Color(c)},x||{}));const B=c=>new T.MeshBasicMaterial({color:new T.Color(c)});
@@ -9041,6 +9154,7 @@ function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,
   if(sf2){[-3.2,0,3.2].forEach(x=>{bx(1.72,0.03,0.34,L(0xd9dcdf),x,3.085,1.9);bx(1.6,0.02,0.24,B(0xfff6e6),x,3.068,1.9);});
     [-2.0,2.0].forEach(x=>{const g=bx(0.6,0.02,0.6,L(0xb3b8bf),x,3.09,-2.2);});}
   if(on1752){try{_spog1752({T,scene,homeHex,awayHex,posti,SEDE,R,sf2,nome,tela,bx,ag,L,B,sig,scuro});}catch(_e){try{console.warn('spog1752',_e);}catch(_e2){}}}
+  if(on1752&&_g1896()){try{_spog1896({T,scene,homeHex,awayHex,nome,sig,scuro,tela,bx,cy,ag,L,B,R});}catch(_e){try{console.warn('spog1896',_e);}catch(_e2){}}}
   /* GEOMETRIE UNITE: i pezzi piccoli fermi (armadietti, panche corte, sacche, scarpini, cornici) Standard o Lambert a tinta unita diventano UNA
      maglia Lambert coi colori nei vertici, le luci Basic UNA maglia, i palloni UNA. Le superfici grandi restano come sono. */
   {scene.updateMatrixWorld(true);const tinta=[],luci=[],perMat=new Map();
@@ -9112,7 +9226,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       const pav=new T.Mesh(new T.PlaneGeometry(12,8),new T.MeshStandardMaterial({map:tp,roughness:0.55,metalness:0.05}));pav.rotation.x=-Math.PI/2;scene.add(pav);scene.userData._pav1177=pav;
       const mP=new T.MeshStandardMaterial({color:0x9aa2ae,roughness:0.9}),mS=new T.MeshStandardMaterial({color:0x4a515c,roughness:0.9});
       const muro=(w,h,x,z,ry,m)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),m||mP);o.position.set(x,h/2,z);o.rotation.y=ry;scene.add(o);return o;};
-      muro(12,3.1,0,-3.3,0);muro(8,3.1,-5.8,0,Math.PI/2);scene.userData._dx1752=muro(8,3.1,5.8,0,-Math.PI/2);muro(12,3.1,0,3.6,Math.PI);
+      muro(12,3.1,0,-3.3,0);scene.userData._sx1896=muro(8,3.1,-5.8,0,Math.PI/2);scene.userData._dx1752=muro(8,3.1,5.8,0,-Math.PI/2);scene.userData._po1896=muro(12,3.1,0,3.6,Math.PI);
       const fascia=new T.Mesh(new T.BoxGeometry(12,0.5,0.04),new T.MeshStandardMaterial({color:new T.Color(homeHex),roughness:0.7}));fascia.position.set(0,2.75,-3.27);scene.add(fascia);scene.userData._fascia1177=fascia;/* la fascia del colore del club sopra gli armadietti */
       /* [scene fuori partita · pezzo SF2, Antonio 21/12 «credibilita' delle scene 3D»] IL SOFFITTO. Era un piano grigio scuro (0x4a515c) che le
          plafoniere, appese 25 cm sotto, non illuminavano: in foto un vuoto nero con una tavola chiara sospesa (la plafoniera). Ora controsoffitto a
@@ -9176,7 +9290,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     const uomini=[];let clipDi=()=>null;const S={};
     const ce431=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};
     const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
-    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};
+    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
     {const pt=(club&&typeof kitPatternFor==='function'&&kitPatternFor(club))||null;if(pt){kitCasa.pattern=pt;kitCasa.c2=awayHex;}}
     const kitMi={shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'};
     const suona=(u,nome,o)=>{o=o||{};let c=clipDi(nome);if(!c||!u)return null;
@@ -9201,6 +9315,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         if(mi){try{if(K&&K._vesti573)K._vesti573(av,(typeof abitoMister==='function')?abitoMister('giacca'):'giacca',kitCasa);}catch(_e){}}/* [mister in tuta 09/12] *//* il mister del giorno di partita in giacca, come in panchina (giro 573) */
         const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(mi?('mister/'+_slugVolto(o.nome||'mister')):('giocatore/'+_slugVolto(o.nome||('s854_'+o.slot))))):null;
         try{cgCorporatura(av,{girth:o.eroe?ce431.girth:(f412?f412.girth:(ap&&ap.girth)||1)});}catch(_e){}
+        if(festa)av.userData.corpo1879='festa';/* [giro 1879] */
         const fg=(typeof figurina240==='function')?figurina240(av,o.eroe?(o.nome||'eroe'):o.nome,'spogliatoio',o.eroe?'eroe':(mi?'mister':'compagno'),mi?'mister':undefined):null;
         if(fg)G.figurine++;else{try{if(ap)cgCapelli142(av,ap);}catch(_e){}}
         if(mi&&av.userData.chi240)av.userData.chi240.tipo='mister';
@@ -11219,7 +11334,7 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
       try{const chiave=String(coachName||'mister');const sf=(typeof staff553==='function')?staff553(chiave,null):null;const m=sf&&sf.casaM;
         const alt=(m&&m.h)||1.78;const av=corpoCG23(pkg,{shirt:'#232a35',shorts:'#171b22',socks:'#12141a',altezza:alt});if(!av)return;
         const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
-        const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};
+        const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
         try{if(K){K._applyHyperKit(av,{shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},null);const ab=K._vesti573&&K._vesti573(av,(typeof abitoMister==='function')?abitoMister('giacca'):'giacca',kitCasa);stato.abito=ab&&ab.abito||null;/* [mister in tuta 09/12] */}}catch(_e){}
         const ap=(m&&m.ap)||((typeof appearanceFromSeed==='function'&&typeof _slugVolto==='function')?appearanceFromSeed(hashStr('mister/'+_slugVolto(chiave))):null);
         try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:(ap&&ap.girth)||1});}catch(_e){}
@@ -11336,6 +11451,7 @@ const DURATA863=9000;
 /* compensazione delle luci sul viso dell'eroe, una per scena (la regia e' una, ma l'eroe e' girato e illuminato in modo diverso): MISURATA col
    guardiano impegni-863 (CPM_SOLO=<tipo> CPM_RESA=r,g,b), viso reso contro figurina. */
 Object.assign(RESA240,{'impegno-spot':[1.45,1.08,0.93],'impegno-scuola':[1.45,1.08,0.93],'impegno-ospedale':[1.23,0.65,0.48],'impegno-beneficenza':[1.28,0.72,0.56]});
+const _g1972=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1972);
 const MARCHI863=["Altrevia","Kavrel Sport","Nordalpa"];
 /* [giro 1029 · PO-1234, Antonio 16/12 23:29 «La scena dell'ospedale pediatrico e' terribile perche' non sono davvero bimbi»] BAMBINI CON
    PROPORZIONI DA BAMBINO. Prima: il corpo del calciatore adulto rimpicciolito a 1,18-1,40 m con la testa x1,14 (un adulto in scala)
@@ -11603,13 +11719,59 @@ function _maglia1109(x,w,h,k){const s=k.shirt||'#cccccc',c2=k.c2||'#f0f0f0',p=k.
   else if(p==='sleeves'){x.fillRect(0,0,X(-17),h);x.fillRect(X(17),0,w-X(17),h);}
   else if(p==='vband')x.fillRect(X(-5),0,X(5)-X(-5),h);
   else if(p==='band')x.fillRect(0,Y(104),w,Y(114)-Y(104));}
+/* [giro 1881 · PO-2108] L'EROE IN VISITA E SUL PALCO: STA IN PIEDI RILASSATO E SALUTA. Le clip di applauso Rohr sul corpo in tuta tenevano per tutta la scena le mani congiunte sulla pancia,
+   le spalle alte e squadrate e i gomiti larghi: una statua contratta. Ora: clip di attesa, braccia lungo i fianchi, sguardo che passa da un bambino all'altro (o sulla platea) e un saluto con la
+   destra: mano all'altezza dell'orecchio, gomito basso, palmo verso chi guarda, avambraccio che ondeggia sul gomito. Tutto funzione del tempo di scena, nessun sorteggio; la posa della clip si
+   rimette in testa al fotogramma (nessuna deriva). Rosso __CPM_NO_G1881. */
+const _g1881=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1881);
+const SALUTI1881={ospedale:[[1.6,3.2],[8.2,2.6]],beneficenza:[[1.4,3.6],[7.4,3.0]]};/* [inizio, durata] in secondi di scena */
+function _vivo1881(av,tipo,mete){const T=THREE,B={},V=()=>new T.Vector3(),Q=()=>new T.Quaternion();av.traverse(o=>{if(o.isBone&&!B[o.name])B[o.name]=o;});
+  const [U,F,H,UL,I,M,P]=['upperarm_r','lowerarm_r','hand_r','upperarm_l','index_01_r','middle_01_r','pinky_01_r'].map(n=>B[n]),FL=B.lowerarm_l,HL=B.hand_l;if(!U||!F||!H||!UL||!FL||!HL||!I||!M||!P)return null;
+  const W={a:V(),b:V(),c:V(),d:V(),e:V(),n:V(),f:V(),g:V(),t:V(),q:Q(),q2:Q(),qp:Q(),hq:Q(),m:new T.Matrix4()},x=V(),y=V().set(0,1,0),z=V(),a=V(),b=V(),h1=V(),po=V(),fd=V(),pn=V(),qh=Q(),m3=new T.Matrix4(),TOC=[U,F,H,UL,FL,HL].concat(B.lowerarm_twist_01_r?[B.lowerarm_twist_01_r]:[]),pre=TOC.map(o=>o.quaternion.clone());
+  let base=null,fatto=false,sg=null,mira=null;const G=SALUTI1881[tipo]||[],R={w:0};
+  const mano=()=>{av.updateMatrixWorld(true);const h=H.getWorldPosition(V()),f=M.getWorldPosition(V()).sub(h).normalize(),s=I.getWorldPosition(V()).sub(P.getWorldPosition(V())).normalize(),n=V().crossVectors(s,f).normalize(),qi=H.getWorldQuaternion(Q()).normalize().invert();
+    f.applyQuaternion(qi);n.applyQuaternion(qi);return new T.Matrix4().makeBasis(f,n,V().crossVectors(f,n)).transpose();};
+  const mirata=(u0,f0,h0,tv,sw)=>{const of=u0.userData.of1881||(u0.userData.of1881=new T.Vector3()),q3=[u0,f0,h0].map(o=>o.quaternion.clone()),tc=tv.clone().add(of);let m=1e9,k=0.6;const ot=new T.Vector3();for(let i=0;i<14;i++){[u0,f0,h0].forEach((o,j)=>o.quaternion.copy(q3[j]));u0.updateMatrixWorld(true);_ik1581(u0,f0,h0,tc,W,po);h1.setFromMatrixPosition(h0.matrixWorld);const e=h1.distanceTo(tv);if(e<m){m=e;ot.copy(tc);}else k*=0.7;if(e<sw*0.003)break;tc.addScaledVector(h1.sub(tv),-k);}
+    if(ot.distanceTo(tc)>1e-9){[u0,f0,h0].forEach((o,j)=>o.quaternion.copy(q3[j]));u0.updateMatrixWorld(true);_ik1581(u0,f0,h0,ot,W,po);}of.copy(ot).sub(tv);if(m>sw*0.02||of.length()>sw*0.15)of.set(0,0,0);R.err=Math.max(R.err||0,m/sw);R.of=Math.max(R.of||0,ot.distanceTo(tv)/sw);};/* il corpo ha ossa a scala non uniforme: un passo solo manca la mira di 1-2 cm, e a tratti (la mano scattava) */
+  R.disfa=()=>{if(fatto){TOC.forEach((o,i)=>o.quaternion.copy(pre[i]));fatto=false;}};
+  R.posa=(t,dt)=>{TOC.forEach((o,i)=>pre[i].copy(o.quaternion));fatto=true;
+    /* a riposo: braccia lungo i fianchi (la clip di attesa le tiene piegate con le mani davanti all'inguine), la clip resta come respiro */
+    av.updateMatrixWorld(true);a.setFromMatrixPosition(U.matrixWorld);b.setFromMatrixPosition(UL.matrixWorld);{const sw=a.distanceTo(b);x.subVectors(a,b);x.y=0;x.normalize();z.crossVectors(x,y);
+      for(const [u0,f0,h0,s,o] of [[U,F,H,1,a],[UL,FL,HL,-1,b]]){const L=o.distanceTo(W.c.setFromMatrixPosition(f0.matrixWorld))+W.c.distanceTo(h1.setFromMatrixPosition(h0.matrixWorld));
+        const t0=o.clone().addScaledVector(y,-L*0.955).addScaledVector(x,s*sw*0.13).addScaledVector(z,sw*0.14);t0.lerp(h1,0.12);po.copy(x).multiplyScalar(s*0.18).addScaledVector(z,-1);mirata(u0,f0,h0,t0,sw);}}
+    let w=0,q0=0;for(const [i,d] of G){const u=Math.min((t-i)/0.75,(i+d-t)/0.85);if(u>0){const k=Math.min(1,u);w=k*k*k*(k*(k*6-15)+10);q0=t-i;}}R.w=w;
+    if(w>0){if(!base)base=mano();av.updateMatrixWorld(true);a.setFromMatrixPosition(U.matrixWorld);b.setFromMatrixPosition(UL.matrixWorld);const sw=a.distanceTo(b);x.subVectors(a,b);x.y=0;x.normalize();z.crossVectors(x,y);
+      const on=Math.sin(q0*Math.PI*2*1.15)*w;/* ondeggio: 1,15 al secondo, una quindicina di gradi */
+      W.t.copy(a).addScaledVector(x,sw*(0.36+0.15*on)).addScaledVector(y,sw*(0.34-0.03*on*on)).addScaledVector(z,sw*0.42);
+      const h0=W.g.setFromMatrixPosition(H.matrixWorld).clone();/* dal fianco al saluto passando davanti al corpo, non di traverso */
+      W.t.lerpVectors(h0,W.t.clone(),w);W.t.addScaledVector(z,sw*0.30*Math.sin(Math.PI*w));
+      po.copy(x).multiplyScalar(0.55).addScaledVector(y,-0.8).addScaledVector(z,-0.15);H.getWorldQuaternion(qh).normalize();mirata(U,F,H,W.t.clone(),sw);
+      fd.copy(y).addScaledVector(x,0.06+0.24*on).addScaledVector(z,0.10).normalize();pn.copy(z).addScaledVector(x,-0.12);pn.addScaledVector(fd,-pn.dot(fd)).normalize();
+      m3.makeBasis(fd,pn,W.f.crossVectors(fd,pn)).multiply(base);W.hq.setFromRotationMatrix(m3);qh.slerp(W.hq,w);
+      F.getWorldQuaternion(W.qp).normalize();H.quaternion.copy(W.qp.invert().multiply(qh)).normalize();H.updateMatrixWorld(true);}
+    if(sg===null)sg=(typeof _sguardo891==='function'&&_sguardo891(av))||false;
+    if(sg&&mete&&mete.length){const n=Math.floor(Math.max(0,t)/2.7)%mete.length,g=mete[n];if(!mira)mira=g.clone();mira.lerp(g,1-Math.exp(-dt/0.32));sg(0.75,mira);}};
+  return R;}
+/* solo banco: polsi dell'eroe in larghezze di spalle (distanza fra i polsi, quota sotto la spalla), piega del gomito e del polso destro, in tutti e due i bracci */
+function _mis1881(av,w){const T=THREE,B={};av.traverse(o=>{if(o.isBone&&!B[o.name])B[o.name]=o;});const P=n=>new T.Vector3().setFromMatrixPosition(B[n].matrixWorld),u=P('upperarm_r'),U=P('upperarm_l'),h=P('hand_r'),H=P('hand_l'),f=P('lowerarm_r'),m=P('middle_01_r'),sw=u.distanceTo(U),g=(a,b)=>a.angleTo(b)*180/Math.PI;
+  return {w:w||0,dist:h.distanceTo(H)/sw,giuR:(u.y-h.y)/sw,giuL:(U.y-H.y)/sw,gomito:g(f.clone().sub(u),h.clone().sub(f)),polso:g(h.clone().sub(f),m.clone().sub(h)),q:[h.x,h.y,h.z]};}
+/* [giro 1880 · PO-2107] LE GAMBE DEI BAMBINI DEL COLORE DELLE BRACCIA. La gamba e' una trama (pelle e calzettone), braccia e viso un colore del materiale: lo sviluppo del
+   colore delle scene (sviluppoColore178) converte i colori dei materiali DOPO che la trama e' stata dipinta, e le gambe restavano pallide su un bambino di pelle scura.
+   La trama si ridipinge quando il colore del braccio cambia (un confronto per fotogramma; le trame sono condivise per colore). Rosso __CPM_NO_G1880. */
+function _gambe1880(o,mm,kid,k,socks0,C){if(typeof window!=='undefined'&&window.__CPM_NO_G1880)return;let br=null,cal=null,fatto=null;const pelli=[],srgb=c=>'#'+c.clone().convertLinearToSRGB().getHexString();
+  const passa=()=>{if(!br){kid.traverse(q=>{if(q.isMesh)[].concat(q.material).forEach(z=>{const n=(z&&z.name)||'';if(/Skin_(Arm|Head)|Nails/.test(n))pelli.push(z);if(/Skin_Arm/.test(n))br=z;if(/Shorts/.test(n))cal=z;});});if(!br)return;}
+    /* pelle chiara: nelle scene sviluppate le luci portavano i due toni piu' chiari al bianco carta; si scuriscono e si scaldano i soli toni chiari, una volta per materiale */
+    for(const z of pelli){const u=z.userData||{};if(u._c178===undefined||u.c1880)continue;const t=Math.max(0,Math.min(1,(z.color.g-0.22)/0.28));z.color.r*=1-0.24*t;z.color.g*=1-0.42*t;z.color.b*=1-0.5*t;u.c1880=1;u._c178=z.color.getHex();}
+    const socks=k.lisce1095&&cal?srgb(cal.color):socks0/* pigiama: gamba lunga e calzoncini sono la stessa stoffa */,h=br.color.getHex()+socks;if(h===fatto)return;fatto=h;const pel=srgb(br.color),key='g1880|'+[socks,pel,k.lisce1095?'L':''].join(',');let t=C.get(key);
+    if(!t){t=_trama1109(4,64,(x,w,hh)=>{x.fillStyle=pel;x.fillRect(0,0,w,hh);x.fillStyle=socks;x.fillRect(0,0,w,Math.round((k.lisce1095?54:_GIN1109)/70*hh));});C.set(key,t);}mm.map=t;};
+  kid.traverse(q=>{if(q.isMesh)q.onBeforeRender=passa;});/* il primo pezzo disegnato basta: braccia e viso non restano indietro di un fotogramma */}
 function _divisa1109(kid,pkgB,kit,pelle){try{const k=kit||{},C=pkgB.userData1109=pkgB.userData1109||new Map();const socks=k.socks||k.shirt||'#ffffff',pel='#'+pelle.clone().convertLinearToSRGB().getHexString();
   const chiave=n=>n+'|'+(n==='m'?[k.shirt,k.c2,k.pattern].join(','):[socks,pel,k.lisce1095?'L':''].join(','));
   kid.traverse(o=>{if(!o.isMesh)return;const mats=Array.isArray(o.material)?o.material:[o.material];const nome=(mats[0]&&mats[0].name)||'';const m=/MainShirt/.test(nome)?'m':/Std_Skin_Leg/.test(nome)?'g':null;if(!m)return;
     const key=chiave(m)+'|'+o.geometry.uuid;let e=C.get(key);
     if(!e){e={g:m==='m'?_uvPiana1109(o.geometry,v=>(v-_X1109[0])/(_X1109[1]-_X1109[0]),v=>(v-_Y1109[0])/(_Y1109[1]-_Y1109[0])):_uvPiana1109(o.geometry,()=>0.5,v=>v/70),
       t:m==='m'?_trama1109(128,128,(x,w,h)=>_maglia1109(x,w,h,k)):_trama1109(4,64,(x,w,h)=>{x.fillStyle=pel;x.fillRect(0,0,w,h);x.fillStyle=socks;x.fillRect(0,0,w,Math.round((k.lisce1095?54:_GIN1109)/70*h));})};/* in reparto (pigiama, lisce1095) la gamba e' il pantalone lungo del pigiama, fin sotto i pantaloncini */C.set(key,e);}
-    o.geometry=e.g;const mm=mats[0];mm.map=e.t;mm.color.set(0xffffff);if(m==='g'&&mm.normalMap&&_g1777()){mm.normalMap=null;_rev1775('gambe',1);}/* [giro 1777] la trama dei rilievi seguiva le coordinate di prima: con quelle piane le gambe diventavano grigie */mm.needsUpdate=true;});
+    o.geometry=e.g;const mm=mats[0];mm.map=e.t;mm.color.set(0xffffff);if(m==='g'&&mm.normalMap&&_g1777()){mm.normalMap=null;_rev1775('gambe',1);}if(m==='g')_gambe1880(o,mm,kid,k,socks,C);/* [giro 1777] la trama dei rilievi seguiva le coordinate di prima: con quelle piane le gambe diventavano grigie */mm.needsUpdate=true;});
   kid.userData.divisa1109=true;}catch(_e){}}
 /* [giro 1223 · PO-1450] IL RIG DEL BAMBINO NON SI COPIA COL PILOTA. Object3D.copy (ogni clone, SkeletonUtils.clone compreso) copia userData
    con JSON: rig1108 porta il corpo del bambino, e con lui materiali e trame, che JSON trasforma in immagini (Texture.toJSON -> toDataURL
@@ -11834,7 +11996,7 @@ function _spot1773(o){const {T,scene,S,homeHex,awayHex,marchio,pallaTex,pav}=o,W
   /* i segni di nastro: sottili, a croce, col lembo strappato */
   S.nastri.forEach((m,i)=>{m.scale.set(i<2?0.62:0.5,1,0.42);});
   /* le scatole di scarpe col marchio, il paio di scarpini sopra, il ciak */
-  {const bx=-0.54,bz=0.42,mk=String(marchio||'').toUpperCase(),te=tela(512,256,(g,w,h)=>{g.fillStyle=homeHex;g.fillRect(0,0,w,128);g.fillStyle='rgba(0,0,0,0.22)';g.fillRect(0,34,w,3);g.fillStyle='#ffffff';g.font="900 62px 'Barlow Condensed',Arial";g.textAlign='center';g.textBaseline='middle';g.fillText(mk,w*0.55,84,300);g.strokeStyle='#ffffff';g.lineWidth=9;g.beginPath();g.arc(66,82,24,0,Math.PI*2);g.stroke();g.fillRect(52,78,28,8);
+  {const bx=-0.54,bz=0.42,mk=String(marchio||'').toUpperCase(),te=tela(512,256,(g,w,h)=>{g.fillStyle=homeHex;g.fillRect(0,0,w,128);g.fillStyle='rgba(0,0,0,0.22)';g.fillRect(0,34,w,3);if(_g1972()){const q=new T.Color(homeHex),sc=(0.2126*q.r+0.7152*q.g+0.0722*q.b)<0.55;disegnaMarchio1926(g,mk,w/2,84,w*0.86,sc,homeHex);}else{g.fillStyle='#ffffff';g.font="900 62px 'Barlow Condensed',Arial";g.textAlign='center';g.textBaseline='middle';g.fillText(mk,w*0.55,84,300);g.strokeStyle='#ffffff';g.lineWidth=9;g.beginPath();g.arc(66,82,24,0,Math.PI*2);g.stroke();g.fillRect(52,78,28,8);}
       g.fillStyle='#15181d';g.fillRect(0,128,w,128);for(let i=0;i<9;i++){g.fillStyle='#f3f3f0';g.beginPath();g.moveTo(i*64,128);g.lineTo(i*64+32,128);g.lineTo(i*64+14,154);g.lineTo(i*64-18,154);g.fill();}g.fillStyle='#f3f3f0';g.font="800 30px 'Barlow Condensed',Arial";g.textAlign='left';g.fillText(mk,18,180,300);g.fillRect(14,198,w-28,2);g.font="700 26px 'Barlow Condensed',Arial";g.fillText('SCENA 7',18,222);g.fillText('CIAK 3',190,222);g.fillText('SPOT',350,222);});
     const P=[],N=[],V=[],q4=(c,ux,uy,w,h,n,v0,v1)=>[[-1,-1,0,v0],[1,-1,1,v0],[1,1,1,v1],[-1,-1,0,v0],[1,1,1,v1],[-1,1,0,v1]].forEach(([a,b,u,v])=>{P.push(c[0]+ux[0]*a*w+uy[0]*b*h,c[1]+ux[1]*a*w+uy[1]*b*h,c[2]+ux[2]*a*w+uy[2]*b*h);N.push(...n);V.push(u,v);});
     [[bx,0.075,bz,0.22],[bx+0.015,0.225,bz-0.01,0.1]].forEach(([x,y,z,ry])=>{const cs=Math.cos(ry),sn=Math.sin(ry);put(B(0.36,0.148,0.23),homeHex,x,y,z,0,ry,0);q4([x+sn*0.1165,y,z+cs*0.1165],[cs,0,-sn],[0,1,0],0.18,0.074,[sn,0,cs],0.5,1);});
@@ -12075,12 +12237,13 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
     const seme=_semeVario1912(Math.abs(hashStr(String((club&&club.id)||"x")+"|i863|"+tipo+"|"+stagione)));
     const R=n=>(((Math.imul((seme+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
-    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};
+    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
     const testo=(txt,w,h,bg,fg,font)=>{const c=document.createElement("canvas");c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
       g.fillStyle=fg;g.font=font||("900 "+Math.round(c.height*0.5)+"px 'Barlow Condensed',Arial,sans-serif");g.textAlign="center";g.textBaseline="middle";g.fillText(txt,c.width/2,c.height*0.54,c.width*0.92);
       return new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:new T.CanvasTexture(c),roughness:0.85}));};
     const box=(w,h,d,col,x,y,z,opz)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial(Object.assign({color:col,roughness:0.8},opz||{})));m.position.set(x,y,z);scene.add(m);return m;};
     /* ── luci: una sola regia per le quattro scene (la compensazione della pelle e' una) ── */
+    scene.userData.tipo1895=tipo;
     scene.add(new T.HemisphereLight(0xeef2ff,0x50463c,0.75));
     const key=new T.DirectionalLight(0xfff1e0,1.0);key.position.set(2.5,5,6);scene.add(key);
     const fill=new T.DirectionalLight(0xd6e4ff,0.45);fill.position.set(-4,3,4);scene.add(fill);
@@ -12096,8 +12259,11 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       const lim=new T.Mesh(new T.CylinderGeometry(6,6,6,40,1,true,Math.PI*0.6,Math.PI*0.8),new T.MeshStandardMaterial({color:0xf3f3f1,roughness:0.95,side:T.BackSide}));lim.position.set(0,3,1.2);scene.add(lim);
       const pav=new T.Mesh(new T.CircleGeometry(6.2,40),new T.MeshStandardMaterial({color:0xeeeeec,roughness:0.9}));pav.rotation.x=-Math.PI/2;scene.add(pav);
       /* il marchio inventato sul fondale, con un segno semplice (un anello e una barra) */
-      const mc=stato.marchio;{const c=document.createElement("canvas");c.width=1024;c.height=384;const g=c.getContext("2d");g.clearRect(0,0,1024,384);g.strokeStyle=homeHex;g.lineWidth=26;g.beginPath();g.arc(170,192,92,0,Math.PI*2);g.stroke();g.fillStyle=homeHex;g.fillRect(118,180,104,24);
-        g.fillStyle="#15181f";g.font="900 150px 'Barlow Condensed',Arial,sans-serif";g.textAlign="left";g.textBaseline="middle";g.fillText(mc.toUpperCase(),300,200,700);
+      const mc=stato.marchio;{const c=document.createElement("canvas");c.width=1024;c.height=384;const g=c.getContext("2d");g.clearRect(0,0,1024,384);
+        /* [giro 1972 / PO-2199] il marchio dello spot disegnato come gli sponsor della maglia (giro 1925): simbolo nel colore del marchio e scritta,
+           anche sulle scatole di scarpe del set. Rosso __CPM_NO_G1972 = anello e barra col nome, come prima */
+        if(_g1972())disegnaMarchio1926(g,mc,512,192,1000,false,'#f3f3f1');else{g.strokeStyle=homeHex;g.lineWidth=26;g.beginPath();g.arc(170,192,92,0,Math.PI*2);g.stroke();g.fillStyle=homeHex;g.fillRect(118,180,104,24);
+        g.fillStyle="#15181f";g.font="900 150px 'Barlow Condensed',Arial,sans-serif";g.textAlign="left";g.textBaseline="middle";g.fillText(mc.toUpperCase(),300,200,700);}
         const m=new T.Mesh(new T.PlaneGeometry(4.2,1.575),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true}));m.position.set(0,2.55,-4.3);m.userData.marchio863=mc;scene.add(m);}
       /* due softbox sui cavalletti, la telecamera sul treppiede con la luce rossa, l'asta del microfono */
       [[-2.6,1.2],[2.6,-1.2]].forEach(([x,r])=>{const g=new T.Group();g.position.set(x,0,0.8);g.rotation.y=r*0.6;scene.add(g);
@@ -12186,8 +12352,8 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
         const fg=(typeof figurina240==='function')?figurina240(av,nome||'eroe','impegno-'+tipo,'eroe'):null;stato.figurina=!!fg;
         if(!fg){try{const a2=(typeof AVATARS!=='undefined')&&AVATARS[((avatarId|0)%AVATARS.length+AVATARS.length)%AVATARS.length];if(a2)cgCapelli142(av,{hair:a2.hair,skin:a2.skin});}catch(_e){}}
         if(stato.abito!=='tuta')stato.pelle957=_pelle957(_gambe957(av));/* [giro 957 PO-1164] dopo la pelle della figurina (che rifa' i materiali delle gambe) */
-        const clipE=tipo==="spot"?'rohr-juggling-01':tipo==="scuola"?'rohr-juggling-02':tipo==="ospedale"?'rohr-clapping-and-agree':'rohr-standing-clapping';
-        eroe=metti(av,tipo==="ospedale"?-0.2:0,tipo==="ospedale"?-0.6:(tipo==="beneficenza"?-0.9:0),tipo==="ospedale"?0.35:0,clipE,1,0);stato.clip=eroe.clip;
+        const vivo81=(tipo==='ospedale'||tipo==='beneficenza')&&_g1881();const clipE=vivo81?'idle':tipo==="spot"?'rohr-juggling-01':tipo==="scuola"?'rohr-juggling-02':tipo==="ospedale"?'rohr-clapping-and-agree':'rohr-standing-clapping';
+        eroe=metti(av,tipo==="ospedale"?-0.2:0,tipo==="ospedale"?-0.6:(tipo==="beneficenza"?-0.9:0),tipo==="ospedale"?0.35:0,clipE,vivo81?0.45:1,0);eroe.vivo81=vivo81;stato.clip=eroe.clip;
         if(tipo==="beneficenza"){av.position.y=0.4;eroe.om.position.y=0.412;}
         const B={};av.traverse(o=>{if(o.isBone&&/^(foot_l|foot_r|ball_l|ball_r)$/.test(o.name))B[o.name]=o;});piedi=[B.ball_l||B.foot_l,B.ball_r||B.foot_r].filter(Boolean);
         if(tipo==="spot"||tipo==="scuola"){palla=faiPalla(0.1,0.6,0.25);palla.userData.vy=0;stato.palla={tocchi:0,maxY:0};}}
@@ -12223,7 +12389,10 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
     let tPrev=performance.now(),fot=0;const vP=new T.Vector3(),SG1816={};
     const PUL1234=new Map(),_pul1234=_g1234P();/* [PO-1234] trame del viso da bambino di questa scena: muoiono con lei */
     const VL1029={};const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);/* [giro 1029] la carrellata parte quando il velo si alza */
-      for(const u of uomini){u.mx.update(dt);if(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){_bimboTieni1234(u.av);_bimboCotto1095(u.av,stato);}if(_pul1234&&!u.av.userData.rig1108&&!u.av.userData.pul1234&&!u.av.userData.fig240&&u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){const r=_visoPulito1234(u.av,PUL1234);if(r)stato.pulito1234=(stato.pulito1234||[]).concat([r]);}if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}if(u.av.userData.rig1108)_tieni1108(u.av.userData.rig1108);}
+      for(const u of uomini){if(u.v1881)u.v1881.disfa();if(u.vivo81)_gambeGiu1821(u.av);u.mx.update(dt);if(u.vivo81)try{_gambeSu1821(u.av,0.30,1);}catch(_e){}if(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){_bimboTieni1234(u.av);_bimboCotto1095(u.av,stato);}if(_pul1234&&!u.av.userData.rig1108&&!u.av.userData.pul1234&&!u.av.userData.fig240&&u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){const r=_visoPulito1234(u.av,PUL1234);if(r)stato.pulito1234=(stato.pulito1234||[]).concat([r]);}if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}if(u.av.userData.rig1108)_tieni1108(u.av.userData.rig1108);}
+      if(eroe&&eroe.vivo81){try{if(eroe.v1881===undefined){const m=[];if(tipo==='ospedale')for(const u of uomini)if(u!==eroe){const v=new T.Vector3();let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});(h||u.av).getWorldPosition(v);if(!h)v.y+=1.1;v.y=Math.max(v.y,1.70-0.24*Math.hypot(v.x-eroe.av.position.x,v.z-eroe.av.position.z));{const dv=v.clone().sub(eroe.av.position).setY(0).normalize(),av=new T.Vector3(0,0,1).applyQuaternion(eroe.av.quaternion);if(dv.dot(av)>0.25)m.push(v);}/* chi gli sta alle spalle non si guarda */}
+        if(tipo!=='ospedale'){for(const x of [-2.2,0.3,2.4])m.push(new T.Vector3(x,1.75,6));}/* sui bambini bassi il capo scende al massimo di 13 gradi: tutto giu' il viso finiva in ombra e spariva sotto i capelli */if(!m.length)m.push(new T.Vector3(eroe.av.position.x-0.8,1.45,eroe.av.position.z+2),new T.Vector3(eroe.av.position.x+0.8,1.45,eroe.av.position.z+2));eroe.v1881=_vivo1881(eroe.av,tipo,m)||null;}
+        if(eroe.v1881){eroe.v1881.posa((now-stato.t0)/1000,dt);stato.saluto1881=eroe.v1881.w;}}catch(_e){stato.err1881=String(_e&&_e.message||_e).slice(0,120);eroe.v1881=null;}}
       if(palla&&eroe&&piedi&&piedi.length){/* il pallone salta sul piede piu' alto: fisica semplice, nessun punto fisso */
         eroe.av.updateMatrixWorld(true);let best=null;for(const pb of piedi){pb.getWorldPosition(vP);if(!best||vP.y>best.y)best=vP.clone();}
         const p=palla.position;let vy=palla.userData.vy-9.8*dt;p.y+=vy*dt;const pianoPiede=best.y+0.13;
@@ -12239,6 +12408,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       cam.position.set(camA[0]+(camB[0]-camA[0])*e,camA[1]+(camB[1]-camA[1])*e,camA[2]+(camB[2]-camA[2])*e);cam.lookAt(guarda[0],guarda[1],guarda[2]);
       if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CAM1234){const q=window.__CPM_CAM1234;cam.position.set(q.p[0],q.p[1],q.p[2]);cam.lookAt(q.g[0],q.g[1],q.g[2]);}/* [PO-1234] solo banco: primo piano di un bambino per la foto */
       _antiZ1241(scene,'impegno',renderer);renderer.render(scene,cam);stato.fotogrammi=fot;
+      if(eroe&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&(tipo==='ospedale'||tipo==='beneficenza')){try{const m=_mis1881(eroe.av,stato.saluto1881);m.t=(now-stato.t0)/1000;if(eroe.v1881)m.e=[eroe.v1881.err,eroe.v1881.of];(stato.mis1881=stato.mis1881||[]).push(m);if(stato.mis1881.length>900)stato.mis1881.shift();}catch(_e){}}
       try{if(typeof misuraCorpi212==='function')misuraCorpi212('impegno',scene,cam);}catch(_e){}
       try{if(typeof window!=='undefined'&&window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('impegno-'+tipo,renderer,scene,cam);}catch(_e){}
       if(eroe&&(fot<90||(fot%30)===0)){try{rifaiPelle240(eroe.av);}catch(_e){}}};
@@ -12296,6 +12466,8 @@ if(typeof D532!=='undefined'&&!D532.infermeria&&!(typeof window!=='undefined'&&w
    riquadro, e sullo schermo il fattore che li «correggeva» sbiancava il viso), beneficenza (3,6). Corpo, collo, mani, capelli e le altre scene
    non cambiano; ospedale (6,8/7,7) nemmeno: il fattore migliorava le due misure ma sullo schermo ingrigiva il viso. Rosso window.__CPM_NO_G1043 (fattore 1). */
 if(typeof D532!=='undefined'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1043))Object.assign(D532,{'impegno-spot':[1.16,0.94,0.92],'impegno-scuola':[1.10,0.89,0.87],'autografi-883':[0.95,0.81,0.86]});
+/* [giro 1879 · PO-2106] il viso dell'eroe, piu' chino sul pallone di quando fu tarato, era sceso a 12-16 dalla figurina (scuro): ritarato con pelle-1043. Rosso __CPM_NO_G1879 */
+if(typeof D532!=='undefined'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G1043||window.__CPM_NO_G1879)))Object.assign(D532,{'impegno-spot':[1.84,1.5,1.58],'impegno-scuola':[1.65,1.38,1.47]});
 function infermeria1018(tipo){try{if(!_g1018()||!TITOLI1018[tipo]||typeof window==='undefined')return null;
   if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_INFERMERIA1018)return null;
   if(window.__CPM_GLB===false)return null;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test(window.location.search||''))return null;}catch(_e){}
@@ -12429,7 +12601,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
     const cam=new T.PerspectiveCamera(40,W()/H(),0.1,60);
     const _fov=()=>{const a=cam.aspect;cam.fov=a<0.62?Math.min(68,2*Math.atan(Math.tan(20*Math.PI/180)*0.62/a)*180/Math.PI):40;cam.updateProjectionMatrix();};_fov();
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
-    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};
+    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
     const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);return new T.CanvasTexture(c);};
     const solidi=[];/* gli oggetti che un corpo non deve attraversare: li misura il testimone */
     const box=(w,h,d,col,x,y,z,opz,solido)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial(Object.assign({color:col,roughness:0.7},opz||{})));m.position.set(x,y,z);scene.add(m);if(solido)solidi.push(m);return m;};
@@ -12772,6 +12944,28 @@ function _mano1019(av,l,tW,aL,cL,poleL,dita){const T=THREE;let sk=av.userData.sk
   if(dita){try{const idx=av.userData.ix1019||(av.userData.ix1019=(()=>{const m=new Map();sk.bones.forEach((b,k)=>m.set(b,k));return m;})());const mm=new T.Matrix4(),pp=v(),ss=v(),qd=new T.Quaternion(),re=new RegExp('^(index|middle|ring|pinky|thumb)_0[1-3]_'+l+'$');
     sk.bones.forEach((b,k)=>{if(!re.test(b.name))return;const kp=idx.get(b.parent);if(kp==null)return;mm.copy(sk.boneInverses[kp]).multiply(m0.copy(sk.boneInverses[k]).invert());mm.decompose(pp,qd,ss);b.quaternion.copy(qd);});Hd.updateMatrixWorld(true);}catch(_e){}}
   Hd.getWorldPosition(H);return {scarto:+H.distanceTo(tW).toFixed(3)};}
+/* [giro 1882 · PO-2109] LE MANI POSANO SULLA SCRIVANIA. Alla firma il presidente e la sinistra dell'eroe tenevano le mani tese a mezz'aria sopra il piano (polso 4 cm sopra, lato
+   del pollice alzato di mezzo palmo, dita dritte e aperte, nessuna ombra): sembravano sospese. Ora la mano e' in piano, le dita accostate si piegano un poco come in una mano a
+   riposo, e il polso scende finche' la PELLE (vertici della mano disegnata, non le ossa) tocca il piano. Sotto, un'ombra di contatto morbida. Rosso __CPM_NO_G1882. */
+const _g1882=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1882);
+/* pelle della mano: quota minima, quota media delle ultime falangi (y del mondo) e centro in pianta */
+function _pelleMano1882(av,l,pezzo){const T=THREE,re=new RegExp('^('+(pezzo||'hand|index|middle|ring|pinky|thumb')+')(_0[1-3])?_'+l+'$'),v=new T.Vector3(),y=[];let cx=0,cz=0,n=0;av.updateMatrixWorld(true);
+  av.traverse(o=>{if(!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const g=o.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,ps=g.attributes.position;if(!si||!sw)return;const ok=o.skeleton.bones.map(b=>re.test(b.name));if(!ok.some(Boolean))return;
+    const B=o.skeleton.bones.map((b,k)=>new T.Matrix4().multiplyMatrices(b.matrixWorld,o.skeleton.boneInverses[k]).multiply(o.bindMatrix)),a=new T.Vector3(),W=new T.Vector4(),J=new T.Vector4();/* a mano: i pesi sono interi non normalizzati, boneTransform li prende com'erano */
+    for(let i=0;i<ps.count;i++){J.fromBufferAttribute(si,i);W.fromBufferAttribute(sw,i);const q=[W.x,W.y,W.z,W.w],h=[J.x,J.y,J.z,J.w],tot=q[0]+q[1]+q[2]+q[3];let w=0;for(let k=0;k<4;k++)if(ok[h[k]])w+=q[k]/tot;if(!(w>=0.6))continue;v.set(0,0,0);for(let k=0;k<4;k++)if(q[k])v.addScaledVector(a.fromBufferAttribute(ps,i).applyMatrix4(B[h[k]]),q[k]/tot);y.push(v.y);cx+=v.x;cz+=v.z;n++;}});
+  if(!n)return null;y.sort((a,b)=>a-b);return {n,min:y[0],q10:y[Math.floor(n*0.1)],med:y[n>>1],x:cx/n,z:cz/n};}
+function _posaMano1882(av,l,tW,aL,cL,pole,piano,piega){const T=THREE,t=tW.clone(),B=av.userData.nb1019;let P=null;t.y=piano+0.04;
+  for(let g=0;g<4;g++){_mano1019(av,l,t,aL,cL,pole,true);const N=av.userData.nb1019;try{_ditaSF5(N,l);}catch(_e){}
+    const I=N['index_01_'+l].getWorldPosition(new T.Vector3()),K=N['pinky_01_'+l].getWorldPosition(new T.Vector3()),M=N['middle_01_'+l].getWorldPosition(new T.Vector3()),H=N['hand_'+l].getWorldPosition(new T.Vector3()),asse=I.clone().sub(K).normalize(),gira=(b,a)=>{const qb=b.getWorldQuaternion(new T.Quaternion()).normalize(),qp=b.parent.getWorldQuaternion(new T.Quaternion()).normalize();b.quaternion.copy(qp.invert().multiply(new T.Quaternion().setFromAxisAngle(asse,a)).multiply(qb)).normalize();b.updateMatrixWorld(true);};
+    const v=M.clone().sub(H).normalize(),giu=new T.Vector3().crossVectors(asse,v).y<0?1:-1;/* verso che porta le dita in basso */
+    ['index','middle','ring','pinky'].forEach((f,i)=>[0.20,0.42,0.30].forEach((a,j)=>{const b=N[f+'_0'+(j+1)+'_'+l];if(b)gira(b,giu*a*piega*(1+0.10*i));}));
+    /* il pollice: nella posa distesa pende 6 cm sotto il palmo e teneva in aria tutta la mano. Si porta accanto all'indice, in piano */
+    {const a=N['thumb_01_'+l],c=N['thumb_03_'+l];if(a&&c)for(let k=0;k<2;k++){const pa=a.getWorldPosition(new T.Vector3()),d=c.getWorldPosition(new T.Vector3()).sub(pa).normalize(),m=v.clone().multiplyScalar(0.86).addScaledVector(asse,0.55);m.y=0;m.normalize();m.y=0.02;m.normalize();
+      const qb=a.getWorldQuaternion(new T.Quaternion()).normalize(),qp=a.parent.getWorldQuaternion(new T.Quaternion()).normalize();a.quaternion.copy(qp.invert().multiply(new T.Quaternion().setFromUnitVectors(d,m)).multiply(qb)).normalize();a.updateMatrixWorld(true);}}
+    P=_pelleMano1882(av,l);if(!P)return null;const d=piano+0.0015-P.min;if(Math.abs(d)<0.0006)break;t.y+=d;}
+  return P;}
+function _ombraMano1882(scene,P,piano,ry){const T=THREE,c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,4,32,32,31);g.addColorStop(0,'rgba(0,0,0,.62)');g.addColorStop(0.55,'rgba(0,0,0,.34)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
+  const m=new T.Mesh(new T.PlaneGeometry(0.17,0.25),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}));m.name='ombra1882';m.rotation.set(-Math.PI/2,0,ry||0);m.position.set(P.x,piano+0.0012,P.z);m.renderOrder=2;scene.add(m);return m;}
 /* ════════════════════════════════════════════════════════════════════════
    [giro 1719 · PO-1946] AGLI AUTOGRAFI L'EROE FIRMA. Prima, con la penna in mano, applaudiva per tutta la scena (clip clapping-and-agree, poi
    standing-clapping nella foto): la penna gli attraversava la maglia. Ora la sinistra regge una cartolina davanti alla pancia, la destra ci scrive
@@ -12809,19 +13003,33 @@ _capo1719(sk,q[0],0.10+0.42*e,W,0.30*e+(W.tifoso||0)*(1-e));
   penna.visible=true;penna.position.copy(W.tip).addScaledVector(v[4],0.07);penna.quaternion.setFromUnitVectors(v[1].set(0,1,0),v[4]);
   if(e>0.9){const cx=(sx/0.15+0.5)*128,cy=(0.5-sy/0.21)*180;if(W.pr&&g>W.pg){W.gc.strokeStyle='#16214f';W.gc.lineWidth=2.4;W.gc.beginPath();W.gc.moveTo(W.pr[0],W.pr[1]);W.gc.lineTo(cx,cy);W.gc.stroke();W.tx.needsUpdate=true;}W.pr=[cx,cy];}else{W.pr=null;if(W.pg>g){W.gc.fillStyle='#fdfcf7';W.gc.fillRect(0,84,128,96);W.tx.needsUpdate=true;}}W.pg=g;
 }catch(_e){W.err=String(_e&&_e.message||_e);}}
+/* [giro 1877 · PO-2104] AGLI AUTOGRAFI: il telefono stava per aria sopra il polso (attaccato con uno scarto fisso) e nella foto le braccia dell'eroe
+   erano tese in orizzontale, come una T. Ora il telefono sta nel palmo, di traverso alle dita che lo stringono; i due tifosi accanto stanno piu' vicini
+   e le mani dell'eroe scendono dietro la loro schiena, coi gomiti piegati. Rosso __CPM_NO_G1877. */
+const _g1877=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1877);
+function _molla1877(u){const L=u.dita1877;if(L)for(const [b,q] of L)b.quaternion.copy(q);}/* prima del mixer: la clip non riscrive un dito che non cambia */
+function _telefono1877(u,W){try{const T=THREE,B=u.o1719||(u.o1719=(()=>{const B={};u.av.traverse(o=>{if(o.isBone)B[o.name]=o;});return B;})());if(!u.av.userData.nb1019)u.av.userData.nb1019=B;
+  const H=B.hand_r,M=B.middle_01_r,I=B.index_01_r,P=B.pinky_01_r;if(!H||!M||!I||!P||!u.tel)return;const L=u.dita1877||(u.dita1877=['index','middle','ring','pinky','thumb'].flatMap(d=>[1,2,3].map(i=>B[d+'_0'+i+'_r'])).filter(Boolean).map(b=>[b,b.quaternion.clone()]));for(const e of L)e[1].copy(e[0].quaternion);
+  _presa1019(u.av,'r',0.75);const v=W.v||(W.v=[0,1,2,3,4].map(()=>new T.Vector3())),h=H.getWorldPosition(v[0]),a=M.getWorldPosition(v[1]),k=v[4].copy(a);a.sub(h).normalize();const c=I.getWorldPosition(v[2]).sub(P.getWorldPosition(v[3]));c.addScaledVector(a,-c.dot(a)).normalize();const e=v[3].crossVectors(a,c).negate();/* verso il palmo */
+  const S=u.tel.parent;k.addScaledVector(a,-0.022).addScaledVector(e,0.028).addScaledVector(c,0.012);const m=W.m||(W.m=new T.Matrix4()),q=W.q1||(W.q1=new T.Quaternion()),pq=W.q2||(W.q2=new T.Quaternion());m.makeBasis(a,c,v[0].crossVectors(a,c));q.setFromRotationMatrix(m);
+  S.worldToLocal(k);u.tel.position.copy(k);S.getWorldQuaternion(pq).normalize();u.tel.quaternion.copy(pq.invert().multiply(q));}catch(_e){W.err=String(_e&&_e.message||_e);}}
 /* nella foto: le braccia dietro la schiena dei due accanto, la mano sulla spalla lontana */
 function _spalla1719(av,vicini,W){try{const T=THREE,v=W.v||(W.v=[0,1,2,3,4].map(()=>new T.Vector3()));if(W.foglio)W.foglio.visible=false;
   av.updateMatrixWorld(true);{const B=W.B;if(B&&B.head)_capo1719(B,av.getWorldQuaternion(new T.Quaternion()).normalize(),0,W);}
   for(const [l,u] of vicini){if(!u)continue;const B=u.o1719||(u.o1719=(()=>{const B={};u.av.traverse(o=>{if(o.isBone)B[o.name]=o;});return B;})()),lontana=l==='l'?'l':'r',s=l==='l'?1:-1;if(!B.neck_01||!B['upperarm_'+lontana])continue;u.av.updateMatrixWorld(true);
-    const n=B.neck_01.getWorldPosition(v[0]),f=B['upperarm_'+lontana].getWorldPosition(v[1]);v[2].copy(n).lerp(f,0.45);v[2].z=Math.min(n.z,f.z)-0.10;v[2].y=f.y+0.015;_mano1019(av,l,v[2],[s,0.05,0.35],[0,1,0.1],[s*0.25,-0.75,-0.8],true);}}catch(_e){W.err=String(_e&&_e.message||_e);}}
+    const n=B.neck_01.getWorldPosition(v[0]),f=B['upperarm_'+lontana].getWorldPosition(v[1]);v[2].copy(n).lerp(f,0.45);if(_g1877()){v[2].copy(n).lerp(f,0.15);v[2].z=Math.min(n.z,f.z)-0.13;v[2].y=f.y-0.105;_mano1019(av,l,v[2],[s,0.05,0.25],[0,1,0.1],[s*0.35,-0.9,-0.45],true);continue;}v[2].z=Math.min(n.z,f.z)-0.10;v[2].y=f.y+0.015;_mano1019(av,l,v[2],[s,0.05,0.35],[0,1,0.1],[s*0.25,-0.75,-0.8],true);}}catch(_e){W.err=String(_e&&_e.message||_e);}}
 /* le dita che stringono la penna: ogni falange ruota attorno all'asse pollice-mignolo della mano, verso il palmo (k = quanto) */
+/* [giro 1883 · PO-2110] LE DITA CHE TENGONO LA PENNA NON SI INCASTRANO. La chiusura si somma alla piega che la mano ha gia': medio, anulare e mignolo si
+   arrotolavano su se stessi e nel primo piano l'anulare usciva a pezzi fra le altre dita. Ora si accostano, ognuno si piega attorno al SUO asse e la chiusura e' quella di chi scrive. Rosso __CPM_NO_G1883. */
+const _g1883=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1883);
 function _presa1019(av,l,k){try{const T=THREE,nb=av.userData.nb1019;if(!nb)return;const Hd=nb['hand_'+l],M=nb['middle_01_'+l],I=nb['index_01_'+l],Pk=nb['pinky_01_'+l];if(!Hd||!M||!I||!Pk)return;
   av.updateMatrixWorld(true);const h=new T.Vector3(),a=new T.Vector3(),c=new T.Vector3(),e=new T.Vector3(),pw=new T.Quaternion(),bw=new T.Quaternion(),q=new T.Quaternion();
   Hd.getWorldPosition(h);M.getWorldPosition(a);a.sub(h).normalize();I.getWorldPosition(c);Pk.getWorldPosition(e);c.sub(e);c.addScaledVector(a,-c.dot(a)).normalize();e.crossVectors(a,c);if(l==='r')e.negate();/* e: il lato del palmo (a x c punta al palmo a sinistra e al dorso a destra: misurato, la mano destra si chiudeva all'indietro) */
   const ax=c.clone();{const p=a.clone().applyAxisAngle(ax,0.3);if(p.dot(e)<a.dot(e))ax.negate();}/* il verso che porta le punte verso il palmo */
-  const ANG={index:[0.35,0.55,0.4],middle:[0.55,0.75,0.5],ring:[0.65,0.8,0.5],pinky:[0.7,0.8,0.5],thumb:[0.1,0.3,0.25]};
+  const g83=_g1883(),assi={};if(g83){try{_ditaSF5(nb,l);}catch(_e){}const n=e.clone().normalize(),p1=new T.Vector3(),p2=new T.Vector3();for(const d of ['index','middle','ring','pinky']){const b1=nb[d+'_01_'+l],b2=nb[d+'_02_'+l];if(!b1||!b2)continue;b1.getWorldPosition(p1);b2.getWorldPosition(p2);p2.sub(p1);p2.addScaledVector(n,-p2.dot(n)).normalize();const x=new T.Vector3().crossVectors(p2,n).normalize();assi[d]=x;}}
+  const ANG={index:[0.35,0.55,0.4],middle:[0.55,0.75,0.5],ring:[0.65,0.8,0.5],pinky:[0.7,0.8,0.5],thumb:[0.1,0.3,0.25]};if(g83){ANG.middle=[0.4,0.45,0.25];ANG.ring=[0.48,0.5,0.2];ANG.pinky=[0.45,0.5,0.2];}
   for(const d in ANG)for(let i=1;i<=3;i++){const b=nb[d+'_0'+i+'_'+l];if(!b)continue;b.parent.updateMatrixWorld(true);b.getWorldQuaternion(bw);b.parent.getWorldQuaternion(pw);
-    q.setFromAxisAngle(ax,ANG[d][i-1]*k);b.quaternion.copy(pw.invert().multiply(q).multiply(bw)).normalize();b.updateMatrixWorld(true);}
+    q.setFromAxisAngle(assi[d]||ax,ANG[d][i-1]*k);b.quaternion.copy(pw.invert().multiply(q).multiply(bw)).normalize();b.updateMatrixWorld(true);}
   try{const s=window.__CPM_F1019;if(s){const t3=new T.Vector3();nb['index_03_'+l].getWorldPosition(t3);s.presa={n:(s.presa&&s.presa.n||0)+1,punta:t3.distanceTo(h).toFixed(3),e:[e.x,e.y,e.z].map(x=>+x.toFixed(2))};}}catch(_e){}}catch(_e){try{window.__CPM_F1019.presaErr=String(_e.message);}catch(_e2){}}}
 /* [giro 1029 · PO-1219] primo piano della firma credibile: camera piu' lontana (la mano non riempie lo schermo: a quella distanza si vedevano i poligoni e le dita storte) e penna tenuta fra pollice e indice. Rosso __CPM_NO_G1029M. */
 function _g1029m(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029M);}catch(_e){return true;}}
@@ -13004,7 +13212,8 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
     box(2.3,0.04,0.18,std(0xe8e2d6,0.8),finX,finY-0.72,-2.15);/* il davanzale */
     {const tenda=std(homeHex,0.95);for(const s of [-1,1]){const t=box(0.34,1.9,0.05,tenda,finX+s*1.22,1.85,-2.13);t.material=std(new T.Color(homeHex).multiplyScalar(0.7),0.95);}box(2.9,0.05,0.05,telaio,finX,2.83,-2.13);}
     /* ── lo stemma incorniciato (al centro, dietro la scrivania) ── */
-    const stemma=tela(256,320,(g,w,h)=>{g.fillStyle="#f3ede1";g.fillRect(0,0,w,h);g.fillStyle=homeHex;g.beginPath();g.moveTo(w*0.18,h*0.16);g.lineTo(w*0.82,h*0.16);g.lineTo(w*0.82,h*0.5);g.quadraticCurveTo(w*0.82,h*0.78,w*0.5,h*0.88);g.quadraticCurveTo(w*0.18,h*0.78,w*0.18,h*0.5);g.closePath();g.fill();
+    const stemma=tela(256,320,(g,w,h)=>{g.fillStyle="#f3ede1";g.fillRect(0,0,w,h);if(club&&!(typeof window!=='undefined'&&window.__CPM_NO_G1838)){/* [giro 1838] lo stesso stemma delle maglie e delle schermate */g.save();g.translate(w*0.09,h*0.06);g.scale(w*0.82/100,w*0.82/100);_disegna1838(g,club);g.restore();g.textAlign="center";g.textBaseline="middle";g.font="700 20px Georgia";g.fillStyle="#3a2a1a";g.fillText(nomeClub.slice(0,22),w/2,h*0.92);return;}
+      g.fillStyle=homeHex;g.beginPath();g.moveTo(w*0.18,h*0.16);g.lineTo(w*0.82,h*0.16);g.lineTo(w*0.82,h*0.5);g.quadraticCurveTo(w*0.82,h*0.78,w*0.5,h*0.88);g.quadraticCurveTo(w*0.18,h*0.78,w*0.18,h*0.5);g.closePath();g.fill();
       g.strokeStyle=awayHex;g.lineWidth=10;g.stroke();g.fillStyle=awayHex;g.fillRect(w*0.46,h*0.2,w*0.08,h*0.62);g.font="900 54px Arial";g.textAlign="center";g.textBaseline="middle";g.fillStyle=awayHex;g.strokeStyle=homeHex;g.lineWidth=8;g.strokeText(sigla,w/2,h*0.46);g.fillText(sigla,w/2,h*0.46);
       g.font="700 20px Georgia";g.fillStyle="#3a2a1a";g.fillText(nomeClub.slice(0,22),w/2,h*0.95);});
     const qS=mesh(new T.PlaneGeometry(0.62,0.78),new T.MeshStandardMaterial({map:stemma,roughness:0.7}),_g1775()?-0.69:-0.35,1.85,-2.22);if(qS)qS.name='stemma1775';/* [giro 1775] lo stemma intero nel quadro */
@@ -13096,14 +13305,14 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
        costruzione (2,5 s). Rosso __CPM_NO_G1522 */
     let _Kf1522=null;
     const _primaF1522=(A)=>{try{const pkg=A&&A[0];if(!pkg||!alive||!_g1522()||typeof kitCG489!=='function')return A;const K=kitCG489(new Map());if(!K||!K._vesti573g)return A;_Kf1522=K;
-        const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};
-        const kitPres={shirt:'#262b36',shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'};
+        const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
+        const kitPres={stemma:club,shirt:'#262b36',shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'};
         return _pezzi1521((function*(){for(const kit of [kitCasa,kitPres]){const d=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:1.8});yield 1;if(!d)continue;K._applyHyperKit(d,kit,null);yield 1;yield* K._vesti573g(d,'tuta',kit);}})(),()=>alive,'firma').then(()=>A);}catch(_e){return A;}};
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(_primaF1522).then(([pkg])=>{if(!pkg||!alive){stato.errore=pkg?null:'pacchetto';return;}
       try{const clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||null;const cSed=clipDi('sit-to-stand'),cIdle=clipDi('idle');if(!cSed||!cIdle){stato.errore='clip';return;}
         const K=_Kf1522||((typeof kitCG489==='function')?kitCG489(new Map()):null);
-        const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};
-        const kitPres={shirt:'#262b36',shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'};
+        const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
+        const kitPres={stemma:club,shirt:'#262b36',shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'};
         const nuovo=(o)=>{const av=corpoCG23(pkg,{shirt:o.kit.shirt,shorts:o.kit.shorts,socks:o.kit.socks,altezza:o.alt});if(!av)return null;
           try{if(K)K._applyHyperKit(av,o.kit,null,o.num||undefined);}catch(_e){}
           try{if(K&&K._vesti573)K._vesti573(av,'tuta',o.kit);}catch(_e){}/* tuta di rappresentanza (l'abito del pacchetto e' quello «terribile», sostituito il 09/12) */
@@ -13122,6 +13331,11 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
         const zE=0.3,yE=DY+0.04;const lato=(u,l)=>{const v=new T.Vector3(l==='l'?0.2:-0.2,0,0);u.av.localToWorld(v);return v.x;};
         stato.ik.eroeL=_mano1019(E0.av,'l',new T.Vector3(lato(E0,'l'),yE,zE),[-0.2,0.16,1],[-1,0.55,0],[0.7,-1,-0.15],true);
         const xR=lato(E0,'r');stato.ik.eroeR=_mano1019(E0.av,'r',new T.Vector3(xR,yE+0.03,zE-0.02),[0.2,0.05,1],[1,0.9,0],[-0.7,-1,-0.15],true);_presa1019(E0.av,'r',1);/* la mano che scrive: appoggiata sul taglio del mignolo, dita chiuse sulla penna */
+        /* solo banco: la quota della pelle delle tre mani che posano, in tutti e due i bracci */
+        if(_g1882()){const t82=performance.now();try{const Y=DY+0.006;/* il sottomano in pelle */
+          for(const l of ['l','r']){const s=l==='l'?1:-1,tw=new T.Vector3(s*0.17,0,l==='l'?0.40:0.36);P0.av.localToWorld(tw);const p=_posaMano1882(P0.av,l,tw,[-s*0.42,0.15,1],[-s,0.12,0],[s*0.75,-1,-0.1],Y,0.42);if(p)_ombraMano1882(scene,p,Y,s*0.4);}
+          const p=_posaMano1882(E0.av,'l',new T.Vector3(lato(E0,'l'),0,zE+0.03),[-0.42,0.15,1],[-1,0.12,0],[0.7,-1,-0.15],Y,0.42);if(p)_ombraMano1882(scene,p,Y,Math.PI-0.4);}catch(_e){stato.err1882=String(_e&&_e.message||_e).slice(0,120);}stato.ms1882=Math.round(performance.now()-t82);}
+        if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{const f=(u,l)=>{const p=_pelleMano1882(u.av,l);return p&&{min:p.min-DY-0.006,q10:p.q10-DY-0.006,med:p.med-DY-0.006,pezzi:['hand','thumb','index','middle','ring','pinky'].map(z=>{const q=_pelleMano1882(u.av,l,z);return q&&+((q.min-DY-0.006)*1000).toFixed(0);})};};stato.mani1882={presL:f(P0,'l'),presR:f(P0,'r'),eroeL:f(E0,'l')};}catch(_e){}}
         fissa(P0);fissa(E0);E0.firmaX=xR;E0.zR=zE-0.02;E0.yR=yE+0.04;
         /* il foglio sotto la penna: la punta (2 cm oltre l'indice) cade a sinistra della linea della firma */
         E0.B=ossa(E0);P0.B=ossa(P0);
@@ -13400,7 +13614,7 @@ function _bordo1173(o){const {T,scene,homeHex,prato,chiome}=o;const W={pezzi:0,s
       const pi=new T.Mesh(new T.CylinderGeometry(0.025,0.03,0.1,8),scuro);pi.position.set(x,0.4,-0.2);ag(pi,g);}
     gS.dispose();const GS=new T.BufferGeometry();GS.setAttribute('position',new T.Float32BufferAttribute(P,3));GS.setAttribute('normal',new T.Float32BufferAttribute(N,3));
     ag(new T.Mesh(GS,new T.MeshPhongMaterial(_g1756()?{color:homeHex,shininess:46,specular:0x0b0b0b}:{color:homeHex,shininess:22,specular:0x161616})),g);W.sedili=6;
-    if(_g1756()){/* [giro 1756] lo stemma stampato sugli schienali e l'ombra della panchina sull'erba e sulla gomma */const ts=tela(128,128,(k,w,h)=>{k.clearRect(0,0,w,h);k.beginPath();k.moveTo(28,16);k.lineTo(100,16);k.lineTo(100,66);k.quadraticCurveTo(100,100,64,116);k.quadraticCurveTo(28,100,28,66);k.closePath();k.fillStyle=o.awayHex||'#ffffff';k.fill();k.lineWidth=6;k.strokeStyle='rgba(0,0,0,0.35)';k.stroke();k.fillStyle=homeHex;k.font="900 40px 'Barlow Condensed',Arial,sans-serif";k.textAlign='center';k.textBaseline='middle';k.fillText(o.sigla||'FC',64,60,60);});ts.encoding=T.sRGBEncoding;
+    if(_g1756()){/* [giro 1756] lo stemma stampato sugli schienali e l'ombra della panchina sull'erba e sulla gomma */const ts=tela(128,128,(k,w,h)=>{k.clearRect(0,0,w,h);if(o.club&&!(typeof window!=='undefined'&&window.__CPM_NO_G1838)){/* [giro 1838] */k.save();k.translate(16,11);k.scale(0.96,0.96);_disegna1838(k,o.club);k.restore();return;}k.beginPath();k.moveTo(28,16);k.lineTo(100,16);k.lineTo(100,66);k.quadraticCurveTo(100,100,64,116);k.quadraticCurveTo(28,100,28,66);k.closePath();k.fillStyle=o.awayHex||'#ffffff';k.fill();k.lineWidth=6;k.strokeStyle='rgba(0,0,0,0.35)';k.stroke();k.fillStyle=homeHex;k.font="900 40px 'Barlow Condensed',Arial,sans-serif";k.textAlign='center';k.textBaseline='middle';k.fillText(o.sigla||'FC',64,60,60);});ts.encoding=T.sRGBEncoding;
       const p=[],u=[],id=[];for(let i=0;i<6;i++){const x=-1.7+i*0.68,b=p.length/3;p.push(x-0.09,0.7,-0.208,x+0.09,0.7,-0.208,x+0.09,0.88,-0.232,x-0.09,0.88,-0.232);u.push(0,0,1,0,1,1,0,1);id.push(b,b+1,b+2,b,b+2,b+3);}const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(p,3));gg.setAttribute('uv',new T.Float32BufferAttribute(u,2));gg.setIndex(id);gg.computeVertexNormals();
       ag(new T.Mesh(gg,new T.MeshLambertMaterial({map:ts,transparent:true,depthWrite:false})),g);
       const to=tela(256,128,(k,w,h)=>{k.shadowColor='#000';k.shadowBlur=26;k.fillStyle='#000';k.shadowOffsetX=1000;k.fillRect(-1000+30,30,w-60,h-60);});const om=new T.Mesh(new T.PlaneGeometry(5.6,2.7),new T.MeshBasicMaterial({map:to,transparent:true,opacity:0.42,depthWrite:false}));om.rotation.x=-Math.PI/2;om.position.set(0.1,0.056,-0.1);ag(om,g);}/* plastica lucida: il riflesso sul guscio e' cio' che lo fa leggere come sedile */
@@ -13521,7 +13735,7 @@ function BordoCampoStage876({club=null,coachName="mister"}){
       const pm=new T.MeshStandardMaterial({map:pt,roughness:0.5});
       [[-1.3,0.2],[-0.9,-0.5],[2.9,0.9],[-2.2,-0.9]].forEach(([x,z])=>{const b=new T.Mesh(new T.SphereGeometry(0.11,20,14),pm);b.position.set(x,0.11,z);scene.add(b);});
       if(!_v1173){const sac=new T.Mesh(new T.SphereGeometry(0.32,12,10),new T.MeshStandardMaterial({color:0x1f2937,roughness:0.9}));sac.scale.set(1,0.7,1);sac.position.set(-1.6,0.22,-0.9);scene.add(sac);}}
-    if(_v1173){try{stato.bordo1173=_bordo1173({T,scene,homeHex,awayHex:(club&&club.c2)||'#ffffff',sigla:String((club&&club.a)||'FC').slice(0,3).toUpperCase(),prato:_pr1173,chiome:_ch1173});}catch(_e){try{console.warn('[CPM-1173]',_e&&_e.message);}catch(_ee){}}}
+    if(_v1173){try{stato.bordo1173=_bordo1173({T,scene,club,homeHex,awayHex:(club&&club.c2)||'#ffffff',sigla:String((club&&club.a)||'FC').slice(0,3).toUpperCase(),prato:_pr1173,chiome:_ch1173});}catch(_e){try{console.warn('[CPM-1173]',_e&&_e.message);}catch(_ee){}}}
     /* ── luci: le stesse del campo del ritiro di giorno (giro 489: cielo, sole, pannello dal lato della camera) ── */
     scene.add(new T.HemisphereLight(0xd8ecff,0x4f8038,0.85));
     {const s1=new T.DirectionalLight(0xfff3dc,0.95);s1.position.set(18,38,26);scene.add(s1);const f=new T.DirectionalLight(0xffffff,0.75);f.position.set(2,7,30);scene.add(f);}
@@ -13534,7 +13748,7 @@ function BordoCampoStage876({club=null,coachName="mister"}){
       try{const chiave=String(coachName||'mister');const sf=(typeof staff553==='function')?staff553(chiave,null):null;const m=sf&&sf.casaM;
         const alt=(m&&m.h)||1.78;const av=corpoCG23(pkg,{shirt:homeHex,shorts:homeHex,socks:homeHex,altezza:alt});if(!av)return;
         const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
-        const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};
+        const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
         try{if(K){K._applyHyperKit(av,{shirt:kitCasa.shirt||homeHex,shorts:kitCasa.shirt||homeHex,socks:kitCasa.shirt||homeHex,shoes:'#24262b',pattern:'solid'},null);const ab=K._vesti573&&K._vesti573(av,'tuta',kitCasa);stato.abito=(ab&&ab.abito)||'tuta';stato.vita=ab?{cintura:ab.cintura,pantaloni:ab.pantaloni,giacca:ab.giacca,chiusa:!!ab.vita876}:null;stato.ali=_ali957(av);/* [tuta 14/12] testimone dei colori della vita */}}catch(_e){}
         const ap=(m&&m.ap)||((typeof appearanceFromSeed==='function'&&typeof _slugVolto==='function')?appearanceFromSeed(hashStr('mister/'+_slugVolto(chiave))):null);
         try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:(ap&&ap.girth)||1});}catch(_e){}
@@ -13786,7 +14000,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const seme=Math.abs(hashStr(String((club&&club.id)||"x")+"|a883|"+gradino+"|"+stagione+"|"+nome));
     const R=n=>(((Math.imul((seme+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
-    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};
+    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
     const testo=(txt,w,h,bg,fg)=>{const c=document.createElement("canvas");c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
       g.fillStyle=fg;g.font="900 "+Math.round(c.height*0.5)+"px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(txt,c.width/2,c.height*0.54,c.width*0.92);
       return new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:new T.CanvasTexture(c),roughness:0.85}));};
@@ -13831,7 +14045,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null):Promise.resolve(null);
     const _pr2=(typeof loadGLB==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-clip-rohr.glb').catch(()=>null):Promise.resolve(null);
     let clipDi=()=>null;
-    const suona=(u,n,vel,t)=>{const c=clipDi(n)||clipDi('idle');if(!c)return null;try{u.mx.stopAllAction();}catch(_e){}const a=u.mx.clipAction(c);a.reset();a.play();a.timeScale=vel||1;a.time=t||0;u.clip=c.name;return a;};
+    const suona=(u,n,vel,t)=>{const c=clipDi(n)||clipDi('idle');if(!c)return null;try{u.mx.stopAllAction();}catch(_e){}const a=u.mx.clipAction(c);a.reset();a.play();a.timeScale=vel||1;a.time=t||0;u.clip=c.name;u.av.userData.clip1877=c.name;/* per il guardiano */return a;};
     const metti=(av,x,z,ry,clip,vel,t)=>{av.position.set(x,0,z);av.rotation.y=ry||0;scene.add(av);const u={av,mx:new T.AnimationMixer(av),om:ombra(x,z,1)};
       if(_g991()&&clipDi('idle')){try{suona(u,'idle',1,0);u.mx.update(0);const m=piedi(u);if(m!=null)u.suola=Math.abs(m);/* [giro 1744] col piede piatto la punta sta sopra il pavimento anche nella posa ferma */}catch(_e){}}/* [giro 991 · PO-1191] la suola della posa ferma = a terra */
       suona(u,clip,vel,t);uomini.push(u);return u;};
@@ -13849,7 +14063,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     /* [giro 1023] il capannello: P1023 = dove stanno mentre l'eroe firma (intorno a lui, mai in fila; il primo e' quello che riceve l'autografo),
        F1023 = la foto ricordo stretti intorno a lui; TEL1023 = chi ha il telefono in mano (filma, poi il selfie di gruppo) */
     const P1023=[[0.78,0.6],[-0.78,0.62],[1.12,0.12],[-1.18,-0.05],[0.52,-0.62],[-0.42,-0.78],[1.5,-0.72],[-1.52,-0.82]];
-    const F1023=[[-0.56,0.22],[0.56,0.22],[-1.08,0.02],[1.08,0.02],[-0.32,-0.46],[0.34,-0.48],[-0.86,-0.52],[0.9,-0.54]];
+    const F1023=[[_g1877()?-0.49:-0.56,0.22],[_g1877()?0.49:0.56,0.22],[_g1877()?-0.98:-1.08,0.02],[_g1877()?0.98:1.08,0.02],[-0.32,-0.46],[0.34,-0.48],[-0.86,-0.52],[0.9,-0.54]];
     const CL1023=['rohr-clapping-and-agree','rohr-standing-clapping','rohr-fist-up-cheering','rohr-clapping-and-agree','rohr-clap-twice-hand-up','rohr-fist-up-cheering','rohr-standing-clapping','rohr-fist-up-cheering'];/* niente selfie: la clip piega e torce il busto */
     const FE1023=['rohr-standing-clapping','rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-standing-clapping','rohr-clap-twice-hand-up','rohr-fist-up-cheering','rohr-clapping-hands-up','rohr-fist-up-cheering'],TEL1023=[2,5,7];
     /* [giro 1346 · PO-1573, coordinatore 22/12 «movimenti ripetuti uguali»] NELLA FOTO NESSUNO FA LA STESSA MOSSA DELL'EROE. Due tifosi della prima
@@ -13857,6 +14071,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
        nei fotogrammi in cui si muovono) eroe e quei due differivano di 1,1-1,2 gradi, cioe' tre copie in fila. Ora 0 e 3 fanno «applaude e annuisce»
        e «applaude due volte e alza la mano», e gli altri prendono clip diverse fra loro (il telefono del 5 ora e' alzato indicando, non nel pugno). Una clip sola per corpo, salvo i pugni col telefono dei due agli estremi (2 e 7). Rosso __CPM_NO_G1346. */
     if(!(typeof window!=='undefined'&&window.__CPM_NO_G1346)){FE1023[0]='rohr-clapping-and-agree';FE1023[3]='rohr-clap-twice-hand-up';FE1023[4]='rohr-swaying-arms';FE1023[5]='rohr-pointing-up-cheering';FE1023[6]='rohr-hands-up-swaying';}/* i telefoni alzati nel pugno */
+    if(_g1877()&&!(typeof window!=="undefined"&&window.__CPM_NO_G1346)){FE1023[2]='rohr-swaying-arms';FE1023[3]='rohr-fist-up-cheering';FE1023[4]='rohr-clapping-hands-up';FE1023[5]='rohr-clap-twice-hand-up';FE1023[6]='rohr-swaying-arms';}/* [giro 1877] nella foto nessuno tiene le mani davanti al viso, suo o del vicino (misurato clip per clip e posto per posto) */
     const TUTA1023=[homeHex,'#1f3a5f','#3b3b46',awayHex,'#7a1f2b','#2f4f3a',homeHex,'#8a6d3b'];
     const attacca=(av,osso,mesh,pos)=>{try{let b=null;av.traverse(o=>{if(!b&&o.isBone&&o.name===osso)b=o;});if(!b)return false;av.updateMatrixWorld(true);const ws=new T.Vector3();b.getWorldScale(ws);
       mesh.scale.set(mesh.scale.x/(ws.x||1),mesh.scale.y/(ws.y||1),mesh.scale.z/(ws.z||1));mesh.position.set(pos[0]/(ws.x||1),pos[1]/(ws.y||1),pos[2]/(ws.z||1));b.add(mesh);return true;}catch(_e){return false;}};
@@ -13873,8 +14088,8 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
           const g=new T.Group();const sc=new T.Mesh(new T.TorusGeometry(0.075,0.028,6,16),new T.MeshStandardMaterial({color:homeHex,roughness:0.95}));sc.rotation.x=Math.PI/2;g.add(sc);
           [-0.045,0.045].forEach((x,k)=>{const c=new T.Mesh(new T.BoxGeometry(0.06,0.3,0.018),new T.MeshStandardMaterial({color:k?awayHex:homeHex,roughness:0.95}));c.position.set(x,-0.17,0.075);g.add(c);});
           if(attacca(b,'neck_01',g,[0,0,0]))stato.sciarpe++;g.userData.sciarpa1023=true;}
-        if(TEL1023.indexOf(i)>=0){const tel=new T.Mesh(new T.BoxGeometry(0.075,0.15,0.012),new T.MeshStandardMaterial({color:0x15171c,roughness:0.35,metalness:0.4}));if(attacca(b,'hand_r',tel,[0,0.09,0.03]))stato.telefoni++;}
-        const f=P1023[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.3-f[1]),CL1023[i],0.75+R(70+i)*0.3,R(80+i)*2);u.i=i;bimbi.push(u);yield 1;}};
+        if(TEL1023.indexOf(i)>=0){const tel=new T.Mesh(new T.BoxGeometry(0.075,0.15,0.012),new T.MeshStandardMaterial({color:0x15171c,roughness:0.35,metalness:0.4}));if(attacca(b,'hand_r',tel,[0,0.09,0.03])){stato.telefoni++;b.userData.tel1877=tel;}}
+        const f=P1023[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.3-f[1]),CL1023[i],0.75+R(70+i)*0.3,R(80+i)*2);u.i=i;u.tel=b.userData.tel1877||null;delete b.userData.tel1877;bimbi.push(u);yield 1;}};
     const ATTESA=['idle','idle','idle','idle','idle','idle']/* in fila si aspetta fermi (le clip d'attesa con le braccia alzavano il viso verso la luce: pelle bimodale 0,81 / 1,2) */,FESTA=['rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-pointing-up-cheering','rohr-hands-up-swaying','rohr-clapping-hands-up','rohr-fist-up-cheering'];
     Promise.all([_pr,_pr2,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg,rohr])=>{if(!pkg||!alive)return;
       clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr&&(rohr.animations||[]).find(c=>c&&c.name===n))||null;
@@ -13919,7 +14134,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
         sposta(eroe,0,0,0);suona(eroe,CLIP_FOTO_EROE,0.9,0.2);tavolo991.forEach(m=>{m.visible=false;});stato.clipEroe.push(eroe.clip);
         if(_g1023()){sposta(eroe,0,0.15,0);bimbi.forEach((u,k)=>{const p=F1023[k%F1023.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.7);suona(u,FE1023[k%FE1023.length],0.8+R(120+k)*0.3,R(130+k)*1.5);});}
         else bimbi.forEach((u,k)=>{const p=FOTO[k%FOTO.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.6);suona(u,FESTA[k%FESTA.length],0.8+R(120+k)*0.3,R(130+k)*1.5);});}
-      if(stato.f1719)_togli1719(stato.f1719);for(const u of uomini){u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av),null,_petto1613(u.clip));}catch(_e){}}if(_g991())aTerra(u);}
+      if(stato.f1719)_togli1719(stato.f1719);for(const u of uomini){if(u.tel)_molla1877(u);u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av),null,_petto1613(u.clip));}catch(_e){}}if(_g991())aTerra(u);if(u.tel&&_g1877())_telefono1877(u,stato.w1877||(stato.w1877={}));}
       if(eroe&&stato.f1719){const w=stato.f1719;if(fase==='fila')_firma1719(eroe.av,scene,Math.max(0,el)/1000,w.pen,w);else{w.pen.visible=false;if(_g1023())_spalla1719(eroe.av,[['l',bimbi[1]],['r',bimbi[0]]],w);}}/* [giro 1719] */
       const C=CAM[fase],t0=fase==='fila'?0:FASE883,t1=fase==='fila'?FASE883:DURATA883,k=Math.max(0,Math.min(1,(el-t0)/(t1-t0))),e=k*k*(3-2*k);
       cam.position.set(C.a[0]+(C.b[0]-C.a[0])*e,C.a[1]+(C.b[1]-C.a[1])*e,C.a[2]+(C.b[2]-C.a[2])*e);cam.lookAt(C.g[0],C.g[1],C.g[2]);
