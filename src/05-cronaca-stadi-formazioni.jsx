@@ -400,6 +400,8 @@ const _MISS_TX={
    riga dell'esito. Deterministico: gesto, etichetta e seme della scena. */
 const _ALTO_OVL1165=["Alto sopra la traversa","Sopra la traversa","Alto!","Finisce in curva"];
 const _ALTO_TX1165=["🚀 Alto sopra la traversa!","😩 Troppo sotto il pallone: vola sopra la traversa.","😬 La conclusione si impenna e finisce alta.","💨 Sopra la traversa — non di molto."];
+/* [giro 1856 PO-2083] il tiro alto che un difensore ha deviato (decide il motore): la riga racconta la deviazione, non l'errore di chi tira */
+const _ALTO_DEV_TX1856=["🔀 La deviazione alza il pallone sopra la traversa.","🔀 Un tocco del difensore e il tiro si impenna oltre la traversa.","🔀 Deviato quanto basta: il pallone sorvola la traversa."];
 function altoFuori1165(type,variant,label,seed){
   if(typeof window!=='undefined'&&window.__CPM_NO_G1165B)return false;
   const L=String(label||"").toLowerCase(),v=String(variant||"");let p=0;

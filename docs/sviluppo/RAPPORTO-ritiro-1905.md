@@ -101,3 +101,57 @@ Nessuna foto nuova: cambia solo quale variante esce in ciascuna stagione, le sce
   Si ripetono in modo normale (5-8 decimi diversi su 10, il caso atteso e' ~6,5) tranne uno:
   **controfferta di ingaggio** (src/18 «counter», `<0,62`): stesso sì/no ogni stagione per club
   (milan n×9, realmadrid S×10, juventus S×10, psg n×10). Mercato: passato al coordinatore, non toccato.
+
+### Giro 1913, seconda parte — le tre correzioni accese (scelte di Antonio 24/12 12:38)
+
+Schede del thread: «Sì, per tutti dalle prossime partite» (meteo + stile del mister di prima) e «Sì, per tutti dalle
+prossime trattative» (controfferta). `VARIO1913` in src/08 (`_g1913`, `_seme1913`; prova `window.__CPM_G1913="nessuno"`
+= gioco di prima). Misurato col guardiano `npm run meteo-1913` (verde + rosso visto):
+- meteo: stesso tempo dell'anno prima 83,3% → 12,7%, pioggia 12,2% → 9,6%;
+- mister di prima: 2 → 5 stili su 10 stagioni;
+- controfferta: club che cambiano risposta 5/10 → 10/10, quota del sì 43% → 47% (la soglia 0,62 è invariata: il 43%
+  di oggi viene dal primo numero di xorshift su questi semi).
+Nulla si salva: le partite già giocate restano com'erano. impulsi-775 T0 confronta ora col seme mescolato.
+Verdi: meteo-1913, impulsi-775, esordio-912, semi-1912, test:logic (81), save-compat (15).
+Non girati: gate, partita-vera, career-critical.
+
+## Giro 1914 (PO-2141): scene 3D fuori partita su altri schermi
+
+Mandato: fotografare le scene 3D fuori dalla partita a 360×640, 412×915, tablet (820×1180 / 1180×820) e in orizzontale (915×412);
+cercare persone tagliate, testi sopra i visi, tasti sopra la scena, scene lontane o con bordi vuoti; correggere senza toccare 384×758.
+
+**Misura** (sonda `tests/visual/inquadra-1914.mjs`: corpi accesi, tempo virtuale fermo, stessa scena a tutte le misure; `CPM_INV=1`
+monta anche titolo, frase e «Salta» veri):
+- In verticale e su tablet nessuna scena taglia più persone che a 384. Unica eccezione: la firma a 412×915 perde una testa (scena del
+  cantiere «Arricchire gli ambienti 3D fuori dal campo», lasciata a loro).
+- Nessun viso coperto da titolo, frase o «Salta» (controllo con `elementFromPoint`: non vede gli strati senza puntatore, da rifare coi
+  rettangoli dei testi).
+- **In orizzontale** le scene tenevano il campo verticale pensato per il telefono in piedi: campo orizzontale 78-89°, persone in una
+  striscia larga 11-36% dello schermo con i lati vuoti.
+
+**Correzione** (`_oriz1914`, src/16, dentro l'involucro `_velo1029` del disegno): solo se lo schermo è più largo che alto e la scena lo
+chiede (`scene.userData.oriz1914`), il campo orizzontale si limita al tetto della scena per quel solo disegno, poi torna com'era.
+Tetti: galà 75 · spot/ospedale/scuola 72 · autografi 60 · infermeria 58. Esclusi: presentazione (la fila parte dal 4% del bordo),
+parata e spogliatoio (si taglierebbero persone); firma, sala stampa e ufficio sono dell'altro cantiere.
+
+| 915×412 | altezza persona prima → dopo | larghezza gruppo prima → dopo | tagliate (anche 10 s dopo) |
+|---|---|---|---|
+| galà | 0,467 → 0,574 | 0,47 → 0,58 | 0 |
+| galà vincitore | 0,206 → 0,254 | 0,22 → 0,26 | 0 |
+| spot | 0,433 → 0,487 | 0,16 → 0,18 | 0 |
+| ospedale | 0,330 → 0,367 | 0,14 → 0,16 | 0 (col tetto 66 il bimbo seduto usciva in basso: 72) |
+| scuola | 0,278 → 0,307 | 0,18 → 0,20 | 0 |
+| infermeria | 0,368 → 0,663 | 0,17 → 0,31 | 0 |
+| fisioterapia | 0,340 → 0,612 | 0,19 → 0,33 | 0 |
+| autografi | 0,397 → 0,569 | 0,36 → 0,50 | 0 |
+
+384×758, 360×640 e 820×1180: nessun cambiamento (il tetto non si applica). 1180×820: solo infermeria/fisio, 0,415 → 0,434, 0 tagliate.
+Foto prima/dopo: `giri/ritiro-1905/orizzontale-prima-dopo.jpg`.
+
+**Guardiano** `npm run orizzontale-1914` (A verticale invariato, B tetto applicato, C campo rimesso dopo un disegno vero, D tetti nel
+sorgente), rosso `__CPM_NO_G1914`. Verdi: orizzontale-1914 (verde + rosso visto), test:logic 81, impegni-863, infermeria-1029,
+autografi-883, gala-1029, check-src. `lampeggi-1241` rosso sul pullman (14 coppie) **anche col rimedio spento**: non dipende da questo
+giro. Non girati: gate, partita-vera (partita non toccata: l'involucro restituisce subito il disegno se la scena non ha la bandiera).
+
+Restano: firma a 412×915 (altro cantiere); controllo «testi sopra i visi» coi rettangoli dei testi; spogliatoio e parata in orizzontale;
+gruppo dell'ospedale spostato di lato in orizzontale; lati neri del galà vincitore in orizzontale.

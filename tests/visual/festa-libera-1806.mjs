@@ -1,6 +1,6 @@
 // [giro 1806 PO-2033] NESSUNO DAVANTI ALL'OBIETTIVO NEL PRIMO PIANO DELL'ESULTANZA. Scene forzate a passo fisso (film-1700.mjs, corpi accesi, 412 px, esito gol, 9 s): sei gol di fila sulla stessa partita,
 // lo stesso ordine nei due bracci (le posizioni di partenza dipendono dalla scena prima). In ogni fotogramma del primo piano, quota di 15 punti dell'eroe coperta da un altro corpo disegnato (cilindro 0,34 u, alto 1,85).
-// Verde: fotogrammi coperti almeno per il 30% <= 4% del totale (misurato 1,6-2%). Rosso (__CPM_NO_G1806): >= 7% (misurato 10-12%).
+// Dal giro 1978 il passaggio si provoca (__CPM_OST1806: un avversario attraversa la vista a ogni gol), prima il rosso dipendeva dal caso. Verde: fotogrammi coperti almeno per il 30% <= 4% del totale (misurato 1,6-2%). Rosso (__CPM_NO_G1806): >= 7% (misurato 10-12%).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -9,7 +9,7 @@ const SCENE = ['76', '80', '82', '109', '117', '142'];
 const film = (gi, rosso) => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'fl1806-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: gi, CPM_AZ: 0,
-    CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: '9', CPM_FLAGS: rosso ? '__CPM_NO_G1806' : '' } });
+    CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: '9', CPM_FLAGS: '__CPM_VG1977=0,__CPM_OST1806' + (rosso ? ',__CPM_NO_G1806' : '') /* giro 1977: ripresa fissa, qui si giudica solo il corridoio */ } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); });
 });
 const dentro = p => !!p && p[2] < 1 && Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1;

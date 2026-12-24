@@ -5,7 +5,8 @@
    Verde: mediana dei corpi >= VERDE su maglia e pantaloncini. Rosso FL=__CPM_NO_G1741: <= ROSSO. Meno di 6 corpi = non giudicato. */
 import { startServer, launchBrowser, apriPartita780, sleep } from './lib/harness.mjs';
 const VERDE = 1.5, ROSSO = 1.5; /* giro 1741, 13 corpi: verde 2,65% e 2,54% · rosso 0,87% e 0,84%. [giro 1790] rimisurato coi corpi del 1749: verde 2,81% e 1,84% · rosso 1,18-1,26% e 0,81%: una linea sola in mezzo ai due bracci */
-const FLAG = (process.env.FL || '').split(',').filter(Boolean), ATTESO_ROSSO = FLAG.includes('__CPM_NO_G1741');
+/* [giro 1843] lo stemma sul petto (giro 1838) contava come pieghe e il rosso non riproduceva piu' (2,35-2,44%): qui si misura solo la luce sulla stoffa, quindi e' spento nei due bracci; soglie uguali */
+const FLAG = (process.env.FL || '').split(',').filter(Boolean).concat('__CPM_NO_G1838'), ATTESO_ROSSO = FLAG.includes('__CPM_NO_G1741');
 const srv = await startServer(), b = await launchBrowser();
 async function scena(SC) {
   const prepara = p => p.addInitScript(f => { window.__CPM_GLB = true; window.__CPM_CER_HOLD = 1; window.__CPM_TOD = 'day'; const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv); const O = T.WebGLRenderer; const N = function (o) { const rr = new O(o); const r0 = rr.render.bind(rr); rr.render = (s, c) => { if (s && s.isScene && c && c.isPerspectiveCamera) { window.__RR = rr; window.__SC = s; } return r0(s, c); }; return rr; }; N.prototype = O.prototype; T.WebGLRenderer = N; }, 5); for (const k of f) window[k] = 1; window.__CPM_NO_G1742 = 1; /* [giro 1790] dal 1742 righe e numeri li disegna lo shader: togliere la trama non li toglieva piu' e il contrasto (18%) era quello delle righe, non delle pieghe */ }, FLAG);
