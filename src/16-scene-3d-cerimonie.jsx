@@ -3583,9 +3583,53 @@ function _saluto225(av,cal){try{const T=THREE,B={};
       S.q.setFromAxisAngle(ax,ang);ruota(B.hand_r,S.q);}
     /* (4) il polso segue l'ondeggio in ritardo (pochi gradi) */
     S.q.setFromAxisAngle(S.fwd,-0.10*Math.sin((t||0)*Math.PI*2*1.25-0.9)*w);ruota(B.hand_r,S.q);};}catch(_e){return null;}}
+/* [giro 1718 · PO-1945] L'APPOGGIO DEI PIEDI. MISURATO (piedi-1716, serata di presentazione): a passo pieno la scarpa a terra sta ferma, ma quando
+   il cammino si spegne nella posa ferma (e quando si riaccende) i due piedi si spostavano INSIEME, strisciando sull'erba fino a 1,9 m/s, e la suola
+   stava 3 cm sotto il prato. Qui: 1) la suola vera (vertici della scarpa) sta alla quota che ha da fermo; 2) un piede a terra resta dove poggia
+   (anca e ginocchio lo raggiungono); se la posa lo vuole altrove ci va con un passetto alzandosi, e solo se l'altro e' fermo.
+   `disfa()` in testa al fotogramma (la clip in pausa non riscrive le ossa), `posa(dt,mosso)` per ultima. Rosso __CPM_NO_G1718. */
+const _g1718=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1718);
+function _suole1718(av,quante){const T=THREE,v=new T.Vector3(),L=[[],[]];av.updateMatrixWorld(true);av.traverse(m=>{if(!m.isSkinnedMesh||!m.visible)return;const g=m.geometry,sk=g.attributes.skinIndex,w=g.attributes.skinWeight,B=m.skeleton.bones;if(!sk||!w)return;
+    for(let i=0;i<g.attributes.position.count;i++){const p=[w.getX(i),w.getY(i),w.getZ(i),w.getW(i)],j=[sk.getX(i),sk.getY(i),sk.getZ(i),sk.getW(i)];let k=0;for(let a=1;a<4;a++)if(p[a]>p[k])k=a;const n=(B[j[k]]&&B[j[k]].name)||'';if(!/^(foot|ball)_[lr]$/.test(n))continue;
+      m.boneTransform(i,v.fromBufferAttribute(g.attributes.position,i));m.localToWorld(v);L[/_l$/.test(n)?0:1].push([m,i,v.y]);}});
+  if(L[0].length<8||L[1].length<8)return null;const scelti=L.map(l=>{l.sort((a,b)=>a[2]-b[2]);const q=l.slice(0,Math.max(quante,Math.floor(l.length*0.3))),o=[];for(let k=0;k<quante;k++)o.push(q[Math.floor(k*q.length/quante)]);return o;});
+  return (lato,W)=>{let lo=1e9,j=0;for(const [m,i] of scelti[lato]){m.boneTransform(i,v.fromBufferAttribute(m.geometry.attributes.position,i));m.localToWorld(v);if(W){W[3*j]=v.x;W[3*j+1]=v.y;W[3*j+2]=v.z;}if(v.y<lo){lo=v.y;if(W)W.basso=j;}j++;}return lo;};}
+/* opzioni: terra = quota del prato (invece della suola da fermo) · corsa = i piedi si staccano senza aspettarsi (chi corre ha la fase di volo) ·
+   soglia = metri di scarto oltre i quali il piede fa il passetto */
+function _appoggio1718(av,opt){try{if(!_g1718())return null;const T=THREE,B={},O=opt||{},SO=O.soglia||0.055;av.traverse(o=>{if(o.isBone&&/^(thigh|calf|foot)_[lr]$/.test(o.name))B[o.name]=o;});
+  const suola=_suole1718(av,20);if(!suola||['l','r'].some(k=>!B['thigh_'+k]||!B['calf_'+k]||!B['foot_'+k]))return null;
+  const U=(()=>{const a=new T.Vector3(),b=new T.Vector3();return B.thigh_l.getWorldPosition(a).distanceTo(B.foot_l.getWorldPosition(b))/0.82;})();/* metri veri: la gamba di un uomo di 1,80 */
+  const G=[0,1].map(l=>{const k=l?'r':'l',o=[B['thigh_'+k],B['calf_'+k],B['foot_'+k]];return{l,o,q0:O.terra!=null?O.terra:suola(l),pre:o.map(()=>new T.Quaternion()),fatto:false,fermo:false,ox:0,oz:0,passo:null,su:0,W:new Float32Array(60),W0:null};});
+  const h=new T.Vector3(),k=new T.Vector3(),a=new T.Vector3(),t=new T.Vector3(),d1=new T.Vector3(),d2=new T.Vector3(),as=new T.Vector3(),n=new T.Vector3(),Q=new T.Quaternion(),P=new T.Quaternion(),W=new T.Quaternion();
+  const ruota=(b,q)=>{b.getWorldQuaternion(W).normalize();b.parent.getWorldQuaternion(P).normalize();b.quaternion.copy(P.invert().multiply(W.premultiply(q)));b.updateMatrixWorld(true);};
+  /* la caviglia nel punto t: prima il ginocchio (angolo dal lato lungo), poi la coscia; il piede tiene il suo orientamento */
+  const ik=(p)=>{const [H,K,A]=p.o;H.getWorldPosition(h);K.getWorldPosition(k);A.getWorldPosition(a);const fw=A.getWorldQuaternion(new T.Quaternion()).normalize();const l1=h.distanceTo(k),l2=k.distanceTo(a),d=Math.max(Math.abs(l1-l2)+1e-3,Math.min((l1+l2)*0.9995,h.distanceTo(t)));
+    d1.subVectors(h,k).normalize();d2.subVectors(a,k).normalize();const ora=Math.acos(Math.max(-1,Math.min(1,d1.dot(d2)))),vuo=Math.acos(Math.max(-1,Math.min(1,(l1*l1+l2*l2-d*d)/(2*l1*l2))));n.crossVectors(d1,d2);
+    if(n.length()<1e-3){n.set(1,0,0).applyQuaternion(av.getWorldQuaternion(Q));}n.normalize();ruota(K,Q.setFromAxisAngle(n,vuo-ora));A.getWorldPosition(a);d1.subVectors(a,h).normalize();d2.subVectors(t,h).normalize();ruota(H,Q.setFromUnitVectors(d1,d2));
+    A.parent.getWorldQuaternion(P).normalize();A.quaternion.copy(P.invert().multiply(fw));A.updateMatrixWorld(true);};
+  return{U,G,disfa(){for(const p of G)if(p.fatto){p.o.forEach((b,i)=>b.quaternion.copy(p.pre[i]));p.fatto=false;}},
+    /* quota: quanto il corpo deve scendere (o salire) perche' la suola piu' bassa stia dove sta da fermo */
+    quota(){av.updateMatrixWorld(true);return Math.min(suola(0)-G[0].q0,suola(1)-G[1].q0);},
+    /* ox, oz = scarto fra il piede mostrato e quello della clip. A terra lo scarto cresce di quanto il punto di suola che TOCCA si e' spostato nella
+       posa dal fotogramma prima: il piede rotola da tallone a punta senza strisciare */
+    posa(dt){av.updateMatrixWorld(true);{const e=av.matrixWorld.elements,x=e[12],z=e[14];if(this.x0!=null&&Math.hypot(x-this.x0,z-this.z0)>0.4*U)for(const p of G){p.W0=null;p.nato=false;p.ox=p.oz=p.su=0;p.passo=null;p.fermo=false;}this.x0=x;this.z0=z;}/* un salto di scena non e' un passo */
+      for(const p of G){p.o[2].getWorldPosition(a);p.ax=a.x;p.ay=a.y;p.az=a.z;const W=p.W0||new Float32Array(60);p.W0=p.nato?p.W:null;p.nato=true;p.W=W;p.alto=(suola(p.l,W)-p.q0)/U;}
+      for(const p of G){const al=G[1-p.l];if(p.passo&&p.alto>0.03){/* la clip sta gia' alzando questo piede: il passetto diventa il passo vero */p.passo=null;p.fermo=false;}if(p.passo){const s=p.passo;s.t+=dt/0.26;const e=Math.min(1,s.t),m=1-e*e*(3-2*e);p.ox=s.x*m;p.oz=s.z*m;p.su=Math.sin(Math.PI*e)*0.045*U-Math.max(-0.02,Math.min(0.06,p.alto))*U*(1-Math.sin(Math.PI*e));if(e>=1){p.passo=null;p.fermo=true;}continue;}
+        const D0=Math.hypot(p.ox,p.oz)/U;p.su=0;if(p.alto>0.022&&(O.corsa||!p.fermo||(al.fermo&&!al.passo)||D0>0.40)){/* in volo: lo scarto si riassorbe per aria; un piede si stacca solo se l'altro e' a terra */p.fermo=false;const c=Math.exp(-dt*11);p.ox*=c;p.oz*=c;continue;}
+        if(!p.fermo){p.fermo=true;continue;}
+        p.su=-Math.max(-0.02,Math.min(0.06,p.alto))*U;if(p.W0){const j=3*p.W.basso;p.ox-=p.W[j]-p.W0[j];p.oz-=p.W[j+2]-p.W0[j+2];}
+        const D=Math.hypot(p.ox,p.oz)/U;if(D>(this.va?0.20:SO)&&!al.passo&&al.alto<0.022&&(al.fermo||D>0.20)){p.passo={t:0,x:p.ox,z:p.oz};p.fermo=false;}}
+      for(const p of G){if(Math.hypot(p.ox,p.oz)<1e-4&&Math.abs(p.su)<1e-4)continue;p.o.forEach((b,i)=>p.pre[i].copy(b.quaternion));p.fatto=true;t.set(p.ax+p.ox,p.ay+p.su,p.az+p.oz);ik(p);}}};}catch(_e){return null;}}
 /* IL CAMMINO: la clip walk del pacchetto in pausa, il tempo lo decide la DISTANZA percorsa (un ciclo = passo misurato sulla clip: quanto
    arretra il piede d'appoggio), avanti e indietro; peso della clip in dissolvenza alla partenza e all'arrivo; a ogni fotogramma il corpo
    si appoggia (il punto piu' basso fra punte e caviglie alla sua quota di riposo). */
+/* [giro 1718] metri al secondo del piede d'appoggio in una clip di corsa sul posto (la clip gira da sola su un mixer suo) */
+function _passoClip1718(av,clip){try{const T=THREE,mx=new T.AnimationMixer(av),act=mx.clipAction(clip),v=new T.Vector3(),q=new T.Quaternion(),B=[];av.traverse(o=>{if(o.isBone&&/^ball_[lr]$/.test(o.name))B.push(o);});if(B.length<2)return 0;
+  const ini=[];av.traverse(o=>{if(o.isBone)ini.push([o,o.quaternion.clone(),o.position.clone()]);});act.play();const K=40,tab=[];av.getWorldQuaternion(q).invert();const o0=av.getWorldPosition(new T.Vector3());
+  for(let k=0;k<K;k++){act.time=clip.duration*k/K;mx.update(0);av.updateMatrixWorld(true);tab.push(B.map(b=>{b.getWorldPosition(v).sub(o0).applyQuaternion(q);return[v.y,v.z];}));}
+  mx.stopAllAction();mx.uncacheRoot(av);for(const [o,a,b] of ini){o.quaternion.copy(a);o.position.copy(b);}av.updateMatrixWorld(true);
+  const lo=Math.min(...tab.flat().map(x=>x[0])),V=[];for(let k=0;k<K;k++)for(const l of [0,1]){const a=tab[k][l],b=tab[(k+1)%K][l];if(a[0]<lo+0.035&&b[0]<lo+0.035&&a[1]>b[1])V.push((a[1]-b[1])/(clip.duration/K));}
+  V.sort((a,b)=>a-b);return V.length>3?V[V.length>>1]:0;}catch(_e){return 0;}}
 function _cammino225(av,mx,idleAct,walkClip){try{const T=THREE;if(!av||!mx||!idleAct||!walkClip)return null;
   const B={};av.traverse(o=>{if(o.isBone&&/^(foot_[lr]|ball_[lr])$/.test(o.name))B[o.name]=o;});if(!B.foot_l||!B.foot_r||!B.ball_l||!B.ball_r)return null;
   const v=new T.Vector3(),wy=b=>b.getWorldPosition(v).y,wz=b=>b.getWorldPosition(v).z;
@@ -3595,20 +3639,25 @@ function _cammino225(av,mx,idleAct,walkClip){try{const T=THREE;if(!av||!mx||!idl
   const K=48,dur=walkClip.duration,tab=[];idleAct.setEffectiveWeight(0);act.setEffectiveWeight(1);
   for(let k=0;k<K;k++){act.time=dur*k/K;mx.update(0);av.updateMatrixWorld(true);
     tab.push({bl:wy(B.ball_l),br:wy(B.ball_r),zl:wz(B.ball_l)-z0,zr:wz(B.ball_r)-z0});}
-  let Dc=0,f0=0,dm=1e9,zmax=1e-6;
-  for(let k=0;k<K;k++){const a=tab[k],b=tab[(k+1)%K],sin=a.bl<=a.br;Dc+=Math.max(0,sin?(a.zl-b.zl):(a.zr-b.zr));
+  let Dc=0,f0=0,dm=1e9,zmax=1e-6;const cum=[0];/* [giro 1718 · PO-1945] strada fatta dal piede d'appoggio fino al campione k */
+  for(let k=0;k<K;k++){const a=tab[k],b=tab[(k+1)%K],sin=a.bl<=a.br;if(k)cum.push(Dc);Dc+=Math.max(0,sin?(a.zl-b.zl):(a.zr-b.zr));
     const d=Math.abs(a.zl-a.zr);if(d<dm){dm=d;f0=k/K;}zmax=Math.max(zmax,d);}
   act.setEffectiveWeight(0);idleAct.setEffectiveWeight(1);act.time=dur*f0;mx.update(0);av.updateMatrixWorld(true);
   if(!(Dc>0.4&&Dc<3.5))return null;
-  const st={Dc,f0,fase:f0,ww:0,v:0,osc:0,z:z0,rip,y0,act,idleAct,dur,
+  /* [giro 1718 · PO-1945] IL PIEDE D'APPOGGIO NON STRISCIA. La fase avanzava in proporzione alla strada, ma nella clip il piede a terra non arretra a
+     velocita' costante: per tratti il corpo andava piu' forte del passo e la scarpa scivolava. Ora la fase si legge dalla strada vera del piede. */
+  const _si1718=_g1718();let _ap1718=null;/* nasce al primo fotogramma da fermo: qui il corpo non ha ancora la sua corporatura, e le quote di riposo lette adesso tenevano la suola 3 cm sotto il prato */cum.push(Dc);
+  const strada=f=>{const x=f*K,k=Math.min(K-1,Math.floor(x));return cum[k]+(cum[k+1]-cum[k])*(x-k);},faseDi=d=>{d=((d%Dc)+Dc)%Dc;let k=0;while(k<K-1&&cum[k+1]<=d)k++;const L=cum[k+1]-cum[k];return Math.min(0.99999,(k+(L>1e-6?(d-cum[k])/L:0))/K);};
+  const st={ap:null,Dc,f0,fase:f0,ww:0,v:0,osc:0,z:z0,rip,y0,act,idleAct,dur,
     /* un passo del tick: porta z verso tz camminando. Va chiamato PRIMA del mixer. */
     passo(tz,dt){const dz=tz-av.position.z,ad=Math.abs(dz),vmax=Dc/dur;
-      if(ad>0.004){const sg=dz>0?1:-1;st.v=Math.min(vmax,st.v+3.6*dt,Math.sqrt(2*2.4*ad)+0.12);const m=Math.min(ad,st.v*dt);av.position.z+=sg*m;st.fase=((st.fase+sg*m/Dc)%1+1)%1;}else{st.v=0;}
+      if(ad>0.004){const sg=dz>0?1:-1;st.v=Math.min(vmax,st.v+3.6*dt,Math.sqrt(2*2.4*ad)+0.12);const m=Math.min(ad,st.v*dt);av.position.z+=sg*m;st.fase=_si1718?faseDi(strada(st.fase)+sg*m):((st.fase+sg*m/Dc)%1+1)%1;}else{st.v=0;}
       const vuole=ad>0.10?1:0;st.ww+=(vuole-st.ww)*Math.min(1,dt*(vuole?9:6));if(!vuole&&st.ww<0.004){st.ww=0;if(ad<=0.004)st.fase=f0;}
       act.time=dur*st.fase;act.setEffectiveWeight(st.ww);idleAct.setEffectiveWeight(1-st.ww);
       const fk=st.fase*K,k0=Math.floor(fk)%K,k1=(k0+1)%K,fr=fk-Math.floor(fk),q0=tab[k0],q1=tab[k1];st.osc=st.ww*((q0.zr-q0.zl)*(1-fr)+(q1.zr-q1.zl)*fr)/zmax;return st.ww;},/* interpolata: niente gradini nell'oscillazione delle braccia */
     /* appoggio: DOPO clip e pose */
-    terra(){if(!(st.ww>0)){if(av.position.y!==y0)av.position.y=y0;return;}av.updateMatrixWorld(true);
+    terra(dt){if(_si1718&&!_ap1718){/* le quote di riposo si leggono dalla posa ferma INTERA: la corporatura la scrive la vita della fila, non la clip */const w=st.ww,vi=av.userData.vita142,pesa=x=>{act.setEffectiveWeight(x);idleAct.setEffectiveWeight(1-x);mx.update(0);if(vi)vi(0,x);};av.position.y=y0;pesa(0);_ap1718=st.ap=_appoggio1718(av)||{disfa(){},quota(){return 0;},posa(){}};if(w>0)pesa(w);}
+      if(_ap1718){av.position.y=y0;if(st.ww>0)av.position.y=y0-_ap1718.quota()*Math.min(1,st.ww*4);_ap1718.va=st.ww>0.3;/* chi cammina corregge col passo della clip, non con un passetto in piu' */_ap1718.posa(dt||0.016);return;}if(!(st.ww>0)){if(av.position.y!==y0)av.position.y=y0;return;}av.updateMatrixWorld(true);
       const low=Math.min(wy(B.ball_l)-rip.ball,wy(B.ball_r)-rip.ball,wy(B.foot_l)-rip.foot,wy(B.foot_r)-rip.foot);
       av.position.y=y0+((av.position.y-low)-y0)*st.ww;}};
   return st;}catch(_e){return null;}}
@@ -4177,6 +4226,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
       if(_t225){const _no192c=!!(typeof window!=='undefined'&&window.__CPM_NO_G192C);const _len256=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_LENTO256>0&&window.__CPM_LENTO256<=1)?+window.__CPM_LENTO256:1;
         for(let i=0;i<men.length;i++){const m=men[i],cm=m.userData.cam225,S=m.userData.st225||(m.userData.st225={lin:0,ts:0,fatto:false,w:0,ww:0});
           if(m.userData.ris256){try{m.userData.ris256(0);}catch(_e){}}/* [giro 256] IN TESTA al fotogramma, prima di ogni altra posa (misurato: il primo passaggio della regola delle spalle lavorava sulla posa gia' risolta del fotogramma prima e l'omero oscillava di 20 gradi a fotogramma): via cio' che la risoluzione della cerniera ha scritto */
+          if(cm&&cm.ap)cm.ap.disfa();/* [giro 1718] in testa: via le gambe portate all'appoggio */
           const mio=called&&i===pi;if(!mio){S.fatto=false;S.ts=0;}
           const zA=LZ+(cm?cm.Dc:1.35);let tz=LZ,goal=0;
           const c240=m.userData.sal240||null,fin240=c240?Math.min(c240.dur-RAMPA240,2.90-RAMPA240):2.05;/* [giro 240] con la clip il braccio e' giu' a 2,90 s come nel giro 225 (2,05 + 0,85): il chiamato torna in fila entro i 6 s di scena che giudica presentazione-142. La clip e' un applauso continuo: se ne usa il primo tratto */
@@ -4197,7 +4247,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
           if(!_no192c){try{_posa192(m,i,0,cm?cm.osc:0,_g261?2:0);}catch(_e){}}
           if(u.sal240){try{u.sal240.applica(S.w,S.ts);if(S.w>0&&typeof _spalle146==='function')_spalleRampa261(m,S.lin,_g1618()?_petto1613(u.sal240.nome):0);}catch(_e){}if(u.ris256){try{u.ris256(S.w);}catch(_e){}}/* [giro 256] il gomito torna una cerniera, a ossa ferme (chiamata anche a peso 0: rimette a posto cio' che ha scritto) */}/* [giro 240 PO-499] clip Rohr, poi la regola delle spalle */
           else if(S.w>0&&u.sal225){try{u.sal225(S.w,S.ts);}catch(_e){}}
-          if(cm)cm.terra();}
+          if(cm)cm.terra(dt);}
         _w144=(called&&men[pi]&&men[pi].userData.st225)?men[pi].userData.st225.w:0;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_PRES142)window.__CPM_PRES142.ts240=(called&&men[pi]&&men[pi].userData.st225)?men[pi].userData.st225.ts:0;}catch(_e){}
         /* la pelle sulla testa: la mappa dei capelli puo' arrivare dopo e sostituire il materiale (cgCapelli142) */
         if((t225.fot%20)===0||(_g240()&&t225.fot<90))for(let i=0;i<men.length;i++){const u=men[i].userData;if(u.fig225&&u.fig225.p){/* [giro 240] nei primi fotogrammi a ogni giro: la testa non resta senza tinta mentre arrivano le mappe dei capelli */if(_g240()&&u.lin225)_pelle225(men[i],u.fig225.p,true,resa240('serata'),true,ESP240,u.fig225.k);else _pelle225(men[i],u.fig225.p,!!u.lin225);}}
@@ -8913,6 +8963,10 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       if(!G.gira1003||(fot%3)===0){const dm=Math.atan2(m.av.position.x-a.position.x,m.av.position.z-a.position.z)-a.rotation.y,dc=Math.atan2(cam.position.x-a.position.x,cam.position.z-a.position.z)-a.rotation.y;const g=x=>+Math.abs(Math.atan2(Math.sin(x),Math.cos(x))*180/Math.PI).toFixed(1);
         G.gira1003={on:GM1003.on,k:+GM1003.k.toFixed(2),corpo:g(dm),cam:g(dc),s:+s.toFixed(2)};}};
     const sm879=(x)=>{const k=Math.min(1,Math.max(0,x));return k*k*(3-2*k);};
+    /* [giro 1718 · PO-1945] CHI SI ALZA VIENE AVANTI SOPRA I SUOI PIEDI. Misurato: la clip sit-to-stand ha il bacino inchiodato al sedile e tira
+       indietro i piedi di 45 cm: l'eroe finiva in piedi dentro la panca e dentro gli scarpini. Il punto medio dei piedi resta quello di chi sta seduto. */
+    const ALZATA17=(u)=>{if(!_g1718()||!u.B||!u.B.foot_l||!u.B.foot_r||!u.cur||u.w858)return;const c=u.cur.getClip().name.replace(/-sopra1026$/,'');u.av.updateMatrixWorld(true);const l=u.B.foot_l.getWorldPosition(_v),x0=l.x,z0=l.z,q=u.B.foot_r.getWorldPosition(_v),x=(x0+q.x)/2,z=(z0+q.z)/2;
+      if(!alzato||!u.anc17){if(!alzato||c==='sit-to-stand')u.anc17={x,z};return;}if(c!=='sit-to-stand'&&c!=='idle')return;u.av.position.x+=u.anc17.x-x;u.av.position.z+=u.anc17.z-z;};
     const alza858=(u)=>{if(D){/* [giro 879] a testa bassa finche' il capitano non parla, poi lo guardano; tu, se taci, la riabbassi */let k=1-sm879((G.tScena-TT.cap)/0.8);
         if(u===S.eroe&&sceltaRef.current==='taci')k=Math.max(k,sm879((G.tScena-TT.scelta)/0.8));u.k858=k;return;}
       if(!c858){u.k858=1;return;}const k=Math.min(1,Math.max(0,(G.tScena-TT.mister)/0.8));u.k858=k>=1?0:1-k*k*(3-2*k);};/* [giro 858] alla voce del mister i due chini alzano la testa per ascoltarlo (0,8 s): il viso torna in vista */
@@ -9003,16 +9057,19 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
           const w=u.w858,t=s-TT.cammina,d=Math.min(w.L,t<w.ta?w.vc*t*t/(2*w.ta):w.vc*(t-w.ta/2)),v=d>=w.L?0:(t<w.ta?w.vc*t/w.ta:w.vc);
           const tn=performance.now();if(w.tp!=null&&tn>w.tp+1){const vv=Math.hypot(w.x0+w.ux*d-p.x,w.z0+w.uz*d-p.z)/((tn-w.tp)/1000);if(vv>G.cammina.vmax)G.cammina.vmax=+vv.toFixed(2);}w.tp=tn;/* velocita' d'orologio (m/s), mai per fotogramma */
           p.x=w.x0+w.ux*d;p.z=w.z0+w.uz*d;const kr=Math.min(1,t/w.ta);u.av.rotation.y=w.ry0+(w.ry-w.ry0)*(kr*kr*(3-2*kr));
-          if(u.cur&&u.cur.getClip().name==='walk')u.cur.timeScale=Math.max(0.25,v/(1.83*u.alt/1.8));/* il passo segue la velocita' vera: niente piedi che scivolano */
+          if(u.cur&&u.cur.getClip().name==='walk'){if(u.v17==null)u.v17=_g1718()?_passoClip1718(u.av,u.cur.getClip()):0;u.cur.timeScale=Math.max(0.25,v/(u.v17>0.4?u.v17:1.83*u.alt/1.8));if(G)G.v17=u.v17;}/* il passo segue la velocita' vera: niente piedi che scivolano */
           G.cammina.d=+d.toFixed(2);G.cammina.dPorta=+Math.hypot(PORTA858.x-p.x,PORTA858.z-p.z).toFixed(2);if(G.beat>=4&&G.cammina.kNero==null)G.cammina.kNero=+(d/w.L).toFixed(2);}
         if(scP==='cerchio')cerchioPre(s);if(scP==='capitano')capPre(s);/* [Voce nuova] */
-        for(const u of uomini)u.mx.update(dt);
+        for(const u of uomini){if(u.ap17)u.ap17.disfa();u.mx.update(dt);if(u===S.eroe)ALZATA17(u);}/* [giro 1718] in testa: via le gambe portate all'appoggio */
         GIRA1003(s);/* [giro 1003] il corpo verso il marcatore, prima dello sguardo */SGUARDOM992(s);/* [giro 992] lo sguardo del mister prima della risata */
         if(F){if(scF==='cerchio'||scF==='selfie')festaVar(s,dt);else festa882Fot(s,dt);}
         if(D&&S.cap){const a=S.cap.av,cx=S.cap.casa434?S.cap.casa434.x:-1.6,cz=S.cap.casa434?S.cap.casa434.z:0.6;if(G.capDeriva==null)G.capDeriva=0;G.capDeriva=Math.max(G.capDeriva,+Math.hypot(a.position.x-cx,a.position.z-cz).toFixed(2));a.position.x=cx;a.position.z=cz;/* [PO-434] dopo lo stacco il capitano uscente sta accanto a te */G.capQuota=Math.max(G.capQuota||0,+Math.abs(a.position.y).toFixed(3));}PARLA884();SGUARDO891();/* [giro 891] lo sguardo dopo le braccia *//* [giro 884] G.capQuota: quota del capitano (|y| dopo la suola del fotogramma prima), in tutti e due i bracci *//* [giro 879] il capitano resta sul suo punto anche se una clip porta la radice a spasso. Testimone G.capDeriva (prima del ritorno) */
         for(const u of uomini){if(u.chino){alza858(u);china(u);}terra(u);u.om.position.set(u.av.position.x,0.012,u.av.position.z+0.15);}
         for(const u of uomini){try{if(u.cur&&/^idle(-sopra1026)?$/.test(u.cur.getClip().name)){const r=braccia_SF3(u.av,12);if(r&&u===S.mister)G.bracciaSF3=r;}}catch(_e){}}/* [SF3] braccia a riposo di chi sta in piedi fermo, prima della regola delle spalle */
         if(typeof _spalle146==='function'&&typeof _ossa23==='function')for(const u of uomini){try{let pt=0;if(F&&_g1616()){const v=u.cur?_petto1613(u.cur.getClip().name.replace(/-sopra1026$/,'')):0;/* [giro 1616] applauso davanti al petto anche nella festa, in rampa al cambio di clip; chi porta il secchio ha le braccia dell'IK */const k=u===S.secchio&&curva887(s).w>0.001?0:v;u.pt1616=u.pt1616==null?k:u.pt1616+Math.max(-dt/0.3,Math.min(dt/0.3,k-u.pt1616));pt=u.pt1616;}if(_spalle146(_ossa23(u.av),null,pt))G.spalle++;_piedi1716(u.av,0.012);/* [giro 1716] */}catch(_e){}}
+        /* [giro 1718 · PO-1945] CHI SI GIRA O CAMMINA MUOVE I PIEDI. MISURATO (piedi-1716 spogliatoio): il capitano, il mister e l'eroe che si voltano ruotavano sul
+           posto con tutti e due i piedi a terra (0,3-0,7 m/s per un secondo e mezzo). La giravolta puo' stare anche dentro la clip: l'appoggio vale per chiunque stia in piedi. */
+        if(!F&&_g1718())for(const u of uomini){try{const a=u.av,y=a.rotation.y,x=a.position.x,z=a.position.z,m=u.m17;u.m17={y,x,z};if(!u.ap17&&m&&Math.hypot(x-m.x,z-m.z)<0.3&&((u===S.eroe&&alzato)||(u.B&&u.B.pelvis&&u.B.pelvis.getWorldPosition(_v).y>0.72*(u.alt||1.8)*0.62))){u.ap17=_appoggio1718(a,{terra:0.012,soglia:0.07})/* la quota del pavimento, non quella della posa trovata: chi si sta alzando l'avrebbe sbagliata */;if(G)G.ap1718=(G.ap1718||0)+1;}if(u.ap17){u.ap17.va=!!u.w858&&u.w858.L>0;u.ap17.posa(dt);}}catch(_e){}}
         if(D&&D.f434)fascia434Dopo(s);/* [PO-434] la fascia sull'osso vero, dopo spalle e suola */
         if(F&&_g887())gav887Dopo(s,dt);if(F&&S.tel)telVar(s);/* [giro 887] il secchio fra le mani vere, dopo spalle e suola */
         if(S.eroe&&S.eroe.B.pelvis&&(fot%6)===0){S.eroe.av.updateMatrixWorld(true);G.eroe.push([+s.toFixed(2),+S.eroe.B.pelvis.getWorldPosition(_v).y.toFixed(3)]);if(G.eroe.length>200)G.eroe.shift();}
@@ -9042,7 +9099,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       else if(b===1&&scP==='capitano'&&S.cap&&G.capOra){if(!G._capCam){G._capCam=true;G._sv=true;}_tp.set(0.2,1.38,-0.95);_tg.set(CAPP.x,1.5,CAPP.z);}/* [Voce nuova] il capitano visto dalla panca */
       else if(b===1){_tp.set(-0.15,1.42,-0.75);_tg.set(-1.6,1.38,0.6);}
       else if(b===2&&scP==='cerchio'){if(s<TT.giro){_tp.set(2.4,1.8,2.5);_tg.set(0.2,1.05,-1.6);}else{const k=sm882((s-TT.giro)/1.6);_tp.set(CERP.x+1.9-1.5*k,1.9+0.65*k,CERP.z+2.6+0.2*k);_tg.set(CERP.x,1.25-0.25*k,CERP.z-0.2*k);}}/* [Voce nuova] il cerchio dall'alto */
-      else if(b>=3&&c858){_tp.set(-0.6,1.7,0.0);_tg.set(ex?ex.x*0.7+PORTA858.x*0.3:2,1.2,ex?ex.z*0.7+3.58*0.3:0);}/* lo sguardo fra l'eroe e la porta: la porta resta in quadro accanto a lui *//* [giro 858] la camminata vista di tre quarti dal centro della stanza: l'eroe esce verso la porta del tunnel */
+      else if(b>=3&&c858){_tp.set(-0.6,1.7,0.0);{const e=Math.min(1,Math.max(0,(s-TT.cammina-0.5)/1.6)),kp=_g1718()?0.3*e*e*(3-2*e):0.3;/* [giro 1718] allo stacco si vede l'eroe che parte, poi lo sguardo si apre verso la porta: prima per quasi un secondo c'era solo il muro */_tg.set(ex?ex.x*(1-kp)+PORTA858.x*kp:2,1.2,ex?ex.z*(1-kp)+3.58*kp:0);}}/* lo sguardo fra l'eroe e la porta: la porta resta in quadro accanto a lui *//* [giro 858] la camminata vista di tre quarti dal centro della stanza: l'eroe esce verso la porta del tunnel */
       else{let hy=1.0;if(S.eroe&&S.eroe.B.head){S.eroe.av.updateMatrixWorld(true);hy=S.eroe.B.head.getWorldPosition(_v).y;}_tp.set(0.5,Math.max(1.15,hy-0.05),-0.55);_tg.set(ex?ex.x:0,Math.max(0.9,hy-0.25),-2.2);if(b===4){const k=Math.min(1,(s-TT.uscita));_tp.x+=2.0*k;_tp.z+=1.2*k;}}
       if(F&&scF==='gavettone'&&b===1&&_gVar()&&s>GAV887.giu1){const k=sm882((s-GAV887.giu1)/1.6);_tp.x+=0.5*k;_tp.y+=0.12*k;_tp.z+=1.0*k;}/* [Voce nuova] il gavettone piu' lungo: la camera si allarga sul marcatore bagnato che ride */
       const snap=(fot<3)||(G._bPrec!==b&&b!==4)||!!G._sv;G._sv=false;G._bPrec=b;

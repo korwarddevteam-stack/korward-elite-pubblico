@@ -180,6 +180,27 @@ Strada scartata: girare i triangoli che guardano in dentro (sono la fodera: affi
 
 Guardiano `npm run pantaloni-1717` (1 minuto, tre scene, verde e rosso `__CPM_NO_G1717`). Foto `pantaloni-1717-prima-dopo.jpg`. Verdi: mappa-unica, tuta-1106, abito-581, vesti-1252, bordocampo-876, firma-1019, piedi-a-terra-1716; infermiera-1049 rosso sotto carico (0 pixel misurati), verde rifatto. Non girato: validate-situations.
 
+## Giro 1718 · PO-1945 · Chi cammina non striscia i piedi
+
+Presentazione, filmato d'avvio e spogliatoio. Metro: i metri percorsi dal piede piu' fermo dei due (chi cammina davvero ne ha sempre uno fermo), sulle suole vere.
+Cause: la clip del passo girava con una fase sua, slegata dalla strada fatta; il portiere del filmato andava di lato con una posa da fermo; la clip con cui
+l'eroe si alza dalla panca tiene fermo il bacino e trascina i piedi all'indietro.
+Rimedi (src/16 `_appoggio1718`, `_passoClip1718`, `ALZATA17`; src/19 per il filmato): la fase del passo viene dalla strada; chi si gira o si sposta poco tiene un piede piantato e fa
+passi di correzione; l'eroe si alza portando il corpo sopra i piedi, quindi davanti alla panca. Allo stacco verso la porta la camera parte dall'eroe (prima circa 1 s di muro vuoto).
+
+| scivolata del piede fermo | prima | dopo |
+|---|---|---|
+| spogliatoio | 2,39 m | 0,02 m |
+| presentazione | 0,81 m | 0,08 m |
+| filmato d'avvio, portiere | 3,9-4,3 m | 0,12-0,2 m |
+| suola piu' bassa del pavimento | fino a 10 cm | al massimo 2,1 cm |
+
+Guardiano `npm run passi-1718` (verde e rosso `__CPM_NO_G1718`). Foto `passi-1718-prima-dopo.jpg`. Due guardiani cambiano metro, non soglia: intro-118 e presentazione-225 controllo C
+giudicano la suola vera invece dell'osso della punta (il tallone che rotola alza la punta di 6 cm con la suola a terra).
+Verdi: presentazione-225 (bracci verde, rosso, verde256), passi-1718, teste-norma-1505, spogliatoio-854, spogliatoio-1177, serata-261, intro-118, mappa-unica, piedi-a-terra-1716, spalle-146,
+lampeggi-1340, pantaloni-1717. spogliatoio-1026: verde; una volta rosso sotto carico solo nel braccio rosso (7,4 cm contro 8), rifatto da solo 8,9 cm.
+presentazione-142 rosso anche sulla base (altezza delle mani nel saluto): non di questo giro. Gate completo non girato.
+
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
