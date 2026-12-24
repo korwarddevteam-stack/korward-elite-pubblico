@@ -2,7 +2,7 @@
 /* [giro 1740 · PO-1967 «migliora tutti i dettagli 3D»] SONDA (non guardiano): I CORPI DA VICINO, sotto le luci vere della scena.
    Telefono di Antonio (384x758). Scena = gi<n> (highlight forzato, fermo in lettura), esito<n> (dopo l'esito riuscito) o coppa (premiazione).
    Per ogni inquadratura: chi (eroe, comp, avv, gk, arb, pal), angolo rispetto al viso, distanza, quota dell'occhio e del bersaglio.
-   Uso: node vicino-1740.mjs <scena> [cartella]   CPM_TOD=day   FLAG=__CPM_X,__CPM_Y   SHOTS='[["eroe",0,1.0,1.6,1.6]]'   VIEW=412x915 */
+   Uso: node vicino-1740.mjs <scena> [cartella]   CPM_TOD=day   FLAG=__CPM_X,__CPM_Y   SHOTS='[["eroe",0,1.0,1.6,1.6]]'   VIEW=412x915   KIT=stripes,hoops (motivi casa,ospiti) */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
@@ -10,7 +10,7 @@ const E = process.env, SC = process.argv[2] || 'gi0', OUT = process.argv[3] || '
 const FLAG = (E.FLAG || '').split(',').filter(Boolean), [VW, VH] = (E.VIEW || '384x758').split('x').map(Number);
 const SHOTS = E.SHOTS ? JSON.parse(E.SHOTS) : [['eroe', 0, .75, 1.68, 1.66], ['eroe', 80, .75, 1.68, 1.66], ['eroe', 25, 1.7, 1.4, 1.2], ['eroe', 180, 1.7, 1.4, 1.2], ['eroe', 30, 1.5, .6, .4], ['comp', 0, .75, 1.68, 1.66], ['comp', 25, 1.7, 1.4, 1.2], ['avv', 20, 1.7, 1.4, 1.2], ['gk', 15, 1.9, 1.3, 1.1], ['arb', 15, 1.9, 1.3, 1.1], ['pal', 0, .9, .5, .15]];
 const srv = await startServer(), b = await launchBrowser();
-const prepara = p => p.addInitScript(([f, tod]) => { window.__CPM_GLB = true; window.__CPM_CER_HOLD = 1; window.__CPM_TOD = tod; const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv); const O = T.WebGLRenderer; const N = function (o) { const rr = new O(o); const r0 = rr.render.bind(rr); rr.render = (s, c) => { if (s && s.isScene && c && c.isPerspectiveCamera) { window.__RR = rr; window.__SC = s; window.__CAM = c; } return r0(s, c); }; return rr; }; N.prototype = O.prototype; T.WebGLRenderer = N; }, 5); for (const k of f) window[k] = 1; }, [FLAG, E.CPM_TOD || 'day']);
+const prepara = p => p.addInitScript(([f, tod, kit]) => { if (kit) window.__CPM_KITPAT061 = { home: kit[0], away: kit[1] }; window.__CPM_GLB = true; window.__CPM_CER_HOLD = 1; window.__CPM_TOD = tod; const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv); const O = T.WebGLRenderer; const N = function (o) { const rr = new O(o); const r0 = rr.render.bind(rr); rr.render = (s, c) => { if (s && s.isScene && c && c.isPerspectiveCamera) { window.__RR = rr; window.__SC = s; window.__CAM = c; } return r0(s, c); }; return rr; }; N.prototype = O.prototype; T.WebGLRenderer = N; }, 5); for (const k of f) window[k] = 1; }, [FLAG, E.CPM_TOD || 'day', E.KIT ? E.KIT.split(',') : null]);
 const { page } = await apriPartita780(b, srv.address().port, { skipLoadAll: true, name: 'Vicino Prova' }, { pagina: { viewport: { width: VW, height: VH }, deviceScaleFactor: 2 }, prepara });
 page.on('pageerror', e => console.log('errore', String(e).slice(0, 200)));
 await page.waitForFunction(() => window.__CPM_PHASE && ['matchday', 'formations', 'walkout', 'playing'].includes(window.__CPM_PHASE()), null, { timeout: 90000 });
@@ -28,7 +28,7 @@ const r = await page.evaluate(SHOTS => { const T = THREE, A = window.__CPM_AV102
   const er = U.find(a => a._isHero), M = U.filter(a => !a._isHero && !a._isGk && !a._isRef);
   const by = { eroe: [er], comp: M.filter(a => er && a._team === er._team), avv: M.filter(a => er && a._team !== er._team), gk: U.filter(a => a._isGk), arb: U.filter(a => a._isRef) };
   for (const [chi, ang, d, hy, ty, k = 0] of SHOTS) { let p, fw = new T.Vector3(0, 0, 1);
-    if (chi === 'pal') { let bl = null; s.traverse(o => { if (!bl && o.isMesh && o.geometry && o.geometry.type === 'SphereGeometry' && o.material && o.material.map && vis(o) && o.geometry.parameters.radius < .4) bl = o; }); if (!bl) { out.push(null); continue; } p = bl.getWorldPosition(new T.Vector3()); p.y -= .15; }
+    if (chi === 'pal') { let bl = null; s.traverse(o => { if (!bl && o.isMesh && o.geometry && o.geometry.type === 'SphereGeometry' && (o.name === 'pallone' || (o.material && o.material.map && o.geometry.parameters.radius < .4)) && vis(o)) bl = o; }); if (!bl) { out.push(null); continue; } p = bl.getWorldPosition(new T.Vector3()); p.y -= .15; }
     else { const a = by[chi][k]; if (!a) { out.push(null); continue; } let hd = null; a.root.traverse(o => { if (!hd && o.isBone && /^pelvis$/i.test(o.name)) hd = o; }); p = (hd || a.root).getWorldPosition(new T.Vector3()); p.y = a.root.getWorldPosition(new T.Vector3()).y; fw.applyQuaternion(a.root.getWorldQuaternion(new T.Quaternion())); fw.y = 0; fw.normalize(); }
     fw.applyAxisAngle(new T.Vector3(0, 1, 0), ang * Math.PI / 180); const c = new T.PerspectiveCamera(32, W / H, .03, 300); c.position.copy(p).addScaledVector(fw, d); c.position.y = p.y + hy; c.lookAt(p.x, p.y + ty, p.z); c.updateMatrixWorld(); rr.render(s, c); out.push(rr.domElement.toDataURL('image/jpeg', .93)); }
   return { out, info, gr: Object.entries(by).map(([c, l]) => c + ':' + l.length), W, H }; }, SHOTS);

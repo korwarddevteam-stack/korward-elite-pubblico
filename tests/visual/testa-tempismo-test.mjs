@@ -11,6 +11,8 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 const out = [];
 for (const [gi, ai] of CASI) {
   const page = await b.newPage({ viewport: { width: 380, height: 300 } }); await installCdnRoutes(page);
+  /* [giro 1625] rosso dello stacco senza cross: CPM_NO_G1625=1 → anticipo 0,02 s o meno */
+  if (process.env.CPM_NO_G1625 === '1') await page.addInitScript(() => { window.__CPM_NO_G1625 = 1; });
   await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TESTA33_REC = 1; if (r) { window.__CPM_NO_TESTA33 = 1; window.__CPM_NO_TUFFO109 = 1; } }, RED);
   /* [giro 426] rosso della correzione del «control» dopo il cross: CPM_NO_G426=1 → gi171 azione 0 torna a 0,09-0,16 s (soglia 0,15) */
   if (process.env.CPM_NO_G426 === '1') await page.addInitScript(() => { window.__CPM_NO_G426 = 1; });
@@ -31,6 +33,9 @@ for (const [gi, ai] of CASI) {
   const conG = process.env.CPM_INCONTRO_OVUNQUE === '1' ? F.map((x, i) => i) : F.map((x, i) => (x.g === 'header' ? i : -1)).filter(i => i >= 0);
   if (!conG.length) { out.push({ gi, ai, err: 'nessun fotogramma col gesto di testa (non giudicato)', f: F.length }); console.log(JSON.stringify(out[out.length - 1])); continue; }
   let im = conG[0]; for (const i of conG) if (F[i].d < F[im].d) im = i;
+  /* [giro 1625] il pallone puo' aspettare gia' vicino alla testa (scene senza cross): il contatto e' l'ultimo fotogramma entro 0,4 u prima che il pallone
+     se ne vada oltre 1 u, non il punto di minima distanza, che cadeva nell'attesa con l'eroe ancora a terra. */
+  if (F[im].d <= 0.4) { let iv = im; while (iv < F.length - 1 && F[iv].d <= 1) iv++; for (let i = iv; i >= im; i--) if (F[i].d <= 0.4) { im = i; break; } }
   /* [7.999.109] il picco si cerca ATTORNO al contatto (±1 s) e mai dentro l'esultanza («lift»): prima il massimo su tutta la scena
      prendeva il salto della festa dopo il gol e dichiarava uno scarto di 1,6 s su un colpo di testa giusto (gi171 azione 1). */
   let ip = im; F.forEach((x, i) => { if (Math.abs(x.t - F[im].t) <= 1 && x.g !== 'lift' && x.hy > F[ip].hy) ip = i; });

@@ -204,6 +204,25 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1978 | 24/12 | giro 1751: sala stampa con giornalisti veri | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1751.md |
 | PO-1938 | 24/12 | giro 1711: coppa stretta fra le mani (prima stesura) | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1711.md |
 | PO-1939 | 24/12 | giro 1712: applauso coi palmi (prima stesura) | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1712.md |
+| PO-1822 | 24/12 | giro 1595: chiusura vinta: l'eroe riparte invece di pattinare | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1595.md |
+| PO-1793 | 24/12 | giro 1566: uno-due: il passaggio arriva a chi lo restituisce | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1566.md |
+| PO-1794 | 24/12 | giro 1567: passaggio d'apertura anche sul telefono lento | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1567.md |
+| PO-1850 | 24/12 | giro 1623: il portiere si tuffa anche se il tiro parte mentre torna | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1623.md |
+| PO-1851 | 24/12 | giro 1624: i tiri sbagliati volano con gravita' vera | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1624.md |
+| PO-1852 | 24/12 | giro 1625: colpo di testa senza cross: l'eroe stacca prima di colpire | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1625.md |
+| PO-1927 | 24/12 | giro 1700: l'eroe che esulta in primo piano | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1700.md |
+| PO-1928 | 24/12 | giro 1701: rete che si gonfia, zolle e scia | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1701.md |
+| PO-1929 | 24/12 | giro 1702: lampi dagli spalti e coriandoli | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1702.md |
+| PO-1930 | 24/12 | giro 1703: camera che chiude sul tiro | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1703.md |
+| PO-1931 | 24/12 | giro 1704: grafica TV del gol | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1704.md |
+| PO-1963 | 24/12 | giro 1736: bandierone copre-settore e tamburi in derby e finali | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1736.md |
+| PO-1964 | 24/12 | giro 1737: bandiere e sciarpe nella serata e nella parata | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1737.md |
+| PO-1965 | 24/12 | giro 1738: bandiere e fumogeni all'arrivo del pullman | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1738.md |
+| PO-1969 | 24/12 | giro 1742: scritte, colletto, polsini e strisce delle maglie nitide | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1742.md |
+| PO-1970 | 24/12 | giro 1743: pallone con cuciture incise | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1743.md |
+| PO-1979 | 24/12 | giro 1752: spogliatoio con legno venato e armadietti illuminati | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1752.md |
+| PO-1980 | 24/12 | giro 1753: infermeria con radiografia vera | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1753.md |
+| PO-1981 | 24/12 | giro 1754: ufficio della firma rifinito | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1754.md |
 
 ## Idee da riprendere (1)
 

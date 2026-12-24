@@ -13,7 +13,7 @@ const i0 = src.indexOf('function aggancio1580()'), i1 = src.indexOf('\nasync fun
 if (i0 < 0 || i1 < 0) throw new Error('aggancio1580 non trovato in braccia-cens-1580.mjs');
 const AGG = src.slice(i0, i1).replace('return R(s, cm); }; return r; };', 'const P = window.__P1610; if (P && s && s.isScene) { P.r = r; P.s = s; P.c = cm; if (P.salta) return; } return R(s, cm); }; return r; };');
 if (!AGG.includes('__P1610')) throw new Error('disegno non agganciato');
-function orologio1610() { /* performance.now, Date.now, requestAnimationFrame e timer su un orologio solo; `passo(ms)` lo porta avanti a mano */
+export function orologio1610() { /* performance.now, Date.now, requestAnimationFrame e timer su un orologio solo; `passo(ms)` lo porta avanti a mano */
   const pn = performance.now.bind(performance), dn = Date.now, raf = window.requestAnimationFrame.bind(window), sti = window.setInterval.bind(window);
   const P = window.__P1610 = { t: 0, mano: false, salta: false, q: new Map(), tm: new Map(), n: 1 }; const d0 = dn(), p0 = pn();
   performance.now = () => P.mano ? P.t : (P.t = pn() - p0); Date.now = () => Math.round(d0 + performance.now());
