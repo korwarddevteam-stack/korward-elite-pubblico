@@ -3,7 +3,8 @@
    La trama del pacchetto dei corpi dipinge mani piu' scure e rosse dell'avambraccio (181,117,96 contro 212,152,122): da vicino sembravano guanti.
    Come si misura: festa, corpi accesi (il mister no: ha le maniche); un corpo alla volta si ridisegna da solo con la sola luce d'ambiente (il colore non dipende dalla posa)
    e una seconda passata con gli stessi vertici dice quali pixel sono mano e quali avambraccio nudo. Si confrontano le mediane (scarto RGB).
-   VERDE: scarto mediano fra i corpi <= 11 e nessuno oltre 22. ROSSO __CPM_NO_G1876: mediano >= 16 e peggiore >= 32. */
+   VERDE: scarto mediano fra i corpi <= 11 e nessuno oltre 22. ROSSO __CPM_NO_G1876: mediano >= 16 e peggiore >= 26.
+   [giro 2148] il peggiore del rosso era 32: dal giro 1879 anche le braccia prendono il colore del viso e il rosso misura 28 (due giri); il verde resta <= 22 (misura 11). */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { apri } from './braccia-passi-1610.mjs';
 export const CONTA = `const P=window.__P1610,B=window.__B80;if(!P.s||!P.r||!P.c||B.g1876)return;B.n76=(B.n76||0)+1;if(B.n76<40)return;const T=THREE,G=B.g1876={c:[]};
@@ -31,6 +32,6 @@ const v = g(V), r = g(R); console.log('  verde: ' + JSON.stringify(v)); console.
 const why = [], ok = (c, m) => { console.log((c ? 'OK   ' : 'NO   ') + m); if (!c) why.push(m); };
 ok(v.corpi >= 5 && r.corpi >= 5 && !v.err && !r.err && !v.pe, `giudicato: corpi ${v.corpi}/${r.corpi} (>= 5), errori ${v.pe}`);
 ok(v.med <= 11 && v.max <= 22, `VERDE mani come gli avambracci: scarto mediano ${v.med} (<= 11), peggiore ${v.max} (<= 22)`);
-ok(r.med >= 16 && r.max >= 32, `ROSSO __CPM_NO_G1876: scarto mediano ${r.med} (>= 16), peggiore ${r.max} (>= 32)`);
+ok(r.med >= 16 && r.max >= 26, `ROSSO __CPM_NO_G1876: scarto mediano ${r.med} (>= 16), peggiore ${r.max} (>= 26)`);
 console.log(why.length ? '\n❌ MANI-1876: FALLITO' : '\n✅ MANI-1876: verde e rosso come attesi');
 console.log(`BRACCI verde+rosso · MOTIVO ${why.length ? why.join(' · ') : 'nessuno'}`); process.exit(why.length ? 1 : 0);
