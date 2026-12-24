@@ -16780,6 +16780,79 @@ function _folla499Geo(acc){
   g.setAttribute("aReg",new THREE.Float32BufferAttribute(R,1));g.setAttribute("aArm",new THREE.Float32BufferAttribute(A,3));g.setIndex(I);
   return g;
 }
+/* [giro 1679 · PO-1906 — rosso __CPM_NO_G1679] DIETRO LA PORTA C'E' GENTE, E LA RETE SI VEDE. Visto dagli highlight a 412 px (non dall'alto): la rete
+   era una lastra grigia col bordo netto (fili tinti scuri + ombra della cavita' rettangolare) e fra la linea di fondo e i cartelloni non c'era nessuno.
+   Le figure: fotografi seduti con teleobiettivo, monopiede e pettorina, steward in giallo voltati verso la curva. Una mesh sola per lato del campo,
+   colori in una tavolozza da un texel l'uno (materiale Lambert con texture: nessun programma grafico in piu'). */
+function _g1679(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1679);}
+function bordo1679(scene,seed){
+  const TAV=[0x14161b,0x2b2f38,0xe8e9ea,0xf0762b,0xd8ea22,0xc9ced6,0xf0c8a4,0xd29a68,0x8a5733,0x4a2d1b,0x17120f,0x5a3a20,0xb98a4a,0x26334f,0x4a4f58,0x9c1f2a];
+  const px=new Uint8Array(16*4);const li=k=>Math.round(255*Math.pow((k&255)/255,2.0));/* la scena esce in sRGB: i toni della tavolozza sono gia' lineari */TAV.forEach((c,i)=>{px[i*4]=li(c>>16);px[i*4+1]=li(c>>8);px[i*4+2]=li(c);px[i*4+3]=255;});
+  const tx=new THREE.DataTexture(px,16,1,THREE.RGBAFormat);tx.magFilter=tx.minFilter=THREE.NearestFilter;tx.needsUpdate=true;
+  const mat=new THREE.MeshLambertMaterial({map:tx});
+  let h=Math.abs(hashStr("bordo1679_"+(seed||'')))>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};
+  const Y=new THREE.Vector3(0,1,0),a=new THREE.Vector3(),b=new THREE.Vector3(),d=new THREE.Vector3(),q=new THREE.Quaternion(),M=new THREE.Matrix4(),S=new THREE.Vector3(),v=new THREE.Vector3(),N3=new THREE.Matrix3();
+  const SF=new THREE.SphereGeometry(1,7,5),SP=new THREE.SphereGeometry(1,4,3),BX=new THREE.BoxGeometry(1,1,1);
+  const lato=(sx,gente)=>{
+    const P=[],N=[],U=[],I=[];const F=new THREE.Matrix4(),T=new THREE.Matrix4();
+    const put=(g,m,c)=>{T.multiplyMatrices(F,m);N3.getNormalMatrix(T);const b0=P.length/3,p=g.attributes.position,n=g.attributes.normal,ix=g.index.array;
+      for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(T);P.push(v.x,v.y,v.z);v.fromBufferAttribute(n,i).applyMatrix3(N3).normalize();N.push(v.x,v.y,v.z);U.push((c+0.5)/16,0.5);}
+      for(let i=0;i<ix.length;i++)I.push(ix[i]+b0);};
+    const palla=(x,y,z,rx,ry,rz,c)=>put(Math.max(rx,ry)<0.07?SP:SF,M.compose(a.set(x,y,z),q.identity(),S.set(rx,ry,rz)),c);
+    const cassa=(x,y,z,w,al,p,c,rx)=>put(BX,M.compose(a.set(x,y,z),q.setFromAxisAngle(b.set(1,0,0),rx||0),S.set(w,al,p)),c);
+    const osso=(p0,p1,r0,r1,c,sz)=>{a.fromArray(p0);b.fromArray(p1);d.subVectors(b,a);const l=d.length();q.setFromUnitVectors(Y,d.normalize());const g=new THREE.CylinderGeometry(r1,r0,l,r0>0.12?8:r0>0.03?5:3,1,r0!==0.0661);put(g,M.compose(a.add(b).multiplyScalar(0.5),q,S.set(1,1,sz||1)),c);g.dispose();};
+    const testa=(y,z,pe,ca,cap)=>{osso([0,y-0.17,z-0.03],[0,y-0.05,z-0.01],0.05,0.048,pe);palla(0,y,z,0.083,0.113,0.098,pe);
+      palla(0,y+0.028,z-0.02,0.090,0.105,0.098,cap?cap:ca);if(cap)cassa(0,y+0.058,z+0.105,0.13,0.014,0.10,cap,0.12);
+      for(const s2 of [-1,1])palla(s2*0.084,y-0.012,z-0.004,0.016,0.028,0.018,pe);};
+    for(const e of gente){
+      const al=0.96+R()*0.08,pe=6+((R()*4)|0),ca=10+((R()*3)|0);
+      F.compose(new THREE.Vector3(sx*e.x,0,e.z),new THREE.Quaternion().setFromAxisAngle(Y,e.yaw),new THREE.Vector3(al,al,al));
+      if(e.t==='foto'){
+        const br=[0,1,13,14][(R()*4)|0],le=R()<0.45?2:0,g=(R()-0.5)*0.05,cap=R()<0.3?[0,13,15][(R()*3)|0]:0;
+        cassa(0,0.36,-0.06,0.36,0.04,0.30,0);for(const s1 of [-1,1])osso([s1*0.15,0,-0.18],[s1*0.13,0.35,0.05],0.014,0.014,5);
+        palla(0,0.47,-0.05,0.17,0.12,0.16,br);
+        osso([0,0.45,-0.05],[0,0.90,0.04],0.150,0.185,3,0.70);palla(0,0.90,0.04,0.20,0.075,0.125,3);
+        cassa(0,0.70,0.135,0.17,0.10,0.012,2,-0.19);cassa(0,0.72,-0.145,0.20,0.13,0.012,2,-0.19);
+        testa(1.13,0.12,pe,ca,cap);
+        for(const s2 of [-1,1]){const sp=0.15+(s2>0?g:-g);
+          osso([s2*0.09,0.46,0],[s2*sp,0.47,0.40],0.085,0.062,br);palla(s2*sp,0.47,0.40,0.064,0.064,0.064,br);osso([s2*sp,0.47,0.40],[s2*(sp+0.02),0.08,0.36+s2*g],0.060,0.045,br);
+          palla(s2*(sp+0.02),0.045,0.42+s2*g,0.048,0.045,0.13,0);
+          palla(s2*0.20,0.89,0.05,0.066,0.066,0.066,14);const go=s2>0?[0.25,0.70,0.24]:[-0.22,0.72,0.32],ma=s2>0?[0.09,1.05,0.29]:[-0.04,1.02,0.50];
+          osso([s2*0.20,0.89,0.05],go,0.058,0.046,14);palla(go[0],go[1],go[2],0.047,0.047,0.047,14);osso(go,ma,0.045,0.034,14);palla(ma[0],ma[1],ma[2],0.042,0.040,0.046,pe);}
+        cassa(0,1.12,0.27,0.15,0.11,0.08,0);cassa(0,1.185,0.27,0.07,0.04,0.07,0);
+        osso([0,1.11,0.31],[0,1.10,0.56],0.045,0.055,le);osso([0,1.10,0.56],[0,1.098,0.68],0.0661,0.070,0);osso([0,0,0.52],[0,1.06,0.50],0.013,0.016,1);
+        if(R()<0.5)cassa(e.b*0.42,0.13,0.02,0.24,0.26,0.36,R()<0.5?0:1);
+      }else{
+        const cap=R()<0.5?1:0,av=R()<0.5;
+        for(const s2 of [-1,1]){osso([s2*0.09,0.90,0],[s2*0.115,0.48,0.015],0.090,0.064,1);osso([s2*0.115,0.49,0.015],[s2*0.13,0.08,-0.01],0.063,0.048,1);palla(s2*0.13,0.045,0.05,0.050,0.045,0.13,0);}
+        palla(0,0.93,0,0.165,0.11,0.12,1);osso([0,0.92,0],[0,1.40,0],0.160,0.205,4,0.66);palla(0,1.40,0,0.215,0.080,0.125,4);
+        osso([0,1.06,0],[0,1.11,0],0.178,0.182,5,0.67);osso([0,1.22,0],[0,1.27,0],0.193,0.197,5,0.67);
+        testa(1.63,0.02,pe,ca,cap);
+        for(const s2 of [-1,1]){const sp=[s2*0.225,1.39,0],go=av?[s2*0.30,1.12,-0.09]:[s2*0.265,1.10,-0.02],ma=av?[s2*0.05,0.98,-0.20]:[s2*0.27,0.84,0.07];
+          palla(sp[0],sp[1],sp[2],0.072,0.072,0.072,4);osso(sp,go,0.064,0.050,4);palla(go[0],go[1],go[2],0.050,0.050,0.050,4);osso(go,ma,0.048,0.036,4);palla(ma[0],ma[1],ma[2],0.040,0.048,0.040,pe);}
+      }
+    }
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeBoundingSphere();
+    const m=new THREE.Mesh(g,mat);m.name='bordo1679';m.castShadow=true;m.raycast=()=>{};scene.add(m);return I.length/3;};
+  let tri=0;const tutti=[];
+  for(const sx of [-1,1]){const G=[],verso=sx>0?-Math.PI/2:Math.PI/2;
+    for(const sz of [-1,1]){const n=3+((R()*2)|0);let z=6.6+R()*1.2;
+      for(let i=0;i<n;i++){G.push({t:'foto',x:49.80+R()*0.10,z:sz*z,yaw:verso+sz*sx*0.30+(R()-0.5)*0.2,b:R()<0.5?-1:1});z+=0.95+R()*1.0;}
+      for(const k of [z+1.8+R(),z+9+R()*2])if(k<25)G.push({t:'steward',x:49.92,z:sz*k,yaw:-verso+(R()-0.5)*0.5});}
+    tri+=lato(sx,G);for(const e of G)tutti.push([e.t,+(sx*e.x).toFixed(2),+e.z.toFixed(2)]);}
+  SF.dispose();SP.dispose();BX.dispose();
+  try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_X1679={tri,tutti};}catch(_e){}
+}
+/* la rete: un filo per maglia con i livelli piccoli disegnati a mano, cosi' da lontano il filo resta un filo invece di sciogliersi in una velatura */
+function rete1679(){
+  const liv=[[64,6,1],[32,3,1],[16,2,0.92],[8,1,0.92],[4,1,0.50],[2,2,0.24],[1,1,0.24]].map(([n,f,o])=>{const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');g.fillStyle='rgba(255,255,255,'+o+')';if(f>=n)g.fillRect(0,0,n,n);else{g.fillRect(0,0,f,n);g.fillRect(f,0,n-f,f);}return c;});
+  const t=new THREE.CanvasTexture(liv[0]);t.mipmaps=liv;t.generateMipmaps=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;
+}
+function ombra1679(){/* l'ombra della cavita' sfuma ai bordi: niente lastra col contorno netto */
+  const c=document.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d'),im=g.createImageData(128,64);
+  for(let y=0;y<64;y++)for(let x=0;x<128;x++){const u=Math.min(x,127-x)/16,w=y/14,s=k=>{k=Math.min(1,Math.max(0,k));return k*k*(3-2*k);};const i=(y*128+x)*4;im.data[i]=im.data[i+1]=im.data[i+2]=255;im.data[i+3]=255*s(u)*s(w);}
+  g.putImageData(im,0,0);return new THREE.CanvasTexture(c);
+}
 function buildFolla129(scene,planes,o){
   const _t0=(typeof performance!=='undefined'?performance.now():0);const G16=_g1670();
   let AT=null;const oggi=o.dens==="oggi";/* [giro 499] l'atlante si disegna solo se servono le sagome */const dK=oggi?1:2.9;
@@ -17393,16 +17466,16 @@ function luce1676(renderer,radice,tod,wfx){
   renderer.shadowMap.autoUpdate=false;renderer.setClearColor(0xffffff,1);renderer.setRenderTarget(rt);renderer.clear();renderer.render(T,cam);renderer.setRenderTarget(pr);renderer.setClearColor(cc,ca);renderer.shadowMap.autoUpdate=sm;dm.dispose();T.clear();T=null;/* le chiusure dei materiali vivono quanto la partita: non devono tenere la scena di servizio */
   const U={uD76:{value:rt.texture},uM76:{value:new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)},uL76:{value:new THREE.Vector3().fromArray(P.L)},uO76:{value:new THREE.Vector3().fromArray(P.O)},
     uK76:{value:new THREE.Vector4(1,P.r,P.q,Math.max(8,alto))}};
-  const GL=['varying vec3 vP76;uniform sampler2D uD76;uniform mat4 uM76;uniform vec3 uL76,uO76;uniform vec4 uK76;',
+  const GL=['varying vec4 vP76;uniform sampler2D uD76;uniform vec3 uL76,uO76;uniform vec4 uK76;',
     'float d76(vec2 p,float z){return step(z,dot(texture2D(uD76,p),vec4(0.99609375/16777216.0,0.99609375/65536.0,0.99609375/256.0,0.99609375)));}',
-    'vec3 luce76(){vec3 s=(uM76*vec4(vP76.x*uK76.x,vP76.y,vP76.z*uK76.x,1.0)).xyz*0.5+0.5;float z=s.z-0.0022,r=uK76.y;',
-    'float a=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*1.5708;vec2 u=vec2(cos(a),sin(a))*r;',
-    'float l=(d76(s.xy+u*0.35,z)+d76(s.xy+vec2(-u.y,u.x)*0.8,z)+d76(s.xy-u,z))/3.0;',/* tre letture sfalsate per punto: con cinque il fotogramma costava di piu' senza vedersi */
-    'return mix(uO76,uL76,l)*(1.0-uK76.z*smoothstep(3.0,uK76.w,vP76.y));}',''].join('\n');
+    'vec3 luce76(){vec3 s=vP76.xyz;float z=s.z-0.0022,r=uK76.y;',
+    'float a=2.0*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))))-1.0;vec2 u=vec2(a,1.0-abs(a))*r*1.2;',
+    'float l=d76(s.xy+u*0.8,z),l2=d76(s.xy-u,z);if(l!=l2)l=(l+l2+d76(s.xy+vec2(-u.y,u.x)*0.5,z))/3.0;',/* due letture sfalsate ai lati opposti; la terza solo sul bordo dell'ombra (giro 1679: l'ingresso inquadra tutto lo stadio e pagava tre letture su ogni punto) */
+    'return mix(uO76,uL76,l)*(1.0-uK76.z*smoothstep(3.0,uK76.w,vP76.w));}',''].join('\n');
   const F={U,rt,ora,disegni:n,alto,materiali:0,sole:P.s,fatti:new WeakSet(),
     veste(m){if(!m||F.fatti.has(m)||!m.isMeshLambertMaterial)return;/* si veste TUTTA la famiglia Lambert della scena, arredi compresi: una famiglia mezza vestita sono due programmi da compilare prima del fischio (misurato: 0 in piu' cosi', 3-6 a meta') */F.fatti.add(m);const pre=m.onBeforeCompile,pk=m.customProgramCacheKey.bind(m),proto=THREE.Material.prototype,k0=pre===proto.onBeforeCompile?'':(m.customProgramCacheKey===proto.customProgramCacheKey?pre.toString():pk());
       m.onBeforeCompile=function(sh,re){if(pre!==proto.onBeforeCompile)pre.call(this,sh,re);if(sh.vertexShader.indexOf('#include <project_vertex>')<0||sh.fragmentShader.indexOf('#include <tonemapping_fragment>')<0)return;Object.assign(sh.uniforms,U);
-        sh.vertexShader='varying vec3 vP76;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvP76=cameraPosition+mvPosition.xyz*mat3(viewMatrix);');
+        sh.vertexShader='varying vec4 vP76;uniform mat4 uM76;uniform vec4 uK76;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n{vec3 w76=cameraPosition+mvPosition.xyz*mat3(viewMatrix);vP76=vec4((uM76*vec4(w76.x*uK76.x,w76.y,w76.z*uK76.x,1.0)).xyz*0.5+0.5,w76.y);}');
         sh.fragmentShader=GL+sh.fragmentShader.replace('#include <tonemapping_fragment>','gl_FragColor.rgb*=luce76();\n#include <tonemapping_fragment>');};
       m.customProgramCacheKey=()=>'l1676|'+k0;m.needsUpdate=true;F.materiali++;},
     applica(rad,tardi){rad.traverse(o=>{if(!o.material||!o.isMesh||(tardi&&o.isSkinnedMesh))return;(Array.isArray(o.material)?o.material:[o.material]).forEach(F.veste);});},
@@ -18579,9 +18652,9 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      una velatura leggera (copertura ~18%, meno della «lastra» del 7.15 al 35%). Rosso __CPM_NO_G2112I (rete di prima). */
   const _no2112i=(typeof window!=='undefined'&&window.__CPM_NO_G2112I);
   const _mkNetTex2112=()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.clearRect(0,0,32,32);g.fillStyle='rgba(255,255,255,0.95)';g.fillRect(0,0,3,32);g.fillRect(0,0,32,3);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;};
-  const _netTex=_no2112i?_mkNetTex():_mkNetTex2112();
-  const _netCol=new THREE.Color(homeHex||"#ffffff").lerp(new THREE.Color(0xffffff),0.42);/* [7.16.1 collaudo PO «la rete la farei dei colori del club»] maglia della rete TINTA col colore sociale di casa, schiarita per restare leggibile (bianco 42%) */
-  const _mkNetMat=(w,h,op)=>{const t=_netTex.clone();t.needsUpdate=true;const _ps=_no2112i?0.35:0.22;t.repeat.set(Math.max(2,Math.round(w/_ps)),Math.max(2,Math.round(h/_ps)));const _op=(op!=null?op:0.5)*(_no2112i?1:1.5);return new THREE.MeshBasicMaterial({map:t,color:_netCol,transparent:true,opacity:Math.min(0.85,_op),side:THREE.DoubleSide,fog:false,depthWrite:false});};/* [7.13.1] opacità per-piano: i piani visti DI TAGLIO (tetto/lati) compattano la griglia in un pannello bianco → molto più trasparenti · [7.15.0] fondo 0.65→0.5 (anti-slab) */
+  const G79=_g1679()&&!_no2112i;const _netTex=G79?rete1679():_no2112i?_mkNetTex():_mkNetTex2112();
+  const _netCol=new THREE.Color(homeHex||"#ffffff").lerp(new THREE.Color(0xffffff),G79?0.74:0.42);/* [7.16.1 collaudo PO «la rete la farei dei colori del club»] maglia della rete TINTA col colore sociale di casa, schiarita per restare leggibile (bianco 42%) */
+  const _mkNetMat=(w,h,op)=>{const t=_netTex.clone();t.needsUpdate=true;const _ps=G79?0.26:_no2112i?0.35:0.22;t.repeat.set(Math.max(2,Math.round(w/_ps)),Math.max(2,Math.round(h/_ps)));const _op=(op!=null?op:0.5)*(G79?1.9:_no2112i?1:1.5);return new THREE.MeshBasicMaterial({map:t,color:_netCol,transparent:true,opacity:Math.min(0.85,_op),side:THREE.DoubleSide,fog:false,depthWrite:false});};/* [7.13.1] opacità per-piano: i piani visti DI TAGLIO (tetto/lati) compattano la griglia in un pannello bianco → molto più trasparenti · [7.15.0] fondo 0.65→0.5 (anti-slab) */
   const netM=_mkNetMat(7.32,2.44);// materiale base (rete di fondo) — i piani laterali/tetto creano il proprio con la maglia alla stessa scala
   const _g1701=!(typeof window!=='undefined'&&window.__CPM_NO_G1701),_reti1701=[];
   let awayGoalNet=null; // CINE-6: rete porta avversaria (+x) esposta per il pulse al gol
@@ -18646,6 +18719,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      semitrasparente: scurisce quello che sta dietro (i pali bianchi hanno sempre un fondo piu' scuro)
      senza coprirlo. Misura: fotografia dalla camera di cronaca col pallone in area, ON vs rosso —
      pixel quasi neri (lum<32) nella zona della porta e luminanza media dietro i pali. */
+  if(G79)bordo1679(scene,(typeof homeHex==='string'?homeHex:'')+'|'+(typeof awayHex==='string'?awayHex:''));
   const _bd768=!(typeof window!=='undefined'&&window.__CPM_NO768);
   /* ⚠️ SECONDA DIAGNOSI, PROVATA CON LA VERNICE: il piano e' a UNA FACCIA (FrontSide, normale +x per entrambe
      le porte) — dal campo lo si vede solo dietro la porta a -x. Alla ripresa lo stadio ruota di 180 gradi (7.732)
@@ -18653,7 +18727,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      screenshot del PO sono del secondo tempo (86' e 63'). Nel primo tempo la porta d'attacco non aveva alcun
      fondale (misurato: mesh in quadro, 0 pixel rossi dipinti). Ora due facce e ombra leggera (0,35): stessa
      cavita' in entrambi i tempi, nessuna parete. */
-  const goalBackdropMat=_bd768?new THREE.MeshBasicMaterial({color:0x090c11,fog:false,transparent:true,opacity:0.35,depthWrite:false,side:THREE.DoubleSide}):new THREE.MeshBasicMaterial({color:0x090c11,fog:false});
+  const goalBackdropMat=_bd768?new THREE.MeshBasicMaterial({color:0x090c11,fog:false,transparent:true,opacity:G79?0.42:0.35,depthWrite:false,side:THREE.DoubleSide,...(G79?{map:ombra1679()}:{})}):new THREE.MeshBasicMaterial({color:0x090c11,fog:false});
   [[-51,1],[51,-1]].forEach(([gx,sign])=>{
     const bw=_bd768?(_GW+1.2):(_GW+4.6),bh=_bd768?(_GH+0.5):(_GH+0.8),bd=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),goalBackdropMat);/* [7.13.1 collaudo PO «manca un pezzo per ogni palo!»] la banda mancante era ESATTAMENTE l'altezza dei cartelloni dietro porta: da viste OBLIQUE il raggio camera→palo esce dal fondale (±4.36) e il palo bianco finisce sul cartellone chiaro → invisibile in quella fascia. Fondale ±5.96 (copre il worst-case realistico ~±5.3) e +0.8 in alto; i bordi esterni dei cartelloni (±6.5) restano visibili frontalmente. */
     bd.rotation.y=Math.PI/2;bd.position.set(gx+sign*1.35,bh/2-0.02,0);bd.renderOrder=1;scene.add(bd);// fondale porta (dietro la rete)
