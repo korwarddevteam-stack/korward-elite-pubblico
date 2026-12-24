@@ -76202,7 +76202,10 @@ function calcLegacyScore(p){
   try{score+=legacyPatrimonio24(p).pts;}catch(_e){}/* [7.992.0 Patrimonio F4] il patrimonio conta nell'eredità (max +60) */
   return Math.round(clamp(score,0,1000));
 }
-function getLegacyGrade(score){
+/* [giro 1854 · PO-2081] a fine carriera il gradino piu' basso diceva «Inizio Promettente» (MISURATO: ritiro vero a 34 anni, Francia/FC Cremona,
+   «🌱 Inizio Promettente · 133/1000» in testa al tributo). Con `fine` la carriera chiusa ha un nome da carriera chiusa. Rosso __CPM_NO_G1854. */
+function getLegacyGrade(score,fine){
+  if(fine&&score<200&&!(typeof window!=="undefined"&&window.__CPM_NO_G1854))return{label:"Carriera di Mestiere",e:"🛠️",color:"#6b7280"};
   if(score>=900)return{label:"Leggenda Assoluta",e:"👑",color:TH.accentText};
   if(score>=750)return{label:"Campione",e:"🏆",color:TH.txAmber};
   if(score>=600)return{label:"Professionista Eccellente",e:"⭐",color:TH.txBlue};
@@ -76212,14 +76215,18 @@ function getLegacyGrade(score){
 }
 function generateRetirementBio(p,legacyScore){
   const name=p.name||"Il giocatore";
-  const seasons=proCareerOf(p).seasons/* [7.272.0] solo le stagioni da professionista */;
+  /* [giro 1852 · PO-2079] al ritiro l'ultima stagione e' gia' nello storico ma `season` non e' andata avanti: proCareerOf la saltava.
+     MISURATO (carriera vera, Italia/FC Felsineo dai 32 ai 34 anni): testata «3 stagioni · 1 club · ritirato a 34 anni», biografia «ha
+     disputato 2 stagioni da professionista, realizzando 55 gol» (i gol erano di tutte e tre). Ora contano anche le stagioni da
+     professionista dello storico. Rosso __CPM_NO_G1852. */
+  const seasons=(typeof window!=="undefined"&&window.__CPM_NO_G1852)?proCareerOf(p).seasons:Math.max(proCareerOf(p).seasons,(()=>{try{return new Set((p.history||[]).filter(h=>h&&h.season!=null&&!_isYouthClubName(h.club)).map(h=>h.season)).size;}catch(_e){return 0;}})());
   const goals=p.totalGoals||0;
   const matches=proCareerOf(p).matches/* [7.272.0] presenze pro, Primavera esclusa */;
   const trophies=(p.trophies||[]).length;
   const caps=p.nationalCaps||0;
   const clubs=[...new Set((p.history||[]).map(h=>h.club).filter(Boolean))];
   const lastClub=p.club?.n||clubs[clubs.length-1]||"–";
-  const grade=getLegacyGrade(legacyScore);
+  const grade=getLegacyGrade(legacyScore,true);
   let bio=`${name} ha disputato ${seasons} stagioni da professionista, realizzando ${goals} gol in ${matches} presenze.`;
   /* [7.453.0 collaudo PO «scrivi meglio questo box, istituzionali che significa??»] La riga diceva
      «Ha conquistato 33 titolo istituzionali»: due guasti in una riga sola. (1) Il plurale di «titolo» non
@@ -76265,7 +76272,7 @@ function presenzeLettera159(p){const tot=(p&&(p.totalMatches||p.matches))||0;if(
    Rosso __CPM_NO_G382 = nessuna iscrizione. Guardiano leggende-382. */
 const LEGG382_KEY="cpm-leggende";
 function leggendeLeggi382(){try{const a=JSON.parse(safeLS.get(LEGG382_KEY)||"[]");return Array.isArray(a)?a.filter(x=>x&&x.id):[];}catch(_e){return[];}}
-function leggendaDa382(p,score){const h=p.history||[];const tr=p.trophies||[];const gr=getLegacyGrade(score);
+function leggendaDa382(p,score){const h=p.history||[];const tr=p.trophies||[];const gr=getLegacyGrade(score,true);
   const gol=p.totalGoals||p.goals||0;
   return{id:(p.name||"?")+"|"+(p.season||1)+"|"+gol,nome:p.name||"Giocatore",nat:p.nation||"",club:(p.club&&(p.club.n||p.club.name))||"",clubs:[...new Set(h.map(x=>x&&x.club).filter(Boolean))].slice(0,8),
     stagioni:stagioniLettera155(p),gol,assist:p.totalAssists||0,presenze:p.totalMatches||p.matches||0,trofei:tr.length,ovr:h.reduce((m,x)=>Math.max(m,(x&&x.ovr)||0),p.ovr||0),
@@ -76329,7 +76336,7 @@ function CardCartoline383({player}){const v=(player.cartoline383||[]);if(!v.leng
   </Card>);}
 function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
   const{player:p,legacyScore}=retData;
-  const grade=getLegacyGrade(legacyScore);
+  const grade=getLegacyGrade(legacyScore,true);
   useEffect(()=>{leggendaRegistra382(p,legacyScore);},[]);/* [giro 1138 · PO-382] iscrizione fra Le tue leggende */
   // [6.58.0] CERIMONIA DI RITIRO — tributo d'addio animato (flash-safe) prima del riepilogo. Saltata con reduced-motion.
   const _reduceCer=(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -76369,6 +76376,10 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
   const lastLg=history.length>0?history[history.length-1].league||history[history.length-1].lg||history[history.length-1].club:null;/* [6.74.0 QA-16] le entry di history salvano `league`, non `lg` → il lookup falliva sempre e la Hall of Fame confrontava un bomber di qualsiasi lega coi record della PRIMA lega del DB */
   const lgRecord=lastLg?(Object.entries(LEAGUE_RECORDS).find(([k])=>k===lastLg||history.some(h=>(h.league||h.lg)===k))||[null,null])[1]:null;
   const lgRecordAuto=lgRecord||Object.values(LEAGUE_RECORDS)[0]||null;
+  /* [giro 1854] il titolo diceva «Hall of Fame — Lega» (il record non porta il nome della lega) e chi stava sotto i primi cinque risultava
+     «#6 nella storia» anche con 25 gol (MISURATO, ritiro vero FC Cremona). Ora il nome vero della lega, e sotto la lista si dice «fuori». */
+  const _g1854=!(typeof window!=="undefined"&&window.__CPM_NO_G1854);
+  const lgNome1854=(lgRecordAuto&&(Object.entries(LEAGUE_RECORDS).find(([,v])=>v===lgRecordAuto)||[])[0])||null;
   const hofScorers=lgRecordAuto?[...lgRecordAuto.topScorers,{name:p.name,goals:p.totalGoals||0,isPlayer:true}].sort((a,b)=>b.goals-a.goals):[];
   const hofPos=hofScorers.findIndex(s=>s.isPlayer);
   // Journalist final verdicts
@@ -76523,7 +76534,7 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
 
       {/* Sprint 58: Hall of Fame */}
       {lgRecordAuto&&hofPos>=0&&(
-        <Fisarmonica id="ritiro-hall-of-fame" titolo={<>🏟️ Hall of Fame — {lgRecordAuto.league||"Lega"}</>}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",marginBottom:9,padding:"7px 12px",background:"linear-gradient(135deg,#1e1b4b 0%,#312e81 100%)",border:"1px solid rgba(99,102,241,0.3)"}}>
+        <Fisarmonica id="ritiro-hall-of-fame" titolo={<>🏟️ Hall of Fame — {(_g1854&&lgNome1854)||lgRecordAuto.league||"Lega"}</>}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",marginBottom:9,padding:"7px 12px",background:"linear-gradient(135deg,#1e1b4b 0%,#312e81 100%)",border:"1px solid rgba(99,102,241,0.3)"}}>
           <div style={{display:"flex",flexDirection:"column",gap:5}}>
             {hofScorers.slice(0,Math.min(8,hofPos+2)).map((s,i)=>(
               <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"5px 8px",borderRadius:RAD.sm,background:s.isPlayer?"rgba(99,102,241,0.25)":"rgba(0,0,0,0.2)",border:s.isPlayer?"1px solid rgba(99,102,241,0.5)":"none"}}>
@@ -76534,7 +76545,7 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
             ))}
           </div>
           <div style={{marginTop:8,textAlign:"center",fontSize:FS.caption,color:"rgba(165,180,252,0.7)",fontWeight:700}}>
-            {hofPos===0?"🥇 Sei il capocannoniere di tutti i tempi della lega!":hofPos<=2?`🥈 #${hofPos+1} nella storia della lega — straordinario!`:`#${hofPos+1} nella storia con ${p.totalGoals||0} gol in carriera`}
+            {hofPos===0?"🥇 Sei il capocannoniere di tutti i tempi della lega!":hofPos<=2?`🥈 #${hofPos+1} nella storia della lega — straordinario!`:(_g1854&&hofPos>=((lgRecordAuto.topScorers||[]).length))?`Fuori dai primi ${(lgRecordAuto.topScorers||[]).length} della storia della lega, con ${p.totalGoals||0} gol in carriera`:`#${hofPos+1} nella storia con ${p.totalGoals||0} gol in carriera`}
           </div>
         </Card></Fisarmonica>
       )}
@@ -76556,6 +76567,24 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
         </Card></Fisarmonica>
       )}
 
+      {/* [giro 1853 · PO-2080] la stagione d'addio promette premio e festa «alla cerimonia di fine stagione» (diario type addio), ma la
+          cerimonia non li nominava (MISURATO, due ritiri veri: Italia/FC Felsineo e Francia/FC Cremona, nessuna delle tre pagine). Qui
+          diventano fatti: il premio consegnato, la festa fatta, l'attestato del rivale. Rosso __CPM_NO_G1853. */}
+      {(()=>{if(typeof window!=="undefined"&&window.__CPM_NO_G1853)return null;
+        const _rs=(p.retireAnnounced||p.season||0);const _ad=(p.diary||[]).filter(d=>d&&d.type==="addio"&&d.season===_rs);
+        const _v=[];const _h=k=>_ad.find(d=>String(d.headline||"").indexOf(k)===0);
+        const _pr=_h("Premio alla carriera");if(_pr)_v.push({e:"🎖️",t:"Premio alla carriera",d:"Consegnato alla cerimonia di fine stagione: sei il primo a riceverlo da giocatore in attività."});
+        const _pa=_h("Il paese ti aspetta");if(_pa)_v.push({e:"🎺",t:"La festa in paese",d:"Piazza chiusa al traffico, la banda e il sindaco: il paese ti ha festeggiato come aveva promesso."});
+        const _at=_h("L'attestato di");if(_at)_v.push({e:"🤝",t:_at.headline,d:String(_at.body||"").replace(/\s*·\s*S\.\d+$/,"")});
+        if(!_v.length)return null;
+        return(<Fisarmonica id="ritiro-ultimo-saluto" titolo="🎖️ L'ultimo saluto" aperta={true}><Card data-cpm="ultimo-saluto1853" style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",marginBottom:9,padding:"7px 12px"}}>
+          <div style={{display:"flex",flexDirection:"column",gap:8}}>
+            {_v.map((x,i)=>(<div key={i} style={{display:"flex",gap:8,alignItems:"flex-start"}}>
+              <div style={{width:28,height:28,borderRadius:"50%",background:TH.goldText+"22",border:`1.5px solid ${TH.goldText}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.body,flexShrink:0}}>{x.e}</div>
+              <div style={{flex:1}}><div style={{fontSize:FS.small,fontWeight:800,color:TH.text}}>{x.t}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{x.d}</div></div>
+            </div>))}
+          </div>
+        </Card></Fisarmonica>);})()}
       {/* Sprint 58: Verdetto dei giornalisti */}
       {journalists.length>0&&(
         <Fisarmonica id="ritiro-verdetto-della-stampa" titolo="📰 Verdetto della Stampa" aperta={true}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",marginBottom:9,padding:"7px 12px"}}>
