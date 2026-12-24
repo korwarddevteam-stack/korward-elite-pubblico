@@ -1780,7 +1780,8 @@
     "guanti-1792": "node guanti-1792.mjs && FL=__CPM_NO_G1792 node guanti-1792.mjs",
     "collo-1795": "node collo-1795.mjs",
     "occhi-1796": "node occhi-1796.mjs",
-    "palloni-1797": "node palloni-1797.mjs"
+    "palloni-1797": "node palloni-1797.mjs",
+    "capelli-1798": "node capelli-1798.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
