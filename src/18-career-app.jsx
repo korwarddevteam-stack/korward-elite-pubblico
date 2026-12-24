@@ -995,6 +995,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      il club attuale si considera GIA' presentato — sarebbe assurdo convocare la stampa per una maglia che indossi da
      tre stagioni. Fa eccezione chi e' arrivato DA POCO (prestito in corso o passaggio registrato in questa stagione):
      quella presentazione non c'e' mai stata davvero, ed e' il caso segnalato dal proprietario. */
+  useEffect(()=>{try{setPlayer(p=>(typeof p.nomi1961==="number")?p:{...p,nomi1961:((p.week||1)<=1?(p.season||1):(p.season||1)+1)});}catch(_e){}},[]);/* [giro 1961] da quale stagione i cognomi della classifica marcatori sono unici (vedi cognomiUnici1961, src/17) */
   useEffect(()=>{ try{ setPlayer(p=>{ if((p.proStatus||"u18")!=="pro"||!p.club)return p; if(typeof p.presentedClub==="string")return p;
     const _sn=p.season||1, _fresco=!!p.loan||((p.history||[]).some(h=>h&&(h.season||0)>=_sn));
     return _fresco?{...p,presentedClub:"__nuovo__"}:{...p,presentedClub:(p.club.id||p.club.n||"")}; }); }catch(_e){} },[]);
