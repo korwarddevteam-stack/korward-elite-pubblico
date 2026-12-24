@@ -7186,6 +7186,20 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           const b=hl?forza*(primo?1.15:0.8):0;U.f1705.value+=(b-U.f1705.value)*Math.min(1,h*4);U.p1705.value=U.f1705.value*0.5;const e=vignRef1705.current;if(e){const o=hl?(primo?1:0.7):0;if(e._o!==o){e._o=o;e.style.opacity=o;}}
           if(this.primo!==primo){this.primo=primo;if(!this.porta){const P=new Set();scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.userData&&o.material.userData.porta1705)P.add(o.material);});this.porta=[...P];}for(const m of this.porta)m.depthTest=primo;}
           if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_G1705W={f:+U.f1705.value.toFixed(2),n:this.n,U,porta:(this.porta||[]).length,davanti:!!(this.porta&&this.porta.some(m=>!m.depthTest))};}};})();
+    /* [giro 1953 · PO-2180] PROGRAMMI PRONTI PRIMA DEL FISCHIO. Sul percorso vero (formazioni, poi «Ingresso in campo») 7 programmi su 82
+       si compilavano dopo il fischio, 2 con la scena 3D a schermo: i flash dei telefoni in tribuna (lampi1702, creati in accendi() al
+       momento del gol, in conclusione) e una variante degli sprite (nomi sopra i giocatori e fumogeni, all'avvio dell'highlight). Qui due
+       sprite (trama lineare e sRGB) e un punto con lo stesso shader dei flash, NASCOSTI: renderer.compile visita anche gli oggetti nascosti
+       (e la prova 7.999.16 li disegna su un bersaglio 4x4), quindi i programmi nascono nella preparazione e i materiali veri li trovano nella
+       cache di three. Nascosti non si disegnano e (giro 1950) non ricalcolano le matrici. Rosso __CPM_NO_G1953. Testimone __CPM_C1953. */
+    const _VS1953="attribute vec2 f;uniform float t;uniform float px;varying float k;void main(){vec4 p=modelViewMatrix*vec4(position,1.0);gl_Position=projectionMatrix*p;float d=mod(t-f.x+f.y*4.0,f.y);k=(t>f.x&&t<3.4)?exp(-d*8.0)*(1.0-smoothstep(2.4,3.4,t)):0.0;gl_PointSize=k<0.03?0.0:clamp(1000.0/-p.z,14.0,44.0)*px*(0.65+0.5*k);}",
+      _FS1953="varying float k;void main(){vec2 q=gl_PointCoord*2.0-1.0;float r=length(q);float a=exp(-r*r*7.0)+0.55*exp(-abs(q.x)*13.0-abs(q.y)*2.6)+0.55*exp(-abs(q.y)*13.0-abs(q.x)*2.6);a*=1.0-smoothstep(0.8,1.0,r);gl_FragColor=vec4(vec3(0.93,0.97,1.0)*a*k*2.2,1.0);}";
+    try{if(!(typeof window!=='undefined'&&window.__CPM_NO_G1953)){const g=new THREE.Group();g.name='caldo1953';g.visible=false;const cv=document.createElement('canvas');cv.width=cv.height=2;
+      const tl=new THREE.CanvasTexture(cv),ts=new THREE.CanvasTexture(cv);ts.encoding=THREE.sRGBEncoding;
+      for(const t of [tl,ts]){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));sp.visible=false;g.add(sp);}
+      const gp=new THREE.BufferGeometry();gp.setAttribute('position',new THREE.BufferAttribute(new Float32Array(3),3));gp.setAttribute('f',new THREE.BufferAttribute(new Float32Array(2),2));
+      const pt=new THREE.Points(gp,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:{value:-1},px:{value:1}},vertexShader:_VS1953,fragmentShader:_FS1953}));pt.visible=false;pt.frustumCulled=false;g.add(pt);
+      scene.add(g);if(typeof window!=='undefined')window.__CPM_C1953={figli:g.children.length};}}catch(_e1953){}
     const _bo1702=!_g1702?null:(()=>{const M=110,g=new THREE.PlaneGeometry(0.085,0.13),mt=new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide});
       const carta=new THREE.InstancedMesh(g,mt,M);carta.frustumCulled=false;carta.visible=false;carta.name="carta1702";const c=new THREE.Color(),P=[];
       for(let i=0;i<M;i++){P.push({v:0});carta.setColorAt(i,i%3===1?c.setHex(0xf2f2f2):c.set(_hCol).convertSRGBToLinear());}scene.add(carta);
@@ -7197,8 +7211,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
             for(let i=0;i<N;i++){let j=((i*7919+13)%N)/N*tot|0;j=(j+i*31)%tot;let w=0;while(w<Q.length-1&&j>=Q[w].count){j-=Q[w].count;w++;}Q[w].updateWorldMatrix(true,false);Q[w].getMatrixAt(j,m);m.premultiply(Q[w].matrixWorld);v.setFromMatrixPosition(m);{const l=Math.hypot(v.x,v.z)||1;pos[k*3]=v.x-v.x/l*0.45;pos[k*3+1]=v.y+1.6;pos[k*3+2]=v.z-v.z/l*0.45;}/* il telefono sta davanti al viso, verso il campo */f[k*2]=((i*37)%101)/101*0.9;f[k*2+1]=0.6+((i*53)%97)/97*1.5;k++;}
             const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('f',new THREE.BufferAttribute(f,2));
             const M2=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:{value:-1},px:{value:1}},
-              vertexShader:"attribute vec2 f;uniform float t;uniform float px;varying float k;void main(){vec4 p=modelViewMatrix*vec4(position,1.0);gl_Position=projectionMatrix*p;float d=mod(t-f.x+f.y*4.0,f.y);k=(t>f.x&&t<3.4)?exp(-d*8.0)*(1.0-smoothstep(2.4,3.4,t)):0.0;gl_PointSize=k<0.03?0.0:clamp(1000.0/-p.z,14.0,44.0)*px*(0.65+0.5*k);}",
-              fragmentShader:"varying float k;void main(){vec2 q=gl_PointCoord*2.0-1.0;float r=length(q);float a=exp(-r*r*7.0)+0.55*exp(-abs(q.x)*13.0-abs(q.y)*2.6)+0.55*exp(-abs(q.y)*13.0-abs(q.x)*2.6);a*=1.0-smoothstep(0.8,1.0,r);gl_FragColor=vec4(vec3(0.93,0.97,1.0)*a*k*2.2,1.0);}"});
+              vertexShader:_VS1953,
+              fragmentShader:_FS1953});
             M2.uniforms.px.value=renderer.getPixelRatio();this.lampi=new THREE.Points(G,M2);this.lampi.name="lampi1702";this.lampi.frustumCulled=false;this.lampi.renderOrder=6;scene.add(this.lampi);this.n=N;}
           this.lt=0;this.lampi.visible=true;},
         passo(h,on,hx,hz,hl){if(on&&!this.on&&celebT>=0){const l=Math.hypot(camera.position.x-hx,camera.position.z-hz)||1;this.lancia(hx,hz,(camera.position.x-hx)/l,(camera.position.z-hz)/l);}this.on=on;
