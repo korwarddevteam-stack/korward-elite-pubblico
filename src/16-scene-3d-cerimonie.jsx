@@ -931,6 +931,15 @@ function _fuori2048(T){const c=document.createElement('canvas');c.width=512;c.he
   for(const x of [92,404]){g.lineWidth=2.2;g.strokeStyle='#ffffff';g.strokeRect(x-26,102,52,21);g.lineWidth=0.5;g.strokeStyle='rgba(255,255,255,0.5)';for(let k=1;k<10;k++){g.beginPath();g.moveTo(x-26+k*5.2,103);g.lineTo(x-26+k*5.2,121);g.stroke();}}
   for(let i=0;i<7;i++){const x=40+i*70+rr(i)*20,y=138+rr(i+9)*24;g.fillStyle=i%2?'#f08a24':'#f2d324';g.beginPath();g.moveTo(x,y-7);g.lineTo(x+4,y);g.lineTo(x-4,y);g.fill();}
   const t=new T.CanvasTexture(c);t.anisotropy=1;return t;}
+/* [giro 2048] IL POLPASTRELLO DELL'INDICE. MISURATO (mano chiusa sul microfono, corpo lod1): due vertici della punta dell'indice pesavano sul MEDIO
+   (middle_02 0,96) con tutti i vicini sull'indice: a dita chiuse la punta si tirava di 3,7 volte e usciva un artiglio. Un vertice che pesa su un dito
+   mentre tutti i suoi vicini stanno su un altro prende i pesi del vicino piu' prossimo. Una volta per geometria, nessun costo dopo. */
+function _dita2048(root){let n=0;try{root.traverse(o=>{if(!o.isSkinnedMesh||!o.skeleton||!o.geometry.index||o.geometry.userData.dita2048)return;const g=o.geometry,P=g.attributes.position,I=g.attributes.skinIndex,W=g.attributes.skinWeight,X=g.index;g.userData.dita2048=1;if(!I||!W)return;
+    const G=['getX','getY','getZ','getW'],dito=i=>{let b=0,w=-1;for(const k of G){const v=W[k](i);if(v>w){w=v;b=I[k](i);}}const m=/^(index|middle|ring|pinky|thumb)_0\d_([lr])$/.exec((o.skeleton.bones[b]||{}).name||'');return m?m[1]+m[2]:null;};
+    const id=new Map(),K=[];for(let i=0;i<P.count;i++){const k=P.getX(i).toFixed(5)+'|'+P.getY(i).toFixed(5)+'|'+P.getZ(i).toFixed(5);K.push(k);if(dito(i)){if(!id.has(k))id.set(k,{i,d:dito(i),v:new Set()});}}
+    for(let t=0;t<X.count;t+=3)for(let a=0;a<3;a++)for(let b=0;b<3;b++){const p=K[X.getX(t+a)],q=K[X.getX(t+b)];if(p!==q&&id.has(p)&&id.has(q))id.get(p).v.add(q);}
+    const fuori=new Map();for(const [k,e] of id){const L=[...e.v].map(q=>id.get(q));if(L.length<3||L.some(q=>q.d===e.d))continue;const c=L[0].d;if(!L.every(q=>q.d===c))continue;let m=null,dm=1e9;for(const q of L){const d=Math.hypot(P.getX(q.i)-P.getX(e.i),P.getY(q.i)-P.getY(e.i),P.getZ(q.i)-P.getZ(e.i));if(d<dm){dm=d;m=q.i;}}fuori.set(k,m);}
+    if(!fuori.size)return;for(let i=0;i<P.count;i++){const m=fuori.get(K[i]);if(m==null)continue;I.setXYZW(i,I.getX(m),I.getY(m),I.getZ(m),I.getW(m));W.setXYZW(i,W.getX(m),W.getY(m),W.getZ(m),W.getW(m));n++;}I.needsUpdate=true;W.needsUpdate=true;});}catch(_e){}return n;}
 function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala416=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
   React.useEffect(()=>{
@@ -943,7 +952,10 @@ function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala
     const spons=((typeof sponsorMaglia1090==='function')&&sponsorMaglia1090(club))||((typeof sponsorDi947==='function')?sponsorDi947(club):"Marelluce");
     const stato={pronta:false,corpi:0,figurina:false,t:0,fot:0,inq:null,stacchi:0,stemma:false,errore:null,club:nomeClub,sponsor:spons,presa:0};
     /* per il guardiano: distanza fra il palmo del giornalista e l'asse del microfono, altezza dei polsi dell'eroe (metri) */
-    stato.prova=()=>{const o={presa:9,polsi:[]};try{const a=new T.Vector3(),q=new T.Vector3();if(giorn){const M=_ossaMano1711(giorn.av,'r');M.dita[1][0].getWorldPosition(a);q.set(0,1,0).applyQuaternion(mic.quaternion);a.sub(mic.position);o.presa=a.addScaledVector(q,-a.dot(q)).length();}for(const l of ['l','r']){const M=_ossaMano1711(U[0].av,l);o.polsi.push(M.H.getWorldPosition(a).y);}}catch(_e){}return o;};
+    stato.prova=()=>{const o={presa:9,polsi:[]};try{const a=new T.Vector3(),q=new T.Vector3();if(giorn){const M=_ossaMano1711(giorn.av,'r');M.dita[1][0].getWorldPosition(a);q.set(0,1,0).applyQuaternion(mic.quaternion);a.sub(mic.position);o.presa=a.addScaledVector(q,-a.dot(q)).length();}for(const l of ['l','r']){const M=_ossaMano1711(U[0].av,l);o.polsi.push(M.H.getWorldPosition(a).y);}
+      /* corpi: spalle/anche, quota della spalla sotto il collo (in anche), omero e avambraccio sulla statura, gomito del braccio che tiene il microfono */
+      o.corpi=U.map(u=>{const B=_ossa23(u.av),p=n=>B[n].getWorldPosition(new T.Vector3()),d=(m,n)=>p(m).distanceTo(p(n)),Aj=d('thigh_l','thigh_r'),Nk=p('neck_01').y,H=u.alt,g=p('upperarm_r').sub(p('lowerarm_r')).angleTo(p('hand_r').sub(p('lowerarm_r')))*57.29578;
+        return{ruolo:u.ruolo,spalle:d('upperarm_l','upperarm_r')/Aj,quota:Math.min(p('upperarm_l').y-Nk,p('upperarm_r').y-Nk)/Aj,omero:d('upperarm_r','lowerarm_r')/H,avambraccio:d('lowerarm_r','hand_r')/H,gomito:g};});}catch(_e){}return o;};
     try{window.__CPM_ZM2048=stato;}catch(_e){}
     const scene=new T.Scene();scene.background=new T.Color(0xcfdde4);
     if(typeof sviluppoColore178==='function')sviluppoColore178(renderer,scene,{luce:1,nome:'zona2048'});
@@ -965,8 +977,8 @@ function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala
       cl(M,0.011,0.011,0.42,'#8d96a2',s*0.86,0.08+PH+0.05,ZP+0.2,8,Math.PI/2-0.2);cl(M,0.05,0.036,0.13,'#30363f',s*0.86,0.08+PH+0.07,ZP+0.42,14,0.75);}
     for(const y of [0.06,0.1+PH])cl(M,0.02,0.02,PW+0.05,'#c3cad3',0,y,ZP,10,0,0,Math.PI/2);
     /* il nastro fra l'eroe e i giornalisti: due paletti e la fettuccia nel colore del club */
-    const PAL=[[-1.55,0.02],[1.5,0.02]];for(const [x,z] of PAL){cl(M,0.024,0.024,0.95,'#d5dae1',x,0.475,z,14);cl(M,0.15,0.16,0.035,'#9aa3ae',x,0.018,z,22);cl(M,0.034,0.034,0.06,'#6b7480',x,0.95,z,14);}
-    {const g=new T.BoxGeometry(3.05,0.055,0.004,14,1,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i)/1.525;p.setY(i,p.getY(i)-0.05*(1-u*u));}g.computeVertexNormals();O.push([g,c1,-0.025,0.925,0.02,0,0,0]);}
+    const PAL=[[-1.55,-0.10],[1.5,-0.10]];for(const [x,z] of PAL){cl(M,0.024,0.024,0.95,'#d5dae1',x,0.475,z,14);cl(M,0.15,0.16,0.035,'#9aa3ae',x,0.018,z,22);cl(M,0.034,0.034,0.06,'#6b7480',x,0.95,z,14);}
+    {const g=new T.BoxGeometry(3.05,0.055,0.004,14,1,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i)/1.525;p.setY(i,p.getY(i)-0.05*(1-u*u));}g.computeVertexNormals();O.push([g,c1,-0.025,0.925,-0.10,0,0,0]);}
     /* un vaso con la pianta e la panca sotto la vetrata: il corridoio e' un posto vero */
     cl(O,0.17,0.13,0.36,'#f0f1f2',2.35,0.18,-1.9,18);cl(O,0.15,0.15,0.02,'#4a3526',2.35,0.355,-1.9,14);
     for(let i=0;i<22;i++){const a=i*2.4,h=0.38+((i*7)%11)/11*0.55,r=0.07+((i*5)%7)/7*0.22,g=new T.SphereGeometry(1,6,4);O.push([g,['#2f6b36','#3c7f41','#285c31','#4b8f4a'][i%4],2.35+Math.sin(a)*r,0.36+h*0.72,-1.9+Math.cos(a)*r,0.5*Math.cos(a),a,0.5*Math.sin(a),[0.035,0.17+0.05*(i%3),0.075]]);}
@@ -981,14 +993,14 @@ function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala
     const atl=tela(384,128,g=>{sigle.forEach((e,i)=>{const x=i*128;g.fillStyle=e.c;g.fillRect(x,0,128,128);g.fillStyle="rgba(255,255,255,0.16)";g.fillRect(x,0,128,26);g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";const f=fit(g,e.s,104,68);g.font="900 "+f+"px "+FONT;g.fillText(e.s,x+64,74);});});
     const mAtl=new T.MeshStandardMaterial({map:atl,roughness:0.5}),mFer=new T.MeshStandardMaterial({color:0x2a2e36,roughness:0.38,metalness:0.6}),mSch=new T.MeshStandardMaterial({color:0x16181d,roughness:0.95});
     /* un microfono da intervista lungo l'asse y: manico, cubo della testata, spugna; origine al centro della presa */
-    const microfono=i=>{const G=new T.Group(),a=(g,m,y)=>{const o=new T.Mesh(g,m);o.position.y=y;G.add(o);return o;};a(new T.CylinderGeometry(0.0155,0.0125,0.19,14),mFer,-0.005);a(new T.CylinderGeometry(0.021,0.017,0.03,14),mFer,0.128);
+    const microfono=i=>{const G=new T.Group(),a=(g,m,y)=>{const o=new T.Mesh(g,m);o.position.y=y;G.add(o);return o;};a(new T.CylinderGeometry(0.0195,0.0165,0.19,16),mFer,-0.005);a(new T.CylinderGeometry(0.0225,0.0195,0.03,16),mFer,0.128);
       const cu=new T.BoxGeometry(0.066,0.05,0.066),uv=cu.attributes.uv;for(let k=0;k<uv.count;k++){const f=Math.floor(k/4);let u=uv.getX(k),v=uv.getY(k);if(f===2||f===3){u=0.06;v=0.1;}uv.setXY(k,(i+u)/3,v);}a(cu,mAtl,0.098);
       const s=a(new T.SphereGeometry(0.0285,18,14),mSch,0.166);s.scale.set(1,1.2,1);return G;};
     const BOC=new T.Vector3(0,1.55,-0.2),su=new T.Vector3(0,1,0),_d=new T.Vector3();
     [[0.42,0.30,0.12,1.30,0.06,1],[-0.13,0.40,-0.045,1.24,0.10,2]].forEach(([x,z,tx,ty,tz,i])=>{const b=new T.Vector3(x,1.06,z),t=new T.Vector3(tx,ty,tz);cl(M,0.011,0.013,1.05,'#3a404a',x,0.535,z,10);cl(M,0.13,0.14,0.022,'#2b3038',x,0.012,z,20);
       const m=microfono(i);_d.subVectors(BOC,t).normalize();m.quaternion.setFromUnitVectors(su,_d);m.position.copy(t);scene.add(m);
       const p=t.clone().addScaledVector(_d,-0.09),L=p.distanceTo(b),e=new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(su,p.clone().sub(b).normalize()));M.push([new T.CylinderGeometry(0.0085,0.0095,L,8),'#3a404a',(b.x+p.x)/2,(b.y+p.y)/2,(b.z+p.z)/2,e.x,e.y,e.z]);cl(M,0.02,0.02,0.04,'#20242b',x,1.06,z,10);});
-    const mic=microfono(0);mic.position.set(-0.262,1.225,0.135);scene.add(mic);
+    const mic=microfono(0);mic.position.set(-0.292,1.20,0.150);scene.add(mic);
     const arr=_unisci1772(T,O,new T.MeshStandardMaterial({vertexColors:true,roughness:0.78}));arr.name='arredi2048';scene.add(arr);
     const met=_unisci1772(T,M,new T.MeshStandardMaterial({vertexColors:true,roughness:0.36,metalness:0.55}));met.name='metalli2048';scene.add(met);stato.pezzi=O.length+M.length;
     /* ── fuori: il campo, un piano solo dietro i vetri ── */
@@ -1019,26 +1031,26 @@ function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala
     scene.add(new T.HemisphereLight(0xf2f7ff,0xa8a29a,0.62));const lc=new T.DirectionalLight(0xfff3e2,0.78);lc.position.set(1.7,3.4,3.2);scene.add(lc);
     const lr=new T.DirectionalLight(0xdcebff,0.42);lr.position.set(-2.4,2.6,-3.2);scene.add(lr);const lf=new T.DirectionalLight(0xeaf2ff,0.24);lf.position.set(-2.8,1.6,2.4);scene.add(lf);
     const _omb=(typeof _ombre1029==='function')?_ombre1029(scene,[pav]):null;
-    /* ── le inquadrature: mezzo busto oltre la spalla del giornalista · largo · tre quarti dall'altro lato. Il quadro si adatta alla striscia: su un
+    /* ── le inquadrature: mezzo busto oltre la spalla del giornalista · largo · di fianco ai due, col braccio che tiene il microfono visto per intero (da dietro il giornalista il braccio spariva dietro la schiena e la mano sembrava uscire dal petto). Il quadro si adatta alla striscia: su un
          telefono basso (scena molto larga e bassa) si guarda piu' in alto e piu' stretto, il viso resta grande ── */
-    const INQ={A:{p:[0.62,1.60,2.05],p2:[0.52,1.58,1.86],g:[-0.06,1.42,-0.35],f:31},B:{p:[1.55,1.66,3.25],p2:[1.2,1.62,3.05],g:[-0.08,1.26,-0.45],f:36},C:{p:[-0.98,1.62,1.62],p2:[-0.86,1.6,1.5],g:[0.04,1.45,-0.35],f:30}};
+    const INQ={A:{p:[0.66,1.60,2.05],p2:[0.57,1.58,1.90],g:[-0.19,1.41,-0.30],f:33},B:{p:[1.55,1.66,3.25],p2:[1.2,1.62,3.05],g:[-0.08,1.26,-0.45],f:36},C:{p:[1.12,1.52,1.34],p2:[1.02,1.51,1.26],g:[-0.27,1.36,0],f:36}};
     const SEQ=[["B",0,3.4],["A",3.4,12],["C",12,17],["A",17,24]],SEQL=24;stato.INQ=INQ;
     const inq=t=>{const tt=t%SEQL;for(const s of SEQ)if(tt>=s[1]&&tt<s[2])return [s[0],(tt-s[1])/(s[2]-s[1])];return ["A",0];};
     const metti=(k,u)=>{const s=INQ[k],e=u*u*(3-2*u)*0.6+u*0.4,st=Math.max(0,Math.min(1,(cam.aspect-1.7)/1.3));cam.position.set(s.p[0]+(s.p2[0]-s.p[0])*e,s.p[1]+(s.p2[1]-s.p[1])*e,s.p[2]+(s.p2[2]-s.p[2])*e);cam.lookAt(s.g[0],s.g[1]+0.10*st,s.g[2]);const f=s.f*(1-0.24*st);if(Math.abs(cam.fov-f)>0.01){cam.fov=f;cam.updateProjectionMatrix();}};
     metti("B",0);
     /* ── i corpi: l'eroe in tuta e il giornalista che tende il microfono ── */
-    const U=[];let giorn=null;const G0=new T.Vector3(),A0=new T.Vector3(),N0=new T.Vector3(),polo=new T.Vector3(-0.55,-0.8,0.25);
+    const U=[];let giorn=null;const G0=new T.Vector3(),A0=new T.Vector3(),SP=new T.Vector3(),N0=new T.Vector3(),polo=new T.Vector3(-0.35,-0.9,0.35);
     const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null):Promise.resolve(null);
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!alive)return;if(!pkg){stato.errore='pacchetto';stato.pronta=true;return;}
-      try{const idle=(pkg.animations||[]).find(c=>c&&c.name==='idle'),K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
+      try{stato.dita=_dita2048(pkg.scene);const idle=(pkg.animations||[]).find(c=>c&&c.name==='idle'),K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
         const nuovo=(o)=>{const av=corpoCG23(pkg,{shirt:o.kit.shirt,shorts:o.kit.shorts,socks:o.kit.socks,altezza:o.alt});if(!av)return null;try{if(K)K._applyHyperKit(av,o.kit,null);}catch(_e){}try{if(K&&K._vesti573)K._vesti573(av,'tuta',o.kit);}catch(_e){}
           try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:o.girth||1});}catch(_e){}const fg=(typeof figurina240==='function')?figurina240(av,o.chiave,'zona2048',o.ruolo,o.tipo):null;
-          av.position.set(o.x,0,o.z);av.rotation.y=o.ry;av.traverse(q=>{if(q.isMesh)q.frustumCulled=false;});scene.add(av);const mx=new T.AnimationMixer(av);if(idle){const a=mx.clipAction(idle);a.play();a.timeScale=0.45;a.time=o.t0||0;}const u={av,mx,ruolo:o.ruolo,fg:!!fg};U.push(u);return u;};
+          av.position.set(o.x,0,o.z);av.rotation.y=o.ry;av.traverse(q=>{if(q.isMesh)q.frustumCulled=false;});scene.add(av);const mx=new T.AnimationMixer(av);if(idle){const a=mx.clipAction(idle);a.play();a.timeScale=0.45;a.time=o.t0||0;}const u={av,mx,alt:o.alt,ruolo:o.ruolo,fg:!!fg};U.push(u);return u;};
         const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1},kitE=(typeof buildKit==='function')?buildKit(c1):{shirt:c1,shorts:c2,socks:c1,shoes:'#141418'};kitE.stemma=club;
         const e=nuovo({kit:kitE,alt:Math.min(1.95,ce.height||1.86),girth:ce.girth||1,chiave:eroe||'eroe',ruolo:'eroe',x:0,z:-0.35,ry:-0.04});if(!e){stato.errore='corpo';stato.pronta=true;return;}stato.figurina=e.fg;
         /* il giornalista e' un uomo del pacchetto dei corpi: se chi chiede e' una collega, il microfono lo tiene un altro inviato */
         const donna=(typeof giornalistaDonna==='function')&&giornalistaDonna({name:jName}),chi=(jName&&!donna)?jName:'inviato '+(sigle[0]&&sigle[0].s);
-        giorn=nuovo({kit:{stile:'giubbotto',shirt:'#3b4a63',shorts:'#2b3140',socks:'#2b3140',camicia:'#e8e6df',pantaloni:'#4a4238',scarpe:'#2a2622',shoes:'#2a2622',pattern:'solid'},alt:1.77,girth:1,chiave:chi,tipo:'giornalista',ruolo:'giornalista',x:-0.60,z:0.345,ry:Math.atan2(0.58,-0.70),t0:1.3});
+        giorn=nuovo({kit:{stile:'giubbotto',shirt:'#3b4a63',c2:'#26314a',shorts:'#2b3140',socks:'#2b3140',camicia:'#e8e6df',pantaloni:'#4a4238',scarpe:'#2a2622',shoes:'#2a2622',pattern:'solid'},alt:1.77,girth:1,chiave:chi,tipo:'giornalista',ruolo:'giornalista',x:-0.575,z:0.30,ry:Math.atan2(0.50,-0.70),t0:1.3});
         stato.corpi=U.length;const VT=(x,y,z)=>new T.Vector3(x,y,z);
         e.mete=[VT(-0.62,1.62,0.55),VT(-0.62,1.62,0.55),VT(0.7,1.55,2.2),VT(-0.62,1.62,0.55),VT(1.2,1.5,0.7)];if(giorn)giorn.mete=[VT(0,1.7,-0.3)];
         stato.pronta=true;}catch(_e){stato.errore=String(_e&&_e.message||_e).slice(0,120);stato.pronta=true;try{console.warn('[CPM-2048]',_e);}catch(_ee){}}});
@@ -1049,8 +1061,9 @@ function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala
       for(const q of U){try{if(typeof _dis1583==='function')_dis1583(q.av);if(q.v)q.v.disfa();_gambeGiu1821(q.av);q.mx.update(dt);_gambeSu1821(q.av,q.ruolo==='eroe'?0.30:0.24,1);_spalle146(_ossa23(q.av));
           if(q.v===undefined)q.v=_vivo1881(q.av,'zonamista',q.mete)||null;if(q.v)q.v.posa(el,dt);
           if(q===giorn&&typeof _impugna1711==='function'){/* il microfono teso verso la bocca dell'eroe: respira con chi lo tiene */
-            G0.set(-0.262+Math.sin(el*0.9)*0.004,1.225+Math.sin(el*1.5)*0.005,0.135+Math.sin(el*0.7+1)*0.004);A0.subVectors(BOC,G0).normalize();mic.position.copy(G0);mic.quaternion.setFromUnitVectors(su,A0);
-            /* indice in alto verso il cubo: A va dall'indice al mignolo, cioe' lungo il manico verso il basso */A0.negate();N0.set(0.75,0.1,-0.45);stato.presa=_impugna1711(q.av,'r',G0,A0,N0,0.0145,1,polo,'mic2048',false,null,dt);}}catch(_e){stato.errore=String(_e&&_e.message||_e).slice(0,120);}}
+            /* la mano sta davanti alla sua spalla, che si muove di qualche centimetro col respiro: a punto fisso il gomito andava da 118 a 172 gradi */_ossa23(q.av).upperarm_r.getWorldPosition(_d);if(!SP.lengthSq())SP.copy(_d);SP.lerp(_d,Math.min(1,dt*7));
+            G0.set(SP.x+0.112+Math.sin(el*0.9)*0.004,SP.y-0.225+Math.sin(el*1.5)*0.004,SP.z-0.232);A0.subVectors(BOC,G0).normalize();mic.position.copy(G0);mic.quaternion.setFromUnitVectors(su,A0);
+            /* indice in alto verso il cubo: A va dall'indice al mignolo, cioe' lungo il manico verso il basso */A0.negate();N0.set(0.75,0.1,-0.45);stato.presa=_impugna1711(q.av,'r',G0,A0,N0,0.0205,1,polo,'mic2048',false,null,dt);}}catch(_e){stato.errore=String(_e&&_e.message||_e).slice(0,120);}}
       if(_omb)try{_omb.agg();}catch(_e){}
       _antiZ1241(scene,'zonamista',renderer);renderer.render(scene,cam);
       try{if(window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('zona2048',renderer,scene,cam);}catch(_e){}

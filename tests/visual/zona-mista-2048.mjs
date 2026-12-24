@@ -5,7 +5,10 @@
    risposte tutte raggiungibili (ultima risposta dentro il foglio, foglio nello schermo) con almeno 100 px di scena sopra, a 360x640 e 384x758
    col testo normale e +30%; C la mano del giornalista e' sul microfono (palmo a meno di 9 cm dal manico) e le braccia dell'eroe stanno giu';
    D dopo la risposta la scena si smonta e il suo contesto grafico e' chiuso; E durante la corsa di «Vai al prossimo momento» non si monta
-   (regola del sorgente); F dopo la partita resta la sala stampa. Rosso __CPM_NO_G2048: il riquadro senza scena, deve cadere. */
+   (regola del sorgente); G i corpi hanno le proporzioni degli highlights (Antonio 24/12 «il giornalista ha braccio corto, spalle strette»):
+   spalle/anche 2,30-2,65, spalla non piu' giu' di 0,56 anche sotto il collo, omero 0,10-0,13 e avambraccio 0,12-0,155 della statura, e il
+   braccio che tiene il microfono ha il gomito piegato (105-155 gradi: quasi teso verso chi guarda si legge corto), su cinque istanti; F dopo la partita resta la sala stampa. Rosso __CPM_NO_G2048: il riquadro senza scena, deve cadere.
+   Con CPM_FLAG=__CPM_NO_G2019 (spalle cadenti di prima) il punto G deve cadere. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -18,8 +21,8 @@ async function apri(w, h, tg, u18) {
   const save = u18 ? { ...PRO, player: { ...PRO.player, proStatus: 'u18', club: { ...PRO.player.club, isU18: true, n: nomeClub(PRO) + ' U18' } } } : PRO;
   const page = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: FOTO ? 2 : 1, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
   await installCdnRoutes(page); page._err = []; page.on('pageerror', e => page._err.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(([d, t, r]) => { window.__CPM_GLB = true; if (r) window.__CPM_NO_G2048 = 1; if (!sessionStorage.getItem('g2048')) { localStorage.clear(); localStorage.setItem('cpm-v3', JSON.stringify(d)); localStorage.setItem('cpm-testo-grande', t); sessionStorage.setItem('g2048', '1'); }
-    const G = HTMLCanvasElement.prototype.getContext; window.__ctx2048 = []; HTMLCanvasElement.prototype.getContext = function (k, ...a) { const c = G.call(this, k, ...a); if (c && /webgl/.test(k) && !window.__ctx2048.includes(c)) window.__ctx2048.push(c); return c; }; }, [save, String(tg), ROSSO]);
+  await page.addInitScript(([d, t, r, fl]) => { window.__CPM_GLB = true; if (r) window.__CPM_NO_G2048 = 1; if (fl) window[fl] = 1; if (!sessionStorage.getItem('g2048')) { localStorage.clear(); localStorage.setItem('cpm-v3', JSON.stringify(d)); localStorage.setItem('cpm-testo-grande', t); sessionStorage.setItem('g2048', '1'); }
+    const G = HTMLCanvasElement.prototype.getContext; window.__ctx2048 = []; HTMLCanvasElement.prototype.getContext = function (k, ...a) { const c = G.call(this, k, ...a); if (c && /webgl/.test(k) && !window.__ctx2048.includes(c)) window.__ctx2048.push(c); return c; }; }, [save, String(tg), ROSSO, process.env.CPM_FLAG || '']);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /continua/i.test(x.innerText || '')), null, { timeout: 90000 }); await sleep(500);
   await page.evaluate(() => [...document.querySelectorAll('button')].find(x => /continua/i.test(x.innerText || '')).click());
@@ -44,6 +47,10 @@ for (const c of CASI) {
   no(f && f.top >= 0 && f.bot <= f.H + 1 && f.u <= f.bot + 1 && f.scena >= 100, `B foglio ${f && f.top}-${f && f.bot}/${f && f.H}, ultima di ${f && f.n} risposte a ${f && f.u} (all'apertura ${f && f.u0}), scena ${f && f.scena} px`);
   if (f && tg === '0') no(f.u0 <= f.H, `B testo normale: tutte le risposte in vista senza scorrere (${f.u0}/${f.H})`);
   if (s) { const m = await p.evaluate(() => window.__CPM_ZM2048.prova()); no(m.presa < 0.09, `C mano del giornalista a ${(m.presa * 100).toFixed(1)} cm dal manico`); no(m.polsi.every(y => y < 1.05 && y > 0.6), `C polsi dell'eroe a ${m.polsi.map(y => y.toFixed(2)).join(' e ')} m da terra`); }
+  if (s) { const L = []; for (let i = 0; i < 5; i++) { L.push(await p.evaluate(() => window.__CPM_ZM2048.prova().corpi)); await sleep(700); }
+    for (const ru of ['eroe', 'giornalista']) { const C = L.map(x => x && x.find(q => q.ruolo === ru)).filter(Boolean), v = k => C.map(q => q[k]), da = k => Math.min(...v(k)), a = k => Math.max(...v(k)), n2 = x => x.toFixed(2);
+      no(C.length === 5 && da('spalle') >= 2.30 && a('spalle') <= 2.65 && da('quota') >= -0.56 && da('omero') >= 0.10 && a('omero') <= 0.13 && da('avambraccio') >= 0.12 && a('avambraccio') <= 0.155, `G ${ru}: spalle ${n2(da('spalle'))}-${n2(a('spalle'))} anche, quota ${n2(da('quota'))}, omero ${da('omero').toFixed(3)}, avambraccio ${da('avambraccio').toFixed(3)} della statura`);
+      if (ru === 'giornalista') no(da('gomito') >= 105 && a('gomito') <= 155, `G gomito del braccio col microfono ${da('gomito').toFixed(0)}-${a('gomito').toFixed(0)} gradi`); } }
   no(!p._err.length, `nessun errore di pagina ${p._err.join(' | ')}`);
   if (c === CASI[0] && s) {
     const prima = await p.evaluate(() => { window.__c2048 = window.__ctx2048[window.__ctx2048.length - 1]; return { vivi: window.__ctx2048.filter(x => !x.isContextLost()).length, tela: !!document.querySelector('[data-cpm-scena="zonamista2048"] canvas') }; });
