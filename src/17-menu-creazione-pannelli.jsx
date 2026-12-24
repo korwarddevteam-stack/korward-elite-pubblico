@@ -2421,6 +2421,21 @@ function frenoPop1511(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G15
   const wk=(p.season||1)*100+(p.week||1);let cal=p.popCalo1511||0;
   if(v>T&&prev>T&&((p.week||1)%2===0)&&cal!==wk){v=Math.max(T,v-1);cal=wk;}/* una volta sola per settimana */
   if(v===cur&&p.popRif1511===v&&(p.popCalo1511||0)===cal)return p;return {...p,popularity:v,popRif1511:v,popCalo1511:cal};}
+/* [giro 2099] FIDUCIA DEL MISTER DAI RISULTATI (in prova, scheda ad Antonio 24/12 «Le parole col mister devono poter portare la fiducia a
+   100 senza risultati?», consigliata «No, tetto dai risultati»). Misurato su tre carriere con risposte miste: in due stagioni +85 di fiducia
+   dalle risposte alle finestre e -6 dalle partite; una punta da 48 al Torino Athletic passa da 30 a 100 con 0 gol in 31 gare e la scelta
+   «convocazioni dalla forza» (giro 2098) vale solo il primo anno. Ora le risposte alzano la fiducia solo fino al tetto dei risultati:
+   55 senza voti, poi 55 + 30 per decimo di voto medio sopra 6,3 nelle ultime 6 gare con voto + 5 a gol in quelle gare, fra 55 e 100.
+   I cali passano sempre; chi e' gia' sopra il tetto (salvataggi, periodo no) scende di 1 a settimana. Rosso __CPM_NO_G2099 = come prima. */
+function tettoFid2099(p){const M=((p&&p.matchHistory)||[]).filter(m=>m&&m.rating!=null&&!m.nonConvocato&&!m.squalificato).slice(-6);
+  if(!M.length)return 55;const avg=M.reduce((a,m)=>a+(+m.rating||0),0)/M.length,g=M.reduce((a,m)=>a+(m.goals||0),0);
+  return Math.max(55,Math.min(100,Math.round(55+(avg-6.3)*30+g*5)));}
+function frenoFid2099(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2099)return p;}catch(_e){}
+  if(!p||p.proStatus!=='pro')return p;const cur=+p.coachTrust||0;const prev=typeof p.fidRif2099==='number'?p.fidRif2099:cur;
+  const T=tettoFid2099(p);let v=cur;if(v>prev&&v>T)v=Math.max(T,prev);
+  const wk=(p.season||1)*100+(p.week||1);let cal=p.fidCalo2099||0;
+  if(v>T&&prev>T&&cal!==wk){v=Math.max(T,v-1);cal=wk;}/* una volta sola per settimana */
+  if(v===cur&&p.fidRif2099===v&&(p.fidCalo2099||0)===cal)return p;return {...p,coachTrust:v,fidRif2099:v,fidCalo2099:cal};}
 /* [giro 1510, PO-1732] gol della stagione segnati col club attuale: nella stagione del trasferimento si tolgono quelli segnati
    prima col club lasciato (gPrima1510 sulla memoria ex_club). Salvataggio vecchio senza il dato: 0 (non si sa, quindi nessun
    «record col club»). Rosso __CPM_NO_G1510: tutti i gol della stagione, come prima. */
