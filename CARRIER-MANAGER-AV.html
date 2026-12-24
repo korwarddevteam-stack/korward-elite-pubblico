@@ -22663,18 +22663,31 @@ function _simbolo1925(g,nome,x,y,s,col,bord,bw){g.save();g.translate(x,y);g.scal
   }g.restore();}
 /* il marchio nella riga 64-127 della tela delle scritte. Colori della tela: rosso = bordo, giallo = scritta, bianco = simbolo (i tre canali). La fascia e' 26 x 7,8 cm
    sulla posa di partenza, la riga 256 x 64 punti: si disegna in un riquadro «vero» di A x 64 e si allarga in x di 256/A, cosi' le lettere non escono schiacciate */
-function _marchioTela1925(x,n){if(!n)return;const M=marchio1925(n),F=_FASCIA1925,A=64*F.x/F.h,kx=256/A,cy=96,H=64,bw=3.2;x.save();x.translate(0,cy-H/2);x.scale(kx,1);
+/* il disegno nel riquadro (0,0)-(A,64), A = 64 x larghezza/altezza della fascia; P: i colori (vedi _CANALI1925) */
+function _marchioCore1925(x,n,P){if(!n)return;const M=marchio1925(n),F=_FASCIA1925,A=64*F.x/F.h,H=64,bw=P.bw==null?3.2:P.bw;x.save();
   const fnt=(f,h)=>`${f} ${h}px ${M.fam}`,parti=M.due?[[M.nome.slice(0,M.due),M.f],[M.nome.slice(M.due),'300']]:[[M.nome,M.f]];
   let h=M.box?33:40;const misura=h=>{let w=0;for(const [t,f] of parti){x.font=fnt(f,h);for(const ch of t)w+=x.measureText(ch).width*(M.sx||1)+(M.sp||0)*h;}return w-(M.sp||0)*h;};
   const s=M.box?42:54,gap=M.box?6:5,pad=M.box?7:0,mx=A*0.86-2*pad;/* i lati della fascia girano attorno al busto: il marchio sta nell'86% di mezzo */let tw=misura(h);if(s+gap+tw>mx){const k=(mx-s-gap)/tw;h*=k;tw=misura(h);}
   const tot=s+gap+tw,x0=(A-tot)/2;
-  if(M.box){const bx=x0-pad,by=(H-58)/2,bwid=tot+2*pad,bh=58,R=10,r=new Path2D();if(r.roundRect)r.roundRect(bx,by,bwid,bh,R);else r.rect(bx,by,bwid,bh);x.lineWidth=bw;x.strokeStyle='#f00';x.stroke(r);x.fillStyle='#ff0';x.fill(r);}
-  _simbolo1925(x,M.sim,x0,(H-s)/2,s,'#fff',M.box?null:'#f00',bw);
+  if(M.box){const bx=x0-pad,by=(H-58)/2,bwid=tot+2*pad,bh=58,R=10,r=new Path2D();if(r.roundRect)r.roundRect(bx,by,bwid,bh,R);else r.rect(bx,by,bwid,bh);if(P.pb){x.lineWidth=bw;x.strokeStyle=P.pb;x.stroke(r);}x.fillStyle=P.pf;x.fill(r);}
+  _simbolo1925(x,M.sim,x0,(H-s)/2,s,P.a,M.box?null:P.b,bw);
   /* la scritta: mezzeria delle maiuscole sulla mezzeria della fascia, lettera per lettera (spaziatura uguale in ogni browser) */
   x.textBaseline='alphabetic';x.textAlign='left';x.font=fnt(M.f,h);const Mh=x.measureText('H'),cap=Mh.actualBoundingBoxAscent||h*0.72,yb=H/2+cap/2;
   const passa=(fz)=>{let cx=x0+s+gap;for(const [t,f] of parti){x.font=fnt(f,h);for(const ch of t){const w=x.measureText(ch).width;x.save();x.translate(cx,yb);x.scale(M.sx||1,1);fz(ch);x.restore();cx+=w*(M.sx||1)+(M.sp||0)*h;}}};
-  x.lineJoin='round';if(M.box){x.fillStyle='#f00';passa(ch=>x.fillText(ch,0,0));}else{x.strokeStyle='#f00';x.lineWidth=bw*2/(M.sx||1);passa(ch=>x.strokeText(ch,0,0));x.fillStyle='#ff0';passa(ch=>x.fillText(ch,0,0));}
+  x.lineJoin='round';if(M.box){x.fillStyle=P.pt;passa(ch=>x.fillText(ch,0,0));}else{if(P.b){x.strokeStyle=P.b;x.lineWidth=bw*2/(M.sx||1);passa(ch=>x.strokeText(ch,0,0));}x.fillStyle=P.f;passa(ch=>x.fillText(ch,0,0));}
   x.restore();}
+/* i colori della tela delle scritte: rosso = bordo, giallo = scritta, bianco = simbolo (i tre canali dello shader) */
+const _CANALI1925={b:'#f00',f:'#ff0',a:'#fff',pb:'#f00',pf:'#ff0',pt:'#f00'};
+function _marchioTela1925(x,n){const F=_FASCIA1925,A=64*F.x/F.h;x.save();x.translate(0,64);x.scale(256/A,1);_marchioCore1925(x,n,_CANALI1925);x.restore();}
+/* [giro 1926 / PO-2153] LO STESSO LOGO FUORI DALLA MAGLIA (scheda Club, parete della sala stampa): disegnato coi colori veri, largo w, centrato in (cx,cy).
+   scuro = sul fondo scuro (scritta chiara); fondo = colore sotto, per lo stacco del simbolo. Rosso __CPM_NO_G1926 (il nome scritto come prima, chi chiama lo controlla) */
+const _g1926=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1926);
+function disegnaMarchio1926(g,n,cx,cy,w,scuro,fondo){if(!n)return;const F=_FASCIA1925,A=64*F.x/F.h,k=w/A,M=marchio1925(n),sc=scuro?'#f1f5f9':'#0f172a',pn=scuro?'#f8fafc':'#0f172a',pt=scuro?'#0f172a':'#f8fafc';
+  const acc=accento1925(n,fondo||(scuro?'#0b1020':'#ffffff'),fondo||(scuro?'#0b1020':'#ffffff'),'solid',pn,pt);
+  g.save();g.translate(cx-w/2,cy-32*k);g.scale(k,k);_marchioCore1925(g,n,{b:null,f:sc,a:M.box?acc:accento1925(n,fondo||(scuro?'#0b1020':'#ffffff'),null,'solid',sc,sc),pb:null,pf:pn,pt,bw:0});g.restore();}
+/* il logo come immagine (per la schermata): data URL di una tela 3x, cache per nome e fondo */
+const _URL1926=new Map();function logoSponsor1926(n,scuro){const K=n+'|'+(scuro?1:0);if(_URL1926.has(K))return _URL1926.get(K);let u=null;try{const F=_FASCIA1925,A=64*F.x/F.h,c=document.createElement('canvas');c.width=Math.ceil(A*3);c.height=192;
+  disegnaMarchio1926(c.getContext('2d'),n,c.width/2,96,A*3,scuro);u=c.toDataURL('image/png');}catch(_e){}_URL1926.set(K,u);return u;}
 /* il colore del simbolo: quello del marchio se stacca da cio' che gli sta sotto (la maglia e il secondo colore se ha un motivo, oppure il riquadro), schiarito o scurito se
    serve, altrimenti il colore della scritta */
 function accento1925(n,hex,c2,pattern,fondo,bordo){const M=marchio1925(n),q=h=>{const s=String(h||'#000').replace('#','');return [0,2,4].map(i=>parseInt(s.slice(i,i+2),16)||0);},
@@ -61377,7 +61390,8 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
       else if(cp){st(128,88,112);emblemaComp1360(g,384,92,58,cp,FONT);}/* [giro 1360] stemma di chi ospita e logo della competizione */
       else{st(128,88,112);marchio(g,384,88,46,"#f4f6fb");}
       const nm=nomeClub.toUpperCase();g.textAlign="center";g.textBaseline="middle";g.fillStyle=cLuce;const f=fit(g,nm,232,44);g.font="900 "+f+"px "+FONT;g.fillText(nm,256,264);
-      g.fillStyle="rgba(226,232,240,0.86)";const f2=fit(g,spons,200,40,"700");for(const x of [0,TW]){g.font="700 italic "+f2+"px "+FONT;g.fillText(spons,x,264);}};
+      if(typeof _g1926==='function'&&_g1926()&&typeof disegnaMarchio1926==='function'){/* [giro 1926 / PO-2153] il logo dello sponsor, lo stesso della maglia, a cavallo delle tessere */for(const x of [0,TW])disegnaMarchio1926(g,spons,x,264,270,true,"#"+cScuro.getHexString());}
+      else{g.fillStyle="rgba(226,232,240,0.86)";const f2=fit(g,spons,200,40,"700");for(const x of [0,TW]){g.font="700 italic "+f2+"px "+FONT;g.fillText(spons,x,264);}}};
     const tessT=tela(TW,TH2,(g)=>disegnaTessera(g));tessT.wrapS=tessT.wrapT=T.RepeatWrapping;tessT.anisotropy=4;
     const PW=7.2,PH=3.5,PZ=-1.75,TPW=1.05,TPH=0.72;tessT.repeat.set(PW/TPW,PH/TPH);tessT.offset.set(0.5-((PW/TPW)%1)/2,0.18);/* una tessera = 1,05 x 0,72 m: marchi da 25-45 cm, come i pannelli veri */
     const pann=new T.Mesh(new T.PlaneGeometry(PW,PH),new T.MeshStandardMaterial({map:tessT,emissiveMap:tessT,emissive:0xffffff,emissiveIntensity:0.36,roughness:0.5,metalness:0.1}));
@@ -61421,7 +61435,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
       g.fillStyle=c1;g.fillRect(0,0,w,14);g.fillStyle=c2;g.fillRect(0,14,w,4);
       if(neutro)emblemaComp1360(g,w/2,112,64,cp,FONT);else if(stemmaImg)g.drawImage(stemmaImg,w/2-62,46,124,136);else{g.fillStyle=c1;g.beginPath();g.arc(w/2,112,58,0,Math.PI*2);g.fill();}
       g.textAlign="center";g.textBaseline="middle";g.fillStyle="#f4f6fb";const nm=nomeClub.toUpperCase();const f=fit(g,nm,360,40);g.font="900 "+f+"px "+FONT;g.fillText(nm,w/2,216);
-      if(cp&&!neutro)emblemaComp1360(g,w*0.19,124,66,cp,FONT);else marchio(g,w*0.19,128,54,"#f4f6fb");g.fillStyle="rgba(226,232,240,0.9)";const f2=fit(g,spons,300,48,"700");g.font="700 italic "+f2+"px "+FONT;g.fillText(spons,w*0.81,128);
+      if(cp&&!neutro)emblemaComp1360(g,w*0.19,124,66,cp,FONT);else marchio(g,w*0.19,128,54,"#f4f6fb");if(typeof _g1926==='function'&&_g1926()&&typeof disegnaMarchio1926==='function')disegnaMarchio1926(g,spons,w*0.81,128,330,true,"#111520");/* [giro 1926] il logo dello sponsor anche sul tavolo */else{g.fillStyle="rgba(226,232,240,0.9)";const f2=fit(g,spons,300,48,"700");g.font="700 italic "+f2+"px "+FONT;g.fillText(spons,w*0.81,128);}
       g.fillStyle="rgba(255,255,255,0.04)";for(let x=0;x<w;x+=6)g.fillRect(x,0,1,h);};
     const gonna=tela(1024,272,(g)=>disegnaGonna(g));
     {const gm=new T.Mesh(new T.PlaneGeometry(2.9,DY-PY-0.05),new T.MeshStandardMaterial({map:gonna,emissiveMap:gonna,emissive:0xffffff,emissiveIntensity:0.22,roughness:0.55}));gm.position.set(0,PY+(DY-PY-0.05)/2,0.482);ag(gm);
@@ -91696,7 +91710,8 @@ const getThisWeekMatchday=()=>{
               const _left=Math.max(0,(_sp.until||0)-(player.season||1));
               return(<Fisarmonica id="s24-sponsor-di-maglia" titolo="Sponsor di maglia"><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"7px 12px"}}>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-                  <div><div style={{fontSize:FS.body,fontWeight:FW.black,color:TH.text}}>{_sp.name}</div>
+                  <div>{(()=>{/* [giro 1926 / PO-2153] il logo dello sponsor, lo stesso della maglia (rosso __CPM_NO_G1926: il nome scritto) */const _u26=(typeof _g1926==='function'&&_g1926()&&typeof logoSponsor1926==='function')?logoSponsor1926(_sp.name,true):null;
+                      return _u26?<img src={_u26} alt={_sp.name} data-logo1926={_sp.name} style={{display:"block",height:34,width:"auto",maxWidth:"100%",marginLeft:-4}}/>:<div style={{fontSize:FS.body,fontWeight:FW.black,color:TH.text}}>{_sp.name}</div>;})()}
                     <div style={{fontSize:FS.caption,color:TH.faint}}>Scade a fine stagione {_sp.until}{_left>0?" ("+_left+" "+(_left===1?"stagione":"stagioni")+")":""}</div></div>
                   <div style={{textAlign:"right"}}><div className="cpm-num" style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.txGreen}}>{_fmtM(_sp.annual)}</div>
                     <div style={{fontSize:FS.caption,color:TH.faint}}>l'anno al club</div></div>

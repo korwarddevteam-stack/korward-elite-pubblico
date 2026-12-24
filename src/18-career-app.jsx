@@ -13063,7 +13063,8 @@ const getThisWeekMatchday=()=>{
               const _left=Math.max(0,(_sp.until||0)-(player.season||1));
               return(<Fisarmonica id="s24-sponsor-di-maglia" titolo="Sponsor di maglia"><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"7px 12px"}}>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-                  <div><div style={{fontSize:FS.body,fontWeight:FW.black,color:TH.text}}>{_sp.name}</div>
+                  <div>{(()=>{/* [giro 1926 / PO-2153] il logo dello sponsor, lo stesso della maglia (rosso __CPM_NO_G1926: il nome scritto) */const _u26=(typeof _g1926==='function'&&_g1926()&&typeof logoSponsor1926==='function')?logoSponsor1926(_sp.name,true):null;
+                      return _u26?<img src={_u26} alt={_sp.name} data-logo1926={_sp.name} style={{display:"block",height:34,width:"auto",maxWidth:"100%",marginLeft:-4}}/>:<div style={{fontSize:FS.body,fontWeight:FW.black,color:TH.text}}>{_sp.name}</div>;})()}
                     <div style={{fontSize:FS.caption,color:TH.faint}}>Scade a fine stagione {_sp.until}{_left>0?" ("+_left+" "+(_left===1?"stagione":"stagioni")+")":""}</div></div>
                   <div style={{textAlign:"right"}}><div className="cpm-num" style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.txGreen}}>{_fmtM(_sp.annual)}</div>
                     <div style={{fontSize:FS.caption,color:TH.faint}}>l'anno al club</div></div>

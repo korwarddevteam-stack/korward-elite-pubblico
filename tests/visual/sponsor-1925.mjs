@@ -3,11 +3,12 @@
    (A) ogni marchio di CLUB_SPONSOR_POOL nella tela delle scritte ha il simbolo nel terzo canale, la scritta nei primi due, sta nell'86% di mezzo della fascia (+ il bordo)
        ed e' diverso da tutti gli altri (impronta della riga);
    (B) il colore del simbolo stacca dalla maglia (o dal riquadro) per ogni marchio sulle maglie di tutti i club, altrimenti e' il colore della scritta;
-   (C) la fascia dello sponsor resta sotto lo stemma (1838) e piu' grande di prima. Rosso FL=__CPM_NO_G1925 (scritta Arial su due canali). */
+   (C) la fascia dello sponsor resta sotto lo stemma (1838) e piu' grande di prima;
+   (D) [giro 1926 / PO-2153] lo stesso logo, coi colori veri, per scheda Club e sala stampa. Rossi FL=__CPM_NO_G1925 (scritta Arial su due canali), FL=__CPM_NO_G1926 (nome scritto fuori dalla maglia). */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes } = await import('./lib/harness.mjs');
-const FLAG = (process.env.FL || '').split(',').filter(Boolean), ROSSO = FLAG.includes('__CPM_NO_G1925'), male = [], cieco = [];
+const FLAG = (process.env.FL || '').split(',').filter(Boolean), ROSSO = FLAG.includes('__CPM_NO_G1925') || FLAG.includes('__CPM_NO_G1926'), male = [], cieco = [];
 const srv = await startServer(), b = await launchBrowser(), page = await b.newPage({ viewport: { width: 400, height: 300 } });
 await installCdnRoutes(page); await page.addInitScript(f => { for (const k of f) window[k] = 1; }, FLAG);
 await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`);
@@ -19,12 +20,17 @@ const r = cieco.length ? null : await page.evaluate(() => {
   const d = (a, b) => { const q = h => { const s = String(h).replace('#', ''); return [0, 2, 4].map(i => parseInt(s.slice(i, i + 2), 16) || 0); }, A = q(a), B = q(b); return Math.sqrt(0.30 * (A[0] - B[0]) ** 2 + 0.59 * (A[1] - B[1]) ** 2 + 0.11 * (A[2] - B[2]) ** 2); };
   let prove = 0; const cattivi = []; if (typeof accento1925 === 'function') for (const q of CLUBS) for (const [hex, c2] of [[q.c, q.c2], [q.c2, q.c]]) { if (!/^#/.test(String(hex))) continue; for (const n of CLUB_SPONSOR_POOL) { const M = marchio1925(n), fondo = '#ffffff', bordo = '#070910', a = accento1925(n, hex, c2, 'solid', fondo, bordo); prove++;
       const sotto = M.box ? fondo : hex; if (a !== fondo && a !== bordo && d(a, sotto) < 70) cattivi.push(n + ' su ' + hex); } }
-  return { R, diversi: imp.size, prove, cattivi: cattivi.slice(0, 6), nc: cattivi.length, F: typeof _FASCIA1925 !== 'undefined' ? _FASCIA1925 : null, Q: typeof _QUI1838 !== 'undefined' ? _QUI1838 : null }; });
+  /* (D) giro 1926: il logo fuori dalla maglia (scheda Club, sala stampa) e' lo stesso, coi colori veri */
+  const D = []; if (typeof _g1926 === 'function' && _g1926() && typeof disegnaMarchio1926 === 'function') for (const n of CLUB_SPONSOR_POOL) { const c = document.createElement('canvas'); c.width = 400; c.height = 120; const g = c.getContext('2d'); g.fillStyle = '#1a1e27'; g.fillRect(0, 0, 400, 120); disegnaMarchio1926(g, n, 200, 60, 380, true, '#1a1e27');
+    const a = g.getImageData(0, 0, 400, 120).data, M = marchio1925(n), A = accento1925(n, '#1a1e27', null, 'solid', '#f1f5f9', '#f1f5f9'), q = [1, 3, 5].map(i => parseInt(A.slice(i, i + 2), 16)); let k = 0, t = 0; for (let i = 0; i < a.length; i += 4) { if (Math.abs(a[i] - q[0]) + Math.abs(a[i + 1] - q[1]) + Math.abs(a[i + 2] - q[2]) < 30) k++; if (a[i] + a[i + 1] + a[i + 2] > 600) t++; } D.push({ n, k, t, box: !!M.box }); }
+  return { D, R, diversi: imp.size, prove, cattivi: cattivi.slice(0, 6), nc: cattivi.length, F: typeof _FASCIA1925 !== 'undefined' ? _FASCIA1925 : null, Q: typeof _QUI1838 !== 'undefined' ? _QUI1838 : null }; });
 if (r) {
   for (const x of r.R) { console.log(`A · ${x.n}: canali ${x.C}, simbolo ${x.s} punti, scritta ${x.f}, da ${x.x0} a ${x.x1}`);
     if (x.C < 3 || x.s < 120) male.push(`${x.n}: niente simbolo a colori`); if (x.f < 150) male.push(`${x.n}: scritta assente`); if (x.x0 < 14 || x.x1 > 241) male.push(`${x.n}: esce dalla fascia`); }
   console.log(`A · impronte diverse ${r.diversi} su ${r.R.length}`); if (r.diversi < r.R.length) male.push('due marchi uguali');
   console.log(`B · ${r.prove} prove colore, ${r.nc} senza stacco ${r.cattivi.join(', ')}`); if (r.prove < 100) cieco.push('prove colore'); else if (r.nc) male.push('simbolo che non stacca dalla maglia');
+  if (!r.D.length) male.push('il logo non c\'e\' fuori dalla maglia (giro 1926)'); for (const x of r.D) { if (!x.box && x.k < 300) male.push(`${x.n}: simbolo senza colore fuori dalla maglia`); if (x.t < 400) male.push(`${x.n}: logo vuoto fuori dalla maglia`); }
+  console.log('D · loghi fuori dalla maglia: ' + r.D.map(x => `${x.n} ${x.k}/${x.t}`).join(' · '));
   console.log('C · fascia', JSON.stringify(r.F), 'stemma', JSON.stringify(r.Q)); if (!r.F) male.push('fascia di prima (20 x 5 cm)'); else { if (r.F.y + r.F.h > (r.Q ? r.Q.y - r.Q.h / 2 : 1.292)) male.push('lo sponsor tocca lo stemma'); if (r.F.x * r.F.h <= 0.2 * 0.05) male.push('fascia non piu\' grande'); }
 }
 await b.close(); srv.close();

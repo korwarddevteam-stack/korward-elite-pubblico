@@ -32,3 +32,15 @@ per tutti e quattordici i marchi. Sembrava una scritta, non uno sponsor (foto «
 - Gli altri posti dove compaiono gli sponsor (cartelloni dello stadio, sala stampa, scheda Club): giri
   1926-1929, i cartelloni da accordare col thread degli stadi.
 - La strada senza WebGL2 (decalco 1588 e trama 256) resta con la scritta di prima.
+
+# Giro 1926 / PO-2153 — Lo stesso logo fuori dalla maglia
+
+- `disegnaMarchio1926` / `logoSponsor1926` (src/12): il disegno del 1925 coi colori veri (stessa funzione
+  `_marchioCore1925`, la tela della maglia resta identica: guardiano verde).
+- Scheda Club, «Sponsor di maglia» (src/18): il logo al posto del nome scritto (alt = nome).
+- Sala stampa (src/16): il logo sulla parete dietro (step-and-repeat) e sul fronte del tavolo, anche in
+  trasferta (sponsor del club di casa) e per gli sponsor delle coppe (logo ricavato dal nome).
+- Rosso `__CPM_NO_G1926` (nome scritto come prima). Guardiano: `sponsor-1925` parte D (14 loghi coi colori
+  veri), ora anche nelle righe src/16 e src/18 della MAPPA. Verdi sala-1360, sala-1187, sala-1751,
+  design-system, griglia-mobile, test:logic.
+- Foto `sponsor-1926-club-sala.jpg`: scheda Club prima (nome) e dopo (logo), sala stampa in trasferta.
