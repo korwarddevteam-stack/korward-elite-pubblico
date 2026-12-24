@@ -625,7 +625,7 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
     const age=17;
     const challenge=challengeId?CHALLENGES.find(c=>c.id===challengeId):null;
     if(onClearLegacy)onClearLegacy();
-    const newPlayerBase={...(_pad850?{famiglia:legacyBonus.famiglia}:{}),name:_nomeIntero850,nation:_pad850?_pad850.nation:nation,avatarId,voltoEroe:voltoScelto,foot:_piede369,...(_no369?{}:{altezzaCm:_fis369.cm,pesoKg:_fis369.kg}),archetype:arc,tratti:{enfant:!_unico75&&!!enfant67},position:"Attaccante",age,stats,ovr:calcOvr(stats),club:null,trialsDone:0,trialStats:[],season:1,week:1,weekLived:false,u18Seasons:0,isU18:true,proStatus:"u18",goals:0,assists:0,matches:0,totalGoals:0,totalAssists:0,totalMatches:0,morale:legacyBonus?clamp(70+(legacyBonus.moraleBoost||0),0,100):70,fatigue:0,popularity:20,skillPoints:2,log:[],history:[],matchHistory:[],value:(typeof window!=='undefined'&&window.__CPM_NO_G1136)?0.8:0.3/* [giro 1136 · PO-424] si parte da 300.000 € in Primavera */,coachTrust:60,form:70,transferOffers:[],offerHistory:[],contract:{duration:1,wage:577,expiresAtSeason:2},aiData:{lastOpponentTactic:null,scoutReports:{},pressReports:{}},dreamClub:dreamClub||null,worldMemory:[],rival:null,saveVersion:SAVE_VERSION,...(legacyBonus?{legacyBonusLabel:legacyBonus.label}:{}),...(challenge?{challenge:{id:challenge.id,completed:false,failed:false}}:{})};
+    const newPlayerBase={...(_pad850?{famiglia:legacyBonus.famiglia}:{}),seme1968:1,/* [giro 1968 · scelta PO 24/12 «Seme col giocatore, carriere nuove»] gli infortuni delle simulate dipendono anche dal giocatore; le carriere salvate (senza il campo) restano identiche */name:_nomeIntero850,nation:_pad850?_pad850.nation:nation,avatarId,voltoEroe:voltoScelto,foot:_piede369,...(_no369?{}:{altezzaCm:_fis369.cm,pesoKg:_fis369.kg}),archetype:arc,tratti:{enfant:!_unico75&&!!enfant67},position:"Attaccante",age,stats,ovr:calcOvr(stats),club:null,trialsDone:0,trialStats:[],season:1,week:1,weekLived:false,u18Seasons:0,isU18:true,proStatus:"u18",goals:0,assists:0,matches:0,totalGoals:0,totalAssists:0,totalMatches:0,morale:legacyBonus?clamp(70+(legacyBonus.moraleBoost||0),0,100):70,fatigue:0,popularity:20,skillPoints:2,log:[],history:[],matchHistory:[],value:(typeof window!=='undefined'&&window.__CPM_NO_G1136)?0.8:0.3/* [giro 1136 · PO-424] si parte da 300.000 € in Primavera */,coachTrust:60,form:70,transferOffers:[],offerHistory:[],contract:{duration:1,wage:577,expiresAtSeason:2},aiData:{lastOpponentTactic:null,scoutReports:{},pressReports:{}},dreamClub:dreamClub||null,worldMemory:[],rival:null,saveVersion:SAVE_VERSION,...(legacyBonus?{legacyBonusLabel:legacyBonus.label}:{}),...(challenge?{challenge:{id:challenge.id,completed:false,failed:false}}:{})};
     onCreate({...newPlayerBase,teammates:generateTeammates(newPlayerBase),journalists:generateJournalists()});
   };
   const _nome401=(
@@ -1777,9 +1777,13 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
   const diaryMoments=(()=>{try{const out=[];
     const _wT=t=>t&&t.type==="int"?5:(t&&t.type==="euro"?4:(t&&t.type==="cup"?2:3));
     const _tr=[...(p.trophies||[])].sort((a,b)=>_wT(b)-_wT(a)||(a.season||0)-(b.season||0));
-    _tr.slice(0,3).forEach(t=>out.push({e:"🏆",color:TH.goldText,headline:`${compLbl(t.league)||"Titolo"}${t.isNational?" con la Nazionale":""}`/* [giro 357 · PO-654] la chiave interna UCL/UEL/UECL passa da compLbl (era «UEL · FC Rotterdam · S.3») */,body:`${t.club||""} · S.${t.season||"?"}`}));
+    _tr.slice(0,3).forEach(t=>out.push({_t2002:t,e:"🏆",color:TH.goldText,headline:`${compLbl(t.league)||"Titolo"}${t.isNational?" con la Nazionale":""}`/* [giro 357 · PO-654] la chiave interna UCL/UEL/UECL passa da compLbl (era «UEL · FC Rotterdam · S.3») */,body:`${t.club||""} · S.${t.season||"?"}`}));
     const _dS=(p.diary||[]).filter(d=>["pallone_oro","scarpa_oro","cup_trophy","euro_mondiale_trophy","first_national","first_goal","hattrick"].includes(d.type)).slice(-5).reverse();
-    for(const d of _dS){if(out.length>=5)break;out.push(d);}
+    /* [giro 2002 · PO-2229, coordinatore 24/12 «fine carriera»] il trofeo gia' in elenco non torna come pagina di diario: carriera vera
+       ritirata a 35 anni, «Coppa · FC Felsineo · S.3» e subito sotto «Campione di Coppa Nazionale! · S.3», lo stesso trofeo due volte.
+       Rosso __CPM_NO_G2002. */
+    const _dop2002=d=>!(typeof window!=="undefined"&&window.__CPM_NO_G2002)&&out.some(o=>o._t2002&&o._t2002.season===d.season&&((d.type==="cup_trophy"&&o._t2002.type==="cup")||(d.type==="euro_mondiale_trophy"&&o._t2002.isNational)));
+    for(const d of _dS){if(out.length>=5)break;if(_dop2002(d))continue;out.push(d);}
     return out.slice(0,5);}catch(_e){return (p.diary||[]).slice(-5).reverse();}})();
   // Hall of Fame: find last known league from history
   const lastLg=history.length>0?history[history.length-1].league||history[history.length-1].lg||history[history.length-1].club:null;/* [6.74.0 QA-16] le entry di history salvano `league`, non `lg` → il lookup falliva sempre e la Hall of Fame confrontava un bomber di qualsiasi lega coi record della PRIMA lega del DB */
@@ -1854,7 +1858,7 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
               «Cari tifosi,<br/>
               tutto è cominciato con un pallone e un provino al {_firstClub}. Da quel giorno sono passate {_totS} stagioni, {presenzeLettera159(p).testo} e {_totG} gol — ma i numeri non raccontano gli abbracci, i cori sotto la curva, le notti in cui non riuscivo a dormire prima di {_finale1514?"una finale":"una partita che contava"}.<br/>
               {(_flagClub?`Al ${_flagClub.n} lascio il pezzo più grande del mio cuore: ${_flagClub.seasons} stagioni e ${_flagClub.goals} gol insieme non si dimenticano. `:"A ogni maglia che ho vestito lascio un pezzo di cuore. ")}
-              {(p.life&&(p.life.stage==="sposato"||p.life.stage==="genitore"))?`Il grazie più grande va a ${p.life.name}${p.life.stage==="genitore"?" e ai nostri figli":""}: le notti difficili le avete vinte voi, prima di me. `:""}{/* [7.29.0 ONDA 4 §S14] payoff della vita privata */}
+              {(p.life&&(p.life.stage==="sposato"||p.life.stage==="genitore"))?`Il grazie più grande va ${(/^[aA]/.test(String(p.life.name||""))&&!(typeof window!=="undefined"&&window.__CPM_NO_G2002))?"ad":"a"} ${p.life.name}${p.life.stage==="genitore"?" e ai nostri figli":""}: le notti difficili le avete vinte voi, prima di me. `:""}{/* [7.29.0 ONDA 4 §S14] payoff della vita privata */}
               Oggi appendo le scarpette al chiodo. Grazie di tutto — siete stati voi la mia carriera.»
             </div>
             <div style={{fontSize:FS.small,color:"#93c5fd",fontWeight:800,marginTop:10,textAlign:"right"}}>— {p.name}</div>
@@ -2423,8 +2427,36 @@ function frenoPop1511(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G15
 function golColClub1510(p){const g=(p&&p.goals)||0;try{if(typeof window!=='undefined'&&window.__CPM_NO_G1510)return g;}catch(_e){}
   const ex=((p&&p.worldMemory)||[]).filter(m=>m&&m.type==='ex_club'&&m.season===p.season);if(!ex.length)return g;
   const u=ex[ex.length-1];return typeof u.gPrima1510==='number'?Math.max(0,g-u.gPrima1510):0;}
+/* [giro 1964 · PO-2191] gol e presenze CON UN CLUB (tributo «N volte questa maglia», «La bandiera», tifo della curva). Contavano lo
+   storico + la stagione intera in corso: nella stagione di un trasferimento (o di un prestito) entravano anche gol e presenze fatti
+   prima col club lasciato (MISURATO: firma a gennaio con 16 presenze, 30 presenze a fine stagione → «30 presenze con» il club nuovo,
+   che ne aveva viste 14). Ora la stagione in corso conta solo dalla firma (gPrima1510/mPrima1964 sulla memoria ex_club) e lo storico
+   usa la parte col club scritta a fine stagione (gClub1964/mClub1964), se c'e'. Salvataggi senza il dato: come prima.
+   Rosso __CPM_NO_G1964. */
+function _no1964(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G1964;}catch(_e){return false;}}
+function parteClub1964(p){const g=(p&&p.goals)||0,m=(p&&p.matches)||0;if(_no1964())return{g,m,d:false};
+  const ex=((p&&p.worldMemory)||[]).filter(x=>x&&x.type==='ex_club'&&x.season===p.season);if(!ex.length)return{g,m,d:false};const u=ex[ex.length-1];
+  return{g:typeof u.gPrima1510==='number'?Math.max(0,g-u.gPrima1510):g,m:typeof u.mPrima1964==='number'?Math.max(0,m-u.mPrima1964):m,d:true};}
+function colClub1964(p,cid){const hs=((p&&p.history)||[]).filter(h=>h&&h.clubId===cid);const no=_no1964();
+  let g=hs.reduce((s,h)=>s+(!no&&typeof h.gClub1964==='number'?h.gClub1964:(h.goals||0)),0),m=hs.reduce((s,h)=>s+(!no&&typeof h.mClub1964==='number'?h.mClub1964:(h.matches||0)),0);
+  if(p&&p.club&&(p.club.id||p.club.n)===cid){const c=parteClub1964(p);g+=c.g;m+=c.m;}return{g,m,s:hs.length};}
+/* [giro 1964] campi dello storico: la parte di stagione col club di fine stagione, solo se la stagione ha avuto un cambio di club */
+function storico1964(p){const c=parteClub1964(p);return c.d?{gClub1964:c.g,mClub1964:c.m}:{};}
 function fuoriCT1485(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1485)return true;
   return (p&&p.ovr||70)<(NAT_CALL_LEVEL_1485[p&&p.nation]||72)-8;}
+/* [giro 1961 · PO-2188] COGNOMI UNICI NELLA CLASSIFICA MARCATORI. Quindici cognomi per diciassette club: due «Schmidt» o «Costa»
+   nella stessa lega erano certi (misurato: Victor, Robert e Lucas Schmidt ai primi tre posti della Lega A). Ora, nell'ordine degli id
+   dei club, chi trova il cognome gia' preso passa al primo libero della lista di riserva (stesso seme): nessun cognome ripetuto e
+   nessun nome cambiato per chi era gia' unico. Le carriere salvate restano coerenti: la regola vale dalla stagione segnata in
+   player.nomi1961 (campo pigro, scritto da CareerApp: stagione corrente a inizio stagione, la successiva a stagione in corso),
+   quindi la classifica di una stagione gia' cominciata non cambia nomi a meta'. Rosso __CPM_NO_G1961. */
+const LNAMES_RIS1961=["Lindqvist","Kowalski","Marchetti","Duarte","Okafor","Van Dijkman","Hoffer","Rinaldi","Sorensen","Mendes","Kaminski","Brandt","Lefevre","Ivanov","Esposti","Navarro","Halvorsen","Dubois","Gallo","Varga"];
+const cognomiUnici1961=(player,rows,lns)=>{try{if((typeof window!=="undefined"&&window.__CPM_NO_G1961)||!rows.length)return rows;
+  const da=(player&&typeof player.nomi1961==="number")?player.nomi1961:1;if((player&&player.season||1)<da)return rows;
+  const ord=rows.map((r,i)=>i).sort((x,y)=>String(rows[x].id).localeCompare(String(rows[y].id)));const used=new Set();
+  for(const i of ord){const r=rows[i];if(!used.has(r.ln)){used.add(r.ln);continue;}
+    for(let k=0;k<LNAMES_RIS1961.length;k++){const c=LNAMES_RIS1961[(r.s2+k)%LNAMES_RIS1961.length];if(!used.has(c)){used.add(c);r.name=r.fn+" "+c;r.ln=c;break;}}}
+  return rows;}catch(_e){return rows;}};
 const generateLeagueScorers=(player,opts)=>{
   const week=Math.min((opts&&opts.week)||player.week||1,38);/* [7.9.2 collaudo PO] opts.week → i PREMI leggono la classifica a W38 */
   const season=player.season||1;
@@ -2443,8 +2475,9 @@ const generateLeagueScorers=(player,opts)=>{
     const played=Math.min(Math.max(0,week-1),34); // games actually played (cap stagione di lega)
     const goals=Math.max(0,Math.round(rate*played)+((seed%3)-1)); // ±1 swing (was ±2)
     const name=FNAMES[seed%FNAMES.length]+" "+LNAMES[seed2%LNAMES.length];
-    return{name,club:(opts&&opts.fullClub)?(c.n||c.a):(c.a||c.n),goals,isPlayer:false};/* [7.9.2] fullClub → nomi estesi per la cerimonia premi */
+    return{name,club:(opts&&opts.fullClub)?(c.n||c.a):(c.a||c.n),goals,isPlayer:false,id:c.id,fn:FNAMES[seed%FNAMES.length],ln:LNAMES[seed2%LNAMES.length],s2:seed2};/* [7.9.2] fullClub → nomi estesi per la cerimonia premi */
   });
+  cognomiUnici1961(player,scorers);scorers.forEach(r=>{delete r.id;delete r.fn;delete r.ln;delete r.s2;});
   scorers.push({name:player.name,club:(opts&&opts.fullClub)?(player.club?.n||player.club?.a||"–"):(player.club?.a||player.club?.n||"–"),goals:leagueGoalsOf(player),isPlayer:true});/* [7.8.28 QA] SOLO gol di lega (i rivali sono stimati su week-1 gare di LEGA; i gol di coppa/europa hanno le loro classifiche 7.8.18) */
   const _sorted=scorers.sort((a,b)=>b.goals-a.goals);
   return (opts&&opts.all)?_sorted:_sorted.slice(0,12);/* [7.9.2] all → lista intera per i premi (l'eroe può essere oltre il 12°) */
@@ -2464,12 +2497,12 @@ const marcatoriLega340=(player,lg,opts)=>{
   const FNAMES=["Luca","Marco","Diego","Carlos","Ahmed","Kai","Lucas","Leon","Robert","Daniel","Victor","Andre","Erik","Tomas","Marko"];
   const LNAMES=["Gomez","Silva","Bauer","Romano","Moretti","Andersson","Novak","Costa","Laurent","Fischer","Moreau","Nielsen","Ferreira","Petrov","Schmidt"];
   const played=Math.min(Math.max(0,week-1),2*(clubs.length-1));
-  const sc=clubs.map(c=>{
+  let sc=clubs.map(c=>{
     const seed=hashStr(c.id+"_"+season+"_s59"),seed2=hashStr(c.id+"_ln_"+season+"_s59");
     const rate=0.30+(c.p||60)/99*0.45;
     const goals=Math.max(0,Math.round(rate*played)+((seed%3)-1));
-    return{name:FNAMES[seed%FNAMES.length]+" "+LNAMES[seed2%LNAMES.length],club:(opts&&opts.fullClub)?(c.n||c.a):(c.a||c.n),goals,isPlayer:false};
-  }).sort((a,b)=>b.goals-a.goals);
+    return{name:FNAMES[seed%FNAMES.length]+" "+LNAMES[seed2%LNAMES.length],club:(opts&&opts.fullClub)?(c.n||c.a):(c.a||c.n),goals,isPlayer:false,id:c.id,fn:FNAMES[seed%FNAMES.length],ln:LNAMES[seed2%LNAMES.length],s2:seed2};
+  });cognomiUnici1961(player,sc);sc.forEach(r=>{delete r.id;delete r.fn;delete r.ln;delete r.s2;});sc.sort((a,b)=>b.goals-a.goals);
   return(opts&&opts.all)?sc:sc.slice(0,12);
 };
 /* [giro 340 PO-569/570] FOTOGRAFIA DI FINE STAGIONE, scritta al rollover in player.albo340 (campo FACOLTATIVO: assente = []
@@ -2542,8 +2575,9 @@ const generateCupScorers=(player,kind)=>{
     // gol ∝ prestigio × turni disputati (i club forti vanno avanti = più gare = più gol). Coppa ~1.6/turno top · Euro ~1.3/turno top
     const rate=(isEuro?0.4:0.5)+(c.p/99)*(isEuro?0.95:1.15);
     const g=Math.max(0,Math.round(rate*rounds)+(rounds>1?((seed%3)-1):0));
-    return{name:FNAMES[seed%FNAMES.length]+" "+LNAMES[seed2%LNAMES.length],club:c.a||c.n,goals:g,isPlayer:false};
+    return{name:FNAMES[seed%FNAMES.length]+" "+LNAMES[seed2%LNAMES.length],club:c.a||c.n,goals:g,isPlayer:false,id:c.id,fn:FNAMES[seed%FNAMES.length],ln:LNAMES[seed2%LNAMES.length],s2:seed2};
   });
+  cognomiUnici1961(player,scorers);scorers.forEach(r=>{delete r.id;delete r.fn;delete r.ln;delete r.s2;});/* [giro 1961] anche marcatori di coppa ed Europa */
   scorers.push({name:player.name,club:player.club?.a||player.club?.n||"–",goals:myG,isPlayer:true});
   return scorers.sort((a,b)=>b.goals-a.goals).slice(0,10);
 };
@@ -3970,6 +4004,13 @@ function migratePlayer(player){if(typeof window!=="undefined"&&window.__CPM_NO_G
   if(!('modoPartita903' in newP)||(newP.modoPartita903!==null&&!["intera","salta","solo"].includes(newP.modoPartita903))){newP={...newP,modoPartita903:null};changed=true;}
   /* [giro 911 PO-598] stato fisico della rosa: additivo e idempotente, nessun bump (rosso __CPM_NO_G911) */
   try{const _sr911=allineaStatoRosa911(newP);if(_sr911){newP=_sr911;changed=true;}}catch(_e911){}
+  /* [giro 1970 / PO-2197] marchi che ricordavano marchi veri, rinominati: chi ha gia' un contratto vede il nome nuovo, cifre e durata
+     restano quelle. Solo i nomi nei contratti vivi (sponsor personali, scarpino, sponsor di maglia e offerte); diario e registro restano
+     come sono stati scritti. Idempotente, nessun bump. Rosso __CPM_NO_G1970 = nomi di prima nei salvataggi. */
+  try{if(!(typeof window!=="undefined"&&window.__CPM_NO_G1970)){const R=MARCHI_RINOMINATI1970,rn=n=>(n&&R[n])||n;
+    if(Array.isArray(newP.sponsors)&&newP.sponsors.some(x=>x&&R[x.brand])){newP={...newP,sponsors:newP.sponsors.map(x=>x&&R[x.brand]?{...x,brand:rn(x.brand)}:x)};changed=true;}
+    if(newP.clubSponsor&&R[newP.clubSponsor.name]){newP={...newP,clubSponsor:{...newP.clubSponsor,name:rn(newP.clubSponsor.name)}};changed=true;}
+    const _o70=newP.clubSponsorOffers;if(_o70&&Array.isArray(_o70.offers)&&_o70.offers.some(x=>x&&R[x.name])){newP={...newP,clubSponsorOffers:{..._o70,offers:_o70.offers.map(x=>x&&R[x.name]?{...x,name:rn(x.name)}:x)}};changed=true;}}}catch(_e1970){}
   return {player:newP,changed};
 }
 if(typeof window!=='undefined'){window.__CPM_MIGRATE=migratePlayer;}
@@ -4001,6 +4042,9 @@ const _ART1426={"":{f:"la ",m:"il ",fv:"l'",mv:"l'",p:"gli "},"contro":{f:"contr
    («dell'Italia», «l'Italia»), anche se la tabella sbaglia. Rosso window.__CPM_NO_G1783. */
 function _gNaz1783(nome){const n=String(nome==null?"":nome).trim();let g=_NAZ1426[n];
   if((g==="f"||g==="m")&&/^[AEIOUÀ-Ü]/i.test(n)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1783))g=g+"v";return g;}
+/* [giro 2005 · PO-2232, coordinatore 24/12 «italiano: articoli, preposizioni»] «a» davanti a un nome che comincia per a diventa «ad»
+   («hai dato la tua parola ad Al Lungàn», «va ad Aurora»). Rosso __CPM_NO_G2005. */
+function adA2005(nome){const n=String(nome==null?"":nome);return ((/^[aAàÀ]/.test(n)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2005))?"ad ":"a ")+n;}
 function artNaz1426(nome,prep){const pr=prep||"";const g=_gNaz1783(nome);if(!g||_no1426())return (pr?pr+" ":"")+(nome==null?"":nome);return _ART1426[pr][g]+String(nome).trim();}
 /* [giro 1426] «${artClub1426(club,"")}» / «${artClub1426(club,"di")}» con un nome qualsiasi: club («il FC Sardo», «dell'AT Manzanares»), nazionale
    («l'Italia», «della Francia», quando si gioca in Nazionale il nome della squadra e' la nazione) o ripiego gia' articolato
@@ -4055,13 +4099,22 @@ function deriveStances(p){try{
   const tr=p.coachTrust||70;const mister=tr>=85?"esempio":tr<50?"freddo":"neutro";
   let curva=null;
   if((p.standings||[]).length){const fl=(p.fanLegend||[]).find(f=>f&&f.clubId===cid);const seasons=(fl&&fl.seasons)||0;
-    const clubGoals=(p.history||[]).filter(h=>h&&h.clubId===cid).reduce((s,h)=>s+(h.goals||0),0)+(p.goals||0);
-    const score=Math.round(seasons*10+clubGoals*0.5+(p.isCaptain?8:0)+(p.popularity||0)*0.15);
+    const clubGoals=colClub1964(p,cid).g;/* [giro 1964] solo i gol col club */
+    /* [giro 1916b] stessi trofei di club di curvaView (src/18), scelta di Antonio 24/12: senza, il cambio di clima e la scheda Club
+       davano due fasce diverse. Rosso __CPM_NO_G1916 come curvaView. */
+    const _tr=(typeof window!=="undefined"&&window.__CPM_NO_G1916)?0:(p.trophies||[]).filter(t=>t&&!t.isNational&&t.type!=="int"&&(t.club===(p.club&&p.club.n)||t.club===cid)).length;
+    const score=Math.round(seasons*10+clubGoals*0.5+(p.isCaptain?8:0)+(p.popularity||0)*0.15+_tr*5);
     const lg7=(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.injured).slice(-7);
     const contest=lg7.length>=7&&lg7.reduce((s,m)=>s+(m.goals||0),0)===0;
     curva=score>=60?"idolo":contest?"contestazione":score>=32?"beniamino":"osservazione";}
   return{cid,pres,mister,curva};
 }catch(_e){return null;}}
+/* [giro 1920 · PO-2147] «Ti ha promosso a ESEMPIO in sala video» a una RISERVA (fiducia 95-99 in un club da 95, ruolo riserva perche'
+   l'OVR e' sotto la rosa): MISURATO in carriera vera, «Italia · Attaccante · riserva» e accanto «Guardate come si muove». Fiducia e ruolo
+   NON cambiano: per chi parte dalla panchina la frase dice quello che e' vero, il mister lo indica per come lavora. Rosso __CPM_NO_G1920. */
+const R1920={pres:null,mister:{esempio:"In sala video ti indica ai compagni: «Guardate come lavora chi parte dalla panchina». Il posto non è ancora tuo, ma lui ti ha notato."},curva:null};
+function riserva1920(p,who,c){try{if(typeof window!=="undefined"&&window.__CPM_NO_G1920)return null;const r=p&&p.squadRole;
+  if(r!=="riserva"&&r!=="primavera")return null;return(R1920[who]&&R1920[who][c])||null;}catch(_e){return null;}}
 const STANCE_EVENT={
   pres:{contento:{e:"🤝",who:"Il presidente",t:"È tornato a sorridere in tribuna: il tuo rendimento gli dà ragione davanti ai soci.",fx:{morale:2,popularity:2}},
         freddo:{e:"🥶",who:"Il presidente",t:"Ha smesso di rilasciare dichiarazioni: la classifica non è quella promessa, e il silenzio pesa.",fx:{morale:-3}}},
@@ -4076,7 +4129,7 @@ function stanceShift(p){try{
   if(!seen||seen.cid!==cur.cid)return null;/* baseline non ancora fissato per questo club (lo seeda l'effect) → niente fire */
   for(const who of ["pres","mister","curva"]){
     const c=cur[who],s=seen[who],ev=c&&STANCE_EVENT[who]&&STANCE_EVENT[who][c];
-    if(c&&c!==s&&ev)return{who,to:c,e:ev.e,label:ev.who,t:ev.t,fx:ev.fx,cur};
+    if(c&&c!==s&&ev)return{who,to:c,e:ev.e,label:ev.who,t:riserva1920(p,who,c)||ev.t,fx:ev.fx,cur};
   }
   return null;
 }catch(_e){return null;}}

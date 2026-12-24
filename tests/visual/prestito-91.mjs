@@ -26,11 +26,14 @@ for (const [tipo, partite] of TIPI) {
   await page.waitForFunction(() => !!window.__CPM_CAREER && typeof window.__CPM_CAREER.startNewSeason === 'function', { timeout: 15000 }).catch(() => {});
   await sleep(600);
   const visto = await page.evaluate(async () => { const C = window.__CPM_CAREER; C.startNewSeason(); let v = false;
-    for (let i = 0; i < 150; i++) { await new Promise(r => setTimeout(r, 200)); if (/rientri al Torino Athletic/.test(document.body.innerText)) { v = true; break; } } return v; });
+    for (let i = 0; i < 150; i++) { await new Promise(r => setTimeout(r, 200)); /* [giro 1960 · PO-2187] il club madre si legge dal gioco dopo il rientro: il nome di 'juve' oggi e' un altro (era «Torino Athletic»)
+      e il guardiano era rosso per lo strumento, con l'avviso giusto a schermo («rientri al FC Zebre»). */
+      const p = window.__CPM_CAREER.snapshot(); const n = (p && !p.loan && p.club && p.club.id !== 'emp' && p.club.n) || 'Torino Athletic'; const esc = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (new RegExp('rientri (al|alla|all.) ?' + esc).test(document.body.innerText)) { v = true; break; } } return v; });
   await sleep(500);
   const e = errs.filter(m => /parentClub/.test(m)).length;
   casi++; errori += e; if (visto) notifiche++;
-  console.log(`${tipo}: errori parentClub ${e} · notifica «rientri al Torino Athletic» ${visto ? 'sì' : 'no'}`);
+  console.log(`${tipo}: errori parentClub ${e} · notifica «rientri al club madre» ${visto ? 'sì' : 'no'}`);
   await page.close();
 }
 await browser.close(); srv.close();

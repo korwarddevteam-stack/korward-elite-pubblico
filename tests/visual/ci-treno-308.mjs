@@ -109,7 +109,7 @@ async function leggiLogParte330(nome) {
   if (!r.ok) throw new Error(`log del job ${job.id}: ${r.status}`);
   return r.text();
 }
-export const TETTO_GRANDE = 18, TETTO_TRENINO = 18, MACCHINE_ACCOUNT = 20;   /* [giro 514, PO-729] 15 → 18: restano 2 macchine (deploy + custode/sveglia della notte); guardiano deploy-326 sezione C */   /* [giro 326] vedi piano(). [giro 329, decisione PO 22/11 19:40] trenino 4 → 15:
+export const TETTO_GRANDE = 17, TETTO_TRENINO = 17, MACCHINE_ACCOUNT = 20;   /* [giro 514, PO-729] 15 → 18: restano 2 macchine (deploy + custode/sveglia della notte); guardiano deploy-326 sezione C */   /* [giro 326] vedi piano(). [giro 329, decisione PO 22/11 19:40] trenino 4 → 15:
    due corse da 15 non stanno nelle 20, quindi il workflow ha UNA concorrenza per tutte le corse del treno (una alla volta, senza annullare) */
 function piano() {
   const { CATENE, MAPPA } = leggiCatene();

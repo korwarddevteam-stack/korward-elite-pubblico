@@ -18,10 +18,11 @@ const ROSSO = !!process.env.CPM_PROVA_ROSSO;
 const KO = { S: [], P: [], B: [] };
 /* --- S: statico --- */
 const SRC = new URL('../../src/', import.meta.url).pathname;
+/* [giro 1325] «V2» e' anche una variabile locale Float32Array del giro 1590 (clip della mazza, src/12): un file che la dichiara non fa scattare il vecchio pattern V2.x */
 const VIETATI = [/\bTH_DARK\b/, /\bTH_LIGHT(_ORIG)?\b/, /\bTH_V2\b/, /\btemaAttivo\b/, /\bv2On\s*\(/, /\bTH\.v2\b/, /\bTH\.dk\b/, /\bthPastel\b/, /__CPM_NO_V2\b/, /(^|[^.\w])V2\.[a-z]/, /\bdarkMode\b/, /\bonTheme\b/];
 for (const f of fs.readdirSync(SRC).filter(x => x.endsWith('.jsx')).sort()) {
   const t = fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
-  t.split('\n').forEach((r, i) => { const c = r.replace(/(^|[^:])\/\/.*$/, '$1'); for (const re of VIETATI) if (re.test(c)) KO.S.push(`${f}:${i + 1} ${re.source}`); });
+  t.split('\n').forEach((r, i) => { const c = r.replace(/(^|[^:])\/\/.*$/, '$1'); for (const re of VIETATI) if (!(re.source.includes('V2\\.') && /\bV2\s*=\s*new\s+(Float32|Float64)Array\b/.test(t)) && re.test(c)) KO.S.push(`${f}:${i + 1} ${re.source}`); });
 }
 console.log(`  S statico: ${KO.S.length} residui di temi alternativi` + (KO.S.length ? ' — ' + KO.S.slice(0, 5).join(' | ') : ''));
 /* --- P e B: nel browser --- */

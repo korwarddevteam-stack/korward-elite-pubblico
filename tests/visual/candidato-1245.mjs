@@ -33,8 +33,8 @@ await page.addInitScript(([glb, vero]) => { window.__CPM_GLB = !!glb; if (vero) 
 const log = (...a) => console.log(...a);
 const VERSIONE = (() => { try { return (fs.readFileSync(new URL('../../CARRIER-MANAGER-AV.html', import.meta.url), 'utf8').match(/GAME_VERSION="([0-9.]+)"/) || [])[1] || '?'; } catch (e) { return '?'; } })(); log('RIS VERSIONE PROVATA', VERSIONE); log('RIS PERCORSO', VERO ? 'gioco vero (__CPM_COMEVERO703)' : 'banco (CPM_BANCO=1)');
 const cdp = await ctx.newCDPSession(page);
-const mis = async () => { try { await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage'); } catch (e) {}
-  return page.evaluate(() => ({ heap: Math.round(performance.memory.usedJSHeapSize / 1e6), dom: document.getElementsByTagName('*').length, tele: document.getElementsByTagName('canvas').length, gap: Math.round(window.__MAXGAP) })).catch(() => null); };
+const mis = async () => { const grezzo = await page.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1e6)).catch(() => null); const nAgg = await page.evaluate(() => Object.getOwnPropertyNames(window).filter(x => /^__CPM/.test(x)).length).catch(() => null); try { await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage'); } catch (e) {}
+  return page.evaluate(([g, n]) => ({ grezzo: g, agganci: n, heap: Math.round(performance.memory.usedJSHeapSize / 1e6), dom: document.getElementsByTagName('*').length, tele: document.getElementsByTagName('canvas').length, gap: Math.round(window.__MAXGAP) }), [grezzo, nAgg]).catch(() => null); };
 const testo = () => page.evaluate(() => document.body.innerText).catch(() => '');
 const t00 = Date.now();
 
@@ -75,8 +75,8 @@ const sblocca = () => page.evaluate(() => { try { const iv = document.querySelec
     { const sp = bs.find(b => /Si parte/i.test((b.textContent || '').trim())); if (sp) { sp.click(); return 'pro:Si parte'; } }
     window.__RO = window.__RO || 0;
     if (/SETTIMANA DI APERTURA/.test(document.body.innerText || '') && window.__CPM_CAREER && window.__CPM_CAREER.resolveOpening && window.__RO++ < 3) { try { window.__CPM_CAREER.resolveOpening(); return 'pro:apertura-risolta'; } catch (e) {} }
-    const x = bs.find(b => /^(.{0,6})(Vai in sala stampa|Avvia Stagione|Parliamo del rinnovo|Negozia rinn|Firmo l.accordo|Firma|Accett)/i.test((b.textContent || '').trim())); if (x) { x.click(); return 'pro:' + (x.textContent || '').trim().slice(0, 24); } } }
-  const ph = window.__CPM_PHASE && window.__CPM_PHASE(); if (ph === 'matchday' || ph === 'formations' || ph === 'walkout') { const bs = [...document.querySelectorAll('button')].filter(vis); const x = bs.find(b => /^(.{0,3})(Gioca|Inizia|Entra|Scendi|Avanti|Continua|Vai)/i.test((b.textContent || '').trim())); if (x) { x.click(); return 'prepartita:' + (x.textContent || '').trim().slice(0, 20); } } } catch (e) {} return null; }).catch(() => null);
+    const x = bs.find(b => /^(.{0,6})(Vai in sala stampa|Ha ragione|Ho capito|Voglio restare|Sto benissimo|Kappa Ridge|Avvia Stagione|Parliamo del rinnovo|Negozia rinn|Firmo l.accordo|Firma|Accett)/i.test((b.textContent || '').trim())); if (x) { x.click(); return 'pro:' + (x.textContent || '').trim().slice(0, 24); } } }
+  const ph = window.__CPM_PHASE && window.__CPM_PHASE(); if (ph === 'matchday' || ph === 'formations' || ph === 'walkout') { const bs = [...document.querySelectorAll('button')].filter(vis); const x = bs.find(b => /^(.{0,3})(Gioca|Inizia|Entra|Scendi|Avanti|Continua|Vai)(?!.{0,3}al prossimo)/i.test((b.textContent || '').trim())); if (x) { x.click(); return 'prepartita:' + (x.textContent || '').trim().slice(0, 20); } } } catch (e) {} return null; }).catch(() => null);
 async function attendiFase(fasi, ms) { const t = Date.now(); const usati = {}; while (Date.now() - t < ms) { const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (ph && fasi.includes(ph)) return true; const r = await sblocca(); if (r) usati[r] = (usati[r] || 0) + 1; await sleep(1000); } if (Object.keys(usati).length) log('SBLOCCHI', JSON.stringify(usati)); const dg = await page.evaluate(() => ({ ph: window.__CPM_PHASE && window.__CPM_PHASE(), sc: window.__CPM_CAREER && window.__CPM_CAREER.screen(), tasti: [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null).map(b => (b.textContent || '').trim().slice(0, 24)).join(' | ').slice(0, 260), testo: (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 300) })).catch(() => null); log('BLOCCATA-ATTESA', JSON.stringify(dg)); return false; }
 async function partita(n) {
   const nb0 = await page.evaluate(() => (window.__BLOCCHI || []).length).catch(() => 0);
@@ -156,7 +156,7 @@ if (senza && senza.heap > HEAP_MAX) prob.push(`heap finale SENZA agganci ${senza
 if (giocate >= 3) { const cr = (fin.heap - righe[1].heap) / Math.max(1, giocate - 1); log('RIS crescita media heap dalla 1ª partita:', cr.toFixed(1), 'MB/partita'); /* con gli agganci di collaudo accesi la crescita e' gonfiata: solo informativa */ }
 if (gap > BLOCCO_MAX) prob.push(`blocco della pagina di ${Math.round(gap)} ms (> ${BLOCCO_MAX})`);
 errori.forEach(e => prob.push(e));
-log('TABELLA n | heap MB | dom | tele | attesa s | durata s | blocco max ms'); righe.forEach(r => log(`${r.n} | ${r.heap} | ${r.dom} | ${r.tele} | ${Math.round(r.attesa / 1000)} | ${Math.round(r.durata / 1000)} | ${r.gap}`));
+log('TABELLA n | heap MB dopo GC (grezzo, agganci __CPM*) | dom | tele | attesa s | durata s | blocco max ms'); righe.forEach(r => log(`${r.n} | ${r.heap} (grezzo ${r.grezzo}, agganci ${r.agganci}) | ${r.dom} | ${r.tele} | ${Math.round(r.attesa / 1000)} | ${Math.round(r.durata / 1000)} | ${r.gap}`));
 log('MAX-BLOCCO-MS', Math.round(gap), 'PARTITE-GIOCATE', giocate, 'GLB', GLB);
 if (process.env.CPM_OUT) fs.writeFileSync(process.env.CPM_OUT, JSON.stringify({ righe, prob, giocate, gap, glb: GLB, tHome }, null, 1));
 prob.forEach(p => log('PROBLEMA', p)); log(prob.length ? `ROSSO: ${prob.length} problemi` : 'VERDE', '· versione provata', VERSIONE);
