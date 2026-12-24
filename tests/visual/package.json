@@ -1586,6 +1586,7 @@
     "alza-1584": "NS=6 FL=__CPM_NO_G1711 node alza-1584.mjs && NS=4 FL=__CPM_NO_G1711,__CPM_NO_G1584 node alza-1584.mjs",
     "maglie-1585": "node maglie-1585.mjs && FL=__CPM_NO_G1585,__CPM_NO_G1742 node maglie-1585.mjs",
     "stoffa-1741": "node stoffa-1741.mjs && FL=__CPM_NO_G1741 node stoffa-1741.mjs",
+    "lod-testa-1749": "node lod-testa-1749.mjs && CPM_ROSSO=1 node lod-testa-1749.mjs",
     "pelle-1740": "node pelle-1740.mjs && FL=__CPM_NO_G1740 node pelle-1740.mjs",
     "orlo-1586": "node orlo-1586.mjs && FL=__CPM_NO_G1586 node orlo-1586.mjs",
     "sponsor-1588": "node sponsor-1588.mjs && FL=__CPM_NO_G1588,__CPM_NO_G1588N node sponsor-1588.mjs",
