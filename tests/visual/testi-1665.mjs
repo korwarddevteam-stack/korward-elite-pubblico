@@ -27,7 +27,7 @@ const LINGUE = new Set(['EN', 'en', 'de', 'fr', 'es', 'pt', 'nl', 'tr']);
 const FUORI = new Set(['LANG_CHANTS', 'CROWD_CHANTS_LG', 'CREDITI238', 'CREDITI254', 'AD_BRANDS', 'LG_LANG', 'NAT_LANG']);
 const MORTE = ['MARKET_NEWS_TPL', 'LEAGUE_NEWS_TEMPLATES'];
 const CSS = /(^|\s)(px|rem|vh|vw|rgba?\(|#[0-9a-f]{3,8}\b|linear-gradient|cubic-bezier|translate|blur\(|var\(--)|;\s*$|=>|function\s*\(|\bdocument\.|\bwindow\.|void main|uniform |gl_|#include|\/\*/i;/* un /* dentro una stringa = foglio di stile o shader */
-const EN = /\b(week|weeks|transfer|team|caps|legacy|score|dashboard|the|your|you|what|please|thanks|click|tap|loading|injured|advance|wins?|draw|players|stay|next)\b/i;
+const EN = /\b(week|weeks|transfer|team|caps|legacy|score|dashboard|the|your|you|what|please|thanks|click|tap|loading|injured|advance|wins?|draw|players|stay|next|nations)\b/i;
 const ACC = /\b(piu|perche|cioe|gia|puo|cosi|pero|citta|liberta|meta|virtu|societa|eta|qualita|novita|velocita|mentalita|realta|verita|responsabilita|identita|sara|fara|andra|potra|dovra|vorra|avra|potro|faro|saro|avro|li|lunedi|martedi|mercoledi|giovedi|venerdi)['’](?=\s|[.,!?;:»)"]|$)|(^|[\s«"(:])[eE]['’](?= )|\b[cC]['’]e['’]/;
 const ROSSO_ACC = ["Uscire cosi' brucia. Adesso dobbiamo rialzarci in campionato.", "Non c’e’ piu’ tempo per la tattica: dentro l’area e crederci.", "E' la partita in cui si vede chi sei."];
 const COPPE = /Coppa dei Campioni|Coppa Europa|Coppa Conference|\bCoppa nazionale\b/;

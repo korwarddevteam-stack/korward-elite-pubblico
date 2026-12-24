@@ -5608,7 +5608,7 @@ const getThisWeekMatchday=()=>{
         if(isNat&&nationalCallupData?.isFirst)newMem.push({type:"national_debut",label:`Debutto in Nazionale — ${p.nation||"Italia"}`,season:p.season||1,week:p.week||1});
         if(result.goals>0&&prevGoals===0)newMem.push({type:"national_goal",label:`Primo gol in Nazionale — ${p.nation||"Italia"}`,season:p.season||1,week:p.week||1});
         const moD=result.won?12:result.drew?4:-2;
-        const logE=`${isNat?"🏳️ "+compNaz1351((p.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(p.week||1)&&m.q440),"Amichevole")/* [giro 1351] */:"🌍 Nations Cup"}: ${result.homeScore}-${result.awayScore} vs ${result.opponent||"?"} — ${result.goals}⚽ ${result.assists}🎯`;
+        const logE=`${isNat?"🏳️ "+compNaz1351((p.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(p.week||1)&&m.q440),"Amichevole")/* [giro 1351] */:((typeof window!=="undefined"&&window.__CPM_NO_G1669)?"🌍 Nations Cup":"🌍 Coppa delle Nazioni")/* [giro 1669] era in inglese */}: ${result.homeScore}-${result.awayScore} vs ${result.opponent||"?"} — ${result.goals}⚽ ${result.assists}🎯`;
         let newNCQ=p.nationsCupQueue;
         if(!isNat&&newNCQ?.active&&!newNCQ.done){
           const nIdx=(newNCQ.matchIdx||0)+1;
@@ -5675,7 +5675,7 @@ const getThisWeekMatchday=()=>{
           if(trophyWon)setTimeout(()=>notify(_finPen?"🏆 Coppa delle Nazioni VINTA AI RIGORI! Leggenda nazionale!":"🏆 Coppa delle Nazioni VINTA IN FINALE! Leggenda nazionale!","#f59e0b"),1200);
           else if(isFinalStage)setTimeout(()=>notify(result.drew?"🥈 Sconfitta ai rigori in finale — la nazione ti applaude comunque.":"🥈 Sconfitta in finale — la nazione ti applaude comunque.",TH.accent),1200);
         } else {
-          setTimeout(()=>notify(`🌍 Nations Cup: Partita ${newIdx}/${_groupN41} del girone completata — ancora ${Math.max(0,_groupN41-newIdx)} da giocare!`,TH.accent),300);
+          setTimeout(()=>notify(`🌍 ${(typeof window!=="undefined"&&window.__CPM_NO_G1669)?"Nations Cup":"Coppa delle Nazioni"/* [giro 1669] era in inglese */}: Partita ${newIdx}/${_groupN41} del girone completata — ancora ${Math.max(0,_groupN41-newIdx)} da giocare!`,TH.accent),300);
         }
       }
       _iv243();
