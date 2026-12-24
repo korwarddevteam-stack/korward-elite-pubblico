@@ -27,3 +27,25 @@ Pelle: `RESA240.zona2048` misurata col testimone 240 su tre volti.
 - momento-194: verde; in una corsa su tre, sotto carico, è mancata la riga del riepilogo della Primavera (nella corsa la finestra non si monta: non dipende dalla scena). Il suo braccio rosso ora spegne anche il 2048, perché con una scena 3D aperta la corsa va in pausa (giro 1242) invece di fermarsi.
 - bimbi-pelle-1880: dopo l'unione con main il braccio rosso B si pretende solo in ospedale; soglie invariate.
 - Non conclusi: intervista-231 (quattro partite intere, oltre 9 minuti; riguarda il dopo partita). career-critical: primi tre controlli giusti, poi tempo scaduto a 290 secondi. Non girati: gate completo, partita-vera.
+
+## Seconda consegna: i corpi (Antonio 24/12, «il giornalista ha braccio corto, spalle strette ecc»)
+Le ossa erano già lunghe e larghe come negli highlights: a ingannare erano la posa, la manica e l'inquadratura.
+
+| | prima | dopo | highlights |
+|---|---|---|---|
+| giornalista, spalle / anche | 2,34 | 2,34 | 2,34-2,40 |
+| giornalista, spalla sotto il collo (in anche) | -0,91 | -0,52 | da -0,44 a -0,52 |
+| eroe, spalla sotto il collo (in anche) | -0,96 | -0,51 | da -0,44 a -0,52 |
+| omero / statura | 0,113 | 0,113 | 0,10-0,13 |
+| avambraccio / statura | 0,137 | 0,137 | 0,12-0,155 |
+| gomito del braccio col microfono | quasi teso | 124-128 gradi | |
+
+- Spalle: la quota viene dal giro 2019 (thread braccia), dentro `_spalle146`: qui nessuna regola propria. La colonna «prima» delle spalle è misurata spegnendolo.
+- Manica: col giro 2014 la giacca ha la manica lunga vera; prima si vedeva una manica corta sopra il braccio tinto.
+- Braccio: il giornalista è più vicino e la mano sta davanti alla sua spalla, che respira. A punto fisso il gomito andava da 118 a 172 gradi.
+- Inquadratura C: da dietro il giornalista il braccio spariva e la mano sembrava uscire dal petto. Ora è di fianco ai due.
+- Mano: nel corpo leggero due vertici della punta dell'indice pesavano sul medio (stirati 3,7 volte, un artiglio): `_dita2048`. Manico del microfono da 3 a 4 cm.
+- Riga del giubbotto blu scuro invece che bianca (sembrava una tuta). Nastro 12 cm più indietro: toccava la mano del giornalista.
+- Guardiano: punto G (spalle, omero, avambraccio, gomito su cinque istanti); con `CPM_FLAG=__CPM_NO_G2019` cade.
+- Costo: 127 e 116 ms a disegno contro 179 e 197 della sala stampa (banco carico, stesse condizioni); 41 disegni e 32 mila triangoli contro 60 e 45 mila.
+- Rifatti e verdi: zona-mista-2048 (412x915, 360x640 anche +30%, Primavera, 1280x800, rosso), spalle-scene-2019 sulla scena (verde e rosso), settimanale-1932, conferenza-1577, design-system, mappa-unica.
