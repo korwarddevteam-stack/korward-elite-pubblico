@@ -36137,8 +36137,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              partito, con un tetto di 3 s di SCENA (un colpo di testa che non si monta mai non toglie l'esultanza). */
           const _S473=sr.current;if(_S473._k473!==P.hlSitKey){_S473._k473=P.hlSitKey;_S473._t473=0;}
           const _h473=!(typeof window!=='undefined'&&window.__CPM_NO_G473)&&_g342On()&&isResult&&P.hlType==='header'&&!actType&&!(_S473._w146k===P.hlSitKey&&_S473._l146)&&_S473._t473<3;if(_h473)_S473._t473+=aDt;
-          const _h342=_g342On()&&isResult&&((actType==='header'&&actT<gwOf('header','vita'))||(!actType&&sr.current._pre33&&!sr.current._pre33.picco&&sr.current._pre33.k===P.hlSitKey)||_h473);if(_h342)celebT=0;/* trattenuto da capo: MISURATO col solo blocco del cronometro, un piano arrivato durante il pre-stacco faceva ripartire l'esultanza a meta' salto (y 0 → 1,04 in un fotogramma) */
-          const _act=celebT>=_cdel&&!_h342;sr.current._cel501=_act?1:0;/* §9: prima si lascia finire il follow-through del tiro */
+          const _h342=_g342On()&&isResult&&((actType==='header'&&actT<gwOf('header','vita'))||(!actType&&sr.current._pre33&&!sr.current._pre33.picco&&sr.current._pre33.k===P.hlSitKey)||_h473);/* [giro 1858] sul gol in rovesciata l'esultanza aspetta che l'eroe si sia rialzato: senza, saltava in piedi da sdraiato */
+          const _R1858=sr.current._rov1858,_h1858=!!(_R1858&&isResult&&_R1858.k===String(P.hlSitKey||'')&&_R1858.t<2.5&&!(typeof window!=='undefined'&&window.__CPM_NO_G1858));if(_h1858){celebT=0;_R1858.a=(_R1858.a||0)+aDt;if(_R1858.a>3)_R1858.t=9;}
+          if(_R1858&&_R1858.a&&_R1858.k===String(P.hlSitKey||'')&&P.cineBusy&&P.cineBusy.current)P.cineBusy.current.rit1858=_R1858.a;/* secondi di festa rimandati: la chiusura della scena li aggiunge */
+          if(_h342)celebT=0;/* trattenuto da capo: MISURATO col solo blocco del cronometro, un piano arrivato durante il pre-stacco faceva ripartire l'esultanza a meta' salto (y 0 → 1,04 in un fotogramma) */
+          const _act=celebT>=_cdel&&!_h342&&!_h1858;sr.current._cel501=_act?1:0;/* §9: prima si lascia finire il follow-through del tiro */
           const _cp1=Math.min(Math.max(celebT-_cdel,0)/0.5,1),_cp3=Math.min(Math.max(celebT-(_cdur-0.6),0)/0.6,1);
           /* [7.373.0 direttiva PO §7 «NON rendere automaticamente l'eroe protagonista di ogni gol»]
              QUANDO SEGNA UN COMPAGNO, IL PROTAGONISTA E' LUI. Il piano gia' distingueva `by:'mate'`
@@ -40229,6 +40232,15 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               if(_A.montati.length<600)_A.montati.push({idx:_pi,g:_want,gk:!!_a._isGk,atteso:_m,fase:propsRef.current.matchPhase});}catch(_eM){}}
             if(_want&&_a._gName!==_want&&_a._anySeq23!==_want+'|'+Math.floor(Date.now()/500)&&!(_bg23&&_want===_brainWant)&&typeof window!=='undefined'&&window.__CPM_BRAIN_REC&&propsRef.current&&propsRef.current.matchPhase==='playing'){try{_a._anySeq23=_want+'|'+Math.floor(Date.now()/500);const _W=(window.__CPM_BRAIN23=window.__CPM_BRAIN23||{ev:0,perTipo:{},richieste:0,senzaCorpo:0,fuoriGioco:0,log:[]});_W.altri=(_W.altri|0)+1;const k=(_ai===0?'eroe':_a._isGk?'portiere':'movimento')+':'+_want;(_W.perGestoAltri=_W.perGestoAltri||{})[k]=(_W.perGestoAltri[k]|0)+1;}catch(_eW2){}}/* [23/09 testimone] montaggi nel gioco vivo NON chiesti dal brain (cronaca, scena) */
             if(_ai===0&&!_want&&_a._t34&&_a._gAct===_a._t34&&(_a._gName==='kick'||(_rinc144()&&(_a._gName==='cross'||_a._gName==='longPass')))&&propsRef.current&&propsRef.current.matchPhase==='hl_result'&&_a._gAct.time<_a._gAct.getClip().duration-0.05)_want=_a._gName;/* [7.999.34] l'accompagnamento del tiro si vede tutto: il gesto non muore con la finestra dell'azione */
+            /* [giro 1858 PO-2085 «i tiri sbagliati li vede sempre un pò irreali e sbilenchi». Rosso __CPM_NO_G1858, guardiano ricaduta-1858] LA
+               ROVESCIATA SI CHIUDE A TERRA. MISURATO (gi1, gi55, gi68 fuori, ossa del corpo disegnato, passo 33 ms): 0,25 s dopo il calcio il gesto
+               moriva con la finestra dell'azione e la dissolvenza portava il corpo da sdraiato in aria a dritto in piedi in 0,3 s. La clip ha gia' la
+               ricaduta sulla schiena (1,2-1,9 s) e la rialzata (fino a 2,8 s): si vede tutta, e il disappunto non la interrompe. L'esultanza si'. */
+            if(_ai===0&&_a._gScissor&&_a._gAct===_a._gScissor&&_a._gName&&(!_want||_want==='miss')&&propsRef.current&&propsRef.current.matchPhase==='hl_result'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1858)){
+              _a._k1858=String(propsRef.current.hlSitKey||'');sr.current._rov1858={k:_a._k1858,t:_a._gAct.time};/* lo legge l'esultanza: aspetta che si sia rialzato */
+              if(propsRef.current.hlSuccess&&_a._gAct.time>1.35)_a._gAct.setEffectiveTimeScale(1.6);/* sul gol si rialza di slancio: la festa parte circa 0,3 s dopo, non un secondo */
+              if(_a._gAct.time<_a._gAct.getClip().duration-0.05)_want=_a._gName;}
+            if(_ai===0&&_want==='miss'&&_a._k1858!=null&&_a._k1858===String((propsRef.current&&propsRef.current.hlSitKey)||''))_want=null;/* si e' appena rialzato: niente secondo gesto a meta' finestra */
             if(_want&&_want!=='tackle'&&!(_cad8&&_want===_cad8)&&!(_PREM132&&_esu577(_want)&&_festaComposta())/* [festa composta] in premiazione la posa si TIENE: misurato, a fine clip il gesto si rilasciava e si ri-armava ogni ~2 s (braccia che cadono e risalgono) */&&_a._gName===_want&&_a._gAct&&_a._gAct.getClip&&_a._gAct.time>=_a._gAct.getClip().duration-0.03)_want=null;
             /* [giro 342] la clip di testa finita non si ri-arma nella stessa scena: MISURATO (testa-342) il rilascio a fine clip lasciava un
                fotogramma senza gesto e quello dopo la clip ripartiva da 0 — due colpi di testa per un pallone (offensivi a 0,38 s dal contatto,
@@ -41581,6 +41593,17 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           if(w7>0.002&&Z7.r){const t1=Math.tan(camera.fov*Math.PI/360),m=1+(1/Z7.r-1)*w7;Z7.q.identity().slerp(Z7.d,w7);camera.quaternion.multiply(Z7.q);
             camera.fov=Math.atan(t1*m)*360/Math.PI;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);S7._sh948=(S7._sh948||1)*m;
             if(w7>0.1){S7._hm1700=1;heroMark.visible=false;}}}
+        /* [giro 1859 PO-2086 «i tiri sbagliati li vede sempre un pò irreali e sbilenchi», rosso __CPM_NO_G1859, guardiano quadro-1859] L'EROE NON
+           ESCE DI LATO. MISURATO (gi55 «Mezza rovesciata» fuori, telefono 384x758, fotogramma disegnato): la regia teneva l'eroe a -0,45..-0,60
+           del semiquadro e questa chiusura lo portava a -1,22, fuori per 0,4 s proprio mentre ricadeva. Tiro da fuori e largo: eroe, pallone e
+           porta insieme chiedono un'ottica oltre il tetto (1,4 volte), e la parte che non ci sta si divideva fra i due bordi. Ora chi supera 0,85
+           viene riportato li' girando la camera attorno alla verticale: se tutto non ci sta, resta fuori un pezzo di porta, non l'eroe. */
+        if(Z7&&S7._w1703>0.002&&!S7._on1700&&!(S7._o1800&&S7._o1800.L)&&!_og7&&!(typeof window!=='undefined'&&window.__CPM_NO_G1859)){const tH9=Math.tan(camera.fov*Math.PI/360)*(camera.aspect||0.75),A9=Math.atan((0.93-0.08*Math.min(1,S7._w1703*2))*tH9);/* a peso pieno 0,85: sdraiato il corpo occupa piu' di un punto */
+          for(let g=0;g<4;g++){camera.updateMatrixWorld(true);let l9=-9,h9=9,ok9=true;
+            for(const y9 of [0.05,1.85]){const v=Z7.v.set(hero.position.x,y9,hero.position.z).applyMatrix4(camera.matrixWorldInverse);if(v.z>-0.3){ok9=false;break;}const a=Math.atan2(v.x,-v.z);l9=Math.max(l9,a-A9);h9=Math.min(h9,a+A9);}
+            if(!ok9||l9>h9)break;const r9=l9>0?l9:h9<0?h9:0;if(Math.abs(r9)<1e-4)break;
+            Z7.q.setFromAxisAngle(Z7.c.set(0,1,0),-r9);camera.quaternion.premultiply(Z7.q);}
+          camera.updateMatrixWorld(true);}
         /* TESTIMONE (solo collaudo, entrambi i bracci): per fotogramma del volo, porta larga quanto (quota del quadro), eroe/pallone/porta dentro, freccia */
         if(typeof window!=='undefined'&&_CPM_TEST&&window.__CPM_G1703W&&_tiro&&!_og7&&ballArcActive&&ballArcT>0){const W=window.__CPM_G1703W;if(W.length<4000){camera.updateMatrixWorld(true);
           const V=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return [v.x,v.y,v.z<1&&Math.abs(v.x)<=1&&Math.abs(v.y)<=1];};
@@ -58217,7 +58240,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
          giro 229) e di parete. A 20 fotogrammi al secondo e oltre scena e parete coincidono. Lo skip manuale resta libero. */
       try{const _q60=_celCk1560.current;
         if(_q60&&_q60.ck!=null&&!window.__CPM_NO_G1560&&((!_CPM_TEST&&!_SIT_TEST)||window.__CPM_REALWAIT)&&performance.now()-_q60.t0<14000){
-          const _c60=cineBusyRef.current,_sc60=(_c60&&typeof _c60.ck==='number')?(_q60.ck-_c60.ck)*1000:0,_w60=(_celEndRef.current||0)-performance.now();
+          const _c60=cineBusyRef.current,_sc60=(_c60&&typeof _c60.ck==='number')?(_q60.ck+(+_c60.rit1858||0)/* [giro 1858] rialzata dopo la rovesciata */-_c60.ck)*1000:0,_w60=(_celEndRef.current||0)-performance.now();
           if(_sc60>80||_w60>80){t2=setTimeout(_avanza461,Math.min(180,Math.max(40,_sc60,_w60)));return;}}
         if(_q60&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)&&performance.now()-_q60.t0<20000){const _c60=cineBusyRef.current;
           window.__CPM_G1560={parete:Math.round(performance.now()-_q60.t0),scena:(_q60.ck!=null&&_c60&&typeof _c60.ck==='number')?+(_c60.ck-(_q60.ck-_q60.need)).toFixed(2):null,serve:+_q60.need.toFixed(2)};}}catch(_e60){}

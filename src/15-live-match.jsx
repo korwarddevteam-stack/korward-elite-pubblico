@@ -12300,7 +12300,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
          giro 229) e di parete. A 20 fotogrammi al secondo e oltre scena e parete coincidono. Lo skip manuale resta libero. */
       try{const _q60=_celCk1560.current;
         if(_q60&&_q60.ck!=null&&!window.__CPM_NO_G1560&&((!_CPM_TEST&&!_SIT_TEST)||window.__CPM_REALWAIT)&&performance.now()-_q60.t0<14000){
-          const _c60=cineBusyRef.current,_sc60=(_c60&&typeof _c60.ck==='number')?(_q60.ck-_c60.ck)*1000:0,_w60=(_celEndRef.current||0)-performance.now();
+          const _c60=cineBusyRef.current,_sc60=(_c60&&typeof _c60.ck==='number')?(_q60.ck+(+_c60.rit1858||0)/* [giro 1858] rialzata dopo la rovesciata */-_c60.ck)*1000:0,_w60=(_celEndRef.current||0)-performance.now();
           if(_sc60>80||_w60>80){t2=setTimeout(_avanza461,Math.min(180,Math.max(40,_sc60,_w60)));return;}}
         if(_q60&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)&&performance.now()-_q60.t0<20000){const _c60=cineBusyRef.current;
           window.__CPM_G1560={parete:Math.round(performance.now()-_q60.t0),scena:(_q60.ck!=null&&_c60&&typeof _c60.ck==='number')?+(_c60.ck-(_q60.ck-_q60.need)).toFixed(2):null,serve:+_q60.need.toFixed(2)};}}catch(_e60){}
