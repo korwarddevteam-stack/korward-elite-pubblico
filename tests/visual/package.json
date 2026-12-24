@@ -1724,6 +1724,7 @@
     "fine-1304": "node fine-1304.mjs && node fine-1304.mjs --rosso",
     "piazzati-1303": "node piazzati-1303.mjs && node piazzati-1303.mjs --rosso",
     "prepartita-1256": "node prepartita-1256.mjs",
+    "rinnovo-1933": "node rinnovo-1933.mjs && node rinnovo-1933.mjs --rosso",
     "settimanale-1932": "node settimanale-1932.mjs && node settimanale-1932.mjs --rosso",
     "fine-1931": "node fine-1931.mjs && node fine-1931.mjs --rosso",
     "coppe-1930": "node coppe-1930.mjs && node coppe-1930.mjs --rosso",

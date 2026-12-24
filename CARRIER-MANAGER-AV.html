@@ -89407,16 +89407,22 @@ const getThisWeekMatchday=()=>{
         const{baseWage,baseDuration,step,playerAsk,clubFinalWage,clubFinalDuration}=negoModal;
         const annK=w=>_fmtWageY133(w||baseWage);
         const agentMult=player.hasAgent?1.15:1.0;
+        /* [giro 1933 · PO-2160] col testo grande del gioco su un telefono basso (360x640 e 384x758, +30%) le tre richieste e «Annulla»
+           volevano 662 px in un riquadro di 513-607: «Chiedi +30%» usciva a meta' e «Annulla» non si vedeva senza scorrere, proprio dove
+           si sceglie. Sotto 800 px d'altezza col testo grande: niente icona in testa, frasi brevi sotto ogni richiesta, cifra della firma
+           su una riga. Testi interi negli altri casi. Rosso __CPM_NO_G1933 */
+        const _c1933=!(typeof window!=='undefined'&&window.__CPM_NO_G1933)&&typeof livelloTesto235==='function'&&livelloTesto235()>0&&(typeof window!=='undefined'?window.innerHeight:900)<800;
+        const _col1933=!(typeof window!=='undefined'&&window.__CPM_NO_G1933)&&(typeof window!=='undefined'?window.innerWidth:999)<500;/* [giro 1933] sul telefono i due tasti della contro-offerta stanno uno sotto l'altro: affiancati «✅ Accetta counter» andava su due righe (tre col testo grande) */
         const opts=[
-          {label:"Accetta l'offerta del club",wage:baseWage,pct:0,desc:"Rinnovo sicuro alle condizioni proposte"},
-          {label:"Chiedi +15%",wage:Math.round(baseWage*1.15),pct:15,desc:"Richiesta moderata — buone probabilità di successo"},
-          {label:"Chiedi +30%",wage:Math.round(baseWage*1.30),pct:30,desc:"Richiesta ambiziosa — il club potrebbe resistere"},
+          {label:"Accetta l'offerta del club",wage:baseWage,pct:0,desc:_c1933?"Rinnovo sicuro":"Rinnovo sicuro alle condizioni proposte"},
+          {label:"Chiedi +15%",wage:Math.round(baseWage*1.15),pct:15,desc:_c1933?"Buone probabilità di successo":"Richiesta moderata — buone probabilità di successo"},
+          {label:"Chiedi +30%",wage:Math.round(baseWage*1.30),pct:30,desc:_c1933?"Il club potrebbe resistere":"Richiesta ambiziosa — il club potrebbe resistere"},
         ];
         return(
           <Modal open dismissable={false} width={380}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
               <div style={{textAlign:"center",marginBottom:10}}>
-                <div style={{fontSize:FS.h,marginBottom:4}}>📋</div>
-                <div style={{fontSize:FS.bodyLg,fontWeight:900,color:TH.text}}>Negoziazione Contratto</div>
+                {!_c1933&&<div style={{fontSize:FS.h,marginBottom:4}}>📋</div>}
+                <div style={{fontSize:FS.bodyLg,fontWeight:900,color:TH.text}}>{_c1933?"📋 ":""}Negoziazione Contratto</div>
                 <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{player.club?.n||"–"} · S.{player.season||1}</div>
               </div>
               {/* Offer summary */}
@@ -89435,7 +89441,7 @@ const getThisWeekMatchday=()=>{
               {step==="choose"&&(
                 <div>
                   <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:8,fontWeight:_W1380}}>La tua richiesta</div>
-                  <div style={{display:"flex",flexDirection:"column",gap:8,marginBottom:12}}>
+                  <div style={{display:"flex",flexDirection:"column",gap:_c1933?6:8,marginBottom:_c1933?8:12}}>
                     {opts.map((o,i)=>(
                       <button key={i} onClick={()=>{
                         if(o.pct===0){_acceptNegoWage(o.wage,baseDuration);return;}
@@ -89446,7 +89452,7 @@ const getThisWeekMatchday=()=>{
                       }} style={{padding:"7px 12px",borderRadius:RAD.sm,border:"1.5px solid "+TH.cardBorder,background:TH.surface2,textAlign:"left",cursor:"pointer",fontFamily:"inherit",transition:"all .12s"}}>
                         <div style={{fontSize:FS.small,fontWeight:700,color:TH.text}}>{o.label}</div>
                         <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{o.desc}</div>
-                        {o.pct>0&&<div style={{fontSize:FS.caption,fontWeight:700,color:TH.brandText,marginTop:3}}>{annK(o.wage)} / anno{player.hasAgent&&` → ${annK(_g155("D9")?Math.round(o.wage*agentMult):nettoFirma155(player,o.wage))} alla firma`}</div>}
+                        {o.pct>0&&<div style={{fontSize:FS.caption,fontWeight:700,color:TH.brandText,marginTop:3}}>{annK(o.wage)}{_c1933&&player.hasAgent?"":" / anno"}{player.hasAgent&&` → ${annK(_g155("D9")?Math.round(o.wage*agentMult):nettoFirma155(player,o.wage))} alla firma`}</div>}
                       </button>
                     ))}
                   </div>
@@ -89462,7 +89468,7 @@ const getThisWeekMatchday=()=>{
                     {nettoMostrato155(player,clubFinalWage)!=null&&<div data-cpm="netto155" style={{fontSize:FS.caption,color:TH.accentText,marginTop:2}}>Alla firma: {annK(nettoMostrato155(player,clubFinalWage))} / anno ({player.hasAgent?"procuratore +15%":""}{player.hasAgent&&(player.agentRenewalBonus||0)>0?" · ":""}{(player.agentRenewalBonus||0)>0?"«Prepara rinnovo» +"+Math.round(Math.min(player.agentRenewalBonus,0.30)*100)+"%":""})</div>}{/* [giro 155 D9] il netto che si firma, prima di firmare. Rosso __CPM_NO_G155_D9 */}
                     <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{clubFinalDuration} ann{clubFinalDuration===1?"o":"i"} · non accettano la tua richiesta di {playerAsk?.replace("Chiedi","")}</div>
                   </div>
-                  <div style={{display:"flex",gap:8}}>
+                  <div style={{display:"flex",gap:8,...(_col1933?{flexDirection:"column"}:{})}}>
                     <Btn onClick={()=>{_acceptNegoWage(clubFinalWage,clubFinalDuration);}} v="primary" fw>✅ Accetta counter</Btn>
                     <Btn onClick={()=>{_rifiuta165b();setNegoModal(null);}} v="secondary" fw>Rifiuta</Btn>
                   </div>
@@ -89476,7 +89482,7 @@ const getThisWeekMatchday=()=>{
                     <div style={{fontSize:FS.small,fontWeight:700,color:TH.lossFg,marginBottom:4}}>Il club rifiuta la tua richiesta</div>
                     <div style={{fontSize:FS.caption,color:"#9f1239"}}>La direzione sportiva ritiene la tua richiesta eccessiva.</div>
                   </div>
-                  <div style={{display:"flex",gap:8}}>
+                  <div style={{display:"flex",gap:8,...(_col1933?{flexDirection:"column"}:{})}}>
                     <Btn onClick={()=>{_acceptNegoWage(baseWage,baseDuration);}} v="primary" fw>Accetta offerta base</Btn>
                     <Btn onClick={()=>{_rifiuta165b();setNegoModal(null);}} v="secondary" fw>Chiudi</Btn>
                   </div>
