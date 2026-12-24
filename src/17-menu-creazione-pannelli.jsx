@@ -3907,6 +3907,13 @@ function migratePlayer(player){if(typeof window!=="undefined"&&window.__CPM_NO_G
   if(!('modoPartita903' in newP)||(newP.modoPartita903!==null&&!["intera","salta","solo"].includes(newP.modoPartita903))){newP={...newP,modoPartita903:null};changed=true;}
   /* [giro 911 PO-598] stato fisico della rosa: additivo e idempotente, nessun bump (rosso __CPM_NO_G911) */
   try{const _sr911=allineaStatoRosa911(newP);if(_sr911){newP=_sr911;changed=true;}}catch(_e911){}
+  /* [giro 1970 / PO-2197] marchi che ricordavano marchi veri, rinominati: chi ha gia' un contratto vede il nome nuovo, cifre e durata
+     restano quelle. Solo i nomi nei contratti vivi (sponsor personali, scarpino, sponsor di maglia e offerte); diario e registro restano
+     come sono stati scritti. Idempotente, nessun bump. Rosso __CPM_NO_G1970 = nomi di prima nei salvataggi. */
+  try{if(!(typeof window!=="undefined"&&window.__CPM_NO_G1970)){const R=MARCHI_RINOMINATI1970,rn=n=>(n&&R[n])||n;
+    if(Array.isArray(newP.sponsors)&&newP.sponsors.some(x=>x&&R[x.brand])){newP={...newP,sponsors:newP.sponsors.map(x=>x&&R[x.brand]?{...x,brand:rn(x.brand)}:x)};changed=true;}
+    if(newP.clubSponsor&&R[newP.clubSponsor.name]){newP={...newP,clubSponsor:{...newP.clubSponsor,name:rn(newP.clubSponsor.name)}};changed=true;}
+    const _o70=newP.clubSponsorOffers;if(_o70&&Array.isArray(_o70.offers)&&_o70.offers.some(x=>x&&R[x.name])){newP={...newP,clubSponsorOffers:{..._o70,offers:_o70.offers.map(x=>x&&R[x.name]?{...x,name:rn(x.name)}:x)}};changed=true;}}}catch(_e1970){}
   return {player:newP,changed};
 }
 if(typeof window!=='undefined'){window.__CPM_MIGRATE=migratePlayer;}

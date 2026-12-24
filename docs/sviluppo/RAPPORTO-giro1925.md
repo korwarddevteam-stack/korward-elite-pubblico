@@ -85,3 +85,18 @@ per tutti e quattordici i marchi. Sembrava una scritta, non uno sponsor (foto «
   stampa (3 px), spot, firma del contratto, post social, pullman (da cercare).
 - Da segnalare: fra i marchi personali (src/08) ci sono «Kappa Ridge» e «Nexon Worldwide», che richiamano marchi veri (Kappa, Nexon).
 - Foto `sponsor-1929-offerte.jpg`.
+
+# Giro 1970 / PO-2197 — Nomi di marchi inventati che non ricordano marchi veri
+
+Scelta del coordinatore (24/12 11:08, reversibile, la comunica lui ad Antonio). Cambiano solo i nomi, non cifre, durate o pesi.
+- Sponsor personali (src/08 `_SPON_TIERS`): «Kappa Ridge» → «Crinale Sport» (Kappa, abbigliamento sportivo), «Nexon Worldwide» →
+  «Lumera Worldwide» (Nexon), «Banca Adria» → «Banca Vallaurea» (esiste una Banca Adria Colli Euganei), «Volt Energy» → «Ventara Energia».
+- Sponsor di maglia e cartelloni (pool `CLUB_SPONSOR_POOL`, `_MARCHI1925`, `AD_BRANDS`, stesso ordine: stesse assegnazioni ai club):
+  «PIXEL+» (la TV, Pixel Plus) → «TESSELLA», «RAPIDO» → «LESTOVIA», «QUADRIFOGLIO» (auto ibride col quadrifoglio verde) → «ROSAVENTO»,
+  che ha un simbolo nuovo (rosa dei venti) al posto del quadrifoglio, tolto anche dai simboli dei nomi generati.
+- Salvataggi: `migratePlayer` (src/17) rinomina i contratti vivi (sponsor personali e scarpino, sponsor di maglia, offerte pendenti) con
+  `MARCHI_RINOMINATI1970` (src/06); diario e registro restano come scritti. Idempotente, nessun bump. Rosso `__CPM_NO_G1970`.
+- Guardati e lasciati: gli altri 11 marchi del pool e i marchi locali (Panificio La Torre, Ottica Vidale, Concessionaria Del Corso),
+  Aurea Sportswear, Vela Group, Caffè Milleluci, Vortex Boots, Falco Nove. Fuori ambito ma da guardare: «LUNACOLA» (bibita «…cola»)
+  e «Vesta Assicura» (src/16, esisteva una Vesta Insurance).
+- `sponsor-1925` parte H (verde e rosso). Verdi: audit-copyright, save-compat, test:logic, career-critical, salvataggi-1516, cartelloni-1674.
