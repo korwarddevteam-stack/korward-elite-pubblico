@@ -247,6 +247,7 @@
     "qualita-1955": "node qualita-1955.mjs",
     "disegno-1957": "node disegno-1957.mjs && CPM_ROSSO1957=1 node disegno-1957.mjs",
     "gelo-1958": "node gelo-1958.mjs && CPM_ROSSO1958=1 node gelo-1958.mjs",
+    "texture-2193": "node texture-2193.mjs && CPM_ROSSO2193=1 node texture-2193.mjs",
     "riflessi-1636": "node riflessi-1636.mjs",
     "compila-1637": "node compila-1637.mjs",
     "corpo-1942": "node corpo-1942.mjs",
