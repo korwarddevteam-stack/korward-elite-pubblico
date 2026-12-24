@@ -26,9 +26,13 @@ try {
   const fin = async (rosso) => { await page.evaluate(r => { if (r) window.__CPM_NO_G1338 = 1; else delete window.__CPM_NO_G1338; window.__CPM_T1338 = { n: 0, ms: 0 }; }, rosso); await sleep(3000); return page.evaluate(() => { const W = window.__CPM_T1338; delete window.__CPM_NO_G1338; window.FIRME.push(W.sg); return W.n ? W.ms / W.n : null; }); };
   const V = [], R = [];
   for (let k = 0; k < 3; k++) { V.push(await fin(ROSSO)); R.push(await fin(true)); }
-  const firme = await page.evaluate(() => window.FIRME); const firmeUguali = firme.every(x => x === firme[0]) && firme[0] > 0;
+  const firme = await page.evaluate(() => window.FIRME); /* [giro 1638] le finestre sono alterne verde/rosso/verde/...: se la firma differisse fra i bracci cambierebbe a OGNI finestra.
+     Dal 7.999.67x le teste della fila 470 cambiano materiale anche dentro l'highlight (varianti occhi 1796 / luci 1705): una scena
+     che cambia UNA volta nel tempo non e' un'elenco sbagliato. Si accetta al massimo un cambio; CPM_NO_G1638=1 = giudizio di prima. */
+  const cambi = firme.reduce((c, x, i) => c + (i && x !== firme[i - 1] ? 1 : 0), 0);
+  const firmeUguali = firme.every(x => x > 0) && (process.env.CPM_NO_G1638 === '1' ? cambi === 0 : cambi <= 1);
   const mv = Math.min(...V.filter(x => x != null)), mr = Math.min(...R.filter(x => x != null)), q = mv / mr;
-  console.log(`scena ${nodi} nodi, ${ogg} con materiale · elenco uguale alla visita ${uguali}/${n} · giro: verde ${V.map(x => x == null ? '-' : x.toFixed(2)).join('/')} ms · rosso ${R.map(x => x == null ? '-' : x.toFixed(2)).join('/')} ms · rapporto ${q.toFixed(2)} (tetto ${TETTO}) · firma dei materiali ${firmeUguali ? 'uguale nelle 6 finestre' : 'DIVERSA ' + firme.join(',')}`);
+  console.log(`scena ${nodi} nodi, ${ogg} con materiale · elenco uguale alla visita ${uguali}/${n} · giro: verde ${V.map(x => x == null ? '-' : x.toFixed(2)).join('/')} ms · rosso ${R.map(x => x == null ? '-' : x.toFixed(2)).join('/')} ms · rapporto ${q.toFixed(2)} (tetto ${TETTO}) · firma dei materiali ${firmeUguali ? (cambi ? 'cambiata una volta nel tempo (non fra i bracci)' : 'uguale nelle 6 finestre') : 'DIVERSA (' + cambi + ' cambi) ' + firme.join(',')}`);
   const ok = uguali === n && firmeUguali && ogg > 100 && isFinite(q) && q <= TETTO;
   console.log(`${ok ? '✅ PASS' : '❌ FAIL'} trame-1338${ROSSO ? ' (braccio rosso)' : ''}`); esito = ok ? 0 : 1;
 } catch (e) { console.log('❌ FAIL trame-1338:', e.message); }
