@@ -2006,7 +2006,8 @@
     "zona-mista-2048": "node zona-mista-2048.mjs && node zona-mista-2048.mjs --rosso",
     "zona-mista-2041": "CPM_FOTO=0 node zm-2041.mjs --giudica && CPM_FOTO=0 CASI=915x412x0,740x360x0 node zm-2041.mjs --rosso",
     "fiducia-2099": "node fiducia-2099.mjs",
-    "prese-2050": "node prese-2050.mjs"
+    "prese-2050": "node prese-2050.mjs",
+    "ritmo-2051": "node ritmo-2051.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",

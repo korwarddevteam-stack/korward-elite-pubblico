@@ -8857,6 +8857,16 @@ const FRASI854={
 function fraseMister854(stile,tipo,alt){if(alt&&_gVar()){const B=FRASI854B[stile]||FRASI854B["Bilanciato"];const f=B&&(B[tipo]||B.derby);if(f)return f;}const S=FRASI854[stile]||FRASI854["Bilanciato"];return S[tipo]||S.derby;}
 const ETICHETTA854={derby:"Derby",finale:"Finale",nazionale:"Nazionale",debutto:"Il tuo debutto"};
 /* cronologia in secondi d'orologio dalla scena pronta: stanza · mister · eroe · uscita · fine */
+/* [giro 2051 · PO-2278, Antonio 24/12 20:47 «Troppo tempo perso a zoomare», «Una via di mezzo»] IL RITMO DELLE SCENE FUORI DAL CAMPO.
+   MISURATO (ritmo-2051.mjs, una foto al secondo dal velo alzato alla chiusura): 1,0-1,7 s di sola panoramica in apertura (spogliatoio con
+   tutti seduti e nessuna scritta, piazzale vuoto prima del pullman e dell'aereo, tabellone lontano del sorteggio) e 1-2,5 s fermi in coda
+   (pullman e aereo gia' fermi, foto della firma e degli autografi gia' scattata, camera arrivata negli impegni e in infermeria).
+   La cronologia NON cambia: parte piu' avanti (`_prima2051`) e la coda finisce prima; battute, gesti e rivelazioni restano dov'erano.
+   NON toccate: la festa (si parte gia' nel vivo), la sconfitta e la fascia (il silenzio iniziale e' la scena), la camminata al tunnel.
+   Rosso window.__CPM_NO_G2051 (letto al caricamento per le code). Guardiano npm run ritmo-2051. */
+function _g2051(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2051);}catch(_e){return true;}}
+const PRIMA2051={spogliatoio:1.7,pullman:1.0,aereo:1.2,sorteggio:1.0};
+function _prima2051(k){return _g2051()?(PRIMA2051[k]||0)*1000:0;}/* ms di cronologia gia' trascorsi quando la scena appare */
 const TEMPI854={mister:4.0,frase:4.3,applauso:7.4,eroe:8.6,alzati:9.0,cammina:12.0,uscita:12.0,fine:13.0};
 /* [giro 858 · PO-975 pezzo 2] DALLO SPOGLIATOIO AL TUNNEL A PIEDI: al posto del taglio al nero l'eroe, alzato, cammina fino alla porta
    «TUNNEL ▸» (clip `walk`, posizione sull'orologio della pagina, passo della clip scalato sulla velocita' vera: misurato con misura-858.mjs,
@@ -9596,7 +9606,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     let alive=true,raf=0,tPronta=-1;let tAvvio=performance.now();let vNow1040=tAvvio;const VL1029={};const c858=_g858(),scP=(!D&&!F&&c858)?V.pre:'mister',scF=F?V.fe:null,TT=D?(D.f434?TEMPI434:TEMPI879):F?((_gVar()&&TEMPI_FESTA[scF])||TEMPI882):(scP==='cerchio'?TEMPI_CER:scP==='capitano'?TEMPI_CAP:(c858?TEMPI858:TEMPI854));/* [Voce nuova · scene che cambiano] */
     const LASCIA=(F&&scF==='gavettone'&&_gVar())?TT.mister-0.1:GAV887.lascia;/* il secchio si posa a camera girata sul mister *//* [giro 858] *//* [giro 879] */
     const ritmo=()=>{/* la cronologia: avanza anche senza 3D (WebGL assente: si resta sul fondo con la frase) */
-      const p854=_passo1040();let now;{const d=_fermoVelo1029(VL1029);if(p854){if(!(d>0))vNow1040+=p854*1000;now=vNow1040;}else{now=performance.now();tAvvio+=d;if(tPronta>=0)tPronta+=d;}G.velo1029=Math.round(VL1029.ms||0);}/* [giro 1029] ferma sotto il velo · [giro 1040] solo banco: a passo fisso il velo ferma l'orologio virtuale */if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now;let s=tPronta<0?-1:(now-tPronta)/1000;
+      const p854=_passo1040();let now;{const d=_fermoVelo1029(VL1029);if(p854){if(!(d>0))vNow1040+=p854*1000;now=vNow1040;}else{now=performance.now();tAvvio+=d;if(tPronta>=0)tPronta+=d;}G.velo1029=Math.round(VL1029.ms||0);}/* [giro 1029] ferma sotto il velo · [giro 1040] solo banco: a passo fisso il velo ferma l'orologio virtuale */if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-((D||F)?0:_prima2051('spogliatoio'));let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA854!=null&&s>+window.__CPM_FERMA854){s=+window.__CPM_FERMA854;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma a un secondo dato (foto) */G.tScena=+s.toFixed(2);
       if(D&&D.f434){/* [PO-434] 0 stanza · 1 il capitano parla · 2 ti alzi e applaudono · 3 la fascia al braccio · 4 il nero (nessuna scelta da aspettare) */
         const b=s<0?0:s<TT.cap?0:s<TT.alza?1:s<TT.taglio?2:s<TT.nero?3:4;if(!G.beats)G.beats=[0];if(b!==G.beat){G.beat=b;G.beats.push(b);setBeat(b);}
@@ -10295,7 +10305,7 @@ try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){w
    Rosso window.__CPM_NO_G1020 = nessun pullman (le trasferte vanno dritte alle formazioni). Testimone window.__CPM_G1020.
    Guardiano npm run pullman-1020. */
 function _g1020(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1020);}catch(_e){return true;}}
-const TEMPI1020={arrivo:5.2,fermo:8.2,fine:9.0};
+const TEMPI1020=_g2051()?{arrivo:5.2,fermo:7.2,fine:7.9}:{arrivo:5.2,fermo:8.2,fine:9.0};
 /* [giro 1085 · PO-1315, Antonio 18/12: lo stadio del pullman «sempre uguale» e gli «omini neri disegnati nel pullman»] LA FACCIATA E'
    QUELLA DELL'IMPIANTO DELL'AVVERSARIO. Prima ogni trasferta mostrava la stessa facciata (pilastri e gallerie, alta 20, raggio 62), cambiava
    solo il colore della fascia. Ora lo stile lo decide la scheda dello stadio vero della partita (stadiumConfigFor, src/10: tipologia, modernita',
@@ -10599,7 +10609,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
     const host=ref.current;const G={pronta:false,t0:performance.now(),tScena:0,bus:[],quadro:[],stadio:nomeStadio,club:nomeClub,tifosi:0,frecce:0,errore:null,fine:null,fineS:null};
     try{window.__CPM_G1020=G;}catch(_e){}
     let alive=true,raf=0,tPronta=-1;const tAvvio=performance.now();
-    const ritmo=()=>{const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now;let s=tPronta<0?-1:(now-tPronta)/1000;
+    const ritmo=()=>{const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('pullman');let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA1020!=null&&s>+window.__CPM_FERMA1020){s=+window.__CPM_FERMA1020;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma (foto) */
       G.tScena=+s.toFixed(2);if(s>=TEMPI1020.fermo&&!G.nero){G.nero=true;setNero(true);}
       if(s>=TEMPI1020.fine){if(G.fineS==null)G.fineS=G.tScena;finisci('fine');}return s;};
@@ -10996,7 +11006,7 @@ try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){w
    Testimone window.__CPM_G1348. Guardiano npm run aereo-1348. */
 function _g1348(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1348);}catch(_e){return true;}}
 function aereo1348(o){try{if(!_g1348())return false;o=o||{};const c=o.context||"career";return (c==="euro_group"||c==="euro_ko")&&o.isHome===false;}catch(_e){return false;}}
-const TEMPI1348={arrivo:5.6,fermo:8.4,fine:9.2};
+const TEMPI1348=_g2051()?{arrivo:5.6,fermo:7.4,fine:8.1}:{arrivo:5.6,fermo:8.4,fine:9.2};
 /* [giro 1181 PO-1407] AEREO DELLA TRASFERTA EUROPEA: piu' dettagli, credibili (Antonio 21/12 14:27). Il piazzale (mezzo quadro) era cemento liscio
    con le lastre tutte uguali: ora lastre coi giunti sigillati, tinte diverse, segni di gomme e macchie d'olio; sul piazzale la linea rossa di
    sicurezza della piazzola, il numero della piazzola dipinto, i coni ai lati del muso e alle estremita' delle ali. Dietro l'aereo i mezzi di
@@ -11076,7 +11086,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
     const host=ref.current;const G={pronta:false,t0:performance.now(),tScena:0,aereo:[],quadro:[],stadio:nomeStadio,club:nomeClub,lampi:0,luciBlu:0,errore:null,fine:null,fineS:null,pezzi:0};
     try{window.__CPM_G1348=G;}catch(_e){}
     let alive=true,raf=0,tPronta=-1;const tAvvio=performance.now();
-    const ritmo=()=>{const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now;let s=tPronta<0?-1:(now-tPronta)/1000;
+    const ritmo=()=>{const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('aereo');let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA1348!=null&&s>+window.__CPM_FERMA1348){s=+window.__CPM_FERMA1348;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma (foto) */
       G.tScena=+s.toFixed(2);if(s>=TEMPI1348.fermo&&!G.nero){G.nero=true;setNero(true);}
       if(s>=TEMPI1348.fine){if(G.fineS==null)G.fineS=G.tScena;finisci('fine');}return s;};
@@ -11296,7 +11306,7 @@ try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){w
    «Salta» sempre in alto; finisce da sola. Testimone window.__CPM_G1021. Rosso window.__CPM_NO_G1021 = niente scena (il sorteggio del
    wizard torna solo a testo, la Coppa senza tasto). Guardiano npm run sorteggio-1021. */
 function _g1021(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1021);}catch(_e){return true;}}
-const TEMPI1021={girone:{rivela:[2.3,4.2,6.1],nero:9.0,fine:9.8},coppia:{rivela:[2.8],nero:6.6,fine:7.4}};
+const TEMPI1021=_g2051()?{girone:{rivela:[2.3,4.2,6.1],nero:8.4,fine:9.1},coppia:{rivela:[2.8],nero:5.8,fine:6.5}}:{girone:{rivela:[2.3,4.2,6.1],nero:9.0,fine:9.8},coppia:{rivela:[2.8],nero:6.6,fine:7.4}};
 const NOMI1021={UCL:"Korward Champions Cup",UEL:"Korward Europa Cup",UECL:"Korward Conference Cup"};
 const COL1021={UCL:"#3b82f6",UEL:"#f59e0b",UECL:"#a78bfa",CUP:"#e2b04a"};
 /* lo stemma del club come tela: subito un disco col colore e la sigla (mai una casella vuota), poi il disegno vero di TeamBadge */
@@ -11329,7 +11339,7 @@ function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFi
     const host=ref.current;const G={pronta:false,forma,tScena:0,rivelate:[],quadro:[],stemmi:0,stemmiAttesi:1+loro.length,caselle:loro.length,nomi:loro.map(nomeDi),club:nomeDi(noi),errore:null,fine:null,fot:0};
     try{window.__CPM_G1021=G;}catch(_e){}
     let alive=true,raf=0,tPronta=-1;const tAvvio=performance.now();let nv=0;
-    const ritmo=()=>{const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now;let s=tPronta<0?-1:(now-tPronta)/1000;
+    const ritmo=()=>{const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('sorteggio');let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA1021!=null&&s>+window.__CPM_FERMA1021){s=+window.__CPM_FERMA1021;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma (foto) */
       G.tScena=+s.toFixed(2);let k=0;for(const r of TT.rivela)if(s>=r+0.45)k++;k=Math.min(k,loro.length);if(k!==nv){nv=k;setVisti(k);}
       if(s>=TT.nero&&!G.nero){G.nero=true;setNero(true);}
@@ -11882,7 +11892,7 @@ function UfficioColloquio862({tema=null,club=null,coachName="mister",width=420,s
    risposta di un impulso troverebbero un velo di 9 s sopra la schermata. Rosso window.__CPM_NO_G863 = nessuna scena (com'era). */
 function _g863(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G863);}catch(_e){return true;}}
 const IMPEGNI863={wi_sponsor_pers:{0:'spot'},wi_ospedale:{0:'ospedale'},wi_giovani_accademia:{0:'scuola'},wi_beneficenza:{0:'beneficenza',1:'beneficenza'}};
-const DURATA863=9000;
+const DURATA863=_g2051()?7000:9000;
 /* compensazione delle luci sul viso dell'eroe, una per scena (la regia e' una, ma l'eroe e' girato e illuminato in modo diverso): MISURATA col
    guardiano impegni-863 (CPM_SOLO=<tipo> CPM_RESA=r,g,b), viso reso contro figurina. */
 Object.assign(RESA240,{'impegno-spot':[1.45,1.08,0.93],'impegno-scuola':[1.45,1.08,0.93],'impegno-ospedale':[1.23,0.65,0.48],'impegno-beneficenza':[1.28,0.72,0.56]});
@@ -12971,7 +12981,7 @@ function ImpegnoScena863({imp,player,onFine}){
    Sul banco (?cpmtest=1) spenta salvo window.__CPM_INFERMERIA1018. Rosso window.__CPM_NO_G1018 = nessuna scena (com'era).
    Testimone window.__CPM_INF1018. */
 function _g1018(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1018);}catch(_e){return true;}}
-const DURATA1018=8000;
+const DURATA1018=_g2051()?6800:8000;/* la frase del medico e' di una ventina di parole: sotto i 6,5 s non si legge */
 const TITOLI1018={visita:"Visite mediche",fisio:"Fisioterapia"};
 if(typeof RESA240!=='undefined'&&!RESA240.infermeria)RESA240.infermeria=[2.64,1.62,1.36];
 /* [giro 1029 · PO-1219] la testa COTTA nell'infermeria: la RESA qui sopra e' tarata sulla testa del pacchetto (fattori alti) e la testa cotta la prendeva
@@ -13427,8 +13437,8 @@ try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){w
    window.__CPM_FIRMA1019 (i guardiani che firmano non trovano un velo di 11 s). Rosso window.__CPM_NO_G1019 = nessuna scena (com'era).
    Testimone window.__CPM_F1019. Guardiano npm run firma-1019. */
 function _g1019(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1019);}catch(_e){return true;}}
-const DURATA1019=11500;
-const TEMPI1019={primo:1.9,firma:[2.3,4.9],largo:5.3,nero:[5.9,6.7],foto:6.3,lampi:[7.3,8.3,9.3]};
+const DURATA1019=_g2051()?9800:11500;
+const TEMPI1019={primo:1.9,firma:[2.3,4.9],largo:5.3,nero:[5.9,6.7],foto:6.3,lampi:_g2051()?[7.2,8.0,8.8]:[7.3,8.3,9.3]};
 if(typeof RESA240!=='undefined'&&!RESA240.firma)RESA240.firma=(RESA240.ufficio&&RESA240.ufficio.slice)?RESA240.ufficio.slice():[2.86,1.73,1.49];
 if(_g2047())RESA240.firma={eroe:RESA240.firma,presidente:[1.75,1.05,0.89]};/* [giro 2047] il presidente guarda la finestra e la lampada: con la taratura dell'eroe (di spalle alla luce) la fronte usciva bianca */
 function firma1019On(){try{if(!_g1019()||typeof window==='undefined'||typeof THREE==='undefined')return false;
@@ -14465,7 +14475,7 @@ function BordoCampo876({compito=null,club=null,coachName="mister",onOk=null}){
 function _g1023(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1023);}catch(_e){return true;}}
 function _g991(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G991);}catch(_e){return true;}}
 function _g883(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G883);}catch(_e){return true;}}
-const DURATA883=10000,FASE883=4600,FLASH883=6500;
+const DURATA883=_g2051()?8500:10000,FASE883=4600,FLASH883=_g2051()?5700:6500;
 /* compensazione MISURATA col guardiano autografi-883 (viso reso contro figurina, nel primo tempo): l'eroe come le scene di giorno del 863;
    i bambini, girati verso l'eroe e lontano dalla luce principale, rendevano 0,81 della figurina su tutti e tre i canali (sei su sei) */
 Object.assign(RESA240,{'autografi-883':_g1023()?{eroe:[1.4,0.95,0.8],bambino:[1.78,1.33,1.16],tifoso:[1.74,1.17,0.98]}:{eroe:[1.45,1.08,0.93],bambino:[1.78,1.33,1.16]}});/* [giro 1023] rimisurata col capannello: tifosi e eroe rendevano G/B 13-20% sopra la figurina */

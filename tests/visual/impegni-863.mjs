@@ -98,7 +98,7 @@ for (const [id, tipo, attese] of CASI) {
           const pz = await page.evaluate(() => window.__CPM_IMP863 && window.__CPM_IMP863.pelle957); E.pelle957 = pz; if (pz !== 2) E.guasti.push('H: coscia non rientrata sotto i calzoncini ' + pz); }
         await page.waitForFunction(() => !document.querySelector('[data-cpm=impegno863]'), null, { timeout: 20000 }).catch(() => {});
         const d = await page.evaluate(() => { const s = window.__CPM_IMP863; return s && s.tFine ? { durata: Math.round(s.tFine - s.t0), fine: s.fine } : null; });
-        E.durata = d; if (!d || d.fine !== 'tempo' || d.durata < 8000 || d.durata > 10000) E.guasti.push('C: chiusura a tempo ' + JSON.stringify(d));
+        E.durata = d; if (!d || d.fine !== 'tempo' || d.durata < 6000/* [giro 2051] 7 s, erano 9 */ || d.durata > 8000) E.guasti.push('C: chiusura a tempo ' + JSON.stringify(d));
       } else {
         await sleep(1200); await page.click('[data-cpm=salta863]');
         await sleep(400); const via = await page.evaluate(() => !document.querySelector('[data-cpm=impegno863]')); const d = await page.evaluate(() => { const s = window.__CPM_IMP863; return s && s.tFine ? { durata: Math.round(s.tFine - s.t0), fine: s.fine } : null; });
