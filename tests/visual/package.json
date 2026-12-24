@@ -217,6 +217,7 @@
     "qualita-1632": "node qualita-1632.mjs",
     "riflessi-1636": "node riflessi-1636.mjs",
     "compila-1637": "node compila-1637.mjs",
+    "corpo-1942": "node corpo-1942.mjs",
     "nascosti-1950": "node nascosti-1950.mjs && CPM_ROSSO1950=1 node nascosti-1950.mjs",
     "budget-1631": "node budget-1631.mjs && CPM_ROSSO1631=1 CPM_COND1631=notte node budget-1631.mjs",
     "fluidita-1331": "node fluidita-1331.mjs && CPM_ROSSO1331=1 node fluidita-1331.mjs",
