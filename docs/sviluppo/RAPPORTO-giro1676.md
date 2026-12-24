@@ -13,8 +13,8 @@ spalti, muri e righe si dividono in parte al sole e parte in ombra, con colori p
 **Costo (corpi accesi, 412 px, dopo l'unione con 7.999.685):** nessun programma grafico in più, di giorno e con la pioggia; disegni e triangoli uguali. La prima
 stesura ne aggiungeva 6: una famiglia di materiali vestita a metà sono due programmi. Ora si veste tutta la famiglia Lambert della scena, prima della precompilazione.
 Disegno di un fotogramma fermo con la pioggia (30 ripetizioni, minimo): 127-130 ms contro 122-130 a giri spenti; la prima stesura 134-139 contro 121.
-`budget-1631`: notte VERDE; giorno al limite (una corsa verde, due con una sola voce appena sopra: 78,8-85,9 contro 76,7); pioggia ROSSA, ma il banco è bimodale:
-la stessa 7.999.683 ha dato 299 e 63 ms, e in prove alternate la 7.999.685 senza questi giri ha dato 438 ms contro 129 con i giri.
+`budget-1631` sulla 7.999.686 (che contiene il giro 1952): giorno e notte VERDI; pioggia a bracci alternati, giri spenti sempre verde, giri accesi verde salvo una corsa
+con una sola voce appena sopra (gi50 jsP90 76,4 contro 72,5). I rossi e i numeri ballerini di prima erano delle versioni 683-685.
 **Limiti:** il bordo dell'ombra al tramonto è un po' a gradini; i calciatori non si scuriscono quando entrano in ombra. Mai visto su un telefono vero.
 **Controlli toccati:** `prato-1671` misura il taglio dell'erba con l'ombra spenta nei due bracci (l'ombra tagliava il riquadro). Ultima corsa VERDE; la sua riga «disegni» è
 instabile anche coi tre giri spenti (day 258 contro 212): conta i calciatori in quadro. `ombra-1691` è rosso anche coi tre giri spenti
