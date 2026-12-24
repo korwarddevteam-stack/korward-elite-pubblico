@@ -522,11 +522,13 @@ function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boo
   if(serie>=3)F.push({p:50,e:"🔥",t:serie+" vittorie di fila"});
   R.fatti=F.sort((x,y)=>y.p-x.p).slice(0,3);
   return R;}catch(_e){return null;}}
+function _g2119(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2119);}catch(_e){return true;}}
+function _g2163(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2163);}catch(_e){return true;}}
 function _g2120(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2120);}catch(_e){return true;}}
 /* cosa fare adesso, per ogni motivo di fermata: una riga sola, in parole */
 const AZIONE1243={"partita chiave":"Questa la giochi tu: la trovi qui sotto.","mercato":"C'è una proposta da guardare: decidi tu.","chiamata":"Ti hanno convocato: la partita ti aspetta.",
-  "momento importante":"Una scelta che conta: è aperta davanti a te.","intervista":"Ti aspettano per un'intervista.","infortunio":"Ti sei fatto male: guarda lo stato del recupero.",
-  "fine stagione":"La stagione è finita: vai al resoconto.","scelta da fare":"C'è una scelta che il gioco non fa al posto tuo.","hai cambiato schermata":"Hai cambiato schermata: riparti quando vuoi.",
+  "momento importante":"Una scelta che conta: è aperta davanti a te.","intervista":"Ti aspettano per un'intervista.","infortunio":"Ti sei fatto male: la riabilitazione parte dal tasto qui sotto.",
+  "fine stagione":"La stagione è finita: chiudila per vedere premi e verdetti.","scelta da fare":"C'è una scelta che il gioco non fa al posto tuo.","hai cambiato schermata":"Hai cambiato schermata: riparti quando vuoi.",
   "nessun progresso":"Qualcosa aspetta una tua risposta.","apertura di stagione":"Si apre la stagione nuova: tocca a te.","fermato da te":"Ti sei fermato tu: riparti quando vuoi.","rinnovo":"Il contratto aspetta una risposta."};
 /* [giro 1243] il riepilogo a schermo: perche' (in evidenza) → la tua squadra → tu → da ricordare → scelte fatte da solo (a un tocco) */
 function _tinta1243(c){try{const h=String(c||"").replace("#","");if(!/^[0-9a-f]{6}$/i.test(h))return null;const v=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255),l=0.2126*v[0]+0.7152*v[1]+0.0722*v[2];return (l>0.06&&l<0.8)?c:null;}catch(_e){return null;}}/* il colore del club solo se si vede sul fondo scuro e non e' quasi bianco */
@@ -546,7 +548,7 @@ function RiepilogoCorsa1243({fn,titolo,clubCol,onApri}){const r=fn.rec1243||{};c
       {fn.saga2120&&onApri?(<div data-cpm="apri2120" style={{display:"flex",flexDirection:"column",gap:SP.sm}}>{/* [giro 2120 · PO-2347] la proposta si apre da qui: una riga che dice cos'e', un tasto che la apre */}
         <div style={{fontSize:FS.body,color:TH.muted,lineHeight:1.4}}>{fn.saga2120===2?((fn.club2120||"Un club")+" ha presentato l'offerta ufficiale: decidi tu."):((fn.club2120||"Un club")+" fa sul serio e i giornali ti chiedono del tuo futuro: rispondi tu.")}</div>
         <Btn data-cpm="apri2120-tasto" v="primary" fw size="lg" onClick={onApri}>{fn.saga2120===2?"📩 Apri l'offerta":"🗞️ Apri la proposta"}</Btn></div>)
-      :AZIONE1243[fn.motivo]&&<div style={{fontSize:FS.body,color:TH.muted,lineHeight:1.4}}>{AZIONE1243[fn.motivo]}</div>}
+      :AZIONE1243[fn.motivo]&&<div style={{fontSize:FS.body,color:TH.muted,lineHeight:1.4}}>{(_g2119()&&fn.motivo==="mercato"&&fn.chi==="controllo del procuratore")?"Il tuo procuratore vuole parlarti del tuo futuro: rispondigli."/* [giro 2119 · PO-2346] il confronto col procuratore non e' una proposta */:AZIONE1243[fn.motivo]}</div>}
       {/* [giro 1530 · PO-1757] fermata su una partita che giochi tu (chiave o convocazione): a 412 px il riepilogo spinge la card «Prossima» col tasto GIOCA sotto la piega
           (misurato giocando una carriera nuova: il tasto principale non si vedeva senza scorrere). Un tocco porta alla partita. Rosso __CPM_NO_G1530 */}
       {(fn.motivo==="partita chiave"||fn.motivo==="chiamata")&&!(typeof window!=='undefined'&&window.__CPM_NO_G1530)&&<div style={{marginTop:SP.xs}}><Btn data-cpm="vai-partita1530" v="secondary" fw onClick={()=>{try{const el=document.querySelector('[data-cpm="prossima-v2"]');if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}catch(_e){}}}>⚽ Vai alla partita</Btn></div>}
@@ -2528,6 +2530,7 @@ const getThisWeekMatchday=()=>{
       if(!player.weekLived){liveCurrentWeek();return;} // rehab session
       doAdvanceWeek();return;                            // advance with injury penalty
     }
+    if(_g2163()&&(player.week||1)>38){doAdvanceWeek();return;}/* [giro 2163 · PO-2390] stagione finita: un tocco chiude la stagione (prima il primo tocco segnava solo la settimana vissuta) */
     if(!player.weekLived){liveCurrentWeek();return;}
     // Sprint 158: national match priority routing
     const _ncq2=player.nationsCupQueue;
@@ -5614,6 +5617,7 @@ const getThisWeekMatchday=()=>{
        e presentazioni»: chi l'aveva appena fatto non capiva cosa restasse. Senza passi d'apertura in sospeso il tasto dice cosa fa
        davvero, «Vivi la Settimana». Rosso __CPM_NO_G1366. */
     if(!player.weekLived&&(player.week||1)===1&&((typeof window!=='undefined'&&window.__CPM_NO_G1366)||openingPending().length>0))return{label:L.startSeason,sub:_sub1368(),color:TH.brandText,disabled:false};
+    if(_g2163()&&(player.week||1)>38&&!player.injured)return{label:"🏁 Chiudi la stagione",sub:`S.${player.season||1} completata — premi e verdetti`,color:TH.brandText,disabled:false};/* [giro 2163 · PO-2390] alla W.39 il tasto diceva «Vivi la settimana · allenamento, eventi e crescita» e serviva solo a segnare la settimana: un tocco a vuoto prima di «Chiudi la stagione» */
     if(!player.weekLived)return{label:L.liveWeek,sub:L.liveWeekSub,color:TH.brandText,disabled:false};
     // Sprint 158: national team matches have priority over club matches
     /* [giro 131 · PO-331] le gare della Nazionale vengono da prossimaNazionale131(): la stessa descrizione
