@@ -3306,12 +3306,28 @@ function _vita1793(S,L){if(!S||!L||(typeof window!=='undefined'&&window.__CPM_NO
       const q=1-0.012*t/r;Q.setXYZ(i,x*q,y,cz+(z-cz)*q);m++;}try{window.__CPM_VITA1793=(window.__CPM_VITA1793||'')+' '+m+'/'+Q.count;}catch(_eW){}
     Q.needsUpdate=true;if(I){I.needsUpdate=true;W.needsUpdate=true;}}
   return m;}
+/* [giro 1799 / PO-2026 «migliora tutti i dettagli 3D»] LA MANICA STRAPPATA. Sui corpi leggeri (lod1, lod2: compagni, avversari e portiere) in cima alla spalla era rimasto un lembo di fodera, fatto di pochi
+   triangoli lunghi: le sue corde uscivano dalla stoffa e il confine fra spalla e manica diventava un taglio seghettato, con schegge del colore della maglia dentro la manica. Il lembo (guarda verso il
+   braccio, con la stoffa subito dietro, sopra 1,40 m, lontano dall'orlo della manica) non si vede mai: esce dal disegno. Rosso __CPM_NO_G1799 */
+function _spalla1799(g){const Q=g.attributes.position,a=g.index&&g.index.array;if(!a||a.length>12000||g.userData.spalla1799||(typeof window!=='undefined'&&window.__CPM_NO_G1799))return 0;g.userData.spalla1799=1;
+  const T=a.length/3,P=new Float64Array(a.length*3);for(let k=0;k<a.length;k++){P[3*k]=Q.getX(a[k]);P[3*k+1]=Q.getY(a[k]);P[3*k+2]=Q.getZ(a[k]);}
+  const cand=[];for(let t=0;t<T;t++){const o=9*t,x=(P[o]+P[o+3]+P[o+6])/3,y=(P[o+1]+P[o+4]+P[o+7])/3,z=(P[o+2]+P[o+5]+P[o+8])/3;if(Math.abs(x)<0.10||y<1.40)continue;
+    const ax=P[o+3]-P[o],ay=P[o+4]-P[o+1],az=P[o+5]-P[o+2],bx=P[o+6]-P[o],by=P[o+7]-P[o+1],bz=P[o+8]-P[o+2];let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const h=Math.hypot(nx,ny,nz);if(h<1e-10)continue;nx/=h;ny/=h;nz/=h;
+    /* guarda verso l'asse della spalla e del braccio, e dietro (-n) entro 2,5 cm c'e' la stoffa esterna */{const qy=y-1.36+0.55*(Math.abs(x)-0.1),qz=z+0.04;if(ny*qy+nz*qz>-0.3*Math.hypot(qy,qz))continue;}let die=9;
+    for(let q=0;q<T;q++){if(q===t)continue;const i=9*q,ex=P[i+3]-P[i],ey=P[i+4]-P[i+1],ez=P[i+5]-P[i+2],fx=P[i+6]-P[i],fy=P[i+7]-P[i+1],fz=P[i+8]-P[i+2],hx=ny*fz-nz*fy,hy=nz*fx-nx*fz,hz=nx*fy-ny*fx,d=ex*hx+ey*hy+ez*hz;if(Math.abs(d)<1e-14)continue;
+      const sx=x-P[i],sy=y-P[i+1],sz=z-P[i+2],u=(sx*hx+sy*hy+sz*hz)/d;if(u<0||u>1)continue;const kx=sy*ez-sz*ey,ky=sz*ex-sx*ez,kz=sx*ey-sy*ex,v=(nx*kx+ny*ky+nz*kz)/d;if(v<0||u+v>1)continue;const l=(fx*kx+fy*ky+fz*kz)/d;if(l<-1e-4)die=Math.min(die,-l);}
+    if(die<0.025)cand.push(t);}
+  /* un pezzo che arriva vicino all'orlo della manica e' la fodera che si vede da sotto: resta */
+  const U={},K=i=>Math.round(P[3*i]*1e5)+','+Math.round(P[3*i+1]*1e5)+','+Math.round(P[3*i+2]*1e5),r=k=>{while(U[k]!==undefined&&U[k]!==k)k=U[k];return k;},mx={};
+  for(const t of cand){const k=[0,1,2].map(j=>r(K(3*t+j)));U[k[1]]=k[0];U[r(k[2])]=r(k[0]);}for(const t of cand){const k=r(K(3*t));for(let j=0;j<3;j++){const i=9*t+3*j;mx[k]=Math.max(mx[k]===undefined?-9:mx[k],0.86*Math.abs(P[i])-0.51*P[i+1]);}}
+  const via=new Set(cand.filter(t=>mx[r(K(3*t))]<-0.42));if(!via.size)return 0;const R=[];for(let t=0;t<T;t++)if(!via.has(t))R.push(a[3*t],a[3*t+1],a[3*t+2]);g.setIndex(new THREE.BufferAttribute(new a.constructor(R),1));
+  try{window.__CPM_SPALLA1799=(window.__CPM_SPALLA1799||'')+' '+via.size+'/'+T;}catch(_eW){}return via.size;}
 function _sotto1740(scene){try{if(!scene||!_g1740())return 0;let tolti=0;const M={};scene.traverse(o=>{if(o.isSkinnedMesh&&o.geometry&&o.material&&!Array.isArray(o.material))(M[o.material.name]=M[o.material.name]||[]).push(o.geometry);});
   const S=(M.HyperShirt||[])[0];if(!S)return 0;const taglia=(g,f)=>{if(g.userData.sotto1740)return;const ix=_taglia1740(g,f);g.userData.sotto1740=1;if(!ix)return;tolti+=(g.index.count-ix.length)/3;g.setIndex(new THREE.BufferAttribute(ix,1));};
   /* il colletto: la quota piu' alta della maglia attorno al collo, per angolo */
   const NB=24,cz=-0.03,top=new Float32Array(NB).fill(-1),bi=(x,z)=>Math.min(NB-1,Math.floor((Math.atan2(x,z-cz)+Math.PI)/(2*Math.PI)*NB)),P=S.attributes.position;
   for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i);if(Math.hypot(x,z-cz)>0.13)continue;const k=bi(x,z);if(P.getY(i)>top[k])top[k]=P.getY(i);}
-  /* prima dell'uscita qui sotto: sul livello piu' leggero la maglia non ha un vertice di colletto per ogni spicchio e il resto si ferma li' */for(const g of M.HyperShirt)_orlo1793(g);_vita1793(S,M.HyperShorts);
+  /* prima dell'uscita qui sotto: sul livello piu' leggero la maglia non ha un vertice di colletto per ogni spicchio e il resto si ferma li' */for(const g of M.HyperShirt){_orlo1793(g);tolti+=_spalla1799(g);}_vita1793(S,M.HyperShorts);
   if(top.some(v=>v<1.3))return 0;
   const sc=(x,y,z)=>{const k=bi(x,z);return Math.min(top[k],top[(k+1)%NB],top[(k+NB-1)%NB])-y;};
   _COL1740.sc=sc;for(const g of M['Material.002']||[])tolti+=_collo1740(g);

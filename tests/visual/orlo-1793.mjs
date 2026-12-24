@@ -19,7 +19,10 @@ if (SC === 'coppa') await page.evaluate(() => window.__CPM_FORCE_CEREMONY({ kind
 else { const n = +SC.replace(/\D/g, ''); await page.evaluate(n => window.__CPM_FORCE_SIT(n, true), n); if (SC.startsWith('esito')) { await sleep(5000); await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(0); }); } }
 await page.waitForFunction(() => { const A = window.__CPM_AV1029 && window.__CPM_AV1029(); return !!A && A.filter(a => a && a.root && a.root.visible).length >= 15 && !!window.__RR; }, null, { timeout: 150000 }).catch(() => console.log('corpi non pronti'));
 await sleep(+(E.CPM_ATTESA || 9000));
-const r = await page.evaluate(E0 => { const T = window.THREE, rr = window.__RR, s = window.__SC, W = rr.domElement.width, H = rr.domElement.height, out = [], bg = s.background, fg = s.fog; window.__CPM_FROZEN = true; s.background = new T.Color(0x000000); s.fog = null; const im = [];
+/* [giro 1799] la posa cambia da una corsa all'altra e una foto sola oscillava fra 1,6 e 5,7 cm2: tre momenti, 36 misure per livello, stessa soglia */
+const r = { out: [], im: [] };
+for (let giro = 0; giro < 3; giro++) { if (giro) { await page.evaluate(() => { window.__CPM_FROZEN = false; }); await sleep(4000); }
+const r1 = await page.evaluate(E0 => { const T = window.THREE, rr = window.__RR, s = window.__SC, W = rr.domElement.width, H = rr.domElement.height, out = [], bg = s.background, fg = s.fog; window.__CPM_FROZEN = true; s.background = new T.Color(0x000000); s.fog = null; const im = [];
   const A = window.__CPM_AV1029().filter(a => a && a.root && a.proc && !a._isRef).slice(0, 12), nome = o => (Array.isArray(o.material) ? o.material[0] : o.material || {}).name, mk = c => new T.MeshBasicMaterial({ color: c, skinning: true, side: T.DoubleSide }), MR = mk(0xff0000), MV = mk(0x00ff00);
   for (const a of A) { a.root.updateMatrixWorld(true); const L = []; a.root.traverse(o => { if (o.isSkinnedMesh && nome(o) === 'HyperShirt') { let k = null; o.parent.traverse(q => { if (!k && q.isSkinnedMesh && nome(q) === 'HyperShorts') k = q; }); if (k) L.push([o, k]); } });
     for (const [m, k] of L) { const sp = [], vs = [], au = []; s.traverse(o => { if (o.isLOD) { au.push([o, o.autoUpdate]); o.autoUpdate = false; } if ((o.isMesh || o.isSprite || o.isPoints || o.isLine) && o !== m && o !== k) { sp.push([o, o.layers.mask]); o.layers.disableAll(); } }); for (const g of [m, k]) for (let y = g; y; y = y.parent) { vs.push([y, y.visible]); y.visible = true; }
@@ -30,6 +33,7 @@ const r = await page.evaluate(E0 => { const T = window.THREE, rr = window.__RR, 
         for (let X = 0; X < W; X++) { let y0 = -1; for (let Y = H - 1; Y >= 0; Y--) if (S[4 * (Y * W + X)] > 120) { y0 = Y; break; } if (y0 < 0) continue; for (let Y = y0 - 1; Y > Math.max(0, y0 - 6 * cm); Y--) { const o = 4 * (Y * W + X); if (S[o] > 120 && Z[o + 1] > 120 && Z[o] < 100) b++; } } }
       out.push({ punti: k.geometry.attributes.position.count, buco: +(b / cm / cm).toFixed(2) }); m.material = mm; k.material = mk0; m.frustumCulled = fc[0]; k.frustumCulled = fc[1]; for (const [o, v] of sp) o.layers.mask = v; for (const [o, v] of vs) o.visible = v; for (const [o, v] of au) o.autoUpdate = v; } }
   s.background = bg; s.fog = fg; return { out, im }; }, !!E.FOTO);
+r.out.push(...r1.out); r.im.push(...r1.im.map(([n, u]) => [giro + '-' + n, u])); }
 if (E.FOTO) r.im.forEach(([n, u]) => fs.writeFileSync(`${E.FOTO}-${n}.jpg`, Buffer.from(u.split(',')[1], 'base64')));
 await b.close(); srv.close(); const G = {}; for (const x of r.out) (G[x.punti < 700 ? 'leggero' : 'medio'] = G[x.punti < 700 ? 'leggero' : 'medio'] || []).push(x.buco);
 const med = l => l && l.length >= 6 ? [...l].sort((a, b) => a - b)[l.length >> 1] : null, L = med(G.leggero), M = med(G.medio); console.log(`corpi leggeri ${(G.leggero || []).length}: ${L} cm2 · corpi medi ${(G.medio || []).length}: ${M} cm2`);
