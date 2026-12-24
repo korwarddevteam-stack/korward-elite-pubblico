@@ -1948,8 +1948,8 @@ function luce1676(renderer,radice,tod,wfx){
   const GL=['varying vec3 vP76;uniform sampler2D uD76;uniform mat4 uM76;uniform vec3 uL76,uO76;uniform vec4 uK76;',
     'float d76(vec2 p,float z){return step(z,dot(texture2D(uD76,p),vec4(0.99609375/16777216.0,0.99609375/65536.0,0.99609375/256.0,0.99609375)));}',
     'vec3 luce76(){vec3 s=(uM76*vec4(vP76.x*uK76.x,vP76.y,vP76.z*uK76.x,1.0)).xyz*0.5+0.5;float z=s.z-0.0022,r=uK76.y;',
-    'float a=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*1.5708;vec2 u=vec2(cos(a),sin(a))*r,w=vec2(-u.y,u.x);',
-    'float l=(d76(s.xy,z)*2.0+d76(s.xy+u,z)+d76(s.xy-u,z)+d76(s.xy+w*0.6,z)+d76(s.xy-w*0.6,z))/6.0;',
+    'float a=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*1.5708;vec2 u=vec2(cos(a),sin(a))*r;',
+    'float l=(d76(s.xy+u*0.35,z)+d76(s.xy+vec2(-u.y,u.x)*0.8,z)+d76(s.xy-u,z))/3.0;',/* tre letture sfalsate per punto: con cinque il fotogramma costava di piu' senza vedersi */
     'return mix(uO76,uL76,l)*(1.0-uK76.z*smoothstep(3.0,uK76.w,vP76.y));}',''].join('\n');
   const F={U,rt,ora,disegni:n,alto,materiali:0,sole:P.s,fatti:new WeakSet(),
     veste(m){if(!m||F.fatti.has(m)||!m.isMeshLambertMaterial)return;/* si veste TUTTA la famiglia Lambert della scena, arredi compresi: una famiglia mezza vestita sono due programmi da compilare prima del fischio (misurato: 0 in piu' cosi', 3-6 a meta') */F.fatti.add(m);const pre=m.onBeforeCompile,pk=m.customProgramCacheKey.bind(m),proto=THREE.Material.prototype,k0=pre===proto.onBeforeCompile?'':(m.customProgramCacheKey===proto.customProgramCacheKey?pre.toString():pk());
