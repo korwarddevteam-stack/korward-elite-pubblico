@@ -324,3 +324,13 @@ Richiesta (Antonio, 24/12 08:40): «mi raccomando alla naturalezza dei gesti, in
 - Foto: `autografi-1877-prima-dopo.jpg`.
 
 Rosso gia' presente sulla base 1850602e: `pelle-1043` (viso dell'eroe nello spot 15 e alla scuola calcio 11, soglia 6): e' un difetto a parte.
+
+## Giro 1878 / PO-2105 — il polso del portiere nel tuffo
+Segnalato dal thread degli highlight. Nel tuffo la piega fra avambraccio e mano arrivava a 116 gradi (misurato qui; 125-141 da loro): la regola delle spalle spostava l'avambraccio e la mano restava ferma, il filtro del giro 1875 (0,12 s) non ci arrivava. Tetto rigido a 75 gradi nello stesso fotogramma. Guardiano `polso-1878`: verde 75,2, rosso `__CPM_NO_G1878` 116.
+
+## Giro 1879 / PO-2106 — braccia del colore del viso
+Misura dalla camera vera, viso contro avambraccio dello stesso corpo (CIE76, prima → dopo): infermeria 35 → 5, spot 27 → 2, scuola calcio 25 → 2, autografi 24 → 4, ritiro di giorno 17 → 6; spogliatoio e festa tarati (eroe 15 → 1 e 13 → 1). Causa: la testa ha una correzione di luce per scena (D532) che il corpo non aveva. Ora `CORPO1879` per scena e ruolo.
+Nello spot e alla scuola calcio il viso dell'eroe era sceso a 12-17 dalla figurina: ritarato, `pelle-1043` torna verde.
+Guardiano `viso-braccia-1879`, rosso `__CPM_NO_G1879`. Foto `viso-braccia-1879-prima-dopo.jpg`.
+Limite: ritiro al tramonto ancora 17 su due compagni col viso in ombra; in festa l'acqua sul viso falsa la misura a fine scena.
+Verdi: viso-braccia-1879, pelle-1043, corpo-eroe-1823, mani-1876, spogliatoio-854, infermeria-1018, autografi-883, festa-1616, braccia-1875, autografi-1877, firma-1617, mappa-unica, test:logic. impegni-863: braccio verde verde, un braccio rosso (barba) chiuso a tempo. Oltre il tempo: pelle-1046, pelle-scura-433, portiere-265 (non giudicati). Non girati: catena completa, partita-vera, validate-situations.
