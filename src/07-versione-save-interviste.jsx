@@ -88,6 +88,9 @@ const EVENT_SCOPE={
   // NAZIONALE / INTERNAZIONALE — SOLO questi nella schermata Nazionale
   first_national:"national", first_national_goal:"national", national_debut:"national", national_goal:"national",
   euro_mondiale:"international", euro_mondiale_trophy:"international", nations_cup:"international",
+  /* [giro 1869 · PO-2096] il girone di qualificazione e l'uscita dal torneo sono della Nazionale: senza scope la scheda «Momenti in
+     Nazionale» non li vedeva e ripiegava sulla memoria grezza («🏆 nations_cup · S.3»). Rosso window.__CPM_NO_G1869. */
+  ...((typeof window!=="undefined"&&window.__CPM_NO_G1869)?{}:{cammino440:"international", euro_mondiale_out:"international"}),
   career_moment:"generic",
 };
 const _NATIONAL_SCOPES=new Set(["national","international"]);

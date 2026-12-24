@@ -1310,7 +1310,15 @@ function CardCammino440({player,onChiudi,sempre}){
   const col=fatto?(q?TH.txGreen:TH.danger):TH.txBlue;
   return <Card data-cpm="cammino-440" data-esito440={fatto?(q?"qualificata":"fuori"):"in corso"} style={{marginBottom:12,border:"1px solid "+(fatto?(q?TH.bdGreen:TH.danger):TH.bdBlue)}}>
     <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:col,textTransform:"uppercase",letterSpacing:.5,marginBottom:4}}>🌍 Verso {c.tipo==="Mondiale"?"il Mondiale":"l'Europeo"} · girone di qualificazione</div>
-    {fatto?<div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginBottom:6,lineHeight:1.35}}>{q?`${c.nation} ${c.esito.pos===1?"prima":"seconda"} nel girone con ${c.esito.pt} punti: ${c.tipo==="Mondiale"?"siamo al Mondiale":"siamo all'Europeo"}! La fase finale si gioca in estate, dopo il campionato.`:`${c.nation} ${c.esito.pos}ª nel girone con ${c.esito.pt} punti: ${c.tipo==="Mondiale"?"il Mondiale":"l'Europeo"} si guarda da casa. Passavano le prime due.`}</div>
+    {fatto?<div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginBottom:6,lineHeight:1.35}}>{(()=>{/* [giro 1872 · PO-2099] a torneo giocato (o stagione dopo) la card del pannello Nazione diceva ancora «la fase finale si gioca
+       in estate» / «si guarda da casa»: MISURATO in carriera vera (Argentina campione del mondo nella S.4, alla S.5 la frase era al futuro).
+       Ora il tempo segue i fatti. Rosso window.__CPM_NO_G1872. */
+      const em=player.euroMondiale;const _no=typeof window!=="undefined"&&!!window.__CPM_NO_G1872;
+      const stesso=em&&em.type===c.tipo&&(em.season||s)===c.sT;
+      const fase=_no?"prima":(s>c.sT||(stesso&&em.done))?"dopo":(stesso&&((em.groupMatchIdx|0)>0||em.koPhase))?"durante":"prima";
+      const T=c.tipo==="Mondiale"?"Mondiale":"Europeo",art=c.tipo==="Mondiale"?"il Mondiale":"l'Europeo";
+      if(q)return `${c.nation} ${c.esito.pos===1?"prima":"seconda"} nel girone con ${c.esito.pt} punti: `+(fase==="dopo"?`qualificata al ${T} della stagione ${c.sT}.`:fase==="durante"?`siamo ${c.tipo==="Mondiale"?"al Mondiale":"all'Europeo"}, la fase finale è in corso.`:`${c.tipo==="Mondiale"?"siamo al Mondiale":"siamo all'Europeo"}! La fase finale si gioca in estate, dopo il campionato.`);
+      return `${c.nation} ${c.esito.pos}ª nel girone con ${c.esito.pt} punti: `+(s<=c.sT?`${art} si guarda da casa.`/* fuori: il torneo si chiude subito (done), ma la fase finale e' ancora quella dell'estate */:`niente ${T} della stagione ${c.sT}.`)+` Passavano le prime due.`;})()}</div>
       :<div style={{fontSize:FS.small,color:TH.text,marginBottom:6,lineHeight:1.4}}>{gi}ª giornata giocata su 8 · passano le prime due.{prox?` Prossima: ${flag(prox.avv)} ${prox.avv}, sosta della settimana ${prox.w}${prox.s!==s?" della stagione del torneo":""}.`:""}</div>}
     <div style={{display:"grid",gridTemplateColumns:"18px 1fr 26px 26px 34px 30px",gap:"2px 6px",fontSize:FS.caption,color:TH.muted,alignItems:"center"}}>
       <span></span><span>Nazionale</span><span style={{textAlign:"right"}}>G</span><span style={{textAlign:"right"}}>V</span><span style={{textAlign:"right"}}>DR</span><span style={{textAlign:"right"}}>Pt</span>
@@ -1319,7 +1327,7 @@ function CardCammino440({player,onChiudi,sempre}){
         <span style={{...st,textAlign:"right"}}>{x.g}</span><span style={{...st,textAlign:"right"}}>{x.v}</span><span style={{...st,textAlign:"right"}}>{x.gf-x.gs>0?"+":""}{x.gf-x.gs}</span><span style={{...st,textAlign:"right"}}>{x.pt}</span></React.Fragment>;})}
     </div>
     {(()=>{const u=[...(c.turni||[])].reverse().find(t=>t.ris);return u?<div data-cpm="ultima440" style={{fontSize:FS.caption,color:TH.muted,marginTop:6}}>Ultima: {c.nation} {u.ris[0]}-{u.ris[1]} {u.avv}{u.tu?" (con te in campo)":u.sim?" (senza di te)":""}{Array.isArray(u.altre)?(u.altreRis||[]).map((rr,i)=>u.altre[i]&&rr?` · ${u.altre[i][0]} ${rr[0]}-${rr[1]} ${u.altre[i][1]}`:"").join(""):(u.altraRis&&u.altra?` · ${u.altra[0]} ${u.altraRis[0]}-${u.altraRis[1]} ${u.altra[1]}`:"")}</div>:null;})()}
-    {fatto&&<Btn data-cpm="cammino440-ok" size="sm" onClick={onChiudi} style={{marginTop:8}}>{q?"Che festa!":"Si riparte"}</Btn>}
+    {fatto&&(onChiudi||(typeof window!=="undefined"&&window.__CPM_NO_G1872))&&<Btn data-cpm="cammino440-ok" size="sm" onClick={onChiudi} style={{marginTop:8}}>{q?"Che festa!":"Si riparte"}</Btn>}
   </Card>;
 }
 /* [PO-441 · con PO-635] TRAGUARDI IN NAZIONALE. Prima la carriera in Nazionale lasciava due righe (debutto, primo gol) e un numero:
