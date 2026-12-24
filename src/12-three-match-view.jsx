@@ -6093,7 +6093,7 @@ function ThreeMatchView(props){
       /* artefatti: la scena intera col pannello tinto di magenta pieno; dentro la maschera del pannello, quanti pixel non sono magenta */
       if(jb&&nB){const m0=jb.board.material,mg=new THREE.MeshBasicMaterial({color:0xff00ff,side:THREE.DoubleSide,fog:false,toneMapped:false,transparent:m0.transparent,depthWrite:m0.depthWrite});
         /* fumogeni e coriandoli dell'ingresso passano davanti di proposito e per pochi secondi, la pioggia e' meteo: non sono ostacoli fissi, si tolgono dalla misura */
-        const fx=[];try{if(_G206){for(const f of _G206.fumo)fx.push([f,f.visible]);if(_G206.cori)fx.push([_G206.cori,_G206.cori.visible]);}if(wParticles&&wParticles.pts)fx.push([wParticles.pts,wParticles.pts.visible]);if(wParticles&&wParticles.vel)fx.push([wParticles.vel.pts,wParticles.vel.pts.visible]);}catch(_e){}/* + la pioggia: e' meteo, si giudica a parte (__CPM_PIOGGIA458) */for(const [o] of fx)o.visible=false;
+        const fx=[];scene.traverse(o=>{if(o.name==='fumo1733')fx.push([o,o.visible]);});/* [giro 1738] il fumo del giro 1733 e' lo stesso fumogeno dell'ingresso, in un oggetto solo */try{if(_G206){for(const f of _G206.fumo)fx.push([f,f.visible]);if(_G206.cori)fx.push([_G206.cori,_G206.cori.visible]);}if(wParticles&&wParticles.pts)fx.push([wParticles.pts,wParticles.pts.visible]);if(wParticles&&wParticles.vel)fx.push([wParticles.vel.pts,wParticles.vel.pts.visible]);}catch(_e){}/* + la pioggia: e' meteo, si giudica a parte (__CPM_PIOGGIA458) */for(const [o] of fx)o.visible=false;
         jb.board.material=mg;renderer.setRenderTarget(rt);renderer.clear();renderer.render(scene,camera);renderer.readRenderTargetPixels(rt,0,0,W,H,buf);renderer.setRenderTarget(null);jb.board.material=m0;mg.dispose();
         for(const [o,v] of fx)o.visible=v;
         let nA=0;const pc=[];for(let i=0;i<W*H;i++){if(!mB[i])continue;const r=buf[i*4],g=buf[i*4+1],b=buf[i*4+2];if(!(r>200&&g<60&&b>200)){nA++;if(pc.length<400&&(nA%3===1))pc.push([((i%W)+0.5)/W*2-1,(Math.floor(i/W)+0.5)/H*2-1]);}}sr.current._pc458=pc;
@@ -6229,7 +6229,12 @@ function ThreeMatchView(props){
       const AT=atlante1730({c1:_tHCol,c2:_hc2,sigla:String(stadiumHomeAbbr||(homeClub&&homeClub.a)||"").toUpperCase(),nome:nm(0,_stadHN)},{c1:_tACol,c2:_ac2,sigla:String(stadiumAwayAbbr||"").toUpperCase(),nome:nm(0,_stadAN)});
       let h=(_tifoSeed^0x51d7)>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};
       const L=[],TG={p:[1.05,0.70,1.9,0.42,0.0062],m:[2.1,1.36,3.5,0.40,0.0040],g:[4.0,2.55,6.2,0.34,0.0024]};/* larghezza, altezza, asta, ampiezza, velocita' (rad/ms) */
-      const metti=(tg,x,y,z,yaw,casa,gruppo)=>{const T=TG[tg],k=0.86+R()*0.28,C=casa?AT.celle.casa:AT.celle.ospiti;
+      /* [giro 1738] il maxischermo si legge: davanti (visto dal prato, camera bassa) solo aste che stanno sotto il suo bordo; le altre si spostano di lato */
+      const jb=sr.current._jb458,PB=jb&&jb.board?new THREE.Vector3():null;if(PB){jb.board.updateWorldMatrix(true,false);jb.board.getWorldPosition(PB);}
+      const libero=(tg,x,y,z)=>{if(!PB||x*PB.x<=0||Math.abs(z-PB.z)>jb.w/2+7)return tg;const f=(Math.abs(x)-30)/Math.max(1,Math.abs(PB.x)-30),tetto=1.6+(PB.y-jb.h/2-2.0)*Math.max(0,Math.min(1,f));
+        for(const t of ['g','m','p'])if((t===tg||'gmp'.indexOf(t)>'gmp'.indexOf(tg))&&y+TG[t][2]*1.14+0.2<tetto)return t;return null;};
+      const metti=(tg,x,y,z,yaw,casa,gruppo)=>{if(gruppo==='sud'||gruppo==='nord'){const t=libero(tg,x,y,z);if(t)tg=t;else z=(z>=PB.z?1:-1)*(jb.w/2+7.2+Math.abs(z-PB.z)*0.9)+PB.z;}
+        const T=TG[tg],k=0.86+R()*0.28,C=casa?AT.celle.casa:AT.celle.ospiti;
         const d=tg==='g'?[3,7,1,2,3,6][(R()*6)|0]%C.length:(R()*C.length)|0;
         L.push({x,y,z,yaw:yaw+(R()-0.5)*0.5,w:T[0]*k,h:T[1]*k,asta:T[2]*k,amp:T[3]*(0.8+R()*0.4),vel:T[4]*(0.85+R()*0.3)*1000,fase:R()*6.283,casa,cella:C[d],tono:0.92+R()*0.12,gruppo,tg});};
       const curva=(casa)=>{const fill=_crowdCtx?(casa?_crowdCtx.fill:_crowdCtx.awayFill):0.8,q=Math.max(0.35,Math.min(1,fill+0.1)),Z=29,yaw=casa?-Math.PI/2:Math.PI/2,gr=casa?'sud':'nord';
@@ -6340,6 +6345,14 @@ function ThreeMatchView(props){
     // [7.124.0] TELO COREOGRAFICO — grande drappo bicolore con l'abbreviazione del club sulla curva di casa (e ospiti se
     //   pieno): plane SEGMENTATO → onda reale (traveling wave sui vertici) nel render-loop, si accende al gol/ingresso.
     const teloMs=[];
+    /* [giro 1736 PO-1963] derby, finali e gare di livello massimo (la gara del titolo): bandierone copre-settore nelle due curve e tamburi in prima fila */
+    const _f1736=(_g1736()&&(isDerby||!!props.isFinal||_ctier>=3||(_G206&&(_G206.tipo==='derby'||_G206.tipo==='finale'))))?(()=>{try{const R=sr.current.stadiumRoot||scene,due=_cg185&&_cg185.tiers>1,ta=due?0.50:0.70,tb=0.07,S=[],T=[],lu=tod==='night'?0.80:tod==='dusk'?0.90:1;
+      const lato=(casa,c1,c2,sg)=>{const k=MOTTI1736[((_tifoSeed>>>3)+(casa?0:2))%MOTTI1736.length],o=copri1736(R,{casa,semi:17,a:[_cxAt(ta,casa),_cyAt(ta,casa)+2.5],b:[_cxAt(tb,casa),_cyAt(tb,casa)+2.5],c1,c2,sigla:String(sg||'').toUpperCase().slice(0,4),motto:k});
+        o.U.uLu.value=lu;o.casa=casa;o.a=0;o.g=-1;S.push(o);for(const z of [-15,-12.2,12.2,15])T.push({x:_cxAt(0,casa)+(casa?-0.5:0.5),y:_cyAt(0,casa)+1.5,z,casa,c1,c2});};
+      const css=h=>typeof h==='number'?('#'+(h>>>0).toString(16).padStart(6,'0').slice(-6)):String(h||'#888888');
+      if(_tifoHome)lato(true,css(_tHCol),css(_hc2),stadiumHomeAbbr||(homeClub&&homeClub.a));if(_tifoAway)lato(false,css(_tACol),css(_ac2),stadiumAwayAbbr);if(!S.length)return null;
+      const D=tamburi1736(R,T);D.U.uLu.value=lu;try{if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_F1736={curve:S.length,tamburi:D.n,max:[0,0],ora:[0,0]};}catch(_e){}return{S,D,t:0,alto:[_cyAt(ta,true)+0.6,_cyAt(ta,false)+0.6],basso:[_cyAt(tb,true)+0.6,_cyAt(tb,false)+0.6]};}
+      catch(e){try{window.__CPM_F1736ERR=String(e&&e.message||e);}catch(_e){}return null;}})():null;
     const _mkTeloTex=(c1Hex,c2Hex,label)=>_memoTex535("tl|"+c1Hex+"|"+c2Hex+"|"+String(label||""),()=>_mkTeloTexRaw(c1Hex,c2Hex,label));/* [7.535.0] i teli ripetono poche combinazioni colore+parola */
     const _mkTeloTexRaw=(c1Hex,c2Hex,label)=>{const tc=document.createElement("canvas");tc.width=512;tc.height=160;const tx=tc.getContext("2d");
       tx.fillStyle=c1Hex;tx.fillRect(0,0,512,160);
@@ -6354,7 +6367,7 @@ function ThreeMatchView(props){
     //   ALTERNA per seed tra abbreviazione del club, una parola-coro e solo-colori → varia tra una partita e l'altra.
     const _teloWords=["ULTRAS","FEDELI","ORGOGLIO","CUORE","LA NOSTRA CASA"];
     const _teloLbl=(_choSeed%3===0)?(club?.a||""):(_choSeed%3===1)?_teloWords[(_choSeed>>>2)%_teloWords.length]:"";/* [7.147.0] >>> (seed unsigned: >>2 con segno dava indice negativo → scritta undefined) */
-    if(_ctier>=2){
+    if(_ctier>=2&&!_f1736){/* [giro 1736] nelle gare che contano al posto della tenda appesa c'e' il bandierone copre-settore */
       if(_tifoHome)_mkTelo(_sideX-2.6,0,-Math.PI/2,_tHCol,_hc2,_teloLbl,true);/* [7.171.0] stesso fix specchio del telo (la scritta ULTRAS/club era mirrored) */
       if(_tifoAway)_mkTelo(-_sideX+2.6,0,Math.PI/2,_tACol,_ac2,"",false);
     }
@@ -19147,6 +19160,10 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
         if(o.F){const a=H?H[0]:Math.max(o.ing,o.g&&o.g.casa?e:0),b=H?H[1]:Math.max(o.ingO?o.ing:0,o.g&&!o.g.casa?e:0),U=o.F.U;o.F.m.visible=a>0.01||b>0.01;if(o.F.m.visible){U.uA.value.set(a,b);U.uT.value=o.ora;}}
         if(o.T){const a=H?H[2]:(isWalk?0:clamp((_clkA-79)/5,0,1));o.T.m.visible=a>0.01;if(o.T.m.visible){o.T.U.uA.value=a;o.T.U.uT.value=o.ora;o.T.U.uH.value=renderer.domElement.height;}}
         if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_F1733){const W=window.__CPM_F1733;if(o.F&&o.F.m.visible)W.fumoMax=Math.max(W.fumoMax,o.F.U.uA.value.x,o.F.U.uA.value.y);if(o.T&&o.T.m.visible)W.torceMax=Math.max(W.torceMax,o.T.U.uA.value);}}
+      if(_f1736){const o=_f1736,d=Math.min(0.1,dt);o.t+=d;o.D.U.uT.value=o.t;/* [giro 1736] il bandierone si stende nel primo quarto d'ora e dopo un gol di chi lo regge; durante l'ingresso no: ci sono i cartoncini */
+        const cq=[999,999];for(const s of o.S){if(goalBurstT>=0&&goalBurstT<0.4&&!!goalBurstStadHome===s.casa&&(s.g<0||s.g>1))s.g=0;if(s.g>=0){s.g+=d;if(s.g>11)s.g=-1;}
+          const F=(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_F1736F)||null,f=F?F[s.casa?0:1]:-2,v=isWalk?0:f>=0?f:(s.g>0.5||(f<-1.5&&_clkA<=15))?1:0;s.a=v>s.a?Math.min(v,s.a+d/2.4):Math.max(v,s.a-d/1.7);
+          s.m.visible=s.a>0.01;if(s.m.visible){s.U.uA.value=s.a;s.U.uT.value=o.t;}if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_F1736){const W=window.__CPM_F1736,i=s.casa?0:1;W.ora[i]=+s.a.toFixed(2);W.max[i]=Math.max(W.max[i],W.ora[i]);}if(s.a>0.01){const i=s.casa?0:1;cq[i]=o.alto[i]+(o.basso[i]-o.alto[i])*s.a;}}const F1=(sr.current.crowdMats||{}).folla129,al=Math.max(o.alto[0],o.alto[1]);for(const u of [_b1730&&_b1730.S.U,_s1731&&_s1731.S.U,F1&&F1.U])if(u&&u.uCo)u.uCo.value.set(cq[0],cq[1],16.6,al);}
       if(_b1730){const _gs=goalBurstT>=0?(goalBurstStadHome?1:-1):0,U=_b1730.S.U,dt3=Math.min(0.1,dt);const _eH=Math.max(_gs>0?_goalExcite:0,_walkExc,_atmoExc*0.35*(_gs<0?0:1)),_eA=Math.max(_gs<0?_goalExcite:0,_walkExc,_atmoExc*0.35*(_gs>0?0:1));
         const k=1-Math.exp(-dt3*4);U.uE.value.x+=(_eH-U.uE.value.x)*k;U.uE.value.y+=(_eA-U.uE.value.y)*k;U.uG.value.x+=((_gs<0?_goalExcite:0)-U.uG.value.x)*k;U.uG.value.y+=((_gs>0?_goalExcite:0)-U.uG.value.y)*k;
         U.uF.value.x+=dt3*(1+1.1*U.uE.value.x)*(1-0.6*U.uG.value.x);U.uF.value.y+=dt3*(1+1.1*U.uE.value.y)*(1-0.6*U.uG.value.y);U.uO.value=_olaOn?(-32+((now*_olaSpd)%1)*64):-999;if(_s1731)_s1731.S.U.uO.value=U.uO.value;}
