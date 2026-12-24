@@ -997,6 +997,7 @@
     "revisione-1775": "node revisione-1775.mjs",
     "revisione-1810": "node revisione-1810.mjs",
     "ombre-1895": "node ombre-1895.mjs && CPM_ROSSO=1 node ombre-1895.mjs",
+    "viaggi-1900": "node viaggi-1900.mjs",
     "piano-1899": "node piano-1899.mjs && CPM_ROSSO=1 node piano-1899.mjs",
     "fondali-1898": "node fondali-1898.mjs && CPM_ROSSO=1 CPM_SCENE=firma,ufficio,gala node fondali-1898.mjs",
     "ospedale-1772": "node ospedale-1772.mjs",
