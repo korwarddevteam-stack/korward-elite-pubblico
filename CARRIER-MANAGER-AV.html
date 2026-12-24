@@ -62530,11 +62530,17 @@ function _maschera240(){try{const T=THREE;if(!_MASC240.u.value){const t=new T.Da
    intera (misurato: una tela 412x915 in piu' a ogni ufficio/spogliatoio/infermeria/firma/galà/intervista; catena dall'istantanea dell'heap
    _cgCapTex142 -> Texture._listeners.dispose -> chiusura del renderer -> WebGL2RenderingContext). Qui ogni renderer annota gli ascoltatori che
    registra mentre disegna (render/compile/setRenderTarget/initTexture) e chiudiContestoMF li toglie. Rosso __CPM_NO_GMF2. */
+/* [giro 1636] initTexture di three r128 carica SEMPRE come immagine piana (setTexture2D). Misurato (percorso vero, 7.999.678): i riflessi
+   del giro 1750 sono una CubeTexture (sei tele) e le preparazioni a pezzi (_texA720, _tex16) la passavano a initTexture: «texImage2D:
+   Overload resolution failed» una volta per partita, e la texture restava segnata come caricata ma legata come piana, quindi il cubo dei
+   riflessi non saliva piu' sulla scheda grafica. Qui le texture non piane (cubo, 3D, strati) non si anticipano: salgono al primo disegno,
+   come prima del giro 720. Testimone __CPM_SALTA1636, rosso __CPM_NO_G1636. */
+function _solo2d1636(t){try{if(!t||!(t.isCubeTexture||t.isDataTexture3D||t.isDataTexture2DArray)||(typeof window!=='undefined'&&window.__CPM_NO_G1636))return false;if(typeof window!=='undefined')window.__CPM_SALTA1636=(window.__CPM_SALTA1636|0)+1;return true;}catch(_e){return false;}}
 let _rCorrMF=null;
 (function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__mf2)return;const ED=THREE.EventDispatcher.prototype,add=ED.addEventListener;
   ED.addEventListener=function(t,f){try{const r=_rCorrMF;if(t==='dispose'&&r&&r.__regMF){const L=r.__regMF;L.push([new WeakRef(this),f]);if(L.length>4000)r.__regMF=L.filter(e=>e[0].deref());}}catch(_e){}return add.call(this,t,f);};
   const O=THREE.WebGLRenderer;const N=function(o){const r=new O(o);try{r.__regMF=[];for(const k of ['render','compile','setRenderTarget','initTexture']){const F=r[k];if(typeof F!=='function')continue;
-    r[k]=function(){const pr=_rCorrMF;_rCorrMF=r;try{return F.apply(this,arguments);}finally{_rCorrMF=pr;}};}}catch(_e){}return r;};
+    r[k]=function(){if(k==='initTexture'&&_solo2d1636(arguments[0]))return;const pr=_rCorrMF;_rCorrMF=r;try{return F.apply(this,arguments);}finally{_rCorrMF=pr;}};}}catch(_e){}return r;};
   N.prototype=O.prototype;for(const k of Object.keys(O))N[k]=O[k];N.__mf2=true;THREE.WebGLRenderer=N;}catch(_e){}})();
 function staccaRendererMF(r){try{if(!r||!r.__regMF||(typeof window!=='undefined'&&window.__CPM_NO_GMF2))return 0;let n=0;for(const [w,f] of r.__regMF){const o=w.deref();if(o){try{o.removeEventListener('dispose',f);n++;}catch(_e){}}}r.__regMF=[];return n;}catch(_e){return 0;}}
 function chiudiContestoMF(r){try{staccaRendererMF(r);if(!r||(typeof window!=='undefined'&&window.__CPM_NO_GMF1))return false;setTimeout(()=>{try{if(r.forceContextLoss)r.forceContextLoss();}catch(_e){}},0);return true;}catch(_e){return false;}}
