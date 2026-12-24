@@ -929,6 +929,7 @@
     "spogliatoio-1752": "node spogliatoio-1752.mjs",
     "infermeria-1753": "node infermeria-1753.mjs",
     "firma-1754": "node firma-1754.mjs",
+    "parata-1755": "node parata-1755.mjs",
     "ingresso-1121": "node ingresso-1121.mjs",
     "aereo-1348": "node aereo-1348.mjs",
     "tiro-murato-1349": "node tiro-murato-1349.mjs",
