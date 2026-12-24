@@ -889,10 +889,15 @@ const INTERVIEW_QS=[
   {tone:"umile",txt:"Ogni giorno imparo da loro. Cerco di assorbire tutto come una spugna.",ef:{m:3,p:4,t:9}},
 ]},
 // === VETERANO ===
-{ctx:["veteran"],q:"Quanti anni ancora ti vedi giocare ad alto livello?",a:[
+{ctx:["veteran"],cond:p=>(typeof window!=="undefined"&&window.__CPM_NO_G2061)||!(typeof addio1514==="function"&&addio1514(p)),/* [giro 2061 · PO-2288] MISURATO (carriere vere 31→34 e 32→35): nella stagione dell'addio annunciato chiedeva «quanti anni ancora» e «hai mai pensato di allenare… c'è ancora tanto». Nell'addio non escono; esce la domanda sull'ultima stagione. Rosso __CPM_NO_G2061 */q:"Quanti anni ancora ti vedi giocare ad alto livello?",a:[
   {tone:"diplomatico",txt:"Non lo so. Finché il corpo regge e la testa vuole. Non mi pongo limiti.",ef:{m:5,p:5,t:4}},
   {tone:"diretto",txt:"Ancora molti. Mi curo benissimo. Sono più forte di molti giovani che conosco.",ef:{m:8,p:5,t:-3}},
   {tone:"umile",txt:"Anno dopo anno. Non programmo troppo. Ascolto il corpo e il cuore.",ef:{m:4,p:5,t:5}},
+]},
+{ctx:["veteran"],cond:p=>!(typeof window!=="undefined"&&window.__CPM_NO_G2061)&&typeof addio1514==="function"&&addio1514(p),/* [giro 2061] la domanda della stagione d'addio */q:"È la tua ultima stagione. Come la stai vivendo?",a:[
+  {tone:"diplomatico",txt:"Con gratitudine. Ogni allenamento, ogni partita: me li sto godendo tutti, uno per uno.",ef:{m:5,p:5,t:4}},
+  {tone:"diretto",txt:"Voglio chiudere in alto. Non sono qui a fare il giro d'onore: voglio ancora vincere.",ef:{m:8,p:5,t:-3}},
+  {tone:"umile",txt:"Con un po' di nostalgia. Ma ho deciso con la testa e col cuore, ed è giusto così.",ef:{m:4,p:5,t:5}},
 ]},
 {ctx:["veteran"],q:"Cosa diresti a te stesso di vent'anni fa?",a:[
   {tone:"diplomatico",txt:"Di godersi ogni momento. La carriera passa in fretta. Ogni partita è un dono.",ef:{m:6,p:6,t:4}},
@@ -1171,7 +1176,7 @@ const INTERVIEW_QS=[
   {tone:"umile",txt:"Prima di tutto parlerei con il club. La lealtà è importante per me.",ef:{m:3,p:4,t:7,v:0.05}},
 ]},
 // === EXTRA VETERAN ===
-{ctx:["veteran"],q:"Hai mai pensato di allenare dopo il ritiro?",a:[
+{ctx:["veteran"],cond:p=>(typeof window!=="undefined"&&window.__CPM_NO_G2061)||!(typeof addio1514==="function"&&addio1514(p)),/* [giro 2061] */q:"Hai mai pensato di allenare dopo il ritiro?",a:[
   {tone:"diplomatico",txt:"È un'idea che mi stuzzica. Ma prima finisco la carriera da giocatore. C'è ancora tanto.",ef:{m:4,p:4,t:3}},
   {tone:"diretto",txt:"Forse sì. Ma come allenatore voglio il massimo. Solo squadre top.",ef:{m:5,p:4,t:-2}},
   {tone:"umile",txt:"Non lo so ancora. Prima voglio godere di ogni momento che mi resta da giocatore.",ef:{m:4,p:5,t:4}},
@@ -1390,7 +1395,7 @@ const INTERVIEW_QS=[
   {tone:"diretto",txt:"Mi stimola. Nessuno mi sposta. Sono io il titolare e lo dimostrerò.",ef:{m:7,p:4,t:-5}},
   {tone:"umile",txt:"Mi fa riflettere. Devo migliorare per restare competitivo. Accetto la sfida.",ef:{m:2,p:3,t:7}},
 ]},
-{ctx:["high_popularity","win"],q:"Il pubblico impazzisce per te. È la tua stagione migliore?",a:[
+{ctx:["high_popularity","win"],cond:p=>(typeof window!=="undefined"&&window.__CPM_NO_G2061)||(()=>{const g=p.goals||0,h=(p.history||[]).filter(x=>x&&x.season!==(p.season||1));return g>=5&&h.every(x=>(x.goals||0)<=g);})(),/* [giro 2061] MISURATO: a 35 anni, in rotazione, 10 gol (meno di 4 stagioni prima) rispondeva «Sì, è la mia stagione migliore». Ora solo se i gol della stagione sono il meglio della carriera */q:"Il pubblico impazzisce per te. È la tua stagione migliore?",a:[
   {tone:"diplomatico",txt:"Sto dando tutto. Se la gente è felice, sono felice anch'io. Grazie a loro.",ef:{m:7,p:10,t:5}},
   {tone:"diretto",txt:"Sì, è la mia stagione migliore. E posso fare ancora meglio. La vetta è vicina.",ef:{m:11,p:10,t:-4}},
   {tone:"umile",txt:"Spero di sì. Ma ci sono ancora molte partite. Non mi fermo finché c'è da lavorare.",ef:{m:6,p:10,t:6}},

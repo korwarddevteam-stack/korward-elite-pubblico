@@ -1167,8 +1167,16 @@ function pattoProposta872(p){try{
   const cid=p.club.id||p.club.n,capo=capoCurva872(cid),N=cognome872(p.name),d=pattoDerby872(p);
   const h=hashStr((p.name||"x")+"|"+cid+"|"+sn+"|patto872");
   const k=d&&(h%3)!==0?"derby":(h%2?"resta":"curva");
-  const t=k==="derby"?"«"+N+", il "+d.name+" contro "+d.oppN+" è la nostra partita. Promettici un gol lì, alla settimana "+d.week+".»"
-    :k==="resta"?"«Leggiamo i giornali, "+N+". Promettici che resti con noi fino a fine stagione: niente valigie a gennaio.»"
+  /* [giro 2062 · PO-2289] MISURATO (carriera vera di 4 stagioni): la richiesta del derby usciva identica ogni stagione alla settimana 3;
+     nella stagione dell'addio annunciato il «resta» parlava di «valigie a gennaio». Ora quattro forme del derby (dalla stagione) e un
+     «resta» d'addio. Patto, scadenza ed effetti invariati. Rosso __CPM_NO_G2062. */
+  const _n2062=typeof window!=="undefined"&&window.__CPM_NO_G2062,_v2062=_n2062?0:((sn-1)%4),_ad2062=!_n2062&&typeof addio1514==="function"&&addio1514(p);
+  const _der2062=["«"+N+", il "+d?.name+" contro "+d?.oppN+" è la nostra partita. Promettici un gol lì, alla settimana "+d?.week+".»",
+    "«"+N+", segnati la settimana "+d?.week+": "+d?.name+" contro "+d?.oppN+". Lì un gol vale una stagione. Ce lo prometti?»",
+    "«Il "+d?.name+" non è una partita come le altre, "+N+". Contro "+d?.oppN+", alla settimana "+d?.week+", vogliamo il tuo gol. Promesso?»",
+    "«Quest'anno il "+d?.name+" lo decidi tu, "+N+". Settimana "+d?.week+", contro "+d?.oppN+": promettici che la butti dentro.»"];
+  const t=k==="derby"?_der2062[_v2062]
+    :k==="resta"?(_ad2062?"«Sappiamo che è l'ultima, "+N+". Promettici che la chiudi qui, con questa maglia, fino all'ultima giornata.»":"«Leggiamo i giornali, "+N+". Promettici che resti con noi fino a fine stagione: niente valigie a gennaio.»")
     :"«Quando si perde, i nostri vengono sotto la curva a metterci la faccia. Promettici che dopo la prossima sconfitta ci vieni.»";
   return {k,capo,cid,t,dw:d&&k==="derby"?d.week:null,dopp:d&&k==="derby"?d.opp:null,dn:d&&k==="derby"?d.name:null,doppN:d&&k==="derby"?d.oppN:null};
 }catch(_e){return null;}}
