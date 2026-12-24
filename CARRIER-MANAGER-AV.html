@@ -64708,7 +64708,24 @@ function _nodo470(av,sm,U){try{const S=TESTE470,T=THREE;if(!U.mod||U.mod.cls!=='
    Le normali sono quelle del cranio piegate verso la lamina e verso i bordi: la ciocca prende luce come un volume, non come un foglio.
    Figlie dell'osso della testa (come il nodo dei raccolti). Costo sul lod0: 1.400-2.200 ciocche secondo il taglio (5.600-8.900 triangoli); lod1 quattro decimi, lod2 meno di due decimi (piu' grandi);
    una chiamata di disegno e una lettura di trama in piu' per testa riccia. Solo classi C · M · A. */
-function _atl478(){const S=TESTE470;if(S.atl478)return S.atl478;const T=THREE,N=256,C=64,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');g.clearRect(0,0,N,N);g.lineCap='round';g.lineJoin='round';
+/* [giro 2090 · PO-2317] CIOCCHE, NON ANELLINI. Da vicino i ricci corti e chiari erano anelli di filo posati sulla testa, col contorno nero.
+   Due cause misurate sull'atlante: (1) il disegno era una fascia di 7-10 punti che gira attorno a un buco: un anello; (2) attorno al disegno i
+   punti trasparenti della tela valgono NERO, e il filtro della trama li mescola al bordo. Qui ogni disegno e' una ciocca piena a virgola:
+   larga alla radice, stretta in punta, coi fili che seguono la curva; e i punti trasparenti prendono la tinta del disegno accanto (trama di
+   dati invece della tela, che il colore sotto l'alfa zero lo perde). Stesse lamine, stesso numero di triangoli, stesso programma.
+   Rosso: window.__CPM_NO_G2090 */
+const _v2090=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2090);
+function _ciocca2090(g,ox,oy,h,tipo,verso,a0){const giri=tipo<2?0.62+0.22*h(1):(tipo===2?0.40+0.15*h(1):0.30+0.12*h(1)),R0=tipo<2?20+2*h(4):(tipo===2?26+3*h(4):36+4*h(4)),W0=tipo<2?25:(tipo===2?22:19),pt=[];let mx=0,my=0;
+  for(let s=0;s<=44;s++){const t=s/44,an=a0+verso*t*giri*6.283,r=R0*(1-(tipo<2?0.55:0.25)*t),x=Math.cos(an)*r,y=Math.sin(an)*r;pt.push([x,y]);mx+=x/45;my+=y/45;}
+  const lar=t=>W0*(0.45+0.55*_ss470(0,0.25,t))*(1-0.86*_ss470(0.25,1,t)),P=(i,off)=>{const q=pt[Math.min(44,i+1)],o=pt[Math.max(0,i-1)],dx=q[0]-o[0],dy=q[1]-o[1],l=Math.hypot(dx,dy)||1,w=lar(i/44)*off;return [ox+32+pt[i][0]-mx-dy/l*w,oy+32+pt[i][1]-my+dx/l*w];};
+  const seg=(off,i,lw,l)=>{const a=P(i,off),b=P(Math.min(44,i+3),off);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineWidth=lw;g.strokeStyle='rgb('+l+','+l+','+l+')';g.stroke();};
+  for(let i=0;i<44;i+=2)seg(0,i,lar((i+1)/44)*0.86,164);
+  const nf=8;for(let f=0;f<nf;f++){const u=(f+0.5)/nf-0.5,luce=184+30*Math.cos(u*3.1416)+30*(h(10+f)-0.5);for(let i=0;i<44;i+=2){const t=i/44,l=Math.max(150,Math.min(255,luce*(0.90+0.16*Math.sin(t*3.1416)+0.08*(h(20+f*5+(i>>2))-0.5))))|0;seg(u,i,Math.max(0.8,lar(t)/nf*0.88),l);}}}
+/* i punti vuoti prendono la tinta dei pieni piu' vicini (allargamento a giri), poi la media: nessun nero sotto il filtro */
+function _pieno2090(cv,N){const d=cv.getContext('2d').getImageData(0,0,N,N).data,o=new Uint8Array(d),n=N*N;let ok=new Uint8Array(n),sm=0,k=0;for(let i=0;i<n;i++)if(d[i*4+3]>200){ok[i]=1;sm+=d[i*4];k++;}const md=k?Math.round(sm/k):180;
+  for(let giro=0;giro<10;giro++){const nu=ok.slice();for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(ok[i])continue;let a=0,c=0;for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++){const X=x+p,Y=y+q;if(X<0||Y<0||X>=N||Y>=N)continue;const j=Y*N+X;if(ok[j]){a+=o[j*4];c++;}}if(c){const v=Math.round(a/c);o[i*4]=o[i*4+1]=o[i*4+2]=v;nu[i]=1;}}ok=nu;}
+  for(let i=0;i<n;i++)if(!ok[i])o[i*4]=o[i*4+1]=o[i*4+2]=md;return o;}
+function _atl478(){const S=TESTE470;if(S.atl478)return S.atl478;const v2090=_v2090(),T=THREE,N=256,C=64,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');g.clearRect(0,0,N,N);g.lineCap='round';g.lineJoin='round';
   /* 16 disegni: ricciolo chiuso (spirale), ricciolo aperto (arco a C), onda a S. Ogni ciocca = un corpo in ombra + 3-5 fili chiari che
      seguono la stessa linea, piu' stretti verso le due punte */
   for(let k=0;k<16;k++){const ox=(k%4)*C,oy=(k>>2)*C,h=i=>_h470(k*7.31+i*1.7,i*3.13+k*0.9,5.5+i),tipo=k%4,nf=3+(k%3),lf=2.1,verso=h(2)<0.5?1:-1,a0=h(3)*6.283,cx=32+(h(5)-0.5)*4,cy=32+(h(6)-0.5)*4,pt=[];
@@ -64718,13 +64735,14 @@ function _atl478(){const S=TESTE470;if(S.atl478)return S.atl478;const T=THREE,N=
       else{const u=(t-0.5)*46,w=Math.sin(t*6.283*(0.9+0.3*h(1)))*(8+4*h(4)),c0=Math.cos(a0),s0=Math.sin(a0);x=32+u*c0-w*s0;y=32+u*s0+w*c0;}
       pt.push([ox+x,oy+y]);}
     g.save();g.beginPath();g.rect(ox+2,oy+2,C-4,C-4);g.clip();
+    if(v2090){_ciocca2090(g,ox-5*Math.cos(a0),oy-5*Math.sin(a0),i=>h(i+90),tipo,-verso,a0+2.2+h(80));_ciocca2090(g,ox+4*Math.cos(a0),oy+4*Math.sin(a0),h,tipo,verso,a0);/* due ciocche accavallate: la sagoma non e' piu' una virgola uguale all'altra */g.restore();continue;}
     const tratto=(off,i0,i1,lw,st)=>{g.beginPath();for(let i=i0;i<=i1;i++){const p=pt[i],q=pt[Math.min(44,i+1)],o=pt[Math.max(0,i-1)],dx=q[0]-o[0],dy=q[1]-o[1],l=Math.hypot(dx,dy)||1,x=p[0]-dy/l*off,y=p[1]+dx/l*off;i===i0?g.moveTo(x,y):g.lineTo(x,y);}g.lineWidth=lw;g.strokeStyle=st;g.stroke();};
     const punta=i=>0.35+0.65*_ss470(0,0.22,i/44)*_ss470(0,0.22,1-i/44);
     for(let i=0;i<44;i+=2)tratto(0,i,Math.min(44,i+3),(nf*lf+1.2)*punta(i+1),'rgb(128,128,128)');
     for(let f=0;f<nf;f++){const u=(f+0.5)/nf,luce=205+50*Math.sin(u*3.1416)+26*(h(10+f)-0.5);
       for(let i=0;i<44;i+=4){const l=Math.max(150,Math.min(255,luce*(0.86+0.26*h(20+f*5+i))))|0;tratto((u-0.5)*nf*lf*punta(i+2),i,Math.min(44,i+5),lf*0.62,'rgb('+l+','+l+','+l+')');}}
     g.restore();}
-  const t=new T.CanvasTexture(cv);t.flipY=false;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;S.atl478=t;S.cv478=cv;return t;}
+  const t=v2090?new T.DataTexture(_pieno2090(cv,N),N,N,T.RGBAFormat):new T.CanvasTexture(cv);t.flipY=false;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;S.atl478=t;S.cv478=cv;return t;}
 /* il materiale dei riccioli: lo STESSO della testa (stessa tinta 225, stessa compensazione delle luci 240, stessa correzione uK470), con
    l'atlante al posto della trama cotta, il colore per vertice e il ritaglio per alfa */
 function _matRicci478(mt){const S=TESTE470,T=THREE,gia=S.fatti.get(mt);if(!gia||!gia.sotto)return null;if(gia.ricci)return gia.ricci;const sotto=gia.sotto,c=sotto.clone();c.userData=Object.assign({},sotto.userData||{});
@@ -64746,6 +64764,7 @@ function _ricci478(av,sm,U,lod){try{const S=TESTE470,T=THREE,M=U.mod;if(!sm.isSk
     /* DAVANTI la ciocca non deve cadere sulla pelle (fronte, tempie): la sua punta si controlla contro la copertura del vertice piu' vicino */
     const FV=[];for(let i=0,n=P.length/3;i<n;i++){if(Nr[i*3+2]>-0.1&&P[i*3+1]>1.60)FV.push(P[i*3],P[i*3+1],P[i*3+2],cv(i));}
     const sulla=(x,y,z)=>{let bd=1e9,bc=1;for(let j=0;j<FV.length;j+=4){const d=(FV[j]-x)*(FV[j]-x)+(FV[j+1]-y)*(FV[j+1]-y)+(FV[j+2]-z)*(FV[j+2]-z);if(d<bd){bd=d;bc=FV[j+3];}}return bc;};
+    const v2090=_v2090(),kn=v2090?0.65:0.55,kl=v2090?0.45:0.55,ka=v2090?0.25:0.3;/* [giro 2090] la luce della ciocca segue di piu' il cranio: meno chiazze chiare e scure una accanto all'altra */
     const pos=[],nor=[],uv=[],col=[],ind=[];let nc=0,alt=0,altMax=0;const cl=[_lin470(ca[0]),_lin470(ca[1]),_lin470(ca[2])];
     for(let t=0;t<I.length;t+=3){const a=I[t],b=I[t+1],c=I[t+2],ca0=cv(a),cb0=cv(b),cc0=cv(c);if(ca0<0.2&&cb0<0.2&&cc0<0.2)continue;
       const ax=P[a*3],ay=P[a*3+1],az=P[a*3+2],e1x=P[b*3]-ax,e1y=P[b*3+1]-ay,e1z=P[b*3+2]-az,e2x=P[c*3]-ax,e2y=P[c*3+1]-ay,e2z=P[c*3+2]-az,area=0.5*Math.hypot(e1y*e2z-e1z*e2y,e1z*e2x-e1x*e2z,e1x*e2y-e1y*e2x);
@@ -64759,10 +64778,10 @@ function _ricci478(av,sm,U,lod){try{const S=TESTE470,T=THREE,M=U.mod;if(!sm.isSk
         let tx=h(3)-0.5,ty=h(4)-0.5,tz=h(5)-0.5;if(gl>1e-7&&bordo>0.15){const k=bordo*2.2/gl;tx+=gx*k;ty+=gy*k;tz+=gz*k;}let d=tx*nx+ty*ny+tz*nz;tx-=d*nx;ty-=d*ny;tz-=d*nz;l=Math.hypot(tx,ty,tz);if(l<1e-4)continue;tx/=l;ty/=l;tz/=l;
         const bx=ny*tz-nz*ty,by=nz*tx-nx*tz,bz=nx*ty-ny*tx,th=(th0+th1*h(6))*Math.PI/180,cs=Math.cos(th),sn=Math.sin(th),axx=tx*cs+nx*sn,axy=ty*cs+ny*sn,axz=tz*cs+nz*sn;
         const sc=0.55+0.45*_ss470(0.55,0.9,co),L=lato*(0.8+0.45*h(7))*sc,W=L*(0.85+0.3*h(8)),fx=nx*cs-tx*sn,fy=ny*cs-ty*sn,fz=nz*cs-tz*sn;
-        let mx=nx*0.55+fx*0.45,my=ny*0.55+fy*0.45,mz=nz*0.55+fz*0.45;const cel=cls==='A'?(Math.floor(h(9)*4)%4)*4+(h(12)<0.5?0:1)/* afro: solo riccioli chiusi */:Math.floor(h(9)*16)%16,cu=(cel%4)/4,cw=(cel>>2)/4,lv=(0.84+0.32*h(10)),tin=1+(h(11)-0.5)*0.10,b0=nc*4;
+        let mx=nx*kn+fx*(1-kn),my=ny*kn+fy*(1-kn),mz=nz*kn+fz*(1-kn);const cel=cls==='A'?(Math.floor(h(9)*4)%4)*4+(h(12)<0.5?0:1)/* afro: solo riccioli chiusi */:Math.floor(h(9)*16)%16,cu=(cel%4)/4,cw=(cel>>2)/4,lv=(0.84+0.32*h(10))*(v2090&&cls==='M'?1-0.5*h(13)*_ss470(0.1,0.6,nz)*_ss470(1.68,1.72,py):1)/* [giro 2090] ricci medi: davanti in alto il ritratto sotto e' piu' scuro: li' le ciocche vanno dal chiaro allo scuro, senza buchi neri fra ciocche tutte chiare */,tin=1+(h(11)-0.5)*0.10,b0=nc*4;
         const rt=(gl>1e-7?bordo*0.55*L/gl:0),ox=gx*rt,oy=gy*rt,oz=gz*rt;if(nz>0.1&&py>1.60){let fuori=0;for(const e of [-0.5,0,0.5])if(sulla(px+ox+axx*L*0.74+bx*W*e,py+oy+axy*L*0.74+by*W*e,pz+oz+axz*L*0.74+bz*W*e)<0.5)fuori++;if(sulla(px+ox-axx*L*0.26,py+oy-axy*L*0.26,pz+oz-axz*L*0.26)<0.5)fuori++;if(fuori)continue;}/* la ciocca di bordo arretra dentro la chioma di mezza lunghezza */
         for(let q=0;q<4;q++){const su=q>>1,dx=(q&1)?0.5:-0.5,la=su?0.74:-0.26,x=px+ox+axx*L*la+bx*W*dx+nx*0.0008,y=py+oy+axy*L*la+by*W*dx+ny*0.0008,z=pz+oz+axz*L*la+bz*W*dx+nz*0.0008;pos.push(x,y,z);
-          let qx=mx+bx*dx*0.55+axx*(su?0.3:-0.3),qy=my+by*dx*0.55+axy*(su?0.3:-0.3),qz=mz+bz*dx*0.55+axz*(su?0.3:-0.3),ql=Math.hypot(qx,qy,qz)||1;nor.push(qx/ql,qy/ql,qz/ql);
+          let qx=mx+bx*dx*kl+axx*(su?ka:-ka),qy=my+by*dx*kl+axy*(su?ka:-ka),qz=mz+bz*dx*kl+axz*(su?ka:-ka),ql=Math.hypot(qx,qy,qz)||1;nor.push(qx/ql,qy/ql,qz/ql);
           uv.push(cu+((q&1)?0.25:0),cw+(su?0:0.25));const lu=lv*(su?1.22:0.90)*1.75;col.push(cl[0]*lu*tin,cl[1]*lu,cl[2]*lu*(2-tin));}
         ind.push(b0,b0+1,b0+2,b0+1,b0+3,b0+2,b0,b0+2,b0+1,b0+1,b0+2,b0+3);nc++;const hp=L*0.74*sn;alt+=hp;if(hp>altMax)altMax=hp;}}
     if(!nc)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(nor),3));g.setAttribute('uv',new T.BufferAttribute(new Float32Array(uv),2));g.setAttribute('color',new T.BufferAttribute(new Float32Array(col),3));g.setIndex(ind);g.computeBoundingSphere();_lin1841(g);
