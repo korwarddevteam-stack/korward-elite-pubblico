@@ -32,6 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 24/12 | 7.999.685 giri 1840 (125 MB invece di 317 tra una partita e l'altra), 1841, 1808, 1695, 1929, 1970-1973, 1934, 1962-1964, 1876-1877, 1907-1909 — sul ramo, rituali in corsa |
 | 24/12 | 7.999.684 giri 1839 (memoria tra una partita e l'altra: 297, 303, 357 MB, memoria-938 verde), 1806-1807, 1925-1928, 1895-1896, 1931-1933, 1769, 1960-1961, 1920-1924, 1694, 1950: camera sul compagno che tira, loghi veri degli sponsor, ombre vere nelle scene fuori campo, fine stagione, intervista e rinnovo a vista sui telefoni bassi, punizioni con rincorsa e barriera, cognomi unici nelle classifiche, testi di mercato e prestito. Sul ramo, gate completo in corsa. |
 | 24/12 | 7.999.683 giri 1648-1649, 1930, 1838, 1693, 1886, 1875, 1638, 1905-1906, 1916-1919: schermate a 360x640 col testo grande, stemma su maglie e tute, braccia vicine al corpo e senza torsioni, nessun salto di testa col pallone lontano, ritiro con panca e pullman, curva coi trofei del club. Sul ramo, gate completo in corsa. Rossi noti: ritiro-701 (braccio rosso, uguale sulla base), coppa-mani-191, rassegna-202 (4-3 invece di 3-1, anche sulla base), memoria-938 (725 MB, da curare con precedenza). |
 | 24/12 | 7.999.682 giri 1646-1647, 1723, 1768, 1865-1874, 1915: scelte e scheda del mister a vista sui telefoni bassi, controllo della ruleta, rigori con mira e quota proprie, testi di Nazionale e finali, trasferimento a girone cominciato. Sul ramo, gate completo in corsa. |
