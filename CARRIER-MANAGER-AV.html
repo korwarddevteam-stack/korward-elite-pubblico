@@ -5703,6 +5703,8 @@ const _MISS_TX={
    riga dell'esito. Deterministico: gesto, etichetta e seme della scena. */
 const _ALTO_OVL1165=["Alto sopra la traversa","Sopra la traversa","Alto!","Finisce in curva"];
 const _ALTO_TX1165=["🚀 Alto sopra la traversa!","😩 Troppo sotto il pallone: vola sopra la traversa.","😬 La conclusione si impenna e finisce alta.","💨 Sopra la traversa — non di molto."];
+/* [giro 1856 PO-2083] il tiro alto che un difensore ha deviato (decide il motore): la riga racconta la deviazione, non l'errore di chi tira */
+const _ALTO_DEV_TX1856=["🔀 La deviazione alza il pallone sopra la traversa.","🔀 Un tocco del difensore e il tiro si impenna oltre la traversa.","🔀 Deviato quanto basta: il pallone sorvola la traversa."];
 function altoFuori1165(type,variant,label,seed){
   if(typeof window!=='undefined'&&window.__CPM_NO_G1165B)return false;
   const L=String(label||"").toLowerCase(),v=String(variant||"");let p=0;
@@ -24640,7 +24642,7 @@ function ThreeMatchView(props){
       if(typeof window!=='undefined'&&window.__CPM_PIEDI451){const S=window.__CPM_P469||(window.__CPM_P469={att:0,passi:0});S.att++;}
     }catch(_e469){try{window.__CPM_E469=String(_e469&&_e469.message||_e469);}catch(_e){}}};
     const _piedi77=(av)=>{try{if(!av||!av.visualRoot||!av._footL||!av._footR||!av.proc||!av.proc._isHero)return;
-      let cer=false;try{cer=ceremonyT>=0;}catch(_e){}
+      let cer=false,_en1857=1;try{cer=ceremonyT>=0;}catch(_e){}
       /* [giro 73 PO-283 «sembra colpire con la testa ma poi calcia con il piede in semi sforbiciata»] MISURATO (corpi-073, angolo
          «Stacco in corsa potente» fallito, GLB acceso): la clip `header` e' pulita (i due piedi salgono e scendono insieme), il calcio
          lo fa il DISAPPUNTO che segue (mx-disappunto, «Golf Bad Shot» 0,5-2,6 s): in cgtrader-clip-po.glb il suo bacino ha DUE chiavi
@@ -24648,7 +24650,12 @@ function ThreeMatchView(props){
          piedi a 0,54-0,58 dal prato col bacino inchiodato a 1,022 — un corpo sospeso che scalcia. Stessa classe di riparaCadute7.
          Qui, finche' il disappunto ha peso, il corpo scende di quanto il piede piu' basso sta sopra la quota a terra (come in
          cerimonia, solo verso il basso). Rosso __CPM_NO_STACCO073. */
-      if(!cer&&av._gDisapp&&av._gAct===av._gDisapp&&(av._gw||0)>0.05&&!(typeof window!=='undefined'&&window.__CPM_NO_STACCO073))cer=true;
+      if(!cer&&av._gDisapp&&av._gAct===av._gDisapp&&(av._gw||0)>0.05&&!(typeof window!=='undefined'&&window.__CPM_NO_STACCO073)){cer=true;
+        /* [giro 1857 PO-2084, rosso __CPM_NO_G1857] CHI SBAGLIA IL TIRO ATTERRA, NON CADE A SCATTO. MISURATO (37 tiri fuori, passo 33 ms, ossa del corpo
+           disegnato): quando il disappunto parte mentre il calcio e' ancora nel suo saltello (due piedi a 0,1-0,26 u dal prato), questa discesa si
+           applicava INTERA al primo fotogramma: bacino e testa giu' di 0,24-0,30 u in 33 ms e piede d'appoggio sotto l'erba. Ora entra con la
+           stessa curva della dissolvenza fra i due gesti (giro 1591, 0,28 s): il corpo scende mentre la posa cambia. */
+        if(!(typeof window!=='undefined'&&window.__CPM_NO_G1857))_en1857=((av._gPrev&&av._gIn1591!=null)?Math.min(1,av._gIn1591):1)*Math.min(1,av._gw||0);/* il peso: dopo la testa il gesto parte dalla corsa, col piede alzato del passo (misurato: 0,09 u sotto l'erba) */}
       const vr=av.visualRoot;if(av._vr77!==vr){if(av._vr77&&av._off77)av._vr77.position.y=av._vy77;av._vr77=vr;av._vy77=vr.position.y;av._off77=0;}
       const ry=av.root?av.root.position.y:0;
       if(!cer||(typeof window!=='undefined'&&window.__CPM_NO_PIEDI77)||av.proc.position.y>0.3){if(av._off77){vr.position.y=av._vy77;av._off77=0;}
@@ -24664,7 +24671,7 @@ function ThreeMatchView(props){
       const _f203=(typeof window!=='undefined'&&window.__CPM_NO_PIEDI203)?f0:Math.max(f0,av._fs203!=null?0.95*av._fs203:0.0634*(av._h||1.86));
       vr.position.y=av._vy77;vr.updateMatrixWorld(true);
       av._footL.getWorldPosition(_v77);const l=_v77.y;av._footR.getWorldPosition(_v77);const raw=Math.min(l,_v77.y)-ry;
-      const d=raw-_f203;if(d<=0.005){av._off77=0;return;}
+      const d=(raw-_f203)*_en1857;if(d<=0.005){av._off77=0;return;}
       (vr.parent||vr).getWorldScale(_s77);const k=_s77.y||1;
       vr.position.y=av._vy77-d/k;av._off77=d;vr.updateMatrixWorld(true);}catch(_e){}};
     /* [7.999.77+ Parte 1 prompt PO «le braccia del mister sono storte o incrociate nelle feste»] CAUSA MISURATA
@@ -57885,7 +57892,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     if(_du98||_fc98||_dr112)_outKind="dispossessed";
     const _du98tx=_dr112?["🌀 La finta non inganna il difensore: legge il cambio di passo e ti porta via il pallone.","🛡️ Il marcatore non abbocca alla finta e chiude: palla persa nel duello."]:_fc98?["😤 Resisti alla carica, ma l'arbitro lascia correre: il difensore ti porta via il pallone.","🛡️ Niente fallo: il marcatore entra pulito e recupera il pallone."]:_du98?["💪 Il marcatore vince il corpo a corpo e ti porta via il pallone.","😤 Spinto via dal difensore: palla persa prima dello scarico.","🛡️ Provi a coprirla col corpo, ma il marcatore la sporca e la recupera."]:null;
     const _TAT2112=["⚠️ Fallo tattico: il contropiede muore lì. Punizione per loro.","🛡️ Lo fermi con le cattive a metà campo: azione spezzata.","🧠 Fallo intelligente — la ripartenza è fermata sul nascere."];
-    const txt=_tat2112?_TAT2112[_seedOvl%_TAT2112.length]:_du98tx?_du98tx[(((_seedOvl|0)%_du98tx.length)+_du98tx.length)%_du98tx.length]:_sp298?_txSpreca298(_sp298,action.label,_ricNome298(castBrainRef.current),_seedOvl):_ch241?_ch241[_seedOvl%_ch241.length]:_cond70?_COND70[_seedOvl%_COND70.length]:_woodTx?_woodTx[_seedOvl%_woodTx.length]:_txP218?_txP218[_seedOvl%_txP218.length]:(_nkTx&&_MISS_TX[_nkTx])?((_nkTx==="wide"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112B))?_WIDE_TX2112:_MISS_TX[_nkTx])[((_nkTx==="saved"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1351))?hashStr("parata1351|"+_seedOvl):_seedOvl)%_MISS_TX[_nkTx].length]/* [giro hl2112] tiro fuori: la riga dice il lato, come il 3D *//* [giro 1120 PO-1351] la frase della parata si rimescola: in partita col solo _seedOvl uscivano sempre le prime tre (0 tuffi su 7) */:(_reb840?_reb840[_seedOvl%_reb840.length]:(_chanceDrb?OUTCOME_TX.chance_dribble[_seedOvl%OUTCOME_TX.chance_dribble.length]:((typeof window!=='undefined'&&window.__CPM_OUTTX_FORZA&&OUTCOME_TX[key]&&OUTCOME_TX[key].find(x=>x.indexOf(window.__CPM_OUTTX_FORZA)>=0))||pick(OUTCOME_TX[key]||["Azione completata."]))));/* __CPM_OUTTX_FORZA: solo sonde, impone la frase che contiene il testo dato */// [5.90.0] cronaca dedicata all'uomo saltato
+    let txt=_tat2112?_TAT2112[_seedOvl%_TAT2112.length]:_du98tx?_du98tx[(((_seedOvl|0)%_du98tx.length)+_du98tx.length)%_du98tx.length]:_sp298?_txSpreca298(_sp298,action.label,_ricNome298(castBrainRef.current),_seedOvl):_ch241?_ch241[_seedOvl%_ch241.length]:_cond70?_COND70[_seedOvl%_COND70.length]:_woodTx?_woodTx[_seedOvl%_woodTx.length]:_txP218?_txP218[_seedOvl%_txP218.length]:(_nkTx&&_MISS_TX[_nkTx])?((_nkTx==="wide"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112B))?_WIDE_TX2112:_MISS_TX[_nkTx])[((_nkTx==="saved"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1351))?hashStr("parata1351|"+_seedOvl):_seedOvl)%_MISS_TX[_nkTx].length]/* [giro hl2112] tiro fuori: la riga dice il lato, come il 3D *//* [giro 1120 PO-1351] la frase della parata si rimescola: in partita col solo _seedOvl uscivano sempre le prime tre (0 tuffi su 7) */:(_reb840?_reb840[_seedOvl%_reb840.length]:(_chanceDrb?OUTCOME_TX.chance_dribble[_seedOvl%OUTCOME_TX.chance_dribble.length]:((typeof window!=='undefined'&&window.__CPM_OUTTX_FORZA&&OUTCOME_TX[key]&&OUTCOME_TX[key].find(x=>x.indexOf(window.__CPM_OUTTX_FORZA)>=0))||pick(OUTCOME_TX[key]||["Azione completata."]))));/* __CPM_OUTTX_FORZA: solo sonde, impone la frase che contiene il testo dato */// [5.90.0] cronaca dedicata all'uomo saltato
     if(typeof window!=='undefined'&&window.__CPM_REC){try{(window.__CPM_CRO802=window.__CPM_CRO802||[]).push({t:clockRef.current|0,txt:"▶ scelta: "+String((action&&action.label)||"")+" → "+String(key||"")+(ok?" riuscito":" fallito"),intro:1});}catch(_e838){}}/* [7.838 strumento, AC] anche la SCELTA del player entra nel diario: e' l'azione che lui ha fatto prima dell'esito */
     const _ovl=_sp298?_ovlSpreca298(_sp298,action.label,_ricNome298(castBrainRef.current),_seedOvl):hlOverlay(key,ok,action.label,(player.name||"").split(" ")[0],_seedOvl,_isDefHL76?null:_outKind,_isDefHL76?null:_wood);/* [7.113.0 audit massivo · fix D1] HL DIFENSIVO fallito: l'overlay NON usa più l'esito OFFENSIVO del motore (_outKind da decideExecution('intercept') → mappato a «parata/fuori») ma il pool def_fail coerente («L'avversario passa») — allineato al gate del `!_isDefHL76` che già escludeva cronaca/memoria/CoherenceCheck. Prima l'overlay diceva «Grande parata del portiere» su un contrasto perso, senza portiere in scena */
     /* [giro hl2112 pezzo 4] la PARATA COMODA non e' una «Grande parata»: la riga sotto dice «para comodo / parata facile» e il 3D (pezzo 3)
@@ -57992,6 +57999,12 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     // [7.54.0 BL-15 · AC-049/050] la cronaca dell'esito (+ riga difensiva 5.65.0, coerente con ciò che la palla
     //   fa in 3D: rimessa/angolo/ripartenza/rilancio) non esce più a timer fisso _rd92 ma DENTRO il reveal
     //   sincronizzato all'animazione (fireOutcomeReveal per i non-gol · fireGoalCeleb per gol/assist).
+    /* [giro 1856 PO-2083, rosso __CPM_NO_G1856] IL TIRO DEVIATO SOPRA LA TRAVERSA NON E' COLPA DI CHI TIRA. La riga dell'esito nasce prima che il
+       motore decida la deviazione (tiroEroe → dev796): su un tiro alto deviato si leggeva «Troppo sotto il pallone: vola sopra la traversa» e
+       subito sotto «Deviato da NUNES: calcio d'angolo». Ora, col motore che ha deciso la deviazione, la riga dice che e' stata lei ad alzarlo. */
+    const _alto1856=!!(!ok&&_wood==="alto"&&_woodTx===_ALTO_TX1165&&_ALTO_TX1165.includes(txt)&&mot796Ref.current&&mot796Ref.current.dev);
+    if(_alto1856&&!(typeof window!=='undefined'&&window.__CPM_NO_G1856))txt=_ALTO_DEV_TX1856[((_seedOvl%_ALTO_DEV_TX1856.length)+_ALTO_DEV_TX1856.length)%_ALTO_DEV_TX1856.length];
+    if(_alto1856&&_CPM_TEST&&typeof window!=='undefined'){try{(window.__CPM_G1856=window.__CPM_G1856||[]).push({min:clockRef.current|0,txt:String(txt)});}catch(_e){}}/* testimone, in entrambi i bracci */
     esito642Ref.current=false;/* [giro 642] la riga dell'esito di questa scena non e' ancora uscita */
     try{setDev642Ui(null);dev642Ref.current=null;/* una scena nuova si risolve: la deviazione della precedente (se la ripresa non l'ha consumata, es. catena) non vale piu' */}catch(_e642){}
     try{const _m796=mot796Ref.current;setDev796(_m796?{ii:(_m796.dev&&_m796.dev.chi)?_m796.dev.chi.i:null,s:_m796.dev?_m796.dev.s:null,y:_m796.y,t:clockRef.current|0}:null);
