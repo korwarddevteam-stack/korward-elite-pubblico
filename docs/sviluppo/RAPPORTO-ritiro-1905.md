@@ -172,3 +172,8 @@ Guardiano `npm run firma-2037` (384 e 412, ogni fotogramma del primo piano: coll
 verde 0 su 59 e 0 su 54; rosso `__CPM_NO_G2037` 49 su 49 e 46 su 46. Verdi: penna-firma-1819, mani-firma-1882, dita-firma-1883,
 foto-firma-1820, firma-1754, firma-1617, firma-1019, firma-1029 (camera a 0,87 m dalla mano), piano-1899, revisione-1775, firma-1178,
 test:logic 81, orizzontale-1914.
+
+**Sala stampa, ufficio, viaggi in orizzontale (stesso giro, solo misura).** 384, 915×412, 1180×820, tempo fermo: ufficio, pullman, aereo,
+sorteggio e bordo campo in orizzontale riempiono lo schermo, nessuno tagliato (bordo campo a 384 tocca il bordo sinistro, come prima).
+La sala stampa è una striscia in alto per costruzione della schermata. La firma nel gioco vive dentro il suo involucro a forma fissa
+(0,833): in orizzontale non cambia. Nessuna correzione.
