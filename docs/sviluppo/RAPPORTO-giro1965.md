@@ -45,3 +45,17 @@ l'obbligo), altrimenti torni al <club madre> col tuo contratto (fino a fine stag
 
 **Guardiano**: braccio A di `testi-1965` (verde e rosso `__CPM_NO_G1967`, in cui torna «Contratto in scadenza»).
 **Controlli:** testi-1965, testi-1665, contratto-438, mercato-1559, save-compat, test:logic verdi.
+
+# Nazionale e coppe (solo misura, in questo blocco)
+
+Ho giocato tre carriere di 3 stagioni, Italia, Argentina e Francia, con la sonda misura-racconti-1480 e SAVE_END:
+- presenze e gol in Nazionale = righe giocate di natHistory (19/19, 12/12, 13/13), e le gare da infortunato sono segnate `assente`;
+- Europeo saltato da infortunato (stiramento in sett. 38): tre gare «senza di te», niente presenze;
+- i cartellini dal vivo nascono solo in campionato e in coppa nazionale. In Nazionale e in Europa non nascono e non squalificano.
+  La squalifica (5 gialli, sett. 32) si sconta alla gara di club successiva, e «squalifica in arrivo» esce solo dove la squalifica c'e';
+- finale di coppa e di Coppa delle Nazioni pari: trofeo e albo «ai rigori», turni passati coerenti col tabellone.
+Niente da correggere.
+
+Voce nuova: gli infortuni delle gare simulate (`simInjuryRoll`, seme della simulata) e i risultati simulati non dipendono dal
+giocatore. Cinque carriere diverse nello stesso club si sono infortunate nelle stesse settimane: 2:33, 2:38, 3:22, 3:34, con lo
+stesso tipo. Non l'ho toccato: è una regola del seme, non un testo falso.
