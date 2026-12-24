@@ -185,11 +185,31 @@ const Notif=({msg,color,alto})=>{if(typeof window!=='undefined'&&window.__CPM_NO
      Sostieni/Idee, suggerimenti dei tasti): il toast si posava SOPRA «Sostieni il progetto / Idee e feedback» (~20 volte a stagione).
      Ora si misura la barra vera (.cpm-nav-bar) e il toast sta 8 px sopra il suo bordo; senza barra (partita) resta a 96. Rosso __CPM_NO_G1249 */
   let _b1249=null;if(!(typeof window!=='undefined'&&window.__CPM_NO_G1249))try{const nb=document.querySelector('.cpm-nav-bar');const _r1249=nb&&nb.getBoundingClientRect();if(_r1249&&_r1249.height>0){const t=_r1249.top,H=window.innerHeight||0;if(t>H*0.5&&t<H)_b1249=Math.round(H-t)+8;}}catch(_e1249){}
-  return(<div data-cpm="toast-posto" style={{position:"fixed",left:0,right:0,...((alto&&!(typeof window!=='undefined'&&window.__CPM_NO_TOAST247))?{top:"calc(14px + env(safe-area-inset-top, 0px))"}:{bottom:_b1249!=null?_b1249+"px":"calc(96px + env(safe-area-inset-bottom, 0px))"}),zIndex:9999,pointerEvents:"none",display:"flex",justifyContent:"center",padding:"0 16px"}}><div data-cpm="toast23" role="status" className="cpm-rise" style={{
+  const _alto247=!!(alto&&!(typeof window!=='undefined'&&window.__CPM_NO_TOAST247));
+  return(<PostoToast1937 alto={_alto247} basso={_b1249!=null?_b1249:96} calc={_b1249==null} chiave={String(msg)}><div data-cpm="toast23" role="status" className="cpm-rise" style={{
     display:"flex",alignItems:"center",gap:SP.sm,maxWidth:380,minWidth:0,background:TH.surface3,border:"1px solid "+TH.divider,borderLeft:"4px solid "+c,borderRadius:RAD.md,padding:"9px 14px 9px 10px",boxShadow:TH.el3}}>
     {ic&&<span style={{width:30,height:30,borderRadius:"50%",background:TH.surface2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.body,flexShrink:0}}>{ic}</span>}
     <span style={{fontSize:FS.small,fontWeight:FW.semibold,color:TH.text,lineHeight:1.35,minWidth:0,overflowWrap:"anywhere"}}>{tx}</span>
-  </div></div>);};
+  </div></PostoToast1937>);};
+/* [giro 1937 · PO-2164] seconda stagione da tester a 360x640 col testo grande: l'avviso in basso (8 px sopra la barra, giro 1249)
+   si posava sopra un tasto della Home 36 volte in due stagioni (risultato sopra «Vai alla partita», mercato sopra l'offerta di
+   sponsor, «Offerta ufficiale» sopra «Simula fino alla sett. 24 / Annulla» della conferma del salto). Ora l'avviso guarda dove sta:
+   se in basso copre un tasto e in alto ne copre meno, sale in alto (sotto la tacca); ricontrolla quando la pagina scorre e ogni mezzo
+   secondo. In alto non contano i tasti piccoli della testata (salva, opzioni: meno di 60 px). Gli avvisi che chiedono gia' l'alto
+   (intervista, giro 19) restano in alto. Rosso __CPM_NO_G1937 = sempre in basso, com'era. Solo posizione: testo e tempi invariati. */
+function PostoToast1937({alto,basso,calc,chiave,children}){
+  const ref=React.useRef(null);const[su,setSu]=React.useState(false);
+  React.useLayoutEffect(()=>{if(alto||(typeof window!=='undefined'&&(window.__CPM_NO_G1937||window.__CPM_NO_G1200D||window.__CPM_NO_TOAST247||window.__CPM_NO_G1249||window.__CPM_NO_TOAST256)))return;/* i rossi dei guardiani degli avvisi di prima misurano il posto di prima */let raf=0;
+    const misura=()=>{try{const box=ref.current&&ref.current.firstChild;if(!box)return;const q=box.getBoundingClientRect();if(!(q.height>0))return;const H=window.innerHeight||0,h=q.height;
+      const bs=[...document.querySelectorAll('button,[role=button]')].filter(b=>!box.contains(b)&&!(b.closest&&b.closest('.cpm-nav-bar')));
+      const conta=(t,bt,piccoli)=>bs.filter(b=>{const r=b.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;if(!piccoli&&r.width<60)return false;return r.left<q.right&&r.right>q.left&&r.top<bt&&r.bottom>t;}).length;
+      const nB=conta(H-basso-h,H-basso,true),nT=conta(14,14+h,false);const v=nB>0&&nT<nB;setSu(x=>x===v?x:v);
+      try{window.__CPM_T1937={su:v,nB,nT,msg:chiave.slice(0,40)};}catch(_e){}}catch(_e){}};
+    misura();const sc=document.querySelector('.cpm-scroll');const on=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(misura);};
+    if(sc)sc.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);const iv=setInterval(misura,500);
+    return()=>{cancelAnimationFrame(raf);clearInterval(iv);if(sc)sc.removeEventListener('scroll',on);window.removeEventListener('resize',on);};},[alto,basso,chiave]);
+  const alt=alto||su;
+  return(<div ref={ref} data-cpm="toast-posto" data-su1937={su?"1":undefined} style={{position:"fixed",left:0,right:0,...(alt?{top:"calc(14px + env(safe-area-inset-top, 0px))"}:{bottom:calc?"calc(96px + env(safe-area-inset-bottom, 0px))":basso+"px"}),zIndex:9999,pointerEvents:"none",display:"flex",justifyContent:"center",padding:"0 16px"}}>{children}</div>);}
 /* [PO-302 · grafica V2, tappa 1] I MATTONI DELLA V2: numeri in carattere TV, anello conico, forma V/N/P, ritratto e
    figurina con cornice. Solo presentazione: leggono i dati gia' nel salvataggio, nessun campo nuovo.
    Cornice: il gioco non aveva una regola oro/argento per l'eroe; scelta prudente (consegna PO-302): ORO da OVR 85, ARGENTO sotto. */
