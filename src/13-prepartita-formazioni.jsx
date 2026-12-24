@@ -1138,11 +1138,19 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
        (Indietro a sinistra, giornata sotto il titolo). Guardiano npm run formazioni-339. */
     const _g339=!(typeof window!=='undefined'&&window.__CPM_NO_G339);
     const Pannello=({team,rr,kit})=>(<Card style={{padding:0,overflow:"hidden"}}>
-      <div style={{display:"flex",alignItems:"center",gap:SP.sm,padding:`${SP.sm}px ${SP.md}px`}}>
+      {/* [giro 2010 / PO-2237 «la grafica della partita come una vera diretta»] LA TESTATA DI OGNI FORMAZIONE COME IN TV: fascia nel colore del club
+          (secondo colore sul bordo, giro 1985), stemma al posto del pallino, nome in maiuscolo; il pallino della maglia resta accanto al modulo.
+          Stessa altezza di prima (stemma 20 px dentro la riga). Rosso __CPM_NO_G2010 = testata di prima. */}
+      {(typeof window!=="undefined"&&window.__CPM_NO_G2010)||!(team&&(team.c||team.col))?(<div style={{display:"flex",alignItems:"center",gap:SP.sm,padding:`${SP.sm}px ${SP.md}px`}}>
         <span style={{width:10,height:10,borderRadius:"50%",background:kit,flexShrink:0,boxShadow:"0 0 0 1px "+TH.cardBorder}}/>
         <NomeSquadra182 as="span" team={team} style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text,flex:1,minWidth:0}}/>
         <span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,background:TH.surface2,borderRadius:RAD.pill,padding:"2px 8px"}}>{_fmtOf(rr)}</span>
-      </div>
+      </div>):(()=>{const _c=team.c||team.col;const _k=inkSu945(_c);return(<div data-cpm="formaz2010" style={{display:"flex",alignItems:"center",gap:SP.sm,padding:`${SP.sm-2}px ${SP.md}px`,background:_c,color:_k,...bordoStriscia1985(_c,team.c2||team.col2)}}>
+        <TeamBadge team={team} size={20}/>
+        <NomeSquadra182 as="span" team={team} style={{fontSize:FS.small,fontWeight:FW.black,color:_k,flex:1,minWidth:0,textTransform:"uppercase",letterSpacing:.5,fontFamily:FONT_TV}}/>
+        <span title="Maglia" style={{width:10,height:10,borderRadius:"50%",background:kit,flexShrink:0,boxShadow:"0 0 0 1.5px "+_k}}/>
+        <span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TINTE.testo,background:"rgba(9,12,20,0.72)",borderRadius:RAD.pill,padding:"2px 8px"}}>{_fmtOf(rr)}</span>
+      </div>);})()}
       <div style={{background:"repeating-linear-gradient(0deg,#2c6a2f 0 22px,#2f7334 22px 44px)",padding:_c24?"4px 2px 5px":"8px 2px 10px"}}>
         {rosterRows(rr).map((row,ri)=>(
           <div key={ri} style={{display:"flex",justifyContent:"center",gap:3,flexWrap:"wrap",marginBottom:_c24?0:2,padding:gap204?`${Math.floor(gap204/2)}px 0 ${Math.ceil(gap204/2)}px`:0}}>

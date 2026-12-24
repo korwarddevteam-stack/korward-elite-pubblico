@@ -89,3 +89,22 @@ La sonda `sparisce-1889` conta i corpi che erano disegnati al fotogramma prima, 
 - punizione-1272 verde (16 e 19 corpi disegnati, barriera 4/4).
 - budget-1631, con e senza la correzione sulla stessa macchina: chiamate di disegno e triangoli uguali entro il 5% in tutte le 12 misure. Il guardiano è rosso in tutti e due i bracci (24 sfori senza la correzione, 17 con) per i tempi JS: col processore rallentato 4 volte questa macchina fa 45-120 ms contro una base di 47-54. Non è un effetto della correzione.
 - Gate PASS 14/14, fingerprint 00001505.
+
+# Giro 1890 / PO-2117 — il pallone dell'incornata del compagno parte dalla fronte
+
+## Misura
+Ho aggiunto a `misura-1887` il campo «ph», che porta la distanza fra l'osso della testa del corpo disegnato e il pallone, più le due quote. L'ho girato su 30 cross d'assist riusciti, con 7 secondi per scena.
+- In 13 scene su 13 con l'incornata di un compagno, al distacco la testa era a 0,65-0,75 u dal pallone. Il pallone restava fermo a quota 1,57, 0,6 u davanti al corpo logico, mentre la clip di testa alzava la fronte fino a 1,74-1,9: il pallone partiva dal mento. Si vede bene nelle foto ravvicinate di lato (gi46, gi100).
+- Metà dello scarto in quota non veniva dalla sospensione: il richiamo a terra («y rest 0.22», src/12 ~10028) lavorava anche durante la sospensione e abbassava il pallone da 1,9 a 1,57 a ogni fotogramma. L'ho trovato mettendo un setter sulla quota del pallone, con un gancio solo per la prova, poi tolto.
+
+## Correzione
+`src/12-three-match-view.jsx`, sospensione dell'incornata (`_cgHold`). Col corpo disegnato il pallone segue la fronte: l'osso della testa, che sta alla base del cranio, +0,14 in alto e +0,18 nella direzione in cui il compagno guarda. In quel fotogramma il richiamo a terra non lo tocca (`_pin1890` sul contatore `_fr295`). Il calcio basso del giro 364 resta com'era. Rosso `__CPM_NO_G1890`.
+
+## Esito
+- Guardiano `npm run testa-fronte-1890` (6 scene): verde con 0,34-0,44 u al distacco e pallone 0,07-0,15 sopra l'osso della testa; il rosso sta a 0,67-0,72 u in 6 scene su 6.
+- testa-380 verde 6/6 e il suo braccio rosso boccia 6 scene. testa-vuoto-1886 verde.
+
+## Visto e non fatto
+- (Ritirato.) Avevo scritto che in 3 scene su 6 il pallone si staccava prima del salto. Era lo strumento: il guardiano cercava il distacco come «passo del pallone oltre 0,25 u», e col pallone attaccato alla fronte quel passo lo fa anche il corpo che avanza. Ora il distacco è il fotogramma dopo il quale la distanza dalla testa cresce di oltre 0,3 u: in 6 scene su 6 il pallone parte con la testa a 1,73-1,79, cioè in cima al salto. Guardiano rifatto: verde e rosso come prima.
+- Nei cross gi50 un difensore avversario fa la clip di testa col pallone che cade a 1,2-1,9 u da lui. Non è un compagno e non l'ho toccato.
+- Gate PASS 14/14, fingerprint 00001505.

@@ -484,6 +484,24 @@ const AGENT_CHECKIN_OPTS=[
   {id:"guardo", label:"Credo sia il momento di guardarci intorno.",    eff:{rapport:2,nota:"esplora",task:"cerca_offerte"}},
   {id:"via",    label:"Voglio cambiare completamente aria.",           eff:{rapport:1,morale:-2,nota:"partire",task:"cerca_offerte",listed:true}},
 ];
+/* [giro 2057 · PO-2284, coordinatore 24/12 «eventi e dialoghi fuori dal campo su tre stagioni»] MISURATO (carriera vera di 3 stagioni,
+   misura-racconti-1480 + misura-ripetizioni-1981): il confronto col procuratore torna 5 volte e le quattro risposte (e le sue
+   repliche) erano identiche ogni volta. Ora ruotano con l'apertura del giro 1981 (stesso indice), stesso senso e stessi effetti:
+   la scelta resta la stessa, cambia come la dici. La prima forma della risposta «felice» comincia sempre con «Sto benissimo qui.».
+   Rosso __CPM_NO_G2057. */
+const ALT_OPTS2057={
+  felice:["Sto benissimo qui.","Sto benissimo qui. Non cambierei niente.","Sto benissimo qui. Mi sento a casa.","Sto benissimo qui. Per me si resta."],
+  ruolo:["Sto bene, ma vorrei sentirmi più importante.","Mi trovo bene, però voglio contare di più.","Qui sto bene, ma mi manca un ruolo più centrale.","Va bene così, ma vorrei pesare di più in squadra."],
+  guardo:["Credo sia il momento di guardarci intorno.","Forse è ora di sentire cosa c'è in giro.","Non chiudo nessuna porta: guardiamoci intorno.","Vediamo chi si fa avanti, senza fretta."],
+  via:["Voglio cambiare completamente aria.","Ho bisogno di andare via, di ripartire altrove.","È ora di cambiare squadra, senza dubbi.","Voglio una piazza nuova, il prima possibile."],
+};
+const ALT_REPLY2057={
+  felice:["Mi fa piacere sentirlo. Allora non ho fretta di muovermi: si costruisce da qui.","Bene così. Teniamo la barra dritta e facciamo crescere il tuo valore qui.","È la risposta che speravo. Resto vigile, ma niente telefonate per ora.","Allora si lavora qui. Se cambia qualcosa, me lo dici tu per primo."],
+  ruolo:["Questo è un discorso che posso fare io, e lo farò. Il campo devi guadagnartelo, ma qualcuno deve anche ricordarglielo.","Ne parlo io con la società. Tu continua a dare tutto in allenamento: il resto lo porto io sul tavolo.","Lo farò presente, con i modi giusti. Lo spazio si conquista, ma va anche chiesto.","Ci penso io a farlo sapere. Tu fatti trovare pronto quando arriva l'occasione."],
+  guardo:["Va bene. Giro il tuo nome con discrezione e vediamo chi si muove — senza forzare niente.","D'accordo. Qualche telefonata discreta e vediamo che aria tira.","Ricevuto. Ascolto il mercato in silenzio e ti porto solo cose serie.","Va bene: comincio a sondare, senza far rumore."],
+  via:["Ricevuto. Da adesso lavoro perché tu abbia una scelta vera davanti, non la prima che capita.","Chiaro. Mi muovo da subito, ma voglio portarti una destinazione giusta, non una qualsiasi.","Capito. Da oggi cerco la strada per farti partire, e bene.","D'accordo. Lavoro per portarti via, ma alle condizioni giuste."],
+};
+function agentReply2057(id,p,ag){try{if(typeof window!=="undefined"&&window.__CPM_NO_G2057)return AGENT_CHECKIN_REPLY[id];const q=agentCheckinAsk(p,ag);const L=ALT_REPLY2057[id];return (L&&L[(q.n2057|0)%L.length])||AGENT_CHECKIN_REPLY[id];}catch(_e){return AGENT_CHECKIN_REPLY[id];}}
 const AGENT_CHECKIN_REPLY={
   felice:"Mi fa piacere sentirlo. Allora non ho fretta di muovermi: si costruisce da qui.",
   ruolo:"Questo è un discorso che posso fare io, e lo farò. Il campo devi guadagnartelo, ma qualcuno deve anche ricordarglielo.",
@@ -519,8 +537,14 @@ function agentCheckinAsk(p,ag){
   const _n1981=(typeof window!=="undefined"&&window.__CPM_NO_G1981)?0:(((_p.season||1)-1)*3+Math.floor((_p.week||1)/13)+((typeof hashStr==="function")?Math.abs(hashStr(String((a&&a.name)||"ag"))):0))%4;
   const _AP1981=["Abbiamo fatto parecchia strada negli ultimi mesi.","Volevo fare il punto con te, con calma.","Ci sentiamo spesso, ma oggi voglio parlarti per bene.","Prima di fare qualsiasi telefonata voglio sentire te."];
   const _DO1981=["Dimmi sinceramente: sei felice qui?","Parliamoci chiaro: qui stai bene?","Te lo chiedo senza giri di parole: sei contento qui?","Una domanda sola, e voglio la verità: qui ti trovi bene?"];
+  /* [giro 2057] anche la lettura del procuratore ha piu' forme per lo stesso tema (stipendio: 4 volte identica in 3 stagioni) */
+  if(!(typeof window!=="undefined"&&window.__CPM_NO_G2057)){const LT={
+    "Il tuo contratto non rispecchia più il giocatore che sei diventato.":["Il tuo contratto non rispecchia più il giocatore che sei diventato.","Guadagni come il giocatore di due anni fa: non sei più quello.","Il tuo ingaggio è rimasto indietro rispetto a quello che dai in campo.","Sul contratto sei sottovalutato, e lo sanno tutti."],
+    "Ti vedo bene, e la squadra gira. Non avrei fretta di muovermi.":["Ti vedo bene, e la squadra gira. Non avrei fretta di muovermi.","Le cose vanno bene, a te e alla squadra: non c'è motivo di correre.","Stai facendo bene e il gruppo ti segue. Io starei tranquillo.","Il momento è buono, per te e per il club. Nessuna fretta."],
+    "Ti seguo da un po' e volevo sentire la tua, prima di muovermi.":["Ti seguo da un po' e volevo sentire la tua, prima di muovermi.","Prima di qualsiasi mossa voglio capire cosa pensi tu.","Non faccio niente senza sentirti: dimmi tu come la vedi.","Ho delle idee, ma prima voglio la tua opinione."]};
+    const _L=LT[lettura];if(_L)lettura=_L[_n1981%_L.length];}
   return{apertura:_AP1981[_n1981],ricordo,lettura,
-    domanda:_DO1981[_n1981],opzioni:AGENT_CHECKIN_OPTS,temi:adv.temi};
+    domanda:_DO1981[_n1981],opzioni:(typeof window!=="undefined"&&window.__CPM_NO_G2057)?AGENT_CHECKIN_OPTS:AGENT_CHECKIN_OPTS.map(o=>({...o,label:(ALT_OPTS2057[o.id]||[o.label])[_n1981%((ALT_OPTS2057[o.id]||[1]).length)]||o.label})),n2057:_n1981,temi:adv.temi};
 }
 
 /* L'esito, puro: dalla scelta ai campi da scrivere. Chi chiama applica — cosi' la regola e'
@@ -539,7 +563,7 @@ function agentCheckinApply(p,optId){
   return out;
 }
 if(typeof window!=='undefined'){window.agentCheckinDue=agentCheckinDue;window.agentCheckinAsk=agentCheckinAsk;
-  window.agentCheckinApply=agentCheckinApply;window.AGENT_CHECKIN_OPTS=AGENT_CHECKIN_OPTS;window.AGENT_CHECKIN_REPLY=AGENT_CHECKIN_REPLY;}
+  window.agentCheckinApply=agentCheckinApply;window.AGENT_CHECKIN_OPTS=AGENT_CHECKIN_OPTS;window.AGENT_CHECKIN_REPLY=AGENT_CHECKIN_REPLY;window.agentReply2057=agentReply2057;}
 
 /* [Voce nuova · richiesta PO 14/12 «All'agente devo poter chiedere se fattibile di andare a giocare nella squadra del cuore» + 11/12
    «potrebbe essere interessante anche mettere voglio fare un'esperienza all'estero, se sì dove, prova a cercarmi qualche squadra»]
