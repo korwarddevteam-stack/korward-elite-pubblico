@@ -841,7 +841,7 @@ function _applauso1582(root,w,t,ph){try{if(!(w>0))return 0;const PB=_ossa1025(ro
    l'avambraccio e le dita si chiudono (pugno) o restano distese, piegate attorno all'asse del palmo misurato sulle ossa della mano.
    Mano e dita si disfano in testa al fotogramma (_dis1583), omero e avambraccio con _dis1025. Rosso __CPM_NO_G1583. */
 let _w1583=null;
-function _dis1583(root){try{const L=root&&root.userData&&root.userData.c1583;if(!L)return;for(const o of L){if(o.b.quaternion.equals(o.qo))o.b.quaternion.copy(o.qi);}L.length=0;}catch(_e){}}
+function _dis1583(root){try{const L=root&&root.userData&&root.userData.c1583;if(!L)return;for(const o of L){if(o.p){if(o.p.position.equals(o.po))o.p.position.copy(o.pi);continue;}if(o.b.quaternion.equals(o.qo))o.b.quaternion.copy(o.qi);}L.length=0;}catch(_e){}}
 function _mano1583(root,lato,fa,curl,w){try{const T=THREE,W=_w1583;const u=root.userData;const K='m1583'+lato;let M=u[K];
   if(!M||!M.vis||!M.vis.visible){M=null;root.traverse(o=>{if(M||!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const B={vis:o};for(const b of o.skeleton.bones)B[b.name]=b;
       if(B['hand_'+lato]&&B['middle_01_'+lato])M={vis:o,H:B['hand_'+lato],d:[['index','middle','ring','pinky'].map(f=>[1,2,3].map(k=>B[f+'_0'+k+'_'+lato]).filter(Boolean)),[2,3].map(k=>B['thumb_0'+k+'_'+lato]).filter(Boolean)],
@@ -969,6 +969,9 @@ function _impugna1711(root,lato,G,A,N,r,w,polo,key,piatto,curva,dt){try{const T=
    la coppa passa la quota delle spalle la presa si gira (dal tratto verticale del manico a quello basso) e il freno del 1713 rallentava omero e
    gomito: per 0,2 s la coppa saliva da sola, dieci centimetri sopra le dita del capitano. Ora si raccorda la PRESA e non il braccio: dal momento del
    cambio, per 0,35 s, il palmo resta sul manico e intorno a quel punto girano mano, gomito e dita. Rosso __CPM_NO_G1714 (= 1713). */
+/* [giro 1715 · PO-1942] CON LA COPPA IN ALTO LE SPALLE NON SI ALLARGANO. MISURATO (spalle-146, scena premiazione): alzando il trofeo la clavicola puntava
+   quasi tutta di lato e le spalle dell'eroe erano 2,63 volte le anche contro 2,35 nelle altre scene. Alzando le braccia la spalla sale e va indietro. Rosso __CPM_NO_G1715. */
+const _g1715=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1715);
 const _g1714=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1714);
 function _cambio1714(root,lato,key,q,po,dt){const u=root.userData,K='s1714'+lato,S=u[K]||(u[K]={q:new THREE.Quaternion(),po:new THREE.Vector3(),dq:new THREE.Quaternion(),dp:new THREE.Vector3(),t:1,key:null,da:null,fr:-9});
   const now=performance.now();if(S.key!==key&&S.key&&now-S.fr<400){S.dq.copy(q).invert().premultiply(S.q);S.dp.subVectors(S.po,po);S.t=0;S.da=S.key;}else if(!S.key||now-S.fr>=400){S.t=1;S.da=null;}
@@ -991,7 +994,8 @@ function _tiene1711(root,w,tg,q,dt){try{if(!(w>0)||!tg)return 0;const PB=_ossa10
     if(alto>0.5){V.N.copy(V.f);if(pi){V.N.set(0,0,1).applyQuaternion(V.q);if(V.N.dot(V.f)<0)V.N.negate();}}/* le dita stese dietro il piatto seguono il piatto, non il busto: prima lo bucavano */
     else{V.A.negate();V.N.copy(V.r).multiplyScalar(-s);}
     const _s14=_g1714()&&root.userData['s1714'+lato],_e14=_s14&&_s14.key&&performance.now()-_s14.fr<400?((_s14.key.slice(-1)==='A')===(alto>0.5)?(_s14.e==null?1:_s14.e):0):1,_wc=alto>0.5?_e14:1-_e14;/* la spalla sale col cambio, non prima */
-    if(B.C&&_wc>0.01&&typeof _clav1031==='function'){B.C.getWorldPosition(V.a);V.po.copy(V.r).multiplyScalar(s*0.88).addScaledVector(V.up,0.47).normalize().multiplyScalar(0.2).add(V.a);_clav1031(B,V.po,w*0.6*_wc);}
+    if(B.C&&_wc>0.01&&typeof _clav1031==='function'){B.C.getWorldPosition(V.a);if(_g1715())V.po.copy(V.r).multiplyScalar(s*0.66).addScaledVector(V.up,0.38).addScaledVector(V.f,-0.50);else V.po.copy(V.r).multiplyScalar(s*0.88).addScaledVector(V.up,0.47);V.po.normalize().multiplyScalar(0.2).add(V.a);_clav1031(B,V.po,w*0.6*_wc);
+      if(_g1715()){const L=root.userData.c1583||(root.userData.c1583=[]),o={p:B.U,pi:B.U.position.clone()};B.U.position.multiplyScalar(1-0.04*w*_wc);o.po=B.U.position.clone();L.push(o);B.U.updateMatrixWorld(true);}}
     V.po.copy(V.r).multiplyScalar(s).addScaledVector(V.up,alto>0.5?-0.3:-1).addScaledVector(V.f,alto>0.5?0.25:-0.1);
     n+=_impugna1711(root,lato,V.G,V.A,V.N,r,w,V.po,(k||'cup')+(alto>0.5?'A':'B'),pi,pi?null:()=>{const L=[];for(let i=0;i<=14;i++){const p=new T.Vector3(),v=new T.Vector3();_punto1711(k,i*0.05,p,v);p.x*=sx;L.push(p.multiplyScalar(sc).applyQuaternion(V.q).add(V.c));}return L;},dt);}
   return n;}catch(_e){if(typeof window!=='undefined')window.__CPM_E1711=String(_e&&_e.stack||_e);return 0;}}
@@ -7152,7 +7156,7 @@ function ThreeMatchView(props){
     _t714('montaggio-fine');
     const loop=()=>{
       sr.current.raf=requestAnimationFrame(loop);
-      if(_l1713.length)_dis1713();/* [giro 1713] prima di ogni altra posa */
+      if(_l1713.length)_dis1713();if(_g1715()&&glbAvatars)for(const _a of glbAvatars)if(_a&&_a._ik1711){const _r=_a.visualRoot||_a.root;if(_r){_dis1583(_r);_dis1025(_r);}_a._ik1711=0;}/* [giro 1715] la presa si disfa PRIMA di clip e regola delle spalle: a clip ferma la regola prendeva per posa della clip la spalla gia' spostata, e la allargava a ogni fotogramma *//* [giro 1713] prima di ogni altra posa */
       if(propsRef.current&&propsRef.current.pre714){last=performance.now();return;}/* [giro 714 PO-936] scena preparata sulle formazioni: montata e compilata, ma il giro di disegno resta fermo finche' non si entra in campo */
       if(_G219){try{const _t219=window.__CPM_TOCCO219;if(_t219&&(_t219.n>0||_t219.tieni)&&performance.now()<_t219.fino){if(_t219.n>0)_t219.n--;window.__CPM_SALTI219=(window.__CPM_SALTI219|0)+1;return;}}catch(_e219){}if(_pend219())return;}
       {const _K96=sr.current._k96;if(_K96&&_K96.on){try{camera.quaternion.copy(_K96.q);if(camera.fov!==_K96.fov){camera.fov=_K96.fov;camera.updateProjectionMatrix();}camera.updateMatrixWorld(true);}catch(_e){}_K96.on=0;}}/* [giro 96a] la regia riparte dalla SUA camera: la correzione del quadro (vedi «QUADRO DELL'EROE») vale solo per il fotogramma disegnato */
