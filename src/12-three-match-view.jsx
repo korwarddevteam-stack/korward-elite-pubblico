@@ -6088,6 +6088,11 @@ function ThreeMatchView(props){
        premiazione la coppa era alta 0,71 m e LARGA 0,73 (coppa panciuta, una spalla intera), l'internazionale 0,83 x 0,80, il piatto 0,61:
        in mano al compagno davanti alla camera copriva il busto. Le coppe vere stanno fra 0,5 e 0,75 m e sono molto piu' strette. Ora tutte
        x0,78: coppa 0,56 m (0,30 dell'eroe), internazionale 0,65, piatto 0,47. Presa, mani e fondo si leggono gia' dalla scala. Rosso __CPM_NO_G1161. */
+    /* [giro 1750] la coppa cesellata coi riflessi al posto del cono: i cilindri restano come sagoma (rosso __CPM_NO_G1750) */
+    const _hc1750=(propsRef.current||{}).heroClub||{},_nas1750=[_hc1750.c||'#c8102e',_hc1750.c2||'#f4f4f4'];
+    const _env1750=riflessi1750('stadio',true),_oro1750=_env1750?metallo1750({env:_env1750,colore:ORO1750,lin:true,forza:FORZA1750.premio,emi:0x140a00}):null;
+    if(_oro1750)try{sagoma1750(trophyGrp.children.slice());const _c=coppa1750({tipo:'cup',mat:_oro1750,env:_env1750,srgb:true,lin:true,nastri:_nas1750});_c.userData.k1750='cup';trophyGrp.add(_c);trophyGrp._c1750=_c;
+      _goldMat.envMap=_env1750;_goldMat.envMapIntensity=1.2;_goldMat.color.setHex(ORO1750).convertSRGBToLinear();_goldMat.emissive.setHex(0x140a00);_goldMat.needsUpdate=true;}catch(_e1750){try{console.warn('[CPM-1750]',_e1750&&_e1750.message);}catch(_e){}}
     trophyGrp.scale.setScalar(0.62*_K1161());trophyGrp.visible=false;trophyGrp.position.y=-50;scene.add(trophyGrp);
     /* [giro 376 PO-647] base del trofeo = vertice visibile piu' basso, nel riferimento del gruppo senza scala (una volta per tipo di trofeo).
        _low376: lo stesso punto nel mondo, solo per il testimone del collaudo. */
@@ -14724,11 +14729,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                    PO. Ora il piatto sta a y=0.14: nel punto in cui le mani lo stringono. */
                 const _pl=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.07,24),_goldMat);_pl.rotation.x=Math.PI/2;_pl.position.y=0.14;_ex.add(_pl);
                 const _rim=new THREE.Mesh(new THREE.TorusGeometry(0.55,0.05,10,26),_goldMat);_rim.position.y=0.14;_ex.add(_rim);
-                const _hub=new THREE.Mesh(new THREE.SphereGeometry(0.16,12,9),_goldMat);_hub.position.set(0,0.14,0.06);_ex.add(_hub);}
+                const _hub=new THREE.Mesh(new THREE.SphereGeometry(0.16,12,9),_goldMat);_hub.position.set(0,0.14,0.06);_ex.add(_hub);
+                if(_oro1750){sagoma1750([_pl,_rim,_hub]);const _p=piatto1750({mat:metallo1750({env:_env1750,colore:ORO1750,lin:true,forza:FORZA1750.premio,emi:0x140a00,rug:0.24}),srgb:true});_p.position.y=0.14;_ex.add(_p);}}
               else if(_ck422==="int"){trophyGrp.scale.setScalar(0.68*_K1161());/* [collaudo PO nazionale «la coppa e' enorme»] 0,8 era il trofeo piu' grosso di tutti: resta il maggiore (0,62 standard) ma da sollevare, non da abitare */
                 /* [7.474.0] l'estremo superiore di queste orecchie stava a y=1,35, cioe' SOPRA il bordo della coppa (1,25): un manico agganciato al vuoto. Rientrate sul profilo, silhouette larga conservata. */
                 const _earL=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.06,10,18,Math.PI),_goldMat);_earL.position.set(-0.30,0.98,0);_earL.rotation.z=Math.PI/2;_ex.add(_earL);
-                const _earR=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.06,10,18,Math.PI),_goldMat);_earR.position.set(0.30,0.98,0);_earR.rotation.z=-Math.PI/2;_ex.add(_earR);}
+                const _earR=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.06,10,18,Math.PI),_goldMat);_earR.position.set(0.30,0.98,0);_earR.rotation.z=-Math.PI/2;_ex.add(_earR);
+                if(_oro1750){sagoma1750([_earL,_earR]);if(trophyGrp._c1750)trophyGrp._c1750.visible=false;_ex.add(coppa1750({tipo:'int',mat:_oro1750,env:_env1750,srgb:true,lin:true,nastri:_nas1750}));}}
             }catch(_e425){}
             /* il MISTER: costruito pigro alla prima cerimonia — abito scuro, corporatura civile */
             /* [7.429.0 collaudo PO «premiazione con mister che e' un burattino»] il primo mister era un
