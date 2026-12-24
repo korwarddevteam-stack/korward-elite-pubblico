@@ -24,3 +24,5 @@ Non provato sul telefono.
 - **mani-riflesso-1682:** verde invariato, il braccio rosso scendeva a mediana 0,54 (soglia 0,55): stessa geometria fissata nei due bracci, soglie invariate.
 - **Rossi che ci sono anche senza questi giri** (rifatti con gli interruttori spenti): `portiere-1200` (nessun fotogramma con la parata stretta, coi giri 2027-2031 spenti) e `portiere-252` (gi13: portiere mai avanzato, x 47,4, col 2031 spento).
 
+- `portiere-223` (gi17 «Tiro a giro» sul palo, portiere fermo): intermittente anche col 2031 spento (1 corsa su 2). `portiere-265`: rientri provocati non giudicati sul banco, gia' intermittente sulla base.
+- Unione con main 7.999.691: conflitto nell'arrivo del tuffo (giro 2001, la clip non salta) con la delusione del 2028. Tenuti tutti e due: la delusione rallenta la clip solo quando il raccordo del 2001 e' finito.

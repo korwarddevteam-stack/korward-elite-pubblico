@@ -9,14 +9,15 @@ if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH 
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
 const fail = [];
 const src = n => fs.readFileSync(new URL('../../src/' + fs.readdirSync(new URL('../../src/', import.meta.url)).find(f => f.startsWith(n)), import.meta.url), 'utf8');
-const s18 = src('18-');
+const s18 = src('18-'), s16 = src('16-');
+if (!s16.includes('Stagione senza premi individuali')) fail.push('C: «premi andati ad altri» con una forma sola (giro 2064)');
 if ((s18.match(/assist tuoi nelle ultime gare/g) || []).length < 3) fail.push('C: assist «cena» con una forma sola');
 for (const t of ['Terza partita di fila a secco', 'Tre gare senza gol e la piazza', 'il digiuno è finito']) if (!s18.includes(t)) fail.push('C: «La piazza mormora» / «La risposta del campo» senza la forma «' + t + '» (giro 2060)');
 if (!s18.includes('agentReply2057(_ci377Sel,player,player.agent)')) fail.push('C: la replica del procuratore non passa da agentReply2057');
 const srv = await startServer(); const port = srv.address().port; const br = await launchBrowser();
 async function braccio(rosso) {
   const page = await br.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(r => { window.__CPM_GLB = false; if (r) { window.__CPM_NO_G2057 = 1; window.__CPM_NO_G2058 = 1; } }, rosso);
+  await page.addInitScript(r => { window.__CPM_GLB = false; if (r) { window.__CPM_NO_G2057 = 1; window.__CPM_NO_G2058 = 1; window.__CPM_NO_G2064 = 1; } }, rosso);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => typeof agentCheckinAsk === 'function' && typeof rehab1481 === 'function', null, { timeout: 90000 }); await sleep(300);
   const r = await page.evaluate(() => {
@@ -30,7 +31,8 @@ async function braccio(rosso) {
     }
     const ef = new Set(), tx = new Set();
     for (let sem = 0; sem < 12; sem++) for (const [t, w] of [['contusione', 1], ['stiramento', 1]]) { const x = rehab1481(t, w, w, sem); tx.add(t + x.txt); ef.add(t + JSON.stringify(x.ef)); }
-    return { lab: lab.size, rep: rep.size, ids: [...ids].sort().join(','), felice, tx: tx.size, ef: ef.size };
+    const lungo = new Set(); for (let w = 2; w <= 13; w++) lungo.add(rehab1481('distorsione', w, 14).txt.replace(/\d+ settiman[ae]/, 'N'));
+    return { lungo: lungo.size, lab: lab.size, rep: rep.size, ids: [...ids].sort().join(','), felice, tx: tx.size, ef: ef.size };
   });
   await page.close(); return r;
 }
@@ -41,8 +43,9 @@ if (V.lab < 8) fail.push('A: risposte al procuratore con poche forme: ' + V.lab)
 if (V.rep < 2) fail.push('A: replica del procuratore sempre uguale');
 if (V.felice.some(t => !t.includes('Sto benissimo qui.'))) fail.push('A: forma «felice» senza «Sto benissimo qui.»');
 if (V.tx < 5) fail.push('B: riabilitazione con poche forme: ' + V.tx);
+if (V.lungo < 7) fail.push('D: infortunio lungo con poche forme: ' + V.lungo);
 if (V.ef !== 2) fail.push('B: gli effetti della riabilitazione cambiano con la forma');
-if (R.lab !== 4 || R.rep !== 1 || R.tx !== 2) fail.push('rosso: col rosso i testi dovevano tornare quelli di prima ' + JSON.stringify(R));
+if (R.lungo >= V.lungo || R.lab !== 4 || R.rep !== 1 || R.tx !== 2) fail.push('rosso: col rosso i testi dovevano tornare quelli di prima ' + JSON.stringify(R));
 await br.close(); srv.close();
 if (fail.length) { console.log('❌ testi-2057\n - ' + fail.join('\n - ')); process.exit(1); }
 console.log('✅ testi-2057: procuratore e riabilitazione con più forme, stessi effetti; rosso torna al testo unico');

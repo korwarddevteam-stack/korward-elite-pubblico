@@ -2953,7 +2953,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
        porta anche i gol del motore (tabellino e registro) e quelli del tabellone, e la ripresa li rimette al loro posto. Rosso
        __CPM_NO_G117B (istantanea com'era, ripresa com'era). */
     const _g117Snap=()=>{try{if(typeof window!=="undefined"&&window.__CPM_NO_G117B)return null;const M=motoreRef.current;const T=M&&M.tabellino?M.tabellino():null;const S=M&&M._S;
-      return{tab:T&&T.home&&T.away?{home:T.home.gol|0,away:T.away.gol|0,ah:T.home.assist|0,aa:T.away.assist|0}:null,log:((S&&S._golLog)||[]).slice(0,30),
+      const _num2067=o=>{const r={};if(o)for(const k in o){const v=o[k];if(typeof v==="number"&&isFinite(v))r[k]=v;}return r;};/* [giro 2067 · PO-2294] tutte le statistiche di squadra, non solo i gol */
+      return{tab:T&&T.home&&T.away?{home:T.home.gol|0,away:T.away.gol|0,ah:T.home.assist|0,aa:T.away.assist|0}:null,st2067:(T&&T.home&&T.away&&!(typeof window!=="undefined"&&window.__CPM_NO_G2067))?{home:_num2067(T.home),away:_num2067(T.away)}:null,log:((S&&S._golLog)||[]).slice(0,30),
         ev:(typeof MATCH_EV!=="undefined"?MATCH_EV:[]).filter(e=>e&&e.ev==="goal").slice(0,30).map(e=>({min:e.min|0,side:e.side,src:e.src||null}))};}catch(_e){return null;}};
     const _snap=()=>{try{const ph=phaseRef.current,ck=clockRef.current|0;
       const live=(ph==="playing"||ph==="hl_intro"||ph==="hl_move"||ph==="hl_choose"||ph==="hl_result");
@@ -7664,7 +7665,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
               if(_S7&&_S7.tab){_S7.tab.home.gol=(_S7.tab.home.gol|0)+_h7;_S7.tab.away.gol=(_S7.tab.away.gol|0)+_a7;if(_g7&&_g7.tab){_S7.tab.home.assist=(_S7.tab.home.assist|0)+(_g7.tab.ah|0);_S7.tab.away.assist=(_S7.tab.away.assist|0)+(_g7.tab.aa|0);}
                 const _L7=(_g7&&Array.isArray(_g7.log)&&_g7.log.length)?_g7.log.map(x=>({...x,ripresa:true})):[].concat(Array.from({length:_h7},()=>({min:_rsClock,lato:"home",scena:false,chi:null,ripresa:true})),Array.from({length:_a7},()=>({min:_rsClock,lato:"away",scena:false,chi:null,ripresa:true})));
                 _S7._golLog=_L7.concat(_S7._golLog||[]);
-                if(_S7.pag)for(const x of _L7){const q=x.chi!=null?_S7.pag[x.chi]:null;if(q)q.gol=(q.gol|0)+1;}}
+                if(_S7.pag)for(const x of _L7){const q=x.chi!=null?_S7.pag[x.chi]:null;if(q)q.gol=(q.gol|0)+1;}
+                /* [giro 2067 · PO-2294] tester distratto: app chiusa al 15' e riaperta, la partita ripartiva al 16' con tiri, tiri in porta,
+                   possesso e xG a zero (il tabellone teneva solo i gol). Ora l'istantanea porta tutte le statistiche di squadra e la ripresa
+                   le rimette nel tabellino del motore nuovo (gol e assist restano quelli del giro 117). Rosso __CPM_NO_G2067. */
+                if(_g7&&_g7.st2067&&!(typeof window!=="undefined"&&window.__CPM_NO_G2067))for(const lato of ["home","away"]){const src=_g7.st2067[lato]||{},dst=_S7.tab[lato];
+                  for(const k in src){if(k==="gol"||k==="assist")continue;if(typeof dst[k]==="number"&&typeof src[k]==="number")dst[k]+=src[k];}}}
               if(typeof MATCH_EV!=="undefined"&&!MATCH_EV.some(e=>e&&e.ev==="goal"&&e.ripresa)){const _E7=(_g7&&Array.isArray(_g7.ev)&&_g7.ev.length)?_g7.ev:[].concat(Array.from({length:_sc7.home|0},()=>({min:_rsClock,side:"home",src:"ripresa"})),Array.from({length:_sc7.away|0},()=>({min:_rsClock,side:"away",src:"ripresa"})));
                 for(const e of _E7)MATCH_EV.unshift({ev:"goal",ts:Date.now(),min:e.min|0,side:e.side,src:e.src||"ripresa",ripresa:true});}
               try{if(typeof window!=="undefined")window.__CPM_G117R={clock:_rsClock,score:{home:_sc7.home|0,away:_sc7.away|0},tab:{home:_h7,away:_a7},daSnap:!!(_g7&&_g7.tab)};}catch(_e){}}}catch(_e117){}
@@ -11346,10 +11352,16 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
          (goal/saved/blocked/post/wide) e il suo fallimento veniva raccontato come una parata. Rosso
          __CPM_NO786. */
       const _flick786=(_cn.variant==="header_flick")&&!(typeof window!=='undefined'&&window.__CPM_NO786);
-      const _di=_flick786?"onetwo":_htp==="cross"?"cross":_htp==="dribble"?"dribble":_htp==="pass"?(_hpp==="THROUGH_BALL"?"through":"onetwo"):_htp==="tackle"?"intercept":"shot";
+      /* [giro 1861 PO-2088, rosso __CPM_NO_G1861, guardiano consegna-1861] LA PUNIZIONE CHE SERVE UN COMPAGNO NON E' UN TIRO. MISURATO (gi51 «In area per
+         l'incornata del compagno», palo): 13 azioni di punizione con premio assist (cross alto, cross basso, giocata corta) prendevano la lente del TIRO:
+         se fallivano finivano «PALO», «parata» o «fuori». Nel 3D il pallone volava verso il compagno, a meta' volo svoltava da solo verso il palo e
+         passava nel piede del portiere. Ora la lente e' quella della consegna, come gia' per lo smistamento di testa (7.786). Riuscita invariata. */
+      const _fk1861=(_htp==="freekick"&&action.rew!=="goal"&&/^freekick_(cross|short)/.test(String(_cn.variant||""))&&!(typeof window!=='undefined'&&window.__CPM_NO_G1861))?(_cn.variant==="freekick_short"?"onetwo":"cross"):null;
+      const _di=_fk1861?_fk1861:_flick786?"onetwo":_htp==="cross"?"cross":_htp==="dribble"?"dribble":_htp==="pass"?(_hpp==="THROUGH_BALL"?"through":"onetwo"):_htp==="tackle"?"intercept":"shot";
       const _neg=["saved","blocked","wide","post","intercepted","out","corner","dispossessed","fouled","win_freekick","overhit","offside","missed","lost","stopped","deflected_out","shielded_out"];
       const _dd=decideExecution(_di,{..._ctx,seed:(_ctx.seed^0x5f3759df)>>>0}).outcome;
-      _outKind=_neg.indexOf(_dd)>=0?_dd:(_di==="dribble"?"dispossessed":(_di==="through"||_di==="onetwo")?"intercepted":_di==="intercept"?"beaten":"saved");/* [7.115.0 audit · fix D4/B1] fallback fuori-whitelist NON più «saved» (parata del portiere) su un fallimento OFFENSIVO al piede: dribbling→dispossessed · passaggio→intercetto (famiglia «murato/fermato», nessun portiere in scena) · difensivo→beaten. «saved» resta solo per tiro/cross (dove il portiere c'è). Coerente col CoherenceCheck (overlay-fam = arc-fam via _missKindNorm) + 3D più corretto (dispossessed/intercepted = perdita possesso, non deflect verso l'area) */
+      _outKind=_neg.indexOf(_dd)>=0?_dd:(_di==="dribble"?"dispossessed":(_di==="through"||_di==="onetwo")?"intercepted":_di==="intercept"?"beaten":_fk1861?"intercepted":"saved");/* [7.115.0 audit · fix D4/B1] fallback fuori-whitelist NON più «saved» (parata del portiere) su un fallimento OFFENSIVO al piede: dribbling→dispossessed · passaggio→intercetto (famiglia «murato/fermato», nessun portiere in scena) · difensivo→beaten. «saved» resta solo per tiro/cross (dove il portiere c'è). Coerente col CoherenceCheck (overlay-fam = arc-fam via _missKindNorm) + 3D più corretto (dispossessed/intercepted = perdita possesso, non deflect verso l'area) */
+      if(_CPM_TEST&&_htp==="freekick"&&action.rew!=="goal"&&typeof window!=='undefined'){try{(window.__CPM_D1861=window.__CPM_D1861||[]).push({lente:_di,tipo:_outKind});}catch(_e){}}/* solo banco (consegna-1861) */
       /* [7.247.0 gi37/38 «troppo distante il tiro»/«non si vede il portiere» — MISURATO: i fail dei TAGLI
          (hlType build) prendevano esiti dalla LENTE-TIRO (_di fallback "shot" → saved/post/wide) e il 3D
          rendeva un tiro da 35m col portiere: una CORSA fallita lontano dalla porta (game <70) è una PALLA
@@ -13526,7 +13538,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                      su fascia oro (come «Fine primo tempo»), ogni fila col suo stemma e la sigla sul colore del club. Rosso __CPM_NO_G2008 = la striscia di prima.
                      Il titolo resta un div foglia figlio del tabellone (lo cercano sonda-214/217); la sigla resta il primo figlio della fila (rigori-1374). */}
                   <div data-cpm="rigori2008-titolo" style={(typeof window!=="undefined"&&window.__CPM_NO_G2008)?{fontSize:FS.caption,letterSpacing:3,color:"#fbbf24",fontWeight:800}:{background:TINTE.oro,color:TINTE.bg,margin:"-12px -10px 6px",padding:"3px 0",fontSize:FS.small,letterSpacing:2,fontWeight:800,fontFamily:FONT_TV}}>⚽ CALCI DI RIGORE</div>
-                  <div className="cpm-num" style={{fontSize:isNarrow?24:30,fontWeight:900,color:"#fff",marginTop:2,textShadow:"0 2px 10px rgba(0,0,0,0.6)"}}>{soState.hs} — {soState.as}</div>
+                  {!(typeof window!=="undefined"&&window.__CPM_NO_G2081)&&<style>{'@media (orientation:landscape) and (max-height:600px){[data-cpm="tabellone214"]{padding:0 8px 4px!important}[data-cpm="tabellone214"] [data-cpm="rigori2008-titolo"]{margin:0 -8px 3px!important;padding:1px 0!important}[data-cpm="rigori2081-ris"]{display:none!important}[data-cpm="pallini1374"]{margin-top:0!important;flex-wrap:nowrap!important}[data-cpm="rigori2081-stato"]{margin-top:2px!important}}'}</style>}{/* [giro 2081 / PO-2308, misura del thread degli schermi] col telefono girato il tabellone dei rigori copriva il 40-48% della tela e la porta (740x360: pali coperti, pallone una volta su due). In orizzontale basso resta una riga: titolo sottile, pallini, stato; il risultato della serie e' gia' grande nella barra («1-1 RIGORI»). Rosso __CPM_NO_G2081 */}
+                  <div data-cpm="rigori2081-ris" className="cpm-num" style={{fontSize:isNarrow?24:30,fontWeight:900,color:"#fff",marginTop:2,textShadow:"0 2px 10px rgba(0,0,0,0.6)"}}>{soState.hs} — {soState.as}</div>
                   <div data-cpm="pallini1374" style={{display:"flex",justifyContent:"center",gap:14,marginTop:6,...((typeof window!=="undefined"&&window.__CPM_NO_G1374)?{}:{flexWrap:"wrap",rowGap:6})}}>{/* [giro 1374 · PO-1601] a 360 col testo grande le due file di pallini (sigla + 7 rigori a testa) erano piu' larghe dello schermo: «SLR» diventava «LR» e gli ultimi pallini ospiti sparivano oltre il bordo. Ora, se non ci stanno su una riga, la seconda squadra va sotto la prima: ogni fila resta intera. Rosso __CPM_NO_G1374 */}
                     {[["H",_dH],["A",_dA]].map(([sd,dd])=>(
                       <div key={sd} style={{display:"flex",alignItems:"center",gap:5}}>
@@ -13538,10 +13551,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       </div>))}
                   </div>
                   {soState.done
-                    ?<div style={{fontSize:isNarrow?17:21,fontWeight:900,color:soState.won?"#4ade80":"#f87171",marginTop:8,textShadow:"0 2px 10px rgba(0,0,0,0.7)"}}>{_finTxt}</div>
-                    :_cur?<div style={{fontSize:FS.small,color:"#fde68a",fontWeight:800,marginTop:7}}>{_cur.hero?"⭐ ":""}{_cur.kicker} sul dischetto…</div>
-                    :_lastRev?<div style={{fontSize:FS.body,fontWeight:900,marginTop:7,color:_lastRev.scored?"#4ade80":"#f87171"}}>{_lastRev.scored?"GOOOL!":( _lastRev.wide?"FUORI!":"PARATO!")}</div>
-                    :<div style={{fontSize:FS.small,color:"rgba(255,255,255,0.8)",fontWeight:700,marginTop:7}}>Si decide tutto dagli undici metri…</div>}
+                    ?<div data-cpm="rigori2081-stato" style={{fontSize:isNarrow?17:21,fontWeight:900,color:soState.won?"#4ade80":"#f87171",marginTop:8,textShadow:"0 2px 10px rgba(0,0,0,0.7)"}}>{_finTxt}</div>
+                    :_cur?<div data-cpm="rigori2081-stato" style={{fontSize:FS.small,color:"#fde68a",fontWeight:800,marginTop:7}}>{_cur.hero?"⭐ ":""}{_cur.kicker} sul dischetto…</div>
+                    :_lastRev?<div data-cpm="rigori2081-stato" style={{fontSize:FS.body,fontWeight:900,marginTop:7,color:_lastRev.scored?"#4ade80":"#f87171"}}>{_lastRev.scored?"GOOOL!":( _lastRev.wide?"FUORI!":"PARATO!")}</div>
+                    :<div data-cpm="rigori2081-stato" style={{fontSize:FS.small,color:"rgba(255,255,255,0.8)",fontWeight:700,marginTop:7}}>Si decide tutto dagli undici metri…</div>}
                 </div>
                 {!soState.done&&<button onClick={skipShootout} data-cpm="salta" style={{position:"absolute",bottom:14,right:14,zIndex:25,padding:_dito292?"13px 18px":"9px 16px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.35)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.small,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>Salta la serie ⏩</button>}
                 </React.Fragment>);})()}
@@ -14699,21 +14712,27 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           </div>
           <div data-scheda200="2" style={_v200(1)}>
           <Sez210 id="post-tabellino" titolo="Il tuo tabellino">
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:6}}>
-            {[{l:"Gol",v:mStats.goals,e:"⚽",c:TH.warning},{l:"Assist",v:mStats.assists,e:"🎯",c:TH.primary},(()=>{/* [7.999.17 collaudo PO: «17 tiri» nel TUO tabellino contro «6/13 tiri in porta» poco sotto] quel 17 erano i tiri della SQUADRA (mxStats). Qui ora i tiri dell'EROE dalla pagella del motore, la stessa fonte del riquadro «in numeri». Rosso __CPM_NO_TIRI17 */let _q17=null;try{if(!(typeof window!=='undefined'&&window.__CPM_NO_TIRI17))_q17=(motoreRef.current&&motoreRef.current.pagelle?motoreRef.current.pagelle():[]).find(x=>x&&x.eroe)||null;}catch(_e){}return _q17?{l:"Tiri",v:_q17.tiri|0,e:"💥",c:TH.accent}:{l:"Tiri squadra",v:mxStats.shots,e:"💥",c:TH.accent};})(),{l:"Poss.",v:((()=>{/* [7.999.136 PO-209 collaudo PO «alcune statistiche sembrano al contrario»: possesso 37% qui e 49% nel tabellino sotto] qui si leggeva lo stato della cronaca (possession), che va per conto suo; il tabellino della gara lo prende dal motore. Ora la stessa fonte. Rosso __CPM_NO_POSS209 */
+          {(()=>{const _no2080=typeof window!=='undefined'&&window.__CPM_NO_G2080;/* [giro 2080] il possesso e' della SQUADRA ed e' gia' nel tabellino della gara (scheda 1): qui restano i numeri dell'eroe. Rosso __CPM_NO_G2080 */
+          const _t2080=[{l:"Gol",v:mStats.goals,e:"⚽",c:TH.warning},{l:"Assist",v:mStats.assists,e:"🎯",c:TH.primary},(()=>{/* [7.999.17 collaudo PO: «17 tiri» nel TUO tabellino contro «6/13 tiri in porta» poco sotto] quel 17 erano i tiri della SQUADRA (mxStats). Qui ora i tiri dell'EROE dalla pagella del motore, la stessa fonte del riquadro «in numeri». Rosso __CPM_NO_TIRI17 */let _q17=null;try{if(!(typeof window!=='undefined'&&window.__CPM_NO_TIRI17))_q17=(motoreRef.current&&motoreRef.current.pagelle?motoreRef.current.pagelle():[]).find(x=>x&&x.eroe)||null;}catch(_e){}return _q17?{l:"Tiri",v:_q17.tiri|0,e:"💥",c:TH.accent}:{l:"Tiri squadra",v:mxStats.shots,e:"💥",c:TH.accent};})(),{l:"Poss.",v:((()=>{/* [7.999.136 PO-209 collaudo PO «alcune statistiche sembrano al contrario»: possesso 37% qui e 49% nel tabellino sotto] qui si leggeva lo stato della cronaca (possession), che va per conto suo; il tabellino della gara lo prende dal motore. Ora la stessa fonte. Rosso __CPM_NO_POSS209 */
               if(!(typeof window!=='undefined'&&window.__CPM_NO_POSS209)){try{const _T=motoreRef.current&&motoreRef.current.tabellino?motoreRef.current.tabellino():null;if(_T&&_T.home&&_T.away){const _v=latiTabellino10(_T,isMatchHome).mine.possesso;if(_v!=null)return _v;}}catch(_e){}}
-              return Math.round(possession);})())+'%',e:"🔵",c:TH.success}].map(s=>(
+              return Math.round(possession);})())+'%',e:"🔵",c:TH.success}].filter(s=>_no2080||s.l!=="Poss.");
+          return(<div data-cpm="tuo2080" style={{display:"grid",gridTemplateColumns:"repeat("+_t2080.length+",1fr)",gap:6}}>
+            {_t2080.map(s=>(
               <Card key={s.l} style={{padding:"8px 4px",textAlign:"center"}}>
                 <div style={{fontSize:FS.body,marginBottom:1}}>{s.e}</div><div className="cpm-num" style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text,lineHeight:1,whiteSpace:"nowrap"}}>{(typeof s.v==="string"&&/%$/.test(s.v)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1144))?<>{s.v.slice(0,-1)}<span style={{fontSize:"0.6em"}}>%</span></>:s.v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{s.l}</div>
               </Card>
             ))}
-          </div>
+          </div>);})()}
           </Sez210>
           </div>
           <div data-scheda200="2" style={_v200(1)}>
           {(()=>{/* [7.110.0 collaudo PO «memorizza a chi ho fatto l'assist e chi mi ha fatto l'assist»] le connessioni della gara */
             const _al=assistLinksRef.current||{given:[],received:[]};const _gv=_al.given||[],_rc=_al.received||[];
             if(!_gv.length&&!_rc.length)return null;
+            /* [giro 2080 / PO-2307 «ogni dato una volta sola»] gli stessi assist, con lo stesso minuto, stanno gia' nei MOMENTI CHIAVE poco sotto
+               («🎯 Assist per Dursun al 5'»): se ogni nome e' gia' li', la sezione non si ripete. Se un nome manca (momenti tagliati), resta. Rosso __CPM_NO_G2080 */
+            if(!(typeof window!=='undefined'&&window.__CPM_NO_G2080)){const _tx=(matchEvents||[]).map(e=>String(e.txt||"").toLowerCase());const _c=x=>{const n=String(x.name||"").toLowerCase();return !!n&&_tx.some(t=>t.includes(n));};if([..._gv,..._rc].every(_c)){try{window.__CPM_CONN2080="nei-momenti";}catch(_e){}return null;}}
+            try{if(typeof window!=='undefined')window.__CPM_CONN2080="mostrata";}catch(_e){}
             /* [giro 386] _st386 (righe affiancate): l'icona passa sulla riga dei nomi, cosi' l'etichetta non va a capo nella colonna stretta */
             const _row=(icon,lbl,arr,col,_st386)=>arr.length?(<div style={{display:"flex",alignItems:"flex-start",gap:8,padding:"7px 9px",background:TH.surface2,borderRadius:RAD.sm,border:`1px solid ${TH.divider}`,marginBottom:6}}>
               {!_st386&&<span style={{fontSize:FS.body,flexShrink:0}}>{icon}</span>}
@@ -14911,8 +14930,14 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   <span style={{flex:"0 0 auto",padding:"0 8px"}}>—</span>
                   {_g1232()?<NomeSquadra182 as="span" cpm="tab280-dx" team={_tDx1232} fb={_nDx} style={{flex:"1 1 0",minWidth:0,textAlign:"right",color:_t286.dx}}/>:<span data-cpm="tab280-dx" style={{flex:"1 1 0",textAlign:"right",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",color:_t286.dx}}>{_nDx}</span>}
                 </div>
-                {_g224()&&(<div data-cpm="tab224" style={{display:"flex",flexDirection:"column",gap:2}}>{/* [giro 224] una voce per riga, a tutta larghezza */}
-                  {_righe.map((r)=>{const a=+r[3]||0,b=+r[4]||0,tot=a+b||1;const qa=Math.round(100*a/tot);
+                {_g224()&&(()=>{const _no2079=typeof window!=='undefined'&&window.__CPM_NO_G2079;
+                  /* [giro 2079 / PO-2306 «poche voci in evidenza, il resto dietro un tocco», mandato del coordinatore dopo «troppa accozaglia di statistiche» di Antonio]
+                     il tabellino si apriva con 17 righe, e la prima («Gol») ripeteva il risultato scritto grande appena sopra. Ora: il Gol non si ripete,
+                     restano in vista le cinque voci che raccontano la partita, le altre stanno in «Tutte le statistiche» (un tocco, nessun dato perso).
+                     Rosso __CPM_NO_G2079 (lista intera di prima). */
+                  const _P2079=["Possesso","Tiri","Tiri in porta","Gol attesi (xG)","Parate"];
+                  const _rr=_no2079?_righe:_righe.filter(r=>r[0]!=="Gol");const _vis=_no2079?_rr:_rr.filter(r=>_P2079.includes(r[0])),_alt=_no2079?[]:_rr.filter(r=>!_P2079.includes(r[0]));
+                  const _voce=(r)=>{const a=+r[3]||0,b=+r[4]||0,tot=a+b||1;const qa=Math.round(100*a/tot);
                   return(<div key={r[0]} data-cpm="tab202-voce">
                     <div style={{display:"flex",alignItems:"baseline",gap:10,fontVariantNumeric:"tabular-nums",lineHeight:1.1}}>
                       <span className="cpm-num" style={{flex:"0 0 auto",minWidth:44,textAlign:"left",fontSize:FS.bodyLg,fontWeight:800,color:a>=b?TH.text:TH.muted}}>{r[1]}</span>
@@ -14923,7 +14948,15 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       <div data-cpm="barra286-a" style={{width:qa+"%",background:_c286.sx}} />
                       <div data-cpm="barra286-b" style={{width:(100-qa)+"%",background:_c286.dx}} />
                     </div>
-                  </div>);})}</div>)}
+                  </div>);};
+                  try{if(typeof window!=='undefined')window.__CPM_TAB2079={vis:_vis.map(r=>r[0]),altre:_alt.map(r=>r[0])};}catch(_e){}
+                  return(<div data-cpm="tab224" style={{display:"flex",flexDirection:"column",gap:2}}>{/* [giro 224] una voce per riga, a tutta larghezza */}
+                    {_vis.map(_voce)}
+                    {_alt.length>0&&<details data-cpm="tab2079-altre" style={{marginTop:SP.xs}}>
+                      <summary data-cpm="tab2079-apri" style={{cursor:"pointer",listStyle:"none",display:"flex",alignItems:"center",justifyContent:"center",minHeight:40,fontSize:FS.small,fontWeight:FW.bold,color:TH.primary}}>{"Tutte le statistiche ("+_alt.length+") ›"}</summary>
+                      <div style={{display:"flex",flexDirection:"column",gap:2,marginTop:SP.xs}}>{_alt.map(_voce)}</div>
+                    </details>}
+                  </div>);})()}
                 {_g202()&&!_g224()&&(<div data-cpm="tab202-griglia" style={{display:"flex",flexWrap:"wrap",columnGap:14,rowGap:4}}>{/* [giro 202] stesse voci, in fila: «casa · voce · ospiti» una dopo l'altra, la barra sottile sotto ciascuna */}
                   {_righe.map((r)=>{const a=+r[3]||0,b=+r[4]||0,tot=a+b||1;const qa=Math.round(100*a/tot);
                   return(<div key={r[0]} data-cpm="tab202-voce" style={{flex:"1 0 auto",minWidth:0}}>

@@ -71,7 +71,7 @@ if (E.CPM_GI) {
     await page.evaluate(z => window.__CPM_RESOLVE(z), k);
     const fr = [];
     for (let i = 0; i < SEC * 1000 / DT; i++) { const foto = OGNI > 0 && i % OGNI === 0;
-      const q = await page.evaluate(async ([d, s]) => { await window.__FILM.passo(d, s); const g = window.__CPM_G96 ? window.__CPM_G96() : null; return g && { ph: window.__CPM_PHASE(), b: g.b, bw: g.bw, hf: g.hf, hh: g.hh, hw: g.hw, c: g.c, fov: g.fov, arc: g.arc, pp: g.pp, corpi: g.corpi, op: window.__CPM_G1708 ? window.__CPM_G1708() : null, rete: (window.__CPM_G1701W || []).splice(0).pop() || null }; }, [DT, !foto]);
+      const q = await page.evaluate(async ([d, s]) => { await window.__FILM.passo(d, s); const g = window.__CPM_G96 ? window.__CPM_G96() : null; return g && { ph: window.__CPM_PHASE(), b: g.b, bw: g.bw, hf: g.hf, hh: g.hh, hw: g.hw, c: g.c, dir: g.dir, st: g.st, fov: g.fov, arc: g.arc, pp: g.pp, corpi: g.corpi, op: window.__CPM_G1708 ? window.__CPM_G1708() : null, rete: (window.__CPM_G1701W || []).splice(0).pop() || null }; }, [DT, !foto]);
       if (q) fr.push(q); if (!q || q.ph !== 'hl_result') { if (i > 30) break; }
       if (foto) await page.screenshot({ path: OUT + `/gi${gi}-${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 85, animations: 'allow' }); }
     fuori[gi] = fr; console.log('gi' + gi, 'azione', k, 'fotogrammi', fr.length, 's', ((Date.now() - T00) / 1000) | 0);

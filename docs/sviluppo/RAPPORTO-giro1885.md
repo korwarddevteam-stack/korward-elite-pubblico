@@ -108,3 +108,76 @@ Ho aggiunto a `misura-1887` il campo «ph», che porta la distanza fra l'osso de
 - (Ritirato.) Avevo scritto che in 3 scene su 6 il pallone si staccava prima del salto. Era lo strumento: il guardiano cercava il distacco come «passo del pallone oltre 0,25 u», e col pallone attaccato alla fronte quel passo lo fa anche il corpo che avanza. Ora il distacco è il fotogramma dopo il quale la distanza dalla testa cresce di oltre 0,3 u: in 6 scene su 6 il pallone parte con la testa a 1,73-1,79, cioè in cima al salto. Guardiano rifatto: verde e rosso come prima.
 - Nei cross gi50 un difensore avversario fa la clip di testa col pallone che cade a 1,2-1,9 u da lui. Non è un compagno e non l'ho toccato.
 - Gate PASS 14/14, fingerprint 00001505.
+
+# Giro 1891 / PO-2118 — lo stop del compagno sull'assist è sul suo piede
+
+Mandato del coordinatore (24/12, dalla frase di Antonio sulle chiusure): guardare da vicino i difensori che chiudono e i compagni che passano, stoppano e crossano.
+
+## Misura
+Con `misura-1887` ho girato 14 passaggi e cross intercettati, 20 cross respinti forzati e 16 assist riusciti, tutti coi corpi accesi.
+- **Stop del compagno.** Nel beat di controllo (src/12, `_rcvCtl`) il pallone veniva messo a 0,7 u in +x dalla radice logica. Quando lo stop comincia il pallone è ancora a circa 2 u, quindi salta in un solo fotogramma di 1,0-2,6 u (7 scene su 8). Se il compagno arriva di corsa di lato, a fine stop il pallone gli resta accanto, a 0,7-0,9 u dal piede più vicino (gi187, gi52, gi188). Col compagno fermo e girato verso la porta la distanza era già 0,2 u.
+- **Cross respinto (muro del giro 1287/1596).** Il pallone arriva quando la clip della scivolata è al 21-35% e il piede è a 0,7-0,9 u (gi72, gi93, gi94 in una corsa). Rifatta con l'esito forzato, la stessa lista dà 0,05-0,3 in metà delle scene: il dato cambia fra una corsa e l'altra. Ho provato ad anticipare la clip fino a gamba distesa all'arrivo: due scene peggioravano (2,0-2,2 u), quindi ho tolto la prova.
+
+## Correzione
+`src/12-three-match-view.jsx`, beat di controllo del ricevente. Col corpo disegnato, per tutta la durata dello stop il pallone rotola verso il piede più vicino, 0,15 u davanti a terra: al più 14 u/s rispetto al compagno e senza scatti. Quando parte il calcio del giro 1887 il pallone resta dov'è rispetto alla radice. Senza corpo vale la regola di prima. Rosso `__CPM_NO_G1891`.
+
+## Esito
+- Guardiano `npm run stop-1891` (6 scene, braccio rosso compreso).
+  - Verde: passo del pallone all'apertura 0,36-0,55 u e piede-pallone a fine stop 0,12-0,33 u.
+  - Rosso: passo 1,01-2,58 u e piede-pallone fino a 0,92 u, tutte e 6 le scene fuori soglia.
+- Foto di lato prima e dopo, gi52: `stop-compagno-prima-dopo.jpg`.
+
+## Visto e non fatto
+- Il cross respinto descritto sopra, perché non è stabile.
+- Nella clip `mx-soccer-tackle-3` dell'intercetto il difensore finisce a terra con una gamba alzata verso il cielo (gi160). È una clip di scivolata, quindi è del thread delle braccia in partita.
+- Nel tiro del compagno dopo lo stop, al distacco il piede è a 0,5-1,0 u in 3 scene su 8 (gi148, gi113, gi26), sia prima sia dopo la correzione. È la misura del giro 1887, presa qui con un criterio di distacco diverso: non l'ho toccata.
+
+# Giro 1892 / PO-2119: sulla seconda consegna dell'assist qualcuno tocca il pallone
+
+Segnalazione del thread della camera, 24/12: dopo un assist riuscito con seconda consegna (assist_recv, poi cross_goal, poi in_net) su gi28, gi29 e gi122 il pallone entra in porta senza che nessuno lo tocchi.
+
+## Misura
+Testimone `__CPM_G1892`, che registra la distanza fra il terzo uomo e il pallone quando parte la conclusione. Le scene giudicate sono gi28 con scelta 1 e gi29 con scelta 0, con esito riuscito. Su gi122 e gi28 con scelta 0 l'esito era «occasione», già coperto dal giro 1022F.
+- Il terzo uomo d'emergenza (`_cgRun`) era il compagno più vicino al pallone, a 14-20 u. Quando scattava l'attesa di riserva (`_cgLate`) si trovava a 14,5-27,8 u dal pallone, e il pallone entrava in porta da solo.
+- Ho registrato la sua corsa fotogramma per fotogramma: su gi28 avanzava a 0,7 u/s, perché aveva due guide. Lo muoveva la sua corsa (animOne in cross_goal) e lo riportava indietro anche il suo posto di reparto, cioè il driver dei fuori palla. È lo stesso difetto del giro 1722.
+
+## Correzione (src/12)
+1. L'uomo della consegna d'emergenza non riceve più la guida di reparto né la separazione dei corpi.
+2. Sul gol l'uomo diventa il compagno più vicino al punto di caduta (goal-6). Il pallone va al punto d'incontro, cioè il punto di caduta se lui ci arriva nel tempo della consegna, altrimenti il punto della sua corsa dove ci arriva a 8 u/s. La consegna dura quanto serve a lui (tetto 2,6 s). Se l'uomo è a meno di 10 u dal pallone, prima dell'attesa di riserva ci sono 1,4 s in più.
+3. Se si incontrano a più di 16 u dalla linea di porta, il pallone arriva a terra e lui lo calcia col tiro del compagno (assist_shot, giri 1887-1888). La prima prova senza questo passo faceva un colpo di testa da 30 u, con il pallone che poi rotolava in rete.
+
+Sull'occasione resta la regola del giro 1022F. Rosso `__CPM_NO_G1892`.
+
+## Esito
+- Guardiano `npm run consegna-1892`: col verde l'uomo è a 2,99 e 3,16 u dal pallone alla conclusione, col rosso a 27,8 e 24,9 u.
+- Gate 14/14 con impronta 00001505. Sono verdi anche tiro-compagno-1888, testa-fronte-1890, piede-pallone-1887 e stop-1891.
+- Foto: `seconda-consegna-dopo.jpg`.
+
+## Rimane
+- Su gi29 il compagno parte curvando (z da −10 a −16) e il pallone lo aspetta circa 1,5 s sul punto d'incontro.
+- La conclusione parte comunque da 30 u, perché in queste scene non c'è nessun compagno in area.
+
+## Tiro murato
+Su main 2e358214, con il giro 1855 dell'altro thread, il pallone arriva sul difensore a 0,55-0,65 di quota e il piede lo tocca a 0,15-0,6 u in 9 scene su 10, quindi non l'ho toccato. Sul mio ramo prima di quel giro arrivava a 1,2-1,7 di quota. Il caso che resta, gi113 scelta 1 con il difensore a 6 u di lato, l'ho mandato a quel thread.
+
+`misura-1887`: le ossa dei piedi si cercano di nuovo se il corpo non era disegnato al primo fotogramma, perché prima su 7 corpi su 10 il campo pd restava vuoto.
+
+## Giro 1893 · PO-2120 — il compagno che passa nella costruzione dell'azione calcia
+
+**Difetto (misurato).** Nella costruzione dell'azione (beat pass/give/through/cross di un compagno, src/12 esecutore tlSeg) il pallone partiva dai piedi del compagno senza nessun gesto: sul banco (113:1, 18:2, 150:2, 162:1, esito fail, tiro murato) nei fotogrammi prima dell'arco dell'eroe nessun corpo non eroe aveva un gesto montato. L'unico gesto del build-up era la finta (gambe585).
+
+**Correzione.** Mezzo secondo prima della partenza (fine del beat precedente) il compagno che passa chiede la clip «pass» (`_mateFx`) e `_p1893` tiene la clip sulla fase del contatto (36% della clip del pacchetto, 0,458 s, misurato sul corpo in campo: il piede che calcia e' piu' veloce fra 0,14 e 0,20 s), come il calcio del giro 1887. Se il beat del compagno e' il primo, la clip parte gia' sul contatto. Gli esiti non cambiano.
+
+**Misura.** Piede-pallone minimo con la clip montata: 0,10 / 0,11 / 0,09 u (113:1, 18:2, 162:1); col rosso nessun gesto (0 fotogrammi). Su 150:2 il passaggio cade dentro uno stacco nero.
+
+**Guardiano.** `npm run passaggio-1893` (verde + rosso `__CPM_NO_G1893`). Verdi: gate 14/14 (fingerprint 00001505), stop-1891, piede-pallone-1887, ricevente-1284, frozen-mate.
+
+## Giro 1894 · PO-2121 — nel gol a tre tocchi un compagno attacca l'area
+
+**Difetto (misurato).** Negli assist con seconda consegna (passaggio dell'eroe → ricevente → terzo uomo, gi28 scelta 1, gi29 scelta 0) nessun compagno era in area quando il ricevente serviva: il punto d'incontro cadeva oltre 16 u dalla porta e il terzo uomo tirava da 29,2 / 29,7 u (testimone `__CPM_G1892`).
+
+**Correzione (src/12).** `_run1894`: dal volo del passaggio dell'eroe fino alla seconda consegna, il compagno più vicino al punto goal-6 corre verso di esso con una guida sola (fuori dal driver di reparto e dalla separazione, timbro `_t1894.fr` sul fotogramma), senza mai passare il penultimo avversario né il pallone, quindi in gioco quando parte la consegna. Lontano dalla porta la seconda consegna è un filtrante: la corsa può durare fino a 2,6 s (a ~7 u/s), non solo il volo del pallone. Esiti invariati.
+
+**Misura.** Distanza dalla porta della conclusione: gi28 8,6 u (incornata vicina, era tiro da 29,2) · gi29 19,5 u (era 29,7). Col rosso 29,2 / 29,7.
+
+**Guardiano.** `npm run area-1894` (verde + rosso `__CPM_NO_G1894`). Verdi: gate 14/14 (00001505), consegna-1892, tiro-compagno-1888, ricevente-1284, compagno-1807. Avvisato prima il thread della camera degli highlights.

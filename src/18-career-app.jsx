@@ -5204,10 +5204,10 @@ const getThisWeekMatchday=()=>{
           const _rO=p.rival.ovr||0,_mO=p.ovr||0;
           if(_rO&&Math.abs(_rO-_mO)>=6)_ang.push(_rO>_mO?`Sulla carta il più forte è lui (${_rO} contro ${_mO}): le partite come questa servono esattamente a smentire la carta.`
             :`Le pagelle dicono che il migliore in campo dovresti essere tu (${_mO} contro ${_rO}). Dirlo è facile; farlo con lui davanti, un po' meno.`);
-          const _mT=(p.trophies||[]).length,_rT=p.rival.trophies||0;
+          const _mT=(p.trophies||[]).length,_rT=p.rival.trophies||0;/* [giro 2097] «1 trofei a 0»: col numero 1 si scrive «trofeo». Rosso __CPM_NO_G2097 */
           if(_mT||_rT)_ang.push(_mT>_rT?`In bacheca sei avanti (${_mT} a ${_rT}) — ed è l'unica statistica che, quando vi incontrate, lui non riesce a ribaltare.`
-            :_mT<_rT?`Lui ha vinto più di te (${_rT} trofei a ${_mT}): finché resta così, ogni confronto parte in salita.`
-            :`Stessa bacheca, ${_mT} trofei a testa: la vostra storia si decide ancora sul campo.`);
+            :_mT<_rT?`Lui ha vinto più di te (${_rT} ${(_rT===1&&!(typeof window!=='undefined'&&window.__CPM_NO_G2097))?'trofeo':'trofei'} a ${_mT}): finché resta così, ogni confronto parte in salita.`
+            :`Stessa bacheca, ${_mT} ${(_mT===1&&!(typeof window!=='undefined'&&window.__CPM_NO_G2097))?'trofeo':'trofei'} a testa: la vostra storia si decide ancora sul campo.`);
           const _rvPO=((p.rival.awards&&p.rival.awards.palloneOros)||[]).length;
           if(_rvPO)_ang.push(`Ha già alzato il Trofeo d'Oro${_rvPO>1?` ${_rvPO} volte`:""}: quando entra in campo lo sanno tutti. Oggi tocca a te ricordare che il migliore si decide in novanta minuti.`);
           const _rel=p.rival.relationship||"rivale";
@@ -5308,7 +5308,10 @@ const getThisWeekMatchday=()=>{
     /* [PO-222] stessa regola per il NON CONVOCATO (decisione del mister nel prompt Gioca/Simula, che lo dichiara «Simula partita
        (non convocato)»): il «Gioca» lo blocca (src/18 ~1052) e il Simula gli dava presenza, gol e voto. Vale solo col prompt aperto
        su questa gara: la decisione del mister e' di QUESTA partita, non uno stato del giocatore. */
-    const _nc222=!_no222&&!_sq222&&!!showMatchPrompt&&coachDecision?.status==="not_called";
+    const _nc222=!_no222&&!_sq222&&(!!showMatchPrompt?coachDecision?.status==="not_called":(()=>{/* [giro 2098] Simula senza il prompt aperto (Home, «Vai al prossimo momento»): in campionato vale la stessa scelta del mister del prompt (tribuna = non convocato). Rosso __CPM_NO_G2098 */
+      if(typeof window!=='undefined'&&window.__CPM_NO_G2098)return false;if(player.injured||player.contractExpired)return false;
+      try{const _m2098=(player.calendar||[]).find(m=>m.week===(player.week||1)&&!m.played&&!_isStaleMd(player,m));if(!_m2098||(_m2098.type&&_m2098.type!=="league"))return false;
+        return calcCoachDecision(player,calcMatchWeight(player,_m2098.opponentId,player.standings||[],player.week||1)).status==="not_called";}catch(_e){return false;}})());
     /* [giro 912 · PO-356 A, D2] settimana della chiamata in prima squadra: la Primavera gioca SENZA l'eroe (fuori come il non convocato,
        voce marcata primaSquadra912); se la partita dei grandi non e' stata giocata dal vivo si simula qui, prima della giornata. */
     const _ps912=!_sq222&&!!chiamata912(player);
@@ -10995,7 +10998,7 @@ const getThisWeekMatchday=()=>{
           let _imp=null;const _der=_naz35?null:isDerby(player.club?.id,opp.id||md.opponentId);
           if(_der)_imp=`${_der.e} ${_der.name}`;
           else if(myPos>=0&&oppPos>=0&&st.length>0){const pp=myPos+1,op=oppPos+1;
-            if(pp<=3&&op<=3)_imp="⚔️ Scontro al vertice";else if(op<=3)_imp=(op===1||(typeof window!=="undefined"&&window.__CPM_NO_GBUG2))?"🏆 Sfida alla capolista":"🏆 Sfida a una delle prime tre";/* [giro bug-ovunque] la 3ª in classifica non e' la capolista */else if(op>=st.length-2)_imp=(typeof window!=="undefined"&&window.__CPM_NO_G106D)?"⚠️ Zona retrocessione":"⚠️ Avversario in zona retrocessione";/* [giro 106 D] la frase parla dell'AVVERSARIO (op = sua posizione): da sola finiva sotto la colonna del club del giocatore. Rosso __CPM_NO_G106D */else if(Math.abs(pp-op)<=2)_imp="🎯 Scontro diretto";}
+            if(pp<=3&&op<=3)_imp="⚔️ Scontro al vertice";else if(pp>=st.length-2&&op>=st.length-2&&!(typeof window!=="undefined"&&window.__CPM_NO_G2065))_imp="🆘 Scontro salvezza";/* [giro 2065] tutte e due in zona retrocessione: era «Avversario in zona retrocessione» con la tua squadra ultima. Rosso __CPM_NO_G2065 */else if(op<=3)_imp=(op===1||(typeof window!=="undefined"&&window.__CPM_NO_GBUG2))?"🏆 Sfida alla capolista":"🏆 Sfida a una delle prime tre";/* [giro bug-ovunque] la 3ª in classifica non e' la capolista */else if(op>=st.length-2)_imp=(typeof window!=="undefined"&&window.__CPM_NO_G106D)?"⚠️ Zona retrocessione":"⚠️ Avversario in zona retrocessione";/* [giro 106 D] la frase parla dell'AVVERSARIO (op = sua posizione): da sola finiva sotto la colonna del club del giocatore. Rosso __CPM_NO_G106D */else if(Math.abs(pp-op)<=2)_imp="🎯 Scontro diretto";}
           if(!_imp&&!_viva371&&!_naz35)_imp=pronostico371(_fm,_fo,home);/* [giro 371 · PO-420] */
           const _h2h=(player.matchHistory||[]).filter(m=>m&&m.opponent===(opp.n||md.opponentName));
           const _inf=[];if(_fo!=null)_inf.push(window.__CPM_NO_G1299?`Forza ${_fo}/99${_giu?" · "+_giu:""}`:`Avversario ${_fo}/99${_giu?" · "+(_giu==="alla pari"?"alla pari":_giu+" di voi"):""}`);/* [giro 1299 · PO-1526] «Forza 55/99 · più debole» non diceva di CHI: accanto a «Pronostico: favoriti» sembrava la tua squadra. Rosso __CPM_NO_G1299 */if(_h2h.length)_inf.push(`Precedenti ${_h2h.filter(m=>m.won).length}V ${_h2h.filter(m=>m.drew).length}N ${_h2h.filter(m=>!m.won&&!m.drew).length}P`);
@@ -11129,7 +11132,7 @@ const getThisWeekMatchday=()=>{
               let _imp=null;const _der=_naz35?null:isDerby(player.club?.id,opp.id||md.opponentId);
               if(_der)_imp=`${_der.e} ${_der.name}`;
               else if(myPos>=0&&oppPos>=0&&st.length>0){const pp=myPos+1,op=oppPos+1;
-                if(pp<=3&&op<=3)_imp="⚔️ Scontro al vertice";else if(op<=3)_imp=(op===1||(typeof window!=="undefined"&&window.__CPM_NO_GBUG2))?"🏆 Sfida alla capolista":"🏆 Sfida a una delle prime tre";/* [giro bug-ovunque] la 3ª in classifica non e' la capolista */else if(op>=st.length-2)_imp=(typeof window!=="undefined"&&window.__CPM_NO_G106D)?"⚠️ Zona retrocessione":"⚠️ Avversario in zona retrocessione";/* [giro 106 D] la frase parla dell'AVVERSARIO (op = sua posizione): da sola finiva sotto la colonna del club del giocatore. Rosso __CPM_NO_G106D */else if(Math.abs(pp-op)<=2)_imp="🎯 Scontro diretto";}
+                if(pp<=3&&op<=3)_imp="⚔️ Scontro al vertice";else if(pp>=st.length-2&&op>=st.length-2&&!(typeof window!=="undefined"&&window.__CPM_NO_G2065))_imp="🆘 Scontro salvezza";/* [giro 2065] tutte e due in zona retrocessione: era «Avversario in zona retrocessione» con la tua squadra ultima. Rosso __CPM_NO_G2065 */else if(op<=3)_imp=(op===1||(typeof window!=="undefined"&&window.__CPM_NO_GBUG2))?"🏆 Sfida alla capolista":"🏆 Sfida a una delle prime tre";/* [giro bug-ovunque] la 3ª in classifica non e' la capolista */else if(op>=st.length-2)_imp=(typeof window!=="undefined"&&window.__CPM_NO_G106D)?"⚠️ Zona retrocessione":"⚠️ Avversario in zona retrocessione";/* [giro 106 D] la frase parla dell'AVVERSARIO (op = sua posizione): da sola finiva sotto la colonna del club del giocatore. Rosso __CPM_NO_G106D */else if(Math.abs(pp-op)<=2)_imp="🎯 Scontro diretto";}
           if(!_imp&&!_viva371&&!_naz35)_imp=pronostico371(_fm,_fo,home);/* [giro 371 · PO-420] */
               const _h2h=(player.matchHistory||[]).filter(m=>m&&m.opponent===(opp.n||md.opponentName));
               const _p=[];if(_fo!=null)_p.push(window.__CPM_NO_G1299?`Forza ${_fo}/99${_giu?" · "+_giu:""}`:`Avversario ${_fo}/99${_giu?" · "+(_giu==="alla pari"?"alla pari":_giu+" di voi"):""}`);/* [giro 1299 · PO-1526] «Forza 55/99 · più debole» non diceva di CHI: accanto a «Pronostico: favoriti» sembrava la tua squadra. Rosso __CPM_NO_G1299 */if(_h2h.length)_p.push(`Precedenti ${_h2h.filter(m=>m.won).length}V ${_h2h.filter(m=>m.drew).length}N ${_h2h.filter(m=>!m.won&&!m.drew).length}P`);
