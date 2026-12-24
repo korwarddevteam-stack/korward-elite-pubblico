@@ -9797,7 +9797,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(!_src||!_m||_src.team!=='home'||_src.gk)continue;
             const _q=Math.hypot(_m.position.x-ball.position.x,_m.position.z-ball.position.z);if(_q<_d)_d=_q;}
           return _d<=3.4;}catch(_e){return false;}})();/* la soglia e piu larga di quella con cui il guardiano giudica (3u): il pallone dev essere ai piedi con margine, non al limite esatto */
-        if(_aY!=null&&_addosso389){ball.position.y=(ball.position.y>1.2)?Math.max(0.22,ball.position.y-Math.max(0.35,aDt*9)):0.22;}/* [7.389.0] la discesa e RAPIDA ma non istantanea: da 1,85 al piede in poco piu di un decimo. Con lo smorzamento esponenziale di prima restavano una dozzina di fotogrammi a mezza altezza, cioe esattamente cio che il PO vede */
+        const _p1721=_aY!=null&&sr.current._k1721===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G1721);/* [giro 1721] l'eroe ha dribblato col pallone al piede: dopo il dribbling il pallone non risale «per aria» (scattava da 0,4 a 1,66 u in un fotogramma) */
+        if(_aY!=null&&(_addosso389||_p1721)){ball.position.y=(ball.position.y>1.2)?Math.max(0.22,ball.position.y-Math.max(0.35,aDt*9)):0.22;}/* [7.389.0] la discesa e RAPIDA ma non istantanea: da 1,85 al piede in poco piu di un decimo. Con lo smorzamento esponenziale di prima restavano una dozzina di fotogrammi a mezza altezza, cioe esattamente cio che il PO vede */
         else if(_aY!=null){_aerT+=dt;const _fl=_aY+Math.sin(_aerT*2.1)*0.09;if(ball.position.y<_aY-0.8)ball.position.y=_fl;/* la scena AEREA si apre col pallone gia per aria: farlo salire dall'erba sarebbe la stessa bugia al rallentatore */else ball.position.y+=(_fl-ball.position.y)*Math.min(aDt*4.5,1);}/* accumulatore proprio: con dt=0 (freeze del gate) il respiro si ferma → screenshot deterministici */
         else if(!(ballArcActive&&ballArcT<0&&isResult&&sr.current._hold1625===P.hlSitKey&&P.hlSitKey!=null)&&!(ballArcActive&&ballArcT>0&&isResult&&sr.current._f1624&&sr.current._f1624.k===P.hlSitKey)&&!(hlPostArcType==='deflect'&&sr.current._w1165&&sr.current._w1165.f&&sr.current._w1165.k===P.hlSitKey))/* [giro 1624] il tiro fuori in volo oltre la linea cade per gravita', non richiamato a terra: era questo richiamo (6/s) a far precipitare il pallone a 14 u/s appena passata la linea */ball.position.y+=(0.22-ball.position.y)*Math.min(aDt*6,1)*((ballArcActive&&isResult&&P.hlType==='header'&&sr.current._hold1625===P.hlSitKey)?clamp(ballArcT/0.2,0,1):1);/* [giro 1625] al colpo il pallone non cade di 0,35 u in un fotogramma */}// y rest 0.22
       ballHalo.position.copy(ball.position);ballHalo.position.y-=_giu1743(ball.position.y);
@@ -10230,6 +10231,24 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                non all'indietro»: un passaggio e' in avanti se il bersaglio ha x maggiore dell'origine. */
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const _pw=(window.__CPM_PASS475=window.__CPM_PASS475||[]);
               if(_pw.length<80)_pw.push({ok:!!_fwd,ox:+_phx.toFixed(2),tx:+_ptX.toFixed(2),d:+(_ptX-_phx).toFixed(2),uomo:!!passTargetMesh});}catch(_e475){}}
+            /* [giro 1720 PO-1947 — rosso __CPM_NO_G1720] IL RETROPASSAGGIO VA INDIETRO, RASOTERRA. «Retropassaggio sicuro», «Assist
+               retropassaggio», «Retropassaggio al limite / all'accorrente / fuori area / per riorganizzare» passavano dalla regola
+               «il passaggio va sempre in avanti» (pensata per filtranti e lanci, 7.475): misurato con pass-sanity, gi40 serviva un
+               compagno 2,4 u AVANTI a 3,6 u di distanza e gi3 7,2 u avanti, entrambi con l'arco alto di base (1,80 u) — a schermo un
+               pallonetto in avanti dove l'etichetta promette l'appoggio dietro. Ora, a passaggio riuscito, si serve il compagno
+               dietro la palla (fra 3 e 36 u indietro, distanza 6-38, preferito a 11 u: a inizio partita il reparto puo' stare
+               30 u dietro). Vicino, il compagno viene incontro di un passo; oltre 14 u gli corre incontro fino al punto dove palla
+               (18 u/s) e uomo (alla sua punta) arrivano insieme, cosi' sul rimorchio da assist il tiro non parte da trenta metri.
+               Rasoterra fino a 16 u di volo, poi l'arco sale fino a 0,9 u come nel 1568. */
+            const _retro1720=_fwd&&!(typeof window!=='undefined'&&window.__CPM_NO_G1720)&&/retropass/i.test(String(P.hlActLbl||''));
+            if(_retro1720){let _bm1720=null,_bs1720=1e9;const _as1720=P.hlReward==='assist';
+              sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||src.team!=='home'||src.gk||!pp.mesh||pp.mesh===hero)return;
+                const _bw=_phx-pp.mesh.position.x,_d=Math.hypot(pp.mesh.position.x-_phx,pp.mesh.position.z-_phz);
+                if(_bw<3||_bw>36||_d<6||_d>38||_bw<_d*0.45)return;/* indietro davvero, non di lato */const _sc=Math.abs(_d-11)+(_d>22?(_d-22)*0.5:0);if(_sc<_bs1720){_bs1720=_sc;_bm1720=pp.mesh;}});
+              if(!_bm1720){let _bd20=1e9;sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||src.team!=='home'||src.gk||!pp.mesh||pp.mesh===hero)return;/* nessuno nella fascia: il piu' vicino dietro, che corre incontro */
+                const _d=Math.hypot(pp.mesh.position.x-_phx,pp.mesh.position.z-_phz);if(_phx-pp.mesh.position.x<Math.max(3,_d*0.45))return;if(_d<_bd20){_bd20=_d;_bm1720=pp.mesh;}});}
+              if(_bm1720){passTargetMesh=_bm1720;_ptX=_bm1720.position.x;_ptZ=_bm1720.position.z;}
+              if(typeof window!=='undefined'&&_CPM_TEST){try{window.__CPM_G1720S={assist:_as1720,trovato:!!_bm1720,d:_bm1720?+Math.hypot(_bm1720.position.x-_phx,_bm1720.position.z-_phz).toFixed(1):null};}catch(_e1720s){}}}
             // FIX boomerang + scatto compagno: il compagno SCATTA in profondità e la palla è giocata SULLA CORSA
             //   (davanti a lui) → palla e ricevente convergono IN AVANTI, niente ritorno verso l'eroe.
             // F9 (passaggio = conseguenza della DECISIONE): q (through/onetwo, seedata) plasma PROFONDITÀ dello
@@ -10253,6 +10272,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                  ballArcTgtX=_phx+_dxc*_k12;ballArcTgtZ=_phz+_dzc*_k12;ballArcH=0.7;ballArcDur=0.4;
                  passTargetMesh._runToX=passTargetMesh.position.x;passTargetMesh._runToZ=passTargetMesh.position.z;}
                else{ballArcTgtX=_phx+6;ballArcTgtZ=_phz+_rz795*4;ballArcH=0.7;ballArcDur=0.4;}}
+             else if(_retro1720&&passTargetMesh&&(_phx-passTargetMesh.position.x)>=3){/* [giro 1720] retropassaggio: il compagno dietro viene incontro di un passo, pallone a terra sui suoi piedi */
+               const _dx20=_phx-passTargetMesh.position.x,_dz20=_phz-passTargetMesh.position.z,_dd20=Math.max(0.1,Math.hypot(_dx20,_dz20));
+               const _v20=passTargetMesh._vmax||8.5,_st20=_dd20>14?_dd20*_v20/(18+_v20):1.5;/* oltre 14 u l'uomo corre incontro fino al punto d'incontro */
+               passTargetMesh._runToX=passTargetMesh.position.x+_dx20/_dd20*_st20;passTargetMesh._runToZ=passTargetMesh.position.z+_dz20/_dd20*_st20;
+               if(_st20>1.5){const _sp20=Math.min(_v20,Math.hypot(passTargetMesh._vx||0,passTargetMesh._vz||0));passTargetMesh._vx=_dx20/_dd20*_sp20;passTargetMesh._vz=_dz20/_dd20*_sp20;}
+               passTargetMesh._ctx=passTargetMesh._runToX;passTargetMesh._ctz=passTargetMesh._runToZ;
+               ballArcTgtX=passTargetMesh._runToX;ballArcTgtZ=passTargetMesh._runToZ;const _fl20=_dd20-_st20;ballArcH=Math.min(0.9,0.28+Math.max(0,_fl20-16)/20*0.62);ballArcDur=clamp(_fl20/18,0.4,1.8);
+               if(typeof window!=='undefined'&&_CPM_TEST){try{window.__CPM_G1720={dietro:+(_phx-ballArcTgtX).toFixed(2),lung:+Math.hypot(ballArcTgtX-_phx,ballArcTgtZ-_phz).toFixed(2),h:ballArcH};}catch(_e1720){}}}
              else if(_fwd&&P.hlPattern==="SWITCH"){// 5.43.3: SCARICO SULLA FASCIA — palla DIAGONALE verso un compagno largo (fascia random dx/sx), distinta dal verticale
                /* [7.368.0 collaudo PO #181 «Cambio di gioco — ribalta sul lato debole»: «la scena e'
                   completamente sballata, parte un passaggio ad un compagno vicino»] IL LATO SI TIRAVA A
@@ -13715,6 +13742,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                colpo partiva a 0,41-0,46 u; e sui cross il pallone «galleggiava» accanto alla testa (velocita' minima 0-0,4 u/s). */
             const _ult342=_g342On()&&_aerTL!=null&&P.hlType==='header'&&bi===tlBuildN-1&&sg.tag!=="orig26"&&(sg.kind==='carry'||sg.kind==='control');
             if(_ult342&&(sr.current._u342k!==P.hlSitKey+'|'+bi)){sr.current._u342k=P.hlSitKey+'|'+bi;sr.current._u342y=ball.position.y;}
+            /* [giro 1721 PO-1948 — rosso __CPM_NO_G1721] NEL DRIBBLING IL PALLONE STA AL PIEDE ANCHE SE LA SCENA E' «AEREA». La regola 7.222
+               («nelle situazioni aeree il pallone e' in volo per tutta la costruzione») teneva il pallone alla quota del contatto (1,6-1,9 u)
+               anche nel tratto di dribbling condotto dall'eroe: misurato su gi91 «Cross sul primo palo», 16 fotogrammi col pallone a
+               1,7-2,0 u e a 0,1-0,4 u dall'eroe, cioe' all'altezza della testa mentre lui dribbla. Il dribbling e' palla a terra; la quota
+               aerea resta ai tratti di volo e ai colpi di testa e volee (che hanno la loro regola). */
+            const _drb1721=_aerTL!=null&&sg.kind==='dribble'&&sg.tag!=='orig26'&&(sg.fromId==='HERO'||sg.toId==='HERO')&&P.hlType!=='header'&&P.hlVariant!=='shot_volley'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1721);
+            if(_drb1721){ball.position.y=0.22;sr.current._k1721=P.hlSitKey;if(typeof window!=='undefined'&&_CPM_TEST){try{window.__CPM_G1721=(window.__CPM_G1721|0)+1;}catch(_e1721){}}}else
             if(_ult342)ball.position.y=sr.current._u342y+(_aerTL-sr.current._u342y)*p;else
             ball.position.y=(sg.tag==="orig26")?((_aerTL!=null?(0.22+(_aerTL-0.22)*p):((P.hlType==='shot'&&!(typeof window!=='undefined'&&window.__CPM_NO_BANDIERINA60))?(0.22+0.33*p)/* [7.999.60] tiro di prima su cross/angolo: il pallone arriva all'altezza del collo del piede, non rimbalza a terra davanti all'eroe */:0.22))+Math.sin(p*Math.PI)*_arcH):(_aerTL!=null)?(_aerTL+Math.sin(p*Math.PI)*Math.max(_arcH,0.35)):(0.22+Math.sin(p*Math.PI)*_arcH);/* [7.999.26] il cross dal crossatore parte dall'erba e arriva alla quota del colpo *//* [7.222.0] nelle situazioni aeree il pallone e IN VOLO per tutta la costruzione: non deve mai toccare l erba */
             /* [giro 586 PO-759 — IL SOMBRERO: IL PALLONE PASSA SOPRA IL DIFENSORE] nel tratto «feint» del sombrero il pallone non sta al piede:
