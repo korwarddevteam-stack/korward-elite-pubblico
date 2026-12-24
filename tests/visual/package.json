@@ -1857,6 +1857,7 @@
     "memoria-vera-1840": "CPM_N=2 CPM_SEC=20 CPM_GIUDICA=1 node vera-1839.mjs",
     "riccioli-1841": "node riccioli-1841.mjs",
     "mani-1876": "node mani-1876.mjs",
+    "polso-1878": "node polso-1878.mjs",
     "autografi-1877": "node autografi-1877.mjs"
   },
   "dependencies": {
