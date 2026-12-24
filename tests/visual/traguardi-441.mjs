@@ -3,6 +3,7 @@
    l'albo di presenze e gol di sempre (detentori inventati, deterministici); un salvataggio vecchio riceve i traguardi in silenzio;
    dai 32 anni la card «Continui con la Nazionale?» e «Lascio la Nazionale» chiude convocazioni e tornei (natTournamentPatch vero).
    Rosso: CPM_NO_G441=1. */
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 import { apri } from './misura-309-sonda.mjs';
 import { sleep } from './lib/harness.mjs';
 const ROSSO = !!process.env.CPM_NO_G441;
@@ -23,7 +24,7 @@ const P = await page.evaluate(() => {
   return { det: JSON.stringify(a) === JSON.stringify(b), diverso: JSON.stringify(a) !== JSON.stringify(c), nomi, distinti: new Set(nomi).size === nomi.length,
     rec: [a.pres[0].n, a.gol[0].n], silenzio: s && s.silenzio, nSil: s && s.nuovi.length }; });
 console.log('puro', JSON.stringify(P));
-await page.getByText(/^\s*continua/i).last().click().catch(() => {}); await sleep(3500);
+await page.getByText(/^\s*continua/i).last().click().catch(() => {}); await attendiSalvataggio543(page, { motivo: 'traguardi-441 r.26' });
 let p = await leggi(page);
 const A = { ids: (p.trag441 || []).map(x => x.id), nuovo: p.trag441Nuovo || null, diario: (p.diary || []).filter(d => d.type === 'trag441').map(d => d.headline) };
 A.card = await page.evaluate(() => { const c = document.querySelector('[data-cpm="traguardo-441"]'); return c ? c.getAttribute('data-trag441') : null; });
@@ -40,7 +41,7 @@ if (ROSSO) await page.evaluate(() => { window.__CPM_NO_G441 = 1; });
 await page.getByText(/^\s*continua/i).last().click().catch(() => {}); await sleep(3500);
 const B = { card: await page.evaluate(() => !!document.querySelector('[data-cpm="addio-441"]')) };
 { const el = page.locator('[data-cpm="addio-441"]'); if (await el.count()) { await el.evaluate(e => e.scrollIntoView({ block: 'center' })); await sleep(300); await page.screenshot({ path: process.env.CPM_SHOT2 || '/tmp/addio-441.png' }); } }
-await page.evaluate(() => { const b = document.querySelector('[data-addio441="lascio"]'); if (b) b.click(); }); await sleep(1200);
+await page.evaluate(() => { const b = document.querySelector('[data-addio441="lascio"]'); if (b) b.click(); }); await attendiSalvataggio543(page, { motivo: 'traguardi-441 r.43' });
 p = await leggi(page); B.addio = p.addioNaz441 || null; B.chiusa = await page.evaluate(() => !document.querySelector('[data-cpm="addio-441"]'));
 await page.waitForFunction(() => window.__CPM_CAREER && typeof window.__CPM_CAREER.natTournamentPatch === 'function', { timeout: 30000 }).catch(() => {});
 B.patch = await page.evaluate((pp) => { const C = window.__CPM_CAREER; const q = { ...pp, season: 8, week: 8, euroMondiale: null, worldMemory: [], nationsCupQueue: null, cammino440: null };

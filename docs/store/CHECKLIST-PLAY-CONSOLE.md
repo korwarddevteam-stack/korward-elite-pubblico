@@ -38,7 +38,7 @@
    Poi leggere l'impronta SHA-256 della firma Google e pubblicare `assetlinks.json` (proposta in `USCITA-STORE-184.md` §10.5),
    altrimenti il gioco si apre con la barra dell'indirizzo.
 9. **Contenuti dell'app** in Console — bozze pronte in `SCHEDA-PLAY.md`:
-   informativa privacy `https://antoniovairo-rgb.github.io/Carrier-manager-/privacy.html` · annunci: no · accesso all'app: nessun
+   informativa privacy `https://korward-elite.pages.dev/privacy.html` · annunci: no · accesso all'app: nessun
    login · classificazione dei contenuti (questionario IARC) · pubblico di destinazione · sicurezza dei dati · categoria.
 10. **Scheda dello store**: nome, descrizione breve e completa (`SCHEDA-PLAY.md`), icona 512, grafica 1024×500, screenshot telefono
     (`IMMAGINI.md`), email di contatto `korward.devteam@gmail.com`.

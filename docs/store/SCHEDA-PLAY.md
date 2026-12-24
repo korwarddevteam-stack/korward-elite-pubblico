@@ -67,8 +67,8 @@ Cosa ho tolto rispetto a `STORE_LISTING.md` e perché (decide il PO se rimetterl
 | Categoria | **Sport** (alternativa: Simulazione) | gioco di carriera calcistica |
 | Tag | carriera, calcio, manager di un giocatore | da scegliere nell'elenco della Console |
 | Email di contatto della scheda | `korward.devteam@gmail.com` | contatto del progetto (mai l'email personale del PO) |
-| Sito web | `https://antoniovairo-rgb.github.io/Carrier-manager-/` | facoltativo |
-| Informativa sulla privacy | `https://antoniovairo-rgb.github.io/Carrier-manager-/privacy.html` | raggiungibile oggi: HTTP 200, 5.274 byte, «Ultimo aggiornamento: 9 novembre 2026» (curl, 17/11/2026) |
+| Sito web | `https://korward-elite.pages.dev/` | facoltativo |
+| Informativa sulla privacy | `https://korward-elite.pages.dev/privacy.html` | raggiungibile (curl 23/12/2026: 308 verso /privacy, poi HTTP 200); dopo la pubblicazione di questo giro porta «Ultimo aggiornamento: 23 dicembre 2026» |
 
 ## Classificazione dei contenuti (bozza delle risposte al questionario IARC)
 

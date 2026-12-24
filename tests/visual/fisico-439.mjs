@@ -2,6 +2,7 @@
    cambiano davvero i due punti che decidono il corpo dell'eroe (weeklyGrowthFields e simInjuryRoll, gli handler veri via __CPM_CAREER):
    intensa = meno calo fisico e piu' infortuni, minuti = meno infortuni e meno stanchezza, tecnica = la tecnica non cala. Sotto i 30 nessuna card.
    Rosso: CPM_NO_G439=1 (nessuna card, nessun effetto). */
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 import { apri } from './misura-309-sonda.mjs';
 import { sleep } from './lib/harness.mjs';
 const ROSSO = !!process.env.CPM_NO_G439;
@@ -30,7 +31,7 @@ const M = await page.evaluate((B) => {
 console.log('misure', JSON.stringify(M));
 const r = await page.evaluate(() => { const c = document.querySelector('[data-cpm="fisico-439"]'); return { card: !!c, n: c ? c.querySelectorAll('[data-piano439]').length : 0, over: document.documentElement.scrollWidth > 412 }; });
 { const el = page.locator('[data-cpm="fisico-439"]'); if (await el.count()) { await el.evaluate(e => e.scrollIntoView({ block: 'center' })); await sleep(300); await page.screenshot({ path: process.env.CPM_SHOT || '/tmp/fisico-439.png' }); } }
-await page.evaluate(() => { const b = document.querySelector('[data-piano439="minuti"]'); if (b) b.click(); }); await sleep(1200);
+await page.evaluate(() => { const b = document.querySelector('[data-piano439="minuti"]'); if (b) b.click(); }); await attendiSalvataggio543(page, { motivo: 'fisico-439 r.33' });
 r.salvato = await page.evaluate(() => { try { const p = JSON.parse(localStorage.getItem('cpm-v3')).player; return p.fisico439 ? p.fisico439.piano : null; } catch (e) { return null; } });
 r.dopo = await page.evaluate(() => !!document.querySelector('[data-cpm="fisico-439"]'));
 r.giovane = await page.evaluate((B) => typeof fisico439Aperto === 'function' ? fisico439Aperto({ ...B, age: 29 }) : null, BASE);

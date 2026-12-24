@@ -1,0 +1,103 @@
+# Braccia nelle altre scene 3D (giri 1610-1619 · PO-1837/1846, giro 1710 PO-1937)
+
+Richiesta di Antonio, 23/12: «mi raccomando alle scene 3D, al movimento del braccio e relativa posizione umana, in molte scene sembrano controrcersi».
+Scene: ritiro, autografi, parata, festa, spogliatoio (la premiazione e la partita sono di altri thread).
+
+Strumento: `tests/visual/braccia-passi-1610.mjs`, stesse righe di `braccia-cens-1580` ma con l'orologio della pagina a passi di 1/30 s
+(400-480 disegni in 45 s invece di 10-20) e foto ingrandita di un corpo dalla camera vera del gioco.
+
+## 1610 · Il braccio quasi disteso tremava (src/12 `_spalle146`)
+- Causa: con la clip a 1-3 gradi di piega la regola delle spalle deve piegare il gomito di 6-20 gradi, e il piano del gomito era rumore.
+- Misura (ritiro, 6 s): gomiti di lato o all'indietro 77 fotogrammi → 0; l'omero saltava di 20-26 gradi fra due fotogrammi.
+- Sotto 25 gradi il piano passa in modo continuo alla cerniera dell'osso; sopra 40 e' quello della clip, come prima.
+- Rosso `__CPM_NO_G1610`. In foto ferma non si vede: e' un tremolio.
+
+## 1611 · La corsa si fermava un fotogramma a ogni falcata (src/11 `loadGLB`)
+- Causa: le clip che girano in tondo hanno la prima chiave a 1/24 s: a ogni giro 0,042 s di posa ferma, poi lo scatto.
+- Misura (ritiro, 6 s): fotogrammi fermi in mezzo alla corsa 50 → 0. Vale anche in partita (passo, corsa, passi di lato e all'indietro).
+- I gesti non sono toccati. Rosso `__CPM_NO_G1611`.
+
+## 1612 · Il volto a mosaico (src/16 `_veste470`)
+- Visto guardando il ritiro da vicino: la trama del ritratto finiva sulla testa vecchia finche' non arrivava il file della geometria.
+- Misura (ritiro, file trattenuti 2,5 s): 22 fotogrammi, fino a 3 visi insieme → 0. Rosso `__CPM_NO_G1612`.
+- Foto: `volto-1612-prima-dopo-412.jpg`.
+
+## 1613 · Autografi: mani sulla faccia e sciarpe come tavole (src/12 `_mani1613`, src/16 `_sciarpa1613`)
+- Sciarpa: due assi rigide agganciate con gli assi dell'osso del collo, di traverso davanti ai volti (156 letture storte su 156 → 0). Ora e' una
+  striscia a bande coi colori del club, sulle quote misurate del petto, che segue il busto.
+- Applauso: due clip battono le mani davanti alla bocca. `_spalle146` ha un terzo argomento facoltativo che abbassa le due mani davanti al petto
+  quando sono vicine; lo usano solo gli autografi (partita e altre scene identiche). Letture con le mani sulla faccia 209 → 47 (resta la clip che alza la mano).
+- Guardiano `autografi-1613`, rosso `__CPM_NO_G1613`. Foto: `autografi-1613-prima-dopo-412.jpg`.
+- Verdi: autografi-1613, autografi-1023, autografi-1184, spalle-146, mappa-unica, check-src.
+
+## 1614 · Parata: il braccio che scattava (src/12 `_spalle146`)
+- Causa: la spalla alta scende sotto il tetto solo se la mano della clip resta a portata. Con la mano sotto la spalla e il braccio quasi disteso la
+  risposta passava da zero a tutto in un fotogramma: gomito 10 → 63 → 10 gradi, omero 27 gradi.
+- Ora scende sempre, e a braccio quasi disteso la mano scende con lei. Colpi in 9 s: 5 → 0. Toglie da sola anche quasi tutti i gomiti storti del 1610.
+- Vale per ogni corpo che passa da `_spalle146`, anche in partita. Guardiano `spalla-1614`, rosso `__CPM_NO_G1614`.
+
+## 1615 · Parata: maglie del colore del club (src/16 `_maglia1615`)
+- Il colore passava due volte in lineare e la curva dei toni schiacciava i colori scuri: il granata #8a1c2b si vedeva #5f312c, marrone.
+- La curva si inverte e il riflesso frontale sul cotone e' ridotto: granata #92252c, blu #1d4ed8 → #2d56cb, rosso acceso come prima (pullman-204 verde).
+- Guardiano `maglia-1615`, rosso `__CPM_NO_G1615`. Foto: `maglia-1615-prima-dopo-412.jpg`.
+- Verdi per 1614-1615: spalla-1614, maglia-1615, pullman-204 (M), braccia-1610 (rosso A ora con entrambi gli interruttori), autografi-1613, spalle-146,
+  mappa-unica. Non finito qui per il tempo: braccia-1580 (tre partite).
+
+## Giro 1616 · PO-1843 — Festa nello spogliatoio
+
+- Applausi: eroe, #4 e #5 battevano le mani davanti alla bocca (stesse clip degli autografi). Ora davanti al petto, con una rampa di 0,3 s al cambio di gesto. Letture con le mani in faccia: 44 contro 593-625.
+- Secchio: chi lo porta lo teneva DENTRO la pancia (0,16 m di maglia dentro il cono). La presa passa da 0,3 portate a 0,40 m davanti e 0,27 m di lato: 0,02 m. L'alzata e il getto non cambiano (gavettone-895 verde e rosso come attesi).
+- Interruttore `__CPM_NO_G1616`, guardiano `npm run festa-1616`. Foto: `festa-1616-prima-dopo-412.jpg`.
+
+## Giro 1617 · PO-1844 — Firma: la foto finale (src/16)
+La foto con la sciarpa era così stretta che tagliava eroe, presidente e sciarpa, e i pollici bucavano la stoffa. La camera arretra finché sciarpa e
+teste stanno nel quadro anche sul telefono (sciarpa fino a 0,95 del bordo contro 1,96), i pollici stanno distesi dietro la sciarpa (−1,1 cm contro
++3,4 cm davanti). Guardiano `npm run firma-1617`, rosso `__CPM_NO_G1617`. Foto `firma-1617-prima-dopo-412.jpg`.
+
+## Giro 1618 · PO-1845 — Applausi: viso scoperto e battito che si vede (src/12 `_batte1618`, src/16)
+Nella serata di presentazione chi saluta la tribuna batteva le mani davanti alla bocca, e in tutte le scene il battito era di 4-7 cm: da lontano le mani
+sembravano ferme e in alcune clip non si toccavano mai. Ora l'applauso sta davanti al petto (terzo argomento di `_spalle146`, passato anche da serata e
+mister della parata) e l'apertura si allarga partendo dal punto più stretto degli ultimi battiti, che diventa contatto. Serata: mani sul volto 0 passi su
+60 contro 58, apertura del battito 19,4 cm contro 6,1. Vale anche per autografi e festa. La clip «clap twice hand up» resta a braccia alte.
+Guardiano `npm run applauso-1618`, rosso `__CPM_NO_G1618`. Foto `presentazione-1618-prima-dopo-412.jpg`.
+`presentazione-225` pretendeva le mani sopra le spalle per 1,5 s: ora chiede dal petto in su (−25 cm), perché quella posa era il difetto.
+Controlli: firma-1617, applauso-1618, autografi-1613, festa-1616, firma-1019, firma-1178, serata-261 verdi; presentazione-225 verde sui bracci verde e
+verde256 (bracci rossi non rifatti, oltre il tempo del banco). **spalle-146 rosso** per un solo rilievo, «panchina: nuca 0,005 > 0,005»: al limite, su una
+scena che non passa il terzo argomento; non rifatto sulla base. Non girati: catena completa e partita-vera.
+
+## Giro 1619 · PO-1846 — Galà: i presentatori non sono più statue (src/16 `_posa1619`, `_busta1619`)
+Chi presentava teneva la busta di lato a braccio teso, con le dita che la bucavano, e l'altra mano ferma a mezz'aria; il collega non si muoveva mai, nemmeno
+al vincitore. Ora chi presenta tiene la busta davanti a sé con due mani e la guarda ogni tanto; l'altro aspetta con le mani una sull'altra e al vincitore
+si volta verso il trofeo e applaude. Busta di lato dal petto: 0 larghezze di spalle contro 0,85; polsi di chi applaude da 0,28 a 0,79 contro fermi a 1,29;
+nessuno scatto (3,7 cm al massimo in 1/30 s). Guardiano `npm run gala-1619`, rosso `__CPM_NO_G1619`. Foto `gala-1619-prima-dopo-412.jpg`.
+`_ik1581` ha un argomento facoltativo in più (verso del gomito): senza, i bimbi restano come prima.
+Controlli verdi: gala-1619, gala-1029, gala-1175, gala-3d, gala-presentatori-516, mani-bimbi-1581, mappa-unica. Non girati: catena completa, partita-vera.
+
+## Giro 1710 · PO-1937 · infermeria, fisioterapia e sala stampa: l'eroe seduto
+
+Difetto: l'eroe sul lettino sembrava senza collo, con le spalle enormi e i gomiti larghi. Prima ipotesi (busto piegato in avanti) smentita dalla misura: 2 gradi.
+Causa: la clip porta la testa avanti (collo-testa 51 gradi, il medico in piedi 35), le spalle 16,8 cm sotto la base del collo, le mani in punta di ginocchio.
+Correzione (`_seduto1710`, src/16, una volta sola dopo la clip): collo indietro con lo sguardo invariato, spalle su, mani a meta' coscia sopra la stoffa, gomiti stretti.
+In piu': il cartello «AREA MEDICA» col nome del club era coperto dalla finestra; ora sta sopra ed e' intero.
+
+| | prima | dopo |
+|---|---|---|
+| collo-testa, infermeria / fisioterapia | 51,3 / 54,1 gradi | 32 / 34,6 gradi |
+| spalle sotto la base del collo | 16,8 cm | 12,9 cm |
+| gomiti in fuori | 5,8 cm | 2,8 cm |
+| cartello coperto | 21% | 0 |
+
+Sala stampa (stessa clip, stessa correzione, mani sul tavolo invariate): collo-testa da 43,4 a 23,1 gradi, spalle da 16,8 a 12,9 cm. Verdi anche sala-1187 e dita-sf5.
+Pullman guardato: nessun difetto.
+
+Guardiano `npm run seduto-1710` (verde e rosso `__CPM_NO_G1710`). Verdi: infermeria-1018, infermeria-1183, infermiera-1049, braccia-sf3, mappa-unica, test:logic. Non girati: catena completa, partita-vera.
+
+![sala stampa, prima a sinistra e dopo a destra](sala-stampa-1710-prima-dopo.jpg)
+
+![infermeria e fisioterapia, prima e dopo](infermeria-1710-prima-dopo-412.jpg)
+
+## Controlli dei giri 1610-1612
+Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
+passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
+passi-1029: bracci verdi buoni (1,9%), i bracci rossi non cadono abbastanza sul banco; gia' segnalato debole sulla base prima di questi giri.
+Non girati: catena completa, presentazione-225, serata-261, partita-vera (li gioca il trenino).

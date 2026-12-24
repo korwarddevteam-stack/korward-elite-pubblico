@@ -65,7 +65,10 @@ const BUDGET = +(process.env.CPM_BUDGET_MS || 450000), T0 = Date.now();/* [giro 
    tetto, poi il verdetto resta quello di sempre. */
 const giudicatiOra = () => snaps.filter(s => s.d >= SOGLIA && !s.held && !s.nascosto).length + attese.filter(s => s.d >= SOGLIA).length;
 const scaduto = () => BUDGET && Date.now() - T0 > (giudicatiOra() >= 3 ? BUDGET : 1.6 * BUDGET);
-for (let round = 0; round < SCENE_TARGET * 4 && scene < SCENE_TARGET && !scaduto(); round++) {
+/* [giro 1323] sul runner (Chrome 161, CPU lenta) 7 scene davano 9 snap, tutti «held» (il gioco li copre aspettando il nero) e solo 2 salti giudicati:
+   CIECO (minimo 3, invariato). Finche' i giudicati sono meno di 3 si continua con altre scene, fino a 3 volte il bersaglio e comunque dentro il tetto di
+   tempo di sopra; chi giudica di piu' non cambia mai il verdetto di una corsa che ne ha gia' 3. */
+for (let round = 0; round < SCENE_TARGET * 12 && (scene < SCENE_TARGET || (giudicatiOra() < 3 && scene < 3 * SCENE_TARGET)) && !scaduto(); round++) {
   const inPlay = (await matchPhase(page)) === 'playing';/* [giro 797] la fase da __CPM_PHASE, mai da __CPM_STATE (7.494) */
   if (!inPlay) {
     if (++secchi >= 12) { secchi = 0; try { await openMatch(page, port, { skipLoadAll: true }); await sleep(700); } catch (e) { break; } }
