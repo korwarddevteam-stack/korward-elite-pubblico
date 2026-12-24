@@ -971,6 +971,7 @@
     "ombre-1895": "node ombre-1895.mjs && CPM_ROSSO=1 node ombre-1895.mjs",
     "bordo-1901": "node bordo-1901.mjs",
     "persone-1902": "node persone-1902.mjs",
+    "visi-2047": "node visi-2047.mjs",
     "tifosi-1904": "CPM_MAX=0 node gesti-1346.mjs parata,autografi && CPM_MIN=1 CPM_FLAGS='{\"__CPM_NO_G1904\":1}' node gesti-1346.mjs parata",
     "viaggi-1900": "node viaggi-1900.mjs",
     "piano-1899": "node piano-1899.mjs && CPM_ROSSO=1 node piano-1899.mjs",
