@@ -40,7 +40,7 @@ const snap = () => page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(
   return { fatti, s: p.season, w: p.week, mor: p.morale, form: p.form, trust: p.coachTrust, role: p.squadRole, log0: (p.log || [])[0] || '', nmh: (p.matchHistory || []).length,
     m: m && { won: m.won, drew: m.drew, g: m.goals, r: m.rating, sq: !!m.squalificato, inj: !!m.injured }, scr: window.__CPM_CAREER.screen() }; });
 for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
-  if (TRASF && stag + 1 === TRASF && (await page.evaluate(() => window.__CPM_CAREER.snapshot().week)) === 5 && !globalThis.__fatto1480) { globalThis.__fatto1480 = 1;
+  if (TRASF && stag + 1 === TRASF && (await page.evaluate(() => window.__CPM_CAREER.snapshot().week)) === +(process.env.TRASF_W || 5) /* [giro 1825] TRASF_W */ && !globalThis.__fatto1480) { globalThis.__fatto1480 = 1;
     const tr = await page.evaluate((LEGA) => { const C = window.__CPM_CAREER; const p = C.snapshot(); const c = CLUBS.filter(x => x.lg === LEGA).sort((a, b) => b.p - a.p)[2]; if (!c) return null;
       const o = generateTransferOffer(p) || {}; Object.assign(o, { club: c, type: 'trasferimento definitivo', minutaggio: 70, moralBonus: 5, growthBonus: 5, prestigeRatio: 1, wage: 30000, duration: 3 }); C.setOffer(o); return c.n + ' (' + c.lg + ')'; }, LEGA_DEST);
     await sleep(600); if (tr) { await page.evaluate(() => window.__CPM_CAREER.acceptOffer && window.__CPM_CAREER.acceptOffer()); await sleep(1000); }
