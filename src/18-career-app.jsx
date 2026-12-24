@@ -1269,7 +1269,12 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
        4 di 8 (sim): 0–0 vs Turchia · Cap #9» della sosta della settimana 35, dopo la Coppa delle Nazioni d'estate. La settimana prima
        della 1ª e' l'estate della stagione prima (39). Rosso __CPM_NO_G1666. */
     const _cur1666=notifWkRef.current,_prev1666=(_cur1666%100===1)?_cur1666-100+38:_cur1666-1,_no1666=typeof window!=="undefined"&&window.__CPM_NO_G1666;
-    while(nx&&nx.wk&&(nx.iv247?(!_no1666&&nx.wk<_prev1666):nx.prio?(!(typeof window!=="undefined"&&window.__CPM_NO_G1664)&&nx.wk<(_no1666?_cur1666-1:_prev1666)):nx.wk<_cur1666))nx=notifQRef.current.shift();/* stantio: la settimana e' cambiata · [giro 1664] anche un prioritario (il risultato della gara) scade dopo una settimana: in carriera vera il «Vittoria 2–0 … voto 7,7» della 6ª settimana usciva alla 10ª, da infortunato, come fosse l'ultima gara (coda ferma dietro i momenti a tutto schermo). Il risultato della settimana appena chiusa resta. Rosso __CPM_NO_G1664 */
+    /* [giro 1667] un avviso GIA' a schermo, rimesso in coda perche' si e' aperta una scena, si rivede solo nella stessa settimana.
+       MISURATO (carriera vera, misura-racconti-1480 con __CPM_TOAST1667): «Contusione in partita! Stop: 1 settimana.» nato e mostrato
+       alla settimana 38, rimesso in coda dalla scena e rivisto alla 39 dopo una gara dell'Europeo giocata senza di te: sembrava un
+       infortunio nuovo. Rosso __CPM_NO_G1667. */
+    const _no1667=typeof window!=="undefined"&&window.__CPM_NO_G1667;
+    while(nx&&nx.wk&&(nx.iv247?(!_no1666&&nx.wk<((nx.visto1667&&!_no1667)?_cur1666:_prev1666)):nx.prio?(!(typeof window!=="undefined"&&window.__CPM_NO_G1664)&&nx.wk<(_no1666?_cur1666-1:_prev1666)):nx.wk<_cur1666))nx=notifQRef.current.shift();/* stantio: la settimana e' cambiata · [giro 1664] anche un prioritario (il risultato della gara) scade dopo una settimana: in carriera vera il «Vittoria 2–0 … voto 7,7» della 6ª settimana usciva alla 10ª, da infortunato, come fosse l'ultima gara (coda ferma dietro i momenti a tutto schermo). Il risultato della settimana appena chiusa resta. Rosso __CPM_NO_G1664 */
     if(!nx){setNotifPending(false);return;}
     const _q=notifQRef.current.length,_dur=_q>=4?1500:_q>=2?2100:_q>=1?2800:3600;
     /* [giro 1200d provvisorio] il toast sta in basso, sopra la barra: se sotto di lui c'e' a vista un tasto «Gioca», «Simula» o «Vivi la settimana»
@@ -1277,7 +1282,8 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
        Simula). Rosso __CPM_NO_G1200D = sempre in basso. */
     if(!(typeof window!=='undefined'&&window.__CPM_NO_G1200D))try{const H=window.innerHeight||0;nx={...nx,alto:[...document.querySelectorAll('button')].some(b=>{if(!b.offsetParent||!/\b(Gioca|Simula|Vivi la settimana)/i.test(b.textContent||''))return false;const q=b.getBoundingClientRect();return q.bottom>H-260&&q.top<H-60;})};}catch(_e1200d){}
     notifBusyRef.current=true;setNotif(nx);try{AudioMgr.notifyCue(nx.msg,nx.color);}catch(_a){}
-    if(_CPM_TEST)try{(window.__CPM_TOAST223=window.__CPM_TOAST223||[]).push(String(nx.msg));}catch(_t){}/* [PO-223] solo collaudo: cio' che va DAVVERO a schermo (il DOM perde i toast brevi) */
+    if(_CPM_TEST)try{(window.__CPM_TOAST223=window.__CPM_TOAST223||[]).push(String(nx.msg));}catch(_t){}
+    if(_CPM_TEST)try{(window.__CPM_TOAST1667=window.__CPM_TOAST1667||[]).push({m:String(nx.msg).slice(0,80),wk:nx.wk,cur:notifWkRef.current,iv:!!nx.iv247,prio:!!nx.prio});}catch(_t){}/* [giro 1667] solo collaudo: con la settimana in cui l'avviso e' nato *//* [PO-223] solo collaudo: cio' che va DAVVERO a schermo (il DOM perde i toast brevi) */
     setNotifPending(true);
     setTimeout(()=>{setNotif(null);if(modaleAperto256()&&!nx.rip256)notifQRef.current.unshift({...nx,rip256:1});/* [giro 26 PO-256] il Modal si e' aperto mentre il toast era in scena (e lo ha nascosto): torna in testa alla coda, una volta sola */setTimeout(()=>{notifBusyRef.current=false;if(!notifQRef.current.length)setNotifPending(false);_drainNotif();},260);},_dur);};
   const[modaliN256,setModaliN256]=useState(()=>_modali256.n);/* [giro 26 PO-256] quanti Modal sono aperti: il toast in scena si nasconde, la coda riparte alla chiusura */
@@ -1298,14 +1304,14 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      restava sopra la scena degli autografi e ne copriva il titolo. Rosso __CPM_NO_G1307. */
   useEffect(()=>{const ap=!!(impScena863||infScena1018||autScena883);const era=scena1307Ref.current;scena1307Ref.current=ap;
     if(typeof window!=='undefined'&&window.__CPM_NO_G1307)return;
-    if(ap&&!era){if(notif){notifQRef.current.unshift({...notif,iv247:true});setNotif(null);}}
+    if(ap&&!era){if(notif){notifQRef.current.unshift({...notif,iv247:true,visto1667:true});setNotif(null);}}
     else if(!ap&&era){setTimeout(_drainNotif,350);}
   },[impScena863,infScena1018,autScena883]);// eslint-disable-line
   /* [giro 1308] mentre un avviso e' a schermo o in attesa, ogni 400 ms: se e' comparsa una scena a tutto schermo l'avviso torna in coda;
      se la scena non c'e' piu' la coda riparte. Gira solo con un avviso vivo (3,6 s al massimo, o finche' la coda aspetta). */
   useEffect(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1308)return;if(!notif&&!notifPending)return;
     const t=setInterval(()=>{const sc=scenaDom1308();
-      if(sc&&notif){notifQRef.current.unshift({...notif,iv247:true});setNotif(null);}
+      if(sc&&notif){notifQRef.current.unshift({...notif,iv247:true,visto1667:true});setNotif(null);}
       else if(!sc&&!notif&&notifPending&&!notifBusyRef.current)_drainNotif();},400);
     return()=>clearInterval(t);},[notif,notifPending]);// eslint-disable-line
   /* [giro 1309 · PO-1536] intervista sul telefono: il riquadro delle risposte e' alto al massimo 71vh e scorre dentro. A 360 px col
@@ -1321,7 +1327,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   },[interviewModal]);
   useEffect(()=>{const ap=!!interviewModal;const era=ivAperta247Ref.current;ivAperta247Ref.current=ap;
     if(typeof window!=='undefined'&&window.__CPM_NO_IV247)return;
-    if(ap&&!era){notifQRef.current.forEach(x=>{x.iv247=true;});if(notif){notifQRef.current.unshift({...notif,iv247:true});setNotif(null);}}/* un toast gia' a schermo torna in testa alla coda: lo rivedrai dopo */
+    if(ap&&!era){notifQRef.current.forEach(x=>{x.iv247=true;});if(notif){notifQRef.current.unshift({...notif,iv247:true,visto1667:true});setNotif(null);}}/* un toast gia' a schermo torna in testa alla coda: lo rivedrai dopo */
     else if(!ap&&era){setTimeout(_drainNotif,350);}
   },[interviewModal]);// eslint-disable-line
   // Sprint 19 — OVR milestone check (separate useEffect to avoid computing OVR outside setPlayer)
@@ -2883,7 +2889,7 @@ const getThisWeekMatchday=()=>{
         setSeasonEndData({season:player.season,club:player.club,finalStandings:fs,playerStats:{goals:player.goals||0,assists:player.assists||0,matches:player.matches||0,ovr:player.ovr||60},champion:fs[0]||null,playerPos:pp,isChampion:pp===0,awards:(player.lastAwards&&player.lastAwards.aw)||null,seasonObjectives:player.seasonObjectives||[],rival:null,euro:player.euro||null,leagueOverrides:player.leagueOverrides||{}});
         setScreen("seasonEnd");return true;}catch(e){return "error:"+(e&&e.message);}},
       toast1664:(m,o)=>{try{notify(m,TH.primary,o);return true;}catch(e){return "error:"+(e&&e.message);}},
-      toast1666:(m)=>{notifQRef.current.push({msg:m,color:TH.primary,prio:false,wk:notifWkRef.current,iv247:true});setNotifPending(true);return notifWkRef.current;},/* [giro 1666] solo sonda: un avviso rimasto in coda per un'intervista *//* [giro 1664] accoda un avviso (guardiano testi-1664) */
+      toast1666:(m,v)=>{notifQRef.current.push({msg:m,color:TH.primary,prio:false,wk:notifWkRef.current,iv247:true,...(v?{visto1667:true}:{})});setNotifPending(true);return notifWkRef.current;},/* [giro 1666] solo sonda: un avviso rimasto in coda per un'intervista *//* [giro 1664] accoda un avviso (guardiano testi-1664) */
       forceIv1660:(q)=>{try{setInterviewModal({q,paper:NEWSPAPERS[0],opponent:"FC Test",matchCtx:"weekly"});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 1660] apre un'intervista con la domanda data (guardiano testi-1660) */
       forceIv183:(i,ctx,part)=>{try{const q=IV_FATTI183[i|0];if(!q)return "nessuna";setInterviewModal({q,paper:NEWSPAPERS[(i|0)%NEWSPAPERS.length],opponent:"FC Test",matchCtx:ctx||"win",partita24:part||{hs:2,as:1,casa:true,voto:7.9,gol:2}});return q.q;}catch(e){return "error:"+(e&&e.message);}},/* [giro 183] foto delle domande nuove sui fatti (solo sonde) */
       forceInterview:(ctx,fuori,x1360)=>{try{const iw=pickInterviewByCtx({...player,lastMatchCtx:ctx||"win"});setInterviewModal({...(x1360?{casa1360:x1360.casa,comp1360:(typeof compIntervista1360==="function")?compIntervista1360(player,x1360.context||"league"):null}:{})/* [giro 1360] solo banco: chi ospita e competizione */,q:iw.q,paper:(player.journalists||[])[0]||null,journalistId:((player.journalists||[])[0]||{}).id,opponent:"FC Test",matchCtx:ctx||"win",partita24:(ctx||"win")==="loss"?{hs:0,as:2,casa:true,voto:5.5,gol:0}:(ctx==="draw")?{hs:1,as:1,casa:true,voto:6.5,gol:1}:{hs:2,as:1,casa:true,voto:7.5,gol:1},...(fuori?{partita24:{hs:2,as:1,casa:false,voto:7.5,gol:1}}:{})});return true;}catch(e){return "error:"+(e&&e.message);}},/* [7.43.0] collaudo mixed zone 3D */
@@ -4842,7 +4848,7 @@ const getThisWeekMatchday=()=>{
              chiusa o titolo in cassaforte, niente capitolo. */
           const _pl0v=(_stS[0]&&_stS[0].played)||0;const _remV=Math.max(0,2*((_stS.length||18)-1)-_pl0v);
           if(_remV>=1&&((_stS[0].pts||0)-(_stS[1].pts||0))<=_remV*3)
-          _volata164={key:K("volata_w"+wk),e:"🔥",title:_tier2v?"La volata promozione":"La volata scudetto",body:`Primo posto, ${(_stS[0].pts||0)-(_stS[1].pts||0)} punt${((_stS[0].pts||0)-(_stS[1].pts||0))===1?"o":"i"} su ${_stS[1].n||_stS[1].name||"la seconda"}: in città non si parla d'altro. ${_tier2v?"La promozione è a un passo: ogni punto da qui alla fine pesa come un macigno.":"Il campionato è la corsa più lunga e più vera che esista — ogni punto da qui alla fine pesa come un macigno."}`,fx:{morale:2}};}
+          _volata164={key:K("volata_w"+wk),e:"🔥",title:_tier2v?"La volata promozione":"La volata scudetto",body:`${/* [giro 1667] a pari punti non si dice «0 punti su»: misurato in carriera vera (S2, W34-35, «Primo posto, 0 punti su FC Rossoneri»). Rosso __CPM_NO_G1667 */((_stS[0].pts||0)===(_stS[1].pts||0)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1667))?`Primo posto a pari punti con ${_stS[1].n||_stS[1].name||"la seconda"}`:`Primo posto, ${(_stS[0].pts||0)-(_stS[1].pts||0)} punt${((_stS[0].pts||0)-(_stS[1].pts||0))===1?"o":"i"} su ${_stS[1].n||_stS[1].name||"la seconda"}`}: in città non si parla d'altro. ${_tier2v?"La promozione è a un passo: ogni punto da qui alla fine pesa come un macigno.":"Il campionato è la corsa più lunga e più vera che esista — ogni punto da qui alla fine pesa come un macigno."}`,fx:{morale:2}};}
       }
       // — ARCO «IL RITORNO DA EX» (dal calendario + storia di carriera) —
       const exClubs=new Set((p.history||[]).map(h=>h&&h.club).filter(n=>n&&n!==(p.club?.n)));
