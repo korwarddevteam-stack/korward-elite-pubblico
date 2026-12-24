@@ -391,3 +391,7 @@ Causa: erano gli unici corpi in piedi fuori dalle regole delle altre scene (gamb
 Correzione (`_staff2015`, src/12): caviglie a 32 cm, braccia che pendono, i quattro in momenti diversi della clip; per i seduti spalle, polsi, sguardo e pantaloncino si sistemano una volta, alla nascita, un pezzo a fotogramma. Rosso `__CPM_NO_G2015`.
 Guardiano `panchina-2015`: caviglie 0,319 m (rosso 0,582), omero 20,9 gradi (rosso 42,4), sguardo dei seduti 4,8 gradi (rosso 21,5). La soglia dell'omero (26) e' fissata dopo la prima misura. Foto `panchina-2015-prima-dopo.jpg` (camera del banco, non della regia).
 Verdi: panchina-2015, panchina-glb, panchina-2112, mister-553, sguardo-564, test:logic, mappa-unica. Rosso gia' sulla base con lo stesso valore: panchina-293 (piedi dal suolo 0,151 contro 0,15). Non girati: memoria-938, catena completa, partita-vera, validate-situations.
+
+## Giro 2016 · PO-2243 · le riserve in panchina hanno la pelle
+Sintomo: visi bianchi come il gesso accanto al mister. Causa: senza figurina nessuno tingeva la pelle dei seduti (la trama chiara del pacchetto). Correzione (`_riserva2016`, src/12): pelle e capelli da una figurina, senza la testa cotta (memoria). Rosso `__CPM_NO_G2016`.
+Guardiano `panchina-2015` (stessa pagina): rosso meno blu del viso 70-94, col rosso 25-26. Verdi: panchina-2015, panchina-glb, panchina-2112, mister-553. memoria-938 non conclusa in 9 minuti (prima partita: 312 e 297 MB): non giudicata.
