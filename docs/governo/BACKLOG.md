@@ -328,6 +328,17 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2055 | 24/12 | giro 1828: corsa al capocannoniere: Ancora dietro | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1828.md |
 | PO-2056 | 24/12 | giro 1829: progetto del club annunciato solo dopo 6 settimane | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1829.md |
 | PO-2057 | 24/12 | giro 1830: rivale diventato compagno: niente notizie e conteggi veri | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1830.md |
+| PO-2031 | 24/12 | giro 1804: zoom del tiro che tagliava fuori l'eroe mentre calcia | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1804.md |
+| PO-1864 | 24/12 | giro 1637: controllo dei materiali nuovi ogni secondo: teste cotte prima dell'highlight, non al primo fotogramma | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1637.md |
+| PO-1868 | 24/12 | giro 1641: dopo il terzo provino il tasto delle offerte si vede senza scorrere | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1641.md |
+| PO-1869 | 24/12 | giro 1642: prima del provino il tasto «Inizia il provino» sempre visibile | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1642.md |
+| PO-1870 | 24/12 | giro 1643: creazione: nome del campo visibile sugli schermi bassi | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1643.md |
+| PO-1871 | 24/12 | giro 1644: primo giorno in Primavera: «Avvia Stagione» visibile senza scorrere | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1644.md |
+| PO-2062 | 24/12 | giro 1835: colletto della maglia da vicino | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1835.md |
+| PO-2063 | 24/12 | giro 1836: polsino della manica uguale tutto attorno | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1836.md |
+| PO-2064 | 24/12 | giro 1837: tolta la riga arancione fra fronte e capelli nello spogliatoio | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1837.md |
+| PO-2072 | 24/12 | giro 1845: veterano fino al ritiro: niente rinnovo nell'addio, erede già allievo, un ragazzo alla volta, premio e festa annunciati | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1845.md |
+| PO-2076 | 24/12 | giro 1849: duello vinto con i gol di campionato, niente panchina al capitano, cambio di clima senza ripetizioni e col titolo giusto | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1849.md |
 
 ## Idee da riprendere (1)
 
