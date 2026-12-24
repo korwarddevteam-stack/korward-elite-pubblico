@@ -8236,9 +8236,9 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
     const faiPalla=(x,z)=>{const b=new T.Mesh(geoPalla,matPalla);b.position.set(x,0.11,z);b.rotation.set(R(x*7+z)*6,R(x+z*5)*6,0);scene.add(b);ombra(x,z,0.3);return b;};
     const _n518=scene.children.length;
     {const gc=new T.ConeGeometry(0.14,0.3,10),mc=new T.MeshStandardMaterial({color:0xff7a1a,roughness:0.8});
-      const pos=idea==="foto"?[[-4.4,2.4],[4.4,2.4],[-5.2,3.4],[5.2,3.4]]:campoV?[[-6,17],[-6,19],[-6,21],[-6,23],[5.5,12],[7,12],[-4.6,6.4],[4.6,6.4],[-5.8,7.6],[5.8,7.6]]:[[-6,17],[-6,19],[-6,21],[-6,23],[5.5,12],[7,12]];
+      const pos=idea==="foto"?[[-4.4,2.4],[4.4,2.4],[-5.2,3.4],[5.2,3.4]]:campoV?[[-6,17],[-6,19],[-6,21],[-6,23],[5.5,12],_g2020()?[5.4,13.2]:[7,12],[-4.6,6.4],[4.6,6.4],[-5.8,7.6],[5.8,7.6]]:[[-6,17],[-6,19],[-6,21],[-6,23],[5.5,12],[7,12]];
       pos.forEach(p=>{const m=new T.Mesh(gc,mc);m.position.set(p[0],0.15,p[1]);scene.add(m);});
-      (idea==="foto"?[[0,1.0]]:campoV?[[7.6,15.2],[8.1,15.6],[7.2,15.8],[-7.5,9.5],[-1.5,5.0],[1.6,5.3],[-3.6,6.3],[3.9,6.5],[0.7,6.4]]:[[7.6,15.2],[8.1,15.6],[7.2,15.8],[-7.5,9.5]]).forEach(p=>{const n0=scene.children.length;faiPalla(p[0],p[1]);if(p[1]>4.5&&p[1]<7)scene.children.slice(n0).forEach(o=>{o.userData.sparsa1905=1;});});/* [giro 1905] i palloni sparsi davanti alla foto di squadra: nella foto si tolgono */
+      (idea==="foto"?[[0,1.0]]:campoV?[...(_g2020()?[[5.4,15.6],[5.9,16.1],[5.1,16.3]]:[[7.6,15.2],[8.1,15.6],[7.2,15.8]])/* [giro 2020] fuori dalla pista */,[-7.5,9.5],[-1.5,5.0],[1.6,5.3],[-3.6,6.3],[3.9,6.5],[0.7,6.4]]:[[7.6,15.2],[8.1,15.6],[7.2,15.8],[-7.5,9.5]]).forEach(p=>{const n0=scene.children.length;faiPalla(p[0],p[1]);if(p[1]>4.5&&p[1]<7)scene.children.slice(n0).forEach(o=>{o.userData.sparsa1905=1;});});/* [giro 1905] i palloni sparsi davanti alla foto di squadra: nella foto si tolgono */
       if(campoV){/* primo piano della foto: la sacca a rete coi palloni e la cassa delle borracce */
         const sacca=new T.Group();sacca.position.set(-1.95,0,6.3);scene.add(sacca);sacca.userData.sparsa1905=1;/* [giro 1905] nella foto restava mezza fuori dal bordo sinistro */
         for(let i=0;i<7;i++){const b=new T.Mesh(geoPalla,matPalla);const a=i/7*Math.PI*2;b.position.set(i<6?Math.cos(a)*0.13:0,i<6?0.13:0.33,i<6?Math.sin(a)*0.13:0);b.scale.setScalar(1.05);sacca.add(b);}
@@ -8555,11 +8555,13 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         const a=0.6+el*0.045;_v.set(_c.x+Math.sin(a)*13,3.4,_c.z+Math.cos(a)*13);if(fot<3)cam.position.copy(_v);else cam.position.lerp(_v,Math.min(1,dt*(_g1824()?2.4:0.8)));
         if(fot<3||!S.gv){S.gv=1;S.guarda.copy(_c);}else S.guarda.lerp(_c,Math.min(1,dt*(_g1824()?6:0.9)));}
       if(idea==="foto"){const zz=10.2-Math.min(1,el/6)*1.5;cam.position.z+=(zz-cam.position.z)*Math.min(1,dt*2);}
+      const g2020=campoV&&_g2020();if(g2020)for(const u of uomini)_guarda2020(u,dt,true);
       for(let i=0;i<uomini.length;i++)uomini[i].mx.update(dt);
       if(S.sc&&S.sc.dopo)S.sc.dopo(dt);/* [giro 971] pose per ossa dopo il mixer, prima di _spalle146 */
       if(S.tif701){if(!S.sc&&S.tif701[0]&&S.tif701[0].f==null){for(const u of S.tif701){u.f=false;suona(u,u.sed?'rohr-sitting-phone-video':'rohr-swaying-arms',{t:R(7900+u.i)*3,vel:0.5,sfuma:0});}}
         for(const u of S.tif701){u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}}}
       if(typeof _spalle146==='function'&&typeof _ossa23==='function')for(let i=0;i<uomini.length;i++){try{const u=uomini[i];let pt=0;if(_g1822()&&u===S.mister){const v=_petto1613(u._c518);pt=u.pt1822=u.pt1822==null?v:u.pt1822+Math.max(-dt/0.3,Math.min(dt/0.3,v-u.pt1822));}/* [giro 1822] */_spalle146(_ossa23(u.av),null,pt);_piedi1716(u.av,0);}catch(_e){}}
+      if(g2020)for(const u of uomini)if(u.av.visible)_guarda2020(u,dt,false);/* [giro 2020] */
       if(S.guarda)cam.lookAt(S.guarda);
       _antiZ1241(scene,'ritiro',renderer);renderer.render(scene,cam);
       if(campoV&&stato.pronta&&(fot%12)===0)testimone518();
@@ -13246,7 +13248,8 @@ const CATENA1884=/^(upperarm|lowerarm|hand|(index|middle|ring|pinky|thumb)_0[1-3
 /* i vertici (mondo) delle maglie il cui materiale si chiama cosi' */
 function _verti1884(av,re){const T=THREE,out=[],a=new T.Vector3(),v=new T.Vector3(),W=new T.Vector4(),J=new T.Vector4();av.updateMatrixWorld(true);av.traverse(o=>{if(!o.isSkinnedMesh||!o.visible||!o.skeleton||!o.material||!re.test(o.material.name||''))return;const g=o.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,ps=g.attributes.position;
     const B=o.skeleton.bones.map((b,k)=>new T.Matrix4().multiplyMatrices(b.matrixWorld,o.skeleton.boneInverses[k]).multiply(o.bindMatrix));
-    for(let i=0;i<ps.count;i++){J.fromBufferAttribute(si,i);W.fromBufferAttribute(sw,i);const q=[W.x,W.y,W.z,W.w],h=[J.x,J.y,J.z,J.w],tot=q[0]+q[1]+q[2]+q[3]||1;v.set(0,0,0);for(let k=0;k<4;k++)if(q[k])v.addScaledVector(a.fromBufferAttribute(ps,i).applyMatrix4(B[h[k]]),q[k]/tot);out.push(v.x,v.y,v.z);}});return out;}
+    for(let i=0;i<ps.count;i++){J.fromBufferAttribute(si,i);W.fromBufferAttribute(sw,i);const q=[W.x,W.y,W.z,W.w],h=[J.x,J.y,J.z,J.w],tot=q[0]+q[1]+q[2]+q[3]||1;v.set(0,0,0);for(let k=0;k<4;k++)if(q[k])v.addScaledVector(a.fromBufferAttribute(ps,i).applyMatrix4(B[h[k]]),q[k]/tot);out.push(v.x,v.y,v.z);}
+    /* [giro 2148] modello lontano (riserve): i vertici distano piu' di 5 cm, si campionano anche i triangoli */if(av.userData.rado2148&&g.index){const I=g.index,b0=out.length-ps.count*3;for(let i=0;i+2<I.count;i+=3){const p=[0,1,2].map(k=>b0+I.getX(i+k)*3);for(let a1=0;a1<=4;a1++)for(let b1=0;b1<=4-a1;b1++){const c1=4-a1-b1;for(let k=0;k<3;k++)out.push((out[p[0]+k]*a1+out[p[1]+k]*b1+out[p[2]+k]*c1)/4);}}}});return out;}
 /* la quota della coscia (pantaloncino compreso) in un punto della pianta: il punto piu' alto entro 3 cm, sfumato fino a 5 */
 function _coscia1884(av){const V=_verti1884(av,/^Hyper(Shorts|Leg)/),K=new Map(),c=0.05,k=(x,z)=>Math.floor(x/c)+','+Math.floor(z/c);for(let i=0;i<V.length;i+=3){const q=k(V[i],V[i+2]);if(!K.has(q))K.set(q,[]);K.get(q).push(i);}
   return (x,z)=>{let y=-9;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const i of K.get(k(x+a*c,z+b*c))||[]){const d=Math.hypot(V[i]-x,V[i+2]-z);if(d<0.05)y=Math.max(y,V[i+1]-(d>0.03?(d-0.03)*1.5:0));}return y;};}
@@ -14313,6 +14316,15 @@ function _g1618(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1618);}
 /* [giro 1822 · PO-2049] IL MISTER CHE PARLA ALLA SQUADRA NON SPALANCA LE BRACCIA SOPRA LA TESTA. Nello spogliatoio e nel ritiro il suo «forza» era la clip da
    tifoso `clap twice hand up`: in tre decimi le mani andavano dai fianchi a sopra la testa e poi battevano sotto il mento. Ora applaude davanti al petto
    (`standing clapping` con la correzione del giro 1613). Rosso __CPM_NO_G1822. */
+/* [giro 2020 · PO-2247, seguito di «mi raccomando alla naturalezza dei gesti» (Antonio 24/12 08:40)] CHI CORRE GUARDA DAVANTI A SE'. Nelle clip `jog` e
+   `running` del pacchetto lo sguardo sta 28-33 gradi sotto l'orizzonte: tutto il gruppo del ritiro correva fissando l'erba. Collo e testa si alzano di
+   22 gradi (restano 7 sotto: chi corre guarda una quindicina di metri avanti) in rampa di 0,3 s, dopo la clip; prima del mixer si disfa, cosi' niente si
+   accumula. Il dondolio della clip resta. Rosso __CPM_NO_G2020 (anche i due palloni e il conetto in mezzo alla pista). Guardiano corsa-sguardo-2020. */
+const _g2020=()=>typeof window==='undefined'||!window.__CPM_NO_G2020;
+function _guarda2020(u,dt,prima){try{const v=u.av,o=v.userData.o2020||(v.userData.o2020=(()=>{let n=null,h=null;v.traverse(b=>{if(b.isBone){if(b.name==='neck_01')n=n||b;else if(b.name==='head')h=h||b;}});return n&&h?{n,h,qn:n.quaternion.clone(),qh:h.quaternion.clone(),k:0,su:false}:{};})());if(!o.n)return;
+  if(prima){if(o.su){o.n.quaternion.copy(o.qn);o.h.quaternion.copy(o.qh);o.su=false;}return;}
+  const c=u.cur&&u.cur.getClip?u.cur.getClip().name:'',va=c==='jog'||c==='running';o.k=o.nato?Math.max(0,Math.min(1,o.k+(va?dt:-dt)/0.3)):va?1:0;o.nato=true;if(!(o.k>0))return;
+  const s=sguardo564(v,v);if(s==null)return;o.qn.copy(o.n.quaternion);o.qh.copy(o.h.quaternion);o.su=true;const k=o.k*o.k*(3-2*o.k);alzaTesta564(v,v,s-22*k);}catch(_e){}}
 function _g1822(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1822);}catch(_e){return true;}}
 const _forza1822=()=>_g1822()?'rohr-standing-clapping':'rohr-clap-twice-hand-up';
 function _petto1613(nome){return _g1613()&&(nome==='rohr-standing-clapping'||nome==='rohr-clapping-hands-up')?1:0;}

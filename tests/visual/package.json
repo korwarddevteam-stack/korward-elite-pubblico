@@ -1931,6 +1931,8 @@
     "bimbi-pelle-1880": "node bimbi-pelle-1880.mjs",
     "atterra-braccio-2018": "node atterra-braccio-2018.mjs",
     "spalle-scene-2019": "node spalle-scene-2019.mjs",
+    "corsa-sguardo-2020": "node corsa-sguardo-2020.mjs",
+    "pugno-2021": "node pugno-2021.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
