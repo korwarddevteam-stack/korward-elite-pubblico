@@ -1971,7 +1971,11 @@
     "rigori-2081": "node rigori-2081.mjs && FL=__CPM_NO_G2081 node rigori-2081.mjs",
     "maniche-2014": "node maniche-2014.mjs",
     "panchina-2015": "node panchina-2015.mjs",
-    "convocazioni-2098": "node convocazioni-2098.mjs"
+    "convocazioni-2098": "node convocazioni-2098.mjs",
+    "autografi-2040": "node autografi-2040.mjs",
+    "orlo-2049": "node orlo-2049.mjs",
+    "zona-mista-2048": "node zona-mista-2048.mjs && node zona-mista-2048.mjs --rosso",
+    "zona-mista-2041": "CPM_FOTO=0 node zm-2041.mjs --giudica && CPM_FOTO=0 CASI=915x412x0,740x360x0 node zm-2041.mjs --rosso"
   },
   "dependencies": {
     "playwright": "^1.48.0",
