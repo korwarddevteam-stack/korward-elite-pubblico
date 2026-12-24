@@ -4678,6 +4678,8 @@ const getThisWeekMatchday=()=>{
   const durFirma1962=(p,o)=>{try{const d=(o&&o.duration)||2;if(/prest/.test((o&&o.type)||""))return d;
     if(o&&o.isRenewal)return Math.max(1,(p.contract&&p.contract.duration)||0)+d;
     if(_g159b()&&(p.week||1)<=5)return Math.max(1,d);return contrattoFirma159(p.season||1,d,(p.week||1)>5).duration;}catch(_e){return (o&&o.duration)||2;}};
+  /* [giro 1963] presenze col club del prestito = presenze della stagione meno quelle che avevi alla firma */
+  const _pres1963=(p,ln)=>{const m=p.matches||0;if((typeof window!=='undefined'&&window.__CPM_NO_G1963)||!ln||ln.matches1963==null)return m;return Math.max(0,m-ln.matches1963);};
   const presentazioneView=(p)=>{try{
     if((p.proStatus||"u18")!=="pro")return null;
     const cid=(p.club&&p.club.id)||"";
@@ -7327,7 +7329,10 @@ const getThisWeekMatchday=()=>{
             setTimeout(()=>notify(`↩️ Opzione non esercitata — rientri ${artClub1426(_pcn91()||"club madre","a")}.`,"#6366f1"),400);
           }
         }else if(_lt3==="prestito con obbligo"){
-          if((p.matches||0)>=(_loanE3.minMatches||10)){
+          /* [giro 1963 · PO-2190] «scatta con almeno N presenze» sono le presenze COL CLUB DEL PRESTITO: contava le presenze della stagione,
+             comprese quelle col club madre prima della firma (a gennaio con 16 gare gia' giocate l'obbligo scattava gia' firmando). Ora si
+             tolgono le presenze che avevi alla firma (`matches1963`; un salvataggio senza il campo resta come prima). Rosso __CPM_NO_G1963. */
+          if(_pres1963(p,_loanE3)>=(_loanE3.minMatches||10)){
             _loanStayClub={...(p.club||{}),transferType:"trasferimento definitivo"};
             _loanNewDeal={duration:2,wage:Math.round(((p.contract&&p.contract.wage)||600)*1.10),expiresAtSeason:newSeason+2};
             setTimeout(()=>notify(`💰 Obbligo scattato — rimani ${artClub1426(p.club?.n||"club","a")} a titolo definitivo!`,"#16a34a"),400);
@@ -7340,8 +7345,8 @@ const getThisWeekMatchday=()=>{
            quattro esiti). Ora una riga: rientro, opzione o obbligo, coi fatti veri. Rosso __CPM_NO_G1924. */
         if(!(typeof window!=='undefined'&&window.__CPM_NO_G1924)){const _qui=p.club?.n||"il club",_casa=_lp91.parentClub?.n||"il club madre",_pr=_loanE3.type||"prestito";
           _loanDiary1924={season:p.season||1,week:38,type:"story",e:_loanStayClub?"💰":"↩️",headline:_loanStayClub?`Resti ${artClub1426(_qui,"a")}`:`Fine del prestito ${artClub1426(_qui,"a")}`,
-            body:_loanStayClub?(_pr==="prestito con obbligo"?`L'obbligo di riscatto è scattato con ${p.matches||0} presenze: ora sei un giocatore ${artClub1426(_qui,"di")} a titolo definitivo.`:`${cap1426(artClub1426(_qui,""))} ha esercitato l'opzione di riscatto: resti a titolo definitivo.`)
-              :(_pr==="prestito con opzione"?`${cap1426(artClub1426(_qui,""))} non ha esercitato l'opzione: torni ${artClub1426(_casa,"a")}.`:_pr==="prestito con obbligo"?`L'obbligo di riscatto non è scattato (${p.matches||0} presenze su ${_lp91.minMatches||10}): torni ${artClub1426(_casa,"a")}.`:`Finita la stagione in prestito, torni ${artClub1426(_casa,"a")}.`),color:"#6366f1"};}
+            body:_loanStayClub?(_pr==="prestito con obbligo"?`L'obbligo di riscatto è scattato con ${_pres1963(p,_lp91)} presenze: ora sei un giocatore ${artClub1426(_qui,"di")} a titolo definitivo.`:`${cap1426(artClub1426(_qui,""))} ha esercitato l'opzione di riscatto: resti a titolo definitivo.`)
+              :(_pr==="prestito con opzione"?`${cap1426(artClub1426(_qui,""))} non ha esercitato l'opzione: torni ${artClub1426(_casa,"a")}.`:_pr==="prestito con obbligo"?`L'obbligo di riscatto non è scattato (${_pres1963(p,_lp91)} presenze su ${_lp91.minMatches||10}): torni ${artClub1426(_casa,"a")}.`:`Finita la stagione in prestito, torni ${artClub1426(_casa,"a")}.`),color:"#6366f1"};}
         _loanE3=null;
       }
       const _nextClubRaw94=_loanReturnClub||_loanStayClub||_nextClubPre||p.club; // Sprint 84 + E-3 + §9.5: loan return / conversione definitiva overrides
@@ -8071,7 +8076,7 @@ const getThisWeekMatchday=()=>{
       const newClub={..._L212.newClub,transferType:tc.type};
       // E-3: set loan record when offer type is a prestito
       const _tcIsLoan=(tc.type||"").includes("prest");
-      const _newLoan=_tcIsLoan?{parentClubId:p.club?.id,parentClub:p.club,parentContract:(p.contract?{...p.contract}:null),type:tc.type,untilSeason:(p.season||1)+1,buyClause:tc.buyClause||null,minMatches:tc.minMatches||null}:null;/* [5.98.0 EC-4] il contratto col club madre viene RICORDATO */
+      const _newLoan=_tcIsLoan?{parentClubId:p.club?.id,parentClub:p.club,parentContract:(p.contract?{...p.contract}:null),type:tc.type,untilSeason:(p.season||1)+1,buyClause:tc.buyClause||null,minMatches:tc.minMatches||null,...((typeof window!=='undefined'&&window.__CPM_NO_G1963)?{}:{matches1963:p.matches||0})/* [giro 1963] presenze gia' fatte alla firma */}:null;/* [5.98.0 EC-4] il contratto col club madre viene RICORDATO */
       const lcs=_L212.lcs;
       const currentWeek=p.week||1;
       let newCalendar=_L212.newCalendar;
