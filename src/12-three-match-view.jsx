@@ -19521,12 +19521,21 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
         const _MIN96=0.62;
         const _on1411=!(typeof window!=='undefined'&&window.__CPM_NO_G1411)&&P.matchPhase==='hl_result'&&!!awayGkMesh&&!!hero&&(oppActType==='gk_catch'||oppActType==='gk_block'||oppActType==='gk_dive'||ballArcActive||sr.current._l1411===P.hlSitKey);
         if(_on1411)sr.current._l1411=P.hlSitKey;/* acceso una volta, resta acceso fino a fine esito: il gesto del portiere finisce prima della scena */
+        /* [giro 1569 PO-1796 — rosso __CPM_NO_G1569] A AZIONE FINITA NESSUNO RESTA ATTACCATO ALL'EROE. MISURATO (gi14 punizione, presa alta
+           del portiere, corpi accesi): finito l'esito un avversario arrivava sull'eroe e restava a 0,62 u (la soglia qui sopra) per 12
+           fotogrammi, ossa a 0,15-0,2 u: a schermo un corpo dentro l'altro, a pallone lontano. Nell'esito, a volo e costruzione finiti (il post-arco puo' restare vivo: la presa del portiere lo tiene),
+           fra l'eroe (anche nel suo gesto di reazione, «miss») e un corpo senza gesto in corso la distanza minima e' 1,0 u (il pallone non e' entro 1,2 u da nessuno dei due): cede
+           l'altro, come sempre. Nei duelli e nei gesti resta 0,62. */
+        const _calm1569=!(typeof window!=='undefined'&&window.__CPM_NO_G1569)&&P.matchPhase==='hl_result'&&!ballArcActive&&!tlOn&&!!hero&&!!ball;
         for(let it=0;it<3;it++){let mv=0;
           for(let i=0;i<_L96.length;i++)for(let j=i+1;j<_L96.length;j++){const A=_L96[i],B=_L96[j];let dx=B._sx96-A._sx96,dz=B._sz96-A._sz96,d=Math.hypot(dx,dz);
             /* [giro 1411 PO-1638, rosso __CPM_NO_G1411] EROE E PORTIERE NON FINISCONO UNO DENTRO L'ALTRO. MISURATO (gi0 1 contro 1,
                parato, corpi accesi): dopo il tiro l'eroe continuava la corsa verso il pallone e si fermava a 0,62 u dal portiere (questa soglia),
                coi due corpi compenetrati per tutta la presa. Nell'esito, col portiere gia' nel suo gesto (o il pallone in volo), fra eroe e portiere la distanza minima e' 1,15 u e a cedere e' l'EROE, perche' il portiere sta prendendo il pallone. */
-            const _gk11=_on1411&&((A.proc===hero&&B.proc===awayGkMesh)||(B.proc===hero&&A.proc===awayGkMesh)),_M11=_gk11?1.15:_MIN96;
+            const _gk11=_on1411&&((A.proc===hero&&B.proc===awayGkMesh)||(B.proc===hero&&A.proc===awayGkMesh));
+            const _c69=!_gk11&&_calm1569&&(A.proc===hero?!B._gName:(B.proc===hero&&!A._gName))&&Math.hypot(ball.position.x-A._sx96,ball.position.z-A._sz96)>1.2&&Math.hypot(ball.position.x-B._sx96,ball.position.z-B._sz96)>1.2;
+            const _M11=_gk11?1.15:(_c69?1.0:_MIN96);
+            if(_c69&&d<1.0&&typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{const W=(window.__CPM_G1569=window.__CPM_G1569||{n:0,dmin:9});W.n++;if(d<W.dmin)W.dmin=+d.toFixed(2);}catch(_e){}}
             if(d>=_M11)continue;if(d<1e-3){dx=(i%2?1:-1);dz=0.3;d=Math.hypot(dx,dz);}const ux=dx/d,uz=dz/d,g=_M11-d;
             const eA=A.proc===hero,eB=B.proc===hero;const kA=_gk11?(eA?1:0):(eA?0:(eB?1:0.5)),kB=_gk11?(eB?1:0):(eB?0:(eA?1:0.5));
             A._sx96-=ux*g*kA;A._sz96-=uz*g*kA;B._sx96+=ux*g*kB;B._sz96+=uz*g*kB;mv++;}
