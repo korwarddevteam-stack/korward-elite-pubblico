@@ -16,3 +16,8 @@ calcio fra pallone e portiere c'erano 0,6-1,6 u. Il pallone restava a terra dava
 di questo giro, non dal guardiano.
 
 Non provato sul telefono.
+
+## Dopo la prova generale
+- **raccolta-1687 rosso, regressione vera del 2031.** Su un tiro parato da meno di 6 u la respinta finiva a 2,3-2,5 u dal portiere (prima circa 1,0), oltre i 2,3 u della raccolta: restava a guardarla. Causa: il ramo «deflect» tira il pallone verso un punto fisso (x 39), non lo muove la velocita' del rimbalzo. Ora su quei tiri il punto d'arrivo e' 1,6 u davanti al portiere (`_corto2031`) e la deriva di lato e' limitata. Misurato (gi10, 4 scene): pallone a 1,03-1,08 u, in mano dopo 1,40-1,45 s, 4 su 4; col rosso mai.
+- **passi-portiere-1689:** col portiere piu' avanti su gi97 fa pochi passi e il braccio rosso non separava. I due bracci del guardiano girano ora con `__CPM_NO_G2031` (la misura sono i passi, non la distanza dal tiratore). Soglie invariate.
+
