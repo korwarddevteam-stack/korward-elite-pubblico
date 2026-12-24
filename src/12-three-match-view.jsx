@@ -922,7 +922,7 @@ function _ossaMano1711(root,lato){const u=root.userData,K='m1711'+lato;let M=u[K
 let _w1711=null;
 /* la mano di «lato» impugna un tubo: G punto sull'asse, A verso indice->mignolo lungo il tubo, N verso in cui guarda il palmo (verso il tubo), r raggio;
    piatto: il tubo e' il bordo di un disco, le dita stanno distese dietro e il pollice davanti */
-function _impugna1711(root,lato,G,A,N,r,w,polo,key,piatto,curva){try{const T=THREE,B=_braccio1025(root,lato),M=_ossaMano1711(root,lato);if(!B||!M||!(w>0))return 0;
+function _impugna1711(root,lato,G,A,N,r,w,polo,key,piatto,curva,dt){try{const T=THREE,B=_braccio1025(root,lato),M=_ossaMano1711(root,lato);if(!B||!M||!(w>0))return 0;
   const W=_w1711||(_w1711={D:new T.Vector3(),n:new T.Vector3(),o:new T.Vector3(),t:new T.Vector3(),h:new T.Vector3(),a:new T.Vector3(),b:new T.Vector3(),c:new T.Vector3(),e:new T.Vector3(),g:new T.Vector3(),m1:new T.Matrix4(),m2:new T.Matrix4(),qh:new T.Quaternion(),q:new T.Quaternion(),pw:new T.Quaternion(),qs:new T.Quaternion()});
   W.n.copy(N).addScaledVector(A,-N.dot(A)).normalize();W.D.crossVectors(W.n,A).multiplyScalar(M.s).normalize();
   W.m1.makeBasis(A,W.n,W.D);W.m2.makeBasis(M.a,M.n,M.d);if(W.m2.determinant()<0||W.m1.determinant()<0){W.m1.makeBasis(W.n,A,W.D);W.m2.makeBasis(M.n,M.a,M.d);}
@@ -930,9 +930,11 @@ function _impugna1711(root,lato,G,A,N,r,w,polo,key,piatto,curva){try{const T=THR
   /* il tubo sta alla radice delle dita, contro il palmo */
   W.o.copy(M.off).applyQuaternion(W.qh);const dietro=r+(piatto&&/B$/.test(key)?0.007:0.013),su=piatto?-0.030:0.010;
   W.t.copy(G).addScaledVector(W.n,-dietro).addScaledVector(W.D,su).sub(W.o);
-  _ik1025(B,W.t,w,polo);
+  let C14=null;const qv=W.q2||(W.q2=new T.Quaternion()),tv=W.t2||(W.t2=new T.Vector3());qv.copy(W.qh);tv.copy(W.t);
+  if(_g1714()){C14=_cambio1714(root,lato,key,qv,polo,dt);if(C14.e<1){/* il palmo sullo stesso punto del manico, con la mano girata solo in parte */W.a.copy(M.n).applyQuaternion(qv);W.b.copy(M.d).applyQuaternion(qv);W.o.copy(M.off).applyQuaternion(qv);tv.copy(G).addScaledVector(W.a,-dietro).addScaledVector(W.b,su).sub(W.o);}}
+  _ik1025(B,tv,w,polo);
   const L=root.userData.c1583||(root.userData.c1583=[]);const tieni=b=>{const o={b,qi:b.quaternion.clone(),qo:null};L.push(o);return o;};
-  const H=M.H;H.updateWorldMatrix(true,true);H.parent.getWorldQuaternion(W.pw).normalize().invert();const oh=tieni(H);W.q.copy(W.pw).multiply(W.qh);H.quaternion.slerp(W.q,w);H.updateMatrixWorld(true);oh.qo=H.quaternion.clone();
+  const H=M.H;H.updateWorldMatrix(true,true);H.parent.getWorldQuaternion(W.pw).normalize().invert();const oh=tieni(H);W.q.copy(W.pw).multiply(qv);H.quaternion.slerp(W.q,w);H.updateMatrixWorld(true);oh.qo=H.quaternion.clone();
   /* dita: si chiudono finche' il segmento tocca il tubo. Il conto si fa una volta per tipo di presa, nel riferimento della mano; poi si rimette la posa trovata */
   let S=M.sol[key];const tutte=M.dita.concat([M.pol]);
   if(!S){S=M.sol[key]=[];H.getWorldPosition(W.h);H.getWorldQuaternion(W.qs).normalize();const rel=v=>v.clone().applyQuaternion(W.qh.clone().invert()).applyQuaternion(W.qs);
@@ -961,11 +963,21 @@ function _impugna1711(root,lato,G,A,N,r,w,polo,key,piatto,curva){try{const T=THR
         for(let giro=0;giro<24;giro++){let mosso=false;for(let i=0;i<3;i++)for(let k=0;k<2;k++)for(const v of [0.06,-0.06]){if(Math.abs(tot[i][k]+v)>lim[i])continue;const as=k?dd:ax;gira(f[i],as,v);const c=costo();if(c<best-1e-5){best=c;tot[i][k]+=v;mosso=true;}else gira(f[i],as,-v);}if(!mosso)break;}}
       S.push(f.map(b=>b.quaternion.clone()));});
     tutte.forEach((f,i)=>f.forEach((b,j)=>b.quaternion.copy(salva[i][j])));}
-  tutte.forEach((f,i)=>f.forEach((b,j)=>{const o=tieni(b);b.quaternion.slerp(S[i][j],w);o.qo=b.quaternion.clone();}));H.updateMatrixWorld(true);return 1;}catch(_e){if(typeof window!=='undefined')window.__CPM_E1711=String(_e&&_e.stack||_e);return 0;}}
+  const Sv=C14&&C14.e<1&&C14.da&&M.sol[C14.da];
+  tutte.forEach((f,i)=>f.forEach((b,j)=>{const o=tieni(b);b.quaternion.slerp(Sv?W.q.copy(Sv[i][j]).slerp(S[i][j],C14.e):S[i][j],w);o.qo=b.quaternion.clone();}));H.updateMatrixWorld(true);return 1;}catch(_e){if(typeof window!=='undefined')window.__CPM_E1711=String(_e&&_e.stack||_e);return 0;}}
+/* [giro 1714 · PO-1941] LA MANO CAMBIA IMPUGNATURA SENZA LASCIARE IL MANICO. MISURATO (finale del Mondiale vinta ai rigori, 1/30 s per passo): quando
+   la coppa passa la quota delle spalle la presa si gira (dal tratto verticale del manico a quello basso) e il freno del 1713 rallentava omero e
+   gomito: per 0,2 s la coppa saliva da sola, dieci centimetri sopra le dita del capitano. Ora si raccorda la PRESA e non il braccio: dal momento del
+   cambio, per 0,35 s, il palmo resta sul manico e intorno a quel punto girano mano, gomito e dita. Rosso __CPM_NO_G1714 (= 1713). */
+const _g1714=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1714);
+function _cambio1714(root,lato,key,q,po,dt){const u=root.userData,K='s1714'+lato,S=u[K]||(u[K]={q:new THREE.Quaternion(),po:new THREE.Vector3(),dq:new THREE.Quaternion(),dp:new THREE.Vector3(),t:1,key:null,da:null,fr:-9});
+  const now=performance.now();if(S.key!==key&&S.key&&now-S.fr<400){S.dq.copy(q).invert().premultiply(S.q);S.dp.subVectors(S.po,po);S.t=0;S.da=S.key;}else if(!S.key||now-S.fr>=400){S.t=1;S.da=null;}
+  S.key=key;S.fr=now;if(S.t<1)S.t=Math.min(1,S.t+Math.min(dt||0.016,0.1)/0.35);const e=S.t*S.t*(3-2*S.t);S.e=e;
+  if(e<1){q.premultiply(new THREE.Quaternion().slerp(S.dq,1-e));po.addScaledVector(S.dp,1-e);}S.q.copy(q);S.po.copy(po);return S;}
 /* due mani sul trofeo: alto = coppa sopra la testa (pugni sul tratto basso dei manici, dita che passano sopra il tubo verso chi guarda),
    basso = coppa davanti al petto (pugni sul tratto verticale, dall'esterno). q = posto sul manico quando sta in basso (capitano sotto, eroe sopra) */
 let _v1711=null;
-function _tiene1711(root,w,tg,q){try{if(!(w>0)||!tg)return 0;const PB=_ossa1025(root),BL=_braccio1025(root,'l'),BR=_braccio1025(root,'r');if(!PB||!PB.ba||!BL||!BR)return 0;const T=THREE;
+function _tiene1711(root,w,tg,q,dt){try{if(!(w>0)||!tg)return 0;const PB=_ossa1025(root),BL=_braccio1025(root,'l'),BR=_braccio1025(root,'r');if(!PB||!PB.ba||!BL||!BR)return 0;const T=THREE;
   const V=_v1711||(_v1711={sl:new T.Vector3(),sr:new T.Vector3(),m:new T.Vector3(),up:new T.Vector3(),r:new T.Vector3(),f:new T.Vector3(),a:new T.Vector3(),p:new T.Vector3(),v:new T.Vector3(),p2:new T.Vector3(),v2:new T.Vector3(),G:new T.Vector3(),A:new T.Vector3(),N:new T.Vector3(),po:new T.Vector3(),c:new T.Vector3(),q:new T.Quaternion(),ry:new T.Quaternion()});
   root.updateMatrixWorld(true);tg.updateMatrixWorld(true);BL.U.getWorldPosition(V.sl);BR.U.getWorldPosition(V.sr);V.m.addVectors(V.sl,V.sr).multiplyScalar(0.5);PB.ba.getWorldPosition(V.a);V.up.subVectors(V.m,V.a).normalize();
   V.r.subVectors(V.sr,V.sl);V.r.addScaledVector(V.up,-V.r.dot(V.up)).normalize();V.f.crossVectors(V.up,V.r);root.getWorldQuaternion(V.ry);V.a.set(0,0,1).applyQuaternion(V.ry);if(V.f.dot(V.a)<0)V.f.negate();
@@ -978,9 +990,10 @@ function _tiene1711(root,w,tg,q){try{if(!(w>0)||!tg)return 0;const PB=_ossa1025(
     V.G.copy(V.p).multiplyScalar(sc).applyQuaternion(V.q).add(V.c);V.A.copy(V.v).applyQuaternion(V.q);/* attacco basso -> alto: verso l'esterno */
     if(alto>0.5){V.N.copy(V.f);if(pi){V.N.set(0,0,1).applyQuaternion(V.q);if(V.N.dot(V.f)<0)V.N.negate();}}/* le dita stese dietro il piatto seguono il piatto, non il busto: prima lo bucavano */
     else{V.A.negate();V.N.copy(V.r).multiplyScalar(-s);}
-    if(B.C&&alto>0.5&&typeof _clav1031==='function'){B.C.getWorldPosition(V.a);V.po.copy(V.r).multiplyScalar(s*0.88).addScaledVector(V.up,0.47).normalize().multiplyScalar(0.2).add(V.a);_clav1031(B,V.po,w*0.6);}
+    const _s14=_g1714()&&root.userData['s1714'+lato],_e14=_s14&&_s14.key&&performance.now()-_s14.fr<400?((_s14.key.slice(-1)==='A')===(alto>0.5)?(_s14.e==null?1:_s14.e):0):1,_wc=alto>0.5?_e14:1-_e14;/* la spalla sale col cambio, non prima */
+    if(B.C&&_wc>0.01&&typeof _clav1031==='function'){B.C.getWorldPosition(V.a);V.po.copy(V.r).multiplyScalar(s*0.88).addScaledVector(V.up,0.47).normalize().multiplyScalar(0.2).add(V.a);_clav1031(B,V.po,w*0.6*_wc);}
     V.po.copy(V.r).multiplyScalar(s).addScaledVector(V.up,alto>0.5?-0.3:-1).addScaledVector(V.f,alto>0.5?0.25:-0.1);
-    n+=_impugna1711(root,lato,V.G,V.A,V.N,r,w,V.po,(k||'cup')+(alto>0.5?'A':'B'),pi,pi?null:()=>{const L=[];for(let i=0;i<=14;i++){const p=new T.Vector3(),v=new T.Vector3();_punto1711(k,i*0.05,p,v);p.x*=sx;L.push(p.multiplyScalar(sc).applyQuaternion(V.q).add(V.c));}return L;});}
+    n+=_impugna1711(root,lato,V.G,V.A,V.N,r,w,V.po,(k||'cup')+(alto>0.5?'A':'B'),pi,pi?null:()=>{const L=[];for(let i=0;i<=14;i++){const p=new T.Vector3(),v=new T.Vector3();_punto1711(k,i*0.05,p,v);p.x*=sx;L.push(p.multiplyScalar(sc).applyQuaternion(V.q).add(V.c));}return L;},dt);}
   return n;}catch(_e){if(typeof window!=='undefined')window.__CPM_E1711=String(_e&&_e.stack||_e);return 0;}}
 /* [giro 1712 · PO-1939, stessa foto di Antonio 24/12] i compagni che applaudono sembravano a braccia incrociate: nel 1582 i polsi si chiudevano a 12 cm
    con gli avambracci orizzontali e le mani, orientate dalla clip, si infilavano una davanti all'altra. Ora i gomiti stanno giu' vicino al
@@ -17965,6 +17978,8 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                 /* la barriera e' intera: i quattro di _w72 di questa scena (prima se ne disegnavano 2-3, i piu' vicini al pallone) */
                 if(S._w72&&S.players){for(let i=0;i<S._w72.length;i++){const w=S._w72[i];if(!w||w.k!==P.hlSitKey)continue;const m=S.players[i]&&S.players[i].mesh;if(!m)continue;const x=_ord.find(o=>o.av.proc===m);if(x)_tieni.add(x.index);}}
                 if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_R1272={k:String(P.hlSitKey),n:Math.min(12,_c.length)};}}
+            /* [giro 1714 · PO-1941, rosso __CPM_NO_G1714] nella premiazione con la coppa non restano uno o due AVVERSARI spaiati in mezzo al campo (dopo i rigori portiere e un compagno erano in quadro dietro la squadra) */
+            if(P.ceremony&&!P.ceremony.light&&P.ceremony.kind!=='maglia'&&P.ceremony.kind!=='promo'&&P.ceremony.kind!=='bigwin'&&_g1714())for(const x of _ord)if(x.index!==0&&x.av._team==='away')_tieni.delete(x.index);
             glbAvatars.forEach((av,index)=>{if(av&&av.root)av.root.visible=_tieni.has(index);});
             const _conta={lod0:0,lod1:0,lod2:0};
             glbAvatars.forEach(av=>{const l=av&&av._cgLod;if(l&&_conta[l]!==undefined)_conta[l]++;});
@@ -18825,7 +18840,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_N1582=(window.__CPM_N1582|0)+_n82;}catch(_e1582){}}
         /* [giro 1584] chi alza il trofeo lo prende per i manici (vedi _alza1584) */
         if(glbAvatars&&_g1711()&&trophyGrp){try{for(const _a of glbAvatars){if(!_a||!_a.proc)continue;const _t=_k1711(_a);let _k=_a._k1711||0;if(!_t&&!_k)continue;_k=_t>_k?Math.min(_t,_k+dt/0.3):Math.max(_t,_k-dt/0.3);_a._k1711=_k;const _r=_a.visualRoot||_a.root;if(!_r||_r.visible===false||!trophyGrp.visible||trophyGrp.position.y<-10||!(_k>0.01))continue;
-          _a._ik1711=_tiene1711(_r,_k*_k*(3-2*_k),trophyGrp,_a.proc===hero?0.64:0.45)||0;}}catch(_e1711){if(typeof window!=='undefined')window.__CPM_E1711=String(_e1711&&_e1711.stack||_e1711);}}
+          _a._ik1711=_tiene1711(_r,_k*_k*(3-2*_k),trophyGrp,_a.proc===hero?0.64:0.45,dt)||0;}}catch(_e1711){if(typeof window!=='undefined')window.__CPM_E1711=String(_e1711&&_e1711.stack||_e1711);}}
         if(glbAvatars&&!_g1711()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1584)){try{for(const _a of glbAvatars){if(!_a)continue;const _r=_a.visualRoot||_a.root;if(!_r)continue;
           if(_a._ik1584){_dis1583(_r);_dis1025(_r);_a._ik1584=0;}if(_a._gName!=='lift'||!_a._gAct||_r.visible===false||!_a.proc||!trophyGrp||!trophyGrp.visible||trophyGrp.position.y<-10)continue;
           if(Math.hypot(trophyGrp.position.x-_a.proc.position.x,trophyGrp.position.z-_a.proc.position.z)>0.9)continue;
@@ -18840,7 +18855,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           for(const _a of glbAvatars){if(!_a)continue;const _r=_a.visualRoot||_a.root;if(!_r||_r.visible===false)continue;const _tn=(_a._k1711||0)>0.02,_c13=(_a._gName||'-')+(_a.proc&&_a.proc._cel577||'-')+(_tn?1:0);
             /* solo nei 0,6 s dopo un cambio di gesto, col freno che si allenta: a gesto avviato l'applauso deve poter battere (frenato sempre, i palmi non si toccavano piu') */
             if(_a._c1713!==_c13){_a._c1713=_c13;_a._t1713=0.6;}else if(_a._t1713>0)_a._t1713-=dt;const _q13=Math.max(0,_a._t1713||0)/0.6;
-            const _al13=_r.userData.a1711|0;if(_tn&&_a.proc!==hero&&_a._a1713!=null&&_a._a1713!==_al13)_a._h1713=0.3;else if(_a._h1713>0)_a._h1713-=dt;_a._a1713=_tn?_al13:null;/* chi regge la coppa e cambia impugnatura (alta/bassa): due fotogrammi in piu', non un salto */
+            const _al13=_r.userData.a1711|0;if(_tn&&_a.proc!==hero&&!_g1714()&&_a._a1713!=null&&_a._a1713!==_al13)_a._h1713=0.3;else if(_a._h1713>0)_a._h1713-=dt;_a._a1713=_tn?_al13:null;/* chi regge la coppa e cambia impugnatura (alta/bassa): due fotogrammi in piu', non un salto */
             _n13+=_fluido1713(_r,dt,_tg||(_tn?!(_a._h1713>0):!(_q13>0)),_tn?1.2:1+3*(1-_q13));}
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_N1713=(window.__CPM_N1713|0)+_n13;}}
         /* [hl-credibili] LE MANI DEL CORO SULLA SCHIENA DEL MARCATORE, dopo clip e postura (come l'abbraccio dello scambio): si disfa in
