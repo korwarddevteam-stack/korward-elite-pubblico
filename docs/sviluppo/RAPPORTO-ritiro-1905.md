@@ -87,3 +87,17 @@ Il difetto si vede quando quel numero si legge coi bit ALTI: generatore `R=n=>LC
   `seededRng` (xorshift, il primo numero da semi vicini è quasi uguale) seminati con stagione/settimana/minuto.
 Verdi: semi-1912 (verde e rosso), gala-1029, gala-1757, impegni-863, presentazione-1758, test:logic. Non girati: gate, partita-vera.
 Nessuna foto nuova: cambia solo quale variante esce in ciascuna stagione, le scene sono quelle di prima.
+
+## Giro 1913 (PO-2140) — meteo, mister di prima, generatori seededRng (solo misura, gioco non toccato)
+
+- **Meteo** (`meteoSede775`, src/08; sonda `tests/visual/meteo-1913.mjs`, 3 club × stagioni 2-11 × 38 settimane = 1140 gare):
+  oggi stesso tempo della stessa settimana dell'anno prima **83,3%**, pioggia 12,2%, nebbia 5,1%; col seme mescolato
+  (`_mix32`) **12,7%**, pioggia 9,6%, nebbia 5,7%. Il tempo entra nella partita (`decideExecution`, campo bagnato):
+  scelta di Antonio sulla scheda del thread, non toccato.
+- **Mister di prima** (`misterPrima912`): lo stile esce da `(k>>3)` (bit alti di un hash che cambia solo in fondo) e
+  va in `TATTICHE_MOTORE.persona` della partita (src/15) → tocca la partita, nella stessa scheda.
+- **seededRng** (sonda /tmp, 10 stagioni, primo e terzo numero estratto): tutti i chiamanti seminati con stagione o
+  settimana sono risultati, infortuni, convocazioni, mercato. Nessuno di aspetto o frasi → niente da correggere qui.
+  Si ripetono in modo normale (5-8 decimi diversi su 10, il caso atteso e' ~6,5) tranne uno:
+  **controfferta di ingaggio** (src/18 «counter», `<0,62`): stesso sì/no ogni stagione per club
+  (milan n×9, realmadrid S×10, juventus S×10, psg n×10). Mercato: passato al coordinatore, non toccato.
