@@ -34,3 +34,22 @@ declino.tit 77,7 (bersaglio 67): rosso già dichiarato in ROSSI-DICHIARATI, e il
 ## Voce nuova
 La fiducia del mister sale da 15 a 100 in due stagioni anche con 1 gol: con la fiducia piena la riserva da 48 torna a giocare. Da misurare
 con risposte miste prima di proporre qualcosa.
+
+## Giro 2099 — la fiducia del mister ha un tetto dai risultati (scelta di Antonio 24/12 19:58 UTC, scheda «Le parole col mister devono poter portare la fiducia a 100 senza risultati?» → «No, tetto dai risultati»)
+
+**Misura (sonda misura-racconti-1480, `SCELTA=mista`, risposte a rotazione):** in due stagioni la fiducia saliva di +85 dalle risposte alle finestre e scendeva di 6 dalle partite. Una punta da 48 al Torino Athletic andava da 30 a 100 con 0 gol, e tornava titolare: la regola del giro 2098 (convocazioni dalla forza) contava solo il primo anno.
+
+**Correzione:** `tettoFid2099` e `frenoFid2099` (src/17), applicati da CareerApp a ogni cambio di settimana, stagione o fiducia, e una volta al montaggio, perché la migrazione del caricamento cancellava il riferimento.
+- **Tetto:** 55 senza voti. Altrimenti 55 + (media voto − 6,3) × 30 + gol × 5 sulle ultime 6 gare con voto, fra 55 e 100.
+- **Freno:** un aumento oltre il tetto si ferma al tetto, oppure al valore di prima se era già più alto. Un calo passa sempre.
+- **Sopra il tetto:** la fiducia scende di 1 a settimana.
+- **Primavera:** esclusa.
+
+**Dopo (stesse carriere):**
+- **Riserva da 48:** fiducia intorno a 60 con 0 gol. Nella seconda stagione 8 gare di campionato, 4 di coppa, 5 volte in tribuna.
+- **Giovane di 19 anni:** sale a 74-80 coi gol e cambia club, quindi non resta bloccato.
+- **Titolare da 80:** fiducia fra 84 e 99.
+
+**Guardiano:** `npm run fiducia-2099` (tetti, freno, Primavera, pagina vera; rosso `__CPM_NO_G2099`).
+
+**Controlli verdi:** compito-965, esonero-1014, patto-227, simula-215, ufficio-862, convocazioni-2098, test:logic, save-compat, career-critical.
