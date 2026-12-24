@@ -188,3 +188,10 @@ Controllo nuovo `tests/visual/testi-visi-2038.mjs`: rettangoli veri delle righe 
 - Misura: eroe coperto 0 su 12 (verde) contro 6 su 12 (rosso). A 384x758 l'aspetto cambia solo dove l'eroe stava sotto la scheda (gi79, gi14 al bordo). Foto `scheda-eroe-prima-dopo.jpg`.
 - Guardiano `npm run scheda-2038` (riga src/12 della mappa). Verdi: pannello-72, sotto-86, test:logic, mappa-unica. `apre-88` è rosso anche col mio rimedio spento (2 campioni contro 3-4, tutti al 2° campione con la camera ancora in viaggio, valori -571..-4930 px): preesistente, non mio. Non girati: hero-in-frame, framing-guard (lo scorrimento vale solo nella scelta).
 - In orizzontale alcune teste di AVVERSARI piccole stanno sotto i tasti (gi146, 161, 168): non toccato.
+
+## Giro 2039 / PO-2266 — partita su schermi estremi e telefono girato (solo misura)
+
+Sonda `tests/visual/schermi-2039.mjs` (corpi accesi): 8 scene × 6 schermi (915x412, 740x360, 1180x820, 820x1180, 884x1104, 412x960), nella scelta e in 14 campioni dell'esito; testa e piedi dell'eroe, pallone e pali proiettati contro testi, tasti e riquadri opachi. Modo `CPM_GIRO=1`: telefono girato a metà scena (verticale→orizzontale e ritorno).
+- Nessun difetto legato allo schermo. Eroe nel quadro e non coperto nell'86-100% dei campioni ovunque; le coperture rimaste sono lo stacco nero voluto (riquadro `inset:0` sopra la tela). gi133 esce dal quadro anche a 384x758 (dipende dall'esito, non dallo schermo). Un caso di eroe minuscolo (alt 0,03) su tablet non si ripete su pagina nuova (0,145).
+- Telefono girato: aspetto della camera sempre uguale alla tela (0 scarti su 112 campioni), nessun ritaglio.
+- Grafiche TV del ramo 1gj7dl (426c7d5d), sonda `tests/visual/tv-2039.mjs`: cartello del recupero 0-4% del campo, mai fuori schermo. **Tabellone dei rigori in orizzontale**: copre il 48% della tela a 740x360 (pali coperti, pallone 1 volta su 2) e 40% a 915x412; a 740x360 sotto la tela resta una fascia nera di 37 px. Misure e foto (`rigori-orizzontale-2039.jpg`) mandate al thread della grafica televisiva, che lo corregge.
