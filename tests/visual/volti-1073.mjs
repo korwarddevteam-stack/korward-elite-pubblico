@@ -5,6 +5,8 @@
             (2) collaudo __CPM_VER1073: ogni volta che la visita e' saltata, la visita di prima avrebbe detto 0 (errori = 0);
             (3) nei 5 s finali la visita della scena non gira piu' (visite <= 2; nella parata, senza velo, i salti crescono).
      rosso (CPM_PROVA_ROSSO=1, __CPM_NO_G1073): la (3) deve cadere (la scena si visita a ogni fotogramma).
+   [giro 2052] dai giri 1343 e 1521 anche la parata nasce velata e a velo alzato nessuno cerca piu' i volti: la (3) non aveva niente da contare (0 visite, 0
+   salti in ogni braccio, rosso gia' su main). Qui la parata si apre senza quei due giri (nessun velo), cioe' nel caso che la regola 1073 protegge.
    Uso: cd tests/visual && CPM_CHROME=/opt/pw-browsers/chromium node volti-1073.mjs */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = process.env.CPM_PROVA_ROSSO === '1';
@@ -18,7 +20,7 @@ async function giro(nome, rosso) {
   const [comp, props] = SCENE[nome];
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_VER1073 = true; if (r) window.__CPM_NO_G1073 = true; }, rosso);
+  await page.addInitScript(([r, senzaVelo]) => { window.__CPM_GLB = true; window.__CPM_VER1073 = true; if (senzaVelo) { window.__CPM_NO_G1343 = 1; window.__CPM_NO_G1521 = 1; } if (r) window.__CPM_NO_G1073 = true; }, [rosso, nome === 'parata']);
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
   await page.evaluate(([comp, props]) => { const C = eval(comp); document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(C, props)); }, [comp, props]);

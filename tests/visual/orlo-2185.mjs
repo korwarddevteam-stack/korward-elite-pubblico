@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /* [giro 2185 · PO-2412 «migliora tutti i dettagli 3D»] GUARDIANO: L'ORLO DEI PANTALONI DELLA TUTA E' UN TAGLIO DRITTO SULLA SCARPA (corpi veri, tifosi in tuta degli autografi, due bracci).
    Si legge la maschera della scarpa nella trama delle gambe (esposta sul banco con __CPM_T1105) contro la forma vera della gamba:
-   1 · ORLO: dentro i triangoli, dove il pantalone diventa scarpa: quanto quel confine si scosta dal piano dell'orlo (mm, dal 2 al 98 per cento dei punti, sulla gamba prima che il pantalone venga allargato: allargandolo l'orlo scende di lato di 1 cm, in modo liscio). I denti e gli strappi di prima si vedono qui;
-   2 · CUCITURA: lungo i bordi dei pezzi di scarpa nella trama, un punto e mezzo FUORI dal bordo: quota di campioni color pantalone (sarebbe una riga tratteggiata sulla scarpa).
+   1 · CUCITURA: lungo i bordi dei pezzi di scarpa nella trama, un punto e mezzo FUORI dal bordo: quota di campioni gia' color pantalone (lo stesso difetto della riga tratteggiata sulla mano, giro 2184);
+   2 · ORLO: dentro i triangoli, dove il pantalone diventa scarpa: quanto quel confine si scosta dal piano dell'orlo del giro 2049 (mm, dal 2 al 98 per cento dei punti, sulla gamba prima che il pantalone venga allargato).
    Soglie scritte dopo la prima misura, in fondo. «Non giudicato» (nessuna gamba, pochi campioni, errori di pagina) = rosso. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser } = await import('./lib/harness.mjs'), { apri } = await import('./braccia-passi-1610.mjs');
 const conta = `const P0=window.__P1610;window.__n=(window.__n||0)+1;if(window.__n!==40)return;const T=THREE,R=[],visti=new Set();
 P0.s.traverseVisible(o=>{const m=Array.isArray(o.material)?o.material[0]:o.material;if(!o.isSkinnedMesh||!m||!/^HyperLeg/.test(m.name||'')||!m.map||!m.map.userData||!m.map.userData.piede2185)return;const g=o.userData.geo581||o.geometry,id=m.map.uuid+g.uuid;if(visti.has(id))return;visti.add(id);
- const {M,S,F}=m.map.userData.piede2185,P=g.attributes.position,U=g.attributes.uv,I=g.index.array,B=o.skeleton,inv=n=>new T.Vector3().setFromMatrixPosition(B.boneInverses[B.bones.findIndex(b=>b.name===n)].clone().invert()),W=new Float32Array(P.count),v=new T.Vector3(),A={};for(const s of ['l','r']){const H=inv('foot_'+s),E=inv('calf_'+s),u=H.clone().sub(E).normalize(),av=inv('ball_'+s).sub(H);av.addScaledVector(u,-av.dot(u)).normalize();A[s]={H,u:u.multiplyScalar(Math.cos(.2)).addScaledVector(av,Math.sin(.2)).normalize()};}
+ const {M,S,F}=m.map.userData.piede2185,P=g.attributes.position,U=g.attributes.uv,I=g.index.array,B=o.skeleton,inv=n=>new T.Vector3().setFromMatrixPosition(B.boneInverses[B.bones.findIndex(b=>b.name===n)].clone().invert()),W=new Float32Array(P.count),v=new T.Vector3(),A={};for(const s of ['l','r']){const H=inv('foot_'+s);H.y=.095;/* ORLO2049 */A[s]={H,u:new T.Vector3(0,-1,0)};}
  for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(o.bindMatrix);const a=v.distanceTo(A.l.H)<v.distanceTo(A.r.H)?A.l:A.r;W[i]=v.sub(a.H).dot(a.u)*1000;}
  const pelle=(x,y)=>{const q=Math.max(0,Math.min(S-1,Math.floor(y)))*S+Math.max(0,Math.min(S-1,Math.floor(x)));return F&&F[q]?F[q]/255:M[q];};
  const lati=new Map(),K=i=>U.getX(i).toFixed(5)+','+U.getY(i).toFixed(5);for(let t=0;t<I.length;t+=3)for(let j=0;j<3;j++){const a=I[t+j],b=I[t+(j+1)%3],c=I[t+(j+2)%3],k=[K(a),K(b)].sort().join('|');lati.set(k,lati.has(k)?null:[a,b,c]);}

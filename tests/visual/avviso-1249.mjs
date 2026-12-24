@@ -16,7 +16,7 @@ const esiti = [];
 for (const [nome, w, h, t] of [['360n', 360, 800, '0'], ['360g', 360, 800, '30'], ['412n', 412, 915, '0'], ['412g', 412, 915, '30']]) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true }); await installCdnRoutes(ctx);
   const page = await ctx.newPage(); const err = []; page.on('pageerror', e => err.push(e.message));
-  await page.addInitScript(([s, t, r]) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G1249 = true; localStorage.setItem('cpm-v3', JSON.stringify(s)); localStorage.setItem('cpm-testo-grande', t); }, [SAVE, t, ROSSO]);
+  await page.addInitScript(([s, t, r]) => { window.__CPM_GLB = false; window.__CPM_NO_G1937 = 1;/* [giro 1937] qui si misura il posto in basso: lo spostamento in alto ha il suo guardiano (avviso-1937) */ if (r) window.__CPM_NO_G1249 = true; localStorage.setItem('cpm-v3', JSON.stringify(s)); localStorage.setItem('cpm-testo-grande', t); }, [SAVE, t, ROSSO]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => document.getElementById('root')?.children.length > 0, { timeout: 90000 }); await sleep(1200);
   try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 6000 }); } catch (e) {}

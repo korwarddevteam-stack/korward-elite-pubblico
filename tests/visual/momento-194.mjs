@@ -114,7 +114,7 @@ try {
       ok(!v.errors.length, `${c.nome}: nessun errore di pagina${v.errors.length ? ' (' + v.errors[0] + ')' : ''}`);
       await v.page.close();
     }
-    const r = await corsaConIntervista(salva(), '__CPM_NO_G194A');
+    const r = await corsaConIntervista(salva(), ['__CPM_NO_G194A', '__CPM_NO_G2048']);/* [giro 2048] senza il 194 la settimanale si monta nella corsa: con la sua scena 3D la corsa resta in pausa (giro 1242) invece di fermarsi; il rosso resta il riquadro di allora */
     const mr = r.premuto && r.fine && r.fine.motivo;
     console.log(`    rosso __CPM_NO_G194A: fermata «${mr}» · risposte da sola ${r.iv ? r.iv.length : '-'}`);
     ok(mr === 'intervista' && r.iv.length === 0, 'rosso A bocciato: la corsa si ferma con motivo «intervista»');

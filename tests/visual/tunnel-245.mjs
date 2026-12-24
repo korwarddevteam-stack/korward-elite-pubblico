@@ -48,7 +48,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 async function ingresso(c) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, serviceWorkers: 'block' }); await installCdnRoutes(ctx);
   const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(o => { window.__CPM_GLB = !!o.glb; window.__CPM_TOD = o.tod; window.__CPM_PRESENT = 1; window.__CPM_WALKTEST74 = 1; window.__CPM_G245W = []; window.__CPM_G255W = []; if (o.r255) window.__CPM_NO_G255 = true;
+  await page.addInitScript(o => { window.__CPM_GLB = !!o.glb; window.__CPM_TOD = o.tod; window.__CPM_PRESENT = 1; window.__CPM_WALKTEST74 = 1; window.__CPM_G245W = []; window.__CPM_G255W = []; window.__CPM_NO_G1564 = 1;/* giro 1325: dal giro 1564 l'ingresso del subentrante si chiude appena parte un highlight e in gioco fluido il 3D non gira: senza questo interruttore la cerimonia non va mai in scena e il guardiano non puo' misurare il percorso (0 fotogrammi «entra») */ if (o.r255) window.__CPM_NO_G255 = true;
     if (o.tipo) window.__CPM_TIPO206 = o.tipo; if (o.tpl) { window.__CPM_STADIUM_TPL_FORCE = o.tpl; window.__CPM_STADIUM_CAP_FORCE = o.cap; }
     if (o.r && !o.r255) window.__CPM_NO_G245 = true; localStorage.setItem('cpm-v3', JSON.stringify(o.s)); }, { s: SAVE, r: ROSSO, r255: R255, tpl: c.tpl || null, cap: c.cap || 0, tipo: c.tipo, tod: c.tod, glb: GLB });
   const out = { nome: c.nome, foto: [] };

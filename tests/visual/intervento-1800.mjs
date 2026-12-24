@@ -10,7 +10,7 @@ const SCENE = process.env.CPM_SCENE || '31,133,155,189';
 const film = rosso => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'in1800-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: SCENE, CPM_AZ: 0,
-    CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: 4, CPM_FLAGS: rosso ? '__CPM_NO_G1800' : '' } });
+    CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: 4, CPM_FLAGS: '__CPM_NO_G1978' + (rosso ? ',__CPM_NO_G1800' : '')/* la vista da vicino del contrasto (giro 1978) ha il suo guardiano, contrasto-1978: qui si misura solo il finale */ } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); });
 });
 const dentro = p => !!p && p[2] < 1 && Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1, med = a => [...a].sort((x, y) => x - y)[a.length >> 1];
