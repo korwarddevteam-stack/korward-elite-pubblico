@@ -161,6 +161,25 @@ Misurato con una sonda nuova (`piedi-1716.mjs`: vertici veri delle suole contro 
 - Senza difetti nelle altre misure: dita, mani dentro corpi o mobili, corpi fusi (14 scene).
 - Non toccati: scena del filmato d'avvio (suole -5 cm), autografi, presentazione, gala', impegni (suole entro 2 cm).
 
+## Giro 1717 · PO-1944 · i pantaloni della tuta e dell'abito
+
+Difetto (medico in infermeria, mister, presidente): una punta di stoffa dietro il polpaccio, due anelli scuri al ginocchio, una riga di puntini chiari dietro la gamba.
+
+Cause misurate:
+- la punta: `_pantaloni581` allargava la gamba attorno al centro calcolato sui vertici della fetta; fra 0,24 e 0,30 di altezza non ce ne sono e il centro cadeva fuori. Ora il centro viene dal taglio dei triangoli;
+- gli anelli: righe del calzettone rimaste al 12% nella tinta, e pixel trasparenti della trama al 90% del colore. Ora tinta unita;
+- i puntini chiari: i due lati della cucitura del modello non hanno gli stessi vertici, e a gamba piegata si aprono. 46 spigoli per gamba chiusi con triangolini (circa 90 vertici cuciti, nessun vertice nuovo).
+
+Strada scartata: girare i triangoli che guardano in dentro (sono la fodera: affioravano al ginocchio) e disegnare la stoffa da due lati (il giro 1049 l'aveva tolto perche' luccicava).
+
+| | prima | dopo |
+|---|---|---|
+| salto della sezione in 1 cm di altezza | 9,3 mm | 3,9 mm |
+| cuciture aperte per gamba | 46 | 0 |
+| tinta unica | 34% | 97% |
+
+Guardiano `npm run pantaloni-1717` (1 minuto, tre scene, verde e rosso `__CPM_NO_G1717`). Foto `pantaloni-1717-prima-dopo.jpg`. Verdi: mappa-unica, tuta-1106, abito-581, vesti-1252, bordocampo-876, firma-1019, piedi-a-terra-1716; infermiera-1049 rosso sotto carico (0 pixel misurati), verde rifatto. Non girato: validate-situations.
+
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
