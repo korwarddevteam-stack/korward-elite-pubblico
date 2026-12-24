@@ -2783,7 +2783,7 @@ function ThreeMatchView(props){
        allo stadio: una sola fonte, cosi' il muretto non puo' dire una competizione diversa dal resto. */
     const _cmpLbl301=String(props.competitionLabel||club?.lg||"CAMPIONATO").toUpperCase();
     const _cmpCol301=props.competitionColor||(/coppa|cup|champions|europa|conference|continental/i.test(_cmpLbl301)?"#f5c542":/mondiale|europeo|nazional/i.test(_cmpLbl301)?"#34d399":"#d27f8c");
-    try{/* [7.732.0 — IL CAMBIO CAMPO SI VEDE: LO STADIO GIRA ALLA RIPRESA. Rosso __CPM_NO732] Collaudo PO 02/09 «non avviene il cambio campo», scelta A. Il frame di gioco e' eroe-centrico (l'eroe attacca sempre verso x 97, la camera sta sempre dietro la sua direzione d'attacco): con questa regia il cambio campo VISIBILE e' lo stadio che si scambia le curve dietro le porte — il 7.561 ruotava di 180 gradi solo la camera del flusso, e negli highlight l'eroe attaccava sempre la stessa curva. Ora TUTTO lo stadio (tribune, curve, striscioni, bandiere, tabelloni) vive in un gruppo-radice che alla ripresa ruota di 180 gradi intorno al centro: pallone, ventidue, eroe, archi e camere restano nel loro frame, la simulazione non e' toccata. */const _root732=(sr.current.stadiumRoot=sr.current.stadiumRoot||(function(){const g=new THREE.Group();g.name='stadiumRoot732';scene.add(g);return g;})());const _sc=buildStadium(_root732,sHome,sAway,{padre860:!!((propsRef.current||{}).padre860)&&!(typeof window!=='undefined'&&window.__CPM_NO_G860),/* [giro 860] posti liberi davanti al padre */notte206:_N206,comp:{lbl:_cmpLbl301,col:_cmpCol301},prestige:club.p||club.prestige||65,style:stadiumStyle,floodColor:pal.flood,crowd:_crowdCtx,isDesktop,tpl:(function(){let _c=(_crowdCtx&&_crowdCtx.stadiumTpl)||((typeof stadiumConfigFor==="function")?stadiumConfigFor(club):null);// [5.89.0 S3] config con evoluzione/atmo dal LiveMatch
+    try{/* [7.732.0 — IL CAMBIO CAMPO SI VEDE: LO STADIO GIRA ALLA RIPRESA. Rosso __CPM_NO732] Collaudo PO 02/09 «non avviene il cambio campo», scelta A. Il frame di gioco e' eroe-centrico (l'eroe attacca sempre verso x 97, la camera sta sempre dietro la sua direzione d'attacco): con questa regia il cambio campo VISIBILE e' lo stadio che si scambia le curve dietro le porte — il 7.561 ruotava di 180 gradi solo la camera del flusso, e negli highlight l'eroe attaccava sempre la stessa curva. Ora TUTTO lo stadio (tribune, curve, striscioni, bandiere, tabelloni) vive in un gruppo-radice che alla ripresa ruota di 180 gradi intorno al centro: pallone, ventidue, eroe, archi e camere restano nel loro frame, la simulazione non e' toccata. */const _root732=(sr.current.stadiumRoot=sr.current.stadiumRoot||(function(){const g=new THREE.Group();g.name='stadiumRoot732';scene.add(g);return g;})());const _sc=buildStadium(_root732,sHome,sAway,{padre860:!!((propsRef.current||{}).padre860)&&!(typeof window!=='undefined'&&window.__CPM_NO_G860),/* [giro 860] posti liberi davanti al padre */tod1673:tod,notte206:_N206,comp:{lbl:_cmpLbl301,col:_cmpCol301},prestige:club.p||club.prestige||65,style:stadiumStyle,floodColor:pal.flood,crowd:_crowdCtx,isDesktop,tpl:(function(){let _c=(_crowdCtx&&_crowdCtx.stadiumTpl)||((typeof stadiumConfigFor==="function")?stadiumConfigFor(club):null);// [5.89.0 S3] config con evoluzione/atmo dal LiveMatch
       // [5.88.0 S2] hook di COLLAUDO template (test-only, spento nella build store): window.__CPM_STADIUM_TPL_FORCE
       if(_c&&typeof window!=="undefined"&&!window.__CPM_STORE_BUILD&&window.__CPM_STADIUM_TPL_FORCE&&STADIUM_TEMPLATES[window.__CPM_STADIUM_TPL_FORCE]){
         const _ft=STADIUM_TEMPLATES[window.__CPM_STADIUM_TPL_FORCE];
@@ -2841,7 +2841,11 @@ function ThreeMatchView(props){
       else if(_N206){_g70.addColorStop(0,_top70);_g70.addColorStop(0.62,"#080e1d");_g70.addColorStop(0.85,"#111a2e");_g70.addColorStop(1,"#1f2233");}/* [giro 206] notte: orizzonte piu' scuro */
       else{_g70.addColorStop(0,_top70);_g70.addColorStop(0.62,"#0e1830");_g70.addColorStop(0.85,"#1f2c4a");_g70.addColorStop(1,"#3a3a4e");}
       _x70.fillStyle=_g70;_x70.fillRect(0,0,2048,512);
-      if(_nt70){/* stelle rade nella parte alta (seminate: sempre le stesse) */
+      const _c73=_g1673()?cielo1673(_x70,2048,440,tod,wfx,_sd70):null;try{if(typeof window!=='undefined')window.__CPM_CIELO1673=_c73;}catch(_e){}
+      if(_c73){/* la cima torna al colore della scena, che il renderer pulisce SENZA conversione (misurato: con _top70 il bordo del cilindro si vedeva) */
+        const g=_x70.createLinearGradient(0,0,0,170),c=new THREE.Color(skyCol),q=[c.r,c.g,c.b].map(v=>Math.round(v*255)).join(",");
+        g.addColorStop(0,"rgba("+q+",1)");g.addColorStop(0.12,"rgba("+q+",1)");g.addColorStop(1,"rgba("+q+",0)");_x70.fillStyle=g;_x70.fillRect(0,0,2048,170);}
+      if(_nt70&&!_c73){/* stelle rade nella parte alta (seminate: sempre le stesse) */
         for(let i=0;i<140;i++){const sx=_r70()*2048,sy=_r70()*230,a=0.25+_r70()*0.55;_x70.fillStyle="rgba(230,236,255,"+a.toFixed(2)+")";_x70.fillRect(sx,sy,_r70()<0.15?2:1,_r70()<0.15?2:1);}
       }
       const _hz70=440;/* linea dell'orizzonte nel canvas (y) */
@@ -4949,8 +4953,9 @@ function ThreeMatchView(props){
     // Sprint 3D-G1: cartelloni LED broadcast — strisce emissive lungo le due touchline (additive, sul track esterno).
     // buildStadium resta invariato; queste sono la prima fila luminosa che incornicia il campo in TV.
     const LED_SEG=22,ledStrips=[],_ledCols=[new THREE.Color(_hCol),new THREE.Color(0xffffff),new THREE.Color(_aCol)];
+    const _ledCol74=_ledCols.map(c=>c.clone().lerp(new THREE.Color(0xffffff),0.5));/* [giro 1674] tinte schiarite: la scritta scura su fondo scuro non si leggeva */
     const _segW=100/LED_SEG;
-    const _mkLed=(z)=>{for(let i=0;i<LED_SEG;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(_segW*0.9,0.7,0.12),new THREE.MeshBasicMaterial({color:0xffffff}));m.position.set(-50+_segW*0.5+i*_segW,0.42,z);m.userData.ost245='striscia-led';scene.add(m);ledStrips.push(m);}};
+    const _mkLed=(z)=>{for(let i=0;i<LED_SEG;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(_segW*0.9,0.7,0.12),new THREE.MeshBasicMaterial({color:0xffffff}));if(_g1674()&&z>0)m.scale.x=1.095;/* [giro 1674] pannelli accostati sul lato senza tunnel ne' panchine */m.position.set(-50+_segW*0.5+i*_segW,0.42,z);m.userData.ost245='striscia-led';scene.add(m);ledStrips.push(m);}};
     _mkLed(-34.4);_mkLed(34.4);
     if(!(typeof window!=='undefined'&&window.__CPM_NO_G245)&&!(typeof window!=='undefined'&&window.__CPM_NO_STADI246)){ledStrips[10].visible=false;ledStrips[11].visible=false;}
     /* [giro hl2112 pezzo 18] varco della striscia LED davanti alle due panchine (x ±9,1..±18): segmenti 7-8 e 13-14 del lato panchine spenti (9 e 12, accanto alla bocca del tunnel, restano: tunnel-285 li usa come controllo di vista); rosso __CPM_NO_G2112Q */
@@ -4975,6 +4980,8 @@ function ThreeMatchView(props){
        terzo) e con anisotropia 4. A distanza di cartellone la differenza non si legge; in memoria e' 4x meno per texture.
        Misura: hook __CPM_DECOR (uniche, mb, dim) ON vs rosso. */
     const _tex758=(c,anis)=>{try{if(typeof window!=='undefined'&&window.__CPM_NO758){const t0=new THREE.CanvasTexture(c);t0.anisotropy=anis||8;return t0;}
+      if(_g1674()&&((c.width===1024&&c.height===160)||(c.width===512&&c.height===96))){/* [giro 1674] i cartelloni a 640x100 (striscia LED 512x96) con le mipmap: scritte piu' nitide da vicino e ferme da lontano */
+        const c3=document.createElement("canvas");c3.width=Math.min(640,c.width);c3.height=c.width===512?96:100;const x3=c3.getContext("2d");x3.imageSmoothingEnabled=true;x3.imageSmoothingQuality="high";x3.drawImage(c,0,0,c3.width,c3.height);const t3=new THREE.CanvasTexture(c3);t3.anisotropy=8;if(_adK064==='borgo'&&THREE.sRGBEncoding!=null)t3.encoding=THREE.sRGBEncoding;/* tavole dipinte: senza, l'inchiostro usciva grigio chiaro sul crema */return t3;}
       const c2=document.createElement("canvas");c2.width=Math.max(64,c.width>>1);c2.height=Math.max(16,c.height>>1);const x2=c2.getContext("2d");x2.imageSmoothingEnabled=true;x2.imageSmoothingQuality="high";x2.drawImage(c,0,0,c2.width,c2.height);
       const t=new THREE.CanvasTexture(c2);t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=Math.min(anis||4,4);return t;}
       catch(_e){const t0=new THREE.CanvasTexture(c);t0.anisotropy=anis||8;return t0;}};
@@ -5003,7 +5010,7 @@ function ThreeMatchView(props){
        colore del club). Catino e impianti storici: invariati. Stessi marchi di fantasia e stessa lingua di chi ospita. */
     const _adK064=(typeof window!=='undefined'&&window.__CPM_NO_ADK064)?null:(((sr.current&&sr.current._stad455)||{}).kind||null);
     try{if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_ADK064={kind:_adK064};}catch(_e){}
-    const _mkBrandTex=(b,styleK)=>_memoTex535("br|"+String(b&&b[0])+"|"+_adTag(b)+"|"+styleK+"|"+(_adK064||""),()=>(_adK064==="borgo"||_adK064==="mattoni"||_adK064==="arena")?_mkBrandTexK064(b,styleK,_adK064):_mkBrandTexRaw(b,styleK));
+    const _mkBrandTex=(b,styleK)=>_mkBrandTexO(b,styleK),_mkBrandTexO=(b,styleK)=>_memoTex535("br|"+String(b&&b[0])+"|"+_adTag(b)+"|"+styleK+"|"+(_adK064||""),()=>(_adK064==="borgo"||_adK064==="mattoni"||_adK064==="arena")?_mkBrandTexK064(b,styleK,_adK064):_mkBrandTexRaw(b,styleK));
     const _mkBrandTexK064=(b,styleK,K)=>{const c=document.createElement("canvas");c.width=1024;c.height=160;const x=c.getContext("2d");x.textAlign="center";x.textBaseline="middle";
       const _fit=(txt,maxW,px,pre,fam)=>{let s=px;x.font=`${pre} ${s}px ${fam}`;while(s>14&&x.measureText(txt).width>maxW){s-=2;x.font=`${pre} ${s}px ${fam}`;}return s;};
       const tg=_adTag(b);
@@ -5032,10 +5039,22 @@ function ThreeMatchView(props){
          SORGENTE») → misura e rimpicciolisci finché entrano nel margine (pattern text-fit 7.42.2). */
       const _fit=(txt,maxW,px,pre)=>{let s=px;x.font=`${pre} ${s}px Arial`;while(s>14&&x.measureText(txt).width>maxW){s-=2;x.font=`${pre} ${s}px Arial`;}return s;};
       if(st===0){/* nome pieno + tagline */x.fillStyle=fg;_fit(b[0],944,74,"900");x.fillText(b[0],512,64);x.globalAlpha=0.8;const _tg0=_adTag(b);_fit(_tg0,944,30,"italic 600");x.fillText(_tg0,512,122);x.globalAlpha=1;}
-      else if(st===1){/* split bicolore */x.fillStyle=fg;x.fillRect(0,0,340,160);x.fillStyle=bg;const _n1=b[0].split(" ")[0].slice(0,8);_fit(_n1,300,56,"900");x.fillText(_n1,170,80);x.fillStyle=fg;const _t1=_adTag(b).toUpperCase();_fit(_t1,624,58,"900");x.textAlign="left";x.fillText(_t1,380,80);x.textAlign="center";}
+      else if(st===1){/* split bicolore */x.fillStyle=fg;x.fillRect(0,0,340,160);x.fillStyle=bg;const _n1=_g1674()?String(b[0]):b[0].split(" ")[0].slice(0,8);/* [giro 1674] il nome intero, rimpicciolito: a 8 lettere usciva mozzo */_fit(_n1,300,56,"900");x.fillText(_n1,170,80);x.fillStyle=fg;const _t1=_adTag(b).toUpperCase();_fit(_t1,624,58,"900");x.textAlign="left";x.fillText(_t1,380,80);x.textAlign="center";}
       else{/* boxed outline */x.strokeStyle=fg;x.lineWidth=8;x.strokeRect(20,20,984,120);x.fillStyle=fg;const _bt=b[0]+" · "+_adTag(b).toUpperCase();_fit(_bt,944,66,"900");x.fillText(_bt,512,82);}
       return _tex758(c,8);};
     const _adSeed44=(props.adSeed>>>0)||1;
+    /* [giro 1674] cartellone dei LATI LUNGHI: la striscia LED a terra ne copre i 6/16 bassi, quindi nome e motto stanno nei 96 punti alti e sotto resta il
+       fondo. Stesse fatture per tipologia del giro 64 (legno, smalto, LED). */
+    const _mkBrandTex74=(b,styleK)=>{const K=_adK064,sk=((styleK%2)+2)%2;return _memoTex535("br74|"+String(b&&b[0])+"|"+_adTag(b)+"|"+sk+"|"+(K||""),()=>{const c=document.createElement("canvas");c.width=1024;c.height=160;const x=c.getContext("2d"),H=100;
+      let bg=sk?b[3]:b[2],fg=sk?b[2]:b[3],bordo=fg,fam="Arial",f2="italic 600";
+      if(K==="borgo"){bg=sk?"#efe4cc":"#e3d4b2";fg=b[2];bordo="#5a3a1e";fam="Georgia, serif";}
+      else if(K==="mattoni"){bg=sk?"#123826":"#14243e";fg="#f1e6c6";bordo="#e9dcb8";fam="Georgia, serif";}
+      else if(K==="arena"){bg="#05070c";fg=b[3];bordo=(homeClub&&homeClub.c)||b[3];}
+      x.fillStyle=bg;x.fillRect(0,0,1024,160);x.fillStyle=bordo;x.fillRect(0,0,1024,7);x.fillRect(0,H-3,1024,4);x.fillRect(0,0,4,H);x.fillRect(1020,0,4,H);
+      const n=String(b[0]).toUpperCase(),t=_adTag(b);let s=66;const F=()=>{x.font="900 "+s+"px "+fam;const a=x.measureText(n).width;x.font=f2+" "+Math.round(s*0.56)+"px "+fam;return [a,x.measureText(t).width];};let m=F();while(s>20&&m[0]+m[1]+44>940){s-=2;m=F();}
+      const x0=(1024-m[0]-m[1]-44)/2;x.textAlign="left";x.textBaseline="middle";x.fillStyle=fg;if(K==="arena"){x.shadowColor=fg;x.shadowBlur=14;}x.font="900 "+s+"px "+fam;x.fillText(n,x0,H/2+3);x.shadowBlur=0;
+      x.fillRect(x0+m[0]+20,H/2-22,4,46);x.globalAlpha=0.88;x.font=f2+" "+Math.round(s*0.56)+"px "+fam;x.fillText(t,x0+m[0]+44,H/2+5);x.globalAlpha=1;
+      return _tex758(c,8);});};
     /* [giro hl2112 pezzo 17 — rosso __CPM_NO_G2112P] la striscia LED a terra (giro 245/3DV-2) era fatta di scatole a tinta
        unita: negli highlight da vicino si leggevano come lastre colorate (oliva, granata, grigio) davanti ai cartelloni.
        Ora ogni segmento ha la faccia di un pannello LED: cornice scura, griglia di punti e un marchio di fantasia della
@@ -5043,7 +5062,7 @@ function ThreeMatchView(props){
        prende il colore pieno, il fondo resta scuro). Una trama per marchio, condivisa fra i segmenti. */
     try{if(!(typeof window!=='undefined'&&window.__CPM_NO_G2112P)){
       const _ledTex2112=(b)=>_memoTex535("led2112|"+String(b&&b[0]),()=>{const c=document.createElement("canvas");c.width=512;c.height=96;const x=c.getContext("2d");
-        x.fillStyle="#2a2d33";x.fillRect(0,0,512,96);
+        x.fillStyle=_g1674()?"#14161b":"#2a2d33";x.fillRect(0,0,512,96);
         x.textAlign="center";x.textBaseline="middle";let px=58;const t=String(b[0]).toUpperCase();x.font=`900 ${px}px Arial`;while(px>18&&x.measureText(t).width>400){px-=2;x.font=`900 ${px}px Arial`;}
         x.fillStyle="#ffffff";x.fillText(t,256,50);x.fillRect(14,44,14,12);x.fillRect(484,44,14,12);
         x.fillStyle="rgba(0,0,0,0.42)";for(let yy=0;yy<96;yy+=4)x.fillRect(0,yy,512,1);for(let xx=0;xx<512;xx+=4)x.fillRect(xx,0,1,96);
@@ -5058,7 +5077,11 @@ function ThreeMatchView(props){
        piani trasparenti COMPLANARI sovrapposti, facevano Z-FIGHTING (il renderer alterna quale sta davanti a ogni
        frame = «lampeggio»). FIX: larghezza < passo (parametro w) → gap tra i board → niente overlap né z-fight. */
     const _cart222=[];
-    const _mkAdBoard=(x,z,rotY,k,brandMode,w)=>{const p=_adPal[((k%3)+3)%3];const _bi=(_adSeed44+k*7)%AD_BRANDS.length;const m=new THREE.Mesh(new THREE.PlaneGeometry(w||13,1.7),(brandMode&&(_adK064==="borgo"||_adK064==="mattoni"))?new THREE.MeshLambertMaterial({map:_mkBrandTex(AD_BRANDS[_bi],_adSeed44+k),side:THREE.DoubleSide,emissive:0x2a2a2a}):new THREE.MeshBasicMaterial({map:brandMode?_mkBrandTex(AD_BRANDS[_bi],_adSeed44+k):_mkAdTex(p[0],p[1]),side:THREE.DoubleSide,transparent:true,opacity:0.98}));/* [giro 64] insegne dipinte/smaltate: illuminate dalla scena, non LED */m.position.set(x,1.0,z);m.rotation.y=rotY;m.userData.ost245='cartellone-led';scene.add(m);_cart222.push(m);/* [giro 222] il testimone dei guardalinee li usa per sapere se coprono */};
+    /* [giro 1674] dietro la porta, al centro, il marchio che la squadra di casa ha sulla maglia (di fantasia anche lui) */
+    const _bi74=(z,i)=>{try{if(z!==0||!_g1674()||!homeClub)return i;const n=sponsorMaglia1090(homeClub);if(!n)return i;let j=AD_BRANDS.findIndex(b=>String(b[0]).toUpperCase()===String(n).toUpperCase());
+      if(j<0){AD_BRANDS.push([String(n).toUpperCase(),{it:"sponsor ufficiale",en:"official sponsor",de:"offizieller Sponsor",fr:"sponsor officiel",es:"patrocinador oficial",pt:"patrocinador oficial",nl:"officiële sponsor",tr:"resmi sponsor"},"#0b1c2e","#ffffff"]);j=AD_BRANDS.length-1;}
+      return j;}catch(_e){return i;}};
+    const _mkAdBoard=(x,z,rotY,k,brandMode,w)=>{const _mkBrandTex=(b,s)=>(_g1674()&&Math.abs(z)>34)?_mkBrandTex74(b,s):_mkBrandTexO(b,s);const p=_adPal[((k%3)+3)%3];const _bi=_bi74(z,(_adSeed44+k*7)%AD_BRANDS.length);const m=new THREE.Mesh(new THREE.PlaneGeometry(w||13,1.7),(brandMode&&(_adK064==="borgo"||_adK064==="mattoni"))?new THREE.MeshLambertMaterial({map:_mkBrandTex(AD_BRANDS[_bi],_adSeed44+k),side:THREE.DoubleSide,emissive:0x2a2a2a}):new THREE.MeshBasicMaterial({map:brandMode?_mkBrandTex(AD_BRANDS[_bi],_adSeed44+k):_mkAdTex(p[0],p[1]),side:THREE.DoubleSide,transparent:true,opacity:0.98}));/* [giro 64] insegne dipinte/smaltate: illuminate dalla scena, non LED */m.position.set(x,1.0,z);m.rotation.y=rotY;m.userData.ost245='cartellone-led';scene.add(m);_cart222.push(m);/* [giro 222] il testimone dei guardalinee li usa per sapere se coprono */};
     // [7.8.12/7.8.13 collaudo tester] i cartelloni erano a x=±49, IN FRONT della rete di fondo (49.4) → il piano
     //   TAGLIAVA la bocca della porta (comparivano davanti alla rete). Spostarli a ±51.2 (dietro TUTTA la porta,
     //   rete laterale ~51.15) li ha fatti SPARIRE dietro la curva/perimetro negli stadi piccoli. Posizione giusta:
@@ -17738,7 +17761,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
       // Sprint 3D-G1: sweep cromatico cartelloni LED (onda lenta, tinte club, leggermente più viva negli HL)
       const _ledPhase=now*0.0011,_ledOff=Math.floor(_ledPhase);
       const _ledBoost=(isHL?0.18:0)+(goalBurstT>0?Math.max(0,1-goalBurstT/1.8)*0.55:0);// Sprint 3D-G3B: LED boost sul gol
-      for(let i=0;i<LED_SEG;i++){const c=_ledCols[(i+_ledOff)%3],kbr=Math.min(0.42+_ledBoost+0.28*Math.sin(_ledPhase*3+i*0.5),0.82);// 3DV-2: cap 0.82, ridotti (era max 1.63 → saturazione)
+      const _l74=_g1674();for(let i=0;i<LED_SEG;i++){const c=(_l74?_ledCol74:_ledCols)[(i+_ledOff)%3],kbr=_l74?Math.min(1,0.84+0.4*_ledBoost+0.12*Math.sin(_ledPhase*3+i*0.5)):Math.min(0.42+_ledBoost+0.28*Math.sin(_ledPhase*3+i*0.5),0.82);// 3DV-2: cap 0.82, ridotti (era max 1.63 → saturazione)
         ledStrips[i].material.color.copy(c).multiplyScalar(kbr);ledStrips[i+LED_SEG].material.color.copy(c).multiplyScalar(kbr);}
       // item 1 (5.49.9): TABELLONE — ridisegna solo quando cambia punteggio o minuto (economico)
       if(_sbDraw){const _sr208=(P.shootout&&P.shootout.serie)||null;/* [giro 208 PO-468 — rosso __CPM_NO_G208] lotteria: il maxischermo mostra il punteggio della serie, non quello della partita */const _h=_sr208?(_sr208.h|0):(P.scoreHome||0),_a=_sr208?(_sr208.a|0):(P.scoreAway||0),_c=(P.shootout&&!(typeof window!=="undefined"&&window.__CPM_NO_G204))?-1:((P.matchClock||0)|0);/* [giro 204 PO-450 — rosso __CPM_NO_G204] durante la lotteria dei rigori il maxischermo dietro la porta non mostra piu' il minuto: dalla camera del rigorista il «90'» cadeva proprio dietro il punteggio del tabellone «CALCI DI RIGORE» (misurato: sonda-90-204, foto giro204/prima) */const _r208=!!_sr208;if(_h!==_sbLastH||_a!==_sbLastA||_c!==_sbLastC||_r208!==_sbLastR208){_sbLastH=_h;_sbLastA=_a;_sbLastC=_c;_sbLastR208=_r208;_sbDraw(homeAbbr,awayAbbr,_h,_a,_c,_r208);_sbTex.needsUpdate=true;}}
