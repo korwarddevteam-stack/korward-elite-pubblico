@@ -2874,6 +2874,22 @@ function ThreeMatchView(props){
       for(let i=0;i<5200;i++){const v=(62+r()*118)|0,px=r()*256,py=r()*256,a=(r()-0.5)*1.5,l=3+r()*8;x.strokeStyle="rgba("+(v+((r()*26)|0))+","+v+","+(v-((r()*30)|0))+",0.75)";x.lineWidth=0.7+r()*0.9;
         for(const ox of px<12?[0,256]:px>244?[0,-256]:[0])for(const oy of py<12?[0,256]:py>244?[0,-256]:[0]){x.beginPath();x.moveTo(px+ox,py+oy);x.lineTo(px+ox+Math.sin(a)*l,py+oy-Math.cos(a)*l);x.stroke();}}
       const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;
+      if(_lieve1675()){/* [giro 1675 PO-1902] stesso prato (fasce, motivo, colori) senza programma proprio: un piano a celle, un gruppo per tono */
+        x.fillStyle="rgba(118,118,118,0.38)";x.fillRect(0,0,256,256);t.anisotropy=4;
+        const P=_pr1671,LX=97.2/P.nx,LZ=66.4/P.nz,seg=(l,m)=>{const a=[-m];for(let i=Math.ceil(-m/l);i*l<m;i++)if(i*l>-m)a.push(i*l);a.push(m);return a;},sg=(v,l)=>Math.abs(Math.floor(v/l))%2?-1:1;/* stesso passo e stessa fase del programma (s71) */
+        const xs=P.motivo===1?[-_GRL/2,_GRL/2]:seg(LX,_GRL/2),zs=P.motivo===0?[-_GRW/2,_GRW/2]:seg(LZ,_GRW/2),toni={};
+        for(let i=0;i+1<xs.length;i++)for(let j=0;j+1<zs.length;j++){const bx=sg((xs[i]+xs[i+1])/2,LX),bz=sg((zs[j]+zs[j+1])/2,LZ),k=P.motivo===0?bx*0.85:P.motivo===1?bz*0.85:0.62*(bx+bz);(toni[k]=toni[k]||[]).push([xs[i],xs[i+1],zs[j],zs[j+1]]);}
+        const pos=[],nor=[],uv=[],mats=[],UK=P.neve?0.105:0.42,geo=new THREE.BufferGeometry(),A=_lin1671(P.sc,1),B=_lin1671(P.ch,1);
+        for(const k in toni){const da=pos.length/3;for(const q of toni[k])for(const v of [[q[0],q[2]],[q[0],q[3]],[q[1],q[2]],[q[1],q[2]],[q[0],q[3]],[q[1],q[3]]]){pos.push(v[0],0,v[1]);nor.push(0,1,0);uv.push(v[0]*UK,v[1]*UK);}
+          geo.addGroup(da,pos.length/3-da,mats.length);const f=0.5+0.5*k,c=new THREE.Color(A.r+(B.r-A.r)*f,A.g+(B.g-A.g)*f,A.b+(B.b-A.b)*f);if(!P.neve){mats.push(new THREE.MeshLambertMaterial({map:t,color:c.multiplyScalar(2.16)}));continue;}/* 2,16 = 1/media della trama */
+          /* neve: la trama del tono porta erba e chiazze (stesse chiazze in ogni tono, cosi' attraversano le fasce); periodo 9,5 u */
+          const n=document.createElement("canvas");n.width=n.height=256;const y=n.getContext("2d");c.multiplyScalar(0.9*2.16);y.drawImage(t.image,0,0);y.globalCompositeOperation="multiply";y.fillStyle="rgb("+[c.r,c.g,c.b].map(v=>Math.round(Math.min(1,v)*255)).join(",")+")";y.fillRect(0,0,256,256);y.globalCompositeOperation="source-over";
+          sd=4171;y.fillStyle="rgba(128,138,153,0.17)";for(let i=0;i<46;i++){const cx=r()*256,cy=r()*256;for(let j=0;j<120;j++){const a=r()*6.283,q=Math.sqrt(r())*r()*24,px=cx+Math.cos(a)*q,py=cy+Math.sin(a)*q,ra=0.6+r()*1.9;for(const ox of [0,px<24?256:-256])for(const oy of [0,py<24?256:-256]){y.beginPath();y.arc(px+ox,py+oy,ra,0,6.283);y.fill();}}}
+          const tn=new THREE.CanvasTexture(n);tn.wrapS=tn.wrapT=THREE.RepeatWrapping;tn.anisotropy=4;mats.push(new THREE.MeshLambertMaterial({map:tn}));}
+        geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+        const g=new THREE.Mesh(geo,mats);g.renderOrder=-0.5;/* sotto le righe, che il giro 1744 disegna a -0,4 */g.receiveShadow=true;g.name='prato1671';scene.add(g);
+        try{if(typeof window!=='undefined'){window.__CPM_ERBA70=true;window.__CPM_PRATO1671={motivo:P.motivo,ch:P.ch,sc:P.sc,neve:P.neve,lieve:mats.length};}}catch(_e){}
+      }else{
       const P=_pr1671,m=new THREE.MeshLambertMaterial({map:t}),U={uCh:{value:_lin1671(P.ch,1)},uSc:{value:_lin1671(P.sc,1)},uN:{value:new THREE.Vector4(97.2/P.nx,66.4/P.nz,/* da porta a porta e da linea a linea: un bordo di fascia cade sulla meta' campo e sulle linee, come nel 2D */P.motivo,P.neve?1:0)}};
       m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader='varying vec3 vP1671;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP1671=(modelMatrix*vec4(position,1.0)).xyz;');
         sh.fragmentShader=['uniform vec3 uCh,uSc;uniform vec4 uN;varying vec3 vP1671;',
@@ -2892,6 +2908,7 @@ function ThreeMatchView(props){
       m.customProgramCacheKey=()=>'prato1671';
       const g=new THREE.Mesh(new THREE.PlaneGeometry(_GRL,_GRW),m);g.rotation.x=-Math.PI/2;g.receiveShadow=true;g.name='prato1671';scene.add(g);
       try{if(typeof window!=='undefined'){window.__CPM_ERBA70=true;window.__CPM_PRATO1671={motivo:P.motivo,ch:P.ch,sc:P.sc,neve:P.neve,U};}}catch(_e){}
+      }
     }else{
     const _erba70=!(typeof window!=='undefined'&&window.__CPM_NO_ERBA70)&&wfx!=="snow";
     let _gTex70=null;
