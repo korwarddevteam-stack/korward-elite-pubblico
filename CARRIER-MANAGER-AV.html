@@ -3657,7 +3657,18 @@ const _LUNGO1481=[
   "💧 Piscina, cyclette e terapie. Il fisio segna i progressi su un quaderno: mancano {n}.",
   "🧠 Il recupero è anche testa: rivedi le partite dalla tribuna e lavori con lo staff. Mancano {n}.",
 ];
-function rehab1481(type,wk,orig){const R=INJURY_REHAB,base=(R[type]&&R[type][wk])||null;
+/* [giro 2058 · PO-2285, coordinatore 24/12 «eventi fuori dal campo su tre stagioni»] MISURATO (carriera vera di 3 stagioni): la stessa
+   contusione dava sempre «Crioterapia, ghiaccio e bendaggio…» e lo stesso stiramento «Corsetta leggera sul campo col preparatore…»
+   (3 volte ciascuna). Ora ogni passo dei tre infortuni piu' frequenti ha altre forme, scelte dalla settimana in cui cade: stessi effetti,
+   stessi tempi. Rosso __CPM_NO_G2058. */
+const ALT_REHAB2058={
+  contusione:{1:["🧊 Ghiaccio e riposo, poi un massaggio dal fisio. «Botta brutta, ma niente di serio: torni presto in gruppo.»","🧊 Il medico tasta la zona e sorride: solo una contusione. Qualche giorno di terapie e si riparte.","🧊 Bendaggio, crioterapia e una notte tranquilla. Il fisio non è preoccupato: «Tra pochi giorni sei con gli altri.»"]},
+  stiramento:{2:["🏥 Ecografia e prime terapie sul muscolo. Fa ancora male, ma lo staff è fiducioso: un'altra settimana e si valuta.","⚡ Tecar e massaggi decontratturanti. Il fastidio cala piano: il fisio vuole un'altra settimana di prudenza."],1:["🏃 Primi scatti leggeri a bordo campo col preparatore: il muscolo risponde bene. Ci sei quasi.","🏃 Allunghi e cambi di passo senza dolore. Il preparatore annuisce: «Settimana prossima sei a disposizione.»","✅ Lavoro col pallone, a ritmo basso. La gamba tiene, il mister ti guarda dalla tribuna: stai tornando."]},
+  distorsione:{2:["🚴 Bici e piscina, la caviglia si sgonfia giorno dopo giorno. Il fisio è contento dei progressi."],1:["✅ Il dottore muove la caviglia in tutte le direzioni: nessun dolore. «Domani torni in gruppo.»"]},
+};
+function rehab1481(type,wk,orig,sem){const R=INJURY_REHAB;let base=(R[type]&&R[type][wk])||null;
+  const _alt=(!(typeof window!=='undefined'&&window.__CPM_NO_G2058)&&base&&ALT_REHAB2058[type]&&ALT_REHAB2058[type][wk])||null;
+  if(_alt&&sem!=null){const L=[base.txt].concat(_alt);base={...base,txt:L[Math.abs(sem|0)%L.length]};}
   const _w=typeof window!=='undefined'?window:{};if(_w.__CPM_NO_G1481)return base||R._fallback;
   const sett=n=>(typeof quanti1426==="function")?quanti1426(n,"settimana","settimane"):(n+(n===1?" settimana":" settimane"));
   const keys=Object.keys(R[type]||{}).map(Number).filter(k=>k>0);const M=keys.length?Math.max(...keys):0;
@@ -6463,6 +6474,24 @@ const AGENT_CHECKIN_OPTS=[
   {id:"guardo", label:"Credo sia il momento di guardarci intorno.",    eff:{rapport:2,nota:"esplora",task:"cerca_offerte"}},
   {id:"via",    label:"Voglio cambiare completamente aria.",           eff:{rapport:1,morale:-2,nota:"partire",task:"cerca_offerte",listed:true}},
 ];
+/* [giro 2057 · PO-2284, coordinatore 24/12 «eventi e dialoghi fuori dal campo su tre stagioni»] MISURATO (carriera vera di 3 stagioni,
+   misura-racconti-1480 + misura-ripetizioni-1981): il confronto col procuratore torna 5 volte e le quattro risposte (e le sue
+   repliche) erano identiche ogni volta. Ora ruotano con l'apertura del giro 1981 (stesso indice), stesso senso e stessi effetti:
+   la scelta resta la stessa, cambia come la dici. La prima forma della risposta «felice» comincia sempre con «Sto benissimo qui.».
+   Rosso __CPM_NO_G2057. */
+const ALT_OPTS2057={
+  felice:["Sto benissimo qui.","Sto benissimo qui. Non cambierei niente.","Sto benissimo qui. Mi sento a casa.","Sto benissimo qui. Per me si resta."],
+  ruolo:["Sto bene, ma vorrei sentirmi più importante.","Mi trovo bene, però voglio contare di più.","Qui sto bene, ma mi manca un ruolo più centrale.","Va bene così, ma vorrei pesare di più in squadra."],
+  guardo:["Credo sia il momento di guardarci intorno.","Forse è ora di sentire cosa c'è in giro.","Non chiudo nessuna porta: guardiamoci intorno.","Vediamo chi si fa avanti, senza fretta."],
+  via:["Voglio cambiare completamente aria.","Ho bisogno di andare via, di ripartire altrove.","È ora di cambiare squadra, senza dubbi.","Voglio una piazza nuova, il prima possibile."],
+};
+const ALT_REPLY2057={
+  felice:["Mi fa piacere sentirlo. Allora non ho fretta di muovermi: si costruisce da qui.","Bene così. Teniamo la barra dritta e facciamo crescere il tuo valore qui.","È la risposta che speravo. Resto vigile, ma niente telefonate per ora.","Allora si lavora qui. Se cambia qualcosa, me lo dici tu per primo."],
+  ruolo:["Questo è un discorso che posso fare io, e lo farò. Il campo devi guadagnartelo, ma qualcuno deve anche ricordarglielo.","Ne parlo io con la società. Tu continua a dare tutto in allenamento: il resto lo porto io sul tavolo.","Lo farò presente, con i modi giusti. Lo spazio si conquista, ma va anche chiesto.","Ci penso io a farlo sapere. Tu fatti trovare pronto quando arriva l'occasione."],
+  guardo:["Va bene. Giro il tuo nome con discrezione e vediamo chi si muove — senza forzare niente.","D'accordo. Qualche telefonata discreta e vediamo che aria tira.","Ricevuto. Ascolto il mercato in silenzio e ti porto solo cose serie.","Va bene: comincio a sondare, senza far rumore."],
+  via:["Ricevuto. Da adesso lavoro perché tu abbia una scelta vera davanti, non la prima che capita.","Chiaro. Mi muovo da subito, ma voglio portarti una destinazione giusta, non una qualsiasi.","Capito. Da oggi cerco la strada per farti partire, e bene.","D'accordo. Lavoro per portarti via, ma alle condizioni giuste."],
+};
+function agentReply2057(id,p,ag){try{if(typeof window!=="undefined"&&window.__CPM_NO_G2057)return AGENT_CHECKIN_REPLY[id];const q=agentCheckinAsk(p,ag);const L=ALT_REPLY2057[id];return (L&&L[(q.n2057|0)%L.length])||AGENT_CHECKIN_REPLY[id];}catch(_e){return AGENT_CHECKIN_REPLY[id];}}
 const AGENT_CHECKIN_REPLY={
   felice:"Mi fa piacere sentirlo. Allora non ho fretta di muovermi: si costruisce da qui.",
   ruolo:"Questo è un discorso che posso fare io, e lo farò. Il campo devi guadagnartelo, ma qualcuno deve anche ricordarglielo.",
@@ -6498,8 +6527,14 @@ function agentCheckinAsk(p,ag){
   const _n1981=(typeof window!=="undefined"&&window.__CPM_NO_G1981)?0:(((_p.season||1)-1)*3+Math.floor((_p.week||1)/13)+((typeof hashStr==="function")?Math.abs(hashStr(String((a&&a.name)||"ag"))):0))%4;
   const _AP1981=["Abbiamo fatto parecchia strada negli ultimi mesi.","Volevo fare il punto con te, con calma.","Ci sentiamo spesso, ma oggi voglio parlarti per bene.","Prima di fare qualsiasi telefonata voglio sentire te."];
   const _DO1981=["Dimmi sinceramente: sei felice qui?","Parliamoci chiaro: qui stai bene?","Te lo chiedo senza giri di parole: sei contento qui?","Una domanda sola, e voglio la verità: qui ti trovi bene?"];
+  /* [giro 2057] anche la lettura del procuratore ha piu' forme per lo stesso tema (stipendio: 4 volte identica in 3 stagioni) */
+  if(!(typeof window!=="undefined"&&window.__CPM_NO_G2057)){const LT={
+    "Il tuo contratto non rispecchia più il giocatore che sei diventato.":["Il tuo contratto non rispecchia più il giocatore che sei diventato.","Guadagni come il giocatore di due anni fa: non sei più quello.","Il tuo ingaggio è rimasto indietro rispetto a quello che dai in campo.","Sul contratto sei sottovalutato, e lo sanno tutti."],
+    "Ti vedo bene, e la squadra gira. Non avrei fretta di muovermi.":["Ti vedo bene, e la squadra gira. Non avrei fretta di muovermi.","Le cose vanno bene, a te e alla squadra: non c'è motivo di correre.","Stai facendo bene e il gruppo ti segue. Io starei tranquillo.","Il momento è buono, per te e per il club. Nessuna fretta."],
+    "Ti seguo da un po' e volevo sentire la tua, prima di muovermi.":["Ti seguo da un po' e volevo sentire la tua, prima di muovermi.","Prima di qualsiasi mossa voglio capire cosa pensi tu.","Non faccio niente senza sentirti: dimmi tu come la vedi.","Ho delle idee, ma prima voglio la tua opinione."]};
+    const _L=LT[lettura];if(_L)lettura=_L[_n1981%_L.length];}
   return{apertura:_AP1981[_n1981],ricordo,lettura,
-    domanda:_DO1981[_n1981],opzioni:AGENT_CHECKIN_OPTS,temi:adv.temi};
+    domanda:_DO1981[_n1981],opzioni:(typeof window!=="undefined"&&window.__CPM_NO_G2057)?AGENT_CHECKIN_OPTS:AGENT_CHECKIN_OPTS.map(o=>({...o,label:(ALT_OPTS2057[o.id]||[o.label])[_n1981%((ALT_OPTS2057[o.id]||[1]).length)]||o.label})),n2057:_n1981,temi:adv.temi};
 }
 
 /* L'esito, puro: dalla scelta ai campi da scrivere. Chi chiama applica — cosi' la regola e'
@@ -6518,7 +6553,7 @@ function agentCheckinApply(p,optId){
   return out;
 }
 if(typeof window!=='undefined'){window.agentCheckinDue=agentCheckinDue;window.agentCheckinAsk=agentCheckinAsk;
-  window.agentCheckinApply=agentCheckinApply;window.AGENT_CHECKIN_OPTS=AGENT_CHECKIN_OPTS;window.AGENT_CHECKIN_REPLY=AGENT_CHECKIN_REPLY;}
+  window.agentCheckinApply=agentCheckinApply;window.AGENT_CHECKIN_OPTS=AGENT_CHECKIN_OPTS;window.AGENT_CHECKIN_REPLY=AGENT_CHECKIN_REPLY;window.agentReply2057=agentReply2057;}
 
 /* [Voce nuova · richiesta PO 14/12 «All'agente devo poter chiedere se fattibile di andare a giocare nella squadra del cuore» + 11/12
    «potrebbe essere interessante anche mettere voglio fare un'esperienza all'estero, se sì dove, prova a cercarmi qualche squadra»]
@@ -8172,10 +8207,15 @@ const INTERVIEW_QS=[
   {tone:"umile",txt:"Ogni giorno imparo da loro. Cerco di assorbire tutto come una spugna.",ef:{m:3,p:4,t:9}},
 ]},
 // === VETERANO ===
-{ctx:["veteran"],q:"Quanti anni ancora ti vedi giocare ad alto livello?",a:[
+{ctx:["veteran"],cond:p=>(typeof window!=="undefined"&&window.__CPM_NO_G2061)||!(typeof addio1514==="function"&&addio1514(p)),/* [giro 2061 · PO-2288] MISURATO (carriere vere 31→34 e 32→35): nella stagione dell'addio annunciato chiedeva «quanti anni ancora» e «hai mai pensato di allenare… c'è ancora tanto». Nell'addio non escono; esce la domanda sull'ultima stagione. Rosso __CPM_NO_G2061 */q:"Quanti anni ancora ti vedi giocare ad alto livello?",a:[
   {tone:"diplomatico",txt:"Non lo so. Finché il corpo regge e la testa vuole. Non mi pongo limiti.",ef:{m:5,p:5,t:4}},
   {tone:"diretto",txt:"Ancora molti. Mi curo benissimo. Sono più forte di molti giovani che conosco.",ef:{m:8,p:5,t:-3}},
   {tone:"umile",txt:"Anno dopo anno. Non programmo troppo. Ascolto il corpo e il cuore.",ef:{m:4,p:5,t:5}},
+]},
+{ctx:["veteran"],cond:p=>!(typeof window!=="undefined"&&window.__CPM_NO_G2061)&&typeof addio1514==="function"&&addio1514(p),/* [giro 2061] la domanda della stagione d'addio */q:"È la tua ultima stagione. Come la stai vivendo?",a:[
+  {tone:"diplomatico",txt:"Con gratitudine. Ogni allenamento, ogni partita: me li sto godendo tutti, uno per uno.",ef:{m:5,p:5,t:4}},
+  {tone:"diretto",txt:"Voglio chiudere in alto. Non sono qui a fare il giro d'onore: voglio ancora vincere.",ef:{m:8,p:5,t:-3}},
+  {tone:"umile",txt:"Con un po' di nostalgia. Ma ho deciso con la testa e col cuore, ed è giusto così.",ef:{m:4,p:5,t:5}},
 ]},
 {ctx:["veteran"],q:"Cosa diresti a te stesso di vent'anni fa?",a:[
   {tone:"diplomatico",txt:"Di godersi ogni momento. La carriera passa in fretta. Ogni partita è un dono.",ef:{m:6,p:6,t:4}},
@@ -8193,7 +8233,7 @@ const INTERVIEW_QS=[
   {tone:"umile",txt:"Condivido la mia esperienza con chi vuole ascoltare. Non impongo nulla.",ef:{m:4,p:5,t:8}},
 ]},
 // === BUONA FORMA ===
-{ctx:["good_form","win"],q:"Sei nel momento di forma migliore della stagione. Qual è il segreto?",a:[
+{ctx:["good_form","win"],tutti2063:1,q:"Sei nel momento di forma migliore della stagione. Qual è il segreto?",a:[
   {tone:"diplomatico",txt:"Lavoro, riposo e un ambiente positivo. La squadra mi supporta alla grande.",ef:{m:6,p:5,t:6,f:3}},
   {tone:"diretto",txt:"Finalmente esprimo tutto il mio potenziale. Era solo questione di tempo.",ef:{m:10,p:8,t:-4,f:4}},
   {tone:"umile",txt:"Mi sento bene e cerco di trasformarlo in gioco. Non voglio sprecare questo momento.",ef:{m:5,p:5,t:7,f:3}},
@@ -8209,7 +8249,7 @@ const INTERVIEW_QS=[
   {tone:"umile",txt:"Ogni giorno sono qui. Non so cosa mi riserva il futuro. Penso a oggi.",ef:{m:3,p:4,t:6,v:0.05}},
 ]},
 // === FORMA BASSA ===
-{ctx:["bad_form","loss"],q:"Stai attraversando un periodo di forma non brillante. Come spieghi il calo?",a:[
+{ctx:["bad_form","loss"],tutti2063:1,q:"Stai attraversando un periodo di forma non brillante. Come spieghi il calo?",a:[
   {tone:"diplomatico",txt:"Ogni giocatore ha momenti difficili. Sto lavorando per ritrovare la condizione.",ef:{m:-1,p:1,t:5}},
   {tone:"diretto",txt:"Non è un calo di forma, è un momento. Tornerò ai miei livelli presto. Ne sono sicuro.",ef:{m:3,p:2,t:-4}},
   {tone:"umile",txt:"Non lo so esattamente. Analizzo insieme al mister. Sto lavorando per migliorare.",ef:{m:-1,p:1,t:7}},
@@ -8282,7 +8322,7 @@ const INTERVIEW_QS=[
   {tone:"umile",txt:"Penso solo al prossimo allenamento. Il mercato è lontano. Ora c'è solo {club}.",ef:{m:3,p:4,t:7,v:0.05}},
 ]},
 // === LOSS - extra ===
-{ctx:["loss","bad_form"],q:"Sconfitta e forma calante. È il momento più difficile della tua stagione?",a:[
+{ctx:["loss","bad_form"],tutti2063:1,q:"Sconfitta e forma calante. È il momento più difficile della tua stagione?",a:[
   {tone:"diplomatico",txt:"Sì, è un momento difficile. Ma sono professionista. Rialzo la testa e lavoro.",ef:{m:-2,p:1,t:5}},
   {tone:"diretto",txt:"Ho passato di peggio. Non si tratta di forma ma di un momento. Tornerò forte.",ef:{m:2,p:2,t:-3}},
   {tone:"umile",txt:"Forse sì. Ma nei momenti difficili si capisce il carattere. Non mi arrendo.",ef:{m:-1,p:2,t:7}},
@@ -8454,7 +8494,7 @@ const INTERVIEW_QS=[
   {tone:"umile",txt:"Prima di tutto parlerei con il club. La lealtà è importante per me.",ef:{m:3,p:4,t:7,v:0.05}},
 ]},
 // === EXTRA VETERAN ===
-{ctx:["veteran"],q:"Hai mai pensato di allenare dopo il ritiro?",a:[
+{ctx:["veteran"],cond:p=>(typeof window!=="undefined"&&window.__CPM_NO_G2061)||!(typeof addio1514==="function"&&addio1514(p)),/* [giro 2061] */q:"Hai mai pensato di allenare dopo il ritiro?",a:[
   {tone:"diplomatico",txt:"È un'idea che mi stuzzica. Ma prima finisco la carriera da giocatore. C'è ancora tanto.",ef:{m:4,p:4,t:3}},
   {tone:"diretto",txt:"Forse sì. Ma come allenatore voglio il massimo. Solo squadre top.",ef:{m:5,p:4,t:-2}},
   {tone:"umile",txt:"Non lo so ancora. Prima voglio godere di ogni momento che mi resta da giocatore.",ef:{m:4,p:5,t:4}},
@@ -8476,28 +8516,28 @@ const INTERVIEW_QS=[
   {tone:"umile",txt:"Non è sempre facile. Ma so che il lavoro e la pazienza pagano sempre.",ef:{m:3,p:4,t:7}},
 ]},
 // === EXTRA FORM/MORALE ===
-{ctx:["high_morale","win"],q:"Il morale è alle stelle. In che modo si traduce in campo?",a:[
+{ctx:["high_morale","win"],tutti2063:1,q:"Il morale è alle stelle. In che modo si traduce in campo?",a:[
   {tone:"diplomatico",txt:"In sicurezza e coraggio nelle scelte. Il morale alto aiuta il gioco.",ef:{m:7,p:5,t:5,f:3}},
   {tone:"diretto",txt:"Quando sono felice e motivato sono inarrestabile. Lo si vede dai risultati.",ef:{m:10,p:7,t:-3,f:4}},
   {tone:"umile",txt:"Gioco più libero. La leggerezza mentale è sottovalutata nel calcio moderno.",ef:{m:6,p:5,t:6,f:3}},
 ]},
-{ctx:["low_morale","loss"],q:"Il periodo è complicato anche a livello personale. Come stai?",a:[
+{ctx:["low_morale","loss"],tutti2063:1,q:"Il periodo è complicato anche a livello personale. Come stai?",a:[
   {tone:"diplomatico",txt:"Ho i miei momenti come tutti. Ma il lavoro mi tiene ancorato alla realtà.",ef:{m:1,p:1,t:5}},
   {tone:"diretto",txt:"Non mi vedrete mai cedere. Le difficoltà mi rendono più forte. Sempre.",ef:{m:3,p:2,t:-2}},
   {tone:"umile",txt:"Non è un periodo facile, lo ammetto. Ma ho un supporto straordinario intorno.",ef:{m:2,p:2,t:6}},
 ]},
-{ctx:["bad_form","loss"],q:"Non stai rendendo al tuo solito livello. Hai parlato con il mister?",a:[
+{ctx:["bad_form","loss"],tutti2063:1,q:"Non stai rendendo al tuo solito livello. Hai parlato con il mister?",a:[
   {tone:"diplomatico",txt:"Sì, abbiamo un dialogo aperto. Stiamo lavorando insieme per trovare la soluzione.",ef:{m:1,p:1,t:8}},
   {tone:"diretto",txt:"Non ne ho bisogno. So io come recuperare. È solo una questione di tempo.",ef:{m:3,p:1,t:-6}},
   {tone:"umile",txt:"Sì, e sono grato della sua pazienza. Lo ripagherò con le prestazioni.",ef:{m:1,p:2,t:9}},
 ]},
 // === EXTRA PRO / SEASON ===
-{ctx:["pro","season_start"],q:"Nuova stagione, nuovi obiettivi. Cosa prometti ai tifosi?",a:[
+{ctx:["pro","season_start"],tutti2063:1,q:"Nuova stagione, nuovi obiettivi. Cosa prometti ai tifosi?",a:[
   {tone:"diplomatico",txt:"Impegno totale, sacrificio e la migliore versione di me stesso in campo.",ef:{m:6,p:8,t:6,f:3}},
   {tone:"diretto",txt:"Prometto gol, vittorie e grandi prestazioni. Questa sarà la mia stagione.",ef:{m:9,p:9,t:-3,f:4}},
   {tone:"umile",txt:"Di dare tutto ogni domenica. Non prometto titoli ma garantisco il massimo impegno.",ef:{m:5,p:8,t:7,f:3}},
 ]},
-{ctx:["season_end","pro"],q:"Stagione finita. Hai raggiunto il tuo massimo quest'anno?",a:[
+{ctx:["season_end","pro"],tutti2063:1,q:"Stagione finita. Hai raggiunto il tuo massimo quest'anno?",a:[
   {tone:"diplomatico",txt:"Mi sono avvicinato. Ma credo di avere ancora margini di crescita importanti.",ef:{m:5,p:5,t:5}},
   {tone:"diretto",txt:"Tra i miei migliori anni, sì. I dati lo confermano. Sono cresciuto tantissimo.",ef:{m:9,p:7,t:-3}},
   {tone:"umile",txt:"Non lo so. Forse no. Mi piace pensare che il meglio deve ancora venire.",ef:{m:4,p:5,t:7}},
@@ -8603,12 +8643,12 @@ const INTERVIEW_QS=[
   {tone:"diretto",txt:"Una sconfitta pesante che ancora brucio. Ma mi ha reso più forte per il futuro.",ef:{m:4,p:4,t:-2}},
   {tone:"umile",txt:"Quando ho deluso la squadra in un momento cruciale. Non lo dimenticherò.",ef:{m:2,p:3,t:6}},
 ]},
-{ctx:["high_trust","win"],q:"Il mister ti schiera sempre. Come mantieni alta la concentrazione?",a:[
+{ctx:["high_trust","win"],tutti2063:1,q:"Il mister ti schiera sempre. Come mantieni alta la concentrazione?",a:[
   {tone:"diplomatico",txt:"Trattando ogni allenamento come una partita. Non abbassi mai il livello.",ef:{m:5,p:4,t:8}},
   {tone:"diretto",txt:"Sono un professionista serio. La concentrazione è una mia caratteristica base.",ef:{m:8,p:5,t:-2}},
   {tone:"umile",txt:"Non è facile. Ma la fiducia del mister è una responsabilità che prendo seriamente.",ef:{m:4,p:4,t:9}},
 ]},
-{ctx:["low_trust","weekly"],q:"Il mister ha detto che si aspetta di più da te. Come rispondi?",a:[
+{ctx:["low_trust","weekly"],tutti2063:1,q:"Il mister ha detto che si aspetta di più da te. Come rispondi?",a:[
   {tone:"diplomatico",txt:"Accetto la sfida. Lavoro per dargli quello che si aspetta e di più.",ef:{m:1,p:2,t:7}},
   {tone:"diretto",txt:"Ha torto. Sto facendo il massimo possibile con le opportunità che mi dà.",ef:{m:3,p:1,t:-9}},
   {tone:"umile",txt:"Ha ragione. Non sono ancora al mio livello massimo. Me ne assumo la responsabilità.",ef:{m:0,p:2,t:9}},
@@ -8673,7 +8713,7 @@ const INTERVIEW_QS=[
   {tone:"diretto",txt:"Mi stimola. Nessuno mi sposta. Sono io il titolare e lo dimostrerò.",ef:{m:7,p:4,t:-5}},
   {tone:"umile",txt:"Mi fa riflettere. Devo migliorare per restare competitivo. Accetto la sfida.",ef:{m:2,p:3,t:7}},
 ]},
-{ctx:["high_popularity","win"],q:"Il pubblico impazzisce per te. È la tua stagione migliore?",a:[
+{ctx:["high_popularity","win"],cond:p=>(typeof window!=="undefined"&&window.__CPM_NO_G2061)||(()=>{const g=p.goals||0,h=(p.history||[]).filter(x=>x&&x.season!==(p.season||1));return g>=5&&h.every(x=>(x.goals||0)<=g);})(),/* [giro 2061] MISURATO: a 35 anni, in rotazione, 10 gol (meno di 4 stagioni prima) rispondeva «Sì, è la mia stagione migliore». Ora solo se i gol della stagione sono il meglio della carriera */q:"Il pubblico impazzisce per te. È la tua stagione migliore?",a:[
   {tone:"diplomatico",txt:"Sto dando tutto. Se la gente è felice, sono felice anch'io. Grazie a loro.",ef:{m:7,p:10,t:5}},
   {tone:"diretto",txt:"Sì, è la mia stagione migliore. E posso fare ancora meglio. La vetta è vicina.",ef:{m:11,p:10,t:-4}},
   {tone:"umile",txt:"Spero di sì. Ma ci sono ancora molte partite. Non mi fermo finché c'è da lavorare.",ef:{m:6,p:10,t:6}},
@@ -8693,7 +8733,7 @@ const INTERVIEW_QS=[
   {tone:"diretto",txt:"Meno gossip e più analisi tecnica. I giocatori non sono personaggi da reality.",ef:{m:5,p:3,t:-2}},
   {tone:"umile",txt:"Non mi permetto. I media fanno il loro lavoro. Spero solo in rispetto reciproco.",ef:{m:3,p:3,t:5}},
 ]},
-{ctx:["win","season_end"],q:"Stagione straordinaria per te. Cosa ti rimane di questo percorso?",a:[
+{ctx:["win","season_end"],tutti2063:1,q:"Stagione straordinaria per te. Cosa ti rimane di questo percorso?",a:[
   {tone:"diplomatico",txt:"La crescita umana oltre che tecnica. Ho imparato tantissimo da ogni persona incontrata.",ef:{m:7,p:7,t:6}},
   {tone:"diretto",txt:"Numeri, prestazioni e la conferma che sono tra i migliori. È tangibile.",ef:{m:10,p:8,t:-4}},
   {tone:"umile",txt:"L'umiltà di sapere che il meglio deve ancora venire. Non mi accontento.",ef:{m:5,p:6,t:8}},
@@ -8781,7 +8821,12 @@ function pickInterviewByCtx(p,matchResult=null,escludi183=null){/* [giro 183] es
      quelle: una domanda scritta domani e' esclusa PER DIFETTO finche' qualcuno non la dichiara adatta —
      il caso non previsto cade dalla parte sicura. */
   const _u18Q455=(p.proStatus||"u18")!=="pro";
-  const pool=INTERVIEW_QS.filter(q=>q.ctx.some(c=>ctx.has(c))&&(!_u18Q455||q.y===1)&&(!q.cond||(function(){try{return q.cond(p,_venueInfo);}catch(e){return false;}})()));/* [6.97.0 collaudo PO «eviterei di parlare di Nazionale a un OVR basso in B — tutto deve avere una logica»] le domande possono dichiarare una cond di pertinenza */
+  /* [giro 2063 · PO-2290] MISURATO (carriera vera da veterano, 4 stagioni): «Nuova stagione, nuovi obiettivi» alla settimana 31 della
+     S3. Il contesto di una domanda vale se ne basta UNO (some): ["pro","season_start"] usciva a ogni settimana per un professionista, e cosi'
+     «Stagione straordinaria per te» dopo una vittoria qualsiasi, «Il mister ti schiera sempre» a una riserva che vince, «Il mister ha detto
+     che si aspetta di piu'» a chiunque. Le domande marcate tutti2063 chiedono TUTTI i loro contesti. Rosso __CPM_NO_G2063. */
+  const _tutti2063=!(typeof window!=="undefined"&&window.__CPM_NO_G2063);
+  const pool=INTERVIEW_QS.filter(q=>((_tutti2063&&q.tutti2063)?q.ctx.every(c=>ctx.has(c)):q.ctx.some(c=>ctx.has(c)))&&(!_u18Q455||q.y===1)&&(!q.cond||(function(){try{return q.cond(p,_venueInfo);}catch(e){return false;}})()));/* [6.97.0 collaudo PO «eviterei di parlare di Nazionale a un OVR basso in B — tutto deve avere una logica»] le domande possono dichiarare una cond di pertinenza */
   const fresh=pool.filter(q=>!_recentInterviewQs.includes(q.q));
   if(!matchResult&&campionatoNonIniziato1024(p)){const P0=pool.filter(senzaPassato1024);if(P0.length){pool.length=0;P0.forEach(x=>pool.push(x));fresh.length=0;pool.filter(q=>!_recentInterviewQs.includes(q.q)).forEach(x=>fresh.push(x));}}/* [giro 1024] */
   if(escludi183){const f2=pool.filter(q=>!escludi183.has(hIv183(q)));if(!f2.length)return null;const f3=f2.filter(q=>!_recentInterviewQs.includes(q.q));const ch=(f3.length?f3:f2)[Math.floor(Math.random()*(f3.length||f2.length))];_recentInterviewQs.push(ch.q);if(_recentInterviewQs.length>10)_recentInterviewQs.shift();return{q:ch,paper:NEWSPAPERS[Math.floor(Math.random()*NEWSPAPERS.length)]};}
@@ -10737,8 +10782,16 @@ function pattoProposta872(p){try{
   const cid=p.club.id||p.club.n,capo=capoCurva872(cid),N=cognome872(p.name),d=pattoDerby872(p);
   const h=hashStr((p.name||"x")+"|"+cid+"|"+sn+"|patto872");
   const k=d&&(h%3)!==0?"derby":(h%2?"resta":"curva");
-  const t=k==="derby"?"«"+N+", il "+d.name+" contro "+d.oppN+" è la nostra partita. Promettici un gol lì, alla settimana "+d.week+".»"
-    :k==="resta"?"«Leggiamo i giornali, "+N+". Promettici che resti con noi fino a fine stagione: niente valigie a gennaio.»"
+  /* [giro 2062 · PO-2289] MISURATO (carriera vera di 4 stagioni): la richiesta del derby usciva identica ogni stagione alla settimana 3;
+     nella stagione dell'addio annunciato il «resta» parlava di «valigie a gennaio». Ora quattro forme del derby (dalla stagione) e un
+     «resta» d'addio. Patto, scadenza ed effetti invariati. Rosso __CPM_NO_G2062. */
+  const _n2062=typeof window!=="undefined"&&window.__CPM_NO_G2062,_v2062=_n2062?0:((sn-1)%4),_ad2062=!_n2062&&typeof addio1514==="function"&&addio1514(p);
+  const _der2062=["«"+N+", il "+d?.name+" contro "+d?.oppN+" è la nostra partita. Promettici un gol lì, alla settimana "+d?.week+".»",
+    "«"+N+", segnati la settimana "+d?.week+": "+d?.name+" contro "+d?.oppN+". Lì un gol vale una stagione. Ce lo prometti?»",
+    "«Il "+d?.name+" non è una partita come le altre, "+N+". Contro "+d?.oppN+", alla settimana "+d?.week+", vogliamo il tuo gol. Promesso?»",
+    "«Quest'anno il "+d?.name+" lo decidi tu, "+N+". Settimana "+d?.week+", contro "+d?.oppN+": promettici che la butti dentro.»"];
+  const t=k==="derby"?_der2062[_v2062]
+    :k==="resta"?(_ad2062?"«Sappiamo che è l'ultima, "+N+". Promettici che la chiudi qui, con questa maglia, fino all'ultima giornata.»":"«Leggiamo i giornali, "+N+". Promettici che resti con noi fino a fine stagione: niente valigie a gennaio.»")
     :"«Quando si perde, i nostri vengono sotto la curva a metterci la faccia. Promettici che dopo la prossima sconfitta ci vieni.»";
   return {k,capo,cid,t,dw:d&&k==="derby"?d.week:null,dopp:d&&k==="derby"?d.opp:null,dn:d&&k==="derby"?d.name:null,doppN:d&&k==="derby"?d.oppN:null};
 }catch(_e){return null;}}
@@ -12736,7 +12789,7 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
       :starPerf?`SPETTACOLO! ${name} è un fenomeno: ${club} vince ${score}`
       :_ko1605?`VITTORIA FONDAMENTALE! ${club} ${score} contro ${opp}!`:`VITTORIA FONDAMENTALE! ${club} ${score} — tre punti d'oro!`)
     :drew
-    ?`Rimpianto enorme! ${cap1426(artClub1426(club,""))} non sfonda: finisce ${score} con ${opp}`
+    ?`Rimpianto enorme! ${cap1426(artClub1426(club,""))} non sfonda: finisce ${score} ${(typeof window!=="undefined"&&window.__CPM_NO_G2005)?"con "+opp:artNaz1426(opp,"con")}`/* [giro 2005] «con il Belgio», non «con Belgio» */
     :(onStreak&&streakLen>=2?`SPIRALE NEGATIVA: ${streakLen}ª senza vittoria — ${score} la condanna`
       :`ALLARME ROSSO! ${club} cade ${score} — serve una scossa`);
 
@@ -51314,6 +51367,10 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
        Rosso __CPM_NO_G2003. */
     const _no2003=(typeof window!=='undefined'&&window.__CPM_NO_G2003);
     const _v2003=(arr,piu)=>_no2003?arr:arr.concat(piu);
+    /* [giro 2006 · PO-2233, coordinatore 24/12 «raddoppia le forme dei fatti frequenti»] fra una gara e le tre dopo le frasi dei fatti che
+       capitano piu' spesso (palla fuori ~10 volte a partita, intercetto, fallo, contrasto, recupero, tiro, parata) tornavano tutte: le
+       forme passano da 5-7 a 11-14, brevi e senza luogo, piede o esito in piu' di quanto il motore ha deciso. Rosso __CPM_NO_G2006. */
+    const _g2006=_no2003||(typeof window!=='undefined'&&window.__CPM_NO_G2006);
     const _f2003=(t)=>String(t).replace(/\{P\}/g,"N").replace(/[^\s:,.!«»()]+(?: [^\s:,.!«»()]+)?\s\([A-Z0-9]{2,4}\)/g,"N");
     const _pk=(arr,k)=>{const i0=_h(k)%arr.length;if(_no2003||arr.length<2)return arr[i0];const M=(rip2003Ref.current=rip2003Ref.current||{});
       let pick=null,old=null,oldM=1e9;for(let j=0;j<arr.length;j++){const c=arr[(i0+j)%arr.length],f=_f2003(c),u=M[f];if(u==null||(nx-u)>=25){pick=c;break;}if(u<oldM){oldM=u;old=c;}}
@@ -51376,7 +51433,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     let txt="",at=null,ms=null,ef=null,bpos=null,poss=0;
     const to=(e.to||(arc&&arc.to)||null);const from=(e.from||(arc&&arc.from)||null);
     if(e.t==='passaggio'){const da=_nm(e.da),a=_nm(e.a),d=_dove(to,l);at="pass";
-      if(e.fuori)txt=_pk(_v2003(["😬 Lancio di "+da+" troppo lungo: pallone fuori, rimessa laterale.","↔️ "+da+" allarga troppo per "+a+": la palla esce sulla fascia."],["😬 "+da+" cerca "+a+" ma sbaglia la misura: palla fuori, rimessa laterale.","↔️ Passaggio di "+da+" fuori misura: "+a+" non ci arriva, la palla esce.","😬 "+da+" la mette troppo avanti per "+a+": finisce oltre la linea laterale."]),"p");
+      if(e.fuori)txt=_pk(_v2003(["😬 Lancio di "+da+" troppo lungo: pallone fuori, rimessa laterale.","↔️ "+da+" allarga troppo per "+a+": la palla esce sulla fascia."],["😬 "+da+" cerca "+a+" ma sbaglia la misura: palla fuori, rimessa laterale.","↔️ Passaggio di "+da+" fuori misura: "+a+" non ci arriva, la palla esce.","😬 "+da+" la mette troppo avanti per "+a+": finisce oltre la linea laterale."].concat(_g2006?[]:["↔️ "+da+" prova a servire "+a+": troppo forte, palla fuori.","😬 Niente intesa fra "+da+" e "+a+": la palla esce.","⏸️ "+a+" non ci arriva: il passaggio di "+da+" finisce fuori.","↔️ "+da+" cerca "+a+" sulla fascia, ma la palla va oltre la linea."])),"p");
       /* [7.871 ritmo] il passaggio rasoterra si dice AL LANCIO senza luogo (il pallone e' in volo: il luogo lo dice l'arrivo) */
       else if(e.kind==='corto')txt=_pk(["⚙️ "+da+" appoggia su "+a+".","🔁 Giro palla: "+da+" per "+a+".","⚪ "+da+" e "+a+" scambiano corto."],"p");
       else if(e.kind==='verticale')txt=_pk(["📈 "+da+" verticalizza per "+a+".","➡️ "+da+" cerca "+a+" fra le linee.","⚙️ "+da+" appoggia in avanti per "+a+"."],"p");
@@ -51391,18 +51448,18 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       else if(e.intent==='penalty')txt=_pk(["😶 "+c+" dal dischetto: rincorsa e tiro…","😶 "+c+" calcia il rigore!"],"t");
       else if(e.intent==='freekick')txt=_pk(["🎯 Punizione di "+c+": calcia forte sopra la barriera!","🎯 "+c+" batte la punizione a giro!"],"t");
       else if(e.zona==='area')txt=_pk(["💥 "+c+" calcia da due passi!","💥 "+c+" a tu per tu col portiere, conclude di prima!","💥 "+c+" da dentro l'area, tutto solo davanti alla porta!"],"t");
-      else if(e.zona==='limite')txt=_pk(_v2003(["💥 Conclusione secca di "+c+" dal limite!","💥 "+c+" si gira e lascia partire il destro dal vertice!","💥 "+c+" calcia dal limite dell'area!"],["💥 "+c+" ci prova dal limite!","💥 Dal limite dell'area tenta "+c+"!","💥 "+c+" carica il tiro dal limite!"]),"t");
+      else if(e.zona==='limite')txt=_pk(_v2003(["💥 Conclusione secca di "+c+" dal limite!","💥 "+c+" si gira e lascia partire il destro dal vertice!","💥 "+c+" calcia dal limite dell'area!"],["💥 "+c+" ci prova dal limite!","💥 Dal limite dell'area tenta "+c+"!","💥 "+c+" carica il tiro dal limite!"].concat(_g2006?[]:["💥 Tiro dal limite di "+c+"!","💥 "+c+" calcia dal limite!","💥 Dal limite ci prova "+c+"!"])),"t");
       else txt=_pk(["💥 "+c+" prova la bordata da fuori!","💥 "+c+" ci prova da lontanissimo!","💥 "+c+" non ci pensa due volte: tiro da lontano!"],"t");}
     else if(e.t==='gol'){const c=_nm(e.chi);const as=e.assist?(" su assist di "+_nm(e.assist)):"";ef=nostro?"team_goal":"opp_goal";at="shot";ms=nostro?{shots:1}:{oppShots:1};bpos={x:nostro?98:2,y:50};
       txt=nostro?_pk(["⚽ GOOOL! "+c+" insacca"+as+" e fa esplodere lo stadio!","⚽ GOL! "+c+" la mette dentro"+as+"!","⚽ RETE! "+c+" non sbaglia"+as+"!"],"g"):_pk(["😱 Gol subito: "+c+" batte il nostro portiere"+as+".","😨 Rete di "+c+": la difesa non ha chiuso in tempo.","😞 "+c+" segna"+as+": gol degli avversari."],"g");}
-    else if(e.t==='parata'){const gk=_nm(e.gk),c=_nm(e.chi);at="save";txt=e.corner?_pk(["🧤 "+gk+" ci arriva in tuffo e devia in angolo: che parata!","🧤 "+gk+" respinge coi pugni sul tiro di "+c+": corner."],"s"):_pk(_v2003(["🧤 "+gk+" ci arriva in tuffo e respinge!","🧤 Presa sicura di "+gk+": blocca a terra il tiro di "+c+".","🧤 "+gk+" si distende e para!"],["🧤 "+gk+" dice di no a "+c+"!","🧤 Parata di "+gk+" sul tiro di "+c+".","🧤 "+gk+" c'è: il tiro di "+c+" non passa."]),"s");}
+    else if(e.t==='parata'){const gk=_nm(e.gk),c=_nm(e.chi);at="save";txt=e.corner?_pk(["🧤 "+gk+" ci arriva in tuffo e devia in angolo: che parata!","🧤 "+gk+" respinge coi pugni sul tiro di "+c+": corner."],"s"):_pk(_v2003(["🧤 "+gk+" ci arriva in tuffo e respinge!","🧤 Presa sicura di "+gk+": blocca a terra il tiro di "+c+".","🧤 "+gk+" si distende e para!"],["🧤 "+gk+" dice di no a "+c+"!","🧤 Parata di "+gk+" sul tiro di "+c+".","🧤 "+gk+" c'è: il tiro di "+c+" non passa."].concat(_g2006?[]:["🧤 Intervento di "+gk+" sul tiro di "+c+".","🧤 "+gk+" ferma la conclusione di "+c+".","🧤 Bravo "+gk+": il tiro di "+c+" non entra.","🧤 "+gk+" sventa la minaccia di "+c+"."])),"s");}
     else if(e.t==='palo'){txt=_pk(["🔩 PALO! Il tiro di "+_nm(e.chi)+" si stampa sul legno!","🔩 TRAVERSA! "+_nm(e.chi)+" a un soffio dal gol!"],"l");ms=nostro?{shots:1}:{oppShots:1};}
     else if(e.t==='murato'){txt=_pk(["🛡️ "+_nm(e.chi)+" mura la conclusione di "+_nm(e.su)+"!","🛡️ Muro di "+_nm(e.chi)+": il tiro di "+_nm(e.su)+" non passa."],"m");at="tackle";}
-    else if(e.t==='fuori'){txt=e.chi?_pk(_v2003(["💨 "+_nm(e.chi)+" calcia alto: rinvio dal fondo.","💨 Tiro di "+_nm(e.chi)+" a lato: niente da fare."],["💨 La conclusione di "+_nm(e.chi)+" esce: rinvio dal fondo.","💨 "+_nm(e.chi)+" non trova lo specchio: si riparte dal fondo.","💨 Fuori il tiro di "+_nm(e.chi)+": palla sul fondo."]),"f"):e.da?_pk(_v2003(["⏸️ Pallone di "+_nm(e.da)+" troppo lungo: esce sulla fascia, rimessa laterale.","↔️ "+_nm(e.da)+" allarga troppo: la palla esce."],["⏸️ Appoggio impreciso di "+_nm(e.da)+": la palla scivola fuori, rimessa laterale.","↔️ "+_nm(e.da)+" sbaglia la misura: pallone oltre la linea laterale.","😬 Il passaggio di "+_nm(e.da)+" non trova nessuno: è fuori, rimessa laterale.","⏸️ "+_nm(e.da)+" calibra male l'appoggio: rimessa laterale per gli avversari.","↔️ Palla di "+_nm(e.da)+" sulla linea e oltre: si riparte con la rimessa."]),"f"):_pk(["⏸️ Pallone fuori: rimessa laterale.","⏸️ La palla esce sulla fascia."],"f");}
-    else if(e.t==='contrasto'){const w=_nm(e.chi),su=_nm(e.su);at="tackle";txt=e.fuori?_pk(["⚔️ "+w+" e "+su+" a contatto sulla fascia: la palla esce, rimessa laterale."],"x"):_pk(["🛡️ "+w+" ruba palla a "+su+" "+_dove(e,l)+"!","⚔️ Contrasto vinto da "+w+" su "+su+": cambia il possesso.","🛡️ "+w+" chiude in scivolata su "+su+" e riparte."],"x");}
-    else if(e.t==='intercetto'){txt=_pk(_v2003(["✋ "+_nm(e.chi)+" legge il passaggio di "+_nm(e.da)+" e intercetta!","✋ Intercetto di "+_nm(e.chi)+": la palla cambia squadra."],["✋ "+_nm(e.chi)+" si mette in mezzo e ruba il passaggio di "+_nm(e.da)+".","✋ Passaggio di "+_nm(e.da)+" letto da "+_nm(e.chi)+": palla recuperata.","✋ "+_nm(e.chi)+" anticipa tutti e intercetta.","✋ Linea di passaggio chiusa da "+_nm(e.chi)+": "+_nm(e.da)+" perde palla."]),"i");at="tackle";}
-    else if(e.t==='recupero'){txt=_pk(["🔄 "+_nm(e.chi)+" raccoglie il pallone vagante "+_dove(e,l)+".","🔄 Palla recuperata da "+_nm(e.chi)+"."],"r");}
-    else if(e.t==='palla_persa'){txt=_pk(["😬 "+_nm(e.chi)+" perde il controllo: palla vagante.","😬 Controllo sbagliato di "+_nm(e.chi)+"."],"pp");}
+    else if(e.t==='fuori'){txt=e.chi?_pk(_v2003(["💨 "+_nm(e.chi)+" calcia alto: rinvio dal fondo.","💨 Tiro di "+_nm(e.chi)+" a lato: niente da fare."],["💨 La conclusione di "+_nm(e.chi)+" esce: rinvio dal fondo.","💨 "+_nm(e.chi)+" non trova lo specchio: si riparte dal fondo.","💨 Fuori il tiro di "+_nm(e.chi)+": palla sul fondo."].concat(_g2006?[]:["💨 "+_nm(e.chi)+" ci prova, ma la palla finisce sul fondo.","💨 Conclusione imprecisa di "+_nm(e.chi)+": rinvio dal fondo.","💨 "+_nm(e.chi)+" manca la porta.","💨 Niente da fare per "+_nm(e.chi)+": il tiro esce.","💨 Il tiro di "+_nm(e.chi)+" non inquadra la porta.","💨 "+_nm(e.chi)+" calcia, pallone fuori."])),"f"):e.da?_pk(_v2003(["⏸️ Pallone di "+_nm(e.da)+" troppo lungo: esce sulla fascia, rimessa laterale.","↔️ "+_nm(e.da)+" allarga troppo: la palla esce."],["⏸️ Appoggio impreciso di "+_nm(e.da)+": la palla scivola fuori, rimessa laterale.","↔️ "+_nm(e.da)+" sbaglia la misura: pallone oltre la linea laterale.","😬 Il passaggio di "+_nm(e.da)+" non trova nessuno: è fuori, rimessa laterale.","⏸️ "+_nm(e.da)+" calibra male l'appoggio: rimessa laterale per gli avversari.","↔️ Palla di "+_nm(e.da)+" sulla linea e oltre: si riparte con la rimessa."].concat(_g2006?[]:["⏸️ "+_nm(e.da)+" esagera con la forza: palla fuori.","↔️ Fuori misura l'appoggio di "+_nm(e.da)+": rimessa laterale.","😬 "+_nm(e.da)+" non trova il compagno: la palla scivola oltre la linea.","⏸️ Si ferma tutto: "+_nm(e.da)+" manda il pallone fuori.","↔️ Passaggio largo di "+_nm(e.da)+": rimessa laterale.","😬 Errore di misura di "+_nm(e.da)+": palla sulla fascia e fuori.","⏸️ Il pallone di "+_nm(e.da)+" corre via fino alla linea: rimessa."])),"f"):_pk(["⏸️ Pallone fuori: rimessa laterale.","⏸️ La palla esce sulla fascia."],"f");}
+    else if(e.t==='contrasto'){const w=_nm(e.chi),su=_nm(e.su);at="tackle";txt=e.fuori?_pk(["⚔️ "+w+" e "+su+" a contatto sulla fascia: la palla esce, rimessa laterale."],"x"):_pk(["🛡️ "+w+" ruba palla a "+su+" "+_dove(e,l)+"!","⚔️ Contrasto vinto da "+w+" su "+su+": cambia il possesso.","🛡️ "+w+" chiude in scivolata su "+su+" e riparte."].concat(_g2006?[]:["⚔️ "+w+" vince il duello con "+su+".","🛡️ "+w+" si prende il pallone: "+su+" resta senza.","⚔️ Contrasto deciso di "+w+": palla a lui.","🛡️ "+su+" perde il duello con "+w+"."]),"x");}
+    else if(e.t==='intercetto'){txt=_pk(_v2003(["✋ "+_nm(e.chi)+" legge il passaggio di "+_nm(e.da)+" e intercetta!","✋ Intercetto di "+_nm(e.chi)+": la palla cambia squadra."],["✋ "+_nm(e.chi)+" si mette in mezzo e ruba il passaggio di "+_nm(e.da)+".","✋ Passaggio di "+_nm(e.da)+" letto da "+_nm(e.chi)+": palla recuperata.","✋ "+_nm(e.chi)+" anticipa tutti e intercetta.","✋ Linea di passaggio chiusa da "+_nm(e.chi)+": "+_nm(e.da)+" perde palla."].concat(_g2006?[]:["✋ "+_nm(e.chi)+" taglia la strada al passaggio di "+_nm(e.da)+".","✋ Lettura perfetta di "+_nm(e.chi)+": palla rubata.","✋ "+_nm(e.chi)+" intercetta e il possesso cambia.","✋ Il passaggio di "+_nm(e.da)+" finisce sui piedi di "+_nm(e.chi)+".","✋ "+_nm(e.chi)+" ferma la manovra: intercetto.","✋ Pallone intercettato da "+_nm(e.chi)+"."])),"i");at="tackle";}
+    else if(e.t==='recupero'){txt=_pk(["🔄 "+_nm(e.chi)+" raccoglie il pallone vagante "+_dove(e,l)+".","🔄 Palla recuperata da "+_nm(e.chi)+"."].concat(_g2006?[]:["🔄 "+_nm(e.chi)+" arriva per primo sul pallone.","🔄 Pallone vagante: lo prende "+_nm(e.chi)+".","🔄 "+_nm(e.chi)+" si avventa sulla palla e la tiene."]),"r");}
+    else if(e.t==='palla_persa'){txt=_pk(["😬 "+_nm(e.chi)+" perde il controllo: palla vagante.","😬 Controllo sbagliato di "+_nm(e.chi)+"."].concat(_g2006?[]:["😬 "+_nm(e.chi)+" si allunga il pallone e lo perde.","😬 Stop difettoso di "+_nm(e.chi)+": palla libera.","😬 Il pallone sfugge a "+_nm(e.chi)+"."]),"pp");}
     else if(e.t==='fallo'){const c=_nm((_fallo1390.get(e)||{}).chi||e.chi),su=_nm(e.su);ms={fouls:1};/* [giro 1390] il giallo del reparto (src/14, giro 310): la riga nomina come autore chi prende il cartellino, non un altro */
       /* [giro 190 · PO-380a · G181-01] «fallo di un giocatore su un giocatore»: quando il motore non da' il nome di uno dei due,
          la riga non inventa un segnaposto — racconta il fallo con chi c'e' (o senza nomi). Rosso __CPM_NO_G190A. */
@@ -51414,7 +51471,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
         txt=_kc?_pk(["🟡 Fischia l'arbitro: fallo di "+c+", punizione "+_dove(e,e.per||l)+".","🟡 Entrata in ritardo di "+c+": punizione per "+_club(e.per||l)+"."],"fl")
           :_ks?_pk(["🟡 Fischia l'arbitro: fallo su "+su2+", punizione "+_dove(e,e.per||l)+".","🟡 "+su2+" viene steso: punizione per "+_club(e.per||l)+"."],"fl")
           :_pk(["🟡 Fischia l'arbitro: fallo, punizione "+_dove(e,e.per||l)+".","🟡 Contatto duro e fischio: punizione per "+_club(e.per||l)+"."],"fl");}
-      else txt=_pk(_v2003(["🟡 Fischia l'arbitro: fallo di "+c+" su "+su+", punizione "+_dove(e,e.per||l)+".","🟡 "+c+" stende "+su+": punizione per "+_club(e.per||l)+"."],["🟡 Intervento falloso di "+c+" su "+su+": punizione per "+_club(e.per||l)+".","🟡 "+su+" a terra dopo l'intervento di "+c+": l'arbitro fischia.","🟡 Contatto fra "+c+" e "+su+": è fallo, punizione per "+_club(e.per||l)+"."]),"fl");}
+      else txt=_pk(_v2003(["🟡 Fischia l'arbitro: fallo di "+c+" su "+su+", punizione "+_dove(e,e.per||l)+".","🟡 "+c+" stende "+su+": punizione per "+_club(e.per||l)+"."],["🟡 Intervento falloso di "+c+" su "+su+": punizione per "+_club(e.per||l)+".","🟡 "+su+" a terra dopo l'intervento di "+c+": l'arbitro fischia.","🟡 Contatto fra "+c+" e "+su+": è fallo, punizione per "+_club(e.per||l)+"."].concat(_g2006?[]:["🟡 Fallo di "+c+": "+su+" resta a terra, punizione per "+_club(e.per||l)+".","🟡 L'arbitro ferma il gioco: "+c+" ha messo giù "+su+".","🟡 "+c+" commette fallo su "+su+": punizione.","🟡 Fischio dell'arbitro per l'intervento di "+c+" su "+su+".","🟡 "+su+" subisce fallo da "+c+": punizione per "+_club(e.per||l)+"."])),"fl");}
     else if(e.t==='ammonizione'||e.t==='espulsione'){const c=_nm(e.chi);txt=e.t==='ammonizione'?"🟨 Ammonito "+c+".":"🟥 Espulso "+c+(e.per==="seconda ammonizione"?" per doppia ammonizione":"")+": "+_club(e.chi.team||l)+" in dieci.";}/* [giro 1390] cartellino senza fallo nello stesso battito */
     else if(e.t==='rigore'){const c=_nm(e.chi),su=_nm(e.su);ms={fouls:1};txt=_pk(["📢 RIGORE! Fallo di "+c+" su "+su+" in piena area: l'arbitro indica il dischetto.","📢 RIGORE per "+_club(e.per||l)+": "+su+" atterrato in area da "+c+"!"],"rg");}
     else if(e.t==='rimessa'){txt=_pk(["⏸️ Palla sul fondo della fascia: rimessa laterale per "+_club(e.per||l)+".","↔️ Rimessa laterale per "+_club(e.per||l)+"."],"rm");}
@@ -53826,12 +53883,15 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
           if(!(typeof window!=='undefined'&&window.__CPM_NO828)){try{const _pgHT=pendingGoalRef.current;if(_pgHT&&_pgHT.occ&&!_pgHT.ev){pendingGoalRef.current=null;if(typeof window!=='undefined'&&window.__CPM_REC){try{window.__CPM_HT828=(window.__CPM_HT828|0)+1;}catch(_e){}}}if(outRef.current&&outRef.current.occ818){outRef.current=null;fermoRef.current=null;}}catch(_e828){}}
           if(!(typeof window!=='undefined'&&window.__CPM_NO842)){try{const _LAht=libAzRef666.current;if(_LAht){_LAht.i=(_LAht.righe||[]).length;libAzRef666.current=null;if(typeof window!=='undefined'&&window.__CPM_REC){try{window.__CPM_HT842=(window.__CPM_HT842|0)+1;}catch(_e){}}}}catch(_e842){}}/* [7.842.0 — IL DUPLICE FISCHIO FERMA ANCHE LA LIBRERIA (AF). Rosso __CPM_NO842] Playtest n°12-13 Vairo 45'-47': «Corner avversario spazzato di testa… Campo aperto, tre contro due… Cross rasoterra… Uscita bassa del portiere» dopo il fischio. Il 7.828 fermava l'occasione, non l'azione della libreria: i suoi timer a 1,3 s continuavano. Qui la sequenza si tronca (i timer trovano libAzRef nullo) e il cancello non apre dal 44' al 46'. */
           if(!(typeof window!=='undefined'&&window.__CPM_NO842)){counterRef.current=null;counterArmRef.current=null;bgCoolRef.current=Math.max(bgCoolRef.current|0,3);}/* [7.842 v3: pausa 3 tick — con 2 la riga ordinaria usciva al 46', «Vallone sfiora il pari» sul calcio d'inizio della ripresa] [7.842 v2] playtest n°20: Conti 44' contropiede → 45' fischio → 46'-47' volo e chiusura; Vairo 45' «De Santis sfiora il pari» dopo il fischio. Il fischio spegne il contropiede e mette in pausa il dado per due tick. */
-          addCom("⏸️ Duplice fischio: squadre negli spogliatoi.","#93c5fd",45);
+          /* [giro 2004 · PO-2231, coordinatore 24/12 «frasi uguali fra una gara e le tre dopo»] le due righe dell'intervallo erano identiche in
+             10 partite su 10: ora una di quattro, scelta dal seme della partita (stessa partita = stessa riga). Rosso __CPM_NO_G2004. */
+          const _i2004=(typeof window!=='undefined'&&window.__CPM_NO_G2004)?0:(Math.abs(hashStr("ht2004"+_sm819()))%4);
+          addCom(["⏸️ Duplice fischio: squadre negli spogliatoi.","⏸️ Finisce il primo tempo: si va al riposo.","⏸️ L'arbitro manda tutti negli spogliatoi: è l'intervallo.","⏸️ Fine del primo tempo: squadre verso il tunnel."][_i2004],"#93c5fd",45);
           if(!_no1986()){try{const _eC=isMatchHome!==false,_sc=scoreRef.current;const _M=marcatori1986(mEv1986.current,_eC,_surnBG(player.name||""));let _st=null;try{const _T=motoreRef.current&&motoreRef.current.tabellino&&motoreRef.current.tabellino();if(_T){const _O=ordineTabellino280(_T,isMatchHome!==false);_st={ps:_O.sx.possesso|0,pd:_O.dx.possesso|0,ts:_O.sx.tiri|0,td:_O.dx.tiri|0};}}catch(_e){}
             const _d={key:Date.now(),sx:homeTeamObj,dx:awayTeamObj,gs:(_eC?_sc.home:_sc.away)|0,gd:(_eC?_sc.away:_sc.home)|0,/* il punteggio della partita e' dal lato dell'eroe (home = la sua squadra): la grafica va nel verso della barra */ms:_M.sx,md:_M.dx,st:_st};setHt1986(_d);try{if(typeof window!=='undefined')window.__CPM_HT1986={gs:_d.gs,gd:_d.gd,ms:_d.ms,md:_d.md,st:_st};}catch(_e){}setTimeout(()=>setHt1986(x=>(x&&x.key===_d.key)?null:x),5200);}catch(_e1986){}}/* [giro 1986] */
           addCoach(_htD77>0?"⏸️ «Siamo in vantaggio — testa dritta nel secondo!»":_htD77<0?"⏸️ «Reagiamo nel secondo tempo — ci crediamo!»":"⏸️ «Tutto ancora aperto — il gol cambia tutto.»",45);/* [7.532.0 NO540] l'evento resta in telecronaca, il DISCORSO e' del mister */
           if(motoreRef.current&&!(typeof window!=='undefined'&&window.__CPM_NO870)){try{motoreRef.current.chiedi.riprendi({centro:true,lato:(isMatchHome?"away":"home")});}catch(_e870){}}/* [7.870] secondo tempo: calcio d'inizio nel motore */
-          if(!(typeof window!=='undefined'&&window.__CPM_NO536)){kickRef.current=3;ripT0Ref.current=Date.now();/* [7.590.0] anche il duplice fischio e' una ripresa */kickoffSideRef.current=(isMatchHome?"away":"home");if(!(typeof window!=='undefined'&&window.__CPM_NO543))setTurn616(isMatchHome?-1:1,"secondo-tempo");if(!(typeof window!=='undefined'&&window.__CPM_NO732))addCom("↔️ Le squadre si scambiano il campo: nella ripresa si attacca sotto l'altra curva.","#93c5fd",45);/* [7.732.0] la riga dice cio' che lo stadio mostra: le curve si scambiano dietro le porte */}/* [7.532.0 collaudo PO «a fine primo tempo, il secondo non riparte da centrocampo»] IL SECONDO TEMPO HA IL SUO CALCIO D'INIZIO: stessa macchina della ripartenza (conto → palla al centro → 2 battute recitate); convenzione: il secondo lo batte l'altra squadra */
+          if(!(typeof window!=='undefined'&&window.__CPM_NO536)){kickRef.current=3;ripT0Ref.current=Date.now();/* [7.590.0] anche il duplice fischio e' una ripresa */kickoffSideRef.current=(isMatchHome?"away":"home");if(!(typeof window!=='undefined'&&window.__CPM_NO543))setTurn616(isMatchHome?-1:1,"secondo-tempo");if(!(typeof window!=='undefined'&&window.__CPM_NO732))addCom(["↔️ Le squadre si scambiano il campo: nella ripresa si attacca sotto l'altra curva.","↔️ Cambio di campo: nel secondo tempo si attacca verso l'altra curva.","↔️ Si riparte a campi invertiti: ora la porta da attaccare è sotto l'altra curva.","↔️ Campi invertiti per la ripresa: si attacca sotto l'altra curva."][_i2004],"#93c5fd",45);/* [7.732.0] la riga dice cio' che lo stadio mostra: le curve si scambiano dietro le porte */}/* [7.532.0 collaudo PO «a fine primo tempo, il secondo non riparte da centrocampo»] IL SECONDO TEMPO HA IL SUO CALCIO D'INIZIO: stessa macchina della ripartenza (conto → palla al centro → 2 battute recitate); convenzione: il secondo lo batte l'altra squadra */
           if(!_inHL77)chantFor("half",2000);
           setMomentum(m=>clamp(Math.round(m+(50-m)*0.5+_htD77*5),0,100));
           streakRef.current=0;
@@ -55883,7 +55943,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           lastBGEvtRef.current=[ev.txt,..._lastBG].slice(0,6);
           /* [7.486.0] LA TELECRONACA SI PRESENTA, una volta, come in televisione. */
           if(!tcPresRef.current){tcPresRef.current=true;const _tc=telecronistiRef.current;
-            if(_tc)addCom("🎙️ "+_tc.em+": la telecronaca di "+_tc.v+", con "+_tc.t+" al commento tecnico.","#a5b4fc",nx);
+            if(_tc)addCom((typeof window!=='undefined'&&window.__CPM_NO_G2004)?("🎙️ "+_tc.em+": la telecronaca di "+_tc.v+", con "+_tc.t+" al commento tecnico."):["🎙️ "+_tc.em+": la telecronaca di "+_tc.v+", con "+_tc.t+" al commento tecnico.","🎙️ Su "+_tc.em+" racconta la partita "+_tc.v+", al commento tecnico "+_tc.t+".","🎙️ "+_tc.em+" in diretta: al microfono "+_tc.v+", al commento "+_tc.t+".","🎙️ Collegati con "+_tc.em+": "+_tc.v+" alla telecronaca, "+_tc.t+" al commento."][Math.abs(hashStr("tc2004"+_sm819()))%4],"#a5b4fc",nx);/* [giro 2004] apertura della telecronaca in quattro forme, dal seme della partita */
             /* [giro 872 · PO-1005] il patto con la curva entra nella cronaca: lo striscione per te, o i fischi e lo striscione contro */
             try{const _pp=(typeof pattoInPartita872==="function")?pattoInPartita872(player,opponent&&opponent.id,context):null;
               if(_pp&&_pp.str){const _t872=_pp.tipo==="pro"?"🧣 In curva lo striscione per "+player.name+": «"+_pp.str+"».":"📢 Fischi dalla curva per "+player.name+". Lo striscione dice: «"+_pp.str+"».";
@@ -80106,6 +80166,9 @@ const _ART1426={"":{f:"la ",m:"il ",fv:"l'",mv:"l'",p:"gli "},"contro":{f:"contr
    («dell'Italia», «l'Italia»), anche se la tabella sbaglia. Rosso window.__CPM_NO_G1783. */
 function _gNaz1783(nome){const n=String(nome==null?"":nome).trim();let g=_NAZ1426[n];
   if((g==="f"||g==="m")&&/^[AEIOUÀ-Ü]/i.test(n)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1783))g=g+"v";return g;}
+/* [giro 2005 · PO-2232, coordinatore 24/12 «italiano: articoli, preposizioni»] «a» davanti a un nome che comincia per a diventa «ad»
+   («hai dato la tua parola ad Al Lungàn», «va ad Aurora»). Rosso __CPM_NO_G2005. */
+function adA2005(nome){const n=String(nome==null?"":nome);return ((/^[aAàÀ]/.test(n)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2005))?"ad ":"a ")+n;}
 function artNaz1426(nome,prep){const pr=prep||"";const g=_gNaz1783(nome);if(!g||_no1426())return (pr?pr+" ":"")+(nome==null?"":nome);return _ART1426[pr][g]+String(nome).trim();}
 /* [giro 1426] «${artClub1426(club,"")}» / «${artClub1426(club,"di")}» con un nome qualsiasi: club («il FC Sardo», «dell'AT Manzanares»), nazionale
    («l'Italia», «della Francia», quando si gioca in Nazionale il nome della squadra e' la nazione) o ripiego gia' articolato
@@ -84005,7 +84068,7 @@ const getThisWeekMatchday=()=>{
     const _tmAny=_pick7(t=>!_gk7(t))||tms[(sn*7+wk)%tms.length];// sostegno umano
     const ix=tms.indexOf(_tmAny),tm=_tmAny;if(!tm)return null;
     const ixA=tms.indexOf(_tmAtt||tm),tmA=_tmAtt||tm;
-    if(a3>=2&&_ks.indexOf("cena")<0)return{k:"cena",ix:ixA,tm:tmA,e:"🎁",t:`${tmA.name} ti deve una cena`,d:`${a3} assist tuoi nelle ultime gare: in area lo cerchi sempre, e lui lo sa. «Con te alle spalle è un altro calcio», ti dice a fine allenamento.`,db:4,chem:2,mor:2};
+    if(a3>=2&&_ks.indexOf("cena")<0)return{k:"cena",ix:ixA,tm:tmA,e:"🎁",t:`${tmA.name} ti deve una cena`,d:((typeof window!=="undefined"&&window.__CPM_NO_G2059)?0:(sn+wk))%3===1?`${a3} assist tuoi nelle ultime gare. «Stasera offro io: con te alle spalle segno di più», ti dice ridendo nello spogliatoio.`:((typeof window!=="undefined"&&window.__CPM_NO_G2059)?0:(sn+wk))%3===2?`${a3} assist tuoi nelle ultime gare. «Continua a guardarmi così e la cena te la pago tutte le settimane», scherza a fine allenamento.`:`${a3} assist tuoi nelle ultime gare: in area lo cerchi sempre, e lui lo sa. «Con te alle spalle è un altro calcio», ti dice a fine allenamento.`,/* [giro 2059 · PO-2286] tre forme dello stesso momento (3 volte identico in 3 stagioni), dalla settimana; rosso __CPM_NO_G2059 */db:4,chem:2,mor:2};
     if(l3.length>=3&&g3===0&&(p.matches||0)>=5&&_ks.indexOf("sostegno")<0)return{k:"sostegno",ix,tm,e:"🤝",t:`${tm.name} ti prende da parte`,d:`Il momento è secco e negli occhi dei compagni lo leggi. «Ci sono passato anch'io — resta nel gioco, il gol arriva», ti dice ${tm.name} negli spogliatoi.`,db:3,chem:1,mor:3};
     if(w3>=2&&g3>=2&&_ks.indexOf("asse")<0&&_g659()&&(tmA.bond||40)<50)return{k:"asse",ix:ixA,tm:tmA,e:"🔥",t:`L'intesa con ${tmA.name}`,d:`La squadra vola e con ${tmA.name} cominciate a cercarvi: in campo l'intesa sta nascendo, partita dopo partita.`,db:3,chem:2,mor:1};/* [giro 659 · PO-816] «a memoria» solo da Alleato (legame 50+), come lo dice il Club */
     if(w3>=2&&g3>=2&&_ks.indexOf("asse")<0)return{k:"asse",ix:ixA,tm:tmA,e:"🔥",t:`L'asse con ${tmA.name}`,d:`La squadra vola e in campo vi trovate a memoria: con ${tmA.name} è nato un asse che gli avversari hanno iniziato a temere.`,db:3,chem:2,mor:1};
@@ -85305,9 +85368,13 @@ const getThisWeekMatchday=()=>{
       // — ARCO «LA PIAZZA DUBITA» (dalla TUA forma reale) —
       if(lh.length>=6&&wk>=8){
         const last3=lh.slice(-3),g3=last3.reduce((s,m)=>s+(m.goals||0),0);
-        if(g3===0&&!seen[K("dub1")])return{key:K("dub1"),e:"🗞️",title:"La piazza mormora",body:"Tre partite senza gol. I giornali contano, la curva aspetta, qualcuno sussurra. È il momento che separa i giocatori dai bomber: la risposta esiste solo in area di rigore.",fx:{morale:-3}};
+        if(g3===0&&!seen[K("dub1")])return{key:K("dub1"),e:"🗞️",title:"La piazza mormora",body:[/* [giro 2060 · PO-2287] una forma per stagione (in 3 stagioni usciva identica ogni anno); stessi effetti; rosso __CPM_NO_G2060 */
+          "Tre partite senza gol. I giornali contano, la curva aspetta, qualcuno sussurra. È il momento che separa i giocatori dai bomber: la risposta esiste solo in area di rigore.",
+          "Terza partita di fila a secco. In edicola qualcuno parla già di crisi, al bar dello stadio si fanno i conti. Il modo per chiudere il discorso è uno solo: tornare a segnare.",
+          "Tre gare senza gol e la piazza comincia a mugugnare. I titoli si fanno più freddi, gli applausi più corti. Serve un gol, e lo sai meglio di tutti.",
+          "Tre partite, zero gol. Sui social spuntano le prime critiche, in conferenza arriva la domanda che non volevi. La risposta, come sempre, la dà il campo."][(typeof window!=="undefined"&&window.__CPM_NO_G2060)?0:((sn-1)%4)],fx:{morale:-3}};
         const lastG=lh[lh.length-1];
-        if(seen[K("dub1")]&&!seen[K("dub2")]&&lastG&&(lastG.goals||0)>0)return{key:K("dub2"),e:"💥",title:"La risposta del campo",body:`${(lastG.goals||0)>1?"Doppietta":"Gol"} ${artNaz1426(lastG.opponent||"l'avversario","contro")}: hai zittito tutti nel modo che conta. La curva ha cantato il tuo nome fino a notte. I momenti bui servono a questo.`,fx:{morale:6,popularity:5}};
+        if(seen[K("dub1")]&&!seen[K("dub2")]&&lastG&&(lastG.goals||0)>0)return{key:K("dub2"),e:"💥",title:"La risposta del campo",body:`${(lastG.goals||0)>1?"Doppietta":"Gol"} ${artNaz1426(lastG.opponent||"l'avversario","contro")}: ${[(typeof window!=="undefined"&&window.__CPM_NO_G2060)?0:((sn-1)%3)].map(i=>["hai zittito tutti nel modo che conta. La curva ha cantato il tuo nome fino a notte. I momenti bui servono a questo.","la risposta è arrivata dove doveva arrivare. I mugugni si sono spenti al fischio finale, la curva ti ha aspettato sotto il settore.","il digiuno è finito. Chi parlava di crisi oggi scrive di te in un altro modo, e in spogliatoio ti accolgono con un applauso."][i])[0]}`,fx:{morale:6,popularity:5}};
       }
       // — [7.26.0 ONDA 1 §S2 «LE PAROLE DI AGOSTO»] la promessa AMBIZIOSA della conferenza d'apertura ha un
       //   giudice e una scadenza: a W34-35, se i conti sono in ritardo, il capitolo della parola data —
@@ -86474,7 +86541,7 @@ const getThisWeekMatchday=()=>{
     if(player.injured){
       const type=player.injuryType||"stiramento";
       const wk=player.injuryWeeks||1;
-      const rehab=rehab1481(type,wk,player.originalInjuryWeeks||wk);/* [giro 1481 · PO-1710] il racconto dell'infortunio vero */
+      const rehab=rehab1481(type,wk,player.originalInjuryWeeks||wk,((player.season||1)*7+(player.week||1)*3));/* [giro 2058] la forma del passo dalla settimana *//* [giro 1481 · PO-1710] il racconto dell'infortunio vero */
       const ef=rehab.ef||{};
       setPlayer(p=>{
         const newStats={...p.stats};
@@ -86767,7 +86834,7 @@ const getThisWeekMatchday=()=>{
              in cui la fase finale arriva (dalla 24, dove si chiudono le qualificazioni). Rosso __CPM_NO_CAL35. */
           const _em35=player.euroMondiale;const _torneo35=!!(_em35&&_em35.active&&!_em35.done&&(_em35.phase!=="qualificazioni"||_natW>=24||(_g723()&&!!_em35.qualWeeks)/* [giro 723] nelle soste dell'anno di qualificazione la Nazionale gioca la qualificazione, non l'amichevole */))&&!(typeof window!=='undefined'&&window.__CPM_NO_CAL35);
           if(_natW<=37&&!_torneo35){
-            setPlayer(pp=>({...pp,calendar:[...(pp.calendar||[]),{matchday:1470+_natW/* [7.160.0 super-test · CAL-F1] era 970+W: per W20-29 il matchday cadeva in 990-999 = namespace di Coppa (990+round) ed euro KO (996+koRound) → le marcature per matchday cross-contaminavano (semifinale euro marcata dal risultato dell'amichevole, o non più giocabile via _committedMdRef). 1470+W (1475-1507) non collide con nessun range (lega 1-34, euro group 900-905, cup 990-994, euro KO 995-999). Save-safe: unico produttore, identità sempre per uguaglianza esatta dalla stessa voce */,week:_natW,opponentId:"nt-"+_callupOpp.toLowerCase().slice(0,3),opponentName:_callupOpp,isHome:true,played:false,result:null,type:"national",competition:_t440?`Qualificazioni ${_c440w.tipo} · giornata ${_t440.r} di 8`:"Amichevole Internazionale",...(_t440?{q440:_t440.r,s440:_c440w.sT}:{}),...(fin?{finestra:true,ctRole:_ruolo155,ctRel:_rel155?_rel155.v:null}:{})}],...(fin?{log:[`🌍 Sosta di settimana ${_natW}: il CT ti convoca (${_ruolo155}) per ${_t440?`la qualificazione ${_c440w.tipo==="Mondiale"?"al Mondiale":"all'Europeo"}`:"l'amichevole"} con ${_callupOpp}. ${_rel155?_rel155.label+".":""}`,...(pp.log||[])].slice(0,60)}:{})}));
+            setPlayer(pp=>({...pp,calendar:[...(pp.calendar||[]),{matchday:1470+_natW/* [7.160.0 super-test · CAL-F1] era 970+W: per W20-29 il matchday cadeva in 990-999 = namespace di Coppa (990+round) ed euro KO (996+koRound) → le marcature per matchday cross-contaminavano (semifinale euro marcata dal risultato dell'amichevole, o non più giocabile via _committedMdRef). 1470+W (1475-1507) non collide con nessun range (lega 1-34, euro group 900-905, cup 990-994, euro KO 995-999). Save-safe: unico produttore, identità sempre per uguaglianza esatta dalla stessa voce */,week:_natW,opponentId:"nt-"+_callupOpp.toLowerCase().slice(0,3),opponentName:_callupOpp,isHome:true,played:false,result:null,type:"national",competition:_t440?`Qualificazioni ${_c440w.tipo} · giornata ${_t440.r} di 8`:"Amichevole Internazionale",...(_t440?{q440:_t440.r,s440:_c440w.sT}:{}),...(fin?{finestra:true,ctRole:_ruolo155,ctRel:_rel155?_rel155.v:null}:{})}],...(fin?{log:[`🌍 Sosta di settimana ${_natW}: il CT ti convoca${_ruolo155?` (${_ruolo155})`:""} per ${_t440?`la qualificazione ${_c440w.tipo==="Mondiale"?"al Mondiale":"all'Europeo"}`:"l'amichevole"} ${(typeof window!=="undefined"&&window.__CPM_NO_G2005)?"con "+_callupOpp:artNaz1426(_callupOpp,"con")}. ${_rel155?_rel155.label+".":""}`,...(pp.log||[])].slice(0,60)}:{})}));
             setTimeout(()=>notify(fin?`🌍 Il CT ti convoca per la sosta: ${_t440?`qualificazione ${_c440w.tipo}, giornata ${_t440.r} di 8,`:"amichevole"} vs ${_callupOpp}, settimana ${_natW} — ${_ruolo155}.`:`🌍 Convocazione in Nazionale! Amichevole vs ${_callupOpp} — settimana ${_natW}.`,TH.accent),700);
           }
           else if(fin&&!(typeof window!=='undefined'&&window.__CPM_NO_C3D1)&&(_no1351()||!(_em35&&_em35.active&&!_em35.done&&_em35.phase==="qualificazioni"&&(_em35.qualWeeks||[]).indexOf(weekVal)>=0))/* [giro 1351] nella sosta della qualificazione la gara col CT la giochi (euroMondiale_qualif): «ti avrebbe convocato, ma» era falso */){/* [giro 94 D1] convocato ma senza una settimana dove giocare: lo si dice, mai il silenzio */
@@ -89094,8 +89161,8 @@ const getThisWeekMatchday=()=>{
               <Btn data-cpm="patto872-si" v="outline" fw onClick={()=>scegli("si")}>🧣 Vado sotto la curva</Btn>
               <Btn data-cpm="patto872-no" v="ghost" fw onClick={()=>scegli("no")}>Rientro negli spogliatoi</Btn>
             </>:<>
-              <Btn data-cpm="patto872-prometto" v="outline" fw onClick={()=>setPlayer(p=>({...p,patto872:{s:p.season||1,w:p.week||1,k:pr.k,cid:pr.cid,cn:p.club?.n||"",capo:pr.capo,dw:pr.dw,dopp:pr.dopp,dn:pr.dn,stato:"attivo"},log:[`🤝 Patto con la curva: hai dato la tua parola a ${pr.capo}.`,...(p.log||[])].slice(0,60)}))}>🤝 Prometto</Btn>
-              <Btn data-cpm="patto872-no" v="ghost" fw onClick={()=>setPlayer(p=>({...p,patto872:{s:p.season||1,w:p.week||1,k:pr.k,cid:pr.cid,cn:p.club?.n||"",capo:pr.capo,stato:"rifiutato"},log:[`🧣 Niente promesse a ${pr.capo}: la curva prende nota, senza rancore.`,...(p.log||[])].slice(0,60)}))}>Non prometto niente</Btn>
+              <Btn data-cpm="patto872-prometto" v="outline" fw onClick={()=>setPlayer(p=>({...p,patto872:{s:p.season||1,w:p.week||1,k:pr.k,cid:pr.cid,cn:p.club?.n||"",capo:pr.capo,dw:pr.dw,dopp:pr.dopp,dn:pr.dn,stato:"attivo"},log:[`🤝 Patto con la curva: hai dato la tua parola ${adA2005(pr.capo)}.`,...(p.log||[])].slice(0,60)}))}>🤝 Prometto</Btn>
+              <Btn data-cpm="patto872-no" v="ghost" fw onClick={()=>setPlayer(p=>({...p,patto872:{s:p.season||1,w:p.week||1,k:pr.k,cid:pr.cid,cn:p.club?.n||"",capo:pr.capo,stato:"rifiutato"},log:[`🧣 Niente promesse ${adA2005(pr.capo)}: la curva prende nota, senza rancore.`,...(p.log||[])].slice(0,60)}))}>Non prometto niente</Btn>
             </>}
           </div>
         </Card>);})())||null;
@@ -91692,7 +91759,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{fontSize:FS.small,color:TH.muted}}>Il tuo procuratore · rapporto {agentRapportTier(player.agent.rapport)}</div></div>
             </div>
             {_ci377Sel?(
-              <div style={{background:TH.surface2,borderRadius:RAD.md,padding:riquadro531(),fontSize:FS.body,color:TH.text,lineHeight:parole531()}}>«{AGENT_CHECKIN_REPLY[_ci377Sel]||"Ricevuto."}»</div>
+              <div style={{background:TH.surface2,borderRadius:RAD.md,padding:riquadro531(),fontSize:FS.body,color:TH.text,lineHeight:parole531()}}>«{agentReply2057(_ci377Sel,player,player.agent)||"Ricevuto."}»</div>
             ):(
               <div style={{background:TH.surface2,borderRadius:RAD.md,padding:riquadro531(),fontSize:FS.body,color:TH.text,lineHeight:parole531()}}>
                 <div style={{marginBottom:battuta531()}}>«{_ask377.apertura}»</div>
@@ -91714,7 +91781,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{fontSize:FS.small,color:TH.muted}}>Il tuo procuratore · rapporto {agentRapportTier(player.agent.rapport)}</div></div>
             </div>
             {_ci377Sel?(<>
-              <div style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,marginBottom:SP.md,fontSize:FS.body,color:TH.text,lineHeight:1.6}}>«{AGENT_CHECKIN_REPLY[_ci377Sel]||"Ricevuto."}»</div>
+              <div style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,marginBottom:SP.md,fontSize:FS.body,color:TH.text,lineHeight:1.6}}>«{agentReply2057(_ci377Sel,player,player.agent)||"Ricevuto."}»</div>
               <Btn v="primary" size="lg" fw onClick={_chiudi377}>Chiudi</Btn>
             </>):(<>
               <div style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,marginBottom:SP.md,fontSize:FS.body,color:TH.text,lineHeight:1.6}}>

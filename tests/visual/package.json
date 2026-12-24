@@ -1906,7 +1906,10 @@
     "mani-firma-1882": "node mani-firma-1882.mjs",
     "dita-firma-1883": "node dita-firma-1883.mjs",
     "mani-cosce-1884": "node mani-cosce-1884.mjs",
-    "passo-2013": "node passo-2013.mjs"
+    "passo-2013": "node passo-2013.mjs",
+    "testi-2005": "node testi-2005.mjs",
+    "testi-2057": "node testi-2057.mjs",
+    "testi-2061": "node testi-2061.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",

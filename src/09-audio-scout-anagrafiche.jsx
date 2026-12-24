@@ -1218,7 +1218,7 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
       :starPerf?`SPETTACOLO! ${name} è un fenomeno: ${club} vince ${score}`
       :_ko1605?`VITTORIA FONDAMENTALE! ${club} ${score} contro ${opp}!`:`VITTORIA FONDAMENTALE! ${club} ${score} — tre punti d'oro!`)
     :drew
-    ?`Rimpianto enorme! ${cap1426(artClub1426(club,""))} non sfonda: finisce ${score} con ${opp}`
+    ?`Rimpianto enorme! ${cap1426(artClub1426(club,""))} non sfonda: finisce ${score} ${(typeof window!=="undefined"&&window.__CPM_NO_G2005)?"con "+opp:artNaz1426(opp,"con")}`/* [giro 2005] «con il Belgio», non «con Belgio» */
     :(onStreak&&streakLen>=2?`SPIRALE NEGATIVA: ${streakLen}ª senza vittoria — ${score} la condanna`
       :`ALLARME ROSSO! ${club} cade ${score} — serve una scossa`);
 
