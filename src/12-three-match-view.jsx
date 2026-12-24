@@ -18374,9 +18374,18 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
 sr.current._c1272v=true;
           if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{const _c=window.__CPM_C1272||(window.__CPM_C1272={});_c.k=String(P.hlSitKey);_c.ph=String(P.matchPhase||'');(_c.fasi||(_c.fasi={}))[_c.ph]=1;}catch(_e){}}}
       }
+      sr.current._p14=false;
       if(isResult&&hero&&ball&&!P.hlDef&&!P.ceremony&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G96D3)){
         const _dx96=ball.position.x-hero.position.x,_dz96=ball.position.z-hero.position.z,_d96=Math.hypot(_dx96,_dz96);
-        const _w96=clamp((_d96-10)/6,0,1);
+        let _w96=clamp((_d96-10)/6,0,1);
+        /* [giro 2114 PO-2341, rosso __CPM_NO_G2114] SE IL PALLONE ARRIVA ALLE SPALLE DELL'EROE LA CAMERA RESTA DIETRO TUTTI E DUE. Misurato (partita vera,
+           seme 33, «Tiro da fuori»): il punto «dietro l'eroe sulla retta pallone-eroe» cadeva DAVANTI a lui (x 39 contro 26), con lo sguardo verso la nostra
+           meta' campo: un secondo nero a 0,3 s dal primo, poi mezzo giro attorno all'eroe dall'alto. Vale per tiri, testa, dribbling e cross, finche' il pallone sta arrivando. */
+        if(_w96>0&&/^(shot|header|dribble|cross)/.test(P.hlType||'')&&!(typeof window!=='undefined'&&window.__CPM_NO_G2114)){
+          const _gx=AWAY_GOAL_X-hero.position.x,_gz=-hero.position.z,_gd=Math.hypot(_gx,_gz)||1;
+          if(-(_dx96*_gx+_dz96*_gz)/(_d96*_gd)>0.6){const _ux=_gx/_gd,_uz=_gz/_gd;/* dietro l'eroe verso la porta: il pallone entra dal basso. `_p14`: le reti sul pallone aspettano che sia arrivato (arretravano la camera a 27 u, eroe minuscolo) */
+            tPx+=(hero.position.x-_ux*13-tPx)*_w96;tPy+=(4.8-tPy)*_w96;tPz+=(hero.position.z-_uz*13-tPz)*_w96;
+            tLx+=(hero.position.x+_ux*3-tLx)*_w96;tLy+=(1.2-tLy)*_w96;tLz+=(hero.position.z+_uz*3-tLz)*_w96;_w96=0;sr.current._p14=true;}}
         if(_w96>0){const _ux=-_dx96/_d96,_uz=-_dz96/_d96;
           const _px=clamp(hero.position.x+_ux*13.5,-53,53),_pz=clamp(hero.position.z+_uz*13.5,-37,37),_py=5;
           const _lx=hero.position.x+_dx96*0.5,_lz=hero.position.z+_dz96*0.5;
@@ -18467,7 +18476,7 @@ sr.current._c1272v=true;
          scena. L'unica leva e' la DISTANZA: arretrando la camera lungo il proprio asse il pallone si allontana
          e il suo scarto angolare rientra nel semiquadro. Qui, sul TARGET (prima dei lerp, cosi' il movimento
          resta morbido), una bisezione deterministica cerca l'arretramento MINIMO che lo fa entrare. */
-      if(isHL&&!P.ceremony&&!P.shootout&&ball&&ball.position){
+      if(isHL&&!sr.current._p14&&!P.ceremony&&!P.shootout&&ball&&ball.position){
         const _bx6=ball.position.x,_by6=ball.position.y+0.2,_bz6=ball.position.z;
         const _t6=Math.tan(((camera&&camera.fov)||46)*Math.PI/360);
         const _eM6=Math.atan(_t6*0.90),_aM6=Math.atan(_t6*((camera&&camera.aspect)||0.75))*0.90;
@@ -19594,7 +19603,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
          nello stesso fotogramma (r. ~7000) ma si esegue solo al fotogramma dopo (r. ~3633), quindi qui il pallone e' ancora dove l'aveva
          lasciato la cronaca — misurato fino a 46u dall'eroe — e la guardia girava lo sguardo verso un pallone che non c'e' piu' (scarto
          15-27u dal bersaglio dello snap, eroe fuori quadro per l'apertura). Dal fotogramma dopo la guardia lavora sul pallone vero. */
-      if(isHL&&!_gCor50&&!P.ceremony&&!P.shootout&&(subEntryT<0||(typeof window!=='undefined'&&window.__CPM_NO_G127))/* [giro 127] durante l'ingresso dalla panchina la storia e' l'eroe: la guardia-palla dell'highlight accodato non ruota lo sguardo */&&!(sr.current._snapF261&&!(typeof window!=='undefined'&&window.__CPM_NO_APERTURA261))&&!((sr.current._leg563|0)>0&&!(typeof window!=='undefined'&&window.__CPM_NO619))){/* [7.619.0 — LA GUARDIA-PALLA RISPETTA CHI HA GIA' SCRITTO. Rosso __CPM_NO619] COLLAUDO PO su 7.615 (SIT #21/#184): «5,8-6,4 inversioni/s — ultima passata: bisezione ~50% + lerp». L'audit regia aveva gia' nominato il buco: la guardia-palla consultava solo _gCor50 (la correzione di vista-reale) ma NON _leg563 — in un frame in cui la BISEZIONE ha agito (vista-reale tace per disciplina 7.563) la guardia-palla scriveva comunque camLook: e' la coppia bersaglio<->vista-resa che il 7.563 ha chiuso per l'eroe e che sul pallone restava aperta. Ora, se una rete di legalita' ha gia' scritto in questo frame, la palla aspetta il frame dopo — la stessa frase che il codice usa per l'eroe. ⚠️ NON MISURABILE a 7 fps (Nyquist, come 7.581/7.614): giudice il dispositivo, la cui bozza nomina l'ultima passata. */
+      if(isHL&&!sr.current._p14&&!_gCor50&&!P.ceremony&&!P.shootout&&(subEntryT<0||(typeof window!=='undefined'&&window.__CPM_NO_G127))/* [giro 127] durante l'ingresso dalla panchina la storia e' l'eroe: la guardia-palla dell'highlight accodato non ruota lo sguardo */&&!(sr.current._snapF261&&!(typeof window!=='undefined'&&window.__CPM_NO_APERTURA261))&&!((sr.current._leg563|0)>0&&!(typeof window!=='undefined'&&window.__CPM_NO619))){/* [7.619.0 — LA GUARDIA-PALLA RISPETTA CHI HA GIA' SCRITTO. Rosso __CPM_NO619] COLLAUDO PO su 7.615 (SIT #21/#184): «5,8-6,4 inversioni/s — ultima passata: bisezione ~50% + lerp». L'audit regia aveva gia' nominato il buco: la guardia-palla consultava solo _gCor50 (la correzione di vista-reale) ma NON _leg563 — in un frame in cui la BISEZIONE ha agito (vista-reale tace per disciplina 7.563) la guardia-palla scriveva comunque camLook: e' la coppia bersaglio<->vista-resa che il 7.563 ha chiuso per l'eroe e che sul pallone restava aperta. Ora, se una rete di legalita' ha gia' scritto in questo frame, la palla aspetta il frame dopo — la stessa frase che il codice usa per l'eroe. ⚠️ NON MISURABILE a 7 fps (Nyquist, come 7.581/7.614): giudice il dispositivo, la cui bozza nomina l'ultima passata. */
         const _cxB=camera.position.x,_cyB=camera.position.y,_czB=camera.position.z;
         const _dxB=ball.position.x-_cxB,_dzB=ball.position.z-_czB,_dyB=(ball.position.y+0.2)-_cyB;
         const _lxB=camLook.x-_cxB,_lzB=camLook.z-_czB,_lyB=camLook.y-_cyB;
@@ -19777,7 +19786,8 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
          l'eroe corre incontro al cross lo sguardo della regia gli restava dietro e lui usciva per 7-15 fotogrammi): se nella vista RESA (dopo i lerp) il busto dell'eroe
          sta oltre 0,66 del semiquadro (0,62 in verticale), lo sguardo ruota di quanto basta a riportarlo li' (azimut ed elevazione). Il bersaglio lo tiene
          gia' entro 0,55: rete e lerp spingono dalla stessa parte (lezione 7.507), nessun tiro alla fune. Solo camLook. */
-      {const _f2=sr.current._g241f;
+      {const _t14=sr.current._p14?Math.tan((camera.fov||46)*Math.PI/360):0;
+       const _f2=_t14?(sr.current._r14||(sr.current._r14={net:1,tv:0,th:0})):sr.current._g241f;if(_t14){_f2.tv=Math.atan(_t14);_f2.th=Math.atan(_t14*(camera.aspect||0.55));}/* [giro 2114] vale anche mentre il pallone arriva alle spalle: altre reti giravano lo sguardo verso il pallone dietro la camera (gi170) */
        if(_f2&&_f2.net&&hero&&hero.visible&&!(typeof window!=='undefined'&&window.__CPM_NO_G241)&&!(sr.current._st1999&&(sr.current._st1999.ph===2||sr.current._st1999.ph===3))){/* [giro 1999] non durante lo stacco sul guardalinee */
          const _cx2=camera.position.x,_cy2=camera.position.y,_cz2=camera.position.z,_gl2=Math.hypot(camLook.x-_cx2,camLook.z-_cz2)||1,_gh2=Math.hypot(hero.position.x-_cx2,hero.position.z-_cz2)||1;
          const _al2=Math.atan2(camLook.z-_cz2,camLook.x-_cx2),_el2=Math.atan2(camLook.y-_cy2,_gl2),_eh2=Math.atan2(hero.position.y+0.9-_cy2,_gh2);
@@ -21735,7 +21745,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           const _soft=n=>{const a=0.76,L=0.90,m=Math.abs(n);return m<=a?n:Math.sign(n)*(a+(L-a)*(1-Math.exp(-(m-a)/(L-a))));};
           const _o1700=!!sr.current._on1700;const _b78=(sr.current._o1800&&sr.current._o1800.via78&&sr.current._o1800.b78)||[0,0],_pt=[[hero.position.x+_b78[0],_o1700?1.0:0.05,hero.position.z+_b78[1]],[hero.position.x+_b78[0],1.85,hero.position.z+_b78[1]]];/* [giro 1700] nel primo piano dell'esultanza i piedi possono uscire dal basso (li copre il riquadro dell'esito) */
           const _o651=!!sr.current._on651||_o1700;if(_o651&&!_o1700&&sr.current._G651){const _G6=sr.current._G651;for(let i6=0;i6<_G6.length;i6++){if(Math.hypot(_G6[i6].position.x-hero.position.x,_G6[i6].position.z-hero.position.z)>=3.4)continue;_pt.push([_G6[i6].position.x,0.05,_G6[i6].position.z],[_G6[i6].position.x,1.85,_G6[i6].position.z]);}}/* [giro 651] nell'esultanza corale il quadro tiene dentro l'abbraccio */
-          const _L8=(sr.current._o1708&&sr.current._o1708.L)||(sr.current._o1800&&sr.current._o1800.L);const _wB=_res&&ball&&!_W96.__CPM_NO_G96D3&&!_o651&&!_L8;/* [giro 651] ...e non insegue il pallone in rete */
+          const _L8=(sr.current._o1708&&sr.current._o1708.L)||(sr.current._o1800&&sr.current._o1800.L);const _wB=_res&&!sr.current._p14&&ball&&!_W96.__CPM_NO_G96D3&&!_o651&&!_L8;/* [giro 651] ...e non insegue il pallone in rete */
           const _ang=(p)=>{const v=K.a.set(p[0],p[1],p[2]).applyMatrix4(camera.matrixWorldInverse);if(v.z>-0.3)return null;return[Math.atan2(v.x,-v.z),Math.atan2(v.y,-v.z)];};
           const _off=()=>K.a.set(0,0,-10).applyMatrix4(camera.projectionMatrix).y;
           if(_L8){camera.lookAt(_L8[0],_L8[1],_L8[2]);K.qq.copy(camera.quaternion);camera.quaternion.copy(K.q).slerp(K.qq,_L8[3]);camera.updateMatrixWorld(true);}/* [giro 1708] il giro attorno all'eroe battuto: le reti della regia tirano lo sguardo di qua e di la', qui si mira al punto scelto */
