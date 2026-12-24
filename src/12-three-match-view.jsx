@@ -7749,7 +7749,16 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       pls.forEach((pp,i)=>{const s=all[i]||{};if(s.gk)return;const d=Math.hypot(pp.mesh.position.x-hx,pp.mesh.position.z-hz);(s.team==='away'?away:home).push({m:pp.mesh,d});});
       home.sort((a,b)=>a.d-b.d);away.sort((a,b)=>a.d-b.d);
       const map={HERO:hero,GK:awayGkMesh||null};let hi=0,ai=0;
-      Object.keys(tl.actors||{}).forEach(id=>{if(id==='HERO'||id==='GK')return;if(id[0]==='M')map[id]=(home[hi++]||{}).m||null;else map[id]=(away[ai++]||{}).m||null;});
+      /* [giro 2138 PO-2365] nel contropiede il compagno del copione che parte DIETRO l'eroe e' chi gli sta dietro, non la punta piu' vicina:
+         misurato gi22 k0 «Sprint e tiro» (MATE1 a sx-8 da' il pallone all'eroe): la punta a x 62 tornava indietro di 13 u per farlo. */
+      const _it38=Pp.hlIntent&&typeof Pp.hlIntent==='object'?Pp.hlIntent.type:Pp.hlIntent;
+      const _c38=!Pp.hlDef&&!Pp.hlSetPiece&&Pp.hlType!=="penalty"&&Pp.hlType!=="freekick"&&(Pp.ballX||50)<70&&(_it38==='progression'||_it38==='through')&&!(typeof window!=='undefined'&&window.__CPM_NO_G2138);
+      const _usati38=new Set();
+      Object.keys(tl.actors||{}).forEach(id=>{if(id==='HERO'||id==='GK')return;
+        if(id[0]==='M'&&_c38&&tl.actors[id]&&G2X(tl.actors[id][0])<hx-2){const sx=G2X(tl.actors[id][0]),sz=G2Z(tl.actors[id][1]);let bj=null,bd=1e9;
+          for(const q of home){if(_usati38.has(q.m))continue;const d=Math.hypot(q.m.position.x-sx,q.m.position.z-sz);if(d<bd){bd=d;bj=q;}}
+          if(bj){_usati38.add(bj.m);map[id]=bj.m;return;}}
+        if(id[0]==='M'){while(hi<home.length&&_usati38.has(home[hi].m))hi++;const q=home[hi++];if(q)_usati38.add(q.m);map[id]=(q||{}).m||null;}else map[id]=(away[ai++]||{}).m||null;});
       return map;
     };
     let oppActType=null,oppActT=0,oppMesh=null,oppDiveDir=1; // CIN-2: animazione reazione avversario
@@ -13593,6 +13602,40 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if((_CPM_TEST||_SIT_TEST)&&typeof window!=='undefined'&&window.__CPM_RIC293==='batt'&&(S.i<0||(S.g424&&!(typeof window!=='undefined'&&window.__CPM_NO_G1116)))){const _ss=P.stagedSpot&&P.stagedSpot.current;if(_ss&&_ss.taker!=null&&_ss.taker!==21){S.i=_ss.taker;S.p293=1;}}/* [giro 1116 · PO-1347 provv.] dal giro 424 anche la scena forzata ha un ricevente (il compagno vicino all'eroe, S.g424): la provocazione «il battitore e' il ricevente» chiedeva S.i<0 e non prendeva piu' (portatore-293: testimone del conflitto a zero, 5 casi «foto» non giudicati). Ora sostituisce anche il ricevente di ripiego del 424, mai quello del cast del motore. Solo banco. Rosso __CPM_NO_G1116 */
           return S.i<0?null:S;}catch(_e){return null;}})();
         if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_TR810&&(_r99||window.__CPM_TR810I!=null)){try{const _i810=window.__CPM_TR810I!=null?+window.__CPM_TR810I:_r99.i,m=_players[_i810]&&_players[_i810].mesh;if(m&&window.__CPM_TR810.length<3000)window.__CPM_TR810.push([sr.current._n798|0,P.matchPhase,+m.position.x.toFixed(2),+m.position.z.toFixed(2),_r99?+G2X(_r99.x).toFixed(2):null,_r99?+G2Z(_r99.y).toFixed(2):null,m._w798||null,_doSnap?1:0,hero?+hero.position.x.toFixed(2):null,hero?+hero.position.z.toFixed(2):null,Math.round(performance.now()),m._tx798!=null?+(+m._tx798).toFixed(3):null,m._tz798!=null?+(+m._tz798).toFixed(3):null,+ball.position.x.toFixed(3),+ball.position.z.toFixed(3),(P.allPlayers||[])[_i810]?+(+P.allPlayers[_i810].x).toFixed(2):null,(P.allPlayers||[])[_i810]?+(+P.allPlayers[_i810].y).toFixed(2):null,_r99?_r99.i:null,String(P.hlSitKey),(P.stagedSpot&&P.stagedSpot.current)?P.stagedSpot.current.taker:null,((P.allPlayers||[])[_i810]||{})._taker402?1:0,_inRead?1:0,_asIfPlay?1:0,(sr.current._g364&&sr.current._g364.k===P.hlSitKey)?1:0]);}catch(_e810){}}/* [giro 810] solo banco: traccia del ricevente fotogramma per fotogramma (scrittore della fotogramma PRIMA) */
+        /* [giro 2138 PO-2365, rosso __CPM_NO_G2138] NEL CONTROPIEDE I COMPAGNI CORRONO AVANTI. MISURATO (misura-1887 + registratore delle
+           posizioni, gi22 k0/k1, gi47 k0, gi125 k0/k1, gi29 k0, esito riuscito, 5 s): i compagni avanzavano di 1,2-1,5 u/s (gi125 k1: 6 su 7
+           fermi), uno solo davanti al pallone, le punte TORNAVANO indietro (-4/-8 u/s) e a gi29 la squadra «difendeva». Causa: nell'esito i
+           bersagli di reparto leggono il pallone LOGICO della scena (P.ballX), fermo al punto di partenza mentre l'azione corre avanti, e il
+           possesso e' «pallone oltre meta' campo» (gi29 parte a 42). Ora, nell'esito di un'azione d'attacco che parte dalla nostra meta' o da
+           meta' campo (intento progression/through, niente piazzati), il riferimento e' il fronte vero del gioco (pallone e eroe disegnati):
+           le tre punte attaccano la profondita' su tre corsie (26/50/74, quella dell'eroe lasciata a lui), mai oltre il penultimo avversario;
+           i due esterni salgono larghi poco dietro il fronte, il mediano accompagna centrale, la difesa sale. Linee di passaggio aperte. */
+        let _on2138=false;
+        if(isResult&&isHL&&!P.hlDef&&!_setPiece&&(P.ballX||50)<70&&!(typeof window!=='undefined'&&window.__CPM_NO_G2138)){
+          const _it38=P.hlIntent&&typeof P.hlIntent==='object'?P.hlIntent.type:P.hlIntent;
+          if(_it38==='progression'||_it38==='through'){
+            _on2138=true;const _bx38=ball.position.x+50,_hx38=hero?hero.position.x+50:_bx38,_hy38=hero?hero.position.z/0.68+50:50,_fr38=Math.min(84,ballArcActive?_hx38:Math.max(_bx38,_hx38));/* il fronte e' chi porta palla: un pallone in volo (tiro, lancio) non trascina la squadra in porta */
+            let _l1=-1,_l2=-1;for(let q=0;q<_tg.length;q++){const o=_tg[q];if(!o||o.hm||o.gk)continue;const pq=_players[q]&&_players[q].mesh;const ox=pq?pq.position.x+50:o.x;if(ox>_l1){_l2=_l1;_l1=ox;}else if(ox>_l2)_l2=ox;}
+            const _off38=Math.max(_l1>0?_l1-0.6:94,_fr38);/* in gioco: la linea e' l'ultimo avversario di movimento (il portiere e' il penultimo) */
+            let _hs38=-1;for(let q=0;q<_players.length;q++)if(_players[q]&&_players[q].mesh===hero){_hs38=(_sw219&&_sw219[q]!=null)?_sw219[q]:q;break;}
+            const _ln38=[26,50,74].filter(y=>Math.abs(y-_hy38)>12);let _ka38=0,_kd38=0,_n38=0,_av38=0;
+            const _ord38=[];for(let q=0;q<_tg.length;q++){const o=_tg[q];if(!o||!o.hm||o.gk||q===_hs38)continue;_ord38.push(q);}
+            _ord38.sort((a,b)=>_tg[a].y-_tg[b].y);
+            const _att38=_ord38.filter(q=>_tg[q].li>=8),_ln38b=_ln38.length>=_att38.length?_ln38:[18,50,82].filter(y=>Math.abs(y-_hy38)>8).concat([50]);
+            for(const q of _att38){const o=_tg[q];const ly=_ln38b[Math.min(_ka38++,_ln38b.length-1)];const _cx38=_players[q]&&_players[q].mesh?_players[q].mesh.position.x+50:o.x;o.x=clamp(Math.max(Math.min(_off38,_fr38+16),Math.min(_cx38,_off38)),4,88);/* chi e' gia' avanti e in gioco non torna indietro: aspetta */o.y=ly;o.rx=0;o.ry=0;_n38++;}
+            for(const q of _ord38){const o=_tg[q];if(o.li>=8)continue;
+              if(o.li>=5){
+                if(o.li===6){o.x=clamp(_fr38-9,4,90);o.y=clamp(50+(_hy38<50?10:-10),20,80);}/* il mediano accompagna, dalla parte libera */
+                else{let _wy=o.li===5?16:84;if(Math.abs(_wy-_hy38)<14)_wy=_wy<50?34:66;o.x=clamp(Math.min(_off38,_fr38-3),4,90);o.y=_wy;}/* gli esterni larghi */
+                o.rx=0;o.ry=0;_n38++;}
+              else{o.x=clamp(Math.max(o.x,_fr38-30),4,70);o.y=[22,40,60,78][Math.min(_kd38++,3)];_n38++;}}/* la difesa sale in linea e larga (ordinata per y): niente centrali appiccicati */
+            {/* nessuno sopra chi riceve o porta palla: chi finisce a meno di 8 u da ricevente/eroe si sposta di lato */
+             const _ob38=[[_hx38,_hy38]];for(const pq of _players){const m=pq&&pq.mesh;if(m&&(m===passTargetMesh||(m._rcvT!=null&&m._rcvT>=0)))_ob38.push([m.position.x+50,m.position.z/0.68+50]);}
+             if(_r99&&_r99.i!=null&&_players[_r99.i]&&_players[_r99.i].mesh){const m=_players[_r99.i].mesh;_ob38.push([m.position.x+50,m.position.z/0.68+50]);}
+             for(const q of _ord38){const o=_tg[q];const pm=_players[q]&&_players[q].mesh;for(const b of _ob38){if(pm&&Math.abs(pm.position.x+50-b[0])<0.01&&Math.abs(pm.position.z/0.68+50-b[1])<0.01)continue;
+               const d=Math.hypot(o.x-b[0],(o.y-b[1])*0.68);if(d<8){const sg=o.y>=b[1]?1:-1;o.y=clamp(o.y+sg*(8-d)/0.68,8,92);}}}}
+            for(const q of _ord38){const o=_tg[q];if(o.x>_bx38+1)_av38++;}
+            if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_G2138=window.__CPM_G2138||{});W[String(P.hlSitKey)]={n:_n38,fr:+_fr38.toFixed(1),off:+_off38.toFixed(1),av:_av38};}catch(_e){}}}}
         for(let i=0;i<_players.length&&!P.ceremony&&!P.shootout;i++){const t=_tg[(_sw219&&_sw219[i]!=null)?_sw219[i]:i],pp=_players[i];if(!t||!pp)continue;/* [7.2.0] durante la premiazione il movimento off-ball è guidato dal blocco ceremony (giro/curva/podio) */
           /* [giro 293 PO-562 «gunther continua a muoversi avanti ed indietro prima della mia scelta». Rosso __CPM_NO_G293] MISURATO (misura-293,
              flusso vero, GLB acceso, tempo di scena; partita «Nunez» 44', «Cross di COLOMBO: attacca il pallone», origine del motore sulla
@@ -13613,7 +13656,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              costruzione (tlMap), e due integrazioni della velocita' raddoppiano il passo. Il giro 364 lo aveva gia' tolto solo per gli attori
              della scena larga di cross. Ora chi l'esecutore ha guidato nel fotogramma prima non riceve anche la guida di reparto. */
           if(tlOn&&pp.mesh._tl1722!=null&&pp.mesh._tl1722===sr.current._fr295&&!(typeof window!=='undefined'&&window.__CPM_NO_G1722))continue;/* durante la costruzione ha UNA guida sola (l'esecutore): prima il ciclo ordinario lo tirava anche verso il suo posto */
-          const _pt31=(_c31&&_c31.i===i)?_c31:((_r99&&_r99.i===i&&!_bt293&&!_in364)?_r99:null);/* [giro 99] il ricevente nominato sul suo punto di ricezione, stesso canale del portatore difensivo */
+          const _pt31=(_c31&&_c31.i===i)?_c31:((_r99&&_r99.i===i&&!_bt293&&!_in364&&!_on2138)?_r99:null);/* [giro 2138] nel contropiede anche il ricevente nominato attacca la sua corsia *//* [giro 99] il ricevente nominato sul suo punto di ricezione, stesso canale del portatore difensivo */
           // FIX passaggio: il compagno destinatario/ricevente NON si sposta — resta fermo ad accogliere la palla (ricezione leggibile)
           if(pp.mesh._cg1892===P.hlSitKey&&pp.mesh._cgRun&&!(typeof window!=='undefined'&&window.__CPM_NO_G1892))continue;if(pp.mesh._t1894===P.hlSitKey&&sr.current._t1894&&sr.current._t1894.m===pp.mesh&&sr.current._t1894.fr===(sr.current._fr295|0)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1894))continue;/* [giro 1894] chi attacca l'area durante la consegna al ricevente ha una guida sola *//* [giro 1892] l'uomo che attacca la consegna d'emergenza ha una guida sola (la sua corsa): il reparto lo tirava indietro e lui avanzava a 0,7 u/s */
           if(pp.mesh===passTargetMesh||(pp.mesh._rcvT!=null&&pp.mesh._rcvT>=0)||(pp.mesh._failRunT!=null&&pp.mesh._failRunT>=0)||pp.mesh._celT371===1||pp.mesh._carry526!=null||(sr.current._pkCol415&&pp.mesh===sr.current._pkCol415.m))continue;/* [7.618.0] anche il RACCOGLITORE e' fuori dal driver di formazione: senza questo, il driver lo tirava allo slot ogni frame e il pallone vagante restava solo (misurato: driver del raccoglitore vivo 28 frame, avversario piu' vicino fermo a 7-8u) — decima istanza di «piu' autorita' sulla stessa grandezza» *//* [7.523.0 PORTATORE] chi conduce/riceve e' fuori dal driver di formazione *//* [7.371.0] chi sta correndo a festeggiare non viene riportato in posizione dall'AI off-ball: due driver sullo stesso mesh = il difetto del 5.43.13 */

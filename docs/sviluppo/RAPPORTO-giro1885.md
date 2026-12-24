@@ -181,3 +181,36 @@ Su main 2e358214, con il giro 1855 dell'altro thread, il pallone arriva sul dife
 **Misura.** Distanza dalla porta della conclusione: gi28 8,6 u (incornata vicina, era tiro da 29,2) · gi29 19,5 u (era 29,7). Col rosso 29,2 / 29,7.
 
 **Guardiano.** `npm run area-1894` (verde + rosso `__CPM_NO_G1894`). Verdi: gate 14/14 (00001505), consegna-1892, tiro-compagno-1888, ricevente-1284, compagno-1807. Avvisato prima il thread della camera degli highlights.
+
+## Giro 2138 · PO-2365 — nel contropiede i compagni corrono avanti
+
+**Difetto (misurato).** Esito riuscito, 5 s, posizioni logiche dei 22 per fotogramma (misura-1887 + registratore). Scene misurate: gi22 k0 «Sprint e tiro», gi22 k1, gi47 k0, gi125 k0, gi125 k1 «Avanza col pallone di corsa» e gi29 k0 «Lancia il contropiede».
+- I compagni avanzavano in media da 0,5 a 6,7 u, e in gi125 k1 5 su 9 restavano fermi.
+- Davanti all'eroe c'erano 1-2 compagni.
+- In gi22 k0 la punta tornava indietro di 13 u.
+
+Le cause sono due.
+1. Nell'esito i bersagli di reparto leggono il pallone logico della scena (`P.ballX`), che resta fermo al punto di partenza mentre l'azione corre avanti. In più il possesso vale «pallone oltre metà campo», quindi gi29 (che parte a 42) risultava una squadra in difesa.
+2. `mapCineActors` sceglieva come compagno del copione che serve l'eroe da dietro (MATE1 a sx-8) il compagno più vicino all'eroe, cioè la punta, che doveva tornare indietro.
+
+**Correzione (src/12).** Vale nell'esito di un'azione d'attacco con intento progression o through, pallone logico sotto x 70 e niente piazzati. Il riferimento diventa il fronte vero: l'eroe, oppure il pallone se non è in volo, con tetto a 84.
+- Le punte attaccano su tre corsie (26/50/74; quella dell'eroe resta a lui) fino al penultimo avversario, e chi è già avanti e in gioco aspetta.
+- Gli esterni salgono larghi, il mediano accompagna dalla parte libera e la difesa sale in linea, larga.
+- Chi finisce a meno di 8 u da eroe o ricevente si sposta di lato.
+- Anche il ricevente nominato (`_r99`) attacca la corsia.
+- In `mapCineActors` il compagno del copione che parte dietro l'eroe è il più vicino al suo punto.
+
+**Misura (verde → rosso).**
+
+| Scena | Avanzata media | Compagni davanti all'eroe |
+|---|---|---|
+| 22:0 | 22 u (rosso 0,1) | 3 |
+| 47:0 | 20,7 u (rosso 7,4) | 5 |
+| 125:1 | 16,6 u (rosso 7) | 2 |
+| 29:0 | 16,1 u (rosso 3,8) | 5 |
+
+In nessuna scena qualcuno torna indietro. La distanza minima fra compagni a fine esito sale da 1,7-6,2 m a 5-13 m, tranne gi125 k0: 3,3 m fra ricevente e punta all'arrivo del lancio.
+
+**Guardiano.** `npm run contropiede-2138` (verde + rosso `__CPM_NO_G2138`).
+
+**Rimane.** Gli avversari restano ammassati attorno al pallone e non rincorrono verso la propria porta.
