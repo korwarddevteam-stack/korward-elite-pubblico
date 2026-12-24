@@ -4,7 +4,9 @@
    (A) firma a gennaio col tasto (fixtures/italia-s5-1868.json, sett. 22, 16 presenze): la scheda dice «almeno 8 partite»; nello Stato
        Prestito «Fine S.<stagione> (questa stagione)» (diceva «S.<stagione+1> (1 stagione)») e «almeno 8 presenze · finora 0».
    (B) 30 presenze in stagione, 24 alla firma (6): non esercitata, torni al club madre, diario coi numeri. (C) 18 alla firma (12): resti.
-   (D) salvataggio senza il campo: come prima. Rosso window.__CPM_NO_G1965 (B resta al club del prestito). */
+   (D) salvataggio senza il campo: come prima. Rosso window.__CPM_NO_G1965 (B resta al club del prestito).
+   [giro 1967 · PO-2194] in prestito la scheda Agente non chiede «Prepara rinnovo» per un contratto che si discute col club madre: dice
+   cosa succede a fine prestito. Rosso window.__CPM_NO_G1967 (torna «Contratto in scadenza»). */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
@@ -37,8 +39,8 @@ for (const c of (process.env.DBG ? [] : CASI)) { const V = await caso(c, false),
   if (c[2] === 'Felsineo' && /Felsineo/.test(R.club || '')) dif.push(`rosso ${nome}: il guardiano non vede`);
   if (V.err.length) dif.push('errori di pagina: ' + V.err[0]); }
 let IT = JSON.parse(fs.readFileSync(new URL('./fixtures/italia-s5-1868.json', import.meta.url))); IT = IT.player || IT;
-{ const page = await br.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-  await page.addInitScript((P) => { window.__CPM_GLB = false; localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: P })); }, { ...IT, week: 22, matches: 16, weekLived: false, injured: false, loan: null });
+async function firmaA(r1967) { const page = await br.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
+  await page.addInitScript(([P, r]) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G1967 = 1; localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: P })); }, [{ ...IT, week: 22, matches: 16, weekLived: false, injured: false, loan: null }, r1967]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
@@ -54,13 +56,16 @@ let IT = JSON.parse(fs.readFileSync(new URL('./fixtures/italia-s5-1868.json', im
   await page.evaluate(() => window.__CPM_CAREER.goTab('agente')); await sleep(1500);
   if (process.env.DBG) console.log((await page.evaluate(() => document.body.innerText)).split('\n').filter(x => /prest|scadenza|riscatto/i.test(x)).join(' / '));
   const stato = await page.evaluate(() => { const t = document.body.innerText; const i = t.search(/Stato Prestito/i); return i < 0 ? '' : t.slice(i, i + 400).replace(/\s+/g, ' '); });
-  const sn = IT.season || 1;
-  console.log('A firma a gennaio', JSON.stringify({ scheda, tipo: ln && ln.type, matches1963: ln && ln.matches1963, stato }));
+  const sn = IT.season || 1; const agente = await page.evaluate(() => { const t = document.body.innerText; return { scad: /Contratto in scadenza/.test(t), pr: /Sei in prestito: il contratto si discute col club proprietario\. A fine stagione resti se il club ti riscatta, altrimenti torni a?l?l?o? ?FC [^.]+/.test(t) }; });
+  if (r1967) { await page.close(); return agente; }
+  console.log('A firma a gennaio', JSON.stringify({ agente, scheda, tipo: ln && ln.type, matches1963: ln && ln.matches1963, stato }));
   if (!scheda) dif.push('A: la scheda non dice la soglia dell\'opzione');
   if (!new RegExp('Fine S\\.' + sn + ' \\(questa stagione\\)').test(stato)) dif.push('A: lo Stato Prestito non dice la scadenza vera');
   if (!/almeno 8 presenze e la fiducia del mister · finora 0/.test(stato)) dif.push('A: lo Stato Prestito non dice la soglia dell\'opzione');
   if (!ln || ln.matches1963 !== 16) dif.push('A: il prestito firmato non ricorda le 16 presenze alla firma');
-  await page.close(); }
+  if (agente.scad || !agente.pr) dif.push('A (1967): in prestito l\'Agente non dice cosa succede a fine prestito ' + JSON.stringify(agente));
+  await page.close(); return agente; }
+await firmaA(false); { const R67 = await firmaA(true); console.log('A rosso 1967', JSON.stringify(R67)); if (!R67.scad) dif.push('rosso 1967: il guardiano non vede'); }
 await br.close(); srv.close();
 if (dif.length) { console.log('ROSSO testi-1965:\n- ' + dif.join('\n- ')); process.exit(1); }
 console.log('VERDE testi-1965 (opzione di riscatto sulle presenze col club del prestito, soglia scritta)'); process.exit(0);
