@@ -11452,6 +11452,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     let _txt1699=txt;try{if(!ok&&key==="foul"&&OUTCOME_TX.foul.indexOf(txt)>=0&&!(typeof window!=='undefined'&&window.__CPM_NO_G1699)){
       const _P=_carta9==="yellow"?["🟡 Fallo! Sei stato ammonito.","😤 Cartellino giallo meritato — attento."]:_carta9==="red"?["🟥 Fallo! L'arbitro ti espelle."]:["⚠️ Fallo! Punizione per gli avversari.","😤 Intervento in ritardo: fischia l'arbitro.","⚠️ Fallo fischiato: palla agli avversari."];
       _txt1699=_P[(((_seedOvl|0)%_P.length)+_P.length)%_P.length];if(typeof window!=='undefined')(window.__CPM_G1699=window.__CPM_G1699||[]).push({c:_carta9,t:_txt1699,prima:txt});}}catch(_e1699){}
+    /* [giro 1997 PO-2224, rosso __CPM_NO_G1997] LO STESSO PER IL RIQUADRO. La sovrimpressione del fallo dell'eroe pescava da
+       HL_OVERLAY_POOLS.foul, dove una voce su cinque e' «Ammonito», qualunque fosse il cartellino vero (_carta9, ~1 volta su 3). */
+    try{if(!ok&&key==="foul"&&_ovl&&_ovl.cat==="foul"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1997)){
+      const _Q=_carta9==="yellow"?["Ammonito!","Cartellino giallo"]:_carta9==="red"?["Espulso!","Cartellino rosso"]:["Fallo!","Intervento falloso","Punizione concessa","Entrata in ritardo"];
+      _ovl.text=_Q[(((_seedOvl|0)%_Q.length)+_Q.length)%_Q.length];_ovl.icon=_carta9==='red'?'🟥':_carta9==='yellow'?'🟨':'⚠️';/* il simbolo del giallo solo col giallo */if(typeof window!=='undefined')(window.__CPM_G1997=window.__CPM_G1997||[]).push({c:_carta9,o:_ovl.text});}}catch(_e1997){}
     setEnergy(e=>clamp(e-action.nrg,0,100));
     if(action.rew==="goal")setMxStats(s=>({...s,shots:s.shots+1}));// [5.95.0 QW audit MP-3/MOT-6] la conclusione dell'eroe è un TIRO nelle statistiche (prima solo gli eventi BG incrementavano shots)
     // [7.111.0 collaudo PO «manca il riferimento del compagno che ha fatto/ricevuto l'assist»] la connessione si calcola
