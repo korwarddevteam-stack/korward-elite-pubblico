@@ -148,6 +148,38 @@ Provata la finale del Mondiale vera: serie di rigori giocata, poi la premiazione
 - **Nuca in panchina.** Nessun difetto del corpo: il controllo mescolava i fotogrammi da fermo (nuca -0,004) con quelli di corsa (fino a +0,018, busto inclinato). `spalle-146` ora giudica il primo secondo, da fermo, campionato piu' fitto; soglie invariate. L'ingresso 3D dalla panchina dal giro 1564 non si vede piu' in partita: il banco lo riaccende per misurare il corpo.
 - `spalle-146`: verde senza rilievi, i due rossi cadono.
 
+## Giro 1716 · PO-1943: le scarpe poggiano sul pavimento, la punta ha il colore della scarpa
+
+Misurato con una sonda nuova (`piedi-1716.mjs`: vertici veri delle suole contro il pavimento sotto, 17 scene).
+
+- **Difetto.** In infermeria, a bordocampo, alla firma, in ufficio e nello spogliatoio le suole stavano 7-10 cm sotto il pavimento: nella clip da fermo il piede scende di 53-57 gradi, a riposo 26. Della scarpa si vedeva meta'.
+- **Correzione.** `_piedi1716` (src/16), dopo la clip e dopo le spalle: se la punta scende sotto la sua quota d'appoggio il piede ruota sulla caviglia. Corpo e caviglia fermi; chi e' sulle punte o ha i piedi per aria non cambia. Usata anche nella festa e nel ritiro. Dopo: suole fra -0,9 e +1,8 cm.
+- **Colore.** La punta, ora visibile, era del colore dei pantaloni con un bordo a denti: la zona scarpa della trama non contava l'osso `ball_` (src/12, `_trama573`).
+- Guardiano `piedi-a-terra-1716` (1 minuto): verde, rosso `__CPM_NO_G1716` affonda in 5 scene su 5. Foto `piedi-1716-prima-dopo.jpg`.
+- Verdi: mappa-unica, spogliatoio-854, infermeria-1018, bordocampo-876, firma-1019, firma-1617, ufficio-862, gavettone-931, abito-581, tuta-1106, ritiro-971, festa-composta, fascia-434. Al secondo giro infermiera-1049 (al primo aveva misurato 0 pixel, sotto carico) e spogliatoio-1026 (il suo braccio rosso misurava 7,4 cm contro 8: ora prende il massimo delle due scene d'applauso, soglia invariata).
+- festa-882: primo giro rosso (pozza d'acqua mancante in un campione su due, sotto carico), rigirato da solo per intero: verde.
+- Senza difetti nelle altre misure: dita, mani dentro corpi o mobili, corpi fusi (14 scene).
+- Non toccati: scena del filmato d'avvio (suole -5 cm), autografi, presentazione, gala', impegni (suole entro 2 cm).
+
+## Giro 1717 · PO-1944 · i pantaloni della tuta e dell'abito
+
+Difetto (medico in infermeria, mister, presidente): una punta di stoffa dietro il polpaccio, due anelli scuri al ginocchio, una riga di puntini chiari dietro la gamba.
+
+Cause misurate:
+- la punta: `_pantaloni581` allargava la gamba attorno al centro calcolato sui vertici della fetta; fra 0,24 e 0,30 di altezza non ce ne sono e il centro cadeva fuori. Ora il centro viene dal taglio dei triangoli;
+- gli anelli: righe del calzettone rimaste al 12% nella tinta, e pixel trasparenti della trama al 90% del colore. Ora tinta unita;
+- i puntini chiari: i due lati della cucitura del modello non hanno gli stessi vertici, e a gamba piegata si aprono. 46 spigoli per gamba chiusi con triangolini (circa 90 vertici cuciti, nessun vertice nuovo).
+
+Strada scartata: girare i triangoli che guardano in dentro (sono la fodera: affioravano al ginocchio) e disegnare la stoffa da due lati (il giro 1049 l'aveva tolto perche' luccicava).
+
+| | prima | dopo |
+|---|---|---|
+| salto della sezione in 1 cm di altezza | 9,3 mm | 3,9 mm |
+| cuciture aperte per gamba | 46 | 0 |
+| tinta unica | 34% | 97% |
+
+Guardiano `npm run pantaloni-1717` (1 minuto, tre scene, verde e rosso `__CPM_NO_G1717`). Foto `pantaloni-1717-prima-dopo.jpg`. Verdi: mappa-unica, tuta-1106, abito-581, vesti-1252, bordocampo-876, firma-1019, piedi-a-terra-1716; infermiera-1049 rosso sotto carico (0 pixel misurati), verde rifatto. Non girato: validate-situations.
+
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
