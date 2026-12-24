@@ -2062,8 +2062,8 @@ const _MARCHI1925={
 const _SIMBOLI1925=['fulmine','skyline','torre','pixel','scia','monti','triangolo','cometa','arco','quadrifoglio','onda','cristallo','anello','vela'];
 const _ACC1925=['#ef4444','#f59e0b','#22c55e','#14b8a6','#3b82f6','#a855f7','#ec4899','#eab308'];
 /* il marchio di un nome: quello della tabella, oppure (nomi di salvataggi vecchi, sponsor delle coppe) uno fisso ricavato dal nome */
-function marchio1925(n){const t=String(n||'').toUpperCase().trim();if(_MARCHI1925[t])return Object.assign({nome:t},_MARCHI1925[t]);const h=Math.abs(hashStr('marchio1925|'+t));
-  return {nome:t,f:['900','bold','italic bold','italic 900'][h%4],fam:(h>>3)%3===0?'Georgia,serif':'sans-serif',sim:_SIMBOLI1925[(h>>5)%_SIMBOLI1925.length],acc:_ACC1925[(h>>9)%_ACC1925.length],box:(h>>12)%3===0?1:0,sx:t.length>9?0.82:1};}
+function marchio1925(n){const t=String(n||'').toUpperCase().trim();if(_MARCHI1925[t])return Object.assign({nome:t},_MARCHI1925[t]);const h=Math.abs(hashStr('marchio1925|'+t))%4294967296>>>0;/* [giro 1929] hashStr puo' superare 2^31: con >> l'indice diventava negativo (simbolo e colore assenti) */
+  return {nome:t,f:['900','bold','italic bold','italic 900'][h%4],fam:(h>>>3)%3===0?'Georgia,serif':'sans-serif',sim:_SIMBOLI1925[(h>>>5)%_SIMBOLI1925.length],acc:_ACC1925[(h>>>9)%_ACC1925.length],box:(h>>>12)%3===0?1:0,sx:t.length>9?0.82:1};}
 /* il simbolo in un quadrato di lato s con l'angolo in alto a sinistra in (x,y): c(t) disegna il contorno (t=1) o il pieno (t=0) */
 function _simbolo1925(g,nome,x,y,s,col,bord,bw){g.save();g.translate(x,y);g.scale(s,s);g.lineJoin='round';g.lineCap='round';const P=d=>new Path2D(d),
   pieno=(...ps)=>{if(bord){g.strokeStyle=bord;g.lineWidth=bw/s*2;for(const p of ps)g.stroke(p);}g.fillStyle=col;for(const p of ps)g.fill(p);},
@@ -2115,6 +2115,9 @@ const _URL1926=new Map();function logoSponsor1926(n,scuro){const K=n+'|'+(scuro?
 /* [giro 1927 / PO-2154] IL SIMBOLO SUI CARTELLONI: i cartelloni a bordo campo portano il nome del marchio in stampatello; ora anche il suo simbolo, a sinistra del nome,
    nel colore del marchio se stacca dal fondo del cartellone (altrimenti nel colore della scritta). Rende la larghezza occupata (0 se spento). Rosso __CPM_NO_G1927 */
 const _g1927=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1927);const _g1928=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1928);
+/* [giro 1929 / PO-2156] il simbolo del marchio come icona (offerte di sponsor nella schermata): tela 3x, cache per nome */
+const _ICO1929=new Map();function simboloSponsor1929(n){if(!n||(typeof window!=='undefined'&&window.__CPM_NO_G1929))return null;if(_ICO1929.has(n))return _ICO1929.get(n);let u=null;try{const c=document.createElement('canvas');c.width=c.height=66;const g=c.getContext('2d');
+  if(simboloCartellone1927(g,n,3,33,60,'#101b2a','#e2e8f0'))u=c.toDataURL('image/png');}catch(_e){}_ICO1929.set(n,u);return u;}
 function simboloCartellone1927(g,n,x,cy,s,bg,fg){if(!_g1927()||!n)return 0;try{const M=marchio1925(n),q=h=>{const t=String(h||'#000').replace('#','');return [0,2,4].map(i=>parseInt(t.slice(i,i+2),16)||0);};let a=accento1925(n,bg,bg,'solid',fg,fg);const A=q(a),B=q(bg);if(Math.sqrt(0.30*(A[0]-B[0])**2+0.59*(A[1]-B[1])**2+0.11*(A[2]-B[2])**2)<110)a=fg;/* sul cartellone, visto da lontano, serve piu' stacco che sul petto */_simbolo1925(g,M.sim,x,cy-s/2,s,a,null,0);return s;}catch(_e){return 0;}}
 /* il colore del simbolo: quello del marchio se stacca da cio' che gli sta sotto (la maglia e il secondo colore se ha un motivo, oppure il riquadro), schiarito o scurito se
    serve, altrimenti il colore della scritta */

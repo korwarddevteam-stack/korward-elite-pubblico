@@ -70,3 +70,18 @@ per tutti e quattordici i marchi. Sembrava una scritta, non uno sponsor (foto «
 - Misure verdi: spogliatoio larghezza 0,46 · presentazione 0,51-0,52, contrasto 83-85, nitidi 0,97-1 · partita 0,51-0,53.
   Verdi anche `stemma-1838` e `scritte-1742`.
 - Foto `sponsor-1928-serata.jpg`: serata prima (scritta) e dopo (logo).
+
+# Giro 1929 / PO-2156 — Il simbolo nelle offerte di sponsor e scarpini
+
+- `simboloSponsor1929(n)` (src/12): icona 66x66 col simbolo del marchio (stesso disegno del giro 1925, colore che stacca dal fondo
+  scuro). Nella scheda «Lo sponsor dello scarpino» prende il posto dell'emoji accanto al nome; nell'offerta di sponsor personale sta
+  prima del nome. Il logo intero non e' adatto: i marchi personali hanno nomi lunghi («Concessionaria Del Corso») e diventava minuscolo.
+- DIFETTO TROVATO (dal giro 1925): `marchio1925` per i nomi fuori dal pool usava `>>` su un hash che puo' superare 2^31: indice
+  negativo, niente simbolo ne' colore (misurato: «Aurea Sportswear», «Vela Group» vuoti). Ora `>>>`: i nomi che funzionavano danno lo
+  stesso logo (hash sotto 2^31), quelli rotti ora hanno simbolo e colore. Su 400 nomi di prova: 0 senza simbolo.
+- Rosso `__CPM_NO_G1929`; `sponsor-1925` parte G (verde e rosso). Verdi `cartelloni-1674`, `design-system`, `test:logic`, `save-compat`, `griglia-mobile`, `career-critical`.
+- Cercato e NON toccato: il cartellone con lo sponsor dello stadio (`_spMat`, src/11) non compare nella serata di presentazione (nessuna
+  trama 512x74 in scena), quindi non l'ho cambiato senza poterlo vedere. Restano col solo nome: etichetta della bottiglietta in sala
+  stampa (3 px), spot, firma del contratto, post social, pullman (da cercare).
+- Da segnalare: fra i marchi personali (src/08) ci sono «Kappa Ridge» e «Nexon Worldwide», che richiamano marchi veri (Kappa, Nexon).
+- Foto `sponsor-1929-offerte.jpg`.
