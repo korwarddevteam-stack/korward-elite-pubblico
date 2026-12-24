@@ -6776,7 +6776,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           const ga=gl&&gl.find(a=>a&&a.proc===awayGkMesh);if(ga){o.gkG=ga._gName||null;o.gkW=+((ga._gw||0).toFixed(2));try{o.gkY=+ga.root.position.y.toFixed(2);}catch(_e){}}}
         if(_ceremonyCarpet&&_ceremonyCarpet.visible){try{_ceremonyCarpet.updateMatrixWorld(true);const up=new V(0,1,0).transformDirection(_ceremonyCarpet.matrixWorld);const fw=new V();camera.getWorldDirection(fw);const h=Math.hypot(fw.x,fw.z)||1;
           const v=new V(0,0.07,0).project(camera);o.tap=[+((up.x*fw.x+up.z*fw.z)/h).toFixed(3),(v.z<1&&Math.abs(v.x)<1.2&&Math.abs(v.y)<1.2)?1:0];}catch(_e){}}
-        o.arc=!!ballArcActive;o.act=(typeof actType!=='undefined')?(actType||null):null;o.k96=sr.current._k96?sr.current._k96.n:0;o.ws=sr.current._ws96||'';
+        o.pp=sr.current._on1700?1:0;o.z948=(sr.current._p948&&sr.current._p948.w>0.002&&sr.current._p948.k===sr.current._actSitKey403)?1:0;/* inquadrature scelte: primo piano dell'esultanza (1700), zoom sul portiere (948) */o.arc=!!ballArcActive;o.act=(typeof actType!=='undefined')?(actType||null):null;o.k96=sr.current._k96?sr.current._k96.n:0;o.ws=sr.current._ws96||'';
         return o;}catch(_e){return{err:String(_e&&_e.message||_e)};}};
       // [6.40.0 diag] sonda GESTO EROE (test-only): legge le rotazioni degli arti del protagonista → serve a
       //   misurare oggettivamente se l'animazione d'azione (cross/dribble/tiro) parte davvero o «resta fermo».
@@ -17449,9 +17449,15 @@ sr.current._c1272v=true;
         let _h792=false,_snap792=false;
         if(!_no792&&sr.current._att792){const At=sr.current._att792;const A=_an792();const com=_CUT471.at>=At.tq;
           const ag=A?A.t:-1,dd=A?A.d:0,pieno=!!A&&com&&dd>0&&ag>=0.18*dd&&ag+_fd792<=0.52*dd;
-          if(pieno||_nowMs471-At.t0>2500){_snap792=true;if(sr.current._held792)sr.current._held792.r=At.r;sr.current._att792=null;}
-          else if(com&&(!A||(dd>0&&ag+_fd792>0.52*dd))){if(At.r<2){At.r++;At.tq=_nowMs471;_chiedi792();_h792=true;}else{_snap792=true;if(sr.current._held792){sr.current._held792.r=At.r;sr.current._held792.forz=1;}sr.current._att792=null;}}
-          else if(!com&&_nowMs471-At.tq>Math.max(400,4*_fd792)){/* richiesta persa (misurato una volta: nessun nero in 2,5 s): si richiede */try{const _W807=(typeof window!=='undefined')&&window.__CPM_CUT807;if(_W807&&_W807.length<400)_W807.push({e:'persa',t:Math.round(_nowMs471),k:P.hlSitKey,tq:Math.round(At.tq),at:Math.round(_CUT471.at),r:At.r});}catch(_e){}if(At.r<2){At.r++;At.tq=_nowMs471;_chiedi792();_h792=true;}else{_snap792=true;if(sr.current._held792){sr.current._held792.r=At.r;sr.current._held792.forz=1;}sr.current._att792=null;}}
+          /* [giro 1707 PO-1934, rosso __CPM_NO_G1707, guardiano camera-nero-792] IL TETTO DI 2,5 s SCATTAVA CON LO SCHERMO ANCORA CHIARO. Sotto i 3 fotogrammi
+             al secondo la finestra del nero pieno (18%-52% di 1200 ms, meno un fotogramma) si chiude: nessun fotogramma e' mai buono, si richiede un altro stacco e il tetto cade
+             mentre quello nuovo e' appena partito (tempo 0, opacita' 0): 4 scatti scoperti su 18 a CPU rallentata. Ora, quando si rinuncia ad aspettare, lo stacco in corso si porta
+             dritto al nero (20% della sua durata) nello stesso fotogramma dello scatto; se lo stacco chiesto non e' ancora a schermo si aspetta fino a 3,6 s. */
+          const _no1707=typeof window!=='undefined'&&window.__CPM_NO_G1707,_nero1707=()=>{if(_no1707)return true;try{const e=document.querySelector('[data-cut758]'),a=e&&e.getAnimations&&e.getAnimations()[0],g=a&&a.effect&&a.effect.getTiming(),d=g&&+g.duration;if(!(d>0))return false;a.currentTime=(+g.delay||0)+0.2*d;return true;}catch(_e){return false;}};
+          const _tetto=_nowMs471-At.t0>2500&&(pieno||_nero1707()||_nowMs471-At.t0>3600);
+          if(pieno||_tetto){_snap792=true;if(sr.current._held792)sr.current._held792.r=At.r;sr.current._att792=null;}
+          else if(com&&(!A||(dd>0&&ag+_fd792>0.52*dd))){if(At.r<2){At.r++;At.tq=_nowMs471;_chiedi792();_h792=true;}else{_nero1707();_snap792=true;if(sr.current._held792){sr.current._held792.r=At.r;sr.current._held792.forz=1;}sr.current._att792=null;}}
+          else if(!com&&_nowMs471-At.tq>Math.max(400,4*_fd792)){/* richiesta persa (misurato una volta: nessun nero in 2,5 s): si richiede */try{const _W807=(typeof window!=='undefined')&&window.__CPM_CUT807;if(_W807&&_W807.length<400)_W807.push({e:'persa',t:Math.round(_nowMs471),k:P.hlSitKey,tq:Math.round(At.tq),at:Math.round(_CUT471.at),r:At.r});}catch(_e){}if(At.r<2){At.r++;At.tq=_nowMs471;_chiedi792();_h792=true;}else{_nero1707();_snap792=true;if(sr.current._held792){sr.current._held792.r=At.r;sr.current._held792.forz=1;}sr.current._att792=null;}}
           else _h792=true;
           if(_h792)sr.current._snapT471=_nowMs471+1e5;}
         else _h792=sr.current._snapT471>_nowMs471;
@@ -20361,7 +20367,8 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
               for(const p7 of pt){const v=Z7.v.set(p7[0],p7[1],p7[2]).applyMatrix4(camera.matrixWorldInverse);if(v.z>-0.8){ok=false;break;}const a=v.x/-v.z,b=v.y/-v.z;x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b);}
               if(!ok)break;if(!g)fu=Math.max(Math.max(-x0,x1)/(t0*as),y1/t0,-y0/t0/0.76);
               /* quadro libero: |x| <= 0,86, y fra -0,70 e 0,55. Quando si apre il riquadro dell'esito la tela sale di 165 px (misurato a 412x915): cio' che si vede passa da [-0,76 · 1] a [-0,88 · 0,61]; dentro questa fascia porta ed eroe restano visibili prima e dopo */
-              T=Math.max((x1-x0)/(2*0.86*as),(y1-y0)/1.25,t0/2.2)/* [seconda stesura] se la regia lascia fuori un palo, l'eroe o il pallone (misurato: 11 fotogrammi su 14 nel tiro da vicino) si ricentra e, se serve, si allarga fino a 1,4 volte: vale piu' vedere tutto che stare stretti */;const cy=(y0+y1)/2+0.075*T,cx=(x0+x1)/2;
+              T=Math.max((x1-x0)/(2*0.86*as),(y1-y0)/1.25,t0/2.2)/* [seconda stesura] se la regia lascia fuori un palo, l'eroe o il pallone (misurato: 11 fotogrammi su 14 nel tiro da vicino) si ricentra e, se serve, si allarga fino a 1,4 volte: vale piu' vedere tutto che stare stretti */;let cy=(y0+y1)/2+0.075*T;const cx=(x0+x1)/2;
+              {const d=camera.getWorldDirection(Z7.v),h=Math.hypot(d.x,d.z)||1;Z7.v.set(d.x/h,0,d.z/h).transformDirection(camera.matrixWorldInverse);if(Z7.v.z<-0.1)cy=Math.min(cy,Z7.v.y/-Z7.v.z-0.7*T);}/* [scena3d-96 D8] sopra l'orizzonte al piu' il 15% del quadro: sui rigori il riquadro centrato mostrava il 21-28% di spalti */
               Z7.c.set(cx,cy,-1).applyMatrix4(camera.matrixWorld);camera.lookAt(Z7.c);}
             if(ok&&T>0){const r=clamp(t0/T,0.7,2.2),k=Math.max(clamp((r-1)/0.12,0,1),clamp((fu-0.9)/0.1,0,1));Z7.q.copy(Z7.q0).invert().multiply(camera.quaternion);
               const e=Z7.r?Math.min(1,aDt/(fu>1?0.05:0.12)):1;Z7.d.slerp(Z7.q,e);Z7.r=Z7.r?Z7.r+(r-Z7.r)*e:r;Z7.k7=Z7.k7==null?k:Z7.k7+(k-Z7.k7)*e;}
