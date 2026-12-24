@@ -966,6 +966,7 @@
     "ritiro-1911": "node ritiro-1911.mjs",
     "semi-1912": "node semi-1912.mjs && CPM_ROSSO=1 node semi-1912.mjs",
     "meteo-1913": "node meteo-1913.mjs && CPM_ROSSO=1 node meteo-1913.mjs",
+    "orizzontale-1914": "node orizzontale-1914.mjs && CPM_ROSSO=1 node orizzontale-1914.mjs",
     "revisione-1775": "node revisione-1775.mjs",
     "revisione-1810": "node revisione-1810.mjs",
     "ospedale-1772": "node ospedale-1772.mjs",
