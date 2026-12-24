@@ -19296,6 +19296,14 @@ function _orlo1793(g){if(!g||!g.index||g.userData.orlo1793||(typeof window!=='un
   const ag=[];for(const [v,l] of N){if(l.length!==2)continue;const f=e=>e.x===v?e.y:e.x;if(N.get(f(l[0])).length!==1||N.get(f(l[1])).length!==1)continue;ag.push(l[0].q,l[0].p,l[1].x===v?l[1].q:l[1].p);}
   if(ag.length){const n=new a.constructor(a.length+ag.length);n.set(a);n.set(ag,a.length);g.setIndex(new THREE.BufferAttribute(n,1));}
   try{window.__CPM_ORLO1793=(window.__CPM_ORLO1793||'')+' '+ag.length/3;}catch(_eW){}return ag.length/3;}
+/* [giro 2162 · PO-2389] IL DENTINO SOTTO L'ORLO. La maglia e' doppia: dentro c'e' la fodera, e in qualche punto (sul corpo medio, dietro) scendeva fino a 6 mm sotto l'orlo di fuori:
+   di fianco e da dietro se ne vedeva un triangolino sopra i pantaloncini. Una volta al caricamento i punti della fodera risalgono 2 mm sopra l'orlo di fuori. Rosso __CPM_NO_G2162 */
+function _dentino2162(g){if(!g||!g.index||g.userData.dentino2162||(typeof window!=='undefined'&&window.__CPM_NO_G2162))return 0;g.userData.dentino2162=1;const P=g.attributes.position,I=g.index,cz=-0.015,E=[],F=new Set(),k=i=>Math.round(P.getX(i)*1e4)+','+Math.round(P.getY(i)*1e4)+','+Math.round(P.getZ(i)*1e4),an=i=>Math.atan2(P.getX(i),P.getZ(i)-cz);
+  for(let t=0;t<I.count;t+=3){const q=[I.getX(t),I.getX(t+1),I.getX(t+2)];if(q.some(i=>P.getY(i)>1.02||Math.abs(P.getX(i))>0.24))continue;const [a,b,c]=q.map(i=>[P.getX(i),P.getY(i),P.getZ(i)-cz]),u=b.map((v,j)=>v-a[j]),w=c.map((v,j)=>v-a[j]),nx=u[1]*w[2]-u[2]*w[1],ny=u[2]*w[0]-u[0]*w[2],nz=u[0]*w[1]-u[1]*w[0],mx=a[0]+b[0]+c[0],mz=a[2]+b[2]+c[2];
+    if((nx*mx+nz*mz)/((Math.hypot(nx,ny,nz)*Math.hypot(mx,mz))||1)<0.6)continue;for(let j=0;j<3;j++){F.add(k(q[j]));E.push([an(q[j]),P.getY(q[j]),an(q[(j+1)%3]),P.getY(q[(j+1)%3])]);}}
+  const orlo=t=>{let m=9;for(const [a,ya,b,yb] of E){let d=b-a,e=t-a;d-=Math.round(d/(2*Math.PI))*2*Math.PI;e-=Math.round(e/(2*Math.PI))*2*Math.PI;if(Math.abs(d)<1e-6)continue;const f=e/d;if(f<0||f>1)continue;const y=ya+(yb-ya)*f;if(y<m)m=y;}return m;};
+  let n=0;for(let i=0;i<P.count;i++){const y=P.getY(i);if(y>0.95||Math.abs(P.getX(i))>0.24||F.has(k(i)))continue;const t0=an(i);let h=orlo(t0);if(h===9)h=Math.min(orlo(t0-0.12),orlo(t0+0.12));/* sul corpo leggero fra due triangoli di fuori resta uno spicchio vuoto */if(h<9&&y<h+0.002&&h-y<0.03){P.setY(i,h+0.002);n++;}}
+  if(n)(P.data||P).needsUpdate=true;try{(window.__CPM_DENTINO2162=window.__CPM_DENTINO2162||[]).push([P.count,n]);}catch(_eW){}return n;}
 function _vita1793(S,L){if(!S||!L||(typeof window!=='undefined'&&window.__CPM_NO_G1793))return 0;const P=S.attributes.position,NB=36,cz=-0.015,orlo=new Float32Array(NB).fill(9),bi=(x,z)=>Math.min(NB-1,Math.floor((Math.atan2(x,z-cz)+Math.PI)/(2*Math.PI)*NB)),V=[];
   for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);if(y>1.02||Math.abs(x)>0.24)continue;const k=bi(x,z);if(y<orlo[k])orlo[k]=y;V.push(i);}
   for(let k=0;k<NB;k++)if(orlo[k]>1)orlo[k]=Math.min(orlo[(k+1)%NB],orlo[(k+NB-1)%NB]);
@@ -19363,7 +19371,7 @@ function _sotto1740(scene){try{if(!scene||!_g1740())return 0;let tolti=0;const M
   /* il colletto: la quota piu' alta della maglia attorno al collo, per angolo */
   const NB=24,cz=-0.03,top=new Float32Array(NB).fill(-1),bi=(x,z)=>Math.min(NB-1,Math.floor((Math.atan2(x,z-cz)+Math.PI)/(2*Math.PI)*NB)),P=S.attributes.position;
   for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i);if(Math.hypot(x,z-cz)>0.13)continue;const k=bi(x,z);if(P.getY(i)>top[k])top[k]=P.getY(i);}
-  /* prima dell'uscita qui sotto: sul livello piu' leggero la maglia non ha un vertice di colletto per ogni spicchio e il resto si ferma li' */for(const g of M.HyperShirt){_pesi2109(g);_pesi1993(g);_orlo1793(g);tolti+=_spalla1799(g);_fodera2088(g);}_vita1793(S,M.HyperShorts);
+  /* prima dell'uscita qui sotto: sul livello piu' leggero la maglia non ha un vertice di colletto per ogni spicchio e il resto si ferma li' */for(const g of M.HyperShirt){_pesi2109(g);_pesi1993(g);_orlo1793(g);_dentino2162(g);tolti+=_spalla1799(g);_fodera2088(g);}_vita1793(S,M.HyperShorts);
   /* [giro 2023 · PO-2250] sui livelli 1 e 2 (tutti tranne l'eroe) il colletto ha meno vertici che spicchi: qui si usciva, e collo, polsi, cuciture e fodera restavano come nel modello. Lo spicchio vuoto si
      legge lungo gli spigoli della maglia. Rosso __CPM_NO_G2023 */
   if(top.some(v=>v<1.3)&&S.index&&!(typeof window!=='undefined'&&window.__CPM_NO_G2023)){const I=S.index,t2=new Float32Array(NB).fill(-1);for(let t=0;t<I.count;t+=3)for(let k=0;k<3;k++){const a=I.getX(t+k),b=I.getX(t+(k+1)%3);if(P.getY(a)<1.3||P.getY(b)<1.3)continue;
