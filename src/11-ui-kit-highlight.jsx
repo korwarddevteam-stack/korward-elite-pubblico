@@ -3155,6 +3155,20 @@ function _collo1740(g){const sc=_COL1740.sc;if(!g||!sc||!_g1740()||g.userData.so
       if(SI&&SW){SI.setXYZW(i,SI.getX(k),SI.getY(k),SI.getZ(k),SI.getW(k));SW.setXYZW(i,SW.getX(k),SW.getY(k),SW.getZ(k),SW.getW(k));}}
     const x=X[k*3],z=X[k*3+2]-cz,r=Math.hypot(x,z);if(r<0.03)continue;const t=Math.min(1,(v[i]-0.003)/0.017),q=1-Math.min(0.5,t*0.028/r);Q.setXYZ(i,x*q,k===i?X[i*3+1]:X[k*3+1]+v[k]-0.02,z*q+cz);}
   if(SI&&SW){SI.needsUpdate=true;SW.needsUpdate=true;}Q.needsUpdate=true;return tolti;}
+/* [giro 1742 PO-1969] LE CUCITURE DEL BUSTO SI CHIUDONO. La maglia e' in quattro pannelli coi vertici della cucitura diversi (sul dettaglio 2 un lato
+   ha un bordo solo di 25 cm, l'altro due): in posa i due bordi si aprono di qualche millimetro. I vertici di faccia (entro 7 mm) prendono posto, pesi e luce
+   comuni; quelli che cadono a meta' del bordo dell'altro pannello prendono posto e pesi di quel punto. Cosi' i due bordi si muovono insieme. */
+function _cuci1742(g){const P=g.attributes.position,I=g.index,N=g.attributes.normal,SI=g.attributes.skinIndex,SW=g.attributes.skinWeight;if(!P||!I||!N||!SI||!SW)return 0;
+  const E=new Map(),K=(a,b)=>a<b?a*65536+b:b*65536+a;for(let t=0;t<I.count;t+=3)for(let k=0;k<3;k++){const q=K(I.getX(t+k),I.getX(t+(k+1)%3));E.set(q,(E.get(q)||0)+1);}
+  const ok=i=>{const x=P.getX(i),y=P.getY(i),z=P.getZ(i)+0.015;return y>0.93&&y<1.46&&Math.abs(x)<0.2&&(x*N.getX(i)+z*N.getZ(i))/(Math.hypot(x,z)||1)>0.3;},B=[],V=new Map();for(const [q,n] of E){if(n!==1)continue;const a=Math.floor(q/65536),b=q%65536;if(!ok(a)||!ok(b))continue;B.push([a,b]);for(const [u,w] of [[a,b],[b,a]]){if(!V.has(u))V.set(u,new Set());V.get(u).add(w);}}
+  const xyz=i=>[P.getX(i),P.getY(i),P.getZ(i)],D=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);
+  const mescola=(v,a,b,t)=>{const p=xyz(a),q=xyz(b),W=new Map();for(const [i,f] of [[a,1-t],[b,t]])for(const m of ['getX','getY','getZ','getW']){const w=SW[m](i)*f;if(w>0)W.set(SI[m](i),(W.get(SI[m](i))||0)+w);}
+    const L=[...W].sort((x,y)=>y[1]-x[1]).slice(0,4);while(L.length<4)L.push([0,0]);const S=L.reduce((x,y)=>x+y[1],0)||1;const n=[N.getX(a)*(1-t)+N.getX(b)*t,N.getY(a)*(1-t)+N.getY(b)*t,N.getZ(a)*(1-t)+N.getZ(b)*t],h=Math.hypot(...n)||1;return {v,n:n.map(x=>x/h),p:p.map((x,k)=>x*(1-t)+q[k]*t),i:L.map(x=>x[0]),w:L.map(x=>x[1]/S)};};
+  const metti=L=>{for(const m of L){P.setXYZ(m.v,...m.p);N.setXYZ(m.v,...m.n);SI.setXYZW(m.v,...m.i);SW.setXYZW(m.v,...m.w);}};let n=0;const fatti=new Set(),cop=[];
+  for(const v of V.keys()){if(fatti.has(v))continue;let b=-1,bd=0.007;for(const u of V.keys()){if(u===v||fatti.has(u)||V.get(v).has(u))continue;const d=D(xyz(u),xyz(v));if(d<bd){bd=d;b=u;}}if(b<0)continue;fatti.add(v);fatti.add(b);const m=mescola(v,v,b,0.5);cop.push(m,Object.assign({},m,{v:b}));n+=2;}
+  metti(cop);const mez=[];for(const v of V.keys()){if(fatti.has(v))continue;const c=xyz(v);let best=null;for(const [a,b] of B){if(a===v||b===v)continue;const p=xyz(a),q=xyz(b),d=q.map((x,k)=>x-p[k]),l=d[0]*d[0]+d[1]*d[1]+d[2]*d[2];if(l<1e-8)continue;const t=((c[0]-p[0])*d[0]+(c[1]-p[1])*d[1]+(c[2]-p[2])*d[2])/l;if(t<0.03||t>0.97)continue;const e=D(c,p.map((x,k)=>x+t*d[k]));if(e<0.007&&(!best||e<best.e))best={a,b,t,e};}
+    if(best){mez.push(mescola(v,best.a,best.b,best.t));n++;}}
+  metti(mez);if(n)P.needsUpdate=N.needsUpdate=SI.needsUpdate=SW.needsUpdate=true;return n;}
 function _sotto1740(scene){try{if(!scene||!_g1740())return 0;let tolti=0;const M={};scene.traverse(o=>{if(o.isSkinnedMesh&&o.geometry&&o.material&&!Array.isArray(o.material))(M[o.material.name]=M[o.material.name]||[]).push(o.geometry);});
   const S=(M.HyperShirt||[])[0];if(!S)return 0;const taglia=(g,f)=>{if(g.userData.sotto1740)return;const ix=_taglia1740(g,f);g.userData.sotto1740=1;if(!ix)return;tolti+=(g.index.count-ix.length)/3;g.setIndex(new THREE.BufferAttribute(ix,1));};
   /* il colletto: la quota piu' alta della maglia attorno al collo, per angolo */
@@ -3165,6 +3179,11 @@ function _sotto1740(scene){try{if(!scene||!_g1740())return 0;let tolti=0;const M
   _COL1740.sc=sc;for(const g of M['Material.002']||[])tolti+=_collo1740(g);
   /* il braccio scende di 31 gradi sotto l'orizzontale: l'orlo della manica sta a -0,375 lungo il suo asse */
   for(const g of M['Material.001']||[]){if(g.userData.sotto1740)continue;taglia(g,(x,y)=>0.86*Math.abs(x)-0.51*y<-0.415);const Q=g.attributes.position;_rientra1740(Q,i=>0.51*Q.getY(i)-0.86*Math.abs(Q.getX(i)),0.385,0.41,0.008);}
+  /* [giro 1742 PO-1969] la fodera del busto (normali verso dentro, 5 mm dietro) spuntava al centro del petto e sulla schiena curva (il numero restava coperto a meta'): la stoffa fuori li' e' un triangolo lungo e
+     piatto, la fodera e' curva, e le scritte si spezzavano. Coperta dalla stoffa da ogni parte, non si vede mai: esce dal disegno. */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1742))for(const g of M.HyperShirt){const Q=g.attributes.position,N=g.attributes.normal,a=g.index&&g.index.array;if(!N||!a||g.userData.fodera1742)continue;g.userData.fodera1742=1;const cu=_cuci1742(g);try{window.__CPM_CUCI1742=(window.__CPM_CUCI1742||'')+' '+cu;}catch(_eC){}
+    const dentro=i=>{const x=Q.getX(i),z=Q.getZ(i)+0.015;return (x*N.getX(i)+z*N.getZ(i))/(Math.hypot(x,z)||1);};const c=new Uint8Array(Q.count);for(let i=0;i<Q.count;i++)c[i]=dentro(i)<-0.3&&Math.abs(Q.getX(i))<0.165&&Q.getY(i)>0.95&&Q.getY(i)<1.42?1:0;
+    const k=[];for(let t=0;t<a.length;t+=3)if(!(c[a[t]]&&c[a[t+1]]&&c[a[t+2]]))k.push(a[t],a[t+1],a[t+2]);tolti+=(a.length-k.length)/3;if(k.length<a.length)g.setIndex(new THREE.BufferAttribute(new a.constructor(k),1));}
   try{window.__CPM_SOTTO1740=(window.__CPM_SOTTO1740|0)+tolti;}catch(_eW){}return tolti;}catch(_e){return 0;}}
 function _cosce1740(corpo,intere){try{if(!corpo||(!intere&&!_g1740()))return 0;let n=0;corpo.traverse(o=>{if(!o.isSkinnedMesh||!o.material||Array.isArray(o.material)||!/^HyperLeg(Left|Right)$/.test(o.material.name||''))return;
     const g=o.geometry;if(intere){if(g.userData.intera1740){o.geometry=g.userData.intera1740;n++;}return;}if(g.userData.intera1740||!g.index)return;
