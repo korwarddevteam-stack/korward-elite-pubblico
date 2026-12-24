@@ -1516,7 +1516,7 @@ function buildFolla129(scene,planes,o){
   try{if(typeof window!=='undefined')window.__CPM_FOLLA129=info;}catch(_e){}
   info.sciarpate1731=sciarpate.length;
   /* [giro 1732] i posti occupati delle curve [x,y,z,yaw]: li usano i cartoncini della coreografia */
-  const posti={};if(_g1732()&&o.sciarpate)for(const k of ['curvaSud','curvaNord']){const A=L.filter(e=>e.ob.key===k&&!e.st.vip);const F=new Float32Array(A.length*4);A.forEach((e,i)=>F.set([e.x,e.y,e.z,e.yaw],i*4));posti[k]=F;}
+  const posti={};if((_g1732()||_g1733())&&o.sciarpate)for(const k of ['curvaSud','curvaNord','lati']){const A=L.filter(e=>(k==='lati'?!/^curva/.test(e.ob.key):e.ob.key===k)&&!e.st.vip);const F=new Float32Array(A.length*4);A.forEach((e,i)=>F.set([e.x,e.y,e.z,e.yaw],i*4));posti[k]=F;}
   const res={mesh:im,U,info,sciarpate,posti,mat:cur.im.material||cur.mat};/* mat: il materiale da tingere (la serata lo scurisce, K_FOLLA225) */
   /* [giro 499] DECLASSAMENTO: i corpi 3D lasciano il posto alle sagome sugli STESSI posti, con le STESSE uniform (chi tiene U non se ne
      accorge) e lo stesso fattore di colore; la mesh 3D si smonta subito (geometria e materiale). Una volta sola. */
@@ -1646,6 +1646,45 @@ function stoffe1730(parent,tex,lista,geoFn,nome){
    le scale restano vuoti, come nella realta'. modo: 'piatta' (una tinta per cartoncino) · 'netta' (scritte e stemmi: il cartoncino porta il suo
    pezzo di disegno, cosi' si legge) · 'gira' (due facce: meta' sinistra e destra della tela; tx.offset.x = tempo in giri) · 'scorre'
    (tx.offset.x sposta il disegno). L'apertura la detta material.opacity, che la regia dell'ingresso scrive gia' (0..0,94). */
+/* [giro 1733 PO-1960 — rosso __CPM_NO_G1733] IL FUMO COLORATO E LE TORCE DEI TELEFONI. Il fumo era una manciata di macchie tonde quasi bianche,
+   un disegno l'una; ora e' una colonna per fumogeno: sbuffi con la grana, che si allargano e virano col vento, piu' la fiammella alla base.
+   Un disegno solo per tutto lo stadio, tempo e intensita' in un uniform. Le torce: un punto luce nella mano di un tifoso su otto (i posti veri
+   della folla), che ondeggia piano; un disegno solo, acceso di notte dall'80'. effetto1632('caro') = false dimezza gli sbuffi. */
+const _g1733=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1733);
+let _TXF1733=null;
+function _texFumo1733(){
+  if(_TXF1733)return _TXF1733;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');let h=7;const r=()=>{h=(Math.imul(h,1103515245)+12345)>>>0;return (h>>>8)%10000/10000;};
+  for(let i=0;i<46;i++){const a=r()*6.283,d=Math.sqrt(r())*34,R=12+r()*17,px=64+Math.cos(a)*d,py=64+Math.sin(a)*d,l=175+Math.round(r()*80),g=x.createRadialGradient(px,py,0,px,py,R);
+    g.addColorStop(0,'rgba('+l+','+l+','+l+',0.30)');g.addColorStop(1,'rgba('+l+','+l+','+l+',0)');x.fillStyle=g;x.fillRect(0,0,128,128);}
+  _TXF1733=new THREE.CanvasTexture(c);return _TXF1733;}
+/* fonti: [{x,y,z,col,casa,dx}] — dx = verso il campo; uA = intensita' (casa, ospiti) */
+function fumo1733(parent,fonti,sbuffi){
+  const n=fonti.length*(sbuffi+1),g=new THREE.InstancedBufferGeometry(),b=new THREE.PlaneGeometry(1,1);g.index=b.index;g.setAttribute('position',b.attributes.position);g.setAttribute('uv',b.attributes.uv);
+  const P=new Float32Array(n*4),K=new Float32Array(n*4),D=new Float32Array(n*2);let k=0;
+  fonti.forEach((f,i)=>{const c=new THREE.Color(f.col);for(let j=0;j<=sbuffi;j++){const fi=j===sbuffi;P.set([f.x,f.y,f.z,fi?-1:(j+((i*7+j*3)%5)*0.12)/sbuffi],k*4);K.set([Math.pow(c.r,1.45),Math.pow(c.g,1.45),Math.pow(c.b,1.45),((i*37+j*61)%97)/97],k*4);D.set([f.dx,f.casa?0:1],k*2);k++;}});
+  g.setAttribute('iP',new THREE.InstancedBufferAttribute(P,4));g.setAttribute('iK',new THREE.InstancedBufferAttribute(K,4));g.setAttribute('iD',new THREE.InstancedBufferAttribute(D,2));g.instanceCount=n;
+  const U={uT:{value:0},uA:{value:new THREE.Vector2(0,0)},uM:{value:_texFumo1733()},uLu:{value:1}};
+  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
+    vertexShader:"attribute vec4 iP;attribute vec4 iK;attribute vec2 iD;uniform float uT;uniform vec2 uA;varying vec2 vU;varying vec4 vC;varying float vF;\n"+
+      "void main(){float A=mix(uA.x,uA.y,iD.y);vF=step(iP.w,-0.5);float s=iK.w,l=fract(uT*0.085+iP.w+s*0.03),sz=vF>0.5?0.9+0.25*sin(uT*23.0+s*50.0):1.5+7.0*pow(l,0.75);\n"+
+      "vec3 c=iP.xyz;if(vF<0.5){c.y+=0.6+11.5*pow(l,0.8);c.x+=iD.x*4.5*l*l;c.z+=3.8*l*l+0.9*l*sin(uT*0.6+s*20.0)+(s-0.5)*2.2*l;}\n"+
+      "float a=s*6.283+uT*(s-0.5)*0.5,ca=cos(a),sa=sin(a);vec2 q=vec2(position.x*ca-position.y*sa,position.x*sa+position.y*ca)*sz*step(0.01,A);\n"+
+      "vec4 mv=modelViewMatrix*vec4(c,1.0);mv.xy+=q;gl_Position=projectionMatrix*mv;vU=uv;float o=smoothstep(0.0,0.05,l)*(1.0-smoothstep(0.40,1.0,l));\n"+
+      "vC=vec4(mix(iK.rgb,vec3(1.0),0.06+0.22*l),vF>0.5?A:0.80*o*A);}",
+    fragmentShader:"uniform sampler2D uM;uniform float uLu;varying vec2 vU;varying vec4 vC;varying float vF;\n"+
+      "void main(){if(vF>0.5){float d=length(vU-0.5)*2.0;float g=pow(max(0.0,1.0-d),2.2);gl_FragColor=vec4(mix(vC.rgb,vec3(1.0,0.96,0.85),smoothstep(0.2,0.75,g))*1.2,g*vC.a);}\n"+
+      "else{vec4 t=texture2D(uM,vU);if(t.a*vC.a<0.004)discard;gl_FragColor=vec4(vC.rgb*uLu*(0.58+0.50*smoothstep(0.68,0.97,t.r)),t.a*vC.a);}\n#include <encodings_fragment>\n}"}));
+  m.frustumCulled=false;m.raycast=()=>{};m.visible=false;m.renderOrder=7;m.name='fumo1733';m.userData={fumo206:true,n1733:fonti.length};parent.add(m);return {m,U,n:fonti.length};}
+function torce1733(parent,liste,alto){
+  const P=[],S=[];liste.forEach(Q=>{if(!Q)return;for(let i=0;i<Q.length;i+=4){const h=(Math.imul((i>>2)+11,2654435761)>>>0)/4294967296;if(h>0.16)continue;P.push(Q[i]+Math.sin(Q[i+3])*0.3,Q[i+1]+1.95+h*2.2,Q[i+2]+Math.cos(Q[i+3])*0.3);S.push(h/0.16);}});
+  if(P.length<30)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aS',new THREE.Float32BufferAttribute(S,1));
+  const U={uT:{value:0},uA:{value:0},uH:{value:alto||900}};
+  const m=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    vertexShader:"attribute float aS;uniform float uT;uniform float uA;uniform float uH;varying float vA;\nvoid main(){vec3 p=position;float w=uT*1.7+position.x*0.05+position.z*0.09;p.z+=0.26*sin(w+aS*0.9);p.y+=0.10*cos(w*2.0);\n"+
+      "vec4 mv=modelViewMatrix*vec4(p,1.0);gl_Position=projectionMatrix*mv;float on=smoothstep(aS*0.75,aS*0.75+0.2,uA);vA=on*(0.72+0.28*sin(uT*(0.7+aS)+aS*40.0));\n"+
+      "gl_PointSize=clamp(uH*1.05*projectionMatrix[1][1]*0.5/-mv.z,5.0,30.0)*step(0.01,on);}",
+    fragmentShader:"varying float vA;\nvoid main(){float d=length(gl_PointCoord-0.5)*2.0;if(d>1.0)discard;float c=smoothstep(0.34,0.10,d),h=pow(1.0-d,2.6)*0.55;gl_FragColor=vec4(vec3(0.93,0.97,1.0)*(c+h)*vA,1.0);}"}));
+  m.frustumCulled=false;m.raycast=()=>{};m.visible=false;m.renderOrder=6;m.name='torce1733';parent.add(m);return {m,U,n:S.length};}
 function tessere1732(posti,tx,modo,uvDi,cella){
   const Q=[];for(let i=0;i<posti.length;i+=4){const uv=uvDi(posti[i],posti[i+1],posti[i+2]);if(uv)Q.push([i,uv[0],uv[1]]);}
   if(Q.length<120)return null;

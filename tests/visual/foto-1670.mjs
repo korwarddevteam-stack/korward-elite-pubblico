@@ -2,7 +2,7 @@
 /* [giri 1670-1679] STRUMENTO (non guardiano): foto degli stadi come li vede un highlight, sotto ogni ora/meteo, e costo del fotogramma.
    CPM_CASI=tpl:cap,... · CPM_LUCI=day,night,night+rain · CPM_VISTE=gioco,porta,angolo,curva,vicino · CPM_NO=__CPM_NO_X,... (bracci rossi)
    CPM_DSF=2 · CPM_VP=384x758 · CPM_GLB=1 corpi accesi · CPM_USCITA=cartella ·
-   CPM_REAZ=eccitazione,chi ha segnato (1|-1|0),occasione casa,occasione ospiti,attesa rigore,finale (giro 1734). Stampa disegni e triangoli per vista. */
+   CPM_REAZ=eccitazione,chi ha segnato (1|-1|0),occasione casa,occasione ospiti,attesa rigore,finale (giro 1734)[,fumo casa,fumo ospiti,torce (giro 1733)]. Stampa disegni e triangoli per vista. */
 import fs from 'node:fs'; import path from 'node:path';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep, __dirname } = await import('./lib/harness.mjs');
@@ -16,7 +16,7 @@ for (const caso of L('CPM_CASI', 'moderno_it:50000,inglese:30000,comunale:14000,
   const ctx = await b.newContext({ viewport: { width: +(E.CPM_VP || '412x915').split('x')[0], height: +(E.CPM_VP || '412x915').split('x')[1] }, deviceScaleFactor: +(E.CPM_DSF || 1.5), isMobile: true, hasTouch: true });
   const page = await ctx.newPage(); await installCdnRoutes(page); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
   await page.addInitScript(o => { window.__CPM_GLB = o.glb; window.__CPM_TOD = o.tod; if (o.wfx) window.__CPM_WFX458 = o.wfx; window.__CPM_STADIUM_TPL_FORCE = o.tpl; window.__CPM_STADIUM_CAP_FORCE = o.cap;
-    window.__CPM_CROWD_OVERRIDE = { tier: 'league', fill: o.fill, awayFill: 0.8, intensity: 0.8, capacity: o.cap, attendance: Math.round(o.cap * o.fill), seed: 7, meteo23: o.wfx || '' }; for (const f of o.no) window[f] = 1; if (o.r) { window.__CPM_FOLLA129_ANIM = 1; const [x, gs, ...f] = o.r; window.__CPM_FOLLA129_EX = x; window.__CPM_FOLLA129_GS = gs; window.__CPM_R1734F = f; } },
+    window.__CPM_CROWD_OVERRIDE = { tier: 'league', fill: o.fill, awayFill: 0.8, intensity: 0.8, capacity: o.cap, attendance: Math.round(o.cap * o.fill), seed: 7, meteo23: o.wfx || '' }; for (const f of o.no) window[f] = 1; if (o.r) { window.__CPM_FOLLA129_ANIM = 1; const [x, gs, ...f] = o.r; if (f.length > 4) window.__CPM_F1733F = f.slice(4); window.__CPM_FOLLA129_EX = x; window.__CPM_FOLLA129_GS = gs; window.__CPM_R1734F = f; } },
     { glb: E.CPM_GLB === '1', tod, wfx, tpl, cap: +cap, fill: +(E.CPM_FOLLA || 0.88), no: L('CPM_NO', ''), r: E.CPM_REAZ ? E.CPM_REAZ.split(',').map(Number) : null });
   await openMatch(page, srv.address().port, { skipLoadAll: true, name: 'Foto1670' }); await sleep(800);
   await page.evaluate(() => window.__CPM_FORCE_SIT(13, true));
