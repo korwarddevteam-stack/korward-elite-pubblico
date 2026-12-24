@@ -1782,9 +1782,13 @@ const _g1742=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G1742||window._
 /* il motivo della maglia (righe, fasce, maniche, colletto, polsini) calcolato punto per punto sulla posizione a riposo invece che letto dalla trama: stesse
    misure di _shirtGeoPaint e _shirtGeoPaint061, bordi larghi un punto dello schermo. pat: 0 tinta unita, 1 righe, 2 righine, 3 cerchi, 4 meta', 5 banda
    verticale, 6 maniche, 7 diagonale, 8 fascia. k1742: colore, secondo colore, colletto, polsini. g1742: centro x e z del busto, raggio, quota dell'orlo;
-   h1742: altezza, quota e inizio delle braccia, 1 se c'e' il colletto. tp1742: profilo della scollatura per angolo */
+   h1742: altezza, quota e inizio delle braccia, 1 se c'e' il colletto. tp1742: punto della scollatura per angolo (x dal centro, quota, z) */
 const _PAT1742={solid:0,stripes:1,stripesw:2,hoops:3,halves:4,vband:5,sleeves:6,sash:7,band:8};
-const _MOTIVO1742=`uniform int pat1742;uniform vec3 k1742[4];uniform vec4 g1742;uniform vec4 h1742;uniform float tp1742[48];
+/* [giro 1835 / PO-2062 «migliora tutti i dettagli 3D»] IL COLLETTO CON GLI SPIGOLI: la fascia del colletto era «tutto quello che sta 22 mm in verticale sotto la scollatura»: sulla spalla, che e' quasi piana, 22 mm
+   in verticale diventano 5 cm di stoffa e la fascia finiva contro un limite secco, con uno spigolo per lato. Ora conta la distanza vera dal bordo della scollatura: stessa larghezza tutto attorno. Rosso __CPM_NO_G1835 */
+const _NO1835=typeof window!=='undefined'&&!!window.__CPM_NO_G1835;
+const _MOTIVO1742=`uniform int pat1742;uniform vec3 k1742[4];uniform vec4 g1742;uniform vec4 h1742;uniform vec3 tp1742[48];
+float seg1835(vec3 p,vec3 a,vec3 b){vec3 d=b-a,q=p-a;return length(q-d*clamp(dot(q,d)/max(dot(d,d),1e-9),0.0,1.0));}
 vec3 motivo1742(vec3 c){float px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.7,X=c.x-g1742.x,ax=abs(X),R=g1742.z,H=h1742.x;bool br=ax>h1742.z;
  float th=br?atan(c.z-g1742.y,c.y-h1742.y):atan(X,c.z-g1742.y),hy=br?ax-h1742.z+H*0.8:c.y-g1742.w,at=abs(th),ab=min(at,PI-at),fr=1.0-hy/H;vec3 A=k1742[0],B=k1742[1],k=A;
  #define COP(F) clamp(0.5+(F)/px,0.0,1.0)
@@ -1794,13 +1798,16 @@ vec3 motivo1742(vec3 c){float px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.7,X
  else if(pat1742==6)k=mix(A,B,COP(ax-0.213));
  else if(pat1742==7){if(!br){float t=at>PI*0.5?sign(th)*PI-th:th;k=mix(A,B,COP((0.36-abs(t-PI*0.5*(-0.4615+1.0769*fr)))*R*0.8));}}
  else if(pat1742==8){if(!br){float dy=abs(fr-0.5)*H;k=mix(k,vec3(0.0056),COP(0.10*H-dy));k=mix(k,vec3(0.905),COP(0.072*H-dy));k=mix(k,B,COP(0.035*H-dy));}}
- if(!br&&length(vec2(X,c.z+0.03))<0.108&&h1742.w>0.5){float q=(th+PI)/(2.0*PI)*48.0-0.5,f=floor(q);int i=int(mod(f,48.0)),j=int(mod(f+1.0,48.0));float tp=mix(tp1742[i],tp1742[j],q-f);k=mix(k,k1742[2],COP(c.y-tp+0.022));}
+ if(!br&&length(vec2(X,c.z+0.03))<${_NO1835?'0.108':'0.16'}&&h1742.w>0.5){float q=(th+PI)/(2.0*PI)*48.0-0.5,f=floor(q);int i=int(mod(f,48.0)),j=int(mod(f+1.0,48.0));
+  ${_NO1835?'k=mix(k,k1742[2],COP(c.y-mix(tp1742[i].y,tp1742[j].y,q-f)+0.022));':'vec3 p=vec3(X,c.y,c.z),a=tp1742[i],b=tp1742[j];k=mix(k,k1742[2],COP(0.021-min(seg1835(p,a,b),min(seg1835(p,tp1742[int(mod(f+47.0,48.0))],a),seg1835(p,b,tp1742[int(mod(f+2.0,48.0))])))));'}}
  if(br)k=mix(k,k1742[3],COP(0.86*ax-0.51*c.y+0.394));return k;}
 `;
 /* il profilo della scollatura: la quota piu' alta della maglia per ogni angolo attorno al collo, lungo i lati dei triangoli (i vertici del corpo leggero sono radi) */
-const _PRF1742=new WeakMap();function _profilo1742(geom,m){let t=_PRF1742.get(geom);if(t)return t;t=new Array(48).fill(-1);const P=geom.attributes.position,I=geom.index,n=I?I.count:P.count,q=i=>I?I.getX(i):i;
-  for(let e=0;e<n;e+=3)for(let k=0;k<3;k++){const a=q(e+k),b=q(e+(k+1)%3);if(Math.max(P.getY(a),P.getY(b))<1.3)continue;for(let j=0;j<=8;j++){const f=j/8,x=P.getX(a)*(1-f)+P.getX(b)*f-m.cx;if(Math.abs(x)>m.arm)continue;const z=P.getZ(a)*(1-f)+P.getZ(b)*f-m.cz,y=P.getY(a)*(1-f)+P.getY(b)*f,i=Math.max(0,Math.min(47,Math.floor((Math.atan2(x,z)+Math.PI)/(2*Math.PI)*48)));if(y>t[i])t[i]=y;}}
-  t=t.map((v,i)=>v>0?v:Math.max(t[(i+1)%48],t[(i+47)%48],1.45));/* [giro 1795 PO-2022] il bordo basso della fascia seguiva i dentini della maglia: profilo ammorbidito */if(!(typeof window!=='undefined'&&window.__CPM_NO_G1795))for(let q=0;q<4;q++)t=t.map((v,i)=>(t[(i+47)%48]+2*v+t[(i+1)%48])/4);_PRF1742.set(geom,t);return t;}
+const _PRF1742=new WeakMap();function _profilo1742(geom,m){let t=_PRF1742.get(geom);if(t)return t;t=new Array(48).fill(-1);let tx=new Array(48).fill(0),tz=new Array(48).fill(0);const P=geom.attributes.position,I=geom.index,n=I?I.count:P.count,q=i=>I?I.getX(i):i;
+  for(let e=0;e<n;e+=3)for(let k=0;k<3;k++){const a=q(e+k),b=q(e+(k+1)%3);if(Math.max(P.getY(a),P.getY(b))<1.3)continue;for(let j=0;j<=8;j++){const f=j/8,x=P.getX(a)*(1-f)+P.getX(b)*f-m.cx;if(Math.abs(x)>m.arm)continue;const z=P.getZ(a)*(1-f)+P.getZ(b)*f-m.cz,y=P.getY(a)*(1-f)+P.getY(b)*f,i=Math.max(0,Math.min(47,Math.floor((Math.atan2(x,z)+Math.PI)/(2*Math.PI)*48)));if(y>t[i]){t[i]=y;tx[i]=x;tz[i]=z+m.cz;}}}
+  {const v0=t.slice();for(let i=0;i<48;i++)if(!(v0[i]>0)){const a=(i+47)%48,b=(i+1)%48,k=v0[a]>v0[b]?a:b;tx[i]=tx[k];tz[i]=tz[k];}}
+  t=t.map((v,i)=>v>0?v:Math.max(t[(i+1)%48],t[(i+47)%48],1.45));/* [giro 1795 PO-2022] il bordo basso della fascia seguiva i dentini della maglia: profilo ammorbidito */if(!(typeof window!=='undefined'&&window.__CPM_NO_G1795))for(let q=0;q<4;q++){const l=A=>A.map((v,i)=>(A[(i+47)%48]+2*v+A[(i+1)%48])/4);t=l(t);tx=l(tx);tz=l(tz);}
+  const u=[];for(let i=0;i<48;i++)u.push(tx[i],t[i],tz[i]);_PRF1742.set(geom,u);return u;}
 function _scritte1742(num,nome,spons){const W=256,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,W,W);
   x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
   /* cy: riga di mezzo; h: altezza del carattere in punti; sx: punti per unita' in largo rispetto all'alto; mx: larghezza massima; b: bordo */
