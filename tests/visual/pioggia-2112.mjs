@@ -16,7 +16,7 @@ try {
   for (const wfx of ['rain', 'snow']) {
     const page = await b.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }); await installCdnRoutes(page);
     await page.addInitScript(o => {
-      window.__CPM_GLB = true; window.__CPM_TOD = 'night'; window.__CPM_WFX458 = o.wfx; if (o.rosso) window.__CPM_NO_G2112T = 1;
+      window.__CPM_GLB = true; window.__CPM_TOD = 'night'; window.__CPM_WFX458 = o.wfx; window.__CPM_NO_G1706 = 1; /* [giro 1706] qui si giudicano i punti del pezzo 21 (neve, e pioggia quando il 1706 e' spento); la pioggia nuova la giudica pioggia-1706 */ if (o.rosso) window.__CPM_NO_G2112T = 1;
       window.__RT = [];
       const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer || T.WebGLRenderer.__v) return; clearInterval(iv); const R = T.WebGLRenderer;
         const W = function (...a) { const r = new R(...a); const pr = r.render.bind(r); r.render = (s, c) => { if (s && s.isScene && c && c.isPerspectiveCamera) { window.__S = s; window.__C = c; const t0 = performance.now(); const x = pr(s, c); if (window.__RT.length < 400) window.__RT.push(performance.now() - t0); return x; } return pr(s, c); }; return r; };

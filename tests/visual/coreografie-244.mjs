@@ -56,11 +56,11 @@ const LEGGI = () => { const T = window.__CPM3D; if (!T) return null; const out =
   return out; };
 const FOTO = () => { const T = window.__CPM3D; if (!T) return null; const c = T.camera, p0 = c.position.clone(), q0 = c.quaternion.clone(), f0 = c.fov;
   let sx = 60; T.scene.traverse(o => { if (o.userData && o.userData.coreo206 === 'casa' && o.isMesh) { o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox; sx = Math.max(sx, (bb.min.x + bb.max.x) / 2 + o.position.x); } });
-  c.position.set(sx - 96, 19, 0); c.fov = 60; c.updateProjectionMatrix(); c.lookAt(sx, 8, 0); T.renderer.render(T.scene, c); const u = T.renderer.domElement.toDataURL('image/jpeg', 0.82);
+  const Z = window.__ZOOM244 | 0; c.position.set(sx - (Z ? 62 : 96), Z ? 9 : 19, Z ? 6 : 0); c.fov = Z ? 52 : 60; c.updateProjectionMatrix(); c.lookAt(sx, 8, 0); T.renderer.render(T.scene, c); const u = T.renderer.domElement.toDataURL('image/jpeg', 0.82);
   c.position.copy(p0); c.quaternion.copy(q0); c.fov = f0; c.updateProjectionMatrix(); return u; };
 async function ingresso(ctx, P, { rosso = false, forza = null, cpu = 1, vw = 375, vh = 667, fps = false, foto = true } = {}) {
   const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(o => { window.__CPM_PRESENT = 1; window.__CPM_WALKTEST74 = 1; window.__CPM_GLB = true; window.__CPM_TOD = 'night'; if (o.tipo && o.tipo !== 'finale') window.__CPM_TIPO206 = o.tipo; if (o.r) window.__CPM_NO_G244 = true; if (o.forza) window.__CPM_FORZA244 = o.forza; localStorage.setItem('cpm-v3', JSON.stringify(o.s)); }, { s: P.save, r: rosso, tipo: P.tipo, forza });
+  await page.addInitScript(o => { window.__CPM_PRESENT = 1; if (o.zoom) window.__ZOOM244 = 1; for (const f of o.no) window[f] = 1; window.__CPM_WALKTEST74 = 1; window.__CPM_GLB = true; window.__CPM_TOD = 'night'; if (o.tipo && o.tipo !== 'finale') window.__CPM_TIPO206 = o.tipo; if (o.r) window.__CPM_NO_G244 = true; if (o.forza) window.__CPM_FORZA244 = o.forza; localStorage.setItem('cpm-v3', JSON.stringify(o.s)); }, { s: P.save, r: rosso, tipo: P.tipo, forza, zoom: !!process.env.CPM_ZOOM, no: (process.env.CPM_NO || '').split(',').filter(Boolean) });
   const out = { i: P.i, tipo: P.tipo, casa: P.casa, stagione: P.stagione, avv: P.avv, rosso };
   try {
     if (cpu > 1) { const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu }); }
@@ -96,8 +96,8 @@ async function ingresso(ctx, P, { rosso = false, forza = null, cpu = 1, vw = 375
   } catch (e) { out.errore = String(e.message).slice(0, 200); }
   out.errori = errs.slice(0, 3); await page.close();
   console.log(JSON.stringify({ ...out, a: undefined, b: undefined })); return out; }
-/* CPM_CATALOGO=1: una foto per coreografia del catalogo (forzata dal banco di prova), stessa partita; CPM_CATALOGO=id1,id2 solo quelle. Non giudica. */
-if (process.env.CPM_CATALOGO) { const c0 = await b.newContext({ viewport: { width: 375, height: 667 }, serviceWorkers: 'block', isMobile: true, hasTouch: true, deviceScaleFactor: 1 }); await installCdnRoutes(c0);
+/* CPM_CATALOGO=1: una foto per coreografia del catalogo (forzata dal banco di prova), stessa partita; CPM_CATALOGO=id1,id2 solo quelle; CPM_ZOOM=1 da vicino; CPM_NO=__CPM_NO_X,... interruttori; CPM_DSF=2 piu' definite. Non giudica. */
+if (process.env.CPM_CATALOGO) { const c0 = await b.newContext({ viewport: { width: 375, height: 667 }, serviceWorkers: 'block', isMobile: true, hasTouch: true, deviceScaleFactor: +(process.env.CPM_DSF || 1) }); await installCdnRoutes(c0);
   const IDS = process.env.CPM_CATALOGO === '1' ? ['croce', 'pali', 'scacchi', 'diagonali', 'raggi', 'sigla', 'stemma', 'scritta', 'gira', 'scorre', 'bandieroni', 'srotola'] : process.env.CPM_CATALOGO.split(',');
   const tp = process.env.CPM_TIPO || 'big'; let k = 0; for (const id of IDS) { const P = partita(tp === 'finale' ? 5 : tp === 'derby' ? 6 : 0); P.i = k++; P.tipo = tp === 'finale' ? 'finale' : tp; const r = await ingresso(c0, { ...P, nomeFoto: `${TAG}-catalogo-${id}-${tp}` }, { forza: id }); }
   await c0.close(); await b.close(); srv.close(); process.exit(0); }

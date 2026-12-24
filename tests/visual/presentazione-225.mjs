@@ -35,6 +35,8 @@ const LIM = { gomitoMin: 40, elevMax: 150, fuoriMax: 25, polsoMax: 70, latoMin: 
      dalla posa a riposo e ritorno) dentro i limiti di velocita' del giro 225.
    NON si applicano alla clip a peso pieno (decisione PO: ampiezza e velocita' del braccio): polso <= 70, omero <= 150, velocita' 350/530.
    Il gesto di «clap twice hand up»: almeno BATTITI_2 battiti e tutte e due le mani ad almeno ALTE_Q sopra le spalle per almeno ALTE_S. */
+/* [giro 1618 · PO-1845] l'applauso di «clapping hands up» si fa davanti al petto (prima le mani coprivano la bocca): vale dal petto in su, 25 cm sotto le spalle. Dal petto alla faccia lo giudica applauso-1618 */
+const PETTO_Q = -0.25;
 const CLIP_A = 'rohr-clapping-hands-up', CLIP_B = 'rohr-clap-twice-hand-up', PIANO_MAX = 25, LENTO = 0.125, SALTO_MAX = 15, SALTO_PROVA = 30, BATTITI_2 = 2, ALTE_Q = 0.25, ALTE_S = 0.35;
 /* soglie fissate DOPO la misura (rapporto giro 256): scarto dal piano — «clapping hands up» 12,6 a sinistra e 7,4 a destra, «clap twice hand up» risolta 1,3,
    grezza 53,7 / 38,8: il limite e' lo stesso numero della cerniera del giro 225 (25 gradi) · salti al rallentatore — «clapping hands up» 7,9-11,5 gradi, «clap twice hand up» risolta 9,0, grezza 9,9: e' un salto
@@ -113,10 +115,10 @@ function giudicaSerie(S) { const o = { campioni: S.length }; if (S.length < 40) 
     while (j + 1 < k && (B[k].t || 0) - (B[j + 1].t || 0) >= FIN) j++; const dw = (B[k].t || 0) - (B[j].t || 0); if (!(dw >= FIN) || dw > 0.3) continue;
     vU = Math.max(vU, ang(B[k].br.dU, B[j].br.dU) / dw); vF = Math.max(vF, ang(B[k].br.dF, B[j].br.dF) / dw); }
   o.grezzo = B.map(s => [+(s.t || 0).toFixed(3), +s.w.toFixed(2), s.br.dU, s.br.dF]);
-  const su = B.filter(s => s.br.manoSu >= 0), sal = B.filter(s => s.w >= 0.5),/* la cerniera si giudica a saluto in corso: a riposo la posa e' quella del giro 192 */ mm = (f, A) => A.length ? [+Math.min(...A.map(f)).toFixed(1), +Math.max(...A.map(f)).toFixed(1)] : null;
+  const su = B.some(s => s.br.manoSu >= 0) ? B.filter(s => s.br.manoSu >= 0) : B.filter(s => s.br.manoSu >= PETTO_Q), sal = B.filter(s => s.w >= 0.5),/* la cerniera si giudica a saluto in corso: a riposo la posa e' quella del giro 192 */ mm = (f, A) => A.length ? [+Math.min(...A.map(f)).toFixed(1), +Math.max(...A.map(f)).toFixed(1)] : null;
   o.braccio = { campioni: B.length, sopra: +sopra.toFixed(2), gomito: mm(s => s.br.gomito, B), elev: mm(s => s.br.elev, B), fuori: mm(s => s.br.fuori == null ? -1 : s.br.fuori, sal), fuoriRiposo: mm(s => s.br.fuori == null ? -1 : s.br.fuori, B.filter(s => s.w < 0.05)), polso: mm(s => s.br.polso, su), lato: mm(s => s.br.manoLato * 100, B), busto: mm(s => s.br.busto * 100, B), velOmero: +vU.toFixed(0), velAvambraccio: +vF.toFixed(0), manoSuMax: +Math.max(...B.map(s => s.br.manoSu)).toFixed(3), fineManoSu: B.length ? B[B.length - 1].br.manoSu : null };
   /* [giro 240 · PO-499] le DUE braccia (misuraSaluto240): distanza fra i palmi, mani e gomiti dal busto e dalla testa, quota delle mani sulle spalle, battiti dell'applauso */
-  const M = S.filter(s => s.mn && s.w >= 0.5); if (M.length > 5) { let alte = 0, batt = 0; for (let k = 1; k < M.length; k++) { const dt = (M[k].t || 0) - (M[k - 1].t || 0); if (dt > 0 && dt < 0.3 && M[k].mn.su_l >= 0 && M[k].mn.su_r >= 0) alte += dt; }
+  const M = S.filter(s => s.mn && s.w >= 0.5); if (M.length > 5) { let alte = 0, batt = 0; for (let k = 1; k < M.length; k++) { const dt = (M[k].t || 0) - (M[k - 1].t || 0); if (dt > 0 && dt < 0.3 && M[k].mn.su_l >= PETTO_Q && M[k].mn.su_r >= PETTO_Q) alte += dt; }
     for (let k = 1; k + 1 < M.length; k++) if (M[k].mn.mani <= BATTITO && M[k].mn.mani <= M[k - 1].mn.mani && M[k].mn.mani < M[k + 1].mn.mani) batt++;
     const mn = f => +Math.min(...M.map(f)).toFixed(3); o.due = { campioni: M.length, mani: mn(s => s.mn.mani), busto: mn(s => Math.min(s.mn.busto_l, s.mn.busto_r)), testa: mn(s => Math.min(s.mn.testa_l, s.mn.testa_r)), alte: +alte.toFixed(2), battiti: batt, lato: mn(s => s.br ? s.br.manoLato : 9) };
     /* [giro 256] braccia in alto: tempo di scena con tutte e due le mani ad almeno ALTE_Q sopra le spalle */
@@ -178,7 +180,7 @@ function difettiClip256(V, nome, senzaLento) { const d = [], add = x => d.push(n
   else if (!(Lr.salti.passi >= 400)) add(`non giudicato: salti misurati su ${Lr.salti.passi} passi`);
   else if (!(Lr.salti.max <= SALTO_MAX)) add(`salto fra due fotogrammi: ${Lr.salti.osso} a ${Lr.salti.t} s, ${Lr.salti.max} gradi piu' dei fotogrammi vicini (limite ${SALTO_MAX})`);
   if (!(C.vel.rampaOmero <= LIM.velOmeroMax && C.vel.rampaAvambraccio <= LIM.velAvambraccioMax)) add(`scatto nella rampa — omero ${C.vel.rampaOmero} gradi/s (limite ${LIM.velOmeroMax}), avambraccio ${C.vel.rampaAvambraccio} gradi/s (limite ${LIM.velAvambraccioMax})`);
-  if (K.nome === CLIP_A) { if (!(Q.alte >= SALUTO_S)) add(`mani all'altezza delle spalle o sopra per ${Q.alte} s < ${SALUTO_S}`); if (!(Q.battiti >= BATTITI_MIN)) add(`battiti dell'applauso ${Q.battiti} < ${BATTITI_MIN}`); }
+  if (K.nome === CLIP_A) { if (!(Q.alte >= SALUTO_S)) add(`mani dal petto in su per ${Q.alte} s < ${SALUTO_S}`); if (!(Q.battiti >= BATTITI_MIN)) add(`battiti dell'applauso ${Q.battiti} < ${BATTITI_MIN}`); }
   else if (K.nome === CLIP_B) { if (!(Q.battiti >= BATTITI_2)) add(`battiti ${Q.battiti} < ${BATTITI_2}`); if (!(Q.inAlto >= ALTE_S)) add(`braccia in alto (mani a ${ALTE_Q} sopra le spalle) per ${Q.inAlto} s < ${ALTE_S}`); }
   else add('clip non prevista: ' + K.nome);
   return d; }
@@ -205,7 +207,7 @@ function difetti(R, verde, soloD) { const d = [], T = R.tel || {}, add = x => d.
        incontrano al centro). Per la clip si giudica l'applauso: tutte e due le mani all'altezza delle spalle o sopra per SALUTO_S, almeno BATTITI_MIN battiti,
        e NESSUNA COMPENETRAZIONE: palmi mai piu' vicini di MANI_MIN, mano destra sempre dal suo lato, mani e gomiti fuori dal busto e dalla testa. */
     if (verde) { if (!K || !/^rohr-/.test(K.nome || '') || !(K.ossa >= 30)) add('D: il saluto non e\' la clip Rohr (' + JSON.stringify(K) + ')');
-      if (!Q) add('D: non giudicato (misura delle due braccia)'); else { if (!(Q.alte >= SALUTO_S)) add(`D: mani all'altezza delle spalle o sopra per ${Q.alte} s < ${SALUTO_S}`); if (!(Q.battiti >= BATTITI_MIN)) add(`D: battiti dell'applauso ${Q.battiti} < ${BATTITI_MIN}`);
+      if (!Q) add('D: non giudicato (misura delle due braccia)'); else { if (!(Q.alte >= SALUTO_S)) add(`D: mani dal petto in su per ${Q.alte} s < ${SALUTO_S}`); if (!(Q.battiti >= BATTITI_MIN)) add(`D: battiti dell'applauso ${Q.battiti} < ${BATTITI_MIN}`);
         if (!(Q.mani >= MANI_MIN)) add(`D: le mani si compenetrano (palmi a ${Q.mani} < ${MANI_MIN})`); if (!(Q.lato >= LATO_CLIP)) add(`D: la mano destra passa il piano mediano del corpo (${Q.lato})`);
         if (!(Q.busto >= LIM.bustoMin)) add(`D: braccia dentro il busto (${Q.busto} dall'asse)`); if (!(Q.testa >= TESTA_MIN)) add(`D: mani o gomiti dentro la testa (${Q.testa})`); } }
     else { if (K) add('D: nel rosso la clip e\' ancora attiva (' + JSON.stringify(K) + ')'); if (!(B.sopra >= SALUTO_S)) add(`D: mano sopra la spalla (${SALUTO_MANO}) per ${B.sopra} s < ${SALUTO_S}`); }

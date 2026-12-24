@@ -31,7 +31,7 @@ const srv = await M.startServer(); const port = srv.address().port; const browse
 async function braccio(rosso) {
   const vp = { width: VW, height: VH }, tag = `guardiano-${rosso ? rosso.replace(/^__CPM_/, '') : 'verde'}-${VW}x${VH}`; const S = [];
   S.push(...await M.scenaPartita(browser, port, vp, rosso, tag)); S.push(...await M.scenaIntro(browser, port, vp, rosso, tag)); S.push(...await M.scenaPresentazione(browser, port, vp, rosso, tag)); S.push(...await M.scenaPanchina(browser, port, vp, rosso, tag));
-  const ko = [], tutti571 = S.filter(x => !x.errore && x.H && x.chi !== 'trofeo'), ok = tutti571.filter(x => !x.q571), r3 = x => +x.toFixed(3);
+  const ko = [], tutti571 = S.filter(x => !x.errore && x.H && x.chi !== 'trofeo' && !(x.scena === 'panchina' && x.se >= 1)/* [giro 1715 PO-1942] dalla panchina si giudica da fermo (primo secondo): poi corre, e le soglie qui sotto valgono per corpi in piedi */), ok = tutti571.filter(x => !x.q571), r3 = x => +x.toFixed(3);
   S.filter(x => x.errore).forEach(x => ko.push('non giudicato: ' + x.errore));
   const fuori = (k, [a, b], nome) => { const L = ok.filter(x => !(x[k] >= a && x[k] <= b)); if (L.length) ko.push(`${nome} fuori da [${a}, ${b}] su ${L.length} campioni: ` + [...new Set(L.map(x => `${x.scena}/${x.chi} ${x[k]}`))].slice(0, 6).join(' · ')); };
   fuori('SjAj', SJAJ, 'spalle/anche'); fuori('SjH', SJH, 'spalle/statura'); fuori('manoH', MANO, 'mano/statura'); fuori('uaH', UA, 'omero/statura'); fuori('faH', FA, 'avambraccio/statura');

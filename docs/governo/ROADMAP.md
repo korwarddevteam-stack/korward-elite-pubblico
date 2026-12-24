@@ -32,6 +32,14 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 24/12 | 7.999.674 giri 1596, 1569, 1683, 1707, 1714-1715, 1746-1748 | gate completo verde su 15015804 |
+| 24/12 | 7.999.673 giri 1568, 1626-1627, 1680-1682 (mani del portiere), 1705-1706 (luce, pioggia), 1713, 1744-1745 (piedi, scarpini), 1755-1757 (parata, alberi, gala) | gate completo verde su cf6770ed |
+| 24/12 | 7.999.672 giri 1595, 1566-1567, 1623-1625, 1700-1704 (highlights dell'eroe), 1711, 1736-1738 (tifo), 1742-1743 (maglie, pallone), 1752-1754 (spogliatoio, infermeria, ufficio) | gate completo verde su 29eba4cc |
+| 24/12 | 7.999.671 giri 1640, 1594, 1667-1669, 1780-1781, 1730-1735 (tifosi), 1740-1741 (pelle, stoffa), 1750-1751 (coppe, sala stampa), 1711-1712, sonde 1325/1245/1527/salta-163 | gate completo verde su 49f27335 |
+| 24/12 | 7.999.670 giri 1579 (tasto della chiamata), 1665 (accenti e nomi), 1666 (avvisi vecchi), 1673-1674 (cielo, cartelloni), 1506 (esultanza lenta), 1565 (pallone sul crossatore), 1631-1633 (budget grafico, qualita' adattiva) | gate completo verde su 436a549c |
+| 23/12 | 7.999.669 giri 1578 (pannelli ufficio/infermeria/bordo campo), 1593 (contrasto perso), 1672 (gradinate), 1588 (sponsor nitido) | gate completo verde su 3a721b34 |
+| 23/12 | 7.999.668 giri 1577 (conferenza stampa non copre la sala 3D), 1586 (orlo maglie), 1617-1619 (firma, applausi, galà), 1710 (eroe seduto), 1670-1671 (folla, prato), 1660/1662/1664 (testi), misure 1553-1554/1609/1661/1663 | gate completo verde su dd29bad8 |
+| 23/12 | 7.999.667 giri 1592 (gomito), 1585 (sponsor sul petto), 1616 (festa), 1575 (testo grande), 1576 (avviso post), 1564 (ingresso dalla panchina), 1623 (portiere), 1605-1608 (testi, presidente) | gate completo verde su 64d6b546 |
 | 23/12 | 7.999.666 giri 1584 (coppa per la base), 1613 (autografi), 1614 (parata pullman), 1615 (colori maglie), 1603-1604 (testi), 1620-1622 (ripartenza dopo rigore, tiro fuori, controlli) | gate completo verde su 7a6072c8 |
 | 23/12 | 7.999.665 giri 1591 (braccia nei cambi di gesto), 1581-1583 (scene fuori partita), 1610-1612 (braccia, corsa, volto), 1563 (finale persa ai rigori), 1602 (primo anno da pro), 1630 (peso modelli) | gate completo verde su 8d88dbd7 |
 | 23/12 | 7.999.664 giri 1590 (disappunto senza mazza), 1562 (rigori a oltranza), 1574 (Indietro nei suggerimenti), 1601 (Primavera e primo anno da pro), controlli | gate completo verde su 2645aa59 |

@@ -1,4 +1,4 @@
-# Braccia nelle altre scene 3D (giri 1610-1615 · PO-1837/1842)
+# Braccia nelle altre scene 3D (giri 1610-1619 · PO-1837/1846, giro 1710 PO-1937)
 
 Richiesta di Antonio, 23/12: «mi raccomando alle scene 3D, al movimento del braccio e relativa posizione umana, in molte scene sembrano controrcersi».
 Scene: ritiro, autografi, parata, festa, spogliatoio (la premiazione e la partita sono di altri thread).
@@ -42,6 +42,111 @@ Strumento: `tests/visual/braccia-passi-1610.mjs`, stesse righe di `braccia-cens-
 - Guardiano `maglia-1615`, rosso `__CPM_NO_G1615`. Foto: `maglia-1615-prima-dopo-412.jpg`.
 - Verdi per 1614-1615: spalla-1614, maglia-1615, pullman-204 (M), braccia-1610 (rosso A ora con entrambi gli interruttori), autografi-1613, spalle-146,
   mappa-unica. Non finito qui per il tempo: braccia-1580 (tre partite).
+
+## Giro 1616 · PO-1843 — Festa nello spogliatoio
+
+- Applausi: eroe, #4 e #5 battevano le mani davanti alla bocca (stesse clip degli autografi). Ora davanti al petto, con una rampa di 0,3 s al cambio di gesto. Letture con le mani in faccia: 44 contro 593-625.
+- Secchio: chi lo porta lo teneva DENTRO la pancia (0,16 m di maglia dentro il cono). La presa passa da 0,3 portate a 0,40 m davanti e 0,27 m di lato: 0,02 m. L'alzata e il getto non cambiano (gavettone-895 verde e rosso come attesi).
+- Interruttore `__CPM_NO_G1616`, guardiano `npm run festa-1616`. Foto: `festa-1616-prima-dopo-412.jpg`.
+
+## Giro 1617 · PO-1844 — Firma: la foto finale (src/16)
+La foto con la sciarpa era così stretta che tagliava eroe, presidente e sciarpa, e i pollici bucavano la stoffa. La camera arretra finché sciarpa e
+teste stanno nel quadro anche sul telefono (sciarpa fino a 0,95 del bordo contro 1,96), i pollici stanno distesi dietro la sciarpa (−1,1 cm contro
++3,4 cm davanti). Guardiano `npm run firma-1617`, rosso `__CPM_NO_G1617`. Foto `firma-1617-prima-dopo-412.jpg`.
+
+## Giro 1618 · PO-1845 — Applausi: viso scoperto e battito che si vede (src/12 `_batte1618`, src/16)
+Nella serata di presentazione chi saluta la tribuna batteva le mani davanti alla bocca, e in tutte le scene il battito era di 4-7 cm: da lontano le mani
+sembravano ferme e in alcune clip non si toccavano mai. Ora l'applauso sta davanti al petto (terzo argomento di `_spalle146`, passato anche da serata e
+mister della parata) e l'apertura si allarga partendo dal punto più stretto degli ultimi battiti, che diventa contatto. Serata: mani sul volto 0 passi su
+60 contro 58, apertura del battito 19,4 cm contro 6,1. Vale anche per autografi e festa. La clip «clap twice hand up» resta a braccia alte.
+Guardiano `npm run applauso-1618`, rosso `__CPM_NO_G1618`. Foto `presentazione-1618-prima-dopo-412.jpg`.
+`presentazione-225` pretendeva le mani sopra le spalle per 1,5 s: ora chiede dal petto in su (−25 cm), perché quella posa era il difetto.
+Controlli: firma-1617, applauso-1618, autografi-1613, festa-1616, firma-1019, firma-1178, serata-261 verdi; presentazione-225 verde sui bracci verde e
+verde256 (bracci rossi non rifatti, oltre il tempo del banco). **spalle-146 rosso** per un solo rilievo, «panchina: nuca 0,005 > 0,005»: al limite, su una
+scena che non passa il terzo argomento; non rifatto sulla base. Non girati: catena completa e partita-vera.
+
+## Giro 1619 · PO-1846 — Galà: i presentatori non sono più statue (src/16 `_posa1619`, `_busta1619`)
+Chi presentava teneva la busta di lato a braccio teso, con le dita che la bucavano, e l'altra mano ferma a mezz'aria; il collega non si muoveva mai, nemmeno
+al vincitore. Ora chi presenta tiene la busta davanti a sé con due mani e la guarda ogni tanto; l'altro aspetta con le mani una sull'altra e al vincitore
+si volta verso il trofeo e applaude. Busta di lato dal petto: 0 larghezze di spalle contro 0,85; polsi di chi applaude da 0,28 a 0,79 contro fermi a 1,29;
+nessuno scatto (3,7 cm al massimo in 1/30 s). Guardiano `npm run gala-1619`, rosso `__CPM_NO_G1619`. Foto `gala-1619-prima-dopo-412.jpg`.
+`_ik1581` ha un argomento facoltativo in più (verso del gomito): senza, i bimbi restano come prima.
+Controlli verdi: gala-1619, gala-1029, gala-1175, gala-3d, gala-presentatori-516, mani-bimbi-1581, mappa-unica. Non girati: catena completa, partita-vera.
+
+## Giro 1710 · PO-1937 · infermeria, fisioterapia e sala stampa: l'eroe seduto
+
+Difetto: l'eroe sul lettino sembrava senza collo, con le spalle enormi e i gomiti larghi. Prima ipotesi (busto piegato in avanti) smentita dalla misura: 2 gradi.
+Causa: la clip porta la testa avanti (collo-testa 51 gradi, il medico in piedi 35), le spalle 16,8 cm sotto la base del collo, le mani in punta di ginocchio.
+Correzione (`_seduto1710`, src/16, una volta sola dopo la clip): collo indietro con lo sguardo invariato, spalle su, mani a meta' coscia sopra la stoffa, gomiti stretti.
+In piu': il cartello «AREA MEDICA» col nome del club era coperto dalla finestra; ora sta sopra ed e' intero.
+
+| | prima | dopo |
+|---|---|---|
+| collo-testa, infermeria / fisioterapia | 51,3 / 54,1 gradi | 32 / 34,6 gradi |
+| spalle sotto la base del collo | 16,8 cm | 12,9 cm |
+| gomiti in fuori | 5,8 cm | 2,8 cm |
+| cartello coperto | 21% | 0 |
+
+Sala stampa (stessa clip, stessa correzione, mani sul tavolo invariate): collo-testa da 43,4 a 23,1 gradi, spalle da 16,8 a 12,9 cm. Verdi anche sala-1187 e dita-sf5.
+Pullman guardato: nessun difetto.
+
+Guardiano `npm run seduto-1710` (verde e rosso `__CPM_NO_G1710`). Verdi: infermeria-1018, infermeria-1183, infermiera-1049, braccia-sf3, mappa-unica, test:logic. Non girati: catena completa, partita-vera.
+
+![sala stampa, prima a sinistra e dopo a destra](sala-stampa-1710-prima-dopo.jpg)
+
+![infermeria e fisioterapia, prima e dopo](infermeria-1710-prima-dopo-412.jpg)
+
+## Giro 1711 · PO-1938 · la coppa in mano (Antonio, 23/12: «l'eroe non ha la coppa in mano»)
+
+Difetto: l'eroe la teneva per il piede, coi pugni sotto la base: 1 dito per mano in contatto, il capitano nessuno, e nel passaggio nessuno dei due la toccava.
+Causa: i manici erano fuori portata (con la coppa sopra la testa il polso arrivava 24 cm sotto) e il controllo misurava il polso, non le dita.
+- Coppe cesellate del giro 1750 con `presa` (`_MAN1711`): stelo piu' corto, conca piu' fonda, manici che scendono dove arrivano le mani. Firma e gala' tengono la forma del 1750.
+- `_tiene1711` / `_impugna1711`: mani sui manici (o dietro il bordo del piatto), dita e pollice chiusi sul tubo vero; capitano, passaggio, eroe, pullman scoperto.
+- Salita sul palco: l'eroe volava dal prato al centro del palco in mezzo secondo. Ora stacco di 0,3 s (quello del giro 204), poi l'alzata intera dal petto a sopra la testa.
+- Piatto sul pullman: oro piu' intenso (saturazione 0,40 -> 0,53).
+
+| | prima | dopo |
+|---|---|---|
+| dita sul trofeo, eroe (sinistra+destra) | 1+1 | 4+4 |
+| dita sul trofeo, capitano | 0+2 | 4+4 |
+| passaggio: qualcuno la stringe | 0 su 23 | 23 su 23 |
+| alzata, braccio piu' veloce in un fotogramma | 157 gradi | 18 gradi |
+| alzata, coppa fra le dita | 0% dei fotogrammi | 100% |
+
+Guardiani `coppa-in-mano-1711` (coppa, europea, scudetto, pullman) e `alzata-passi-1711` (1/30 s per passo). Rosso `__CPM_NO_G1711`.
+Foto: `coppa-1711-*.jpg`.
+
+## Giro 1712 · PO-1939 · l'applauso dei compagni e del capitano
+
+Stessa foto: avambracci incrociati di 15 cm, mani infilate una nell'altra. Ora i palmi si toccano davanti al petto con gli avambracci in salita e mai incrociati (`_applauso1712`). Rosso `__CPM_NO_G1712`.
+
+Controlli ritarati: `trofeo-376`, `premiazione-palco-191`, `passaggio-coppa-137`, `coppa-mani-191`, `alza-1584`, `alzata-trofeo` hanno nel braccio rosso anche `__CPM_NO_G1711` (il difetto di allora si vede solo con la presa di allora); `coppe-1750` misura l'ingombro sui manici nuovi e il trofeo senza corpi davanti. Nessuna soglia abbassata.
+
+## Giro 1713 · PO-1940 · le braccia che si contorcono nella premiazione
+
+A meta' festa (cambio festa/alzata) i compagni tornavano alla posa composta e ripartivano da capo: braccia giu', a T e di nuovo su, 154 gradi in un fotogramma da 1/30 s.
+Il capitano, data la coppa, restava 0,8 s con le braccia tese e vuote.
+- Chi ha cominciato a esultare non ricomincia al momento dopo; il capitano applaude appena la coppa non e' piu' sua.
+- `_fluido1713` (src/12, ultimo a scrivere le braccia): nei 0,6 s dopo un cambio di gesto le ossa del braccio hanno una velocita' massima.
+- Misura: scatto piu' grande 154 -> 31 gradi; braccia vuote 0,80 -> 0,07 s. Guardiano `braccia-premio-1713`, rosso `__CPM_NO_G1713`. Foto `braccia-1713-prima-dopo.jpg` (sopra prima, sotto dopo, 7 fotogrammi).
+- Lezione: col freno sempre acceso i palmi dell'applauso non si toccavano piu' (visto da coppa-in-mano-1711): vale solo dopo il cambio di gesto.
+
+`cerimonie-192` era rosso dopo il giro 1711 per la misura (leggeva il piede della coppa e, sul pullman, il punto d'ancora invece delle mani): ora legge la presa dei manici e le mani dopo la presa; verde, soglie invariate.
+
+## Giro 1714 · PO-1941: finale vinta ai rigori, la coppa non si stacca dalle mani
+
+Provata la finale del Mondiale vera: serie di rigori giocata, poi la premiazione, a passi di 1/30 s.
+- **Presa.** Mentre il capitano alzava la coppa sopra le spalle le dita lasciavano i manici per 6 fotogrammi (0,2 s, coppa circa 10 cm sopra le mani). Causa: il freno del 1713 rallentava omero e gomito nel cambio di impugnatura. Ora si raccorda la presa: il palmo resta sul manico e intorno a quel punto girano mano, gomito, dita e spalla, per 0,35 s (`_cambio1714`, src/12). Fotogrammi senza dita: 0; braccio piu' veloce 28 gradi per fotogramma.
+- **Avversari spaiati.** Dopo i rigori restavano in quadro, soli in mezzo al campo, il portiere avversario e un suo compagno. Nella premiazione con la coppa non si disegnano piu'.
+- **Finale persa ai rigori:** nessuna scena in campo, si passa al risultato («2° posto»): niente da correggere.
+- **Coppa internazionale** (coppe europee, Mondiale, Europeo: stessa scena): 12 s misurati, nessuno scatto.
+- Guardiano `npm run presa-coppa-1714`, rosso `__CPM_NO_G1714` (6 fotogrammi a vuoto). Foto `presa-1714-prima-dopo.jpg`.
+
+## Giro 1715 · PO-1942: con la coppa in alto le spalle non si allargano; nuca in panchina
+
+- **Spalle.** Alzando il trofeo le spalle dell'eroe erano 2,63 volte le anche, contro 2,34-2,41 nelle altre scene. Due cause: la clavicola puntava quasi tutta di lato, e la presa si disfaceva DOPO la clip e la regola delle spalle, che a clip ferma prendeva per posa della clip la spalla gia' spostata. Ora la spalla va su e indietro e la presa si disfa in testa al fotogramma: 2,39 in due prove. Rosso `__CPM_NO_G1715`. Foto `spalle-1715-prima-dopo.jpg`.
+- **Nuca in panchina.** Nessun difetto del corpo: il controllo mescolava i fotogrammi da fermo (nuca -0,004) con quelli di corsa (fino a +0,018, busto inclinato). `spalle-146` ora giudica il primo secondo, da fermo, campionato piu' fitto; soglie invariate. L'ingresso 3D dalla panchina dal giro 1564 non si vede piu' in partita: il banco lo riaccende per misurare il corpo.
+- `spalle-146`: verde senza rilievi, i due rossi cadono.
 
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
