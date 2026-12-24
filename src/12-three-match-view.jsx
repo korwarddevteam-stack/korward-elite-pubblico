@@ -2824,6 +2824,12 @@ const _MASC573=(typeof WeakMap!=='undefined')?new WeakMap():null;/* trama vestit
    alla geometria della maglia (stessa stoffa, stessa luce) si aggiunge un tubo di stoffa per lato: nasce sotto l'orlo della maglia (sezione vera della manica, presa coi raggi
    sui triangoli), lo supera di 3 mm e scende stringendosi fino al polsino, con la riga che continua. Pesi: in alto quelli della manica corta, poi
    quelli del braccio alla stessa quota. Stesso disegno, nessuna chiamata in piu'. Rosso __CPM_NO_G2014. */
+/* [giro 2015 · PO-2242, Antonio 24/12 08:40 «mi raccomando alla naturalezza dei gesti, in particolare delle braccia»] LA PANCHINA STA COME LE PERSONE.
+   Mister e vice in partita erano gli unici in piedi senza le regole delle altre scene: caviglie a mezzo metro e braccia aperte come un pistolero (la
+   clip da fermo cosi' com'e'). Qui: clip, caviglie a 32 cm (_gambeSu1821), braccia che pendono (braccia_SF3), poi la regola delle spalle. I seduti sono
+   un fotogramma fermo: spalle, polsi e sguardo al campo si sistemano una volta, alla nascita (prima guardavano per terra). Rosso __CPM_NO_G2015. */
+function _g2015(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2015);}catch(_e){return true;}}
+function _staff2015(av,dt){const v=av.visualRoot,on=_g2015();if(on)_gambeGiu1821(v);av.mx.update(dt);if(!on)return;try{_gambeSu1821(v,0.32*_scalaCorpo21(),1);braccia_SF3(v,12);}catch(_e){}}
 const _GEO2014=new WeakMap(),_ORIG2014=new WeakMap();/* maglia -> con le maniche; con le maniche -> maglia di partenza */
 function _maniche2014(maglia,braccia,tex,C,riga){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2014)return null;const gm=maglia&&maglia.geometry,g0=gm&&(_ORIG2014.get(gm)||gm),sk=maglia&&maglia.skeleton;if(!g0||!tex||!sk||!g0.index||!g0.attributes.skinIndex||!braccia.length||braccia.some(a=>!a.skeleton||!a.geometry.index||!a.geometry.attributes.skinIndex))return null;
   let M1=_GEO2014.get(g0);if(!M1)_GEO2014.set(g0,M1=new Map());const kk=[tex.uuid,riga||''].concat(braccia.map(a=>a.geometry.uuid)).join('|');if(M1.has(kk))return M1.get(kk);
@@ -5328,7 +5334,7 @@ function ThreeMatchView(props){
           const kit=fig._isCoach?_suit:(fig._home?_homeKit:_awayKit);
           if(_m553){try{visual.userData.chi240={nome:_m553.chiave,ruolo:index%8===6?'mister':'vice',tipo:'mister',salto:_m553.z|0};visual.userData.m553={chi:(fig._home?'casa':'ospiti')+'-'+(index%8===6?'mister':'vice'),chiave:_m553.chiave,n:_m553.fg.n,h:_m553.h};if(!window.__CPM_NO_G622)visual.userData.g412={cm:Math.round(_m553.h*100),kg:null,h:_m553.h,fonte:'statura553'};/* [giro 622 · PO-796 — rosso __CPM_NO_G622] anche lo staff porta il testimone della statura (giro 412): la sua fonte e' statura553 (1,70-1,86 dal seme del nome; la figurina del mister non stampa cm), non il seme «giocatore» del suo nome che misura-412 leggeva (Mister Tarantola: 172 contro 181 dichiarati) */}catch(_e){}}
           _applyHyperBuild(visual,appr);_applyHyperKit(visual,kit,appr);if(_lu1705)_lu1705.prepara(visual,false);if(fig._isCoach&&_g720()&&abitoMister('giacca')==='giacca'){yield 1;_scalda720(visual,0);yield 1;_scalda720(visual,1);yield 1;}/* [giro 720] la giacca in tre pezzi */if(fig._isCoach){if(!(typeof window!=='undefined'&&window.__CPM_NO_G1252))yield* _vesti573g(visual,abitoMister('giacca'),fig._home?_homeKit:_awayKit);else _vesti573(visual,abitoMister('giacca'),fig._home?_homeKit:_awayKit);}/* [mister in tuta] decisione PO 09/12: tuta del club *//* [giro 573] in panchina il mister e il vice in giacca, cravatta del loro club */_applyCgtraderNativeHair(visual,appr);
-          const mx=new THREE.AnimationMixer(visual),pose=mx.clipAction(seated?sitClip:idleClip);pose.play();pose.timeScale=seated?0:1;mx.setTime(seated?(window.__CPM_SITT293!=null?+window.__CPM_SITT293:0):(index%3)*0.2);/* seduti: UN fotogramma fermo della clip (il sit-clap vivo era un applauso/mano in testa) — nessun mixer da aggiornare */
+          const mx=new THREE.AnimationMixer(visual),pose=mx.clipAction(seated?sitClip:idleClip);pose.play();pose.timeScale=seated?0:1;mx.setTime(seated?(window.__CPM_SITT293!=null?+window.__CPM_SITT293:0):_g2015()?idleClip.duration*((index*0.37)%1):(index%3)*0.2);/* seduti: UN fotogramma fermo della clip (il sit-clap vivo era un applauso/mano in testa) — nessun mixer da aggiornare */
           const fb=pat=>{let r=null;visual.traverse(o=>{if(!r&&o.isBone&&pat.test(o.name||''))r=o;});return r;};
           const toeL=fb(/^(?:ball\.l_|ball_l)$/i),toeR=fb(/^(?:ball\.r_|ball_r)$/i),hips=fb(/^pelvis$/i)||fb(/hips/i);
           root.position.set(fig.position.x,0,fig.position.z);root.rotation.y=fig.rotation.y||0;scene.add(root);root.updateMatrixWorld(true);
@@ -5338,7 +5344,7 @@ function ThreeMatchView(props){
           if(seated){/* bacino sulla seduta (0,77) e piedi a terra non combaciano entrambi: il divario si ripartisce a meta' come nei 7.904 */dy=(-toeY+(0.77-hipY))/2;}
           else{dy=-toeY+0.04;}/* in piedi: la punta del piede a 4 cm dal suolo (osso della punta, non la suola) */
           root.position.y=dy;root.updateMatrixWorld(true);
-          if(fig._isCoach)alzaTesta564(visual,root,4);/* [giro 564] sguardo al campo anche prima del primo aggiornamento della clip */
+          if(_g2015()){try{if(!seated)_staff2015({visualRoot:visual,mx},0);_spalle146(_ossa23(visual));if(seated){alzaTesta564(visual,root,4);alzaTesta564(visual,root,4);yield 1;_gambale2012(visual,1);const g=visual.userData.g2012;if(g)g.m.length=0;/* posa ferma: i conti del pantaloncino non servono piu' */yield 1;}}catch(_e){}}if(fig._isCoach)alzaTesta564(visual,root,4);/* [giro 564] sguardo al campo anche prima del primo aggiornamento della clip */
           fig.visible=false;fig._nasc293=false;
           made.push({root,visualRoot:visual,mx,idle:pose,run:null,proc:fig,_hyper:true,_hyperBench:true,_hyperBench293:true,_seated904:seated,_isCoach904:!!fig._isCoach,_home904:!!fig._home,_ph904:fig._ph||index,_seatY904:dy,_footBones904:{toeL,toeR,hips},_cgLod:pkg._cgLod||null,_dt293:0,_inQ293:true});
         }catch(_e){try{console.warn('[CPM-293] corpo panchina fail',_e&&_e.message);}catch(_ee){}}};
@@ -15115,7 +15121,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           for(let _bi=0;_bi<benchGlbAvatars.length;_bi++){const av=benchGlbAvatars[_bi];if(!av||!av.root)continue;
             if(av._hyperBench293){
               if(_fr293){const sp=sr.current._sph293;sp.center.set(av.root.position.x,av.root.position.y+1.0,av.root.position.z);sp.radius=2.4;av._inQ293=sr.current._frs293.intersectsSphere(sp);av.root.visible=av._inQ293;}
-              if(av._seated904)continue;av._dt293+=dt;if(av._inQ293&&(sr.current._fc293+_bi)%3===0){av.mx.update(av._dt293);av._dt293=0;try{_spalle146(_ossa23(av.visualRoot||av.root));}catch(_e146){}/* [giro 146] la regola unica delle spalle anche in panchina */if(av._isCoach904)alzaTesta564(av.visualRoot||av.root,av.root,4);/* [giro 564] lo staff guarda il campo, non a terra */}else if(!av._inQ293)av._dt293=Math.min(av._dt293,0.5);
+              if(av._seated904)continue;av._dt293+=dt;if(av._inQ293&&(sr.current._fc293+_bi)%3===0){_staff2015(av,av._dt293);av._dt293=0;try{_spalle146(_ossa23(av.visualRoot||av.root));}catch(_e146){}/* [giro 146] la regola unica delle spalle anche in panchina */if(av._isCoach904)alzaTesta564(av.visualRoot||av.root,av.root,4);/* [giro 564] lo staff guarda il campo, non a terra */}else if(!av._inQ293)av._dt293=Math.min(av._dt293,0.5);
               continue;}
             if(av.mx)av.mx.update(dt);
             const mine=_gsB2===0?0:((av._home904&&_gsB2>0)||(!av._home904&&_gsB2<0)?1:-1);
