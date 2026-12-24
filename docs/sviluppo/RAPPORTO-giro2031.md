@@ -20,4 +20,7 @@ Non provato sul telefono.
 ## Dopo la prova generale
 - **raccolta-1687 rosso, regressione vera del 2031.** Su un tiro parato da meno di 6 u la respinta finiva a 2,3-2,5 u dal portiere (prima circa 1,0), oltre i 2,3 u della raccolta: restava a guardarla. Causa: il ramo «deflect» tira il pallone verso un punto fisso (x 39), non lo muove la velocita' del rimbalzo. Ora su quei tiri il punto d'arrivo e' 1,6 u davanti al portiere (`_corto2031`) e la deriva di lato e' limitata. Misurato (gi10, 4 scene): pallone a 1,03-1,08 u, in mano dopo 1,40-1,45 s, 4 su 4; col rosso mai.
 - **passi-portiere-1689:** col portiere piu' avanti su gi97 fa pochi passi e il braccio rosso non separava. I due bracci del guardiano girano ora con `__CPM_NO_G2031` (la misura sono i passi, non la distanza dal tiratore). Soglie invariate.
+- **Ambito ristretto:** la distanza vale solo sui tiri su azione (non su piazzati, cross e colpi di testa). Uscita massima 28% (col 35% `tiro-addosso-2031` scendeva a 2,05 u sotto carico).
+- **mani-riflesso-1682:** verde invariato, il braccio rosso scendeva a mediana 0,54 (soglia 0,55): stessa geometria fissata nei due bracci, soglie invariate.
+- **Rossi che ci sono anche senza questi giri** (rifatti con gli interruttori spenti): `portiere-1200` (nessun fotogramma con la parata stretta, coi giri 2027-2031 spenti) e `portiere-252` (gi13: portiere mai avanzato, x 47,4, col 2031 spento).
 

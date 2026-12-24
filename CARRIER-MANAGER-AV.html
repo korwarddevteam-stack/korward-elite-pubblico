@@ -35004,7 +35004,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              MISURATO (gi0, gi10, gi12, tiri dal limite): il portiere aspettava a 7,6-9,6 u dalla linea, l'eroe avanzava di 7 u e al calcio fra i due
              c'erano 0,2-1,5 u. Il pallone non volava: restava a terra davanti al portiere, che lo «prendeva» a mani alte, e gli saltava in mano.
              Ora esce al massimo del 28% della distanza fra l'eroe e la porta (col 35%, a pochi fotogrammi al secondo, al calcio stava ancora arretrando: 2,05 u), e mentre l'eroe avanza per tirare resta ad almeno 5,2 u da lui. */
-          if(gm===awayGkMesh&&isHL&&!P.hlDef&&hero&&P.playerX>=70&&!(typeof window!=='undefined'&&window.__CPM_NO_G2031)){
+          if(gm===awayGkMesh&&isHL&&!P.hlDef&&hero&&P.playerX>=70&&!P.hlSetPiece&&P.hlType!=='header'&&P.hlType!=='cross'/* solo su azione, pallone al piede: punizioni, rigori, cross e colpi di testa restano com'erano */&&!(typeof window!=='undefined'&&window.__CPM_NO_G2031)){
             const _lin31=GOAL_LINE_X-0.8;_gx=Math.max(_gx,Math.min(_lin31,GOAL_LINE_X-0.28*(GOAL_LINE_X-G2X(P.playerX))));
             const _dz31=gm.position.z-hero.position.z;if(isResult&&P.hlType==='shot'&&Math.abs(_dz31)<5.2)_gx=Math.max(_gx,Math.min(_lin31,hero.position.x+Math.sqrt(27.04-_dz31*_dz31)));}
           // 5.49.10: il PORTIERE è freezato come gli altri all'avvio dell'highlight — SNAP in posizione poi FERMO durante la fase di lettura,
