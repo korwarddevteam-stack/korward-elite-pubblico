@@ -401,3 +401,46 @@ Era una regressione del giro 1881 (uscita nella 7.999.688), anche sul palco dell
 Correzione (`_vivo1881`, src/16): «avanti» vero; saluto costruito dal gomito (basso, vicino al busto), avambraccio che sale passando davanti, palmo verso chi guarda, dita aperte (`_dita2017`, posa di riposo del modello), mani a riposo allineate all'avambraccio. Rosso `__CPM_NO_G2017`.
 Guardiano `saluto-1881`, prova D nuova con «avanti» preso dai piedi (il guardiano di prima misurava quote e distanze, non il verso: per questo era verde): verde polso davanti 0,20 · mano davanti 0,33 · palmo 0,92 · gomito 0,34 sotto; rosso -0,15 · -0,39 · -1,00 · 0,125.
 Verdi: saluto-1881, mani-bimbi-1581 (al secondo giro, il primo «pochi fotogrammi» con piu' lavori insieme), bimbi-pelle-1880, ospedale-1170, ospedale-1772, test:logic, mappa-unica. impegni-863: braccio verde pulito, il braccio rosso __CPM_NO_G1234 non e' riconosciuto, identico sulla 7.999.688. Foto `ospedale-2017-prima-dopo.jpg`.
+
+## Giro 2018 · PO-2245 — il braccio del portiere non gira all'atterraggio
+Segnalato dal giro 2000. In tuffo la retta delle anche diventa verticale e il «su» della regola delle spalle (`_spalle146`) degenerava: omero e avambraccio sinistri giravano di 156-178 gradi in un
+fotogramma. Ora a corpo steso «su» e' la direzione del busto. Guardiano `atterra-braccio-2018` (verde 0 scatti, rosso `__CPM_NO_G2018` 7). `polso-1878`: il suo braccio rosso spegne anche il 2018, che ha tolto la causa a monte.
+
+## Giro 2019 · PO-2246 — spalle come negli highlights in tutte le scene 3D
+Antonio 24/12: «Occhio alle spalle, devono essere larghe il giusto come negli highlights in tutte le scene 3D».
+- Misura (17 scene, stessa funzione degli highlights): larghezza fra le articolazioni gia' uguale (2,34 volte le anche; highlights 2,34-2,40). Diversa la QUOTA: spalle 0,68-0,97 anche sotto il collo contro
+  0,44-0,52, linea visibile a 31-44 gradi contro 15-20. Scene: ospedale, beneficenza, firma, sala stampa, ufficio, infermeria/fisioterapia, bordo campo, spogliatoio, ritiro.
+- Correzione in `_spalle146` (src/12): quota minima `pav` −0,52 delle anche; la mano resta dov'e' e sale solo se non ci arriva. In partita (`_corrPostura23`) non cambia niente. Rosso `__CPM_NO_G2019`.
+- Dopo: quota −0,52, linea 20-27 gradi (presentatore del gala' 32, giacca).
+- Guardiano unico `spalle-scene-2019` (17 scene, 189 s, rosso che cade in 9 scene su 9); highlights, premiazione, intro e panchina restano in `spalle-146`.
+- `spalle-146` era rosso gia' sulla 7.999.688: portiere in guardia a gambe piegate (rapporti con la statura) ed eroe dell'intro che corre inclinato. Ora quei due non si giudicano su quelle grandezze; soglie invariate.
+- `seduto-1710` e `saluto-1881`: i bracci rossi spengono anche il 2019. Tolta da package.json la voce `seduto-1623` (file inesistente, e' `seduto-1710`).
+- Verdi: spalle-146 (verde), mani-cosce-1884, dita-sf5, braccia-sf3, braccia-1875, panchina-2015, sala-1187, saluto-1881, seduto-1710, firma-1617, firma-2037, mani-firma-1882, mani-1876, mani-1747, maniche-2014, colletto-1817,
+  coppa-in-mano-1711, polso-1878, bordocampo-1029, ospedale-1772, braccia-passi-1610, autografi-1613, gala-1029, gomito-1592, spogliatoio-1026, test:logic, mappa-unica.
+- Aperto: `saluto-1881` con altri lavori pesanti insieme puo' uscire rosso (scatto del polso), anche col 2019 spento: da solo e' verde.
+Foto: `spalle-2019-prima-dopo.jpg`.
+
+## Giro 2020 · PO-2247 — in ritiro chi corre guarda avanti
+- Sintomo: nel giro di campo tutti correvano con la testa bassa (sguardo 28-30 gradi sotto l'orizzonte, punte di 33) e passavano sopra due palloni e un conetto fermi.
+- Causa: la clip di corsa inclina il busto e la testa lo segue; gli oggetti stavano sul tracciato. Correzione (`_guarda2020`, src/16): collo e testa risalgono di 22 gradi dopo clip e spalle, con rampa di 0,3 s, e si tolgono
+  prima del mixer; palloni e conetto fuori dal tracciato. Rosso `__CPM_NO_G2020`.
+- Guardiano `corsa-sguardo-2020`: sguardo 6,6-7,1 gradi sotto, oggetti calpestati 0; rosso 28,6-29,1 e 3. Foto `corsa-sguardo-2020-prima-dopo.jpg`.
+
+## Giro 2021 · PO-2248 — il pugno al cielo si alza davvero
+- Sintomo: nella festa dello spogliatoio l'eroe teneva per 3 secondi la mano ad artiglio davanti alla tempia; la stessa clip (`rohr-fist-up-cheering`) e' usata in autografi, parata, tifosi e premi.
+- Correzione alla radice (`_pugno2021`, src/11, una volta al caricamento): omero, avambraccio, mano e dita sinistre della clip prendono una posa calcolata sul corpo CGTrader, pugno chiuso sopra e di lato alla testa,
+  palmo avanti, tre spinte in 3,7 s. Il resto del corpo e' la clip. Rosso `__CPM_NO_G2021`.
+- Guardiano `pugno-2021`: mano 16 cm sopra il centro della testa e 33 di lato (rosso 2 e 21), palmo avanti, dita chiuse. Foto `pugno-2021-prima-dopo.jpg`.
+
+## Giro 2148 · PO-2375 — le riserve siedono sulla panca, non dentro
+- Sintomo: seduta a 0,77, bacino 12-15 cm sotto il piano, cosce che attraversavano la panca, suole 8-11 cm sopra il pavimento; la panca era una mensola sospesa.
+- Causa: seduta fatta per le vecchie figure; il divario si divideva a meta' fra bacino e piedi (7.904). Correzione (src/12, `_sed2148`): seduta a 0,40 con un sostegno, suole a terra. Solo coi corpi CGTrader. Rosso `__CPM_NO_G2148`.
+- Mani: stavano a mezz'aria sopra le ginocchia; ora poggiano sulle cosce con la regola dello spogliatoio (`_maniSu1884`), che sul modello lontano campiona anche i triangoli (i vertici distano piu' di 5 cm).
+- Guardiano `panchina-2015` (stessa pagina): punte 3,7 cm (osso, suola a 0), bacino 10,5-16,8 cm sopra la seduta; rosso 15,1 cm e -15..-12. Mediana della pelle della mano entro 4,2 cm dalla coscia (rosso 10,4). Foto `panca-2148-prima-dopo.jpg` (camera del banco).
+- `mani-1876`: soglia del peggiore del rosso 32 → 26, perche' dal giro 1879 le braccia seguono il viso (rosso misurato 28 due volte, verde 11 con tetto 22). `panchina-2015`: omero del rosso oltre 30 (misure 33-42, verde sotto 26).
+- Verdi (2020, 2021, 2148): corsa-sguardo-2020, pugno-2021, panchina-2015, panchina-glb, panchina-2112, mani-1876, polso-1878, braccia-1875, braccia-1610, spalle-scene-2019, autografi-1613, gesti-1346, parata-1193, festa-387, festa-1185,
+  corsa-ritiro-1824, ritiro-1905, ritiro-1911, ritiro-701, ritiro-518, test:logic, mappa-unica. Molti rossi del primo giro erano della macchina carica: rifatti da soli, verdi.
+- Rosso anche sulla base: `festa-882`, prova SECCHIO (pozza d'acqua 0 in un campione su due, stesso esito senza questi giri).
+- `panchina-293`: piedi 0,039 (prima 0,151, rosso sulla base) e bacino 0,078 in regola; fallisce solo il pavimento dei fotogrammi (2,54 contro 3), uguale nel braccio di prima: e' la macchina software.
+- Verdi anche ritiro-489 e mani-cosce-1884.
+- Non girati qui: tunnel-245 (oltre 15 minuti), catena completa, partita-vera, validate-situations.

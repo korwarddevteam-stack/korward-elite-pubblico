@@ -2,7 +2,7 @@
 /* [giro 2111 · PO-2338 «migliora tutti i dettagli 3D»] GUARDIANO: I CAPELLI CORTI E LISCI SONO FILI, NON VELLUTO A CHIAZZE (banco teste-470.html, cottura vera, due bracci, testa da dietro).
    1) fili: sulla chioma della nuca la grana di fianco (attraverso i fili) contro quella lungo i fili, in foto. I fili scendono: attraverso si cambia tinta, lungo no. Le chiazze valgono circa 1.
    2) cucitura: quota dei punti appena fuori dalle isole della trama dove la copertura della chioma cade di oltre meta' rispetto al vicino (la «cerniera» rossiccia dalla cima alla nuca).
-   3) lontano (testa piccola in quadro): le due foto sono quasi uguali, i fili si spengono e non fanno sfarfallio. «Non giudicato» (teste non cotte, pochi punti, errori) = rosso. */
+   3) lontano (testa piccola in quadro): le due foto delle teste lisce sono quasi uguali (i riccioli arrivano a pezzi dopo la testa: non si confrontano), i fili si spengono e non fanno sfarfallio. «Non giudicato» (teste non cotte, pochi punti, errori) = rosso. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes } = await import('./lib/harness.mjs');
@@ -28,7 +28,7 @@ const [V, R] = await Promise.all([gira(false), gira(true)]); await b.close(); sr
 if (E.CPM_FOGLIO) [V, R].forEach((x, k) => x.out.forEach(o => o.u && fs.writeFileSync(`${E.CPM_FOGLIO}-${o.n}-${k ? 'rosso' : 'verde'}.jpg`, Buffer.from(o.u.split(',')[1], 'base64'))));
 const lisce = o => ['S', 'D', 'W', 'L', 'F', 'K'].includes(o.cls), med = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s[s.length >> 1] : NaN; };
 const uni = o => ({ rap: med(o.filter(lisce).map(x => x.gx / x.gy)), min: Math.min(...o.filter(lisce).map(x => x.gx / x.gy)), orlo: Math.max(...o.filter(x => x.orlo != null).map(x => x.orlo)) }), v = uni(V.out), r = uni(R.out);
-let lon = 0; V.out.forEach((o, k) => { const s = R.out[k]; if (!o.pic || !s.pic) { lon = NaN; return; } let d = 0, m = 0; for (let i = 0; i < o.pic.length; i++) { const e = Math.abs(o.pic[i] - s.pic[i]); if (e > 0) { d += e; m++; } } lon = Math.max(lon, m ? d / m : 0); });
+let lon = 0; V.out.forEach((o, k) => { const s = R.out[k]; if (o.cls && !lisce(o)) return; if (!o.pic || !s.pic) { lon = NaN; return; } let d = 0, m = 0; for (let i = 0; i < o.pic.length; i++) { const e = Math.abs(o.pic[i] - s.pic[i]); if (e > 0) { d += e; m++; } } lon = Math.max(lon, m ? d / m : 0); });
 for (const [t, x] of [['verde', V], ['rosso', R]]) console.log(t, x.out.map(o => `${o.n}${o.cls}:${o.gx}/${o.gy}`).join(' '));
 const dire = u => `fili/chiazze mediana ${u.rap.toFixed(2)} (peggiore ${u.min.toFixed(2)}) · cucitura ${u.orlo} %`;
 console.log(`[fili-2111] ROSSO (__CPM_NO_G2111): ${dire(r)}`); console.log(`[fili-2111] VERDE: ${dire(v)} · da lontano differenza media ${lon.toFixed(2)}`);

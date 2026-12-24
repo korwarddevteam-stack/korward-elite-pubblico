@@ -4,7 +4,7 @@
    attraversava il corpo di chi aveva calciato e, dopo il muro, gli tornava addosso. Ora va verso la porta, si ferma sul piede del difensore e
    rimbalza dal lato opposto. Rosso __CPM_NO_G1855.
    Per scena: ANG = angolo fra il volo e la porta · CORPO = distanza minima pallone-ossa di chi ha tirato, da 0,13 s dopo il calcio a 1,2 s ·
-   PIEDE = piede del difensore dal pallone alla fine del volo.
+   PIEDE = distanza del pallone dal corpo del difensore alla fine del volo (dal giro 1863 tutto il corpo, prima solo il piede).
    VERDE: ANG <= 35 gradi, CORPO >= 0,27 u, PIEDE <= 0,6 u in ogni scena. ROSSO: almeno una scena col pallone dentro il corpo (< 0,2 u).
    Uso: node murato-corpo-1855.mjs · CPM_CASI=9:0,147:2 · CPM_BRACCI=verde,rosso */
 import { startServer, launchBrowser, sleep, apriPartita780 } from './lib/harness.mjs';
@@ -20,8 +20,13 @@ const FOTO = () => {
     const w = [b[0] - e[12], b[1] - e[13], b[2] - e[14]], t = l ? Math.max(0, Math.min(1, (w[0] * d[0] + w[1] * d[1] + w[2] * d[2]) / l)) : 0;
     m = Math.min(m, Math.hypot(w[0] - d[0] * t, w[1] - d[1] * t, w[2] - d[2] * t));
   });
+  /* [giro 1863] il difensore ferma il pallone con piede, gamba o busto: distanza dal corpo intero di un avversario, non dal solo piede */
+  let dif = 9; for (const q of A) { if (!q || !q.root || !q.proc || q.proc._isGk || q.proc._isHero || q.proc._squadra1861 !== 'away' || Math.hypot(b[0] - q.root.position.x, b[2] - q.root.position.z) > 7) continue;
+    q.root.traverse(o => { if (!o.isBone || !o.parent || !o.parent.isBone || /^ik_|finger|thumb|index|middle|ring|pinky|hair|root|twist/i.test(o.name)) return;
+      const e = o.matrixWorld.elements, f = o.parent.matrixWorld.elements, d = [f[12] - e[12], f[13] - e[13], f[14] - e[14]], l = d[0] ** 2 + d[1] ** 2 + d[2] ** 2; if (l > 1.2) return;
+      const w = [b[0] - e[12], b[1] - e[13], b[2] - e[14]], t = l ? Math.max(0, Math.min(1, (w[0] * d[0] + w[1] * d[1] + w[2] * d[2]) / l)) : 0; dif = Math.min(dif, Math.hypot(w[0] - d[0] * t, w[1] - d[1] * t, w[2] - d[2] * t)); }); }
   const P = window.__CPM_P598 || [], voli = P.filter(p => p.act);
-  return { b, m, c: window.__CPM_G1855[0] || null, piede: voli.length ? voli[voli.length - 1].fd : null, fine: P.some(p => !p.act) || P.some(p => p.tocco) };
+  return { b, m, c: window.__CPM_G1855[0] || null, piede: +dif.toFixed(2), fine: P.some(p => !p.act) || P.some(p => p.tocco) };
 };
 async function scena(gi, az, rosso) {
   const b = await launchBrowser();
@@ -35,12 +40,13 @@ async function scena(gi, az, rosso) {
     for (let k = 0; k < 8; k++) { try { await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch { /* l'orologio e' andato avanti: si riprova piu' in la' */ } }
     await page.clock.runFor(1200);
     await page.evaluate(a => { window.__CPM_FROZEN = false; window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_FORCE_KIND = 'blocked'; window.__CPM_P598.length = 0; window.__CPM_G1855.length = 0; window.__CPM_RESOLVE(a); }, az);
-    let via = -1, corpo = 9, imp = null, c = null, piede = null;
+    let via = -1, corpo = 9, imp = null, c = null, piede = null, prima = 9;
     for (let i = 0; i < 260 && (via < 0 || i - via < 37); i++) {
       await page.clock.runFor(33); const f = await page.evaluate(FOTO); if (!f) continue;
       if (via < 0) { if (f.c) { via = i; c = f.c; } continue; }
       if (i - via >= 4) corpo = Math.min(corpo, f.m);
-      if (!imp && f.fine) { imp = f.b; piede = f.piede; }
+      if (!imp && f.fine) { imp = f.b; piede = Math.min(prima, f.piede); }/* il fotogramma dopo il tocco il pallone e' gia' 0,2-0,3 u via: vale il piu' vicino dei due */
+      prima = f.piede;
     }
     if (via < 0 || !imp) return { gi, nonGiud: via < 0 ? 'calcio non visto' : 'fine del volo non vista' };
     const vx = imp[0] - c.sx, vz = imp[2] - c.sz, px = 48.6 - c.sx, pz = Math.max(-3.6, Math.min(3.6, c.sz)) - c.sz;

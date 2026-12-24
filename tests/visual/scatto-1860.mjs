@@ -24,7 +24,7 @@ async function scena(c, rosso) {
     let dopo = 0;
     for (let i = 0; i < 60 && dopo < 17; i++) { await page.clock.runFor(132); if (await page.evaluate(() => window.__CPM_CONT121.length)) dopo++; }
     if (dopo < 17) throw new Error('contatto non visto o passi ' + dopo);
-    const W = await page.evaluate(() => (window.__CPM_G241W || []).filter(w => w.ph === 'hl_result'));
+    const W = await page.evaluate(() => { const T = window.__CPM_G241W || []; let i = T.length; while (i && T[i - 1].ph !== 'hl_result') i--; const f = i; while (i && T[i - 1].ph === 'hl_result') i--; return T.slice(i, f); }); // solo l'esito di questa scena: la partita si apre su una scena di riscaldamento che puo' lasciare un suo fotogramma di hl_result
     if (W.length < 60) throw new Error('campioni della camera ' + W.length);
     o.n = W.length; o.fuori = W.filter(w => !(w.fi && w.ti)).length; o.salto = 0; W.forEach((w, i) => { const p = W[i - 1]; if (p && !p.cut && !w.cut && Math.abs(w.fov - p.fov) > o.salto) { o.salto = Math.abs(w.fov - p.fov); o.ck = w.ck; } });
   } catch (e) { o.err = String(e.message).slice(0, 120); }
