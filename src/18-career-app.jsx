@@ -1268,7 +1268,11 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
        poi resta, piu' vecchio no. Prima non scadeva mai: alla 1ª settimana della stagione 2 usciva «Qualificazioni Europeo · giornata
        4 di 8 (sim): 0–0 vs Turchia · Cap #9» della sosta della settimana 35, dopo la Coppa delle Nazioni d'estate. La settimana prima
        della 1ª e' l'estate della stagione prima (39). Rosso __CPM_NO_G1666. */
-    const _cur1666=notifWkRef.current,_prev1666=(_cur1666%100===1)?_cur1666-100+38:_cur1666-1,_no1666=typeof window!=="undefined"&&window.__CPM_NO_G1666;
+    /* [giro 1668] col cambio di stagione nessun avviso trattenuto passa d'estate: MISURATO (carriera di 4 stagioni) alla 1ª settimana
+       della S4 uscivano «Estate: sei convocato per la Coppa delle Nazioni! … 3 partite prima della nuova stagione» e «Partita importante:
+       scrivi un post», nati alla 39 della S3, a Coppa gia' giocata. Rosso __CPM_NO_G1668. */
+    const _no1668=typeof window!=="undefined"&&window.__CPM_NO_G1668;
+    const _cur1666=notifWkRef.current,_prev1666=(_cur1666%100===1)?(_no1668?_cur1666-100+38:_cur1666):_cur1666-1,_no1666=typeof window!=="undefined"&&window.__CPM_NO_G1666;
     /* [giro 1667] un avviso GIA' a schermo, rimesso in coda perche' si e' aperta una scena, si rivede solo nella stessa settimana.
        MISURATO (carriera vera, misura-racconti-1480 con __CPM_TOAST1667): «Contusione in partita! Stop: 1 settimana.» nato e mostrato
        alla settimana 38, rimesso in coda dalla scena e rivisto alla 39 dopo una gara dell'Europeo giocata senza di te: sembrava un
@@ -1291,6 +1295,9 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const notify=(msg,color=TH.primary,opts)=>{
     const _e={msg,color,prio:!!(opts&&opts.prio),wk:notifWkRef.current,iv247:!!ivAperta247Ref.current};
     if(_CPM_TEST)try{(window.__CPM_NOTIFQ223=window.__CPM_NOTIFQ223||[]).push(String(msg));}catch(_t){}/* [PO-223] solo collaudo: cio' che il gioco ACCODA (sorgente dell'avviso) */
+    /* [giro 1668] un avviso con una chiave sostituisce quelli della stessa chiave ancora in coda: MISURATO (Mondiale, 7 gare nella
+       stessa settimana) «Mondiale: partita 1/3 · ✅. Punti: 3/9» usciva DOPO la finale. Rosso __CPM_NO_G1668. */
+    if(opts&&opts.chiave){_e.chiave=opts.chiave;if(!(typeof window!=="undefined"&&window.__CPM_NO_G1668))notifQRef.current=notifQRef.current.filter(x=>x.chiave!==opts.chiave);}
     if(_e.prio)notifQRef.current.unshift(_e);else notifQRef.current.push(_e);
     /* il cap toglie i piu' VECCHI fra i MINORI: uno splice cieco in testa mangerebbe proprio i prioritari */
     while(notifQRef.current.length>8){const i=notifQRef.current.findIndex(x=>!x.prio);if(i<0)break;notifQRef.current.splice(i,1);}
@@ -5512,7 +5519,7 @@ const getThisWeekMatchday=()=>{
             ...(_qAllDone?(_qQualified?{phase:"group"}:{phase:"done",done:true,eliminated:true,active:false}):{})}};
       });
       /* [giro 1351] i punti sono quelli del girone vero (andata compresa), non solo quelli del ritorno */
-      if(!_qAllDone)setTimeout(()=>notify(`🌍 Qualif. ${_emQ.type||"Euro"}: ${result.won?"✅ Vittoria":"risultato"} · ${(_c440n&&!_no1351())?(((classifica440(_c440n)||[]).find(x=>x.n===_c440n.nation)||{}).pt??_qPts):_qPts}pt · prossima gara qualif.${_qNext723?` alla sosta della settimana ${_qNext723}`:""}`,result.won?TH.success:TH.warning),400);
+      if(!_qAllDone)setTimeout(()=>notify(`🌍 Qualif. ${_emQ.type||"Euro"}: ${result.won?"✅ Vittoria":(typeof window!=="undefined"&&window.__CPM_NO_G1668)?"risultato":result.drew?"Pareggio":"Sconfitta"/* [giro 1668] era «risultato» su un 0-3 */} · ${(_c440n&&!_no1351())?(((classifica440(_c440n)||[]).find(x=>x.n===_c440n.nation)||{}).pt??_qPts):_qPts}pt · prossima gara qualif.${_qNext723?` alla sosta della settimana ${_qNext723}`:""}`,result.won?TH.success:TH.warning),400);
       else if(_qQualified)setTimeout(()=>notify(_g723()?`🌍 QUALIFICATI! ${_emQ.type||"Euro"} — la fase finale si gioca in estate, dopo l'ultima giornata.`:`🌍 QUALIFICATI! ${_emQ.type||"Euro"} — la fase a gironi inizia ORA.`,TH.success),400);
       else setTimeout(()=>notify(_c440n&&_c440n.esito?`😔 Qualificazioni ${_emQ.type||"Euro"}: ${_c440n.esito.pos}ª nel girone, passavano le prime due.`:`😔 Qualificazioni ${_emQ.type||"Euro"}: non qualificati. Prossima volta!`,TH.danger),400);
       setScreen("dashboard");setTab("dashboard");/*[7.95.0] via la 2ª schermata post-partita redondante: il riepilogo ended (ora in stile giornale) e l unico post-partita*/
@@ -5569,13 +5576,13 @@ const getThisWeekMatchday=()=>{
         return{...p,fatigue:clamp((p.fatigue||0)+(result.simulated?0:rng(6,12)),0,100),/* [7.164.0 deferito LIVE-F6b] anche le gare euro/nazionale LIVE costano fatica (prima: semifinale UCL dal vivo = 0; il sim resta senza costo come il sim di lega, design 7.9.0) */...natHistPush(p,{comp:(em.type||"Torneo")+" · "+(EM_KO_LABEL[koPhase]||"KO"),opp:result.opponent,hs:result.homeScore,as:result.awayScore,won:!!result.won,drew:!!result.drew,pen:!!(result.drew&&koWon),goals:result.goals||0,assists:result.assists||0,rating:result.rating,sim:!!result.simulated,...(result.assente1482?{assente:true}:{})}),nationalCaps:(p.nationalCaps||0)+(result.assente1482?0:1),nationalGoals:(p.nationalGoals||0)+(result.goals||0),euroMondiale:{...em,koPhase:nextPhase,koOpponent:finalOpp,koResults:newKOR,champion:isChamp,eliminated:!koWon,done:!nextPhase,phase:nextPhase?"ko":"done",...(nextPhase?{}:{active:false})},worldMemory:newMem,trophies:newTrophies,diary:capDiary([...(p.diary||[]),..._emDiary]),morale:clamp((p.morale||70)+morD,0,100),popularity:clamp((p.popularity||20)+popD,0,100)};
       });
       if(isGrp){
-        if(_emGroupOut)setTimeout(()=>notify(`😔 ${_emCurQ.type||"Torneo"}: eliminato dalla fase a gironi.`,TH.danger),400);
-        else if(_emGroupQualified)setTimeout(()=>notify(`🌍 ${_emCurQ.type||"Torneo"}: qualificato agli Ottavi! (${_emGroupPts} pt)`,TH.success),400);
-        else setTimeout(()=>notify(`🌍 ${_emCurQ.type||"Torneo"}: partita ${_emGroupIdx}/${(_emCurQ.groupOpponents||[]).length||3} · ${result.won?"✅":result.drew?"🤝":"❌"}. Punti: ${_emGroupPts}/${((_emCurQ.groupOpponents||[]).length||3)*3}`,TH.accent),300);
+        if(_emGroupOut)setTimeout(()=>notify(`😔 ${_emCurQ.type||"Torneo"}: eliminato dalla fase a gironi.`,TH.danger,{chiave:"em1668"}),400);
+        else if(_emGroupQualified)setTimeout(()=>notify(`🌍 ${_emCurQ.type||"Torneo"}: qualificato agli Ottavi! (${_emGroupPts} pt)`,TH.success,{chiave:"em1668"}),400);
+        else setTimeout(()=>notify(`🌍 ${_emCurQ.type||"Torneo"}: partita ${_emGroupIdx}/${(_emCurQ.groupOpponents||[]).length||3} · ${result.won?"✅":result.drew?"🤝":"❌"}. Punti: ${_emGroupPts}/${((_emCurQ.groupOpponents||[]).length||3)*3}`,TH.accent,{chiave:"em1668"}),300);
       } else {
-        if(_emIsChamp)setTimeout(()=>notify(`🏆🌍 ${_emCurQ.type||"Torneo"} VINTO! ${player.nation||"Italia"} CAMPIONI!`,"#f59e0b"),400);
-        else if(_emKoAdvanced)setTimeout(()=>notify(_emNextKoLabel==="Finale"?`🌍 ${_emCurQ.type||"Torneo"}: sei in FINALE!`:`🌍 ${_emCurQ.type||"Torneo"}: passa il turno → ${_emNextKoLabel}!`,TH.success),400);
-        else setTimeout(()=>notify(`😔 ${_emCurQ.type||"Torneo"}: eliminato · ${EM_KO_LABEL[_emKoPhase]||"Fase KO"}.`,TH.danger),400);
+        if(_emIsChamp)setTimeout(()=>notify(`🏆🌍 ${_emCurQ.type||"Torneo"} VINTO! ${player.nation||"Italia"} CAMPIONI!`,"#f59e0b",{chiave:"em1668"}),400);
+        else if(_emKoAdvanced)setTimeout(()=>notify(_emNextKoLabel==="Finale"?`🌍 ${_emCurQ.type||"Torneo"}: sei in FINALE!`:`🌍 ${_emCurQ.type||"Torneo"}: passa il turno → ${_emNextKoLabel}!`,TH.success,{chiave:"em1668"}),400);
+        else setTimeout(()=>notify(`😔 ${_emCurQ.type||"Torneo"}: eliminato · ${EM_KO_LABEL[_emKoPhase]||"Fase KO"}.`,TH.danger,{chiave:"em1668"}),400);
       }
       setScreen("dashboard");setTab("dashboard");/*[7.95.0] via la 2ª schermata post-partita redondante: il riepilogo ended (ora in stile giornale) e l unico post-partita*/
       _iv243();
