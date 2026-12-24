@@ -675,6 +675,7 @@
     "ombre-2112": "node ombre-2112.mjs && { CPM_ROSSO=1 node ombre-2112.mjs; test $? -eq 1; }",
     "arbitro-piazzati-2112": "node arbitro-piazzati-2112.mjs && { CPM_ROSSO=1 node arbitro-piazzati-2112.mjs; test $? -eq 1; }",
     "nome-maglia-2112": "node nome-maglia-2112.mjs && { CPM_ROSSO=1 node nome-maglia-2112.mjs; test $? -eq 1; }",
+    "pelle-2175": "node pelle-2175.mjs && { node pelle-2175.mjs --rosso; test $? -eq 1; }",
     "panchina-2107": "node panchina-2107.mjs && { node panchina-2107.mjs --rosso; test $? -eq 1; } && { node panchina-2107.mjs --rosso-contorno; test $? -eq 1; }",
     "panchina-2112": "node panchina-2112.mjs && { CPM_ROSSO=1 CPM_CASI=provino node panchina-2112.mjs; test $? -eq 1; }",
     "led-2112": "node led-2112.mjs && { CPM_ROSSO=1 CPM_CASI=provino node led-2112.mjs; test $? -eq 1; }",
