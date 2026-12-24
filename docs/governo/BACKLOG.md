@@ -484,7 +484,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2317 | 24/12 | giro 2090: ricci a ciocche piene | giro (treno 24/12) | FATTO — su main con la 7.999.690 (24/12) | — | — | — | — |
 | PO-2318 | 24/12 | giro 2091: tuta del mister da vicino: colletto, righe, cerniera | giro (treno 24/12) | FATTO — su main con la 7.999.690 (24/12) | — | — | — | — |
 | PO-2325 | 24/12 | giro 2098: convocazioni dalla forza (scelta di Antonio 24/12 16:50 UTC) | giro (treno 24/12) | FATTO — su main con la 7.999.690 (24/12) | — | — | — | — |
-| PO-2347 | 24/12 | Antonio 24/12 17:16 (con foto): «Si era fermato per un offerta di mercato ma non sono riuscito a consultarla» (offerta non apribile durante «Vai al prossimo momento»), giro 2120 | thread primi 10 minuti | IN CORSA | — | — | — | — |
+| PO-2347 | 24/12 | Antonio 24/12 17:16 (con foto): «Si era fermato per un offerta di mercato ma non sono riuscito a consultarla» (offerta non apribile durante «Vai al prossimo momento»), giro 2120 | thread primi 10 minuti | FATTO — su main con la 7.999.692 (24/12) | — | — | — | — |
 | PO-2121 | 24/12 | giro 1894: nel gol a tre tocchi il terzo uomo attacca l'area | giro (treno 24/12) | FATTO — su main con la 7.999.691 (24/12) | — | — | — | — |
 | PO-2228 | 24/12 | giro 2001: tuffo del portiere: la clip non salta all'arrivo | giro (treno 24/12) | FATTO — su main con la 7.999.691 (24/12) | — | — | — | — |
 | PO-2336 | 24/12 | giro 2109: righe verticali delle maglie dritte da vicino | giro (treno 24/12) | FATTO — su main con la 7.999.691 (24/12) | — | — | — | — |
@@ -492,6 +492,10 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2338 | 24/12 | giro 2111: capelli corti e lisci a fili, tolta la cerniera dietro la testa | giro (treno 24/12) | FATTO — su main con la 7.999.691 (24/12) | — | — | — | — |
 | PO-2341 | 24/12 | giro 2114: tiro da fuori: camera dietro l'eroe con un solo stacco | giro (treno 24/12) | FATTO — su main con la 7.999.691 (24/12) | — | — | — | — |
 | PO-2342 | 24/12 | giro 2115: solo test: quadro-tiro-1804 torna a separare | giro (treno 24/12) | FATTO — su main con la 7.999.691 (24/12) | — | — | — | — |
+| PO-2090 | 24/12 | giro 1863: il tiro murato rimbalza davvero su un difensore | giro (treno 24/12) | FATTO — su main con la 7.999.692 (24/12) | — | — | — | — |
+| PO-2245 | 24/12 | giro 2018: braccio sinistro del portiere all'atterraggio | giro (treno 24/12) | FATTO — su main con la 7.999.692 (24/12) | — | — | — | — |
+| PO-2246 | 24/12 | giro 2019: Antonio 24/12 17:59 «Occhio alle spalle, devono essere larghe il giusto come negli highlights in tutte le scene 3D» | giro (treno 24/12) | FATTO — su main con la 7.999.692 (24/12) | — | — | — | — |
+| PO-2343 | 24/12 | giro 2116: assist da cross lungo: il finale torna sull'eroe | giro (treno 24/12) | FATTO — su main con la 7.999.692 (24/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
