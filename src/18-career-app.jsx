@@ -522,6 +522,7 @@ function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boo
   if(serie>=3)F.push({p:50,e:"🔥",t:serie+" vittorie di fila"});
   R.fatti=F.sort((x,y)=>y.p-x.p).slice(0,3);
   return R;}catch(_e){return null;}}
+function _g2120(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2120);}catch(_e){return true;}}
 /* cosa fare adesso, per ogni motivo di fermata: una riga sola, in parole */
 const AZIONE1243={"partita chiave":"Questa la giochi tu: la trovi qui sotto.","mercato":"C'è una proposta da guardare: decidi tu.","chiamata":"Ti hanno convocato: la partita ti aspetta.",
   "momento importante":"Una scelta che conta: è aperta davanti a te.","intervista":"Ti aspettano per un'intervista.","infortunio":"Ti sei fatto male: guarda lo stato del recupero.",
@@ -529,7 +530,7 @@ const AZIONE1243={"partita chiave":"Questa la giochi tu: la trovi qui sotto.","m
   "nessun progresso":"Qualcosa aspetta una tua risposta.","apertura di stagione":"Si apre la stagione nuova: tocca a te.","fermato da te":"Ti sei fermato tu: riparti quando vuoi.","rinnovo":"Il contratto aspetta una risposta."};
 /* [giro 1243] il riepilogo a schermo: perche' (in evidenza) → la tua squadra → tu → da ricordare → scelte fatte da solo (a un tocco) */
 function _tinta1243(c){try{const h=String(c||"").replace("#","");if(!/^[0-9a-f]{6}$/i.test(h))return null;const v=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255),l=0.2126*v[0]+0.7152*v[1]+0.0722*v[2];return (l>0.06&&l<0.8)?c:null;}catch(_e){return null;}}/* il colore del club solo se si vede sul fondo scuro e non e' quasi bianco */
-function RiepilogoCorsa1243({fn,titolo,clubCol}){const r=fn.rec1243||{};const sq=r.squadra,tu=r.tu,fatti=r.fatti||[];
+function RiepilogoCorsa1243({fn,titolo,clubCol,onApri}){const r=fn.rec1243||{};const sq=r.squadra,tu=r.tu,fatti=r.fatti||[];
   const eb=(t)=><div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.4,textTransform:"uppercase",color:TH.muted}}>{t}</div>;
   const sez={display:"flex",flexDirection:"column",gap:SP.sm,paddingTop:SP.md,borderTop:"1px solid "+TH.cardBorder};
   const chip=(n,l,bg,fg)=>n>0&&<span key={l} className="cpm-num" style={{display:"inline-flex",alignItems:"baseline",gap:4,padding:"4px 10px",borderRadius:RAD.pill,background:bg,color:fg,fontSize:FS.body,fontWeight:FW.bold}}>{n}<span style={{fontSize:FS.caption,fontWeight:FW.semibold}}>{l}</span></span>;
@@ -542,7 +543,10 @@ function RiepilogoCorsa1243({fn,titolo,clubCol}){const r=fn.rec1243||{};const sq
     <div data-cpm="riepilogo1243-perche" style={{display:"flex",flexDirection:"column",gap:4}}>
       {eb("Perché mi sono fermato")}
       <div style={{fontSize:FS.subhead,fontWeight:FW.black,color:TH.text,lineHeight:1.25}}>{titolo}</div>
-      {AZIONE1243[fn.motivo]&&<div style={{fontSize:FS.body,color:TH.muted,lineHeight:1.4}}>{AZIONE1243[fn.motivo]}</div>}
+      {fn.saga2120&&onApri?(<div data-cpm="apri2120" style={{display:"flex",flexDirection:"column",gap:SP.sm}}>{/* [giro 2120 · PO-2347] la proposta si apre da qui: una riga che dice cos'e', un tasto che la apre */}
+        <div style={{fontSize:FS.body,color:TH.muted,lineHeight:1.4}}>{fn.saga2120===2?((fn.club2120||"Un club")+" ha presentato l'offerta ufficiale: decidi tu."):((fn.club2120||"Un club")+" fa sul serio e i giornali ti chiedono del tuo futuro: rispondi tu.")}</div>
+        <Btn data-cpm="apri2120-tasto" v="primary" fw size="lg" onClick={onApri}>{fn.saga2120===2?"📩 Apri l'offerta":"🗞️ Apri la proposta"}</Btn></div>)
+      :AZIONE1243[fn.motivo]&&<div style={{fontSize:FS.body,color:TH.muted,lineHeight:1.4}}>{AZIONE1243[fn.motivo]}</div>}
       {/* [giro 1530 · PO-1757] fermata su una partita che giochi tu (chiave o convocazione): a 412 px il riepilogo spinge la card «Prossima» col tasto GIOCA sotto la piega
           (misurato giocando una carriera nuova: il tasto principale non si vedeva senza scorrere). Un tocco porta alla partita. Rosso __CPM_NO_G1530 */}
       {(fn.motivo==="partita chiave"||fn.motivo==="chiamata")&&!(typeof window!=='undefined'&&window.__CPM_NO_G1530)&&<div style={{marginTop:SP.xs}}><Btn data-cpm="vai-partita1530" v="secondary" fw onClick={()=>{try{const el=document.querySelector('[data-cpm="prossima-v2"]');if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}catch(_e){}}}>⚽ Vai alla partita</Btn></div>}
@@ -2793,9 +2797,18 @@ const getThisWeekMatchday=()=>{
       if(Date.now()-(scenaInArrivo1242.current||0)<1500)return true;
       try{if(document.querySelector('[data-cpm="impegno863"],[data-cpm="infermeria1018"],[data-cpm="autografi883"],[data-cpm="firma1019"]'))return true;}catch(_e){}}
     try{const cs=document.getElementsByTagName('canvas');for(let i=0;i<cs.length;i++){const c=cs[i];if(!c.isConnected)continue;const r=c.getBoundingClientRect();if(r.width>0&&r.height>0)return true;}}catch(_e){}return false;};
+  /* [giro 2120 · PO-2347, foto di Antonio 24/12: la pillola «Salto in pausa · Riparte da solo a fine scena» sulla Home, nessuna scena a
+     schermo, due «Ferma» e la card che dice «Passo alla settimana dopo»] la pillola serve SOLO quando una scena copre la card: si mostra
+     se la scena si vede davvero (il centro della tela non e' coperto da altro); altrimenti la pausa la dice la card, col suo unico «Ferma». */
+  const _scenaVista2120=()=>{try{if(document.querySelector('[data-cpm="impegno863"],[data-cpm="infermeria1018"],[data-cpm="autografi883"],[data-cpm="firma1019"]'))return true;
+    const cs=document.getElementsByTagName('canvas'),W=window.innerWidth,H=window.innerHeight;
+    for(let i=0;i<cs.length;i++){const c=cs[i];if(!c.isConnected)continue;const r=c.getBoundingClientRect();if(!(r.width>0&&r.height>0)||r.bottom<=0||r.top>=H||r.right<=0||r.left>=W)continue;
+      const e=document.elementFromPoint(Math.min(Math.max(r.left+r.width/2,1),W-1),Math.min(Math.max(r.top+r.height/2,1),H-1));if(!e)continue;if(e===c)return true;
+      let a=c.parentElement;while(a&&a!==document.body){if(getComputedStyle(a).position==='fixed')break;a=a.parentElement;}if(a&&a!==document.body&&a.contains(e))return true;}
+  }catch(_e){return true;}return false;};
   useEffect(()=>{if(!saltaTick163||!salta163||salta163.fase!=="corsa")return;
     try{
-      const R=_salta163Ref.current;const _p3d=_scena3dViva();setScena163(_p3d);
+      const R=_salta163Ref.current;const _p3d=_scena3dViva();setScena163(_p3d?((_g2120()&&!_scenaVista2120())?"nascosta":true):false);
       if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=window.__CPM_PAUSA3D=window.__CPM_PAUSA3D||{pausa:0,riprese:0,ultima:false};if(_p3d)W.pausa++;else if(W.ultima)W.riprese++;W.ultima=_p3d;}catch(_e){}}
       if(ferma163Ref.current){const _pul=!weekLiveModal&&!showMatchPrompt&&!coachDecision&&!interviewModal;
         if(_p3d||_pul||Date.now()-ferma163Ref.current>4000){ferma163Ref.current=0;setFermaChiesta163(false);return _saltaStop163("fermato da te");}}
@@ -2821,7 +2834,19 @@ const getThisWeekMatchday=()=>{
        const _card=!!(_sg&&!_sg.delivered&&_sg.season===_sn&&_wk-(_sg.week||1)>=0);
        const _ck=!!(player.agentCheckin&&player.agentCheckin.due&&player.hasAgent);
        const _k=_g1060()?((_card?"saga|"+(_sg.season||_sn)+"|"+(_sg.week||1)+"|"+(_sg.club||""):"")+(_ck?"|agente|"+(player.agentCheckin.s||_sn)+"|"+(player.agentCheckin.w||_wk):"")):(_card?"saga":"")+(_ck?"agente":"")+"|"+_sn+"|"+_wk;/* [giro 1060] una fermata per saga e per controllo, non una a settimana */
-       if((_card||_ck)&&_saltaVisti163.current!==_k){_saltaVisti163.current=_k;return _saltaStop163("mercato",_g1060()?{chi:_card?"saga di mercato":"controllo del procuratore"}:undefined);}}
+       if(_g2120()){/* [giro 2120 · PO-2347, Antonio 24/12 «Si era fermato per un offerta di mercato ma non sono riuscito a consultarla»]
+         misurato sul banco: alla PRIMA puntata della saga («L'indiscrezione», d=0) la corsa si fermava con «Mercato: c'e' una proposta da
+         guardare», ma quella puntata non chiede niente e in «Da decidere» non compare (vedi _sc199ok.saga): nessuna proposta da aprire.
+         E dopo il confronto col procuratore la stessa saga fermava una seconda volta (la chiave univa saga e procuratore). Ora ferma solo
+         la puntata che chiede una scelta (pressing dei media senza risposta, offerta ufficiale), una volta per puntata, e il procuratore ha
+         la sua chiave; l'indiscrezione va nel riepilogo. Rosso __CPM_NO_G2120 = come prima. */
+         const _d=_card?_wk-(_sg.week||1):-1,_ep=_card?((_d===1&&!_sg.tone)?1:(_d>=2?2:0)):0,_base=_card?"saga|"+(_sg.season||_sn)+"|"+(_sg.week||1)+"|"+(_sg.club||""):"";
+         const _ks=_ep?_base+"|"+_ep:"",_ka=_ck?"agente|"+(player.agentCheckin.s||_sn)+"|"+(player.agentCheckin.w||_wk):"",_ki=(_card&&_d===0)?_base+"|ind":"";
+         const V=String(_saltaVisti163.current||""),_nuova=(k)=>!!k&&V.indexOf("#"+k+"#")<0,_nS=_nuova(_ks),_nA=_nuova(_ka);
+         if(_nuova(_ki)){_saltaVisti163.current=(V+"#"+_ki+"#").slice(-800);setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:_sn,w:_wk,txt:"📡 Indiscrezione: "+(_sg.club||"un club")+" ha chiesto di te"}]}:s);}
+         if(_nS||_nA){_saltaVisti163.current=(String(_saltaVisti163.current||"")+"#"+_ks+"#"+_ka+"#").slice(-800);
+           return _saltaStop163("mercato",{chi:_nS?"saga di mercato":"controllo del procuratore",..._nS?{saga2120:_ep,club2120:_sg.club||""}:{}});}}
+       else if((_card||_ck)&&_saltaVisti163.current!==_k){_saltaVisti163.current=_k;return _saltaStop163("mercato",_g1060()?{chi:_card?"saga di mercato":"controllo del procuratore"}:undefined);}}
       if(nationalCallupData)return _saltaStop163("chiamata");
       const _nq=player.nationsCupQueue,_em=player.euroMondiale;
       if(_p3d)return;/* scena 3D in corso: si aspetta la sua fine (le fermate qui sopra valgono comunque) */
@@ -9632,9 +9657,9 @@ const getThisWeekMatchday=()=>{
           </Modal>
       )}
 
-      {_gFerma()&&salta163&&salta163.fase==="corsa"&&(scena163||weekLiveModal||showMatchPrompt||coachDecision||interviewModal||careerMomentModal||milestoneModal)&&(<div data-cpm="salta163-ferma-fisso" style={{position:"fixed",left:SP.lg,right:SP.lg,bottom:"calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",zIndex:10060,display:"flex",justifyContent:"center",pointerEvents:"none"}}>
+      {_gFerma()&&salta163&&salta163.fase==="corsa"&&((scena163&&scena163!=="nascosta")||weekLiveModal||showMatchPrompt||coachDecision||interviewModal||careerMomentModal||milestoneModal)&&(<div data-cpm="salta163-ferma-fisso" style={{position:"fixed",left:SP.lg,right:SP.lg,bottom:"calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",zIndex:10060,display:"flex",justifyContent:"center",pointerEvents:"none"}}>
         {/* [Antonio 15/12 «sembra accavallarsi in maniera non armonica»] niente fondo nero col filo bianco e niente doppione con la card: il tasto fisso c'e' solo dove la card non si vede (scena 3D, finestre) ed e' una pillola del tema (fondo card, filo card, testo del brand, ombra morbida) */}
-        {(scena163&&!(typeof window!=='undefined'&&window.__CPM_NO_G1242))?(/* [giro 1242 · PO-1469, 22/12] sopra una scena 3D la corsa e' IN PAUSA e lo dice: stato a sinistra, «Ferma» piccolo a destra (prima la pillola «Ferma il salto» faceva credere che le settimane scorressero sotto la scena) */
+        {(scena163&&scena163!=="nascosta"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1242))?(/* [giro 1242 · PO-1469, 22/12] sopra una scena 3D la corsa e' IN PAUSA e lo dice: stato a sinistra, «Ferma» piccolo a destra (prima la pillola «Ferma il salto» faceva credere che le settimane scorressero sotto la scena) */
           <div data-cpm="salta1242-pausa" role="status" style={{pointerEvents:"auto",width:"100%",maxWidth:380,minHeight:52,boxSizing:"border-box",display:"flex",alignItems:"center",gap:SP.md,padding:"6px 6px 6px "+SP.lg+"px",borderRadius:RAD.lg,border:"1px solid "+TH.cardBorder,background:TH.card,boxShadow:"0 4px 16px rgba(0,0,0,0.35)"}}>
             <span aria-hidden="true" style={{flex:"0 0 auto",width:28,height:28,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",background:TINTE.tasto,color:TH.brandText,fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1}}>❚❚</span>
             <span style={{flex:"1 1 auto",minWidth:0,display:"flex",flexDirection:"column",lineHeight:1.25}}>
@@ -10897,7 +10922,7 @@ const getThisWeekMatchday=()=>{
               const mh=_mhCorsa1013(st),v=mh.filter(m=>m.won).length,n=mh.filter(m=>!m.won&&m.drew).length,pe=mh.length-v-n,g=mh.reduce((a,m)=>a+(m.goals||0),0);
               const voci=[...mh.map((m,i)=>({k:((m.season||sn)*100+(m.week||0))*10+1,id:"m"+i,m})),...(st.scelte||[]).map((c,i)=>({k:((c.s||sn)*100+(c.w||0))*10+2,id:"c"+i,c}))].sort((a,b)=>a.k-b.k).slice(-4).reverse();
               const _cc=(player.club&&player.club.c)||TH.primary;
-              const adesso=showMatchPrompt?("⚽ In campo contro "+(showMatchPrompt.opponentName||"l'avversario")):coachDecision?"📋 Il mister fa la formazione":weekLiveModal?"📅 Settimana in corso: una scelta da fare":(!player.weekLived?"🏃 Allenamenti della settimana":"➡️ Passo alla settimana dopo");
+              const adesso=(scena163&&_g2120())?"⏸ In pausa per una scena":showMatchPrompt?("⚽ In campo contro "+(showMatchPrompt.opponentName||"l'avversario")):coachDecision?"📋 Il mister fa la formazione":weekLiveModal?"📅 Settimana in corso: una scelta da fare":(!player.weekLived?"🏃 Allenamenti della settimana":"➡️ Passo alla settimana dopo");
               const esito=(m)=>m.won?["V","#4ade80"]:m.drew?["P","#e5e7eb"]:["S","#fca5a5"];
               return(<div data-cpm="salta1013-corsa" data-g1013="corsa" style={{display:"flex",flexDirection:"column",gap:SP.sm,padding:12,borderRadius:RAD.md,background:TH.card,border:"1px solid "+TH.cardBorder}}>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:SP.sm}}>
@@ -10937,7 +10962,7 @@ const getThisWeekMatchday=()=>{
               <Btn data-cpm="salta163-ferma" v="outline" fw size="lg" onClick={_fermaSalto163}>{fermaChiesta163?"Mi fermo a fine settimana…":"Ferma"}</Btn>
             </div>)}
             {fn&&!_corsa&&!_prev&&(<div data-cpm="salta163-riepilogo" data-motivo={fn.motivo} style={(_g1243()&&fn.rec1243!==undefined)?{}:{marginTop:SP.sm,paddingTop:SP.sm,borderTop:"1px solid "+TH.cardBorder}}>
-              {(_g1243()&&fn.rec1243!==undefined)?<RiepilogoCorsa1243 fn={fn} titolo={(_MOT[fn.motivo]||fn.motivo)+(fn.perche?(" · "+fn.perche):"")} clubCol={player.club&&player.club.c}/>:<>
+              {(_g1243()&&fn.rec1243!==undefined)?<RiepilogoCorsa1243 fn={fn} titolo={(_MOT[fn.motivo]||fn.motivo)+(fn.perche?(" · "+fn.perche):"")} clubCol={player.club&&player.club.c} onApri={(fn.saga2120&&_g2120())?()=>{try{if(_elenco1253)setDecAperta1253("saga");setTimeout(()=>{try{const el=document.querySelector('[data-cpm="scelta199-saga"]')||document.querySelector('[data-cpm="saga2120"]');if(el)el.scrollIntoView({block:"start",behavior:"smooth"});}catch(_e){}},80);}catch(_e){}}:undefined}/>:<>
               <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>{(_MOT[fn.motivo]||fn.motivo)+(fn.perche?(" · "+fn.perche):"")}</div>
               {_g1013()?(<>{/* [giro 1013 · PO-1202] riepilogo corto e in parole; le scelte fatte da solo sono a un tocco */}
                 <div data-cpm="salta1013-riepilogo" className="cpm-num" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{fn.sett<=0?"Nessuna settimana saltata.":("Saltat"+(fn.sett===1?"a 1 settimana":("e "+fn.sett+" settimane"))+(fn.partite?(" · "+(fn.partite===1?("1 partita "+(fn.v?"vinta":fn.n?"pareggiata":"persa")):(fn.partite+" partite: "+_esiti1013(fn.v,fn.n,fn.pe)))+(fn.g?(" · "+fn.g+" gol tuoi"):"")):", nessuna partita"))+"."}</div>
@@ -16197,7 +16222,7 @@ const getThisWeekMatchday=()=>{
       {/* 5.50.8: DONAZIONE su TUTTI i tab — striscia persistente sopra la barra di navigazione (link esterno, nessuna ricompensa in-app) */}
       {/* [giro 1232 · PO-1459] col carattere di SISTEMA al 130% (non la scelta «testo grande» del gioco) a 360 px «☕ Sostieni il prog…»: le due voci vanno a capo sempre; a 100% entrano su una riga e nulla cambia. Rosso __CPM_NO_G1232 */}
       {/* [7.999.49 parte A] le due strisce (sostegno + idee) coprivano ~75 px sopra la navigazione: ora una riga sola, due voci affiancate. Rosso __CPM_NO_STRISCE49 */}
-      {tab==="dashboard"&&<BarraGioca1939 cs={getContinuaState()} onGo={()=>handleContinua()}/>}{/* [giro 1939 · PO-2166] tasto principale a vista anche con «Da decidere» lungo */}
+      {tab==="dashboard"&&!(_g2120()&&salta163&&salta163.fase==="corsa")/* [giro 2120] durante la corsa il tasto «Gioca» non si tocca: la corsa ha il suo «Ferma» */&&<BarraGioca1939 cs={getContinuaState()} onGo={()=>handleContinua()}/>}{/* [giro 1939 · PO-2166] tasto principale a vista anche con «Da decidere» lungo */}
       {!hideStrips&&!(typeof window!=="undefined"&&window.__CPM_NO_STRISCE49)&&(<div className="cpm-nav-strisce" style={{display:"flex",borderTop:"1px solid "+TH.cardBorder,background:TH.surface2}}>
         {donazioneVisibile260()&&<button onClick={openDonation} title="Sostieni lo sviluppo di Korward Elite" className="cpm-t40" style={{flex:"1 1 0",minWidth:0,padding:(_tocco292()||!window.__CPM_NO_G1160P)?(window.__CPM_NO_G1433?"13px 6px":"6px 6px"):"5px 6px",minHeight:window.__CPM_NO_G1433?undefined:40/* [giro 1433 · PO-1660] col testo grande «Sostieni il progetto» va su due righe e coi 13 px sopra e sotto la striscia saliva a 72 px (barre + schede 155 px su 640): ora margine 6 e altezza minima 40 (a schermo i 45 px di prima, a testo normale), la striscia resta dov'e' e col testo grande scende a ~55. Rosso __CPM_NO_G1433 */,border:"none",background:"transparent",color:TH.brandText,cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,whiteSpace:((_g234()&&testoGrande234())||_g1232s())?"normal":"nowrap",lineHeight:((_g234()&&testoGrande234())||_g1232s())?1.2:undefined}}><span ref={(el)=>adatta1575(el,12)} style={{display:"block",overflow:"hidden",textOverflow:"ellipsis"}}>☕ Sostieni il progetto</span></button>}{/* [giro 97 PO-299 D16] il taglio «…» passa allo span: sul bottone tagliava anche l'area di tocco allargata */}
         <button data-cpm="segnala1573" onClick={apriSegnala1573} title={_g1573()?"Segnala un problema o proponi un'idea":"Invia idee e feedback allo sviluppatore"} className="cpm-t40" style={{flex:"1 1 0",minWidth:0,padding:(_tocco292()||!window.__CPM_NO_G1160P)?(window.__CPM_NO_G1433?"13px 6px":"6px 6px"):"5px 6px",minHeight:window.__CPM_NO_G1433?undefined:40/* [giro 1433 · PO-1660] col testo grande «Sostieni il progetto» va su due righe e coi 13 px sopra e sotto la striscia saliva a 72 px (barre + schede 155 px su 640): ora margine 6 e altezza minima 40 (a schermo i 45 px di prima, a testo normale), la striscia resta dov'e' e col testo grande scende a ~55. Rosso __CPM_NO_G1433 */,border:"none",borderLeft:donazioneVisibile260()?"1px solid "+TH.cardBorder:"none"/* [giro 260] da solo nella riga (app), niente filo a sinistra · [giro 370] di nuovo in coppia anche nell'app: il filo torna; senza filo solo col rosso __CPM_NO_G370 */,background:"transparent",color:TH.text,cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,whiteSpace:((_g234()&&testoGrande234())||_g1232s())?"normal":"nowrap",lineHeight:((_g234()&&testoGrande234())||_g1232s())?1.2:undefined}}><span ref={(el)=>adatta1575(el,12)} style={{display:"block",overflow:"hidden",textOverflow:"ellipsis"}}>{_g1573()?"🛠️ Problemi e idee":"💡 Idee e feedback"}</span></button>
