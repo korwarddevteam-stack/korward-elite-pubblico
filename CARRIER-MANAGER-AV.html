@@ -20556,6 +20556,12 @@ function _scegliGesto23(a,want,ai,chiave,lbl,lato){
      «spalla»): si sedeva quasi a terra con la gamba tesa raso terra, a 3 u dall'attaccante, che restava in piedi a guardarlo. Ora una scelta dell'eroe che chiude «di spalla» o con una
      spallata monta il contrasto in piedi del giro 582 (carica col corpo basso e la gamba che chiude): resta in piedi sull'uomo. */
   if(ai===0&&(want==='tackle'||want==='allungo'||want==='lunge')&&lbl&&/di spalla|spallat/i.test(String(lbl))&&a.gestures&&a.gestures.contrasto&&!(typeof window!=='undefined'&&window.__CPM_NO_G1599)){want='contrasto';try{if(typeof window!=='undefined')(window.__CPM_G1599=window.__CPM_G1599||[]).push(String(lbl));}catch(_e){}}
+  /* [giro 1690 PO-1917, rosso __CPM_NO_G1690] UN CONTRASTO NON E' UNA CORSETTA. Misurato (banco, corpi accesi, esito riuscito): le scelte
+     dell'eroe «Contrasto fisico» (gi32, gi36), «Contrasto duro sull'avversario» (gi127), «Contrasto fisico deciso» (gi128), «… in volo» (gi134),
+     «… duro» (gi138) e «Recupero in velocita'» (gi131) cadono nella famiglia «press» di src/04 e montavano pressing582 (7 scene su 7): l'eroe
+     correva a braccia larghe e il pallone partiva da solo, senza nessun intervento. Ora quelle scelte montano il contrasto in piedi del giro 582
+     (gamba che entra sul pallone), come la spallata del giro 1599. Le probabilita' non cambiano: cambia solo la clip. */
+  if(ai===0&&want==='pressing'&&lbl&&/contrast|recuper/i.test(String(lbl))&&a.gestures&&a.gestures.contrasto&&!(typeof window!=='undefined'&&window.__CPM_NO_G1690)){want='contrasto';try{if(typeof window!=='undefined')(window.__CPM_G1690=window.__CPM_G1690||[]).push(String(lbl));}catch(_e){}}
   if(want==='standTackle'&&a._gDifL582&&a.gestures&&a.gestures.contrasto)want='contrasto';/* [giro 582] il contrasto in piedi non e' piu' la scivolata */
   if(want==='contrasto'||want==='allungo'||want==='pressing'||want==='chiamata'){const _x582=(ai===0&&_PIEDE31==='L'&&a._gDifL582&&a._gDifL582[want])?a._gDifL582[want]:a.gestures[want];return _x582?_segna(_x582,_nm(_x582)):_x582;}/* [giro 582 PO-758] gli interventi difensivi fatti da noi; il mancino usa lo specchio */
   if(want==='velo'){const _v578=(ai===0&&_PIEDE31==='L'&&a._gVeloL578)?a._gVeloL578:a.gestures.velo;return _v578?_segna(_v578,_nm(_v578)):_v578;}/* [giro 578 PO-759] il velo fatto da noi; il mancino usa lo specchio */
