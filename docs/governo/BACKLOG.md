@@ -401,6 +401,28 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2134 | 24/12 | giro 1907: ritiro: test atletici con corsie, fotocellule e tabellone | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1907.md |
 | PO-2135 | 24/12 | giro 1908: ritiro: pettorine nella partitella | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1908.md |
 | PO-2136 | 24/12 | giro 1909: ritiro-701: il braccio rosso spegne solo ciò che deve | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1909.md |
+| PO-2036 | 24/12 | giro 1809: il pallone resta nel quadro mentre il tiro arriva in porta | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1809.md |
+| PO-2202 | 24/12 | giro 1975: anche l'intervento difensivo fallito si chiude sull'eroe, arbitro nel quadro sul fallo | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1975.md |
+| PO-1923 | 24/12 | giro 1696: contrasto in piedi: braccia con i gomiti piegati | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1696.md |
+| PO-1924 | 24/12 | giro 1697: chiamata ai compagni: il braccio non sventola col passo della corsa | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1697.md |
+| PO-1925 | 24/12 | giro 1698: dopo un fallo chi lo subisce si rialza una volta sola | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1698.md |
+| PO-2192 | 24/12 | giro 1965: prestito con opzione: contano le presenze col club del prestito, soglia sulla scheda | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1965.md |
+| PO-2193 | 24/12 | giro 1966: sonda misura-racconti-1480 firma col tasto ACCETTA | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1966.md |
+| PO-2194 | 24/12 | giro 1967: in prestito la scheda Agente non chiede «Prepara rinnovo» | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1967.md |
+| PO-2195 | 24/12 | giro 1968: seme col giocatore nelle carriere nuove (scelta di Antonio) | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1968.md |
+| PO-2196 | 24/12 | giro 1969: cammini-950, carriera3-94 e classifica-919 firmano col tasto ACCETTA | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1969.md |
+| PO-2207 | 24/12 | giro 1980: bilancio-310: il braccio A fa cadere il rosso | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1980.md |
+| PO-2082 | 24/12 | giro 1855: il tiro murato va dritto verso la porta e sbatte sul difensore | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1855.md |
+| PO-2114 | 24/12 | giro 1887: il compagno calcia col pallone sul piede | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1887.md |
+| PO-2115 | 24/12 | giro 1888: il compagno tira da un punto credibile e il tiro va dritto in porta | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1888.md |
+| PO-2124 | 24/12 | giro 1897: scene fuori dal campo più veloci con le ombre nuove | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1897.md |
+| PO-2125 | 24/12 | giro 1898: fondali disegnati per ultimi | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1898.md |
+| PO-2179 | 24/12 | giro 1952: niente scatti dalle copie dei corpi in gioco fluido | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1952.md |
+| PO-2162 | 24/12 | giro 1935: il secondo tocco non preme il tasto comparso sotto il dito | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1935.md |
+| PO-2137 | 24/12 | giro 1910: ritiro: oggetti fermi cuciti, meno chiamate di disegno | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1910.md |
+| PO-2138 | 24/12 | giro 1911: ritiro: ogni stagione un posto, un cielo e un ordine diversi | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1911.md |
+| PO-2139 | 24/12 | giro 1912: presentazione, impegni e galà diversi ogni stagione | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1912.md |
+| PO-2168 | 24/12 | giro 1941: misura dell'attesa fuori partita sulla 678: nessun peggioramento | giro (treno 24/12) | FATTO — su main con la 7.999.686 (24/12) | — | — | — | RAPPORTO-giro1941.md |
 
 ## Idee da riprendere (1)
 
