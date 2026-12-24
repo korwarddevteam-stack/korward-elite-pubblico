@@ -1300,6 +1300,7 @@
     "tiro-largo-1805": "node tiro-largo-1805.mjs",
     "arrivo-tiro-1809": "node arrivo-tiro-1809.mjs",
     "difesa-persa-1975": "node difesa-persa-1975.mjs",
+    "apertura-1976": "node apertura-1976.mjs",
     "cross-vicino-1808": "node cross-vicino-1808.mjs",
     "compagno-1807": "node compagno-1807.mjs",
     "festa-libera-1806": "node festa-libera-1806.mjs",

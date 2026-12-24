@@ -13606,7 +13606,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 const col=isGoal?(crowdChant.clubCol||"#4ade80"):isDanger?"#f87171":isFoul?"#fb923c":"#f8fafc";
                 const fs=isGoal?20:13;
                 const _up541=!(typeof window!=='undefined'&&window.__CPM_NO541);
-                const _pos541=_up541?{top:"20%"}:{bottom:"8%"};
+                const _alto1976=_up541&&!_no1976()&&(phase==="hl_intro"||phase==="hl_move"||phase==="hl_choose");/* [giro 1976] nell'apertura da vicino al 20% c'e' la testa dell'eroe: la pillola sta in cima, accanto al tasto della mappa */
+                const _pos541=_alto1976?{top:"2%"}:_up541?{top:"20%"}:{bottom:"8%"};
                 /* [7.536.0 collaudo PO «i cori dei tifosi devono avere un'iconcina e scritte piu' carine,
                    sono quasi illeggibili» — rosso __CPM_NO548] IL CORO DIVENTA UNA PILLOLA. Era testo NUDO
                    (nessun fondo, 13px, maiuscole con letterSpacing 1,5) sopra le gradinate: il contrasto lo
@@ -13636,7 +13637,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   const lg=document.querySelector('[data-cpm="linguette918"]'),lr=lg&&lg.getBoundingClientRect(),rg=lg&&lg.firstElementChild&&lg.firstElementChild.getBoundingClientRect();
                   if(lr&&rg&&rg.height>0&&lr.height>rg.height+20)giu=rg.bottom-pr.top+6;
                   el.style.top=Math.round(giu/k)+"px";el.dataset.giu1302="1";}catch(_e1302){}};
-                return <div data-cpm="coro" ref={_rif1302} key={crowdChant.key} style={{position:"absolute",..._pos541,left:"5%",right:"5%",textAlign:"center",animation:"chantPulse 2.8s ease-out forwards",zIndex:22,pointerEvents:"none",...(_no548c?{fontSize:fs,fontWeight:900,color:col,textShadow:`0 0 22px ${col},0 2px 10px rgba(0,0,0,0.95)`,letterSpacing:1.5,textTransform:"uppercase",padding:"5px 10px",background:isGoal?`linear-gradient(90deg,transparent,rgba(0,0,0,0.55),transparent)`:"transparent",borderRadius:RAD.sm}:{})}}>
+                return <div data-cpm="coro" ref={_rif1302} key={crowdChant.key} style={{position:"absolute",..._pos541,left:_alto1976?"15%":"5%",right:_alto1976?"15%":"5%",textAlign:"center",animation:"chantPulse 2.8s ease-out forwards",zIndex:22,pointerEvents:"none",...(_no548c?{fontSize:fs,fontWeight:900,color:col,textShadow:`0 0 22px ${col},0 2px 10px rgba(0,0,0,0.95)`,letterSpacing:1.5,textTransform:"uppercase",padding:"5px 10px",background:isGoal?`linear-gradient(90deg,transparent,rgba(0,0,0,0.55),transparent)`:"transparent",borderRadius:RAD.sm}:{})}}>
                   {_no548c?<EmoText>{crowdChant.text}</EmoText>:(
                     <span data-cpm="coro-pill" style={{display:"inline-flex",alignItems:"center",gap:SP.sm,maxWidth:"92%",background:_COL918.vetro,border:"1px solid "+_COL918.bordo,borderLeft:"3px solid "+col,boxShadow:"0 6px 20px rgba(0,0,0,0.45)",borderRadius:RAD.md,padding:"6px 14px"}}>{/* [7.919 — C13 · richiesta PO 16/09 «bisogna armonizzare anche i cori dei tifosi»] Il coro parlava un'altra lingua: pillola nerissima (8,12,20), anello COLORATO tutto intorno e alone al neon, mentre il resto della partita e' vetro ardesia con bordo neutro e una barra di colore a sinistra. Stesso vetro del pannello statistiche, stesso raggio, stesso bordo: il colore del coro resta — ma come ACCENTO (la barra e l'icona), non come insegna luminosa. */}
                       <span style={{fontSize:_fs536+1,lineHeight:1}}>{_ico536}</span>
@@ -13809,8 +13810,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               )}
               {/* HL intro stays on field as cinematic overlay */}
               {phase==="hl_intro"&&curSit&&(
-                <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse at center, rgba(5,8,20,0.42) 0%, rgba(5,8,20,0.74) 100%)",backdropFilter:"blur(2px)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",zIndex:8,padding:"0 14px",cursor:"pointer"}} onClick={startHL}>
-                  <div style={{fontSize:FS.title,marginBottom:8}}>⚽</div>
+                <div style={{position:"absolute",inset:0,/* [giro 1976 PO-2203] il testo sta in basso, su un velo che lascia scoperto l'eroe ripreso da vicino */...(_no1976()?{background:"radial-gradient(ellipse at center, rgba(5,8,20,0.42) 0%, rgba(5,8,20,0.74) 100%)",backdropFilter:"blur(2px)",justifyContent:"center",padding:"0 14px"}:{background:"linear-gradient(180deg, rgba(5,8,20,0) 52%, rgba(5,8,20,0.80) 70%, rgba(5,8,20,0.94) 100%)",justifyContent:"flex-end",padding:"0 14px max(22px,env(safe-area-inset-bottom))"}),display:"flex",flexDirection:"column",alignItems:"center",zIndex:8,cursor:"pointer"}} data-intro1976="" onClick={startHL}>
+                  {_no1976()&&<div style={{fontSize:FS.title,marginBottom:8}}>⚽</div>}
                   <div style={{fontSize:FS.bodyLg,fontWeight:900,color:"#f59e0b",textAlign:"center",marginBottom:8,textShadow:"0 0 20px #f59e0b"}}>{intentTitle(curSit.text,curSit.intent,_scoreDiff)}</div>
                   {intentIntro(curSit.intro,_scoreDiff)&&<div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.75)",textAlign:"center",fontStyle:"italic",marginBottom:10,lineHeight:1.4}}>{intentIntro(curSit.intro,_scoreDiff)}</div>}
                   <div style={{fontSize:FS.caption,color:_no108("32")?"rgba(255,255,255,0.3)":TINTE.testo/* [giro 108 G180-32] testo velato a 0,3/0,2 di opacita' sul velo della presentazione: 2,68 e 1,87:1 sul PC (TINTE.sec sul prato velato resta a 3,6:1, misurato). Rosso __CPM_NO_G108_32 */,letterSpacing:2,textTransform:"uppercase",marginBottom:10}}>{curSit.type==="def"?"🛡️ DIFESA":"⚔️ ATTACCO"}</div>
