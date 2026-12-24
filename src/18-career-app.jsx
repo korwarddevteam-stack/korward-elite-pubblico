@@ -2936,6 +2936,10 @@ const getThisWeekMatchday=()=>{
       rifiuta165b:()=>{try{_rifiuta165b();return true;}catch(e){return "error:"+(e&&e.message);}},
       posta165:(q,md,o)=>{try{return posta165(q||player,md||getThisWeekMatchday(),o);}catch(e){return "error:"+(e&&e.message);}},
       roster:()=>{try{return generateTeamRoster(player.club||{},player.season||1);}catch(e){return null;}},
+      sagaTrig1845:(id,q)=>{try{const A=SAGA_ARCS.find(a=>a.id===id);return A?A.trigger(q):"nessuna";}catch(e){return "error:"+(e&&e.message);}},/* [giri 1845-1847] innesco VERO di una saga su un eroe qualsiasi */
+      serialCan1847:(k,q)=>{try{return !!SERIALS[k].can(q);}catch(e){return "error:"+(e&&e.message);}},
+      fase1850:(k,q)=>{try{const a=PHASE_ARCS.find(x=>x.k===k);return a?!!a.can(q):"nessuna";}catch(e){return "error:"+(e&&e.message);}},
+      once1846:(q)=>{try{const o=onceView(q);return o?{k:o.k,t:o.t,d:o.d}:null;}catch(e){return "error:"+(e&&e.message);}},
       sagaView:()=>{try{const v=sagaView(player);return v?{id:v.A.id,ep:v.ix,tot:v.A.eps.length}:null;}catch(e){return null;}},/* [7.308.0] la probe legge quale episodio e' a schermo */
       forceSaga:(id)=>{try{/* avvia una saga saltando i cancelli seedati (settimana/probabilita'): gli ATTORI restano quelli veri */
         const cap=((player.teammates||[]).find(t=>t&&t.archetype==="capitano")||{}).name||"Il capitano";
@@ -3791,6 +3795,10 @@ const getThisWeekMatchday=()=>{
      Gli attori (capitano, ragazzo) si RIDERIVANO ogni volta dalla rosa con lo stesso seed: non vengono
      salvati, quindi non possono divergere dal mondo se la rosa cambia. */
   const _sagaState=(p,id)=>((p.sagas||{})[id])||null;
+  /* [giro 1847] allievo (serie «giovane») e «Il ragazzo» (saga «erede») non si sovrappongono */
+  const _no1847=()=>typeof window!=="undefined"&&!!window.__CPM_NO_G1847;
+  const _al1847=(p)=>{if(_no1847())return false;const sn=p.season||1;return !!(p.serial&&p.serial.k==="giovane"&&p.serial.s===sn)||((p.serialDone||{}).giovane||-9)>=sn-1;};
+  const _rag1847=(p)=>{if(_no1847())return false;const st=((p.sagas||{}).erede)||null;return !!st&&!st.done&&((p.season||1)-st.s)<=1;};
   const _sagaRoster=(p)=>{try{return generateTeamRoster(p.club||{},p.season||1)||[];}catch(_e){return[];}};
   /* [giro 877 · PO-1092] SEME DELLE SAGHE. Prima: `Math.abs(hashStr(..))` poi `h>>7`/`h>>6`. hashStr e' un djb2 a 32 bit SENZA segno: con
      il bit 31 acceso `>>` da' un numero NEGATIVO, la settimana calcolata era negativa e non coincideva mai (meta' delle stagioni «scelte» non
@@ -3848,6 +3856,11 @@ const getThisWeekMatchday=()=>{
        if((p.proStatus||"u18")!=="pro")return null;
        const wk=p.week||1,sn=p.season||1;if(sn<2||wk<4||wk>20)return null;
        if((p.age||18)<24)return null;                  /* serve qualcuno da cui imparare */
+       /* [giro 1847 · PO-2074] un ragazzo da crescere alla volta. MISURATO (Argentina/FC Lisboa Norte, S4 a 33 anni): la serie del tuo allievo
+          («Aurélio Figueiredo ti aspetta a bordo campo», W1-W39) e insieme la saga «Jasper Griffiths si allena con voi · Diciassette anni, il tuo
+          stesso ruolo… Lo prendi sotto la tua ala» (W15-W28). Se l'allievo c'e' in questa stagione o nella precedente, la saga non parte (e
+          viceversa, la serie non parte con la saga viva). Rosso __CPM_NO_G1847. */
+       if(_al1847(p))return null;
        const ros=_sagaRoster(p);const yg=ros.find(r=>r&&/under|jolly/i.test(r.role||""));
        const nm=(yg&&yg.name)||null;if(!nm)return null;
        const h=_seme877(((p.club&&p.club.id)||"x"),"erede",sn);
@@ -3888,6 +3901,11 @@ const getThisWeekMatchday=()=>{
     {id:"rinnovo",rep:2,lbl:"Il contratto",e:"📄",c1:"#1a1206",c2:"#3d2a06",ac:"#f59e0b",
      trigger:(p)=>{
        if((p.proStatus||"u18")!=="pro"||p.loan)return null;
+       /* [giro 1845 · PO-2072] nella stagione d'addio il contratto non si rinnova (giro 1514): la saga «Il contratto» partiva lo stesso.
+          MISURATO (carriera vera, Italia/FC Felsineo, S6 a 35 anni con l'addio annunciato): W9-15 «L'attestato del rivale», «Premio alla
+          carriera», «Festa in piazza per il tuo addio» e intanto W11 «Il colloquio rinviato», W17 «Il bivio» e «Contratto rinnovato! 1 anno».
+          Rosso __CPM_NO_G1845. */
+       if(!(typeof window!=="undefined"&&window.__CPM_NO_G1845)&&typeof addio1514==="function"&&addio1514(p))return null;
        const wk=p.week||1,sn=p.season||1;if(wk<8||wk>26)return null;
        const c=p.contract||{};const exp=(c.expiresAtSeason!=null)?c.expiresAtSeason:(sn+(c.duration||2)-1);
        if(exp>sn)return null;                          /* scade DAVVERO a fine stagione */
@@ -3960,7 +3978,7 @@ const getThisWeekMatchday=()=>{
         end:(p,d,ch)=>{const L=perdente871(d,ch),side=ch[0]==="a"||ch[0]==="b",mio=side?(ch[0]==="a"?d.a:d.b):null;
           return !side?`Hai tenuto insieme lo spogliatoio. ${L} però non ha dimenticato: lo si vedrà a gennaio.`
             :mio===L?`Hai scelto ${mio} e ${mio} ha perso. Lo spogliatoio si ricuce, ma per un po' sarai «quello che stava con lui».`
-            :`Hai scelto ${mio} e ${mio} ha vinto. ${L} non ti saluta più come prima: lo si vedrà a gennaio.`;}}
+            :`Hai scelto ${mio} e ${mio} ha vinto. ${amico1833(p,L)?`Con te ${L} però non ce l'ha: ti ha cercato a fine allenamento per dirtelo. Con il resto dello spogliatoio è un'altra storia, e lo si vedrà a gennaio.`:`${L} non ti saluta più come prima: lo si vedrà a gennaio.`}`;}}
      ]}]),
     /* ── LA CESSIONE DEL SENATORE (giro 878 · PO-1004, pezzo 2) ─────────────────────────────────────────
        A gennaio (W19-23, la finestra del mercato) il senatore che ha perso lo scontro chiede la cessione e se ne va
@@ -4347,6 +4365,15 @@ const getThisWeekMatchday=()=>{
     if(!seen.erede&&(p.age||18)>=34&&quiet){
       const ros=(typeof generateTeamRoster==="function")?generateTeamRoster(p.club||{id:"x"},sn):null;
       const nm=(ros&&ros[ros.length-1]&&ros[ros.length-1].name)||"il ragazzo della Primavera";
+      /* [giro 1846 · PO-2073] l'erede che il club «presenta» era gia' il tuo allievo, esordito e aggregato. MISURATO (Italia/FC Felsineo):
+         S4 «Michele Giannico ti aspetta a bordo campo», W13 «L'esordio di Michele Giannico», W39 «ti chiama maestro... aggregato alla prima
+         squadra»; S5 W1 «L'esordio del tuo erede · Il club presenta Michele Giannico, il nuovo te». Se e' lui, il capitolo parla di lui com'e'
+         adesso. Rosso __CPM_NO_G1846. */
+      const _al1846=(()=>{try{if((typeof window!=="undefined"&&window.__CPM_NO_G1846)||!(p.serialDone||{}).giovane)return false;
+        return (ros||[]).some(x=>x&&/under/i.test(x.role||"")&&x.name===nm);}catch(_e){return false;}})();
+      if(_al1846)return{k:"erede",e:"🌱",t:"Il nuovo te",d:`I giornali hanno deciso: ${nm} è «il nuovo te». Stesso ruolo, e quel tiro a giro gliel'hai insegnato tu, a bordo campo. Adesso ti contende il posto davanti a tutti. Come lo vivi?`,choices:[
+        {l:"🎓 Da mentore",fx:(q)=>({teamChemistry:clamp((q.teamChemistry||60)+6,0,100),coachTrust:clamp((q.coachTrust||60)+4,0,100),...ledgerPush(q,{t:"gratitudine",who:nm,what:"lo hai preso sotto la tua ala"})})},
+        {l:"⚔️ Il posto è ancora mio",fx:(q)=>({form:clamp((q.form||70)+3,30,95),morale:clamp((q.morale||70)-2,0,100)})}]};
       return{k:"erede",e:"🌱",t:"L'esordio del tuo erede",d:`Il club presenta ${nm}, «il nuovo te» — stesso ruolo, stessa fame che avevi a 17 anni. I giornali già fanno i paragoni. Come lo accogli?`,choices:[
         {l:"🎓 Da mentore",fx:(q)=>({teamChemistry:clamp((q.teamChemistry||60)+6,0,100),coachTrust:clamp((q.coachTrust||60)+4,0,100),...ledgerPush(q,{t:"gratitudine",who:nm,what:"lo hai preso sotto la tua ala"})})},
         {l:"⚔️ Il posto è ancora mio",fx:(q)=>({form:clamp((q.form||70)+3,30,95),morale:clamp((q.morale||70)-2,0,100)})}]};}
@@ -4433,7 +4460,9 @@ const getThisWeekMatchday=()=>{
       d:(p)=>`${p.totalGoals} gol in carriera. Un giornalista te lo mette davanti come se fosse un epitaffio e ti chiede cosa vuoi lasciare. Rispondi una banalità, poi ci pensi per tutta la notte: la verità è che a questa domanda non avevi mai voluto rispondere.`,
       fx:(q)=>({morale:clamp((q.morale||70)+3,0,100),popularity:clamp((q.popularity||50)+2,0,100)})},
     {k:"panchina",f:"veterano",e:"🕰️",t:"La panchina che non ti aspettavi",
-      can:(p)=>(p.age||18)>=32&&["riserva","rotazione"].indexOf(p.squadRole||"")>=0,
+      /* [giro 1850 · PO-2077] MISURATO (Italia/FC Felsineo S5, 34 anni): W1 «La fascia al braccio», W4 «Formazione letta in sala video: il tuo
+         nome non c'è», e quella settimana aveva giocato (voto 5,9) da capitano. Il capitano non legge il suo nome fuori. Rosso __CPM_NO_G1850. */
+      can:(p)=>(p.age||18)>=32&&["riserva","rotazione"].indexOf(p.squadRole||"")>=0&&(!p.isCaptain||(typeof window!=="undefined"&&!!window.__CPM_NO_G1850)),
       d:(p)=>`Formazione letta in sala video: il tuo nome non c'è. Non è una punizione e nemmeno una bocciatura — è il calcio che va avanti. La parte difficile non è restare fuori: è restare utile.`,
       fx:(q)=>({morale:clamp((q.morale||70)-3,0,100),teamChemistry:clamp((q.teamChemistry||60)+2,0,100)})}
   ];
@@ -4494,16 +4523,20 @@ const getThisWeekMatchday=()=>{
         d:`«Ho passato una carriera a studiarlo per fermarlo. Non ci sono mai riuscito del tutto — e ora che smette posso dirlo: giocargli contro è stato l'onore più grande. Detto questo: l'ultima che ci incontriamo, vinco io.» Firmato, incorniciato, sui giornali.`,
         fx:(q)=>({morale:clamp((q.morale||70)+4,0,100),diary:capDiary([...(q.diary||[]),{season:sn,week:q.week||1,type:"addio",e:"🤝",headline:`L'attestato di ${_rn}`,body:`«Giocargli contro è stato l'onore più grande.» — il rivale di una vita · S.${sn}`,color:"#92400e"}])})});
     }
+    /* [giro 1848 · PO-2075] premio e festa sono ANNUNCI per fine stagione (il testo della card lo dice), ma la riga del diario li dava per
+       fatti a meta' campionato. MISURATO (Italia/FC Felsineo S6 e Francia/FC Cremona S5): W12 «La Lega ti premia», W15 «Festa in piazza per
+       il tuo addio, con banda e sindaco», poi altre 24 giornate da giocare. Ora il diario dice l'annuncio. Rosso __CPM_NO_G1848. */
+    const _ann1848=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1848);
     if(p.retireAnnounced===sn&&seen.indexOf("addioPremio")<0&&wk>=10){
       out.push({k:"addioPremio",e:"🎖️",t:"Premio alla carriera",
         d:`La Lega lo annuncia in conferenza: alla cerimonia di fine stagione riceverai il PREMIO ALLA CARRIERA. Sarai il primo a riceverlo ancora in attività — di solito lo consegnano a chi ha smesso da dieci anni e non corre più il rischio di segnare alla squadra del presidente.`,
-        fx:(q)=>({morale:clamp((q.morale||70)+5,0,100),popularity:clamp((q.popularity||20)+4,0,100),diary:capDiary([...(q.diary||[]),{season:sn,week:q.week||1,type:"addio",e:"🎖️",headline:"Premio alla carriera",body:`La Lega ti premia da giocatore in attività: primo nella storia · S.${sn}`,color:"#92400e"}])})});
+        fx:(q)=>({morale:clamp((q.morale||70)+5,0,100),popularity:clamp((q.popularity||20)+4,0,100),diary:capDiary([...(q.diary||[]),{season:sn,week:q.week||1,type:"addio",e:"🎖️",headline:"Premio alla carriera",body:_ann1848()?`La Lega annuncia il premio alla carriera: lo ricevi alla cerimonia di fine stagione, primo a riceverlo in attività · S.${sn}`:`La Lega ti premia da giocatore in attività: primo nella storia · S.${sn}`,color:"#92400e"}])})});
     }
     /* [giro PO-395] il filo del paese arriva fino all'ultima stagione: la festa in paese per l'addio (rosso __CPM_NO_G395) */
     if(p.retireAnnounced===sn&&seen.indexOf("addioPaese")<0&&wk>=12&&!(typeof window!=="undefined"&&window.__CPM_NO_G395)){
       out.push({k:"addioPaese",e:"🎺",t:"Il paese ti aspetta",
         d:`Il sindaco ha scritto al club: a fine stagione il paese vuole fare festa per te. Piazza chiusa al traffico, la banda, il bar con la tua maglia incorniciata accanto alla squadra dell'82. Tua madre ha già deciso il menù.`,
-        fx:(q)=>({morale:clamp((q.morale||70)+5,0,100),popularity:clamp((q.popularity||20)+3,0,100),diary:capDiary([...(q.diary||[]),{season:sn,week:q.week||1,type:"addio",e:"🎺",headline:"Il paese ti aspetta",body:`Festa in piazza per il tuo addio, con banda e sindaco · S.${sn}`,color:"#92400e"}])})});
+        fx:(q)=>({morale:clamp((q.morale||70)+5,0,100),popularity:clamp((q.popularity||20)+3,0,100),diary:capDiary([...(q.diary||[]),{season:sn,week:q.week||1,type:"addio",e:"🎺",headline:"Il paese ti aspetta",body:_ann1848()?`Il paese prepara la festa per il tuo addio, a fine stagione: piazza chiusa, banda e sindaco · S.${sn}`:`Festa in piazza per il tuo addio, con banda e sindaco · S.${sn}`,color:"#92400e"}])})});
     }
     if(p.retireAnnounced===sn&&seen.indexOf("addioTour")<0){
       const _TA=[
@@ -4722,7 +4755,7 @@ const getThisWeekMatchday=()=>{
          una seconda stagione e 72 di OVR, quindi un diciottenne appena arrivato si ritrovava maestro di
          bottega. Il mentore lo si diventa dopo: 25 anni, un centinaio di partite vere alle spalle e un
          livello che giustifichi l'ammirazione. */
-      can:(p)=>(p.age||18)>=25&&(p.season||1)>=3&&(p.ovr||0)>=74&&(p.totalMatches||0)>=100&&((p.teammates||[]).length>0)&&(p.week||1)<=28,
+      can:(p)=>(p.age||18)>=25&&(p.season||1)>=3&&(p.ovr||0)>=74&&(p.totalMatches||0)>=100&&((p.teammates||[]).length>0)&&(p.week||1)<=28&&!_rag1847(p),
       /* [giro 1784 · PO-2011] l'allievo e' il ragazzo della rosa, non un compagno qualunque. MISURATO (carriera vera, S5): «Fabio Pisani ti
          aspetta a bordo campo... ti guardo da quando ero nelle giovanili», poi «L'esordio di Fabio Pisani» — ma Pisani era il mediano
          titolare dalla stagione 1 (infortunato in squadra nelle stagioni 1 e 2). Il nome veniva da uno dei tre compagni del legame
@@ -5004,6 +5037,11 @@ const getThisWeekMatchday=()=>{
       // — [7.23.0 LA FASCIA — backlog favola] la nomina a capitano (7.5.0: onore da veterano) ha il suo
       //   capitolo (chiave career-wide). —
       if(p.isCaptain&&!seen["captain_arm"])return{key:"captain_arm",e:"©️",title:"La fascia al braccio",body:`Il mister te l'ha consegnata davanti a tutti, e il vecchio capitano ha applaudito per primo: ora sei tu a portare la fascia. Non è un pezzo di stoffa — è la fiducia di uno spogliatoio intero.`,fx:{morale:4,coachTrust:3}};
+      /* [giro 1849 · PO-2076] «Duello vinto · 19 gol» due settimane dopo «Ancora dietro · tu a 13»: i 19 erano di tutte le competizioni,
+         i 13 di campionato (MISURATO, Italia/FC Felsineo S2 W28-W30 e Argentina/FC Lisboa Norte S5 W28 «tu a 14» e W30 «19 gol»). Se le coppe
+         contano, il verdetto lo dice. Rosso __CPM_NO_G1849. */
+      const _gd1849=(q)=>{const t=q.goals||0;if(typeof window!=="undefined"&&window.__CPM_NO_G1849)return `${t} gol`;
+        const l=(typeof leagueGoalsOf==="function")?leagueGoalsOf(q):t;return l<t?`${t} gol in stagione, ${l} in campionato`:`${t} gol`;};
       // — ARCO «IL RIVALE IN CASA» (dal mercato VERO della rosa 7.8.16) —
       if(sn>=2){
         let rivName=null;try{const cur=generateTeamRoster(p.club,sn),prev=generateTeamRoster(p.club,sn-1);for(let i=0;i<cur.length;i++){if(prev[i]&&cur[i].name!==prev[i].name&&/Centravanti|Attaccante/.test(cur[i].role)){rivName=cur[i].name;break;}}}catch(_e){}
@@ -5013,7 +5051,7 @@ const getThisWeekMatchday=()=>{
              veniva ricalcolato dalla rosa NUOVA (misurato: «Il rivale in casa» Gabriele Rizzo a FC Genova, «Duello vinto ... e Hugo Salvador lo sa»
              all'AT Manzanares, un nome mai presentato). Il duello resta col club lasciato: nessun verdetto. Rosso __CPM_NO_G1826. */
           if(wk>=30&&seen[K("riv1")]&&!seen[K("riv3")]&&((typeof window!=="undefined"&&window.__CPM_NO_G1826)||!(p.seasonCarry&&p.seasonCarry.season===sn)))return (p.goals||0)>=14
-            ?{key:K("riv3"),e:"👑",title:"Duello vinto",body:`${(p.goals||0)} gol: la maglia da titolare è tua, e ${rivName} lo sa. Il mister ti ha difeso in conferenza: «Non si tocca». Questo duello ti ha reso più forte.`,fx:{coachTrust:5,popularity:4,morale:4}}
+            ?{key:K("riv3"),e:"👑",title:"Duello vinto",body:`${_gd1849(p)}: la maglia da titolare è tua, e ${rivName} lo sa. Il mister ti ha difeso in conferenza: «Non si tocca». Questo duello ti ha reso più forte.`,fx:{coachTrust:5,popularity:4,morale:4}}
             :{key:K("riv3"),e:"🔥",title:"Il duello continua",body:`La stagione non ha ancora emesso il verdetto su di te e ${rivName}. Il mister alterna, la piazza discute. Il finale lo scrivi tu.`,fx:{morale:1}};
         }
       }
@@ -11248,7 +11286,7 @@ const getThisWeekMatchday=()=>{
             <div style={{fontSize:FS.caption,color:_n30("#fca5a5",semTesto945("#fca5a5")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Esonero</div>
             <div style={{fontSize:FS.body,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:4}}>Il club ha esonerato il mister</div>
             <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.82)",TH.muted),lineHeight:1.5,marginBottom:8}}>{sv.losses} sconfitte nelle ultime 7 e il {sv.pos}° posto hanno presentato il conto: via {player.coach?.name||"il mister"}, arriva <strong>{sv.newName}</strong> ({sv.newStyle}{sv.newDesc?<> · {sv.newDesc.toLowerCase()}</>:null}). Lo spogliatoio è scosso — e per il nuovo tecnico sei un nome sulla lavagna, non una certezza: <strong>4 partite per convincerlo</strong>.</div>
-            <Btn v="outline" fw onClick={()=>{const _on1014=_g1014();setPlayer(p=>({...p,coach:{name:sv.newName,style:sv.newStyle,trustMod:0},...esonero1014(p,{name:sv.newName,style:sv.newStyle,trustMod:sv.newTrustMod})/* [giro 1014] il mister cacciato resta nello storico */,coachTrust:48,teamChemistry:clamp((p.teamChemistry||60)-8,0,100),coachSackSeason:p.season||1,newCoachExam:{season:p.season||1,fromWeek:p.week||1,games:4},...(p.coachPact&&p.coachPact.status==="active"?{coachPact:{...p.coachPact,status:"void"}}:{}),...ledgerPush(p,{t:"esonero",who:"il club",what:`esonerato il mister ${alPosto1426(sv.pos)} posto — con ${sv.newName} riparti da zero`}),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"⚡",headline:"Esonero: arriva "+sv.newName,body:"Il nuovo mister ti mette sotto esame: 4 partite per riconquistare il posto.",color:_n30("#dc2626",semTesto945("#dc2626"))}]),log:[`⚡ ESONERO — ${sv.newName} è il nuovo mister: sei sotto esame per 4 gare.`,...(p.log||[])].slice(0,60)}));
+            <Btn v="outline" fw onClick={()=>{const _on1014=_g1014();setPlayer(p=>({...p,coach:{name:sv.newName,style:sv.newStyle,trustMod:0},...esonero1014(p,{name:sv.newName,style:sv.newStyle,trustMod:sv.newTrustMod})/* [giro 1014] il mister cacciato resta nello storico */,coachTrust:48,teamChemistry:clamp((p.teamChemistry||60)-8,0,100),coachSackSeason:p.season||1,/* [giro 1831 · PO-2058] col mister nuovo la fiducia riparte da 48: e' l'esame, non un rapporto che «si e' raffreddato». Misurato in 3 carriere su 3 col cambio: «Esonero: arriva Mister Conti» e nella stessa settimana «Il mister: cambio di clima · Qualcosa si è raffreddato: ti parla meno» (4 volte). Il punto di partenza del clima col mister nuovo e' «freddo». Rosso __CPM_NO_G1831. */...(p.stanceSeen&&!(typeof window!=="undefined"&&window.__CPM_NO_G1831)?{stanceSeen:{...p.stanceSeen,mister:"freddo"}}:{}),newCoachExam:{season:p.season||1,fromWeek:p.week||1,games:4},...(p.coachPact&&p.coachPact.status==="active"?{coachPact:{...p.coachPact,status:"void"}}:{}),...ledgerPush(p,{t:"esonero",who:"il club",what:`esonerato il mister ${alPosto1426(sv.pos)} posto — con ${sv.newName} riparti da zero`}),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"⚡",headline:"Esonero: arriva "+sv.newName,body:"Il nuovo mister ti mette sotto esame: 4 partite per riconquistare il posto.",color:_n30("#dc2626",semTesto945("#dc2626"))}]),log:[`⚡ ESONERO — ${sv.newName} è il nuovo mister: sei sotto esame per 4 gare.`,...(p.log||[])].slice(0,60)}));
               if(_on1014)setCoachModal({dialogue:presentazione1014({name:sv.newName,style:sv.newStyle}),chosen:null,proactive:true});/* [giro 1014] la presentazione e il primo colloquio, nell'ufficio */}}>{_g1014()?"Conosci il nuovo mister →":"Il nuovo corso comincia →"}</Btn>
           </Card>);
         const _es372=esame372(sv,player),_pass=_es372.ok;
@@ -11289,11 +11327,20 @@ const getThisWeekMatchday=()=>{
           silenzio dall'effect → mai spurio. Il Btn scrive la nuova baseline + un effetto direzionale bounded. */}
       {tab==="dashboard"&&(()=>{
         const ss=stanceShift(player);if(!ss)return null;const _up=(ss.fx&&ss.fx.morale||0)>=0;
+        /* [giro 1851] il titolo della finestra diceva «Sponsor» (copiato dalla card degli sponsor): ora dice chi ha cambiato clima, e l'occhiello
+           che lo ripeteva sparisce. Rosso __CPM_NO_G1851. */
+        const _g1851=!(typeof window!=="undefined"&&window.__CPM_NO_G1851);
         return _pop224B(
-        <Card momento="Sponsor" momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30(_up?"linear-gradient(150deg,#0d2418,#12301e)":"linear-gradient(150deg,#2a1010,#331414)",TH.card),border:_n30(_up?"1px solid #1d6b45":"1px solid #7a2a2a","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30(_up?"#6ee7b7":"#fca5a5",_up?semTesto945("#6ee7b7"):semTesto945("#fca5a5")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{ss.e} Cambio di clima · {ss.label}</div>
+        <Card momento={_g1851?`${ss.e} Cambio di clima · ${ss.label}`:"Sponsor"} momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30(_up?"linear-gradient(150deg,#0d2418,#12301e)":"linear-gradient(150deg,#2a1010,#331414)",TH.card),border:_n30(_up?"1px solid #1d6b45":"1px solid #7a2a2a","1px solid "+TH.cardBorder)}}>
+          {_g1851?null:<div style={{fontSize:FS.caption,color:_n30(_up?"#6ee7b7":"#fca5a5",_up?semTesto945("#6ee7b7"):semTesto945("#fca5a5")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{ss.e} Cambio di clima · {ss.label}</div>}
           <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.86)",TH.muted),lineHeight:1.5,marginBottom:8}}>{ss.t}</div>
-          <Btn v={_up?"primary":"ghost"} fw onClick={()=>setPlayer(p=>{const _ds=deriveStances(p)||{cid:p.club&&(p.club.id||p.club.n)};const fx=ss.fx||{};return{...p,stanceSeen:_ds,morale:clamp((p.morale||70)+(fx.morale||0),0,100),popularity:clamp((p.popularity||30)+(fx.popularity||0),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:ss.e,headline:`${ss.label}: cambio di clima`,body:ss.t,color:_n30(_up?TH.txGreen:"#dc2626",_up?TH.txGreen:semTesto945("#dc2626"))}]),log:[`${ss.e} ${ss.label}: ${ss.t}`,...(p.log||[])].slice(0,60)};})}>{_up?"Me lo tengo stretto →":"Rispondo sul campo →"}</Btn>
+          <Btn v={_up?"primary":"ghost"} fw onClick={()=>setPlayer(p=>{const _ds=deriveStances(p)||{cid:p.club&&(p.club.id||p.club.n)};const fx=ss.fx||{};
+            /* [giro 1851 · PO-2078] il tocco fissava come «gia' detto» lo stato di TUTTI E TRE: chi era passato in silenzio a neutro (il presidente
+               dopo «È tornato a sorridere») tornava contento e il diario lo ripeteva. MISURATO (Francia/FC Cremona S4): W6 e W15 «Il presidente:
+               è tornato a sorridere in tribuna», in mezzo solo il cambio di clima del mister (W12) e nessun raffreddamento raccontato. Ora si
+               aggiorna solo chi e' cambiato. Rosso __CPM_NO_G1851. */
+            const _ss1851=(!(typeof window!=="undefined"&&window.__CPM_NO_G1851)&&p.stanceSeen&&p.stanceSeen.cid===_ds.cid)?{...p.stanceSeen,[ss.who]:ss.to}:_ds;
+            return{...p,stanceSeen:_ss1851,morale:clamp((p.morale||70)+(fx.morale||0),0,100),popularity:clamp((p.popularity||30)+(fx.popularity||0),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:ss.e,headline:`${ss.label}: cambio di clima`,body:ss.t,color:_n30(_up?TH.txGreen:"#dc2626",_up?TH.txGreen:semTesto945("#dc2626"))}]),log:[`${ss.e} ${ss.label}: ${ss.t}`,...(p.log||[])].slice(0,60)};})}>{_up?"Me lo tengo stretto →":"Rispondo sul campo →"}</Btn>
         </Card>);})()}
       {/* [7.29.0 ONDA 4 — §S10] SPONSOR — offerta a fascia di fama */}
       {tab==="dashboard"&&(!_g199()||!_g335())&&_sponsorCard335(false)}{/* [giro 335 · PO-615] con il blocco «Da decidere» acceso l'offerta sale li' (rosso __CPM_NO_G335: resta qui) */}
