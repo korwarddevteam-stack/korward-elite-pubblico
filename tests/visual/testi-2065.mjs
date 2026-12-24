@@ -1,4 +1,4 @@
-/* [giro 2065] guardiano: con la tua squadra e l'avversario tutti e due nelle ultime tre, la card della prossima gara dice «Scontro salvezza»
+/* [giro 2065 + 2097] guardiano: con la tua squadra e l'avversario tutti e due nelle ultime tre, la card della prossima gara dice «Scontro salvezza»
    (era «Avversario in zona retrocessione» con la tua squadra ultima, carriera vera FC Brianzolo retrocessa). Carriera sintetica,
    classifica messa dal banco. Rosso window.__CPM_NO_G2065 = testo di prima. */
 import fs from 'fs';
@@ -6,6 +6,17 @@ if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH 
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
 const fail = [];
+/* [giro 2097] C: «Lui ha vinto più di te (1 trofei a 0)» → «1 trofeo». Le righe del confronto bacheca si eseguono in node coi conti 1-0, 0-1, 1-1. */
+{ const s18 = fs.readFileSync(new URL('../../src/' + fs.readdirSync(new URL('../../src/', import.meta.url)).find(f => f.startsWith('18-')), import.meta.url), 'utf8');
+  const a = s18.indexOf('const _mT=(p.trophies||[]).length'), b = s18.indexOf(');', s18.indexOf('Stessa bacheca', a));
+  if (a < 0 || b < 0) fail.push('C: confronto bacheca col rivale non trovato in src/18');
+  else for (const rosso of [false, true]) {
+    const fn = new Function('p', 'window', 'const _ang=[];' + s18.slice(a, b + 2) + 'return _ang;');
+    const out = [[1, 0], [0, 1], [1, 1]].flatMap(([m, r]) => fn({ trophies: Array(m).fill({}), rival: { trophies: r } }, rosso ? { __CPM_NO_G2097: 1 } : {}));
+    const male = out.filter(t => /\b1 trofei\b/.test(t));
+    if (!rosso && male.length) fail.push('C: ' + male.join(' | '));
+    if (rosso && !male.length) fail.push('C rosso: senza il giro 2097 deve tornare «1 trofei»');
+  } }
 const srv = await startServer(); const port = srv.address().port; const br = await launchBrowser();
 const CLUB = { id: 'mon2', n: 'FC Brianzolo', a: 'BRI', p: 64, c: '#dc2626', c2: '#f5f5f5', nat: '🇮🇹', lg: 'Lega A' };
 async function braccio(rosso, ultime) {

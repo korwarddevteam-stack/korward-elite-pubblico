@@ -5158,10 +5158,10 @@ const getThisWeekMatchday=()=>{
           const _rO=p.rival.ovr||0,_mO=p.ovr||0;
           if(_rO&&Math.abs(_rO-_mO)>=6)_ang.push(_rO>_mO?`Sulla carta il più forte è lui (${_rO} contro ${_mO}): le partite come questa servono esattamente a smentire la carta.`
             :`Le pagelle dicono che il migliore in campo dovresti essere tu (${_mO} contro ${_rO}). Dirlo è facile; farlo con lui davanti, un po' meno.`);
-          const _mT=(p.trophies||[]).length,_rT=p.rival.trophies||0;
+          const _mT=(p.trophies||[]).length,_rT=p.rival.trophies||0;/* [giro 2097] «1 trofei a 0»: col numero 1 si scrive «trofeo». Rosso __CPM_NO_G2097 */
           if(_mT||_rT)_ang.push(_mT>_rT?`In bacheca sei avanti (${_mT} a ${_rT}) — ed è l'unica statistica che, quando vi incontrate, lui non riesce a ribaltare.`
-            :_mT<_rT?`Lui ha vinto più di te (${_rT} trofei a ${_mT}): finché resta così, ogni confronto parte in salita.`
-            :`Stessa bacheca, ${_mT} trofei a testa: la vostra storia si decide ancora sul campo.`);
+            :_mT<_rT?`Lui ha vinto più di te (${_rT} ${(_rT===1&&!(typeof window!=='undefined'&&window.__CPM_NO_G2097))?'trofeo':'trofei'} a ${_mT}): finché resta così, ogni confronto parte in salita.`
+            :`Stessa bacheca, ${_mT} ${(_mT===1&&!(typeof window!=='undefined'&&window.__CPM_NO_G2097))?'trofeo':'trofei'} a testa: la vostra storia si decide ancora sul campo.`);
           const _rvPO=((p.rival.awards&&p.rival.awards.palloneOros)||[]).length;
           if(_rvPO)_ang.push(`Ha già alzato il Trofeo d'Oro${_rvPO>1?` ${_rvPO} volte`:""}: quando entra in campo lo sanno tutti. Oggi tocca a te ricordare che il migliore si decide in novanta minuti.`);
           const _rel=p.rival.relationship||"rivale";
