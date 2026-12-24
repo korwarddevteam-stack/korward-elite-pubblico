@@ -167,14 +167,19 @@ async function d3() {
   await page.close();
 }
 
+/* [giro 1969 · PO-2196] firma col tasto ACCETTA della scheda, come il giocatore: l'aggancio acceptOffer legge l'offerta del render in cui si e'
+   registrato e a stagione in corso puo' trovarla vuota (giro 1966). Se il tasto non compare entro 4 s, l'aggancio come prima. */
+const accetta1969 = async (pg) => { await pg.waitForFunction(() => { const az = document.querySelector('[data-cpm="offerta1247-azioni"]'); return !!(az && [...az.querySelectorAll('button')].some(x => /^\s*accetta/i.test(x.innerText))); }, null, { timeout: 4000 }).catch(() => {});
+  return pg.evaluate(() => { const az = document.querySelector('[data-cpm="offerta1247-azioni"]'); const b = az && [...az.querySelectorAll('button')].find(x => /^\s*accetta/i.test(x.innerText)); if (b) { b.click(); return true; } return window.__CPM_CAREER.acceptOffer(); }); };
 /* ── D9: la promessa dell'offerta firmata ── */
 async function d9() {
   const page = await apri(base(12, { week: 5, ovr: 88 }));
   await page.evaluate(() => { const C = window.__CPM_CAREER; const o = generateTransferOffer(C.snapshot()); o.minutaggio = 76; o.type = 'trasferimento'; C.setOffer(o); });
   await assesta(page);
-  await page.evaluate(() => window.__CPM_CAREER.acceptOffer()); await assesta(page); await sleep(800);
+  await accetta1969(page); await assesta(page); await sleep(800);
   const R = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); return { club: p.club && p.club.n, ruolo: p.squadRole, calc: calcSquadRole(p), fid: p.coachTrust, dec: (() => { let t = 0; for (let w = 6; w <= 13; w++) { const d = calcCoachDecision({ ...p, week: w, squadRole: calcSquadRole(p) }, 5); if (d.status === 'starter') t++; } return t; })() }; });
   console.log('D9 ' + JSON.stringify(R));
+  ok(R.club && R.club !== 'FC Werkstadt', `D9: la firma c'e' stata (club ${R.club})`);
   ok(R.ruolo === 'titolare' && R.calc === 'titolare', `D9: firmato «Titolare 76%», il ruolo resta titolare (ruolo ${R.ruolo}, ricalcolato ${R.calc})`);
   ok(R.dec >= 5, `D9: il mister lo schiera titolare in almeno 5 gare su 8 (${R.dec})`);
   await page.close();

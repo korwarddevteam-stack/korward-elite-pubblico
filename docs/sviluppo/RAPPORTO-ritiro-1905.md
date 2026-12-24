@@ -1,0 +1,157 @@
+# Giri 1905-1906 (PO-2132, PO-2133) — scene del ritiro pre-stagione
+
+Richiesta di Antonio, 24/12 10:19: «migliora anche le scene del ritiro pre stagione».
+
+## Come ho guardato
+Sonda `tests/visual/giro-1905-giro.mjs`: ritiro aperto dal percorso vero (wizard → «Parti per il ritiro»), telefono 384×758, corpi accesi,
+tutte le pagine una per una, di giorno e al tramonto. Nove scene viste: arrivo, mister, tifosi, tiri, partitella, scatti, stretching, foto, riposo.
+La sonda segnala ogni corpo alto più del 22% del quadro che esce dal bordo per più del 12% della sagoma.
+
+## Difetti trovati
+1. Foto di squadra: la prima fila sedeva su un blocco marrone pieno (sembrava terra); davanti cinque palloni sparsi, la cassa blu delle borracce
+   e la sacca a rete mezza fuori dal bordo.
+2. Corpi tagliati dal bordo in primo piano: mister (il preparatore a sinistra), test atletici (il preparatore a 4 m dalla camera, poi chi torna
+   al passo sulla corsia di destra), riposo (i due che arrivano e la coppia che parla).
+3. Mister: il gruppo in due archi perfetti, «soldatini».
+4. Arrivo: la pagina dice «Il pullman della squadra arriva…» e in campo non c'era un pullman.
+5. Non corretti (restano): partitella con tutti nella stessa maglia (una pettorina richiede di sapere la mappa della maglia, che contiene anche le
+   braccia: rischio di colorare la pelle); test atletici poco leggibili come «corsie»; camera del mister sempre alle spalle del mister (provata
+   una vista di tre quarti: il mister si perdeva nel gruppo, tolta).
+
+## Correzioni
+- 1905: `_panca1905` (panca a doghe con gambe e traversi di metallo); nella foto spariscono palloni sparsi, cassa e sacca (`sparsa1905`);
+  preparatore e camere spostati (mister, scatti, riposo); arco del gruppo con piccole differenze di raggio, angolo e sguardo.
+- 1906: `_bus1906`, granturismo del club (12,4 m, profilo estruso, parabrezza inclinato, livrea col nome, vetrata scura, porta, ruote, fari,
+  ombra) parcheggiato oltre l'angolo del campo, solo nella scena «arrivo». Testimone `__CPM_R518.bus1906`.
+
+## Guardiano
+`npm run ritiro-1905`: (A) nessun corpo tagliato in 8 scene × 3 momenti, (B) panca vera e 0 oggetti sparsi nella foto, (C) pullman visibile e
+nel quadro dell'arrivo. Rosso `__CPM_NO_G1905` + `__CPM_NO_G1906`: corpi tagliati (arrivo, scatti), panca a blocco, 14 oggetti sparsi, niente pullman.
+
+## Altri controlli
+Verdi: ritiro-518, ritiro-489, ritiro-1774, ritiro-1029, ritiro-1182 (rifatto da solo: in coppia era rosso per i fotogrammi), ritiro-968,
+ritiro-971, ritiro-1514, test:logic. **ritiro-701 rosso**: il braccio rosso non trova più i «passi sul posto» (P); è rosso uguale anche con le
+mie modifiche spente (`__CPM_NO_G1905`), quindi c'era già (probabilmente dal giro 1029, che ha fermato le gambe della clip idle).
+Non girati: gate completo e partita-vera (nessun file di partita toccato).
+
+Foto: `giri/ritiro-1905/ritiro-prima-dopo-384.jpg`, `giri/ritiro-1905/pullman-da-vicino.jpg` (cartella del progetto).
+
+## Secondo giro (1907-1909)
+Prima: unione del giro 1875 (braccia fuori partita, c8c1571f), così le foto sono fatte coi gesti nuovi.
+- 1907 / PO-2134: test atletici leggibili (`_test1907`, src/16). Corsie dipinte da x -6 a 6, linea di partenza, fotocellule a 0 e 20 m
+  (palo, piede, scatola, luci), tabellone «SPRINT 18 M» col tempo della batteria, quattro per batteria che partono insieme, preparatore
+  col cronometro accanto al traguardo, camera di fianco più vicina. Rosso `__CPM_NO_G1907`.
+- 1908 / PO-2135: pettorine nella partitella (`_pettMat1908`/`_pettorina1908`). Copia del materiale della maglia con un pezzo di shader
+  (stesso schema di `_stemma1838`): colora solo il busto nelle coordinate di riposo (|x| < 0,19, y 0,97-1,43, scollo), braccia e maniche
+  restano della maglia. Metà della squadra, solo in questa scena; alla fine della scena materiali rimessi e copie liberate. Staff e mete
+  dei giocatori spostati dal lato della camera (il mister passava a 3 m dall'obiettivo). Rosso `__CPM_NO_G1908`.
+- 1909 / PO-2136: ritiro-701 chiuso. Il braccio rosso non riproduceva più i passi sul posto perché dal giro 1029 (`_idleCalmo1029`) e dal
+  giro 1821 (gambe composte da fermi) il gioco li toglie anche col vecchio interruttore spento: era il controllo, non il gioco. Ora il braccio
+  rosso spegne anche `__CPM_NO_G1029P` e `__CPM_NO_G1821`; verde 0 difetti, rosso cade su P, W, S, T. ritiro-1905: A su 5 momenti per scena.
+
+Guardiano `npm run ritiro-1905` con (D) test atletici: tabellone e almeno 25 pezzi (verde 34, rosso 17) ed (E) pettorine: 4 corpi, lime nel
+primo piano 5,2% (rosso 0,6%, il prato). Verdi: ritiro-1905, ritiro-701, ritiro-518, ritiro-489, ritiro-1774, corsa-ritiro-1824, test:logic.
+braccia-1875: verde ok, rosso NON confermato su questo ramo (flessione 76 contro >90); sulla punta del suo ramo passa. Segnalato.
+Non girati: gate completo, partita-vera (nessun file di partita toccato), ritiro-1182/1029/968/971/1514 in questo giro.
+Foto: `giri/ritiro-1905/test-atletici-pettorine-prima-dopo-384.jpg`, `giri/ritiro-1905/pettorine-da-vicino.jpg`.
+
+## Terzo giro (1910-1911): costo e varietà
+- Misura (sonda `costo-ritiro-1910.mjs`, stessa macchina, prima = rossi 1905-1908 accesi): i giri 1905-1908 costavano fino a +22% di chiamate
+  di disegno (scatti 277 → 338) e +15-24% di geometrie vive; triangoli +0-2%. I fotogrammi del banco software oscillano troppo per giudicare.
+- 1910 / PO-2137: `_cuci1910` (src/16) cuce gli oggetti fermi (panca, pullman, fotocellule, corsie, tabellone) in una mesh per materiale.
+  Stesso aspetto. Ora: chiamate +1-7% sulle scene (scatti 296), la foto −7% (272 contro 294), geometrie +8-14%. Rosso `__CPM_NO_G1910`.
+- 1911 / PO-2138: varietà fra le stagioni. Causa misurata: `hashStr` di due stagioni vicine differisce di pochi bit, quindi il seme del
+  ritiro era quasi uguale ogni anno: ora sempre «sera» (R(9001) = 0,79 dalla stagione 1 alla 9) e scene nello stesso ordine 7 stagioni su
+  10. Ora il seme passa da `_mix32` (`_semeRitiro1911`, anche in src/18 per l'ordine delle scene) e il paesaggio segue il clima della
+  località del piano (`_paes1911`): monti, acqua (lago o mare, colline basse, cielo terso), pini (quasi solo abeti), caldo (erba e
+  colline bruciate, chiome olivastre, cielo velato), valle (cielo coperto, foschia vicina), collina. Rosso `__CPM_NO_G1911`.
+  ⚠️ L'acqua sta oltre gli alberi e dalle camere attuali quasi non si vede: il luogo si riconosce soprattutto da cielo e alberi.
+Guardiano `npm run ritiro-1911`: (C) mesh negli oggetti di scena scatti 22 / arrivo 11 (rosso 77 / 26); (V) per tre club e dieci stagioni
+8-10 ordini diversi, giorno e sera, 5-6 paesaggi (rosso 3-4 ordini, quasi sempre sera, 2 paesaggi). ritiro-1774 ora gira col paesaggio
+fisso (`__CPM_NO_G1911`): la stagione del suo salvataggio è una pineta e (A) conta le chiome delle latifoglie.
+Verdi: ritiro-1911, ritiro-1905, ritiro-518, ritiro-701, ritiro-489, ritiro-1774, ritiro-1182, corsa-ritiro-1824, test:logic.
+Non girati: gate, partita-vera, career-critical (in src/18 cambia solo il seme dell'ordine delle scene del ritiro).
+Foto: `giri/ritiro-1905/stagioni-prima-dopo-384.jpg` (stagioni 3, 4, 5: prima e dopo, prima pagina e foto di squadra).
+
+## Giro 1912 / PO-2139: lo stesso difetto del seme nel resto del gioco
+Causa comune: `hashStr` (djb2 con xor) di due stringhe che differiscono solo nell'ultima cifra (stagione, settimana) cambia solo i bit bassi.
+Il difetto si vede quando quel numero si legge coi bit ALTI: generatore `R=n=>LCG(seme+n*K)/2^32`, `seed%10000/10000`, `k>>3`, soglie tipo
+`%100<34`. Letto con `%L` su un elenco corto (frasi, nomi) va bene. Censimento con la sonda/guardiano `semi-1912.mjs` (10 stagioni, funzioni vere):
+- **corretti (solo aspetto):** presentazione (ampiezza 0,51 → 0,85), impegni spot/ospedale/scuola (0,39-0,50 → 0,82), galà 3D (seme fisso 7 →
+  0,82). `_semeVario1912` / `_semeGala1912` in src/16, presentazione in src/18. Rosso `__CPM_NO_G1912`.
+- **già vari:** folla e coreografia (10/10), cartelloni pubblicitari (0,82), autografi (0,83), ora della partita (2-3 su 3 possibili),
+  frasi a fine stagione e firma (`%L`: tutte le scelte possibili escono).
+- **NON toccati, toccano la partita o la carriera (al coordinatore):** meteo della settimana `meteoSede775` (src/08: `seed%10000`; per la
+  stessa settimana stesso tempo 8-10 stagioni su 10; il meteo entra in `decideExecution` e nella scelta delle situazioni `is_wet`);
+  stile del «mister di prima» `misterPrima912` (src/08: `k>>3`, 3 stili su 10 stagioni). Da guardare con la stessa lente: generatori
+  `seededRng` (xorshift, il primo numero da semi vicini è quasi uguale) seminati con stagione/settimana/minuto.
+Verdi: semi-1912 (verde e rosso), gala-1029, gala-1757, impegni-863, presentazione-1758, test:logic. Non girati: gate, partita-vera.
+Nessuna foto nuova: cambia solo quale variante esce in ciascuna stagione, le scene sono quelle di prima.
+
+## Giro 1913 (PO-2140) — meteo, mister di prima, generatori seededRng (solo misura, gioco non toccato)
+
+- **Meteo** (`meteoSede775`, src/08; sonda `tests/visual/meteo-1913.mjs`, 3 club × stagioni 2-11 × 38 settimane = 1140 gare):
+  oggi stesso tempo della stessa settimana dell'anno prima **83,3%**, pioggia 12,2%, nebbia 5,1%; col seme mescolato
+  (`_mix32`) **12,7%**, pioggia 9,6%, nebbia 5,7%. Il tempo entra nella partita (`decideExecution`, campo bagnato):
+  scelta di Antonio sulla scheda del thread, non toccato.
+- **Mister di prima** (`misterPrima912`): lo stile esce da `(k>>3)` (bit alti di un hash che cambia solo in fondo) e
+  va in `TATTICHE_MOTORE.persona` della partita (src/15) → tocca la partita, nella stessa scheda.
+- **seededRng** (sonda /tmp, 10 stagioni, primo e terzo numero estratto): tutti i chiamanti seminati con stagione o
+  settimana sono risultati, infortuni, convocazioni, mercato. Nessuno di aspetto o frasi → niente da correggere qui.
+  Si ripetono in modo normale (5-8 decimi diversi su 10, il caso atteso e' ~6,5) tranne uno:
+  **controfferta di ingaggio** (src/18 «counter», `<0,62`): stesso sì/no ogni stagione per club
+  (milan n×9, realmadrid S×10, juventus S×10, psg n×10). Mercato: passato al coordinatore, non toccato.
+
+### Giro 1913, seconda parte — le tre correzioni accese (scelte di Antonio 24/12 12:38)
+
+Schede del thread: «Sì, per tutti dalle prossime partite» (meteo + stile del mister di prima) e «Sì, per tutti dalle
+prossime trattative» (controfferta). `VARIO1913` in src/08 (`_g1913`, `_seme1913`; prova `window.__CPM_G1913="nessuno"`
+= gioco di prima). Misurato col guardiano `npm run meteo-1913` (verde + rosso visto):
+- meteo: stesso tempo dell'anno prima 83,3% → 12,7%, pioggia 12,2% → 9,6%;
+- mister di prima: 2 → 5 stili su 10 stagioni;
+- controfferta: club che cambiano risposta 5/10 → 10/10, quota del sì 43% → 47% (la soglia 0,62 è invariata: il 43%
+  di oggi viene dal primo numero di xorshift su questi semi).
+Nulla si salva: le partite già giocate restano com'erano. impulsi-775 T0 confronta ora col seme mescolato.
+Verdi: meteo-1913, impulsi-775, esordio-912, semi-1912, test:logic (81), save-compat (15).
+Non girati: gate, partita-vera, career-critical.
+
+## Giro 1914 (PO-2141): scene 3D fuori partita su altri schermi
+
+Mandato: fotografare le scene 3D fuori dalla partita a 360×640, 412×915, tablet (820×1180 / 1180×820) e in orizzontale (915×412);
+cercare persone tagliate, testi sopra i visi, tasti sopra la scena, scene lontane o con bordi vuoti; correggere senza toccare 384×758.
+
+**Misura** (sonda `tests/visual/inquadra-1914.mjs`: corpi accesi, tempo virtuale fermo, stessa scena a tutte le misure; `CPM_INV=1`
+monta anche titolo, frase e «Salta» veri):
+- In verticale e su tablet nessuna scena taglia più persone che a 384. Unica eccezione: la firma a 412×915 perde una testa (scena del
+  cantiere «Arricchire gli ambienti 3D fuori dal campo», lasciata a loro).
+- Nessun viso coperto da titolo, frase o «Salta» (controllo con `elementFromPoint`: non vede gli strati senza puntatore, da rifare coi
+  rettangoli dei testi).
+- **In orizzontale** le scene tenevano il campo verticale pensato per il telefono in piedi: campo orizzontale 78-89°, persone in una
+  striscia larga 11-36% dello schermo con i lati vuoti.
+
+**Correzione** (`_oriz1914`, src/16, dentro l'involucro `_velo1029` del disegno): solo se lo schermo è più largo che alto e la scena lo
+chiede (`scene.userData.oriz1914`), il campo orizzontale si limita al tetto della scena per quel solo disegno, poi torna com'era.
+Tetti: galà 75 · spot/ospedale/scuola 72 · autografi 60 · infermeria 58. Esclusi: presentazione (la fila parte dal 4% del bordo),
+parata e spogliatoio (si taglierebbero persone); firma, sala stampa e ufficio sono dell'altro cantiere.
+
+| 915×412 | altezza persona prima → dopo | larghezza gruppo prima → dopo | tagliate (anche 10 s dopo) |
+|---|---|---|---|
+| galà | 0,467 → 0,574 | 0,47 → 0,58 | 0 |
+| galà vincitore | 0,206 → 0,254 | 0,22 → 0,26 | 0 |
+| spot | 0,433 → 0,487 | 0,16 → 0,18 | 0 |
+| ospedale | 0,330 → 0,367 | 0,14 → 0,16 | 0 (col tetto 66 il bimbo seduto usciva in basso: 72) |
+| scuola | 0,278 → 0,307 | 0,18 → 0,20 | 0 |
+| infermeria | 0,368 → 0,663 | 0,17 → 0,31 | 0 |
+| fisioterapia | 0,340 → 0,612 | 0,19 → 0,33 | 0 |
+| autografi | 0,397 → 0,569 | 0,36 → 0,50 | 0 |
+
+384×758, 360×640 e 820×1180: nessun cambiamento (il tetto non si applica). 1180×820: solo infermeria/fisio, 0,415 → 0,434, 0 tagliate.
+Foto prima/dopo: `giri/ritiro-1905/orizzontale-prima-dopo.jpg`.
+
+**Guardiano** `npm run orizzontale-1914` (A verticale invariato, B tetto applicato, C campo rimesso dopo un disegno vero, D tetti nel
+sorgente), rosso `__CPM_NO_G1914`. Verdi: orizzontale-1914 (verde + rosso visto), test:logic 81, impegni-863, infermeria-1029,
+autografi-883, gala-1029, check-src. `lampeggi-1241` rosso sul pullman (14 coppie) **anche col rimedio spento**: non dipende da questo
+giro. Non girati: gate, partita-vera (partita non toccata: l'involucro restituisce subito il disegno se la scena non ha la bandiera).
+
+Restano: firma a 412×915 (altro cantiere); controllo «testi sopra i visi» coi rettangoli dei testi; spogliatoio e parata in orizzontale;
+gruppo dell'ospedale spostato di lato in orizzontale; lati neri del galà vincitore in orizzontale.

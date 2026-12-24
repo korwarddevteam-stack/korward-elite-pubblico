@@ -60,6 +60,30 @@ const COSTRUISCI = `(function(cfg){const P=window.__CPM_CAREER.snapshot();const 
   const n=all.length;const io=cfg.io<0?n+cfg.io:cfg.io;const ord=[...altri.slice(0,io),noi,...altri.slice(io)];
   return ord.map((t,i)=>({...t,pts:Math.max(0,cfg.top-i*cfg.passo),gd:0,gf:0,ga:0}));})`;
 
+/* [giro 1650] dal giro 1457 il tasto e' spento quando la partita chiave e' QUESTA settimana («giocala qui sotto»): il giocatore la simula dalla Home col tasto Simula; il banco fa lo stesso (copiato da salta-163, giro 1542). */
+const sblocca1542 = async (page) => { let fatto = false; for (let g = 0; g < 4; g++) { if (!(await sblocca1542uno(page))) break; fatto = true; } return fatto; };
+const sblocca1542uno = async (page) => {
+  const ferma = () => page.evaluate(() => { const t = document.querySelector('[data-cpm="salta163-tasto"]'), mo = document.querySelector('[data-cpm="salta163-motivo"]');
+    return !!(t && t.disabled && mo && /questa settimana: gioca/i.test(mo.innerText || '')); });
+  if (!(await ferma())) return false;
+  /* settimana non ancora vissuta: Simula chiede prima «Vivi la settimana»; il banco la segna vissuta (qui si giudica il salto, non la settimana) */
+  if (await page.evaluate(() => { const b = document.querySelector('[data-cpm="simula-v2"]'); return !!(b && b.disabled); })) {
+    await page.evaluate(() => { try { window.__CPM_CAREER.patch({ weekLived: true }); } catch (e) {} }); await sleep(700); }
+  const el = await page.$('[data-cpm="simula-v2"]'); if (!el) return false;
+  try { await el.scrollIntoViewIfNeeded(); await el.click({ timeout: 4000 }); } catch (e) { return false; }
+  await sleep(600); const c = await page.$('[data-cpm="simula-conferma"]'); if (c) { try { await c.click({ timeout: 4000 }); } catch (e) {} }
+  for (let i = 0; i < 40 && (await ferma()); i++) await sleep(400);
+  await sleep(800); return true;
+};
+/* [giro 1650] le finestre di scelta («Un momento che ricorderai», offerta di mercato) tornano se le si chiude col banco: il giocatore sceglie e legge l'esito; il banco pure.
+   Arrivano anche subito DOPO il tocco del tasto (l'evento e' della settimana che parte): per questo si richiude e si riprova una volta. */
+async function chiudiScelte1650(page) {
+  for (let r = 0; r < 8 && (await page.evaluate(() => !!document.querySelector('[role=dialog],[data-cpm=offerta23]'))); r++) {
+    const bt = page.getByRole('button', { name: /ci penso|rifiut/i }).first();
+    if (await page.evaluate(() => !!document.querySelector('[data-cpm=offerta23]')) && await bt.count()) await bt.click({ timeout: 4000 }).catch(() => {});
+    else await page.evaluate(() => { const d = document.querySelector('[role=dialog]'); const b = d && [...d.querySelectorAll('button')].find(x => !x.disabled); if (b) b.click(); else { try { window.__CPM_CAREER.dismiss(); } catch (e) {} } });
+    await sleep(1200); }
+}
 const clicca = async (page, sel, prova = 0) => { const el = await page.$(sel); if (!el) return false; if (await el.isDisabled().catch(() => false)) return false; try { await el.scrollIntoViewIfNeeded(); await el.click({ timeout: 4000 }); return true; } catch (e) { if (prova < 2) { await sleep(400); return clicca(page, sel, prova + 1); } return false; } };
 async function aspettaFine(page, maxMs) { const t0 = Date.now(); while (Date.now() - t0 < maxMs) { const st = await page.evaluate(() => { const el = document.querySelector('[data-cpm="salta163"]'); return el ? el.getAttribute('data-salta163') : 'assente'; }); if (st !== 'corsa') return st; await sleep(400); } return 'scaduto'; }
 const ultima = (page) => page.evaluate(() => { const L = window.__CPM_SALTA153 || []; return L[L.length - 1] || null; });
@@ -155,8 +179,11 @@ try {
         const st = await stato(page);
         if (st.s !== 3 || st.w > 38 || st.screen !== 'dashboard') break;
         if (st.motivo && /finestra/.test(st.motivo)) { tocchi++; await page.evaluate(() => { window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.chiudi163(); }); await sleep(700); }
-        const c = await corsa(page, 200000);
-        if (!c.avviata) { const s2 = await stato(page); note.push(`${nome}: tasto non cliccabile a W${s2.w}: ${s2.motivo}`); break; }
+        await chiudiScelte1650(page);
+        await sblocca1542(page);
+        let c = await corsa(page, 200000);
+        if (!c.avviata) { await chiudiScelte1650(page); await sblocca1542(page); c = await corsa(page, 200000); }
+        if (!c.avviata) { const s2 = await stato(page); note.push(`${nome}: tasto non cliccabile a W${s2.w}: ${s2.motivo}`); note.push(`${nome}: finestre aperte: ${await page.evaluate(() => [...document.querySelectorAll('[role=dialog],[data-cpm^=offerta],[data-cpm^=intervista],[data-cpm^=momento],[data-cpm^=settimana],[data-cpm^=partita]')].map(e => (e.getAttribute('data-cpm') || 'dialog') + ':' + e.innerText.replace(/\\s+/g, ' ').slice(0, 90) + ' [' + [...e.querySelectorAll('button')].map(b => b.innerText.replace(/\\s+/g, ' ').slice(0, 20)).join('|') + ']').join(' || '))}`); break; }
         corse++; tocchi += 2;
         if (c.esito === 'scaduto') { ok(false, `${nome}: la corsa non si è fermata entro 200 s`); break; }
         const motivo = c.fine ? c.fine.motivo : '?'; fermate[motivo] = (fermate[motivo] || 0) + 1;

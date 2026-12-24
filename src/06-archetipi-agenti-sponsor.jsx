@@ -503,14 +503,24 @@ function agentCheckinAsk(p,ag){
     estero:"provare un campionato straniero",fedelta:"restare legato a questo club"};
   const ricordo=amb?`Mi avevi detto che quello che volevi era ${AMB_TXT[amb]||"qualcosa di importante"}.`:null;
   let lettura="Ti seguo da un po' e volevo sentire la tua, prima di muovermi.";
-  if(adv.temi.indexOf("spazio")>=0)lettura="Secondo me il problema non è il tuo rendimento: è che non stai ricevendo lo spazio che meriti.";
+  /* [giro 1917 · PO-2144] da infortunato il procuratore diceva «Ti vedo bene, e la squadra gira» (carriera vera, stop di 14 settimane,
+     6 ancora da fare): fermo, prima viene il rientro. Rosso window.__CPM_NO_G1917. */
+  const _inf1917=!!(_p.injured||(_p.injury&&(_p.injury.weeksRemaining|0)>0))&&!(typeof window!=="undefined"&&window.__CPM_NO_G1917);
+  if(_inf1917)lettura="Prima pensiamo a rimetterti in piedi: del mercato parliamo quando sei di nuovo in campo.";
+  else   if(adv.temi.indexOf("spazio")>=0)lettura="Secondo me il problema non è il tuo rendimento: è che non stai ricevendo lo spazio che meriti.";
   else if(adv.temi.indexOf("rendimento")>=0)lettura="I numeri non stanno arrivando come speravamo. Non è un dramma, ma va detto.";
   else if(adv.temi.indexOf("scadenza")>=0)lettura="Il tuo contratto si avvicina alla fine, e queste sono le settimane in cui si decide.";
   else if(adv.temi.indexOf("stipendio")>=0)lettura="Il tuo contratto non rispecchia più il giocatore che sei diventato.";
   else if(adv.temi.indexOf("morale")>=0)lettura="Ti vedo giù. Prima di parlare di mercato voglio capire da cosa dipende.";
   else if(adv.verso==="restare")lettura="Ti vedo bene, e la squadra gira. Non avrei fretta di muovermi.";
-  return{apertura:"Abbiamo fatto parecchia strada negli ultimi mesi.",ricordo,lettura,
-    domanda:"Dimmi sinceramente: sei felice qui?",opzioni:AGENT_CHECKIN_OPTS,temi:adv.temi};
+  /* [giro 1981 · PO-2208, coordinatore 24/12 «ripetizioni»] il confronto col procuratore torna ogni ~18 settimane e apriva sempre con le
+     stesse due frasi (3 carriere x 3 stagioni: 15 volte identiche). Ora apertura e domanda girano su quattro varianti nello stesso tono,
+     una diversa a ogni confronto (la settimana del confronto cambia gruppo di 13). Risposte, effetti e lettura invariati. Rosso __CPM_NO_G1981. */
+  const _n1981=(typeof window!=="undefined"&&window.__CPM_NO_G1981)?0:(((_p.season||1)-1)*3+Math.floor((_p.week||1)/13)+((typeof hashStr==="function")?Math.abs(hashStr(String((a&&a.name)||"ag"))):0))%4;
+  const _AP1981=["Abbiamo fatto parecchia strada negli ultimi mesi.","Volevo fare il punto con te, con calma.","Ci sentiamo spesso, ma oggi voglio parlarti per bene.","Prima di fare qualsiasi telefonata voglio sentire te."];
+  const _DO1981=["Dimmi sinceramente: sei felice qui?","Parliamoci chiaro: qui stai bene?","Te lo chiedo senza giri di parole: sei contento qui?","Una domanda sola, e voglio la verità: qui ti trovi bene?"];
+  return{apertura:_AP1981[_n1981],ricordo,lettura,
+    domanda:_DO1981[_n1981],opzioni:AGENT_CHECKIN_OPTS,temi:adv.temi};
 }
 
 /* L'esito, puro: dalla scelta ai campi da scrivere. Chi chiama applica — cosi' la regola e'
@@ -853,7 +863,9 @@ if(typeof window!=='undefined'){window.AGENT_ARCHETYPES=AGENT_ARCHETYPES;window.
   window.agentRosterFor=agentRosterFor;window.agentRapportTier=agentRapportTier;window.agentRemember=agentRemember;
   window.agentInit=agentInit;window.agentAdvice=agentAdvice;}/* esposti per i guardiani in node */
 
-const CLUB_SPONSOR_POOL=["VOLTARA","SKYLINEA","FORTEZZA","PIXEL+","RAPIDO","NORDIK","TITANIO","METEORA","PONTE","QUADRIFOGLIO","SIRENA","CRISTALLA","ORAFICIO","VELATOUR"];
+/* [giro 1970 / PO-2197] i nomi di prima che ricordavano marchi veri (Kappa, Nexon, Banca Adria, Volt, Pixel Plus, Rapido, Quadrifoglio): la migrazione li porta qui */
+const MARCHI_RINOMINATI1970={"Kappa Ridge":"Crinale Sport","Nexon Worldwide":"Orizzalba Worldwide","Lumera Worldwide":"Orizzalba Worldwide","Banca Adria":"Banca Vallaurea","Volt Energy":"Ventara Energia","PIXEL+":"VIVISCHERMO","RAPIDO":"LESTOVIA","QUADRIFOGLIO":"ROSAVENTO","TESSELLA":"VIVISCHERMO"};/* [giro 1971] Lumera e Tessella sono marchi registrati (schermi, software): secondo giro di nomi */
+const CLUB_SPONSOR_POOL=["VOLTARA","SKYLINEA","FORTEZZA","VIVISCHERMO","LESTOVIA","NORDIK","TITANIO","METEORA","PONTE","ROSAVENTO","SIRENA","CRISTALLA","ORAFICIO","VELATOUR"];
 function genClubSponsor(club,season,prestigeEff){
   const cid=(club&&(club.id||club.n))||"x";const sd=Math.abs(hashStr("clubsponsor|"+cid+"|"+season));
   const is2nd=(typeof LEAGUE_PAIRS!=="undefined")&&LEAGUE_PAIRS.some(pr=>pr[1]===(club&&club.lg));

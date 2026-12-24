@@ -16,11 +16,12 @@ const srv = await startServer(process.env.MROOT || undefined);/* MROOT: pagina c
 const page = await browser.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
 const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 160)));
 await page.addInitScript(() => { window.__CPM_POP224 = 1; });
+if (process.env.NAZ) await page.addInitScript(N => { window.__NAZ1786 = N; }, process.env.NAZ);/* [giro 1786] NAZ: nazione dell'eroe */
 if (process.env.FLAG) await page.addInitScript(F => { for (const k of F.split(',')) window[k] = 1; }, process.env.FLAG);/* [giro 1519] interruttori di prova (es. FLAG=__CPM_NO_G1519) *//* le card della home che chiedono una presa d'atto diventano finestre, come in gioco */
 await page.addInitScript(([REC, REV, CAP]) => { if (CAP !== '') window.__RECCAP = +CAP; if (REC !== '') window.__REC = +REC; if (REV !== '') window.__REV = +REV; }, [process.env.REC || '', process.env.REV || '', process.env.RECCAP || '']);/* taratura simulata (solo con MROOT) */
 await page.addInitScript(([CLUB, OVR, TRUST, MOR0, NOME, ETA0, WAGE0]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1;
   const st = {}; ['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].forEach(k => st[k] = OVR);
-  localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: NOME, nation: 'Italia', avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: +(ETA0 || 21), ovr: OVR, position: 'Attaccante', tutorialDone: true, popularity: 30,
+  localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: { name: NOME, nation: (window.__NAZ1786 || 'Italia'), avatarId: 0, proStatus: 'pro', proSeason: 1, season: 1, week: 1, age: +(ETA0 || 21), ovr: OVR, position: 'Attaccante', tutorialDone: true, popularity: 30,
     club: JSON.parse(CLUB), stats: st, form: 70, morale: MOR0, coachTrust: TRUST, fatigue: 10, contract: { duration: 4, wage: +(WAGE0 || 20000), expiresAtSeason: 5 } } })); }, [CLUB, OVR, TRUST, MOR0, NOME, ETA0, process.env.WAGE0 || '']);/* [giro 1517] WAGE0: ingaggio iniziale */
 /* [giro 1514e] SAVE_FILE: tutto il localStorage di una carriera vera (es. quella del figlio, da misura-figlio-1514) al posto della carriera sintetica */
 if (process.env.SAVE_FILE) await page.addInitScript(ls => { if (sessionStorage.getItem('sf1514')) return; for (const [k, v] of Object.entries(ls)) localStorage.setItem(k, v);
@@ -33,16 +34,23 @@ const out = fs.createWriteStream(OUT); let stag = 0;
 let infDone = false;
 const snap = () => page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const m = (p.matchHistory || []).slice(-1)[0] || null;
   const st = (typeof ordinaClassifica259 === 'function' ? ordinaClassifica259(p.standings || [], (a, b) => (b.pts || 0) - (a.pts || 0)) : (p.standings || []));
-  const fatti = { pos: st.findIndex(t => t && t.id === (p.club && p.club.id)) + 1, n: st.length, pts: (st.find(t => t && t.id === (p.club && p.club.id)) || {}).pts, gol: p.goals, ass: p.assists, pres: p.matches, golTot: p.totalGoals,
+  const fatti = { pos: st.findIndex(t => t && t.id === (p.club && p.club.id)) + 1, n: st.length, pts: (st.find(t => t && t.id === (p.club && p.club.id)) || {}).pts, gol: p.goals, ass: p.assists, pres: p.matches, golTot: p.totalGoals, ctr: p.contract ? [p.contract.wage, p.contract.expiresAtSeason] : null,/* [giro 2003] il contratto a ogni passo */
     inj: p.injured ? (p.injuryType || 'si') + ' ' + (p.injuryWeeks || 0) : null, eta: p.age, club: p.club && p.club.n, lega: p.club && p.club.lg, naz: p.nation, /* [giro 1666] la Nazionale */ caps: p.nationalCaps, em: p.euroMondiale && { t: p.euroMondiale.type, ph: p.euroMondiale.phase, qi: p.euroMondiale.qualMatchIdx, qp: p.euroMondiale.qualPts, gi: p.euroMondiale.groupMatchIdx, gp: p.euroMondiale.groupPts, ko: p.euroMondiale.koPhase, el: p.euroMondiale.eliminated, ch: p.euroMondiale.champion, done: p.euroMondiale.done, act: p.euroMondiale.active }, nc: p.nationsCupQueue && { i: p.nationsCupQueue.matchIdx, pts: p.nationsCupQueue.pts, done: p.nationsCupQueue.done, n: (p.nationsCupQueue.opponents || []).length }, trof: (p.trophies || p.honours || []).length,
     eco: { fit: p.fitnessCoachRel, vice: p.assistantCoachRel, ovr: p.ovr, pr: p.club && p.club.p, wage: p.contract && p.contract.wage, scad: p.contract && p.contract.expiresAtSeason, val: p.value, bank: p.bankBalance, patr: (typeof patrimonioNetto24 === 'function' ? patrimonioNetto24(p) : null), sp: (p.sponsors || []).reduce((a, x) => a + ((x && x.weekly) || 0), 0), nsp: (p.sponsors || []).length, staff: (typeof staffCostTot24 === 'function' ? staffCostTot24(p) : null), beni: (p.beni24 || []).length, agente: !!p.hasAgent, svinc: !!p.contractExpired } };/* [giro 1517] economia */
   return { fatti, s: p.season, w: p.week, mor: p.morale, form: p.form, trust: p.coachTrust, role: p.squadRole, log0: (p.log || [])[0] || '', nmh: (p.matchHistory || []).length,
     m: m && { won: m.won, drew: m.drew, g: m.goals, r: m.rating, sq: !!m.squalificato, inj: !!m.injured }, scr: window.__CPM_CAREER.screen() }; });
 for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
-  if (TRASF && stag + 1 === TRASF && (await page.evaluate(() => window.__CPM_CAREER.snapshot().week)) === 5 && !globalThis.__fatto1480) { globalThis.__fatto1480 = 1;
-    const tr = await page.evaluate((LEGA) => { const C = window.__CPM_CAREER; const p = C.snapshot(); const c = CLUBS.filter(x => x.lg === LEGA).sort((a, b) => b.p - a.p)[2]; if (!c) return null;
-      const o = generateTransferOffer(p) || {}; Object.assign(o, { club: c, type: 'trasferimento definitivo', minutaggio: 70, moralBonus: 5, growthBonus: 5, prestigeRatio: 1, wage: 30000, duration: 3 }); C.setOffer(o); return c.n + ' (' + c.lg + ')'; }, LEGA_DEST);
-    await sleep(600); if (tr) { await page.evaluate(() => window.__CPM_CAREER.acceptOffer && window.__CPM_CAREER.acceptOffer()); await sleep(1000); }
+  if (TRASF && stag + 1 === TRASF && (await page.evaluate(() => window.__CPM_CAREER.snapshot().week)) === +(process.env.TRASF_W || 5) /* [giro 1825] TRASF_W */ && !globalThis.__fatto1480) { globalThis.__fatto1480 = 1;
+    const tr = await page.evaluate((LT) => { const [LEGA, TIPO] = LT.split('|'); const C = window.__CPM_CAREER; const p = C.snapshot(); const c = CLUBS.filter(x => x.lg === LEGA).sort((a, b) => b.p - a.p)[2]; if (!c) return null;
+      const o = generateTransferOffer(p) || {}; Object.assign(o, { club: c, type: 'trasferimento definitivo', minutaggio: 70, moralBonus: 5, growthBonus: 5, prestigeRatio: 1, wage: 30000, duration: 3 });
+      /* [giro 1923] TIPO = prestito | prestito con opzione | prestito con obbligo: il prestito accettato davvero (rientro o riscatto) */
+      if (TIPO) { Object.assign(o, { type: TIPO, duration: 1 }); if (TIPO !== 'prestito') Object.assign(o, { buyClause: 2500000, minMatches: TIPO === 'prestito con obbligo' ? 10 : null }); }
+      C.setOffer(o); return c.n + ' (' + c.lg + ')'; }, [LEGA_DEST, process.env.TIPO || ''].join('|'));
+    await sleep(1200); if (tr) { /* [giro 1966] il tasto ACCETTA della scheda: l'aggancio acceptOffer legge l'offerta del render in cui si e'
+      registrato e a stagione in corso (sett. 20-22) la trovava vuota, cosi' il trasferimento di gennaio non partiva mai (misurato: club
+      invariato in 2 carriere su 2, nessuna memoria ex_club). Se il tasto non c'e', l'aggancio come prima. */
+      const via = await page.evaluate(() => { const az = document.querySelector('[data-cpm="offerta1247-azioni"]'); const b = az && [...az.querySelectorAll('button')].find(x => /^\s*accetta/i.test(x.innerText)); if (b) { b.click(); return 'tasto'; } window.__CPM_CAREER.acceptOffer && window.__CPM_CAREER.acceptOffer(); return 'aggancio'; });
+      await sleep(1500); const dopo = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); return p.club && p.club.n; }); out.write(JSON.stringify({ k: 'trasf-firma', via, club: dopo }) + '\n'); }
     out.write(JSON.stringify({ k: 'trasf', s: stag + 1, verso: tr }) + '\n'); await page.evaluate(() => window.__CPM_CAREER.dismiss()); }
   /* [giro 1481] INFORT="s:w:settimane": infortunio grave provocato a quella settimana (racconti durante e dopo l'infortunio lungo) */
   if (process.env.INFORT && !infDone) { const [is, iw, iN] = process.env.INFORT.split(':').map(Number); const cur = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); return [p.season || 1, p.week || 1]; });
@@ -120,5 +128,6 @@ for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
     stag++; if (stag >= STAG) break; await page.evaluate(() => window.__CPM_CAREER.startNewSeason()); await sleep(1200); await page.evaluate(() => window.__CPM_CAREER.dismiss()); }
   if (String(r).startsWith('error')) { console.log('ERR', r); break; }
 }
+if (process.env.SAVE_END) fs.writeFileSync(process.env.SAVE_END, JSON.stringify(await page.evaluate(() => window.__CPM_CAREER.snapshot())));/* [giro 1916] SAVE_END: la carriera a fine corsa */
 if (process.env.TOUT) { const T = await page.evaluate(() => window.__T1426S || null); fs.writeFileSync(process.env.TOUT, JSON.stringify(T)); }/* [giro 1426] testi composti registrati (pagina di lib/testi-1426.mjs) */
 out.end(); console.log('errori', errors.length ? errors.join('|') : 0); await browser.close(); srv.close();

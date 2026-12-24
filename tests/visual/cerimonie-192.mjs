@@ -65,7 +65,7 @@ if (SOLO.includes('A')) {
   if (!(r.passi >= 15 && r.vel >= 2.8 && r.slitt >= 0.2)) guasti.push('A rosso: il difetto non si vede ' + JSON.stringify(r));
 }
 if (SOLO.includes('B')) {
-  const v = misuraB(await cerimonia([], 'cup', fineCaptain)), r = misuraB(await cerimonia(['__CPM_NO_G192B'], 'cup', fineCaptain));
+  const v = misuraB(await cerimonia([], 'cup', fineCaptain)), r = misuraB(await cerimonia(['__CPM_NO_G192B', '__CPM_NO_G1711'], 'cup', fineCaptain));
   const PIENO = !!process.env.CPM_EC_PIENO;/* [giro 565] percorso intero (camminata + presa + alzata), come prima: sul runner lento non arriva */
   const ec = misuraB(await cerimonia([], 'cup', () => { const W = window.__CPM_G192B; return W && W.fr.filter(f => f.b === 'lift').length > 12; }, ['__CPM_EROE_CAPITANO192'], PIENO ? null : 'lift'));
   const ecR = misuraB(await cerimonia(['__CPM_NO_G192B'], 'cup', fineCaptain, ['__CPM_EROE_CAPITANO192'], PIENO ? null : 'pass'));
@@ -113,7 +113,7 @@ async function parata(flags) {
     coppa: coppa.length, faccia: med(coppa.map(c => c.faccia)), sopra: med(coppa.map(c => c.sopra)), presa: med(coppa.map(c => c.presa)), gomiti: med(coppa.map(c => Math.min(c.gomL, c.gomR))) };
 }
 if (SOLO.includes('D')) {
-  const v = await parata(process.env.CPM_NO_G1159 ? ['__CPM_NO_G1159'] : []), r = await parata(['__CPM_NO_G192D']);/* [giro 1159] CPM_NO_G1159=1: il verde col piede della coppa a -0,03 (deve uscire rosso) */
+  const v = await parata(process.env.CPM_NO_G1159 ? ['__CPM_NO_G1159'] : []), r = await parata(['__CPM_NO_G192D', '__CPM_NO_G1711']);/* [giro 1159] CPM_NO_G1159=1: il verde col piede della coppa a -0,03 (deve uscire rosso) */
   righe.push('D verde ' + JSON.stringify(v), 'D rosso ' + JSON.stringify(r));
   if (!(v.punti >= 10 && v.sat >= 0.85 * v.satRif && v.tono <= 12)) guasti.push('D verde: pullman sbiadito ' + JSON.stringify(v));
   if (!(v.coppa >= 3 && v.faccia === 0 && v.sopra >= 0.15 && v.presa <= 0.20 && v.gomiti >= 140)) guasti.push('D verde: coppa/braccia ' + JSON.stringify(v));

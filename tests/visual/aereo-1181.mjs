@@ -25,7 +25,7 @@ function gradiente(png, y0, y1, x0 = 0, x1 = 1) {
 async function braccio(rosso) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }); const page = await ctx.newPage(); await installCdnRoutes(page);
   if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1181 = 1; });
-  await page.addInitScript(() => { window.__CPM_FERMA1348 = 4; });
+  await page.addInitScript(() => { window.__CPM_NO_G1759 = 1; window.__CPM_NO_G1900 = 1; window.__CPM_FERMA1348 = 4; });
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);

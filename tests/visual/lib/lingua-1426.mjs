@@ -19,6 +19,7 @@ export const REGOLE1426 = [
   ['il davanti a vocale', new RegExp('\\b(il|del|al|dal|nel|sul|contro il) (' + VOC + ')')],
   ['il davanti a «al» o «8°»', /\b(al|il|del|dal|nel) (8|11)°/],
   ['articolo doppio', /\b(il|lo|del|al|dal|nel|sul|col) (la|il|lo|l'|i|gli|le) /],
+  ['la davanti a vocale', /\b(la|della|alla|dalla|nella|sulla|con la|contro la) (Italia|Inghilterra|Argentina|Olanda|Irlanda|Austria|Ucraina|Islanda|Albania|Algeria|Ungheria|Australia|Estonia)\b/],/* [giro 1783] «La prima maglia della Italia» */
   ['nazione senza articolo', new RegExp('\\b(contro|da|sconfitti da|eliminati da|battuti da) (' + NAZ + ')\\b')],
   ['singolare + verbo plurale', /\b(il|la|lo) [a-zà-ù]+ (restano|rimangono|vanno|tornano)\b/],
   ['parola ripetuta', /\b(?!(?:ancora|molto|sempre|piano|forza|bravo|dai|via|alè|olè|goal|gol)\b)([a-zà-ù]{4,}) \1\b/i],

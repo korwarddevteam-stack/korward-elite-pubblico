@@ -43,7 +43,9 @@ for (let t = 0; t < N * 3 && giud.length < N; t++) {
     if (iK < 0 || iE < 0) { console.log(`  scena ${t}: arco non campionato`); continue; }
     const k = R[iK], e = R[iE], z0 = k.gz, tz = k.tz, op = R[iE].op;
     const xmax = Math.max(...R.slice(iK, iE + 1).map(f => f.bx)), dietro = +(xmax - k.gx).toFixed(2);
-    const dz = +Math.abs(e.bz - e.gz).toFixed(2), est = Math.abs(tz - z0) > 0.3 ? +(Math.abs(e.gz - z0) / Math.abs(tz - z0)).toFixed(2) : 1;
+    /* [giro 1680] nel tuffo il corpo si ferma 1,2 u prima del pallone (ci arrivano le mani: mani-parata-1680): il tragitto intero e' quello meno il braccio */
+    const dT = Math.abs(tz - z0), trg = op === 'gk_dive' ? Math.max(Math.min(dT, 0.15), dT - 1.2) : dT;
+    const dz = +Math.abs(e.bz - e.gz).toFixed(2), est = trg > 0.3 ? +(Math.abs(e.gz - z0) / trg).toFixed(2) : 1;
     const v = []; if (dietro > 1.5) v.push(`dietro (pallone ${dietro}u oltre il portiere)`); if (dz > 1.6) v.push(`lontano (${dz}u dal portiere a fine arco)`); if (op === 'gk_dive' && est < 0.85) v.push(`corto (distesa ${Math.round(est * 100)}%)`);
     giud.push({ t, v, dietro }); console.log(`  scena ${t} x${x} ${op}: portiere x ${k.gx} · pallone fino a x ${xmax.toFixed(2)} (${dietro >= 0 ? '+' : ''}${dietro}) · a fine arco z pallone ${e.bz} portiere ${e.gz} (${dz}u) · distesa ${Math.round(est * 100)}% · ${v.length ? '✗ ' + v.join(', ') : 'ok'}${VERB ? ' · ' + JSON.stringify(o.w) : ''}`);
     if (errs.length) console.log('    pageerror', errs.slice(0, 2));
