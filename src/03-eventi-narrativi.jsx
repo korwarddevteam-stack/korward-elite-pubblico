@@ -51,6 +51,7 @@ const ingaggio1601=(p)=>!!p&&(p.proStatus||"u18")==="pro"&&!p.contractExpired&&(
 const no1602=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1602;}catch(_e){return false;}};
 const arrivo1602=(p,max)=>no1602()||(p.week||1)<=max;
 const natale1602=(p)=>no1602()||(p.week||1)===19;
+const no1606=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1606;}catch(_e){return false;}};
 const no1603=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1603;}catch(_e){return false;}};
 const primiAnni352=(p)=>{try{if((p.proStatus||"u18")==="pro"&&typeof p.proSeason==="number")return ((p.season||1)-p.proSeason)<=1;return eta352(p)<=21;}catch(_e){return false;}};
 /* [giro 1395 · PO-1622, testi contro fatti] cinque eventi casuali della settimana (WEEKLY_RANDOM_EVENTS) affermavano un fatto senza controllarlo: «un tuo gol va virale»
@@ -101,7 +102,7 @@ const WEEKLY_EVENTS=[
   {w:3,txt:"🤩 Un tuo fan ti ferma per strada. Ti senti una star.",ef:{morale:9,popularity:5}},
   {w:3,txt:"🏆 Citato in una top list di giovani europei.",ef:{popularity:12,value:0.2,morale:9},cond:p=>(p.age||18)<=23/* [7.161.0 A5] */},
   // ── TEAM / CLUB — POSITIVE ───────────────────────────────────────────────
-  {w:5,txt:"🍽️ Cena col presidente. Ti promette un futuro da titolare.",pres873:"titolare"/* [giro 873] diventa un impegno con scadenza */,ef:{morale:12,coachTrust:6,popularity:5},cond:p=>promette1008(p)/* [giro 1008] rapporti tesi = nessuna promessa */&&(p.squadRole||"rotazione")!=="titolare"&&!p.isCaptain/* [7.161.0 M1] non «prometti la titolarità» al titolare/capitano */&&(no352()||eta352(p)<=27)/* [giro 352] il «futuro» si promette a chi ce l'ha davanti */},
+  {w:5,txt:"🍽️ Cena col presidente. Ti promette un futuro da titolare.",pres873:"titolare"/* [giro 873] diventa un impegno con scadenza */,ef:{morale:12,coachTrust:6,popularity:5},cond:p=>promette1008(p)/* [giro 1008] rapporti tesi = nessuna promessa */&&(p.squadRole||"rotazione")!=="titolare"&&(no1606()||p.squadRole!=="leader")/* [giro 1606] nemmeno al leader, che per la verifica e' gia' titolare */&&!p.isCaptain/* [7.161.0 M1] non «prometti la titolarità» al titolare/capitano */&&(no352()||eta352(p)<=27)/* [giro 352] il «futuro» si promette a chi ce l'ha davanti */},
   {w:4,txt:"💬 Il capitano ti porta in giro per la città. Amicizia solida.",ef:{morale:10,coachTrust:5},cond:p=>no352()||(nuovo352(p)&&!p.isCaptain)/* [giro 352] la citta' si mostra a chi e' appena arrivato */},
   {w:4,txt:"🌄 Ritiro pre-campionato fantastico. Gruppo unito come mai.",ef:{morale:11,form:7,fatigue:-8},cond:p=>(p.week||1)<=3},
   {w:4,txt:"🏠 Ambiente familiare sereno. Testa libera, gambe leggere.",ef:{morale:9,fatigue:-10,form:6}},
@@ -259,7 +260,7 @@ const WEEKLY_RANDOM_EVENTS=[
   {txt:"🎤 Compagno famoso fa una battuta su di te in conferenza. Ti scuoti.",ef:{morale:-5,popularity:5}},
   {txt:"🏟️ Visita allo stadio da solo la sera. Ispirazione e brividi.",ef:{morale:11,mentalità:1}},
   {txt:"🧊 Bagni di ghiaccio post-allenamento. Recupero accelerato.",ef:{fatigue:-18,form:7}},
-  {txt:"🔥 Mini-torneo tra reparti. Il tuo team vince. Euforia totale.",ef:{morale:12,form:8,coachTrust:3}},
+  {txt:t1665("🔥 Mini-torneo tra reparti. Il tuo reparto vince. Euforia totale.","🔥 Mini-torneo tra reparti. Il tuo team vince. Euforia totale."),ef:{morale:12,form:8,coachTrust:3}},
   // Sprint 33 C8 — gossip, press, sponsor
   {txt:"🗣️ Si vocifera di tensioni tra tecnico e dirigenza. L'ambiente è carico.",ef:{morale:-5,fatigue:5}},
   {cond:_mktOk,txt:"📲 Il tuo nome rimbalza online in chiave mercato. Interesse concreto.",ef:{popularity:12,morale:7,value:0.08}},
@@ -766,7 +767,7 @@ const WEEKLY_IMPULSES=[
     {txt:"🔥 Mi supero — voglio essere visto",ef:{form:8,coachTrust:4,fatigue:6}},
     {txt:"😐 Mi alleno normalmente",ef:{form:2}},
   ]},
-  {id:"wi_giornalista_mercato",cat:"tensione",cond:p=>{if(!_mktOk(p))return false;const w=p.week||1;return(w<=5||(w>=19&&w<=23))||!!p.transferSaga||!!p.transferListed;},txt:"Un giornalista ti chiede in conferenza se vuoi essere ceduto. Le telecamere sono puntate su di te.",choices:[
+  {id:"wi_giornalista_mercato",cat:"tensione",cond:p=>{if(!_mktOk(p))return false;if((p.proStatus||"u18")!=="pro"&&!(typeof window!=="undefined"&&window.__CPM_NO_G1664B))return false;/* [giro 1664] in Primavera nessuno ti cede (il salto lo decide il merito, giro 323): «vuoi essere ceduto?» a un diciassettenne primo in classifica era fuori luogo. Rosso __CPM_NO_G1664B */const w=p.week||1;return(w<=5||(w>=19&&w<=23))||!!p.transferSaga||!!p.transferListed;},txt:"Un giornalista ti chiede in conferenza se vuoi essere ceduto. Le telecamere sono puntate su di te.",choices:[
     {txt:"🤐 Resto focalizzato sulla squadra",ef:{coachTrust:6,popularity:3,morale:2}},
     {txt:"📢 Ammetto che ci sto pensando",ef:{coachTrust:-8,popularity:7,morale:-4}},
     {txt:"😏 Dico che decido a fine stagione",ef:{coachTrust:-2,popularity:4}},
@@ -1593,7 +1594,7 @@ const COACH_DIALOGUES=[
   {q:"«Stai valutando altre offerte di mercato?»",tone_pos:"❤️ Sono felice qui, mister. Non cerco niente.",tone_neu:"😐 Non mi occupo di queste cose.",tone_neg:"🤔 Valuterò le opportunità giuste.",ef_pos:{coachTrust:10,morale:5},ef_neu:{coachTrust:3},ef_neg:{coachTrust:-8,value:0.1}},
   // Dialoghi proattivi: il mister prende l'iniziativa
   {q:"«Ehi, come stai? Ti noto un po' diverso ultimamente. Tutto ok?»",tone_pos:"🙏 Grazie per chiedere, mister. Sto migliorando.",tone_neu:"😐 Bene, mister. Niente di grave.",tone_neg:"😶 Non è un momento facile, lo ammetto.",ef_pos:{coachTrust:7,morale:8},ef_neu:{coachTrust:2,morale:2},ef_neg:{coachTrust:4,morale:-3},proactive:true,trigger:"low_form"},
-  {q:"«Questo week mi aspettavo di più da te. Cosa sta succedendo?»",tone_pos:"💪 Ha ragione. Lavoro di più da domani.",tone_neu:"😐 Sto attraversando un momento difficile.",tone_neg:"😤 Il problema non sono io, sono le circostanze.",ef_pos:{coachTrust:8,form:5,morale:4},ef_neu:{coachTrust:2,morale:-2},ef_neg:{coachTrust:-9,morale:-6},proactive:true,trigger:"poor_form",ufficio:"panchina"},
+  {q:t1665("«Questa settimana mi aspettavo di più da te. Cosa sta succedendo?»","«Questo week mi aspettavo di più da te. Cosa sta succedendo?»"),tone_pos:"💪 Ha ragione. Lavoro di più da domani.",tone_neu:"😐 Sto attraversando un momento difficile.",tone_neg:"😤 Il problema non sono io, sono le circostanze.",ef_pos:{coachTrust:8,form:5,morale:4},ef_neu:{coachTrust:2,morale:-2},ef_neg:{coachTrust:-9,morale:-6},proactive:true,trigger:"poor_form",ufficio:"panchina"},
   {q:"«Ottimo lavoro in questi ultimi allenamenti. Mi stai convincendo sempre di più.»",tone_pos:"🔥 Grazie, mister! Voglio continuare così.",tone_neu:"😊 Cerco sempre di dare il massimo.",tone_neg:"😅 Mi aspettavo di sentirmelo dire prima, mister.",ef_pos:{coachTrust:8,morale:9,form:4},ef_neu:{coachTrust:3,morale:4},ef_neg:{coachTrust:-2,morale:2},proactive:true,trigger:"high_trust",ufficio:"fiducia"},
   {q:"«Ti vedo stanco. Lo staff medico mi dice che stai forzando troppo. Rallenta.»",tone_pos:"👍 Ha ragione. Seguirò i consigli dello staff.",tone_neu:"😐 Cercherò di gestire meglio i carichi.",tone_neg:"💆 Sto bene, mister. Non si preoccupi.",ef_pos:{coachTrust:6,fatigue:-10,morale:5},ef_neu:{coachTrust:2,fatigue:-5},ef_neg:{coachTrust:-4,morale:-3},proactive:true,trigger:"high_fatigue"},
   {q:"«Sei diventato uno dei punti fermi di questo spogliatoio. Sono fiero di te.»",tone_pos:"🌟 Grazie, mister. La sua fiducia vale tutto.",tone_neu:"🤝 Faccio solo il mio dovere.",tone_neg:"😅 Apprezzo, ma voglio ancora di più.",ef_pos:{coachTrust:10,morale:11,value:0.05},ef_neu:{coachTrust:5,morale:5},ef_neg:{coachTrust:-2,morale:4},proactive:true,trigger:"high_trust",ufficio:"fiducia"},
@@ -1659,7 +1660,9 @@ function scadute873(p){if(no873()||!p||!Array.isArray(p.promPres873))return[];co
 /* verifica sui fatti e applica: ritorna i campi da scrivere e le righe di diario (puro) */
 function risolvi873(p){try{const due=scadute873(p);if(!due.length)return null;let mor=p.morale||70,tr=p.coachTrust||60;const righe=[];
   const _buono1008=rapporto1008(p)>=30;let _d1008=0;/* [giro 1008] */
-  const L=p.promPres873.map(x=>{if(!due.includes(x))return x;const d=PROM873[x.t],ok=!!d.ok(p);
+  const L=p.promPres873.map(x=>{if(!due.includes(x))return x;
+    if(!no1606()&&x.cid&&x.cid!==cid1008(p))return{...x,esito:"decaduta",wE:p.week||1,sE:p.season||1};/* [giro 1606] la promessa era del presidente del club che hai lasciato: decade in silenzio, niente «ha mantenuto la parola» del club nuovo */
+    const d=PROM873[x.t],ok=!!d.ok(p);
     if(ok){mor+=PROM873_OK.morale;tr+=PROM873_OK.coachTrust;}else mor+=(_buono1008?-2:PROM873_NO.morale);
     if(!(x.cid&&x.cid!==cid1008(p)))_d1008+=ok?RAPP1008.promOk:RAPP1008.promNo;/* [giro 1008] solo la promessa del club attuale */
     righe.push({ok,txt:(ok?d.okMsg:d.noMsg)+(!ok&&_buono1008?" Il presidente ti chiama per scusarsi: il colpo pesa meno.":"")});return{...x,esito:ok?"ok":"no",wE:p.week||1,sE:p.season||1};});
