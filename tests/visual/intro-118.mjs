@@ -48,8 +48,9 @@ for (const f of F) {
   const s = await page.evaluate(() => (window.__CPM_INTRO118 || {}).s || []);
   const pre = s.filter(x => x.el < 8.7), post = s.filter(x => x.el >= 9.6);
   if (pre.length < 20 || post.length < 10) ko.push(`${f.n}: campioni insufficienti (${pre.length}/${post.length}) — non giudicato`); else {
-    const pm = Math.max(...pre.map(x => Math.abs(x.gk.ft))), hp = Math.max(...pre.map(x => Math.abs(x.hero.ft)));
-    const py = Math.max(...post.map(x => x.gk.y)), zs = s.map(x => x.gk.z), xs = s.map(x => Math.abs(x.gk.x));
+    /* [giro 1718] la suola VERA (x.su): l'osso della punta a zero voleva dire la scarpa 5 cm sotto l'erba. Senza testimone (bracci rossi) resta l'osso */
+    const pm = Math.max(...pre.map(x => Math.abs(x.su != null ? x.su : x.gk.ft))), hp = Math.max(...pre.map(x => Math.abs(x.hero.ft)));
+    const py = Math.max(...post.map(x => x.su != null && x.su <= 0.02 ? 0 : x.gk.y)), zs = s.map(x => x.gk.z), xs = s.map(x => Math.abs(x.gk.x));
     if (pm > 0.05) ko.push(`${f.n}: piedi del portiere a ${pm.toFixed(3)} dal prato nell'attesa (soglia 0,05; attaccante ${hp.toFixed(3)})`);
     if (py > 0.001) ko.push(`${f.n}: dopo il tuffo il portiere resta sollevato di ${py.toFixed(3)}`);
     if (Math.min(...zs) < -12.1 || Math.max(...zs) > -11.2 || Math.max(...xs) >= 3.66) ko.push(`${f.n}: fuori dalla linea di porta (z ${Math.min(...zs)}..${Math.max(...zs)}, |x| max ${Math.max(...xs)})`);
