@@ -11964,6 +11964,35 @@ function _sedia1178(T,alta){const g=new T.Group();g.userData.s1178=1;const pm=ne
       for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(n.getX(i),n.getY(i),n.getZ(i));U.push(uv?uv.getX(i):0,uv?uv.getY(i):0);}q.dispose();o.geometry.dispose();g.remove(o);});
     const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));G.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.add(new T.Mesh(G,mt));});
   return g;}
+function _g1754(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1754);}catch(_e){return true;}}
+/* [giro 1754 · PO-1981, Antonio 24/12 00:28 «migliora tutti i dettagli 3D»] L'UFFICIO DELLA FIRMA DA VICINO. Il legno (scrivania, vetrina, boiserie) prende la
+   venatura lungo ogni asse in due soli materiali; filetto d'oro intorno al sottomano; lampada da banchiere intera, pallone sul ripiano giusto, gagliardetto
+   vero (nei blocchi degli arredi). Chiamata prima dell'unione del 1178. Rosso __CPM_NO_G1754, testimone __CPM_FIRMA1754. */
+function _legni1754(o){const {T,scene}=o,W=window.__CPM_FIRMA1754||(window.__CPM_FIRMA1754={});W.legni=0;
+  const c=document.createElement("canvas");c.width=256;c.height=512;{const g=c.getContext("2d"),w=256,h=512;g.fillStyle="#d9cfc6";g.fillRect(0,0,w,h);
+    for(let k=0;k<190;k++){const x=(k*47)%w,am=2+((k*17)%9);g.strokeStyle=(k%3)?`rgba(40,16,6,${0.08+((k*31)%10)/55})`:"rgba(255,240,220,0.16)";g.lineWidth=0.6+((k*7)%5)*0.5;g.beginPath();for(let y=-8;y<=h+8;y+=16)g.lineTo(x+Math.sin(y*Math.PI*2/h+(k%9))*am+Math.sin(y*Math.PI*4/h+k)*2,y);g.stroke();}
+    for(let k=0;k<2;k++){const x=70+k*110,y=150+k*190;for(let q=9;q>0;q--){g.strokeStyle="rgba(40,16,6,0.16)";g.lineWidth=1.4;g.beginPath();g.ellipse(x,y,q*3.4,q*13,0,0,Math.PI*2);g.stroke();}}}
+  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;
+  const chiaro=new T.MeshStandardMaterial({color:0x7c4a29,map:t,roughness:0.36}),scuro=new T.MeshStandardMaterial({color:0x5a3520,map:t,roughness:0.46});
+  const M={"4a2c18":chiaro,"5a3a22":chiaro,"4a3020":chiaro,"3a2212":scuro,"3a2415":scuro,"3b2617":scuro,"2a1a10":scuro};let n=0;
+  scene.children.forEach(m=>{const mt=m.material,q=m.geometry&&m.geometry.parameters;if(!m.isMesh||Array.isArray(mt)||!mt.isMeshStandardMaterial||mt.map||!q||q.depth==null)return;const k=M[mt.color.getHexString()];if(!k)return;
+    const g=m.geometry,P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,d=[q.width,q.height,q.depth],lungo=d.indexOf(Math.max(...d)),of=((n*37)%23)/23;n++;
+    for(let i=0;i<P.count;i++){const v=[P.getX(i),P.getY(i),P.getZ(i)],nn=[Math.abs(N.getX(i)),Math.abs(N.getY(i)),Math.abs(N.getZ(i))],asse=nn.indexOf(Math.max(...nn));let l=lungo,a=[0,1,2].find(e=>e!==asse&&e!==l);if(asse===l){const z=[0,1,2].filter(e=>e!==asse);l=z[0];a=z[1];}U.setXY(i,v[a]/0.6+of,v[l]/1.3+of*3);}
+    U.needsUpdate=true;m.material=k;W.legni++;});return W;}
+/* la lampada da banchiere: base e stelo d'ottone, traversa, paralume verde a mezzo cilindro chiuso ai lati, luce sotto, catenella */
+function _lampada1754(T,mesh,ot,x,y,z){const W=window.__CPM_FIRMA1754||(window.__CPM_FIRMA1754={}),vetro=new T.MeshStandardMaterial({color:0x1c7a43,roughness:0.16,metalness:0.1,emissive:0x0d4a24,emissiveIntensity:0.9,side:T.DoubleSide}),R=0.07,LU=0.28,yy=y+0.3;
+  mesh(new T.CylinderGeometry(0.075,0.088,0.018,24),ot,x,y+0.009,z);mesh(new T.CylinderGeometry(0.03,0.05,0.02,18),ot,x,y+0.028,z);mesh(new T.CylinderGeometry(0.009,0.011,0.27,10),ot,x,y+0.165,z);
+  for(const s of [-1,1]){const a=mesh(new T.CylinderGeometry(0.006,0.006,0.075,8),ot,x+s*(LU/2+0.008),yy+0.005,z);a.rotation.z=0;const b=mesh(new T.SphereGeometry(0.011,10,8),ot,x+s*(LU/2+0.012),yy+0.045,z);void b;}
+  const tr=mesh(new T.CylinderGeometry(0.006,0.006,LU+0.02,8),ot,x,yy-0.03,z);tr.rotation.z=Math.PI/2;
+  const g=new T.CylinderGeometry(R,R,LU,20,1,true,0,Math.PI);g.rotateZ(Math.PI/2);/* mezzo cilindro steso lungo x, con la pancia in su */g.computeBoundingBox();if(g.boundingBox.max.y<0.05)g.rotateX(g.boundingBox.max.z>0.05?-Math.PI/2:g.boundingBox.min.z<-0.05?Math.PI/2:Math.PI);const pa=mesh(g,vetro,x,yy-0.005,z);pa.scale.set(1,0.9,1.15);
+  for(const s of [-1,1]){const d=mesh(new T.CircleGeometry(R,18,0,Math.PI),vetro,x+s*LU/2,yy-0.005,z);d.rotation.y=Math.PI/2;d.scale.set(1.15,0.9,1);}
+  const lu=mesh(new T.CylinderGeometry(0.014,0.014,LU*0.7,10),new T.MeshBasicMaterial({color:0xfff0cf}),x,yy-0.012,z);lu.rotation.z=Math.PI/2;mesh(new T.CylinderGeometry(0.0015,0.0015,0.09,5),ot,x+0.06,yy-0.06,z+0.03);mesh(new T.SphereGeometry(0.005,8,6),ot,x+0.06,yy-0.107,z+0.03);W.lampada=1;}
+/* il pallone cucito: i dodici pentagoni sui vertici dell'icosaedro, dipinti sulla tela sferica */
+function _pallone1754(T,mesh,x,y,z){const W=window.__CPM_FIRMA1754||(window.__CPM_FIRMA1754={}),c=document.createElement("canvas");c.width=256;c.height=128;const g=c.getContext("2d"),im=g.createImageData(256,128),f=(1+Math.sqrt(5))/2,V=[];
+  for(const a of [-1,1])for(const b of [-f,f]){V.push([0,a,b],[a,b,0],[b,0,a]);}const L=Math.hypot(1,f);
+  for(let j=0;j<128;j++)for(let i=0;i<256;i++){const th=(j+0.5)/128*Math.PI,ph=(i+0.5)/256*Math.PI*2,p=[-Math.cos(ph)*Math.sin(th),Math.cos(th),Math.sin(ph)*Math.sin(th)];const D=V.map(v=>(v[0]*p[0]+v[1]*p[1]+v[2]*p[2])/L).sort((a,b)=>b-a);
+    const pent=D[0]>0.945,cuc=Math.abs(D[0]-0.945)<0.008||(!pent&&D[0]-D[1]<0.018),v=pent?28:cuc?150:238,k=(j*256+i)*4;im.data[k]=v;im.data[k+1]=v;im.data[k+2]=pent?32:v-4;im.data[k+3]=255;}
+  g.putImageData(im,0,0);const m=mesh(new T.SphereGeometry(0.108,24,16),new T.MeshStandardMaterial({map:new T.CanvasTexture(c),roughness:0.45}),x,y,z);m.rotation.set(0.5,0.7,0.2);W.pallone=1;return m;}
 function _firma1178(o){const {T,scene,muroM,homeHex,nomeClub,sigla,escludi}=o;const W={pezzi:0,unite:0,chiamateUnite:0,foto:0,applique:0};
   const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=1;return t;};
   const ag=m=>{m.userData.s1178=1;scene.add(m);W.pezzi++;return m;};const S=(c,r,me)=>new T.MeshStandardMaterial({color:c,roughness:r==null?0.7:r,metalness:me||0});
@@ -11995,19 +12024,34 @@ function _firma1178(o){const {T,scene,muroM,homeHex,nomeClub,sigla,escludi}=o;co
   {const lu=new T.MeshBasicMaterial({color:0xffe2b0});for(let i=1;i<4;i++)bx(1.3,0.012,0.02,lu,-2.2,0.35+i*0.5-0.025,-1.84);
     const al=new T.Mesh(new T.PlaneGeometry(1.36,1.9),new T.MeshBasicMaterial({map:tela(32,128,(g,w,h)=>{for(let i=0;i<4;i++){const s=g.createLinearGradient(0,i*32,0,i*32+32);s.addColorStop(0,'rgba(255,205,140,0.35)');s.addColorStop(1,'rgba(255,205,140,0)');g.fillStyle=s;g.fillRect(0,i*32,w,32);}}),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
     al.position.set(-2.2,1.07,-2.17);ag(al);}
+  if(_g1754()){try{_legni1754({T,scene});}catch(_e){try{console.warn('legni1754',_e);}catch(_e2){}}}
   /* GEOMETRIE UNITE: i pezzi fermi appesi alla scena (non le sedie, la penna e il foglio, che si muovono) diventano una maglia per finitura */
   {scene.updateMatrixWorld(true);const per=new Map(),perMap=new Map();const no=new Set(escludi||[]);
     scene.children.slice().forEach(m=>{if(!m.isMesh||no.has(m)||m.isSkinnedMesh||Array.isArray(m.material))return;const mt=m.material;if(!mt.isMeshStandardMaterial||mt.transparent||mt.vertexColors||mt.alphaTest>0)return;
       if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();if(m.geometry.boundingSphere.radius>3.0)return;
       if(mt.map){if(!perMap.has(mt))perMap.set(mt,[]);perMap.get(mt).push(m);return;}
-      const k=mt.roughness.toFixed(2)+"|"+mt.metalness.toFixed(2)+"|"+mt.emissive.getHexString()+"|"+mt.emissiveIntensity+"|"+mt.side;if(!per.has(k))per.set(k,[]);per.get(k).push(m);});
+      const k=mt.roughness.toFixed(2)+"|"+mt.metalness.toFixed(2)+"|"+mt.emissive.getHexString()+"|"+mt.emissiveIntensity+"|"+mt.side+(_g1754()&&mt.envMap?"|"+mt.envMap.uuid:"");if(!per.has(k))per.set(k,[]);per.get(k).push(m);});
     const fondi=(Li,colori)=>{const P=[],N=[],U=[],C=[],c=new T.Color();Li.forEach(m=>{const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();g.applyMatrix4(m.matrixWorld);c.copy(m.material.color);
         const p=g.attributes.position,nn=g.attributes.normal,uv=g.attributes.uv;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(nn.getX(i),nn.getY(i),nn.getZ(i));if(colori)C.push(c.r,c.g,c.b);else U.push(uv?uv.getX(i):0,uv?uv.getY(i):0);}g.dispose();scene.remove(m);W.unite++;});
       const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));if(colori)G.setAttribute('color',new T.Float32BufferAttribute(C,3));else G.setAttribute('uv',new T.Float32BufferAttribute(U,2));return G;};
-    per.forEach(Li=>{if(Li.length<2)return;const s=Li[0].material;const mt=new T.MeshStandardMaterial({vertexColors:true,roughness:s.roughness,metalness:s.metalness,emissive:s.emissive.clone(),emissiveIntensity:s.emissiveIntensity,side:s.side});
+    per.forEach(Li=>{if(Li.length<2)return;const s=Li[0].material;const mt=new T.MeshStandardMaterial({vertexColors:true,roughness:s.roughness,metalness:s.metalness,emissive:s.emissive.clone(),emissiveIntensity:s.emissiveIntensity,side:s.side});if(_g1754()&&s.envMap){mt.envMap=s.envMap;mt.envMapIntensity=s.envMapIntensity;}/* [giro 1754] l'ottone unito teneva metalness 1 senza riflessi: maniglie nere */
       const m=new T.Mesh(fondi(Li,true),mt);m.userData.s1178=1;scene.add(m);W.chiamateUnite++;});
     perMap.forEach((Li,mt)=>{if(Li.length<2)return;const m=new T.Mesh(fondi(Li,false),mt);m.userData.s1178=1;scene.add(m);W.chiamateUnite++;});}
   try{window.__CPM_FIRMA1178=W;}catch(_e){}return W;}
+/* il tappeto a disegno orientale: cornici a rosette, campo a losanghe fitte, medaglione */
+function _tappeto1754(tela){const t=tela(640,512,(g,w,h)=>{const R="#5a1a20",B="#1c2740",O="#a98a58",C="#c9b78f";g.fillStyle=O;g.fillRect(0,0,w,h);g.fillStyle=B;g.fillRect(8,8,w-16,h-16);
+    const ros=(x,y,r,a,b)=>{g.fillStyle=a;for(let k=0;k<8;k++){const q=k*Math.PI/4;g.beginPath();g.arc(x+Math.cos(q)*r*0.62,y+Math.sin(q)*r*0.62,r*0.34,0,7);g.fill();}g.fillStyle=b;g.beginPath();g.arc(x,y,r*0.42,0,7);g.fill();};
+    for(let x=34;x<w-20;x+=34.6)for(const y of [30,h-30])ros(x,y,12,C,R);for(let y=64;y<h-50;y+=35)for(const x of [30,w-30])ros(x,y,12,C,R);
+    g.fillStyle=O;g.fillRect(50,50,w-100,h-100);g.fillStyle=R;g.fillRect(55,55,w-110,h-110);g.strokeStyle=C;g.lineWidth=1.5;g.strokeRect(63,63,w-126,h-126);
+    for(let j=0;j<11;j++)for(let i=0;i<14;i++){const x=88+i*36+(j%2)*18,y=84+j*34;if(x>w-76)continue;g.strokeStyle="rgba(196,160,102,0.6)";g.lineWidth=1.4;g.beginPath();g.moveTo(x,y-13);g.lineTo(x+13,y);g.lineTo(x,y+13);g.lineTo(x-13,y);g.closePath();g.stroke();ros(x,y,6,(i+j)%2?B:O,C);}
+    [[120,B],[104,O],[99,R],[72,O],[68,B]].forEach(([r,c])=>{g.fillStyle=c;g.beginPath();for(let k=0;k<=96;k++){const q=k/96*Math.PI*2,z=r*(1+0.07*Math.cos(q*16));g.lineTo(w/2+Math.cos(q)*z*1.25,h/2+Math.sin(q)*z*0.95);}g.fill();});for(let k=0;k<16;k++){const q=k/16*Math.PI*2;ros(w/2+Math.cos(q)*106,h/2+Math.sin(q)*81,8,C,B);}ros(w/2,h/2,40,O,R);ros(w/2,h/2,15,C,B);
+    for(let y=0;y<h;y+=3){g.fillStyle="rgba(0,0,0,0.10)";g.fillRect(0,y,w,1);}});(window.__CPM_FIRMA1754||(window.__CPM_FIRMA1754={})).tappeto=1;return t;}
+/* la pianta: vaso di ceramica col bordo, terra, foglie lunghe arcuate in una sola mesh */
+function _pianta1754(T,scene,x,y,z){const m=(g,mt,yy)=>{const o=new T.Mesh(g,mt);o.position.set(x,y+yy,z);scene.add(o);return o;},cer=new T.MeshStandardMaterial({color:0xd9d2c4,roughness:0.35});
+  m(new T.LatheGeometry([[0.12,0],[0.17,0.04],[0.2,0.2],[0.19,0.36],[0.215,0.4],[0.215,0.43],[0.18,0.43],[0.17,0.38]].map(p=>new T.Vector2(p[0],p[1])),24),cer,0);m(new T.CircleGeometry(0.175,18).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:0x2a1c12,roughness:1}),0.385);
+  const P=[],C=[],I=[];for(let f=0;f<26;f++){const a=f*2.39996,l=0.5+((f*37)%10)*0.05,ap=0.25+((f*13)%10)*0.055,b0=P.length/3,k=0.75+((f*7)%5)*0.09;for(let j=0;j<=7;j++){const u=j/7,rr=0.03+l*ap*(0.35*u+0.65*u*u)*1.3,yy=0.38+l*1.35*(u-0.42*u*u*(0.6+ap)),w=0.045*Math.sin(Math.PI*Math.min(1,0.12+u*0.88));
+      for(const s of [-1,0,1]){P.push(Math.cos(a)*rr-Math.sin(a)*w*s,yy-(s?0:0.012),Math.sin(a)*rr+Math.cos(a)*w*s);const v=(s?1:1.35)*k*(0.7+0.4*u);C.push(0.13*v,0.36*v,0.13*v);}if(j<7){const q=b0+j*3;for(const e of [0,1])I.push(q+e,q+e+3,q+e+1,q+e+1,q+e+3,q+e+4);}}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();const fo=m(g,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),0);fo.name='pianta1754';(window.__CPM_FIRMA1754||(window.__CPM_FIRMA1754={})).pianta=1;return fo;}
 function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroNum=0,onNero=null,onFase=null}){
   const ref=React.useRef(null);
   React.useEffect(()=>{
@@ -12032,7 +12076,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
         if(dx)g.fillRect(x+1,y+1,30,14);else g.fillRect(x+1,y+1,14,30);g.fillStyle=["#61401f","#6e4a2b","#583a22","#674529"][(r+k*3)%4];if(dx)g.fillRect(x+1,y+17,30,14);else g.fillRect(x+17,y+1,14,30);}});
     parquet.wrapS=parquet.wrapT=T.RepeatWrapping;parquet.repeat.set(4,4);
     const pav=new T.Mesh(new T.PlaneGeometry(8,8),new T.MeshStandardMaterial({map:parquet,roughness:0.55}));pav.rotation.x=-Math.PI/2;scene.add(pav);const _omb1029=_ombre1029(scene,[pav]);/* [giro 1029 PO-1219] ombre di contatto */
-    const tappeto=tela(256,256,(g,w,h)=>{g.fillStyle="#5a1f24";g.fillRect(0,0,w,h);g.strokeStyle="#c9a45c";g.lineWidth=6;g.strokeRect(14,14,w-28,h-28);g.lineWidth=2;g.strokeRect(28,28,w-56,h-56);
+    const tappeto=_g1754()?_tappeto1754(tela):tela(256,256,(g,w,h)=>{g.fillStyle="#5a1f24";g.fillRect(0,0,w,h);g.strokeStyle="#c9a45c";g.lineWidth=6;g.strokeRect(14,14,w-28,h-28);g.lineWidth=2;g.strokeRect(28,28,w-56,h-56);
       g.strokeStyle="rgba(201,164,92,0.55)";for(let i=0;i<4;i++){g.beginPath();g.ellipse(w/2,h/2,30+i*18,22+i*13,0,0,Math.PI*2);g.stroke();}});
     {const tp=new T.Mesh(new T.PlaneGeometry(3.0,2.4),new T.MeshStandardMaterial({map:tappeto,roughness:1}));tp.rotation.x=-Math.PI/2;tp.position.set(0,0.004,0.1);scene.add(tp);}
     const muroM=std(0xd8ccb6,0.95),boiserie=std(0x3b2617,0.55),cornice=std(0x2a1a10,0.5);
@@ -12070,27 +12114,36 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
       const coppa=(x,y,s,m)=>{if(_c1750){const g=_c1750.clone();g.children[0].material=m===argento?mArg1750:mOro1750;g.scale.setScalar(0.33*s);g.position.set(x,y-0.02-0.033*s,Z+0.05);scene.add(g);return;}/* [giro 1750] */const pr=[];for(let i=0;i<=12;i++){const u=i/12;pr.push(new T.Vector2(0.04+0.11*Math.pow(u,1.6)*(u<0.82?1:1-((u-0.82)/0.18)*0.15),u*0.24));}
         const g=new T.LatheGeometry(pr,18);const c=mesh(g,m,x,y+0.12*s,Z+0.05);c.scale.setScalar(s);mesh(new T.CylinderGeometry(0.018*s,0.03*s,0.12*s,10),m,x,y+0.06*s,Z+0.05);mesh(new T.BoxGeometry(0.11*s,0.04*s,0.11*s),std(0x1b1b1f,0.5),x,y+0.02*s,Z+0.05);};
       coppa(X-0.35,0.37,1.0,oro);coppa(X+0.05,0.37,1.25,oro);coppa(X+0.42,0.37,0.85,argento);coppa(X-0.3,0.87,0.8,argento);coppa(X+0.3,0.87,1.05,oro);
-      const libri=["#7a1f1f","#1f3a6a","#2f5a2a","#6a5a1f","#3a3a3a","#5a2a5a"];let bx=X-0.62;for(let i=0;i<14&&bx<X+0.6;i++){const w=0.035+((i*37)%3)*0.012,h=0.24+((i*53)%4)*0.03;box(w,h,0.22,std(libri[i%6],0.8),bx+w/2,1.385+h/2,Z+0.02);bx+=w+0.004;}
-      {const pal=mesh(new T.SphereGeometry(0.11,20,14),new T.MeshStandardMaterial({color:0xf2f2f2,roughness:0.5}),X-0.25,1.98,Z+0.05);const tl=tela(128,64,(g,w,h)=>{g.fillStyle="#f4f4f4";g.fillRect(0,0,w,h);g.fillStyle="#222";for(let i=0;i<6;i++){g.beginPath();g.arc((i*23+10)%w,(i%2)*30+18,9,0,Math.PI*2);g.fill();}});pal.material.map=tl;}
+      const libri=["#7a1f1f","#1f3a6a","#2f5a2a","#6a5a1f","#3a3a3a","#5a2a5a"];let bx=X-0.62;for(let i=0;i<14&&bx<X+(_g1754()?0.24:0.6);i++){const w=0.035+((i*37)%3)*0.012,h=0.24+((i*53)%4)*0.03;box(w,h,0.22,std(libri[i%6],0.8),bx+w/2,(_g1754()?1.365:1.385)+h/2,Z+0.02);if(_g1754()){[0.82,0.74,0.2].forEach(q=>box(w+0.001,0.006,0.002,std(0xc9a45c,0.5),bx+w/2,1.365+h*q,Z+0.131));}bx+=w+0.004;}
+      if(_g1754()){_pallone1754(T,mesh,X+0.42,1.365+0.108,Z+0.05);/* i ripiani distano 50 cm; sopra l'ultimo ce ne sono 16: il pallone ci passava attraverso */
+        [[-0.45,0x7a5a1f],[-0.1,0x24324a],[0.25,0x5a1f24]].forEach(([dx,cc],k)=>{box(0.3,0.055,0.24,std(cc,0.7),X+dx,1.895,Z+0.02);box(0.27,0.03,0.22,std(0xe9dfc8,0.9),X+dx+0.01,1.94,Z+0.02);void k;});}
+      else{const pal=mesh(new T.SphereGeometry(0.11,20,14),new T.MeshStandardMaterial({color:0xf2f2f2,roughness:0.5}),X-0.25,1.98,Z+0.05);const tl=tela(128,64,(g,w,h)=>{g.fillStyle="#f4f4f4";g.fillRect(0,0,w,h);g.fillStyle="#222";for(let i=0;i<6;i++){g.beginPath();g.arc((i*23+10)%w,(i%2)*30+18,9,0,Math.PI*2);g.fill();}});pal.material.map=tl;}
       const vetro=new T.Mesh(new T.PlaneGeometry(1.38,1.95),new T.MeshStandardMaterial({color:0xbcd4e6,transparent:true,opacity:0.12,roughness:0.05,metalness:0.2}));vetro.position.set(X,1.07,Z+0.215);scene.add(vetro);}
     /* ── la pianta e la lampada a stelo (a destra, vicino alla finestra) ── */
-    {const vaso=mesh(new T.CylinderGeometry(0.2,0.15,0.42,18),std(0x2d2d30,0.6),2.75,0.21,-1.7);vaso.castShadow=false;const fo=std(0x2f6b34,0.8),fo2=std(0x3d7d3c,0.8);
+    if(_g1754()){_pianta1754(T,scene,2.75,0,-1.7);}
+    else{const vaso=mesh(new T.CylinderGeometry(0.2,0.15,0.42,18),std(0x2d2d30,0.6),2.75,0.21,-1.7);vaso.castShadow=false;const fo=std(0x2f6b34,0.8),fo2=std(0x3d7d3c,0.8);
       for(let i=0;i<9;i++){const a=i*2.39,r=0.12+(i%3)*0.05;const f=mesh(new T.SphereGeometry(0.17-(i%3)*0.03,10,8),i%2?fo:fo2,2.75+Math.cos(a)*r,0.62+(i%4)*0.18,-1.7+Math.sin(a)*r);f.scale.set(1,1.4,1);}}
     {const ot=std(0xb08a3e,0.35,0.7);mesh(new T.CylinderGeometry(0.15,0.17,0.03,18),ot,-2.65,0.015,0.9);mesh(new T.CylinderGeometry(0.012,0.012,1.55,8),ot,-2.65,0.8,0.9);mesh(new T.CylinderGeometry(0.13,0.22,0.26,18,1,true),new T.MeshStandardMaterial({color:0xf1e6cc,roughness:0.9,side:T.DoubleSide,emissive:0x6a5a3a,emissiveIntensity:0.6}),-2.65,1.65,0.9);}
     /* ── la scrivania del presidente: piano in noce col bordo, cassettiere ai lati, aperta in mezzo (le gambe di tutti e due ci stanno sotto) ── */
     const noce=std(0x4a2c18,0.42),noceS=std(0x3a2212,0.5),pelle=std(0x1f4a35,0.6);
     const DY=0.785;/* il piano */
     box(2.0,0.05,0.9,noce,0,DY-0.025,0);box(1.5,0.006,0.6,pelle,0,DY+0.003,0);/* piano e sottomano in pelle */
-    for(const s of [-1,1]){box(0.48,0.72,0.86,noceS,s*0.74,0.37,0);for(let i=0;i<3;i++){box(0.42,0.2,0.01,noce,s*0.74,0.13+i*0.22,0.436);box(0.42,0.2,0.01,noce,s*0.74,0.13+i*0.22,-0.436);box(0.1,0.015,0.02,oro,s*0.74,0.18+i*0.22,0.445);box(0.1,0.015,0.02,oro,s*0.74,0.18+i*0.22,-0.445);}}
+    const oroM=_g1754()?std(0xc79a45,0.34,0.45):oro;/* [giro 1754] maniglie d'ottone che si vedono: tutte metallo, di fronte alla stanza scura, erano nere */
+    for(const s of [-1,1]){box(0.48,0.72,0.86,noceS,s*0.74,0.37,0);for(let i=0;i<3;i++){box(0.42,0.2,0.01,noce,s*0.74,0.13+i*0.22,0.436);box(0.42,0.2,0.01,noce,s*0.74,0.13+i*0.22,-0.436);box(0.1,0.015,0.02,oroM,s*0.74,0.18+i*0.22,0.445);box(0.1,0.015,0.02,oroM,s*0.74,0.18+i*0.22,-0.445);}}
     box(0.98,0.05,0.04,noceS,0,DY-0.07,-0.42);/* la traversa dietro, sotto il piano */
     /* gli oggetti sul piano: targa, portapenne, lampada da banchiere, cartellina, gagliardetto */
     {const tg=tela(256,64,(g,w,h)=>{g.fillStyle="#1d1d22";g.fillRect(0,0,w,h);g.strokeStyle="#c9a45c";g.lineWidth=4;g.strokeRect(4,4,w-8,h-8);g.fillStyle="#e8d39a";g.font="700 26px Georgia";g.textAlign="center";g.textBaseline="middle";g.fillText("PRESIDENTE",w/2,h/2+1);});
       const t=mesh(new T.BoxGeometry(0.3,0.07,0.03),[std(0x1d1d22,0.4),std(0x1d1d22,0.4),std(0x1d1d22,0.4),std(0x1d1d22,0.4),new T.MeshStandardMaterial({map:tg,roughness:0.4}),std(0x1d1d22,0.4)],-0.6,DY+0.04,0.1);t.rotation.x=-0.25;}
-    {const L=std(0xb08a3e,0.3,0.8);mesh(new T.CylinderGeometry(0.07,0.08,0.02,16),L,-0.72,DY+0.01,-0.3);mesh(new T.CylinderGeometry(0.008,0.008,0.3,8),L,-0.72,DY+0.16,-0.3);
+    if(_g1754()){const L=std(0xb08a3e,0.28,1);if(oro.envMap)L.envMap=oro.envMap;_lampada1754(T,mesh,L,-0.72,DY,-0.27);for(const s of [-1,1]){box(1.5,0.002,0.008,L,0,DY+0.007,s*0.29);box(0.008,0.002,0.588,L,s*0.746,DY+0.007,0);}}
+    else{const L=std(0xb08a3e,0.3,0.8);mesh(new T.CylinderGeometry(0.07,0.08,0.02,16),L,-0.72,DY+0.01,-0.3);mesh(new T.CylinderGeometry(0.008,0.008,0.3,8),L,-0.72,DY+0.16,-0.3);
       const pa=mesh(new T.CylinderGeometry(0.05,0.11,0.1,18,1,true,0,Math.PI),new T.MeshStandardMaterial({color:0x1f6b3a,roughness:0.3,metalness:0.2,side:T.DoubleSide,emissive:0x0a2a14,emissiveIntensity:0.4}),-0.72,DY+0.33,-0.23);pa.rotation.set(Math.PI/2,0,Math.PI/2);}
     {const pp=mesh(new T.CylinderGeometry(0.035,0.035,0.1,14),std(0x222226,0.4,0.4),0.82,DY+0.05,-0.3);for(let i=0;i<3;i++){const p=mesh(new T.CylinderGeometry(0.004,0.004,0.13,6),std([0x111,0xb08a3e,0x1a3a6a][i],0.4,0.5),0.82+(i-1)*0.012,DY+0.12,-0.3+(i%2)*0.01);p.rotation.z=(i-1)*0.15;}}
     {const cart=box(0.25,0.012,0.33,std(0x2a2f3a,0.6),0.62,DY+0.006,0.06);cart.rotation.y=-0.2;}
-    {const asta=mesh(new T.CylinderGeometry(0.004,0.004,0.3,6),telaio,-0.32,DY+0.15,-0.32);const gag=mesh(new T.PlaneGeometry(0.17,0.12),new T.MeshStandardMaterial({color:homeHex,side:T.DoubleSide,roughness:0.8}),-0.235,DY+0.24,-0.32);void asta;void gag;}
+    if(_g1754()){/* il gagliardetto: scudo a punta appeso alla traversa, bordo e sigla del club */const L=std(0xb08a3e,0.28,1);if(oro.envMap)L.envMap=oro.envMap;const gx=-0.3,gz=-0.3;mesh(new T.CylinderGeometry(0.04,0.045,0.014,18),L,gx,DY+0.007,gz);mesh(new T.CylinderGeometry(0.004,0.004,0.3,8),L,gx,DY+0.15,gz);const tr=mesh(new T.CylinderGeometry(0.003,0.003,0.16,6),L,gx,DY+0.285,gz+0.006);tr.rotation.z=Math.PI/2;
+      const f=new T.Shape();f.moveTo(-0.07,0);f.lineTo(0.07,0);f.lineTo(0.07,-0.13);f.lineTo(0,-0.2);f.lineTo(-0.07,-0.13);f.closePath();const gg=new T.ShapeGeometry(f),P=gg.attributes.position,U=gg.attributes.uv;for(let i=0;i<P.count;i++)U.setXY(i,(P.getX(i)+0.07)/0.14,(P.getY(i)+0.2)/0.2);
+      const tg=tela(112,160,(g,w,h)=>{g.fillStyle=awayHex;g.fillRect(0,0,w,h);const sg=d=>{g.beginPath();g.moveTo(d,d);g.lineTo(w-d,d);g.lineTo(w-d,h*0.65-d*0.4);g.lineTo(w/2,h-d*1.4);g.lineTo(d,h*0.65-d*0.4);g.closePath();};sg(7);g.fillStyle=homeHex;g.fill();g.fillStyle=awayHex;g.font="900 40px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(sigla.slice(0,3),w/2,h*0.36,w-26);});
+      mesh(gg,new T.MeshStandardMaterial({map:tg,side:T.DoubleSide,roughness:0.75}),gx,DY+0.283,gz+0.008);window.__CPM_FIRMA1754.gagliardetto=1;}
+    else{const asta=mesh(new T.CylinderGeometry(0.004,0.004,0.3,6),telaio,-0.32,DY+0.15,-0.32);const gag=mesh(new T.PlaneGeometry(0.17,0.12),new T.MeshStandardMaterial({color:homeHex,side:T.DoubleSide,roughness:0.8}),-0.235,DY+0.24,-0.32);void asta;void gag;}
     /* il contratto e la penna (posati sotto la mano dell'eroe quando lui e' pronto): il foglio ha intestazione, righe e la linea della firma */
     const CW=256,CH=340,cvC=document.createElement("canvas");cvC.width=CW;cvC.height=CH;const gC=cvC.getContext("2d");
     const disegnaFoglio=()=>{gC.fillStyle="#f7f4ec";gC.fillRect(0,0,CW,CH);gC.fillStyle=homeHex;gC.fillRect(0,0,CW,10);gC.fillStyle="#1d1d1d";gC.font="900 22px Georgia";gC.textAlign="center";gC.fillText("CONTRATTO",CW/2,44);
