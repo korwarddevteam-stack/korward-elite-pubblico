@@ -18,7 +18,8 @@ const club = { id: 'mer', n: 'FC Merseyside', a: 'MER', p: 90, c: '#d0121b', c2:
 async function braccio(nome, rosso) {
   const p = await b.newPage({ viewport: { width: 412, height: 820 }, deviceScaleFactor: 1 }); await installCdnRoutes(p);
   const err = []; p.on('pageerror', e => err.push(e.message.slice(0, 160)));
-  await p.addInitScript(r => { window.__CPM_NO_G1755 = 1;/* [giro 1755] le bandiere alle finestre hanno gli stessi colori: qui si giudicano solo quelle sui pali */ if (r) window.__CPM_NO_G843 = 1; }, rosso);
+  /* [giro 1737] i pali ora portano la stoffa a istanze (guardiano scene-tifo-1737): qui si giudica la via di riserva, le tele del giro 843 */
+  await p.addInitScript(r => { window.__CPM_NO_G1737 = 1; window.__CPM_NO_G1755 = 1; if (r) window.__CPM_NO_G843 = 1; }, rosso);
   await p.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await p.waitForFunction(() => typeof window.__CPM_PARATA198_C === 'function', null, { timeout: 120000 });
   await p.evaluate(c => { document.body.innerHTML = '<div id="parata" style="position:fixed;inset:0"></div>';

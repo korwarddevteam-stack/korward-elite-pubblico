@@ -11,7 +11,7 @@ await page.waitForFunction(() => window.__CPM_PHASE && ['matchday','formations',
 await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: 1, policy: 'seeded', tickMs: 300 }));
 await page.waitForFunction(() => window.__CPM_PHASE() === 'playing', null, { timeout: 180000 });
 await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(false)); await sleep(800);
-await page.evaluate(() => window.__CPM_FORCE_CEREMONY({ kind: 'cup', name: 'COPPA NAZIONALE' }));
+await page.evaluate((k) => window.__CPM_FORCE_CEREMONY({ kind: k, name: k === 'int' ? 'KORWARD CHAMPIONS CUP' : k === 'league' ? "CAMPIONI D'ITALIA" : 'COPPA NAZIONALE' }), process.env.CPM_KIND || 'cup')/* CPM_KIND: cup | int | league */;
 {const t0=Date.now();while(Date.now()-t0<90000){const ok=await page.evaluate(()=>{const A=window.__CPM_AV1029&&window.__CPM_AV1029();return !!A&&A.some(a=>a&&a.proc&&a.proc._isHero&&a._gName==='applauso577'&&a._gAct&&a._gAct.time>1.5);});if(ok)break;await sleep(500);}await page.screenshot({path:(process.env.FOTO||'/tmp/an/x')+'-eroe.png'});}
 {const t0=Date.now();while(Date.now()-t0<120000){const ok=await page.evaluate(()=>{const A=window.__CPM_AV1029&&window.__CPM_AV1029();return !!A&&A.filter(a=>a&&a._gName==='cielo577').length>=3;});if(ok)break;await sleep(1000);}console.log('cielo dopo',(Date.now()-t0)/1000);await sleep(+(process.env.DOPO||6)*1000);}
 

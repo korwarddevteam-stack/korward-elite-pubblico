@@ -132,20 +132,26 @@ export async function scenaPanchina(browser, port, vp, rosso, tag) {
       await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null); const x = bs.find(b => /Salta/i.test(b.textContent || '')) || bs.find(b => /Vedi le formazioni|Ingresso in campo|Diplomatico|Siamo pronti|Continua|Calcio d'inizio|Inizia/i.test(b.textContent || '')); if (x) x.click(); }).catch(() => {});
       await sleep(700); }
     await page.waitForFunction(() => window.__CPM_GLB_READY === true && typeof window.__CPM_CORPI146 === 'function', null, { timeout: 60000 });
-    const min0 = await page.evaluate(() => (window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0) | 0);
-    await page.evaluate(m => { window.__CPM_BENCH_MIN = m; window.__CPM_FORCE_BENCH(false); }, min0 + 3);
+    /* [giro 1715 PO-1942] dal giro 1564 l'ingresso 3D del subentrante non entra piu' nell'highlight e in gioco fluido il campo e' 2D: nel gioco questa
+       scena non si vede. Qui si misura il corpo, quindi si rimette l'ingresso di prima (rosso del 1564), altrimenti non parte mai. */
+    /* [giro 1715 PO-1942] minuto e panchina nella STESSA chiamata: fra due chiamate la cronaca veloce poteva correre dal 2' al 24' dentro un
+       highlight, dove il cronometro e' fermo e l'ingresso non parte mai (misurato: fase hl_choose al 24' col minuto d'ingresso al 5'). */
+    await page.evaluate(() => { window.__CPM_NO_G1564 = 1; window.__CPM_BENCH_MIN = ((window.__CPM_CLOCK() | 0)) + 3; window.__CPM_FORCE_BENCH(false); });
     /* [giro 979 PO-1187] l'ingresso dalla panchina si ASPETTA come evento (__CPM_G127.se >= 0), non con un tempo fisso: su macchina carica il
        clock di partita arriva tardi (timeout di 120 s osservato). Fino a 240 s, e ogni 60 s si riarma il richiamo dal minuto di adesso. */
     { const T0 = Date.now(); let armato = Date.now();
       while (!(await page.evaluate(() => { const g = window.__CPM_G127 ? window.__CPM_G127() : null; return !!(g && g.se >= 0); }))) {
         if (Date.now() - T0 > 240000) throw new Error('ingresso dalla panchina mai partito in 240 s');
         if (Date.now() - armato > 60000) { armato = Date.now(); await page.evaluate(() => { window.__CPM_BENCH_MIN = ((window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0) | 0) + 3; window.__CPM_FORCE_BENCH(false); }); }
+        /* [giro 1715 PO-1942] un highlight capitato prima dell'ingresso si gioca (scelte automatiche) e poi si torna alla partita normale */
+        await page.evaluate(() => { const f = window.__CPM_PHASE ? window.__CPM_PHASE() : '', hl = /^hl_/.test(f); if (hl !== !!window.__auto1715 && window.__CPM_AUTOPLAY) { window.__auto1715 = hl; window.__CPM_AUTOPLAY(hl, { seed: 1, policy: 'seeded', tickMs: 300 }); } });
         await sleep(100); } }
+    await page.evaluate(() => { if (window.__auto1715) { window.__auto1715 = false; window.__CPM_AUTOPLAY(false); } });/* partito l'ingresso, le scelte automatiche si fermano: i gesti dell'azione non sono l'ingresso */
     const t0 = Date.now(); let k = 0;
-    while (Date.now() - t0 < 60000 && k < 16) { await sleep(500); if (!(await page.evaluate(() => { const g = window.__CPM_G127 ? window.__CPM_G127() : null; return g && g.se >= 0; }))) break;
+    while (Date.now() - t0 < 60000 && k < 16) { await sleep(120);/* [giro 1715] fitto: da fermo l'eroe sta meno di un secondo di scena */ if (!(await page.evaluate(() => { const g = window.__CPM_G127 ? window.__CPM_G127() : null; return g && g.se >= 0; }))) break;
       const r = await page.evaluate(() => { const L = (window.__CPM_CORPI146 && window.__CPM_CORPI146()) || []; const out = [];
         L.filter(a => a.panca).slice(0, 6).forEach((a, i) => out.push({ chi: 'panca' + i, ...window.__misura146(a.v) }));
-        const e = L.find(a => a.eroe); if (e) out.push({ chi: 'eroe', ...window.__misura146(e.v) }); return out; });
+        const e = L.find(a => a.eroe); if (e) out.push({ chi: 'eroe', se: window.__CPM_G127().se, ...window.__misura146(e.v) }); return out; });
       S.push(...r.map(x => ({ ...x, fase: 'panca' + k }))); if (k === 1) { await foto(page, `${tag}-panchina`); await provino(page, "(((window.__CPM_CORPI146()||[]).find(a=>a.panca))||((window.__CPM_CORPI146()||[]).find(a=>a.eroe))||{}).v", `${tag}-panchina`); } k++; }
   } catch (e) { S.push({ errore: 'panchina: ' + String(e.message || e).slice(0, 140) }); }
   await page._ctx.close(); return S.map(x => ({ scena: 'panchina', ...x }));
