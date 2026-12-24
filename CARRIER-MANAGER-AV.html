@@ -21699,6 +21699,20 @@ function _ik1025(B,tgt,w,giu){try{if(!B||!(w>0))return false;const T=THREE;const
   B.F.getWorldPosition(W.el);B.H.getWorldPosition(W.hn);W.e2.subVectors(W.hn,W.el);W.e.copy(W.s).addScaledVector(W.D,dl).sub(W.el);
   if(W.e2.lengthSq()>1e-10&&W.e.lengthSq()>1e-10){W.q.setFromUnitVectors(W.e2.normalize(),W.e.normalize());B.F.getWorldQuaternion(W.lw);B.F.parent.getWorldQuaternion(W.pw);B.F.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));B.F.updateMatrixWorld(true);}
   for(const b of [B.U,B.F]){const u=b.userData;(u.q1025o||(u.q1025o=new T.Quaternion())).copy(b.quaternion);}return true;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_E1025=String(_e&&_e.message||_e);}catch(_e2){}return false;}}
+/* [giro 2000 PO-2227, rosso __CPM_NO_G2000, guardiano tuffo-braccio-2000] NEL TUFFO IL BRACCIO NON SCATTA. Le mani del portiere vanno sul
+   pallone con l'IK a due ossa (MANI1680). MISURATO (banco gi55, tiro parato, corpi accesi): omero destro 150 e 178 gradi in un fotogramma
+   a 1,16-1,21 s della clip gk-dive, sinistro 156-178 a 1,31-1,41, mano 132-144; spegnendo MANI1680 nessun salto (le chiavi della clip sono
+   lisce). Tre cause: (1) alla presa il bersaglio passava di colpo dal punto d'arrivo dell'arco al pallone vero (0,55 u) col peso pieno: ora
+   lo insegue in 0,08 s; (2) il peso si applicava al BERSAGLIO, fra la mano della clip e il pallone, e la retta spalla-bersaglio ruotava
+   attorno alla spalla: ora l'IK si risolve a peso pieno e omero e avambraccio si mescolano per ROTAZIONE con la clip; (3) cadendo, la
+   spalla sinistra finiva SUL pallone (12-29% della lunghezza del braccio) e il braccio si ripiegava girando: sotto il 45% della lunghezza
+   la mano torna alla clip (a zero al 25%). Solo nel tuffo: nella presa al petto il pallone sta per forza vicino alle spalle. */
+function _ikMix2000(B,tgt,w,giu,tuffo){if(typeof window!=='undefined'&&window.__CPM_NO_G2000)return _ik1025(B,tgt,w,giu);
+  if(!B||!(w>0))return false;
+  if(tuffo)try{const T=THREE,s0=B.U.getWorldPosition(new T.Vector3()),e0=B.F.getWorldPosition(new T.Vector3()),h0=B.H.getWorldPosition(new T.Vector3());const L=s0.distanceTo(e0)+e0.distanceTo(h0);
+    if(L>1e-5){const q=clamp((s0.distanceTo(tgt)/L-0.25)/0.20,0,1);w*=q*q*(3-2*q);}}catch(_e){}
+  if(!(w>0.01))return false;if(!_ik1025(B,tgt,1,giu))return false;if(w>=0.999)return true;
+  try{for(const b of [B.U,B.F]){const u=b.userData;if(!u.q1025i)continue;const q=b.quaternion.clone();b.quaternion.copy(u.q1025i).slerp(q,w);(u.q1025o||(u.q1025o=new THREE.Quaternion())).copy(b.quaternion);}B.U.updateMatrixWorld(true);}catch(_e){}return true;}
 /* [giro 1031] a piedi fermi l'abbraccio si prende allungando la spalla: la clavicola ruota verso il bersaglio (al massimo 22 gradi, col
    peso dell'abbraccio) prima dell'IK del braccio. Si disfa con _dis1025 (B.C). */
 function _clav1031(B,tgt,w){try{if(!B||!B.C||!(w>0)||!B.C.parent)return false;const T=THREE,W=_w1025;if(!W)return false;
@@ -42876,7 +42890,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       try{const _S85=sr.current._so85;if(_S85){const _a=(glbAvatars||[]).find(a=>a&&a.proc===_S85.gk),_r=_a&&(_a.visualRoot||_a.root);if(_r&&(_a._gName==='dive'||_a._gName==='block'||(_S85.presa&&_a._gName==='catch'))){_a.root.updateMatrixWorld(true);
         const _t=_S85.gk._t85||(_S85.gk._t85=new THREE.Vector3());_t.set(_S85.x,_S85.y,_S85.z);const _q=_S85.f<1?clamp((_S85.f-0.68)/0.28,0,1):clamp(1-(_S85.t-0.05)/0.35,0,1),_w=_q*_q*(3-2*_q);
         if(_a._hips73){const _h=_a._hips73.getWorldPosition(new THREE.Vector3());if(_S85.f>=1&&_S85.gk._h85&&_S85.gk._h85.k===_S85.k)_t.add(_h).sub(_S85.gk._h85.p);else _S85.gk._h85={k:_S85.k,p:_h};}
-        if(_w>0.01){let n=0;for(const l of ['l','r']){const B=_braccio1025(_r,l);if(!B)continue;const _s=B.U.getWorldPosition(new THREE.Vector3()).sub(_t).normalize(),_g85=_t.clone().addScaledVector(_s,0.2);_g85.y+=(l==='l')===(oppDiveDir<0)?0.09:-0.09;_clav1031(B,_g85,_w);if(_ik1025(B,_g85,_w))n++;}_a._ik1680=n;}}}}catch(_e1685){}
+        if(_w>0.01){let n=0;for(const l of ['l','r']){const B=_braccio1025(_r,l);if(!B)continue;const _s=B.U.getWorldPosition(new THREE.Vector3()).sub(_t).normalize(),_g85=_t.clone().addScaledVector(_s,0.2);_g85.y+=(l==='l')===(oppDiveDir<0)?0.09:-0.09;_clav1031(B,_g85,_w);if(_ikMix2000(B,_g85,_w,undefined,_a._gName==='dive'))n++;}_a._ik1680=n;}}}}catch(_e1685){}
       try{const _g=awayGkMesh,_M=_g&&_g._m1680;if(_M&&!sr.current._so85&&_M.k===sr.current._actSitKey403&&P.matchPhase==='hl_result'&&oppMesh===_g&&(oppActType==='gk_dive'||(oppActType==='gk_block'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1682)))){
         /* [giro 1682 PO-1909, rosso __CPM_NO_G1682, guardiano mani-riflesso-1682] anche nel riflesso in piedi (gk_block) il pallone si prende con le mani */
         const _rif82=oppActType==='gk_block';const _a=(glbAvatars||[]).find(a=>a&&a.proc===_g),_r=_a&&(_a.visualRoot||_a.root);if(_r&&_a._gName===(_rif82?'block':'dive')){_a.root.updateMatrixWorld(true);
@@ -42885,8 +42899,11 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           let _w=0;const _t=_M.t80||(_M.t80=new THREE.Vector3());
           if(!_M.c){const _u=ballArcActive&&ballArcDur>0?clamp(ballArcT/ballArcDur,0,1):0;const _q=clamp((_u-0.72)/0.24,0,1);_w=_q*_q*(3-2*_q);_t.set(ballArcTgtX,ballArcTgtY!=null?ballArcTgtY:ball.position.y,ballArcTgtZ);}/* vanno dove il pallone ARRIVA: inseguendolo in volo le braccia si piegavano all'indietro */
           else{_M.ct+=aDt;const _q=clamp(1-(_M.ct-0.05)/0.35,0,1);_w=_q*_q*(3-2*_q);_t.copy(_M.c);if(_M.p&&_a._hips73){_a._hips73.getWorldPosition(_M.u);_t.add(_M.u).sub(_M.p);}}
+          /* [giro 2000] il bersaglio delle mani non salta: alla presa passava di colpo dal punto d'arrivo dell'arco al pallone vero (0,55 u, banco gi55)
+             col peso pieno, e l'omero girava di 145 gradi in un fotogramma. Ora lo insegue in 0,08 s. */
+          if(!(typeof window!=='undefined'&&window.__CPM_NO_G2000)){if(!_M.tq)_M.tq=_t.clone();else _M.tq.lerp(_t,1-Math.exp(-aDt/0.08));_t.copy(_M.tq);}
           if(_w>0.01){let n=0;for(const l of ['l','r']){const B=_braccio1025(_r,l);if(!B)continue;const _s=B.U.getWorldPosition(new THREE.Vector3()).sub(_t).normalize();
-              const _g80=_t.clone().addScaledVector(_s,0.2);_g80.y+=(l==='l')===(oppDiveDir<0)?0.09:-0.09;_clav1031(B,_g80,_w);if(_ik1025(B,_g80,_w))n++;}
+              const _g80=_t.clone().addScaledVector(_s,0.2);_g80.y+=(l==='l')===(oppDiveDir<0)?0.09:-0.09;_clav1031(B,_g80,_w);if(_ikMix2000(B,_g80,_w,undefined,!_rif82))n++;}
             _a._ik1680=n;}}}}catch(_e1680){}
       /* [giro 1281 PO-1508 — STACCO SULL'AREA DOPO IL TUO CROSS, rosso __CPM_NO_G1281] Dopo un cross riuscito dell'eroe la regia restava
          dietro di lui e la conclusione del compagno (testa, parata) si vedeva minuscola in cima allo schermo. Decisione di regia (22/12):
