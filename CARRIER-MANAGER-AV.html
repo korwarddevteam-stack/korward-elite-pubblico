@@ -74260,6 +74260,23 @@ function _g1173(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G117
    maniglie e bande del club; palazzina con intonaco, finestre, porta a vetri e fascia del club in UNA trama; chiome con trama di foglie.
    Il costo: materiali Lambert, cielo solo come fascia d'orizzonte sopra il fondo, e alla fine i pezzi fermi a tinta unita diventano UNA
    maglia coi colori nei vertici (stesso metodo della scuola calcio 1172b). Rosso __CPM_NO_G1173 = la scena di prima. Testimone stato.bordo1173. */
+/* ══ [giro 1901 · PO-2128, Antonio 24/12 «spingi tanto sulla grafica» e «Spingi anche sul miglioramento delle prestazioni!»] IL BORDO CAMPO, SECONDA PASSATA ══
+   Le chiome erano nere nella meta' bassa (normali verso terra: prendevano solo il verde del suolo), l'erba era un verde da evidenziatore, alberi, recinzione e
+   panchina non facevano ombra. Ora la luce entra nella chioma, l'erba e' piu' calda, le ombre di sfondo sono UNA maglia; il conto lo pagano
+   l'ordine di disegno (nuclei, foglie, cielo per ultimo) e il vetro della panchina. Rosso window.__CPM_NO_G1901. Testimone window.__CPM_BC1901. */
+function _g1901(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1901);}catch(_e){return true;}}
+function _bordo1901(T,scene,chiome){const W={chiome:0,ombre:0},f=scene.getObjectByName('fronde1756');
+  if(f){const n=f.geometry.attributes.normal,c=f.geometry.attributes.color,v=new T.Vector3();for(let i=0;i<n.count;i++){v.fromBufferAttribute(n,i);const h=v.y,k=c.getX(i)/(0.52+0.5*(h*0.5+0.5)),l=k*(0.98+0.16*h);v.y+=0.75;v.normalize();n.setXYZ(i,v.x,v.y,v.z);c.setXYZ(i,l*1.12,l,l*0.8);}n.needsUpdate=c.needsUpdate=true;
+    const k=new T.Color();if(chiome&&chiome.instanceColor){for(let i=0;i<chiome.count;i++){chiome.getColorAt(i,k);chiome.setColorAt(i,k.multiplyScalar(2.1));}const q=chiome.geometry.attributes.normal;for(let i=0;i<q.count;i++){v.fromBufferAttribute(q,i);v.y+=0.75;v.normalize();q.setXYZ(i,v.x,v.y,v.z);}q.needsUpdate=true;chiome.instanceColor.needsUpdate=true;}W.chiome=f.count;if(chiome){chiome.renderOrder=-2;f.renderOrder=-1;}/* prima i nuclei: le foglie che ci stanno dietro non si dipingono */}
+  /* ombre di sfondo: [x, z, larghezza, profondita']; il sole e' davanti a sinistra, come per l'ombra del mister */
+  const O=[[0,-6.7,60,1.3]];for(let i=0;i<14;i++){const x=-26+i*4+((i*37)%5)*0.4,z=-11-((i*53)%4),q=1.5+((i*17)%3)*0.3;if(Math.abs(x-1)<13)O.push([x+1.5,z-0.4,q*3.6,q*1.9]);/* solo gli alberi che la camera vede */}
+  const P=[],U=[],I=[];O.forEach(([x,z,w,d],i)=>{for(const [sx,sz] of [[-1,1],[1,1],[1,-1],[-1,-1]]){P.push(x+sx*w/2,0.007+i*0.0004,z+sz*d/2);U.push((sx+1)/2,(1-sz)/2);}const b=i*4;I.push(b,b+1,b+2,b,b+2,b+3);});
+  const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),im=g.createImageData(64,64);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const a=Math.abs(x-31.5)/31.5,b=Math.abs(y-31.5)/31.5,r=Math.min(1,Math.pow(a*a*a+b*b*b,1/3)),t=1-r,k=t*t*(3-2*t);im.data.set([0,0,0,255*k],(y*64+x)*4);}g.putImageData(im,0,0);
+  const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('uv',new T.Float32BufferAttribute(U,2));G.setIndex(I);
+  const m=new T.Mesh(G,new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,opacity:0.8,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.name='ombre1901';m.renderOrder=1;m.raycast=()=>{};scene.add(m);W.ombre=O.length;
+  /* il guscio della panchina: vetro quasi invisibile su cinque lastre, il conto della luce non si vedeva */const vt=new Set();scene.traverse(o=>{const a=o.isMesh&&o.material;if(a&&a.isMeshLambertMaterial&&a.transparent&&a.opacity===0.2)vt.add(a);});scene.traverse(o=>{if(!o.isMesh||!vt.has(o.material))return;const a=o.material;o.material=a.userData.b1901||(a.userData.b1901=new T.MeshBasicMaterial({color:a.color.clone().multiplyScalar(0.92),transparent:true,opacity:0.2,depthWrite:false,side:a.side}));});vt.forEach(a=>a.dispose());
+  scene.traverse(o=>{if(o.isMesh&&o.renderOrder===-3)o.renderOrder=20;});/* il cielo dopo tutto il resto */
+  try{window.__CPM_BC1901=W;}catch(_e){}return W;}
 function _bordo1173(o){const {T,scene,homeHex,prato,chiome}=o;const W={pezzi:0,sedili:0,unite:0,chiamateUnite:0};
   let q=1173;const rn=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};
   const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=1;return t;};
@@ -74280,7 +74297,7 @@ function _bordo1173(o){const {T,scene,homeHex,prato,chiome}=o;const W={pezzi:0,s
       for(let i=0;i<60;i++){g.fillStyle='rgba(90,70,40,'+(0.08+rn()*0.1)+')';g.beginPath();g.ellipse(rn()*w,rn()*h,1.5+rn()*3,1+rn()*2,rn()*3,0,Math.PI*2);g.fill();}});
     tf.wrapS=tf.wrapT=T.RepeatWrapping;tf.repeat.set(320,320);
     const cm=prato.material=new T.MeshLambertMaterial({map:tf});if(typeof _linMat178==='function'){try{_linMat178(cm);}catch(_e){}}t.encoding=T.sRGBEncoding;
-    cm.onBeforeCompile=sh=>{sh.uniforms.macro1173={value:t};sh.fragmentShader='uniform sampler2D macro1173;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n\tdiffuseColor.rgb*=sRGBToLinear(texture2D(macro1173,vUv/32.0)).rgb*1.35;');};cm.needsUpdate=true;}
+    cm.onBeforeCompile=sh=>{sh.uniforms.macro1173={value:t};sh.fragmentShader='uniform sampler2D macro1173;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n\tdiffuseColor.rgb*=sRGBToLinear(texture2D(macro1173,vUv/32.0)).rgb*1.35;'+(_g1901()?'\n\tdiffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(0.3,0.6,0.1))),diffuseColor.rgb,0.86)*vec3(1.2,1.04,0.92);':''));};cm.needsUpdate=true;}
   /* le chiome: trama di foglie (nello stesso disegno, nessuna chiamata in piu') */
   if(chiome){const tF=tela(128,128,(g,w,h)=>{g.fillStyle='#d8d8d8';g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){const v=rn();g.fillStyle=v<0.5?'rgba(20,35,10,'+(0.12+rn()*0.18)+')':'rgba(255,255,230,'+(0.1+rn()*0.15)+')';g.beginPath();g.ellipse(rn()*w,rn()*h,1+rn()*1.6,0.7+rn()*1.1,rn()*3,0,Math.PI*2);g.fill();}});
     tF.wrapS=tF.wrapT=T.RepeatWrapping;tF.repeat.set(4,4);chiome.material=new T.MeshLambertMaterial({color:0xffffff,map:tF});if(_g1756()){try{ag(_fronde1756(T,chiome));}catch(_e){try{console.warn('fronde1756',_e);}catch(_e2){}}}}
@@ -74292,7 +74309,7 @@ function _bordo1173(o){const {T,scene,homeHex,prato,chiome}=o;const W={pezzi:0,s
     const A0=0.75,A1=1.25,cy=0.62,cz=0.05,RR=1.25,yF=cy+RR*Math.sin(A0),zF=cz+RR*Math.cos(A0),yT=cy+RR*Math.sin(A1),zT=cz+RR*Math.cos(A1);
     const dietro=new T.Mesh(new T.PlaneGeometry(4.2,1.72),vetro);dietro.position.set(0,0.94,-0.55);ag(dietro,g);
     const tetto=new T.Mesh(new T.CylinderGeometry(RR,RR,4.2,14,1,true,A0,A1-A0),vetro);tetto.rotation.z=Math.PI/2;tetto.position.set(0,cy,cz);ag(tetto,g);
-    const piano=new T.Mesh(new T.PlaneGeometry(4.2,zT+0.55),vetro);piano.rotation.x=-Math.PI/2;piano.position.set(0,yT,(zT-0.55)/2);ag(piano,g);
+    const piano=new T.Mesh(new T.PlaneGeometry(4.2,zT+0.55),vetro);piano.rotation.x=-Math.PI/2;piano.position.set(0,yT,(zT-0.55)/2);if(!_g1901())ag(piano,g);/* visto di taglio: una lastra trasparente che non si legge */
     const prof=[[-0.55,0.08],[zF,0.08],[zF,yF]];for(let i=1;i<=6;i++){const a=A0+(A1-A0)*i/6;prof.push([cz+RR*Math.cos(a),cy+RR*Math.sin(a)]);}prof.push([-0.55,yT]);
     [-2.1,2.1].forEach(x=>{const sg=new T.ShapeGeometry(new T.Shape(prof.map(([z,y])=>new T.Vector2(z,y))));sg.rotateY(-Math.PI/2);sg.translate(x,0,0);ag(new T.Mesh(sg,vetro),g);
       [[-0.55,1.82],[zF,yF]].forEach(([z,h])=>{const p=new T.Mesh(new T.CylinderGeometry(0.035,0.035,h,8),alu);p.position.set(x,h/2,z);ag(p,g);});
@@ -74434,7 +74451,8 @@ function BordoCampoStage876({club=null,coachName="mister"}){
       const pm=new T.MeshStandardMaterial({map:pt,roughness:0.5});
       [[-1.3,0.2],[-0.9,-0.5],[2.9,0.9],[-2.2,-0.9]].forEach(([x,z])=>{const b=new T.Mesh(new T.SphereGeometry(0.11,20,14),pm);b.position.set(x,0.11,z);scene.add(b);});
       if(!_v1173){const sac=new T.Mesh(new T.SphereGeometry(0.32,12,10),new T.MeshStandardMaterial({color:0x1f2937,roughness:0.9}));sac.scale.set(1,0.7,1);sac.position.set(-1.6,0.22,-0.9);scene.add(sac);}}
-    if(_v1173){try{stato.bordo1173=_bordo1173({T,scene,homeHex,awayHex:(club&&club.c2)||'#ffffff',sigla:String((club&&club.a)||'FC').slice(0,3).toUpperCase(),prato:_pr1173,chiome:_ch1173});}catch(_e){try{console.warn('[CPM-1173]',_e&&_e.message);}catch(_ee){}}}
+    if(_v1173){try{stato.bordo1173=_bordo1173({T,scene,homeHex,awayHex:(club&&club.c2)||'#ffffff',sigla:String((club&&club.a)||'FC').slice(0,3).toUpperCase(),prato:_pr1173,chiome:_ch1173});}catch(_e){try{console.warn('[CPM-1173]',_e&&_e.message);}catch(_ee){}}
+      if(_g1901()){try{_bordo1901(T,scene,_ch1173);}catch(_e){try{console.warn('[CPM-1901]',_e&&_e.message);}catch(_ee){}}}}
     /* ── luci: le stesse del campo del ritiro di giorno (giro 489: cielo, sole, pannello dal lato della camera) ── */
     scene.add(new T.HemisphereLight(0xd8ecff,0x4f8038,0.85));
     {const s1=new T.DirectionalLight(0xfff3dc,0.95);s1.position.set(18,38,26);scene.add(s1);const f=new T.DirectionalLight(0xffffff,0.75);f.position.set(2,7,30);scene.add(f);}
