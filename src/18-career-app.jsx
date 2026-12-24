@@ -3432,7 +3432,8 @@ const getThisWeekMatchday=()=>{
   //   senza roll come i rispettivi path live (simmetria live⟺sim per competizione).
   const simInjuryRoll=(p,seed,quota)=>{
     if(p.injured)return {};
-    const r=seededRng(((seed>>>0)||1));
+    const _sd1968=(p.seme1968&&!(typeof window!=='undefined'&&window.__CPM_NO_G1968))?((seed^hashStr("inf1968|"+(p.name||"")))>>>0):(seed>>>0);/* [giro 1968] seme col giocatore solo nelle carriere nuove (p.seme1968): prima due carriere nello stesso club si facevano male nelle stesse settimane */
+    const r=seededRng((_sd1968||1));
     const matchFat=clamp((p.fatigue||0)+12+Math.round(r()*10),0,100);
     const roll=r();
     const _fx24=((typeof window!=='undefined'&&window.__CPM_NO_STAFF24)?1:1-0.08*prepInfLv281(p))*fisico439(p).inf;/* [PO-439] la stagione fisica scelta *//* [7.989.0 F1] fisioterapista · [PO-281] ora preparatore atletico */
