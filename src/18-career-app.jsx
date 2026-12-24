@@ -14603,6 +14603,11 @@ const getThisWeekMatchday=()=>{
         /* [7.999.49 parte A] un contratto gia' scaduto si dice scaduto: mai stagioni negative, mai «in scadenza» */
         var _c49=_contratto49(player);var isExpired49=!!(_c49&&_c49.scaduto);
         var isExpiringSoon=!isExpired49&&seasonLeft<=1;
+        /* [giro 1967 · PO-2194] in prestito il contratto si discute col club proprietario (openNegoModal lo rifiuta): l'avviso «Contratto in
+           scadenza e stipendio sotto il mercato · assegna Prepara rinnovo» chiedeva una cosa che il gioco non permette (MISURATO: prestito
+           con opzione firmato a gennaio, scheda Agente). Ora dice cosa succede a fine prestito. Rosso __CPM_NO_G1967. */
+        var _ln1967=(player.loan&&!(typeof window!=="undefined"&&window.__CPM_NO_G1967))?player.loan:null;
+        if(_ln1967){isExpiringSoon=false;isUnderpaid=false;}
         /* la base del rinnovo e' tetta a 1,25x la stima (openNegoModal): chi e' pagato sopra lo deve sapere */
         var _cap49=_ovrToWageWeekly133(player.ovr||65,player.club?.p||60)*1.25;var isOverpaid49=!isExpired49&&wage>_cap49;
         // Agent tasks
@@ -15078,6 +15083,11 @@ const getThisWeekMatchday=()=>{
                       <div style={{fontSize:FS.body,fontWeight:800,color:isExpired49||seasonLeft<=1?TH.txRed:TH.text}}>{isExpired49?"Contratto scaduto":seasonLeft===0?"Ultima stagione":seasonLeft+" stagion"+(seasonLeft===1?"e":"i")}</div>
                     </div>
                   </div>
+                  {_ln1967&&<div data-cpm="prestito1967" style={{padding:"6px 10px",borderRadius:RAD.xs,background:TH.bgPurple,border:"1px solid "+TH.bdPurple,fontSize:FS.caption,color:TH.txPurple,fontWeight:600}}>
+                    {(()=>{const _pc=artClub1426(_ln1967.parentClub?.n||"club madre","a"),_t=_ln1967.type||"prestito";const _ex=_ln1967.parentContract&&_ln1967.parentContract.expiresAtSeason;
+                      const _dopo=`torni ${_pc}${_ex?` col tuo contratto (fino a fine stagione ${_ex})`:""}`;
+                      return "🔁 Sei in prestito: il contratto si discute col club proprietario. A fine stagione "+(_t==="prestito con obbligo"?`resti se scatta l'obbligo di riscatto, altrimenti ${_dopo}.`:_t==="prestito con opzione"?`resti se il club ti riscatta, altrimenti ${_dopo}.`:_dopo+".");})()}
+                  </div>}
                   {(isExpired49||isExpiringSoon||isUnderpaid)&&(
                     <div style={{padding:"6px 10px",borderRadius:RAD.xs,background:isExpired49||isExpiringSoon?TH.bgRed:TH.bgAmber,border:"1px solid "+(isExpired49||isExpiringSoon?TH.bdRed:TH.bdAmber),fontSize:FS.caption,color:isExpired49||isExpiringSoon?TH.txRed:TH.txAmber,fontWeight:600}}>
                       {isExpired49?"⛔ Contratto scaduto: serve un nuovo accordo.":isExpiringSoon&&!isUnderpaid?"⚠️ Contratto in scadenza: assegna il compito «Prepara rinnovo».":isUnderpaid&&!isExpiringSoon?"💸 Sei sottopagato rispetto al mercato: il procuratore può aiutarti.":"⚠️ Contratto in scadenza e stipendio sotto il mercato."}

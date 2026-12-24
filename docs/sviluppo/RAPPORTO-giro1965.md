@@ -32,3 +32,16 @@ esercitata «dopo 12 presenze» (1965); totali = somma dello storico.
 
 Voce per i controlli: anche cammini-950, carriera3-94 e classifica-919 usano `acceptOffer` dopo 500-900 ms. A stagione in corso
 possono non firmare e passare senza aver provato niente.
+
+# Giro 1967 (PO-2194) — in prestito la scheda Agente non chiede un rinnovo impossibile
+
+**Difetto (visto nella prova del 1965).** Firmato un prestito, la scheda «Il tuo contratto» (Agente) diceva «Contratto in scadenza e
+stipendio sotto il mercato» e invitava a «Prepara rinnovo». In prestito il rinnovo si rifiuta («il contratto si discute col club
+proprietario a fine stagione», openNegoModal).
+
+**Correzione** (src/18): in prestito niente avviso di scadenza o stipendio basso. Al loro posto una riga `data-cpm="prestito1967"`:
+«Sei in prestito: il contratto si discute col club proprietario. A fine stagione resti se il club ti riscatta (oppure: se scatta
+l'obbligo), altrimenti torni al <club madre> col tuo contratto (fino a fine stagione N).»
+
+**Guardiano**: braccio A di `testi-1965` (verde e rosso `__CPM_NO_G1967`, in cui torna «Contratto in scadenza»).
+**Controlli:** testi-1965, testi-1665, contratto-438, mercato-1559, save-compat, test:logic verdi.
