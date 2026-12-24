@@ -75927,7 +75927,7 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
     const age=17;
     const challenge=challengeId?CHALLENGES.find(c=>c.id===challengeId):null;
     if(onClearLegacy)onClearLegacy();
-    const newPlayerBase={...(_pad850?{famiglia:legacyBonus.famiglia}:{}),name:_nomeIntero850,nation:_pad850?_pad850.nation:nation,avatarId,voltoEroe:voltoScelto,foot:_piede369,...(_no369?{}:{altezzaCm:_fis369.cm,pesoKg:_fis369.kg}),archetype:arc,tratti:{enfant:!_unico75&&!!enfant67},position:"Attaccante",age,stats,ovr:calcOvr(stats),club:null,trialsDone:0,trialStats:[],season:1,week:1,weekLived:false,u18Seasons:0,isU18:true,proStatus:"u18",goals:0,assists:0,matches:0,totalGoals:0,totalAssists:0,totalMatches:0,morale:legacyBonus?clamp(70+(legacyBonus.moraleBoost||0),0,100):70,fatigue:0,popularity:20,skillPoints:2,log:[],history:[],matchHistory:[],value:(typeof window!=='undefined'&&window.__CPM_NO_G1136)?0.8:0.3/* [giro 1136 · PO-424] si parte da 300.000 € in Primavera */,coachTrust:60,form:70,transferOffers:[],offerHistory:[],contract:{duration:1,wage:577,expiresAtSeason:2},aiData:{lastOpponentTactic:null,scoutReports:{},pressReports:{}},dreamClub:dreamClub||null,worldMemory:[],rival:null,saveVersion:SAVE_VERSION,...(legacyBonus?{legacyBonusLabel:legacyBonus.label}:{}),...(challenge?{challenge:{id:challenge.id,completed:false,failed:false}}:{})};
+    const newPlayerBase={...(_pad850?{famiglia:legacyBonus.famiglia}:{}),seme1968:1,/* [giro 1968 · scelta PO 24/12 «Seme col giocatore, carriere nuove»] gli infortuni delle simulate dipendono anche dal giocatore; le carriere salvate (senza il campo) restano identiche */name:_nomeIntero850,nation:_pad850?_pad850.nation:nation,avatarId,voltoEroe:voltoScelto,foot:_piede369,...(_no369?{}:{altezzaCm:_fis369.cm,pesoKg:_fis369.kg}),archetype:arc,tratti:{enfant:!_unico75&&!!enfant67},position:"Attaccante",age,stats,ovr:calcOvr(stats),club:null,trialsDone:0,trialStats:[],season:1,week:1,weekLived:false,u18Seasons:0,isU18:true,proStatus:"u18",goals:0,assists:0,matches:0,totalGoals:0,totalAssists:0,totalMatches:0,morale:legacyBonus?clamp(70+(legacyBonus.moraleBoost||0),0,100):70,fatigue:0,popularity:20,skillPoints:2,log:[],history:[],matchHistory:[],value:(typeof window!=='undefined'&&window.__CPM_NO_G1136)?0.8:0.3/* [giro 1136 · PO-424] si parte da 300.000 € in Primavera */,coachTrust:60,form:70,transferOffers:[],offerHistory:[],contract:{duration:1,wage:577,expiresAtSeason:2},aiData:{lastOpponentTactic:null,scoutReports:{},pressReports:{}},dreamClub:dreamClub||null,worldMemory:[],rival:null,saveVersion:SAVE_VERSION,...(legacyBonus?{legacyBonusLabel:legacyBonus.label}:{}),...(challenge?{challenge:{id:challenge.id,completed:false,failed:false}}:{})};
     onCreate({...newPlayerBase,teammates:generateTeammates(newPlayerBase),journalists:generateJournalists()});
   };
   const _nome401=(
@@ -82892,7 +82892,8 @@ const getThisWeekMatchday=()=>{
   //   senza roll come i rispettivi path live (simmetria live⟺sim per competizione).
   const simInjuryRoll=(p,seed,quota)=>{
     if(p.injured)return {};
-    const r=seededRng(((seed>>>0)||1));
+    const _sd1968=(p.seme1968&&!(typeof window!=='undefined'&&window.__CPM_NO_G1968))?((seed^hashStr("inf1968|"+(p.name||"")))>>>0):(seed>>>0);/* [giro 1968] seme col giocatore solo nelle carriere nuove (p.seme1968): prima due carriere nello stesso club si facevano male nelle stesse settimane */
+    const r=seededRng((_sd1968||1));
     const matchFat=clamp((p.fatigue||0)+12+Math.round(r()*10),0,100);
     const roll=r();
     const _fx24=((typeof window!=='undefined'&&window.__CPM_NO_STAFF24)?1:1-0.08*prepInfLv281(p))*fisico439(p).inf;/* [PO-439] la stagione fisica scelta *//* [7.989.0 F1] fisioterapista · [PO-281] ora preparatore atletico */
@@ -94079,6 +94080,11 @@ const getThisWeekMatchday=()=>{
         /* [7.999.49 parte A] un contratto gia' scaduto si dice scaduto: mai stagioni negative, mai «in scadenza» */
         var _c49=_contratto49(player);var isExpired49=!!(_c49&&_c49.scaduto);
         var isExpiringSoon=!isExpired49&&seasonLeft<=1;
+        /* [giro 1967 · PO-2194] in prestito il contratto si discute col club proprietario (openNegoModal lo rifiuta): l'avviso «Contratto in
+           scadenza e stipendio sotto il mercato · assegna Prepara rinnovo» chiedeva una cosa che il gioco non permette (MISURATO: prestito
+           con opzione firmato a gennaio, scheda Agente). Ora dice cosa succede a fine prestito. Rosso __CPM_NO_G1967. */
+        var _ln1967=(player.loan&&!(typeof window!=="undefined"&&window.__CPM_NO_G1967))?player.loan:null;
+        if(_ln1967){isExpiringSoon=false;isUnderpaid=false;}
         /* la base del rinnovo e' tetta a 1,25x la stima (openNegoModal): chi e' pagato sopra lo deve sapere */
         var _cap49=_ovrToWageWeekly133(player.ovr||65,player.club?.p||60)*1.25;var isOverpaid49=!isExpired49&&wage>_cap49;
         // Agent tasks
@@ -94554,6 +94560,11 @@ const getThisWeekMatchday=()=>{
                       <div style={{fontSize:FS.body,fontWeight:800,color:isExpired49||seasonLeft<=1?TH.txRed:TH.text}}>{isExpired49?"Contratto scaduto":seasonLeft===0?"Ultima stagione":seasonLeft+" stagion"+(seasonLeft===1?"e":"i")}</div>
                     </div>
                   </div>
+                  {_ln1967&&<div data-cpm="prestito1967" style={{padding:"6px 10px",borderRadius:RAD.xs,background:TH.bgPurple,border:"1px solid "+TH.bdPurple,fontSize:FS.caption,color:TH.txPurple,fontWeight:600}}>
+                    {(()=>{const _pc=artClub1426(_ln1967.parentClub?.n||"club madre","a"),_t=_ln1967.type||"prestito";const _ex=_ln1967.parentContract&&_ln1967.parentContract.expiresAtSeason;
+                      const _dopo=`torni ${_pc}${_ex?` col tuo contratto (fino a fine stagione ${_ex})`:""}`;
+                      return "🔁 Sei in prestito: il contratto si discute col club proprietario. A fine stagione "+(_t==="prestito con obbligo"?`resti se scatta l'obbligo di riscatto, altrimenti ${_dopo}.`:_t==="prestito con opzione"?`resti se il club ti riscatta, altrimenti ${_dopo}.`:_dopo+".");})()}
+                  </div>}
                   {(isExpired49||isExpiringSoon||isUnderpaid)&&(
                     <div style={{padding:"6px 10px",borderRadius:RAD.xs,background:isExpired49||isExpiringSoon?TH.bgRed:TH.bgAmber,border:"1px solid "+(isExpired49||isExpiringSoon?TH.bdRed:TH.bdAmber),fontSize:FS.caption,color:isExpired49||isExpiringSoon?TH.txRed:TH.txAmber,fontWeight:600}}>
                       {isExpired49?"⛔ Contratto scaduto: serve un nuovo accordo.":isExpiringSoon&&!isUnderpaid?"⚠️ Contratto in scadenza: assegna il compito «Prepara rinnovo».":isUnderpaid&&!isExpiringSoon?"💸 Sei sottopagato rispetto al mercato: il procuratore può aiutarti.":"⚠️ Contratto in scadenza e stipendio sotto il mercato."}
