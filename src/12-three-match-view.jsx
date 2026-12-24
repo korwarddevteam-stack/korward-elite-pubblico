@@ -1786,6 +1786,9 @@ const _g1742=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G1742||window._
 const _PAT1742={solid:0,stripes:1,stripesw:2,hoops:3,halves:4,vband:5,sleeves:6,sash:7,band:8};
 /* [giro 1835 / PO-2062 «migliora tutti i dettagli 3D»] IL COLLETTO CON GLI SPIGOLI: la fascia del colletto era «tutto quello che sta 22 mm in verticale sotto la scollatura»: sulla spalla, che e' quasi piana, 22 mm
    in verticale diventano 5 cm di stoffa e la fascia finiva contro un limite secco, con uno spigolo per lato. Ora conta la distanza vera dal bordo della scollatura: stessa larghezza tutto attorno. Rosso __CPM_NO_G1835 */
+/* [giro 1836 / PO-2063] IL POLSINO A CUNEO: era tagliato ad angolo retto col braccio, ma l'orlo della manica e' un piano inclinato (misurato sui tre livelli: errore 1,1 mm), quindi la fascia era larga 34 mm
+   sopra e 9 sotto. Ora e' parallela all'orlo, 21 mm. Rosso __CPM_NO_G1836 */
+const _POLS1836=ax=>typeof window!=='undefined'&&window.__CPM_NO_G1836?`0.86*${ax}-0.51*c.y+0.394`:`0.9406*${ax}-0.3741*c.y+0.121*c.z+0.1875`;
 const _NO1835=typeof window!=='undefined'&&!!window.__CPM_NO_G1835;
 const _MOTIVO1742=`uniform int pat1742;uniform vec3 k1742[4];uniform vec4 g1742;uniform vec4 h1742;uniform vec3 tp1742[48];
 float seg1835(vec3 p,vec3 a,vec3 b){vec3 d=b-a,q=p-a;return length(q-d*clamp(dot(q,d)/max(dot(d,d),1e-9),0.0,1.0));}
@@ -1800,7 +1803,7 @@ vec3 motivo1742(vec3 c){float px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.7,X
  else if(pat1742==8){if(!br){float dy=abs(fr-0.5)*H;k=mix(k,vec3(0.0056),COP(0.10*H-dy));k=mix(k,vec3(0.905),COP(0.072*H-dy));k=mix(k,B,COP(0.035*H-dy));}}
  if(!br&&length(vec2(X,c.z+0.03))<${_NO1835?'0.108':'0.16'}&&h1742.w>0.5){float q=(th+PI)/(2.0*PI)*48.0-0.5,f=floor(q);int i=int(mod(f,48.0)),j=int(mod(f+1.0,48.0));
   ${_NO1835?'k=mix(k,k1742[2],COP(c.y-mix(tp1742[i].y,tp1742[j].y,q-f)+0.022));':'vec3 p=vec3(X,c.y,c.z),a=tp1742[i],b=tp1742[j];k=mix(k,k1742[2],COP(0.021-min(seg1835(p,a,b),min(seg1835(p,tp1742[int(mod(f+47.0,48.0))],a),seg1835(p,b,tp1742[int(mod(f+2.0,48.0))])))));'}}
- if(br)k=mix(k,k1742[3],COP(0.86*ax-0.51*c.y+0.394));return k;}
+ if(br)k=mix(k,k1742[3],COP(${_POLS1836('ax')}));return k;}
 `;
 /* il profilo della scollatura: la quota piu' alta della maglia per ogni angolo attorno al collo, lungo i lati dei triangoli (i vertici del corpo leggero sono radi) */
 const _PRF1742=new WeakMap();function _profilo1742(geom,m){let t=_PRF1742.get(geom);if(t)return t;t=new Array(48).fill(-1);let tx=new Array(48).fill(0),tz=new Array(48).fill(0);const P=geom.attributes.position,I=geom.index,n=I?I.count:P.count,q=i=>I?I.getX(i):i;
@@ -1892,7 +1895,7 @@ function _stoffa1741(m,tipo,scr){if(!m||(typeof window!=='undefined'&&window.__C
 	${mg?`float die=step(c.z,mix(-0.015,-0.05,smoothstep(1.3,1.45,c.y)));vec2 uv7=vec2((clamp(c.x,-0.397,0.397)+0.4)/0.8*0.5+0.5*die,clamp((1.54-c.y)/0.66,0.006,0.994)*0.6640625);`
       :`float die=step(c.z,-0.02);vec2 uv7=vec2((clamp(c.x,-0.228,0.228)+0.23)/0.46*0.5+0.5*die,0.671875+clamp((0.99-c.y)/0.43,0.012,0.988)*0.328125);`}
 	vec3 T=texture2D(t1741,uv7).rgb;vec2 g=(T.rg-0.498)*2.0*${_PEND1741.toFixed(2)};
-	${mg?`float br=0.86*ax-0.51*c.y;float cu=max(riga1741(ax-0.213,0.0011),step(0.213,ax)*riga1741(br+0.394,0.0009));`
+	${mg?`float br=0.86*ax-0.51*c.y;float cu=max(riga1741(ax-0.213,0.0011),step(0.213,ax)*riga1741(${_POLS1836('ax')},0.0009));`
       :`float cu=max(riga1741(c.y-0.592,0.0010),riga1741(c.z+0.02,0.0011)*step(0.12,ax));`}
 	${scr&&scr.motivo?'diffuseColor.rgb=motivo1742(c)*diffuse;':''}
 	${scr&&scr.fascia?'if(fr1799)fascia1748(diffuseColor.rgb,c);':''}
