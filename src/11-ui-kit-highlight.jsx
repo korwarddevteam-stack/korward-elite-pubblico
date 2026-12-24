@@ -1884,6 +1884,9 @@ const _g1672=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1672);
 const _GL1672=['varying vec3 vP72,vN72,vO72;','float h72(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
   'float n72(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h72(i),h72(i+vec2(1.0,0.0)),f.x),mix(h72(i+vec2(0.0,1.0)),h72(i+vec2(1.0,1.0)),f.x),f.y);}',
   'float r72(float v,float p,float w,float dc){float t=abs(fract(v/p+0.5)-0.5)*p;float a=0.012+dc*0.0016;return (1.0-smoothstep(w,w+a,t))*(1.0-smoothstep(p*14.0,p*46.0,dc));}',''].join('\n');/* riga ogni p, larga w */
+/* [giro 1675 PO-1902] sui telefoni lenti (qualita' ridotta del giro 1632) ringhiere e prato non compilano programmi propri: la ringhiera torna al
+   listello pieno, il prato tiene colori, fasce e motivo ma coi materiali di serie (src/12). Rosso __CPM_NO_G1675. */
+const _lieve1675=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1675)&&typeof effetto1632==='function'&&!effetto1632('caro');
 function _det1672(m,tipo){
   if(typeof effetto1632==='function'&&!effetto1632('caro'))return m;/* telefoni lenti: materiale liscio, il resto dello stadio uguale */
   const T={cemento:['float jx=r72(u,3.2,0.035,dc),jy=r72(v,1.5,0.03,dc);float col=n72(vec2(u*1.7,v*0.16))*0.6+n72(vec2(u*0.35,v*0.35))*0.4;',
@@ -2308,7 +2311,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _aisleM437=new THREE.MeshLambertMaterial({color:0x9aa3ad});/* scale/corridoi radiali */
   const _steelDark437=new THREE.MeshLambertMaterial({color:0x3a4048});/* [7.438.0 collaudo PO «cosa sono questi fili bianchi sulla copertura?? brutti!»] travi e stralli in acciaio SCURO: i cilindri sottili in stM chiaro, a bassa risoluzione, diventavano fili bianchi sulla falda */
   const _vomM437=new THREE.MeshLambertMaterial({color:0x14161c});/* vomitori (accessi scuri) */
-  const _railM1672=_g1672()?_ringhiera1672():null;
+  const _railM1672=_g1672()&&!_lieve1675()?_ringhiera1672():null;
   if(_g1672()){_det1672(cM,K46==="mattoni"?"mattoni":"cemento");_det1672(stM,"acciaio");_det1672(roofM,"tetto");_roofDarkM.color.setHex(0x4a4f57);_det1672(_roofDarkM,"sotto");_aisleM437.color.setHex(0xa39e93);_det1672(_aisleM437,"scala");}
   // ── CROWD 2.0 §5 — distribuzione settori dal contesto (computeCrowdContext) + CROWD_CFG.sectors ──
   // Curva Sud (x=+sideX, LATO TABELLONE) SOLO casa/ultras · Curva Nord (x=-sideX) SOLO ospiti (riempita
@@ -3750,7 +3753,9 @@ function _salda1745(g,opz){const z46=opz||null,P0=g.attributes.position,I0=g.ind
 function _segna470(scene,url){try{const l=(/review-(lod[012])-/.exec(url)||[])[1];if(!l||(typeof window!=='undefined'&&window.__CPM_NO_LOD1749))return;scene.traverse(o=>{if(o.isMesh&&o.geometry&&o.material&&o.material.name==='Material.002')o.geometry.userData.lod470=l;});}catch(_e){}}
 const _GAMBE1745=[];/* le gambe dei tre corpi, per la mappa del calzettone (_calza1745, src/12) */
 function _buchi1745(scene){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1745)return 0;const t0=performance.now(),R=[];scene.traverse(o=>{const n=o.isSkinnedMesh&&o.geometry&&o.material&&!Array.isArray(o.material)?o.material.name||'':'';
-    if(/^HyperLeg(Left|Right)$/.test(n)){if(n==='HyperLegLeft'&&_GAMBE1745.length<6&&!_GAMBE1745.includes(o.geometry))_GAMBE1745.push(o.geometry);const sal=_salda1745(o.geometry);R.push(sal+'+'+_tappa1745(o.geometry,p=>p[1]<0.60,0.0002));}else if(n==='Material.001'||n==='Material.002'){const no46=typeof window!=='undefined'&&window.__CPM_NO_G1746;if(no46){if(n==='Material.001')R.push(_tappa1745(o.geometry,p=>Math.abs(p[0])>0.45,0.0002));}else{const viso=n==='Material.002',sal=_salda1745(o.geometry,viso?{zona:p=>p[1]>1.40,lega:0.0025,larga:0.006}:{zona:p=>Math.abs(p[0])>0.2,lega:0.002,larga:0.006});R.push(sal+'+'+_tappa1745(o.geometry,viso?p=>p[1]>1.40:p=>Math.abs(p[0])>0.2,-1));}}});
+    /* [giro 1749 PO-1976] i corpi leggeri rifatti dal corpo dell'eroe (tools/corpi-1749) nascono chiusi: niente da saldare ne' da riempire, il caricamento si risparmia il lavoro */
+    if(!n)return;const chiuso=!!((o.userData&&o.userData.chiuso1749)||(o.parent&&o.parent.userData&&o.parent.userData.chiuso1749)||(o.geometry.userData&&o.geometry.userData.chiuso1749));
+    if(/^HyperLeg(Left|Right)$/.test(n)){if(n==='HyperLegLeft'&&_GAMBE1745.length<6&&!_GAMBE1745.includes(o.geometry))_GAMBE1745.push(o.geometry);if(chiuso){R.push('chiuso');return;}const sal=_salda1745(o.geometry);R.push(sal+'+'+_tappa1745(o.geometry,p=>p[1]<0.60,0.0002));}else if(n==='Material.001'||n==='Material.002'){if(chiuso){R.push('chiuso');return;}const no46=typeof window!=='undefined'&&window.__CPM_NO_G1746;if(no46){if(n==='Material.001')R.push(_tappa1745(o.geometry,p=>Math.abs(p[0])>0.45,0.0002));}else{const viso=n==='Material.002',sal=_salda1745(o.geometry,viso?{zona:p=>p[1]>1.40,lega:0.0025,larga:0.006}:{zona:p=>Math.abs(p[0])>0.2,lega:0.002,larga:0.006});R.push(sal+'+'+_tappa1745(o.geometry,viso?p=>p[1]>1.40:p=>Math.abs(p[0])>0.2,-1));}}});
   try{(window.__CPM_BUCHI1745=window.__CPM_BUCHI1745||[]).push({tri:R,ms:Math.round(performance.now()-t0)});}catch(_eW){}return 1;}catch(_e){return 0;}}
 /* [giro 1747 / PO-1974] LE DITA DEI COMPAGNI. Sul corpo piu' leggero (lod2) una mano ha 66 triangoli: da vicino le dita erano schegge. Dal polso in giu' prende la mano del corpo medio (lod1), gia' in memoria: stessa
    posa, stesse ossa, stessa trama. I due pezzi si tagliano sullo stesso piano e quello nuovo entra 1 cm sotto il vecchio. Una volta al caricamento, circa 250 triangoli per mano. Rosso __CPM_NO_G1747 */
@@ -3790,9 +3795,14 @@ function _sotto1740(scene){try{if(!scene||!_g1740())return 0;let tolti=0;const M
     const dentro=i=>{const x=Q.getX(i),z=Q.getZ(i)+0.015;return (x*N.getX(i)+z*N.getZ(i))/(Math.hypot(x,z)||1);};const c=new Uint8Array(Q.count);for(let i=0;i<Q.count;i++)c[i]=dentro(i)<-0.3&&Math.abs(Q.getX(i))<0.165&&Q.getY(i)>0.95&&Q.getY(i)<1.42?1:0;
     const k=[];for(let t=0;t<a.length;t+=3)if(!(c[a[t]]&&c[a[t+1]]&&c[a[t+2]]))k.push(a[t],a[t+1],a[t+2]);tolti+=(a.length-k.length)/3;if(k.length<a.length)g.setIndex(new THREE.BufferAttribute(new a.constructor(k),1));}
   try{window.__CPM_SOTTO1740=(window.__CPM_SOTTO1740|0)+tolti;}catch(_eW){}return tolti;}catch(_e){return 0;}}
+/* [giro 1749 PO-1976] sotto i pantaloncini resta un triangolo di coscia lungo 25 cm (dall'orlo all'anca): la sua corda bucava la stoffa sul fianco. I vertici sopra 0,66 scendono lungo il lato verso il loro vicino piu' basso, con i suoi pesi */
+function _accorcia1749(c,ix){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1749)return 0;const Q=c.attributes.position,basso=new Map(),ALT=0.66;for(let t=0;t<ix.length;t+=3)for(let k=0;k<3;k++){const i=ix[t+k];if(Q.getY(i)<=ALT)continue;for(let j=0;j<3;j++){const b=ix[t+j];if(Q.getY(b)<ALT&&(!basso.has(i)||Q.getY(b)<Q.getY(basso.get(i))))basso.set(i,b);}}
+  if(!basso.size)return 0;const G=['getX','getY','getZ','getW'];for(const n in c.attributes){const A=c.attributes[n],z=A.itemSize,B=new (A.data?A.data.array:A.array).constructor(A.count*z);for(let i=0;i<A.count;i++)for(let k=0;k<z;k++)B[i*z+k]=A[G[k]](i);
+    const pesi=/^skin/.test(n);for(const [i,b] of basso){const q=(ALT-Q.getY(b))/(Q.getY(i)-Q.getY(b));for(let k=0;k<z;k++){const v=A[G[k]](b);B[i*z+k]=pesi?v:v+(A[G[k]](i)-v)*q;}}c.setAttribute(n,new THREE.BufferAttribute(B,z,A.normalized));}
+  return basso.size;}catch(_e){return 0;}}
 function _cosce1740(corpo,intere){try{if(!corpo||(!intere&&!_g1740()))return 0;let n=0;corpo.traverse(o=>{if(!o.isSkinnedMesh||!o.material||Array.isArray(o.material)||!/^HyperLeg(Left|Right)$/.test(o.material.name||''))return;
     const g=o.geometry;if(intere){if(g.userData.intera1740){o.geometry=g.userData.intera1740;n++;}return;}if(g.userData.intera1740||!g.index)return;
-    let c=_G1740.get(g);if(!c){const ix=_taglia1740(g,(x,y)=>y>0.635);if(!ix)return;c=new THREE.BufferGeometry();for(const k in g.attributes)c.setAttribute(k,g.attributes[k]);{const Q=g.attributes.position.clone();_rientra1740(Q,i=>Q.getY(i),0.585,0.625,0.01);c.setAttribute('position',Q);}c.setIndex(new THREE.BufferAttribute(ix,1));
+    let c=_G1740.get(g);if(!c){const ix=_taglia1740(g,(x,y)=>y>0.635);if(!ix)return;c=new THREE.BufferGeometry();for(const k in g.attributes)c.setAttribute(k,g.attributes[k]);{const Q=g.attributes.position.clone();_accorcia1749(c,ix);{const Q1=c.attributes.position===g.attributes.position?Q:c.attributes.position;_rientra1740(Q1,i=>Q1.getY(i),0.585,0.625,0.01);c.setAttribute('position',Q1);}}c.setIndex(new THREE.BufferAttribute(ix,1));
       c.userData=Object.assign({},g.userData,{intera1740:g});if(g.boundingSphere)c.boundingSphere=g.boundingSphere.clone();if(g.boundingBox)c.boundingBox=g.boundingBox.clone();_G1740.set(g,c);}
     o.geometry=c;n++;});return n;}catch(_e){return 0;}}
 function loadGLB(url){

@@ -2,8 +2,8 @@
 /* [giro 1742 · PO-1969 «migliora tutti i dettagli 3D»] GUARDIANO — LE SCRITTE DELLE MAGLIE SONO NETTE E INTERE.
    Premiazione e highlight gi30 (motivi forzati: righe in casa, banda verticale fuori), corpi accesi, telefono 384x758: la schiena di ogni corpo con un numero,
    camera a 1,5 m. Bordo = il salto di luce fra due punti vicini (99,5 percentile nel riquadro del numero) sul contrasto del riquadro: 1 = passa da chiaro a
-   scuro in un punto solo. Fodera = triangoli rivolti verso dentro rimasti nel busto (quelli che coprivano meta' numero sulle schiene curve).
-   Verde: mediana >= VERDE e fodera 0. Rosso FL=__CPM_NO_G1742: mediana <= ROSSO e fodera > 0. Meno di 6 corpi = non giudicato. */
+   scuro in un punto solo. Fodera = triangoli rivolti verso dentro rimasti nel busto (quelli che coprivano meta' numero sulle schiene curve), da 1,00 m in su: sotto c'e' la fodera dell'orlo, che dal giro 1749 arriva a 0,99.
+   Verde: mediana >= VERDE e fodera 0. Rosso FL=__CPM_NO_G1742: mediana <= ROSSO. Meno di 6 corpi = non giudicato. */
 import { startServer, launchBrowser, apriPartita780, sleep } from './lib/harness.mjs';
 const VERDE = 0.5, ROSSO = 0.35;
 const FLAG = (process.env.FL || '').split(',').filter(Boolean), ATTESO_ROSSO = FLAG.includes('__CPM_NO_G1742');
@@ -24,7 +24,7 @@ async function scena(SC) {
     for (const a of window.__CPM_AV1029()) { if (!a || !a.root || !a.proc || a._isRef || !a.proc._num || !vis(a.root) || out.length >= 8) continue;
       let mg = null; a.root.traverse(m => { if (m.isSkinnedMesh && vis(m) && m.material && m.material.name === 'HyperShirt') mg = m; }); if (!mg) continue;
       const P = mg.geometry.attributes.position, N = mg.geometry.attributes.normal, I = mg.geometry.index.array; let fodera = 0;
-      const dentro = i => { const x = P.getX(i), y = P.getY(i), z = P.getZ(i) + .015; return y > .96 && y < 1.41 && Math.abs(x) < .15 && (x * N.getX(i) + z * N.getZ(i)) / Math.hypot(x, z) < -.3; };
+      const dentro = i => { const x = P.getX(i), y = P.getY(i), z = P.getZ(i) + .015; return y > 1.00 && y < 1.41 && Math.abs(x) < .15 && (x * N.getX(i) + z * N.getZ(i)) / Math.hypot(x, z) < -.3; };
       for (let t = 0; t < I.length; t += 3) if (dentro(I[t]) && dentro(I[t + 1]) && dentro(I[t + 2])) fodera++;
       const q = a.root.getWorldQuaternion(new T.Quaternion()), p = a.root.getWorldPosition(new T.Vector3()), fw = new T.Vector3(0, 0, -1).applyQuaternion(q); fw.y = 0; fw.normalize();
       let sp = null; a.root.traverse(o => { if (!sp && o.isBone && /^spine_03$/i.test(o.name)) sp = o; }); if (sp) { const w = sp.getWorldPosition(new T.Vector3()); p.x = w.x; p.z = w.z; }
@@ -45,5 +45,5 @@ for (const r of res) console.log(`${r.SC} ${r.num}: bordo ${r.bordo.toFixed(2)} 
 const v = res.map(r => r.bordo).sort((a, b) => a - b), m = v[v.length >> 1] || 0, fod = Math.max(0, ...res.map(r => r.fodera));
 console.log(`corpi ${res.length} · bordo mediano ${m.toFixed(2)} · fodera ${fod}`);
 if (res.length < 6) { console.log('❌ NON GIUDICATO: meno di 6 corpi guardati'); process.exit(1); }
-const ok = ATTESO_ROSSO ? m <= ROSSO && fod > 0 : m >= VERDE && fod === 0;
+const ok = ATTESO_ROSSO ? m <= ROSSO /* la fodera dal giro 1749 non torna: i corpi leggeri nascono senza */ : m >= VERDE && fod === 0;
 console.log(ATTESO_ROSSO ? (ok ? '✅ ROSSO come atteso: senza il 1742 le scritte sono sfocate' : '❌ il rosso non riproduce') : (ok ? '✅ PASS scritte-1742' : '❌ FAIL scritte-1742')); process.exit(ok ? 0 : 1);
