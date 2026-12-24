@@ -11,3 +11,12 @@
 **Non girati qui:** le sentinelle (le gira il treno).
 
 **Foto:** project-files `giri/giro1730/pullman-384-prima-dopo.jpg`.
+
+## Controlli rifatti sul codice finale (24/12)
+
+- `ingresso-206` era rosso: «fumogeni 10 (dose 1..8)» in big match, derby, coppe europee e Nazionale. A schermo i fumogeni accesi erano 5
+  (fuori dalle finali fuma solo la curva di casa); il testimone `G.nF` contava anche quelli spenti degli ospiti. Ora conta solo quelli accesi
+  (`nc` = fonti di casa). Rifatti big, finale e i due bracci rossi: verde (big 5, finale 10 su un massimo di 16). Soglie non toccate.
+- Verdi su a8605927: maxischermo-458 intero, tunnel-485, pullman-1315, pullman-1401, tifo-1730, derby-1736, memoria-938 (347 MB alla terza partita,
+  limite 400). `fumo-1733` verde dopo la correzione. Derby, europea e Nazionale non rifatti dopo la correzione (stesso ramo del big).
+- `parata-843` e' rosso anche prima di questi giri. Sentinelle lasciate al treno.

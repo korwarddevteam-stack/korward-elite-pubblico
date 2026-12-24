@@ -26037,7 +26037,7 @@ function ThreeMatchView(props){
       if(G.lati1732&&_b1730){const su=_b1730.S.U.uSu.value;if(G.lati1732.x)su.x=1-_ac;if(G.lati1732.y)su.y=1-_ac;if(_s1731)_s1731.S.U.uSu.value.copy(su);}/* [giro 1732] col cartoncino in mano sciarpe e bandiere stanno giu' */
       let nf=0;for(const s of G.fumo){const u=s.userData;s.visible=t>1.0&&_a>0.01;if(!s.visible)continue;nf++;const life=((t*u.v*0.16)+u.ph)%1;
         s.position.set(u.x0+(u.home?-1:1)*life*3,u.y0+life*11,u.z0+Math.sin(u.ph+t*0.5)*1.5);const sc=5+life*9;s.scale.set(sc,sc,1);s.material.opacity=0.6*Math.sin(life*Math.PI)*_a;}
-      G.nF=nf;if(G.n1733&&_f1733){_f1733.ing=t>1.0?_a*(1-0.72*_ac):0;/* il fumo annuncia i cartoncini e si dirada quando si alzano: il disegno resta leggibile */_f1733.ingO=G.cfg.coreo>=2;G.nF=_f1733.ing>0.01?_f1733.F.n:0;}
+      G.nF=nf;if(G.n1733&&_f1733){_f1733.ing=t>1.0?_a*(1-0.72*_ac):0;/* il fumo annuncia i cartoncini e si dirada quando si alzano: il disegno resta leggibile */_f1733.ingO=G.cfg.coreo>=2;G.nF=_f1733.ing>0.01?(_f1733.ingO?_f1733.F.n:_f1733.nc):0;/* solo quelli accesi: fuori dalle finali fuma la curva di casa */}
       if(G.cori){const on=t>=WD-7.5;G.cori.visible=on&&_out>0.01;if(G.cori.visible){G.cori.material.opacity=0.95*Math.min(1,(t-(WD-7.5))/1.2)*_out;const P=G.cori.geometry.attributes.position.array,n=G.nC;
         for(let i=0;i<n;i++){let y=P[i*3+1]-G._cv[i*2]*dt;if(y<0.05)y=14+((i*7)%5);P[i*3+1]=y;P[i*3]+=Math.sin(G._cv[i*2+1]+t*2.1+i)*0.012;}
         G.cori.geometry.attributes.position.needsUpdate=true;}}
@@ -26237,7 +26237,7 @@ function ThreeMatchView(props){
       big=!!(_G206&&_G206.cfg.fumo)||isDerby||!!props.isFinal,L=[],nn=big?5:2,css=h=>typeof h==='number'?('#'+(h>>>0).toString(16).padStart(6,'0').slice(-6)):String(h||'#888888');
       const metti=(home,c1,c2)=>{for(let i=0;i<nn;i++){const t=0.05+0.15*((i*0.618)%1),z=nn>2?[-7,9,-17,18,1][i]:(i?9:-8);L.push({x:_cxAt(t,home),y:_cyAt(t,home)+1.9,z,col:css(nn>2&&i%2?c2:c1),casa:home,dx:home?-1:1});}};
       if(_tifoHome)metti(true,_tHCol,_hc2);if(_tifoAway)metti(false,_tACol,_ac2);
-      const o={F:L.length?fumo1733(R,L,(isDesktop&&ca)?12:(ca?9:5)):null,T:(tod==='night'&&F&&F.posti)?torce1733(R,[F.posti.curvaSud,F.posti.curvaNord,F.posti.lati]):null,ing:0,ingO:false,big,g:null,ora:0};
+      const o={F:L.length?fumo1733(R,L,(isDesktop&&ca)?12:(ca?9:5)):null,T:(tod==='night'&&F&&F.posti)?torce1733(R,[F.posti.curvaSud,F.posti.curvaNord,F.posti.lati]):null,ing:0,ingO:false,nc:L.filter(f=>f.casa).length,big,g:null,ora:0};
       if(o.F)o.F.U.uLu.value=tod==='night'?0.72:tod==='dusk'?0.86:1;try{if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_F1733={fonti:o.F?o.F.n:0,torce:o.T?o.T.n:0,big,fumoMax:0,torceMax:0};}catch(_e){}return o;}
       catch(e){try{window.__CPM_F1733ERR=String(e&&e.message||e);}catch(_e){}return null;}})():null;
     const _s1731=_G1731?(()=>{try{const F=(sr.current.crowdMats||{}).folla129,Q=(F&&F.sciarpate)||[],AT=_b1730.AT,L=[];if(!Q.length)return null;
