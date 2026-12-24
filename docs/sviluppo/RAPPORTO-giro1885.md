@@ -238,3 +238,17 @@ In più, due passate allontanano a 5 m chi è troppo vicino. Gli esiti non cambi
 Fra l'eroe e la porta, a fine esito, restano 5-10 avversari. Distanza minima fra avversari a fine esito: 6,2-7,2 m in 47:0 e 29:0, 2,9 m e 1,7 m in 22:0 e 125:1 (coppie con chi recita: pressatore e difensore del copione).
 
 **Guardiano.** `npm run rientro-2139` (verde + rosso `__CPM_NO_G2139`; `__CPM_NO_G2138` spegne anche questo).
+
+## Giro 2140 / PO-2367 — nell'assist di testa il pallone non si ferma davanti al portiere
+
+Segnalato dal thread della camera (gi108, gi126, assist di testa riuscito). Misurato con misura-1887 (esito riuscito, 9 s): l'eroe serve di
+testa il compagno, che serve il terzo uomo (consegna cross_goal). Il pallone avanzava con un avvicinamento esponenziale, poi restava quasi
+fermo per 43-44 fotogrammi aspettando l'uomo, e scendeva fino a -0,57 sotto il prato. Cause: l'uomo partiva con la velocita' della corsa di
+prima (giro 1894) puntata all'indietro, col bersaglio commesso ancora sul punto vecchio (correva 2 s nel verso sbagliato), e la corsa 1894
+continuava a guidarlo insieme a quella del giro 1892.
+Ora (src/12, rosso `__CPM_NO_G2140`): partita la seconda consegna l'uomo ha una sola guida, parte verso il punto d'incontro (bersaglio
+commesso sul punto, componente all'indietro della velocita' tolta), il pallone avanza col suo avanzamento verso il punto (passo massimo per
+fotogramma) e negli ultimi 5 u va all'uomo; la parabola segue lo stesso avanzamento e non scende sotto 0,22. Esiti invariati (gol in tutte
+e due le scene).
+Guardiano `npm run consegna-2140`: fermata piu' lunga 0 e 4 fotogrammi (rosso 43 e 44), quota minima 0,22 (rosso -0,57).
+Verdi: consegna-1892, area-1894, tiro-compagno-1888, testa-fronte-1890 (verde e rosso), gate.
