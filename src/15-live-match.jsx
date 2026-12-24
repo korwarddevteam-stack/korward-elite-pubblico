@@ -2244,6 +2244,28 @@ function Intervallo1986({d,isNarrow}){const fermo=riduciScossa909();
         {[["POSSESSO",d.st.ps+"%",d.st.pd+"%"],["TIRI",d.st.ts,d.st.td]].map(([k,a,b2])=><div key={k} style={{flex:1,display:"flex",justifyContent:"center",gap:SP.sm,whiteSpace:"nowrap"}}><span>{a}</span><span style={{color:TINTE.sec}}>{k}</span><span>{b2}</span></div>)}</div>}
     </div>
   </div>);}
+/* [giro 1987 · PO-2214 «la grafica della partita come una vera diretta»] CARTELLINI E CAMBI IN SOVRIMPRESSIONE. Ammonizioni, espulsioni
+   e cambi arrivavano solo come una riga di cronaca. Come nelle dirette, sotto la barra, dal lato della squadra (nel verso della barra,
+   che dal 46' si specchia), scende per 4,5 s una linguetta: filo del colore del club, stemma, il cartellino disegnato (giallo o rosso)
+   oppure la freccia del cambio, il cognome e «AMMONITO · 34'». La lancia la riga che racconta il fatto (stessa riga, stesso minuto):
+   motore (cartellini dei 22), falli dell'eroe negli highlight, uscita e ingresso dell'eroe. DOM, niente nel ciclo dei fotogrammi.
+   Rosso __CPM_NO_G1987 = nessuna linguetta. Guardiano `npm run sovra-1987`. */
+const _no1987=()=>(typeof window!=='undefined'&&window.__CPM_NO_G1987);
+const SOVRA1987={ammonizione:{et:"AMMONITO",col:"#facc15"},espulsione:{et:"ESPULSO",col:"#dc2626"},entra:{et:"ENTRA",col:null},esce:{et:"ESCE",col:null}};
+function Sovra1987({d}){const fermo=riduciScossa909();const t=d.team||{};const c=t.col||t.c||"#2563eb";const K=SOVRA1987[d.k]||SOVRA1987.ammonizione;
+  return(<div data-cpm="sovra1987" data-k={d.k} style={{position:"absolute",top:8,[d.dx?"right":"left"]:8,maxWidth:"72%",zIndex:21,pointerEvents:"none",fontFamily:FONT_TV,display:"flex",borderRadius:RAD.sm,overflow:"hidden",boxShadow:"0 6px 18px rgba(0,0,0,0.5)",border:"1px solid rgba(255,255,255,0.14)",flexDirection:d.dx?"row-reverse":"row",animation:(fermo?"sv1987f":"sv1987")+" 4.5s cubic-bezier(.16,.9,.3,1) both"}}>
+    <style>{"@keyframes sv1987{0%{opacity:0;transform:translateY(-10px)}9%,90%{opacity:1;transform:translateY(0)}100%{opacity:0}}@keyframes sv1987f{0%{opacity:0}7%,90%{opacity:1}100%{opacity:0}}"}</style>
+    <div style={{width:6,flex:"0 0 auto",background:c,...bordoStriscia1985(c,t.col2||t.c2)}}/>
+    <div style={{display:"flex",alignItems:"center",gap:SP.sm,background:"rgba(9,12,20,0.94)",padding:"5px 10px 5px 8px",minWidth:0,flexDirection:d.dx?"row-reverse":"row"}}>
+      <TeamBadge team={t} size={24}/>
+      {K.col?<div data-cpm="sovra1987-carta" style={{width:13,height:18,flex:"0 0 auto",borderRadius:2,background:K.col,boxShadow:"0 0 0 1px rgba(0,0,0,0.35)",transform:"rotate(-8deg)"}}/>
+        :<div data-cpm="sovra1987-cambio" style={{flex:"0 0 auto",fontSize:FS.bodyLg,fontWeight:900,lineHeight:1,color:d.k==="entra"?TINTE.verde:TINTE.rosso}}>{d.k==="entra"?"▲":"▼"}</div>}
+      <div style={{minWidth:0,textAlign:d.dx?"right":"left"}}>
+        <div style={{color:"#ffffff",fontSize:FS.bodyLg,fontWeight:800,letterSpacing:.5,textTransform:"uppercase",lineHeight:1.1,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{d.nome||"—"}</div>
+        <div style={{color:TINTE.sec,fontSize:FS.small,fontWeight:700,letterSpacing:1,lineHeight:1.2,whiteSpace:"nowrap"}}>{K.et} · {d.min|0}'</div>
+      </div>
+    </div>
+  </div>);}
 function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchEnd,isMatchHome=true,benchStart,benchReason="",entryMinute=60,titleStakes=null,mdEuroPhase=null,onQuit=null,onSimulateNat=null,resumeState=null,soloHL=false,onSimula209=null,prePartita246=false,modo903=null,onModo903=null,onTip929=null}){/* [giro 903 · PO-454] modo903: il modo ricordato («intera»/«salta»/«solo»), scelto col tasto unico della finestra della settimana: la pre-partita si salta e si applica quel modo · onModo903(m): la pre-partita dice alla carriera quale modo hai scelto *//* [giro 929 PO-714] onTip929(k): segna nel salvataggio un suggerimento del primo giorno gia' visto (solo carriera) *//* [giro 246 PO-508] prePartita246: il provino vero (src/17) passa dalla schermata pre-partita *//* [giro 209 PO-470] onSimula209: «Simula» dall'avviso «3D non caricabile» (CareerApp: stesso percorso del tasto Simula) *//* [giro 166 PO-364 C] soloHL: partita a SOLI HIGHLIGHT, scelta nel prompt per le gare senza posta *//* [7.150.0] resumeState: ripresa DENTRO la partita dopo background (clock/punteggio salvati → rientra in fase playing) *//* [7.14.0] onSimulateNat: Simula dal pre-partita per le gare di Nazionale (entrate dal CTA, senza altra uscita) *//* [6.77.0] onQuit: uscita pulita dal matchday (pre-partita, nessuno stato toccato) *//* [6.74.0 QA-28] mdEuroPhase: fase KO della voce calendario → il banner rigori usa lo STESSO seed della risoluzione */
   const _rsCk138=resumeState?clamp(resumeState.clock|0,1,88):0;/* [7.150.0] minuto di ripresa dopo background (0 = partita normale) */
   // Dynamic HL count — based on match conditions, NOT random
@@ -2852,6 +2874,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   // Sprint 118 — auto-dismiss bench overlay at entry time
   useEffect(()=>{
     if(benchPhase!=="entering"||!onBench)return;
+    _sovra1987("entra",_surnBG(player.name||""),true,clockRef.current|0);/* [giro 1987] */
     setSubEntryKey(k=>k+1);// item 2: avvia la sequenza 3D d'ingresso (eroe si alza → indicazioni → linea laterale → entra)
     const t=setTimeout(()=>{setOnBench(false);setBenchPhase("watching");},4600);// durata cinematica (era 2000)
     return()=>clearTimeout(t);
@@ -3338,6 +3361,10 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   },[phase]);// eslint-disable-line
   const [mxStats,setMxStats]=useState({shots:0,oppShots:0,fouls:0,corners:0});
   const [matchEvents,setMatchEvents]=useState([]); // Sprint 113: {min,type,txt} key events for ended screen
+  const [sovra1987,setSovra1987]=useState(null);const nSv1987=useRef(0);/* [giro 1987] linguetta di cartellini e cambi */
+  const _sovra1987=(k,nome,mio,min)=>{try{if(_no1987())return;const key=++nSv1987.current;setSovra1987({k,nome:String(nome||""),mio:!!mio,min:min|0,key});
+    try{if(typeof window!=='undefined'){const W=(window.__CPM_SOVRA1987=window.__CPM_SOVRA1987||[]);if(W.length<40)W.push({k,nome:String(nome||""),mio:!!mio,min:min|0});}}catch(_e){}
+    setTimeout(()=>setSovra1987(x=>(x&&x.key===key)?null:x),4600);}catch(_e){}};
   const [ht1986,setHt1986]=useState(null);const mEv1986=useRef([]);useEffect(()=>{mEv1986.current=matchEvents;},[matchEvents]);/* [giro 1986] grafica dell'intervallo */
   // [6.5.0 R2-residuo] LEDGER UNICO degli eventi partita: unica via di scrittura del match-event feed.
   //   Applica in UN SOLO posto il clamp MONOTÒNO del minuto (mai a ritroso / mai collisione) + cap 90' + slice(-12).
@@ -4636,6 +4663,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     if(_carry151){ms=Object.assign({},ms||{});for(const k in _msC151)ms[k]=(ms[k]|0)+_msC151[k];}
     try{if(typeof window!=='undefined'&&window.__CPM_W151&&_vec151.length){const w=window.__CPM_W151;w.vecchi=(w.vecchi|0)+_vec151.length;}}catch(_e){}
     return{txt,ef,w:1,bpos:bpos||(to?{x:to.x,y:to.y}:null),at,ms,tn617:null,poss:0,
+      tv1987:((e.t==='ammonizione'||e.t==='espulsione')&&e.chi)?{k:e.t,chi:e.chi}:(_fallo1390.has(e)&&_fallo1390.get(e).chi)?{k:_fallo1390.get(e).t,chi:_fallo1390.get(e).chi}:null,/* [giro 1987] cartellino raccontato da questa riga: la linguetta parte con lei */
       _eroe75:!!(e.t==='gol'&&nostro&&e.chi&&e.chi.eroe),/* [giro 75] il motore ha fatto segnare l'EROE in gioco fluido: va nel suo risultato registrato (team_goal) */
       _ass574:!!(e.t==='gol'&&nostro&&!e.scena&&e.assist&&e.assist.eroe&&!(e.chi&&e.chi.eroe)),/* [giro 574 PO-756] il motore ha dato all'EROE un assist in gioco fluido: va nel suo risultato registrato, come il gol del giro 75 */
       _motore870:{lato:l,kind:e.t,kindP:e.kind||e.intent||null,prio:bp,dur:(e.dur>0)?+e.dur:null,from:from?{x:+from.x.toFixed(1),y:+from.y.toFixed(1)}:null,to:to?{x:+to.x.toFixed(1),y:+to.y.toFixed(1)}:null,imp:bp>=6},
@@ -7040,7 +7068,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
             {try{const _exS=Math.abs(hashStr((player.name||"x")+"_ext_"+nx+"_"+(player.season||1)+"_"+(opponent?.id||opponent?.n||"")));const _exSet=_mgmt38?[0,1,2]:[4,3,2];setSubExitVar(_exSet[_exS%_exSet.length]);}catch(_e){setSubExitVar(0);}setSubExitKey(k=>k+1);}
             const _why38=_mgmt38?"il mister ti risparmia per la prossima — esci tra gli applausi":"sei senza benzina, il mister ti richiama";
             subOffWhyRef.current=_why38;
-            pushMatchEvent(nx,"sub",(em)=>`🔁 ${em}' Sostituzione: ${player.name} esce — ${_why38}.`);
+            pushMatchEvent(nx,"sub",(em)=>`🔁 ${em}' Sostituzione: ${player.name} esce — ${_why38}.`);_sovra1987("esce",_surnBG(player.name||""),true,nx);
             addCom(`🔁 Sostituito al ${nx}': ${_why38}.`,"#94a3b8",nx);
           }
         }
@@ -9638,6 +9666,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
              {gol601:true} come la riga del gol dell'eroe (giro 601): si accoda ed esce, tutta, alla chiusura della scheda. */
           const _gol608=!!(ev&&(ev.ef==="team_goal"||ev.ef==="opp_goal"));const _o608=(_gol608&&!(typeof window!=='undefined'&&window.__CPM_NO_G608))?{gol601:true}:null;
           if(_gol608&&typeof window!=='undefined'&&window.__CPM_REC){try{const _G=(window.__CPM_GL608=window.__CPM_GL608||[]);if(_G.length<60)_G.push({min:nx|0,ef:ev.ef,txt:String(evTxt||""),pend:intxPendRef681.current?1:0});}catch(_e608){}}/* [giro 608, solo collaudo] la riga del gol alla sorgente, in entrambi i bracci */
+          if(ev&&ev.tv1987&&ev.tv1987.chi&&String(evTxt||"").trim()){const _c87=ev.tv1987.chi;_sovra1987(ev.tv1987.k==='espulsione'?'espulsione':'ammonizione',_c87.eroe?_surnBG(player.name||""):_surnBG(_c87.nome||""),(_c87.team||'home')==='home',nx);}/* [giro 1987] */
           if(_arcType&&ATE3_TYPEMS[_arcType]&&!(ev&&(ev._piano649||ev._out818)&&!(typeof window!=='undefined'&&window.__CPM_NO812))){chantTimersRef.current.push(setTimeout(()=>addCom(evTxt,cColor,nx,_sc681,_o608||undefined),Math.round(ATE3_TYPEMS[_arcType]/2)));}/* [7.818.0 v3] la riga della palla morta dell'occasione e' il seguito promesso dal testo: come la battuta di piano (7.812 v3) non passa dal timer dell'arco e con una scheda aperta si accoda (7.816) invece di sparire. Il testimone J818 aveva scagionato tutte le condizioni del fischio (rec 0, ko 0, pg 0, sp 0, ttl 8): la riga NASCEVA (righe di corner uscite 1-3 a partita) e si perdeva dopo *//* [7.812 v3] la battuta di piano NON passa dal timer dell'arco: 240-340 ms dopo, una scheda aperta la rifiutava e nessun contatore lo vedeva (il testimone REF_PIANO sta sul ramo sincrono). Esce subito, come il gol. */
           else {if(ev._piano649&&intxPendRef681.current&&!_sc681&&typeof window!=='undefined'&&window.__CPM_REC){try{window.__CPM_REF_PIANO=(window.__CPM_REF_PIANO||0)+1;}catch(_e){}}/* [censimento 823 · playtest n°3 C] una riga di PIANO (apertura/tiro/parata dell'occasione, o della costruzione del gol) che addCom sta per rifiutare perche' c'e' una scheda aperta: e' cosi' che nel diario l'occasione compare come una parata senza il tiro? Sola lettura, per riga. */
           if(String(evTxt||"").trim())addCom(evTxt,cColor,nx,_sc681,Object.assign({},(ev&&(ev._piano649||ev._out818))?{piano:1}:null,_o608,_sc681?{fam:ev._intx669||null,chi:(intxCtxRef681.current&&intxCtxRef681.current.compagno)||null}:null));}/* [7.919] con la scelta viaggiano la FAMIGLIA (mister/compagno/avversario/eroe) e il nome del compagno: sono i due dati che il pop-up mette in faccia alla frase */
@@ -11467,9 +11496,9 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       else if(_hadYellow&&_cardSeed<46)_card="red_2y";  // 2ª ammonizione
       else if(_cardSeed<32)_card="yellow";              // ammonizione
       if(_card)_carta9=_card==="yellow"?"yellow":"red";
-      if(_card==="yellow"){heroYellowsRef.current++;flashScreen({col:"rgba(250,204,21,0.22)",dur:600});pushMatchEvent(_ckC,"yellow",em=>"🟨 Ammonizione al "+em+"'"+(heroYellowsRef.current>=2?" — attento!":""));try{notify("🟨 Ammonito al "+_ckC+"'","#f59e0b");}catch(_e){}}
+      if(_card==="yellow"){heroYellowsRef.current++;flashScreen({col:"rgba(250,204,21,0.22)",dur:600});pushMatchEvent(_ckC,"yellow",em=>"🟨 Ammonizione al "+em+"'"+(heroYellowsRef.current>=2?" — attento!":""));_sovra1987("ammonizione",_surnBG(player.name||""),true,_ckC);try{notify("🟨 Ammonito al "+_ckC+"'","#f59e0b");}catch(_e){}}
       else if(_card){heroRedRef.current=true;sentOffRef.current=true;flashScreen({col:"rgba(220,38,38,0.30)",dur:800});
-        pushMatchEvent(_ckC,"red",em=>(_card==="red_2y"?"🟥 ESPULSO! Doppia ammonizione al ":"🟥 ESPULSO! Rosso diretto al ")+em+"'");
+        pushMatchEvent(_ckC,"red",em=>(_card==="red_2y"?"🟥 ESPULSO! Doppia ammonizione al ":"🟥 ESPULSO! Rosso diretto al ")+em+"'");_sovra1987("espulsione",_surnBG(player.name||""),true,_ckC);
         try{notify("🟥 ESPULSO al "+_ckC+"'! Lasci il campo — squalifica in arrivo.","#dc2626");}catch(_e){}
         // uscita dal campo: riusa il binario SOSTITUITO (l'eroe esce, la squadra chiude in 10)
         subbedOffRef.current=true;setSubbedOff(true);setOnBench(true);subOffMinRef.current=_ckC;subOffWhyRef.current="Espulso al "+_ckC+"'";}
@@ -13560,6 +13589,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               {pressureCinema&&<div key={pressureCinema.key} style={{position:"absolute",inset:0,zIndex:23,pointerEvents:"none",display:"flex",alignItems:"center",justifyContent:"center"}}>
                 <div style={{fontSize:isNarrow?28:40,fontWeight:900,color:pressureCinema.col,letterSpacing:4,animation:"pressureDrop 1.8s ease-out forwards",textShadow:`0 0 24px ${pressureCinema.col}`,fontStyle:"italic",WebkitTextStroke:"1px rgba(255,255,255,0.5)"}}>{pressureCinema.text}</div>
               </div>}
+              {sovra1987&&!_no1987()&&(()=>{const _mt=isMatchHome===false?awayTeamObj:homeTeamObj,_lt=isMatchHome===false?homeTeamObj:awayTeamObj;const _sxH=!_swap893;/* la squadra di casa sta a sinistra fino al 45' */const _isH=sovra1987.mio?(isMatchHome!==false):(isMatchHome===false);return <Sovra1987 key={"sv"+sovra1987.key} d={{...sovra1987,team:sovra1987.mio?_mt:_lt,dx:_isH!==_sxH}}/>;})()}{/* [giro 1987] */}
               {ht1986&&!_no1986()&&<Intervallo1986 key={"ht"+ht1986.key} d={ht1986} isNarrow={isNarrow}/>}{/* [giro 1986] */}
               {goalCinema&&!_no1704()&&!(typeof window!=="undefined"&&window.__CPM_NO_G99D9)&&<GraficaGol1704 key={"tv"+goalCinema.key} g={{...goalCinema,eroe:_surnBG(player.name||"")}} team={isMatchHome===false?awayTeamObj:homeTeamObj} punti={((isMatchHome===false)!==!!_swap893)?`${score.away}–${score.home}`:`${score.home}–${score.away}`/* nello stesso verso della barra, che dal 46' si specchia */} minuto={clock} isNarrow={isNarrow}/>}
               {goalCinema&&(_no1704()||(typeof window!=="undefined"&&window.__CPM_NO_G99D9))&&<div key={goalCinema.key} style={{position:"absolute",inset:0,zIndex:22,pointerEvents:"none",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",animation:riduciScossa909()?"none":`goalShake 0.55s ease-out`}}>

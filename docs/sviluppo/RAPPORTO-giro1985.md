@@ -28,3 +28,21 @@ Gol e fine gara: la grafica del gol (giro 1704) e il riepilogo finale ci sono gi
 - MISURATO (`intervallo-1986`, 360x780): compare entro 3 s, tutta nello schermo, risultato uguale alla barra (0-2), nessun testo sotto
   12 px, nessun nome che esce, tolta dopo 7 s; rosso: assente. Foto docs/sviluppo/tv-1986-intervallo.png.
 - Controlli: design-system verde, test:logic verde.
+
+## Giro 1987 / PO-2214 — Cartellini e cambi in sovrimpressione
+- `Sovra1987` (src/15): sotto la barra, dal lato della squadra (nel verso della barra), per 4,5 s una linguetta: filo del colore del
+  club, stemma, cartellino disegnato giallo/rosso o freccia del cambio, cognome e «AMMONITO · 5'». La lancia la riga di cronaca che
+  racconta il fatto (campo `tv1987` sulla riga del motore), il fallo dell'eroe negli highlight, l'uscita e l'ingresso dell'eroe.
+  Rosso `__CPM_NO_G1987`.
+- Il guardiano al primo giro ha trovato 4 cartellini e 0 linguette: le righe di fallo passano dal ramo che esce in ritardo (arco 3D);
+  il lancio e' stato spostato prima dei due rami.
+- MISURATO (`sovra-1987`, 360x780): riga «🟨» al 5' -> linguetta «VAIRO · AMMONITO · 5'» a destra (l'eroe in trasferta), sotto la barra,
+  testi >= 12 px, tolta dopo 6 s; rosso: 2 righe di cartellino, 0 linguette. Foto docs/sviluppo/tv-1987-cartellino.png.
+- Limite dichiarato: i cambi dei compagni non esistono come eventi nel gioco, la linguetta del cambio c'e' solo per l'eroe.
+
+## Giro 1988 / PO-2215 — Il maxischermo ha stemmi e colori
+- src/12, tabellone dello stadio: stemma di ciascuna squadra (`_disegna1838`, lo stesso della maglia) disegnato una volta su due tele
+  piccole al montaggio, sigla bianca sotto, fascia nei due colori del club. Lo schermo si ridisegna come prima (solo a punteggio o
+  minuto cambiati). Rosso `__CPM_NO_G1988`.
+- MISURATO (`maxischermo-1988`, tela dello schermo): stemma casa 0,16 -> 0,78 dei pixel del riquadro, ospiti 0,20 -> 0,93; fascia del
+  colore ospite 0 -> 1. Foto docs/sviluppo/tv-1988-maxischermo.png.
