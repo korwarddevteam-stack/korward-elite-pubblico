@@ -382,6 +382,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2147 | 24/12 | giro 1920: testi di rosa, giornali, filtranti, rientro dal prestito e diario | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1920.md |
 | PO-1921 | 24/12 | giro 1694: guardiani gomito-1592 e scatto-1591 riparati | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1694.md |
 | PO-2177 | 24/12 | giro 1950: corpi nascosti non ricalcolati a ogni fotogramma | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1950.md |
+| PO-2066 | 24/12 | giro 1839: la partita finita libera la memoria (guardalinee e bambini su window): tre partite 297, 303, 357 MB invece di 308, 509, 742 | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1839.md |
 
 ## Idee da riprendere (1)
 
