@@ -32,6 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 24/12 | 7.999.674 giri 1596, 1569, 1683, 1707, 1714-1715, 1746-1748 | gate completo verde su 15015804 |
 | 24/12 | 7.999.673 giri 1568, 1626-1627, 1680-1682 (mani del portiere), 1705-1706 (luce, pioggia), 1713, 1744-1745 (piedi, scarpini), 1755-1757 (parata, alberi, gala) | gate completo verde su cf6770ed |
 | 24/12 | 7.999.672 giri 1595, 1566-1567, 1623-1625, 1700-1704 (highlights dell'eroe), 1711, 1736-1738 (tifo), 1742-1743 (maglie, pallone), 1752-1754 (spogliatoio, infermeria, ufficio) | gate completo verde su 29eba4cc |
 | 24/12 | 7.999.671 giri 1640, 1594, 1667-1669, 1780-1781, 1730-1735 (tifosi), 1740-1741 (pelle, stoffa), 1750-1751 (coppe, sala stampa), 1711-1712, sonde 1325/1245/1527/salta-163 | gate completo verde su 49f27335 |

@@ -224,6 +224,15 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1980 | 24/12 | giro 1753: infermeria con radiografia vera | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1753.md |
 | PO-1981 | 24/12 | giro 1754: ufficio della firma rifinito | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1754.md |
 | PO-1795 | 24/12 | giro 1568: passaggi corti della costruzione rasoterra | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1568.md |
+| PO-1823 | 24/12 | giro 1596: il muro si fa dove sta il difensore | giro (treno 24/12) | FATTO — su main con la 7.999.674 (24/12) | — | — | — | RAPPORTO-giro1596.md |
+| PO-1796 | 24/12 | giro 1569: ad azione finita nessuno resta attaccato all'eroe | giro (treno 24/12) | FATTO — su main con la 7.999.674 (24/12) | — | — | — | RAPPORTO-giro1569.md |
+| PO-1910 | 24/12 | giro 1683: il portiere aspetta il tiro in guardia | giro (treno 24/12) | FATTO — su main con la 7.999.674 (24/12) | — | — | — | RAPPORTO-giro1683.md |
+| PO-1934 | 24/12 | giro 1707: sui telefoni lenti la camera scatta a schermo nero | giro (treno 24/12) | FATTO — su main con la 7.999.674 (24/12) | — | — | — | RAPPORTO-giro1707.md |
+| PO-1941 | 24/12 | giro 1714: il capitano alza la coppa senza che si stacchi dalle dita | giro (treno 24/12) | FATTO — su main con la 7.999.674 (24/12) | — | — | — | RAPPORTO-giro1714.md |
+| PO-1942 | 24/12 | giro 1715: spalle larghe con la coppa in alto | giro (treno 24/12) | FATTO — su main con la 7.999.674 (24/12) | — | — | — | RAPPORTO-giro1715.md |
+| PO-1973 | 24/12 | giro 1746: visi, collo e braccia senza tagli | giro (treno 24/12) | FATTO — su main con la 7.999.674 (24/12) | — | — | — | RAPPORTO-giro1746.md |
+| PO-1974 | 24/12 | giro 1747: dita intere sulle mani | giro (treno 24/12) | FATTO — su main con la 7.999.674 (24/12) | — | — | — | RAPPORTO-giro1747.md |
+| PO-1975 | 24/12 | giro 1748: fascia da capitano sul braccio | giro (treno 24/12) | FATTO — su main con la 7.999.674 (24/12) | — | — | — | RAPPORTO-giro1748.md |
 | PO-1853 | 24/12 | giro 1626: colpo di testa senza scatto del corpo | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1626.md |
 | PO-1854 | 24/12 | giro 1627: il tiro rasoterra non esce sopra la traversa | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1627.md |
 | PO-1907 | 24/12 | giro 1680: nel tuffo le mani del portiere arrivano sul pallone | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1680.md |

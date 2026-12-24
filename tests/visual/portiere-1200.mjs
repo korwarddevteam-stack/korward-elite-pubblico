@@ -22,7 +22,7 @@ for (const arm of ARMI) {
   if (!out) { g.push(arm + ': sonda senza dati (uscita ' + r.status + ') ' + String(r.stderr || '').slice(-300)); continue; }
   const AV = [], DR = [], FQ = []; let nq = 0;
   for (const o of out) for (const S of (o.G1200 || [])) {
-    const f = S.f.filter(x => x[6] != null && x[7] != null); if (f.length < 8) continue;
+    const f = S.f.filter(x => x[6] != null && x[7] != null && !(x[18] && !/^hl_/.test(x[18])));/* [giro 1683] fuori dalle scene il campo e' disegnato in 2D: il corpo 3D non si vede e non si giudica (il salto di 2 u del seme 1234 scena 5 cadeva in `playing`) */ if (f.length < 8) continue;
     const sg = f[0][2] >= 0 ? 1 : -1; /* la porta del portiere: +x per l'avversario */
     const h0 = f[0][6], d0 = f[0][7] - f[0][3];
     if (f.some(x => x[1] === 'gk_dive')) /* [giro 1680] solo i tuffi: il riflesso in piedi non avanza mai e abbassava la mediana del rosso */ AV.push(+Math.max(...f.map(x => sg * (h0 - x[6]))).toFixed(2));
