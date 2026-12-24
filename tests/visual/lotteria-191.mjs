@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const srv = await startServer(); const port = srv.address().port; const browser = await launchBrowser();
 const SCHERMI = { telefono: { width: 375, height: 812 }, pc: { width: 1280, height: 800 } };
-const SOGLIA_ANG = 15, RINCORSA = 0.55, FINE_TIRO = 1.4;
+const SOGLIA_ANG = 15, RINCORSA = 0.28, FINE_TIRO = 1.4; /* [giro 1767] la rincorsa parte a 0,28 (era 0,55): il tratto «fermo» finisce li'; soglia dell'angolo invariata */
 const mkSave = () => ({ phase: 'career', player: { name: 'Lotteria Probe', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: 4, week: 12, weekLived: true, age: 24, ovr: 80, tutorialDone: true, campDone: true, jerseyNumSeason: 4, presidentModalSeason: 4, seasonPledge: { season: 4, tone: 'equilibrato' }, drawSeen: 4, coachPactSeason: 4, bondEv: { s: 4, w: 11 }, sponsorDecl: { tier: 'tecnico', season: 4 }, matches: 8, goals: 5,
   cup: { active: true, round: 2, eliminated: false, champion: false, results: [{ round: 1, name: 'Sedicesimi', opponent: 'FC Rovigo', homeScore: 2, awayScore: 0, won: true }] },
   calendar: [{ matchday: 992, week: 12, opponentId: 'inter', opponentName: 'FC Internazionale', isHome: true, played: false, result: null, type: 'cup', competition: 'Coppa Nazionale', cupRound: 2, cupRoundName: 'Ottavi' }],

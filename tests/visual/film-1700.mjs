@@ -66,12 +66,12 @@ if (E.CPM_GI) {
     const k = E.CPM_AZ != null ? +E.CPM_AZ : await page.evaluate(([g, f]) => window.__CPM_SITS[g].actions.findIndex(a => !f || a.fail === f), [gi, E.CPM_FALLO || '']).catch(() => -1);
     if (k < 0) continue;
     await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi);
-    let visto = false, att0 = 0; for (let i = 0; i < 400; i++) { const ph = await page.evaluate(d => window.__FILM.passo(d, true).then(() => window.__CPM_PHASE()), DT); if (ph === 'hl_intro') visto = true; if (ph === 'hl_choose' && (visto || i > 60) && ++att0 > 45) break; }
+    let visto = false, att0 = 0, nI = 0; /* CPM_INTRO=n: foto della presentazione ogni n fotogrammi (giro 1976) */ for (let i = 0; i < 400; i++) { const fi = !!E.CPM_INTRO && visto && nI++ % +E.CPM_INTRO === 0; const ph = await page.evaluate(([d, z]) => window.__FILM.passo(d, z).then(() => window.__CPM_PHASE()), [DT, !fi]); if (fi) await page.screenshot({ path: OUT + `/gi${gi}-intro-${String(nI).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 85, animations: 'allow' }); if (ph === 'hl_intro') visto = true; if (ph === 'hl_choose' && (visto || i > 60) && ++att0 > 45) break; }
     if (E.CPM_ESITO) await page.evaluate(e => { window.__CPM_FORCE_OUTCOME = e; }, E.CPM_ESITO);
     await page.evaluate(z => window.__CPM_RESOLVE(z), k);
     const fr = [];
     for (let i = 0; i < SEC * 1000 / DT; i++) { const foto = OGNI > 0 && i % OGNI === 0;
-      const q = await page.evaluate(async ([d, s]) => { await window.__FILM.passo(d, s); const g = window.__CPM_G96 ? window.__CPM_G96() : null; return g && { ph: window.__CPM_PHASE(), b: g.b, bw: g.bw, hf: g.hf, hh: g.hh, hw: g.hw, c: g.c, fov: g.fov, arc: g.arc, op: window.__CPM_G1708 ? window.__CPM_G1708() : null, rete: (window.__CPM_G1701W || []).splice(0).pop() || null }; }, [DT, !foto]);
+      const q = await page.evaluate(async ([d, s]) => { await window.__FILM.passo(d, s); const g = window.__CPM_G96 ? window.__CPM_G96() : null; return g && { ph: window.__CPM_PHASE(), b: g.b, bw: g.bw, hf: g.hf, hh: g.hh, hw: g.hw, c: g.c, fov: g.fov, arc: g.arc, pp: g.pp, corpi: g.corpi, op: window.__CPM_G1708 ? window.__CPM_G1708() : null, rete: (window.__CPM_G1701W || []).splice(0).pop() || null }; }, [DT, !foto]);
       if (q) fr.push(q); if (!q || q.ph !== 'hl_result') { if (i > 30) break; }
       if (foto) await page.screenshot({ path: OUT + `/gi${gi}-${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 85, animations: 'allow' }); }
     fuori[gi] = fr; console.log('gi' + gi, 'azione', k, 'fotogrammi', fr.length, 's', ((Date.now() - T00) / 1000) | 0);

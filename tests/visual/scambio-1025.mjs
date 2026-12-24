@@ -19,7 +19,8 @@ import { misuraScambio } from './misura-1025.mjs';
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const SOLO = process.env.CPM_SOLO || '';
 /* soglie fissate dopo la misura (rapporto del giro 1025): verde 5,6 u/s · rosso 13,7 */
-const SALTO_MAX = 7.5, SALTO_ROSSO = 10, SCHIENA_MIN = 0.02, PETTI_MIN = 0.22, PETTI_MAX = 0.5, TESTE_MIN = 0.2, DY_MIN = 0.15, TERRA_MIN = 7;
+/* [giro 1815] ritarate: col verde a 3,17 il limite scende da 7,5 a 5; le pose vecchie oggi danno 7,32 (13,7 al giro 1025, quando la scena durava meno), uguale anche prima del 1815 */
+const SALTO_MAX = 5, SALTO_ROSSO = 6.5, SCHIENA_MIN = 0.02, PETTI_MIN = 0.22, PETTI_MAX = 0.5, TESTE_MIN = 0.2, DY_MIN = 0.15, TERRA_MIN = 7;
 const OUT = 'out/misura-1025';
 
 /* lettura dei pixel senza dipendenze: decodifica PNG con zlib */

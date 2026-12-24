@@ -89,12 +89,16 @@ async function gennaio(eu) {
     return { comp: euro && euro.competition, p722: !!P.posti722, club: P.club.id };
   }, eu);
 }
+/* [giro 1969 · PO-2196] firma col tasto ACCETTA della scheda, come il giocatore: l'aggancio acceptOffer legge l'offerta del render in cui si e'
+   registrato e a stagione in corso puo' trovarla vuota (giro 1966). Se il tasto non compare entro 4 s, l'aggancio come prima. */
+const accetta1969 = async (pg) => { await pg.waitForFunction(() => { const az = document.querySelector('[data-cpm="offerta1247-azioni"]'); return !!(az && [...az.querySelectorAll('button')].some(x => /^\s*accetta/i.test(x.innerText))); }, null, { timeout: 4000 }).catch(() => {});
+  return pg.evaluate(() => { const az = document.querySelector('[data-cpm="offerta1247-azioni"]'); const b = az && [...az.querySelectorAll('button')].find(x => /^\s*accetta/i.test(x.innerText)); if (b) { b.click(); return true; } return window.__CPM_CAREER.acceptOffer(); }); };
 async function firma(y, tipo) {
   let ok = null;
   for (let t = 0; t < 4; t++) {
     await page.evaluate(([y, tipo]) => { const C = window.__CPM_CAREER; C.patch({ transferSaga: null }); const o = generateTransferOffer(C.snapshot()) || {}; const k = CLUBS.find(x => x.id === y.id);
       o.club = { id: k.id, n: k.n, a: k.a, p: k.p, c: k.c, c2: k.c2, nat: k.nat, lg: k.lg, isU18: false }; o.type = tipo; o.isRenewal = false; C.setOffer(o); }, [y, tipo]);
-    await sleep(500); ok = await page.evaluate(() => window.__CPM_CAREER.acceptOffer()); await sleep(900);
+    await sleep(500); ok = await accetta1969(page); await sleep(900);
     if (process.env.CPM_DBG) console.log("firma", t, ok, await page.evaluate(() => (window.__CPM_CAREER.snapshot().club || {}).id), err.slice(-2));
     if (await page.evaluate((id) => (window.__CPM_CAREER.snapshot().club || {}).id === id, y.id)) return true;
   }

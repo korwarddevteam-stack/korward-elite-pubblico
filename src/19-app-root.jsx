@@ -1626,6 +1626,8 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
   document.addEventListener("pointerup",su,true);document.addEventListener("pointercancel",su,true);
   /* azione in attesa: rotellina e guardia del doppio tocco */
   const attese=new Map();let oss=null;
+  /* [giro 1935] ogni tocco annota, nel suo pointerdown (tempo del dito), quale tasto c'era sotto e con quale scritta: il clic di un tocco si confronta col tocco PRIMA, anche se quello non ha prodotto un clic (scelte che reagiscono al rilascio, finestre che si chiudono prima del clic) */
+  const SCAMBIO1935=1000;let prec1935=null,cur1935=null;document.addEventListener("pointerdown",e=>{if(e.button>0)return;const b=e.target&&e.target.closest?e.target.closest(SEL):null;prec1935=cur1935;cur1935={el:b,tx:b?b.textContent:"",t:e.timeStamp,x:e.clientX,y:e.clientY,tp:e.pointerType||""};},true);
   const fine=(el)=>{const a=attese.get(el);if(!a)return;if(window.__CPM_FOTO213&&/cpmtest=1/.test(location.search))return;/* solo foto di collaudo: la rotellina resta per la fotografia */attese.delete(el);clearTimeout(a.tr);clearTimeout(a.tt);if(a.ov){a.ov.remove();}el.removeAttribute("data-rotella213");if(!attese.size&&oss){oss.disconnect();oss=null;}};
   const rotella=(el)=>{const a=attese.get(el);if(!a||a.ov||!el.isConnected)return;const r=el.getBoundingClientRect();const d=document.createElement("span");d.className="cpm-rotella213";d.setAttribute("aria-hidden","true");
     const lato=Math.max(14,Math.min(20,Math.round(r.height*0.42)));d.style.width=d.style.height=lato+"px";d.style.color=getComputedStyle(el).color;
@@ -1637,6 +1639,14 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
     oss.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});};
   document.addEventListener("click",e=>{
     if(!e.isTrusted)return;const el=e.target&&e.target.closest?e.target.closest(SEL):null;if(!el||spento(el))return;
+    /* [giro 1935 · PO-2162] IL SECONDO TOCCO NON CADE SUL TASTO NUOVO. Col pollice, un tocco doppio o due tocchi impazienti sullo stesso
+       punto: il primo chiude una schermata, il secondo cade sul tasto che e' comparso li' sotto e lo preme senza che lo si sia visto
+       (riprodotto: fine stagione, «Salta il galà» e subito sotto il dito «Vai al bilancio della stagione»: i premi saltati senza leggerli,
+       con 200 e con 600 ms fra i due tocchi). Un tocco su un tasto DIVERSO da quello appena premuto, entro SCAMBIO1935 ms (1 s, contato sul dito: nessuno legge e sceglie un tasto nuovo in meno) e a meno di
+       32 px dal punto del tocco prima, si assorbe: quel tasto un attimo prima non era li' (o era coperto). Solo tocco e penna: col mouse il
+       puntatore si vede. Il pad della partita e' escluso. Rosso window.__CPM_NO_G1935. */
+    if(!window.__CPM_NO_G1935&&!(el.closest&&el.closest('[data-cpm="dpad"]'))){const C=cur1935,P=prec1935;try{if(window.__CPM_D1935)window.__CPM_D1935.push({dt:C&&P?Math.round(C.t-P.t):null,d:C&&P?Math.round(Math.hypot(C.x-P.x,C.y-P.y)):null,tp:C&&C.tp,p:P&&P.el?P.el.textContent.slice(0,18):null,el:el.textContent.slice(0,18)});}catch(_e){}/* testimone del giro 1935: scrive solo se la sonda ha preparato la lista */
+      if(C&&P&&P.el&&(C.tp==="touch"||C.tp==="pen")&&C.t-P.t<SCAMBIO1935&&Math.hypot(C.x-P.x,C.y-P.y)<32&&((P.el!==el&&!P.el.contains(el)&&!el.contains(P.el))||P.tx!==C.tx)/* un tasto diverso, o lo STESSO nodo con un'altra scritta: React lo riusa («Vivi la settimana» diventa «Gioca vs …» sotto il dito) */){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_SCAMBIO1935=(window.__CPM_SCAMBIO1935|0)+1;}catch(_e){}return;}}
     if(attese.has(el)){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_DOPPIO213=(window.__CPM_DOPPIO213|0)+1;}catch(_e){}return;}
     const a={t:performance.now(),fatto:false,ov:null};attese.set(el,a);guarda();
     a.tt=setTimeout(()=>fine(el),Math.max(TETTO213,GUARDIA213));

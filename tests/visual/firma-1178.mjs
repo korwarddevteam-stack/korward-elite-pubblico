@@ -48,7 +48,7 @@ let ok = true; const no = m => { ok = false; console.log('✗ ' + m); };
 try {
   const V = await braccio(false), Rr = await braccio(true);
   if (V.pe.length || Rr.pe.length) no('errori di pagina: ' + (V.pe[0] || Rr.pe[0]));
-  if (!(V.arredi && V.arredi.vetrina === 2 && V.arredi.foto === 2 && V.arredi.applique === 2 && V.arredi.unite >= 40)) no(`A verde: ${JSON.stringify(V.arredi)} (attese vetrina, 2 foto, 2 applique, >= 40 pezzi uniti)`);
+  if (!(V.arredi && V.arredi.vetrina === 2 && V.arredi.foto === 2 && V.arredi.applique >= 1/* dal giro 1775 una sola, voluta */ && V.arredi.unite >= 40)) no(`A verde: ${JSON.stringify(V.arredi)} (attese vetrina, 2 foto, 1 applique, >= 40 pezzi uniti)`);
   if (Rr.arredi) no(`A rosso: ${JSON.stringify(Rr.arredi)} (atteso assente)`);
   for (const k of ['alta', 'scrivania']) if (!(V[k] >= SOGLIA_B[k] * Rr[k])) no(`B ${k}: verde ${V[k]} < ${SOGLIA_B[k]} x rosso ${Rr[k]}`); else console.log(`B ${k}: verde ${V[k]} rosso ${Rr[k]} (x${(V[k] / Math.max(0.01, Rr[k])).toFixed(1)})`);
   if (!(V.calls <= Rr.calls)) no(`D chiamate di disegno: verde ${V.calls} > rosso ${Rr.calls}`);
