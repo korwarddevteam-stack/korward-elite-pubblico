@@ -50,7 +50,7 @@ async function parata(rosso) {
   const club = { id: 'liv', n: 'FC Merseyside', a: 'MER', p: 96, c: '#dc2626', c2: '#f5f5f5', nat: '🏴', lg: 'Premier Division' }, out = [];
   for (const euroWin of [true, false]) {
     const p = await b.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: FOTO ? 2 : 1 }); await installCdnRoutes(p);
-    await p.addInitScript(r => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G376 = 1; }, rosso);
+    await p.addInitScript(r => { window.__CPM_GLB = false; if (r) { window.__CPM_NO_G376 = 1; window.__CPM_NO_G1711 = 1;/* [giro 1711] il piede della coppa nuova e' piu' alto: il difetto di allora si misura con la coppa di allora */ } }, rosso);
     await p.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'domcontentloaded', timeout: 90000 });
     await p.waitForFunction(() => typeof window.__CPM_PARATA198_C === 'function', null, { timeout: 60000 });
     await p.evaluate(([c, e]) => { document.body.innerHTML = '<div id="parata" style="position:fixed;inset:0"></div>';

@@ -3016,25 +3016,29 @@ function coppa1750(o){const T=THREE,x=o||{},G=new T.Group(),grande=x.tipo==='int
   /* profilo [raggio, quota, v]: v 0,30-0,70 solo sulla fascia incisa */
   const pr=[[0,0.255,0],[0.27,0.255,0.02],[0.292,0.275,0.03],[0.292,0.30,0.04],[0.262,0.318,0.05],[0.235,0.345,0.06],[0.15,0.385,0.08],[0.085,0.435,0.1],[0.062,0.49,0.12],[0.066,0.515,0.13],[0.108,0.54,0.14],[0.122,0.566,0.15],[0.108,0.592,0.16],[0.064,0.616,0.17],[0.062,0.65,0.18],[0.095,0.668,0.19],
     [0.175,0.695,0.2],[0.252,0.742,0.22],[0.3,0.8,0.24],[0.322,0.862,0.26],[0.326,0.9,0.28],[0.342,0.908,0.285],[0.342,0.922,0.29],[0.326,0.93,0.3],[0.329,1.0,0.5],[0.336,1.07,0.7],[0.353,1.078,0.72],[0.353,1.092,0.73],[0.34,1.1,0.75],[0.355,1.15,0.8],[0.385,1.205,0.85],[0.414,1.232,0.88],[0.42,1.243,0.9],[0.412,1.25,0.91],[0.4,1.243,0.92],[0.36,1.17,0.94],[0.315,1.06,0.96],[0.3,0.9,0.98],[0.2,0.76,0.99],[0,0.72,1]];
+  /* [giro 1711 · PO-1938] presa = curva del manico (vedi _MAN1711 in src/12): stelo piu' corto e calice piu' fondo, cosi' i manici partono in
+     basso, a portata delle mani alzate; zoccolo e piede stretti (non toccano i polsi), nastri dentro i manici. Senza presa la coppa del 1750. */
+  const M17=x.presa||null;if(M17)for(const q of pr){const y=q[1];q[1]=y<=0.255?y:y<=0.695?0.255+(y-0.255)*0.443:0.45+(y-0.695)*(grande?1.352:1.198);if(y<=0.4)q[0]*=0.84;else if(y>1.1)q[0]*=1-0.12*Math.min(1,(y-1.1)/0.12);}
   const SG=56,gl=new T.LatheGeometry(pr.map(q=>new T.Vector2(q[0],q[1])),SG);{const p=gl.attributes.position,u=gl.attributes.uv,n=pr.length;
     for(let i=0;i<p.count;i++){const j=i%n,q=pr[j],a=u.getX(i)*Math.PI*2;u.setY(i,q[2]);u.setX(i,u.getX(i)*2);
       if(j>=16&&j<=20){const w=j===16?0.6:j===20?0.25:1,k=1-0.085*w*Math.pow(Math.abs(Math.cos(a*7)),3);p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k);}}/* le costolature del calice */
     gl.computeVertexNormals();const nn=gl.attributes.normal;for(let j=0;j<n;j++){const A=j,B=SG*n+j,v=new T.Vector3(nn.getX(A)+nn.getX(B),nn.getY(A)+nn.getY(B),nn.getZ(A)+nn.getZ(B)).normalize();nn.setXYZ(A,v.x,v.y,v.z);nn.setXYZ(B,v.x,v.y,v.z);}}
   const L=[gl];
-  for(const s of [-1,1]){const c=new T.CatmullRomCurve3((grande?[[0.345,1.14],[0.45,1.215],[0.565,1.19],[0.61,1.06],[0.565,0.92],[0.45,0.83],[0.33,0.775],[0.23,0.735]]:[[0.345,1.11],[0.41,1.165],[0.48,1.135],[0.487,1.03],[0.43,0.92],[0.365,0.845],[0.3,0.8]]).map(q=>new T.Vector3(s*q[0],q[1],0)));
+  if(M17)for(const s of [-1,1]){const t=new T.TubeGeometry(new T.CatmullRomCurve3(M17.P.map(q=>new T.Vector3(s*q[0],q[1],0))),34,M17.R,10,false);const u=t.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,0,0.1);L.push(t);}
+  else for(const s of [-1,1]){const c=new T.CatmullRomCurve3((grande?[[0.345,1.14],[0.45,1.215],[0.565,1.19],[0.61,1.06],[0.565,0.92],[0.45,0.83],[0.33,0.775],[0.23,0.735]]:[[0.345,1.11],[0.41,1.165],[0.48,1.135],[0.487,1.03],[0.43,0.92],[0.365,0.845],[0.3,0.8]]).map(q=>new T.Vector3(s*q[0],q[1],0)));
     const t=new T.TubeGeometry(c,26,grande?0.028:0.026,8,false);{const u=t.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,0,0.1);}L.push(t);
     const r=new T.SphereGeometry(grande?0.045:0.04,10,8);r.translate(s*(grande?0.45:0.41),grande?1.225:1.17,0);{const u=r.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,0,0.1);}L.push(r);}/* il ricciolo in cima al manico */
   if(!mat.map){mat.map=_incisione1750(srgb);mat.needsUpdate=true;}
   const oro=new T.Mesh(_fondi1750(L),mat);oro.userData.oro1750=1;G.add(oro);
   /* zoccolo d'ebano lucido con la targhetta: un solo pezzo tornito */
-  const ebano=new T.Color(0x2a1a12);if(x.lin)ebano.convertSRGBToLinear();const zo=new T.Mesh(new T.LatheGeometry([[0,0.1],[0.375,0.1],[0.38,0.112],[0.37,0.135],[0.35,0.15],[0.338,0.235],[0.325,0.255],[0,0.257]].map(q=>new T.Vector2(q[0],q[1])),36),x.ebano||new T.MeshStandardMaterial({color:ebano,metalness:0.1,roughness:0.3,envMap:x.env||null,envMapIntensity:0.6}));G.add(zo);
+  const ebano=new T.Color(0x2a1a12);if(x.lin)ebano.convertSRGBToLinear();const zo=new T.Mesh(new T.LatheGeometry([[0,0.1],[0.375,0.1],[0.38,0.112],[0.37,0.135],[0.35,0.15],[0.338,0.235],[0.325,0.255],[0,0.257]].map(q=>new T.Vector2(q[0]*(M17?0.72:1),q[1])),36),x.ebano||new T.MeshStandardMaterial({color:ebano,metalness:0.1,roughness:0.3,envMap:x.env||null,envMapIntensity:0.6}));G.add(zo);
   /* i nastri del club annodati ai manici: due code per lato, un solo pezzo a colori di vertice */
-  if(x.nastri){const P=[],C=[],I=[],c1=new T.Color(x.nastri[0]),c2=new T.Color(x.nastri[1]||'#ffffff');if(x.lin){c1.convertSRGBToLinear();c2.convertSRGBToLinear();}let b=0;const lar=0.05,X=grande?0.585:0.475;
-    for(const s of [-1,1])for(let k=0;k<2;k++){const c=k?c2:c1,L0=k?0.42:0.5;for(let i=0;i<=8;i++){const u=i/8,y=1.05-u*L0,on=Math.sin(u*7+k*2.1+s)*0.022*u,cx=s*(X-0.02+(k?0.028:-0.012)-u*0.02)+on,cz=(k?0.03:-0.012)+Math.cos(u*6+k)*0.03*u,tw=u*(k?0.5:-0.4);
+  if(x.nastri){const P=[],C=[],I=[],c1=new T.Color(x.nastri[0]),c2=new T.Color(x.nastri[1]||'#ffffff');if(x.lin){c1.convertSRGBToLinear();c2.convertSRGBToLinear();}let b=0;const lar=0.05,X=M17?(grande?0.47:0.43):grande?0.585:0.475,Y0=M17?(grande?1.08:1.01):1.05;
+    for(const s of [-1,1])for(let k=0;k<2;k++){const c=k?c2:c1,L0=(k?0.42:0.5)*(M17?0.6:1);for(let i=0;i<=8;i++){const u=i/8,y=Y0-u*L0,on=Math.sin(u*7+k*2.1+s)*0.022*u,cx=s*(X-0.02+(k?0.028:-0.012)-u*0.02)+on,cz=(k?0.03:-0.012)+Math.cos(u*6+k)*0.03*u,tw=u*(k?0.5:-0.4);
         const om=0.78+0.22*Math.cos(u*9+k*2+s);for(const d of [-1,1]){P.push(cx+d*lar*0.5*Math.cos(tw),y-(i===8&&d>0?0.03:0),cz+d*lar*0.5*Math.sin(tw));C.push(c.r*om,c.g*om,c.b*om);}
         if(i<8)I.push(b+i*2,b+i*2+1,b+i*2+2,b+i*2+1,b+i*2+3,b+i*2+2);}b+=18;}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();
-    G.add(new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})));}
+    const nas=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));nas.userData.nastro1750=1;G.add(nas);}
   return G;}
 /* il piatto dello scudetto, centrato nell'origine e rivolto a +z: raggio 0,60, spessore 0,07 */
 function piatto1750(o){const T=THREE,x=o||{},G=new T.Group(),srgb=!!x.srgb,mat=x.mat||metallo1750({env:x.env});

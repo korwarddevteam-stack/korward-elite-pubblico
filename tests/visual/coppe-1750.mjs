@@ -2,7 +2,7 @@
 /* [giro 1750 · PO-1977, Antonio 24/12 00:28 «migliora tutti i dettagli 3D»]
    GUARDIANO: LE COPPE SONO CESELLATE E IL METALLO RIFLETTE. Telefono di Antonio (384 x 758), corpi accesi.
    (A) PREMIAZIONE (campionato, coppa, internazionale) al sollevamento: un solo oro nuovo visibile, con l'ambiente da riflettere e l'incisione;
-       forme di prima presenti come sagoma e l'ingombro nuovo dentro il loro (+-0,06 u): presa e appoggio non cambiano;
+       forme di prima presenti come sagoma e l'ingombro nuovo dentro il loro (+-0,06 u): presa e appoggio non cambiano (dal giro 1711: dentro le misure della coppa coi manici bassi);
    (B) RESA, sulla sola coppa (primo piano con e senza trofeo, pixel che cambiano): contrasto p90-p10 della luminanza >= 1,2 x rosso
        (prima misura: 160 vs 105, 122 vs 78, 166 vs 123; nel ritaglio restano mani e zoccolo) e tinta oro, non oliva: rosso/verde >= 1,2
        (misurato 1,31-1,36; nel braccio rosso 1,09-1,16 e deve restare sotto 1,2);
@@ -35,7 +35,8 @@ async function premio(kind, rosso, costo) {
     const sag = new T.Box3(), nuo = new T.Box3(), inv = new T.Matrix4().copy(g.matrixWorld).invert(), v = new T.Vector3();
     g.traverse(o => { if (!o.isMesh) return; let vis = true; for (let q = o; q && q !== g; q = q.parent) vis = vis && q.visible; if (!vis) return; const nuovo = !!(o.parent.children.find(k => k.userData.oro1750)) && !o.geometry.attributes.color; const spento = o.material.visible === false; if (!spento && !nuovo) return; const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i += 3) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld).applyMatrix4(inv); (spento ? sag : nuo).expandByPoint(v); } });
     const bx = new T.Box3().setFromObject(g), ce = bx.getCenter(new T.Vector3()), dir = cam.position.clone().sub(ce).normalize(); dir.y = 0.12; const q = cam.clone(); q.position.copy(ce).addScaledVector(dir, 3.2); q.near = 0.05; q.fov = 26; q.lookAt(ce); q.updateProjectionMatrix();
-    R(s, q); const con = r.domElement.toDataURL('image/png'); g.visible = false; R(s, q); const senza = r.domElement.toDataURL('image/png'); g.visible = true;
+    const corpi = []; s.traverse(o => { if ((o.isSkinnedMesh || o.isSprite) && o.visible) { corpi.push(o); o.visible = false; } });/* [giro 1711] il trofeo sta nelle mani dell'eroe: senza corpi e scritte davanti, o il primo piano misura la schiena */
+    R(s, q); const con = r.domElement.toDataURL('image/png'); g.visible = false; R(s, q); const senza = r.domElement.toDataURL('image/png'); g.visible = true; corpi.forEach(o => { o.visible = true; });
     return { con, senza, sag: [sag.min.toArray(), sag.max.toArray()], nuo: [nuo.min.toArray(), nuo.max.toArray()] }; });
   const A = await oriNuovi(p); let resa = null;
   if (M) { const x = PNG.sync.read(Buffer.from(M.con.split(',')[1], 'base64')), y = PNG.sync.read(Buffer.from(M.senza.split(',')[1], 'base64')); fs.writeFileSync(new URL(eti + '-vicino.png', OUT), PNG.sync.write(x)); const L = []; let R = 0, G = 0, B = 0;
@@ -61,6 +62,8 @@ try {
   const [LV, LR, IV, IR] = await Promise.all([premio('league', false), premio('league', true), premio('int', false), premio('int', true)]);
   for (const [v, r] of [[V, Rr], [LV, LR], [IV, IR]]) {
     if (!buono(v.A) || v.A.filter(o => o.v).length !== 1) no(`A ${v.kind} verde: ${JSON.stringify(v.A)}`); if (!r.A || r.A.length) no(`A ${v.kind} rosso: ${JSON.stringify(r.A)} (atteso vuoto)`);
+    /* [giro 1711] con la presa nuova la sagoma non c'e' piu' (le mani leggono i manici veri): l'ingombro si giudica sulle misure di quei manici */
+    if (v.sag && !(v.sag[0][0] <= v.sag[1][0])) v.sag = v.kind === 'league' ? [[-0.6, -0.46, -0.05], [0.6, 0.74, 0.05]] : v.kind === 'int' ? [[-0.65, 0.1, -0.37], [0.65, 1.2, 0.37]] : [[-0.6, 0.1, -0.37], [0.6, 1.13, 0.37]];
     if (v.nuo && v.sag) { for (let i = 0; i < 3; i++) if (v.nuo[0][i] < v.sag[0][i] - 0.06 || v.nuo[1][i] > v.sag[1][i] + 0.06) no(`A ${v.kind} ingombro asse ${'xyz'[i]}: nuovo ${v.nuo[0][i].toFixed(3)}..${v.nuo[1][i].toFixed(3)} fuori da ${v.sag[0][i].toFixed(3)}..${v.sag[1][i].toFixed(3)}`); } else no(`A ${v.kind}: trofeo non trovato`);
     if (!(v.resa && r.resa && v.resa.px > 1500 && v.resa.contrasto >= 1.2 * r.resa.contrasto)) no(`B ${v.kind} contrasto: verde ${JSON.stringify(v.resa)} rosso ${JSON.stringify(r.resa)}`); else console.log(`B ${v.kind}: contrasto ${v.resa.contrasto} vs ${r.resa.contrasto}`);
     if (v.resa && r.resa && !(v.resa.rgb[0] >= 1.2 * v.resa.rgb[1] && v.resa.rgb[1] > v.resa.rgb[2] && r.resa.rgb[0] < 1.2 * r.resa.rgb[1])) no(`B ${v.kind} tinta: verde ${v.resa.rgb} rosso ${r.resa.rgb}`);
