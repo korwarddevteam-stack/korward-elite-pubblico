@@ -11468,7 +11468,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     /* [giro 1138 · PO-415] FILTRANTE BUONO = passaggio in profondita' arrivato al compagno (davanti alla porta) che poi non segna: il passaggio
        conta in pagella (motore) e compare nei momenti chiave. Rosso __CPM_NO_G415. */
     const _thr415=(()=>{try{if(!_sp298||(typeof window!=='undefined'&&window.__CPM_NO_G415))return false;const c=deriveHL(_fkSit,action);return !!c&&c.pattern==="THROUGH_BALL";}catch(_e){return false;}})();
-    if(_thr415){const _rn415=_ricNome298(castBrainRef.current);pushMatchEvent(clockRef.current,"key_pass",em=>"🎯 Filtrante per "+_rn415+" al "+em+"': lo mette davanti alla porta");}
+    if(_thr415){const _rn415=((x)=>(!(typeof window!=="undefined"&&window.__CPM_NO_G1922)&&/^[A-ZÀ-Ý'’-]{2,}$/.test(x))?x.charAt(0)+x.slice(1).toLowerCase():x)(_ricNome298(castBrainRef.current));/* [giro 1922 · PO-2149] «Filtrante per COSTA» fra «Gol di Costa»: il nome del ricevente arriva dal 3D in maiuscolo. Rosso __CPM_NO_G1922 */pushMatchEvent(clockRef.current,"key_pass",em=>"🎯 Filtrante per "+_rn415+" al "+em+"': lo mette davanti alla porta");}
     try{ const _M=motoreRef.current;
       /* [23/09 POC — B2] con il dado del brain, la scelta risolta diventa una catena di eventi veri del motore (attori del cast):
          il tabellino e le pagelle li conta il motore. Il vecchio ponte `registra` resta solo nel rosso. */
@@ -12127,10 +12127,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   const _tab239=()=>{try{if((typeof window!=='undefined'&&window.__CPM_NO_G239)||!_g224()||!_g232x())return false;
     const c=rassegnaComp232(player,context,{mg:score.home|0,og:score.away|0,vinta:winning||(_drawShootout&&_shootoutWon),rig:_drawShootout,fase:mdEuroPhase,avv:(opponent&&(opponent.n||opponent.name))||""});
     return !!(c&&c.tipo==="tabellone");}catch(_e){return false;}};
-  const _nav200=()=>{const _t239=_tab239();const _T=_t239?[..._T200.slice(0,3),"Tabellone e prossima partita"]:_T200,_C=_t239?[..._C200.slice(0,3),"Tabellone"]:_C200;return(<div style={{flex:"0 0 auto",display:"flex",flexDirection:"column",alignItems:"center",gap:2}}>
+  const _g1648=!(typeof window!=="undefined"&&window.__CPM_NO_G1648);/* [giro 1648 · PO-1875] a 360x640 col testo grande il titolo della scheda («2/4 · VOTO E GIOCATE», su una riga e senza restringersi) schiacciava «Avanti ›» che andava a capo («AVANTI» sopra, «›» sotto). Ora «Avanti» non va mai a capo e il titolo della scheda, se non ci sta, va su due righe. Rosso __CPM_NO_G1648 */
+  const _nav200=()=>{const _t239=_tab239();const _T=_t239?[..._T200.slice(0,3),"Tabellone e prossima partita"]:_T200,_C=_t239?[..._C200.slice(0,3),"Tabellone"]:_C200;return(<div style={{flex:_g1648?"0 1 auto":"0 0 auto",minWidth:0,display:"flex",flexDirection:"column",alignItems:"center",gap:2}}>
     <div style={{display:"flex",alignItems:"center"}}>{_T.map((t,i)=>(<button key={i} type="button" data-cpm="puntino200" aria-label={"Scheda "+(i+1)+" di 4: "+t} aria-current={sk200===i?"step":undefined} onClick={()=>setSk200(i)}
       style={{width:24,height:28,border:"none",background:"transparent",padding:0,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}><span style={{width:sk200===i?16:8,height:8,borderRadius:RAD.pill,background:sk200===i?TINTE.oro:TH.track,transition:"width .2s"}}/></button>))}</div>
-    <div data-cpm="titolo200" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,letterSpacing:.4,textTransform:"uppercase",whiteSpace:"nowrap"}}>{(sk200+1)+"/4 · "+_C[sk200]}</div></div>);};
+    <div data-cpm="titolo200" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,letterSpacing:.4,textTransform:"uppercase",whiteSpace:_g1648?"normal":"nowrap",textAlign:"center",lineHeight:1.25}}>{(sk200+1)+"/4 · "+_C[sk200]}</div></div>);};
 
   useEffect(()=>{
     const sit=situations[hlIdx];
@@ -12498,7 +12499,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   const _myNatData=isNatCtx?(NAT_CLUB_DATA[player.nation||"Italia"]||{id:"it-nt",a:"ITA",p:82,c:"#003399",c2:"#ffffff",nat:"🇮🇹"}):null;
   // [6.2.0 KIT-1] Guardaroba per club + selezione automatica pre-partita: la VERA squadra di casa veste
   // la Home; l ospite la prima divisa del suo guardaroba che garantisce contrasto (Home poi Away poi Third).
-  const _kitTrueHome=isNatCtx?{id:_myNatData?.id||"nt",n:player.nation||"Italia",c:_myNatData?.c||"#003399",c2:_myNatData?.c2||"#ffffff"}:isMatchHome?(player.club||opponent||{}):(opponent||{});
+  const _kitTrueHome=isNatCtx?{id:_myNatData?.id||"nt",n:player.nation||"Italia",a:_myNatData?.a,c:_myNatData?.c||"#003399",c2:_myNatData?.c2||"#ffffff"}:isMatchHome?(player.club||opponent||{}):(opponent||{});
   const _kitTrueAway=isNatCtx?(opponent||{}):isMatchHome?(opponent||{}):(player.club||opponent||{});
   const _mkits=selectMatchKits(_kitTrueHome,_kitTrueAway);
   const _plIsKitHome=isNatCtx||isMatchHome;
@@ -14854,7 +14855,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             );
             const _serif="inherit";/* [23/09 POC — richiesta PO «uniforma la grafica come le altre schermate»] il carattere del gioco (Barlow), non piu' con grazie */
             const _clubP=player.club?.p||player.club?.prestige||60,_oppP=opponent?.p||opponent?.prestige||65;
-            const _kick=drby?"Un derby sentitissimo: in palio molto più di tre punti.":(mw>=8||_isFinalKO)?"Una sfida da dentro-o-fuori, di quelle che segnano una stagione.":(winning&&_oppP-_clubP>=12)?"Impresa di prestigio: piegata una squadra di categoria superiore.":((!winning)&&_clubP-_oppP>=12)?"Passo falso contro un avversario alla portata.":(mw>=6)?"Big match dal peso specifico enorme in classifica.":"";
+            const _kick=drby?"Un derby sentitissimo: in palio molto più di tre punti.":(mw>=8||_isFinalKO)?"Una sfida da dentro-o-fuori, di quelle che segnano una stagione.":(winning&&_oppP-_clubP>=12)?((typeof window!=="undefined"&&window.__CPM_NO_G1921)?"Impresa di prestigio: piegata una squadra di categoria superiore.":"Impresa di prestigio: piegata una squadra più forte sulla carta.")/* [giro 1921] stessa lega: «categoria superiore» era falso */:((!winning)&&_clubP-_oppP>=12)?"Passo falso contro un avversario alla portata.":(mw>=6)?"Big match dal peso specifico enorme in classifica.":"";
             const _sub=(_press.headlines||[]).slice(1,4);
             const _hero=(_press.quotes||[]).find(q=>!/—\s*Mister\s*$/.test(q));
             const _hd={fontSize:FS.caption,color:TH.muted,fontWeight:800,letterSpacing:1.5,marginBottom:6,textTransform:"uppercase",fontFamily:_serif};
@@ -14907,7 +14908,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           {(_g200()&&sk200<3)?(<div data-cpm="nav200" style={{display:"flex",gap:SP.sm,alignItems:"center"}}>
             <Btn onClick={handleEnd} v="ghost" data-cpm="salta200" style={{flex:"0 0 auto",minHeight:54,padding:"14px 14px",fontSize:FS.body,fontFamily:FONT_TV,fontWeight:800,textTransform:"uppercase",letterSpacing:".06em"}}>Salta</Btn>
             {_nav200()}
-            <Btn onClick={()=>setSk200(k=>Math.min(3,k+1))} v="primary" data-cpm="avanti200" style={{flex:"1 1 0",minWidth:0,padding:"14px",minHeight:54,fontSize:FS.bodyLg,background:TINTE.testo,color:TINTE.bg,fontFamily:FONT_TV,fontWeight:800,textTransform:"uppercase",letterSpacing:".06em"}}>Avanti ›</Btn>
+            <Btn onClick={()=>setSk200(k=>Math.min(3,k+1))} v="primary" data-cpm="avanti200" style={{flex:_g1648?"1 0 auto":"1 1 0",minWidth:0,whiteSpace:_g1648?"nowrap":undefined,padding:"14px",minHeight:54,fontSize:FS.bodyLg,background:TINTE.testo,color:TINTE.bg,fontFamily:FONT_TV,fontWeight:800,textTransform:"uppercase",letterSpacing:".06em"}}>Avanti ›</Btn>
           </div>):(<div style={_g200()?{display:"flex",gap:SP.sm,alignItems:"center"}:undefined}>{_g200()&&_nav200()}
           <Btn onClick={handleEnd} v="primary" fw style={{padding:"14px",minHeight:54,fontSize:FS.bodyLg,background:TINTE.testo,color:TINTE.bg,fontFamily:FONT_TV,fontWeight:800,textTransform:"uppercase",letterSpacing:".06em"}} data-cpm="post-continua-v2">
             {context==="trial"?"📋 Risultati provino":(_no190("A")?"🏟️ Torna alla dashboard":"🏟️ Torna alla Home")} {/* [23/09 POC] scritta Enter tolta (richiesta PO) */}

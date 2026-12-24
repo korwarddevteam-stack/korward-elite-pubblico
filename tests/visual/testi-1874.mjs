@@ -15,7 +15,7 @@ const srv = await startServer(); const port = srv.address().port; const br = awa
 async function home(rosso) {
   const page = await br.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page); const err = [];
   page.on('pageerror', e => err.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(([P, r]) => { window.__CPM_GLB = false; if (r) { window.__CPM_NO_G1874 = 1; window.__CPM_NO_G1915 = 1; } localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: P })); }, [AR, rosso]);
+  await page.addInitScript(([P, r]) => { window.__CPM_GLB = false; window.__CPM_NO_G1916 = 1;/* [giro 1916] senza i trofei di club il campione resta «Beniamino» (58): e' la fascia che questo guardiano misura */ if (r) { window.__CPM_NO_G1874 = 1; window.__CPM_NO_G1915 = 1; } localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: P })); }, [AR, rosso]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}

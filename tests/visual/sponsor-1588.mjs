@@ -9,7 +9,9 @@
      nitidezza  quota dei pixel di bordo della scritta che passano in <= 2 px dal 20% all'80% del salto >= 0,5
    Dove: spogliatoio, presentazione (scene montate dal banco) e partita (highlight forzato, corpi accesi: casa, trasferta, portieri). Piu':
    la Nazionale non porta sponsor di club, e un cambio di sponsor in carriera (window.__CPM_EROE23.sponsor) cambia il nome sul petto.
-   Rosso: FL=__CPM_NO_G1588 (marchio dipinto nella tela, nessun decalco) -> nessuna scritta misurata; FL=__CPM_NO_G1588N -> Nazionale col marchio.
+   [giro 1928] dal giro 1742 il marchio e' nello shader della maglia (il decalco non si monta piu'): «senza» = trama delle scritte nera
+   (uniform t1742 letta dalle proprieta' del renderer); «vista» = la sola maglia disegnata. La maglia del club dell'eroe deve portare lo sponsor.
+   Rosso: FL=__CPM_NO_G1090 (sponsor tolto dalla maglia) -> scritta 0 px sulla maglia del club; FL=__CPM_NO_G1588N -> Nazionale col marchio.
    CPM_PARTI=scene,partita per una parte sola; FOTO=1 salva i primi piani in out/sponsor-1588/. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, apriPartita780, sleep } from './lib/harness.mjs';
@@ -28,6 +30,7 @@ const MISURA = ({ max }) => {
   const T = THREE, W = window.__R1588; if (!W || !W.rr) return { err: 'nessun renderer' };
   const rr = W.rr, sc = W.sc; const vis = x => { for (let y = x; y; y = y.parent) if (!y.visible) return false; return true; };
   const C = rr.domElement, w = C.width, h = C.height; const out = []; const visti = new Set();
+  const NERO = new T.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, T.RGBAFormat); NERO.needsUpdate = true; const ATT = (window.__CPM_EROE23 && window.__CPM_EROE23.col || '').toLowerCase();
   const sh = []; sc.traverse(m => { if (m.isSkinnedMesh && vis(m) && m.material && !Array.isArray(m.material) && m.material.name === 'HyperShirt' && !m.userData.dec1588) sh.push(m); });
   const c2d = document.createElement('canvas'); c2d.width = w; c2d.height = h; const g2 = c2d.getContext('2d', { willReadFrequently: true });
   const leggi = () => { g2.clearRect(0, 0, w, h); g2.drawImage(C, 0, 0); return g2.getImageData(0, 0, w, h).data; };
@@ -40,24 +43,28 @@ const MISURA = ({ max }) => {
     const ctr = pS.clone().lerp(pN, 0.25);
     const fr = 1.6 * sw / (2 * Math.tan(15 * Math.PI / 180) * (w / h)); /* le spalle occupano ~60% della larghezza */
     const cam = new T.PerspectiveCamera(30, w / h, Math.max(0.01, fr - 0.6 * sw), 200); /* il piano vicino taglia muri e armadietti davanti al petto, non le braccia */ cam.position.copy(ctr).addScaledVector(f, fr); cam.up.copy(up); cam.lookAt(ctr); cam.updateMatrixWorld(true);
-    const dec = (m.children || []).filter(x => x.userData && x.userData.dec1588);
+    /* [giro 1928] dal giro 1742 la scritta e' nello shader della maglia (uniform t1742): «senza» = la stessa maglia con la trama delle scritte nera */
+    const DC = (m.children || []).filter(x => x.userData && x.userData.dec1588); /* il decalco del giro 1588 resta dove la maglia non ha le scritte nello shader (serata) */
+    const U = DC.length ? null : (rr.properties.get(m.material) || {}).uniforms; const dec = DC.length ? DC : U && U.t1742 ? [U] : [];
+    const tScr = U && U.t1742 ? U.t1742.value : null; const con = v => { DC.forEach(d => { d.visible = v; }); if (U && U.t1742) U.t1742.value = v ? tScr : NERO; };
     const kit = (m.parent && (() => { for (let y = m; y; y = y.parent) if (y.userData && y.userData.kit868) return y.userData.kit868; return null; })()) || {};
     const pj = v => { const q = v.clone().project(cam); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; };
     const [cx0] = pj(ctr), sL = pj(pL), sR = pj(pR); const swPx = Math.hypot(sR[0] - sL[0], sR[1] - sL[1]);
-    dec.forEach(d => d.visible = true); rr.render(sc, cam); const A = leggi(); const foto = c2d.toDataURL('image/jpeg', 0.85);
-    dec.forEach(d => d.visible = false); rr.render(sc, cam); const Bd = leggi(); dec.forEach(d => d.visible = true);
-    /* quanta scritta si vede: la stessa camera col decalco disegnato sopra a tutto (senza profondita') */
-    dec.forEach(d => { d.material.depthTest = false; }); rr.render(sc, cam); const Z = leggi(); dec.forEach(d => { d.material.depthTest = true; });
+    con(true); rr.render(sc, cam); const A = leggi(); const foto = c2d.toDataURL('image/jpeg', 0.85);
+    con(false); rr.render(sc, cam); const Bd = leggi();
+    /* quanta scritta si vede: la stessa camera con la sola maglia disegnata (nessun braccio o corpo davanti) */
+    const nas = []; sc.traverse(o => { if (o.isMesh && o !== m && !DC.includes(o) && o.visible) { nas.push(o); o.visible = false; } });
+    con(true); rr.render(sc, cam); const Z = leggi(); con(false); rr.render(sc, cam); const Zb = leggi(); con(true); nas.forEach(o => { o.visible = true; });
     const L = (D, i) => 0.299 * D[i] + 0.587 * D[i + 1] + 0.114 * D[i + 2];
     let n = 0, sx = 0, mnx = 1e9, mxx = -1e9, sd = 0; const msk = new Uint8Array(w * h);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = 4 * (y * w + x); const d = Math.abs(L(A, i) - L(Bd, i)); if (d > 25) { msk[y * w + x] = 1; n++; sx += x; sd += d; if (x < mnx) mnx = x; if (x > mxx) mxx = x; } }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = 4 * (y * w + x); const d = Math.abs(L(A, i) - L(Bd, i)); if (d > 25 && Math.abs(L(Z, i) - L(Zb, i)) > 25) { /* [giro 1928] solo dove la scritta c'e' anche con la sola maglia: fuochi e bandiere animati cambiano fra due disegni */ msk[y * w + x] = 1; n++; sx += x; sd += d; if (x < mnx) mnx = x; if (x > mxx) mxx = x; } }
     /* nitidezza: lungo le righe, per ogni bordo della scritta (salto di luce >= 40 fra 6 px) quanti pixel servono dal 20% all'80% */
     let bordi = 0, netti = 0; const LA = new Float32Array(w * h); for (let i = 0; i < w * h; i++) LA[i] = L(A, 4 * i);
     for (let y = 0; y < h; y += 2) for (let x = 3; x < w - 3; x++) { if (!msk[y * w + x]) continue; const a = LA[y * w + x - 3], c = LA[y * w + x + 3]; if (Math.abs(c - a) < 40) continue;
       const lo = Math.min(a, c), hi = Math.max(a, c), t20 = lo + 0.2 * (hi - lo), t80 = lo + 0.8 * (hi - lo); let k = 0; for (let q = -3; q <= 3; q++) { const v = LA[y * w + x + q]; if (v > t20 && v < t80) k++; }
       bordi++; if (k <= 2) netti++; x += 3; }
-    let nz = 0; for (let i = 0; i < w * h; i++) if (Math.abs(L(Z, 4 * i) - L(Bd, 4 * i)) > 25) nz++;
-    out.push({ sp: kit.sp || null, vista: nz ? +(n / nz).toFixed(2) : 0, kit: kit.shirt || null, dec: dec.length, eroe: false, px: n, larg: n ? +((mxx - mnx) / swPx).toFixed(2) : 0, centro: n ? +(Math.abs(sx / n - cx0) / swPx).toFixed(2) : 1,
+    let nz = 0; for (let i = 0; i < w * h; i++) if (Math.abs(L(Z, 4 * i) - L(Zb, 4 * i)) > 25) nz++;
+    out.push({ sp: kit.sp || (DC.length ? 'decalco' : null) || (ATT && String(kit.shirt || '').toLowerCase() === ATT ? 'atteso' : null), vista: nz ? +(n / nz).toFixed(2) : 0, kit: kit.shirt || null, dec: dec.length, eroe: false, px: n, larg: n ? +((mxx - mnx) / swPx).toFixed(2) : 0, centro: n ? +(Math.abs(sx / n - cx0) / swPx).toFixed(2) : 1,
       contr: n ? +(sd / n).toFixed(1) : 0, netti: bordi ? +(netti / bordi).toFixed(2) : 0, bordi, foto });
   }
   return { out, maglie: sh.length };
@@ -68,10 +75,10 @@ const giudica = (dove, res) => {
   for (const [i, x] of res.out.entries()) {
     if (FOTO) fs.writeFileSync(`${OUT}/${dove}-${i}.jpg`, Buffer.from(x.foto.split(',')[1], 'base64'));
     /* una maglia senza decalco e' un difetto; una col decalco coperto (busto chinato, braccia davanti) non si giudica */
-    if (!x.dec && !x.sp) { righe.push(`${dove} #${i} maglia ${x.kit} senza sponsor (arbitro, Nazionale o Primavera): non giudicata`); continue; }
-    if (x.dec && (x.px <= 200 || x.vista < 0.85)) { righe.push(`${dove} #${i} maglia ${x.kit} decalchi ${x.dec} · scritta coperta (${x.px} px, vista ${x.vista}), non giudicata`); continue; }
+    if (!x.sp) { righe.push(`${dove} #${i} maglia ${x.kit} senza sponsor (arbitro, Nazionale o Primavera): non giudicata`); continue; }
+    if (x.dec && x.vista < 0.85 && x.px > 0) { righe.push(`${dove} #${i} maglia ${x.kit} decalchi ${x.dec} · scritta coperta (${x.px} px, vista ${x.vista}), non giudicata`); continue; }
     visti++;
-    const ok = x.dec > 0 && x.px > 200 && x.larg >= 0.45 && x.centro <= 0.12 && x.contr >= 45 && x.netti >= 0.5;
+    const ok = x.dec > 0 && x.sp && x.px > 200 && x.larg >= 0.45 && x.centro <= 0.12 && x.contr >= 45 && x.netti >= 0.5;
     righe.push(`${dove} #${i} maglia ${x.kit} decalchi ${x.dec} · scritta ${x.px} px · larghezza ${x.larg} · centro ${x.centro} · contrasto ${x.contr} · nitidi ${x.netti} (${x.bordi} bordi) ${ok ? 'ok' : 'NO'}`);
     if (!ok) fails.push(`${dove} #${i}: scritta ${x.px} px, larghezza ${x.larg}, centro ${x.centro}, contrasto ${x.contr}, nitidi ${x.netti}`);
   }
@@ -117,7 +124,7 @@ if (PARTI.includes('partita')) {
 await b.close(); srv.close();
 for (const r of righe) console.log(r);
 if (FL.length) { /* braccio rosso: ogni bandiera deve far cadere il suo controllo */
-  const att = []; if (FL.includes('__CPM_NO_G1588')) att.push(['decalco', fails.some(f => / #\d+: scritta 0 px/.test(f))]);
+  const att = []; if (FL.includes('__CPM_NO_G1090')) att.push(['sponsor tolto', fails.some(f => / #\d+: scritta 0 px/.test(f))]);
   if (FL.includes('__CPM_NO_G1588N')) att.push(['Nazionale', fails.some(f => /Nazionale porta/.test(f))]);
   const ok = att.length && att.every(a => a[1]); console.log(fails.map(f => '  ' + f).join('\n'));
   console.log(ok ? `✅ ROSSO come atteso (${att.map(a => a[0]).join(' + ')})` : `❌ il rosso non riproduce: ${JSON.stringify(att)}`); process.exit(ok ? 0 : 1); }
