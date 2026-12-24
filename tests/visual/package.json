@@ -1794,6 +1794,7 @@
     "prepartita-1256": "node prepartita-1256.mjs",
     "patto-1934": "node patto-1934.mjs && node patto-1934.mjs --rosso",
     "rinnovo-1933": "node rinnovo-1933.mjs && node rinnovo-1933.mjs --rosso",
+    "orlo-2049": "node orlo-2049.mjs",
     "zona-mista-2048": "node zona-mista-2048.mjs && node zona-mista-2048.mjs --rosso",
     "settimanale-1932": "node settimanale-1932.mjs && node settimanale-1932.mjs --rosso",
     "ripresa-2067": "node ripresa-2067.mjs && node ripresa-2067.mjs --rosso",
