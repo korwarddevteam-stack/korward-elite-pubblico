@@ -12,6 +12,7 @@ La prima stesura, con un bordo più morbido, faceva tornare l'orlo chiaro sulle 
 
 **Controlli**
 - nuovo `capelli-1798`, verde e rosso come attesi, nella MAPPA; rosso anche sulle trame vecchie, e lo dice
-- verdi: attaccatura-414 (notte e giorno), mappa-unica. occhi-1796 e capelli-1035 verdi sulla prima stesura
+- verdi: attaccatura-414 (notte e giorno), mappa-unica. occhi-1796. capelli-1035 verde sulla prima stesura
 - guardati a occhio: portiere e capitano da vicino di giorno e di notte, spogliatoio, ufficio, autografi, festa
-- NON girati: gate completo, partita-vera, sentinelle. pelle-240: non arriva in fondo in cinque minuti in sessione
+- NON girati: gate completo, partita-vera, sentinelle
+- pelle-240: tutte le misure verdi passano; esce rosso solo perché il suo braccio di prova `rosso630` misura 11,8 contro 12, sul filo della soglia come già annotato dal giro 1749
