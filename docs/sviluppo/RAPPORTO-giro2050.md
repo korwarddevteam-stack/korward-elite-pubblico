@@ -17,7 +17,7 @@ Microfono (zona mista, 6 lati per 4 istanti), penna e sciarpa della firma, coppa
 ## Controlli
 - Nuovo: `npm run prese-2050` (dita, penna, riga del petto, maniche), verde e rosso.
 - Verdi: orlo-2049, zona-mista-2048, tuta-2091, maniche-2014, autografi-1613/1719/1877, firma-1754, firma-2037, mappa-unica.
-- persone-1902: firma, infermeria, fisioterapia e autografi ok, un disegno non costa più di prima; le altre scene non girate (tempo scaduto).
+- persone-1902: tutte e dieci le scene verdi, girate una alla volta (tutte insieme passano i 400 s). Il guardiano è riparato: in sala stampa due vicini potevano fare la stessa mossa per caso in un solo intervallo (2 volte su 4), ora se ne guardano due; a scuola e in ospedale il braccio rosso non cadeva più, già su main 7.999.692, perché il sorteggio degli incarnati è cambiato: il caso peggiore ora si provoca.
 - L'inguine non ha una misura sua: giudicato a occhio. Non girati: gate completo, partita-vera, career-critical.
 
 ## Resta
