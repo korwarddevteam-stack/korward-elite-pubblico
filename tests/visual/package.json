@@ -1985,6 +1985,8 @@
     "ingresso-2149": "node ingresso-2149.mjs",
     "indice-2151": "node indice-2151.mjs",
     "vesti-2152": "node vesti-2152.mjs",
+    "parata-figurine-2155": "node parata-figurine-2155.mjs",
+    "lettino-2156": "node lettino-2156.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
