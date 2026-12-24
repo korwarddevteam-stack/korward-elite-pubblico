@@ -10683,11 +10683,16 @@ function pattoVerdetto872(p){try{const pt=p&&p.patto872;if(no872()||!pt||pt.stat
     return (mh.goals|0)>0?{e:"mantenuto",d:"hai segnato nel "+(pt.dn||"derby")}:{e:"tradito",d:"nel "+(pt.dn||"derby")+" non hai segnato"};}
   if(pt.k==="curva"){if(pt.r==="si")return {e:"mantenuto",d:"dopo la sconfitta sei andato sotto la curva"};if(pt.r==="no")return {e:"tradito",d:"dopo la sconfitta sei rientrato negli spogliatoi senza guardarli"};return null;}
   return null;}catch(_e){return null;}}
+/* [giro 1832 · PO-2059] il secondo patto mantenuto con la stessa curva non «comincia» i cori un'altra volta. Misurato: FC Dorset S2 W1
+   «sei rimasto fino all'ultima giornata. Da oggi il tuo nome è nei cori» e W7 «dopo la sconfitta sei andato sotto la curva. Da oggi il tuo
+   nome è nei cori»; FC Normandia S3 W1 e W5 uguale. Conta i patti mantenuti gia' scritti nel diario per lo stesso club. Rosso __CPM_NO_G1832. */
+function gia1832(p,club){try{if(typeof window!=="undefined"&&window.__CPM_NO_G1832)return false;
+  return (p.diary||[]).some(d=>d&&d.headline==="Patto mantenuto con la curva"&&String(d.body||"").indexOf("curva di "+club+".")>=0);}catch(_e){return false;}}
 function pattoApplica872(p){try{const v=pattoVerdetto872(p);if(!v)return null;const pt=p.patto872,sn=p.season||1,wk=p.week||1;
   const np={...p,patto872:{...pt,stato:v.e,ve:{s:sn,w:wk,tm:p.totalMatches|0,d:v.d}}};
   const club=(pt.cn)||"il club";
   if(v.e==="mantenuto"){np.popularity=clamp((p.popularity||20)+4,0,100);np.morale=clamp((p.morale||70)+3,0,100);
-    np.diary=capDiary([...(p.diary||[]),{season:sn,week:wk,type:"story",e:"🧣",headline:"Patto mantenuto con la curva",body:capoM872(pt.capo)+" te l'aveva chiesto e tu l'hai fatto: "+v.d+". Da oggi il tuo nome è nei cori della curva di "+club+"."}]);
+    np.diary=capDiary([...(p.diary||[]),{season:sn,week:wk,type:"story",e:"🧣",headline:"Patto mantenuto con la curva",body:capoM872(pt.capo)+" te l'aveva chiesto e tu l'hai fatto: "+v.d+". "+(gia1832(p,club)?"Il tuo nome nei cori della curva di "+club+" c'era già: stavolta lo cantano più forte.":"Da oggi il tuo nome è nei cori della curva di "+club+".")}]);
     np.log=["🧣 Patto mantenuto: "+v.d+". La curva ora canta il tuo nome.",...(p.log||[])].slice(0,60);}
   else if(v.e==="tradito"){np.popularity=clamp((p.popularity||20)-4,0,100);np.morale=clamp((p.morale||70)-3,0,100);
     np.diary=capDiary([...(p.diary||[]),{season:sn,week:wk,type:"story",e:"📢",headline:"Hai tradito il patto con la curva",body:capoM872(pt.capo)+" ti aveva chiesto una promessa: "+v.d+". La curva di "+club+" non dimentica: fischi e uno striscione contro per qualche partita."}]);
@@ -13245,6 +13250,11 @@ function spogliatoio871(p){try{
   return{cl:p.club.id/* [giro 878] il club dello scontro: a gennaio la cessione vale solo li' */,a:S[0].nome,ra:S[0].ruolo,ya:S[0].anni,b:S[1].nome,rb:S[1].ruolo,yb:S[1].anni,tema:temi[h%temi.length]};}catch(_e){return null;}}
 /* chi esce sconfitto dallo scontro (per il pezzo 2: a gennaio puo' chiedere la cessione). Deriva SOLO da dati salvati (d + scelte):
    hai preso posizione E hai parlato davanti a tutti → vince chi hai sostenuto; altrimenti il mister decide per anzianita' (vince a). */
+/* [giro 1833 · PO-2060] «non ti saluta più come prima» detto di un compagno col quale il legame e' alto. Misurato (FC Dorset S3):
+   W9 «Hai scelto Conor Pearce e Conor Pearce ha vinto. Peter Campbell non ti saluta più come prima», W10 «Legame 75% con Peter Campbell».
+   Il legame vero (teammates[].bond) decide la frase: da 60 in su il perdente con te non ce l'ha. Nessun numero cambia. Rosso __CPM_NO_G1833. */
+function amico1833(p,nome){try{if(typeof window!=="undefined"&&window.__CPM_NO_G1833)return false;
+  const t=(p&&p.teammates||[]).find(x=>x&&x.name===nome);return !!t&&(t.bond||0)>=60;}catch(_e){return false;}}
 function perdente871(d,ch){try{if(!d||!ch||ch.length<3)return null;const side=ch[0]==="a"||ch[0]==="b"?ch[0]:null;
   const vince=(side&&ch[2]==="parlo")?side:"a";return vince==="a"?d.b:d.a;}catch(_e){return null;}}
 /* [giro 878 · PO-1004 «Lo spogliatoio diviso», pezzo 2] A GENNAIO IL SENATORE SCONFITTO CHIEDE LA CESSIONE E LASCIA IL CLUB.
@@ -82059,7 +82069,7 @@ const getThisWeekMatchday=()=>{
         end:(p,d,ch)=>{const L=perdente871(d,ch),side=ch[0]==="a"||ch[0]==="b",mio=side?(ch[0]==="a"?d.a:d.b):null;
           return !side?`Hai tenuto insieme lo spogliatoio. ${L} però non ha dimenticato: lo si vedrà a gennaio.`
             :mio===L?`Hai scelto ${mio} e ${mio} ha perso. Lo spogliatoio si ricuce, ma per un po' sarai «quello che stava con lui».`
-            :`Hai scelto ${mio} e ${mio} ha vinto. ${L} non ti saluta più come prima: lo si vedrà a gennaio.`;}}
+            :`Hai scelto ${mio} e ${mio} ha vinto. ${amico1833(p,L)?`Con te ${L} però non ce l'ha: ti ha cercato a fine allenamento per dirtelo. Con il resto dello spogliatoio è un'altra storia, e lo si vedrà a gennaio.`:`${L} non ti saluta più come prima: lo si vedrà a gennaio.`}`;}}
      ]}]),
     /* ── LA CESSIONE DEL SENATORE (giro 878 · PO-1004, pezzo 2) ─────────────────────────────────────────
        A gennaio (W19-23, la finestra del mercato) il senatore che ha perso lo scontro chiede la cessione e se ne va
@@ -89347,7 +89357,7 @@ const getThisWeekMatchday=()=>{
             <div style={{fontSize:FS.caption,color:_n30("#fca5a5",semTesto945("#fca5a5")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Esonero</div>
             <div style={{fontSize:FS.body,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:4}}>Il club ha esonerato il mister</div>
             <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.82)",TH.muted),lineHeight:1.5,marginBottom:8}}>{sv.losses} sconfitte nelle ultime 7 e il {sv.pos}° posto hanno presentato il conto: via {player.coach?.name||"il mister"}, arriva <strong>{sv.newName}</strong> ({sv.newStyle}{sv.newDesc?<> · {sv.newDesc.toLowerCase()}</>:null}). Lo spogliatoio è scosso — e per il nuovo tecnico sei un nome sulla lavagna, non una certezza: <strong>4 partite per convincerlo</strong>.</div>
-            <Btn v="outline" fw onClick={()=>{const _on1014=_g1014();setPlayer(p=>({...p,coach:{name:sv.newName,style:sv.newStyle,trustMod:0},...esonero1014(p,{name:sv.newName,style:sv.newStyle,trustMod:sv.newTrustMod})/* [giro 1014] il mister cacciato resta nello storico */,coachTrust:48,teamChemistry:clamp((p.teamChemistry||60)-8,0,100),coachSackSeason:p.season||1,newCoachExam:{season:p.season||1,fromWeek:p.week||1,games:4},...(p.coachPact&&p.coachPact.status==="active"?{coachPact:{...p.coachPact,status:"void"}}:{}),...ledgerPush(p,{t:"esonero",who:"il club",what:`esonerato il mister ${alPosto1426(sv.pos)} posto — con ${sv.newName} riparti da zero`}),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"⚡",headline:"Esonero: arriva "+sv.newName,body:"Il nuovo mister ti mette sotto esame: 4 partite per riconquistare il posto.",color:_n30("#dc2626",semTesto945("#dc2626"))}]),log:[`⚡ ESONERO — ${sv.newName} è il nuovo mister: sei sotto esame per 4 gare.`,...(p.log||[])].slice(0,60)}));
+            <Btn v="outline" fw onClick={()=>{const _on1014=_g1014();setPlayer(p=>({...p,coach:{name:sv.newName,style:sv.newStyle,trustMod:0},...esonero1014(p,{name:sv.newName,style:sv.newStyle,trustMod:sv.newTrustMod})/* [giro 1014] il mister cacciato resta nello storico */,coachTrust:48,teamChemistry:clamp((p.teamChemistry||60)-8,0,100),coachSackSeason:p.season||1,/* [giro 1831 · PO-2058] col mister nuovo la fiducia riparte da 48: e' l'esame, non un rapporto che «si e' raffreddato». Misurato in 3 carriere su 3 col cambio: «Esonero: arriva Mister Conti» e nella stessa settimana «Il mister: cambio di clima · Qualcosa si è raffreddato: ti parla meno» (4 volte). Il punto di partenza del clima col mister nuovo e' «freddo». Rosso __CPM_NO_G1831. */...(p.stanceSeen&&!(typeof window!=="undefined"&&window.__CPM_NO_G1831)?{stanceSeen:{...p.stanceSeen,mister:"freddo"}}:{}),newCoachExam:{season:p.season||1,fromWeek:p.week||1,games:4},...(p.coachPact&&p.coachPact.status==="active"?{coachPact:{...p.coachPact,status:"void"}}:{}),...ledgerPush(p,{t:"esonero",who:"il club",what:`esonerato il mister ${alPosto1426(sv.pos)} posto — con ${sv.newName} riparti da zero`}),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"⚡",headline:"Esonero: arriva "+sv.newName,body:"Il nuovo mister ti mette sotto esame: 4 partite per riconquistare il posto.",color:_n30("#dc2626",semTesto945("#dc2626"))}]),log:[`⚡ ESONERO — ${sv.newName} è il nuovo mister: sei sotto esame per 4 gare.`,...(p.log||[])].slice(0,60)}));
               if(_on1014)setCoachModal({dialogue:presentazione1014({name:sv.newName,style:sv.newStyle}),chosen:null,proactive:true});/* [giro 1014] la presentazione e il primo colloquio, nell'ufficio */}}>{_g1014()?"Conosci il nuovo mister →":"Il nuovo corso comincia →"}</Btn>
           </Card>);
         const _es372=esame372(sv,player),_pass=_es372.ok;
