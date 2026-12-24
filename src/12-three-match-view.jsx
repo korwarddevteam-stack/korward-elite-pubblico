@@ -2981,6 +2981,7 @@ function ThreeMatchView(props){
 
   useEffect(()=>{
     const mount=mountRef.current;if(!mount)return;_t714('montaggio');
+    const _prima1840=new Map();try{for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&typeof window[k]==='function')_prima1840.set(k,window[k]);}catch(_e){}/* [giro 1840] gli agganci che c'erano gia' prima di questa partita non si toccano */
     // game coords (0-100) → mondo 3D: lunghezza su x (-50..50), larghezza su z (-34..34)
     const G2X=gx=>(gx-50)*1.0, G2Z=gy=>(gy-50)*0.68;
     // ORIENTAMENTO CAMPO — sorgente unica di verità: home attacca verso +x (porta avversaria a destra)
@@ -21639,6 +21640,11 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       /* [giro 1839 · PO-2066, rosso __CPM_NO_G1839] i costruttori di guardalinee e bambini e le loro liste restavano su window: la partita dopo chiamava per primo
          quello della partita VECCHIA, che appendeva ai marcatori nuovi due corpi coi suoi materiali (nascosti, doppi) e con loro teneva in memoria tutta la scena finita (+200 MB a partita) */
       if(!(typeof window!=='undefined'&&window.__CPM_NO_G1839))for(const k of ['ASSISTANT_BUILDER','ASSISTANT_LIST','MASCOT_BUILDER','MASCOT_LIST'])try{window['__CPM_HYPER_'+k]=null;}catch(_e){}
+      /* [giro 1840 · PO-2067, rosso __CPM_NO_G1840] tornati nella carriera l'ultima scena restava in memoria fino alla partita dopo (circa 200 MB): la tenevano il gestore dei livelli di
+         dettaglio e le funzioni di misura messe su window da questa vista. Il gestore si toglie sempre; le funzioni solo nel gioco vero (sul banco le sonde le leggono anche dopo il fischio);
+         quelle di LiveMatch (src/15), che resta aperto per il fine gara, no */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G1840))try{window.__CPM_CGTRADER_LOD_RUNTIME=null;
+        if(!_CPM_TEST)for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&typeof window[k]==='function'&&_prima1840.get(k)!==window[k]&&!/^__CPM_(BUGCTX|ENDRESULT20|FPS907|FORCE_SAL691|MOTORE|MOTORE_OBJ|AVVIA1075|TIMELINE|EV)$/.test(k))window[k]=null;}catch(_e){}
       if(!(typeof window!=='undefined'&&window.__CPM_NO_GLOFF)){try{if(_off535)_off535();}catch(_e){}}/* [giro rallentamenti] prima della perdita forzata del contesto: niente ripristino chiesto da una vista smontata */
       cancelAnimationFrame(sr.current.raf);
       /* [giro 219 · PO-484] LO SMONTAGGIO NON STA PIU' DENTRO IL TOCCO. MISURATO (profilo del salto, telefono emulato CPU x4): il

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* [giro 1839 · PO-2066] SONDA: LA MEMORIA NEL GIOCO CHE APRE UN GIOCATORE. Pagina SENZA ?cpmtest=1 e senza togliere nessun aggancio: N partite di fila (LiveMatch montato, giocato
+/* [giro 1839 · PO-2066, giro 1840 · PO-2067] SONDA E GUARDIANO (CPM_GIUDICA=1: una scena in campo, nessuna dopo; rossi FL=__CPM_NO_G1839 con CPM_N=2, FL=__CPM_NO_G1840): LA MEMORIA NEL GIOCO CHE APRE UN GIOCATORE. Pagina SENZA ?cpmtest=1 e senza togliere nessun aggancio: N partite di fila (LiveMatch montato, giocato
    CPM_SEC secondi, smontato), dopo ognuna GC e conto delle scene vive. Dice se cio' che memoria-938 misura sul banco succede davvero in produzione.
    CPM_N=3 CPM_SEC=30 FL=<rosso> node vera-1839.mjs */
 import fs from 'node:fs';
@@ -22,9 +22,13 @@ for (let g = 1; g <= N; g++) {
   T.push({ ...await mis('partita-' + g + '-in-campo'), tela: !!tela });
   await page.evaluate(() => { window.V1839.unmount(); window.V1839 = null; document.getElementById('v1839').remove(); }); await sleep(5000); T.push(await mis('dopo-' + g));
 }
+if (process.env.CPM_FUN) { /* bastano le funzioni? */ const L = await page.evaluate(() => { const l = Object.getOwnPropertyNames(window).filter(k => /^__CPM/.test(k) && typeof window[k] === 'function'); l.forEach(k => { window[k] = null; }); return l; }); console.log('funzioni', L.join(' ')); await mis('senza funzioni'); }
 console.log('agganci __CPM vivi:', await page.evaluate(() => Object.getOwnPropertyNames(window).filter(k => /^__CPM/.test(k)).length));
 if (T[T.length - 1].scene && process.env.CPM_CHI) { /* chi le tiene: si toglie un aggancio alla volta */ const L = await page.evaluate(() => Object.getOwnPropertyNames(window).filter(k => /^__CPM/.test(k) && window[k] && /object|function/.test(typeof window[k])));
   let s = T[T.length - 1].scene, k = 0; const meta = async (l) => { await page.evaluate(l => { window.S1839 = l.map(k => window[k]); l.forEach(k => { window[k] = null; }); window.S1839 = null; }, l); await cdp.send('HeapProfiler.collectGarbage'); return vivi('THREE.Scene.prototype'); };
   const P = +(process.env.CPM_CHI) || 1; for (let i = 0; i < L.length; i += P) { const n = L.slice(i, i + P), q = await meta(n); k += n.length; if (q < s) console.log("tolti", n.join(" "), 'scene', s, '→', q); s = q; if (!s) break; } console.log('agganci provati', k, 'scene rimaste', s); await mis('senza agganci'); }
 if (process.env.CPM_SNAP) { const ws = fs.createWriteStream(process.env.CPM_SNAP); cdp.on('HeapProfiler.addHeapSnapshotChunk', e => ws.write(e.chunk)); await cdp.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); await new Promise(r => ws.end(r)); }
-console.log('errori', errs.length, errs.slice(0, 2)); await b.close(); srv.close();
+const giu = T.filter(t => t.nome.startsWith('dopo-')), su = T.filter(t => t.nome.includes('in-campo'));
+let esito = 0; if (process.env.CPM_GIUDICA) { const visto = su.length === N && su.every(t => t.tela && t.corpi > 500); esito = !visto || errs.length || su.some(t => t.scene !== 1) || giu.some(t => t.scene) ? 1 : 0;
+  console.log(!visto ? 'NON GIUDICATO = rosso: la partita coi corpi non e\' arrivata in campo' : `${esito ? 'ROSSO' : 'VERDE'}: scene vive in campo ${su.map(t => t.scene).join(',')} (atteso 1) · finita la partita ${giu.map(t => t.scene).join(',')} (atteso 0) · heap dopo ${giu.map(t => t.heap).join(',')} MB`); }
+console.log('errori', errs.length, errs.slice(0, 2)); await b.close(); srv.close(); process.exit(esito);
