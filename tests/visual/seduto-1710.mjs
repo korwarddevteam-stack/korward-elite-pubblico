@@ -13,7 +13,7 @@ P.s.traverseVisible(o=>{if(!o.isSkinnedMesh||visti.has(o.skeleton.bones[0]))retu
  for(const k in q)q[k]=+q[k].toFixed(1);R.push(q);});D.r=R;
 const c=P.s.getObjectByName('cartello1710');if(c){const e=P.c.getWorldPosition(new T.Vector3()),alt=[];P.s.traverseVisible(o=>{if(o.isMesh&&!o.isSkinnedMesh&&o!==c)alt.push(o);});let n=0,cop=0;for(let i=1;i<20;i++)for(let j=1;j<4;j++){const w=c.localToWorld(new T.Vector3(-1.3+2.6*i/20,-0.2+0.4*j/4,0)),d=w.sub(e),L=d.length();n++;const rc=new T.Raycaster(e,d.normalize(),0.05,L-0.005);if(rc.intersectObjects(alt,false).length)cop++;}D.cartello=+(cop/n).toFixed(2);}`;
 const srv = await startServer(), b = await launchBrowser(), port = srv.address().port, R = {};
-for (const sc of ['infermeria', 'fisio', 'sala']) { const [v, r] = await Promise.all([['v', []], ['r', ['__CPM_NO_G1710']]].map(([e, flag]) => apri(b, port, sc, { sec: 4, eti: '-g1710' + e, flag, conta: CONTA })));
+for (const sc of ['infermeria', 'fisio', 'sala']) { const [v, r] = await Promise.all([['v', []], ['r', ['__CPM_NO_G1710', '__CPM_NO_G2019'/* dal giro 2019 la quota delle spalle la tiene la regola unica */]]].map(([e, flag]) => apri(b, port, sc, { sec: 4, eti: '-g1710' + e, flag, conta: CONTA })));
   const f = q => ({ ...((q.g1710 || {}).r || [])[0], quanti: ((q.g1710 || {}).r || []).length, cartello: (q.g1710 || {}).cartello, pe: (q.pe || []).length }); R[sc] = [f(v), f(r)]; }
 await b.close(); srv.close();
 const why = []; const ok = (c, m) => { console.log((c ? 'OK   ' : 'NO   ') + m); if (!c) why.push(m); };
