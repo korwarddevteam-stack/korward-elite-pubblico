@@ -6,6 +6,7 @@
    5.000 triangoli per bimbo, maglia col disegno della divisa (trama sRGB come sulle maglie dei calciatori: prima il nero usciva grigio, e la
    maglia era a tinta unita) e calzettoni; alla prima azione 3D dopo l'ingresso tutti liberati (nessun rig rimasto).
    Bracci: verde; CPM_ROSSO=1 (__CPM_NO_G1108: niente bimbi) e CPM_ROSSO=L (__CPM_NO_G1109 + __CPM_NO_G1109C + __CPM_NO_G1109D: non si liberano, colori e maglia di prima) devono uscire ROSSI.
+   [giro 2150] la mano destra sta fuori dallo scarto: durante l'ingresso tiene quella del calciatore (la misura ingresso-2149).
    Misurato (in parallelo, 3 pagine): heap dopo l'ingresso 245,2 MB contro 244,3 senza bimbi (250,4 senza liberarli); triangoli
    dell'ingresso 281-284 mila in tutti e due; durata dell'ingresso uguale. Stampa anche la durata e il fotogramma piu' lungo.
    Uso: node bimbo-1109.mjs (un braccio, uscita 0 = verde) — npm run bimbo-1109 gira i tre. Manca il modello = NON GIUDICATO. */
@@ -46,7 +47,7 @@ await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 
 const foto = []; let colKo = 0, calzeKo = 0, pat = new Set(), rigMax = 0, scMax = 0, pilVis = 0, triMax = 0, testaMin = 9, testaMax = 0, mascotte = 0;
 for (let k = 0; k < 8; k++) { await sleep(k ? 4000 : 1500); const s = await leggi(); foto.push(s); await page.screenshot({ path: new URL(`${process.env.CPM_ROSSO || 'verde'}-${k}.png`, OUT).pathname, type: 'png' });
   const ok = s.r.filter(x => x.scarto != null); if (s.fase === 'walkout' && ok.length) { rigMax = Math.max(rigMax, ok.length); mascotte = Math.max(mascotte, s.r.length);
-    for (const x of ok) { scMax = Math.max(scMax, x.scarto); pilVis += x.pilotaVisibile; triMax = Math.max(triMax, x.tri || 0); if (!x.colOk) colKo++; if (!x.calzeOk) calzeKo++; pat.add(x.pat); testaMin = Math.min(testaMin, x.testa); testaMax = Math.max(testaMax, x.testa); } } console.log(k, s.fase, 'n1108', s.n1108, 'liberi', s.liberi, 'rig', ok.length, '/', s.r.length, 'scartoMax', ok.length ? Math.max(...ok.map(x => x.scarto)) : '-', 'testa', ok.slice(0, 3).map(x => x.testa), 'pilotaVis', ok.reduce((a, x) => a + x.pilotaVisibile, 0), 'tri', s.tri); }
+    for (const x of ok) { scMax = Math.max(scMax, x.scarto2150); pilVis += x.pilotaVisibile; triMax = Math.max(triMax, x.tri || 0); if (!x.colOk) colKo++; if (!x.calzeOk) calzeKo++; pat.add(x.pat); testaMin = Math.min(testaMin, x.testa); testaMax = Math.max(testaMax, x.testa); } } console.log(k, s.fase, 'n1108', s.n1108, 'liberi', s.liberi, 'rig', ok.length, '/', s.r.length, 'scartoMax', ok.length ? Math.max(...ok.map(x => x.scarto2150)) : '-', 'testa', ok.slice(0, 3).map(x => x.testa), 'pilotaVis', ok.reduce((a, x) => a + x.pilotaVisibile, 0), 'tri', s.tri); }
 await page.waitForFunction(() => window.__CPM_PHASE && /^hl_/.test(window.__CPM_PHASE()), null, { timeout: 90000 }).catch(() => {}); await sleep(3000);
 console.log('dopo ingresso', JSON.stringify(await page.evaluate(() => ({ fase: window.__CPM_PHASE(), liberi: window.__CPM_LIBERI1109 || 0, rig: (window.__CPM_HYPER_MASCOT_LIST || []).filter(m => m.glb911 && m.glb911.rig1108).length }))));
 const cdp = await ctx.newCDPSession(page); await cdp.send('HeapProfiler.collectGarbage'); const h = await page.evaluate(() => performance.memory ? performance.memory.usedJSHeapSize / 1048576 : 0);

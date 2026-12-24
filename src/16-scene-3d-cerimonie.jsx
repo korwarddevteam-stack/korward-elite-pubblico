@@ -2933,13 +2933,61 @@ function _v2089(){return _v478()&&_v488()&&!(typeof window!=='undefined'&&window
 function _tempia2089(R,B,x,y,az,py,cop){const S=TESTE470,z=_ss470(34,42,az)*_ss470(S.EY-0.034,S.EY-0.014,py);if(z<=0)return 1;
   const d=x-B.c0,e=B.l[d<0?0:1][Math.min(R.L-1,Math.max(0,Math.round(y)))];
   return 1-z*_ss470(e-B.m,e,Math.abs(d))*(1-_ss470(0.15,0.5,cop));}
+/* [giro 2158 · PO-2385 «migliora tutti i dettagli 3D»] ALLA TEMPIA UN'ATTACCATURA SOLA. Fra i capelli letti dal ritratto (davanti, fino a ~45 gradi) e la linea dei lati
+   restavano ciuffi staccati e insenature di pelle, soprattutto su chi li porta tirati indietro. Per ogni lato e ogni direzione si cerca la quota che separa meglio i
+   capelli (sopra) dalla pelle (sotto), la si liscia lungo la tempia, e la copertura si rifa' da quella linea. Ritorna quanto e' cambiato (li' il ritratto cede). Rosso window.__CPM_NO_G2158. */
+function _g2158(){return _v2089()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2158);}
+/* [giro 2159 · PO-2386] OMBRE SPORCHE SU GUANCIA E MANDIBOLA. Verso il bordo del viso il ritratto porta il riflesso grigio dello sfondo di studio: l'accordo
+   della luce (474) corregge la tinta solo dove il pixel somiglia gia' a pelle, quindi il grigio restava (strisce grigio-verdi, chiarori accanto al sopracciglio).
+   Li', se il colore e' meno rosso della pelle a pari luce, prende la tinta della pelle; se e' anche piu' chiaro, scende. Sopracciglia, barba e capelli (scuri) no. */
+function _g2159(){return _v488()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2159);}
+function _pulisci2159(c,p,cz,py,barba,cop){const S=TESTE470,k=(1-_ss470(0.02,0.30,cop))*(1-_ss470(S.EY+0.030,S.EY+0.045,py))*_ss470(0.95,0.82,cz)*_ss470(S.MENTO-0.002,S.MENTO+0.010,py)*(barba?_ss470(S.MY+0.006,S.MY+0.030,py):1);if(k<=0)return;
+  const L=c[0]*0.3+c[1]*0.59+c[2]*0.11,Lp=Math.max(1,p[0]*0.3+p[1]*0.59+p[2]*0.11),r=L/Lp;
+  /* macchie scure isolate oltre i 38 gradi (orecchio e basetta del ritratto visti di taglio): sulla guancia di chi non ha barba e sulla tempia sopra il sopracciglio */
+  const z=(1-_ss470(0.02,0.20,cop))*_ss470(0.82,0.76,cz)*Math.max(barba?0:_ss470(S.MENTO+0.004,S.MENTO+0.014,py)*(1-_ss470(S.EY-0.016,S.EY-0.008,py)),_ss470(S.EY-0.004,S.EY+0.004,py)*(1-_ss470(S.EY+0.026,S.EY+0.040,py))),b=z*_ss470(0.90,0.74,r);if(b>0)for(let j=0;j<3;j++)c[j]+=(p[j]*0.93-c[j])*b;
+  /* accanto al mento di chi non ha barba: l'ombra sotto la mandibola del ritratto cadeva sopra la mandibola */
+  const h=barba?0:(1-_ss470(0.02,0.20,cop))*_ss470(0.945,0.84,cz)*_ss470(S.MENTO+0.001,S.MENTO+0.008,py)*(1-_ss470(S.MY-0.004,S.MY+0.010,py))*_ss470(0.86,0.66,r)*(1-b);if(h>0)for(let j=0;j<3;j++)c[j]+=(p[j]*0.90-c[j])*h;
+  const m=_ss470(0.30,0.55,r)*(1-b)*(1-h);if(m<=0)return;const g=1-(c[0]/Math.max(1,L)-1)/Math.max(0.05,p[0]/Lp-1),f=k*m*_ss470(0.08,0.35,g);if(f<=0)return;
+  const q=r>1?1+(r-1)*0.3:r;for(let j=0;j<3;j++)c[j]+=(p[j]*q-c[j])*f;}
+/* [giro 2160 · PO-2387] LA RIGA SCURA SOTTO LA MANDIBOLA. Il ritratto finisce sul contorno del mento 3D (S.MENTO ±4 mm): di lato, li', la figurina
+   mostra gia' il collo in ombra, e quell'ombra restava dipinta come un trattino nero. Dove il ritratto e' piu' scuro di cio' che ha sotto
+   (pelle, o barba per chi ce l'ha) il ritratto cede; il centro del mento non cambia. Rosso window.__CPM_NO_G2160. */
+/* [giro 2161 · PO-2388] IL BORDO DELLA BARBA SEGUE LA MANDIBOLA. La barba di lato finiva a quota fissa (S.MENTO) e ad angolo fisso (circa 100 gradi):
+   sotto l'orecchio usciva uno spigolo quadrato, dipinto sul collo. Ora il bordo basso sale dal mento all'angolo della mandibola, sfumato e mosso
+   di ±3 mm. Rosso window.__CPM_NO_G2161. */
+function _g2161(){try{return _v488()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2161);}catch(_e){return true;}}
+function _orlo2161(px,py,pz,az){const S=TESTE470,s=0.050*Math.pow(Math.min(1.15,Math.max(0,(az-52)/46)),1.2),n=(_n470(px*150,py*150,pz*150)-0.5)*0.006+(_n470(px*420,py*420,pz*420)-0.5)*0.003;
+  return _ss470(S.MENTO-0.030+s*1.15,S.MENTO+0.004+s,py+n);}
+function _g2160(){try{return _v488()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2160);}catch(_e){return true;}}
+function _mandibola2160(t,m0,m1,m2,dx,py){const S=TESTE470,z=_ss470(S.MENTO+0.014,S.MENTO+0.005,py)*_ss470(0.012,0.024,Math.abs(dx));if(z<=0)return 1;
+  return 1-z*_ss470(0.95,0.78,(t[0]*0.3+t[1]*0.59+t[2]*0.11)/Math.max(1,m0*0.3+m1*0.59+m2*0.11));}
+function* _tempia2158(M,cop,Y){const S=TESTE470,A=S.atl,L=A.lista,NA=32,NP=60,A0=16,DA=2,P0=S.EY-0.01,DP=0.0025,som=[0,1].map(()=>new Float32Array(NA*NP)),num=[0,1].map(()=>new Float32Array(NA*NP)),D=new Float32Array(cop.length),R=M.cls==='R',Q=M.R,P=Q.pe,V=[0,1,2].map(k=>Q.ca[k]-P[k]),VV=V[0]*V[0]+V[1]*V[1]+V[2]*V[2],netto=!R&&VV>3600,t3=[0,0,0];
+  /* quanto il ritratto in quel punto somiglia ai capelli (1) o alla pelle (0): un riflesso sulla fronte veniva letto come capelli (figurine 60 e 356) */
+  const simile=i=>{const q=Q.px(A.pos[i*3],A.pos[i*3+1],A.pos[i*3+2]),x=M.mx(A.pos[i*3],A.pos[i*3+1],A.pos[i*3+2],q);if(x<0)return -1;Q.col(x,q[1],t3);return ((t3[0]-P[0])*V[0]+(t3[1]-P[1])*V[1]+(t3[2]-P[2])*V[2])/VV;};
+  const dove=i=>{const dx=A.pos[i*3]-S.CX,dy=A.pos[i*3+1]-S.CY,dz=A.pos[i*3+2]-S.CZ;return [dx>0?1:0,Math.atan2(Math.abs(dx),dz)*180/Math.PI,dy/(Math.hypot(dx,dy,dz)||1)];};
+  /* pelle in ombra: su un lato della fronte la luce di studio lascia la pelle a meta' strada verso i capelli (0,7 sulla 356): si misura sopra il sopracciglio, lato per lato, e la soglia parte da li' */
+  const om=[0,0],Z=[];if(netto){const v=[[],[]];for(let a=0;a<L.length;a++){if((a&Y)===0)yield 0;const i=L[a],py=A.pos[i*3+1];if(py<S.YSOPR+0.008||py>S.YSOPR+0.024)continue;const [s,az]=dove(i);if(az<18||az>44)continue;const m=simile(i);if(m!==-1)v[s].push(m);}for(let s=0;s<2;s++)if(v[s].length>40){const w=Float32Array.from(v[s]).sort();om[s]=Math.min(0.62,Math.max(0,w[Math.floor(w.length*0.3)]));}}
+  for(let a=0;a<L.length;a++){if((a&Y)===0)yield 0;const i=L[a],py=A.pos[i*3+1];if(py<P0||A.or[i]>0.1)continue;const [s,az,uy]=dove(i);if(uy>0.95)continue;const x=Math.floor((az-A0)/DA),y=Math.floor((py-P0)/DP);if(x<0||x>=NA||y<0||y>=NP)continue;let c0=cop[i];if(netto&&c0>0.05&&az<54){const m=simile(i);if(m!==-1)c0*=_ss470(om[s]+0.12,om[s]+0.40,m);}som[s][y*NA+x]+=c0;num[s][y*NA+x]++;}
+  const linea=[0,1].map(s=>{const h=new Float32Array(NA),ok=new Uint8Array(NA);for(let x=0;x<NA;x++){let tot=0,n=0;const c=[];for(let y=0;y<NP;y++){const k=y*NA+x;if(num[s][k]){const v=som[s][k]/num[s][k];c.push([y,v]);tot+=1-v;n++;}}if(n<12)continue;let er=tot,best=tot,q=c[0][0],pieno=n-tot;for(const [y,v] of c){er+=2*v-1;if(er<best){best=er;q=y+1;}}if(pieno<4||q>c[c.length-1][0]-2)continue;h[x]=P0+q*DP;ok[x]=1;}
+    let buoni=0;for(let x=0;x<NA;x++)buoni+=ok[x];if(buoni<NA*0.6)return null;for(let x=0;x<NA;x++)if(!ok[x]){let a=x,b=x;while(a>=0&&!ok[a])a--;while(b<NA&&!ok[b])b++;h[x]=a<0?h[b]:b>=NA?h[a]:h[a]+(h[b]-h[a])*(x-a)/(b-a);}
+    let t=h.slice();for(let x=0;x<NA;x++){const v=[];for(let k=-3;k<=3;k++)v.push(h[Math.min(NA-1,Math.max(0,x+k))]);v.sort((p,q)=>p-q);t[x]=v[3];}for(let g=0;g<4;g++){const u=t.slice();for(let x=0;x<NA;x++)t[x]=(u[Math.max(0,x-1)]+2*u[x]+u[Math.min(NA-1,x+1)])/4;}return t;});
+  M.linea2158=linea;
+  for(let a=0;a<L.length;a++){if((a&Y)===0)yield 0;const i=L[a],py=A.pos[i*3+1];if(py<P0||A.or[i]>0.3)continue;const [s,az,uy]=dove(i),h=linea[s];if(!h||az<12||az>76)continue;Z.push(i);const f=Math.min(NA-1.001,Math.max(0,(az-A0)/DA-0.5)),j=f|0,q=h[j]+(h[j+1]-h[j])*(f-j),e=py-q+(_n470(A.pos[i*3]*420,py*70,A.pos[i*3+2]*420)-0.5)*0.005;
+    const k=_ss470(24,36,az)*(1-_ss470(66,76,az))*(1-_ss470(R?0.64:0.88,R?0.72:0.96,uy))*/* rasati: la cima coperta resta quella del giro 2112 */_ss470(P0,P0+0.012,py)*(1-_ss470(0.05,0.3,A.or[i])),n=(R?M.dens:1)*_ss470(R?-0.009:-0.0035,R?0.009:0.0035,e),v=cop[i]+(n-cop[i])*k;D[i]=Math.min(1,Math.abs(v-cop[i])*1.6);cop[i]=v;
+    /* chioma segnata dove il ritratto mostra pelle: restava coperta dal ritratto e, tolto quello, usciva come una macchia sopra il sopracciglio (figurine 703 e 60) */
+    if(netto&&az<60&&cop[i]>0.02&&e<-0.005){const m=simile(i);if(m!==-1)cop[i]*=1-_ss470(12,18,az)*Math.max((1-_ss470(-0.012,-0.005,e))*(1-_ss470(om[s]+0.18,om[s]+0.42,m)),1-_ss470(-0.018,-0.010,e));}
+    if(netto&&cop[i]<0.5&&az<60&&py>S.YSOPR){const m=simile(i);if(m>om[s]+0.15)D[i]=Math.max(D[i],_ss470(om[s]+0.15,om[s]+0.40,m)*Math.max(_ss470(24,32,az),_ss470(12,18,az)*(1-_ss470(-0.014,-0.007,e)))*_ss470(S.YSOPR+0.002,S.YSOPR+0.008,py)*(1-2*cop[i]));}/* ciuffi del ritratto rimasti fuori dalla chioma */}
+  /* il ciuffo tolto lasciava il suo contorno sul ritratto: il cambio si allarga di 6 texel, a scalare */
+  const N=S.S;for(let g=0;g<6;g++){yield 0;const T=D.slice();for(const i of Z){let m=D[i];if(m>0.9)continue;for(const j of [i-1,i+1,i-N,i+N])if(j>=0&&j<D.length&&D[j]-0.10>m)m=D[j]-0.10;T[i]=m;}D.set(T);}
+  return D;}
 function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessione ogni 256 texel: un blocco di 1.024 durava fino a 84 ms col telefono simulato */const S=TESTE470,A=S.atl,N=S.S,R=M.R,L=A.lista,pe=R.pe,ca=(_g2112()&&M.cls==='R'&&R.lim)?_ricrescita2112(R.ca,R.pe,(M.cimaC||0)<0.5):R.ca,rif=S.RIF,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d'),O=g.createImageData(N,N),o=O.data,tmp=[0,0,0];
   const v2111=_g2111(),r2112=_g2112()&&M.cls==='R'&&!!R.lim,v2089=R.lim&&R.cap&&_v2089()?_bordo2089(R):null,cop=new Float32Array(N*N),wfr=new Float32Array(N*N),nzE=new Float32Array(N*N);
   /* peso del ritratto di fronte nel texel i, e punto (spostato dalla chioma) da cui si campiona */
   const NB=56,Y0=1.50,DY=0.004,fc=[new Float32Array(NB*4),new Float32Array(NB*4)];
   const dati=new Float32Array(N*N*2);/* coordinate del ritratto per texel */
-  let dentro=null;
+  const v2161=_g2161(),v2160=!!R.lim&&_g2160(),v2159=_g2159();let dentro=null,d2158=null;/* [giro 2158] */
   if(R.lim){for(let a=0;a<L.length;a++){if((a&Y502)===0)yield 0;const i=L[a],py=A.pos[i*3+1];if(py>=1.47)cop[i]=M.cop(A.pos[i*3],py,A.pos[i*3+2],A.sc[i],A.or[i]);}
+    if(v2089&&_g2158()){yield 'L2158';d2158=yield* _tempia2158(M,cop,Y502);}
     /* «dentro»: la copertura mediata su ~12 mm (media a scatola pesata sui soli texel coperti, due passate) → 0 sul bordo, 1 all'interno */
     yield 'L1795';let num=new Float32Array(N*N),den=new Float32Array(N*N);for(let a=0;a<L.length;a++){if((a&Y502)===0)yield 0;const i=L[a];num[i]=cop[i]*Math.min(1,A.sc[i]*4);den[i]=1;}
     const rr=Math.round(N*9/512),pas=(src)=>{const t=new Float32Array(N*N),o2=new Float32Array(N*N);for(let y=0;y<N;y++){let sm=0;const b0=y*N;for(let x=0;x<rr;x++)sm+=src[b0+x];for(let x=0;x<N;x++){if(x+rr<N)sm+=src[b0+x+rr];if(x-rr-1>=0)sm-=src[b0+x-rr-1];t[b0+x]=sm;}}
@@ -2966,6 +3014,7 @@ function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessi
       if(_v488()&&py<S.MY-0.012)w*=_ss470(0.10,0.34,nz);}
     else w=_ss470(0.30+0.14*ks,0.62+0.14*ks,nze)*_ss470(0.62,0.97,R.camp(R.val,q[0],q[1]))*(1-Math.min(1,or*1.5))*_ss470(S.MENTO-0.004,S.MENTO+0.004,py)*(1-_ss470(0.060,0.066,Math.abs(dx))*(1-ks));
     if(v2089&&w>0.003&&c<0.5&&dz>0)w*=_tempia2089(R,v2089,q[0],q[1],Math.atan2(Math.abs(dx),dz)*180/Math.PI,py,c);
+    if(d2158&&d2158[i]>0.02)w*=1-d2158[i];
     wfr[i]=w;
     /* statistiche sul BORDO UTILE del ritratto (dove il peso vale circa meta'), per quota e per lato: colore visto li' */
     if(sc<0.3&&or<0.1&&nz>0.36&&nz<0.58&&Math.abs(dx)>0.036&&R.camp(R.val,q[0],q[1])>0.9){const b=Math.floor((py-Y0)/DY);if(b>=0&&b<NB){const F=fc[dx>0?1:0];R.col(q[0],q[1],tmp);F[b*4]+=tmp[0];F[b*4+1]+=tmp[1];F[b*4+2]+=tmp[2];F[b*4+3]+=1;}}}
@@ -3051,7 +3100,7 @@ function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessi
   /* colore del ritratto nel texel i, con la luce accordata: lo stesso conto della composizione finale (usato anche per la cucitura 488) */
   const ritr=(i,dx,dz,py,out)=>{R.col(dati[i*2],dati[i*2+1],out);
     if(acc){const hz=Math.hypot(dx,dz)||1,r3=Math.hypot(dx,py-S.CY,dz)||1,eA=_ss470(0.94,0.72,dz/hz),eB=1-_ss470(S.MENTO+0.004,S.MENTO+0.035,py),eT=(1-_ss470(0.60,0.92,dz/r3))*_ss470(0.15,0.45,(py-S.CY)/r3);
-      acc.camp(dati[i*2],dati[i*2+1],tg,(1-(1-eA)*(1-eB)*(1-eT))*eK488);const gl=tg[0]*0.3+tg[1]*0.59+tg[2]*0.11,pk=Math.min(1,Math.max(0,R.camp(R.ps,dati[i*2],dati[i*2+1])));out[0]*=gl+(tg[0]-gl)*pk;out[1]*=gl+(tg[1]-gl)*pk;out[2]*=gl+(tg[2]-gl)*pk;}return out;};
+      acc.camp(dati[i*2],dati[i*2+1],tg,(1-(1-eA)*(1-eB)*(1-eT))*eK488);const gl=tg[0]*0.3+tg[1]*0.59+tg[2]*0.11,pk=Math.min(1,Math.max(0,R.camp(R.ps,dati[i*2],dati[i*2+1])));out[0]*=gl+(tg[0]-gl)*pk;out[1]*=gl+(tg[1]-gl)*pk;out[2]*=gl+(tg[2]-gl)*pk;if(v2159)_pulisci2159(out,baseDi(py),dz/hz,py,R.riga[10],cop[i]);}return out;};
   /* [giro 488] LA CUCITURA FRA VOLTO E LATI. Dove il ritratto smette di valere (46°-60° di lato; sotto il mento) cominciava la pelle del
      pacchetto nella carnagione del catalogo: un'altra luce e spesso un'altra tinta (misure nel rapporto del giro 488), e l'ombra di barba della guancia finiva di colpo. Era il «bordo della maschera fra guancia
      e orecchio». Qui la pelle dei lati PROSEGUE cio' che il ritratto mostra sul suo bordo: quota per quota (lati) e colonna per colonna
@@ -3078,7 +3127,7 @@ function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessi
     yield 'L1926';const conBarba=!!R.riga[10],v493c=_v493(),v589c=_v589();try{const W=typeof window!=='undefined'&&window.__CPM_T589;if(W)W.push({n:R.n,yT:[lato[0].yTop,lato[1].yTop],f:[lato[0].forza,lato[1].forza],b:conBarba?1:0,v:v589c?1:0});}catch(_e){}/* [giro 589] testimone: bordo alto della barba sul ritratto, per lato (solo se la sonda crea il registro) */
     cuc={quanto:(dx,py,az,or,out,px,pz)=>{const g=gL[dx>0?1:0];let aL=null,kb=0,wL=0,K620=null,kT=0;/* [giro 2089] sopra gli occhi il bordo del ritratto porta solo la luce, mai lo scuro dei capelli */if(g){/* chi ha la barba: il bordo alto SALE verso la basetta (28 mm all'orecchio) ed e' mosso di ±2,5 mm: alla stessa quota sarebbe una riga tirata col righello */
         let pyL=(conBarba&&px!==undefined)?py-0.028*Math.pow(_ss470(50,96,az),1.6)+(_n470(px*140,py*140,pz*140)-0.5)*0.005:py;let kB=0,gHi=S.EY-0.024;if(conBarba&&v589c&&px!==undefined){/* [giro 589] basetta */const K9=_k589(),kF=1-_ss470(K9.f0,K9.f1,az);/* [giro 620] peso della schiaritura: basetta sopra la bocca */if(K9.l>0)K620=K9,wL=K9.l*_ss470(K9.h0,K9.h1,az)*kF*_ss470(S.MY,S.MY+K9.lq,py);kB=_ss470(K9.a0,K9.a1,az)*kF;if(kB>0){const yC=Math.min(pyL,S.MY+0.002);/* la barba del bordo alla quota della bocca: se li' il ritratto non e' scuro, kb resta basso e la basetta non nasce */pyL=pyL+(yC-pyL)*kB;/* il bordo alto sale in DIAGONALE dalla guancia alla basetta, non con uno spigolo verticale */gHi=gHi+(_att568(az)-gHi)*Math.pow(_ss470(K9.h0,K9.h1,az),1.3)*kF;}}kT=v2089?_ss470(S.EY-0.006,S.EY+0.012,py):0;if(kT>0)pyL+=(py-pyL)*kT;aL=lin(g,(pyL-Y0)/DY-0.5,NB);if(conBarba)kb=Math.max(_ss470(0.06,0.20,-(aL[0]*0.3+aL[1]*0.59+aL[2]*0.11)),_ss470(0.05,0.16,Math.max(aL[0],aL[1],aL[2])-Math.min(aL[0],aL[1],aL[2])))*_ss470(S.MENTO-0.004,S.MENTO+0.010,py)*(1-_ss470(gHi-0.016,gHi,py));}
-        let tS=g?(1-_ss470(50+26*kb,(conBarba?84:76)+18*kb,az))*_ss470(S.MENTO-0.030,S.MENTO+0.004,py)*(1-0.5*or):0,tC=gC?(1-_ss470(S.MENTO-0.045,S.MENTO+0.006,py)<1?(_ss470(S.MENTO-0.045,S.MENTO+0.006,py)*(1-_ss470(S.MENTO+0.006,S.MENTO+0.016,py))):0)*(1-_ss470(52,80,az)):0;
+        let tS=g?(1-_ss470(50+26*kb,(conBarba?84:76)+18*kb,az))*(v2161&&conBarba&&px!==undefined?_orlo2161(px,py,pz,az):_ss470(S.MENTO-0.030,S.MENTO+0.004,py))*(1-0.5*or):0,tC=gC?(1-_ss470(S.MENTO-0.045,S.MENTO+0.006,py)<1?(_ss470(S.MENTO-0.045,S.MENTO+0.006,py)*(1-_ss470(S.MENTO+0.006,S.MENTO+0.016,py))):0)*(1-_ss470(52,80,az)):0;
         if(X493.indexOf('S')>=0)tS=0;if(X493.indexOf('C')>=0)tC=0;
         if(tS<=0.002&&tC<=0.002){out[0]=out[1]=out[2]=1;return out;}/* solo lo SCURO prosegue per intero (ombra di barba, barba): un bordo piu' chiaro o piu' grigio della pelle e' il riflesso di studio sul contorno del viso, e portato sui lati era una chiazza grigia sulla guancia (figurine 6 e 84, guardate). Li' prosegue la sola luce, entro −18 % … +10 %. */
         /* [giro 493 · PO-713] LE CHIAZZE SULLA MASCELLA erano queste due cuciture: portavano sulla mascella la TINTA del bordo del ritratto (la
@@ -3151,7 +3200,8 @@ function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessi
         if(v493g&&py<S.MY-0.002){const k=_ss470(S.MY-0.002,S.MY-0.014,py);for(let q=0;q<3;q++){const t=Math.min(1.10,Math.max(0.80,tg[q]));tg[q]=tg[q]+(t-tg[q])*k;}}
         const gl=tg[0]*0.3+tg[1]*0.59+tg[2]*0.11,pk=Math.min(1,Math.max(0,R.camp(R.ps,dati[i*2],dati[i*2+1])));/* la luce vale per tutto (anche barba e occhi), la tinta solo per la pelle */
         if(w>0.3&&py<S.MY-0.010&&py>S.MENTO-0.010)gm493.push(gl);
-        tmp[0]*=gl+(tg[0]-gl)*pk;tmp[1]*=gl+(tg[1]-gl)*pk;tmp[2]*=gl+(tg[2]-gl)*pk;}
+        tmp[0]*=gl+(tg[0]-gl)*pk;tmp[1]*=gl+(tg[1]-gl)*pk;tmp[2]*=gl+(tg[2]-gl)*pk;if(v2159)_pulisci2159(tmp,baseDi(py),dz/hz,py,R.riga[10],cop[i]);}
+      if(v2160)w*=_mandibola2160(tmp,m0,m1,m2,dx,py);
       m0=m0*(1-w)+tmp[0]*w;m1=m1*(1-w)+tmp[1]*w;m2=m2*(1-w)+tmp[2]*w;}
     if(K502){const c5=cop[i];if(c5>0.5){/* [giro 502] i FILI sul colore finale della chioma piena, ritratto compreso (vedi _k502) */const dx5=px-S.CX,dy5=py-S.CY,dz5=pz-S.CZ,r5=Math.hypot(dx5,dy5,dz5)||1,fl=_flusso474(dx5/r5,dy5/r5,dz5/r5),cs=Math.cos(fl[0]),sn=Math.sin(fl[0]),ff=_n470(cs*K502.f1,sn*K502.f1,fl[1]*K502.e)*0.6+_n470(cs*K502.f2+2.3,sn*K502.f2,fl[1]*K502.e*1.7+4.1)*0.4,fs=K502.s>0?_ss470(0.5-K502.s,0.5+K502.s,ff):ff,k5=1+((fs-0.5)*2-K502.b)*K502.a*(K507f?K507f.fa*(1-K507f.fb+2*K507f.fb*_n470(dx5/r5*K507f.fn+7.1,dy5/r5*K507f.fn+3.3,dz5/r5*K507f.fn)):1)/* [giro 507] fili piu' deboli e irregolari (ampiezza modulata da un rumore largo): erano un ciuffo di punte scure regolari, piu' marcato della figurina */*_ss470(0.5,0.9,c5)*(dentro?_ss470(K502.d0,K502.d1,dentro[i]):1)*(K502.w1>0?K502.wb+(1-K502.wb)*_ss470(K502.w0,K502.w1,wfr[i]):1);/* solo DENTRO la chioma (copertura media su ~12 mm): fino all'attaccatura il bordo pelle→capelli diventava seghettato (teste-470 D2 2,6-2,8 mm su 29, 32, 773) */m0*=k5;m1*=k5;m2*=k5;}}
     o[i*4]=m0>255?255:m0;o[i*4+1]=m1>255?255:m1;o[i*4+2]=m2>255?255:m2;o[i*4+3]=255;}
@@ -3793,8 +3843,8 @@ function _apri502(poi){const D=_DB502;if(D.stato===2){poi(D.db);return;}if(D.sta
     rq.onsuccess=()=>chiudi(rq.result);rq.onerror=()=>chiudi(null);rq.onblocked=()=>chiudi(null);}catch(_e){chiudi(null);}}
 function _h502(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return (h>>>0).toString(36);}
 /* la firma: il testo delle funzioni che fanno la testa (cambiato il codice, cambia la chiave) + gli interruttori del banco */
-function _firma502(){const D=_DB502;if(D.firma)return D.firma;let t='';try{[_g2112,_cima2112,_ricrescita2112,_leggi470,_capelli474g,_grana502,_k502,_modello470,_cuoci470g,_pos502x,_neutro474,_forma491,_atlante470,_zona470,_zona474,_ciocche474,_flusso474,_fili474,_n470,_salda470,_tex502,_naso507,_att507,_k507,_lati507,_k667].forEach(f=>{t+=String(f);});}catch(_e){t+='?';}
-  const fl=[_v474(),_v478(),_v488(),_v491(),_v493(),_v496(),_v496x('C'),_v496x('R'),typeof _v502c==='function'?_v502c():'-',_v507(),_v589(),_v597(),_v624(),_v667(),_v685(),_v2089(),_g2111(),_g2112()/* [giro 2112] anche questi: due bracci nello stesso profilo si passavano le teste dal disco */].map(x=>x?1:0).join('');let x='';try{x=String(window.__CPM_X496||'')+'|'+String(window.__CPM_X493||'')+'|'+String(window.__CPM_X507||'')+'|'+JSON.stringify(window.__CPM_K507||null);}catch(_e){}
+function _firma502(){const D=_DB502;if(D.firma)return D.firma;let t='';try{[_g2158,_tempia2158,_g2159,_pulisci2159,_g2160,_mandibola2160,_g2161,_orlo2161,_g2112,_cima2112,_ricrescita2112,_leggi470,_capelli474g,_grana502,_k502,_modello470,_cuoci470g,_pos502x,_neutro474,_forma491,_atlante470,_zona470,_zona474,_ciocche474,_flusso474,_fili474,_n470,_salda470,_tex502,_naso507,_att507,_k507,_lati507,_k667].forEach(f=>{t+=String(f);});}catch(_e){t+='?';}
+  const fl=[_v474(),_v478(),_v488(),_v491(),_v493(),_v496(),_v496x('C'),_v496x('R'),typeof _v502c==='function'?_v502c():'-',_v507(),_v589(),_v597(),_v624(),_v667(),_v685(),_v2089(),_g2111(),_g2112(),_g2158(),_g2159(),_g2160(),_g2161()/* [giro 2112] anche questi: due bracci nello stesso profilo si passavano le teste dal disco */].map(x=>x?1:0).join('');let x='';try{x=String(window.__CPM_X496||'')+'|'+String(window.__CPM_X493||'')+'|'+String(window.__CPM_X507||'')+'|'+JSON.stringify(window.__CPM_K507||null);}catch(_e){}
   D.firma=_h502(t)+'.'+t.length.toString(36)+'.'+fl+'.'+_h502(x);return D.firma;}
 function _chiave502(n,riga,pelle){const S=TESTE470,k=n+'';let ex='';try{ex=JSON.stringify([riga,S.volti&&S.volti[k],S.visi&&S.visi[k],S.visi493&&S.visi493[k]]);}catch(_e){}return k+'|'+_firma502()+'|'+(pelle||'')+'|'+_h502(ex);}
 async function _zip502(parti){const tot=parti.reduce((s,a)=>s+a.byteLength,0),u=new Uint8Array(tot);let o=0;for(const a of parti){u.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),o);o+=a.byteLength;}
@@ -12146,9 +12196,9 @@ function _sottoVestiti1108(root,COP,SOT){COP=COP||/Shirt|Shorts/;SOT=SOT||/Skin_
 function testimone1108(R,cam){try{const T=THREE,v=new T.Vector3(),P=new T.Vector3();const S={},K={};R.drv.traverse(o=>{if(o.isBone&&!S[o.name])S[o.name]=o;});R.kid.traverse(o=>{if(o.isBone&&!K[o.name])K[o.name]=o;});
   R.drv.updateMatrixWorld(true);R.kid.updateMatrixWorld(true);const rel=(B,b,pel,qi)=>{B[pel].getWorldPosition(P);B[b].getWorldPosition(v);return v.clone().sub(P).applyQuaternion(qi);};
   const qd=R.drv.getWorldQuaternion(new T.Quaternion()).invert(),qk=R.kid.getWorldQuaternion(new T.Quaternion()).invert();const hd=S.pelvis.getWorldPosition(new T.Vector3()).y-R.drv.getWorldPosition(new T.Vector3()).y,hk=K.Hip.getWorldPosition(new T.Vector3()).y-R.kid.getWorldPosition(new T.Vector3()).y;
-  let sc=0;const coppie=[['hand_l','L_Hand'],['hand_r','R_Hand'],['foot_l','L_Foot'],['foot_r','R_Foot'],['head','Head']];for(const[a,b]of coppie){const d=rel(S,a,'pelvis',qd).divideScalar(Math.max(0.05,hd)),k=rel(K,b,'Hip',qk).divideScalar(Math.max(0.05,hk));sc=Math.max(sc,d.distanceTo(k));}
+  let sc=0,sc2150=0/* [giro 2150] senza la mano destra, che all'ingresso va in quella del calciatore */;const coppie=[['hand_l','L_Hand'],['hand_r','R_Hand'],['foot_l','L_Foot'],['foot_r','R_Foot'],['head','Head']];for(const[a,b]of coppie){const d=rel(S,a,'pelvis',qd).divideScalar(Math.max(0.05,hd)),k=rel(K,b,'Hip',qk).divideScalar(Math.max(0.05,hk));const _s=d.distanceTo(k);sc=Math.max(sc,_s);if(a!=='hand_r')sc2150=Math.max(sc2150,_s);}
   K.Head.getWorldPosition(v);const testa=v.y-R.kid.getWorldPosition(new T.Vector3()).y;const ndc=cam?v.clone().project(cam):null;let vis=0;R.mesh.forEach(m=>{if(m.visible)vis++;});
-  return {scarto:+sc.toFixed(3),testa:+testa.toFixed(3),pilotaVisibile:vis,riaccesi:R.riaccesi,ndc:ndc?[+ndc.x.toFixed(2),+ndc.y.toFixed(2)]:null,kid:!!R.kid.parent};}catch(_e){return {err:String(_e&&_e.message||_e)};}}
+  return {scarto:+sc.toFixed(3),scarto2150:+sc2150.toFixed(3),testa:+testa.toFixed(3),pilotaVisibile:vis,riaccesi:R.riaccesi,ndc:ndc?[+ndc.x.toFixed(2),+ndc.y.toFixed(2)]:null,kid:!!R.kid.parent};}catch(_e){return {err:String(_e&&_e.message||_e)};}}
 /* [giro 1109] finito l'ingresso le mascotte non tornano: i bimbi si staccano e si liberano (materiali tinti, geometrie del modello
    leggero e il modello nella cache: alla partita dopo si riscarica, 299 KB), i piloti tornano visibili sotto il loro root nascosto.
    Testimone __CPM_LIBERI1109. */
