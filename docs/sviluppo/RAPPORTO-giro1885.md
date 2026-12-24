@@ -73,3 +73,19 @@ Rosso `__CPM_NO_G1888`.
 ## Visto e non fatto
 - Il portiere sta a x 41 (7 u fuori dalla porta) sui tiri del compagno e il suo tuffo viene rimontato più volte (gi61, gi69). Il portiere appartiene a un altro thread.
 - Dopo il gol il pallone fa un piccolo scatto verso il palo, a z ±3,3 dentro la rete.
+
+# Giro 1889 / PO-2116 — chi è in scena non sparisce
+
+## Misura
+Ho guardato il tiro del compagno a figura intera con una telecamera di prova ravvicinata (di lato, di fronte, da dietro; gi47, gi176, gi64), corpi accesi. Il controllo, la gamba che carica, il colpo e lo slancio sono coerenti fra loro e col pallone. Il difetto vero sta subito dopo: nel fotogramma in cui finisce il gesto, il compagno che ha appena tirato **sparisce a schermo in pieno quadro**, col nome sopra. Il roster degli highlight disegna solo l'eroe, il portiere, i tre più vicini al pallone e chi sta facendo un gesto. Col pallone in volo verso la porta lui non è più fra i tre.
+
+La sonda `sparisce-1889` conta i corpi che erano disegnati al fotogramma prima, stanno ancora nel quadro e ora sono spenti. Su 7 scene (47:0, 176:0, 57:0, 64:2, 29:0, 89:0, 95:2) le sparizioni sono 3-9 per scena, in tutte e 7.
+
+## Correzione
+`src/12-three-match-view.jsx`, roster degli highlight, prima della regola del giro 1714. Nello stesso highlight chi era disegnato resta disegnato finché sta nel quadro: al massimo 8 corpi in più, i più vicini al pallone, già al dettaglio più leggero. Esce solo quando lascia il quadro, con 3 u di margine perché il fotogramma disegnato allarga l'ottica della regia (giro 241). Una prima stesura con 4 corpi e margine 1,2 lasciava 3 scene su 7 con sparizioni. Rosso `__CPM_NO_G1889`.
+
+## Esito
+- Guardiano `npm run sparisce-1889`: verde con 0 sparizioni su 7 scene. Il rosso (`CPM_ROSSO=1`) ha sparizioni in 7 scene su 7.
+- punizione-1272 verde (16 e 19 corpi disegnati, barriera 4/4).
+- budget-1631, con e senza la correzione sulla stessa macchina: chiamate di disegno e triangoli uguali entro il 5% in tutte le 12 misure. Il guardiano è rosso in tutti e due i bracci (24 sfori senza la correzione, 17 con) per i tempi JS: col processore rallentato 4 volte questa macchina fa 45-120 ms contro una base di 47-54. Non è un effetto della correzione.
+- Gate PASS 14/14, fingerprint 00001505.
