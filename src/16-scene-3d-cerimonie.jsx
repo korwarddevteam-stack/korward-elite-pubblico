@@ -12672,7 +12672,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     let clipDi=()=>null;
     const suona=(u,n,vel,t)=>{const c=clipDi(n)||clipDi('idle');if(!c)return null;try{u.mx.stopAllAction();}catch(_e){}const a=u.mx.clipAction(c);a.reset();a.play();a.timeScale=vel||1;a.time=t||0;u.clip=c.name;return a;};
     const metti=(av,x,z,ry,clip,vel,t)=>{av.position.set(x,0,z);av.rotation.y=ry||0;scene.add(av);const u={av,mx:new T.AnimationMixer(av),om:ombra(x,z,1)};
-      if(_g991()&&clipDi('idle')){try{suona(u,'idle',1,0);u.mx.update(0);const m=piedi(u);if(m!=null)u.suola=-m;}catch(_e){}}/* [giro 991 · PO-1191] la suola della posa ferma = a terra */
+      if(_g991()&&clipDi('idle')){try{suona(u,'idle',1,0);u.mx.update(0);const m=piedi(u);if(m!=null)u.suola=Math.abs(m);/* [giro 1744] col piede piatto la punta sta sopra il pavimento anche nella posa ferma */}catch(_e){}}/* [giro 991 · PO-1191] la suola della posa ferma = a terra */
       suona(u,clip,vel,t);uomini.push(u);return u;};
     const sposta=(u,x,z,ry)=>{u.av.position.set(x,0,z);u.av.rotation.y=ry;u.om.position.set(x,0.012,z);};
     /* fila: l'eroe in primo piano a sinistra, girato verso il primo bambino; i bambini in fila girati verso di lui */

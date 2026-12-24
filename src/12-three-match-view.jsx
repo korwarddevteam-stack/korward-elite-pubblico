@@ -3433,8 +3433,9 @@ function ThreeMatchView(props){
     const _dopo703=()=>{if(!_v703())return true;try{if(window.__CPM_REC)return true;}catch(_e){}_c703().senzaDopo++;return false;};
     const _chiave703=(tag,clip,tr,N,av)=>{let h=2166136261>>>0;const mx=x=>{h=Math.imul(h^(x|0),16777619)>>>0;};const v=tr.values,t=tr.times;for(let i=0;i<v.length;i++)mx(Math.round(v[i]*1e4));for(let i=0;i<t.length;i++)mx(Math.round(t[i]*1e4));mx(N);const hv=h;h=2166136261>>>0;
       const r=av.visualRoot||av.root;const D=[];r.traverse(o=>{if(!o.isSkinnedMesh||!o.geometry||!o.geometry.attributes.position||/hair|brow|mouth|eye/i.test(o.name||''))return;/* capelli e viso cambiano da corpo a corpo e non toccano il prato: fuori dall'impronta */let vis=1;for(let q=o;q&&q!==r.parent;q=q.parent)if(!q.visible){vis=0;break;}D.push(o.geometry.attributes.position.count+':'+vis);});D.sort();for(const x of D)for(let i=0;i<x.length;i++)mx(x.charCodeAt(i));/* l'ordine delle maglie nel clone cambia da caricamento a caricamento: impronta ordinata */
-      const k='cpm-t703-'+tag+'-'+String(clip.name||'').slice(0,40)+'-'+hv.toString(36)+'-'+h.toString(36);try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const c=_c703();(c.chiavi=c.chiavi||[]).push(k);}}catch(_e){}return k;};
+      /* [giro 1744] la suola di riferimento cambia col piede piatto: le tracce conservate prima non valgono piu' */const k='cpm-t703-'+tag+((typeof window!=='undefined'&&window.__CPM_NO_G1744)?'':'p')+'-'+String(clip.name||'').slice(0,40)+'-'+hv.toString(36)+'-'+h.toString(36);try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const c=_c703();(c.chiavi=c.chiavi||[]).push(k);}}catch(_e){}return k;};
     const _imp703=V=>{let h=2166136261>>>0;const u=new Uint8Array(V.buffer,V.byteOffset,V.byteLength);for(let i=0;i<u.length;i++)h=Math.imul(h^u[i],16777619)>>>0;return h.toString(36);};/* impronta bit per bit della traccia (testimone __CPM_C703.imp, solo banco) */
+    try{if(_v703()&&!window.__CPM_NO_G1744)for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(/^cpm-t703-(366|381)-/.test(k||''))localStorage.removeItem(k);}}catch(_e1744){}/* [giro 1744] via le tracce vecchie dal telefono */
     const _neg703=new Set();/* clip e corpo su cui la misura non si puo' fare (es. corpo senza ossa ball_): misurato 21 tentativi a vuoto per montaggio, ciascuno con un clone del corpo */
     const _leggi703=(k,n)=>{try{if(!_v703())return null;const s=localStorage.getItem(k);if(!s)return null;const b=atob(s);if(b.length!==4*n)return null;const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const V=new Float32Array(u.buffer);for(let i=0;i<V.length;i++)if(!isFinite(V[i]))return null;_c703().lette++;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const c=_c703();(c.imp=c.imp||{})[k]=_imp703(V);}}catch(_e){}return V;}catch(_e){return null;}};
     const _scrivi703=(k,V)=>{try{if(!_v703())return;const u=new Uint8Array(V.buffer,V.byteOffset,V.byteLength);let s='';for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);localStorage.setItem(k,btoa(s));_c703().scritte++;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const c=_c703();(c.imp=c.imp||{})[k]=_imp703(V);}}catch(_e){}}catch(_e){}};
@@ -5432,6 +5433,19 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       const mC=new THREE.InstancedMesh(gC,new THREE.MeshBasicMaterial({map:tC,transparent:true,depthWrite:false,opacity:night?0.62:0.55,toneMapped:false}),NA);
       for(const m of[mL,mC]){m.frustumCulled=false;m.renderOrder=1;m.count=0;m.name='ombre2112';scene.add(m);}
       return {mL,mC,lights,nl,night,NA,o:new THREE.Object3D(),v:new THREE.Vector3(),v2:new THREE.Vector3()};}catch(_e){return null;}})();
+    /* [giro 1744 · PO-1971 — rosso __CPM_NO_G1744] OMBRE E RIGHE STANNO SUL PRATO, NON SULLE SCARPE. Righe, ombre dei giocatori e ombra del
+       pallone sono piani a 3 cm dal prato (piu' bassi sfarfallano da lontano) disegnati DOPO i corpi: coprivano i 3 cm bassi della scarpa e
+       del pallone. Ora l'ordine e' prato, usura, righe, ombre e poi tutto il resto: restano a 3 cm, ma una scarpa che sta sul prato si
+       disegna sopra. Stessi colori di prima (stessa fusione, solo anticipata); non scrivono profondita', quindi non coprono nulla. */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G1744))try{
+      const w1744=new THREE.Vector3(),n1744=new THREE.Vector3(),q1744=new THREE.Quaternion();let n=0;scene.updateMatrixWorld(true);
+      const giu=(o,ord)=>{o.renderOrder=ord;const m=o.material;if(m.transparent&&!m.userData.g1744){m.userData.g1744=1;m.transparent=false;m.blending=THREE.CustomBlending;m.blendSrc=THREE.SrcAlphaFactor;m.blendDst=THREE.OneMinusSrcAlphaFactor;
+        m.blendSrcAlpha=THREE.OneFactor;m.blendDstAlpha=THREE.OneMinusSrcAlphaFactor;m.needsUpdate=true;}n++;};
+      const righe=lineMat;
+      scene.children.forEach(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;const m=o.material;
+        if(o.name==='ombre2112'||o===_bShadow534)giu(o,-0.3);else if(m===righe)giu(o,-0.4);else if(o.name==='usura866')giu(o,-0.45);
+        else if(!m.transparent&&/^Plane/.test(o.geometry.type)){o.getWorldPosition(w1744);n1744.set(0,0,1).applyQuaternion(o.getWorldQuaternion(q1744));if(n1744.y>0.99&&w1744.y<=0.013)o.renderOrder=-0.5;}});
+      window.__CPM_G1744={sotto:n};}catch(_e1744){}
     if(wfx==="storm"){flashLight=new THREE.PointLight(0xbfe4ff,0,420);flashLight.position.set(0,130,0);scene.add(flashLight);flashLight.userData.t=0;}
 
     // Sprint 3D-G2: Stadio vivo — arbitro, guardalinee, panchine
