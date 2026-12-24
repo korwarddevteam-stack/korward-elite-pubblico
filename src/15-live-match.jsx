@@ -862,6 +862,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       rafRef.current=requestAnimationFrame(disegna);
       const _T939=(typeof window!=='undefined')?window.__CPM_R939:null;
       if(_T939)_T939.tick=(_T939.tick|0)+1;
+      {const _M1944=memRef.current;if(typeof window!=='undefined'&&window.__CPM_PAUSA1944){if((_M1944._p1944|0)>=2){_M1944.t=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();try{const W=(window.__CPM_W1944=window.__CPM_W1944||{s3:0,s2:0});W.s2++;}catch(_e){}return;}_M1944._p1944=(_M1944._p1944|0)+1;}else _M1944._p1944=0;}/* [giro 1944] in pausa il campo 2D si ferma dopo due disegni; il dt non accumula la pausa */
       if(!(typeof window!=='undefined'&&window.__CPM_NO_G939)){const _M939=memRef.current,_o939=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();if(_M939.t&&_o939-_M939.t<_MIN939)return;}
       if(_T939){_T939.n=(_T939.n|0)+1;const _c939=performance.now();try{disegna939();}finally{_T939.ms=+((_T939.ms||0)+performance.now()-_c939).toFixed(2);}}else disegna939();
     };
@@ -3604,6 +3605,13 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const _g417=!(typeof window!=='undefined'&&window.__CPM_NO_G417);
   const _pausa417=_g417&&paused&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase);
   const pausa417Ref=useRef(false);pausa417Ref.current=_pausa417;const radice417Ref=useRef(null);
+  /* [giro 1944 · PO-2171 «batteria e calore»] PARTITA IN PAUSA = DISEGNO FERMO. Misurato (banco, CPU x1, sonda riposo): in pausa la scena 3D
+     di un highlight continuava a disegnarsi a ogni fotogramma (6-7 disegni al secondo sul banco = tutti quelli che riesce, 60 sul telefono)
+     e il campo 2D a 30 al secondo, sotto il velo PAUSA scuro al 78% con la sfocatura, che va rifatta a ogni fotogramma nuovo. Ora LiveMatch
+     dichiara la pausa in window.__CPM_PAUSA1944 e i due giri di disegno, dopo due fotogrammi col velo (l'ultima immagine e' quella vera),
+     si fermano senza far correre il tempo di scena: alla ripresa tutto riparte da dove era. Rosso __CPM_NO_G1944. */
+  React.useEffect(()=>{if(typeof window==='undefined')return;window.__CPM_PAUSA1944=!window.__CPM_NO_G1944&&!!(paused&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase));},[paused,phase]);
+  React.useEffect(()=>()=>{try{window.__CPM_PAUSA1944=false;}catch(_e){}},[]);
   const _blocca417=e=>{if(!pausa417Ref.current)return;const t=e.target;if(t&&t.closest&&t.closest('[data-pausa417ok]'))return;e.preventDefault();e.stopPropagation();};
   React.useLayoutEffect(()=>{const r=radice417Ref.current;if(!r)return;
     if(_pausa417){r.querySelectorAll('button').forEach(b=>{if(b.closest('[data-pausa417ok]')||b.hasAttribute('data-spento417'))return;b.setAttribute('data-spento417',b.getAttribute('aria-disabled')||'');b.setAttribute('aria-disabled','true');});}

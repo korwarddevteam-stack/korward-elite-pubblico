@@ -231,6 +231,7 @@
     "compila-1637": "node compila-1637.mjs",
     "corpo-1942": "node corpo-1942.mjs",
     "coriandoli-1943": "node coriandoli-1943.mjs",
+    "pausa-1944": "node pausa-1944.mjs",
     "nascosti-1950": "node nascosti-1950.mjs && CPM_ROSSO1950=1 node nascosti-1950.mjs",
     "copie-1952": "node copie-1952.mjs && CPM_ROSSO1952=1 node copie-1952.mjs",
     "caldo-1953": "node caldo-1953.mjs && CPM_ROSSO1953=1 node caldo-1953.mjs",
