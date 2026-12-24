@@ -334,3 +334,10 @@ Nello spot e alla scuola calcio il viso dell'eroe era sceso a 12-17 dalla figuri
 Guardiano `viso-braccia-1879`, rosso `__CPM_NO_G1879`. Foto `viso-braccia-1879-prima-dopo.jpg`.
 Limite: ritiro al tramonto ancora 17 su due compagni col viso in ombra; in festa l'acqua sul viso falsa la misura a fine scena.
 Verdi: viso-braccia-1879, pelle-1043, corpo-eroe-1823, mani-1876, spogliatoio-854, infermeria-1018, autografi-883, festa-1616, braccia-1875, autografi-1877, firma-1617, mappa-unica, test:logic. impegni-863: braccio verde verde, un braccio rosso (barba) chiuso a tempo. Oltre il tempo: pelle-1046, pelle-scura-433, portiere-265 (non giudicati). Non girati: catena completa, partita-vera, validate-situations.
+
+## Giro 1880 / PO-2107 — bambini con la pelle di un colore solo
+Sintomo: alla scuola calcio i bambini di pelle scura avevano le gambe pallide, quello di pelle chiara era bianco carta; in ospedale lo stesso bianco sul bambino seduto e calzamaglia piu' chiara dei calzoncini del pigiama.
+Causa: la gamba e' una trama dipinta prima che la scena converta i colori dei materiali; braccia e viso sono colori convertiti, le gambe no. I toni chiari erano troppo alti per la luce 1,6 di queste scene.
+Correzione: `_gambe1880` (src/16) ridipinge la gamba dal colore vero del braccio, scurisce e scalda i soli toni chiari, e nel pigiama la gamba prende il colore dei calzoncini.
+Guardiano `bimbi-pelle-1880`: scarto gamba/braccio 1-9 (rosso `__CPM_NO_G1880` 12-30), blu/rosso del viso piu' chiaro 0,66 e 0,71 (rosso 0,81 e 0,87). Foto `bimbi-pelle-1880-prima-dopo.jpg`.
+Verdi: bimbi-pelle-1880, bimbo-1108, mani-bimbi-1581, mappa-unica, test:logic, pelle-scura-433 (rifatto in sottofondo, in parte sul codice del 1880). bimbo-1109: braccio verde verde, i due bracci rossi oltre il tempo. Non giudicati: pelle-1046, portiere-265. Non girati: catena completa, partita-vera, validate-situations.
