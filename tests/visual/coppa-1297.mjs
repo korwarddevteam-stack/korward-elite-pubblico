@@ -2,6 +2,7 @@
 // il prossimo turno (stato «in attesa» con la settimana), invece del solo «Tabellone non ancora disputato». Il banco apre la stagione
 // nuova (startNewSeason, gli stessi passaggi del gioco: la coppa nasce li') e va nella scheda Coppe. Verde + rosso (__CPM_NO_G1297).
 // Taglie 360x740 al 130% e 412x915 al 100%. CPM_FOTO=1 → out/coppa-1297/.
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 import { startServer, launchBrowser, installCdnRoutes, sleep, SAVE, INIT, entraInCarriera } from './c178-graf-lib.mjs';
 import fs from 'fs';
 const ROSSO = process.env.CPM_ROSSO === '1';
@@ -19,7 +20,7 @@ for (const [w, h, pc] of [[360, 740, 130], [412, 915, 100]]) {
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
   const dentro = await entraInCarriera(page, errori);
   const ns = dentro && await page.evaluate(() => window.__CPM_CAREER.startNewSeason()) === true; await sleep(2500);
-  await page.evaluate(() => { window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.goTab('coppe'); }); await sleep(1500);
+  await page.evaluate(() => { window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.goTab('coppe'); }); await attendiSalvataggio543(page, { motivo: 'coppa-1297 r.22' });
   // il prossimo turno vero, dal calendario del salvataggio in pagina
   const atteso = await page.evaluate(() => { try { const s = JSON.parse(localStorage.getItem('cpm-v3') || 'null'); const p = (s && s.player) || s || {}; const m = (p.calendar || []).filter(x => x && !x.played && (x.type === 'cup' || x.cupRound)).sort((a, c) => (a.week || 0) - (c.week || 0))[0]; return m ? { opp: m.opponentName, w: m.week } : null; } catch (e) { return null; } });
   const r = await page.evaluate(() => { const st = document.querySelector('[data-stato1260="attesa"][data-cpm="coppa1297"]'); const t = st ? st.innerText.replace(/\s+/g, ' ') : ''; const vecchio = /Tabellone non ancora disputato/.test(document.body.innerText); return { t, vecchio }; });

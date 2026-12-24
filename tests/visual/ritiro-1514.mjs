@@ -4,6 +4,7 @@
    B la lettera d'addio non parla di «notti prima di una finale» a chi non ne ha vinta una;
    C dal riepilogo «Torna al Menu Principale» porta alla home con lo slot «Carriera conclusa».
    Rosso window.__CPM_NO_G1514: A e B devono tornare come prima (C non dipende dal giro e resta verde). */
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 import fs from 'fs';
 import { startServer, launchBrowser, sleep } from './lib/harness.mjs';
 import { apriBancoV2 } from './lib/banco-v2.mjs';
@@ -24,7 +25,7 @@ async function braccio(rosso) {
   const clic = rx => page.evaluate(s => { const b = [...document.querySelectorAll('button')].find(x => new RegExp(s).test((x.textContent || '').trim())); if (b) b.click(); return !!b; }, rx);
   await clic('^Continua'); await sleep(900);
   const lettera = await page.evaluate(() => document.body.innerText || '');
-  await clic('^Rivivi la carriera'); await sleep(900);
+  await clic('^Rivivi la carriera'); await attendiSalvataggio543(page, { motivo: 'ritiro-1514 r.27' });
   await page.evaluate(() => sessionStorage.setItem('v2s', localStorage.getItem('cpm-v3')));/* il banco rimette a ogni caricamento il salvataggio in sessione */
   await clic('Torna al Menu Principale'); await sleep(4000);
   const home = await page.evaluate(() => document.body.innerText || '');

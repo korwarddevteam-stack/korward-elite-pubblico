@@ -7,6 +7,7 @@
    Profili (CPM_PROFILO): primavera · piccolo · grande · veterano (30+, ultimo contratto) · fondo (retrocessione) · tutti.
    Uso: CPM_PROFILO=grande CPM_STAGIONI=6 CPM_SEED=1 CPM_OUT=out/carriere/r.json node carriere-intere-1245.mjs
    Esce 0 anche con difetti (e' una sonda): l'esito sta nel JSON e nelle righe «DIFETTO». Esce 2 solo se la sonda stessa non parte. */
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 import fs from 'node:fs';
 import { chromium } from 'playwright';
 import { startServer, installCdnRoutes, sleep } from './lib/harness.mjs';
@@ -156,7 +157,7 @@ async function giocaCarriera(nome, prof) {
         if (prof.caps0) { const cp = p.nationalCaps | 0, ids = (p.trag441 || []).map(x => x.id); const att = [['pres50', 50], ['capitano', 55], ['pres100', 100]]; for (const [id, n] of att) { if (cp >= n && !(id === 'capitano' && (p.age | 0) < 27) && !ids.includes(id)) dif('traguardi-nazionale', `${where}: ${cp} presenze in Nazionale ma manca «${id}» (registrati: ${ids.join(',')})`); if (cp < n && ids.includes(id)) dif('traguardi-nazionale', `${where}: «${id}» registrato con sole ${cp} presenze`); } }
         const bad = []; scanDeep(p, 'player', bad); if (bad.length) dif('stato-sporco', `${where}: ${bad.slice(0, 4).join(' | ')}`);
         /* il salvataggio sul disco coincide con la partita */
-        await sleep(1800);
+        await attendiSalvataggio543(page, { motivo: 'carriere-intere-1245 r.159' });
         const ls = await page.evaluate(() => { try { const j = JSON.parse(localStorage.getItem('cpm-v3') || 'null'); const q = j && j.player; return q ? { name: q.name, season: q.season, club: q.club && q.club.id, goals: q.goals, totalGoals: q.totalGoals, matches: q.matches, bank: q.bankBalance } : null; } catch (e) { return 'e'; } }).catch(() => null);
         const p2 = await snapP();
         if (!ls) dif('salvataggio', `${where}: nessun salvataggio in localStorage dopo il rollover`);

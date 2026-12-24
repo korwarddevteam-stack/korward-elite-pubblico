@@ -1,0 +1,133 @@
+{
+ "nota": "base = il massimo di tre misure su main 7.999.667 (banco Chrome 158, CPU x4, 412x915, corpi accesi, timer della scelta fermo, conclusione con esito riuscito forzato). tetto = base x margine. Le voci JS (jsMed/jsP90) ballano del 20-30% fra misure: il margine e il massimo le coprono.",
+ "margine": {
+  "chiamate": 1.15,
+  "triangoli": 1.15,
+  "jsMed": 1.3,
+  "jsP90": 1.35,
+  "programmi": 1.15,
+  "trame": 1.15,
+  "trameMB": 1.15,
+  "heapMB": 1.15,
+  "scaricatiMB": 1.1,
+  "concl": {
+   "chiamate": 1.25,
+   "triangoli": 1.25,
+   "jsMed": 1.35,
+   "jsP90": 1.4
+  }
+ },
+ "base": {
+  "giorno": {
+   "scaricatiMB": 28.9,
+   "gi14": {
+    "chiamate": 238,
+    "triangoli": 161420,
+    "jsMed": 56,
+    "jsP90": 80.9,
+    "programmi": 49,
+    "trame": 367,
+    "trameMB": 122.6,
+    "heapMB": 182,
+    "concl": {
+     "fot": 214,
+     "chiamate": 250,
+     "triangoli": 157072,
+     "jsMed": 56.8,
+     "jsP90": 81.8
+    }
+   },
+   "gi50": {
+    "chiamate": 119,
+    "triangoli": 47394,
+    "jsMed": 42.5,
+    "jsP90": 67.2,
+    "programmi": 52,
+    "trame": 371,
+    "trameMB": 125.6,
+    "heapMB": 184,
+    "concl": {
+     "fot": 297,
+     "chiamate": 132,
+     "triangoli": 64775,
+     "jsMed": 55.8,
+     "jsP90": 78.6
+    }
+   }
+  },
+  "notte": {
+   "scaricatiMB": 28.9,
+   "gi14": {
+    "chiamate": 238,
+    "triangoli": 161518,
+    "jsMed": 60.5,
+    "jsP90": 75.8,
+    "programmi": 49,
+    "trame": 367,
+    "trameMB": 122.6,
+    "heapMB": 182,
+    "concl": {
+     "fot": 219,
+     "chiamate": 249,
+     "triangoli": 155964,
+     "jsMed": 64,
+     "jsP90": 95.6
+    }
+   },
+   "gi50": {
+    "chiamate": 119,
+    "triangoli": 47181,
+    "jsMed": 42.5,
+    "jsP90": 60.4,
+    "programmi": 51,
+    "trame": 371,
+    "trameMB": 125.6,
+    "heapMB": 186,
+    "concl": {
+     "fot": 311,
+     "chiamate": 130,
+     "triangoli": 61754,
+     "jsMed": 50.1,
+     "jsP90": 72.2
+    }
+   }
+  },
+  "pioggia": {
+   "scaricatiMB": 28.9,
+   "gi14": {
+    "chiamate": 241,
+    "triangoli": 158548,
+    "jsMed": 63,
+    "jsP90": 95.6,
+    "programmi": 55,
+    "trame": 372,
+    "trameMB": 124.2,
+    "heapMB": 183,
+    "concl": {
+     "fot": 186,
+     "chiamate": 259,
+     "triangoli": 166203,
+     "jsMed": 57.6,
+     "jsP90": 89.5
+    }
+   },
+   "gi50": {
+    "chiamate": 122,
+    "triangoli": 48050,
+    "jsMed": 40.9,
+    "jsP90": 53.7,
+    "programmi": 56,
+    "trame": 374,
+    "trameMB": 126.9,
+    "heapMB": 186,
+    "concl": {
+     "fot": 267,
+     "chiamate": 137,
+     "triangoli": 67730,
+     "jsMed": 47.1,
+     "jsP90": 74.1
+    }
+   }
+  }
+ }
+}

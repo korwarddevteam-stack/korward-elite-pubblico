@@ -1,6 +1,7 @@
 /* [giro 1138 · PO-425] GUARDIANO «Apertura in due velocita'». Verde: a inizio stagione, aprendo la settimana compare la scelta Veloce/Completa; «Veloce» mostra
    in UNA schermata (412 px, senza scroll orizzontale) le scelte automatizzabili coi loro valori e «Avvia la stagione» le chiude tutte (ritiro, mercato, maglia,
    presentazione, conferenza equilibrata); «Completa» riporta al percorso di prima, un passo alla volta. Rosso: CPM_NO_G425=1 (nessuna scelta: sempre completa). */
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 import { apri, EROE } from './misura-309-sonda.mjs';
 import { sleep } from './lib/harness.mjs';
 const ROSSO = !!process.env.CPM_NO_G425;
@@ -18,7 +19,7 @@ async function parti(modo) {
     await page.locator('[data-cpm="apertura-425-veloce"]').first().click(); await sleep(600);
     V = await page.evaluate(() => ({ modale: !!document.querySelector('[data-cpm="apertura-425-veloce"]'), voci: [...document.querySelectorAll('[data-voce425]')].map(e => e.dataset.voce425), over: document.documentElement.scrollWidth > 412 }));
     if (!ROSSO) await page.screenshot({ path: process.env.CPM_SHOT || '/tmp/apertura-425.png' });
-    await page.locator('[data-cpm="apertura-425-avvia"]').first().click(); await sleep(2500);
+    await page.locator('[data-cpm="apertura-425-avvia"]').first().click(); await attendiSalvataggio543(page, { motivo: 'apertura-425 r.21' });
     V.dopo = await page.evaluate(() => window.__CPM_CAREER.openingPending());
     V.stato = await page.evaluate(() => { const p = JSON.parse(localStorage.getItem('cpm-v3')).player; return { camp: p.campDone, maglia: p.jerseyNumSeason, pres: p.presentSeason, tono: p.seasonPledge && p.seasonPledge.tone }; });
   }

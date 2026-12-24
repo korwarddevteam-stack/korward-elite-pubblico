@@ -258,6 +258,8 @@ if(typeof window!=='undefined')window.__CPM_settori141=settoriFolla141;
    parola: {T} = toponimo/soprannome dal NOME MOSTRATO del club (ultrasToken458), {Y} = anno di fondazione (clubFoundedYear), {C} =
    iniziale del toponimo. Globali perche' l'audit del copyright (src/09) le controlla club per club senza aprire una partita. */
 const ultrasToken458=(nm)=>{const t=String(nm||"").replace(/\b(FC|AC|AS|US|SS|SC|CF|CD|SD|RC|AT|KV|BV|SV|VF[BL]|Real|Athletic|Atletico|Sporting|Racing|Club|Deportivo|United|City|Town|County|Calcio|U18)\b/gi," ").trim().split(/\s+/).filter(Boolean).sort((a,b)=>b.length-a.length)[0]||"";return t.toUpperCase();};
+/* [giro 1736 · PO-1963] i motti del bandierone che copre il settore: inventati, senza riferimenti a cori o slogan di squadre vere; li legge anche l'audit */
+const MOTTI1736=["QUESTA È CASA NOSTRA","QUI BATTE IL CUORE","VOCE CUORE COLORI","NOVANTA MINUTI DI VOCE","IN CAMPO CON VOI","OGNI PALLONE È NOSTRO"];
 const ULTRAS_POOLS458={
         it:["P|FEDELISSIMI {T}","F|GRADINATA {T}","P|FIGLI DI {T}","M|CUORE {T}","FORZA {T}","SEMPRE {T}","GENERAZIONE {Y}","M|GRUPPO {T} {Y}","F|CURVA {T} {Y}","C|{T} SIAMO NOI",
             "UN SOLO GRIDO","NOI CON VOI","UNA SOLA VOCE","I NOSTRI COLORI","DAL {Y} CON TE","FINO ALL'ULTIMO MINUTO","{T} SEMPRE CON TE","{T} NEL CUORE","F|PASSIONE {T}","F|ANIMA {T}","M|ORGOGLIO {T}","SETTORE {C} {Y}","{T} FINO ALLA FINE"],

@@ -363,3 +363,136 @@ Foto: `docs/sviluppo/esultanza-lenti-prima-dopo-412.jpg` (CPU x6, 412 px; prima 
 **Altri controlli verdi qui:** spalle-146, presentazione-225 (in tre gruppi di bracci, perché tutti insieme superano i 10 minuti) e serata-261. serata-261 al primo giro ha dato un gradino al limite all'inizio del saluto (4,3° contro una soglia di 4°); al secondo giro era verde, e anche la base ha un gradino di 3-5,6° sul suo braccio rosso.
 
 Foto: `docs/sviluppo/teste-norma-prima-dopo-412.jpg` (412 px; sotto c'è l'ingrandimento: prima la testa è più grande).
+
+## Braccia che si contorcono (giro 1580 · PO-1807, Antonio 23/12 «al movimento del braccio e relativa posizione umana, in molte scene sembrano contorcersi»)
+
+Censimento con la sonda `braccia-cens-1580.mjs`: per ogni disegno, corpo e lato la piega del gomito nel suo piano, il gomito all'indietro, il polso, le braccia dentro il proprio busto o in quello di un altro, gli scatti. Le scene: 15 montate da sole (presentazione, spogliatoio, festa, infermeria, fisio, firma, ufficio, autografi, parata, spot, ospedale, scuola, beneficenza, bordocampo, ritiro), la cerimonia di campionato e il fischio vero con lo scambio di maglia, coi corpi completi e con quelli di riserva. Nelle scene montate da sole i corpi di riserva non compaiono, perché la scena aspetta i corpi completi.
+
+Il difetto più grande era l'abbraccio dello scambio di maglia. Le mani avevano il bersaglio sulla retta del petto dell'altro, col gomito in basso, e per 2,5 s l'avambraccio destro di entrambi attraversava il busto dell'altro, a 6-8% della larghezza delle spalle dal suo asse. Correzione in `_abbraccio1025` / `_ik1025` (src/12):
+- la destra va sulla scapola sinistra dell'altro, col gomito che passa sopra la spalla;
+- la sinistra va dietro il suo fianco destro, col gomito sotto l'ascella;
+- l'omero ruota sul suo asse finché la cerniera del gomito, quella della posa della clip, non sta nel piano spalla-gomito-mano.
+
+Senza la rotazione dell'omero il gomito si piegava di lato o all'indietro (14-22 fotogrammi per braccio). Dopo la correzione la distanza minima dall'asse del busto dell'altro sale a 0,23 e non resta nessun gomito fuori dal suo piano.
+
+Guardiano unico `npm run braccia-1580`, che gioca tre partite in parallelo:
+- verde: 0 gomiti fuori dal piano, 0 braccia dentro un altro busto;
+- rosso A `__CPM_NO_G1580`: 42 fotogrammi con un braccio dentro un altro busto, minimo 0,064;
+- rosso B `__CPM_NO_G1580B`: 76 gomiti fuori dal piano.
+
+Foto `abbraccio-1580-prima-dopo-412.jpg`. Il codice è in comune con il coro dell'esultanza in partita. Verdi: abbraccio-2112, abbraccio-1279, scambio-1025, scambio-1031, maglia-868, test:logic. `esultanze-577` è rosso anche sulla base («ginocchia577: piedi su 58,4 cm»), non per le braccia.
+
+Restano da guardare:
+- con i corpi di riserva l'abbraccio viene dalla clip, non dall'IK, e il braccio entra ancora nel busto: distanza minima 0,11;
+- autografi: un corpo col gomito fuori dal piano fino a 90° verso i 12 s;
+- parata: polsi a 91-100°;
+- ritiro: due gomiti piegati all'indietro a piega bassa (22-26°).
+
+## Bambini che applaudono a polsi incrociati (giro 1581 · PO-1808)
+
+Strisce di fotogrammi di 17 scene a CPU x4 (sonda `strisce-braccia-1580.mjs`): l'unico difetto netto era l'applauso dei bambini
+in ospedale e a scuola. Causa misurata: il bimbo copia le rotazioni del pilota adulto, ma ha braccia lunghe 1,41 larghezze di
+spalle contro 0,98, quindi le mani passavano oltre il centro (2 bimbi su 3, 122-140 fotogrammi incrociati su 140). `_mani1581`
+(src/16, in coda a `_tieni1108`) riporta la mano alla posizione di lato del pilota con un IK a due ossa. Guardiano
+`npm run mani-bimbi-1581`: verde 0 incroci su 87 fotogrammi, rosso `__CPM_NO_G1581` 64 su 96. Foto
+`bimbi-applauso-1581-prima-dopo-412.jpg`. Vale solo per i bambini: gli adulti che applaudono negli autografi li segue l'altro thread.
+
+## Premiazione della coppa: l'applauso non batte (giro 1582 · PO-1809, Antonio 23/12 «festeggiamenti alla vittoria di una coppa»)
+
+Riprodotto con la premiazione forzata (Coppa Nazionale, corpi accesi, camera del gioco, sonda `coppa-strip-1582.mjs`). Chi suona
+`applauso577` (l'eroe prima del passaggio, i compagni con `ci%3===1`) resta fermo sull'ultimo fotogramma della clip: mani aperte
+all'altezza della gola, gomiti in fuori; nella clip le mani non si toccano mai (distanza minima 0,63 larghezze di spalle, alla fine
+0,79). `_applauso1582` (src/12) porta le mani con l'IK davanti al petto e le fa battere (2,2 battiti al secondo, fase diversa per
+maglia). Misura sui 4 compagni che applaudono: distanza minima 0,24-0,27, mani 0,38 sotto le spalle; rosso `__CPM_NO_G1582`
+0,76-0,77 e mani all'altezza delle spalle. Guardiano `npm run applauso-1582`. Verdi anche festa-composta, premiazione-132,
+passaggio-coppa-137 (al primo giro rosso per un campionamento vuoto dopo l'attesa di memoria, verde al secondo). Foto
+`coppa-applauso-1582-prima-dopo-412.jpg`. Restano: braccia al cielo tutte uguali coi polsi molli, presa della coppa dell'eroe,
+macchie chiare sulle maglie, altre coppe e dopo i rigori.
+
+## Premiazione della coppa: braccia al cielo tutte uguali (giro 1583 · PO-1810)
+
+Misurato con la sonda `cielo-1583.mjs` (premiazione forzata, ossa dei corpi visibili, nel riferimento del corpo): i cinque compagni con
+`cielo577` erano copie (direzioni di omero e avambraccio uguali entro 0,02), omero dritto in su e avambraccio piegato avanti e verso il
+centro di circa 33 gradi, mani aperte e molli (dita a 16 gradi). `_cielo1583` (src/12) dà a ciascuno una posa sua, scelta dal numero di
+maglia con piccole differenze: V a pugni chiusi, un pugno al cielo con l'altro braccio giu', braccia larghe a mani aperte, mani giunte
+sopra la testa. Braccia con l'IK del 1025, polso in linea con l'avambraccio, dita chiuse a pugno attorno all'asse del palmo misurato
+sulle ossa (`_mano1583`, si disfa in testa al fotogramma con `_dis1583`). Pose ferme: un primo tentativo col pugno che spingeva e
+l'applauso sopra la testa portava `festa-composta` (alzata) a 0,057 sul tetto di 0,05 (decisione PO 10/12 «fermi, al più braccia al
+cielo»). Risultato: 4 pose diverse su 5 e 2 corpi col pugno chiuso (dita 138-143 gradi); rosso `__CPM_NO_G1583` 1 posa e nessun pugno.
+Guardiano `npm run cielo-1583`. Verdi festa-composta (alzata 0,000), premiazione-132, passaggio-coppa-137; esultanze-577 rosso per le
+ginocchia come sulla base. Foto `coppa-cielo-1583-prima-dopo-412.jpg`.
+
+## Premiazione della coppa: l'eroe alza il trofeo a braccia rigide (giro 1584 · PO-1811)
+
+Misurato con `alza-1584.mjs` (Coppa Nazionale, corpi accesi, ossa del corpo visibile): con `mx-victory` gomiti a 171 gradi, braccia
+parallele (13 gradi fra gli omeri), spalle tirate su (spalla 0,17 larghezze sopra la base del collo, clavicole a 44 gradi), polsi 24 cm
+sotto i manici e 7 cm fuori dalla base. I manici non si possono raggiungere: con le braccia tese il polso arriva 0,24 u sotto, e la
+coppa non può scendere perché coprirebbe la testa (regola del volto). Quindi la coppa si tiene per la base, come si fa con le coppe
+alzate al cielo: `_alza1584` (src/12) abbassa le clavicole (a metà peso), porta i polsi con l'IK ai lati della base (sul bordo per il
+piatto di campionato), gomiti piegati e in fuori, dita chiuse attorno alla base. Dopo: polsi a 0,6 cm dal punto di presa, gomiti a
+138-143 gradi, 30 gradi fra gli omeri, spalla a 0,08. Guardiano `npm run alza-1584` (rosso `__CPM_NO_G1584`: gomiti 171). Verdi
+coppa-mani-191, premiazione-palco-191, cerimonie-192, premiazione-1186 (da solo; con tre prove in parallelo il costo in fotogrammi
+era sotto soglia). Foto `coppa-alza-1584-prima-dopo-412.jpg`.
+
+## Premiazione della coppa: la «macchia bianca» sul petto dei compagni (giro 1585 · PO-1812)
+
+Guardata da vicino (camera davanti al petto, corpi accesi) e misurata con un disegno a colori-UV (ogni pixel della maglia dice quale
+pixel della sua trama mostra): la macchia bianca bordata di scuro a metà petto sono i pixel 76-79, 151-153 della trama, cioè la scritta
+dello sponsor. Sui tre livelli del corpo (lod0/lod1/lod2, stessi UV) il davanti della maglia ha due strati: fuori (UV u 0,64-0,82,
+normali verso fuori, due pannelli con la cucitura al centro del petto) e la fodera (UV u 0,3 v 0,6, normali verso dentro, 5 mm più
+indietro). Il giro 1090 dipingeva il marchio a (310,622)/1024, che è la fodera: da fuori il marchio non si vedeva mai, e ne usciva solo
+la striscia che passa dalla cucitura (e una seconda di lato). Ora il marchio si dipinge dalla mappa del corpo (angolo attorno al busto,
+altezza, come i motivi del 061), nel fondo della squadra (una volta, non per numero), con 4x4 campioni per texel: finisce sul davanti di
+tutti e due gli strati. Misura (6 compagni): prima scritta 0,6% del petto e forma 0,34-0,41 (striscia alta e stretta); dopo 4,8-6,1% e
+forma 5,4-5,9 (scritta larga), 5 compagni su 6 (il sesto ha il braccio davanti). Rosso `__CPM_NO_G1585`. Guardiano `npm run maglie-1585`.
+Verdi sponsor-1090, kit-061, maglie-numero, nome-maglia-2112, test:logic. Limite: la trama della maglia è a 256 (scelta del 13/12), e sul
+davanti esterno la scritta è alta 5 texel: si legge, morbida. Restano: punte bianche all'orlo (i pantaloncini passano attraverso la
+maglia), puntini color pelle dove il corpo buca la maglia vicino al collo. Foto `coppa-sponsor-1585-prima-dopo-412.jpg`.
+
+## Giro 1586 · PO-1813 — punte bianche sull'orlo della maglia (premiazione coppa)
+
+**Difetto (foto di Antonio 23/12 20:12):** sull'orlo delle maglie dei compagni salivano punte bianche.
+**Causa misurata:** sono i pantaloncini. Nascosti i pantaloncini l'orlo è dritto; il disegno coi numeri dei triangoli indica
+i triangoli 299 e 304 dei pantaloncini (livello di dettaglio 2), con i vertici sui fianchi già fuori dalla maglia da fermi
+(raggio 0,160-0,167 m contro 0,155-0,166 della maglia). In più la maglia pesa per il 60-68% sulle cosce e i pantaloncini
+sul bacino: in movimento le due superfici si spostano in modo diverso.
+**Correzione:** `_orlo1586` (src/11, in `loadGLB` sul solo kit-adapter): la parte dei pantaloncini coperta dalla maglia
+(da 3 mm sotto l'orlo) prende i pesi del vertice di maglia più vicino, e quella sopra l'orlo sta almeno 12 mm dentro la
+maglia (raggio misurato con un raggio orizzontale dall'asse contro i triangoli della maglia). Sotto l'orlo nessun vertice
+si sposta (un primo tentativo che li spostava faceva strisce di pelle). Interruttore `__CPM_NO_G1586`.
+**Guardiano:** `npm run orlo-1586` — premiazione forzata, 6 compagni, camera davanti, maglia in colori-UV e pantaloncini in
+verde pieno; nella fascia del 12% più basso della maglia si contano i pixel verdi. Verde: media 0,16%, peggiore 0,38%
+(soglie 0,6% / 1,2%). Rosso `__CPM_NO_G1586`: media 2,73% (soglia ≥ 1,5%).
+**Altri verdi:** maglie-1585, kit-061, test:logic.
+**Foto:** `docs/sviluppo/coppa-orlo-1586-prima-dopo-412.jpg`.
+**Resta:** puntini color pelle di 1-3 px vicino al collo (il corpo attraversa la maglia), non toccati.
+
+## Giro 1588 · PO-1815 — lo sponsor sul petto grande e nitido in tutte le scene
+
+**Richiesta (Antonio 23/12 22:34):** «lo sponsor non si vede bene, anche negli spogliatoi ad esempio...».
+**Misurato prima:** nello spogliatoio e in partita il marchio stava nella trama della maglia a 256 px (scelta del 13/12 per la
+memoria): da vicino una macchia coi bordi sbavati, sulle fasce chiare quasi persa. Nella presentazione la maglia era a tinta
+unita, senza marchio. Le nazionali passavano da `sponsorMaglia1090` come un club e prendevano un marchio di club.
+**Correzione:**
+- `_decal1588` (src/12, dentro `kitCG489`): il marchio è uno strato a parte, una griglia di 33x9 punti appoggiata 3 mm fuori dal
+  davanti della maglia (raggio dall'asse del busto contro lo strato più esterno), con una trama sua di 512x158 condivisa per
+  marchio e colore. La memoria delle maglie resta quella a 256 px: in più c'è una trama piccola per marchio e una geometria
+  minuscola per livello di dettaglio. In partita costa un disegno in più per corpo con marchio.
+- La lettera di mezzo si spezzava: i due teli del davanti hanno ossa diverse ai lati della cucitura e in posa si accavallano
+  (provato a lisciare i pesi su 7, 11 e 25 colonne: piega sempre). Ora la toppa prende i pesi del busto sommati e ridotti alle
+  due ossa principali, uguali per tutti i punti: segue il busto come un pezzo stampato.
+- Scritta bianca su maglia scura, scura su maglia chiara, sempre col bordo in contrasto.
+- Presentazione (src/16): i corpi della serata, portiere escluso, portano lo sponsor di maglia del club.
+- Nazionale (src/06): `sponsorMaglia1090` non dà marchio a una squadra con id «-nt», id «nt» o lega «Nazionale». Interruttore
+  `__CPM_NO_G1588N`.
+- Il cambio di sponsor in carriera arriva al petto per costruzione: tutte le vie leggono `window.__CPM_EROE23.sponsor`.
+**Guardiano:** `npm run sponsor-1588`. Primo piano dal davanti, disegnato col decalco e senza; la differenza è la scritta.
+Verde: spogliatoio, presentazione e partita (casa, trasferta, portiere) con larghezza 0,52-0,55 delle spalle, centro entro 0,07,
+contrasto 89-144 su 255, bordi netti 97-100%; carriera PRIMOMARCHIO → SECONDOMARCHIO; Nazionale senza marchio. Le maglie con la
+scritta coperta (busto chinato, braccia davanti: meno dell'85% visibile) non si giudicano. Rosso `__CPM_NO_G1588` (marchio
+dipinto nella trama): nessuna scritta come strato; rosso `__CPM_NO_G1588N`: Italia, Brasile e le altre col marchio di un club.
+**Altri verdi:** sponsor-1090 (24 maglie su 24 col marchio), kit-061, maglie-numero, nome-maglia-2112, orlo-1586, test:logic 81/81.
+`maglie-1585` ora gira con `__CPM_NO_G1588`: misura la via di riserva, il marchio dipinto, che resta per i corpi senza decalco.
+**Foto:** `docs/sviluppo/sponsor-1588-prima-dopo-412.jpg`.
+**Restano da guardare:** festa e scambio di maglia (stessi corpi della partita, quindi stessa via), maglie appese nello
+spogliatoio, figurine, corpi di riserva (senza maglia CGTrader: niente marchio).

@@ -514,6 +514,13 @@ const _LR_DEFAULT={
 // ma l'utente vede solo le sigle di fantasia (le abbreviazioni correnti delle competizioni UEFA reali
 // non devono comparire in UI — audit copyright). Nomi estesi già fantasia: Korward Champions/Europa/Conference Cup.
 const EURO_SIGLA={UCL:"KCC",UEL:"KEC",UECL:"KCF"};
+/* [giro 1665, coordinatore 23/12 «nomi di squadre e coppe scritti in modi diversi … inglese»] un nome solo per coppa europea:
+   la stessa coppa si chiamava «Korward Champions Cup» in Bacheca e nel tasto Gioca e «Coppa dei Campioni» nel diario, nella fine
+   stagione e nel riepilogo (idem «Coppa Europa»/«Coppa Conference»). t1665 sceglie il testo nuovo; rosso __CPM_NO_G1665 = il vecchio. */
+function t1665(nuovo,vecchio){return(typeof window!=="undefined"&&window.__CPM_NO_G1665)?vecchio:nuovo;}
+const EURO_NOME1665={UCL:"Korward Champions Cup",UEL:"Korward Europa Cup",UECL:"Korward Conference Cup"};
+const EURO_VECCHIO1665={UCL:"Coppa dei Campioni",UEL:"Coppa Europa",UECL:"Coppa Conference"};
+function nomeEC1665(k){return t1665(EURO_NOME1665,EURO_VECCHIO1665)[k];}
 const euroSig=k=>EURO_SIGLA[k]||k||"";
 /* [7.193.0 collaudo PO «non usare acronimi ufficiali delle competizioni (es. UEL)»] le chiavi interne delle coppe
    europee restano UCL/UEL/UECL (save-compat: i trofei già salvati le contengono), ma NESSUN punto della UI deve
@@ -710,6 +717,8 @@ function TeamBadge({team,size=40}) {
    critica pesantemente») e' rimasto pescabile dopo una vittoria con gol, primo in classifica e morale
    100 — che e' esattamente lo screenshot di oggi. Un rimedio applicato a un esemplare invece che alla
    famiglia si ripresenta col nome del fratello. */
-const _criticaOk=(p)=>{try{const l=(p.matchHistory||[]).slice(-1)[0];return !!l&&((l.rating||6.5)<6.1||(!l.won&&!l.drew&&(l.rating||6.5)<6.6));}catch(_e){return false;}};
+/* [giro 1602] la critica per una brutta prestazione vuole una prestazione: usciva dopo una gara saltata per squalifica (voto vuoto =
+   6,5 e sconfitta). Ora solo se l'ultima gara ha un voto, cioe' l'hai giocata. Rosso __CPM_NO_G1602 = come prima. */
+const _criticaOk=(p)=>{try{const l=(p.matchHistory||[]).slice(-1)[0];const _g1602=!(typeof window!=="undefined"&&window.__CPM_NO_G1602);return !!l&&(!_g1602||typeof l.rating==="number")&&((l.rating||6.5)<6.1||(!l.won&&!l.drew&&(l.rating||6.5)<6.6));}catch(_e){return false;}};
 const _mktFresh=(p)=>{try{if(typeof window!=='undefined'&&window.__CPM_NO471M)return false;/* prova del rosso del guardiano (sezione I di retire-announce): rimette la famiglia mercato in pescata per chi e' appena arrivato */const _cid=p.club&&(p.club.id||p.club.n);if(!_cid)return false;const _st=(p.history||[]).filter(h=>h&&h.clubId===_cid).length;return _st<1&&(p.week||1)<19;}catch(_e){return false;}};
 const _mktOk=(p)=>p.retireAnnounced!==(p.season||1)&&!_mktFresh(p);
