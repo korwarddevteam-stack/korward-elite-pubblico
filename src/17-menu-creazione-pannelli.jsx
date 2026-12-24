@@ -2414,6 +2414,21 @@ function frenoPop1511(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G15
 function golColClub1510(p){const g=(p&&p.goals)||0;try{if(typeof window!=='undefined'&&window.__CPM_NO_G1510)return g;}catch(_e){}
   const ex=((p&&p.worldMemory)||[]).filter(m=>m&&m.type==='ex_club'&&m.season===p.season);if(!ex.length)return g;
   const u=ex[ex.length-1];return typeof u.gPrima1510==='number'?Math.max(0,g-u.gPrima1510):0;}
+/* [giro 1964 · PO-2191] gol e presenze CON UN CLUB (tributo «N volte questa maglia», «La bandiera», tifo della curva). Contavano lo
+   storico + la stagione intera in corso: nella stagione di un trasferimento (o di un prestito) entravano anche gol e presenze fatti
+   prima col club lasciato (MISURATO: firma a gennaio con 16 presenze, 30 presenze a fine stagione → «30 presenze con» il club nuovo,
+   che ne aveva viste 14). Ora la stagione in corso conta solo dalla firma (gPrima1510/mPrima1964 sulla memoria ex_club) e lo storico
+   usa la parte col club scritta a fine stagione (gClub1964/mClub1964), se c'e'. Salvataggi senza il dato: come prima.
+   Rosso __CPM_NO_G1964. */
+function _no1964(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G1964;}catch(_e){return false;}}
+function parteClub1964(p){const g=(p&&p.goals)||0,m=(p&&p.matches)||0;if(_no1964())return{g,m,d:false};
+  const ex=((p&&p.worldMemory)||[]).filter(x=>x&&x.type==='ex_club'&&x.season===p.season);if(!ex.length)return{g,m,d:false};const u=ex[ex.length-1];
+  return{g:typeof u.gPrima1510==='number'?Math.max(0,g-u.gPrima1510):g,m:typeof u.mPrima1964==='number'?Math.max(0,m-u.mPrima1964):m,d:true};}
+function colClub1964(p,cid){const hs=((p&&p.history)||[]).filter(h=>h&&h.clubId===cid);const no=_no1964();
+  let g=hs.reduce((s,h)=>s+(!no&&typeof h.gClub1964==='number'?h.gClub1964:(h.goals||0)),0),m=hs.reduce((s,h)=>s+(!no&&typeof h.mClub1964==='number'?h.mClub1964:(h.matches||0)),0);
+  if(p&&p.club&&(p.club.id||p.club.n)===cid){const c=parteClub1964(p);g+=c.g;m+=c.m;}return{g,m,s:hs.length};}
+/* [giro 1964] campi dello storico: la parte di stagione col club di fine stagione, solo se la stagione ha avuto un cambio di club */
+function storico1964(p){const c=parteClub1964(p);return c.d?{gClub1964:c.g,mClub1964:c.m}:{};}
 function fuoriCT1485(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1485)return true;
   return (p&&p.ovr||70)<(NAT_CALL_LEVEL_1485[p&&p.nation]||72)-8;}
 /* [giro 1961 · PO-2188] COGNOMI UNICI NELLA CLASSIFICA MARCATORI. Quindici cognomi per diciassette club: due «Schmidt» o «Costa»
@@ -4053,7 +4068,7 @@ function deriveStances(p){try{
   const tr=p.coachTrust||70;const mister=tr>=85?"esempio":tr<50?"freddo":"neutro";
   let curva=null;
   if((p.standings||[]).length){const fl=(p.fanLegend||[]).find(f=>f&&f.clubId===cid);const seasons=(fl&&fl.seasons)||0;
-    const clubGoals=(p.history||[]).filter(h=>h&&h.clubId===cid).reduce((s,h)=>s+(h.goals||0),0)+(p.goals||0);
+    const clubGoals=colClub1964(p,cid).g;/* [giro 1964] solo i gol col club */
     /* [giro 1916b] stessi trofei di club di curvaView (src/18), scelta di Antonio 24/12: senza, il cambio di clima e la scheda Club
        davano due fasce diverse. Rosso __CPM_NO_G1916 come curvaView. */
     const _tr=(typeof window!=="undefined"&&window.__CPM_NO_G1916)?0:(p.trophies||[]).filter(t=>t&&!t.isNational&&t.type!=="int"&&(t.club===(p.club&&p.club.n)||t.club===cid)).length;

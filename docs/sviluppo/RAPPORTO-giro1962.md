@@ -30,3 +30,24 @@ stagione intera.
 salvataggio vecchio come prima). Rosso `__CPM_NO_G1963`: con 6 presenze vere resti al club del prestito.
 
 **Controlli:** testi-1963, testi-1923, prestito-91, career-invariants, save-compat verdi.
+
+# Giro 1964 (PO-2191) — gol e presenze «con questa maglia» dopo un trasferimento
+
+**Difetto (riprodotto).** Tributo «50 volte questa maglia», «La bandiera» e tifo della curva contavano storico + stagione INTERA:
+nella stagione di un trasferimento entravano anche gol e presenze col club lasciato. Firma a gennaio con 16 presenze, 52 a fine
+stagione: il capitolo «50 volte questa maglia» partiva con 36 presenze vere col club nuovo. Lo storico scriveva tutta la stagione
+sul club di fine stagione, quindi l'errore restava anche negli anni dopo.
+
+**Correzione** (src/17 `colClub1964`/`parteClub1964`/`storico1964`, src/18): alla firma la memoria ex_club ricorda anche le
+presenze (`mPrima1964`); la stagione in corso conta dalla firma; a fine stagione lo storico porta `gClub1964`/`mClub1964` (solo se
+la stagione ha avuto un cambio di club) e le conte per club li usano. La riga della stagione nel Profilo resta con i numeri della
+stagione intera. Salvataggi senza il dato: come prima.
+
+**Guardiano** `npm run testi-1964` (firma col tasto, A conta 8/14 non 18/30, B niente tributo a 36 presenze col club, C storico e
+stagione dopo). Rosso `__CPM_NO_G1964`.
+
+**Controlli:** testi-1964, testi-1916, testi-1782, testi-1785, testi-1510, testi-1480, career-invariants, save-compat, test:logic verdi.
+
+**Fine stagione, carriere giocate** (sonda misura-racconti-1480, 3 stagioni: Lega A con retrocessione e promozione, estero dalla
+stagione 2): somma dello storico = totali di carriera (gol, assist, presenze) in tutte e tre; record = stagione migliore chiusa;
+trofei col club giusto. Niente da correggere. Il trasferimento a gennaio della sonda (TRASF_W 20/22) non scatta: da guardare.

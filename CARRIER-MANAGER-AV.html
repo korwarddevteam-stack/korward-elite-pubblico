@@ -76504,6 +76504,21 @@ function frenoPop1511(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G15
 function golColClub1510(p){const g=(p&&p.goals)||0;try{if(typeof window!=='undefined'&&window.__CPM_NO_G1510)return g;}catch(_e){}
   const ex=((p&&p.worldMemory)||[]).filter(m=>m&&m.type==='ex_club'&&m.season===p.season);if(!ex.length)return g;
   const u=ex[ex.length-1];return typeof u.gPrima1510==='number'?Math.max(0,g-u.gPrima1510):0;}
+/* [giro 1964 · PO-2191] gol e presenze CON UN CLUB (tributo «N volte questa maglia», «La bandiera», tifo della curva). Contavano lo
+   storico + la stagione intera in corso: nella stagione di un trasferimento (o di un prestito) entravano anche gol e presenze fatti
+   prima col club lasciato (MISURATO: firma a gennaio con 16 presenze, 30 presenze a fine stagione → «30 presenze con» il club nuovo,
+   che ne aveva viste 14). Ora la stagione in corso conta solo dalla firma (gPrima1510/mPrima1964 sulla memoria ex_club) e lo storico
+   usa la parte col club scritta a fine stagione (gClub1964/mClub1964), se c'e'. Salvataggi senza il dato: come prima.
+   Rosso __CPM_NO_G1964. */
+function _no1964(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G1964;}catch(_e){return false;}}
+function parteClub1964(p){const g=(p&&p.goals)||0,m=(p&&p.matches)||0;if(_no1964())return{g,m,d:false};
+  const ex=((p&&p.worldMemory)||[]).filter(x=>x&&x.type==='ex_club'&&x.season===p.season);if(!ex.length)return{g,m,d:false};const u=ex[ex.length-1];
+  return{g:typeof u.gPrima1510==='number'?Math.max(0,g-u.gPrima1510):g,m:typeof u.mPrima1964==='number'?Math.max(0,m-u.mPrima1964):m,d:true};}
+function colClub1964(p,cid){const hs=((p&&p.history)||[]).filter(h=>h&&h.clubId===cid);const no=_no1964();
+  let g=hs.reduce((s,h)=>s+(!no&&typeof h.gClub1964==='number'?h.gClub1964:(h.goals||0)),0),m=hs.reduce((s,h)=>s+(!no&&typeof h.mClub1964==='number'?h.mClub1964:(h.matches||0)),0);
+  if(p&&p.club&&(p.club.id||p.club.n)===cid){const c=parteClub1964(p);g+=c.g;m+=c.m;}return{g,m,s:hs.length};}
+/* [giro 1964] campi dello storico: la parte di stagione col club di fine stagione, solo se la stagione ha avuto un cambio di club */
+function storico1964(p){const c=parteClub1964(p);return c.d?{gClub1964:c.g,mClub1964:c.m}:{};}
 function fuoriCT1485(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1485)return true;
   return (p&&p.ovr||70)<(NAT_CALL_LEVEL_1485[p&&p.nation]||72)-8;}
 /* [giro 1961 · PO-2188] COGNOMI UNICI NELLA CLASSIFICA MARCATORI. Quindici cognomi per diciassette club: due «Schmidt» o «Costa»
@@ -78143,7 +78158,7 @@ function deriveStances(p){try{
   const tr=p.coachTrust||70;const mister=tr>=85?"esempio":tr<50?"freddo":"neutro";
   let curva=null;
   if((p.standings||[]).length){const fl=(p.fanLegend||[]).find(f=>f&&f.clubId===cid);const seasons=(fl&&fl.seasons)||0;
-    const clubGoals=(p.history||[]).filter(h=>h&&h.clubId===cid).reduce((s,h)=>s+(h.goals||0),0)+(p.goals||0);
+    const clubGoals=colClub1964(p,cid).g;/* [giro 1964] solo i gol col club */
     /* [giro 1916b] stessi trofei di club di curvaView (src/18), scelta di Antonio 24/12: senza, il cambio di clima e la scheda Club
        davano due fasce diverse. Rosso __CPM_NO_G1916 come curvaView. */
     const _tr=(typeof window!=="undefined"&&window.__CPM_NO_G1916)?0:(p.trophies||[]).filter(t=>t&&!t.isNational&&t.type!=="int"&&(t.club===(p.club&&p.club.n)||t.club===cid)).length;
@@ -83120,7 +83135,7 @@ const getThisWeekMatchday=()=>{
     const cid=p.club.id||p.club.n;
     const fl=(p.fanLegend||[]).find(f=>f&&f.clubId===cid);
     const seasons=(fl&&fl.seasons)||0;
-    const clubGoals=(p.history||[]).filter(h=>h&&h.clubId===cid).reduce((s,h)=>s+(h.goals||0),0)+(p.goals||0);
+    const clubGoals=colClub1964(p,cid).g;/* [giro 1964] solo i gol col club */
     /* [giro 1916 · PO-2143] SCELTA DI ANTONIO (scheda 24/12 10:56 Roma, «+5 per ogni trofeo col club»): +5 per ogni trofeo vinto CON
        QUESTO club (campionato, coppa, coppe europee); la Nazionale (Mondiale, Europeo, Coppa delle Nazioni) resta fuori. MISURATO: un
        campione di Liga col club restava «Beniamino» a 58. Interruttore window.__CPM_NO_G1916 = come prima. */
@@ -83242,14 +83257,14 @@ const getThisWeekMatchday=()=>{
       //   il club ti celebra. Chiave per club+soglia (una volta nella carriera, non per stagione). —
       const _cid=p.club?.id;
       if(_cid){
-        const _clubApps=(p.history||[]).filter(h=>h&&h.clubId===_cid).reduce((s,h)=>s+(h.matches||0),0)+(p.matches||0);
+        const _clubApps=colClub1964(p,_cid).m;/* [giro 1964] solo le presenze col club */
         const _thr=[300,200,100,50].find(t=>_clubApps>=t&&_clubApps<t+6&&!seen["trib"+t+"_"+_cid]);/* [7.164.0 M6] finestra +3→+6: il tributo non si perde più se la settimana era occupata da un altro capitolo */
         /* [giro 1785 · PO-2012] «200 volte questa maglia: il capitano ti consegna una maglia celebrativa» — MISURATO (carriera vera, S5 W34)
            con l'eroe capitano dalla prima settimana. Se la fascia e' tua, la maglia te la consegna il presidente. Rosso window.__CPM_NO_G1785. */
         if(_thr)return{key:"trib"+_thr+"_"+_cid,e:"🎖️",title:`${_thr} volte questa maglia`,body:`${_clubApps} presenze con ${p.club?.n||"il club"}: prima del fischio d'inizio ${(p.isCaptain&&!(typeof window!=="undefined"&&window.__CPM_NO_G1785))?"il presidente scende in campo e ti consegna una maglia celebrativa":"il capitano ti consegna una maglia celebrativa"}, lo stadio in piedi. ${_thr>=200?"Sei parte della storia di questo club.":"La strada per diventare bandiera passa da notti così."}`,fx:{morale:4,popularity:3}};
         // — ARCO «LA BANDIERA» (militanza pluriennale + gol REALI col club) — una volta per club —
         const _clubSeasons=(p.history||[]).filter(h=>h&&h.clubId===_cid).length+1;
-        const _clubGoals=(p.history||[]).filter(h=>h&&h.clubId===_cid).reduce((s,h)=>s+(h.goals||0),0)+(p.goals||0);
+        const _clubGoals=colClub1964(p,_cid).g;/* [giro 1964] */
         if(_clubSeasons>=5&&_clubGoals>=60&&!seen["legend_"+_cid])return{key:"legend_"+_cid,e:"🏴",title:"La bandiera",body:`${_clubSeasons} stagioni e ${_clubGoals} gol con ${p.club?.n||"il club"}: la curva ha esposto uno striscione col tuo nome — «Uno di noi». In città i bambini portano il tuo numero sulla schiena. Sei diventato la bandiera.`,fx:{popularity:6,morale:5}};
       }
       // — [7.22.0 IL GOL NUMERO 100 — backlog favola] traguardi dei gol di CARRIERA (100/200/300, chiave
@@ -84822,7 +84837,7 @@ const getThisWeekMatchday=()=>{
       // Save history + trophies into player state now
       setPlayer(p=>{
         if((p.seasonClosedAt||0)===(p.season||1))return p;// [6.74.0 QA-4] idempotenza: reload sulla schermata premi → il blocco NON si riesegue (prima: trofeo campione duplicato, palloni d'oro doppi, morale/popolarità premi 2×, history duplicata, rivale invecchiato 2×)
-        const hist={season:p.season,club:p.club?.name||p.club?.n,clubId:p.club?.id,goals:p.goals,assists:p.assists,matches:p.matches,ovr:p.ovr,league:p.club?.lg,leagueGoals:(typeof leagueGoalsOf==="function"?leagueGoalsOf(p):(p.goals||0))};/* [7.262.0] il campo leagueGoals del 7.261.0 era finito SOLO su prevHist (rollover) — ma sul percorso pro prevHist NON viene mai pushato (24612 salta se la stagione e' gia' archiviata, e la chiusura qui sotto l'ha appena archiviata con `hist`): il fix delle ASPETTATIVE era di fatto inerte. Ora il campo sta sul writer che atterra davvero *//* [6.74.0 QA-16] +league: la Hall of Fame confrontava con la prima lega del DB perché l'entry non salvava la lega */
+        const hist={season:p.season,club:p.club?.name||p.club?.n,clubId:p.club?.id,goals:p.goals,assists:p.assists,matches:p.matches,ovr:p.ovr,league:p.club?.lg,...storico1964(p),/* [giro 1964] */leagueGoals:(typeof leagueGoalsOf==="function"?leagueGoalsOf(p):(p.goals||0))};/* [7.262.0] il campo leagueGoals del 7.261.0 era finito SOLO su prevHist (rollover) — ma sul percorso pro prevHist NON viene mai pushato (24612 salta se la stagione e' gia' archiviata, e la chiusura qui sotto l'ha appena archiviata con `hist`): il fix delle ASPETTATIVE era di fatto inerte. Ora il campo sta sul writer che atterra davvero *//* [6.74.0 QA-16] +league: la Hall of Fame confrontava con la prima lega del DB perché l'entry non salvava la lega */
         const newTrophies=trofeiSvinc1353(p,isChampion?[...(p.trophies||[]),{season:p.season,club:p.club?.n||p.club?.name,league:p.club?.lg}]:(p.trophies||[]),p.season);/* [giro 1353] da svincolato tutta la stagione: nessun trofeo del club */
         // worldMemory: record gol stagione
         let newMem=[...(p.worldMemory||[])];
@@ -85376,7 +85391,7 @@ const getThisWeekMatchday=()=>{
   };
 
   const doRetire=()=>{
-    const hist={season:player.season,club:player.club?.n||player.club?.name,clubId:player.club?.id,goals:player.goals,assists:player.assists,matches:player.matches,ovr:player.ovr,league:player.club?.lg,leagueGoals:(typeof leagueGoalsOf==="function"?leagueGoalsOf(player):(player.goals||0))};/* [7.262.0] stesso campo su tutti i writer di storico */
+    const hist={season:player.season,club:player.club?.n||player.club?.name,clubId:player.club?.id,goals:player.goals,assists:player.assists,matches:player.matches,ovr:player.ovr,league:player.club?.lg,...storico1964(player),/* [giro 1964] */leagueGoals:(typeof leagueGoalsOf==="function"?leagueGoalsOf(player):(player.goals||0))};/* [7.262.0] stesso campo su tutti i writer di storico */
     const updPlayer={...player,history:((player.history||[]).some(h=>h.season===player.season)?(player.history||[]):[...(player.history||[]),hist]).slice(-50),trophies:player.trophies||[]};/* [6.74.0 QA-4] la stagione era già stata chiusa (e pushata) dal blocco premi → niente terza copia al ritiro */
     /* [giro 373 PO-463] la sfida si valutava solo al passaggio di stagione, e il ritiro (addio annunciato, 40 anni, «Ritirati») esce
        PRIMA di quel controllo: «Sempreverde» non si completava mai a chi chiudeva la carriera a 34 anni giocati. Al ritiro la sfida
@@ -86549,7 +86564,7 @@ const getThisWeekMatchday=()=>{
         }else if(_g950&&_updCup7&&_updCup7.champion&&p.club){_updCup7={..._updCup7,club:p.club.id||_updCup7.club||""};}
       }
       // worldMemory: record old club as ex-club when transferring away
-      const oldClubMem=p.club&&(p.proStatus==="pro")?[...(p.worldMemory||[]),{type:"ex_club",clubId:p.club.id,club:p.club.n,season:p.season,lg:p.club.lg,gPrima1510:p.goals||0}/* [giro 1510] gol della stagione segnati fin qui, col club che lasci */].slice(-40):(p.worldMemory||[]);
+      const oldClubMem=p.club&&(p.proStatus==="pro")?[...(p.worldMemory||[]),{type:"ex_club",clubId:p.club.id,club:p.club.n,season:p.season,lg:p.club.lg,gPrima1510:p.goals||0,mPrima1964:p.matches||0}/* [giro 1510, 1964 presenze] */ /* [giro 1510] gol della stagione segnati fin qui, col club che lasci */].slice(-40):(p.worldMemory||[]);
       // Generate rival if becoming pro for first time
       const needsRival=!p.rival&&p.proStatus!=="pro";
       const newRival=needsRival?generateRival({...p,club:newClub,proStatus:"pro"}):p.rival;

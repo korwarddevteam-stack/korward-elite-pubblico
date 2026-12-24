@@ -4912,7 +4912,7 @@ const getThisWeekMatchday=()=>{
     const cid=p.club.id||p.club.n;
     const fl=(p.fanLegend||[]).find(f=>f&&f.clubId===cid);
     const seasons=(fl&&fl.seasons)||0;
-    const clubGoals=(p.history||[]).filter(h=>h&&h.clubId===cid).reduce((s,h)=>s+(h.goals||0),0)+(p.goals||0);
+    const clubGoals=colClub1964(p,cid).g;/* [giro 1964] solo i gol col club */
     /* [giro 1916 · PO-2143] SCELTA DI ANTONIO (scheda 24/12 10:56 Roma, «+5 per ogni trofeo col club»): +5 per ogni trofeo vinto CON
        QUESTO club (campionato, coppa, coppe europee); la Nazionale (Mondiale, Europeo, Coppa delle Nazioni) resta fuori. MISURATO: un
        campione di Liga col club restava «Beniamino» a 58. Interruttore window.__CPM_NO_G1916 = come prima. */
@@ -5034,14 +5034,14 @@ const getThisWeekMatchday=()=>{
       //   il club ti celebra. Chiave per club+soglia (una volta nella carriera, non per stagione). —
       const _cid=p.club?.id;
       if(_cid){
-        const _clubApps=(p.history||[]).filter(h=>h&&h.clubId===_cid).reduce((s,h)=>s+(h.matches||0),0)+(p.matches||0);
+        const _clubApps=colClub1964(p,_cid).m;/* [giro 1964] solo le presenze col club */
         const _thr=[300,200,100,50].find(t=>_clubApps>=t&&_clubApps<t+6&&!seen["trib"+t+"_"+_cid]);/* [7.164.0 M6] finestra +3→+6: il tributo non si perde più se la settimana era occupata da un altro capitolo */
         /* [giro 1785 · PO-2012] «200 volte questa maglia: il capitano ti consegna una maglia celebrativa» — MISURATO (carriera vera, S5 W34)
            con l'eroe capitano dalla prima settimana. Se la fascia e' tua, la maglia te la consegna il presidente. Rosso window.__CPM_NO_G1785. */
         if(_thr)return{key:"trib"+_thr+"_"+_cid,e:"🎖️",title:`${_thr} volte questa maglia`,body:`${_clubApps} presenze con ${p.club?.n||"il club"}: prima del fischio d'inizio ${(p.isCaptain&&!(typeof window!=="undefined"&&window.__CPM_NO_G1785))?"il presidente scende in campo e ti consegna una maglia celebrativa":"il capitano ti consegna una maglia celebrativa"}, lo stadio in piedi. ${_thr>=200?"Sei parte della storia di questo club.":"La strada per diventare bandiera passa da notti così."}`,fx:{morale:4,popularity:3}};
         // — ARCO «LA BANDIERA» (militanza pluriennale + gol REALI col club) — una volta per club —
         const _clubSeasons=(p.history||[]).filter(h=>h&&h.clubId===_cid).length+1;
-        const _clubGoals=(p.history||[]).filter(h=>h&&h.clubId===_cid).reduce((s,h)=>s+(h.goals||0),0)+(p.goals||0);
+        const _clubGoals=colClub1964(p,_cid).g;/* [giro 1964] */
         if(_clubSeasons>=5&&_clubGoals>=60&&!seen["legend_"+_cid])return{key:"legend_"+_cid,e:"🏴",title:"La bandiera",body:`${_clubSeasons} stagioni e ${_clubGoals} gol con ${p.club?.n||"il club"}: la curva ha esposto uno striscione col tuo nome — «Uno di noi». In città i bambini portano il tuo numero sulla schiena. Sei diventato la bandiera.`,fx:{popularity:6,morale:5}};
       }
       // — [7.22.0 IL GOL NUMERO 100 — backlog favola] traguardi dei gol di CARRIERA (100/200/300, chiave
@@ -6614,7 +6614,7 @@ const getThisWeekMatchday=()=>{
       // Save history + trophies into player state now
       setPlayer(p=>{
         if((p.seasonClosedAt||0)===(p.season||1))return p;// [6.74.0 QA-4] idempotenza: reload sulla schermata premi → il blocco NON si riesegue (prima: trofeo campione duplicato, palloni d'oro doppi, morale/popolarità premi 2×, history duplicata, rivale invecchiato 2×)
-        const hist={season:p.season,club:p.club?.name||p.club?.n,clubId:p.club?.id,goals:p.goals,assists:p.assists,matches:p.matches,ovr:p.ovr,league:p.club?.lg,leagueGoals:(typeof leagueGoalsOf==="function"?leagueGoalsOf(p):(p.goals||0))};/* [7.262.0] il campo leagueGoals del 7.261.0 era finito SOLO su prevHist (rollover) — ma sul percorso pro prevHist NON viene mai pushato (24612 salta se la stagione e' gia' archiviata, e la chiusura qui sotto l'ha appena archiviata con `hist`): il fix delle ASPETTATIVE era di fatto inerte. Ora il campo sta sul writer che atterra davvero *//* [6.74.0 QA-16] +league: la Hall of Fame confrontava con la prima lega del DB perché l'entry non salvava la lega */
+        const hist={season:p.season,club:p.club?.name||p.club?.n,clubId:p.club?.id,goals:p.goals,assists:p.assists,matches:p.matches,ovr:p.ovr,league:p.club?.lg,...storico1964(p),/* [giro 1964] */leagueGoals:(typeof leagueGoalsOf==="function"?leagueGoalsOf(p):(p.goals||0))};/* [7.262.0] il campo leagueGoals del 7.261.0 era finito SOLO su prevHist (rollover) — ma sul percorso pro prevHist NON viene mai pushato (24612 salta se la stagione e' gia' archiviata, e la chiusura qui sotto l'ha appena archiviata con `hist`): il fix delle ASPETTATIVE era di fatto inerte. Ora il campo sta sul writer che atterra davvero *//* [6.74.0 QA-16] +league: la Hall of Fame confrontava con la prima lega del DB perché l'entry non salvava la lega */
         const newTrophies=trofeiSvinc1353(p,isChampion?[...(p.trophies||[]),{season:p.season,club:p.club?.n||p.club?.name,league:p.club?.lg}]:(p.trophies||[]),p.season);/* [giro 1353] da svincolato tutta la stagione: nessun trofeo del club */
         // worldMemory: record gol stagione
         let newMem=[...(p.worldMemory||[])];
@@ -7168,7 +7168,7 @@ const getThisWeekMatchday=()=>{
   };
 
   const doRetire=()=>{
-    const hist={season:player.season,club:player.club?.n||player.club?.name,clubId:player.club?.id,goals:player.goals,assists:player.assists,matches:player.matches,ovr:player.ovr,league:player.club?.lg,leagueGoals:(typeof leagueGoalsOf==="function"?leagueGoalsOf(player):(player.goals||0))};/* [7.262.0] stesso campo su tutti i writer di storico */
+    const hist={season:player.season,club:player.club?.n||player.club?.name,clubId:player.club?.id,goals:player.goals,assists:player.assists,matches:player.matches,ovr:player.ovr,league:player.club?.lg,...storico1964(player),/* [giro 1964] */leagueGoals:(typeof leagueGoalsOf==="function"?leagueGoalsOf(player):(player.goals||0))};/* [7.262.0] stesso campo su tutti i writer di storico */
     const updPlayer={...player,history:((player.history||[]).some(h=>h.season===player.season)?(player.history||[]):[...(player.history||[]),hist]).slice(-50),trophies:player.trophies||[]};/* [6.74.0 QA-4] la stagione era già stata chiusa (e pushata) dal blocco premi → niente terza copia al ritiro */
     /* [giro 373 PO-463] la sfida si valutava solo al passaggio di stagione, e il ritiro (addio annunciato, 40 anni, «Ritirati») esce
        PRIMA di quel controllo: «Sempreverde» non si completava mai a chi chiudeva la carriera a 34 anni giocati. Al ritiro la sfida
@@ -8341,7 +8341,7 @@ const getThisWeekMatchday=()=>{
         }else if(_g950&&_updCup7&&_updCup7.champion&&p.club){_updCup7={..._updCup7,club:p.club.id||_updCup7.club||""};}
       }
       // worldMemory: record old club as ex-club when transferring away
-      const oldClubMem=p.club&&(p.proStatus==="pro")?[...(p.worldMemory||[]),{type:"ex_club",clubId:p.club.id,club:p.club.n,season:p.season,lg:p.club.lg,gPrima1510:p.goals||0}/* [giro 1510] gol della stagione segnati fin qui, col club che lasci */].slice(-40):(p.worldMemory||[]);
+      const oldClubMem=p.club&&(p.proStatus==="pro")?[...(p.worldMemory||[]),{type:"ex_club",clubId:p.club.id,club:p.club.n,season:p.season,lg:p.club.lg,gPrima1510:p.goals||0,mPrima1964:p.matches||0}/* [giro 1510, 1964 presenze] */ /* [giro 1510] gol della stagione segnati fin qui, col club che lasci */].slice(-40):(p.worldMemory||[]);
       // Generate rival if becoming pro for first time
       const needsRival=!p.rival&&p.proStatus!=="pro";
       const newRival=needsRival?generateRival({...p,club:newClub,proStatus:"pro"}):p.rival;
