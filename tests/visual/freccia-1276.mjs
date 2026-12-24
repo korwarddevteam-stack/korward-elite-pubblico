@@ -5,6 +5,7 @@
    Gira misura-710 con le parate PROVOCATE (CPM_PARATA=1, corpi accesi, semi 1234 e 99) e legge il testimone __CPM_HM1276
    (fotogrammi con lo zoom che pesa oltre 0,15 · quanti con la freccia accesa).
      verde: almeno 10 fotogrammi di zoom, 0 con la freccia accesa;   rosso (__CPM_NO_G1276): almeno 10 fotogrammi di zoom, tutti con la freccia.
+   [giro 1807] lo stacco sul compagno e' spento nei due bracci: li' la parata si vede dalla sua camera (freccia spenta dal 1807 stesso, compagno-1807) e lo zoom 948 non parte.
    Uso: node freccia-1276.mjs [CPM_ARMI=verde,rosso] */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ const ARMI = (process.env.CPM_ARMI || 'verde,rosso').split(',');
 const g = [];
 for (const arm of ARMI) {
   const js = `/tmp/freccia-1276-${arm}-${process.pid}.json`;
-  const env = { ...process.env, CPM_PARATA: '1', CPM_GLB: '1', CPM_JSON: js, CPM_SEMI: process.env.CPM_SEMI || '1234,99', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G1276' : '' };
+  const env = { ...process.env, CPM_PARATA: '1', CPM_GLB: '1', CPM_JSON: js, CPM_SEMI: process.env.CPM_SEMI || '1234,99', CPM_FLAG: '__CPM_NO_G1807' + (arm === 'rosso' ? ',__CPM_NO_G1276' : '') };
   const r = spawnSync(process.execPath, [new URL('./misura-710.mjs', import.meta.url).pathname], { env, encoding: 'utf8', maxBuffer: 64 << 20 });
   let out = null; try { out = JSON.parse(fs.readFileSync(js, 'utf8')); fs.unlinkSync(js); } catch (e) {}
   if (!out) { g.push(arm + ': sonda senza dati (uscita ' + r.status + ') ' + String(r.stderr || '').slice(-300)); continue; }

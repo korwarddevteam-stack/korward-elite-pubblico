@@ -16,12 +16,16 @@
    normale vicina ~450-500.
    VERDE: almeno un cambio giudicato, picco massimo <= 2,5 e velocita' <= 1300. ROSSO (__CPM_NO_G1591): picco >= 4 e velocita' >= 1800. Senza cambi = non giudicato
    = rosso. Esce 0 solo con verde verde E rosso rosso.
-   USO: CPM_CHROME=/opt/pw-browsers/chromium node scatto-1591.mjs   (CPM_SOLO_VERDE=1 / CPM_SOLO_ROSSO=1) */
+   USO: CPM_CHROME=/opt/pw-browsers/chromium node scatto-1591.mjs   (CPM_SOLO_VERDE=1 / CPM_SOLO_ROSSO=1)
+   [giro 1694 · PO-1921] RIPARATO: il seme 123 non da' piu' il tiro seguito dal disappunto nei primi highlight e il braccio rosso finiva
+   a picco 3,91 (sotto 4): il guardiano usciva rosso sul treno. Ora al banco, una pagina per braccio: le scene CPM_SCENE (gi:azione:esito,
+   default gi0 «Tiro angolato» fallito, gi8 «Tiro di potenza» fallito, di nuovo gi0) danno il cambio kick → miss sull'eroe; stessa misura
+   di prima. Misurato: verde picco 0,57 e 1113 gradi/s, rosso 4,83 e 2706. Durata ~2 minuti. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
-const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
+const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
-const SEMI = (process.env.CPM_SEMI || '123').split(',').map(Number), MAXHL = +(process.env.CPM_MAXHL || 2);
+const SEMI = [0], SCENE = (process.env.CPM_SCENE || '0:0:fail,8:0:fail,0:0:fail').split(',').map(x => x.split(':').map((v, i) => i < 2 ? +v : v));
 const srv = await startServer(); const b = await launchBrowser();
 
 async function gioca(sd, rosso) {
@@ -44,25 +48,19 @@ async function gioca(sd, rosso) {
         if (T - pend.T >= 0.45) { W.cambi.push(pend); pend = null; } }
       const nAct = a._gAct || null; if (nAct !== act) { if (act && gn && a._gName && (a._gw || 0) > 0.5) { if (pend) W.cambi.push(pend); pend = { da: gn, a: a._gName, j: +j.toFixed(1), prima: +lastJ.toFixed(1), T, seq: [Math.round(j)], vel: dT > 0.005 ? Math.round(j / dT) : 0 }; }; act = nAct; }
       gn = a._gName || null; lastJ = j; } catch (e) { W.err = String(e && e.message || e); } };
-    requestAnimationFrame(giro); localStorage.setItem('cpm-match-speed', '1');
-    if (!sessionStorage.getItem('__p1591')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p1591', '1'); } }, [sv, rosso]);
-  await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
-  await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 60000 }); await sleep(1200);
-  try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
-  await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 20000 }); await sleep(1500);
-  try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
-  await page.evaluate(() => window.__CPM_CAREER.playMatch());
-  await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 90000 }).catch(() => {});
-  await page.evaluate(([s]) => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: s, policy: 'shot', tickMs: 150 }), [sd]);
-  const t0 = Date.now(); let hl = 0, prev = '', W = {};
-  while (Date.now() - t0 < 420000) {
-    let ph = ''; try { ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()); W = await page.evaluate(() => window.__CPM_G1591 || {}); } catch (e) { break; }
-    if (ph === 'ended' || ph === 'ceremony') break;
-    if (ph && ph.startsWith('hl_') && !prev.startsWith('hl_')) { hl++; if (hl > MAXHL) break; }
-    prev = ph || ''; await sleep(400);
-  }
+    requestAnimationFrame(giro); }, [sv, rosso]);
+  await openMatch(page, srv.address().port); await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 90000 }).catch(() => {}); await sleep(600);
+  const scena = () => page.evaluate(() => window.__CPM_SCENET || 0).catch(() => 0); let hl = 0, W = {};
+  for (const [gi, ak, es] of SCENE) { hl++;
+    await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi).catch(() => {});
+    { const s0 = await scena(), t0 = Date.now(); while (Date.now() - t0 < 20000 && (await scena()) - s0 < 1.6) await sleep(80); }
+    await page.mouse.click(206, 560).catch(() => {});
+    await page.evaluate(e => { window.__CPM_FORCE_OUTCOME = e; }, es);
+    await page.evaluate(k => window.__CPM_RESOLVE(k), ak).catch(() => {});
+    { const c0 = await scena(), t0 = Date.now(); while ((await scena()) - c0 < 4.5 && Date.now() - t0 < 120000) await sleep(150); } }
+  W = await page.evaluate(() => window.__CPM_G1591 || {}).catch(() => ({}));
   await ctx.close().catch(() => {});
-  return { sd, hl: Math.min(hl, MAXHL), W, errori };
+  return { sd, hl, W, errori };
 }
 function braccio(rosso) { return (async () => { const cambi = []; let hl = 0, err = 0; for (const sd of SEMI) { const r = await gioca(sd, rosso); hl += r.hl; err += r.errori.length;
   cambi.push(...(r.W.cambi || [])); if (r.W.err) console.log('errore sonda', r.W.err); }
