@@ -922,7 +922,7 @@ function _ossaMano1711(root,lato){const u=root.userData,K='m1711'+lato;let M=u[K
 let _w1711=null;
 /* la mano di «lato» impugna un tubo: G punto sull'asse, A verso indice->mignolo lungo il tubo, N verso in cui guarda il palmo (verso il tubo), r raggio;
    piatto: il tubo e' il bordo di un disco, le dita stanno distese dietro e il pollice davanti */
-function _impugna1711(root,lato,G,A,N,r,w,polo,key,piatto){try{const T=THREE,B=_braccio1025(root,lato),M=_ossaMano1711(root,lato);if(!B||!M||!(w>0))return 0;
+function _impugna1711(root,lato,G,A,N,r,w,polo,key,piatto,curva){try{const T=THREE,B=_braccio1025(root,lato),M=_ossaMano1711(root,lato);if(!B||!M||!(w>0))return 0;
   const W=_w1711||(_w1711={D:new T.Vector3(),n:new T.Vector3(),o:new T.Vector3(),t:new T.Vector3(),h:new T.Vector3(),a:new T.Vector3(),b:new T.Vector3(),c:new T.Vector3(),e:new T.Vector3(),g:new T.Vector3(),m1:new T.Matrix4(),m2:new T.Matrix4(),qh:new T.Quaternion(),q:new T.Quaternion(),pw:new T.Quaternion(),qs:new T.Quaternion()});
   W.n.copy(N).addScaledVector(A,-N.dot(A)).normalize();W.D.crossVectors(W.n,A).multiplyScalar(M.s).normalize();
   W.m1.makeBasis(A,W.n,W.D);W.m2.makeBasis(M.a,M.n,M.d);if(W.m2.determinant()<0||W.m1.determinant()<0){W.m1.makeBasis(W.n,A,W.D);W.m2.makeBasis(M.n,M.a,M.d);}
@@ -948,13 +948,16 @@ function _impugna1711(root,lato,G,A,N,r,w,polo,key,piatto){try{const T=THREE,B=_
       f._p=(f[2].children.find(c=>c.isBone)?f[2].children.find(c=>c.isBone).getWorldPosition(new T.Vector3()).sub(p1):p1.clone().sub(p0).multiplyScalar(0.85)).applyQuaternion(W.pw);void l;
       if(!pol){/* prima distese: ogni falange in linea con la mano, poi si piegano fino al contatto */
         for(let i=0;i<3;i++){f[i].getWorldPosition(p0);punta(f,i,p1);p1.sub(p0);p1.addScaledVector(ax,-p1.dot(ax)*0.8).normalize();W.q.setFromUnitVectors(p1,dd);f[i].getWorldQuaternion(W.pw).normalize();const qw=W.q.clone().multiply(W.pw);f[i].parent.getWorldQuaternion(W.pw).normalize().invert();f[i].quaternion.copy(W.pw).multiply(qw);f[i].updateMatrixWorld(true);}
-        const mx=piatto?(/B$/.test(key)?[0.9,1.1,0.9]:[0.10,0.12,0.10]):[1.45,1.75,1.25],sp=r+(fi===3?0.0075:0.009);
+        const mx=piatto?(/B$/.test(key)?[0.9,1.1,0.9]:[0.02,0.04,0.04]):[1.45,1.75,1.25],sp=r+(fi===3?0.0075:0.009);
         for(let i=0;i<3;i++){let an=0;while(an<mx[i]){gira(f[i],cAx,0.04);an+=0.04;f[i].getWorldPosition(p0);punta(f,i,p1);if(dseg(p0,p1)<sp){gira(f[i],cAx,-0.04);break;}}}}
       else{/* pollice: dall'altra parte del tubo, sotto e davanti: ogni falange punta attorno al tubo, dal lato opposto alle dita */
         const vers=[nn.clone().multiplyScalar(0.9).addScaledVector(dd,-0.15).addScaledVector(ax,-0.55),nn.clone().multiplyScalar(0.75).addScaledVector(dd,0.55).addScaledVector(ax,-0.15),nn.clone().multiplyScalar(0.1).addScaledVector(dd,0.95).addScaledVector(ax,0.25)];
         for(let i=0;i<3;i++){f[i].getWorldPosition(p0);punta(f,i,p1);p1.sub(p0).normalize();W.q.setFromUnitVectors(p1,vers[i].normalize());f[i].getWorldQuaternion(W.pw).normalize();const qw=W.q.clone().multiply(W.pw);f[i].parent.getWorldQuaternion(W.pw).normalize().invert();f[i].quaternion.copy(W.pw).multiply(qw);f[i].updateMatrixWorld(true);}
         /* poi si chiude: ogni falange gira a passi piccoli finche' il pollice arriva al tubo, senza entrarci */
-        const costo=()=>{let c=0;for(let i=1;i<3;i++){f[i].getWorldPosition(p0);punta(f,i,p1);const d=dseg(p0,p1)-(r+0.009);c+=d<0?-6*d:d;}return c;};const lim=[0.9,0.9,0.7],tot=[[0,0],[0,0],[0,0]];let best=costo();
+        /* il manico curva: per il pollice conta la curva vera, non la retta del punto di presa */
+        const cv=curva?curva().map(q=>rel(q.sub(W.t)).add(W.h)):null,sg=new T.Line3(),pm=new T.Vector3(),pc=new T.Vector3();
+        const dcv=()=>{let m=1e9;for(let j=0;j+1<cv.length;j++){sg.set(cv[j],cv[j+1]);for(const u of [0,0.33,0.66,1]){pm.lerpVectors(p0,p1,u);sg.closestPointToPoint(pm,true,pc);m=Math.min(m,pc.distanceTo(pm));}}return m;};
+        const costo=()=>{let c=0;for(let i=1;i<3;i++){f[i].getWorldPosition(p0);punta(f,i,p1);const d=(cv?dcv():dseg(p0,p1))-(r+0.009);c+=d<0?-6*d:d;if(piatto)c+=1.5*Math.max(0,r+0.010-W.a.subVectors(p1,g).dot(nn));}return c;};const lim=[1.4,1.3,1.2],tot=[[0,0],[0,0],[0,0]];let best=costo();
         for(let giro=0;giro<24;giro++){let mosso=false;for(let i=0;i<3;i++)for(let k=0;k<2;k++)for(const v of [0.06,-0.06]){if(Math.abs(tot[i][k]+v)>lim[i])continue;const as=k?dd:ax;gira(f[i],as,v);const c=costo();if(c<best-1e-5){best=c;tot[i][k]+=v;mosso=true;}else gira(f[i],as,-v);}if(!mosso)break;}}
       S.push(f.map(b=>b.quaternion.clone()));});
     tutte.forEach((f,i)=>f.forEach((b,j)=>b.quaternion.copy(salva[i][j])));}
@@ -970,13 +973,14 @@ function _tiene1711(root,w,tg,q){try{if(!(w>0)||!tg)return 0;const PB=_ossa1025(
   const alto=Math.max(0,Math.min(1,(V.c.y+(pi?0:0.45*sc)-V.m.y)/0.30));let n=0;
   V.a.set(1,0,0).applyQuaternion(V.q);const verso=V.a.dot(V.r)>=0?1:-1;/* quale manico va a destra del corpo */
   for(const [lato,B,s] of [['l',BL,-1],['r',BR,1]]){let r;const sx=s*verso;
-    if(pi){const an=-0.25-0.55*alto+(1-alto)*((q||0.45)>0.5?0.55:-0.12);V.p.set(sx*0.55*Math.cos(an),0.14+0.55*Math.sin(an),0);V.v.set(sx*Math.sin(-an),Math.cos(an),0);r=0.05*sc;}
+    if(pi){const an=-0.25-0.55*alto+(1-alto)*((q||0.45)>0.5?0.55:-0.12);V.p.set(sx*0.55*Math.cos(an),0.14+0.55*Math.sin(an),0);V.v.set(sx*Math.sin(-an),Math.cos(an),0);r=(alto>0.5?0.05:0.041)*sc;}
     else{r=_punto1711(k,0.21*alto+(q||0.45)*(1-alto),V.p,V.v)*sc;V.p.x*=sx;V.v.x*=sx;}
     V.G.copy(V.p).multiplyScalar(sc).applyQuaternion(V.q).add(V.c);V.A.copy(V.v).applyQuaternion(V.q);/* attacco basso -> alto: verso l'esterno */
-    if(alto>0.5){V.N.copy(V.f);}else{V.A.negate();V.N.copy(V.r).multiplyScalar(-s);}
+    if(alto>0.5){V.N.copy(V.f);if(pi){V.N.set(0,0,1).applyQuaternion(V.q);if(V.N.dot(V.f)<0)V.N.negate();}}/* le dita stese dietro il piatto seguono il piatto, non il busto: prima lo bucavano */
+    else{V.A.negate();V.N.copy(V.r).multiplyScalar(-s);}
     if(B.C&&alto>0.5&&typeof _clav1031==='function'){B.C.getWorldPosition(V.a);V.po.copy(V.r).multiplyScalar(s*0.88).addScaledVector(V.up,0.47).normalize().multiplyScalar(0.2).add(V.a);_clav1031(B,V.po,w*0.6);}
     V.po.copy(V.r).multiplyScalar(s).addScaledVector(V.up,alto>0.5?-0.3:-1).addScaledVector(V.f,alto>0.5?0.25:-0.1);
-    n+=_impugna1711(root,lato,V.G,V.A,V.N,r,w,V.po,(k||'cup')+(alto>0.5?'A':'B'),pi);}
+    n+=_impugna1711(root,lato,V.G,V.A,V.N,r,w,V.po,(k||'cup')+(alto>0.5?'A':'B'),pi,pi?null:()=>{const L=[];for(let i=0;i<=14;i++){const p=new T.Vector3(),v=new T.Vector3();_punto1711(k,i*0.05,p,v);p.x*=sx;L.push(p.multiplyScalar(sc).applyQuaternion(V.q).add(V.c));}return L;});}
   return n;}catch(_e){if(typeof window!=='undefined')window.__CPM_E1711=String(_e&&_e.stack||_e);return 0;}}
 /* [giro 1712 · PO-1939, stessa foto di Antonio 24/12] i compagni che applaudono sembravano a braccia incrociate: nel 1582 i polsi si chiudevano a 12 cm
    con gli avambracci orizzontali e le mani, orientate dalla clip, si infilavano una davanti all'altra. Ora i gomiti stanno giu' vicino al
@@ -2608,7 +2612,9 @@ function ThreeMatchView(props){
      ma il cemento a bordo campo è peggio: fuori dai lati lunghi si vede una fascia grigia larga fino alle tribune.
      Ora è ERBA — la STESSA tonalità del prato appena scurita (ombra del bordo): continuità totale, nessuna
      striscia estranea. Neve e notte invariate. */
-  const _grdTone99=(wfx==="snow")?0xdde3ea:(tod==="day"?_gA.clone().multiplyScalar(0.86).getHex():0x252831);/* [7.186.0 collaudo PO «c'è una striscia verde più chiara»] il piazzale diurno era VERDE-grigio (0x55604f) → accanto al prato leggeva come una seconda erba di tonalità diversa; ora è cemento scuro, coerente col bordo campo (e con la notte) */
+  const _pr1671=_g1671()&&!(typeof window!=='undefined'&&window.__CPM_NO_ERBA70)?prato1671(club,(wfx||"")+" "+_wStr,isBigGame):null;
+  const _lin1671=(c,k)=>new THREE.Color(c[0],c[1],c[2]).convertSRGBToLinear().multiplyScalar(k*(tod==="day"?1:1));
+  const _grdTone99=(wfx==="snow")?0xdde3ea:(tod==="day"?(_pr1671?_lin1671(_pr1671.sc,0.8).getHex():_gA.clone().multiplyScalar(0.86).getHex()):0x252831);/* [7.186.0 collaudo PO «c'è una striscia verde più chiara»] il piazzale diurno era VERDE-grigio (0x55604f) → accanto al prato leggeva come una seconda erba di tonalità diversa; ora è cemento scuro, coerente col bordo campo (e con la notte) */
     const _ground99=new THREE.Mesh(new THREE.PlaneGeometry(280,200),new THREE.MeshLambertMaterial({color:_grdTone99}));
     _ground99.rotation.x=-Math.PI/2;_ground99.position.y=-0.06;_ground99.receiveShadow=true;scene.add(_ground99);
     // [7.139.0 collaudo PO «il prato deve terminare ai cartelloni pubblicitari»] il prato era 68 di larghezza (z±34) mentre
@@ -2620,6 +2626,33 @@ function ThreeMatchView(props){
     /* [7.999.70 stadi — «migliora la grafica il piu' possibile»: il prato erano strisce a tinta unita. Rosso __CPM_NO_ERBA70]
        GRANA D'ERBA: una texture 256 px di fili e macchie (valori 0,80-1,0, media ~0,91) ripetuta ogni 3,5u su tutte le strisce,
        con il colore compensato (×1/0,91) perche' la luminosita' media del prato NON cambi — solo la grana. Una sola texture. */
+    /* [giro 1671 PO-1898, rosso __CPM_NO_G1671] UN PIANO SOLO AL POSTO DI UNO PER FASCIA (6-10 disegni in meno): le fasce del taglio, la grana e la
+       neve le scrive il materiale. Fascia = verso di taglio: il contrasto e' pieno guardando lungo il taglio e si
+       spegne di traverso, come in tv. Fili d'erba da una trama 256 letta a due scale, che svanisce con la distanza insieme al suo effetto. */
+    if(_pr1671){const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");x.fillStyle="rgb(118,118,118)";x.fillRect(0,0,256,256);
+      let sd=917;const r=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;};
+      for(let i=0;i<5200;i++){const v=(62+r()*118)|0,px=r()*256,py=r()*256,a=(r()-0.5)*1.5,l=3+r()*8;x.strokeStyle="rgba("+(v+((r()*26)|0))+","+v+","+(v-((r()*30)|0))+",0.75)";x.lineWidth=0.7+r()*0.9;
+        for(const ox of px<12?[0,256]:px>244?[0,-256]:[0])for(const oy of py<12?[0,256]:py>244?[0,-256]:[0]){x.beginPath();x.moveTo(px+ox,py+oy);x.lineTo(px+ox+Math.sin(a)*l,py+oy-Math.cos(a)*l);x.stroke();}}
+      const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;
+      const P=_pr1671,m=new THREE.MeshLambertMaterial({map:t}),U={uCh:{value:_lin1671(P.ch,1)},uSc:{value:_lin1671(P.sc,1)},uN:{value:new THREE.Vector4(97.2/P.nx,66.4/P.nz,/* da porta a porta e da linea a linea: un bordo di fascia cade sulla meta' campo e sulle linee, come nel 2D */P.motivo,P.neve?1:0)}};
+      m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader='varying vec3 vP1671;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP1671=(modelMatrix*vec4(position,1.0)).xyz;');
+        sh.fragmentShader=['uniform vec3 uCh,uSc;uniform vec4 uN;varying vec3 vP1671;',
+          'float h71(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
+          'float n71(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h71(i),h71(i+vec2(1.0,0.0)),f.x),mix(h71(i+vec2(0.0,1.0)),h71(i+vec2(1.0,1.0)),f.x),f.y);}',
+          'float s71(float v,float l,float aa){float q=v/l+0.5;float t=abs(fract(q*0.5)*2.0-1.0);return clamp((0.5-t)/max(aa/l,0.02)*1.0,-1.0,1.0);}',''].join('\n')+sh.fragmentShader.replace('#include <map_fragment>',[
+          '{vec2 p=vP1671.xz;vec3 V=cameraPosition-vP1671;float dc=length(V);vec2 vd=V.xz/max(length(V.xz),0.01);float bl=1.0-abs(V.y)/dc;',
+          'float bx=s71(p.x,uN.x,0.10+dc*0.012),bz=s71(p.y,uN.y,0.10+dc*0.012);',
+          'float k=uN.z<0.5?bx*(0.60+0.55*abs(vd.y)*bl):uN.z<1.5?bz*(0.60+0.55*abs(vd.x)*bl):0.62*(bx+bz);',/* lungo il taglio il contrasto e' pieno, di traverso si spegne */
+          'vec3 g=mix(uSc,uCh,0.5+0.5*k);',
+          'vec3 t1=texture2D(map,p*0.42).rgb,t2=texture2D(map,p.yx*0.115+0.37).rgb;float vic=1.0-smoothstep(6.0,46.0,dc);',
+          'g*=mix(vec3(1.0),t1*2.16,0.62*vic+0.10)*mix(vec3(1.0),t2*2.16,0.30);',
+          'float lv=n71(p*0.09)*0.6+n71(p*0.31+4.0)*0.4;g*=0.955+0.09*lv;g.r*=0.97+0.07*lv;',/* il campo non e' una tinta sola, ma nessuna macchia: +-4,5% e sfumato */
+          'if(uN.w>0.5){float nv=smoothstep(0.42,0.86,n71(p*0.23)*0.20+n71(p*1.3+9.0)*0.22+n71(p*4.7)*0.32+t1.g*0.42-0.05);g=mix(g*0.9,vec3(0.50,0.54,0.60),nv*0.60);}',
+          'diffuseColor.rgb*=g;}'].join('\n'));};
+      m.customProgramCacheKey=()=>'prato1671';
+      const g=new THREE.Mesh(new THREE.PlaneGeometry(_GRL,_GRW),m);g.rotation.x=-Math.PI/2;g.receiveShadow=true;g.name='prato1671';scene.add(g);
+      try{if(typeof window!=='undefined'){window.__CPM_ERBA70=true;window.__CPM_PRATO1671={motivo:P.motivo,ch:P.ch,sc:P.sc,neve:P.neve,U};}}catch(_e){}
+    }else{
     const _erba70=!(typeof window!=='undefined'&&window.__CPM_NO_ERBA70)&&wfx!=="snow";
     let _gTex70=null;
     if(_erba70){try{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");
@@ -2634,6 +2667,7 @@ function ThreeMatchView(props){
     grass.rotation.x=-Math.PI/2;grass.receiveShadow=true;scene.add(grass);
     if(_horiz){const _sw=_GRW/_nStr;for(let i=0;i<_nStr;i++){const s=new THREE.Mesh(_gRep70(_GRL,_sw,new THREE.PlaneGeometry(_GRL,_sw)),_gMat70(i%2?_gA:_stB));s.rotation.x=-Math.PI/2;s.position.set(0,0.01,-_GRW/2+_sw*0.5+i*_sw);s.receiveShadow=true;scene.add(s);}}
     else{const _sw=_GRL/_nStr;for(let i=0;i<_nStr;i++){const s=new THREE.Mesh(_gRep70(_sw,_GRW,new THREE.PlaneGeometry(_sw,_GRW)),_gMat70(i%2?_gA:_stB));s.rotation.x=-Math.PI/2;s.position.set(-_GRL/2+_sw*0.5+i*_sw,0.01,0);s.receiveShadow=true;scene.add(s);}}
+    }
     // [7.61.0 collaudo PO «le linee del campo sono disegnate male»] le marcature erano THREE.Line = 1px in
     //   SCREEN-SPACE (larghezza costante a video, WebGL non ispessisce le linee): a distanza/di taglio la linea
     //   di metà campo diventava un FILO storto e le righe apparivano incoerenti in prospettiva. Ora sono NASTRI
@@ -6178,6 +6212,11 @@ function ThreeMatchView(props){
        premiazione la coppa era alta 0,71 m e LARGA 0,73 (coppa panciuta, una spalla intera), l'internazionale 0,83 x 0,80, il piatto 0,61:
        in mano al compagno davanti alla camera copriva il busto. Le coppe vere stanno fra 0,5 e 0,75 m e sono molto piu' strette. Ora tutte
        x0,78: coppa 0,56 m (0,30 dell'eroe), internazionale 0,65, piatto 0,47. Presa, mani e fondo si leggono gia' dalla scala. Rosso __CPM_NO_G1161. */
+    /* [giro 1750] la coppa cesellata coi riflessi al posto del cono: i cilindri restano come sagoma (rosso __CPM_NO_G1750) */
+    const _hc1750=(propsRef.current||{}).heroClub||{},_nas1750=[_hc1750.c||'#c8102e',_hc1750.c2||'#f4f4f4'];
+    const _env1750=riflessi1750('stadio',true),_oro1750=_env1750?metallo1750({env:_env1750,colore:ORO1750,lin:true,forza:FORZA1750.premio,emi:0x140a00}):null;
+    if(_oro1750)try{sagoma1750(trophyGrp.children.slice());const _c=coppa1750({tipo:'cup',mat:_oro1750,env:_env1750,srgb:true,lin:true,nastri:_nas1750});_c.userData.k1750='cup';trophyGrp.add(_c);trophyGrp._c1750=_c;
+      _goldMat.envMap=_env1750;_goldMat.envMapIntensity=1.2;_goldMat.color.setHex(ORO1750).convertSRGBToLinear();_goldMat.emissive.setHex(0x140a00);_goldMat.needsUpdate=true;}catch(_e1750){try{console.warn('[CPM-1750]',_e1750&&_e1750.message);}catch(_e){}}
     trophyGrp.scale.setScalar(0.62*_K1161());trophyGrp.visible=false;trophyGrp.position.y=-50;scene.add(trophyGrp);
     /* [giro 376 PO-647] base del trofeo = vertice visibile piu' basso, nel riferimento del gruppo senza scala (una volta per tipo di trofeo).
        _low376: lo stesso punto nel mondo, solo per il testimone del collaudo. */
@@ -14814,12 +14853,15 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                    PO. Ora il piatto sta a y=0.14: nel punto in cui le mani lo stringono. */
                 const _pl=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.07,24),_goldMat);_pl.rotation.x=Math.PI/2;_pl.position.y=0.14;_ex.add(_pl);
                 const _rim=new THREE.Mesh(new THREE.TorusGeometry(0.55,0.05,10,26),_goldMat);_rim.position.y=0.14;_ex.add(_rim);
-                const _hub=new THREE.Mesh(new THREE.SphereGeometry(0.16,12,9),_goldMat);_hub.position.set(0,0.14,0.06);_ex.add(_hub);}
+                const _hub=new THREE.Mesh(new THREE.SphereGeometry(0.16,12,9),_goldMat);_hub.position.set(0,0.14,0.06);_ex.add(_hub);
+                if(_oro1750){sagoma1750([_pl,_rim,_hub]);const _p=piatto1750({mat:metallo1750({env:_env1750,colore:ORO1750,lin:true,forza:FORZA1750.premio,emi:0x140a00,rug:0.24}),srgb:true});_p.position.y=0.14;_ex.add(_p);}}
               else if(_ck422==="int"){trophyGrp.scale.setScalar(0.68*_K1161());/* [collaudo PO nazionale «la coppa e' enorme»] 0,8 era il trofeo piu' grosso di tutti: resta il maggiore (0,62 standard) ma da sollevare, non da abitare */
                 /* [7.474.0] l'estremo superiore di queste orecchie stava a y=1,35, cioe' SOPRA il bordo della coppa (1,25): un manico agganciato al vuoto. Rientrate sul profilo, silhouette larga conservata. */
                 const _earL=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.06,10,18,Math.PI),_goldMat);_earL.position.set(-0.30,0.98,0);_earL.rotation.z=Math.PI/2;_ex.add(_earL);
-                const _earR=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.06,10,18,Math.PI),_goldMat);_earR.position.set(0.30,0.98,0);_earR.rotation.z=-Math.PI/2;_ex.add(_earR);}
-            if(_g1711()&&_ck422!=="league"){trophyGrp.children.forEach(ch=>{if(ch!==_ex)ch.visible=false;});while(_ex.children.length)_ex.remove(_ex.children[0]);_ex.add(_coppa1711(THREE,(_ck422==="int"||_ck422==="euro")?'int':'cup',_goldMat,_plMat));}/* [giro 1711] la coppa coi manici a portata di mano */
+                const _earR=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.06,10,18,Math.PI),_goldMat);_earR.position.set(0.30,0.98,0);_earR.rotation.z=-Math.PI/2;_ex.add(_earR);
+                if(_oro1750){sagoma1750([_earL,_earR]);if(trophyGrp._c1750)trophyGrp._c1750.visible=false;_ex.add(coppa1750({tipo:'int',mat:_oro1750,env:_env1750,srgb:true,lin:true,nastri:_nas1750}));}}
+            if(_g1711()&&_ck422!=="league"){const _k17=(_ck422==="int"||_ck422==="euro")?'int':'cup';trophyGrp.children.forEach(ch=>{if(ch!==_ex)ch.visible=false;});while(_ex.children.length)_ex.remove(_ex.children[0]);
+              _ex.add(_oro1750?coppa1750({tipo:_k17,presa:_MAN1711[_k17],mat:_oro1750,env:_env1750,srgb:true,lin:true,nastri:_nas1750}):_coppa1711(THREE,_k17,_goldMat,_plMat));}/* [giro 1711] la coppa cesellata del 1750 coi manici a portata di mano */
             }catch(_e425){}
             /* il MISTER: costruito pigro alla prima cerimonia — abito scuro, corporatura civile */
             /* [7.429.0 collaudo PO «premiazione con mister che e' un burattino»] il primo mister era un

@@ -28,6 +28,8 @@ const SCENE = {
   firma: ['FirmaStage1019', { club: CLUB, tipo: 'trasferimento', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9 }],
   bordocampo: ['BordoCampoStage876', { club: CLUB, coachName: 'Rinaldi' }],
   galavince: ['GalaStage3D', { beat: 3, heroWins: true, avatarId: 3, seed: 7, act: 0 }],
+  sala: ['SalaStampa1187', { avatarId: 3, club: CLUB, ctx: 'win', jName: 'Laura Benni', opp: OPP, eroe: 'Marco Ferrante', testate: [] }],/* [giro 1750] */
+  sconfitta: ['Spogliatoio854', { club: CLUB, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'sconfitta' }],
   aereo: ['Aereo1348', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }],/* [giro scene fuori partita] */
   autografi: ['AutografiStage883', { club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 }],
 };
@@ -36,7 +38,7 @@ const srv = await startServer(); const url = `http://localhost:${srv.address().p
 const ris = fs.existsSync(new URL('censimento.json', OUT)) ? JSON.parse(fs.readFileSync(new URL('censimento.json', OUT))) : {};
 for (const nome of scelte) {
   const [comp, props] = SCENE[nome];
-  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: +(process.env.CPM_DSF || 1) }); const page = await ctx.newPage(); await installCdnRoutes(page);
+  const ctx = await b.newContext({ viewport: { width: +(process.env.CPM_VP || '412x915').split('x')[0], height: +(process.env.CPM_VP || '412x915').split('x')[1] }/* [giro 1750] CPM_VP=384x758 = telefono di Antonio */, deviceScaleFactor: +(process.env.CPM_DSF || 1) }); const page = await ctx.newPage(); await installCdnRoutes(page);
   if (process.env.CPM_FLAGS) await page.addInitScript(f => Object.assign(window, f), JSON.parse(process.env.CPM_FLAGS));/* [giro 1029] bandiere del banco (bracci rossi) e foto a DSF 2 */
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });

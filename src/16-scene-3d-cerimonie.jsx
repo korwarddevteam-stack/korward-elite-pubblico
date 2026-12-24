@@ -737,7 +737,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
     const w=o.split(/\s+/).filter(x=>x&&!/^(fc|ac|as|sc|cf|ssc|us|afc|cd|sv|fk|sk|rc|real)$/i.test(x));return (w[0]||o).slice(0,3).toUpperCase();}catch(_e){return "";}})();
   const fuori1360=(()=>{try{return _g1360()&&!!casa&&!!club&&casa.id!=null&&club.id!=null&&casa.id!==club.id;}catch(_e){return false;}})();/* [giro 1360] in trasferta la grafica TV mette prima chi ospita, come in tv */
   const ris=partita&&partita.hs!=null?(fuori1360?(partita.as+"–"+partita.hs):(partita.hs+"–"+partita.as)):null;
-  const stileBox=scala416?{position:"absolute",inset:0}:{position:"absolute",left:0,right:0,top:0,height:"31%"};
+  const stileBox=scala416?{position:"absolute",inset:0}:{position:"absolute",left:0,right:0,top:0,height:(typeof window!=="undefined"&&window.__CPM_NO_G1577)?"31%":"calc(100% - var(--pan1577, 69%) + 18px)"/* [giro 1577] la sala occupa tutto lo spazio sopra il foglio delle domande (src/18 _ref1577); +18 = sotto gli angoli arrotondati */};
   return(<div aria-hidden="true" data-cpm-scena="intervista1187" style={{...stileBox,overflow:"hidden",background:"#06080d"}}>
     <div ref={ref} style={{position:"absolute",inset:0}}/>
     <div style={{position:"absolute",left:10,top:9,display:"flex",alignItems:"center",gap:6,pointerEvents:"none"}}>
@@ -750,7 +750,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
       <span style={{padding:"2px 8px",background:"#f4f6fb",color:"#0b1020",fontVariantNumeric:"tabular-nums"}}>{ris}</span>
       {fuori1360?<span style={{padding:"2px 7px",background:(club&&club.c)||"#334155",color:"#fff"}}>{sigla}</span>
         :<span style={{padding:"2px 7px",background:"#1f2937",color:"#fff"}}>{sOpp||"AVV"}</span>}</div>}
-    <div style={{position:"absolute",left:10,bottom:10,display:"flex",alignItems:"stretch",pointerEvents:"none",transform:lt?"translateX(0)":"translateX(-115%)",opacity:lt?1:0,transition:"transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s"}}>
+    <div style={{position:"absolute",left:10,bottom:(scala416||(typeof window!=="undefined"&&window.__CPM_NO_G1577))?10:28/* [giro 1577] la sala scende 18 px sotto gli angoli del foglio: il sottopancia sale di altrettanto */,display:"flex",alignItems:"stretch",pointerEvents:"none",transform:lt?"translateX(0)":"translateX(-115%)",opacity:lt?1:0,transition:"transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s"}}>
       <span style={{width:5,background:(club&&club.c2)||"#f0b33a"}}/>
       <span style={{display:"flex",flexDirection:"column",justifyContent:"center",padding:"3px 10px 4px",background:"linear-gradient(90deg,rgba(6,8,13,0.92),rgba(6,8,13,0.72))"}}>
         <span style={{color:"#fff",fontFamily:FONT_TV,fontWeight:700,fontSize:15,lineHeight:1.05,letterSpacing:0.5,textTransform:"uppercase"}}>{eroe||"Il tuo giocatore"}</span>
@@ -5173,6 +5173,13 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       const rim=new THREE.Mesh(new THREE.TorusGeometry(0.72,0.06,10,28),gold);rim.rotation.x=0.4;rim.position.y=0.95;rim.userData.presaAlz='piatto';_spin429.add(rim);
       const hub=new THREE.Mesh(new THREE.SphereGeometry(0.2,12,9),gold);hub.position.set(0,0.98,0.1);_spin429.add(hub);
     }
+    /* [giro 1750] coppa e piatto cesellati, coi riflessi; le forme sopra restano come sagoma per presa e trespolo */
+    try{const _e1750=riflessi1750('stadio',true);if(_e1750){const vecchi=_spin429.children.slice(),or=()=>metallo1750({env:_e1750,colore:ORO1750,forza:FORZA1750.parata,met:0.7,emi:0xb07a10});
+      if(_t1711){vecchi.forEach(o=>_spin429.remove(o));/* [giro 1711] niente sagoma: la presa legge i manici veri */
+        if(euroWin)_spin429.add(coppa1750({tipo:'int',presa:_MAN1711.int,mat:or(),env:_e1750,srgb:true,nastri:[homeHex,awayHex]}));else{const c=piatto1750({mat:or(),srgb:true});c.position.y=0.14;_spin429.add(c);}vecchi.length=0;}
+      else if(euroWin){const c=coppa1750({tipo:'int',mat:or(),env:_e1750,srgb:true,nastri:[homeHex,awayHex]});c.scale.setScalar(1.1);c.position.y=0.225-0.11;_spin429.add(c);}
+      else{const c=piatto1750({mat:or(),srgb:true});c.scale.setScalar(1.28);c.rotation.x=0.4;c.position.y=0.95;_spin429.add(c);}
+      sagoma1750(vecchi);}}catch(_e){try{console.warn('[CPM-1750]',_e&&_e.message);}catch(_ee){}}
     if(_t1711){_spin429.scale.setScalar((euroWin?0.68:0.51)*_K1161());if(!euroWin)_spin429.position.y=0.42;}else _spin429.scale.setScalar(_TSC453);/* [7.453.0] proporzione umana: il trofeo torna sotto il mezzo busto */
     /* [giro 376 PO-647 — rosso __CPM_NO_G376] LA COPPA POSA SUL PIEDISTALLO. Il piano stava a y 0,2 e la base vera del trofeo piu' in alto
        (misurato sui vertici: coppa europea +0,14, piatto di campionato +0,15): il trofeo galleggiava sopra il trespolo. Il piedistallo ora
@@ -5670,6 +5677,8 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
     const ts=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.07,0.3,10),gold);ts.position.y=0.19;trophy.add(ts);
     const tc=new THREE.Mesh(new THREE.SphereGeometry(0.19,16,12,0,Math.PI*2,0,Math.PI*0.62),gold);tc.scale.y=1.25;tc.position.y=0.46;trophy.add(tc);
     [[-1],[1]].forEach(sx=>{const h=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.022,8,18,Math.PI*1.25),gold);h.position.set(sx[0]*0.2,0.5,0);h.rotation.z=sx[0]*-0.5;trophy.add(h);});
+    try{const _e1750=riflessi1750('sala',true);if(_e1750){const vecchi=trophy.children.slice();const c=coppa1750({tipo:'cup',mat:metallo1750({env:_e1750,colore:warmTheme?0xf2b233:0xf0b840,forza:FORZA1750.gala}),env:_e1750,srgb:true});c.scale.setScalar(0.68);c.position.y=-0.153;trophy.add(c);sagoma1750(vecchi);
+      gold.envMap=_e1750;gold.envMapIntensity=0.8;}}catch(_e){try{console.warn('[CPM-1750]',_e&&_e.message);}catch(_ee){}}/* [giro 1750] */
     trophy.position.set(0,1.62,-1.2);scene.add(trophy);
     if(_g1175()){try{_gala1175({T:THREE,scene,warm:warmTheme,floor,cor:scene.userData._cor1175||null});}catch(_e){try{console.warn('[CPM-1175]',_e&&_e.message);}catch(_ee){}}}
     // ── PUBBLICO in silhouette (3 file oltre il bordo palco) + fotografi con flash ──
@@ -11907,7 +11916,9 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
     const oro=std(0xd4a53a,0.28,0.85),argento=std(0xc9ced6,0.25,0.85);
     {const X=-2.2,Z=-2.0;box(1.5,2.1,0.42,std(0x3a2415,0.55),X,1.05,Z);box(1.38,1.95,0.02,new T.MeshStandardMaterial({color:0x1d140c,roughness:0.6}),X,1.07,Z+0.2);
       for(let i=0;i<4;i++)box(1.38,0.03,0.36,std(0x5a3a22,0.5),X,0.35+i*0.5,Z+0.02);
-      const coppa=(x,y,s,m)=>{const pr=[];for(let i=0;i<=12;i++){const u=i/12;pr.push(new T.Vector2(0.04+0.11*Math.pow(u,1.6)*(u<0.82?1:1-((u-0.82)/0.18)*0.15),u*0.24));}
+      const _e1750=riflessi1750('sala',true),_c1750=_e1750?coppa1750({tipo:'cup',mat:metallo1750({env:_e1750,forza:FORZA1750.firma}),env:_e1750,srgb:true}):null;if(_e1750){oro.envMap=argento.envMap=_e1750;oro.metalness=argento.metalness=1;}
+      const mOro1750=_c1750&&_c1750.children[0].material,mArg1750=mOro1750?mOro1750.clone():null;if(mArg1750){mArg1750.color.setHex(0xdfe5ec);mArg1750.emissive.setHex(0x0c0e12);}
+      const coppa=(x,y,s,m)=>{if(_c1750){const g=_c1750.clone();g.children[0].material=m===argento?mArg1750:mOro1750;g.scale.setScalar(0.33*s);g.position.set(x,y-0.02-0.033*s,Z+0.05);scene.add(g);return;}/* [giro 1750] */const pr=[];for(let i=0;i<=12;i++){const u=i/12;pr.push(new T.Vector2(0.04+0.11*Math.pow(u,1.6)*(u<0.82?1:1-((u-0.82)/0.18)*0.15),u*0.24));}
         const g=new T.LatheGeometry(pr,18);const c=mesh(g,m,x,y+0.12*s,Z+0.05);c.scale.setScalar(s);mesh(new T.CylinderGeometry(0.018*s,0.03*s,0.12*s,10),m,x,y+0.06*s,Z+0.05);mesh(new T.BoxGeometry(0.11*s,0.04*s,0.11*s),std(0x1b1b1f,0.5),x,y+0.02*s,Z+0.05);};
       coppa(X-0.35,0.37,1.0,oro);coppa(X+0.05,0.37,1.25,oro);coppa(X+0.42,0.37,0.85,argento);coppa(X-0.3,0.87,0.8,argento);coppa(X+0.3,0.87,1.05,oro);
       const libri=["#7a1f1f","#1f3a6a","#2f5a2a","#6a5a1f","#3a3a3a","#5a2a5a"];let bx=X-0.62;for(let i=0;i<14&&bx<X+0.6;i++){const w=0.035+((i*37)%3)*0.012,h=0.24+((i*53)%4)*0.03;box(w,h,0.22,std(libri[i%6],0.8),bx+w/2,1.385+h/2,Z+0.02);bx+=w+0.004;}

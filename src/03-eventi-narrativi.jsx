@@ -767,7 +767,7 @@ const WEEKLY_IMPULSES=[
     {txt:"🔥 Mi supero — voglio essere visto",ef:{form:8,coachTrust:4,fatigue:6}},
     {txt:"😐 Mi alleno normalmente",ef:{form:2}},
   ]},
-  {id:"wi_giornalista_mercato",cat:"tensione",cond:p=>{if(!_mktOk(p))return false;const w=p.week||1;return(w<=5||(w>=19&&w<=23))||!!p.transferSaga||!!p.transferListed;},txt:"Un giornalista ti chiede in conferenza se vuoi essere ceduto. Le telecamere sono puntate su di te.",choices:[
+  {id:"wi_giornalista_mercato",cat:"tensione",cond:p=>{if(!_mktOk(p))return false;if((p.proStatus||"u18")!=="pro"&&!(typeof window!=="undefined"&&window.__CPM_NO_G1664B))return false;/* [giro 1664] in Primavera nessuno ti cede (il salto lo decide il merito, giro 323): «vuoi essere ceduto?» a un diciassettenne primo in classifica era fuori luogo. Rosso __CPM_NO_G1664B */const w=p.week||1;return(w<=5||(w>=19&&w<=23))||!!p.transferSaga||!!p.transferListed;},txt:"Un giornalista ti chiede in conferenza se vuoi essere ceduto. Le telecamere sono puntate su di te.",choices:[
     {txt:"🤐 Resto focalizzato sulla squadra",ef:{coachTrust:6,popularity:3,morale:2}},
     {txt:"📢 Ammetto che ci sto pensando",ef:{coachTrust:-8,popularity:7,morale:-4}},
     {txt:"😏 Dico che decido a fine stagione",ef:{coachTrust:-2,popularity:4}},

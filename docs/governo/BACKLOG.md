@@ -155,6 +155,22 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1833 | 23/12 | giro 1606: promessa del presidente del club lasciato decade, titolarita' non promessa al leader | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1606.md |
 | PO-1834 | 23/12 | giro 1607: premi di fine stagione coerenti (solo misura) | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1607.md |
 | PO-1835 | 23/12 | giro 1608: presidente-1008 legge l'offerta esatta | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1608.md |
+| PO-1804 | 23/12 | giro 1577: conferenza stampa, il foglio delle domande non copre piu' la sala 3D | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1577.md |
+| PO-1813 | 23/12 | giro 1586: niente punte bianche sull'orlo delle maglie in premiazione | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1844 | 23/12 | giro 1617: firma del contratto, foto intera con i pollici dietro la sciarpa | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1845 | 23/12 | giro 1618: chi applaude tiene le mani davanti al petto | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1846 | 23/12 | giro 1619: al galà chi presenta tiene la busta con due mani | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1937 | 23/12 | giro 1710: infermeria, fisioterapia e sala stampa, l'eroe seduto ha collo e spalle naturali | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1897 | 23/12 | giro 1670: tifosi con vestiti, pose e ombre diverse | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1670.md |
+| PO-1898 | 23/12 | giro 1671: prato verde naturale con fasce del taglio | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1671.md |
+| PO-1887 | 23/12 | giro 1660: le Ultime notizie dopo un'intervista senza «{club}» | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1660.md |
+| PO-1889 | 23/12 | giro 1662: qualificazione della Nazionale su 8 giornate e punti del girone intero | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1662.md |
+| PO-1891 | 23/12 | giro 1664: niente risultato vecchio spacciato per l'ultimo, niente «vuoi essere ceduto?» in Primavera | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1664.md |
+| PO-1780 | 23/12 | giro 1553: sessione lunga misurata, nessun difetto | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | giro1553 |
+| PO-1781 | 23/12 | giro 1554: carriera lunga misurata, nessun difetto | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | giro1554 |
+| PO-1836 | 23/12 | giro 1609: vincitori dei premi del galà coerenti (misura) | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1609.md |
+| PO-1888 | 23/12 | giro 1661: telefonate e messaggi coerenti (misura) | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1661.md |
+| PO-1890 | 23/12 | giro 1663: record personale e albo d'oro coerenti (misura) | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1663.md |
 
 ## Idee da riprendere (1)
 

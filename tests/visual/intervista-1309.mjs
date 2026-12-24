@@ -33,7 +33,10 @@ const esiti = await Promise.all(CONF.map(async ([nome, w, h, t]) => {
     await sleep(1200); viste++;
     const m = await page.evaluate(() => { const iv = document.querySelector('[data-cpm="intervista231"]'); const card = iv.querySelector('.cpm-pan150');
       const bs = [...iv.querySelectorAll('button')].filter(b => b.offsetParent && /DIPLOMATICO|AMBIZIOSO|UMILE|DIRETTO|SINCERO|EQUILIBRATO/i.test(b.innerText));
-      return { fuori: bs.filter(b => b.getBoundingClientRect().bottom > innerHeight + 1).length, n: bs.length, maxBot: Math.round(Math.max(...bs.map(b => b.getBoundingClientRect().bottom))), H: innerHeight, scorre: !!card && card.scrollHeight > card.clientHeight + 2 }; });
+      return { fuori: bs.filter(b => b.getBoundingClientRect().bottom > innerHeight + 1).length, n: bs.length, maxBot: Math.round(Math.max(...bs.map(b => b.getBoundingClientRect().bottom))), H: innerHeight, scorre: !!card && card.scrollHeight > card.clientHeight + 2,
+        /* [giro 1577 · Antonio 23/12 «Scena 3d coperta»] il foglio non copre piu' la sala: se le risposte non ci stanno si scorre DENTRO il foglio, che finisce nello schermo, con la prima risposta a vista */
+        rag: !!card && card.scrollHeight > card.clientHeight + 2 && card.getBoundingClientRect().bottom <= innerHeight + 1 && bs.length > 0 && bs[0].getBoundingClientRect().bottom <= innerHeight + 1 }; });
+    if (!ROSSO && m.rag) { m.fuori = 0; m.scorre = false; }
     fuori += m.fuori; scorre += m.scorre ? 1 : 0; righe.push(`${k}: ${m.n} risposte, fondo ${m.maxBot}/${m.H}${m.fuori ? ' FUORI ' + m.fuori : ''}${m.scorre ? ' scorre' : ''}`);
     if (process.env.CPM_FOTO && (m.fuori || righe.length === 1)) await page.screenshot({ path: `${OUT}/${ROSSO ? 'rosso' : 'verde'}-${nome}-${righe.length}.png` });
   }

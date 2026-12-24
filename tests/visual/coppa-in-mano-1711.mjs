@@ -4,23 +4,16 @@
    (triangoli disegnati). In contatto = entro 2 cm (mezzo dito piu' tolleranza). Per il capitano (momento «captain», coppa in alto), il
    passaggio (almeno uno dei due la stringe sempre) e l'eroe (lift/fest): almeno 4 dita su 5 per mano; gomiti piegati fra 80 e 172 gradi;
    fondo della coppa sopra la fronte. Applauso (1712): palmi che si toccano, avambracci in salita e mai incrociati.
-   Uso: node coppa-in-mano-1711.mjs [cup,int,league,rosso]   (default tutti). FOTO=<cartella> salva le foto. Rosso: __CPM_NO_G1711 + __CPM_NO_G1712. */
-import { startServer, launchBrowser, apriPartita780, sleep } from './lib/harness.mjs';
-const QUALI=(process.argv[2]||'cup,int,league,rosso').split(','),FOTO=process.env.FOTO||'';
+   Uso: node coppa-in-mano-1711.mjs [cup,int,league,rosso,parata-coppa,parata-piatto]   (default tutti). FOTO=<cartella> salva le foto. Rosso: __CPM_NO_G1711 + __CPM_NO_G1712. */
+import { startServer, launchBrowser, apriPartita780, installCdnRoutes, sleep } from './lib/harness.mjs';
+const QUALI=(process.argv[2]||'cup,int,league,rosso,parata-coppa,parata-piatto').split(','),FOTO=process.env.FOTO||'';
 const srv = await startServer();
-async function giro(q){const rosso=q==='rosso',kind=rosso?'cup':q,righe=[],guai=[];const di=(ok,t)=>{righe.push((ok?'  ok ':'  NO ')+q+' '+t);if(!ok)guai.push(q+' '+t);};
-  const b=await launchBrowser();try{
-  const prepara=p=>p.addInitScript(f=>{window.__CPM_GLB=true;window.__CPM_CER_HOLD=1;if(f){window.__CPM_NO_G1711=1;window.__CPM_NO_G1712=1;}const iv=setInterval(()=>{const T=window.THREE;if(!T||!T.WebGLRenderer)return;clearInterval(iv);const O=T.WebGLRenderer;const N=function(o){const rr=new O(o);const r0=rr.render.bind(rr);rr.render=(sc,cam)=>{if(sc&&sc.isScene&&cam&&cam.isPerspectiveCamera)window.__SC=sc;return r0(sc,cam);};return rr;};N.prototype=O.prototype;T.WebGLRenderer=N;},5);},rosso);
-  const {page}=await apriPartita780(b,srv.address().port,{skipLoadAll:true,name:'Coppa1582'},{pagina:{viewport:{width:384,height:758},deviceScaleFactor:FOTO?2:1},prepara});
-  await page.waitForFunction(()=>window.__CPM_PHASE&&['matchday','formations','walkout','playing'].includes(window.__CPM_PHASE()),null,{timeout:90000});
-  await page.evaluate(()=>window.__CPM_AUTOPLAY&&window.__CPM_AUTOPLAY(true,{seed:1,policy:'seeded',tickMs:300}));
-  await page.waitForFunction(()=>window.__CPM_PHASE()==='playing',null,{timeout:180000});
-  await page.evaluate(()=>window.__CPM_AUTOPLAY&&window.__CPM_AUTOPLAY(false));await sleep(800);
-  await page.evaluate(()=>{const T=THREE,vis=x=>{for(let y=x;y;y=y.parent)if(!y.visible)return false;return true;};
+/* gira nella pagina: distanza di ogni dito dai triangoli disegnati del trofeo (nastri e sagome non disegnate esclusi) */
+const MISURE=()=>{const T=THREE,vis=x=>{if(x.isMesh&&x.material&&x.material.visible===false||x.userData.nastro1750)return false;for(let y=x;y;y=y.parent)if(!y.visible)return false;return true;};
     const OSSA=a=>{let sm=null;a.root.traverse(x=>{if(!sm&&x.isSkinnedMesh&&vis(x))sm=x;});if(!sm)return null;const B={};for(const x of sm.skeleton.bones)B[x.name]=x;return B;};
     let tris=null;/* triangoli del trofeo nel suo riferimento, una volta sola */
     const TRIS=t=>{if(tris)return tris;tris=[];t.updateMatrixWorld(true);const inv=t.matrixWorld.clone().invert();t.traverse(m=>{if(!m.isMesh||!vis(m)||!m.geometry||!m.geometry.attributes.position)return;const p=m.geometry.attributes.position,ix=m.geometry.index,M=inv.clone().multiply(m.matrixWorld),n=ix?ix.count:p.count;for(let i=0;i+2<n;i+=3){const v=[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(p,ix?ix.getX(i+k):i+k).applyMatrix4(M));tris.push(new T.Triangle(v[0],v[1],v[2]));}});return tris;};
-    window.__M1711=(chi)=>{const A=window.__CPM_AV1029(),h=A.find(a=>a&&a.proc&&a.proc._isHero);let tg=null;window.__SC.traverse(o=>{if(!tg&&o._kind24!==undefined)tg=o;});if(!tg||!vis(tg)||tg.position.y<-10)return null;
+    window.__M1711=(chi)=>{const P0=chi==='parata'&&window.__CPM_PARATA,A=P0?[]:window.__CPM_AV1029(),h=P0?(P0.eroe()&&{root:P0.eroe(),_gName:'parata'}):A.find(a=>a&&a.proc&&a.proc._isHero);let tg=P0?P0.cup._spin429:null;if(!P0)window.__SC.traverse(o=>{if(!tg&&o._kind24!==undefined)tg=o;});if(!tg||!vis(tg)||(!P0&&tg.position.y<-10))return null;
       let a=h;if(chi==='capitano'){a=null;let dm=1.2;for(const x of A){if(!x||!x.proc||x===h||!x.root.visible)continue;const d=Math.hypot(x.proc.position.x-tg.position.x,x.proc.position.z-tg.position.z);if(d<dm&&(x._gName==='lift'||x._gName==='porge577')){dm=d;a=x;}}}
       const B=a&&OSSA(a);if(!B||!B.hand_l)return null;const W=n=>B[n].getWorldPosition(new T.Vector3());tg.updateMatrixWorld(true);const sc=tg.scale.y,inv=tg.matrixWorld.clone().invert(),TT=TRIS(tg),c=new T.Vector3();
       const dist=p=>{const q=p.clone().applyMatrix4(inv);let m=1e9;for(const t of TT){t.closestPointToPoint(q,c);const d=c.distanceToSquared(q);if(d<m)m=d;}return Math.sqrt(m)*sc;};
@@ -29,7 +22,27 @@ async function giro(q){const rosso=q==='rosso',kind=rosso?'cup':q,righe=[],guai=
       const bb=new T.Box3().setFromObject(tg);o.sopra=+((bb.min.y-W('head').y)*100).toFixed(1);return o;};
     window.__A1712=()=>{const a=window.__CPM_AV1029().find(a=>a&&a.proc&&a.proc._isHero);if(!a||a._gName!=='applauso577'||!a._gAct||a._gAct.time/a._gAct.getClip().duration<0.45)return null;const B=OSSA(a);if(!B)return null;const W=n=>B[n].getWorldPosition(new T.Vector3());
       const r=W('upperarm_r').sub(W('upperarm_l'));const w=r.length();r.normalize();const pal=l=>W('middle_01_'+l).lerp(W('hand_'+l),0.4);const el=l=>{const v=W('hand_'+l).sub(W('lowerarm_'+l));return Math.asin(v.y/v.length())*180/Math.PI;};
-      return [pal('l').distanceTo(pal('r'))*100,Math.min(el('l'),el('r')),W('middle_03_r').sub(W('middle_03_l')).dot(r)*100,W('hand_r').sub(W('hand_l')).dot(r)*100];};});
+      return [pal('l').distanceTo(pal('r'))*100,Math.min(el('l'),el('r')),W('middle_03_r').sub(W('middle_03_l')).dot(r)*100,W('hand_r').sub(W('hand_l')).dot(r)*100];};};
+/* il giro col pullman scoperto: stesso trofeo e stessa presa; cinque campioni in 3 s mentre l'eroe si volta */
+const CLUB={id:'nap',n:'FC Partenope',a:'PAR',p:90,c:'#2a8fd6',c2:'#ffffff',nat:'IT',lg:'Lega A'};
+async function parata(q){const rosso=/rosso/.test(q),euro=!/piatto/.test(q),righe=[],guai=[];const di=(ok,t)=>{righe.push((ok?'  ok ':'  NO ')+q+' '+t);if(!ok)guai.push(q+' '+t);};const b=await launchBrowser();try{
+  const p=await b.newPage({viewport:{width:384,height:758},deviceScaleFactor:FOTO?2:1});await installCdnRoutes(p);await p.addInitScript(f=>{if(f)window.__CPM_NO_G1711=1;},rosso);
+  await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`,{waitUntil:'domcontentloaded',timeout:120000});await p.waitForFunction(()=>typeof window.__CPM_PARATA198_C==='function',null,{timeout:120000});
+  await p.evaluate(([c,e])=>{document.body.innerHTML='<div id="parata" style="position:fixed;inset:0"></div>';ReactDOM.createRoot(document.getElementById('parata')).render(React.createElement(window.__CPM_PARATA198_C,{club:c,euroWin:e,avatarId:3,heroNum:9}));},[CLUB,euro]);
+  await p.waitForFunction(()=>window.__CPM_PARATA&&(window.__CPM_PARATA.cg23||0)>=8&&window.__CPM_PARATA.eroe&&window.__CPM_PARATA.eroe(),null,{timeout:120000});await sleep(1500);await p.evaluate(MISURE);
+  const L=[];for(let i=0;i<5;i++){const m=await p.evaluate(()=>window.__M1711('parata'));if(m)L.push(m);await sleep(600);}if(FOTO){await sleep(21000);await p.screenshot({path:FOTO+'/'+q+'.png'});}
+  const dita=(m,l)=>Object.values(m.mani[l].D).filter(d=>d<=2).length;if(L.length<5)di(false,'eroe: NON GIUDICATO');else{di(L.every(m=>dita(m,'l')>=4&&dita(m,'r')>=4),'eroe dita sul trofeo '+L.map(m=>dita(m,'l')+'+'+dita(m,'r')).join(' ')+' '+JSON.stringify(L[4].mani));
+    di(L.every(m=>['l','r'].every(l=>m.mani[l].gom>=80&&m.mani[l].gom<=172)),'eroe gomiti piegati');di(L.every(m=>m.sopra>=14),'eroe viso libero ('+L[4].sopra+' cm)');}
+  }catch(e){di(false,'ERRORE '+e.message);}finally{await b.close();}return {q,righe,guai};}
+async function giro(q){if(/^parata/.test(q))return parata(q);const rosso=q==='rosso',kind=rosso?'cup':q,righe=[],guai=[];const di=(ok,t)=>{righe.push((ok?'  ok ':'  NO ')+q+' '+t);if(!ok)guai.push(q+' '+t);};
+  const b=await launchBrowser();try{
+  const prepara=p=>p.addInitScript(f=>{window.__CPM_GLB=true;window.__CPM_CER_HOLD=1;if(f){window.__CPM_NO_G1711=1;window.__CPM_NO_G1712=1;}const iv=setInterval(()=>{const T=window.THREE;if(!T||!T.WebGLRenderer)return;clearInterval(iv);const O=T.WebGLRenderer;const N=function(o){const rr=new O(o);const r0=rr.render.bind(rr);rr.render=(sc,cam)=>{if(sc&&sc.isScene&&cam&&cam.isPerspectiveCamera)window.__SC=sc;return r0(sc,cam);};return rr;};N.prototype=O.prototype;T.WebGLRenderer=N;},5);},rosso);
+  const {page}=await apriPartita780(b,srv.address().port,{skipLoadAll:true,name:'Coppa1582'},{pagina:{viewport:{width:384,height:758},deviceScaleFactor:FOTO?2:1},prepara});
+  await page.waitForFunction(()=>window.__CPM_PHASE&&['matchday','formations','walkout','playing'].includes(window.__CPM_PHASE()),null,{timeout:90000});
+  await page.evaluate(()=>window.__CPM_AUTOPLAY&&window.__CPM_AUTOPLAY(true,{seed:1,policy:'seeded',tickMs:300}));
+  await page.waitForFunction(()=>window.__CPM_PHASE()==='playing',null,{timeout:180000});
+  await page.evaluate(()=>window.__CPM_AUTOPLAY&&window.__CPM_AUTOPLAY(false));await sleep(800);
+  await page.evaluate(MISURE);
   await page.evaluate(k=>window.__CPM_FORCE_CEREMONY({kind:k,name:'COPPA NAZIONALE'}),kind);
   const beat=()=>page.evaluate(()=>window.__CPM_PREMIO23&&window.__CPM_PREMIO23.beat);
   const T0=Date.now(),AP=[],cap=[],pas=[],ero=[];let t1=0;
