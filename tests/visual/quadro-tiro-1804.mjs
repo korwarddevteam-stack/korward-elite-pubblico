@@ -2,6 +2,7 @@
 // Tiro sul palo gi55 e gi77, gol gi77: lo zoom del giro 1703, quando eroe e porta non stavano insieme nell'apertura massima, centrava il riquadro e tagliava l'eroe durante il tocco.
 // Verde, nei primi 3 s dell'esito: eroe tagliato (piedi o testa fuori) in al massimo 2 fotogrammi da 33 ms, mai spostato di oltre 0,3 di quadro in un fotogramma.
 // Rosso (__CPM_NO_G1804): eroe tagliato in almeno 10 fotogrammi, in ogni scena.
+// [giro 2115 PO-2342] Dal giro 1859 una seconda rete tiene l'eroe nel quadro sui tiri da lontano: col solo 1804 spento il rosso non cadeva piu'. Qui si prova il 1804 da solo, quindi il 1859 e' spento in tutti e due i bracci.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -10,7 +11,7 @@ const GRUPPI = [['fail', '55,77'], ['success', '77']];
 const film = (esito, gi, rosso) => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'qt1804-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: gi, CPM_AZ: 0,
-    CPM_ESITO: esito, CPM_OGNI: 0, CPM_SEC: 3.2, CPM_FLAGS: ['__CPM_NO_G1805' /* il giro 1805 sposta la camera dietro l'eroe: qui si prova la rete di sotto, da sola */, esito === 'fail' ? '__CPM_FORCE_KIND=post' : '', rosso ? '__CPM_NO_G1804' : ''].filter(Boolean).join(',') } });
+    CPM_ESITO: esito, CPM_OGNI: 0, CPM_SEC: 3.2, CPM_FLAGS: ['__CPM_NO_G1805,__CPM_NO_G1859' /* il giro 1805 sposta la camera dietro l'eroe: qui si prova la rete di sotto, da sola */, esito === 'fail' ? '__CPM_FORCE_KIND=post' : '', rosso ? '__CPM_NO_G1804' : ''].filter(Boolean).join(',') } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); });
 });
 const dentro = p => !!p && p[2] < 1 && Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1;
