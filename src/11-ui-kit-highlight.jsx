@@ -1360,7 +1360,9 @@ function buildFolla129(scene,planes,o){
   const _R1734=!(typeof window!=='undefined'&&window.__CPM_NO_G1734);
   const R34a=_R1734?"float rr=fract(ph*3.71+iA.x*0.137),ooh=(1.0-hot)*(1.0-vip)*mix(uR.y,uR.x,isH),att=(1.0-hot)*(1.0-vip)*uR.z;standUp=max(standUp,(1.0-vip)*step(0.5,iB.y)*max(step(rr*0.8+0.1,ooh),max(step(rr*0.9+0.05,att),step(rr*1.15+0.05,uR.w))));if(desp>0.5&&rr>0.55&&rr<0.8)standUp=0.0;":"";
   const R34b=_R1734?"if(vip<0.5){if(cheer>0.5&&pose>0.5){pose=rr<0.20?4.0:(rr<0.42?6.0:1.0);}else if(desp>0.5){pose=rr<0.42?3.0:(rr<0.55?7.0:(rr<0.8?0.0:5.0));}else if(ooh>0.12+0.25*rr){pose=rr<0.62?3.0:(rr<0.8?7.0:5.0);dy=-0.05*ooh;}else if(att>0.1+0.4*rr){dy=0.0;pose=rr<0.34?5.0:(rr<0.46?3.0:(rr<0.80?4.0:0.0));}else if(uR.w>0.3&&ola<=0.5&&rr<0.45){float bt=step(0.0,sin(uT*7.0));pose=bt>0.5?2.0:0.0;}}":"";
-  const U={uT:{value:0},uEx:{value:0},uGs:{value:0},uRH:{value:0.9},uR:{value:new THREE.Vector4(0,0,0,0)}};
+  const U={uT:{value:0},uEx:{value:0},uGs:{value:0},uRH:{value:0.9},uR:{value:new THREE.Vector4(0,0,0,0)},uCo:{value:new THREE.Vector4(999,999,0,0)}};
+  /* [giro 1736] sotto il bandierone copre-settore il tifoso sta basso: niente teste, sciarpe o bandierine che bucano la tela */
+  const R36="{vec3 c36=vec3(instanceMatrix[3]);float yF=c36.x>0.0?uCo.x:uCo.y;dy-=1.1*step(abs(c36.z),uCo.z)*step(c36.y,uCo.w)*smoothstep(yF,yF+0.6,c36.y);}";
   const SKF=[[245,197,163],[232,168,112],[217,160,106],[200,149,106],[160,106,66],[139,80,48],[124,74,30],[95,56,24]];
   for(let k=0;k<n;k++){const e=L[k],st=e.st,ob=e.ob;
     const vh=(e.r1*1e6)|0;
@@ -1401,8 +1403,8 @@ function buildFolla129(scene,planes,o){
   const tc=new THREE.CanvasTexture(AT.cv),tm=new THREE.CanvasTexture(AT.mk);tc.anisotropy=4;
   const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});
   mat.onBeforeCompile=sh=>{
-    sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uMask={value:tm};
-    sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
+    sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uCo=U.uCo;sh.uniforms.uMask={value:tm};
+    sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec4 uCo;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
       "vec3 transformed=vec3(position);",
       "float ex=uEx,gs=uGs,ph=iA.y,vip=step(29.5,iA.x);float sc31=step(1.5,iC.w),inT=iC.w-2.0*sc31;",
       "float isH=step(0.5,iB.x);",
@@ -1421,7 +1423,7 @@ function buildFolla129(scene,planes,o){
       " else if(desp>0.5){dy=-0.10*uRH*ex;pose=3.0;}",
       " else{dy=sin(uT*iA.z+ph)*uRH*0.04+ola*uRH*0.55;pose=(clap>0.5&&ola<=0.5)?2.0:step(0.5,ola);}",
       "}",
-      R34b,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}","if(pose>3.5)pose=pose<4.5?1.0:(pose<5.5?3.0:(pose<6.5?1.0:0.0));",
+      R34b,R36,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}","if(pose>3.5)pose=pose<4.5?1.0:(pose<5.5?3.0:(pose<6.5?1.0:0.0));",
       "transformed.y+=dy;",
       "float u=uv.x*0.94+0.03;if(iB.w>0.5)u=1.0-u;",
       "vAtl=vec2((iA.x+u)/32.0,(3.0-pose+uv.y*0.985+0.005)/4.0);",
@@ -1446,8 +1448,8 @@ function buildFolla129(scene,planes,o){
   const mk3d=()=>{const base=_folla499Geo(false),baseA=_folla499Geo(true);
     const mat=new THREE.MeshLambertMaterial({side:THREE.FrontSide});
     mat.onBeforeCompile=sh=>{
-      sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;
-      sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;attribute float aReg;attribute vec3 aArm;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+
+      sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uCo=U.uCo;
+      sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;attribute float aReg;attribute vec3 aArm;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec4 uCo;\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+
         "vec3 rA499(vec3 v,float sd,float a,float f){float c=cos(-f),s=sin(-f);v=vec3(v.x,v.y*c-v.z*s,v.y*s+v.z*c);float t=sd*a;c=cos(t);s=sin(t);return vec3(v.x*c-v.y*s,v.x*s+v.y*c,v.z);}\n"+
         sh.vertexShader.replace("#include <beginnormal_vertex>",[
         "float ex=uEx,gs=uGs,ph=iA.y,va=iA.x,vip=step(29.5,va);float sc31=step(1.5,iC.w),inT=iC.w-2.0*sc31;",
@@ -1467,7 +1469,7 @@ function buildFolla129(scene,planes,o){
         " else if(desp>0.5){dy=-0.10*uRH*ex;pose=3.0;}",
         " else{dy=sin(uT*iA.z+ph)*uRH*0.04+ola*uRH*0.55;pose=(clap>0.5&&ola<=0.5)?2.0:step(0.5,ola);}",
         "}",
-        R34b,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}",
+        R34b,R36,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}",
         "float isFlag=step(21.5,va)*step(va,23.5),isUmb=step(23.5,va)*step(va,26.5),isScarf=step(17.5,va)*step(va,21.5),isCap=step(13.5,va)*step(va,17.5),isChild=step(26.5,va)*step(va,29.5);",
         "float kd=aArm.z;float keep=kd<0.5?1.0:(kd<1.5?isScarf:(kd<2.5?isFlag:isUmb));",
         "vec3 p499=vec3(position);vec3 nn499=vec3(normal);",
@@ -1612,14 +1614,15 @@ function _geoSciarpa1730(){const NX=12,P=[],UV=[],A=[],I=[];
   for(let j=0;j<=1;j++)for(let i=0;i<=NX;i++){P.push(i/NX,1-j,0);UV.push(i/NX,1-j);A.push(2);}
   for(let i=0;i<NX;i++){const a=i,b=i+1,c=a+NX+1,d=c+1;I.push(a,c,b,b,c,d);}return{P,UV,A,I};}
 function stoffe1730(parent,tex,lista,geoFn,nome){
-  const U={uF:{value:new THREE.Vector2(0,0)},uE:{value:new THREE.Vector2(0,0)},uG:{value:new THREE.Vector2(0,0)},uO:{value:-999},uSu:{value:new THREE.Vector2(1,1)}};
+  const U={uF:{value:new THREE.Vector2(0,0)},uE:{value:new THREE.Vector2(0,0)},uG:{value:new THREE.Vector2(0,0)},uO:{value:-999},uSu:{value:new THREE.Vector2(1,1)},uCo:{value:new THREE.Vector4(999,999,0,0)}};
   const mat=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide});
   mat.onBeforeCompile=sh=>{for(const k in U)sh.uniforms[k]=U[k];
-    sh.vertexShader="attribute float aP;attribute vec4 iP;attribute vec4 iS;attribute vec4 iQ;attribute vec4 iU;\nuniform vec2 uF;uniform vec2 uE;uniform vec2 uG;uniform float uO;uniform vec2 uSu;varying float vOmb;varying float vAsta;varying vec4 vR;\n"+
+    sh.vertexShader="attribute float aP;attribute vec4 iP;attribute vec4 iS;attribute vec4 iQ;attribute vec4 iU;\nuniform vec2 uF;uniform vec2 uE;uniform vec2 uG;uniform float uO;uniform vec2 uSu;uniform vec4 uCo;varying float vOmb;varying float vAsta;varying vec4 vR;\n"+
     sh.vertexShader.replace("#include <uv_vertex>","vUv=vec2(uv.x,uv.y);vR=iU;").replace("#include <begin_vertex>",[
     /* iP piede xyz + yaw · iS larghezza, altezza, asta, ampiezza · iQ fase, velocita', casa(1)/ospiti(0), tono · iU riquadro della tela */
     "float casa=iQ.z,ph=iQ.x,ex=casa>0.5?uE.x:uE.y,giu=casa>0.5?uG.x:uG.y,T=(casa>0.5?uF.x:uF.y);",
     "float dO=iP.z-uO,ola=uO<-900.0?0.0:exp(-dO*dO/22.0);",
+    "float yF=casa>0.5?uCo.x:uCo.y,cop=step(abs(iP.z),uCo.z+0.8)*step(iP.y,uCo.w)*smoothstep(yF,yF+0.6,iP.y)*step(iS.z,4.6);",/* [giro 1736] chi sta sotto il bandierone abbassa sciarpa e bandiera (uCo: quota del bordo che scende, casa e ospiti; mezza larghezza; quota alta) */
     "vec3 q=vec3(position);vOmb=1.0;vAsta=step(0.5,aP)*step(aP,1.5);vec3 transformed;",
     "if(aP<1.5){",
     " float w=iQ.y*T+ph,s=sin(w),c1=cos(w-0.45);",
@@ -1641,11 +1644,11 @@ function stoffe1730(parent,tex,lista,geoFn,nome){
     " float cr=cos(roll),sr=sin(roll),cp=cos(pit),sp=sin(pit);",
     " loc=vec3(loc.x*cr+loc.y*sr,-loc.x*sr+loc.y*cr,loc.z);",
     " loc=vec3(loc.x,loc.y*cp-loc.z*sp,loc.y*sp+loc.z*cp);",
-    " float sg=casa>0.5?uSu.x:uSu.y;loc.y+=ola*0.5+ex*0.35*abs(sin(T*6.0+ph))-(1.0-sg)*(iS.z+0.6);loc*=step(0.02,sg);",/* [giro 1732] durante la coreografia le bandiere si abbassano */
+    " float sg=(casa>0.5?uSu.x:uSu.y)*(1.0-cop);loc.y+=ola*0.5+ex*0.35*abs(sin(T*6.0+ph))-(1.0-sg)*(iS.z+0.6);loc*=step(0.02,sg);",/* [giro 1732] durante la coreografia le bandiere si abbassano */
     " transformed=loc;",
     "}else{",/* la sciarpa: u lungo la stoffa; pugni a 0.16 e 0.84 */
     " float u=q.x,vy=q.y,m=0.16,a=clamp((u-m)/(1.0-2.0*m),0.0,1.0);float fuori=max(m-u,u-1.0+m)/m;fuori=max(fuori,0.0);",
-    " float su=casa>0.5?uSu.x:uSu.y;float teso=iS.x*0.66;",
+    " float su=(casa>0.5?uSu.x:uSu.y)*(1.0-cop);float teso=iS.x*0.66;",
     " float X=(a-0.5)*teso+sign(u-0.5)*fuori*0.05;",
     " float sag=-0.10*iS.x*(4.0*a*(1.0-a))*(1.0-0.5*ex);",
     " float osc=sin(iQ.y*T+ph*0.25+iP.z*0.12);",
@@ -1718,6 +1721,53 @@ function torce1733(parent,liste,alto){
       "gl_PointSize=clamp(uH*1.05*projectionMatrix[1][1]*0.5/-mv.z,5.0,30.0)*step(0.01,on);}",
     fragmentShader:"varying float vA;\nvoid main(){float d=length(gl_PointCoord-0.5)*2.0;if(d>1.0)discard;float c=smoothstep(0.34,0.10,d),h=pow(1.0-d,2.6)*0.55;gl_FragColor=vec4(vec3(0.93,0.97,1.0)*(c+h)*vA,1.0);}"}));
   m.frustumCulled=false;m.raycast=()=>{};m.visible=false;m.renderOrder=6;m.name='torce1733';parent.add(m);return {m,U,n:S.length};}
+/* [giro 1736 · PO-1963 — rosso __CPM_NO_G1736] LE GARE CHE CONTANO. Il bandierone copre-settore: una tela sola stesa sulle teste dell'anello basso, che si
+   srotola dall'alto e ondeggia sotto le mani di chi la regge. a/b = [x,y] del bordo alto e basso (l'anello e' un piano inclinato), semi = mezza larghezza. */
+function _g1736(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1736);}
+function _telaCopri1736(c1,c2,sigla,motto){
+  const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');
+  for(let i=0;i<11;i++){x.fillStyle=i%2?c2:c1;x.fillRect(i*1024/11,0,1024/11+1,512);}
+  const scudo=(k,col)=>{const w=172*k,h=196*k,cy=204;x.beginPath();x.moveTo(512-w,cy-h*0.86);x.quadraticCurveTo(512,cy-h*1.04,512+w,cy-h*0.86);x.lineTo(512+w,cy+h*0.12);x.quadraticCurveTo(512+w*0.92,cy+h*0.72,512,cy+h);x.quadraticCurveTo(512-w*0.92,cy+h*0.72,512-w,cy+h*0.12);x.closePath();x.fillStyle=col;x.fill();};
+  scudo(1.08,'rgba(0,0,0,0.28)');scudo(1.04,c2);scudo(0.95,c1);scudo(0.88,c2);scudo(0.84,c1);
+  const testo=(t,cy,px,mw,col,bordo)=>{let f=px;const s=String(t||'').toUpperCase();if(!s)return;x.font="900 "+f+"px Arial, sans-serif";const w=x.measureText(s).width;if(w>mw){f=Math.floor(f*mw/w);x.font="900 "+f+"px Arial, sans-serif";}
+    x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';if(bordo){x.lineWidth=f*0.12;x.strokeStyle=bordo;x.strokeText(s,512,cy);}x.fillStyle=col;x.fillText(s,512,cy);};
+  testo(sigla,196,150,240,c2,'rgba(0,0,0,0.35)');
+  x.fillStyle=c2;x.fillRect(0,408,1024,92);x.fillStyle=c1;x.fillRect(0,416,1024,76);testo(motto,456,64,960,c2,'rgba(0,0,0,0.35)');
+  x.strokeStyle=c2;x.lineWidth=14;x.strokeRect(7,7,1010,498);
+  const t=new THREE.CanvasTexture(c);if(THREE.sRGBEncoding!=null)t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;}
+function copri1736(parent,o){
+  const NU=36,NV=14,P=[],UV=[],I=[];for(let j=0;j<=NV;j++)for(let i=0;i<=NU;i++){P.push(0,0,(i/NU*2-1)*o.semi);UV.push(i/NU,j/NV);}
+  for(let j=0;j<NV;j++)for(let i=0;i<NU;i++){const a=j*(NU+1)+i,b=a+1,c=a+NU+1,d=c+1;I.push(a,c,b,b,c,d);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));g.setIndex(I);
+  const U={uT:{value:0},uA:{value:0},uM:{value:_telaCopri1736(o.c1,o.c2,o.sigla,o.motto)},uS:{value:new THREE.Vector4(o.a[0],o.a[1],o.b[0],o.b[1])},uR:{value:o.casa?1:0},uW:{value:Math.max(0.35,Math.min(1,(o.a[1]-o.b[1])/7))},uLu:{value:1}};
+  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:U,side:THREE.DoubleSide,
+    vertexShader:"uniform float uT;uniform float uA;uniform vec4 uS;uniform float uR;uniform float uW;varying vec2 vU;varying float vL;\n"+
+      "float onda(vec2 q){return uW*(0.26*sin(q.x*21.0-uT*2.4+q.y*3.0)+0.17*sin(q.x*39.0+q.y*9.0+uT*3.3)+0.20*sin(q.y*13.0-uT*2.1+q.x*7.0));}\n"+
+      "void main(){float v=min(uv.y,uA);vec2 q=vec2(uv.x,v);float h=onda(q),dx=(onda(q+vec2(0.012,0.0))-h),dy=(onda(q+vec2(0.0,0.03))-h);\n"+
+      "float orlo=smoothstep(0.0,0.05,uv.x)*smoothstep(1.0,0.95,uv.x);vec2 xy=mix(uS.xy,uS.zw,v);float rot=step(0.02,uA)*step(uA,0.985)*smoothstep(uA-0.10,uA,uv.y)*0.55;\n"+
+      "vec3 p=vec3(xy.x,xy.y+h*mix(0.5,1.0,orlo)-0.35*(1.0-orlo)+rot,position.z);vL=1.0-1.5*dx-1.0*dy-0.35*rot;vU=vec2(uR>0.5?uv.x:1.0-uv.x,1.0-v);\n"+
+      "gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}",
+    fragmentShader:"uniform sampler2D uM;uniform float uLu;varying vec2 vU;varying float vL;\nvoid main(){vec4 t=texture2D(uM,vU);gl_FragColor=vec4(pow(t.rgb,vec3(1.95))*clamp(vL,0.45,1.2)*uLu,1.0);\n#include <encodings_fragment>\n}"}));
+  m.frustumCulled=false;m.raycast=()=>{};m.visible=false;m.name='copri1736';m.userData.ost245=false;parent.add(m);return{m,U};}
+/* i tamburi in prima fila: fusto nei colori della squadra, due pelli chiare, la mazza che batte a tempo. Una mesh a istanze per tutto lo stadio. */
+function tamburi1736(parent,lista){
+  const P=[],K=[],A=[],I=[],N=12,R=0.46,L=0.30;/* K: 0 fusto, 1 cerchio, 2 pelle, 3 mazza · A: 1 = si muove */
+  const anello=(x0,x1,r0,r1,k)=>{const b=P.length/3;for(let i=0;i<=N;i++){const t=i/N*Math.PI*2,c=Math.cos(t),s=Math.sin(t);P.push(x0,c*r0,s*r0,x1,c*r1,s*r1);K.push(k,k);A.push(0,0);}for(let i=0;i<N;i++){const a=b+i*2;I.push(a,a+1,a+2,a+1,a+3,a+2);}};
+  anello(-L,L,R,R,0);for(const s of [-1,1]){anello(s*L,s*(L-0.07),R*1.12,R*1.12,1);anello(s*L,s*L,R*1.12,R*0.92,1);anello(s*L,s*L,R*0.92,0,2);}
+  const asta=(r,x0,y0,x1,y1)=>{const b=P.length/3;for(const [x,y] of [[x0,y0],[x1,y1]])for(let i=0;i<4;i++){const t=i*Math.PI/2;P.push(x+Math.cos(t)*r,y,Math.sin(t)*r);K.push(3);A.push(1);}for(let i=0;i<4;i++){const j=(i+1)%4;I.push(b+i,b+4+i,b+j,b+j,b+4+i,b+4+j);}};
+  asta(0.035,-L-0.10,0.95,-L-0.10,0.12);asta(0.11,-L-0.10,0.24,-L-0.10,0.02);
+  const g=new THREE.InstancedBufferGeometry(),n=lista.length,iP=new Float32Array(n*4),iK=new Float32Array(n*3),iC=new Float32Array(n*3),z=new THREE.Color();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aK',new THREE.Float32BufferAttribute(K,1));g.setAttribute('aM',new THREE.Float32BufferAttribute(A,1));g.setIndex(I);
+  lista.forEach((e,i)=>{iP.set([e.x,e.y,e.z,e.casa?0:Math.PI],i*4);z.set(e.c1);iK.set([z.r,z.g,z.b],i*3);z.set(e.c2);iC.set([z.r,z.g,z.b],i*3);});
+  g.setAttribute('iP',new THREE.InstancedBufferAttribute(iP,4));g.setAttribute('iK',new THREE.InstancedBufferAttribute(iK,3));g.setAttribute('iC',new THREE.InstancedBufferAttribute(iC,3));g.instanceCount=n;
+  const U={uT:{value:0},uLu:{value:1}};
+  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:U,side:THREE.DoubleSide,
+    vertexShader:"attribute float aK;attribute float aM;attribute vec4 iP;attribute vec3 iK;attribute vec3 iC;uniform float uT;varying vec3 vC;\n"+
+      "void main(){float b=pow(abs(sin(uT*3.4+iP.w)),3.0);vec3 p=position;if(aM>0.5){float d=p.y-0.95,a=-0.75*b;p.x=-0.40+(p.x+0.40)*cos(a)+d*sin(a);p.y=0.95+d*cos(a);}\n"+
+      "float c=cos(iP.w),s=sin(iP.w);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+iP.xyz;p.y+=0.02*(1.0-b);\n"+
+      "float rr=length(position.yz);vC=(aK<0.5?iK*(0.80+0.25*position.y/0.46):aK<1.5?iC*0.9:aK<2.5?mix(vec3(0.93,0.90,0.82),vec3(0.70,0.66,0.58),step(0.4,rr)):vec3(0.36,0.22,0.12));gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}",
+    fragmentShader:"uniform float uLu;varying vec3 vC;\nvoid main(){gl_FragColor=vec4(pow(max(vC,0.0),vec3(2.2))*uLu,1.0);\n#include <encodings_fragment>\n}"}));
+  m.frustumCulled=false;m.raycast=()=>{};m.name='tamburi1736';parent.add(m);return{m,U,n};}
 function tessere1732(posti,tx,modo,uvDi,cella){
   const Q=[];for(let i=0;i<posti.length;i+=4){const uv=uvDi(posti[i],posti[i+1],posti[i+2]);if(uv)Q.push([i,uv[0],uv[1]]);}
   if(Q.length<120)return null;
