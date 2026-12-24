@@ -1426,7 +1426,7 @@ function _scegliGesto23(a,want,ai,chiave,lbl,lato){
   /* [23/09 POC — ROVESCIATA VERA, decisione PO] la scelta letta dal giocatore vince: «Rovesciata!»/«sforbiciata» montano la clip
      rovesciata (Mixamo, cartella del PO). Rosso __CPM_NO_ROVESCIATA23. Il contatto si allinea all'impatto al montaggio (vedi sotto). */
   if(ai===0&&a._gScissor&&lbl&&/rovesciat|sforbiciat/i.test(String(lbl))&&(want==='kick'||want==='volley'))return _segna(a._gScissor);
-  if(want==='miss'&&ai===0&&a._gDisapp)return _segna(a._gDisapp);/* [7.999.41] l'occasione sprecata dell'eroe: il disappunto del PO */
+  if(want==='miss'&&a._gDisapp&&(ai===0||!(typeof window!=='undefined'&&window.__CPM_NO_G2141)))return _segna(a._gDisapp);/* [giro 2141] anche il compagno *//* [7.999.41] l'occasione sprecata dell'eroe: il disappunto del PO */
   if(want==='hocus'){const _h588=(ai===0&&_PIEDE31==='L'&&a._gHocusL588)?a._gHocusL588:a.gestures.hocus;return _h588?_segna(_h588,_nm(_h588)):_h588;}/* [giro 588 PO-759] l'hocus pocus fatto da noi; il mancino usa lo specchio */
   if(want==='sterzata'){const _s570=(ai===0&&_PIEDE31==='L'&&a._gSterzL570)?a._gSterzL570:a.gestures.sterzata;return _s570?_segna(_s570,_nm(_s570)):_s570;}/* [giro 570] il mancino sterza col sinistro; il testimone __CPM_VAR23.sterzata porta il nome vero della clip */
   if(want==='doppio'){const _d572=(ai===0&&_PIEDE31==='L'&&a._gDoppioL572)?a._gDoppioL572:a.gestures.doppio;return _d572?_segna(_d572,_nm(_d572)):_d572;}/* [giro 572] il mancino comincia col sinistro; il testimone __CPM_VAR23.doppio porta il nome vero della clip */
@@ -8442,6 +8442,13 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         m673._porta415={sk:P.hlSitKey,y:m673.rotation.y};/* [giro 415] la mira verso la porta la legge anche il corpo GLB (che non eredita la rotazione della mesh logica) */
         if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_FACE673=window.__CPM_FACE673||[]).push({g:nome673,x:+m673.position.x.toFixed(1),ry:+m673.rotation.y.toFixed(2)});}catch(_e){}}
       }catch(_e673){}};
+      /* [giro 2141 PO-2368, rosso __CPM_NO_G2141] IL COMPAGNO CHE SBAGLIA LA CONCLUSIONE NON RESTA IMPALATO. Visto in partite vere (seme 221
+         h1 «Uno-due» tiro fuori, seme 223 h2 «Filtrante» tiro parato): finito il calcio il compagno restava fermo nella posa di riposo per
+         2-3 s, mentre il pallone rotolava via. Ora, sull'occasione sprecata (esito «chance»), 0,3 s dopo la fine del suo gesto di
+         conclusione (canale _mateFx libero) fa il disappunto, lo stesso gesto dell'eroe. */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G2141)){const S41=sr.current,M41=S41._mateFx,_res41=P.matchPhase==='hl_result'&&P.hlOutcomeKind==='chance';
+        if(_res41&&M41&&M41.mesh&&M41.mesh!==hero&&/^(kick|header|volley)$/.test(M41.name)&&!(S41._d2141&&S41._d2141.k===P.hlSitKey)&&(S41.players||[]).some((pp,ii)=>pp.mesh===M41.mesh&&((P.allPlayers||[])[ii]||{}).team==='home'))S41._d2141={k:P.hlSitKey,m:M41.mesh,w:0,f:0};
+        const D41=S41._d2141;if(D41&&D41.k===P.hlSitKey&&!D41.f&&_res41&&!M41){D41.w+=dt;if(D41.w>=0.3){S41._mateFx={mesh:D41.m,name:'miss',t:2.2,c2141:1};D41.f=1;if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_G2141=window.__CPM_G2141||[]).push({k:P.hlSitKey,x:+D41.m.position.x.toFixed(1)});}catch(_e){}}}}}
       if(sr.current._mateFx){sr.current._mateFx.t-=dt;if(sr.current._mateFx.t<=0)sr.current._mateFx=null;}
       {/* [23/09 POC — LETTORE DEL BRAIN] richieste di gesto PER CORPO (`mesh._brainG`), vita 0,6 s; nel solo gioco vivo:
           negli highlight il gesto lo decide ancora la scena (fase 3 della roadmap). */
