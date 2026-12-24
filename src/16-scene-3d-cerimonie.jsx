@@ -1972,7 +1972,7 @@ const TESTE470={S:512,RL:512,stato:0,attese:[],dati:null,pelle:null,atl:null,geo
   /* classe di volume → [spessore minimo, massimo (mm), rilievo delle ciocche (mm), grana: 0 fili · 1 ricci] */
   VOL:{R:[0,0,0,0],S:[1.5,7,0.3,0],D:[4,13,0.5,0],W:[5,16,1.6,0.4],C:[8,24,3.6,1],M:[12,36,5.5,1],A:[14,45,3.6,1],L:[2.5,8,0.3,0],F:[6,18,1.0,0.3],
     /* [giro 493] K = corti crespi: la classe del catalogo dice ricci/afro ma la sagoma della figurina ai lati e' una rasatura (vedi _modello470) */K:[2,9,0.4,0.3]},
-  LOD:{4866:'lod0',1825:'lod1',680:'lod2'}};
+  LOD:{4866:'lod0',1825:'lod1',680:'lod2',1731:'lod1',629:'lod2'/* i due file rifatti dal giro 1749 */}};
 /* [giro 474] rosso dei cinque difetti: con window.__CPM_NO_G474 la testa torna a quella del giro 470 */
 function _v474(){const M=_VM496;if(M&&M.v474!==undefined)return M.v474;const r=_v474x();if(M)M.v474=r;return r;}/* [giro 496] memoria durante la cottura */
 function _v474x(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G474);}catch(_e){return true;}}
