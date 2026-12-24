@@ -71146,6 +71146,23 @@ function _scena876(){try{if(!_g876()||typeof THREE==='undefined'||typeof window=
   return true;}catch(_e){return false;}}
 /* [giro 1029 PO-1219] alberi del ritiro: chiome mosse e morbide invece dei poliedri a facce piatte, verdi portati a lineare. Rosso __CPM_NO_G1029R. */
 function _g1029r(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029R);}catch(_e){return true;}}
+function _g1756(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1756);}catch(_e){return true;}}
+/* [giro 1756 · PO-1983, Antonio 24/12 00:28 «migliora tutti i dettagli 3D»] LE FRONDE. Gli alberi del bordo campo e degli autografi erano palle verdi col
+   contorno liscio. Ogni chioma (istanza di `nucleo`) prende un guscio di ciuffi di foglie ritagliate rivolti in fuori; la palla resta dentro, piu' piccola e
+   scura, a chiudere i vuoti. Una chiamata di disegno in piu' per scena, una tela sola. `extra` = altre matrici (cespugli) con la stessa forma.
+   Rosso __CPM_NO_G1756, testimone __CPM_FRONDE1756, guardiano alberi-1756. */
+function _fronde1756(T,nucleo,extra){const rr=n=>{const v=Math.sin(n*12.9898+4.1)*43758.5453;return v-Math.floor(v);};
+  const c=document.createElement('canvas');c.width=c.height=256;{const g=c.getContext('2d');for(let i=0;i<330;i++){const a=rr(i*3)*6.283,d=Math.sqrt(rr(i*5))*104*(0.78+0.22*Math.sin(a*5+1)),x=128+Math.cos(a)*d,y=128+Math.sin(a)*d,l=9+rr(i*7)*8,v=(110+i/330*110+rr(i*11)*36)|0;g.save();g.translate(x,y);g.rotate(a+(rr(i*13)-0.5)*2.4);
+      g.fillStyle=`rgb(${(v*0.93)|0},${v},${(v*0.66)|0})`;g.beginPath();g.moveTo(-l,0);g.quadraticCurveTo(0,-l*0.62,l,0);g.quadraticCurveTo(0,l*0.62,-l,0);g.fill();g.strokeStyle='rgba(20,40,8,0.35)';g.lineWidth=1;g.beginPath();g.moveTo(-l,0);g.lineTo(l,0);g.stroke();g.restore();}}
+  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=2;
+  const P=[],N=[],U=[],C=[],I=[],X=new T.Vector3(),Y=new T.Vector3(),n=new T.Vector3(),z=new T.Vector3(),q=new T.Vector3(),NC=64;
+  for(let i=0;i<NC;i++){const h=1-2*(i+0.5)/NC,a=i*2.39996,r=Math.sqrt(1-h*h);n.set(Math.cos(a)*r,h,Math.sin(a)*r);z.copy(n);z.x+=(rr(i*17)-0.5)*1.5;z.y+=(rr(i*19)-0.5)*1.1;z.z+=(rr(i*23)-0.5)*1.5;z.normalize();X.set(0,1,0).cross(z);if(X.lengthSq()<0.01)X.set(1,0,0);X.normalize();Y.copy(z).cross(X);
+    const gi=rr(i*29)*6.283,m=0.36+rr(i*31)*0.16,R=0.82+rr(i*37)*0.16,b=P.length/3,lu=(0.52+0.5*(h*0.5+0.5))*(0.82+rr(i*41)*0.36);
+    for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){const u=(sx*Math.cos(gi)-sy*Math.sin(gi))*m,v=(sx*Math.sin(gi)+sy*Math.cos(gi))*m;q.copy(n).multiplyScalar(R).addScaledVector(X,u).addScaledVector(Y,v);P.push(q.x,q.y,q.z);N.push(n.x,n.y,n.z);U.push((sx+1)/2,(sy+1)/2);C.push(lu,lu,lu*0.9);}I.push(b,b+1,b+2,b,b+2,b+3);}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);
+  const ex=extra||[],tot=nucleo.count+ex.length,m=new T.InstancedMesh(g,new T.MeshLambertMaterial({map:t,vertexColors:true,alphaTest:0.4}),tot),M=new T.Matrix4(),Sc=new T.Matrix4().makeScale(0.84,0.84,0.84),k=new T.Color();
+  for(let i=0;i<nucleo.count;i++){nucleo.getMatrixAt(i,M);m.setMatrixAt(i,M);M.multiply(Sc);nucleo.setMatrixAt(i,M);if(nucleo.instanceColor){nucleo.getColorAt(i,k);m.setColorAt(i,k.clone().multiplyScalar(1.9));nucleo.setColorAt(i,k.multiplyScalar(0.5));}}
+  ex.forEach((e,i)=>{m.setMatrixAt(nucleo.count+i,e.m);m.setColorAt(nucleo.count+i,e.c);});nucleo.instanceMatrix.needsUpdate=true;if(nucleo.instanceColor)nucleo.instanceColor.needsUpdate=true;m.frustumCulled=false;m.name='fronde1756';try{window.__CPM_FRONDE1756={chiome:nucleo.count,cespugli:ex.length};}catch(_e){}return m;}
 function _chioma1029(T,g,amp){const rr=n=>{const v=Math.sin(n*12.9898+78.233)*43758.5453;return v-Math.floor(v);};const pp=g.attributes.position,v=new T.Vector3(),c=new T.Vector3();
   g.computeBoundingBox();g.boundingBox.getCenter(c);const nn=new Float32Array(pp.count*3);
   for(let k=0;k<pp.count;k++){v.fromBufferAttribute(pp,k);const key=Math.round(v.x*97)*7+Math.round(v.y*97)*13+Math.round(v.z*97)*17;const j=1-amp/2+amp*rr(key);
@@ -71190,7 +71207,7 @@ function _bordo1173(o){const {T,scene,homeHex,prato,chiome}=o;const W={pezzi:0,s
     cm.onBeforeCompile=sh=>{sh.uniforms.macro1173={value:t};sh.fragmentShader='uniform sampler2D macro1173;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n\tdiffuseColor.rgb*=sRGBToLinear(texture2D(macro1173,vUv/32.0)).rgb*1.35;');};cm.needsUpdate=true;}
   /* le chiome: trama di foglie (nello stesso disegno, nessuna chiamata in piu') */
   if(chiome){const tF=tela(128,128,(g,w,h)=>{g.fillStyle='#d8d8d8';g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){const v=rn();g.fillStyle=v<0.5?'rgba(20,35,10,'+(0.12+rn()*0.18)+')':'rgba(255,255,230,'+(0.1+rn()*0.15)+')';g.beginPath();g.ellipse(rn()*w,rn()*h,1+rn()*1.6,0.7+rn()*1.1,rn()*3,0,Math.PI*2);g.fill();}});
-    tF.wrapS=tF.wrapT=T.RepeatWrapping;tF.repeat.set(4,4);chiome.material=new T.MeshLambertMaterial({color:0xffffff,map:tF});}
+    tF.wrapS=tF.wrapT=T.RepeatWrapping;tF.repeat.set(4,4);chiome.material=new T.MeshLambertMaterial({color:0xffffff,map:tF});if(_g1756()){try{ag(_fronde1756(T,chiome));}catch(_e){try{console.warn('fronde1756',_e);}catch(_e2){}}}}
   /* LA PANCHINA */
   {const g=new T.Group();g.position.set(1.2,0,-1.9);ag(g);
     const vetro=L(0xc4d3de,{transparent:true,opacity:0.2,depthWrite:false,side:T.DoubleSide}),alu=L(0xb9bfc6),scuro=L(0x2b2f36);
@@ -71219,7 +71236,11 @@ function _bordo1173(o){const {T,scene,homeHex,prato,chiome}=o;const W={pezzi:0,s
     const P=[],N=[];for(let i=0;i<6;i++){const x=-1.7+i*0.68,gi=gS.index?gS.toNonIndexed():gS.clone();gi.translate(x,0,0);const p=gi.attributes.position,n=gi.attributes.normal;for(let k=0;k<p.count;k++){P.push(p.getX(k),p.getY(k),p.getZ(k));N.push(n.getX(k),n.getY(k),n.getZ(k));}gi.dispose();
       const pi=new T.Mesh(new T.CylinderGeometry(0.025,0.03,0.1,8),scuro);pi.position.set(x,0.4,-0.2);ag(pi,g);}
     gS.dispose();const GS=new T.BufferGeometry();GS.setAttribute('position',new T.Float32BufferAttribute(P,3));GS.setAttribute('normal',new T.Float32BufferAttribute(N,3));
-    ag(new T.Mesh(GS,new T.MeshPhongMaterial({color:homeHex,shininess:22,specular:0x161616})),g);W.sedili=6;/* plastica lucida: il riflesso sul guscio e' cio' che lo fa leggere come sedile */
+    ag(new T.Mesh(GS,new T.MeshPhongMaterial(_g1756()?{color:homeHex,shininess:46,specular:0x0b0b0b}:{color:homeHex,shininess:22,specular:0x161616})),g);W.sedili=6;
+    if(_g1756()){/* [giro 1756] lo stemma stampato sugli schienali e l'ombra della panchina sull'erba e sulla gomma */const ts=tela(128,128,(k,w,h)=>{k.clearRect(0,0,w,h);k.beginPath();k.moveTo(28,16);k.lineTo(100,16);k.lineTo(100,66);k.quadraticCurveTo(100,100,64,116);k.quadraticCurveTo(28,100,28,66);k.closePath();k.fillStyle=o.awayHex||'#ffffff';k.fill();k.lineWidth=6;k.strokeStyle='rgba(0,0,0,0.35)';k.stroke();k.fillStyle=homeHex;k.font="900 40px 'Barlow Condensed',Arial,sans-serif";k.textAlign='center';k.textBaseline='middle';k.fillText(o.sigla||'FC',64,60,60);});ts.encoding=T.sRGBEncoding;
+      const p=[],u=[],id=[];for(let i=0;i<6;i++){const x=-1.7+i*0.68,b=p.length/3;p.push(x-0.09,0.7,-0.208,x+0.09,0.7,-0.208,x+0.09,0.88,-0.232,x-0.09,0.88,-0.232);u.push(0,0,1,0,1,1,0,1);id.push(b,b+1,b+2,b,b+2,b+3);}const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(p,3));gg.setAttribute('uv',new T.Float32BufferAttribute(u,2));gg.setIndex(id);gg.computeVertexNormals();
+      ag(new T.Mesh(gg,new T.MeshLambertMaterial({map:ts,transparent:true,depthWrite:false})),g);
+      const to=tela(256,128,(k,w,h)=>{k.shadowColor='#000';k.shadowBlur=26;k.fillStyle='#000';k.shadowOffsetX=1000;k.fillRect(-1000+30,30,w-60,h-60);});const om=new T.Mesh(new T.PlaneGeometry(5.6,2.7),new T.MeshBasicMaterial({map:to,transparent:true,opacity:0.42,depthWrite:false}));om.rotation.x=-Math.PI/2;om.position.set(0.1,0.056,-0.1);ag(om,g);}/* plastica lucida: il riflesso sul guscio e' cio' che lo fa leggere come sedile */
     for(let i=0;i<7;i++){const x=-2.04+i*0.68;const p=new T.Mesh(new T.CylinderGeometry(0.03,0.04,0.34,8),scuro);p.position.set(x,0.17,-0.22);ag(p,g);}
     /* l'asciugamano piegato su un sedile e le borracce sul pavimento */
     {const a=bx(0.32,0.035,0.24,L(0xf2f2ef),-1.02,0.47,-0.02,g);a.rotation.y=0.12;bx(0.322,0.037,0.04,L(homeHex),-1.02,0.471,0.06,g).rotation.y=0.12;
@@ -71337,7 +71358,7 @@ function BordoCampoStage876({club=null,coachName="mister"}){
       const pm=new T.MeshStandardMaterial({map:pt,roughness:0.5});
       [[-1.3,0.2],[-0.9,-0.5],[2.9,0.9],[-2.2,-0.9]].forEach(([x,z])=>{const b=new T.Mesh(new T.SphereGeometry(0.11,16,12),pm);b.position.set(x,0.11,z);scene.add(b);});
       if(!_v1173){const sac=new T.Mesh(new T.SphereGeometry(0.32,12,10),new T.MeshStandardMaterial({color:0x1f2937,roughness:0.9}));sac.scale.set(1,0.7,1);sac.position.set(-1.6,0.22,-0.9);scene.add(sac);}}
-    if(_v1173){try{stato.bordo1173=_bordo1173({T,scene,homeHex,prato:_pr1173,chiome:_ch1173});}catch(_e){try{console.warn('[CPM-1173]',_e&&_e.message);}catch(_ee){}}}
+    if(_v1173){try{stato.bordo1173=_bordo1173({T,scene,homeHex,awayHex:(club&&club.c2)||'#ffffff',sigla:String((club&&club.a)||'FC').slice(0,3).toUpperCase(),prato:_pr1173,chiome:_ch1173});}catch(_e){try{console.warn('[CPM-1173]',_e&&_e.message);}catch(_ee){}}}
     /* ── luci: le stesse del campo del ritiro di giorno (giro 489: cielo, sole, pannello dal lato della camera) ── */
     scene.add(new T.HemisphereLight(0xd8ecff,0x4f8038,0.85));
     {const s1=new T.DirectionalLight(0xfff3dc,0.95);s1.position.set(18,38,26);scene.add(s1);const f=new T.DirectionalLight(0xffffff,0.75);f.position.set(2,7,30);scene.add(f);}
@@ -71487,15 +71508,17 @@ function _aut1184(o){const {T,scene,piazzale,muro,vetro,porta,homeHex,escludi}=o
   const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=1;if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;return t;};
   const ag=(m,p)=>{m.userData.s1184=1;(p||scene).add(m);W.pezzi++;return m;};const S=(c,r,me)=>new T.MeshStandardMaterial({color:c,roughness:r==null?0.6:r,metalness:me||0});
   /* 1. il cielo: volta che sfuma dall'azzurro pieno al chiaro sull'orizzonte, una fascia di nuvole */
-  {const t=tela(512,128,(g,w,h)=>{const rg=g.createLinearGradient(0,0,0,h);rg.addColorStop(0,'#3f80cc');rg.addColorStop(0.55,'#7fb2e2');rg.addColorStop(1,'#d6eaf7');g.fillStyle=rg;g.fillRect(0,0,w,h);
-      for(let k=0;k<22;k++){const cx=rn()*w,cy=h*(0.55+rn()*0.33),L=35+rn()*90,Hh=5+rn()*10;/* la tela e' larga 512 per tutto il giro: le nuvole si allargano sull'orizzonte, piu' sottili in alto */
+  {const t=tela(512,128,(g,w,h)=>{const rg=g.createLinearGradient(0,0,0,h);const _b1756=_g1756();/* [giro 1756] il quadro vede solo la fascia bassa della volta: era un velo grigio */rg.addColorStop(0,_b1756?'#2461b4':'#3f80cc');rg.addColorStop(0.55,_b1756?'#4a90d8':'#7fb2e2');rg.addColorStop(1,_b1756?'#a9d2f0':'#d6eaf7');g.fillStyle=rg;g.fillRect(0,0,w,h);
+      for(let k=0;k<(_b1756?9:22);k++){const cx=rn()*w,cy=h*(0.55+rn()*0.33),L=35+rn()*90,Hh=5+rn()*10;/* la tela e' larga 512 per tutto il giro: le nuvole si allargano sull'orizzonte, piu' sottili in alto */
         for(let j=0;j<9;j++){const x=cx+(rn()-0.5)*L,y=cy+(rn()-0.5)*Hh*0.8,r=Hh*(0.7+rn()*0.9);const gg=g.createRadialGradient(x,y,0,x,y,r);const c=y<cy?'rgba(255,255,255,':'rgba(220,228,238,';
           gg.addColorStop(0,c+'0.75)');gg.addColorStop(0.6,c+'0.3)');gg.addColorStop(1,c+'0)');g.fillStyle=gg;g.save();g.translate(x,y);g.scale(1.9,0.75);g.translate(-x,-y);g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();g.restore();}}});
-    const m=ag(new T.Mesh(new T.SphereGeometry(150,24,10,0,Math.PI*2,0,Math.PI*0.55),new T.MeshBasicMaterial({map:t,side:T.BackSide,depthWrite:false,fog:false})));m.renderOrder=-3;W.cielo=1;W.nuvole=22;}
+    const m=ag(new T.Mesh(new T.SphereGeometry(150,24,10,0,Math.PI*2,0,Math.PI*0.55),new T.MeshBasicMaterial({map:t,side:T.BackSide,depthWrite:false,fog:false})));m.renderOrder=-3;if(_g1756())m.material.color.setRGB(1.3,1.55,1.75);W.cielo=1;W.nuvole=22;}
   /* 2. oltre il tetto: le chiome degli alberi del centro (tre tinte, una chiamata) e due torri faro dei campi */
   {const N=22,ge=new T.IcosahedronGeometry(1,2),mI=new T.InstancedMesh(typeof _chioma1029==='function'?_chioma1029(T,ge,0.3):ge,S(0xffffff,1),N),M=new T.Matrix4(),q=new T.Quaternion(),s=new T.Vector3(),p=new T.Vector3(),cl=new T.Color();
     const verdi=[0x2a5a2a,0x34672f,0x244f26,0x3b6e33];for(let i=0;i<N;i++){const x=-17+i*1.65+(rn()-0.5)*0.8,z=-13.5-rn()*3,k=1.2+rn()*0.9;p.set(x,3.9+rn()*1.3,z);s.set(k*1.1,k*1.25,k);M.compose(p,q,s);mI.setMatrixAt(i,M);cl.setHex(verdi[i%4]).convertSRGBToLinear();mI.setColorAt(i,cl);}
     ag(mI);W.alberi=N;
+    if(_g1756()){try{/* [giro 1756] fronde vere e la siepe ai due lati dell'ingresso */const ex=[],zf=muro?muro.position.z+0.61+0.42:-6;for(let i=0;i<24;i++){const x=i<11?-7.2+i*0.52:3.2+(i-11)*0.48,k=0.36+rn()*0.1;p.set(x,0.42+rn()*0.06,zf);s.set(k,k*1.25,k);M.compose(p,q,s);cl.setHex(verdi[i%4]).convertSRGBToLinear().multiplyScalar(1.6);ex.push({m:M.clone(),c:cl.clone()});}
+      ag(_fronde1756(T,mI,ex));}catch(_e){try{console.warn('fronde1756',_e);}catch(_e2){}}}
     const MET=()=>S(0x8b9098,0.45,0.4);[[-9.5,-16],[11,-17]].forEach(([x,z])=>{const pa=ag(new T.Mesh(new T.CylinderGeometry(0.16,0.24,14,10),MET()));pa.position.set(x,7,z);const te=ag(new T.Mesh(new T.BoxGeometry(2.2,1.2,0.3),MET()));te.position.set(x,14.3,z);});W.fari=2;}
   /* 3. la facciata: pannelli chiari con le fughe, zoccolo scuro, colature sotto il cornicione, pluviali e due lampade a muro */
   if(muro&&muro.material){const t=tela(1024,264,(g,w,h)=>{g.fillStyle='#e7e2d6';g.fillRect(0,0,w,h);
@@ -71510,7 +71533,7 @@ function _aut1184(o){const {T,scene,piazzale,muro,vetro,porta,homeHex,escludi}=o
     [-1.0,2.0].forEach(x=>{const ti=ag(new T.Mesh(new T.CylinderGeometry(0.012,0.012,1.25,6),S(0x9aa0a8,0.45,0.4)));ti.rotation.x=0.9;ti.position.set(x,3.0,fz+0.45);});W.facciata=1;}
   /* 4. la vetrata: riflesso del cielo con due nuvole, montanti ogni 1,25 m, tende a meta', qualche luce dentro */
   if(vetro&&vetro.material){const t=tela(1024,72,(g,w,h)=>{const rg=g.createLinearGradient(0,0,0,h);rg.addColorStop(0,'#86b3d6');rg.addColorStop(0.55,'#3f6688');rg.addColorStop(1,'#25384c');g.fillStyle=rg;g.fillRect(0,0,w,h);
-      for(let k=0;k<5;k++){g.fillStyle='rgba(255,255,255,0.16)';g.beginPath();g.ellipse(rn()*w,10+rn()*14,40+rn()*60,6+rn()*5,0,0,Math.PI*2);g.fill();}
+      for(let k=0;k<5;k++){g.fillStyle=_g1756()?'rgba(255,255,255,0.05)':'rgba(255,255,255,0.16)';g.beginPath();g.ellipse(rn()*w,10+rn()*14,40+rn()*60,6+rn()*5,0,0,Math.PI*2);g.fill();}
       for(let i=0;i<12;i++){const x=i*w/12;const tendina=rn();g.fillStyle='rgba(230,226,214,0.55)';g.fillRect(x+3,0,w/12-6,h*(0.15+tendina*0.4));if(rn()<0.35){g.fillStyle='rgba(255,236,190,0.35)';g.fillRect(x+10,h*0.6,w/12-20,h*0.3);}}
       g.fillStyle='rgba(255,255,255,0.22)';for(let i=0;i<6;i++){g.save();g.translate(rn()*w,0);g.transform(1,0,-0.6,1,0,0);g.fillRect(0,0,10+rn()*20,h);g.restore();}
       g.fillStyle='#2d3239';for(let i=0;i<=12;i++)g.fillRect(i*w/12-3,0,6,h);g.fillRect(0,0,w,4);g.fillRect(0,h-4,w,4);});
