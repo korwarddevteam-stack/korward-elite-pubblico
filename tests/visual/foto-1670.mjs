@@ -9,7 +9,7 @@ const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep, __dirnam
 const E = process.env, L = (k, d) => (E[k] || d).split(',').filter(Boolean);
 const OUT = E.CPM_USCITA || path.join(__dirname, '..', 'out', 'foto-1670'); fs.mkdirSync(OUT, { recursive: true });
 const VISTE = { gioco: null, porta: { x: 12, y: 5, z: 6, lx: 60, ly: 5, lz: -4 }, angolo: { x: 20, y: 5, z: 10, lx: 75, ly: 9, lz: 58 }, curva: { x: 5, y: 6, z: -20, lx: 60, ly: 4, lz: 20 },
-  vicino: { x: 38, y: 3.2, z: 12, lx: 64, ly: 7.5, lz: 6 }, tribuna: { x: 0, y: 4, z: 5, lx: 6, ly: 9, lz: 60 }, tv: { x: 0, y: 16, z: 34, lx: 0, ly: 4, lz: -30 }, gradinata: { x: 49, y: 8.5, z: 8, lx: 66, ly: 10.5, lz: 3 }, prato: { x: 6, y: 2.4, z: 12, lx: 0, ly: 0, lz: -6 } };
+  vicino: { x: 38, y: 3.2, z: 12, lx: 64, ly: 7.5, lz: 6 }, spicchio: { x: -26, y: 7, z: 16, lx: -39, ly: 8, lz: 50 }, ospiti: { x: -28, y: 5, z: 6, lx: -60, ly: 5, lz: -2 }, tribuna: { x: 0, y: 4, z: 5, lx: 6, ly: 9, lz: 60 }, tv: { x: 0, y: 16, z: 34, lx: 0, ly: 4, lz: -30 }, gradinata: { x: 49, y: 8.5, z: 8, lx: 66, ly: 10.5, lz: 3 }, prato: { x: 6, y: 2.4, z: 12, lx: 0, ly: 0, lz: -6 } };
 const srv = await startServer(); const b = await launchBrowser();
 for (const caso of L('CPM_CASI', 'moderno_it:50000,inglese:30000,comunale:14000,vela:45000')) for (const luce of L('CPM_LUCI', 'day,night')) {
   const [tpl, cap] = caso.split(':'), [tod, wfx] = luce.split('+');

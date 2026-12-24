@@ -16675,7 +16675,7 @@ function buildFolla129(scene,planes,o){
   const COLW=0.56,ROWL=0.80;/* passo minimo: un piano stretto (angoli, fascia sommitale) prende un posto ogni k */
   const hx=h=>{const n=parseInt(String(h||"#808080").slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];};
   const un=(rgb,dk)=>rgb.map(t=>Math.max(0,Math.min(255,Math.round(t/Math.max(0.4,dk||1)*0.94))));
-  const per={};const L=[];
+  const per={};const L=[];const corr1735=[];
   const _up=new THREE.Vector3(),_v=new THREE.Vector3();
   const _E860=(o&&o.escludi860&&o.escludi860.g)?o.escludi860:null,_e860=new THREE.Vector3();let _n860=0;if(_E860)_E860.g.updateMatrixWorld(true);/* [giro 860 · PO-1087] posti liberi attorno al padre del figlio d'arte (palco VIP) */
   for(const P of planes){
@@ -16688,6 +16688,7 @@ function buildFolla129(scene,planes,o){
     let h=Math.abs(hashStr("f129_"+ob.seedKey+"_"+P.band+"_"+sec.planes))>>>0;const rr=()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296;};
     for(const st of ob.seats){
       if(st.ri<r0||st.ri>=r0+rowsIn||((st.ri-r0)%kR)||(st.col%kC))continue;
+      if(st.aisle&&ob.key==='curvaNord'&&!oggi){const cy=st.by+st.rH*0.80,tt=((1-cy/ob.H)-v0)/(v1-v0);if(tt>=0&&tt<=1){_v.set(((st.bx+st.cW/2)/ob.W-0.5)*P.W,(tt-0.5)*P.L,0).applyMatrix4(wm);corr1735.push({x:_v.x,y:_v.y,z:_v.z,yaw,ri:st.ri,col:st.col});}}/* [giro 1735] le scale della curva ospite: ci stanno gli steward */
       if(st.aisle)continue;/* i corridoi non sono posti: non entrano nel conteggio */
       sec.slots++;if(st.empty)continue;
       const cy=st.by+st.rH*0.80,tt=((1-cy/ob.H)-v0)/(v1-v0);if(tt<0||tt>1)continue;
@@ -16698,6 +16699,31 @@ function buildFolla129(scene,planes,o){
     }
   }
   try{if(_E860&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined')window.__CPM_G860=Object.assign(window.__CPM_G860||{},{liberi:_n860});}catch(_e){}
+  /* [giro 1735 · PO-1962 — rosso __CPM_NO_G1735] IL SETTORE OSPITI SI RICONOSCE. In tribuna lo spicchio ospite toccava i tifosi di casa, posto
+     accanto a posto. Ora fra i due c'e' una striscia di seggiolini vuoti con gli steward (uno ogni tre file, giubbotto giallo, voltati verso gli ospiti)
+     e una rete sulla pendenza; altri steward in prima fila davanti alla curva ospite; chi viaggia veste quasi sempre i colori della squadra.
+     Gli steward prendono il posto di tifosi che c'erano: nessuna istanza in piu', una mesh sola per la rete. */
+  const rete1735=[];let nSt1735=0,nVuoti1735=0,nScale1735=0;
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1735)&&o.sciarpate&&!oggi){try{
+    const lat=e=>e.x*Math.cos(e.yaw)-e.z*Math.sin(e.yaw),stw=(e,yw)=>{e.st=Object.assign({},e.st,{vip:true,steward:true,seated:false,umb:false,flag:false,scarf:false,fam:false});e.yaw=yw;nSt1735++;},via=new Set();
+    for(const e of L)if(!e.st.isH&&!e.st.vip&&!e.st.team&&e.r3<0.72)e.st=Object.assign({},e.st,{team:true});
+    const G={};for(const e of L)if(!/^curva/.test(e.ob.key||'')&&!e.st.vip){const k=e.ob.key+'|'+e.yaw.toFixed(2);(G[k]=G[k]||[]).push(e);}
+    for(const k in G){const F={};for(const e of G[k]){const y=e.y.toFixed(1);(F[y]=F[y]||[]).push(e);}const righe=Object.keys(F).map(Number).sort((a,b)=>a-b);let i=0;const punti=[];
+      const O=G[k].filter(e=>!e.st.isH);if(O.length<60||G[k].length-O.length<60)continue;
+      const sg=O.reduce((a,e)=>a+lat(e),0)/O.length<G[k].reduce((a,e)=>a+lat(e),0)/G[k].length?1:-1;
+      for(const y of righe){const R=F[y.toFixed(1)],ao=R.filter(e=>!e.st.isH).map(e=>lat(e)*sg),ac=R.filter(e=>e.st.isH).map(e=>lat(e)*sg);if(!ao.length||!ac.length){i++;continue;}
+        const m=(Math.max(...ao)+Math.min(...ac))/2*sg;let best=null;for(const e of R){const d=Math.abs(lat(e)-m);if(d<1.5){if(i%3===0&&(!best||d<best.d))best={e,d};via.add(e);}}
+        const e0=(best&&best.e)||R[0],u=m-lat(e0),yw=e0.yaw,px=e0.x+Math.cos(yw)*u,pz=e0.z-Math.sin(yw)*u;punti.push([px,y,pz]);
+        if(best){const q=best.e;via.delete(q);q.x=px+Math.cos(yw)*0.55*sg;q.z=pz-Math.sin(yw)*0.55*sg;stw(q,yw+(sg>0?-1:1)*Math.PI/2);}i++;}
+      if(punti.length>4)rete1735.push(punti);}
+    /* sulle scale della curva ospite, alternati, uno ogni quattro file: il posto e' il corridoio vero, la persona e' il tifoso piu' vicino della stessa fila */
+    {const N=L.filter(e=>e.ob.key==='curvaNord'&&!e.st.isH&&!e.st.vip),F={};for(const e of N){const y=e.y.toFixed(1);(F[y]=F[y]||[]).push(e);}
+      if(N.length>150){const Rg={};for(const c of corr1735){const y=c.y.toFixed(1);(Rg[y]=Rg[y]||[]).push(c);}
+        Object.keys(Rg).map(Number).sort((a,b)=>a-b).forEach((y,i)=>{const R=Rg[y.toFixed(1)].sort((a,b)=>lat(a)-lat(b)),gr=[];for(const c of R){const u=gr[gr.length-1];if(u&&lat(c)-lat(u[u.length-1])<1.2)u.push(c);else gr.push([c]);}
+          nScale1735=Math.max(nScale1735,gr.length);gr.forEach((u,g)=>{if((i+g*2)%4!==1||!F[y.toFixed(1)])return;const a=u[0],b=u[u.length-1],x=(a.x+b.x)/2,z=(a.z+b.z)/2;let q=null,dq=2.5;
+            for(const e of F[y.toFixed(1)]){const d=Math.hypot(e.x-x,e.z-z);if(d<dq&&!e.st.steward){dq=d;q=e;}}if(!q)return;q.x=x;q.z=z;stw(q,q.yaw+(g%2?2.5:-2.5));});});}}
+    nVuoti1735=via.size;if(via.size){const K=L.filter(e=>!via.has(e));L.length=0;for(const e of K)L.push(e);}
+  }catch(_e){try{window.__CPM_G1735ERR=String(_e&&_e.message||_e);}catch(_x){}}}
   /* [giro 1731 · PO-1958 — rosso __CPM_NO_G1731] LA SCIARPATA LA FANNO I TIFOSI. Gruppi veri di gente in piedi nelle curve: chi ne fa parte
      alza le braccia (iC.w + 2) e la sua sciarpa, tesa fra i pugni, la disegna stoffe1730 sul SUO posto. Il seme e' quello del settore. */
   const sciarpate=[];
@@ -16728,7 +16754,7 @@ function buildFolla129(scene,planes,o){
     iB[k*4]=st.isH?1:0;iB[k*4+1]=st.seated?1:0;iB[k*4+2]=(ob.allowOla&&st.band==="low"&&!st.vip)?1:0;iB[k*4+3]=e.r3<0.5?1:0;
     iC[k*4]=st.col/dK;iC[k*4+1]=ob.colsLow/dK;iC[k*4+2]=st.band==="low"?1:0;iC[k*4+3]=ob.inten;if(e.sc31){iC[k*4+3]+=2;iA[k*4]=(vh%14);iB[k*4+1]=0;}/* [giro 1731] in piedi, braccia alte */
     const dk=st.dk||1,sk=un(hx(st.skin),dk);
-    cSh.set(st.vip?[35,38,46]:un(hx(st.cloth),dk),k*3);cSk.set(sk,k*3);
+    cSh.set(st.steward?[214,232,40]:st.vip?[35,38,46]:un(hx(st.cloth),dk),k*3);cSk.set(sk,k*3);
     cHa.set(st.hair?un(hx(st.hair),dk):sk,k*3);
     cAu.set(st.umb?hx(st.umbCol):(va>=14&&va<18)?hx(st.capCol):hx(st.base),k*3);
     if(G16&&!st.vip){/* [giro 1670] il vestito (nessun dado nuovo: e.r1/e.r2/ph sono gia' sorteggiati) e l'ombra del fondo */
@@ -16898,6 +16924,13 @@ function buildFolla129(scene,planes,o){
     forma:im.userData.forma499,triIst:cur.tri,tri:cur.triTot||n*cur.tri,atlas:cur.tex.length?AT.cv.width+"x"+AT.cv.height:null,spicchi:cur.sp||1,gpuMB:+(((cur.tex.length?AT.cv.width*AT.cv.height*4*1.333*2:0)+n*(64+48+36)+(cur.nv?cur.nv*32*(cur.sp||1)*2:0))/1048576).toFixed(1),buildMs:+(((typeof performance!=='undefined'?performance.now():0)-_t0)).toFixed(1)};
   try{if(typeof window!=='undefined')window.__CPM_FOLLA129=info;}catch(_e){}
   info.sciarpate1731=sciarpate.length;
+  if(rete1735.length){/* la rete: una striscia sulla pendenza, alta 2,1, trama disegnata */
+    const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');x.strokeStyle='rgba(235,240,246,0.85)';x.lineWidth=2;for(let i=0;i<=64;i+=16){x.beginPath();x.moveTo(i,0);x.lineTo(i,64);x.moveTo(0,i);x.lineTo(64,i);x.stroke();}x.fillStyle='rgba(240,244,248,0.95)';x.fillRect(0,0,64,5);
+    const tx=new THREE.CanvasTexture(cv);tx.wrapS=THREE.RepeatWrapping;const pos=[],uv=[],ix=[];
+    for(const P of rete1735){const b0=pos.length/3;let s=0;P.forEach((p,i)=>{if(i)s+=Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1],p[2]-P[i-1][2]);pos.push(p[0],p[1]-0.1,p[2],p[0],p[1]+2.0,p[2]);uv.push(s/2,0,s/2,1);if(i&&Math.abs(p[1]-P[i-1][1])<2.2){const a=b0+i*2;ix.push(a-2,a-1,a,a-1,a+1,a);}});}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);
+    const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}));m.name='rete1735';m.raycast=()=>{};scene.add(m);}
+  info.ospiti1735={steward:nSt1735,vuoti:nVuoti1735,scale:nScale1735,reti:rete1735.length};
   /* [giro 1732] i posti occupati delle curve [x,y,z,yaw]: li usano i cartoncini della coreografia */
   const posti={};if((_g1732()||_g1733())&&o.sciarpate)for(const k of ['curvaSud','curvaNord','lati']){const A=L.filter(e=>(k==='lati'?!/^curva/.test(e.ob.key):e.ob.key===k)&&!e.st.vip);const F=new Float32Array(A.length*4);A.forEach((e,i)=>F.set([e.x,e.y,e.z,e.yaw],i*4));posti[k]=F;}
   const res={mesh:im,U,info,sciarpate,posti,mat:cur.im.material||cur.mat};/* mat: il materiale da tingere (la serata lo scurisce, K_FOLLA225) */
