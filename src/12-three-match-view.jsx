@@ -4943,7 +4943,37 @@ function ThreeMatchView(props){
           let col=base;if(m1-m2<0.045)col=seam;/* cucitura fra due pannelli */else if(m1-m3<0.30&&m2-m3<0.30)col=acc;/* accento sugli otto vertici */
           const o=(j*W+i)*4;D[o]=col[0];D[o+1]=col[1];D[o+2]=col[2];D[o+3]=255;}}
       x.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.anisotropy=Math.min(8,(renderer&&renderer.capabilities&&renderer.capabilities.getMaxAnisotropy&&renderer.capabilities.getMaxAnisotropy())||1);return t;};
-    const ball=new THREE.Mesh(new THREE.SphereGeometry((typeof window!=="undefined"&&window.__CPM_NO794)?0.32:0.20,_no278?24:32,_no278?16:24),new THREE.MeshPhongMaterial({map:_no278?_mkBallTex(_hiVisBall):_mkBallTex278(_hiVisBall),shininess:_no278?42:28}));
+    /* [giro 1743 · PO-1970 «migliora tutti i dettagli 3D»] IL PALLONE DA VICINO. Stesso disegno del 278 (sei pannelli, accento teal), ma calcolato punto per
+       punto nello shader invece che letto da una trama 512x256: cuciture nette a ogni distanza, incavate, col filo; pannelli gonfi, grana fine, parte bassa
+       in ombra col verde del prato e riflesso del cielo sul bordo. I dettagli svaniscono da soli quando il pallone e' lontano. Rosso __CPM_NO_G1743. */
+    const _g1743=!_no278&&!(typeof window!=='undefined'&&(window.__CPM_NO_G1743||window.__CPM_NO794));
+    const _pelle1743=(hiVis)=>{const m=new THREE.MeshPhongMaterial({color:0xffffff,shininess:38,specular:0x2a2a2a}),C=a=>new THREE.Color(a[0]/255,a[1]/255,a[2]/255);
+      const u={base1743:{value:hiVis?C([255,122,18]).convertSRGBToLinear():C([228,231,235])/* l'arancione usciva dorato: colore letto senza decodifica */},cuci1743:{value:C(hiVis?[42,16,0]:[26,33,46])},acc1743:{value:C(hiVis?[42,16,0]:[16,168,186])}};
+      m.extensions={derivatives:true};m.customProgramCacheKey=()=>'g1743';
+      m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,u);
+        sh.vertexShader='varying vec3 vO1743;\nvarying vec3 vW1743;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvO1743=position;vW1743=mat3(modelMatrix)*normal;');
+        sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 vO1743;varying vec3 vW1743;uniform mat3 normalMatrix;uniform vec3 base1743;uniform vec3 cuci1743;uniform vec3 acc1743;float vic1743;
+const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.564642,-0.358985,0.743172);`)
+          .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+{ vec3 o=normalize(vO1743),q=GIRO1743*o,a=abs(q),s=sign(q),e1=step(a.yzx,a)*step(a.zxy,a),e3=(1.0-e1)*step(a,a.yzx+e1.yzx*9.0)*step(a,a.zxy+e1.zxy*9.0),e2=1.0-e1-e3;
+  float m1=dot(a,e1),m2=dot(a,e2),m3=dot(a,e3),d=m1-m2,px=max(length(dFdx(o))+length(dFdy(o)),1e-4);vic1743=1.0-smoothstep(0.03,0.12,px);
+  #define COP43(F) clamp(0.5+(F)/px,0.0,1.0)
+  vec3 k=mix(base1743,acc1743,COP43(0.30-(m1-m3)));
+  k=mix(k,acc1743,COP43(0.020*smoothstep(0.0,0.30,m3)-abs(d-0.17))*vic1743);
+  float cu=COP43(0.045-d),filo=smoothstep(0.30,0.42,abs(fract(m3*17.0)-0.5))*COP43(0.018-abs(d-0.024))*vic1743*(1.0-smoothstep(0.008,0.03,px));
+  k*=1.0-0.30*vic1743*(1.0-smoothstep(0.045,0.13,d));k=mix(k,cuci1743*(1.0+filo*3.0)+filo*0.05,cu);
+  float gr=(1.0-smoothstep(0.003,0.010,px))*(1.0-cu)*0.22;vec2 g=vec2(m2,m3)*92.0/m1;
+  vec3 t=s*(e1-e2)*smoothstep(0.0,0.035,d)*(1.0-smoothstep(0.05,0.19,d))*0.85*vic1743+s*(e2*sin(g.x+floor(g.y/3.14159)*1.5708)+e3*sin(g.y*2.0))*gr;
+  t=t*GIRO1743;t-=o*dot(t,o);normal=normalize(normal-normalMatrix*t);
+  float su=normalize(vW1743).y;k*=mix(vec3(1.0),mix(vec3(0.30,0.40,0.27),vec3(1.0),smoothstep(-0.95,0.75,su)),0.35+0.65*vic1743)*mix(1.0,0.70,vic1743);
+  diffuseColor.rgb=k;specularStrength*=1.0-cu*0.8; }`)
+          .replace('#include <envmap_fragment>',`#include <envmap_fragment>
+{ float fr=pow(1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),3.0);outgoingLight+=ambientLightColor*vec3(0.75,0.88,1.0)*fr*0.30*smoothstep(-0.15,0.5,vW1743.y)*vic1743; }`);};
+      return m;};
+    const ball=new THREE.Mesh(new THREE.SphereGeometry((typeof window!=="undefined"&&window.__CPM_NO794)?0.32:0.20,_no278?24:(_g1743?40:32),_no278?16:(_g1743?28:24)),_g1743?_pelle1743(_hiVisBall):new THREE.MeshPhongMaterial({map:_no278?_mkBallTex(_hiVisBall):_mkBallTex278(_hiVisBall),shininess:_no278?42:28}));ball.name='pallone';
+    /* quanto il 278 abbassa il DISEGNO del pallone a riposo (vedi sotto): alone e scia lo seguono, o restano sospesi sopra il pallone come una nuvoletta */
+    const _giu1743=y=>_g1743&&y<0.5?Math.max(0,Math.min(0.22,y)-0.20*ball.scale.y)*Math.max(0,Math.min(1,(0.5-y)/0.28)):0;
     /* [giro 55 PO-278] il pallone piu' piccolo deve POSARE sul prato: la quota di riposo 0,22 e' un letterale in una
        ventina di formule (nota 7.794), quindi non si tocca la posizione logica — si abbassa SOLO il disegno, nel
        fotogramma, della differenza fra 0,22 e il raggio reso (onBeforeRender agisce prima del modelView). */
@@ -4952,7 +4982,7 @@ function ThreeMatchView(props){
        accessori e lo scatto si registra con la pila di chiamate (window.__CPM_BS274, max 60). Senza l'interruttore il pallone resta un Vector3 normale. */
     if(typeof window!=='undefined'&&window.__CPM_BALLSET274){try{const _v=ball.position;let _x=_v.x,_z=_v.z;const _rec=(k,o,n)=>{if(Math.abs(n-o)>(+window.__CPM_BALLSET274>1?+window.__CPM_BALLSET274:6)){const L=(window.__CPM_BS274=window.__CPM_BS274||[]);if(L.length<60)L.push({k,o:+(+o).toFixed(1),n:+(+n).toFixed(1),t:Math.round(performance.now()),st:String(new Error().stack||'').split('\n').slice(2,6).join(' | ')});}};
       Object.defineProperty(_v,'x',{get(){return _x;},set(n){_rec('x',_x,n);_x=n;},configurable:true});Object.defineProperty(_v,'z',{get(){return _z;},set(n){_rec('z',_z,n);_z=n;},configurable:true});}catch(_e274){}}
-    ball.castShadow=true;ball.position.set(G2X(ballX||50),0.65,G2Z(ballY||50));scene.add(ball);
+    ball.castShadow=!(_g1743&&!isDesktop);/* [giro 1743] sul telefono la mappa delle ombre ha punti da 0,28 u: il pallone ne copriva uno solo e lasciava un quadrato nero sul prato. L'ombra sua e' il disco del 7.529 */ball.position.set(G2X(ballX||50),0.65,G2Z(ballY||50));scene.add(ball);
     // Sprint 3D-BALL: alone occlusione (depthTest:false) — palla visibile anche dietro i giocatori — 3DV-1: raggio 0.95, opacità ridotta
     const ballHalo=new THREE.Mesh(new THREE.SphereGeometry((typeof window!=="undefined"&&window.__CPM_NO794)?0.46:0.29,10,7),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.05,depthTest:false,depthWrite:false}));// 5.47.17: halo proporzionato al pallone più piccolo (0.32)
     scene.add(ballHalo);
@@ -9183,7 +9213,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         if(_aY!=null&&_addosso389){ball.position.y=(ball.position.y>1.2)?Math.max(0.22,ball.position.y-Math.max(0.35,aDt*9)):0.22;}/* [7.389.0] la discesa e RAPIDA ma non istantanea: da 1,85 al piede in poco piu di un decimo. Con lo smorzamento esponenziale di prima restavano una dozzina di fotogrammi a mezza altezza, cioe esattamente cio che il PO vede */
         else if(_aY!=null){_aerT+=dt;const _fl=_aY+Math.sin(_aerT*2.1)*0.09;if(ball.position.y<_aY-0.8)ball.position.y=_fl;/* la scena AEREA si apre col pallone gia per aria: farlo salire dall'erba sarebbe la stessa bugia al rallentatore */else ball.position.y+=(_fl-ball.position.y)*Math.min(aDt*4.5,1);}/* accumulatore proprio: con dt=0 (freeze del gate) il respiro si ferma → screenshot deterministici */
         else ball.position.y+=(0.22-ball.position.y)*Math.min(aDt*6,1);}// y rest 0.22
-      ballHalo.position.copy(ball.position);
+      ballHalo.position.copy(ball.position);ballHalo.position.y-=_giu1743(ball.position.y);
       const _hTgt=isHL?0.10:(_no534?0.04:0.085);ballHalo.material.opacity+=(_hTgt-ballHalo.material.opacity)*Math.min(dt*3,1);// 3DV-1: opacità halo ridotta (era 0.18/0.08) · [7.529.0 NO534] in cronaca l'alone torna a farsi vedere: e' il «dov'e' la palla» dietro i corpi
       const moved=Math.hypot(ball.position.x-obx,ball.position.y-oby,ball.position.z-obz);
       // QW-B: rotazione fisica — asse determinato dalla direzione di movimento
@@ -17749,6 +17779,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           const age=(i+1)/TRAIL_N;
           if(isHL){d.material.opacity=0.06+age*0.24;d.scale.setScalar(0.20+age*0.36);}
           else{d.material.opacity=0.03+age*0.10;d.scale.setScalar(0.12+age*0.20);}
+          if(_g1743){d.position.y-=_giu1743(d.position.y);const _l43=(Math.hypot(d.position.x-ball.position.x,trailHist[j+1]-ball.position.y,d.position.z-ball.position.z)-0.16)/0.4;/* [giro 1743] da fermo i 14 pallini si sommavano sul pallone: la scia comincia dove il pallone non c'e' piu' */if(_l43<=0)d.visible=false;else d.material.opacity*=Math.min(1,_l43);}
         }else d.visible=false;}
       // === [6.71.0] SCIA "banana" — update per-frame (ball.position già definitiva: x/z sopra, y dall'arco). Legge _struckArc VERBATIM, nessuno stato logico scritto. ===
       if(_TRAIL_ON){
