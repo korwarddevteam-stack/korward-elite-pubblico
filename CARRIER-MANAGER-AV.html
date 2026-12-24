@@ -22561,7 +22561,13 @@ function _scalaCorpo21(){try{return(typeof window!=='undefined'&&window.__CPM_NO
    sorteggio; idempotente come _corrPostura23 (se la clip non ha scritto l'osso, si riparte dall'ingresso). La fascia viene dalla
    misura: il basso e' gli highlight (2,36-2,40, il corpo che il PO ha gia' ritoccato due volte), l'alto lascia passare ogni posa
    gia' sana. Rosso __CPM_NO_G146. */
-const _SPALLE146={min:2.34,max:2.62,allunga:1.35};let _w146=null;
+/* [giro 2019 · PO-2246, Antonio 24/12 «Occhio alle spalle, devono essere larghe il giusto come negli highlights in tutte le scene 3D»] LE SPALLE NON CADONO.
+   MISURATO su 17 scene (spalle-scene-2019): fra le articolazioni la larghezza era gia' quella degli highlight (2,34 volte le anche), ma dove la clip abbassa le
+   clavicole (seduti, medico, mister, eroe in ospedale e beneficenza, corsa del ritiro) la testa dell'omero stava 0,68-0,97 anche sotto la base del collo contro
+   0,44-0,52 degli highlight: linea delle spalle inclinata di 31-44 gradi invece di 15-20, cioe' spalle a bottiglia che si leggono strette. `pav` = quota minima, dagli
+   highlight. La mano resta dov'e'; se non ci arriva piu' sale con la spalla. In partita (_corrPostura23) non c'e': gli highlight sono il riferimento.
+   Rosso __CPM_NO_G2019. */
+const _SPALLE146={min:2.34,max:2.62,allunga:1.35,pav:-0.52},_SPALLE146P={min:2.34,max:2.62,allunga:1.35};let _w146=null;
 /* [giro spalle-scene · PO 14/12 «In tutte tutte le scene 3d sistema la proporzione delle spalle»; coordinatore: presentatori e bambini
    «ognuno con proporzioni adatte al suo corpo»] FASCIA PER CORPO. La fascia dei calciatori (2,34 = gli highlight, che il PO dice gia' ok)
    e' quella di un uomo adulto. La presentatrice del gala' (1,95 spalle/anche, 0,198 spalle/statura) e i bambini dell'ingresso (1,84-1,87,
@@ -22722,16 +22728,20 @@ function _spalle146(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_G
     if(u.p146bo&&U.position.equals(u.p146bo))U.position.copy(u.p146bi);if(!u.p146bi){u.p146bi=new T.Vector3();u.p146bo=new T.Vector3();}u.p146bi.copy(U.position);}
   if(!_g1334()){TL.parent.updateWorldMatrix(true,true);CL.parent.updateWorldMatrix(true,true);}
   TL.getWorldPosition(W.a);TR.getWorldPosition(W.b);const Aj=W.a.distanceTo(W.b);if(!(Aj>1e-4))return false;
-  W.m.subVectors(W.a,W.b).normalize();W.y.set(0,1,0).addScaledVector(W.m,-W.m.y).normalize();NK.getWorldPosition(W.n);
+  W.m.subVectors(W.a,W.b).normalize();NK.getWorldPosition(W.n);W.y.set(0,1,0);
+  /* [giro 2018 · PO-2245] «SU» E' QUELLO DEL BUSTO QUANDO IL CORPO E' STESO. In tuffo la retta delle anche diventa verticale: il «su» del mondo tolto di quella retta e' quasi zero e cambia verso da un
+     fotogramma all'altro, e con lui il tetto della spalla (omero e avambraccio giravano di 156-178 gradi all'atterraggio). A busto dritto non cambia niente. Rosso __CPM_NO_G2018. */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2018)){W.t.addVectors(W.a,W.b).multiplyScalar(-0.5).add(W.n);W.t.normalize();const c=Math.max(0,Math.min(1,(0.80-W.t.y)/0.30));if(c>0)W.y.lerp(W.t,c*c*(3-2*c));}
+  W.y.addScaledVector(W.m,-W.y.dot(W.m)).normalize();
   for(const k of ['l','r']){if(HA[k]){HA[k].getWorldPosition(W.h0[k]);_qW908(HA[k],W.hq[k]);}}/* le mani come le ha messe la clip */
   let forza1613=false;if(petto&&HA.l&&HA.r){forza1613=_mani1613(W,UL,UR,petto);if(_batte1618(W,UL,UR,_nocca1618(HA.l,'l'),_nocca1618(HA.r,'r'),petto))forza1613=true;}
-  const tetto=_SPALLE146B.tetto*Aj;let mosso=false;const R={l:0,r:0};
-  for(const [U,k] of [[UL,'l'],[UR,'r']]){const F=LA[k],Hd=HA[k];if(!F||!Hd)continue;U.getWorldPosition(W.s);F.getWorldPosition(W.el);Hd.getWorldPosition(W.hn);R[k]=(W.el.distanceTo(W.s)+W.hn.distanceTo(W.el))*0.995;}/* portata del braccio */
+  const tetto=_SPALLE146B.tetto*Aj,pav=(FS.pav!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G2019))?FS.pav*Aj:-1e9;let mosso=false;const R={l:0,r:0},R0={l:0,r:0};
+  for(const [U,k] of [[UL,'l'],[UR,'r']]){const F=LA[k],Hd=HA[k];if(!F||!Hd)continue;U.getWorldPosition(W.s);F.getWorldPosition(W.el);Hd.getWorldPosition(W.hn);R[k]=(W.el.distanceTo(W.s)+W.hn.distanceTo(W.el))*0.995;R0[k]=Math.max(R[k]*0.985,W.hn.distanceTo(W.s));}/* portata del braccio */
   /* (1)+(2) la testa dell'omero: di lato fino alla fascia, sotto il tetto di quota; avanti/indietro intatto */
   for(let it=0;it<3;it++){UL.getWorldPosition(W.a);UR.getWorldPosition(W.b);const Sj=W.a.distanceTo(W.b);if(!(Sj>1e-4))break;
     const tg=Math.max(FS.min*Aj,Math.min(FS.max*Aj,Sj)),dS=tg-Sj;
-    const alto=Math.max(W.t.subVectors(W.a,W.n).dot(W.y),W.t.subVectors(W.b,W.n).dot(W.y))>tetto+Aj*0.002;
-    if(Math.abs(dS)<=Aj*0.002&&!alto)break;
+    const alto=Math.max(W.t.subVectors(W.a,W.n).dot(W.y),W.t.subVectors(W.b,W.n).dot(W.y))>tetto+Aj*0.002,basso=Math.min(W.t.subVectors(W.a,W.n).dot(W.y),W.t.subVectors(W.b,W.n).dot(W.y))<pav-Aj*0.002;
+    if(Math.abs(dS)<=Aj*0.002&&!alto&&!basso)break;
     for(const [C,U,sg,k0] of [[CL,UL,1,'l'],[CR,UR,-1,'r']]){
       C.getWorldPosition(W.c);U.getWorldPosition(W.P);W.d.subVectors(W.P,W.c);const L=W.d.length();if(L<1e-5)continue;
       const pv=W.t.subVectors(W.P,W.n).dot(W.y);let dv=Math.min(0,tetto-pv);
@@ -22740,6 +22750,7 @@ function _spalle146(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_G
         if(wy<0&&_g1614()){/* mano sotto la spalla: la spalla scende sempre, e se il braccio e' quasi disteso la mano scende con lei (niente salto fra «non scende» e «scende e piega il gomito») */
           dv=Math.max(dv,wy-Math.sqrt(Math.max(0,wy*wy-ww+R2)));const g=Math.max(0,Math.min(1,(R2-ww)/(0.1*R2)));W.h0[k0].addScaledVector(W.y,dv*(1-g*g*(3-2*g)));}
         else if(ww>R2)dv=0;else dv=Math.max(dv,Math.min(0,wy-Math.sqrt(Math.max(0,wy*wy-ww+R2))));}
+      if(pv<pav){dv=pav-pv;if(R0[k0]>0){W.s.copy(W.P).addScaledVector(W.m,sg*dS/2).addScaledVector(W.y,dv);W.t.copy(W.h0[k0]).sub(W.s);const l=W.t.length();if(l>R0[k0])W.h0[k0].copy(W.s).addScaledVector(W.t,R0[k0]/l);}}/* [giro 2019] */
       W.e.copy(W.d).addScaledVector(W.m,sg*dS/2).addScaledVector(W.y,dv);
       let Le=W.e.length();if(Le<1e-5)continue;const k=Math.max(_SPALLE146B.lmin,Math.min(_SPALLE146B.lmax,Le/L));
       W.q.setFromUnitVectors(W.d.normalize(),W.e.normalize());
@@ -22841,7 +22852,7 @@ function _spalle146a(B){try{if(!B||typeof THREE==='undefined')return false;if(ty
   else{try{if(typeof window!=='undefined'&&B.neck_01){const n=new THREE.Vector3(),l=new THREE.Vector3(),r=new THREE.Vector3();B.neck_01.getWorldPosition(n);B.upperarm_l.getWorldPosition(l);B.upperarm_r.getWorldPosition(r);const lat=(Math.hypot(l.x-n.x,l.z-n.z)+Math.hypot(r.x-n.x,r.z-n.z))/2,dr=n.y-(l.y+r.y)/2;(window.__CPM_SPALLE21=window.__CPM_SPALLE21||[]).length<600&&window.__CPM_SPALLE21.push(+(Math.atan2(dr,lat)*180/Math.PI).toFixed(1));}}catch(_e21){}}
   /* [giro 146 PO-348] la regola unica delle spalle chiude la postura; le uscite di questa funzione diventano quelle di _spalle146, cosi'
      l'idempotenza (q21o/q22o: «se la clip non ha scritto l'osso, riparti dal tuo ingresso») resta vera anche dopo il ritocco. */
-  if(_spalle146(B)){[B.clavicle_l,B.clavicle_r].forEach(b=>{if(b&&b.userData.q21o)b.userData.q21o.copy(b.quaternion);});[B.upperarm_l,B.upperarm_r].forEach(b=>{if(b&&b.userData.q22o)b.userData.q22o.copy(b.quaternion);});}
+  if(_spalle146(B,_SPALLE146P)){[B.clavicle_l,B.clavicle_r].forEach(b=>{if(b&&b.userData.q21o)b.userData.q21o.copy(b.quaternion);});[B.upperarm_l,B.upperarm_r].forEach(b=>{if(b&&b.userData.q22o)b.userData.q22o.copy(b.quaternion);});}
   try{if(typeof window!=='undefined'&&B.upperarm_l&&B.upperarm_l.children){const fa=B.upperarm_l.children.find(c=>c.isBone&&/lowerarm_l$/.test(c.name));if(fa){const a0=new THREE.Vector3(),a1=new THREE.Vector3();B.upperarm_l.getWorldPosition(a0);fa.getWorldPosition(a1);const v=a1.sub(a0).normalize();(window.__CPM_BRACCIO22=window.__CPM_BRACCIO22||[]).length<600&&window.__CPM_BRACCIO22.push(+(Math.acos(Math.max(-1,Math.min(1,-v.y)))*180/Math.PI).toFixed(1));}}}catch(_e22){}
 }catch(_e){}finally{_dentro1334=_d0;_sgela1334(_gel);if(_fin)_fin.updateMatrixWorld(true);}}
 /* [giro 564 · PO-648 «il mister sembra uno zombie»] SGUARDO DELLO STAFF IN PANCHINA. Mister e vice stanno in piedi con la clip `idle`
