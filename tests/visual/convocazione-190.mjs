@@ -44,7 +44,7 @@ try {
       return out; };
     const p0 = base.player;
     const tit = sett(p0, { voti: [7.8, 6.4, 5.6, 7.1, 8.2, 6.9], gol: [2, 1, 0, 1, 1, 0], fat: [20, 35, 60, 25, 30, 45] });
-    const pan = sett(p0, { voti: [5.8, 6.0, 6.4, 5.5, 6.2, 6.1], gol: [0, 0, 1, 0, 0, 1], fat: [80, 82, 40, 79, 30, 85], forza: { ovr: 55, coachTrust: 35, squadRole: 'riserva', club: { ...p0.club, p: 88 } } });
+    const pan = sett(p0, { voti: [5.8, 6.0, 6.4, 5.5, 6.2, 6.1], gol: [0, 0, 1, 0, 0, 1], fat: [80, 82, 40, 79, 30, 85], forza: { ovr: 72, coachTrust: 35, squadRole: 'riserva', club: { ...p0.club, p: 88 } } });/* [giro 2098] OVR 55 in un club da 88 (33 sotto) dalla scelta di Antonio «convocazioni dalla forza» finisce spesso in tribuna: il caso della panchina e' ora una riserva 16 punti sotto */
     const fuo = sett(p0, { voti: [5.2, 5.6, 6.0, 5.4, 5.9, 5.0], gol: [0, 0, 0, 0, 0, 0], fat: [85, 30, 90, 40, 20, 88], forza: { coachTrust: 8 } });
     /* la scelta non cambia: status + minuto d'ingresso contro il braccio rosso, stesso generatore */
     let diversi = 0, n = 0, varieRosso = 0;
