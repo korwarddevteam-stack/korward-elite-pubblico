@@ -981,6 +981,8 @@
     "stemma-1838": "node stemma-1838.mjs",
     "sponsor-1925": "node sponsor-1925.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
+    "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
+    "intervallo-1986": "node intervallo-1986.mjs && FL=__CPM_NO_G1986 node intervallo-1986.mjs",
     "alberi-1756": "node alberi-1756.mjs",
     "gala-1757": "node gala-1757.mjs",
     "presentazione-1758": "node presentazione-1758.mjs",

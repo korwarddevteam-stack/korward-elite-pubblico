@@ -15716,6 +15716,17 @@ function _ecc254(el){if(_no254())return{fuori:el.scrollWidth>el.clientWidth+0.5,
   try{const r=el.getBoundingClientRect();const cs=getComputedStyle(el);const pad=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0)+(parseFloat(cs.borderLeftWidth)||0)+(parseFloat(cs.borderRightWidth)||0);
     const box=r.width-pad;const rg=document.createRange();rg.selectNodeContents(el);const testo=rg.getBoundingClientRect().width;
     return{fuori:testo>box+0.05,box,testo};}catch(_e){return{fuori:el.scrollWidth>el.clientWidth+0.5,box:el.clientWidth,testo:el.scrollWidth};}}
+/* [giro 1985 · PO-2212 «la grafica della partita come una vera diretta»] IL RIQUADRO DELLA SQUADRA SI VEDE ANCHE COI COLORI SCURI.
+   Nella barra in alto il riquadro di ogni squadra e' pieno del colore sociale: col nero del Tyneside (#0f0f0f) sul fondo della barra
+   (#0d0f14) il contrasto era 1,0 e il riquadro spariva, mentre quello degli ospiti era un blocco rosso pieno. Come nelle grafiche
+   delle dirette, ogni riquadro porta in basso una fascia del secondo colore (3 px, dentro il riquadro) e, se il colore sociale si
+   stacca poco dal fondo (meno di 1,6), anche un filo del secondo colore tutto intorno. Solo ombre interne: nessuno spazio cambia e
+   niente si ridisegna nel ciclo della partita. Rosso __CPM_NO_G1985 = riquadro di prima. Guardiano `npm run barra-1985`. */
+function bordoStriscia1985(c,c2){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1985)return {};
+  const bg=(typeof TINTE!=='undefined'&&TINTE.bg)||'#0d0f14';const sec=(x)=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
+  let a=sec(c2)?c2:'#ffffff';if(sec(c)&&typeof _rap944==='function'&&_rap944(a,c)<1.6)a=_rap944('#ffffff',c)>=_rap944(bg,c)?'#ffffff':'#9aa3b2';
+  const debole=!sec(c)||(typeof _rap944==='function'&&_rap944(c,bg)<1.6);
+  return {boxShadow:'inset 0 -3px 0 '+a+(debole?', inset 0 0 0 1.5px '+a:'')};}catch(_e){return {};}}
 function NomeSquadra182({team,fb,testo,style={},as="div",cpm,adatta,...rest}){
   const cand=testo!=null?candidatiSquadra182({...(team||{}),n:testo},fb):candidatiSquadra182(team,fb);
   const key=cand.join("|");
@@ -48168,6 +48179,33 @@ function GraficaGol1704({g,team,punti,minuto,isNarrow}){
       {!fermo&&<div aria-hidden="true" style={{position:"absolute",top:0,bottom:0,left:0,width:"22%",background:"linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.34),rgba(255,255,255,0))",animation:"gol1704r 2.6s ease-in-out both"}}/>}
     </div>
   </div>);}
+/* [giro 1986 · PO-2213 «la grafica della partita come una vera diretta»] LA GRAFICA DELL'INTERVALLO. Al 45' il gioco aveva fischio, stacco
+   di camera e due righe di cronaca, ma a schermo nessuna grafica: in TV al duplice fischio compare il riepilogo del primo tempo. Ora
+   per 5 s, sopra il campo, una fascia nello stile della grafica del gol (giro 1704): «FINE PRIMO TEMPO», stemmi e nomi nello stesso
+   verso della barra, risultato al centro nel riquadro chiaro, sotto i marcatori di ciascuna squadra sulla fascia del suo colore e una
+   riga con possesso e tiri. Disegnata una volta (DOM), niente nel ciclo dei fotogrammi; con «riduci movimento» appare senza scorrere.
+   Rosso __CPM_NO_G1986 = nessuna grafica. Guardiano `npm run intervallo-1986`. */
+const _no1986=()=>(typeof window!=='undefined'&&window.__CPM_NO_G1986);
+function marcatori1986(ev,eroeCasa,eroe){const sx=[],dx=[];for(const e of (ev||[])){if(!e||(e.min|0)>47)continue;const t=String(e.txt||"");let n=null,mio=null;
+    if(e.type==="player_goal"){n=eroe;mio=true;}else if(e.type==="goal"){n=(/Gol di (.+)$/.exec(t)||[])[1]||null;mio=true;}else if(e.type==="opp_goal"){n=(/Gol di (.+)$/.exec(t)||[])[1]||null;mio=false;}else continue;
+    if(n&&/^un (compagno|avversario)$/.test(n))n=null;const r=(n?_surnBG(n):"Gol")+" "+(e.min|0)+"'";((mio===eroeCasa)?sx:dx).push(r);}return{sx,dx};}
+function Intervallo1986({d,isNarrow}){const fermo=riduciScossa909();
+  const lato=(t,lista,dx)=>{const c=(t&&(t.col||t.c))||"#2563eb";return(<div style={{flex:1,minWidth:0,background:c,color:inkSu945(c),padding:"4px 8px",textAlign:dx?"right":"left",fontSize:FS.small,fontWeight:700,lineHeight:1.25,minHeight:18,...bordoStriscia1985(c,t&&(t.col2||t.c2))}}>{lista.length?lista.map((x,i)=><div key={i} style={{whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>⚽ {x}</div>):<div style={{opacity:0.75}}>—</div>}</div>);};
+  const nome=(t,dx)=><NomeSquadra182 as="div" adatta team={t} fb="Squadra" style={{flex:1,minWidth:0,color:"#ffffff",fontWeight:800,fontSize:FS.bodyLg,textTransform:"uppercase",letterSpacing:.5,textAlign:dx?"right":"left"}}/>;
+  return(<div data-cpm="intervallo1986" style={{position:"absolute",left:isNarrow?10:"50%",right:isNarrow?10:"auto",width:isNarrow?"auto":520,marginLeft:isNarrow?0:-260,top:"18%",zIndex:22,pointerEvents:"none",fontFamily:FONT_TV,animation:(fermo?"ht1986f":"ht1986")+" 5s cubic-bezier(.16,.9,.3,1) both"}}>
+    <style>{"@keyframes ht1986{0%{opacity:0;transform:translateY(-14px)}8%,90%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}@keyframes ht1986f{0%{opacity:0}6%,90%{opacity:1}100%{opacity:0}}"}</style>
+    <div style={{overflow:"hidden",borderRadius:RAD.sm,boxShadow:"0 10px 28px rgba(0,0,0,0.55)",border:"1px solid rgba(255,255,255,0.16)"}}>
+      <div data-cpm="intervallo1986-titolo" style={{background:TINTE.oro,color:TINTE.bg,textAlign:"center",fontSize:FS.small,fontWeight:800,letterSpacing:2,padding:"3px 0"}}>FINE PRIMO TEMPO</div>
+      <div style={{display:"flex",alignItems:"center",gap:SP.sm,background:"rgba(9,12,20,0.94)",padding:"7px 10px"}}>
+        <TeamBadge team={d.sx} size={30}/>{nome(d.sx,false)}
+        <div data-cpm="intervallo1986-punti" style={{flex:"0 0 auto",background:TINTE.testo,color:TINTE.bg,borderRadius:RAD.xs,padding:"2px 10px",fontSize:FS.h,fontWeight:800,lineHeight:1,fontVariantNumeric:"tabular-nums",whiteSpace:"nowrap"}}>{d.gs}<span style={{opacity:0.7,padding:"0 5px"}}>–</span>{d.gd}</div>
+        {nome(d.dx,true)}<TeamBadge team={d.dx} size={30}/>
+      </div>
+      <div style={{display:"flex"}}>{lato(d.sx,d.ms,false)}{lato(d.dx,d.md,true)}</div>
+      {d.st&&<div data-cpm="intervallo1986-stat" style={{display:"flex",background:"rgba(9,12,20,0.94)",color:"rgba(255,255,255,0.9)",fontSize:FS.small,fontWeight:700,padding:"4px 10px",fontVariantNumeric:"tabular-nums"}}>
+        {[["POSSESSO",d.st.ps+"%",d.st.pd+"%"],["TIRI",d.st.ts,d.st.td]].map(([k,a,b2])=><div key={k} style={{flex:1,display:"flex",justifyContent:"center",gap:SP.sm,whiteSpace:"nowrap"}}><span>{a}</span><span style={{color:TINTE.sec}}>{k}</span><span>{b2}</span></div>)}</div>}
+    </div>
+  </div>);}
 function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchEnd,isMatchHome=true,benchStart,benchReason="",entryMinute=60,titleStakes=null,mdEuroPhase=null,onQuit=null,onSimulateNat=null,resumeState=null,soloHL=false,onSimula209=null,prePartita246=false,modo903=null,onModo903=null,onTip929=null}){/* [giro 903 · PO-454] modo903: il modo ricordato («intera»/«salta»/«solo»), scelto col tasto unico della finestra della settimana: la pre-partita si salta e si applica quel modo · onModo903(m): la pre-partita dice alla carriera quale modo hai scelto *//* [giro 929 PO-714] onTip929(k): segna nel salvataggio un suggerimento del primo giorno gia' visto (solo carriera) *//* [giro 246 PO-508] prePartita246: il provino vero (src/17) passa dalla schermata pre-partita *//* [giro 209 PO-470] onSimula209: «Simula» dall'avviso «3D non caricabile» (CareerApp: stesso percorso del tasto Simula) *//* [giro 166 PO-364 C] soloHL: partita a SOLI HIGHLIGHT, scelta nel prompt per le gare senza posta *//* [7.150.0] resumeState: ripresa DENTRO la partita dopo background (clock/punteggio salvati → rientra in fase playing) *//* [7.14.0] onSimulateNat: Simula dal pre-partita per le gare di Nazionale (entrate dal CTA, senza altra uscita) *//* [6.77.0] onQuit: uscita pulita dal matchday (pre-partita, nessuno stato toccato) *//* [6.74.0 QA-28] mdEuroPhase: fase KO della voce calendario → il banner rigori usa lo STESSO seed della risoluzione */
   const _rsCk138=resumeState?clamp(resumeState.clock|0,1,88):0;/* [7.150.0] minuto di ripresa dopo background (0 = partita normale) */
   // Dynamic HL count — based on match conditions, NOT random
@@ -49262,6 +49300,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   },[phase]);// eslint-disable-line
   const [mxStats,setMxStats]=useState({shots:0,oppShots:0,fouls:0,corners:0});
   const [matchEvents,setMatchEvents]=useState([]); // Sprint 113: {min,type,txt} key events for ended screen
+  const [ht1986,setHt1986]=useState(null);const mEv1986=useRef([]);useEffect(()=>{mEv1986.current=matchEvents;},[matchEvents]);/* [giro 1986] grafica dell'intervallo */
   // [6.5.0 R2-residuo] LEDGER UNICO degli eventi partita: unica via di scrittura del match-event feed.
   //   Applica in UN SOLO posto il clamp MONOTÒNO del minuto (mai a ritroso / mai collisione) + cap 90' + slice(-12).
   //   Prima 6 siti duplicavano la logica con semantiche diverse (handleAction/handleRigore monotòni; bgMicro con
@@ -52942,6 +52981,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
           if(!(typeof window!=='undefined'&&window.__CPM_NO842)){try{const _LAht=libAzRef666.current;if(_LAht){_LAht.i=(_LAht.righe||[]).length;libAzRef666.current=null;if(typeof window!=='undefined'&&window.__CPM_REC){try{window.__CPM_HT842=(window.__CPM_HT842|0)+1;}catch(_e){}}}}catch(_e842){}}/* [7.842.0 — IL DUPLICE FISCHIO FERMA ANCHE LA LIBRERIA (AF). Rosso __CPM_NO842] Playtest n°12-13 Vairo 45'-47': «Corner avversario spazzato di testa… Campo aperto, tre contro due… Cross rasoterra… Uscita bassa del portiere» dopo il fischio. Il 7.828 fermava l'occasione, non l'azione della libreria: i suoi timer a 1,3 s continuavano. Qui la sequenza si tronca (i timer trovano libAzRef nullo) e il cancello non apre dal 44' al 46'. */
           if(!(typeof window!=='undefined'&&window.__CPM_NO842)){counterRef.current=null;counterArmRef.current=null;bgCoolRef.current=Math.max(bgCoolRef.current|0,3);}/* [7.842 v3: pausa 3 tick — con 2 la riga ordinaria usciva al 46', «Vallone sfiora il pari» sul calcio d'inizio della ripresa] [7.842 v2] playtest n°20: Conti 44' contropiede → 45' fischio → 46'-47' volo e chiusura; Vairo 45' «De Santis sfiora il pari» dopo il fischio. Il fischio spegne il contropiede e mette in pausa il dado per due tick. */
           addCom("⏸️ Duplice fischio: squadre negli spogliatoi.","#93c5fd",45);
+          if(!_no1986()){try{const _eC=isMatchHome!==false,_sc=scoreRef.current;const _M=marcatori1986(mEv1986.current,_eC,_surnBG(player.name||""));let _st=null;try{const _T=motoreRef.current&&motoreRef.current.tabellino&&motoreRef.current.tabellino();if(_T){const _O=ordineTabellino280(_T,isMatchHome!==false);_st={ps:_O.sx.possesso|0,pd:_O.dx.possesso|0,ts:_O.sx.tiri|0,td:_O.dx.tiri|0};}}catch(_e){}
+            const _d={key:Date.now(),sx:homeTeamObj,dx:awayTeamObj,gs:(_eC?_sc.home:_sc.away)|0,gd:(_eC?_sc.away:_sc.home)|0,/* il punteggio della partita e' dal lato dell'eroe (home = la sua squadra): la grafica va nel verso della barra */ms:_M.sx,md:_M.dx,st:_st};setHt1986(_d);try{if(typeof window!=='undefined')window.__CPM_HT1986={gs:_d.gs,gd:_d.gd,ms:_d.ms,md:_d.md,st:_st};}catch(_e){}setTimeout(()=>setHt1986(x=>(x&&x.key===_d.key)?null:x),5200);}catch(_e1986){}}/* [giro 1986] */
           addCoach(_htD77>0?"⏸️ «Siamo in vantaggio — testa dritta nel secondo!»":_htD77<0?"⏸️ «Reagiamo nel secondo tempo — ci crediamo!»":"⏸️ «Tutto ancora aperto — il gol cambia tutto.»",45);/* [7.532.0 NO540] l'evento resta in telecronaca, il DISCORSO e' del mister */
           if(motoreRef.current&&!(typeof window!=='undefined'&&window.__CPM_NO870)){try{motoreRef.current.chiedi.riprendi({centro:true,lato:(isMatchHome?"away":"home")});}catch(_e870){}}/* [7.870] secondo tempo: calcio d'inizio nel motore */
           if(!(typeof window!=='undefined'&&window.__CPM_NO536)){kickRef.current=3;ripT0Ref.current=Date.now();/* [7.590.0] anche il duplice fischio e' una ripresa */kickoffSideRef.current=(isMatchHome?"away":"home");if(!(typeof window!=='undefined'&&window.__CPM_NO543))setTurn616(isMatchHome?-1:1,"secondo-tempo");if(!(typeof window!=='undefined'&&window.__CPM_NO732))addCom("↔️ Le squadre si scambiano il campo: nella ripresa si attacca sotto l'altra curva.","#93c5fd",45);/* [7.732.0] la riga dice cio' che lo stadio mostra: le curve si scambiano dietro le porte */}/* [7.532.0 collaudo PO «a fine primo tempo, il secondo non riparte da centrocampo»] IL SECONDO TEMPO HA IL SUO CALCIO D'INIZIO: stessa macchina della ripartenza (conto → palla al centro → 2 battute recitate); convenzione: il secondo lo batte l'altra squadra */
@@ -58693,8 +58734,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   /* [PO-302 · grafica V2 tappa 3 · V2Partita2D/V2Highlight] IL TABELLONE A STRISCE: le due squadre sono blocchi nel COLORE DEL CLUB
      (righe diagonali leggere, inchiostro scelto da inkSu945 per il contrasto), il risultato su piastrella chiara #f4f1ea, il minuto
      in oro, i comandi su tasto V2. Stesso markup della barra 7.901 (data-cpm, specchio, filo): cambiano solo i colori. Tema unico dalla tappa 4. */
-  const _fx3=(t)=>{const c=(t&&(t.col||t.c))||"#2563eb";return{c,ink:inkSu945(c)};};const _fH3=_fx3(homeTeamObj),_fA3=_fx3(awayTeamObj);
-  const _strisciaV2=(f,lato)=>({background:f.c,backgroundImage:"repeating-linear-gradient(115deg, rgba(255,255,255,0.07) 0 10px, rgba(255,255,255,0) 10px 20px)",alignSelf:"stretch",margin:"8px 0",padding:"0 8px",borderRadius:RAD.sm});
+  const _fx3=(t)=>{const c=(t&&(t.col||t.c))||"#2563eb";return{c,c2:(t&&(t.col2||t.c2))||null,ink:inkSu945(c)};};const _fH3=_fx3(homeTeamObj),_fA3=_fx3(awayTeamObj);
+  const _strisciaV2=(f,lato)=>({background:f.c,backgroundImage:"repeating-linear-gradient(115deg, rgba(255,255,255,0.07) 0 10px, rgba(255,255,255,0) 10px 20px)",alignSelf:"stretch",margin:"8px 0",padding:"0 8px",borderRadius:RAD.sm,...bordoStriscia1985(f.c,f.c2)});
   /* [giro 475 · PO-705, 28/11 «migliora i pulsanti in testata», foto 471-dopo-partita] I COMANDI DELLA TESTATA DELLA PARTITA SONO UNA
      FAMIGLIA SOLA. Misurato prima (misura-475.mjs): pausa e altoparlante erano emoji senza riquadro (14x34 e 23x34, colore deciso
      dall'emoji), la velocita' un quadratino 22x20: due stili; sul PC (puntatore fine) l'area di tocco era 11x28 · 23x28 · 22x20 (l'area
@@ -59481,6 +59522,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               {pressureCinema&&<div key={pressureCinema.key} style={{position:"absolute",inset:0,zIndex:23,pointerEvents:"none",display:"flex",alignItems:"center",justifyContent:"center"}}>
                 <div style={{fontSize:isNarrow?28:40,fontWeight:900,color:pressureCinema.col,letterSpacing:4,animation:"pressureDrop 1.8s ease-out forwards",textShadow:`0 0 24px ${pressureCinema.col}`,fontStyle:"italic",WebkitTextStroke:"1px rgba(255,255,255,0.5)"}}>{pressureCinema.text}</div>
               </div>}
+              {ht1986&&!_no1986()&&<Intervallo1986 key={"ht"+ht1986.key} d={ht1986} isNarrow={isNarrow}/>}{/* [giro 1986] */}
               {goalCinema&&!_no1704()&&!(typeof window!=="undefined"&&window.__CPM_NO_G99D9)&&<GraficaGol1704 key={"tv"+goalCinema.key} g={{...goalCinema,eroe:_surnBG(player.name||"")}} team={isMatchHome===false?awayTeamObj:homeTeamObj} punti={((isMatchHome===false)!==!!_swap893)?`${score.away}–${score.home}`:`${score.home}–${score.away}`/* nello stesso verso della barra, che dal 46' si specchia */} minuto={clock} isNarrow={isNarrow}/>}
               {goalCinema&&(_no1704()||(typeof window!=="undefined"&&window.__CPM_NO_G99D9))&&<div key={goalCinema.key} style={{position:"absolute",inset:0,zIndex:22,pointerEvents:"none",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",animation:riduciScossa909()?"none":`goalShake 0.55s ease-out`}}>
                 {(typeof window!=="undefined"&&window.__CPM_NO_G99D9)?<div style={{fontSize:isNarrow?38:52,fontWeight:900,color:goalCinema.col,letterSpacing:6,animation:"goalDrop 2.6s ease-out forwards",textShadow:`0 0 30px ${goalCinema.col},0 0 60px ${goalCinema.col}`,fontStyle:"italic",WebkitTextStroke:"1px rgba(255,255,255,0.6)"}}>{goalCinema.text}</div>
