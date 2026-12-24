@@ -61,3 +61,11 @@ design-system verde · test:logic 81/81 · save-compat verde · griglia-mobile v
 grafica-gol-1704 verde · mappa-unica verde · i sei guardiani nuovi verdi e rossi. NON eseguiti qui: gate completo (validate-situations),
 partita-vera, match-sequence (oltre 10 minuti, interrotto: non vale): le modifiche toccano il giro della partita solo per mostrare
 grafiche (nessun sorteggio, nessuno stato del motore), li giudica il treno.
+
+## Giro 1986b — «Fine primo tempo» senza dati doppi (Antonio 24/12 14:00: «Occhio troppa accozaglia di statistiche»)
+- Prima (foto di Antonio, docs/sviluppo/tv-1986b-intervallo-prima.png): risultato, possesso e tiri comparivano due volte, nel pannello delle
+  statistiche in alto e nella grafica, con sotto anche le schede Statistiche e Pagelle.
+- Ora ogni dato una volta sola: la grafica tiene risultato e marcatori (marcatori più grandi, FS.body); la riga possesso/tiri è tolta; il
+  pannello delle statistiche (`pannello918`) si nasconde mentre la grafica è a schermo (5 s) e poi torna. Foto dopo: tv-1986b-intervallo-dopo.png.
+- MISURATO (`intervallo-1986`, terzo braccio): verde doppi 0 (grafica 326x110, risultato 0–2 come la barra); rosso B (`__CPM_NO_G1986B`)
+  doppi 2 (riga delle statistiche + pannello). Nessun costo per fotogramma: si toglie un elemento DOM, non se ne aggiunge.
