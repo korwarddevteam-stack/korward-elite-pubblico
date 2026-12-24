@@ -1800,6 +1800,7 @@
     "patto-1934": "node patto-1934.mjs && node patto-1934.mjs --rosso",
     "rinnovo-1933": "node rinnovo-1933.mjs && node rinnovo-1933.mjs --rosso",
     "orlo-2049": "node orlo-2049.mjs",
+    "ritmo-2051": "node ritmo-2051.mjs",
     "prese-2050": "node prese-2050.mjs",
     "zona-mista-2048": "node zona-mista-2048.mjs && node zona-mista-2048.mjs --rosso",
     "settimanale-1932": "node settimanale-1932.mjs && node settimanale-1932.mjs --rosso",
