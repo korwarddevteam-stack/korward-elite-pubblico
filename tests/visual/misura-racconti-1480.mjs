@@ -59,15 +59,29 @@ for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
   const b = await snap();
   /* [giro 1514e] fine Primavera: il giocatore firma l'offerta selezionata (la consigliata, Invio), come chi gioca */
   if (b && b.scr === 'proTransition') { await page.keyboard.press('Enter'); await sleep(1500); }
+  /* [giro 1601] dopo la firma resta la pagina «Primo contratto professionistico»: senza il suo tasto la prima stagione da pro
+     scorre sotto quella pagina e non si legge niente (squadRole fermo a «primavera», nessuna presentazione) */
+  /* [giro 1601] la presentazione al club nuovo il gioco la fa prima della prima partita (anche con «Simula», simula522 src/18); il banco
+     simula senza passare di li', e la presentazione restava in sospeso per tutta la stagione. Qui la si chiude come dopo la sala stampa. */
+  await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const cid = p.club && p.club.id;
+    if ((p.proStatus || 'u18') === 'pro' && cid && p.presentedClub !== cid && window.__CPM_CAREER.screen() === 'dashboard') window.__CPM_CAREER.patch({ presentedClub: cid }); });
+  try { const ini = page.getByRole('button', { name: /inizia la tua storia/i }).first(); if (await ini.isVisible({ timeout: 300 })) { await ini.click(); await sleep(1500); } } catch (e) {}
   const tb = await page.evaluate(() => document.body.innerText.split('\n').map(x => x.trim()).filter(x => x.length >= 25));
   /* Il giocatore risponde: finche' c'e' una finestra aperta clicca il suo primo pulsante (non «Chiudi»), come farebbe chi gioca.
      Senza questo le card che si chiudono solo col loro pulsante (spogliatoio, esonero, saghe) tornano ogni settimana: falsa ripetizione. */
   const clic = [];
+  /* [giro 1603] la festa del titolo (titleCeleb, a tutto schermo, senza role=dialog) la chiude chi gioca con «Festeggia»: lasciata aperta
+     teneva in fila il procuratore e la settimana per due stagioni intere */
+  try { const fe = await page.evaluate(() => { const b = document.querySelector('[data-cpm="festeggia251"]'); if (!b) return null; b.click(); return 'festa'; }); if (fe) { clic.push(fe); await sleep(400); } } catch (e) {}
   for (let g = 0; g < 10; g++) {
     const t = await page.evaluate(() => { const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
       const dl = [...document.querySelectorAll('[role=dialog],[data-cpm="pop224"]')].filter(vis).pop(); if (!dl) return null;
       const bt = [...dl.querySelectorAll('button')].filter(b => vis(b) && !b.disabled && !/^(chiudi|×|✕)$/i.test((b.getAttribute('aria-label') || b.innerText || '').trim()));
-      if (!bt.length) return null; const b = bt[0]; const tx = (b.innerText || '').trim().slice(0, 60); b.click(); return tx || '?'; });
+      /* [giro 1601] una finestra che ha solo «Chiudi» (il confronto col procuratore, dopo la risposta) la chiude chi gioca: lasciata aperta
+         copriva tutte le settimane seguenti e la prima stagione da pro passava senza un solo evento della settimana */
+      if (!bt.length) { const cx = [...dl.querySelectorAll('button')].find(b => vis(b) && !b.disabled && /^(chiudi|×|✕)$/i.test((b.getAttribute('aria-label') || b.innerText || '').trim()));
+        if (cx) { cx.click(); return 'chiudi'; } return null; }
+      const b = bt[0]; const tx = (b.innerText || '').trim().slice(0, 60); b.click(); return tx || '?'; });
     if (!t) break; clic.push(t); await sleep(250);
   }
   /* [giro 1480] il giocatore risponde anche alle scelte «Da decidere» della Home (scelte199: shooting, capitoli d'eta', saghe…): senza,
@@ -82,17 +96,23 @@ for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
     if (!t) break; if (t !== '(apro)') clic.push('scelta: ' + t); await sleep(250);
   }
   /* [giro 1514] l'intervista (finestra con «Scegli il tono della risposta») la risponde il giocatore: senza, resta aperta per settimane (falsa ripetizione) */
-  for (let g = 0; g < 4; g++) { const t = await page.evaluate(() => { if (!/Scegli il tono della risposta|Domani in edicola/.test(document.body.innerText)) return null;
+  for (let g = 0; g < 7; g++) { const t = await page.evaluate(() => { if (!/Scegli il tono della risposta|Domani in edicola/i.test(document.body.innerText)) return null;
       const bt = [...document.querySelectorAll('button')].filter(b => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !b.disabled; });
-      const a = bt.find(b => /^«/.test((b.innerText || '').trim())) || bt.find(b => /^(continua|chiudi|fatto|ok|torna)/i.test((b.innerText || '').trim()));
+      const a = bt.find(b => /^«/.test((b.innerText || '').trim())) || bt.find(b => /\n«/.test(b.innerText || '')) /* [giro 1602] la risposta ora ha il tono sopra («🤝 DIPLOMATICO» a capo «…»): senza, l'intervista restava aperta e la fila (procuratore, settimana) aspettava per tutta la stagione */ || bt.find(b => /^(continua|chiudi|fatto|ok|torna)/i.test((b.innerText || '').trim()));
       if (!a) return null; const tx = (a.innerText || '').trim().slice(0, 60); a.click(); return tx; });
-    if (!t) break; clic.push('intervista: ' + t); await sleep(300); }
+    if (!t) { if (g >= 1 && g < 5) { await sleep(500); continue; } break; } clic.push('intervista: ' + t); await sleep(400); }/* [giro 1602] fra risposta e «Domani in edicola» c'e' la transizione: un'attesa, non un'uscita */
   await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(60);
   const c = await snap();
   const th = await page.evaluate(() => document.body.innerText.split('\n').map(x => x.trim()).filter(x => x.length >= 25));
   const ml = await page.evaluate(() => { const x = (window.__MLOG || []).slice(); if (window.__MLOG) window.__MLOG.length = 0; return x; });
   const lg = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const t = x => typeof x === 'string' ? x : (x && (x.t || x.txt || x.text || x.title)) || JSON.stringify(x); return { log: (p.log || []).slice(0, 15).map(t), diary: (p.diary || []).slice(-8).map(t), inbox: (p.inbox || p.messages || []).slice(-8).map(t) }; });
-  out.write(JSON.stringify({ r, a, b, c, ml, tb, th, clic, lg }) + '\n');
+  /* [giro 1602] cosa tiene ferma la settimana: la fila delle finestre (testimone del giro 1130) e il confronto col procuratore */
+  const fila = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const f = window.__CPM_FILA1130 || {};
+    return { aperte: Object.keys(f).filter(k => f[k] === true).concat(f.ivCtx ? ["iv:" + f.ivCtx] : [], f.salta163 ? ["salta:" + f.salta163] : []), ci: p.agentCheckin || null, agente: !!p.hasAgent, wl: !!p.weekLived, scr: window.__CPM_CAREER.screen() }; });
+  out.write(JSON.stringify({ r, a, b, c, ml, tb, th, clic, lg, fila }) + '\n');
+  /* [giro 1602] STOP="s:w": alla settimana chiesta foto e fine (per guardare la finestra che blocca) */
+  if (process.env.STOP && c && `${c.fatti ? '' : ''}` === '' && await page.evaluate((st) => { const p = window.__CPM_CAREER.snapshot(); return `${p.season || 1}:${p.week || 1}` === st; }, process.env.STOP)) {
+    await page.screenshot({ path: (process.env.OUT || '/tmp/x') + '.png' }); fs.writeFileSync((process.env.OUT || '/tmp/x') + '.save.json', JSON.stringify(await page.evaluate(() => window.__CPM_CAREER.snapshot()))); fs.writeFileSync((process.env.OUT || '/tmp/x') + '.txt', await page.evaluate(() => JSON.stringify({ iv: !!document.querySelector('[data-cpm="intervista231"]'), blk: window.__CPM_IVBLK231, fila: window.__CPM_FILA1130 }) + '\n' + document.body.innerText)); break; }
   if (r === 'seasonEnd') { const F = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const t = x => typeof x === 'string' ? x : (x && (x.t || x.txt || x.text || x.title || x.msg)) || JSON.stringify(x);
       return { diary: (p.diary || []).map(t), social: JSON.stringify(p.social || p.posts || null).slice(0, 8000), news: JSON.stringify(p.news || p.newsFeed || p.worldMemory || null).slice(0, 6000), history: (p.history || []).slice(-3), awards: p.awards || p.seasonAwards || null, schermo: document.body.innerText.slice(0, 5000) }; });
     out.write(JSON.stringify({ k: 'fine', s: stag + 1, F }) + '\n');

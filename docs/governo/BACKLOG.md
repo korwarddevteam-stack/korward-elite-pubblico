@@ -121,6 +121,60 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1800 | 23/12 | giro 1573: «Segnala un problema» e «Problemi e idee», testo visibile prima di mandarlo; privacy e scheda Play su korward-elite.pages.dev (scelta del coordinatore) | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1573.md |
 | PO-1779 | 23/12 | giro 1552: modelli 3D dalla copia gzip: primo avvio su rete lenta da 45 a 25 s (Cloudflare deve portare i .glb.gz) | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1552.md |
 | PO-1807 | 23/12 | giro 1580: braccia dell'abbraccio nello scambio di maglia come cerniere umane (richiesta di Antonio 23/12 18:57) | giro (treno 23/12) | FATTO — su main con la 7.999.663 (23/12) | — | — | — | RAPPORTO-giro1580.md |
+| PO-1817 | 23/12 | giro 1590: il disappunto dell'eroe senza la mazza da golf (mani alla testa 0,6 s) | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1590.md |
+| PO-1789 | 23/12 | giro 1562: lotteria dei rigori a oltranza coi nomi veri, calcia chi e' andato meno | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1562.md |
+| PO-1801 | 23/12 | giro 1574: i suggerimenti del primo giorno si chiudono col tasto Indietro | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1574.md |
+| PO-1828 | 23/12 | giro 1601: Primavera e primo anno da pro raccontati coi fatti veri | giro (treno 23/12) | FATTO — su main con la 7.999.664 (23/12) | — | — | — | RAPPORTO-giro1601.md |
+| PO-1818 | 23/12 | giro 1591: braccia, il cambio di gesto dell'eroe e' una dissolvenza di 0,28 s | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-giro1591.md |
+| PO-1808 | 23/12 | giro 1581: i bambini in ospedale e a scuola applaudono senza incrociare i polsi | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1809 | 23/12 | giro 1582: nella premiazione chi applaude batte le mani davanti al petto | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1810 | 23/12 | giro 1583: braccia al cielo in premiazione, ognuno con la sua posa | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1837 | 23/12 | giro 1610: nel ritiro il braccio destro non trema piu' | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1838 | 23/12 | giro 1611: chi corre non si ferma un fotogramma a ogni falcata | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1839 | 23/12 | giro 1612: il volto non appare a mosaico prima della testa | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1790 | 23/12 | giro 1563: finale persa ai rigori raccontata come finale | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-giro1563.md |
+| PO-1829 | 23/12 | giro 1602: primo anno da pro: firma, armadietto, prima busta e battesimo raccontati all'arrivo | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-giro1602.md |
+| PO-1857 | 23/12 | giro 1630: in partita al telefono 15,2 MiB di modelli (peso-403) | giro (treno 23/12) | FATTO — su main con la 7.999.665 (23/12) | — | — | — | RAPPORTO-peso-403.md |
+| PO-1811 | 23/12 | giro 1584: la coppa si alza tenendola per la base, gomiti piegati | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1840 | 23/12 | giro 1613: autografi, sciarpe sul petto e applauso davanti al petto | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1841 | 23/12 | giro 1614: parata sul pullman scoperto, il braccio non scatta per un fotogramma | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1842 | 23/12 | giro 1615: maglie del colore del club anche quando e' scuro | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1830 | 23/12 | giro 1603: carriere intere, cena col procuratore una volta sola e fisioterapista dopo i 32 | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1603.md |
+| PO-1831 | 23/12 | giro 1604: post sui social dopo la partita coerente con il risultato | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1604.md |
+| PO-1847 | 23/12 | giro 1620: calcio d'inizio dopo il rigore di un compagno solo con tutti nella propria meta' | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1620.md |
+| PO-1848 | 23/12 | giro 1621: il tiro fuori col portiere vicino esce a meno di 2 m dal palo | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1621.md |
+| PO-1849 | 23/12 | giro 1622: controlli rimessi in pari col gioco | giro (treno 23/12) | FATTO — su main con la 7.999.666 (23/12) | — | — | — | RAPPORTO-giro1622.md |
+| PO-1819 | 23/12 | giro 1592: il gomito dei gesti in partita resta una cerniera | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1812 | 23/12 | giro 1585: sponsor di maglia sul davanti vero, non sulla fodera | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1843 | 23/12 | giro 1616: festa nello spogliatoio, applausi davanti al petto e secchio fuori dalla pancia | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1802 | 23/12 | giro 1575: col testo grande la testata e la striscia bassa stanno su una riga | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1575.md |
+| PO-1803 | 23/12 | giro 1576: l'avviso «scrivi un post» esce solo se il post c'e' | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1576.md |
+| PO-1791 | 23/12 | giro 1564: l'ingresso dalla panchina non occupa l'highlight | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1564.md |
+| PO-1850 | 23/12 | giro 1623: il portiere si tuffa sui tiri raggiungibili anche se partono mentre torna al suo posto | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1623.md |
+| PO-1832 | 23/12 | giro 1605: rassegna stampa senza punti nelle gare a eliminazione | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1605.md |
+| PO-1833 | 23/12 | giro 1606: promessa del presidente del club lasciato decade, titolarita' non promessa al leader | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1606.md |
+| PO-1834 | 23/12 | giro 1607: premi di fine stagione coerenti (solo misura) | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1607.md |
+| PO-1835 | 23/12 | giro 1608: presidente-1008 legge l'offerta esatta | giro (treno 23/12) | FATTO — su main con la 7.999.667 (23/12) | — | — | — | RAPPORTO-giro1608.md |
+| PO-1804 | 23/12 | giro 1577: conferenza stampa, il foglio delle domande non copre piu' la sala 3D | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1577.md |
+| PO-1813 | 23/12 | giro 1586: niente punte bianche sull'orlo delle maglie in premiazione | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1844 | 23/12 | giro 1617: firma del contratto, foto intera con i pollici dietro la sciarpa | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1845 | 23/12 | giro 1618: chi applaude tiene le mani davanti al petto | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1846 | 23/12 | giro 1619: al galà chi presenta tiene la busta con due mani | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1937 | 23/12 | giro 1710: infermeria, fisioterapia e sala stampa, l'eroe seduto ha collo e spalle naturali | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-braccia-1610.md |
+| PO-1897 | 23/12 | giro 1670: tifosi con vestiti, pose e ombre diverse | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1670.md |
+| PO-1898 | 23/12 | giro 1671: prato verde naturale con fasce del taglio | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1671.md |
+| PO-1887 | 23/12 | giro 1660: le Ultime notizie dopo un'intervista senza «{club}» | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1660.md |
+| PO-1889 | 23/12 | giro 1662: qualificazione della Nazionale su 8 giornate e punti del girone intero | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1662.md |
+| PO-1891 | 23/12 | giro 1664: niente risultato vecchio spacciato per l'ultimo, niente «vuoi essere ceduto?» in Primavera | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1664.md |
+| PO-1780 | 23/12 | giro 1553: sessione lunga misurata, nessun difetto | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | giro1553 |
+| PO-1781 | 23/12 | giro 1554: carriera lunga misurata, nessun difetto | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | giro1554 |
+| PO-1836 | 23/12 | giro 1609: vincitori dei premi del galà coerenti (misura) | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1609.md |
+| PO-1888 | 23/12 | giro 1661: telefonate e messaggi coerenti (misura) | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1661.md |
+| PO-1890 | 23/12 | giro 1663: record personale e albo d'oro coerenti (misura) | giro (treno 23/12) | FATTO — su main con la 7.999.668 (23/12) | — | — | — | RAPPORTO-giro1663.md |
+| PO-1805 | 23/12 | giro 1578: ufficio del mister, infermeria e bordo campo, pannello alto quanto il contenuto | giro (treno 23/12) | FATTO — su main con la 7.999.669 (23/12) | — | — | — | RAPPORTO-giro1578.md |
+| PO-1820 | 23/12 | giro 1593: chi vince il duello prende il pallone invece di fermarsi accanto | giro (treno 23/12) | FATTO — su main con la 7.999.669 (23/12) | — | — | — | RAPPORTO-giro1593.md |
+| PO-1899 | 23/12 | giro 1672: gradinate con cemento a pannelli, scale vere, ringhiere e coperture | giro (treno 23/12) | FATTO — su main con la 7.999.669 (23/12) | — | — | — | RAPPORTO-giro1672.md |
+| PO-1815 | 23/12 | giro 1588: sponsor sul petto grande e nitido, la Nazionale senza sponsor di club | giro (treno 23/12) | FATTO — su main con la 7.999.669 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
 
 ## Idee da riprendere (1)
 

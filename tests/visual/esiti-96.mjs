@@ -248,8 +248,7 @@ async function blocco15(rosso) {
   const t0 = Date.now(); let ing = false;
   while (Date.now() - t0 < 60000) {
     const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null);
-    if (ph === 'matchday') await page.getByText('Vedi le formazioni', { exact: false }).first().click({ timeout: 3000 }).catch(() => {});
-    if (ph === 'formations') await page.getByText('Ingresso in campo', { exact: false }).first().click({ timeout: 3000 }).catch(() => {});
+    if (ph === 'matchday' || ph === 'formations') await page.keyboard.press('Enter').catch(() => {});/* [giro 1622] si avanza con Invio come le sonde nuove: il testo «Vedi le formazioni» non c'e' piu' e la sonda restava ferma prima della partita */
     if (ph === 'walkout') { await sleep(1200); const l = await page.evaluate(TOCCO, 'Salta ingresso'); if (l.length) { giudica(l, 'ingresso'); ing = true; } break; }
     if (ph === 'playing') break;
     await sleep(500);

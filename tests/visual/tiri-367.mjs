@@ -90,7 +90,9 @@ function giudica(nome, ris) {
     if ((tiroTesta || r.sc.fam === 'rigore') && m.lato < 0.5 && m.sopra <= 0) motivi.push(`${chi}: (2) esce a ${f(m.lato)} m dal palo (minimo 0,5)`); /* [giro 393] anche il rigore: a 0,02-0,29 m dal palo l'uscita era a volte ancora nello specchio, secondo il fotogramma campionato */
     if (m.lato > TETTO(m.dist) + 0.35) motivi.push(`${chi}: (3) esce a ${f(m.lato)} m dal palo da ${f(m.dist, 0)} m (tetto ${f(TETTO(m.dist))} + 0,35)`);
     if (tiroTesta && m.daBersaglio > 0.35) motivi.push(`${chi}: (4) il pallone arriva sul fondo a ${f(m.daBersaglio)} m dal bersaglio dell'arco (tetto 0,35)`);
-    if (m.dopoLato != null && m.dopoLato - m.lato > 1.2) motivi.push(`${chi}: (4) dopo l'uscita scivola di ${f(m.dopoLato - m.lato)} m (tetto 1,2)`);
+    /* [giro 1621] la soglia 1,2 vale per la SPINTA, cioe' oltre la linea del volo: dal giro 1165 il pallone prosegue diritto fino al cartellone e torna
+       indietro di un passo (gi1 volee: corda -0,68 u di lato per u di x, 1,42 m misurati contro 1,66 di linea: nessuna spinta) */
+    if (m.dopoLato != null && m.dopoLato - m.lato - (m.linea || 0) > 1.2) motivi.push(`${chi}: (4) dopo l'uscita scivola di ${f(m.dopoLato - m.lato)} m, ${f(m.linea || 0)} dei quali sulla linea del volo (tetto 1,2 oltre la linea)`);
   }
   if (nome === 'rosso') { const r393 = ris.filter(r => r.no393), g393 = r393.filter(r => r.m.lato != null), s393 = g393.filter(r => r.m.nelloSpecchio || (r.m.lato < 0.5 && r.m.sopra <= 0)).length;
     console.log(`[rosso] rigore fuori senza la correzione 393 (m dal palo): ${r393.map(r => r.m.lato == null ? 'non giudicato' : f(r.m.lato)).join(' · ')}`);

@@ -30,8 +30,8 @@ async function apri(browser, port, rosso) {
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: FOTO ? 2 : 1 });
   const page = await ctx.newPage(); await installCdnRoutes(page);
   const err = []; page.on('pageerror', e => err.push(String(e && e.message || e).slice(0, 160)));
-  await page.addInitScript(([S, r]) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G1008 = 1; for (const k of Object.keys(S)) { try { localStorage.setItem(k, S[k]); } catch (e) {} }
-    try { localStorage.removeItem('cpm-match-resume'); } catch (e) {} }, [save, rosso]);
+  await page.addInitScript(([S, r, r1608]) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G1008 = 1; if (r1608) window.__CPM_NO_G1608 = 1; for (const k of Object.keys(S)) { try { localStorage.setItem(k, S[k]); } catch (e) {} }
+    try { localStorage.removeItem('cpm-match-resume'); } catch (e) {} }, [save, rosso, process.env.CPM_ROSSO1608 === '1']);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 60000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
@@ -64,19 +64,24 @@ async function trattativa(v, trust) {
     const t = document.body.innerText || ''; const r = document.querySelector('[data-cpm="rinnovo1008"]');
     const box = [...document.querySelectorAll('div')].find(d => d.childElementCount === 0 && /\/ anno$/.test((d.innerText || '').trim()));
     return { neg: /Negoziazione Contratto/.test(t), rif: /non intende rinnovare/.test(t), pres: /Il presidente non vuole trattare/.test(t),
-      riga: r ? r.innerText : null, offerta: box ? box.innerText : null };
+      riga: r ? r.innerText : null, offerta: box ? box.innerText : null, esatto: box && !window.__CPM_NO_G1608 ? Number(box.getAttribute('data-cpm-base1608')) : null };
   });
 }
 const chiudi = async () => { for (const tx of ['Annulla', 'Ho capito']) { try { await page.getByText(tx, { exact: true }).first().click({ timeout: 800 }); } catch (e) {} } await sleep(300); };
 const a0 = await trattativa(0, 75); await chiudi();
 const aP = await trattativa(100, 75);
-const w0 = euro(a0.offerta), wP = euro(aP.offerta);
+/* [giro 1608] l'importo esatto (attributo del riquadro), non il testo arrotondato: dal pavimento del rinnovo (1518) l'offerta supera il milione e «1 mln» vale da 950 mila a 1,05 mln. Pretesa invariata (±8%). Rosso __CPM_NO_G1608 = lettura dal testo */
+const val = a => (a.esatto > 0 ? a.esatto : euro(a.offerta));
+const w0 = val(a0), wP = val(aP);
 visti.A++;
 console.log(`   A rapporto 0: offerta «${a0.offerta}» · riga ${a0.riga ? '«' + a0.riga + '»' : 'nessuna'}`);
 console.log(`   A rapporto +100: offerta «${aP.offerta}» · riga ${aP.riga ? '«' + aP.riga + '»' : 'nessuna'}`);
 if (!a0.neg || !aP.neg || !isFinite(w0) || !isFinite(wP)) no('X', `A: trattativa non aperta o offerta illeggibile (${a0.offerta} / ${aP.offerta})`);
 else {
   const rP = wP / w0;
+  /* [giro 1608] il pavimento del rinnovo (1518) deve essere attivo: ingaggio di partenza 5.000 a settimana, offerta molto sopra */
+  if (w0 < 5000 * 1.5) no('A', `pavimento del rinnovo non attivo (offerta ${w0}): la prova non dice se il rapporto conta sopra il pavimento`);
+  console.log(`   A importi esatti: 0 → ${w0} · +100 → ${wP} (${(rP * 100 - 100).toFixed(1)}%)`);
   if (rP < 1.05 || rP > 1.11) no('A', `+100: offerta ${(rP * 100 - 100).toFixed(1)}% rispetto a 0 (atteso +8%)`);
   if (!aP.riga || !/\+8%/.test(aP.riga)) no('A', `+100: riga del presidente ${aP.riga ? 'sbagliata' : 'assente'}`);
   if (a0.riga) no('A', 'rapporto 0: la riga del presidente non deve comparire');
@@ -87,7 +92,7 @@ await sleep(700);
 const aF = await snap(page); const vF = aF.pres870 && aF.pres870.cid === cid ? aF.pres870.v : null;
 console.log(`   A firma: rapporto 100 → ${vF}`);
 if (vF !== 100) no('A', `firma col rapporto +100: atteso 100 (tetto), letto ${vF}`);
-const aM = await trattativa(-100, 75); const wM = euro(aM.offerta);
+const aM = await trattativa(-100, 75); const wM = val(aM);
 console.log(`   A rapporto −100: offerta «${aM.offerta}» · riga ${aM.riga ? '«' + aM.riga + '»' : 'nessuna'}`);
 if (isFinite(wM) && isFinite(w0)) { const rM = wM / w0; if (rM > 0.95 || rM < 0.89) no('A', `−100: offerta ${(rM * 100 - 100).toFixed(1)}% (atteso −8%)`); }
 if (!aM.riga || !/-8%|−8%/.test(aM.riga)) no('A', `−100: riga del presidente ${aM.riga ? 'sbagliata' : 'assente'}`);
