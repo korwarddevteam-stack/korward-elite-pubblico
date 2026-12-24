@@ -21022,9 +21022,18 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           const _d88=!!(propsRef.current&&propsRef.current.hlDef)&&!(typeof window!=='undefined'&&window.__CPM_NO_APRE88);
           if(_d88){try{let _cb88=null,_cd88=1e9;sr.current.players.forEach((pp,ii)=>{const src=((propsRef.current&&propsRef.current.allPlayers)||[])[ii];if(src&&src.team==='away'&&!src.gk&&pp.mesh){const d=Math.hypot(pp.mesh.position.x-ball.position.x,pp.mesh.position.z-ball.position.z);if(d<_cd88){_cd88=d;_cb88=pp.mesh;}}});
             if(_cb88&&_cd88<6){const _vc88=(_R72._vc88||(_R72._vc88=new THREE.Vector3()));_vc88.set(_cb88.position.x,0.1,_cb88.position.z).project(camera);const _bc88=_vc88.y-2*(_R72._vo72||0)/_H72;if(_vc88.z<1&&_bc88<_base72)_base72=_bc88;}}catch(_e88){}}
-          if(_v72.z<1&&_base72<(_d88?-0.12:-0.30))_tg72=Math.min((_d88?0.50:0.22)*_H72,((_d88?-0.02:-0.20)-_base72)/2*_H72);_R72._k88=_d88?7:4;}
+          /* [giro 2038 · PO-2265] LE SOGLIE GUARDANO IL PANNELLO VERO. Le soglie qui sopra (-0,30 / -0,12) supponevano la scheda delle scelte
+             sotto ndc -0,30; misurato col controllo testi-visi-2038 (rettangoli veri dei testi sopra la testa dell'eroe) la scheda arriva a
+             ndc 0,0-0,05 a 384x758 e a 0,17-0,34 a 360x640: l'eroe ci finiva sotto (6 scene su 12 a 360x640, gi79 anche a 384). Ogni 12
+             fotogrammi si legge l'orlo alto della scheda ([data-cpm=scelte]) e soglia e bersaglio salgono sopra di lui (+0,04 / +0,14,
+             mai oltre 0,55: sopra c'e' il tabellone); il tetto passa al 50% solo quando lo chiede la scheda. Rosso __CPM_NO_G2038. */
+          let _lim72=_d88?-0.12:-0.30,_tgt72=_d88?-0.02:-0.20,_cap72=_d88?0.50:0.22;
+          if(!(typeof window!=='undefined'&&window.__CPM_NO_G2038)){try{if(!((_R72._f2038=(_R72._f2038|0)+1)%12)||_R72._p2038===undefined){const _pn=document.querySelector('[data-cpm="scelte"]'),_cv=renderer.domElement;
+              if(_pn&&_cv){const _pr=_pn.getBoundingClientRect(),_cr=_cv.getBoundingClientRect();_R72._p2038=_cr.height>0&&_pr.height>0?1-2*(_pr.top-_cr.top)/_cr.height:null;}else _R72._p2038=null;}
+            const _pT=_R72._p2038;if(_pT!=null&&_pT>-1&&_pT<1){const _l=Math.min(0.45,_pT+0.04),_t=Math.min(0.55,_pT+0.14);if(_l>_lim72){_lim72=_l;_tgt72=Math.max(_tgt72,_t);_cap72=0.50;}}}catch(_e2038){}}
+          if(_v72.z<1&&_base72<_lim72)_tg72=Math.min(_cap72*_H72,(_tgt72-_base72)/2*_H72);_R72._k88=_d88?7:4;}
         const _cur72=(_R72._vo72||0)+(_tg72-(_R72._vo72||0))*Math.min((dt||0.016)*(_R72._k88||4),1);_R72._k88=4;_R72._vo72=_cur72;
-        if(Math.abs(_cur72)>0.5){camera.setViewOffset(_sz72.x,_H72,0,_cur72,_sz72.x,_H72);_R72._voOn72=1;}
+        if(_ph72!=='hl_choose')_R72._p2038=undefined;if(Math.abs(_cur72)>0.5){camera.setViewOffset(_sz72.x,_H72,0,_cur72,_sz72.x,_H72);_R72._voOn72=1;}
         else if(_R72._voOn72){camera.clearViewOffset();_R72._voOn72=0;_R72._vo72=0;}
         if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){window.__CPM_PAN72={ph:_ph72||null,off:+_cur72.toFixed(1),H:_H72};}
       }catch(_e72){}

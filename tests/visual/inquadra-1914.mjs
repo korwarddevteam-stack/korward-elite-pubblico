@@ -75,6 +75,11 @@ for (const nome of scelte) {
       await page.setViewportSize({ width: w, height: h }); if (cdp) await avanza(); else await sleep(2500);
       const k = w + 'x' + h; await page.screenshot({ path: new URL(`${nome}-${k}.jpg`, OUT).pathname, type: 'jpeg', quality: 70 });
       R.vp[k] = await page.evaluate(() => { const W = window.__R1914; if (!W.sc || !W.cam) return null;
+        { const L = []; for (const e of document.querySelectorAll('body *')) { if (e.tagName === 'CANVAS' || e.tagName === 'SCRIPT' || e.tagName === 'STYLE') continue;
+            const tasto = e.matches('button,[role=button]'); const testo = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+            if (!tasto && !testo) continue; if (e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+            const et = (tasto ? 'tasto: ' : '') + (e.innerText || '').replace(/\s+/g, ' ').slice(0, 40); const rs = tasto ? [e.getBoundingClientRect()] : [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).flatMap(n => { const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()]; });/* il testo vero, non la scatola del blocco */ for (const r of rs) if (r.width >= 2 && r.height >= 2) L.push([r.left, r.top, r.right, r.bottom, et]); continue; L.push([0, 0, 0, 0, (e.innerText || '').replace(/\s+/g, ' ').slice(0, 40)]); }
+          window.__TXT2038 = L; }
         const cam = W.cam, cv = W.rr.domElement, rc = cv.getBoundingClientRect(); cam.updateMatrixWorld(true);
         /* l'ottica del giro 1914 vale solo durante il disegno: per misurare cio' che si vede la si rimette */ const f1914 = (typeof _oriz1914 === 'function') ? _oriz1914(W.sc, cam) : null;
         const sk = new Map(); W.sc.traverse(o => { if (o.isSkinnedMesh && o.skeleton) { let v = true; for (let p = o; p; p = p.parent) if (p.visible === false) { v = false; break; } if (v && !sk.has(o.skeleton.bones[0])) sk.set(o.skeleton.bones[0], o.skeleton); } });
@@ -87,7 +92,11 @@ for (const nome of scelte) {
             tot++; const inn = px >= 0 && px <= vw && py >= 0 && py <= vh; if (inn) dentro++;
             x0 = Math.min(x0, px / vw); x1 = Math.max(x1, px / vw); y0 = Math.min(y0, py / vh); y1 = Math.max(y1, py / vh);
             if (/head$/i.test(bn.name) && !/end|top|nub/i.test(bn.name)) { testa = inn; if (inn) tp = [px, py]; } }
-          let cop = null; if (tp) { const e = document.elementFromPoint(tp[0], tp[1]); if (e && e.tagName !== 'CANVAS') { const bt = e.closest('button,[role=button]'); cop = (bt ? 'tasto: ' : '') + ((bt || e).innerText || e.tagName).replace(/\s+/g, ' ').slice(0, 40); } }
+          let cop = null; if (tp) { /* [giro 2038] il viso = cerchio attorno all'osso della testa, raggio = tratto collo->testa sullo schermo;
+            coperto se il rettangolo VERO di un testo o di un tasto visibile lo tocca (elementFromPoint non vede gli strati senza puntatore) */
+            const nk = s.bones.find(x => /^neck|neck$/i.test(x.name)); let rr = 14; if (nk) { nk.getWorldPosition(V); V.project(cam); const nx = rc.left + (V.x + 1) / 2 * rc.width, ny = rc.top + (1 - V.y) / 2 * rc.height; rr = Math.max(6, Math.hypot(nx - tp[0], ny - tp[1])); }
+            const fx0 = tp[0] - rr * 0.8, fx1 = tp[0] + rr * 0.8, fy0 = tp[1] - rr * 1.6, fy1 = tp[1] + rr * 0.2;
+            for (const r of (window.__TXT2038 || [])) if (r[0] < fx1 && r[2] > fx0 && r[1] < fy1 && r[3] > fy0) { cop = r[4] + ' @' + tp.map(Math.round) + ' r' + Math.round(rr); break; } }
           if (!tot) continue; pers.push({ dentro, tot, testa, alt: +(y1 - y0).toFixed(3), x0, x1, y0, y1, dietro, cop });
           if (dentro > 0) { ux0 = Math.min(ux0, x0); ux1 = Math.max(ux1, x1); uy0 = Math.min(uy0, y0); uy1 = Math.max(uy1, y1); } }
         const vis = pers.filter(p => p.dentro > 0); if (f1914 !== null) { cam.fov = f1914; cam.updateProjectionMatrix(); }

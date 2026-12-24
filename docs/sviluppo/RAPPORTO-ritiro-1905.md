@@ -177,3 +177,14 @@ test:logic 81, orizzontale-1914.
 sorteggio e bordo campo in orizzontale riempiono lo schermo, nessuno tagliato (bordo campo a 384 tocca il bordo sinistro, come prima).
 La sala stampa è una striscia in alto per costruzione della schermata. La firma nel gioco vive dentro il suo involucro a forma fissa
 (0,833): in orizzontale non cambia. Nessuna correzione.
+
+## Giro 2038 / PO-2265 — testi e tasti sopra i visi (fuori campo e partita)
+
+Controllo nuovo `tests/visual/testi-visi-2038.mjs`: rettangoli veri delle righe di testo (Range.getClientRects) e dei tasti contro il riquadro del viso costruito sull'osso della testa (raggio = distanza collo-testa proiettata).
+
+- **Scene fuori campo** (20 scene × 5 misure: 360x640, 384x758, 412x915, tablet, orizzontale): nessun viso coperto.
+- **Partita, scelta degli highlight** (12 scene × 5 misure, corpi accesi): la scheda delle scelte copriva la testa dell'eroe in 6 scene su 12 a 360x640 (gi0, 14, 50, 79, 133, 138) e in gi79 anche a 384x758. Causa: lo scorrimento della finestra di proiezione (7.999.72/86/88, src/12) supponeva la scheda sotto ndc -0,30; misurata, l'orlo alto sta a ndc 0,0-0,05 a 384 e 0,17-0,34 a 360.
+- **Correzione** (src/12, blocco `_cur72`): ogni 12 fotogrammi della scelta si legge l'orlo vero di `[data-cpm=scelte]`; soglia +0,04 e bersaglio +0,14 sopra l'orlo (tetto 0,55, sotto il tabellone), tetto dello scorrimento al 50% solo quando lo chiede la scheda. Rosso `__CPM_NO_G2038`.
+- Misura: eroe coperto 0 su 12 (verde) contro 6 su 12 (rosso). A 384x758 l'aspetto cambia solo dove l'eroe stava sotto la scheda (gi79, gi14 al bordo). Foto `scheda-eroe-prima-dopo.jpg`.
+- Guardiano `npm run scheda-2038` (riga src/12 della mappa). Verdi: pannello-72, sotto-86, test:logic, mappa-unica. `apre-88` è rosso anche col mio rimedio spento (2 campioni contro 3-4, tutti al 2° campione con la camera ancora in viaggio, valori -571..-4930 px): preesistente, non mio. Non girati: hero-in-frame, framing-guard (lo scorrimento vale solo nella scelta).
+- In orizzontale alcune teste di AVVERSARI piccole stanno sotto i tasti (gi146, 161, 168): non toccato.

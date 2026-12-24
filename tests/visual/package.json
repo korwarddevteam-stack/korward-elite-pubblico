@@ -975,6 +975,7 @@
     "ritiro-1911": "node ritiro-1911.mjs",
     "semi-1912": "node semi-1912.mjs && CPM_ROSSO=1 node semi-1912.mjs",
     "meteo-1913": "node meteo-1913.mjs && CPM_ROSSO=1 node meteo-1913.mjs",
+    "scheda-2038": "CPM_GIUDICA=1 CPM_GI=0,14,50,79,133,138 CPM_VPS=360x640,384x758 node testi-visi-2038.mjs && CPM_ROSSO=1 CPM_GIUDICA=1 CPM_GI=0,14,50,79,133,138 CPM_VPS=360x640,384x758 CPM_SUF=r node testi-visi-2038.mjs",
     "firma-2037": "node firma-2037.mjs && CPM_ROSSO=1 node firma-2037.mjs",
     "orizzontale-1914": "node orizzontale-1914.mjs && CPM_ROSSO=1 node orizzontale-1914.mjs",
     "revisione-1775": "node revisione-1775.mjs",
