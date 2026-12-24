@@ -2425,6 +2425,19 @@ function golColClub1510(p){const g=(p&&p.goals)||0;try{if(typeof window!=='undef
   const u=ex[ex.length-1];return typeof u.gPrima1510==='number'?Math.max(0,g-u.gPrima1510):0;}
 function fuoriCT1485(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1485)return true;
   return (p&&p.ovr||70)<(NAT_CALL_LEVEL_1485[p&&p.nation]||72)-8;}
+/* [giro 1961 · PO-2188] COGNOMI UNICI NELLA CLASSIFICA MARCATORI. Quindici cognomi per diciassette club: due «Schmidt» o «Costa»
+   nella stessa lega erano certi (misurato: Victor, Robert e Lucas Schmidt ai primi tre posti della Lega A). Ora, nell'ordine degli id
+   dei club, chi trova il cognome gia' preso passa al primo libero della lista di riserva (stesso seme): nessun cognome ripetuto e
+   nessun nome cambiato per chi era gia' unico. Le carriere salvate restano coerenti: la regola vale dalla stagione segnata in
+   player.nomi1961 (campo pigro, scritto da CareerApp: stagione corrente a inizio stagione, la successiva a stagione in corso),
+   quindi la classifica di una stagione gia' cominciata non cambia nomi a meta'. Rosso __CPM_NO_G1961. */
+const LNAMES_RIS1961=["Lindqvist","Kowalski","Marchetti","Duarte","Okafor","Van Dijkman","Hoffer","Rinaldi","Sorensen","Mendes","Kaminski","Brandt","Lefevre","Ivanov","Esposti","Navarro","Halvorsen","Dubois","Gallo","Varga"];
+const cognomiUnici1961=(player,rows,lns)=>{try{if((typeof window!=="undefined"&&window.__CPM_NO_G1961)||!rows.length)return rows;
+  const da=(player&&typeof player.nomi1961==="number")?player.nomi1961:1;if((player&&player.season||1)<da)return rows;
+  const ord=rows.map((r,i)=>i).sort((x,y)=>String(rows[x].id).localeCompare(String(rows[y].id)));const used=new Set();
+  for(const i of ord){const r=rows[i];if(!used.has(r.ln)){used.add(r.ln);continue;}
+    for(let k=0;k<LNAMES_RIS1961.length;k++){const c=LNAMES_RIS1961[(r.s2+k)%LNAMES_RIS1961.length];if(!used.has(c)){used.add(c);r.name=r.fn+" "+c;r.ln=c;break;}}}
+  return rows;}catch(_e){return rows;}};
 const generateLeagueScorers=(player,opts)=>{
   const week=Math.min((opts&&opts.week)||player.week||1,38);/* [7.9.2 collaudo PO] opts.week → i PREMI leggono la classifica a W38 */
   const season=player.season||1;
@@ -2443,8 +2456,9 @@ const generateLeagueScorers=(player,opts)=>{
     const played=Math.min(Math.max(0,week-1),34); // games actually played (cap stagione di lega)
     const goals=Math.max(0,Math.round(rate*played)+((seed%3)-1)); // ±1 swing (was ±2)
     const name=FNAMES[seed%FNAMES.length]+" "+LNAMES[seed2%LNAMES.length];
-    return{name,club:(opts&&opts.fullClub)?(c.n||c.a):(c.a||c.n),goals,isPlayer:false};/* [7.9.2] fullClub → nomi estesi per la cerimonia premi */
+    return{name,club:(opts&&opts.fullClub)?(c.n||c.a):(c.a||c.n),goals,isPlayer:false,id:c.id,fn:FNAMES[seed%FNAMES.length],ln:LNAMES[seed2%LNAMES.length],s2:seed2};/* [7.9.2] fullClub → nomi estesi per la cerimonia premi */
   });
+  cognomiUnici1961(player,scorers);scorers.forEach(r=>{delete r.id;delete r.fn;delete r.ln;delete r.s2;});
   scorers.push({name:player.name,club:(opts&&opts.fullClub)?(player.club?.n||player.club?.a||"–"):(player.club?.a||player.club?.n||"–"),goals:leagueGoalsOf(player),isPlayer:true});/* [7.8.28 QA] SOLO gol di lega (i rivali sono stimati su week-1 gare di LEGA; i gol di coppa/europa hanno le loro classifiche 7.8.18) */
   const _sorted=scorers.sort((a,b)=>b.goals-a.goals);
   return (opts&&opts.all)?_sorted:_sorted.slice(0,12);/* [7.9.2] all → lista intera per i premi (l'eroe può essere oltre il 12°) */
@@ -2464,12 +2478,12 @@ const marcatoriLega340=(player,lg,opts)=>{
   const FNAMES=["Luca","Marco","Diego","Carlos","Ahmed","Kai","Lucas","Leon","Robert","Daniel","Victor","Andre","Erik","Tomas","Marko"];
   const LNAMES=["Gomez","Silva","Bauer","Romano","Moretti","Andersson","Novak","Costa","Laurent","Fischer","Moreau","Nielsen","Ferreira","Petrov","Schmidt"];
   const played=Math.min(Math.max(0,week-1),2*(clubs.length-1));
-  const sc=clubs.map(c=>{
+  let sc=clubs.map(c=>{
     const seed=hashStr(c.id+"_"+season+"_s59"),seed2=hashStr(c.id+"_ln_"+season+"_s59");
     const rate=0.30+(c.p||60)/99*0.45;
     const goals=Math.max(0,Math.round(rate*played)+((seed%3)-1));
-    return{name:FNAMES[seed%FNAMES.length]+" "+LNAMES[seed2%LNAMES.length],club:(opts&&opts.fullClub)?(c.n||c.a):(c.a||c.n),goals,isPlayer:false};
-  }).sort((a,b)=>b.goals-a.goals);
+    return{name:FNAMES[seed%FNAMES.length]+" "+LNAMES[seed2%LNAMES.length],club:(opts&&opts.fullClub)?(c.n||c.a):(c.a||c.n),goals,isPlayer:false,id:c.id,fn:FNAMES[seed%FNAMES.length],ln:LNAMES[seed2%LNAMES.length],s2:seed2};
+  });cognomiUnici1961(player,sc);sc.forEach(r=>{delete r.id;delete r.fn;delete r.ln;delete r.s2;});sc.sort((a,b)=>b.goals-a.goals);
   return(opts&&opts.all)?sc:sc.slice(0,12);
 };
 /* [giro 340 PO-569/570] FOTOGRAFIA DI FINE STAGIONE, scritta al rollover in player.albo340 (campo FACOLTATIVO: assente = []
@@ -2542,8 +2556,9 @@ const generateCupScorers=(player,kind)=>{
     // gol ∝ prestigio × turni disputati (i club forti vanno avanti = più gare = più gol). Coppa ~1.6/turno top · Euro ~1.3/turno top
     const rate=(isEuro?0.4:0.5)+(c.p/99)*(isEuro?0.95:1.15);
     const g=Math.max(0,Math.round(rate*rounds)+(rounds>1?((seed%3)-1):0));
-    return{name:FNAMES[seed%FNAMES.length]+" "+LNAMES[seed2%LNAMES.length],club:c.a||c.n,goals:g,isPlayer:false};
+    return{name:FNAMES[seed%FNAMES.length]+" "+LNAMES[seed2%LNAMES.length],club:c.a||c.n,goals:g,isPlayer:false,id:c.id,fn:FNAMES[seed%FNAMES.length],ln:LNAMES[seed2%LNAMES.length],s2:seed2};
   });
+  cognomiUnici1961(player,scorers);scorers.forEach(r=>{delete r.id;delete r.fn;delete r.ln;delete r.s2;});/* [giro 1961] anche marcatori di coppa ed Europa */
   scorers.push({name:player.name,club:player.club?.a||player.club?.n||"–",goals:myG,isPlayer:true});
   return scorers.sort((a,b)=>b.goals-a.goals).slice(0,10);
 };
@@ -4056,12 +4071,21 @@ function deriveStances(p){try{
   let curva=null;
   if((p.standings||[]).length){const fl=(p.fanLegend||[]).find(f=>f&&f.clubId===cid);const seasons=(fl&&fl.seasons)||0;
     const clubGoals=(p.history||[]).filter(h=>h&&h.clubId===cid).reduce((s,h)=>s+(h.goals||0),0)+(p.goals||0);
-    const score=Math.round(seasons*10+clubGoals*0.5+(p.isCaptain?8:0)+(p.popularity||0)*0.15);
+    /* [giro 1916b] stessi trofei di club di curvaView (src/18), scelta di Antonio 24/12: senza, il cambio di clima e la scheda Club
+       davano due fasce diverse. Rosso __CPM_NO_G1916 come curvaView. */
+    const _tr=(typeof window!=="undefined"&&window.__CPM_NO_G1916)?0:(p.trophies||[]).filter(t=>t&&!t.isNational&&t.type!=="int"&&(t.club===(p.club&&p.club.n)||t.club===cid)).length;
+    const score=Math.round(seasons*10+clubGoals*0.5+(p.isCaptain?8:0)+(p.popularity||0)*0.15+_tr*5);
     const lg7=(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.injured).slice(-7);
     const contest=lg7.length>=7&&lg7.reduce((s,m)=>s+(m.goals||0),0)===0;
     curva=score>=60?"idolo":contest?"contestazione":score>=32?"beniamino":"osservazione";}
   return{cid,pres,mister,curva};
 }catch(_e){return null;}}
+/* [giro 1920 · PO-2147] «Ti ha promosso a ESEMPIO in sala video» a una RISERVA (fiducia 95-99 in un club da 95, ruolo riserva perche'
+   l'OVR e' sotto la rosa): MISURATO in carriera vera, «Italia · Attaccante · riserva» e accanto «Guardate come si muove». Fiducia e ruolo
+   NON cambiano: per chi parte dalla panchina la frase dice quello che e' vero, il mister lo indica per come lavora. Rosso __CPM_NO_G1920. */
+const R1920={pres:null,mister:{esempio:"In sala video ti indica ai compagni: «Guardate come lavora chi parte dalla panchina». Il posto non è ancora tuo, ma lui ti ha notato."},curva:null};
+function riserva1920(p,who,c){try{if(typeof window!=="undefined"&&window.__CPM_NO_G1920)return null;const r=p&&p.squadRole;
+  if(r!=="riserva"&&r!=="primavera")return null;return(R1920[who]&&R1920[who][c])||null;}catch(_e){return null;}}
 const STANCE_EVENT={
   pres:{contento:{e:"🤝",who:"Il presidente",t:"È tornato a sorridere in tribuna: il tuo rendimento gli dà ragione davanti ai soci.",fx:{morale:2,popularity:2}},
         freddo:{e:"🥶",who:"Il presidente",t:"Ha smesso di rilasciare dichiarazioni: la classifica non è quella promessa, e il silenzio pesa.",fx:{morale:-3}}},
@@ -4076,7 +4100,7 @@ function stanceShift(p){try{
   if(!seen||seen.cid!==cur.cid)return null;/* baseline non ancora fissato per questo club (lo seeda l'effect) → niente fire */
   for(const who of ["pres","mister","curva"]){
     const c=cur[who],s=seen[who],ev=c&&STANCE_EVENT[who]&&STANCE_EVENT[who][c];
-    if(c&&c!==s&&ev)return{who,to:c,e:ev.e,label:ev.who,t:ev.t,fx:ev.fx,cur};
+    if(c&&c!==s&&ev)return{who,to:c,e:ev.e,label:ev.who,t:riserva1920(p,who,c)||ev.t,fx:ev.fx,cur};
   }
   return null;
 }catch(_e){return null;}}

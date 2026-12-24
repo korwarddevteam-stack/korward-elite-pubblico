@@ -41,8 +41,11 @@ const snap = () => page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(
     m: m && { won: m.won, drew: m.drew, g: m.goals, r: m.rating, sq: !!m.squalificato, inj: !!m.injured }, scr: window.__CPM_CAREER.screen() }; });
 for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
   if (TRASF && stag + 1 === TRASF && (await page.evaluate(() => window.__CPM_CAREER.snapshot().week)) === +(process.env.TRASF_W || 5) /* [giro 1825] TRASF_W */ && !globalThis.__fatto1480) { globalThis.__fatto1480 = 1;
-    const tr = await page.evaluate((LEGA) => { const C = window.__CPM_CAREER; const p = C.snapshot(); const c = CLUBS.filter(x => x.lg === LEGA).sort((a, b) => b.p - a.p)[2]; if (!c) return null;
-      const o = generateTransferOffer(p) || {}; Object.assign(o, { club: c, type: 'trasferimento definitivo', minutaggio: 70, moralBonus: 5, growthBonus: 5, prestigeRatio: 1, wage: 30000, duration: 3 }); C.setOffer(o); return c.n + ' (' + c.lg + ')'; }, LEGA_DEST);
+    const tr = await page.evaluate((LT) => { const [LEGA, TIPO] = LT.split('|'); const C = window.__CPM_CAREER; const p = C.snapshot(); const c = CLUBS.filter(x => x.lg === LEGA).sort((a, b) => b.p - a.p)[2]; if (!c) return null;
+      const o = generateTransferOffer(p) || {}; Object.assign(o, { club: c, type: 'trasferimento definitivo', minutaggio: 70, moralBonus: 5, growthBonus: 5, prestigeRatio: 1, wage: 30000, duration: 3 });
+      /* [giro 1923] TIPO = prestito | prestito con opzione | prestito con obbligo: il prestito accettato davvero (rientro o riscatto) */
+      if (TIPO) { Object.assign(o, { type: TIPO, duration: 1 }); if (TIPO !== 'prestito') Object.assign(o, { buyClause: 2500000, minMatches: TIPO === 'prestito con obbligo' ? 10 : null }); }
+      C.setOffer(o); return c.n + ' (' + c.lg + ')'; }, [LEGA_DEST, process.env.TIPO || ''].join('|'));
     await sleep(600); if (tr) { await page.evaluate(() => window.__CPM_CAREER.acceptOffer && window.__CPM_CAREER.acceptOffer()); await sleep(1000); }
     out.write(JSON.stringify({ k: 'trasf', s: stag + 1, verso: tr }) + '\n'); await page.evaluate(() => window.__CPM_CAREER.dismiss()); }
   /* [giro 1481] INFORT="s:w:settimane": infortunio grave provocato a quella settimana (racconti durante e dopo l'infortunio lungo) */
