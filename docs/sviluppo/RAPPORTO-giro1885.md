@@ -252,3 +252,14 @@ fotogramma) e negli ultimi 5 u va all'uomo; la parabola segue lo stesso avanzame
 e due le scene).
 Guardiano `npm run consegna-2140`: fermata piu' lunga 0 e 4 fotogrammi (rosso 43 e 44), quota minima 0,22 (rosso -0,57).
 Verdi: consegna-1892, area-1894, tiro-compagno-1888, testa-fronte-1890 (verde e rosso), gate.
+
+## Giro 2141 / PO-2368 — il compagno che sbaglia la conclusione non resta impalato
+
+Guardate 14 azioni in 5 partite vere (film-1700, politica «assist», notte, semi 220-224). Il difetto piu' visibile sui compagni: dopo un tiro
+parato (seme 223 highlight 2 «Filtrante») o fuori (seme 221 highlight 1 «Uno-due») il compagno restava fermo nella posa di riposo per 2-3 s
+mentre il pallone rotolava via. Ora (src/12, rosso `__CPM_NO_G2141`) sull'occasione sprecata, 0,3 s dopo la fine del suo gesto di
+conclusione, il compagno fa il disappunto (mani alla testa), lo stesso gesto dell'eroe (_gDisapp, scelto anche per i compagni in
+_scegliGesto23). Esiti invariati.
+Guardiano `npm run compagno-sbaglia-2141`: disappunto in 9 fotogrammi su 65 e 9 su 41 (rosso 0 e 0). Verdi doppio-calcio-1885, frozen-mate, gate.
+Visti, non toccati: nell'«Uno-due» deciso dal motore il compagno tira invece di restituire (e' l'esito del motore); il difensore resta
+accucciato in guardia 2 s dopo il tiro; il portiere non si muove sul tiro fuori.

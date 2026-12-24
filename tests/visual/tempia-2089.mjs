@@ -13,7 +13,7 @@ const tutti = MAN.filter(m => m.categoria === 'giocatore' && FIG[num(m) + '']), 
 const camp = E.CPM_CAMP ? E.CPM_CAMP.split(',').map(n => tutti.find(m => num(m) === +n) || MAN.find(m => num(m) === +n)) : tutti.filter((_, i) => i % passo === 0).slice(0, 24);
 const srv = await startServer(), b = await launchBrowser(), ctx = await b.newContext({ viewport: { width: 500, height: 500 } }); await installCdnRoutes(ctx);
 const gira = async lista => { const p = await ctx.newPage(), err = [], out = []; p.on('pageerror', e => err.push(e.message));
-  await p.addInitScript(r => { if (r) window.__CPM_NO_G2089 = 1; }, ROSSO); await p.goto(`http://localhost:${srv.address().port}/tests/visual/teste-470.html`);
+  await p.addInitScript(r => { window.__CPM_NO_G2159 = 1; /* [giro 2159] spento nei due bracci: toglie anche lui la macchia e il rosso non si vedeva piu' */ if (r) window.__CPM_NO_G2089 = 1; }, ROSSO); await p.goto(`http://localhost:${srv.address().port}/tests/visual/teste-470.html`);
   await p.waitForFunction(() => window.LAB_PRONTO || window.LAB_ERR, null, { timeout: 60000 }); await p.evaluate(() => new Promise(r => _prep470(r)));
   for (const m of lista) out.push(await p.evaluate(async ([n, file, pelle, foto]) => { const S = TESTE470, c = await LAB.corpo('lod0'); LAB.mostra('lod0'); via470(c.av); testa470(c.av, { n, file, p: pelle }); const t0 = performance.now();
     while (!(c.av.userData.testa470 && c.av.userData.testa470.pronta && c.av.userData.testa470.geo) && performance.now() - t0 < 15000) await new Promise(r => setTimeout(r, 30));
