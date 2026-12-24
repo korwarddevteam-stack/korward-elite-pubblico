@@ -444,3 +444,13 @@ Foto: `spalle-2019-prima-dopo.jpg`.
 - `panchina-293`: piedi 0,039 (prima 0,151, rosso sulla base) e bacino 0,078 in regola; fallisce solo il pavimento dei fotogrammi (2,54 contro 3), uguale nel braccio di prima: e' la macchina software.
 - Verdi anche ritiro-489 e mani-cosce-1884.
 - Non girati qui: tunnel-245 (oltre 15 minuti), catena completa, partita-vera, validate-situations.
+
+## Giro 2149 / PO-2376: i bambini dell'ingresso in campo
+
+Ingresso vero, corpi accesi. Prima: collo del bambino in avanti di 45-57 gradi, caviglie a 32-54 cm, pelle e capelli bianchi e grigi (il colore del materiale, gia' sRGB, veniva schiarito dal disegno). Ora: collo a 14 gradi, caviglie a 14 cm, colori convertiti una volta (`_bimboGiu2149`, `_bimboSu2149`, `_bimboColore2149` in src/12). Rosso `__CPM_NO_G2149`.
+
+## Giro 2150 / PO-2377: mano nella mano, davvero
+
+Il codice diceva «mano nella mano», ma le mani stavano a 48 cm in cammino e 54 in fila. Ora le due braccia si cercano prima del disegno (2-3 cm fra le dita, in cammino e in fila) e le ossa del calciatore si rimettono subito dopo (`_filaSu2150`, `_mano2150`): cosi' le regole del passo ritrovano il corpo come l'avevano lasciato (rimetterle piu' tardi accumulava la rotazione delle cosce: gambe a calcio). Arrivati in fila i calciatori si voltano verso la camera come i bambini (prima restavano di profilo, 83 gradi di scarto), caviglie da 48 a 27 cm, collo da 31 a 16 gradi. Rosso `__CPM_NO_G2150`.
+
+Guardiano unico `ingresso-2149` (meno di due minuti, verde e rosso). Foto `ingresso-2149-prima-dopo.jpg`.
