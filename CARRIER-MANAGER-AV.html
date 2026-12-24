@@ -97334,6 +97334,7 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
   document.addEventListener("pointerup",su,true);document.addEventListener("pointercancel",su,true);
   /* azione in attesa: rotellina e guardia del doppio tocco */
   const attese=new Map();let oss=null;
+  const SCAMBIO1935=650;let ult1935=null,tipo1935="";document.addEventListener("pointerdown",e=>{tipo1935=e.pointerType||"";},true);/* [giro 1935] vedi la guardia nel click */
   const fine=(el)=>{const a=attese.get(el);if(!a)return;if(window.__CPM_FOTO213&&/cpmtest=1/.test(location.search))return;/* solo foto di collaudo: la rotellina resta per la fotografia */attese.delete(el);clearTimeout(a.tr);clearTimeout(a.tt);if(a.ov){a.ov.remove();}el.removeAttribute("data-rotella213");if(!attese.size&&oss){oss.disconnect();oss=null;}};
   const rotella=(el)=>{const a=attese.get(el);if(!a||a.ov||!el.isConnected)return;const r=el.getBoundingClientRect();const d=document.createElement("span");d.className="cpm-rotella213";d.setAttribute("aria-hidden","true");
     const lato=Math.max(14,Math.min(20,Math.round(r.height*0.42)));d.style.width=d.style.height=lato+"px";d.style.color=getComputedStyle(el).color;
@@ -97345,6 +97346,16 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
     oss.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});};
   document.addEventListener("click",e=>{
     if(!e.isTrusted)return;const el=e.target&&e.target.closest?e.target.closest(SEL):null;if(!el||spento(el))return;
+    /* [giro 1935 · PO-2162] IL SECONDO TOCCO NON CADE SUL TASTO NUOVO. Col pollice, un tocco doppio o due tocchi impazienti sullo stesso
+       punto: il primo chiude una schermata, il secondo cade sul tasto che e' comparso li' sotto e lo preme senza che lo si sia visto
+       (riprodotto: fine stagione, «Salta il galà» e subito sotto il dito «Vai al bilancio della stagione»: i premi saltati senza leggerli,
+       con 200 e con 600 ms fra i due tocchi). Un tocco su un tasto DIVERSO da quello appena premuto, entro SCAMBIO1935 ms e a meno di
+       32 px dal punto del tocco prima, si assorbe: quel tasto 650 ms fa non era li' (o era coperto). Solo tocco e penna: col mouse il
+       puntatore si vede. Il pad della partita e' escluso. Rosso window.__CPM_NO_G1935. */
+    if(!window.__CPM_NO_G1935&&!(el.closest&&el.closest('[data-cpm="dpad"]'))){const tp=e.pointerType||tipo1935;
+      if(tp==="touch"||tp==="pen"){const ora=performance.now(),U=ult1935;
+        if(U&&U.el!==el&&!U.el.contains(el)&&!el.contains(U.el)&&ora-U.t<SCAMBIO1935&&Math.hypot(e.clientX-U.x,e.clientY-U.y)<32){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_SCAMBIO1935=(window.__CPM_SCAMBIO1935|0)+1;}catch(_e){}return;}
+        ult1935={el,t:ora,x:e.clientX,y:e.clientY};}}
     if(attese.has(el)){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_DOPPIO213=(window.__CPM_DOPPIO213|0)+1;}catch(_e){}return;}
     const a={t:performance.now(),fatto:false,ov:null};attese.set(el,a);guarda();
     a.tt=setTimeout(()=>fine(el),Math.max(TETTO213,GUARDIA213));

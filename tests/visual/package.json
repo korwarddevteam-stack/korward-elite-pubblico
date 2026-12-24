@@ -1746,6 +1746,7 @@
     "patto-1934": "node patto-1934.mjs && node patto-1934.mjs --rosso",
     "rinnovo-1933": "node rinnovo-1933.mjs && node rinnovo-1933.mjs --rosso",
     "settimanale-1932": "node settimanale-1932.mjs && node settimanale-1932.mjs --rosso",
+    "doppio-1935": "node doppio-1935.mjs && node doppio-1935.mjs --rosso",
     "fine-1931": "node fine-1931.mjs && node fine-1931.mjs --rosso",
     "coppe-1930": "node coppe-1930.mjs && node coppe-1930.mjs --rosso",
     "figurina-1649": "node figurina-1649.mjs && node figurina-1649.mjs --rosso",
