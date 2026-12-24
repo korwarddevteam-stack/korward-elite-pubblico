@@ -10686,8 +10686,11 @@ const getThisWeekMatchday=()=>{
           _applica387(null);};
         return(<>
           {/* coriandoli: stessi keyframes della schermata di fine stagione, flash-safe */}
+          {/* [giro 1943 · PO-2170] la Home col titolo aritmetico resta aperta anche per ore finche' non si tocca «Festeggia»: i 40 coriandoli
+             cadevano all'infinito, 38-43 ms di processore al secondo con la Home ferma (banco, CPU x1; 1 ms/s senza). Ora cadono quattro volte
+             (15-25 s) e si fermano fuori dallo schermo. Rosso __CPM_NO_G1943 = all'infinito come prima. */}
           <div style={{position:"fixed",inset:0,pointerEvents:"none",overflow:"hidden",zIndex:60}}>
-            {Array.from({length:40}).map((_,i)=>{const _cc=["#f59e0b","#facc15","#fef3c7","#22c55e","#60a5fa",player.club?.c||"#f59e0b"];return <span key={i} style={{position:"absolute",left:((i*47)%100)+"%",top:"-8%",width:8,height:13,borderRadius:3,background:_cc[i%_cc.length],animation:`confettiFall ${(2.6+(i%5)*0.7).toFixed(1)}s linear ${((i%9)*0.4).toFixed(2)}s infinite`,opacity:0.92}}/>;})}
+            {Array.from({length:40}).map((_,i)=>{const _cc=["#f59e0b","#facc15","#fef3c7","#22c55e","#60a5fa",player.club?.c||"#f59e0b"];return <span key={i} data-cpm="conf1943" style={{position:"absolute",left:((i*47)%100)+"%",top:"-8%",width:8,height:13,borderRadius:3,background:_cc[i%_cc.length],animation:`confettiFall ${(2.6+(i%5)*0.7).toFixed(1)}s linear ${((i%9)*0.4).toFixed(2)}s ${(typeof window!=="undefined"&&window.__CPM_NO_G1943)?"infinite":"4"}`,opacity:0.92}}/>;})}
           </div>
           <Card style={{marginBottom:8,padding:"16px 16px 14px",background:_n30(`linear-gradient(150deg,${_oro[0]},${_oro[1]} 55%,${_oro[0]})`,TH.card),border:_n30(`1px solid ${_oro[1]}`,"1px solid "+TH.cardBorder),textAlign:"center"}}>
             <div style={{fontSize:34,lineHeight:1,marginBottom:4}}>{_tit?"🏆":"⬆️"}</div>
