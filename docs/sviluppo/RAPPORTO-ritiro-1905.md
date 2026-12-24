@@ -72,3 +72,18 @@ fisso (`__CPM_NO_G1911`): la stagione del suo salvataggio è una pineta e (A) co
 Verdi: ritiro-1911, ritiro-1905, ritiro-518, ritiro-701, ritiro-489, ritiro-1774, ritiro-1182, corsa-ritiro-1824, test:logic.
 Non girati: gate, partita-vera, career-critical (in src/18 cambia solo il seme dell'ordine delle scene del ritiro).
 Foto: `giri/ritiro-1905/stagioni-prima-dopo-384.jpg` (stagioni 3, 4, 5: prima e dopo, prima pagina e foto di squadra).
+
+## Giro 1912 / PO-2139: lo stesso difetto del seme nel resto del gioco
+Causa comune: `hashStr` (djb2 con xor) di due stringhe che differiscono solo nell'ultima cifra (stagione, settimana) cambia solo i bit bassi.
+Il difetto si vede quando quel numero si legge coi bit ALTI: generatore `R=n=>LCG(seme+n*K)/2^32`, `seed%10000/10000`, `k>>3`, soglie tipo
+`%100<34`. Letto con `%L` su un elenco corto (frasi, nomi) va bene. Censimento con la sonda/guardiano `semi-1912.mjs` (10 stagioni, funzioni vere):
+- **corretti (solo aspetto):** presentazione (ampiezza 0,51 → 0,85), impegni spot/ospedale/scuola (0,39-0,50 → 0,82), galà 3D (seme fisso 7 →
+  0,82). `_semeVario1912` / `_semeGala1912` in src/16, presentazione in src/18. Rosso `__CPM_NO_G1912`.
+- **già vari:** folla e coreografia (10/10), cartelloni pubblicitari (0,82), autografi (0,83), ora della partita (2-3 su 3 possibili),
+  frasi a fine stagione e firma (`%L`: tutte le scelte possibili escono).
+- **NON toccati, toccano la partita o la carriera (al coordinatore):** meteo della settimana `meteoSede775` (src/08: `seed%10000`; per la
+  stessa settimana stesso tempo 8-10 stagioni su 10; il meteo entra in `decideExecution` e nella scelta delle situazioni `is_wet`);
+  stile del «mister di prima» `misterPrima912` (src/08: `k>>3`, 3 stili su 10 stagioni). Da guardare con la stessa lente: generatori
+  `seededRng` (xorshift, il primo numero da semi vicini è quasi uguale) seminati con stagione/settimana/minuto.
+Verdi: semi-1912 (verde e rosso), gala-1029, gala-1757, impegni-863, presentazione-1758, test:logic. Non girati: gate, partita-vera.
+Nessuna foto nuova: cambia solo quale variante esce in ciascuna stagione, le scene sono quelle di prima.
