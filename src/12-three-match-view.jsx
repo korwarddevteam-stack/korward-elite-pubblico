@@ -2217,13 +2217,22 @@ const _CERCHI2026=()=>typeof window!=='undefined'&&window.__CPM_NO_G2026?'hy':`(
 const _g2091=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G2091||window.__CPM_NO_G1741||window.__CPM_NO_G1742));
 const _TUTA2091=`else if(pat1742==9){float su=c.y-1.37+0.30*(ax-0.2);if(su>0.0)k=mix(k,B,COP(0.0095-abs(c.z+0.047)));}`;
 const _ZIP2091=`if(pat1742==9){if(c.z>0.0){float x9=abs(c.x),d9=1.0-smoothstep(0.25,0.6,px/0.0042);k=mix(k,A*0.45,COP(0.0062-x9));k=mix(k,k1742[3]*mix(0.78,0.45+0.75*step(0.5,fract(c.y/0.0042+(c.x>0.0?0.5:0.0))),d9),COP(0.0024-x9));vec2 l9=abs(vec2(c.x,c.y-tp1742[24].y+0.040))-vec2(0.0036,0.0095);k=mix(k,k1742[3]*1.15,COP(-max(l9.x,l9.y)));}return k;}`;
+/* [giro 2109 / PO-2336 «migliora tutti i dettagli 3D»] LE RIGHE DELLA MAGLIA SPEZZATE. Ogni riga era uno spicchio d'angolo attorno al busto: dove il petto sporge o rientra lo spicchio si sposta, e da vicino
+   la riga faceva una piega a ogni triangolo. E la manica cominciava a 21,3 cm dal centro, non alla cucitura: le righe si interrompevano con uno scalino accanto alla spalla, poi piu' strette di quelle del petto.
+   Ora sul busto sono verticali, a distanza fissa dal centro (una riga in mezzo al petto, simmetriche; sul fianco girano attorno al corpo), e sulla manica corrono lungo il braccio dalla cucitura all'orlo, larghe
+   come sul petto. Rosso __CPM_NO_G2109 */
+const _g2109=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2109);
+const _RIGHE2109=`if(pat1742==1||pat1742==2){bool due=pat1742==2;float P=due?0.047:0.0754,ce=due?0.0:0.5,hw=due?0.1:0.25,v,m=P;
+  if(${_GIRO1843()}>0.0){float n=due?10.0:6.0;vec2 q=vec2(c.z+0.045,c.y-1.385+0.30*(ax-0.2));v=atan(abs(q.x),q.y)/(2.0*PI)*n;m=length(q)*2.0*PI/n;}
+  else v=(ax+smoothstep(0.10,0.16,ax)*max(0.0,0.045-abs(c.z+0.02))*(1.0-smoothstep(1.27,1.34,c.y)))/P;
+  float d=fract(v)-ce;d-=floor(d+0.5);k=mix(A,B,COP((hw-abs(d))*m));}else `;
 const _NO1835=typeof window!=='undefined'&&!!window.__CPM_NO_G1835;
 const _MOTIVO1742=`uniform int pat1742;uniform vec3 k1742[4];uniform vec4 g1742;uniform vec4 h1742;uniform vec3 tp1742[48];
 float seg1835(vec3 p,vec3 a,vec3 b){vec3 d=b-a,q=p-a;return length(q-d*clamp(dot(q,d)/max(dot(d,d),1e-9),0.0,1.0));}
 vec3 motivo1742(vec3 c){float px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.7,X=c.x-g1742.x,ax=abs(X),R=g1742.z,H=h1742.x;bool br=ax>h1742.z;
  float th=br?atan(c.z-g1742.y,c.y-h1742.y):atan(X,c.z-g1742.y),hy=br?ax-h1742.z+H*0.8:c.y-g1742.w,at=abs(th),ab=min(at,PI-at),fr=1.0-hy/H;vec3 A=k1742[0],B=k1742[1],k=A;
  #define COP(F) clamp(0.5+(F)/px,0.0,1.0)
- if(pat1742>0&&pat1742<4){float P=pat1742==2?PI/8.0:PI/5.0,v=pat1742==3?${_CERCHI2026()}/(0.62*R):th/P,hw=pat1742==2?0.1:0.25,ce=pat1742==1?0.75:(pat1742==3?0.25:0.0),d=fract(v)-ce;d-=floor(d+0.5);k=mix(A,B,COP((hw-abs(d))*(pat1742==3?0.62*R:P*R)));}
+ ${_g2109()?_RIGHE2109:''}if(pat1742>0&&pat1742<4){float P=pat1742==2?PI/8.0:PI/5.0,v=pat1742==3?${_CERCHI2026()}/(0.62*R):th/P,hw=pat1742==2?0.1:0.25,ce=pat1742==1?0.75:(pat1742==3?0.25:0.0),d=fract(v)-ce;d-=floor(d+0.5);k=mix(A,B,COP((hw-abs(d))*(pat1742==3?0.62*R:P*R)));}
  else if(pat1742==4)k=mix(A,B,COP(X));
  else if(pat1742==5)k=br?B:mix(B,A,COP((0.42-ab)*R));
  else if(pat1742==6)k=mix(A,B,COP(${_GIRO1843()}));
