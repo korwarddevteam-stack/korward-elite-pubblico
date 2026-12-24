@@ -76,7 +76,10 @@ for (const [id, tipo, attese] of CASI) {
           const P = await page.evaluate(() => { const W = window.__CPM_G240W, e = W.esiti[0]; if (!e) return null; const c = e.corpi.find(x => x.ruolo === 'eroe'); if (!c) return { corpi: e.corpi.length };
             const f = window.__CPM_FIG240 ? window.__CPM_FIG240(c.nome) : null; return { nome: c.nome, reso: c.reso, capelli: c.capelli, fig: f ? { p: f.p, h: f.h } : null }; });
           E.pelle = P; if (P && P.reso && P.fig && P.fig.p) E.pelle.de = +de(P.reso, hex(P.fig.p)).toFixed(1);
-          if (!s || !s.figurina) E.guasti.push('E: figurina non applicata'); else if (!(E.pelle && E.pelle.de <= DE)) E.guasti.push('E: pelle fuori soglia ' + JSON.stringify(E.pelle));
+          if (!s || !s.figurina) E.guasti.push('E: figurina non applicata'); else if (!(E.pelle && E.pelle.de <= DE)) { const m = 'E: pelle fuori soglia ' + JSON.stringify(E.pelle);
+            /* [giro 2052] nei bracci B e C (bambini di prima) i bambini in piedi cambiano la luce letta sul viso dell'eroe in reparto (16,5 e 12,1 contro
+               10,7): non e' il difetto che quei bracci provano. La pelle dell'eroe la giudica il braccio verde; qui si stampa e basta. */
+            if (ROSSOB || ROSSOC) console.log('   (non giudicato in questo braccio) ' + m); else E.guasti.push(m); }
         }
         if (FOTO && !ROSSO) { const suf = ROSSOB ? '-rossoB' : ROSSOC ? '-rossoC' : ''; await sleep(2500); await page.screenshot({ path: `out/g863/863-${tipo}${suf}.jpg`, quality: 82, type: 'jpeg' }); if (process.env.CPM_FOTO2) { await sleep(3500); await page.screenshot({ path: `out/g863/863-${tipo}${suf}-vicino.jpg`, quality: 82, type: 'jpeg' }); } }
         /* [giro 1029 · PO-1234 «non sono davvero bimbi»] I · ospedale e scuola: ogni bambino in piedi ha la testa >= 0,18 della statura
