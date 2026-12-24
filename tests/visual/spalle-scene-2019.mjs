@@ -18,8 +18,8 @@ const { apri } = await import('./braccia-passi-1610.mjs');
 const { INIETTA146 } = await import('./spalle-146-misura.mjs');
 const SEC = +(process.env.CPM_SEC || 3), SJAJ = [2.30, 2.65], DONNE = [2.05, 2.65], QMIN = -0.56, SPIOV = 35;
 /* scena: corpi adulti attesi al minimo */
-const SCENE = { ospedale: 1, beneficenza: 1, scuola: 1, spot: 1, firma: 2, sala: 1, ufficio: 1, infermeria: 2, fisio: 2, bordocampo: 1, spogliatoio: 7, presentazione: 4, festa: 8, autografi: 9, gala: 2, ritiro: 20, parata: 30 };
-const DIFETTO = ['ospedale', 'beneficenza', 'firma', 'sala', 'ufficio', 'infermeria', 'bordocampo', 'spogliatoio', 'ritiro'];
+const SCENE = { ospedale: 1, beneficenza: 1, scuola: 1, spot: 1, firma: 2, sala: 1, ufficio: 1, infermeria: 2, fisio: 2, bordocampo: 1, spogliatoio: 7, presentazione: 4, festa: 8, autografi: 9, gala: 2, ritiro: 20, parata: 30, zonamista: 2 };
+const DIFETTO = ['ospedale', 'beneficenza', 'firma', 'sala', 'ufficio', 'infermeria', 'bordocampo', 'spogliatoio', 'ritiro', 'zonamista'];
 /* ogni 30 passi: tutti i corpi disegnati, radice = il nodo piu' alto con un bacino solo */
 const CONTA = `const P0=window.__P1610,S=window.__B80;if(!P0.s||!window.__misura146)return;const n=(window.__n2019=(window.__n2019||0)+1);if(n%30!==20)return;
 const BAC=/^(pelvis|hips|mixamorig\\d*:?hips|Bip01[ _]?pelvis)$/i,R=new Map();

@@ -53,14 +53,17 @@ for (const nome of scelte) {
       const misura = (vw, vh) => { const cam = W.cam; cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
         const sk = new Map(); W.sc.traverse(q => { if (q.isSkinnedMesh && q.skeleton) { let v = true; for (let p = q; p; p = p.parent) if (p.visible === false) { v = false; break; } if (v && !sk.has(q.skeleton.bones[0])) sk.set(q.skeleton.bones[0], q.skeleton); } });
         const V = new THREE.Vector3(); const pers = [];
-        for (const s of sk.values()) { let x0 = 9, x1 = -9, y0 = 9, y1 = -9, dentro = 0, tot = 0, testa = null;
+        for (const s of sk.values()) { let x0 = 9, x1 = -9, y0 = 9, y1 = -9, dentro = 0, tot = 0, testa = null; const mani = [], spalle = [];
           for (const bn of s.bones) { bn.getWorldPosition(V); V.project(cam); if (V.z > 1) continue; tot++; const inn = Math.abs(V.x) <= 1 && Math.abs(V.y) <= 1; if (inn) dentro++;
-            x0 = Math.min(x0, V.x); x1 = Math.max(x1, V.x); y0 = Math.min(y0, V.y); y1 = Math.max(y1, V.y); if (/head$/i.test(bn.name)) testa = inn; }
-          if (tot) pers.push({ dentro, tot, testa, alt: (y1 - y0) / 2, x0, x1 }); }
+            x0 = Math.min(x0, V.x); x1 = Math.max(x1, V.x); y0 = Math.min(y0, V.y); y1 = Math.max(y1, V.y); if (/head$/i.test(bn.name)) testa = inn; if (/^(hand_[lr]|[lr]_?hand|.*hand)$/i.test(bn.name) && !/thumb|index|middle|ring|pinky/i.test(bn.name)) { mani.push(inn); } if (/^(upperarm|clavicle|shoulder).*|.*(upperarm|clavicle|shoulder)$/i.test(bn.name) && !/twist/i.test(bn.name)) spalle.push(inn); }
+          if (tot) pers.push({ dentro, tot, testa, mani, spalle, alt: (y1 - y0) / 2, x0, x1 }); }
         const vis = pers.filter(p => p.dentro > 0);
         return { fov: +cam.fov.toFixed(1), asp: +cam.aspect.toFixed(3), persone: pers.length, inQuadro: pers.filter(p => p.dentro === p.tot).length, tagliate: pers.filter(p => p.dentro > 0 && p.dentro < p.tot).length,
           fuori: pers.filter(p => p.dentro === 0).length, testeFuori: vis.filter(p => p.testa === false).length, altMax: +Math.max(0, ...vis.map(p => p.alt)).toFixed(3),
-          largo: vis.length ? +((Math.min(1, Math.max(...vis.map(p => p.x1))) - Math.max(-1, Math.min(...vis.map(p => p.x0)))) / 2).toFixed(2) : null, nomi: pers.map(p => p.dentro === p.tot ? 'q' : p.dentro ? 't' : 'f').join('') }; };
+          largo: vis.length ? +((Math.min(1, Math.max(...vis.map(p => p.x1))) - Math.max(-1, Math.min(...vis.map(p => p.x0)))) / 2).toFixed(2) : null, /* [giro 2040] i protagonisti (alti almeno meta' del piu' grande e per meta' dentro): testa, mani, spalle fuori dal quadro */
+          ...(() => { const am = Math.max(0, ...vis.map(p => p.alt)); const pr = vis.filter(p => p.alt >= am * 0.5 && p.dentro >= p.tot * 0.5);
+            return { prot: pr.length, protTesta: pr.filter(p => p.testa === false).length, protMani: pr.filter(p => p.mani.some(x => !x)).length, protSpalle: pr.filter(p => p.spalle.some(x => !x)).length, protDett: pr.filter(p => p.testa === false || p.mani.some(x => !x) || p.spalle.some(x => !x)).map(p => [+p.x0.toFixed(2), +p.x1.toFixed(2), +p.alt.toFixed(2), p.testa ? 1 : 0]) }; })(),
+          nomi: pers.map(p => p.dentro === p.tot ? 'q' : p.dentro ? 't' : 'f').join('') }; };
       const HMAX = +(window.__HMAX1914 || 0);
       const conRegola = (vw, vh) => { const cam = W.cam, f0 = cam.fov, a = cam.aspect, hf = 2 * Math.atan(Math.tan(f0 * Math.PI / 360) * a) * 180 / Math.PI;
         if (!(HMAX && a > 1 && hf > HMAX)) return null; cam.fov = 2 * Math.atan(Math.tan(HMAX * Math.PI / 360) / a) * 180 / Math.PI; const m = misura(vw, vh); cam.fov = f0; cam.updateProjectionMatrix(); return m; };
