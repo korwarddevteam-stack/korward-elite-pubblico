@@ -970,7 +970,7 @@ function _tiene1711(root,w,tg,q){try{if(!(w>0)||!tg)return 0;const PB=_ossa1025(
   root.updateMatrixWorld(true);tg.updateMatrixWorld(true);BL.U.getWorldPosition(V.sl);BR.U.getWorldPosition(V.sr);V.m.addVectors(V.sl,V.sr).multiplyScalar(0.5);PB.ba.getWorldPosition(V.a);V.up.subVectors(V.m,V.a).normalize();
   V.r.subVectors(V.sr,V.sl);V.r.addScaledVector(V.up,-V.r.dot(V.up)).normalize();V.f.crossVectors(V.up,V.r);root.getWorldQuaternion(V.ry);V.a.set(0,0,1).applyQuaternion(V.ry);if(V.f.dot(V.a)<0)V.f.negate();
   const k=tg._kind24==='euro'?'int':tg._kind24,sc=tg.scale.y,pi=k==='league';tg.getWorldQuaternion(V.q);tg.getWorldPosition(V.c);
-  const alto=Math.max(0,Math.min(1,(V.c.y+(pi?0:0.45*sc)-V.m.y)/0.30));let n=0;
+  const alto=Math.max(0,Math.min(1,(V.c.y+(pi?0:0.45*sc)-V.m.y)/0.30));root.userData.a1711=alto>0.5?1:0;let n=0;
   V.a.set(1,0,0).applyQuaternion(V.q);const verso=V.a.dot(V.r)>=0?1:-1;/* quale manico va a destra del corpo */
   for(const [lato,B,s] of [['l',BL,-1],['r',BR,1]]){let r;const sx=s*verso;
     if(pi){const an=-0.25-0.55*alto+(1-alto)*((q||0.45)>0.5?0.55:-0.12);V.p.set(sx*0.55*Math.cos(an),0.14+0.55*Math.sin(an),0);V.v.set(sx*Math.sin(-an),Math.cos(an),0);r=(alto>0.5?0.05:0.041)*sc;}
@@ -1013,6 +1013,21 @@ function _ancora1711(av,u,tg){try{const r=av&&(av.visualRoot||av.root);if(!r||!t
 /* chi tiene la coppa si gira in un quarto di secondo abbondante, non in un fotogramma */
 function _gira1711(m,av,dt){try{if(!m||!(dt>0))return;const u=m.userData,y=m.rotation.y;if(u.y1711==null||!(performance.now()-u.t1711<400)){u.y1711=y;u.v1711=y;}
   u.t1711=performance.now();if(y!==u.y1711)u.v1711=y;let d=u.v1711-u.y1711;d=Math.atan2(Math.sin(d),Math.cos(d));const mx=4*Math.min(dt,0.1);u.y1711=Math.abs(d)>mx?u.y1711+Math.sign(d)*mx:u.v1711;m.rotation.y=u.y1711;if(av&&av.root)av.root.rotation.y=u.y1711;}catch(_e){}}
+/* [giro 1713 · PO-1940 «braccia che si contorcono» nella premiazione] NIENTE SCATTI DELLE BRACCIA. MISURATO (premiazione-passi-1711, 1/30 s per
+   passo, coppa e campionato): dalla festa all'alzata i compagni tornavano per un fotogramma alla posa composta e ripartivano, braccio che gira di
+   150 gradi in UN fotogramma; il capitano, lasciata la coppa, restava 0,6 s con le braccia tese e vuote; le prese costruite dopo la clip
+   (applauso, braccia al cielo, coppa) sparivano nel fotogramma in cui il gesto cambia. Qui, per ultimo prima del disegno e solo nella cerimonia,
+   clavicola/omero/avambraccio/mano di chi NON regge il trofeo non girano piu' di _V1713 radianti al secondo di scena rispetto al fotogramma
+   disegnato prima, per i 0,6 s dopo un cambio di gesto. Si disfa in testa al fotogramma, solo sull'osso che nessuno ha riscritto. Rosso __CPM_NO_G1713. */
+const _g1713=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1713);
+const _V1713=6;let _f1713=0;const _l1713=[];
+function _dis1713(){try{for(const b of _l1713){const u=b.userData;if(u.o1713&&b.quaternion.equals(u.o1713))b.quaternion.copy(u.i1713);}}catch(_e){}_l1713.length=0;}
+function _fluido1713(root,dt,solo,k){try{if(!root||!(dt>0))return 0;const mx=_V1713*(k||1)*Math.min(dt,0.1);let n=0;
+  for(const lato of ['l','r']){const B=_braccio1025(root,lato);if(!B)continue;for(const b of [B.C,B.U,B.F,B.H]){if(!b)continue;const u=b.userData,q=b.quaternion;
+    if(solo||u.f1713!==_f1713-1||!u.p1713){(u.p1713||(u.p1713=new THREE.Quaternion())).copy(q);u.f1713=_f1713;continue;}
+    const d=q.angleTo(u.p1713);if(d>mx&&d>1e-4){(u.i1713||(u.i1713=new THREE.Quaternion())).copy(q);q.copy(u.p1713).slerp(u.i1713,mx/d);(u.o1713||(u.o1713=new THREE.Quaternion())).copy(q);_l1713.push(b);n++;}
+    u.p1713.copy(q);u.f1713=_f1713;}}
+  if(n)root.updateMatrixWorld(true);return n;}catch(_e){return 0;}}
 const _PRESA1584={cup:[0.37,0.40],int:[0.37,0.40],league:[0.55,0.14]};/* [x del polso, quota] nel trofeo senza scala: le coppe per la base (sotto lo stelo), il piatto per il bordo */
 let _w1584=null;
 function _alza1584(root,w,tg){try{if(!(w>0)||!tg)return 0;const PB=_ossa1025(root),BL=_braccio1025(root,'l'),BR=_braccio1025(root,'r');if(!PB||!PB.ba||!BL||!BR)return 0;const T=THREE;
@@ -7527,6 +7542,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     _t714('montaggio-fine');
     const loop=()=>{
       sr.current.raf=requestAnimationFrame(loop);
+      if(_l1713.length)_dis1713();/* [giro 1713] prima di ogni altra posa */
       if(propsRef.current&&propsRef.current.pre714){last=performance.now();return;}/* [giro 714 PO-936] scena preparata sulle formazioni: montata e compilata, ma il giro di disegno resta fermo finche' non si entra in campo */
       if(_G219){try{const _t219=window.__CPM_TOCCO219;if(_t219&&(_t219.n>0||_t219.tieni)&&performance.now()<_t219.fino){if(_t219.n>0)_t219.n--;window.__CPM_SALTI219=(window.__CPM_SALTI219|0)+1;return;}}catch(_e219){}if(_pend219())return;}
       {const _K96=sr.current._k96;if(_K96&&_K96.on){try{camera.quaternion.copy(_K96.q);if(camera.fov!==_K96.fov){camera.fov=_K96.fov;camera.updateProjectionMatrix();}camera.updateMatrixWorld(true);}catch(_e){}_K96.on=0;}}/* [giro 96a] la regia riparte dalla SUA camera: la correzione del quadro (vedi «QUADRO DELL'EROE») vale solo per il fotogramma disegnato */
@@ -15799,7 +15815,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               if(_bk==="present"||_bk==="captain"||_bk==="coach"){const _yh=Math.atan2(-_cSgn*10-hero.position.x,8-hero.position.z);hero.rotation.y=_yh;try{const _hA=(glbAvatars||[]).find(a=>a&&a.proc===hero);if(_hA&&_hA.root)_hA.root.rotation.y=_yh;}catch(_eR){}}}
             if(_g1711()&&_team23){if(_bk==='captain'&&sr.current._ped192&&sr.current._ped192.visible&&!(sr.current._grab192k===_SC&&(sr.current._grab192||0)>=1)){const _pp=sr.current._ped192.position;_cap23.rotation.y=Math.atan2(_pp.x-_cap23.position.x,_pp.z-_cap23.position.z);}/* prende la coppa guardandola, poi si gira verso la camera */
               _gira1711(_cap23,(glbAvatars||[]).find(a=>a&&a.proc===_cap23),aDt);}
-            const _fc=_festaComposta();if(_fc){_cap23._cel577=(_bk==="pass")?'porge577':(_bk==="lift"||_bk==="fest")?'applauso577':null;if(_cap23._cel577)_cap23.position.y=0;}
+            const _fc=_festaComposta();if(_fc){_cap23._cel577=(_bk==="pass")?((_g1713()&&_g1711()&&(sr.current._w1711||0)>0.9&&sr.current._s1711&&!sr.current._s1711.tc)?'applauso577'/* [giro 1713] data la coppa applaude subito */:'porge577'):(_bk==="lift"||_bk==="fest")?'applauso577':null;if(_cap23._cel577)_cap23.position.y=0;}
             if(((_bk==="captain"&&_bp>0.15)||(_pa137&&_bk==="pass"&&_bp<0.6&&!_fc))&&!(typeof window!=="undefined"&&window.__CPM_NO_CAPALZA137)){try{sr.current._mateFx={mesh:_cap23,name:"lift",t:0.3};sr.current._capLift137=_cap23;_cap23._capVit137=true;sr.current._capMesh137=_cap23;}catch(_eL){}}else sr.current._capLift137=null;/* [giro 47 · PO-002 «il capitano alza la coppa»] MISURATO nei provini GLB: il capitano teneva la coppa all'altezza dei fianchi, il corpo non aveva gesto. Ora suona il gesto d'alzata dei compagni (canale unico _mateFx). Rosso __CPM_NO_CAPALZA137 */
             if(_bk==="captain"&&_bp>0.25){try{const _cAv=(glbAvatars||[]).find(a=>a&&a.proc===_cap23);
               if(_cAv&&_cAv._handL&&_cAv._handR){const _w1=sr.current._thv1||(sr.current._thv1=new THREE.Vector3()),_w2=sr.current._thv2||(sr.current._thv2=new THREE.Vector3());
@@ -15876,7 +15892,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(!(_g192b&&_team23&&trophyGrp.visible&&(_bk==="present"||_bk==="captain")))sr.current._rest192=false;
           if(typeof window!=='undefined'&&_CPM_TEST&&_team23&&trophyGrp.visible&&trophyGrp.position.y>-10){try{/* [giro 192] testimone: coppa e mani di eroe e capitano nello stesso fotogramma */
             const _W=window.__CPM_G192B||(window.__CPM_G192B={fr:[]});if(_W.fr.length<900){const _mm=(m)=>{const a=m&&(glbAvatars||[]).find(x=>x&&x.proc===m);if(!a||!a._handL||!a._handR)return null;const v1=new THREE.Vector3().setFromMatrixPosition(a._handL.matrixWorld),v2=new THREE.Vector3().setFromMatrixPosition(a._handR.matrixWorld);return [+((v1.x+v2.x)/2).toFixed(3),+((v1.y+v2.y)/2+0.10).toFixed(3),+((v1.z+v2.z)/2).toFixed(3)];};
-              _W.fr.push({b:_bk,bp:+_bp.toFixed(3),t:[+trophyGrp.position.x.toFixed(3),+trophyGrp.position.y.toFixed(3),+trophyGrp.position.z.toFixed(3)],e:_mm(hero),c:_cap23?_mm(_cap23):null,r:!!sr.current._rest192,cap:!!_cap23});}}catch(_e){}}
+              const _t=_g1711()?new THREE.Vector3(0,_GRIP1711(trophyGrp._kind24),0).applyQuaternion(trophyGrp.quaternion).multiplyScalar(trophyGrp.scale.y).add(trophyGrp.position):trophyGrp.position;/* [giro 1711] dalla presa dei manici, non dal piede: le mani stanno sui manici */_W.fr.push({b:_bk,bp:+_bp.toFixed(3),t:[+_t.x.toFixed(3),+_t.y.toFixed(3),+_t.z.toFixed(3)],e:_mm(hero),c:_cap23?_mm(_cap23):null,r:!!sr.current._rest192,cap:!!_cap23});}}catch(_e){}}
           /* [giro 376 PO-647 — rosso __CPM_NO_G376] IL TROFEO GIRA SOLO QUANDO E' APPOGGIATO. Prima girava sempre a 1,3 rad/s, anche fra le mani.
              In mano e' RIGIDO col corpo di chi lo tiene (il piu' vicino fra eroe e capitano): manici sulla linea delle mani, cioe' verso del
              trofeo = verso del corpo a meno di mezzo giro (coppa e piatto sono simmetrici), scelto il piu' vicino al verso attuale. Per questo
@@ -15952,7 +15968,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                abbassava il corpo 3D di 0,08): stanno fermi in piedi mentre la coppa viene consegnata e passata, e quando l'eroe la alza
                due su tre alzano le braccia al cielo, uno su tre applaude; partenze sfalsate, mai cloni sincronizzati. */
             if(_team23&&_festaComposta()){m.position.y=0;const _al=(_bk==="lift"||_bk==="fest");
-              m._cel577=(_al&&_bp>=(ci%5)*0.05)?((ci%3===1)?'applauso577':'cielo577'):'composto577';}});
+              m._cel577=(_al&&((_g1713()&&m._al1713===_SC)||_bp>=(ci%5)*0.05))?((ci%3===1)?'applauso577':'cielo577'):'composto577';if(m._cel577!=='composto577')m._al1713=_SC;/* [giro 1713] chi ha cominciato non ricomincia al beat dopo */}});
           /* [giro 132 · PO-332 «braccia a T anziche' alzate e compagni rivolti dal lato opposto»] TESTIMONE (solo sotto test): per
              l'eroe la quota delle MANI vere rispetto alla TESTA e ai piedi; per ogni compagno l'angolo fra il DAVANTI del corpo 3D
              (dalle spalle: su = Y, davanti = Y x (destra - sinistra)) e la direzione del podio. Si legge dalle ossa, non dalla
@@ -19338,6 +19354,14 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           if(_a._ik1583){_dis1583(_r);_dis1025(_r);_a._ik1583=0;}if(_a._gName!=='cielo577'||!_a._gAct||_r.visible===false||!_a.proc||_a.proc._cel577!=='cielo577')continue;const _d=_a._gAct.getClip().duration||1;const _w=clamp((_a._gAct.time/_d-0.3)/0.3,0,1)*clamp(_a._gAct.getEffectiveWeight(),0,1);
           if(_w>0.02){_a._ik1583=_cielo1583(_r,_w,_t83,_a.proc._num|0)||0;if(_a._ik1583)_n83++;}}
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_N1583=(window.__CPM_N1583|0)+_n83;}catch(_e1583){}}
+        /* [giro 1713] l'ultimo che scrive le braccia prima del disegno (vedi _fluido1713); chi regge il trofeo segue i manici e si ricorda soltanto */
+        if(glbAvatars&&ceremonyT>=0&&_g1713()){const _P13=propsRef.current||{};if(_P13.ceremony&&_P13.ceremony.kind!=='maglia'){_f1713++;const _tg=sr.current._cut204!=null&&now-sr.current._cut204<300;let _n13=0;
+          for(const _a of glbAvatars){if(!_a)continue;const _r=_a.visualRoot||_a.root;if(!_r||_r.visible===false)continue;const _tn=(_a._k1711||0)>0.02,_c13=(_a._gName||'-')+(_a.proc&&_a.proc._cel577||'-')+(_tn?1:0);
+            /* solo nei 0,6 s dopo un cambio di gesto, col freno che si allenta: a gesto avviato l'applauso deve poter battere (frenato sempre, i palmi non si toccavano piu') */
+            if(_a._c1713!==_c13){_a._c1713=_c13;_a._t1713=0.6;}else if(_a._t1713>0)_a._t1713-=dt;const _q13=Math.max(0,_a._t1713||0)/0.6;
+            const _al13=_r.userData.a1711|0;if(_tn&&_a.proc!==hero&&_a._a1713!=null&&_a._a1713!==_al13)_a._h1713=0.3;else if(_a._h1713>0)_a._h1713-=dt;_a._a1713=_tn?_al13:null;/* chi regge la coppa e cambia impugnatura (alta/bassa): due fotogrammi in piu', non un salto */
+            _n13+=_fluido1713(_r,dt,_tg||(_tn?!(_a._h1713>0):!(_q13>0)),_tn?1.2:1+3*(1-_q13));}
+          if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_N1713=(window.__CPM_N1713|0)+_n13;}}
         /* [hl-credibili] LE MANI DEL CORO SULLA SCHIENA DEL MARCATORE, dopo clip e postura (come l'abbraccio dello scambio): si disfa in
            testa e si riscrive a ogni fotogramma col peso _w2112 (rampa d'arrivo e di congedo). */
         if(sr.current._coro637&&sr.current._coro637.run){try{const _on2112=_g2112a();const _hA=(glbAvatars||[]).find(a=>a&&a.proc===hero),_rh=_hA&&(_hA.visualRoot||_hA.root);let _n2112=0;
