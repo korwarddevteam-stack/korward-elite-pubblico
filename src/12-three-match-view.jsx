@@ -14069,9 +14069,23 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                   108, notte, h03 «Anticipo sul primo controllo» riuscito su Okoro): l'eroe prendeva il pallone a x 33,7 (gia' oltre il limite 30 della
                   regola sopra), si fermava subito sul posto e restava a 0,8 u da Okoro, corpo contro corpo, finche' la scena si chiudeva. Ora l'eroe che
                   prende il pallone gia' oltre il limite fa comunque i suoi 5 u di conduzione (nel verso del giro 291, lontano dal battuto), poi si ferma. */
-               const _st2112=_cs1494>=12||(_wm.position.x*(_q31.dir||1)>=30&&(_wm!==hero||typeof window!=='undefined'&&window.__CPM_NO_G1494||_q31.p0x*(_q31.dir||1)<30||_cs1494>=5));
+               let _st2112=_cs1494>=12||(_wm.position.x*(_q31.dir||1)>=30&&(_wm!==hero||typeof window!=='undefined'&&window.__CPM_NO_G1494||_q31.p0x*(_q31.dir||1)<30||_cs1494>=5));
                if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1494)){try{const _S94=sr.current._c31;const _m94=_S94&&_S94.k===P.hlSitKey&&_S94.i>=0&&sr.current.players[_S94.i]&&sr.current.players[_S94.i].mesh;const _W94=(window.__CPM_G1494=window.__CPM_G1494||{});
                  _W94[String(_q31.k)]={eroe:_wm===hero?1:0,p0x:+(_q31.p0x+50).toFixed(1),corsa:+_cs1494.toFixed(2),dB:_m94?+Math.hypot(_wm.position.x-_m94.position.x,_wm.position.z-_m94.position.z).toFixed(2):null,fermo:_q31.f2112?1:0,dGK:(typeof awayGkMesh!=='undefined'&&awayGkMesh)?+Math.hypot(_wm.position.x-awayGkMesh.position.x,_wm.position.z-awayGkMesh.position.z).toFixed(2):null,gx:(typeof awayGkMesh!=='undefined'&&awayGkMesh)?+awayGkMesh.position.x.toFixed(1):null,wx:+_wm.position.x.toFixed(1),lat:_q31.l1498?1:0};}catch(_e1494){}}/* solo l'area verso cui conduce: chi riparte dalla propria area (gi36, x -40) non si ferma subito */
+               /* [giro 1692 PO-1919, rosso __CPM_NO_G1692] CHI TI HA SALTATO NON SI PIANTA AL LIMITE DELL'AREA. La regola qui sopra (pezzo 12)
+                  esiste perche' il vincitore non faccia 40 m da solo attraverso la nostra area: e resta. Ma quando a fermarlo e' il LIMITE dell'area
+                  (non i 12 u) si piantava li' col pallone al piede per tutta la coda dell'esito. Misurato (banco gi135 «Sprint per coprire lo spazio»
+                  perso, notte, corpi accesi): attaccante e eroe fermi a 2,4 u l'uno dall'altro per 2 s. Ora un vincitore avversario fermato dal limite
+                  dopo meno di 11 u porta palla DI LATO, lungo la linea dell'area (x fissa, mai dentro), lontano dall'eroe: al piu' 5 u e mai oltre
+                  15 u di corsa totale dalla presa, poi si ferma come prima (il testimone __CPM_VIN2112 resta quello del pezzo 12). Esito invariato. */
+               if(_st2112&&!_q31.f2112&&_wm!==hero&&!_q31.e1692&&!(typeof window!=='undefined'&&window.__CPM_NO_G1692)&&_wm.position.x*(_q31.dir||1)>=30){
+                 if(!_q31.l1692&&_cs1494<11){const _hz92=hero?hero.position.z:0;let _sg92=Math.sign(_wm.position.z-_hz92)||(_wm.position.z>=0?-1:1);if(Math.abs(_wm.position.z+_sg92*6)>28)_sg92=-_sg92;
+                   _q31.l1692={sg:_sg92,x:_wm.position.x,z0:_wm.position.z,cap:Math.min(5,15-_cs1494)};}
+                 const _L92=_q31.l1692;
+                 if(_L92){if(Math.abs(_wm.position.z-_L92.z0)>=_L92.cap){_q31.e1692=1;}
+                   else{_st2112=false;_q31.tx=_L92.x;_q31.tz=clamp(_wm.position.z+_L92.sg*3,-31,31);
+                     const _k92=Math.min(1,aDt*4),_ox=_q31.vx!=null?_q31.vx:(_q31.dir||1),_oz=_q31.vz||0;let _nx=_ox+(0-_ox)*_k92,_nz=_oz+(_L92.sg-_oz)*_k92;const _nl=Math.hypot(_nx,_nz)||1;_q31.vx=_nx/_nl;_q31.vz=_nz/_nl;
+                     if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{const _W92=(window.__CPM_G1692=window.__CPM_G1692||{});const _e=(_W92[String(_q31.k)]=_W92[String(_q31.k)]||{lato:0,x0:+_L92.x.toFixed(1)});_e.lato=+Math.abs(_wm.position.z-_L92.z0).toFixed(2);_e.xmax=+Math.max(_e.xmax||-99,_wm.position.x*(_q31.dir||1)).toFixed(2);}catch(_e92){}}}}}
                if(_st2112||_q31.f2112){if(!_q31.f2112){_q31.f2112=1;_q31.fx2112=_wm.position.x+_vx*0.3;_q31.fz2112=_wm.position.z+_vz*0.3;}_q31.tx=_q31.fx2112;_q31.tz=_q31.fz2112;}/* il punto d'arresto si fissa una volta: riscritto ogni fotogramma davanti al corpo lo faceva strisciare avanti */
                if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{window.__CPM_VIN2112={k:String(_q31.k),corsa:+Math.hypot(_wm.position.x-_q31.p0x,_wm.position.z-_q31.p0z).toFixed(1),x:+_wm.position.x.toFixed(1),bx:+ball.position.x.toFixed(1),fermo:_q31.f2112?1:0};}catch(_e){}}}
              /* [giro 998 PO-1193, rosso __CPM_NO_G998] LA PRESA NON E' UN TELETRASPORTO. La presa scatta col pallone a 1,2 u dal corpo, ma il
