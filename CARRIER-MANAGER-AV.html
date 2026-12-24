@@ -39705,6 +39705,19 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                 /* la barriera e' intera: i quattro di _w72 di questa scena (prima se ne disegnavano 2-3, i piu' vicini al pallone) */
                 if(S._w72&&S.players){for(let i=0;i<S._w72.length;i++){const w=S._w72[i];if(!w||w.k!==P.hlSitKey)continue;const m=S.players[i]&&S.players[i].mesh;if(!m)continue;const x=_ord.find(o=>o.av.proc===m);if(x)_tieni.add(x.index);}}
                 if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_R1272={k:String(P.hlSitKey),n:Math.min(12,_c.length)};}}
+            /* [giro 1889 · PO-2116, rosso __CPM_NO_G1889] CHI E' GIA' IN SCENA NON SPARISCE. MISURATO (sonda a figura intera, gi47 assist
+               riuscito): il compagno che ha appena tirato usciva dal roster al fotogramma dopo la fine del gesto — il pallone vola in porta,
+               lui non e' piu' fra i tre piu' vicini — e spariva a schermo in pieno quadro, nome compreso. Ora nello stesso highlight chi era
+               disegnato resta disegnato finche' sta nel quadro (al massimo 8 in piu', i piu' vicini al pallone,
+               gia' al dettaglio piu' leggero; come i 12 dell'area sui piazzati del giro 1272): esce solo da fuori quadro, con 3 u di margine perche'
+               il fotogramma disegnato allarga l'ottica della regia (blocco «QUADRO DELL'EROE», invariante giro 241). */
+            if(isHL&&!P.ceremony&&!P.shootout&&!window.__CPM_NO_G1889){const S=sr.current;
+              if(S._k1889!==P.hlSitKey){S._k1889=P.hlSitKey;S._v1889=new Set();}
+              if(!S._frs1889){S._frs1889=new THREE.Frustum();S._pm1889=new THREE.Matrix4();S._sph1889=new THREE.Sphere();}
+              S._pm1889.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);S._frs1889.setFromProjectionMatrix(S._pm1889);
+              let _n89=0;for(const x of _ord){if(_n89>=8)break;if(_tieni.has(x.index)||!S._v1889.has(x.index))continue;const q=x.av.proc&&x.av.proc.position;if(!q)continue;
+                S._sph1889.center.set(q.x,1.0,q.z);S._sph1889.radius=3.0;if(!S._frs1889.intersectsSphere(S._sph1889)){S._v1889.delete(x.index);continue;}_tieni.add(x.index);_n89++;}
+              for(const i of _tieni)S._v1889.add(i);if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_G1889={n:_n89,v:S._v1889.size,t:_tieni.size};}
             /* [giro 1714 · PO-1941, rosso __CPM_NO_G1714] nella premiazione con la coppa non restano uno o due AVVERSARI spaiati in mezzo al campo (dopo i rigori portiere e un compagno erano in quadro dietro la squadra) */
             if(P.ceremony&&!P.ceremony.light&&P.ceremony.kind!=='maglia'&&P.ceremony.kind!=='promo'&&P.ceremony.kind!=='bigwin'&&_g1714())for(const x of _ord)if(x.index!==0&&x.av._team==='away')_tieni.delete(x.index);
             glbAvatars.forEach((av,index)=>{if(av&&av.root)av.root.visible=_tieni.has(index);});
