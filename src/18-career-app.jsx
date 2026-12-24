@@ -2938,6 +2938,7 @@ const getThisWeekMatchday=()=>{
       roster:()=>{try{return generateTeamRoster(player.club||{},player.season||1);}catch(e){return null;}},
       sagaTrig1845:(id,q)=>{try{const A=SAGA_ARCS.find(a=>a.id===id);return A?A.trigger(q):"nessuna";}catch(e){return "error:"+(e&&e.message);}},/* [giri 1845-1847] innesco VERO di una saga su un eroe qualsiasi */
       serialCan1847:(k,q)=>{try{return !!SERIALS[k].can(q);}catch(e){return "error:"+(e&&e.message);}},
+      fase1850:(k,q)=>{try{const a=PHASE_ARCS.find(x=>x.k===k);return a?!!a.can(q):"nessuna";}catch(e){return "error:"+(e&&e.message);}},
       once1846:(q)=>{try{const o=onceView(q);return o?{k:o.k,t:o.t,d:o.d}:null;}catch(e){return "error:"+(e&&e.message);}},
       sagaView:()=>{try{const v=sagaView(player);return v?{id:v.A.id,ep:v.ix,tot:v.A.eps.length}:null;}catch(e){return null;}},/* [7.308.0] la probe legge quale episodio e' a schermo */
       forceSaga:(id)=>{try{/* avvia una saga saltando i cancelli seedati (settimana/probabilita'): gli ATTORI restano quelli veri */
@@ -4459,7 +4460,9 @@ const getThisWeekMatchday=()=>{
       d:(p)=>`${p.totalGoals} gol in carriera. Un giornalista te lo mette davanti come se fosse un epitaffio e ti chiede cosa vuoi lasciare. Rispondi una banalità, poi ci pensi per tutta la notte: la verità è che a questa domanda non avevi mai voluto rispondere.`,
       fx:(q)=>({morale:clamp((q.morale||70)+3,0,100),popularity:clamp((q.popularity||50)+2,0,100)})},
     {k:"panchina",f:"veterano",e:"🕰️",t:"La panchina che non ti aspettavi",
-      can:(p)=>(p.age||18)>=32&&["riserva","rotazione"].indexOf(p.squadRole||"")>=0,
+      /* [giro 1850 · PO-2077] MISURATO (Italia/FC Felsineo S5, 34 anni): W1 «La fascia al braccio», W4 «Formazione letta in sala video: il tuo
+         nome non c'è», e quella settimana aveva giocato (voto 5,9) da capitano. Il capitano non legge il suo nome fuori. Rosso __CPM_NO_G1850. */
+      can:(p)=>(p.age||18)>=32&&["riserva","rotazione"].indexOf(p.squadRole||"")>=0&&(!p.isCaptain||(typeof window!=="undefined"&&!!window.__CPM_NO_G1850)),
       d:(p)=>`Formazione letta in sala video: il tuo nome non c'è. Non è una punizione e nemmeno una bocciatura — è il calcio che va avanti. La parte difficile non è restare fuori: è restare utile.`,
       fx:(q)=>({morale:clamp((q.morale||70)-3,0,100),teamChemistry:clamp((q.teamChemistry||60)+2,0,100)})}
   ];
@@ -5034,6 +5037,11 @@ const getThisWeekMatchday=()=>{
       // — [7.23.0 LA FASCIA — backlog favola] la nomina a capitano (7.5.0: onore da veterano) ha il suo
       //   capitolo (chiave career-wide). —
       if(p.isCaptain&&!seen["captain_arm"])return{key:"captain_arm",e:"©️",title:"La fascia al braccio",body:`Il mister te l'ha consegnata davanti a tutti, e il vecchio capitano ha applaudito per primo: ora sei tu a portare la fascia. Non è un pezzo di stoffa — è la fiducia di uno spogliatoio intero.`,fx:{morale:4,coachTrust:3}};
+      /* [giro 1849 · PO-2076] «Duello vinto · 19 gol» due settimane dopo «Ancora dietro · tu a 13»: i 19 erano di tutte le competizioni,
+         i 13 di campionato (MISURATO, Italia/FC Felsineo S2 W28-W30 e Argentina/FC Lisboa Norte S5 W28 «tu a 14» e W30 «19 gol»). Se le coppe
+         contano, il verdetto lo dice. Rosso __CPM_NO_G1849. */
+      const _gd1849=(q)=>{const t=q.goals||0;if(typeof window!=="undefined"&&window.__CPM_NO_G1849)return `${t} gol`;
+        const l=(typeof leagueGoalsOf==="function")?leagueGoalsOf(q):t;return l<t?`${t} gol in stagione, ${l} in campionato`:`${t} gol`;};
       // — ARCO «IL RIVALE IN CASA» (dal mercato VERO della rosa 7.8.16) —
       if(sn>=2){
         let rivName=null;try{const cur=generateTeamRoster(p.club,sn),prev=generateTeamRoster(p.club,sn-1);for(let i=0;i<cur.length;i++){if(prev[i]&&cur[i].name!==prev[i].name&&/Centravanti|Attaccante/.test(cur[i].role)){rivName=cur[i].name;break;}}}catch(_e){}
@@ -5043,7 +5051,7 @@ const getThisWeekMatchday=()=>{
              veniva ricalcolato dalla rosa NUOVA (misurato: «Il rivale in casa» Gabriele Rizzo a FC Genova, «Duello vinto ... e Hugo Salvador lo sa»
              all'AT Manzanares, un nome mai presentato). Il duello resta col club lasciato: nessun verdetto. Rosso __CPM_NO_G1826. */
           if(wk>=30&&seen[K("riv1")]&&!seen[K("riv3")]&&((typeof window!=="undefined"&&window.__CPM_NO_G1826)||!(p.seasonCarry&&p.seasonCarry.season===sn)))return (p.goals||0)>=14
-            ?{key:K("riv3"),e:"👑",title:"Duello vinto",body:`${(p.goals||0)} gol: la maglia da titolare è tua, e ${rivName} lo sa. Il mister ti ha difeso in conferenza: «Non si tocca». Questo duello ti ha reso più forte.`,fx:{coachTrust:5,popularity:4,morale:4}}
+            ?{key:K("riv3"),e:"👑",title:"Duello vinto",body:`${_gd1849(p)}: la maglia da titolare è tua, e ${rivName} lo sa. Il mister ti ha difeso in conferenza: «Non si tocca». Questo duello ti ha reso più forte.`,fx:{coachTrust:5,popularity:4,morale:4}}
             :{key:K("riv3"),e:"🔥",title:"Il duello continua",body:`La stagione non ha ancora emesso il verdetto su di te e ${rivName}. Il mister alterna, la piazza discute. Il finale lo scrivi tu.`,fx:{morale:1}};
         }
       }
@@ -11319,11 +11327,20 @@ const getThisWeekMatchday=()=>{
           silenzio dall'effect → mai spurio. Il Btn scrive la nuova baseline + un effetto direzionale bounded. */}
       {tab==="dashboard"&&(()=>{
         const ss=stanceShift(player);if(!ss)return null;const _up=(ss.fx&&ss.fx.morale||0)>=0;
+        /* [giro 1851] il titolo della finestra diceva «Sponsor» (copiato dalla card degli sponsor): ora dice chi ha cambiato clima, e l'occhiello
+           che lo ripeteva sparisce. Rosso __CPM_NO_G1851. */
+        const _g1851=!(typeof window!=="undefined"&&window.__CPM_NO_G1851);
         return _pop224B(
-        <Card momento="Sponsor" momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30(_up?"linear-gradient(150deg,#0d2418,#12301e)":"linear-gradient(150deg,#2a1010,#331414)",TH.card),border:_n30(_up?"1px solid #1d6b45":"1px solid #7a2a2a","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30(_up?"#6ee7b7":"#fca5a5",_up?semTesto945("#6ee7b7"):semTesto945("#fca5a5")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{ss.e} Cambio di clima · {ss.label}</div>
+        <Card momento={_g1851?`${ss.e} Cambio di clima · ${ss.label}`:"Sponsor"} momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30(_up?"linear-gradient(150deg,#0d2418,#12301e)":"linear-gradient(150deg,#2a1010,#331414)",TH.card),border:_n30(_up?"1px solid #1d6b45":"1px solid #7a2a2a","1px solid "+TH.cardBorder)}}>
+          {_g1851?null:<div style={{fontSize:FS.caption,color:_n30(_up?"#6ee7b7":"#fca5a5",_up?semTesto945("#6ee7b7"):semTesto945("#fca5a5")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{ss.e} Cambio di clima · {ss.label}</div>}
           <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.86)",TH.muted),lineHeight:1.5,marginBottom:8}}>{ss.t}</div>
-          <Btn v={_up?"primary":"ghost"} fw onClick={()=>setPlayer(p=>{const _ds=deriveStances(p)||{cid:p.club&&(p.club.id||p.club.n)};const fx=ss.fx||{};return{...p,stanceSeen:_ds,morale:clamp((p.morale||70)+(fx.morale||0),0,100),popularity:clamp((p.popularity||30)+(fx.popularity||0),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:ss.e,headline:`${ss.label}: cambio di clima`,body:ss.t,color:_n30(_up?TH.txGreen:"#dc2626",_up?TH.txGreen:semTesto945("#dc2626"))}]),log:[`${ss.e} ${ss.label}: ${ss.t}`,...(p.log||[])].slice(0,60)};})}>{_up?"Me lo tengo stretto →":"Rispondo sul campo →"}</Btn>
+          <Btn v={_up?"primary":"ghost"} fw onClick={()=>setPlayer(p=>{const _ds=deriveStances(p)||{cid:p.club&&(p.club.id||p.club.n)};const fx=ss.fx||{};
+            /* [giro 1851 · PO-2078] il tocco fissava come «gia' detto» lo stato di TUTTI E TRE: chi era passato in silenzio a neutro (il presidente
+               dopo «È tornato a sorridere») tornava contento e il diario lo ripeteva. MISURATO (Francia/FC Cremona S4): W6 e W15 «Il presidente:
+               è tornato a sorridere in tribuna», in mezzo solo il cambio di clima del mister (W12) e nessun raffreddamento raccontato. Ora si
+               aggiorna solo chi e' cambiato. Rosso __CPM_NO_G1851. */
+            const _ss1851=(!(typeof window!=="undefined"&&window.__CPM_NO_G1851)&&p.stanceSeen&&p.stanceSeen.cid===_ds.cid)?{...p.stanceSeen,[ss.who]:ss.to}:_ds;
+            return{...p,stanceSeen:_ss1851,morale:clamp((p.morale||70)+(fx.morale||0),0,100),popularity:clamp((p.popularity||30)+(fx.popularity||0),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:ss.e,headline:`${ss.label}: cambio di clima`,body:ss.t,color:_n30(_up?TH.txGreen:"#dc2626",_up?TH.txGreen:semTesto945("#dc2626"))}]),log:[`${ss.e} ${ss.label}: ${ss.t}`,...(p.log||[])].slice(0,60)};})}>{_up?"Me lo tengo stretto →":"Rispondo sul campo →"}</Btn>
         </Card>);})()}
       {/* [7.29.0 ONDA 4 — §S10] SPONSOR — offerta a fascia di fama */}
       {tab==="dashboard"&&(!_g199()||!_g335())&&_sponsorCard335(false)}{/* [giro 335 · PO-615] con il blocco «Da decidere» acceso l'offerta sale li' (rosso __CPM_NO_G335: resta qui) */}
