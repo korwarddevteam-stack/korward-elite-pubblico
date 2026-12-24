@@ -130,3 +130,14 @@ Richiesta del coordinatore (24/12 11:19): verificare con una ricerca LUNACOLA, V
 - Cercati e lasciati: la firma del contratto nell'ufficio del presidente non mostra sponsor; nei post social lo sponsor e' solo citato
   in una riga di testo del Profilo («l'offerta di X vale +N%»), dove un'icona non aggiunge nulla.
 - Verdi: design-system, test:logic, griglia-mobile, career-critical, save-compat.
+
+# Giro 1974 / PO-2201 — I loghi da lontano: misurati, nessuna correzione necessaria
+
+- Sonda e guardiano `sfarfallio-1974` (partita vera, highlight forzato, corpi accesi, 412x915): maglie di fronte, camera a 8, 16 e
+  28 m con ottica di 30 gradi, spostata di lato a passi di un decimo di pixel per 12 fotogrammi. Confronto con la stessa trama senza
+  mipmap (impostato dalla sonda), che e' come sfarfalla un logo.
+- MISURATO (mediane): 8 m logo largo 45 px, tremolio 0,072 (senza mipmap 0,114) · 16 m 22 px, 0,060 (0,237) · 28 m 11 px, 0,069 (0,392).
+  Il tremolio resta lo stesso con la distanza: le riduzioni fatte a mano del giro 1742 e il filtro trilineare fanno il loro lavoro.
+- Leggibilita': a 16 m la scritta e' larga 22 px sul telefono, a 28 m 11 px. A quella distanza si riconoscono il simbolo e il colore
+  del marchio, non le lettere (come in tv). Ingrandire la fascia toccherebbe lo stemma (vincolo del giro 1838).
+- Verde: tremolio <= 0,5 x riferimento a 16 e 28 m. Entra nella riga della MAPPA di src/12|13 (mappa-unica verde).
