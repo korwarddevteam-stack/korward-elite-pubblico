@@ -3655,7 +3655,18 @@ const _LUNGO1481=[
   "💧 Piscina, cyclette e terapie. Il fisio segna i progressi su un quaderno: mancano {n}.",
   "🧠 Il recupero è anche testa: rivedi le partite dalla tribuna e lavori con lo staff. Mancano {n}.",
 ];
-function rehab1481(type,wk,orig){const R=INJURY_REHAB,base=(R[type]&&R[type][wk])||null;
+/* [giro 2058 · PO-2285, coordinatore 24/12 «eventi fuori dal campo su tre stagioni»] MISURATO (carriera vera di 3 stagioni): la stessa
+   contusione dava sempre «Crioterapia, ghiaccio e bendaggio…» e lo stesso stiramento «Corsetta leggera sul campo col preparatore…»
+   (3 volte ciascuna). Ora ogni passo dei tre infortuni piu' frequenti ha altre forme, scelte dalla settimana in cui cade: stessi effetti,
+   stessi tempi. Rosso __CPM_NO_G2058. */
+const ALT_REHAB2058={
+  contusione:{1:["🧊 Ghiaccio e riposo, poi un massaggio dal fisio. «Botta brutta, ma niente di serio: torni presto in gruppo.»","🧊 Il medico tasta la zona e sorride: solo una contusione. Qualche giorno di terapie e si riparte.","🧊 Bendaggio, crioterapia e una notte tranquilla. Il fisio non è preoccupato: «Tra pochi giorni sei con gli altri.»"]},
+  stiramento:{2:["🏥 Ecografia e prime terapie sul muscolo. Fa ancora male, ma lo staff è fiducioso: un'altra settimana e si valuta.","⚡ Tecar e massaggi decontratturanti. Il fastidio cala piano: il fisio vuole un'altra settimana di prudenza."],1:["🏃 Primi scatti leggeri a bordo campo col preparatore: il muscolo risponde bene. Ci sei quasi.","🏃 Allunghi e cambi di passo senza dolore. Il preparatore annuisce: «Settimana prossima sei a disposizione.»","✅ Lavoro col pallone, a ritmo basso. La gamba tiene, il mister ti guarda dalla tribuna: stai tornando."]},
+  distorsione:{2:["🚴 Bici e piscina, la caviglia si sgonfia giorno dopo giorno. Il fisio è contento dei progressi."],1:["✅ Il dottore muove la caviglia in tutte le direzioni: nessun dolore. «Domani torni in gruppo.»"]},
+};
+function rehab1481(type,wk,orig,sem){const R=INJURY_REHAB;let base=(R[type]&&R[type][wk])||null;
+  const _alt=(!(typeof window!=='undefined'&&window.__CPM_NO_G2058)&&base&&ALT_REHAB2058[type]&&ALT_REHAB2058[type][wk])||null;
+  if(_alt&&sem!=null){const L=[base.txt].concat(_alt);base={...base,txt:L[Math.abs(sem|0)%L.length]};}
   const _w=typeof window!=='undefined'?window:{};if(_w.__CPM_NO_G1481)return base||R._fallback;
   const sett=n=>(typeof quanti1426==="function")?quanti1426(n,"settimana","settimane"):(n+(n===1?" settimana":" settimane"));
   const keys=Object.keys(R[type]||{}).map(Number).filter(k=>k>0);const M=keys.length?Math.max(...keys):0;
@@ -6459,6 +6470,24 @@ const AGENT_CHECKIN_OPTS=[
   {id:"guardo", label:"Credo sia il momento di guardarci intorno.",    eff:{rapport:2,nota:"esplora",task:"cerca_offerte"}},
   {id:"via",    label:"Voglio cambiare completamente aria.",           eff:{rapport:1,morale:-2,nota:"partire",task:"cerca_offerte",listed:true}},
 ];
+/* [giro 2057 · PO-2284, coordinatore 24/12 «eventi e dialoghi fuori dal campo su tre stagioni»] MISURATO (carriera vera di 3 stagioni,
+   misura-racconti-1480 + misura-ripetizioni-1981): il confronto col procuratore torna 5 volte e le quattro risposte (e le sue
+   repliche) erano identiche ogni volta. Ora ruotano con l'apertura del giro 1981 (stesso indice), stesso senso e stessi effetti:
+   la scelta resta la stessa, cambia come la dici. La prima forma della risposta «felice» comincia sempre con «Sto benissimo qui.».
+   Rosso __CPM_NO_G2057. */
+const ALT_OPTS2057={
+  felice:["Sto benissimo qui.","Sto benissimo qui. Non cambierei niente.","Sto benissimo qui. Mi sento a casa.","Sto benissimo qui. Per me si resta."],
+  ruolo:["Sto bene, ma vorrei sentirmi più importante.","Mi trovo bene, però voglio contare di più.","Qui sto bene, ma mi manca un ruolo più centrale.","Va bene così, ma vorrei pesare di più in squadra."],
+  guardo:["Credo sia il momento di guardarci intorno.","Forse è ora di sentire cosa c'è in giro.","Non chiudo nessuna porta: guardiamoci intorno.","Vediamo chi si fa avanti, senza fretta."],
+  via:["Voglio cambiare completamente aria.","Ho bisogno di andare via, di ripartire altrove.","È ora di cambiare squadra, senza dubbi.","Voglio una piazza nuova, il prima possibile."],
+};
+const ALT_REPLY2057={
+  felice:["Mi fa piacere sentirlo. Allora non ho fretta di muovermi: si costruisce da qui.","Bene così. Teniamo la barra dritta e facciamo crescere il tuo valore qui.","È la risposta che speravo. Resto vigile, ma niente telefonate per ora.","Allora si lavora qui. Se cambia qualcosa, me lo dici tu per primo."],
+  ruolo:["Questo è un discorso che posso fare io, e lo farò. Il campo devi guadagnartelo, ma qualcuno deve anche ricordarglielo.","Ne parlo io con la società. Tu continua a dare tutto in allenamento: il resto lo porto io sul tavolo.","Lo farò presente, con i modi giusti. Lo spazio si conquista, ma va anche chiesto.","Ci penso io a farlo sapere. Tu fatti trovare pronto quando arriva l'occasione."],
+  guardo:["Va bene. Giro il tuo nome con discrezione e vediamo chi si muove — senza forzare niente.","D'accordo. Qualche telefonata discreta e vediamo che aria tira.","Ricevuto. Ascolto il mercato in silenzio e ti porto solo cose serie.","Va bene: comincio a sondare, senza far rumore."],
+  via:["Ricevuto. Da adesso lavoro perché tu abbia una scelta vera davanti, non la prima che capita.","Chiaro. Mi muovo da subito, ma voglio portarti una destinazione giusta, non una qualsiasi.","Capito. Da oggi cerco la strada per farti partire, e bene.","D'accordo. Lavoro per portarti via, ma alle condizioni giuste."],
+};
+function agentReply2057(id,p,ag){try{if(typeof window!=="undefined"&&window.__CPM_NO_G2057)return AGENT_CHECKIN_REPLY[id];const q=agentCheckinAsk(p,ag);const L=ALT_REPLY2057[id];return (L&&L[(q.n2057|0)%L.length])||AGENT_CHECKIN_REPLY[id];}catch(_e){return AGENT_CHECKIN_REPLY[id];}}
 const AGENT_CHECKIN_REPLY={
   felice:"Mi fa piacere sentirlo. Allora non ho fretta di muovermi: si costruisce da qui.",
   ruolo:"Questo è un discorso che posso fare io, e lo farò. Il campo devi guadagnartelo, ma qualcuno deve anche ricordarglielo.",
@@ -6494,8 +6523,14 @@ function agentCheckinAsk(p,ag){
   const _n1981=(typeof window!=="undefined"&&window.__CPM_NO_G1981)?0:(((_p.season||1)-1)*3+Math.floor((_p.week||1)/13)+((typeof hashStr==="function")?Math.abs(hashStr(String((a&&a.name)||"ag"))):0))%4;
   const _AP1981=["Abbiamo fatto parecchia strada negli ultimi mesi.","Volevo fare il punto con te, con calma.","Ci sentiamo spesso, ma oggi voglio parlarti per bene.","Prima di fare qualsiasi telefonata voglio sentire te."];
   const _DO1981=["Dimmi sinceramente: sei felice qui?","Parliamoci chiaro: qui stai bene?","Te lo chiedo senza giri di parole: sei contento qui?","Una domanda sola, e voglio la verità: qui ti trovi bene?"];
+  /* [giro 2057] anche la lettura del procuratore ha piu' forme per lo stesso tema (stipendio: 4 volte identica in 3 stagioni) */
+  if(!(typeof window!=="undefined"&&window.__CPM_NO_G2057)){const LT={
+    "Il tuo contratto non rispecchia più il giocatore che sei diventato.":["Il tuo contratto non rispecchia più il giocatore che sei diventato.","Guadagni come il giocatore di due anni fa: non sei più quello.","Il tuo ingaggio è rimasto indietro rispetto a quello che dai in campo.","Sul contratto sei sottovalutato, e lo sanno tutti."],
+    "Ti vedo bene, e la squadra gira. Non avrei fretta di muovermi.":["Ti vedo bene, e la squadra gira. Non avrei fretta di muovermi.","Le cose vanno bene, a te e alla squadra: non c'è motivo di correre.","Stai facendo bene e il gruppo ti segue. Io starei tranquillo.","Il momento è buono, per te e per il club. Nessuna fretta."],
+    "Ti seguo da un po' e volevo sentire la tua, prima di muovermi.":["Ti seguo da un po' e volevo sentire la tua, prima di muovermi.","Prima di qualsiasi mossa voglio capire cosa pensi tu.","Non faccio niente senza sentirti: dimmi tu come la vedi.","Ho delle idee, ma prima voglio la tua opinione."]};
+    const _L=LT[lettura];if(_L)lettura=_L[_n1981%_L.length];}
   return{apertura:_AP1981[_n1981],ricordo,lettura,
-    domanda:_DO1981[_n1981],opzioni:AGENT_CHECKIN_OPTS,temi:adv.temi};
+    domanda:_DO1981[_n1981],opzioni:(typeof window!=="undefined"&&window.__CPM_NO_G2057)?AGENT_CHECKIN_OPTS:AGENT_CHECKIN_OPTS.map(o=>({...o,label:(ALT_OPTS2057[o.id]||[o.label])[_n1981%((ALT_OPTS2057[o.id]||[1]).length)]||o.label})),n2057:_n1981,temi:adv.temi};
 }
 
 /* L'esito, puro: dalla scelta ai campi da scrivere. Chi chiama applica — cosi' la regola e'
@@ -6514,7 +6549,7 @@ function agentCheckinApply(p,optId){
   return out;
 }
 if(typeof window!=='undefined'){window.agentCheckinDue=agentCheckinDue;window.agentCheckinAsk=agentCheckinAsk;
-  window.agentCheckinApply=agentCheckinApply;window.AGENT_CHECKIN_OPTS=AGENT_CHECKIN_OPTS;window.AGENT_CHECKIN_REPLY=AGENT_CHECKIN_REPLY;}
+  window.agentCheckinApply=agentCheckinApply;window.AGENT_CHECKIN_OPTS=AGENT_CHECKIN_OPTS;window.AGENT_CHECKIN_REPLY=AGENT_CHECKIN_REPLY;window.agentReply2057=agentReply2057;}
 
 /* [Voce nuova · richiesta PO 14/12 «All'agente devo poter chiedere se fattibile di andare a giocare nella squadra del cuore» + 11/12
    «potrebbe essere interessante anche mettere voglio fare un'esperienza all'estero, se sì dove, prova a cercarmi qualche squadra»]
@@ -82062,7 +82097,7 @@ const getThisWeekMatchday=()=>{
     const _tmAny=_pick7(t=>!_gk7(t))||tms[(sn*7+wk)%tms.length];// sostegno umano
     const ix=tms.indexOf(_tmAny),tm=_tmAny;if(!tm)return null;
     const ixA=tms.indexOf(_tmAtt||tm),tmA=_tmAtt||tm;
-    if(a3>=2&&_ks.indexOf("cena")<0)return{k:"cena",ix:ixA,tm:tmA,e:"🎁",t:`${tmA.name} ti deve una cena`,d:`${a3} assist tuoi nelle ultime gare: in area lo cerchi sempre, e lui lo sa. «Con te alle spalle è un altro calcio», ti dice a fine allenamento.`,db:4,chem:2,mor:2};
+    if(a3>=2&&_ks.indexOf("cena")<0)return{k:"cena",ix:ixA,tm:tmA,e:"🎁",t:`${tmA.name} ti deve una cena`,d:((typeof window!=="undefined"&&window.__CPM_NO_G2059)?0:(sn+wk))%3===1?`${a3} assist tuoi nelle ultime gare. «Stasera offro io: con te alle spalle segno di più», ti dice ridendo nello spogliatoio.`:((typeof window!=="undefined"&&window.__CPM_NO_G2059)?0:(sn+wk))%3===2?`${a3} assist tuoi nelle ultime gare. «Continua a guardarmi così e la cena te la pago tutte le settimane», scherza a fine allenamento.`:`${a3} assist tuoi nelle ultime gare: in area lo cerchi sempre, e lui lo sa. «Con te alle spalle è un altro calcio», ti dice a fine allenamento.`,/* [giro 2059 · PO-2286] tre forme dello stesso momento (3 volte identico in 3 stagioni), dalla settimana; rosso __CPM_NO_G2059 */db:4,chem:2,mor:2};
     if(l3.length>=3&&g3===0&&(p.matches||0)>=5&&_ks.indexOf("sostegno")<0)return{k:"sostegno",ix,tm,e:"🤝",t:`${tm.name} ti prende da parte`,d:`Il momento è secco e negli occhi dei compagni lo leggi. «Ci sono passato anch'io — resta nel gioco, il gol arriva», ti dice ${tm.name} negli spogliatoi.`,db:3,chem:1,mor:3};
     if(w3>=2&&g3>=2&&_ks.indexOf("asse")<0&&_g659()&&(tmA.bond||40)<50)return{k:"asse",ix:ixA,tm:tmA,e:"🔥",t:`L'intesa con ${tmA.name}`,d:`La squadra vola e con ${tmA.name} cominciate a cercarvi: in campo l'intesa sta nascendo, partita dopo partita.`,db:3,chem:2,mor:1};/* [giro 659 · PO-816] «a memoria» solo da Alleato (legame 50+), come lo dice il Club */
     if(w3>=2&&g3>=2&&_ks.indexOf("asse")<0)return{k:"asse",ix:ixA,tm:tmA,e:"🔥",t:`L'asse con ${tmA.name}`,d:`La squadra vola e in campo vi trovate a memoria: con ${tmA.name} è nato un asse che gli avversari hanno iniziato a temere.`,db:3,chem:2,mor:1};
@@ -84531,7 +84566,7 @@ const getThisWeekMatchday=()=>{
     if(player.injured){
       const type=player.injuryType||"stiramento";
       const wk=player.injuryWeeks||1;
-      const rehab=rehab1481(type,wk,player.originalInjuryWeeks||wk);/* [giro 1481 · PO-1710] il racconto dell'infortunio vero */
+      const rehab=rehab1481(type,wk,player.originalInjuryWeeks||wk,((player.season||1)*7+(player.week||1)*3));/* [giro 2058] la forma del passo dalla settimana *//* [giro 1481 · PO-1710] il racconto dell'infortunio vero */
       const ef=rehab.ef||{};
       setPlayer(p=>{
         const newStats={...p.stats};
@@ -89727,7 +89762,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{fontSize:FS.small,color:TH.muted}}>Il tuo procuratore · rapporto {agentRapportTier(player.agent.rapport)}</div></div>
             </div>
             {_ci377Sel?(
-              <div style={{background:TH.surface2,borderRadius:RAD.md,padding:riquadro531(),fontSize:FS.body,color:TH.text,lineHeight:parole531()}}>«{AGENT_CHECKIN_REPLY[_ci377Sel]||"Ricevuto."}»</div>
+              <div style={{background:TH.surface2,borderRadius:RAD.md,padding:riquadro531(),fontSize:FS.body,color:TH.text,lineHeight:parole531()}}>«{agentReply2057(_ci377Sel,player,player.agent)||"Ricevuto."}»</div>
             ):(
               <div style={{background:TH.surface2,borderRadius:RAD.md,padding:riquadro531(),fontSize:FS.body,color:TH.text,lineHeight:parole531()}}>
                 <div style={{marginBottom:battuta531()}}>«{_ask377.apertura}»</div>
@@ -89749,7 +89784,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{fontSize:FS.small,color:TH.muted}}>Il tuo procuratore · rapporto {agentRapportTier(player.agent.rapport)}</div></div>
             </div>
             {_ci377Sel?(<>
-              <div style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,marginBottom:SP.md,fontSize:FS.body,color:TH.text,lineHeight:1.6}}>«{AGENT_CHECKIN_REPLY[_ci377Sel]||"Ricevuto."}»</div>
+              <div style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,marginBottom:SP.md,fontSize:FS.body,color:TH.text,lineHeight:1.6}}>«{agentReply2057(_ci377Sel,player,player.agent)||"Ricevuto."}»</div>
               <Btn v="primary" size="lg" fw onClick={_chiudi377}>Chiudi</Btn>
             </>):(<>
               <div style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,marginBottom:SP.md,fontSize:FS.body,color:TH.text,lineHeight:1.6}}>
