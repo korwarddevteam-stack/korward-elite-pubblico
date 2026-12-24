@@ -94,11 +94,26 @@ function _sfera1525(sk){/* una volta per scheletro e per fotogramma */const c=sk
     const c=_sfera1525(sk);if(!(Math.abs(c.r)>0)||Math.abs(c.r)>1e6)return true;_SF1525.center.set(c.x,c.y,c.z);_SF1525.radius=c.r;_W1525.prove++;
     const ok=_K1525()<0?false:this.intersectsSphere(_SF1525);/* K<0 solo banco: salta tutto, per provare che il confronto dei pixel vede */if(!ok){_W1525.saltate++;if(sk._u1525!==_FR1525){sk._u1525=_FR1525;try{sk.update();}catch(_e){}}}return ok;}
     return f.call(this,o);};}catch(_e){}})();
+/* [giro 1950 · PO-2177] I CORPI NASCOSTI NON SI RICALCOLANO A OGNI FOTOGRAMMA. Misurato (profilo-1950, partita vera, scelta di gi50, CPU x4):
+   la scena ha 13.504 oggetti e se ne vedono 1.183; il ricalcolo automatico delle posizioni di three (scene.updateMatrixWorld dentro render)
+   attraversa anche i ~45 gruppi nascosti appesi alla scena (corpi di riserva, bambini, comparse: 200-250 ossa l'uno) e costava ~10 ms
+   JS per fotogramma su 46. Qui il ricalcolo si fa a mano: i figli VISIBILI della scena come prima, quelli NASCOSTI solo nella loro
+   matrice (chi li legge la trova giusta) e coi discendenti fermi, segnati da ricalcolare: il fotogramma in cui tornano visibili three li
+   rifa' tutti (matrixWorldNeedsUpdate = forza ai figli). Chi misura un corpo nascosto chiama gia' updateMatrixWorld(true) da se'.
+   Rosso __CPM_NO_G1950 = ricalcolo di three su tutto. Testimone window.__CPM_W1950 {fot, saltati}. */
+function _g1950(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1950);}catch(_e){return true;}}
+const _W1950={fot:0,saltati:0,figli:0};try{if(typeof window!=='undefined')window.__CPM_W1950=_W1950;}catch(_e){}
+function _aggiorna1950(scene){if(scene.matrixAutoUpdate)scene.updateMatrix();
+  if(scene.parent===null)scene.matrixWorld.copy(scene.matrix);else scene.matrixWorld.multiplyMatrices(scene.parent.matrixWorld,scene.matrix);
+  const forza=scene.matrixWorldNeedsUpdate;scene.matrixWorldNeedsUpdate=false;const ch=scene.children;let n=0;
+  for(let i=0;i<ch.length;i++){const c=ch[i];if(c.visible){c.updateMatrixWorld(forza);continue;}
+    if(c.matrixAutoUpdate)c.updateMatrix();c.matrixWorld.multiplyMatrices(scene.matrixWorld,c.matrix);c.matrixWorldNeedsUpdate=true;n++;}
+  _W1950.fot++;_W1950.saltati=n;_W1950.figli=ch.length;}
 function _disegna1525(renderer,scene,camera,R){/* R: cache per scena {v,l} delle maglie scheletrate */
   const on=_g1525();if(on||R.l){if(!R.l||R.v!==_VER1338){const l=[];scene.traverse(o=>{if(o.isSkinnedMesh)l.push(o);});R.l=l;R.v=_VER1338;}
     for(let i=0;i<R.l.length;i++){const o=R.l[i];if(!o._c1525)Object.defineProperty(o,'_c1525',{value:1,enumerable:false,writable:true});o.frustumCulled=on;}
     if(!on)R.l=null;}
-  _FR1525++;_W1525.ultimo=_W1525.saltate;_ATT1525=on?1:0;try{renderer.render(scene,camera);}finally{_ATT1525=0;}
+  _FR1525++;_W1525.ultimo=_W1525.saltate;_ATT1525=on?1:0;const _au1950=scene.autoUpdate,_m1950=_au1950&&_g1950();if(_m1950){_aggiorna1950(scene);scene.autoUpdate=false;}try{renderer.render(scene,camera);}finally{_ATT1525=0;if(_m1950)scene.autoUpdate=_au1950;}
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_W1525=_W1525;}catch(_e){}}
 function _g1810(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1810);}catch(_e){return true;}}/* PO-2037 */
 function _g1811(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1811);}catch(_e){return true;}}/* PO-2038 */
