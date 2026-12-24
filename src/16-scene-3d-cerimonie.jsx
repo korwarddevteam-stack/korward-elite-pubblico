@@ -11993,13 +11993,66 @@ function _nasc1223(o,k,v){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1
    tono delle braccia: prima il ginocchio era piu' chiaro. In partita e in parata niente cambia. Rosso window.__CPM_NO_G1904. */
 function _g1904(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1904);}
 function _pelle1904(c){const l=c.clone().convertSRGBToLinear().multiplyScalar(1.12),L=0.3*c.r+0.59*c.g+0.11*c.b;return l.lerp(c,Math.max(0,Math.min(1,(0.85-L)/0.55))*0.5);}/* sui toni scuri a meta' strada: il materiale non riflette come la pelle vera e l'ombra se li mangia */
+/* [giro 2047 · PO-2274, coordinatore 24/12 «visi diversi per i bambini»] IL VISO E I CAPELLI DI OGNI BAMBINO. Il modello del bambino e' uno solo: vicini, erano
+   gemelli. Qui la testa cambia forma con campi morbidi attorno a guance, mascella, naso, bocca, mento e orecchie (mai vicino agli occhi, che sono
+   maglie a parte), cinque visi; i capelli crescono dalla calotta (rasati, corti folti col ciuffo, ricci, coda di cavallo). Una geometria per
+   variante, nella cache del modello: stessi disegni di prima, nessuna trama in piu'. Si libera con lui (libera1109). Misure in cm del modello a
+   riposo. Rosso window.__CPM_NO_G2047. */
+const VISI2047=[{guance:0,mascella:0,nasoL:0,nasoZ:0,bocca:0,mento:[0,0],orecchie:0},
+  {guance:0.75,mascella:0.10,nasoL:0.26,nasoZ:-0.25,bocca:0.12,mento:[0.35,-0.25],orecchie:0.35},/* tondo, naso largo e corto */
+  {guance:-0.55,mascella:-0.13,nasoL:-0.10,nasoZ:0.45,bocca:-0.10,mento:[-0.55,0.25],orecchie:-0.1},/* lungo e sottile */
+  {guance:0.25,mascella:0.13,nasoL:0.12,nasoZ:0.35,bocca:0.20,mento:[-0.30,0.40],orecchie:0.75},/* squadrato, orecchie a sventola */
+  {guance:0.45,mascella:-0.10,nasoL:-0.16,nasoZ:-0.35,bocca:-0.06,mento:[0.30,0.10],orecchie:-0.2}];/* a cuore, naso piccolo */
+const _g2047=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2047);
+function _normali2047(g){g.computeVertexNormals();const P=g.attributes.position,N=g.attributes.normal,M=new Map();for(let i=0;i<P.count;i++){const k=Math.round(P.getX(i)*50)+','+Math.round(P.getY(i)*50)+','+Math.round(P.getZ(i)*50);const v=M.get(k)||[0,0,0,[]];v[0]+=N.getX(i);v[1]+=N.getY(i);v[2]+=N.getZ(i);v[3].push(i);M.set(k,v);}
+  M.forEach(v=>{const l=Math.hypot(v[0],v[1],v[2])||1;for(const i of v[3])N.setXYZ(i,v[0]/l,v[1]/l,v[2]/l);});}/* i vertici doppi delle cuciture prendono la stessa normale: niente righe */
+function _sciolta2047(g0){const g=new THREE.BufferGeometry();for(const k of Object.keys(g0.attributes)){const A=g0.attributes[k],z=A.itemSize,V=A.isInterleavedBufferAttribute?A.data:A,st=V.stride||z,of=A.offset||0,D=new V.array.constructor(A.count*z);
+    for(let i=0;i<A.count;i++)for(let j=0;j<z;j++)D[i*z+j]=V.array[i*st+of+j];g.setAttribute(k,new THREE.BufferAttribute(D,z,A.normalized));}g.setIndex(Array.from(g0.index.array));return g;}/* nel file gli attributi sono intrecciati: qui ognuno ha la sua lista */
+function _viso2047(g0,f){const g=_sciolta2047(g0),P=g.attributes.position;for(let i=0;i<P.count;i++){let x=P.getX(i),y=P.getY(i),z=P.getZ(i);const a=Math.abs(x),s=x<0?-1:1,G=(cx,cy,cz,R)=>Math.exp(-((a-cx)*(a-cx)+(y-cy)*(y-cy)+(z-cz)*(z-cz))/(R*R));
+    const oc=1-Math.min(1,Math.exp(-((a-3.2)*(a-3.2)+(y-143)*(y-143))/6)*1.4)*(z>2?1:0);/* attorno agli occhi non si muove niente */
+    const gu=G(5.6,136.6,5.0,3.0)*oc,ma=Math.exp(-(y-132.2)*(y-132.2)/9)*(z>-4?1:0),na=G(0.6,138.2,8.8,1.9)*oc,bo=G(1.6,134.6,7.8,2.0),me=G(0,130.6,7.4,2.3),or=Math.exp(-((a-9.2)*(a-9.2)/1.6+(y-139.5)*(y-139.5)/10+(z+1.5)*(z+1.5)/8));
+    x+=s*gu*f.guance+x*(ma*f.mascella*0.8+na*f.nasoL+bo*f.bocca)+s*or*f.orecchie;z+=gu*f.guance*0.35+na*f.nasoZ+me*f.mento[1];y+=me*f.mento[0]+0.68*Math.exp(-((a-2.5)*(a-2.5)+(y-134.2)*(y-134.2))/1.7)*(z>3?1:0);/* angoli della bocca appena in su */P.setXYZ(i,x,y,z);}
+  P.needsUpdate=true;_normali2047(g);return g;}
+/* stile: 1 corti folti col ciuffo · 2 ricci · 3 coda di cavallo (0 = la rasatura del modello) */
+function _fronte2047(P,n,H){const V=H.attributes.position,I=H.index.array,c=[0,145,-1.6],T=[];/* l'attaccatura scende di un dito sulla fronte, appoggiata alla testa: raggio dal centro contro i triangoli davanti */
+  for(let t=0;t<I.length;t+=3){const q=[];for(let e=0;e<3;e++)q.push([V.getX(I[t+e])-c[0],V.getY(I[t+e])-c[1],V.getZ(I[t+e])-c[2]]);if(q[0][2]>0&&q[0][1]>-4)T.push(q);}
+  for(let i=0;i<n;i++){const x=P.getX(i),y=P.getY(i)-c[1],z=P.getZ(i)-c[2];if(z<2||y<2)continue;const w=Math.min(1,(z-2)/6)*Math.max(0,1-Math.abs(x)/7.5),a=0.17*w,Y=y*Math.cos(a)-z*Math.sin(a),Z=y*Math.sin(a)+z*Math.cos(a),l=Math.hypot(x,Y,Z),D=[x/l,Y/l,Z/l];let R=0;
+    for(const [A,B,C] of T){const e1=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],e2=[C[0]-A[0],C[1]-A[1],C[2]-A[2]],h=[D[1]*e2[2]-D[2]*e2[1],D[2]*e2[0]-D[0]*e2[2],D[0]*e2[1]-D[1]*e2[0]],de=e1[0]*h[0]+e1[1]*h[1]+e1[2]*h[2];if(Math.abs(de)<1e-7)continue;
+      const u=-(A[0]*h[0]+A[1]*h[1]+A[2]*h[2])/de;if(u<-0.01||u>1.01)continue;const q=[-(A[1]*e1[2]-A[2]*e1[1]),-(A[2]*e1[0]-A[0]*e1[2]),-(A[0]*e1[1]-A[1]*e1[0])],v=(D[0]*q[0]+D[1]*q[1]+D[2]*q[2])/de;if(v<-0.01||u+v>1.01)continue;const k=(e2[0]*q[0]+e2[1]*q[1]+e2[2]*q[2])/de;if(k>R)R=k;}
+    const k=R>0?R+0.12+0.28*w:l;P.setXYZ(i,D[0]*k+c[0],D[1]*k+c[1],D[2]*k+c[2]);}}
+function _chioma2047(g0,stile,testa){const T=THREE,g=_sciolta2047(g0),P=g.attributes.position,I=g.index.array,n=P.count;if(testa)_fronte2047(P,n,testa);const base=P.array.slice(),K=new Array(n),conta=new Map();
+  for(let i=0;i<n;i++)K[i]=Math.round(P.getX(i)*50)+','+Math.round(P.getY(i)*50)+','+Math.round(P.getZ(i)*50);
+  for(let t=0;t<I.length;t+=3)for(let e=0;e<3;e++){const a=K[I[t+e]],b=K[I[t+(e+1)%3]],k=a<b?a+'|'+b:b+'|'+a;conta.set(k,(conta.get(k)||0)+1);}
+  const orlo=new Set();conta.forEach((c,k)=>{if(c===1)k.split('|').forEach(v=>orlo.add(v));});const O=[];for(const k of orlo)O.push(k.split(',').map(v=>v/50));
+  const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+  let ci=0;for(let i=1;i<n;i++)if(base[3*i+1]>base[3*ci+1])ci=i;const UV=g.attributes.uv.array.slice(),cu=UV[2*ci],cv=UV[2*ci+1];
+  for(let i=0;i<n;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);let d=99;for(const o of O){const q=Math.hypot(o[0]-x,o[1]-y,o[2]-z);if(q<d)d=q;}
+    const w=stile?ss(0.9,stile===2?3.4:4.6,d)*(0.12+0.88*ss(137.5,146,y)):0/* nuca e basette restano corte: li' la calotta sfuma */,v=[x,y-145,z+1.6],l=Math.hypot(v[0],v[1],v[2])||1,alto=ss(143,151,y),r1=Math.sin(x*1.9+z*0.7)*Math.sin(z*1.6-x*0.5+y*0.8),r2=Math.sin(x*3.1+y*2.3)*Math.sin(z*2.9-y*1.7);
+    const sp=stile===1?w*(0.55+1.15*alto+0.30*r1):stile===2?w*(1.9+0.6*alto+0.42*r2+0.25*r1):w*(0.35+0.35*alto+0.10*r1),av=stile===1?w*alto*ss(0,6,z)*0.9:0;/* il ciuffo va in avanti */
+    if(stile===1||stile===2){const k=ss(0.03,0.3,w)*Math.max(0,1-d/8);UV[2*i]+=(cu-UV[2*i])*k;UV[2*i+1]+=(cv-UV[2*i+1])*k;}/* chi si solleva e' pieno: la sfumatura della trama resta solo sulla rasatura sotto */
+    P.setXYZ(i,x+v[0]/l*sp,y+v[1]/l*sp+av*0.5,z+v[2]/l*sp+av);}
+  if(stile===1||stile===2){/* sotto ai capelli folti resta la rasatura: dove il bordo sfuma non si vede attraverso */
+    for(const nome of Object.keys(g.attributes)){const A=g.attributes[nome],N=new A.array.constructor(A.array.length*2);N.set(nome==='position'?base:A.array,0);N.set(nome==='uv'?UV:A.array,A.array.length);g.setAttribute(nome,new T.BufferAttribute(N,A.itemSize,A.normalized));}
+    const J=Array.from(I);for(let i=0;i<I.length;i++)J.push(I[i]+n);g.setIndex(J);}
+  if(stile===3){/* la coda: un tubo che si assottiglia, stessa maglia della calotta (nessun disegno in piu') */
+    const c=new T.CatmullRomCurve3([[0,149.5,-10.2],[0,150.4,-13.6],[0,146.5,-16.2],[0,140.5,-16.4],[0,134.5,-15.0]].map(q=>new T.Vector3(...q))),fn=8,ln=7,tb=new T.TubeGeometry(c,fn,1,ln,false),q=tb.attributes.position,C=new T.Vector3();
+    for(let a=0;a<=fn;a++){c.getPointAt(a/fn,C);const u=a/fn,rg=0.9+1.35*Math.sin(Math.PI*Math.min(1,0.12+u*0.9));for(let b=0;b<=ln;b++){const k=a*(ln+1)+b;q.setXYZ(k,C.x+(q.getX(k)-C.x)*rg*1.15,C.y+(q.getY(k)-C.y)*rg,C.z+(q.getZ(k)-C.z)*rg);}}
+    let cima=0;for(let i=1;i<n;i++)if(P.getY(i)>P.getY(cima))cima=i;const nq=q.count;
+    for(const nome of Object.keys(g.attributes)){const A=g.attributes[nome],z=A.itemSize,G=(a,i,j)=>[a.getX,a.getY,a.getZ,a.getW][j].call(a,i),N=new A.array.constructor((n+nq)*z),B=new T.BufferAttribute(N,z,A.normalized);const S=[B.setX,B.setY,B.setZ,B.setW];
+      for(let i=0;i<n+nq;i++)for(let j=0;j<z;j++)S[j].call(B,i,i<n?G(A,i,j):nome==='position'?G(q,i-n,j):G(A,cima,j));g.setAttribute(nome,B);}
+    const J=Array.from(I),X=tb.index.array;for(let i=0;i<X.length;i++)J.push(X[i]+n);g.setIndex(J);tb.dispose();}
+  g.attributes.position.needsUpdate=true;_normali2047(g);return g;}
+function _bimboDiverso2047(kid,pkgB,ap){try{if(!_g2047())return;const C=pkgB.geo2047=pkgB.geo2047||new Map(),q=pkgB.n2047=(pkgB.n2047||0)+1,k=ap&&ap.viso2047!==undefined?ap.viso2047:q,viso=k%VISI2047.length,stile=(k*3+1)%4;
+  let testa=null;kid.traverse(o=>{if(o.isMesh&&!testa&&/Skin_Head/.test(((Array.isArray(o.material)?o.material[0]:o.material)||{}).name||''))testa=o.geometry;});
+  kid.traverse(o=>{if(!o.isMesh)return;const m=(Array.isArray(o.material)?o.material[0]:o.material),n=(m&&m.name)||'',t=/Skin_Head/.test(n)?'v'+viso:/Scalp/.test(n)?'c'+stile:null;if(!t)return;const c=t+o.geometry.uuid;let g=C.get(c);if(!g){g=t[0]==='v'?_viso2047(o.geometry,VISI2047[viso]):_chioma2047(o.geometry,stile,testa);C.set(c,g);}o.geometry=g;});
+  kid.userData.viso2047=[viso,stile];}catch(_e){if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)console.error('viso2047',_e);}}
 function bimbo1108(scene,pkgB,drv,kit,ap,alt){try{if(!pkgB||!pkgB.scene||!(THREE.SkeletonUtils&&THREE.SkeletonUtils.clone))return null;const T=THREE;
   if(!pkgB.userData1108){pkgB.userData1108=Object.assign(_sottoVestiti1108(pkgB.scene),_sottoVestiti1108(pkgB.scene,/Shirt/,/Shorts/));}/* e i pantaloncini sotto la maglia */const kid=THREE.SkeletonUtils.clone(pkgB.scene);kid.scale.setScalar(alt/1.55);kid.updateMatrixWorld(true);
   /* i toni di appearanceFromSeed MOLTIPLICANO una trama (vicini al bianco): qui il materiale non ha trama, serve l'incarnato vero, stesso indice */
   const _ip=Math.max(0,(typeof SKIN_TONES!=='undefined'&&ap)?SKIN_TONES.indexOf(ap.skin):2);const pelle=new T.Color(PELLI1108[Math.min(PELLI1108.length-1,_ip)]);if(ap&&ap.forte1904)pelle.copy(_pelle1904(pelle));const capelli=new T.Color((ap&&ap.hair)||'#3a2614');if(_g1904()&&_ip>=3&&(0.3*capelli.r+0.59*capelli.g+0.11*capelli.b)>0.3)capelli.set('#2a1c14');/* niente biondo platino sulla pelle scura */
   const tinta=(n)=>/Skin|Nails/.test(n)?pelle:/Shirt/.test(n)?new T.Color((kit&&kit.shirt)||'#cccccc'):/Shorts/.test(n)?new T.Color((kit&&kit.shorts)||'#ffffff'):/Shoes/.test(n)?new T.Color((kit&&kit.shoes)||'#222222'):/Scalp/.test(n)?capelli:null;
   kid.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=false;o.castShadow=false;const tinge=m=>{const t=tinta(m.name||'');if(!t)return m;const m2=m.clone();m2.color.copy(t);if(/Shirt|Shorts|Shoes/.test(m.name||'')&&!(typeof window!=='undefined'&&window.__CPM_NO_G1109C)){m2.color.convertSRGBToLinear();m2.emissive=t.clone().convertSRGBToLinear().multiplyScalar(0.035);m2.roughness=.82;}/* [giro 1109] i colori della divisa come sulle maglie dei calciatori (la loro e' una trama sRGB): senza conversione il nero usciva grigio */if(/Shirt|Shorts/.test(m.name||'')&&!(typeof window!=='undefined'&&window.__CPM_PROVA1108N)){m2.normalMap=null;const sh=/Shirt/.test(m.name);m2.polygonOffset=true;m2.polygonOffsetFactor=sh?-3:-1;m2.polygonOffsetUnits=sh?-12:-3;/* la maglia sta sopra i pantaloncini, entrambi sopra la pelle */}/* la mappa dei rilievi dei vestiti, dopo l'alleggerimento, punteggiava di nero il bianco */return m2;};o.material=Array.isArray(o.material)?o.material.map(tinge):tinge(o.material);});
-  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1109D))_divisa1109(kid,pkgB,kit,pelle,ap&&ap.forte1904);drv.updateMatrixWorld(true);const v=new T.Vector3();drv.getWorldPosition(v);kid.position.copy(v);kid.quaternion.copy(drv.getWorldQuaternion(new T.Quaternion()));scene.add(kid);kid.updateMatrixWorld(true);
+  _bimboDiverso2047(kid,pkgB,ap);if(!(typeof window!=='undefined'&&window.__CPM_NO_G1109D))_divisa1109(kid,pkgB,kit,pelle,ap&&ap.forte1904);drv.updateMatrixWorld(true);const v=new T.Vector3();drv.getWorldPosition(v);kid.position.copy(v);kid.quaternion.copy(drv.getWorldQuaternion(new T.Quaternion()));scene.add(kid);kid.updateMatrixWorld(true);
   const R=_rig1108(drv,kid);if(!R){scene.remove(kid);return null;}R.mesh=[];R.riaccesi=0;drv.traverse(o=>{if(o.isMesh){o.visible=false;R.mesh.push(o);}});_nasc1223(drv.userData,'rig1108',R);kid.userData.bimbo1108={alt:+alt.toFixed(2)};_tieni1108(R);return R;}catch(_e){return null;}}
 function _bimboTieni1234(av){try{av.traverse(o=>{if(o.isBone&&o.userData.s1234)o.scale.copy(o.userData.s1234);});}catch(_e){}}
 const TITOLI863={spot:"Sul set dello spot",ospedale:"In visita al reparto pediatrico",scuola:"Alla scuola calcio",beneficenza:"Sul palco della fondazione"};
@@ -12584,7 +12637,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
         /* [giro 1095] di tre quarti: meta' verso l'eroe e meta' verso la camera, cosi' il viso si vede (prima erano tutti di spalle) */const aC=Math.atan2(camB[0]-(hx+x),camB[2]-(hz+z));let d=aC-aE;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return [hx+x,hz+z,aE+d*0.55];});/* davanti e ai lati dell'eroe, girati verso di lui: la camera li vede di tre quarti o di spalle */
       const clipB=['rohr-standing-clapping','rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-standing-clapping'];
       const _b1234=_g1234();const _osp1234=_b1234&&tipo==="ospedale";stato.bimbi1234=[];
-      for(let i=0;i<NB;i++){const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('impegno863/'+tipo+'/'+seme+'/'+i)):null;if(ap&&_b1234)ap.bald=false;/* un bambino non e' calvo */if(ap&&_g1904()&&typeof SKIN_TONES!=='undefined'){ap.skin=SKIN_TONES[(seme+i*3)%SKIN_TONES.length];ap.forte1904=1;}/* [giro 1904] vicini diversi: mai due bimbi con lo stesso incarnato */
+      for(let i=0;i<NB;i++){const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('impegno863/'+tipo+'/'+seme+'/'+i)):null;if(ap&&_b1234)ap.bald=false;/* un bambino non e' calvo */if(ap&&_g1904()&&typeof SKIN_TONES!=='undefined'){ap.skin=SKIN_TONES[(seme+i*3)%SKIN_TONES.length];ap.forte1904=1;}if(ap)ap.viso2047=(seme%20)+i;/* [giro 1904] vicini diversi: mai due bimbi con lo stesso incarnato */
         const altB=(_b1234?(1.08+R(60+i)*0.2):(1.18+R(60+i)*0.22))*(_g1095()?1.08:1);/* [giro 1096] i bambini li riscala _bimbo1234 sulle ossa: la statura di corpoCG23 non li tocca */
         const kitB=_osp1234?Object.assign({},kitCasa,PIGIAMI1234[(seme+i)%PIGIAMI1234.length],_g1095()?{lisce1095:true}:{}):kitCasa;/* in reparto: la maglia del club (il regalo) sopra il pigiama, ciabatte */
         const b=corpoCG23(pkg,{shirt:kitB.shirt,shorts:kitB.shorts,socks:kitB.socks,shoes:kitB.shoes,altezza:altB});if(!b)continue;
@@ -13128,6 +13181,7 @@ function _g1019(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G101
 const DURATA1019=11500;
 const TEMPI1019={primo:1.9,firma:[2.3,4.9],largo:5.3,nero:[5.9,6.7],foto:6.3,lampi:[7.3,8.3,9.3]};
 if(typeof RESA240!=='undefined'&&!RESA240.firma)RESA240.firma=(RESA240.ufficio&&RESA240.ufficio.slice)?RESA240.ufficio.slice():[2.86,1.73,1.49];
+if(_g2047())RESA240.firma={eroe:RESA240.firma,presidente:[1.75,1.05,0.89]};/* [giro 2047] il presidente guarda la finestra e la lampada: con la taratura dell'eroe (di spalle alla luce) la fronte usciva bianca */
 function firma1019On(){try{if(!_g1019()||typeof window==='undefined'||typeof THREE==='undefined')return false;
   if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_FIRMA1019)return false;
   if(window.__CPM_GLB===false)return false;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test(window.location.search||''))return false;}catch(_e){}
