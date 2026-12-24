@@ -7199,7 +7199,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           o.material=Array.isArray(o.material)?o.material.map(w):w(o.material);});},
         passo(h,hl,primo){if(hl!==this.hl){this.hl=hl;if(hl){const a=(glbAvatars||[]).find(x=>x&&x.proc===hero);for(const x of (glbAvatars||[]))if(x&&x!==a&&x.root)this.prepara(x.root,false);if(a)this.prepara(a.root,true);}}
           const b=hl?forza*(primo?1.15:0.8):0;U.f1705.value+=(b-U.f1705.value)*Math.min(1,h*4);U.p1705.value=U.f1705.value*0.5;const e=vignRef1705.current;if(e){const o=hl?(primo?1:0.7):0;if(e._o!==o){e._o=o;e.style.opacity=o;}}
-          if(this.primo!==primo){this.primo=primo;if(!this.porta){const P=new Set();scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.userData&&o.material.userData.porta1705)P.add(o.material);});this.porta=[...P];}for(const m of this.porta)m.depthTest=primo;}
+          if(this.primo!==primo){this.primo=primo;if(!this.porta){const P=new Set();scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.userData&&o.material.userData.porta1705)P.add(o.material);});this.porta=[...P];}for(const m of this.porta)m.depthTest=primo||!window.__CPM_NO_G1991;/* [giro 1991] la profondita' vera vale sempre */}
           if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_G1705W={f:+U.f1705.value.toFixed(2),n:this.n,U,porta:(this.porta||[]).length,davanti:!!(this.porta&&this.porta.some(m=>!m.depthTest))};}};})();
     /* [giro 1953 · PO-2180] PROGRAMMI PRONTI PRIMA DEL FISCHIO. Sul percorso vero (formazioni, poi «Ingresso in campo») 7 programmi su 82
        si compilavano dopo il fischio, 2 con la scena 3D a schermo: i flash dei telefoni in tribuna (lampi1702, creati in accendi() al

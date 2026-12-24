@@ -18622,7 +18622,12 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      cartelloni ovunque il loro depth-test passasse (renderOrder non ordina TRA i due pass). Fix: postMat
      transparent:true (opacity 1) → i pali entrano nel pass trasparente e il renderOrder 21 li mette DOPO i
      cartelloni ⇒ telaio SEMPRE in primo piano, in ogni stadio/inquadratura. */
-  const postMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:0.8,roughness:0.3,metalness:0.05,fog:false,depthTest:false,transparent:true,opacity:1});/* [7.8.25] emissive 1.0->0.8: meno "glow", aspetto più solido/pulito (pali «mal disegnati») */
+  /* [giro 1991 · PO-2218, Antonio 24/12 «Occhio c'ha la porta in testa»] LA PORTA STA AL SUO POSTO. Con depthTest:false pali e traversa erano stampati
+     sopra a tutto: anche sulla testa e sulle spalle di chi stava fra la camera e la porta (misurato sulla camera del gioco: fino a 243 punti su 5405
+     in un tiro). Il giro 1705 li rimetteva a posto solo nel primo piano dell'eroe. Lo stadio che nel 7.8.11 copriva la porta lontana oggi non la copre
+     piu' (misura-1991.mjs, tutti i modelli di stadio). Resta il pass trasparente col renderOrder 21: davanti ai cartelloni. Rosso __CPM_NO_G1991. */
+  const _prof1991=!(typeof window!=='undefined'&&window.__CPM_NO_G1991);
+  const postMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:0.8,roughness:0.3,metalness:0.05,fog:false,depthTest:_prof1991,transparent:true,opacity:1});/* [7.8.25] emissive 1.0->0.8: meno "glow", aspetto più solido/pulito (pali «mal disegnati») */
   /* [7.9.2 collaudo PO «pali/traversa non ancora disegnati bene, risolvi definitivamente»] VIA il contorno scuro
      inverted-hull (postOutMat): a distanza era LUI a far leggere il telaio come NERO col filo bianco dentro
      (verificato con screenshot far-goal). Col FONDALE scuro del 7.8.26 (qui ALLARGATO: copre pali+margine anche
@@ -18665,7 +18670,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      barra di fondo + montanti superiori che raccordano la traversa al retro — la porta diventa un BOX con
      profondità reale invece di un rettangolo piatto. Più sottile e meno luminoso del telaio frontale (legge
      come «dietro»); stesso pass trasparente, renderOrder 20 (sotto i pali frontali 21). */
-  const backMat=new THREE.MeshStandardMaterial({color:0xdfe4ea,emissive:0xdfe4ea,emissiveIntensity:0.35,roughness:0.45,metalness:0.05,fog:false,depthTest:false,transparent:true,opacity:1});
+  const backMat=new THREE.MeshStandardMaterial({color:0xdfe4ea,emissive:0xdfe4ea,emissiveIntensity:0.35,roughness:0.45,metalness:0.05,fog:false,depthTest:_prof1991,transparent:true,opacity:1});
   const _BR=0.055;postMat.userData.porta1705=backMat.userData.porta1705=1;/* [giro 1705] nel primo piano dell'eroe il telaio torna dietro ai corpi */
   [[-51,1],[51,-1]].forEach(([gx,sign])=>{
     const fx=gx+sign*2.4;// faccia anteriore della porta (verso il campo), appena davanti alla rete
@@ -27925,7 +27930,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           o.material=Array.isArray(o.material)?o.material.map(w):w(o.material);});},
         passo(h,hl,primo){if(hl!==this.hl){this.hl=hl;if(hl){const a=(glbAvatars||[]).find(x=>x&&x.proc===hero);for(const x of (glbAvatars||[]))if(x&&x!==a&&x.root)this.prepara(x.root,false);if(a)this.prepara(a.root,true);}}
           const b=hl?forza*(primo?1.15:0.8):0;U.f1705.value+=(b-U.f1705.value)*Math.min(1,h*4);U.p1705.value=U.f1705.value*0.5;const e=vignRef1705.current;if(e){const o=hl?(primo?1:0.7):0;if(e._o!==o){e._o=o;e.style.opacity=o;}}
-          if(this.primo!==primo){this.primo=primo;if(!this.porta){const P=new Set();scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.userData&&o.material.userData.porta1705)P.add(o.material);});this.porta=[...P];}for(const m of this.porta)m.depthTest=primo;}
+          if(this.primo!==primo){this.primo=primo;if(!this.porta){const P=new Set();scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.userData&&o.material.userData.porta1705)P.add(o.material);});this.porta=[...P];}for(const m of this.porta)m.depthTest=primo||!window.__CPM_NO_G1991;/* [giro 1991] la profondita' vera vale sempre */}
           if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_G1705W={f:+U.f1705.value.toFixed(2),n:this.n,U,porta:(this.porta||[]).length,davanti:!!(this.porta&&this.porta.some(m=>!m.depthTest))};}};})();
     /* [giro 1953 · PO-2180] PROGRAMMI PRONTI PRIMA DEL FISCHIO. Sul percorso vero (formazioni, poi «Ingresso in campo») 7 programmi su 82
        si compilavano dopo il fischio, 2 con la scena 3D a schermo: i flash dei telefoni in tribuna (lampi1702, creati in accendi() al
