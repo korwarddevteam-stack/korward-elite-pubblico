@@ -19,3 +19,16 @@ per sapere quanto pesano oggi gli effetti cari. Il banco non ha scheda grafica: 
   ridotta per il resto della sessione (`Q1632.blocco`). Rosso `__CPM_NO_G1955`.
 
 Guardiani: `npm run qualita-1955` (nuovo, node, ~1 s; verde PASS, rosso 12 cambi) · `qualita-1632` PASS (statico, verde, rosso).
+
+## Il buco peggiore da 150-183 ms negli highlight (percorso vero, CPU x1)
+Profilo CPU campionato + traccia del browser nelle stesse finestre: nel buco il JS del gioco pesa pochi ms, 131-152 ms sono «(program)»;
+la traccia mostra Commit e GPUTask fino a 151-153 ms, mentre i richiami del fotogramma (rAF) arrivano al massimo a 73 ms. È il disegno
+della scheda grafica simulata del banco (niente GPU): niente da spezzare o anticipare nel codice del gioco. Su un telefono vero quel tempo
+lo fa la GPU e si giudica solo lì.
+
+## Grafica entrata oggi: 682 (3158da31) contro 687 (2e358214), banco, CPU x4, budget-1631 in misura
+Prima corsa, in sequenza: JS +15-35% sulla 687. Bracci ALTERNATI sulla stessa macchina (gi14, giorno): scelta 682 86 / 78,4 ms, 687
+70,9 / 79,2 ms; conclusione 682 74,6 / 74,5, 687 78,8 / 77,1 ms. Profilo gi14: 682 112-116 ms JS per fotogramma, 687 101-106. Le due
+versioni si mescolano: la prima differenza era la macchina che rallentava fra corse in sequenza. Il resto (tutte e tre le condizioni):
+chiamate di disegno +2-7, triangoli +2-5%, programmi +1-3, trame +0,6 MB, memoria JS +1-3 MB. **Nessun peggioramento**; la 686 sta in mezzo.
+Regola: due versioni si confrontano solo a bracci alternati, mai con corse in sequenza.
