@@ -1226,6 +1226,11 @@ const _no1254=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1254;
    Ora si usa il nome che la voce di calendario porta gia' (md.competition) e, nello storico, andata per le giornate 1-4 e ritorno per
    le 5-8 (le prime quattro si giocano nella stagione prima). Rosso window.__CPM_NO_G1351 = le parole di prima. */
 const _no1351=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1351;
+/* [giro 1867 · PO-2094] LA FINALE PERSA NON E' UN'ELIMINAZIONE. Misurato in carriera vera (Olanda, FC Brabantia): la finale di KCC
+   persa 1-3 lasciava «KCC (sim): 1–3 vs FC Lisboa — ❌ ELIMINATO»; lo stesso per la finale di Coppa (avviso e Notizie) e per la finale
+   di Europeo/Mondiale («eliminato · Finale»). Il diario diceva gia' «finale persa». Rosso window.__CPM_NO_G1867 = le parole di prima. */
+const _no1867=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1867;
+function perso1867(fin,vecchio,nuovo){return fin&&!_no1867()?(nuovo||"🥈 FINALE PERSA"):vecchio;}
 /* [giro 1353 · PO-1580] carriera lunga contro i fatti: chi resta svincolato TUTTA la stagione (contratto scaduto, «non puoi
    giocare con il club», giri 94/198/913) riceveva lo stesso nel palmares lo scudetto e la Coppa vinti dal club che lo aveva lasciato
    (misurato: tre stagioni svincolato a 0 presenze, 2 campionati e 2 coppe in bacheca) e l'albo segnava quel titolo come suo.
@@ -1297,7 +1302,11 @@ function CardCammino440({player,onChiudi,sempre}){
      finche' non si e' giocata la prima partita della fase finale. MISURATO (carriera vera, Italia, misura-racconti-1480): alla settimana 39 della
      stagione del torneo, coi gironi gia' giocati e l'Italia gia' fuori, la Home diceva ancora «la fase finale si gioca in estate».
      Nel pannello Nazione (sempre) resta. Rosso __CPM_NO_G1666. */
-  {const em=player.euroMondiale;if(!sempre&&c.fatto&&!(typeof window!=="undefined"&&window.__CPM_NO_G1666)&&em&&em.type===c.tipo&&(em.season||s)===c.sT&&((em.groupMatchIdx|0)>0||em.done||em.koPhase))return null;}
+  {const em=player.euroMondiale;/* [giro 1865 · PO-2092] ...ma solo se la Nazionale si e' qualificata: la frase «la fase finale si gioca in estate» c'e' solo li'.
+     MISURATO (carriera vera, Italia, misura-racconti-1480): qualificazione al Mondiale persa all'ultima giornata (14 punti, terza),
+     euroMondiale chiuso subito (done) e la card nascosta da questa regola: in Home nessuna riga diceva che l'Italia era fuori. Ora la
+     card con «il Mondiale si guarda da casa» resta, nella finestra della sosta. Rosso window.__CPM_NO_G1865. */
+  if(!sempre&&c.fatto&&(c.esito&&c.esito.q||(typeof window!=="undefined"&&window.__CPM_NO_G1865))&&!(typeof window!=="undefined"&&window.__CPM_NO_G1666)&&em&&em.type===c.tipo&&(em.season||s)===c.sT&&((em.groupMatchIdx|0)>0||em.done||em.koPhase))return null;}
   /* [giro 1254] in Home solo se il girone ti riguarda: sei nel giro della Nazionale (almeno una presenza, o il CT ti ha chiamato
      per una giornata di questo girone) e non l'hai lasciata. Prima usciva a chiunque fosse pro, anche senza mai una convocazione. */
   if(!sempre&&!_no1254()&&!(!player.addioNaz441&&((player.nationalCaps||0)>0||(player.calendar||[]).some(m=>m&&m.q440&&m.s440===c.sT))))return null;
@@ -1310,7 +1319,15 @@ function CardCammino440({player,onChiudi,sempre}){
   const col=fatto?(q?TH.txGreen:TH.danger):TH.txBlue;
   return <Card data-cpm="cammino-440" data-esito440={fatto?(q?"qualificata":"fuori"):"in corso"} style={{marginBottom:12,border:"1px solid "+(fatto?(q?TH.bdGreen:TH.danger):TH.bdBlue)}}>
     <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:col,textTransform:"uppercase",letterSpacing:.5,marginBottom:4}}>🌍 Verso {c.tipo==="Mondiale"?"il Mondiale":"l'Europeo"} · girone di qualificazione</div>
-    {fatto?<div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginBottom:6,lineHeight:1.35}}>{q?`${c.nation} ${c.esito.pos===1?"prima":"seconda"} nel girone con ${c.esito.pt} punti: ${c.tipo==="Mondiale"?"siamo al Mondiale":"siamo all'Europeo"}! La fase finale si gioca in estate, dopo il campionato.`:`${c.nation} ${c.esito.pos}ª nel girone con ${c.esito.pt} punti: ${c.tipo==="Mondiale"?"il Mondiale":"l'Europeo"} si guarda da casa. Passavano le prime due.`}</div>
+    {fatto?<div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginBottom:6,lineHeight:1.35}}>{(()=>{/* [giro 1872 · PO-2099] a torneo giocato (o stagione dopo) la card del pannello Nazione diceva ancora «la fase finale si gioca
+       in estate» / «si guarda da casa»: MISURATO in carriera vera (Argentina campione del mondo nella S.4, alla S.5 la frase era al futuro).
+       Ora il tempo segue i fatti. Rosso window.__CPM_NO_G1872. */
+      const em=player.euroMondiale;const _no=typeof window!=="undefined"&&!!window.__CPM_NO_G1872;
+      const stesso=em&&em.type===c.tipo&&(em.season||s)===c.sT;
+      const fase=_no?"prima":(s>c.sT||(stesso&&em.done))?"dopo":(stesso&&((em.groupMatchIdx|0)>0||em.koPhase))?"durante":"prima";
+      const T=c.tipo==="Mondiale"?"Mondiale":"Europeo",art=c.tipo==="Mondiale"?"il Mondiale":"l'Europeo";
+      if(q)return `${c.nation} ${c.esito.pos===1?"prima":"seconda"} nel girone con ${c.esito.pt} punti: `+(fase==="dopo"?`qualificata al ${T} della stagione ${c.sT}.`:fase==="durante"?`siamo ${c.tipo==="Mondiale"?"al Mondiale":"all'Europeo"}, la fase finale è in corso.`:`${c.tipo==="Mondiale"?"siamo al Mondiale":"siamo all'Europeo"}! La fase finale si gioca in estate, dopo il campionato.`);
+      return `${c.nation} ${c.esito.pos}ª nel girone con ${c.esito.pt} punti: `+(s<=c.sT?`${art} si guarda da casa.`/* fuori: il torneo si chiude subito (done), ma la fase finale e' ancora quella dell'estate */:`niente ${T} della stagione ${c.sT}.`)+` Passavano le prime due.`;})()}</div>
       :<div style={{fontSize:FS.small,color:TH.text,marginBottom:6,lineHeight:1.4}}>{gi}ª giornata giocata su 8 · passano le prime due.{prox?` Prossima: ${flag(prox.avv)} ${prox.avv}, sosta della settimana ${prox.w}${prox.s!==s?" della stagione del torneo":""}.`:""}</div>}
     <div style={{display:"grid",gridTemplateColumns:"18px 1fr 26px 26px 34px 30px",gap:"2px 6px",fontSize:FS.caption,color:TH.muted,alignItems:"center"}}>
       <span></span><span>Nazionale</span><span style={{textAlign:"right"}}>G</span><span style={{textAlign:"right"}}>V</span><span style={{textAlign:"right"}}>DR</span><span style={{textAlign:"right"}}>Pt</span>
@@ -1319,7 +1336,7 @@ function CardCammino440({player,onChiudi,sempre}){
         <span style={{...st,textAlign:"right"}}>{x.g}</span><span style={{...st,textAlign:"right"}}>{x.v}</span><span style={{...st,textAlign:"right"}}>{x.gf-x.gs>0?"+":""}{x.gf-x.gs}</span><span style={{...st,textAlign:"right"}}>{x.pt}</span></React.Fragment>;})}
     </div>
     {(()=>{const u=[...(c.turni||[])].reverse().find(t=>t.ris);return u?<div data-cpm="ultima440" style={{fontSize:FS.caption,color:TH.muted,marginTop:6}}>Ultima: {c.nation} {u.ris[0]}-{u.ris[1]} {u.avv}{u.tu?" (con te in campo)":u.sim?" (senza di te)":""}{Array.isArray(u.altre)?(u.altreRis||[]).map((rr,i)=>u.altre[i]&&rr?` · ${u.altre[i][0]} ${rr[0]}-${rr[1]} ${u.altre[i][1]}`:"").join(""):(u.altraRis&&u.altra?` · ${u.altra[0]} ${u.altraRis[0]}-${u.altraRis[1]} ${u.altra[1]}`:"")}</div>:null;})()}
-    {fatto&&<Btn data-cpm="cammino440-ok" size="sm" onClick={onChiudi} style={{marginTop:8}}>{q?"Che festa!":"Si riparte"}</Btn>}
+    {fatto&&(onChiudi||(typeof window!=="undefined"&&window.__CPM_NO_G1872))&&<Btn data-cpm="cammino440-ok" size="sm" onClick={onChiudi} style={{marginTop:8}}>{q?"Che festa!":"Si riparte"}</Btn>}
   </Card>;
 }
 /* [PO-441 · con PO-635] TRAGUARDI IN NAZIONALE. Prima la carriera in Nazionale lasciava due righe (debutto, primo gol) e un numero:
@@ -1594,7 +1611,10 @@ function calcLegacyScore(p){
   try{score+=legacyPatrimonio24(p).pts;}catch(_e){}/* [7.992.0 Patrimonio F4] il patrimonio conta nell'eredità (max +60) */
   return Math.round(clamp(score,0,1000));
 }
-function getLegacyGrade(score){
+/* [giro 1854 · PO-2081] a fine carriera il gradino piu' basso diceva «Inizio Promettente» (MISURATO: ritiro vero a 34 anni, Francia/FC Cremona,
+   «🌱 Inizio Promettente · 133/1000» in testa al tributo). Con `fine` la carriera chiusa ha un nome da carriera chiusa. Rosso __CPM_NO_G1854. */
+function getLegacyGrade(score,fine){
+  if(fine&&score<200&&!(typeof window!=="undefined"&&window.__CPM_NO_G1854))return{label:"Carriera di Mestiere",e:"🛠️",color:"#6b7280"};
   if(score>=900)return{label:"Leggenda Assoluta",e:"👑",color:TH.accentText};
   if(score>=750)return{label:"Campione",e:"🏆",color:TH.txAmber};
   if(score>=600)return{label:"Professionista Eccellente",e:"⭐",color:TH.txBlue};
@@ -1604,14 +1624,18 @@ function getLegacyGrade(score){
 }
 function generateRetirementBio(p,legacyScore){
   const name=p.name||"Il giocatore";
-  const seasons=proCareerOf(p).seasons/* [7.272.0] solo le stagioni da professionista */;
+  /* [giro 1852 · PO-2079] al ritiro l'ultima stagione e' gia' nello storico ma `season` non e' andata avanti: proCareerOf la saltava.
+     MISURATO (carriera vera, Italia/FC Felsineo dai 32 ai 34 anni): testata «3 stagioni · 1 club · ritirato a 34 anni», biografia «ha
+     disputato 2 stagioni da professionista, realizzando 55 gol» (i gol erano di tutte e tre). Ora contano anche le stagioni da
+     professionista dello storico. Rosso __CPM_NO_G1852. */
+  const seasons=(typeof window!=="undefined"&&window.__CPM_NO_G1852)?proCareerOf(p).seasons:Math.max(proCareerOf(p).seasons,(()=>{try{return new Set((p.history||[]).filter(h=>h&&h.season!=null&&!_isYouthClubName(h.club)).map(h=>h.season)).size;}catch(_e){return 0;}})());
   const goals=p.totalGoals||0;
   const matches=proCareerOf(p).matches/* [7.272.0] presenze pro, Primavera esclusa */;
   const trophies=(p.trophies||[]).length;
   const caps=p.nationalCaps||0;
   const clubs=[...new Set((p.history||[]).map(h=>h.club).filter(Boolean))];
   const lastClub=p.club?.n||clubs[clubs.length-1]||"–";
-  const grade=getLegacyGrade(legacyScore);
+  const grade=getLegacyGrade(legacyScore,true);
   let bio=`${name} ha disputato ${seasons} stagioni da professionista, realizzando ${goals} gol in ${matches} presenze.`;
   /* [7.453.0 collaudo PO «scrivi meglio questo box, istituzionali che significa??»] La riga diceva
      «Ha conquistato 33 titolo istituzionali»: due guasti in una riga sola. (1) Il plurale di «titolo» non
@@ -1657,7 +1681,7 @@ function presenzeLettera159(p){const tot=(p&&(p.totalMatches||p.matches))||0;if(
    Rosso __CPM_NO_G382 = nessuna iscrizione. Guardiano leggende-382. */
 const LEGG382_KEY="cpm-leggende";
 function leggendeLeggi382(){try{const a=JSON.parse(safeLS.get(LEGG382_KEY)||"[]");return Array.isArray(a)?a.filter(x=>x&&x.id):[];}catch(_e){return[];}}
-function leggendaDa382(p,score){const h=p.history||[];const tr=p.trophies||[];const gr=getLegacyGrade(score);
+function leggendaDa382(p,score){const h=p.history||[];const tr=p.trophies||[];const gr=getLegacyGrade(score,true);
   const gol=p.totalGoals||p.goals||0;
   return{id:(p.name||"?")+"|"+(p.season||1)+"|"+gol,nome:p.name||"Giocatore",nat:p.nation||"",club:(p.club&&(p.club.n||p.club.name))||"",clubs:[...new Set(h.map(x=>x&&x.club).filter(Boolean))].slice(0,8),
     stagioni:stagioniLettera155(p),gol,assist:p.totalAssists||0,presenze:p.totalMatches||p.matches||0,trofei:tr.length,ovr:h.reduce((m,x)=>Math.max(m,(x&&x.ovr)||0),p.ovr||0),
@@ -1721,7 +1745,7 @@ function CardCartoline383({player}){const v=(player.cartoline383||[]);if(!v.leng
   </Card>);}
 function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
   const{player:p,legacyScore}=retData;
-  const grade=getLegacyGrade(legacyScore);
+  const grade=getLegacyGrade(legacyScore,true);
   useEffect(()=>{leggendaRegistra382(p,legacyScore);},[]);/* [giro 1138 · PO-382] iscrizione fra Le tue leggende */
   // [6.58.0] CERIMONIA DI RITIRO — tributo d'addio animato (flash-safe) prima del riepilogo. Saltata con reduced-motion.
   const _reduceCer=(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -1761,6 +1785,10 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
   const lastLg=history.length>0?history[history.length-1].league||history[history.length-1].lg||history[history.length-1].club:null;/* [6.74.0 QA-16] le entry di history salvano `league`, non `lg` → il lookup falliva sempre e la Hall of Fame confrontava un bomber di qualsiasi lega coi record della PRIMA lega del DB */
   const lgRecord=lastLg?(Object.entries(LEAGUE_RECORDS).find(([k])=>k===lastLg||history.some(h=>(h.league||h.lg)===k))||[null,null])[1]:null;
   const lgRecordAuto=lgRecord||Object.values(LEAGUE_RECORDS)[0]||null;
+  /* [giro 1854] il titolo diceva «Hall of Fame — Lega» (il record non porta il nome della lega) e chi stava sotto i primi cinque risultava
+     «#6 nella storia» anche con 25 gol (MISURATO, ritiro vero FC Cremona). Ora il nome vero della lega, e sotto la lista si dice «fuori». */
+  const _g1854=!(typeof window!=="undefined"&&window.__CPM_NO_G1854);
+  const lgNome1854=(lgRecordAuto&&(Object.entries(LEAGUE_RECORDS).find(([,v])=>v===lgRecordAuto)||[])[0])||null;
   const hofScorers=lgRecordAuto?[...lgRecordAuto.topScorers,{name:p.name,goals:p.totalGoals||0,isPlayer:true}].sort((a,b)=>b.goals-a.goals):[];
   const hofPos=hofScorers.findIndex(s=>s.isPlayer);
   // Journalist final verdicts
@@ -1915,7 +1943,7 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
 
       {/* Sprint 58: Hall of Fame */}
       {lgRecordAuto&&hofPos>=0&&(
-        <Fisarmonica id="ritiro-hall-of-fame" titolo={<>🏟️ Hall of Fame — {lgRecordAuto.league||"Lega"}</>}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",marginBottom:9,padding:"7px 12px",background:"linear-gradient(135deg,#1e1b4b 0%,#312e81 100%)",border:"1px solid rgba(99,102,241,0.3)"}}>
+        <Fisarmonica id="ritiro-hall-of-fame" titolo={<>🏟️ Hall of Fame — {(_g1854&&lgNome1854)||lgRecordAuto.league||"Lega"}</>}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",marginBottom:9,padding:"7px 12px",background:"linear-gradient(135deg,#1e1b4b 0%,#312e81 100%)",border:"1px solid rgba(99,102,241,0.3)"}}>
           <div style={{display:"flex",flexDirection:"column",gap:5}}>
             {hofScorers.slice(0,Math.min(8,hofPos+2)).map((s,i)=>(
               <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"5px 8px",borderRadius:RAD.sm,background:s.isPlayer?"rgba(99,102,241,0.25)":"rgba(0,0,0,0.2)",border:s.isPlayer?"1px solid rgba(99,102,241,0.5)":"none"}}>
@@ -1926,7 +1954,7 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
             ))}
           </div>
           <div style={{marginTop:8,textAlign:"center",fontSize:FS.caption,color:"rgba(165,180,252,0.7)",fontWeight:700}}>
-            {hofPos===0?"🥇 Sei il capocannoniere di tutti i tempi della lega!":hofPos<=2?`🥈 #${hofPos+1} nella storia della lega — straordinario!`:`#${hofPos+1} nella storia con ${p.totalGoals||0} gol in carriera`}
+            {hofPos===0?"🥇 Sei il capocannoniere di tutti i tempi della lega!":hofPos<=2?`🥈 #${hofPos+1} nella storia della lega — straordinario!`:(_g1854&&hofPos>=((lgRecordAuto.topScorers||[]).length))?`Fuori dai primi ${(lgRecordAuto.topScorers||[]).length} della storia della lega, con ${p.totalGoals||0} gol in carriera`:`#${hofPos+1} nella storia con ${p.totalGoals||0} gol in carriera`}
           </div>
         </Card></Fisarmonica>
       )}
@@ -1948,6 +1976,24 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
         </Card></Fisarmonica>
       )}
 
+      {/* [giro 1853 · PO-2080] la stagione d'addio promette premio e festa «alla cerimonia di fine stagione» (diario type addio), ma la
+          cerimonia non li nominava (MISURATO, due ritiri veri: Italia/FC Felsineo e Francia/FC Cremona, nessuna delle tre pagine). Qui
+          diventano fatti: il premio consegnato, la festa fatta, l'attestato del rivale. Rosso __CPM_NO_G1853. */}
+      {(()=>{if(typeof window!=="undefined"&&window.__CPM_NO_G1853)return null;
+        const _rs=(p.retireAnnounced||p.season||0);const _ad=(p.diary||[]).filter(d=>d&&d.type==="addio"&&d.season===_rs);
+        const _v=[];const _h=k=>_ad.find(d=>String(d.headline||"").indexOf(k)===0);
+        const _pr=_h("Premio alla carriera");if(_pr)_v.push({e:"🎖️",t:"Premio alla carriera",d:"Consegnato alla cerimonia di fine stagione: sei il primo a riceverlo da giocatore in attività."});
+        const _pa=_h("Il paese ti aspetta");if(_pa)_v.push({e:"🎺",t:"La festa in paese",d:"Piazza chiusa al traffico, la banda e il sindaco: il paese ti ha festeggiato come aveva promesso."});
+        const _at=_h("L'attestato di");if(_at)_v.push({e:"🤝",t:_at.headline,d:String(_at.body||"").replace(/\s*·\s*S\.\d+$/,"")});
+        if(!_v.length)return null;
+        return(<Fisarmonica id="ritiro-ultimo-saluto" titolo="🎖️ L'ultimo saluto" aperta={true}><Card data-cpm="ultimo-saluto1853" style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",marginBottom:9,padding:"7px 12px"}}>
+          <div style={{display:"flex",flexDirection:"column",gap:8}}>
+            {_v.map((x,i)=>(<div key={i} style={{display:"flex",gap:8,alignItems:"flex-start"}}>
+              <div style={{width:28,height:28,borderRadius:"50%",background:TH.goldText+"22",border:`1.5px solid ${TH.goldText}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.body,flexShrink:0}}>{x.e}</div>
+              <div style={{flex:1}}><div style={{fontSize:FS.small,fontWeight:800,color:TH.text}}>{x.t}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{x.d}</div></div>
+            </div>))}
+          </div>
+        </Card></Fisarmonica>);})()}
       {/* Sprint 58: Verdetto dei giornalisti */}
       {journalists.length>0&&(
         <Fisarmonica id="ritiro-verdetto-della-stampa" titolo="📰 Verdetto della Stampa" aperta={true}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",marginBottom:9,padding:"7px 12px"}}>

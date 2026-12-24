@@ -339,6 +339,22 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2064 | 24/12 | giro 1837: tolta la riga arancione fra fronte e capelli nello spogliatoio | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1837.md |
 | PO-2072 | 24/12 | giro 1845: veterano fino al ritiro: niente rinnovo nell'addio, erede già allievo, un ragazzo alla volta, premio e festa annunciati | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1845.md |
 | PO-2076 | 24/12 | giro 1849: duello vinto con i gol di campionato, niente panchina al capitano, cambio di clima senza ripetizioni e col titolo giusto | giro (treno 24/12) | FATTO — su main con la 7.999.680 (24/12) | — | — | — | RAPPORTO-giro1849.md |
+| PO-2032 | 24/12 | giro 1805: tiro defilato: camera dietro l'eroe con la porta davanti, niente scatto a inizio esultanza | giro (treno 24/12) | FATTO — su main con la 7.999.681 (24/12) | — | — | — | RAPPORTO-giro1805.md |
+| PO-1872 | 24/12 | giro 1645: l'avviso «Apertura veloce» non copre il suggerimento «Hai poco tempo?» | giro (treno 24/12) | FATTO — su main con la 7.999.681 (24/12) | — | — | — | RAPPORTO-giro1645.md |
+| PO-2048 | 24/12 | giro 1821: mister, medico e compagni in piedi non a gambe larghe | giro (treno 24/12) | FATTO — su main con la 7.999.681 (24/12) | — | — | — | RAPPORTO-giro1821.md |
+| PO-2049 | 24/12 | giro 1822: il mister applaude davanti al petto | giro (treno 24/12) | FATTO — su main con la 7.999.681 (24/12) | — | — | — | RAPPORTO-giro1822.md |
+| PO-2050 | 24/12 | giro 1823: spogliatoio: braccia, gambe e calzettoni dell'eroe col colore giusto | giro (treno 24/12) | FATTO — su main con la 7.999.681 (24/12) | — | — | — | RAPPORTO-giro1823.md |
+| PO-2051 | 24/12 | giro 1824: corsa del ritiro: la camera resta sul gruppo | giro (treno 24/12) | FATTO — su main con la 7.999.681 (24/12) | — | — | — | RAPPORTO-giro1824.md |
+| PO-2079 | 24/12 | giro 1852: ritiro vero: biografia con le stagioni giuste, premio e festa nella cerimonia, Hall of Fame giusta | giro (treno 24/12) | FATTO — su main con la 7.999.681 (24/12) | — | — | — | RAPPORTO-giro1852.md |
+| PO-2112 | 24/12 | giro 1885: il compagno che conclude calcia una volta sola | giro (treno 24/12) | FATTO — su main con la 7.999.681 (24/12) | — | — | — | RAPPORTO-giro1885.md |
+| PO-1873 | 24/12 | giro 1646: prima giocata a 360x640 col testo grande: tre scelte a vista | giro (treno 24/12) | FATTO — su main con la 7.999.682 (24/12) | — | — | — | RAPPORTO-giro1646.md |
+| PO-1874 | 24/12 | giro 1647: scheda del mister intera a 360x640 col testo grande | giro (treno 24/12) | FATTO — su main con la 7.999.682 (24/12) | — | — | — | RAPPORTO-giro1647.md |
+| PO-1950 | 24/12 | giro 1723: controllo della ruleta accetta il sombrero come finta | giro (treno 24/12) | FATTO — su main con la 7.999.682 (24/12) | — | — | — | RAPPORTO-giro1723.md |
+| PO-1995 | 24/12 | giro 1768: rigori: mira e quota proprie per ogni tiro, portiere che non fa sempre lo stesso tuffo | giro (treno 24/12) | FATTO — su main con la 7.999.682 (24/12) | — | — | — | RAPPORTO-giro1768.md |
+| PO-2092 | 24/12 | giro 1865: Nazionale e finali: qualificazione persa visibile in Home, domanda giusta dopo l'ultima giornata, finale persa non più «eliminato» | giro (treno 24/12) | FATTO — su main con la 7.999.682 (24/12) | — | — | — | RAPPORTO-giro1865.md |
+| PO-2095 | 24/12 | giro 1868: pannello Nazione e albo coppe: Titolare solo se il CT ti mette primo, momenti in Nazionale, ritorno, rigori in finale | giro (treno 24/12) | FATTO — su main con la 7.999.682 (24/12) | — | — | — | RAPPORTO-giro1868.md |
+| PO-2101 | 24/12 | giro 1874: trasferimento a girone europeo già cominciato: testo giusto | giro (treno 24/12) | FATTO — su main con la 7.999.682 (24/12) | — | — | — | RAPPORTO-giro1874.md |
+| PO-2142 | 24/12 | giro 1915: curva da beniamino e procuratore col valore sceso | giro (treno 24/12) | FATTO — su main con la 7.999.682 (24/12) | — | — | — | RAPPORTO-giro1915.md |
 
 ## Idee da riprendere (1)
 

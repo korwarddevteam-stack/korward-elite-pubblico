@@ -10,7 +10,7 @@ const GRUPPI = [['fail', '55,77'], ['success', '77']];
 const film = (esito, gi, rosso) => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'qt1804-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: gi, CPM_AZ: 0,
-    CPM_ESITO: esito, CPM_OGNI: 0, CPM_SEC: 3.2, CPM_FLAGS: [esito === 'fail' ? '__CPM_FORCE_KIND=post' : '', rosso ? '__CPM_NO_G1804' : ''].filter(Boolean).join(',') } });
+    CPM_ESITO: esito, CPM_OGNI: 0, CPM_SEC: 3.2, CPM_FLAGS: ['__CPM_NO_G1805' /* il giro 1805 sposta la camera dietro l'eroe: qui si prova la rete di sotto, da sola */, esito === 'fail' ? '__CPM_FORCE_KIND=post' : '', rosso ? '__CPM_NO_G1804' : ''].filter(Boolean).join(',') } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); });
 });
 const dentro = p => !!p && p[2] < 1 && Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1;
