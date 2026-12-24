@@ -278,6 +278,19 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2000 | 24/12 | giro 1773: spot | giro (treno 24/12) | FATTO — su main con la 7.999.676 (24/12) | — | — | — | RAPPORTO-giro1773.md |
 | PO-2001 | 24/12 | giro 1774: ritiro, panca fuori dalla porta | giro (treno 24/12) | FATTO — su main con la 7.999.676 (24/12) | — | — | — | RAPPORTO-giro1774.md |
 | PO-2017 | 24/12 | giro 1790: arbitro con divisa nera, stemma e il suo viso | giro (treno 24/12) | FATTO — su main con la 7.999.676 (24/12) | — | — | — | RAPPORTO-giro1790.md |
+| PO-1918 | 24/12 | giro 1691: il pallone in volo non lascia un quadratino nero sul prato | giro (treno 24/12) | FATTO — su main con la 7.999.677 (24/12) | — | — | — | RAPPORTO-giro1691.md |
+| PO-1993 | 24/12 | giro 1766: sulla punizione del compagno la camera segue il tiro e stringe sulla porta | giro (treno 24/12) | FATTO — su main con la 7.999.677 (24/12) | — | — | — | RAPPORTO-giro1766.md |
+| PO-2002 | 24/12 | giro 1775: revisione scene fuori campo: scritte, frontone, luce, acqua, gambe dei bambini | giro (treno 24/12) | FATTO — su main con la 7.999.677 (24/12) | — | — | — | RAPPORTO-giro1775.md |
+| PO-2003 | 24/12 | giro 1776: revisione scene fuori campo | giro (treno 24/12) | FATTO — su main con la 7.999.677 (24/12) | — | — | — | RAPPORTO-giro1776.md |
+| PO-2004 | 24/12 | giro 1777: revisione scene fuori campo | giro (treno 24/12) | FATTO — su main con la 7.999.677 (24/12) | — | — | — | RAPPORTO-giro1777.md |
+| PO-2005 | 24/12 | giro 1778: revisione scene fuori campo | giro (treno 24/12) | FATTO — su main con la 7.999.677 (24/12) | — | — | — | RAPPORTO-giro1778.md |
+| PO-2006 | 24/12 | giro 1779: revisione scene fuori campo | giro (treno 24/12) | FATTO — su main con la 7.999.677 (24/12) | — | — | — | RAPPORTO-giro1779.md |
+| PO-2018 | 24/12 | giro 1791: scarpini di 11 colori scelti dal numero, senza baffo dorato | giro (treno 24/12) | FATTO — su main con la 7.999.677 (24/12) | — | — | — | RAPPORTO-giro1791.md |
+| PO-2019 | 24/12 | giro 1792: guanti veri per i portieri | giro (treno 24/12) | FATTO — su main con la 7.999.677 (24/12) | — | — | — | RAPPORTO-giro1792.md |
+| PO-2020 | 24/12 | giro 1793: orlo della maglia non strappato sul fianco | giro (treno 24/12) | FATTO — su main con la 7.999.677 (24/12) | — | — | — | RAPPORTO-giro1793.md |
+| PO-2021 | 24/12 | giro 1794: suola dello scarpino con i tacchetti | giro (treno 24/12) | FATTO — su main con la 7.999.677 (24/12) | — | — | — | RAPPORTO-giro1794.md |
+| PO-2027 | 24/12 | giro 1800: dopo un intervento difensivo la camera scende davanti all'eroe | giro (treno 24/12) | FATTO — su main con la 7.999.677 (24/12) | — | — | — | RAPPORTO-giro1800.md |
+| PO-2028 | 24/12 | giro 1801: dopo uomo saltato o assist la camera scende davanti all'eroe | giro (treno 24/12) | FATTO — su main con la 7.999.677 (24/12) | — | — | — | RAPPORTO-giro1801.md |
 
 ## Idee da riprendere (1)
 

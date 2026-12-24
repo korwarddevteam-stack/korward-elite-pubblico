@@ -32,6 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 24/12 | 7.999.677 giri 1691, 1766, 1775-1779, 1791-1794, 1800-1801: ombra del pallone, camere (punizioni compagno, interventi, assist), revisione scene fuori campo, scarpini, guanti, orli maglie | sul ramo, gate completo in corso |
 | 24/12 | 7.999.676 giri 1597-1599, 1628-1629, 1634-1635, 1675, 1684-1685, 1690, 1708-1709, 1716-1717, 1720-1721, 1749, 1758-1765, 1770-1774, 1790: contrasti in piedi, portiere in guardia, gol subito (camera e rete), punizioni (barriera, portiere), legno e rete, maglie senza buchi, scene fuori campo, arbitro | sul ramo, gate completo in corso |
 | 24/12 | 7.999.675 correzione urgente: volti a mosaico e senza capelli fuori partita causati dal giro 1746 nella 7.999.674 (la testa era riconosciuta dal numero di vertici, ora dal nome del file); guardiano lod-testa-1749 | gate completo verde sulla punta d9be39ea; lod-testa-1749 verde e rosso, mappa-unica, test:logic |
 | 24/12 | 7.999.674 giri 1596, 1569, 1683, 1707, 1714-1715, 1746-1748 | gate completo verde su 15015804 |
