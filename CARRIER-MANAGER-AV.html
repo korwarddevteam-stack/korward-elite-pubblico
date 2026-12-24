@@ -47522,6 +47522,8 @@ function PopScelta919({com,onScegli,player,coachName,avvNome,secondi}){
     }catch(_e){}
     return <Figurina tipo="giocatore" chiave={(player&&player.name)||"eroe"} larg={41}/>;
   })();
+  /* [giro 1647 · PO-1874] a 360x640 col testo grande del gioco la scheda del mister a 34' (tre scelte con premio e rischio) era alta 674 px: la terza scelta usciva dal bordo e il velo andava fatto scorrere mentre il tempo scorre. Sotto 700 px d'altezza frase e scelte si stringono (testo della frase FS.body, spazi minori, premio e rischio a tutta larghezza sotto il numero). Rosso __CPM_NO_G1647 */
+  const _c1647=typeof window!=="undefined"&&!window.__CPM_NO_G1647&&(window.innerHeight||900)<700;
   if(_g578())return(
     /* [giro 578 · scelta di Antonio 04/12 20:45 «Al centro, solo ripulita»] la scheda resta AL CENTRO col velo di prima; cambia solo
        la grafica dentro (fumetto, minuto in pillola, tempo sul bordo alto, premio e rischio in colonna). La prima stesura la metteva in
@@ -47549,15 +47551,15 @@ function PopScelta919({com,onScegli,player,coachName,avvNome,secondi}){
             {nome&&<div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:"#f1f5f9",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",marginTop:2}}>{nome}</div>}
           </div>
         </div>
-        <div data-cpm="frase578" style={{margin:"0 "+SP.lg+"px",padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,
-          background:"rgba(255,255,255,0.06)",borderLeft:"3px solid "+F.col,fontSize:FS.bodyLg,lineHeight:1.4,color:"#e8eef7",fontWeight:FW.medium}}>
+        <div data-cpm="frase578" style={{margin:"0 "+(_c1647?SP.md:SP.lg)+"px",padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,
+          background:"rgba(255,255,255,0.06)",borderLeft:"3px solid "+F.col,fontSize:_c1647?FS.body:FS.bodyLg,lineHeight:_c1647?1.32:1.4,color:"#e8eef7",fontWeight:FW.medium}}>
           <EmoText>{_testo919(com.text)}</EmoText>
         </div>
         {/* cosa puoi fare */}
-        <div style={{display:"flex",flexDirection:"column",gap:SP.sm,padding:SP.md+"px "+SP.lg+"px "+SP.lg+"px"}}>
+        <div style={{display:"flex",flexDirection:"column",gap:_c1647?SP.xs:SP.sm,padding:_c1647?(SP.sm+"px "+SP.md+"px "+SP.sm+"px"):(SP.md+"px "+SP.lg+"px "+SP.lg+"px")}}>
           {com.sc.map((o,oi)=>(
             <button key={oi} disabled={!armato} onClick={()=>{if(armato)onScegli(oi,false);}}
-              style={{width:"100%",minHeight:46,padding:SP.sm+2+"px "+SP.md+"px",borderRadius:RAD.md,textAlign:"left",cursor:"pointer",
+              style={{width:"100%",minHeight:46,padding:(_c1647?SP.xs+2:SP.sm+2)+"px "+SP.md+"px",borderRadius:RAD.md,textAlign:"left",cursor:"pointer",
                 border:"1px solid "+(armato?"rgba(148,163,184,0.34)":"rgba(148,163,184,0.16)"),
                 background:armato?"linear-gradient(180deg,rgba(255,255,255,0.10),rgba(255,255,255,0.04))":"rgba(255,255,255,0.03)",
                 color:armato?"#f8fafc":"rgba(226,232,240,0.45)",fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,
@@ -47566,7 +47568,7 @@ function PopScelta919({com,onScegli,player,coachName,avvNome,secondi}){
               <span data-cpm="num578" style={{width:22,height:22,borderRadius:RAD.pill,background:armato?F.col:"rgba(148,163,184,0.25)",color:"#0b1220",
                 fontSize:FS.caption,fontWeight:FW.black,display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1}}>{oi+1}</span>
               <span style={{fontSize:FS.bodyLg,paddingTop:1}}>{o.et}</span>
-              {(o.premio||o.rischio)&&_on1301&&<div data-cpm="rp259" style={{gridColumn:2,marginTop:SP.xs,fontSize:FS.caption,fontWeight:FW.medium,lineHeight:1.35,
+              {(o.premio||o.rischio)&&_on1301&&<div data-cpm="rp259" style={{gridColumn:_c1647?"1 / -1":2,marginTop:SP.xs,fontSize:FS.caption,fontWeight:FW.medium,lineHeight:1.35,
                 color:armato?"#cbd5e1":"rgba(203,213,225,0.45)",display:"flex",flexDirection:"column",gap:2}}>{/* [giro 1301] l'etichetta apre la riga e il testo le scorre accanto: tutta la larghezza al testo, la scheda sta a schermo */}
                 {o.premio&&<div><span style={{color:armato?"#86efac":"inherit",fontWeight:FW.bold}}>{"▲ Premio"}</span>{" "}{o.premio}</div>}
                 {o.rischio&&<div><span style={{color:armato?"#fca5a5":"inherit",fontWeight:FW.bold}}>{"▼ Rischio"}</span>{" "}{o.rischio}</div>}
