@@ -18992,7 +18992,7 @@ sr.current._c1272v=true;
          else if(_at9===4)O9.f=P.es1801&&!ballArcActive&&!(S9._p948&&S9._p948.k===_k9&&S9._p948.w>0.02)?O9.f+dt:0;
          else O9.f=O9.arco&&!ballArcActive?O9.f+dt:0;
          const via78=()=>O9.f>=(_at9===4?0.6:0.12);/* [giro 1978] fine del contrasto: le stesse soglie del finale */
-         let via9=O9.t<0&&O9.f>=(_at9===3&&!O9.z9?1:[0.12,0.3,1.1,0.05,0.6][_at9])&&(!_at9||(S9._a1807&&_A9===S9._a1807)||Math.hypot(_p9.x-hero.position.x,_p9.z-hero.position.z)<24);
+         let via9=O9.t<0&&O9.f>=(_at9===3&&!O9.z9?1:[0.12,0.3,1.1,0.05,0.6][_at9])&&(!_at9||(S9._a1807&&_A9===S9._a1807)||(_A9&&!_no9(2116))/* [giro 2116 PO-2343, rosso __CPM_NO_G2116, guardiano cross-lungo-2116] i 24 u valgono per la panoramica: col passaggio a nero pieno la distanza non conta. Misurato (seme 44, «Cross sul secondo palo»): gol, poi 3 s sul portiere battuto, l'eroe mai */||Math.hypot(_p9.x-hero.position.x,_p9.z-hero.position.z)<24);
          if(via9&&_A9){const now=performance.now(),fd=Math.min(900,Math.max(16,((typeof _raw708!=='undefined')?_raw708:0.05)*1000));/* durata del fotogramma vero, come nel giro 1285 */
            if(!O9.q){O9.q=now;try{if(P.onCutNeeded)P.onCutNeeded(Math.round(Math.min(1200,Math.max(340,8*fd))));S9._cutAt471=now;}catch(_e){}}
            let ag=-1,dd=0;try{const e=document.querySelector('[data-cut758]'),a=e&&e.getAnimations&&e.getAnimations()[0],g=a&&a.effect&&a.effect.getTiming();if(g&&a.currentTime!=null){ag=+a.currentTime-(+g.delay||0);dd=+g.duration||0;}}catch(_e){}
