@@ -216,9 +216,9 @@ function beniRighe759(p){const b=(p&&p.beni24)||[],C=beniCatalogo759(),own=funct
 function beneComprabile759(p,d){const b=(p&&p.beni24)||[];return !!d&&b.indexOf(d.k)<0&&(!d.req||b.indexOf(d.req)>=0)&&((p&&p.bankBalance)||0)>=d.c;}
 function beniMorale24(p){if(typeof window!=="undefined"&&window.__CPM_NO_BENI24)return 0;const b=(p&&p.beni24)||[];return BENI24.reduce(function(a,d){return a+(b.indexOf(d.k)>=0?d.mor:0);},0);}
   const _SPON_TIERS=[
-  {k:"globale",min:86,e:"🌍",n:"testimonial globale",brands:["Aurea Sportswear","Nexon Worldwide","Vela Group"],wk:8000},
-  {k:"nazionale",min:72,e:"📺",n:"spot nazionale",brands:["Banca Adria","Caffè Milleluci","Volt Energy"],wk:3000},
-  {k:"tecnico",min:55,e:"👟",n:"sponsor tecnico (scarpe)",brands:["Vortex Boots","Falco Nove","Kappa Ridge"],wk:1200},
+  {k:"globale",min:86,e:"🌍",n:"testimonial globale",brands:["Aurea Sportswear","Orizzalba Worldwide","Vela Group"],wk:8000},
+  {k:"nazionale",min:72,e:"📺",n:"spot nazionale",brands:["Banca Vallaurea","Caffè Milleluci","Ventara Energia"],wk:3000},
+  {k:"tecnico",min:55,e:"👟",n:"sponsor tecnico (scarpe)",brands:["Vortex Boots","Falco Nove","Crinale Sport"],wk:1200},
   {k:"locale",min:35,e:"🏪",n:"sponsor locale",brands:["Concessionaria Del Corso","Panificio La Torre","Ottica Vidale"],wk:400},
 ];
 const sponsorView=(p)=>{try{
@@ -1087,8 +1087,18 @@ function seasonalWeights(wk){
    della settimana nella citta' del club. Con la partita in casa le due cose coincidono per costruzione; in trasferta la
    partita si gioca sotto il cielo dell'altra citta', come prima. Guardiano impulsi-775, rosso __CPM_NO_G775. */
 function oraSettimana775(wk,ss){const h=Math.abs(hashStr("koh_"+(wk*37+ss*7+wk)));const hr=[12,14,15,15,15,17,18,20,20,21,21][h%11];return hr<19?"day":hr<21?"dusk":"night";}
+/* [giro 1913 · PO-2140] SEMI CHE CAMBIANO DAVVERO FRA LE STAGIONI, PRONTI E SPENTI (aspettano la scelta di Antonio).
+   hashStr(...+settimana+stagione) cambia solo nei bit bassi: letto %10000/10000 (meteo), >>3 (stile del mister di prima)
+   o come primo numero di seededRng (controfferta) da' lo stesso esito quasi ogni anno. Misurato (meteo-1913.mjs):
+   stesso tempo dell'anno prima 83,3% -> 12,7%, pioggia 12,2% -> 9,6%. Ogni voce si accende in VARIO1913; per le prove
+   window.__CPM_G1913="meteo,mister,contro" (o "tutto") la accende, "nessuno" le spegne tutte. */
+const VARIO1913={meteo:true,mister:true,contro:true};/* Antonio 24/12, schede: 12:38 «Sì, per tutti dalle prossime partite» (meteo + mister di prima), 12:38 «Sì, per tutti dalle prossime trattative» (controfferta) */
+function _g1913(k){const w=(typeof window!=='undefined')?window.__CPM_G1913:undefined;
+  if(typeof w==='string'){if(w==='nessuno')return false;if(w==='tutto'||w.split(',').indexOf(k)>=0)return true;}
+  return !!VARIO1913[k];}
+function _seme1913(k,h){return _g1913(k)?_mix32(h):h;}
 function meteoSede775(seedClub,venue,wk,ss,tod,neutro){
-  const seed=hashStr(((seedClub&&seedClub.id)||"x")+wk+ss);
+  const seed=_seme1913("meteo",hashStr(((seedClub&&seedClub.id)||"x")+wk+ss));
   const _clim=neutro?{}:climateWeights(venue);
   const _seas=seasonalWeights(wk);
   const pool=WEATHER_TYPES
@@ -1167,8 +1177,16 @@ function pattoProposta872(p){try{
   const cid=p.club.id||p.club.n,capo=capoCurva872(cid),N=cognome872(p.name),d=pattoDerby872(p);
   const h=hashStr((p.name||"x")+"|"+cid+"|"+sn+"|patto872");
   const k=d&&(h%3)!==0?"derby":(h%2?"resta":"curva");
-  const t=k==="derby"?"«"+N+", il "+d.name+" contro "+d.oppN+" è la nostra partita. Promettici un gol lì, alla settimana "+d.week+".»"
-    :k==="resta"?"«Leggiamo i giornali, "+N+". Promettici che resti con noi fino a fine stagione: niente valigie a gennaio.»"
+  /* [giro 2062 · PO-2289] MISURATO (carriera vera di 4 stagioni): la richiesta del derby usciva identica ogni stagione alla settimana 3;
+     nella stagione dell'addio annunciato il «resta» parlava di «valigie a gennaio». Ora quattro forme del derby (dalla stagione) e un
+     «resta» d'addio. Patto, scadenza ed effetti invariati. Rosso __CPM_NO_G2062. */
+  const _n2062=typeof window!=="undefined"&&window.__CPM_NO_G2062,_v2062=_n2062?0:((sn-1)%4),_ad2062=!_n2062&&typeof addio1514==="function"&&addio1514(p);
+  const _der2062=["«"+N+", il "+d?.name+" contro "+d?.oppN+" è la nostra partita. Promettici un gol lì, alla settimana "+d?.week+".»",
+    "«"+N+", segnati la settimana "+d?.week+": "+d?.name+" contro "+d?.oppN+". Lì un gol vale una stagione. Ce lo prometti?»",
+    "«Il "+d?.name+" non è una partita come le altre, "+N+". Contro "+d?.oppN+", alla settimana "+d?.week+", vogliamo il tuo gol. Promesso?»",
+    "«Quest'anno il "+d?.name+" lo decidi tu, "+N+". Settimana "+d?.week+", contro "+d?.oppN+": promettici che la butti dentro.»"];
+  const t=k==="derby"?_der2062[_v2062]
+    :k==="resta"?(_ad2062?"«Sappiamo che è l'ultima, "+N+". Promettici che la chiudi qui, con questa maglia, fino all'ultima giornata.»":"«Leggiamo i giornali, "+N+". Promettici che resti con noi fino a fine stagione: niente valigie a gennaio.»")
     :"«Quando si perde, i nostri vengono sotto la curva a metterci la faccia. Promettici che dopo la prossima sconfitta ci vieni.»";
   return {k,capo,cid,t,dw:d&&k==="derby"?d.week:null,dopp:d&&k==="derby"?d.opp:null,dn:d&&k==="derby"?d.name:null,doppN:d&&k==="derby"?d.oppN:null};
 }catch(_e){return null;}}
@@ -1188,11 +1206,16 @@ function pattoVerdetto872(p){try{const pt=p&&p.patto872;if(no872()||!pt||pt.stat
     return (mh.goals|0)>0?{e:"mantenuto",d:"hai segnato nel "+(pt.dn||"derby")}:{e:"tradito",d:"nel "+(pt.dn||"derby")+" non hai segnato"};}
   if(pt.k==="curva"){if(pt.r==="si")return {e:"mantenuto",d:"dopo la sconfitta sei andato sotto la curva"};if(pt.r==="no")return {e:"tradito",d:"dopo la sconfitta sei rientrato negli spogliatoi senza guardarli"};return null;}
   return null;}catch(_e){return null;}}
+/* [giro 1832 · PO-2059] il secondo patto mantenuto con la stessa curva non «comincia» i cori un'altra volta. Misurato: FC Dorset S2 W1
+   «sei rimasto fino all'ultima giornata. Da oggi il tuo nome è nei cori» e W7 «dopo la sconfitta sei andato sotto la curva. Da oggi il tuo
+   nome è nei cori»; FC Normandia S3 W1 e W5 uguale. Conta i patti mantenuti gia' scritti nel diario per lo stesso club. Rosso __CPM_NO_G1832. */
+function gia1832(p,club){try{if(typeof window!=="undefined"&&window.__CPM_NO_G1832)return false;
+  return (p.diary||[]).some(d=>d&&d.headline==="Patto mantenuto con la curva"&&String(d.body||"").indexOf("curva di "+club+".")>=0);}catch(_e){return false;}}
 function pattoApplica872(p){try{const v=pattoVerdetto872(p);if(!v)return null;const pt=p.patto872,sn=p.season||1,wk=p.week||1;
   const np={...p,patto872:{...pt,stato:v.e,ve:{s:sn,w:wk,tm:p.totalMatches|0,d:v.d}}};
   const club=(pt.cn)||"il club";
   if(v.e==="mantenuto"){np.popularity=clamp((p.popularity||20)+4,0,100);np.morale=clamp((p.morale||70)+3,0,100);
-    np.diary=capDiary([...(p.diary||[]),{season:sn,week:wk,type:"story",e:"🧣",headline:"Patto mantenuto con la curva",body:capoM872(pt.capo)+" te l'aveva chiesto e tu l'hai fatto: "+v.d+". Da oggi il tuo nome è nei cori della curva di "+club+"."}]);
+    np.diary=capDiary([...(p.diary||[]),{season:sn,week:wk,type:"story",e:"🧣",headline:"Patto mantenuto con la curva",body:capoM872(pt.capo)+" te l'aveva chiesto e tu l'hai fatto: "+v.d+". "+(gia1832(p,club)?"Il tuo nome nei cori della curva di "+club+" c'era già: stavolta lo cantano più forte.":"Da oggi il tuo nome è nei cori della curva di "+club+".")}]);
     np.log=["🧣 Patto mantenuto: "+v.d+". La curva ora canta il tuo nome.",...(p.log||[])].slice(0,60);}
   else if(v.e==="tradito"){np.popularity=clamp((p.popularity||20)-4,0,100);np.morale=clamp((p.morale||70)-3,0,100);
     np.diary=capDiary([...(p.diary||[]),{season:sn,week:wk,type:"story",e:"📢",headline:"Hai tradito il patto con la curva",body:capoM872(pt.capo)+" ti aveva chiesto una promessa: "+v.d+". La curva di "+club+" non dimentica: fischi e uno striscione contro per qualche partita."}]);
@@ -1777,7 +1800,7 @@ function chiamata912(p){try{
   return{...c,club:{...madre,isU18:false},opp,giocata};
 }catch(_e){return null;}}
 /* il mister della prima squadra (nome seedato sul club madre e la stagione: nessun campo salvato) */
-function misterPrima912(p){const m=clubMadre912(p);const k=Math.abs(hashStr("ps153|mister|"+((m&&m.id)||"x")+"|"+((p&&p.season)||1)));return{name:"Mister "+COACH_NAMES[k%COACH_NAMES.length],style:COACH_STYLES[(k>>3)%COACH_STYLES.length].style,trustMod:0};}
+function misterPrima912(p){const m=clubMadre912(p);const k=Math.abs(hashStr("ps153|mister|"+((m&&m.id)||"x")+"|"+((p&&p.season)||1)));return{name:"Mister "+COACH_NAMES[k%COACH_NAMES.length],style:COACH_STYLES[((_g1913("mister")?_mix32(k):(k>>3))>>>0)%COACH_STYLES.length].style,trustMod:0};}
 /* D13: una presenza in prima squadra nella stagione sblocca il primo contratto del club madre da OVR 62 */
 /* il dopo-partita con la prima squadra, UNO per tutti i percorsi (dal vivo: onMatchEnd · simulata: Simula/Avanza). Conti a parte in
    p.ps153 (non entrano in gol/presenze della Primavera ne' nell'Indice), ma nei totali di carriera (D3: totalMatches/Goals/Assists, che

@@ -128,10 +128,10 @@ ok(cap.peggio <= MACCHINE - 1 || (!cap.unica && cap.peggio <= MACCHINE), `${cap.
 { const vecchio = capienza('concurrency:\n  group: treno-guardiani-${{ github.ref }}\n  cancel-in-progress: true\n', tG, tT);
   ok(tT <= 4 || (!vecchio.unica && vecchio.peggio > MACCHINE), `braccio rosso interno: col gruppo per ramo del giro 317 i tetti ${tG}/${tT} farebbero ${vecchio.peggio} macchine (${vecchio.peggio > MACCHINE ? 'oltre le 20: serve la concorrenza unica' : 'nelle 20'})`); }
 /* [giro 514, PO-729] due posti fuori dal treno: deploy + custode/sveglia (treno-notte-330.yml) */
-const RISERVA514 = 2, regola514 = t => t <= MACCHINE - RISERVA514;
+const RISERVA514 = 3, regola514 = t => t <= MACCHINE - RISERVA514;
 ok(regola514(Math.max(tG, tT)), `tetto del treno ${Math.max(tG, tT)} ≤ ${MACCHINE} − ${RISERVA514}: fuori dal treno restano ${MACCHINE - Math.max(tG, tT)} macchine (deploy + custode/sveglia della notte)`);
 ok(!regola514(MACCHINE - RISERVA514 + 1) && regola514(MACCHINE - RISERVA514), `braccio rosso interno 514: col tetto ${MACCHINE - RISERVA514 + 1} resterebbe una macchina sola (cade), col tetto ${MACCHINE - RISERVA514} due (regge)`);
-ok(NO || (tG === 18 && tT === 18), `tetti dichiarati dal giro 514: treno grande ${tG}, trenino ${tT} (attesi 18/18)`);
+ok(NO || (tG === 17 && tT === 17), `tetti dichiarati dal giro 514 (giro 1325: 18 → 17, riserva 3): treno grande ${tG}, trenino ${tT} (attesi 17/17)`);
 let pianoVero = null;
 try { pianoVero = JSON.parse(execFileSync('node', ['ci-treno-308.mjs', 'piano'], { cwd: QUI, encoding: 'utf8', env: { ...process.env, CPM_TRENO_ELENCO: '', CPM_TRENO_TIPO: 'mappa', GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' }, stdio: ['ignore', 'pipe', 'ignore'] })); } catch (e) { }
 ok(!!pianoVero, 'piano della mappa intera calcolato');

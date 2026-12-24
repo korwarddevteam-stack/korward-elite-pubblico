@@ -74,7 +74,10 @@ async function braccio(nome, init) {
 }
 let ok = true;
 if (SOLO.includes('verde')) { const I = await braccio('verde', {}); if (I.length) ok = false; }
-if (SOLO.includes('rosso')) { const I = await braccio('rosso', { __CPM_NO_G701: true });
+if (SOLO.includes('rosso')) { /* [giro 1909 PO-2136] dal giro 1029 (16/12) la clip idle e' calmata in loadGLB per TUTTE le scene (_idleCalmo1029, src/11) e dal giro 1821
+     le gambe dei fermi sono composte (_gambeGiu1821, src/16): spento solo il 701 il braccio rosso non rifaceva piu' i passi sul posto del
+     giro 518 e il guardiano era rosso per il suo strumento. Il rosso ora spegne anche quei due rimedi: e' il ritiro com'era al giro 518. */
+  const I = await braccio('rosso', { __CPM_NO_G701: true, __CPM_NO_G1029P: true, __CPM_NO_G1821: true });
   const cade = { P: I.some(m => /^P /.test(m)), W: I.some(m => /^W /.test(m)), S: I.some(m => /^S arrivo: (fila|distanze)/.test(m)), T: I.some(m => /^T: tifosi/.test(m)) };
   console.log(`\nROSSO: cade su ${JSON.stringify(cade)}`); if (!(cade.P && cade.W && cade.S && cade.T)) { ok = false; console.log('  il guardiano NON vede il difetto del giro 518'); } }
 await b.close(); srv.close();

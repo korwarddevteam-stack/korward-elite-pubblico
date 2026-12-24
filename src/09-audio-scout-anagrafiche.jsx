@@ -1140,6 +1140,9 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
   const _no1555=(typeof window!=="undefined"&&window.__CPM_NO_G1555);
   const _sera1555=_no1555||((typeof playerCtx.kickoffHour==="number")&&playerCtx.kickoffHour>=18);
   const _serata=_sera1555?"serata":"giornata",_stasera=_sera1555?"stasera":"oggi";
+  /* [giro 1921 · PO-2148] la nota tattica diceva «Blocco difensivo impeccabile» su un 2-1 con un gol subito e «Partita tatticamente chiusa»
+     su un 1-1 con sei tiri dell'eroe: MISURATO in 10 partite giocate fino al fischio. Ora segue il punteggio. Rosso __CPM_NO_G1921. */
+  const _no1921=(typeof window!=="undefined"&&window.__CPM_NO_G1921);
   const starPerf=goals>=2||assists>=2||rating>=8;
   const badPerf=goals===0&&assists===0&&rating<6;
   const isDerby=(matchResult.isDerby)||false;
@@ -1215,7 +1218,7 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
       :starPerf?`SPETTACOLO! ${name} è un fenomeno: ${club} vince ${score}`
       :_ko1605?`VITTORIA FONDAMENTALE! ${club} ${score} contro ${opp}!`:`VITTORIA FONDAMENTALE! ${club} ${score} — tre punti d'oro!`)
     :drew
-    ?`Rimpianto enorme! ${cap1426(artClub1426(club,""))} non sfonda: finisce ${score} con ${opp}`
+    ?`Rimpianto enorme! ${cap1426(artClub1426(club,""))} non sfonda: finisce ${score} ${(typeof window!=="undefined"&&window.__CPM_NO_G2005)?"con "+opp:artNaz1426(opp,"con")}`/* [giro 2005] «con il Belgio», non «con Belgio» */
     :(onStreak&&streakLen>=2?`SPIRALE NEGATIVA: ${streakLen}ª senza vittoria — ${score} la condanna`
       :`ALLARME ROSSO! ${club} cade ${score} — serve una scossa`);
 
@@ -1254,7 +1257,8 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
   // Tactical note
   const tactNote=won
     ?(goals>0?`Il pressing alto ha soffocato ${opp}. ${name} ha sfruttato ogni spazio.`
-      :`Blocco difensivo impeccabile. Il contropiede ha fatto la differenza.`)
+      :(as>0&&!_no1921)?`Vittoria con qualche sofferenza dietro: il ${score} basta per portarla a casa.`:`Blocco difensivo impeccabile. Il contropiede ha fatto la differenza.`)
+    :(drew&&hs>0&&!_no1921)?`Botta e risposta: nessuna delle due squadre è riuscita a tenere il vantaggio.`
     :drew?`Partita tatticamente chiusa. Entrambe le squadre hanno preferito non rischiare.`
     :`${opp} ha sfruttato le transizioni rapide. ${cap1426(artClub1426(club,""))} ha sofferto in fase difensiva.`;
 
@@ -1807,6 +1811,11 @@ function spogliatoio871(p){try{
   return{cl:p.club.id/* [giro 878] il club dello scontro: a gennaio la cessione vale solo li' */,a:S[0].nome,ra:S[0].ruolo,ya:S[0].anni,b:S[1].nome,rb:S[1].ruolo,yb:S[1].anni,tema:temi[h%temi.length]};}catch(_e){return null;}}
 /* chi esce sconfitto dallo scontro (per il pezzo 2: a gennaio puo' chiedere la cessione). Deriva SOLO da dati salvati (d + scelte):
    hai preso posizione E hai parlato davanti a tutti → vince chi hai sostenuto; altrimenti il mister decide per anzianita' (vince a). */
+/* [giro 1833 · PO-2060] «non ti saluta più come prima» detto di un compagno col quale il legame e' alto. Misurato (FC Dorset S3):
+   W9 «Hai scelto Conor Pearce e Conor Pearce ha vinto. Peter Campbell non ti saluta più come prima», W10 «Legame 75% con Peter Campbell».
+   Il legame vero (teammates[].bond) decide la frase: da 60 in su il perdente con te non ce l'ha. Nessun numero cambia. Rosso __CPM_NO_G1833. */
+function amico1833(p,nome){try{if(typeof window!=="undefined"&&window.__CPM_NO_G1833)return false;
+  const t=(p&&p.teammates||[]).find(x=>x&&x.name===nome);return !!t&&(t.bond||0)>=60;}catch(_e){return false;}}
 function perdente871(d,ch){try{if(!d||!ch||ch.length<3)return null;const side=ch[0]==="a"||ch[0]==="b"?ch[0]:null;
   const vince=(side&&ch[2]==="parlo")?side:"a";return vince==="a"?d.b:d.a;}catch(_e){return null;}}
 /* [giro 878 · PO-1004 «Lo spogliatoio diviso», pezzo 2] A GENNAIO IL SENATORE SCONFITTO CHIEDE LA CESSIONE E LASCIA IL CLUB.
