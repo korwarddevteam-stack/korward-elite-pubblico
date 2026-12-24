@@ -1895,7 +1895,7 @@
     "intervallo-1986": "node intervallo-1986.mjs && FL=__CPM_NO_G1986 node intervallo-1986.mjs && FL=__CPM_NO_G1986B node intervallo-1986.mjs",
     "sovra-1987": "node sovra-1987.mjs && FL=__CPM_NO_G1987 node sovra-1987.mjs",
     "maxischermo-1988": "node maxischermo-1988.mjs && FL=__CPM_NO_G1988 node maxischermo-1988.mjs",
-    "gol-1989": "node gol-1989.mjs && FL=__CPM_NO_G1989 node gol-1989.mjs",
+    "gol-1989": "node gol-1989.mjs && FL=__CPM_NO_G1989 node gol-1989.mjs && FL=__CPM_NO_G1989B node gol-1989.mjs",
     "cronaca-2003": "node cronaca-2003.mjs",
     "fine-2002": "node fine-2002.mjs",
     "saluto-1881": "node saluto-1881.mjs",

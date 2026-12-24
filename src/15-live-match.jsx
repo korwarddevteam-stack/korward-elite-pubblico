@@ -2273,7 +2273,7 @@ function Sovra1987({d}){const fermo=riduciScossa909();const t=d.team||{};const c
         :<div data-cpm="sovra1987-cambio" style={{flex:"0 0 auto",fontSize:FS.bodyLg,fontWeight:900,lineHeight:1,color:d.k==="entra"?TINTE.verde:TINTE.rosso}}>{d.k==="entra"?"▲":"▼"}</div>}
       <div style={{minWidth:0,textAlign:d.dx?"right":"left"}}>
         <div style={{color:"#ffffff",fontSize:FS.bodyLg,fontWeight:800,letterSpacing:.5,textTransform:"uppercase",lineHeight:1.1,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{d.nome||"—"}</div>
-        <div style={{color:TINTE.sec,fontSize:FS.small,fontWeight:700,letterSpacing:1,lineHeight:1.2,whiteSpace:"nowrap"}}>{K.et}{d.k==="gol"&&d.punti?" · "+d.punti:""} · {d.min|0}'</div>
+        <div style={{color:TINTE.sec,fontSize:FS.small,fontWeight:700,letterSpacing:1,lineHeight:1.2,whiteSpace:"nowrap"}}>{K.et}{d.k==="gol"&&d.punti&&(typeof window!=='undefined'&&window.__CPM_NO_G1989B)?" · "+d.punti:""}{/* [giro 1989b, criterio di Antonio 24/12 «troppa accozaglia»] il risultato sta gia' nella barra sopra: la linguetta del gol dice solo GOL e il minuto. Rosso __CPM_NO_G1989B */} · {d.min|0}'</div>
       </div>
     </div>
   </div>);}
