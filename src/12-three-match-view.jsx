@@ -10252,6 +10252,18 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             for(let _k=0;_k<10;_k++){const _a295=_avv223(ball.position.x,ball.position.z,ballArcTgtX,ballArcTgtZ,_cu295,awayGkMesh.position.x,_gz295);if(!(_a295.lat<1e8))break;_gz295+=_s295*(_L295-_a295.lat);}
             awayGkMesh.position.z=_gz295;}catch(_eL295){}}
           /* [giro 410 PO-676, rosso __CPM_NO_G410] il testo dice «tuffo» («si distende», «in volo»: _tuffoTesto23 decide il gesto, giro 23) ma il tiro gli arriva addosso: MISURATO su gi90 (testa, testo «si distende») tuffo con il pallone a 0-0,42 u di lato, cioe' un portiere che si butta a terra davanti a un pallone centrale (lo porta li' il ramo 119: da meno di 2 u l'arco finisce sul suo corpo). Qui, dopo tutti i ritocchi dell'arco e prima del punto di passaggio; il rigore ha il suo regime e resta fuori. Testo e gesto restano quelli; e' il pallone a passargli di lato (2,6 u dal portiere, dal lato del tiro, nello specchio), dove un tuffo e' vero. */if(awayGkMesh&&ballArcActive&&P.hlSuccess===false&&!P.hlDef&&(P.hlOutcomeKind==="saved"||P.hlOutcomeKind==="save")&&(t==="shot"||t==="header"||t==="freekick")&&ballArcTgtX>ball.position.x&&_tuffoTesto23(P)&&!(typeof window!=='undefined'&&window.__CPM_NO_G410)){const _gz410=awayGkMesh.position.z,_d410=ballArcTgtZ-_gz410;if(Math.abs(_d410)<2.6){let _sg410=_d410>=0?1:-1;if(Math.abs(_gz410+_sg410*2.6)>3.3)_sg410=-_sg410;ballArcTgtZ=clamp(_gz410+_sg410*2.6,-3.3,3.3);}}
+          /* [giro 1680 PO-1907 «le parate dei portieri le vedo sempre un po' irreali e sbilenche». Rosso __CPM_NO_G1680, guardiano mani-parata-1680]
+             IL TUFFO PARA CON LE MANI. MISURATO (25 parate filmate da vicino, corpi accesi, passo fisso): in 9 tuffi su 9 al momento del contatto le
+             mani stavano a 0,86-2,25 u dal pallone, che rimbalzava sul bacino o sulle ginocchia. Tre cause: (1) il tuffo portava il BACINO sul punto
+             del pallone, quindi le braccia distese finivano un metro oltre; (2) la clip, montata sulla direzione dello sguardo, stendeva il corpo
+             verso il campo e non lungo la porta; (3) l'arco finiva 0,45 u DIETRO il portiere e il lato si leggeva dove la retta tagliava il suo piano:
+             sui tiri quasi paralleli alla porta quel punto sta a metri dalla fine del volo (gi8: tuffo a z 8, fuori dai pali, pallone parato a z 1,8).
+             Qui: sulla parata l'arco finisce davanti alle mani (0,5 u prima del suo piano), quindi lato e distanza si leggono dove il pallone arriva;
+             il corpo si ferma un braccio prima (driver del tuffo), la clip si gira di lato e nell'ultimo tratto le mani vanno sul pallone (IK dopo la
+             posa, blocco MANI1680). Esito, durata e bersaglio di lato restano quelli decisi. Solo coi corpi accesi. */
+          if(awayGkMesh){awayGkMesh._m1680=null;if(awayGkMesh._glbDriven&&ballArcActive&&!P.hlDef&&P.hlSuccess===false&&(P.hlOutcomeKind==="saved"||P.hlOutcomeKind==="save")&&(t==="shot"||t==="header"||t==="penalty"||t==="freekick")&&!(typeof window!=='undefined'&&window.__CPM_NO_G1680)){
+            const _gx80=awayGkMesh.position.x,_sx80=ball.position.x,_sz80=ball.position.z;if(ballArcTgtX>_gx80-0.5&&_sx80<_gx80-1.5)ballArcTgtX=_gx80-0.5;
+            awayGkMesh._m1680={k:sr.current._actSitKey403,fi:clamp(Math.atan2(_sx80-_gx80,_sz80-awayGkMesh.position.z)+Math.PI/2,-0.3,0.3),y0:null,c:null,ct:0};}}
           let _zp229=ballArcTgtZ;if(awayGkMesh){const _gx=awayGkMesh.position.x,_sx=ball.position.x,_sz=ball.position.z;if(ballArcTgtX>_gx&&_sx<_gx&&(ballArcTgtX-_sx)>0.5)_zp229=_sz+(ballArcTgtZ-_sz)*((_gx-_sx)/(ballArcTgtX-_sx));}
           /* [giro 223] sul tiro a giro SBAGLIATO il punto di passaggio conta la pancia (7.231), come gia' parata e gol (PO-252/5): misurato
              (portiere-223) curled gi3/gi17/gi84 fuori, portiere FERMO col pallone che gli passa a 0,6-3,1 u perche' la stima lineare lo dava lontano. */
@@ -13227,7 +13239,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(typeof window!=='undefined'&&window.__CPM_PROV1238&&(_CPM_TEST||_SIT_TEST)&&oppMesh===awayGkMesh&&oppMesh._p1238!==(sr.current._dive603||0)){oppMesh._p1238=(sr.current._dive603||0);
               const _pz38=(oppMesh._divePz!=null?oppMesh._divePz:oppMesh.position.z),_tz38=(oppMesh._diveToZ!=null?oppMesh._diveToZ:_pz38+oppDiveDir*5);oppMesh._diveToZ=2*_pz38-_tz38;oppDiveDir*=-1;}
             if(oppMesh._diveYaw!=null)oppMesh.rotation.y=oppMesh._diveYaw;
-            const _dpz=(oppMesh._divePz||0),_dtz=(oppMesh._diveToZ!=null?oppMesh._diveToZ:_dpz+oppDiveDir*5);
+            const _dpz=(oppMesh._divePz||0);let _dtz=(oppMesh._diveToZ!=null?oppMesh._diveToZ:_dpz+oppDiveDir*5);
+            {const _M=oppMesh._m1680;if(_M&&_M.k===sr.current._actSitKey403){const _d80=_dtz-_dpz;_dtz=_dpz+Math.sign(_d80)*Math.max(Math.min(Math.abs(_d80),0.15),Math.abs(_d80)-1.2);}}/* [giro 1680] il corpo si ferma un braccio prima: sul pallone ci vanno le mani */
             /* [giro 719 PO-949, solo sonde: window.__CPM_REC719] TESTIMONE DEL LATO DEL TUFFO. Per ogni tuffo eseguito (identita' = _dive603,
                scritta dal filtro anti-raffica 7.603 sul primo fotogramma accettato) annota il sito che l'ha armato (ultima voce nuova di
                __CPM_GK799, che vuole __CPM_REC), il lato della clip (oppDiveDir), partenza e bersaglio in z, e il pallone nel fotogramma in cui
@@ -17773,6 +17786,11 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
              gia' a terra: da fuori, il pallone entra dove il portiere era. Ora, per il portiere che reagisce (tuffo o riflesso), lo spostamento laterale
              del bacino rispetto al primo fotogramma del gesto si toglie dalla radice: il corpo visibile sta dove lo mette il gioco (una guida sola),
              e la quota, le braccia e il volo restano quelli della clip. Solo in z (il portiere guarda lungo x: il suo lato e' la z). */
+          /* [giro 1680] disfa l'IK delle mani del fotogramma prima; nel tuffo il corpo si gira perche' la clip si stenda lungo la porta (misurato sulle due clip:
+             la sinistra parte 0,55 rad verso il campo, la destra 0,2), partendo dal suo orientamento e finendo prima dell'arrivo */
+          if(_a._ik1680){_dis1025(_a.visualRoot||_a.root);_a._ik1680=0;}
+          {const _M=_a._isGk&&_a.proc===oppMesh&&oppMesh&&oppActType==='gk_dive'&&oppMesh._m1680;if(_M&&_M.k===sr.current._actSitKey403){if(_M.y0==null)_M.y0=_a.root.rotation.y;
+            const _yt=-Math.PI/2+_M.fi+(oppDiveDir>=0?0.55:-0.2),_dy=Math.atan2(Math.sin(_yt-_M.y0),Math.cos(_yt-_M.y0)),_q=clamp((oppMesh._ext465||0)/0.7,0,1);_a.root.rotation.y=_M.y0+_dy*_q*_q*(3-2*_q);}}
           if(_a._isGk&&_a.proc===oppMesh&&oppMesh&&(oppActType==='gk_dive'||oppActType==='gk_block')&&!(typeof window!=='undefined'&&window.__CPM_NO_G410)){try{const _vr410=_a.visualRoot||_a.root;const _hb410=_a._hips73||(_a._hips73=_findBone904(_vr410,/^pelvis$|Hips$/i));
             if(_hb410){const _w410=(sr.current._w410||(sr.current._w410=new THREE.Vector3()));_a.root.updateMatrixWorld(true);_hb410.getWorldPosition(_w410);const _dz410=_w410.z-_a.root.position.z;
               const _dx1200=_w410.x-_a.root.position.x;
@@ -18338,7 +18356,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                  Ora il volo scrubba [0, 1,5 s] (disteso all'arrivo); all'arrivo la clip riparte in tempo
                  reale da 1,5 s e fa da sola la terra (fino a 2,3) e il rialzarsi (fino a 2,9): _diveDur si
                  allunga di conseguenza, e la clip finita non si rimonta (_fin855). */
-              const _NO855=(typeof window!=='undefined'&&window.__CPM_NO855);const _landT855=_NO855?_ld9:Math.min((typeof window!=='undefined'&&window.__CPM_NO_G410)?1.5:1.1,_ld9*0.98);/* [giro 410 PO-676, rosso __CPM_NO_G410] MISURATO (misura-410, 12 tuffi su 12): al contatto la clip stava a 1,41-1,50 s, cioe' col corpo GIA' A TERRA (bacino a quota 0,17; la clip e' in volo da 0,8 a 1,25 s): il portiere arrivava giu' 0,04-0,20 s prima del pallone. Ora il volo del pallone scrubba [0; 1,1 s]: al contatto il portiere e' in volo con le braccia distese, lo stacco (0,8 s) cade al 66% del volo, e tocca terra DOPO il pallone. */
+              const _NO855=(typeof window!=='undefined'&&window.__CPM_NO855);const _m80=oppMesh._m1680&&oppMesh._m1680.k===sr.current._actSitKey403;const _landT855=_NO855?_ld9:Math.min((typeof window!=='undefined'&&window.__CPM_NO_G410)?1.5:(_m80?clamp(1.26-0.19*(oppMesh._diveBallY!=null?oppMesh._diveBallY:0.9),0.92,1.2):1.1),_ld9*0.98);/* (sul tuffo del giro 1680 l'attimo della clip dipende dalla quota del pallone: alto = braccia ancora in salita, raso = quasi a terra) *//* [giro 410 PO-676, rosso __CPM_NO_G410] MISURATO (misura-410, 12 tuffi su 12): al contatto la clip stava a 1,41-1,50 s, cioe' col corpo GIA' A TERRA (bacino a quota 0,17; la clip e' in volo da 0,8 a 1,25 s): il portiere arrivava giu' 0,04-0,20 s prima del pallone. Ora il volo del pallone scrubba [0; 1,1 s]: al contatto il portiere e' in volo con le braccia distese, lo stacco (0,8 s) cade al 66% del volo, e tocca terra DOPO il pallone. */
               const _arrivato855=(oppMesh._ext465||0)>=0.999||(!ballArcActive&&(oppMesh._ext465||0)>=0.5);/* [v4] arco morto a meta' volo (chiusura del gol) = arrivato */
               if(_NO855||(oppMesh._arr855==null&&!_arrivato855)){_a._gAct.paused=true;_a._gAct.time=Math.min(_ld9*0.98,_landT855*Math.max(0,oppMesh._ext465));}
               else{if(oppMesh._arr855==null){oppMesh._arr855=+oppActT;oppMesh._diveDur=Math.max(oppMesh._diveDur||0,(+oppActT)+(_ld9-_landT855)-0.10);_a._gAct.paused=false;_a._gAct.setEffectiveTimeScale(1);_a._gAct.time=Math.max(_a._gAct.time||0,_landT855);}
@@ -19425,6 +19443,18 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           if(!mv)break;}
         for(const a of _L96){a.root.position.x=a._sx96;a.root.position.z=a._sz96;}
       }}catch(_e96s){}
+      /* MANI1680 [giro 1680 PO-1907] le mani vanno sul pallone nell'ultimo quarto del volo, lo accompagnano un istante e tornano alla clip in 0,35 s.
+         Dopo la posizione finale dei corpi; si disfa in testa al fotogramma dopo. Il polso sta a 0,2 u dal centro del pallone, dalla parte della spalla. */
+      try{const _g=awayGkMesh,_M=_g&&_g._m1680;if(_M&&_M.k===sr.current._actSitKey403&&P.matchPhase==='hl_result'&&oppMesh===_g&&oppActType==='gk_dive'){
+        const _a=(glbAvatars||[]).find(a=>a&&a.proc===_g),_r=_a&&(_a.visualRoot||_a.root);if(_r&&_a._gName==='dive'){_a.root.updateMatrixWorld(true);
+          if(!_M.c&&!ballArcActive&&(_g._ext465||0)>0.5){_M.c=(_M.u||ball.position).clone();if(_a._hips73)_M.p=_a._hips73.getWorldPosition(new THREE.Vector3());}
+          if(ballArcActive){(_M.u||(_M.u=new THREE.Vector3())).copy(ball.position);}
+          let _w=0;const _t=_M.t80||(_M.t80=new THREE.Vector3());
+          if(!_M.c){const _u=ballArcActive&&ballArcDur>0?clamp(ballArcT/ballArcDur,0,1):0;const _q=clamp((_u-0.72)/0.24,0,1);_w=_q*_q*(3-2*_q);_t.set(ballArcTgtX,ballArcTgtY!=null?ballArcTgtY:ball.position.y,ballArcTgtZ);}/* vanno dove il pallone ARRIVA: inseguendolo in volo le braccia si piegavano all'indietro */
+          else{_M.ct+=aDt;const _q=clamp(1-(_M.ct-0.05)/0.35,0,1);_w=_q*_q*(3-2*_q);_t.copy(_M.c);if(_M.p&&_a._hips73){_a._hips73.getWorldPosition(_M.u);_t.add(_M.u).sub(_M.p);}}
+          if(_w>0.01){let n=0;for(const l of ['l','r']){const B=_braccio1025(_r,l);if(!B)continue;const _s=B.U.getWorldPosition(new THREE.Vector3()).sub(_t).normalize();
+              const _g80=_t.clone().addScaledVector(_s,0.2);_g80.y+=(l==='l')===(oppDiveDir<0)?0.09:-0.09;_clav1031(B,_g80,_w);if(_ik1025(B,_g80,_w))n++;}
+            _a._ik1680=n;}}}}catch(_e1680){}
       /* [giro 1281 PO-1508 — STACCO SULL'AREA DOPO IL TUO CROSS, rosso __CPM_NO_G1281] Dopo un cross riuscito dell'eroe la regia restava
          dietro di lui e la conclusione del compagno (testa, parata) si vedeva minuscola in cima allo schermo. Decisione di regia (22/12):
          UNO stacco netto quando il pallone e' partito (oltre 5 u dall'eroe), camera sulla retta del cross 16 u prima del punto di
