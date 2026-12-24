@@ -121,5 +121,6 @@ for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
     stag++; if (stag >= STAG) break; await page.evaluate(() => window.__CPM_CAREER.startNewSeason()); await sleep(1200); await page.evaluate(() => window.__CPM_CAREER.dismiss()); }
   if (String(r).startsWith('error')) { console.log('ERR', r); break; }
 }
+if (process.env.SAVE_END) fs.writeFileSync(process.env.SAVE_END, JSON.stringify(await page.evaluate(() => window.__CPM_CAREER.snapshot())));/* [giro 1916] SAVE_END: la carriera a fine corsa */
 if (process.env.TOUT) { const T = await page.evaluate(() => window.__T1426S || null); fs.writeFileSync(process.env.TOUT, JSON.stringify(T)); }/* [giro 1426] testi composti registrati (pagina di lib/testi-1426.mjs) */
 out.end(); console.log('errori', errors.length ? errors.join('|') : 0); await browser.close(); srv.close();
