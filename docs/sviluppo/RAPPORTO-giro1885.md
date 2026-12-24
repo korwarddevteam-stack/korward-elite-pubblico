@@ -161,3 +161,13 @@ Sull'occasione resta la regola del giro 1022F. Rosso `__CPM_NO_G1892`.
 Su main 2e358214, con il giro 1855 dell'altro thread, il pallone arriva sul difensore a 0,55-0,65 di quota e il piede lo tocca a 0,15-0,6 u in 9 scene su 10, quindi non l'ho toccato. Sul mio ramo prima di quel giro arrivava a 1,2-1,7 di quota. Il caso che resta, gi113 scelta 1 con il difensore a 6 u di lato, l'ho mandato a quel thread.
 
 `misura-1887`: le ossa dei piedi si cercano di nuovo se il corpo non era disegnato al primo fotogramma, perché prima su 7 corpi su 10 il campo pd restava vuoto.
+
+## Giro 1893 · PO-2120 — il compagno che passa nella costruzione dell'azione calcia
+
+**Difetto (misurato).** Nella costruzione dell'azione (beat pass/give/through/cross di un compagno, src/12 esecutore tlSeg) il pallone partiva dai piedi del compagno senza nessun gesto: sul banco (113:1, 18:2, 150:2, 162:1, esito fail, tiro murato) nei fotogrammi prima dell'arco dell'eroe nessun corpo non eroe aveva un gesto montato. L'unico gesto del build-up era la finta (gambe585).
+
+**Correzione.** Mezzo secondo prima della partenza (fine del beat precedente) il compagno che passa chiede la clip «pass» (`_mateFx`) e `_p1893` tiene la clip sulla fase del contatto (36% della clip del pacchetto, 0,458 s, misurato sul corpo in campo: il piede che calcia e' piu' veloce fra 0,14 e 0,20 s), come il calcio del giro 1887. Se il beat del compagno e' il primo, la clip parte gia' sul contatto. Gli esiti non cambiano.
+
+**Misura.** Piede-pallone minimo con la clip montata: 0,10 / 0,11 / 0,09 u (113:1, 18:2, 162:1); col rosso nessun gesto (0 fotogrammi). Su 150:2 il passaggio cade dentro uno stacco nero.
+
+**Guardiano.** `npm run passaggio-1893` (verde + rosso `__CPM_NO_G1893`). Verdi: gate 14/14 (fingerprint 00001505), stop-1891, piede-pallone-1887, ricevente-1284, frozen-mate.

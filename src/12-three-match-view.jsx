@@ -14285,6 +14285,20 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                solo che il tragitto e' continuo. */
             if(sr.current._tlBi387!==bi){sr.current._tlBi387=bi;
               try{sr.current._tlFrom387=[ball.position.x/1+50,ball.position.z/0.68+50];}catch(_e87){sr.current._tlFrom387=null;}}
+            /* [giro 1893 · PO-2120 — rosso __CPM_NO_G1893] IL COMPAGNO CHE PASSA NEL BUILD-UP CALCIA. Misurato (misura-1887 sul banco
+               113:1, 18:2, 150:2, 162:1): nei beat pass/give/through/cross di un compagno il pallone gli partiva dai piedi senza
+               nessun gesto (lista dei gesti vuota), in corsa o fermo. Ora chi passa monta la clip «pass» con l'anticipo giusto:
+               mezzo secondo prima della partenza (fine del beat precedente) si arma la richiesta, e il blocco dei gesti tiene la
+               clip sulla fase del contatto (_p1893.rem = tempo che manca alla partenza), come il calcio del giro 1887. */
+            if(tlMap&&!(typeof window!=='undefined'&&window.__CPM_NO_G1893)){const S93=sr.current;
+              const _pz93=g=>g&&(g.kind==='pass'||g.kind==='give'||g.kind==='through'||g.kind==='cross')&&typeof g.fromId==='string'&&g.fromId!=='HERO'&&tlMap[g.fromId];
+              const _rs93=Math.max(0,acc+sg.dur-tlT),_nx93=(bi+1<tlBuildN)?tlSeg[bi+1]:null;let _i93=-1,_r93=0;
+              if(_pz93(_nx93)&&_rs93<=0.5){_i93=bi+1;_r93=_rs93;}else if(_pz93(sg)&&p<0.5){_i93=bi;_r93=0;}
+              const _q93=S93._p1893;
+              if(_q93&&_q93.k===P.hlSitKey){if(_q93.i===bi)_q93.rem=0;else if(_q93.i===bi+1)_q93.rem=_rs93;}
+              if(_i93>=0&&!(_q93&&_q93.k===P.hlSitKey&&_q93.i===_i93)){const _m93=tlMap[tlSeg[_i93].fromId];
+                if(_m93&&_m93!==hero){S93._mateFx={mesh:_m93,name:'pass',t:_r93+0.75};S93._p1893={m:_m93,k:P.hlSitKey,i:_i93,rem:_r93};
+                  if(typeof window!=='undefined'&&window.__CPM_G1893){try{window.__CPM_G1893.push({k:String(P.hlSitKey),i:_i93,kind:tlSeg[_i93].kind,rem:+_r93.toFixed(3)});}catch(_e){}}}}}
             /* ⚠️ [7.395.0] LA CONTINUITA' VALE ANCHE PER IL PRIMO BEAT — e la storia di questa riga va
                raccontata intera, perche' e' cambiata due volte sulla base di misure.
                Il 7.387 l'aveva NEGATA al primo beat con due argomenti: (a) il riposizionamento d'apertura
@@ -20498,6 +20512,11 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               const _ts87=+_a._gAct.getEffectiveTimeScale()||1,_kc87=((_a._gAct.getClip()||{}).duration||0.46)*0.5;
               if(!P87.via)_a._gAct.time=clamp(_kc87-Math.max(0,P87.rem)*_ts87,0,_kc87);else{_a._gAct.time=Math.max(+_a._gAct.time||0,_kc87-aDt*_ts87);P87.fatto=1;}
               if(typeof window!=='undefined'&&window.__CPM_P1887)window.__CPM_P1887.push({k:String(P87.k),via:P87.via,rem:+(+P87.rem).toFixed(3),t:+(+_a._gAct.time).toFixed(3)});}catch(_e1887){}}}
+            {const P93=sr.current._p1893;if(_ai!==0&&P93&&_a.proc===P93.m&&P93.k===(propsRef.current&&propsRef.current.hlSitKey)&&_a._gName&&_a._gName.split('~')[0]==='pass'&&_a._gAct&&!P93.fatto&&!(typeof window!=='undefined'&&window.__CPM_NO_G1893)){try{
+              /* [giro 1893] la clip «pass» del pacchetto (0,458 s) tocca il pallone al 36%: misurata sul corpo in campo, il piede che calcia e' piu' veloce fra 0,14 e 0,20 s */
+              const _ts93=+_a._gAct.getEffectiveTimeScale()||1,_kc93=((_a._gAct.getClip()||{}).duration||0.458)*0.36;
+              if(P93.rem>0)_a._gAct.time=clamp(_kc93-P93.rem*_ts93,0,_kc93);else{_a._gAct.time=Math.max(+_a._gAct.time||0,_kc93-aDt*_ts93);P93.fatto=1;}
+              if(typeof window!=='undefined'&&window.__CPM_G1893)window.__CPM_G1893.push({k:String(P93.k),i:P93.i,rem:+(+P93.rem).toFixed(3),t:+(+_a._gAct.time).toFixed(3)});}catch(_e1893){}}}
             if(_ai!==0&&sr.current._capLift137&&_a.proc===sr.current._capLift137&&_a._gName==='lift'&&_a._gAct){const _ld=_a._gAct.getClip().duration||1;_a._gAct.paused=true;_a._gAct.time=Math.min((_a._gAct.time||0)+aDt*1.4,_ld*0.45);}/* [giro 47 · PO-002] il CAPITANO tiene la coppa al cielo: stesso congelamento all'apice dell'eroe (45%), solo mentre la cerimonia glielo chiede */
             if(_esu577(_a._gName)&&_a._gAct){const _ld577=_a._gAct.getClip().duration||1;_a._gAct.paused=true;_a._gAct.time=Math.min((_a._gAct.time||0)+aDt,_ld577-0.02);if((_a._gName==='togli868'||_a._gName==='indossa868')&&sr.current._m868&&sr.current._m868.u868!=null)_a._gAct.time=Math.min(_ld577-0.02,_ld577*sr.current._m868.u868);/* [scambio vero] togliersi/infilarsi la maglia dura quanto la sua fase */if(typeof window!=='undefined'&&window.__CPM_G577W&&(_CPM_TEST||_SIT_TEST)){try{const W=window.__CPM_G577W,k=((propsRef.current&&propsRef.current.ceremony)?'cer:':'')+(_ai===0?'eroe:':'comp:')+_a._gName;W[k]=(W[k]|0)+1;}catch(_e){}}}/* [giro 577] la clip nostra si suona una volta e TIENE l'ultima posa finche' l'esultanza la chiede (_tieni577): il mixer la rilascerebbe in fondo e la ri-armerebbe */
             if(_ai!==0&&_a._gName==='lift'&&_a._gAct&&sr.current._mateFx&&sr.current._mateFx.c1995&&sr.current._mateFx.mesh===_a.proc&&!(typeof window!=='undefined'&&window.__CPM_NO_G1995)){const _ld=_a._gAct.getClip().duration||1;_a._gAct.paused=true;_a._gAct.time=Math.min((_a._gAct.time||0)+aDt,_ld*0.45);if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_G1995=(window.__CPM_G1995||0)+1;}/* [giro 1995] il marcatore compagno tiene le braccia al cielo (apice al 45%, come l'eroe) */
