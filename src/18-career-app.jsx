@@ -591,6 +591,51 @@ function RiepilogoCorsa1243({fn,titolo,clubCol}){const r=fn.rec1243||{};const sq
 const _on1248=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1248);
 const _t1248=()=>_on1248()?{minHeight:44,padding:"10px 14px"}:{};
 const _u1248=()=>_on1248()?{minHeight:44,border:"1px solid "+TH.cardBorder,borderRadius:RAD.md,color:TH.muted,fontSize:FS.small,fontWeight:FW.semibold,fontFamily:"inherit"}:{};
+/* [giro 1939 · PO-2166, scelta di Antonio 24/12 14:14 «Barra Gioca fissa in basso»] con «Da decidere» aperto, a 360x640 col testo
+   grande, il tasto principale della Home (Gioca / Vivi la settimana, data-cpm="avanza23") finiva sotto la piega. L'ordine della Home
+   resta quello: quando nessun tasto principale e' a vista sopra la barra di navigazione, sopra le strisce compare una barra sottile con
+   lo stesso comando (stesso handler, stessa etichetta); sparisce appena il tasto torna sullo schermo. Solo col telefono (con la barra
+   laterale non serve), mai sopra una finestra aperta e mai sopra il fondo di una scelta aperta. Testimone window.__CPM_B1939, rosso __CPM_NO_G1939. */
+function BarraGioca1939({cs,onGo}){
+  const [vis,setVis]=useState(false);
+  const ref=useRef(null),altaRef=useRef(0);
+  useEffect(()=>{
+    if(typeof window==="undefined"||window.__CPM_NO_G1939)return;
+    let raf=0;
+    const calc=()=>{raf=0;try{
+      const nav=document.querySelector(".cpm-nav-bar");
+      if(!nav){setVis(false);return;}
+      const H=window.innerHeight||0,nr=nav.getBoundingClientRect();
+      if(nr.height>H*0.6){setVis(false);window.__CPM_B1939={vis:false,perche:"laterale"};return;}
+      const mia=ref.current?ref.current.getBoundingClientRect().height:0;
+      const sot=nav.querySelector(".cpm-nav-strisce")||nav.querySelector(".cpm-nav-tabs");
+      const cima=sot?sot.getBoundingClientRect().top:nr.top+(mia||0);/* la cima di cio' che sta sotto la barra: la barra stessa non conta come spazio libero */
+      const tt=[...document.querySelectorAll('.cpm-scroll [data-cpm="avanza23"]')];
+      const avista=tt.some(b=>{const r=b.getBoundingClientRect();return r.height>0&&r.top>=0&&r.bottom<=cima+1;});/* a vista = tutto il tasto sopra le strisce: un tasto tagliato lo copre la barra intera */
+      /* una scelta aperta di «Da decidere» viene prima: la barra non ne copre il fondo (giro 1253: la scelta aperta sta tutta a schermo) */
+      if(mia>0)altaRef.current=mia;/* l'altezza vera, ricordata: col testo grande la barra e' piu' alta di 58 e una stima corta la farebbe comparire e sparire */
+      const ap=document.querySelector("[data-dec1253-corpo]"),ar=ap&&ap.getBoundingClientRect(),alta=Math.max(altaRef.current,58)+4;
+      const copre=!!(ar&&ar.height>0&&ar.bottom>cima-alta&&ar.top<cima);
+      const v=tt.length>0&&!avista&&!copre&&!(typeof modaleAperto256==="function"&&modaleAperto256());
+      setVis(v);window.__CPM_B1939={vis:v,tasti:tt.length,avista,copre};
+    }catch(_e){}};
+    const pianifica=()=>{if(!raf)raf=requestAnimationFrame(calc);};
+    const sc=document.querySelector(".cpm-scroll");
+    if(sc)sc.addEventListener("scroll",pianifica,{passive:true});
+    window.addEventListener("resize",pianifica);
+    const iv=setInterval(pianifica,400);
+    pianifica();
+    return()=>{if(sc)sc.removeEventListener("scroll",pianifica);window.removeEventListener("resize",pianifica);clearInterval(iv);if(raf)cancelAnimationFrame(raf);};
+  },[]);
+  if(!vis||!cs)return null;
+  return(<div ref={ref} data-cpm="barra1939" style={{padding:"6px 10px",background:TINTE.bg,borderTop:"1px solid "+TH.cardBorder}}>
+    <style>{'.cpm-root:has([data-cpm="barra1939"]) .cpm-scroll{padding-bottom:calc(192px + env(safe-area-inset-bottom,0px))!important;}'}</style>
+    <button data-cpm="gioca1939" onClick={cs.disabled?undefined:onGo} disabled={cs.disabled} className={cs.disabled?"":"cpm-press"}
+      style={{width:"100%",minHeight:44,borderRadius:RAD.md,border:"none",background:cs.disabled?TH.track:TINTE.testo,color:cs.disabled?TH.faint:TINTE.bg,cursor:cs.disabled?"not-allowed":"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"4px 12px",fontFamily:"inherit"}}>
+      <span data-tronca263="" title={String(cs.label||"")} style={{...fsTV(FS.body,FW.black),letterSpacing:"0.05em",textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%"}}>{cs.label}</span>
+    </button>
+  </div>);
+}
 function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLang,onNewGamePlusCB,onExitToMenu}){
   React.useEffect(()=>{try{if(typeof prepara233==='function')prepara233('partita');}catch(_e){}},[]);/* [giro 233 PO-453] entrando nella carriera (non all'apertura del menu) si chiedono i corpi della partita, con la pillola d'avanzamento: arrivano prima della prima scena 3D */
   const L=LOCALE[lang]||LOCALE.IT;
@@ -16149,6 +16194,7 @@ const getThisWeekMatchday=()=>{
       {/* 5.50.8: DONAZIONE su TUTTI i tab — striscia persistente sopra la barra di navigazione (link esterno, nessuna ricompensa in-app) */}
       {/* [giro 1232 · PO-1459] col carattere di SISTEMA al 130% (non la scelta «testo grande» del gioco) a 360 px «☕ Sostieni il prog…»: le due voci vanno a capo sempre; a 100% entrano su una riga e nulla cambia. Rosso __CPM_NO_G1232 */}
       {/* [7.999.49 parte A] le due strisce (sostegno + idee) coprivano ~75 px sopra la navigazione: ora una riga sola, due voci affiancate. Rosso __CPM_NO_STRISCE49 */}
+      {tab==="dashboard"&&<BarraGioca1939 cs={getContinuaState()} onGo={()=>handleContinua()}/>}{/* [giro 1939 · PO-2166] tasto principale a vista anche con «Da decidere» lungo */}
       {!hideStrips&&!(typeof window!=="undefined"&&window.__CPM_NO_STRISCE49)&&(<div className="cpm-nav-strisce" style={{display:"flex",borderTop:"1px solid "+TH.cardBorder,background:TH.surface2}}>
         {donazioneVisibile260()&&<button onClick={openDonation} title="Sostieni lo sviluppo di Korward Elite" className="cpm-t40" style={{flex:"1 1 0",minWidth:0,padding:(_tocco292()||!window.__CPM_NO_G1160P)?(window.__CPM_NO_G1433?"13px 6px":"6px 6px"):"5px 6px",minHeight:window.__CPM_NO_G1433?undefined:40/* [giro 1433 · PO-1660] col testo grande «Sostieni il progetto» va su due righe e coi 13 px sopra e sotto la striscia saliva a 72 px (barre + schede 155 px su 640): ora margine 6 e altezza minima 40 (a schermo i 45 px di prima, a testo normale), la striscia resta dov'e' e col testo grande scende a ~55. Rosso __CPM_NO_G1433 */,border:"none",background:"transparent",color:TH.brandText,cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,whiteSpace:((_g234()&&testoGrande234())||_g1232s())?"normal":"nowrap",lineHeight:((_g234()&&testoGrande234())||_g1232s())?1.2:undefined}}><span ref={(el)=>adatta1575(el,12)} style={{display:"block",overflow:"hidden",textOverflow:"ellipsis"}}>☕ Sostieni il progetto</span></button>}{/* [giro 97 PO-299 D16] il taglio «…» passa allo span: sul bottone tagliava anche l'area di tocco allargata */}
         <button data-cpm="segnala1573" onClick={apriSegnala1573} title={_g1573()?"Segnala un problema o proponi un'idea":"Invia idee e feedback allo sviluppatore"} className="cpm-t40" style={{flex:"1 1 0",minWidth:0,padding:(_tocco292()||!window.__CPM_NO_G1160P)?(window.__CPM_NO_G1433?"13px 6px":"6px 6px"):"5px 6px",minHeight:window.__CPM_NO_G1433?undefined:40/* [giro 1433 · PO-1660] col testo grande «Sostieni il progetto» va su due righe e coi 13 px sopra e sotto la striscia saliva a 72 px (barre + schede 155 px su 640): ora margine 6 e altezza minima 40 (a schermo i 45 px di prima, a testo normale), la striscia resta dov'e' e col testo grande scende a ~55. Rosso __CPM_NO_G1433 */,border:"none",borderLeft:donazioneVisibile260()?"1px solid "+TH.cardBorder:"none"/* [giro 260] da solo nella riga (app), niente filo a sinistra · [giro 370] di nuovo in coppia anche nell'app: il filo torna; senza filo solo col rosso __CPM_NO_G370 */,background:"transparent",color:TH.text,cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,whiteSpace:((_g234()&&testoGrande234())||_g1232s())?"normal":"nowrap",lineHeight:((_g234()&&testoGrande234())||_g1232s())?1.2:undefined}}><span ref={(el)=>adatta1575(el,12)} style={{display:"block",overflow:"hidden",textOverflow:"ellipsis"}}>{_g1573()?"🛠️ Problemi e idee":"💡 Idee e feedback"}</span></button>
