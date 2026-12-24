@@ -5176,7 +5176,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
     /* [giro 1750] coppa e piatto cesellati, coi riflessi; le forme sopra restano come sagoma per presa e trespolo */
     try{const _e1750=riflessi1750('stadio',true);if(_e1750){const vecchi=_spin429.children.slice(),or=()=>metallo1750({env:_e1750,colore:ORO1750,forza:FORZA1750.parata,met:0.7,emi:0xb07a10});
       if(_t1711){vecchi.forEach(o=>_spin429.remove(o));/* [giro 1711] niente sagoma: la presa legge i manici veri */
-        if(euroWin)_spin429.add(coppa1750({tipo:'int',presa:_MAN1711.int,mat:or(),env:_e1750,srgb:true,nastri:[homeHex,awayHex]}));else{const c=piatto1750({mat:or(),srgb:true});c.position.y=0.14;_spin429.add(c);}vecchi.length=0;}
+        if(euroWin)_spin429.add(coppa1750({tipo:'int',presa:_MAN1711.int,mat:or(),env:_e1750,srgb:true,nastri:[homeHex,awayHex]}));else{const m=or();m.color.set(0xffb42e);m.envMapIntensity=1.6;/* il disco e' tutto rivolto al cielo chiaro: con l'oro delle coppe usciva crema */const c=piatto1750({mat:m,srgb:true});c.position.y=0.14;_spin429.add(c);}vecchi.length=0;}
       else if(euroWin){const c=coppa1750({tipo:'int',mat:or(),env:_e1750,srgb:true,nastri:[homeHex,awayHex]});c.scale.setScalar(1.1);c.position.y=0.225-0.11;_spin429.add(c);}
       else{const c=piatto1750({mat:or(),srgb:true});c.scale.setScalar(1.28);c.rotation.x=0.4;c.position.y=0.95;_spin429.add(c);}
       sagoma1750(vecchi);}}catch(_e){try{console.warn('[CPM-1750]',_e&&_e.message);}catch(_ee){}}
