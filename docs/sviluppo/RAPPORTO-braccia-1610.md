@@ -133,6 +133,21 @@ Il capitano, data la coppa, restava 0,8 s con le braccia tese e vuote.
 
 `cerimonie-192` era rosso dopo il giro 1711 per la misura (leggeva il piede della coppa e, sul pullman, il punto d'ancora invece delle mani): ora legge la presa dei manici e le mani dopo la presa; verde, soglie invariate.
 
+## Giro 1714 · PO-1941: finale vinta ai rigori, la coppa non si stacca dalle mani
+
+Provata la finale del Mondiale vera: serie di rigori giocata, poi la premiazione, a passi di 1/30 s.
+- **Presa.** Mentre il capitano alzava la coppa sopra le spalle le dita lasciavano i manici per 6 fotogrammi (0,2 s, coppa circa 10 cm sopra le mani). Causa: il freno del 1713 rallentava omero e gomito nel cambio di impugnatura. Ora si raccorda la presa: il palmo resta sul manico e intorno a quel punto girano mano, gomito, dita e spalla, per 0,35 s (`_cambio1714`, src/12). Fotogrammi senza dita: 0; braccio piu' veloce 28 gradi per fotogramma.
+- **Avversari spaiati.** Dopo i rigori restavano in quadro, soli in mezzo al campo, il portiere avversario e un suo compagno. Nella premiazione con la coppa non si disegnano piu'.
+- **Finale persa ai rigori:** nessuna scena in campo, si passa al risultato («2° posto»): niente da correggere.
+- **Coppa internazionale** (coppe europee, Mondiale, Europeo: stessa scena): 12 s misurati, nessuno scatto.
+- Guardiano `npm run presa-coppa-1714`, rosso `__CPM_NO_G1714` (6 fotogrammi a vuoto). Foto `presa-1714-prima-dopo.jpg`.
+
+## Giro 1715 · PO-1942: con la coppa in alto le spalle non si allargano; nuca in panchina
+
+- **Spalle.** Alzando il trofeo le spalle dell'eroe erano 2,63 volte le anche, contro 2,34-2,41 nelle altre scene. Due cause: la clavicola puntava quasi tutta di lato, e la presa si disfaceva DOPO la clip e la regola delle spalle, che a clip ferma prendeva per posa della clip la spalla gia' spostata. Ora la spalla va su e indietro e la presa si disfa in testa al fotogramma: 2,39 in due prove. Rosso `__CPM_NO_G1715`. Foto `spalle-1715-prima-dopo.jpg`.
+- **Nuca in panchina.** Nessun difetto del corpo: il controllo mescolava i fotogrammi da fermo (nuca -0,004) con quelli di corsa (fino a +0,018, busto inclinato). `spalle-146` ora giudica il primo secondo, da fermo, campionato piu' fitto; soglie invariate. L'ingresso 3D dalla panchina dal giro 1564 non si vede piu' in partita: il banco lo riaccende per misurare il corpo.
+- `spalle-146`: verde senza rilievi, i due rossi cadono.
+
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
