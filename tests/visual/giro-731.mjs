@@ -35,10 +35,10 @@ ok(!/git (tag|push|commit)\b|gh release|refs\/tags/.test(codice), 'nessun tag, c
 
 console.log('\n== B. posti ==');
 const LIM = G.MACCHINE_671 - G.RISERVA_671;
-ok(G.posti731(0) === 14 && G.posti731(4) === 14 && G.posti731(8) === 10 && G.posti731(18) === 0, `posti della seconda corsa con 0/4/8/18 occupate: ${[0, 4, 8, 18].map(G.posti731).join('/')} (attesi 14/14/10/0)`);
+ok(G.posti731(0) === 14 && G.posti731(4) === 13 && G.posti731(8) === 9 && G.posti731(18) === 0, `posti della seconda corsa con 0/4/8/18 occupate: ${[0, 4, 8, 18].map(G.posti731).join('/')} (attesi 14/13/9/0, riserva 3)`);
 const rim = { path: G.WF_GIRO, titolo: `${G.RUN_NAME_RIM_731} (ondata 1) sviluppo/x`, jobs: [{ status: 'in_progress' }] };
 ok(G.occupate671([rim]) === G.TETTO_RIM_731, `una seconda corsa in giro conta ${G.occupate671([rim])} macchine (attese ${G.TETTO_RIM_731})`);
-ok(G.posti671(G.occupate671([rim])) === 4, `con la seconda corsa in giro un trenino di giro trova ${G.posti671(G.occupate671([rim]))} posti (attesi 4)`);
+ok(G.posti671(G.occupate671([rim])) === 3, `con la seconda corsa in giro un trenino di giro trova ${G.posti671(G.occupate671([rim]))} posti (attesi 3, riserva 3)`);
 let peggio = 0;
 for (const treno of [false, true]) for (let n = 0; n <= 6; n++) {
   const altri = treno ? [{ path: G.WF_TRENO, jobs: [{ status: 'in_progress' }] }] : [];

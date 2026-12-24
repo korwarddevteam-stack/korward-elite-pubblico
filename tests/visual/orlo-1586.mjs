@@ -4,11 +4,12 @@
    maglia e pantaloncini pesano su ossa diverse). Premiazione forzata (coppa, corpi accesi). Per 6 compagni: camera davanti al corpo, un
    disegno coi colori-UV della maglia; nella fascia dei 12% piu' bassi della maglia (sopra l'orlo mediano) si contano i pixel dei PANTALONCINI
    (dipinti di verde pieno nello stesso disegno). Verde: media <= 0,6% e nessun compagno oltre l'1,2% (misurato 0,16% / 0,38%). Rosso FL=__CPM_NO_G1586:
-   media >= 1,5% (misurato 2,73%). FOTO=<file> salva le foto. */
+   media >= 1,5% (misurato 2,73%). [giro 1990] Coi modelli di oggi il difetto non torna nemmeno spegnendo il giro 1586 (0,00% su 6 compagni, anche con
+   tutti gli interruttori dal 1500 in su): il braccio rosso lo provoca, allarga e alza i pantaloncini di 4 cm. Prova che la misura vede, non che il 1586 serva ancora. FOTO=<file> salva le foto. */
 import fs from 'fs';
 import { PNG } from 'pngjs';
 import { startServer, launchBrowser, apriPartita780, sleep } from './lib/harness.mjs';
-const FLAG = (process.env.FL || '').split(',').filter(Boolean), ROSSO = FLAG.includes('__CPM_NO_G1586');
+const FLAG = (process.env.FL || '').split(',').filter(Boolean), ROSSO = FLAG.includes('__CPM_NO_G1586'); if (ROSSO && !FLAG.includes('__CPM_NO_G1740')) FLAG.push('__CPM_NO_G1740');/* giro 1325: il giro 1740 toglie pelle e stoffa coperte e risolve lo stesso difetto: il rosso spegne anche quello */
 const srv = await startServer(); const b = await launchBrowser();
 const prepara = p => p.addInitScript(f => { window.__CPM_GLB = true; window.__CPM_CER_HOLD = 1; const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv); const O = T.WebGLRenderer; const N = function (o) { const rr = new O(o); const r0 = rr.render.bind(rr); rr.render = (sc, cam) => { if (sc && sc.isScene && cam && cam.isPerspectiveCamera) { window.__RR = rr; window.__SC = sc; } return r0(sc, cam); }; return rr; }; N.prototype = O.prototype; T.WebGLRenderer = N; }, 5); for (const k of f) window[k] = 1; }, FLAG);
 const { page } = await apriPartita780(b, srv.address().port, { skipLoadAll: true, name: 'Orlo1586' }, { pagina: { viewport: { width: 412, height: 915 } }, prepara });
@@ -19,6 +20,7 @@ await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(false))
 await page.evaluate((k) => window.__CPM_FORCE_CEREMONY({ kind: k, name: k === 'int' ? 'KORWARD CHAMPIONS CUP' : k === 'league' ? "CAMPIONI D'ITALIA" : 'COPPA NAZIONALE' }), process.env.CPM_KIND || 'cup')/* CPM_KIND: cup | int | league */;
 { const t0 = Date.now(); while (Date.now() - t0 < 150000) { const ok = await page.evaluate(() => { const A = window.__CPM_AV1029 && window.__CPM_AV1029(); return !!A && A.filter(a => a && a.proc && !a.proc._isHero && a._gName).length >= 4 && !!window.__RR; }); if (ok) break; await sleep(1000); } }
 await sleep(3000);
+if (ROSSO) await page.evaluate(() => { const fatte = new Set(); window.__SC.traverse(m => { if (!m.isMesh || !m.geometry || !m.material || m.material.name !== 'HyperShorts' || fatte.has(m.geometry)) return; const g = m.geometry, p = g.attributes.position; fatte.add(g); for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, z); if (r > 0.02) p.setXYZ(i, x * (1 + 0.04 / r), y + 0.04, z * (1 + 0.04 / r)); } p.needsUpdate = true; if (p.data) p.data.needsUpdate = true; }); });
 const res = await page.evaluate(() => {
   const T = window.THREE, A = window.__CPM_AV1029(), rr = window.__RR, sc = window.__SC, out = [];
   const vis = x => { for (let y = x; y; y = y.parent) if (!y.visible) return false; return true; };
@@ -56,5 +58,5 @@ if (process.env.FOTO && res.length) fs.writeFileSync(process.env.FOTO + '.json',
 const media = res.length ? res.reduce((p, r) => p + r.punte, 0) / res.length : 0, peggio = Math.max(0, ...res.map(r => r.punte));
 console.log(`compagni guardati ${res.length} · media ${(media * 100).toFixed(2)}% · peggiore ${(peggio * 100).toFixed(2)}%`);
 if (res.length < 3) { console.log('❌ NON GIUDICATO: meno di 3 compagni guardati'); process.exit(1); }
-if (ROSSO) { const ok = media >= 0.015; console.log(ok ? '✅ ROSSO come atteso: senza il 1586 i pantaloncini bucano l\'orlo' : '❌ il rosso non riproduce'); process.exit(ok ? 0 : 1); }
+if (ROSSO) { const ok = media >= 0.015; console.log(ok ? '✅ ROSSO come atteso: i pantaloncini allargati bucano l\'orlo' : '❌ il rosso non riproduce'); process.exit(ok ? 0 : 1); }
 const ok = media <= 0.006 && peggio <= 0.012; console.log(ok ? '✅ PASS orlo-1586' : '❌ FAIL orlo-1586'); process.exit(ok ? 0 : 1);

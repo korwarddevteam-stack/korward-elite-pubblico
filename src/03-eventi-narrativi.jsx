@@ -308,15 +308,15 @@ const SPOGLIATOIO_MOMENTS=[
     {txt:'«Lo so. Sono pronto.»',ef:{morale:7,coachTrust:3},bond:6},
     {txt:'«Ci penserò durante il riscaldamento.»',ef:{morale:2},bond:2},
   ]},
-  {id:"sm_mentor_advice",txt:'{nome} ti ferma in sala video: «Hai visto come si muove il loro terzino? Aspettalo così.»',archetype:"mentore",choices:[
+  {id:"sm_mentor_advice",txt:'{nome} ti ferma in sala video: «Hai visto come si muove il loro terzino? Aspettalo così.»',alt:['{nome} ti prende da parte dopo la rifinitura: «Quando il loro centrale sale, attacca lo spazio alle sue spalle.»','{nome} ti mostra un video sul telefono: «Guarda dove si apre lo spazio quando il loro centrocampo si stringe.»'],/* [giro 1983] varianti dello stesso momento: si alternano, le scelte e gli effetti restano */archetype:"mentore",choices:[
     {txt:'«Ottima osservazione. Ci lavoro.»',ef:{form:5,coachTrust:4},bond:7},
     {txt:'«Ci penso io, grazie.»',ef:{form:1},bond:1},
   ]},
-  {id:"sm_friend_joke",txt:'{nome} ti scrive alle 23: «Domani vinciamo. Ho sognato il tuo gol.»',archetype:"amico",choices:[
+  {id:"sm_friend_joke",txt:'{nome} ti scrive alle 23: «Domani vinciamo. Ho sognato il tuo gol.»',alt:['{nome} ti manda un vocale a mezzanotte: «Questa settimana tocca a te. Me lo sento.»','{nome} ti scrive tardi: «Ho già pronta l\'esultanza per il tuo gol.»'],/* [giro 1983] varianti dello stesso momento: si alternano, le scelte e gli effetti restano */archetype:"amico",choices:[
     {txt:'«Perfetto, ci conto sul serio.»',ef:{morale:9,fatigue:-4},bond:8},
     {txt:'«Dormi. Ci vediamo domani.»',ef:{morale:3},bond:3},
   ]},
-  {id:"sm_rival_tension",txt:'{nome} si allena un\'ora in più dopo la sessione. Ti fissa prima di andarsene.',archetype:"conflittuale",choices:[
+  {id:"sm_rival_tension",txt:'{nome} si allena un\'ora in più dopo la sessione. Ti fissa prima di andarsene.',alt:['{nome} resta in campo a tirare in porta quando gli altri sono già sotto la doccia. Ogni tanto si gira a guardarti.','A fine allenamento {nome} chiede al preparatore altri scatti. Lo dice ad alta voce, guardando verso di te.'],/* [giro 1983] varianti dello stesso momento: si alternano, le scelte e gli effetti restano */archetype:"conflittuale",choices:[
     {txt:'Resti anche tu. Mezzo giro extra.',ef:{form:7,fatigue:8},bond:5},
     {txt:'Sorridi e torni negli spogliatoi.',ef:{morale:3,fatigue:-4},bond:1},
   ]},
@@ -1568,15 +1568,32 @@ const _LUNGO1481=[
   "🏋️ Palestra differenziata e fisioterapia, due volte al giorno. Il lavoro è lungo: mancano {n}.",
   "💧 Piscina, cyclette e terapie. Il fisio segna i progressi su un quaderno: mancano {n}.",
   "🧠 Il recupero è anche testa: rivedi le partite dalla tribuna e lavori con lo staff. Mancano {n}.",
+  /* [giro 2064 · PO-2291] MISURATO (carriera vera, infortunio di 14 settimane): le tre frasi tornavano 4 volte ciascuna, a turno.
+     Altre quattro forme dello stesso passo, stessi effetti; rosso __CPM_NO_G2064 = le tre di prima. */
+  "🦵 Esercizi di forza col preparatore, sempre senza carico. È lavoro lento e noioso, ma va fatto: mancano {n}.",
+  "🩺 Controllo dal medico: il decorso è quello previsto. Nessuna scorciatoia, mancano {n}.",
+  "📺 Guardi la squadra dalla tribuna, poi di nuovo in palestra. I compagni passano a salutarti: mancano {n}.",
+  "🏊 Corsa in acqua e mobilità, un giorno dopo l'altro. Il fisio ti fa vedere i progressi: mancano {n}.",
 ];
-function rehab1481(type,wk,orig){const R=INJURY_REHAB,base=(R[type]&&R[type][wk])||null;
+/* [giro 2058 · PO-2285, coordinatore 24/12 «eventi fuori dal campo su tre stagioni»] MISURATO (carriera vera di 3 stagioni): la stessa
+   contusione dava sempre «Crioterapia, ghiaccio e bendaggio…» e lo stesso stiramento «Corsetta leggera sul campo col preparatore…»
+   (3 volte ciascuna). Ora ogni passo dei tre infortuni piu' frequenti ha altre forme, scelte dalla settimana in cui cade: stessi effetti,
+   stessi tempi. Rosso __CPM_NO_G2058. */
+const ALT_REHAB2058={
+  contusione:{1:["🧊 Ghiaccio e riposo, poi un massaggio dal fisio. «Botta brutta, ma niente di serio: torni presto in gruppo.»","🧊 Il medico tasta la zona e sorride: solo una contusione. Qualche giorno di terapie e si riparte.","🧊 Bendaggio, crioterapia e una notte tranquilla. Il fisio non è preoccupato: «Tra pochi giorni sei con gli altri.»"]},
+  stiramento:{2:["🏥 Ecografia e prime terapie sul muscolo. Fa ancora male, ma lo staff è fiducioso: un'altra settimana e si valuta.","⚡ Tecar e massaggi decontratturanti. Il fastidio cala piano: il fisio vuole un'altra settimana di prudenza."],1:["🏃 Primi scatti leggeri a bordo campo col preparatore: il muscolo risponde bene. Ci sei quasi.","🏃 Allunghi e cambi di passo senza dolore. Il preparatore annuisce: «Settimana prossima sei a disposizione.»","✅ Lavoro col pallone, a ritmo basso. La gamba tiene, il mister ti guarda dalla tribuna: stai tornando."]},
+  distorsione:{2:["🚴 Bici e piscina, la caviglia si sgonfia giorno dopo giorno. Il fisio è contento dei progressi."],1:["✅ Il dottore muove la caviglia in tutte le direzioni: nessun dolore. «Domani torni in gruppo.»"]},
+};
+function rehab1481(type,wk,orig,sem){const R=INJURY_REHAB;let base=(R[type]&&R[type][wk])||null;
+  const _alt=(!(typeof window!=='undefined'&&window.__CPM_NO_G2058)&&base&&ALT_REHAB2058[type]&&ALT_REHAB2058[type][wk])||null;
+  if(_alt&&sem!=null){const L=[base.txt].concat(_alt);base={...base,txt:L[Math.abs(sem|0)%L.length]};}
   const _w=typeof window!=='undefined'?window:{};if(_w.__CPM_NO_G1481)return base||R._fallback;
   const sett=n=>(typeof quanti1426==="function")?quanti1426(n,"settimana","settimane"):(n+(n===1?" settimana":" settimane"));
   const keys=Object.keys(R[type]||{}).map(Number).filter(k=>k>0);const M=keys.length?Math.max(...keys):0;
   const o=Math.max(orig|0,wk|0);const meta=(typeof INJURY_TYPES_META!=='undefined'&&INJURY_TYPES_META[type])||{label:"Infortunio",icon:"🩹"};
   if(o>M){
     if(wk===o)return{txt:"🩻 Gli esami parlano chiaro: "+meta.label.toLowerCase()+", "+sett(o)+" di stop. Il dottore non gira intorno alle cose: «Ci vuole pazienza, un passo alla volta.»",ef:{fatigue:-4,morale:-8},icon:"🩻"};
-    if(wk>M)return{txt:_LUNGO1481[wk%_LUNGO1481.length].replace("{n}",sett(wk)),ef:{fatigue:-6},icon:"🏋️"};
+    if(wk>M){const _L2064=(typeof window!=="undefined"&&window.__CPM_NO_G2064)?_LUNGO1481.slice(0,3):_LUNGO1481;return{txt:_L2064[wk%_L2064.length].replace("{n}",sett(wk)),ef:{fatigue:-6},icon:"🏋️"};}
     if(wk===M&&base)return{...base,txt:"🩺 Il dottore rivede gli esami: il peggio è alle spalle. Ora "+sett(M)+" per tornare in gruppo, con i tempi del campo."};
   }
   if(base)return base;

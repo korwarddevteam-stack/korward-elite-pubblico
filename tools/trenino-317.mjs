@@ -105,7 +105,7 @@ export function scriptChePrendono(file, scripts) {
 /** [giro 328] parete attesa di un elenco: stesso taglio in parti di ci-treno-308 piano() (obiettivo OBIETTIVO_514 s, il piu' lungo nella parte
  *  piu' leggera, parti in piu' finche' una parte con piu' d'un guardiano sfora) e `tetto` macchine che prendono le parti in ordine.
  *  Durate da docs/governo/DURATE-GUARDIANI.json (300 s se manca). E' un CONFRONTO fra due piani, non l'orologio del runner. */
-export const TETTI_328 = { trenino: 18, grande: 18 };/* [giro 329, decisione PO 22/11 19:40] trenino 4 → 15. [giro 514, PO-729] 15 → 18: 20 macchine meno 2 (deploy + custode/sveglia) */
+export const TETTI_328 = { trenino: 17, grande: 17 };/* [giro 329, decisione PO 22/11 19:40] trenino 4 → 15. [giro 514, PO-729] 15 → 18: 20 macchine meno 2 (deploy + custode/sveglia) */
 /** [giro 514, PO-729] OBIETTIVO DI UNA PARTE (secondi attesi): unica sorgente per ci-treno-308 piano(), pareteAttesa e mappa-stretta-328.
  *  Era 4200 (~70 min). Simulato sulle durate vere del treno 46856538154 (449 guardiani, 2320 min di guardiani, costo fisso 101 s a parte):
  *  con 18 macchine 70 min → mediana 162 min a parete, 35 min → 149 (p90 180 → 160); sotto i 35 si guadagnano 3 min col doppio delle

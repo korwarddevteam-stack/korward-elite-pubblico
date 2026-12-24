@@ -18,7 +18,7 @@ function gradiente(png, y0, y1, x0, x1) {
   return +(s / n).toFixed(2);
 }
 async function braccio(rosso, tiri) {
-  const { ctx, page, err, ok } = await apriRitiro(b, srv.address().port, { __CPM_GLB: true, __CPM_TOD: 'day', __CPM_NO_G1797: true, ...(rosso ? { __CPM_NO_G1774: 1 } : {}) }, { viewport: { width: 384, height: 758 } });
+  const { ctx, page, err, ok } = await apriRitiro(b, srv.address().port, { __CPM_GLB: true, __CPM_TOD: 'day', __CPM_NO_G1797: true, __CPM_NO_G1911: true,/* [giro 1911] paesaggio fisso «collina»: la stagione 6 del salvataggio e' Pineta Alta, quasi solo abeti, e (A) conta le chiome delle latifoglie */ ...(rosso ? { __CPM_NO_G1774: 1 } : {}) }, { viewport: { width: 384, height: 758 } });
   const s = await attendiPronta(page);
   await page.waitForFunction(() => { const v = window.__CPM_VELO1029; return !v || v.rivelate >= v.velate; }, null, { timeout: 30000 }).catch(() => {});
   await page.evaluate(() => { const W = window.__W1774 = { n: 0 }; const r = window.__R1182; if (!r) return; const Or = r.render.bind(r); r.render = function (sc, c) { W.n++; if (sc && sc.isScene) W.sc = sc; const x = Or(sc, c); W.calls = r.info.render.calls; return x; }; });
