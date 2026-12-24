@@ -43,11 +43,11 @@ jobs:
       - name: Sonda pura
         working-directory: tests/visual
         run: |
-          CPM_PARTITE="${{ inputs.partite || '5' }}" CPM_MAX_S=6000 node memoria-pura-1650.mjs 2>&1 | tee ../../pura.log
+          CPM_VERBOSO=1 CPM_PARTITE="${{ inputs.partite || '5' }}" CPM_MAX_S=6000 node memoria-pura-1650.mjs 2>&1 | tee ../../pura.log
       - name: Riepilogo
         if: always()
         run: |
-          { echo "### Memoria pura"; cat versione.txt; grep -aE "^(RIS|PARTITA|TABELLA|[0-9]+ \||ERRORI|ESITO|PAGEERROR|CONSOLE-ERROR)" pura.log | cut -c1-300 | head -60 | sed 's/^/    /'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "### Memoria pura"; cat versione.txt; grep -aE "^(RIS|BTN|COPERTO|PARTITA|TABELLA|[0-9]+ \||ERRORI|ESITO|PAGEERROR|CONSOLE-ERROR)" pura.log | cut -c1-300 | tail -70 | sed 's/^/    /'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
