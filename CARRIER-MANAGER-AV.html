@@ -82554,7 +82554,7 @@ const getThisWeekMatchday=()=>{
     const out=[];
     const R=p.rival;
     /* — il rivale parla di te (numeri di stagione VERI, suoi e tuoi) — */
-    if(R&&R.name&&seen.indexOf("rivalTalk")<0){
+    if(R&&R.name&&seen.indexOf("rivalTalk")<0&&((typeof window!=="undefined"&&window.__CPM_NO_G1830)||!(R.club&&p.club&&((R.club.id&&R.club.id===p.club.id)||(R.club.n&&R.club.n===(p.club.n||p.club.name)))))){/* [giro 1830] da compagni il rivale non «parla di te» in conferenza */
       /* [7.285.0] i due numeri devono venire dalla STESSA finestra: a inizio stagione non c'è ancora una
          stagione di cui parlare, e allora si cita la CARRIERA (che è confrontabile in qualunque settimana). */
       const mg=(typeof leagueGoalsOf==="function")?leagueGoalsOf(p):(p.goals||0);
@@ -82862,9 +82862,15 @@ const getThisWeekMatchday=()=>{
                    {l:"Penso solo alla squadra",c:"squadra",fx:(q)=>({teamChemistry:clamp((q.teamChemistry||60)+4,0,100)})}]};},
         (p,S)=>{const g=(typeof leagueGoalsOf==="function")?leagueGoalsOf(p):(p.goals||0);const av=g>=S.rv.g;
           /* [giro 1789 · PO-2016] «Sei davanti · 21 a 21: sei tu davanti» — MISURATO (carriera vera, S4 W28): a pari gol non sei davanti. Rosso window.__CPM_NO_G1789 */
-          return{t:av?((g===S.rv.g&&!(typeof window!=="undefined"&&window.__CPM_NO_G1789))?"Appaiati":"Sei davanti"):"Ti hanno superato",
+          /* [giro 1828 · PO-2055] «Ti hanno superato · Marko Nielsen è a 17, tu a 8» — MISURATO (carriera vera, Argentina/FC Sardo S4 e
+             Brasile/FC Modenese S3): alla prima puntata eri gia' dietro (8 contro 13, 8 contro 10), nessuno ti ha superato. Il conto della prima
+             puntata (settimana S.w) si rifa' dai gol di campionato fino a quella settimana e dal rivale a quella settimana. Rosso __CPM_NO_G1828. */
+          let _dietro1828=false;if(!av&&!(typeof window!=="undefined"&&window.__CPM_NO_G1828)){try{const _w1=S.w||18,_c1=(typeof _scOf==="function")?_scOf(p):null;
+            const _g1=(_c1?(_c1.lg||0):0)+(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.national&&(m.season||(p.season||1))===(p.season||1)&&(m.week||0)<=_w1).reduce((s2,m)=>s2+(m.goals||0),0);
+            const _r1=rivale1483({...p,week:_w1});_dietro1828=!!_r1&&_r1.n===S.rv.n&&_g1<(_r1.g||0);}catch(_e){}}
+          return{t:av?((g===S.rv.g&&!(typeof window!=="undefined"&&window.__CPM_NO_G1789))?"Appaiati":"Sei davanti"):(_dietro1828?"Ancora dietro":"Ti hanno superato"),
           d:av?`${g} a ${S.rv.g}: ${(g===S.rv.g&&!(typeof window!=="undefined"&&window.__CPM_NO_G1789))?"l'hai raggiunto, e adesso lo sanno tutti":"sei tu davanti, e adesso lo sanno tutti"}. ${S.ch[0]==="punto"?"Averlo detto in pubblico ti mette addosso una pressione in più.":"Non l'hai mai dichiarato, ma il conto lo tieni anche tu."}`
-             :`${S.rv.n} è a ${S.rv.g}, tu a ${g}. ${S.ch[0]==="punto"?"L'avevi detto che puntavi al titolo: adesso ogni gara a secco pesa doppio.":"Hai sempre detto che contava la squadra — e proprio per questo nessuno ti sta col fiato sul collo."}`,
+             :`${S.rv.n} è a ${S.rv.g}, tu a ${g}${_dietro1828?": il distacco non l'hai ancora chiuso":""}. ${S.ch[0]==="punto"?"L'avevi detto che puntavi al titolo: adesso ogni gara a secco pesa doppio.":"Hai sempre detto che contava la squadra — e proprio per questo nessuno ti sta col fiato sul collo."}`,
           choices:[{l:"Tiro anch'io da posizioni impossibili",c:"forzo",fx:(q)=>({morale:clamp((q.morale||70)+2,0,100),teamChemistry:clamp((q.teamChemistry||60)-3,0,100)})},
                    {l:"Continuo a giocare come so",c:"lucido",fx:(q)=>({form:clamp((q.form||60)+3,0,100)})}]};},
         (p,S)=>{const g=(typeof leagueGoalsOf==="function")?leagueGoalsOf(p):(p.goals||0);const av=g>=S.rv.g;const pulito=S.ch[1]==="lucido";
@@ -84664,7 +84670,7 @@ const getThisWeekMatchday=()=>{
           const goalGain=rivalSeasonGoals(p,{full:true});/* [7.285.0] era rng(7,20): un dado slegato dal rivale e da cio' che il giocatore aveva letto per tutta la stagione */
           const newOvr=clamp(r.ovr+(r.age<25?rng(0,2):r.age>30?rng(-2,0):rng(-1,1)),52,93);
           const lc=getLeagueClubs(p).filter(c=>c.id!==p.club?.id&&c.n!==p.club?.n&&c.id!==r.club?.id);
-          const changesClub=Math.random()<0.22&&lc.length>0;
+          const changesClub=Math.random()<0.22&&lc.length>0&&((typeof window!=="undefined"&&window.__CPM_NO_G1830)||(r.rinn1830||0)!==(p.season||1));/* [giro 1830] ha rinnovato «e non si muove»: resta */
           const newClub=changesClub?pick(lc.slice(0,Math.min(8,lc.length))):r.club;
           // Sprint 30 BF1: performance-based relationship evolution
           let newRelationship=r.relationship||"sconosciuto";
@@ -84949,7 +84955,14 @@ const getThisWeekMatchday=()=>{
         updP={...updP,...extras};
       }
       // Sprint 23 — Rival NPC events (20% chance, pro only)
-      if(!p.injured&&(p.proStatus||"u18")==="pro"&&p.rival&&Math.random()<0.20){
+      /* [giro 1830 · PO-2057] LE NOTIZIE DEL RIVALE STANNO AI FATTI. MISURATO (carriera vera, Francia/FC Genova → FC Rossoneri a gennaio, cioe'
+         nel club del rivale): per tutta la S3 Alessandro Müller era tuo COMPAGNO e arrivavano «il tuo rivale parla di te», «rinnova con FC
+         Rossoneri fino alla S.5, dice che non si muove» (e a fine stagione cambiava club), «potrebbe trasferirsi, forse diventera' un tuo
+         compagno?». Ora: da compagni niente notizie del rivale; «supera la tua quota gol» solo se e' vero; la prima convocazione in nazionale
+         una volta sola; chi ha rinnovato «e non si muove» non cambia club a fine stagione. Rosso __CPM_NO_G1830. */
+      const _no1830=typeof window!=="undefined"&&!!window.__CPM_NO_G1830;
+      const _comp1830=!_no1830&&p.rival&&p.club&&p.rival.club&&((p.rival.club.id&&p.rival.club.id===p.club.id)||(p.rival.club.n&&p.rival.club.n===(p.club.n||p.club.name)));
+      if(!p.injured&&(p.proStatus||"u18")==="pro"&&p.rival&&!_comp1830&&Math.random()<0.20){
         const r=p.rival;
         const rn=r.name||"Il tuo rivale";const rc=r.club?.n||"la sua squadra";
         const rivalEvs=[
@@ -84970,8 +84983,15 @@ const getThisWeekMatchday=()=>{
           {txt:`📈 ${rn} è in forma stratosferica: 6 gol nelle ultime 4 partite.`,ef:{morale:-5}},
           {txt:`🔄 Sorpresa: ${rn} potrebbe trasferirsi. Forse diventerà un tuo compagno?`,ef:{morale:2}},
         ];
-        const re=pick(rivalEvs);const ef=re.ef||{};
+        /* [giro 1830] i fatti: gol veri di stagione, prima convocazione una volta, rinnovo ricordato */
+        const _ok1830=(e)=>{if(_no1830)return true;const t=e.txt;
+          if(/supera la tua quota gol/.test(t)){try{return rivalSeasonGoals(p)>((typeof leagueGoalsOf==="function")?leagueGoalsOf(p):(p.goals||0));}catch(_e){return false;}}
+          if(/convocato in nazionale per la prima volta/.test(t))return !r.naz1830;
+          return true;};
+        const re=pick(rivalEvs.filter(_ok1830).length?rivalEvs.filter(_ok1830):rivalEvs);const ef=re.ef||{};
         updP={...updP,morale:clamp((updP.morale||p.morale||70)+(ef.morale||0),0,100)};
+        if(!_no1830&&/convocato in nazionale per la prima volta/.test(re.txt))updP={...updP,rival:{...(updP.rival||r),naz1830:true}};
+        if(!_no1830&&/Dice che non si muove/.test(re.txt))updP={...updP,rival:{...(updP.rival||r),rinn1830:p.season||1}};
         setTimeout(()=>setWeekLiveModal({event:{txt:re.txt,e:"🆚"},changes:{morale:ef.morale||0,form:0,fatigue:0},isRivalEvent:true}),250);
       }
       // S48: Euro KO matches are now calendar-based (scheduled via euroGroupModal) — no auto-sim here
@@ -89345,6 +89365,12 @@ const getThisWeekMatchday=()=>{
         const pj=clubProject(player);if(!pj)return null;
         const seen=player.clubProjSeen;
         if(seen&&seen.k===pj.k&&seen.cid===(player.club?.id||player.club?.n))return null;
+        /* [giro 1829 · PO-2056] IL PROGETTO DEL CLUB NON CAMBIA OGNI SETTIMANA. MISURATO (6 carriere vere): 7-21 annunci per carriera, spesso a
+           una settimana l'uno dall'altro e avanti e indietro (FC Granata S2: «Crisi societaria» W10, «Sotto le attese» W14, di nuovo «Crisi
+           societaria» W15, «Il progetto è salvarsi» W16 … «Progetto solido» W23; FC Scaligero S4 «Ciclo vincente» ↔ «A un passo dall'Europa»
+           quattro volte), ognuno chiuso da «la direzione del club è chiara». Nello stesso club e nella stessa stagione un annuncio nuovo arriva
+           solo 6 settimane dopo il precedente e mai per tornare a uno stato gia' annunciato. Rosso __CPM_NO_G1829. */
+        if(!(typeof window!=="undefined"&&window.__CPM_NO_G1829)&&seen&&seen.cid===(player.club?.id||player.club?.n)&&seen.season===(player.season||1)&&(((player.week||1)-(seen.w||0))<6||(seen.ks||[seen.k]).includes(pj.k)))return null;
         return _pop224B(
         <Card momento="Il progetto del club" momentoInk={_n30(pj.tone==="bad"||pj.tone==="good"?"#fff":TH.text,undefined)}/* [G10] l'inchiostro segue il FONDO: col tono neutro questa card non e' scura ma `TH.card`, e il bianco dichiarato a mano dava bianco su bianco (misurato dalla griglia: 1,00:1) */ /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30(pj.tone==="bad"?"linear-gradient(150deg,#2a1a0e,#33210f)":pj.tone==="good"?"linear-gradient(150deg,#1a1610,#2a2113)":TH.card,TH.card),border:_n30(pj.tone==="bad"?"1px solid #7a4a2a":pj.tone==="good"?"1px solid #8a6d1a":`1px solid ${TH.cardBorder}`,"1px solid "+TH.cardBorder)}}>
           <div style={{fontSize:FS.caption,color:_n30(pj.tone==="bad"?"#fdba74":pj.tone==="good"?"#fcd34d":TH.muted,pj.tone==="bad"?semTesto945("#fdba74"):pj.tone==="good"?semTesto945("#fcd34d"):TH.muted),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Il progetto del club</div>
@@ -89355,7 +89381,7 @@ const getThisWeekMatchday=()=>{
               <div style={{fontSize:FS.caption,color:_n30(pj.tone!=="neutral"?"rgba(255,255,255,0.78)":TH.muted,pj.tone!=="neutral"?TH.muted:TH.muted),lineHeight:1.5}}>{pj.d}</div>
             </div>
           </div>
-          <Btn v="outline" fw onClick={()=>setPlayer(p=>({...p,clubProjSeen:{k:pj.k,cid:p.club?.id||p.club?.n,season:p.season||1},morale:clamp((p.morale||70)+(pj.tone==="good"?2:pj.tone==="bad"?-2:0),0,100),log:[`${pj.e} ${pj.t} — la direzione del club è chiara.`,...(p.log||[])].slice(0,60)}))}>Si vede in campo →</Btn>
+          <Btn v="outline" fw onClick={()=>setPlayer(p=>({...p,clubProjSeen:{k:pj.k,cid:p.club?.id||p.club?.n,season:p.season||1,w:p.week||1,ks:[...(((p.clubProjSeen||{}).season===(p.season||1)&&(p.clubProjSeen||{}).cid===(p.club?.id||p.club?.n))?((p.clubProjSeen.ks)||[p.clubProjSeen.k]):[]),pj.k]},morale:clamp((p.morale||70)+(pj.tone==="good"?2:pj.tone==="bad"?-2:0),0,100),log:[`${pj.e} ${pj.t} — la direzione del club è chiara.`,...(p.log||[])].slice(0,60)}))}>Si vede in campo →</Btn>
         </Card>);})()}
       {/* [7.55.0 ONDA 7 — §S6b] CAMBIO DI CLIMA — la TRANSIZIONE di stance di uno stakeholder (presidente/mister/
           curva) come EVENTO una-tantum (pattern clubProjSeen): fira solo verso stati FORTI, baseline seedato in
