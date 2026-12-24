@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.692",
-  "precedente": "7.999.691",
-  "quando": "2026-12-24T21:00:00Z",
+  "versione": "7.999.693",
+  "precedente": "7.999.692",
+  "quando": "2026-12-24T20:00:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "tiro murato che rimbalza su un difensore, spalle dritte e larghe come negli highlights in tutte le scene 3D, braccio sinistro del portiere all'atterraggio, assist da cross lungo, «Vai al prossimo momento» che si ferma per il mercato solo con un'offerta da aprire",
+  "nota": "correzione di velocità: il disegno della partita non perde più 10 ms a ogni fotogramma (dalla 689 un controllo di prova lanciava un'eccezione a ogni render)",
   "data": "2026-12-21T12:10:00Z"
 }
