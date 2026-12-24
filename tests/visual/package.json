@@ -1292,6 +1292,7 @@
     "gol-1701": "node gol-1701.mjs",
     "grafica-gol-1704": "node grafica-gol-1704.mjs",
     "gol-subito-1708": "node gol-subito-1708.mjs",
+    "intervento-1800": "node intervento-1800.mjs",
     "rete-nostra-1709": "node rete-nostra-1709.mjs",
     "luce-1705": "node luce-1705.mjs",
     "pioggia-1706": "node pioggia-1706.mjs",

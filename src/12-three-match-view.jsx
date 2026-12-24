@@ -6688,7 +6688,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           const ga=gl&&gl.find(a=>a&&a.proc===awayGkMesh);if(ga){o.gkG=ga._gName||null;o.gkW=+((ga._gw||0).toFixed(2));try{o.gkY=+ga.root.position.y.toFixed(2);}catch(_e){}}}
         if(_ceremonyCarpet&&_ceremonyCarpet.visible){try{_ceremonyCarpet.updateMatrixWorld(true);const up=new V(0,1,0).transformDirection(_ceremonyCarpet.matrixWorld);const fw=new V();camera.getWorldDirection(fw);const h=Math.hypot(fw.x,fw.z)||1;
           const v=new V(0,0.07,0).project(camera);o.tap=[+((up.x*fw.x+up.z*fw.z)/h).toFixed(3),(v.z<1&&Math.abs(v.x)<1.2&&Math.abs(v.y)<1.2)?1:0];}catch(_e){}}
-        o.pp=sr.current._on1700?1:0;o.z948=(sr.current._p948&&sr.current._p948.w>0.002&&sr.current._p948.k===sr.current._actSitKey403)?1:0;/* inquadrature scelte: primo piano dell'esultanza (1700), zoom sul portiere (948) */o.arc=!!ballArcActive;o.act=(typeof actType!=='undefined')?(actType||null):null;o.k96=sr.current._k96?sr.current._k96.n:0;o.ws=sr.current._ws96||'';
+        o.pp=sr.current._on1700||(sr.current._o1800&&sr.current._o1800.L)?1:0;o.z948=(sr.current._p948&&sr.current._p948.w>0.002&&sr.current._p948.k===sr.current._actSitKey403)?1:0;/* inquadrature scelte: primo piano dell'esultanza (1700), zoom sul portiere (948) */o.arc=!!ballArcActive;o.act=(typeof actType!=='undefined')?(actType||null):null;o.k96=sr.current._k96?sr.current._k96.n:0;o.ws=sr.current._ws96||'';
         return o;}catch(_e){return{err:String(_e&&_e.message||_e)};}};
       // [6.40.0 diag] sonda GESTO EROE (test-only): legge le rotazioni degli arti del protagonista → serve a
       //   misurare oggettivamente se l'animazione d'azione (cross/dribble/tiro) parte davvero o «resta fermo».
@@ -17773,6 +17773,30 @@ sr.current._c1272v=true;
          const q=0.38*(1-Math.min(1,O8.res/1.6));/* in giro si guarda l'eroe, poi la porta */tLx+=(hero.position.x-ux*q-tLx)*w;tLz+=(hero.position.z-uz*q-tLz)*w;tLy+=(1-tLy)*w;O8.L=[hero.position.x-ux*q,1,hero.position.z-uz*q,w*w*(3-2*w)];
          kp=Math.max(kp,Math.min(1,dt*14)*w);kl=Math.max(kl,Math.min(1,dt*14)*w);}
        S8._bx1708=_og8?_dp8:null;S8._w1708=O8?1-Math.min(1,O8.res/3):0;}
+      /* [giro 1800 PO-2027, rosso __CPM_NO_G1800, guardiano intervento-1800] L'INTERVENTO RIUSCITO SI CHIUDE SULL'EROE.
+         MISURATO (film-1700 con CPM_GI, passo fisso 33 ms, corpi accesi, 412 px, le 30 scene difensive riuscite): finito l'intervento la camera restava
+         dietro, a 6-10 u d'altezza: eroe piccolo (mediana 0,14 dell'immagine) che si allontana di spalle in cima allo schermo, sotto solo prato.
+         Ora, a pallone conquistato (arco dell'intervento finito), la camera scende e gira di lato davanti all'eroe che riparte: viso, pallone e spalti.
+         Non aggiunge attese: vive nel tempo che la scena aveva gia'. Il lato e' quello senza corpi davanti. */
+      {const S9=sr.current,_k9=S9._actSitKey403||P.hlSitKey,_ok9=isResult&&P.hlDef&&P.hlSuccess===true&&hero&&hero.visible&&ball&&!P.ceremony&&!P.shootout&&!(P.hlDefTraj&&P.hlDefTraj.kind==='foul')&&!(typeof window!=='undefined'&&window.__CPM_NO_G1800);
+       let O9=S9._o1800;if(O9&&(!_ok9||O9.k!==_k9))O9=S9._o1800=null;
+       if(_ok9){if(!O9)O9=S9._o1800={k:_k9,arco:false,f:0,t:-1,hx:hero.position.x,hz:hero.position.z,vx:0,vz:0,psi:Math.PI/2,L:null};
+         const _d9=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;};
+         if(dt>1e-4){const e=Math.min(1,dt*6),mx=(hero.position.x-O9.hx)/dt,mz=(hero.position.z-O9.hz)/dt;if(Math.hypot(mx,mz)<16){O9.vx+=(mx-O9.vx)*e;O9.vz+=(mz-O9.vz)*e;}O9.hx=hero.position.x;O9.hz=hero.position.z;}
+         if(ballArcActive&&ballArcT>0)O9.arco=true;O9.f=O9.arco&&!ballArcActive?O9.f+dt:0;
+         if(O9.t<0&&O9.f>=0.12){const dx=camera.position.x-hero.position.x,dz=camera.position.z-hero.position.z;O9.t=0;O9.th=Math.atan2(dx,dz);O9.r=Math.hypot(dx,dz);O9.y=camera.position.y;O9.v=0;}
+         if(O9.t>=0){O9.t+=dt;if(Math.hypot(O9.vx,O9.vz)>2){O9.corsa=true;O9.psi+=_d9(Math.atan2(O9.vx,O9.vz)-O9.psi)*Math.min(1,dt*4);}
+           else{const hA=(glbAvatars||[]).find(a=>a&&a.proc===hero),yw=hA?(typeof _yaw650==='function'?_yaw650(hA):null)??hA.root.rotation.y:hero.rotation.y;const d0=_d9(yw-O9.psi);if(O9.t<=dt*1.5&&!O9.corsa)O9.psi=yw;else{if(Math.abs(d0)>0.9||O9.t<0.7)O9.gira=true;else if(Math.abs(d0)<0.1)O9.gira=false;if(O9.gira)O9.psi+=d0*Math.min(1,dt*3);}}/* sul posto il davanti e' quello del corpo; poi lo segue solo se si gira davvero (piu' di 0,9 rad), non a ogni passo */
+           const R9=8.2,Y9=1.9;
+           /* il lato: davanti di tre quarti, dalla parte piu' vicina alla camera; se un corpo copre l'eroe si cerca li' attorno il primo posto libero (ogni 0,12 s, la camera ci va girando) */
+           O9.tc=(O9.tc==null?0:O9.tc)-dt;if(O9.off==null||O9.tc<=0){O9.tc=0.12;const L=S9.players||[],cop=o=>{const a=O9.psi+o;return _cop656(hero.position.x+Math.sin(a)*R9,Y9,hero.position.z+Math.cos(a)*R9,hero,L);};
+             if(O9.off==null||cop(O9.off)>0){let m=1e9,bo=O9.off==null?0.9:O9.off;for(const o of [0.9,-0.9,0.6,-0.6,1.2,-1.2,0.3,-0.3,1.5,-1.5]){const c=(cop(o)>0?2:0)+Math.abs(_d9(O9.psi+o-O9.th))*0.5+Math.abs(Math.abs(o)-0.9)*0.9;if(c<m){m=c;bo=o;}}O9.off=bo;}}
+           const d=_d9(O9.psi+O9.off-O9.th);O9.v=Math.min(O9.v+dt*7,2.8,Math.abs(d)*4);O9.th+=Math.sign(d)*Math.min(Math.abs(d),O9.v*dt);
+           const e=Math.min(1,dt*2.6);O9.r+=(R9-O9.r)*e;O9.y+=(Math.max(Y9,Y9+(6-O9.r)*1.6)-O9.y)*e;
+           const u=Math.min(1,O9.t/0.35),w=u*u*(3-2*u),hx=hero.position.x+O9.vx*0.12,hz=hero.position.z+O9.vz*0.12;
+           tPx+=(clamp(hx+Math.sin(O9.th)*O9.r,-52,52)-tPx)*w;tPz+=(clamp(hz+Math.cos(O9.th)*O9.r,-33,33)-tPz)*w;tPy+=(O9.y-tPy)*w;tLx+=(hx-tLx)*w;tLz+=(hz-tLz)*w;
+           O9.ly=(O9.ly||1.25)+((P.su1800?1.75:1.25)-(O9.ly||1.25))*Math.min(1,dt*5);/* col riquadro dell'esito la tela sale di 18vh: si mira piu' in alto, o l'eroe finisce sotto il tabellone e sotto resta solo prato */tLy+=(O9.ly-tLy)*w;
+           O9.L=[hx,O9.ly,hz,w];kp=Math.max(kp,Math.min(1,dt*12)*w);kl=Math.max(kl,Math.min(1,dt*12)*w);}}}
 if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.current._tr42||[]).push('lerp:'+tPx.toFixed(1)+','+tPy.toFixed(1)+','+tPz.toFixed(1)+'|'+tLx.toFixed(1)+','+tLz.toFixed(1));}catch(_e){}}/* [giro 42 testimone] */
             camera.position.x+=(tPx-camera.position.x)*kp;camera.position.y+=(tPy-camera.position.y)*kp;camera.position.z+=(tPz-camera.position.z)*kp;
       /* [7.507.0 codice 007 — IL BERSAGLIO DELLO SGUARDO E' LEGALE PRIMA DEL LERP]
@@ -20099,7 +20123,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           const _soft=n=>{const a=0.76,L=0.90,m=Math.abs(n);return m<=a?n:Math.sign(n)*(a+(L-a)*(1-Math.exp(-(m-a)/(L-a))));};
           const _o1700=!!sr.current._on1700;const _pt=[[hero.position.x,_o1700?1.0:0.05,hero.position.z],[hero.position.x,1.85,hero.position.z]];/* [giro 1700] nel primo piano dell'esultanza i piedi possono uscire dal basso (li copre il riquadro dell'esito) */
           const _o651=!!sr.current._on651||_o1700;if(_o651&&!_o1700&&sr.current._G651){const _G6=sr.current._G651;for(let i6=0;i6<_G6.length;i6++){if(Math.hypot(_G6[i6].position.x-hero.position.x,_G6[i6].position.z-hero.position.z)>=3.4)continue;_pt.push([_G6[i6].position.x,0.05,_G6[i6].position.z],[_G6[i6].position.x,1.85,_G6[i6].position.z]);}}/* [giro 651] nell'esultanza corale il quadro tiene dentro l'abbraccio */
-          const _L8=sr.current._o1708&&sr.current._o1708.L;const _wB=_res&&ball&&!_W96.__CPM_NO_G96D3&&!_o651&&!_L8;/* [giro 651] ...e non insegue il pallone in rete */
+          const _L8=(sr.current._o1708&&sr.current._o1708.L)||(sr.current._o1800&&sr.current._o1800.L);const _wB=_res&&ball&&!_W96.__CPM_NO_G96D3&&!_o651&&!_L8;/* [giro 651] ...e non insegue il pallone in rete */
           const _ang=(p)=>{const v=K.a.set(p[0],p[1],p[2]).applyMatrix4(camera.matrixWorldInverse);if(v.z>-0.3)return null;return[Math.atan2(v.x,-v.z),Math.atan2(v.y,-v.z)];};
           const _off=()=>K.a.set(0,0,-10).applyMatrix4(camera.projectionMatrix).y;
           if(_L8){camera.lookAt(_L8[0],_L8[1],_L8[2]);K.qq.copy(camera.quaternion);camera.quaternion.copy(K.q).slerp(K.qq,_L8[3]);camera.updateMatrixWorld(true);}/* [giro 1708] il giro attorno all'eroe battuto: le reti della regia tirano lo sguardo di qua e di la', qui si mira al punto scelto */
@@ -20135,7 +20159,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
               let loB=-9,hiB=9;if(B){r=r+ndv(B[1]-r);loB=B[1]-Math.atan((0.93-oy)*tV);hiB=B[1]-Math.atan((-0.93-oy)*tV);}
               if(!_W96.__CPM_NO_G96D8&&!_o1700){const fw=K.a.set(0,0,-1).applyQuaternion(camera.quaternion);const hz=Math.hypot(fw.x,fw.z)||1;
                 const hd=K.a.set(fw.x/hz,0,fw.z/hz).applyQuaternion(K.qq.copy(camera.quaternion).invert());const psH=Math.atan2(hd.y,-hd.z);
-                const rPre=r,rHor=psH-Math.atan((0.70-oy)*tV);if(r>rHor)r=rHor;
+                const rPre=r,rHor=psH-Math.atan((0.70-0.75*((sr.current._o1800&&sr.current._o1800.L)?sr.current._o1800.L[3]:0)-oy)*tV);/* [giro 1800] nella chiusura sull'eroe l'orizzonte puo' scendere: dietro di lui ci sono gli spalti, non il cielo */if(r>rHor)r=rHor;
                 /* la porta che sta gia' nel quadro non esce dall'alto per colpa dell'inclinazione */
                 for(const gx of [48.6,-48.6]){const G=_ang([gx,2.44,0]);if(!G)continue;const nG=Math.tan(G[1])/tV+oy,nX=Math.tan(G[0])/tH;
                   if(nG<0.9&&Math.abs(nX)<1){const rG=G[1]-Math.atan((0.88-oy)*tV);if(r<rG)r=Math.max(r,Math.min(rG,rPre));}}}
@@ -20145,6 +20169,12 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           }
         }
       }catch(_e96){}
+      /* [giro 1800] all'inizio della chiusura 96a smette di tenere il pallone nel quadro: la sua correzione di prima (rotazione e ottica) si scioglie col peso, senza scatti */
+      {const S7=sr.current,K7=S7._k96,O7=S7._o1800;if(K7&&K7.on&&O7){const C7=S7._c1800||(S7._c1800={q:new THREE.Quaternion(),n:new THREE.Quaternion(),m:new THREE.Quaternion(),f:0,k:null});
+        if(!O7.L){C7.q.copy(K7.q).invert().premultiply(camera.quaternion);C7.f=camera.fov-K7.fov;C7.k=O7.k;}
+        else if(C7.k===O7.k&&O7.t<1.2){const u=Math.min(1,O7.t/0.7),w=u*u*(3-2*u);C7.n.copy(K7.q).invert().premultiply(camera.quaternion);const f=K7.fov+C7.f*(1-w)+(camera.fov-K7.fov)*w;
+          camera.quaternion.copy(K7.q).premultiply(C7.m.copy(C7.q).slerp(C7.n,w));
+          if(Math.abs(f-camera.fov)>1e-4){camera.fov=f;camera.updateProjectionMatrix();}camera.updateMatrixWorld(true);}}}
       /* [giro 656 PO-843] LA CORREZIONE DEL FOTOGRAMMA IN DISSOLVENZA. MISURATO (misura-656, quattro esultanze): con la correzione del giro 96a
          lasciata nel modo dell'esultanza durante l'uscita lo sguardo disegnato saltava di 9-14 gradi in un fotogramma a meta' dissolvenza (la
          correzione e' una funzione a soglia: entra quando eroe o compagni toccano il bordo); spegnendola di colpo saltava di 3-7 gradi al primo
@@ -20177,7 +20207,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
         if(_ga&&_ga.root&&_ga.root.visible!==false&&_ga.spine&&_ga.spine.getWorldPosition){_ga.spine.getWorldPosition(out);const _k12=(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&_ga._k1200)||null;out.x+=awayGkMesh.position.x+(_k12?_k12[0]:0)-_ga.root.position.x;out.z+=awayGkMesh.position.z+(_k12?_k12[1]:0)-_ga.root.position.z;}/* [giro 1001] la radice che verra' disegnata ora e' il punto logico PIU' la correzione del gesto (blocco 96a D5) *//* la spina del livello di dettaglio ATTIVO (cambia col LOD), riportata sulla radice che verra' disegnata: dopo questo punto il blocco 96a D5 rimette la radice sulla posizione logica, e nel tuffo il busto sta fino a 3 u davanti alla radice */
       }catch(_eh948){}out.y=0;return out;};
       {const S9=sr.current,K9=S9._k96,_W9=(typeof window!=='undefined')?window:{};
-       if(S9._hm1700){S9._hm1700=0;heroMark.visible=true;}if(S9._on1700){S9._hm1700=1;heroMark.visible=false;}/* [giro 1700] nel primo piano niente freccia */
+       if(S9._hm1700){S9._hm1700=0;heroMark.visible=true;}if(S9._on1700||(S9._o1800&&S9._o1800.L&&S9._o1800.L[3]>0.4)){S9._hm1700=1;heroMark.visible=false;}/* [giro 1700] nel primo piano niente freccia */
        S9._sh948=1;if(S9._hm1276){S9._hm1276=0;heroMark.visible=true;}/* [giro 1276] finito lo zoom torna la freccia */try{const _k9=S9._actSitKey403,_Z9=S9._z710;let Z9=S9._p948;
         if(!_W9.__CPM_NO_G948&&K9&&K9.on&&awayGkMesh&&ball&&isResult&&!P.ceremony&&!P.shootout&&_Z9&&_Z9.k===_k9&&_Z9.arm){
           if(!Z9||Z9.k!==_k9)Z9=S9._p948={k:_k9,t:0,tc:null,w:0};
