@@ -175,6 +175,16 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1820 | 23/12 | giro 1593: chi vince il duello prende il pallone invece di fermarsi accanto | giro (treno 23/12) | FATTO — su main con la 7.999.669 (23/12) | — | — | — | RAPPORTO-giro1593.md |
 | PO-1899 | 23/12 | giro 1672: gradinate con cemento a pannelli, scale vere, ringhiere e coperture | giro (treno 23/12) | FATTO — su main con la 7.999.669 (23/12) | — | — | — | RAPPORTO-giro1672.md |
 | PO-1815 | 23/12 | giro 1588: sponsor sul petto grande e nitido, la Nazionale senza sponsor di club | giro (treno 23/12) | FATTO — su main con la 7.999.669 (23/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1806 | 24/12 | giro 1579: settimana della chiamata in prima squadra, il tasto dice dove porta | giro (treno 23/12) | FATTO — su main con la 7.999.670 (24/12) | — | — | — | RAPPORTO-giro1579.md |
+| PO-1892 | 24/12 | giro 1665: tutte le frasi del codice rilette (88 accenti, inglese, un nome per coppa) | giro (treno 23/12) | FATTO — su main con la 7.999.670 (24/12) | — | — | — | RAPPORTO-giro1665.md |
+| PO-1893 | 24/12 | giro 1666: avvisi vecchi in coda scadono, card qualificazioni tolta a fase finale giocata | giro (treno 23/12) | FATTO — su main con la 7.999.670 (24/12) | — | — | — | RAPPORTO-giro1666.md |
+| PO-1900 | 24/12 | giro 1673: cielo con nuvole, luna e stelle, fari sul bordo dei tetti | giro (treno 23/12) | FATTO — su main con la 7.999.670 (24/12) | — | — | — | RAPPORTO-giro1673.md |
+| PO-1901 | 24/12 | giro 1674: scritte di bordo campo intere e cartelloni nitidi | giro (treno 23/12) | FATTO — su main con la 7.999.670 (24/12) | — | — | — | RAPPORTO-giro1674.md |
+| PO-1746 | 24/12 | giro 1506: esultanza al rallentatore | giro (treno 23/12) | FATTO — su main con la 7.999.670 (24/12) | — | — | — | RAPPORTO-scene-fuori-partita.md |
+| PO-1792 | 24/12 | giro 1565: sotto il velo dell'intro il pallone va subito sul crossatore | giro (treno 23/12) | FATTO — su main con la 7.999.670 (24/12) | — | — | — | RAPPORTO-giro1565.md |
+| PO-1858 | 24/12 | giro 1631: bilancio grafico degli highlight (budget-1631) | giro (treno 23/12) | FATTO — su main con la 7.999.670 (24/12) | — | — | — | giro1631 |
+| PO-1859 | 24/12 | giro 1632: una qualita' sola che si adatta al telefono | giro (treno 23/12) | FATTO — su main con la 7.999.670 (24/12) | — | — | — | giro1632 |
+| PO-1860 | 24/12 | giro 1633: margine a immagine identica misurato e non trovato | giro (treno 23/12) | FATTO — su main con la 7.999.670 (24/12) | — | — | — | giro1633 |
 
 ## Idee da riprendere (1)
 

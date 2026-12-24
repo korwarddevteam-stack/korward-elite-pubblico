@@ -32,6 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 24/12 | 7.999.670 giri 1579 (tasto della chiamata), 1665 (accenti e nomi), 1666 (avvisi vecchi), 1673-1674 (cielo, cartelloni), 1506 (esultanza lenta), 1565 (pallone sul crossatore), 1631-1633 (budget grafico, qualita' adattiva) | gate completo verde su 436a549c |
 | 23/12 | 7.999.669 giri 1578 (pannelli ufficio/infermeria/bordo campo), 1593 (contrasto perso), 1672 (gradinate), 1588 (sponsor nitido) | gate completo verde su 3a721b34 |
 | 23/12 | 7.999.668 giri 1577 (conferenza stampa non copre la sala 3D), 1586 (orlo maglie), 1617-1619 (firma, applausi, galà), 1710 (eroe seduto), 1670-1671 (folla, prato), 1660/1662/1664 (testi), misure 1553-1554/1609/1661/1663 | gate completo verde su dd29bad8 |
 | 23/12 | 7.999.667 giri 1592 (gomito), 1585 (sponsor sul petto), 1616 (festa), 1575 (testo grande), 1576 (avviso post), 1564 (ingresso dalla panchina), 1623 (portiere), 1605-1608 (testi, presidente) | gate completo verde su 64d6b546 |
