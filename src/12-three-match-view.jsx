@@ -14004,7 +14004,17 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               restava li' fermo 0,6-1,0 s col pallone morto davanti ai piedi, e a schermo il contrasto perso sembrava un pallone di nessuno. Ora la
               presa scatta anche quando il vincitore e' arrivato sul suo punto (entro 0,8 u dal bersaglio) col pallone a meno di 2 u. */
            const _ar1593=!(typeof window!=='undefined'&&window.__CPM_NO_G1593)&&!_q31.pres&&_dd<2&&_q31.tx!=null&&Math.hypot(_wm.position.x-_q31.tx,_wm.position.z-_q31.tz)<0.8;
-           if(_dd>1.2&&!_q31.pres&&!_ar1593){_q31.tx=ball.position.x-_vx*0.6;_q31.tz=ball.position.z-_vz*0.6;}
+           /* [giro 1597 PO-1824, rosso __CPM_NO_G1597] ...E NEMMENO SE IL SUO PUNTO STA DI LATO. Misurato (partita vera seme 145 notte, eroe difensore,
+              h01 contrasto perso, esito beaten): il pallone schizza via 4,2 u di lato, il vincitore lo raggiunge a 1,3-1,4 u e li' si ferma 0,4 s
+              (velocita' 0-2 u/s) perche' il suo bersaglio, 0,6 u dietro il pallone nel SUO verso, gli resta a piu' di 0,8 u: la presa del giro 1593
+              non scatta. Ora il pallone e' suo se, col pallone entro 2,2 u, resta quasi fermo (sotto 1,2 u/s) per 0,12 s di scena, oppure se col
+              pallone entro 1,9 u e' gia' a 1,3 u dal suo punto (sta frenando: prima frenava 0,3 s e poi aspettava). */
+           let _st1597=false;if(!_q31.pres&&!(typeof window!=='undefined'&&(window.__CPM_NO_G1597||window.__CPM_NO_G1593))){/* il rosso del 1593 spegne anche questa: e' la stessa presa */const _o97=_q31.o1597||(_q31.o1597={x:_wm.position.x,z:_wm.position.z,t:0});
+             const _v97=Math.hypot(_wm.position.x-_o97.x,_wm.position.z-_o97.z)/Math.max(aDt,1e-3);_o97.x=_wm.position.x;_o97.z=_wm.position.z;
+             if(_dd<2.2&&_v97<1.2)_o97.t+=aDt;else _o97.t=0;
+             const _vi97=_q31.tx!=null&&_dd<1.9&&Math.hypot(_wm.position.x-_q31.tx,_wm.position.z-_q31.tz)<1.3;/* gia' in frenata sul suo punto: la presa non aspetta che si fermi */
+             if((_o97.t>=0.12||_vi97)&&_dd>1.2&&!_ar1593){_st1597=true;if(_CPM_TEST||_SIT_TEST||(typeof window!=='undefined'&&window.__CPM_REC)){try{(window.__CPM_G1597=window.__CPM_G1597||[]).push({k:P.hlSitKey,dd:+_dd.toFixed(2)});}catch(_e){}}}}
+           if(_dd>1.2&&!_q31.pres&&!_ar1593&&!_st1597){_q31.tx=ball.position.x-_vx*0.6;_q31.tz=ball.position.z-_vz*0.6;}
            else{const _pr998=!_q31.pres;_q31.pres=1;/* palla al piede: davanti al vincitore nel suo verso (noi: lontano dal portatore battuto; loro: verso la nostra porta), il corpo avanza a passo di conduzione */
              _q31.tx=clamp(_wm.position.x+_vx*3,-47,47);_q31.tz=clamp(_wm.position.z+_vz*3,-31,31);
              /* [giro hl2112 pezzo 12, rosso __CPM_NO_G2112L] CHI TI HA SALTATO NON VA DA SOLO FINO ALLA LINEA DI FONDO. MISURATO (gi137
