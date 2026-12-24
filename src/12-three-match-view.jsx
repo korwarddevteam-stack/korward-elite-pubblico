@@ -14961,12 +14961,15 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           const _att40=!isResult&&_c9.t<0&&/^hl_/.test(String(P.matchPhase||''))&&(performance.now()-(_c9.nato||0))<8000&&!(typeof window!=='undefined'&&window.__CPM_NO_CARTA40);
           if(_att40)_c9m=null;
           else if(!_c9m||!isResult||_c9.t>4.6){sr.current._carta9=null;_c9m=null;}}
+        /* [giro 1975] nel finale sull'eroe che ha fatto fallo l'arbitro si mette di fianco e un passo dietro di lui, dalla parte libera: inquadrato, senza coprirlo e senza inseguire la camera che gira. */
+        const _arb75=vp=>{const O=sr.current._o1800;if(!O||!(O.t>=0)||O.off==null||!P.hlDef||P.hlSuccess!==false)return null;const a=O.psi+O.off,sx=Math.cos(a),sz=-Math.sin(a);
+          if(!O.la)O.la=vp&&(vp.x-hero.position.x)*sx+(vp.z-hero.position.z)*sz>0?-1:1;return[hero.position.x+sx*1.7*O.la-Math.sin(a)*1.6,hero.position.z+sz*1.7*O.la-Math.cos(a)*1.6];};
         if(_c9m){/* [7.999.9 CARTELLINO — Passo 4. Rosso __CPM_NO_CARTA9] l'arbitro raggiunge chi ha commesso il fallo, di fronte a lui dal lato
              della camera, e alza il braccio col cartellino (braccio e cartellino dopo il mixer, piu' sotto). Passo capato a 8 u/s: corre, non vola. */
           const _t9=(_c9.t<0?0:_c9.t);_c9.t=_t9+aDt;
           let _vx=camera.position.x-_c9m.position.x,_vz=camera.position.z-_c9m.position.z;const _vl=Math.hypot(_vx,_vz)||1;_vx/=_vl;_vz/=_vl;
           const _ca=Math.cos(1.4),_sa=Math.sin(1.4);const _ox=_vx*_ca-_vz*_sa,_oz=_vx*_sa+_vz*_ca;/* 80 gradi di lato: arbitro e colpevole affiancati nell'inquadratura (a 50 l'arbitro copriva il colpevole) */
-          const _gx=_c9m.position.x+_ox*2.4,_gz=_c9m.position.z+_oz*2.4;
+          const _a75=_c9m===hero?_arb75(null):null,_gx=_a75?_a75[0]:_c9m.position.x+_ox*2.4,_gz=_a75?_a75[1]:_c9m.position.z+_oz*2.4;
           if(_t9===0){refMesh.position.x=_c9m.position.x+_ox*10;refMesh.position.z=_c9m.position.z+_oz*10;}
           let _dx9=_gx-refMesh.position.x,_dz9=_gz-refMesh.position.z;const _dl9=Math.hypot(_dx9,_dz9),_mx9=8*aDt;if(_dl9>_mx9){_dx9*=_mx9/_dl9;_dz9*=_mx9/_dl9;}
           refMesh.position.x+=_dx9;refMesh.position.z+=_dz9;
@@ -14979,10 +14982,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           const _V=sr.current._vit1022,_vp=_V.p;let _F=sr.current._fis2112;if(!_F||_F.k!==_V.k)_F=sr.current._fis2112={k:_V.k,t:0,ta:-1,on:false};
           let _vx=camera.position.x-_vp.x,_vz=camera.position.z-_vp.z;const _vl=Math.hypot(_vx,_vz)||1;_vx/=_vl;_vz/=_vl;
           const _ca=Math.cos(1.4),_sa=Math.sin(1.4);const _ox=_vx*_ca-_vz*_sa,_oz=_vx*_sa+_vz*_ca;
-          const _gx=_vp.x+_ox*3.6,_gz=_vp.z+_oz*3.6;
+          const _a75=_arb75(_vp),_gx=_a75?_a75[0]:_vp.x+_ox*3.6,_gz=_a75?_a75[1]:_vp.z+_oz*3.6;if(_a75&&!_F.r75){_F.r75=true;_F.ta=-1;}
           if(!_F.on){refMesh.position.x=_vp.x+_ox*11;refMesh.position.z=_vp.z+_oz*11;_F.on=true;}
           _F.t+=aDt;let _dxF=_gx-refMesh.position.x,_dzF=_gz-refMesh.position.z;const _dlF=Math.hypot(_dxF,_dzF),_mxF=7*aDt;if(_dlF>_mxF){_dxF*=_mxF/_dlF;_dzF*=_mxF/_dlF;}
-          refMesh.position.x+=_dxF;refMesh.position.z+=_dzF;if(_F.ta<0&&_dlF<0.5)_F.ta=_F.t;}
+          refMesh.position.x+=_dxF;refMesh.position.z+=_dzF;if(_a75){const ex=refMesh.position.x-hero.position.x,ez=refMesh.position.z-hero.position.z,el=Math.hypot(ex,ez)||1;if(el<1.4){refMesh.position.x=hero.position.x+ex/el*1.4;refMesh.position.z=hero.position.z+ez/el*1.4;}}/* gli gira attorno, non attraverso */if(_F.ta<0&&_dlF<0.5)_F.ta=_F.t;}
         else if(isHL){sr.current._fis2112=null;
           /* [giro hl2112, pezzo 25 · Antonio 21/12 «dettagli di qualita', credibili e realistici»] L'ARBITRO C'E' SUI CALCI PIAZZATI. MISURATO
              (__CPM_VOLA366, punizione gi13, 412 px): in ogni highlight senza fallo l'arbitro stava a x -90, fuori dallo stadio (regola 3DV-10
@@ -18696,8 +18699,11 @@ sr.current._c1272v=true;
          Ora, a pallone conquistato (arco dell'intervento finito), la camera scende e gira di lato davanti all'eroe che riparte: viso, pallone e spalti.
          Non aggiunge attese: vive nel tempo che la scena aveva gia'. Il lato e' quello senza corpi davanti. */
       {const S9=sr.current,_k9=S9._actSitKey403||P.hlSitKey,_no9=k=>typeof window!=='undefined'&&window['__CPM_NO_G'+k],
-         _at9=isResult&&!P.hlDef&&P.hlSuccess===false&&!_no9(1801)&&!_no9(1803)?4:isResult&&!P.hlDef&&P.hlSuccess===true&&!_no9(1801)?(P.hlReward==='recovery'||P.hlReward==='possession'?1:P.hlReward==='assist'?(P.hlOutcomeKind==null?2:P.hlOutcomeKind==='chance'?3:0):0):0,/* [giro 1801] 1 uomo saltato · 2 assist finito in rete · 3 assist parato dal portiere · [giro 1803] 4 giocata d'attacco fallita */
-         _ok9=isResult&&(_at9>0||P.hlDef&&P.hlSuccess===true)&&hero&&hero.visible&&ball&&!P.ceremony&&!P.shootout&&!(P.hlDefTraj&&P.hlDefTraj.kind==='foul')&&!_no9(1800);
+         _aa9=isResult&&!P.hlDef&&P.hlSuccess===false&&!_no9(1801)&&!_no9(1803)?4:isResult&&!P.hlDef&&P.hlSuccess===true&&!_no9(1801)?(P.hlReward==='recovery'||P.hlReward==='possession'?1:P.hlReward==='assist'?(P.hlOutcomeKind==null?2:P.hlOutcomeKind==='chance'?3:0):0):0,/* [giro 1801] 1 uomo saltato · 2 assist finito in rete · 3 assist parato dal portiere · [giro 1803] 4 giocata d'attacco fallita */
+         /* [giro 1975 PO-2202, rosso __CPM_NO_G1975, guardiano difesa-persa-1975] ANCHE L'INTERVENTO FALLITO (saltato, fallo) SI CHIUDE SULL'EROE. MISURATO (384x758, 5 s): camera a piombo o di spalle, eroe 0,09-0,16
+            dell'immagine e il resto prato, fino a fine scena. Il gol subito ha gia' il suo finale (1708). */
+         _dp9=isResult&&P.hlDef&&P.hlSuccess===false&&P.hlOutcomeKind!=='goal_against'&&!S9._o1708&&!_no9(1801)&&!_no9(1975)?4:0,
+         _ok9=isResult&&(_aa9>0||_dp9>0||P.hlDef&&P.hlSuccess===true)&&hero&&hero.visible&&ball&&!P.ceremony&&!P.shootout&&(_dp9||!(P.hlDefTraj&&P.hlDefTraj.kind==='foul'))&&!_no9(1800),_at9=_aa9||_dp9;
        let O9=S9._o1800;if(O9&&(!_ok9||O9.k!==_k9))O9=S9._o1800=null;
        if(_ok9){if(!O9)O9=S9._o1800={k:_k9,arco:false,f:0,t:-1,hx:hero.position.x,hz:hero.position.z,vx:0,vz:0,psi:Math.PI/2,L:null};
          const _d9=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;};
@@ -21298,6 +21304,12 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           else if(w7>0.002&&Z7.r){const t1=Math.tan(camera.fov*Math.PI/360),m=1+(1/Z7.r-1)*w7;Z7.q.identity().slerp(Z7.d,w7);camera.quaternion.multiply(Z7.q);
             camera.fov=Math.atan(t1*m)*360/Math.PI;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);S7._sh948=(S7._sh948||1)*m;
             if(w7>0.1){S7._hm1700=1;heroMark.visible=false;}}
+          /* [giro 1809 PO-2036, rosso __CPM_NO_G1809, guardiano arrivo-tiro-1809] IL PALLONE SI VEDE ARRIVARE. MISURATO (25 tiri forzati, 412 px): su 8 il pallone usciva dal quadro per 4-10 fotogrammi proprio
+             mentre arrivava in porta, di 0,03-0,23 di mezzo quadro: l'ottica chiusa sull'eroe inseguiva il pallone con un ritardo. Ora si guarda il fotogramma DISEGNATO: se il pallone passa 0,88 l'ottica si apre
+             (mai oltre 1,35 volte) finche' torna dentro. Il centro non si muove, quindi eroe e porta restano dov'erano. */
+          if(!_og7&&!window.__CPM_NO_G1809){let n9=1;if(!_via){camera.updateMatrixWorld(true);const v=Z7.v.copy(ball.position).project(camera);if(v.z<1)n9=clamp(Math.max(Math.abs(v.x)/0.88,v.y/0.9,-v.y/0.72),1,1.35);}
+            const m9=Z7.m9||1;Z7.m9=n9>m9?Math.min(n9,m9+aDt*6):Math.max(n9,m9-aDt*0.6);
+            if(Z7.m9>1.001){camera.fov=Math.atan(Math.tan(camera.fov*Math.PI/360)*Z7.m9)*360/Math.PI;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);S7._sh948=(S7._sh948||1)*Z7.m9;}}
           if(!_via){(Z7.c5||(Z7.c5=new THREE.Quaternion())).copy(K7.q).invert().multiply(camera.quaternion);Z7.f5=camera.fov-K7.fov;Z7.w5=null;}}
         /* TESTIMONE (solo collaudo, entrambi i bracci): per fotogramma del volo, porta larga quanto (quota del quadro), eroe/pallone/porta dentro, freccia */
         if(typeof window!=='undefined'&&_CPM_TEST&&window.__CPM_G1703W&&_tiro&&!_og7&&ballArcActive&&ballArcT>0){const W=window.__CPM_G1703W;if(W.length<4000){camera.updateMatrixWorld(true);
