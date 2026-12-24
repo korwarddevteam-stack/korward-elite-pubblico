@@ -1950,7 +1950,9 @@
     "testi-2065": "node testi-2065.mjs",
     "tabellino-2079": "node tabellino-2079.mjs && FL=__CPM_NO_G2079 node tabellino-2079.mjs",
     "passo2-2080": "node passo2-2080.mjs && FL=__CPM_NO_G2080 node passo2-2080.mjs",
-    "rigori-2081": "node rigori-2081.mjs && FL=__CPM_NO_G2081 node rigori-2081.mjs"
+    "rigori-2081": "node rigori-2081.mjs && FL=__CPM_NO_G2081 node rigori-2081.mjs",
+    "maniche-2014": "node maniche-2014.mjs",
+    "panchina-2015": "node panchina-2015.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",

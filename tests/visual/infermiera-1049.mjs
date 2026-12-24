@@ -50,12 +50,16 @@ const info = await page.evaluate(() => { const S = window.__S1049; let med = nul
   if (!med) return { med: false }; const a = med.userData.abito573; let normali = 0;
   med.traverse(o => { if (o.isMesh && o.geometry && o.geometry.userData && o.geometry.userData.normali1049) normali += o.geometry.userData.normali1049; });
   window.__MED1049 = med; return { med: true, abito: a.abito, fronte: a.fronte1049 || 0, dietro: !!a.dietro1049, normali }; });
+/* la scena si chiude da sola a tempo: sul banco la foto a tinte arrivava a schermata gia' chiusa. L'orologio si ferma qui */
+await page.evaluate(() => { const t = performance.now(); performance.now = () => t; });
 const luce = await page.screenshot({ clip: CLIP });
 await page.evaluate(() => { window.__MED1049.traverse(o => { if (!o.isMesh) return; const m0 = Array.isArray(o.material) ? o.material[0] : o.material; const n = (m0 && m0.name) || '';
     const col = n === 'HyperShorts' ? '#ff0000' : n === 'HyperLegLeft' ? '#0000ff' : n === 'HyperLegRight' ? '#ff00ff' : n === 'Material.001' ? '#00ff00' : '#808080';
     const m = new THREE.MeshBasicMaterial({ color: col, skinning: !!o.isSkinnedMesh, side: m0 ? m0.side : THREE.FrontSide });
     if (m0) { m.polygonOffset = m0.polygonOffset; m.polygonOffsetFactor = m0.polygonOffsetFactor; m.polygonOffsetUnits = m0.polygonOffsetUnits;
       if (m0.onBeforeCompile && n === 'HyperShorts') { m.onBeforeCompile = m0.onBeforeCompile; m.customProgramCacheKey = m0.customProgramCacheKey; } if (/^HyperLeg/.test(n)) { m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif(!gl_FrontFacing)gl_FragColor=vec4(1.0,1.0,0.0,1.0);'); }; m.customProgramCacheKey = () => 'rovescio1049'; } }
+    /* giro 2014: la manica lunga e' un pezzo della maglia (vertici da `da` in poi), non piu' la pelle del braccio tinta: si dipinge verde come il braccio */
+    const mm = o.geometry && o.geometry.userData && o.geometry.userData.maniche2014; if (mm) { const g = o.geometry.clone(), c = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < c.length; i++) c[i] = i < mm.da * 3 ? 0.5 : (i % 3 === 1 ? 1 : 0); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); o.geometry = g; m.color.set('#ffffff'); m.vertexColors = true; }
     o.material = m; }); });
 await sleep(1500);
 const tinte = await page.screenshot({ clip: CLIP });
