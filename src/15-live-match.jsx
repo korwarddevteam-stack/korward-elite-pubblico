@@ -214,7 +214,7 @@ const SCHEDE226={
  panca_sotto:{fam:"MISTER",txt:c=>"\ud83e\ude91 Sotto di "+(Math.abs(c.diff)===1?"un gol":Math.abs(c.diff)+" gol")+" al "+c.mn+"': il mister si gira verso la panchina e incrocia lo sguardo di "+c.eroe+".",
   sc:[{et:"Resto concentrato",es:c=>c.eroe+" annuisce e torna a guardare il campo: entrera' quando lo chiamano, pronto."},{et:"Chiedo di entrare",es:c=>c.eroe+" si alza e chiede la maglia: il mister ci pensa un attimo, poi lo manda a scaldarsi."},
    {et:"Mi scaldo da solo",es:c=>c.eroe+" comincia a correre lungo la linea senza dire niente: il mister lo vede pronto e lo anticipa di qualche minuto."}]},
- panca_pari:{fam:"MISTER",txt:c=>"\ud83e\ude91 Ancora pari al "+c.mn+"': la partita e' bloccata e il mister cerca una soluzione con gli occhi.",
+ panca_pari:{fam:"MISTER",txt:c=>"\ud83e\ude91 Ancora pari al "+c.mn+"': la partita è bloccata e il mister cerca una soluzione con gli occhi.",
   sc:[{et:"Resto concentrato",es:c=>c.eroe+" resta seduto e studia il terzino avversario: quando entra sapra' dove andare."},{et:"Chiedo di entrare",es:c=>c.eroe+" si fa avanti: «Mister, mettimi dentro». Il preparatore lo manda a scaldarsi."},
    {et:"Mi scaldo da solo",es:c=>c.eroe+" si toglie la pettorina e fa qualche allungo: il mister se ne accorge e lo chiama un po' prima."}]},
  misura_85:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Un gol di vantaggio all'"+c.mn+"': le indicazioni del mister sono chiare, abbassarsi, chiudere tutto, niente rischi.",
@@ -223,9 +223,9 @@ const SCHEDE226={
  sotto_70:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Sotto al "+c.mn+"': il mister batte le mani e chiama tutti avanti, serve il gol.",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" alza i giri: la squadra sale e comincia a tirare da ogni posizione."},{et:"Faccio di testa mia",es:c=>c.eroe+" tiene la calma e la posizione: meglio un'occasione vera che dieci tiri a caso."},
    {et:"Spingo, ma restiamo corti",es:c=>c.eroe+" sale, ma chiede ai compagni di restare corti: si attacca senza lasciare buchi dietro."}]},
- pari_75:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Pari al "+c.mn+"': il mister chiede di provarci, «questa si puo' vincere».",
-  sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" chiama la palla e la squadra spinge: si cerca la porta piu' spesso."},{et:"Faccio di testa mia",es:c=>c.eroe+" preferisce non sbilanciarsi: un punto non si butta."},
-   {et:"Ci provo, ma solo sulle palle giuste",es:c=>c.eroe+" aspetta il momento: si tira quando c'e' lo spazio, non prima."}]},
+ pari_75:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Pari al "+c.mn+"': il mister chiede di provarci, «questa si può vincere».",
+  sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" chiama la palla e la squadra spinge: si cerca la porta più spesso."},{et:"Faccio di testa mia",es:c=>c.eroe+" preferisce non sbilanciarsi: un punto non si butta."},
+   {et:"Ci provo, ma solo sulle palle giuste",es:c=>c.eroe+" aspetta il momento: si tira quando c'è lo spazio, non prima."}]},
  avanti_2:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Due gol di vantaggio al "+c.mn+"': il mister abbassa le mani, «gestiamo».",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" fa girare palla e abbassa il ritmo: la squadra amministra."},{et:"Faccio di testa mia",es:c=>c.eroe+" vuole il terzo: continua ad attaccare lo spazio."},
    {et:"Gestisco, ma resto pericoloso",es:c=>c.eroe+" abbassa il ritmo ma non smette di guardare la porta: se si apre lo spazio, si riparte."}]},
@@ -233,8 +233,8 @@ const SCHEDE226={
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" si risparmia e resta in posizione: la squadra gli copre le spalle."},{et:"Faccio di testa mia",es:c=>c.eroe+" stringe i denti e continua a pressare: la squadra lo segue."},
    {et:"Rifiato col pallone",es:c=>c.eroe+" smette di pressare ma chiede palla corta: riprende fiato giocando, senza sparire."}]},
  eroe_marcato:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 "+c.eroe+" ha perso "+(c.duelliP|0)+" duelli col suo marcatore: il mister gli indica di allargarsi e portarlo via.",
-  sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" si allarga e porta il marcatore fuori: in mezzo si apre spazio per i compagni."},{et:"Faccio di testa mia",es:c=>c.eroe+" resta li' e lo sfida ancora: e' una questione personale."},
-   {et:"Mi abbasso a prendere palla",es:c=>c.eroe+" viene incontro e gioca di prima: il marcatore lo segue a meta' campo, davanti si respira un po'."}]}
+  sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" si allarga e porta il marcatore fuori: in mezzo si apre spazio per i compagni."},{et:"Faccio di testa mia",es:c=>c.eroe+" resta lì e lo sfida ancora: è una questione personale."},
+   {et:"Mi abbasso a prendere palla",es:c=>c.eroe+" viene incontro e gioca di prima: il marcatore lo segue a metà campo, davanti si respira un po'."}]}
 };
 /* [PO-234, 14/10 «Segui indicazioni, non ordine e dai almeno 3 opzioni!» — rosso __CPM_NO_234] la scheda COME LA VEDE il giocatore:
    tre opzioni, lessico «indicazioni». Col rosso torna la scheda di prima del PO-234 (due opzioni, «Seguo l'ordine»), cosi' il
@@ -473,7 +473,7 @@ const BEAT664={
   D5:["Stacco a due sul punto di caduta: chi sale prima la tocca."],
   D6:["{portatore} mette il corpo: la palla è coperta, il difensore morde e non trova niente."],
   D7:["Il difensore arriva in ritardo: FISCHIO, punizione per noi."],
-  D8:["Ritardo nostro: fischio contro, e non c'e' niente da discutere."],
+  D8:["Ritardo nostro: fischio contro, e non c'è niente da discutere."],
   Z1:["Sistemata e collo pieno dai venticinque metri."],
   Z2:["La combinazione consegna il tiro pulito dal limite: piazzato d'interno."],
   Z3:["Botta di prima intenzione, senza controllo: solo tempismo."],
@@ -483,7 +483,7 @@ const BEAT664={
   Z7:["La respinta è corta: la seconda palla è viva."],
   Z8:["LEGNO PIENO: il suono si sente fin quassù."],
   Z9:["Il portiere vola e la toglie da sotto l'incrocio."],
-  Z10:["E' DENTRO. GOL."],
+  Z10:["È DENTRO. GOL."],
   P1:["Barriera a quattro, il portiere la sistema urlando.","{specialista} sulla palla: lo stadio trattiene il fiato."],
   P2:["Due uomini sulla palla, lo schema parte solo quando parte il tocco corto."],
   P3:["Palla ferma sul punto del fallo: traiettoria tesa in area, stacchi armati."],
@@ -1719,7 +1719,7 @@ function rassegnaComp232(player,ctx,es){
     out.tipo="tabellone";out.comp="Coppa Nazionale";
     out.percorso=[...(c.results||[]).map(r=>_r(r.name||CRN[r.round]||("Turno "+r.round),r.opponent,r.homeScore,r.awayScore,r.won,r.penalties)),_r(CRN[rd]||("Turno "+rd),e.avv,mg,og,e.vinta,e.rig,true)];
     if(!e.vinta){out.motivo="Eliminati "+(rd>=4?"in finale":("agli "+CRN[rd]).replace("agli Quarti","ai Quarti").replace("agli Semifinale","in semifinale"))+".";return out;}
-    if(rd>=4){out.motivo="Coppa vinta: la competizione e' finita.";return out;}
+    if(rd>=4){out.motivo="Coppa vinta: la competizione è finita.";return out;}
     const m=_cal(x=>x.type==="cup");if(m){out.prossima=_dalCal(m);return out;}
     const _s728=settCoppa728(p.calendar,rd+1,wk+1);/* [giro 728] la stessa scelta del turno vero (fuori dalle soste) */const w=_s728!==undefined?(_s728==null?99:_s728):Math.max(CRW[rd+1],wk+1);out.prossima={riga:CRN[rd+1]+" · sorteggio in attesa",sett:w<=37?w:null,avv:null};return out;}
   if(ctx==="euro_group"||ctx==="euro_ko"){
@@ -1731,7 +1731,7 @@ function rassegnaComp232(player,ctx,es){
       out.io=out.tabella?out.tabella.findIndex(r=>r&&r.isPlayer):-1;
       const tot=((eu.groupOpponents||[]).length*2)||6;
       if(gr2.length<tot){const m=_cal(x=>x.type==="euro_group");out.prossima=m?_dalCal(m):{riga:"Fase a gironi · giornata "+(gr2.length+1)+" di "+tot,sett:null,avv:null};return out;}
-      if(out.io>=0&&out.io<=1){const w=Math.max(23,wk+2);out.prossima={riga:"Ottavi di Finale · sorteggio in attesa",sett:w<=37?w:null,avv:null};if(w>37)out.motivo="Qualificati agli ottavi, ma la stagione e' al termine.";return out;}
+      if(out.io>=0&&out.io<=1){const w=Math.max(23,wk+2);out.prossima={riga:"Ottavi di Finale · sorteggio in attesa",sett:w<=37?w:null,avv:null};if(w>37)out.motivo="Qualificati agli ottavi, ma la stagione è al termine.";return out;}
       out.motivo="Eliminati alla fase a gironi"+(out.io>=0?(" ("+(out.io+1)+"° posto)."):".");return out;}
     const KN={r16:"Ottavi di Finale",quarti:"Quarti di Finale",sf:"Semifinale",final:"Finale"},KX={r16:"quarti",quarti:"sf",sf:"final"},KW={quarti:24,sf:28,final:34};
     const ph=e.fase||eu.phase||"r16";out.tipo="tabellone";
@@ -1739,7 +1739,7 @@ function rassegnaComp232(player,ctx,es){
     out.percorso=[...(gpos?[{t:"Fase a gironi",avv:"",ris:gpos.pos+"° posto · "+gpos.pts+" pt",e:gpos.pos<=2?"V":"P",rig:false,oggi:false,riep:true}]:[]),
       ...(eu.koResults||[]).map(r=>_r(r.name||KN[r.phase]||r.phase,r.opp||r.opponent,r.homeScore,r.awayScore,r.won,r.penalties)),_r(KN[ph]||ph,e.avv,mg,og,e.vinta,e.rig,true)];
     if(!e.vinta){out.motivo="Eliminati "+({r16:"agli ottavi",quarti:"ai quarti",sf:"in semifinale",final:"in finale"}[ph]||"")+".";return out;}
-    if(ph==="final"){out.motivo=sig+" vinta: la competizione e' finita.";return out;}
+    if(ph==="final"){out.motivo=sig+" vinta: la competizione è finita.";return out;}
     const m=_cal(x=>x.type==="euro");if(m){out.prossima=_dalCal(m);return out;}
     const np=KX[ph];const w=KW[np]!=null?Math.min(37,Math.max(KW[np],wk+3)):null;out.prossima={riga:(KN[np]||np)+" · sorteggio in attesa",sett:w,avv:null};return out;}
   const nat=p.nation||"Italia";const _ESC={r16:"agli ottavi",quarti:"ai quarti",semi:"in semifinale",final:"in finale"};
@@ -1748,7 +1748,7 @@ function rassegnaComp232(player,ctx,es){
     const gN=q.isFinal?opp.length-1:opp.length;const ms=q.matches||[];
     if(q.isFinal){out.tipo="tabellone";const pts=q.pts|0;
       out.percorso=[{t:"Girone",avv:"",ris:pts+" pt",e:"V",rig:false,oggi:false,riep:true},_r("Finale",e.avv,mg,og,e.vinta,e.rig,true)];
-      out.motivo=e.vinta?"Coppa delle Nazioni vinta: la competizione e' finita.":"Sconfitti in finale: la competizione e' finita.";return out;}
+      out.motivo=e.vinta?"Coppa delle Nazioni vinta: la competizione è finita.":"Sconfitti in finale: la competizione è finita.";return out;}
     out.tipo="girone";const ms2=[...ms,{opp:e.avv,won:!!e.vinta,drew:mg===og,homeScore:mg,awayScore:og}];
     try{out.tabella=typeof natGroupTable==="function"?natGroupTable(nat,opp.slice(0,gN),ms2,"nations|"+(q.season||p.season||1)):null;}catch(_x){out.tabella=null;}
     out.io=out.tabella?out.tabella.findIndex(r=>r&&r.isPlayer):-1;
@@ -1779,7 +1779,7 @@ function rassegnaComp232(player,ctx,es){
     out.percorso=[...((em.groupMatches||[]).length?[{t:"Fase a gironi",avv:"",ris:(em.groupPts|0)+" pt",e:"V",rig:false,oggi:false,riep:true}]:[]),
       ...(em.koResults||[]).map(r=>_r(LB[r.phase]||r.phase,r.opp,r.homeScore,r.awayScore,r.won,r.penalties)),_r(LB[ph]||ph,e.avv,mg,og,e.vinta,e.rig,true)];
     if(!e.vinta){out.motivo="Eliminati "+(_ESC[ph]||"")+".";return out;}
-    if(ph==="final"){out.motivo=(em.type||"Torneo")+" vinto: la competizione e' finita.";return out;}
+    if(ph==="final"){out.motivo=(em.type||"Torneo")+" vinto: la competizione è finita.";return out;}
     const ci=OR.indexOf(ph);const np=ci>=0?OR[ci+1]:null;out.prossima={riga:(LB[np]||np||"Turno successivo")+" · avversario annunciato al ritorno in carriera",sett:null,avv:null};return out;}
   if(ctx==="national"||ctx==="nazionale"){out.tipo="nazionale";out.comp="Nazionale · amichevole";
     const m=_cal(x=>x.type==="national");if(m){out.prossima=_dalCal(m);return out;}
@@ -2176,15 +2176,15 @@ function curiosita703(player,opponent,context,isMatchHome){const L=[];try{const 
   const tg=p.totalGoals|0,tm=p.totalMatches|0;if(tm>0)L.push(`In carriera hai giocato ${tm} ${tm===1?"partita":"partite"} e segnato ${tg} gol.`);
   if(tm>=5&&tg>0)L.push(`La tua media in carriera: un gol ogni ${(tm/tg).toFixed(1).replace(".",",")} partite.`);
   const H=Array.isArray(p.matchHistory)?p.matchHistory:[];
-  if(on){const V=H.filter(x=>x&&x.opponent===on);if(V.length){const u=V[V.length-1];const es=u.won?"vinta":u.drew?"pareggiata":"persa";L.push(`Contro ${on} l'ultima volta e' finita ${u.homeScore}-${u.awayScore}: partita ${es}.`);const G=V.filter(x=>!x.injured&&!x.svincolato),gg=G.reduce((s,x)=>s+(x.goals|0),0);if(G.length>1)L.push(`Contro ${on} hai giocato ${G.length} volte e segnato ${gg} gol.`);}else if(H.length<200)L.push(`Non hai mai affrontato ${on}: e' la prima volta.`);}
+  if(on){const V=H.filter(x=>x&&x.opponent===on);if(V.length){const u=V[V.length-1];const es=u.won?"vinta":u.drew?"pareggiata":"persa";L.push(`Contro ${on} l'ultima volta è finita ${u.homeScore}-${u.awayScore}: partita ${es}.`);const G=V.filter(x=>!x.injured&&!x.svincolato),gg=G.reduce((s,x)=>s+(x.goals|0),0);if(G.length>1)L.push(`Contro ${on} hai giocato ${G.length} volte e segnato ${gg} gol.`);}else if(H.length<200)L.push(`Non hai mai affrontato ${on}: è la prima volta.`);}
   const R=H.slice(-5).filter(x=>x&&typeof x.rating==="number");if(R.length>=3)L.push(`Voto medio nelle ultime ${R.length} partite: ${(R.reduce((s,x)=>s+x.rating,0)/R.length).toFixed(1).replace(".",",")}.`);
   const B=H.filter(x=>x&&(x.goals|0)>0).sort((x,y)=>(y.goals|0)-(x.goals|0))[0];if(B&&(B.goals|0)>=2)L.push(`Il tuo record in una partita: ${B.goals} gol ${artNaz1426(B.opponent,"contro")}.`);
   const S=Array.isArray(p.standings)?p.standings:[];if(S.length&&(context==="career"||!context)&&cl){const o=ordinaClassifica259(S,(x,y)=>(y.pts|0)-(x.pts|0)||(y.gd|0)-(x.gd|0)||(y.gf|0)-(x.gf|0));const i=o.findIndex(x=>x&&(x.n===cl||x.name===cl));const j=on?o.findIndex(x=>x&&(x.n===on||x.name===on)):-1;if(i>=0&&o[i].played>0)L.push(`In classifica: ${cl} ${i+1}° con ${o[i].pts|0} punti${j>=0?`, ${on} ${j+1}° con ${o[j].pts|0}`:""}.`);}
   if(typeof p.form==="number"&&isFinite(p.form))L.push(`La tua forma oggi: ${Math.round(p.form)}.`);
-  L.push(isMatchHome===false?"Si gioca in trasferta: il pubblico sara' contro di te.":"Si gioca in casa: il pubblico e' tutto per te.");
-  L.push("Durante la partita puoi cambiare velocita': 1×, 1,5× o 2×.");
+  L.push(isMatchHome===false?"Si gioca in trasferta: il pubblico sarà contro di te.":"Si gioca in casa: il pubblico è tutto per te.");
+  L.push("Durante la partita puoi cambiare velocità: 1×, 1,5× o 2×.");
   L.push("Negli highlight scegli tu la giocata: la riuscita dipende dalle tue statistiche e dalla stanchezza.");
-  L.push("L'ingresso in campo si puo' saltare col tasto in basso a destra.");
+  L.push("L'ingresso in campo si può saltare col tasto in basso a destra.");
 }catch(_e){}return L;}
 function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchEnd,isMatchHome=true,benchStart,benchReason="",entryMinute=60,titleStakes=null,mdEuroPhase=null,onQuit=null,onSimulateNat=null,resumeState=null,soloHL=false,onSimula209=null,prePartita246=false,modo903=null,onModo903=null,onTip929=null}){/* [giro 903 · PO-454] modo903: il modo ricordato («intera»/«salta»/«solo»), scelto col tasto unico della finestra della settimana: la pre-partita si salta e si applica quel modo · onModo903(m): la pre-partita dice alla carriera quale modo hai scelto *//* [giro 929 PO-714] onTip929(k): segna nel salvataggio un suggerimento del primo giorno gia' visto (solo carriera) *//* [giro 246 PO-508] prePartita246: il provino vero (src/17) passa dalla schermata pre-partita *//* [giro 209 PO-470] onSimula209: «Simula» dall'avviso «3D non caricabile» (CareerApp: stesso percorso del tasto Simula) *//* [giro 166 PO-364 C] soloHL: partita a SOLI HIGHLIGHT, scelta nel prompt per le gare senza posta *//* [7.150.0] resumeState: ripresa DENTRO la partita dopo background (clock/punteggio salvati → rientra in fase playing) *//* [7.14.0] onSimulateNat: Simula dal pre-partita per le gare di Nazionale (entrate dal CTA, senza altra uscita) *//* [6.77.0] onQuit: uscita pulita dal matchday (pre-partita, nessuno stato toccato) *//* [6.74.0 QA-28] mdEuroPhase: fase KO della voce calendario → il banner rigori usa lo STESSO seed della risoluzione */
   const _rsCk138=resumeState?clamp(resumeState.clock|0,1,88):0;/* [7.150.0] minuto di ripresa dopo background (0 = partita normale) */
@@ -7248,7 +7248,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
              restano ammesse solo se la coordinata sta a 32-68; altrimenti si parla senza luogo. */
           const _c1all=["⚙️ "+_nc+" riceve a centrocampo e alza la testa: la squadra sale in blocco.","🔁 "+_nc+" fa girare il pallone e detta i tempi: si guadagna campo senza fretta.","⚙️ "+_nc+" imposta dal centrocampo, la linea avversaria arretra di qualche metro."];
           const _c1=(!(typeof window!=='undefined'&&window.__CPM_NO866)&&!(_pxC>=32&&_pxC<=68))?[_c1all[1],"🔁 "+_nc+" tiene palla e aspetta il movimento giusto: la manovra respira.","⚙️ "+_nc+" alza la testa e cerca l'uomo libero: la squadra sale in blocco."]:_c1all;
-          const _c2=["📈 "+_nc+" verticalizza per "+_na+", che riceve fronte alla porta.","➡️ "+_nc+" cambia lato per "+_na+": c'e' campo davanti.","🧭 Palla di "+_nc+" per "+_na+" fra le linee: la manovra si accende."];
+          const _c2=["📈 "+_nc+" verticalizza per "+_na+", che riceve fronte alla porta.","➡️ "+_nc+" cambia lato per "+_na+": c'è campo davanti.","🧭 Palla di "+_nc+" per "+_na+" fra le linee: la manovra si accende."];
           return[
             {t:_c1[_hpO("c1")%_c1.length],x:_XO(_pxC),y:_pyC,chi:_c.i},
             {t:_c2[_hpO("c2")%_c2.length],x:_XO(_pxA),y:_pyA,chi:_a.i},

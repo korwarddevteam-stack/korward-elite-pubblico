@@ -504,7 +504,7 @@ function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boo
   if(!f.inj&&p.injured)F.push({p:90,e:"🩹",t:"Ti sei fatto male"+(p.injuryType?(": "+String(p.injuryType).toLowerCase()):"")+(p.injuryWeeks?(" · fuori "+p.injuryWeeks+" settiman"+(p.injuryWeeks===1?"a":"e")):"")});
   const dc=(p.nationalCaps||0)-f.caps,dg=(p.nationalGoals||0)-f.ng;
   if(dc>0)F.push({p:80,e:"🏳️",t:(dc===1?"1 partita":dc+" partite")+" con la Nazionale"+(dg>0?(" · "+dg+" gol"):"")});
-  if(R.squadra&&R.squadra.pos&&R.squadra.pos0&&R.squadra.pos===1&&R.squadra.pos0>1)F.push({p:75,e:"🔝",t:"La tua squadra e' salita in testa alla classifica"});
+  if(R.squadra&&R.squadra.pos&&R.squadra.pos0&&R.squadra.pos===1&&R.squadra.pos0>1)F.push({p:75,e:"🔝",t:"La tua squadra è salita in testa alla classifica"});
   else if(R.squadra&&R.squadra.pos&&R.squadra.pos0&&R.squadra.pos0===1&&R.squadra.pos>1)F.push({p:75,e:"📉",t:"La tua squadra ha perso il primo posto"});
   let best=null;mh.forEach(m=>{const k=(m.goals||0)*2+(m.assists||0);if(k>=4&&(!best||k>best.k))best={k,m};});
   if(best){const m=best.m,gg=m.goals||0;F.push({p:60,e:"⚽",t:(gg>=3?"Tripletta":gg===2?"Doppietta":(gg+(gg===1?" gol":" gol")))+(m.assists?(" e "+m.assists+" assist"):"")+" contro "+(m.opponent||"l'avversario")});}
@@ -515,9 +515,9 @@ function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boo
   R.fatti=F.sort((x,y)=>y.p-x.p).slice(0,3);
   return R;}catch(_e){return null;}}
 /* cosa fare adesso, per ogni motivo di fermata: una riga sola, in parole */
-const AZIONE1243={"partita chiave":"Questa la giochi tu: la trovi qui sotto.","mercato":"C'e' una proposta da guardare: decidi tu.","chiamata":"Ti hanno convocato: la partita ti aspetta.",
-  "momento importante":"Una scelta che conta: e' aperta davanti a te.","intervista":"Ti aspettano per un'intervista.","infortunio":"Ti sei fatto male: guarda lo stato del recupero.",
-  "fine stagione":"La stagione e' finita: vai al resoconto.","scelta da fare":"C'e' una scelta che il gioco non fa al posto tuo.","hai cambiato schermata":"Hai cambiato schermata: riparti quando vuoi.",
+const AZIONE1243={"partita chiave":"Questa la giochi tu: la trovi qui sotto.","mercato":"C'è una proposta da guardare: decidi tu.","chiamata":"Ti hanno convocato: la partita ti aspetta.",
+  "momento importante":"Una scelta che conta: è aperta davanti a te.","intervista":"Ti aspettano per un'intervista.","infortunio":"Ti sei fatto male: guarda lo stato del recupero.",
+  "fine stagione":"La stagione è finita: vai al resoconto.","scelta da fare":"C'è una scelta che il gioco non fa al posto tuo.","hai cambiato schermata":"Hai cambiato schermata: riparti quando vuoi.",
   "nessun progresso":"Qualcosa aspetta una tua risposta.","apertura di stagione":"Si apre la stagione nuova: tocca a te.","fermato da te":"Ti sei fermato tu: riparti quando vuoi.","rinnovo":"Il contratto aspetta una risposta."};
 /* [giro 1243] il riepilogo a schermo: perche' (in evidenza) → la tua squadra → tu → da ricordare → scelte fatte da solo (a un tocco) */
 function _tinta1243(c){try{const h=String(c||"").replace("#","");if(!/^[0-9a-f]{6}$/i.test(h))return null;const v=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255),l=0.2126*v[0]+0.7152*v[1]+0.0722*v[2];return (l>0.06&&l<0.8)?c:null;}catch(_e){return null;}}/* il colore del club solo se si vede sul fondo scuro e non e' quasi bianco */
@@ -761,7 +761,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       try{window.__CPM_RECUPERO103={n:r.voci.length,voci:r.voci.map(v=>v.matchday)};}catch(_e){}
       const _lbl=r.voci.map(v=>`G${v.matchday} vs ${v.opp} ${v.r.homeScore}-${v.r.awayScore}`).join(" · ");
       return{...p,calendar:r.calendar,standings:r.standings,
-        log:[`📋 Recupero campionato: ${r.voci.length===1?"una giornata saltata e' stata giocata":r.voci.length+" giornate saltate sono state giocate"} senza di te — ${_lbl}.`,...(p.log||[])].slice(0,60)};});
+        log:[`📋 Recupero campionato: ${r.voci.length===1?"una giornata saltata è stata giocata":r.voci.length+" giornate saltate sono state giocate"} senza di te — ${_lbl}.`,...(p.log||[])].slice(0,60)};});
   }catch(_e){}};
   useEffect(()=>{if(_g1335()&&!_mig1335.current)return;_recupero1335(player);},[player]);// eslint-disable-line
   /* [7.999.107 rete di sicurezza per le COPPE, seguito di PO-182] Il recupero 7.999.103 copre solo il campionato. Una gara di coppa
@@ -878,7 +878,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     if(!chiudiSaltate723(player))return;
     setPlayer(p=>{const r=chiudiSaltate723(p);if(!r)return p;
       try{window.__CPM_SALT723={n:r.righe.length,righe:r.righe,week:p.week||1};}catch(_e){}
-      return{...r.p,log:[`📋 Gara di coppa saltata, simulata senza di te (non c'e' recupero a fine stagione): ${r.righe.join(" · ")}.`,...(p.log||[])].slice(0,60)};});
+      return{...r.p,log:[`📋 Gara di coppa saltata, simulata senza di te (non c'è recupero a fine stagione): ${r.righe.join(" · ")}.`,...(p.log||[])].slice(0,60)};});
   }catch(_e){}},[player]);// eslint-disable-line
   /* [7.999.104 PO-181] IL GIRONE DELL'EUROPEO/MONDIALE SI APRE DALLO STATO, NON DA UNA STRADA. La transizione qualificazioni→girone
      stava solo in doAdvanceWeek (weekVal===24): se la W.24 si attraversava giocando o simulando la gara di club (simulateAndAdvance,
@@ -1323,7 +1323,12 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
         if(!t1548Ref.current){setAttesa1548(true);t1548Ref.current=setTimeout(()=>{setAttesa1548(false);},4000);}}
       setNotifPending(false);return;}/* [giro 1548] sul bilancio: tutti gli avvisi in un riquadro, tasto attivo dopo 4 s */
     let nx=notifQRef.current.shift();
-    while(nx&&!nx.iv247&&nx.wk&&(nx.prio?(!(typeof window!=="undefined"&&window.__CPM_NO_G1664)&&nx.wk<notifWkRef.current-1):nx.wk<notifWkRef.current))nx=notifQRef.current.shift();/* stantio: la settimana e' cambiata · [giro 1664] anche un prioritario (il risultato della gara) scade dopo una settimana: in carriera vera il «Vittoria 2–0 … voto 7,7» della 6ª settimana usciva alla 10ª, da infortunato, come fosse l'ultima gara (coda ferma dietro i momenti a tutto schermo). Il risultato della settimana appena chiusa resta. Rosso __CPM_NO_G1664 */
+    /* [giro 1666] anche un avviso rimasto in coda per un'intervista o una scena a tutto schermo (iv247) scade: dalla settimana prima in
+       poi resta, piu' vecchio no. Prima non scadeva mai: alla 1ª settimana della stagione 2 usciva «Qualificazioni Europeo · giornata
+       4 di 8 (sim): 0–0 vs Turchia · Cap #9» della sosta della settimana 35, dopo la Coppa delle Nazioni d'estate. La settimana prima
+       della 1ª e' l'estate della stagione prima (39). Rosso __CPM_NO_G1666. */
+    const _cur1666=notifWkRef.current,_prev1666=(_cur1666%100===1)?_cur1666-100+38:_cur1666-1,_no1666=typeof window!=="undefined"&&window.__CPM_NO_G1666;
+    while(nx&&nx.wk&&(nx.iv247?(!_no1666&&nx.wk<_prev1666):nx.prio?(!(typeof window!=="undefined"&&window.__CPM_NO_G1664)&&nx.wk<(_no1666?_cur1666-1:_prev1666)):nx.wk<_cur1666))nx=notifQRef.current.shift();/* stantio: la settimana e' cambiata · [giro 1664] anche un prioritario (il risultato della gara) scade dopo una settimana: in carriera vera il «Vittoria 2–0 … voto 7,7» della 6ª settimana usciva alla 10ª, da infortunato, come fosse l'ultima gara (coda ferma dietro i momenti a tutto schermo). Il risultato della settimana appena chiusa resta. Rosso __CPM_NO_G1664 */
     if(!nx){setNotifPending(false);return;}
     const _q=notifQRef.current.length,_dur=_q>=4?1500:_q>=2?2100:_q>=1?2800:3600;
     /* [giro 1200d provvisorio] il toast sta in basso, sopra la barra: se sotto di lui c'e' a vista un tasto «Gioca», «Simula» o «Vivi la settimana»
@@ -2390,7 +2395,7 @@ const getThisWeekMatchday=()=>{
       /* richiesta di cessione: valutata «dopo 2 settimane» su qualunque path (blocco inline ~22088) */
       if(p.transferRequest?.status==="pending"&&(curW-(p.transferRequest.week||1))>=2){
         const _pres=p.club?.p||65;const _acceptProb=richiesta1008(p,_pres<65?0.65:_pres<80?0.45:0.25);/* stessa curva del blocco inline (+ giro 1008) */const _pq1008=perche1008(p);
-        if(Math.random()<_acceptProb){setPlayer(q=>({...q,transferRequest:{...q.transferRequest,status:"accepted"},transferListed:true}));setTimeout(()=>notify("🤝 Il club accetta la tua richiesta. Sei in lista transfer."+_pq1008,TH.success),300);}
+        if(Math.random()<_acceptProb){setPlayer(q=>({...q,transferRequest:{...q.transferRequest,status:"accepted"},transferListed:true}));setTimeout(()=>notify(t1665("🤝 Il club accetta la tua richiesta. Sei in lista trasferimenti.","🤝 Il club accetta la tua richiesta. Sei in lista transfer.")+_pq1008,TH.success),300);}
         else{const _ctPen=Math.random()<0.5?-8:-5;setPlayer(q=>({...q,transferRequest:{...q.transferRequest,status:"rejected"},coachTrust:clamp((q.coachTrust||60)+_ctPen,0,100)}));setTimeout(()=>notify(`❌ Il club respinge la cessione (${_ctPen} fiducia mister).${_pq1008}`,TH.danger),300);}
       }
       /* MVP del Mese a fine W6/12/18/24 (stesse formule del blocco inline ~22187) */
@@ -2944,7 +2949,8 @@ const getThisWeekMatchday=()=>{
         const pp=Math.max(0,fs.findIndex(t=>t.id===ci||(t.n||t.name)===(player.club&&player.club.n)));
         setSeasonEndData({season:player.season,club:player.club,finalStandings:fs,playerStats:{goals:player.goals||0,assists:player.assists||0,matches:player.matches||0,ovr:player.ovr||60},champion:fs[0]||null,playerPos:pp,isChampion:pp===0,awards:(player.lastAwards&&player.lastAwards.aw)||null,seasonObjectives:player.seasonObjectives||[],rival:null,euro:player.euro||null,leagueOverrides:player.leagueOverrides||{}});
         setScreen("seasonEnd");return true;}catch(e){return "error:"+(e&&e.message);}},
-      toast1664:(m,o)=>{try{notify(m,TH.primary,o);return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 1664] accoda un avviso (guardiano testi-1664) */
+      toast1664:(m,o)=>{try{notify(m,TH.primary,o);return true;}catch(e){return "error:"+(e&&e.message);}},
+      toast1666:(m)=>{notifQRef.current.push({msg:m,color:TH.primary,prio:false,wk:notifWkRef.current,iv247:true});setNotifPending(true);return notifWkRef.current;},/* [giro 1666] solo sonda: un avviso rimasto in coda per un'intervista *//* [giro 1664] accoda un avviso (guardiano testi-1664) */
       forceIv1660:(q)=>{try{setInterviewModal({q,paper:NEWSPAPERS[0],opponent:"FC Test",matchCtx:"weekly"});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 1660] apre un'intervista con la domanda data (guardiano testi-1660) */
       forceIv183:(i,ctx,part)=>{try{const q=IV_FATTI183[i|0];if(!q)return "nessuna";setInterviewModal({q,paper:NEWSPAPERS[(i|0)%NEWSPAPERS.length],opponent:"FC Test",matchCtx:ctx||"win",partita24:part||{hs:2,as:1,casa:true,voto:7.9,gol:2}});return q.q;}catch(e){return "error:"+(e&&e.message);}},/* [giro 183] foto delle domande nuove sui fatti (solo sonde) */
       forceInterview:(ctx,fuori,x1360)=>{try{const iw=pickInterviewByCtx({...player,lastMatchCtx:ctx||"win"});setInterviewModal({...(x1360?{casa1360:x1360.casa,comp1360:(typeof compIntervista1360==="function")?compIntervista1360(player,x1360.context||"league"):null}:{})/* [giro 1360] solo banco: chi ospita e competizione */,...(x1360&&x1360.notable?{notable:x1360.notable}:{})/* [giro 1577] solo banco: etichetta della partita */,q:iw.q,paper:(player.journalists||[])[0]||null,journalistId:((player.journalists||[])[0]||{}).id,opponent:"FC Test",matchCtx:ctx||"win",partita24:(ctx||"win")==="loss"?{hs:0,as:2,casa:true,voto:5.5,gol:0}:(ctx==="draw")?{hs:1,as:1,casa:true,voto:6.5,gol:1}:{hs:2,as:1,casa:true,voto:7.5,gol:1},...(fuori?{partita24:{hs:2,as:1,casa:false,voto:7.5,gol:1}}:{})});return true;}catch(e){return "error:"+(e&&e.message);}},/* [7.43.0] collaudo mixed zone 3D */
@@ -3149,7 +3155,7 @@ const getThisWeekMatchday=()=>{
       const rng=mkRng((p.nation||"Italia")+season);
       const opps=[...natOppPool10(NAT_POOL_EU.includes(p.nation||"Italia")?"Europeo":"Mondiale").filter(n=>n!==(p.nation||"Italia"))].sort(()=>rng()-.5).slice(0,3);/* [6.46.0] Coppa Nazioni = continentale (europee) · [6.74.0 QA-12] per le nazioni extra-europee usa il pool mondiale (Brasile non gioca un torneo di sole europee) */
       return {patch:{nationsCupQueue:{active:true,opponents:opps,matchIdx:0,pts:0,matches:[],done:false,season}},
-        notif:{msg:_e723?"🌍 Estate: sei convocato per la Coppa delle Nazioni! Il campionato e' finito, 3 partite con la Nazionale prima della nuova stagione.":"🌍 Sei convocato per la Coppa delle Nazioni! Gioca le 3 partite dal tuo profilo.",col:TH.accent,delay:600}};
+        notif:{msg:_e723?"🌍 Estate: sei convocato per la Coppa delle Nazioni! Il campionato è finito, 3 partite con la Nazionale prima della nuova stagione.":"🌍 Sei convocato per la Coppa delle Nazioni! Gioca le 3 partite dal tuo profilo.",col:TH.accent,delay:600}};
     }
     // Europeo/Mondiale — ogni 4 stagioni pro (qualificazioni a W20)
     if((_t706==="Mondiale"||_t706==="Europeo")&&(!_e723||(wk>=8&&_qw723.length>0))&&(p.nationalCaps||0)>=3&&!p.euroMondiale?.active&&!(p.worldMemory||[]).some(m=>m.type==="euro_mondiale"&&m.season===season)&&!(p.nationsCupQueue?.active&&!p.nationsCupQueue?.done)){
@@ -4138,7 +4144,7 @@ const getThisWeekMatchday=()=>{
       if(wk>=10&&dr>=6&&gf>=ga)return R("attacco","⚡","La filosofia è attaccare",V("attacco",[
         gf+" gol fatti e "+ga+" subiti: qui si è scelto di divertire e rischiare, e il mercato segue quell'idea. Il mister ripete che le partite si vincono davanti.",
         "Il segno più nella differenza reti (+"+dr+") non è un caso: la società compra gamba e qualità offensiva, poi si vedrà dietro.",
-        "Un'identita' c'e', ed è offensiva: "+gf+" gol segnati. In sala video si parla più di come attaccare gli spazi che di come coprirli."]),"good");
+        "Un'identità c'è, ed è offensiva: "+gf+" gol segnati. In sala video si parla più di come attaccare gli spazi che di come coprirli."]),"good");
       if(wk>=10&&ga<=Math.round(gf*0.8)&&ga<=Math.max(8,Math.round(wk*0.9)))return R("difesa","🛡️","Prima non prenderle",V("difesa",[
         "Solo "+ga+" gol subiti: il progetto parte da dietro, e ogni acquisto passa dalla domanda «regge?».",
         "La società ha costruito un blocco che concede pochissimo ("+ga+" reti al passivo). Non farà innamorare nessuno, ma i punti arrivano.",
@@ -4540,7 +4546,7 @@ const getThisWeekMatchday=()=>{
       const _ya430=Math.max(0,sn-((typeof _hLast438!=="undefined"&&_hLast438.season)||h.season||sn));
       const _EXV=[
         (n,c,y)=>`${n}, dal ${c} — ${y} stagioni fa, un'altra vita. Ha smesso: allena i Pulcini del quartiere. «Ho detto ai bambini che i tuoi gol li inventavo io in allenamento. Non mi crede nessuno. Mandami un video in cui lo confermi, ti pago in lasagne di mia suocera».`,
-        (n,c,y)=>`Vocale di ${n}: «Lo sai che al ${c} c'e' ancora il tuo armadietto? ${y} stagioni e nessuno lo tocca. Il magazziniere dice che è un santuario, io dico che è pigrizia. Comunque dentro c'e' ancora il tuo phon: lo vendo all'asta o me lo tengo?»`,
+        (n,c,y)=>`Vocale di ${n}: «Lo sai che al ${c} c'è ancora il tuo armadietto? ${y} stagioni e nessuno lo tocca. Il magazziniere dice che è un santuario, io dico che è pigrizia. Comunque dentro c'è ancora il tuo phon: lo vendo all'asta o me lo tengo?»`,
         (n,c,y)=>`${n} ti chiama per farti gli auguri — con due mesi di ritardo. «Meglio tardi che mai: ai tempi del ${c} arrivavo in ritardo pure ai raduni, almeno sono rimasto coerente». Mezz'ora dopo state ancora ridendo dei ritiri di ${y} stagioni fa.`,
         (n,c,y)=>`È ${n}: ti ha preso all'asta del fantacalcio aziendale. «${y} stagioni che non ci vediamo e mi fido ancora solo di te. Ti ho pagato più del mio stipendio: non farmi fare figuracce coi colleghi, capitano». Chiudi la chiamata che stai ancora sorridendo.`,
         (n,c,y)=>`${n}, voce più rotonda di come la ricordavi: «Dal ${c} sono passati ${y} anni e otto chili, ma il mancino è rimasto un violino. Al torneo dei veterani li lascio tutti sul posto. Vieni a vedermi giocare, per una volta tu in tribuna e io in campo».`,
@@ -6413,7 +6419,7 @@ const getThisWeekMatchday=()=>{
             setTimeout(()=>notify(fin?`🌍 Il CT ti convoca per la sosta: ${_t440?`qualificazione ${_c440w.tipo}, giornata ${_t440.r} di 8,`:"amichevole"} vs ${_callupOpp}, settimana ${_natW} — ${_ruolo155}.`:`🌍 Convocazione in Nazionale! Amichevole vs ${_callupOpp} — settimana ${_natW}.`,TH.accent),700);
           }
           else if(fin&&!(typeof window!=='undefined'&&window.__CPM_NO_C3D1)&&(_no1351()||!(_em35&&_em35.active&&!_em35.done&&_em35.phase==="qualificazioni"&&(_em35.qualWeeks||[]).indexOf(weekVal)>=0))/* [giro 1351] nella sosta della qualificazione la gara col CT la giochi (euroMondiale_qualif): «ti avrebbe convocato, ma» era falso */){/* [giro 94 D1] convocato ma senza una settimana dove giocare: lo si dice, mai il silenzio */
-            const _perche94=_torneo35?"la Nazionale e' impegnata nel torneo":"la sosta coincide con gli impegni del club e non c'e' una settimana libera";
+            const _perche94=_torneo35?"la Nazionale è impegnata nel torneo":"la sosta coincide con gli impegni del club e non c'è una settimana libera";
             setPlayer(pp=>({...pp,log:[`📋 Sosta di settimana ${weekVal}: il CT ti avrebbe convocato, ma ${_perche94}.`,...(pp.log||[])].slice(0,60)}));
             setTimeout(()=>notify(`📋 Il CT ti voleva per la sosta, ma ${_perche94}.`,TH.warning),700);
           }
@@ -6830,7 +6836,7 @@ const getThisWeekMatchday=()=>{
           const _acceptProb=richiesta1008(updP,_pres<65?0.65:_pres<80?0.45:0.25);/* [giro 1008] ±15 punti dal rapporto col presidente */const _pq1008=perche1008(updP);
           if(Math.random()<_acceptProb){
             updP={...updP,transferRequest:{...updP.transferRequest,status:"accepted"},transferListed:true};
-            setTimeout(()=>notify("🤝 Il club accetta la tua richiesta. Sei in lista transfer."+_pq1008,TH.success),300);
+            setTimeout(()=>notify(t1665("🤝 Il club accetta la tua richiesta. Sei in lista trasferimenti.","🤝 Il club accetta la tua richiesta. Sei in lista transfer.")+_pq1008,TH.success),300);
           }else{
             const _ctPen=Math.random()<0.5?-8:-5;
             updP={...updP,transferRequest:{...updP.transferRequest,status:"rejected"},coachTrust:clamp((updP.coachTrust||60)+_ctPen,0,100)};
@@ -7447,7 +7453,7 @@ const getThisWeekMatchday=()=>{
           const _gopp=_eshuf.slice(0,3);
           if(_gopp.length>=3){
             newEuro={active:true,competition:_ec,phase:"group",groupOpponents:_gopp,pts:0,groupResults:[],qualified:false,champion:false,eliminated:false,koResults:[],koRound:0};
-            {const _ecFull83={UCL:"Coppa dei Campioni",UEL:"Coppa Europa",UECL:"Coppa Conference"}[_ec]||"Europa";const _small83=(_euC717?.p||60)<62;_euroQualLog83=`🌍 QUALIFICAZIONE IN ${_ecFull83.toUpperCase()}!${_small83?` Impresa storica per ${_euC717?.n||"il club"}!`:` ${_euC717?.n||"Il club"} torna in Europa.`}`;}
+            {const _ecFull83=nomeEC1665(_ec)||"Europa";const _small83=(_euC717?.p||60)<62;_euroQualLog83=`🌍 QUALIFICAZIONE IN ${_ecFull83.toUpperCase()}!${_small83?` Impresa storica per ${_euC717?.n||"il club"}!`:` ${_euC717?.n||"Il club"} torna in Europa.`}`;}
             // Add 6 playable group stage matches to the new season calendar (home+away vs each opponent)
             const _egSlots=[{w:5,h:true},{w:7,h:false},{w:10,h:true},{w:12,h:false},{w:14,h:true},{w:16,h:false}]; // Sprint 138: H-A-H-A-H-A alternation
             _gopp.forEach((opp,i)=>{
@@ -7479,7 +7485,7 @@ const getThisWeekMatchday=()=>{
           if(_go199.length>=3){
             newCalendar=newCalendar.filter(m=>m.type!=="euro_group");/* il girone del piazzamento (tier più basso) lascia il posto a quello da campione in carica */
             newEuro={active:true,competition:_euHold199,phase:"group",groupOpponents:_go199,pts:0,groupResults:[],qualified:false,champion:false,eliminated:false,koResults:[],koRound:0};
-            const _ecF199={UCL:"Coppa dei Campioni",UEL:"Coppa Europa",UECL:"Coppa Conference"}[_euHold199]||"Europa";
+            const _ecF199=nomeEC1665(_euHold199)||"Europa";
             _euroQualLog83=`🌍 ${p.club?.n||"Il club"} in ${_ecF199.toUpperCase()} DI DIRITTO: da campione in carica il posto non si discute!`;
             const _egS199=[{w:5,h:true},{w:7,h:false},{w:10,h:true},{w:12,h:false},{w:14,h:true},{w:16,h:false}];
             _go199.forEach((opp,i)=>{/* [6.92.0] girone stile UCL: andata G1-G3, ritorno speculare G4-G6 */
@@ -7517,7 +7523,7 @@ const getThisWeekMatchday=()=>{
               const _cn662=p.club?.n||"Il club";
               _euroQualLog83=_daConf662?`🏆 ${_cn662} ha vinto la Coppa Nazionale: dalla Conference alla COPPA EUROPA!`:`🏆 ${_cn662} ha vinto la Coppa Nazionale: posto in COPPA EUROPA!${playerClubRelegated?" La retrocessione non lo toglie.":""}`;
               _euroVia662="coppa";
-              _euroDiary662={season:newSeason,week:1,type:"story",e:"🏆",headline:_daConf662?"La coppa vale la Coppa Europa":"In Europa con la Coppa Nazionale",body:_daConf662?`Il piazzamento valeva la Conference: la Coppa Nazionale vinta porta ${_cn662} in Coppa Europa.`:`Fuori dai posti europei in campionato${playerClubRelegated?" e retrocesso":""}, ${_cn662} va in Coppa Europa grazie alla Coppa Nazionale vinta.`,color:"#f97316"};
+              _euroDiary662={season:newSeason,week:1,type:"story",e:"🏆",headline:_daConf662?"La coppa vale la "+nomeEC1665("UEL"):"In Europa con la Coppa Nazionale",body:_daConf662?`Il piazzamento valeva la ${t1665(EURO_NOME1665.UECL,"Conference")}: la Coppa Nazionale vinta porta ${_cn662} in ${nomeEC1665("UEL")}.`:`Fuori dai posti europei in campionato${playerClubRelegated?" e retrocesso":""}, ${_cn662} va in ${nomeEC1665("UEL")} grazie alla Coppa Nazionale vinta.`,color:"#f97316"};
             }
             newEuro={active:true,competition:_ec99,phase:"group",groupOpponents:_gopp99,pts:0,groupResults:[],qualified:false,champion:false,eliminated:false,koResults:[],koRound:0};
             const _egSlots99=[{w:5,h:true},{w:7,h:false},{w:10,h:true},{w:12,h:false},{w:14,h:true},{w:16,h:false}]; // Sprint 138: H-A-H-A-H-A alternation
@@ -7841,7 +7847,7 @@ const getThisWeekMatchday=()=>{
     const _r910=!!(o.salto323&&_g910()&&(player.proStatus||"u18")==="u18");/* [giro 910 · PO-625] un no a gennaio non e' il rifiuto di sempre */
     if(_r910&&!((player.salto323&&player.salto323.coda)||[]).length){/* l'ultima offerta di gennaio: resti in Primavera fino a giugno */
       setPlayer(p=>({...p,morale:clamp((p.morale||70)+RESTO910.morale,0,100),coachTrust:clamp((p.coachTrust==null?60:p.coachTrust)+RESTO910.fiducia,0,100),
-        diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🌱",headline:"Resto in Primavera fino a giugno",body:`Hai detto no a ${o.club?.n||"un club"}: un po' di dispiacere, ma il mister della Primavera apprezza. Se a giugno il tuo rendimento e' ancora fra i migliori, il primo contratto della prima squadra e' tuo.`,color:TH.muted}]),
+        diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🌱",headline:"Resto in Primavera fino a giugno",body:`Hai detto no a ${o.club?.n||"un club"}: un po' di dispiacere, ma il mister della Primavera apprezza. Se a giugno il tuo rendimento è ancora fra i migliori, il primo contratto della prima squadra è tuo.`,color:TH.muted}]),
         log:["🌱 Resto in Primavera fino a giugno: fiducia del mister +4, morale -2.",...(p.log||[])].slice(0,60)}));
       notify("🌱 Resti in Primavera: fiducia del mister +4 · morale -2",TH.primary);
       return;
@@ -8208,7 +8214,7 @@ const getThisWeekMatchday=()=>{
           t:(p.persBase646&&p.persBase646.s===(p.season||1))?p.persBase646.t:_persBase646(p),r:clamp((38-(p.week||1))/38,0.2,1)}}:{}),
         contract:_newContract98,coach:_newCoach98,coachTrust:50,...((()=>{/* [giro 94 D9 — rosso __CPM_NO_C3D9] la promessa dell'offerta entra in squadra: ruolo e fiducia del mister coerenti col minutaggio stimato che il giocatore ha letto prima di firmare */if(typeof window!=='undefined'&&window.__CPM_NO_C3D9)return {};const _m94=+tc.minutaggio||0;if(!(_m94>0))return {};const _r94=_m94>=70?'titolare':_m94>=45?'rotazione':'riserva';return {coachTrust:_r94==='titolare'?74:_r94==='rotazione'?60:50,squadRole:_r94,ruoloPromesso94:{r:_r94,s:p.season||1,min:_m94}};})()),loan:_newLoan,fitnessCoachRel:50,assistantCoachRel:50,teamChemistry:42,/* [7.325.0 collaudo PO con screenshot «appena arrivato nel nuovo club e' impossibile» — Preparatore 100, Vice-Mister 100, Chimica 100 il giorno dell'arrivo] i rapporti dello spogliatoio VECCHIO seguivano il giocatore nel trasloco: il mister ripartiva da 50, preparatore/vice/chimica no. Nel nuovo club preparatore e vice non ti conoscono (50 = neutro) e la chimica parte SOTTO il default 60 (42: sei il nuovo arrivato, il posto nello spogliatoio si guadagna). Stessa classe corretta anche su transizione pro e rientro dal prestito. */
         morale:clamp((p.morale||70)+(tc.moralBonus||10),0,100),growthBoost:(tc.growthBonus>0?{pct:tc.growthBonus,until:p.season||1}:p.growthBoost||null),/* [7.999.50] crescita dell'offerta fino a fine stagione */offerHistory:[...(p.offerHistory||[]),{club:tc.club.n,type:tc.type,season:p.season,accepted:true}],...((tc.salto323&&(p.proStatus||"u18")==="u18")?{/* [giro 323] salto a gennaio: riga di diario, Primavera contata a parte, decisione chiusa */
-          diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🚀",headline:"Promosso a gennaio",body:tc.salto323.tipo==="promozione"?`La prima squadra ti chiama a meta' stagione: lasci la Primavera dopo ${p.matches||0} presenze e ${p.goals||0} gol.`:`${tc.club.n} ti porta tra i professionisti a meta' stagione: lasci la Primavera dopo ${p.matches||0} presenze e ${p.goals||0} gol.`,color:TH.goldText}]),
+          diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🚀",headline:"Promosso a gennaio",body:tc.salto323.tipo==="promozione"?`La prima squadra ti chiama a metà stagione: lasci la Primavera dopo ${p.matches||0} presenze e ${p.goals||0} gol.`:`${tc.club.n} ti porta tra i professionisti a metà stagione: lasci la Primavera dopo ${p.matches||0} presenze e ${p.goals||0} gol.`,color:TH.goldText}]),
           primavera323:{s:p.season||1,club:(p.club&&p.club.n)||"",presenze:p.matches||0,gol:p.goals||0,assist:p.assists||0},
           /* la mezza stagione di Primavera e' una riga di storia GIOVANILE (club «… Primavera»: proCareerOf la scorpora) e i contatori
              della stagione ripartono da zero col club senior, cosi' la riga da professionista di fine stagione conta solo i grandi */
@@ -9673,7 +9679,7 @@ const getThisWeekMatchday=()=>{
         ):(
         <Modal open onClose={()=>setShowMatchPrompt(null)} width={420} foglio>
           {(()=>{const _av=(typeof CLUBS!=="undefined"&&CLUBS.find(c=>c.id===showMatchPrompt.opponentId))||{n:showMatchPrompt.opponentName,a:(showMatchPrompt.opponentName||"?").replace(/^FC\s+/,"").slice(0,3).toUpperCase()};
-            const _tipo=showMatchPrompt.type==="national"?"Nazionale · amichevole":showMatchPrompt.type==="cup"?("Coppa nazionale"+(showMatchPrompt.cupRoundName?" · "+showMatchPrompt.cupRoundName:"")):(showMatchPrompt.type==="euro_group"||showMatchPrompt.type==="euro")?({UCL:"Korward Champions Cup",UEL:"Korward Europa Cup",UECL:"Korward Conference Cup"}[showMatchPrompt.competition||player.euro?.competition||"UCL"]||"Coppa europea"):(player.club?.lg||"Campionato");
+            const _tipo=showMatchPrompt.type==="national"?"Nazionale · amichevole":showMatchPrompt.type==="cup"?(t1665("Coppa Nazionale","Coppa nazionale")+(showMatchPrompt.cupRoundName?" · "+showMatchPrompt.cupRoundName:"")):(showMatchPrompt.type==="euro_group"||showMatchPrompt.type==="euro")?({UCL:"Korward Champions Cup",UEL:"Korward Europa Cup",UECL:"Korward Conference Cup"}[showMatchPrompt.competition||player.euro?.competition||"UCL"]||"Coppa europea"):(player.club?.lg||"Campionato");
             const _c912=(!showMatchPrompt.type||showMatchPrompt.type==="league")?chiamata912(player):null;/* [giro 912 · PO-356 A] settimana della chiamata in prima squadra */
             const _dec=coachDecision&&showMatchPrompt.type!=="national"&&!_c912?coachDecision:null;
             const _pv912=_c912&&!_c912.giocata;/* la partita da giocare e' quella dei grandi */
@@ -10097,7 +10103,7 @@ const getThisWeekMatchday=()=>{
                scorre sopra. Rosso __CPM_NO_G1430 = tasti affiancati in fondo al corpo. */}
             {(typeof window!=='undefined'&&window.__CPM_NO_G1430)&&<div data-cpm="apertura1430" style={{display:"flex",gap:8}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" onClick={()=>setOpModo425({s:_snW,m:"completa"})} style={{flexShrink:0}}>Completa</Btn></div>}
           </Modal>);
-        const _ecNW={UCL:"Coppa dei Campioni",UEL:"Coppa Europa",UECL:"Coppa Conference"}[_euW?.competition]||"Coppa Europea";
+        const _ecNW=nomeEC1665(_euW?.competition)||"Coppa Europea";
         return(
         <Modal open dismissable={false} width={430}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
             {/* [giro 1536 · PO-1763] col testo al 200% un passo della settimana d'apertura (mercato: arrivi e partenze) e' piu' alto dello
@@ -10190,8 +10196,8 @@ const getThisWeekMatchday=()=>{
               <div style={{display:"flex",flexDirection:"column",gap:8}}>
                 <Btn v="danger" fw onClick={()=>{setPlayer(p=>{const sn2=p.season||1;return{...p,retireAnnounced:sn2,retireAskedSeason:sn2,
                   morale:clamp((p.morale||70)+6,0,100),popularity:clamp((p.popularity||20)+8,0,100),
-                  diary:capDiary([...(p.diary||[]),{season:sn2,week:p.week||1,type:"addio",e:"🏁",headline:"L'annuncio: e' l'ultima stagione",body:`«Ho dato tutto a questo sport. A fine stagione appendo gli scarpini.» Il mondo del calcio si ferma ad applaudire · S.${sn2}`,color:"#92400e"}]),
-                  log:[`🏁 L'ANNUNCIO: questa e' l'ultima stagione. Da oggi ogni partita e' un addio — il tour comincia.`,...(p.log||[])].slice(0,60)};});
+                  diary:capDiary([...(p.diary||[]),{season:sn2,week:p.week||1,type:"addio",e:"🏁",headline:"L'annuncio: è l'ultima stagione",body:`«Ho dato tutto a questo sport. A fine stagione appendo gli scarpini.» Il mondo del calcio si ferma ad applaudire · S.${sn2}`,color:"#92400e"}]),
+                  log:[`🏁 L'ANNUNCIO: questa è l'ultima stagione. Da oggi ogni partita è un addio — il tour comincia.`,...(p.log||[])].slice(0,60)};});
                   setTimeout(()=>notify(_g200x()?"🏁 Annuncio fatto: il TOUR D'ADDIO comincia. Ogni stadio vorrà salutarti.":"🏁 Annuncio fatto: il TOUR D'ADDIO comincia. Ogni stadio vorra' salutarti.","#b45309"),600);}}>📣 Annuncio il ritiro — questa è l'ultima stagione</Btn>
                 <Btn v="ghost" onClick={()=>setPlayer(p=>({...p,retireAskedSeason:p.season||1}))}>🔁 Non ancora — si gioca</Btn>
               </div>
@@ -10995,7 +11001,7 @@ const getThisWeekMatchday=()=>{
           gia' («sorteggi»), quindi il wizard la propone e togliere la card non la rende irraggiungibile. */}
       {_OPENING_HOME_CARDS&&tab==="dashboard"&&player.euro?.active&&player.euro.phase==="group"&&((player.euro.groupResults||[]).length===0)&&player.drawSeen!==(player.season||1)&&(()=>{
         const _eu=player.euro,_opps=_eu.groupOpponents||[];if(_opps.length<3)return null;
-        const _ecN={UCL:"Coppa dei Campioni",UEL:"Coppa Europa",UECL:"Coppa Conference"}[_eu.competition]||"Coppa Europea";
+        const _ecN=nomeEC1665(_eu.competition)||"Coppa Europea";
         const _done=drawRevealN>=3;
         return(
         <Card style={{marginBottom:8,padding:"7px 12px",background:_n30("linear-gradient(150deg,#0b1530,#101c40)",TH.card),border:_n30("1px solid #24408c","1px solid "+TH.cardBorder)}}>
@@ -13927,7 +13933,7 @@ const getThisWeekMatchday=()=>{
                       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:1}}>
                         <div style={{display:"flex",alignItems:"center",gap:5,flexWrap:"wrap"}}>
                           <span style={{fontSize:FS.caption,fontWeight:800,color:TH.text}}>S.{h.season}</span>
-                          {_sTr84.map((t,ti)=>{const _lb=t.type==="cup"?("🥇 "+(compLbl(t.league)||"Coppa nazionale"))/* [7.999.49 parte A] stesso nome della Bacheca */:t.type==="euro"?("⭐ "+(compLbl(t.league)||"Coppa europea")):(t.type==="int"||t.isNational)?("🌍 "+(compLbl(t.league)||"Nazionale")):("🏆 Campione "+(compLbl(t.league)||"di lega"));return <span key={ti} style={{fontSize:FS.caption,padding:"1px 6px",borderRadius:RAD.sm,background:TH.bgAmber,color:TH.txAmber,fontWeight:700}}>{_lb}</span>;})}
+                          {_sTr84.map((t,ti)=>{const _lb=t.type==="cup"?("🥇 "+(compLbl(t.league)||t1665("Coppa Nazionale","Coppa nazionale")))/* [7.999.49 parte A] stesso nome della Bacheca */:t.type==="euro"?("⭐ "+(compLbl(t.league)||"Coppa europea")):(t.type==="int"||t.isNational)?("🌍 "+(compLbl(t.league)||"Nazionale")):("🏆 Campione "+(compLbl(t.league)||"di lega"));return <span key={ti} style={{fontSize:FS.caption,padding:"1px 6px",borderRadius:RAD.sm,background:TH.bgAmber,color:TH.txAmber,fontWeight:700}}>{_lb}</span>;})}
                         </div>
                         <span style={{fontSize:FS.caption,color:TH.txAmber,fontWeight:700}}>{h.ovr} OVR</span>
                       </div>
@@ -14417,7 +14423,7 @@ const getThisWeekMatchday=()=>{
                         if(offer){
                           setTransferOffer(offer);
                           setPlayer(function(p){return{...p,windowOfferUsed:true};});
-                          notify("📨 Offerta ricevuta! Vai alla dashboard.",TH.success);
+                          notify(t1665("📨 Offerta ricevuta! Vai alla Home.","📨 Offerta ricevuta! Vai alla dashboard."),TH.success);
                         }else{
                           setPlayer(function(p){return{...p,windowOfferUsed:true};});
                           notify("🔍 Nessun club interessato al momento.",TH.muted);
@@ -14782,7 +14788,7 @@ const getThisWeekMatchday=()=>{
                     {player.transferListed?(
                       <div style={{padding:"9px 11px",borderRadius:RAD.sm,background:TH.bgRed,border:"1px solid #fca5a5",display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}>
                         <div>
-                          <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txRed}}>📋 Sei in lista transfer</div>
+                          <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txRed}}>{t1665("📋 Sei in lista trasferimenti","📋 Sei in lista transfer")}</div>
                           <div style={{fontSize:FS.caption,color:TH.txRed,marginTop:1}}>Il mercato si muove — aspetta le offerte.</div>
                         </div>
                         <button onClick={function(){setPlayer(function(p){return{...p,transferListed:false,coachTrust:clamp((p.coachTrust||60)+5,0,100)};});notify("✅ Rimosso dalla lista. +5 fiducia mister.",TH.success);}} style={{padding:"5px 11px",borderRadius:RAD.xs,border:"1px solid #dc2626",background:TH.card,color:TH.txRed,fontSize:FS.caption,fontWeight:700,cursor:"pointer",fontFamily:"inherit",flexShrink:0}}>
@@ -14790,9 +14796,9 @@ const getThisWeekMatchday=()=>{
                         </button>
                       </div>
                     ):(
-                      <button onClick={function(){setPlayer(function(p){return{...p,transferListed:true,coachTrust:clamp((p.coachTrust||60)-8,0,100)};});notify("📋 In lista transfer. −8 fiducia mister.",TH.warning);}} style={{width:"100%",padding:"9px 12px",borderRadius:RAD.sm,border:"1px solid #6ee7b7",background:TH.bgGreen,display:"flex",alignItems:"center",justifyContent:"space-between",cursor:"pointer",fontFamily:"inherit",marginBottom:8}}>
+                      <button onClick={function(){setPlayer(function(p){return{...p,transferListed:true,coachTrust:clamp((p.coachTrust||60)-8,0,100)};});notify(t1665("📋 In lista trasferimenti. −8 fiducia mister.","📋 In lista transfer. −8 fiducia mister."),TH.warning);}} style={{width:"100%",padding:"9px 12px",borderRadius:RAD.sm,border:"1px solid #6ee7b7",background:TH.bgGreen,display:"flex",alignItems:"center",justifyContent:"space-between",cursor:"pointer",fontFamily:"inherit",marginBottom:8}}>
                         <div style={{textAlign:"left"}}>
-                          <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txGreen}}>📋 Mettiti in lista transfer</div>
+                          <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txGreen}}>{t1665("📋 Mettiti in lista trasferimenti","📋 Mettiti in lista transfer")}</div>
                           <div style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>Più visibilità — ma il mister lo saprà</div>
                         </div>
                         <div style={{fontSize:FS.caption,color:TH.txRed,fontWeight:600,flexShrink:0}}>−8 fiducia del mister</div>
@@ -14937,7 +14943,7 @@ const getThisWeekMatchday=()=>{
                   }else if(_x&&_x.tipo==="europa"){
                     var _prE=proposteEuropaAg(player,3);var _okE=_prE.filter(function(r){return r.esito==="si";}).length;
                     var _gia=!!(player.euro&&player.euro.competition);
-                    var _CN={UCL:"Coppa dei Campioni",UEL:"Coppa Europa",UECL:"Coppa Conference"};
+                    var _CN=t1665(EURO_NOME1665,EURO_VECCHIO1665);
                     _corpo=(<>{_gia&&_riga("«Col "+((player.club&&player.club.n)||"tuo club")+" le coppe quest'anno le giochi già. Ma se vuoi un club che ci va ogni anno, ecco chi ho sentito.»")}
                       {_gia&&<div style={{height:SP.sm}}/>}
                       {_riga(_okE?"«Questi club stanno in zona Europa e sono alla tua portata. Su chi puntiamo?»":"«I club da coppa oggi sono fuori portata. Questi sono i più vicini: posso tenerli d'occhio.»")}
@@ -15025,7 +15031,7 @@ const getThisWeekMatchday=()=>{
                         </div>
                       ):hasAccepted?(
                         <div style={{padding:"9px 11px",borderRadius:RAD.sm,background:TH.bgGreen,border:"1px solid #86efac"}}>
-                          <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txGreen}}>✅ Richiesta accettata — sei in lista transfer</div>
+                          <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txGreen}}>{t1665("✅ Richiesta accettata — sei in lista trasferimenti","✅ Richiesta accettata — sei in lista transfer")}</div>
                           <div style={{fontSize:FS.caption,color:TH.txGreen,marginTop:2}}>Il club ti metterà sul mercato. Aspetta le offerte.</div>
                           <button onClick={function(){setPlayer(function(p){return{...p,transferRequest:null,transferListed:false,coachTrust:clamp((p.coachTrust||60)+5,0,100)};});notify("↩️ Richiesta ritirata. +5 fiducia mister.",TH.success);}} style={{marginTop:6,padding:"4px 10px",borderRadius:RAD.xs,border:"1px solid #16a34a",background:TH.card,color:TH.txGreen,fontSize:FS.caption,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>Ritira richiesta</button>
                         </div>
@@ -15802,7 +15808,7 @@ const getThisWeekMatchday=()=>{
               const cur=player.season||1;const rec=player.alboCoppe340||[];const arch=player.leagueArchive||[];
               const nomeEC={UCL:"Korward Champions Cup",UEL:"Korward Europa Cup",UECL:"Korward Conference Cup"};
               const lgCup=player.club?.lg||"";
-              const scelte=[["cup","Coppa nazionale"+(lgCup?" — "+lgCup:"")],["UCL",nomeEC.UCL],["UEL",nomeEC.UEL],["UECL",nomeEC.UECL]];
+              const scelte=[["cup",t1665("Coppa Nazionale","Coppa nazionale")+(lgCup?" — "+lgCup:"")],["UCL",nomeEC.UCL],["UEL",nomeEC.UEL],["UECL",nomeEC.UECL]];
               const k=coppa340&&scelte.some(x=>x[0]===coppa340)?coppa340:"cup";
               const edizioni=[];
               for(let sv=cur-1;sv>=Math.max(1,cur-30);sv--){

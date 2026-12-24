@@ -121,7 +121,7 @@ function ProTransitionScreen({player,onChoose}){
    qualificazione guardava solo la classifica. Con la coppa europea appena vinta non si festeggia l'«arrivo» in Europa: si dice che
    l'anno prossimo si difende il titolo (proposta del rapporto 140). Rosso __CPM_NO_G155_B10. */
 function bannerEuropa155(euroChamp,small,nome,comp){
-  if(euroChamp&&!_g155("B10"))return comp==="Coppa dei Campioni"
+  if(euroChamp&&!_g155("B10"))return (comp==="Coppa dei Campioni"||comp===EURO_NOME1665.UCL)
     ?{titolo:"🏆 E L'ANNO PROSSIMO SI DIFENDE IL TITOLO",riga:(nome||"La squadra")+" di nuovo in "+comp+".",piccola:false}
     :{titolo:"🏆 DI NUOVO IN EUROPA",riga:(nome||"La squadra")+" giocherà la "+comp+".",piccola:false};
   return {titolo:small?"🎉 IMPRESA STORICA! 🎉":"🎉 IN EUROPA! 🎉",riga:(nome||"")+" qualificato in "+comp+"!",piccola:!!small};}
@@ -6685,7 +6685,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
         <div style={{fontSize:FS.body,fontWeight:FW.bold,fontStyle:"italic",color:TH.text,marginTop:4}}>{headline}</div>
         {isChampion&&<div style={{marginTop:8,fontSize:FS.body,fontWeight:800,color:TH.goldText,letterSpacing:0.5}}>🎊 Campioni! La lega è vostra! 🎊</div>}
         {/* [7.8.3 collaudo PO «la qualificazione in Europa va festeggiata, soprattutto per una piccola come la Salernitana!»] festeggiamento dedicato per la qualificazione europea (e la promozione), con enfasi per le piazze piccole (prestigio basso) */}
-        {!isChampion&&_isEuroZone132&&(()=>{const _small=(club?.p||60)<62;const _comp=_isCL132?"Coppa dei Campioni":_isEL132?"Coppa Europa":"Coppa Conference";const _bE=bannerEuropa155(!!euro?.champion,_small,club?.n||club?.name,_comp);return(
+        {!isChampion&&_isEuroZone132&&(()=>{const _small=(club?.p||60)<62;const _comp=nomeEC1665(_isCL132?"UCL":_isEL132?"UEL":"UECL");const _bE=bannerEuropa155(!!euro?.champion,_small,club?.n||club?.name,_comp);return(
           <div style={{marginTop:8}}>
             <div style={{fontSize:FS.bodyLg,fontWeight:900,color:TH.success,letterSpacing:0.4}}>{_bE.titolo}</div>
             <div style={{marginTop:3,fontSize:FS.small,fontWeight:800,color:TH.success}}>{_bE.riga}</div>
@@ -6695,7 +6695,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
         {/* [7.157.0] «a un soffio dall'Europa»: 8° = subito sotto lo spot Conference (7°) → l'Europa non parte. Chiarisce PERCHÉ, così non sembra un bug. */}
         {_justMissedEuro132&&<div style={{marginTop:8}}>
           <div style={{fontSize:FS.body,fontWeight:900,color:TH.goldText,letterSpacing:0.3}}>🎯 A un soffio dall'Europa!</div>
-          <div style={{marginTop:3,fontSize:FS.caption,fontWeight:700,color:TH.muted,fontStyle:"italic"}}>{(_pe765+1)+"° posto — la zona "+(_pe765===2?"Coppa dei Campioni":"Conference")+" chiude "+alPosto1426(_pe765)+"."} Bastava una posizione: l'anno prossimo l'Europa è a un passo.</div>
+          <div style={{marginTop:3,fontSize:FS.caption,fontWeight:700,color:TH.muted,fontStyle:"italic"}}>{(_pe765+1)+"° posto — la zona "+(_pe765===2?nomeEC1665("UCL"):t1665(EURO_NOME1665.UECL,"Conference"))+" chiude "+alPosto1426(_pe765)+"."} Bastava una posizione: l'anno prossimo l'Europa è a un passo.</div>
         </div>}
       </section>
       <section data-cpm="finestagione-numeri-v2" style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",background:TH.card,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,padding:"12px 4px",marginBottom:_sb(SP.sm)}}>
@@ -7867,18 +7867,18 @@ const TEMPI_CER={mister:3.5,frase:3.8,applauso:6.2,eroe:6.2,alzati:6.2,giro:8.4,
 const TEMPI_CAP={mister:3.5,frase:3.8,cap:6.6,applauso:9.6,eroe:10.6,alzati:10.9,cammina:13.1,uscita:16.7,fine:17.6};
 const CERF={x:0,z:-0.85,r:1.0},CERP={x:0.3,z:-0.75,r:1.0},CAPP={x:0.9,z:0.55};/* centro e raggio del cerchio (festa / prima della partita), il capitano in piedi */
 const SELFIE882=[[-0.55,-0.55],[0.55,-0.55],[-1.05,-0.95],[1.05,-0.95],[-0.3,-1.25],[0.4,-1.3]];/* dietro al marcatore che scatta, due file */
-const CAPPRE={derby:["Questa e' la partita che la gente aspetta da mesi. Diamogli una notte da ricordare.","Nel derby non ci sono favoriti. C'e' chi ne ha piu' voglia: noi."],
+const CAPPRE={derby:["Questa è la partita che la gente aspetta da mesi. Diamogli una notte da ricordare.","Nel derby non ci sono favoriti. C'è chi ne ha più voglia: noi."],
   finale:["Una finale si gioca una volta. Usciamo da qui senza rimpianti.","Guardatevi: siamo arrivati fin qui insieme. Andiamo a prenderci il resto."],
-  nazionale:["Dietro questa maglia c'e' un paese intero. Giochiamo anche per loro.","Qui nessuno gioca per se'. Undici, una maglia, una voce sola."],
+  nazionale:["Dietro questa maglia c'è un paese intero. Giochiamo anche per loro.","Qui nessuno gioca per se'. Undici, una maglia, una voce sola."],
   debutto:["Benvenuto tra noi. Oggi ti copriamo le spalle: gioca sereno.","Il primo pallone passalo semplice. Al resto pensiamo tutti insieme."]};
-const URLO_PRE={derby:"Uno, due, tre... la citta' e' nostra!",finale:"Uno, due, tre... andiamo a prenderla!",nazionale:"Uno, due, tre... tutti insieme!",debutto:"Uno, due, tre... insieme!"};
+const URLO_PRE={derby:"Uno, due, tre... la città è nostra!",finale:"Uno, due, tre... andiamo a prenderla!",nazionale:"Uno, due, tre... tutti insieme!",debutto:"Uno, due, tre... insieme!"};
 const VOCE_FESTA={gavettone:c=>"Gavettone "+c,cerchio:c=>"Tutti in cerchio intorno "+c,selfie:c=>"Selfie di gruppo dedicato "+c};
 const FRASI854B={
-  "Offensivo":{derby:"Il derby non si gioca col freno a mano. Primo pallone, subito in avanti.",finale:"Una finale si vince col coraggio. Tirate in porta appena potete.",nazionale:"Facciamoli correre all'indietro: oggi l'iniziativa e' nostra.",debutto:"Non avere paura di sbagliare: chi prova la giocata, per me ha gia' fatto bene."},
-  "Difensivo":{derby:"Il derby lo perde chi si distrae. Concentrati fino all'ultimo secondo.",finale:"Prima non prenderle. Una palla buona arrivera', e quella la sfruttiamo.",nazionale:"Ognuno copre il compagno accanto. Oggi la nostra forza e' il blocco.",debutto:"Resta al tuo posto e parla con chi hai vicino. Cosi' non sbagli mai."},
-  "Bilanciato":{derby:"Lasciate fuori la rabbia, portate dentro la testa. Il derby si vince ragionando.",finale:"Lo stesso calcio di tutto l'anno: e' quello che ci ha portato fin qui.",nazionale:"Ordine quando difendiamo, coraggio quando attacchiamo. Semplice.",debutto:"Goditi il momento, poi gioca come in allenamento. Il resto lo fa il campo."},
-  "Pressing":{derby:"Dal primo minuto addosso: devono sentirsi soffocare.",finale:"Chi ha piu' fiato stasera vince. E il fiato ce l'abbiamo noi.",nazionale:"Pressing a tutto campo: non concediamo un metro, non concediamo un pallone.",debutto:"Il tuo compito e' uno: andare a prendere il pallone. Corri e non pensare."},
-  "Contropiede":{derby:"Lasciamogli il pallone. Il derby lo decidono le nostre ripartenze.",finale:"Restiamo corti e aspettiamo. Al momento giusto colpiamo e chiudiamo.",nazionale:"Difesa compatta e via in velocita': cosi' si battono le grandi.",debutto:"Quando recuperiamo palla, scatta in profondita'. Te la mettiamo davanti."},
+  "Offensivo":{derby:"Il derby non si gioca col freno a mano. Primo pallone, subito in avanti.",finale:"Una finale si vince col coraggio. Tirate in porta appena potete.",nazionale:"Facciamoli correre all'indietro: oggi l'iniziativa è nostra.",debutto:"Non avere paura di sbagliare: chi prova la giocata, per me ha già fatto bene."},
+  "Difensivo":{derby:"Il derby lo perde chi si distrae. Concentrati fino all'ultimo secondo.",finale:"Prima non prenderle. Una palla buona arrivera', e quella la sfruttiamo.",nazionale:"Ognuno copre il compagno accanto. Oggi la nostra forza è il blocco.",debutto:"Resta al tuo posto e parla con chi hai vicino. Così non sbagli mai."},
+  "Bilanciato":{derby:"Lasciate fuori la rabbia, portate dentro la testa. Il derby si vince ragionando.",finale:"Lo stesso calcio di tutto l'anno: è quello che ci ha portato fin qui.",nazionale:"Ordine quando difendiamo, coraggio quando attacchiamo. Semplice.",debutto:"Goditi il momento, poi gioca come in allenamento. Il resto lo fa il campo."},
+  "Pressing":{derby:"Dal primo minuto addosso: devono sentirsi soffocare.",finale:"Chi ha più fiato stasera vince. E il fiato ce l'abbiamo noi.",nazionale:"Pressing a tutto campo: non concediamo un metro, non concediamo un pallone.",debutto:"Il tuo compito è uno: andare a prendere il pallone. Corri e non pensare."},
+  "Contropiede":{derby:"Lasciamogli il pallone. Il derby lo decidono le nostre ripartenze.",finale:"Restiamo corti e aspettiamo. Al momento giusto colpiamo e chiudiamo.",nazionale:"Difesa compatta e via in velocità: così si battono le grandi.",debutto:"Quando recuperiamo palla, scatta in profondita'. Te la mettiamo davanti."},
   "Possesso Palla":{derby:"Teniamo noi il ritmo. Il derby si vince col pallone tra i piedi.",finale:"Pazienza e passaggi. Prima o poi si apre il varco giusto.",nazionale:"Facciamo girare palla e facciamoli stancare. Poi colpiamo.",debutto:"Gioca a due tocchi e cerca sempre il compagno libero. Sei dei nostri."}};
 /* [giro 879 · PO-1008 «Lo spogliatoio dopo una sconfitta pesante» — idea accettata da Antonio l'08/12 «Sì, in coda», completa]
    Dopo una sconfitta con 3 o piu' gol di scarto (partite di club: campionato, coppa, coppe europee; solo da professionista) la stessa
@@ -8100,8 +8100,8 @@ function contaSconfitta879(o){try{if(!_g879())return null;o=o||{};const p=o.play
   return (lo-io>=3)?{io,lo}:null;}catch(_e){return null;}}
 const TEMPI879={cap:2.4,scelta:6.0,risp:2.6,nero:0.8};/* 9,4 s senza l'attesa della scelta */
 const CAP879=["Testa alta, ma stasera nessuno esce di qui a ridere.","Non cerco colpevoli. Cerco undici che si guardino in faccia.",
-  "Una serata cosi' o ti spezza o ti unisce. Scegliete voi.","Questa maglia stasera pesava. La prossima la portiamo meglio.",
-  "Fuori diranno di tutto. Qui dentro decidiamo noi chi siamo.","Abbiamo smesso di correre uno per l'altro. Da domani si riparte da li'."];
+  "Una serata così o ti spezza o ti unisce. Scegliete voi.","Questa maglia stasera pesava. La prossima la portiamo meglio.",
+  "Fuori diranno di tutto. Qui dentro decidiamo noi chi siamo.","Abbiamo smesso di correre uno per l'altro. Da domani si riparte da lì."];
 const PAROLE879=["Ci siamo dentro tutti. Domani si riparte, insieme.","Questa la mettiamo via e ce la ricordiamo. Nessuno molla.",
   "Guardatevi: siamo questi qui. Ci rialziamo da qui.","Ho sbagliato anch'io. La prossima la giochiamo da squadra."];
 const REAZ879={parla:"I compagni annuiscono. Qualcuno si alza con te.",parlaMale:"Qualcuno guarda altrove: oggi non eri tu quello da seguire.",taci:"Lasci la parola al capitano. Te la porti dentro."};
@@ -8201,7 +8201,7 @@ function vocefesta882(p,f){const chi=f.marcEroe?"a te":f.marcNome?"a "+f.marcNom
    Niente punteggio nella testata (un titolo non e' una partita). Sotto ?cpmtest=1 spenta salvo window.__CPM_FESTA387.
    Rosso window.__CPM_NO_G387 = come prima: il tasto applica subito gli effetti, nessuna scena. Guardiano npm run festa-387. */
 function _g387(){try{return _g882()&&!(typeof window!=='undefined'&&window.__CPM_NO_G387);}catch(_e){return true;}}
-const RISATE387={title:["Campioni! Stasera niente orari, domani nemmeno.","Questa coppa l'avete scritta voi, giornata dopo giornata.","Ve l'avevo detto ad agosto: questa squadra e' da titolo!","Godetevela, ragazzi: queste notti non tornano tutti gli anni."],
+const RISATE387={title:["Campioni! Stasera niente orari, domani nemmeno.","Questa coppa l'avete scritta voi, giornata dopo giornata.","Ve l'avevo detto ad agosto: questa squadra è da titolo!","Godetevela, ragazzi: queste notti non tornano tutti gli anni."],
   promo:["Su di categoria! Ve la siete presa con le vostre gambe.","L'anno prossimo si gioca coi grandi: stasera si balla.","Promossi! Domani pensiamo al resto, oggi no."]};
 function datiFestaTitolo387(player,tc,misterNome){const tit=!!tc&&tc.kind==="title";const io=String((player&&player.name)||"");const nome=String((tc&&tc.name)||"");
   const h=Math.abs(hashStr(io+"|387|"+((player&&player.season)||1)+"|"+nome));const L=tit?RISATE387.title:RISATE387.promo;
@@ -8210,7 +8210,7 @@ function datiFestaTitolo387(player,tc,misterNome){const tit=!!tc&&tc.kind==="tit
 /* [PO-394] LA SALVEZZA ALL'ULTIMA GIORNATA (Antonio 21/12 09:05: «se la salvezza arriva all'ultima giornata, una scena speciale»).
    Stessa festa del titolo (Spogliatoio854 con `festa`, scena «cerchio», corpi/mani/spalle gia' collaudati dai giri 882 e 387),
    con la sua testata, le sue righe (sollievo, abbracci) e le parole del mister. Rosso window.__CPM_NO_G394: nessun riquadro. */
-const RISATE394=["Ci davano per morti a marzo. Guardateci adesso!","Stanotte dormite, ragazzi: ve lo siete guadagnato.","Questa salvezza vale come un trofeo. Ricordatevela.","Avete sofferto fino all'ultimo minuto: questa e' una squadra vera."];
+const RISATE394=["Ci davano per morti a marzo. Guardateci adesso!","Stanotte dormite, ragazzi: ve lo siete guadagnato.","Questa salvezza vale come un trofeo. Ricordatevela.","Avete sofferto fino all'ultimo minuto: questa è una squadra vera."];
 function datiFestaSalvezza394(player,misterNome){const io=String((player&&player.name)||"");const club=String((player&&player.club&&(player.club.n||player.club.name))||"");
   const h=Math.abs(hashStr(io+"|394|"+((player&&player.season)||1)+"|"+club));
   return {io:null,lo:null,titolo:true,salvezza:true,tipo:"salvezza",etichetta:"Salvi all'ultima giornata",marcEroe:true,marcNome:io,marcNum:null,marcInRosa:true,
@@ -8226,7 +8226,7 @@ function _cognome854(n){const s=String(n||"").trim().split(/\s+/);return (s.leng
    applaude · 4 il nero. La fascia e' una mesh sola (cilindro aperto con la «C», 20 lati), messa ogni fotogramma DOPO spalle e suola
    sull'osso vero del braccio (fra spalla e gomito), mai figlia di un osso con scala. Testimone G.fa434. Rosso window.__CPM_NO_G434. */
 const TEMPI434={cap:2.2,alza:5.8,taglio:8.0,nero:11.2,fine:12.0};
-const FRASI434=["Il mister me l'ha detto stamattina. Da oggi questa la porti tu: te la sei guadagnata.","Ho portato questa fascia per anni. Adesso tocca a te: trattala bene, e tratta bene loro.","Non te la regala nessuno: l'hai presa partita dopo partita. Da oggi parli tu per tutti noi.","Lo abbiamo deciso insieme, col mister e coi ragazzi. Questa e' tua. Io ti sto accanto, come sempre."];
+const FRASI434=["Il mister me l'ha detto stamattina. Da oggi questa la porti tu: te la sei guadagnata.","Ho portato questa fascia per anni. Adesso tocca a te: trattala bene, e tratta bene loro.","Non te la regala nessuno: l'hai presa partita dopo partita. Da oggi parli tu per tutti noi.","Lo abbiamo deciso insieme, col mister e coi ragazzi. Questa è tua. Io ti sto accanto, come sempre."];
 function _g434s(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G434);}catch(_e){return true;}}
 function datiFascia434(player,ex,exNum){const io=String((player&&player.name)||"");const h=Math.abs(hashStr(io+"|434|"+((player&&player.season)||1)+"|"+String(ex||"")));
   return {f434:true,capNome:ex||null,capNum:exNum!=null?exNum:null,capRuolo:"Il capitano",frase:FRASI434[h%FRASI434.length],club:String((player&&player.club&&(player.club.n||player.club.name))||""),seme:h};}
@@ -12148,7 +12148,7 @@ const COMPITI876=[
   {id:"assist",breve:"Fai almeno un assist",testo:"Voglio che tu faccia giocare la squadra: cerca il compagno libero, mi serve un passaggio decisivo.",ver:{assists:1},st:"passaggio"},
   {id:"decisivo",breve:"Segna o fai un assist",testo:"Gol o assist, non m'importa come: in questa partita devi essere decisivo.",ver:{ga:1},st:"tecnica"},
   {id:"solido",breve:"Voto almeno 6,5",testo:"Niente numeri, niente palle perse. Gioca semplice e fammi una partita solida.",ver:{rating:6.5},st:"posizionamento"},
-  {id:"leader",breve:"Voto almeno 7",testo:"E' la partita in cui si vede chi sei. Mi aspetto una prestazione da leader.",ver:{rating:7},st:"mentalità"},
+  {id:"leader",breve:"Voto almeno 7",testo:"È la partita in cui si vede chi sei. Mi aspetto una prestazione da leader.",ver:{rating:7},st:"mentalità"},
 ];
 /* la settimana del big match: la gara di questa settimana (getThisWeekMatchday di CareerApp) ha peso >= 6 */
 function bigMatch876(player,md){try{if(!_g876()||!player||!md||!md.opponentId)return false;if((player.proStatus||"u18")!=="pro"||!player.club||player.injured||player.contractExpired)return false;
