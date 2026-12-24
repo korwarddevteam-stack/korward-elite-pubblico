@@ -11229,10 +11229,16 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
          (goal/saved/blocked/post/wide) e il suo fallimento veniva raccontato come una parata. Rosso
          __CPM_NO786. */
       const _flick786=(_cn.variant==="header_flick")&&!(typeof window!=='undefined'&&window.__CPM_NO786);
-      const _di=_flick786?"onetwo":_htp==="cross"?"cross":_htp==="dribble"?"dribble":_htp==="pass"?(_hpp==="THROUGH_BALL"?"through":"onetwo"):_htp==="tackle"?"intercept":"shot";
+      /* [giro 1861 PO-2088, rosso __CPM_NO_G1861, guardiano consegna-1861] LA PUNIZIONE CHE SERVE UN COMPAGNO NON E' UN TIRO. MISURATO (gi51 «In area per
+         l'incornata del compagno», palo): 13 azioni di punizione con premio assist (cross alto, cross basso, giocata corta) prendevano la lente del TIRO:
+         se fallivano finivano «PALO», «parata» o «fuori». Nel 3D il pallone volava verso il compagno, a meta' volo svoltava da solo verso il palo e
+         passava nel piede del portiere. Ora la lente e' quella della consegna, come gia' per lo smistamento di testa (7.786). Riuscita invariata. */
+      const _fk1861=(_htp==="freekick"&&action.rew!=="goal"&&/^freekick_(cross|short)/.test(String(_cn.variant||""))&&!(typeof window!=='undefined'&&window.__CPM_NO_G1861))?(_cn.variant==="freekick_short"?"onetwo":"cross"):null;
+      const _di=_fk1861?_fk1861:_flick786?"onetwo":_htp==="cross"?"cross":_htp==="dribble"?"dribble":_htp==="pass"?(_hpp==="THROUGH_BALL"?"through":"onetwo"):_htp==="tackle"?"intercept":"shot";
       const _neg=["saved","blocked","wide","post","intercepted","out","corner","dispossessed","fouled","win_freekick","overhit","offside","missed","lost","stopped","deflected_out","shielded_out"];
       const _dd=decideExecution(_di,{..._ctx,seed:(_ctx.seed^0x5f3759df)>>>0}).outcome;
-      _outKind=_neg.indexOf(_dd)>=0?_dd:(_di==="dribble"?"dispossessed":(_di==="through"||_di==="onetwo")?"intercepted":_di==="intercept"?"beaten":"saved");/* [7.115.0 audit · fix D4/B1] fallback fuori-whitelist NON più «saved» (parata del portiere) su un fallimento OFFENSIVO al piede: dribbling→dispossessed · passaggio→intercetto (famiglia «murato/fermato», nessun portiere in scena) · difensivo→beaten. «saved» resta solo per tiro/cross (dove il portiere c'è). Coerente col CoherenceCheck (overlay-fam = arc-fam via _missKindNorm) + 3D più corretto (dispossessed/intercepted = perdita possesso, non deflect verso l'area) */
+      _outKind=_neg.indexOf(_dd)>=0?_dd:(_di==="dribble"?"dispossessed":(_di==="through"||_di==="onetwo")?"intercepted":_di==="intercept"?"beaten":_fk1861?"intercepted":"saved");/* [7.115.0 audit · fix D4/B1] fallback fuori-whitelist NON più «saved» (parata del portiere) su un fallimento OFFENSIVO al piede: dribbling→dispossessed · passaggio→intercetto (famiglia «murato/fermato», nessun portiere in scena) · difensivo→beaten. «saved» resta solo per tiro/cross (dove il portiere c'è). Coerente col CoherenceCheck (overlay-fam = arc-fam via _missKindNorm) + 3D più corretto (dispossessed/intercepted = perdita possesso, non deflect verso l'area) */
+      if(_CPM_TEST&&_htp==="freekick"&&action.rew!=="goal"&&typeof window!=='undefined'){try{(window.__CPM_D1861=window.__CPM_D1861||[]).push({lente:_di,tipo:_outKind});}catch(_e){}}/* solo banco (consegna-1861) */
       /* [7.247.0 gi37/38 «troppo distante il tiro»/«non si vede il portiere» — MISURATO: i fail dei TAGLI
          (hlType build) prendevano esiti dalla LENTE-TIRO (_di fallback "shot" → saved/post/wide) e il 3D
          rendeva un tiro da 35m col portiere: una CORSA fallita lontano dalla porta (game <70) è una PALLA
