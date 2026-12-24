@@ -37,3 +37,10 @@ fischio · B i flash veri sono stati creati (altrimenti non giudicato) · C test
 - I blocchi da 300-550 ms senza JS del gioco nelle conclusioni (partita intera 1952): da rimisurare sul percorso vero, che ora so
   essere diverso dal banco.
 - Sonde del banco che usano `apriPartita780` e giudicano la prima scena: misurano la costruzione dei corpi, non il gioco.
+
+## Prova scartata: le superfici grandi per ultime (idea del giro 1898, fuori dal campo -22%)
+Fotogramma fermo (gi50 in scelta, notte, corpi accesi), le stesse regole di `_ordine1898` applicate alla scena della partita (55
+superfici: cartelloni, tribune, tetti; il prato no, ha già renderOrder -0,5 dal giro 1744). Disegno con attesa della scheda grafica,
+4 blocchi da 8 per braccio, alternati: così com'è 46,1-46,6 ms · riordinato 46,4-46,9 ms; immagine identica (0% di pixel diversi).
+In partita la superficie che costa è il prato, che si disegna già per primo e che nessuno copre se non i corpi: nessun guadagno.
+Non applicata. Sonda di prova non tenuta (scratch).
