@@ -44,3 +44,14 @@ per tutti e quattordici i marchi. Sembrava una scritta, non uno sponsor (foto «
   veri), ora anche nelle righe src/16 e src/18 della MAPPA. Verdi sala-1360, sala-1187, sala-1751,
   design-system, griglia-mobile, test:logic.
 - Foto `sponsor-1926-club-sala.jpg`: scheda Club prima (nome) e dopo (logo), sala stampa in trasferta.
+
+# Giro 1927 / PO-2154 — Il simbolo sui cartelloni a bordo campo
+
+- `simboloCartellone1927` (src/12): il simbolo del marchio (`marchio1925`) davanti al nome sui cartelloni dei lati
+  lunghi (`_mkBrandTex74`) e su quelli «nome + motto» e «riquadro» (`_mkBrandTexRaw`). Colore del marchio se stacca
+  dal fondo del cartellone di almeno 110 (visto da lontano serve piu' stacco che sul petto), altrimenti quello della
+  scritta. I marchi non della maglia (BANCA MERIDIA, OLIMPO...) hanno un simbolo fisso ricavato dal nome.
+- Blocco cartelloni lasciato a questo thread da «Migliorare la grafica degli stadi» (24/12 10:31).
+- Rosso `__CPM_NO_G1927`. Guardiano `sponsor-1925` parte E (verde e rosso provati); verdi `cartelloni-1674`
+  (nessuna scritta coperta, peso trame 7,7 MB) e `bagnato-2112` (riflesso del prato bagnato).
+- Foto `sponsor-1927-cartelloni.jpg`: a sinistra prima, a destra dopo (trame dei cartelloni di uno stadio moderno).
