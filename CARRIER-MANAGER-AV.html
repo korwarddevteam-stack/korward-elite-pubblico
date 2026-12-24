@@ -28236,6 +28236,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         if(hero){o.hf=pj(hero.position.x,0.05,hero.position.z);o.hh=pj(hero.position.x,1.85,hero.position.z);o.hw=[+hero.position.x.toFixed(2),+hero.position.z.toFixed(2)];}
         if(ball){o.b=pj(ball.position.x,ball.position.y,ball.position.z);o.bw=[+ball.position.x.toFixed(2),+ball.position.y.toFixed(2),+ball.position.z.toFixed(2)];}
         o.c=[+camera.position.x.toFixed(2),+camera.position.y.toFixed(2),+camera.position.z.toFixed(2)];
+        {const fw=new V();camera.getWorldDirection(fw);o.dir=[+fw.x.toFixed(3),+fw.z.toFixed(3)];o.st=(sr.current._a1281&&sr.current._a1281.on)?1:(sr.current._a1807&&sr.current._a1807.on)?2:0;}/* [giro 2083] sguardo in pianta e stacco in corso (1 cross, 2 tiro del compagno) */
         {let n=0,inP=0,cielo=0;const cp=camera.position;for(let i=0;i<12;i++)for(let j=0;j<12;j++){n++;const v=new V(-1+(i+0.5)/6,-1+(j+0.5)/6,0.5).unproject(camera).sub(cp);
           if(v.y>=-1e-4){cielo++;continue;}const t=-cp.y/v.y,x=cp.x+v.x*t,z=cp.z+v.z*t;if(Math.abs(x)<=51&&Math.abs(z)<=35.5)inP++;}
          o.campo=+(inP/n).toFixed(3);o.cielo=+(cielo/n).toFixed(3);
@@ -34850,7 +34851,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(m===awayGkMesh&&!_o78&&d<1.6){const v=Math.min(1.6-d,mx);m.position.x+=rx/d*v;m.position.z+=rz/d*v;rx=m.position.x-hero.position.x;rz=m.position.z-hero.position.z;}/* l'eroe esulta anche a ridosso della porta: il portiere non gli sta addosso */
           const al=rx*ux+rz*uz,la=-rx*uz+rz*ux;if(al<0.2||al>L+1.2){m._l1806=null;return;}
           /* [giro 2082] nel finale chi sta nei primi 5 u davanti all'obiettivo esce proprio dal quadro (mezza larghezza dell'immagine a quella distanza + mezzo corpo): con 1 u fisso restava una spalla enorme sul bordo (gi133: un terzo dell'immagine per 1,3 s) */
-          const _c82=L-al,_l82=!_o78&&!sr.current._on1700&&!(typeof window!=='undefined'&&window.__CPM_NO_G2082)?Math.max(1,Math.min(1,Math.max(0,(5.5-_c82)*2))*(Math.max(0,_c82)*0.22+0.65)):_w78;
+          const _c82=L-al,_l82=!_o78&&!sr.current._on1700&&!(typeof window!=='undefined'&&window.__CPM_NO_G2082)?Math.max(1,Math.min(1,Math.max(0,(5.5-_c82)*2))*(Math.max(0,_c82)*0.22+0.9)/* 0,65 lasciava mezzo corpo sul bordo: il corpo disegnato resta fino a 0,3 u piu' dentro del suo punto (giro 2084) */):_w78;
           /* parete: chi e' gia' dentro ne esce a 5 u/s, chi e' fuori non rientra (una spinta sola a velocita' limitata la vinceva chi correva piu' forte: misurato 6-8 u/s) */
           let S=m._l1806;if(!S||S.k!==P.hlSitKey)S=m._l1806={k:P.hlSitKey,s:la<0?-1:1,r:Math.min(_l82,Math.abs(la))};else{if(la*S.s<-0.05){S.s=-S.s;S.r=Math.abs(la);}/* la camera girando l'ha superato: esce dal lato dove si trova */S.r=Math.min(_l82,S.r+mx*(_l82>1.001||(!_o78&&!sr.current._on1700&&_c82<2.5&&!(typeof window!=='undefined'&&window.__CPM_NO_G2082))?1.8:1));}
           let v=S.s*S.r-la;if(v*S.s<=0)return;
@@ -34863,6 +34864,19 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         if(!_on1806){for(let i=0;i<_players.length;i++){const m=_players[i]&&_players[i].mesh;if(m)m._l1806=null;}}else for(let i=0;i<_players.length;i++){const m=_players[i]&&_players[i].mesh;if(!m||m===hero||(all[i]&&all[i].gk)||(sr.current._o1800&&sr.current._o1800.c78&&sr.current._o1800.c78.m===m)/* [giro 1978] l'avversario del contrasto sta dov'e' */)continue;
           if(m._slot2112!=null&&Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z)<1.6)continue;/* chi abbraccia sta al suo posto: ci pensa la camera (giro 656). Chi arriva ad abbracciarlo ci gira attorno */
           _via1806(m);}
+        /* [giro 2083 PO-2310, rosso __CPM_NO_G2083, guardiano vista-compagno-2083] anche negli stacchi sul compagno (cross 1281, tiro 1807) nessuno a ridosso dell'obiettivo. MISURATO su 15 azioni riuscite: in 4
+           un giocatore riempiva il quadro a 3,3-4,5 u dalla camera (gi102 per meta' dello stacco). Chi non c'entra (non eroe, non chi riceve, non portiere, non a un passo dal pallone) resta fuori dal cono dell'immagine
+           nei primi 6,5 u: al cambio di camera, a nero pieno, ci si trova gia'; dopo esce di lato (tetto 9 u/s: a 5 vinceva chi correva verso il centro). */
+        {const _S83=sr.current,_c83=isResult&&!_S83._o1800?.L?((_S83._a1281&&_S83._a1281.on&&_S83._a1281.p)?_S83._a1281:(_S83._a1807&&_S83._a1807.on&&_S83._a1807.p)?_S83._a1807:null):null;
+          /* solo banco (__CPM_OST2083): dopo il taglio un avversario sta fermo a 4 u davanti all'obiettivo per 1,2 s, se la regola non lo sposta */
+          if(_CPM_TEST&&_c83&&_c83.L&&(_c83.s83=(_c83.s83||0)+1)>3&&typeof window!=='undefined'&&window.__CPM_OST2083){let q=_c83.o83;if(!q){const i=_players.findIndex((p,i)=>p&&p.mesh&&all[i]&&all[i].team==='away'&&!all[i].gk),l=Math.hypot(_c83.L.x-_c83.p.x,_c83.L.z-_c83.p.z)||1;
+              q=_c83.o83={m:i<0?null:_players[i].mesh,t:0,x:_c83.p.x+(_c83.L.x-_c83.p.x)/l*4,z:_c83.p.z+(_c83.L.z-_c83.p.z)/l*4};}q.t+=aDt;if(q.m&&q.t<1.2){q.m.position.x=q.x;q.m.position.z=q.z;}}
+          if(_c83&&_c83.L&&!(typeof window!=='undefined'&&window.__CPM_NO_G2083)){_c83.n83=(_c83.n83||0)+1;let ux=_c83.L.x-_c83.p.x,uz=_c83.L.z-_c83.p.z;const l=Math.hypot(ux,uz)||1;ux/=l;uz/=l;
+            for(let i=0;i<_players.length;i++){const m=_players[i]&&_players[i].mesh;if(!m||m===hero||(all[i]&&all[i].gk)||m===crossRcvMesh||m===passTargetMesh||m===_c83.m||m===_c83.m8)continue;
+              const rx=m.position.x-_c83.p.x,rz=m.position.z-_c83.p.z,av=rx*ux+rz*uz;if(av<-0.5||av>6.5||(ball&&Math.hypot(m.position.x-ball.position.x,m.position.z-ball.position.z)<1.6)){m._l2083=null;continue;}
+              const la=-rx*uz+rz*ux,W=Math.max(0,av)*0.23+0.7;if(Math.abs(la)>=W){m._l2083=null;continue;}
+              const sg=m._l2083||(m._l2083=la<0?-1:1),mv=_c83.n83<=2?W+1:aDt*9,v=Math.min(Math.abs(sg*W-la),mv)*sg;m.position.x-=uz*v;m.position.z+=ux*v;}}
+          if(_c83&&_c83.o83&&_c83.o83.m){_c83.o83.x=_c83.o83.m.position.x;_c83.o83.z=_c83.o83.m.position.z;}}
         if(_q06){const [q,ux,uz]=_q06;q.la=-(q.m.position.x-hero.position.x)*uz+(q.m.position.z-hero.position.z)*ux;}
         /* [7.383.0 collaudo PO — nove segnalazioni: #163 #114 #12 #11 #103 #4 #63 #27 #180
            «la scena deve iniziare con il pallone nei piedi del compagno»] LA CONSEGNA LA SCEGLIE CHI VEDE.
@@ -40651,6 +40665,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             _ord.filter(x=>x.index!==0&&(x.av._gName||x.av._gPrev)).forEach(x=>_tieni.add(x.index));/* chi sta gia' facendo un gesto resta: spegnerlo a meta' azione si vedrebbe */
             {const _k88=sr.current._a1281;if(_k88&&_k88.on&&crossRcvMesh)_k88.m8=crossRcvMesh;const _m1807=(sr.current._a1807&&sr.current._a1807.q&&sr.current._a1807.m)||(_k88&&_k88.on&&_k88.m8&&!(typeof window!=='undefined'&&window.__CPM_NO_G1808)?_k88.m8:null);if(_m1807)_ord.filter(x=>x.av.proc===_m1807).forEach(x=>_tieni.add(x.index));}/* [giro 1807] il compagno inquadrato resta disegnato anche quando il pallone si allontana (spariva a meta' gesto) */
             if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_OST2082&&sr.current._ost1806&&sr.current._ost1806.m)_ord.filter(x=>x.av.proc===sr.current._ost1806.m).forEach(x=>_tieni.add(x.index));/* [giro 2082, solo collaudo] il passante provocato resta disegnato */
+            if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_OST2083){const _q83=(sr.current._a1281&&sr.current._a1281.o83)||(sr.current._a1807&&sr.current._a1807.o83);if(_q83&&_q83.m)_ord.filter(x=>x.av.proc===_q83.m).forEach(x=>_tieni.add(x.index));}/* [giro 2083, solo collaudo] idem */
             {const _c9=sr.current._carta9;if(_c9){const _tm=_c9.m||((_c9.idx===21)?hero:(sr.current.players&&sr.current.players[_c9.idx]&&sr.current.players[_c9.idx].mesh));_ord.filter(x=>x.av._isRef||(_tm&&x.av.proc===_tm)).forEach(x=>_tieni.add(x.index));}}/* [7.999.9] col cartellino in scena si disegnano anche l'arbitro e il colpevole */
             /* [giro 1272 PO-1499, rosso __CPM_NO_G1272C] SUL PIAZZATO SI VEDE CHI ASPETTA IN AREA. MISURATO (sonda punizioni, corpi accesi,
                412x915, fase di scelta): il roster cinematografico disegna eroe, portiere e i tre piu' vicini al PALLONE — su punizione
@@ -42782,23 +42797,29 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
        const on=camera&&ball&&hero&&P7.matchPhase==='hl_result'&&!P7.hlDef&&!P7.ceremony&&!P7.shootout&&P7.hlType!=='cross'&&P7.hlSuccess===true&&P7.hlReward==='assist'&&(!W7.__CPM_NO_G1807||W7.__CPM_W1807)&&!(O&&O.t>=0&&O.k===k7);
        if(!on||(A&&A.k!==k7))A=S._a1807=null;
        if(on){if(!A)A=S._a1807={k:k7,on:0,q:0,t:0,m:null,z:0};
-         const cand=[crossRcvMesh,passTargetMesh].find(m=>m&&m!==hero&&m.visible!==false);if(cand&&cand!==A.m&&(!A.m||!hlPostArcType||cand===crossRcvMesh))A.m=cand;
+         const cand=[crossRcvMesh,passTargetMesh].find(m=>m&&m!==hero&&m.visible!==false);/* [giro 2084 PO-2311, rosso __CPM_NO_G2084, guardiano pallone-vista-2084] MISURATO su 20 assist riusciti: in 5 il pallone restava fuori dal quadro 2-4 s, anche mentre entrava in porta. Tre cause: lo stacco
+            partiva appena il pallone lasciava l'eroe (a 25 u dal compagno); alla seconda consegna (cross_goal) la camera saltava sull'uomo che la doveva attaccare anche se era a 20-30 u; dopo il tocco lo sguardo seguiva l'uomo e non il pallone. */
+         const _n84=!!W7.__CPM_NO_G2084,_db84=o=>Math.hypot(o.position.x-ball.position.x,o.position.z-ball.position.z);
+         if(cand&&cand!==A.m&&(!A.m||!hlPostArcType||(cand===crossRcvMesh&&(_n84||_db84(cand)<6))))A.m=cand;if(hlPostArcType)A.r84=1;
          const m=A.m,now=performance.now(),fd=Math.min(900,Math.max(16,((typeof _raw708!=='undefined')?_raw708:0.05)*1000));
          const via=m&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)>5&&m.position.x-hero.position.x>-6&&Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z)>5;
-         if(!A.on&&!A.q&&via&&!W7.__CPM_NO_G1807){A.q=now;try{if(P7.onCutNeeded)P7.onCutNeeded(Math.round(Math.min(1200,Math.max(340,8*fd))));S._cutAt471=now;}catch(_e){}}
+         if(!A.on&&!A.q&&via)A.w84=(A.w84||0)+dt;
+         if(!A.on&&!A.q&&via&&!W7.__CPM_NO_G1807&&(_n84||A.r84||A.w84>1.2||_db84(m)<16)){A.q=now;try{if(P7.onCutNeeded)P7.onCutNeeded(Math.round(Math.min(1200,Math.max(340,8*fd))));S._cutAt471=now;}catch(_e){}}
          if(!A.on&&A.q){let ag=-1,dd=0;try{const e=document.querySelector('[data-cut758]'),a=e&&e.getAnimations&&e.getAnimations()[0],g=a&&a.effect&&a.effect.getTiming();if(g&&a.currentTime!=null){ag=+a.currentTime-(+g.delay||0);dd=+g.duration||0;}}catch(_e){}
            if(_CUT471.at>=A.q&&dd>0&&ag>=0.18*dd||now-A.q>1500){A.on=1;A.nero=dd>0?+(ag/dd).toFixed(2):-1;}}
          if(A.on&&m){/* tiro che verra' parato: il portiere e' gia' uscito (x 41, misurato) e il compagno gli tira quasi di lato: si mira fra la porta e lui, o resta fuori dal quadro */
            const ch=P7.hlOutcomeKind==='chance'&&awayGkMesh;{const X=ch?(48.6+awayGkMesh.position.x)/2:48.6,Z=ch?awayGkMesh.position.z*0.6:0,q=Math.min(1,dt*4);if(A.gx==null){A.gx=X;A.gz=Z;}else{A.gx+=(X-A.gx)*q;A.gz+=(Z-A.gz)*q;}}
-           const gx=A.gx,Gz=A.gz,mx=Math.min(m.position.x,42),mz=m.position.z,th=Math.atan2(mx-gx,mz-Gz),R=10,Y=3.6;
+           /* partito il cross del compagno il soggetto e' il pallone, fino in rete */if(!_n84&&/^(cross_goal|in_net)$/.test(hlPostArcType||'')&&(_db84(m)>1.5||A.p84)){if(!A.p84)A.p84=1;}
+           const gx=A.gx,Gz=A.gz,_s84=A.p84&&!_n84?ball:m,mx=Math.min(_s84.position.x,42),mz=_s84.position.z,th=Math.atan2(mx-gx,mz-Gz),R=10,Y=3.6;
            if(A.off==null){let b=1e9;for(const o of [0.24,-0.24,0.36,-0.36,0.14,-0.14,0.5,-0.5]){const x=mx+Math.sin(th+o)*R,z=mz+Math.cos(th+o)*R,c=(S._cop656fn?S._cop656fn(x,Y,z,m,S.players||[])*3:0)+Math.abs(o)+(Math.hypot(x-hero.position.x,z-hero.position.z)<5?2:0)+(Math.abs(z)>33?1:0)+(awayGkMesh&&Math.abs(Math.atan2(Math.sin(Math.atan2(awayGkMesh.position.x-x,awayGkMesh.position.z-z)-Math.atan2(mx-x,mz-z)),Math.cos(Math.atan2(awayGkMesh.position.x-x,awayGkMesh.position.z-z)-Math.atan2(mx-x,mz-z))))<0.07?0.6:0);if(c<b){b=c;A.off=o;}}}
            const cx=clamp(mx+Math.sin(th+A.off)*R,-52,46),cz=clamp(mz+Math.cos(th+A.off)*R,-34,34),e=A.p?1-Math.exp(-Math.max(dt,0.001)*5):1;
            if(!A.p){A.p=new THREE.Vector3(cx,Y,cz);A.L=new THREE.Vector3();}else{A.p.x+=(cx-A.p.x)*e;A.p.z+=(cz-A.p.z)*e;}
            {const hx=A.p.x-hero.position.x,hz=A.p.z-hero.position.z,hd=Math.hypot(hx,hz);if(hd<3&&hd>0.01){A.p.x=hero.position.x+hx/hd*3;A.p.z=hero.position.z+hz/hd*3;}}/* mai dentro l'eroe */
            if(P7.es1801)A.t+=dt;if(A.tiro&&hlPostArcType==='deflect')A.tt=(A.tt||0)+dt;if(ball.position.x>mx+3||(S._z710&&S._z710.k===k7&&S._z710.arm))A.tiro=true;const tiro=!!A.tiro,yaw=(x,z)=>{const d=Math.atan2(x-A.p.x,z-A.p.z)-th-Math.PI;return Math.atan2(Math.sin(d),Math.cos(d));};
            let y0=yaw(mx,mz),y1=y0;for(const v of [yaw(gx,Gz)*(tiro?1.2:1),awayGkMesh?yaw(awayGkMesh.position.x,awayGkMesh.position.z):y0]){y0=Math.min(y0,v);y1=Math.max(y1,v);}
-           const ya=th+Math.PI+clamp((y0+y1)/2,yaw(mx,mz)-0.15,yaw(mx,mz)+0.15),lx=A.p.x+Math.sin(ya)*16,lz=A.p.z+Math.cos(ya)*16;/* si mira a meta' ANGOLO fra compagno, porta e portiere: a meta' strada la porta, piu' lontana, si mangiava il quadro; il compagno non esce mai */
-           const el=A.L.lengthSq()===0?1:1-Math.exp(-Math.max(dt,0.001)*6);A.L.x+=(lx-A.L.x)*el;A.L.y+=(1.2-A.L.y)*el;A.L.z+=(lz-A.L.z)*el;
+           const _t84=!_n84&&!A.r84?0.08:0.15;let _v84=yaw(_n84?mx:_s84.position.x,mz)/* il tetto a x 42 vale per la camera, non per lo sguardo: a ridosso della linea il compagno usciva dal quadro (gi25) */,_y84=clamp((y0+y1)/2,_v84-_t84,_v84+_t84);if(!_n84&&A.r84&&A.z<=0){const b=yaw(ball.position.x,ball.position.z);const _w84=A.p84?0.1:0.15;_y84=clamp(_y84,b-_w84,b+_w84);}/* ricevuto il pallone, l'ultima parola e' del pallone */
+           const ya=th+Math.PI+_y84,lx=A.p.x+Math.sin(ya)*16,lz=A.p.z+Math.cos(ya)*16;/* si mira a meta' ANGOLO fra compagno, porta e portiere: a meta' strada la porta, piu' lontana, si mangiava il quadro; il compagno non esce mai */
+           const el=A.L.lengthSq()===0?1:1-Math.exp(-Math.max(dt,0.001)*(_n84||(A.r84&&!A.p84)?6:14));A.L.x+=(lx-A.L.x)*el;A.L.y+=(1.2-A.L.y)*el;A.L.z+=(lz-A.L.z)*el;
            camera.position.copy(A.p);camera.lookAt(A.L);camera.updateMatrixWorld(true);if(heroMark&&heroMark.visible){heroMark.visible=false;S._hm1276=1;}/* la freccia dell'eroe non entra nel quadro del compagno (come al giro 1276) */
            const par=S._z710&&S._z710.k===k7&&S._z710.arm&&awayGkMesh&&tiro;A.z=clamp(A.z+(par?dt/0.6:-dt/0.6),0,1);
            if(A.z>0){const w=A.z*A.z*(3-2*A.z),g=awayGkMesh.position,D=Math.hypot(g.x-A.p.x,g.z-A.p.z)||1,f1=Math.min(46,Math.max(18,2*Math.atan(1.8/(2*0.18*D))*180/Math.PI));
