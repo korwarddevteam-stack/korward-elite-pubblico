@@ -11669,7 +11669,7 @@ function calzoncini863(av,aderenti){try{if(!av||(typeof window!=='undefined'&&wi
     const top=Object.keys(w).map(b=>[+b,w[b]]).sort((a,b)=>b[1]-a[1]).slice(0,4);const tot=top.reduce((s,e)=>s+e[1],0)||1;
     for(let k=0;k<4;k++){SI[Z[k]](i,top[k]?top[k][0]:0);SW[Z[k]](i,top[k]?top[k][1]/tot:0);}mossi++;}
   if(!aderenti)_pelle957(L);
-  SI.needsUpdate=true;SW.needsUpdate=true;P.needsUpdate=true;const _c1=_GEO_V863.get(G0)||{};_c1[_ck]=G;_GEO_V863.set(G0,_c1);S.userData.geoV863=G0;S.geometry=G;return mossi;}catch(_e){return 0;}}
+  SI.needsUpdate=true;SW.needsUpdate=true;P.needsUpdate=true;const _c1=_GEO_V863.get(G0)||{};_c1[_ck]=G;_GEO_V863.set(G0,_c1);_nc1952(S.userData,'geoV863',G0);/* [giro 1952] non copiata in testo */S.geometry=G;return mossi;}catch(_e){return 0;}}
 function marchio863(nome){let h=0;const k=String(nome||'eroe');for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return MARCHI863[Math.abs(h)%MARCHI863.length];}
 /* [scene fuori partita · pezzo SF8, Antonio 16/12 «compenetrazioni»] nel palleggio dello spot e della scuola calcio il pallone sale dal piede
    piu' alto in verticale e attraversava coscia e polpaccio (11% dei fotogrammi, fino a 8,8 cm dentro la gamba, misurato). Qui, dopo la fisica del
