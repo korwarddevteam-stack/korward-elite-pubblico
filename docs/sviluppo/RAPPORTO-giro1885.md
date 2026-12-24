@@ -213,4 +213,28 @@ In nessuna scena qualcuno torna indietro. La distanza minima fra compagni a fine
 
 **Guardiano.** `npm run contropiede-2138` (verde + rosso `__CPM_NO_G2138`).
 
-**Rimane.** Gli avversari restano ammassati attorno al pallone e non rincorrono verso la propria porta.
+**Rimane.** Gli avversari restano ammassati attorno al pallone e non rincorrono verso la propria porta (fatto nel giro 2139).
+
+## Giro 2139 · PO-2366 — nel contropiede gli avversari rientrano
+
+**Difetto (misurato).** Stessa sonda e stesse quattro scene del giro 2138. Gli avversari di movimento si spostavano verso la loro porta di 1,1-2,8 u in media mentre l'eroe ne correva 25. Solo 2-4 su 10 rientravano di oltre 3 u, e in gi125 k1, a fine esito, nessuno stava fra l'eroe e la porta. Restavano coppie di avversari a 2-2,5 m.
+
+**Correzione (src/12, dentro il blocco del 2138).** Chi non è il primo pressatore né l'eletto alla contesa corre verso la sua porta restando fra pallone e porta (non torna mai verso il pallone):
+- i difensori in linea 6-9 u davanti al fronte, su quattro corsie strette verso il centro;
+- i centrocampisti all'altezza del fronte su tre corsie;
+- gli attaccanti che rincorrono fino a 12 u dietro.
+
+In più, due passate allontanano a 5 m chi è troppo vicino. Gli esiti non cambiano: si muove solo chi non recita la scena.
+
+**Misura.**
+
+| Scena | Verso la loro porta (verde) | Rientrati (verde) | Verso la loro porta (rosso) | Rientrati (rosso) |
+|---|---|---|---|---|
+| 22:0 | 8,6 u | 10/10 | 1,1 u | 3/10 |
+| 47:0 | 11,3 u | 9/10 | 1,6 u | 2/10 |
+| 125:1 | 7,4 u | 7/10 | 2,3 u | 4/10 |
+| 29:0 | 13,6 u | 9/10 | 1,9 u | 4/10 |
+
+Fra l'eroe e la porta, a fine esito, restano 5-10 avversari. Distanza minima fra avversari a fine esito: 6,2-7,2 m in 47:0 e 29:0, 2,9 m e 1,7 m in 22:0 e 125:1 (coppie con chi recita: pressatore e difensore del copione).
+
+**Guardiano.** `npm run rientro-2139` (verde + rosso `__CPM_NO_G2139`; `__CPM_NO_G2138` spegne anche questo).

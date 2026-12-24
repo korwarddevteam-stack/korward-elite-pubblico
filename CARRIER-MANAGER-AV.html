@@ -34378,6 +34378,22 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              for(const q of _ord38){const o=_tg[q];const pm=_players[q]&&_players[q].mesh;for(const b of _ob38){if(pm&&Math.abs(pm.position.x+50-b[0])<0.01&&Math.abs(pm.position.z/0.68+50-b[1])<0.01)continue;
                const d=Math.hypot(o.x-b[0],(o.y-b[1])*0.68);if(d<8){const sg=o.y>=b[1]?1:-1;o.y=clamp(o.y+sg*(8-d)/0.68,8,92);}}}}
             for(const q of _ord38){const o=_tg[q];if(o.x>_bx38+1)_av38++;}
+            /* [giro 2139 PO-2366, rosso __CPM_NO_G2139] E GLI AVVERSARI RIENTRANO. MISURATO (contropiede-2138, stesse quattro scene): gli avversari
+               si spostavano verso la loro porta di 1-2 u in media mentre l'eroe ne correva 25 (gi125 k1: a fine esito nessuno fra lui e la porta)
+               e 2-4 restavano a meno di 7 m da lui, con coppie a 2,3 m. Ora chi non e' il primo pressatore corre verso la sua porta restando
+               fra pallone e porta: difensori in linea 6-12 u davanti al fronte (stretti verso il centro), centrocampisti all'altezza del
+               fronte su tre corsie, attaccanti che rincorrono fino a 12 u dietro. Gli esiti non cambiano: muove solo chi non gioca la scena. */
+            if(!(typeof window!=='undefined'&&window.__CPM_NO_G2139)){let _rb39=0,_kd39=0,_km39=0,_ka39=0;const _ad39=[];
+              for(let q=0;q<_tg.length;q++){const o=_tg[q];if(!o||o.hm||o.gk||q===_pr1||o.m706)continue;_ad39.push(q);}
+              _ad39.sort((a,b)=>_tg[a].y-_tg[b].y);
+              for(const q of _ad39){const o=_tg[q],pm=_players[q]&&_players[q].mesh,cx=pm?pm.position.x+50:o.x;
+                if(o.li>=1&&o.li<=4){o.x=clamp(Math.max(cx,_fr38+6+(_kd39%2)*3),4,94);o.y=clamp([30,44,56,70][Math.min(_kd39++,3)]+(_hy38-50)*0.3,10,90);}
+                else if(o.li>=5&&o.li<=7){o.x=clamp(Math.max(cx,_fr38+1),4,92);o.y=clamp([24,50,76][Math.min(_km39++,2)]+(_hy38-50)*0.3,10,90);}/* ognuno sulla sua corsia: niente mucchio davanti all'eroe */
+                else{o.x=clamp(Math.max(cx,_fr38-12),4,90);o.y=clamp([32,50,68][Math.min(_ka39++,2)]+(_hy38-50)*0.3,10,90);}
+                o.rx=0;o.ry=0;_rb39++;}
+              for(let r=0;r<2;r++)for(let a=0;a<_ad39.length;a++)for(let c=a+1;c<_ad39.length;c++){const A=_tg[_ad39[a]],C=_tg[_ad39[c]],d=Math.hypot(A.x-C.x,(A.y-C.y)*0.68);
+                if(d<5){const sg=A.y>=C.y?1:-1,k=(5-d)/0.68/2;A.y=clamp(A.y+sg*k,8,92);C.y=clamp(C.y-sg*k,8,92);}}/* a 5 m l'uno dall'altro, non in mucchio */
+              if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_G2139=window.__CPM_G2139||{});W[String(P.hlSitKey)]={n:_rb39,fr:+_fr38.toFixed(1)};}catch(_e){}}}
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_G2138=window.__CPM_G2138||{});W[String(P.hlSitKey)]={n:_n38,fr:+_fr38.toFixed(1),off:+_off38.toFixed(1),av:_av38};}catch(_e){}}}}
         for(let i=0;i<_players.length&&!P.ceremony&&!P.shootout;i++){const t=_tg[(_sw219&&_sw219[i]!=null)?_sw219[i]:i],pp=_players[i];if(!t||!pp)continue;/* [7.2.0] durante la premiazione il movimento off-ball è guidato dal blocco ceremony (giro/curva/podio) */
           /* [giro 293 PO-562 «gunther continua a muoversi avanti ed indietro prima della mia scelta». Rosso __CPM_NO_G293] MISURATO (misura-293,
