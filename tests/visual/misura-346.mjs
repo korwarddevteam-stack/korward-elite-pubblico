@@ -60,7 +60,10 @@ export async function caso(b, port, c, rosso, glb = GLB) {
       const S = snap ? snap.samples.filter(q => ctx && ctx.sceneKey != null ? q.sk === ctx.sceneKey : true).map(q => ({ t: Math.round(q.t), x: +q.x.toFixed(2), y: +q.y.toFixed(2), z: +q.z.toFixed(2), f: q.f, ws: q.ws })) : [];
       return { sc137: (window.__CPM_SCENA137 || []).slice(-1)[0] || null, pa: (window.__CPM_PA457 || []).slice(), bozza, S, w: (window.__CPM_G346W || []).slice(0, 400), vic: window.__CPM_VIC346 ? window.__CPM_VIC346() : null }; });
     Object.assign(o, { sc137: d.sc137, pa: d.pa, bozza: d.bozza, S: d.S, w: d.w, vic: d.vic, errs: errs.slice(0, 2) });
-    o.R = arretra(d.S); o.Rpa = arretra(d.pa.map(r => ({ x: r.bx, z: r.bz, t: r.t, ws: r.pt ? 16 : r.arc ? 2 : 0 })));
+    /* [giro 1625] dal giro 1263 il difensore che raccoglie il pallone lo porta via di corsa (scrittore 63, fino a 8 u): quello e' un uomo che gioca, non il
+       pallone che «torna indietro da solo» del giro 346. Il conto si ferma al primo fotogramma in cui il raccoglitore lo ha (il punto piu' vicino nella finestra d'esito). */
+    { const q = d.S.find(r => r.ws === 63); if (q) { d.S = d.S.slice(0, d.S.indexOf(q)); let j = -1, m = 1.5, da = 0; d.pa.forEach((r, i) => { if (r.pt || r.arc) da = da || i; }); d.pa.forEach((r, i) => { const D = Math.hypot(r.bx - q.x, r.bz - q.z); if (i > da && r.bx <= q.x + 0.3 && r.pt && D < m) { m = D; j = i; } }); o.preso = +q.x.toFixed(1); if (j > 0) o.paUomo = j; } }
+    o.R = arretra(d.S); o.Rpa = arretra((o.paUomo ? d.pa.slice(0, o.paUomo + 1) : d.pa).map(r => ({ x: r.bx, z: r.bz, t: r.t, ws: r.pt ? 16 : r.arc ? 2 : 0 })));
     o.c012 = /codice 012/.test(String(d.bozza || ''));
     const f = d.pa[d.pa.length - 1]; o.fine = f ? { bx: f.bx, bz: f.bz, dEroe: +Math.hypot(f.bx - f.hx, f.bz - f.hz).toFixed(1) } : null; o.col = d.w.some(q => q.col); o.tx = d.w.length ? d.w[d.w.length - 1].tx : null;
   } catch (e) { o.err = String(e.message || e).slice(0, 160); }
