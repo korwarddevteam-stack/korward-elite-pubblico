@@ -9,7 +9,7 @@ const srv = await startServer(); const b = await launchBrowser();
 async function braccio(rosso) {
   const page = await (await b.newContext({ viewport: { width: 412, height: 915 } })).newPage(); await installCdnRoutes(page);
   const errori = []; page.on('pageerror', e => errori.push(String(e)));
-  await page.addInitScript(r => { if (r) window.__CPM_NO_G1029S = 1; }, rosso);
+  await page.addInitScript(r => { window.__CPM_NO_G1773 = 1;/* gli oggetti a terra del giro 1773 cadono sulla riga misurata */ if (r) window.__CPM_NO_G1029S = 1; }, rosso);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 });
   await page.evaluate(c => { const O = THREE.WebGLRenderer; const N = function (x) { const r = new O(x); const R = r.render.bind(r); r.render = (s, cm) => { window.__SC = s; window.__CM = cm; return R(s, cm); }; return r; }; N.prototype = O.prototype; THREE.WebGLRenderer = N;
