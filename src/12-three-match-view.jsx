@@ -2006,9 +2006,16 @@ const _g1742=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G1742||window._
 /* il motivo della maglia (righe, fasce, maniche, colletto, polsini) calcolato punto per punto sulla posizione a riposo invece che letto dalla trama: stesse
    misure di _shirtGeoPaint e _shirtGeoPaint061, bordi larghi un punto dello schermo. pat: 0 tinta unita, 1 righe, 2 righine, 3 cerchi, 4 meta', 5 banda
    verticale, 6 maniche, 7 diagonale, 8 fascia. k1742: colore, secondo colore, colletto, polsini. g1742: centro x e z del busto, raggio, quota dell'orlo;
-   h1742: altezza, quota e inizio delle braccia, 1 se c'e' il colletto. tp1742: profilo della scollatura per angolo */
+   h1742: altezza, quota e inizio delle braccia, 1 se c'e' il colletto. tp1742: punto della scollatura per angolo (x dal centro, quota, z) */
 const _PAT1742={solid:0,stripes:1,stripesw:2,hoops:3,halves:4,vband:5,sleeves:6,sash:7,band:8};
-const _MOTIVO1742=`uniform int pat1742;uniform vec3 k1742[4];uniform vec4 g1742;uniform vec4 h1742;uniform float tp1742[48];
+/* [giro 1835 / PO-2062 «migliora tutti i dettagli 3D»] IL COLLETTO CON GLI SPIGOLI: la fascia del colletto era «tutto quello che sta 22 mm in verticale sotto la scollatura»: sulla spalla, che e' quasi piana, 22 mm
+   in verticale diventano 5 cm di stoffa e la fascia finiva contro un limite secco, con uno spigolo per lato. Ora conta la distanza vera dal bordo della scollatura: stessa larghezza tutto attorno. Rosso __CPM_NO_G1835 */
+/* [giro 1836 / PO-2063] IL POLSINO A CUNEO: era tagliato ad angolo retto col braccio, ma l'orlo della manica e' un piano inclinato (misurato sui tre livelli: errore 1,1 mm), quindi la fascia era larga 34 mm
+   sopra e 9 sotto. Ora e' parallela all'orlo, 21 mm. Rosso __CPM_NO_G1836 */
+const _POLS1836=ax=>typeof window!=='undefined'&&window.__CPM_NO_G1836?`0.86*${ax}-0.51*c.y+0.394`:`0.9406*${ax}-0.3741*c.y+0.121*c.z+0.1875`;
+const _NO1835=typeof window!=='undefined'&&!!window.__CPM_NO_G1835;
+const _MOTIVO1742=`uniform int pat1742;uniform vec3 k1742[4];uniform vec4 g1742;uniform vec4 h1742;uniform vec3 tp1742[48];
+float seg1835(vec3 p,vec3 a,vec3 b){vec3 d=b-a,q=p-a;return length(q-d*clamp(dot(q,d)/max(dot(d,d),1e-9),0.0,1.0));}
 vec3 motivo1742(vec3 c){float px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.7,X=c.x-g1742.x,ax=abs(X),R=g1742.z,H=h1742.x;bool br=ax>h1742.z;
  float th=br?atan(c.z-g1742.y,c.y-h1742.y):atan(X,c.z-g1742.y),hy=br?ax-h1742.z+H*0.8:c.y-g1742.w,at=abs(th),ab=min(at,PI-at),fr=1.0-hy/H;vec3 A=k1742[0],B=k1742[1],k=A;
  #define COP(F) clamp(0.5+(F)/px,0.0,1.0)
@@ -2018,13 +2025,16 @@ vec3 motivo1742(vec3 c){float px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.7,X
  else if(pat1742==6)k=mix(A,B,COP(ax-0.213));
  else if(pat1742==7){if(!br){float t=at>PI*0.5?sign(th)*PI-th:th;k=mix(A,B,COP((0.36-abs(t-PI*0.5*(-0.4615+1.0769*fr)))*R*0.8));}}
  else if(pat1742==8){if(!br){float dy=abs(fr-0.5)*H;k=mix(k,vec3(0.0056),COP(0.10*H-dy));k=mix(k,vec3(0.905),COP(0.072*H-dy));k=mix(k,B,COP(0.035*H-dy));}}
- if(!br&&length(vec2(X,c.z+0.03))<0.108&&h1742.w>0.5){float q=(th+PI)/(2.0*PI)*48.0-0.5,f=floor(q);int i=int(mod(f,48.0)),j=int(mod(f+1.0,48.0));float tp=mix(tp1742[i],tp1742[j],q-f);k=mix(k,k1742[2],COP(c.y-tp+0.022));}
- if(br)k=mix(k,k1742[3],COP(0.86*ax-0.51*c.y+0.394));return k;}
+ if(!br&&length(vec2(X,c.z+0.03))<${_NO1835?'0.108':'0.16'}&&h1742.w>0.5){float q=(th+PI)/(2.0*PI)*48.0-0.5,f=floor(q);int i=int(mod(f,48.0)),j=int(mod(f+1.0,48.0));
+  ${_NO1835?'k=mix(k,k1742[2],COP(c.y-mix(tp1742[i].y,tp1742[j].y,q-f)+0.022));':'vec3 p=vec3(X,c.y,c.z),a=tp1742[i],b=tp1742[j];k=mix(k,k1742[2],COP(0.021-min(seg1835(p,a,b),min(seg1835(p,tp1742[int(mod(f+47.0,48.0))],a),seg1835(p,b,tp1742[int(mod(f+2.0,48.0))])))));'}}
+ if(br)k=mix(k,k1742[3],COP(${_POLS1836('ax')}));return k;}
 `;
 /* il profilo della scollatura: la quota piu' alta della maglia per ogni angolo attorno al collo, lungo i lati dei triangoli (i vertici del corpo leggero sono radi) */
-const _PRF1742=new WeakMap();function _profilo1742(geom,m){let t=_PRF1742.get(geom);if(t)return t;t=new Array(48).fill(-1);const P=geom.attributes.position,I=geom.index,n=I?I.count:P.count,q=i=>I?I.getX(i):i;
-  for(let e=0;e<n;e+=3)for(let k=0;k<3;k++){const a=q(e+k),b=q(e+(k+1)%3);if(Math.max(P.getY(a),P.getY(b))<1.3)continue;for(let j=0;j<=8;j++){const f=j/8,x=P.getX(a)*(1-f)+P.getX(b)*f-m.cx;if(Math.abs(x)>m.arm)continue;const z=P.getZ(a)*(1-f)+P.getZ(b)*f-m.cz,y=P.getY(a)*(1-f)+P.getY(b)*f,i=Math.max(0,Math.min(47,Math.floor((Math.atan2(x,z)+Math.PI)/(2*Math.PI)*48)));if(y>t[i])t[i]=y;}}
-  t=t.map((v,i)=>v>0?v:Math.max(t[(i+1)%48],t[(i+47)%48],1.45));/* [giro 1795 PO-2022] il bordo basso della fascia seguiva i dentini della maglia: profilo ammorbidito */if(!(typeof window!=='undefined'&&window.__CPM_NO_G1795))for(let q=0;q<4;q++)t=t.map((v,i)=>(t[(i+47)%48]+2*v+t[(i+1)%48])/4);_PRF1742.set(geom,t);return t;}
+const _PRF1742=new WeakMap();function _profilo1742(geom,m){let t=_PRF1742.get(geom);if(t)return t;t=new Array(48).fill(-1);let tx=new Array(48).fill(0),tz=new Array(48).fill(0);const P=geom.attributes.position,I=geom.index,n=I?I.count:P.count,q=i=>I?I.getX(i):i;
+  for(let e=0;e<n;e+=3)for(let k=0;k<3;k++){const a=q(e+k),b=q(e+(k+1)%3);if(Math.max(P.getY(a),P.getY(b))<1.3)continue;for(let j=0;j<=8;j++){const f=j/8,x=P.getX(a)*(1-f)+P.getX(b)*f-m.cx;if(Math.abs(x)>m.arm)continue;const z=P.getZ(a)*(1-f)+P.getZ(b)*f-m.cz,y=P.getY(a)*(1-f)+P.getY(b)*f,i=Math.max(0,Math.min(47,Math.floor((Math.atan2(x,z)+Math.PI)/(2*Math.PI)*48)));if(y>t[i]){t[i]=y;tx[i]=x;tz[i]=z+m.cz;}}}
+  {const v0=t.slice();for(let i=0;i<48;i++)if(!(v0[i]>0)){const a=(i+47)%48,b=(i+1)%48,k=v0[a]>v0[b]?a:b;tx[i]=tx[k];tz[i]=tz[k];}}
+  t=t.map((v,i)=>v>0?v:Math.max(t[(i+1)%48],t[(i+47)%48],1.45));/* [giro 1795 PO-2022] il bordo basso della fascia seguiva i dentini della maglia: profilo ammorbidito */if(!(typeof window!=='undefined'&&window.__CPM_NO_G1795))for(let q=0;q<4;q++){const l=A=>A.map((v,i)=>(A[(i+47)%48]+2*v+A[(i+1)%48])/4);t=l(t);tx=l(tx);tz=l(tz);}
+  const u=[];for(let i=0;i<48;i++)u.push(tx[i],t[i],tz[i]);_PRF1742.set(geom,u);return u;}
 function _scritte1742(num,nome,spons){const W=256,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,W,W);
   x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
   /* cy: riga di mezzo; h: altezza del carattere in punti; sx: punti per unita' in largo rispetto all'alto; mx: larghezza massima; b: bordo */
@@ -2094,24 +2104,30 @@ function _kitArbitro1790(maglie){const lu=h=>{const n=parseInt(String(h||'#fffff
   return {shirt:scuri?'#e9d92f':'#15161b',c2:scuri?'#15161b':'#878d99',shorts:'#131418',socks:'#131418',shoes:'#0b0b0d',pattern:'solid',sponsor:'',arbitro1790:1,scarpa1790:['#15161a','#1d1f24','#2b2d33']};}
 function _coloriFascia1748(hex,c2){const q=h=>{let s=String(h||'#ffffff').replace('#','');if(s.length===3)s=s.replace(/./g,'$&$&');return [0,2,4].map(i=>parseInt(s.slice(i,i+2),16)||0);},A=q(hex),B=q(c2),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
   let m=null,v=-1;for(const [f,l,w] of [['#f6cf1d','#14161c',1.25],['#f4f5f7','#14161c',1],['#16203a','#ffffff',1]]){const e=q(f),k=w*Math.min(d(e,A),0.6*d(e,B)+60);if(k>v){v=k;m=[f,l];}}try{if(typeof window!=='undefined'&&_CPM_TEST){const W=(window.__CPM_FASCIA1748=window.__CPM_FASCIA1748||[]);if(W.length<20)W.push({maglia:hex,c2,fascia:m[0],stacco:Math.round(v)});}}catch(_e){}return m;}
+/* [giro 1799 / PO-2026] FILI SCURI LUNGO LE CUCITURE: accanto ai tagli della trama il modello ha triangoli larghi meno di un millimetro che in posa si girano di rovescio; il materiale a due facce li accendeva come
+   l'interno della maglia, quasi neri, e senza la scritta. Se la normale del vertice e' rivolta a chi guarda (o quasi di taglio), quel punto e' stoffa di fuori (fr1799). Rosso __CPM_NO_G1799 */
 /* tipo: 'maglia' o 'calzoncini'. Il materiale resta quello di prima (colore, trama, rugosita'); la bandiera _g1741 dice a _linMat178 che i suoi colori si convertono come sempre */
 function _stoffa1741(m,tipo,scr){if(!m||(typeof window!=='undefined'&&window.__CPM_NO_G1741)||!(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshLambertMaterial))return m;const mg=tipo!=='calzoncini';
   const f=sh=>{if(sh.fragmentShader.indexOf('#include <normal_fragment_maps>')<0)return;sh.uniforms.t1741={value:_tela1741()};if(scr){sh.uniforms.t1742={value:scr.t};if(scr.arb)sh.uniforms.a1790={value:scr.arb};if(scr.fascia){sh.uniforms.f1748={value:scr.fascia[0]};sh.uniforms.l1748={value:scr.fascia[1]};}if(scr.motivo){const q=scr.motivo;sh.uniforms.pat1742={value:q.pat};sh.uniforms.k1742={value:q.col};sh.uniforms.g1742={value:q.g};sh.uniforms.h1742={value:q.h};sh.uniforms.tp1742={value:q.tp};}sh.uniforms.c1742={value:scr.fondo};sh.uniforms.b1742={value:scr.bordo};}
     sh.vertexShader='varying vec3 vC1741;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvC1741=position;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>',()=>'#include <common>\nvarying vec3 vC1741;\nuniform sampler2D t1741;\n'+(scr?'uniform sampler2D t1742;\nuniform vec3 c1742;\nuniform vec4 b1742;\nvoid scr1742(inout vec3 d,vec2 p,float r0,float r1){vec2 uv=vec2(p.x,clamp(r0+(1.0-p.y)*(r1-r0),r0+1.0,r1-1.0)/256.0);vec2 fx=dFdx(uv)*256.0,fy=dFdy(uv)*256.0;if(p.x<0.0||p.x>1.0||p.y<0.0||p.y>1.0)return;vec2 v=texture2DGradEXT(t1742,uv,fx/256.0,fy/256.0).ra;float k=clamp(0.5*sqrt(max(dot(fx,fx),dot(fy,fy))),0.12,0.5);v=smoothstep(0.5-k,0.5+k,v);d=mix(d,b1742.rgb*diffuse,v.x*b1742.a);d=mix(d,c1742*diffuse,v.y);}\n':'')+(scr&&scr.motivo?_MOTIVO1742:'')+(scr&&scr.fascia?_FASCIA1748:'')+(scr&&scr.arb?_ARB1790:'')+'float riga1741(float d,float w){float a=fwidth(d);return (1.0-smoothstep(w,w+a*1.2,abs(d)))*clamp(w*2.2/max(a,1e-5),0.0,1.0);}\n').replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+	bool fr1799=gl_FrontFacing;
+	#ifdef DOUBLE_SIDED
+	${typeof window!=='undefined'&&window.__CPM_NO_G1799?'':'if(!fr1799&&dot(normal,normalize(vViewPosition))<0.25){fr1799=true;normal=-normal;}'}
+	#endif
 	{vec3 c=vC1741;float ax=abs(c.x);
 	${mg?`float die=step(c.z,mix(-0.015,-0.05,smoothstep(1.3,1.45,c.y)));vec2 uv7=vec2((clamp(c.x,-0.397,0.397)+0.4)/0.8*0.5+0.5*die,clamp((1.54-c.y)/0.66,0.006,0.994)*0.6640625);`
       :`float die=step(c.z,-0.02);vec2 uv7=vec2((clamp(c.x,-0.228,0.228)+0.23)/0.46*0.5+0.5*die,0.671875+clamp((0.99-c.y)/0.43,0.012,0.988)*0.328125);`}
 	vec3 T=texture2D(t1741,uv7).rgb;vec2 g=(T.rg-0.498)*2.0*${_PEND1741.toFixed(2)};
-	${mg?`float br=0.86*ax-0.51*c.y;float cu=max(riga1741(ax-0.213,0.0011),step(0.213,ax)*riga1741(br+0.394,0.0009));`
+	${mg?`float br=0.86*ax-0.51*c.y;float cu=max(riga1741(ax-0.213,0.0011),step(0.213,ax)*riga1741(${_POLS1836('ax')},0.0009));`
       :`float cu=max(riga1741(c.y-0.592,0.0010),riga1741(c.z+0.02,0.0011)*step(0.12,ax));`}
 	${scr&&scr.motivo?'diffuseColor.rgb=motivo1742(c)*diffuse;':''}
-	${scr&&scr.fascia?'if(gl_FrontFacing)fascia1748(diffuseColor.rgb,c);':''}
-	${scr&&scr.arb&&mg?'if(gl_FrontFacing)arb1790(diffuseColor.rgb,c,k1742[0]*diffuse);':''}
-	${!scr?'':mg?`if(!gl_FrontFacing){}else if(c.z<-0.03){scr1742(diffuseColor.rgb,vec2(0.5-c.x/0.31,(c.y-1.117)/0.205),128.0,256.0);scr1742(diffuseColor.rgb,vec2(0.5-c.x/0.31,(c.y-1.342)/0.066),0.0,64.0);}else if(c.z>0.0)scr1742(diffuseColor.rgb,vec2(0.5+c.x/0.20,(c.y-1.242)/0.05),64.0,128.0);`
+	${scr&&scr.fascia?'if(fr1799)fascia1748(diffuseColor.rgb,c);':''}
+	${scr&&scr.arb&&mg?'if(fr1799)arb1790(diffuseColor.rgb,c,k1742[0]*diffuse);':''}
+	${!scr?'':mg?`if(!fr1799){}else if(c.z<-0.03){scr1742(diffuseColor.rgb,vec2(0.5-c.x/0.31,(c.y-1.117)/0.205),128.0,256.0);scr1742(diffuseColor.rgb,vec2(0.5-c.x/0.31,(c.y-1.342)/0.066),0.0,64.0);}else if(c.z>0.0)scr1742(diffuseColor.rgb,vec2(0.5+c.x/0.20,(c.y-1.242)/0.05),64.0,128.0);`
       :`if(c.z>-0.01)scr1742(diffuseColor.rgb,vec2(0.5+(c.x-0.125)/0.13,(c.y-0.589)/0.085),128.0,256.0);`}
 	diffuseColor.rgb*=(0.80+0.53*T.b)*(1.0-0.30*cu);
-	vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),cx=dFdx(c),cy=dFdy(c);float k7=length(sx)/max(length(cx),1e-6);
+	vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),cx=dFdx(c),cy=dFdy(c);float k7=length(sx)/max(length(cx),1e-6);${typeof window!=='undefined'&&window.__CPM_NO_G1799?'':'k7=min(k7,3.0);/* giro 1799: sui triangoli sottilissimi il rapporto esplodeva e la luce impazziva */'}
 	float hx=dot(g,cx.xy)*k7,hy=dot(g,cy.xy)*k7;vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);
 	vec3 n7=abs(dt)*normal-sign(dt)*(hx*r1+hy*r2);if(dot(n7,n7)>0.0)normal=normalize(n7);}`);};
   f._g1741=true;m.onBeforeCompile=f;m.customProgramCacheKey=()=>'g1741'+(mg?'m':'c')+(scr?(scr.motivo?'k':'s')+(scr.fascia?'f':'')+(scr.arb&&mg?'a':''):'');m.extensions=Object.assign({},m.extensions,{derivatives:true},scr?{shaderTextureLOD:true}:null);m.needsUpdate=true;return m;}
