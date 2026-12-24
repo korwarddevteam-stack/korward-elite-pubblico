@@ -1893,6 +1893,27 @@ function _gomito1592(av,testa){try{if(!av||!av.visualRoot)return;if(testa){if(av
     if(e)for(const k of ['l','r']){const v=Math.abs(o['piano_'+k]||0);if(v>e.dopo)e.dopo=+v.toFixed(1);}}}
   if(W){const B=_ossa23(av.visualRoot),nm=(av._gAct&&av._gAct.getClip&&av._gAct.getClip().name)||av._gName||'?',e=W.clip&&W.clip[nm];if(B&&B.upperarm_l&&B.upperarm_r&&e){const cur=[B.upperarm_l.quaternion.clone(),B.upperarm_r.quaternion.clone()];
     if(av._uq1592&&av._uqn1592===nm){const dt=Math.max(0.008,+av._dt1592||0.016);let j=0;for(let i=0;i<2;i++)j=Math.max(j,cur[i].angleTo(av._uq1592[i])*57.2958/dt);if(j>(e.omero||0))e.omero=Math.round(j);}av._uq1592=cur;av._uqn1592=nm;}}}catch(_e1592){}}
+/* [giro 1693 PO-1920] le braccia di attesa e di corsa stanno vicine al corpo. MISURATO (banco gi0/gi31, corpi accesi):
+   nelle clip di attesa e di corsa del pacchetto (idle, jog, strafe, jog-back) il braccio sta aperto di 32-38 gradi dal busto
+   nel piano frontale, anche col rosso __CPM_NO_G146 (quindi e' la clip, non la regola delle spalle): visto da davanti e' il
+   «pinguino» con le mani lontane dai fianchi. Un calciatore fermo o che corre lo tiene a 10-18 gradi. Qui, dopo il mixer e
+   prima della regola delle spalle, l'omero ruota attorno all'asse avanti del corpo verso il busto: al piu' 16 gradi, mai sotto
+   i 16 di apertura, in proporzione al peso della locomozione (un gesto in corso non si tocca). Si scrive solo quando la
+   locomozione e' accesa, che riscrive l'osso a ogni aggiornamento del mixer: niente da disfare. Rosso __CPM_NO_G1693. */
+const _v1693=[null,null,null,null,null,null],_q1693=[null,null];let _w1693=null;
+function _braccia1693(av){try{if(!av||!av._hyper||!av.visualRoot||typeof THREE==='undefined')return;if(typeof window!=='undefined'&&window.__CPM_NO_G1693)return;
+ const id=av.idle,rn=av.run;let wl=(id&&id.enabled?id.getEffectiveWeight():0)+(rn&&rn.enabled?rn.getEffectiveWeight():0);if(av._locoActs)for(const n in av._locoActs){const x=av._locoActs[n];if(x&&x!==rn&&x.enabled)wl+=x.getEffectiveWeight();}
+ const k=Math.max(0,Math.min(1,wl))*Math.max(0,1-(+av._gw||0));if(k<0.05)return;
+ const u=av.visualRoot.userData;let m=u._m1693;if(!m||!m.visible||!m.skeleton){m=null;av.visualRoot.traverseVisible(o=>{if(!m&&o.isSkinnedMesh&&o.skeleton)m=o;});u._m1693=m;u._b1693=null;}if(!m)return;
+ let B=u._b1693;if(!B){B={};m.skeleton.bones.forEach(b=>{if(/^(pelvis|neck_01|upperarm_[lr]|lowerarm_[lr])$/.test(b.name))B[b.name]=b;});u._b1693=B;}if(!B.pelvis||!B.neck_01||!B.upperarm_l||!B.upperarm_r||!B.lowerarm_l||!B.lowerarm_r)return;
+ if(!_w1693){for(let i=0;i<6;i++)_v1693[i]=new THREE.Vector3();_q1693[0]=new THREE.Quaternion();_q1693[1]=new THREE.Quaternion();_w1693={n:0,max:0};if(typeof window!=='undefined')window.__CPM_G1693=_w1693;}
+ const [pe,up,lat,fw,d,t]=_v1693;B.neck_01.updateWorldMatrix(true,false);B.lowerarm_l.updateWorldMatrix(true,false);B.lowerarm_r.updateWorldMatrix(true,false);
+ pe.setFromMatrixPosition(B.pelvis.matrixWorld);up.setFromMatrixPosition(B.neck_01.matrixWorld).sub(pe).normalize();
+ lat.setFromMatrixPosition(B.upperarm_l.matrixWorld);t.setFromMatrixPosition(B.upperarm_r.matrixWorld);lat.sub(t);lat.addScaledVector(up,-lat.dot(up));if(lat.lengthSq()<1e-8)return;lat.normalize();fw.copy(up).cross(lat);
+ for(const s of ['l','r']){const U=B['upperarm_'+s],L=B['lowerarm_'+s];if(!U.parent)continue;t.setFromMatrixPosition(U.matrixWorld);d.setFromMatrixPosition(L.matrixWorld).sub(t).normalize();const sl=s==='l'?1:-1;
+  const lt=d.dot(lat)*sl,dn=-d.dot(up);if(Math.hypot(lt,dn)<0.5||dn<0.2)continue;const ab=Math.atan2(lt,dn)*57.2958;const th=Math.min(16,ab-16)*k;if(th<=0.2)continue;
+  const sg=t.copy(fw).cross(d).dot(lat)*sl>0?-1:1;U.parent.getWorldQuaternion(_q1693[0]).normalize();t.copy(fw).applyQuaternion(_q1693[0].invert());_q1693[1].setFromAxisAngle(t,sg*th/57.2958);U.quaternion.premultiply(_q1693[1]);
+  _w1693.n++;if(th>_w1693.max)_w1693.max=+th.toFixed(1);}}catch(_e){}}
 function _ossa23(root){if(!root)return null;const u=root.userData||(root.userData={});if(u.b23&&!(u.b23.spine_03&&!u.b23.spine_03.isBone))return u.b23;const B={};root.traverse(o=>{if(o.isBone&&/^(upperarm_[lr]|lowerarm_[lr]|clavicle_[lr]|spine_03|neck_01|thigh_[lr]|hand_[lr])$/.test(o.name))B[o.name]=o;});
   /* [giro spalle-scene] lo scheletro Biped dei presentatori (Bip01 L UpperArm, che three.js scrive Bip01_L_UpperArm) porta gli stessi
      nomi del calciatore, cosi' la regola delle spalle vale anche per loro. Solo se il corpo non ha gia' le ossa del calciatore. */
@@ -3710,7 +3731,7 @@ function ThreeMatchView(props){
       if(protectedPose)_animLodStats.protected++;if(cadence===1)_animLodStats.fullRate++;else if(cadence===2)_animLodStats.halfRate++;else _animLodStats.quarterRate++;
       if(!due)return false;
       av._animLodAccum=(av._animLodAccum||0)+delta;const sample=Math.min(av._animLodAccum,0.066);av._animLodAccum=0;
-      av.mx.update(sample);av._dt1592=sample;_gomito1592(av,true);if(typeof window!=='undefined'&&window.__CPM_J469)av._mx469={f:_animLodStats.frames,s:+sample.toFixed(3),c:cadence,p:[+_animLodProbe.x.toFixed(2),+_animLodProbe.y.toFixed(2),+_animLodProbe.z.toFixed(4)],cm:camera.uuid===(sr.current.camera&&sr.current.camera.uuid)?1:0};if(av._hyper&&av.visualRoot){_dis874(av.visualRoot);_dis1031(av.visualRoot);_dis1025(av.visualRoot);/* [giro 1031] all'inverso dell'ordine in cui si scrivono: abbraccio, vita, presa *//* [giro 1025] anche l'abbraccio *//* [giro 874] la presa si disfa prima della postura */_corrPostura23(_ossa23(av.visualRoot));_gomito1592(av,false);}_piedi77(av);_animLodStats.mixerUpdates++;_animLodStats.lastFrameUpdates++;return true;
+      av.mx.update(sample);av._dt1592=sample;_gomito1592(av,true);if(typeof window!=='undefined'&&window.__CPM_J469)av._mx469={f:_animLodStats.frames,s:+sample.toFixed(3),c:cadence,p:[+_animLodProbe.x.toFixed(2),+_animLodProbe.y.toFixed(2),+_animLodProbe.z.toFixed(4)],cm:camera.uuid===(sr.current.camera&&sr.current.camera.uuid)?1:0};if(av._hyper&&av.visualRoot){_dis874(av.visualRoot);_dis1031(av.visualRoot);_dis1025(av.visualRoot);/* [giro 1031] all'inverso dell'ordine in cui si scrivono: abbraccio, vita, presa *//* [giro 1025] anche l'abbraccio *//* [giro 874] la presa si disfa prima della postura */_braccia1693(av);_corrPostura23(_ossa23(av.visualRoot));_gomito1592(av,false);}_piedi77(av);_animLodStats.mixerUpdates++;_animLodStats.lastFrameUpdates++;return true;
     };
     if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))try{window.__CPM_BURST77=(home)=>{goalBurstT=0;goalBurstHome=!!home;goalBurstStadHome=!!home;return true;};}catch(_e77b){}/* [7.999.77+] test-only: fa esultare la panchina come per un gol (home=true: la panchina di casa) */
     if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))try{window.__CPM_F077_SET=(v)=>{const a=(glbAvatars||[]).find(x=>x&&x.proc&&x.proc._isHero);if(!a)return false;a._f077=+v;return true;};}catch(_e203){}/* [7.999.143] test-only: impone la quota a terra dell'eroe (una partita che l'ha trascinata giu'), per un guardiano piedi-203 che non dipenda dal caso */
