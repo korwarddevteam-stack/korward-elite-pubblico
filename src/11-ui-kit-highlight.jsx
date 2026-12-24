@@ -3160,6 +3160,24 @@ function _rientra1740(P,s,s0,s1,mm){const B=0.03,C=new Map(),n=P.count;for(let i
   let m=0;for(let i=0;i<n;i++){const v=s(i);const t=Math.min(1,(v-s0)/(s1-s0));if(!(t>0))continue;const c=C.get(Math.floor(v/B)),dx=c[0]/c[3]-P.getX(i),dy=c[1]/c[3]-P.getY(i),dz=c[2]/c[3]-P.getZ(i),d=Math.hypot(dx,dy,dz);if(d<0.02)continue;const q=t*mm/d;P.setXYZ(i,P.getX(i)+dx*q,P.getY(i)+dy*q,P.getZ(i)+dz*q);m++;}P.needsUpdate=true;return m;}
 /* il collo sotto il colletto: vale per il collo del corpo e per le teste 470 (file a parte, che portano il loro collo: _teste470 lo chiama prima di montarle). Il profilo del colletto lo lascia _sotto1740 */
 const _COL1740={sc:null};
+/* [giro 1797 · PO-2024 «migliora tutti i dettagli 3D»] IL PALLONE FUORI DALLA PARTITA. Spot, scuola calcio, ritiro, spogliatoio, firma, bordo campo e video
+   iniziale avevano ognuno il suo pallone: macchie tonde nere su una tela 2:1, schiacciate a clessidra verso i poli. Ora il disegno e' quello del pallone di
+   gara (sei pannelli, cuciture, accento teal; stessa rotazione del cubo di _mkBallTex278 e _pelle1743), calcolato punto per punto sulla sfera, con l'incavo
+   delle cuciture gia' ombreggiato. Una tela sola per tutte le scene; chi aggiunge un pallone usa questa. Null = ripiego sulla tela vecchia. Rosso __CPM_NO_G1797. */
+let _telaPalla1797=null;
+function _pallaTex1797(T){
+  if(typeof window!=="undefined"&&window.__CPM_NO_G1797)return null;
+  if(!_telaPalla1797){const W=512,H=256,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");if(!x)return null;
+    const im=x.createImageData(W,H),D=im.data,B=[238,240,242],S=[34,41,54],A=[18,170,188],ca=Math.cos(0.6),sa=Math.sin(0.6),cb=Math.cos(0.45),sb=Math.sin(0.45);
+    const p=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t);};
+    for(let j=0;j<H;j++){const lat=(0.5-(j+0.5)/H)*Math.PI,cl=Math.cos(lat),y0=Math.sin(lat);
+      for(let i=0;i<W;i++){const lon=((i+0.5)/W)*2*Math.PI;let px=-Math.cos(lon)*cl,py=y0,pz=Math.sin(lon)*cl,t=px*ca-pz*sa;pz=px*sa+pz*ca;px=t;t=py*cb-pz*sb;pz=py*sb+pz*cb;py=t;
+        const a=Math.abs(px),b=Math.abs(py),g=Math.abs(pz),m1=Math.max(a,b,g),m3=Math.min(a,b,g),m2=a+b+g-m1-m3,d=m1-m2;
+        const cu=1-p(0.036,0.052,d),ac=Math.max(1-p(0.29,0.31,m1-m3),(1-p(0.013,0.027,Math.abs(d-0.17)))*p(0.05,0.30,m3)),om=0.80+0.20*p(0.045,0.15,d),o=(j*W+i)*4;
+        for(let k=0;k<3;k++)D[o+k]=((B[k]+(A[k]-B[k])*ac)*om)*(1-cu)+S[k]*cu;
+        D[o+3]=255;}}
+    x.putImageData(im,0,0);_telaPalla1797=c;}
+  const t=new T.CanvasTexture(_telaPalla1797);t.anisotropy=4;t.name="palla1797";return t;}
 function _collo1740(g){const sc=_COL1740.sc;if(!g||!sc||!_g1740()||g.userData.sotto1740)return 0;g.userData.sotto1740=1;const cz=-0.03,ix=_taglia1740(g,(x,y,z)=>sc(x,y,z)>0.02);let tolti=0;if(ix){tolti=(g.index.count-ix.length)/3;g.setIndex(new THREE.BufferAttribute(ix,1));}
   const Q=g.attributes.position,v=[];for(let i=0;i<Q.count;i++)v.push(sc(Q.getX(i),Q.getY(i),Q.getZ(i)));
   /* il collo rientra in piano verso il suo asse. Il vertice sepolto oltre 2 cm (spalle, petto: sul dettaglio 2 i triangoli scendono 8-10 cm) va sotto il vertice del collo piu' vicino, dentro la

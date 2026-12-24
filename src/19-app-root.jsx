@@ -412,8 +412,8 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
     bg2.fillStyle="#fafafa";bg2.fillRect(0,0,128,64);
     bg2.fillStyle="#15181e";[[16,14],[52,30],[92,12],[112,42],[30,46],[72,52]].forEach(([x,y])=>{bg2.beginPath();bg2.ellipse(x,y,9,7,0.4,0,Math.PI*2);bg2.fill();});
     bg2.strokeStyle="rgba(20,24,30,0.25)";bg2.lineWidth=2;bg2.beginPath();bg2.moveTo(0,20);bg2.bezierCurveTo(40,34,88,6,128,22);bg2.stroke();bg2.beginPath();bg2.moveTo(0,46);bg2.bezierCurveTo(48,36,80,58,128,44);bg2.stroke();
-    const ballTex=new THREE.CanvasTexture(ballCv);
-    const ball=new THREE.Mesh(new THREE.SphereGeometry(0.12,18,16),new THREE.MeshStandardMaterial({map:ballTex,roughness:0.42}));scene.add(ball);
+    const ballTex=_pallaTex1797(THREE)||new THREE.CanvasTexture(ballCv);
+    const ball=new THREE.Mesh(new THREE.SphereGeometry(0.12,28,20),new THREE.MeshStandardMaterial({map:ballTex,roughness:0.42}));scene.add(ball);
     // [7.32.0 collaudo PO «per il video non i burattini ma la grafica CH38!»] aggancio dei modelli VERI
     //   (footballer.glb + clip per NOME sul rig mixamorig, riusa loadGLB/_glbCache del prefetch al boot):
     //   i procedurali restano come FALLBACK finché il GLB non arriva (mai scena vuota) e guidano posizione/
