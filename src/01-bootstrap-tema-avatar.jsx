@@ -236,6 +236,8 @@ function fondoClub106(col){
 /* [giro 108 · collaudo grafico 180] UN INTERRUTTORE ROSSO PER OGNI CORREZIONE: _no108("02") e' vero sotto window.__CPM_NO_G108_02
    e rimette la grafica della 7.999.179 su quel solo difetto (prova del rosso del guardiano collaudo-108). */
 function _no108(k){try{return typeof window!=='undefined'&&!!window['__CPM_NO_G108_'+k];}catch(_e){return false;}}
+/* [giro 1976 PO-2203] apertura degli highlights da vicino: rosso __CPM_NO_G1976 (camera in src/12, testo in src/15) */
+function _no1976(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1976;}catch(_e){return false;}}
 /* il velo dell'inchiostro per il testo secondario: sullo stesso fondo, mai un grigio inventato */
 function inkVelo945(ink,q){return ink==='#ffffff'?('rgba(255,255,255,'+q+')'):((_g110(23)?'rgba(13,15,20,':'rgba(15,23,42,')+q+')');}
 /* [giro 168 · PO-363] IL VELO DEL COLORE DEL CLUB. La riga tua della classifica chiamava inkVelo945(club.c) — ma inkVelo945 vuole un
