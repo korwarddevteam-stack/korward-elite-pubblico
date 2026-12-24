@@ -451,6 +451,23 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2216 | 24/12 | giro 1989: gol di compagni e avversari con la stessa linguetta | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1989.md |
 | PO-2222 | 24/12 | giro 1995: il compagno che segna non ripete il salto di vittoria | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1995.md |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
+| PO-2219 | 24/12 | giro 1992: stemma del club a forma di uovo sulle maglie e sulle tute | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1992.md |
+| PO-2220 | 24/12 | giro 1993: il bordo del colletto non fa più il gradino quando le spalle si muovono | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1993.md |
+| PO-2205 | 24/12 | giro 1978: highlights dell'eroe: seconda tornata di effetto WOW | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1978.md |
+| PO-2163 | 24/12 | giro 1936: alla prima settimana «Avvia Stagione» si vede tutto anche sugli schermi bassi | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | — |
+| PO-2229 | 24/12 | giro 2002: cerimonia del ritiro senza trofeo doppio e senza «va ad» | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro2002.md |
+| PO-2230 | 24/12 | giro 2003: telecronaca senza la stessa frase a pochi minuti di distanza | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | — |
+| PO-2108 | 24/12 | giro 1881: l'eroe saluta con le braccia sciolte in ospedale e alla beneficenza | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | — |
+| PO-2109 | 24/12 | giro 1882: alla firma le mani posano sulla scrivania, foto prima e dopo | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | — |
+| PO-2110 | 24/12 | giro 1883: alla firma le dita della mano che scrive sono raccolte e non si incastrano | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | — |
+| PO-2085 | 24/12 | giro 1858: dopo la rovesciata il giocatore ricade sulla schiena e si rialza; esulta solo in piedi | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1858.md |
+| PO-2086 | 24/12 | giro 1859: nei tiri da lontano e dalla fascia chi ha calciato resta nell'inquadratura | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1859.md |
+| PO-2127 | 24/12 | giro 1900: pullman e aereo: inquadrature più vicine, luci sull'asfalto, interno acceso, a costo minore | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1900.md |
+| PO-2141 | 24/12 | giro 1914: scene 3D fuori partita più grandi in orizzontale (galà, impegni, infermeria, autografi) | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | — |
+| PO-2171 | 24/12 | giro 1944: in pausa la partita non consuma batteria: scena 3D e campo 2D si fermano sotto il velo | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | — |
+| PO-2181 | 24/12 | giro 1954: oggetti nascosti non necessari: voce chiusa senza modifiche (rapporto) | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1954.md |
+| PO-1915 | 24/12 | giro 1688: dopo il tuffo il portiere non salta più mentre si rialza; ricaduta dalla presa alta più lenta | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1688.md |
+| PO-1916 | 24/12 | giro 1689: nella presa comoda e negli spostamenti il portiere va sul pallone coi passi | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1689.md |
 
 ## Idee da riprendere (1)
 

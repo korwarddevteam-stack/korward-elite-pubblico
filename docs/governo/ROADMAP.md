@@ -32,7 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
-| 24/12 | 7.999.687 giri 1699, 1857, 1878-1880, 1842-1844, 1889, 1990, 1953, 1976-1977, 1981-1984, 1899, 1913, 1942-1943, 1985-1989, 1991, 1995 — sul ramo, rituali in corsa |
+| 24/12 | 7.999.687 giri 1699, 1857-1859, 1878-1883, 1842-1844, 1889, 1990-1993, 1953-1954, 1976-1978, 1981-1984, 1899-1900, 1913-1914, 1942-1944, 1985-1989 (con 1986b e 1989b), 1936, 1688-1689, 1995, 2002-2003 — sul ramo, rituali in corsa |
 | 24/12 | 7.999.686 giri 1809, 1975, 1696-1698, 1965-1969, 1980, 1855, 1887-1888, 1897-1898, 1952, 1935, 1910-1912, 1941 |
 | 24/12 | 7.999.685 giri 1840 (125 MB invece di 317 tra una partita e l'altra), 1841, 1808, 1695, 1929, 1970-1973, 1934, 1962-1964, 1876-1877, 1907-1909 |
 | 24/12 | 7.999.684 giri 1839 (memoria tra una partita e l'altra: 297, 303, 357 MB, memoria-938 verde), 1806-1807, 1925-1928, 1895-1896, 1931-1933, 1769, 1960-1961, 1920-1924, 1694, 1950: camera sul compagno che tira, loghi veri degli sponsor, ombre vere nelle scene fuori campo, fine stagione, intervista e rinnovo a vista sui telefoni bassi, punizioni con rincorsa e barriera, cognomi unici nelle classifiche, testi di mercato e prestito. Sul ramo, gate completo in corsa. |
