@@ -5,7 +5,7 @@
    (banco gi50 cross murato: 9,8 u di strada nella clip; partita vera seme 142 giorno Difensore h06: parte a 8,3 u e non arriva). Corpi, teatro e
    costruzione accesi, pagina nuova per braccio, esito forzato «blocked». Testimone __CPM_SCIV381 (corpi in clip di contrasto: clip, peso, radice,
    sorgente). Misura in tempo di scena sul corpo del muro: strada della radice nella clip e strada all'indietro (contro la direzione della scivolata).
-   Verde: gi50 strada <= 5,5 u, indietro <= 0,4 u, testimone __CPM_G1596B scattato; gi0 strada <= 4 u. Rosso (__CPM_NO_G1596 + __CPM_NO_G1596B):
+   Verde: gi50 strada <= 5,5 u, indietro <= 0,4 u, testimone __CPM_G1596B scattato; gi0 strada <= 4 u. Rosso (__CPM_NO_G1596 + __CPM_NO_G1596B + __CPM_NO_G2128):
    gi50 strada >= 8 u. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -34,7 +34,7 @@ async function braccio(gi, flags) {
   const r = { gi, strada: +strada.toFixed(2), indietro: +indietro.toFixed(2), campioniMuro: P.length, campioni: R.length, g96b };
   console.log(`  ${flags.length ? 'rosso' : 'verde'} gi${gi}: ${JSON.stringify(r)}`); return r;
 }
-const V50 = await braccio(50, []), V0 = await braccio(0, []), R50 = await braccio(50, ['__CPM_NO_G1596', '__CPM_NO_G1596B']);
+const V50 = await braccio(50, []), V0 = await braccio(0, []), R50 = await braccio(50, ['__CPM_NO_G1596', '__CPM_NO_G1596B', '__CPM_NO_G2128']);
 await b.close(); srv.close();
 const okV = V50.campioniMuro >= 8 && V50.strada <= 5.5 && V50.indietro <= 0.4 && V50.g96b >= 1 && V0.campioniMuro >= 8 && V0.strada <= 4;
 const okR = R50.campioniMuro >= 8 && R50.strada >= 8;
