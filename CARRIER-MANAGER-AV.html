@@ -65546,14 +65546,20 @@ function _appoggio1718(av,opt){try{if(!_g1718())return null;const T=THREE,B={},O
     quota(){av.updateMatrixWorld(true);return Math.min(suola(0)-G[0].q0,suola(1)-G[1].q0);},
     /* ox, oz = scarto fra il piede mostrato e quello della clip. A terra lo scarto cresce di quanto il punto di suola che TOCCA si e' spostato nella
        posa dal fotogramma prima: il piede rotola da tallone a punta senza strisciare */
-    posa(dt){av.updateMatrixWorld(true);{const e=av.matrixWorld.elements,x=e[12],z=e[14];if(this.x0!=null&&Math.hypot(x-this.x0,z-this.z0)>0.4*U)for(const p of G){p.W0=null;p.nato=false;p.ox=p.oz=p.su=0;p.passo=null;p.fermo=false;}this.x0=x;this.z0=z;}/* un salto di scena non e' un passo */
+    posa(dt){av.updateMatrixWorld(true);{const e=av.matrixWorld.elements,x=e[12],z=e[14];this.mx=this.x0!=null?x-this.x0:0;this.mz=this.x0!=null?z-this.z0:0;if(this.x0!=null&&Math.hypot(x-this.x0,z-this.z0)>0.4*U)for(const p of G){p.W0=null;p.nato=false;p.ox=p.oz=p.su=0;p.passo=null;p.fermo=false;}this.x0=x;this.z0=z;}/* un salto di scena non e' un passo */
       for(const p of G){p.o[2].getWorldPosition(a);p.ax=a.x;p.ay=a.y;p.az=a.z;const W=p.W0||new Float32Array(60);p.W0=p.nato?p.W:null;p.nato=true;p.W=W;p.alto=(suola(p.l,W)-p.q0)/U;}
       for(const p of G){const al=G[1-p.l];if(p.passo&&p.alto>0.03){/* la clip sta gia' alzando questo piede: il passetto diventa il passo vero */p.passo=null;p.fermo=false;}if(p.passo){const s=p.passo;s.t+=dt/0.26;const e=Math.min(1,s.t),m=1-e*e*(3-2*e);p.ox=s.x*m;p.oz=s.z*m;p.su=Math.sin(Math.PI*e)*0.045*U-Math.max(-0.02,Math.min(0.06,p.alto))*U*(1-Math.sin(Math.PI*e));if(e>=1){p.passo=null;p.fermo=true;}continue;}
-        const D0=Math.hypot(p.ox,p.oz)/U;p.su=0;if(p.alto>0.022&&(O.corsa||!p.fermo||(al.fermo&&!al.passo)||D0>0.40)){/* in volo: lo scarto si riassorbe per aria; un piede si stacca solo se l'altro e' a terra */p.fermo=false;const c=Math.exp(-dt*11);p.ox*=c;p.oz*=c;continue;}
+        /* [giro 2013] chi cammina: il piede che la clip porta avanti col corpo e' gia' partito, anche se sfiora il prato (aspettandone l'altezza restava indietro di 30 cm e poi scattava); quello che non avanza e' gia' appoggiato, anche se la clip lo tiene ancora a 5 cm */
+        let va13=false;if(this.va&&_g2013()&&p.W0){const j=3*p.W.basso,m2=this.mx*this.mx+this.mz*this.mz;va13=m2>1e-6&&((p.W[j]-p.W0[j])*this.mx+(p.W[j+2]-p.W0[j+2])*this.mz)>0.5*m2;}
+        const D0=Math.hypot(p.ox,p.oz)/U;const cam13=!!this.va&&_g2013();p.su=0;if((cam13?(va13||p.alto>0.07):p.alto>0.022)&&(cam13||O.corsa||!p.fermo||(al.fermo&&!al.passo)||D0>0.40)){/* in volo: lo scarto si riassorbe per aria; un piede si stacca solo se l'altro e' a terra */p.fermo=false;const c=Math.exp(-dt*11);p.ox*=c;p.oz*=c;continue;}
         if(!p.fermo){p.fermo=true;continue;}
         p.su=-Math.max(-0.02,Math.min(0.06,p.alto))*U;if(p.W0){const j=3*p.W.basso;p.ox-=p.W[j]-p.W0[j];p.oz-=p.W[j+2]-p.W0[j+2];}
         const D=Math.hypot(p.ox,p.oz)/U;if(D>(this.va?0.20:SO)&&!al.passo&&al.alto<0.022&&(al.fermo||D>0.20)){p.passo={t:0,x:p.ox,z:p.oz};p.fermo=false;}}
-      for(const p of G){if(Math.hypot(p.ox,p.oz)<1e-4&&Math.abs(p.su)<1e-4)continue;p.o.forEach((b,i)=>p.pre[i].copy(b.quaternion));p.fatto=true;t.set(p.ax+p.ox,p.ay+p.su,p.az+p.oz);ik(p);}}};}catch(_e){return null;}}
+      if(_g2013())for(const p of G){if(p.passo){p.sv=p.su;continue;}if(this.va){const v0=p.sv||0,vv=p.fermo?p.su:Math.max(0,0.02-p.alto)*U,l=0.7*U*dt;p.sv=p.fermo&&vv>v0?vv:v0+Math.max(-l,Math.min(l,vv-v0));p.su=p.sv;}else p.sv=p.su;}/* [giro 2013] il piede che arriva scende sul prato in un decimo di secondo, non di colpo; quello che passa sta almeno 2 cm sopra */
+      /* [giro 2013] il bacino scende di quanto manca alla gamba d'appoggio per arrivare al prato: quasi dritta, all'atterraggio restava 5 cm sopra e a terra strisciava l'altro piede */
+      let giu=0;if(_g2013()&&(this.va||this.giu>0.001)){let vuo=0;if(this.va)for(const p of G)if(p.fermo){const [H,K,A]=p.o;H.getWorldPosition(h);K.getWorldPosition(k);A.getWorldPosition(a);const L=(h.distanceTo(k)+k.distanceTo(a))*0.997,x=p.ax+p.ox-h.x,z=p.az+p.oz-h.z,q=Math.sqrt(Math.max(0,L*L-x*x-z*z));vuo=Math.max(vuo,Math.min(0.05*U,h.y-(p.ay+p.su)-q));}
+        this.giu=giu=(this.giu||0)+(vuo-(this.giu||0))*Math.min(1,dt*15);if(giu>1e-4){av.position.y-=giu;av.updateMatrixWorld(true);}}else this.giu=0;
+      for(const p of G){if(giu<1e-4&&Math.hypot(p.ox,p.oz)<1e-4&&Math.abs(p.su)<1e-4)continue;p.o.forEach((b,i)=>p.pre[i].copy(b.quaternion));p.fatto=true;t.set(p.ax+p.ox,p.ay+p.su,p.az+p.oz);ik(p);}}};}catch(_e){return null;}}
 /* IL CAMMINO: la clip walk del pacchetto in pausa, il tempo lo decide la DISTANZA percorsa (un ciclo = passo misurato sulla clip: quanto
    arretra il piede d'appoggio), avanti e indietro; peso della clip in dissolvenza alla partenza e all'arrivo; a ogni fotogramma il corpo
    si appoggia (il punto piu' basso fra punte e caviglie alla sua quota di riposo). */
@@ -65564,6 +65570,10 @@ function _passoClip1718(av,clip){try{const T=THREE,mx=new T.AnimationMixer(av),a
   mx.stopAllAction();mx.uncacheRoot(av);for(const [o,a,b] of ini){o.quaternion.copy(a);o.position.copy(b);}av.updateMatrixWorld(true);
   const lo=Math.min(...tab.flat().map(x=>x[0])),V=[];for(let k=0;k<K;k++)for(const l of [0,1]){const a=tab[k][l],b=tab[(k+1)%K][l];if(a[0]<lo+0.035&&b[0]<lo+0.035&&a[1]>b[1])V.push((a[1]-b[1])/(clip.duration/K));}
   V.sort((a,b)=>a-b);return V.length>3?V[V.length>>1]:0;}catch(_e){return 0;}}
+/* [giro 2013 · PO-2240] L'APPOGGIO E' IL PIEDE CHE ARRETRA. Si prendeva la punta piu' bassa: a ogni passo, quando il piede davanti atterra di tallone,
+   la punta piu' bassa e' quella dell'altro piede che sta gia' passando in avanti; la strada restava ferma per sei campioni e la gamba li saltava in un
+   fotogramma (il piede scattava di 45 cm in 1/15 s, e a volte trascinava con se' quello a terra). Rosso __CPM_NO_G2013. */
+const _g2013=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2013);
 function _cammino225(av,mx,idleAct,walkClip){try{const T=THREE;if(!av||!mx||!idleAct||!walkClip)return null;
   const B={};av.traverse(o=>{if(o.isBone&&/^(foot_[lr]|ball_[lr])$/.test(o.name))B[o.name]=o;});if(!B.foot_l||!B.foot_r||!B.ball_l||!B.ball_r)return null;
   const v=new T.Vector3(),wy=b=>b.getWorldPosition(v).y,wz=b=>b.getWorldPosition(v).z;
@@ -65574,7 +65584,7 @@ function _cammino225(av,mx,idleAct,walkClip){try{const T=THREE;if(!av||!mx||!idl
   for(let k=0;k<K;k++){act.time=dur*k/K;mx.update(0);av.updateMatrixWorld(true);
     tab.push({bl:wy(B.ball_l),br:wy(B.ball_r),zl:wz(B.ball_l)-z0,zr:wz(B.ball_r)-z0});}
   let Dc=0,f0=0,dm=1e9,zmax=1e-6;const cum=[0];/* [giro 1718 · PO-1945] strada fatta dal piede d'appoggio fino al campione k */
-  for(let k=0;k<K;k++){const a=tab[k],b=tab[(k+1)%K],sin=a.bl<=a.br;if(k)cum.push(Dc);Dc+=Math.max(0,sin?(a.zl-b.zl):(a.zr-b.zr));
+  for(let k=0;k<K;k++){const a=tab[k],b=tab[(k+1)%K],sin=a.bl<=a.br;if(k)cum.push(Dc);Dc+=_g2013()?Math.max(0,a.zl-b.zl,a.zr-b.zr):Math.max(0,sin?(a.zl-b.zl):(a.zr-b.zr));
     const d=Math.abs(a.zl-a.zr);if(d<dm){dm=d;f0=k/K;}zmax=Math.max(zmax,d);}
   act.setEffectiveWeight(0);idleAct.setEffectiveWeight(1);act.time=dur*f0;mx.update(0);av.updateMatrixWorld(true);
   if(!(Dc>0.4&&Dc<3.5))return null;
@@ -65584,14 +65594,14 @@ function _cammino225(av,mx,idleAct,walkClip){try{const T=THREE;if(!av||!mx||!idl
   const strada=f=>{const x=f*K,k=Math.min(K-1,Math.floor(x));return cum[k]+(cum[k+1]-cum[k])*(x-k);},faseDi=d=>{d=((d%Dc)+Dc)%Dc;let k=0;while(k<K-1&&cum[k+1]<=d)k++;const L=cum[k+1]-cum[k];return Math.min(0.99999,(k+(L>1e-6?(d-cum[k])/L:0))/K);};
   const st={ap:null,Dc,f0,fase:f0,ww:0,v:0,osc:0,z:z0,rip,y0,act,idleAct,dur,
     /* un passo del tick: porta z verso tz camminando. Va chiamato PRIMA del mixer. */
-    passo(tz,dt){const dz=tz-av.position.z,ad=Math.abs(dz),vmax=Dc/dur;
+    passo(tz,dt){const dz=tz-av.position.z,ad=Math.abs(dz),vmax=_g2013()?Math.min(1.56,Dc/dur):Dc/dur;
       if(ad>0.004){const sg=dz>0?1:-1;st.v=Math.min(vmax,st.v+3.6*dt,Math.sqrt(2*2.4*ad)+0.12);const m=Math.min(ad,st.v*dt);av.position.z+=sg*m;st.fase=_si1718?faseDi(strada(st.fase)+sg*m):((st.fase+sg*m/Dc)%1+1)%1;}else{st.v=0;}
       const vuole=ad>0.10?1:0;st.ww+=(vuole-st.ww)*Math.min(1,dt*(vuole?9:6));if(!vuole&&st.ww<0.004){st.ww=0;if(ad<=0.004)st.fase=f0;}
       act.time=dur*st.fase;act.setEffectiveWeight(st.ww);idleAct.setEffectiveWeight(1-st.ww);
       const fk=st.fase*K,k0=Math.floor(fk)%K,k1=(k0+1)%K,fr=fk-Math.floor(fk),q0=tab[k0],q1=tab[k1];st.osc=st.ww*((q0.zr-q0.zl)*(1-fr)+(q1.zr-q1.zl)*fr)/zmax;return st.ww;},/* interpolata: niente gradini nell'oscillazione delle braccia */
     /* appoggio: DOPO clip e pose */
     terra(dt){if(_si1718&&!_ap1718){/* le quote di riposo si leggono dalla posa ferma INTERA: la corporatura la scrive la vita della fila, non la clip */const w=st.ww,vi=av.userData.vita142,pesa=x=>{act.setEffectiveWeight(x);idleAct.setEffectiveWeight(1-x);mx.update(0);if(vi)vi(0,x);};av.position.y=y0;pesa(0);_ap1718=st.ap=_appoggio1718(av)||{disfa(){},quota(){return 0;},posa(){}};if(w>0)pesa(w);}
-      if(_ap1718){av.position.y=y0;if(st.ww>0)av.position.y=y0-_ap1718.quota()*Math.min(1,st.ww*4);_ap1718.va=st.ww>0.3;/* chi cammina corregge col passo della clip, non con un passetto in piu' */_ap1718.posa(dt||0.016);return;}if(!(st.ww>0)){if(av.position.y!==y0)av.position.y=y0;return;}av.updateMatrixWorld(true);
+      if(_ap1718){av.position.y=y0;if(st.ww>0)av.position.y=y0-_ap1718.quota()*Math.min(1,st.ww*4);_ap1718.va=st.ww>0.3||(_g2013()&&st.v>0);/* [giro 2013] dal primo fotogramma: un passetto di assestamento mentre l'altro piede parte li staccava tutti e due *//* chi cammina corregge col passo della clip, non con un passetto in piu' */_ap1718.posa(dt||0.016);return;}if(!(st.ww>0)){if(av.position.y!==y0)av.position.y=y0;return;}av.updateMatrixWorld(true);
       const low=Math.min(wy(B.ball_l)-rip.ball,wy(B.ball_r)-rip.ball,wy(B.foot_l)-rip.foot,wy(B.foot_r)-rip.foot);
       av.position.y=y0+((av.position.y-low)-y0)*st.ww;}};
   return st;}catch(_e){return null;}}
@@ -71539,7 +71549,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
           if(u.cur&&u.cur.getClip().name==='walk'){if(u.v17==null)u.v17=_g1718()?_passoClip1718(u.av,u.cur.getClip()):0;u.cur.timeScale=Math.max(0.25,v/(u.v17>0.4?u.v17:1.83*u.alt/1.8));if(G)G.v17=u.v17;}/* il passo segue la velocita' vera: niente piedi che scivolano */
           G.cammina.d=+d.toFixed(2);G.cammina.dPorta=+Math.hypot(PORTA858.x-p.x,PORTA858.z-p.z).toFixed(2);if(G.beat>=4&&G.cammina.kNero==null)G.cammina.kNero=+(d/w.L).toFixed(2);}
         if(scP==='cerchio')cerchioPre(s);if(scP==='capitano')capPre(s);/* [Voce nuova] */
-        for(const u of uomini){if(u.ap17)u.ap17.disfa();_gambeGiu1821(u.av);u.mx.update(dt);if(u===S.eroe)ALZATA17(u);}/* [giro 1718] in testa: via le gambe portate all'appoggio */
+        for(const u of uomini){if(u.ap17)u.ap17.disfa();_gambeGiu1821(u.av);_maniGiu1884(u.av);u.mx.update(dt);if(u===S.eroe)ALZATA17(u);}/* [giro 1718] in testa: via le gambe portate all'appoggio */
         GIRA1003(s);/* [giro 1003] il corpo verso il marcatore, prima dello sguardo */SGUARDOM992(s);/* [giro 992] lo sguardo del mister prima della risata */
         if(F){if(scF==='cerchio'||scF==='selfie')festaVar(s,dt);else festa882Fot(s,dt);}
         if(D&&S.cap){const a=S.cap.av,cx=S.cap.casa434?S.cap.casa434.x:-1.6,cz=S.cap.casa434?S.cap.casa434.z:0.6;if(G.capDeriva==null)G.capDeriva=0;G.capDeriva=Math.max(G.capDeriva,+Math.hypot(a.position.x-cx,a.position.z-cz).toFixed(2));a.position.x=cx;a.position.z=cz;/* [PO-434] dopo lo stacco il capitano uscente sta accanto a te */G.capQuota=Math.max(G.capQuota||0,+Math.abs(a.position.y).toFixed(3));}PARLA884();SGUARDO891();/* [giro 891] lo sguardo dopo le braccia *//* [giro 884] G.capQuota: quota del capitano (|y| dopo la suola del fotogramma prima), in tutti e due i bracci *//* [giro 879] il capitano resta sul suo punto anche se una clip porta la radice a spasso. Testimone G.capDeriva (prima del ritorno) */
@@ -71547,6 +71557,8 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         for(const u of uomini){try{const n21=u.cur?u.cur.getClip().name:'',f=n21&&!u.chino&&(/^idle(-sopra1026)?$/.test(n21)||(!F&&!/sit|seat|walk|run|jog/.test(n21)))?1:0;/* anche nei gesti da fermo (applauso, saluto): se la regola valesse solo per l'attesa i piedi si aprirebbero e chiuderebbero a ogni gesto */u.k1821=u.k1821==null?f:u.k1821+Math.max(-dt/0.5,Math.min(dt/0.5,f-u.k1821));if(u.k1821>0)_gambeSu1821(u.av,0.32,u.k1821*u.k1821*(3-2*u.k1821));}catch(_e){}}/* [giro 1821] chi sta in piedi fermo non sta a gambe larghe */
         for(const u of uomini){try{if(u.cur&&/^idle(-sopra1026)?$/.test(u.cur.getClip().name)){const r=braccia_SF3(u.av,12);if(r&&u===S.mister)G.bracciaSF3=r;}}catch(_e){}}/* [SF3] braccia a riposo di chi sta in piedi fermo, prima della regola delle spalle */
         if(typeof _spalle146==='function'&&typeof _ossa23==='function')for(const u of uomini){try{let pt=0;if((F||(u===S.mister&&_g1822()))&&_g1616()){const v=u.cur?_petto1613(u.cur.getClip().name.replace(/-sopra1026$/,'')):0;/* [giro 1616] applauso davanti al petto anche nella festa, in rampa al cambio di clip; chi porta il secchio ha le braccia dell'IK */const k=u===S.secchio&&curva887(s).w>0.001?0:v;u.pt1616=u.pt1616==null?k:u.pt1616+Math.max(-dt/0.3,Math.min(dt/0.3,k-u.pt1616));pt=u.pt1616;}if(_spalle146(_ossa23(u.av),null,pt))G.spalle++;_piedi1716(u.av,0.012);/* [giro 1716] */}catch(_e){}}
+        let nuovi=0;if(!F)for(const u of uomini){try{if(!u.pr1884){if(nuovi++)continue;u.pr1884=true;}/* il conto della posa (50 ms sul banco) un corpo a fotogramma, sotto il velo */const c=u.cur?u.cur.getClip().name.replace(/-sopra1026$/,''):'',sed=/^sit-/.test(c)&&!(u===S.eroe&&alzato),chino=u.chino&&!(u.k858===0)?1:0,passo=(w,f,t)=>w==null?f:w+Math.max(-dt/t,Math.min(dt/t,f-w));
+          u.k2012=passo(u.k2012,sed?1:0,0.5);_gambale2012(u.av,u.k2012);u.k1884=passo(u.k1884,sed&&c==='sit-to-stand'&&!chino?1:0,0.45);const r=_maniSu1884(u.av,u.k1884);if(r&&u===S.eroe)G.mani1884=r;}catch(e){G.err1884=String(e&&e.message||e);}}/* [giri 1884 e 2012] mani sulle cosce e pantaloncino da seduto */
         /* [giro 1718 · PO-1945] CHI SI GIRA O CAMMINA MUOVE I PIEDI. MISURATO (piedi-1716 spogliatoio): il capitano, il mister e l'eroe che si voltano ruotavano sul
            posto con tutti e due i piedi a terra (0,3-0,7 m/s per un secondo e mezzo). La giravolta puo' stare anche dentro la clip: l'appoggio vale per chiunque stia in piedi. */
         if(!F&&_g1718())for(const u of uomini){try{const a=u.av,y=a.rotation.y,x=a.position.x,z=a.position.z,m=u.m17;u.m17={y,x,z};if(!u.ap17&&m&&Math.hypot(x-m.x,z-m.z)<0.3&&((u===S.eroe&&alzato)||(u.B&&u.B.pelvis&&u.B.pelvis.getWorldPosition(_v).y>0.72*(u.alt||1.8)*0.62))){u.ap17=_appoggio1718(a,{terra:0.012,soglia:0.07})/* la quota del pavimento, non quella della posa trovata: chi si sta alzando l'avrebbe sbagliata */;if(G)G.ap1718=(G.ap1718||0)+1;}if(u.ap17){u.ap17.va=!!u.w858&&u.w858.L>0;u.ap17.posa(dt);}}catch(_e){}}
@@ -74782,12 +74794,12 @@ function _mano1019(av,l,tW,aL,cL,poleL,dita){const T=THREE;let sk=av.userData.sk
    riposo, e il polso scende finche' la PELLE (vertici della mano disegnata, non le ossa) tocca il piano. Sotto, un'ombra di contatto morbida. Rosso __CPM_NO_G1882. */
 const _g1882=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1882);
 /* pelle della mano: quota minima, quota media delle ultime falangi (y del mondo) e centro in pianta */
-function _pelleMano1882(av,l,pezzo){const T=THREE,re=new RegExp('^('+(pezzo||'hand|index|middle|ring|pinky|thumb')+')(_0[1-3])?_'+l+'$'),v=new T.Vector3(),y=[];let cx=0,cz=0,n=0;av.updateMatrixWorld(true);
+function _pelleMano1882(av,l,pezzo,quota){/* quota(x,z): superficie sotto la mano, se non e' un piano */const T=THREE,re=new RegExp('^('+(pezzo||'hand|index|middle|ring|pinky|thumb')+')(_0[1-3])?_'+l+'$'),v=new T.Vector3(),y=[];let cx=0,cz=0,n=0;av.updateMatrixWorld(true);
   av.traverse(o=>{if(!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const g=o.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,ps=g.attributes.position;if(!si||!sw)return;const ok=o.skeleton.bones.map(b=>re.test(b.name));if(!ok.some(Boolean))return;
     const B=o.skeleton.bones.map((b,k)=>new T.Matrix4().multiplyMatrices(b.matrixWorld,o.skeleton.boneInverses[k]).multiply(o.bindMatrix)),a=new T.Vector3(),W=new T.Vector4(),J=new T.Vector4();/* a mano: i pesi sono interi non normalizzati, boneTransform li prende com'erano */
-    for(let i=0;i<ps.count;i++){J.fromBufferAttribute(si,i);W.fromBufferAttribute(sw,i);const q=[W.x,W.y,W.z,W.w],h=[J.x,J.y,J.z,J.w],tot=q[0]+q[1]+q[2]+q[3];let w=0;for(let k=0;k<4;k++)if(ok[h[k]])w+=q[k]/tot;if(!(w>=0.6))continue;v.set(0,0,0);for(let k=0;k<4;k++)if(q[k])v.addScaledVector(a.fromBufferAttribute(ps,i).applyMatrix4(B[h[k]]),q[k]/tot);y.push(v.y);cx+=v.x;cz+=v.z;n++;}});
+    for(let i=0;i<ps.count;i++){J.fromBufferAttribute(si,i);W.fromBufferAttribute(sw,i);const q=[W.x,W.y,W.z,W.w],h=[J.x,J.y,J.z,J.w],tot=q[0]+q[1]+q[2]+q[3];let w=0;for(let k=0;k<4;k++)if(ok[h[k]])w+=q[k]/tot;if(!(w>=0.6))continue;v.set(0,0,0);for(let k=0;k<4;k++)if(q[k])v.addScaledVector(a.fromBufferAttribute(ps,i).applyMatrix4(B[h[k]]),q[k]/tot);y.push(quota?v.y-quota(v.x,v.z):v.y);cx+=v.x;cz+=v.z;n++;}});
   if(!n)return null;y.sort((a,b)=>a-b);return {n,min:y[0],q10:y[Math.floor(n*0.1)],med:y[n>>1],x:cx/n,z:cz/n};}
-function _posaMano1882(av,l,tW,aL,cL,pole,piano,piega){const T=THREE,t=tW.clone(),B=av.userData.nb1019;let P=null;t.y=piano+0.04;
+function _posaMano1882(av,l,tW,aL,cL,pole,piano,piega,quota){const T=THREE,t=tW.clone(),B=av.userData.nb1019;let P=null;t.y=(quota?quota(t.x,t.z):piano)+0.04;if(quota)piano=0;
   for(let g=0;g<4;g++){_mano1019(av,l,t,aL,cL,pole,true);const N=av.userData.nb1019;try{_ditaSF5(N,l);}catch(_e){}
     const I=N['index_01_'+l].getWorldPosition(new T.Vector3()),K=N['pinky_01_'+l].getWorldPosition(new T.Vector3()),M=N['middle_01_'+l].getWorldPosition(new T.Vector3()),H=N['hand_'+l].getWorldPosition(new T.Vector3()),asse=I.clone().sub(K).normalize(),gira=(b,a)=>{const qb=b.getWorldQuaternion(new T.Quaternion()).normalize(),qp=b.parent.getWorldQuaternion(new T.Quaternion()).normalize();b.quaternion.copy(qp.invert().multiply(new T.Quaternion().setFromAxisAngle(asse,a)).multiply(qb)).normalize();b.updateMatrixWorld(true);};
     const v=M.clone().sub(H).normalize(),giu=new T.Vector3().crossVectors(asse,v).y<0?1:-1;/* verso che porta le dita in basso */
@@ -74795,8 +74807,57 @@ function _posaMano1882(av,l,tW,aL,cL,pole,piano,piega){const T=THREE,t=tW.clone(
     /* il pollice: nella posa distesa pende 6 cm sotto il palmo e teneva in aria tutta la mano. Si porta accanto all'indice, in piano */
     {const a=N['thumb_01_'+l],c=N['thumb_03_'+l];if(a&&c)for(let k=0;k<2;k++){const pa=a.getWorldPosition(new T.Vector3()),d=c.getWorldPosition(new T.Vector3()).sub(pa).normalize(),m=v.clone().multiplyScalar(0.86).addScaledVector(asse,0.55);m.y=0;m.normalize();m.y=0.02;m.normalize();
       const qb=a.getWorldQuaternion(new T.Quaternion()).normalize(),qp=a.parent.getWorldQuaternion(new T.Quaternion()).normalize();a.quaternion.copy(qp.invert().multiply(new T.Quaternion().setFromUnitVectors(d,m)).multiply(qb)).normalize();a.updateMatrixWorld(true);}}
-    P=_pelleMano1882(av,l);if(!P)return null;const d=piano+0.0015-P.min;if(Math.abs(d)<0.0006)break;t.y+=d;}
+    P=_pelleMano1882(av,l,null,quota);if(!P)return null;const d=piano+0.0015-P.min;if(Math.abs(d)<0.0006)break;t.y+=d;}
   return P;}
+/* [giro 1884 · PO-2111] DA SEDUTI LE MANI STANNO SULLE COSCE. Nello spogliatoio la clip lasciava la destra tesa a mezz'aria fra le gambe e la sinistra
+   sollevata sul ginocchio. Ora ogni mano e' posata sulla sua coscia, dita accostate e un poco piegate, finche' la pelle tocca la gamba disegnata.
+   Il corpo seduto e' fermo: la posa si calcola una volta e poi si ripete, con una rampa in entrata e in uscita. Rosso __CPM_NO_G1884. */
+const _g1884=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1884);
+const CATENA1884=/^(upperarm|lowerarm|hand|(index|middle|ring|pinky|thumb)_0[1-3])_[lr]$/;
+/* i vertici (mondo) delle maglie il cui materiale si chiama cosi' */
+function _verti1884(av,re){const T=THREE,out=[],a=new T.Vector3(),v=new T.Vector3(),W=new T.Vector4(),J=new T.Vector4();av.updateMatrixWorld(true);av.traverse(o=>{if(!o.isSkinnedMesh||!o.visible||!o.skeleton||!o.material||!re.test(o.material.name||''))return;const g=o.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,ps=g.attributes.position;
+    const B=o.skeleton.bones.map((b,k)=>new T.Matrix4().multiplyMatrices(b.matrixWorld,o.skeleton.boneInverses[k]).multiply(o.bindMatrix));
+    for(let i=0;i<ps.count;i++){J.fromBufferAttribute(si,i);W.fromBufferAttribute(sw,i);const q=[W.x,W.y,W.z,W.w],h=[J.x,J.y,J.z,J.w],tot=q[0]+q[1]+q[2]+q[3]||1;v.set(0,0,0);for(let k=0;k<4;k++)if(q[k])v.addScaledVector(a.fromBufferAttribute(ps,i).applyMatrix4(B[h[k]]),q[k]/tot);out.push(v.x,v.y,v.z);}});return out;}
+/* la quota della coscia (pantaloncino compreso) in un punto della pianta: il punto piu' alto entro 3 cm, sfumato fino a 5 */
+function _coscia1884(av){const V=_verti1884(av,/^Hyper(Shorts|Leg)/),K=new Map(),c=0.05,k=(x,z)=>Math.floor(x/c)+','+Math.floor(z/c);for(let i=0;i<V.length;i+=3){const q=k(V[i],V[i+2]);if(!K.has(q))K.set(q,[]);K.get(q).push(i);}
+  return (x,z)=>{let y=-9;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const i of K.get(k(x+a*c,z+b*c))||[]){const d=Math.hypot(V[i]-x,V[i+2]-z);if(d<0.05)y=Math.max(y,V[i+1]-(d>0.03?(d-0.03)*1.5:0));}return y;};}
+function _maniGiu1884(av){const S=av.userData.m1884;if(S&&S.pre){for(const [b,q] of S.pre)b.quaternion.copy(q);S.pre=null;}}
+/* w: 0 = la clip, 1 = le mani sulle cosce */
+function _maniSu1884(av,w){if(!_g1884()||!(w>0))return null;let S=av.userData.m1884;const T=THREE;
+  if(!S){S=av.userData.m1884={pre:null,posa:null,B:{}};av.traverse(o=>{if(o.isBone&&/^(thigh|calf|hand)_[lr]$/.test(o.name))S.B[o.name]=o;});const B=S.B;const quota=_coscia1884(av),qa=av.getWorldQuaternion(new T.Quaternion()).normalize().invert(),sal=[];av.traverse(o=>{if(o.isBone&&CATENA1884.test(o.name))sal.push([o,o.quaternion.clone()]);});S.r={};
+    for(const l of ['l','r']){const H=B['thigh_'+l],K=B['calf_'+l];if(!H||!K)continue;const h=H.getWorldPosition(new T.Vector3()),k=K.getWorldPosition(new T.Vector3()),d=k.clone().sub(h),s=l==='l'?1:-1,W=M1884();
+      const t=h.clone().addScaledVector(d,W.t),a=d.clone().normalize();{const p=h.clone().addScaledVector(d,W.t+0.22);a.copy(p).sub(t);a.y=Math.max(W.pend,Math.min(0.1,(quota(p.x,p.z)-quota(t.x,t.z))/Math.max(0.02,Math.hypot(a.x,a.z))))*Math.hypot(a.x,a.z);}a.normalize().applyQuaternion(qa);a.x-=s*W.dentro;a.normalize();
+      const P=_posaMano1882(av,l,t,[a.x,a.y,a.z],[-s,W.lato,0.1],[s*W.gomito,-0.6,-0.75],0,W.piega,quota);S.r[l]=P&&{min:P.min,q10:P.q10,med:P.med};}
+    S.posa=sal.map(([b])=>[b,b.quaternion.clone()]);for(const [b,q] of sal)b.quaternion.copy(q);}
+  if(!S.posa)return null;S.pre=S.posa.map(([b])=>[b,b.quaternion.clone()]);const k=w*w*(3-2*w);for(const [b,q] of S.posa){b.quaternion.normalize();if(k>=0.999)b.quaternion.copy(q);else b.quaternion.slerp(q,k);}
+  for(const l of ['l','r'])if(S.B['hand_'+l])S.B['hand_'+l].userData.perno1875=w>0.5?0:undefined;av.updateMatrixWorld(true);return S.r;}
+const M1884=()=>(typeof window!=='undefined'&&window.__CPM_M1884)||{t:0.56,dentro:0.05,lato:0.05,gomito:0.55,piega:1.1,pend:-0.12};
+/* [giro 2012 · PO-2239] DA SEDUTI IL PANTALONCINO NON E' UN TUBO. Disegnato per chi sta in piedi, l'orlo sta a 3-4 cm dalla coscia: piegata la gamba restava rigido e
+   dalla camera si vedeva dentro. Qui, solo per chi e' seduto, il gambale si avvicina alla gamba disegnata (1 cm), misurata nella posa seduta. k: 0 in piedi, 1 seduto. Rosso __CPM_NO_G2012. */
+const _g2012=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2012);
+function _gambale2012(av,k){if(!_g2012())return;const T=THREE;let S=av.userData.g2012;
+  if(!S){if(!(k>0))return;S=av.userData.g2012={k:0,m:[]};const legs=[],sh=[],B={};av.updateMatrixWorld(true);av.traverse(o=>{if(o.isBone&&/^(thigh|calf)_[lr]$/.test(o.name))B[o.name]=o.getWorldPosition(new T.Vector3());if(o.isSkinnedMesh&&o.skeleton&&o.material){if(/^HyperLeg/.test(o.material.name||''))legs.push(o);else if(o.material.name==='HyperShorts')sh.push(o);}});
+    if(!B.thigh_l||!B.thigh_r||!B.calf_l||!B.calf_r||!sh.length)return;
+    /* nella posa seduta: per ogni gamba un asse anca-ginocchio e la distanza della pelle dall'asse, per tratto e per direzione */
+    const NT=44,NA=36,v=new T.Vector3(),a=new T.Vector3(),J=new T.Vector4(),W=new T.Vector4(),A={};for(const l of ['l','r']){const h=B['thigh_'+l],d=B['calf_'+l].clone().sub(h),L=d.length();d.multiplyScalar(1/L);const x=new T.Vector3(0,1,0);x.addScaledVector(d,-x.dot(d)).normalize();A[l]={h,d,L,x,y:new T.Vector3().crossVectors(d,x),R:new Float32Array(NT*NA)};}
+    const matr=o=>o.skeleton.bones.map((b,i)=>new T.Matrix4().multiplyMatrices(b.matrixWorld,o.skeleton.boneInverses[i]).multiply(o.bindMatrix)),fusa=(o,M,i,out)=>{const g=o.geometry.attributes;J.fromBufferAttribute(g.skinIndex,i);W.fromBufferAttribute(g.skinWeight,i);const q=[W.x,W.y,W.z,W.w],h=[J.x,J.y,J.z,J.w],tot=q[0]+q[1]+q[2]+q[3]||1,e=out.elements;for(let c=0;c<16;c++){e[c]=0;for(let n=0;n<4;n++)if(q[n])e[c]+=M[h[n]].elements[c]*q[n]/tot;}return out;};
+    const polo=(p,X)=>{a.subVectors(p,X.h);const t=a.dot(X.d),x=a.dot(X.x),y=a.dot(X.y);return {t:t/X.L,x,y,r:Math.hypot(x,y),g:Math.atan2(y,x)};},lato=p=>{let b=null,m=9;for(const l of ['l','r']){const q=polo(p,A[l]);if(q.t>-0.2&&q.t<1.3&&q.r<m){m=q.r;b=l;}}return b;};
+    const cel=(t,g)=>Math.max(0,Math.min(NT-1,Math.floor(t*NT/1.1)))*NA+((Math.floor((g+Math.PI)/(2*Math.PI)*NA)%NA+NA)%NA),segna=(v,l)=>{const X=A[lato(v)||l],q=polo(v,X);if(q.t<0||q.t>1.1)return;const z=cel(q.t,q.g);X.R[z]=Math.max(X.R[z],q.r);},m4=new T.Matrix4();
+    /* una stoffa e' liscia: i vuoti si riempiono coi vicini, il massimo dei vicini, poi si sfuma (senza, ogni vertice andava per conto suo e il telo si spiegazzava) */
+    const giro=(R,f)=>{const O=new Float32Array(R.length);for(let t=0;t<NT;t++)for(let g=0;g<NA;g++){const L=[];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const tt=Math.max(0,Math.min(NT-1,t+a));L.push(R[tt*NA+(g+b+NA)%NA]);}O[t*NA+g]=f(L,R[t*NA+g]);}return O;},
+      liscia=R=>{for(let i=0;i<10;i++)R=giro(R,(L,x)=>{if(x>0)return x;const p=L.filter(y=>y>0);return p.length?p.reduce((a,b)=>a+b,0)/p.length:0;});R=giro(R,L=>Math.max(...L));for(let i=0;i<5;i++)R=giro(R,L=>L.reduce((a,b)=>a+b,0)/9);return R;},
+      leggi=(R,t,g)=>{const x=Math.max(0,Math.min(NT-1.001,t*NT/1.1-0.5)),y=((g+Math.PI)/(2*Math.PI)*NA-0.5+NA)%NA,i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,z=(m,n)=>R[Math.min(NT-1,m)*NA+n%NA];return (z(i,j)*(1-b)+z(i,j+1)*b)*(1-a)+(z(i+1,j)*(1-b)+z(i+1,j+1)*b)*a;};
+    const p0=new T.Vector3(),p1=new T.Vector3(),p2=new T.Vector3();
+    for(const o of sh){const L=legs.filter(m=>m.skeleton===o.skeleton);const ll=L.length?L:legs.filter(m=>m.visible===o.visible);if(!ll.length)continue;for(const l of ['l','r'])A[l].R.fill(0);
+      for(const m of ll){const M=matr(m),ps=m.geometry.attributes.position,V=new Float32Array(ps.count*3);for(let i=0;i<ps.count;i++)v.fromBufferAttribute(ps,i).applyMatrix4(fusa(m,M,i,m4)).toArray(V,3*i);const I=m.geometry.index?m.geometry.index.array:null,n=I?I.length:ps.count,l=/Left/.test(m.material.name)?'l':'r';
+        for(let f=0;f<n;f+=3){p0.fromArray(V,3*(I?I[f]:f));p1.fromArray(V,3*(I?I[f+1]:f+1));p2.fromArray(V,3*(I?I[f+2]:f+2));for(let b=0;b<=3;b++)for(let c=0;c<=3-b;c++){v.copy(p0).multiplyScalar((3-b-c)/3).addScaledVector(p1,b/3).addScaledVector(p2,c/3);segna(v,l);}}
+        for(let i=0;i<ps.count;i++)segna(v.fromArray(V,3*i),l);/* la pelle coperta ha i vertici ma non i triangoli (giro 1740) */}
+      for(const l of ['l','r'])A[l].R=liscia(A[l].R);
+      const g0=o.geometry,ps=g0.attributes.position,da=new Float32Array(ps.count*3),M=matr(o),inv=new T.Matrix4(),nrm=g0.attributes.normal,nn=new T.Vector3();/* la fodera (normali verso la gamba) resta sotto il telo */for(let i=0;i<ps.count;i++)v.fromBufferAttribute(ps,i).toArray(da,3*i);const aa=new Float32Array(da);let n=0,pr=0,dp=0;
+      for(let i=0;i<ps.count;i++){fusa(o,M,i,m4);v.fromBufferAttribute(ps,i).applyMatrix4(m4);const l=lato(v);if(!l)continue;const X=A[l],q=polo(v,X);if(q.t<0.12)continue;const f=Math.min(1,(q.t-0.12)/0.3),u=f*f*(3-2*f);let rr=0;rr=leggi(X.R,q.t,q.g);if(!(rr>0))continue;
+        const nr=Math.min(q.r,rr+(nrm&&nn.fromBufferAttribute(nrm,i).transformDirection(m4).dot(p1.copy(X.x).multiplyScalar(q.x).addScaledVector(X.y,q.y))<0?0.001:0.008)),r1=q.r+(nr-q.r)*u;if(q.t>0.45){pr=Math.max(pr,q.r-rr);dp=Math.max(dp,r1-rr);}v.copy(X.h).addScaledVector(X.d,q.t*X.L).addScaledVector(X.x,q.x*r1/q.r).addScaledVector(X.y,q.y*r1/q.r).applyMatrix4(inv.copy(m4).invert());v.toArray(aa,3*i);n++;}
+      const g=new T.BufferGeometry();for(const c in g0.attributes)g.setAttribute(c,c==='position'?new T.BufferAttribute(new Float32Array(da),3):g0.attributes[c]);if(g0.index)g.setIndex(g0.index);for(const q of g0.groups)g.addGroup(q.start,q.count,q.materialIndex);g.boundingSphere=g0.boundingSphere;g.boundingBox=g0.boundingBox;g.userData=g0.userData;S.m.push({o,g0,g,da,aa,n,pr,dp});}}
+  if(Math.abs(S.k-k)<0.001)return;S.k=k;for(const m of S.m){if(!(k>0)){m.o.geometry=m.g0;continue;}const p=m.g.attributes.position.array;for(let i=0;i<p.length;i++)p[i]=m.da[i]+(m.aa[i]-m.da[i])*k;m.g.attributes.position.needsUpdate=true;m.o.geometry=m.g;}}
 function _ombraMano1882(scene,P,piano,ry){const T=THREE,c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,4,32,32,31);g.addColorStop(0,'rgba(0,0,0,.62)');g.addColorStop(0.55,'rgba(0,0,0,.34)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
   const m=new T.Mesh(new T.PlaneGeometry(0.17,0.25),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}));m.name='ombra1882';m.rotation.set(-Math.PI/2,0,ry||0);m.position.set(P.x,piano+0.0012,P.z);m.renderOrder=2;scene.add(m);return m;}
 /* ════════════════════════════════════════════════════════════════════════
