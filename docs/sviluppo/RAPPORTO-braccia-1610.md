@@ -503,3 +503,4 @@ Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' s
 - Misura prima → ora: busto indietro 9 → 0 gradi; braccio libero 61 → 22 cm oltre l'anca; telefono 14 → 4 cm dalla nocca, 8 → 40 cm davanti al viso.
 - Correzione (src/16, `_selfie2218`): clip da fermo, braccia lungo i fianchi, la destra alza il telefono in 0,8 s e poi lo riabbassa, dita chiuse attorno al telefono, schermo verso gli occhi. Rosso `__CPM_NO_G2218`.
 - Guardiano `npm run selfie-2218`. Verdi: scene-spogliatoio, festa-composta, festa-1616, secchio-pugno-2157, mappa-unica, test:logic. Foto `selfie-2218-prima-dopo.jpg`.
+- `spogliatoio-1177` riparato: fotografava dopo 10 s di orologio, col velo d'apertura ancora chiuso (foto nera nei due bracci, a volte verde per 0 a 0, anche sulla 7.999.697). Ora aspetta che il velo si alzi, e una foto nera e' rossa «non giudicata». Verde: parete 7,7 contro 4,2, pavimento 6,5 contro 2,6. Nel gioco il velo si alza regolarmente.
