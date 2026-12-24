@@ -244,10 +244,15 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
   const[beat,setBeat]=useState(0);
   const[flash,setFlash]=useState(false);
   const stRef=React.useRef({t0:0});
+  /* [giro 2202 · PO-2429] PRIMI 10 MINUTI: il video d'apertura e' l'unico posto che spiega i comandi della partita, ma le sue tre righe
+     non usavano le parole che il giocatore trova poi sullo schermo («highlight» in inglese, «movimenti negli spazi», «l'azione»): in
+     partita la scheda dice «Sposta l'eroe con le frecce, poi scegli la giocata», il tasto e' «Scegli» e l'esito «LA GIOCATA». Ora le tre
+     righe dicono le stesse parole. Rosso __CPM_NO_G2202 = le righe di prima. Guardiano intro-2202. */
+  const _no2202=()=>{try{return !!(typeof window!=='undefined'&&window.__CPM_NO_G2202);}catch(_e){return false;}};
   const CAPS=[
     {t:0,   big:"KORWARD ELITE",sub:"La tua storia comincia stanotte."},
     {t:4,   big:null,sub:_nm17?(_nm17+". Una carriera vera, una settimana alla volta."):(EROE_INTRO_320.nome+". Numero 9. Una carriera vera, una settimana alla volta.")},/* [giro 320 PO-619] nome di fantasia *//* [7.37.0 direttiva PO: l'eroe dell'intro ha un NOME] */
-    {t:6.3, big:null,sub:"Il live match, come lo giocherai davvero:",chips:["⏱️ 1 · Tieniti pronto: arriva l'highlight","🕹️ 2 · Effettua i movimenti negli spazi","👆 3 · Scegli l'azione — anche su rigori e punizioni"]},
+    {t:6.3, big:null,sub:"Il live match, come lo giocherai davvero:",chips:_no2202()?["⏱️ 1 · Tieniti pronto: arriva l'highlight","🕹️ 2 · Effettua i movimenti negli spazi","👆 3 · Scegli l'azione — anche su rigori e punizioni"]:["⏱️ 1 · Arriva la tua azione: la partita si ferma","🕹️ 2 · Sposta l'eroe con le frecce","👆 3 · Scegli la giocata, anche su rigori e punizioni"]},/* [giro 2202] le parole della partita */
     {t:8.4,big:null,sub:null},
     {t:9.6,big:"⚽ GOOOL DI "+_cog17+"!",sub:"Vivi il momento — in 3D, azione per azione."},
     {t:12.8,big:null,sub:"Ogni gol scrive la tua leggenda."},

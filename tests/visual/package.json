@@ -2020,7 +2020,8 @@
     "fiducia-2099": "node fiducia-2099.mjs",
     "prese-2050": "node prese-2050.mjs",
     "ritmo-2051": "node ritmo-2051.mjs",
-    "carico-2052": "node carico-2052.mjs"
+    "carico-2052": "node carico-2052.mjs",
+    "intro-2202": "node intro-2202.mjs && node intro-2202.mjs --rosso"
   },
   "dependencies": {
     "playwright": "^1.48.0",
