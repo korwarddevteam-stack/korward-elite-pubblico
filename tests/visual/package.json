@@ -210,6 +210,7 @@
     "trame-1338": "node trame-1338.mjs && ! CPM_ROSSO1338=1 node trame-1338.mjs",
     "qualita-1632": "node qualita-1632.mjs",
     "riflessi-1636": "node riflessi-1636.mjs",
+    "compila-1637": "node compila-1637.mjs",
     "budget-1631": "node budget-1631.mjs && CPM_ROSSO1631=1 CPM_COND1631=notte node budget-1631.mjs",
     "fluidita-1331": "node fluidita-1331.mjs && CPM_ROSSO1331=1 node fluidita-1331.mjs",
     "recupero-1418": "node recupero-1418.mjs && ! CPM_ROSSO1418=1 node recupero-1418.mjs",
