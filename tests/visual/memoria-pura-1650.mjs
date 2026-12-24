@@ -26,7 +26,18 @@ const leggi = async () => { const grezzo = await page.evaluate(() => Math.round(
   await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage');
   const gc = await page.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1e6)); const tele = await page.evaluate(() => document.getElementsByTagName('canvas').length); return { grezzo, gc, agganci: n, tele }; };
 const bottoni = () => page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null && !b.disabled).map(b => b.innerText.replace(/\s+/g, ' ').trim().slice(0, 40)).filter(Boolean));
-const clic = (re) => page.evaluate((src) => { const r = new RegExp(src, 'i'); const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null && !b.disabled).find(b => r.test(b.innerText.replace(/\s+/g, ' ').trim())); if (b) { b.click(); return b.innerText.replace(/\s+/g, ' ').trim().slice(0, 30); } return null; }, re.source);
+const clic = async (re) => {
+  const t = await page.evaluate((src) => { document.querySelectorAll('[data-pura]').forEach(e => e.removeAttribute('data-pura')); const r = new RegExp(src, 'i'); const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null && !b.disabled).find(b => r.test(b.innerText.replace(/\s+/g, ' ').trim())); if (!b) return null; b.setAttribute('data-pura', '1'); return b.innerText.replace(/\s+/g, ' ').trim().slice(0, 30); }, re.source);
+  if (!t) return null;
+  try { await page.click('[data-pura="1"]', { timeout: 4000 }); }
+  catch (e) { /* qualcosa copre il tasto (un foglio, un avviso): un giocatore lo chiude col suo tasto */
+    const chiuso = await page.evaluate(() => { const b = document.querySelector('[data-pura="1"]'); if (!b) return null; const q = b.getBoundingClientRect(); let x = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2); while (x && x !== document.body) { const bs = [...x.querySelectorAll('button')].filter(k => k.offsetParent !== null && !k.disabled && k !== b); if (bs.length) { const k = bs.find(k => /salta|chiudi|ok$|ho capito|continua|avanti|✕|×|^x$/i.test(k.innerText.trim())) || bs[bs.length - 1]; k.setAttribute('data-pura2', '1'); return k.innerText.replace(/\s+/g, ' ').trim().slice(0, 30) || '(icona)'; } x = x.parentElement; } return null; });
+    if (process.env.CPM_VERBOSO) console.log('COPERTO', t, '-> chiudo con', chiuso);
+    if (chiuso) { try { await page.click('[data-pura2="1"]', { timeout: 3000 }); } catch (e2) { await page.evaluate(() => document.querySelector('[data-pura2="1"]')?.click()); } await page.evaluate(() => document.querySelectorAll('[data-pura2]').forEach(e => e.removeAttribute('data-pura2'))); }
+    else { await page.evaluate(() => document.querySelector('[data-pura="1"]')?.click()); }
+  }
+  return t;
+};
 const fase = () => page.evaluate(() => { try { return window.__CPM_PHASE ? window.__CPM_PHASE() : null; } catch (e) { return null; } }); /* SOLA LETTURA: non scrive nulla */
 const t0 = Date.now(); let fatte = 0, inPartita = false; const righe = [];
 const NO = /home|indietro|elimina|opzioni|menu|salva|importa|crediti|intro|annulla|chiudi|salta/i;
@@ -43,7 +54,7 @@ while (fatte < N && (Date.now() - t0) / 1000 < MAXS) {
     for (const re of ordine) { toccato = await clic(re); if (toccato) break; }
   }
   if (process.env.CPM_VERBOSO) { const b = (await bottoni()).join('|').slice(0, 170); if (b !== globalThis.__ult) { globalThis.__ult = b; console.log('BTN', Math.round((Date.now() - t0) / 1000), b); } }
-  if (toccato && process.env.CPM_VERBOSO) console.log('TOCCO', Math.round((Date.now() - t0) / 1000), ph, toccato);
+  if (toccato && process.env.CPM_VERBOSO) console.log('TOCCO', Math.round((Date.now() - t0) / 1000), toccato);
   await sleep(1200);
 }
 console.log('TABELLA n | heap grezzo | heap dopo GC | agganci __CPM* | tele'); righe.forEach((r, i) => console.log(`${i + 1} | ${r.grezzo} | ${r.gc} | ${r.agganci} | ${r.tele}`));
