@@ -1334,6 +1334,7 @@
     "intervento-1800": "node intervento-1800.mjs",
     "finale-1801": "node finale-1801.mjs",
     "cross-finale-1802": "node cross-finale-1802.mjs",
+    "fallita-1803": "node fallita-1803.mjs",
     "rete-nostra-1709": "node rete-nostra-1709.mjs",
     "luce-1705": "node luce-1705.mjs",
     "pioggia-1706": "node pioggia-1706.mjs",
