@@ -11,7 +11,7 @@
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { pagina252, scena252, kDi } from './lib/scena-252.mjs';
 const S = { GK_TARDI: 0.05, GK_REAZ: 0.20, GK_PORTATA: 4.5 };
-const CASI = [[13, 'fail', null], [13, 'fail', 'saved'], [15, 'fail', null], [15, 'fail', 'saved'], [16, 'fail', 'intercepted'], [67, 'success', null], [1, 'fail', 'saved'], [9, 'fail', null],
+const CASI = [[13, 'fail', null], [13, 'fail', 'saved'], [15, 'fail', null],/* [giro 2032] tolta [15,'fail','saved']: gi15 e' una punizione che SERVE un compagno; dal giro 1861 i suoi esiti sono quelli della consegna e «parata» non esce mai (forzarla dava un portiere «senza gesto» che in partita non esiste) */ [16, 'fail', 'intercepted'], [67, 'success', null], [1, 'fail', 'saved'], [9, 'fail', null],
   /* [giro 138 PO-316] TIRI ANGOLATI FISSATI. Il braccio rosso era cieco (0 KO su 7, misurato 10/11 e qui: il difetto vecchio compare solo se
      il punto in cui il pallone attraversa il piano del portiere e il punto d'arrivo dell'arco cadono da lati opposti del portiere, e con
      le posizioni di partenza casuali delle scene questo non capita quasi mai). La sonda FISSA la posizione di partenza dell'eroe
@@ -58,15 +58,17 @@ for (const br of bracci) { ris[br] = [];
     const av = lin0 !== 'L' || !!sz0;
     let r = null, gkx = null, gxArmo = null, prove = 0;
     for (const nome of (av ? NOMI_AVANTI : [null])) { prove++;
-      const page = await pagina252(b, port, fl271, nome ? { name: nome } : null); gkx = await gkOspite(page);
+      const page = await pagina252(b, port, av ? Object.assign({ __CPM_NO_G1765: 1, __CPM_NO_G2031: 1/* dal giro 2031 sui tiri su azione esce meno: gi1 e gi9 nascono a mondo 44-45 */ }, fl271) : fl271/* [giro 2032 PO-2259] le scene AVANZATE vogliono il
+        portiere dove nasce: dal giro 1765 sulla punizione sta a un passo dalla linea (mondo 47,4, tutte le prove «non giudicate»).
+        Spento nei due bracci: qui si misura da che parte si tuffa un portiere uscito. Le scene [linea] girano col gioco intero. */, nome ? { name: nome } : null); gkx = await gkOspite(page);
       const k = await kDi(page, gi, null);
       if (szC) await page.evaluate(([g, z]) => { SITUATIONS[g].startZone = { x: [z[0], z[0]], y: [z[1], z[1]] }; }, [gi, szC]);
-      r = await scena252(page, { gi, k, out, kind, secondi: 4, prima: () => { window.__CPM_G1278 = null; window.__CPM_GK229 = []; if (window.__SEME252_RESET) window.__SEME252_RESET(window.__SEME252); }, raccogli: () => ({ g1278: window.__CPM_G1278 || null, gk: (window.__CPM_GK229 || []).slice(), kind: window.__CPM_OUTCOME ? window.__CPM_OUTCOME.outKind || null : null, dbg: { gkact: window.__CPM_GKACT || null, t23: (window.__CPM_TIRO23 || []).slice(-1)[0] || null, hero: (() => { try { const p = window.__CPM_PROBE && window.__CPM_PROBE(); return p && p.hero ? [+p.hero.world.x.toFixed(1), +p.hero.world.z.toFixed(1)] : null; } catch (e) { return null; } })() } }) });
+      r = await scena252(page, { gi, k, out, kind, secondi: 4, prima: () => { window.__CPM_G1278 = null; window.__CPM_G702 = []; window.__CPM_GK229 = []; if (window.__SEME252_RESET) window.__SEME252_RESET(window.__SEME252); }, raccogli: () => ({ g1278: window.__CPM_G1278 || null, es702: ((window.__CPM_G702 || []).slice(-1)[0] || {}).es || null, gk: (window.__CPM_GK229 || []).slice(), kind: window.__CPM_OUTCOME ? window.__CPM_OUTCOME.outKind || null : null, dbg: { gkact: window.__CPM_GKACT || null, t23: (window.__CPM_TIRO23 || []).slice(-1)[0] || null, hero: (() => { try { const p = window.__CPM_PROBE && window.__CPM_PROBE(); return p && p.hero ? [+p.hero.world.x.toFixed(1), +p.hero.world.z.toFixed(1)] : null; } catch (e) { return null; } })() } }) });
       await page.close();
       const d = r && r.dbg && r.dbg.gkact && r.dbg.gkact.d148; gxArmo = d ? d.gx : null;
       if (!av || gxArmo == null || gxArmo <= GX_AVANTI) break; r = null; }
     if (!r) { const p = { nonGiud: 'nessuna partita col portiere avanzato all\'armo (x mondo <= ' + GX_AVANTI + '; ultima ' + gxArmo + ', nomi ' + NOMI_AVANTI.join('/') + ')' }; ris[br].push({ gi, out, kind, sz: szC, p, ko: false, avanti: true }); console.log(`  ${br.padEnd(5)} gi${gi}${szC ? '@' + szC.join(',') : ''} ${(kind || out).padEnd(11)} n.g. (${p.nonGiud})`); continue; }
-    const p = analizzaPortiere((r && r.gk) || [], { kind: (r && r.kind) || null, g1278: (r && r.g1278) || null, zq148: r && r.dbg && r.dbg.gkact && r.dbg.gkact.d148 ? r.dbg.gkact.d148.zq : null }, { kind });
+    const p = analizzaPortiere((r && r.gk) || [], { kind: (r && r.kind) || null, g1278: (r && r.g1278) || null, es702: (r && r.es702) || null, zq148: r && r.dbg && r.dbg.gkact && r.dbg.gkact.d148 ? r.dbg.gkact.d148.zq : null }, { kind, out });
     const ko = !p.nonGiud && (p.tardi || p.verso || p.fermo);
     p.gk271 = { nascita: gkx, armo: gxArmo, prove };
     ris[br].push({ gi, out, kind, sz: szC, p, ko, avanti: av });
@@ -121,6 +123,11 @@ function analizzaPortiere(R, act, e) {
   out.tardi = soloRiflesso
     ? ((iArm >= 0 && R[iArm].ck - piano.ck > S.GK_TARDI) || (Math.abs(piano.z - gz0) > 1.2 && iMov >= 0 && R[iMov].ck - piano.ck > S.GK_TARDI))
     : (iMov >= 0 && R[iMov].ck - piano.ck > S.GK_TARDI);
+  /* [giro 2032] PORTIERE BATTUTO SUL GOL (giro 2027, `_tar27`): carica verso il lato giusto e stacca quando il pallone lo ha gia' superato, per non
+     toccarlo. Il ritardo e' voluto e lo giudica battuto-2027; qui il gesto deve essere armato prima che il pallone passi e il corpo partire
+     entro 0,45 s dopo. Vale solo se il gioco dichiara lui quel tuffo («tardi») e la scena e' un gol; tutti gli altri restano a GK_TARDI. */
+  out.battuto2027 = e.out === 'success' && /^tardi/.test(String(act.es702 || ''));
+  if (out.battuto2027) out.tardi = !(iArm >= 0 && R[iArm].ck <= piano.ck && iMov >= 0 && R[iMov].ck - piano.ck <= 0.45);
   out.fermo = aPortata && iMov < 0 && !out.gesto;
   /* [giro 111 PO-311] «VERSO L'OPPOSTO» si giudica sulla REAZIONE (posizione 0,4 s di scena dopo il piano), non sulla z di FINE scena: a
      parata fatta il portiere si riposiziona (cammina via dal pallone) e la z finale misurava quel ritorno, non la reazione. Misurato nel

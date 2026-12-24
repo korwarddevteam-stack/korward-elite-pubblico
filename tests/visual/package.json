@@ -158,6 +158,7 @@
     "barriera-salta-1760": "node barriera-salta-1760.mjs",
     "rasoterra-1627": "node rasoterra-1627.mjs",
     "portiere-calcio-1623": "node portiere-calcio-1623.mjs",
+    "palo-volo-2033": "node palo-volo-2033.mjs",
     "portiere-223": "node portiere-223.mjs && CPM_ROSSO=1 node portiere-223.mjs",
     "portiere-265": "node portiere-265.mjs",
     "portiere-295": "node portiere-295.mjs",
