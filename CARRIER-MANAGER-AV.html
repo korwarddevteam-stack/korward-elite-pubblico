@@ -42926,11 +42926,11 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             q=sr.current._b2177={k:_P77.hlSitKey,x:ball.position.x,y:ball.position.y,z:ball.position.z,r:Math.max(0,2.1-l),dx,dz,c:0};}
           q.c=_c77;const e=1-Math.exp(-_c77/0.45);
           const bx=Math.min(GOAL_LINE_X-0.4,q.x+q.dx*q.r*e),bz=q.z+q.dz*q.r*e;if(_c77>=4.4&&(ball.position.x-bx)*q.dx+(ball.position.z-bz)*q.dz>=0)q.via=1;if(!q.via){ball.position.x=bx;ball.position.z=bz;}
-          ball.position.y=Math.min(ball.position.y,Math.max(0.22,q.y-2.2*_c77*_c77));}
+          ball.position.y=Math.min(ball.position.y,Math.max(0.22,q.y-2.2*_c77*_c77));ballHalo.position.copy(ball.position);ballHalo.position.y-=_giu1743(ball.position.y);_bShadow534.position.x=ball.position.x;_bShadow534.position.z=ball.position.z;/* ombra e alone erano gia' stati messi sul punto di prima */}
       }catch(_e2177){}
       if(_CPM_TEST&&typeof window!=='undefined'&&Array.isArray(window.__CPM_G2177)&&propsRef.current&&propsRef.current.matchPhase==='hl_result'&&ball&&hero&&window.__CPM_G2177.length<2000){try{/* testimone (solo collaudo): pallone, testa del corpo disegnato, orologio della caduta */
         const _a77=(glbAvatars||[]).find(a=>a&&a.proc===hero);let _t77=null;if(_a77&&_a77.root)_a77.root.traverseVisible(o=>{if(!_t77&&o.isSkinnedMesh&&o.skeleton){const b=o.skeleton.bones.find(b=>/head$/i.test(b.name));if(b)_t77=b.getWorldPosition(new THREE.Vector3());}});
-        window.__CPM_G2177.push({c:+(+sr.current._cad8T).toFixed(2),x:+ball.position.x.toFixed(3),y:+ball.position.y.toFixed(3),z:+ball.position.z.toFixed(3),t:_t77?+_t77.distanceTo(ball.position).toFixed(2):null});}catch(_e77){}}
+        window.__CPM_G2177.push({c:+(+sr.current._cad8T).toFixed(2),x:+ball.position.x.toFixed(3),y:+ball.position.y.toFixed(3),z:+ball.position.z.toFixed(3),o:+Math.hypot(_bShadow534.position.x-ball.position.x,_bShadow534.position.z-ball.position.z).toFixed(3),t:_t77?+_t77.distanceTo(ball.position).toFixed(2):null});}catch(_e77){}}
       __w266c('R');
       if(typeof difesa520==='function'&&(!sr.current._t520||now-sr.current._t520>1500)){sr.current._t520=now;try{difesa520(renderer,scene,camera);}catch(_e520){}}/* [giro 520 · PO-736] autodifesa delle teste (trama o tela persa → testa nativa e ricottura) e scena per il testimone del taccuino; rosso __CPM_NO_G520 */
       /* [giro 548 PO-582 — SCOSSA DEL FOTOGRAMMA, rosso __CPM_NO_G548] La scossa (gol, legno, rigore segnato) e' un effetto dello SCHERMO,
