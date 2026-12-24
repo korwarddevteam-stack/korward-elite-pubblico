@@ -2073,12 +2073,27 @@ void arb1790(inout vec3 d,vec3 c,vec3 d0){if(c.z<0.0||abs(c.x)>0.20)return;float
 /* lo scarpino ha il suo colore: la pelle bianca del disegno, sotto il collo della scarpa (_COLLO1745), si tinge tenendo luci e cuciture. t = [tomaia, tallone, suola] in #rrggbb
    [giro 1791 / PO-2018] il baffo dorato del modello sul fianco ricordava un marchio vero: prende il colore della tomaia. Al suo posto un disegno nostro: tallone di un altro colore, tagliato di sbieco,
    con un filetto. c.z: -0,155 il calcagno, +0,12 la punta (posa di partenza) */
+/* [giro 1842 / PO-2069 «migliora tutti i dettagli 3D»] LO SCARPINO NON AVEVA LACCI. Da vicino era un calzino colorato: niente linguetta ne' lacci, chiazze scure del vecchio disegno sulla tomaia e il bordo in alto a
+   gobbe (seguiva la scollatura del modello, 36 quote a occhio). Ora: linguetta del secondo colore, sei giri di lacci coi loro occhielli e la cucitura attorno, chiazze attenuate, e in alto un collo imbottito dal
+   bordo regolare (_COLLO1842, sempre 0-13 mm sopra quello del modello). Solo colore, sulla posa di partenza: nessun triangolo, nessuna trama, nessun programma in piu'. Rosso __CPM_NO_G1842 */
+const _g1842=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1842);
+const _COLLO1842=Array.from({length:36},(_,i)=>{const t=-Math.PI+(i+0.5)/18*Math.PI;return 0.0913+0.00825*Math.cos(t)+0.0112*Math.cos(2*t);});
+const _LACCI1842=`void lacci1842(inout vec3 d){vec3 c=vC1790;if(c.y<0.040||c.y>0.125||c.z<-0.034||c.z>0.066)return;float px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.6,x=abs(c.x)-0.132,ax=abs(x),v=(0.060-c.z)/0.090;
+ #define CL(F) clamp(0.5+(F)/px,0.0,1.0)
+ float w=0.0105+0.0065*clamp(v,0.0,1.0),in0=min(w-ax,0.060-c.z),l=dot(s1790[0],vec3(0.21,0.72,0.07));vec3 lac=l>0.45?s1790[1]*0.9:vec3(0.86);
+ d*=1.0-0.45*CL(0.0008-abs(in0+0.0045))*CL(0.066-c.z);d=mix(d,mix(s1790[0]*0.55,s1790[1],0.35),CL(in0));
+ float r=(c.z+0.030)/0.0145,i=floor(r+0.5);if(i>=0.0&&i<6.0){float q=(r-i)*0.0145+x*0.16*(mod(i,2.0)*2.0-1.0),e=w+0.0050-ax;d*=1.0-0.45*CL(0.0036-abs(q-0.0010))*CL(e);d=mix(d,lac*(1.0-0.30*smoothstep(0.0004,0.0024,abs(q))),CL(0.0024-abs(q))*CL(e));
+  d=mix(d,s1790[0]*0.25,CL(0.0017-length(vec2(ax-w-0.0050,q))));}}
+`;
 const _SCARPA1790=`uniform vec3 s1790[3];uniform float c1790[36];varying vec3 vC1790;
 void scarpa1790(inout vec3 d){vec3 c=vC1790;if(c.y>0.125)return;float th=atan(abs(c.x)-0.13,c.z+0.087-(c.y-0.12)*0.125),f=mod((th+PI)/(2.0*PI)*36.0-0.5+36.0,36.0),i=floor(f);
  float K=mix(c1790[int(i)],c1790[int(mod(i+1.0,36.0))],f-i),px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.7,a=clamp(0.5+(K+0.0008-c.y)/px,0.0,1.0);if(a<=0.0)return;
  float mx=max(d.r,max(d.g,d.b)),mn=min(d.r,min(d.g,d.b)),fr=smoothstep(0.10,0.26,(mx-mn)/max(mx,1e-4))*step(d.b,d.r),z=c.z+0.55*(c.y-0.05)+0.082;
  vec3 t=mix(s1790[0],s1790[2],clamp(0.5+(0.021-c.y)/max(px,0.0012),0.0,1.0));float suo=step(0.021,c.y);t=mix(t,s1790[1],suo*max(clamp(0.5-z/px,0.0,1.0),clamp(0.5+(0.0016-abs(z-0.0075))/px,0.0,1.0)));d=mix(d,t*mix(min(1.1,mx*1.12),1.0,fr),a);}
 `;
+/* chiazze attenuate e collo imbottito: 13 mm sotto il bordo il colore non viene dalla trama (sopra la scollatura del modello c'e' gia' il calzettone) */
+const _SCARPA1842=_SCARPA1790.replace('d=mix(d,t*mix(min(1.1,mx*1.12),1.0,fr),a);','float co=smoothstep(0.0150,0.0125,K-c.y);d=mix(d,mix(t*mix(mix(0.93,min(1.1,mx*1.12),0.45),1.0,fr),t*(0.62+0.30*sin(clamp((K-c.y)/0.0130,0.0,1.0)*3.1416)),co),a);');
+
 /* [giro 1794 / PO-2021 «migliora tutti i dettagli 3D»] LA SUOLA. Vista da sotto (scivolate, tiri, palleggio dello spot) era una lastra nera, o sporca della trama. Ora e' una suola da calcio: piastra del
    terzo colore dello scarpino, bordo scuro, nervatura nell'arco, undici tacchetti con la loro ombra. Solo colore, sulla posa di partenza (metri): nessun triangolo e nessuna trama. Rosso __CPM_NO_G1794 */
 const _SUOLA1794=`void suola1794(inout vec3 d){vec3 c=vC1790;if(c.y>0.022)return;vec3 n=cross(dFdx(c),dFdy(c));if(abs(n.y)<0.40*length(n))return;vec2 p=vec2(abs(c.x)-0.135,c.z);float px=max(length(dFdx(p))+length(dFdy(p)),1e-5)*0.6;
@@ -2089,9 +2104,9 @@ const _SUOLA1794=`void suola1794(inout vec3 d){vec3 c=vC1790;if(c.y>0.022)return
   b=mix(b,mix(s1790[1],vec3(0.5),0.18)*(1.0+45.0*clamp(-e.x+e.y,-0.008,0.008)),clamp(0.5+(0.0088-r)/px,0.0,1.0));b*=1.0-0.30*clamp(0.5+(0.0007-abs(r-0.0052))/px,0.0,1.0);}
  d=b;}
 `;
-function _iniettaScarpa1790(sh,t,lineare){sh.uniforms.s1790={value:t.map(h=>{const k=new THREE.Color(h);return lineare?k.convertSRGBToLinear():k;})};sh.uniforms.c1790={value:_COLLO1745};
+function _iniettaScarpa1790(sh,t,lineare){sh.uniforms.s1790={value:t.map(h=>{const k=new THREE.Color(h);return lineare?k.convertSRGBToLinear():k;})};sh.uniforms.c1790={value:_g1842()?_COLLO1842:_COLLO1745};
   sh.vertexShader='varying vec3 vC1790;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvC1790=position;');
-  const su=!(typeof window!=='undefined'&&window.__CPM_NO_G1794);sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+_SCARPA1790+(su?_SUOLA1794:'')).replace('#include <color_fragment>','#include <color_fragment>\nscarpa1790(diffuseColor.rgb);'+(su?'suola1794(diffuseColor.rgb);':''));}
+  const su=!(typeof window!=='undefined'&&window.__CPM_NO_G1794);sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+(_g1842()?_SCARPA1842+_LACCI1842:_SCARPA1790)+(su?_SUOLA1794:'')).replace('#include <color_fragment>','#include <color_fragment>\nscarpa1790(diffuseColor.rgb);'+(_g1842()?'lacci1842(diffuseColor.rgb);':'')+(su?'suola1794(diffuseColor.rgb);':''));}
 function _scarpa1790(m,t){m.userData=Object.assign({},m.userData,{scarpa1790:t});const f=sh=>_iniettaScarpa1790(sh,t,!!(m.map&&m.map.encoding===THREE.sRGBEncoding));f._g1741=true;m.onBeforeCompile=f;m.customProgramCacheKey=()=>'scarpa1790';
   m.extensions=Object.assign({},m.extensions,{derivatives:true});m.needsUpdate=true;return m;}
 /* [giro 1791 / PO-2018 «migliora tutti i dettagli 3D»] SCARPINI DIVERSI. Tutti avevano lo stesso scarpino bianco. Il colore dipende solo dal numero di maglia: lo stesso giocatore ha gli stessi scarpini in partita,

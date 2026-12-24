@@ -1632,6 +1632,7 @@
     "arbitro-1790": "node arbitro-1790.mjs && FL=__CPM_NO_G1790 node arbitro-1790.mjs",
     "scarpe-1791": "node scarpe-1791.mjs && FL=__CPM_NO_G1791 node scarpe-1791.mjs",
     "suola-1794": "node suola-1794.mjs",
+    "lacci-1842": "node lacci-1842.mjs && FL=__CPM_NO_G1842 node lacci-1842.mjs",
     "orlo-1793": "node orlo-1793.mjs",
     "maniche-1799": "node maniche-1799.mjs",
     "colletto-1835": "node colletto-1835.mjs",
