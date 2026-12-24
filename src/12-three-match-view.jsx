@@ -13530,6 +13530,16 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              MISURATO con 0,1 s di margine: 0,6-0,72 u di pattinata in quei 0,1 s. */
           let _vh342=0;if(actType==="header"&&hero){const _q=sr.current._hp342||(sr.current._hp342={x:hero.position.x,z:hero.position.z});_vh342=Math.hypot(hero.position.x-_q.x,hero.position.z-_q.z)/Math.max(aDt,1e-3);_q.x=hero.position.x;_q.z=hero.position.z;}
           if(actType==="header"&&_g342On()&&sr.current._pre33&&sr.current._pre33.picco&&sr.current._pre33.k===P.hlSitKey&&sr.current._pre33.L>0&&actT-0.5*gwOf('header','vita')>=sr.current._pre33.L&&_vh342>1.5&&!_hold121){actT=gwOf('header','vita');sr.current._rel342=P.hlSitKey;}
+          /* [giro 1595 PO-1822, rosso __CPM_NO_G1595] FINITA LA SCIVOLATA SI RIPARTE. MISURATO (partita vera seme 137 tramonto, Difensore,
+             contrasto riuscito; banco gi31 az.0 riuscito): la clip del contrasto arriva in fondo (posa finale tenuta) mentre la vita del gesto
+             e' ancora aperta e l'eroe, vincitore, porta gia' via il pallone: il corpo scivolava sul prato fermo in posa per 0,4-0,85 s e
+             2,7-6,5 u, coi piedi che salivano fino a 0,3 u. Ora, a clip finita e con l'eroe che si muove oltre 1,5 u/s, il gesto si chiude
+             (come il colpo di testa del giro 342): riparte la corsa. Nessun sorteggio aggiunto o tolto. */
+          if(actType==="tackle"&&P.hlDef&&P.matchPhase==="hl_result"&&hero&&!(typeof window!=='undefined'&&window.__CPM_NO_G1595)){
+            const _q95=sr.current._hp1595||(sr.current._hp1595={x:hero.position.x,z:hero.position.z});const _v95=Math.hypot(hero.position.x-_q95.x,hero.position.z-_q95.z)/Math.max(aDt,1e-3);_q95.x=hero.position.x;_q95.z=hero.position.z;
+            let _a95=sr.current._hav1595;if(!_a95||_a95.proc!==hero)_a95=sr.current._hav1595=(glbAvatars||[]).find(a=>a&&a.proc===hero)||null;
+            const _g95=_a95&&_a95._gName&&_a95._gAct;const _c95=_g95?_a95._gAct.getClip():null;
+            if(_c95&&_c95.duration>0&&_a95._gAct.time>=_c95.duration*0.98&&_v95>1.5&&actT>0&&actT<gwOf('tackle','vita')){actT=gwOf('tackle','vita');if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{window.__CPM_G1595=(window.__CPM_G1595||0)+1;}catch(_e){}}}}
           const _T=gwOf(actType,"vita"),u=Math.min(actT/_T,1),sw=Math.sin(u*Math.PI);/* [7.512.0 R2] vita del gesto dalla tabella unica: chiude il colpo di testa troncato al 65% (actType moriva a 0,75s su clip scalata a 1,15s) *//* [7.244.0 batch PO «non si vede la scivolata/il contrasto» sui gi31/32/45] il gesto difensivo durava 0.6s con inviluppo a seno — a 60fps saliva e spariva PRIMA che l'occhio si assestasse (verdetto a 1.9-2.25s = eroe in piedi da oltre un secondo). Ora il tackle dura 1.7s con inviluppo salita→TENUTA→recupero (la scivolata RESTA a terra ~0.9s, come nel calcio vero): il movimento verso la palla resta su _T2=0.6 invariato */
           /* [giro 16 PO-220 testimone, solo sonde: armato da __CPM_TK220ON] LA CHIUSURA DIFENSIVA MISURATA AL CONTATTO. Per ogni scena
              difensiva: attesa prima del gesto (att, l'aggancio 7.415), distanza eroe-pallone e portatore-pallone quando la posa arriva a
