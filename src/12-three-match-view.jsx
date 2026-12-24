@@ -5841,7 +5841,7 @@ function ThreeMatchView(props){
       /* artefatti: la scena intera col pannello tinto di magenta pieno; dentro la maschera del pannello, quanti pixel non sono magenta */
       if(jb&&nB){const m0=jb.board.material,mg=new THREE.MeshBasicMaterial({color:0xff00ff,side:THREE.DoubleSide,fog:false,toneMapped:false,transparent:m0.transparent,depthWrite:m0.depthWrite});
         /* fumogeni e coriandoli dell'ingresso passano davanti di proposito e per pochi secondi, la pioggia e' meteo: non sono ostacoli fissi, si tolgono dalla misura */
-        const fx=[];try{if(_G206){for(const f of _G206.fumo)fx.push([f,f.visible]);if(_G206.cori)fx.push([_G206.cori,_G206.cori.visible]);}if(wParticles&&wParticles.pts)fx.push([wParticles.pts,wParticles.pts.visible]);if(wParticles&&wParticles.vel)fx.push([wParticles.vel.pts,wParticles.vel.pts.visible]);}catch(_e){}/* + la pioggia: e' meteo, si giudica a parte (__CPM_PIOGGIA458) */for(const [o] of fx)o.visible=false;
+        const fx=[];scene.traverse(o=>{if(o.name==='fumo1733')fx.push([o,o.visible]);});/* [giro 1738] il fumo del giro 1733 e' lo stesso fumogeno dell'ingresso, in un oggetto solo */try{if(_G206){for(const f of _G206.fumo)fx.push([f,f.visible]);if(_G206.cori)fx.push([_G206.cori,_G206.cori.visible]);}if(wParticles&&wParticles.pts)fx.push([wParticles.pts,wParticles.pts.visible]);if(wParticles&&wParticles.vel)fx.push([wParticles.vel.pts,wParticles.vel.pts.visible]);}catch(_e){}/* + la pioggia: e' meteo, si giudica a parte (__CPM_PIOGGIA458) */for(const [o] of fx)o.visible=false;
         jb.board.material=mg;renderer.setRenderTarget(rt);renderer.clear();renderer.render(scene,camera);renderer.readRenderTargetPixels(rt,0,0,W,H,buf);renderer.setRenderTarget(null);jb.board.material=m0;mg.dispose();
         for(const [o,v] of fx)o.visible=v;
         let nA=0;const pc=[];for(let i=0;i<W*H;i++){if(!mB[i])continue;const r=buf[i*4],g=buf[i*4+1],b=buf[i*4+2];if(!(r>200&&g<60&&b>200)){nA++;if(pc.length<400&&(nA%3===1))pc.push([((i%W)+0.5)/W*2-1,(Math.floor(i/W)+0.5)/H*2-1]);}}sr.current._pc458=pc;
@@ -5977,7 +5977,12 @@ function ThreeMatchView(props){
       const AT=atlante1730({c1:_tHCol,c2:_hc2,sigla:String(stadiumHomeAbbr||(homeClub&&homeClub.a)||"").toUpperCase(),nome:nm(0,_stadHN)},{c1:_tACol,c2:_ac2,sigla:String(stadiumAwayAbbr||"").toUpperCase(),nome:nm(0,_stadAN)});
       let h=(_tifoSeed^0x51d7)>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};
       const L=[],TG={p:[1.05,0.70,1.9,0.42,0.0062],m:[2.1,1.36,3.5,0.40,0.0040],g:[4.0,2.55,6.2,0.34,0.0024]};/* larghezza, altezza, asta, ampiezza, velocita' (rad/ms) */
-      const metti=(tg,x,y,z,yaw,casa,gruppo)=>{const T=TG[tg],k=0.86+R()*0.28,C=casa?AT.celle.casa:AT.celle.ospiti;
+      /* [giro 1738] il maxischermo si legge: davanti (visto dal prato, camera bassa) solo aste che stanno sotto il suo bordo; le altre si spostano di lato */
+      const jb=sr.current._jb458,PB=jb&&jb.board?new THREE.Vector3():null;if(PB){jb.board.updateWorldMatrix(true,false);jb.board.getWorldPosition(PB);}
+      const libero=(tg,x,y,z)=>{if(!PB||x*PB.x<=0||Math.abs(z-PB.z)>jb.w/2+7)return tg;const f=(Math.abs(x)-30)/Math.max(1,Math.abs(PB.x)-30),tetto=1.6+(PB.y-jb.h/2-2.0)*Math.max(0,Math.min(1,f));
+        for(const t of ['g','m','p'])if((t===tg||'gmp'.indexOf(t)>'gmp'.indexOf(tg))&&y+TG[t][2]*1.14+0.2<tetto)return t;return null;};
+      const metti=(tg,x,y,z,yaw,casa,gruppo)=>{if(gruppo==='sud'||gruppo==='nord'){const t=libero(tg,x,y,z);if(t)tg=t;else z=(z>=PB.z?1:-1)*(jb.w/2+7.2+Math.abs(z-PB.z)*0.9)+PB.z;}
+        const T=TG[tg],k=0.86+R()*0.28,C=casa?AT.celle.casa:AT.celle.ospiti;
         const d=tg==='g'?[3,7,1,2,3,6][(R()*6)|0]%C.length:(R()*C.length)|0;
         L.push({x,y,z,yaw:yaw+(R()-0.5)*0.5,w:T[0]*k,h:T[1]*k,asta:T[2]*k,amp:T[3]*(0.8+R()*0.4),vel:T[4]*(0.85+R()*0.3)*1000,fase:R()*6.283,casa,cella:C[d],tono:0.92+R()*0.12,gruppo,tg});};
       const curva=(casa)=>{const fill=_crowdCtx?(casa?_crowdCtx.fill:_crowdCtx.awayFill):0.8,q=Math.max(0.35,Math.min(1,fill+0.1)),Z=29,yaw=casa?-Math.PI/2:Math.PI/2,gr=casa?'sud':'nord';

@@ -1581,7 +1581,7 @@ const _g1731=()=>_g1730()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1731)
    P = posti [x,y,z,yaw]; o = {club, bandiere, sciarpe, seme, luce, periodo (via che si ripete), vicino:[a,b] (chi e' attaccato all'obiettivo sparisce)} */
 function _g1737(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1737);}
 function tifo1737(parent,P,o){
-  const N=(P&&P.length||0)>>2;if(N<40)return null;const cl=o.club||{},nm=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(cl.n||'')}))||String(cl.n||'');
+  const N=(P&&P.length||0)>>2;if(N<12)return null;const cl=o.club||{},nm=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(cl.n||'')}))||String(cl.n||'');
   const q={c1:cl.c||'#6c1f2e',c2:cl.c2||'#f5f5f5',sigla:String(cl.a||'').toUpperCase(),nome:nm.length<=12?nm:String(cl.a||'').toUpperCase()},AT=atlante1730(q,q);
   let h=((o.seme|0)^0x1737)>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;},LB=[],LS=[],per=o.periodo||0;
   let z0=1e9,yT=-1e9;for(let i=0;i<N;i++){z0=Math.min(z0,P[i*4+2]);yT=Math.max(yT,P[i*4+1]);}yT=yT>4?yT-4.2:1e9;/* sotto la copertura solo aste corte */

@@ -16966,7 +16966,7 @@ const _g1731=()=>_g1730()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1731)
    P = posti [x,y,z,yaw]; o = {club, bandiere, sciarpe, seme, luce, periodo (via che si ripete), vicino:[a,b] (chi e' attaccato all'obiettivo sparisce)} */
 function _g1737(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1737);}
 function tifo1737(parent,P,o){
-  const N=(P&&P.length||0)>>2;if(N<40)return null;const cl=o.club||{},nm=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(cl.n||'')}))||String(cl.n||'');
+  const N=(P&&P.length||0)>>2;if(N<12)return null;const cl=o.club||{},nm=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(cl.n||'')}))||String(cl.n||'');
   const q={c1:cl.c||'#6c1f2e',c2:cl.c2||'#f5f5f5',sigla:String(cl.a||'').toUpperCase(),nome:nm.length<=12?nm:String(cl.a||'').toUpperCase()},AT=atlante1730(q,q);
   let h=((o.seme|0)^0x1737)>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;},LB=[],LS=[],per=o.periodo||0;
   let z0=1e9,yT=-1e9;for(let i=0;i<N;i++){z0=Math.min(z0,P[i*4+2]);yT=Math.max(yT,P[i*4+1]);}yT=yT>4?yT-4.2:1e9;/* sotto la copertura solo aste corte */
@@ -26003,7 +26003,7 @@ function ThreeMatchView(props){
       /* artefatti: la scena intera col pannello tinto di magenta pieno; dentro la maschera del pannello, quanti pixel non sono magenta */
       if(jb&&nB){const m0=jb.board.material,mg=new THREE.MeshBasicMaterial({color:0xff00ff,side:THREE.DoubleSide,fog:false,toneMapped:false,transparent:m0.transparent,depthWrite:m0.depthWrite});
         /* fumogeni e coriandoli dell'ingresso passano davanti di proposito e per pochi secondi, la pioggia e' meteo: non sono ostacoli fissi, si tolgono dalla misura */
-        const fx=[];try{if(_G206){for(const f of _G206.fumo)fx.push([f,f.visible]);if(_G206.cori)fx.push([_G206.cori,_G206.cori.visible]);}if(wParticles&&wParticles.pts)fx.push([wParticles.pts,wParticles.pts.visible]);if(wParticles&&wParticles.vel)fx.push([wParticles.vel.pts,wParticles.vel.pts.visible]);}catch(_e){}/* + la pioggia: e' meteo, si giudica a parte (__CPM_PIOGGIA458) */for(const [o] of fx)o.visible=false;
+        const fx=[];scene.traverse(o=>{if(o.name==='fumo1733')fx.push([o,o.visible]);});/* [giro 1738] il fumo del giro 1733 e' lo stesso fumogeno dell'ingresso, in un oggetto solo */try{if(_G206){for(const f of _G206.fumo)fx.push([f,f.visible]);if(_G206.cori)fx.push([_G206.cori,_G206.cori.visible]);}if(wParticles&&wParticles.pts)fx.push([wParticles.pts,wParticles.pts.visible]);if(wParticles&&wParticles.vel)fx.push([wParticles.vel.pts,wParticles.vel.pts.visible]);}catch(_e){}/* + la pioggia: e' meteo, si giudica a parte (__CPM_PIOGGIA458) */for(const [o] of fx)o.visible=false;
         jb.board.material=mg;renderer.setRenderTarget(rt);renderer.clear();renderer.render(scene,camera);renderer.readRenderTargetPixels(rt,0,0,W,H,buf);renderer.setRenderTarget(null);jb.board.material=m0;mg.dispose();
         for(const [o,v] of fx)o.visible=v;
         let nA=0;const pc=[];for(let i=0;i<W*H;i++){if(!mB[i])continue;const r=buf[i*4],g=buf[i*4+1],b=buf[i*4+2];if(!(r>200&&g<60&&b>200)){nA++;if(pc.length<400&&(nA%3===1))pc.push([((i%W)+0.5)/W*2-1,(Math.floor(i/W)+0.5)/H*2-1]);}}sr.current._pc458=pc;
@@ -26139,7 +26139,12 @@ function ThreeMatchView(props){
       const AT=atlante1730({c1:_tHCol,c2:_hc2,sigla:String(stadiumHomeAbbr||(homeClub&&homeClub.a)||"").toUpperCase(),nome:nm(0,_stadHN)},{c1:_tACol,c2:_ac2,sigla:String(stadiumAwayAbbr||"").toUpperCase(),nome:nm(0,_stadAN)});
       let h=(_tifoSeed^0x51d7)>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};
       const L=[],TG={p:[1.05,0.70,1.9,0.42,0.0062],m:[2.1,1.36,3.5,0.40,0.0040],g:[4.0,2.55,6.2,0.34,0.0024]};/* larghezza, altezza, asta, ampiezza, velocita' (rad/ms) */
-      const metti=(tg,x,y,z,yaw,casa,gruppo)=>{const T=TG[tg],k=0.86+R()*0.28,C=casa?AT.celle.casa:AT.celle.ospiti;
+      /* [giro 1738] il maxischermo si legge: davanti (visto dal prato, camera bassa) solo aste che stanno sotto il suo bordo; le altre si spostano di lato */
+      const jb=sr.current._jb458,PB=jb&&jb.board?new THREE.Vector3():null;if(PB){jb.board.updateWorldMatrix(true,false);jb.board.getWorldPosition(PB);}
+      const libero=(tg,x,y,z)=>{if(!PB||x*PB.x<=0||Math.abs(z-PB.z)>jb.w/2+7)return tg;const f=(Math.abs(x)-30)/Math.max(1,Math.abs(PB.x)-30),tetto=1.6+(PB.y-jb.h/2-2.0)*Math.max(0,Math.min(1,f));
+        for(const t of ['g','m','p'])if((t===tg||'gmp'.indexOf(t)>'gmp'.indexOf(tg))&&y+TG[t][2]*1.14+0.2<tetto)return t;return null;};
+      const metti=(tg,x,y,z,yaw,casa,gruppo)=>{if(gruppo==='sud'||gruppo==='nord'){const t=libero(tg,x,y,z);if(t)tg=t;else z=(z>=PB.z?1:-1)*(jb.w/2+7.2+Math.abs(z-PB.z)*0.9)+PB.z;}
+        const T=TG[tg],k=0.86+R()*0.28,C=casa?AT.celle.casa:AT.celle.ospiti;
         const d=tg==='g'?[3,7,1,2,3,6][(R()*6)|0]%C.length:(R()*C.length)|0;
         L.push({x,y,z,yaw:yaw+(R()-0.5)*0.5,w:T[0]*k,h:T[1]*k,asta:T[2]*k,amp:T[3]*(0.8+R()*0.4),vel:T[4]*(0.85+R()*0.3)*1000,fase:R()*6.283,casa,cella:C[d],tono:0.92+R()*0.12,gruppo,tg});};
       const curva=(casa)=>{const fill=_crowdCtx?(casa?_crowdCtx.fill:_crowdCtx.awayFill):0.8,q=Math.max(0.35,Math.min(1,fill+0.1)),Z=29,yaw=casa?-Math.PI/2:Math.PI/2,gr=casa?'sud':'nord';
@@ -59301,7 +59306,7 @@ function _g1241(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G124
 function _antiZ1241(scene,nome,rd){try{if(!scene||!_g1241()||typeof THREE==='undefined')return;const u=scene.userData,now=performance.now();if(u.t1241==null){u.t1241=now;u.z1241=0;}const PASSI=[800,4000,10000],nf=scene.children.length+((rd&&rd.info&&rd.info.memory)?rd.info.memory.geometries*1000:0);/* passate fisse, poi una nuova se entra un oggetto o una geometria nuova (un modello caricato tardi, un oggetto creato a meta' scena), al massimo 8 in tutto */
   const dovuta=u.z1241<PASSI.length?now-u.t1241>=PASSI[u.z1241]:(u.z1241<8&&nf!==u.f1241&&now-(u.u1241||0)>=800);if(!dovuta)return;u.z1241++;u.f1241=nf;u.u1241=now;const t0=performance.now();
   const T=THREE;scene.updateMatrixWorld(true);const F=[],a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3(),n=new T.Vector3(),UP=new T.Vector3(0,1,0),X=new T.Vector3(1,0,0);
-  scene.traverse(o=>{const m0=Array.isArray(o.material)?o.material[0]:o.material;if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||!m0||m0.depthTest===false||m0.depthWrite===false)return;const g=o.geometry;if(!g||!g.attributes||!g.attributes.position)return;/* un modello con piu' materiali si legge dal primo, come la sonda */
+  scene.traverse(o=>{const m0=Array.isArray(o.material)?o.material[0]:o.material;if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||!m0||m0.depthTest===false||m0.depthWrite===false)return;const g=o.geometry;if(!g||!g.attributes||!g.attributes.position||g.isInstancedBufferGeometry)return;/* [giro 1738] le stoffe a istanze hanno la geometria base nell'origine: confrontarle fra loro non ha senso, e il materiale copiato perdeva il suo shader (bandiere sparite, un riquadro in mezzo alla strada) *//* un modello con piu' materiali si legge dal primo, come la sonda */
     const pos=g.attributes.position,ix=g.index,nt=ix?ix.count/3:pos.count/3;if(nt>4000)return;const m=m0,mw=o.matrixWorld;let pl=new Map();
     /* [giro 1344 · PO-1571] LE PASSATE SUCCESSIVE NON RIFANNO I PIANI DI CHI NON SI E' MOSSO. Ogni passata (fino a 8 per scena) rileggeva
        ogni triangolo di ogni oggetto: a processore x4 una passata costava fino a 367 ms (ritiro) e 238 (parata), cioe' un fotogramma
@@ -68172,6 +68177,7 @@ function _pullman1180(o){const {T,scene,bus,tela,R,noi,noi2,loro,mv,escludi}=o;c
     perMap.forEach((Li,mt)=>{if(Li.length<2)return;const m=new T.Mesh(fondi(Li,false),mt);m.userData.s1180u=1;scene.add(m);W.chiamateUnite++;});}
   try{window.__CPM_PULL1180=W;}catch(_e){}
   return W;}
+const _g1738=()=>typeof tifo1737==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1738);
 function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp=null,tod=null}){
   /* [giro 1362 · PO-1589] il pullman arriva all'ORA della partita (timeOfDay di LiveMatch: day/dusk/night): prima era sempre notte
      con «stasera», anche prima di una partita alle 15 col sole. Rosso __CPM_NO_G1362 (sempre notte, come prima). */
@@ -68384,7 +68390,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
         for(const xx of [-1.1,1.1]){const s=new T.Mesh(new T.BoxGeometry(0.06,1.1,0.5),mB);s.position.set(xx,0.55,0);tr.add(s);}scene.add(tr);}}
     /* ── i tifosi: la folla della partita (stessi posti, stesse figure, makeCrowdTex + buildFolla129) dietro le transenne:
           a sinistra e a destra dell'ingresso i tifosi di casa, a destra in fondo un gruppo dei nostri venuto ad accogliere il pullman ── */
-    const folle=[];
+    const folle=[],tifo1738=[];let fumo1738=null;
     if(typeof buildFolla129==='function'&&typeof makeCrowdTex==='function'){try{
       const _fo=(typeof formaFolla499==='function')?formaFolla499().forma:'sagome',RISE=0.6,DEP=4.6,Z0=-10.8;
       const fasce=[{x0:-46,x1:-8.5,casa:neu1361?avv:loro,ospiti:neu1361?avv2:loro2,k:'L'},{x0:8.5,x1:24,casa:neu1361?noi:loro,ospiti:neu1361?noi2:loro2,k:'C'},{x0:25.5,x1:40,casa:noi,ospiti:noi2,k:'N'}];
@@ -68396,8 +68402,16 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
         const L=Math.hypot(DEP,RISE);const pm=new T.Mesh(new T.PlaneGeometry(LEN,L),new T.MeshStandardMaterial({color:0x2a2e38}));
         pm.rotation.x=-(Math.PI/2-Math.atan2(RISE,DEP));pm.position.set((F.x0+F.x1)/2,0.2+RISE/2,Z0-DEP/2);scene.add(pm);pm.updateMatrixWorld(true);
         _pl.push({mesh:pm,obj:ob,band:'full',W:LEN,L});}
-      const fr=buildFolla129(scene,_pl,{dens:'vera',forma:_fo,isMobile:W()<700,meteo:'',capacity:null,fill:0.9,awayFill:0});
+      const fr=buildFolla129(scene,_pl,{dens:'vera',forma:_fo,sciarpate:_g1738()?0.01:0,isMobile:W()<700,meteo:'',capacity:null,fill:0.9,awayFill:0});
       if(fr&&fr.U){fr.U.uGs.value=1;fr.U.uEx.value=0.6;folle.push(fr);G.tifosi=(fr.info&&fr.info.n)||0;}
+      /* [giro 1738 PO-1965 — rosso __CPM_NO_G1738] la stoffa: chi ospita coi suoi colori, i nostri venuti in trasferta coi nostri; un fumogeno per parte */
+      if(_g1738()&&fr&&fr.posti)try{const p=fr.posti.lati||[],mio=[],suo=[];for(let i=0;i<p.length;i+=4)(p[i]>(neu1361?0:24.7)?mio:suo).push(p[i],p[i+1],p[i+2],p[i+3]);
+        const sd=hashStr('pullman1738/'+((club&&club.id)||'x')+'/'+((opp&&opp.id)||'y')),luce=ora1362==='day'?1.1:0.95;
+        for(const [A,cl,q,k] of [[suo,{n:(opp&&(opp.n||opp.name))||'',a:opp&&opp.a,c:avv,c2:avv2},[neu1361?14:22,neu1361?26:40],0],[mio,{n:(club&&club.n)||'',a:club&&club.a,c:noi,c2:noi2},[neu1361?12:7,neu1361?22:12],1]]){
+          const t=tifo1737(scene,A,{club:cl,bandiere:q[0],sciarpe:q[1],seme:sd+k,luce,pali:(k||neu1361)?[]:bandiere.map(f=>[f.position.x,f.position.z,0,9])});if(t){tifo1738.push(t);if(!k&&!neu1361)for(const f of bandiere)f.visible=false;}}
+        fumo1738=fumo1733(scene,[{x:-11,y:0.9,z:-13.4,dx:-0.5,col:avv,casa:true},...(neu1361?[]:[{x:17,y:0.9,z:-14.2,dx:0.3,col:avv,casa:true}]),{x:neu1361?14:31,y:0.9,z:-13.4,dx:0.5,col:noi,casa:true}],W()<700?7:10);fumo1738.U.uLu.value=ora1362==='day'?1:1.5;
+        if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_G1738={scena:'pullman',bandiere:tifo1738.reduce((a,t)=>a+t.bandiere,0),sciarpe:tifo1738.reduce((a,t)=>a+t.sciarpe,0),mesh:tifo1738.reduce((a,t)=>a+t.mesh,0),mio:mio.length/4,suo:suo.length/4,fumo:fumo1738.n};
+      }catch(e){try{window.__CPM_G1738ERR=String(e&&e.stack||e);}catch(_e){}}
     }catch(_e){G.errore='folla: '+String(_e&&_e.message||_e).slice(0,80);}}
     /* ── il pullman: 12,4 m, sagoma vera (profilo estruso con spigoli arrotondati, parabrezza inclinato), livrea nei colori del club con
           il nome sulla fiancata, finestrini incorniciati con le sagome dei compagni, insegna luminosa e fari col loro alone ── */
@@ -68518,6 +68532,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
       const kp=Math.min(1,Math.max(0,(sc-2.4)/(TEMPI1020.arrivo-2.4))),kpe=kp*kp*(3-2*kp);/* [giro 1020 b] camera e panoramica verso l'insegna finiscono quando il pullman si ferma */camP.lerpVectors(camA,camB,kpe);cam.position.copy(camP);
       mira.set(Math.min(16,Math.max(-2,x*0.6+1.5))-6.3*kpe,2.4+ke*2.6,ZB-2.5*ke);
       for(let i=0;i<bandiere.length;i++){const tb=bandiere[i]._tela,pa=tb.geometry.attributes.position;for(let j=0;j<pa.count;j++){const xx=pa.getX(j);pa.setZ(j,0.12*Math.sin(xx*2.2-sc*5+i)*(xx+1.2)/2.4);}pa.needsUpdate=true;}cam.lookAt(mira);
+      for(const t of tifo1738)t.passo(sc,0.6);if(fumo1738){const a=Math.min(1,Math.max(0,(sc-0.3)/1.2));fumo1738.m.visible=a>0.01;fumo1738.U.uT.value=sc+9;fumo1738.U.uA.value.set(a,0);}
       for(let i=0;i<folle.length;i++){const U=folle[i].U;U.uT.value=sc;U.uEx.value=0.55+0.25*Math.sin(sc*1.3)+(sc>TEMPI1020.arrivo-0.5?0.2:0);}
       _antiZ1241(scene,'pullman',renderer);renderer.render(scene,cam);fot++;
       if(!G.pronta){G.pronta=true;}
