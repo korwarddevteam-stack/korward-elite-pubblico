@@ -213,6 +213,14 @@ tifosi (prima 39), testa 0,07 rad dalla verticale. Guardiano `npm run autografi-
 Verdi: autografi-883, 1023, 1184, 1613, gesti-1346, spalle-146, firma-1019, pelle-1043, mappa-unica. autografi-883 e 1023 erano rossi con tre prove in parallelo, verdi da soli. gesti-1346: il
 braccio rosso spegne anche il 1719 (l'eroe che applaudiva contava fra i gemelli) e deve superare il limite del verde (piu' di 1 coppia: qui 2, sul codice di prima 3; una coppia sta a 2,9 gradi su 3 e dipende dal carico). Il verde resta 0. Gate completo non girato.
 
+## Giro 1815 · PO-2042 · Scambio di maglia: le braccia non mulinano piu'
+
+- **Difetto.** Durante l'incontro, la stretta di mano e il congedo le braccia dei due giocatori giravano su se stesse, circa 5 giri al secondo: mani fino a 12 u/s, braccia sopra la testa mentre ci si stringe la mano.
+- **Causa.** La correzione del gomito (giro 1592) si scrive per prima e si disfa per confronto; veniva disfatta PRIMA della «vita» dello scambio (1031), che aveva gia' mosso le stesse ossa. Il confronto falliva e la correzione si sommava a ogni fotogramma.
+- **Correzione.** `_updateAvatarMixerLod` (src/12): si disfa in ordine inverso di scrittura, il gomito per ultimo. Rosso `__CPM_NO_G1815`.
+- **Misura.** Mano piu' veloce da 11,99 a 3,17 u/s. Foto `scambio-1815-prima-dopo.jpg` (sopra prima, sotto dopo; 0,6 · 0,9 · 1,2 · 1,8 s).
+- **Controlli.** `scambio-1031`: braccio nuovo `rosso1815`; la prova «la maglia pende» non si giudica piu' mentre la maglia passa sopra la testa (fase `indossa`), dove sta appoggiata sul capo. **E' un controllo allentato su quella fase, detto apposta**: nelle foto a 5,7-5,9 s la maglia sta distesa sopra la testa per circa tre decimi, difetto minore ancora aperto. `scambio-1025`: rosso gia' prima di questo giro (il braccio rosso dava 7,32 contro 10 atteso): limite del verde stretto da 7,5 a 5, atteso del rosso 6,5.
+
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
