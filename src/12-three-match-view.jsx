@@ -2438,7 +2438,7 @@ function _stoffa1741(m,tipo,scr){if(!m||(typeof window!=='undefined'&&window.__C
 	diffuseColor.rgb*=(0.80+0.53*T.b)*(1.0-0.30*cu);
 	vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),cx=dFdx(c),cy=dFdy(c);float k7=length(sx)/max(length(cx),1e-6);${typeof window!=='undefined'&&window.__CPM_NO_G1799?'':'k7=min(k7,3.0);/* giro 1799: sui triangoli sottilissimi il rapporto esplodeva e la luce impazziva */'}
 	float hx=dot(g,cx.xy)*k7,hy=dot(g,cy.xy)*k7;vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);
-	vec3 n7=abs(dt)*normal-sign(dt)*(hx*r1+hy*r2);if(dot(n7,n7)>0.0)normal=normalize(n7);}`);};
+	vec3 q7=hx*r1+hy*r2;${typeof window!=='undefined'&&window.__CPM_NO_G2088?'':'q7*=min(1.0,0.6*abs(dt)/max(length(q7),1e-12));/* giro 2088: sui triangolini visti di taglio il rilievo vinceva sulla forma (punti scuri in fila lungo il colletto) */'}vec3 n7=abs(dt)*normal-sign(dt)*q7;if(dot(n7,n7)>0.0)normal=normalize(n7);}`);};
   f._g1741=true;m.onBeforeCompile=f;m.customProgramCacheKey=()=>'g1741'+(mg?'m':'c')+(scr?(scr.motivo?'k':'s')+(scr.fascia?'f':'')+(scr.arb&&mg?'a':''):'');m.extensions=Object.assign({},m.extensions,{derivatives:true},scr?{shaderTextureLOD:true}:null);m.needsUpdate=true;return m;}
 /* [giro 1838 / PO-2065, Antonio 24/12 «logo del club sulle maglie e tute?»] LO STEMMA DEL CLUB SUL PETTO. Nessuna maglia e nessuna tuta lo aveva. Il disegno e' quello di TeamBadge (src/02: stesse forme,
    motivo, colori e sigla: chi cambia uno cambia l'altro, il guardiano stemma-1838 li confronta), su una tela 128x128 per club, una sola per tutti i corpi. Lo shader la posa sul davanti, a sinistra di chi la
