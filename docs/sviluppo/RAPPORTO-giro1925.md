@@ -55,3 +55,18 @@ per tutti e quattordici i marchi. Sembrava una scritta, non uno sponsor (foto «
 - Rosso `__CPM_NO_G1927`. Guardiano `sponsor-1925` parte E (verde e rosso provati); verdi `cartelloni-1674`
   (nessuna scritta coperta, peso trame 7,7 MB) e `bagnato-2112` (riflesso del prato bagnato).
 - Foto `sponsor-1927-cartelloni.jpg`: a sinistra prima, a destra dopo (trame dei cartelloni di uno stadio moderno).
+
+# Giro 1928 / PO-2155 — Il controllo sponsor-1588 misura di nuovo, e la serata ha il logo nuovo
+
+- MISURATO: `sponsor-1588` era rosso dal giro 1742 perche' cercava il decalco 1588, che non si monta piu' dove le scritte sono
+  nello shader della maglia (partita, spogliatoio). Ora «senza scritta» = la stessa maglia con la trama delle scritte nera (uniform
+  `t1742`, letta da `renderer.properties`, nessun gancio nel gioco); «vista» = la sola maglia disegnata; contano solo i pixel che
+  cambiano anche con la sola maglia (i fuochi della serata cambiavano fra due disegni: larghezze 1,3-1,5 false).
+  La maglia del club dell'eroe deve portare lo sponsor. Rosso: `FL=__CPM_NO_G1090` (scene: scritta 0 px) e `__CPM_NO_G1588N`
+  (partita: Nazionale col marchio), due corse separate perche' il primo toglie anche il marchio della Nazionale.
+- Il controllo ha trovato un posto rimasto vecchio: nella serata di presentazione le maglie usano ancora il decalco 1588, con
+  la scritta semplice. `_decalTex1588` (src/12) ora disegna il logo del giro 1925 coi colori veri (scritta e bordo come nello
+  shader, simbolo nel colore del marchio con `accento1925`). Rosso `__CPM_NO_G1928`; `sponsor-1925` parte F (verde e rosso).
+- Misure verdi: spogliatoio larghezza 0,46 · presentazione 0,51-0,52, contrasto 83-85, nitidi 0,97-1 · partita 0,51-0,53.
+  Verdi anche `stemma-1838` e `scritte-1742`.
+- Foto `sponsor-1928-serata.jpg`: serata prima (scritta) e dopo (logo).

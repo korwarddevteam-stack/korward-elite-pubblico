@@ -1643,7 +1643,7 @@
     "lod-testa-1749": "node lod-testa-1749.mjs && CPM_ROSSO=1 node lod-testa-1749.mjs",
     "pelle-1740": "node pelle-1740.mjs && FL=__CPM_NO_G1740 node pelle-1740.mjs",
     "orlo-1586": "node orlo-1586.mjs && FL=__CPM_NO_G1586 node orlo-1586.mjs",
-    "sponsor-1588": "node sponsor-1588.mjs && FL=__CPM_NO_G1588,__CPM_NO_G1588N node sponsor-1588.mjs",
+    "sponsor-1588": "node sponsor-1588.mjs && CPM_PARTI=scene FL=__CPM_NO_G1090 node sponsor-1588.mjs && CPM_PARTI=partita FL=__CPM_NO_G1588N node sponsor-1588.mjs",
     "passi-riserva-1345": "CPM_BLOCCA=cgtrader-review CPM_MAX=3 node passi-riserva-1345.mjs && CPM_BLOCCA=cgtrader-review CPM_MIN=20 CPM_FLAGS='{\"__CPM_NO_G1345\":1}' node passi-riserva-1345.mjs",
     "riserva-1347": "node riserva-1347.mjs && CPM_ROSSO=A node riserva-1347.mjs && CPM_ROSSO=B node riserva-1347.mjs && CPM_ROSSO=C node riserva-1347.mjs",
     "gesti-1346": "CPM_MAX=1 node gesti-1346.mjs autografi && CPM_MIN=2 CPM_FLAGS='{\"__CPM_NO_G1346\":1,\"__CPM_NO_G1719\":1}' node gesti-1346.mjs autografi",
