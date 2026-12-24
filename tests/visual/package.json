@@ -1353,6 +1353,8 @@
     "fallita-1803": "node fallita-1803.mjs",
     "quadro-tiro-1804": "node quadro-tiro-1804.mjs",
     "tiro-largo-1805": "node tiro-largo-1805.mjs",
+    "compagno-1807": "node compagno-1807.mjs",
+    "festa-libera-1806": "node festa-libera-1806.mjs",
     "rete-nostra-1709": "node rete-nostra-1709.mjs",
     "luce-1705": "node luce-1705.mjs",
     "pioggia-1706": "node pioggia-1706.mjs",
