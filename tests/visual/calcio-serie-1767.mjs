@@ -19,7 +19,7 @@ async function braccio(rosso) {
   const out = [];
   for (const c of CASI) {
     for (let k = 0; k < 8; k++) { try { await pg.clock.pauseAt(new Date(await pg.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch (e) { if (k === 7) throw e; } }
-    await pg.evaluate(q => { window.__CPM_CALCIO1767 = []; return q[0] === 'rigore' ? window.__CPM_VIS204_FORCE(q[1], q[2] === 'eroe') : window.__CPM_VIS926_FORCE(q[1], q[2], q[3], q[4]); }, c);
+    await pg.evaluate(q => { window.__CPM_CALCIO1767 = []; return q[0] === 'rigore' ? window.__CPM_VIS204_FORCE(q[1], null, false, q[2] === 'eroe') : window.__CPM_VIS926_FORCE(q[1], q[2], q[3], q[4]); }, c);
     for (let i = 0; i < 110; i++) { await pg.clock.runFor(25); if (await pg.evaluate(t => { const W = window.__CPM_CALCIO1767; return W.length && W[W.length - 1].u > t + 0.7; }, c[0] === 'rigore' ? 0.85 : 1.1)) break; }
     out.push({ c, S: await pg.evaluate(() => window.__CPM_CALCIO1767) }); await pg.clock.runFor(4000); await pg.clock.resume(); await sleep(1500);
   }

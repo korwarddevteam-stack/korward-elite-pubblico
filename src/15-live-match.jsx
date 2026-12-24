@@ -3188,6 +3188,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
        seq=seq.slice(0,cut);}
       const r2=seededRng((seed^0x9e3779b9)>>>0);
       seq.forEach(k=>{k.dir=[-1,0,1][Math.floor(r2()*3)];k.high=r2()<0.38;k.wide=!k.scored&&r2()<0.30;});
+      /* [giro 1768 PO-1995, rosso __CPM_NO_G1768] mai tre rigori di fila dallo stesso lato (misurato: cinque su cinque a destra); il tiro fuori centrale e' un tiro alto. Solo la mira: esiti e sorteggio invariati */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G1768))seq.forEach((k,i)=>{if(i>1&&k.dir===seq[i-1].dir&&k.dir===seq[i-2].dir)k.dir=[-1,0,1].filter(d=>d!==k.dir)[hashStr('lato1768|'+seed+'|'+i)%2];if(k.wide&&!k.dir)k.high=true;});
       /* nomi VERI: i tuoi dal roster (l'eroe calcia l'ULTIMO della tua serie — suspense), i loro dal roster
          avversario (generateTeamRoster funziona anche sulle nazionali: pesca i nomi dalla nat del club) */
       const _rosH=(typeof generateTeamRoster==="function")?generateTeamRoster(player.club||{id:"x",nat:"🇮🇹"},player.season||1):null;
@@ -3224,7 +3226,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       }else
       seq.forEach(k=>{if(k.side==="H"){k.hero=(_hIx416>=0?hIx===_hIx416:hIx===_hLast)&&!_heroOut178;k.kicker=k.hero?(player.name||"Tu"):(_nH416[hi++]||("Compagno "+(hi+1)));hIx++;}else{k.kicker=_nA[ai++]||("Avversario "+(ai+1));}});
       if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO416K=seq.filter(k=>k.side==="H").map(k=>k.hero?"*EROE*":k.kicker);
-      if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO1562=seq.map(k=>({s:k.side,n:k.kicker,h:!!k.hero}));/* [giro 1562] testimone: tutta la serie con i nomi */
+      if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO1562=seq.map(k=>({s:k.side,n:k.kicker,h:!!k.hero,d:k.dir,e:k.scored?'goal':k.wide?'wide':'saved'}));/* [giro 1562] testimone: tutta la serie con i nomi */
       soDoneRef.current=false;
       setSoState({seq,won,step:-2,hs:0,as:0,cur:null,done:false});
       setSoFx(null);
