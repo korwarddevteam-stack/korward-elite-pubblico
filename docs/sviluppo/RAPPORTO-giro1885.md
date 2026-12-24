@@ -171,3 +171,13 @@ Su main 2e358214, con il giro 1855 dell'altro thread, il pallone arriva sul dife
 **Misura.** Piede-pallone minimo con la clip montata: 0,10 / 0,11 / 0,09 u (113:1, 18:2, 162:1); col rosso nessun gesto (0 fotogrammi). Su 150:2 il passaggio cade dentro uno stacco nero.
 
 **Guardiano.** `npm run passaggio-1893` (verde + rosso `__CPM_NO_G1893`). Verdi: gate 14/14 (fingerprint 00001505), stop-1891, piede-pallone-1887, ricevente-1284, frozen-mate.
+
+## Giro 1894 · PO-2121 — nel gol a tre tocchi un compagno attacca l'area
+
+**Difetto (misurato).** Negli assist con seconda consegna (passaggio dell'eroe → ricevente → terzo uomo, gi28 scelta 1, gi29 scelta 0) nessun compagno era in area quando il ricevente serviva: il punto d'incontro cadeva oltre 16 u dalla porta e il terzo uomo tirava da 29,2 / 29,7 u (testimone `__CPM_G1892`).
+
+**Correzione (src/12).** `_run1894`: dal volo del passaggio dell'eroe fino alla seconda consegna, il compagno più vicino al punto goal-6 corre verso di esso con una guida sola (fuori dal driver di reparto e dalla separazione, timbro `_t1894.fr` sul fotogramma), senza mai passare il penultimo avversario né il pallone, quindi in gioco quando parte la consegna. Lontano dalla porta la seconda consegna è un filtrante: la corsa può durare fino a 2,6 s (a ~7 u/s), non solo il volo del pallone. Esiti invariati.
+
+**Misura.** Distanza dalla porta della conclusione: gi28 8,6 u (incornata vicina, era tiro da 29,2) · gi29 19,5 u (era 29,7). Col rosso 29,2 / 29,7.
+
+**Guardiano.** `npm run area-1894` (verde + rosso `__CPM_NO_G1894`). Verdi: gate 14/14 (00001505), consegna-1892, tiro-compagno-1888, ricevente-1284, compagno-1807. Avvisato prima il thread della camera degli highlights.
