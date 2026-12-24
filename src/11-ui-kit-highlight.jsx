@@ -3263,11 +3263,30 @@ function _mani1747(da,a){try{if(typeof window!=='undefined'&&(window.__CPM_NO_G1
     for(const n of nomi){const v=g.attributes[n],Cl=(v.isInterleavedBufferAttribute?v.data.array:v.array).constructor;g.setAttribute(n,new THREE.BufferAttribute(new Cl(B[n]),v.itemSize,v.normalized));}
     g.setIndex(new THREE.BufferAttribute(nv>65535?new Uint32Array(X):new Uint16Array(X),1));g.userData.mani1747={prima,dopo:X.length/3,mano:n0};R.push([prima,X.length/3]);}
   try{window.__CPM_MANI1747={tri:R,ms:Math.round(performance.now()-t0)};}catch(_eW){}return R.length;}catch(_e){try{window.__CPM_MANI1747={err:String(_e)};}catch(_e2){}return 0;}}
+/* [giro 1793 PO-2020] ORLO DELLA MAGLIA: a riposo la stoffa sta a 0-5 mm dai pantaloncini, in posa la cintura la bucava (un dentino del colore dei pantaloncini sul fianco). La cintura rientra di 12 mm da
+   un centimetro sotto l'orlo in su, e nella parte coperta prende le ossa del punto di maglia che le sta davanti: cosi' le due stoffe si muovono insieme. Rosso __CPM_NO_G1793 */
+function _orlo1793(g){if(!g||!g.index||g.userData.orlo1793||(typeof window!=='undefined'&&window.__CPM_NO_G1793))return 0;g.userData.orlo1793=1;const P=g.attributes.position,a=g.index.array,k=i=>Math.round(P.getX(i)*1e4)+','+Math.round(P.getY(i)*1e4)+','+Math.round(P.getZ(i)*1e4),E=new Map(),N=new Map();
+  for(let t=0;t<a.length;t+=3)for(let i=0;i<3;i++){const p=a[t+i],q=a[t+(i+1)%3];if(P.getY(p)>0.98||P.getY(q)>0.98)continue;const x=k(p),y=k(q);if(x===y)continue;const c=x<y?x+'|'+y:y+'|'+x,e=E.get(c);if(e)e.n++;else E.set(c,{n:1,p,q,x,y});}
+  for(const e of E.values())if(e.n===1)for(const v of [e.x,e.y]){let l=N.get(v);if(!l)N.set(v,l=[]);l.push(e);}
+  const ag=[];for(const [v,l] of N){if(l.length!==2)continue;const f=e=>e.x===v?e.y:e.x;if(N.get(f(l[0])).length!==1||N.get(f(l[1])).length!==1)continue;ag.push(l[0].q,l[0].p,l[1].x===v?l[1].q:l[1].p);}
+  if(ag.length){const n=new a.constructor(a.length+ag.length);n.set(a);n.set(ag,a.length);g.setIndex(new THREE.BufferAttribute(n,1));}
+  try{window.__CPM_ORLO1793=(window.__CPM_ORLO1793||'')+' '+ag.length/3;}catch(_eW){}return ag.length/3;}
+function _vita1793(S,L){if(!S||!L||(typeof window!=='undefined'&&window.__CPM_NO_G1793))return 0;const P=S.attributes.position,NB=36,cz=-0.015,orlo=new Float32Array(NB).fill(9),bi=(x,z)=>Math.min(NB-1,Math.floor((Math.atan2(x,z-cz)+Math.PI)/(2*Math.PI)*NB)),V=[];
+  for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);if(y>1.02||Math.abs(x)>0.24)continue;const k=bi(x,z);if(y<orlo[k])orlo[k]=y;V.push(i);}
+  for(let k=0;k<NB;k++)if(orlo[k]>1)orlo[k]=Math.min(orlo[(k+1)%NB],orlo[(k+NB-1)%NB]);
+  const SI=S.attributes.skinIndex,SW=S.attributes.skinWeight;let m=0;
+  for(const g of L){if(g.userData.vita1793)continue;g.userData.vita1793=1;const Q=g.attributes.position,I=g.attributes.skinIndex,W=g.attributes.skinWeight;
+    for(let i=0;i<Q.count;i++){const x=Q.getX(i),y=Q.getY(i),z=Q.getZ(i),h=orlo[bi(x,z)],t=Math.min(1,(y-h+0.03)/0.025);if(!(t>0)||h>1)continue;const r=Math.hypot(x,z-cz);if(r<0.05)continue;
+      if(y>h-0.005&&SI&&I){let b=-1,bd=9;for(const j of V){const dx=P.getX(j)-x,dy=P.getY(j)-y,dz=P.getZ(j)-z,d=dx*dx+dy*dy+dz*dz;if(d<bd){bd=d;b=j;}}if(b>=0){I.setXYZW(i,SI.getX(b),SI.getY(b),SI.getZ(b),SI.getW(b));W.setXYZW(i,SW.getX(b),SW.getY(b),SW.getZ(b),SW.getW(b));}}
+      const q=1-0.012*t/r;Q.setXYZ(i,x*q,y,cz+(z-cz)*q);m++;}try{window.__CPM_VITA1793=(window.__CPM_VITA1793||'')+' '+m+'/'+Q.count;}catch(_eW){}
+    Q.needsUpdate=true;if(I){I.needsUpdate=true;W.needsUpdate=true;}}
+  return m;}
 function _sotto1740(scene){try{if(!scene||!_g1740())return 0;let tolti=0;const M={};scene.traverse(o=>{if(o.isSkinnedMesh&&o.geometry&&o.material&&!Array.isArray(o.material))(M[o.material.name]=M[o.material.name]||[]).push(o.geometry);});
   const S=(M.HyperShirt||[])[0];if(!S)return 0;const taglia=(g,f)=>{if(g.userData.sotto1740)return;const ix=_taglia1740(g,f);g.userData.sotto1740=1;if(!ix)return;tolti+=(g.index.count-ix.length)/3;g.setIndex(new THREE.BufferAttribute(ix,1));};
   /* il colletto: la quota piu' alta della maglia attorno al collo, per angolo */
   const NB=24,cz=-0.03,top=new Float32Array(NB).fill(-1),bi=(x,z)=>Math.min(NB-1,Math.floor((Math.atan2(x,z-cz)+Math.PI)/(2*Math.PI)*NB)),P=S.attributes.position;
   for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i);if(Math.hypot(x,z-cz)>0.13)continue;const k=bi(x,z);if(P.getY(i)>top[k])top[k]=P.getY(i);}
+  /* prima dell'uscita qui sotto: sul livello piu' leggero la maglia non ha un vertice di colletto per ogni spicchio e il resto si ferma li' */for(const g of M.HyperShirt)_orlo1793(g);_vita1793(S,M.HyperShorts);
   if(top.some(v=>v<1.3))return 0;
   const sc=(x,y,z)=>{const k=bi(x,z);return Math.min(top[k],top[(k+1)%NB],top[(k+NB-1)%NB])-y;};
   _COL1740.sc=sc;for(const g of M['Material.002']||[])tolti+=_collo1740(g);
