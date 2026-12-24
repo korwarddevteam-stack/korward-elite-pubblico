@@ -155,3 +155,20 @@ giro. Non girati: gate, partita-vera (partita non toccata: l'involucro restituis
 
 Restano: firma a 412×915 (altro cantiere); controllo «testi sopra i visi» coi rettangoli dei testi; spogliatoio e parata in orizzontale;
 gruppo dell'ospedale spostato di lato in orizzontale; lati neri del galà vincitore in orizzontale.
+
+## Giro 2037 (PO-2264): primo piano della firma senza viso tagliato
+
+Base: unione in locale di o36jtm (fd983302, mani/penna/dita/foto della firma) e tb6wqd (d2b4b924, ambienti: ombre, stemma, viaggi).
+Misura a quattro momenti (1,2 · 3,8 · 5,6 · 9,5 s, tempo virtuale fermo): **384×758 e 412×915 danno lo stesso quadro**, perché la tela della
+scena ha sempre la stessa forma (aspetto 0,833). La «testa fuori a 412» del giro 1914 era un confronto fra due momenti diversi.
+Il difetto vero, uguale su tutti i telefoni: nel **primo piano** (1,9-5,05 s) il bordo alto passava sul naso dell'eroe, con bocca e baffi
+dentro e occhi fuori.
+
+Correzione (`PRIMO2037`, src/16): la camera resta dov'era, lo sguardo scende da 0,80 a 0,71 m e va verso il foglio (z 0,27 → 0,20).
+Il bordo passa sotto il mento; si vedono spalla, braccio, mano, penna e foglio intero. Provini di sei inquadrature, scelta su foto a 2,6, 3,8
+e 4,6 s. Foto: `giri/ritiro-1905/firma-primo-piano-prima-dopo.jpg`.
+
+Guardiano `npm run firma-2037` (384 e 412, ogni fotogramma del primo piano: collo e cima della testa entrambi dentro o entrambi fuori):
+verde 0 su 59 e 0 su 54; rosso `__CPM_NO_G2037` 49 su 49 e 46 su 46. Verdi: penna-firma-1819, mani-firma-1882, dita-firma-1883,
+foto-firma-1820, firma-1754, firma-1617, firma-1019, firma-1029 (camera a 0,87 m dalla mano), piano-1899, revisione-1775, firma-1178,
+test:logic 81, orizzontale-1914.
