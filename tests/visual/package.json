@@ -1544,6 +1544,7 @@
     "pallone-1743": "node pallone-1743.mjs && FL=__CPM_NO_G1743 node pallone-1743.mjs",
     "scritte-1742": "node scritte-1742.mjs && FL=__CPM_NO_G1742 node scritte-1742.mjs",
     "stoffa-1741": "node stoffa-1741.mjs && FL=__CPM_NO_G1741 node stoffa-1741.mjs",
+    "lod-testa-1749": "node lod-testa-1749.mjs && CPM_ROSSO=1 node lod-testa-1749.mjs",
     "pelle-1740": "node pelle-1740.mjs && FL=__CPM_NO_G1740 node pelle-1740.mjs",
     "orlo-1586": "node orlo-1586.mjs && FL=__CPM_NO_G1586 node orlo-1586.mjs",
     "passi-riserva-1345": "CPM_BLOCCA=cgtrader-review CPM_MAX=3 node passi-riserva-1345.mjs && CPM_BLOCCA=cgtrader-review CPM_MIN=20 CPM_FLAGS='{\"__CPM_NO_G1345\":1}' node passi-riserva-1345.mjs",
