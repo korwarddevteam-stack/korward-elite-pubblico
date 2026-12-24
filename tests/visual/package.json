@@ -1775,7 +1775,8 @@
     "maglia-1749": "node maglia-1749.mjs && CPM_ROSSO=1 node maglia-1749.mjs",
     "arbitro-1790": "node arbitro-1790.mjs && FL=__CPM_NO_G1790 node arbitro-1790.mjs",
     "cronaca-2003": "node cronaca-2003.mjs",
-    "fine-2002": "node fine-2002.mjs"
+    "fine-2002": "node fine-2002.mjs",
+    "testi-2005": "node testi-2005.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
