@@ -464,3 +464,7 @@ Clip `rohr-pointing-up-cheering` (parata, gavettone, festa, autografi): due volt
 ## Giro 2152 / PO-2379: i vestiti dei tifosi
 
 Agli autografi: (F) la fascia di maglione e felpa si strappava a punta sulla cucitura in mezzo al petto, perche' la mappa del busto era mediata su 5 texel a cavallo dei due teli: ora si usa la mappa esatta; (M) maglioni, felpe e giubbotti avevano sulle maniche la riga della tuta: tolta; (C) fra le cosce la stoffa prendeva la luce piena del davanti (17 contro 10 delle cosce accanto) e si leggeva una toppa chiara dal bordo strappato: ora e' in ombra (5-13 contro 9-10), per chiunque abbia tuta o pantaloni lunghi. Rosso `__CPM_NO_G2152`, guardiano `vesti-2152` (un minuto). `orlo-2049` giudica le pieghe con l'ombra nuova spenta. Foto `vesti-2152-prima-dopo.jpg`.
+
+## Giro 2153 / PO-2380: puntini chiari sulle maniche della tuta
+
+`tuta-2091` era diventato rosso con le maniche lunghe del giro 2014: l'orlo della manica corta, sotto il tubo, e' una scheggia vista di taglio; la sfumatura dei bordi del motivo cresceva con l'inclinazione e le dava mezza riga bianca (puntini 175,166,167 su 68,4,18). Ora la sfumatura ha un tetto di otto volte il lato corto dell'impronta del punto, solo nel motivo della tuta. Rosso `__CPM_NO_G2153` dentro `tuta-2091` (salto dei bordi 0 mm, senza 0,277).
