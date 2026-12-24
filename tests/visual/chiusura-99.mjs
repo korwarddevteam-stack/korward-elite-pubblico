@@ -84,7 +84,7 @@ async function parteD9(arm) {
            quadro 3D e' congelato (__CPM_FROZEN: dt=0) per le tre fotografie. */
         window.__CPM_FROZEN = 1;
         let o = e; while (o) { for (const an of (o.getAnimations ? o.getAnimations() : [])) { try { an.pause(); const nm = an.animationName || ''; const tt = an.effect && an.effect.getTiming ? an.effect.getTiming() : {}; const dur = +tt.duration || 0;
-          an.currentTime = nm === 'goalDrop' ? 0.65 * (dur || 2600) : (dur || 0); } catch (_e) {} } o = o.parentElement; }
+          an.currentTime = (nm === 'goalDrop' || /^gol1704f?$/.test(nm)) ? 0.65 * (dur || 2600) : (dur || 0); } catch (_e) {} } o = o.parentElement; }
         const r = e.getBoundingClientRect(); return { x: Math.max(0, r.x - 4), y: Math.max(0, r.y - 4), width: r.width + 8, height: r.height + 8, col: getComputedStyle(e).color }; }, sel);
       if (!box) continue; const clip = { x: box.x, y: box.y, width: box.width, height: box.height };
       const A = png(await page.screenshot({ clip }));

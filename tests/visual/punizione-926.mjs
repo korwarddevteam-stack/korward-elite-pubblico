@@ -107,7 +107,8 @@ function giudica(r, rosso) {
       for (let k = 1; k < S.length; k++) if (S[k - 1][0] <= dMuro && S[k][0] >= dMuro && S[k][0] > S[k - 1][0]) { const t = (dMuro - S[k - 1][0]) / (S[k][0] - S[k - 1][0]); hMuro = S[k - 1][1] + (S[k][1] - S[k - 1][1]) * t; break; } }
     const arr = W.find(w => w.u >= 1.1 + w.fd) || fin; const az = Math.abs(arr.ball[2]);
     if (c.e === 'goal' && !(bx > 48.6 && bz <= 3.3)) mot.push(`gol non in rete ${JSON.stringify(fin.ball)}`);
-    if (c.e === 'saved' && !(bx < 48.4 && bz <= 3.3)) mot.push(`parata non davanti alla linea ${JSON.stringify(fin.ball)}`);
+    /* [giro 1628] la fascia dei pali si giudica all'arrivo sulle mani: poi la respinta esce di lato (prima il pallone cadeva da fermo) */
+    if (c.e === 'saved' && !(bx < 48.4 && arr.ball[0] < 48.4 && az <= 3.3)) mot.push(`parata non davanti alla linea ${JSON.stringify(arr.ball)} ${JSON.stringify(fin.ball)}`);
     if (c.e === 'post' && !(az >= 3.0 && az <= 3.7 && arr.ball[0] > 47.8)) mot.push(`palo non sul palo ${JSON.stringify(arr.ball)}`);
     if (c.e === 'wide' && !(bz > 3.6)) mot.push(`fuori non largo ${JSON.stringify(fin.ball)}`);
     if (c.e === 'blocked') { const vic = Math.min(...muro.map(q => Math.hypot(W.filter(w => w.u >= 1.1 + w.fd - 0.05)[0]?.ball[0] - q.x, W.filter(w => w.u >= 1.1 + w.fd - 0.05)[0]?.ball[2] - q.z)));
@@ -122,7 +123,7 @@ function giudica(r, rosso) {
   return { ok, righe };
 }
 
-const NOMI_B = ['p926-1:2', 'p926-2:3', 'p926-3:4'];
+const NOMI_B = ['p926-6:7', 'p926-2:3', 'p926-3:4'];/* [giro 1628] p926-1 non ha piu' punizioni del compagno (uguale anche sulla base 63743b91): al suo posto p926-6, punizione all'88' */
 function giudicaB(res, rosso) {
   const righe = []; let ok = true; let viste = 0;
   for (const r of res) {

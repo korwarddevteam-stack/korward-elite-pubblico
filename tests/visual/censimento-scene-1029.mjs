@@ -17,17 +17,26 @@ const SCENE = {
   parata: ['ParataBus3D', { club: CLUB, euroWin: false, avatarId: 3, heroNum: 9 }],
   gala: ['GalaStage3D', { beat: 2, heroWins: true, avatarId: 3, seed: 7, act: 0 }],
   ritiro: ['RitiroStage481', { club: CLUB, avatarId: 3, idea: 'tiri', modo: 'vivo', stagione: 1, heroNum: 9 }],
-  spogliatoio: ['Spogliatoio854', { club: CLUB, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'derby' }],
+  spogliatoio: ['Spogliatoio854', { club: CLUB, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'derby', compagni: ['Marin','Bertelli','Costa','Ruggeri','Sala','Donadel','Pinto','Moretti','Villa','Greco'].map((n, i) => ({ name: 'A. ' + n, num: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11][i] })) }],
   pullman: ['Pullman1020', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }],
+  pullmangiorno: ['Pullman1020', { club: OPP, opp: CLUB, stadio: 'Stadio Montebruno', tod: 'day' }],
+  pullmansera: ['Pullman1020', { club: CLUB, opp: { ...OPP, id: 'int', n: 'Sporting Lirea' }, stadio: 'Arena Lombarda', tod: 'dusk' }],
   sorteggio: ['Sorteggio1021', { forma: 'girone', club: CLUB, avv: [OPP, { ...OPP, id: 'o2', n: 'Sporting Lirea', a: 'SPL', c: '#059669' }, { ...OPP, id: 'o3', n: 'FK Dravo', a: 'FKD', c: '#7c3aed' }], comp: 'UCL', turno: 'Fase a gironi' }],
   ufficio: ['UfficioStage862', { club: CLUB, coachName: 'Rinaldi', tema: 'fiducia' }],
   impegno: ['ImpegnoStage863', { tipo: 'spot', club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1 }],
   ospedale: ['ImpegnoStage863', { tipo: 'ospedale', club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1 }],
   scuola: ['ImpegnoStage863', { tipo: 'scuola', club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1 }],
   infermeria: ['InfermeriaStage1018', { tipo: 'visita', club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9 }],
+  fisio: ['InfermeriaStage1018', { tipo: 'fisio', club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9 }],
   firma: ['FirmaStage1019', { club: CLUB, tipo: 'trasferimento', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9 }],
   bordocampo: ['BordoCampoStage876', { club: CLUB, coachName: 'Rinaldi' }],
+  presentazione0: ['PresentationStage3D', { club: CLUB, beat: 0, total: 6, seed: 7, avatarId: 3, heroNum: 9 }],
+  presentazione1: ['PresentationStage3D', { club: CLUB, beat: 1, total: 6, seed: 7, avatarId: 3, heroNum: 9 }],
+  presentazione5: ['PresentationStage3D', { club: CLUB, beat: 5, total: 6, seed: 7, avatarId: 3, heroNum: 9 }],
+  galalargo: ['GalaStage3D', { beat: 0, heroWins: false, avatarId: 3, seed: 7, act: 0 }],
   galavince: ['GalaStage3D', { beat: 3, heroWins: true, avatarId: 3, seed: 7, act: 0 }],
+  sala: ['SalaStampa1187', { avatarId: 3, club: CLUB, ctx: 'win', jName: 'Laura Benni', opp: OPP, eroe: 'Marco Ferrante', testate: [] }],/* [giro 1750] */
+  sconfitta: ['Spogliatoio854', { club: CLUB, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'sconfitta' }],
   aereo: ['Aereo1348', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }],/* [giro scene fuori partita] */
   autografi: ['AutografiStage883', { club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 }],
 };
@@ -36,7 +45,7 @@ const srv = await startServer(); const url = `http://localhost:${srv.address().p
 const ris = fs.existsSync(new URL('censimento.json', OUT)) ? JSON.parse(fs.readFileSync(new URL('censimento.json', OUT))) : {};
 for (const nome of scelte) {
   const [comp, props] = SCENE[nome];
-  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: +(process.env.CPM_DSF || 1) }); const page = await ctx.newPage(); await installCdnRoutes(page);
+  const ctx = await b.newContext({ viewport: { width: +(process.env.CPM_VP || '412x915').split('x')[0], height: +(process.env.CPM_VP || '412x915').split('x')[1] }/* [giro 1750] CPM_VP=384x758 = telefono di Antonio */, deviceScaleFactor: +(process.env.CPM_DSF || 1) }); const page = await ctx.newPage(); await installCdnRoutes(page);
   if (process.env.CPM_FLAGS) await page.addInitScript(f => Object.assign(window, f), JSON.parse(process.env.CPM_FLAGS));/* [giro 1029] bandiere del banco (bracci rossi) e foto a DSF 2 */
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });

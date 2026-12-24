@@ -22,7 +22,7 @@ function gradiente(png, y0, y1, x0 = 0, x1 = 1) {
 }
 async function braccio(rosso) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }); const page = await ctx.newPage(); await installCdnRoutes(page);
-  if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1169 = 1; });
+  await page.addInitScript(() => { window.__CPM_NO_G1771 = 1; });/* il giro 1771 cambia gli stessi muri: qui si giudica il 1169 da solo */ if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1169 = 1; });
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);

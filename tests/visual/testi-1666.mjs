@@ -4,7 +4,7 @@
    Qualificazioni Europeo · giornata 4 di 8 (sim): 0–0 vs Turchia · Cap #9», la gara della sosta della settimana 35, dopo la Coppa
    delle Nazioni d'estate. Bracci (gancio di sola sonda __CPM_CAREER.toast1666 = avviso in coda con iv247):
    (1) avviso di 3 settimane prima → non esce; (2) avviso della settimana prima → esce;
-   (3) passaggio di stagione: avviso della sosta 35 → non esce alla 1ª della stagione nuova; avviso dell'estate (39) → esce.
+   (3) passaggio di stagione: avviso della sosta 35 → non esce alla 1ª della stagione nuova (dal giro 1668 nemmeno quello della 39: lo giudica testi-1668).
    (4) card «siamo all'Europeo! La fase finale si gioca in estate» in Home: si' appena qualificati, no dopo la prima gara della fase
    finale ne' da eliminati (misurato alla W39 coi gironi gia' persi). Rosso window.__CPM_NO_G1666: (1), (3-vecchio) e (4) come prima. Esce 0 solo se il verde e' giusto E il rosso vede. */
 import fs from 'node:fs';
@@ -57,7 +57,7 @@ for (const [n, x] of [['verde', V], ['rosso', R]]) {
   console.log(`   card qualificazioni: appena qualificati ${x.c4.appena ? 'si vede' : 'NON SI VEDE'} · dopo 2 gare dei gironi ${x.c4.dopo ? 'SI VEDE' : 'tolta'} · eliminati ${x.c4.fuori ? 'SI VEDE' : 'tolta'}`);
   if (!x.c4.appena) dif.push(`${n}: la card dell'esito non esce appena qualificati (non giudicato)`);
   if (x.err.length) dif.push(`${n}: errori ${x.err[0]}`);
-  if (!x.fresco || !x.estate) dif.push(`${n}: l'avviso della settimana prima non esce (non giudicato)`);
+  if (!x.fresco) dif.push(`${n}: l'avviso della settimana prima non esce (non giudicato)`);
 }
 if (V.vecchio || V.sosta) dif.push('verde: un avviso vecchio rimasto in coda esce come se fosse di adesso');
 if (V.c4.dopo || V.c4.fuori) dif.push('verde: in Home resta «la fase finale si gioca in estate» a fase finale cominciata');

@@ -33,7 +33,8 @@ if (SOLO !== 'verde') { const R = corsa(true);
      diventare rosso. Ora il rosso giudica i corpi che il difetto muove davvero: mister (clip d'applauso), seduti all'applauso, e il capitano provocato (sonda,
      __CPM_NO_G1044: gli si monta la clip d'applauso, a prova che lo strumento vede i suoi piedi). Capitano della sconfitta: solo verde. */
   const m = mi && mi.parla.mister ? mi.parla.mister.xz_cm : 0, c = cp && cp.parla.capitano ? cp.parla.capitano.xz_cm : 0;
-  const sd = mi ? Math.max(0, ...Object.entries(mi.seduti).filter(([k]) => k.startsWith('seduto')).map(([, x]) => x.xz_cm)) : 0;
+  /* [giro 1716] l'applauso da seduti c'e' in tutte e due le scene: in una sola, con pochi campioni, il massimo cadeva a 7,4-8,6 cm a cavallo della soglia. Si prende il massimo delle due (soglia invariata) */
+  const sd = Math.max(0, ...[mi, cp].filter(Boolean).flatMap(q => Object.entries(q.seduti)).filter(([k]) => k.startsWith('seduto')).map(([, x]) => x.xz_cm));
   console.log(`rosso: mister ${m} cm · seduti all'applauso ${sd} cm · capitano provocato ${c} cm`);
   if (!(m > 8)) err.push(`rosso non rosso: mister ${m} cm (atteso oltre 8)`);
   if (!(sd > 8)) err.push(`rosso non rosso: seduti all'applauso ${sd} cm (atteso oltre 8)`);

@@ -12,7 +12,7 @@ const BR = (process.env.CPM_BRACCI || 'verde,rosso').split(','); const GIS = (pr
 const why = []; const ok = (c, m) => { console.log((c ? 'ok   ' : 'NO   ') + m); if (!c) why.push(m); return c; };
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(rosso) {
-  const prepara = async p => { await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'day'; window.__CPM_FORCE_INTRO = 1; if (r) window.__CPM_NO_G1411 = 1; }, rosso); };
+  const prepara = async p => { await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'day'; window.__CPM_FORCE_INTRO = 1; window.__CPM_NO_ESIT2112 = 1; /* giro 1325: il timer di scelta e' di parete, sul runner lento scade prima della sonda (ActionTimeout) */ if (r) window.__CPM_NO_G1411 = 1; }, rosso); };
   const ap = await apriPartita780(b, port, { name: rosso ? 'Corpi1411r' : 'Corpi1411' }, { pagina: { viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }, prepara });
   const page = ap.page; const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 140)));
   await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {});
@@ -24,7 +24,7 @@ async function braccio(rosso) {
     await sleep(600);
     await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_FORCE_KIND = 'saved'; window.__CPM_RESOLVE(0); });
     const S = []; const t0 = Date.now();
-    while (Date.now() - t0 < 14000) {
+    while (Date.now() - t0 < 90000) {/* giro 1325: si aspetta la FINE della scena (fase playing), il tetto di parete e solo una sicurezza: a 14 s la scena lenta veniva tagliata col pallone ancora in volo */
       const s = await page.evaluate(() => { try { const P = window.__CPM_GLBPOSE675(); const A = window.__CPM_AV1029(); const g = A[P.gk.i], e = A[P.eroe.i];
         return { ph: window.__CPM_PHASE(), d: +Math.hypot(g.root.position.x - e.root.position.x, g.root.position.z - e.root.position.z).toFixed(2), gg: g._gName || '', kind: (window.__CPM_TIMELINE() || []).filter(x => x.type === 'ActionResolved').slice(-1).map(x => x.key)[0] }; } catch (e) { return null; } });
       if (s) S.push(s); if (s && s.ph === 'playing' && S.length > 5) break; await sleep(80);
