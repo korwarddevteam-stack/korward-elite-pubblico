@@ -33612,7 +33612,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(typeof window!=='undefined'&&window.__CPM_G293W&&(_CPM_TEST||_SIT_TEST)){try{window.__CPM_G293W.batt=(window.__CPM_G293W.batt|0)+1;}catch(_e293){}}/* testimone nei due bracci: il conflitto c'e' */
             return !(typeof window!=='undefined'&&window.__CPM_NO_G293);})();
           const _in364=!!(sr.current._g364&&sr.current._g364.k===P.hlSitKey&&isResult&&sr.current._g364.set&&sr.current._g364.set.indexOf(pp.mesh)>=0);/* [giro 364] attore della scena larga di cross: lo guida la costruzione, poi la sua corsa sul pallone */
-          if(_in364&&tlOn)continue;/* durante la costruzione ha UNA guida sola (l'esecutore): prima il ciclo ordinario lo tirava anche verso il suo posto */
+          if(_in364&&tlOn)continue;
+          /* [giro 1722 PO-1949 — UNA GUIDA SOLA PER CHI RECITA NELLA COSTRUZIONE. Rosso __CPM_NO_G1722]
+             MISURATO (sonda f2-off2, radici dei corpi disegnati, gi61 «Sponda e rimorchio», gi83, gi79): un compagno attore della costruzione
+             correva a 15-16 u/s per 1,7 s (33 u: piu' veloce di qualunque scatto, i giocatori hanno 7-10 u/s). La trappola sul setter della
+             posizione dice perche': nello stesso fotogramma animOne lo spingeva DUE volte, qui (il suo posto di reparto) e nell'esecutore della
+             costruzione (tlMap), e due integrazioni della velocita' raddoppiano il passo. Il giro 364 lo aveva gia' tolto solo per gli attori
+             della scena larga di cross. Ora chi l'esecutore ha guidato nel fotogramma prima non riceve anche la guida di reparto. */
+          if(tlOn&&pp.mesh._tl1722!=null&&pp.mesh._tl1722===sr.current._fr295&&!(typeof window!=='undefined'&&window.__CPM_NO_G1722))continue;/* durante la costruzione ha UNA guida sola (l'esecutore): prima il ciclo ordinario lo tirava anche verso il suo posto */
           const _pt31=(_c31&&_c31.i===i)?_c31:((_r99&&_r99.i===i&&!_bt293&&!_in364)?_r99:null);/* [giro 99] il ricevente nominato sul suo punto di ricezione, stesso canale del portatore difensivo */
           // FIX passaggio: il compagno destinatario/ricevente NON si sposta — resta fermo ad accogliere la palla (ricezione leggibile)
           if(pp.mesh===passTargetMesh||(pp.mesh._rcvT!=null&&pp.mesh._rcvT>=0)||(pp.mesh._failRunT!=null&&pp.mesh._failRunT>=0)||pp.mesh._celT371===1||pp.mesh._carry526!=null||(sr.current._pkCol415&&pp.mesh===sr.current._pkCol415.m))continue;/* [7.618.0] anche il RACCOGLITORE e' fuori dal driver di formazione: senza questo, il driver lo tirava allo slot ogni frame e il pallone vagante restava solo (misurato: driver del raccoglitore vivo 28 frame, avversario piu' vicino fermo a 7-8u) — decima istanza di «piu' autorita' sulla stessa grandezza» *//* [7.523.0 PORTATORE] chi conduce/riceve e' fuori dal driver di formazione *//* [7.371.0] chi sta correndo a festeggiare non viene riportato in posizione dall'AI off-ball: due driver sullo stesso mesh = il difetto del 5.43.13 */
@@ -34566,7 +34573,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               if(id==='HERO'&&_tn585d&&sg.kind==='tunnel'&&sg.tag==='raccolta'&&sr.current._tn585&&sr.current._tn585.S){const _bY=sr.current._tn585.S[1],_hY=hero.position.z/0.68+50;_ay390=_bY+(_hY>=_bY?1:-1)*0.6/0.68;_ax390=Math.min(_ax390,ball.position.x+50+0.4);/* va verso il pallone, non verso il punto del copione (4-5 u piu' avanti: la deviazione laterale restava schiacciata) */}
               if(id==='HERO'&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))sr.current._tlHT410=[+_ax390.toFixed(1),+_ay390.toFixed(1)];/* [7.411.0 sonda] il bersaglio per-fotogramma che l'executor chiede all'eroe */
               const _px6=m.position.x,_pz6=m.position.z;
-              animOne(m,G2X(_ax390),G2Z(_ay390),aDt,ak,ball.position.x,ball.position.z);
+              animOne(m,G2X(_ax390),G2Z(_ay390),aDt,ak,ball.position.x,ball.position.z);if(m!==hero)m._tl1722=sr.current._fr295;/* [giro 1722] guidato dall'esecutore in questo fotogramma */
               /* [giro 226] chi esce a chiudere sul portatore SCATTA: il suo passo di crociera (7-10 u/s, con attesa di reazione) lo lasciava a meta' strada; fino a 13 u/s finche' non gli e' davanti */
               if(_du226&&!_du226.ai&&m===_du226.m&&id!=='HERO'&&_du226.bx==null){const _tx6=G2X(_ax390),_tz6=G2Z(_ay390),_rm6=Math.hypot(_tx6-m.position.x,_tz6-m.position.z),_mv6=Math.hypot(m.position.x-_px6,m.position.z-_pz6),_ex6=Math.min(13*aDt-_mv6,_rm6-0.25);
                 if(_ex6>0&&_rm6>0.3){m.position.x+=(_tx6-m.position.x)/_rm6*_ex6;m.position.z+=(_tz6-m.position.z)/_rm6*_ex6;m._px=m.position.x;m._pz=m.position.z;}}});
