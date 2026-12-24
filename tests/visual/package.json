@@ -1799,6 +1799,7 @@
     "rinnovo-1933": "node rinnovo-1933.mjs && node rinnovo-1933.mjs --rosso",
     "orlo-2049": "node orlo-2049.mjs",
     "zona-mista-2048": "node zona-mista-2048.mjs && node zona-mista-2048.mjs --rosso",
+    "zona-mista-2041": "CPM_FOTO=0 node zm-2041.mjs --giudica && CPM_FOTO=0 CASI=915x412x0,740x360x0 node zm-2041.mjs --rosso",
     "settimanale-1932": "node settimanale-1932.mjs && node settimanale-1932.mjs --rosso",
     "ripresa-2067": "node ripresa-2067.mjs && node ripresa-2067.mjs --rosso",
     "barra-1939": "node barra-1939.mjs && node barra-1939.mjs --rosso",

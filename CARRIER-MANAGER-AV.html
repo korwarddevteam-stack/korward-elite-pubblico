@@ -62725,14 +62725,19 @@ function emblemaComp1360(g,cx,cy,R,comp,FONT){if(!comp)return;g.save();const col
    Il telefono, il tablet in verticale e le finestre strette (sotto 1100 px o meno larghe di 1,25 volte l'altezza) restano
    com'erano: qui i due figli tornano tali e quali. */
 const SCATOLA416={w:503,h:338};
-function pc416(W,H){return !(typeof window!=='undefined'&&window.__CPM_NO_G416)&&W>=1100&&W>=1.25*H;}
+/* [giro 2041 · PO-2268] IL TELEFONO IN ORIZZONTALE prende la stessa impaginazione del PC: misurato (zm-2041) a 915x412 la regola da 768 px
+   delle finestre (src/19, giro 150) metteva il foglio della domanda SOPRA la scena, alta 52 px (teste dei due corpi sotto il foglio 10 su 10);
+   a 740x360 scena 155 px e mani sotto il foglio. Ora, da 640 px di larghezza con lo schermo largo almeno 1,25 volte l'altezza e basso
+   meno di 600 px, scena a sinistra e foglio a destra (largo meta' schermo, fra 300 e 520 px), che scorre da solo. Rosso window.__CPM_NO_G2041. */
+function _oriz2041(W,H){return !(typeof window!=='undefined'&&window.__CPM_NO_G2041)&&W>=640&&W>=1.25*H&&H<600;}
+function pc416(W,H){return !(typeof window!=='undefined'&&window.__CPM_NO_G416)&&((W>=1100&&W>=1.25*H)||_oriz2041(W,H));}
 function Intervista416({attiva=false,children}){
   const [vp,setVp]=React.useState(()=>({w:(typeof window!=='undefined'&&window.innerWidth)||0,h:(typeof window!=='undefined'&&window.innerHeight)||0}));
   React.useEffect(()=>{const f=()=>setVp({w:window.innerWidth,h:window.innerHeight});window.addEventListener('resize',f);return()=>window.removeEventListener('resize',f);},[]);
   if(!attiva||!pc416(vp.w,vp.h))return(<>{children}</>);
   const figli=React.Children.toArray(children).filter(React.isValidElement);
   const scena=figli.find(e=>e.type===InterviewScena2D), card=figli.find(e=>e.type!==InterviewScena2D);
-  const m=SP.lg, gap=SP.box/* [giro 468] fra scena e finestra lo spazio FRA riquadri fratelli (PO-296: ~8 px in tutte le schermate); era SP.lg = 16, caduto in spazio-296 */, cw=520;
+  const m=SP.lg, gap=SP.box/* [giro 468] fra scena e finestra lo spazio FRA riquadri fratelli (PO-296: ~8 px in tutte le schermate); era SP.lg = 16, caduto in spazio-296 */, cw=(vp.w<1100&&_oriz2041(vp.w,vp.h))?Math.round(Math.min(520,Math.max(300,vp.w*0.5))):520;
   const sw=Math.max(0,Math.min(vp.w-cw-gap-2*m,(vp.h-2*m)*SCATOLA416.w/SCATOLA416.h,1100));
   const k=sw/SCATOLA416.w, sh=SCATOLA416.h*k;
   return(
