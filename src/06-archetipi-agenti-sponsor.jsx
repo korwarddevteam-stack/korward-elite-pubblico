@@ -857,7 +857,9 @@ if(typeof window!=='undefined'){window.AGENT_ARCHETYPES=AGENT_ARCHETYPES;window.
   window.agentRosterFor=agentRosterFor;window.agentRapportTier=agentRapportTier;window.agentRemember=agentRemember;
   window.agentInit=agentInit;window.agentAdvice=agentAdvice;}/* esposti per i guardiani in node */
 
-const CLUB_SPONSOR_POOL=["VOLTARA","SKYLINEA","FORTEZZA","PIXEL+","RAPIDO","NORDIK","TITANIO","METEORA","PONTE","QUADRIFOGLIO","SIRENA","CRISTALLA","ORAFICIO","VELATOUR"];
+/* [giro 1970 / PO-2197] i nomi di prima che ricordavano marchi veri (Kappa, Nexon, Banca Adria, Volt, Pixel Plus, Rapido, Quadrifoglio): la migrazione li porta qui */
+const MARCHI_RINOMINATI1970={"Kappa Ridge":"Crinale Sport","Nexon Worldwide":"Orizzalba Worldwide","Lumera Worldwide":"Orizzalba Worldwide","Banca Adria":"Banca Vallaurea","Volt Energy":"Ventara Energia","PIXEL+":"VIVISCHERMO","RAPIDO":"LESTOVIA","QUADRIFOGLIO":"ROSAVENTO","TESSELLA":"VIVISCHERMO"};/* [giro 1971] Lumera e Tessella sono marchi registrati (schermi, software): secondo giro di nomi */
+const CLUB_SPONSOR_POOL=["VOLTARA","SKYLINEA","FORTEZZA","VIVISCHERMO","LESTOVIA","NORDIK","TITANIO","METEORA","PONTE","ROSAVENTO","SIRENA","CRISTALLA","ORAFICIO","VELATOUR"];
 function genClubSponsor(club,season,prestigeEff){
   const cid=(club&&(club.id||club.n))||"x";const sd=Math.abs(hashStr("clubsponsor|"+cid+"|"+season));
   const is2nd=(typeof LEAGUE_PAIRS!=="undefined")&&LEAGUE_PAIRS.some(pr=>pr[1]===(club&&club.lg));

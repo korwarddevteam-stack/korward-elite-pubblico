@@ -70,3 +70,63 @@ per tutti e quattordici i marchi. Sembrava una scritta, non uno sponsor (foto «
 - Misure verdi: spogliatoio larghezza 0,46 · presentazione 0,51-0,52, contrasto 83-85, nitidi 0,97-1 · partita 0,51-0,53.
   Verdi anche `stemma-1838` e `scritte-1742`.
 - Foto `sponsor-1928-serata.jpg`: serata prima (scritta) e dopo (logo).
+
+# Giro 1929 / PO-2156 — Il simbolo nelle offerte di sponsor e scarpini
+
+- `simboloSponsor1929(n)` (src/12): icona 66x66 col simbolo del marchio (stesso disegno del giro 1925, colore che stacca dal fondo
+  scuro). Nella scheda «Lo sponsor dello scarpino» prende il posto dell'emoji accanto al nome; nell'offerta di sponsor personale sta
+  prima del nome. Il logo intero non e' adatto: i marchi personali hanno nomi lunghi («Concessionaria Del Corso») e diventava minuscolo.
+- DIFETTO TROVATO (dal giro 1925): `marchio1925` per i nomi fuori dal pool usava `>>` su un hash che puo' superare 2^31: indice
+  negativo, niente simbolo ne' colore (misurato: «Aurea Sportswear», «Vela Group» vuoti). Ora `>>>`: i nomi che funzionavano danno lo
+  stesso logo (hash sotto 2^31), quelli rotti ora hanno simbolo e colore. Su 400 nomi di prova: 0 senza simbolo.
+- Rosso `__CPM_NO_G1929`; `sponsor-1925` parte G (verde e rosso). Verdi `cartelloni-1674`, `design-system`, `test:logic`, `save-compat`, `griglia-mobile`, `career-critical`.
+- Cercato e NON toccato: il cartellone con lo sponsor dello stadio (`_spMat`, src/11) non compare nella serata di presentazione (nessuna
+  trama 512x74 in scena), quindi non l'ho cambiato senza poterlo vedere. Restano col solo nome: etichetta della bottiglietta in sala
+  stampa (3 px), spot, firma del contratto, post social, pullman (da cercare).
+- Da segnalare: fra i marchi personali (src/08) ci sono «Kappa Ridge» e «Nexon Worldwide», che richiamano marchi veri (Kappa, Nexon).
+- Foto `sponsor-1929-offerte.jpg`.
+
+# Giro 1970 / PO-2197 — Nomi di marchi inventati che non ricordano marchi veri
+
+Scelta del coordinatore (24/12 11:08, reversibile, la comunica lui ad Antonio). Cambiano solo i nomi, non cifre, durate o pesi.
+- Sponsor personali (src/08 `_SPON_TIERS`): «Kappa Ridge» → «Crinale Sport» (Kappa, abbigliamento sportivo), «Nexon Worldwide» →
+  «Lumera Worldwide» (Nexon), «Banca Adria» → «Banca Vallaurea» (esiste una Banca Adria Colli Euganei), «Volt Energy» → «Ventara Energia».
+- Sponsor di maglia e cartelloni (pool `CLUB_SPONSOR_POOL`, `_MARCHI1925`, `AD_BRANDS`, stesso ordine: stesse assegnazioni ai club):
+  «PIXEL+» (la TV, Pixel Plus) → «TESSELLA», «RAPIDO» → «LESTOVIA», «QUADRIFOGLIO» (auto ibride col quadrifoglio verde) → «ROSAVENTO»,
+  che ha un simbolo nuovo (rosa dei venti) al posto del quadrifoglio, tolto anche dai simboli dei nomi generati.
+- Salvataggi: `migratePlayer` (src/17) rinomina i contratti vivi (sponsor personali e scarpino, sponsor di maglia, offerte pendenti) con
+  `MARCHI_RINOMINATI1970` (src/06); diario e registro restano come scritti. Idempotente, nessun bump. Rosso `__CPM_NO_G1970`.
+- Guardati e lasciati: gli altri 11 marchi del pool e i marchi locali (Panificio La Torre, Ottica Vidale, Concessionaria Del Corso),
+  Aurea Sportswear, Vela Group, Caffè Milleluci, Vortex Boots, Falco Nove. Fuori ambito ma da guardare: «LUNACOLA» (bibita «…cola»)
+  e «Vesta Assicura» (src/16, esisteva una Vesta Insurance).
+- `sponsor-1925` parte H (verde e rosso). Verdi: audit-copyright, save-compat, test:logic, career-critical, salvataggi-1516, cartelloni-1674.
+
+# Giro 1971 / PO-2198 — Nomi verificati sul web
+
+Richiesta del coordinatore (24/12 11:19): verificare con una ricerca LUNACOLA, Vesta Assicura e i nomi nuovi del giro 1970.
+- «Vesta Assicura» → «Portolargo Assicura» (src/16 `_SPONSOR947`): Vesta e' un assicuratore vero (Vesta Forsikring AS, poi TrygVesta,
+  snl.no/Vesta_Forsikring_AS). Nome derivato dall'id del club, non salvato: nessuna migrazione.
+- «Lumera Worldwide» → «Orizzalba Worldwide»: LUMERA e' un marchio registrato (Lumera Displays Inc., Lumera Corporation, trademarks.justia.com).
+- «TESSELLA» → «VIVISCHERMO»: Tessella era una societa' di software (Regno Unito). `MARCHI_RINOMINATI1970` porta anche i nomi intermedi.
+- «Focolare Assicura» scartato prima del commit (risultati di agenzie assicurative col termine «focolare»).
+- Lasciati: LUNACOLA (nessuna bibita con quel nome trovata), Crinale Sport, LESTOVIA, ROSAVENTO, Banca Vallaurea, Ventara Energia, Orizzalba,
+  Vivischermo, Portolargo (nessun risultato). Una ricerca senza risultati non prova che il nome non esista: riduce il rischio.
+- Verdi: sponsor-1925 (parte H col nuovo elenco), save-compat, audit-copyright, sala-1360, cartelloni-1674.
+
+# Giro 1972 / PO-2199 — Il marchio dello spot pubblicitario
+
+- Sul set dello spot (impegni 863, src/16) il fondale e le scatole di scarpe mostravano il marchio inventato (MARCHI863: Altrevia,
+  Kavrel Sport, Nordalpa) come anello + barra + nome. Ora `disegnaMarchio1926`, lo stesso disegno degli sponsor di maglia: simbolo nel
+  colore del marchio, scritta che stacca dal fondo (fondale chiaro; scatola nel colore del club, scritta chiara o scura secondo la luce).
+- Nomi verificati sul web: nessun marchio vero trovato con quei nomi.
+- Rosso `__CPM_NO_G1972` (fondale e scatole come prima). Verdi `spot-1773`, `spot-1171`, `impegni-863` (spot).
+- Cercato, niente da fare: il pullman (1020/1180) non porta sponsor. Firma del contratto e post social: da guardare nel giro successivo.
+- Foto `sponsor-1972-spot.png` (banco spot-1773, corpi accesi).
+
+# Giro 1973 / PO-2200 — Il simbolo anche sullo shooting dello sponsor
+
+- La scheda «shooting» dello sponsor personale (src/18) ha l'icona `simboloSponsor1929` davanti al nome, come le offerte (giro 1929).
+  Stesso rosso `__CPM_NO_G1929` (la funzione rende null), stesso guardiano `sponsor-1925` parte G.
+- Cercati e lasciati: la firma del contratto nell'ufficio del presidente non mostra sponsor; nei post social lo sponsor e' solo citato
+  in una riga di testo del Profilo («l'offerta di X vale +N%»), dove un'icona non aggiunge nulla.
+- Verdi: design-system, test:logic, griglia-mobile, career-critical, save-compat.

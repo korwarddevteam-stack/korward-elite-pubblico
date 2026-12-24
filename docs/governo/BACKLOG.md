@@ -383,6 +383,24 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1921 | 24/12 | giro 1694: guardiani gomito-1592 e scatto-1591 riparati | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1694.md |
 | PO-2177 | 24/12 | giro 1950: corpi nascosti non ricalcolati a ogni fotogramma | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1950.md |
 | PO-2066 | 24/12 | giro 1839: la partita finita libera la memoria (guardalinee e bambini su window): tre partite 297, 303, 357 MB invece di 308, 509, 742 | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1839.md |
+| PO-2067 | 24/12 | giro 1840: tornati nella carriera la partita non resta in memoria (125 MB invece di 317) | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1840.md |
+| PO-2068 | 24/12 | giro 1841: riccioli dello stesso colore dei capelli nelle scene fuori partita | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1841.md |
+| PO-2035 | 24/12 | giro 1808: camera del cross vicina sul colpo del compagno | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1808.md |
+| PO-1922 | 24/12 | giro 1695: polso credibile nelle clip dei gesti | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1695.md |
+| PO-2156 | 24/12 | giro 1929: simbolo dello sponsor nelle offerte di sponsor e scarpini | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1929.md |
+| PO-2197 | 24/12 | giro 1970: nomi degli sponsor tutti inventati | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1970.md |
+| PO-2198 | 24/12 | giro 1971: altri nomi di sponsor inventati | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1971.md |
+| PO-2199 | 24/12 | giro 1972: logo del marchio sul set dello spot | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1972.md |
+| PO-2200 | 24/12 | giro 1973: simbolo dello sponsor sulla scheda dello shooting | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1973.md |
+| PO-2161 | 24/12 | giro 1934: patto col mister: tasti uno sotto l'altro sul telefono | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1934.md |
+| PO-2189 | 24/12 | giro 1962: scheda offerta mostra la durata del contratto dopo la firma | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1962.md |
+| PO-2190 | 24/12 | giro 1963: obbligo di riscatto conta solo le presenze col club del prestito | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1963.md |
+| PO-2191 | 24/12 | giro 1964: gol e presenze «con questa maglia» dalla firma dopo un trasferimento | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1964.md |
+| PO-2103 | 24/12 | giro 1876: mani dello stesso colore degli avambracci | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1876.md |
+| PO-2104 | 24/12 | giro 1877: autografi: telefono nella mano, foto di gruppo senza braccia a T | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1877.md |
+| PO-2134 | 24/12 | giro 1907: ritiro: test atletici con corsie, fotocellule e tabellone | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1907.md |
+| PO-2135 | 24/12 | giro 1908: ritiro: pettorine nella partitella | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1908.md |
+| PO-2136 | 24/12 | giro 1909: ritiro-701: il braccio rosso spegne solo ciò che deve | giro (treno 24/12) | FATTO — su main con la 7.999.685 (24/12) | — | — | — | RAPPORTO-giro1909.md |
 
 ## Idee da riprendere (1)
 
