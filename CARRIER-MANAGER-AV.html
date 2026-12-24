@@ -89346,6 +89346,11 @@ const getThisWeekMatchday=()=>{
         const _isPro=(player.proStatus||"u18")!=="u18";
         const _noIP=_isPro||(typeof window!=='undefined'&&!!window.__CPM_NO_IP153),_noSa=!_saltaOn163();
         if(_noIP&&_noSa)return null;
+        /* [giro 1644 · PO-1871, percorso del tester nuovo 24/12] il primo giorno di stagione questa card (tacche a zero e tasto spento «prima avvia
+           la stagione ↓») stava in cima e spingeva «Avvia Stagione» sotto il bordo: a 384x758 la prima Home non mostrava il tasto che la guida,
+           appena chiusa, chiama «il tasto grande in cima». Finche' l'apertura di stagione e' da fare la card non c'e': torna appena la stagione
+           parte. Rosso window.__CPM_NO_G1644. */
+        if(!(typeof window!=='undefined'&&window.__CPM_NO_G1644)&&!_isPro&&_saltaMotivo163()==="prima avvia la stagione")return null;/* solo in Primavera: da professionista la card e' il solo tasto, col collegamento del giro 1531 */
         const ip=_noIP?null:indicePrimavera(player);
         const _mot=_saltaMotivo163();const _corsa=!!(salta163&&salta163.fase==="corsa");
         /* [giro 1541 · PO-1768] la conferma di «Vai al prossimo momento» restava aperta anche dopo «Avanza settimana»: a sett. 36, con la
