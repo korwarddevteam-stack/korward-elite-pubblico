@@ -19,7 +19,7 @@
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import fs from 'node:fs';
 import { PNG } from 'pngjs';
-const ROSSO = process.env.CPM_ROSSO === '1', W = ROSSO ? { __CPM_NO_G1049: true } : {}, SCURO = 0.002, ARANCIO = 3, MINB = 3000, MINA = 800, CLIP = { x: 200, y: 120, width: 140, height: 340 };
+const ROSSO = process.env.CPM_ROSSO === '1', W = ROSSO ? { __CPM_NO_G1049: true, __CPM_NO_G2183: true /* dal giro 2183 la vita non sta piu' sulla coscia: senza spegnerlo il difetto D non torna */ } : {}, SCURO = 0.002, ARANCIO = 3, MINB = 3000, MINA = 800, CLIP = { x: 200, y: 120, width: 140, height: 340 };
 if (process.env.CPM_W) Object.assign(W, JSON.parse(process.env.CPM_W));/* solo sonda: interruttori in piu' */
 const base = { name: 'Marco Ferrante', nation: 'Italia', avatarId: 5, proStatus: 'pro', season: 6, week: 12, weekLived: false, age: 24, ovr: 78, tutorialDone: true,
   position: 'Attaccante', campDone: true, mercatoSeen: 6, presidentModalSeason: 6, jerseyNumSeason: 6, presentSeason: 6, drawSeen: 6, jerseyNum: 9,
@@ -49,15 +49,17 @@ await sleep(2200);
 const info = await page.evaluate(() => { const S = window.__S1049; let med = null; S.traverse(o => { if (o.userData && o.userData.abito573 && !med) { const wp = o.getWorldPosition(new THREE.Vector3()); if (wp.x > 0.3) med = o; } });
   if (!med) return { med: false }; const a = med.userData.abito573; let normali = 0;
   med.traverse(o => { if (o.isMesh && o.geometry && o.geometry.userData && o.geometry.userData.normali1049) normali += o.geometry.userData.normali1049; });
-  window.__MED1049 = med; return { med: true, abito: a.abito, fronte: a.fronte1049 || 0, dietro: !!a.dietro1049, normali }; });
+  window.__MED1049 = med; return { med: true, abito: a.abito, fronte: a.fronte1049 || 0, dietro: !!(a.dietro1049 || a.fuori2183/* [giro 2183] la vita non sta piu' sulla coscia: fuori sopra, dentro i pantaloni sotto */), normali }; });
+/* [giro 2183] le due foto erano a 1,5 s l'una dall'altra e il medico respira: fra 0 e 14 px di mano finivano sul braccio, a caso, in tutti e due i bracci. Ora la scena si ferma: stesso fotogramma, due disegni. */
+await page.evaluate(() => { window.requestAnimationFrame = () => 0; }); await sleep(300); await page.evaluate(() => window.__R1049.render(window.__S1049, window.__C1049));
 const luce = await page.screenshot({ clip: CLIP });
 await page.evaluate(() => { window.__MED1049.traverse(o => { if (!o.isMesh) return; const m0 = Array.isArray(o.material) ? o.material[0] : o.material; const n = (m0 && m0.name) || '';
     const col = n === 'HyperShorts' ? '#ff0000' : n === 'HyperLegLeft' ? '#0000ff' : n === 'HyperLegRight' ? '#ff00ff' : n === 'Material.001' ? '#00ff00' : '#808080';
     const m = new THREE.MeshBasicMaterial({ color: col, skinning: !!o.isSkinnedMesh, side: m0 ? m0.side : THREE.FrontSide });
     if (m0) { m.polygonOffset = m0.polygonOffset; m.polygonOffsetFactor = m0.polygonOffsetFactor; m.polygonOffsetUnits = m0.polygonOffsetUnits;
       if (m0.onBeforeCompile && n === 'HyperShorts') { m.onBeforeCompile = m0.onBeforeCompile; m.customProgramCacheKey = m0.customProgramCacheKey; } if (/^HyperLeg/.test(n)) { m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif(!gl_FrontFacing)gl_FragColor=vec4(1.0,1.0,0.0,1.0);'); }; m.customProgramCacheKey = () => 'rovescio1049'; } }
-    o.material = m; }); });
-await sleep(1500);
+    o.material = m; }); window.__R1049.render(window.__S1049, window.__C1049); });
+await sleep(200);
 const tinte = await page.screenshot({ clip: CLIP });
 const braccio = ROSSO ? 'rosso' : 'verde';
 if (process.env.CPM_FOTO) { fs.writeFileSync(`out/g1049/guardiano-${braccio}-luce.png`, luce); fs.writeFileSync(`out/g1049/guardiano-${braccio}-tinte.png`, tinte); }
@@ -89,6 +91,7 @@ if (!info.med || info.abito !== 'tuta') guasti.push('A: medico in tuta non trova
 else if (!ROSSO && !(info.fronte >= 2 && info.dietro && info.normali > 0)) guasti.push('A: rimedi 1049 assenti ' + JSON.stringify(info));
 if (G.length < MINB) guasti.push('B: non giudicato (gambe ' + G.length + ' px)'); else if (qScuri > SCURO) guasti.push(`B: gambe viste dal rovescio ${(qScuri * 100).toFixed(2)}% > ${SCURO * 100}%`);
 if (A < MINA) guasti.push('C: non giudicato (braccio ' + A + ' px)'); else if (aran > ARANCIO) guasti.push(`C: pelle sul braccio ${aran} px > ${ARANCIO}`);
+if (Rs > 30) guasti.push(`D: vita e gambe che si danno il cambio, ${Rs} px > 30`);/* [giro 2183] misurati 0-3 col rimedio e 140-171 senza */
 if (err.length) guasti.push('errori pagina: ' + err.join(' | '));
 await b.close(); srv.close();
 const ok = guasti.length === 0;
