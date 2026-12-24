@@ -10292,7 +10292,11 @@ function calcCoachDecision(player,matchWeight=1,rng){
   //   sopra la media si prende il posto, chi è sotto livello resta più spesso in panchina (realismo "2-3 stagioni da riserva")
   const _clubLvl=player.club?.prestige||player.club?.p||65;
   const _ovrEdge=(player.ovr||60)-_clubLvl;
-  score+=clamp(_ovrEdge*0.7,-12,14);
+  /* [giro 2098 · scelta di Antonio 24/12 17:50 Roma «Sì, convocazioni dalla forza»] SOTTO IL LIVELLO DELLA ROSA SI GIOCA MENO. Il malus
+     si fermava a -12 da 17 punti sotto in giu': una punta da 48 in un club da 95 valeva come una da 78 e giocava 32 gare su 34 (carriera
+     vera Torino Athletic). Fino a 15 punti sotto resta com'era (le fasi di difficolta-156 stanno tutte li'); oltre, 1,2 a punto fino a -45. */
+  const _g2098=(player.proStatus||'u18')==='pro'&&!(typeof window!=='undefined'&&window.__CPM_NO_G2098);
+  score+=(_g2098&&_ovrEdge<-15)?Math.max(-45,-10.5+(_ovrEdge+15)*1.2):clamp(_ovrEdge*0.7,-12,14);
   /* [giro 69 PO-156 «A — Curva netta», rosso __CPM_NO_156] L'ETA' PESA SULLA SCELTA DEL MISTER, E LA SCELTA E' GRADUATA. Misurato
      (banco L6-bis, giro 67 §4): titolare 93,5% a 17-20 anni e 95% a 31+, nessuna gavetta e nessun declino. E il punteggio ha una
      distribuzione strettissima (sonda giro 69: una penalita' fissa di 13 punti portava la gavetta da 86% a 0% di titolarita'):
@@ -10305,9 +10309,12 @@ function calcCoachDecision(player,matchWeight=1,rng){
     const _u156=(Math.abs(hashStr("cd156|"+(player.season||1)+"|"+(player.week||1)+"|"+(player.name||"")))%1000)/1000;_tit156=_u156<1/(1+Math.exp(-(score-50)/8));}
   score=clamp(score,0,100);
   let status,reason,entryMinute=60;
-  if(trust<12||(score<25&&trust<30)){
+  /* [giro 2098] TRIBUNA: molto sotto il livello della rosa (15+ punti) e col punteggio basso il mister a volte non ti porta. Probabilita'
+     da 0 (punteggio 35) a 0,8 (punteggio 11), estratta da un hash di stagione/settimana/nome: la stessa gara da' sempre la stessa scelta. */
+  const _tr2098=_g2098&&_ovrEdge<=-15&&score<35&&((Math.abs(hashStr("cd2098|"+(player.season||1)+"|"+(player.week||1)+"|"+(player.name||"")))%1000)/1000)<clamp((35-score)/30,0,0.8);
+  if(trust<12||(score<25&&trust<30)||_tr2098){
     status="not_called";
-    reason=trust<12
+    reason=_tr2098&&trust>=12&&!(score<25&&trust<30)?"Il mister ha scelto altri: la rosa è di un altro livello. In tribuna stavolta, il posto si conquista in allenamento.":trust<12
       ?"Il mister non ha fiducia in te in questo momento. Non sei nei convocati."
       :(fatigue>80?"Non sei in condizione fisica di giocare. Ti serve riposo.":"Il tecnico ha preferito altri. Lavora in allenamento per riconquistare un posto.");
   } else if((_tit156!=null?!_tit156:score<50)||fatigue>78){
@@ -86247,7 +86254,10 @@ const getThisWeekMatchday=()=>{
     /* [PO-222] stessa regola per il NON CONVOCATO (decisione del mister nel prompt Gioca/Simula, che lo dichiara «Simula partita
        (non convocato)»): il «Gioca» lo blocca (src/18 ~1052) e il Simula gli dava presenza, gol e voto. Vale solo col prompt aperto
        su questa gara: la decisione del mister e' di QUESTA partita, non uno stato del giocatore. */
-    const _nc222=!_no222&&!_sq222&&!!showMatchPrompt&&coachDecision?.status==="not_called";
+    const _nc222=!_no222&&!_sq222&&(!!showMatchPrompt?coachDecision?.status==="not_called":(()=>{/* [giro 2098] Simula senza il prompt aperto (Home, «Vai al prossimo momento»): in campionato vale la stessa scelta del mister del prompt (tribuna = non convocato). Rosso __CPM_NO_G2098 */
+      if(typeof window!=='undefined'&&window.__CPM_NO_G2098)return false;if(player.injured||player.contractExpired)return false;
+      try{const _m2098=(player.calendar||[]).find(m=>m.week===(player.week||1)&&!m.played&&!_isStaleMd(player,m));if(!_m2098||(_m2098.type&&_m2098.type!=="league"))return false;
+        return calcCoachDecision(player,calcMatchWeight(player,_m2098.opponentId,player.standings||[],player.week||1)).status==="not_called";}catch(_e){return false;}})());
     /* [giro 912 · PO-356 A, D2] settimana della chiamata in prima squadra: la Primavera gioca SENZA l'eroe (fuori come il non convocato,
        voce marcata primaSquadra912); se la partita dei grandi non e' stata giocata dal vivo si simula qui, prima della giornata. */
     const _ps912=!_sq222&&!!chiamata912(player);
