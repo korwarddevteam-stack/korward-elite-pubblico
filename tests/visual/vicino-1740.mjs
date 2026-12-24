@@ -33,5 +33,5 @@ const r = await page.evaluate(SHOTS => { const T = THREE, A = window.__CPM_AV102
     fw.applyAxisAngle(new T.Vector3(0, 1, 0), ang * Math.PI / 180); const c = new T.PerspectiveCamera(32, W / H, .03, 300); c.position.copy(p).addScaledVector(fw, d); c.position.y = p.y + hy; c.lookAt(p.x, p.y + ty, p.z); c.updateMatrixWorld(); rr.render(s, c); out.push(rr.domElement.toDataURL('image/jpeg', .93)); }
   return { out, info, gr: Object.entries(by).map(([c, l]) => c + ':' + l.length), W, H }; }, SHOTS);
 r.out.forEach((u, i) => { if (u) fs.writeFileSync(`${OUT}/${String(i).padStart(2, '0')}-${SHOTS[i][0]}.jpg`, Buffer.from(u.split(',')[1], 'base64')); });
-console.log(SC, r.W + 'x' + r.H, 'gruppi', r.gr.join(' | ')); if (E.INFO) console.log(JSON.stringify(r.info.slice(0, 3)));
+console.log(SC, r.W + 'x' + r.H, 'gruppi', r.gr.join(' | ')); if (E.VAR) console.log(JSON.stringify(await page.evaluate(k => window[k] || null, E.VAR))); if (E.INFO) console.log(JSON.stringify(r.info.slice(0, 3)));
 await b.close(); srv.close();
