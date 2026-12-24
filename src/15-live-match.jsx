@@ -2178,6 +2178,37 @@ function curiosita703(player,opponent,context,isMatchHome){const L=[];try{const 
   L.push("Negli highlight scegli tu la giocata: la riuscita dipende dalle tue statistiche e dalla stanchezza.");
   L.push("L'ingresso in campo si puo' saltare col tasto in basso a destra.");
 }catch(_e){}return L;}
+/* [giro 1704 PO-1931, rosso __CPM_NO_G1704, guardiano grafica-gol-1704] LA GRAFICA TV DEL GOL DELL'EROE. Antonio 23/12: «la grafica degli
+   highlights eroe deve essere bella spinta, devono dire WOW». MISURATO (film-1700, 412 px): la pillola «GOOOOL!» stava al centro dello schermo,
+   sopra le gambe dell'eroe che esulta, e una seconda pillola «GOL!» copriva la porta nel momento in cui la rete si gonfia. Ora una fascia sola,
+   appoggiata sopra il riquadro dell'esito: stemma, GOOOOL!, risultato e minuto; sotto, nel colore del club, marcatore e assist. Entra da sinistra
+   con un riflesso, esce in dissolvenza; con «riduci movimento» appare senza scorrere. Porta e viso restano liberi. */
+const _no1704=()=>(typeof window!=='undefined'&&window.__CPM_NO_G1704);
+function GraficaGol1704({g,team,punti,minuto,isNarrow}){
+  const ref=React.useRef(null);const col=g.col||"#f59e0b";const fermo=riduciScossa909();
+  const scuro=(()=>{let l=null;try{l=_lum944(col);}catch(_e){}return l!=null&&(l+0.05)/0.055>1.05/(l+0.05);})();/* scritta scura o bianca: quella col contrasto piu' alto sul colore del club */
+  React.useLayoutEffect(()=>{/* sopra il riquadro dell'esito, che cambia altezza col testo */
+    const pos=()=>{const e=ref.current;if(!e)return;const p=document.querySelector('[data-cpm="esito"]');e.style.bottom=(isNarrow?(p?p.offsetHeight+6:110):28)+"px";};
+    pos();const r=requestAnimationFrame(pos),t=setTimeout(pos,360);return()=>{cancelAnimationFrame(r);clearTimeout(t);};},[isNarrow]);
+  return(<div ref={ref} data-cpm="grafica1704" style={{position:"absolute",left:isNarrow?10:"50%",right:isNarrow?10:"auto",width:isNarrow?"auto":520,marginLeft:isNarrow?0:-260,bottom:110,zIndex:22,pointerEvents:"none",fontFamily:FONT_TV,
+      animation:(fermo?"gol1704f":"gol1704")+" 2.6s cubic-bezier(.16,.9,.3,1) both"}}>
+    <style>{"@keyframes gol1704{0%{opacity:1;transform:translateX(-106%)}13%{transform:translateX(1.5%)}18%,100%{transform:translateX(0)}88%{opacity:1}100%{opacity:0}}@keyframes gol1704f{0%{opacity:0}8%,88%{opacity:1}100%{opacity:0}}@keyframes gol1704r{0%,22%{transform:translateX(-160%) skewX(-18deg)}52%,100%{transform:translateX(620%) skewX(-18deg)}}"}</style>
+    <div style={{position:"relative",overflow:"hidden",borderRadius:RAD.sm,boxShadow:"0 10px 28px rgba(0,0,0,0.55)",border:"1px solid rgba(255,255,255,0.16)"}}>
+      <div style={{display:"flex",alignItems:"center",gap:SP.sm,background:"rgba(9,12,20,0.93)",padding:"5px 12px 5px 10px",borderLeft:`6px solid ${col}`}}>
+        <TeamBadge team={team} size={40}/>
+        <div data-cpm="gol99" style={{flex:1,minWidth:0,fontSize:isNarrow?FS.displayLg:54,fontWeight:800,lineHeight:1,letterSpacing:isNarrow?3:5,color:"#ffffff",whiteSpace:"nowrap"}}>{g.text}</div>
+        <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",lineHeight:1,gap:3}}>
+          <div data-cpm="punti1704" style={{fontSize:FS.h,fontWeight:800,color:"#ffffff",whiteSpace:"nowrap"}}>{punti}</div>
+          <div style={{fontSize:FS.small,fontWeight:700,color:"rgba(255,255,255,0.78)"}}>{minuto}'</div>
+        </div>
+      </div>
+      <div data-cpm="marcatore1704" style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:SP.sm,background:col,color:scuro?"#0d0f14":"#ffffff",padding:"4px 12px 5px 16px"}}>
+        <span style={{fontSize:FS.title,fontWeight:800,lineHeight:1.1,letterSpacing:1,textTransform:"uppercase",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",minWidth:0}}>{g.scorer||g.eroe||""}</span>
+        {g.assister&&<span style={{fontSize:FS.small,fontWeight:700,whiteSpace:"nowrap",flexShrink:0}}>Assist {g.assister}</span>}
+      </div>
+      {!fermo&&<div aria-hidden="true" style={{position:"absolute",top:0,bottom:0,left:0,width:"22%",background:"linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.34),rgba(255,255,255,0))",animation:"gol1704r 2.6s ease-in-out both"}}/>}
+    </div>
+  </div>);}
 function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchEnd,isMatchHome=true,benchStart,benchReason="",entryMinute=60,titleStakes=null,mdEuroPhase=null,onQuit=null,onSimulateNat=null,resumeState=null,soloHL=false,onSimula209=null,prePartita246=false,modo903=null,onModo903=null,onTip929=null}){/* [giro 903 · PO-454] modo903: il modo ricordato («intera»/«salta»/«solo»), scelto col tasto unico della finestra della settimana: la pre-partita si salta e si applica quel modo · onModo903(m): la pre-partita dice alla carriera quale modo hai scelto *//* [giro 929 PO-714] onTip929(k): segna nel salvataggio un suggerimento del primo giorno gia' visto (solo carriera) *//* [giro 246 PO-508] prePartita246: il provino vero (src/17) passa dalla schermata pre-partita *//* [giro 209 PO-470] onSimula209: «Simula» dall'avviso «3D non caricabile» (CareerApp: stesso percorso del tasto Simula) *//* [giro 166 PO-364 C] soloHL: partita a SOLI HIGHLIGHT, scelta nel prompt per le gare senza posta *//* [7.150.0] resumeState: ripresa DENTRO la partita dopo background (clock/punteggio salvati → rientra in fase playing) *//* [7.14.0] onSimulateNat: Simula dal pre-partita per le gare di Nazionale (entrate dal CTA, senza altra uscita) *//* [6.77.0] onQuit: uscita pulita dal matchday (pre-partita, nessuno stato toccato) *//* [6.74.0 QA-28] mdEuroPhase: fase KO della voce calendario → il banner rigori usa lo STESSO seed della risoluzione */
   const _rsCk138=resumeState?clamp(resumeState.clock|0,1,88):0;/* [7.150.0] minuto di ripresa dopo background (0 = partita normale) */
   // Dynamic HL count — based on match conditions, NOT random
@@ -3397,7 +3428,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     setResultReveal(true);// [6.5.4] l'ESITO IN BASSO si rivela ORA (ingresso in rete = sovraimpressione GOL): pannello risultato + floatGoal/goalCinema SINCRONI (prima il pannello usciva a _rd92, spesso PRIMA dell'overlay col build-up R5)
     if(g.com)try{g.com();}catch(_e){}// [7.54.0 BL-15] anche la CRONACA del gol/assist esce all'ingresso in rete (prima a _rd92 fisso: la riga poteva precedere la palla in volo)
     if(typeof window!=='undefined'&&window.__CPM_NO_G1702)/* [giro 1702] niente velo bianco sul gol: copriva la rete che si gonfia */flashScreen({col:"rgba(255,255,255,0.42)",dur:600});// [6.5.1 SICUREZZA] via il lampo 0.75 → 0.42 governato
-    setFloatGoal({text:g.assist?"🎯 ASSIST!":"⚽ GOL!",col:"#f59e0b",key:g.gk});
+    if(_no1704())/* [giro 1704] niente seconda pillola sulla porta: il gol lo dice la grafica TV */setFloatGoal({text:g.assist?"🎯 ASSIST!":"⚽ GOL!",col:"#f59e0b",key:g.gk});
     setGoalCinema({text:g.assist?"ASSIST!":"GOOOOL!",col:(typeof window!=="undefined"&&window.__CPM_REC&&window.__CPM_G99COL)||g.clubCol,/* [giro 99] __CPM_G99COL solo sonde: colore del club forzato per misurare il contrasto su club diversi */key:g.gk,shakeKey:g.gk,assist:!!g.assist,scorer:g.scorerName,assister:g.assisterName});
     setWaveEvent({t:g.gk,home:true,stadiumHome:isMatchHome});// [6.24.0] home=lato-mesh (eroe=casa mesh) per esultanza giocatori/coriandoli; stadiumHome=lato TRIBUNA reale (l'eroe segna in trasferta → esulta la curva OSPITE, non quella di casa)
     setActionEffect({type:"goal",key:g.gk});
@@ -13471,7 +13502,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               {pressureCinema&&<div key={pressureCinema.key} style={{position:"absolute",inset:0,zIndex:23,pointerEvents:"none",display:"flex",alignItems:"center",justifyContent:"center"}}>
                 <div style={{fontSize:isNarrow?28:40,fontWeight:900,color:pressureCinema.col,letterSpacing:4,animation:"pressureDrop 1.8s ease-out forwards",textShadow:`0 0 24px ${pressureCinema.col}`,fontStyle:"italic",WebkitTextStroke:"1px rgba(255,255,255,0.5)"}}>{pressureCinema.text}</div>
               </div>}
-              {goalCinema&&<div key={goalCinema.key} style={{position:"absolute",inset:0,zIndex:22,pointerEvents:"none",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",animation:riduciScossa909()?"none":`goalShake 0.55s ease-out`}}>
+              {goalCinema&&!_no1704()&&!(typeof window!=="undefined"&&window.__CPM_NO_G99D9)&&<GraficaGol1704 key={"tv"+goalCinema.key} g={{...goalCinema,eroe:_surnBG(player.name||"")}} team={isMatchHome===false?awayTeamObj:homeTeamObj} punti={((isMatchHome===false)!==!!_swap893)?`${score.away}–${score.home}`:`${score.home}–${score.away}`/* nello stesso verso della barra, che dal 46' si specchia */} minuto={clock} isNarrow={isNarrow}/>}
+              {goalCinema&&(_no1704()||(typeof window!=="undefined"&&window.__CPM_NO_G99D9))&&<div key={goalCinema.key} style={{position:"absolute",inset:0,zIndex:22,pointerEvents:"none",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",animation:riduciScossa909()?"none":`goalShake 0.55s ease-out`}}>
                 {(typeof window!=="undefined"&&window.__CPM_NO_G99D9)?<div style={{fontSize:isNarrow?38:52,fontWeight:900,color:goalCinema.col,letterSpacing:6,animation:"goalDrop 2.6s ease-out forwards",textShadow:`0 0 30px ${goalCinema.col},0 0 60px ${goalCinema.col}`,fontStyle:"italic",WebkitTextStroke:"1px rgba(255,255,255,0.6)"}}>{goalCinema.text}</div>
                 :<div data-cpm="gol99" style={{fontSize:isNarrow?38:52,fontWeight:900,color:"#ffffff",letterSpacing:isNarrow?4:6,animation:"goalDrop 2.6s ease-out forwards",fontStyle:"normal",WebkitTextStroke:"2px rgba(0,0,0,0.9)",paintOrder:"stroke fill",textShadow:"0 2px 0 #000,0 3px 10px rgba(0,0,0,0.95),0 0 24px rgba(0,0,0,0.7)",background:"rgba(6,10,20,0.72)",borderRadius:RAD.md,padding:isNarrow?"4px 16px 6px":"6px 24px 8px",borderBottom:`4px solid ${goalCinema.col||"#f59e0b"}`,boxShadow:(()=>{let l=null;try{l=_lum944(goalCinema.col||"#f59e0b");}catch(_e){}return l!=null&&l<0.08?"0 1px 0 rgba(255,255,255,0.28)":"none";})(),lineHeight:1.1}}>{goalCinema.text}</div>}{/* [giro 99 D9 PO-299 «GOOOOL! poco leggibile»] era il colore del club, in corsivo, con l'alone dello STESSO colore: su cartelloni/maglie del club la scritta spariva. Ora bianco pieno, contorno scuro, ombra nera, dritto, su pillola scura; il colore del club resta solo come filetto sotto. Misura con chiusura-99 (contrasto campionato dal quadro). Rosso __CPM_NO_G99D9 */}
                 <div style={{marginTop:8,display:"flex",flexDirection:"column",alignItems:"center",gap:2,animation:"goalDrop 2.6s ease-out forwards",animationDelay:"0.15s"}}>{/* [7.112.0 collaudo PO «mostra i nomi di marcatore e assist-man durante il live match»] */}

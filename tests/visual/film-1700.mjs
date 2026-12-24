@@ -32,10 +32,11 @@ export const OROLOGIO = () => { /* orologio della pagina guidato dalla sonda */
   window.__FILM = { on() { V = now(); film = true; }, off() { off = V - rNow(); film = false; window.__SALTA = false; },
     async passo(ms, salta) { window.__SALTA = !!salta; V += ms; for (const a of document.getAnimations()) { try { if (!a.__f) { a.__f = 1; a.pause(); } a.currentTime = (+a.currentTime || 0) + ms; } catch (e) {} } timer(); raf(); await new Promise(r => rST(r, 0)); } }; };
 await page.addInitScript(OROLOGIO);
+if (E.CPM_INIT) await page.addInitScript({ content: E.CPM_INIT }); /* misure proprie di un guardiano (funzioni lette con CPM_LEGGI) */
 await page.addInitScript(([s, tod, es, fl]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REALWAIT = 1; window.__CPM_TOD = tod;
   if (es) window.__CPM_FORCE_OUTCOME = es; for (const f of fl) { const [k, v] = f.split('='); window[k] = v == null ? 1 : (isNaN(+v) ? v : +v); }
   localStorage.setItem('cpm-match-speed', '1'); if (!sessionStorage.getItem('__p')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p', '1'); }
-}, [(() => { const v = JSON.parse(JSON.stringify(save)), pl = v.player || v; pl.name += ' ' + SEME; return v; })(), E.CPM_TOD || 'night', E.CPM_ESITO || '', (E.CPM_FLAGS || '').split(',').filter(Boolean)]);
+}, [(() => { const v = JSON.parse(JSON.stringify(save)), pl = v.player || v; pl.name = E.CPM_NOME || (pl.name + ' ' + SEME); return v; })(), E.CPM_TOD || 'night', E.CPM_ESITO || '', (E.CPM_FLAGS || '').split(',').filter(Boolean)]);
 await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1${E.CPM_URL || ''}`, { waitUntil: 'load', timeout: 90000 });
 const T00 = Date.now(), seg = n => { if (E.CPM_TEMPI) console.log('  tempo', n, ((Date.now() - T00) / 1000).toFixed(1)); };
 const att = async (f, ms = 90000, a) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (await page.evaluate(f, a)) return true; } catch (e) {} await sleep(100); } return false; };

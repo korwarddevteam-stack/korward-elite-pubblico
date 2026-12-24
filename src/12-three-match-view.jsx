@@ -16918,13 +16918,13 @@ sr.current._c1272v=true;
          disegnato, spalle + anche, +-0,5 rad: il lato piu' vicino alla camera di adesso). Angolo «di rotta» (x = sin, z = cos). */
       let _qs1413=null;
       const _fr1413=()=>{const S6=sr.current,_pp=P.celebPlan||S6._celPlan393;
-        const _g17=!(typeof window!=='undefined'&&window.__CPM_NO_G1700);if(!hero||!isResult||celebT<0||S6._cel501!==1||!_pp||(_pp.slide&&!_g17)||_pp.by==='mate'||P.ceremony||P.shootout||(typeof window!=='undefined'&&window.__CPM_NO_G1413))return null;
+        const _g17=!(typeof window!=='undefined'&&window.__CPM_NO_G1700);if(!hero||!isResult||celebT<0||S6._cel501!==1||!_pp||(_pp.slide&&!_g17)||_pp.by==='mate'||P.ceremony||P.shootout||(typeof window!=='undefined'&&window.__CPM_NO_G1413))return null;const _gc=_g17&&(!S6._cel651||!!_pp.slide);/* nell'abbraccio i compagni prendono posto rispetto alla camera: li' si gira solo da fermi, come nel giro 1413, o i posti gli scappano davanti */
         const _q=S6._q1413&&S6._q1413.sk===P.hlSitKey?S6._q1413:(S6._q1413={sk:P.hlSitKey,x:hero.position.x,z:hero.position.z,f:0,th:null,t:0,vx:0,vz:0});
         const _v=Math.hypot(hero.position.x-_q.x,hero.position.z-_q.z)/Math.max(dt,1e-3);
         if(_g17&&_v<14){const _k7=Math.min(1,dt*8);_q.vx+=((hero.position.x-_q.x)/Math.max(dt,1e-3)-_q.vx)*_k7;_q.vz+=((hero.position.z-_q.z)/Math.max(dt,1e-3)-_q.vz)*_k7;}_q.x=hero.position.x;_q.z=hero.position.z;const _v7=Math.hypot(_q.vx,_q.vz);_q.v7=_v7;
         if(_q.th==null){_q.f=_v<0.8?_q.f+dt:0;_q.att=(_q.att||0)+dt;
-          if(_q.f>=0.25||(_g17&&_q.att>=0.2&&_v7>2)){let _hA=S6._hA1413;if(!_hA||_hA.proc!==hero)_hA=S6._hA1413=(glbAvatars||[]).find(a=>a&&a.proc===hero)||null;
-            let _ps=hero.rotation.y;if(_hA){const _y=_yaw650(_hA);_ps=_y==null?_hA.root.rotation.y:_y;}if(_g17&&_v7>2)_ps=Math.atan2(_q.vx,_q.vz);/* [giro 1700] in corsa il davanti e' il verso della corsa */
+          if(_q.f>=0.25||(_gc&&_q.att>=0.2&&_v7>2)){let _hA=S6._hA1413;if(!_hA||_hA.proc!==hero)_hA=S6._hA1413=(glbAvatars||[]).find(a=>a&&a.proc===hero)||null;
+            let _ps=hero.rotation.y;if(_hA){const _y=_yaw650(_hA);_ps=_y==null?_hA.root.rotation.y:_y;}if(_gc&&_v7>2)_ps=Math.atan2(_q.vx,_q.vz);/* [giro 1700] in corsa il davanti e' il verso della corsa */
             const _tc=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z),_df=(a)=>{let d=a-_tc;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d;};
             const _a1=_ps+0.5,_a2=_ps-0.5;_q.tt=Math.abs(_df(_a1))<=Math.abs(_df(_a2))?_a1:_a2;_q.s7=_q.tt===_a1?0.5:-0.5;_q.d0=_df(_q.tt);_q.th=_tc;_q.th0=_tc;_q.r=clamp(Math.hypot(camera.position.x-hero.position.x,camera.position.z-hero.position.z),4,16);
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&window.__CPM_G1413){const W=window.__CPM_G1413;W.k=(W.k|0)+1;W.ps=+_ps.toFixed(3);W.tc=+_tc.toFixed(3);W.tt=+_q.tt.toFixed(3);}}}
@@ -16932,7 +16932,7 @@ sr.current._c1272v=true;
            mezzo giro in 1,6 s (frustata), la camera torna al lato di partenza PRIMA che l'esultanza finisca, a 1,3 rad al secondo */
           const _dur=(_pp.dur||2.4);let _dr=_q.tt-_q.th0;while(_dr>Math.PI)_dr-=2*Math.PI;while(_dr<-Math.PI)_dr+=2*Math.PI;
           _q.ret=(_dur-celebT)<=Math.abs(_dr)/1.3+0.35;_q.goal=_q.ret?_q.th0:_q.tt;_q.vel=_q.ret?1.3:2;
-          if(_g17){/* [giro 1700] niente ritorno: il primo piano resta fino a fine scena; in corsa il davanti segue il verso della corsa */_q.ret=false;if(_v7>2)_q.tt=Math.atan2(_q.vx,_q.vz)+_q.s7;_q.goal=_q.tt;_q.vel=3;}}
+          if(_g17){/* [giro 1700] niente ritorno: il primo piano resta fino a fine scena; in corsa il davanti segue il verso della corsa */_q.ret=false;if(_gc&&_v7>2)_q.tt=Math.atan2(_q.vx,_q.vz)+_q.s7;_q.goal=_q.tt;_q.vel=_gc?3:2;}}
         return _q;};
       {const S6=sr.current,_c6=S6._cel651;S6._on651=0;S6._xo656=0;S6._w656=0;S6._on1700=0;
        if(_c6&&hero&&isResult&&!P.ceremony&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G651)){
@@ -16974,11 +16974,11 @@ sr.current._c1272v=true;
             const _sc=_pen+Math.abs(_o)*0.4+Math.abs(_dA)*0.3+((_dd.s&&_o*_dd.s<0)?1.5:0);/* vicino al lato di partenza; non si inverte il verso per poco */
             if(_o===0)_s0=_sc;if(_sc<_bs){_bs=_sc;_best=_o;}}
           if(_bs>=_s0-0.2)_best=0;if(_best)_dd.s=Math.sign(_best);
-          _dd.c+=clamp(_best,-1.2*dt,1.2*dt);while(_dd.c-_cr6>Math.PI)_dd.c-=2*Math.PI;while(_dd.c-_cr6<-Math.PI)_dd.c+=2*Math.PI;
+          {const _v6=_g17c?2.2:1.2;/* [giro 1700] da piu' vicino serve scansare chi arriva piu' in fretta */_dd.c+=clamp(_best,-_v6*dt,_v6*dt);}while(_dd.c-_cr6>Math.PI)_dd.c-=2*Math.PI;while(_dd.c-_cr6<-Math.PI)_dd.c+=2*Math.PI;
           _dd.ax=Math.cos(_dd.c);_dd.az=Math.sin(_dd.c);}
          /* [giro 656 PO-842] se dalla camera VERA (in ritardo sul bersaglio) qualcuno copre ancora l'eroe, la camera sale fino a 1,6 u: il raggio
             verso l'eroe passa sopra le spalle di chi gli sta davanti. Sale in 0,4 s, ridiscende in 1,5 s (niente su e giu' a scatti). */
-         if(_g656){const _cv=_cop656(camera.position.x,camera.position.y,camera.position.z,hero,sr.current.players||[]);const _lf=S6._lf656||0;S6._lf656=_lf+((_cv>0?1.6:0)-_lf)*Math.min(1,dt/(_cv>0?0.4:1.5));_py6+=S6._lf656;}else S6._lf656=0;
+         if(_g656){let _cv=_cop656(camera.position.x,camera.position.y,camera.position.z,hero,sr.current.players||[]);if(_g17c&&!(_cv>0))_cv=_cop656(camera.position.x,Math.max(0.6,camera.position.y-0.5),camera.position.z,hero,sr.current.players||[]);/* [giro 1700] quadro piu' vicino: ci si accorge prima di chi arriva (raggio mezzo metro piu' basso) e si sale piu' in fretta */const _lf=S6._lf656||0;S6._lf656=_lf+((_cv>0?1.6:0)-_lf)*Math.min(1,dt/(_cv>0?(_g17c?0.2:0.4):1.5));_py6+=S6._lf656;}else S6._lf656=0;
          const _q7=_g17c&&S6._q1413&&S6._q1413.sk===P.hlSitKey?S6._q1413:null,_ld6=_q7?0.24:0;/* anticipo sulla corsa, come nell'esultanza da solo */const _px6=clamp(hero.position.x+(_q7?_q7.vx:0)*_ld6+S6._d651.ax*_D6,-54,54),_pz6=clamp(hero.position.z+(_q7?_q7.vz:0)*_ld6+S6._d651.az*_D6,-34,34);/* la distanza si misura dall'EROE (il centro pesato sta spesso davanti a lui): e' la sua taglia che si chiede */
          const _u6=clamp(_c6.t/(_g17c?0.6:0.9),0,1),_w6=_u6*_u6*(3-2*_u6);
          tPx+=(_px6-tPx)*_w6;tPy+=(_py6-tPy)*_w6;tPz+=(_pz6-tPz)*_w6;
@@ -19431,6 +19431,40 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             else camera.quaternion.copy(Q9.q);
             camera.updateMatrixWorld(true);}}
         else if(Z9&&Z9.k!==_k9)Z9.w=0;}catch(_e948){}}
+      /* [giro 1703 PO-1930, rosso __CPM_NO_G1703, guardiano volo-1703] LA CAMERA CHIUDE SUL TIRO DELL'EROE. MISURATO (film-1700, 412 px): dal
+         calcio alla rete l'eroe sta a meta' quadro con mezzo schermo di prato vuoto sotto di lui, la porta larga 0,45 del quadro e il pallone
+         un puntino. Ora, dal caricamento del tiro (arco armato; NON si legge ballArcIsBG, che resta vero da una cronaca precedente) fino al primo piano dell'esultanza, il FOTOGRAMMA DISEGNATO chiude l'ottica finche' il
+         riquadro {eroe intero · pallone · porta} riempie lo schermo libero (sopra il pannello, sotto il tabellino): eroe, pallone e porta restano
+         SEMPRE tutti dentro (decisione PO 506). Si allarga (fino a 1,4) solo se la regia ne lascia fuori uno, mai piu' stretto di 2,2 volte. Vale per ogni esito, cosi' non anticipa come va
+         a finire. Come 96a/948 la camera non si sposta e tutto si toglie al fotogramma dopo; la scossa si scala con l'ottica. */
+      {const S7=sr.current,K7=S7._k96,_g1703=!(typeof window!=='undefined'&&window.__CPM_NO_G1703);let Z7=S7._z1703;S7._w1703=0;try{const _k7=S7._actSitKey403||P.hlSitKey;
+        const _tiro=isResult&&!P.hlDef&&!P.ceremony&&!P.shootout&&(P.hlType==="shot"||P.hlType==="header"||P.hlType==="penalty"||P.hlType==="freekick")&&K7&&K7.on&&hero&&hero.visible&&ball;
+        if(!_tiro||(Z7&&Z7.k!==_k7))Z7=S7._z1703=null;
+        if(_g1703&&_tiro&&!Z7&&ballArcActive)Z7=S7._z1703={k:_k7,t:0,fine:0,w:0,r:0,d:new THREE.Quaternion(),q:new THREE.Quaternion(),q0:new THREE.Quaternion(),v:new THREE.Vector3(),c:new THREE.Vector3()};
+        if(Z7){Z7.t+=aDt;if(!ballArcActive)Z7.fine+=aDt;
+          const _via=S7._on1700||Z7.fine>1.4;Z7.w=clamp(Z7.w+(_via?-aDt/0.35:aDt/0.45),0,1);
+          if(!_via){const f0=camera.fov,t0=Math.tan(f0*Math.PI/360),as=camera.aspect||0.75,hx=hero.position.x,hz=hero.position.z,hy=Math.max(0,hero.position.y);
+            const pt=[[hx,hy,hz],[hx,hy+1.95,hz],[ball.position.x,Math.min(4,ball.position.y),ball.position.z],[48.6,0,3.7],[48.6,0,-3.7],[48.6,2.5,3.7],[48.6,2.5,-3.7]];
+            Z7.q0.copy(camera.quaternion);let ok=true,T=0,fu=0;
+            for(let g=0;g<3&&ok;g++){camera.updateMatrixWorld(true);let x0=9,x1=-9,y0=9,y1=-9;
+              for(const p7 of pt){const v=Z7.v.set(p7[0],p7[1],p7[2]).applyMatrix4(camera.matrixWorldInverse);if(v.z>-0.8){ok=false;break;}const a=v.x/-v.z,b=v.y/-v.z;x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b);}
+              if(!ok)break;if(!g)fu=Math.max(Math.max(-x0,x1)/(t0*as),y1/t0,-y0/t0/0.76);
+              /* quadro libero: |x| <= 0,86, y fra -0,70 e 0,55. Quando si apre il riquadro dell'esito la tela sale di 165 px (misurato a 412x915): cio' che si vede passa da [-0,76 · 1] a [-0,88 · 0,61]; dentro questa fascia porta ed eroe restano visibili prima e dopo */
+              T=Math.max((x1-x0)/(2*0.86*as),(y1-y0)/1.25,t0/2.2)/* [seconda stesura] se la regia lascia fuori un palo, l'eroe o il pallone (misurato: 11 fotogrammi su 14 nel tiro da vicino) si ricentra e, se serve, si allarga fino a 1,4 volte: vale piu' vedere tutto che stare stretti */;const cy=(y0+y1)/2+0.075*T,cx=(x0+x1)/2;
+              Z7.c.set(cx,cy,-1).applyMatrix4(camera.matrixWorld);camera.lookAt(Z7.c);}
+            if(ok&&T>0){const r=clamp(t0/T,0.7,2.2),k=Math.max(clamp((r-1)/0.12,0,1),clamp((fu-0.9)/0.1,0,1));Z7.q.copy(Z7.q0).invert().multiply(camera.quaternion);
+              const e=Z7.r?Math.min(1,aDt/(fu>1?0.05:0.12)):1;Z7.d.slerp(Z7.q,e);Z7.r=Z7.r?Z7.r+(r-Z7.r)*e:r;Z7.k7=Z7.k7==null?k:Z7.k7+(k-Z7.k7)*e;}
+            camera.quaternion.copy(Z7.q0);camera.updateMatrixWorld(true);}
+          const w7=Z7.w*Z7.w*(3-2*Z7.w)*(Z7.k7||0);S7._w1703=w7;
+          if(w7>0.002&&Z7.r){const t1=Math.tan(camera.fov*Math.PI/360),m=1+(1/Z7.r-1)*w7;Z7.q.identity().slerp(Z7.d,w7);camera.quaternion.multiply(Z7.q);
+            camera.fov=Math.atan(t1*m)*360/Math.PI;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);S7._sh948=(S7._sh948||1)*m;
+            if(w7>0.1){S7._hm1700=1;heroMark.visible=false;}}}
+        /* TESTIMONE (solo collaudo, entrambi i bracci): per fotogramma del volo, porta larga quanto (quota del quadro), eroe/pallone/porta dentro, freccia */
+        if(typeof window!=='undefined'&&_CPM_TEST&&window.__CPM_G1703W&&_tiro&&ballArcActive&&ballArcT>0){const W=window.__CPM_G1703W;if(W.length<4000){camera.updateMatrixWorld(true);
+          const V=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return [v.x,v.y,v.z<1&&Math.abs(v.x)<=1&&Math.abs(v.y)<=1];};
+          const A=V(48.6,1.2,3.66),B=V(48.6,1.2,-3.66),h0=V(hero.position.x,0.05,hero.position.z),h1=V(hero.position.x,1.85,hero.position.z),b=V(ball.position.x,ball.position.y,ball.position.z);
+          W.push({k:_k7,t:+(+ballArcT).toFixed(2),d:+(+ballArcDur).toFixed(2),porta:+(Math.abs(A[0]-B[0])/2).toFixed(3),eroe:+(Math.abs(h1[1]-h0[1])/2).toFixed(3),pd:A[2]&&B[2]?1:0,ed:h0[2]&&h1[2]?1:0,ey:+h0[1].toFixed(2),bd:b[2]?1:0,w:+(S7._w1703||0).toFixed(2),fov:+camera.fov.toFixed(1),fr:heroMark.visible?1:0});}}
+      }catch(_e1703){}}
       /* [giro 1700 PO-1927, rosso __CPM_NO_G1700, guardiano primo-piano-1700] L'EROE CHE ESULTA IN PRIMO PIANO, DI FRONTE, DAL BASSO.
          Antonio 23/12: «la grafica degli highlights eroe deve essere bella spinta, devono dire WOW». MISURATO (film-1700, orologio della pagina
          a 30 fps, 412 px, corpi accesi, gol normale di notte): fra il gol e lo stacco l'eroe restava alto un quinto del quadro, di schiena, sopra
@@ -19597,7 +19631,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
          sopra i giocatori, SOLO nelle fasi hl_* e solo per chi sta entro 18u dal pallone (piu' l'eroe, in oro): in cronaca e nel
          resto del campo nessuna scritta, per non affollare il quadro. Sprite in scena (non figli della mesh procedurale, che col
          CH38 e' nascosta), creati una volta al primo highlight. Rosso __CPM_NO_NOMI51 = nessuna targhetta. Testimone __CPM_NOMI51. */
-      try{const _R51=sr.current,_ph51=String((propsRef.current&&propsRef.current.matchPhase)||''),_on51=/^hl_/.test(_ph51)&&!sr.current._on1700/* [giro 1700] nel primo piano dell'esultanza niente targhette */&&!(typeof window!=='undefined'&&window.__CPM_NO_NOMI51);
+      try{const _R51=sr.current,_ph51=String((propsRef.current&&propsRef.current.matchPhase)||''),_on51=/^hl_/.test(_ph51)&&!sr.current._on1700/* [giro 1700] nel primo piano dell'esultanza niente targhette */&&!(sr.current._w1703>0.1)/* [giro 1703] ne' sulla porta mentre il tiro vola */&&!(typeof window!=='undefined'&&window.__CPM_NO_NOMI51);
         if(_on51&&!_R51._tag51){_R51._tag51=[];const _mk51=(m,gold)=>{const nm=String(m._name||'').toUpperCase().slice(0,14);if(!nm&&!m._num)return;
             const c=document.createElement('canvas');c.width=256;c.height=48;const x=c.getContext('2d');x.font='bold 26px Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';
             const tx=(m._num?m._num+' ':'')+nm,w=Math.min(250,x.measureText(tx).width+20);x.fillStyle='rgba(7,9,16,0.62)';

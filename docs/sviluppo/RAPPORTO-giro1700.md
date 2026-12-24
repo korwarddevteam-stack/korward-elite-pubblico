@@ -15,3 +15,8 @@ Il fotogramma disegnato mira all'eroe; freccia e targhette spente nel primo pian
 
 **Guardiano** `npm run primo-piano-1700` (verde + rosso, 3 minuti). **Sonda** `film-1700.mjs` (uso in testa al file).
 Nessun oggetto o passata di disegno in piu': costo grafico invariato. La resa sul telefono vero non e' misurabile dal banco.
+
+**Aggiunta (24/12)**: nell'abbraccio la camera gira solo quando l'eroe e' fermo e la dissolvenza entra 0,2 s prima.
+Dichiarato: `esultanza-656` ha rossa la voce «nessuno davanti all'eroe» (quota media 0,05 contro 0,03): un compagno del coro passa davanti per 0,3 s.
+Lo stesso controllo con `__CPM_NO_G1700` acceso da' 0,07-0,075: era rosso gia' prima e qui migliora. `abbraccio-2112` su questo banco e' rosso anche col
+giro spento; non provato sulla base intatta. `freccia-1276` e `ginocchia-1406` non conclusi qui (oltre il tempo): li giudica il treno.
