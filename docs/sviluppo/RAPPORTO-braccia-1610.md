@@ -491,3 +491,9 @@ Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' s
 - Misura: pendenza da 0,20-0,22 a -0,02; orlo medio dall'asse della coscia da 9,4 a 7,8 cm; mani a 2 mm dal pantaloncino.
 - Guardiano `npm run lettino-2156` (verde + rosso, infermeria e fisio). Verdi: infermeria-1018, 1029, 1183, 1753, seduto-1710, infermiera-1049.
 - Foto: `docs/sviluppo/lettino-2156-prima-dopo.jpg`.
+
+## Giro 2157 · PO-2384 — Festa col secchio: il pugno scende prima
+- Visto: mentre il compagno alza il secchio, il braccio sinistro alzato dell'eroe gli finiva fra le braccia.
+- Misura: spazio minimo fra le braccia dei due 7 cm e mano a 29 cm dal centro del secchio (cioe' sul bordo); ora 17 cm e 53 cm.
+- Correzione (src/16, `gav887Prima`): un secondo prima che il secchio salga l'eroe abbassa le braccia. Provate altre tre pose (applausi, braccia che ondeggiano): 1-6 cm. Rosso `__CPM_NO_G2157`.
+- Guardiano `npm run secchio-pugno-2157`. Verdi: pugno-2021, gavettone-895, 930, 931, festa-composta.

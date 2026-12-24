@@ -9861,6 +9861,9 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         if(Q.testaPrima==null&&s>=TT.acqua-0.1)Q.testaPrima=+hy.toFixed(3);
         if(Q.reazT==null&&(G.gav.sullaTesta>0||s>=TT.acqua+0.45)){Q.reazT=s;
           if(!F.marcEroe&&S.eroe&&clipDi('rohr-pointing-up-cheering')){suona(S.eroe,'rohr-pointing-up-cheering',{vel:1,sfuma:0.3});Q.eroeIndica=true;}}/* il compagno bagnato: tu indichi e fai festa */
+        /* [giro 2157 · PO-2384] QUANDO IL SECCHIO SI ALZA IL FESTEGGIATO HA GIA' ABBASSATO IL PUGNO. Il pugno al cielo e' il sinistro e chi porta il secchio sta dietro a sinistra:
+           secchio e braccia salivano dentro il braccio alzato. Un secondo prima abbassa le braccia (idle: 17 cm liberi fra le braccia dei due per tutta la salita; applaudendo il gomito restava a 5-6 cm) e non si accorge di nulla. Rosso __CPM_NO_G2157. */
+        if(!Q.giu2157&&Q.reazT==null&&s>=GAV887.su0-1.05&&clipDi('idle')&&!(typeof window!=='undefined'&&window.__CPM_NO_G2157)){Q.giu2157=+s.toFixed(2);suona(m,'idle',{t:0.3,vel:1,sfuma:0.45});}
         if(Q.reazT!=null&&Q.reazClip==null&&s>=Q.reazT+0.5&&clipDi(GAV887.gira)){suona(m,GAV887.gira,{vel:1.1,sfuma:0.3,una:true});Q.reazClip=GAV887.gira;Q.giraT=+s.toFixed(2);}/* poi si gira a vedere chi e' stato */
         if(Q.reazT!=null){const t=s-Q.reazT,k=sm882(t/0.12)*(1-sm882((t-0.55)/0.35));
           /* [giro 902 · PO-1113] la reazione (incassa 0,32·k, brivido 0,08·k·sin) e' legge del tempo di reazione e la finestra dura ~0,45 s: un vuoto fra due fotogrammi non deve perderne il picco. Passo 0,01 s, solo se il vuoto supera 0,05 s; Q.reazGap902 = vuoto massimo (la causa) */
