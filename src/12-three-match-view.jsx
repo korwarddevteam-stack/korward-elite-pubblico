@@ -13259,22 +13259,23 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               /* [giro 1598 PO-1825, rosso __CPM_NO_G1598] CHI TI ANTICIPA NON TI PASSA ATTRAVERSO. Misurato (banco gi47 «Filtrante» fallito, esito
                  intercept, corpi accesi, notte): il difensore che intercetta il passaggio raccoglie il pallone 4 u davanti all'eroe e lo conduce
                  verso la sua meta' campo, cioe' proprio dove sta l'eroe che ha appena passato: gli passava a 0,55 u col pallone a 0,15 u dai suoi
-                 piedi, corpo dentro corpo. Ora, finche' conduce, aggira l'eroe che ha davanti (entro 7 u lungo la corsa e 1,9 u di lato) passandogli a 1,9 u dal lato
+                 piedi, corpo dentro corpo. Ora, finche' conduce, aggira l'eroe che ha davanti (entro 8 u lungo la corsa e 3,2 u di lato) puntando un punto 3 u a lato di lui dal lato
                  scelto una volta sola, come l'eroe vincitore del giro 291 aggira il battuto; il verso di base e la strada di 8 u restano quelli di prima. */
               if(!_q.f&&hero&&!(typeof window!=='undefined'&&window.__CPM_NO_G1598)){
                 if(_q.bx==null){_q.bx=_q.vx;_q.bz=_q.vz;}
                 const _ex98=hero.position.x-_pc415.position.x,_ez98=hero.position.z-_pc415.position.z;
                 const _al98=_ex98*_q.bx+_ez98*_q.bz,_lt98=_ex98*(-_q.bz)+_ez98*_q.bx;
                 let _nx98=_q.bx,_nz98=_q.bz;
-                if(_al98>-0.3&&_al98<7&&Math.abs(_lt98)<2.8){if(!_q.sd98)_q.sd98=Math.abs(_lt98)>0.3?(_lt98>0?-1:1):(_pc415.position.z>=0?-1:1);
-                  /* punta un punto 1,9 u a lato dell'eroe: lo supera largo quanto un uomo, poi torna al verso di prima */
-                  const _qx98=_ex98+(-_q.bz)*_q.sd98*2.4,_qz98=_ez98+_q.bx*_q.sd98*2.4,_ql98=Math.hypot(_qx98,_qz98)||1;_nx98=_qx98/_ql98;_nz98=_qz98/_ql98;}
+                _q.aq98=null;if(_al98>-0.3&&_al98<8&&Math.abs(_lt98)<3.2){if(!_q.sd98)_q.sd98=Math.abs(_lt98)>0.3?(_lt98>0?-1:1):(_pc415.position.z>=0?-1:1);
+                  /* punta un punto 3 u a lato dell'eroe: lo supera largo quanto un uomo, poi torna al verso di prima */
+                  const _qx98=_ex98+(-_q.bz)*_q.sd98*3,_qz98=_ez98+_q.bx*_q.sd98*3,_ql98=Math.hypot(_qx98,_qz98)||1;_nx98=_qx98/_ql98;_nz98=_qz98/_ql98;if(_al98>0.6)_q.aq98={x:_pc415.position.x+_qx98,z:_pc415.position.z+_qz98};}
                 const _k98=Math.min(1,aDt*5);let _ax98=_q.vx+(_nx98-_q.vx)*_k98,_az98=_q.vz+(_nz98-_q.vz)*_k98;const _a98=Math.hypot(_ax98,_az98);
                 if(_a98>0.05){_q.vx=_ax98/_a98;_q.vz=_az98/_a98;}else{_q.vx=_nx98;_q.vz=_nz98;}
                 if(_CPM_TEST||_SIT_TEST||(typeof window!=='undefined'&&window.__CPM_REC)){try{const _W98=(window.__CPM_G1598=window.__CPM_G1598||{});const _e98=(_W98[String(_q.k)]=_W98[String(_q.k)]||{min:99,sd:0});const _d98=Math.hypot(_ex98,_ez98);if(_d98<_e98.min)_e98.min=+_d98.toFixed(2);_e98.sd=_q.sd98||0;}catch(_e){}}}
               const _run=Math.hypot(_pc415.position.x-_q.p0x,_pc415.position.z-_q.p0z);
               if(!_q.f&&(_run>=8||_q.t>3.5)){_q.f=1;_q.fx=_pc415.position.x;_q.fz=_pc415.position.z;}
-              const _tx=_q.f?_q.fx:clamp(_pc415.position.x+_q.vx*3,-47,47),_tz=_q.f?_q.fz:clamp(_pc415.position.z+_q.vz*3,-31,31);
+              let _tx=_q.f?_q.fx:clamp(_pc415.position.x+_q.vx*3,-47,47),_tz=_q.f?_q.fz:clamp(_pc415.position.z+_q.vz*3,-31,31);
+              if(!_q.f&&_q.aq98){_tx=clamp(_q.aq98.x,-47,47);_tz=clamp(_q.aq98.z,-31,31);}/* [giro 1598] finche' l'eroe e' davanti il corpo corre al punto a lato di lui, non 3 u avanti: la corsa di prima non lo trascina piu' addosso */
               if(!_q.f)animOne(_pc415,_tx,_tz,aDt,ak,_tx,_tz);
               {const _o=Math.hypot(_q.ox,_q.oz);if(_o>1e-4){const _k=Math.max(0,_o-6*aDt)/_o;_q.ox*=_k;_q.oz*=_k;}}
               ball.position.x=_pc415.position.x+_q.vx*0.6+_q.ox;ball.position.z=_pc415.position.z+_q.vz*0.6+_q.oz;

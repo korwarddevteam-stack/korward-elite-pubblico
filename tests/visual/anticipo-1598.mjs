@@ -3,7 +3,7 @@
 // Il difensore che intercetta raccoglie il pallone davanti all'eroe e lo conduce verso la sua meta' campo:
 // prima della correzione gli passava a ~0,55 u (centro-centro) col pallone fra i piedi dell'eroe.
 // Misura: distanza minima eroe <-> portatore avversario (giocatore di campo entro 1,6 u dal pallone) nell'esito.
-// Verde: >= 1,2 u e testimone __CPM_G1598 presente. Rosso (__CPM_NO_G1598): <= 0,9 u.
+// Verde: >= 1,6 u e testimone __CPM_G1598 presente. Rosso (__CPM_NO_G1598): <= 0,9 u.
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
@@ -28,8 +28,8 @@ async function braccio(rosso) {
 }
 const V = await braccio(false), R = await braccio(true);
 srv.close(); await b.close();
-const okV = V.key === 'intercept' && V.n >= 5 && V.min >= 1.2 && V.g && Object.keys(V.g).length > 0;
+const okV = V.key === 'intercept' && V.n >= 5 && V.min >= 1.6 && V.g && Object.keys(V.g).length > 0;
 const okR = R.key === 'intercept' && R.n >= 5 && R.min <= 0.9;
-console.log(`verde: esito ${V.key}, campioni col portatore ${V.n}, distanza minima eroe-portatore ${V.min} u (>= 1,2), testimone ${V.g ? 'si' : 'no'} -> ${okV ? 'OK' : 'ROSSO'}`);
+console.log(`verde: esito ${V.key}, campioni col portatore ${V.n}, distanza minima eroe-portatore ${V.min} u (>= 1,6), testimone ${V.g ? 'si' : 'no'} -> ${okV ? 'OK' : 'ROSSO'}`);
 console.log(`rosso __CPM_NO_G1598: esito ${R.key}, campioni ${R.n}, distanza minima ${R.min} u (<= 0,9) -> ${okR ? 'OK' : 'NON SEPARA'}`);
 console.log(okV && okR ? 'anticipo-1598: VERDE' : 'anticipo-1598: ROSSO'); process.exit(okV && okR ? 0 : 1);
