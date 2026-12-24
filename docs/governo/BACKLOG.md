@@ -450,6 +450,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2215 | 24/12 | giro 1988: maxischermo con stemmi e colori | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1988.md |
 | PO-2216 | 24/12 | giro 1989: gol di compagni e avversari con la stessa linguetta | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1989.md |
 | PO-2222 | 24/12 | giro 1995: il compagno che segna non ripete il salto di vittoria | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1995.md |
+| PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 
 ## Idee da riprendere (1)
 
