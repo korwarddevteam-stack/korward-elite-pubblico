@@ -255,7 +255,7 @@ if(_CPM_TEST&&typeof window!=="undefined"){window.journalistIsFemale=journalistI
    Lo sponsor non esiste nei dati del gioco: si inventa, deterministico sull'id del club (stesso club =
    stesso sponsor per sempre, nessun campo nuovo nel salvataggio) e con nomi di fantasia — il gate del
    copyright (`node tools/audit-copyright.mjs`) deve restare a zero. */
-const _SPONSOR947=["Marelluce","Vesta Assicura","Caff\u00e8 Orvino","Banca Pontebianco","Terranova Energia",
+const _SPONSOR947=["Marelluce","Portolargo Assicura"/* [giro 1971] era «Vesta Assicura»: Vesta e' un assicuratore vero (Norvegia, TrygVesta) */,"Caff\u00e8 Orvino","Banca Pontebianco","Terranova Energia",
   "Selvamare","Ferrogrigio","Lampara Mobile","Cordamarina","Nivalis","Ottobrenove","Vetrarossa"];
 function sponsorDi947(club){try{const k=String((club&&(club.id||club.n))||"x");
   let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;

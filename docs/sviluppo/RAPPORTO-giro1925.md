@@ -100,3 +100,15 @@ Scelta del coordinatore (24/12 11:08, reversibile, la comunica lui ad Antonio). 
   Aurea Sportswear, Vela Group, Caffè Milleluci, Vortex Boots, Falco Nove. Fuori ambito ma da guardare: «LUNACOLA» (bibita «…cola»)
   e «Vesta Assicura» (src/16, esisteva una Vesta Insurance).
 - `sponsor-1925` parte H (verde e rosso). Verdi: audit-copyright, save-compat, test:logic, career-critical, salvataggi-1516, cartelloni-1674.
+
+# Giro 1971 / PO-2198 — Nomi verificati sul web
+
+Richiesta del coordinatore (24/12 11:19): verificare con una ricerca LUNACOLA, Vesta Assicura e i nomi nuovi del giro 1970.
+- «Vesta Assicura» → «Portolargo Assicura» (src/16 `_SPONSOR947`): Vesta e' un assicuratore vero (Vesta Forsikring AS, poi TrygVesta,
+  snl.no/Vesta_Forsikring_AS). Nome derivato dall'id del club, non salvato: nessuna migrazione.
+- «Lumera Worldwide» → «Orizzalba Worldwide»: LUMERA e' un marchio registrato (Lumera Displays Inc., Lumera Corporation, trademarks.justia.com).
+- «TESSELLA» → «VIVISCHERMO»: Tessella era una societa' di software (Regno Unito). `MARCHI_RINOMINATI1970` porta anche i nomi intermedi.
+- «Focolare Assicura» scartato prima del commit (risultati di agenzie assicurative col termine «focolare»).
+- Lasciati: LUNACOLA (nessuna bibita con quel nome trovata), Crinale Sport, LESTOVIA, ROSAVENTO, Banca Vallaurea, Ventara Energia, Orizzalba,
+  Vivischermo, Portolargo (nessun risultato). Una ricerca senza risultati non prova che il nome non esista: riduce il rischio.
+- Verdi: sponsor-1925 (parte H col nuovo elenco), save-compat, audit-copyright, sala-1360, cartelloni-1674.

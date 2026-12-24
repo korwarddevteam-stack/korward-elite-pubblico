@@ -216,7 +216,7 @@ function beniRighe759(p){const b=(p&&p.beni24)||[],C=beniCatalogo759(),own=funct
 function beneComprabile759(p,d){const b=(p&&p.beni24)||[];return !!d&&b.indexOf(d.k)<0&&(!d.req||b.indexOf(d.req)>=0)&&((p&&p.bankBalance)||0)>=d.c;}
 function beniMorale24(p){if(typeof window!=="undefined"&&window.__CPM_NO_BENI24)return 0;const b=(p&&p.beni24)||[];return BENI24.reduce(function(a,d){return a+(b.indexOf(d.k)>=0?d.mor:0);},0);}
   const _SPON_TIERS=[
-  {k:"globale",min:86,e:"🌍",n:"testimonial globale",brands:["Aurea Sportswear","Lumera Worldwide","Vela Group"],wk:8000},
+  {k:"globale",min:86,e:"🌍",n:"testimonial globale",brands:["Aurea Sportswear","Orizzalba Worldwide","Vela Group"],wk:8000},
   {k:"nazionale",min:72,e:"📺",n:"spot nazionale",brands:["Banca Vallaurea","Caffè Milleluci","Ventara Energia"],wk:3000},
   {k:"tecnico",min:55,e:"👟",n:"sponsor tecnico (scarpe)",brands:["Vortex Boots","Falco Nove","Crinale Sport"],wk:1200},
   {k:"locale",min:35,e:"🏪",n:"sponsor locale",brands:["Concessionaria Del Corso","Panificio La Torre","Ottica Vidale"],wk:400},
