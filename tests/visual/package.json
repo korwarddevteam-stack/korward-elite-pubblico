@@ -1789,6 +1789,7 @@
     "patto-1934": "node patto-1934.mjs && node patto-1934.mjs --rosso",
     "rinnovo-1933": "node rinnovo-1933.mjs && node rinnovo-1933.mjs --rosso",
     "settimanale-1932": "node settimanale-1932.mjs && node settimanale-1932.mjs --rosso",
+    "ripresa-2067": "node ripresa-2067.mjs && node ripresa-2067.mjs --rosso",
     "barra-1939": "node barra-1939.mjs && node barra-1939.mjs --rosso",
     "sparito-1938": "node sparito-1938.mjs && node sparito-1938.mjs --rosso",
     "avviso-1937": "node avviso-1937.mjs && node avviso-1937.mjs --rosso",
