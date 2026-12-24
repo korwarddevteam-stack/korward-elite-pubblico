@@ -2653,13 +2653,37 @@ function _v2089(){return _v478()&&_v488()&&!(typeof window!=='undefined'&&window
 function _tempia2089(R,B,x,y,az,py,cop){const S=TESTE470,z=_ss470(34,42,az)*_ss470(S.EY-0.034,S.EY-0.014,py);if(z<=0)return 1;
   const d=x-B.c0,e=B.l[d<0?0:1][Math.min(R.L-1,Math.max(0,Math.round(y)))];
   return 1-z*_ss470(e-B.m,e,Math.abs(d))*(1-_ss470(0.15,0.5,cop));}
+/* [giro 2158 · PO-2385 «migliora tutti i dettagli 3D»] ALLA TEMPIA UN'ATTACCATURA SOLA. Fra i capelli letti dal ritratto (davanti, fino a ~45 gradi) e la linea dei lati
+   restavano ciuffi staccati e insenature di pelle, soprattutto su chi li porta tirati indietro. Per ogni lato e ogni direzione si cerca la quota che separa meglio i
+   capelli (sopra) dalla pelle (sotto), la si liscia lungo la tempia, e la copertura si rifa' da quella linea. Ritorna quanto e' cambiato (li' il ritratto cede). Rosso window.__CPM_NO_G2158. */
+function _g2158(){return _v2089()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2158);}
+function* _tempia2158(M,cop,Y){const S=TESTE470,A=S.atl,L=A.lista,NA=32,NP=60,A0=16,DA=2,P0=S.EY-0.01,DP=0.0025,som=[0,1].map(()=>new Float32Array(NA*NP)),num=[0,1].map(()=>new Float32Array(NA*NP)),D=new Float32Array(cop.length),R=M.cls==='R',Q=M.R,P=Q.pe,V=[0,1,2].map(k=>Q.ca[k]-P[k]),VV=V[0]*V[0]+V[1]*V[1]+V[2]*V[2],netto=!R&&VV>3600,t3=[0,0,0];
+  /* quanto il ritratto in quel punto somiglia ai capelli (1) o alla pelle (0): un riflesso sulla fronte veniva letto come capelli (figurine 60 e 356) */
+  const simile=i=>{const q=Q.px(A.pos[i*3],A.pos[i*3+1],A.pos[i*3+2]),x=M.mx(A.pos[i*3],A.pos[i*3+1],A.pos[i*3+2],q);if(x<0)return -1;Q.col(x,q[1],t3);return ((t3[0]-P[0])*V[0]+(t3[1]-P[1])*V[1]+(t3[2]-P[2])*V[2])/VV;};
+  const dove=i=>{const dx=A.pos[i*3]-S.CX,dy=A.pos[i*3+1]-S.CY,dz=A.pos[i*3+2]-S.CZ;return [dx>0?1:0,Math.atan2(Math.abs(dx),dz)*180/Math.PI,dy/(Math.hypot(dx,dy,dz)||1)];};
+  /* pelle in ombra: su un lato della fronte la luce di studio lascia la pelle a meta' strada verso i capelli (0,7 sulla 356): si misura sopra il sopracciglio, lato per lato, e la soglia parte da li' */
+  const om=[0,0],Z=[];if(netto){const v=[[],[]];for(let a=0;a<L.length;a++){if((a&Y)===0)yield 0;const i=L[a],py=A.pos[i*3+1];if(py<S.YSOPR+0.008||py>S.YSOPR+0.024)continue;const [s,az]=dove(i);if(az<18||az>44)continue;const m=simile(i);if(m!==-1)v[s].push(m);}for(let s=0;s<2;s++)if(v[s].length>40){const w=Float32Array.from(v[s]).sort();om[s]=Math.min(0.62,Math.max(0,w[Math.floor(w.length*0.3)]));}}
+  for(let a=0;a<L.length;a++){if((a&Y)===0)yield 0;const i=L[a],py=A.pos[i*3+1];if(py<P0||A.or[i]>0.1)continue;const [s,az,uy]=dove(i);if(uy>0.95)continue;const x=Math.floor((az-A0)/DA),y=Math.floor((py-P0)/DP);if(x<0||x>=NA||y<0||y>=NP)continue;let c0=cop[i];if(netto&&c0>0.05&&az<54){const m=simile(i);if(m!==-1)c0*=_ss470(om[s]+0.12,om[s]+0.40,m);}som[s][y*NA+x]+=c0;num[s][y*NA+x]++;}
+  const linea=[0,1].map(s=>{const h=new Float32Array(NA),ok=new Uint8Array(NA);for(let x=0;x<NA;x++){let tot=0,n=0;const c=[];for(let y=0;y<NP;y++){const k=y*NA+x;if(num[s][k]){const v=som[s][k]/num[s][k];c.push([y,v]);tot+=1-v;n++;}}if(n<12)continue;let er=tot,best=tot,q=c[0][0],pieno=n-tot;for(const [y,v] of c){er+=2*v-1;if(er<best){best=er;q=y+1;}}if(pieno<4||q>c[c.length-1][0]-2)continue;h[x]=P0+q*DP;ok[x]=1;}
+    let buoni=0;for(let x=0;x<NA;x++)buoni+=ok[x];if(buoni<NA*0.6)return null;for(let x=0;x<NA;x++)if(!ok[x]){let a=x,b=x;while(a>=0&&!ok[a])a--;while(b<NA&&!ok[b])b++;h[x]=a<0?h[b]:b>=NA?h[a]:h[a]+(h[b]-h[a])*(x-a)/(b-a);}
+    let t=h.slice();for(let x=0;x<NA;x++){const v=[];for(let k=-3;k<=3;k++)v.push(h[Math.min(NA-1,Math.max(0,x+k))]);v.sort((p,q)=>p-q);t[x]=v[3];}for(let g=0;g<4;g++){const u=t.slice();for(let x=0;x<NA;x++)t[x]=(u[Math.max(0,x-1)]+2*u[x]+u[Math.min(NA-1,x+1)])/4;}return t;});
+  M.linea2158=linea;
+  for(let a=0;a<L.length;a++){if((a&Y)===0)yield 0;const i=L[a],py=A.pos[i*3+1];if(py<P0||A.or[i]>0.3)continue;const [s,az,uy]=dove(i),h=linea[s];if(!h||az<12||az>76)continue;Z.push(i);const f=Math.min(NA-1.001,Math.max(0,(az-A0)/DA-0.5)),j=f|0,q=h[j]+(h[j+1]-h[j])*(f-j),e=py-q+(_n470(A.pos[i*3]*420,py*70,A.pos[i*3+2]*420)-0.5)*0.005;
+    const k=_ss470(24,36,az)*(1-_ss470(66,76,az))*(1-_ss470(R?0.64:0.88,R?0.72:0.96,uy))*/* rasati: la cima coperta resta quella del giro 2112 */_ss470(P0,P0+0.012,py)*(1-_ss470(0.05,0.3,A.or[i])),n=(R?M.dens:1)*_ss470(R?-0.009:-0.0035,R?0.009:0.0035,e),v=cop[i]+(n-cop[i])*k;D[i]=Math.min(1,Math.abs(v-cop[i])*1.6);cop[i]=v;
+    /* chioma segnata dove il ritratto mostra pelle: restava coperta dal ritratto e, tolto quello, usciva come una macchia sopra il sopracciglio (figurine 703 e 60) */
+    if(netto&&az<60&&cop[i]>0.02&&e<-0.005){const m=simile(i);if(m!==-1)cop[i]*=1-_ss470(12,18,az)*Math.max((1-_ss470(-0.012,-0.005,e))*(1-_ss470(om[s]+0.18,om[s]+0.42,m)),1-_ss470(-0.018,-0.010,e));}
+    if(netto&&cop[i]<0.5&&az<60&&py>S.YSOPR){const m=simile(i);if(m>om[s]+0.15)D[i]=Math.max(D[i],_ss470(om[s]+0.15,om[s]+0.40,m)*Math.max(_ss470(24,32,az),_ss470(12,18,az)*(1-_ss470(-0.014,-0.007,e)))*_ss470(S.YSOPR+0.002,S.YSOPR+0.008,py)*(1-2*cop[i]));}/* ciuffi del ritratto rimasti fuori dalla chioma */}
+  /* il ciuffo tolto lasciava il suo contorno sul ritratto: il cambio si allarga di 6 texel, a scalare */
+  const N=S.S;for(let g=0;g<6;g++){yield 0;const T=D.slice();for(const i of Z){let m=D[i];if(m>0.9)continue;for(const j of [i-1,i+1,i-N,i+N])if(j>=0&&j<D.length&&D[j]-0.10>m)m=D[j]-0.10;T[i]=m;}D.set(T);}
+  return D;}
 function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessione ogni 256 texel: un blocco di 1.024 durava fino a 84 ms col telefono simulato */const S=TESTE470,A=S.atl,N=S.S,R=M.R,L=A.lista,pe=R.pe,ca=(_g2112()&&M.cls==='R'&&R.lim)?_ricrescita2112(R.ca,R.pe,(M.cimaC||0)<0.5):R.ca,rif=S.RIF,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d'),O=g.createImageData(N,N),o=O.data,tmp=[0,0,0];
   const v2111=_g2111(),r2112=_g2112()&&M.cls==='R'&&!!R.lim,v2089=R.lim&&R.cap&&_v2089()?_bordo2089(R):null,cop=new Float32Array(N*N),wfr=new Float32Array(N*N),nzE=new Float32Array(N*N);
   /* peso del ritratto di fronte nel texel i, e punto (spostato dalla chioma) da cui si campiona */
   const NB=56,Y0=1.50,DY=0.004,fc=[new Float32Array(NB*4),new Float32Array(NB*4)];
   const dati=new Float32Array(N*N*2);/* coordinate del ritratto per texel */
-  let dentro=null;
+  let dentro=null,d2158=null;/* [giro 2158] */
   if(R.lim){for(let a=0;a<L.length;a++){if((a&Y502)===0)yield 0;const i=L[a],py=A.pos[i*3+1];if(py>=1.47)cop[i]=M.cop(A.pos[i*3],py,A.pos[i*3+2],A.sc[i],A.or[i]);}
+    if(v2089&&_g2158()){yield 'L2158';d2158=yield* _tempia2158(M,cop,Y502);}
     /* «dentro»: la copertura mediata su ~12 mm (media a scatola pesata sui soli texel coperti, due passate) → 0 sul bordo, 1 all'interno */
     yield 'L1795';let num=new Float32Array(N*N),den=new Float32Array(N*N);for(let a=0;a<L.length;a++){if((a&Y502)===0)yield 0;const i=L[a];num[i]=cop[i]*Math.min(1,A.sc[i]*4);den[i]=1;}
     const rr=Math.round(N*9/512),pas=(src)=>{const t=new Float32Array(N*N),o2=new Float32Array(N*N);for(let y=0;y<N;y++){let sm=0;const b0=y*N;for(let x=0;x<rr;x++)sm+=src[b0+x];for(let x=0;x<N;x++){if(x+rr<N)sm+=src[b0+x+rr];if(x-rr-1>=0)sm-=src[b0+x-rr-1];t[b0+x]=sm;}}
@@ -2686,6 +2710,7 @@ function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessi
       if(_v488()&&py<S.MY-0.012)w*=_ss470(0.10,0.34,nz);}
     else w=_ss470(0.30+0.14*ks,0.62+0.14*ks,nze)*_ss470(0.62,0.97,R.camp(R.val,q[0],q[1]))*(1-Math.min(1,or*1.5))*_ss470(S.MENTO-0.004,S.MENTO+0.004,py)*(1-_ss470(0.060,0.066,Math.abs(dx))*(1-ks));
     if(v2089&&w>0.003&&c<0.5&&dz>0)w*=_tempia2089(R,v2089,q[0],q[1],Math.atan2(Math.abs(dx),dz)*180/Math.PI,py,c);
+    if(d2158&&d2158[i]>0.02)w*=1-d2158[i];
     wfr[i]=w;
     /* statistiche sul BORDO UTILE del ritratto (dove il peso vale circa meta'), per quota e per lato: colore visto li' */
     if(sc<0.3&&or<0.1&&nz>0.36&&nz<0.58&&Math.abs(dx)>0.036&&R.camp(R.val,q[0],q[1])>0.9){const b=Math.floor((py-Y0)/DY);if(b>=0&&b<NB){const F=fc[dx>0?1:0];R.col(q[0],q[1],tmp);F[b*4]+=tmp[0];F[b*4+1]+=tmp[1];F[b*4+2]+=tmp[2];F[b*4+3]+=1;}}}
@@ -3513,8 +3538,8 @@ function _apri502(poi){const D=_DB502;if(D.stato===2){poi(D.db);return;}if(D.sta
     rq.onsuccess=()=>chiudi(rq.result);rq.onerror=()=>chiudi(null);rq.onblocked=()=>chiudi(null);}catch(_e){chiudi(null);}}
 function _h502(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return (h>>>0).toString(36);}
 /* la firma: il testo delle funzioni che fanno la testa (cambiato il codice, cambia la chiave) + gli interruttori del banco */
-function _firma502(){const D=_DB502;if(D.firma)return D.firma;let t='';try{[_g2112,_cima2112,_ricrescita2112,_leggi470,_capelli474g,_grana502,_k502,_modello470,_cuoci470g,_pos502x,_neutro474,_forma491,_atlante470,_zona470,_zona474,_ciocche474,_flusso474,_fili474,_n470,_salda470,_tex502,_naso507,_att507,_k507,_lati507,_k667].forEach(f=>{t+=String(f);});}catch(_e){t+='?';}
-  const fl=[_v474(),_v478(),_v488(),_v491(),_v493(),_v496(),_v496x('C'),_v496x('R'),typeof _v502c==='function'?_v502c():'-',_v507(),_v589(),_v597(),_v624(),_v667(),_v685(),_v2089(),_g2111(),_g2112()/* [giro 2112] anche questi: due bracci nello stesso profilo si passavano le teste dal disco */].map(x=>x?1:0).join('');let x='';try{x=String(window.__CPM_X496||'')+'|'+String(window.__CPM_X493||'')+'|'+String(window.__CPM_X507||'')+'|'+JSON.stringify(window.__CPM_K507||null);}catch(_e){}
+function _firma502(){const D=_DB502;if(D.firma)return D.firma;let t='';try{[_g2158,_tempia2158,_g2112,_cima2112,_ricrescita2112,_leggi470,_capelli474g,_grana502,_k502,_modello470,_cuoci470g,_pos502x,_neutro474,_forma491,_atlante470,_zona470,_zona474,_ciocche474,_flusso474,_fili474,_n470,_salda470,_tex502,_naso507,_att507,_k507,_lati507,_k667].forEach(f=>{t+=String(f);});}catch(_e){t+='?';}
+  const fl=[_v474(),_v478(),_v488(),_v491(),_v493(),_v496(),_v496x('C'),_v496x('R'),typeof _v502c==='function'?_v502c():'-',_v507(),_v589(),_v597(),_v624(),_v667(),_v685(),_v2089(),_g2111(),_g2112(),_g2158()/* [giro 2112] anche questi: due bracci nello stesso profilo si passavano le teste dal disco */].map(x=>x?1:0).join('');let x='';try{x=String(window.__CPM_X496||'')+'|'+String(window.__CPM_X493||'')+'|'+String(window.__CPM_X507||'')+'|'+JSON.stringify(window.__CPM_K507||null);}catch(_e){}
   D.firma=_h502(t)+'.'+t.length.toString(36)+'.'+fl+'.'+_h502(x);return D.firma;}
 function _chiave502(n,riga,pelle){const S=TESTE470,k=n+'';let ex='';try{ex=JSON.stringify([riga,S.volti&&S.volti[k],S.visi&&S.visi[k],S.visi493&&S.visi493[k]]);}catch(_e){}return k+'|'+_firma502()+'|'+(pelle||'')+'|'+_h502(ex);}
 async function _zip502(parti){const tot=parti.reduce((s,a)=>s+a.byteLength,0),u=new Uint8Array(tot);let o=0;for(const a of parti){u.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),o);o+=a.byteLength;}
