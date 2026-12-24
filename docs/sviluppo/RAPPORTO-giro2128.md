@@ -18,7 +18,7 @@ Il cross respinto usa la stessa strada del tiro, con la direzione del cross al p
 - `cross-tocca-2128` (nuovo, riga `src/12` della mappa): verde, distanza al rimbalzo 0,29-0,51 u in 6 scene su 6; col rosso 0,24-4,94 u, tre scene oltre 1,4.
 - Scene in più, solo verde, : 17:0 0,20 · 46:0 0,20 · 42:1 0,34 · 63:2 0,13 · 72:2 0,11 u (versione precedente all'ultimo ritocco).
 - Vicini verdi: `mappa-unica`, `muro-1596`, `fasce-364`, `cross-murato-1287`, `difesa-343`, `esiti-241`, `test:logic`.
-- `murato-corpo-1855` ROSSO su gi9 (corpo 0,24 contro 0,27). Rifatto sei volte per parte: 3 rossi su 6 con il giro 2128, 2 su 6 con il giro 2128 spento. La scena gi9 e' instabile di suo e il giro non tocca i tiri: rosso non dovuto a questo giro, da stabilizzare.
+- `murato-corpo-1855` ROSSO su gi9 (corpo 0,24 contro 0,27). Rifatto: 3 rossi su 12 con il giro 2128, 2 su 6 con il giro spento. La scena gi9 e' instabile di suo e il giro non tocca i tiri: rosso non dovuto a questo giro, da stabilizzare.
 - Gate completo: PASS, impronta 00001505, 0 fallimenti.
 - **Video:** `/mnt/project-files/giri/giro2128/prima-dopo.mp4` (scene 16, 91 e 102).
 
