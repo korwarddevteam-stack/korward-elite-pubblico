@@ -1469,7 +1469,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
        risposta si applicano subito, come prima: chiudere la finestra non li annulla. Rosso __CPM_NO_IV24. */
     if(!(typeof window!=='undefined'&&window.__CPM_NO_IV24)&&interviewModal){
       const _m=interviewModal,_t0=_m.tot||{},_tot={m:(_t0.m||0)+(ef.m||0),p:(_t0.p||0)+(ef.p||0),t:(_t0.t||0)+(ef.t||0),f:(_t0.f||0)+(ef.f||0)};
-      if(_m.step!=="rilancio"){setInterviewModal({..._m,step:"rilancio",tone1:ans.tone,q0:_m.q,q:(_m.matchCtx==="presentazione"&&!(typeof window!=="undefined"&&window.__CPM_NO_PRES214))?rilPres214(ans.tone,(player.club&&player.club.id)||"c"):rilancio24(ans.tone,((_m.q&&_m.q.q)||"")+((typeof window!=='undefined'&&window.__CPM_NO_RIL12)?"":"|"+(player.season||1)+"|"+(player.week||1)),_m.esito222||(campionatoNonIniziato1024(player)?{nonIniziato:true}:null),_m.matchCtx==="weekly")/* [giro 1555] [giro 1024] [7.999.12 collaudo PO «seconda domanda sempre uguale»] il seme cambia a ogni partita */,tot:_tot});return;}
+      if(_m.step!=="rilancio"){setInterviewModal({..._m,step:"rilancio",tone1:ans.tone,q0:_m.q,q:(_m.matchCtx==="presentazione"&&!(typeof window!=="undefined"&&window.__CPM_NO_PRES214))?rilPres214(ans.tone,(player.club&&player.club.id)||"c"):rilancio24(ans.tone,((_m.q&&_m.q.q)||"")+((typeof window!=='undefined'&&window.__CPM_NO_RIL12)?"":"|"+(player.season||1)+"|"+(player.week||1)),_m.esito222||(campionatoNonIniziato1024(player)?{nonIniziato:true}:null),_m.matchCtx==="weekly",(player.log||[]).filter(x=>typeof x==="string"&&x.indexOf("🎙️ [")===0))/* [giro 1982] risposte recenti */ /* [giro 1555] [giro 1024] [7.999.12 collaudo PO «seconda domanda sempre uguale»] il seme cambia a ogni partita */,tot:_tot});return;}
       setInterviewModal({..._m,step:"esito",tone2:ans.tone,tot:_tot});return;
     }
     setInterviewFeedback({tone:ans.tone,label:toneLabel,ef});
@@ -6342,8 +6342,13 @@ const getThisWeekMatchday=()=>{
         for(const m of _cand){_r-=_w(m);if(_r<=0)return m;}
         return _cand[_cand.length-1];
       }catch(_e468){return pick(_smPool);}})();
-      const txt=moment.txt.replace(/\{nome\}/g,mate.name);
-      setPlayer(p=>({...p,weekLived:true,smLast:moment.id,smSeen:{...(p.smSeen||{}),[moment.id]:(((p.season||1)-1)*38+(p.week||1))}}));/* [7.468.0] la memoria si scrive DOVE la scelta e' stata fatta, in settimane vere (stesso asse del 7.463) */
+      /* [giro 1983 · PO-2210, coordinatore 24/12 «ripetizioni»] un compagno «Rivale Interno» ha un solo momento nello spogliatoio: la stessa
+         frase tornava a ogni uscita (3 carriere x 3 stagioni). Ora i momenti con varianti (`alt`) le alternano, una diversa dalla volta
+         prima (smVar1983, additivo). Scelte, effetti e probabilita' invariati. Rosso __CPM_NO_G1983. */
+      const _var1983=[moment.txt,...(Array.isArray(moment.alt)?moment.alt:[])];const _last1983=(player.smVar1983||{})[moment.id];
+      const _i1983=(typeof window!=="undefined"&&window.__CPM_NO_G1983)?0:(_last1983==null?0:((_last1983|0)+1)%_var1983.length);
+      const txt=_var1983[_i1983].replace(/\{nome\}/g,mate.name);
+      setPlayer(p=>({...p,weekLived:true,smLast:moment.id,smSeen:{...(p.smSeen||{}),[moment.id]:(((p.season||1)-1)*38+(p.week||1))},smVar1983:{...(p.smVar1983||{}),[moment.id]:_i1983}}));/* [7.468.0] la memoria si scrive DOVE la scelta e' stata fatta, in settimane vere (stesso asse del 7.463) */
       setTimeout(()=>setWeekLiveModal({event:{txt,e:mate.icon},changes:{},choices:moment.choices,isSpogliatoio:true,smId:moment.id/* [giro 173] l'id del momento: l'elenco «mister» lo legge */,teammate:{name:mate.name,icon:mate.icon,archetype:mate.archetype},coachMsg:_liveCoachMsg}),50);
       return;
     }

@@ -308,15 +308,15 @@ const SPOGLIATOIO_MOMENTS=[
     {txt:'«Lo so. Sono pronto.»',ef:{morale:7,coachTrust:3},bond:6},
     {txt:'«Ci penserò durante il riscaldamento.»',ef:{morale:2},bond:2},
   ]},
-  {id:"sm_mentor_advice",txt:'{nome} ti ferma in sala video: «Hai visto come si muove il loro terzino? Aspettalo così.»',archetype:"mentore",choices:[
+  {id:"sm_mentor_advice",txt:'{nome} ti ferma in sala video: «Hai visto come si muove il loro terzino? Aspettalo così.»',alt:['{nome} ti prende da parte dopo la rifinitura: «Quando il loro centrale sale, attacca lo spazio alle sue spalle.»','{nome} ti mostra un video sul telefono: «Guarda dove si apre lo spazio quando il loro centrocampo si stringe.»'],/* [giro 1983] varianti dello stesso momento: si alternano, le scelte e gli effetti restano */archetype:"mentore",choices:[
     {txt:'«Ottima osservazione. Ci lavoro.»',ef:{form:5,coachTrust:4},bond:7},
     {txt:'«Ci penso io, grazie.»',ef:{form:1},bond:1},
   ]},
-  {id:"sm_friend_joke",txt:'{nome} ti scrive alle 23: «Domani vinciamo. Ho sognato il tuo gol.»',archetype:"amico",choices:[
+  {id:"sm_friend_joke",txt:'{nome} ti scrive alle 23: «Domani vinciamo. Ho sognato il tuo gol.»',alt:['{nome} ti manda un vocale a mezzanotte: «Questa settimana tocca a te. Me lo sento.»','{nome} ti scrive tardi: «Ho già pronta l\'esultanza per il tuo gol.»'],/* [giro 1983] varianti dello stesso momento: si alternano, le scelte e gli effetti restano */archetype:"amico",choices:[
     {txt:'«Perfetto, ci conto sul serio.»',ef:{morale:9,fatigue:-4},bond:8},
     {txt:'«Dormi. Ci vediamo domani.»',ef:{morale:3},bond:3},
   ]},
-  {id:"sm_rival_tension",txt:'{nome} si allena un\'ora in più dopo la sessione. Ti fissa prima di andarsene.',archetype:"conflittuale",choices:[
+  {id:"sm_rival_tension",txt:'{nome} si allena un\'ora in più dopo la sessione. Ti fissa prima di andarsene.',alt:['{nome} resta in campo a tirare in porta quando gli altri sono già sotto la doccia. Ogni tanto si gira a guardarti.','A fine allenamento {nome} chiede al preparatore altri scatti. Lo dice ad alta voce, guardando verso di te.'],/* [giro 1983] varianti dello stesso momento: si alternano, le scelte e gli effetti restano */archetype:"conflittuale",choices:[
     {txt:'Resti anche tu. Mezzo giro extra.',ef:{form:7,fatigue:8},bond:5},
     {txt:'Sorridi e torni negli spogliatoi.',ef:{morale:3,fatigue:-4},bond:1},
   ]},
