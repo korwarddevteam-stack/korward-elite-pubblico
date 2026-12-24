@@ -105,6 +105,6 @@ Ho aggiunto a `misura-1887` il campo «ph», che porta la distanza fra l'osso de
 - testa-380 verde 6/6 e il suo braccio rosso boccia 6 scene. testa-vuoto-1886 verde.
 
 ## Visto e non fatto
-- In 3 scene su 6 (gi100, gi101, gi177) il pallone si stacca con la testa a 1,53 u, cioè prima che il salto della clip salga. La fase della frustata (giro 380) è tarata su un altro istante; non l'ho toccata.
+- (Ritirato.) Avevo scritto che in 3 scene su 6 il pallone si staccava prima del salto. Era lo strumento: il guardiano cercava il distacco come «passo del pallone oltre 0,25 u», e col pallone attaccato alla fronte quel passo lo fa anche il corpo che avanza. Ora il distacco è il fotogramma dopo il quale la distanza dalla testa cresce di oltre 0,3 u: in 6 scene su 6 il pallone parte con la testa a 1,73-1,79, cioè in cima al salto. Guardiano rifatto: verde e rosso come prima.
 - Nei cross gi50 un difensore avversario fa la clip di testa col pallone che cade a 1,2-1,9 u da lui. Non è un compagno e non l'ho toccato.
 - Gate PASS 14/14, fingerprint 00001505.
