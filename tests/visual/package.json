@@ -1444,6 +1444,8 @@
     "figlio-852": "node figlio-852.mjs",
     "figlio-857": "node figlio-857.mjs",
     "padre-860": "node padre-860.mjs",
+    "provino-1642": "node provino-1642.mjs",
+    "crea-1643": "node crea-1643.mjs",
     "provino-1641": "node provino-1641.mjs",
     "provini-915": "node provini-915.mjs",
     "offerte-924": "node offerte-924.mjs",
