@@ -69,3 +69,9 @@ grafiche (nessun sorteggio, nessuno stato del motore), li giudica il treno.
   pannello delle statistiche (`pannello918`) si nasconde mentre la grafica è a schermo (5 s) e poi torna. Foto dopo: tv-1986b-intervallo-dopo.png.
 - MISURATO (`intervallo-1986`, terzo braccio): verde doppi 0 (grafica 326x110, risultato 0–2 come la barra); rosso B (`__CPM_NO_G1986B`)
   doppi 2 (riga delle statistiche + pannello). Nessun costo per fotogramma: si toglie un elemento DOM, non se ne aggiunge.
+
+## Giro 1989b — la linguetta del gol non ripete il risultato (stesso criterio di Antonio, 24/12)
+- La linguetta diceva «GOL · 1–2 · 71'» con «1–2» già nella barra sopra: ora dice «GOL · 71'».
+- MISURATO (`gol-1989`, terzo braccio): verde «MITCHELL GOL · 71'» con la barra 1–2; rosso B (`__CPM_NO_G1989B`) «GOL · 1–2 · 71'». Foto tv-1989b-gol-dopo.png.
+- Le altre grafiche nuove ricontrollate: cartellini e cambi (cognome, cartellino, minuto) e maxischermo (stemmi, sigle, risultato sul 3D dello
+  stadio) non hanno dati doppi sullo stesso schermo.
