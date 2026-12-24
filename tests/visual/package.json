@@ -151,6 +151,7 @@
     "scatto-1860": "node scatto-1860.mjs",
     "consegna-1861": "node consegna-1861.mjs",
     "muro-tocca-1863": "node muro-tocca-1863.mjs",
+    "esito-alto-1864": "node esito-alto-1864.mjs",
     "alto-deviato-1856": "node alto-deviato-1856.mjs",
     "murato-corpo-1855": "node murato-corpo-1855.mjs",
     "punizione-camera-1766": "node punizione-camera-1766.mjs",

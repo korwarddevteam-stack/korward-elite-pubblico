@@ -42913,6 +42913,19 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           const A=V(48.6,1.2,3.66),B=V(48.6,1.2,-3.66),h0=V(hero.position.x,0.05,hero.position.z),h1=V(hero.position.x,1.85,hero.position.z),b=V(ball.position.x,ball.position.y,ball.position.z);
           W.push({k:_k7,t:+(+ballArcT).toFixed(2),d:+(+ballArcDur).toFixed(2),porta:+(Math.abs(A[0]-B[0])/2).toFixed(3),eroe:+(Math.abs(h1[1]-h0[1])/2).toFixed(3),pd:A[2]&&B[2]?1:0,ed:h0[2]&&h1[2]?1:0,ey:+h0[1].toFixed(2),bd:b[2]?1:0,w:+(S7._w1703||0).toFixed(2),fov:+camera.fov.toFixed(1),fr:heroMark.visible?1:0});}}
       }catch(_e1703){}}
+      /* [giro 1864 PO-2091 «i tiri sbagliati li vede sempre un pò irreali e sbilenchi», rosso __CPM_NO_G1864, guardiano esito-alto-1864] COL
+         RIQUADRO DELL'ESITO L'EROE NON FINISCE SOTTO IL TABELLONE. MISURATO (gi19 tiro murato dalla fascia, telefono 384x758): quando si apre il
+         riquadro la tela sale di 18vh; l'eroe che la regia teneva gia' in alto arrivava a un decimo della finestra visibile, testa tagliata, sotto solo
+         prato per 0,7 s, finche' parte la chiusura del giro 1803. Ora, con la stessa durata della salita, il fotogramma disegnato si inclina in su
+         quanto basta a tenere la testa sotto quel bordo. Il pallone gia' nel quadro non esce dal basso. La regia non legge niente di questo. */
+      {const S64=sr.current,_k64=String(P.hlSitKey||''),_v64=S64._v1864||(S64._v1864={w:0,k:null,p:new THREE.Vector3()});if(_v64.k!==_k64){_v64.k=_k64;_v64.w=0;}
+        _v64.w=P.su1800?Math.min(1,_v64.w+aDt/0.32):0;
+        if(_v64.w>0&&hero&&hero.visible&&!P.ceremony&&!P.shootout&&!S64._on651&&!S64._on1700&&!S64._xo656&&S64._k96&&S64._k96.on&&!(typeof window!=='undefined'&&window.__CPM_NO_G1864)){try{
+          const hC=renderer.domElement.clientHeight||1,lim=1-0.36*window.innerHeight/hC-0.26,e=_v64.w*_v64.w*(3-2*_v64.w),tV=Math.tan(camera.fov*Math.PI/360),nd=(x,y,z)=>{const v=_v64.p.set(x,y,z).project(camera);return v.z<1&&Math.abs(v.x)<=1?v.y:null;};
+          camera.updateMatrixWorld(true);const n=nd(hero.position.x,1.85,hero.position.z);
+          if(n!=null&&n>lim){let r=(Math.atan(n*tV)-Math.atan(lim*tV))*e;const b=ball&&ball.visible?nd(ball.position.x,ball.position.y,ball.position.z):null;
+            if(b!=null&&b>-0.84&&b<=1)r=Math.min(r,Math.atan(b*tV)-Math.atan(-0.84*tV));
+            if(r>1e-4){camera.rotateX(r);camera.updateMatrixWorld(true);}}}catch(_e1864){}}}
       /* [giro 1700 PO-1927, rosso __CPM_NO_G1700, guardiano primo-piano-1700] L'EROE CHE ESULTA IN PRIMO PIANO, DI FRONTE, DAL BASSO.
          Antonio 23/12: «la grafica degli highlights eroe deve essere bella spinta, devono dire WOW». MISURATO (film-1700, orologio della pagina
          a 30 fps, 412 px, corpi accesi, gol normale di notte): fra il gol e lo stacco l'eroe restava alto un quinto del quadro, di schiena, sopra
