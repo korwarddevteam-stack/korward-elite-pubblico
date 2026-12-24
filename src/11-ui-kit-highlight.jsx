@@ -1362,7 +1362,7 @@ function buildFolla129(scene,planes,o){
   const R34b=_R1734?"if(vip<0.5){if(cheer>0.5&&pose>0.5){pose=rr<0.20?4.0:(rr<0.42?6.0:1.0);}else if(desp>0.5){pose=rr<0.42?3.0:(rr<0.55?7.0:(rr<0.8?0.0:5.0));}else if(ooh>0.12+0.25*rr){pose=rr<0.62?3.0:(rr<0.8?7.0:5.0);dy=-0.05*ooh;}else if(att>0.1+0.4*rr){dy=0.0;pose=rr<0.34?5.0:(rr<0.46?3.0:(rr<0.80?4.0:0.0));}else if(uR.w>0.3&&ola<=0.5&&rr<0.45){float bt=step(0.0,sin(uT*7.0));pose=bt>0.5?2.0:0.0;}}":"";
   const U={uT:{value:0},uEx:{value:0},uGs:{value:0},uRH:{value:0.9},uR:{value:new THREE.Vector4(0,0,0,0)},uCo:{value:new THREE.Vector4(999,999,0,0)}};
   /* [giro 1736] sotto il bandierone copre-settore il tifoso sta basso: niente teste, sciarpe o bandierine che bucano la tela */
-  const R36="{vec3 c36=vec3(instanceMatrix[3]);float yF=c36.x>0.0?uCo.x:uCo.y;dy-=1.1*step(abs(c36.z),uCo.z)*step(c36.y,uCo.w)*smoothstep(yF,yF+0.6,c36.y);}";
+  const R36="{vec3 c36=vec3(instanceMatrix[3]);vec2 k36=uCo.z<0.0?c36.zx:c36.xz;float yF=k36.x>0.0?(uCo.z<0.0?999.0:uCo.x):uCo.y;dy-=1.1*step(abs(k36.y-(uCo.z<0.0?uCo.x:0.0)),abs(uCo.z))*step(c36.y,uCo.w)*smoothstep(yF,yF+0.6,c36.y);}";/* uCo.z negativo = bandierone sulla tribuna lunga z<0: assi scambiati, uCo.x = il suo centro */
   const SKF=[[245,197,163],[232,168,112],[217,160,106],[200,149,106],[160,106,66],[139,80,48],[124,74,30],[95,56,24]];
   for(let k=0;k<n;k++){const e=L[k],st=e.st,ob=e.ob;
     const vh=(e.r1*1e6)|0;
@@ -1576,6 +1576,32 @@ function buildFolla129(scene,planes,o){
 const _g1730=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1730);
 const _g1732=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1732);
 const _g1731=()=>_g1730()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1731);
+/* [giro 1737 · PO-1964 — rosso __CPM_NO_G1737] IL TIFO FUORI DALLA PARTITA. Serata di presentazione e parata avevano la folla della partita ma nessuna
+   stoffa: qui le stesse bandiere e le stesse sciarpe (stoffe1730) sui posti veri di quella folla, nei colori del club.
+   P = posti [x,y,z,yaw]; o = {club, bandiere, sciarpe, seme, luce, periodo (via che si ripete), vicino:[a,b] (chi e' attaccato all'obiettivo sparisce)} */
+function _g1737(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1737);}
+function tifo1737(parent,P,o){
+  const N=(P&&P.length||0)>>2;if(N<40)return null;const cl=o.club||{},nm=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(cl.n||'')}))||String(cl.n||'');
+  const q={c1:cl.c||'#6c1f2e',c2:cl.c2||'#f5f5f5',sigla:String(cl.a||'').toUpperCase(),nome:nm.length<=12?nm:String(cl.a||'').toUpperCase()},AT=atlante1730(q,q);
+  let h=((o.seme|0)^0x1737)>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;},LB=[],LS=[],per=o.periodo||0;
+  let z0=1e9,yT=-1e9;for(let i=0;i<N;i++){z0=Math.min(z0,P[i*4+2]);yT=Math.max(yT,P[i*4+1]);}yT=yT>4?yT-4.2:1e9;/* sotto la copertura solo aste corte */
+  const dentro=i=>!per||(P[i*4+2]-z0>=8&&P[i*4+2]-z0<8+per);
+  const agg=(L,b)=>{if(!per){L.push(b);return;}for(const k of [-1,0,1]){const z=b.z+k*per;L.push(Object.assign({},b,{z,gruppo:b.gruppo+'|'+Math.floor(z/64)}));}};
+  const T=[[1.05,0.70,1.9,0.42,6.2],[2.1,1.36,3.5,0.40,4.0],[4.0,2.55,6.0,0.34,2.4]],presi=new Set();let fatte=0;
+  for(let t=0;t<o.bandiere*14&&fatte<o.bandiere;t++){const i=(R()*N)|0;if(presi.has(i)||!dentro(i)||P[i*4+1]>yT+2.2)continue;const tg=P[i*4+1]>yT?0:fatte%9===0?2:fatte%3===0?1:0,x=P[i*4],y=P[i*4+1],z=P[i*4+2],D=[2.2,4.5,9][tg];
+    if(LB.some(b=>b.tg>=tg&&Math.hypot(b.x-x,b.z-z)<D))continue;presi.add(i);fatte++;const k=0.86+R()*0.28,C=AT.celle.casa,c=T[tg];
+    agg(LB,{x,y:y+0.5,z,yaw:P[i*4+3]+(R()-0.5)*0.5,w:c[0]*k,h:c[1]*k,asta:c[2]*k,amp:c[3]*(0.8+R()*0.4),vel:c[4]*(0.85+R()*0.3),fase:R()*6.283,casa:true,cella:C[tg===2?[3,7,1,2,6][(R()*5)|0]%C.length:(R()*C.length)|0],tono:(0.92+R()*0.12)*(o.luce||1),tg,gruppo:'t'+Math.round(P[i*4+3]*2)});}
+  /* le bandiere sui pali fissi [x,z,yaw,altezza]: la stessa stoffa, quasi ferme sull'asta */
+  for(const p of (o.pali||[])){const C=AT.celle.casa;LB.push({x:p[0],y:0,z:p[1],yaw:p[2],w:2.1,h:1.3,asta:p[3],amp:0.03,vel:1.2,fase:R()*6.283,casa:true,cella:C[(R()*C.length)|0],tono:o.luce||1,tg:0,gruppo:'p|'+Math.floor(p[1]/64)});}
+  /* le sciarpe a gruppi: un tifoso ne trascina altri vicino a lui; mai due che si toccano sulla stessa fila */
+  const G=[];for(let g=0;g<Math.ceil(o.sciarpe/9);g++){const i=(R()*N)|0;G.push([P[i*4],P[i*4+2],1.8+R()*2.4]);}
+  let ns=0;for(let i=0;i<N&&ns<o.sciarpe;i++){if(presi.has(i)||!dentro(i)||P[i*4+1]>yT+2.2)continue;const x=P[i*4],y=P[i*4+1],z=P[i*4+2];if(!G.some(g=>Math.hypot(g[0]-x,g[1]-z)<g[2])||R()>0.75)continue;
+    if(LS.some(b=>Math.abs(b.y-y)<0.15&&Math.hypot(b.x-x,b.z-z)<1.05))continue;ns++;const C=AT.celle.sciarpeCasa;
+    agg(LS,{x,y:y-0.04,z,yaw:P[i*4+3],w:1.42,h:0.25,asta:2.02,amp:0.5,vel:2.1,fase:R()*3,casa:true,cella:C[(R()*C.length)|0],tono:(0.9+R()*0.14)*(o.luce||1),raggio:0.9,prof:0.4,sotto:1.2,gruppo:'t'+Math.round(P[i*4+3]*2)});}
+  const S=[];if(LB.length)S.push(stoffe1730(parent,AT.tex,LB,_geoBandiera1730,'bandiere1737'));if(LS.length)S.push(stoffe1730(parent,AT.tex,LS,_geoSciarpa1730,'sciarpe1737'));
+  for(const s of S)if(o.vicino)s.U.uVi.value.set(o.vicino[0],o.vicino[1]);let ora=null;
+  return{S,bandiere:LB.length,sciarpe:LS.length,mesh:S.reduce((a,s)=>a+s.mesh.length,0),passo:(t,ex)=>{const d=ora==null?0:Math.max(0,Math.min(0.1,t-ora));ora=t;for(const s of S){s.U.uE.value.x=ex;s.U.uF.value.x+=d*(1+1.1*ex);}}};
+}
 function atlante1730(casa,ospiti){
   const c=document.createElement("canvas");c.width=1024;c.height=512;const x=c.getContext("2d"),CW=204,CH=128,celle={casa:[],ospiti:[],sciarpeCasa:[],sciarpeOspiti:[]};
   const disegna=(ox,oy,sq,d)=>{const a=sq.c1,b=sq.c2,W=CW,H=CH;x.save();x.beginPath();x.rect(ox,oy,W,H);x.clip();x.translate(ox,oy);x.fillStyle=a;x.fillRect(0,0,W,H);x.fillStyle=b;
@@ -1614,15 +1640,15 @@ function _geoSciarpa1730(){const NX=12,P=[],UV=[],A=[],I=[];
   for(let j=0;j<=1;j++)for(let i=0;i<=NX;i++){P.push(i/NX,1-j,0);UV.push(i/NX,1-j);A.push(2);}
   for(let i=0;i<NX;i++){const a=i,b=i+1,c=a+NX+1,d=c+1;I.push(a,c,b,b,c,d);}return{P,UV,A,I};}
 function stoffe1730(parent,tex,lista,geoFn,nome){
-  const U={uF:{value:new THREE.Vector2(0,0)},uE:{value:new THREE.Vector2(0,0)},uG:{value:new THREE.Vector2(0,0)},uO:{value:-999},uSu:{value:new THREE.Vector2(1,1)},uCo:{value:new THREE.Vector4(999,999,0,0)}};
+  const U={uF:{value:new THREE.Vector2(0,0)},uE:{value:new THREE.Vector2(0,0)},uG:{value:new THREE.Vector2(0,0)},uO:{value:-999},uSu:{value:new THREE.Vector2(1,1)},uCo:{value:new THREE.Vector4(999,999,0,0)},uVi:{value:new THREE.Vector2(0,0)}};
   const mat=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide});
   mat.onBeforeCompile=sh=>{for(const k in U)sh.uniforms[k]=U[k];
-    sh.vertexShader="attribute float aP;attribute vec4 iP;attribute vec4 iS;attribute vec4 iQ;attribute vec4 iU;\nuniform vec2 uF;uniform vec2 uE;uniform vec2 uG;uniform float uO;uniform vec2 uSu;uniform vec4 uCo;varying float vOmb;varying float vAsta;varying vec4 vR;\n"+
+    sh.vertexShader="attribute float aP;attribute vec4 iP;attribute vec4 iS;attribute vec4 iQ;attribute vec4 iU;\nuniform vec2 uF;uniform vec2 uE;uniform vec2 uG;uniform float uO;uniform vec2 uSu;uniform vec4 uCo;uniform vec2 uVi;varying float vOmb;varying float vAsta;varying vec4 vR;\n"+
     sh.vertexShader.replace("#include <uv_vertex>","vUv=vec2(uv.x,uv.y);vR=iU;").replace("#include <begin_vertex>",[
     /* iP piede xyz + yaw · iS larghezza, altezza, asta, ampiezza · iQ fase, velocita', casa(1)/ospiti(0), tono · iU riquadro della tela */
     "float casa=iQ.z,ph=iQ.x,ex=casa>0.5?uE.x:uE.y,giu=casa>0.5?uG.x:uG.y,T=(casa>0.5?uF.x:uF.y);",
     "float dO=iP.z-uO,ola=uO<-900.0?0.0:exp(-dO*dO/22.0);",
-    "float yF=casa>0.5?uCo.x:uCo.y,cop=step(abs(iP.z),uCo.z+0.8)*step(iP.y,uCo.w)*smoothstep(yF,yF+0.6,iP.y)*step(iS.z,4.6);",/* [giro 1736] chi sta sotto il bandierone abbassa sciarpa e bandiera (uCo: quota del bordo che scende, casa e ospiti; mezza larghezza; quota alta) */
+    "vec2 kC=uCo.z<0.0?iP.zx:iP.xz;float yF=kC.x>0.0?(uCo.z<0.0?999.0:uCo.x):uCo.y,cop=step(abs(kC.y-(uCo.z<0.0?uCo.x:0.0)),abs(uCo.z)+0.8)*step(iP.y,uCo.w)*smoothstep(yF,yF+0.6,iP.y)*step(iS.z,4.6);",/* [giro 1736] chi sta sotto il bandierone abbassa sciarpa e bandiera (uCo: quota del bordo che scende, casa e ospiti; mezza larghezza; quota alta) */
     "vec3 q=vec3(position);vOmb=1.0;vAsta=step(0.5,aP)*step(aP,1.5);vec3 transformed;",
     "if(aP<1.5){",
     " float w=iQ.y*T+ph,s=sin(w),c1=cos(w-0.45);",
@@ -1660,7 +1686,8 @@ function stoffe1730(parent,tex,lista,geoFn,nome){
     " vOmb=clamp(0.95+0.16*cos(u*13.0-T*3.0+ph)-0.12*(1.0-vy)-0.18*fuori,0.55,1.15)*iQ.w;",
     " transformed=loc*step(0.02,su);",
     "}",
-    "float cy=cos(iP.w),sy=sin(iP.w);transformed=vec3(transformed.x*cy+transformed.z*sy,transformed.y,-transformed.x*sy+transformed.z*cy)+iP.xyz;"].join("\n"));
+    "float cy=cos(iP.w),sy=sin(iP.w);transformed=vec3(transformed.x*cy+transformed.z*sy,transformed.y,-transformed.x*sy+transformed.z*cy);",
+    "if(uVi.y>0.0){vec4 mv17=viewMatrix*modelMatrix*vec4(iP.xyz,1.0);transformed*=smoothstep(uVi.x,uVi.y,length(mv17.xyz));}transformed+=iP.xyz;"].join("\n"));
     sh.fragmentShader="varying float vOmb;varying float vAsta;varying vec4 vR;\n"+sh.fragmentShader.replace("#include <map_fragment>",
       "vec2 u17=vUv;if(!gl_FrontFacing)u17.x=1.0-u17.x;vec4 t17=texture2D(map,vR.xy+u17*vR.zw);diffuseColor.rgb*=(vAsta>0.5?vec3(0.52,0.54,0.58):t17.rgb)*vOmb;");};
   mat.customProgramCacheKey=()=>"stoffe1730";
