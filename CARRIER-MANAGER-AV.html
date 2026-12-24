@@ -25435,7 +25435,7 @@ function ThreeMatchView(props){
       const nastro=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,fog:false}));nastro.frustumCulled=false;nastro.renderOrder=22;nastro.visible=false;scene.add(nastro);
       const M=48,lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-0.018,0,0,0.018,0,0,0.004,0.13,0.02]),3));lg.setAttribute('normal',new THREE.BufferAttribute(new Float32Array([0,1,0,0,1,0,0,1,0]),3));
       const zolle=new THREE.InstancedMesh(lg,new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide}),M);zolle.frustumCulled=false;zolle.visible=false;scene.add(zolle);
-      const P=[],o=new THREE.Object3D(),c=new THREE.Color();for(let i=0;i<M;i++){P.push({v:0});zolle.setColorAt(i,c.setHex([0x3f7d24,0x5c9a30,0x2f6a1c,0x54432a][i%4]).convertSRGBToLinear());}
+      const P=[],o=new THREE.Object3D(),c=new THREE.Color();for(let i=0;i<M;i++){P.push({v:0});zolle.setColorAt(i,c.setHex(((wfx==='rain'||wfx==='storm')&&!(typeof window!=='undefined'&&window.__CPM_NO_G1706)?[0xd8ecfa,0x5c9a30,0xeaf5ff,0x3f7d24]/* [giro 1706] sul bagnato la zolla e' mezza acqua */:[0x3f7d24,0x5c9a30,0x2f6a1c,0x54432a])[i%4]).convertSRGBToLinear());}
       return{N,pos,col,g,nastro,M,zolle,P,o,k:0,st:[],vite:0,t:0,v:new THREE.Vector3(),
         /* n ciuffi dal punto (x,z), spinti verso (dx,dz) */
         spara(x,z,dx,dz,n,f){const l=Math.hypot(dx,dz)||1;for(let i=0;i<n;i++){const p=P[this.k=(this.k+1)%M],a=((i*137.5)%360)/57.3,q=((i*61)%17)/17;
@@ -25819,6 +25819,37 @@ function ThreeMatchView(props){
         const vpts=new THREE.Points(vgeo,vmat);vpts.frustumCulled=false;vpts.name='cortina2112';vpts.userData.meteo2112=1;scene.add(vpts);
         wParticles.vel={pts:vpts,pos:vpos,M,R,H,ini:false};
       }
+      /* [giro 1706 PO-1933 «gli highlights devono dire WOW» — rosso __CPM_NO_G1706] LA PIOGGIA ERA QUATTRO TRATTI CHIARI. Delle 700 gocce del
+         cubo attorno alla camera ne cadevano nel quadro una decina, e a terra non succedeva niente. Ora le gocce nascono nel CUNEO che la camera
+         inquadra: righe sottili, inclinate dal vento, mai piu' larghe di un paio di punti dello schermo, e dove toccano l'erba c'e' lo schizzo
+         (corona che si apre in due decimi). Tutto in UNA chiamata di disegno con le posizioni calcolate dalla scheda grafica: i due nuvoli di
+         punti di prima si spengono e il processore non riscrive piu' 1.350 posizioni a ogni fotogramma. Qualita' ridotta: meta' gocce, senza
+         schizzi. La neve non cambia. Testimone __CPM_G1706W. */
+      if(!isSnow&&!(typeof window!=='undefined'&&window.__CPM_NO_G1706)){try{
+        const caro=(typeof effetto1632==='function')?effetto1632('caro'):true,forte=wfx==="storm";
+        const nG=Math.round((forte?900:620)*(isDesktop?1.4:1)*(caro?1:0.5)),nS=caro?(forte?420:300):0,NT=nG+nS;
+        const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-1,0,0, 1,0,0, 1,1,0, -1,1,0]),3));g.setIndex([0,1,2,0,2,3]);g.instanceCount=NT;
+        const aS=new Float32Array(NT*4);for(let i=0;i<NT;i++){aS[i*4]=Math.random();aS[i*4+1]=Math.random();aS[i*4+2]=Math.random();aS[i*4+3]=(i<nG?0:2)+Math.random();}
+        g.setAttribute('aS',new THREE.InstancedBufferAttribute(aS,4));
+        const m=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uF:{value:new THREE.Vector2(1,0)},uA:{value:0.3},uPx:{value:0.001},uV:{value:forte?0.16:0.07},uO:{value:forte?0.5:0.42},uC:{value:new THREE.Color(tod==="day"?0xdfe9f2:0xd3e4f6)}},
+          vertexShader:"attribute vec4 aS;uniform float uT,uA,uPx,uV;uniform vec2 uF;varying vec2 vU;varying float vA,vK,vL,vS;"+
+            "float h(float n){return fract(sin(n)*43758.5453);}"+
+            "void main(){vK=step(1.5,aS.w);float r=fract(aS.w);vec3 C=cameraPosition;vU=vec2(position.x,position.y);vL=0.0;"+
+            "float top=max(13.0,C.y+7.0);float gi=vK>0.5?uT*4.5+aS.y*7.0:(uT*46.0/top)*(0.85+0.3*r)+aS.y;float ci=floor(gi),fr=fract(gi);vS=h(aS.x*31.0+ci);"+/* ogni giro la goccia rinasce altrove */
+            "float a=h(aS.x*91.7+ci*0.37),b=h(aS.z*57.3+ci*0.71);float d=vK>0.5?4.0+30.0*b*b:2.6+46.0*b*b;float l=(a*2.0-1.0)*(d*uA*1.2+1.0);"+
+            "vec3 p=vec3(C.x+uF.x*d-uF.y*l,0.0,C.z+uF.y*d+uF.x*l);"+
+            "if(vK>0.5){vL=fr;float s=0.05+0.06*r;vec3 S=vec3(-uF.y,0.0,uF.x);p+=S*position.x*s+vec3(0.0,0.03+position.y*s*1.7,0.0);vA=smoothstep(30.0,12.0,d);}"+
+            "else{p.y=top*(1.0-fr);p.x+=(p.y-1.0)*uV;vec3 ax=normalize(vec3(uV,1.0,0.0));vec3 S=normalize(cross(ax,C-p));float dd=distance(C,p);float w=max(0.0055,dd*uPx*0.75);"+
+            "p+=S*position.x*w+ax*position.y*(0.4+0.4*r+dd*0.02);vA=smoothstep(2.0,5.0,dd)*(0.55+0.45*r)*(1.0-0.55*smoothstep(12.0,46.0,dd));}"+
+            "gl_Position=projectionMatrix*viewMatrix*vec4(p,1.0);}",
+          fragmentShader:"uniform vec3 uC;uniform float uO;varying vec2 vU;varying float vA,vK,vL,vS;void main(){float a;"+
+            "if(vK>0.5){a=0.0;for(int i=0;i<3;i++){float k=float(i)-1.0;float e=fract(vS*(3.7+k*2.3));vec2 c=vec2((k*0.8+e*0.7-0.35)*(0.2+0.8*vL),(0.45+0.55*e)*3.2*vL*(1.0-vL));a+=smoothstep(0.17,0.03,length((vU-c)*vec2(1.0,1.3)));}a+=smoothstep(1.0,0.0,abs(vU.x))*smoothstep(0.14,0.0,vU.y)*0.7;a*=(1.0-vL*vL)*1.1;}"+
+            "else a=(1.0-vU.x*vU.x)*sin(vU.y*3.1416)*1.2;gl_FragColor=vec4(uC*(a*vA*uO),1.0);}",
+          transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false,side:THREE.DoubleSide});
+        const q=new THREE.Mesh(g,m);q.frustumCulled=false;q.name='pioggia1706';q.userData.meteo2112=1;q.renderOrder=3;scene.add(q);
+        wParticles.pts.visible=false;if(wParticles.vel)wParticles.vel.pts.visible=false;
+        wParticles.g1706={m:q,U:m.uniforms,d:new THREE.Vector3(),nG,nS};
+      }catch(_e06){wParticles.g1706=null;}}
     }
     /* [giro hl2112 pezzo 22 — rosso __CPM_NO_G2112U] IL PRATO BAGNATO NON LUCCICAVA. Sotto la pioggia il prato era solo piu' scuro
        (x0,80): il materiale dell'erba e' Lambert, senza riflesso, quindi il bagnato non si leggeva — in TV il campo bagnato di sera
@@ -25833,7 +25864,7 @@ function ThreeMatchView(props){
       scene.traverse(o=>{if(_L.length<8&&o.isSpotLight){o.getWorldPosition(_w);if(!_L.some(q=>q.distanceTo(_w)<6))_L.push(_w.clone());}});/* i riflettori veri: le SpotLight delle torri e dei banchi sul tetto */
       if(!_L.length&&tod!=="day")for(const sx of[-1,1])for(const sz of[-1,1])_L.push(new THREE.Vector3(sx*46,30,sz*38));/* stadio senza torri: luci sul bordo del tetto */
       const _night=tod!=="day",_nL=_night?_L.length:0;while(_L.length<8)_L.push(new THREE.Vector3(0,-100,0));
-      const _bm=new THREE.ShaderMaterial({uniforms:{uL:{value:_L},uN:{value:_nL},uCol:{value:new THREE.Color(_night?pal.flood:0xaab6c2)},uI:{value:wfx==="storm"?1.15:1.0},uFr:{value:_night?0.05:0.09}},
+      const _bm=new THREE.ShaderMaterial({uniforms:{uL:{value:_L},uN:{value:_nL},uCol:{value:new THREE.Color(_night?pal.flood:0xaab6c2)},uI:{value:wfx==="storm"?1.15:1.0},uFr:{value:(typeof window!=='undefined'&&window.__CPM_NO_G1706)?(_night?0.05:0.09):(_night?0.075:0.11)/* [giro 1706] il prato lontano specchia di piu' il cielo dei riflettori */}},
         vertexShader:"varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}",
         fragmentShader:"uniform vec3 uL[8];uniform int uN;uniform vec3 uCol;uniform float uI;uniform float uFr;varying vec3 vW;"+
           "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}"+
@@ -26414,7 +26445,7 @@ function ThreeMatchView(props){
       /* artefatti: la scena intera col pannello tinto di magenta pieno; dentro la maschera del pannello, quanti pixel non sono magenta */
       if(jb&&nB){const m0=jb.board.material,mg=new THREE.MeshBasicMaterial({color:0xff00ff,side:THREE.DoubleSide,fog:false,toneMapped:false,transparent:m0.transparent,depthWrite:m0.depthWrite});
         /* fumogeni e coriandoli dell'ingresso passano davanti di proposito e per pochi secondi, la pioggia e' meteo: non sono ostacoli fissi, si tolgono dalla misura */
-        const fx=[];try{if(_G206){for(const f of _G206.fumo)fx.push([f,f.visible]);if(_G206.cori)fx.push([_G206.cori,_G206.cori.visible]);}if(wParticles&&wParticles.pts)fx.push([wParticles.pts,wParticles.pts.visible]);if(wParticles&&wParticles.vel)fx.push([wParticles.vel.pts,wParticles.vel.pts.visible]);}catch(_e){}/* + la pioggia: e' meteo, si giudica a parte (__CPM_PIOGGIA458) */for(const [o] of fx)o.visible=false;
+        const fx=[];try{if(_G206){for(const f of _G206.fumo)fx.push([f,f.visible]);if(_G206.cori)fx.push([_G206.cori,_G206.cori.visible]);}if(wParticles&&wParticles.g1706)fx.push([wParticles.g1706.m,wParticles.g1706.m.visible]);if(wParticles&&wParticles.pts)fx.push([wParticles.pts,wParticles.pts.visible]);if(wParticles&&wParticles.vel)fx.push([wParticles.vel.pts,wParticles.vel.pts.visible]);}catch(_e){}/* + la pioggia: e' meteo, si giudica a parte (__CPM_PIOGGIA458) */for(const [o] of fx)o.visible=false;
         jb.board.material=mg;renderer.setRenderTarget(rt);renderer.clear();renderer.render(scene,camera);renderer.readRenderTargetPixels(rt,0,0,W,H,buf);renderer.setRenderTarget(null);jb.board.material=m0;mg.dispose();
         for(const [o,v] of fx)o.visible=v;
         let nA=0;const pc=[];for(let i=0;i<W*H;i++){if(!mB[i])continue;const r=buf[i*4],g=buf[i*4+1],b=buf[i*4+2];if(!(r>200&&g<60&&b>200)){nA++;if(pc.length<400&&(nA%3===1))pc.push([((i%W)+0.5)/W*2-1,(Math.floor(i/W)+0.5)/H*2-1]);}}sr.current._pc458=pc;
@@ -38389,7 +38420,10 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
         camera.position.set(_c9.x,_c9.y,_c9.z);camera.lookAt(_c9.lx,_c9.ly,_c9.lz);camera.updateMatrixWorld(true);}
 
       // ---- Meteo: caduta particelle + flash temporale ----
-      if(wParticles){
+      if(wParticles&&wParticles.g1706){const G=wParticles.g1706,U=G.U;U.uT.value=(U.uT.value+dt)%600;camera.getWorldDirection(G.d);const h=Math.hypot(G.d.x,G.d.z)||1;U.uF.value.set(G.d.x/h,G.d.z/h);
+        const tv=Math.tan(camera.fov*Math.PI/360)/(camera.zoom||1);U.uA.value=tv*camera.aspect;U.uPx.value=2*tv/Math.max(1,renderer.domElement.height);
+        if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_G1706W={gocce:G.nG,schizzi:G.nS,t:+U.uT.value.toFixed(2),punti:wParticles.pts.visible};}
+      else if(wParticles){
         const wp=wParticles,arr=wp.pos;const fall=wp.vy*dt;
         for(let i=0;i<wp.N;i++){
           arr[i*3+1]-=fall;

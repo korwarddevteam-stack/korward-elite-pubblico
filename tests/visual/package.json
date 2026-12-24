@@ -1282,6 +1282,7 @@
     "gol-1701": "node gol-1701.mjs",
     "grafica-gol-1704": "node grafica-gol-1704.mjs",
     "luce-1705": "node luce-1705.mjs",
+    "pioggia-1706": "node pioggia-1706.mjs",
     "volo-1703": "node volo-1703.mjs",
     "primo-piano-1700": "node primo-piano-1700.mjs",
     "esultanza-fronte-1413": "node esultanza-fronte-1413.mjs",
