@@ -88,6 +88,9 @@ const EVENT_SCOPE={
   // NAZIONALE / INTERNAZIONALE — SOLO questi nella schermata Nazionale
   first_national:"national", first_national_goal:"national", national_debut:"national", national_goal:"national",
   euro_mondiale:"international", euro_mondiale_trophy:"international", nations_cup:"international",
+  /* [giro 1869 · PO-2096] il girone di qualificazione e l'uscita dal torneo sono della Nazionale: senza scope la scheda «Momenti in
+     Nazionale» non li vedeva e ripiegava sulla memoria grezza («🏆 nations_cup · S.3»). Rosso window.__CPM_NO_G1869. */
+  ...((typeof window!=="undefined"&&window.__CPM_NO_G1869)?{}:{cammino440:"international", euro_mondiale_out:"international"}),
   career_moment:"generic",
 };
 const _NATIONAL_SCOPES=new Set(["national","international"]);
@@ -1694,6 +1697,11 @@ const IV_FATTI183=[
   {tone:"diretto",txt:"Che dovevamo chiuderla prima. Ai rigori è una lotteria e stasera l'abbiamo persa.",ef:{m:-3,p:4,t:-2}},
   {tone:"umile",txt:"Tanta delusione. Ma chi ha sbagliato va abbracciato, non giudicato.",ef:{m:-2,p:3,t:8}},
 ]},
+{ctx:["f_nazionale"],g211:1,e211:["eliminato"],q1866:1,q:"Fuori dalle qualificazioni: la fase finale si guarda da casa. Cosa è mancato?",a:[
+  {tone:"diplomatico",txt:"Punti persi per strada, soprattutto in casa. Chiediamo scusa a chi ci ha seguito.",ef:{m:-3,p:4,t:5}},
+  {tone:"diretto",txt:"La continuità. Nelle gare che contavano non siamo mai stati noi.",ef:{m:-3,p:4,t:-2}},
+  {tone:"umile",txt:"Parlo per me: dovevo dare di più. Questa maglia la riporteremo dove merita.",ef:{m:-2,p:2,t:7}},
+]},
 {ctx:["f_nazionale"],g211:1,e211:["eliminato"],q:"La Nazionale esce dal torneo. Cosa è mancato?",a:[
   {tone:"diplomatico",txt:"Qualcosa in ogni reparto. Chiediamo scusa a chi ci ha seguito da casa.",ef:{m:-3,p:4,t:5}},
   {tone:"diretto",txt:"La concretezza. Abbiamo creato tanto e raccolto poco.",ef:{m:-3,p:4,t:-2}},
@@ -1847,6 +1855,7 @@ function _pickSeed183(pool,seed){return pool.length?pool[hashStr(seed)%pool.leng
    - fra i fatti della posta, prima le domande che parlano dell'esito del turno; ogni esito ha le sue domande.
    Rosso __CPM_NO_G211 = la scelta di prima (niente esito, niente domande nuove). Guardiano tests/visual/interviste-211.mjs. */
 function _no211iv(){return typeof window!=='undefined'&&!!window.__CPM_NO_G211;}
+function _no1866iv(){return typeof window!=='undefined'&&!!window.__CPM_NO_G1866;}
 function esitoTurno211(p,r){try{
   if(!p||!r)return null;const c=String(r.context||""),sn=(p.season||1);let seme=null,fin=false;
   if(c==="euro_ko"){const md=(p.calendar||[]).find(m=>m&&m.week===(p.week||1)&&m.type==="euro"&&!m.played);const ph=(md&&md.euroPhase)||(p.euro&&p.euro.phase)||"r16";seme="euroko|"+sn+"|"+ph;fin=ph==="final";}
@@ -1877,6 +1886,16 @@ function esitoTurno211(p,r){try{
     if(c==="euroMondiale_group"&&p.euroMondiale){const em=p.euroMondiale,n=(em.groupOpponents||[]).length;
       if(n&&((em.groupMatchIdx||0)+1)>=n&&!qualGirone1254(p.nation||"Italia",em.groupOpponents||[],[...(em.groupMatches||[]),{opp:r.opponent,won:r.won,drew:r.drew,homeScore:r.homeScore,awayScore:r.awayScore}],(em.type||"Euro")+"|"+(em.season||1)))return/* [giro 1254] */{ko:false,girone:true,turno:"eliminato",lega:false,rigori:false};
       if(n&&((em.groupMatchIdx||0)+1)>=n&&!r.won&&!r.drew&&!_no239iv())return{ko:false,girone:true,turno:"qualificato",lega:false,rigori:false};/* [giro 239 · PO-497] */}
+    /* [giro 1866 · PO-2093] L'ULTIMA GIORNATA DI QUALIFICAZIONE CHE LASCIA FUORI. Misurato in carriera vera (Italia, Mondiale): il
+       pareggio dell'ottava giornata che chiudeva l'Italia terza nel girone riceveva «Il mister sembra deluso del pareggio. Condividi
+       la sua delusione?», come una gara qualunque. Ora l'esito si calcola qui con la STESSA regola dell'handler (src/18,
+       euroMondiale_qualif: il girone del cammino con questa gara aggiunta, poi riempi440): fuori = «eliminato» con qual1866, e la
+       domanda e' quella della qualificazione mancata (mai «esce dal torneo»: il torneo non l'ha giocato). Rosso __CPM_NO_G1866. */
+    if(c==="euroMondiale_qualif"&&p.euroMondiale&&!_no1866iv()){const em=p.euroMondiale,n=(em.qualOpponents||[]).length,ix=(em.qualMatchIdx||0)+1;
+      if(n&&ix>=n&&typeof camminoDi440==="function"){const c4=camminoDi440(p,em);
+        if(c4&&Array.isArray(c4.turni)){const qw=(em.qualWeeks||[])[ix-1];const tr=c4.turni.find(t=>t.s===c4.sT&&t.w===qw&&!t.ris)||c4.turni.find(t=>!t.ris);
+          const h=r.isHome!==false;let cn=tr?registra440(c4,tr.r,h?r.homeScore:r.awayScore,h?r.awayScore:r.homeScore,true):c4;cn=riempi440(cn);
+          if(cn&&cn.esito&&!cn.esito.q)return{ko:false,girone:true,turno:"eliminato",qual1866:true,lega:false,rigori:false};}}}
   }
   if(!seme)return{ko:false,turno:"nessuno",lega,rigori:false,chiusa:lega&&classificaChiusa8(p)};
   const passa=!!r.won||(!!r.drew&&typeof koShootoutWin==="function"&&!!koShootoutWin(p,seme));
@@ -1900,6 +1919,8 @@ function coerente211(q,res,es){
   const rr=q.r211||q.r;if(rr&&rr.indexOf(res)<0)return false;
   if(!es)return true;
   if(!es.rigori&&es.girone&&!_no222iv()&&/rigori/i.test(String(q.q||"")))return false;/* [giro 222] un girone non va ai rigori: «Fuori ai rigori» dopo un pareggio che chiude il girone fuori sarebbe falso */
+  if(q.q1866&&!es.qual1866)return false;/* [giro 1866] la domanda della qualificazione mancata solo dopo quella gara */
+  if(es.qual1866&&q.e211&&!q.q1866)return false;/* [giro 1866] e dopo quella gara nessuna domanda d'esito di un torneo */
   if(q.e211)return q.e211.indexOf(es.turno)>=0;
   if(q.festa211&&(es.turno==="eliminato"||es.turno==="finale_persa"))return false;/* risposte di festa: mai dopo un'eliminazione */
   if(!es.lega&&_LEGA211.test(String(q.q||"")+" "+(q.a||[]).map(x=>x&&x.txt).join(" ")))return false;
