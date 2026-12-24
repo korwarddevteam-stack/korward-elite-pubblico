@@ -9479,6 +9479,24 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                non all'indietro»: un passaggio e' in avanti se il bersaglio ha x maggiore dell'origine. */
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const _pw=(window.__CPM_PASS475=window.__CPM_PASS475||[]);
               if(_pw.length<80)_pw.push({ok:!!_fwd,ox:+_phx.toFixed(2),tx:+_ptX.toFixed(2),d:+(_ptX-_phx).toFixed(2),uomo:!!passTargetMesh});}catch(_e475){}}
+            /* [giro 1720 PO-1947 — rosso __CPM_NO_G1720] IL RETROPASSAGGIO VA INDIETRO, RASOTERRA. «Retropassaggio sicuro», «Assist
+               retropassaggio», «Retropassaggio al limite / all'accorrente / fuori area / per riorganizzare» passavano dalla regola
+               «il passaggio va sempre in avanti» (pensata per filtranti e lanci, 7.475): misurato con pass-sanity, gi40 serviva un
+               compagno 2,4 u AVANTI a 3,6 u di distanza e gi3 7,2 u avanti, entrambi con l'arco alto di base (1,80 u) — a schermo un
+               pallonetto in avanti dove l'etichetta promette l'appoggio dietro. Ora, a passaggio riuscito, si serve il compagno
+               dietro la palla (fra 3 e 36 u indietro, distanza 6-38, preferito a 11 u: a inizio partita il reparto puo' stare
+               30 u dietro). Vicino, il compagno viene incontro di un passo; oltre 14 u gli corre incontro fino al punto dove palla
+               (18 u/s) e uomo (alla sua punta) arrivano insieme, cosi' sul rimorchio da assist il tiro non parte da trenta metri.
+               Rasoterra fino a 16 u di volo, poi l'arco sale fino a 0,9 u come nel 1568. */
+            const _retro1720=_fwd&&!(typeof window!=='undefined'&&window.__CPM_NO_G1720)&&/retropass/i.test(String(P.hlActLbl||''));
+            if(_retro1720){let _bm1720=null,_bs1720=1e9;const _as1720=P.hlReward==='assist';
+              sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||src.team!=='home'||src.gk||!pp.mesh||pp.mesh===hero)return;
+                const _bw=_phx-pp.mesh.position.x,_d=Math.hypot(pp.mesh.position.x-_phx,pp.mesh.position.z-_phz);
+                if(_bw<3||_bw>36||_d<6||_d>38||_bw<_d*0.45)return;/* indietro davvero, non di lato */const _sc=Math.abs(_d-11)+(_d>22?(_d-22)*0.5:0);if(_sc<_bs1720){_bs1720=_sc;_bm1720=pp.mesh;}});
+              if(!_bm1720){let _bd20=1e9;sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||src.team!=='home'||src.gk||!pp.mesh||pp.mesh===hero)return;/* nessuno nella fascia: il piu' vicino dietro, che corre incontro */
+                const _d=Math.hypot(pp.mesh.position.x-_phx,pp.mesh.position.z-_phz);if(_phx-pp.mesh.position.x<Math.max(3,_d*0.45))return;if(_d<_bd20){_bd20=_d;_bm1720=pp.mesh;}});}
+              if(_bm1720){passTargetMesh=_bm1720;_ptX=_bm1720.position.x;_ptZ=_bm1720.position.z;}
+              if(typeof window!=='undefined'&&_CPM_TEST){try{window.__CPM_G1720S={assist:_as1720,trovato:!!_bm1720,d:_bm1720?+Math.hypot(_bm1720.position.x-_phx,_bm1720.position.z-_phz).toFixed(1):null};}catch(_e1720s){}}}
             // FIX boomerang + scatto compagno: il compagno SCATTA in profondità e la palla è giocata SULLA CORSA
             //   (davanti a lui) → palla e ricevente convergono IN AVANTI, niente ritorno verso l'eroe.
             // F9 (passaggio = conseguenza della DECISIONE): q (through/onetwo, seedata) plasma PROFONDITÀ dello
@@ -9502,6 +9520,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                  ballArcTgtX=_phx+_dxc*_k12;ballArcTgtZ=_phz+_dzc*_k12;ballArcH=0.7;ballArcDur=0.4;
                  passTargetMesh._runToX=passTargetMesh.position.x;passTargetMesh._runToZ=passTargetMesh.position.z;}
                else{ballArcTgtX=_phx+6;ballArcTgtZ=_phz+_rz795*4;ballArcH=0.7;ballArcDur=0.4;}}
+             else if(_retro1720&&passTargetMesh&&(_phx-passTargetMesh.position.x)>=3){/* [giro 1720] retropassaggio: il compagno dietro viene incontro di un passo, pallone a terra sui suoi piedi */
+               const _dx20=_phx-passTargetMesh.position.x,_dz20=_phz-passTargetMesh.position.z,_dd20=Math.max(0.1,Math.hypot(_dx20,_dz20));
+               const _v20=passTargetMesh._vmax||8.5,_st20=_dd20>14?_dd20*_v20/(18+_v20):1.5;/* oltre 14 u l'uomo corre incontro fino al punto d'incontro */
+               passTargetMesh._runToX=passTargetMesh.position.x+_dx20/_dd20*_st20;passTargetMesh._runToZ=passTargetMesh.position.z+_dz20/_dd20*_st20;
+               if(_st20>1.5){const _sp20=Math.min(_v20,Math.hypot(passTargetMesh._vx||0,passTargetMesh._vz||0));passTargetMesh._vx=_dx20/_dd20*_sp20;passTargetMesh._vz=_dz20/_dd20*_sp20;}
+               passTargetMesh._ctx=passTargetMesh._runToX;passTargetMesh._ctz=passTargetMesh._runToZ;
+               ballArcTgtX=passTargetMesh._runToX;ballArcTgtZ=passTargetMesh._runToZ;const _fl20=_dd20-_st20;ballArcH=Math.min(0.9,0.28+Math.max(0,_fl20-16)/20*0.62);ballArcDur=clamp(_fl20/18,0.4,1.8);
+               if(typeof window!=='undefined'&&_CPM_TEST){try{window.__CPM_G1720={dietro:+(_phx-ballArcTgtX).toFixed(2),lung:+Math.hypot(ballArcTgtX-_phx,ballArcTgtZ-_phz).toFixed(2),h:ballArcH};}catch(_e1720){}}}
              else if(_fwd&&P.hlPattern==="SWITCH"){// 5.43.3: SCARICO SULLA FASCIA — palla DIAGONALE verso un compagno largo (fascia random dx/sx), distinta dal verticale
                /* [7.368.0 collaudo PO #181 «Cambio di gioco — ribalta sul lato debole»: «la scena e'
                   completamente sballata, parte un passaggio ad un compagno vicino»] IL LATO SI TIRAVA A
