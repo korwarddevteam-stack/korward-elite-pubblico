@@ -211,7 +211,7 @@ Le gambe restano quelle della clip di prima (con la clip ferma stava a gambe lar
 Misure: punta della penna a 0,9 cm dal foglio mentre scrive, cartolina a 4,8 cm dalle nocche, polsi 24 cm davanti al petto; nella foto mani a 14,5 cm al massimo dalle spalle dei
 tifosi (prima 39), testa 0,07 rad dalla verticale. Guardiano `npm run autografi-1719` (verde e rosso `__CPM_NO_G1719`). Foto `autografi-1719-prima-dopo.jpg`.
 Verdi: autografi-883, 1023, 1184, 1613, gesti-1346, spalle-146, firma-1019, pelle-1043, mappa-unica. autografi-883 e 1023 erano rossi con tre prove in parallelo, verdi da soli. gesti-1346: il
-braccio rosso spegne anche il 1719 (l'eroe che applaudiva contava fra i gemelli) e si prova fino a 3 volte, perche' una coppia sta a cavallo del metro (2,9 gradi su 3: conta 2 o 3 coppie); il verde resta una prova sola, sempre 0. Gate completo non girato.
+braccio rosso spegne anche il 1719 (l'eroe che applaudiva contava fra i gemelli) e deve superare il limite del verde (piu' di 1 coppia: qui 2, sul codice di prima 3; una coppia sta a 2,9 gradi su 3 e dipende dal carico). Il verde resta 0. Gate completo non girato.
 
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.

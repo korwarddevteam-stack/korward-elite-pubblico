@@ -1540,7 +1540,7 @@
     "orlo-1586": "node orlo-1586.mjs && FL=__CPM_NO_G1586 node orlo-1586.mjs",
     "passi-riserva-1345": "CPM_BLOCCA=cgtrader-review CPM_MAX=3 node passi-riserva-1345.mjs && CPM_BLOCCA=cgtrader-review CPM_MIN=20 CPM_FLAGS='{\"__CPM_NO_G1345\":1}' node passi-riserva-1345.mjs",
     "riserva-1347": "node riserva-1347.mjs && CPM_ROSSO=A node riserva-1347.mjs && CPM_ROSSO=B node riserva-1347.mjs && CPM_ROSSO=C node riserva-1347.mjs",
-    "gesti-1346": "CPM_MAX=1 node gesti-1346.mjs autografi && (CPM_MIN=3 CPM_FLAGS='{\"__CPM_NO_G1346\":1,\"__CPM_NO_G1719\":1}' node gesti-1346.mjs autografi || CPM_MIN=3 CPM_FLAGS='{\"__CPM_NO_G1346\":1,\"__CPM_NO_G1719\":1}' node gesti-1346.mjs autografi || CPM_MIN=3 CPM_FLAGS='{\"__CPM_NO_G1346\":1,\"__CPM_NO_G1719\":1}' node gesti-1346.mjs autografi)",
+    "gesti-1346": "CPM_MAX=1 node gesti-1346.mjs autografi && CPM_MIN=2 CPM_FLAGS='{\"__CPM_NO_G1346\":1,\"__CPM_NO_G1719\":1}' node gesti-1346.mjs autografi",
     "corpi-1229": "(CPM_SOLO_ROSSO=1 CPM_CPU_LENTO=6 CPM_NO_M1229=1 node corpi-657.mjs; test $? -ne 0)",
     "contesti-1228": "(CPM_NO_M1228=1 node contesti-mf.mjs; test $? -ne 0)",
     "tunnel-1226": "CPM_GUARDIANO=1 CPM_NO_M1226=1 node misura-304.mjs | grep 'non giudicato'",
