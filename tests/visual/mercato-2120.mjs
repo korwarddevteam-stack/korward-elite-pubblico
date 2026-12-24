@@ -60,18 +60,25 @@ const attendiFermata = async (page, n, ms) => { const t0 = Date.now(); while (Da
         console.log('B tasto:', JSON.stringify(t), 'scelta:', JSON.stringify(v));
         if (!v || !v.tasti) guasti.push('B: toccato «' + t.testo + '», la scelta della saga non e\' a schermo (' + JSON.stringify(v) + ')'); } } }
   if (FOTO) await page.screenshot({ path: FOTO + '-B.png' }); await page.close(); }
-// C — pausa con una scena che non si vede: niente pillola, un solo Ferma, la card lo dice, niente barra Gioca
+// C — una tela che non si vede (sotto la Home): la corsa NON va in pausa, niente pillola, mai due Ferma, niente barra Gioca
 { const page = await apri({}, () => { const c = document.createElement('canvas'); c.width = 300; c.height = 200; c.setAttribute('data-prova2120', '1'); c.style.cssText = 'position:fixed;left:20px;top:200px;width:300px;height:200px;z-index:-1'; document.body.appendChild(c); });
-  const ok = await parti(page); await sleep(4500);
+  await page.evaluate(() => { window.__CPM_PAUSA3D = null; });
+  const ok = await parti(page);
   if (!ok) guasti.push('C: corsa non partita'); else { giudicati++;
-    const v = await page.evaluate(() => { const vis = el => { const r = el.getBoundingClientRect(); if (!(r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight)) return false; const e = document.elementFromPoint(r.left + r.width / 2, Math.min(Math.max(r.top + r.height / 2, 1), innerHeight - 1)); return !!e && (e === el || el.contains(e)); };
-      return { corsa: !!document.querySelector('[data-cpm="salta1013-corsa"]'), pillola: [...document.querySelectorAll('[data-cpm="salta1242-pausa"]')].some(vis), ferma: [...document.querySelectorAll('button')].filter(x => vis(x) && /Ferma/.test(x.innerText || '')).length,
-        adesso: (document.querySelector('[data-cpm="salta1013-adesso"]')?.innerText || '').trim(), gioca: [...document.querySelectorAll('[data-cpm="gioca1939"]')].some(vis) }; });
+    const v = { campioni: 0, pillola: false, ferma2: false, gioca: false, adessoPausa: false };
+    for (let i = 0; i < 25; i++) { const c = await page.evaluate(() => { const vis = el => { const r = el.getBoundingClientRect(); if (!(r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight)) return false; const e = document.elementFromPoint(r.left + r.width / 2, Math.min(Math.max(r.top + r.height / 2, 1), innerHeight - 1)); return !!e && (e === el || el.contains(e)); };
+        if (!document.querySelector('[data-cpm="salta1013-corsa"]')) return null;
+        return { pillola: [...document.querySelectorAll('[data-cpm="salta1242-pausa"]')].some(vis), ferma: [...document.querySelectorAll('button')].filter(x => vis(x) && /Ferma/.test(x.innerText || '')).length,
+          adesso: (document.querySelector('[data-cpm="salta1013-adesso"]')?.innerText || '').trim(), gioca: [...document.querySelectorAll('[data-cpm="gioca1939"]')].some(vis) }; });
+      if (c) { v.campioni++; v.pillola ||= c.pillola; v.ferma2 ||= c.ferma > 1; v.gioca ||= c.gioca; v.adessoPausa ||= /pausa/i.test(c.adesso); }
+      await sleep(200); }
+    v.pausa = await page.evaluate(() => (window.__CPM_PAUSA3D || {}).pausa || 0);
+    v.fine = await page.evaluate(() => { const L = window.__CPM_SALTA153 || []; return (L[L.length - 1] || {}).motivo || null; });
     console.log('C:', JSON.stringify(v));
-    if (!v.corsa) guasti.push('C: la corsa non e\' piu\' in corso (non giudicato)');
+    if (!v.campioni) guasti.push('C: la corsa non si e\' vista in corso (non giudicato)');
+    if (v.pausa > 0 || v.adessoPausa) guasti.push('C: la corsa va in pausa per una tela che non si vede (' + v.pausa + ' passi in pausa)');
     if (v.pillola) guasti.push('C: pillola «Salto in pausa» sopra la Home senza scena a schermo');
-    if (v.ferma !== 1) guasti.push('C: ' + v.ferma + ' tasti «Ferma» a schermo');
-    if (!/pausa/i.test(v.adesso)) guasti.push('C: la card dice «' + v.adesso + '» mentre la corsa e\' in pausa');
+    if (v.ferma2) guasti.push('C: due tasti «Ferma» a schermo');
     if (v.gioca) guasti.push('C: barra «Gioca» toccabile durante la corsa'); }
   if (FOTO) await page.screenshot({ path: FOTO + '-C.png' }); await page.close(); }
 // D — saga e procuratore insieme: chi risponde al procuratore e riparte non trova di nuovo la stessa saga nella stessa settimana.

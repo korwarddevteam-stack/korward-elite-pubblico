@@ -83618,7 +83618,7 @@ const getThisWeekMatchday=()=>{
      coerente e l'autosalvataggio ha gia' scritto); se in 4 s non arriva, si ferma lo stesso. Rosso __CPM_NO_GFERMA = niente tasto fisso e
      il «Ferma» della Home ferma subito come prima. */
   const _gFerma=()=>!(typeof window!=='undefined'&&window.__CPM_NO_GFERMA);
-  const ferma163Ref=useRef(0);const[fermaChiesta163,setFermaChiesta163]=useState(false);const[scena163,setScena163]=useState(false);/* il tasto fisso compare SOLO dove il «Ferma» della card non si vede: scena 3D o finestra aperta (v. sotto) */
+  const ferma163Ref=useRef(0);const[fermaChiesta163,setFermaChiesta163]=useState(false);const[scena163,setScena163]=useState(false);const[coperta2120,setCoperta2120]=useState(false);/* il tasto fisso compare SOLO dove il «Ferma» della card non si vede: scena 3D o finestra aperta (v. sotto) */
   const _fermaSalto163=()=>{if(!_gFerma()){_saltaStop163("fermato da te");return;}if(ferma163Ref.current)return;ferma163Ref.current=Date.now();setFermaChiesta163(true);};
   /* [giro 165 · PO-364 opzione B, decisione PO «B e C insieme»] lo stesso tasto anche da PROFESSIONISTA («Vai al prossimo
      momento»): stessi percorsi veri, ma la fermata «partita» usa la posta allargata posta165 (src/08) e, da professionista,
@@ -83790,6 +83790,11 @@ const getThisWeekMatchday=()=>{
      Le fermate (mercato, chiamate, schermata cambiata...) restano valutate. Finita o saltata la scena, al passo dopo riprende.
      Testimone __CPM_PAUSA3D (tick in pausa / ripresa), rosso __CPM_NO_GSCENA = la corsa avanza sotto la scena. */
   const _scena3dViva=()=>{if(typeof document==='undefined'||(typeof window!=='undefined'&&window.__CPM_NO_GSCENA))return false;
+    /* [giro 2120 · PO-2347, coordinatore 24/12 su foto di Antonio: «un salto non deve mai restare in pausa senza una scena visibile»]
+       la pausa vale solo per cio' che il giocatore vede: la scena in arrivo (1,5 s fra la scelta e il montaggio), il riquadro di una
+       scena (anche senza tela, caricamento lento) o una tela il cui centro non e' coperto. Uno stato aperto senza riquadro o una tela
+       nascosta sotto la Home non fermano piu' la corsa. Rosso __CPM_NO_G2120 = regola del giro 1242. */
+    if(_g2120()){if(Date.now()-(scenaInArrivo1242.current||0)<1500)return true;return _scenaVista2120();}
     /* [giro 1242 · PO-1469, 22/12, Antonio «Quando vai al prossimo momento, si deve mettere in sospensione ... quando ci sono scene 3D»]
        la tela non basta: una scena gia' decisa (stato aperto, o in arrivo nei 250-400 ms fra la scelta e il montaggio) o il suo
        riquadro senza tela (caricamento lento sul telefono) mettono in pausa lo stesso. Rosso __CPM_NO_G1242. */
@@ -83809,6 +83814,12 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{if(!saltaTick163||!salta163||salta163.fase!=="corsa")return;
     try{
       const R=_salta163Ref.current;const _p3d=_scena3dViva();setScena163(_p3d?((_g2120()&&!_scenaVista2120())?"nascosta":true):false);
+      /* [giro 2120] il «Ferma» fisso compare solo se quello della card e' coperto da qualcosa (una finestra, una scena): prima bastava
+         una finestra APERTA nello stato, anche quella che la corsa sceglie da sola senza mostrarla, e i «Ferma» a schermo erano due */
+      if(_g2120()){try{const fb=document.querySelector('[data-cpm="salta163-ferma"]');let cop=true;if(fb){const r=fb.getBoundingClientRect(),H=window.innerHeight,W=window.innerWidth;
+        if(!(r.width>0&&r.height>0)||r.bottom<=0||r.top>=H)cop=false;else{const e=document.elementFromPoint(Math.min(Math.max(r.left+r.width/2,1),W-1),Math.min(Math.max(r.top+r.height/2,1),H-1));
+          if(e&&e.closest&&e.closest('[data-cpm="salta163-ferma-fisso"]'))cop=null;else cop=!(e&&(e===fb||fb.contains(e)));}}
+        if(cop!==null)setCoperta2120(cop);}catch(_e){}}
       if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=window.__CPM_PAUSA3D=window.__CPM_PAUSA3D||{pausa:0,riprese:0,ultima:false};if(_p3d)W.pausa++;else if(W.ultima)W.riprese++;W.ultima=_p3d;}catch(_e){}}
       if(ferma163Ref.current){const _pul=!weekLiveModal&&!showMatchPrompt&&!coachDecision&&!interviewModal;
         if(_p3d||_pul||Date.now()-ferma163Ref.current>4000){ferma163Ref.current=0;setFermaChiesta163(false);return _saltaStop163("fermato da te");}}
@@ -90657,7 +90668,7 @@ const getThisWeekMatchday=()=>{
           </Modal>
       )}
 
-      {_gFerma()&&salta163&&salta163.fase==="corsa"&&((scena163&&scena163!=="nascosta")||weekLiveModal||showMatchPrompt||coachDecision||interviewModal||careerMomentModal||milestoneModal)&&(<div data-cpm="salta163-ferma-fisso" style={{position:"fixed",left:SP.lg,right:SP.lg,bottom:"calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",zIndex:10060,display:"flex",justifyContent:"center",pointerEvents:"none"}}>
+      {_gFerma()&&salta163&&salta163.fase==="corsa"&&(!_g2120()||coperta2120)&&((scena163&&scena163!=="nascosta")||weekLiveModal||showMatchPrompt||coachDecision||interviewModal||careerMomentModal||milestoneModal)&&(<div data-cpm="salta163-ferma-fisso" style={{position:"fixed",left:SP.lg,right:SP.lg,bottom:"calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",zIndex:10060,display:"flex",justifyContent:"center",pointerEvents:"none"}}>
         {/* [Antonio 15/12 «sembra accavallarsi in maniera non armonica»] niente fondo nero col filo bianco e niente doppione con la card: il tasto fisso c'e' solo dove la card non si vede (scena 3D, finestre) ed e' una pillola del tema (fondo card, filo card, testo del brand, ombra morbida) */}
         {(scena163&&scena163!=="nascosta"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1242))?(/* [giro 1242 · PO-1469, 22/12] sopra una scena 3D la corsa e' IN PAUSA e lo dice: stato a sinistra, «Ferma» piccolo a destra (prima la pillola «Ferma il salto» faceva credere che le settimane scorressero sotto la scena) */
           <div data-cpm="salta1242-pausa" role="status" style={{pointerEvents:"auto",width:"100%",maxWidth:380,minHeight:52,boxSizing:"border-box",display:"flex",alignItems:"center",gap:SP.md,padding:"6px 6px 6px "+SP.lg+"px",borderRadius:RAD.lg,border:"1px solid "+TH.cardBorder,background:TH.card,boxShadow:"0 4px 16px rgba(0,0,0,0.35)"}}>
