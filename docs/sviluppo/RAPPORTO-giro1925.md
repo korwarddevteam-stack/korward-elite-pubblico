@@ -122,3 +122,11 @@ Richiesta del coordinatore (24/12 11:19): verificare con una ricerca LUNACOLA, V
 - Rosso `__CPM_NO_G1972` (fondale e scatole come prima). Verdi `spot-1773`, `spot-1171`, `impegni-863` (spot).
 - Cercato, niente da fare: il pullman (1020/1180) non porta sponsor. Firma del contratto e post social: da guardare nel giro successivo.
 - Foto `sponsor-1972-spot.png` (banco spot-1773, corpi accesi).
+
+# Giro 1973 / PO-2200 — Il simbolo anche sullo shooting dello sponsor
+
+- La scheda «shooting» dello sponsor personale (src/18) ha l'icona `simboloSponsor1929` davanti al nome, come le offerte (giro 1929).
+  Stesso rosso `__CPM_NO_G1929` (la funzione rende null), stesso guardiano `sponsor-1925` parte G.
+- Cercati e lasciati: la firma del contratto nell'ufficio del presidente non mostra sponsor; nei post social lo sponsor e' solo citato
+  in una riga di testo del Profilo («l'offerta di X vale +N%»), dove un'icona non aggiunge nulla.
+- Verdi: design-system, test:logic, griglia-mobile, career-critical, save-compat.
