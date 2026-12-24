@@ -108,3 +108,26 @@ Ho aggiunto a `misura-1887` il campo «ph», che porta la distanza fra l'osso de
 - (Ritirato.) Avevo scritto che in 3 scene su 6 il pallone si staccava prima del salto. Era lo strumento: il guardiano cercava il distacco come «passo del pallone oltre 0,25 u», e col pallone attaccato alla fronte quel passo lo fa anche il corpo che avanza. Ora il distacco è il fotogramma dopo il quale la distanza dalla testa cresce di oltre 0,3 u: in 6 scene su 6 il pallone parte con la testa a 1,73-1,79, cioè in cima al salto. Guardiano rifatto: verde e rosso come prima.
 - Nei cross gi50 un difensore avversario fa la clip di testa col pallone che cade a 1,2-1,9 u da lui. Non è un compagno e non l'ho toccato.
 - Gate PASS 14/14, fingerprint 00001505.
+
+# Giro 1891 / PO-2118 — lo stop del compagno sull'assist è sul suo piede
+
+Mandato del coordinatore (24/12, dalla frase di Antonio sulle chiusure): guardare da vicino i difensori che chiudono e i compagni che passano, stoppano e crossano.
+
+## Misura
+Con `misura-1887` ho girato 14 passaggi e cross intercettati, 20 cross respinti forzati e 16 assist riusciti, tutti coi corpi accesi.
+- **Stop del compagno.** Nel beat di controllo (src/12, `_rcvCtl`) il pallone veniva messo a 0,7 u in +x dalla radice logica. Quando lo stop comincia il pallone è ancora a circa 2 u, quindi salta in un solo fotogramma di 1,0-2,6 u (7 scene su 8). Se il compagno arriva di corsa di lato, a fine stop il pallone gli resta accanto, a 0,7-0,9 u dal piede più vicino (gi187, gi52, gi188). Col compagno fermo e girato verso la porta la distanza era già 0,2 u.
+- **Cross respinto (muro del giro 1287/1596).** Il pallone arriva quando la clip della scivolata è al 21-35% e il piede è a 0,7-0,9 u (gi72, gi93, gi94 in una corsa). Rifatta con l'esito forzato, la stessa lista dà 0,05-0,3 in metà delle scene: il dato cambia fra una corsa e l'altra. Ho provato ad anticipare la clip fino a gamba distesa all'arrivo: due scene peggioravano (2,0-2,2 u), quindi ho tolto la prova.
+
+## Correzione
+`src/12-three-match-view.jsx`, beat di controllo del ricevente. Col corpo disegnato, per tutta la durata dello stop il pallone rotola verso il piede più vicino, 0,15 u davanti a terra: al più 14 u/s rispetto al compagno e senza scatti. Quando parte il calcio del giro 1887 il pallone resta dov'è rispetto alla radice. Senza corpo vale la regola di prima. Rosso `__CPM_NO_G1891`.
+
+## Esito
+- Guardiano `npm run stop-1891` (6 scene, braccio rosso compreso).
+  - Verde: passo del pallone all'apertura 0,36-0,55 u e piede-pallone a fine stop 0,12-0,33 u.
+  - Rosso: passo 1,01-2,58 u e piede-pallone fino a 0,92 u, tutte e 6 le scene fuori soglia.
+- Foto di lato prima e dopo, gi52: `stop-compagno-prima-dopo.jpg`.
+
+## Visto e non fatto
+- Il cross respinto descritto sopra, perché non è stabile.
+- Nella clip `mx-soccer-tackle-3` dell'intercetto il difensore finisce a terra con una gamba alzata verso il cielo (gi160). È una clip di scivolata, quindi è del thread delle braccia in partita.
+- Nel tiro del compagno dopo lo stop, al distacco il piede è a 0,5-1,0 u in 3 scene su 8 (gi148, gi113, gi26), sia prima sia dopo la correzione. È la misura del giro 1887, presa qui con un criterio di distacco diverso: non l'ho toccata.
