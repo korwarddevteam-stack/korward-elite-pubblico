@@ -3115,7 +3115,12 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      cartelloni ovunque il loro depth-test passasse (renderOrder non ordina TRA i due pass). Fix: postMat
      transparent:true (opacity 1) → i pali entrano nel pass trasparente e il renderOrder 21 li mette DOPO i
      cartelloni ⇒ telaio SEMPRE in primo piano, in ogni stadio/inquadratura. */
-  const postMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:0.8,roughness:0.3,metalness:0.05,fog:false,depthTest:false,transparent:true,opacity:1});/* [7.8.25] emissive 1.0->0.8: meno "glow", aspetto più solido/pulito (pali «mal disegnati») */
+  /* [giro 1991 · PO-2218, Antonio 24/12 «Occhio c'ha la porta in testa»] LA PORTA STA AL SUO POSTO. Con depthTest:false pali e traversa erano stampati
+     sopra a tutto: anche sulla testa e sulle spalle di chi stava fra la camera e la porta (misurato sulla camera del gioco: fino a 243 punti su 5405
+     in un tiro). Il giro 1705 li rimetteva a posto solo nel primo piano dell'eroe. Lo stadio che nel 7.8.11 copriva la porta lontana oggi non la copre
+     piu' (misura-1991.mjs, tutti i modelli di stadio). Resta il pass trasparente col renderOrder 21: davanti ai cartelloni. Rosso __CPM_NO_G1991. */
+  const _prof1991=!(typeof window!=='undefined'&&window.__CPM_NO_G1991);
+  const postMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:0.8,roughness:0.3,metalness:0.05,fog:false,depthTest:_prof1991,transparent:true,opacity:1});/* [7.8.25] emissive 1.0->0.8: meno "glow", aspetto più solido/pulito (pali «mal disegnati») */
   /* [7.9.2 collaudo PO «pali/traversa non ancora disegnati bene, risolvi definitivamente»] VIA il contorno scuro
      inverted-hull (postOutMat): a distanza era LUI a far leggere il telaio come NERO col filo bianco dentro
      (verificato con screenshot far-goal). Col FONDALE scuro del 7.8.26 (qui ALLARGATO: copre pali+margine anche
@@ -3158,7 +3163,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      barra di fondo + montanti superiori che raccordano la traversa al retro — la porta diventa un BOX con
      profondità reale invece di un rettangolo piatto. Più sottile e meno luminoso del telaio frontale (legge
      come «dietro»); stesso pass trasparente, renderOrder 20 (sotto i pali frontali 21). */
-  const backMat=new THREE.MeshStandardMaterial({color:0xdfe4ea,emissive:0xdfe4ea,emissiveIntensity:0.35,roughness:0.45,metalness:0.05,fog:false,depthTest:false,transparent:true,opacity:1});
+  const backMat=new THREE.MeshStandardMaterial({color:0xdfe4ea,emissive:0xdfe4ea,emissiveIntensity:0.35,roughness:0.45,metalness:0.05,fog:false,depthTest:_prof1991,transparent:true,opacity:1});
   const _BR=0.055;postMat.userData.porta1705=backMat.userData.porta1705=1;/* [giro 1705] nel primo piano dell'eroe il telaio torna dietro ai corpi */
   [[-51,1],[51,-1]].forEach(([gx,sign])=>{
     const fx=gx+sign*2.4;// faccia anteriore della porta (verso il campo), appena davanti alla rete
