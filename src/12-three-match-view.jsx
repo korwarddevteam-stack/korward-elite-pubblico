@@ -7379,7 +7379,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         if(hero){o.hf=pj(hero.position.x,0.05,hero.position.z);o.hh=pj(hero.position.x,1.85,hero.position.z);o.hw=[+hero.position.x.toFixed(2),+hero.position.z.toFixed(2)];}
         if(ball){o.b=pj(ball.position.x,ball.position.y,ball.position.z);o.bw=[+ball.position.x.toFixed(2),+ball.position.y.toFixed(2),+ball.position.z.toFixed(2)];}
         o.c=[+camera.position.x.toFixed(2),+camera.position.y.toFixed(2),+camera.position.z.toFixed(2)];
-        {const fw=new V();camera.getWorldDirection(fw);o.dir=[+fw.x.toFixed(3),+fw.z.toFixed(3)];o.st=(sr.current._a1281&&sr.current._a1281.on)?1:(sr.current._a1807&&sr.current._a1807.on)?2:0;}/* [giro 2083] sguardo in pianta e stacco in corso (1 cross, 2 tiro del compagno) */
+        {const fw=new V();camera.getWorldDirection(fw);o.dir=[+fw.x.toFixed(3),+fw.z.toFixed(3)];{let m=99;for(const av of glbAvatars||[]){if(!av||!av.root||!av.root.visible||!av.proc||av.proc===hero)continue;const rx=av.proc.position.x-camera.position.x,rz=av.proc.position.z-camera.position.z,a=rx*fw.x+rz*fw.z;if(a>0.3&&Math.abs(rx*fw.z-rz*fw.x)<a*0.22+0.4)m=Math.min(m,Math.hypot(rx,rz));}o.vic=+m.toFixed(2);}/* [giro 2117] il corpo disegnato piu' vicino all'obiettivo, dentro il quadro */o.st=(sr.current._a1281&&sr.current._a1281.on)?1:(sr.current._a1807&&sr.current._a1807.on)?2:0;}/* [giro 2083] sguardo in pianta e stacco in corso (1 cross, 2 tiro del compagno) */
         {let n=0,inP=0,cielo=0;const cp=camera.position;for(let i=0;i<12;i++)for(let j=0;j<12;j++){n++;const v=new V(-1+(i+0.5)/6,-1+(j+0.5)/6,0.5).unproject(camera).sub(cp);
           if(v.y>=-1e-4){cielo++;continue;}const t=-cp.y/v.y,x=cp.x+v.x*t,z=cp.z+v.z*t;if(Math.abs(x)<=51&&Math.abs(z)<=35.5)inP++;}
          o.campo=+(inP/n).toFixed(3);o.cielo=+(cielo/n).toFixed(3);
@@ -19819,6 +19819,17 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               for(const i of _tieni)S._v1889.add(i);if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_G1889={n:_n89,v:S._v1889.size,t:_tieni.size};}
             /* [giro 1714 · PO-1941, rosso __CPM_NO_G1714] nella premiazione con la coppa non restano uno o due AVVERSARI spaiati in mezzo al campo (dopo i rigori portiere e un compagno erano in quadro dietro la squadra) */
             if(P.ceremony&&!P.ceremony.light&&P.ceremony.kind!=='maglia'&&P.ceremony.kind!=='promo'&&P.ceremony.kind!=='bigwin'&&_g1714())for(const x of _ord)if(x.index!==0&&x.av._team==='away')_tieni.delete(x.index);
+            /* [giro 2117 PO-2344, rosso __CPM_NO_G2117, guardiano sfiorato-2117] LA CAMERA CHE CORRE DI LATO NON SFIORA NESSUNO. MISURATO (partite vere, semi 41 e 48, contrasto vinto): nel finale la camera segue
+               l'eroe a 15-17 u/s e supera chi sta fra lei e lui; il corridoio 1806/2082 lo scansa al massimo a 11 u/s e per 2-3 fotogrammi una schiena enorme copriva la scena. Chi si trova FUORI dal quadro
+               a meno di 4,5 u dall'obiettivo non si disegna finche' non e' di nuovo fuori quadro e lontano: chi e' gia' in vista non sparisce mai. */
+            /* solo banco (__CPM_OST2117): 0,8 s dentro il finale un avversario attraversa il quadro da fuori a fuori, 2 u davanti all'obiettivo, in 0,5 s (come quando la camera lo supera correndo) */
+            if(_CPM_TEST&&window.__CPM_OST2117){const S7=sr.current,k7=P.hlSitKey,o7=S7._ost2117&&S7._ost2117.k===k7?S7._ost2117:(S7._ost2117={k:k7,t:0}),cp=camera.position;if(P.matchPhase==='hl_result'&&S7._o1800&&S7._o1800.L&&S7._o1800.t>0.8&&o7.t<0.5){const w=S7._d2117||(S7._d2117=new THREE.Vector3());camera.getWorldDirection(w);const l=Math.hypot(w.x,w.z)||1,ux=w.x/l,uz=w.z/l,la=2.5-10*o7.t;
+                const x=o7.m||(o7.m=_ord.find(x=>x.index!==0&&!x.av._isGk&&x.av._team==='away'));if(x){x.av.proc.position.x=cp.x+ux*2-uz*la;x.av.proc.position.z=cp.z+uz*2+ux*la;_tieni.add(x.index);}o7.t+=aDt;}}
+            {const S7=sr.current,on7=P.matchPhase==='hl_result'&&S7._o1800&&S7._o1800.L&&!P.ceremony&&!P.shootout&&!window.__CPM_NO_G2117;
+              if(!on7)S7._s2117=null;else{const h=S7._s2117||(S7._s2117=new Set()),dv=S7._d2117||(S7._d2117=new THREE.Vector3());camera.getWorldDirection(dv);const l=Math.hypot(dv.x,dv.z)||1,ux=dv.x/l,uz=dv.z/l;
+                for(const x of _ord){if(x.index===0||x.av._isGk)continue;const q=x.av.proc.position,rx=q.x-camera.position.x,rz=q.z-camera.position.z,av=rx*ux+rz*uz,fu=av<-0.3||Math.abs(rx*uz-rz*ux)>Math.max(0,av)*0.25+0.75,d=Math.hypot(rx,rz);
+                  if(h.has(x.index)){if(fu&&d>5||d>10)h.delete(x.index);}else if(fu&&d<4.5)h.add(x.index);
+                  if(h.has(x.index))_tieni.delete(x.index);}}}
             glbAvatars.forEach((av,index)=>{if(av&&av.root)av.root.visible=_tieni.has(index);});
             const _conta={lod0:0,lod1:0,lod2:0};
             glbAvatars.forEach(av=>{const l=av&&av._cgLod;if(l&&_conta[l]!==undefined)_conta[l]++;});
