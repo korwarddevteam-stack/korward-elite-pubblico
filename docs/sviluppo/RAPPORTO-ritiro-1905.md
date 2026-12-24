@@ -101,3 +101,16 @@ Nessuna foto nuova: cambia solo quale variante esce in ciascuna stagione, le sce
   Si ripetono in modo normale (5-8 decimi diversi su 10, il caso atteso e' ~6,5) tranne uno:
   **controfferta di ingaggio** (src/18 «counter», `<0,62`): stesso sì/no ogni stagione per club
   (milan n×9, realmadrid S×10, juventus S×10, psg n×10). Mercato: passato al coordinatore, non toccato.
+
+### Giro 1913, seconda parte — le tre correzioni accese (scelte di Antonio 24/12 12:38)
+
+Schede del thread: «Sì, per tutti dalle prossime partite» (meteo + stile del mister di prima) e «Sì, per tutti dalle
+prossime trattative» (controfferta). `VARIO1913` in src/08 (`_g1913`, `_seme1913`; prova `window.__CPM_G1913="nessuno"`
+= gioco di prima). Misurato col guardiano `npm run meteo-1913` (verde + rosso visto):
+- meteo: stesso tempo dell'anno prima 83,3% → 12,7%, pioggia 12,2% → 9,6%;
+- mister di prima: 2 → 5 stili su 10 stagioni;
+- controfferta: club che cambiano risposta 5/10 → 10/10, quota del sì 43% → 47% (la soglia 0,62 è invariata: il 43%
+  di oggi viene dal primo numero di xorshift su questi semi).
+Nulla si salva: le partite già giocate restano com'erano. impulsi-775 T0 confronta ora col seme mescolato.
+Verdi: meteo-1913, impulsi-775, esordio-912, semi-1912, test:logic (81), save-compat (15).
+Non girati: gate, partita-vera, career-critical.

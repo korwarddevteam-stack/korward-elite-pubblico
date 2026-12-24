@@ -1087,8 +1087,18 @@ function seasonalWeights(wk){
    della settimana nella citta' del club. Con la partita in casa le due cose coincidono per costruzione; in trasferta la
    partita si gioca sotto il cielo dell'altra citta', come prima. Guardiano impulsi-775, rosso __CPM_NO_G775. */
 function oraSettimana775(wk,ss){const h=Math.abs(hashStr("koh_"+(wk*37+ss*7+wk)));const hr=[12,14,15,15,15,17,18,20,20,21,21][h%11];return hr<19?"day":hr<21?"dusk":"night";}
+/* [giro 1913 · PO-2140] SEMI CHE CAMBIANO DAVVERO FRA LE STAGIONI, PRONTI E SPENTI (aspettano la scelta di Antonio).
+   hashStr(...+settimana+stagione) cambia solo nei bit bassi: letto %10000/10000 (meteo), >>3 (stile del mister di prima)
+   o come primo numero di seededRng (controfferta) da' lo stesso esito quasi ogni anno. Misurato (meteo-1913.mjs):
+   stesso tempo dell'anno prima 83,3% -> 12,7%, pioggia 12,2% -> 9,6%. Ogni voce si accende in VARIO1913; per le prove
+   window.__CPM_G1913="meteo,mister,contro" (o "tutto") la accende, "nessuno" le spegne tutte. */
+const VARIO1913={meteo:true,mister:true,contro:true};/* Antonio 24/12, schede: 12:38 «Sì, per tutti dalle prossime partite» (meteo + mister di prima), 12:38 «Sì, per tutti dalle prossime trattative» (controfferta) */
+function _g1913(k){const w=(typeof window!=='undefined')?window.__CPM_G1913:undefined;
+  if(typeof w==='string'){if(w==='nessuno')return false;if(w==='tutto'||w.split(',').indexOf(k)>=0)return true;}
+  return !!VARIO1913[k];}
+function _seme1913(k,h){return _g1913(k)?_mix32(h):h;}
 function meteoSede775(seedClub,venue,wk,ss,tod,neutro){
-  const seed=hashStr(((seedClub&&seedClub.id)||"x")+wk+ss);
+  const seed=_seme1913("meteo",hashStr(((seedClub&&seedClub.id)||"x")+wk+ss));
   const _clim=neutro?{}:climateWeights(venue);
   const _seas=seasonalWeights(wk);
   const pool=WEATHER_TYPES
@@ -1777,7 +1787,7 @@ function chiamata912(p){try{
   return{...c,club:{...madre,isU18:false},opp,giocata};
 }catch(_e){return null;}}
 /* il mister della prima squadra (nome seedato sul club madre e la stagione: nessun campo salvato) */
-function misterPrima912(p){const m=clubMadre912(p);const k=Math.abs(hashStr("ps153|mister|"+((m&&m.id)||"x")+"|"+((p&&p.season)||1)));return{name:"Mister "+COACH_NAMES[k%COACH_NAMES.length],style:COACH_STYLES[(k>>3)%COACH_STYLES.length].style,trustMod:0};}
+function misterPrima912(p){const m=clubMadre912(p);const k=Math.abs(hashStr("ps153|mister|"+((m&&m.id)||"x")+"|"+((p&&p.season)||1)));return{name:"Mister "+COACH_NAMES[k%COACH_NAMES.length],style:COACH_STYLES[((_g1913("mister")?_mix32(k):(k>>3))>>>0)%COACH_STYLES.length].style,trustMod:0};}
 /* D13: una presenza in prima squadra nella stagione sblocca il primo contratto del club madre da OVR 62 */
 /* il dopo-partita con la prima squadra, UNO per tutti i percorsi (dal vivo: onMatchEnd · simulata: Simula/Avanza). Conti a parte in
    p.ps153 (non entrano in gol/presenze della Primavera ne' nell'Indice), ma nei totali di carriera (D3: totalMatches/Goals/Assists, che

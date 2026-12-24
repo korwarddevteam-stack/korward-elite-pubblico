@@ -10582,8 +10582,18 @@ function seasonalWeights(wk){
    della settimana nella citta' del club. Con la partita in casa le due cose coincidono per costruzione; in trasferta la
    partita si gioca sotto il cielo dell'altra citta', come prima. Guardiano impulsi-775, rosso __CPM_NO_G775. */
 function oraSettimana775(wk,ss){const h=Math.abs(hashStr("koh_"+(wk*37+ss*7+wk)));const hr=[12,14,15,15,15,17,18,20,20,21,21][h%11];return hr<19?"day":hr<21?"dusk":"night";}
+/* [giro 1913 · PO-2140] SEMI CHE CAMBIANO DAVVERO FRA LE STAGIONI, PRONTI E SPENTI (aspettano la scelta di Antonio).
+   hashStr(...+settimana+stagione) cambia solo nei bit bassi: letto %10000/10000 (meteo), >>3 (stile del mister di prima)
+   o come primo numero di seededRng (controfferta) da' lo stesso esito quasi ogni anno. Misurato (meteo-1913.mjs):
+   stesso tempo dell'anno prima 83,3% -> 12,7%, pioggia 12,2% -> 9,6%. Ogni voce si accende in VARIO1913; per le prove
+   window.__CPM_G1913="meteo,mister,contro" (o "tutto") la accende, "nessuno" le spegne tutte. */
+const VARIO1913={meteo:true,mister:true,contro:true};/* Antonio 24/12, schede: 12:38 «Sì, per tutti dalle prossime partite» (meteo + mister di prima), 12:38 «Sì, per tutti dalle prossime trattative» (controfferta) */
+function _g1913(k){const w=(typeof window!=='undefined')?window.__CPM_G1913:undefined;
+  if(typeof w==='string'){if(w==='nessuno')return false;if(w==='tutto'||w.split(',').indexOf(k)>=0)return true;}
+  return !!VARIO1913[k];}
+function _seme1913(k,h){return _g1913(k)?_mix32(h):h;}
 function meteoSede775(seedClub,venue,wk,ss,tod,neutro){
-  const seed=hashStr(((seedClub&&seedClub.id)||"x")+wk+ss);
+  const seed=_seme1913("meteo",hashStr(((seedClub&&seedClub.id)||"x")+wk+ss));
   const _clim=neutro?{}:climateWeights(venue);
   const _seas=seasonalWeights(wk);
   const pool=WEATHER_TYPES
@@ -11272,7 +11282,7 @@ function chiamata912(p){try{
   return{...c,club:{...madre,isU18:false},opp,giocata};
 }catch(_e){return null;}}
 /* il mister della prima squadra (nome seedato sul club madre e la stagione: nessun campo salvato) */
-function misterPrima912(p){const m=clubMadre912(p);const k=Math.abs(hashStr("ps153|mister|"+((m&&m.id)||"x")+"|"+((p&&p.season)||1)));return{name:"Mister "+COACH_NAMES[k%COACH_NAMES.length],style:COACH_STYLES[(k>>3)%COACH_STYLES.length].style,trustMod:0};}
+function misterPrima912(p){const m=clubMadre912(p);const k=Math.abs(hashStr("ps153|mister|"+((m&&m.id)||"x")+"|"+((p&&p.season)||1)));return{name:"Mister "+COACH_NAMES[k%COACH_NAMES.length],style:COACH_STYLES[((_g1913("mister")?_mix32(k):(k>>3))>>>0)%COACH_STYLES.length].style,trustMod:0};}
 /* D13: una presenza in prima squadra nella stagione sblocca il primo contratto del club madre da OVR 62 */
 /* il dopo-partita con la prima squadra, UNO per tutti i percorsi (dal vivo: onMatchEnd · simulata: Simula/Avanza). Conti a parte in
    p.ps153 (non entrano in gol/presenze della Primavera ne' nell'Indice), ma nei totali di carriera (D3: totalMatches/Goals/Assists, che
@@ -88759,7 +88769,7 @@ const getThisWeekMatchday=()=>{
               <div style={{background:TH.bgBlue,borderRadius:_g299()?RAGGI299.annidato:RAD.sm/* [giro 299 PO-564] il riquadro (8) conteneva un tasto piu' tondo di lui (12): regola 1, il figlio non supera il padre */,padding:"9px 12px",marginBottom:8,border:"1px solid "+TH.bdBlue}}>
                 <div style={{fontSize:FS.caption,color:TH.brandText,fontWeight:700,marginBottom:4}}>🤵 Il tuo procuratore propone una controproposta:</div>
                 <div style={{fontSize:FS.caption,color:TH.text}}>Stipendio: <strong>{_fmtWageY133(Math.round((transferOffer.wage||577)*1.20))}/anno</strong> · Durata: <strong>{durataContro1559(player,transferOffer)} stagion{durataContro1559(player,transferOffer)===1?"e":"i"}</strong>{/* [PO-438] dai 32 anni il rilancio non allunga oltre il tetto */}</div>
-                <button onClick={()=>setTransferOffer(o=>{if(!no249()&&(!o||o._counter))return o;/* [giro 249, dubbio 7 del 238 — rosso __CPM_NO_G249] l'offerta chiusa nello stesso fotogramma (o gia' rilanciata da un secondo tocco) resta com'e': prima o era null e CareerApp andava in crash (TypeError su o.club) */const _okC=seededRng((Math.abs(hashStr((o.club?.id||"x")+"|counter|"+(player.season||1)))>>>0)||1)()<0.62;/* [5.98.0 EC-7] il club può DIRE NO */return _okC?{...o,wage:Math.round((o.wage||500)*1.20),duration:durataContro1559(player,o),_counter:true}:{...o,_counter:"rejected"};})} data-cpm="controproposta-v2" style={{marginTop:8,minHeight:44,padding:"8px 14px",borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TINTE.tasto,color:TH.text,fontSize:FS.small,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}/* [PO-302 tappa 2b] era bianco con testo rosa chiaro (2,13:1) e alto 27 px: tasto secondario V2, 44 px */>Fai la controproposta →</button>
+                <button onClick={()=>setTransferOffer(o=>{if(!no249()&&(!o||o._counter))return o;/* [giro 249, dubbio 7 del 238 — rosso __CPM_NO_G249] l'offerta chiusa nello stesso fotogramma (o gia' rilanciata da un secondo tocco) resta com'e': prima o era null e CareerApp andava in crash (TypeError su o.club) */const _okC=seededRng((Math.abs(_seme1913("contro",hashStr((o.club?.id||"x")+"|counter|"+(player.season||1))))>>>0)||1)()<0.62/* [giro 1913] spento finche' Antonio non sceglie */;/* [5.98.0 EC-7] il club può DIRE NO */return _okC?{...o,wage:Math.round((o.wage||500)*1.20),duration:durataContro1559(player,o),_counter:true}:{...o,_counter:"rejected"};})} data-cpm="controproposta-v2" style={{marginTop:8,minHeight:44,padding:"8px 14px",borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TINTE.tasto,color:TH.text,fontSize:FS.small,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}/* [PO-302 tappa 2b] era bianco con testo rosa chiaro (2,13:1) e alto 27 px: tasto secondario V2, 44 px */>Fai la controproposta →</button>
               </div>
             )}
             {transferOffer._counter===true&&<div style={{fontSize:FS.small,color:TH.txGreen,fontWeight:700,marginBottom:8,textAlign:"center"}}>✅ Controproposta accettata dal club! Stipendio e durata aggiornati.</div>}{transferOffer._counter==="rejected"&&<div style={{fontSize:FS.small,color:TH.txRed,fontWeight:700,marginBottom:8,textAlign:"center"}}>❌ Il club non rilancia: restano i termini originali.</div>}
