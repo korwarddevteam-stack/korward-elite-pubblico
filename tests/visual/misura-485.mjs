@@ -61,7 +61,7 @@ async function scenario(sc, vista) {
   const vp = vista === 'pc' ? { width: 1280, height: 720 } : { width: 412, height: 915 };
   const ctx = await b.newContext({ viewport: vp, serviceWorkers: 'block' }); await installCdnRoutes(ctx); const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
   await page.addInitScript(o => { window.__CPM_GLB = !!o.glb; window.__CPM_TOD = o.tod; window.__CPM_PRESENT = 1; window.__CPM_WALKTEST74 = 1; window.__CPM_G245W = []; window.__CPM_TIPO206 = o.tipo;
-    if (o.tpl) { window.__CPM_STADIUM_TPL_FORCE = o.tpl; window.__CPM_STADIUM_CAP_FORCE = o.cap; } if (o.rosso) window.__CPM_NO_G485 = true;
+    if (o.tpl) { window.__CPM_STADIUM_TPL_FORCE = o.tpl; window.__CPM_STADIUM_CAP_FORCE = o.cap; } if (o.rosso) { window.__CPM_NO_G485 = true; window.__CPM_NO_G1730 = 1; } /* [giro 1730] il difetto sta nelle bandiere di prima: il rosso le rimette */
     localStorage.setItem('cpm-v3', JSON.stringify(o.s));
     const iv = setInterval(() => { const T = window.THREE; if (!T) return; clearInterval(iv); if (T.__p485) return; T.__p485 = 1; const add = T.Object3D.prototype.add; T.Object3D.prototype.add = function () { if (this.isScene) window.__SC485 = this; return add.apply(this, arguments); }; }, 5);
   }, { s: salvataggio(sc), tpl: TPL[sc.tpl] ? sc.tpl : null, cap: TPL[sc.tpl] || 0, tod: TOD, glb: GLB, rosso: ROSSO, tipo: sc.tipo });
