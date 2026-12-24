@@ -6556,7 +6556,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
         const _chiudi=()=>setGalaOff(true);
         const _rv199=(typeof window!=='undefined'&&window.__CPM_NO_BUSTA199)?3:busta199;
         return(<div data-cpm="gala51" style={{position:"fixed",inset:0,zIndex:9997,background:"#07060c"}}>
-          <GalaStage3D beat={mom&&_rv199>=3?3:0} act={mom?mom.i:(g51===0?0:1)} heroWins={!!mom&&_rv199>=3&&!!(mom.a.rows&&mom.a.rows[0]&&mom.a.rows[0].isPlayer)} avatarId={player.avatarId||0} seed={7} senzaCorpi={false}/>
+          <GalaStage3D beat={mom&&_rv199>=3?3:0} act={mom?mom.i:(g51===0?0:1)} heroWins={!!mom&&_rv199>=3&&!!(mom.a.rows&&mom.a.rows[0]&&mom.a.rows[0].isPlayer)} avatarId={player.avatarId||0} seed={_semeGala1912(player&&player.name,season)} senzaCorpi={false}/>
           <div style={{position:"absolute",inset:0,background:"linear-gradient(180deg,rgba(7,6,12,0.45) 0%,rgba(7,6,12,0) 16%,rgba(7,6,12,0) 60%,rgba(7,6,12,0.7) 100%)",pointerEvents:"none"}}/>
           <div style={{position:"absolute",top:"calc(14px + env(safe-area-inset-top, 0px))",left:0,right:0,textAlign:"center",fontSize:FS.caption,fontWeight:FW.bold,color:"#d4a017",textTransform:"uppercase",letterSpacing:2.4}}>
             {mom?`Premio · ${mom.a.title}`:rie?"Gli altri premi della serata":`La notte del Galà · Stagione ${season}`}</div>
@@ -6637,7 +6637,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
       {_galaOn&&!_g51&&(
         <div style={{position:"fixed",inset:0,zIndex:9997,background:"radial-gradient(circle at 50% 18%, #1c1408 0%, #07060c 62%)",display:"flex",alignItems:"center",justifyContent:"center",padding:18}}>
           {/* [7.24.0] PALCO 3D dietro il gala (fallback = il gradiente qui sopra se WebGL non parte) — [7.33.0] beat/heroWins per ATTO: luci e coriandoli si riaccendono a ogni premio */}
-          <GalaStage3D beat={galaN} act={galaAct} heroWins={!!(_galaTop3[0]&&_galaTop3[0].isPlayer)} avatarId={player.avatarId||0} seed={7} senzaCorpi={!(typeof window!=='undefined'&&window.__CPM_NO946)}/>
+          <GalaStage3D beat={galaN} act={galaAct} heroWins={!!(_galaTop3[0]&&_galaTop3[0].isPlayer)} avatarId={player.avatarId||0} seed={_semeGala1912(player.name,season)} senzaCorpi={!(typeof window!=='undefined'&&window.__CPM_NO946)}/>
           <GalaScena2D club={player.club||null} beat={galaN} act={galaAct} heroWins={!!(_galaTop3[0]&&_galaTop3[0].isPlayer)} avatarId={player.avatarId||0} seed={typeof hashStr==="function"?hashStr((player.name||"H")+"|gala|"+(season||1)):7}/>
           <div style={{position:"absolute",inset:0,background:"linear-gradient(180deg,rgba(7,6,12,0.30) 0%,rgba(7,6,12,0.06) 34%,rgba(7,6,12,0.62) 78%,rgba(7,6,12,0.82) 100%)",pointerEvents:"none"}}/>
           <div style={{maxWidth:420,width:"100%",textAlign:"center",position:"relative"}}>
@@ -7816,6 +7816,15 @@ const _g1905=()=>typeof window==='undefined'||!window.__CPM_NO_G1905;
    e' parcheggiato oltre l'angolo del campo, dalla parte da cui la squadra arriva, solo nella scena «arrivo». Una tela per la fiancata e una per i
    vetri (512 px), materiali senza ombre proiettate. Rosso window.__CPM_NO_G1906 = l'arrivo di prima. Testimone __CPM_R518.bus1906. Guardiano ritiro-1905. */
 const _g1906=()=>typeof window==='undefined'||!window.__CPM_NO_G1906;
+/* [giro 1910 PO-2137] COSTO DEL RITIRO: gli oggetti fermi aggiunti dai giri 1905-1907 (panca, pullman, fotocellule e corsie) erano fatti di
+   tanti pezzi piccoli, una chiamata di disegno ciascuno (scatti +61 chiamate, +22%). Qui si cuciono in una mesh per materiale, nel sistema
+   del gruppo: stesso aspetto, stessi materiali, meno chiamate e meno geometrie vive. Rosso __CPM_NO_G1910. */
+const _g1910=()=>typeof window==='undefined'||!window.__CPM_NO_G1910;
+function _cuci1910(T,g){if(!_g1910()||!g)return g;try{g.updateMatrixWorld(true);const inv=new T.Matrix4().copy(g.matrixWorld).invert(),per=new Map();
+  g.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||Array.isArray(o.material))return;const k=o.material.uuid;if(!per.has(k))per.set(k,[]);per.get(k).push(o);});
+  const via=new Set();per.forEach(L=>{if(L.length<2)return;const pz=L.map(o=>({geo:o.geometry,m4:new T.Matrix4().multiplyMatrices(inv,o.matrixWorld)}));
+    const m=new T.Mesh(_unisci1086(pz),L[0].material);m.userData.cuci1910=L.length;m.renderOrder=L[0].renderOrder;g.add(m);L.forEach(o=>{via.add(o.geometry);o.parent.remove(o);});});
+  via.forEach(x=>x.dispose());}catch(_e){}return g;}
 function _bus1906(T,o){const g=new T.Group();g.name='bus1906';const L=12.4,HL=L/2,Wd=2.5,Z=Wd/2,noi=o.noi||'#6c1f2e',noi2=o.noi2||'#f5f5f5';
   const lum=(h)=>{const c=new T.Color(h);return 0.299*c.r+0.587*c.g+0.114*c.b>0.6;};
   const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.anisotropy=2;return t;};
@@ -7846,16 +7855,16 @@ function _bus1906(T,o){const g=new T.Group();g.name='bus1906';const L=12.4,HL=L/
   /* ombra morbida sotto */
   {const ot=tela(64,64,(c,w,h)=>{const gr=c.createRadialGradient(32,32,4,32,32,32);gr.addColorStop(0,'rgba(0,0,0,0.55)');gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(0,0,w,h);});
     const om=new T.Mesh(new T.PlaneGeometry(L+2.2,Wd+1.8),new T.MeshBasicMaterial({map:ot,transparent:true,depthWrite:false}));om.rotation.x=-Math.PI/2;om.position.y=0.03;g.add(om);}
-  return g;}
+  return _cuci1910(T,g);}
 function _panca1905(T,w){const g=new T.Group();g.userData.panca1905=1;const legno=new T.MeshStandardMaterial({color:0xb98a55,roughness:0.75}),fe=new T.MeshStandardMaterial({color:0x5b6068,roughness:0.45,metalness:0.6});
   const dg=new T.BoxGeometry(w,0.035,0.12);for(let i=0;i<3;i++){const d=new T.Mesh(dg,legno);d.position.set(0,0.445,-0.14+i*0.14);g.add(d);}
   const gg=new T.BoxGeometry(0.05,0.43,0.05),tg=new T.BoxGeometry(0.05,0.04,0.40),n=Math.max(2,Math.round(w/1.6)+1);
   for(let k=0;k<n;k++){const x=-w/2+0.18+k*(w-0.36)/(n-1);for(const z of [-0.16,0.16]){const l=new T.Mesh(gg,fe);l.position.set(x,0.215,z);g.add(l);}const t=new T.Mesh(tg,fe);t.position.set(x,0.41,0);g.add(t);const b=new T.Mesh(tg,fe);b.position.set(x,0.08,0);g.add(b);}
-  return g;}
+  return _cuci1910(T,g);}
 /* [giro 1907 PO-2134] test atletici leggibili: corsie dipinte, fotocellule sui due traguardi, tabellone col tempo dello scatto. Prima erano
    quattro coppie di coni sparse sul prato: da 384 px non si capiva che prova fosse. Tutto fermo e condiviso (una geometria per tipo). */
 const _g1907=()=>typeof window==='undefined'||!window.__CPM_NO_G1907;
-function _test1907(T,g,o){const bianco=new T.MeshBasicMaterial({color:0xf2f6f8});const nero=new T.MeshStandardMaterial({color:0x1b1f24,roughness:0.6});
+function _test1907(T,g0,o){const g=new T.Group();g0.add(g);const bianco=new T.MeshBasicMaterial({color:0xf2f6f8});const nero=new T.MeshStandardMaterial({color:0x1b1f24,roughness:0.6});
   const palo=new T.MeshStandardMaterial({color:0xd7dbe0,roughness:0.35,metalness:0.6});const rosso=new T.MeshBasicMaterial({color:0xff3b30});
   const gL=new T.PlaneGeometry(0.08,19.6);[-6,-3,0,3,6].forEach(x=>{const m=new T.Mesh(gL,bianco);m.rotation.x=-Math.PI/2;m.position.set(x,0.011,21);g.add(m);});
   const gT=new T.PlaneGeometry(12,0.1);{const m=new T.Mesh(gT,bianco);m.rotation.x=-Math.PI/2;m.position.set(0,0.012,30.8);g.add(m);}
@@ -7872,7 +7881,7 @@ function _test1907(T,g,o){const bianco=new T.MeshBasicMaterial({color:0xf2f6f8})
   const pan=new T.Mesh(new T.PlaneGeometry(1.5,0.75),new T.MeshBasicMaterial({map:tx}));pan.position.y=1.55;st.add(pan);
   const cor=new T.Mesh(new T.BoxGeometry(1.6,0.85,0.06),nero);cor.position.set(0,1.55,-0.04);st.add(cor);
   [-0.6,0.6].forEach(dx=>{const gb=new T.Mesh(new T.CylinderGeometry(0.03,0.03,1.15,8),palo);gb.position.set(dx,0.58,-0.06);st.add(gb);});
-  o.A518.cron1907={scrivi,ultimo:-1};}
+  _cuci1910(T,g);o.A518.cron1907={scrivi,ultimo:-1};}
 /* [giro 1908 PO-2135] PETTORINE NELLA PARTITELLA. Mezza partitella col pettorale fluo sopra la maglia: disegnato nello shader della maglia
    (stesso schema di _stemma1838, src/12), solo sul busto nella posa di legame (|x| sotto il giro manica), scollo e giro manica a curva,
    bordo piu' scuro; copre stemma, sponsor e numero, pieghe e luci restano. Copia del materiale per sorgente (le maglie sono condivise
@@ -7894,6 +7903,25 @@ function _pettMat1908(m){if(!m||!(m.isMeshStandardMaterial||m.isMeshPhongMateria
 function _pettorina1908(av,on){if(!av)return 0;let n=0;av.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;
   if(on){const m=o.material;if(m.name!=='HyperShirt'||o.userData.vera1908)return;const c=_pettMat1908(m);if(!c)return;o.userData.vera1908=m;o.material=c;n++;}
   else if(o.userData.vera1908){o.material=o.userData.vera1908;o.userData.vera1908=null;n++;}});return n;}
+/* [giro 1911 PO-2138] OGNI STAGIONE IL SUO POSTO. Il piano del ritiro cambia localita' ogni stagione (14, col loro clima: ritiroPlan, src/10),
+   ma il 3D ne leggeva solo «montagna»: lago, mare, pineta, terme e valle avevano lo stesso paesaggio di collina. Qui il clima della localita'
+   sceglie il paesaggio: monti (vette, come prima) · acqua (lago o mare oltre gli alberi, colline basse) · pini (quasi solo abeti) · caldo
+   (erba e colline bruciate dal sole, aria calda) · valle (foschia piu' vicina) · collina (com'era). Nessun oggetto nuovo tranne l'acqua (un
+   piano). Rosso __CPM_NO_G1911: un solo paesaggio per tutte tranne la montagna. */
+const _g1911=()=>typeof window==='undefined'||!window.__CPM_NO_G1911;
+function _semeRitiro1911(cid,tag,sn){const h=Math.abs(hashStr(String(cid||"x")+"|"+tag+"|"+(sn||1)));return _g1911()&&typeof _mix32==="function"?_mix32(h):h;}/* hashStr di due stagioni vicine differisce di pochi bit: senza mescolare ora (sempre sera), ordine delle scene, cartelloni, pelli e portiere erano gli stessi quasi ogni anno */
+/* [giro 1912 PO-2139] lo stesso difetto del ritiro nelle altre scene fuori partita: un seme da hashStr con la stagione in fondo letto dal
+   generatore R=n=>LCG(seme+n*K)/2^32 cambia di pochi millesimi da un anno all'altro (misura semi-1912.mjs: presentazione e impegni
+   ampiezza 0,50 contro 0,83 di un seme sano, i numeri delle stagioni 2-9 quasi uguali; il galà 3D aveva il seme FISSO 7). Si mescola il
+   seme: cambia solo l'aspetto della scena. Rosso __CPM_NO_G1912. */
+const _g1912=()=>typeof window==='undefined'||!window.__CPM_NO_G1912;
+function _semeVario1912(h){h=Math.abs(h|0)>>>0;return _g1912()&&typeof _mix32==="function"?_mix32(h):h;}
+function _semeGala1912(nome,sn){return _g1912()?_semeVario1912(hashStr(String(nome||"H")+"|gala3d|"+(sn||1))):7;}
+function _oraRitiro1911(seme){const r=(((Math.imul((seme+Math.imul(9001,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);return r<0.5?"day":"dusk";}
+function _paes1911(plan){const c=String((plan&&plan.loc&&plan.loc.clima)||"")+" "+String((plan&&plan.loc&&plan.loc.n)||"");
+  if(/montagna|alpin|quota|rigido/i.test(c))return "monti";if(!_g1911())return "collina";
+  if(/lago|mare|insulare|atlantic|brezza|costa|isola/i.test(c))return "acqua";if(/pini|pineta|ombroso/i.test(c))return "pini";
+  if(/caldo|asciutto|termale/i.test(c))return "caldo";if(/umido|valle/i.test(c))return "valle";return "collina";}
 function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",comando=null,stagione=1,onFoto=null,nomi=null,heroNum=0,pausa=false}){
   const ref=React.useRef(null);const st=React.useRef({cmd:null,onFoto:null,modo:"vivo",pausa:false});st.current.cmd=comando;st.current.onFoto=onFoto;st.current.modo=modo;st.current.pausa=!!pausa;st.current.nomi=nomi;
   React.useEffect(()=>{
@@ -7906,23 +7934,24 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W(),H());
     host.appendChild(renderer.domElement);renderer.domElement.style.cssText="position:absolute;inset:0;width:100%;height:100%;";
     try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__R1182=renderer;}catch(_e){}/* [giro 1182] solo banco: il guardiano conta chiamate e fotogrammi */
-    const seme=Math.abs(hashStr(String((club&&club.id)||"x")+"|r481|"+stagione));
+    const seme=_semeRitiro1911((club&&club.id)||"x","r481",stagione);/* [giro 1911] hashStr di due stagioni vicine differisce di pochi bit: senza mescolare, ora (sempre sera), cartelloni, pelli e portiere erano gli stessi ogni anno */
     const R=n=>(((Math.imul((seme+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
-    const _tod=(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD&&/^(day|dusk)$/.test(String(window.__CPM_TOD||"")))?window.__CPM_TOD:(a489?(R(9001)<0.5?"day":"dusk"):(campoV?"dusk":"day"));
-    const sera=_tod!=="day";
-    const scene=new T.Scene();scene.fog=new T.Fog(sera?0xe9a56a:0xcfe6f7,70,260);
+    const _tod=(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD&&/^(day|dusk)$/.test(String(window.__CPM_TOD||"")))?window.__CPM_TOD:(a489?_oraRitiro1911(seme):(campoV?"dusk":"day"));
+    const sera=_tod!=="day";const PA=_paes1911(plan);
+    const scene=new T.Scene();scene.fog=new T.Fog(sera?0xe9a56a:(PA==="caldo"?0xeadcc4:PA==="valle"?0xd6e0e6:0xcfe6f7),PA==="valle"?42:70,PA==="valle"?190:260);
     if(typeof sviluppoColore178==='function')sviluppoColore178(renderer,scene,{luce:1,nome:'ritiro481'});
     const cam=new T.PerspectiveCamera(campoV?34:40,W()/H(),0.3,600);
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
-    const stato={idea,ora:_tod,pronta:false,corpi:0,fase:"attesa",t:0,esito:null,modo:st.current.modo,figurine:0,a489};
+    const stato={idea,ora:_tod,paes1911:PA,pronta:false,corpi:0,fase:"attesa",t:0,esito:null,modo:st.current.modo,figurine:0,a489};
     const S={};try{window.__CPM_R481=stato;}catch(_e){}
     /* ── cielo: una sfera con la sfumatura dell'ora ── */
     {const c=document.createElement("canvas");c.width=4;c.height=256;const g=c.getContext("2d"),gr=g.createLinearGradient(0,0,0,256);
-      (sera?[[0,"#1b2350"],[0.28,"#4f4583"],[0.42,"#d97b4a"],[0.5,"#ffcf8c"],[1,"#ffcf8c"]]:[[0,"#2b78cc"],[0.4,"#86c0ec"],[0.5,"#dcefff"],[1,"#dcefff"]]).forEach(s=>gr.addColorStop(s[0],s[1]));
+      (sera?[[0,"#1b2350"],[0.28,"#4f4583"],[0.42,"#d97b4a"],[0.5,"#ffcf8c"],[1,"#ffcf8c"]]:PA==="valle"?[[0,"#7f8e9c"],[0.4,"#b4bec7"],[0.5,"#dfe3e6"],[1,"#dfe3e6"]]:PA==="caldo"?[[0,"#4a8fd4"],[0.4,"#a9cbe6"],[0.5,"#f4e7cc"],[1,"#f4e7cc"]]:PA==="acqua"?[[0,"#1d6ad8"],[0.4,"#6fb6f0"],[0.5,"#d6f0ff"],[1,"#d6f0ff"]]:[[0,"#2b78cc"],[0.4,"#86c0ec"],[0.5,"#dcefff"],[1,"#dcefff"]]).forEach/* [giro 1911] il cielo del posto: valle coperta, terme e caldo velati, mare e lago tersi */(s=>gr.addColorStop(s[0],s[1]));
       g.fillStyle=gr;g.fillRect(0,0,4,256);
       scene.add(new T.Mesh(new T.SphereGeometry(280,24,16),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),side:T.BackSide,fog:false,depthWrite:false})));}
     /* ── prato intorno + campo con strisce di taglio, grana d'erba e linee (10 px = 1 m; la linea di porta è z=0, il campo va verso +z) ── */
-    const terra=new T.Mesh(new T.PlaneGeometry(700,700),new T.MeshStandardMaterial({color:sera?0x3d6a2c:0x4b8a35,roughness:1}));terra.rotation.x=-Math.PI/2;terra.position.y=-0.02;scene.add(terra);
+    const terra=new T.Mesh(new T.PlaneGeometry(700,700),new T.MeshStandardMaterial({color:PA==='caldo'?(sera?0x535a2c:0x748a3c):(sera?0x3d6a2c:0x4b8a35),roughness:1}));terra.rotation.x=-Math.PI/2;terra.position.y=-0.02;scene.add(terra);
+    if(PA==='acqua'){const ac=new T.Mesh(new T.PlaneGeometry(700,230),new T.MeshStandardMaterial({color:sera?0x6c5f86:0x3f7fa8,roughness:0.18,metalness:0.35}));ac.rotation.x=-Math.PI/2;ac.position.set(0,0.12,-185);ac.userData.acqua1911=1;scene.add(ac);}/* [giro 1911] il lago o il mare oltre gli alberi */
     {const c=document.createElement("canvas");c.width=440;c.height=600;const g=c.getContext("2d");
       for(let k=0;k<12;k++){g.fillStyle=k%2?"#3f8a2c":"#48992f";g.fillRect(0,k*50,440,50);}
       if(campoV&&!_g1182()){/* [giro 1182] coi fili d'erba la grana a quadretti non serve piu' (da vicino era una chiazza sfocata) */let q=(seme^0x9e3779b9)>>>0;const rn=()=>{q=(q+0x6D2B79F5)>>>0;let t=q;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};/* generatore SEQUENZIALE: R(n) su indici consecutivi mette i punti in fila lungo una diagonale (misurato: una striscia scura attraverso il primo piano della foto) */
@@ -7961,18 +7990,18 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         const pal=[new T.InstancedMesh(cono(1.75,2.6),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:fl}),NA),new T.InstancedMesh(cono(1.35,2.3),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:fl}),NA),new T.InstancedMesh(cono(0.9,1.9),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:fl}),NA)];
         const masse=new T.InstancedMesh(_r29?_chioma1029(T,new T.IcosahedronGeometry(1,1),0.3):new T.IcosahedronGeometry(1,1),new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:fl}),NA*3);
         if(_r29){const _sh=cl.setHex;cl.setHex=function(h){_sh.call(this,h);return this.convertSRGBToLinear();};try{window.__CPM_RIT1029={alberi:NA,chiome:'morbide'};}catch(_e){}}/* il colore per istanza non passa dalla conversione dei materiali */
-        const verdi=sera?[0x22452a,0x2c5230,0x324a26,0x1e3e2c]:[0x2f6e32,0x3d7f37,0x4d8a3a,0x2a5f36];let km=0;
-        for(let i=0;i<NA;i++){const [x,z,k]=posA(i);const abete=R(600+i)<0.45;p.set(x,1.1*k,z);s.set(k,k,k);M.compose(p,q,s);tronco.setMatrixAt(i,M);cl.setHex(verdi[(i*7+((R(700+i)*4)|0))%4]);
+        const verdi=sera?[0x22452a,0x2c5230,0x324a26,0x1e3e2c]:PA==='caldo'?[0x5e7a34,0x6f8a3c,0x7d8f45,0x56702f]:[0x2f6e32,0x3d7f37,0x4d8a3a,0x2a5f36];/* [giro 1911] sotto il sole del sud le chiome sono piu' olivastre */let km=0;
+        for(let i=0;i<NA;i++){const [x,z,k]=posA(i);const abete=R(600+i)<(PA==='pini'?0.88:0.45);p.set(x,1.1*k,z);s.set(k,k,k);M.compose(p,q,s);tronco.setMatrixAt(i,M);cl.setHex(verdi[(i*7+((R(700+i)*4)|0))%4]);
           for(let j=0;j<3;j++){if(abete){p.set(x,(2.3+j*1.35)*k,z);s.set(k,k,k);}else p.set(x+999,0,z);M.compose(p,q,s);pal[j].setMatrixAt(i,M);pal[j].setColorAt(i,cl);}
           for(let j=0;j<3;j++){if(!abete){const kk=k*(1.05+R(800+i*3+j)*0.55);p.set(x+(j-1)*0.9*k+(R(900+i)-0.5)*0.6,(3.0+(j===1?0.9:0)+R(1000+i*3+j)*0.6)*k,z+(R(1100+i*3+j)-0.5)*1.2);s.set(kk*1.25,kk*1.05,kk*1.2);}else{p.set(x+999,0,z);s.set(0.01,0.01,0.01);}
             M.compose(p,q,s);masse.setMatrixAt(km,M);cl.setHex(verdi[(i+j+((R(1200+i)*4)|0))%4]);masse.setColorAt(km,cl);km++;}}
-        pal.forEach(m=>scene.add(m));scene.add(masse);S.alb1774={pal,masse,tronco,posA,abete:i=>R(600+i)<0.45,NA,verdi};
+        pal.forEach(m=>scene.add(m));scene.add(masse);S.alb1774={pal,masse,tronco,posA,abete:i=>R(600+i)<(PA==='pini'?0.88:0.45),NA,verdi};
       }else{const chioma=new T.InstancedMesh(new T.ConeGeometry(1.5,5.0,7),new T.MeshStandardMaterial({color:sera?0x234a25:0x2c6a2e,roughness:1}),NA);
         for(let i=0;i<NA;i++){const [x,z,k]=posA(i);p.set(x,1.1*k,z);s.set(k,k,k);M.compose(p,q,s);tronco.setMatrixAt(i,M);p.set(x,(2.0+2.5)*k,z);M.compose(p,q,s);chioma.setMatrixAt(i,M);}scene.add(chioma);}
       scene.add(tronco);
-      const monti=/montagna|alpin|quota|rigido/i.test(String((plan&&plan.loc&&plan.loc.clima)||""));
-      for(let i=0;i<7;i++){const r=50+R(300+i)*50;const m=new T.Mesh(new T.SphereGeometry(r,18,10),new T.MeshStandardMaterial({color:sera?[0x3a4a5e,0x4a4f6a,0x2f4a44][i%3]:[0x5f9a6a,0x6fa98a,0x4f8a5c][i%3],roughness:1}));
-        m.scale.y=monti?0.75:0.36;m.position.set(-170+i*56+R(320+i)*20,-6,-(120+R(340+i)*50));scene.add(m);(scene.userData._colli1182=scene.userData._colli1182||[]).push(m);}
+      const monti=PA==='monti';const _cc=PA==='caldo'?[0xb3a26a,0xa4955f,0xbcaa74]:[0x5f9a6a,0x6fa98a,0x4f8a5c];
+      for(let i=0;i<7;i++){const r=50+R(300+i)*50;const m=new T.Mesh(new T.SphereGeometry(r,18,10),new T.MeshStandardMaterial({color:sera?[0x3a4a5e,0x4a4f6a,0x2f4a44][i%3]:_cc[i%3],roughness:1}));
+        m.scale.y=monti?0.75:(PA==='acqua'?0.2:0.36);m.position.set(-170+i*56+R(320+i)*20,-6,-(120+R(340+i)*50));scene.add(m);(scene.userData._colli1182=scene.userData._colli1182||[]).push(m);}
       if(monti)for(let i=0;i<4;i++){const hh=70+R(400+i)*40;const m=new T.Mesh(new T.ConeGeometry(55,hh,6),new T.MeshStandardMaterial({color:sera?0x6a6f8a:0xa8b4c4,roughness:1,flatShading:true}));m.position.set(-130+i*85,hh/2-8,-215);scene.add(m);}
       const c=document.createElement("canvas");c.width=256;c.height=128;const g=c.getContext("2d");g.fillStyle="#e9e2d2";g.fillRect(0,0,256,128);
       for(let r=0;r<3;r++)for(let k=0;k<8;k++){g.fillStyle=sera&&R(500+r*8+k)>0.35?"#ffd27a":"#5d7896";g.fillRect(12+k*30,14+r*38,18,22);}
@@ -12160,7 +12189,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
     if(typeof sviluppoColore178==='function')sviluppoColore178(renderer,scene,{luce:1.6,nome:'impegno863'});
     const cam=new T.PerspectiveCamera(40,W()/H(),0.1,200);
     const _fov=()=>{const a=cam.aspect;cam.fov=a<0.62?Math.min(68,2*Math.atan(Math.tan(20*Math.PI/180)*0.62/a)*180/Math.PI):40;cam.updateProjectionMatrix();};_fov();
-    const seme=Math.abs(hashStr(String((club&&club.id)||"x")+"|i863|"+tipo+"|"+stagione));
+    const seme=_semeVario1912(Math.abs(hashStr(String((club&&club.id)||"x")+"|i863|"+tipo+"|"+stagione)));
     const R=n=>(((Math.imul((seme+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
     const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
