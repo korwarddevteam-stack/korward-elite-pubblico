@@ -4679,6 +4679,7 @@ const getThisWeekMatchday=()=>{
     if(o&&o.isRenewal)return Math.max(1,(p.contract&&p.contract.duration)||0)+d;
     if(_g159b()&&(p.week||1)<=5)return Math.max(1,d);return contrattoFirma159(p.season||1,d,(p.week||1)>5).duration;}catch(_e){return (o&&o.duration)||2;}};
   /* [giro 1963] presenze col club del prestito = presenze della stagione meno quelle che avevi alla firma */
+  const OPZ_MIN_1965=8,OPZ_FID_1965=50;/* [giro 1965] soglie del prestito con opzione (le stesse di prima, ora dette al giocatore) */
   const _pres1963=(p,ln)=>{const m=p.matches||0;if((typeof window!=='undefined'&&window.__CPM_NO_G1963)||!ln||ln.matches1963==null)return m;return Math.max(0,m-ln.matches1963);};
   const presentazioneView=(p)=>{try{
     if((p.proStatus||"u18")!=="pro")return null;
@@ -7320,7 +7321,9 @@ const getThisWeekMatchday=()=>{
           _loanReturnClub=_loanE3.parentClub;_loanRestC=_loanE3.parentContract||null;
           setTimeout(()=>notify(`↩️ Fine prestito — rientri ${artClub1426(_pcn91()||"club madre","a")}.`,"#6366f1"),400);
         }else if(_lt3==="prestito con opzione"){
-          if((p.matches||0)>=8&&(p.coachTrust||60)>=50){
+          /* [giro 1965 · PO-2192] come l'obbligo (giro 1963): l'opzione guarda le presenze COL CLUB DEL PRESTITO, non quelle della stagione
+             intera (la soglia di 8 e la fiducia 50 non cambiano; ora sono scritte sulla scheda e nello Stato Prestito). Rosso __CPM_NO_G1965. */
+          if(((typeof window!=='undefined'&&window.__CPM_NO_G1965)?(p.matches||0):_pres1963(p,_loanE3))>=OPZ_MIN_1965&&(p.coachTrust||60)>=OPZ_FID_1965){
             _loanStayClub={...(p.club||{}),transferType:"trasferimento definitivo"};
             _loanNewDeal={duration:2,wage:Math.round(((p.contract&&p.contract.wage)||600)*1.10),expiresAtSeason:newSeason+2};
             setTimeout(()=>notify(`💰 Opzione esercitata — rimani ${artClub1426(p.club?.n||"club","a")} a titolo definitivo!`,"#16a34a"),400);
@@ -7345,8 +7348,8 @@ const getThisWeekMatchday=()=>{
            quattro esiti). Ora una riga: rientro, opzione o obbligo, coi fatti veri. Rosso __CPM_NO_G1924. */
         if(!(typeof window!=='undefined'&&window.__CPM_NO_G1924)){const _qui=p.club?.n||"il club",_casa=_lp91.parentClub?.n||"il club madre",_pr=_loanE3.type||"prestito";
           _loanDiary1924={season:p.season||1,week:38,type:"story",e:_loanStayClub?"💰":"↩️",headline:_loanStayClub?`Resti ${artClub1426(_qui,"a")}`:`Fine del prestito ${artClub1426(_qui,"a")}`,
-            body:_loanStayClub?(_pr==="prestito con obbligo"?`L'obbligo di riscatto è scattato con ${_pres1963(p,_lp91)} presenze: ora sei un giocatore ${artClub1426(_qui,"di")} a titolo definitivo.`:`${cap1426(artClub1426(_qui,""))} ha esercitato l'opzione di riscatto: resti a titolo definitivo.`)
-              :(_pr==="prestito con opzione"?`${cap1426(artClub1426(_qui,""))} non ha esercitato l'opzione: torni ${artClub1426(_casa,"a")}.`:_pr==="prestito con obbligo"?`L'obbligo di riscatto non è scattato (${_pres1963(p,_lp91)} presenze su ${_lp91.minMatches||10}): torni ${artClub1426(_casa,"a")}.`:`Finita la stagione in prestito, torni ${artClub1426(_casa,"a")}.`),color:"#6366f1"};}
+            body:_loanStayClub?(_pr==="prestito con obbligo"?`L'obbligo di riscatto è scattato con ${_pres1963(p,_lp91)} presenze: ora sei un giocatore ${artClub1426(_qui,"di")} a titolo definitivo.`:`${cap1426(artClub1426(_qui,""))} ha esercitato l'opzione di riscatto${(typeof window!=='undefined'&&window.__CPM_NO_G1965)?"":` dopo ${_pres1963(p,_lp91)} presenze`}: resti a titolo definitivo.`)
+              :(_pr==="prestito con opzione"?`${cap1426(artClub1426(_qui,""))} non ha esercitato l'opzione${(typeof window!=='undefined'&&window.__CPM_NO_G1965)?"":` (${_pres1963(p,_lp91)} presenze, ne servivano ${OPZ_MIN_1965} e la fiducia del mister)`}: torni ${artClub1426(_casa,"a")}.`:_pr==="prestito con obbligo"?`L'obbligo di riscatto non è scattato (${_pres1963(p,_lp91)} presenze su ${_lp91.minMatches||10}): torni ${artClub1426(_casa,"a")}.`:`Finita la stagione in prestito, torni ${artClub1426(_casa,"a")}.`),color:"#6366f1"};}
         _loanE3=null;
       }
       const _nextClubRaw94=_loanReturnClub||_loanStayClub||_nextClubPre||p.club; // Sprint 84 + E-3 + §9.5: loan return / conversione definitiva overrides
@@ -10042,7 +10045,7 @@ const getThisWeekMatchday=()=>{
               <div style={{fontSize:FS.body,fontWeight:700,color:TH.text,marginBottom:4}}>📩 Offerta: {transferOffer.type==="prestito con obbligo"?"prestito con obbligo di riscatto":transferOffer.type==="prestito con opzione"?"prestito con diritto di riscatto":transferOffer.type}</div>
               <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.7}}>
                 {/* [7.999.49 parte A] stipendio, durata e riscatto dell'offerta, se l'oggetto li porta */}
-                {transferOffer.buyClause>0&&<>Riscatto: <strong>€{(transferOffer.buyClause/1e6).toLocaleString("it-IT",{maximumFractionDigits:1})} mln</strong>{transferOffer.type==="prestito con obbligo"?` · scatta con almeno ${transferOffer.minMatches||10} presenze`:" · a scelta del club"}<br/></>}
+                {transferOffer.buyClause>0&&<>Riscatto: <strong>€{(transferOffer.buyClause/1e6).toLocaleString("it-IT",{maximumFractionDigits:1})} mln</strong>{transferOffer.type==="prestito con obbligo"?` · scatta con almeno ${transferOffer.minMatches||10} presenze`:((typeof window!=='undefined'&&window.__CPM_NO_G1965)?" · a scelta del club":` · a scelta del club, se giochi almeno ${OPZ_MIN_1965} partite e il mister si fida di te`)}<br/></>}
                 Minutaggio stimato: <strong>{transferOffer.minutaggio}%</strong><br/>
                 Morale: <strong style={{color:TH.txGreen}}>+{transferOffer.moralBonus}</strong> <span style={{fontSize:FS.caption}}>(su 100)</span><br/>
                 Crescita in allenamento: <strong style={{color:TH.accentText}}>+{transferOffer.growthBonus}%</strong> <span style={{fontSize:FS.caption}}>(fino a fine stagione)</span><br/>
@@ -15282,14 +15285,17 @@ const getThisWeekMatchday=()=>{
                       <div style={{display:"flex",gap:8}}>
                         <div style={{flex:1,background:TH.surface3,borderRadius:RAD.sm,padding:"7px 9px"}}>
                           <div style={{fontSize:FS.caption,color:TH.txPurple,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>SCADENZA</div>
-                          <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txPurple}}>S.{ln.untilSeason||"?"}{turnsLeft===0?" (questa stagione)":turnsLeft>0?` (${turnsLeft} stagion${turnsLeft===1?"e":"i"})`:""}</div>
+                          <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txPurple}}>{(()=>{/* [giro 1965] il prestito finisce a fine stagione untilSeason-1 (il rientro e' in untilSeason): diceva «S.6 (1 stagione)» per un prestito che scade a fine S.5 */
+                            if((typeof window!=='undefined'&&window.__CPM_NO_G1965))return "S."+(ln.untilSeason||"?")+(turnsLeft===0?" (questa stagione)":turnsLeft>0?` (${turnsLeft} stagion${turnsLeft===1?"e":"i"})`:"");
+                            const _f=(ln.untilSeason||1)-1,_r=_f-(player.season||1);return "Fine S."+_f+(_r<=0?" (questa stagione)":` (ancora ${_r} stagion${_r===1?"e":"i"})`);})()}</div>
                         </div>
                         {ln.buyClause?<div style={{flex:1,background:TH.surface3,borderRadius:RAD.sm,padding:"7px 9px"}}>
                           <div style={{fontSize:FS.caption,color:TH.txPurple,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380}}>CLAUSOLA</div>
                           <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txPurple}}>€{virgola1559((ln.buyClause/1e6).toFixed(1))}M</div>
                         </div>:null}
                       </div>
-                      {ln.minMatches?<div style={{marginTop:8,padding:"6px 10px",borderRadius:RAD.xs,background:TH.surface3,fontSize:FS.caption,color:TH.txPurple,fontWeight:600}}>⚽ Obbligo riscatto se ≥{ln.minMatches} presenze</div>:null}
+                      {ln.minMatches?<div style={{marginTop:8,padding:"6px 10px",borderRadius:RAD.xs,background:TH.surface3,fontSize:FS.caption,color:TH.txPurple,fontWeight:600}}>⚽ Obbligo riscatto se ≥{ln.minMatches} presenze{(typeof window!=='undefined'&&window.__CPM_NO_G1965)?"":` · finora ${_pres1963(player,ln)}`}</div>
+                        :(lType==="prestito con opzione"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1965))?<div data-cpm="opz1965" style={{marginTop:8,padding:"6px 10px",borderRadius:RAD.xs,background:TH.surface3,fontSize:FS.caption,color:TH.txPurple,fontWeight:600}}>⚽ Riscatto a scelta del club: almeno {OPZ_MIN_1965} presenze e la fiducia del mister · finora {_pres1963(player,ln)}</div>:null}
                     </Card></Fisarmonica>
                   );
                 })()}
