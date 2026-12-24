@@ -31,6 +31,23 @@ Fotogramma fermo in scelta di gi50: A almeno 10 gruppi saltati; B le matrici di 
 ricalcolo forzato (scarto 0) e l'immagine diversa meno del rumore fra due fotogrammi fermi (0,32% contro 0,60%); C un gruppo di prova
 nascosto, mosso mentre è nascosto e poi mostrato, ha le matrici giuste subito (scarto 0). Rosso `CPM_ROSSO1950=1`: A boccia.
 
+## Altri controlli sul banco
+- `budget-1631` verde (6 scene sotto i tetti; gi14 JS mediana 40-48 ms a CPU x4) e il suo rosso bocciato.
+- `spalle-146` «verde con rilievi» (portiere gk1 in highlight, nuca in intro): **identico anche con la correzione spenta** (stessa
+  build con `_g1950` falso) → non nasce da questo giro.
+- Il trenino del giro su Actions ha scelto 411 guardiani ma non aveva macchine libere: giudica il treno.
+
+## Provato e scartato (giro 1951 non speso)
+La misura della tela (`clientHeight/Width`, tre letture per fotogramma) tenuta in cache con un ResizeObserver: calcoli del layout per
+fotogramma identici fra i due bracci (0,94 in scelta, 0,03 in conclusione, misurati con Performance.getMetrics) → nessun guadagno,
+modifica tolta. La riga calda vista nel primo profilo era rumore del campionamento.
+
+## Cosa resta (stime dal profilo, CPU x4)
+- Dentro `render` il prodotto matrici per oggetto disegnato (~2 ms): costo proprio di three.
+- Mixer dei corpi (~1,4 ms, `_updateAvatarMixerLod`, gia' a cadenza ridotta fuori quadro) e cottura delle teste a fetta minima negli
+  highlight (thread «Rendere il gioco più rapido»).
+- 449 materiali visibili, 290 dello stadio: l'unione dello stadio era gia' stata provata e scartata (immagine diversa, giro 1633).
+
 ## Non toccato
 Grafica, clip, LOD, cottura delle teste (escluse da Antonio il 13/12 cache 48→28 e Worker), memoria (thread calciatori da vicino),
 avvio degli highlight e compilazioni (thread «Rendere il gioco più rapido», giro 1637).
