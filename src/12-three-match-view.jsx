@@ -1487,6 +1487,26 @@ function _scegliGesto23(a,want,ai,chiave,lbl,lato){
    portiere, circa 700 punti in piu'. Rosso __CPM_NO_G1792 */
 const _g1792=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1792);
 const _MANO1792={W:[0.5618,1.2494,0.0753],A:[0.754,-0.344,0.559],F:[0.647,-0.572,0.503],L:[-0.399,0.194,0.897],P:[-0.634,-0.704,-0.317],T:-0.055};
+/* [giro 2022 · PO-2249] IL POLSINO DEL GUANTO E' UN PEZZO SOLO. Era fatto con la fine dell'avambraccio e l'inizio della mano, due gusci staccati che si accavallano per 5 cm: in posa uno bucava l'altro e la fascia
+   usciva a denti. Ora i triangoli del guanto sotto il polso spariscono e al loro posto c'e' un anello di stoffa: larghezze misurate sul guanto stesso ai due capi, pesi che cambiano solo lungo il braccio (la
+   fascia resta dritta), bordo girato in dentro. Restituisce i triangoli del guanto da disegnare. Rosso __CPM_NO_G2022 */
+function _polso2022(g,tri){const K=_MANO1792,Q=g.attributes.position,I=g.attributes.skinIndex,W=g.attributes.skinWeight;if((typeof window!=='undefined'&&window.__CPM_NO_G2022)||!I||!W)return tri;
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nor=a=>{const l=Math.hypot(a[0],a[1],a[2]);return a.map(v=>v/l);},A=nor(K.A),b1=dot(K.L,A),E1=nor(K.L.map((v,k)=>v-A[k]*b1)),E2=[A[1]*E1[2]-A[2]*E1[1],A[2]*E1[0]-A[0]*E1[2],A[0]*E1[1]-A[1]*E1[0]],n0=Q.count,NS=20,CI=0.0025,G=['getX','getY','getZ','getW'];
+  const loc=i=>{const p=[Math.abs(Q.getX(i))-K.W[0],Q.getY(i)-K.W[1],Q.getZ(i)-K.W[2]];return [dot(p,A),dot(p,E1),dot(p,E2)];},usati=new Map();for(const i of tri)if(!usati.has(i))usati.set(i,loc(i));
+  const nuovi=[],nt=[],stretti=[];for(const sg of [1,-1]){const V=[...usati].filter(([i,c])=>Q.getX(i)*sg>0&&c[0]>-0.075&&c[0]<0.006);if(!V.length)continue;/* ogni braccio e' un pezzo a parte */
+    const capo=(a,b)=>{const c=V.filter(v=>v[1][0]>=a&&v[1][0]<=b);if(c.length<5)return null;const m=k=>{let u=9,w=-9;for(const v of c){u=Math.min(u,v[1][k]);w=Math.max(w,v[1][k]);}return [(u+w)/2,(w-u)/2];};return {t:c.reduce((x,v)=>x+v[1][0],0)/c.length,m:[...m(1),...m(2)]};};
+    const a=capo(-0.075,-0.035),b=capo(-0.028,0.004)/* piu' in la' comincia il pollice */;if(!a||!b||b.t-a.t<0.02)return tri;
+    const mis=t=>{const q=(t-a.t)/(b.t-a.t);return a.m.map((v,k)=>v+(b.m[k]-v)*q);},pesi=(t,solo)=>{const M=new Map();for(const [i,c] of V){const e=Math.exp(-((c[0]-t)**2)/(2*0.009**2));for(const k of G){const p=W[k](i)*e;if(p>0&&(!solo||solo.has(I[k](i))))M.set(I[k](i),(M.get(I[k](i))||0)+p);}}const L=[...M].sort((x,y)=>y[1]-x[1]||x[0]-y[0]).slice(0,4);while(L.length<4)L.push([0,0]);const s=L.reduce((x,y)=>x+y[1],0);return L.map(x=>[x[0],x[1]/s]);};
+    const ossa=new Set(pesi(-0.025).slice(0,3).map(x=>x[0]));/* avambraccio e mano: dita e pollice non tirano il polsino */
+    /* i punti della mano che finiscono sotto il polsino si stringono verso il centro: non lo bucano quando il polso si piega */
+    for(const [i,c] of V){let q=Math.min(1,Math.max(0,(0.004-c[0])/0.010));if(!q)continue;q=1-0.30*q;const m=mis(c[0]),du=(c[1]-m[0])*(q-1),dw=(c[2]-m[2])*(q-1);stretti.push([i,sg*(E1[0]*du+E2[0]*dw),E1[1]*du+E2[1]*dw,E1[2]*du+E2[2]*dw]);}
+    /* anelli dal gomito alla mano: bordo girato in dentro, corpo, labbro sopra la mano. [quota, millimetri in dentro, quanto la luce guarda verso il gomito (-) o la mano (+)] */
+    const AN=[[K.T+0.0012,0.0055,-0.95],[K.T+0.0006,0.0008,-0.55],[K.T+0.003,0,0],[-0.040,0,0],[-0.024,0,0],[-0.010,0,0],[CI-0.0012,0,0.1],[CI,0.0008,0.55],[CI-0.0006,0.0060,0.95]],base=n0+nuovi.length;
+    for(const [t,dentro,lun] of AN){const m=mis(t),p=pesi(t,ossa);for(let j=0;j<NS;j++){const th=2*Math.PI*j/NS,c=Math.cos(th),s=Math.sin(th),h=1/Math.pow(Math.pow(Math.abs(c),2.4)+Math.pow(Math.abs(s),2.4),1/2.4),r1=m[1]+0.0012-dentro,r2=m[3]+0.0012-dentro,u=m[0]+r1*c*h,w=m[2]+r2*s*h;
+      let nx=c/r1,ny=s/r2,l=Math.hypot(nx,ny);const o=Math.sqrt(1-lun*lun);nx=nx/l*o;ny=ny/l*o;const P=[0,1,2].map(k=>K.W[k]+A[k]*t+E1[k]*u+E2[k]*w),N=[0,1,2].map(k=>A[k]*lun+E1[k]*nx+E2[k]*ny);nuovi.push({p:[P[0]*sg,P[1],P[2]],n:[N[0]*sg,N[1],N[2]],w:p,da:V[0][0]});}}
+    for(let r=0;r+1<AN.length;r++)for(let j=0;j<NS;j++){const q=(j+1)%NS,x=base+r*NS+j,y=base+r*NS+q,z=x+NS,k=y+NS;if(sg>0)nt.push(x,y,z,y,k,z);else nt.push(x,z,y,y,z,k);}}
+  for(const nome of Object.keys(g.attributes)){const a=g.attributes[nome],z=a.itemSize,v=new a.array.constructor((n0+nuovi.length)*z);v.set(a.array.subarray(0,n0*z));nuovi.forEach((q,j)=>{for(let c=0;c<z;c++){const o=(n0+j)*z+c;v[o]=nome==='position'?q.p[c]:nome==='normal'?q.n[c]:nome==='skinIndex'?q.w[c][0]:nome==='skinWeight'?q.w[c][1]:nome==='verso1792'||nome==='mano1022'?1:a.array[q.da*z+c];}});g.setAttribute(nome,new THREE.BufferAttribute(v,z,a.normalized));}
+  if(!nuovi.length)return tri;const Q3=g.attributes.position;for(const [i,x,y,z] of stretti)Q3.setXYZ(i,Q3.getX(i)+x,Q3.getY(i)+y,Q3.getZ(i)+z);const out=[];for(let f=0;f<tri.length;f+=3)if(Math.max(usati.get(tri[f])[0],usati.get(tri[f+1])[0],usati.get(tri[f+2])[0])>-0.004)out.push(tri[f],tri[f+1],tri[f+2]);if(typeof window!=='undefined')window.__CPM_POLSO2022=(window.__CPM_POLSO2022|0)+1;return out.concat(nt);}
 function _imbottisci1792(g,pelle,guanto,idx,vm,wm,mg,hex,acc,lineare){const K=_MANO1792,Q=g.attributes.position,N=g.attributes.normal;if(!Q||!N)return false;const n0=Q.count;
   const t=new Float32Array(n0);for(let i=0;i<n0;i++)t[i]=(Math.abs(Q.getX(i))-K.W[0])*K.A[0]+(Q.getY(i)-K.W[1])*K.A[1]+(Q.getZ(i)-K.W[2])*K.A[2];
   const ch=i=>Math.round(Q.getX(i)*5e3)+','+Math.round(Q.getY(i)*5e3)+','+Math.round(Q.getZ(i)*5e3);
@@ -1505,7 +1525,7 @@ function _imbottisci1792(g,pelle,guanto,idx,vm,wm,mg,hex,acc,lineare){const K=_M
   /* la pelle sotto il polsino (punti usati ormai solo da lei) si stringe verso l'asse del braccio: non buca il guanto quando il polso si piega */
   for(let i=0;i<n0;i++){if(t[i]<K.T+0.006||t[i]>0.06)continue;const sg=Q.getX(i)<0?-1:1,x=K.W[0]+K.A[0]*t[i],y=K.W[1]+K.A[1]*t[i],z=K.W[2]+K.A[2]*t[i],f=0.62;Q2.setXYZ(i,sg*(x+(sg*Q.getX(i)-x)*f),y+(Q.getY(i)-y)*f,z+(Q.getZ(i)-z)*f);}
   const w2=new Float32Array(n0+lista.length);w2.set(wm);lista.forEach((i,j)=>{w2[n0+j]=wm[i];});g.setAttribute('mano1022',new THREE.BufferAttribute(w2,1));g.setAttribute('verso1792',new THREE.BufferAttribute(vs,1));
-  g.setIndex(S.concat(G.map(i=>mio.get(i))));g.clearGroups();g.addGroup(0,S.length,0);g.addGroup(S.length,G.length,1);
+  const G22=_polso2022(g,G.map(i=>mio.get(i)));g.setIndex(S.concat(G22));g.clearGroups();g.addGroup(0,S.length,0);g.addGroup(S.length,G22.length,1);
   const col=h=>{const c=new THREE.Color(h);return lineare?c.convertSRGBToLinear():c;},v3=a=>`vec3(${a.map(x=>x.toFixed(4)).join(',')})`,U={value:[col(hex),col(acc),col('#d3d6da')]};
   mg.color=new THREE.Color('#ffffff');mg.roughness=.78;mg.onBeforeCompile=sh=>{sh.uniforms.g1792=U;
     sh.vertexShader='attribute float verso1792;varying vec3 vG1792;varying vec3 vN1792;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n\tfloat s1792=position.x<0.0?-1.0:1.0;vG1792=vec3(position.x*s1792,position.yz);vN1792=vec3(normal.x*s1792,normal.yz)*verso1792;');
