@@ -69932,6 +69932,48 @@ function _g1183(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G118
    tappetino e il rullo (fisioterapia) e la borsa medica. I pezzi piccoli fermi della stanza si uniscono per finitura (meno chiamate),
    esclusi quelli che il testimone misura (solidi), il lettino e il carrello. Rosso __CPM_NO_G1183 = l'infermeria di prima. Testimone
    window.__CPM_INF1183. */
+function _g1753(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1753);}catch(_e){return true;}}
+/* [giro 1753 · PO-1980, Antonio 24/12 00:28 «migliora tutti i dettagli 3D»] L'INFERMERIA DA VICINO: radiografia vera di un ginocchio sul pannello acceso, pavimento
+   col cerchio del club e le ombre dei mobili, soffitto chiaro, bilancia sotto lo stadiometro (non piu' in mezzo alla stanza), mobiletto con ante e maniglie,
+   mensola coi flaconi. Chiamata prima del 1183, che unisce i pezzi piccoli. Rosso __CPM_NO_G1753, testimone __CPM_INF1753. */
+function _inf1753(o){const {T,scene,lettino,tipo,homeHex,awayHex,sigla,lastra}=o;const W={lastra:0,pavimento:0,ombre:0,mobili:0,mensola:0,pezzi:0};
+  const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=2;if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;return t;};
+  const S=(c,r,m)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m||0});const ag=(m,x,y,z)=>{m.position.set(x,y,z);scene.add(m);W.pezzi++;return m;};const bx=(w,h,d,m,x,y,z)=>ag(new T.Mesh(new T.BoxGeometry(w,h,d),m),x,y,z);
+  /* la lastra: femore coi due condili, rotula in trasparenza, piatto tibiale e spine, perone; bordi dell'osso piu' chiari, tessuti molli intorno, grana */
+  if(lastra){const t=tela(384,480,(g,w,h)=>{g.fillStyle="#04080d";g.fillRect(0,0,w,h);const cx=w*0.5;
+      const m=g.createLinearGradient(cx-150,0,cx+150,0);m.addColorStop(0,"rgba(90,130,160,0)");m.addColorStop(0.18,"rgba(90,130,160,0.30)");m.addColorStop(0.5,"rgba(110,150,180,0.42)");m.addColorStop(0.82,"rgba(90,130,160,0.30)");m.addColorStop(1,"rgba(90,130,160,0)");g.fillStyle=m;g.fillRect(0,0,w,h);
+      const osso=(f,a)=>{g.save();g.beginPath();f();g.closePath();g.shadowColor="rgba(190,220,240,0.55)";g.shadowBlur=14;g.fillStyle=`rgba(168,194,212,${a})`;g.fill();g.shadowBlur=0;g.clip();g.lineWidth=16;g.strokeStyle="rgba(236,246,252,0.55)";g.stroke();g.lineWidth=6;g.strokeStyle="rgba(250,253,255,0.65)";g.stroke();
+        for(let k=0;k<420;k++){const x=(k*53)%w,y=(k*97+k*k)%h;g.fillStyle=(k%2)?"rgba(255,255,255,0.07)":"rgba(10,24,36,0.10)";g.fillRect(x,y,1.5,9);}g.restore();};
+      osso(()=>{g.moveTo(cx-36,-20);g.bezierCurveTo(cx-34,90,cx-44,130,cx-84,168);g.bezierCurveTo(cx-104,196,cx-88,236,cx-52,236);g.bezierCurveTo(cx-26,236,cx-16,214,cx,210);g.bezierCurveTo(cx+16,214,cx+28,238,cx+56,235);g.bezierCurveTo(cx+92,230,cx+102,192,cx+80,164);g.bezierCurveTo(cx+46,130,cx+36,90,cx+38,-20);},0.62);
+      osso(()=>{g.moveTo(cx+84,292);g.bezierCurveTo(cx+110,296,cx+108,326,cx+92,346);g.lineTo(cx+84,500);g.lineTo(cx+62,500);g.lineTo(cx+68,340);g.bezierCurveTo(cx+62,316,cx+68,296,cx+84,292);},0.42);
+      osso(()=>{g.moveTo(cx-88,254);g.lineTo(cx-18,252);g.lineTo(cx-8,240);g.lineTo(cx,250);g.lineTo(cx+9,241);g.lineTo(cx+18,252);g.lineTo(cx+86,254);g.bezierCurveTo(cx+96,276,cx+70,306,cx+46,340);g.bezierCurveTo(cx+36,380,cx+36,430,cx+38,500);g.lineTo(cx-36,500);g.bezierCurveTo(cx-34,430,cx-36,380,cx-48,340);g.bezierCurveTo(cx-72,306,cx-98,276,cx-88,254);},0.62);
+      osso(()=>{g.ellipse(cx-4,150,40,46,0,0,Math.PI*2);},0.22);
+      for(let k=0;k<5000;k++){g.fillStyle=(k%2)?"rgba(255,255,255,0.035)":"rgba(0,0,0,0.06)";g.fillRect((k*73+k*k)%w,(k*131+k*k*3)%h,1.5,1.5);}
+      g.fillStyle="rgba(255,255,255,0.85)";g.font="700 26px Arial";g.fillText("R",22,40);g.font="400 13px Arial";g.fillText("GINOCCHIO  AP",22,h-34);g.fillText("70 kV  5 mAs",22,h-16);
+      g.strokeStyle="rgba(255,255,255,0.5)";g.lineWidth=1.5;for(let k=0;k<=10;k++){g.beginPath();g.moveTo(w-10,150+k*18);g.lineTo(w-(k%5?18:26),150+k*18);g.stroke();}});
+    const v=lastra.material.map;lastra.material.map=t;lastra.material.needsUpdate=true;try{v&&v.dispose();}catch(_e){}
+    const lu=new T.Mesh(new T.PlaneGeometry(0.68,0.82),new T.MeshBasicMaterial({color:0xf2fbff}));ag(lu,lastra.position.x,lastra.position.y,lastra.position.z-0.002);[[-0.15],[0.15]].forEach(q=>bx(0.05,0.03,0.02,S(0x9aa3aa,0.35,0.5),lastra.position.x+q[0],lastra.position.y+0.38,lastra.position.z+0.008));W.lastra=1;}
+  /* terra: il cerchio del club nel vinile e, nella stessa tela, le ombre di mobili e lettino */
+  {const PW=8,PD=6.4,x0=-4,z0=-2.4,K=112,X=x=>(x-x0)*K,Z=z=>(z-z0)*K;const t=tela(PW*K,Math.round(PD*K),(g,w,h)=>{const cx=X(0.25),cz=Z(1.55),r=0.68*K;/* in fisioterapia li' c'e' il tappetino: niente cerchio */if(tipo==="visita"){
+      const an=(q,c,a)=>{g.globalAlpha=a;g.fillStyle=c;g.beginPath();g.arc(cx,cz,q*r,0,Math.PI*2);g.fill();g.globalAlpha=1;};an(1,homeHex,0.8);an(0.93,"#dfe6e9",0.9);an(0.9,homeHex,0.72);
+      g.strokeStyle=awayHex;g.globalAlpha=0.85;g.lineWidth=3;g.beginPath();g.arc(cx,cz,r*0.68,0,Math.PI*2);g.stroke();g.globalAlpha=0.95;g.fillStyle=awayHex;g.textAlign="center";g.textBaseline="middle";g.font="900 "+Math.round(r*0.62)+"px 'Barlow Condensed',Arial,sans-serif";g.fillText(String(sigla||"").slice(0,3),cx,cz+3);
+      g.font="800 "+Math.round(r*0.17)+"px 'Barlow Condensed',Arial,sans-serif";const giro=(s,da,v)=>{const p=0.155;[...s].forEach((c,i)=>{const a=da+(i-(s.length-1)/2)*p*v;g.save();g.translate(cx+Math.sin(a)*r*0.79,cz-Math.cos(a)*r*0.79);g.rotate(v>0?a:a+Math.PI);g.fillText(c,0,0);g.restore();});};giro("AREA MEDICA",0,1);giro("SALUTE E RECUPERO",Math.PI,-1);g.globalAlpha=1;}
+      const f=(a,b,c,d,s,al)=>{g.save();g.shadowColor=`rgba(12,22,28,${al})`;g.shadowBlur=s*K;g.shadowOffsetX=5000;g.fillStyle="#000";g.fillRect(X(a)-5000,Z(b),(c-a)*K,(d-b)*K);g.restore();};
+      f(-4,-2.6,4,-2.36,0.4,0.6);f(-2.55,-2.4,-1.65,-1.93,0.22,0.6);f(-1.31,-2.4,-0.69,-1.9,0.2,0.6);f(-3.6,-2.4,-3.36,4,0.4,0.5);if(tipo==="visita"){f(1.2,-2.05,1.85,-1.25,0.3,0.45);f(0.84,0.6,1.16,0.86,0.12,0.6);}});
+    const m=new T.Mesh(new T.PlaneGeometry(PW,PD),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,opacity:0.92}));m.rotation.x=-Math.PI/2;m.renderOrder=-2;ag(m,x0+PW/2,0.003,z0+PD/2);W.pavimento=1;
+    const so=new T.Mesh(new T.PlaneGeometry(2.7,1.5),new T.MeshBasicMaterial({map:tela(128,72,(g,w,h)=>{g.shadowColor="rgba(12,22,28,0.45)";g.shadowBlur=16;g.shadowOffsetX=500;g.fillStyle="#000";g.fillRect(22-500,20,w-44,h-40);}),transparent:true,depthWrite:false}));so.rotation.x=-Math.PI/2;so.renderOrder=-1;ag(so,lettino.position.x,0.005,lettino.position.z);scene.userData._omb1753=so;W.ombre=1;}
+  /* il soffitto: fibra chiara, non piu' marrone */
+  const sof=scene.userData._sof1183;if(sof){sof.material.emissive=new T.Color(0xa9b0b8);sof.material.emissiveIntensity=1;W.soffitto=1;}
+  /* il mobiletto del lavandino: ante, maniglie, zoccolo, alzatina */
+  {const ac=S(0x9aa3aa,0.3,0.6),an=S(0xf7f9fa,0.4),om=S(0x6f7c84,0.8);bx(0.62,0.72,0.004,om,-1.0,0.42,-1.923);[-0.153,0.153].forEach(x=>{bx(0.295,0.7,0.016,an,-1.0+x,0.42,-1.916);bx(0.012,0.16,0.02,ac,-1.0+x*0.24,0.62,-1.9);});bx(0.6,0.07,0.01,om,-1.0,0.035,-1.921);
+    [-0.25,0.25].forEach(x=>{bx(0.012,0.46,0.02,ac,-1.0+x,1.28,-2.365);});bx(0.512,0.012,0.02,ac,-1.0,1.495,-2.365);bx(0.512,0.012,0.02,ac,-1.0,1.065,-2.365);W.mobili=1;}
+  /* la mensola coi flaconi, le bende e il cerotto, fra la lastra e la tabella */
+  if(tipo==="visita"){const x0=-0.18,y=2.02;bx(0.62,0.025,0.17,S(0xe9edef,0.4),x0,y,-2.31);[-0.24,0.24].forEach(d=>bx(0.02,0.1,0.13,S(0x9aa3aa,0.35,0.5),x0+d,y-0.06,-2.32));
+    const cy=(r,h,c,x,z,ro)=>ag(new T.Mesh(new T.CylinderGeometry(r,r,h,14),S(c,ro||0.35)),x0+x,y+0.0125+h/2,z);
+    [[0.035,0.15,0x8a4b17],[0.03,0.13,0xf4f6f7],[0.035,0.16,0x2f7fb5]].forEach((q,i)=>{const x=-0.25+i*0.085;cy(q[0],q[1],q[2],x,-2.31);ag(new T.Mesh(new T.CylinderGeometry(0.016,0.018,0.035,10),S(0xf8fafb,0.4)),x0+x,y+0.03+q[1],-2.31);const e=bx(0.05,0.05,0.002,S(0xffffff,0.7),x0+x,y+0.0125+q[1]*0.45,-2.31+q[0]);e.scale.x=0.9;});
+    [0,1,2].forEach(i=>cy(0.04,0.06,[0xf6f2e8,homeHex,0xf6f2e8][i],0.04+(i%2)*0.085,-2.31,0.95));ag(new T.Mesh(new T.CylinderGeometry(0.04,0.04,0.06,14),S(0xf6f2e8,0.95)),x0+0.08,y+0.1025,-2.31);
+    bx(0.12,0.1,0.1,S(0xf4f6f7,0.5),x0+0.24,y+0.0625,-2.31);bx(0.05,0.015,0.002,S(0x1f9d55,0.6),x0+0.24,y+0.065,-2.258);bx(0.015,0.05,0.002,S(0x1f9d55,0.6),x0+0.24,y+0.065,-2.258);W.mensola=1;}
+  try{window.__CPM_INF1753=W;}catch(_e){}return W;}
 function _inf1183(o){const {T,scene,pav,sof,lettino,carrello,solidi,tipo,homeHex}=o;const W={pavimento:0,soffitto:0,lettino:0,parete:0,terra:0,pezzi:0,unite:0,chiamateUnite:0};
   let sd=1183;const rn=()=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return sd/4294967296;};
   const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=1;return t;};
@@ -69968,7 +70010,7 @@ function _inf1183(o){const {T,scene,pav,sof,lettino,carrello,solidi,tipo,homeHex
   /* 5. per terra: la bilancia pesapersone (visite) o tappetino e rullo (fisioterapia), la borsa medica rossa accanto al medico */
   {if(tipo==="visita"){const b=ag(new T.Mesh(new T.BoxGeometry(0.34,0.05,0.38),S(0xe5e7eb,0.35)));b.position.set(-0.05,0.025,0.95);b.rotation.y=0.25;
       const pd=ag(new T.Mesh(new T.BoxGeometry(0.3,0.006,0.25),S(0x4b5563,0.8)));pd.position.set(-0.05,0.053,0.985);pd.rotation.y=0.25;
-      const dsp=ag(new T.Mesh(new T.PlaneGeometry(0.09,0.035),new T.MeshBasicMaterial({color:0x7ee0a8})));dsp.rotation.x=-Math.PI/2;dsp.rotation.z=-0.25;dsp.position.set(-0.08,0.0515,0.83);}
+      const dsp=ag(new T.Mesh(new T.PlaneGeometry(0.09,0.035),new T.MeshBasicMaterial({color:0x7ee0a8})));dsp.rotation.x=-Math.PI/2;dsp.rotation.z=-0.25;dsp.position.set(-0.08,0.0515,0.83);if(_g1753()){[b,pd,dsp].forEach(m=>{m.rotation[m===dsp?"z":"y"]=0;});b.position.set(0.35,0.075,-2.08);pd.position.set(0.35,0.103,-2.05);dsp.position.set(0.35,0.1015,-2.22);}}
     else{const tp=ag(new T.Mesh(new T.BoxGeometry(0.62,0.012,1.4),S(0x334155,0.9)));tp.position.set(0.05,0.006,1.05);tp.rotation.y=0.3;
       const ru=ag(new T.Mesh(new T.CylinderGeometry(0.075,0.075,0.5,18),S(homeHex,0.85)));ru.rotation.z=Math.PI/2;ru.rotation.y=0.3;ru.position.set(0.1,0.087,1.25);}
     const bg=new T.Group();bg.position.set(1.0,0,0.72);bg.rotation.y=-0.65;ag(bg);const rosso=S(0x8f1d1d,0.62);
@@ -70079,7 +70121,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
     const cart=box(LT.L*0.86,0.004,LT.P*0.82,0xfbfbf8,0,0.002,0,{roughness:0.95});lettino.add(cart);/* il rotolo di carta steso sopra */
     const tel=box(LT.L-0.06,0.05,LT.P-0.08,0xb7c0c6,0,-0.115,0,metallo,true);lettino.add(tel);
     const gambe=[];[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{const g=box(0.045,1,0.045,0xaeb6bc,sx*(LT.L/2-0.1),0,sz*(LT.P/2-0.08),metallo,true);lettino.add(g);gambe.push(g);});
-    const piazzaLettino=(x,z,top)=>{lettino.position.set(x,top,z);gambe.forEach(g=>{g.scale.y=Math.max(0.1,top-0.14);g.position.y=-0.14-(top-0.14)/2;});lettino.updateMatrixWorld(true);stato.lettino={x:+x.toFixed(3),z:+z.toFixed(3),top:+top.toFixed(3)};};
+    const piazzaLettino=(x,z,top)=>{lettino.position.set(x,top,z);if(scene.userData._omb1753)scene.userData._omb1753.position.set(x,0.005,z);gambe.forEach(g=>{g.scale.y=Math.max(0.1,top-0.14);g.position.y=-0.14-(top-0.14)/2;});lettino.updateMatrixWorld(true);stato.lettino={x:+x.toFixed(3),z:+z.toFixed(3),top:+top.toFixed(3)};};
     piazzaLettino(-0.3,-0.25,LT.top);
     carrello.position.set(tipo==="fisio"?1.25:-1.65,0,tipo==="fisio"?-0.85:-0.7);carrello.rotation.y=tipo==="fisio"?-0.35:0.4;
     /* ── [giro 1018, Antonio 16/12 «le scene 3D devono essere dettagliate e di qualità»] I DETTAGLI DELLA STANZA. Tutto procedurale (nessun file
@@ -70099,7 +70141,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
         g.beginPath();g.ellipse(w*0.5,h*0.2,w*0.16,h*0.2,0,0,Math.PI*2);g.fill();g.beginPath();g.ellipse(w*0.5,h*0.78,w*0.13,h*0.24,0,0,Math.PI*2);g.fill();
         g.fillStyle="#0b0f14";g.fillRect(0,h*0.44,w,h*0.07);g.fillStyle="rgba(210,225,235,0.7)";g.beginPath();g.ellipse(w*0.66,h*0.46,w*0.06,h*0.04,0,0,Math.PI*2);g.fill();
         g.fillStyle="rgba(255,255,255,0.75)";g.font="700 18px Arial";g.fillText("R",14,26);});
-      box(0.72,0.86,0.05,0xe6e9eb,-1.0,2.02,-2.36,{roughness:0.5},true);const lx=new T.Mesh(new T.PlaneGeometry(0.6,0.74),new T.MeshBasicMaterial({map:rx}));lx.position.set(-1.0,2.02,-2.33);scene.add(lx);
+      box(0.72,0.86,0.05,0xe6e9eb,-1.0,2.02,-2.36,{roughness:0.5},true);const lx=new T.Mesh(new T.PlaneGeometry(0.6,0.74),new T.MeshBasicMaterial({map:rx}));lx.position.set(-1.0,2.02,-2.33);scene.add(lx);scene.userData._lastra1753=lx;
       /* l'orologio a muro */
       const orologio=tela(128,128,(g,w,h)=>{g.fillStyle="#ffffff";g.beginPath();g.arc(64,64,60,0,Math.PI*2);g.fill();g.strokeStyle="#1f2937";g.lineWidth=6;g.stroke();g.lineWidth=3;
         for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.beginPath();g.moveTo(64+Math.sin(a)*46,64-Math.cos(a)*46);g.lineTo(64+Math.sin(a)*54,64-Math.cos(a)*54);g.stroke();}
@@ -70155,6 +70197,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
       /* il pavimento a piastrelle e la plafoniera */
       pav.material.map=tela(256,256,(g,w,h)=>{g.fillStyle="#d3dde1";g.fillRect(0,0,w,h);g.strokeStyle="rgba(120,140,150,0.35)";g.lineWidth=2;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64,h);g.stroke();g.beginPath();g.moveTo(0,i*64);g.lineTo(w,i*64);g.stroke();}
         for(let i=0;i<40;i++){g.fillStyle="rgba(255,255,255,0.12)";g.fillRect((i*53)%w,(i*97)%h,3,3);}});pav.material.map.wrapS=pav.material.map.wrapT=T.RepeatWrapping;pav.material.map.repeat.set(12,10);if(pav.userData.tinta1029)pav.material.color.setHex(pav.userData.tinta1029);pav.material.needsUpdate=true;}
+    if(_g1753()&&_g1183()){try{_inf1753({T,scene,lettino,tipo,homeHex,awayHex,sigla:String((club&&club.a)||"").toUpperCase(),lastra:scene.userData._lastra1753});}catch(_e){try{console.warn('inf1753',_e);}catch(_e2){}}}
     if(_g1183()){try{_inf1183({T,scene,pav,sof:scene.userData._sof1183,lettino,carrello,solidi,tipo,homeHex});}catch(_e){console.warn('inf1183',_e);}}
     let camA=[1.0,1.5,3.9],camB=[0.7,1.35,2.75],guarda=[0.05,1.0,-0.1];
     cam.position.set(camA[0],camA[1],camA[2]);cam.lookAt(guarda[0],guarda[1],guarda[2]);
