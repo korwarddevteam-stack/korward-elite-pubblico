@@ -1536,6 +1536,7 @@
     "cielo-1583": "node cielo-1583.mjs && FL=__CPM_NO_G1583 node cielo-1583.mjs",
     "alza-1584": "NS=6 node alza-1584.mjs && NS=4 FL=__CPM_NO_G1584 node alza-1584.mjs",
     "maglie-1585": "node maglie-1585.mjs && FL=__CPM_NO_G1585 node maglie-1585.mjs",
+    "stoffa-1741": "node stoffa-1741.mjs && FL=__CPM_NO_G1741 node stoffa-1741.mjs",
     "pelle-1740": "node pelle-1740.mjs && FL=__CPM_NO_G1740 node pelle-1740.mjs",
     "orlo-1586": "node orlo-1586.mjs && FL=__CPM_NO_G1586 node orlo-1586.mjs",
     "passi-riserva-1345": "CPM_BLOCCA=cgtrader-review CPM_MAX=3 node passi-riserva-1345.mjs && CPM_BLOCCA=cgtrader-review CPM_MIN=20 CPM_FLAGS='{\"__CPM_NO_G1345\":1}' node passi-riserva-1345.mjs",
