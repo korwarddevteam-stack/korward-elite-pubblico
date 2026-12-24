@@ -1822,6 +1822,7 @@
     "stemma-1838": "node stemma-1838.mjs",
     "braccia-1875": "node braccia-1875.mjs",
     "mani-1876": "node mani-1876.mjs",
+    "polso-1878": "node polso-1878.mjs",
     "autografi-1877": "node autografi-1877.mjs"
   },
   "dependencies": {
