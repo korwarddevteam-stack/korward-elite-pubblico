@@ -451,6 +451,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2216 | 24/12 | giro 1989: gol di compagni e avversari con la stessa linguetta | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1989.md |
 | PO-2222 | 24/12 | giro 1995: il compagno che segna non ripete il salto di vittoria | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1995.md |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
+| PO-2223 | 24/12 | giro 1996: la scivolata resta sul punto logico (il corpo non si allontana di 4-5 u e non torna indietro al rilascio) | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | — |
 | PO-2219 | 24/12 | giro 1992: stemma del club a forma di uovo sulle maglie e sulle tute | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1992.md |
 | PO-2220 | 24/12 | giro 1993: il bordo del colletto non fa più il gradino quando le spalle si muovono | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1993.md |
 | PO-2205 | 24/12 | giro 1978: highlights dell'eroe: seconda tornata di effetto WOW | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1978.md |
