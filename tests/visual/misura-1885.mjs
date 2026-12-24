@@ -78,7 +78,8 @@ if (E.CPM_GI) {
         try { const V = cam.position.constructor; for (const a of AV) { if (!a || !a.proc || a.proc._isHero) continue; const gn = a._gName || null; const gw = +(+a._gw || 0);
           if (!gn || gw < 0.05) continue; const r = a.root, p0 = new V(), p1 = new V(); r.getWorldPosition(p0); p1.copy(p0); p1.y += 2.0; cam.updateMatrixWorld(true);
           const s0 = p0.clone().project(cam), s1 = p1.clone().project(cam); mate.push({ gn, gw: +gw.toFixed(2), t: a._gAct ? +(+a._gAct.time).toFixed(2) : null, clip: a._gAct && a._gAct.getClip ? a._gAct.getClip().name : null, x0: +s0.x.toFixed(3), y0: +s0.y.toFixed(3), y1: +s1.y.toFixed(3), team: a.proc._team || null, w: [+p0.x.toFixed(2), +p0.z.toFixed(2)], ry: +r.rotation.y.toFixed(2), pry: +a.proc.rotation.y.toFixed(2) }); } } catch (e) { mate.push({ err: String(e) }); }
-        return g && { mate, ph: window.__CPM_PHASE(), b: g.b, bw: g.bw, hf: g.hf, hh: g.hh, hw: g.hw, c: g.c, fov: g.fov, arc: g.arc, op: window.__CPM_G1708 ? window.__CPM_G1708() : null, rete: (window.__CPM_G1701W || []).splice(0).pop() || null }; }, [DT, !foto]);
+        let ball = null; try { ball = window.__CPM_BALL ? window.__CPM_BALL() : null; } catch (e) {}
+        return g && { mate, ball, ph: window.__CPM_PHASE(), b: g.b, bw: g.bw, hf: g.hf, hh: g.hh, hw: g.hw, c: g.c, fov: g.fov, arc: g.arc, op: window.__CPM_G1708 ? window.__CPM_G1708() : null, rete: (window.__CPM_G1701W || []).splice(0).pop() || null }; }, [DT, !foto]);
       if (q) fr.push(q); if (!q || q.ph !== 'hl_result') { if (i > 30) break; }
       if (foto) await page.screenshot({ path: OUT + `/gi${gi}-${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 85, animations: 'allow' }); }
     fuori[gi] = fr; console.log('gi' + gi, 'azione', k, 'fotogrammi', fr.length, 's', ((Date.now() - T00) / 1000) | 0);
