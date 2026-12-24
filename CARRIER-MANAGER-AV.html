@@ -16308,7 +16308,11 @@ function makeCrowdTex(spec){
      schema per stadio (stadiumConfigFor, dall'hash del club): 0 grigio di prima · 1 tutto nel colore del club · 2 fasce di tre file
      alternate nei due colori · 3 curve nel primo colore e tribune nel secondo. */
   const _sch1239=(spec.seatScheme|0),_sc1=spec.seatCol||homeHex,_sc2=spec.seatCol2||"#3a3a44";
-  const _sv1239=c=>_shade(_mix(c,"#ffffff",0.10),1.25);
+  /* [giro 1677 PO-1904] SEGGIOLINI NEL COLORE VERO. La tela era letta come colore lineare e per giunta schiarita: il granata diventava rosa, il blu
+     lilla. Ora la tela dichiara di essere sRGB, il colore del club resta il suo (solo i neri salgono quel tanto che li stacca dal cemento) e ogni
+     seggiolino ha lo schienale con la luce sul bordo e la seduta in ombra. Rosso __CPM_NO_G1677. */
+  const _g77=F129&&_g1677(),_chi77=c=>{const n=parseInt(c.slice(1),16),m=Math.max((n>>16)&255,(n>>8)&255,n&255);return m<70?_mix(c,"#8a90a0",0.30):c;};
+  const _sv1239=c=>_g77?_shade(_chi77(c),1.45):_shade(_mix(c,"#ffffff",0.10),1.25);
   const _seatFor=(ri,cl)=>_sch1239===1?_sv1239(_sc1):_sch1239===2?_sv1239(((ri/3)|0)%2?_sc2:_sc1):_sch1239===3?_sv1239(/curva/i.test(spec.key||"")?_sc1:_sc2):seatBase;
   const _grass46=!!spec.grass;/* [giro 46 PO-071] BORGO: il settore e' un terrapieno d'erba con la gente in piedi, non una gradinata a sedili */
   // VIP box (Tribuna Ovest): campata centrale della fila alta dell'anello inferiore
@@ -16420,18 +16424,19 @@ function makeCrowdTex(spec){
   if(F129){/* [giro 129] UNA texture per la tela (prima tre: texLow/texUp/texFull, tre caricamenti dello stesso disegno); le bande
        si scelgono con le UV del piano (mkTier), non con offset/repeat. Disegno UNA volta: sedili, ballatoio, box VIP, striscioni. */
     const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,_grass46?"#2a4423":"#0c0c18");gr.addColorStop(1,_grass46?"#3a5e2f":"#191926");
-    ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+    if(_g77&&!_grass46){ctx.fillStyle="#4a4845";ctx.fillRect(0,0,W,H);}else{ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);}
     if(!_grass46){ctx.fillStyle="rgba(120,125,150,0.35)";ctx.fillRect(0,splitY-2,W,3);
       const _c72=_g1672();/* [giro 1672] i corridoi erano file di seggiolini vuoti: sono scale di cemento, due gradini per fila col bordo chiaro */
       for(const s of seats){const{cW,rH}=s;if(_c72&&s.aisle){const y=s.by,h=rH/2;for(let k=0;k<2;k++){ctx.fillStyle="#4c4a45";ctx.fillRect(s.bx-0.5,y+k*h,cW+1,h+0.5);ctx.fillStyle="#302e2c";ctx.fillRect(s.bx-0.5,y+k*h+h*0.55,cW+1,h*0.45);ctx.fillStyle="#7a7468";ctx.fillRect(s.bx-0.5,y+k*h+h*0.40,cW+1,Math.max(0.8,h*0.16));}continue;}
-        ctx.fillStyle=_c72?"#24242a":"#1d1d27";ctx.fillRect(s.bx+0.5,s.by+rH*0.70,cW-1,rH*0.30);
-        ctx.fillStyle=s.empty?s.seatCol:_shade(_seatFor(s.ri|0,s.col|0),0.72*(0.55+0.5*(s.depth||0.5)));ctx.fillRect(s.bx+cW*0.16,s.by+rH*0.40,cW*0.68,rH*0.34);}}
+        ctx.fillStyle=_g77?"#5d5b57":_c72?"#24242a":"#1d1d27";ctx.fillRect(s.bx+(_g77?0:0.5),s.by+rH*0.70,cW-1,rH*0.30);
+        ctx.fillStyle=s.empty?s.seatCol:_shade(_seatFor(s.ri|0,s.col|0),0.72*(0.55+0.5*(s.depth||0.5)));ctx.fillRect(s.bx+cW*0.16,s.by+rH*0.40,cW*0.68,rH*0.34);
+        if(_g77){ctx.fillStyle="rgba(255,255,255,0.26)";ctx.fillRect(s.bx+cW*0.16,s.by+rH*0.40,cW*0.68,Math.max(0.7,rH*0.07));ctx.fillStyle="rgba(0,0,0,0.42)";ctx.fillRect(s.bx+cW*0.16,s.by+rH*0.60,cW*0.68,rH*0.05);}}}
     if(S.vip){ctx.fillStyle="rgba(14,18,30,0.42)";ctx.fillRect(vipC0*cWL,splitY,(vipC1-vipC0)*cWL,(H-splitY)*lw[0]/lwSum);
       ctx.strokeStyle="rgba(212,175,55,0.55)";ctx.lineWidth=2;ctx.strokeRect(vipC0*cWL+1,splitY+1,(vipC1-vipC0)*cWL-2,(H-splitY)*lw[0]/lwSum-2);}
     if(S.banner&&fill>0.45){const bh=13,by=H-bh;const segW=W/7;
       for(let i=0;i<7;i++){ctx.fillStyle=i%2?_shade(spec.isAway?awayHex:homeHex,0.55):(spec.isAway?awayHex:homeHex);ctx.fillRect(i*segW+3,by,segW-6,bh-2);}
       ctx.fillStyle="rgba(255,255,255,0.85)";for(let i=0;i<7;i++)ctx.fillRect(i*segW+segW*0.22,by+bh*0.38,segW*0.56,2);}
-    const t1=new THREE.CanvasTexture(c);t1.wrapS=t1.wrapT=THREE.ClampToEdgeWrapping;t1.anisotropy=4;
+    const t1=new THREE.CanvasTexture(c);if(_g77&&THREE.sRGBEncoding!=null)t1.encoding=THREE.sRGBEncoding;t1.wrapS=t1.wrapT=THREE.ClampToEdgeWrapping;t1.anisotropy=4;
     const _pssF=(spec.passion!=null?spec.passion:0.6);
     const _olaF=fill>=(CROWD_CFG.anim.olaMinFill-_pssF*0.14)&&inten>=(CROWD_CFG.anim.olaMinIntensity-_pssF*0.10);
     return {f129:true,tex:t1,texLow:t1,texUp:t1,texFull:t1,redraw:null,seats,W,H,splitY,tierSplit:q.tierSplit,colsLow,rowsUp,rowsLow,
@@ -17316,6 +17321,57 @@ function _ringhiera1672(){const m=new THREE.MeshLambertMaterial({color:0xb4bac2,
     sh.fragmentShader=_GL1672+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float dc=length(cameraPosition-vP72),aa=0.012+dc*0.0014,y=vO72.y;float cm=1.0-smoothstep(0.045,0.045+aa,abs(y-0.44));float co=1.0-smoothstep(0.018,0.018+aa,min(abs(y-0.16),abs(y+0.12)));float mo=1.0-smoothstep(0.035,0.035+aa,abs(fract(vO72.x/1.5)-0.5)*1.5);float fi=1.0-smoothstep(0.03,0.03+aa,abs(y+0.42));float vic=1.0-smoothstep(30.0,90.0,dc);diffuseColor.a=max(max(cm,fi*0.9),max(co*0.75,mo*0.9)*vic+0.16*(1.0-vic))*0.95+0.05;}');};
   m.customProgramCacheKey=()=>'ringhiera1672';return m;}
 
+/* [giro 1676 PO-1903] OGNI ORA HA LA SUA LUCE. Giorno, tramonto e notte avevano la stessa luce piatta: cambiava solo il pezzo di cielo. Ora la
+   sagoma VERA dello stadio (tribune, copertura, torri) si disegna UNA volta dalla parte del sole in una mappa di profondita': di giorno l'ombra della
+   tribuna cade sul prato e taglia gli spalti, al tramonto il sole basso accende solo le file alte, di notte e col cielo coperto la luce viene
+   dall'alto e il fondo sotto la copertura resta scuro. Nessuna luce in piu' e nessun disegno per fotogramma: una moltiplicazione alla fine dei
+   materiali che ci sono gia' (prato, righe, spalti, folla). Nel secondo tempo lo stadio gira: gira anche il sole (uK.x).
+   Qualita' ridotta: niente. Rosso __CPM_NO_G1676. */
+const _g1678=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1678)&&!(typeof effetto1632==='function'&&!effetto1632('caro'));/* pioggia fine e prato che specchia (src/12) */
+const _g1677=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1677);
+const _g1676=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1676)&&!(typeof effetto1632==='function'&&!effetto1632('caro'));
+const ORE1676={/* s = verso del sole · L al sole · O all'ombra · q = quanto si scurisce salendo · r = morbidezza del bordo (parti di mappa) */
+  day:{s:[-36,58,-44],L:[1.36,1.29,1.15],O:[0.66,0.73,0.87],q:0,r:0.0011},
+  dusk:{s:[-78,25,-30],L:[1.36,1.10,0.82],O:[0.72,0.68,0.80],q:0,r:0.0028},
+  night:{s:[-7,60,-5],L:[1.06,1.06,1.06],O:[0.46,0.50,0.60],q:0.45,r:0.0040},
+  coperto:{s:[-7,60,-5],L:[1.0,1.0,1.0],O:[0.56,0.60,0.66],q:0.12,r:0.0050}};
+function luce1676(renderer,radice,tod,wfx){
+  const cop=/rain|storm|snow|fog/.test(wfx||""),ora=tod==="night"?"night":cop?"coperto":(ORE1676[tod]?tod:"night"),P=ORE1676[ora],N=1024,R=112;
+  const cam=new THREE.OrthographicCamera(-R,R,R,-R,1,420);cam.position.set(P.s[0],P.s[1],P.s[2]).normalize().multiplyScalar(210);cam.lookAt(0,0,0);cam.updateMatrixWorld(true);
+  const rt=new THREE.WebGLRenderTarget(N,N,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,generateMipmaps:false});
+  const dm=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide});let T=new THREE.Scene(),n=0,alto=0;T.autoUpdate=false;
+  radice.updateMatrixWorld(true);const bb=new THREE.Box3();
+  radice.traverse(o=>{if(!o.isMesh||!o.visible||!o.geometry||o.name==='folla129'||(o.userData&&o.userData.forma499))return;const m=Array.isArray(o.material)?o.material[0]:o.material;
+    if(!m||(m.transparent&&m.opacity<0.9)||m.isShaderMaterial||m.isSpriteMaterial||m.depthWrite===false)return;
+    const q=o.isInstancedMesh?new THREE.InstancedMesh(o.geometry,dm,0):new THREE.Mesh(o.geometry,dm);if(o.isInstancedMesh){q.instanceMatrix=o.instanceMatrix;q.count=o.count;}
+    q.matrixAutoUpdate=false;q.matrixWorld.copy(o.matrixWorld);q.frustumCulled=false;T.add(q);n++;
+    if(!o.isInstancedMesh){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);if(bb.max.y<60)alto=Math.max(alto,bb.max.y);}});
+  const pr=renderer.getRenderTarget(),cc=new THREE.Color(),ca=renderer.getClearAlpha(),sm=renderer.shadowMap.autoUpdate;renderer.getClearColor(cc);
+  renderer.shadowMap.autoUpdate=false;renderer.setClearColor(0xffffff,1);renderer.setRenderTarget(rt);renderer.clear();renderer.render(T,cam);renderer.setRenderTarget(pr);renderer.setClearColor(cc,ca);renderer.shadowMap.autoUpdate=sm;dm.dispose();T.clear();T=null;/* le chiusure dei materiali vivono quanto la partita: non devono tenere la scena di servizio */
+  const U={uD76:{value:rt.texture},uM76:{value:new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)},uL76:{value:new THREE.Vector3().fromArray(P.L)},uO76:{value:new THREE.Vector3().fromArray(P.O)},
+    uK76:{value:new THREE.Vector4(1,P.r,P.q,Math.max(8,alto))}};
+  const GL=['varying vec3 vP76;uniform sampler2D uD76;uniform mat4 uM76;uniform vec3 uL76,uO76;uniform vec4 uK76;',
+    'float d76(vec2 p,float z){return step(z,dot(texture2D(uD76,p),vec4(0.99609375/16777216.0,0.99609375/65536.0,0.99609375/256.0,0.99609375)));}',
+    'vec3 luce76(){vec3 s=(uM76*vec4(vP76.x*uK76.x,vP76.y,vP76.z*uK76.x,1.0)).xyz*0.5+0.5;float z=s.z-0.0022,r=uK76.y;',
+    'float a=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*1.5708;vec2 u=vec2(cos(a),sin(a))*r,w=vec2(-u.y,u.x);',
+    'float l=(d76(s.xy,z)*2.0+d76(s.xy+u,z)+d76(s.xy-u,z)+d76(s.xy+w*0.6,z)+d76(s.xy-w*0.6,z))/6.0;',
+    'return mix(uO76,uL76,l)*(1.0-uK76.z*smoothstep(3.0,uK76.w,vP76.y));}',''].join('\n');
+  const F={U,rt,ora,disegni:n,alto,materiali:0,sole:P.s,fatti:new WeakSet(),
+    veste(m){const pr=m&&m.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile;if(!m||F.fatti.has(m)||!(m.isMeshLambertMaterial||m.userData.riga1676)||(m.side===THREE.DoubleSide&&!pr&&!m.userData.riga1676))return;/* i pochi pezzi a due facce, i pali e l'usura restano coi materiali di serie: ogni famiglia in piu' e' un programma da compilare prima del fischio */F.fatti.add(m);const pre=m.onBeforeCompile,pk=m.customProgramCacheKey.bind(m),proto=THREE.Material.prototype,k0=pre===proto.onBeforeCompile?'':(m.customProgramCacheKey===proto.customProgramCacheKey?pre.toString():pk());
+      m.onBeforeCompile=function(sh,re){if(pre!==proto.onBeforeCompile)pre.call(this,sh,re);if(sh.vertexShader.indexOf('#include <project_vertex>')<0||sh.fragmentShader.indexOf('#include <tonemapping_fragment>')<0)return;Object.assign(sh.uniforms,U);
+        sh.vertexShader='varying vec3 vP76;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvP76=cameraPosition+mvPosition.xyz*mat3(viewMatrix);');
+        sh.fragmentShader=GL+sh.fragmentShader.replace('#include <tonemapping_fragment>','gl_FragColor.rgb*=luce76();\n#include <tonemapping_fragment>');};
+      m.customProgramCacheKey=()=>'l1676|'+k0;m.needsUpdate=true;F.materiali++;},
+    applica(rad){rad.traverse(o=>{if(!o.material||!(o.isMesh))return;(Array.isArray(o.material)?o.material:[o.material]).forEach(F.veste);});},
+    gira(v){U.uK76.value.x=v;},via(){rt.dispose();}};
+  return F;
+}
+/* [giro 1676] un palazzo del fondale: facciata con la luce da un lato, finestre in griglia, cornicione. Da vicino la citta' era una fila di rettangoli piatti */
+function palazzo1676(x,px,py,w,h,tod,r){const g=tod==="day";
+  if(g){const t=[["#c9bfae","#8f8779"],["#b9a48e","#84705d"],["#c2c4c4","#8a8f93"],["#a9b3bb","#76818b"],["#c7ab93","#8e725d"],["#d3cdbf","#99917f"]][(r()*6)|0];const q=x.createLinearGradient(px,0,px+w,0);q.addColorStop(0,t[0]);q.addColorStop(0.62,t[0]);q.addColorStop(0.64,t[1]);q.addColorStop(1,t[1]);x.fillStyle=q;}
+  else{const q=x.createLinearGradient(px,py,px+w,py);q.addColorStop(0,"#6b4a55");q.addColorStop(0.25,"#33233a");q.addColorStop(1,"#1c1526");x.fillStyle=q;}
+  x.fillRect(px,py,w,h);x.fillStyle=g?"rgba(255,255,255,0.45)":"rgba(255,170,110,0.55)";x.fillRect(px-1,py-1.5,w+2,1.5);
+  for(let wy=py+5;wy<py+h-5;wy+=6)for(let wx=px+3;wx<px+w-4;wx+=5){const k=r();x.fillStyle=g?(k<0.12?"rgba(235,244,250,0.75)":"rgba(58,74,92,0.62)"):(k<0.34?"rgba(255,206,128,0.92)":"rgba(16,12,26,0.55)");x.fillRect(wx,wy,2.4,3.2);}}
 /* [giro 1673 PO-1900] CIELO E RIFLETTORI. Il cielo di giorno era una tinta unita, quello di notte un nero con puntini tutti uguali; negli stadi con le
    luci sul tetto le testate erano scatole bianche appese nel cielo degli angoli, dove il tetto non c'e'; l'alone era un disco grigio. Il cielo si
    dipinge una volta sola nella tela del fondale (nessun costo per fotogramma). Generatore suo: il profilo della citta' resta quello di prima.
@@ -23331,7 +23387,7 @@ function ThreeMatchView(props){
     const tod=timeOfDay||"night",wfx=(_CPM_TEST&&typeof window!=="undefined"&&window.__CPM_WFX458)||(weather&&weather.pitchFx); // wfx: null|wind|rain|fog|snow|storm · [giro 458] __CPM_WFX458 (solo banco) forza il meteo del 3D
     let skyCol=pal.skyTop,fogCol=pal.fog,ambInt=pal.ambInt*1.46,sunInt=1.06,sunColor=pal.flood,hemiInt=0.56,fogNear=95,fogFar=260;/* [7.278.0 collaudo PO «live match leggermente piu luminoso, soprattutto di notte»] La notte e il ramo di DEFAULT: torri di luce (sunInt) +22%, ambiente +28% e cielo/prato (hemi) da 0.30 a 0.44 → i giocatori e le linee si leggono senza slavare il manto. */
     if(tod==="day"){skyCol=0x6fa8dc;fogCol=0xbcd0e0;ambInt=0.66;sunInt=0.86;sunColor=0xfff6e8;hemiInt=0.46;fogNear=150;fogFar=360;}/* Sprint 3D-G1: intensità ridotte → niente erba slavata (renderer senza tonemapping) */
-    else if(tod==="dusk"){skyCol=0x2a1530;fogCol=0x2c1622;ambInt=0.60;sunInt=0.82;sunColor=0xffb070;hemiInt=0.42;fogNear=110;fogFar=290;}
+    else if(tod==="dusk"){skyCol=0x2a1530;fogCol=0x2c1622;ambInt=0.60;sunInt=0.82;sunColor=0xffb070;hemiInt=0.42;fogNear=110;fogFar=290;if(_g1676()&&!wfx){skyCol=0x454a78;fogCol=0x6e5058;}}/* [giro 1676] ora blu in alto, oro all'orizzonte: era viola quasi nero */
     /* [giro 206 PO-373, decisione PO «Atmosfera si', campo no» — rosso __CPM_NO_G206] LA NOTTE SI VEDE INTORNO AL CAMPO, NON SUL CAMPO.
        Misurato prima (misura-notte-206, tre stadi, tre camere fisse, PC e telefono): di notte gli spalti avevano la stessa luminosita'
        del giorno (rapporto 0,99-1,03) e il prato era gia' pari al giorno (1,05-1,06): l'unica cosa che diceva «notte» era il cielo.
@@ -23340,7 +23396,7 @@ function ThreeMatchView(props){
     const _N206=(tod==="night")&&!(typeof window!=='undefined'&&window.__CPM_NO_G206);
     if(_N206){skyCol=new THREE.Color(skyCol).multiplyScalar(0.5).getHex();}
     if(wfx==="fog"){fogNear=62;fogFar=190;ambInt*=0.9;if(!(typeof window!=="undefined"&&window.__CPM_NO_G2112V)){fogNear=22;fogFar=140;fogCol=tod==="day"?0xc2c8ce:(tod==="dusk"?0x5e5862:0x4c545e);}}/* [giro hl2112 pezzo 23 — rosso __CPM_NO_G2112V] NEBBIA CHE SI VEDE NEGLI HIGHLIGHT: comincia a 22 u e chiude a 140 (non 62-190: la camera di un highlight sta a 7-15 u dall'eroe e gli spalti a 40-70, li' la nebbia non arrivava) e di sera e' foschia ILLUMINATA dai riflettori, grigia, non il blu notte della palette (che scuriva gli spalti invece di velarli). Il prato e le porte a 15-50 u restano leggibili (FOG-1). */// FOG-1: era fogNear=18 → campo invisibile dalla cam larga (≥66u); ora 62→campo leggibile
-    else if(wfx==="rain"){fogNear*=0.7;fogFar*=0.7;ambInt*=0.82;sunInt*=0.6;if(tod==="day")skyCol=0x5a6b78;}
+    else if(wfx==="rain"){fogNear*=0.7;fogFar*=0.7;ambInt*=0.82;sunInt*=0.6;if(tod==="day")skyCol=0x5a6b78;if(_g1678()){fogNear*=0.55;fogCol=tod==="day"?0x8f9ba5:tod==="dusk"?0x4a4450:0x27303c;}}/* [giro 1678] un velo d'umidita' davanti agli spalti */
     else if(wfx==="storm"){fogNear=Math.max(fogNear*0.65,60);fogFar*=0.62;ambInt*=0.65;sunInt*=0.45;if(tod==="day")skyCol=0x3c4756;}// FOG-1: fogNear era *0.55 (→52) → campo invisibile; ora min 60
     else if(wfx==="snow"){fogNear*=0.90;fogFar*=0.97;ambInt*=1.05;if(tod==="day")skyCol=0xa8b6c4;}/* [7.0.0] nebbia neve meno aggressiva · [7.6.1 collaudo PO «sparite le porte con la neve»] fog ancora più lontano (0.85/0.92→0.90/0.97) + cielo overcast più SCURO (0xc8d8e8→0xa8b6c4) → i pali bianchi non affogano più nel fondo biancastro */
     const scene=new THREE.Scene();scene.userData.noVelo1029=true;/* [giro 1029] la partita non si vela: ha i suoi tempi */
@@ -23914,6 +23970,7 @@ function ThreeMatchView(props){
       /* cielo: in alto il colore della scena (giunzione invisibile con scene.background), all'orizzonte piu' chiaro */
       const _g70=_x70.createLinearGradient(0,0,0,512);
       if(tod==="day"){_g70.addColorStop(0,_top70);_g70.addColorStop(0.72,"#b9d3ea");_g70.addColorStop(1,"#dbe7f0");}
+      else if(tod==="dusk"&&_g1676()){_g70.addColorStop(0,_top70);_g70.addColorStop(0.42,"#6d5a86");_g70.addColorStop(0.62,"#b8727c");_g70.addColorStop(0.78,"#ec9660");_g70.addColorStop(1,"#ffd08a");}
       else if(tod==="dusk"){_g70.addColorStop(0,_top70);_g70.addColorStop(0.55,"#5a2a4a");_g70.addColorStop(0.8,"#c8643c");_g70.addColorStop(1,"#f0a060");}
       else if(_N206){_g70.addColorStop(0,_top70);_g70.addColorStop(0.62,"#080e1d");_g70.addColorStop(0.85,"#111a2e");_g70.addColorStop(1,"#1f2233");}/* [giro 206] notte: orizzonte piu' scuro */
       else{_g70.addColorStop(0,_top70);_g70.addColorStop(0.62,"#0e1830");_g70.addColorStop(0.85,"#1f2c4a");_g70.addColorStop(1,"#3a3a4e");}
@@ -23928,6 +23985,7 @@ function ThreeMatchView(props){
       const _hz70=440;/* linea dell'orizzonte nel canvas (y) */
       const _sil70=tod==="day"?"#5f7488":tod==="dusk"?"#140a18":"#020307";
       const _sil70b=tod==="day"?"#7d92a6":tod==="dusk"?"#221228":"#070a14";
+      const _c76=_g1676()&&_g1673(),_r76=(()=>{let q=_sd70^0x5a17;return()=>{q=(q*1664525+1013904223)>>>0;return q/4294967296;};})();/* dadi suoi: il profilo della citta' non cambia */
       const _nebbia70=(wfx==="rain"||wfx==="storm"||wfx==="fog"||wfx==="snow");
       _x70.globalAlpha=_nebbia70?0.55:1;
       /* [giro 1239 parte 3 — coordinatore 22/12 «stessa citta' sullo sfondo»] il FONDALE dipende dalla citta' (seme = nome dello stadio,
@@ -23964,7 +24022,7 @@ function ThreeMatchView(props){
         /* [giro 1239] sotto le montagne e attorno al duomo la citta' e' bassa (si vede quello che la distingue); il duomo ha i tetti in cotto, i grattacieli il vetro */
         const _hs1239=(_f1239==="duomo"||_f1239==="montagne")?0.42:1;
         const _tc1239=tod!=="day"?_sil70:_f1239==="duomo"?"#8d6e5e":_f1239==="grattacieli"?"#56708c":_f1239==="montagne"?"#6f7a6a":_sil70;_x70.fillStyle=_tc1239;
-        let x=0;while(x<2048){const w=26+_r70()*54,h=(30+_r70()*(_cp70>=40000?120:85))*_hs1239;_x70.fillRect(x,_hz70-h,w,h+72);
+        let x=0;while(x<2048){const w=26+_r70()*54,h=(30+_r70()*(_cp70>=40000?120:85))*_hs1239;_x70.fillRect(x,_hz70-h,w,h+72);if(_c76&&!_nt70){palazzo1676(_x70,x,_hz70-h,w,h,tod,_r76);_x70.fillStyle=_tc1239;}
           if(_r70()<0.2)_x70.fillRect(x+w*0.5,_hz70-h-14,2,14);
           if(_nt70){for(let wy=_hz70-h+6;wy<_hz70-4;wy+=7)for(let wx=x+4;wx<x+w-4;wx+=6)if(_r70()<0.18){_x70.fillStyle=_r70()<0.8?"rgba(255,214,140,0.8)":"rgba(170,210,255,0.75)";_x70.fillRect(wx,wy,2,3);}_x70.fillStyle=_tc1239;}
           x+=w+(_r70()<0.3?_r70()*16:0);}
@@ -23976,6 +24034,9 @@ function ThreeMatchView(props){
             _x70.fillStyle=_nt70?"rgba(170,210,255,0.55)":"rgba(210,225,240,0.35)";for(let wy=_hz70-h+6;wy<_hz70-6;wy+=9)if(_r70()<0.7)_x70.fillRect(cx+3,wy,w-6,2);_x70.fillStyle=tod==="day"?"#46617e":_sil70;}}
       }
       _x70.globalAlpha=1;_x70.fillStyle=_sil70;_x70.fillRect(0,_hz70,2048,72);
+      if(_c76&&!_nt70){/* [giro 1676] foschia che stacca la citta' dalle colline, alberi al piede e terreno vero */const D=tod==="day",q=_x70.createLinearGradient(0,_hz70-90,0,_hz70);q.addColorStop(0,D?"rgba(206,220,232,0)":"rgba(255,170,110,0)");q.addColorStop(1,D?"rgba(206,220,232,0.50)":"rgba(255,160,100,0.34)");_x70.fillStyle=q;_x70.fillRect(0,_hz70-90,2048,90);
+        const t=_x70.createLinearGradient(0,_hz70,0,512);t.addColorStop(0,D?"#66785c":"#2a1f2c");t.addColorStop(1,D?"#4d5f42":"#1b1520");_x70.fillStyle=t;_x70.fillRect(0,_hz70,2048,72);
+        for(let i=0;i<330;i++){const ax=_r76()*2048,s=5+_r76()*9,ay=_hz70+_r76()*8;_x70.fillStyle=D?["#4c6a3c","#58773f","#3f5c36","#6a8148"][(_r76()*4)|0]:["#241a28","#2f2230","#1d1722"][(_r76()*3)|0];_x70.beginPath();_x70.ellipse(ax,ay-s*0.5,s*0.7,s*0.6,0,0,6.29);_x70.fill();if(D){_x70.fillStyle="rgba(220,235,160,0.22)";_x70.beginPath();_x70.ellipse(ax-s*0.2,ay-s*0.7,s*0.35,s*0.28,0,0,6.29);_x70.fill();}}}
       if(_nt70){/* luci lontane di strade e case nella fascia di terreno: la notte ha profondita' */for(let i=0;i<(_paese70?90:220);i++){const lx=_r70()*2048,ly=_hz70+3+Math.pow(_r70(),1.6)*22;_x70.fillStyle=_r70()<0.75?"rgba(255,196,110,"+(0.35+_r70()*0.45).toFixed(2)+")":"rgba(200,225,255,0.55)";_x70.fillRect(lx,ly,_r70()<0.2?2:1,1);}}
       if(_nt70){/* alone caldo dei riflettori che sale dallo stadio */const _gl70=_x70.createLinearGradient(0,_hz70-180,0,_hz70);_gl70.addColorStop(0,"rgba(255,236,200,0)");_gl70.addColorStop(1,"rgba(255,236,200,0.10)");_x70.fillStyle=_gl70;_x70.fillRect(0,_hz70-180,2048,180);}
       const _tx70=new THREE.CanvasTexture(_cv70);_tx70.wrapS=THREE.RepeatWrapping;if(THREE.sRGBEncoding!=null)_tx70.encoding=THREE.sRGBEncoding;_tx70.repeat.set(2,1);
@@ -23984,6 +24045,10 @@ function ThreeMatchView(props){
       _cyl70.position.set(0,_H70/2-18,0);_cyl70.renderOrder=-1;scene.add(_cyl70);
       try{if(typeof window!=='undefined')window.__CPM_FONDALE70={tipo:_paese70?"paese":"citta",fondo1239:_f1239,tpl:_tp70||null,cap:_cp70,R:_R70,tod};}catch(_e){}
     }}catch(_e70){}
+    /* [giro 1676 PO-1903] la luce dell'ora: prima dei giocatori, cosi' veste solo stadio, prato e righe */
+    let _lu1676=null;try{if(_g1676()&&sr.current.stadiumRoot){lineMat.userData.riga1676=true;_lu1676=luce1676(renderer,sr.current.stadiumRoot,tod,wfx);_lu1676.applica(scene);
+      if(_lu1676.ora==='day'||_lu1676.ora==='dusk'){const q=_lu1676.sole,k=95/Math.hypot(q[0],q[1],q[2]);sun.position.set(q[0]*k,Math.max(q[1]*k,48),q[2]*k);}/* l'ombra dei giocatori va dalla stessa parte (al tramonto non piu' lunga di due corpi) */
+      sr.current._lu1676=_lu1676;sr.current._sole1676=[sun.position.x,sun.position.z];if(typeof window!=='undefined')window.__CPM_LUCE1676={ora:_lu1676.ora,disegni:_lu1676.disegni,alto:+_lu1676.alto.toFixed(1),materiali:_lu1676.materiali,U:_lu1676.U};}}catch(_e){try{console.warn('[CPM-1676]',_e&&_e.message);}catch(_e2){}}
     // Factory giocatore (MeshPhong procedurale)
     // Sprint 3D-6: varietà deterministica per indice — altezza/corporatura + carnagione,
     // così i 22 giocatori non sono più cloni identici (nessun nuovo prop, seed = indice roster).
@@ -26469,11 +26534,11 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
          schizzi. La neve non cambia. Testimone __CPM_G1706W. */
       if(!isSnow&&!(typeof window!=='undefined'&&window.__CPM_NO_G1706)){try{
         const caro=(typeof effetto1632==='function')?effetto1632('caro'):true,forte=wfx==="storm";
-        const nG=Math.round((forte?900:620)*(isDesktop?1.4:1)*(caro?1:0.5)),nS=caro?(forte?420:300):0,NT=nG+nS;
+        const _f8=_g1678();/* [giro 1678] gocce piu' fini, piu' corte e piu' fitte: erano bacchette bianche */const nG=Math.round((forte?(_f8?1250:900):(_f8?950:620))*(isDesktop?1.4:1)*(caro?1:0.5)),nS=caro?(forte?420:300):0,NT=nG+nS;
         const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-1,0,0, 1,0,0, 1,1,0, -1,1,0]),3));g.setIndex([0,1,2,0,2,3]);g.instanceCount=NT;
         const aS=new Float32Array(NT*4);for(let i=0;i<NT;i++){aS[i*4]=Math.random();aS[i*4+1]=Math.random();aS[i*4+2]=Math.random();aS[i*4+3]=(i<nG?0:2)+Math.random();}
         g.setAttribute('aS',new THREE.InstancedBufferAttribute(aS,4));
-        const m=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uF:{value:new THREE.Vector2(1,0)},uA:{value:0.3},uPx:{value:0.001},uV:{value:forte?0.16:0.07},uO:{value:forte?0.5:0.42},uC:{value:new THREE.Color(tod==="day"?0xdfe9f2:0xd3e4f6)}},
+        const m=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uF:{value:new THREE.Vector2(1,0)},uA:{value:0.3},uPx:{value:0.001},uV:{value:forte?0.16:0.07},uO:{value:_f8?(forte?0.42:0.34):forte?0.5:0.42},uC:{value:new THREE.Color(tod==="day"?0xdfe9f2:0xd3e4f6)}},
           vertexShader:"attribute vec4 aS;uniform float uT,uA,uPx,uV;uniform vec2 uF;varying vec2 vU;varying float vA,vK,vL,vS;"+
             "float h(float n){return fract(sin(n)*43758.5453);}"+
             "void main(){vK=step(1.5,aS.w);float r=fract(aS.w);vec3 C=cameraPosition;vU=vec2(position.x,position.y);vL=0.0;"+
@@ -26481,8 +26546,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
             "float a=h(aS.x*91.7+ci*0.37),b=h(aS.z*57.3+ci*0.71);float d=vK>0.5?4.0+30.0*b*b:2.6+46.0*b*b;float l=(a*2.0-1.0)*(d*uA*1.2+1.0);"+
             "vec3 p=vec3(C.x+uF.x*d-uF.y*l,0.0,C.z+uF.y*d+uF.x*l);"+
             "if(vK>0.5){vL=fr;float s=0.05+0.06*r;vec3 S=vec3(-uF.y,0.0,uF.x);p+=S*position.x*s+vec3(0.0,0.03+position.y*s*1.7,0.0);vA=smoothstep(30.0,12.0,d);}"+
-            "else{p.y=top*(1.0-fr);p.x+=(p.y-1.0)*uV;vec3 ax=normalize(vec3(uV,1.0,0.0));vec3 S=normalize(cross(ax,C-p));float dd=distance(C,p);float w=max(0.0055,dd*uPx*0.75);"+
-            "p+=S*position.x*w+ax*position.y*(0.4+0.4*r+dd*0.02);vA=smoothstep(2.0,5.0,dd)*(0.55+0.45*r)*(1.0-0.55*smoothstep(12.0,46.0,dd));}"+
+            "else{p.y=top*(1.0-fr);p.x+=(p.y-1.0)*uV;vec3 ax=normalize(vec3(uV,1.0,0.0));vec3 S=normalize(cross(ax,C-p));float dd=distance(C,p);float w=max("+(_f8?"0.0030,dd*uPx*0.52":"0.0055,dd*uPx*0.75")+");"+
+            "p+=S*position.x*w+ax*position.y*"+(_f8?"(0.26+0.26*r+dd*0.017)":"(0.4+0.4*r+dd*0.02)")+";vA=smoothstep(2.0,5.0,dd)*(0.55+0.45*r)*(1.0-0.55*smoothstep(12.0,46.0,dd));}"+
             "gl_Position=projectionMatrix*viewMatrix*vec4(p,1.0);}",
           fragmentShader:"uniform vec3 uC;uniform float uO;varying vec2 vU;varying float vA,vK,vL,vS;void main(){float a;"+
             "if(vK>0.5){a=0.0;for(int i=0;i<3;i++){float k=float(i)-1.0;float e=fract(vS*(3.7+k*2.3));vec2 c=vec2((k*0.8+e*0.7-0.35)*(0.2+0.8*vL),(0.45+0.55*e)*3.2*vL*(1.0-vL));a+=smoothstep(0.17,0.03,length((vU-c)*vec2(1.0,1.3)));}a+=smoothstep(1.0,0.0,abs(vU.x))*smoothstep(0.14,0.0,vU.y)*0.7;a*=(1.0-vL*vL)*1.1;}"+
@@ -26517,6 +26582,23 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           "float dc=length(cameraPosition-vW);float fd=1.0-smoothstep(70.0,140.0,dc);"+
           "float fn=smoothstep(14.0,34.0,dc);gl_FragColor=vec4(uCol*((s*pz*fn+fr*(0.6+0.5*pz))*uI*fd),1.0);}",
         transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false});
+      /* [giro 1678 PO-1905] IL PRATO BAGNATO SPECCHIA LO STADIO. Il velo aggiungeva solo i lampi dei fari, e dalle camere degli highlight non si
+         vedeva niente. Ora si fotografa UNA volta lo stadio dal centro del campo (sei facce da 128 punti) e il velo ne restituisce il riflesso nel
+         punto giusto (scatola grande quanto il campo): cartelloni, spalti e cielo sul bagnato, mossi dalle gocce, piu' forti dove ristagna l'acqua e
+         di taglio. Nessun disegno in piu' per fotogramma. Rosso __CPM_NO_G1678. */
+      if(_g1678()){const cr=new THREE.WebGLCubeRenderTarget(128,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,encoding:THREE.sRGBEncoding}),cc=new THREE.CubeCamera(0.5,400,cr);cc.position.set(0,1.2,0);
+        const spenti=[];scene.traverse(o=>{if(o.visible&&(o.isPoints||o.isSkinnedMesh||(o.userData&&o.userData.meteo2112)||o.name==='prato1671')){spenti.push(o);o.visible=false;}});
+        const au=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;cc.updateMatrixWorld(true);cc.update(renderer,scene);renderer.shadowMap.autoUpdate=au;for(const o of spenti)o.visible=true;
+        _bm.uniforms.uQ={value:cr.texture};_bm.uniforms.uT8={value:0};_bm.uniforms.uS8={value:1};_bm.uniforms.uG8={value:_night?0.64:0.50};
+        _bm.fragmentShader=_bm.fragmentShader.replace("varying vec3 vW;","varying vec3 vW;uniform samplerCube uQ;uniform float uT8,uG8,uS8;")
+          .replace("gl_FragColor=vec4(uCol*((s*pz*fn+fr*(0.6+0.5*pz))*uI*fd),1.0);",
+          "float vic=1.0-smoothstep(10.0,55.0,dc);vec2 o8=vec2(n(vW.xz*3.1+uT8*0.7),n(vW.xz*3.1+19.0-uT8*0.6))-0.5;vec2 f8=vec2(n(vW.xz*11.0+uT8*1.9),n(vW.xz*11.0-uT8*1.7+5.0))-0.5;"+
+          "vec3 N=normalize(vec3((o8.x*0.10+f8.x*0.10)*(0.35+0.65*vic),1.0,(o8.y*0.10+f8.y*0.10)*(0.35+0.65*vic)));vec3 Q=reflect(-V,N);Q.y=abs(Q.y)+0.01;"+
+          "vec3 b1=(vec3(55.0,40.0,37.0)*sign(Q)-vec3(vW.x,0.0,vW.z))/Q;float t8=min(b1.x,min(b1.y,b1.z));vec3 P8=vec3(vW.x,0.0,vW.z)+Q*t8;vec3 q8=textureCube(uQ,vec3(P8.x*uS8,P8.y-1.2,P8.z*uS8),0.8).rgb;q8*=0.30+0.70*smoothstep(0.06,0.40,dot(q8,vec3(0.33)));"+
+          "float g8=uG8*(0.10+0.90*pow(1.0-max(V.y,0.0),2.2))*(0.42+0.58*smoothstep(0.30,0.66,n(vW.xz*0.13)*0.6+n(vW.xz*0.9+7.0)*0.4))*fd;"+
+          "gl_FragColor=vec4(q8*g8+uCol*(s*pz*fn*uI*fd*1.3),g8*0.80);")
+        ;_bm.blending=THREE.CustomBlending;_bm.blendSrc=THREE.OneFactor;_bm.blendDst=THREE.OneMinusSrcAlphaFactor;_bm.needsUpdate=true;sr.current._bag1678={U:_bm.uniforms,rt:cr};
+        if(typeof window!=='undefined')window.__CPM_BAGNATO1678={luci:_nL,spenti:spenti.length,U:_bm.uniforms};}
       const _bp=new THREE.Mesh(new THREE.PlaneGeometry(_GRL,_GRW),_bm);_bp.rotation.x=-Math.PI/2;_bp.position.y=0.02;_bp.name='bagnato2112';_bp.renderOrder=-1;scene.add(_bp);
       try{if(typeof window!=='undefined')window.__CPM_BAGNATO2112={meteo:wfx,luci:_nL,tod};}catch(_e){}
     }catch(_e2112u){}}
@@ -37574,7 +37656,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            invece di ribaltarsi) e il risultato si riporta indietro. La simulazione non viene toccata.
            __CPM_NO561 = rosso: camera del 7.560, nessun cambio campo. */
         const _mir732=!(typeof window!=='undefined'&&window.__CPM_NO732)&&P.half===2;/* [7.732.0] alla ripresa lo stadio ruota di 180 gradi (vedi buildStadium): la camera NON ruota piu' col 7.561, altrimenti l'eroe attaccherebbe verso lo spettatore */
-        {const _rt=sr.current.stadiumRoot;if(_rt){const _ty=_mir732?Math.PI:0;if(Math.abs(_rt.rotation.y-_ty)>1e-6)_rt.rotation.y=_ty;}if(typeof window!=='undefined'&&window.__CPM_REC){try{window.__CPM_MIR732={half:P.half,rot:_rt?+_rt.rotation.y.toFixed(3):null,on:_mir732?1:0};}catch(_e){}}}
+        {const _rt=sr.current.stadiumRoot;if(_rt){const _ty=_mir732?Math.PI:0;if(Math.abs(_rt.rotation.y-_ty)>1e-6)_rt.rotation.y=_ty;if(_lu1676&&_lu1676.U.uK76.value.x!==(_mir732?-1:1)){const v=_mir732?-1:1,q=sr.current._sole1676;_lu1676.gira(v);if(_lu1676.ora==='day'||_lu1676.ora==='dusk'){sun.position.x=q[0]*v;sun.position.z=q[1]*v;if(_omb2112&&!_omb2112.night)for(const l of _omb2112.lights){l.x*=-1;l.z*=-1;}}}
+        if(sr.current._bag1678)sr.current._bag1678.U.uS8.value=_mir732?-1:1;/* il riflesso gira con lo stadio */}if(typeof window!=='undefined'&&window.__CPM_REC){try{window.__CPM_MIR732={half:P.half,rot:_rt?+_rt.rotation.y.toFixed(3):null,on:_mir732?1:0};}catch(_e){}}}
         const _r561=!(typeof window!=='undefined'&&window.__CPM_NO561)&&!_mir732&&P.matchPhase==="playing"&&!P.ceremony&&!P.shootout;
         const _m561=(_r561&&P.half===2)?-1:1;/* +1 primo tempo · -1 ripresa (rotazione di 180°) */
         const bxq=bx*_m561,bzq=bz*_m561,axq=ax*_m561,azq=az*_m561;/* coordinate canoniche: la camera sta sempre dietro la porta a x negativo */
@@ -39525,7 +39608,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
         camera.position.set(_c9.x,_c9.y,_c9.z);camera.lookAt(_c9.lx,_c9.ly,_c9.lz);camera.updateMatrixWorld(true);}
 
       // ---- Meteo: caduta particelle + flash temporale ----
-      if(wParticles&&wParticles.g1706){const G=wParticles.g1706,U=G.U;U.uT.value=(U.uT.value+dt)%600;camera.getWorldDirection(G.d);const h=Math.hypot(G.d.x,G.d.z)||1;U.uF.value.set(G.d.x/h,G.d.z/h);
+      if(wParticles&&wParticles.g1706){const G=wParticles.g1706,U=G.U;U.uT.value=(U.uT.value+dt)%600;if(sr.current._bag1678)sr.current._bag1678.U.uT8.value=U.uT.value;camera.getWorldDirection(G.d);const h=Math.hypot(G.d.x,G.d.z)||1;U.uF.value.set(G.d.x/h,G.d.z/h);
         const tv=Math.tan(camera.fov*Math.PI/360)/(camera.zoom||1);U.uA.value=tv*camera.aspect;U.uPx.value=2*tv/Math.max(1,renderer.domElement.height);
         if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_G1706W={gocce:G.nG,schizzi:G.nS,t:+U.uT.value.toFixed(2),punti:wParticles.pts.visible};}
       else if(wParticles){

@@ -2743,7 +2743,7 @@ function ThreeMatchView(props){
     const tod=timeOfDay||"night",wfx=(_CPM_TEST&&typeof window!=="undefined"&&window.__CPM_WFX458)||(weather&&weather.pitchFx); // wfx: null|wind|rain|fog|snow|storm · [giro 458] __CPM_WFX458 (solo banco) forza il meteo del 3D
     let skyCol=pal.skyTop,fogCol=pal.fog,ambInt=pal.ambInt*1.46,sunInt=1.06,sunColor=pal.flood,hemiInt=0.56,fogNear=95,fogFar=260;/* [7.278.0 collaudo PO «live match leggermente piu luminoso, soprattutto di notte»] La notte e il ramo di DEFAULT: torri di luce (sunInt) +22%, ambiente +28% e cielo/prato (hemi) da 0.30 a 0.44 → i giocatori e le linee si leggono senza slavare il manto. */
     if(tod==="day"){skyCol=0x6fa8dc;fogCol=0xbcd0e0;ambInt=0.66;sunInt=0.86;sunColor=0xfff6e8;hemiInt=0.46;fogNear=150;fogFar=360;}/* Sprint 3D-G1: intensità ridotte → niente erba slavata (renderer senza tonemapping) */
-    else if(tod==="dusk"){skyCol=0x2a1530;fogCol=0x2c1622;ambInt=0.60;sunInt=0.82;sunColor=0xffb070;hemiInt=0.42;fogNear=110;fogFar=290;}
+    else if(tod==="dusk"){skyCol=0x2a1530;fogCol=0x2c1622;ambInt=0.60;sunInt=0.82;sunColor=0xffb070;hemiInt=0.42;fogNear=110;fogFar=290;if(_g1676()&&!wfx){skyCol=0x454a78;fogCol=0x6e5058;}}/* [giro 1676] ora blu in alto, oro all'orizzonte: era viola quasi nero */
     /* [giro 206 PO-373, decisione PO «Atmosfera si', campo no» — rosso __CPM_NO_G206] LA NOTTE SI VEDE INTORNO AL CAMPO, NON SUL CAMPO.
        Misurato prima (misura-notte-206, tre stadi, tre camere fisse, PC e telefono): di notte gli spalti avevano la stessa luminosita'
        del giorno (rapporto 0,99-1,03) e il prato era gia' pari al giorno (1,05-1,06): l'unica cosa che diceva «notte» era il cielo.
@@ -2752,7 +2752,7 @@ function ThreeMatchView(props){
     const _N206=(tod==="night")&&!(typeof window!=='undefined'&&window.__CPM_NO_G206);
     if(_N206){skyCol=new THREE.Color(skyCol).multiplyScalar(0.5).getHex();}
     if(wfx==="fog"){fogNear=62;fogFar=190;ambInt*=0.9;if(!(typeof window!=="undefined"&&window.__CPM_NO_G2112V)){fogNear=22;fogFar=140;fogCol=tod==="day"?0xc2c8ce:(tod==="dusk"?0x5e5862:0x4c545e);}}/* [giro hl2112 pezzo 23 — rosso __CPM_NO_G2112V] NEBBIA CHE SI VEDE NEGLI HIGHLIGHT: comincia a 22 u e chiude a 140 (non 62-190: la camera di un highlight sta a 7-15 u dall'eroe e gli spalti a 40-70, li' la nebbia non arrivava) e di sera e' foschia ILLUMINATA dai riflettori, grigia, non il blu notte della palette (che scuriva gli spalti invece di velarli). Il prato e le porte a 15-50 u restano leggibili (FOG-1). */// FOG-1: era fogNear=18 → campo invisibile dalla cam larga (≥66u); ora 62→campo leggibile
-    else if(wfx==="rain"){fogNear*=0.7;fogFar*=0.7;ambInt*=0.82;sunInt*=0.6;if(tod==="day")skyCol=0x5a6b78;}
+    else if(wfx==="rain"){fogNear*=0.7;fogFar*=0.7;ambInt*=0.82;sunInt*=0.6;if(tod==="day")skyCol=0x5a6b78;if(_g1678()){fogNear*=0.55;fogCol=tod==="day"?0x8f9ba5:tod==="dusk"?0x4a4450:0x27303c;}}/* [giro 1678] un velo d'umidita' davanti agli spalti */
     else if(wfx==="storm"){fogNear=Math.max(fogNear*0.65,60);fogFar*=0.62;ambInt*=0.65;sunInt*=0.45;if(tod==="day")skyCol=0x3c4756;}// FOG-1: fogNear era *0.55 (→52) → campo invisibile; ora min 60
     else if(wfx==="snow"){fogNear*=0.90;fogFar*=0.97;ambInt*=1.05;if(tod==="day")skyCol=0xa8b6c4;}/* [7.0.0] nebbia neve meno aggressiva · [7.6.1 collaudo PO «sparite le porte con la neve»] fog ancora più lontano (0.85/0.92→0.90/0.97) + cielo overcast più SCURO (0xc8d8e8→0xa8b6c4) → i pali bianchi non affogano più nel fondo biancastro */
     const scene=new THREE.Scene();scene.userData.noVelo1029=true;/* [giro 1029] la partita non si vela: ha i suoi tempi */
@@ -3326,6 +3326,7 @@ function ThreeMatchView(props){
       /* cielo: in alto il colore della scena (giunzione invisibile con scene.background), all'orizzonte piu' chiaro */
       const _g70=_x70.createLinearGradient(0,0,0,512);
       if(tod==="day"){_g70.addColorStop(0,_top70);_g70.addColorStop(0.72,"#b9d3ea");_g70.addColorStop(1,"#dbe7f0");}
+      else if(tod==="dusk"&&_g1676()){_g70.addColorStop(0,_top70);_g70.addColorStop(0.42,"#6d5a86");_g70.addColorStop(0.62,"#b8727c");_g70.addColorStop(0.78,"#ec9660");_g70.addColorStop(1,"#ffd08a");}
       else if(tod==="dusk"){_g70.addColorStop(0,_top70);_g70.addColorStop(0.55,"#5a2a4a");_g70.addColorStop(0.8,"#c8643c");_g70.addColorStop(1,"#f0a060");}
       else if(_N206){_g70.addColorStop(0,_top70);_g70.addColorStop(0.62,"#080e1d");_g70.addColorStop(0.85,"#111a2e");_g70.addColorStop(1,"#1f2233");}/* [giro 206] notte: orizzonte piu' scuro */
       else{_g70.addColorStop(0,_top70);_g70.addColorStop(0.62,"#0e1830");_g70.addColorStop(0.85,"#1f2c4a");_g70.addColorStop(1,"#3a3a4e");}
@@ -3340,6 +3341,7 @@ function ThreeMatchView(props){
       const _hz70=440;/* linea dell'orizzonte nel canvas (y) */
       const _sil70=tod==="day"?"#5f7488":tod==="dusk"?"#140a18":"#020307";
       const _sil70b=tod==="day"?"#7d92a6":tod==="dusk"?"#221228":"#070a14";
+      const _c76=_g1676()&&_g1673(),_r76=(()=>{let q=_sd70^0x5a17;return()=>{q=(q*1664525+1013904223)>>>0;return q/4294967296;};})();/* dadi suoi: il profilo della citta' non cambia */
       const _nebbia70=(wfx==="rain"||wfx==="storm"||wfx==="fog"||wfx==="snow");
       _x70.globalAlpha=_nebbia70?0.55:1;
       /* [giro 1239 parte 3 — coordinatore 22/12 «stessa citta' sullo sfondo»] il FONDALE dipende dalla citta' (seme = nome dello stadio,
@@ -3376,7 +3378,7 @@ function ThreeMatchView(props){
         /* [giro 1239] sotto le montagne e attorno al duomo la citta' e' bassa (si vede quello che la distingue); il duomo ha i tetti in cotto, i grattacieli il vetro */
         const _hs1239=(_f1239==="duomo"||_f1239==="montagne")?0.42:1;
         const _tc1239=tod!=="day"?_sil70:_f1239==="duomo"?"#8d6e5e":_f1239==="grattacieli"?"#56708c":_f1239==="montagne"?"#6f7a6a":_sil70;_x70.fillStyle=_tc1239;
-        let x=0;while(x<2048){const w=26+_r70()*54,h=(30+_r70()*(_cp70>=40000?120:85))*_hs1239;_x70.fillRect(x,_hz70-h,w,h+72);
+        let x=0;while(x<2048){const w=26+_r70()*54,h=(30+_r70()*(_cp70>=40000?120:85))*_hs1239;_x70.fillRect(x,_hz70-h,w,h+72);if(_c76&&!_nt70){palazzo1676(_x70,x,_hz70-h,w,h,tod,_r76);_x70.fillStyle=_tc1239;}
           if(_r70()<0.2)_x70.fillRect(x+w*0.5,_hz70-h-14,2,14);
           if(_nt70){for(let wy=_hz70-h+6;wy<_hz70-4;wy+=7)for(let wx=x+4;wx<x+w-4;wx+=6)if(_r70()<0.18){_x70.fillStyle=_r70()<0.8?"rgba(255,214,140,0.8)":"rgba(170,210,255,0.75)";_x70.fillRect(wx,wy,2,3);}_x70.fillStyle=_tc1239;}
           x+=w+(_r70()<0.3?_r70()*16:0);}
@@ -3388,6 +3390,9 @@ function ThreeMatchView(props){
             _x70.fillStyle=_nt70?"rgba(170,210,255,0.55)":"rgba(210,225,240,0.35)";for(let wy=_hz70-h+6;wy<_hz70-6;wy+=9)if(_r70()<0.7)_x70.fillRect(cx+3,wy,w-6,2);_x70.fillStyle=tod==="day"?"#46617e":_sil70;}}
       }
       _x70.globalAlpha=1;_x70.fillStyle=_sil70;_x70.fillRect(0,_hz70,2048,72);
+      if(_c76&&!_nt70){/* [giro 1676] foschia che stacca la citta' dalle colline, alberi al piede e terreno vero */const D=tod==="day",q=_x70.createLinearGradient(0,_hz70-90,0,_hz70);q.addColorStop(0,D?"rgba(206,220,232,0)":"rgba(255,170,110,0)");q.addColorStop(1,D?"rgba(206,220,232,0.50)":"rgba(255,160,100,0.34)");_x70.fillStyle=q;_x70.fillRect(0,_hz70-90,2048,90);
+        const t=_x70.createLinearGradient(0,_hz70,0,512);t.addColorStop(0,D?"#66785c":"#2a1f2c");t.addColorStop(1,D?"#4d5f42":"#1b1520");_x70.fillStyle=t;_x70.fillRect(0,_hz70,2048,72);
+        for(let i=0;i<330;i++){const ax=_r76()*2048,s=5+_r76()*9,ay=_hz70+_r76()*8;_x70.fillStyle=D?["#4c6a3c","#58773f","#3f5c36","#6a8148"][(_r76()*4)|0]:["#241a28","#2f2230","#1d1722"][(_r76()*3)|0];_x70.beginPath();_x70.ellipse(ax,ay-s*0.5,s*0.7,s*0.6,0,0,6.29);_x70.fill();if(D){_x70.fillStyle="rgba(220,235,160,0.22)";_x70.beginPath();_x70.ellipse(ax-s*0.2,ay-s*0.7,s*0.35,s*0.28,0,0,6.29);_x70.fill();}}}
       if(_nt70){/* luci lontane di strade e case nella fascia di terreno: la notte ha profondita' */for(let i=0;i<(_paese70?90:220);i++){const lx=_r70()*2048,ly=_hz70+3+Math.pow(_r70(),1.6)*22;_x70.fillStyle=_r70()<0.75?"rgba(255,196,110,"+(0.35+_r70()*0.45).toFixed(2)+")":"rgba(200,225,255,0.55)";_x70.fillRect(lx,ly,_r70()<0.2?2:1,1);}}
       if(_nt70){/* alone caldo dei riflettori che sale dallo stadio */const _gl70=_x70.createLinearGradient(0,_hz70-180,0,_hz70);_gl70.addColorStop(0,"rgba(255,236,200,0)");_gl70.addColorStop(1,"rgba(255,236,200,0.10)");_x70.fillStyle=_gl70;_x70.fillRect(0,_hz70-180,2048,180);}
       const _tx70=new THREE.CanvasTexture(_cv70);_tx70.wrapS=THREE.RepeatWrapping;if(THREE.sRGBEncoding!=null)_tx70.encoding=THREE.sRGBEncoding;_tx70.repeat.set(2,1);
@@ -3396,6 +3401,10 @@ function ThreeMatchView(props){
       _cyl70.position.set(0,_H70/2-18,0);_cyl70.renderOrder=-1;scene.add(_cyl70);
       try{if(typeof window!=='undefined')window.__CPM_FONDALE70={tipo:_paese70?"paese":"citta",fondo1239:_f1239,tpl:_tp70||null,cap:_cp70,R:_R70,tod};}catch(_e){}
     }}catch(_e70){}
+    /* [giro 1676 PO-1903] la luce dell'ora: prima dei giocatori, cosi' veste solo stadio, prato e righe */
+    let _lu1676=null;try{if(_g1676()&&sr.current.stadiumRoot){lineMat.userData.riga1676=true;_lu1676=luce1676(renderer,sr.current.stadiumRoot,tod,wfx);_lu1676.applica(scene);
+      if(_lu1676.ora==='day'||_lu1676.ora==='dusk'){const q=_lu1676.sole,k=95/Math.hypot(q[0],q[1],q[2]);sun.position.set(q[0]*k,Math.max(q[1]*k,48),q[2]*k);}/* l'ombra dei giocatori va dalla stessa parte (al tramonto non piu' lunga di due corpi) */
+      sr.current._lu1676=_lu1676;sr.current._sole1676=[sun.position.x,sun.position.z];if(typeof window!=='undefined')window.__CPM_LUCE1676={ora:_lu1676.ora,disegni:_lu1676.disegni,alto:+_lu1676.alto.toFixed(1),materiali:_lu1676.materiali,U:_lu1676.U};}}catch(_e){try{console.warn('[CPM-1676]',_e&&_e.message);}catch(_e2){}}
     // Factory giocatore (MeshPhong procedurale)
     // Sprint 3D-6: varietà deterministica per indice — altezza/corporatura + carnagione,
     // così i 22 giocatori non sono più cloni identici (nessun nuovo prop, seed = indice roster).
@@ -5881,11 +5890,11 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
          schizzi. La neve non cambia. Testimone __CPM_G1706W. */
       if(!isSnow&&!(typeof window!=='undefined'&&window.__CPM_NO_G1706)){try{
         const caro=(typeof effetto1632==='function')?effetto1632('caro'):true,forte=wfx==="storm";
-        const nG=Math.round((forte?900:620)*(isDesktop?1.4:1)*(caro?1:0.5)),nS=caro?(forte?420:300):0,NT=nG+nS;
+        const _f8=_g1678();/* [giro 1678] gocce piu' fini, piu' corte e piu' fitte: erano bacchette bianche */const nG=Math.round((forte?(_f8?1250:900):(_f8?950:620))*(isDesktop?1.4:1)*(caro?1:0.5)),nS=caro?(forte?420:300):0,NT=nG+nS;
         const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-1,0,0, 1,0,0, 1,1,0, -1,1,0]),3));g.setIndex([0,1,2,0,2,3]);g.instanceCount=NT;
         const aS=new Float32Array(NT*4);for(let i=0;i<NT;i++){aS[i*4]=Math.random();aS[i*4+1]=Math.random();aS[i*4+2]=Math.random();aS[i*4+3]=(i<nG?0:2)+Math.random();}
         g.setAttribute('aS',new THREE.InstancedBufferAttribute(aS,4));
-        const m=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uF:{value:new THREE.Vector2(1,0)},uA:{value:0.3},uPx:{value:0.001},uV:{value:forte?0.16:0.07},uO:{value:forte?0.5:0.42},uC:{value:new THREE.Color(tod==="day"?0xdfe9f2:0xd3e4f6)}},
+        const m=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uF:{value:new THREE.Vector2(1,0)},uA:{value:0.3},uPx:{value:0.001},uV:{value:forte?0.16:0.07},uO:{value:_f8?(forte?0.42:0.34):forte?0.5:0.42},uC:{value:new THREE.Color(tod==="day"?0xdfe9f2:0xd3e4f6)}},
           vertexShader:"attribute vec4 aS;uniform float uT,uA,uPx,uV;uniform vec2 uF;varying vec2 vU;varying float vA,vK,vL,vS;"+
             "float h(float n){return fract(sin(n)*43758.5453);}"+
             "void main(){vK=step(1.5,aS.w);float r=fract(aS.w);vec3 C=cameraPosition;vU=vec2(position.x,position.y);vL=0.0;"+
@@ -5893,8 +5902,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
             "float a=h(aS.x*91.7+ci*0.37),b=h(aS.z*57.3+ci*0.71);float d=vK>0.5?4.0+30.0*b*b:2.6+46.0*b*b;float l=(a*2.0-1.0)*(d*uA*1.2+1.0);"+
             "vec3 p=vec3(C.x+uF.x*d-uF.y*l,0.0,C.z+uF.y*d+uF.x*l);"+
             "if(vK>0.5){vL=fr;float s=0.05+0.06*r;vec3 S=vec3(-uF.y,0.0,uF.x);p+=S*position.x*s+vec3(0.0,0.03+position.y*s*1.7,0.0);vA=smoothstep(30.0,12.0,d);}"+
-            "else{p.y=top*(1.0-fr);p.x+=(p.y-1.0)*uV;vec3 ax=normalize(vec3(uV,1.0,0.0));vec3 S=normalize(cross(ax,C-p));float dd=distance(C,p);float w=max(0.0055,dd*uPx*0.75);"+
-            "p+=S*position.x*w+ax*position.y*(0.4+0.4*r+dd*0.02);vA=smoothstep(2.0,5.0,dd)*(0.55+0.45*r)*(1.0-0.55*smoothstep(12.0,46.0,dd));}"+
+            "else{p.y=top*(1.0-fr);p.x+=(p.y-1.0)*uV;vec3 ax=normalize(vec3(uV,1.0,0.0));vec3 S=normalize(cross(ax,C-p));float dd=distance(C,p);float w=max("+(_f8?"0.0030,dd*uPx*0.52":"0.0055,dd*uPx*0.75")+");"+
+            "p+=S*position.x*w+ax*position.y*"+(_f8?"(0.26+0.26*r+dd*0.017)":"(0.4+0.4*r+dd*0.02)")+";vA=smoothstep(2.0,5.0,dd)*(0.55+0.45*r)*(1.0-0.55*smoothstep(12.0,46.0,dd));}"+
             "gl_Position=projectionMatrix*viewMatrix*vec4(p,1.0);}",
           fragmentShader:"uniform vec3 uC;uniform float uO;varying vec2 vU;varying float vA,vK,vL,vS;void main(){float a;"+
             "if(vK>0.5){a=0.0;for(int i=0;i<3;i++){float k=float(i)-1.0;float e=fract(vS*(3.7+k*2.3));vec2 c=vec2((k*0.8+e*0.7-0.35)*(0.2+0.8*vL),(0.45+0.55*e)*3.2*vL*(1.0-vL));a+=smoothstep(0.17,0.03,length((vU-c)*vec2(1.0,1.3)));}a+=smoothstep(1.0,0.0,abs(vU.x))*smoothstep(0.14,0.0,vU.y)*0.7;a*=(1.0-vL*vL)*1.1;}"+
@@ -5929,6 +5938,23 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           "float dc=length(cameraPosition-vW);float fd=1.0-smoothstep(70.0,140.0,dc);"+
           "float fn=smoothstep(14.0,34.0,dc);gl_FragColor=vec4(uCol*((s*pz*fn+fr*(0.6+0.5*pz))*uI*fd),1.0);}",
         transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false});
+      /* [giro 1678 PO-1905] IL PRATO BAGNATO SPECCHIA LO STADIO. Il velo aggiungeva solo i lampi dei fari, e dalle camere degli highlight non si
+         vedeva niente. Ora si fotografa UNA volta lo stadio dal centro del campo (sei facce da 128 punti) e il velo ne restituisce il riflesso nel
+         punto giusto (scatola grande quanto il campo): cartelloni, spalti e cielo sul bagnato, mossi dalle gocce, piu' forti dove ristagna l'acqua e
+         di taglio. Nessun disegno in piu' per fotogramma. Rosso __CPM_NO_G1678. */
+      if(_g1678()){const cr=new THREE.WebGLCubeRenderTarget(128,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,encoding:THREE.sRGBEncoding}),cc=new THREE.CubeCamera(0.5,400,cr);cc.position.set(0,1.2,0);
+        const spenti=[];scene.traverse(o=>{if(o.visible&&(o.isPoints||o.isSkinnedMesh||(o.userData&&o.userData.meteo2112)||o.name==='prato1671')){spenti.push(o);o.visible=false;}});
+        const au=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;cc.updateMatrixWorld(true);cc.update(renderer,scene);renderer.shadowMap.autoUpdate=au;for(const o of spenti)o.visible=true;
+        _bm.uniforms.uQ={value:cr.texture};_bm.uniforms.uT8={value:0};_bm.uniforms.uS8={value:1};_bm.uniforms.uG8={value:_night?0.64:0.50};
+        _bm.fragmentShader=_bm.fragmentShader.replace("varying vec3 vW;","varying vec3 vW;uniform samplerCube uQ;uniform float uT8,uG8,uS8;")
+          .replace("gl_FragColor=vec4(uCol*((s*pz*fn+fr*(0.6+0.5*pz))*uI*fd),1.0);",
+          "float vic=1.0-smoothstep(10.0,55.0,dc);vec2 o8=vec2(n(vW.xz*3.1+uT8*0.7),n(vW.xz*3.1+19.0-uT8*0.6))-0.5;vec2 f8=vec2(n(vW.xz*11.0+uT8*1.9),n(vW.xz*11.0-uT8*1.7+5.0))-0.5;"+
+          "vec3 N=normalize(vec3((o8.x*0.10+f8.x*0.10)*(0.35+0.65*vic),1.0,(o8.y*0.10+f8.y*0.10)*(0.35+0.65*vic)));vec3 Q=reflect(-V,N);Q.y=abs(Q.y)+0.01;"+
+          "vec3 b1=(vec3(55.0,40.0,37.0)*sign(Q)-vec3(vW.x,0.0,vW.z))/Q;float t8=min(b1.x,min(b1.y,b1.z));vec3 P8=vec3(vW.x,0.0,vW.z)+Q*t8;vec3 q8=textureCube(uQ,vec3(P8.x*uS8,P8.y-1.2,P8.z*uS8),0.8).rgb;q8*=0.30+0.70*smoothstep(0.06,0.40,dot(q8,vec3(0.33)));"+
+          "float g8=uG8*(0.10+0.90*pow(1.0-max(V.y,0.0),2.2))*(0.42+0.58*smoothstep(0.30,0.66,n(vW.xz*0.13)*0.6+n(vW.xz*0.9+7.0)*0.4))*fd;"+
+          "gl_FragColor=vec4(q8*g8+uCol*(s*pz*fn*uI*fd*1.3),g8*0.80);")
+        ;_bm.blending=THREE.CustomBlending;_bm.blendSrc=THREE.OneFactor;_bm.blendDst=THREE.OneMinusSrcAlphaFactor;_bm.needsUpdate=true;sr.current._bag1678={U:_bm.uniforms,rt:cr};
+        if(typeof window!=='undefined')window.__CPM_BAGNATO1678={luci:_nL,spenti:spenti.length,U:_bm.uniforms};}
       const _bp=new THREE.Mesh(new THREE.PlaneGeometry(_GRL,_GRW),_bm);_bp.rotation.x=-Math.PI/2;_bp.position.y=0.02;_bp.name='bagnato2112';_bp.renderOrder=-1;scene.add(_bp);
       try{if(typeof window!=='undefined')window.__CPM_BAGNATO2112={meteo:wfx,luci:_nL,tod};}catch(_e){}
     }catch(_e2112u){}}
@@ -16986,7 +17012,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            invece di ribaltarsi) e il risultato si riporta indietro. La simulazione non viene toccata.
            __CPM_NO561 = rosso: camera del 7.560, nessun cambio campo. */
         const _mir732=!(typeof window!=='undefined'&&window.__CPM_NO732)&&P.half===2;/* [7.732.0] alla ripresa lo stadio ruota di 180 gradi (vedi buildStadium): la camera NON ruota piu' col 7.561, altrimenti l'eroe attaccherebbe verso lo spettatore */
-        {const _rt=sr.current.stadiumRoot;if(_rt){const _ty=_mir732?Math.PI:0;if(Math.abs(_rt.rotation.y-_ty)>1e-6)_rt.rotation.y=_ty;}if(typeof window!=='undefined'&&window.__CPM_REC){try{window.__CPM_MIR732={half:P.half,rot:_rt?+_rt.rotation.y.toFixed(3):null,on:_mir732?1:0};}catch(_e){}}}
+        {const _rt=sr.current.stadiumRoot;if(_rt){const _ty=_mir732?Math.PI:0;if(Math.abs(_rt.rotation.y-_ty)>1e-6)_rt.rotation.y=_ty;if(_lu1676&&_lu1676.U.uK76.value.x!==(_mir732?-1:1)){const v=_mir732?-1:1,q=sr.current._sole1676;_lu1676.gira(v);if(_lu1676.ora==='day'||_lu1676.ora==='dusk'){sun.position.x=q[0]*v;sun.position.z=q[1]*v;if(_omb2112&&!_omb2112.night)for(const l of _omb2112.lights){l.x*=-1;l.z*=-1;}}}
+        if(sr.current._bag1678)sr.current._bag1678.U.uS8.value=_mir732?-1:1;/* il riflesso gira con lo stadio */}if(typeof window!=='undefined'&&window.__CPM_REC){try{window.__CPM_MIR732={half:P.half,rot:_rt?+_rt.rotation.y.toFixed(3):null,on:_mir732?1:0};}catch(_e){}}}
         const _r561=!(typeof window!=='undefined'&&window.__CPM_NO561)&&!_mir732&&P.matchPhase==="playing"&&!P.ceremony&&!P.shootout;
         const _m561=(_r561&&P.half===2)?-1:1;/* +1 primo tempo · -1 ripresa (rotazione di 180°) */
         const bxq=bx*_m561,bzq=bz*_m561,axq=ax*_m561,azq=az*_m561;/* coordinate canoniche: la camera sta sempre dietro la porta a x negativo */
@@ -18937,7 +18964,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
         camera.position.set(_c9.x,_c9.y,_c9.z);camera.lookAt(_c9.lx,_c9.ly,_c9.lz);camera.updateMatrixWorld(true);}
 
       // ---- Meteo: caduta particelle + flash temporale ----
-      if(wParticles&&wParticles.g1706){const G=wParticles.g1706,U=G.U;U.uT.value=(U.uT.value+dt)%600;camera.getWorldDirection(G.d);const h=Math.hypot(G.d.x,G.d.z)||1;U.uF.value.set(G.d.x/h,G.d.z/h);
+      if(wParticles&&wParticles.g1706){const G=wParticles.g1706,U=G.U;U.uT.value=(U.uT.value+dt)%600;if(sr.current._bag1678)sr.current._bag1678.U.uT8.value=U.uT.value;camera.getWorldDirection(G.d);const h=Math.hypot(G.d.x,G.d.z)||1;U.uF.value.set(G.d.x/h,G.d.z/h);
         const tv=Math.tan(camera.fov*Math.PI/360)/(camera.zoom||1);U.uA.value=tv*camera.aspect;U.uPx.value=2*tv/Math.max(1,renderer.domElement.height);
         if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_G1706W={gocce:G.nG,schizzi:G.nS,t:+U.uT.value.toFixed(2),punti:wParticles.pts.visible};}
       else if(wParticles){

@@ -901,7 +901,11 @@ function makeCrowdTex(spec){
      schema per stadio (stadiumConfigFor, dall'hash del club): 0 grigio di prima · 1 tutto nel colore del club · 2 fasce di tre file
      alternate nei due colori · 3 curve nel primo colore e tribune nel secondo. */
   const _sch1239=(spec.seatScheme|0),_sc1=spec.seatCol||homeHex,_sc2=spec.seatCol2||"#3a3a44";
-  const _sv1239=c=>_shade(_mix(c,"#ffffff",0.10),1.25);
+  /* [giro 1677 PO-1904] SEGGIOLINI NEL COLORE VERO. La tela era letta come colore lineare e per giunta schiarita: il granata diventava rosa, il blu
+     lilla. Ora la tela dichiara di essere sRGB, il colore del club resta il suo (solo i neri salgono quel tanto che li stacca dal cemento) e ogni
+     seggiolino ha lo schienale con la luce sul bordo e la seduta in ombra. Rosso __CPM_NO_G1677. */
+  const _g77=F129&&_g1677(),_chi77=c=>{const n=parseInt(c.slice(1),16),m=Math.max((n>>16)&255,(n>>8)&255,n&255);return m<70?_mix(c,"#8a90a0",0.30):c;};
+  const _sv1239=c=>_g77?_shade(_chi77(c),1.45):_shade(_mix(c,"#ffffff",0.10),1.25);
   const _seatFor=(ri,cl)=>_sch1239===1?_sv1239(_sc1):_sch1239===2?_sv1239(((ri/3)|0)%2?_sc2:_sc1):_sch1239===3?_sv1239(/curva/i.test(spec.key||"")?_sc1:_sc2):seatBase;
   const _grass46=!!spec.grass;/* [giro 46 PO-071] BORGO: il settore e' un terrapieno d'erba con la gente in piedi, non una gradinata a sedili */
   // VIP box (Tribuna Ovest): campata centrale della fila alta dell'anello inferiore
@@ -1013,18 +1017,19 @@ function makeCrowdTex(spec){
   if(F129){/* [giro 129] UNA texture per la tela (prima tre: texLow/texUp/texFull, tre caricamenti dello stesso disegno); le bande
        si scelgono con le UV del piano (mkTier), non con offset/repeat. Disegno UNA volta: sedili, ballatoio, box VIP, striscioni. */
     const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,_grass46?"#2a4423":"#0c0c18");gr.addColorStop(1,_grass46?"#3a5e2f":"#191926");
-    ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+    if(_g77&&!_grass46){ctx.fillStyle="#4a4845";ctx.fillRect(0,0,W,H);}else{ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);}
     if(!_grass46){ctx.fillStyle="rgba(120,125,150,0.35)";ctx.fillRect(0,splitY-2,W,3);
       const _c72=_g1672();/* [giro 1672] i corridoi erano file di seggiolini vuoti: sono scale di cemento, due gradini per fila col bordo chiaro */
       for(const s of seats){const{cW,rH}=s;if(_c72&&s.aisle){const y=s.by,h=rH/2;for(let k=0;k<2;k++){ctx.fillStyle="#4c4a45";ctx.fillRect(s.bx-0.5,y+k*h,cW+1,h+0.5);ctx.fillStyle="#302e2c";ctx.fillRect(s.bx-0.5,y+k*h+h*0.55,cW+1,h*0.45);ctx.fillStyle="#7a7468";ctx.fillRect(s.bx-0.5,y+k*h+h*0.40,cW+1,Math.max(0.8,h*0.16));}continue;}
-        ctx.fillStyle=_c72?"#24242a":"#1d1d27";ctx.fillRect(s.bx+0.5,s.by+rH*0.70,cW-1,rH*0.30);
-        ctx.fillStyle=s.empty?s.seatCol:_shade(_seatFor(s.ri|0,s.col|0),0.72*(0.55+0.5*(s.depth||0.5)));ctx.fillRect(s.bx+cW*0.16,s.by+rH*0.40,cW*0.68,rH*0.34);}}
+        ctx.fillStyle=_g77?"#5d5b57":_c72?"#24242a":"#1d1d27";ctx.fillRect(s.bx+(_g77?0:0.5),s.by+rH*0.70,cW-1,rH*0.30);
+        ctx.fillStyle=s.empty?s.seatCol:_shade(_seatFor(s.ri|0,s.col|0),0.72*(0.55+0.5*(s.depth||0.5)));ctx.fillRect(s.bx+cW*0.16,s.by+rH*0.40,cW*0.68,rH*0.34);
+        if(_g77){ctx.fillStyle="rgba(255,255,255,0.26)";ctx.fillRect(s.bx+cW*0.16,s.by+rH*0.40,cW*0.68,Math.max(0.7,rH*0.07));ctx.fillStyle="rgba(0,0,0,0.42)";ctx.fillRect(s.bx+cW*0.16,s.by+rH*0.60,cW*0.68,rH*0.05);}}}
     if(S.vip){ctx.fillStyle="rgba(14,18,30,0.42)";ctx.fillRect(vipC0*cWL,splitY,(vipC1-vipC0)*cWL,(H-splitY)*lw[0]/lwSum);
       ctx.strokeStyle="rgba(212,175,55,0.55)";ctx.lineWidth=2;ctx.strokeRect(vipC0*cWL+1,splitY+1,(vipC1-vipC0)*cWL-2,(H-splitY)*lw[0]/lwSum-2);}
     if(S.banner&&fill>0.45){const bh=13,by=H-bh;const segW=W/7;
       for(let i=0;i<7;i++){ctx.fillStyle=i%2?_shade(spec.isAway?awayHex:homeHex,0.55):(spec.isAway?awayHex:homeHex);ctx.fillRect(i*segW+3,by,segW-6,bh-2);}
       ctx.fillStyle="rgba(255,255,255,0.85)";for(let i=0;i<7;i++)ctx.fillRect(i*segW+segW*0.22,by+bh*0.38,segW*0.56,2);}
-    const t1=new THREE.CanvasTexture(c);t1.wrapS=t1.wrapT=THREE.ClampToEdgeWrapping;t1.anisotropy=4;
+    const t1=new THREE.CanvasTexture(c);if(_g77&&THREE.sRGBEncoding!=null)t1.encoding=THREE.sRGBEncoding;t1.wrapS=t1.wrapT=THREE.ClampToEdgeWrapping;t1.anisotropy=4;
     const _pssF=(spec.passion!=null?spec.passion:0.6);
     const _olaF=fill>=(CROWD_CFG.anim.olaMinFill-_pssF*0.14)&&inten>=(CROWD_CFG.anim.olaMinIntensity-_pssF*0.10);
     return {f129:true,tex:t1,texLow:t1,texUp:t1,texFull:t1,redraw:null,seats,W,H,splitY,tierSplit:q.tierSplit,colsLow,rowsUp,rowsLow,
@@ -1909,6 +1914,57 @@ function _ringhiera1672(){const m=new THREE.MeshLambertMaterial({color:0xb4bac2,
     sh.fragmentShader=_GL1672+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float dc=length(cameraPosition-vP72),aa=0.012+dc*0.0014,y=vO72.y;float cm=1.0-smoothstep(0.045,0.045+aa,abs(y-0.44));float co=1.0-smoothstep(0.018,0.018+aa,min(abs(y-0.16),abs(y+0.12)));float mo=1.0-smoothstep(0.035,0.035+aa,abs(fract(vO72.x/1.5)-0.5)*1.5);float fi=1.0-smoothstep(0.03,0.03+aa,abs(y+0.42));float vic=1.0-smoothstep(30.0,90.0,dc);diffuseColor.a=max(max(cm,fi*0.9),max(co*0.75,mo*0.9)*vic+0.16*(1.0-vic))*0.95+0.05;}');};
   m.customProgramCacheKey=()=>'ringhiera1672';return m;}
 
+/* [giro 1676 PO-1903] OGNI ORA HA LA SUA LUCE. Giorno, tramonto e notte avevano la stessa luce piatta: cambiava solo il pezzo di cielo. Ora la
+   sagoma VERA dello stadio (tribune, copertura, torri) si disegna UNA volta dalla parte del sole in una mappa di profondita': di giorno l'ombra della
+   tribuna cade sul prato e taglia gli spalti, al tramonto il sole basso accende solo le file alte, di notte e col cielo coperto la luce viene
+   dall'alto e il fondo sotto la copertura resta scuro. Nessuna luce in piu' e nessun disegno per fotogramma: una moltiplicazione alla fine dei
+   materiali che ci sono gia' (prato, righe, spalti, folla). Nel secondo tempo lo stadio gira: gira anche il sole (uK.x).
+   Qualita' ridotta: niente. Rosso __CPM_NO_G1676. */
+const _g1678=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1678)&&!(typeof effetto1632==='function'&&!effetto1632('caro'));/* pioggia fine e prato che specchia (src/12) */
+const _g1677=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1677);
+const _g1676=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1676)&&!(typeof effetto1632==='function'&&!effetto1632('caro'));
+const ORE1676={/* s = verso del sole · L al sole · O all'ombra · q = quanto si scurisce salendo · r = morbidezza del bordo (parti di mappa) */
+  day:{s:[-36,58,-44],L:[1.36,1.29,1.15],O:[0.66,0.73,0.87],q:0,r:0.0011},
+  dusk:{s:[-78,25,-30],L:[1.36,1.10,0.82],O:[0.72,0.68,0.80],q:0,r:0.0028},
+  night:{s:[-7,60,-5],L:[1.06,1.06,1.06],O:[0.46,0.50,0.60],q:0.45,r:0.0040},
+  coperto:{s:[-7,60,-5],L:[1.0,1.0,1.0],O:[0.56,0.60,0.66],q:0.12,r:0.0050}};
+function luce1676(renderer,radice,tod,wfx){
+  const cop=/rain|storm|snow|fog/.test(wfx||""),ora=tod==="night"?"night":cop?"coperto":(ORE1676[tod]?tod:"night"),P=ORE1676[ora],N=1024,R=112;
+  const cam=new THREE.OrthographicCamera(-R,R,R,-R,1,420);cam.position.set(P.s[0],P.s[1],P.s[2]).normalize().multiplyScalar(210);cam.lookAt(0,0,0);cam.updateMatrixWorld(true);
+  const rt=new THREE.WebGLRenderTarget(N,N,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,generateMipmaps:false});
+  const dm=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide});let T=new THREE.Scene(),n=0,alto=0;T.autoUpdate=false;
+  radice.updateMatrixWorld(true);const bb=new THREE.Box3();
+  radice.traverse(o=>{if(!o.isMesh||!o.visible||!o.geometry||o.name==='folla129'||(o.userData&&o.userData.forma499))return;const m=Array.isArray(o.material)?o.material[0]:o.material;
+    if(!m||(m.transparent&&m.opacity<0.9)||m.isShaderMaterial||m.isSpriteMaterial||m.depthWrite===false)return;
+    const q=o.isInstancedMesh?new THREE.InstancedMesh(o.geometry,dm,0):new THREE.Mesh(o.geometry,dm);if(o.isInstancedMesh){q.instanceMatrix=o.instanceMatrix;q.count=o.count;}
+    q.matrixAutoUpdate=false;q.matrixWorld.copy(o.matrixWorld);q.frustumCulled=false;T.add(q);n++;
+    if(!o.isInstancedMesh){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);if(bb.max.y<60)alto=Math.max(alto,bb.max.y);}});
+  const pr=renderer.getRenderTarget(),cc=new THREE.Color(),ca=renderer.getClearAlpha(),sm=renderer.shadowMap.autoUpdate;renderer.getClearColor(cc);
+  renderer.shadowMap.autoUpdate=false;renderer.setClearColor(0xffffff,1);renderer.setRenderTarget(rt);renderer.clear();renderer.render(T,cam);renderer.setRenderTarget(pr);renderer.setClearColor(cc,ca);renderer.shadowMap.autoUpdate=sm;dm.dispose();T.clear();T=null;/* le chiusure dei materiali vivono quanto la partita: non devono tenere la scena di servizio */
+  const U={uD76:{value:rt.texture},uM76:{value:new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)},uL76:{value:new THREE.Vector3().fromArray(P.L)},uO76:{value:new THREE.Vector3().fromArray(P.O)},
+    uK76:{value:new THREE.Vector4(1,P.r,P.q,Math.max(8,alto))}};
+  const GL=['varying vec3 vP76;uniform sampler2D uD76;uniform mat4 uM76;uniform vec3 uL76,uO76;uniform vec4 uK76;',
+    'float d76(vec2 p,float z){return step(z,dot(texture2D(uD76,p),vec4(0.99609375/16777216.0,0.99609375/65536.0,0.99609375/256.0,0.99609375)));}',
+    'vec3 luce76(){vec3 s=(uM76*vec4(vP76.x*uK76.x,vP76.y,vP76.z*uK76.x,1.0)).xyz*0.5+0.5;float z=s.z-0.0022,r=uK76.y;',
+    'float a=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*1.5708;vec2 u=vec2(cos(a),sin(a))*r,w=vec2(-u.y,u.x);',
+    'float l=(d76(s.xy,z)*2.0+d76(s.xy+u,z)+d76(s.xy-u,z)+d76(s.xy+w*0.6,z)+d76(s.xy-w*0.6,z))/6.0;',
+    'return mix(uO76,uL76,l)*(1.0-uK76.z*smoothstep(3.0,uK76.w,vP76.y));}',''].join('\n');
+  const F={U,rt,ora,disegni:n,alto,materiali:0,sole:P.s,fatti:new WeakSet(),
+    veste(m){const pr=m&&m.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile;if(!m||F.fatti.has(m)||!(m.isMeshLambertMaterial||m.userData.riga1676)||(m.side===THREE.DoubleSide&&!pr&&!m.userData.riga1676))return;/* i pochi pezzi a due facce, i pali e l'usura restano coi materiali di serie: ogni famiglia in piu' e' un programma da compilare prima del fischio */F.fatti.add(m);const pre=m.onBeforeCompile,pk=m.customProgramCacheKey.bind(m),proto=THREE.Material.prototype,k0=pre===proto.onBeforeCompile?'':(m.customProgramCacheKey===proto.customProgramCacheKey?pre.toString():pk());
+      m.onBeforeCompile=function(sh,re){if(pre!==proto.onBeforeCompile)pre.call(this,sh,re);if(sh.vertexShader.indexOf('#include <project_vertex>')<0||sh.fragmentShader.indexOf('#include <tonemapping_fragment>')<0)return;Object.assign(sh.uniforms,U);
+        sh.vertexShader='varying vec3 vP76;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvP76=cameraPosition+mvPosition.xyz*mat3(viewMatrix);');
+        sh.fragmentShader=GL+sh.fragmentShader.replace('#include <tonemapping_fragment>','gl_FragColor.rgb*=luce76();\n#include <tonemapping_fragment>');};
+      m.customProgramCacheKey=()=>'l1676|'+k0;m.needsUpdate=true;F.materiali++;},
+    applica(rad){rad.traverse(o=>{if(!o.material||!(o.isMesh))return;(Array.isArray(o.material)?o.material:[o.material]).forEach(F.veste);});},
+    gira(v){U.uK76.value.x=v;},via(){rt.dispose();}};
+  return F;
+}
+/* [giro 1676] un palazzo del fondale: facciata con la luce da un lato, finestre in griglia, cornicione. Da vicino la citta' era una fila di rettangoli piatti */
+function palazzo1676(x,px,py,w,h,tod,r){const g=tod==="day";
+  if(g){const t=[["#c9bfae","#8f8779"],["#b9a48e","#84705d"],["#c2c4c4","#8a8f93"],["#a9b3bb","#76818b"],["#c7ab93","#8e725d"],["#d3cdbf","#99917f"]][(r()*6)|0];const q=x.createLinearGradient(px,0,px+w,0);q.addColorStop(0,t[0]);q.addColorStop(0.62,t[0]);q.addColorStop(0.64,t[1]);q.addColorStop(1,t[1]);x.fillStyle=q;}
+  else{const q=x.createLinearGradient(px,py,px+w,py);q.addColorStop(0,"#6b4a55");q.addColorStop(0.25,"#33233a");q.addColorStop(1,"#1c1526");x.fillStyle=q;}
+  x.fillRect(px,py,w,h);x.fillStyle=g?"rgba(255,255,255,0.45)":"rgba(255,170,110,0.55)";x.fillRect(px-1,py-1.5,w+2,1.5);
+  for(let wy=py+5;wy<py+h-5;wy+=6)for(let wx=px+3;wx<px+w-4;wx+=5){const k=r();x.fillStyle=g?(k<0.12?"rgba(235,244,250,0.75)":"rgba(58,74,92,0.62)"):(k<0.34?"rgba(255,206,128,0.92)":"rgba(16,12,26,0.55)");x.fillRect(wx,wy,2.4,3.2);}}
 /* [giro 1673 PO-1900] CIELO E RIFLETTORI. Il cielo di giorno era una tinta unita, quello di notte un nero con puntini tutti uguali; negli stadi con le
    luci sul tetto le testate erano scatole bianche appese nel cielo degli angoli, dove il tetto non c'e'; l'alone era un disco grigio. Il cielo si
    dipinge una volta sola nella tela del fondale (nessun costo per fotogramma). Generatore suo: il profilo della citta' resta quello di prima.
