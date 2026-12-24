@@ -5309,7 +5309,10 @@ const getThisWeekMatchday=()=>{
     /* [PO-222] stessa regola per il NON CONVOCATO (decisione del mister nel prompt Gioca/Simula, che lo dichiara «Simula partita
        (non convocato)»): il «Gioca» lo blocca (src/18 ~1052) e il Simula gli dava presenza, gol e voto. Vale solo col prompt aperto
        su questa gara: la decisione del mister e' di QUESTA partita, non uno stato del giocatore. */
-    const _nc222=!_no222&&!_sq222&&!!showMatchPrompt&&coachDecision?.status==="not_called";
+    const _nc222=!_no222&&!_sq222&&(!!showMatchPrompt?coachDecision?.status==="not_called":(()=>{/* [giro 2098] Simula senza il prompt aperto (Home, «Vai al prossimo momento»): in campionato vale la stessa scelta del mister del prompt (tribuna = non convocato). Rosso __CPM_NO_G2098 */
+      if(typeof window!=='undefined'&&window.__CPM_NO_G2098)return false;if(player.injured||player.contractExpired)return false;
+      try{const _m2098=(player.calendar||[]).find(m=>m.week===(player.week||1)&&!m.played&&!_isStaleMd(player,m));if(!_m2098||(_m2098.type&&_m2098.type!=="league"))return false;
+        return calcCoachDecision(player,calcMatchWeight(player,_m2098.opponentId,player.standings||[],player.week||1)).status==="not_called";}catch(_e){return false;}})());
     /* [giro 912 · PO-356 A, D2] settimana della chiamata in prima squadra: la Primavera gioca SENZA l'eroe (fuori come il non convocato,
        voce marcata primaSquadra912); se la partita dei grandi non e' stata giocata dal vivo si simula qui, prima della giornata. */
     const _ps912=!_sq222&&!!chiamata912(player);
