@@ -1,0 +1,72 @@
+# Giro 1925 / PO-2152 — I marchi veri sul petto
+
+Richiesta di Antonio, 24/12 10:07: «migliora la grafica degli sponsor, in particolare sulla maglia».
+
+## Cosa c'era
+Lo sponsor sul petto era il nome in stampatello Arial, bianco o nero, in una fascia di 20 x 5 cm: uguale
+per tutti e quattordici i marchi. Sembrava una scritta, non uno sponsor (foto «prima», riga in alto).
+
+## Cosa cambia (src/12)
+- Ogni marchio di `CLUB_SPONSOR_POOL` ha il suo logo (`_MARCHI1925`, `marchio1925`): un simbolo nel suo
+  colore (fulmine, skyline, torre, pixel, scia, monti, triangolo, cometa, arco, quadrifoglio, onde,
+  cristallo, anello, vela), un carattere suo (corsivo, graziato, largo, stretto, due pesi per VELATOUR) e,
+  per FORTEZZA, NORDIK, TITANIO e CRISTALLA, il riquadro pieno come le maglie vere. Tutti inventati.
+  Un nome che non e' nella tabella (salvataggi vecchi) riceve un logo fisso ricavato dal nome.
+- La tela delle scritte passa da due a tre canali (bordo, scritta, simbolo): il terzo colore e' quello del
+  marchio, scelto da `accento1925` perche' stacchi dalla maglia, dalle righe o dal riquadro (schiarito o
+  scurito, altrimenti il colore della scritta).
+- La fascia sale da 20 x 5 a 26 x 7,8 cm (`_FASCIA1925`), scendendo: il bordo alto resta sotto lo stemma
+  del giro 1838 (1,288 contro 1,3035).
+- Cognome e numero non cambiano. Rosso `__CPM_NO_G1925` = scritta Arial di prima su due canali.
+
+## Misure
+- Guardiano `npm run sponsor-1925` (entra nella riga src/12 della MAPPA): 14 marchi con simbolo a colori,
+  tutti diversi, dentro la fascia; 7.056 prove colore (ogni marchio sulle maglie di tutti i club): 0 senza
+  stacco. Verde; rosso col flag (14 marchi senza simbolo).
+- `stemma-1838` verde (busti in partita, tute, scene fuori campo, arbitro senza stemma).
+- Catena grafica: test:logic, save-compat, design-system, griglia-mobile, career-critical verdi.
+- Foto: `sponsor-1925-prima-dopo.jpg` (sopra prima, sotto dopo; busti in partita, corpi accesi).
+- Sonda `foglio-marchi-1925.mjs` (FOTO=file.png): i 14 marchi su quattro maglie.
+
+## Non fatto / dopo
+- Gli altri posti dove compaiono gli sponsor (cartelloni dello stadio, sala stampa, scheda Club): giri
+  1926-1929, i cartelloni da accordare col thread degli stadi.
+- La strada senza WebGL2 (decalco 1588 e trama 256) resta con la scritta di prima.
+
+# Giro 1926 / PO-2153 — Lo stesso logo fuori dalla maglia
+
+- `disegnaMarchio1926` / `logoSponsor1926` (src/12): il disegno del 1925 coi colori veri (stessa funzione
+  `_marchioCore1925`, la tela della maglia resta identica: guardiano verde).
+- Scheda Club, «Sponsor di maglia» (src/18): il logo al posto del nome scritto (alt = nome).
+- Sala stampa (src/16): il logo sulla parete dietro (step-and-repeat) e sul fronte del tavolo, anche in
+  trasferta (sponsor del club di casa) e per gli sponsor delle coppe (logo ricavato dal nome).
+- Rosso `__CPM_NO_G1926` (nome scritto come prima). Guardiano: `sponsor-1925` parte D (14 loghi coi colori
+  veri), ora anche nelle righe src/16 e src/18 della MAPPA. Verdi sala-1360, sala-1187, sala-1751,
+  design-system, griglia-mobile, test:logic.
+- Foto `sponsor-1926-club-sala.jpg`: scheda Club prima (nome) e dopo (logo), sala stampa in trasferta.
+
+# Giro 1927 / PO-2154 — Il simbolo sui cartelloni a bordo campo
+
+- `simboloCartellone1927` (src/12): il simbolo del marchio (`marchio1925`) davanti al nome sui cartelloni dei lati
+  lunghi (`_mkBrandTex74`) e su quelli «nome + motto» e «riquadro» (`_mkBrandTexRaw`). Colore del marchio se stacca
+  dal fondo del cartellone di almeno 110 (visto da lontano serve piu' stacco che sul petto), altrimenti quello della
+  scritta. I marchi non della maglia (BANCA MERIDIA, OLIMPO...) hanno un simbolo fisso ricavato dal nome.
+- Blocco cartelloni lasciato a questo thread da «Migliorare la grafica degli stadi» (24/12 10:31).
+- Rosso `__CPM_NO_G1927`. Guardiano `sponsor-1925` parte E (verde e rosso provati); verdi `cartelloni-1674`
+  (nessuna scritta coperta, peso trame 7,7 MB) e `bagnato-2112` (riflesso del prato bagnato).
+- Foto `sponsor-1927-cartelloni.jpg`: a sinistra prima, a destra dopo (trame dei cartelloni di uno stadio moderno).
+
+# Giro 1928 / PO-2155 — Il controllo sponsor-1588 misura di nuovo, e la serata ha il logo nuovo
+
+- MISURATO: `sponsor-1588` era rosso dal giro 1742 perche' cercava il decalco 1588, che non si monta piu' dove le scritte sono
+  nello shader della maglia (partita, spogliatoio). Ora «senza scritta» = la stessa maglia con la trama delle scritte nera (uniform
+  `t1742`, letta da `renderer.properties`, nessun gancio nel gioco); «vista» = la sola maglia disegnata; contano solo i pixel che
+  cambiano anche con la sola maglia (i fuochi della serata cambiavano fra due disegni: larghezze 1,3-1,5 false).
+  La maglia del club dell'eroe deve portare lo sponsor. Rosso: `FL=__CPM_NO_G1090` (scene: scritta 0 px) e `__CPM_NO_G1588N`
+  (partita: Nazionale col marchio), due corse separate perche' il primo toglie anche il marchio della Nazionale.
+- Il controllo ha trovato un posto rimasto vecchio: nella serata di presentazione le maglie usano ancora il decalco 1588, con
+  la scritta semplice. `_decalTex1588` (src/12) ora disegna il logo del giro 1925 coi colori veri (scritta e bordo come nello
+  shader, simbolo nel colore del marchio con `accento1925`). Rosso `__CPM_NO_G1928`; `sponsor-1925` parte F (verde e rosso).
+- Misure verdi: spogliatoio larghezza 0,46 · presentazione 0,51-0,52, contrasto 83-85, nitidi 0,97-1 · partita 0,51-0,53.
+  Verdi anche `stemma-1838` e `scritte-1742`.
+- Foto `sponsor-1928-serata.jpg`: serata prima (scritta) e dopo (logo).

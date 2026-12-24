@@ -288,3 +288,25 @@ Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
 passi-1029: bracci verdi buoni (1,9%), i bracci rossi non cadono abbastanza sul banco; gia' segnalato debole sulla base prima di questi giri.
 Non girati: catena completa, presentazione-225, serata-261, partita-vera (li gioca il trenino).
+
+## Giro 1875 · PO-2102 · Le braccia non si attorcigliano piu' (causa comune)
+
+Richiesta (Antonio, 24/12 08:40): «mi raccomando alla naturalezza dei gesti, in particolare delle braccia...sembrano sempre un pò storte».
+
+- **Causa misurata**: in tutte le scene fuori partita gli ossi di torsione dell'avambraccio e dell'omero erano sempre a 0 gradi, mentre la mano ruotava fino a
+  105 gradi: tutta la torsione finiva sul polso, che si strozzava. In piu' molti polsi restavano piegati 60-117 gradi.
+- **Correzione** (src/12, dentro `_spalle146`, disfatta in testa al fotogramma come il resto): `_torsione1875` porta l'80% della rotazione della mano
+  sull'avambraccio e scarica l'omero; `_gomito1875` gira il gomito attorno alla linea spalla-mano (mano ferma); `_polso1875` oltre 45 gradi riallinea la mano
+  all'avambraccio attorno alle nocche, o al punto `hand.userData.perno1875` scelto dalla scena (0 = non toccare). Le scene che sistemano le mani dopo
+  (`penna`, autografi) rifanno la torsione appena prima del disegno (`_ultima1875`, chiamata da `_antiZ1241`).
+- **Firma del contratto**: mentre l'immagine sfumava la mano tornava a posto di scatto e la penna restava per aria (12 cm); ora restano sul foglio.
+- **Numeri** (firma, autografi, festa): quota di torsione portata dall'avambraccio 0 -> 0,80; polso piu' piegato 117 -> 65 gradi; nessuno scatto (max 6 gradi
+  per passo). Costo: 0,07 ms a corpo per fotogramma sul banco.
+- **Guardiano** `npm run braccia-1875`, rosso `__CPM_NO_G1875` (solo gomito e polso: `__CPM_NO_G1875G`). Foto `braccia-1875-prima-dopo.jpg` (sinistra prima).
+- `mani-bimbi-1581`: il braccio rosso ora spegne anche il 1875 (la correzione dei polsi da sola toglieva quasi tutti gli incroci).
+- **Verdi**: spalle-146 (tre bracci separati), braccia-sf3, applauso-1582, mani-bimbi-1581, coppa-in-mano-1711, presa-coppa-1714, braccia-premio-1713,
+  foto-firma-1820, penna-firma-1819, firma-1617/1019/1178/1029, festa-1616, autografi-1613/1719, palleggio-sf8, serata-261, dita-sf5, teste-norma-1505,
+  gesti-sguardi-992, infermeria-1018, braccia-1580, scambio-1025, alza-1584, cielo-1583, fluidita-1331, volano-366, test:logic, mappa-unica.
+- **Rossi non di questo giro**: coppa-mani-191 (il suo braccio rosso non cade piu' nemmeno sulla base di prima del 1718, i verdi sono a posto);
+  difesa-343 (verde a posto, nel braccio rosso 1 intervento non giudicato).
+- **Non girati**: presentazione-225 (oltre il tempo massimo di 9 minuti, due volte), catena completa, partita-vera, validate-situations.

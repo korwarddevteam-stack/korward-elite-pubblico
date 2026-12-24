@@ -23,7 +23,7 @@ async function braccio(rosso, doppio = false) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1 }); const page = await ctx.newPage(); await installCdnRoutes(page);
   if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1752 = 1; });
   if (doppio) await page.addInitScript(() => { window.__DOPPIO1422 = 1; });
-  await page.addInitScript(() => { window.__CPM_FERMA854 = 1; });
+  await page.addInitScript(() => { window.__CPM_FERMA854 = 1; window.__CPM_NO_G1895 = 1; window.__CPM_NO_G1896 = 1; });/* i giri 1895-1896 hanno il loro guardiano (ombre-1895) */
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
