@@ -456,3 +456,11 @@ Il codice diceva «mano nella mano», ma le mani stavano a 48 cm in cammino e 54
 Guardiano unico `ingresso-2149` (meno di due minuti, verde e rosso). Foto `ingresso-2149-prima-dopo.jpg`.
 
 Controlli dei giri 2149-2150: verdi ingresso-2149, bimbo-1109 (braccio verde; la mano destra e' fuori dallo scarto di posa perche' tiene quella del calciatore), bambini-294, ingresso-camminata-245, fila-206, fila-227, walkout-fermi-197, ingresso-1439, mappa-unica, test:logic. Oltre 9 minuti sul banco, quindi non giudicati qui: ingresso-206, ingresso-285, bambini-124. Non girati: catena intera, partita-vera, validate-situations.
+
+## Giro 2151 / PO-2378: l'indice al cielo non passa piu' sulla fronte
+
+Clip `rohr-pointing-up-cheering` (parata, gavettone, festa, autografi): due volte in 3,7 s l'avambraccio copriva la fronte (mano a 14 cm di lato dal centro della testa). Il braccio resta ora nella parte buona della stessa clip (mano sempre a 29 cm o piu' di lato, scatto massimo 5 cm in 1/12 s, anche alla ripartenza) e medio, anulare e mignolo sono chiusi. `_indice2151` in src/11, rosso `__CPM_NO_G2151`, guardiano `indice-2151` (mezzo minuto). Foto `indice-2151-prima-dopo.jpg`.
+
+## Giro 2152 / PO-2379: i vestiti dei tifosi
+
+Agli autografi: (F) la fascia di maglione e felpa si strappava a punta sulla cucitura in mezzo al petto, perche' la mappa del busto era mediata su 5 texel a cavallo dei due teli: ora si usa la mappa esatta; (M) maglioni, felpe e giubbotti avevano sulle maniche la riga della tuta: tolta; (C) fra le cosce la stoffa prendeva la luce piena del davanti (17 contro 10 delle cosce accanto) e si leggeva una toppa chiara dal bordo strappato: ora e' in ombra (5-13 contro 9-10), per chiunque abbia tuta o pantaloni lunghi. Rosso `__CPM_NO_G2152`, guardiano `vesti-2152` (un minuto). `orlo-2049` giudica le pieghe con l'ombra nuova spenta. Foto `vesti-2152-prima-dopo.jpg`.
