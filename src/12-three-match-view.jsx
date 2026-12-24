@@ -6860,6 +6860,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
             const n=new V(0,0,1).transformDirection(m.matrixWorld);if(n.y<0)n.negate();const pc=new V().setFromMatrixPosition(m.matrixWorld);
             if(cp.clone().sub(pc).dot(n)<0&&fr.intersectsObject(m))o.retro++;});}
         return o;}catch(e){return {err:String(e&&e.message||e)};}};
+      /* [giro 1708, SOLO COLLAUDO] la NOSTRA porta sulla camera disegnata: i due pali a terra e la traversa (x, y, z di quadro) */
+      window.__CPM_G1708=function(){const q=(y,z)=>{const v=new THREE.Vector3(-48.6,y,z).project(camera);return[+v.x.toFixed(3),+v.y.toFixed(3),+v.z.toFixed(4)];};return{a:q(0,-3.66),b:q(0,3.66),t:q(2.44,0),w:+(sr.current._w1708||0).toFixed(2)};};
       window.__CPM_G96=function(){try{
         const V=THREE.Vector3,pj=(x,y,z)=>{const v=new V(x,y,z).project(camera);return[+v.x.toFixed(3),+v.y.toFixed(3),+v.z.toFixed(3)];};
         const P=propsRef.current||{},o={ph:P.matchPhase||null,sk:P.hlSitKey!=null?String(P.hlSitKey):null,fov:+camera.fov.toFixed(1),asp:+camera.aspect.toFixed(3)};
@@ -7299,27 +7301,35 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_FX1701={scia:su?n:0,zolle:vivi,colpi:F.colpi|0};};
     /* [giro 1701] IL PALLONE NELLA RETE: arriva con la velocita' del tiro (prima rallentava gia' sulla linea e si fermava prima della rete),
        la spinge indietro, la rete lo rimanda e lui cade sul prato. La rete segue la spinta punto per punto e poi ondeggia. */
-    const _RX1701=49.4,_s1701={k:null,vx:0,vy:0,vz:0,d:0,dv:0,t:-1,y:1,z:0,rete:null,max:0};
-    const _inRete1701=(h,alto)=>{const S=_s1701,b=ball.position,v=sr.current._vp1701||{x:0,y:0};
-      if(hlPostArcT<=h*1.5||S.k!==propsRef.current.hlSitKey){S.k=propsRef.current.hlSitKey;S.vx=clamp(v.x,15,24);S.vy=clamp(v.y,-5,3);S.max=0;S.t=-1;}
-      const zt=clamp(ballArcTgtZ,-3.3,3.3),n=Math.max(1,Math.ceil(h/0.006)),q=h/n;
-      for(let i=0;i<n;i++){const dentro=b.x-_RX1701;
-        if(b.x<GOAL_LINE_X){const m=Math.max(q,(GOAL_LINE_X-b.x)/S.vx);b.z+=(zt-b.z)*Math.min(1,q/m);const yt=alto?clamp(b.y,1.7,2.1):Math.min(b.y,2.05);b.y+=(yt-b.y)*Math.min(1,q/m);}
+    const _RX1701=49.4,_s1701={k:null,vx:0,vy:0,vz:0,d:0,dv:0,t:-1,y:1,z:0,rete:null,max:0,l:1};
+    /* [giro 1709 PO-1936] lo stesso per la NOSTRA porta (L=-1): sul gol subito il pallone si fermava a x -49,15 e la rete (-49,4) restava immobile.
+       I conti si fanno in coordinate dell'attacco (bx = L * x). Rosso __CPM_NO_G1709. */
+    const _g1709=_g1701&&!(typeof window!=='undefined'&&window.__CPM_NO_G1709);
+    const _inRete1701=(h,alto,L=1)=>{const S=_s1701,b=ball.position,v=sr.current._vp1701||{x:0,y:0};
+      if(hlPostArcT<=h*1.5||S.k!==propsRef.current.hlSitKey){S.k=propsRef.current.hlSitKey;S.vx=L>0?clamp(v.x,15,24):clamp(Math.max(-v.x,0.85*Math.hypot(v.x,v.z||0)),8,24);/* nella nostra porta certi palloni arrivano quasi di traverso: conta la velocita' in pianta */S.l=L;S.vy=clamp(v.y,-5,3);S.max=0;S.t=-1;}
+      let bx=b.x*L;const zt=clamp(ballArcTgtZ,-3.3,3.3),n=Math.max(1,Math.ceil(h/0.006)),q=h/n;
+      for(let i=0;i<n;i++){const dentro=bx-_RX1701;
+        if(bx<GOAL_LINE_X){const m=Math.max(q,(GOAL_LINE_X-bx)/S.vx);b.z+=(zt-b.z)*Math.min(1,q/m);const yt=alto?clamp(b.y,1.7,2.1):Math.min(b.y,2.05);b.y+=(yt-b.y)*Math.min(1,q/m);}
         else{S.vy-=13*q;if(dentro>0){S.vx+=(-700*dentro-13*S.vx)*q;S.vy*=1-2.5*q;}else if(S.vx<0)S.vx*=1-6*q;b.y+=S.vy*q;if(b.y<0.22){b.y=0.22;S.vy=S.vy<-1?-S.vy*0.38:0;S.vx*=1-4*q;}}
-        b.x+=S.vx*q;if(b.x<GOAL_LINE_X+0.3&&S.vx<0){b.x=Math.max(b.x,GOAL_LINE_X+0.28);S.vx=0;}}
-      if(b.x>_RX1701&&S.t<0){S.t=0;S.y=b.y;S.z=b.z;}};
+        bx+=S.vx*q;if(bx<GOAL_LINE_X+0.3&&S.vx<0){bx=Math.max(bx,GOAL_LINE_X+0.28);S.vx=0;}}
+      b.x=bx*L;
+      if(bx>_RX1701&&S.t<0){_scegliRete1701(S);S.t=0;S.y=b.y;S.z=b.z;}};
+    /* la rete di fondo della porta in cui entra il pallone (S.l): si sceglie a ogni gol, e quella di prima torna a riposo */
+    const _scegliRete1701=S=>{if(S.rete){const A=S.rete.geometry.attributes.position;A.array.set(S.base);A.needsUpdate=true;}S.rete=null;S.d=0;S.dv=0;const p=new THREE.Vector3();
+      for(const r of(sr.current._reti1701||[])){r.updateWorldMatrix(true,false);p.setFromMatrixPosition(r.matrixWorld);if(p.x*S.l>0)S.rete=r;}
+      if(S.rete)S.base=S.rete.userData.base1701||(S.rete.userData.base1701=Float32Array.from(S.rete.geometry.attributes.position.array));};
     /* la rete di fondo dell'attacco: alla ripresa lo stadio e' girato, quindi si sceglie quella che sta davvero a x positivo */
     const _rete1701=h=>{const S=_s1701;if(S.t<0)return;
-      if(!S.rete){const p=new THREE.Vector3();for(const r of(sr.current._reti1701||[])){r.updateWorldMatrix(true,false);p.setFromMatrixPosition(r.matrixWorld);if(p.x>0)S.rete=r;}if(!S.rete){S.t=-1;return;}S.base=Float32Array.from(S.rete.geometry.attributes.position.array);}
-      const R=S.rete,A=R.geometry.attributes.position,B=S.base,e=R.matrixWorld.elements,sx=e[8]>0?1:-1,sz=e[2]>0?1:-1;S.t+=h;
-      const sp=Math.max(0,ball.position.x-_RX1701);if(sp>0){S.z+=(ball.position.z-S.z)*0.5;S.y+=(ball.position.y-S.y)*0.5;}
+      if(!S.rete){S.t=-1;return;}
+      const R=S.rete,A=R.geometry.attributes.position,B=S.base,e=R.matrixWorld.elements,sx=(e[8]>0?1:-1)*S.l,sz=e[2]>0?1:-1;S.t+=h;
+      const sp=Math.max(0,ball.position.x*S.l-_RX1701);if(sp>0){S.z+=(ball.position.z-S.z)*0.5;S.y+=(ball.position.y-S.y)*0.5;}
       if(sp>=S.d){S.d=sp;S.dv=0;}else{const n=Math.max(1,Math.ceil(h/0.01)),q=h/n;for(let i=0;i<n;i++){S.dv+=(-150*S.d-5.5*S.dv)*q;S.d+=S.dv*q;}}
       const fine=S.t>2.2,am=fine?0:0.16*Math.exp(-2.1*S.t)*Math.min(1,S.t*8);
       for(let i=0;i<A.count;i++){const j=i*3,lx=B[j],ly=B[j+1],wy=ly+1.22,wz=lx*sz,r=Math.hypot(wz-S.z,(wy-S.y)*1.15);
         const bordo=Math.min(1,(3.66-Math.abs(lx))/0.7)*Math.min(1,(1.22-ly)/0.45)*Math.min(1,0.25+(ly+1.22)/0.6);
         A.array[j+2]=fine?0:sx*bordo*(S.d*(0.62*Math.exp(-r*r/0.9)+0.38*Math.exp(-r*r/7))+am*Math.sin(r*3.4-S.t*17)*Math.exp(-r*0.28));}
       A.needsUpdate=true;S.max=Math.max(S.max,S.d);
-      if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){let mx=0,mn=9;for(let i=0;i<A.count;i++){const q=A.array[i*3+2]*sx;if(q>mx)mx=q;if(q<mn)mn=q;}(window.__CPM_G1701W=window.__CPM_G1701W||[]).push({t:+S.t.toFixed(3),rete:+mx.toFixed(3),piega:+(mx-mn).toFixed(3),half:propsRef.current.half|0,bx:+ball.position.x.toFixed(2),by:+ball.position.y.toFixed(2)});if(window.__CPM_G1701W.length>400)window.__CPM_G1701W.shift();}
+      if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){let mx=0,mn=9;for(let i=0;i<A.count;i++){const q=A.array[i*3+2]*sx;if(q>mx)mx=q;if(q<mn)mn=q;}(window.__CPM_G1701W=window.__CPM_G1701W||[]).push({t:+S.t.toFixed(3),rete:+mx.toFixed(3),piega:+(mx-mn).toFixed(3),half:propsRef.current.half|0,l:S.l,bx:+ball.position.x.toFixed(2),by:+ball.position.y.toFixed(2)});if(window.__CPM_G1701W.length>400)window.__CPM_G1701W.shift();}
       if(fine){S.t=-1;S.d=0;S.dv=0;}};
     let netBulgeT=-1,prevInNet=false,concededT=-1; // CINE-6: gonfiamento rete + delusione portiere al gol subìto
     let passTargetMesh=null; // 3DV-14b: mesh compagno che riceve il passaggio (triangolo)
@@ -9248,10 +9258,11 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           contro lo scrittore anonimo che la trascinava di lato (z 2,2→5,6 misurato). */
           sr.current._netOk535=true;/* [7.533.0 MP-0e] il gemello difensivo NON prende il gate-certificato: si aggancia solo a fine-arco di un goal_against dichiarato (7.530) — qui il premio e' il danno subito e non esiste un «chance subita» che entri per errore */
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&sr.current._netLog546!==P.hlSitKey+"|in_net_own"){sr.current._netLog546=P.hlSitKey+"|in_net_own";try{const _n5=(window.__CPM_NET546=window.__CPM_NET546||[]);if(_n5.length<60)_n5.push({ch:"in_net_own",ht:P.hlType||null,rew:P.hlReward||null,ok:P.hlOutcomeKind||null,cert:1});}catch(_e){}}
+          if(_g1709)_inRete1701(aDt,false,-1);else{
           ball.position.x+=((-(GOAL_LINE_X+0.55))-ball.position.x)*Math.min(aDt*4.6,1);
           {const _zt535=clamp(ballArcTgtZ,-3.35,3.35);ball.position.z+=(_zt535-ball.position.z)*Math.min(aDt*4.6,1);}
           const _yn535=ball.position.x<-GOAL_LINE_X?0.45:ball.position.y;
-          ball.position.y+=(_yn535-ball.position.y)*Math.min(aDt*3.4,1);
+          ball.position.y+=(_yn535-ball.position.y)*Math.min(aDt*3.4,1);}
           if(!hlInNetFlashed&&ball.position.x<-(GOAL_LINE_X-0.05)){hlInNetFlashed=true;contactFlashT=0;shakePow=0.16;}
           if(hlPostArcT>1.9){hlPostArcT=-1;hlPostArcType=null;hlInNetFlashed=false;}}
         else if(hlPostArcType==="hit_post"){// CINE-3: palla va verso il palo, vibrazione, rimbalzo
@@ -18175,6 +18186,27 @@ sr.current._c1272v=true;
       /* [giro 1272, rosso __CPM_NO_G1272B] punizione dalla fascia: sotto il velo dell'intro la camera e' gia' dietro il battitore (col solo lerp,
          da una scena all'altra, arrivava a scelta aperta con l'area ancora fuori dal quadro) */
       if(sr.current._c1272v&&P.matchPhase==='hl_intro'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1272B)){camera.position.set(tPx,tPy,tPz);sr.current._vel2112=true;if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{const _c=window.__CPM_C1272||(window.__CPM_C1272={});_c.snap=(_c.snap|0)+1;_c.sk=String(P.hlSitKey);}catch(_e){}}}
+      /* [giro 1708 PO-1935, rosso __CPM_NO_G1708, guardiano gol-subito-1708] SUL GOL SUBITO SI VEDE IL PALLONE CHE ENTRA NELLA NOSTRA PORTA.
+         MISURATO (film-1700 con CPM_GI, passo fisso 33 ms, corpi accesi, 412 px, le 10 scene difensive che possono finire in gol): la camera della
+         scena difensiva sta fra la porta e l'eroe e guarda verso il campo; sul gol subito il soggetto resta l'eroe (7.482) e il pallone le passa sotto.
+         In 5 scene su 9 pallone e porta non erano MAI nel quadro mentre entrava (in una sesta solo il pallone, per un quarto del tempo): prato vuoto col cartello «Gol subito». Ora, quando il pallone parte
+         verso la nostra porta, la camera gira attorno all'eroe battuto (mai piu' di 5,6 rad al secondo, dal lato piu' vicino, senza stacchi) e si
+         ferma alle sue spalle, a 4,3 u d'altezza, con la nostra porta davanti; il quadro {eroe · pallone · pali} lo chiude il blocco del giro 1703. */
+      {const S8=sr.current,_k8=S8._actSitKey403||P.hlSitKey,_og8=isResult&&P.hlDef&&P.hlSuccess===false&&P.hlDefTraj&&P.hlDefTraj.toOwnGoal&&hero&&hero.visible&&ball&&!P.ceremony&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G1708);
+       const _dp8=_og8?Math.hypot(ball.position.x+48.6,ball.position.z):0;/* il pallone si avvicina alla porta: di li' parte il giro */
+       let O8=S8._o1708;if(O8&&(!_og8||O8.k!==_k8))O8=S8._o1708=null;
+       if(_og8&&!O8&&(hlPostArcType==="in_net_own"||(ballArcActive&&ballArcT>0&&S8._bx1708!=null&&S8._bx1708-_dp8>(_dp8<8?1.5:5)*dt))){const dx=camera.position.x-hero.position.x,dz=camera.position.z-hero.position.z;
+         O8=S8._o1708={k:_k8,t:0,th:Math.atan2(dx,dz),r:Math.min(16,Math.hypot(dx,dz)),y:camera.position.y,v:0,lato:0,res:9};}
+       if(O8){const _d8=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;};O8.t+=dt;
+         const ux=hero.position.x+48.6,uz=hero.position.z,dg=Math.hypot(ux,uz)||1,th0=Math.atan2(ux,uz);
+         if(!O8.lato)O8.lato=_d8(O8.th-th0)>=0?1:-1;const d=_d8(th0+O8.lato*0.3-O8.th);/* 0,3 rad di lato: l'eroe non copre la porta */
+         if(!O8.vm){const vp=(S8._bx1708-_dp8)/Math.max(dt,1e-3);O8.vm=vp>3?clamp(1.35*Math.abs(d)/Math.max(0.1,(_dp8-1)/vp-0.08),3.4,5.6):4.2;}/* arriva in posto prima del pallone: velocita' scelta alla partenza da quanto manca alla porta */
+         O8.v=Math.min(O8.v+dt*32,O8.vm,Math.abs(d)*8);O8.th+=Math.sign(d)*Math.min(Math.abs(d),O8.v*dt);O8.res=Math.abs(d);
+         const e=Math.min(1,dt*3);O8.r+=(clamp(17-dg,6,10.5)-O8.r)*e;O8.y+=(Math.max(4.3,4.3+(5.5-O8.r)*1.8)-O8.y)*e;/* finche' la camera e' quasi a piombo sull'eroe resta alta: scendendo subito gli entrava in testa */
+         const w=Math.min(1,O8.t/0.2);tPx+=(clamp(hero.position.x+Math.sin(O8.th)*O8.r,-47.5,47.5)-tPx)*w;tPz+=(clamp(hero.position.z+Math.cos(O8.th)*O8.r,-33,33)-tPz)*w;tPy+=(O8.y-tPy)*w;
+         const q=0.38*(1-Math.min(1,O8.res/1.6));/* in giro si guarda l'eroe, poi la porta */tLx+=(hero.position.x-ux*q-tLx)*w;tLz+=(hero.position.z-uz*q-tLz)*w;tLy+=(1-tLy)*w;O8.L=[hero.position.x-ux*q,1,hero.position.z-uz*q,w*w*(3-2*w)];
+         kp=Math.max(kp,Math.min(1,dt*14)*w);kl=Math.max(kl,Math.min(1,dt*14)*w);}
+       S8._bx1708=_og8?_dp8:null;S8._w1708=O8?1-Math.min(1,O8.res/3):0;}
 if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.current._tr42||[]).push('lerp:'+tPx.toFixed(1)+','+tPy.toFixed(1)+','+tPz.toFixed(1)+'|'+tLx.toFixed(1)+','+tLz.toFixed(1));}catch(_e){}}/* [giro 42 testimone] */
             camera.position.x+=(tPx-camera.position.x)*kp;camera.position.y+=(tPy-camera.position.y)*kp;camera.position.z+=(tPz-camera.position.z)*kp;
       /* [7.507.0 codice 007 — IL BERSAGLIO DELLO SGUARDO E' LEGALE PRIMA DEL LERP]
@@ -20526,9 +20558,10 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           const _soft=n=>{const a=0.76,L=0.90,m=Math.abs(n);return m<=a?n:Math.sign(n)*(a+(L-a)*(1-Math.exp(-(m-a)/(L-a))));};
           const _o1700=!!sr.current._on1700;const _pt=[[hero.position.x,_o1700?1.0:0.05,hero.position.z],[hero.position.x,1.85,hero.position.z]];/* [giro 1700] nel primo piano dell'esultanza i piedi possono uscire dal basso (li copre il riquadro dell'esito) */
           const _o651=!!sr.current._on651||_o1700;if(_o651&&!_o1700&&sr.current._G651){const _G6=sr.current._G651;for(let i6=0;i6<_G6.length;i6++){if(Math.hypot(_G6[i6].position.x-hero.position.x,_G6[i6].position.z-hero.position.z)>=3.4)continue;_pt.push([_G6[i6].position.x,0.05,_G6[i6].position.z],[_G6[i6].position.x,1.85,_G6[i6].position.z]);}}/* [giro 651] nell'esultanza corale il quadro tiene dentro l'abbraccio */
-          const _wB=_res&&ball&&!_W96.__CPM_NO_G96D3&&!_o651;/* [giro 651] ...e non insegue il pallone in rete */
+          const _L8=sr.current._o1708&&sr.current._o1708.L;const _wB=_res&&ball&&!_W96.__CPM_NO_G96D3&&!_o651&&!_L8;/* [giro 651] ...e non insegue il pallone in rete */
           const _ang=(p)=>{const v=K.a.set(p[0],p[1],p[2]).applyMatrix4(camera.matrixWorldInverse);if(v.z>-0.3)return null;return[Math.atan2(v.x,-v.z),Math.atan2(v.y,-v.z)];};
           const _off=()=>K.a.set(0,0,-10).applyMatrix4(camera.projectionMatrix).y;
+          if(_L8){camera.lookAt(_L8[0],_L8[1],_L8[2]);K.qq.copy(camera.quaternion);camera.quaternion.copy(K.q).slerp(K.qq,_L8[3]);camera.updateMatrixWorld(true);}/* [giro 1708] il giro attorno all'eroe battuto: le reti della regia tirano lo sguardo di qua e di la', qui si mira al punto scelto */
           if(_o1700&&sr.current._L651){/* [giro 1700] le reti della regia (porta, portiere, guinzaglio) tirano lo sguardo via dall'eroe: nel fotogramma disegnato si mira a lui, col peso della dissolvenza */const _L7=sr.current._L651;camera.lookAt(_L7[0],_L7[1],_L7[2]);K.qq.copy(camera.quaternion);camera.quaternion.copy(K.q).slerp(K.qq,_L7[3]);}
           camera.updateMatrixWorld(true);
           let H=_pt.map(_ang).filter(Boolean),B=_wB?_ang([ball.position.x,Math.max(0.11,ball.position.y),ball.position.z]):null;
@@ -20633,13 +20666,14 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
          SEMPRE tutti dentro (decisione PO 506). Si allarga (fino a 1,4) solo se la regia ne lascia fuori uno, mai piu' stretto di 2,2 volte. Vale per ogni esito, cosi' non anticipa come va
          a finire. Come 96a/948 la camera non si sposta e tutto si toglie al fotogramma dopo; la scossa si scala con l'ottica. */
       {const S7=sr.current,K7=S7._k96,_g1703=!(typeof window!=='undefined'&&window.__CPM_NO_G1703);let Z7=S7._z1703;S7._w1703=0;try{const _k7=S7._actSitKey403||P.hlSitKey;
-        const _tiro=isResult&&!P.hlDef&&!P.ceremony&&!P.shootout&&(P.hlType==="shot"||P.hlType==="header"||P.hlType==="penalty"||P.hlType==="freekick")&&K7&&K7.on&&hero&&hero.visible&&ball;
+        const _og7=S7._o1708&&S7._o1708.k===_k7?S7._o1708:null,_gx7=_og7?-48.6:48.6;/* [giro 1708] gol subito: stesso quadro sulla NOSTRA porta, a giro di camera quasi finito e fino a fine scena */
+        const _tiro=isResult&&(_og7||(!P.hlDef&&(P.hlType==="shot"||P.hlType==="header"||P.hlType==="penalty"||P.hlType==="freekick")))&&!P.ceremony&&!P.shootout&&K7&&K7.on&&hero&&hero.visible&&ball;
         if(!_tiro||(Z7&&Z7.k!==_k7))Z7=S7._z1703=null;
-        if(_g1703&&_tiro&&!Z7&&ballArcActive)Z7=S7._z1703={k:_k7,t:0,fine:0,w:0,r:0,d:new THREE.Quaternion(),q:new THREE.Quaternion(),q0:new THREE.Quaternion(),v:new THREE.Vector3(),c:new THREE.Vector3()};
+        if(_g1703&&_tiro&&!Z7&&(_og7?_og7.res<0.9:ballArcActive))Z7=S7._z1703={k:_k7,t:0,fine:0,w:0,r:0,d:new THREE.Quaternion(),q:new THREE.Quaternion(),q0:new THREE.Quaternion(),v:new THREE.Vector3(),c:new THREE.Vector3()};
         if(Z7){Z7.t+=aDt;if(!ballArcActive)Z7.fine+=aDt;
-          const _via=S7._on1700||Z7.fine>1.4;Z7.w=clamp(Z7.w+(_via?-aDt/0.35:aDt/0.45),0,1);
+          const _via=S7._on1700||(!_og7&&Z7.fine>1.4);Z7.w=clamp(Z7.w+(_via?-aDt/0.35:aDt/0.45),0,1);
           if(!_via){const f0=camera.fov,t0=Math.tan(f0*Math.PI/360),as=camera.aspect||0.75,hx=hero.position.x,hz=hero.position.z,hy=Math.max(0,hero.position.y);
-            const pt=[[hx,hy,hz],[hx,hy+1.95,hz],[ball.position.x,Math.min(4,ball.position.y),ball.position.z],[48.6,0,3.7],[48.6,0,-3.7],[48.6,2.5,3.7],[48.6,2.5,-3.7]];
+            const pt=[[hx,hy,hz],[hx,hy+1.95,hz],[ball.position.x,Math.min(4,ball.position.y),ball.position.z],[_gx7,0,3.7],[_gx7,0,-3.7],[_gx7,2.5,3.7],[_gx7,2.5,-3.7]];
             Z7.q0.copy(camera.quaternion);let ok=true,T=0,fu=0;
             for(let g=0;g<3&&ok;g++){camera.updateMatrixWorld(true);let x0=9,x1=-9,y0=9,y1=-9;
               for(const p7 of pt){const v=Z7.v.set(p7[0],p7[1],p7[2]).applyMatrix4(camera.matrixWorldInverse);if(v.z>-0.8){ok=false;break;}const a=v.x/-v.z,b=v.y/-v.z;x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b);}
@@ -20649,14 +20683,14 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
               {const d=camera.getWorldDirection(Z7.v),h=Math.hypot(d.x,d.z)||1;Z7.v.set(d.x/h,0,d.z/h).transformDirection(camera.matrixWorldInverse);if(Z7.v.z<-0.1)cy=Math.min(cy,Z7.v.y/-Z7.v.z-0.7*T);}/* [scena3d-96 D8] sopra l'orizzonte al piu' il 15% del quadro: sui rigori il riquadro centrato mostrava il 21-28% di spalti */
               Z7.c.set(cx,cy,-1).applyMatrix4(camera.matrixWorld);camera.lookAt(Z7.c);}
             if(ok&&T>0){const r=clamp(t0/T,0.7,2.2),k=Math.max(clamp((r-1)/0.12,0,1),clamp((fu-0.9)/0.1,0,1));Z7.q.copy(Z7.q0).invert().multiply(camera.quaternion);
-              const e=Z7.r?Math.min(1,aDt/(fu>1?0.05:0.12)):1;Z7.d.slerp(Z7.q,e);Z7.r=Z7.r?Z7.r+(r-Z7.r)*e:r;Z7.k7=Z7.k7==null?k:Z7.k7+(k-Z7.k7)*e;}
+              const e=Z7.r?Math.min(1,aDt/(fu>1&&!_og7?0.05:0.12)):1;Z7.d.slerp(Z7.q,e);Z7.r=Z7.r?Z7.r+(r-Z7.r)*e:r;Z7.k7=Z7.k7==null?k:Z7.k7+(k-Z7.k7)*e;}
             camera.quaternion.copy(Z7.q0);camera.updateMatrixWorld(true);}
           const w7=Z7.w*Z7.w*(3-2*Z7.w)*(Z7.k7||0);S7._w1703=w7;
           if(w7>0.002&&Z7.r){const t1=Math.tan(camera.fov*Math.PI/360),m=1+(1/Z7.r-1)*w7;Z7.q.identity().slerp(Z7.d,w7);camera.quaternion.multiply(Z7.q);
             camera.fov=Math.atan(t1*m)*360/Math.PI;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);S7._sh948=(S7._sh948||1)*m;
             if(w7>0.1){S7._hm1700=1;heroMark.visible=false;}}}
         /* TESTIMONE (solo collaudo, entrambi i bracci): per fotogramma del volo, porta larga quanto (quota del quadro), eroe/pallone/porta dentro, freccia */
-        if(typeof window!=='undefined'&&_CPM_TEST&&window.__CPM_G1703W&&_tiro&&ballArcActive&&ballArcT>0){const W=window.__CPM_G1703W;if(W.length<4000){camera.updateMatrixWorld(true);
+        if(typeof window!=='undefined'&&_CPM_TEST&&window.__CPM_G1703W&&_tiro&&!_og7&&ballArcActive&&ballArcT>0){const W=window.__CPM_G1703W;if(W.length<4000){camera.updateMatrixWorld(true);
           const V=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return [v.x,v.y,v.z<1&&Math.abs(v.x)<=1&&Math.abs(v.y)<=1];};
           const A=V(48.6,1.2,3.66),B=V(48.6,1.2,-3.66),h0=V(hero.position.x,0.05,hero.position.z),h1=V(hero.position.x,1.85,hero.position.z),b=V(ball.position.x,ball.position.y,ball.position.z);
           W.push({k:_k7,t:+(+ballArcT).toFixed(2),d:+(+ballArcDur).toFixed(2),porta:+(Math.abs(A[0]-B[0])/2).toFixed(3),eroe:+(Math.abs(h1[1]-h0[1])/2).toFixed(3),pd:A[2]&&B[2]?1:0,ed:h0[2]&&h1[2]?1:0,ey:+h0[1].toFixed(2),bd:b[2]?1:0,w:+(S7._w1703||0).toFixed(2),fov:+camera.fov.toFixed(1),fr:heroMark.visible?1:0});}}
