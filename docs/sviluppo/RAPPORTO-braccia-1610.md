@@ -201,6 +201,18 @@ Verdi: presentazione-225 (bracci verde, rosso, verde256), passi-1718, teste-norm
 lampeggi-1340, pantaloni-1717. spogliatoio-1026: verde; una volta rosso sotto carico solo nel braccio rosso (7,4 cm contro 8), rifatto da solo 8,9 cm.
 presentazione-142 rosso anche sulla base (altezza delle mani nel saluto): non di questo giro. Gate completo non girato.
 
+## Giro 1719 · PO-1946 · Agli autografi l'eroe firma
+
+Prima l'eroe, con la penna in mano, applaudiva per tutta la scena: la penna gli attraversava la maglia, e nella foto le mani si incrociavano sulla pancia.
+Ora (src/16 `_firma1719`, `_capo1719`, `_spalla1719`): la sinistra regge una cartolina coi colori del club, la destra ci scrive con la penna fra pollice e indice e lascia
+l'inchiostro, lo sguardo sta sul foglio e sale sul tifoso fra una firma e l'altra; nella foto niente penna, le braccia dietro i due tifosi accanto e la testa dritta.
+Le gambe restano quelle della clip di prima (con la clip ferma stava a gambe larghe e alzava un piede).
+
+Misure: punta della penna a 0,9 cm dal foglio mentre scrive, cartolina a 4,8 cm dalle nocche, polsi 24 cm davanti al petto; nella foto mani a 14,5 cm al massimo dalle spalle dei
+tifosi (prima 39), testa 0,07 rad dalla verticale. Guardiano `npm run autografi-1719` (verde e rosso `__CPM_NO_G1719`). Foto `autografi-1719-prima-dopo.jpg`.
+Verdi: autografi-883, 1023, 1184, 1613, gesti-1346, spalle-146, firma-1019, pelle-1043, mappa-unica. autografi-883 e 1023 erano rossi con tre prove in parallelo, verdi da soli. gesti-1346: il
+braccio rosso spegne anche il 1719 (l'eroe che applaudiva contava fra i gemelli) e si prova fino a 3 volte, perche' una coppia sta a cavallo del metro (2,9 gradi su 3: conta 2 o 3 coppie); il verde resta una prova sola, sempre 0. Gate completo non girato.
+
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
