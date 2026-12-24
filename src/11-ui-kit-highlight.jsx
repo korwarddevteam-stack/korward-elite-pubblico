@@ -3074,10 +3074,11 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _netCol=new THREE.Color(homeHex||"#ffffff").lerp(new THREE.Color(0xffffff),0.42);/* [7.16.1 collaudo PO «la rete la farei dei colori del club»] maglia della rete TINTA col colore sociale di casa, schiarita per restare leggibile (bianco 42%) */
   const _mkNetMat=(w,h,op)=>{const t=_netTex.clone();t.needsUpdate=true;const _ps=_no2112i?0.35:0.22;t.repeat.set(Math.max(2,Math.round(w/_ps)),Math.max(2,Math.round(h/_ps)));const _op=(op!=null?op:0.5)*(_no2112i?1:1.5);return new THREE.MeshBasicMaterial({map:t,color:_netCol,transparent:true,opacity:Math.min(0.85,_op),side:THREE.DoubleSide,fog:false,depthWrite:false});};/* [7.13.1] opacità per-piano: i piani visti DI TAGLIO (tetto/lati) compattano la griglia in un pannello bianco → molto più trasparenti · [7.15.0] fondo 0.65→0.5 (anti-slab) */
   const netM=_mkNetMat(7.32,2.44);// materiale base (rete di fondo) — i piani laterali/tetto creano il proprio con la maglia alla stessa scala
+  const _g1701=!(typeof window!=='undefined'&&window.__CPM_NO_G1701),_reti1701=[];
   let awayGoalNet=null; // CINE-6: rete porta avversaria (+x) esposta per il pulse al gol
   [[-51,1],[ 51,-1]].forEach(([gx,sign])=>{
     // Back net — la porta avversaria (gx>0) usa un materiale dedicato per gonfiarsi al gol
-    const back=new THREE.Mesh(new THREE.PlaneGeometry(7.32,2.44),gx>0?netM.clone():netM);
+    const back=new THREE.Mesh(_g1701?new THREE.PlaneGeometry(7.32,2.44,30,12):new THREE.PlaneGeometry(7.32,2.44),gx>0?netM.clone():netM);/* [giro 1701 PO-1928] rete di fondo a maglie piegabili: la gonfia il pallone nel ciclo di src/12 (rosso __CPM_NO_G1701) */if(_g1701)_reti1701.push(back);
     back.rotation.y=Math.PI/2;back.position.set(gx+sign*1.6,1.22,0);scene.add(back);
     if(gx>0){awayGoalNet=back;back._restX=back.position.x;back._op2112=back.material.opacity;/* [giro hl2112] opacita' di riposo della rete */}
     // Side nets
@@ -3378,7 +3379,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   let _folla129=null;
   if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,fill:crowd.fill,awayFill:crowd.awayFill,sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
     catch(e){try{if(typeof window!=='undefined')window.__CPM_FOLLA129_ERR=String(e&&e.message||e);}catch(_e){}}}
-  return {sud458:(_sudStand&&_sudStand.g)||null,/* [giro 458] la Curva Sud costruita: il maxischermo si misura sulla sua sagoma vera */stands127:[_ovStand.g,_esStand.g,_sudStand.g,_nordStand.g].filter(Boolean),folla129:_folla129,homeMats,awayMats,goalNet:awayGoalNet,crowdAnims,frontRows,idleMs,burstMs,curve:_curveGeo,endH,lvl:_lvl437,kind:K46,tunnel:_tun46info,vip860:_vip860};// materiali per il goal pulse · redraw animati · prime file 3D (LOD1) · geometria curve per il tifo · [7.455.0] +endH/lvl: l'altezza REALE della tribuna di fondo e il livello architettonico, perche' il maxischermo si appoggi a cio' che c'e' davvero dietro invece che a una quota fissa
+  return {sud458:(_sudStand&&_sudStand.g)||null,/* [giro 458] la Curva Sud costruita: il maxischermo si misura sulla sua sagoma vera */stands127:[_ovStand.g,_esStand.g,_sudStand.g,_nordStand.g].filter(Boolean),folla129:_folla129,homeMats,awayMats,goalNet:awayGoalNet,reti1701:_reti1701,crowdAnims,frontRows,idleMs,burstMs,curve:_curveGeo,endH,lvl:_lvl437,kind:K46,tunnel:_tun46info,vip860:_vip860};// materiali per il goal pulse · redraw animati · prime file 3D (LOD1) · geometria curve per il tifo · [7.455.0] +endH/lvl: l'altezza REALE della tribuna di fondo e il livello architettonico, perche' il maxischermo si appoggi a cio' che c'e' davvero dietro invece che a una quota fissa
 }
 
 /* ========================================
