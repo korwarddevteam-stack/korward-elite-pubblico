@@ -20,3 +20,5 @@
 - Verdi su a8605927: maxischermo-458 intero, tunnel-485, pullman-1315, pullman-1401, tifo-1730, derby-1736, memoria-938 (347 MB alla terza partita,
   limite 400). `fumo-1733` verde dopo la correzione. Derby, europea e Nazionale non rifatti dopo la correzione (stesso ramo del big).
 - `parata-843` e' rosso anche prima di questi giri. Sentinelle lasciate al treno.
+- Memoria, confronto con la base 2e7f9863 (una misura per braccio): alla prima partita 257 MB contro 272, alla seconda 472 contro 477, alla terza
+  347 contro 331. Le differenze vanno nei due versi (da -15 a +16 MB): nessun aumento chiaro, sotto il limite di 400. Oggetti e texture uguali.
