@@ -94789,6 +94789,7 @@ const getThisWeekMatchday=()=>{
               const _g218=!(typeof window!=='undefined'&&window.__CPM_NO_G218);
               const _ecCol=_g218?({UCL:TH.txBlue,UEL:TH.txAmber,UECL:TH.txPurple}[_ec]||TH.txBlue):({UCL:"#1e40af",UEL:"#b45309",UECL:"#5b21b6"}[_ec]||"#1e40af");
               const _ecSf={UCL:TH.bgBlue,UEL:TH.bgAmber,UECL:TH.bgPurple}[_ec]||TH.bgBlue;
+              const _g1930=!(typeof window!=="undefined"&&window.__CPM_NO_G1930);
               const _ecBg={UCL:"linear-gradient(135deg,#1e3a8a,#2563eb)",UEL:_g218?"linear-gradient(135deg,#9a3412,#c2410c)":"linear-gradient(135deg,#9a3412,#f97316)",UECL:"linear-gradient(135deg,#4c1d95,#7c3aed)"}[_ec]||"linear-gradient(135deg,#1e3a8a,#2563eb)";
               const _ecBorder={UCL:"#bfdbfe",UEL:"#fde68a",UECL:"#ddd6fe"}[_ec]||"#bfdbfe";
               const gr=eu.groupResults||[];const koR=eu.koResults||[];const groupOpps=eu.groupOpponents||[];
@@ -94815,12 +94816,12 @@ const getThisWeekMatchday=()=>{
               return(
                 <Card style={{padding:0,border:"1px solid "+_ecBorder,overflow:"hidden"}}>
                   {/* Banner header */}
-                  <div style={{background:_ecBg,padding:"7px 12px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-                    <div>
+                  <div style={{background:_ecBg,padding:"7px 12px",display:"flex",alignItems:"center",justifyContent:"space-between",...(_g1930?{gap:SP.sm}:{})}}>{/* [giro 1930 · PO-2157] Coppe a 360x640 col testo grande: il nome della coppa europea andava a capo e la pillola «Girone · 0/6» si spezzava su due righe col fondo a pezzi. Pillola su una riga e mai stretta, il nome va a capo da solo. Rosso __CPM_NO_G1930 */}
+                    <div style={_g1930?{minWidth:0,flex:"1 1 auto"}:undefined}>
                       <div style={{fontSize:FS.caption,fontWeight:900,color:"#fff",letterSpacing:1.5}}>{_ecE} {_ecFull}</div>
                       <div style={{fontSize:FS.caption,color:_g218?"#fff":"rgba(255,255,255,0.7)",marginTop:1}}>Stagione {player.season||1}</div>
                     </div>
-                    <div>
+                    <div data-cpm="pillola1930" style={_g1930?{flexShrink:0,whiteSpace:"nowrap"}:undefined}>
                       {eu.champion&&<span style={{fontSize:FS.caption,fontWeight:800,color:"#fff",background:"rgba(255,255,255,0.25)",padding:"3px 10px",borderRadius:RAD.xl}}>🏆 CAMPIONE!</span>}
                       {eu.phase==="eliminated"&&<span style={{fontSize:FS.caption,color:"#fca5a5",background:"rgba(0,0,0,0.3)",padding:"3px 10px",borderRadius:RAD.xl,fontWeight:700}}>❌ Eliminato</span>}
                       {!eu.champion&&eu.phase==="group"&&<span style={{fontSize:FS.caption,color:_g218?"#fff":"rgba(255,255,255,0.9)",background:_g218?"rgba(0,0,0,0.3)":"rgba(255,255,255,0.2)",padding:"3px 10px",borderRadius:RAD.xl,fontWeight:700}}>Girone · {gr.length}/{groupOpps.length*2}</span>}
