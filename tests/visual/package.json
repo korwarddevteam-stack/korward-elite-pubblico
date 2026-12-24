@@ -1562,7 +1562,7 @@
     "applauso-1582": "node applauso-1582.mjs && FL=__CPM_NO_G1582 node applauso-1582.mjs",
     "cielo-1583": "node cielo-1583.mjs && FL=__CPM_NO_G1583 node cielo-1583.mjs",
     "alza-1584": "NS=6 FL=__CPM_NO_G1711 node alza-1584.mjs && NS=4 FL=__CPM_NO_G1711,__CPM_NO_G1584 node alza-1584.mjs",
-    "maglie-1585": "node maglie-1585.mjs && FL=__CPM_NO_G1585 node maglie-1585.mjs",
+    "maglie-1585": "node maglie-1585.mjs && FL=__CPM_NO_G1585,__CPM_NO_G1742 node maglie-1585.mjs",
     "stoffa-1741": "node stoffa-1741.mjs && FL=__CPM_NO_G1741 node stoffa-1741.mjs",
     "pelle-1740": "node pelle-1740.mjs && FL=__CPM_NO_G1740 node pelle-1740.mjs",
     "orlo-1586": "node orlo-1586.mjs && FL=__CPM_NO_G1586 node orlo-1586.mjs",
@@ -1690,7 +1690,9 @@
     "applauso-1618": "node applauso-1618.mjs",
     "gala-1619": "node gala-1619.mjs",
     "seduto-1623": "node seduto-1623.mjs",
-    "seduto-1710": "node seduto-1710.mjs"
+    "seduto-1710": "node seduto-1710.mjs",
+    "pallone-1743": "node pallone-1743.mjs && FL=__CPM_NO_G1743 node pallone-1743.mjs",
+    "scritte-1742": "node scritte-1742.mjs && FL=__CPM_NO_G1742 node scritte-1742.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
