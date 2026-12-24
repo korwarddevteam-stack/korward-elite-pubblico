@@ -19073,6 +19073,23 @@ function _piede1744(g){if(typeof window!=='undefined'&&window.__CPM_NO_G1744)ret
     for(const t of c.tracks){const m=/(?:^|[/.])(foot_[lr])\.quaternion$/.exec(t.name);if(!m)continue;d.fromArray(_PIEDE1744[m[1]]).normalize();
       const v=t.values.slice();for(let i=0;i<v.length;i+=4)q.fromArray(v,i).multiply(d).normalize().toArray(v,i);t.values=v;n++;}}
   return n;}
+/* [giro 1990 · PO-2217] RICERCHE VELOCI PER I RITOCCHI DEL CORPO, STESSO RISULTATO. Orlo (giro 1586) e colletto (giro 1817) guardavano, per ogni punto,
+   tutti i vertici e tutti i triangoli della maglia. Ora i vertici stanno in ordine d'altezza e i triangoli in caselle attorno all'asse (2 mm d'altezza
+   per 7,5 gradi): si guardano solo quelli che possono contare. Pesi e posizioni escono identici bit per bit. Rosso __CPM_NO_G1990 = ricerca intera.
+   _vicino1990(coordinate, indici): il vertice piu' vicino; a pari distanza vince l'indice piu' basso, come nella ricerca intera. */
+function _vicino1990(V,vs,lento){if(!lento)vs.sort((a,b)=>V[3*a+1]-V[3*b+1]||a-b);
+  return (x,y,z)=>{let best=-1,bd=1e9;const prova=j=>{const a=V[3*j]-x,b=V[3*j+1]-y,c=V[3*j+2]-z,e=a*a+b*b+c*c;if(e<bd||(e===bd&&j<best)){bd=e;best=j;}};
+    if(lento){for(const j of vs)prova(j);return best;}
+    let lo=0,hi=vs.length;while(lo<hi){const m=(lo+hi)>>1;if(V[3*vs[m]+1]<y)lo=m+1;else hi=m;}
+    let su=lo,giu=lo-1;for(;;){const ds=su<vs.length?V[3*vs[su]+1]-y:1e9,dg=giu>=0?y-V[3*vs[giu]+1]:1e9,d=Math.min(ds,dg);if(d>1e8||d*d>bd)return best;prova(ds<=dg?vs[su++]:vs[giu--]);}};}
+/* _spicchi1990(asse, quote): `metti` mette un triangolo in tutte le caselle che tocca, con uno spicchio di margine per lato (largo o vicino all'asse: in
+   tutti gli spicchi); `prendi` rende quelli che un raggio orizzontale uscito dall'asse puo' incontrare. Oltre le quote ci si ferma alla casella di bordo. */
+function _spicchi1990(cx,cz,y0,y1){const PF=0.002,E=1e-5,NS=48,NF=Math.ceil((y1-y0)/PF)+1,C=new Map(),fa=y=>Math.max(0,Math.min(NF-1,Math.floor((y-y0)/PF))),sp=(x,z)=>Math.floor((Math.atan2(z,x)/(2*Math.PI)+0.5)*NS)%NS,vuoto=[];
+  return {metti(t,ax,ay,az,bx,by,bz,dx,dy,dz){const a=fa(Math.min(ay,by,dy)-E),b=fa(Math.max(ay,by,dy)+E),s0=sp(ax-cx,az-cz),d1=(sp(bx-cx,bz-cz)-s0+NS*1.5)%NS-NS/2,d2=(sp(dx-cx,dz-cz)-s0+NS*1.5)%NS-NS/2,m0=Math.min(0,d1,d2)-1,m1=Math.max(0,d1,d2)+1,giro=m1-m0>NS/4;
+      for(let k=a;k<=b;k++)for(let q=giro?0:m0;q<=(giro?NS-1:m1);q++){const c=k*NS+(giro?q:(s0+q+NS)%NS),l=C.get(c);if(l)l.push(t);else C.set(c,[t]);}},
+    prendi(ux,uz,y){return C.get(fa(y)*NS+sp(ux,uz))||vuoto;}};}
+/* testimone (solo col banco): tempo e impronta di cio' che un ritocco ha scritto */
+function _impronta1990(nome,t0,A){const ms=performance.now()-t0;let h=2166136261;for(const q of A)for(let i=0;i<q.count;i++)for(const v of[q.getX(i),q.getY(i),q.getZ(i),q.itemSize>3?q.getW(i):0])h=Math.imul(h^Math.round(v*1e7),16777619)>>>0;(window.__CPM_G1990L=window.__CPM_G1990L||[]).push({nome,ms,h,punti:A[0].count});}
 /* [giro 1586 · PO-1813 «macchie bianche sulle maglie» nella premiazione] MISURATO (premiazione forzata, corpi accesi, camera davanti al
    corpo): le punte bianche che salgono dall'orlo della maglia sono i PANTALONCINI che passano davanti (nascosti i pantaloncini, l'orlo e'
    dritto). Da fermi (posa del file) i pantaloncini stanno dentro la maglia (lod0 0 vertici fuori, lod1/lod2 4 fino a 1 cm), ma i due
@@ -19089,18 +19106,19 @@ function _orlo1586(scene){try{if(!scene||(typeof window!=='undefined'&&window.__
     /* le misure (metri del file) valgono nello spazio del corpo: maglia e pantaloncini devono avere la stessa matrice (nel file la scena e' in centesimi) */
     if(!S.matrixWorld.elements.every((e,i)=>Math.abs(e-P.matrixWorld.elements[i])<1e-6))continue;
     const mapB=S.skeleton.bones.map(b=>{const j=P.skeleton.bones.findIndex(x=>x===b||x.name===b.name);return j;});if(mapB.some(j=>j<0))continue;
-    const gs=S.geometry,SP=gs.attributes.position,SI=gs.attributes.skinIndex,SW=gs.attributes.skinWeight,n=SP.count,W=new Float32Array(n*3);const T3=gs.index?gs.index.array:Uint32Array.from({length:n},(_,i)=>i);
+    const gs=S.geometry,SP=gs.attributes.position,SI=gs.attributes.skinIndex,SW=gs.attributes.skinWeight,n=SP.count,W=new Float32Array(n*3),_lento=typeof window!=='undefined'&&window.__CPM_NO_G1990,_t0=performance.now();const T3=gs.index?gs.index.array:Uint32Array.from({length:n},(_,i)=>i);
     for(let i=0;i<n;i++){v.fromBufferAttribute(SP,i);W[3*i]=v.x;W[3*i+1]=v.y;W[3*i+2]=v.z;}
     let mny=1e9;for(let i=1;i<W.length;i+=3)if(W[i]<mny)mny=W[i];let cx=0,cz=0,cn=0;for(let i=0;i<W.length;i+=3)if(W[i+1]<mny+0.1){cx+=W[i];cz+=W[i+2];cn++;}if(!cn)continue;cx/=cn;cz/=cn;
     const NB=36,hem=new Float32Array(NB).fill(1e9),bi=(x,z)=>{const t=Math.atan2(x-cx,z-cz);return Math.max(0,Math.min(NB-1,Math.floor((t+Math.PI)/(2*Math.PI)*NB)));};
     for(let i=0;i<W.length;i+=3){const k=bi(W[i],W[i+2]);if(W[i+1]<hem[k])hem[k]=W[i+1];}
     const PP=gp.attributes.position,PI_=gp.attributes.skinIndex,PW=gp.attributes.skinWeight;if(!PI_||!PW||!SI||!SW)continue;gp.userData.orlo1586=1;
+    const vicino=_vicino1990(W,Array.from({length:n},(_,i)=>i),_lento),tutti=_lento?Array.from({length:T3.length/3},(_,i)=>3*i):null;let cas=null;/* giro 1990 */
+    if(!_lento){let y0=1e9,y1=-1e9;for(let i=0;i<PP.count;i++){const y=PP.getY(i);y0=Math.min(y0,y);y1=Math.max(y1,y);}cas=_spicchi1990(cx,cz,y0,y1);for(let q=0;q<T3.length;q+=3){const a=3*T3[q],b=3*T3[q+1],c=3*T3[q+2];if(Math.max(W[a+1],W[b+1],W[c+1])>y0-0.001&&Math.min(W[a+1],W[b+1],W[c+1])<y1+0.001)cas.metti(q,W[a],W[a+1],W[a+2],W[b],W[b+1],W[b+2],W[c],W[c+1],W[c+2]);}}
     for(let i=0;i<PP.count;i++){v.fromBufferAttribute(PP,i);const k=bi(v.x,v.z),h=Math.min(hem[k],hem[(k+1)%NB],hem[(k+NB-1)%NB]);if(v.y<h-0.003)continue;
-      const r=Math.hypot(v.x-cx,v.z-cz);let best=-1,bd=1e9,rin=1e9;
-      for(let j=0;j<n;j++){const dx=W[3*j]-v.x,dy=W[3*j+1]-v.y,dz=W[3*j+2]-v.z,d=dx*dx+dy*dy+dz*dz;if(d<bd){bd=d;best=j;}}
+      const r=Math.hypot(v.x-cx,v.z-cz);let rin=1e9;const best=vicino(v.x,v.y,v.z);
       /* la maglia piu' vicina all'asse lungo la stessa direzione: raggio orizzontale dall'asse del busto, contro i triangoli della maglia
          (i vertici del corpo leggero sono radi: un vicinato di vertici sui fianchi restava vuoto) */
-      if(r>1e-4){const ux=(v.x-cx)/r,uz=(v.z-cz)/r;for(let q=0;q<T3.length;q+=3){const i0=3*T3[q],i1=3*T3[q+1],i2=3*T3[q+2];
+      if(r>1e-4){const ux=(v.x-cx)/r,uz=(v.z-cz)/r;for(const q of(cas?cas.prendi(ux,uz,v.y):tutti)){const i0=3*T3[q],i1=3*T3[q+1],i2=3*T3[q+2];
         const ex=W[i1]-W[i0],ey=W[i1+1]-W[i0+1],ez=W[i1+2]-W[i0+2],fx=W[i2]-W[i0],fy=W[i2+1]-W[i0+1],fz=W[i2+2]-W[i0+2];
         const px=0*fz-uz*fy,py=uz*fx-ux*fz,pz=ux*fy-0*fx,det=ex*px+ey*py+ez*pz;if(Math.abs(det)<1e-12)continue;const id=1/det;
         const sx=cx-W[i0],sy=v.y-W[i0+1],sz=cz-W[i0+2],uu=(sx*px+sy*py+sz*pz)*id;if(uu<0||uu>1)continue;
@@ -19108,7 +19126,7 @@ function _orlo1586(scene){try{if(!scene||(typeof window!=='undefined'&&window.__
       if(best<0)continue;PI_.setXYZW(i,mapB[SI.getX(best)],mapB[SI.getY(best)],mapB[SI.getZ(best)],mapB[SI.getW(best)]);PW.setXYZW(i,SW.getX(best),SW.getY(best),SW.getZ(best),SW.getW(best));
       if(rin<1e9&&r>rin-0.012&&v.y>=h&&r>1e-4){const f=Math.max(0.5,(rin-0.012)/r);v.x=cx+(v.x-cx)*f;v.z=cz+(v.z-cz)*f;PP.setXYZ(i,v.x,v.y,v.z);}
       mossi++;}
-    PP.needsUpdate=true;PI_.needsUpdate=true;PW.needsUpdate=true;try{gp.computeBoundingSphere();}catch(_eB){}}
+    PP.needsUpdate=true;PI_.needsUpdate=true;PW.needsUpdate=true;if(typeof window!=='undefined'&&window.__CPM_G1990W)_impronta1990('orlo',_t0,[PP,PI_,PW]);try{gp.computeBoundingSphere();}catch(_eB){}}
   try{if(typeof window!=='undefined')window.__CPM_ORLO1586=(window.__CPM_ORLO1586|0)+mossi;}catch(_eW){}return mossi;}catch(_e){try{window.__CPM_ORLO1586E=String(_e);}catch(_){}return 0;}}
 /* [giro 1740 · PO-1967, Antonio 24/12 «migliora tutti i dettagli 3D» (foto: buchi e macchie sulle maglie)] LA PELLE SOTTO I VESTITI NON SI
    DISEGNA. MISURATO da vicino (vicino-1740.mjs, partita e premiazione, corpi accesi): le chiazze di pelle su maniche, petto e pantaloncini
@@ -19326,22 +19344,24 @@ function _colletto1817(scene,cotta,suo){try{if(!scene||(typeof window!=='undefin
     if(!S||!S.matrixWorld.elements.every((e,i)=>Math.abs(e-P.matrixWorld.elements[i])<1e-6))continue;
     const mapB=S.skeleton.bones.map(b=>P.skeleton.bones.findIndex(x=>x===b||x.name===b.name));if(mapB.some(j=>j<0))continue;
     const gs=S.geometry,SP=gs.attributes.position,SI=gs.attributes.skinIndex,SW=gs.attributes.skinWeight,PP=gp.attributes.position,PI_=gp.attributes.skinIndex,PW=gp.attributes.skinWeight;if(!SI||!SW||!PI_||!PW)continue;
-    const n=SP.count,X=i=>SP.getX(i),Y=i=>SP.getY(i),Z=i=>SP.getZ(i),ix=gs.index?gs.index.array:null,nt=(ix?ix.length:n)/3,tr=[];
+    const n=SP.count,V=new Float64Array(3*n),_lento=typeof window!=='undefined'&&window.__CPM_NO_G1990,_t0=performance.now();for(let i=0;i<n;i++){V[3*i]=SP.getX(i);V[3*i+1]=SP.getY(i);V[3*i+2]=SP.getZ(i);}const X=i=>V[3*i],Y=i=>V[3*i+1],Z=i=>V[3*i+2],ix=gs.index?gs.index.array:null,nt=(ix?ix.length:n)/3,tr=[];
     let y0=1e9;for(let i=0;i<PP.count;i++)y0=Math.min(y0,PP.getY(i));/* il lembo piu' basso della testa */
     const alto=y0+0.2;for(let q=0;q<nt;q++){const a=ix?ix[3*q]:3*q,b=ix?ix[3*q+1]:3*q+1,c=ix?ix[3*q+2]:3*q+2;if(Math.max(Y(a),Y(b),Y(c))>y0-0.01)tr.push([X(a),Y(a),Z(a),X(b),Y(b),Z(b),X(c),Y(c),Z(c)]);}
     const vs=[];for(let i=0;i<n;i++)if(Y(i)>y0-0.05)vs.push(i);
     let cx=0,cz=0,cn=0;for(let i=0;i<PP.count;i++){const y=PP.getY(i);if(y>y0+0.13&&y<y0+0.17){cx+=PP.getX(i);cz+=PP.getZ(i);cn++;}}if(!cn||!vs.length)continue;cx/=cn;cz/=cn;
+    const cas=_lento?null:_spicchi1990(cx,cz,y0,alto+0.05),vicino=_vicino1990(V,vs,_lento);if(cas)for(const t of tr)cas.metti(t,...t);
     /* distanza dall'asse della maglia piu' interna lungo (ux,uz) alla quota y */
-    const raggio=(ux,uz,y)=>{let m=1e9;for(const t of tr){if((t[1]<y&&t[4]<y&&t[7]<y)||(t[1]>y&&t[4]>y&&t[7]>y))continue;const pt=[];for(let e=0;e<3;e++){const a=3*e,b=3*((e+1)%3);if((t[a+1]<y)!==(t[b+1]<y)){const k=(y-t[a+1])/(t[b+1]-t[a+1]);pt.push(t[a]+(t[b]-t[a])*k-cx,t[a+2]+(t[b+2]-t[a+2])*k-cz);}}
+    const raggio=(ux,uz,y)=>{let m=1e9;for(const t of(cas?cas.prendi(ux,uz,y):tr)){if((t[1]<y&&t[4]<y&&t[7]<y)||(t[1]>y&&t[4]>y&&t[7]>y))continue;const pt=[];for(let e=0;e<3;e++){const a=3*e,b=3*((e+1)%3);if((t[a+1]<y)!==(t[b+1]<y)){const k=(y-t[a+1])/(t[b+1]-t[a+1]);pt.push(t[a]+(t[b]-t[a])*k-cx,t[a+2]+(t[b+2]-t[a+2])*k-cz);}}
       if(pt.length<4)continue;const dx=pt[2]-pt[0],dz=pt[3]-pt[1],det=ux*dz-uz*dx;if(Math.abs(det)<1e-9)continue;const r=(pt[0]*dz-pt[1]*dx)/det,u=(pt[0]*uz-pt[1]*ux)/det;if(u>=-1e-4&&u<=1.0001&&r>0.02&&r<m)m=r;}return m;};
     gp.userData.colletto1817=1;
     for(let i=0;i<PP.count;i++){let x=PP.getX(i),y=PP.getY(i),z=PP.getZ(i);if(y>alto)continue;const r=Math.hypot(x-cx,z-cz);if(r<1e-4)continue;const ux=(x-cx)/r,uz=(z-cz)/r,r0=raggio(ux,uz,y);if(r0>1e8)continue;
       let d=0;for(const h of [0.01,0.02,0.03,0.04]){if(raggio(ux,uz,y+h)>1e8)break;d=h;}const k=Math.max(0,(d-0.005)/0.035);if(!(k>0))continue;
-      let best=-1,bd=1e9;for(const j of vs){const a=X(j)-x,b=Y(j)-y,c=Z(j)-z,e=a*a+b*b+c*c;if(e<bd){bd=e;best=j;}}if(best<0)continue;
+      const best=vicino(x,y,z);if(best<0)continue;
       const W=new Map(),ag=(o,w)=>{if(w>0)W.set(o,(W.get(o)||0)+w);};for(const g of ['getX','getY','getZ','getW']){ag(PI_[g](i),PW[g](i)*(1-k));ag(mapB[SI[g](best)],SW[g](best)*k);}
       const L=[...W].sort((a,b)=>b[1]-a[1]).slice(0,4);while(L.length<4)L.push([0,0]);const t=L.reduce((a,b)=>a+b[1],0)||1;PI_.setXYZW(i,L[0][0],L[1][0],L[2][0],L[3][0]);PW.setXYZW(i,L[0][1]/t,L[1][1]/t,L[2][1]/t,L[3][1]/t);
       const lim=r0-0.014*k;if(r>lim){const f=Math.max(0.6,lim/r);PP.setXYZ(i,cx+(x-cx)*f,y,cz+(z-cz)*f);}mossi++;}
-    PP.needsUpdate=true;PI_.needsUpdate=true;PW.needsUpdate=true;}
+    PP.needsUpdate=true;PI_.needsUpdate=true;PW.needsUpdate=true;
+    if(typeof window!=='undefined'&&window.__CPM_G1990W)_impronta1990('colletto',_t0,[PP,PI_,PW]);}
   try{window.__CPM_COL1817=(window.__CPM_COL1817|0)+mossi;}catch(_eW){}return mossi;}catch(_e){try{window.__CPM_COL1817E=String(_e);}catch(_){}return 0;}}
 function loadGLB(url){
   // [7.8.1 collaudo PO «mai burattini»] NON cachare i FALLIMENTI: prima un errore transitorio (rete mobile
@@ -22830,6 +22850,9 @@ const _PAT1742={solid:0,stripes:1,stripesw:2,hoops:3,halves:4,vband:5,sleeves:6,
 /* [giro 1836 / PO-2063] IL POLSINO A CUNEO: era tagliato ad angolo retto col braccio, ma l'orlo della manica e' un piano inclinato (misurato sui tre livelli: errore 1,1 mm), quindi la fascia era larga 34 mm
    sopra e 9 sotto. Ora e' parallela all'orlo, 21 mm. Rosso __CPM_NO_G1836 */
 const _POLS1836=ax=>typeof window!=='undefined'&&window.__CPM_NO_G1836?`0.86*${ax}-0.51*c.y+0.394`:`0.9406*${ax}-0.3741*c.y+0.121*c.z+0.1875`;
+/* [giro 1843 / PO-2070 «migliora tutti i dettagli 3D»] L'ATTACCATURA DELLA MANICA A SPIGOLI: era un taglio dritto a 21,3 cm dal centro, gia' sul braccio, dove i triangoli sono pochi e la stoffa si piega di piu': da
+   vicino diventava una spezzata, con uno sperone all'ascella. Ora e' il giro manica vero, obliquo: 18 cm dal centro sulla spalla, 21,6 sotto, dove rientra nella piega dell'ascella. Rosso __CPM_NO_G1843 */
+const _GIRO1843=()=>typeof window!=='undefined'&&window.__CPM_NO_G1843?'(ax-0.213)':'(ax-0.216+0.036*smoothstep(1.310,1.440,c.y))';
 const _NO1835=typeof window!=='undefined'&&!!window.__CPM_NO_G1835;
 const _MOTIVO1742=`uniform int pat1742;uniform vec3 k1742[4];uniform vec4 g1742;uniform vec4 h1742;uniform vec3 tp1742[48];
 float seg1835(vec3 p,vec3 a,vec3 b){vec3 d=b-a,q=p-a;return length(q-d*clamp(dot(q,d)/max(dot(d,d),1e-9),0.0,1.0));}
@@ -22839,7 +22862,7 @@ vec3 motivo1742(vec3 c){float px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.7,X
  if(pat1742>0&&pat1742<4){float P=pat1742==2?PI/8.0:PI/5.0,v=pat1742==3?hy/(0.62*R):th/P,hw=pat1742==2?0.1:0.25,ce=pat1742==1?0.75:(pat1742==3?0.25:0.0),d=fract(v)-ce;d-=floor(d+0.5);k=mix(A,B,COP((hw-abs(d))*(pat1742==3?0.62*R:P*R)));}
  else if(pat1742==4)k=mix(A,B,COP(X));
  else if(pat1742==5)k=br?B:mix(B,A,COP((0.42-ab)*R));
- else if(pat1742==6)k=mix(A,B,COP(ax-0.213));
+ else if(pat1742==6)k=mix(A,B,COP(${_GIRO1843()}));
  else if(pat1742==7){if(!br){float t=at>PI*0.5?sign(th)*PI-th:th;k=mix(A,B,COP((0.36-abs(t-PI*0.5*(-0.4615+1.0769*fr)))*R*0.8));}}
  else if(pat1742==8){if(!br){float dy=abs(fr-0.5)*H;k=mix(k,vec3(0.0056),COP(0.10*H-dy));k=mix(k,vec3(0.905),COP(0.072*H-dy));k=mix(k,B,COP(0.035*H-dy));}}
  if(!br&&length(vec2(X,c.z+0.03))<${_NO1835?'0.108':'0.16'}&&h1742.w>0.5){float q=(th+PI)/(2.0*PI)*48.0-0.5,f=floor(q);int i=int(mod(f,48.0)),j=int(mod(f+1.0,48.0));
@@ -22980,12 +23003,27 @@ void arb1790(inout vec3 d,vec3 c,vec3 d0){if(c.z<0.0||abs(c.x)>0.20)return;float
 /* lo scarpino ha il suo colore: la pelle bianca del disegno, sotto il collo della scarpa (_COLLO1745), si tinge tenendo luci e cuciture. t = [tomaia, tallone, suola] in #rrggbb
    [giro 1791 / PO-2018] il baffo dorato del modello sul fianco ricordava un marchio vero: prende il colore della tomaia. Al suo posto un disegno nostro: tallone di un altro colore, tagliato di sbieco,
    con un filetto. c.z: -0,155 il calcagno, +0,12 la punta (posa di partenza) */
+/* [giro 1842 / PO-2069 «migliora tutti i dettagli 3D»] LO SCARPINO NON AVEVA LACCI. Da vicino era un calzino colorato: niente linguetta ne' lacci, chiazze scure del vecchio disegno sulla tomaia e il bordo in alto a
+   gobbe (seguiva la scollatura del modello, 36 quote a occhio). Ora: linguetta del secondo colore, sei giri di lacci coi loro occhielli e la cucitura attorno, chiazze attenuate, e in alto un collo imbottito dal
+   bordo regolare (_COLLO1842, sempre 0-13 mm sopra quello del modello). Solo colore, sulla posa di partenza: nessun triangolo, nessuna trama, nessun programma in piu'. Rosso __CPM_NO_G1842 */
+const _g1842=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1842);
+const _COLLO1842=Array.from({length:36},(_,i)=>{const t=-Math.PI+(i+0.5)/18*Math.PI;return 0.0913+0.00825*Math.cos(t)+0.0112*Math.cos(2*t);});
+const _LACCI1842=`void lacci1842(inout vec3 d){vec3 c=vC1790;if(c.y<0.040||c.y>0.125||c.z<-0.034||c.z>0.066)return;float px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.6,x=abs(c.x)-0.132,ax=abs(x),v=(0.060-c.z)/0.090;
+ #define CL(F) clamp(0.5+(F)/px,0.0,1.0)
+ float w=0.0105+0.0065*clamp(v,0.0,1.0),in0=min(w-ax,0.060-c.z),l=dot(s1790[0],vec3(0.21,0.72,0.07));vec3 lac=l>0.45?s1790[1]*0.9:vec3(0.86);
+ d*=1.0-0.45*CL(0.0008-abs(in0+0.0045))*CL(0.066-c.z);d=mix(d,mix(s1790[0]*0.55,s1790[1],0.35),CL(in0));
+ float r=(c.z+0.030)/0.0145,i=floor(r+0.5);if(i>=0.0&&i<6.0){float q=(r-i)*0.0145+x*0.16*(mod(i,2.0)*2.0-1.0),e=w+0.0050-ax;d*=1.0-0.45*CL(0.0036-abs(q-0.0010))*CL(e);d=mix(d,lac*(1.0-0.30*smoothstep(0.0004,0.0024,abs(q))),CL(0.0024-abs(q))*CL(e));
+  d=mix(d,s1790[0]*0.25,CL(0.0017-length(vec2(ax-w-0.0050,q))));}}
+`;
 const _SCARPA1790=`uniform vec3 s1790[3];uniform float c1790[36];varying vec3 vC1790;
 void scarpa1790(inout vec3 d){vec3 c=vC1790;if(c.y>0.125)return;float th=atan(abs(c.x)-0.13,c.z+0.087-(c.y-0.12)*0.125),f=mod((th+PI)/(2.0*PI)*36.0-0.5+36.0,36.0),i=floor(f);
  float K=mix(c1790[int(i)],c1790[int(mod(i+1.0,36.0))],f-i),px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.7,a=clamp(0.5+(K+0.0008-c.y)/px,0.0,1.0);if(a<=0.0)return;
  float mx=max(d.r,max(d.g,d.b)),mn=min(d.r,min(d.g,d.b)),fr=smoothstep(0.10,0.26,(mx-mn)/max(mx,1e-4))*step(d.b,d.r),z=c.z+0.55*(c.y-0.05)+0.082;
  vec3 t=mix(s1790[0],s1790[2],clamp(0.5+(0.021-c.y)/max(px,0.0012),0.0,1.0));float suo=step(0.021,c.y);t=mix(t,s1790[1],suo*max(clamp(0.5-z/px,0.0,1.0),clamp(0.5+(0.0016-abs(z-0.0075))/px,0.0,1.0)));d=mix(d,t*mix(min(1.1,mx*1.12),1.0,fr),a);}
 `;
+/* chiazze attenuate e collo imbottito: 13 mm sotto il bordo il colore non viene dalla trama (sopra la scollatura del modello c'e' gia' il calzettone) */
+const _SCARPA1842=_SCARPA1790.replace('d=mix(d,t*mix(min(1.1,mx*1.12),1.0,fr),a);','float co=smoothstep(0.0150,0.0125,K-c.y);d=mix(d,mix(t*mix(mix(0.93,min(1.1,mx*1.12),0.45),1.0,fr),t*(0.62+0.30*sin(clamp((K-c.y)/0.0130,0.0,1.0)*3.1416)),co),a);');
+
 /* [giro 1794 / PO-2021 «migliora tutti i dettagli 3D»] LA SUOLA. Vista da sotto (scivolate, tiri, palleggio dello spot) era una lastra nera, o sporca della trama. Ora e' una suola da calcio: piastra del
    terzo colore dello scarpino, bordo scuro, nervatura nell'arco, undici tacchetti con la loro ombra. Solo colore, sulla posa di partenza (metri): nessun triangolo e nessuna trama. Rosso __CPM_NO_G1794 */
 const _SUOLA1794=`void suola1794(inout vec3 d){vec3 c=vC1790;if(c.y>0.022)return;vec3 n=cross(dFdx(c),dFdy(c));if(abs(n.y)<0.40*length(n))return;vec2 p=vec2(abs(c.x)-0.135,c.z);float px=max(length(dFdx(p))+length(dFdy(p)),1e-5)*0.6;
@@ -22996,9 +23034,9 @@ const _SUOLA1794=`void suola1794(inout vec3 d){vec3 c=vC1790;if(c.y>0.022)return
   b=mix(b,mix(s1790[1],vec3(0.5),0.18)*(1.0+45.0*clamp(-e.x+e.y,-0.008,0.008)),clamp(0.5+(0.0088-r)/px,0.0,1.0));b*=1.0-0.30*clamp(0.5+(0.0007-abs(r-0.0052))/px,0.0,1.0);}
  d=b;}
 `;
-function _iniettaScarpa1790(sh,t,lineare){sh.uniforms.s1790={value:t.map(h=>{const k=new THREE.Color(h);return lineare?k.convertSRGBToLinear():k;})};sh.uniforms.c1790={value:_COLLO1745};
+function _iniettaScarpa1790(sh,t,lineare){sh.uniforms.s1790={value:t.map(h=>{const k=new THREE.Color(h);return lineare?k.convertSRGBToLinear():k;})};sh.uniforms.c1790={value:_g1842()?_COLLO1842:_COLLO1745};
   sh.vertexShader='varying vec3 vC1790;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvC1790=position;');
-  const su=!(typeof window!=='undefined'&&window.__CPM_NO_G1794);sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+_SCARPA1790+(su?_SUOLA1794:'')).replace('#include <color_fragment>','#include <color_fragment>\nscarpa1790(diffuseColor.rgb);'+(su?'suola1794(diffuseColor.rgb);':''));}
+  const su=!(typeof window!=='undefined'&&window.__CPM_NO_G1794);sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+(_g1842()?_SCARPA1842+_LACCI1842:_SCARPA1790)+(su?_SUOLA1794:'')).replace('#include <color_fragment>','#include <color_fragment>\nscarpa1790(diffuseColor.rgb);'+(_g1842()?'lacci1842(diffuseColor.rgb);':'')+(su?'suola1794(diffuseColor.rgb);':''));}
 function _scarpa1790(m,t){m.userData=Object.assign({},m.userData,{scarpa1790:t});const f=sh=>_iniettaScarpa1790(sh,t,!!(m.map&&m.map.encoding===THREE.sRGBEncoding));f._g1741=true;m.onBeforeCompile=f;m.customProgramCacheKey=()=>'scarpa1790';
   m.extensions=Object.assign({},m.extensions,{derivatives:true});m.needsUpdate=true;return m;}
 /* [giro 1791 / PO-2018 «migliora tutti i dettagli 3D»] SCARPINI DIVERSI. Tutti avevano lo stesso scarpino bianco. Il colore dipende solo dal numero di maglia: lo stesso giocatore ha gli stessi scarpini in partita,
@@ -23026,7 +23064,7 @@ function _stoffa1741(m,tipo,scr){if(!m||(typeof window!=='undefined'&&window.__C
 	${mg?`float die=step(c.z,mix(-0.015,-0.05,smoothstep(1.3,1.45,c.y)));vec2 uv7=vec2((clamp(c.x,-0.397,0.397)+0.4)/0.8*0.5+0.5*die,clamp((1.54-c.y)/0.66,0.006,0.994)*0.6640625);`
       :`float die=step(c.z,-0.02);vec2 uv7=vec2((clamp(c.x,-0.228,0.228)+0.23)/0.46*0.5+0.5*die,0.671875+clamp((0.99-c.y)/0.43,0.012,0.988)*0.328125);`}
 	vec3 T=texture2D(t1741,uv7).rgb;vec2 g=(T.rg-0.498)*2.0*${_PEND1741.toFixed(2)};
-	${mg?`float br=0.86*ax-0.51*c.y;float cu=max(riga1741(ax-0.213,0.0011),step(0.213,ax)*riga1741(${_POLS1836('ax')},0.0009));`
+	${mg?`float br=0.86*ax-0.51*c.y;float cu=max(riga1741(${_GIRO1843()},0.0011),step(0.213,ax)*riga1741(${_POLS1836('ax')},0.0009));`
       :`float cu=max(riga1741(c.y-0.592,0.0010),riga1741(c.z+0.02,0.0011)*step(0.12,ax));`}
 	${scr&&scr.motivo?'diffuseColor.rgb=motivo1742(c)*diffuse;':''}
 	${scr&&scr.fascia?'if(fr1799)fascia1748(diffuseColor.rgb,c);':''}
