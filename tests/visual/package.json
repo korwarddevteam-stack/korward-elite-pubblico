@@ -1552,6 +1552,7 @@
     "collo-1795": "node collo-1795.mjs",
     "occhi-1796": "node occhi-1796.mjs",
     "palloni-1797": "node palloni-1797.mjs",
+    "capelli-1798": "node capelli-1798.mjs",
     "guanti-1792": "node guanti-1792.mjs && FL=__CPM_NO_G1792 node guanti-1792.mjs",
     "lod-testa-1749": "node lod-testa-1749.mjs && CPM_ROSSO=1 node lod-testa-1749.mjs",
     "pelle-1740": "node pelle-1740.mjs && FL=__CPM_NO_G1740 node pelle-1740.mjs",
