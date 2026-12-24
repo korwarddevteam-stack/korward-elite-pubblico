@@ -32,6 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 24/12 | 7.999.679 giri 1767, 1798, 1803, 1815-1820, 1825-1830: rincorsa nei rigori, capelli, camera dopo giocata sbagliata, scambio di maglia e firma, racconti di carriera (colletto-1817: il braccio rosso non separa dopo 1795) | sul ramo, gate completo in corso |
 | 24/12 | 7.999.678 giri 1686-1687, 1692, 1718-1719, 1722, 1782-1789, 1795-1797, 1802, 1810-1813: portiere e respinta, piedi a terra, autografi, racconti di carriera, collo, occhi e pallone di gara, camere dopo cross, premiazione (richiede i modelli asset fd71b9f) | sul ramo, gate completo in corso |
 | 24/12 | 7.999.677 giri 1691, 1766, 1775-1779, 1791-1794, 1800-1801: ombra del pallone, camere (punizioni compagno, interventi, assist), revisione scene fuori campo, scarpini, guanti, orli maglie | sul ramo, gate completo in corso |
 | 24/12 | 7.999.676 giri 1597-1599, 1628-1629, 1634-1635, 1675, 1684-1685, 1690, 1708-1709, 1716-1717, 1720-1721, 1749, 1758-1765, 1770-1774, 1790: contrasti in piedi, portiere in guardia, gol subito (camera e rete), punizioni (barriera, portiere), legno e rete, maglie senza buchi, scene fuori campo, arbitro | sul ramo, gate completo in corso |

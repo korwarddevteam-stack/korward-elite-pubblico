@@ -313,6 +313,21 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2038 | 24/12 | giro 1811: scambio di maglia: niente freccia sospesa | giro (treno 24/12) | FATTO — su main con la 7.999.678 (24/12) | — | — | — | RAPPORTO-giro1811.md |
 | PO-2039 | 24/12 | giro 1812: premiazione: montagne del fondale | giro (treno 24/12) | FATTO — su main con la 7.999.678 (24/12) | — | — | — | RAPPORTO-giro1812.md |
 | PO-2040 | 24/12 | giro 1813: premiazione e scambio di maglia: revisione | giro (treno 24/12) | FATTO — su main con la 7.999.678 (24/12) | — | — | — | RAPPORTO-giro1813.md |
+| PO-1994 | 24/12 | giro 1767: nella serie dei rigori chi tira prende la rincorsa e calcia davvero | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1767.md |
+| PO-2025 | 24/12 | giro 1798: capelli senza buchi color pelle (trame asset 5bd6459) | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1798.md |
+| PO-2030 | 24/12 | giro 1803: anche dopo una giocata sbagliata la camera scende davanti all'eroe | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1803.md |
+| PO-2042 | 24/12 | giro 1815: scambio di maglia: le braccia non girano più su se stesse | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1815.md |
+| PO-2043 | 24/12 | giro 1816: chi palleggia guarda il pallone | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1816.md |
+| PO-2044 | 24/12 | giro 1817: la pelle non buca la maglia sotto il colletto | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1817.md |
+| PO-2045 | 24/12 | giro 1818: nello scambio la maglia non resta distesa in aria | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1818.md |
+| PO-2046 | 24/12 | giro 1819: la penna della firma sta fra le dita | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1819.md |
+| PO-2047 | 24/12 | giro 1820: foto della firma: gambe composte, braccio lungo il fianco | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1820.md |
+| PO-2052 | 24/12 | giro 1825: campionato vinto sempre nel diario, promozione non ripetuta | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1825.md |
+| PO-2053 | 24/12 | giro 1826: duello col rivale del club lasciato senza nomi della rosa nuova | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1826.md |
+| PO-2054 | 24/12 | giro 1827: esito del girone di qualificazione nel diario | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1827.md |
+| PO-2055 | 24/12 | giro 1828: corsa al capocannoniere: Ancora dietro | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1828.md |
+| PO-2056 | 24/12 | giro 1829: progetto del club annunciato solo dopo 6 settimane | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1829.md |
+| PO-2057 | 24/12 | giro 1830: rivale diventato compagno: niente notizie e conteggi veri | giro (treno 24/12) | FATTO — su main con la 7.999.679 (24/12) | — | — | — | RAPPORTO-giro1830.md |
 
 ## Idee da riprendere (1)
 
