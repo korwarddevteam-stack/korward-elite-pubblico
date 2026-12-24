@@ -7,6 +7,7 @@
 import { startServer, launchBrowser, apriPartita780, sleep } from './lib/harness.mjs';
 const srv = await startServer(), b = await launchBrowser(); let ok = true; const no = t => { ok = false; console.log('  ✗ ' + t); };
 function misura() {
+  if (typeof window.__CPM_AV1029 !== 'function' || !window.__CPM_AV1029()) return []; /* fra due scene la vista si rimonta */
   const T = THREE, rr = window.__RR, s = window.__SC, vc = window.__CAM, L = 256, rt = new T.WebGLRenderTarget(L, L), out = [];
   const mom = f => { let n = 0, x = 0, y = 0, a = 0, c = 0, d = 0; for (let j = 0; j < L; j++) for (let i = 0; i < L; i++) if (f(i, j)) { n++; x += i; y += j; a += i * i; c += j * j; d += i * j; } x /= n; y /= n; return { n, xx: a / n - x * x, yy: c / n - y * y, xy: d / n - x * y }; };
   for (const a of window.__CPM_AV1029()) { if (!a || !a.root) continue; let o = null; a.root.updateMatrixWorld(true); a.root.traverse(m => { if (!m.isSkinnedMesh || !m.material || m.material.name !== 'HyperShirt' || !m.material.userData.stemma1838) return; for (let v = m; v; v = v.parent) if (!v.visible) return; if (m.geometry.attributes.position.count > 1500) o = m; }); if (!o) continue;
