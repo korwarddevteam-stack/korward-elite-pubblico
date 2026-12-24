@@ -1610,6 +1610,65 @@ function _mani1613(W,UL,UR,peso){UL.getWorldPosition(W.a);UR.getWorldPosition(W.
    spalla e il braccio quasi disteso la risposta passava da zero a tutto in un fotogramma (parata: gomito 10 -> 63 -> 10 gradi, omero 27 gradi).
    Rosso window.__CPM_NO_G1614. */
 function _g1614(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1614);}
+/* [giro 1875 · PO-2102, Antonio 24/12 «mi raccomando alla naturalezza dei gesti, in particolare delle braccia...sembrano sempre un po' storte»]
+   L'AVAMBRACCIO RUOTA CON LA MANO, IL GOMITO SI SPOSTA PER NON SPEZZARE IL POLSO. MISURATO in 9 scene (torsione della mano sull'asse
+   dell'avambraccio, rispetto alla posa di riposo): fino a 105 gradi, tutti sul polso, perche' l'osso di torsione dell'avambraccio
+   (lowerarm_twist_01, con pesi che salgono dal gomito al polso) non si muoveva MAI: la pelle si strizzava al polso e la mano pareva
+   avvitata. Uguale per l'omero e la manica (upperarm_twist_01). E molti polsi stavano piegati di 60-90 gradi, perche' la mano tiene la
+   rotazione della clip mentre il braccio e' stato rimirato su un corpo di proporzioni diverse.
+     · TORSIONE: l'osso dell'avambraccio prende l'80% della torsione della mano, quello dell'omero scarica il 60% del rollio verso la spalla;
+     · POLSO: oltre 45 gradi di piega la mano si riallinea all'avambraccio girando attorno alle NOCCHE, che restano dove sono (o attorno al punto in hand.userData.perno1875, scelto dalla scena; il palmo dell'applauso e la
+       presa non si spostano), e il braccio segue il polso;
+     · GOMITO: la mano resta dov'e' e com'e' (posizione e rotazione nel mondo: oggetti in mano, applausi e strette non cambiano); il gomito gira
+       attorno alla retta spalla-mano, al massimo di 55 gradi, dove il polso e' meno piegato e meno torto. Con calma (0,12 s), mai a scatti.
+   Vale per ogni corpo che passa da _spalle146, partita compresa. Rosso __CPM_NO_G1875 (tutto) · __CPM_NO_G1875G (solo gomito e polso). */
+const _g1875=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1875),_g1875g=()=>_g1875()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1875G);
+let _w1875=null;
+function _riposo1875(B){const h=B.hand_l;if(!h)return null;if(h.userData.r1875!==undefined)return h.userData.r1875;h.userData.r1875=null;
+  let r=h;while(r.parent)r=r.parent;let S=null;r.traverse(o=>{if(!S&&o.isSkinnedMesh&&o.skeleton&&o.skeleton.boneInverses.length===o.skeleton.bones.length&&o.skeleton.bones.indexOf(h)>=0)S=o.skeleton;});if(!S)return null;
+  const T=THREE,tr=n=>S.bones.find(b=>b.name===n)||null,loc=(a,b)=>{const i=S.bones.indexOf(a),j=S.bones.indexOf(b),p=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3();
+    new T.Matrix4().multiplyMatrices(S.boneInverses[i],new T.Matrix4().copy(S.boneInverses[j]).invert()).decompose(p,q,s);return {p,q:q.normalize()};};
+  const R={};for(const k of ['l','r']){const C=tr('clavicle_'+k),U=tr('upperarm_'+k),L=tr('lowerarm_'+k),H=tr('hand_'+k);if(!C||!U||!L||!H)return null;const LT=tr('lowerarm_twist_01_'+k),UT=tr('upperarm_twist_01_'+k),h1=loc(L,H),l1=loc(U,L),u1=loc(C,U);
+    R[k]={U,L,H,LT,UT,hI:h1.q.clone().invert(),aF:h1.p.clone().normalize(),aU:l1.p.clone().normalize(),uI:u1.q.clone().invert(),lt:LT?loc(L,LT).q:null,ut:UT?loc(U,UT).q:null,f:0,t:0};}
+  return h.userData.r1875=R;}
+/* torsione (gradi) di q attorno ad ax */
+function _tors1875(q,ax){let a=2*Math.atan2(q.x*ax.x+q.y*ax.y+q.z*ax.z,q.w)*57.29578;if(a>180)a-=360;else if(a<-180)a+=360;return a;}
+function _gomito1875(B){if(!_g1875g())return;const R=_riposo1875(B);if(!R)return;const T=THREE,W=_w1875||(_w1875={s:new T.Vector3(),e:new T.Vector3(),h:new T.Vector3(),d:new T.Vector3(),x:new T.Vector3(),o:new T.Vector3(),lw:new T.Quaternion(),hw:new T.Quaternion(),uw:new T.Quaternion(),pw:new T.Quaternion(),q:new T.Quaternion(),r:new T.Quaternion(),n:new T.Vector3()});
+  const ora=typeof performance!=='undefined'?performance.now():0;
+  for(const k of ['l','r']){const b=R[k];b.U.getWorldPosition(W.s);b.L.getWorldPosition(W.e);b.H.getWorldPosition(W.h);W.d.subVectors(W.h,W.s);const D=W.d.length();if(D<1e-5)continue;W.d.multiplyScalar(1/D);
+    W.o.subVectors(W.e,W.s);const hE=W.o.y,La=W.o.length(),lat=W.o.clone().addScaledVector(W.d,-W.o.dot(W.d)).length()/La;/* quanto il gomito sta fuori dalla retta: a braccio disteso girare non sposta niente */
+    _qW908(b.L,W.lw);_qW908(b.H,W.hw);W.lw.normalize();W.hw.normalize();
+    /* parte verso l'interno del corpo: penalizzata, il gomito non entra nel busto */
+    const X=B[k==='l'?'upperarm_r':'upperarm_l'];if(X)X.getWorldPosition(W.x).sub(W.s).normalize();else W.x.set(0,0,0);const in0=W.o.dot(W.x)/La;
+    const costo=(f)=>{W.q.setFromAxisAngle(W.d,f/57.29578);W.r.copy(W.q).multiply(W.lw).invert().multiply(W.hw).multiply(b.hI);W.n.copy(b.aF).applyQuaternion(W.r);const pi=W.n.angleTo(b.aF)*57.29578,to=Math.abs(_tors1875(W.r,b.aF));
+      W.n.copy(W.o).applyQuaternion(W.q);const su=Math.max(0,(W.n.y-hE)/La),den=Math.max(0,W.n.dot(W.x)/La-Math.max(in0,0));const a=Math.max(0,pi-30),t=Math.max(0,to-55);return a*a+0.5*t*t+0.3*f*f+2500*su*su+9000*den*den;};
+    let m=0,cm=costo(0);for(let f=-55;f<=55;f+=11){if(!f)continue;const c=costo(f);if(c<cm){cm=c;m=f;}}
+    for(let p=5.5;p>0.6;p/=2){for(const f of [m-p,m+p]){if(Math.abs(f)>55)continue;const c=costo(f);if(c<cm){cm=c;m=f;}}}
+    m*=Math.min(1,lat/0.12);const dt=(ora-b.t)/1000;b.t=ora;b.f=(dt>0.5||dt<0)?m:b.f+(m-b.f)*(1-Math.exp(-dt/0.12));if(Math.abs(b.f)<0.3)continue;
+    W.q.setFromAxisAngle(W.d,b.f/57.29578);_qW908(b.U,W.uw);_qW908(b.U.parent,W.pw);b.U.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.uw));_umw1334(b.U);
+    _qW908(b.H.parent,W.pw);b.H.quaternion.copy(W.pw.invert().multiply(W.hw));_umw1334(b.H);}}
+function _polso1875(B){if(!_g1875g())return;const R=_riposo1875(B);if(!R)return;const T=THREE,W=_w1875;if(!W)return;if(!W.k)Object.assign(W,{k:new T.Vector3(),f:new T.Vector3(),g:new T.Vector3(),a:new T.Vector3(),h2:new T.Vector3(),p:new T.Vector3(),v:new T.Vector3()});
+  const ora=typeof performance!=='undefined'?performance.now():0;
+  for(const k of ['l','r']){const b=R[k];if(b.N===undefined)b.N=b.H.children.find(c=>/^middle/.test(c.name))||null;if(b.N&&b.N1===undefined)b.N1=(b.N.children||[]).find(c=>/^middle_01/.test(c.name))||b.N;const pn=b.H.userData.perno1875;if(pn===0){b.p=0;continue;}/* 0 = la scena ha gia' disegnato la presa: non si tocca */const N1=pn?(b.H.getObjectByName(pn)||b.N1):b.N1;if(!N1)continue;
+    b.U.getWorldPosition(W.s);b.L.getWorldPosition(W.e);b.H.getWorldPosition(W.h);N1.getWorldPosition(W.k);_qW908(b.L,W.lw);_qW908(b.H,W.hw);W.lw.normalize();W.hw.normalize();
+    W.f.subVectors(W.h,W.e);const Lb=W.f.length(),La=W.o.subVectors(W.e,W.s).length();if(Lb<1e-5||La<1e-5)continue;W.f.multiplyScalar(1/Lb);
+    W.r.copy(W.hw).multiply(b.hI);W.g.copy(b.aF).applyQuaternion(W.r).normalize();/* dove punterebbe l'avambraccio se il polso fosse dritto */
+    const pi=W.g.angleTo(W.f)*57.29578,m=pi>45?Math.min(45,(pi-45)*0.8):0,dt=(ora-(b.tp||0))/1000;b.tp=ora;b.p=(b.p==null||dt>0.5||dt<0)?m:b.p+(m-b.p)*(1-Math.exp(-dt/0.12));if(b.p<0.5||pi<5)continue;
+    W.a.crossVectors(W.g,W.f);if(W.a.lengthSq()<1e-8)continue;W.a.normalize();W.q.setFromAxisAngle(W.a,Math.min(b.p,pi)/57.29578);
+    W.h2.subVectors(W.h,W.k).applyQuaternion(W.q).add(W.k);W.hw.premultiply(W.q);
+    /* due ossa verso il polso nuovo, nel piano del gomito di adesso */
+    W.d.subVectors(W.h2,W.s);let D=W.d.length();if(D<1e-5)continue;W.d.multiplyScalar(1/D);D=Math.max(Math.abs(La-Lb)+1e-4,Math.min((La+Lb)*0.999,D));
+    W.p.copy(W.o).addScaledVector(W.d,-W.o.dot(W.d));if(W.p.lengthSq()<1e-10)continue;W.p.normalize();const ca=Math.max(-1,Math.min(1,(La*La+D*D-Lb*Lb)/(2*La*D))),sa=Math.sqrt(1-ca*ca);
+    W.v.copy(W.d).multiplyScalar(ca*La).addScaledVector(W.p,sa*La).normalize();W.q.setFromUnitVectors(W.o.normalize(),W.v);_qW908(b.U,W.uw);_qW908(b.U.parent,W.pw);b.U.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.uw));_umw1334(b.U);
+    b.L.getWorldPosition(W.e);b.H.getWorldPosition(W.h);W.f.subVectors(W.h,W.e).normalize();W.v.copy(W.s).addScaledVector(W.d,D).sub(W.e).normalize();W.q.setFromUnitVectors(W.f,W.v);_qW908(b.L,W.lw);_qW908(b.L.parent,W.pw);b.L.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));_umw1334(b.L);
+    _qW908(b.H.parent,W.pw);b.H.quaternion.copy(W.pw.invert().multiply(W.hw));_umw1334(b.H);}}
+/* chi sistema le mani DOPO _spalle146 (penna, coppa, autografi) cambia la torsione: le scene la rifanno appena prima del disegno (da _antiZ1241). Riferimenti deboli: un corpo smontato non resta in memoria */
+const _vivi1875=[];
+function _ultima1875(){try{for(let i=0;i<_vivi1875.length;i++){const R=_vivi1875[i].deref();if(R){R.vivo=false;_torsione1875(null,R);R.vivo=false;}}}catch(_e){}_vivi1875.length=0;}
+function _torsione1875(B,R){if(!_g1875())return;R=R||_riposo1875(B);if(!R)return;if(B&&!R.vivo&&typeof WeakRef!=='undefined'){R.vivo=true;if(_vivi1875.length>80)_vivi1875.length=0;_vivi1875.push(R.wr||(R.wr=new WeakRef(R)));}const T=THREE,q=_torsione1875.q||(_torsione1875.q=new T.Quaternion()),z=(a,m)=>{const v=Math.abs(a);return Math.sign(a)*(v<=m?v:m*Math.max(0,(180-v)/(180-m)));};/* oltre il massimo torna a zero verso il mezzo giro: nessun salto */
+  for(const k of ['l','r']){const b=R[k];
+    if(b.LT){q.copy(b.H.quaternion).normalize().multiply(b.hI);const a=z(_tors1875(q,b.aF),130)*0.8;b.LT.quaternion.setFromAxisAngle(b.aF,a/57.29578).multiply(b.lt);}
+    if(b.UT){q.copy(b.uI).multiply(b.U.quaternion).normalize();const a=z(_tors1875(q,b.aU),90)*-0.6;b.UT.quaternion.setFromAxisAngle(b.aU,a/57.29578).multiply(b.ut);}}}
 function _spalle146(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_G146)return false;const FS=F||_SPALLE146;if(typeof window!=='undefined'&&window.__CPM_NO_G146B)return _spalle146a(B);
   let _fin=null,_gel=null;try{if(!B||typeof THREE==='undefined')return false;
   const CL=B.clavicle_l,CR=B.clavicle_r,UL=B.upperarm_l,UR=B.upperarm_r,TL=B.thigh_l,TR=B.thigh_r,NK=B.neck_01;if(!CL||!CR||!UL||!UR||!TL||!TR||!TL.parent||!NK)return false;
@@ -1666,6 +1725,7 @@ function _spalle146(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_G
     if(W.e2.lengthSq()>1e-10&&W.t.lengthSq()>1e-10){W.q.setFromUnitVectors(W.e2.normalize(),W.t.normalize());_qW908(F,W.lw);_qW908(F.parent,W.pw);F.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));_umw1334(F);}
     if(forza1613){F.getWorldPosition(W.el);Hd.getWorldPosition(W.hn);W.q.setFromUnitVectors(W.av0,W.hn.sub(W.el).normalize());W.lw.identity().slerp(W.q,0.7);W.hq[k].premultiply(W.lw);}/* [giro 1613] la mano accompagna l'avambraccio che scende: il polso non si spezza */
     _qW908(Hd.parent,W.pw);Hd.quaternion.copy(W.pw.invert().multiply(W.hq[k]));_umw1334(Hd);}
+  _gomito1875(B);_polso1875(B);_torsione1875(B);
   for(const U of [UL,UR]){const u=U.userData;if(u.f146b)u.p23o.copy(U.position);else u.p146bo.copy(U.position);}/* l'uscita la registra chi ha preso l'ingresso */
   for(const b of tutte){const u=b.userData;if(!u.q146bo)u.q146bo=new T.Quaternion();u.q146bo.copy(b.quaternion);}
   try{if(typeof window!=='undefined'&&window.__CPM_N146)window.__CPM_N146[mosso?1:0]++;}catch(_e3){}
