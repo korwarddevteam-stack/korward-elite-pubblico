@@ -21,5 +21,9 @@ Rosso `__CPM_NO_G2033`, guardiano `npm run palo-volo-2033`. Solo aspetto: esiti 
   gi15 «parata»: è una punizione che serve un compagno, e dal 1861 quell'esito non può uscire.
 - `portiere-252`, gol col portiere battuto (gi67): **qui c'è un'eccezione nuova.** Il tuffo in ritardo è voluto dal giro 2027 e lo giudica `battuto-2027`; la
   prova accetta la partenza fino a 0,45 s dopo il passaggio, solo se il gioco dichiara quel tuffo e la scena è un gol. Gli altri restano a 0,05 s.
+- `portiere-252`, braccio rosso: spento anche il giro 1680, che copriva il difetto vecchio su gi13@60,86.
 
-Non provato sul telefono.
+## Prove (24/12 sera, banco)
+Verdi: gate 191/191 (impronta 00001505), test:logic, save-compat, replay, mappa-unica, portiere-265, portiere-1200 (due bracci), portiere-252,
+portiere-223 (verde e rosso), palo-volo-2033 (4 tuffi su 4, rosso 0 su 4), portiere-calcio-1623, portiere-295, battuto-2027, tiro-addosso-2031.
+Non giocate: partita-vera, career-critical, design-system (nessun file toccato in quell'area). Non provato sul telefono.

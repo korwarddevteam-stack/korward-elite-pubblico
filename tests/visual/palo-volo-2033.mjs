@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /* GUARDIANO giro 2033 (PO-2260) — sul palo il portiere si tuffa anche se il pallone entra nella sua portata MENTRE vola.
-   Gioca portiere-223 (stesse misure, stesse soglie) su quattro tiri a giro sul palo (gi17, volo 1,4 s), col portiere messo all'armo a 6,3 u di lato
-   dal pallone (gancio __CPM_LAT295): al calcio e' ancora fuori portata (circa 5,2 u), ma camminando verso il suo punto ci arriva.
+   Gioca portiere-223 (stesse misure, stesse soglie) su quattro tiri a giro sul palo (gi17, volo 1,4 s), col portiere messo all'armo a 6,8 u di lato
+   dal pallone (gancio __CPM_LAT295): al calcio e' ancora fuori portata (circa 5,5 u), ma camminando verso il suo punto ci arriva.
      verde: si tuffa 4 volte su 4, nessun difetto di portiere-223;   rosso (__CPM_NO_G2033): non si tuffa almeno 3 volte su 4.
    Uso: node palo-volo-2033.mjs   (CPM_SOLO=verde|rosso)   ~2 min */
 import { spawnSync } from 'node:child_process';
-const SCENE = Array(4).fill('17:2:giro::' + (process.env.CPM_LAT || 6.3)).join(','), SOLO = process.env.CPM_SOLO || '';
+const SCENE = Array(4).fill('17:2:giro::' + (process.env.CPM_LAT || 6.8)).join(','), SOLO = process.env.CPM_SOLO || '';
 const gioca = (rosso) => {
   const env = { ...process.env, CPM_KINDS: 'post', CPM_SCENE: SCENE }; delete env.CPM_NO1623; delete env.CPM_NO2033; delete env.CPM_ROSSO; if (rosso) env.CPM_NO2033 = '1';
   const r = spawnSync(process.execPath, ['portiere-223.mjs'], { env, encoding: 'utf8', cwd: new URL('.', import.meta.url).pathname, maxBuffer: 1 << 26 });
