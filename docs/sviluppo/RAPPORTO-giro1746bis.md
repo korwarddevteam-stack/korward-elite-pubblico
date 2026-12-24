@@ -8,4 +8,6 @@
 
 **Guardiano** `npm run lod-testa-1749` (rosso `__CPM_NO_LOD1749`): spogliatoio 0 volti sbagliati su 2 (rosso 2 su 2), autografi 0 su 9 (rosso 9 su 9).
 
-**Non risolto:** `teste-470` resta rosso (144 prove fallite) anche con questa correzione. Non girati: gate, partita-vera, sentinelle.
+**teste-470:** era rosso (144 prove) dal giro 1740, non da prima come avevo scritto. Il suo banco carica solo il blocco TESTE470 di src/16 e li' `_collo1740` (src/11) non esiste: la testa non veniva montata. Difetto del banco, non del gioco; la chiamata ora controlla che la funzione ci sia. Verde 0 su tutte le figurine, bracci CPM_ROSSO e CPM_NO478 rossi come atteso.
+
+**Non girati:** gate, partita-vera, sentinelle.
