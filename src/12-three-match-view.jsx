@@ -19110,7 +19110,15 @@ sr.current._c1272v=true;
           if(_q.f>=0.25||(_gc&&_q.att>=0.2&&_v7>2)){let _hA=S6._hA1413;if(!_hA||_hA.proc!==hero)_hA=S6._hA1413=(glbAvatars||[]).find(a=>a&&a.proc===hero)||null;
             let _ps=hero.rotation.y;if(_hA){const _y=_yaw650(_hA);_ps=_y==null?_hA.root.rotation.y:_y;}if(_gc&&_v7>2)_ps=Math.atan2(_q.vx,_q.vz);/* [giro 1700] in corsa il davanti e' il verso della corsa */
             const _tc=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z),_df=(a)=>{let d=a-_tc;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d;};
-            const _a1=_ps+0.5,_a2=_ps-0.5;_q.tt=Math.abs(_df(_a1))<=Math.abs(_df(_a2))?_a1:_a2;_q.s7=_q.tt===_a1?0.5:-0.5;_q.d0=_df(_q.tt);_q.th=_tc;_q.th0=_tc;_q.r=clamp(Math.hypot(camera.position.x-hero.position.x,camera.position.z-hero.position.z),4,16);
+            const _a1=_ps+0.5,_a2=_ps-0.5;_q.tt=Math.abs(_df(_a1))<=Math.abs(_df(_a2))?_a1:_a2;_q.s7=_q.tt===_a1?0.5:-0.5;
+            /* [giro 2181 PO-2408, rosso __CPM_NO_G2181, guardiano portiere-festa-2181] LA CAMERA NON GIRA DIETRO AL PORTIERE BATTUTO. MISURATO (partita vera seme 70, gol sotto porta): mentre si rialza dal tuffo il
+               portiere non ha la guida che lo scansa (giro 1806) e la camera, girando attorno all'eroe, gli passava alle spalle a 2-3 u: la sua schiena copriva il marcatore per 0,6 s. Se il portiere (entro 4,6 u
+               dall'eroe) sta sull'arco piu' corto, si arriva davanti all'eroe dall'altra parte, quando quella e' libera e il giro resta sotto i 3,8 radianti. */
+            if(_g17&&awayGkMesh&&!(typeof window!=='undefined'&&window.__CPM_NO_G2181)){const gx=awayGkMesh.position.x-hero.position.x,gz=awayGkMesh.position.z-hero.position.z;if(Math.hypot(gx,gz)<4.6){
+              const dg=_df(Math.atan2(gx,gz)),su=d=>{const a=dg*Math.sign(d)<-0.4?dg+2*Math.PI*Math.sign(d):dg;return a*Math.sign(d)<Math.abs(d)+0.4;},d0=_df(_q.tt);
+              if(su(d0)){const o=_q.tt===_a1?_a2:_a1;let d1=_df(o);if(d1*d0>0||!d1)d1-=2*Math.PI*Math.sign(d0);if(!su(d1)&&Math.abs(d1)<3.8){_q.tt=o;_q.s7=-_q.s7;_q.v81=Math.sign(d1);}
+                if(_CPM_TEST)window.__CPM_G2181={d0:+d0.toFixed(2),d1:+d1.toFixed(2),dg:+dg.toFixed(2),v:_q.v81||0};}}}
+            _q.d0=_df(_q.tt);_q.th=_tc;_q.th0=_tc;_q.r=clamp(Math.hypot(camera.position.x-hero.position.x,camera.position.z-hero.position.z),4,16);
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&window.__CPM_G1413){const W=window.__CPM_G1413;W.k=(W.k|0)+1;W.ps=+_ps.toFixed(3);W.tc=+_tc.toFixed(3);W.tt=+_q.tt.toFixed(3);}}}
         if(_q.th!=null){/* il ritorno: la regia dell'esito riprende con la dissolvenza del giro 656 dal lato da cui guardava. Per non farle fare
            mezzo giro in 1,6 s (frustata), la camera torna al lato di partenza PRIMA che l'esultanza finisca, a 1,3 rad al secondo */
@@ -19186,7 +19194,7 @@ sr.current._c1272v=true;
        else if(!_c6&&(_qs1413=_fr1413())){
          const _nero77=S6._nero1977===1&&!(typeof window!=='undefined'&&window.__CPM_NO_G1977);/* [giro 1977] uno stacco nero arrivato a esultanza gia' cominciata */
          const _q=_qs1413,_g17=!(typeof window!=='undefined'&&window.__CPM_NO_G1700),_no79=!_g17||_nero77||(typeof window!=='undefined'&&!!window.__CPM_NO_G1979);
-         if(_q&&_q.th!=null){_q.t+=dt;let _d=_q.goal-_q.th;while(_d>Math.PI)_d-=2*Math.PI;while(_d<-Math.PI)_d+=2*Math.PI;{/* [giro 1979] senza stacco nero l'esultanza partiva con una frustata (250 gradi al secondo): la camera parte piano e gira al piu' a 2 radianti al secondo, frenando prima di fermarsi */const _v79=_no79?_q.vel:Math.min(2.1*clamp(0.15+_q.t/0.5,0,1),Math.abs(_d)*4);_q.e79=_no79?1:clamp(0.35+_q.t/0.35,0,1);_q.th+=clamp(_d,-_v79*dt,_v79*dt);}
+         if(_q&&_q.th!=null){_q.t+=dt;let _d=_q.goal-_q.th;while(_d>Math.PI)_d-=2*Math.PI;while(_d<-Math.PI)_d+=2*Math.PI;if(_q.v81){if(Math.abs(_d)<1)_q.v81=0;else if(_d*_q.v81<0)_d+=2*Math.PI*_q.v81;}/* [giro 2181] il verso scelto vale finche' non e' quasi arrivata */{/* [giro 1979] senza stacco nero l'esultanza partiva con una frustata (250 gradi al secondo): la camera parte piano e gira al piu' a 2 radianti al secondo, frenando prima di fermarsi */const _v79=_no79?_q.vel:Math.min(2.1*clamp(0.15+_q.t/0.5,0,1),Math.abs(_d)*4);_q.e79=_no79?1:clamp(0.35+_q.t/0.35,0,1);_q.th+=clamp(_d,-_v79*dt,_v79*dt);}
            if(_q.r0==null)_q.r0=_q.r;_q.r+=((_q.ret?_q.r0:(_g17?((_q.v7||0)>2.5?4.2:4.1):6.5))-_q.r)*Math.min(1,dt*(_g17?2.6:1.5)*(_q.e79||1));
            /* [giro 1977 PO-2204, rosso __CPM_NO_G1977] UN'INQUADRATURA DIVERSA A OGNI GOL. Prima ogni esultanza dell'eroe aveva la stessa camera (tre quarti a
               4,1 u, petto): nella stessa partita il secondo gol sembrava il primo. Ora girano quattro riprese, una per gol: 0 primo piano (giro 1700) ·
@@ -19290,6 +19298,12 @@ sr.current._c1272v=true;
          else O9.f=O9.arco&&!ballArcActive?O9.f+dt:0;
          const via78=()=>O9.f>=(_at9===4?0.6:0.12);/* [giro 1978] fine del contrasto: le stesse soglie del finale */
          let via9=O9.t<0&&O9.f>=(_at9===3&&!O9.z9?1:_at9===4&&(P.hlType==='freekick'||P.hlType==='shot')&&P.hlOutcomeKind==='blocked'&&!_no9(2118)&&S9._hy2118>0.33/* testa dell'eroe sul fotogramma DISEGNATO, che non e' quello della regia (giro 241) *//* [giro 2118 PO-2345, rosso __CPM_NO_G2118, guardiano murata-2118] tiro o punizione murati: l'azione e' gia' finita sul muro, e nei 0,6 s d'attesa piu' il giro di camera eroe e pallone stavano in cima e sotto era tutto prato (seme 47: 0,8 s). Solo se l'eroe e' davvero in cima: altrove l'attesa va bene */?0.02:[0.12,0.3,1.1,0.05,0.6][_at9])&&(!_at9||(S9._a1807&&_A9===S9._a1807)||(_A9&&!_no9(2116))/* [giro 2116 PO-2343, rosso __CPM_NO_G2116, guardiano cross-lungo-2116] i 24 u valgono per la panoramica: col passaggio a nero pieno la distanza non conta. Misurato (seme 44, «Cross sul secondo palo»): gol, poi 3 s sul portiere battuto, l'eroe mai */||Math.hypot(_p9.x-hero.position.x,_p9.z-hero.position.z)<24);
+         /* [giro 2180 PO-2407, rosso __CPM_NO_G2180, guardiano area-piazzato-2180] PUNIZIONE MESSA IN AREA, MISCHIA: LA CAMERA SI AVVICINA DIETRO L'EROE. MISURATO (partita vera seme 70): camera a 28 u dall'eroe, oltre i 24 u
+            del finale: eroe, area e porta schiacciati in cima e sotto due terzi di prato vuoto per 2,5 s. Ora, senza stacco, un carrello di 1,2 s la porta 12 u dietro di lui sulla retta della porta:
+            si vedono l'eroe e la mischia che continua. */
+         if(_at9===3&&!_A9&&P.hlType==='freekick'&&!_no9(2180)&&(O9.g80||(O9.t<0&&O9.f>0))){via9=false;const G=O9.g80||(O9.g80={t:0,x:camera.position.x,y:camera.position.y,z:camera.position.z,lx:camLook.x,ly:camLook.y,lz:camLook.z});
+           G.t+=dt;const u=Math.min(1,G.t/1.2),w=u*u*(3-2*u),gx=hero.position.x-48.6,gz=hero.position.z,D=Math.hypot(gx,gz)||1,X=clamp(hero.position.x+gx/D*12,-50,46),Z=clamp(hero.position.z+gz/D*12,-33,33);
+           tPx=G.x+(X-G.x)*w;tPy=G.y+(3.8-G.y)*w;tPz=G.z+(Z-G.z)*w;tLx=G.lx+(hero.position.x-gx/D*4-G.lx)*w;G.m=(G.m||1.4)+((P.su1800?2.7:1.4)-(G.m||1.4))*Math.min(1,dt*5);tLy=G.ly+(G.m-G.ly)*w;O9.t=G.t;O9.L=[hero.position.x,G.m,hero.position.z,w];/* come nel finale: 96a smette di inseguire il pallone e lascia scendere l'orizzonte */tLz=G.lz+(hero.position.z-gz/D*4-G.lz)*w;kp=Math.max(kp,Math.min(1,dt*12));kl=Math.max(kl,Math.min(1,dt*12));}
          if(via9&&_A9){const now=performance.now(),fd=Math.min(900,Math.max(16,((typeof _raw708!=='undefined')?_raw708:0.05)*1000));/* durata del fotogramma vero, come nel giro 1285 */
            if(!O9.q){O9.q=now;try{if(P.onCutNeeded)P.onCutNeeded(Math.round(Math.min(1200,Math.max(340,8*fd))));S9._cutAt471=now;}catch(_e){}}
            let ag=-1,dd=0;try{const e=document.querySelector('[data-cut758]'),a=e&&e.getAnimations&&e.getAnimations()[0],g=a&&a.effect&&a.effect.getTiming();if(g&&a.currentTime!=null){ag=+a.currentTime-(+g.delay||0);dd=+g.duration||0;}}catch(_e){}
@@ -19305,7 +19319,7 @@ sr.current._c1272v=true;
          else if(O9.c78&&via78()){O9.c78=null;O9.off=null;O9.tc=0;}
          if(via9){
            const dx=camera.position.x-hero.position.x,dz=camera.position.z-hero.position.z;O9.t=0;O9.th=Math.atan2(dx,dz);O9.r=Math.hypot(dx,dz);O9.y=camera.position.y;O9.v=0;}
-         if(O9.t>=0){O9.t+=dt;if(Math.hypot(O9.vx,O9.vz)>2){O9.corsa=true;O9.psi+=_d9(Math.atan2(O9.vx,O9.vz)-O9.psi)*Math.min(1,dt*4);}
+         if(O9.t>=0&&!O9.g80){O9.t+=dt;if(Math.hypot(O9.vx,O9.vz)>2){O9.corsa=true;O9.psi+=_d9(Math.atan2(O9.vx,O9.vz)-O9.psi)*Math.min(1,dt*4);}
            else{const hA=(glbAvatars||[]).find(a=>a&&a.proc===hero),yw=hA?(typeof _yaw650==='function'?_yaw650(hA):null)??hA.root.rotation.y:hero.rotation.y;const d0=_d9(yw-O9.psi);if(O9.t<=dt*1.5&&!O9.corsa)O9.psi=yw;else{if(Math.abs(d0)>0.9||O9.t<0.7)O9.gira=true;else if(Math.abs(d0)<0.1)O9.gira=false;if(O9.gira)O9.psi+=d0*Math.min(1,dt*3);}}/* sul posto il davanti e' quello del corpo; poi lo segue solo se si gira davvero (piu' di 0,9 rad), non a ogni passo */
            const C78=O9.c78;let _mx78=0,_mz78=0;if(C78){C78.t+=dt;if(C78.m){const ex=C78.m.position.x-hero.position.x,ez=C78.m.position.z-hero.position.z,l=Math.hypot(ex,ez)||1,q=l<4?Math.min(0.9,l*0.4)/l:0;C78.mx+=(ex*q-C78.mx)*Math.min(1,dt*5);C78.mz+=(ez*q-C78.mz)*Math.min(1,dt*5);}O9.m78=[C78.mx,C78.mz];}
            else if(O9.m78){const e=1-Math.min(1,dt*5);O9.m78[0]*=e;O9.m78[1]*=e;}if(O9.m78){_mx78=O9.m78[0];_mz78=O9.m78[1];}/* si guarda fra i due, poi di nuovo l'eroe */
