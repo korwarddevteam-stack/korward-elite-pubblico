@@ -1777,9 +1777,13 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
   const diaryMoments=(()=>{try{const out=[];
     const _wT=t=>t&&t.type==="int"?5:(t&&t.type==="euro"?4:(t&&t.type==="cup"?2:3));
     const _tr=[...(p.trophies||[])].sort((a,b)=>_wT(b)-_wT(a)||(a.season||0)-(b.season||0));
-    _tr.slice(0,3).forEach(t=>out.push({e:"🏆",color:TH.goldText,headline:`${compLbl(t.league)||"Titolo"}${t.isNational?" con la Nazionale":""}`/* [giro 357 · PO-654] la chiave interna UCL/UEL/UECL passa da compLbl (era «UEL · FC Rotterdam · S.3») */,body:`${t.club||""} · S.${t.season||"?"}`}));
+    _tr.slice(0,3).forEach(t=>out.push({_t2002:t,e:"🏆",color:TH.goldText,headline:`${compLbl(t.league)||"Titolo"}${t.isNational?" con la Nazionale":""}`/* [giro 357 · PO-654] la chiave interna UCL/UEL/UECL passa da compLbl (era «UEL · FC Rotterdam · S.3») */,body:`${t.club||""} · S.${t.season||"?"}`}));
     const _dS=(p.diary||[]).filter(d=>["pallone_oro","scarpa_oro","cup_trophy","euro_mondiale_trophy","first_national","first_goal","hattrick"].includes(d.type)).slice(-5).reverse();
-    for(const d of _dS){if(out.length>=5)break;out.push(d);}
+    /* [giro 2002 · PO-2229, coordinatore 24/12 «fine carriera»] il trofeo gia' in elenco non torna come pagina di diario: carriera vera
+       ritirata a 35 anni, «Coppa · FC Felsineo · S.3» e subito sotto «Campione di Coppa Nazionale! · S.3», lo stesso trofeo due volte.
+       Rosso __CPM_NO_G2002. */
+    const _dop2002=d=>!(typeof window!=="undefined"&&window.__CPM_NO_G2002)&&out.some(o=>o._t2002&&o._t2002.season===d.season&&((d.type==="cup_trophy"&&o._t2002.type==="cup")||(d.type==="euro_mondiale_trophy"&&o._t2002.isNational)));
+    for(const d of _dS){if(out.length>=5)break;if(_dop2002(d))continue;out.push(d);}
     return out.slice(0,5);}catch(_e){return (p.diary||[]).slice(-5).reverse();}})();
   // Hall of Fame: find last known league from history
   const lastLg=history.length>0?history[history.length-1].league||history[history.length-1].lg||history[history.length-1].club:null;/* [6.74.0 QA-16] le entry di history salvano `league`, non `lg` → il lookup falliva sempre e la Hall of Fame confrontava un bomber di qualsiasi lega coi record della PRIMA lega del DB */
@@ -1854,7 +1858,7 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
               «Cari tifosi,<br/>
               tutto è cominciato con un pallone e un provino al {_firstClub}. Da quel giorno sono passate {_totS} stagioni, {presenzeLettera159(p).testo} e {_totG} gol — ma i numeri non raccontano gli abbracci, i cori sotto la curva, le notti in cui non riuscivo a dormire prima di {_finale1514?"una finale":"una partita che contava"}.<br/>
               {(_flagClub?`Al ${_flagClub.n} lascio il pezzo più grande del mio cuore: ${_flagClub.seasons} stagioni e ${_flagClub.goals} gol insieme non si dimenticano. `:"A ogni maglia che ho vestito lascio un pezzo di cuore. ")}
-              {(p.life&&(p.life.stage==="sposato"||p.life.stage==="genitore"))?`Il grazie più grande va a ${p.life.name}${p.life.stage==="genitore"?" e ai nostri figli":""}: le notti difficili le avete vinte voi, prima di me. `:""}{/* [7.29.0 ONDA 4 §S14] payoff della vita privata */}
+              {(p.life&&(p.life.stage==="sposato"||p.life.stage==="genitore"))?`Il grazie più grande va ${(/^[aA]/.test(String(p.life.name||""))&&!(typeof window!=="undefined"&&window.__CPM_NO_G2002))?"ad":"a"} ${p.life.name}${p.life.stage==="genitore"?" e ai nostri figli":""}: le notti difficili le avete vinte voi, prima di me. `:""}{/* [7.29.0 ONDA 4 §S14] payoff della vita privata */}
               Oggi appendo le scarpette al chiodo. Grazie di tutto — siete stati voi la mia carriera.»
             </div>
             <div style={{fontSize:FS.small,color:"#93c5fd",fontWeight:800,marginTop:10,textAlign:"right"}}>— {p.name}</div>
@@ -4038,6 +4042,9 @@ const _ART1426={"":{f:"la ",m:"il ",fv:"l'",mv:"l'",p:"gli "},"contro":{f:"contr
    («dell'Italia», «l'Italia»), anche se la tabella sbaglia. Rosso window.__CPM_NO_G1783. */
 function _gNaz1783(nome){const n=String(nome==null?"":nome).trim();let g=_NAZ1426[n];
   if((g==="f"||g==="m")&&/^[AEIOUÀ-Ü]/i.test(n)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1783))g=g+"v";return g;}
+/* [giro 2005 · PO-2232, coordinatore 24/12 «italiano: articoli, preposizioni»] «a» davanti a un nome che comincia per a diventa «ad»
+   («hai dato la tua parola ad Al Lungàn», «va ad Aurora»). Rosso __CPM_NO_G2005. */
+function adA2005(nome){const n=String(nome==null?"":nome);return ((/^[aAàÀ]/.test(n)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2005))?"ad ":"a ")+n;}
 function artNaz1426(nome,prep){const pr=prep||"";const g=_gNaz1783(nome);if(!g||_no1426())return (pr?pr+" ":"")+(nome==null?"":nome);return _ART1426[pr][g]+String(nome).trim();}
 /* [giro 1426] «${artClub1426(club,"")}» / «${artClub1426(club,"di")}» con un nome qualsiasi: club («il FC Sardo», «dell'AT Manzanares»), nazionale
    («l'Italia», «della Francia», quando si gioca in Nazionale il nome della squadra e' la nazione) o ripiego gia' articolato

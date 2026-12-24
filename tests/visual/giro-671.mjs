@@ -47,7 +47,7 @@ ok(/continue-on-error:\s*true/.test(W) && /esegui/.test(W), 'un guardiano rosso 
 /* ------------------------------------------------ B. posti */
 console.log('\n== B. posti: mai oltre 4, mai dentro i 2 riservati ==');
 const LIM = G.MACCHINE_671 - G.RISERVA_671;
-ok(G.posti671(0) === 4 && G.posti671(16) === 2 && G.posti671(18) === 0 && G.posti671(30) === 0, `posti con 0/16/18/30 occupate: ${[0, 16, 18, 30].map(G.posti671).join('/')} (attesi 4/2/0/0)`);
+ok(G.posti671(0) === 4 && G.posti671(16) === 1 && G.posti671(18) === 0 && G.posti671(30) === 0, `posti con 0/16/18/30 occupate: ${[0, 16, 18, 30].map(G.posti671).join('/')} (attesi 4/1/0/0, riserva 3)`);
 const corsaTreno = fase => ({ path: G.WF_TRENO, jobs: fase === 'piano' ? [{ status: 'in_progress', name: 'Piano' }] : Array.from({ length: 30 }, (_, i) => ({ status: i < 18 ? 'in_progress' : 'queued', name: 'p' + i })) });
 const corsaGiro = () => ({ path: G.WF_GIRO, jobs: [{ status: 'in_progress', name: 'Piano del trenino del giro' }] });
 const simula = (treno, nGiri) => { const altri = treno ? [corsaTreno('piano')] : [], presi = [];
@@ -55,7 +55,7 @@ const simula = (treno, nGiri) => { const altri = treno ? [corsaTreno('piano')] :
   const vere = (treno ? G.TETTO_TRENO_671 : 0) + presi.reduce((a, b) => a + b, 0); return { presi, vere }; };
 let peggio = 0; for (const tr of [false, true]) for (let n = 0; n <= 6; n++) { const s = simula(tr, n); peggio = Math.max(peggio, s.vere); }
 ok(peggio <= LIM, `simulazione treno sì/no × 0-6 giri in arrivo: al massimo ${peggio} macchine a regime ≤ ${LIM} (restano ${G.MACCHINE_671 - peggio} posti: deploy + custode)`);
-ok(JSON.stringify(simula(false, 6).presi) === JSON.stringify(NO ? [4, 4, 4, 4, 4, 4] : [4, 4, 4, 4, 2, 0]), `sei giri senza treno: posti ${JSON.stringify(simula(false, 6).presi)} (attesi [4,4,4,4,2,0])`);
+ok(JSON.stringify(simula(false, 6).presi) === JSON.stringify(NO ? [4, 4, 4, 4, 4, 4] : [4, 4, 4, 4, 1, 0]), `sei giri senza treno: posti ${JSON.stringify(simula(false, 6).presi)} (attesi [4,4,4,4,1,0])`);
 ok(G.occupate671([{ path: '.github/workflows/deploy-pages.yml', jobs: [{ status: 'in_progress' }, { status: 'completed' }] }]) === 1, 'un deploy in corsa conta i suoi job vivi');
 { /* braccio rosso interno: il treno nel piano conta come 1 */
   const salva = process.env.CPM_NO_G671; process.env.CPM_NO_G671 = '1';

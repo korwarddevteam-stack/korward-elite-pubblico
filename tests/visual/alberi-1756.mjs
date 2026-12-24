@@ -23,6 +23,7 @@ function misura(png, y0, y1) {
 }
 async function braccio(nome, rosso) {
   const S = SCENE[nome]; const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1 }); const page = await ctx.newPage(); await installCdnRoutes(page);
+  await page.addInitScript(() => { window.__CPM_NO_G1901 = 1; });/* [giro 1901] qui si giudicano le sole foglie: la seconda passata la misura bordo-1901 */
   if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1756 = 1; });
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });

@@ -39,7 +39,7 @@ async function giro(rosso) {
     const out = {};
     /* calcolo di LiveMatch fino al giro 773, copiato alla lettera (seme, clima della sede, stagione, ora) */
     const vecchio = (club, venue, wk, ss, tod, naz) => {
-      const seed = hashStr((club?.id || 'x') + wk + ss);
+      const seed = _seme1913('meteo', hashStr((club?.id || 'x') + wk + ss));/* [giro 1913] seme mescolato scelto da Antonio 24/12: la sorgente unica resta la stessa */
       const _clim70 = naz ? {} : climateWeights(venue);
       const _seas47 = seasonalWeights(wk);
       const pool = WEATHER_TYPES.filter(wt => !wt.tod || (Array.isArray(wt.tod) ? wt.tod.includes(tod) : wt.tod === tod))
