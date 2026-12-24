@@ -32,6 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 24/12 | 7.999.681 giri 1805, 1645, 1821-1824, 1852-1854, 1885: camera dietro l'eroe sul tiro defilato, avviso che non copre il suggerimento del primo giorno, mister e corpi in piedi naturali, ritiro vero nei testi, il compagno che conclude calcia una volta sola. Sul ramo, gate completo in corsa. |
 | 24/12 | 7.999.680 giri 1804, 1637, 1641-1644, 1835-1837, 1845-1851: zoom del tiro senza tagliare l'eroe, avvio degli highlights senza compilazioni, primi minuti del tester nuovo con i tasti visibili, corpi da vicino (colletto, polsino, fronte), testi di carriera lunga. Sul ramo, gate completo in corsa. Non dentro: rigori 1768 (conflitto con 1767, va riallineato dal thread). |
 | 24/12 | 7.999.679 giri 1767, 1798, 1803, 1815-1820, 1825-1830: rincorsa nei rigori, capelli, camera dopo giocata sbagliata, scambio di maglia e firma, racconti di carriera (colletto-1817: il braccio rosso non separa dopo 1795) | sul ramo, gate completo in corso |
 | 24/12 | 7.999.678 giri 1686-1687, 1692, 1718-1719, 1722, 1782-1789, 1795-1797, 1802, 1810-1813: portiere e respinta, piedi a terra, autografi, racconti di carriera, collo, occhi e pallone di gara, camere dopo cross, premiazione (richiede i modelli asset fd71b9f) | sul ramo, gate completo in corso |
