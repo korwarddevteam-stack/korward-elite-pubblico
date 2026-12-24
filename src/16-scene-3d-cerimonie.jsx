@@ -310,14 +310,19 @@ function emblemaComp1360(g,cx,cy,R,comp,FONT){if(!comp)return;g.save();const col
    Il telefono, il tablet in verticale e le finestre strette (sotto 1100 px o meno larghe di 1,25 volte l'altezza) restano
    com'erano: qui i due figli tornano tali e quali. */
 const SCATOLA416={w:503,h:338};
-function pc416(W,H){return !(typeof window!=='undefined'&&window.__CPM_NO_G416)&&W>=1100&&W>=1.25*H;}
+/* [giro 2041 · PO-2268] IL TELEFONO IN ORIZZONTALE prende la stessa impaginazione del PC: misurato (zm-2041) a 915x412 la regola da 768 px
+   delle finestre (src/19, giro 150) metteva il foglio della domanda SOPRA la scena, alta 52 px (teste dei due corpi sotto il foglio 10 su 10);
+   a 740x360 scena 155 px e mani sotto il foglio. Ora, da 640 px di larghezza con lo schermo largo almeno 1,25 volte l'altezza e basso
+   meno di 600 px, scena a sinistra e foglio a destra (largo meta' schermo, fra 300 e 520 px), che scorre da solo. Rosso window.__CPM_NO_G2041. */
+function _oriz2041(W,H){return !(typeof window!=='undefined'&&window.__CPM_NO_G2041)&&W>=640&&W>=1.25*H&&H<600;}
+function pc416(W,H){return !(typeof window!=='undefined'&&window.__CPM_NO_G416)&&((W>=1100&&W>=1.25*H)||_oriz2041(W,H));}
 function Intervista416({attiva=false,children}){
   const [vp,setVp]=React.useState(()=>({w:(typeof window!=='undefined'&&window.innerWidth)||0,h:(typeof window!=='undefined'&&window.innerHeight)||0}));
   React.useEffect(()=>{const f=()=>setVp({w:window.innerWidth,h:window.innerHeight});window.addEventListener('resize',f);return()=>window.removeEventListener('resize',f);},[]);
   if(!attiva||!pc416(vp.w,vp.h))return(<>{children}</>);
   const figli=React.Children.toArray(children).filter(React.isValidElement);
   const scena=figli.find(e=>e.type===InterviewScena2D), card=figli.find(e=>e.type!==InterviewScena2D);
-  const m=SP.lg, gap=SP.box/* [giro 468] fra scena e finestra lo spazio FRA riquadri fratelli (PO-296: ~8 px in tutte le schermate); era SP.lg = 16, caduto in spazio-296 */, cw=520;
+  const m=SP.lg, gap=SP.box/* [giro 468] fra scena e finestra lo spazio FRA riquadri fratelli (PO-296: ~8 px in tutte le schermate); era SP.lg = 16, caduto in spazio-296 */, cw=(vp.w<1100&&_oriz2041(vp.w,vp.h))?Math.round(Math.min(520,Math.max(300,vp.w*0.5))):520;
   const sw=Math.max(0,Math.min(vp.w-cw-gap-2*m,(vp.h-2*m)*SCATOLA416.w/SCATOLA416.h,1100));
   const k=sw/SCATOLA416.w, sh=SCATOLA416.h*k;
   return(
@@ -2815,6 +2820,15 @@ function _leggi470(n,file,riga,pelleHex,poi){const S=TESTE470,k=n+'';if(S.rit[k]
     yield 0;/*502*/
     const q=S.rit[k].q;S.rit[k]=R;q.forEach(f=>{try{f(R);}catch(_e){}});q.length=0;/* [giro 508 · memoria-275] la coda delle attese NON resta sul ritratto in cache: R.q=q teneva per sempre le chiusure dei corpi (av) della partita vecchia → la sua scena e il suo renderer (snapshot: TESTE470.rit[k].q → av → parent → scena). R nasce con ok:true: chi arriva dopo e' servito subito, la coda non serve piu' */})).catch(()=>{delete S.rit[k];});}
 /* il MODELLO della testa di un giocatore: sagoma → spessore della chioma per angolo; copertura dei capelli in ogni punto del cranio */
+/* [giro 2112 · PO-2339, Antonio 24/12 «migliora tutti i dettagli 3D»] LA RICRESCITA DEI RASATI. Da vicino la testa rasata aveva dietro un riquadro color mattone con gli angoli vivi,
+   strisce verticali e chiazze rossastre in cima. Tre cause: 1) la cima calva si leggeva colonna per colonna dal bordo alto del ritratto (_cima2112: un ovale solo, morbido);
+   2) il colore dei «capelli» di un rasato e' la sua pelle in ombra ai bordi del ritratto, piu' rossa della pelle (_ricrescita2112: dove e' piu' rosso della pelle, la carnagione piu' scura e un filo piu' grigia);
+   3) fra il bordo alto del ritratto e la chioma di dietro restava una scheggia di pelle, in ogni classe: li' il ritratto non ha capelli da leggere (fuori2112: vale la chioma di dietro) e la
+   stempiatura, misurata alla tempia, spostava la linea anche sulla cima (ora si spegne salendo).
+   Rosso window.__CPM_NO_G2112. */
+function _g2112(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2112);}
+function _cima2112(c,ux,uy,uz){if(c>=0.5)return 1;const f=uy+0.28*uz-0.10*Math.abs(ux)+0.05*(_n470(ux*7+3.1,uy*7,uz*7)-0.5);return 1-_ss470(0.42,0.80,f);}
+function _ricrescita2112(ca,pe,calvo){const Y=c=>c[0]*0.3+c[1]*0.59+c[2]*0.11,yp=Y(pe)||1,q=Math.min(1,Y(ca)/yp),m=_ss470(0.32,0.52,q)*(calvo?1:0.5)*_ss470(0.97,1.05,(ca[0]*pe[1])/Math.max(1,ca[1]*pe[0])),qq=calvo?q+(1-q)*0.2*m:q;return ca.map((v,k)=>v*(1-m)+(pe[k]*0.91+yp*0.09)*qq*m);}
 function _modello470(R,clsF,Vx){const S=TESTE470,riga=R.riga,ang=(S.dati&&S.dati.ang)||[],cls=clsF||riga[8]||'D',V=Vx||S.VOL[cls]||S.VOL.D,sag=riga[5];
   /* la cima del ritratto (chioma compresa) va sulla cima del cranio piu' lo spessore tipico della classe */
   {const tCima=(V[0]+V[1])/2000,s=(R.rigaS-riga[2])/(S.CIMA+tCima-S.YSOPR);R.syS=Math.min(R.sy*1.12,Math.max(R.sy*0.66,s));
@@ -2853,17 +2867,20 @@ function _modello470(R,clsF,Vx){const S=TESTE470,riga=R.riga,ang=(S.dati&&S.dati
   const dens=cls==='R'?Math.min(0.55,R.dens):Math.min(1,R.dens/0.7);
   const M={R,cls,clsCat:cls,V,T,tm,dens,ang,tRaw:tRaw493,passo:V.passo496||(cls==='A'?0.0085:(cls==='M'?0.0135:0.0105))};/* passo: larghezza di una ciocca (m) */
   /* copertura dei capelli nel punto p del cranio (zona = attaccatura del pacchetto 0..1, sc = cuoio capelluto 0..1) */
-  const v2089=_v2089();
+  const v2089=_v2089(),v2112=_g2112(),r2112=v2112&&cls==='R'&&!!R.lim;
   M.cop=(px,py,pz,sc,or)=>{if((sc<=0.01&&!R.lim)||or>=0.99)return 0;const dx=px-S.CX,dy=py-S.CY,dz=pz-S.CZ,r=Math.hypot(dx,dy,dz)||1,uy=dy/r,uz=dz/r;
     const zc=_zona470(px,py,pz),alto=_ss470(0.30,0.62,uy),jx=Math.min(62.999,Math.max(0,(dx+0.10)/0.20*63)),j0=jx|0,cimaV=R.cima[j0]*(1-(jx-j0))+R.cima[j0+1]*(jx-j0);
-    const dietro=zc*(1-alto+alto*_ss470(0.25,0.6,R.lim?Math.max(cimaV,M.cimaC||0):cimaV))*dens;
+    const c2112=r2112?_cima2112(M.cimaC||0,dx/r,uy,uz):0,dietro=zc*(r2112?c2112:1-alto+alto*_ss470(0.25,0.6,R.lim?Math.max(cimaV,M.cimaC||0):cimaV))*dens;
     const q2=R.px(px,py,pz);let wf,davanti;
     if(R.lim){/* [giro 474 · difetto 2] fra il ritratto e la linea anatomica non resta un buco: la linea dei LATI e' quella anatomica spostata
         di quanto il ritratto mostra alla tempia di QUEL lato (M.dTemp, misurato sotto), e il ritratto comanda solo fin dove vede (~55°) */
       const qx=M.mx(px,py,pz,q2),xa=0,xb=qx<0?0:1,az=Math.atan2(Math.abs(dx),dz)*180/Math.PI;
       wf=_ss470(0.15,0.45,uz)*(1-_ss470(50,64,az)*(1-alto))*_ss470(1.596,1.612,py)*(xb>xa?1:0);davanti=_ss470(0.30,0.60,R.camp(R.cap,qx,q2[1]))*(cls==='R'?dens:1)*_ss470(S.YSOPR-0.004,S.YSOPR+0.008,py);/* sotto le sopracciglia il ritratto non decide: la basetta, vista di taglio sul bordo, non si legge di fronte */
+      let alt2=1-alto+alto*_ss470(0.25,0.6,Math.max(cimaV,M.cimaC||0));
+      if(r2112){alt2=c2112;if((M.cimaC||0)<0.5)davanti*=c2112;}
+      if(v2112&&alto>0&&wf>0){const fuori2112=alto*(1-_ss470(0.80,0.985,R.val2?R.camp(R.val2,qx,q2[1]):1));davanti+=(alt2*zc*dens-davanti)*fuori2112;}
       if(M.dTemp){/* lo spostamento della tempia vale alla tempia e si spegne prima della basetta (74°); il bordo e' piu' morbido sulla basetta e sui rasati */
-        const mz=cls==='R'?0.011:(0.004+0.005*_ss470(64,80,az)*(1-_ss470(96,110,az))),dT=_dT568(M,dx>0?1:0,az),zl=_zona474(px,py-dT,pz,mz);if(v2089&&az>38&&davanti>0)davanti*=1-_ss470(38,48,az)*(1-_zona474(px,py-dT+0.020-0.008*_ss470(-0.006,0.004,M.dTemp[dx>0?1:0]),pz,0.006));/* [giro 2089] alla tempia i capelli del ritratto valgono solo vicino alla linea dei lati (12 mm sugli stempiati, 20 sugli altri): piu' in basso erano un ciuffo staccato */return ((zl*(1-alto+alto*_ss470(0.25,0.6,Math.max(cimaV,M.cimaC||0)))*dens)*(1-wf)+davanti*wf)*(1-or);}}
+        const mz=cls==='R'?0.011:(0.004+0.005*_ss470(64,80,az)*(1-_ss470(96,110,az))),dT=_dT568(M,dx>0?1:0,az)*(v2112?1-_ss470(0.70,0.86,uy):1),zl=_zona474(px,py-dT,pz,mz);if(v2089&&az>38&&davanti>0)davanti*=1-_ss470(38,48,az)*(1-_zona474(px,py-dT+0.020-0.008*_ss470(-0.006,0.004,M.dTemp[dx>0?1:0]),pz,0.006));/* [giro 2089] alla tempia i capelli del ritratto valgono solo vicino alla linea dei lati (12 mm sugli stempiati, 20 sugli altri): piu' in basso erano un ciuffo staccato */return ((zl*alt2*dens)*(1-wf)+davanti*wf)*(1-or);}}
     else{wf=_ss470(0.15,0.45,uz)*_ss470(0.6,0.95,R.camp(R.val,q2[0],q2[1]))*(py>S.EY+0.02?1:0);davanti=_ss470(0.22,0.50,R.camp(R.cap,q2[0],q2[1]))*(cls==='R'?dens:1);}
     /* [giro 474 · difetto 2] la maschera del cuoio capelluto e' per VERTICE (gradini di 15 mm sull'attaccatura): nel 474 la copertura la
        decidono il ritratto e la linea anatomica, che sono funzioni continue; la maschera per vertice resta solo allo spostamento */
@@ -2916,8 +2933,8 @@ function _v2089(){return _v478()&&_v488()&&!(typeof window!=='undefined'&&window
 function _tempia2089(R,B,x,y,az,py,cop){const S=TESTE470,z=_ss470(34,42,az)*_ss470(S.EY-0.034,S.EY-0.014,py);if(z<=0)return 1;
   const d=x-B.c0,e=B.l[d<0?0:1][Math.min(R.L-1,Math.max(0,Math.round(y)))];
   return 1-z*_ss470(e-B.m,e,Math.abs(d))*(1-_ss470(0.15,0.5,cop));}
-function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessione ogni 256 texel: un blocco di 1.024 durava fino a 84 ms col telefono simulato */const S=TESTE470,A=S.atl,N=S.S,R=M.R,L=A.lista,pe=R.pe,ca=R.ca,rif=S.RIF,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d'),O=g.createImageData(N,N),o=O.data,tmp=[0,0,0];
-  const v2111=_g2111(),v2089=R.lim&&R.cap&&_v2089()?_bordo2089(R):null,cop=new Float32Array(N*N),wfr=new Float32Array(N*N),nzE=new Float32Array(N*N);
+function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessione ogni 256 texel: un blocco di 1.024 durava fino a 84 ms col telefono simulato */const S=TESTE470,A=S.atl,N=S.S,R=M.R,L=A.lista,pe=R.pe,ca=(_g2112()&&M.cls==='R'&&R.lim)?_ricrescita2112(R.ca,R.pe,(M.cimaC||0)<0.5):R.ca,rif=S.RIF,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d'),O=g.createImageData(N,N),o=O.data,tmp=[0,0,0];
+  const v2111=_g2111(),r2112=_g2112()&&M.cls==='R'&&!!R.lim,v2089=R.lim&&R.cap&&_v2089()?_bordo2089(R):null,cop=new Float32Array(N*N),wfr=new Float32Array(N*N),nzE=new Float32Array(N*N);
   /* peso del ritratto di fronte nel texel i, e punto (spostato dalla chioma) da cui si campiona */
   const NB=56,Y0=1.50,DY=0.004,fc=[new Float32Array(NB*4),new Float32Array(NB*4)];
   const dati=new Float32Array(N*N*2);/* coordinate del ritratto per texel */
@@ -2943,7 +2960,7 @@ function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessi
       /* [giro 488] il ritratto vale pieno fino a 40° e finisce a 54° (era 46°-60°): oltre, di un volto visto di fronte si vede il contorno
          di sbieco, col riflesso di studio sul bordo (una chiazza grigia sulla guancia, figurine 6 e 84) */
       const kA=_ss470(0.15,0.45,uy),dir=(_v488()?_ss470(0.588,0.766,caz):_ss470(0.50,0.695,caz))*(1-kA)+_ss470(0.44,0.76,uz)*kA;
-      w=dir*_ss470(0.62,0.97,R.camp(R.val,q[0],q[1]))*(1-(1-_ss470(0.80,0.985,R.camp(R.val2,q[0],q[1])))*(1-kA))*(1-Math.min(1,or*1.5))*_ss470(S.MENTO-0.004,S.MENTO+0.004,py);
+      w=dir*_ss470(0.62,0.97,R.camp(R.val,q[0],q[1]))*(1-(1-_ss470(0.80,0.985,R.camp(R.val2,q[0],q[1])))*(1-kA*(r2112?1-_ss470(0.42,0.62,Math.abs(dx)/(Math.hypot(dx,dz)||1)):1))/* [giro 2112] sui rasati, di lato, il contorno scuro del ritratto restava stampato a uncino sull'attaccatura */)*(1-Math.min(1,or*1.5))*_ss470(S.MENTO-0.004,S.MENTO+0.004,py);
       /* [giro 488] sotto il mento e sotto la mandibola la superficie guarda in GIU': proiettato di fronte, li' il ritratto si stirava in
          striature (pochi pixel di ritratto per centimetri di pelle). Dove la normale non guarda avanti il ritratto cede alla cucitura. */
       if(_v488()&&py<S.MY-0.012)w*=_ss470(0.10,0.34,nz);}
@@ -3776,8 +3793,8 @@ function _apri502(poi){const D=_DB502;if(D.stato===2){poi(D.db);return;}if(D.sta
     rq.onsuccess=()=>chiudi(rq.result);rq.onerror=()=>chiudi(null);rq.onblocked=()=>chiudi(null);}catch(_e){chiudi(null);}}
 function _h502(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return (h>>>0).toString(36);}
 /* la firma: il testo delle funzioni che fanno la testa (cambiato il codice, cambia la chiave) + gli interruttori del banco */
-function _firma502(){const D=_DB502;if(D.firma)return D.firma;let t='';try{[_leggi470,_capelli474g,_grana502,_k502,_modello470,_cuoci470g,_pos502x,_neutro474,_forma491,_atlante470,_zona470,_zona474,_ciocche474,_flusso474,_fili474,_n470,_salda470,_tex502,_naso507,_att507,_k507,_lati507,_k667].forEach(f=>{t+=String(f);});}catch(_e){t+='?';}
-  const fl=[_v474(),_v478(),_v488(),_v491(),_v493(),_v496(),_v496x('C'),_v496x('R'),typeof _v502c==='function'?_v502c():'-',_v507(),_v589(),_v597(),_v624(),_v667(),_v685()].map(x=>x?1:0).join('');let x='';try{x=String(window.__CPM_X496||'')+'|'+String(window.__CPM_X493||'')+'|'+String(window.__CPM_X507||'')+'|'+JSON.stringify(window.__CPM_K507||null);}catch(_e){}
+function _firma502(){const D=_DB502;if(D.firma)return D.firma;let t='';try{[_g2112,_cima2112,_ricrescita2112,_leggi470,_capelli474g,_grana502,_k502,_modello470,_cuoci470g,_pos502x,_neutro474,_forma491,_atlante470,_zona470,_zona474,_ciocche474,_flusso474,_fili474,_n470,_salda470,_tex502,_naso507,_att507,_k507,_lati507,_k667].forEach(f=>{t+=String(f);});}catch(_e){t+='?';}
+  const fl=[_v474(),_v478(),_v488(),_v491(),_v493(),_v496(),_v496x('C'),_v496x('R'),typeof _v502c==='function'?_v502c():'-',_v507(),_v589(),_v597(),_v624(),_v667(),_v685(),_v2089(),_g2111(),_g2112()/* [giro 2112] anche questi: due bracci nello stesso profilo si passavano le teste dal disco */].map(x=>x?1:0).join('');let x='';try{x=String(window.__CPM_X496||'')+'|'+String(window.__CPM_X493||'')+'|'+String(window.__CPM_X507||'')+'|'+JSON.stringify(window.__CPM_K507||null);}catch(_e){}
   D.firma=_h502(t)+'.'+t.length.toString(36)+'.'+fl+'.'+_h502(x);return D.firma;}
 function _chiave502(n,riga,pelle){const S=TESTE470,k=n+'';let ex='';try{ex=JSON.stringify([riga,S.volti&&S.volti[k],S.visi&&S.visi[k],S.visi493&&S.visi493[k]]);}catch(_e){}return k+'|'+_firma502()+'|'+(pelle||'')+'|'+_h502(ex);}
 async function _zip502(parti){const tot=parti.reduce((s,a)=>s+a.byteLength,0),u=new Uint8Array(tot);let o=0;for(const a of parti){u.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),o);o+=a.byteLength;}
@@ -14578,6 +14595,8 @@ function _sciarpa1613(av,c1,c2){try{const T=THREE;let ch=null,nk=null;av.travers
   const me=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:0.95,side:T.DoubleSide}));me.userData.sciarpa1023=true;me.userData.sciarpa1613=true;
   av.updateMatrixWorld(true);const mv=new T.Matrix4(),o=new T.Vector3().setFromMatrixPosition(nk.matrixWorld),qa=new T.Quaternion();av.getWorldQuaternion(qa);mv.compose(o,qa,new T.Vector3(1,1,1));
   me.matrixAutoUpdate=false;me.matrix.copy(ch.matrixWorld).invert().multiply(mv);ch.add(me);return true;}catch(_e){return false;}}
+/* [giro 2040] mezzo campo orizzontale minimo della foto degli autografi in verticale (tan); sul banco __CPM_FILA2040 per tararlo */
+const _FILA2040=0.277;
 function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gradino=2,onFoto}){
   const ref=React.useRef(null);const fotoCb=React.useRef(onFoto);fotoCb.current=onFoto;
   React.useEffect(()=>{
@@ -14592,7 +14611,12 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const scene=new T.Scene();scene.userData.oriz1914=60;/* [giro 1914] */scene.background=new T.Color(0xa9d3ee);
     if(typeof sviluppoColore178==='function')sviluppoColore178(renderer,scene,{luce:1.6,nome:'autografi883'});
     const cam=new T.PerspectiveCamera(40,W()/H(),0.1,200);
-    const _fov=()=>{const a=cam.aspect;cam.fov=a<0.62?Math.min(68,2*Math.atan(Math.tan(20*Math.PI/180)*0.62/a)*180/Math.PI):40;cam.updateProjectionMatrix();};_fov();
+    const _fov=()=>{const a=cam.aspect;cam.fov=a<0.62?Math.min(68,2*Math.atan(Math.tan(20*Math.PI/180)*0.62/a)*180/Math.PI):40;
+      /* [giro 2040 · PO-2267] LA FILA DELLA FOTO STA TUTTA NEL QUADRO IN VERTICALE. Misurato (inquadra-1914, ossa proiettate nello stesso istante
+         della foto): a 360x640, 384x758 e 412x915 i bambini esterni uscivano dal bordo con spalla e mano, a 820x1180 una spalla.
+         Con lo schermo piu' alto che largo il campo orizzontale non scende sotto il mezzo angolo FILA2040 (tetto 68); in orizzontale nulla cambia. Rosso __CPM_NO_G2040. */
+      if(a<1&&!(typeof window!=='undefined'&&window.__CPM_NO_G2040))cam.fov=Math.max(cam.fov,Math.min(68,2*Math.atan(((typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FILA2040)||_FILA2040)/a)*180/Math.PI));
+      cam.updateProjectionMatrix();};_fov();
     const seme=Math.abs(hashStr(String((club&&club.id)||"x")+"|a883|"+gradino+"|"+stagione+"|"+nome));
     const R=n=>(((Math.imul((seme+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";

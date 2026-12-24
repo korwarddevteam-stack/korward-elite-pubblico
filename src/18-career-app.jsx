@@ -522,11 +522,13 @@ function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boo
   if(serie>=3)F.push({p:50,e:"🔥",t:serie+" vittorie di fila"});
   R.fatti=F.sort((x,y)=>y.p-x.p).slice(0,3);
   return R;}catch(_e){return null;}}
+function _g2119(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2119);}catch(_e){return true;}}
+function _g2163(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2163);}catch(_e){return true;}}
 function _g2120(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2120);}catch(_e){return true;}}
 /* cosa fare adesso, per ogni motivo di fermata: una riga sola, in parole */
 const AZIONE1243={"partita chiave":"Questa la giochi tu: la trovi qui sotto.","mercato":"C'è una proposta da guardare: decidi tu.","chiamata":"Ti hanno convocato: la partita ti aspetta.",
-  "momento importante":"Una scelta che conta: è aperta davanti a te.","intervista":"Ti aspettano per un'intervista.","infortunio":"Ti sei fatto male: guarda lo stato del recupero.",
-  "fine stagione":"La stagione è finita: vai al resoconto.","scelta da fare":"C'è una scelta che il gioco non fa al posto tuo.","hai cambiato schermata":"Hai cambiato schermata: riparti quando vuoi.",
+  "momento importante":"Una scelta che conta: è aperta davanti a te.","intervista":"Ti aspettano per un'intervista.","infortunio":"Ti sei fatto male: la riabilitazione parte dal tasto qui sotto.",
+  "fine stagione":"La stagione è finita: chiudila per vedere premi e verdetti.","scelta da fare":"C'è una scelta che il gioco non fa al posto tuo.","hai cambiato schermata":"Hai cambiato schermata: riparti quando vuoi.",
   "nessun progresso":"Qualcosa aspetta una tua risposta.","apertura di stagione":"Si apre la stagione nuova: tocca a te.","fermato da te":"Ti sei fermato tu: riparti quando vuoi.","rinnovo":"Il contratto aspetta una risposta."};
 /* [giro 1243] il riepilogo a schermo: perche' (in evidenza) → la tua squadra → tu → da ricordare → scelte fatte da solo (a un tocco) */
 function _tinta1243(c){try{const h=String(c||"").replace("#","");if(!/^[0-9a-f]{6}$/i.test(h))return null;const v=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255),l=0.2126*v[0]+0.7152*v[1]+0.0722*v[2];return (l>0.06&&l<0.8)?c:null;}catch(_e){return null;}}/* il colore del club solo se si vede sul fondo scuro e non e' quasi bianco */
@@ -546,7 +548,7 @@ function RiepilogoCorsa1243({fn,titolo,clubCol,onApri}){const r=fn.rec1243||{};c
       {fn.saga2120&&onApri?(<div data-cpm="apri2120" style={{display:"flex",flexDirection:"column",gap:SP.sm}}>{/* [giro 2120 · PO-2347] la proposta si apre da qui: una riga che dice cos'e', un tasto che la apre */}
         <div style={{fontSize:FS.body,color:TH.muted,lineHeight:1.4}}>{fn.saga2120===2?((fn.club2120||"Un club")+" ha presentato l'offerta ufficiale: decidi tu."):((fn.club2120||"Un club")+" fa sul serio e i giornali ti chiedono del tuo futuro: rispondi tu.")}</div>
         <Btn data-cpm="apri2120-tasto" v="primary" fw size="lg" onClick={onApri}>{fn.saga2120===2?"📩 Apri l'offerta":"🗞️ Apri la proposta"}</Btn></div>)
-      :AZIONE1243[fn.motivo]&&<div style={{fontSize:FS.body,color:TH.muted,lineHeight:1.4}}>{AZIONE1243[fn.motivo]}</div>}
+      :AZIONE1243[fn.motivo]&&<div style={{fontSize:FS.body,color:TH.muted,lineHeight:1.4}}>{(_g2119()&&fn.motivo==="mercato"&&fn.chi==="controllo del procuratore")?"Il tuo procuratore vuole parlarti del tuo futuro: rispondigli."/* [giro 2119 · PO-2346] il confronto col procuratore non e' una proposta */:AZIONE1243[fn.motivo]}</div>}
       {/* [giro 1530 · PO-1757] fermata su una partita che giochi tu (chiave o convocazione): a 412 px il riepilogo spinge la card «Prossima» col tasto GIOCA sotto la piega
           (misurato giocando una carriera nuova: il tasto principale non si vedeva senza scorrere). Un tocco porta alla partita. Rosso __CPM_NO_G1530 */}
       {(fn.motivo==="partita chiave"||fn.motivo==="chiamata")&&!(typeof window!=='undefined'&&window.__CPM_NO_G1530)&&<div style={{marginTop:SP.xs}}><Btn data-cpm="vai-partita1530" v="secondary" fw onClick={()=>{try{const el=document.querySelector('[data-cpm="prossima-v2"]');if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}catch(_e){}}}>⚽ Vai alla partita</Btn></div>}
@@ -648,7 +650,9 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   _TP235.c=_g235()?((player&&player.club&&player.club.c)||null):null;/* [giro 235 · PO-458] il colore del tasto principale: quello del club del giocatore (src/11, tasto235) */
   /* [giro 853 · PO-956] i seguaci si allineano allo stato a ogni cambio di partite, popolarita' o club: un solo punto, i tre
      percorsi della settimana (giocata, simulata, avanzata) passano tutti da qui. allinea853 e' idempotente. */
-  useEffect(()=>{setPlayer(p=>frenoPop1511(p));},[player.week,player.season,player.popularity]);/* [giro 1511] popolarita' piu' lenta in alto: a ogni rialzo, da qualunque fonte. [giro 1512] PRIMA dei seguaci (allinea853): leggono la popolarita' gia' frenata, niente «sale» e poi «cala» nella stessa settimana */
+  useEffect(()=>{setPlayer(p=>frenoPop1511(p));},[player.week,player.season,player.popularity]);
+  useEffect(()=>{setPlayer(p=>frenoFid2099(p));},[player.week,player.season,player.coachTrust]);/* [giro 2099] fiducia del mister fino al tetto dei risultati (src/17) */
+  useEffect(()=>{const _t2099=setTimeout(()=>setPlayer(p=>frenoFid2099(p)),0);return()=>clearTimeout(_t2099);},[]);/* [giro 2099] dopo la migrazione del caricamento (che riscrive il giocatore e cancellava il riferimento): senza, il primo rialzo dopo ogni caricamento passava libero *//* [giro 1511] popolarita' piu' lenta in alto: a ogni rialzo, da qualunque fonte. [giro 1512] PRIMA dei seguaci (allinea853): leggono la popolarita' gia' frenata, niente «sale» e poi «cala» nella stessa settimana */
   useEffect(()=>{setPlayer(p=>allinea853(p));},[player.matchHistory,player.popularity,player.club,player.season,player.contractExpired,player.transferListed,player.loan]);/* [giro 1059] scadenza, lista cessioni e prestito entrano nell'istantanea del saluto */
   /* [giro 1576 · PO-1803] l'avviso «Partita importante: scrivi un post… lo trovi qui nella Home» usciva a OGNI apertura dell'app finche' il post
      restava in sospeso, anche quando il post non c'era piu' (postAperto853: stessa stagione e al massimo 3 settimane): misurato a fine
@@ -2526,6 +2530,7 @@ const getThisWeekMatchday=()=>{
       if(!player.weekLived){liveCurrentWeek();return;} // rehab session
       doAdvanceWeek();return;                            // advance with injury penalty
     }
+    if(_g2163()&&(player.week||1)>38){doAdvanceWeek();return;}/* [giro 2163 · PO-2390] stagione finita: un tocco chiude la stagione (prima il primo tocco segnava solo la settimana vissuta) */
     if(!player.weekLived){liveCurrentWeek();return;}
     // Sprint 158: national match priority routing
     const _ncq2=player.nationsCupQueue;
@@ -2619,7 +2624,7 @@ const getThisWeekMatchday=()=>{
      coerente e l'autosalvataggio ha gia' scritto); se in 4 s non arriva, si ferma lo stesso. Rosso __CPM_NO_GFERMA = niente tasto fisso e
      il «Ferma» della Home ferma subito come prima. */
   const _gFerma=()=>!(typeof window!=='undefined'&&window.__CPM_NO_GFERMA);
-  const ferma163Ref=useRef(0);const[fermaChiesta163,setFermaChiesta163]=useState(false);const[scena163,setScena163]=useState(false);/* il tasto fisso compare SOLO dove il «Ferma» della card non si vede: scena 3D o finestra aperta (v. sotto) */
+  const ferma163Ref=useRef(0);const[fermaChiesta163,setFermaChiesta163]=useState(false);const[scena163,setScena163]=useState(false);const[coperta2120,setCoperta2120]=useState(false);/* il tasto fisso compare SOLO dove il «Ferma» della card non si vede: scena 3D o finestra aperta (v. sotto) */
   const _fermaSalto163=()=>{if(!_gFerma()){_saltaStop163("fermato da te");return;}if(ferma163Ref.current)return;ferma163Ref.current=Date.now();setFermaChiesta163(true);};
   /* [giro 165 · PO-364 opzione B, decisione PO «B e C insieme»] lo stesso tasto anche da PROFESSIONISTA («Vai al prossimo
      momento»): stessi percorsi veri, ma la fermata «partita» usa la posta allargata posta165 (src/08) e, da professionista,
@@ -2791,6 +2796,11 @@ const getThisWeekMatchday=()=>{
      Le fermate (mercato, chiamate, schermata cambiata...) restano valutate. Finita o saltata la scena, al passo dopo riprende.
      Testimone __CPM_PAUSA3D (tick in pausa / ripresa), rosso __CPM_NO_GSCENA = la corsa avanza sotto la scena. */
   const _scena3dViva=()=>{if(typeof document==='undefined'||(typeof window!=='undefined'&&window.__CPM_NO_GSCENA))return false;
+    /* [giro 2120 · PO-2347, coordinatore 24/12 su foto di Antonio: «un salto non deve mai restare in pausa senza una scena visibile»]
+       la pausa vale solo per cio' che il giocatore vede: la scena in arrivo (1,5 s fra la scelta e il montaggio), il riquadro di una
+       scena (anche senza tela, caricamento lento) o una tela il cui centro non e' coperto. Uno stato aperto senza riquadro o una tela
+       nascosta sotto la Home non fermano piu' la corsa. Rosso __CPM_NO_G2120 = regola del giro 1242. */
+    if(_g2120()){if(Date.now()-(scenaInArrivo1242.current||0)<1500)return true;return _scenaVista2120();}
     /* [giro 1242 · PO-1469, 22/12, Antonio «Quando vai al prossimo momento, si deve mettere in sospensione ... quando ci sono scene 3D»]
        la tela non basta: una scena gia' decisa (stato aperto, o in arrivo nei 250-400 ms fra la scelta e il montaggio) o il suo
        riquadro senza tela (caricamento lento sul telefono) mettono in pausa lo stesso. Rosso __CPM_NO_G1242. */
@@ -2810,6 +2820,12 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{if(!saltaTick163||!salta163||salta163.fase!=="corsa")return;
     try{
       const R=_salta163Ref.current;const _p3d=_scena3dViva();setScena163(_p3d?((_g2120()&&!_scenaVista2120())?"nascosta":true):false);
+      /* [giro 2120] il «Ferma» fisso compare solo se quello della card e' coperto da qualcosa (una finestra, una scena): prima bastava
+         una finestra APERTA nello stato, anche quella che la corsa sceglie da sola senza mostrarla, e i «Ferma» a schermo erano due */
+      if(_g2120()){try{const fb=document.querySelector('[data-cpm="salta163-ferma"]');let cop=true;if(fb){const r=fb.getBoundingClientRect(),H=window.innerHeight,W=window.innerWidth;
+        if(!(r.width>0&&r.height>0)||r.bottom<=0||r.top>=H)cop=false;else{const e=document.elementFromPoint(Math.min(Math.max(r.left+r.width/2,1),W-1),Math.min(Math.max(r.top+r.height/2,1),H-1));
+          if(e&&e.closest&&e.closest('[data-cpm="salta163-ferma-fisso"]'))cop=null;else cop=!(e&&(e===fb||fb.contains(e)));}}
+        if(cop!==null)setCoperta2120(cop);}catch(_e){}}
       if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=window.__CPM_PAUSA3D=window.__CPM_PAUSA3D||{pausa:0,riprese:0,ultima:false};if(_p3d)W.pausa++;else if(W.ultima)W.riprese++;W.ultima=_p3d;}catch(_e){}}
       if(ferma163Ref.current){const _pul=!weekLiveModal&&!showMatchPrompt&&!coachDecision&&!interviewModal;
         if(_p3d||_pul||Date.now()-ferma163Ref.current>4000){ferma163Ref.current=0;setFermaChiesta163(false);return _saltaStop163("fermato da te");}}
@@ -5601,6 +5617,7 @@ const getThisWeekMatchday=()=>{
        e presentazioni»: chi l'aveva appena fatto non capiva cosa restasse. Senza passi d'apertura in sospeso il tasto dice cosa fa
        davvero, «Vivi la Settimana». Rosso __CPM_NO_G1366. */
     if(!player.weekLived&&(player.week||1)===1&&((typeof window!=='undefined'&&window.__CPM_NO_G1366)||openingPending().length>0))return{label:L.startSeason,sub:_sub1368(),color:TH.brandText,disabled:false};
+    if(_g2163()&&(player.week||1)>38&&!player.injured)return{label:"🏁 Chiudi la stagione",sub:`S.${player.season||1} completata — premi e verdetti`,color:TH.brandText,disabled:false};/* [giro 2163 · PO-2390] alla W.39 il tasto diceva «Vivi la settimana · allenamento, eventi e crescita» e serviva solo a segnare la settimana: un tocco a vuoto prima di «Chiudi la stagione» */
     if(!player.weekLived)return{label:L.liveWeek,sub:L.liveWeekSub,color:TH.brandText,disabled:false};
     // Sprint 158: national team matches have priority over club matches
     /* [giro 131 · PO-331] le gare della Nazionale vengono da prossimaNazionale131(): la stessa descrizione
@@ -9658,7 +9675,7 @@ const getThisWeekMatchday=()=>{
           </Modal>
       )}
 
-      {_gFerma()&&salta163&&salta163.fase==="corsa"&&((scena163&&scena163!=="nascosta")||weekLiveModal||showMatchPrompt||coachDecision||interviewModal||careerMomentModal||milestoneModal)&&(<div data-cpm="salta163-ferma-fisso" style={{position:"fixed",left:SP.lg,right:SP.lg,bottom:"calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",zIndex:10060,display:"flex",justifyContent:"center",pointerEvents:"none"}}>
+      {_gFerma()&&salta163&&salta163.fase==="corsa"&&(!_g2120()||coperta2120)&&((scena163&&scena163!=="nascosta")||weekLiveModal||showMatchPrompt||coachDecision||interviewModal||careerMomentModal||milestoneModal)&&(<div data-cpm="salta163-ferma-fisso" style={{position:"fixed",left:SP.lg,right:SP.lg,bottom:"calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",zIndex:10060,display:"flex",justifyContent:"center",pointerEvents:"none"}}>
         {/* [Antonio 15/12 «sembra accavallarsi in maniera non armonica»] niente fondo nero col filo bianco e niente doppione con la card: il tasto fisso c'e' solo dove la card non si vede (scena 3D, finestre) ed e' una pillola del tema (fondo card, filo card, testo del brand, ombra morbida) */}
         {(scena163&&scena163!=="nascosta"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1242))?(/* [giro 1242 · PO-1469, 22/12] sopra una scena 3D la corsa e' IN PAUSA e lo dice: stato a sinistra, «Ferma» piccolo a destra (prima la pillola «Ferma il salto» faceva credere che le settimane scorressero sotto la scena) */
           <div data-cpm="salta1242-pausa" role="status" style={{pointerEvents:"auto",width:"100%",maxWidth:380,minHeight:52,boxSizing:"border-box",display:"flex",alignItems:"center",gap:SP.md,padding:"6px 6px 6px "+SP.lg+"px",borderRadius:RAD.lg,border:"1px solid "+TH.cardBorder,background:TH.card,boxShadow:"0 4px 16px rgba(0,0,0,0.35)"}}>

@@ -16,6 +16,7 @@ const srv = await startServer(process.env.MROOT || undefined);/* MROOT: pagina c
 const page = await browser.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
 const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 160)));
 await page.addInitScript(() => { window.__CPM_POP224 = 1; });
+if (process.env.SCELTA === 'mista') await page.addInitScript(() => { window.__SCELTA2099 = 1; });/* [giro 2099] SCELTA=mista: nelle finestre e nelle scelte della Home un pulsante a rotazione invece del primo (la prima risposta e' spesso quella che alza fiducia e morale) */
 if (process.env.NAZ) await page.addInitScript(N => { window.__NAZ1786 = N; }, process.env.NAZ);/* [giro 1786] NAZ: nazione dell'eroe */
 if (process.env.FLAG) await page.addInitScript(F => { for (const k of F.split(',')) window[k] = 1; }, process.env.FLAG);/* [giro 1519] interruttori di prova (es. FLAG=__CPM_NO_G1519) *//* le card della home che chiedono una presa d'atto diventano finestre, come in gioco */
 await page.addInitScript(([REC, REV, CAP]) => { if (CAP !== '') window.__RECCAP = +CAP; if (REC !== '') window.__REC = +REC; if (REV !== '') window.__REV = +REV; }, [process.env.REC || '', process.env.REV || '', process.env.RECCAP || '']);/* taratura simulata (solo con MROOT) */
@@ -89,7 +90,7 @@ for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
          copriva tutte le settimane seguenti e la prima stagione da pro passava senza un solo evento della settimana */
       if (!bt.length) { const cx = [...dl.querySelectorAll('button')].find(b => vis(b) && !b.disabled && /^(chiudi|×|✕)$/i.test((b.getAttribute('aria-label') || b.innerText || '').trim()));
         if (cx) { cx.click(); return 'chiudi'; } return null; }
-      const b = bt[0]; const tx = (b.innerText || '').trim().slice(0, 60); b.click(); return tx || '?'; });
+      const b = window.__SCELTA2099 ? bt[(window.__SC2099 = (window.__SC2099 || 0) + 7) % bt.length] : bt[0]; const tx = (b.innerText || '').trim().slice(0, 60); b.click(); return tx || '?'; });
     if (!t) break; clic.push(t); await sleep(250);
   }
   /* [giro 1480] il giocatore risponde anche alle scelte «Da decidere» della Home (scelte199: shooting, capitoli d'eta', saghe…): senza,
@@ -100,7 +101,7 @@ for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
       const chiusi = [...sc.querySelectorAll('button[aria-expanded="false"]')].filter(vis);
       if (chiusi.length) { chiusi.forEach(h => { try { h.click(); } catch (_e) {} }); return '(apro)'; }
       const bt = [...sc.querySelectorAll('button')].filter(b => vis(b) && !b.disabled && !b.hasAttribute('aria-expanded') && !/^(scegli|chiudi)/i.test((b.innerText || '').trim()) && !/^dec1253/.test(b.getAttribute('data-cpm') || ''));
-      if (!bt.length) return null; const b = bt[0]; const tx = (b.innerText || '').trim().slice(0, 60); b.click(); return tx || '?'; });
+      if (!bt.length) return null; const b = window.__SCELTA2099 ? bt[(window.__SC2099 = (window.__SC2099 || 0) + 7) % bt.length] : bt[0]; const tx = (b.innerText || '').trim().slice(0, 60); b.click(); return tx || '?'; });
     if (!t) break; if (t !== '(apro)') clic.push('scelta: ' + t); await sleep(250);
   }
   /* [giro 1514] l'intervista (finestra con «Scegli il tono della risposta») la risponde il giocatore: senza, resta aperta per settimane (falsa ripetizione) */
