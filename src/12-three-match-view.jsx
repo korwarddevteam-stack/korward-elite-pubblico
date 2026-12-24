@@ -19312,13 +19312,20 @@ sr.current._c1272v=true;
             const _a1=_ps+0.5,_a2=_ps-0.5;_q.tt=Math.abs(_df(_a1))<=Math.abs(_df(_a2))?_a1:_a2;_q.s7=_q.tt===_a1?0.5:-0.5;
             /* [giro 2181 PO-2408, rosso __CPM_NO_G2181, guardiano portiere-festa-2181] LA CAMERA NON GIRA DIETRO AL PORTIERE BATTUTO. MISURATO (partita vera seme 70, gol sotto porta): mentre si rialza dal tuffo il
                portiere non ha la guida che lo scansa (giro 1806) e la camera, girando attorno all'eroe, gli passava alle spalle a 2-3 u: la sua schiena copriva il marcatore per 0,6 s. Se il portiere (entro 4,6 u
-               dall'eroe) sta sull'arco piu' corto, si arriva davanti all'eroe dall'altra parte, quando quella e' libera e il giro resta sotto i 3,8 radianti. */
-            if(_g17&&awayGkMesh&&!(typeof window!=='undefined'&&window.__CPM_NO_G2181)){const gx=awayGkMesh.position.x-hero.position.x,gz=awayGkMesh.position.z-hero.position.z;if(Math.hypot(gx,gz)<4.6){
-              const dg=_df(Math.atan2(gx,gz)),su=d=>{const a=dg*Math.sign(d)<-0.4?dg+2*Math.PI*Math.sign(d):dg;return a*Math.sign(d)<Math.abs(d)+0.4;},d0=_df(_q.tt);
-              if(su(d0)){const o=_q.tt===_a1?_a2:_a1;let d1=_df(o);if(d1*d0>0||!d1)d1-=2*Math.PI*Math.sign(d0);if(!su(d1)&&Math.abs(d1)<3.8){_q.tt=o;_q.s7=-_q.s7;_q.v81=Math.sign(d1);}
-                if(_CPM_TEST)window.__CPM_G2181={d0:+d0.toFixed(2),d1:+d1.toFixed(2),dg:+dg.toFixed(2),v:_q.v81||0};}}}
+               dall'eroe) sta sull'arco piu' corto o davanti all'inquadratura d'arrivo, si sceglie il giro piu' breve fra i quattro (due spalle, due versi) che lo evita, sotto i 3,8 radianti. */
+            if(_CPM_TEST&&window.__CPM_OST2181&&awayGkMesh){S6._n81=(S6._n81|0)+1;_q.o81=_q.tt+(S6._n81%2||Math.abs(_df(_q.tt))<1.8?0:-1.2*Math.sign(_df(_q.tt)));}/* solo banco: il portiere battuto e' provocato a 1,6 u dall'eroe, un gol dove la camera arriverebbe, il gol dopo 1,2 rad prima, sulla sua strada (se il giro e' lungo) */
+            if(_q.o81!=null){awayGkMesh.position.x=hero.position.x+Math.sin(_q.o81)*1.6;awayGkMesh.position.z=hero.position.z+Math.cos(_q.o81)*1.6;}
+            if(_g17&&awayGkMesh&&!(typeof window!=='undefined'&&window.__CPM_NO_G2181)){const gx=awayGkMesh.position.x-hero.position.x,gz=awayGkMesh.position.z-hero.position.z,gd=Math.hypot(gx,gz);if(gd<4.6){
+              const dg=_df(Math.atan2(gx,gz)),m=clamp(1.1/Math.max(gd,0.3),0.4,0.85),su=d=>{const a=dg*Math.sign(d)<-0.4?dg+2*Math.PI*Math.sign(d):dg;return a*Math.sign(d)<Math.abs(d)+m;},d0=_df(_q.tt);
+              if(su(d0)){let b=null;for(const a of [_a1,_a2]){const w=_df(a);for(const d of [w,w-2*Math.PI*(Math.sign(w)||1)])if(!su(d)&&Math.abs(d)<3.8&&(!b||Math.abs(d)<Math.abs(b.d)))b={a,d};}
+                if(!b){/* il portiere e' proprio davanti all'eroe: ci si ferma un attimo prima o dopo di lui, fra il profilo e i tre quarti, senza attraversarlo (salvo partire gia' alle sue spalle) */const g=m+0.1,v=dg<0?-1:1,L=[dg-v*g,dg+v*g-v*2*Math.PI];if(Math.abs(dg)<m)L.push(dg+v*g);
+                  for(const d of L){let e=_tc+d-_ps;while(e>Math.PI)e-=2*Math.PI;while(e<-Math.PI)e+=2*Math.PI;if(Math.abs(d)<3.8&&Math.abs(e)<1.35&&(!b||Math.abs(e)<Math.abs(b.e)))b={a:_ps+e,d,e};}}
+                if(b){_q.tt=b.a;_q.s7=b.a-_ps;_q.g77=0;/* e niente giro lento attorno a lui (ripresa 3 del 1977): ripasserebbe dietro al portiere */_q.v81=Math.abs(b.d)>2.5?Math.sign(b.d):0;}
+                if(_CPM_TEST)window.__CPM_G2181={ps:+_df(_ps).toFixed(2),d0:+d0.toFixed(2),d:b?+b.d.toFixed(2):null,dg:+dg.toFixed(2),m:+m.toFixed(2),v:+_v7.toFixed(1)};if(_CPM_TEST&&Array.isArray(window.__CPM_D81))window.__CPM_D81.push(window.__CPM_G2181);}}}
             _q.d0=_df(_q.tt);_q.th=_tc;_q.th0=_tc;_q.r=clamp(Math.hypot(camera.position.x-hero.position.x,camera.position.z-hero.position.z),4,16);
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&window.__CPM_G1413){const W=window.__CPM_G1413;W.k=(W.k|0)+1;W.ps=+_ps.toFixed(3);W.tc=+_tc.toFixed(3);W.tt=+_q.tt.toFixed(3);}}}
+        if(_q.o81!=null&&awayGkMesh){const m=awayGkMesh.position,cx=camera.position.x-hero.position.x,cz=camera.position.z-hero.position.z,l=Math.hypot(cx,cz)||1;m.x=hero.position.x+Math.sin(_q.o81)*1.6;m.z=hero.position.z+Math.cos(_q.o81)*1.6;
+          const gx=m.x-hero.position.x,gz=m.z-hero.position.z,al=(gx*cx+gz*cz)/l;if(Array.isArray(window.__CPM_P2181)&&window.__CPM_P2181.length<4000)window.__CPM_P2181.push([P.hlSitKey,+al.toFixed(2),+(Math.abs(gx*cz-gz*cx)/l).toFixed(2),+l.toFixed(2)]);}/* testimone: portiere lungo e di lato alla linea eroe-camera */
         if(_q.th!=null){/* il ritorno: la regia dell'esito riprende con la dissolvenza del giro 656 dal lato da cui guardava. Per non farle fare
            mezzo giro in 1,6 s (frustata), la camera torna al lato di partenza PRIMA che l'esultanza finisca, a 1,3 rad al secondo */
           const _dur=(_pp.dur||2.4);let _dr=_q.tt-_q.th0;while(_dr>Math.PI)_dr-=2*Math.PI;while(_dr<-Math.PI)_dr+=2*Math.PI;

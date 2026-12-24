@@ -11,9 +11,10 @@ Voce nuova (giro 2181, PO-2408): esultanza sotto porta, il portiere battuto non 
 
 ## 2181 — PO-2408
 - Difetto: gol sotto porta. La camera, girando attorno all'eroe, passava alle spalle del portiere che si rialzava: la sua schiena copriva il marcatore per circa mezzo secondo.
-- Ora: se il portiere (entro 4,6 u dall'eroe) sta sull'arco piu' corto, la camera arriva davanti all'eroe dall'altra parte, quando quella e' libera e il giro resta sotto 3,8 rad.
+- Ora: se il portiere (entro 4,6 u dall'eroe) sta sulla strada della camera o davanti all'arrivo, si sceglie il giro piu' breve che lo evita (due spalle, due versi, sotto 3,8 rad); se e' proprio davanti all'eroe la camera si ferma un attimo prima di lui, fra profilo e tre quarti.
+- Rifatto dopo l'unione di main: col giro 2027 il portiere battuto resta a terra piu' a lungo, davanti al marcatore, e la prima stesura non bastava.
 - Codice: `_fr1413` in `src/12-three-match-view.jsx`. Rosso `__CPM_NO_G2181`.
-- Guardiano `portiere-festa-2181`: fotogrammi di fila con un corpo a meno di 3 u dall'obiettivo, verde 2, rosso 14.
+- Guardiano `portiere-festa-2181` (banco, quattro gol, portiere provocato): fotogrammi col marcatore coperto, verde 0 in ogni gol, rosso 33, 25, 8, 8.
 - Limite: vale per l'esultanza da solo, non per l'abbraccio di gruppo (li' decide la regola del giro 651/656).
 
 Scelte ed esiti invariati, nessun disegno in piu'.
