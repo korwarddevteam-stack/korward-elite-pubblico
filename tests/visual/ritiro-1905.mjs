@@ -3,7 +3,8 @@
    Ritiro aperto dal percorso vero (apriRitiro del giro 489), 384 x 758 (telefono di Antonio), corpi accesi, di giorno; si percorrono TUTTE le pagine.
    (A) in ogni scena viva, in tre momenti (1,5 · 3 · 4,5 s), nessun corpo alto piu' del 22% del quadro esce dal bordo per piu' del 12% della sua sagoma;
    (B) nella foto di squadra la panca e' quella vera (gruppo panca1905) e nessun oggetto marcato sparsa1905 (palloni sparsi, cassa, sacca) e' visibile.
-   Rosso window.__CPM_NO_G1905: atteso almeno un corpo tagliato, la panca a blocco e gli oggetti sparsi visibili. Foto in out/ritiro-1905/. */
+   (C) [giro 1906] nell'arrivo il pullman del club c'e' ed e' nel quadro (testimone __CPM_R518.bus1906).
+   Rosso window.__CPM_NO_G1905 + __CPM_NO_G1906 (pullman assente): atteso almeno un corpo tagliato, la panca a blocco e gli oggetti sparsi visibili. Foto in out/ritiro-1905/. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, sleep } from './lib/harness.mjs';
 import { apriRitiro, attendiPronta, clicca } from './misura-489.mjs';
@@ -17,7 +18,7 @@ const tagliati = page => page.evaluate(() => { const D = window.__CPM_R481_DBG, 
     if (h > 0.22 && (fx > 0.12 || fy > 0.12)) out.push({ slot: u.o && u.o.slot, h: +h.toFixed(2), fx: +fx.toFixed(2), fy: +fy.toFixed(2) }); }
   return out; });
 async function braccio(rosso) {
-  const { ctx, page, err, ok } = await apriRitiro(b, srv.address().port, { __CPM_GLB: true, __CPM_TOD: 'day', ...(rosso ? { __CPM_NO_G1905: 1 } : {}) }, { viewport: { width: 384, height: 758 } });
+  const { ctx, page, err, ok } = await apriRitiro(b, srv.address().port, { __CPM_GLB: true, __CPM_TOD: 'day', ...(rosso ? { __CPM_NO_G1905: 1, __CPM_NO_G1906: 1 } : {}) }, { viewport: { width: 384, height: 758 } });
   const s = await attendiPronta(page); const R = { rosso, ok, pronta: !!(s && s.pronta), scene: [], tagli: [], foto: null, pe: err };
   await page.waitForFunction(() => { const v = window.__CPM_VELO1029; return !v || v.rivelate >= v.velate; }, null, { timeout: 30000 }).catch(() => {});
   for (let k = 0; k < 14; k++) {
@@ -26,9 +27,10 @@ async function braccio(rosso) {
     if (m === 'foto') { await sleep(2500); R.foto = await page.evaluate(() => { const D = window.__CPM_R481_DBG; if (!D) return null; let sparse = 0; D.scene.traverse(o => { if (o.userData && o.userData.sparsa1905) { let v = true; for (let p = o; p; p = p.parent) if (!p.visible) v = false; if (v) sparse++; } });
         return { panca: !!(D.S.panca && D.S.panca.userData.panca1905), pancaVis: !!(D.S.panca && D.S.panca.visible), sparse }; });
       await page.screenshot({ path: `${OUT}${rosso ? 'rosso' : 'verde'}-foto.png` }); }
-    else if (m) { R.scene.push(sc); for (const t of [1500, 1500, 1500]) { await sleep(t); const q = await tagliati(page); if (q === null) R.cieco = true; else if (q.length) R.tagli.push({ sc, q }); }
+    else if (m) { R.scene.push(sc); if (sc === 'arrivo') { await page.waitForFunction(() => { const x = (window.__CPM_R518 || {}).bus1906; return x && x.vis && x.dentro; }, null, { timeout: 8000 }).catch(() => {}); R.bus = await page.evaluate(() => (window.__CPM_R518 || {}).bus1906 || null); }/* si aspetta un evento, non un tempo: nei primi fotogrammi la scena non e' ancora posata */ for (const t of [1500, 1500, 1500]) { await sleep(t); const q = await tagliati(page); if (q === null) R.cieco = true; else if (q.length) R.tagli.push({ sc, q }); }
       await page.screenshot({ path: `${OUT}${rosso ? 'rosso' : 'verde'}-${k}-${sc}.png` }); }
-    if (!(await clicca(page, '^Avanti'))) break; await sleep(800);
+    const prima = await page.evaluate(() => (window.__CPM_R518 || {}).scena || null);
+    if (!(await clicca(page, '^Avanti'))) break; await page.waitForFunction(p => ((window.__CPM_R518 || {}).scena || null) !== p, prima, { timeout: 5000 }).catch(() => {}); await sleep(500);/* il testimone si aggiorna a scena posata: senza attesa leggeva la pagina di prima */
   }
   await ctx.close(); console.log(JSON.stringify(R)); return R;
 }
@@ -40,6 +42,8 @@ try {
   if (!Rr.tagli.length) no('A rosso: nessun corpo tagliato (il guardiano non vede)'); else console.log(`A rosso: ${Rr.tagli.length} momenti con corpi tagliati (${[...new Set(Rr.tagli.map(t => t.sc))].join(', ')})`);
   if (V.foto && !(V.foto.panca && V.foto.pancaVis && V.foto.sparse === 0)) no(`B verde: ${JSON.stringify(V.foto)}`); else if (V.foto) console.log(`B verde: panca vera, oggetti sparsi visibili 0`);
   if (Rr.foto && !(!Rr.foto.panca && Rr.foto.sparse > 0)) no(`B rosso: ${JSON.stringify(Rr.foto)}`); else if (Rr.foto) console.log(`B rosso: panca a blocco, oggetti sparsi visibili ${Rr.foto.sparse}`);
+  if (!V.scene.includes('arrivo')) no('C scena arrivo non vista (non giudicato)'); else if (!(V.bus && V.bus.vis && V.bus.dentro)) no(`C verde: pullman ${JSON.stringify(V.bus)}`); else console.log('C verde: il pullman c\'e\' ed e\' nel quadro dell\'arrivo');
+  if (Rr.bus) no(`C rosso: pullman ${JSON.stringify(Rr.bus)} (atteso assente)`); else console.log('C rosso: nessun pullman');
 } catch (e) { no('ERRORE ' + e.message); }
 await b.close(); srv.close();
 console.log(ok ? 'ritiro-1905: VERDE' : 'ritiro-1905: ROSSO'); process.exit(ok ? 0 : 1);
