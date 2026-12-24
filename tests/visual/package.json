@@ -1407,6 +1407,8 @@
     "primo-piano-1700": "node primo-piano-1700.mjs",
     "gol-diversi-1977": "node gol-diversi-1977.mjs",
     "contrasto-1978": "node contrasto-1978.mjs",
+    "ritmo-1979": "node ritmo-1979.mjs",
+    "occasione-2082": "node occasione-2082.mjs",
     "esultanza-fronte-1413": "node esultanza-fronte-1413.mjs",
     "esultanza-avversari-1414": "node esultanza-avversari-1414.mjs",
     "punizione-lenta-1440": "node punizione-lenta-1440.mjs",

@@ -13441,7 +13441,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                  </div>
                )}
               {screenFlash&&<div style={{position:"absolute",inset:0,background:screenFlash.col,zIndex:20,pointerEvents:"none",animation:`fadeFlash ${screenFlash.dur}ms ease-out forwards`}}/>}
-              {cutFx&&<div key={cutFx.key} data-cut758="1" style={{position:"absolute",inset:0,background:"#000",zIndex:30,pointerEvents:"none",animation:`blackCut ${cutFx.dur}ms ease-in-out forwards`}}/>}
+              {cutFx&&<div key={cutFx.key} data-cut758="1" style={{position:"absolute",inset:0,background:"#000",zIndex:30,pointerEvents:"none",animation:`${phase==='hl_intro'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1979)?'blackCutPieno':'blackCut'/* [giro 1979] si entra dal campo 2D: a stacco non ancora nero si vedeva per un fotogramma la scena vecchia */} ${cutFx.dur}ms ease-in-out forwards`}}/>}
               {/* [7.919 — C12] LA SCELTA E' UNA SCENA. Velo a schermo intero (quindi anche sopra il D-pad:
                   e' la seconda difesa contro il tocco involontario segnalato dal PO), faccia di chi parla,
                   frase, tempo visibile, opzioni larghe. La partita era gia' ferma dal 7.682. */}
