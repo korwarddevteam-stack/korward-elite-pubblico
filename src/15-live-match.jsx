@@ -3161,7 +3161,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     return{key:1000+_n*10,side:"H",dir:_ty<48.5?-1:(_ty>51.5?1:0),high:false,scored:_e==="goal",wide:_e==="wide"||_e==="post",post:_e==="post",blocked:_e==="blocked",
       nome:(t.chi&&t.chi.nome)||null,esito:_e,min:min|0,eroe:false,pun926:{x:+x.toFixed(1),y:+y.toFixed(1),ty:+_ty.toFixed(1)},t0:Date.now()};};
   useEffect(()=>{if(!_CPM_TEST||typeof window==='undefined')return;window.__CPM_VIS926_FORCE=(e,x,y,ty,eroe)=>{try{const _v=vis926Da({esito:e||'saved',from:{x:(x!=null?+x:79)-1.2,y:(y!=null?+y:58)},to:{y:(ty!=null?+ty:46)},chi:{nome:eroe?((player&&player.name)||"PROVA"):"PROVA"}},clockRef.current|0);if(eroe&&!(window.__CPM_NO_G932)){_v.eroe=true;_v.eroe932=true;}/* [giro 932] eroe=true: la punizione dell'eroe (solo collaudo) */vis204Ref.current=_v;setVis204(_v);setCutFx({key:Date.now(),dur:520});return _v.pun926;}catch(_x){return false;}};},[]);// eslint-disable-line -- [giro 926] solo collaudo (?cpmtest=1)
-  useEffect(()=>{if(!_CPM_TEST||typeof window==='undefined')return;window.__CPM_VIS204_FORCE=(e,er)=>{try{const _e=e||'saved';const _v={key:1000+(vis204N.current++)*10,side:"H",dir:1,high:false,scored:_e==="goal",wide:_e==="wide"||_e==="post",post:_e==="post",nome:"PROVA",esito:_e,min:clockRef.current|0,eroe:!!er,t0:Date.now()};vis204Ref.current=_v;setVis204(_v);return true;}catch(_x){return false;}};},[]);// eslint-disable-line -- [giro 204] solo collaudo (?cpmtest=1): apre la scena di sola visione con un esito dato, per foto e sonde
+  useEffect(()=>{if(!_CPM_TEST||typeof window==='undefined')return;window.__CPM_VIS204_FORCE=(e,er,dir,alto)=>{try{const _e=e||'saved';const _v={key:1000+(vis204N.current++)*10,side:"H",dir:dir==null?1:dir,high:!!alto,scored:_e==="goal",wide:_e==="wide"||_e==="post",post:_e==="post",nome:"PROVA",esito:_e,min:clockRef.current|0,eroe:!!er,t0:Date.now()};vis204Ref.current=_v;setVis204(_v);return true;}catch(_x){return false;}};},[]);// eslint-disable-line -- [giro 204] solo collaudo (?cpmtest=1): apre la scena di sola visione con un esito dato, per foto e sonde
   /* [giro 191 PO-403 B — stacco «breve col tabellone» fra un rigore e l'altro. Rosso __CPM_NO_G191B] Al cambio di rigore (dal secondo in
      poi) lo schermo va al nero per STACCO191_MS col tabellino ✓ ✗ sopra; sotto il nero il 3D rifa' la scena (src/12, _sh191) e la
      rincorsa parte dopo lo stacco. Solo presentazione: la serie, gli esiti e i tempi del tabellino restano quelli di prima. */
@@ -3188,6 +3188,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
        seq=seq.slice(0,cut);}
       const r2=seededRng((seed^0x9e3779b9)>>>0);
       seq.forEach(k=>{k.dir=[-1,0,1][Math.floor(r2()*3)];k.high=r2()<0.38;k.wide=!k.scored&&r2()<0.30;});
+      /* [giro 1768 PO-1995, rosso __CPM_NO_G1768] mai tre rigori di fila dallo stesso lato (misurato: cinque su cinque a destra); il tiro fuori centrale e' un tiro alto. Solo la mira: esiti e sorteggio invariati */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G1768))seq.forEach((k,i)=>{if(i>1&&k.dir===seq[i-1].dir&&k.dir===seq[i-2].dir)k.dir=[-1,0,1].filter(d=>d!==k.dir)[hashStr('lato1768|'+seed+'|'+i)%2];if(k.wide&&!k.dir)k.high=true;});
       /* nomi VERI: i tuoi dal roster (l'eroe calcia l'ULTIMO della tua serie — suspense), i loro dal roster
          avversario (generateTeamRoster funziona anche sulle nazionali: pesca i nomi dalla nat del club) */
       const _rosH=(typeof generateTeamRoster==="function")?generateTeamRoster(player.club||{id:"x",nat:"🇮🇹"},player.season||1):null;
@@ -3224,7 +3226,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       }else
       seq.forEach(k=>{if(k.side==="H"){k.hero=(_hIx416>=0?hIx===_hIx416:hIx===_hLast)&&!_heroOut178;k.kicker=k.hero?(player.name||"Tu"):(_nH416[hi++]||("Compagno "+(hi+1)));hIx++;}else{k.kicker=_nA[ai++]||("Avversario "+(ai+1));}});
       if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO416K=seq.filter(k=>k.side==="H").map(k=>k.hero?"*EROE*":k.kicker);
-      if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO1562=seq.map(k=>({s:k.side,n:k.kicker,h:!!k.hero}));/* [giro 1562] testimone: tutta la serie con i nomi */
+      if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO1562=seq.map(k=>({s:k.side,n:k.kicker,h:!!k.hero,d:k.dir,e:k.scored?'goal':k.wide?'wide':'saved'}));/* [giro 1562] testimone: tutta la serie con i nomi */
       soDoneRef.current=false;
       setSoState({seq,won,step:-2,hs:0,as:0,cur:null,done:false});
       setSoFx(null);
