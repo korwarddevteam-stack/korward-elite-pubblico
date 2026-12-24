@@ -990,6 +990,8 @@
     "recupero-2009": "node recupero-2009.mjs && FL=__CPM_NO_G2009 node recupero-2009.mjs",
     "formazioni-2010": "node formazioni-2010.mjs && FL=__CPM_NO_G2010 node formazioni-2010.mjs",
     "festa-2011": "node festa-2011.mjs && FL=__CPM_NO_G2011 node festa-2011.mjs",
+    "messaggi-2077": "node messaggi-2077.mjs && FL=__CPM_NO_G2077 node messaggi-2077.mjs",
+    "cronaca-2078": "node cronaca-2078.mjs && FL=__CPM_NO_G2078 node cronaca-2078.mjs",
     "gol-1989": "node gol-1989.mjs && FL=__CPM_NO_G1989 node gol-1989.mjs && FL=__CPM_NO_G1989B node gol-1989.mjs",
     "alberi-1756": "node alberi-1756.mjs",
     "gala-1757": "node gala-1757.mjs",
