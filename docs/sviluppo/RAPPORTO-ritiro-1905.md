@@ -54,3 +54,21 @@ primo piano 5,2% (rosso 0,6%, il prato). Verdi: ritiro-1905, ritiro-701, ritiro-
 braccia-1875: verde ok, rosso NON confermato su questo ramo (flessione 76 contro >90); sulla punta del suo ramo passa. Segnalato.
 Non girati: gate completo, partita-vera (nessun file di partita toccato), ritiro-1182/1029/968/971/1514 in questo giro.
 Foto: `giri/ritiro-1905/test-atletici-pettorine-prima-dopo-384.jpg`, `giri/ritiro-1905/pettorine-da-vicino.jpg`.
+
+## Terzo giro (1910-1911): costo e varietà
+- Misura (sonda `costo-ritiro-1910.mjs`, stessa macchina, prima = rossi 1905-1908 accesi): i giri 1905-1908 costavano fino a +22% di chiamate
+  di disegno (scatti 277 → 338) e +15-24% di geometrie vive; triangoli +0-2%. I fotogrammi del banco software oscillano troppo per giudicare.
+- 1910 / PO-2137: `_cuci1910` (src/16) cuce gli oggetti fermi (panca, pullman, fotocellule, corsie, tabellone) in una mesh per materiale.
+  Stesso aspetto. Ora: chiamate +1-7% sulle scene (scatti 296), la foto −7% (272 contro 294), geometrie +8-14%. Rosso `__CPM_NO_G1910`.
+- 1911 / PO-2138: varietà fra le stagioni. Causa misurata: `hashStr` di due stagioni vicine differisce di pochi bit, quindi il seme del
+  ritiro era quasi uguale ogni anno: ora sempre «sera» (R(9001) = 0,79 dalla stagione 1 alla 9) e scene nello stesso ordine 7 stagioni su
+  10. Ora il seme passa da `_mix32` (`_semeRitiro1911`, anche in src/18 per l'ordine delle scene) e il paesaggio segue il clima della
+  località del piano (`_paes1911`): monti, acqua (lago o mare, colline basse, cielo terso), pini (quasi solo abeti), caldo (erba e
+  colline bruciate, chiome olivastre, cielo velato), valle (cielo coperto, foschia vicina), collina. Rosso `__CPM_NO_G1911`.
+  ⚠️ L'acqua sta oltre gli alberi e dalle camere attuali quasi non si vede: il luogo si riconosce soprattutto da cielo e alberi.
+Guardiano `npm run ritiro-1911`: (C) mesh negli oggetti di scena scatti 22 / arrivo 11 (rosso 77 / 26); (V) per tre club e dieci stagioni
+8-10 ordini diversi, giorno e sera, 5-6 paesaggi (rosso 3-4 ordini, quasi sempre sera, 2 paesaggi). ritiro-1774 ora gira col paesaggio
+fisso (`__CPM_NO_G1911`): la stagione del suo salvataggio è una pineta e (A) conta le chiome delle latifoglie.
+Verdi: ritiro-1911, ritiro-1905, ritiro-518, ritiro-701, ritiro-489, ritiro-1774, ritiro-1182, corsa-ritiro-1824, test:logic.
+Non girati: gate, partita-vera, career-critical (in src/18 cambia solo il seme dell'ordine delle scene del ritiro).
+Foto: `giri/ritiro-1905/stagioni-prima-dopo-384.jpg` (stagioni 3, 4, 5: prima e dopo, prima pagina e foto di squadra).

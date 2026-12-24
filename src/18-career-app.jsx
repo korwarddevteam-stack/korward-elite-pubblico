@@ -8443,7 +8443,7 @@ const getThisWeekMatchday=()=>{
     /* [giro 518 PO-739] una scena per pagina (sceneRitiro518, src/16: pura, dal seme club+stagione) e il racconto in UNA schermata: la tela 3D
        cede altezza (fino a 96 px) invece di far scorrere la scheda, che non ha piu' un tetto. Rosso __CPM_NO_G518 = giro 489. */
     const _on518=_campo489&&(typeof _g518==='function')&&_g518();
-    const _sc518=_on518?sceneRitiro518(_bs.map(b=>b.scena==="foto"?"foto":b.scena==="tiri"?"tiri481":(b.k5||"amichevole")),Math.abs(hashStr(String((player.club&&player.club.id)||"x")+"|r518|"+(player.season||1))),plan.events):null;
+    const _sc518=_on518?sceneRitiro518(_bs.map(b=>b.scena==="foto"?"foto":b.scena==="tiri"?"tiri481":(b.k5||"amichevole")),_semeRitiro1911(player.club&&player.club.id,"r518",player.season||1),plan.events):null;/* [giro 1911] seme mescolato: prima le scene venivano nello stesso ordine 7 stagioni su 10 */
     try{if(_sc518&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&Array.isArray(window.__CPM_R518_FORZA))window.__CPM_R518_FORZA.forEach((x,k)=>{if(x&&_sc518[k]!=="foto"&&k<_sc518.length)_sc518[k]=x;});}catch(_e){}/* solo banco: scene forzate per pagina (il guardiano le prova tutte e dieci) */
     const _modoSt=_b.scena==="foto"?"foto":((_sc518&&_sc518[_i])||"vivo");
     return(

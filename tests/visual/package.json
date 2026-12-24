@@ -963,6 +963,7 @@
     "ufficio-1771": "node ufficio-1771.mjs",
     "ritiro-1774": "node ritiro-1774.mjs",
     "ritiro-1905": "node ritiro-1905.mjs",
+    "ritiro-1911": "node ritiro-1911.mjs",
     "revisione-1775": "node revisione-1775.mjs",
     "revisione-1810": "node revisione-1810.mjs",
     "ospedale-1772": "node ospedale-1772.mjs",
