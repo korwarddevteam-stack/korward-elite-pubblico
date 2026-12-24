@@ -1327,8 +1327,17 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
        poi resta, piu' vecchio no. Prima non scadeva mai: alla 1ª settimana della stagione 2 usciva «Qualificazioni Europeo · giornata
        4 di 8 (sim): 0–0 vs Turchia · Cap #9» della sosta della settimana 35, dopo la Coppa delle Nazioni d'estate. La settimana prima
        della 1ª e' l'estate della stagione prima (39). Rosso __CPM_NO_G1666. */
-    const _cur1666=notifWkRef.current,_prev1666=(_cur1666%100===1)?_cur1666-100+38:_cur1666-1,_no1666=typeof window!=="undefined"&&window.__CPM_NO_G1666;
-    while(nx&&nx.wk&&(nx.iv247?(!_no1666&&nx.wk<_prev1666):nx.prio?(!(typeof window!=="undefined"&&window.__CPM_NO_G1664)&&nx.wk<(_no1666?_cur1666-1:_prev1666)):nx.wk<_cur1666))nx=notifQRef.current.shift();/* stantio: la settimana e' cambiata · [giro 1664] anche un prioritario (il risultato della gara) scade dopo una settimana: in carriera vera il «Vittoria 2–0 … voto 7,7» della 6ª settimana usciva alla 10ª, da infortunato, come fosse l'ultima gara (coda ferma dietro i momenti a tutto schermo). Il risultato della settimana appena chiusa resta. Rosso __CPM_NO_G1664 */
+    /* [giro 1668] col cambio di stagione nessun avviso trattenuto passa d'estate: MISURATO (carriera di 4 stagioni) alla 1ª settimana
+       della S4 uscivano «Estate: sei convocato per la Coppa delle Nazioni! … 3 partite prima della nuova stagione» e «Partita importante:
+       scrivi un post», nati alla 39 della S3, a Coppa gia' giocata. Rosso __CPM_NO_G1668. */
+    const _no1668=typeof window!=="undefined"&&window.__CPM_NO_G1668;
+    const _cur1666=notifWkRef.current,_prev1666=(_cur1666%100===1)?(_no1668?_cur1666-100+38:_cur1666):_cur1666-1,_no1666=typeof window!=="undefined"&&window.__CPM_NO_G1666;
+    /* [giro 1667] un avviso GIA' a schermo, rimesso in coda perche' si e' aperta una scena, si rivede solo nella stessa settimana.
+       MISURATO (carriera vera, misura-racconti-1480 con __CPM_TOAST1667): «Contusione in partita! Stop: 1 settimana.» nato e mostrato
+       alla settimana 38, rimesso in coda dalla scena e rivisto alla 39 dopo una gara dell'Europeo giocata senza di te: sembrava un
+       infortunio nuovo. Rosso __CPM_NO_G1667. */
+    const _no1667=typeof window!=="undefined"&&window.__CPM_NO_G1667;
+    while(nx&&nx.wk&&(nx.iv247?(!_no1666&&nx.wk<((nx.visto1667&&!_no1667)?_cur1666:_prev1666)):nx.prio?(!(typeof window!=="undefined"&&window.__CPM_NO_G1664)&&nx.wk<(_no1666?_cur1666-1:_prev1666)):nx.wk<_cur1666))nx=notifQRef.current.shift();/* stantio: la settimana e' cambiata · [giro 1664] anche un prioritario (il risultato della gara) scade dopo una settimana: in carriera vera il «Vittoria 2–0 … voto 7,7» della 6ª settimana usciva alla 10ª, da infortunato, come fosse l'ultima gara (coda ferma dietro i momenti a tutto schermo). Il risultato della settimana appena chiusa resta. Rosso __CPM_NO_G1664 */
     if(!nx){setNotifPending(false);return;}
     const _q=notifQRef.current.length,_dur=_q>=4?1500:_q>=2?2100:_q>=1?2800:3600;
     /* [giro 1200d provvisorio] il toast sta in basso, sopra la barra: se sotto di lui c'e' a vista un tasto «Gioca», «Simula» o «Vivi la settimana»
@@ -1336,7 +1345,8 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
        Simula). Rosso __CPM_NO_G1200D = sempre in basso. */
     if(!(typeof window!=='undefined'&&window.__CPM_NO_G1200D))try{const H=window.innerHeight||0;nx={...nx,alto:[...document.querySelectorAll('button')].some(b=>{if(!b.offsetParent||!/\b(Gioca|Simula|Vivi la settimana)/i.test(b.textContent||''))return false;const q=b.getBoundingClientRect();return q.bottom>H-260&&q.top<H-60;})};}catch(_e1200d){}
     notifBusyRef.current=true;setNotif(nx);try{AudioMgr.notifyCue(nx.msg,nx.color);}catch(_a){}
-    if(_CPM_TEST)try{(window.__CPM_TOAST223=window.__CPM_TOAST223||[]).push(String(nx.msg));}catch(_t){}/* [PO-223] solo collaudo: cio' che va DAVVERO a schermo (il DOM perde i toast brevi) */
+    if(_CPM_TEST)try{(window.__CPM_TOAST223=window.__CPM_TOAST223||[]).push(String(nx.msg));}catch(_t){}
+    if(_CPM_TEST)try{(window.__CPM_TOAST1667=window.__CPM_TOAST1667||[]).push({m:String(nx.msg).slice(0,80),wk:nx.wk,cur:notifWkRef.current,iv:!!nx.iv247,prio:!!nx.prio});}catch(_t){}/* [giro 1667] solo collaudo: con la settimana in cui l'avviso e' nato *//* [PO-223] solo collaudo: cio' che va DAVVERO a schermo (il DOM perde i toast brevi) */
     setNotifPending(true);
     setTimeout(()=>{setNotif(null);if(modaleAperto256()&&!nx.rip256)notifQRef.current.unshift({...nx,rip256:1});/* [giro 26 PO-256] il Modal si e' aperto mentre il toast era in scena (e lo ha nascosto): torna in testa alla coda, una volta sola */setTimeout(()=>{notifBusyRef.current=false;if(!notifQRef.current.length)setNotifPending(false);_drainNotif();},260);},_dur);};
   const[modaliN256,setModaliN256]=useState(()=>_modali256.n);/* [giro 26 PO-256] quanti Modal sono aperti: il toast in scena si nasconde, la coda riparte alla chiusura */
@@ -1344,6 +1354,9 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const notify=(msg,color=TH.primary,opts)=>{
     const _e={msg,color,prio:!!(opts&&opts.prio),wk:notifWkRef.current,iv247:!!ivAperta247Ref.current};
     if(_CPM_TEST)try{(window.__CPM_NOTIFQ223=window.__CPM_NOTIFQ223||[]).push(String(msg));}catch(_t){}/* [PO-223] solo collaudo: cio' che il gioco ACCODA (sorgente dell'avviso) */
+    /* [giro 1668] un avviso con una chiave sostituisce quelli della stessa chiave ancora in coda: MISURATO (Mondiale, 7 gare nella
+       stessa settimana) «Mondiale: partita 1/3 · ✅. Punti: 3/9» usciva DOPO la finale. Rosso __CPM_NO_G1668. */
+    if(opts&&opts.chiave){_e.chiave=opts.chiave;if(!(typeof window!=="undefined"&&window.__CPM_NO_G1668))notifQRef.current=notifQRef.current.filter(x=>x.chiave!==opts.chiave);}
     if(_e.prio)notifQRef.current.unshift(_e);else notifQRef.current.push(_e);
     /* il cap toglie i piu' VECCHI fra i MINORI: uno splice cieco in testa mangerebbe proprio i prioritari */
     while(notifQRef.current.length>8){const i=notifQRef.current.findIndex(x=>!x.prio);if(i<0)break;notifQRef.current.splice(i,1);}
@@ -1357,14 +1370,14 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      restava sopra la scena degli autografi e ne copriva il titolo. Rosso __CPM_NO_G1307. */
   useEffect(()=>{const ap=!!(impScena863||infScena1018||autScena883);const era=scena1307Ref.current;scena1307Ref.current=ap;
     if(typeof window!=='undefined'&&window.__CPM_NO_G1307)return;
-    if(ap&&!era){if(notif){notifQRef.current.unshift({...notif,iv247:true});setNotif(null);}}
+    if(ap&&!era){if(notif){notifQRef.current.unshift({...notif,iv247:true,visto1667:true});setNotif(null);}}
     else if(!ap&&era){setTimeout(_drainNotif,350);}
   },[impScena863,infScena1018,autScena883]);// eslint-disable-line
   /* [giro 1308] mentre un avviso e' a schermo o in attesa, ogni 400 ms: se e' comparsa una scena a tutto schermo l'avviso torna in coda;
      se la scena non c'e' piu' la coda riparte. Gira solo con un avviso vivo (3,6 s al massimo, o finche' la coda aspetta). */
   useEffect(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1308)return;if(!notif&&!notifPending)return;
     const t=setInterval(()=>{const sc=scenaDom1308();
-      if(sc&&notif){notifQRef.current.unshift({...notif,iv247:true});setNotif(null);}
+      if(sc&&notif){notifQRef.current.unshift({...notif,iv247:true,visto1667:true});setNotif(null);}
       else if(!sc&&!notif&&notifPending&&!notifBusyRef.current)_drainNotif();},400);
     return()=>clearInterval(t);},[notif,notifPending]);// eslint-disable-line
   /* [giro 1309 · PO-1536] intervista sul telefono: il riquadro delle risposte e' alto al massimo 71vh e scorre dentro. A 360 px col
@@ -1382,7 +1395,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   },[interviewModal]);
   useEffect(()=>{const ap=!!interviewModal;const era=ivAperta247Ref.current;ivAperta247Ref.current=ap;
     if(typeof window!=='undefined'&&window.__CPM_NO_IV247)return;
-    if(ap&&!era){notifQRef.current.forEach(x=>{x.iv247=true;});if(notif){notifQRef.current.unshift({...notif,iv247:true});setNotif(null);}}/* un toast gia' a schermo torna in testa alla coda: lo rivedrai dopo */
+    if(ap&&!era){notifQRef.current.forEach(x=>{x.iv247=true;});if(notif){notifQRef.current.unshift({...notif,iv247:true,visto1667:true});setNotif(null);}}/* un toast gia' a schermo torna in testa alla coda: lo rivedrai dopo */
     else if(!ap&&era){setTimeout(_drainNotif,350);}
   },[interviewModal]);// eslint-disable-line
   // Sprint 19 — OVR milestone check (separate useEffect to avoid computing OVR outside setPlayer)
@@ -2950,7 +2963,7 @@ const getThisWeekMatchday=()=>{
         setSeasonEndData({season:player.season,club:player.club,finalStandings:fs,playerStats:{goals:player.goals||0,assists:player.assists||0,matches:player.matches||0,ovr:player.ovr||60},champion:fs[0]||null,playerPos:pp,isChampion:pp===0,awards:(player.lastAwards&&player.lastAwards.aw)||null,seasonObjectives:player.seasonObjectives||[],rival:null,euro:player.euro||null,leagueOverrides:player.leagueOverrides||{}});
         setScreen("seasonEnd");return true;}catch(e){return "error:"+(e&&e.message);}},
       toast1664:(m,o)=>{try{notify(m,TH.primary,o);return true;}catch(e){return "error:"+(e&&e.message);}},
-      toast1666:(m)=>{notifQRef.current.push({msg:m,color:TH.primary,prio:false,wk:notifWkRef.current,iv247:true});setNotifPending(true);return notifWkRef.current;},/* [giro 1666] solo sonda: un avviso rimasto in coda per un'intervista *//* [giro 1664] accoda un avviso (guardiano testi-1664) */
+      toast1666:(m,v)=>{notifQRef.current.push({msg:m,color:TH.primary,prio:false,wk:notifWkRef.current,iv247:true,...(v?{visto1667:true}:{})});setNotifPending(true);return notifWkRef.current;},/* [giro 1666] solo sonda: un avviso rimasto in coda per un'intervista *//* [giro 1664] accoda un avviso (guardiano testi-1664) */
       forceIv1660:(q)=>{try{setInterviewModal({q,paper:NEWSPAPERS[0],opponent:"FC Test",matchCtx:"weekly"});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 1660] apre un'intervista con la domanda data (guardiano testi-1660) */
       forceIv183:(i,ctx,part)=>{try{const q=IV_FATTI183[i|0];if(!q)return "nessuna";setInterviewModal({q,paper:NEWSPAPERS[(i|0)%NEWSPAPERS.length],opponent:"FC Test",matchCtx:ctx||"win",partita24:part||{hs:2,as:1,casa:true,voto:7.9,gol:2}});return q.q;}catch(e){return "error:"+(e&&e.message);}},/* [giro 183] foto delle domande nuove sui fatti (solo sonde) */
       forceInterview:(ctx,fuori,x1360)=>{try{const iw=pickInterviewByCtx({...player,lastMatchCtx:ctx||"win"});setInterviewModal({...(x1360?{casa1360:x1360.casa,comp1360:(typeof compIntervista1360==="function")?compIntervista1360(player,x1360.context||"league"):null}:{})/* [giro 1360] solo banco: chi ospita e competizione */,...(x1360&&x1360.notable?{notable:x1360.notable}:{})/* [giro 1577] solo banco: etichetta della partita */,q:iw.q,paper:(player.journalists||[])[0]||null,journalistId:((player.journalists||[])[0]||{}).id,opponent:"FC Test",matchCtx:ctx||"win",partita24:(ctx||"win")==="loss"?{hs:0,as:2,casa:true,voto:5.5,gol:0}:(ctx==="draw")?{hs:1,as:1,casa:true,voto:6.5,gol:1}:{hs:2,as:1,casa:true,voto:7.5,gol:1},...(fuori?{partita24:{hs:2,as:1,casa:false,voto:7.5,gol:1}}:{})});return true;}catch(e){return "error:"+(e&&e.message);}},/* [7.43.0] collaudo mixed zone 3D */
@@ -3275,6 +3288,14 @@ const getThisWeekMatchday=()=>{
   //   ogni presenza lascia una riga PERSISTENTE in p.natHistory (cap 60 — matchHistory è stagionale e si
   //   azzera al rollover/trasferimento). La scrive OGNI sito che accredita un cap (entry ⟺ cap):
   //   amichevole live/sim/avanza · Coppa delle Nazioni · qualif/girone/KO Europeo-Mondiale.
+  /* [giro 1780] l'uscita da Europeo o Mondiale ha la sua riga nel diario (prima la raccontava solo un avviso: misurato nelle carriere
+     del giro 1666-1668, Europeo fuori ai gironi e agli ottavi, Mondiale perso in finale, diario muto). Rosso __CPM_NO_G1780. */
+  const uscitaEM1780=(p,em,result,koPhase)=>{const t=em.type||"Torneo",n=p.nation||"Italia",opp=result.opponent||"l'avversaria";
+    const pen=!!result.drew;const ris=`${result.homeScore}-${result.awayScore}${pen?", poi i rigori":""}`;
+    const tu=result.assente1482?" Tu l'hai vissuta da fuori, infortunato.":(result.goals||0)>0?" Il tuo gol non è bastato.":"";
+    if(!koPhase)return{season:p.season||1,week:p.week||1,type:"euro_mondiale_out",e:"😔",headline:`${t}: fuori ai gironi`,body:`${n} chiude il girone con ${em.groupPts|0} punt${(em.groupPts|0)===1?"o":"i"}: passavano le prime due. L'ultima con ${opp} finisce ${ris}.${tu}`};
+    const fase={r16:"agli ottavi",quarti:"ai quarti",semi:"in semifinale",final:"in finale"}[koPhase]||"nella fase finale";
+    return{season:p.season||1,week:p.week||1,type:"euro_mondiale_out",e:koPhase==="final"?"🥈":"😔",headline:koPhase==="final"?`${t}: finale persa`:`${t}: fuori ${fase}`,body:`${koPhase==="final"?`La finale con ${opp}`:`${n} esce ${fase} con ${opp}`}: ${ris}.${tu}`};};
   const natHistPush=(p,e)=>({natHistory:[...(p.natHistory||[]),{season:p.season||1,week:p.week||1,...e}].slice(-60)});
   // [7.10.0 Sprint «Apertura stagione» — direttiva PO «sprint eccitanti»] esito della PROMESSA fatta in
   //   conferenza d'apertura (player.seasonPledge {season,tone}): valutato al ROLLOVER sui dati REALI della
@@ -4914,8 +4935,17 @@ const getThisWeekMatchday=()=>{
              è APERTA: almeno una giornata da giocare e distacco ancora colmabile (margine ≤ 3·rimanenti). A stagione
              chiusa o titolo in cassaforte, niente capitolo. */
           const _pl0v=(_stS[0]&&_stS[0].played)||0;const _remV=Math.max(0,2*((_stS.length||18)-1)-_pl0v);
-          if(_remV>=1&&((_stS[0].pts||0)-(_stS[1].pts||0))<=_remV*3)
-          _volata164={key:K("volata_w"+wk),e:"🔥",title:_tier2v?"La volata promozione":"La volata scudetto",body:`Primo posto, ${(_stS[0].pts||0)-(_stS[1].pts||0)} punt${((_stS[0].pts||0)-(_stS[1].pts||0))===1?"o":"i"} su ${_stS[1].n||_stS[1].name||"la seconda"}: in città non si parla d'altro. ${_tier2v?"La promozione è a un passo: ogni punto da qui alla fine pesa come un macigno.":"Il campionato è la corsa più lunga e più vera che esista — ogni punto da qui alla fine pesa come un macigno."}`,fx:{morale:2}};}
+          /* [giro 1781] la volata non e' lo stesso capitolo ogni settimana: MISURATO (carriera vera, S2 W34-38) cinque «La volata scudetto»
+             di fila quasi identiche nel diario. Ora esce se nelle due settimane prima non c'e' stata, oppure se la seconda e' cambiata;
+             e la seconda frase dice quante giornate mancano. Rosso __CPM_NO_G1781. */
+          const _no1781=typeof window!=="undefined"&&window.__CPM_NO_G1781;
+          const _tit1781=_tier2v?"La volata promozione":"La volata scudetto";
+          const _ult1781=(p.diary||[]).filter(d=>d&&d.season===sn&&d.headline===_tit1781).slice(-1)[0];
+          const _sec1781=_stS[1].n||_stS[1].name||"";
+          const _ok1781=_no1781||!_ult1781||(wk-(_ult1781.week||0))>=3||(_ult1781.body||"").indexOf(_sec1781)<0;
+          const _mancano1781=_remV===1?"Manca l'ultima giornata":`Mancano ${_remV} giornate`;
+          if(_ok1781&&_remV>=1&&((_stS[0].pts||0)-(_stS[1].pts||0))<=_remV*3)
+          _volata164={key:K("volata_w"+wk),e:"🔥",title:_tier2v?"La volata promozione":"La volata scudetto",body:`${/* [giro 1667] a pari punti non si dice «0 punti su»: misurato in carriera vera (S2, W34-35, «Primo posto, 0 punti su FC Rossoneri»). Rosso __CPM_NO_G1667 */((_stS[0].pts||0)===(_stS[1].pts||0)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1667))?`Primo posto a pari punti con ${_stS[1].n||_stS[1].name||"la seconda"}`:`Primo posto, ${(_stS[0].pts||0)-(_stS[1].pts||0)} punt${((_stS[0].pts||0)-(_stS[1].pts||0))===1?"o":"i"} su ${_stS[1].n||_stS[1].name||"la seconda"}`}: in città non si parla d'altro. ${(!_no1781&&_remV<=5)?`${_mancano1781}: ${_tier2v?"la promozione si decide adesso, ogni pallone pesa.":"lo scudetto si decide adesso, ogni pallone pesa."}`:_tier2v?"La promozione è a un passo: ogni punto da qui alla fine pesa come un macigno.":"Il campionato è la corsa più lunga e più vera che esista — ogni punto da qui alla fine pesa come un macigno."}`,fx:{morale:2}};}
       }
       // — ARCO «IL RITORNO DA EX» (dal calendario + storia di carriera) —
       const exClubs=new Set((p.history||[]).map(h=>h&&h.club).filter(n=>n&&n!==(p.club?.n)));
@@ -5595,7 +5625,7 @@ const getThisWeekMatchday=()=>{
             ...(_qAllDone?(_qQualified?{phase:"group"}:{phase:"done",done:true,eliminated:true,active:false}):{})}};
       });
       /* [giro 1351] i punti sono quelli del girone vero (andata compresa), non solo quelli del ritorno */
-      if(!_qAllDone)setTimeout(()=>notify(`🌍 Qualif. ${_emQ.type||"Euro"}: ${result.won?"✅ Vittoria":"risultato"} · ${(_c440n&&!_no1351())?(((classifica440(_c440n)||[]).find(x=>x.n===_c440n.nation)||{}).pt??_qPts):_qPts}pt · prossima gara qualif.${_qNext723?` alla sosta della settimana ${_qNext723}`:""}`,result.won?TH.success:TH.warning),400);
+      if(!_qAllDone)setTimeout(()=>notify(`🌍 Qualif. ${_emQ.type||"Euro"}: ${result.won?"✅ Vittoria":(typeof window!=="undefined"&&window.__CPM_NO_G1668)?"risultato":result.drew?"Pareggio":"Sconfitta"/* [giro 1668] era «risultato» su un 0-3 */} · ${(_c440n&&!_no1351())?(((classifica440(_c440n)||[]).find(x=>x.n===_c440n.nation)||{}).pt??_qPts):_qPts}pt · prossima gara qualif.${_qNext723?` alla sosta della settimana ${_qNext723}`:""}`,result.won?TH.success:TH.warning),400);
       else if(_qQualified)setTimeout(()=>notify(_g723()?`🌍 QUALIFICATI! ${_emQ.type||"Euro"} — la fase finale si gioca in estate, dopo l'ultima giornata.`:`🌍 QUALIFICATI! ${_emQ.type||"Euro"} — la fase a gironi inizia ORA.`,TH.success),400);
       else setTimeout(()=>notify(_c440n&&_c440n.esito?`😔 Qualificazioni ${_emQ.type||"Euro"}: ${_c440n.esito.pos}ª nel girone, passavano le prime due.`:`😔 Qualificazioni ${_emQ.type||"Euro"}: non qualificati. Prossima volta!`,TH.danger),400);
       setScreen("dashboard");setTab("dashboard");/*[7.95.0] via la 2ª schermata post-partita redondante: il riepilogo ended (ora in stile giornale) e l unico post-partita*/
@@ -5631,7 +5661,7 @@ const getThisWeekMatchday=()=>{
             const qualified=_emGroupQualified;
             const koOppPool=_allNat.filter(n=>n!==(p.nation||"Italia")&&!(em.groupOpponents||[]).includes(n));
             const koOpp=natKoOpp849(koOppPool,p,em,"r16")||_allNat[0];/* [giro 849] pesato per prestigio sul Mondiale */
-            return{...p,fatigue:clamp((p.fatigue||0)+(result.simulated?0:rng(6,12)),0,100),/* [7.164.0 deferito LIVE-F6b] anche le gare euro/nazionale LIVE costano fatica (prima: semifinale UCL dal vivo = 0; il sim resta senza costo come il sim di lega, design 7.9.0) */...natHistPush(p,{comp:(em.type||"Torneo")+" · Girone",opp:result.opponent,hs:result.homeScore,as:result.awayScore,won:!!result.won,drew:!!result.drew,goals:result.goals||0,assists:result.assists||0,rating:result.rating,sim:!!result.simulated,...(result.assente1482?{assente:true}:{})}),nationalCaps:(p.nationalCaps||0)+(result.assente1482?0:1),nationalGoals:(p.nationalGoals||0)+(result.goals||0),...(qualified?{}:{worldMemory:[...(p.worldMemory||[]),{type:"euro_mondiale",season:p.season||1,type_em:em.type,won:false}].slice(-WORLD_MEM_CAP)}),/* [6.74.0 QA-9] entry anche su eliminazione al girone (anti-rifire) */euroMondiale:{...em,phase:qualified?"ko":"done",groupMatchIdx:newIdx,groupPts:newPts,groupMatches:newGM,qualified,eliminated:!qualified,koOpponent:qualified?koOpp:null,koPhase:qualified?"r16":null,done:!qualified,...(qualified?{}:{active:false})}};// 5.67.0: il girone porta agli OTTAVI (r16), non dritti alla semifinale
+            return{...p,fatigue:clamp((p.fatigue||0)+(result.simulated?0:rng(6,12)),0,100),/* [7.164.0 deferito LIVE-F6b] anche le gare euro/nazionale LIVE costano fatica (prima: semifinale UCL dal vivo = 0; il sim resta senza costo come il sim di lega, design 7.9.0) */...natHistPush(p,{comp:(em.type||"Torneo")+" · Girone",opp:result.opponent,hs:result.homeScore,as:result.awayScore,won:!!result.won,drew:!!result.drew,goals:result.goals||0,assists:result.assists||0,rating:result.rating,sim:!!result.simulated,...(result.assente1482?{assente:true}:{})}),nationalCaps:(p.nationalCaps||0)+(result.assente1482?0:1),nationalGoals:(p.nationalGoals||0)+(result.goals||0),...(qualified?{}:{worldMemory:[...(p.worldMemory||[]),{type:"euro_mondiale",season:p.season||1,type_em:em.type,won:false}].slice(-WORLD_MEM_CAP)}),/* [6.74.0 QA-9] entry anche su eliminazione al girone (anti-rifire) */...((!qualified&&!(typeof window!=="undefined"&&window.__CPM_NO_G1780))?{diary:capDiary([...(p.diary||[]),uscitaEM1780(p,{...em,groupPts:newPts},result,null)])}:{}),euroMondiale:{...em,phase:qualified?"ko":"done",groupMatchIdx:newIdx,groupPts:newPts,groupMatches:newGM,qualified,eliminated:!qualified,koOpponent:qualified?koOpp:null,koPhase:qualified?"r16":null,done:!qualified,...(qualified?{}:{active:false})}};// 5.67.0: il girone porta agli OTTAVI (r16), non dritti alla semifinale
           }
           return{...p,fatigue:clamp((p.fatigue||0)+(result.simulated?0:rng(6,12)),0,100),/* [7.164.0 deferito LIVE-F6b] anche le gare euro/nazionale LIVE costano fatica (prima: semifinale UCL dal vivo = 0; il sim resta senza costo come il sim di lega, design 7.9.0) */...natHistPush(p,{comp:(em.type||"Torneo")+" · Girone",opp:result.opponent,hs:result.homeScore,as:result.awayScore,won:!!result.won,drew:!!result.drew,goals:result.goals||0,assists:result.assists||0,rating:result.rating,sim:!!result.simulated,...(result.assente1482?{assente:true}:{})}),nationalCaps:(p.nationalCaps||0)+(result.assente1482?0:1),nationalGoals:(p.nationalGoals||0)+(result.goals||0),euroMondiale:{...em,groupMatchIdx:newIdx,groupPts:newPts,groupMatches:newGM}};
         }
@@ -5647,18 +5677,18 @@ const getThisWeekMatchday=()=>{
         const finalOpp=nextPhase?(natKoOpp849(finalOppPool,p,em,nextPhase)/* [giro 849] */||pick(_allNat.filter(n=>n!==(p.nation||"Italia")&&!_koFaced.includes(n)))||_allNat[0]):null;
         const newMem=(isChamp||!koWon)?[...(p.worldMemory||[]),{type:"euro_mondiale",season:p.season||1,type_em:em.type,won:isChamp}].slice(-WORLD_MEM_CAP):(p.worldMemory||[]);/* [6.74.0 QA-9] entry anche su eliminazione KO (prima solo da campione → il trigger poteva rifare fuoco nella stessa stagione) */
         const newTrophies=isChamp?[...(p.trophies||[]),{season:p.season||1,club:p.nation||"Italia",league:em.type||"Torneo",isNational:true,type:"int"}]:(p.trophies||[]);
-        const _emDiary=isChamp?[{season:p.season||1,week:p.week||1,type:"euro_mondiale_trophy",e:"🌍",headline:`${em.type||"Torneo"} VINTO!`,body:`${p.nation||"Italia"} Campione ${em.type||"Torneo"} S.${p.season||1}!`,color:TH.accentText}]:[];
+        const _emDiary=isChamp?[{season:p.season||1,week:p.week||1,type:"euro_mondiale_trophy",e:"🌍",headline:`${em.type||"Torneo"} VINTO!`,body:`${p.nation||"Italia"} Campione ${em.type||"Torneo"} S.${p.season||1}!`,color:TH.accentText}]:(!koWon&&!(typeof window!=="undefined"&&window.__CPM_NO_G1780))?[uscitaEM1780(p,em,result,koPhase)]:[];
         const morD=isChamp?25:koWon?12:-8;const popD=isChamp?25:koWon?10:0;
         return{...p,fatigue:clamp((p.fatigue||0)+(result.simulated?0:rng(6,12)),0,100),/* [7.164.0 deferito LIVE-F6b] anche le gare euro/nazionale LIVE costano fatica (prima: semifinale UCL dal vivo = 0; il sim resta senza costo come il sim di lega, design 7.9.0) */...natHistPush(p,{comp:(em.type||"Torneo")+" · "+(EM_KO_LABEL[koPhase]||"KO"),opp:result.opponent,hs:result.homeScore,as:result.awayScore,won:!!result.won,drew:!!result.drew,pen:!!(result.drew&&koWon),goals:result.goals||0,assists:result.assists||0,rating:result.rating,sim:!!result.simulated,...(result.assente1482?{assente:true}:{})}),nationalCaps:(p.nationalCaps||0)+(result.assente1482?0:1),nationalGoals:(p.nationalGoals||0)+(result.goals||0),euroMondiale:{...em,koPhase:nextPhase,koOpponent:finalOpp,koResults:newKOR,champion:isChamp,eliminated:!koWon,done:!nextPhase,phase:nextPhase?"ko":"done",...(nextPhase?{}:{active:false})},worldMemory:newMem,trophies:newTrophies,diary:capDiary([...(p.diary||[]),..._emDiary]),morale:clamp((p.morale||70)+morD,0,100),popularity:clamp((p.popularity||20)+popD,0,100)};
       });
       if(isGrp){
-        if(_emGroupOut)setTimeout(()=>notify(`😔 ${_emCurQ.type||"Torneo"}: eliminato dalla fase a gironi.`,TH.danger),400);
-        else if(_emGroupQualified)setTimeout(()=>notify(`🌍 ${_emCurQ.type||"Torneo"}: qualificato agli Ottavi! (${_emGroupPts} pt)`,TH.success),400);
-        else setTimeout(()=>notify(`🌍 ${_emCurQ.type||"Torneo"}: partita ${_emGroupIdx}/${(_emCurQ.groupOpponents||[]).length||3} · ${result.won?"✅":result.drew?"🤝":"❌"}. Punti: ${_emGroupPts}/${((_emCurQ.groupOpponents||[]).length||3)*3}`,TH.accent),300);
+        if(_emGroupOut)setTimeout(()=>notify(`😔 ${_emCurQ.type||"Torneo"}: eliminato dalla fase a gironi.`,TH.danger,{chiave:"em1668"}),400);
+        else if(_emGroupQualified)setTimeout(()=>notify(`🌍 ${_emCurQ.type||"Torneo"}: qualificato agli Ottavi! (${_emGroupPts} pt)`,TH.success,{chiave:"em1668"}),400);
+        else setTimeout(()=>notify(`🌍 ${_emCurQ.type||"Torneo"}: partita ${_emGroupIdx}/${(_emCurQ.groupOpponents||[]).length||3} · ${result.won?"✅":result.drew?"🤝":"❌"}. Punti: ${_emGroupPts}/${((_emCurQ.groupOpponents||[]).length||3)*3}`,TH.accent,{chiave:"em1668"}),300);
       } else {
-        if(_emIsChamp)setTimeout(()=>notify(`🏆🌍 ${_emCurQ.type||"Torneo"} VINTO! ${player.nation||"Italia"} CAMPIONI!`,"#f59e0b"),400);
-        else if(_emKoAdvanced)setTimeout(()=>notify(_emNextKoLabel==="Finale"?`🌍 ${_emCurQ.type||"Torneo"}: sei in FINALE!`:`🌍 ${_emCurQ.type||"Torneo"}: passa il turno → ${_emNextKoLabel}!`,TH.success),400);
-        else setTimeout(()=>notify(`😔 ${_emCurQ.type||"Torneo"}: eliminato · ${EM_KO_LABEL[_emKoPhase]||"Fase KO"}.`,TH.danger),400);
+        if(_emIsChamp)setTimeout(()=>notify(`🏆🌍 ${_emCurQ.type||"Torneo"} VINTO! ${player.nation||"Italia"} CAMPIONI!`,"#f59e0b",{chiave:"em1668"}),400);
+        else if(_emKoAdvanced)setTimeout(()=>notify(_emNextKoLabel==="Finale"?`🌍 ${_emCurQ.type||"Torneo"}: sei in FINALE!`:`🌍 ${_emCurQ.type||"Torneo"}: passa il turno → ${_emNextKoLabel}!`,TH.success,{chiave:"em1668"}),400);
+        else setTimeout(()=>notify(`😔 ${_emCurQ.type||"Torneo"}: eliminato · ${EM_KO_LABEL[_emKoPhase]||"Fase KO"}.`,TH.danger,{chiave:"em1668"}),400);
       }
       setScreen("dashboard");setTab("dashboard");/*[7.95.0] via la 2ª schermata post-partita redondante: il riepilogo ended (ora in stile giornale) e l unico post-partita*/
       _iv243();
@@ -5684,7 +5714,7 @@ const getThisWeekMatchday=()=>{
         if(isNat&&nationalCallupData?.isFirst)newMem.push({type:"national_debut",label:`Debutto in Nazionale — ${p.nation||"Italia"}`,season:p.season||1,week:p.week||1});
         if(result.goals>0&&prevGoals===0)newMem.push({type:"national_goal",label:`Primo gol in Nazionale — ${p.nation||"Italia"}`,season:p.season||1,week:p.week||1});
         const moD=result.won?12:result.drew?4:-2;
-        const logE=`${isNat?"🏳️ "+compNaz1351((p.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(p.week||1)&&m.q440),"Amichevole")/* [giro 1351] */:"🌍 Nations Cup"}: ${result.homeScore}-${result.awayScore} vs ${result.opponent||"?"} — ${result.goals}⚽ ${result.assists}🎯`;
+        const logE=`${isNat?"🏳️ "+compNaz1351((p.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(p.week||1)&&m.q440),"Amichevole")/* [giro 1351] */:((typeof window!=="undefined"&&window.__CPM_NO_G1669)?"🌍 Nations Cup":"🌍 Coppa delle Nazioni")/* [giro 1669] era in inglese */}: ${result.homeScore}-${result.awayScore} vs ${result.opponent||"?"} — ${result.goals}⚽ ${result.assists}🎯`;
         let newNCQ=p.nationsCupQueue;
         if(!isNat&&newNCQ?.active&&!newNCQ.done){
           const nIdx=(newNCQ.matchIdx||0)+1;
@@ -5751,7 +5781,7 @@ const getThisWeekMatchday=()=>{
           if(trophyWon)setTimeout(()=>notify(_finPen?"🏆 Coppa delle Nazioni VINTA AI RIGORI! Leggenda nazionale!":"🏆 Coppa delle Nazioni VINTA IN FINALE! Leggenda nazionale!","#f59e0b"),1200);
           else if(isFinalStage)setTimeout(()=>notify(result.drew?"🥈 Sconfitta ai rigori in finale — la nazione ti applaude comunque.":"🥈 Sconfitta in finale — la nazione ti applaude comunque.",TH.accent),1200);
         } else {
-          setTimeout(()=>notify(`🌍 Nations Cup: Partita ${newIdx}/${_groupN41} del girone completata — ancora ${Math.max(0,_groupN41-newIdx)} da giocare!`,TH.accent),300);
+          setTimeout(()=>notify(`🌍 ${(typeof window!=="undefined"&&window.__CPM_NO_G1669)?"Nations Cup":"Coppa delle Nazioni"/* [giro 1669] era in inglese */}: Partita ${newIdx}/${_groupN41} del girone completata — ancora ${Math.max(0,_groupN41-newIdx)} da giocare!`,TH.accent),300);
         }
       }
       _iv243();
