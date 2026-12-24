@@ -21832,6 +21832,17 @@ const CHIAVI582={
   put(C[2],{upperarm_l:{F:40,R:12},upperarm_r:{F:-38,R:12},lowerarm_l:{R:34},lowerarm_r:{R:34}});
   put(C[3],{upperarm_l:{F:36,R:10},upperarm_r:{F:-34,R:10},lowerarm_l:{R:30},lowerarm_r:{R:30}});
   put(C[4],{upperarm_l:{F:12},upperarm_r:{F:-10},lowerarm_l:{R:10},lowerarm_r:{R:10}});})();
+/* [giro 1697 PO-1924 — stessa richiesta di Antonio sulle braccia] MISURATO (corpo in campo, banco): nella chiamata ai compagni
+   (chiamata582, base corsetta) il braccio alzato si portava dietro l'oscillazione della corsa: il gomito del braccio in alto passava da
+   54 a 100-112 gradi e ritorno a ogni passo, cioe' l'avambraccio sventolava sopra la testa e a tratti finiva dietro la nuca. Le chiavi
+   sono offset sulla base, quindi non lo fermano. Qui, fra u 0,12 e 0,80 della clip, le ossa del braccio alzato (omero, avambraccio,
+   mano e le loro torsioni; nello specchio ~m il sinistro) sfumano verso la posa che hanno a u 0,46 (rampe di 0,1): il braccio resta
+   alzato e fermo mentre le gambe e l'altro braccio corrono. Rosso __CPM_NO_G1697 (clip di prima). */
+function _tieni1697(c,lato){try{if(!c||!c.tracks||(typeof window!=='undefined'&&window.__CPM_NO_G1697))return c;const D=c.duration||1,T=THREE,re=new RegExp('^(upperarm|lowerarm|hand)(_twist_0\\d)?_'+lato+'\\.quaternion$');
+  const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};const q=new T.Quaternion(),h=new T.Quaternion();let n=0;
+  for(const t of c.tracks){if(!re.test(t.name))continue;const I=t.createInterpolant();const v=I.evaluate(0.46*D);h.set(v[0],v[1],v[2],v[3]).normalize();
+    for(let i=0;i<t.times.length;i++){const u=t.times[i]/D,w=ss((u-0.12)/0.1)*ss((0.80-u)/0.1);if(w<=0)continue;q.fromArray(t.values,i*4).normalize().slerp(h,w).toArray(t.values,i*4);}n++;}
+  if(typeof window!=='undefined'&&window.__CPM_G1697)window.__CPM_G1697[c.name]=n;return c;}catch(_e){return c;}}
 /* base ferma: la prima posa della clip di riposo tenuta per D secondi (due chiavi per traccia) */
 function _fermo582(idle,D){if(!idle)return null;const tr=[];idle.tracks.forEach(t=>{const n=t.getValueSize();const v=Array.from(t.values.slice(0,n));const T=t.constructor;tr.push(new T(t.name,[0,D],v.concat(v)));});const c=new THREE.AnimationClip(idle.name+'~fermo582',D,tr);return c;}
 /* base in corsa: la clip ripetuta n volte (l'ultima chiave di un giro coincide con la prima del successivo: si salta) */
@@ -21857,7 +21868,7 @@ function _difesa582(idle,jog,root){const out={};const W=(typeof window!=='undefi
   const fe=_fermo582(idle,1.5),co=_ripeti582(jog,2);
   const voci={contrasto:[fe,true],allungo:[fe,true],pressing:[co,true],chiamata:[co,false]};
   for(const k in voci){const [b,terra]=voci[k];if(!b){out[k]=null;continue;}const r={};
-    for(const [l,s] of [[1,'R'],[-1,'L']]){let c=_sterzata570(b,root,l,k+'582'+(l<0?'~m':''),CHIAVI582[k]);if(c&&terra)c=_terra582(c,root,b);r[s]=c;
+    for(const [l,s] of [[1,'R'],[-1,'L']]){let c=_sterzata570(b,root,l,k+'582'+(l<0?'~m':''),CHIAVI582[k]);if(c&&terra)c=_terra582(c,root,b);if(c&&k==='chiamata')c=_tieni1697(c,l<0?'l':'r');r[s]=c;
       if(c)W[c.name]={durata:+c.duration.toFixed(3),tracce:c.tracks.length,giu:c._giu582!=null?+c._giu582.toFixed(3):null};}
     out[k]=r;}
   return out;}
