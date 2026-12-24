@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* [giro 1845] copia di film-1700 che registra anche, per fotogramma dell'esito, i gesti dei corpi diversi dall'eroe (nome, clip, peso, tempo,
-   posizione sullo schermo) in scene.json → campo «mate». Usata da doppio-calcio-1845.
+/* [giro 1885] copia di film-1700 che registra anche, per fotogramma dell'esito, i gesti dei corpi diversi dall'eroe (nome, clip, peso, tempo,
+   posizione sullo schermo) in scene.json → campo «mate». Usata da doppio-calcio-1885.
    [giro 1700] SONDA (non guardiano): FILMA gli highlight di una partita vera a passo fisso, 412x915, corpi accesi, teatro acceso.
    L'orologio della pagina (performance.now, Date, timer, rAF, animazioni CSS) lo muove la sonda: ogni fotogramma vale CPM_DT ms
    (33 di default) qualunque sia la velocita' del banco, quindi si vede cio' che vede un telefono a 30 fps. Fuori dai fotogrammi

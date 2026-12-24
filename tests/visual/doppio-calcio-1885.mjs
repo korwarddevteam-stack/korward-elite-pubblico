@@ -1,16 +1,16 @@
 #!/usr/bin/env node
-/* [giro 1845, PO-2072] GUARDIANO — IL COMPAGNO CHE CONCLUDE CALCIA UNA VOLTA SOLA.
+/* [giro 1885, PO-2112] GUARDIANO — IL COMPAGNO CHE CONCLUDE CALCIA UNA VOLTA SOLA.
    Antonio 24/12: «le conclusioni dei compagni a volte sono sbilenche e fanno movimenti strani con le gambe».
-   MISURATO (misura-1845, corpi accesi, banco gi16/25/26/47 esito riuscito): la richiesta del calcio del compagno (_mateFx 0,55 s) vive
+   MISURATO (misura-1885, corpi accesi, banco gi16/25/26/47 esito riuscito): la richiesta del calcio del compagno (_mateFx 0,55 s) vive
    piu' della clip; finita la clip il gesto si rilasciava e veniva RIMONTATO con l'altra clip (kick~m = destro, kick = sinistro):
-   due calci con due piedi diversi a pallone gia' partito, 4 scene su 4. Ora una richiesta finita e' spesa (_mfx.s1845, src/12).
+   due calci con due piedi diversi a pallone gia' partito, 4 scene su 4. Ora una richiesta finita e' spesa (_mfx.s1885, src/12).
    Verde: in ogni scena misurata al piu' UN montaggio di calcio del compagno (almeno 3 scene col calcio).
-   Rosso CPM_ROSSO=1 (__CPM_NO_G1845): almeno 2 scene con due montaggi. ~2 minuti a braccio. */
+   Rosso CPM_ROSSO=1 (__CPM_NO_G1885): almeno 2 scene con due montaggi. ~2 minuti a braccio. */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
-const ROSSO = !!process.env.CPM_ROSSO, OUT = process.env.CPM_OUT || 'out/doppio-calcio-1845' + (ROSSO ? '-rosso' : '');
-const r = spawnSync(process.execPath, ['misura-1845.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_GI: process.env.CPM_GI || '47,25,26,16', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '5', CPM_FLAGS: ROSSO ? '__CPM_NO_G1845' : '' } });
+const ROSSO = !!process.env.CPM_ROSSO, OUT = process.env.CPM_OUT || 'out/doppio-calcio-1885' + (ROSSO ? '-rosso' : '');
+const r = spawnSync(process.execPath, ['misura-1885.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_GI: process.env.CPM_GI || '47,25,26,16', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '5', CPM_FLAGS: ROSSO ? '__CPM_NO_G1885' : '' } });
 if (r.status !== 0 || !fs.existsSync(OUT + '/scene.json')) { console.log('❌ SONDA FALLITA'); process.exit(2); }
 const d = JSON.parse(fs.readFileSync(OUT + '/scene.json', 'utf8'));
 let scene = 0, doppie = 0; const righe = [];
