@@ -3130,6 +3130,47 @@ function _orlo1586(scene){try{if(!scene||(typeof window!=='undefined'&&window.__
       mossi++;}
     PP.needsUpdate=true;PI_.needsUpdate=true;PW.needsUpdate=true;try{gp.computeBoundingSphere();}catch(_eB){}}
   try{if(typeof window!=='undefined')window.__CPM_ORLO1586=(window.__CPM_ORLO1586|0)+mossi;}catch(_eW){}return mossi;}catch(_e){try{window.__CPM_ORLO1586E=String(_e);}catch(_){}return 0;}}
+/* [giro 1740 · PO-1967, Antonio 24/12 «migliora tutti i dettagli 3D» (foto: buchi e macchie sulle maglie)] LA PELLE SOTTO I VESTITI NON SI
+   DISEGNA. MISURATO da vicino (vicino-1740.mjs, partita e premiazione, corpi accesi): le chiazze di pelle su maniche, petto e pantaloncini
+   sono cosce, braccia e collo del corpo che in posa passano davanti alla stoffa (pezzi diversi, ossa diverse; sui corpi leggeri un vertice
+   fuori fa un triangolo intero). Quella pelle non si deve vedere mai: i triangoli tutti coperti (4 cm dentro l'orlo della manica, 2 cm
+   sotto il colletto, 6 cm sopra l'orlo dei pantaloncini) escono dall'indice. Meno triangoli; la striscia che resta sotto l'orlo rientra di 1-3 cm. Collo e braccia una
+   volta al caricamento; le cosce solo sui corpi in calzoncini (_cosce1740, dalla divisa): la tuta e l'abito ne fanno i pantaloni e se le
+   riprendono intere (_cosce1740(corpo,true)). Misure in metri del file: i tre livelli hanno le stesse quote. Rosso __CPM_NO_G1740. */
+const _G1740=new WeakMap();
+function _g1740(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1740);}
+function _taglia1740(g,sotto){const P=g.attributes.position,a=g.index&&g.index.array;if(!P||!a)return null;const c=new Uint8Array(P.count);for(let i=0;i<P.count;i++)c[i]=sotto(P.getX(i),P.getY(i),P.getZ(i))?1:0;
+  const k=[];for(let t=0;t<a.length;t+=3)if(!(c[a[t]]&&c[a[t+1]]&&c[a[t+2]]))k.push(a[t],a[t+1],a[t+2]);return k.length<a.length?new a.constructor(k):null;}
+/* la pelle che resta sotto la stoffa (il margine lungo l'orlo) rientra verso l'asse del pezzo: s cresce andando sotto, da s0 a s1 il rientro sale a `mm` metri */
+function _rientra1740(P,s,s0,s1,mm){const B=0.03,C=new Map(),n=P.count;for(let i=0;i<n;i++){const k=Math.floor(s(i)/B);let c=C.get(k);if(!c)C.set(k,c=[0,0,0,0]);c[0]+=P.getX(i);c[1]+=P.getY(i);c[2]+=P.getZ(i);c[3]++;}
+  let m=0;for(let i=0;i<n;i++){const v=s(i);const t=Math.min(1,(v-s0)/(s1-s0));if(!(t>0))continue;const c=C.get(Math.floor(v/B)),dx=c[0]/c[3]-P.getX(i),dy=c[1]/c[3]-P.getY(i),dz=c[2]/c[3]-P.getZ(i),d=Math.hypot(dx,dy,dz);if(d<0.02)continue;const q=t*mm/d;P.setXYZ(i,P.getX(i)+dx*q,P.getY(i)+dy*q,P.getZ(i)+dz*q);m++;}P.needsUpdate=true;return m;}
+/* il collo sotto il colletto: vale per il collo del corpo e per le teste 470 (file a parte, che portano il loro collo: _teste470 lo chiama prima di montarle). Il profilo del colletto lo lascia _sotto1740 */
+const _COL1740={sc:null};
+function _collo1740(g){const sc=_COL1740.sc;if(!g||!sc||!_g1740()||g.userData.sotto1740)return 0;g.userData.sotto1740=1;const cz=-0.03,ix=_taglia1740(g,(x,y,z)=>sc(x,y,z)>0.02);let tolti=0;if(ix){tolti=(g.index.count-ix.length)/3;g.setIndex(new THREE.BufferAttribute(ix,1));}
+  const Q=g.attributes.position,v=[];for(let i=0;i<Q.count;i++)v.push(sc(Q.getX(i),Q.getY(i),Q.getZ(i)));
+  /* il collo rientra in piano verso il suo asse. Il vertice sepolto oltre 2 cm (spalle, petto: sul dettaglio 2 i triangoli scendono 8-10 cm) va sotto il vertice del collo piu' vicino, dentro la
+     colonna, coi SUOI pesi: coi pesi della spalla, spostato, usciva dalla maglia appena il braccio si muoveva */
+  const SI=g.attributes.skinIndex,SW=g.attributes.skinWeight,su=[];for(let i=0;i<Q.count;i++)if(v[i]<=0.02&&v[i]>-0.03)su.push(i);const X=new Float32Array(Q.count*3);for(let i=0;i<Q.count;i++){X[i*3]=Q.getX(i);X[i*3+1]=Q.getY(i);X[i*3+2]=Q.getZ(i);}
+  for(let i=0;i<Q.count;i++){if(!(v[i]>0.003))continue;let k=i;if(v[i]>0.02&&su.length){let b=1e9;for(const j of su){const d=(X[j*3]-X[i*3])**2+(X[j*3+1]-X[i*3+1])**2+(X[j*3+2]-X[i*3+2])**2;if(d<b){b=d;k=j;}}
+      if(SI&&SW){SI.setXYZW(i,SI.getX(k),SI.getY(k),SI.getZ(k),SI.getW(k));SW.setXYZW(i,SW.getX(k),SW.getY(k),SW.getZ(k),SW.getW(k));}}
+    const x=X[k*3],z=X[k*3+2]-cz,r=Math.hypot(x,z);if(r<0.03)continue;const t=Math.min(1,(v[i]-0.003)/0.017),q=1-Math.min(0.5,t*0.028/r);Q.setXYZ(i,x*q,k===i?X[i*3+1]:X[k*3+1]+v[k]-0.02,z*q+cz);}
+  if(SI&&SW){SI.needsUpdate=true;SW.needsUpdate=true;}Q.needsUpdate=true;return tolti;}
+function _sotto1740(scene){try{if(!scene||!_g1740())return 0;let tolti=0;const M={};scene.traverse(o=>{if(o.isSkinnedMesh&&o.geometry&&o.material&&!Array.isArray(o.material))(M[o.material.name]=M[o.material.name]||[]).push(o.geometry);});
+  const S=(M.HyperShirt||[])[0];if(!S)return 0;const taglia=(g,f)=>{if(g.userData.sotto1740)return;const ix=_taglia1740(g,f);g.userData.sotto1740=1;if(!ix)return;tolti+=(g.index.count-ix.length)/3;g.setIndex(new THREE.BufferAttribute(ix,1));};
+  /* il colletto: la quota piu' alta della maglia attorno al collo, per angolo */
+  const NB=24,cz=-0.03,top=new Float32Array(NB).fill(-1),bi=(x,z)=>Math.min(NB-1,Math.floor((Math.atan2(x,z-cz)+Math.PI)/(2*Math.PI)*NB)),P=S.attributes.position;
+  for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i);if(Math.hypot(x,z-cz)>0.13)continue;const k=bi(x,z);if(P.getY(i)>top[k])top[k]=P.getY(i);}
+  if(top.some(v=>v<1.3))return 0;
+  const sc=(x,y,z)=>{const k=bi(x,z);return Math.min(top[k],top[(k+1)%NB],top[(k+NB-1)%NB])-y;};
+  _COL1740.sc=sc;for(const g of M['Material.002']||[])tolti+=_collo1740(g);
+  /* il braccio scende di 31 gradi sotto l'orizzontale: l'orlo della manica sta a -0,375 lungo il suo asse */
+  for(const g of M['Material.001']||[]){if(g.userData.sotto1740)continue;taglia(g,(x,y)=>0.86*Math.abs(x)-0.51*y<-0.415);const Q=g.attributes.position;_rientra1740(Q,i=>0.51*Q.getY(i)-0.86*Math.abs(Q.getX(i)),0.385,0.41,0.008);}
+  try{window.__CPM_SOTTO1740=(window.__CPM_SOTTO1740|0)+tolti;}catch(_eW){}return tolti;}catch(_e){return 0;}}
+function _cosce1740(corpo,intere){try{if(!corpo||(!intere&&!_g1740()))return 0;let n=0;corpo.traverse(o=>{if(!o.isSkinnedMesh||!o.material||Array.isArray(o.material)||!/^HyperLeg(Left|Right)$/.test(o.material.name||''))return;
+    const g=o.geometry;if(intere){if(g.userData.intera1740){o.geometry=g.userData.intera1740;n++;}return;}if(g.userData.intera1740||!g.index)return;
+    let c=_G1740.get(g);if(!c){const ix=_taglia1740(g,(x,y)=>y>0.635);if(!ix)return;c=new THREE.BufferGeometry();for(const k in g.attributes)c.setAttribute(k,g.attributes[k]);{const Q=g.attributes.position.clone();_rientra1740(Q,i=>Q.getY(i),0.585,0.625,0.01);c.setAttribute('position',Q);}c.setIndex(new THREE.BufferAttribute(ix,1));
+      c.userData=Object.assign({},g.userData,{intera1740:g});if(g.boundingSphere)c.boundingSphere=g.boundingSphere.clone();if(g.boundingBox)c.boundingBox=g.boundingBox.clone();_G1740.set(g,c);}
+    o.geometry=c;n++;});return n;}catch(_e){return 0;}}
 function loadGLB(url){
   // [7.8.1 collaudo PO «mai burattini»] NON cachare i FALLIMENTI: prima un errore transitorio (rete mobile
   //   durante il prefetch al boot) restava cachato come promise RIFIUTATA → ogni retry (incluso il caricamento
@@ -3138,7 +3179,7 @@ function loadGLB(url){
   if(!_glbCache[url])_glbCache[url]=new Promise((res,rej)=>{
     if(typeof THREE.GLTFLoader==='undefined'){rej(new Error('no GLTFLoader'));return;}
     _carica1552(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e233){}/* [ottimizzazione memoria 12/12, rosso __CPM_NO_GLBP] il modello in cache teneva il suo lettore (g.parser) e con lui il file GLB intero
-      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/kit-adapter/i.test(url)&&g&&g.scene)_orlo1586(g.scene);}catch(_e1586){}try{if(/cgtrader/i.test(url))_giro1611(g);}catch(_e1611){}try{if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
+      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/kit-adapter/i.test(url)&&g&&g.scene){_orlo1586(g.scene);_sotto1740(g.scene);}}catch(_e1586){}try{if(/cgtrader/i.test(url))_giro1611(g);}catch(_e1611){}try{if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
   }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});
   return _glbCache[url];
 }
