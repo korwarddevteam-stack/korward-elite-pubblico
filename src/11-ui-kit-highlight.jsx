@@ -309,6 +309,17 @@ function _ecc254(el){if(_no254())return{fuori:el.scrollWidth>el.clientWidth+0.5,
   try{const r=el.getBoundingClientRect();const cs=getComputedStyle(el);const pad=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0)+(parseFloat(cs.borderLeftWidth)||0)+(parseFloat(cs.borderRightWidth)||0);
     const box=r.width-pad;const rg=document.createRange();rg.selectNodeContents(el);const testo=rg.getBoundingClientRect().width;
     return{fuori:testo>box+0.05,box,testo};}catch(_e){return{fuori:el.scrollWidth>el.clientWidth+0.5,box:el.clientWidth,testo:el.scrollWidth};}}
+/* [giro 1985 · PO-2212 «la grafica della partita come una vera diretta»] IL RIQUADRO DELLA SQUADRA SI VEDE ANCHE COI COLORI SCURI.
+   Nella barra in alto il riquadro di ogni squadra e' pieno del colore sociale: col nero del Tyneside (#0f0f0f) sul fondo della barra
+   (#0d0f14) il contrasto era 1,0 e il riquadro spariva, mentre quello degli ospiti era un blocco rosso pieno. Come nelle grafiche
+   delle dirette, ogni riquadro porta in basso una fascia del secondo colore (3 px, dentro il riquadro) e, se il colore sociale si
+   stacca poco dal fondo (meno di 1,6), anche un filo del secondo colore tutto intorno. Solo ombre interne: nessuno spazio cambia e
+   niente si ridisegna nel ciclo della partita. Rosso __CPM_NO_G1985 = riquadro di prima. Guardiano `npm run barra-1985`. */
+function bordoStriscia1985(c,c2){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1985)return {};
+  const bg=(typeof TINTE!=='undefined'&&TINTE.bg)||'#0d0f14';const sec=(x)=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
+  let a=sec(c2)?c2:'#ffffff';if(sec(c)&&typeof _rap944==='function'&&_rap944(a,c)<1.6)a=_rap944('#ffffff',c)>=_rap944(bg,c)?'#ffffff':'#9aa3b2';
+  const debole=!sec(c)||(typeof _rap944==='function'&&_rap944(c,bg)<1.6);
+  return {boxShadow:'inset 0 -3px 0 '+a+(debole?', inset 0 0 0 1.5px '+a:'')};}catch(_e){return {};}}
 function NomeSquadra182({team,fb,testo,style={},as="div",cpm,adatta,...rest}){
   const cand=testo!=null?candidatiSquadra182({...(team||{}),n:testo},fb):candidatiSquadra182(team,fb);
   const key=cand.join("|");

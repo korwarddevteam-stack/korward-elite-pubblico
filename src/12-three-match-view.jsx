@@ -6035,6 +6035,18 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        l'anello pubblicitario) → rimozione definitiva = niente più cartelloni sul campo, per costruzione. */
     // item 1 (5.49.9): TABELLONE STADIO (jumbotron) — pannello elevato dietro la porta avversaria con abbreviazioni + punteggio + minuto. Si aggiorna a ogni cambio.
     let _sbTex=null,_sbDraw=null,_sbLastH=-1,_sbLastA=-1,_sbLastC=-1,_sbLastR208=false;
+    /* [giro 1988 · PO-2215 «la grafica della partita come una vera diretta»] IL MAXISCHERMO HA GLI STEMMI. Sullo schermo dello stadio c'erano
+       due sigle grigie e il punteggio: niente che dicesse di chi fosse lo stadio. Ora, come sui maxischermi veri, lo stemma di ciascuna
+       squadra (lo stesso disegno della maglia, `_disegna1838`), la sigla bianca sotto e una fascia nei due colori del club. Gli stemmi si
+       disegnano UNA volta al montaggio su due tele piccole; lo schermo si ridisegna solo quando cambiano punteggio o minuto, come prima.
+       Rosso __CPM_NO_G1988 = schermo di prima. Guardiano `npm run maxischermo-1988`. */
+    let _sbSq1988=null;
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G1988)){try{const _hx=v=>(typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v))?v:null;
+      const _sq=(id,a,c,c2)=>{const f=(id&&typeof CLUBS!=='undefined')?CLUBS.find(x=>x&&x.id===id):null;const q=f||{id:id||a,n:a,a,c:c||'#2563eb',c2:c2||'#ffffff'};
+        const cc=_hx(q.col||q.c)||'#2563eb';let c22=_hx(q.col2||q.c2)||'#ffffff';try{if(_rap944(c22,cc)<1.6)c22=_rap944('#ffffff',cc)>=_rap944('#0d0f14',cc)?'#ffffff':'#0d0f14';}catch(_e){}
+        let tela=null;try{tela=document.createElement('canvas');tela.width=136;tela.height=150;const g=tela.getContext('2d');g.setTransform(1.36,0,0,1.36,0,0);_disegna1838(g,{...q,a:String(a||q.a||'??').slice(0,3)},true);}catch(_e){tela=null;}
+        return{c:cc,c2:c22,tela};};
+      _sbSq1988=[_sq(stadiumHomeId,homeAbbr,stadiumHomeCol,null),_sq(stadiumAwayId,awayAbbr,stadiumAwayCol,stadiumAwayCol2)];}catch(_e){_sbSq1988=null;}}
     {const sc=document.createElement("canvas");sc.width=1024;sc.height=464;const sx=sc.getContext("2d");/* [7.42.2] tabellone 2×: numeri e wordmark nitidi */
       _sbDraw=(hA,aA,h,a,clk,rig)=>{sx.setTransform(2,0,0,2,0,0);sx.fillStyle="#070b16";sx.fillRect(0,0,512,232);sx.strokeStyle="#2b3a5c";sx.lineWidth=5;sx.strokeRect(6,6,500,220);
         // 5.49.12: LOGO DEL GIOCO sullo schermo della curva
@@ -6042,7 +6054,10 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         // [6.69.2] ⚠ _cvWordmark lascia textAlign=left/baseline=alphabetic → RIPRISTINA center/middle (altrimenti punteggio e sigle escono spostati a dx/in alto)
         sx.textAlign="center";sx.textBaseline="middle";
         sx.font="900 38px Arial, sans-serif";
-        sx.fillStyle="#9fb3d8";sx.fillText(hA,100,120);sx.fillText(aA,412,120);
+        if(_sbSq1988){/* [giro 1988] stemmi e colori delle due squadre; le sigle sotto lo stemma */const Q=_sbSq1988;for(const [k,x] of [[0,100],[1,412]]){const q=Q[k];if(q.tela)sx.drawImage(q.tela,x-34,58,68,75);
+            sx.fillStyle=q.c;sx.fillRect(x-62,196,124,10);sx.fillStyle=q.c2;sx.fillRect(x-62,206,124,3);}
+          sx.font="900 30px Arial, sans-serif";sx.fillStyle="#ffffff";sx.fillText(hA,100,164);sx.fillText(aA,412,164);sx.font="900 38px Arial, sans-serif";}
+        else{sx.fillStyle="#9fb3d8";sx.fillText(hA,100,120);sx.fillText(aA,412,120);}
         sx.fillStyle="#ffffff";sx.font="900 92px Arial, sans-serif";sx.fillText(h+" - "+a,256,124);
         try{if(typeof window!=="undefined"&&window.__CPM_SB204!==undefined)window.__CPM_SB204=clk;}catch(_e){}try{if(typeof window!=="undefined"&&window.__CPM_SB208!==undefined)window.__CPM_SB208={modo:rig?"rigori":"partita",punteggio:h+" - "+a,minuto:clk};}catch(_e){}/* [giro 208] testimone armato dalla sonda: cosa dice il maxischermo (rigori/partita) e quale punteggio */if(rig){sx.fillStyle="#ffffff";sx.font="900 38px Arial, sans-serif";sx.fillText("RIGORI",256,196);}/* [giro 208 PO-468] durante la lotteria: «RIGORI» sotto il punteggio della SERIE, in bianco (il giallo resta il colore del minuto, che nella lotteria non c'e' — giro 204) *//* [giro 204] testimone armato dalla sonda: l'ultimo minuto disegnato sul maxischermo (-1 = nessuno) */if(clk>=0){sx.fillStyle="#ffd24a";sx.font="900 38px Arial, sans-serif";sx.fillText((clk|0)+"'",256,196);}};/* [giro 204 PO-450] clk<0 = nessun minuto (lotteria dei rigori) */
       _sbDraw(homeAbbr,awayAbbr,scoreHome,scoreAway,props.matchClock||0);_sbTex=new THREE.CanvasTexture(sc);if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_SBTELA1040=sc;/* [giro 1040] solo banco: la tela del maxischermo, per piazzato-204 quando il pannello non e' nel quadro della lotteria (dal giro 458 sta nella tasca d'angolo, sopra l'inquadratura) */}
