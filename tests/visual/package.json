@@ -1850,6 +1850,7 @@
     "saluto-1881": "node saluto-1881.mjs",
     "mani-firma-1882": "node mani-firma-1882.mjs",
     "dita-firma-1883": "node dita-firma-1883.mjs",
+    "mani-cosce-1884": "node mani-cosce-1884.mjs",
     "autografi-1877": "node autografi-1877.mjs"
   },
   "dependencies": {
