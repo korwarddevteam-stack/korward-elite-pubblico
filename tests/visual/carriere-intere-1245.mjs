@@ -28,6 +28,7 @@ const PROFILI = {
   grande: { eta: 23, ovr: 84, pick: 'max-p', contratto: 4, stag: STAG },
   veterano: { eta: 29, ovr: 76, pick: 'mid-p', contratto: 2, stag: Math.max(STAG, 8) },
   fondo: { eta: 24, ovr: 48, pick: 'min-p', contratto: 3, stag: STAG },
+  riservagrande: { eta: 21, ovr: 62, pick: 'max-p', contratto: 4, stag: STAG, ruolo: 'riserva' },
   nazionale: { eta: 26, ovr: 90, pick: 'max-p', contratto: 4, stag: 4, caps0: 46, gol0: 12 },
 };
 const DA_FARE = PROF === 'tutti' ? Object.keys(PROFILI) : PROF.split(',').filter(k => PROFILI[k]);
@@ -82,6 +83,7 @@ async function giocaCarriera(nome, prof) {
   const player = { name: 'Carriera ' + nome, nation: 'Italia', avatarId: 0, proStatus: prof.u18 ? 'u18' : 'pro', season: +(process.env.CPM_SEASON0 || 1), week: 1, age: prof.eta, ovr: prof.ovr, tutorialDone: true,
     club: cl, stats: STATS(prof.ovr), form: 70, morale: 72, fatigue: 10,
     ...(prof.u18 ? { u18Seasons: 0 } : { contract: { duration: prof.contratto, wage: 4000 + prof.ovr * 80, expiresAtSeason: prof.contratto } }) };
+  if (prof.ruolo) player.squadRole = prof.ruolo;
   if (prof.caps0) { player.nationalCaps = prof.caps0; player.nationalGoals = prof.gol0; }
   await page.evaluate(p => localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: p })), player);
   await apri(); await entra();

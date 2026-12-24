@@ -50,7 +50,7 @@ while (fatte < N && (Date.now() - t0) / 1000 < MAXS) {
     toccato = await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null && !b.disabled); const b = bs.find(b => /^[1-4] |^[🎯💥🏃⚽🛡]/u.test(b.innerText.trim())); if (b) { b.click(); return b.innerText.replace(/\s+/g, ' ').slice(0, 30); } return null; });
   }
   if (!toccato) {
-    const ordine = [/Accetto/, /^(.{0,6})(Vai in sala stampa)/, /Firmo l.accordo|Accett/, /Avvia Stagione/, /Si parte/, /GIOCA LA PARTITA/, /^(.{0,3})GIOCA VS/, /Inizia il provino|Inizia la partita|Entra in campo|Scendi in campo/, /^CONTINUA|^AVANTI ›|Salta l.ingresso|Prosegui|Ho capito|OK$|Chiudi|Vai al/, /TORNA ALLA HOME/, /Vivi la Settimana/];
+    const ordine = [/Accetto/, /^(.{0,6})(Vai in sala stampa)/, /Avvia Stagione/, /Si parte/, /GIOCA LA PARTITA/, /^(.{0,3})GIOCA VS/, /INIZIA LA TUA STORIA|Inizia il provino|Inizia la partita|Entra in campo|Scendi in campo/, /^CONTINUA|^AVANTI ›|Salta l.ingresso|Prosegui|Ho capito|OK$|Chiudi|Vai al/, /TORNA ALLA HOME/, /^Rifiuta|Ci penso/, /Vivi la Settimana/];
     for (const re of ordine) { toccato = await clic(re); if (toccato) break; }
   }
   if (process.env.CPM_VERBOSO) { const b = (await bottoni()).join('|').slice(0, 170); if (b !== globalThis.__ult) { globalThis.__ult = b; console.log('BTN', Math.round((Date.now() - t0) / 1000), b); } }
