@@ -46,3 +46,18 @@ Gol e fine gara: la grafica del gol (giro 1704) e il riepilogo finale ci sono gi
   minuto cambiati). Rosso `__CPM_NO_G1988`.
 - MISURATO (`maxischermo-1988`, tela dello schermo): stemma casa 0,16 -> 0,78 dei pixel del riquadro, ospiti 0,20 -> 0,93; fascia del
   colore ospite 0 -> 1. Foto docs/sviluppo/tv-1988-maxischermo.png.
+
+## Giro 1989 / PO-2216 — Il gol nel gioco fluido ha la sua grafica TV
+- Censimento ripreso: formazioni e ingresso hanno gia' la loro grafica TV (schieramenti, e la scheda di confronto `tv225` per 4 s
+  all'ingresso, che le foto a intervalli di 2,5 s avevano mancato). Il vuoto vero era un altro: i gol dei compagni e degli avversari
+  raccontati dalla cronaca uscivano come una pillola «⚽ GOL — Okoro» in mezzo al campo, diversa da tutto il resto.
+- Ora usano la linguetta del giro 1987 (tipo «gol»): stemma della squadra che segna, pallone, cognome, «GOL · 1–2 · 71'» col risultato
+  nel verso della barra. Rosso `__CPM_NO_G1989` = la pillola di prima.
+- MISURATO (`gol-1989`, 360x780): «Rete di Mitchell (TYN)» al 71' -> linguetta «MITCHELL · GOL · 1–2 · 71'» sotto la barra, dal lato del
+  Tyneside, risultato uguale alla barra; rosso: nessuna linguetta. Foto docs/sviluppo/tv-1989-gol.png.
+
+## Controlli eseguiti (catena grafica, 24/12)
+design-system verde · test:logic 81/81 · save-compat verde · griglia-mobile verde (14 schermate x 5 larghezze) · career-critical verde ·
+grafica-gol-1704 verde · mappa-unica verde · i sei guardiani nuovi verdi e rossi. NON eseguiti qui: gate completo (validate-situations),
+partita-vera, match-sequence (oltre 10 minuti, interrotto: non vale): le modifiche toccano il giro della partita solo per mostrare
+grafiche (nessun sorteggio, nessuno stato del motore), li giudica il treno.
