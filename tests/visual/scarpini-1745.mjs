@@ -43,10 +43,10 @@ const r = await page.evaluate(() => { const viva = o => { for (let q = o; q; q =
       if (y < co - .012) { out.scarpa[1] += w; if (si) out.scarpa[0] += w; } else if (y > co + .012 && y < L - .012) { out.calza[1] += w; if (!si) out.calza[0] += w; } } });
   return out; });
 if (E.FOTO) await page.screenshot({ path: E.FOTO });
-await b.close(); srv.close();
+const vivo = await page.evaluate(() => (window.__CPM_BUCHI1745 || []).length).catch(() => 0); await b.close(); srv.close();
 const F = Object.entries(r.fessura), leggeri = F.filter(x => parseInt(x[0]) < 2500).map(x => x[1]);
 if (r.corpi < 6 || !(r.scarpa[1] > 0) || !(r.calza[1] > 0) || leggeri.length < 3) { console.log('❌ NON GIUDICATO', JSON.stringify(r)); process.exit(1); }
 const S = 100 * r.scarpa[0] / r.scarpa[1], C = 100 * r.calza[0] / r.calza[1], M = Math.max(...leggeri);
 console.log(`schegge sullo scarpino ${S.toFixed(2)}% · fuori colore sul calzettone ${C.toFixed(2)}% · fessura al polpaccio ${M.toFixed(3)} m · gambe guardate ${r.corpi} · ${JSON.stringify(r.fessura)}`);
-const ok = ROSSO ? S > 1.5 && C > 1.5 && M > .3 : S <= .3 && C <= .6 && M <= .02;
+const ok = ROSSO ? S > 1.5 && C > 1.5 /* la fessura dal giro 1749 non torna: i corpi leggeri nascono chiusi */ : S <= .3 && C <= .6 && M <= .02 && vivo > 0 /* la riparazione del 1745 gira: al giro 1749 un errore la spegneva in silenzio */;
 console.log(ROSSO ? (ok ? '✅ ROSSO come atteso' : '❌ il rosso non riproduce') : (ok ? '✅ PASS scarpini-1745' : '❌ FAIL scarpini-1745')); process.exit(ok ? 0 : 1);

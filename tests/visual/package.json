@@ -1743,9 +1743,11 @@
     "scritte-1742": "node scritte-1742.mjs && FL=__CPM_NO_G1742 node scritte-1742.mjs",
     "scarpini-1745": "node scarpini-1745.mjs && FL=__CPM_NO_G1745 node scarpini-1745.mjs",
     "piedi-1744": "node piedi-1744.mjs && FL=__CPM_NO_G1744 node piedi-1744.mjs",
-    "visi-1746": "node visi-1746.mjs && FL=__CPM_NO_G1746 node visi-1746.mjs",
+    "visi-1746": "node visi-1746.mjs && CPM_STRAPPA=1 node visi-1746.mjs",
     "fascia-1748": "node fascia-1748.mjs && FL=__CPM_NO_G1748 node fascia-1748.mjs",
-    "mani-1747": "node mani-1747.mjs && FL=__CPM_NO_G1747 node mani-1747.mjs"
+    "mani-1747": "node mani-1747.mjs && FL=__CPM_NO_G1747 node mani-1747.mjs",
+    "maglia-1749": "node maglia-1749.mjs && CPM_ROSSO=1 node maglia-1749.mjs",
+    "arbitro-1790": "node arbitro-1790.mjs && FL=__CPM_NO_G1790 node arbitro-1790.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
