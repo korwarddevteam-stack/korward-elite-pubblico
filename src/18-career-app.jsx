@@ -4673,6 +4673,11 @@ const getThisWeekMatchday=()=>{
      non aveva nulla di vero da citare (7.281.0 gli ha tolto le frasi del club precedente, lasciando il vuoto).
      Ora ogni cambio di maglia apre la sala stampa: foto col numero, tre toni possibili, effetti reali e una voce nel
      registro timbrata sul club NUOVO. Campo lazy `presentedClub` (nessun bump SAVE). */
+  /* [giro 1962] durata del contratto DOPO la firma di un'offerta, con le stesse regole di acceptTransfer (prestito: la stagione; rinnovo:
+     residua + anni; trasferimento: finestra estiva = anni, a meta' stagione la stagione in corso in piu', contrattoFirma159). */
+  const durFirma1962=(p,o)=>{try{const d=(o&&o.duration)||2;if(/prest/.test((o&&o.type)||""))return d;
+    if(o&&o.isRenewal)return Math.max(1,(p.contract&&p.contract.duration)||0)+d;
+    if(_g159b()&&(p.week||1)<=5)return Math.max(1,d);return contrattoFirma159(p.season||1,d,(p.week||1)>5).duration;}catch(_e){return (o&&o.duration)||2;}};
   const presentazioneView=(p)=>{try{
     if((p.proStatus||"u18")!=="pro")return null;
     const cid=(p.club&&p.club.id)||"";
@@ -9966,7 +9971,11 @@ const getThisWeekMatchday=()=>{
               const _rv={Primavera:0,"Fuori rosa":0,Riserva:1,"In rotazione":2,Titolare:3,Leader:4};
               const rows=[
                 o.wage>0&&ct.wage>0?["Stipendio",_g1436()?_fmtWageY133(ct.wage).replace(/ /g,"\u00a0"):_fmtWageY133(ct.wage)+"/anno",_g1436()?_fmtWageY133(o.wage).replace(/ /g,"\u00a0"):_fmtWageY133(o.wage)+"/anno",o.wage>ct.wage]:o.wage>0?["Stipendio","\u2013",_g1436()?_fmtWageY133(o.wage).replace(/ /g,"\u00a0"):_fmtWageY133(o.wage)+"/anno",false]:null,/* [giro 1436 · PO-1663] «/anno» passa sotto l'etichetta: «€19,2 mln/anno» andava a capo a 360 */
-                o.duration?["Durata",ct.duration?ct.duration+" st.":"\u2013",o.duration+" st.",!!ct.duration&&o.duration>ct.duration]:null,
+                o.duration?(()=>{/* [giro 1962 · PO-2189] la durata della scheda e' quella che il contratto avra' dopo la firma (stessa regola di
+                   acceptTransfer): a meta' stagione «3 st.» diventava un contratto di 4 stagioni in Profilo (MISURATO: offerta W22, durata 3 →
+                   contratto duration 4, scadenza fine stagione 4). Rosso __CPM_NO_G1962 = gli anni dell'offerta, come prima. */
+                  const _d=(typeof window!=="undefined"&&window.__CPM_NO_G1962)?o.duration:durFirma1962(player,o);
+                  return["Durata",ct.duration?ct.duration+" st.":"\u2013",_d+" st.",!!ct.duration&&_d>ct.duration];})():null,
                 o.minutaggio!=null&&_rNow?["Ruolo",_rNow,_rNew,(_rv[_rNew]||0)>(_rv[_rNow]||0)]:null,
                 o.club&&o.club.p!=null&&cl.p!=null?["Prestigio",String(cl.p),String(o.club.p),o.club.p>cl.p]:null,
               ].filter(Boolean);
@@ -10039,7 +10048,7 @@ const getThisWeekMatchday=()=>{
             {player.hasAgent&&!transferOffer.isRenewal&&!transferOffer._counter&&(
               <div style={{background:TH.bgBlue,borderRadius:_g299()?RAGGI299.annidato:RAD.sm/* [giro 299 PO-564] il riquadro (8) conteneva un tasto piu' tondo di lui (12): regola 1, il figlio non supera il padre */,padding:"9px 12px",marginBottom:8,border:"1px solid "+TH.bdBlue}}>
                 <div style={{fontSize:FS.caption,color:TH.brandText,fontWeight:700,marginBottom:4}}>🤵 Il tuo procuratore propone una controproposta:</div>
-                <div style={{fontSize:FS.caption,color:TH.text}}>Stipendio: <strong>{_fmtWageY133(Math.round((transferOffer.wage||577)*1.20))}/anno</strong> · Durata: <strong>{durataContro1559(player,transferOffer)} stagion{durataContro1559(player,transferOffer)===1?"e":"i"}</strong>{/* [PO-438] dai 32 anni il rilancio non allunga oltre il tetto */}</div>
+                <div style={{fontSize:FS.caption,color:TH.text}}>Stipendio: <strong>{_fmtWageY133(Math.round((transferOffer.wage||577)*1.20))}/anno</strong> · Durata: <strong>{(()=>{const _c=durataContro1559(player,transferOffer);const _d=(typeof window!=="undefined"&&window.__CPM_NO_G1962)?_c:durFirma1962(player,{...transferOffer,duration:_c});return _d+" stagion"+(_d===1?"e":"i");})()/* [giro 1962] la durata dopo la firma */}</strong>{/* [PO-438] dai 32 anni il rilancio non allunga oltre il tetto */}</div>
                 <button onClick={()=>setTransferOffer(o=>{if(!no249()&&(!o||o._counter))return o;/* [giro 249, dubbio 7 del 238 — rosso __CPM_NO_G249] l'offerta chiusa nello stesso fotogramma (o gia' rilanciata da un secondo tocco) resta com'e': prima o era null e CareerApp andava in crash (TypeError su o.club) */const _okC=seededRng((Math.abs(hashStr((o.club?.id||"x")+"|counter|"+(player.season||1)))>>>0)||1)()<0.62;/* [5.98.0 EC-7] il club può DIRE NO */return _okC?{...o,wage:Math.round((o.wage||500)*1.20),duration:durataContro1559(player,o),_counter:true}:{...o,_counter:"rejected"};})} data-cpm="controproposta-v2" style={{marginTop:8,minHeight:44,padding:"8px 14px",borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TINTE.tasto,color:TH.text,fontSize:FS.small,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}/* [PO-302 tappa 2b] era bianco con testo rosa chiaro (2,13:1) e alto 27 px: tasto secondario V2, 44 px */>Fai la controproposta →</button>
               </div>
             )}
