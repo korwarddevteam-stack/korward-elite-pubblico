@@ -27,6 +27,9 @@ Rosso `__CPM_NO_G1958`.
 `npm run gelo-1958` (verde + rosso `CPM_ROSSO1958=1`), riga src/12-13 e riga del file nella MAPPA; mappa-unica verde.
 
 ## Trovato, non toccato: il gelo del giro 1334 non e' esatto
+
+> **Corretto dal giro 2192:** il gelo 1334 E' esatto (0 differenze contro la catena vera delle ossa). Le differenze qui sotto erano
+> della sonda (ricalcolo contro un bacino riscritto dopo il gelo) e il rosso di postura-1334 era del guardiano (stato a tempo del giro 1875).
 Lo stesso controllo applicato ai salti del gelo 1334 (`_corrPostura23`) trova ~9.200 differenze su 20.000,
 tutte su **spine_02**, massimo 0,31; nessun gelo resta acceso fra un fotogramma e l'altro.
 Lo conferma il guardiano `postura-1334`, **rosso anche su main 694 senza questo giro** (scarto ossa 2,3e-5, deve essere 0;
