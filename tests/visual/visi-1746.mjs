@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* [giro 1746 · PO-1973 «migliora tutti i dettagli 3D»] GUARDIANO: VISI E BRACCIA DEI COMPAGNI SENZA TAGLI (telefono 384x758, scena gi30 in lettura, corpi accesi).
    Nei corpi alleggeriti che stanno in scena, posa di partenza:
-   taglio = metri di bordo aperto su testa e collo (sopra 1,50 m: piu' giu' il collo e' tagliato apposta sotto la maglia, giro 1740) e sulle braccia (fra gomito e polso, |x| 0,40-0,55; sopra il taglio e' voluto, sotto la manica). Verde <= 0,06 testa, 0,06 braccia
+   taglio = metri di bordo aperto su testa e collo (sopra 1,50 m: piu' giu' il collo e' tagliato apposta sotto la maglia, giro 1740) e sulle braccia (fra gomito e polso, |x| 0,40-0,51, poi c'e' la giunta con la mano del giro 1747; sopra il taglio e' voluto, sotto la manica). Verde <= 0,06 testa, 0,06 braccia
    luce   = coppie di vertici nello stesso punto con la normale girata di oltre 14 gradi (la riga a meta' fronte). Verde 0
    Rosso FL=__CPM_NO_G1746. */
 import fs from 'node:fs';
@@ -25,7 +25,7 @@ const r = await page.evaluate(() => { const viva = o => { for (let q = o; q; q =
     const g = m.geometry, P = g.attributes.position, N = g.attributes.normal, I = g.index, id = new Map(), W = [], E = new Map(), viso = n === 'Material.002'; if (P.count > (viso ? 4000 : 1400)) return;
     for (let i = 0; i < P.count; i++) { const k = [P.getX(i), P.getY(i), P.getZ(i)].map(v => Math.round(v * 1e4)).join(); if (!id.has(k)) id.set(k, []); W[i] = id.get(k); W[i].push(i); }
     for (let t = 0; t < I.count; t++) { const i = I.getX(t), j = I.getX(t % 3 === 2 ? t - 2 : t + 1); if (W[i] !== W[j]) { const k = [W[i][0], W[j][0]].sort((a, b) => a - b).join('_'); E.set(k, E.has(k) ? 0 : [i, j]); } }
-    const z = i => viso ? P.getY(i) > 1.50 : Math.abs(P.getX(i)) > .40 && Math.abs(P.getX(i)) < .55; let l = 0, luce = 0;
+    const z = i => viso ? P.getY(i) > 1.50 : Math.abs(P.getX(i)) > .40 && Math.abs(P.getX(i)) < .51; let l = 0, luce = 0;
     for (const e of E.values()) { if (!e) continue; const [i, j] = e; if (!z(i) || !z(j)) continue; l += Math.hypot(P.getX(i) - P.getX(j), P.getY(i) - P.getY(j), P.getZ(i) - P.getZ(j)); }
     for (const L of id.values()) if (L.length > 1 && z(L[0])) { let d = 1; for (const j of L) d = Math.min(d, N.getX(L[0]) * N.getX(j) + N.getY(L[0]) * N.getY(j) + N.getZ(L[0]) * N.getZ(j)); if (d < .97) luce++; }
     F[g.uuid] = { viso, v: P.count, l: +l.toFixed(3), luce }; });
@@ -36,5 +36,5 @@ const T = r.F.filter(x => x.viso), B = r.F.filter(x => !x.viso);
 if (T.length < 2 || B.length < 4) { console.log('❌ NON GIUDICATO', JSON.stringify(r)); process.exit(1); }
 const mt = Math.max(...T.map(x => x.l)), mb = Math.max(...B.map(x => x.l)), lu = r.F.reduce((a, x) => a + x.luce, 0);
 console.log(`taglio testa ${mt} m · braccia ${mb} m · punti con luce spezzata ${lu} · ${r.F.map(x => (x.viso ? 'testa ' : 'braccio ') + x.v + ':' + x.l + '/' + x.luce).join(' · ')}`);
-const ok = ROSSO ? mt > .5 && mb > .3 && lu > 5 : mt <= .06 && mb <= .06 && lu === 0;
+const ok = ROSSO ? mt > .5 && mb > .2 /* zona accorciata dal giro 1747: 0,246 m contro 0 del verde */ && lu > 5 : mt <= .06 && mb <= .06 && lu === 0;
 console.log(ROSSO ? (ok ? '✅ ROSSO come atteso' : '❌ il rosso non riproduce') : (ok ? '✅ PASS visi-1746' : '❌ FAIL visi-1746')); process.exit(ok ? 0 : 1);

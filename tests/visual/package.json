@@ -1537,6 +1537,7 @@
     "alza-1584": "NS=6 node alza-1584.mjs && NS=4 FL=__CPM_NO_G1584 node alza-1584.mjs",
     "maglie-1585": "node maglie-1585.mjs && FL=__CPM_NO_G1585,__CPM_NO_G1742 node maglie-1585.mjs",
     "visi-1746": "node visi-1746.mjs && FL=__CPM_NO_G1746 node visi-1746.mjs",
+    "mani-1747": "node mani-1747.mjs && FL=__CPM_NO_G1747 node mani-1747.mjs",
     "scarpini-1745": "node scarpini-1745.mjs && FL=__CPM_NO_G1745 node scarpini-1745.mjs",
     "piedi-1744": "node piedi-1744.mjs && FL=__CPM_NO_G1744 node piedi-1744.mjs",
     "pallone-1743": "node pallone-1743.mjs && FL=__CPM_NO_G1743 node pallone-1743.mjs",
