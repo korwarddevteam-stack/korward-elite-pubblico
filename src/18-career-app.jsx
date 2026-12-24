@@ -2936,6 +2936,9 @@ const getThisWeekMatchday=()=>{
       rifiuta165b:()=>{try{_rifiuta165b();return true;}catch(e){return "error:"+(e&&e.message);}},
       posta165:(q,md,o)=>{try{return posta165(q||player,md||getThisWeekMatchday(),o);}catch(e){return "error:"+(e&&e.message);}},
       roster:()=>{try{return generateTeamRoster(player.club||{},player.season||1);}catch(e){return null;}},
+      sagaTrig1845:(id,q)=>{try{const A=SAGA_ARCS.find(a=>a.id===id);return A?A.trigger(q):"nessuna";}catch(e){return "error:"+(e&&e.message);}},/* [giri 1845-1847] innesco VERO di una saga su un eroe qualsiasi */
+      serialCan1847:(k,q)=>{try{return !!SERIALS[k].can(q);}catch(e){return "error:"+(e&&e.message);}},
+      once1846:(q)=>{try{const o=onceView(q);return o?{k:o.k,t:o.t,d:o.d}:null;}catch(e){return "error:"+(e&&e.message);}},
       sagaView:()=>{try{const v=sagaView(player);return v?{id:v.A.id,ep:v.ix,tot:v.A.eps.length}:null;}catch(e){return null;}},/* [7.308.0] la probe legge quale episodio e' a schermo */
       forceSaga:(id)=>{try{/* avvia una saga saltando i cancelli seedati (settimana/probabilita'): gli ATTORI restano quelli veri */
         const cap=((player.teammates||[]).find(t=>t&&t.archetype==="capitano")||{}).name||"Il capitano";
@@ -3791,6 +3794,10 @@ const getThisWeekMatchday=()=>{
      Gli attori (capitano, ragazzo) si RIDERIVANO ogni volta dalla rosa con lo stesso seed: non vengono
      salvati, quindi non possono divergere dal mondo se la rosa cambia. */
   const _sagaState=(p,id)=>((p.sagas||{})[id])||null;
+  /* [giro 1847] allievo (serie «giovane») e «Il ragazzo» (saga «erede») non si sovrappongono */
+  const _no1847=()=>typeof window!=="undefined"&&!!window.__CPM_NO_G1847;
+  const _al1847=(p)=>{if(_no1847())return false;const sn=p.season||1;return !!(p.serial&&p.serial.k==="giovane"&&p.serial.s===sn)||((p.serialDone||{}).giovane||-9)>=sn-1;};
+  const _rag1847=(p)=>{if(_no1847())return false;const st=((p.sagas||{}).erede)||null;return !!st&&!st.done&&((p.season||1)-st.s)<=1;};
   const _sagaRoster=(p)=>{try{return generateTeamRoster(p.club||{},p.season||1)||[];}catch(_e){return[];}};
   /* [giro 877 · PO-1092] SEME DELLE SAGHE. Prima: `Math.abs(hashStr(..))` poi `h>>7`/`h>>6`. hashStr e' un djb2 a 32 bit SENZA segno: con
      il bit 31 acceso `>>` da' un numero NEGATIVO, la settimana calcolata era negativa e non coincideva mai (meta' delle stagioni «scelte» non
@@ -3848,6 +3855,11 @@ const getThisWeekMatchday=()=>{
        if((p.proStatus||"u18")!=="pro")return null;
        const wk=p.week||1,sn=p.season||1;if(sn<2||wk<4||wk>20)return null;
        if((p.age||18)<24)return null;                  /* serve qualcuno da cui imparare */
+       /* [giro 1847 · PO-2074] un ragazzo da crescere alla volta. MISURATO (Argentina/FC Lisboa Norte, S4 a 33 anni): la serie del tuo allievo
+          («Aurélio Figueiredo ti aspetta a bordo campo», W1-W39) e insieme la saga «Jasper Griffiths si allena con voi · Diciassette anni, il tuo
+          stesso ruolo… Lo prendi sotto la tua ala» (W15-W28). Se l'allievo c'e' in questa stagione o nella precedente, la saga non parte (e
+          viceversa, la serie non parte con la saga viva). Rosso __CPM_NO_G1847. */
+       if(_al1847(p))return null;
        const ros=_sagaRoster(p);const yg=ros.find(r=>r&&/under|jolly/i.test(r.role||""));
        const nm=(yg&&yg.name)||null;if(!nm)return null;
        const h=_seme877(((p.club&&p.club.id)||"x"),"erede",sn);
@@ -3888,6 +3900,11 @@ const getThisWeekMatchday=()=>{
     {id:"rinnovo",rep:2,lbl:"Il contratto",e:"📄",c1:"#1a1206",c2:"#3d2a06",ac:"#f59e0b",
      trigger:(p)=>{
        if((p.proStatus||"u18")!=="pro"||p.loan)return null;
+       /* [giro 1845 · PO-2072] nella stagione d'addio il contratto non si rinnova (giro 1514): la saga «Il contratto» partiva lo stesso.
+          MISURATO (carriera vera, Italia/FC Felsineo, S6 a 35 anni con l'addio annunciato): W9-15 «L'attestato del rivale», «Premio alla
+          carriera», «Festa in piazza per il tuo addio» e intanto W11 «Il colloquio rinviato», W17 «Il bivio» e «Contratto rinnovato! 1 anno».
+          Rosso __CPM_NO_G1845. */
+       if(!(typeof window!=="undefined"&&window.__CPM_NO_G1845)&&typeof addio1514==="function"&&addio1514(p))return null;
        const wk=p.week||1,sn=p.season||1;if(wk<8||wk>26)return null;
        const c=p.contract||{};const exp=(c.expiresAtSeason!=null)?c.expiresAtSeason:(sn+(c.duration||2)-1);
        if(exp>sn)return null;                          /* scade DAVVERO a fine stagione */
@@ -4347,6 +4364,15 @@ const getThisWeekMatchday=()=>{
     if(!seen.erede&&(p.age||18)>=34&&quiet){
       const ros=(typeof generateTeamRoster==="function")?generateTeamRoster(p.club||{id:"x"},sn):null;
       const nm=(ros&&ros[ros.length-1]&&ros[ros.length-1].name)||"il ragazzo della Primavera";
+      /* [giro 1846 · PO-2073] l'erede che il club «presenta» era gia' il tuo allievo, esordito e aggregato. MISURATO (Italia/FC Felsineo):
+         S4 «Michele Giannico ti aspetta a bordo campo», W13 «L'esordio di Michele Giannico», W39 «ti chiama maestro... aggregato alla prima
+         squadra»; S5 W1 «L'esordio del tuo erede · Il club presenta Michele Giannico, il nuovo te». Se e' lui, il capitolo parla di lui com'e'
+         adesso. Rosso __CPM_NO_G1846. */
+      const _al1846=(()=>{try{if((typeof window!=="undefined"&&window.__CPM_NO_G1846)||!(p.serialDone||{}).giovane)return false;
+        return (ros||[]).some(x=>x&&/under/i.test(x.role||"")&&x.name===nm);}catch(_e){return false;}})();
+      if(_al1846)return{k:"erede",e:"🌱",t:"Il nuovo te",d:`I giornali hanno deciso: ${nm} è «il nuovo te». Stesso ruolo, e quel tiro a giro gliel'hai insegnato tu, a bordo campo. Adesso ti contende il posto davanti a tutti. Come lo vivi?`,choices:[
+        {l:"🎓 Da mentore",fx:(q)=>({teamChemistry:clamp((q.teamChemistry||60)+6,0,100),coachTrust:clamp((q.coachTrust||60)+4,0,100),...ledgerPush(q,{t:"gratitudine",who:nm,what:"lo hai preso sotto la tua ala"})})},
+        {l:"⚔️ Il posto è ancora mio",fx:(q)=>({form:clamp((q.form||70)+3,30,95),morale:clamp((q.morale||70)-2,0,100)})}]};
       return{k:"erede",e:"🌱",t:"L'esordio del tuo erede",d:`Il club presenta ${nm}, «il nuovo te» — stesso ruolo, stessa fame che avevi a 17 anni. I giornali già fanno i paragoni. Come lo accogli?`,choices:[
         {l:"🎓 Da mentore",fx:(q)=>({teamChemistry:clamp((q.teamChemistry||60)+6,0,100),coachTrust:clamp((q.coachTrust||60)+4,0,100),...ledgerPush(q,{t:"gratitudine",who:nm,what:"lo hai preso sotto la tua ala"})})},
         {l:"⚔️ Il posto è ancora mio",fx:(q)=>({form:clamp((q.form||70)+3,30,95),morale:clamp((q.morale||70)-2,0,100)})}]};}
@@ -4494,16 +4520,20 @@ const getThisWeekMatchday=()=>{
         d:`«Ho passato una carriera a studiarlo per fermarlo. Non ci sono mai riuscito del tutto — e ora che smette posso dirlo: giocargli contro è stato l'onore più grande. Detto questo: l'ultima che ci incontriamo, vinco io.» Firmato, incorniciato, sui giornali.`,
         fx:(q)=>({morale:clamp((q.morale||70)+4,0,100),diary:capDiary([...(q.diary||[]),{season:sn,week:q.week||1,type:"addio",e:"🤝",headline:`L'attestato di ${_rn}`,body:`«Giocargli contro è stato l'onore più grande.» — il rivale di una vita · S.${sn}`,color:"#92400e"}])})});
     }
+    /* [giro 1848 · PO-2075] premio e festa sono ANNUNCI per fine stagione (il testo della card lo dice), ma la riga del diario li dava per
+       fatti a meta' campionato. MISURATO (Italia/FC Felsineo S6 e Francia/FC Cremona S5): W12 «La Lega ti premia», W15 «Festa in piazza per
+       il tuo addio, con banda e sindaco», poi altre 24 giornate da giocare. Ora il diario dice l'annuncio. Rosso __CPM_NO_G1848. */
+    const _ann1848=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1848);
     if(p.retireAnnounced===sn&&seen.indexOf("addioPremio")<0&&wk>=10){
       out.push({k:"addioPremio",e:"🎖️",t:"Premio alla carriera",
         d:`La Lega lo annuncia in conferenza: alla cerimonia di fine stagione riceverai il PREMIO ALLA CARRIERA. Sarai il primo a riceverlo ancora in attività — di solito lo consegnano a chi ha smesso da dieci anni e non corre più il rischio di segnare alla squadra del presidente.`,
-        fx:(q)=>({morale:clamp((q.morale||70)+5,0,100),popularity:clamp((q.popularity||20)+4,0,100),diary:capDiary([...(q.diary||[]),{season:sn,week:q.week||1,type:"addio",e:"🎖️",headline:"Premio alla carriera",body:`La Lega ti premia da giocatore in attività: primo nella storia · S.${sn}`,color:"#92400e"}])})});
+        fx:(q)=>({morale:clamp((q.morale||70)+5,0,100),popularity:clamp((q.popularity||20)+4,0,100),diary:capDiary([...(q.diary||[]),{season:sn,week:q.week||1,type:"addio",e:"🎖️",headline:"Premio alla carriera",body:_ann1848()?`La Lega annuncia il premio alla carriera: lo ricevi alla cerimonia di fine stagione, primo a riceverlo in attività · S.${sn}`:`La Lega ti premia da giocatore in attività: primo nella storia · S.${sn}`,color:"#92400e"}])})});
     }
     /* [giro PO-395] il filo del paese arriva fino all'ultima stagione: la festa in paese per l'addio (rosso __CPM_NO_G395) */
     if(p.retireAnnounced===sn&&seen.indexOf("addioPaese")<0&&wk>=12&&!(typeof window!=="undefined"&&window.__CPM_NO_G395)){
       out.push({k:"addioPaese",e:"🎺",t:"Il paese ti aspetta",
         d:`Il sindaco ha scritto al club: a fine stagione il paese vuole fare festa per te. Piazza chiusa al traffico, la banda, il bar con la tua maglia incorniciata accanto alla squadra dell'82. Tua madre ha già deciso il menù.`,
-        fx:(q)=>({morale:clamp((q.morale||70)+5,0,100),popularity:clamp((q.popularity||20)+3,0,100),diary:capDiary([...(q.diary||[]),{season:sn,week:q.week||1,type:"addio",e:"🎺",headline:"Il paese ti aspetta",body:`Festa in piazza per il tuo addio, con banda e sindaco · S.${sn}`,color:"#92400e"}])})});
+        fx:(q)=>({morale:clamp((q.morale||70)+5,0,100),popularity:clamp((q.popularity||20)+3,0,100),diary:capDiary([...(q.diary||[]),{season:sn,week:q.week||1,type:"addio",e:"🎺",headline:"Il paese ti aspetta",body:_ann1848()?`Il paese prepara la festa per il tuo addio, a fine stagione: piazza chiusa, banda e sindaco · S.${sn}`:`Festa in piazza per il tuo addio, con banda e sindaco · S.${sn}`,color:"#92400e"}])})});
     }
     if(p.retireAnnounced===sn&&seen.indexOf("addioTour")<0){
       const _TA=[
@@ -4722,7 +4752,7 @@ const getThisWeekMatchday=()=>{
          una seconda stagione e 72 di OVR, quindi un diciottenne appena arrivato si ritrovava maestro di
          bottega. Il mentore lo si diventa dopo: 25 anni, un centinaio di partite vere alle spalle e un
          livello che giustifichi l'ammirazione. */
-      can:(p)=>(p.age||18)>=25&&(p.season||1)>=3&&(p.ovr||0)>=74&&(p.totalMatches||0)>=100&&((p.teammates||[]).length>0)&&(p.week||1)<=28,
+      can:(p)=>(p.age||18)>=25&&(p.season||1)>=3&&(p.ovr||0)>=74&&(p.totalMatches||0)>=100&&((p.teammates||[]).length>0)&&(p.week||1)<=28&&!_rag1847(p),
       /* [giro 1784 · PO-2011] l'allievo e' il ragazzo della rosa, non un compagno qualunque. MISURATO (carriera vera, S5): «Fabio Pisani ti
          aspetta a bordo campo... ti guardo da quando ero nelle giovanili», poi «L'esordio di Fabio Pisani» — ma Pisani era il mediano
          titolare dalla stagione 1 (infortunato in squadra nelle stagioni 1 e 2). Il nome veniva da uno dei tre compagni del legame
