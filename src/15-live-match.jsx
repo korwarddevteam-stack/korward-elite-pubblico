@@ -5425,7 +5425,16 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     const _fd292=forceDst292Ref.current;
     const go=_fd292?(()=>{forceDst292Ref.current=null;setPhase(_fd292.dst);}):startHL;
     const _introMs51=_fd292?_fd292.ms:(typeof window!=='undefined'&&window.__CPM_REVIEW&&situations[hlIdx]&&situations[hlIdx]._chainDepth)?1200:2500;/* [7.234.0 #51] in REVISIONE l'intro del SECONDO TEMPO è metà: il contesto è già noto, la conclusione deve arrivare mentre il PO sta ancora guardando */
-    const t=setTimeout(go,_introMs51);
+    /* [giro 1567 PO-1794 — rosso __CPM_NO_G1567] L'INTRODUZIONE SI CHIUDE DA SOLA SOLO DOPO CHE LA SCENA E' STATA DISEGNATA.
+       Il timer dell'intro e' tempo di parete (2,5 s): su un telefono lento (misurato col browser del runner, fotogrammi da 2-5 s)
+       scadeva con UN fotogramma disegnato, e la scelta si apriva col pallone ancora dove l'aveva lasciato la scena prima (gi84:
+       a meta' campo, 33 u dall'eroe) per poi saltare all'eroe all'avvio della costruzione. Ora, scaduto il tempo, si aspetta che il
+       3D abbia disegnato almeno 3 fotogrammi di questa intro (lo scatto del giro 1565 avviene al primo) e che il pallone sia entro 4 u
+       dal suo punto (inseguitore arrivato) e, se la scena ha la consegna d'apertura (7.383), entro 4 u dall'eroe; tetto 8 s. Il tocco resta libero. */
+    const _t01567=Date.now(),_cb01567=cineBusyRef.current;let t=null;
+    const _pronta1567=()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1567)return true;if(Date.now()-_t01567>8000)return true;const cb=cineBusyRef.current;if(!cb||cb===_cb01567||cb.ph1567!=='hl_intro')return false;return (cb.in1567||0)>=3&&(cb.d1567||0)<=4&&(cb.dl1567==null||cb.dl1567<=4);};
+    const _vai1567=()=>{if(_pronta1567())go();else{if(typeof window!=='undefined'){try{window.__CPM_G1567=(window.__CPM_G1567||0)+1;}catch(_e){}}t=setTimeout(_vai1567,150);}};
+    t=setTimeout(_vai1567,_introMs51);
     const onKey=e=>{if(_scrive386(e))return;if(e.key===" "||e.key==="Enter"){clearTimeout(t);go();}};
     document.addEventListener("keydown",onKey);
     return()=>{clearTimeout(t);document.removeEventListener("keydown",onKey);};
@@ -10767,6 +10776,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
              ponte 7.322 (la stessa sorgente che vede l'utente), con `pPosRef` fresco come rete. L'interruttore
              `__CPM_NO428` (test-only) ripristina la chiusura stantia per la prova rosso/verde del guardiano. */
           _t2383=setTimeout(()=>{try{
+            if(!(typeof window!=='undefined'&&window.__CPM_NO_G1567)&&(_dlvSeenRef.current!==_key383||["hl_intro","hl_move","hl_choose"].indexOf(phaseRef.current)<0))return;/* [giro 1567] il timer sopravvive alla pulizia (vedi sotto): spara solo se la scena e' ancora questa e in lettura */
             let _dst428=null;
             if(!(typeof window!=='undefined'&&window.__CPM_NO428)){
               try{const _rd428=meshDefRef.current&&meshDefRef.current();if(_rd428&&_rd428.hero&&_rd428.hero.x!=null)_dst428={x:clamp(_rd428.hero.x,2,98),y:clamp(_rd428.hero.y,2,98)};}catch(_e428){}
@@ -10783,7 +10793,13 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
            trovava la cassetta vuota per sempre. Misurato con un contatore in pagina: 302 tentativi del
            renderer, 302 volte nessun descrittore, zero consegne vere. Il descrittore e' gia' protetto dalla
            chiave di scena: lasciarlo li' non fa danno, cancellarlo si'. */
-        return()=>{clearTimeout(_t);if(_t2383)clearTimeout(_t2383);};
+        /* [giro 1567 PO-1794 — rosso __CPM_NO_G1567] LA CONSEGNA ARMATA NON SI CANCELLA PERCHE' L'EROE SI E' MOSSO. L'effetto dipende da
+           `pPos` e la guardia «una consegna per scena» qui sopra impedisce di riarmarla: se l'eroe si spostava nei 520 ms fra la
+           messa in scena del pallone (dal compagno) e il passaggio, la pulizia spegneva il timer e il pallone restava ai piedi del
+           compagno per tutta l'introduzione. A 60 fps succedeva di rado (l'eroe e' gia' fermo), su un telefono lento sempre: misurato
+           a CPU x6, gi84 pallone a 25 u dall'eroe all'apertura della scelta, poi strattonato verso di lui sotto gli occhi.
+           Ora il timer resta vivo e controlla da se' che la scena sia ancora la sua. */
+        return()=>{clearTimeout(_t);if(_t2383&&typeof window!=='undefined'&&window.__CPM_NO_G1567)clearTimeout(_t2383);};
       }
       else setBallPos({x:pPos.x,y:pPos.y});
     }
