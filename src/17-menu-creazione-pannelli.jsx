@@ -3033,6 +3033,11 @@ const generateBio=(p)=>{
    data-cpm="guida922-rivedi"); non si apre sopra il wizard d'apertura stagione (regola 7.491). Rosso window.__CPM_NO_G922 = le
    sei schede di prima, niente tasto per rivederla, nessuna attesa del wizard. */
 const _g922=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G922);
+/* [giro 1640 · PO-1867, «i testi di aiuto dicono ancora il vero?» coordinatore 23/12] due frasi della guida non erano piu' vere:
+   «Avvia Stagione» non porta piu' i passi «uno alla volta» ma chiede prima come aprire (una schermata sola o un passo alla volta,
+   giro 1430), e accanto a «Gioca» il tasto si chiama «Simula» («Simula e avanza la settimana» e' quello della pre-partita).
+   Rosso window.__CPM_NO_G1640 = le frasi del giro 1365. */
+function _g1640(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G1640);}catch(_e){return true;}}
 const TUTORIAL_STEPS=_g922()?(window.__CPM_NO_G1365?[
   {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento con il sogno di diventare campione. Ogni settimana conta — allenati, gioca le partite e scrivi la tua storia. In pochi passi ti mostriamo cosa fare dal primo giorno."},
   {icon:"🏠",title:"La Home",text:"Il tasto grande in cima alla Home è sempre la tua prossima mossa: se non sai cosa fare, premi quello. Sotto trovi statistiche, obiettivi e la tua settimana; la barra in basso ti porta su Stagione (classifica, calendario e coppe), Club, Carriera, Agente e Ufficio."},
@@ -3047,10 +3052,10 @@ const TUTORIAL_STEPS=_g922()?(window.__CPM_NO_G1365?[
      stessi otto passi e stessi nomi dei tasti (guardiano guida-922). Rosso __CPM_NO_G1365 = i testi di prima. */
   {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento che sogna di diventare campione. In pochi passi ti mostriamo cosa fare dal primo giorno."},
   {icon:"🏠",title:"La Home",text:"Il tasto grande in cima è sempre la tua prossima mossa: se non sai cosa fare, premi quello. La barra in basso ti porta a Stagione, Club, Carriera, Agente e Ufficio."},
-  {icon:"🏁",title:"La tua settimana",text:"Il primo giorno premi «Avvia Stagione»: presentazione e numero di maglia arrivano uno alla volta. Poi ogni settimana: «Vivi la Settimana» (allenamento e scelte), la partita se c'è, e «Avanza Settimana» per passare alla successiva."},
+  {icon:"🏁",title:"La tua settimana",text:_g1640()?"Il primo giorno premi «Avvia Stagione»: presentazione, maglia e il resto in una schermata sola o un passo alla volta. Poi ogni settimana: «Vivi la Settimana», la partita se c'è, e «Avanza Settimana».":"Il primo giorno premi «Avvia Stagione»: presentazione e numero di maglia arrivano uno alla volta. Poi ogni settimana: «Vivi la Settimana» (allenamento e scelte), la partita se c'è, e «Avanza Settimana» per passare alla successiva."},
   {icon:"⚽",title:"Gioca le partite",text:"Quando c'è una partita il tasto in cima diventa «Gioca». Puoi seguirla tutta, con la cronaca, oppure scegliere «Gioca solo i momenti salienti»: giochi solo le tue azioni e il resto scorre veloce."},
   {icon:"🎯",title:"I momenti salienti",text:"Quando l'azione arriva a te la partita si ferma e decidi tu: a volte prima ti sposti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta a te e al punto del campo in cui sei."},
-  {icon:"⏩",title:"Avanzamento veloce",text:"Hai poco tempo? «Simula e avanza la settimana», accanto al tasto in cima, fa giocare la partita da sola. «Vai al prossimo momento» va avanti da solo e si ferma solo su partite, scelte e offerte importanti."},
+  {icon:"⏩",title:"Avanzamento veloce",text:_g1640()?"Hai poco tempo? «Simula», accanto a «Gioca», fa giocare la partita da sola («Simula e avanza la settimana»). «Vai al prossimo momento» va avanti da solo e si ferma solo su partite, scelte e offerte importanti.":"Hai poco tempo? «Simula e avanza la settimana», accanto al tasto in cima, fa giocare la partita da sola. «Vai al prossimo momento» va avanti da solo e si ferma solo su partite, scelte e offerte importanti."},
   {icon:"💪",title:"Allenamento e fatica",text:"Vivendo le settimane cresci. Tieni d'occhio la fatica: oltre 80 rischi un infortunio e salti le partite."},
   {icon:"💰",title:"Mercato e offerte",text:"Ogni tanto altri club ti cercano: guarda quanto giocheresti, quanto cresceresti e il prestigio del club. Puoi sempre rifiutare. Rivedi questa guida dall'ingranaggio ⚙️ in alto a destra. Buona carriera!"},
 ]):[
