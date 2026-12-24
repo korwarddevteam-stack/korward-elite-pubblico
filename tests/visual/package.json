@@ -219,6 +219,7 @@
     "compila-1637": "node compila-1637.mjs",
     "corpo-1942": "node corpo-1942.mjs",
     "coriandoli-1943": "node coriandoli-1943.mjs",
+    "prova-vera-1949": "node prova-vera-1949.mjs",
     "pausa-1944": "node pausa-1944.mjs",
     "sfondo-1945": "node sfondo-1945.mjs",
     "nascosti-1950": "node nascosti-1950.mjs && CPM_ROSSO1950=1 node nascosti-1950.mjs",
