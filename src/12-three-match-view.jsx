@@ -16950,6 +16950,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           wLx=bx;wLz=bz*0.30;
           _fov564=58;
         }
+        sr.current._fov1766=_fov564;
         if(camera&&Math.abs((camera.fov||46)-_fov564)>0.01){camera.fov=_fov564;camera.updateProjectionMatrix();}/* 1.0a-CAM3: fuoco un filo più avanti+basso; [6.76.0 LMV-C2] lato difensivo: fuoco fino a -34 (l'azione resta in quadro), path offensivo INVARIATO; [7.54.1] +lead di anticipazione */
         // CLOSE — stacco ravvicinato; il punto di fuoco scivola dall'eroe alla palla a fine azione
         /* [7.363.0 collaudo PO #76 «sul corner la camera e' troppo lontana»] IL FUOCO ABBANDONAVA L'EROE.
@@ -18746,7 +18747,14 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
       /* [giro 204 PO-450] la scena di sola visione del rigore: la camera e' quella della lotteria (dietro il rigorista, 7.999.58), ferma e
          presa di colpo al primo fotogramma — e' uno stacco di regia (il DOM lo copre col taglio). In gioco fluido le passate della regia
          normale la porterebbero via: qui ha l'ultima parola. */
-      if(P.shootout&&P.shootout.visione&&!(typeof window!=='undefined'&&window.__CPM_NO_G204)){const _c926=sr.current._cam926;if(_c926&&sr.current._p926k!=null){camera.position.set(_c926[0],_c926[1],_c926[2]);camLook.x=_c926[3];camLook.y=_c926[4];camLook.z=_c926[5];}/* [giro 926] la punizione: dietro il pallone, verso la porta */else{camera.position.set(23.5,3.8,2.4);camLook.x=46.5;camLook.y=1.0;camLook.z=-0.3;}}
+      if(P.shootout&&P.shootout.visione&&!(typeof window!=='undefined'&&window.__CPM_NO_G204)){const _c926=sr.current._cam926;if(_c926&&sr.current._p926k!=null){camera.position.set(_c926[0],_c926[1],_c926[2]);camLook.x=_c926[3];camLook.y=_c926[4];camLook.z=_c926[5];
+        /* [giro 1766 PO-1993, rosso __CPM_NO_G1766] DOPO IL CALCIO LA CAMERA SEGUE IL TIRO. Era ferma per tutta la scena: porta larga meta' schermo, portiere alto pochi pixel, parata e gol
+           non si leggevano. Dal calcio, in 0,7 s, l'ottica si stringe (tangente x 0,64; tiro largo x 0,74) e lo sguardo va sulla porta, accompagnando di lato il pallone. La camera non
+           si muove (la barriera e il battitore restano dov'erano). Barriera colpita: niente stretta, il fatto e' li'. L'ottica normale torna da se' al fotogramma dopo (_fov564). */
+        const _k1766=P.shootout.kick,_q1766=(_k1766&&!_k1766.blocked&&!(typeof window!=='undefined'&&window.__CPM_NO_G1766))?clamp(((+sr.current._u926||0)-1.15)/0.7,0,1):0;
+        if(_q1766>0&&sr.current._b926){const e=_q1766*_q1766*(3-2*_q1766),_wd=!!_k1766.wide&&!_k1766.post,_zl=_k1766.post?0:clamp((+sr.current._b926[2]||0)*0.45,-3.6,3.6);/* lo sguardo accompagna il pallone: a sguardo fisso la respinta di lato usciva dal quadro (33 fotogrammi su 94) */
+          camLook.x+=(48.6-camLook.x)*e;camLook.y+=(-0.6-camLook.y)*e;camLook.z+=(_zl-camLook.z)*e;
+          camera.fov=Math.atan(Math.tan((sr.current._fov1766||46)*Math.PI/360)*(1-e*(_wd?0.26:0.36)))*360/Math.PI;camera.updateProjectionMatrix();}}/* [giro 926] la punizione: dietro il pallone, verso la porta */else{camera.position.set(23.5,3.8,2.4);camLook.x=46.5;camLook.y=1.0;camLook.z=-0.3;}}
       camera.lookAt(camLook.x,camLook.y,camLook.z);
       /* [PO-252 giro 42, testimone di sola prova] posizione resa della camera + mani del fotogramma (_tocc503) +
          tempo di scena: serve ad ATTRIBUIRE il salto isolato della camera (voce 9 del banco 248). Flag dedicato. */
@@ -20330,7 +20338,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             camera.updateMatrixWorld(true);const bp=sr.current.ball.position;const kp=propsRef.current.shootout.kick;
             W.push({key:kp.key,esito:kp.esito,u:+(+sr.current._u926||0).toFixed(2),fd:+(+sr.current._fd926||0).toFixed(2),spot:[+(((+kp.pun926.x)-50)).toFixed(2),+(((+kp.pun926.y)-50)*0.68).toFixed(2)],ball:[+bp.x.toFixed(2),+bp.y.toFixed(2),+bp.z.toFixed(2)],ballVis:sr.current.ball.visible!==false,
               muro:w.muro.map(_bd),km:_bd(w.km),gk:_bd(w.gk),kmHero:w.km===hero,kg:(()=>{const a=_av(w.km);return a?(a._gName||null):null;})(),kgw:(()=>{const a=_av(w.km);return a?+(+a._gw||0).toFixed(2):0;})(),/* [giro 932] la clip del battitore (eroe: 'kick' dalla scena) */cam:[+camera.position.x.toFixed(1),+camera.position.y.toFixed(1),+camera.position.z.toFixed(1)],
-              inq:(()=>{try{const f=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return Math.abs(v.x)<=0.98&&Math.abs(v.y)<=0.98&&v.z<1;};const k=_bd(w.km);const g=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return[+v.x.toFixed(2),+v.y.toFixed(2),+v.z.toFixed(3)];};return{kn:k?[g(k.x,0.2,k.z),g(k.x,2.1,k.z)]:null,b:f(bp.x,bp.y,bp.z),k:k?(f(k.x+0.5,0.2,k.z+0.5)&&f(k.x-0.5,2.1,k.z-0.5)&&f(k.x+0.5,2.1,k.z-0.5)&&f(k.x-0.5,0.2,k.z+0.5)):false,m:w.muro.filter(m=>{const q=_bd(m);return q&&f(q.x,1,q.z);}).length,p:f(48.6,1.2,0)};}catch(_e){return null;}})()});}}catch(_e){}}}/* [7.999.58] l'ultima parola prima del disegno: pallone sul dischetto fino al calcio */
+              inq:(()=>{try{const f=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return Math.abs(v.x)<=0.98&&Math.abs(v.y)<=0.98&&v.z<1;};const k=_bd(w.km);const g=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return[+v.x.toFixed(2),+v.y.toFixed(2),+v.z.toFixed(3)];};return{kn:k?[g(k.x,0.2,k.z),g(k.x,2.1,k.z)]:null,po:[g(48.6,0,-3.66),g(48.6,0,3.66)],/* [giro 1766] i due pali a terra, nel fotogramma disegnato */b:f(bp.x,bp.y,bp.z),k:k?(f(k.x+0.5,0.2,k.z+0.5)&&f(k.x-0.5,2.1,k.z-0.5)&&f(k.x+0.5,2.1,k.z-0.5)&&f(k.x-0.5,0.2,k.z+0.5)):false,m:w.muro.filter(m=>{const q=_bd(m);return q&&f(q.x,1,q.z);}).length,p:f(48.6,1.2,0)};}catch(_e){return null;}})()});}}catch(_e){}}}/* [7.999.58] l'ultima parola prima del disegno: pallone sul dischetto fino al calcio */
       /* [giro 191 PO-403] TESTIMONE DELLA LOTTERIA (solo prova, armato da window.__CPM_SO191=[]): a fine fotogramma, dopo pose e giri dei
          corpi, per ogni fotogramma della serie: rigore in corso, tempo dal suo avvio, angolo fra lo sguardo del rigorista (corpo 3D se c'e')
          e il centro della porta, portieri NON di turno visibili dentro il quadro, stacco in corso. Nessun effetto sul gioco. */
