@@ -116,6 +116,8 @@
     "gk-dive-sync": "node gk-dive-sync-test.mjs",
     "gk-miss-229": "node gk-miss-229.mjs",
     "volo-fuori-1624": "node volo-fuori-1624.mjs",
+    "ritaglio-1626": "node ritaglio-1626.mjs",
+    "rasoterra-1627": "node rasoterra-1627.mjs",
     "portiere-calcio-1623": "node portiere-calcio-1623.mjs",
     "portiere-223": "node portiere-223.mjs && CPM_ROSSO=1 node portiere-223.mjs",
     "portiere-265": "node portiere-265.mjs",

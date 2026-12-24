@@ -11661,6 +11661,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
          const _chiedi758=()=>{const D=Math.round(Math.min(1200,Math.max(340,8*_fd758)));try{/* [giro 811] PROVOCAZIONE solo sonda (__CPM_PROV811A): dalla prima richiesta del ri-taglio di ogni scena, per 300 ms ogni richiesta del render-loop si perde (chiesta, mai arrivata a React: il caso del giro 807) */if(typeof window!=='undefined'&&window.__CPM_PROV811A&&sr.current._prov811a!==P.hlSitKey){sr.current._prov811a=P.hlSitKey;window.__CPM_PERDI811=performance.now()+300;}if(P.onCutNeeded)P.onCutNeeded(D);sr.current._cutAt471=_n758;}catch(_e){}};
          const _pd758=sr.current._pend758;
          if(_pd758&&(_pd758.k!==P.hlSitKey||!/^hl_/.test(_curPh||"")||P.ceremony||P.shootout)){sr.current._pend758=null;}
+         /* [giro 1626 PO-1853 — IL RI-TAGLIO NON SPOSTA CHI STA GIA' CALCIANDO. Rosso __CPM_NO_G1626; guardiano ritaglio-1626]
+            MISURATO (trappola su hero.position.x, gi48 colpo di testa, 45 corse): se si sceglie in fretta il ri-taglio ancora in attesa del suo
+            nero scattava a gesto partito, a schermo pieno: il corpo dell'eroe saltava di 13-27 cm in un fotogramma (testa a 23-46 u/s), 14
+            volte su 45. A gesto partito la scena e' gia' in corso: l'attesa muore, i corpi arrivano ai loro punti camminando. */
+         else if(_pd758&&!_pieno758&&_curPh==="hl_result"&&actType&&!(typeof window!=='undefined'&&window.__CPM_NO_G1626)){sr.current._pend758=null;
+           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_G1626=(window.__CPM_G1626|0)+1;}
          else if(_pd758){
            if(_pieno758||_n758-_pd758.t0>2500){_due758=true;sr.current._pend758=null;}/* tetto: un nero che non arriva mai non tiene ferma la scena */
            else if(_com758&&(!_an758||(_d758>0&&_ag758+1.5*_fd758>0.52*_d758))){if(_pd758.r<2){_pd758.r++;_chiedi758();}else{_due758=true;sr.current._pend758=null;}}
