@@ -11,8 +11,8 @@ if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH 
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
 let P = JSON.parse(fs.readFileSync(new URL('./fixtures/prestito-1923.json', import.meta.url))); P = P.player || P;
 const FEL = { id: 'bol', n: 'FC Felsineo', a: 'FEL', p: 74, c: '#1e3a8a', c2: '#b91c1c', nat: '🇮🇹', lg: 'Lega A' };
-const CASI = [['prestito', 30, 'Felsineo', /Finita la stagione in prestito, torni al FC Felsineo/], ['prestito con opzione', 3, 'Felsineo', /non ha esercitato l'opzione: torni al FC Felsineo/],
-  ['prestito con opzione', 30, 'Laguna', /ha esercitato l'opzione di riscatto: resti a titolo definitivo/], ['prestito con obbligo', 30, 'Laguna', /obbligo di riscatto è scattato con 30 presenze/]];
+const CASI = [['prestito', 30, 'Felsineo', /Finita la stagione in prestito, torni al FC Felsineo/], ['prestito con opzione', 3, 'Felsineo', /non ha esercitato l'opzione( \(\d+ presenze, ne servivano 8 e la fiducia del mister\))?: torni al FC Felsineo/],
+  ['prestito con opzione', 30, 'Laguna', /ha esercitato l'opzione di riscatto( dopo \d+ presenze)?: resti a titolo definitivo/], ['prestito con obbligo', 30, 'Laguna', /obbligo di riscatto è scattato con 30 presenze/]];
 const srv = await startServer(); const port = srv.address().port; const br = await launchBrowser();
 async function caso([tipo, m], rosso) {
   const Q = { ...P, matches: m, coachTrust: 70, loan: { parentClubId: 'bol', parentClub: FEL, parentContract: { duration: 3, wage: 20000, expiresAtSeason: 5 }, type: tipo, untilSeason: (P.season || 1) + 1, buyClause: 2500000, minMatches: tipo === 'prestito con obbligo' ? 10 : null } };
