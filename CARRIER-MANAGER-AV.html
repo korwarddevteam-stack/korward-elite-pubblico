@@ -35003,9 +35003,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           /* [giro 2031 PO-2258. Rosso __CPM_NO_G2031, guardiano tiro-addosso-2031] IL PORTIERE NON VA ADDOSSO A CHI TIRA.
              MISURATO (gi0, gi10, gi12, tiri dal limite): il portiere aspettava a 7,6-9,6 u dalla linea, l'eroe avanzava di 7 u e al calcio fra i due
              c'erano 0,2-1,5 u. Il pallone non volava: restava a terra davanti al portiere, che lo «prendeva» a mani alte, e gli saltava in mano.
-             Ora esce al massimo del 35% della distanza fra l'eroe e la porta, e mentre l'eroe avanza per tirare resta ad almeno 5,2 u da lui. */
+             Ora esce al massimo del 28% della distanza fra l'eroe e la porta (col 35%, a pochi fotogrammi al secondo, al calcio stava ancora arretrando: 2,05 u), e mentre l'eroe avanza per tirare resta ad almeno 5,2 u da lui. */
           if(gm===awayGkMesh&&isHL&&!P.hlDef&&hero&&P.playerX>=70&&!(typeof window!=='undefined'&&window.__CPM_NO_G2031)){
-            const _lin31=GOAL_LINE_X-0.8;_gx=Math.max(_gx,Math.min(_lin31,GOAL_LINE_X-0.35*(GOAL_LINE_X-G2X(P.playerX))));
+            const _lin31=GOAL_LINE_X-0.8;_gx=Math.max(_gx,Math.min(_lin31,GOAL_LINE_X-0.28*(GOAL_LINE_X-G2X(P.playerX))));
             const _dz31=gm.position.z-hero.position.z;if(isResult&&P.hlType==='shot'&&Math.abs(_dz31)<5.2)_gx=Math.max(_gx,Math.min(_lin31,hero.position.x+Math.sqrt(27.04-_dz31*_dz31)));}
           // 5.49.10: il PORTIERE è freezato come gli altri all'avvio dell'highlight — SNAP in posizione poi FERMO durante la fase di lettura,
           //   in attesa dei 2 eventi (conclusione movimenti eroe + scelta). La posa di pronto resta applicata. Sotto cpmtest il freeze è off (gate).

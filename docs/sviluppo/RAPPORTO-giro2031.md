@@ -8,7 +8,7 @@ Rosso `__CPM_NO_G2031`, guardiano `npm run tiro-addosso-2031`. Solo aspetto: esi
 calcio fra pallone e portiere c'erano 0,6-1,6 u. Il pallone restava a terra davanti al portiere, che faceva la presa a mani alte, e gli saltava in mano.
 
 **Correzione** (`src/12-three-match-view.jsx`)
-- Ciclo dei portieri: negli highlight d'attacco il portiere avversario esce al massimo del 35% della distanza fra l'eroe e la porta; mentre l'eroe
+- Ciclo dei portieri: negli highlight d'attacco il portiere avversario esce al massimo del 28% della distanza fra l'eroe e la porta; mentre l'eroe
   avanza per tirare resta ad almeno 5,2 u da lui, mai oltre la linea.
 - Tiro parato con meno di 12 u di volo: l'apice dell'arco segue la distanza (gi12 da 2,8 a 1,4 u di quota; pallonetto gi10 da 5,6 a 2,1).
 
