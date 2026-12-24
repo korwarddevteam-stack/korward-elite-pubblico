@@ -11,7 +11,9 @@
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const fails = []; const ok = (c, m) => { if (!c) fails.push(m); console.log((c ? '  ✓ ' : '  ✗ ') + m); };
 const ALA = { id: 'ala', n: 'FC Alanya', a: 'ALA', p: 62, c: '#f97316', c2: '#15803d', nat: '🇹🇷', lg: 'Liga Anatolica' };
-const AP = { campDone: true, presidentModalSeason: 3, jerseyNumSeason: 3, drawSeen: 3, mercatoSeen: 3, presentSeason: 3 };
+/* [giro 2164] prima della corsa la Home apre UNA finestra da sola: le altre restano riquadri. Prima i tre clic qui sotto rispondevano
+   anche al procuratore («boutique o global?», scelta vera che ferma la corsa per decisione PO): la sua risposta sta nel salvataggio. */
+const AP = { campDone: true, presidentModalSeason: 3, jerseyNumSeason: 3, drawSeen: 3, mercatoSeen: 3, presentSeason: 3, agentStyle: 'boutique' };
 const salva = (w) => { const s = 64; return { name: 'Marco Sonda', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: 3, week: w, weekLived: false, age: 21, ovr: s, tutorialDone: true, position: 'ATT',
   club: ALA, stats: { 'velocità': s, tecnica: s, fisico: s, 'mentalità': s, tiro: s, passaggio: s, dribbling: s, posizionamento: s },
   form: 65, morale: 65, fatigue: 10, coachTrust: 65, popularity: 30, contract: { duration: 3, wage: 3000, expiresAtSeason: 6 }, matchHistory: [], bankBalance: 20000, u18Seasons: 1,
