@@ -2394,15 +2394,15 @@ const SPOGLIATOIO_MOMENTS=[
     {txt:'«Lo so. Sono pronto.»',ef:{morale:7,coachTrust:3},bond:6},
     {txt:'«Ci penserò durante il riscaldamento.»',ef:{morale:2},bond:2},
   ]},
-  {id:"sm_mentor_advice",txt:'{nome} ti ferma in sala video: «Hai visto come si muove il loro terzino? Aspettalo così.»',archetype:"mentore",choices:[
+  {id:"sm_mentor_advice",txt:'{nome} ti ferma in sala video: «Hai visto come si muove il loro terzino? Aspettalo così.»',alt:['{nome} ti prende da parte dopo la rifinitura: «Quando il loro centrale sale, attacca lo spazio alle sue spalle.»','{nome} ti mostra un video sul telefono: «Guarda dove si apre lo spazio quando il loro centrocampo si stringe.»'],/* [giro 1983] varianti dello stesso momento: si alternano, le scelte e gli effetti restano */archetype:"mentore",choices:[
     {txt:'«Ottima osservazione. Ci lavoro.»',ef:{form:5,coachTrust:4},bond:7},
     {txt:'«Ci penso io, grazie.»',ef:{form:1},bond:1},
   ]},
-  {id:"sm_friend_joke",txt:'{nome} ti scrive alle 23: «Domani vinciamo. Ho sognato il tuo gol.»',archetype:"amico",choices:[
+  {id:"sm_friend_joke",txt:'{nome} ti scrive alle 23: «Domani vinciamo. Ho sognato il tuo gol.»',alt:['{nome} ti manda un vocale a mezzanotte: «Questa settimana tocca a te. Me lo sento.»','{nome} ti scrive tardi: «Ho già pronta l\'esultanza per il tuo gol.»'],/* [giro 1983] varianti dello stesso momento: si alternano, le scelte e gli effetti restano */archetype:"amico",choices:[
     {txt:'«Perfetto, ci conto sul serio.»',ef:{morale:9,fatigue:-4},bond:8},
     {txt:'«Dormi. Ci vediamo domani.»',ef:{morale:3},bond:3},
   ]},
-  {id:"sm_rival_tension",txt:'{nome} si allena un\'ora in più dopo la sessione. Ti fissa prima di andarsene.',archetype:"conflittuale",choices:[
+  {id:"sm_rival_tension",txt:'{nome} si allena un\'ora in più dopo la sessione. Ti fissa prima di andarsene.',alt:['{nome} resta in campo a tirare in porta quando gli altri sono già sotto la doccia. Ogni tanto si gira a guardarti.','A fine allenamento {nome} chiede al preparatore altri scatti. Lo dice ad alta voce, guardando verso di te.'],/* [giro 1983] varianti dello stesso momento: si alternano, le scelte e gli effetti restano */archetype:"conflittuale",choices:[
     {txt:'Resti anche tu. Mezzo giro extra.',ef:{form:7,fatigue:8},bond:5},
     {txt:'Sorridi e torni negli spogliatoi.',ef:{morale:3,fatigue:-4},bond:1},
   ]},
@@ -6490,8 +6490,14 @@ function agentCheckinAsk(p,ag){
   else if(adv.temi.indexOf("stipendio")>=0)lettura="Il tuo contratto non rispecchia più il giocatore che sei diventato.";
   else if(adv.temi.indexOf("morale")>=0)lettura="Ti vedo giù. Prima di parlare di mercato voglio capire da cosa dipende.";
   else if(adv.verso==="restare")lettura="Ti vedo bene, e la squadra gira. Non avrei fretta di muovermi.";
-  return{apertura:"Abbiamo fatto parecchia strada negli ultimi mesi.",ricordo,lettura,
-    domanda:"Dimmi sinceramente: sei felice qui?",opzioni:AGENT_CHECKIN_OPTS,temi:adv.temi};
+  /* [giro 1981 · PO-2208, coordinatore 24/12 «ripetizioni»] il confronto col procuratore torna ogni ~18 settimane e apriva sempre con le
+     stesse due frasi (3 carriere x 3 stagioni: 15 volte identiche). Ora apertura e domanda girano su quattro varianti nello stesso tono,
+     una diversa a ogni confronto (la settimana del confronto cambia gruppo di 13). Risposte, effetti e lettura invariati. Rosso __CPM_NO_G1981. */
+  const _n1981=(typeof window!=="undefined"&&window.__CPM_NO_G1981)?0:(((_p.season||1)-1)*3+Math.floor((_p.week||1)/13)+((typeof hashStr==="function")?Math.abs(hashStr(String((a&&a.name)||"ag"))):0))%4;
+  const _AP1981=["Abbiamo fatto parecchia strada negli ultimi mesi.","Volevo fare il punto con te, con calma.","Ci sentiamo spesso, ma oggi voglio parlarti per bene.","Prima di fare qualsiasi telefonata voglio sentire te."];
+  const _DO1981=["Dimmi sinceramente: sei felice qui?","Parliamoci chiaro: qui stai bene?","Te lo chiedo senza giri di parole: sei contento qui?","Una domanda sola, e voglio la verità: qui ti trovi bene?"];
+  return{apertura:_AP1981[_n1981],ricordo,lettura,
+    domanda:_DO1981[_n1981],opzioni:AGENT_CHECKIN_OPTS,temi:adv.temi};
 }
 
 /* L'esito, puro: dalla scelta ai campi da scrivere. Chi chiama applica — cosi' la regola e'
@@ -7460,7 +7466,19 @@ const RILANCIO24={
     {q:"Qualcuno nello spogliatoio potrebbe leggerla come una frecciata. Lo era?",a:[
       {tone:"diretto",txt:"Era uno stimolo. Chi vuole vincere lo prende così.",ef:{m:1,p:2,t:-2}},
       {tone:"diplomatico",txt:"No, parlavo di me prima che degli altri.",ef:{m:1,p:1,t:1}},
-      {tone:"umile",txt:"Se qualcuno l'ha presa male, glielo chiarisco di persona.",ef:{m:1,p:1,t:2}}]}],
+      {tone:"umile",txt:"Se qualcuno l'ha presa male, glielo chiarisco di persona.",ef:{m:1,p:1,t:2}}]},
+    {q:"Sei sempre così schietto, anche nello spogliatoio?",n1984:1,a:[
+      {tone:"diretto",txt:"Sì. Se una cosa va detta, la dico in faccia.",ef:{m:1,p:2,t:-1}},
+      {tone:"diplomatico",txt:"Dipende dal momento: a volte serve, a volte no.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Ci provo, ma prima ascolto chi ha più esperienza.",ef:{m:1,p:0,t:2}}]},
+    {q:"Cosa ti aspetti da te stesso nelle prossime settimane?",n1984:1,a:[
+      {tone:"diretto",txt:"Di fare la differenza, non solo di esserci.",ef:{m:2,p:2,t:-1}},
+      {tone:"diplomatico",txt:"Continuità: è quella che fa crescere.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Di migliorare ogni giorno un dettaglio.",ef:{m:1,p:0,t:2}}]},
+    {q:"Quanto conta per te il giudizio dei tifosi?",n1984:1,a:[
+      {tone:"diretto",txt:"Conta, ma il giudizio vero lo dà il campo.",ef:{m:1,p:2,t:0}},
+      {tone:"diplomatico",txt:"Molto: giochiamo anche per loro.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Tanto. Voglio meritarmi il loro affetto.",ef:{m:1,p:1,t:1}}]}],/* [giro 1984 · PO-2211, coordinatore 24/12 «ripetizioni»] domande di rilancio in piu', nello stesso tono e con effetti nella stessa banda: con 5 per tono il rilancio tornava ogni 11-17 settimane */
   umile:[
     {q:"Parli sempre del gruppo. Ma tu, singolarmente, dove vuoi arrivare?",a:[
       {tone:"diretto",txt:"In alto. Molto in alto. Ma un passo alla volta.",ef:{m:2,p:2,t:0}},
@@ -7481,7 +7499,15 @@ const RILANCIO24={
     {q:"Tanta modestia: non temi che ti considerino poco ambizioso?",a:[
       {tone:"diretto",txt:"Le ambizioni le tengo per me, poi le faccio vedere.",ef:{m:2,p:2,t:0}},
       {tone:"diplomatico",txt:"Ambizione e rispetto possono stare insieme.",ef:{m:1,p:1,t:1}},
-      {tone:"umile",txt:"Preferisco che parlino i fatti, anche se ci mettono di più.",ef:{m:1,p:0,t:2}}]}],
+      {tone:"umile",txt:"Preferisco che parlino i fatti, anche se ci mettono di più.",ef:{m:1,p:0,t:2}}]},
+    {q:"Ti senti già parte del gruppo o ti manca ancora qualcosa?",n1984:1,a:[
+      {tone:"diretto",txt:"Mi sento a casa. Adesso voglio pesare di più.",ef:{m:2,p:2,t:0}},
+      {tone:"diplomatico",txt:"Il gruppo mi ha accolto bene, e lo ringrazio.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Mi manca sempre qualcosa: è questo che mi spinge.",ef:{m:1,p:0,t:2}}]},
+    {q:"Chi ti ha insegnato a restare con i piedi per terra?",n1984:1,a:[
+      {tone:"diretto",txt:"La fatica. Nessuno ti regala niente.",ef:{m:2,p:2,t:0}},
+      {tone:"diplomatico",txt:"La mia famiglia, e i primi allenatori.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Gli errori: ognuno mi ha insegnato qualcosa.",ef:{m:1,p:0,t:2}}]}],
   diplomatico:[
     {q:"Sei molto prudente con le parole. Cosa ti ha insegnato questa prudenza?",a:[
       {tone:"diretto",txt:"Che i fatti fanno più rumore delle frasi fatte.",ef:{m:1,p:2,t:0}},
@@ -7502,7 +7528,15 @@ const RILANCIO24={
     {q:"Allora te lo chiedo diversamente: cosa cambieresti da domani?",a:[
       {tone:"diretto",txt:"L'intensità. Nelle ultime partite ce n'è stata poca.",ef:{m:1,p:2,t:-1}},
       {tone:"diplomatico",txt:"Poco: la strada è giusta, serve continuità.",ef:{m:1,p:0,t:1}},
-      {tone:"umile",txt:"Il mio contributo in fase di non possesso.",ef:{m:1,p:1,t:2}}]}]};
+      {tone:"umile",txt:"Il mio contributo in fase di non possesso.",ef:{m:1,p:1,t:2}}]},
+    {q:"Risposta equilibrata. Ma c'è qualcosa che ti preoccupa?",n1984:1,a:[
+      {tone:"diretto",txt:"Solo non essere al massimo quando conta.",ef:{m:1,p:2,t:0}},
+      {tone:"diplomatico",txt:"Niente che non si possa risolvere lavorando.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Preoccupare no, ma so che devo crescere.",ef:{m:1,p:0,t:2}}]},
+    {q:"Ti capita mai di dire quello che pensi senza filtri?",n1984:1,a:[
+      {tone:"diretto",txt:"Sì, ma in privato. Qui conta la squadra.",ef:{m:1,p:2,t:-1}},
+      {tone:"diplomatico",txt:"Le parole pesano: preferisco sceglierle.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Raramente. Preferisco che parli il campo.",ef:{m:1,p:0,t:2}}]}]};
 function hashIv24(s){let h=0;s=String(s||"");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
 /* [giro 222 · PO-479 — rosso __CPM_NO_G222] IL RILANCIO E' COERENTE COL RISULTATO. Misurato (interviste-211, casi del giro): dopo
    un'eliminazione europea il giornalista poteva rilanciare «E la classifica? Ci pensi?», perche' il rilancio sceglieva solo per tono.
@@ -7566,8 +7600,8 @@ function senzaPassato1024(r){return !_PASSATO1024.test(String(r.q||"")+" "+(r.a|
    della settimana (quarto argomento) si tolgono i rilanci che presuppongono una gara appena giocata; lista vuota = lista intera. */
 const _OGGI1555=/\boggi\b|stasera|partita di oggi|novanta minuti|in campo oggi|questa partita/i;
 function _no1555iv(){return typeof window!=='undefined'&&!!window.__CPM_NO_G1555;}
-function rilancio24(tone,seed,es,sett1555){if(sett1555&&!es&&!_no1555iv()){const L0=(RILANCIO24[tone]||RILANCIO24.diplomatico).filter(r=>!_OGGI1555.test(String(r.q||"")+" "+(r.a||[]).map(x=>x&&x.txt).join(" ")));if(L0.length){const r=L0[hashIv24(seed)%L0.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}}if(es&&es.turno==="qualificato"&&!_no239iv()){const Q=RILANCIO239[tone]||RILANCIO239.diplomatico;const x=Q[hashIv24(seed)%Q.length];return {q:x.q,a:[...x.a,IV_NOCOMMENT24]};}
-  let L=RILANCIO24[tone]||RILANCIO24.diplomatico;if(es&&es.nonIniziato&&!_noG1024()){const F0=L.filter(senzaPassato1024);if(F0.length)L=F0;}else if(es&&!_no222iv()){const F=L.filter(r=>coerenteRil222(r,es));if(F.length)L=F;}const r=L[hashIv24(seed)%L.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}
+function rilancio24(tone,seed,es,sett1555,recenti1982){if(sett1555&&!es&&!_no1555iv()){const L0=(RILANCIO24[tone]||RILANCIO24.diplomatico).filter(r=>!_OGGI1555.test(String(r.q||"")+" "+(r.a||[]).map(x=>x&&x.txt).join(" ")));if(L0.length){const r=L0[hashIv24(seed)%L0.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}}if(es&&es.turno==="qualificato"&&!_no239iv()){const Q=RILANCIO239[tone]||RILANCIO239.diplomatico;const x=Q[hashIv24(seed)%Q.length];return {q:x.q,a:[...x.a,IV_NOCOMMENT24]};}
+  let L=RILANCIO24[tone]||RILANCIO24.diplomatico;if(typeof window!=='undefined'&&window.__CPM_NO_G1984)L=L.filter(r=>!r.n1984);/* [giro 1984] rosso: i rilanci di prima */if(es&&es.nonIniziato&&!_noG1024()){const F0=L.filter(senzaPassato1024);if(F0.length)L=F0;}else if(es&&!_no222iv()){const F=L.filter(r=>coerenteRil222(r,es));if(F.length)L=F;}if(Array.isArray(recenti1982)&&recenti1982.length&&!(typeof window!=='undefined'&&window.__CPM_NO_G1982)){const F2=L.filter(r=>!(r.a||[]).some(x=>x&&x.txt&&recenti1982.some(l=>typeof l==='string'&&l.indexOf(String(x.txt).slice(0,40))>=0)));if(F2.length)L=F2;}/* [giro 1982 · PO-2209] il rilancio non torna su una domanda che il giocatore ha gia' avuto e la cui risposta e' ancora nel diario recente (3 carriere x 3 stagioni: la stessa risposta a 10 settimane di distanza). Rosso __CPM_NO_G1982. */const r=L[hashIv24(seed)%L.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}
 const PRIMA24={
   win:{diretto:"{nome}: «Non ci fermiamo qui»",diplomatico:"{nome} divide i meriti: «Vittoria di tutti»",umile:"{nome} vola basso dopo il successo sul {opp}"},
   loss:{diretto:"{nome} non ci sta: «Serve di più da tutti»",diplomatico:"{nome}: «Si riparte insieme»",umile:"{nome} si prende le colpe del ko col {opp}"},
@@ -81125,7 +81159,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
        risposta si applicano subito, come prima: chiudere la finestra non li annulla. Rosso __CPM_NO_IV24. */
     if(!(typeof window!=='undefined'&&window.__CPM_NO_IV24)&&interviewModal){
       const _m=interviewModal,_t0=_m.tot||{},_tot={m:(_t0.m||0)+(ef.m||0),p:(_t0.p||0)+(ef.p||0),t:(_t0.t||0)+(ef.t||0),f:(_t0.f||0)+(ef.f||0)};
-      if(_m.step!=="rilancio"){setInterviewModal({..._m,step:"rilancio",tone1:ans.tone,q0:_m.q,q:(_m.matchCtx==="presentazione"&&!(typeof window!=="undefined"&&window.__CPM_NO_PRES214))?rilPres214(ans.tone,(player.club&&player.club.id)||"c"):rilancio24(ans.tone,((_m.q&&_m.q.q)||"")+((typeof window!=='undefined'&&window.__CPM_NO_RIL12)?"":"|"+(player.season||1)+"|"+(player.week||1)),_m.esito222||(campionatoNonIniziato1024(player)?{nonIniziato:true}:null),_m.matchCtx==="weekly")/* [giro 1555] [giro 1024] [7.999.12 collaudo PO «seconda domanda sempre uguale»] il seme cambia a ogni partita */,tot:_tot});return;}
+      if(_m.step!=="rilancio"){setInterviewModal({..._m,step:"rilancio",tone1:ans.tone,q0:_m.q,q:(_m.matchCtx==="presentazione"&&!(typeof window!=="undefined"&&window.__CPM_NO_PRES214))?rilPres214(ans.tone,(player.club&&player.club.id)||"c"):rilancio24(ans.tone,((_m.q&&_m.q.q)||"")+((typeof window!=='undefined'&&window.__CPM_NO_RIL12)?"":"|"+(player.season||1)+"|"+(player.week||1)),_m.esito222||(campionatoNonIniziato1024(player)?{nonIniziato:true}:null),_m.matchCtx==="weekly",(player.log||[]).filter(x=>typeof x==="string"&&x.indexOf("🎙️ [")===0))/* [giro 1982] risposte recenti */ /* [giro 1555] [giro 1024] [7.999.12 collaudo PO «seconda domanda sempre uguale»] il seme cambia a ogni partita */,tot:_tot});return;}
       setInterviewModal({..._m,step:"esito",tone2:ans.tone,tot:_tot});return;
     }
     setInterviewFeedback({tone:ans.tone,label:toneLabel,ef});
@@ -85998,8 +86032,13 @@ const getThisWeekMatchday=()=>{
         for(const m of _cand){_r-=_w(m);if(_r<=0)return m;}
         return _cand[_cand.length-1];
       }catch(_e468){return pick(_smPool);}})();
-      const txt=moment.txt.replace(/\{nome\}/g,mate.name);
-      setPlayer(p=>({...p,weekLived:true,smLast:moment.id,smSeen:{...(p.smSeen||{}),[moment.id]:(((p.season||1)-1)*38+(p.week||1))}}));/* [7.468.0] la memoria si scrive DOVE la scelta e' stata fatta, in settimane vere (stesso asse del 7.463) */
+      /* [giro 1983 · PO-2210, coordinatore 24/12 «ripetizioni»] un compagno «Rivale Interno» ha un solo momento nello spogliatoio: la stessa
+         frase tornava a ogni uscita (3 carriere x 3 stagioni). Ora i momenti con varianti (`alt`) le alternano, una diversa dalla volta
+         prima (smVar1983, additivo). Scelte, effetti e probabilita' invariati. Rosso __CPM_NO_G1983. */
+      const _var1983=[moment.txt,...(Array.isArray(moment.alt)?moment.alt:[])];const _last1983=(player.smVar1983||{})[moment.id];
+      const _i1983=(typeof window!=="undefined"&&window.__CPM_NO_G1983)?0:(_last1983==null?0:((_last1983|0)+1)%_var1983.length);
+      const txt=_var1983[_i1983].replace(/\{nome\}/g,mate.name);
+      setPlayer(p=>({...p,weekLived:true,smLast:moment.id,smSeen:{...(p.smSeen||{}),[moment.id]:(((p.season||1)-1)*38+(p.week||1))},smVar1983:{...(p.smVar1983||{}),[moment.id]:_i1983}}));/* [7.468.0] la memoria si scrive DOVE la scelta e' stata fatta, in settimane vere (stesso asse del 7.463) */
       setTimeout(()=>setWeekLiveModal({event:{txt,e:mate.icon},changes:{},choices:moment.choices,isSpogliatoio:true,smId:moment.id/* [giro 173] l'id del momento: l'elenco «mister» lo legge */,teammate:{name:mate.name,icon:mate.icon,archetype:mate.archetype},coachMsg:_liveCoachMsg}),50);
       return;
     }

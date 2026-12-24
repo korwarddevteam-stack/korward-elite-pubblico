@@ -185,7 +185,19 @@ const RILANCIO24={
     {q:"Qualcuno nello spogliatoio potrebbe leggerla come una frecciata. Lo era?",a:[
       {tone:"diretto",txt:"Era uno stimolo. Chi vuole vincere lo prende così.",ef:{m:1,p:2,t:-2}},
       {tone:"diplomatico",txt:"No, parlavo di me prima che degli altri.",ef:{m:1,p:1,t:1}},
-      {tone:"umile",txt:"Se qualcuno l'ha presa male, glielo chiarisco di persona.",ef:{m:1,p:1,t:2}}]}],
+      {tone:"umile",txt:"Se qualcuno l'ha presa male, glielo chiarisco di persona.",ef:{m:1,p:1,t:2}}]},
+    {q:"Sei sempre così schietto, anche nello spogliatoio?",n1984:1,a:[
+      {tone:"diretto",txt:"Sì. Se una cosa va detta, la dico in faccia.",ef:{m:1,p:2,t:-1}},
+      {tone:"diplomatico",txt:"Dipende dal momento: a volte serve, a volte no.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Ci provo, ma prima ascolto chi ha più esperienza.",ef:{m:1,p:0,t:2}}]},
+    {q:"Cosa ti aspetti da te stesso nelle prossime settimane?",n1984:1,a:[
+      {tone:"diretto",txt:"Di fare la differenza, non solo di esserci.",ef:{m:2,p:2,t:-1}},
+      {tone:"diplomatico",txt:"Continuità: è quella che fa crescere.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Di migliorare ogni giorno un dettaglio.",ef:{m:1,p:0,t:2}}]},
+    {q:"Quanto conta per te il giudizio dei tifosi?",n1984:1,a:[
+      {tone:"diretto",txt:"Conta, ma il giudizio vero lo dà il campo.",ef:{m:1,p:2,t:0}},
+      {tone:"diplomatico",txt:"Molto: giochiamo anche per loro.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Tanto. Voglio meritarmi il loro affetto.",ef:{m:1,p:1,t:1}}]}],/* [giro 1984 · PO-2211, coordinatore 24/12 «ripetizioni»] domande di rilancio in piu', nello stesso tono e con effetti nella stessa banda: con 5 per tono il rilancio tornava ogni 11-17 settimane */
   umile:[
     {q:"Parli sempre del gruppo. Ma tu, singolarmente, dove vuoi arrivare?",a:[
       {tone:"diretto",txt:"In alto. Molto in alto. Ma un passo alla volta.",ef:{m:2,p:2,t:0}},
@@ -206,7 +218,15 @@ const RILANCIO24={
     {q:"Tanta modestia: non temi che ti considerino poco ambizioso?",a:[
       {tone:"diretto",txt:"Le ambizioni le tengo per me, poi le faccio vedere.",ef:{m:2,p:2,t:0}},
       {tone:"diplomatico",txt:"Ambizione e rispetto possono stare insieme.",ef:{m:1,p:1,t:1}},
-      {tone:"umile",txt:"Preferisco che parlino i fatti, anche se ci mettono di più.",ef:{m:1,p:0,t:2}}]}],
+      {tone:"umile",txt:"Preferisco che parlino i fatti, anche se ci mettono di più.",ef:{m:1,p:0,t:2}}]},
+    {q:"Ti senti già parte del gruppo o ti manca ancora qualcosa?",n1984:1,a:[
+      {tone:"diretto",txt:"Mi sento a casa. Adesso voglio pesare di più.",ef:{m:2,p:2,t:0}},
+      {tone:"diplomatico",txt:"Il gruppo mi ha accolto bene, e lo ringrazio.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Mi manca sempre qualcosa: è questo che mi spinge.",ef:{m:1,p:0,t:2}}]},
+    {q:"Chi ti ha insegnato a restare con i piedi per terra?",n1984:1,a:[
+      {tone:"diretto",txt:"La fatica. Nessuno ti regala niente.",ef:{m:2,p:2,t:0}},
+      {tone:"diplomatico",txt:"La mia famiglia, e i primi allenatori.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Gli errori: ognuno mi ha insegnato qualcosa.",ef:{m:1,p:0,t:2}}]}],
   diplomatico:[
     {q:"Sei molto prudente con le parole. Cosa ti ha insegnato questa prudenza?",a:[
       {tone:"diretto",txt:"Che i fatti fanno più rumore delle frasi fatte.",ef:{m:1,p:2,t:0}},
@@ -227,7 +247,15 @@ const RILANCIO24={
     {q:"Allora te lo chiedo diversamente: cosa cambieresti da domani?",a:[
       {tone:"diretto",txt:"L'intensità. Nelle ultime partite ce n'è stata poca.",ef:{m:1,p:2,t:-1}},
       {tone:"diplomatico",txt:"Poco: la strada è giusta, serve continuità.",ef:{m:1,p:0,t:1}},
-      {tone:"umile",txt:"Il mio contributo in fase di non possesso.",ef:{m:1,p:1,t:2}}]}]};
+      {tone:"umile",txt:"Il mio contributo in fase di non possesso.",ef:{m:1,p:1,t:2}}]},
+    {q:"Risposta equilibrata. Ma c'è qualcosa che ti preoccupa?",n1984:1,a:[
+      {tone:"diretto",txt:"Solo non essere al massimo quando conta.",ef:{m:1,p:2,t:0}},
+      {tone:"diplomatico",txt:"Niente che non si possa risolvere lavorando.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Preoccupare no, ma so che devo crescere.",ef:{m:1,p:0,t:2}}]},
+    {q:"Ti capita mai di dire quello che pensi senza filtri?",n1984:1,a:[
+      {tone:"diretto",txt:"Sì, ma in privato. Qui conta la squadra.",ef:{m:1,p:2,t:-1}},
+      {tone:"diplomatico",txt:"Le parole pesano: preferisco sceglierle.",ef:{m:1,p:1,t:1}},
+      {tone:"umile",txt:"Raramente. Preferisco che parli il campo.",ef:{m:1,p:0,t:2}}]}]};
 function hashIv24(s){let h=0;s=String(s||"");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
 /* [giro 222 · PO-479 — rosso __CPM_NO_G222] IL RILANCIO E' COERENTE COL RISULTATO. Misurato (interviste-211, casi del giro): dopo
    un'eliminazione europea il giornalista poteva rilanciare «E la classifica? Ci pensi?», perche' il rilancio sceglieva solo per tono.
@@ -291,8 +319,8 @@ function senzaPassato1024(r){return !_PASSATO1024.test(String(r.q||"")+" "+(r.a|
    della settimana (quarto argomento) si tolgono i rilanci che presuppongono una gara appena giocata; lista vuota = lista intera. */
 const _OGGI1555=/\boggi\b|stasera|partita di oggi|novanta minuti|in campo oggi|questa partita/i;
 function _no1555iv(){return typeof window!=='undefined'&&!!window.__CPM_NO_G1555;}
-function rilancio24(tone,seed,es,sett1555){if(sett1555&&!es&&!_no1555iv()){const L0=(RILANCIO24[tone]||RILANCIO24.diplomatico).filter(r=>!_OGGI1555.test(String(r.q||"")+" "+(r.a||[]).map(x=>x&&x.txt).join(" ")));if(L0.length){const r=L0[hashIv24(seed)%L0.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}}if(es&&es.turno==="qualificato"&&!_no239iv()){const Q=RILANCIO239[tone]||RILANCIO239.diplomatico;const x=Q[hashIv24(seed)%Q.length];return {q:x.q,a:[...x.a,IV_NOCOMMENT24]};}
-  let L=RILANCIO24[tone]||RILANCIO24.diplomatico;if(es&&es.nonIniziato&&!_noG1024()){const F0=L.filter(senzaPassato1024);if(F0.length)L=F0;}else if(es&&!_no222iv()){const F=L.filter(r=>coerenteRil222(r,es));if(F.length)L=F;}const r=L[hashIv24(seed)%L.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}
+function rilancio24(tone,seed,es,sett1555,recenti1982){if(sett1555&&!es&&!_no1555iv()){const L0=(RILANCIO24[tone]||RILANCIO24.diplomatico).filter(r=>!_OGGI1555.test(String(r.q||"")+" "+(r.a||[]).map(x=>x&&x.txt).join(" ")));if(L0.length){const r=L0[hashIv24(seed)%L0.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}}if(es&&es.turno==="qualificato"&&!_no239iv()){const Q=RILANCIO239[tone]||RILANCIO239.diplomatico;const x=Q[hashIv24(seed)%Q.length];return {q:x.q,a:[...x.a,IV_NOCOMMENT24]};}
+  let L=RILANCIO24[tone]||RILANCIO24.diplomatico;if(typeof window!=='undefined'&&window.__CPM_NO_G1984)L=L.filter(r=>!r.n1984);/* [giro 1984] rosso: i rilanci di prima */if(es&&es.nonIniziato&&!_noG1024()){const F0=L.filter(senzaPassato1024);if(F0.length)L=F0;}else if(es&&!_no222iv()){const F=L.filter(r=>coerenteRil222(r,es));if(F.length)L=F;}if(Array.isArray(recenti1982)&&recenti1982.length&&!(typeof window!=='undefined'&&window.__CPM_NO_G1982)){const F2=L.filter(r=>!(r.a||[]).some(x=>x&&x.txt&&recenti1982.some(l=>typeof l==='string'&&l.indexOf(String(x.txt).slice(0,40))>=0)));if(F2.length)L=F2;}/* [giro 1982 · PO-2209] il rilancio non torna su una domanda che il giocatore ha gia' avuto e la cui risposta e' ancora nel diario recente (3 carriere x 3 stagioni: la stessa risposta a 10 settimane di distanza). Rosso __CPM_NO_G1982. */const r=L[hashIv24(seed)%L.length];return {q:r.q,a:[...r.a,IV_NOCOMMENT24]};}
 const PRIMA24={
   win:{diretto:"{nome}: «Non ci fermiamo qui»",diplomatico:"{nome} divide i meriti: «Vittoria di tutti»",umile:"{nome} vola basso dopo il successo sul {opp}"},
   loss:{diretto:"{nome} non ci sta: «Serve di più da tutti»",diplomatico:"{nome}: «Si riparte insieme»",umile:"{nome} si prende le colpe del ko col {opp}"},
