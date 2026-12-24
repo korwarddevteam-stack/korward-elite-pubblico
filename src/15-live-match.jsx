@@ -11464,7 +11464,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     /* [giro 1138 · PO-415] FILTRANTE BUONO = passaggio in profondita' arrivato al compagno (davanti alla porta) che poi non segna: il passaggio
        conta in pagella (motore) e compare nei momenti chiave. Rosso __CPM_NO_G415. */
     const _thr415=(()=>{try{if(!_sp298||(typeof window!=='undefined'&&window.__CPM_NO_G415))return false;const c=deriveHL(_fkSit,action);return !!c&&c.pattern==="THROUGH_BALL";}catch(_e){return false;}})();
-    if(_thr415){const _rn415=_ricNome298(castBrainRef.current);pushMatchEvent(clockRef.current,"key_pass",em=>"🎯 Filtrante per "+_rn415+" al "+em+"': lo mette davanti alla porta");}
+    if(_thr415){const _rn415=((x)=>(!(typeof window!=="undefined"&&window.__CPM_NO_G1922)&&/^[A-ZÀ-Ý'’-]{2,}$/.test(x))?x.charAt(0)+x.slice(1).toLowerCase():x)(_ricNome298(castBrainRef.current));/* [giro 1922 · PO-2149] «Filtrante per COSTA» fra «Gol di Costa»: il nome del ricevente arriva dal 3D in maiuscolo. Rosso __CPM_NO_G1922 */pushMatchEvent(clockRef.current,"key_pass",em=>"🎯 Filtrante per "+_rn415+" al "+em+"': lo mette davanti alla porta");}
     try{ const _M=motoreRef.current;
       /* [23/09 POC — B2] con il dado del brain, la scelta risolta diventa una catena di eventi veri del motore (attori del cast):
          il tabellino e le pagelle li conta il motore. Il vecchio ponte `registra` resta solo nel rosso. */
@@ -14850,7 +14850,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             );
             const _serif="inherit";/* [23/09 POC — richiesta PO «uniforma la grafica come le altre schermate»] il carattere del gioco (Barlow), non piu' con grazie */
             const _clubP=player.club?.p||player.club?.prestige||60,_oppP=opponent?.p||opponent?.prestige||65;
-            const _kick=drby?"Un derby sentitissimo: in palio molto più di tre punti.":(mw>=8||_isFinalKO)?"Una sfida da dentro-o-fuori, di quelle che segnano una stagione.":(winning&&_oppP-_clubP>=12)?"Impresa di prestigio: piegata una squadra di categoria superiore.":((!winning)&&_clubP-_oppP>=12)?"Passo falso contro un avversario alla portata.":(mw>=6)?"Big match dal peso specifico enorme in classifica.":"";
+            const _kick=drby?"Un derby sentitissimo: in palio molto più di tre punti.":(mw>=8||_isFinalKO)?"Una sfida da dentro-o-fuori, di quelle che segnano una stagione.":(winning&&_oppP-_clubP>=12)?((typeof window!=="undefined"&&window.__CPM_NO_G1921)?"Impresa di prestigio: piegata una squadra di categoria superiore.":"Impresa di prestigio: piegata una squadra più forte sulla carta.")/* [giro 1921] stessa lega: «categoria superiore» era falso */:((!winning)&&_clubP-_oppP>=12)?"Passo falso contro un avversario alla portata.":(mw>=6)?"Big match dal peso specifico enorme in classifica.":"";
             const _sub=(_press.headlines||[]).slice(1,4);
             const _hero=(_press.quotes||[]).find(q=>!/—\s*Mister\s*$/.test(q));
             const _hd={fontSize:FS.caption,color:TH.muted,fontWeight:800,letterSpacing:1.5,marginBottom:6,textTransform:"uppercase",fontFamily:_serif};

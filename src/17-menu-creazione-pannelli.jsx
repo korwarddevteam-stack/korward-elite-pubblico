@@ -4039,12 +4039,21 @@ function deriveStances(p){try{
   let curva=null;
   if((p.standings||[]).length){const fl=(p.fanLegend||[]).find(f=>f&&f.clubId===cid);const seasons=(fl&&fl.seasons)||0;
     const clubGoals=(p.history||[]).filter(h=>h&&h.clubId===cid).reduce((s,h)=>s+(h.goals||0),0)+(p.goals||0);
-    const score=Math.round(seasons*10+clubGoals*0.5+(p.isCaptain?8:0)+(p.popularity||0)*0.15);
+    /* [giro 1916b] stessi trofei di club di curvaView (src/18), scelta di Antonio 24/12: senza, il cambio di clima e la scheda Club
+       davano due fasce diverse. Rosso __CPM_NO_G1916 come curvaView. */
+    const _tr=(typeof window!=="undefined"&&window.__CPM_NO_G1916)?0:(p.trophies||[]).filter(t=>t&&!t.isNational&&t.type!=="int"&&(t.club===(p.club&&p.club.n)||t.club===cid)).length;
+    const score=Math.round(seasons*10+clubGoals*0.5+(p.isCaptain?8:0)+(p.popularity||0)*0.15+_tr*5);
     const lg7=(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.injured).slice(-7);
     const contest=lg7.length>=7&&lg7.reduce((s,m)=>s+(m.goals||0),0)===0;
     curva=score>=60?"idolo":contest?"contestazione":score>=32?"beniamino":"osservazione";}
   return{cid,pres,mister,curva};
 }catch(_e){return null;}}
+/* [giro 1920 · PO-2147] «Ti ha promosso a ESEMPIO in sala video» a una RISERVA (fiducia 95-99 in un club da 95, ruolo riserva perche'
+   l'OVR e' sotto la rosa): MISURATO in carriera vera, «Italia · Attaccante · riserva» e accanto «Guardate come si muove». Fiducia e ruolo
+   NON cambiano: per chi parte dalla panchina la frase dice quello che e' vero, il mister lo indica per come lavora. Rosso __CPM_NO_G1920. */
+const R1920={pres:null,mister:{esempio:"In sala video ti indica ai compagni: «Guardate come lavora chi parte dalla panchina». Il posto non è ancora tuo, ma lui ti ha notato."},curva:null};
+function riserva1920(p,who,c){try{if(typeof window!=="undefined"&&window.__CPM_NO_G1920)return null;const r=p&&p.squadRole;
+  if(r!=="riserva"&&r!=="primavera")return null;return(R1920[who]&&R1920[who][c])||null;}catch(_e){return null;}}
 const STANCE_EVENT={
   pres:{contento:{e:"🤝",who:"Il presidente",t:"È tornato a sorridere in tribuna: il tuo rendimento gli dà ragione davanti ai soci.",fx:{morale:2,popularity:2}},
         freddo:{e:"🥶",who:"Il presidente",t:"Ha smesso di rilasciare dichiarazioni: la classifica non è quella promessa, e il silenzio pesa.",fx:{morale:-3}}},
@@ -4059,7 +4068,7 @@ function stanceShift(p){try{
   if(!seen||seen.cid!==cur.cid)return null;/* baseline non ancora fissato per questo club (lo seeda l'effect) → niente fire */
   for(const who of ["pres","mister","curva"]){
     const c=cur[who],s=seen[who],ev=c&&STANCE_EVENT[who]&&STANCE_EVENT[who][c];
-    if(c&&c!==s&&ev)return{who,to:c,e:ev.e,label:ev.who,t:ev.t,fx:ev.fx,cur};
+    if(c&&c!==s&&ev)return{who,to:c,e:ev.e,label:ev.who,t:riserva1920(p,who,c)||ev.t,fx:ev.fx,cur};
   }
   return null;
 }catch(_e){return null;}}
