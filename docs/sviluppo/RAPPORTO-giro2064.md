@@ -20,3 +20,17 @@ Rosso `__CPM_NO_G2064` (testo e frasi di prima). Guardiano: testi-2057 bracci D 
 
 ## Voce nuova
 Nessuna delle tre carriere è retrocessa: la retrocessione vera e la rescissione restano da misurare (2065-2066).
+
+# Giro 2065 — la card della prossima gara con le due squadre in fondo
+
+Carriera vera FC Brianzolo (OVR 52, fiducia 25): 16°-18° tutta la stagione, retrocessa in Lega B, prima in Lega B l'anno dopo.
+Il diario racconta la retrocessione («Retrocessi in Lega B») e il patto con la curva mantenuto; nessuna contraddizione nei testi.
+Unico difetto: con la tua squadra ultima e l'avversario penultimo la card diceva «⚠️ Avversario in zona retrocessione» (6 settimane
+su 38). Ora, con tutte e due nelle ultime tre, dice «🆘 Scontro salvezza» (src/18, le due card). Rosso `__CPM_NO_G2065`.
+Guardiano `npm run testi-2065` (classifica messa dal banco: A tutte e due in fondo, B solo l'avversario, rosso).
+
+Carriera vera FC Salento (OVR 50, fiducia 30, 3 stagioni): sempre fra 10° e 12°, niente da correggere.
+
+Voce nuova (numeri, non toccati): nella carriera retrocessa il morale sta fra 86 e 100 da metà stagione con 1 gol in 30 gare; la
+sonda clicca sempre la prima risposta, che spesso dà morale. Da rimisurare con la sonda del morale (che chiude le finestre) prima
+di dirlo ad Antonio.
