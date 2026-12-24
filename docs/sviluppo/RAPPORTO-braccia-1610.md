@@ -213,8 +213,114 @@ tifosi (prima 39), testa 0,07 rad dalla verticale. Guardiano `npm run autografi-
 Verdi: autografi-883, 1023, 1184, 1613, gesti-1346, spalle-146, firma-1019, pelle-1043, mappa-unica. autografi-883 e 1023 erano rossi con tre prove in parallelo, verdi da soli. gesti-1346: il
 braccio rosso spegne anche il 1719 (l'eroe che applaudiva contava fra i gemelli) e deve superare il limite del verde (piu' di 1 coppia: qui 2, sul codice di prima 3; una coppia sta a 2,9 gradi su 3 e dipende dal carico). Il verde resta 0. Gate completo non girato.
 
+## Giro 1815 · PO-2042 · Scambio di maglia: le braccia non mulinano piu'
+
+- **Difetto.** Durante l'incontro, la stretta di mano e il congedo le braccia dei due giocatori giravano su se stesse, circa 5 giri al secondo: mani fino a 12 u/s, braccia sopra la testa mentre ci si stringe la mano.
+- **Causa.** La correzione del gomito (giro 1592) si scrive per prima e si disfa per confronto; veniva disfatta PRIMA della «vita» dello scambio (1031), che aveva gia' mosso le stesse ossa. Il confronto falliva e la correzione si sommava a ogni fotogramma.
+- **Correzione.** `_updateAvatarMixerLod` (src/12): si disfa in ordine inverso di scrittura, il gomito per ultimo. Rosso `__CPM_NO_G1815`.
+- **Misura.** Mano piu' veloce da 11,99 a 3,17 u/s. Foto `scambio-1815-prima-dopo.jpg` (sopra prima, sotto dopo; 0,6 · 0,9 · 1,2 · 1,8 s).
+- **Controlli.** `scambio-1031`: braccio nuovo `rosso1815`; la prova «la maglia pende» non si giudica piu' mentre la maglia passa sopra la testa (fase `indossa`), dove sta appoggiata sul capo. **E' un controllo allentato su quella fase, detto apposta**: nelle foto a 5,7-5,9 s la maglia sta distesa sopra la testa per circa tre decimi, difetto minore ancora aperto. `scambio-1025`: rosso gia' prima di questo giro (il braccio rosso dava 7,32 contro 10 atteso): limite del verde stretto da 7,5 a 5, atteso del rosso 6,5.
+
+## Giro 1816 · PO-2043 · Chi palleggia guarda il pallone
+
+- **Difetto.** Nello spot e alla scuola calcio l'eroe palleggiava con la testa dritta davanti a se', mai sul pallone.
+- **Correzione.** `ImpegnoStage863` (src/16): lo sguardo comune (`_sguardo891`) segue il pallone a peso 0,6, con un ritardo di 0,25 s. Rosso `__CPM_NO_G1816`.
+- **Misura.** Scarto medio fra viso e pallone 13,5 gradi contro 34. Guardiano `guarda-palla-1816`, foto `palleggio-1816-prima-dopo.jpg`.
+
+## Giro 1817 · PO-2044 · La pelle non buca la maglia sotto il colletto
+
+- **Difetto.** Chiazze di pelle sul petto e sulle spalle, appena sotto il colletto, quando il busto si piega.
+- **Correzione.** `_colletto1817` (src/11, chiamata al caricamento e sulla testa preparata in src/16): la pelle coperta dalla maglia rientra e prende i pesi della stoffa. Vale per tutti i corpi, **anche in partita**. Rosso `__CPM_NO_G1817`.
+- **Misura.** Pelle fuori posto 0 px contro 543-662. Guardiano `colletto-1817`, foto `colletto-1817-prima-dopo.jpg`.
+
+## Giro 1818 · PO-2045 · Scambio di maglia: la maglia non resta distesa in aria
+
+- **Difetto.** Quando la maglia passa sopra la testa si stendeva in piano per circa tre decimi (il difetto minore lasciato aperto dal giro 1815).
+- **Correzione.** La maglia passa addosso a 5,7 s invece di 6,05, quando la stoffa copre il capo (`TEMPI868`, src/12). Rosso `__CPM_NO_G1818`.
+- **Controlli.** Tolto l'allentamento del giro 1815: `scambio-1031` torna a giudicare «la maglia pende» in tutte le fasi, col braccio nuovo `rosso1818`. Foto `scambio-1818-prima-dopo.jpg`.
+
+## Giro 1819 · PO-2046 · Firma del contratto: la penna sta fra le dita
+
+- **Difetto.** La penna entrava dal palmo e usciva dal dorso della mano, vicino al polso.
+- **Correzione.** `_penna1819` (src/16): l'asta poggia sull'indice, dalla parte del pollice, e la punta resta sul foglio. Rosso `__CPM_NO_G1819`.
+- **Misura.** Asta dentro la mano in 0 letture su 30, contro 30 su 30. Guardiano `penna-firma-1819`, foto `penna-1819-prima-dopo.jpg`.
+
+## Giro 1820 · PO-2047 · La foto della firma: gambe composte e braccio lungo il fianco
+
+- **Difetto.** Nella foto finale eroe e presidente stavano a gambe larghe (caviglie a 48 cm) e il braccio libero del presidente restava staccato dal corpo, a 41 cm dal bacino.
+- **Correzione.** `_gambe1820` (src/16) stringe le gambe della clip da fermo senza spostare la quota delle caviglie; il braccio libero usa la regola gia' esistente `braccia_SF3`. Rosso `__CPM_NO_G1820`.
+- **Misura.** Caviglie a 29 cm, mano a 20 cm dal bacino, caviglie alla stessa altezza. Guardiano `foto-firma-1820`, foto `foto-firma-1820-prima-dopo.jpg`.
+
+## Giro 1821 / PO-2048: chi sta in piedi fermo non sta a gambe larghe
+Medico in infermeria, mister a bordo campo e nello spogliatoio, compagni in piedi: caviglie a 42-49 cm. La regola del giro 1820 (`_gambe1820`) ora vale
+anche per loro (`_gambeSu1821`, tolta prima del mixer e rimessa a ogni fotogramma, su tutte le clip da fermo: solo su `idle` i piedi si aprivano e
+chiudevano a ogni gesto). Caviglie a circa 31 cm, il corpo non sale. Guardiano `gambe-1821`, rosso `__CPM_NO_G1821`. Foto `gambe-1821-prima-dopo.jpg`.
+
+## Giro 1822 / PO-2049: il mister applaude davanti al petto
+Spogliatoio e ritiro: la clip portava le mani 22 cm sopra la base del collo. Ora clip di applauso normale con la correzione al petto (`_petto1613`): mani 32 cm sotto.
+Guardiano `forza-mister-1822`, rosso `__CPM_NO_G1822`. Foto `mister-1822-prima-dopo.jpg` (sopra prima, sotto dopo).
+
+## Giro 1823 / PO-2050: spogliatoio, braccia e gambe del colore del viso
+La compensazione delle luci dell'eroe, tarata sul viso in ombra, valeva anche per il corpo: braccia quasi bianche, calzettoni rossi fucsia (la maschera della
+pelle prende il rosso). Ora il corpo ha la sua (`RESA240.spogliatoio.*.corpo`), uguale per eroe e compagni. Ginocchia di tutti dalla pelle della figurina: 112 → 47;
+calzettone dell'eroe dai compagni: 70 → 5. Le altre nove scene con pelle scoperta, misurate, erano gia' coerenti. Guardiano `corpo-eroe-1823`, rosso `__CPM_NO_G1823`.
+Foto `corpo-eroe-1823-prima-dopo.jpg` (sinistra prima, destra dopo).
+
+## Giro 1824 / PO-2051: nella corsa del ritiro il gruppo resta in quadro
+La camera inseguiva con tre ritardi in fila e dopo circa dieci secondi inquadrava un prato vuoto. Ora un solo ritardo di 0,4 s. In 24 s: momenti con meno di 4 corridori
+in quadro 9 → 0 (minimo 2 → 8), giro massimo dello sguardo 63 → 3 gradi al secondo. Guardiano `corsa-ritiro-1824`, rosso `__CPM_NO_G1824`.
+Foto `corsa-ritiro-1824-prima-dopo.jpg` (sopra prima, sotto dopo, a 4, 10, 16 e 22 s). Tolto da package.json lo script `seduto-1623`, che puntava a un file rinominato (`seduto-1710`).
+
+### Controlli dei giri 1821-1824
+Verdi: mappa-unica, test:logic, i quattro guardiani nuovi (verde e rosso), foto-firma-1820, spogliatoio-854/871/879/1026/1177, bordocampo-876/1029/1173,
+infermeria-1018/1029, seduto-1710, braccia-sf3, piedi-a-terra-1716, festa-882/1185/1616, spalle-146, ritiro-489/701/971.
+- `spogliatoio-1026`: il braccio rosso non si vedeva piu' perche' il mister applaude con un'altra clip; ora il braccio rosso toglie anche il giro 1822 (rosso 14,2 cm, verde).
+- `festa-1616`: secchio a 6,9 cm una volta sotto carico, 2,3 cm rifatto (soglia 3): vicino alla soglia, va tenuto d'occhio.
+- `pelle-240`: rosso per «rosso630 non giudicato» (nella prova in partita nessun viso supera la soglia del braccio rosso): riguarda i visi in partita, non toccati qui; le misure di pelle sono verdi. Non confrontato con la base.
+Non girati: catena completa, partita-vera, validate-situations.
+
+
+### Controlli dei giri 1816-1820
+Verdi: mappa-unica, guarda-palla-1816, colletto-1817, penna-firma-1819, foto-firma-1820, orlo-1586, collo-1197, teste-470, teste-488, chioma-bordocampo-1029, spalle-146, palleggio-sf8, impegni-863, firma-1019, firma-1029, firma-1178, firma-1617, scambio-1025, scambio-1031, maglia-868, piedi-a-terra-1716, test:logic. palleggio-sf8, impegni-863 e firma-1617 sono caduti una volta sotto carico (poche letture o tempi) e sono verdi rifatti da soli. Non girati: catena completa, partita-vera, validate-situations.
+
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
 passi-1029: bracci verdi buoni (1,9%), i bracci rossi non cadono abbastanza sul banco; gia' segnalato debole sulla base prima di questi giri.
 Non girati: catena completa, presentazione-225, serata-261, partita-vera (li gioca il trenino).
+
+## Giro 1875 · PO-2102 · Le braccia non si attorcigliano piu' (causa comune)
+
+Richiesta (Antonio, 24/12 08:40): «mi raccomando alla naturalezza dei gesti, in particolare delle braccia...sembrano sempre un pò storte».
+
+- **Causa misurata**: in tutte le scene fuori partita gli ossi di torsione dell'avambraccio e dell'omero erano sempre a 0 gradi, mentre la mano ruotava fino a
+  105 gradi: tutta la torsione finiva sul polso, che si strozzava. In piu' molti polsi restavano piegati 60-117 gradi.
+- **Correzione** (src/12, dentro `_spalle146`, disfatta in testa al fotogramma come il resto): `_torsione1875` porta l'80% della rotazione della mano
+  sull'avambraccio e scarica l'omero; `_gomito1875` gira il gomito attorno alla linea spalla-mano (mano ferma); `_polso1875` oltre 45 gradi riallinea la mano
+  all'avambraccio attorno alle nocche, o al punto `hand.userData.perno1875` scelto dalla scena (0 = non toccare). Le scene che sistemano le mani dopo
+  (`penna`, autografi) rifanno la torsione appena prima del disegno (`_ultima1875`, chiamata da `_antiZ1241`).
+- **Firma del contratto**: mentre l'immagine sfumava la mano tornava a posto di scatto e la penna restava per aria (12 cm); ora restano sul foglio.
+- **Numeri** (firma, autografi, festa): quota di torsione portata dall'avambraccio 0 -> 0,80; polso piu' piegato 117 -> 65 gradi; nessuno scatto (max 6 gradi
+  per passo). Costo: 0,07 ms a corpo per fotogramma sul banco.
+- **Guardiano** `npm run braccia-1875`, rosso `__CPM_NO_G1875` (solo gomito e polso: `__CPM_NO_G1875G`). Foto `braccia-1875-prima-dopo.jpg` (sinistra prima).
+- `mani-bimbi-1581`: il braccio rosso ora spegne anche il 1875 (la correzione dei polsi da sola toglieva quasi tutti gli incroci).
+- **Verdi**: spalle-146 (tre bracci separati), braccia-sf3, applauso-1582, mani-bimbi-1581, coppa-in-mano-1711, presa-coppa-1714, braccia-premio-1713,
+  foto-firma-1820, penna-firma-1819, firma-1617/1019/1178/1029, festa-1616, autografi-1613/1719, palleggio-sf8, serata-261, dita-sf5, teste-norma-1505,
+  gesti-sguardi-992, infermeria-1018, braccia-1580, scambio-1025, alza-1584, cielo-1583, fluidita-1331, volano-366, test:logic, mappa-unica.
+- **Rossi non di questo giro**: coppa-mani-191 (il suo braccio rosso non cade piu' nemmeno sulla base di prima del 1718, i verdi sono a posto);
+  difesa-343 (verde a posto, nel braccio rosso 1 intervento non giudicato).
+- **Non girati**: presentazione-225 (oltre il tempo massimo di 9 minuti, due volte), catena completa, partita-vera, validate-situations.
+
+## Giro 1876 / PO-2103: le mani hanno il colore degli avambracci
+- Sintomo: da vicino (festa, spogliatoio, autografi) le mani sembravano guanti piu' scuri.
+- Causa misurata: la trama del pacchetto dei corpi dipinge le mani a 181,117,96 e l'avambraccio a circa 212,152,122.
+- Correzione: in `_pelle225` (src/16) la trama delle braccia si riporta verso il suo colore di base prima della tinta (rapporto fra 0,6 e 1,7). Vale in ogni scena, partita compresa.
+- Guardiano `npm run mani-1876`: un corpo alla volta con la sola luce d'ambiente. Scarto mediano mano/avambraccio 8 (peggiore 19) contro 20 (peggiore 46-48) col rosso `__CPM_NO_G1876`.
+
+## Giro 1877 / PO-2104: autografi, telefono nella mano e foto naturale
+- Sintomi: telefono per aria sopra il polso; nella foto le braccia dell'eroe tese a T; mani dei tifosi davanti ai visi.
+- Correzione (src/16): `_telefono1877` mette il telefono nel palmo a ogni fotogramma con le dita chiuse; i due tifosi accanto a 0,49 m e la mano dell'eroe piu' in basso dietro la spalla; clip della foto scelte misurando ogni posto; i due agli estremi a 0,98 m restano nel quadro.
+- Guardiano `npm run autografi-1877`: telefono a 0,01 m dal centro della presa (rosso 0,155), braccia in discesa di almeno 23 gradi (rosso 3-4), mani davanti ai visi 1 ogni 100 fotogrammi (rosso 218). Rosso `__CPM_NO_G1877`.
+- Foto: `autografi-1877-prima-dopo.jpg`.
+
+Rosso gia' presente sulla base 1850602e: `pelle-1043` (viso dell'eroe nello spot 15 e alla scuola calcio 11, soglia 6): e' un difetto a parte.
