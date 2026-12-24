@@ -5079,9 +5079,13 @@ const getThisWeekMatchday=()=>{
       // — ARCO «LA PIAZZA DUBITA» (dalla TUA forma reale) —
       if(lh.length>=6&&wk>=8){
         const last3=lh.slice(-3),g3=last3.reduce((s,m)=>s+(m.goals||0),0);
-        if(g3===0&&!seen[K("dub1")])return{key:K("dub1"),e:"🗞️",title:"La piazza mormora",body:"Tre partite senza gol. I giornali contano, la curva aspetta, qualcuno sussurra. È il momento che separa i giocatori dai bomber: la risposta esiste solo in area di rigore.",fx:{morale:-3}};
+        if(g3===0&&!seen[K("dub1")])return{key:K("dub1"),e:"🗞️",title:"La piazza mormora",body:[/* [giro 2060 · PO-2287] una forma per stagione (in 3 stagioni usciva identica ogni anno); stessi effetti; rosso __CPM_NO_G2060 */
+          "Tre partite senza gol. I giornali contano, la curva aspetta, qualcuno sussurra. È il momento che separa i giocatori dai bomber: la risposta esiste solo in area di rigore.",
+          "Terza partita di fila a secco. In edicola qualcuno parla già di crisi, al bar dello stadio si fanno i conti. Il modo per chiudere il discorso è uno solo: tornare a segnare.",
+          "Tre gare senza gol e la piazza comincia a mugugnare. I titoli si fanno più freddi, gli applausi più corti. Serve un gol, e lo sai meglio di tutti.",
+          "Tre partite, zero gol. Sui social spuntano le prime critiche, in conferenza arriva la domanda che non volevi. La risposta, come sempre, la dà il campo."][(typeof window!=="undefined"&&window.__CPM_NO_G2060)?0:((sn-1)%4)],fx:{morale:-3}};
         const lastG=lh[lh.length-1];
-        if(seen[K("dub1")]&&!seen[K("dub2")]&&lastG&&(lastG.goals||0)>0)return{key:K("dub2"),e:"💥",title:"La risposta del campo",body:`${(lastG.goals||0)>1?"Doppietta":"Gol"} ${artNaz1426(lastG.opponent||"l'avversario","contro")}: hai zittito tutti nel modo che conta. La curva ha cantato il tuo nome fino a notte. I momenti bui servono a questo.`,fx:{morale:6,popularity:5}};
+        if(seen[K("dub1")]&&!seen[K("dub2")]&&lastG&&(lastG.goals||0)>0)return{key:K("dub2"),e:"💥",title:"La risposta del campo",body:`${(lastG.goals||0)>1?"Doppietta":"Gol"} ${artNaz1426(lastG.opponent||"l'avversario","contro")}: ${[(typeof window!=="undefined"&&window.__CPM_NO_G2060)?0:((sn-1)%3)].map(i=>["hai zittito tutti nel modo che conta. La curva ha cantato il tuo nome fino a notte. I momenti bui servono a questo.","la risposta è arrivata dove doveva arrivare. I mugugni si sono spenti al fischio finale, la curva ti ha aspettato sotto il settore.","il digiuno è finito. Chi parlava di crisi oggi scrive di te in un altro modo, e in spogliatoio ti accolgono con un applauso."][i])[0]}`,fx:{morale:6,popularity:5}};
       }
       // — [7.26.0 ONDA 1 §S2 «LE PAROLE DI AGOSTO»] la promessa AMBIZIOSA della conferenza d'apertura ha un
       //   giudice e una scadenza: a W34-35, se i conti sono in ritardo, il capitolo della parola data —

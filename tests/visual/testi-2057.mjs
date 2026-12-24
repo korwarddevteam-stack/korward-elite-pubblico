@@ -2,7 +2,7 @@
 /* [giri 2057-2059 · PO-2284-2286] GUARDIANO testi-2057 — testi fuori dal campo che tornavano identici in tre stagioni, sulle funzioni VERE
    del gioco caricato: (A) confronto col procuratore: risposte, repliche e lettura cambiano forma col momento (stessi id, stessi effetti),
    la forma «felice» contiene sempre «Sto benissimo qui.»; (B) riabilitazione di contusione/stiramento: piu' forme dello stesso passo,
-   stessi effetti; (C) statico: l'assist «cena» ha tre forme. Rossi window.__CPM_NO_G2057 (procuratore) e __CPM_NO_G2058 (riabilitazione). */
+   stessi effetti; (C) statico: l'assist «cena» ha tre forme, «La piazza mormora» quattro e «La risposta del campo» tre (giro 2060, rosso __CPM_NO_G2060). Rossi window.__CPM_NO_G2057 (procuratore) e __CPM_NO_G2058 (riabilitazione). */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
@@ -11,6 +11,7 @@ const fail = [];
 const src = n => fs.readFileSync(new URL('../../src/' + fs.readdirSync(new URL('../../src/', import.meta.url)).find(f => f.startsWith(n)), import.meta.url), 'utf8');
 const s18 = src('18-');
 if ((s18.match(/assist tuoi nelle ultime gare/g) || []).length < 3) fail.push('C: assist «cena» con una forma sola');
+for (const t of ['Terza partita di fila a secco', 'Tre gare senza gol e la piazza', 'il digiuno è finito']) if (!s18.includes(t)) fail.push('C: «La piazza mormora» / «La risposta del campo» senza la forma «' + t + '» (giro 2060)');
 if (!s18.includes('agentReply2057(_ci377Sel,player,player.agent)')) fail.push('C: la replica del procuratore non passa da agentReply2057');
 const srv = await startServer(); const port = srv.address().port; const br = await launchBrowser();
 async function braccio(rosso) {
