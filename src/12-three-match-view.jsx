@@ -655,7 +655,7 @@ function _scambiaMaglie868(a,b,A0,B0){let n=0;try{const A=A0||_maglia868(a),B=B0
    a braccia in alto le tinte dei corpi diventano quelle scambiate) e poi l'abbraccio. Scena 6,4 s -> 9,4 s. Rosso __CPM_NO_SCAMBIO_VERO
    (la scena del giro 868/874). */
 function _sv868(){try{return _g868()&&!(typeof window!=='undefined'&&window.__CPM_NO_SCAMBIO_VERO);}catch(_e){return false;}}
-const TEMPI868={incontro:1.3,mano:2.7,togli:3.9,scambio:5.4,indossa:6.6,abbraccio:8.3,via:3.3,passa0:4.35,passa1:4.95,veste:6.05};
+const TEMPI868={incontro:1.3,mano:2.7,togli:3.9,scambio:5.4,indossa:6.6,abbraccio:8.3,via:3.3,passa0:4.35,passa1:4.95,veste:(typeof window!=='undefined'&&window.__CPM_NO_G1818)?6.05:5.7/* [giro 1818 · PO-2045] addosso quando la stoffa copre il capo (braccia in alto): fino a 6,05 la tela gia' sopra la testa si stendeva in piano, le due maglie incrociate in aria per tre decimi */};
 /* la maglietta della salute: una COPIA bianca di ogni materiale HyperShirt* (stesso nome: la vestizione successiva la riconosce), niente
    trama (via numero e disegno), motivi nascosti */
 function _spoglia868(av,S,cache){let n=0;try{_vis868(av).forEach(r=>r.traverse(o=>{if(_PAT868.test(o.name||''))o.visible=false;if(!o.isMesh||!o.material)return;

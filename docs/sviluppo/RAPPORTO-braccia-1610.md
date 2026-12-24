@@ -221,6 +221,39 @@ braccio rosso spegne anche il 1719 (l'eroe che applaudiva contava fra i gemelli)
 - **Misura.** Mano piu' veloce da 11,99 a 3,17 u/s. Foto `scambio-1815-prima-dopo.jpg` (sopra prima, sotto dopo; 0,6 · 0,9 · 1,2 · 1,8 s).
 - **Controlli.** `scambio-1031`: braccio nuovo `rosso1815`; la prova «la maglia pende» non si giudica piu' mentre la maglia passa sopra la testa (fase `indossa`), dove sta appoggiata sul capo. **E' un controllo allentato su quella fase, detto apposta**: nelle foto a 5,7-5,9 s la maglia sta distesa sopra la testa per circa tre decimi, difetto minore ancora aperto. `scambio-1025`: rosso gia' prima di questo giro (il braccio rosso dava 7,32 contro 10 atteso): limite del verde stretto da 7,5 a 5, atteso del rosso 6,5.
 
+## Giro 1816 · PO-2043 · Chi palleggia guarda il pallone
+
+- **Difetto.** Nello spot e alla scuola calcio l'eroe palleggiava con la testa dritta davanti a se', mai sul pallone.
+- **Correzione.** `ImpegnoStage863` (src/16): lo sguardo comune (`_sguardo891`) segue il pallone a peso 0,6, con un ritardo di 0,25 s. Rosso `__CPM_NO_G1816`.
+- **Misura.** Scarto medio fra viso e pallone 13,5 gradi contro 34. Guardiano `guarda-palla-1816`, foto `palleggio-1816-prima-dopo.jpg`.
+
+## Giro 1817 · PO-2044 · La pelle non buca la maglia sotto il colletto
+
+- **Difetto.** Chiazze di pelle sul petto e sulle spalle, appena sotto il colletto, quando il busto si piega.
+- **Correzione.** `_colletto1817` (src/11, chiamata al caricamento e sulla testa preparata in src/16): la pelle coperta dalla maglia rientra e prende i pesi della stoffa. Vale per tutti i corpi, **anche in partita**. Rosso `__CPM_NO_G1817`.
+- **Misura.** Pelle fuori posto 0 px contro 543-662. Guardiano `colletto-1817`, foto `colletto-1817-prima-dopo.jpg`.
+
+## Giro 1818 · PO-2045 · Scambio di maglia: la maglia non resta distesa in aria
+
+- **Difetto.** Quando la maglia passa sopra la testa si stendeva in piano per circa tre decimi (il difetto minore lasciato aperto dal giro 1815).
+- **Correzione.** La maglia passa addosso a 5,7 s invece di 6,05, quando la stoffa copre il capo (`TEMPI868`, src/12). Rosso `__CPM_NO_G1818`.
+- **Controlli.** Tolto l'allentamento del giro 1815: `scambio-1031` torna a giudicare «la maglia pende» in tutte le fasi, col braccio nuovo `rosso1818`. Foto `scambio-1818-prima-dopo.jpg`.
+
+## Giro 1819 · PO-2046 · Firma del contratto: la penna sta fra le dita
+
+- **Difetto.** La penna entrava dal palmo e usciva dal dorso della mano, vicino al polso.
+- **Correzione.** `_penna1819` (src/16): l'asta poggia sull'indice, dalla parte del pollice, e la punta resta sul foglio. Rosso `__CPM_NO_G1819`.
+- **Misura.** Asta dentro la mano in 0 letture su 30, contro 30 su 30. Guardiano `penna-firma-1819`, foto `penna-1819-prima-dopo.jpg`.
+
+## Giro 1820 · PO-2047 · La foto della firma: gambe composte e braccio lungo il fianco
+
+- **Difetto.** Nella foto finale eroe e presidente stavano a gambe larghe (caviglie a 48 cm) e il braccio libero del presidente restava staccato dal corpo, a 41 cm dal bacino.
+- **Correzione.** `_gambe1820` (src/16) stringe le gambe della clip da fermo senza spostare la quota delle caviglie; il braccio libero usa la regola gia' esistente `braccia_SF3`. Rosso `__CPM_NO_G1820`.
+- **Misura.** Caviglie a 29 cm, mano a 20 cm dal bacino, caviglie alla stessa altezza. Guardiano `foto-firma-1820`, foto `foto-firma-1820-prima-dopo.jpg`.
+
+### Controlli dei giri 1816-1820
+Verdi: mappa-unica, guarda-palla-1816, colletto-1817, penna-firma-1819, foto-firma-1820, orlo-1586, collo-1197, teste-470, teste-488, chioma-bordocampo-1029, spalle-146, palleggio-sf8, impegni-863, firma-1019, firma-1029, firma-1178, firma-1617, scambio-1025, scambio-1031, maglia-868, piedi-a-terra-1716, test:logic. palleggio-sf8, impegni-863 e firma-1617 sono caduti una volta sotto carico (poche letture o tempi) e sono verdi rifatti da soli. Non girati: catena completa, partita-vera, validate-situations.
+
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
