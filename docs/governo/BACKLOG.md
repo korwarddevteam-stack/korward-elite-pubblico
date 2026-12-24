@@ -366,6 +366,22 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2132 | 24/12 | giro 1905: ritiro: foto di squadra con panca vera, nessun compagno tagliato dal bordo | giro (treno 24/12) | FATTO — su main con la 7.999.683 (24/12) | — | — | — | RAPPORTO-giro1905.md |
 | PO-2133 | 24/12 | giro 1906: ritiro: il pullman del club all'arrivo | giro (treno 24/12) | FATTO — su main con la 7.999.683 (24/12) | — | — | — | RAPPORTO-giro1906.md |
 | PO-2143 | 24/12 | giro 1916: curva con +5 per ogni trofeo col club, procuratore da infortunato, esame del mister sulle prime 4 gare | giro (treno 24/12) | FATTO — su main con la 7.999.683 (24/12) | — | — | — | RAPPORTO-giro1916.md |
+| PO-2033 | 24/12 | giro 1806: nessuno davanti all'eroe nell'esultanza | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1806.md |
+| PO-2034 | 24/12 | giro 1807: la camera va sul compagno che tira dopo il passaggio dell'eroe | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1807.md |
+| PO-2152 | 24/12 | giro 1925: sponsor sul petto: loghi veri, simbolo a colori e carattere proprio | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1925.md |
+| PO-2153 | 24/12 | giro 1926: logo dello sponsor nella scheda Club e in sala stampa | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1926.md |
+| PO-2154 | 24/12 | giro 1927: cartelloni a bordo campo col simbolo dello sponsor | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1927.md |
+| PO-2155 | 24/12 | giro 1928: logo nuovo dello sponsor anche sulla maglia della serata di presentazione | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1928.md |
+| PO-2122 | 24/12 | giro 1895: ombre vere a terra in undici scene fuori dal campo | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1895.md |
+| PO-2158 | 24/12 | giro 1931: fine stagione: tasti senza freccia sola e senza salto sotto il dito | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1931.md |
+| PO-2159 | 24/12 | giro 1932: intervista settimanale: le risposte restano dentro il riquadro | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1932.md |
+| PO-2160 | 24/12 | giro 1933: rinnovo del contratto: richieste e tasti a vista e su una riga | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1933.md |
+| PO-1996 | 24/12 | giro 1769: punizioni dirette: rincorsa, barriera libera, arbitro fuori dalla barriera | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1769.md |
+| PO-2187 | 24/12 | giro 1960: prestito-91: il controllo cercava un nome vecchio | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1960.md |
+| PO-2188 | 24/12 | giro 1961: cognomi unici nelle classifiche marcatori | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1961.md |
+| PO-2147 | 24/12 | giro 1920: testi di rosa, giornali, filtranti, rientro dal prestito e diario | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1920.md |
+| PO-1921 | 24/12 | giro 1694: guardiani gomito-1592 e scatto-1591 riparati | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1694.md |
+| PO-2177 | 24/12 | giro 1950: corpi nascosti non ricalcolati a ogni fotogramma | giro (treno 24/12) | FATTO — su main con la 7.999.684 (24/12) | — | — | — | RAPPORTO-giro1950.md |
 
 ## Idee da riprendere (1)
 
