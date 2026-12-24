@@ -1724,6 +1724,7 @@
     "fine-1304": "node fine-1304.mjs && node fine-1304.mjs --rosso",
     "piazzati-1303": "node piazzati-1303.mjs && node piazzati-1303.mjs --rosso",
     "prepartita-1256": "node prepartita-1256.mjs",
+    "fine-1931": "node fine-1931.mjs && node fine-1931.mjs --rosso",
     "coppe-1930": "node coppe-1930.mjs && node coppe-1930.mjs --rosso",
     "figurina-1649": "node figurina-1649.mjs && node figurina-1649.mjs --rosso",
     "avanti-1648": "node avanti-1648.mjs && node avanti-1648.mjs --rosso",
