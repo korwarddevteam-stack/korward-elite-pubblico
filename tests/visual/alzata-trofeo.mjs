@@ -14,7 +14,7 @@ const club = { id: 'nap', n: 'FC Partenope', a: 'PAR', p: 90, c: '#2a8fd6', c2: 
 async function braccio(nome, euro, rosso) {
   const p = await b.newPage({ viewport: { width: 900, height: 900 } }); await installCdnRoutes(p);
   const err = []; p.on('pageerror', e => err.push(e.message));
-  await p.addInitScript(r => { window.__CPM_PARCAM192 = 1; if (r) window.__CPM_NO_ALZATA = 1; }, rosso);
+  await p.addInitScript(r => { window.__CPM_PARCAM192 = 1; window.__CPM_NO_G1711 = 1;/* [giro 1711] giudica la presa vecchia della parata; quella nuova sta in coppa-in-mano-1711 */ if (r) window.__CPM_NO_ALZATA = 1; }, rosso);
   await p.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await p.waitForFunction(() => typeof window.__CPM_PARATA198_C === 'function', null, { timeout: 120000 });
   await p.evaluate(([c, e]) => { document.body.innerHTML = '<div id="parata" style="position:fixed;inset:0"></div>';

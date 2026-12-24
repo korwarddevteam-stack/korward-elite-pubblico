@@ -13,7 +13,7 @@ const i0 = src.indexOf('function aggancio1580()'), i1 = src.indexOf('\nasync fun
 if (i0 < 0 || i1 < 0) throw new Error('aggancio1580 non trovato in braccia-cens-1580.mjs');
 const AGG = src.slice(i0, i1).replace('return R(s, cm); }; return r; };', 'const P = window.__P1610; if (P && s && s.isScene) { P.r = r; P.s = s; P.c = cm; if (P.salta) return; } return R(s, cm); }; return r; };');
 if (!AGG.includes('__P1610')) throw new Error('disegno non agganciato');
-function orologio1610() { /* performance.now, Date.now, requestAnimationFrame e timer su un orologio solo; `passo(ms)` lo porta avanti a mano */
+export function orologio1610() { /* performance.now, Date.now, requestAnimationFrame e timer su un orologio solo; `passo(ms)` lo porta avanti a mano */
   const pn = performance.now.bind(performance), dn = Date.now, raf = window.requestAnimationFrame.bind(window), sti = window.setInterval.bind(window);
   const P = window.__P1610 = { t: 0, mano: false, salta: false, q: new Map(), tm: new Map(), n: 1 }; const d0 = dn(), p0 = pn();
   performance.now = () => P.mano ? P.t : (P.t = pn() - p0); Date.now = () => Math.round(d0 + performance.now());
@@ -25,7 +25,7 @@ function orologio1610() { /* performance.now, Date.now, requestAnimationFrame e 
   P.passo = ms => { P.mano = true; P.t += ms; timer(); quadro(); };
   sti(() => { if (!P.mano) timer(); }, 4); const giro = () => { if (!P.mano) quadro(); raf(giro); }; raf(giro); }
 export async function apri(b, porta, nome, { flag = [], props = {}, sec = 20, foto = [], zoom = null, eti = '', passo = 1000 / 30, dsf = 1, pagina = null, conta = null } = {}) {
-  const [comp, pr, alto] = SCENE[nome]; fs.mkdirSync(OUT, { recursive: true });
+  const [comp, pr, alto] = nome === 'sala' ? ['SalaStampa1187', { avatarId: 3, club: { id: 'mer', n: 'FC Merseyside', a: 'MER', c: '#8e1f33', c2: '#f0b33a', lg: 'Premier Division' }, ctx: 'win', eroe: 'Carrascito', partita: { hs: 2, as: 1 }, opp: 'Test' }] : SCENE[nome]; fs.mkdirSync(OUT, { recursive: true });
   const ctx = await b.newContext({ viewport: { width: 412, height: alto || 915 }, deviceScaleFactor: dsf }); const page = await ctx.newPage(); await installCdnRoutes(page);
   if (pagina) await pagina(page); if (conta) await page.addInitScript(f => { window.__C1610 = new Function(f); }, conta); const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.addInitScript(f => { window.__CPM_GLB = true; window.__B80_OFF = 1; for (const k of f) window[k] = 1; }, flag); await page.addInitScript(orologio1610); await page.addInitScript({ content: AGG + '\naggancio1580();' });
