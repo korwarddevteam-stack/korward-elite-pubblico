@@ -376,3 +376,46 @@ Correzione (`_cammino225` e `_appoggio1718`, src/16): l'appoggio e' il piede che
 Guardiano `passo-2013` (piede piu' veloce 5,2 m/s, rosso 7,2). passi-1718 torna verde: scia 0,03 m. piedi-1716 non misura piu' dal velo dell'ombra 1895. Foto `passo-presentazione-2013-prima-dopo.jpg`.
 Verdi: passo-2013, passi-1718, presentazione-1179, 200, 214, 522, 550, 1313, 1758, serata-261 (da solo; con tre lavori insieme 4,2° su 4), serata-314, teste-norma-1505, collo-1197, spogliatoio-1026, braccia-1875, polso-1878, test:logic, mappa-unica.
 Rosso gia' noto sulla base: presentazione-142 (non rifatto sulla base in questo giro). Non girati: presentazione-225 (28 minuti), catena completa, partita-vera, validate-situations.
+
+## Giro 2014 · PO-2241 · tuta e giacca con le maniche lunghe
+Sintomo: mister, vice, medico e presidente portavano una maglia a maniche corte sopra un braccio tinto dello stesso colore: orlo largo a campana al gomito, avambraccio sottile e lucido, riga del club interrotta. Le braccia sembravano staccate dalle maniche.
+Causa: la tuta e' la maglia da gioco ridipinta; l'avambraccio era pelle colorata, con un altro materiale.
+Correzione (`_maniche2014`, src/12): alla copia della maglia si aggiunge un tubo di stoffa per braccio, da sotto l'orlo corto al polso, con riga del club (tuta), filetto e polsino; pesi delle ossa misti maglia/avambraccio; l'orlo corto rientra sotto il tubo; luce della maglia sulla sovrapposizione. Una geometria per maglia e colore, tenuta in cache: 147 ms sul banco, una volta. Vale in spogliatoio, ufficio, bordo campo, infermeria, firma, beneficenza e per mister e vice in panchina. Rosso `__CPM_NO_G2014`.
+Guardiano `maniche-2014`: la stoffa arriva a 1,05-1,10 dell'avambraccio (rosso 0,08-0,27), 0 punti del braccio fuori dalla stoffa. infermiera-1049 adattato: la manica ora e' un pezzo della maglia (si dipinge come braccio) e l'orologio si ferma prima delle foto, perche' la scena si chiudeva da sola fra una e l'altra. Foto `maniche-2014-prima-dopo.jpg`.
+Verdi sul codice finale: maniche-2014, infermiera-1049, mister-1248, mister-578, panchina-2112, panchina-glb, figurina-mister-896, firma-1178, bordocampo-876, vesti-1252, spogliatoio-854, spogliatoio-1177, test:logic, mappa-unica. Verdi prima degli ultimi ritocchi (orlo, luce, riga) e non rifatti: polsini-1105, pantaloni-1717, tuta-1106, spogliatoio-1026, braccia-1875, polso-1878, mani-cosce-1884, ufficio-1169, bordocampo-1029, dita-sf5.
+Rossi gia' sulla base 71250546: bordocampo-1173 (prato 7,09 contro 2 x 3,62), panchina-127 (0 fotogrammi raccolti, non conclude in 9 minuti). panchina-1372: solo il braccio verde (4/4). Non girati: memoria-938, presentazione-225, catena completa, partita-vera, validate-situations.
+
+## Giro 2015 · PO-2242 · la panchina sta come le persone
+Sintomo: in partita mister e vice stavano a gambe divaricate (caviglie a 58 cm) e braccia larghe (omero a 42 gradi dalla verticale); le riserve sedute guardavano per terra (21 gradi).
+Causa: erano gli unici corpi in piedi fuori dalle regole delle altre scene (gambe 1821, braccia SF3); i seduti sono un fotogramma fermo mai passato dalla regola delle spalle ne' dallo sguardo.
+Correzione (`_staff2015`, src/12): caviglie a 32 cm, braccia che pendono, i quattro in momenti diversi della clip; per i seduti spalle, polsi, sguardo e pantaloncino si sistemano una volta, alla nascita, un pezzo a fotogramma. Rosso `__CPM_NO_G2015`.
+Guardiano `panchina-2015`: caviglie 0,319 m (rosso 0,582), omero 20,9 gradi (rosso 42,4), sguardo dei seduti 4,8 gradi (rosso 21,5). La soglia dell'omero (26) e' fissata dopo la prima misura. Foto `panchina-2015-prima-dopo.jpg` (camera del banco, non della regia).
+Verdi: panchina-2015, panchina-glb, panchina-2112, mister-553, sguardo-564, test:logic, mappa-unica. Rosso gia' sulla base con lo stesso valore: panchina-293 (piedi dal suolo 0,151 contro 0,15). Non girati: memoria-938, catena completa, partita-vera, validate-situations.
+
+## Giro 2016 · PO-2243 · le riserve in panchina hanno la pelle
+Sintomo: visi bianchi come il gesso accanto al mister. Causa: senza figurina nessuno tingeva la pelle dei seduti (la trama chiara del pacchetto). Correzione (`_riserva2016`, src/12): pelle e capelli da una figurina, senza la testa cotta (memoria). Rosso `__CPM_NO_G2016`.
+Guardiano `panchina-2015` (stessa pagina): rosso meno blu del viso 70-94, col rosso 25-26. Verdi: panchina-2015, panchina-glb, panchina-2112, mister-553. memoria-938 non conclusa in 9 minuti (prima partita: 312 e 297 MB): non giudicata.
+
+## Giro 2017 · PO-2244 · «Braccio storto nella scena 3d in ospedale con i bimbi» (Antonio 24/12)
+Era una regressione del giro 1881 (uscita nella 7.999.688), anche sul palco della beneficenza. Causa misurata: x andava dalla spalla sinistra alla destra, quindi x per y punta dietro la schiena. Nel saluto la mano stava 0,39 larghezze di spalle DIETRO la spalla, il palmo guardava all'indietro (coseno -1,00) e il gomito era quasi all'altezza della spalla (0,125 sotto); a riposo il polso stava 0,15 dietro il gomito, cioe' il gomito era piegato al contrario.
+Correzione (`_vivo1881`, src/16): «avanti» vero; saluto costruito dal gomito (basso, vicino al busto), avambraccio che sale passando davanti, palmo verso chi guarda, dita aperte (`_dita2017`, posa di riposo del modello), mani a riposo allineate all'avambraccio. Rosso `__CPM_NO_G2017`.
+Guardiano `saluto-1881`, prova D nuova con «avanti» preso dai piedi (il guardiano di prima misurava quote e distanze, non il verso: per questo era verde): verde polso davanti 0,20 · mano davanti 0,33 · palmo 0,92 · gomito 0,34 sotto; rosso -0,15 · -0,39 · -1,00 · 0,125.
+Verdi: saluto-1881, mani-bimbi-1581 (al secondo giro, il primo «pochi fotogrammi» con piu' lavori insieme), bimbi-pelle-1880, ospedale-1170, ospedale-1772, test:logic, mappa-unica. impegni-863: braccio verde pulito, il braccio rosso __CPM_NO_G1234 non e' riconosciuto, identico sulla 7.999.688. Foto `ospedale-2017-prima-dopo.jpg`.
+
+## Giro 2018 · PO-2245 — il braccio del portiere non gira all'atterraggio
+Segnalato dal giro 2000. In tuffo la retta delle anche diventa verticale e il «su» della regola delle spalle (`_spalle146`) degenerava: omero e avambraccio sinistri giravano di 156-178 gradi in un
+fotogramma. Ora a corpo steso «su» e' la direzione del busto. Guardiano `atterra-braccio-2018` (verde 0 scatti, rosso `__CPM_NO_G2018` 7). `polso-1878`: il suo braccio rosso spegne anche il 2018, che ha tolto la causa a monte.
+
+## Giro 2019 · PO-2246 — spalle come negli highlights in tutte le scene 3D
+Antonio 24/12: «Occhio alle spalle, devono essere larghe il giusto come negli highlights in tutte le scene 3D».
+- Misura (17 scene, stessa funzione degli highlights): larghezza fra le articolazioni gia' uguale (2,34 volte le anche; highlights 2,34-2,40). Diversa la QUOTA: spalle 0,68-0,97 anche sotto il collo contro
+  0,44-0,52, linea visibile a 31-44 gradi contro 15-20. Scene: ospedale, beneficenza, firma, sala stampa, ufficio, infermeria/fisioterapia, bordo campo, spogliatoio, ritiro.
+- Correzione in `_spalle146` (src/12): quota minima `pav` −0,52 delle anche; la mano resta dov'e' e sale solo se non ci arriva. In partita (`_corrPostura23`) non cambia niente. Rosso `__CPM_NO_G2019`.
+- Dopo: quota −0,52, linea 20-27 gradi (presentatore del gala' 32, giacca).
+- Guardiano unico `spalle-scene-2019` (17 scene, 189 s, rosso che cade in 9 scene su 9); highlights, premiazione, intro e panchina restano in `spalle-146`.
+- `spalle-146` era rosso gia' sulla 7.999.688: portiere in guardia a gambe piegate (rapporti con la statura) ed eroe dell'intro che corre inclinato. Ora quei due non si giudicano su quelle grandezze; soglie invariate.
+- `seduto-1710` e `saluto-1881`: i bracci rossi spengono anche il 2019. Tolta da package.json la voce `seduto-1623` (file inesistente, e' `seduto-1710`).
+- Verdi: spalle-146 (verde), mani-cosce-1884, dita-sf5, braccia-sf3, braccia-1875, panchina-2015, sala-1187, saluto-1881, seduto-1710, firma-1617, firma-2037, mani-firma-1882, mani-1876, mani-1747, maniche-2014, colletto-1817,
+  coppa-in-mano-1711, polso-1878, bordocampo-1029, ospedale-1772, braccia-passi-1610, autografi-1613, gala-1029, gomito-1592, spogliatoio-1026, test:logic, mappa-unica.
+- Aperto: `saluto-1881` con altri lavori pesanti insieme puo' uscire rosso (scatto del polso), anche col 2019 spento: da solo e' verde.
+Foto: `spalle-2019-prima-dopo.jpg`.

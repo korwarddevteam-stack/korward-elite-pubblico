@@ -13,7 +13,7 @@ const srv = await startServer(); const url = `http://localhost:${srv.address().p
 async function braccio(rosso) { const q = [], pe = [];
   for (const nome of Object.keys(SCENE)) { const [comp, props] = SCENE[nome];
     const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page); page.on('pageerror', e => pe.push(nome + ': ' + String(e.message).slice(0, 140)));
-    await page.addInitScript(r => { if (r) window.__CPM_NO_G1106 = 1; }, rosso);
+    await page.addInitScript(r => { window.__CPM_NO_G2091 = 1; if (r) window.__CPM_NO_G1106 = 1; }, rosso);/* [giro 2091] la tuta ora la disegna lo shader (guardiano tuta-2091): qui si misura la trama di prima, che resta quando lo shader della maglia e' spento */
     await page.goto(url, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
     await page.evaluate(([comp, props]) => { const O = THREE.WebGLRenderer; const N = function (o) { const r = new O(o); const R = r.render.bind(r); r.render = (s, cm) => { window.__S1106 = s; return R(s, cm); }; return r; }; N.prototype = O.prototype; THREE.WebGLRenderer = N;
       const C = window[comp] || eval(comp); document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(C, props)); }, [comp, props]);

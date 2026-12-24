@@ -34,7 +34,11 @@ async function braccio(rosso) {
   const ko = [], tutti571 = S.filter(x => !x.errore && x.H && x.chi !== 'trofeo' && !(x.scena === 'panchina' && x.se >= 1)/* [giro 1715 PO-1942] dalla panchina si giudica da fermo (primo secondo): poi corre, e le soglie qui sotto valgono per corpi in piedi */), ok = tutti571.filter(x => !x.q571), r3 = x => +x.toFixed(3);
   S.filter(x => x.errore).forEach(x => ko.push('non giudicato: ' + x.errore));
   const fuori = (k, [a, b], nome) => { const L = ok.filter(x => !(x[k] >= a && x[k] <= b)); if (L.length) ko.push(`${nome} fuori da [${a}, ${b}] su ${L.length} campioni: ` + [...new Set(L.map(x => `${x.scena}/${x.chi} ${x[k]}`))].slice(0, 6).join(' · ')); };
-  fuori('SjAj', SJAJ, 'spalle/anche'); fuori('SjH', SJH, 'spalle/statura'); fuori('manoH', MANO, 'mano/statura'); fuori('uaH', UA, 'omero/statura'); fuori('faH', FA, 'avambraccio/statura');
+  fuori('SjAj', SJAJ, 'spalle/anche'); /* [giro 2019] il portiere degli highlight sta in guardia, a gambe piegate (giro 366): la sua statura misurata e' 1,4-1,5 invece di 1,8 e ogni rapporto
+     con la statura usciva alto senza che il corpo fosse diverso (spalle/anche 2,35). Per lui si giudica spalle/anche. */
+  const piegato = x => x.scena === 'highlight' && /^gk/.test(x.chi || '');
+  const fuoriH = (k, F, nome) => { const L = ok.filter(x => !piegato(x) && !(x[k] >= F[0] && x[k] <= F[1])); if (L.length) ko.push(`${nome} fuori da [${F[0]}, ${F[1]}] su ${L.length} campioni: ` + [...new Set(L.map(x => `${x.scena}/${x.chi} ${x[k]}`))].slice(0, 6).join(' · ')); };
+  fuoriH('SjH', SJH, 'spalle/statura'); fuoriH('manoH', MANO, 'mano/statura'); fuoriH('uaH', UA, 'omero/statura'); fuoriH('faH', FA, 'avambraccio/statura');
   const med = a => { a = a.slice().sort((p, q) => p - q); return a[Math.floor(a.length / 2)]; }, per = {};
   for (const [sc, c] of Object.entries(COPERTURA)) { const L = ok.filter(x => x.scena === sc), E = L.filter(x => x.chi === 'eroe');
     if (E.length < c.eroe || L.length < c.tutti) ko.push(`non giudicato: ${sc} — campioni eroe ${E.length}/${c.eroe}, tutti ${L.length}/${c.tutti}`);
@@ -54,9 +58,10 @@ async function braccio(rosso) {
   if (L.length) ko.push(`spalle ALTE da fermi (quota/anche > ${QFERMO}, mediana del corpo) su ${L.length}: ` + lista(L, g => `${g.k} ${r3(g.m)}${g.n > 1 ? ` [${r3(g.lo)}..${r3(g.hi)} su ${g.n}]` : ''}`));
   L = ok.filter(x => alz(x) && !(x.qS <= QALZ && x.collo >= COLLOALZ)); if (L.length) ko.push(`alzata: spalle verso le orecchie (quota ${L[0].qS} > ${QALZ} o collo ${L[0].collo} < ${COLLOALZ})`);
   if (!ok.some(alz)) ko.push('non giudicato: alzata del trofeo non misurata');
-  L = ok.filter(x => !(x.pro <= PROMAX)); if (L.length) ko.push(`spalle PROTRATTE (pro > ${PROMAX}) su ${L.length}: ` + lista(L, x => `${x.scena}/${x.chi} ${x.pro}`));
+  L = ok.filter(x => !piegato(x) && !(x.pro <= PROMAX)); if (L.length) ko.push(`spalle PROTRATTE (pro > ${PROMAX}) su ${L.length}: ` + lista(L, x => `${x.scena}/${x.chi} ${x.pro}`));
   L = ok.filter(x => x.scena === 'presentazione' && !(x.pro >= PROPRES)); if (L.length) ko.push(`presentazione: spalle ARRETRATE dietro il torace (pro < ${PROPRES}) su ${L.length}: ` + lista(L, x => `${x.chi} ${x.pro}`));
-  for (const sc of ['presentazione', 'intro', 'panchina']) { const E = ok.filter(x => x.scena === sc && x.chi === 'eroe' && x.nuca != null).map(x => x.nuca); if (!E.length) { ko.push(`non giudicato: nuca ${sc}`); continue; }
+  /* [giro 2019] nell'intro l'eroe corre col busto inclinato in avanti: la testa davanti alle spalle e' la corsa, non la gobba (gli highlight, stesso numero 0,02-0,03, non erano giudicati) */
+  for (const sc of ['presentazione', 'panchina']) { const E = ok.filter(x => x.scena === sc && x.chi === 'eroe' && x.nuca != null).map(x => x.nuca); if (!E.length) { ko.push(`non giudicato: nuca ${sc}`); continue; }
     const m = med(E); if (!(m <= NUCA)) ko.push(`${sc}: testa davanti alle spalle (nuca ${r3(m)} > ${NUCA}) = gobba di profilo`); }
   L = fermi.filter(x => x.spiovV != null && !(x.spiovV <= SPIOV)); if (L.length) ko.push(`spalle SPIOVENTI da fermi (> ${SPIOV}°) su ${L.length}: ` + lista(L, x => `${x.scena}/${x.chi} ${x.spiovV}`));
   if (!fermi.some(x => x.spiovV != null)) ko.push('non giudicato: inclinazione visibile');
