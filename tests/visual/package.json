@@ -1253,6 +1253,7 @@
     "corpi-portiere-1411": "node corpi-portiere-1411.mjs",
     "mani-parata-1680": "node mani-parata-1680.mjs",
     "presa-tenuta-1681": "node presa-tenuta-1681.mjs",
+    "mani-riflesso-1682": "node mani-riflesso-1682.mjs",
     "presa-comoda-1410": "node presa-comoda-1410.mjs",
     "presa-testa-1409": "node presa-testa-1409.mjs",
     "presa-cross-1408": "node presa-cross-1408.mjs",
