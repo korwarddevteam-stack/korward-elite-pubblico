@@ -1852,6 +1852,7 @@
     "dita-firma-1883": "node dita-firma-1883.mjs",
     "mani-cosce-1884": "node mani-cosce-1884.mjs",
     "passo-2013": "node passo-2013.mjs",
+    "maniche-2014": "node maniche-2014.mjs",
     "autografi-1877": "node autografi-1877.mjs"
   },
   "dependencies": {
