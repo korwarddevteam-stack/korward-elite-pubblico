@@ -3657,6 +3657,12 @@ const _LUNGO1481=[
   "🏋️ Palestra differenziata e fisioterapia, due volte al giorno. Il lavoro è lungo: mancano {n}.",
   "💧 Piscina, cyclette e terapie. Il fisio segna i progressi su un quaderno: mancano {n}.",
   "🧠 Il recupero è anche testa: rivedi le partite dalla tribuna e lavori con lo staff. Mancano {n}.",
+  /* [giro 2064 · PO-2291] MISURATO (carriera vera, infortunio di 14 settimane): le tre frasi tornavano 4 volte ciascuna, a turno.
+     Altre quattro forme dello stesso passo, stessi effetti; rosso __CPM_NO_G2064 = le tre di prima. */
+  "🦵 Esercizi di forza col preparatore, sempre senza carico. È lavoro lento e noioso, ma va fatto: mancano {n}.",
+  "🩺 Controllo dal medico: il decorso è quello previsto. Nessuna scorciatoia, mancano {n}.",
+  "📺 Guardi la squadra dalla tribuna, poi di nuovo in palestra. I compagni passano a salutarti: mancano {n}.",
+  "🏊 Corsa in acqua e mobilità, un giorno dopo l'altro. Il fisio ti fa vedere i progressi: mancano {n}.",
 ];
 /* [giro 2058 · PO-2285, coordinatore 24/12 «eventi fuori dal campo su tre stagioni»] MISURATO (carriera vera di 3 stagioni): la stessa
    contusione dava sempre «Crioterapia, ghiaccio e bendaggio…» e lo stesso stiramento «Corsetta leggera sul campo col preparatore…»
@@ -3676,7 +3682,7 @@ function rehab1481(type,wk,orig,sem){const R=INJURY_REHAB;let base=(R[type]&&R[t
   const o=Math.max(orig|0,wk|0);const meta=(typeof INJURY_TYPES_META!=='undefined'&&INJURY_TYPES_META[type])||{label:"Infortunio",icon:"🩹"};
   if(o>M){
     if(wk===o)return{txt:"🩻 Gli esami parlano chiaro: "+meta.label.toLowerCase()+", "+sett(o)+" di stop. Il dottore non gira intorno alle cose: «Ci vuole pazienza, un passo alla volta.»",ef:{fatigue:-4,morale:-8},icon:"🩻"};
-    if(wk>M)return{txt:_LUNGO1481[wk%_LUNGO1481.length].replace("{n}",sett(wk)),ef:{fatigue:-6},icon:"🏋️"};
+    if(wk>M){const _L2064=(typeof window!=="undefined"&&window.__CPM_NO_G2064)?_LUNGO1481.slice(0,3):_LUNGO1481;return{txt:_L2064[wk%_L2064.length].replace("{n}",sett(wk)),ef:{fatigue:-6},icon:"🏋️"};}
     if(wk===M&&base)return{...base,txt:"🩺 Il dottore rivede gli esami: il peggio è alle spalle. Ora "+sett(M)+" per tornare in gruppo, con i tempi del campo."};
   }
   if(base)return base;
@@ -68802,7 +68808,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
       {_g51&&(()=>{const mie=_vinti51.map(x=>x.a);const xi=!!leagueTeamOfYear;const gv=!!((leagueYoung||youngPlayer)&&(leagueYoung||youngPlayer).playerWins)&&!mie.some(a=>a.key==="young");
         return(<Card data-cpm="premi-miei51" style={{marginBottom:10,padding:"12px 14px"}}>
           <SectionLabel>I tuoi premi</SectionLabel>
-          {mie.length===0&&!xi&&!gv&&(_g1260()?<Stato1260 compatto tipo="vuoto" icona="🏅" titolo="Nessun premio individuale" testo={(player&&player.retireAnnounced&&player.retireAnnounced===(player.season||season)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1514))?"Questa stagione i premi sono andati ad altri. Era l'ultima: quello che hai vinto prima resta.":"Questa stagione i premi sono andati ad altri: la prossima puoi prenderteli tu."/* [giro 1514] nella stagione d'addio non c'e' una «prossima» */}/>:<div style={{fontSize:FS.small,color:TH.muted}}>Nessun premio individuale questa stagione.</div>)}
+          {mie.length===0&&!xi&&!gv&&(_g1260()?<Stato1260 compatto tipo="vuoto" icona="🏅" titolo="Nessun premio individuale" testo={(player&&player.retireAnnounced&&player.retireAnnounced===(player.season||season)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1514))?"Questa stagione i premi sono andati ad altri. Era l'ultima: quello che hai vinto prima resta.":["Questa stagione i premi sono andati ad altri: la prossima puoi prenderteli tu.","Niente premi personali quest'anno: il galà della prossima stagione è un buon obiettivo.","I premi di quest'anno sono andati ad altri. Prendine nota: la prossima volta tocca a te.","Stagione senza premi individuali: la prossima ha tutto il tempo per cambiare il finale."][(typeof window!=="undefined"&&window.__CPM_NO_G2064)?0:(((player&&player.season)||season||1)-1)%4]/* [giro 2064 · PO-2291] una forma per stagione (era identica ogni anno) */ /* [giro 1514] nella stagione d'addio non c'e' una «prossima» */}/>:<div style={{fontSize:FS.small,color:TH.muted}}>Nessun premio individuale questa stagione.</div>)}
           <div style={{display:"flex",flexDirection:"column",gap:8}}>
             {mie.map(a=>{const me=a.rows&&a.rows[0];return(<div key={a.key} style={{display:"flex",alignItems:"center",gap:10}}>
               {(()=>{try{return <Figurina tipo="giocatore" chiave={(player&&player.name)||"eroe"} larg={30}/>;}catch(_e){return null;}})()}
@@ -85717,10 +85723,10 @@ const getThisWeekMatchday=()=>{
           const _rO=p.rival.ovr||0,_mO=p.ovr||0;
           if(_rO&&Math.abs(_rO-_mO)>=6)_ang.push(_rO>_mO?`Sulla carta il più forte è lui (${_rO} contro ${_mO}): le partite come questa servono esattamente a smentire la carta.`
             :`Le pagelle dicono che il migliore in campo dovresti essere tu (${_mO} contro ${_rO}). Dirlo è facile; farlo con lui davanti, un po' meno.`);
-          const _mT=(p.trophies||[]).length,_rT=p.rival.trophies||0;
+          const _mT=(p.trophies||[]).length,_rT=p.rival.trophies||0;/* [giro 2097] «1 trofei a 0»: col numero 1 si scrive «trofeo». Rosso __CPM_NO_G2097 */
           if(_mT||_rT)_ang.push(_mT>_rT?`In bacheca sei avanti (${_mT} a ${_rT}) — ed è l'unica statistica che, quando vi incontrate, lui non riesce a ribaltare.`
-            :_mT<_rT?`Lui ha vinto più di te (${_rT} trofei a ${_mT}): finché resta così, ogni confronto parte in salita.`
-            :`Stessa bacheca, ${_mT} trofei a testa: la vostra storia si decide ancora sul campo.`);
+            :_mT<_rT?`Lui ha vinto più di te (${_rT} ${(_rT===1&&!(typeof window!=='undefined'&&window.__CPM_NO_G2097))?'trofeo':'trofei'} a ${_mT}): finché resta così, ogni confronto parte in salita.`
+            :`Stessa bacheca, ${_mT} ${(_mT===1&&!(typeof window!=='undefined'&&window.__CPM_NO_G2097))?'trofeo':'trofei'} a testa: la vostra storia si decide ancora sul campo.`);
           const _rvPO=((p.rival.awards&&p.rival.awards.palloneOros)||[]).length;
           if(_rvPO)_ang.push(`Ha già alzato il Trofeo d'Oro${_rvPO>1?` ${_rvPO} volte`:""}: quando entra in campo lo sanno tutti. Oggi tocca a te ricordare che il migliore si decide in novanta minuti.`);
           const _rel=p.rival.relationship||"rivale";
@@ -91508,7 +91514,7 @@ const getThisWeekMatchday=()=>{
           let _imp=null;const _der=_naz35?null:isDerby(player.club?.id,opp.id||md.opponentId);
           if(_der)_imp=`${_der.e} ${_der.name}`;
           else if(myPos>=0&&oppPos>=0&&st.length>0){const pp=myPos+1,op=oppPos+1;
-            if(pp<=3&&op<=3)_imp="⚔️ Scontro al vertice";else if(op<=3)_imp=(op===1||(typeof window!=="undefined"&&window.__CPM_NO_GBUG2))?"🏆 Sfida alla capolista":"🏆 Sfida a una delle prime tre";/* [giro bug-ovunque] la 3ª in classifica non e' la capolista */else if(op>=st.length-2)_imp=(typeof window!=="undefined"&&window.__CPM_NO_G106D)?"⚠️ Zona retrocessione":"⚠️ Avversario in zona retrocessione";/* [giro 106 D] la frase parla dell'AVVERSARIO (op = sua posizione): da sola finiva sotto la colonna del club del giocatore. Rosso __CPM_NO_G106D */else if(Math.abs(pp-op)<=2)_imp="🎯 Scontro diretto";}
+            if(pp<=3&&op<=3)_imp="⚔️ Scontro al vertice";else if(pp>=st.length-2&&op>=st.length-2&&!(typeof window!=="undefined"&&window.__CPM_NO_G2065))_imp="🆘 Scontro salvezza";/* [giro 2065] tutte e due in zona retrocessione: era «Avversario in zona retrocessione» con la tua squadra ultima. Rosso __CPM_NO_G2065 */else if(op<=3)_imp=(op===1||(typeof window!=="undefined"&&window.__CPM_NO_GBUG2))?"🏆 Sfida alla capolista":"🏆 Sfida a una delle prime tre";/* [giro bug-ovunque] la 3ª in classifica non e' la capolista */else if(op>=st.length-2)_imp=(typeof window!=="undefined"&&window.__CPM_NO_G106D)?"⚠️ Zona retrocessione":"⚠️ Avversario in zona retrocessione";/* [giro 106 D] la frase parla dell'AVVERSARIO (op = sua posizione): da sola finiva sotto la colonna del club del giocatore. Rosso __CPM_NO_G106D */else if(Math.abs(pp-op)<=2)_imp="🎯 Scontro diretto";}
           if(!_imp&&!_viva371&&!_naz35)_imp=pronostico371(_fm,_fo,home);/* [giro 371 · PO-420] */
           const _h2h=(player.matchHistory||[]).filter(m=>m&&m.opponent===(opp.n||md.opponentName));
           const _inf=[];if(_fo!=null)_inf.push(window.__CPM_NO_G1299?`Forza ${_fo}/99${_giu?" · "+_giu:""}`:`Avversario ${_fo}/99${_giu?" · "+(_giu==="alla pari"?"alla pari":_giu+" di voi"):""}`);/* [giro 1299 · PO-1526] «Forza 55/99 · più debole» non diceva di CHI: accanto a «Pronostico: favoriti» sembrava la tua squadra. Rosso __CPM_NO_G1299 */if(_h2h.length)_inf.push(`Precedenti ${_h2h.filter(m=>m.won).length}V ${_h2h.filter(m=>m.drew).length}N ${_h2h.filter(m=>!m.won&&!m.drew).length}P`);
@@ -91642,7 +91648,7 @@ const getThisWeekMatchday=()=>{
               let _imp=null;const _der=_naz35?null:isDerby(player.club?.id,opp.id||md.opponentId);
               if(_der)_imp=`${_der.e} ${_der.name}`;
               else if(myPos>=0&&oppPos>=0&&st.length>0){const pp=myPos+1,op=oppPos+1;
-                if(pp<=3&&op<=3)_imp="⚔️ Scontro al vertice";else if(op<=3)_imp=(op===1||(typeof window!=="undefined"&&window.__CPM_NO_GBUG2))?"🏆 Sfida alla capolista":"🏆 Sfida a una delle prime tre";/* [giro bug-ovunque] la 3ª in classifica non e' la capolista */else if(op>=st.length-2)_imp=(typeof window!=="undefined"&&window.__CPM_NO_G106D)?"⚠️ Zona retrocessione":"⚠️ Avversario in zona retrocessione";/* [giro 106 D] la frase parla dell'AVVERSARIO (op = sua posizione): da sola finiva sotto la colonna del club del giocatore. Rosso __CPM_NO_G106D */else if(Math.abs(pp-op)<=2)_imp="🎯 Scontro diretto";}
+                if(pp<=3&&op<=3)_imp="⚔️ Scontro al vertice";else if(pp>=st.length-2&&op>=st.length-2&&!(typeof window!=="undefined"&&window.__CPM_NO_G2065))_imp="🆘 Scontro salvezza";/* [giro 2065] tutte e due in zona retrocessione: era «Avversario in zona retrocessione» con la tua squadra ultima. Rosso __CPM_NO_G2065 */else if(op<=3)_imp=(op===1||(typeof window!=="undefined"&&window.__CPM_NO_GBUG2))?"🏆 Sfida alla capolista":"🏆 Sfida a una delle prime tre";/* [giro bug-ovunque] la 3ª in classifica non e' la capolista */else if(op>=st.length-2)_imp=(typeof window!=="undefined"&&window.__CPM_NO_G106D)?"⚠️ Zona retrocessione":"⚠️ Avversario in zona retrocessione";/* [giro 106 D] la frase parla dell'AVVERSARIO (op = sua posizione): da sola finiva sotto la colonna del club del giocatore. Rosso __CPM_NO_G106D */else if(Math.abs(pp-op)<=2)_imp="🎯 Scontro diretto";}
           if(!_imp&&!_viva371&&!_naz35)_imp=pronostico371(_fm,_fo,home);/* [giro 371 · PO-420] */
               const _h2h=(player.matchHistory||[]).filter(m=>m&&m.opponent===(opp.n||md.opponentName));
               const _p=[];if(_fo!=null)_p.push(window.__CPM_NO_G1299?`Forza ${_fo}/99${_giu?" · "+_giu:""}`:`Avversario ${_fo}/99${_giu?" · "+(_giu==="alla pari"?"alla pari":_giu+" di voi"):""}`);/* [giro 1299 · PO-1526] «Forza 55/99 · più debole» non diceva di CHI: accanto a «Pronostico: favoriti» sembrava la tua squadra. Rosso __CPM_NO_G1299 */if(_h2h.length)_p.push(`Precedenti ${_h2h.filter(m=>m.won).length}V ${_h2h.filter(m=>m.drew).length}N ${_h2h.filter(m=>!m.won&&!m.drew).length}P`);
