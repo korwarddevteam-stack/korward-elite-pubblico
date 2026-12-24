@@ -15680,6 +15680,8 @@ function FiguraV2({player,w=54,grande=false}){
      l'altezza fissa w*1,4: e' alta quanto il suo contenuto (riga OVR+volto, poi subito la fascia del nome), quindi niente fascia rossa
      vuota fra volto e nome. Rosso __CPM_NO_G199 = altezza fissa e fascia spinta in fondo (marginTop auto). */
   const _c199=!(typeof window!=='undefined'&&window.__CPM_NO_G199);
+  /* [giro 1649 · PO-1876] col testo grande del gioco le sei voci della figurina grande («69 TIR») non stavano nella loro colonna e si attaccavano alla vicina («69 TIR69 PAS68 DRI», Profilo a 360x640): col testo grande la riga scende a FS.body con spazio 3. Rosso __CPM_NO_G1649 */
+  const _t1649=!(typeof window!=='undefined'&&window.__CPM_NO_G1649)&&(typeof livelloTesto235==='function'?livelloTesto235()>0:false);
   return(
     <div data-cpm="figurina-v2-grande" data-g199={_c199?"compatta":"vecchia"} style={{width:w,height:_c199?"auto":h,borderRadius:RAD.xl,padding:4,background:corniceV2(ovr),boxShadow:"0 24px 48px rgba(0,0,0,0.55)",flexShrink:0}}>
       <div style={{position:"relative",width:"100%",height:"100%",borderRadius:RAD.lg,overflow:"hidden",background:club,...righe,color:ink,display:"flex",flexDirection:"column"}}>
@@ -15694,7 +15696,7 @@ function FiguraV2({player,w=54,grande=false}){
         <div style={{marginTop:_c199?SP.md:"auto",background:"rgba(0,0,0,0.62)",color:"#ffffff",padding:"10px 14px 14px",display:"flex",flexDirection:"column",gap:8}}>
           <span style={{...fsTV(fsC,FW.black),letterSpacing:"0.06em",textAlign:"center",whiteSpace:"nowrap"}}>{cogn}</span>
           <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",rowGap:4,columnGap:6}}>
-            {att.map(([k,a])=>(<span key={a} className="cpm-num" style={{display:"flex",justifyContent:"center",gap:5,...fsTV(FS.bodyLg,FW.bold)}}><span style={{fontWeight:FW.black}}>{Math.round(S[k]||0)}</span><span style={{fontWeight:FW.semibold,letterSpacing:"0.06em"}}>{a}</span></span>))}
+            {att.map(([k,a])=>(<span key={a} data-cpm="att1649" className="cpm-num" style={{display:"flex",justifyContent:"center",gap:_t1649?3:5,...fsTV(_t1649?FS.body:FS.bodyLg,FW.bold)}}><span style={{fontWeight:FW.black}}>{Math.round(S[k]||0)}</span><span style={{fontWeight:FW.semibold,letterSpacing:"0.06em"}}>{a}</span></span>))}
           </div>
         </div>
       </div></div>);}
