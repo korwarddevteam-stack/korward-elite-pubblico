@@ -14,7 +14,7 @@ const srv = await startServer(); const b = await launchBrowser();
 async function gioca(sd) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd;
-  await page.addInitScript(([s, f, g, g1200]) => { window.__CPM_GLB = g; window.__CPM_REC = true; window.__CPM_REC710 = 1; window.__CPM_PRESENT = 1; window.__CPM_REALWAIT = 1; window.__CPM_HM1276 = {};/* [giro 1276] freccia dell'eroe nello zoom della parata */ if (g1200) window.__CPM_W1200 = {};
+  await page.addInitScript(([s, f, g, g1200]) => { window.__CPM_GLB = g; window.__CPM_REC = true; window.__CPM_REC710 = 1; window.__CPM_CONTA2178 = 1;/* [giro 2178] zoom pieno: e' quello che qui si misura */ window.__CPM_PRESENT = 1; window.__CPM_REALWAIT = 1; window.__CPM_HM1276 = {};/* [giro 1276] freccia dell'eroe nello zoom della parata */ if (g1200) window.__CPM_W1200 = {};
     (f || '').split(',').forEach(k => { if (k) window[k] = 1; }); localStorage.setItem('cpm-match-speed', '2');
     if (!sessionStorage.getItem('__p710')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p710', '1'); } }, [sv, process.env.CPM_FLAG || '', GLB, !!process.env.CPM_W1200]);
   if (process.env.CPM_PARATA) await page.addInitScript(() => { window.__P710 = 0;/* come highlight-95 CPM_G138PARATA: ogni passaggio arrivato diventa un tiro del compagno PARATO, il resto lo fa il gioco */

@@ -4,12 +4,12 @@
    era in area, e la conclusione partiva da 29-30 u dalla linea di porta. Ora il terzo uomo attacca l'area gia' sul passaggio dell'eroe,
    restando in gioco (mai oltre il penultimo avversario ne' il pallone), e la seconda consegna e' un filtrante che lo trova in corsa.
    Distanza dalla porta: col tiro (assist_shot) quella del pallone al tiro, senza (incornata vicina) quella del punto d'incontro.
-   Verde: ogni scena giudicata conclude entro 21 u (almeno 2 scene). Rosso CPM_ROSSO=1 (__CPM_NO_G1894): almeno 2 scene oltre 25 u. ~5 minuti a braccio. */
+   Verde: ogni scena giudicata conclude entro 21 u (almeno 2 scene). Rosso CPM_ROSSO=1 (__CPM_NO_G1894 + __CPM_NO_G2138, che dal giro 2138 porta gia' un uomo in area su queste scene): almeno 2 scene oltre 25 u. ~5 minuti a braccio. */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const ROSSO = !!process.env.CPM_ROSSO, OUT = process.env.CPM_OUT || 'out/area-1894' + (ROSSO ? '-rosso' : ''), GLX = 48.6;
-const r = spawnSync(process.execPath, ['misura-1887.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_LISTA: process.env.CPM_LISTA || '28:1,29:0', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '9', CPM_ARRAY: '__CPM_G1892', CPM_FLAGS: ROSSO ? '__CPM_NO_G1894' : '' } });
+const r = spawnSync(process.execPath, ['misura-1887.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_LISTA: process.env.CPM_LISTA || '28:1,29:0', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '9', CPM_ARRAY: '__CPM_G1892', CPM_FLAGS: ROSSO ? '__CPM_NO_G1894,__CPM_NO_G2138' : '' } });
 if (r.status !== 0 || !fs.existsSync(OUT + '/array.json')) { console.log('❌ SONDA FALLITA'); process.exit(2); }
 const W = JSON.parse(fs.readFileSync(OUT + '/array.json', 'utf8')) || [];
 const per = {};

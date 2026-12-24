@@ -468,3 +468,9 @@ Agli autografi: (F) la fascia di maglione e felpa si strappava a punta sulla cuc
 ## Giro 2153 / PO-2380: puntini chiari sulle maniche della tuta
 
 `tuta-2091` era diventato rosso con le maniche lunghe del giro 2014: l'orlo della manica corta, sotto il tubo, e' una scheggia vista di taglio; la sfumatura dei bordi del motivo cresceva con l'inclinazione e le dava mezza riga bianca (puntini 175,166,167 su 68,4,18). Ora la sfumatura ha un tetto di otto volte il lato corto dell'impronta del punto, solo nel motivo della tuta. Rosso `__CPM_NO_G2153` dentro `tuta-2091` (salto dei bordi 0 mm, senza 0,277).
+
+Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' stati corretti dal giro 2050 (PO-2277, altro thread). Resta la sua correzione; del 2152 resta solo il guardiano `vesti-2152`, col rosso `__CPM_NO_G2050`.
+
+## Giro 2154 / PO-2381: il pugno al cielo spinge davvero
+
+`parata-838` era rosso dal giro 2021: tre compagni sul pullman con le mani ferme (0,023 contro la soglia 0,05), perche' la spinta era di 7 cm. Ora 18 cm sulla stessa strada, salita piu' svelta della discesa (`_CORSA2154` in src/11): 0,068. Rosso `__CPM_NO_G2154`. Guardiani `parata-838` e `pugno-2021`.

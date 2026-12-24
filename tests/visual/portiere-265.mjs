@@ -37,7 +37,7 @@ const srv = await startServer(), port = srv.address().port, b = await launchBrow
 
 async function tiro(sc, rosso) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-  await page.addInitScript(r => { window.__CPM_REC = true; window.__CPM_CINE = 1; if (r[0]) window.__CPM_NO_G265 = 1; if (r[1]) window.__CPM_PRESENT = 1; }, [rosso, !!process.env.CPM_PRESENT]);
+  await page.addInitScript(r => { window.__CPM_REC = true; window.__CPM_CINE = 1; if (r[0]) window.__CPM_NO_G265 = 1; if (r[1]) window.__CPM_PRESENT = 1; if (r[2]) window.__CPM_NO_G2031 = 1; }, [rosso, !!process.env.CPM_PRESENT, sc.p]); /* [giro 2031] SOLO nei rientri provocati, nei due bracci: la sonda manda il portiere a x 87 e il tetto d'uscita del 2031 non ce lo lascia arrivare; correva parallelo alla porta e la stessa frenata (1,8 u) contava come scarto di lato (1,18 u). Soglie invariate; nelle altre scene il 2031 resta acceso */
   try {
     await openMatch(page, port); await sleep(800);
     if (!await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), sc.gi)) { await page.close(); return { nonGiud: 'force fallito' }; }

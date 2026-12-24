@@ -79,7 +79,7 @@ const esiti = [];
     if (FOTO && !ROSSO) { await sleep(600); await page.screenshot({ path: 'out/g883/883-foto.jpg', quality: 82, type: 'jpeg' }); }
     await page.waitForFunction(() => !document.querySelector('[data-cpm=autografi883]'), null, { timeout: 25000 }).catch(() => {});
     const d = await page.evaluate(() => { const s = window.__CPM_AUT883; return s && s.tFine ? { durata: Math.round(s.tFine - s.t0), fine: s.fine } : null; });
-    E.durata = d; if (!d || d.fine !== 'tempo' || d.durata < 9000 || d.durata > 11000) E.guasti.push('F: chiusura ' + JSON.stringify(d));
+    E.durata = d; if (!d || d.fine !== 'tempo' || d.durata < 7500/* [giro 2051] 8,5 s, erano 10 */ || d.durata > 9500) E.guasti.push('F: chiusura ' + JSON.stringify(d));
     await sleep(2500); const ancora = await velo(page); if (ancora) E.guasti.push('F: seconda scena dopo la prima');
   }
   await attendiSalvataggio543(page, { motivo: 'autografi883 salvato (F)' });
