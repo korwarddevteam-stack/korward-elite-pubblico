@@ -3433,7 +3433,8 @@ const getThisWeekMatchday=()=>{
   //   senza roll come i rispettivi path live (simmetria live⟺sim per competizione).
   const simInjuryRoll=(p,seed,quota)=>{
     if(p.injured)return {};
-    const r=seededRng(((seed>>>0)||1));
+    const _sd1968=(p.seme1968&&!(typeof window!=='undefined'&&window.__CPM_NO_G1968))?((seed^hashStr("inf1968|"+(p.name||"")))>>>0):(seed>>>0);/* [giro 1968] seme col giocatore solo nelle carriere nuove (p.seme1968): prima due carriere nello stesso club si facevano male nelle stesse settimane */
+    const r=seededRng((_sd1968||1));
     const matchFat=clamp((p.fatigue||0)+12+Math.round(r()*10),0,100);
     const roll=r();
     const _fx24=((typeof window!=='undefined'&&window.__CPM_NO_STAFF24)?1:1-0.08*prepInfLv281(p))*fisico439(p).inf;/* [PO-439] la stagione fisica scelta *//* [7.989.0 F1] fisioterapista · [PO-281] ora preparatore atletico */
@@ -8458,8 +8459,8 @@ const getThisWeekMatchday=()=>{
     const _cl=player.club||{};
     return(
     <div style={{position:"fixed",inset:0,zIndex:9997,background:"#050810"}}>
-      <PresentationStage3D club={_cl} beat={_i} total={_n} seed={Math.abs(hashStr((_cl.id||"x")+"pres"+(player.season||1)))} youth={(player.proStatus||"u18")!=="pro"} avatarId={player.avatarId||0} heroNum={player.jerseyNum||0} gkIdx={[]} nomi={[..._bs.slice(2,_n-1).map(b=>b&&b.n),...((typeof window!=='undefined'&&window.__CPM_NO_G535)?[null]:[])/* [giro 535] niente piu' posto vuoto: rosso __CPM_NO_G535 */,player.name||"eroe"]/* [giro 225] chi sta in ogni posto della fila (stesse chiavi della targhetta): i chiamati nell'ordine dei battiti, poi il posto che nessun battito chiama, poi l'eroe */} senzaCorpi={!!(typeof window!=='undefined'&&window.__CPM_NO_PRES200)&&!(typeof window!=='undefined'&&window.__CPM_NO947)}/>{/* [7.999.124 PO-200] corpi CGTrader accesi; rosso __CPM_NO_PRES200 */}
-      <PresentazioneScena2D club={_cl} beat={_i} total={_n} seed={Math.abs(hashStr((_cl.id||"x")+"pres"+(player.season||1)))} youth={(player.proStatus||"u18")!=="pro"} avatarId={player.avatarId||0} heroNum={player.jerseyNum||0} gkIdx={_bs.map((b,k)=>(b&&b.gk)?k-2:-1).filter(k=>k>=0)} annunci={_bs.map((b,k)=>k===_n-1?{...b,eroe:true}:b)} heroChiave={player.name||"eroe"}/* il beat b inquadra il clone b-2 (0=stadio · 1=la squadra) *//>
+      <PresentationStage3D club={_cl} beat={_i} total={_n} seed={_semeVario1912(Math.abs(hashStr((_cl.id||"x")+"pres"+(player.season||1))))} youth={(player.proStatus||"u18")!=="pro"} avatarId={player.avatarId||0} heroNum={player.jerseyNum||0} gkIdx={[]} nomi={[..._bs.slice(2,_n-1).map(b=>b&&b.n),...((typeof window!=='undefined'&&window.__CPM_NO_G535)?[null]:[])/* [giro 535] niente piu' posto vuoto: rosso __CPM_NO_G535 */,player.name||"eroe"]/* [giro 225] chi sta in ogni posto della fila (stesse chiavi della targhetta): i chiamati nell'ordine dei battiti, poi il posto che nessun battito chiama, poi l'eroe */} senzaCorpi={!!(typeof window!=='undefined'&&window.__CPM_NO_PRES200)&&!(typeof window!=='undefined'&&window.__CPM_NO947)}/>{/* [7.999.124 PO-200] corpi CGTrader accesi; rosso __CPM_NO_PRES200 */}
+      <PresentazioneScena2D club={_cl} beat={_i} total={_n} seed={_semeVario1912(Math.abs(hashStr((_cl.id||"x")+"pres"+(player.season||1))))} youth={(player.proStatus||"u18")!=="pro"} avatarId={player.avatarId||0} heroNum={player.jerseyNum||0} gkIdx={_bs.map((b,k)=>(b&&b.gk)?k-2:-1).filter(k=>k>=0)} annunci={_bs.map((b,k)=>k===_n-1?{...b,eroe:true}:b)} heroChiave={player.name||"eroe"}/* il beat b inquadra il clone b-2 (0=stadio · 1=la squadra) *//>
       {!(typeof window!=='undefined'&&(window.__CPM_NO_G299||window.__CPM_NO_G172))&&<button data-cpm="audio-serata299" onClick={()=>setAudio299(true)} aria-label="Audio" title="Audio" style={{position:"absolute",top:"calc(env(safe-area-inset-top, 0px) + 6px)",right:8,zIndex:2,minWidth:44,minHeight:44,background:"none",border:"none",cursor:"pointer",fontSize:FS.body,color:"rgba(255,255,255,0.7)",lineHeight:1,fontFamily:"inherit"}}>{(()=>{let m=false;try{m=!!AudioMgr.getCfg().mute;}catch(_e){}return m?"🔇":"🔊";})()}</button>}{/* [giro 299 PO-567] stesso altoparlante della barra di partita (giro 172), stessa icona e stesso inchiostro */}
       {audio299&&<PannelloAudio172 onClose={()=>setAudio299(false)} nota="Le scelte valgono anche nelle Impostazioni" chiudi="Chiudi" etichetta="Audio"/>}
       <div style={{position:"absolute",left:0,right:0,top:"9%",display:"flex",justifyContent:"center",padding:"0 14px",pointerEvents:"none"}}>
@@ -8513,7 +8514,7 @@ const getThisWeekMatchday=()=>{
     /* [giro 518 PO-739] una scena per pagina (sceneRitiro518, src/16: pura, dal seme club+stagione) e il racconto in UNA schermata: la tela 3D
        cede altezza (fino a 96 px) invece di far scorrere la scheda, che non ha piu' un tetto. Rosso __CPM_NO_G518 = giro 489. */
     const _on518=_campo489&&(typeof _g518==='function')&&_g518();
-    const _sc518=_on518?sceneRitiro518(_bs.map(b=>b.scena==="foto"?"foto":b.scena==="tiri"?"tiri481":(b.k5||"amichevole")),Math.abs(hashStr(String((player.club&&player.club.id)||"x")+"|r518|"+(player.season||1))),plan.events):null;
+    const _sc518=_on518?sceneRitiro518(_bs.map(b=>b.scena==="foto"?"foto":b.scena==="tiri"?"tiri481":(b.k5||"amichevole")),_semeRitiro1911(player.club&&player.club.id,"r518",player.season||1),plan.events):null;/* [giro 1911] seme mescolato: prima le scene venivano nello stesso ordine 7 stagioni su 10 */
     try{if(_sc518&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&Array.isArray(window.__CPM_R518_FORZA))window.__CPM_R518_FORZA.forEach((x,k)=>{if(x&&_sc518[k]!=="foto"&&k<_sc518.length)_sc518[k]=x;});}catch(_e){}/* solo banco: scene forzate per pagina (il guardiano le prova tutte e dieci) */
     const _modoSt=_b.scena==="foto"?"foto":((_sc518&&_sc518[_i])||"vivo");
     return(
@@ -14620,6 +14621,11 @@ const getThisWeekMatchday=()=>{
         /* [7.999.49 parte A] un contratto gia' scaduto si dice scaduto: mai stagioni negative, mai «in scadenza» */
         var _c49=_contratto49(player);var isExpired49=!!(_c49&&_c49.scaduto);
         var isExpiringSoon=!isExpired49&&seasonLeft<=1;
+        /* [giro 1967 · PO-2194] in prestito il contratto si discute col club proprietario (openNegoModal lo rifiuta): l'avviso «Contratto in
+           scadenza e stipendio sotto il mercato · assegna Prepara rinnovo» chiedeva una cosa che il gioco non permette (MISURATO: prestito
+           con opzione firmato a gennaio, scheda Agente). Ora dice cosa succede a fine prestito. Rosso __CPM_NO_G1967. */
+        var _ln1967=(player.loan&&!(typeof window!=="undefined"&&window.__CPM_NO_G1967))?player.loan:null;
+        if(_ln1967){isExpiringSoon=false;isUnderpaid=false;}
         /* la base del rinnovo e' tetta a 1,25x la stima (openNegoModal): chi e' pagato sopra lo deve sapere */
         var _cap49=_ovrToWageWeekly133(player.ovr||65,player.club?.p||60)*1.25;var isOverpaid49=!isExpired49&&wage>_cap49;
         // Agent tasks
@@ -15095,6 +15101,11 @@ const getThisWeekMatchday=()=>{
                       <div style={{fontSize:FS.body,fontWeight:800,color:isExpired49||seasonLeft<=1?TH.txRed:TH.text}}>{isExpired49?"Contratto scaduto":seasonLeft===0?"Ultima stagione":seasonLeft+" stagion"+(seasonLeft===1?"e":"i")}</div>
                     </div>
                   </div>
+                  {_ln1967&&<div data-cpm="prestito1967" style={{padding:"6px 10px",borderRadius:RAD.xs,background:TH.bgPurple,border:"1px solid "+TH.bdPurple,fontSize:FS.caption,color:TH.txPurple,fontWeight:600}}>
+                    {(()=>{const _pc=artClub1426(_ln1967.parentClub?.n||"club madre","a"),_t=_ln1967.type||"prestito";const _ex=_ln1967.parentContract&&_ln1967.parentContract.expiresAtSeason;
+                      const _dopo=`torni ${_pc}${_ex?` col tuo contratto (fino a fine stagione ${_ex})`:""}`;
+                      return "🔁 Sei in prestito: il contratto si discute col club proprietario. A fine stagione "+(_t==="prestito con obbligo"?`resti se scatta l'obbligo di riscatto, altrimenti ${_dopo}.`:_t==="prestito con opzione"?`resti se il club ti riscatta, altrimenti ${_dopo}.`:_dopo+".");})()}
+                  </div>}
                   {(isExpired49||isExpiringSoon||isUnderpaid)&&(
                     <div style={{padding:"6px 10px",borderRadius:RAD.xs,background:isExpired49||isExpiringSoon?TH.bgRed:TH.bgAmber,border:"1px solid "+(isExpired49||isExpiringSoon?TH.bdRed:TH.bdAmber),fontSize:FS.caption,color:isExpired49||isExpiringSoon?TH.txRed:TH.txAmber,fontWeight:600}}>
                       {isExpired49?"⛔ Contratto scaduto: serve un nuovo accordo.":isExpiringSoon&&!isUnderpaid?"⚠️ Contratto in scadenza: assegna il compito «Prepara rinnovo».":isUnderpaid&&!isExpiringSoon?"💸 Sei sottopagato rispetto al mercato: il procuratore può aiutarti.":"⚠️ Contratto in scadenza e stipendio sotto il mercato."}

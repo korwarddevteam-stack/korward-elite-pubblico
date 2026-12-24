@@ -57,6 +57,10 @@ async function apri(player) {
 }
 
 /* nel browser: giudica una lega uscita da legaDopoTrasferimento212 contro le partite giocate da convocato */
+/* [giro 1969 · PO-2196] firma col tasto ACCETTA della scheda, come il giocatore: l'aggancio acceptOffer legge l'offerta del render in cui si e'
+   registrato e a stagione in corso puo' trovarla vuota (giro 1966). Se il tasto non compare entro 4 s, l'aggancio come prima. */
+const accetta1969 = async (pg) => { await pg.waitForFunction(() => { const az = document.querySelector('[data-cpm="offerta1247-azioni"]'); return !!(az && [...az.querySelectorAll('button')].some(x => /^\s*accetta/i.test(x.innerText))); }, null, { timeout: 4000 }).catch(() => {});
+  return pg.evaluate(() => { const az = document.querySelector('[data-cpm="offerta1247-azioni"]'); const b = az && [...az.querySelectorAll('button')].find(x => /^\s*accetta/i.test(x.innerText)); if (b) { b.click(); return true; } return window.__CPM_CAREER.acceptOffer(); }); };
 const GIUDICE = `(L,club,partite,base)=>{
   const id=club.id;const pass=(L.newCalendar||[]).filter(e=>e&&!e.type&&e.played&&e.result);
   const tot=pass.reduce((o,e)=>{const r=e.result;o.played++;o.gf+=r.homeScore|0;o.ga+=r.awayScore|0;if(r.won){o.wins++;o.pts+=3;}else if(r.drew){o.draws++;o.pts++;}else o.losses++;return o;},{played:0,wins:0,draws:0,losses:0,gf:0,ga:0,pts:0});
@@ -234,7 +238,7 @@ try {
       await P.waitForTimeout(400);
       await P.waitForFunction(() => !!document.querySelector('[data-cpm="offerta23"]'), null, { timeout: 10000 }).catch(() => {});
       await P.waitForTimeout(300);
-      const acc = await P.evaluate(() => window.__CPM_CAREER.acceptOffer());
+      const acc = await accetta1969(P);
       await P.waitForFunction(() => window.__CPM_CAREER.snapshot().proStatus === 'pro', null, { timeout: 15000 }).catch(() => {});
       ok(acc === true, `acceptOffer: ${JSON.stringify(acc)}`);
       const F = await P.evaluate(([giudice, partite]) => {
