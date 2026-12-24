@@ -5471,7 +5471,7 @@ function ThreeMatchView(props){
           const mx=new THREE.AnimationMixer(visual),idle=mx.clipAction(idleClip);idle.play();mx.setTime(index*.18);
           const flag=new THREE.Group(),pole=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.52,5),new THREE.MeshLambertMaterial({color:0x303845}));
           pole.position.y=.26;flag.add(pole);const cloth=new THREE.Mesh(new THREE.PlaneGeometry(.28,.18),new THREE.MeshBasicMaterial({color:0xffb020,side:THREE.DoubleSide}));cloth.position.set(.14,.43,0);flag.add(cloth);flag.position.set(index?-.34:.34,1.02,.05);root.add(flag);
-          marker.add(root);made.push({root,visualRoot:visual,mx,idle,proc:marker,_hyper:true,_hyperAssistant:true});
+          marker.add(root);made.push({root,visualRoot:visual,mx,idle,proc:marker,_hyper:true,_hyperAssistant:true,flag});
         });
         assistantRefGlbAvatars=made;
         try{window.__CPM_HYPER_ASSISTANTS={avatars:made.length,legacyVisible:0};}catch(_e){}
@@ -15194,8 +15194,20 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           refMesh.position.x+=_dx;refMesh.position.z+=_dz;
         }// arbitro in diagonale (di lato e dietro l'azione), mai in mezzo al gioco
         refMesh.rotation.y=_c9m?Math.atan2(_c9m.position.x-refMesh.position.x,_c9m.position.z-refMesh.position.z):Math.atan2(bx-refMesh.position.x,bz-refMesh.position.z);/* [7.999.9] col cartellino guarda il giocatore */
-        linRef1.position.x+=(bx*0.5-linRef1.position.x)*Math.min(aDt*0.9,1);
-        linRef2.position.x+=(bx*0.5-linRef2.position.x)*Math.min(aDt*0.9,1);}
+        /* [giro 1998 PO-2225, rosso __CPM_NO_G1998] IL FUORIGIOCO HA LA SUA BANDIERINA. Misurato (banco, esito «offside»): la pillola e la riga
+           dicevano «🚩 Fuorigioco! L'assistente alza la bandierina», ma nessun guardalinee si muoveva: tutti e due restavano a meta' della x del
+           pallone con la bandierina giu' lungo il fianco. Ora, nell'esito di fuorigioco, il guardalinee che la camera inquadra (a parita' il piu'
+           lontano, che non copre la scena) va sulla linea del fuorigioco (la x del pallone), si ferma e alza la bandierina sopra la testa. */
+        {const _on98=P.matchPhase==='hl_result'&&P.hlOutcomeKind==='offside'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1998);
+          if(!_on98)sr.current._lin1998=null;
+          else{let L=sr.current._lin1998;if(!L){const _sc=m=>{const q=m.position.clone();q.y=1.5;const d=q.distanceTo(camera.position);q.project(camera);return {m,d,ok:Math.abs(q.x)<=1&&Math.abs(q.y)<=1&&q.z<1};};
+              const A=_sc(linRef1),B=_sc(linRef2);const W=(A.ok!==B.ok)?(A.ok?A:B):(A.d>=B.d?A:B);if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))try{window.__CPM_LIN1998S={a:[A.ok,+A.d.toFixed(1),+linRef1.position.x.toFixed(1),+linRef1.position.z.toFixed(1)],b:[B.ok,+B.d.toFixed(1),+linRef2.position.x.toFixed(1),+linRef2.position.z.toFixed(1)],cam:[+camera.position.x.toFixed(1),+camera.position.z.toFixed(1)],scelto:W===A?1:2};}catch(_e){}L=sr.current._lin1998={m:W.m,t:0,tx:Math.max(-45,Math.min(45,(passTargetMesh?passTargetMesh.position.x:ball.position.x)))};}/* la linea e' dove sta chi riceve, fissata all'esito */
+            L.t+=aDt;}}
+        {const _L98=sr.current._lin1998;/* e negli highlight i guardalinee stanno all'altezza del gioco (x del pallone), non a meta' strada dal centro:
+           e' li' che un assistente vero tiene la linea, e il fuorigioco non lo costringe a una corsa di 20 u */
+        const _hx98=(String(P.matchPhase||'').indexOf('hl_')===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G1998))?Math.max(-45,Math.min(45,bx)):bx*0.5;
+        linRef1.position.x+=(((_L98&&_L98.m===linRef1)?_L98.tx:_hx98)-linRef1.position.x)*Math.min(aDt*((_L98&&_L98.m===linRef1)?2.4:0.9),1);
+        linRef2.position.x+=(((_L98&&_L98.m===linRef2)?_L98.tx:_hx98)-linRef2.position.x)*Math.min(aDt*((_L98&&_L98.m===linRef2)?2.4:0.9),1);}}
         // Sprint 3D-H3 MT-4: staff vivaci — idle sway arbitro, facing guardalinee, panchine reagiscono al gol
         {const _arbGlb=refMesh._glbDriven&&!(typeof window!=='undefined'&&window.__CPM_NO_G1501);/* [rossi treno grande 23/12, passi-1029 — giro 1501 / PO-1728, interruttore __CPM_NO_G1501] MISURATO (passi-partita-1029, fase di scelta): l'arbitro CH38 saliva e scendeva tutto intero di 6,5 cm una volta al secondo, piedi compresi (bacino 0,99-1,06, piedi 0,11-0,18): l'ondeggio procedurale di 7.x si copiava sul corpo vero, che ha gia' la sua clip di respiro. Col corpo vero niente sobbalzo ne' inclinazione */
         refMesh.rotation.z=_arbGlb?0:Math.sin(now*0.0040)*0.032;refMesh.position.y=_arbGlb?0:Math.abs(Math.sin(now*0.0032))*0.07;}
@@ -15205,6 +15217,22 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            partita vera, GLB acceso): i due guardalinee avevano spalle/anche 1,96 contro 2,34-2,43 dei giocatori, perche' la regola unica
            delle spalle non passava sul loro mixer. Ora passa dopo il mixer, come in panchina. Rosso __CPM_NO_GSPALLE. */
         if(assistantRefGlbAvatars)assistantRefGlbAvatars.forEach(av=>{if(av&&av.mx){av.mx.update(dt);if(!(typeof window!=='undefined'&&window.__CPM_NO_GSPALLE)){try{_spalle146(_ossa23(av.visualRoot||av.root));}catch(_e){}}}});
+        /* [giro 1998] braccio destro alzato (rampa 0,35 s) e bandierina nella sua mano; fuori dall'esito di fuorigioco torna al fianco */
+        if(assistantRefGlbAvatars)assistantRefGlbAvatars.forEach(av=>{if(!av||!av.flag)return;try{const L=sr.current._lin1998;const k=(L&&av.proc===L.m)?Math.min(1,L.t/0.35):0;const F=av.flag;
+          if(F._p0===undefined)F._p0=F.position.clone();
+          if(k<=0.01){F.position.copy(F._p0);F.rotation.set(0,0,0);return;}
+          const R=av.visualRoot||av.root;if(av._b98===undefined){const f=re=>_findBone904(R,re);const u=f(/^(upperarm_r|(mixamorig:?)?RightArm)$/i),l=f(/^(lowerarm_r|(mixamorig:?)?RightForeArm)$/i),h=f(/^(hand_r|(mixamorig:?)?RightHand)$/i);av._b98=(u&&l&&h)?{u,l,h}:null;}
+          const B=av._b98;if(!B)return;const v=sr.current._v98||(sr.current._v98={a:new THREE.Vector3(),b:new THREE.Vector3(),d:new THREE.Vector3(),t:new THREE.Vector3(),q:new THREE.Quaternion(),pw:new THREE.Quaternion()});
+          v.t.set(0,1,av.proc.position.z>0?-0.22:0.22).normalize();
+          const aim=(bone,child)=>{bone.updateMatrixWorld(true);bone.getWorldPosition(v.a);child.getWorldPosition(v.b);v.d.subVectors(v.b,v.a).normalize();
+            const dir=v.d.clone().lerp(v.t,k).normalize();v.q.setFromUnitVectors(v.d,dir);bone.parent.updateMatrixWorld(true);bone.parent.getWorldQuaternion(v.pw);
+            bone.quaternion.copy(v.pw.clone().invert().multiply(v.q).multiply(v.pw).multiply(bone.quaternion.clone()));bone.updateMatrixWorld(true);};
+          R.updateMatrixWorld(true);aim(B.u,B.l);aim(B.l,B.h);
+          B.h.getWorldPosition(v.a);v.a.y-=0.12;F.parent.updateMatrixWorld(true);F.parent.worldToLocal(v.a);F.position.lerpVectors(F._p0,v.a,k);F.rotation.set(0,0,Math.sin(now*0.012)*0.12*k);
+          if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_LIN1998=window.__CPM_LIN1998||{f:0});W.f++;F.updateMatrixWorld(true);F.getWorldPosition(v.b);const hd=_findBone904(R,/Head$/i);const hp=hd?hd.getWorldPosition(v.d):null;
+            W.sopraTesta=Math.max(W.sopraTesta==null?-9:W.sopraTesta,hp?+(v.b.y+0.43-hp.y).toFixed(2):-9);W.dxLinea=Math.min(W.dxLinea==null?99:W.dxLinea,+Math.abs(av.proc.position.x-L.tx).toFixed(2));W.vis=av.root.visible?1:0;
+            const q=v.b.clone();q.y+=0.43;q.project(camera);if(Math.abs(q.x)<=1&&Math.abs(q.y)<=1&&q.z<1)W.inQuadro=(W.inQuadro|0)+1;}catch(_e){}}
+        }catch(_e98){}});
         {const _gsB=goalBurstT>=0?(goalBurstHome?1:-1):0;/* [7.52.2 collaudo PO «a volte festeggiano i tifosi sbagliati»] la PANCHINA è taggata per lato-MESH (bx<0 = kit dell'eroe) ma esultava sul lato-TRIBUNA (goalBurstStadHome): in TRASFERTA il gol dell'eroe faceva saltare la panchina AVVERSARIA (e viceversa sul gol subìto). La panchina usa goalBurstHome (lato-mesh, come i giocatori); spalti/bandiere/sciarpe restano su goalBurstStadHome (sono TRIBUNE). */benchFigs.forEach((f,i)=>{f._ph+=dt*1.1;const _bBase=f._isCoach?0:0.72;const mine=_gsB===0?0:((f._home&&_gsB>0)||(!f._home&&_gsB<0)?1:-1);const _ex=mine>0?_goalExcite:0;f.position.y=_bBase+Math.sin(f._ph)*0.03+_ex*Math.abs(Math.sin(f._ph*2+i))*0.34;});}// 5.45.2: solo la panchina del marcatore esulta
         /* [7.904.0] PANCHINA CH38 — mixer (nessun altro punto del file aggiorna questi mixer: non sono in
            glbAvatars) + gesto d'esultanza. Direttiva PO «non devono volare»: i SEDUTI non lasciano MAI la
