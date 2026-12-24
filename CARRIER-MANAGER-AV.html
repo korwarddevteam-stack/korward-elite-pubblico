@@ -23087,9 +23087,16 @@ const _SUOLA1794=`void suola1794(inout vec3 d){vec3 c=vC1790;if(c.y>0.022)return
   b=mix(b,mix(s1790[1],vec3(0.5),0.18)*(1.0+45.0*clamp(-e.x+e.y,-0.008,0.008)),clamp(0.5+(0.0088-r)/px,0.0,1.0));b*=1.0-0.30*clamp(0.5+(0.0007-abs(r-0.0052))/px,0.0,1.0);}
  d=b;}
 `;
+/* [giro 2025 / PO-2252 «migliora tutti i dettagli 3D»] LACCI DRITTI E BORDO DELLA SUOLA PULITO. I lacci erano tagli a quota z costante su un collo del piede in salita di 30 gradi: a ogni spigolo del modello
+   la riga si spezzava a zigzag. Ora il taglio e' perpendicolare al collo del piede, uno spigolo non lo sposta piu'. I tacchetti e la loro ombra finivano anche sul bordo smussato (|n.y| 0,4-0,6 contro oltre 0,9
+   della suola vera): macchie nere sul fianco dello scarpino. Il bordo ora e' liscio e cinque tacchetti rientrano di 4-10 mm, dentro la parte piana di tutti e tre i corpi. Rosso __CPM_NO_G2025 */
+const _g2025=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2025);
+const _lacci2025=()=>_g2025()?_LACCI1842.replace('float r=(c.z+0.030)/0.0145,','float r=(c.z*0.866-c.y*0.5+0.0760)/0.0164,').replace('q=(r-i)*0.0145+','q=(r-i)*0.0164+'):_LACCI1842;
+const _suola2025=()=>_g2025()?[['if(abs(n.y)<0.40*length(n))return;vec2 p=vec2(abs(c.x)-0.135,c.z);','vec2 p=vec2(abs(c.x)-0.135,c.z);if(abs(n.y)<0.75*length(n)&&!(abs(p.x-0.009)<0.022&&abs(p.y+0.0395)<0.0375))return;'],
+ ['q[3]=vec2(-0.024,0.038);q[4]=vec2(0.036,0.042)','q[3]=vec2(-0.016,0.039);q[4]=vec2(0.032,0.042)'],['q[6]=vec2(0.040,0.006);q[7]=vec2(-0.016,-0.100)','q[6]=vec2(0.031,0.006);q[7]=vec2(-0.012,-0.100)'],['q[10]=vec2(0.021,-0.141)','q[10]=vec2(0.012,-0.136)']].reduce((s,[a,b])=>s.replace(a,b),_SUOLA1794):_SUOLA1794;
 function _iniettaScarpa1790(sh,t,lineare){sh.uniforms.s1790={value:t.map(h=>{const k=new THREE.Color(h);return lineare?k.convertSRGBToLinear():k;})};sh.uniforms.c1790={value:_g1842()?_COLLO1842:_COLLO1745};
   sh.vertexShader='varying vec3 vC1790;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvC1790=position;');
-  const su=!(typeof window!=='undefined'&&window.__CPM_NO_G1794);sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+(_g1842()?_SCARPA1842+_LACCI1842:_SCARPA1790)+(su?_SUOLA1794:'')).replace('#include <color_fragment>','#include <color_fragment>\nscarpa1790(diffuseColor.rgb);'+(_g1842()?'lacci1842(diffuseColor.rgb);':'')+(su?'suola1794(diffuseColor.rgb);':''));}
+  const su=!(typeof window!=='undefined'&&window.__CPM_NO_G1794);sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+(_g1842()?_SCARPA1842+_lacci2025():_SCARPA1790)+(su?_suola2025():'')).replace('#include <color_fragment>','#include <color_fragment>\nscarpa1790(diffuseColor.rgb);'+(_g1842()?'lacci1842(diffuseColor.rgb);':'')+(su?'suola1794(diffuseColor.rgb);':''));}
 function _scarpa1790(m,t){m.userData=Object.assign({},m.userData,{scarpa1790:t});const f=sh=>_iniettaScarpa1790(sh,t,!!(m.map&&m.map.encoding===THREE.sRGBEncoding));f._g1741=true;m.onBeforeCompile=f;m.customProgramCacheKey=()=>'scarpa1790';
   m.extensions=Object.assign({},m.extensions,{derivatives:true});m.needsUpdate=true;return m;}
 /* [giro 1791 / PO-2018 «migliora tutti i dettagli 3D»] SCARPINI DIVERSI. Tutti avevano lo stesso scarpino bianco. Il colore dipende solo dal numero di maglia: lo stesso giocatore ha gli stessi scarpini in partita,
