@@ -10,7 +10,7 @@
        la variante della testa 3D; pelle: colore del viso campionato sull'immagine della figurina contro il colore RESO (mediana dei
        pixel di pelle del viso nel fotogramma, a chiamato fermo davanti alla camera), distanza CIE76 <= DE_PELLE. Si stampa anche il colore
        di base del materiale (texture x tinta), senza soglia.
-   C · PIEDI: per ogni corpo e per tutta la scena la punta piu' bassa sta fra PIEDE_MIN e PIEDE_MAX dal prato; chi si sposta cammina:
+   C · PIEDI: per ogni corpo e per tutta la scena la suola (giro 1718; prima l'osso della punta) piu' bassa sta fra PIEDE_MIN e PIEDE_MAX dal prato; chi si sposta cammina:
        slittamento (spostamento del piede d'appoggio / spostamento del corpo) <= SLITTA_MAX.
    D · SALUTO: gomito, elevazione dell'omero, residuo fuori dalla cerniera del gomito, polso, mano dal piano mediano e dal busto, velocita'
        angolari di omero e avambraccio dentro i limiti dichiarati; la mano sta sopra la spalla per almeno SALUTO_S di scena.
@@ -98,12 +98,12 @@ const VAR = { neri: 'black', castani: 'brown', biondi: 'blond', rossi: 'auburn' 
 const serie = (p) => p.evaluate(async () => { const P = window.__CPM_PRES142, T = window.THREE, v = new T.Vector3(); const oss = P.men.map(m => { const B = {}; m.traverse(o => { if (o.isBone && /^(ball_[lr])$/.test(o.name)) B[o.name] = o; }); return B; });
   const S = []; const t0 = performance.now(); let fuori = false, visto = false;
   while (performance.now() - t0 < 150000) { await new Promise(r => requestAnimationFrame(r)); const i = P.pi144; if (i == null || i < 0) continue;
-    const men = P.men.map((m, k) => { m.updateMatrixWorld(true); const l = oss[k].ball_l.getWorldPosition(v).clone(), r = oss[k].ball_r.getWorldPosition(v).clone(); return { z: m.position.z, bl: l.y, br: r.y, zl: l.z, zr: r.z }; });
+    const men = P.men.map((m, k) => { m.updateMatrixWorld(true); const l = oss[k].ball_l.getWorldPosition(v).clone(), r = oss[k].ball_r.getWorldPosition(v).clone(); /* [giro 1718] su = la suola VERA piu' bassa (vertici della scarpa): rullando dal tallone la punta si alza col piede a terra */ const F = oss[k].suola || (oss[k].suola = typeof _suole1718 === 'function' && _suole1718(m, 20)); return { su: F ? Math.min(F(0), F(1)) : null, z: m.position.z, bl: l.y, br: r.y, zl: l.z, zr: r.z }; });
     S.push({ el: P.el, t: P.t144, w: P.w144 || 0, ts: P.ts240 || 0, i, men, br: P.braccio(i), mn: P.mani240 ? P.mani240(i) : null, or: P.orient256 ? P.orient256(i) : null }); const z = men[i].z; if (z > 6.5) visto = true; if (visto && z < 6.02 && (P.t144 || 0) > 3) { if (fuori) break; fuori = true; } if ((P.t144 || 0) > 14) break; }
   return S; });
 function giudicaSerie(S) { const o = { campioni: S.length }; if (S.length < 40) return { ...o, errore: 'campioni ' + S.length };
   const chi = S[S.length - 1].i, N = S[0].men.length; o.chiamato = chi; o.scena = +((S[S.length - 1].t || 0) - (S[0].t || 0)).toFixed(2);/* tempo di SCENA (t144: somma dei passi del tick, tetto 0,06 s), non orologio di parete: in headless i fotogrammi sono lenti */
-  o.piedi = []; for (let k = 0; k < N; k++) { const a = S.map(s => Math.min(s.men[k].bl, s.men[k].br)); o.piedi.push([+Math.min(...a).toFixed(3), +Math.max(...a).toFixed(3)]); }
+  o.piedi = []; for (let k = 0; k < N; k++) { const a = S.map(s => s.men[k].su != null ? s.men[k].su : Math.min(s.men[k].bl, s.men[k].br)); o.piedi.push([+Math.min(...a).toFixed(3), +Math.max(...a).toFixed(3)]); }
   let corpo = 0, piede = 0, zmax = 0; for (let k = 1; k < S.length; k++) { const a = S[k - 1].men[chi], c = S[k].men[chi], dz = Math.abs(c.z - a.z); zmax = Math.max(zmax, c.z); if (dz < 1e-4) continue;
     const sin = (a.bl + c.bl) <= (a.br + c.br); corpo += dz; piede += Math.abs(sin ? c.zl - a.zl : c.zr - a.zr); }
   o.percorso = +corpo.toFixed(2); o.slitta = corpo > 0 ? +(piede / corpo).toFixed(3) : null; o.avanti = +(zmax - 6).toFixed(2); o.inFila = +Math.abs(S[S.length - 1].men[chi].z - 6).toFixed(3);
@@ -198,7 +198,7 @@ function difetti(R, verde, soloD) { const d = [], T = R.tel || {}, add = x => d.
     if (VAR[c.capelliFig] !== c.capelli3d) add(`B: ${c.nome.replace(/\s+/g, ' ').trim()} capelli della figurina «${c.capelliFig}» ma testa 3D «${c.capelli3d}»`);
     if (c.dEreso == null) add(`B: non giudicato — colore reso di ${c.nome.replace(/\s+/g, ' ').trim()}`); else if (!(c.dEreso <= DE_PELLE)) add(`B: ${c.nome.replace(/\s+/g, ' ').trim()} viso reso nel 3D ${c.reso} contro viso della figurina ${c.viso}: distanza ${c.dEreso} > ${DE_PELLE}`); });
   const S = T.serie; if (!S || S.errore || !S.braccio) add('C/D: non giudicato — ' + JSON.stringify(S || null).slice(0, 160)); else {
-    S.piedi.forEach((q, k) => { if (!(q[0] >= PIEDE_MIN && q[1] <= PIEDE_MAX)) add(`C: corpo #${k} punta piu' bassa fra ${q[0]} e ${q[1]} (limiti ${PIEDE_MIN}…${PIEDE_MAX})`); });
+    S.piedi.forEach((q, k) => { if (!(q[0] >= PIEDE_MIN && q[1] <= PIEDE_MAX)) add(`C: corpo #${k} suola piu' bassa fra ${q[0]} e ${q[1]} (limiti ${PIEDE_MIN}…${PIEDE_MAX})`); });
     if (!(S.percorso >= 1.5 && S.avanti >= 0.8)) add(`C: non giudicato (percorso ${S.percorso}, passo avanti ${S.avanti})`); else if (!(S.slitta <= SLITTA_MAX)) add(`C: scivola — piede d'appoggio/corpo ${S.slitta} > ${SLITTA_MAX}`);
     if (!(S.inFila <= 0.05)) add(`C: non torna in fila (${S.inFila})`);
     const B = S.braccio, K = T.clip, Q = S.due;
