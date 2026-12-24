@@ -11,7 +11,7 @@ const sotto = (w) => { const P = w.podio; if (!P) return 0; const dx = w.hero.x 
   return (lx < 3.2 && lz < 1.4) ? 1.05 : ((lx < 3.7 && lz < 1.9) ? 0.28 : 0); };
 async function braccio(rosso) {
   const p = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(p);
-  await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; if (r) window.__CPM_NO_PALCO191 = 1; }, rosso);
+  await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; if (r) { window.__CPM_NO_PALCO191 = 1; window.__CPM_NO_G1711 = 1;/* [giro 1711] con lo stacco l'eroe non attraversa piu' il bordo: il difetto si vede solo nella salita di allora */ } }, rosso);
   await openMatch(p, port, { skipLoadAll: true, name: 'Palco191' });
   await p.waitForFunction(() => window.__CPM_GLB_READY, null, { timeout: 60000 }).catch(() => {}); await sleep(1500);
   await p.evaluate(() => { window.__CPM_CER476 = []; window.__CPM_FORCE_CEREMONY({ name: 'CAMPIONI PREMIER DIVISION', kind: 'league' }); });
