@@ -1562,6 +1562,8 @@ function PopScelta919({com,onScegli,player,coachName,avvNome,secondi}){
     }catch(_e){}
     return <Figurina tipo="giocatore" chiave={(player&&player.name)||"eroe"} larg={41}/>;
   })();
+  /* [giro 1647 · PO-1874] a 360x640 col testo grande del gioco la scheda del mister a 34' (tre scelte con premio e rischio) era alta 674 px: la terza scelta usciva dal bordo e il velo andava fatto scorrere mentre il tempo scorre. Sotto 700 px d'altezza frase e scelte si stringono (testo della frase FS.body, spazi minori, premio e rischio a tutta larghezza sotto il numero). Rosso __CPM_NO_G1647 */
+  const _c1647=typeof window!=="undefined"&&!window.__CPM_NO_G1647&&(window.innerHeight||900)<700;
   if(_g578())return(
     /* [giro 578 · scelta di Antonio 04/12 20:45 «Al centro, solo ripulita»] la scheda resta AL CENTRO col velo di prima; cambia solo
        la grafica dentro (fumetto, minuto in pillola, tempo sul bordo alto, premio e rischio in colonna). La prima stesura la metteva in
@@ -1589,15 +1591,15 @@ function PopScelta919({com,onScegli,player,coachName,avvNome,secondi}){
             {nome&&<div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:"#f1f5f9",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",marginTop:2}}>{nome}</div>}
           </div>
         </div>
-        <div data-cpm="frase578" style={{margin:"0 "+SP.lg+"px",padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,
-          background:"rgba(255,255,255,0.06)",borderLeft:"3px solid "+F.col,fontSize:FS.bodyLg,lineHeight:1.4,color:"#e8eef7",fontWeight:FW.medium}}>
+        <div data-cpm="frase578" style={{margin:"0 "+(_c1647?SP.md:SP.lg)+"px",padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,
+          background:"rgba(255,255,255,0.06)",borderLeft:"3px solid "+F.col,fontSize:_c1647?FS.body:FS.bodyLg,lineHeight:_c1647?1.32:1.4,color:"#e8eef7",fontWeight:FW.medium}}>
           <EmoText>{_testo919(com.text)}</EmoText>
         </div>
         {/* cosa puoi fare */}
-        <div style={{display:"flex",flexDirection:"column",gap:SP.sm,padding:SP.md+"px "+SP.lg+"px "+SP.lg+"px"}}>
+        <div style={{display:"flex",flexDirection:"column",gap:_c1647?SP.xs:SP.sm,padding:_c1647?(SP.sm+"px "+SP.md+"px "+SP.sm+"px"):(SP.md+"px "+SP.lg+"px "+SP.lg+"px")}}>
           {com.sc.map((o,oi)=>(
             <button key={oi} disabled={!armato} onClick={()=>{if(armato)onScegli(oi,false);}}
-              style={{width:"100%",minHeight:46,padding:SP.sm+2+"px "+SP.md+"px",borderRadius:RAD.md,textAlign:"left",cursor:"pointer",
+              style={{width:"100%",minHeight:46,padding:(_c1647?SP.xs+2:SP.sm+2)+"px "+SP.md+"px",borderRadius:RAD.md,textAlign:"left",cursor:"pointer",
                 border:"1px solid "+(armato?"rgba(148,163,184,0.34)":"rgba(148,163,184,0.16)"),
                 background:armato?"linear-gradient(180deg,rgba(255,255,255,0.10),rgba(255,255,255,0.04))":"rgba(255,255,255,0.03)",
                 color:armato?"#f8fafc":"rgba(226,232,240,0.45)",fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,
@@ -1606,7 +1608,7 @@ function PopScelta919({com,onScegli,player,coachName,avvNome,secondi}){
               <span data-cpm="num578" style={{width:22,height:22,borderRadius:RAD.pill,background:armato?F.col:"rgba(148,163,184,0.25)",color:"#0b1220",
                 fontSize:FS.caption,fontWeight:FW.black,display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1}}>{oi+1}</span>
               <span style={{fontSize:FS.bodyLg,paddingTop:1}}>{o.et}</span>
-              {(o.premio||o.rischio)&&_on1301&&<div data-cpm="rp259" style={{gridColumn:2,marginTop:SP.xs,fontSize:FS.caption,fontWeight:FW.medium,lineHeight:1.35,
+              {(o.premio||o.rischio)&&_on1301&&<div data-cpm="rp259" style={{gridColumn:_c1647?"1 / -1":2,marginTop:SP.xs,fontSize:FS.caption,fontWeight:FW.medium,lineHeight:1.35,
                 color:armato?"#cbd5e1":"rgba(203,213,225,0.45)",display:"flex",flexDirection:"column",gap:2}}>{/* [giro 1301] l'etichetta apre la riga e il testo le scorre accanto: tutta la larghezza al testo, la scheda sta a schermo */}
                 {o.premio&&<div><span style={{color:armato?"#86efac":"inherit",fontWeight:FW.bold}}>{"▲ Premio"}</span>{" "}{o.premio}</div>}
                 {o.rischio&&<div><span style={{color:armato?"#fca5a5":"inherit",fontWeight:FW.bold}}>{"▼ Rischio"}</span>{" "}{o.rischio}</div>}
@@ -3188,6 +3190,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
        seq=seq.slice(0,cut);}
       const r2=seededRng((seed^0x9e3779b9)>>>0);
       seq.forEach(k=>{k.dir=[-1,0,1][Math.floor(r2()*3)];k.high=r2()<0.38;k.wide=!k.scored&&r2()<0.30;});
+      /* [giro 1768 PO-1995, rosso __CPM_NO_G1768] mai tre rigori di fila dallo stesso lato (misurato: cinque su cinque a destra); il tiro fuori centrale e' un tiro alto. Solo la mira: esiti e sorteggio invariati */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G1768))seq.forEach((k,i)=>{if(i>1&&k.dir===seq[i-1].dir&&k.dir===seq[i-2].dir)k.dir=[-1,0,1].filter(d=>d!==k.dir)[hashStr('lato1768|'+seed+'|'+i)%2];if(k.wide&&!k.dir)k.high=true;});
       /* nomi VERI: i tuoi dal roster (l'eroe calcia l'ULTIMO della tua serie — suspense), i loro dal roster
          avversario (generateTeamRoster funziona anche sulle nazionali: pesca i nomi dalla nat del club) */
       const _rosH=(typeof generateTeamRoster==="function")?generateTeamRoster(player.club||{id:"x",nat:"🇮🇹"},player.season||1):null;
@@ -3224,7 +3228,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       }else
       seq.forEach(k=>{if(k.side==="H"){k.hero=(_hIx416>=0?hIx===_hIx416:hIx===_hLast)&&!_heroOut178;k.kicker=k.hero?(player.name||"Tu"):(_nH416[hi++]||("Compagno "+(hi+1)));hIx++;}else{k.kicker=_nA[ai++]||("Avversario "+(ai+1));}});
       if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO416K=seq.filter(k=>k.side==="H").map(k=>k.hero?"*EROE*":k.kicker);
-      if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO1562=seq.map(k=>({s:k.side,n:k.kicker,h:!!k.hero}));/* [giro 1562] testimone: tutta la serie con i nomi */
+      if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))window.__CPM_SO1562=seq.map(k=>({s:k.side,n:k.kicker,h:!!k.hero,d:k.dir,e:k.scored?'goal':k.wide?'wide':'saved'}));/* [giro 1562] testimone: tutta la serie con i nomi */
       soDoneRef.current=false;
       setSoState({seq,won,step:-2,hs:0,as:0,cur:null,done:false});
       setSoFx(null);
@@ -14032,7 +14036,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                     const _on1303=!(typeof window!=='undefined'&&window.__CPM_NO_G1303);const _lb=String(o.label||"");const _ic=String(o.icon||"");
                     return{rk:o.id,icon:o.icon,txt:(_on1303&&_ic&&_lb.startsWith(_ic+" "))?_lb.slice(_ic.length+1):o.label,attr:o.desc,desc1303:_on1303,go:()=>handleSetPiece(o)};}):filterSitActions(curSit.actions||[],pPos.x,curSit).map((a,_oi,_arr)=>{const _sp=_split901(intentLabelDedup(a.label,_oi,_arr));const _cat=_CAT901[a.stat]||String(a.stat||"").toUpperCase();const _sv=Math.round((player.stats&&player.stats[a.stat])||60);const _pi381=(()=>{try{const p=piano381Ref.current;return !!(p&&prova381(p,_arr)&&inLinea381(p,a.label));}catch(_e){return false;}})();const _st392=!!(_sg392r&&_sg392r.label===a.label);return{rk:_oi,icon:_sp.icon,txt:_sp.txt,attr:(_st392?"🔎 Dallo studio · ":"")+(_pi381?"📋 Piano del mister · ":"")+`${_cat} · ${_sv}`,piano381:_pi381,studio392:_st392,hint:rischioVantaggio389(a,_arr),go:()=>handleAction(a)};});/* [PO-381] la giocata del piano si riconosce dall'etichetta */
                   return(
-                  <div data-cpm="scelte" style={{position:"absolute",left:0,right:0,bottom:0,zIndex:16,maxHeight:(_rows901.some(r=>r.desc1303)&&_rows901.length<=4)?"max(44vh, 400px, calc(100% - 12px))":(_b1437?"min(480px, 76vh)":(_rows901.some(r=>r.desc1303)&&_rows901.length<=4)?"max(44vh, 400px, calc(100% - 12px))":(_g197?"max(44vh, 400px)":"44vh")),/* [giro 1303] piazzato con descrizioni intere: la scheda prende l'altezza che serve (fino a tutta la scena) invece di far scorrere le scelte *//* [giro 1303] piazzato con descrizioni intere: la scheda prende l'altezza che serve (fino a tutta la scena) invece di far scorrere le scelte *//* [giro 197] sui telefoni bassi il 44vh (282 px a 640) non conteneva titolo + tre scelte: la scheda prende altezza alla scena fino a 400 px; da 909 px di altezza in su resta il 44vh di prima */boxSizing:"border-box",overflow:"hidden",borderRadius:"16px 16px 0 0",background:"rgba(13,15,20,0.97)",borderTop:"1px solid rgba(255,255,255,0.06)",boxShadow:"0 -10px 28px rgba(0,0,0,0.5)",padding:"8px 14px 10px",display:"flex",flexDirection:"column",gap:6}}>
+                  <div data-cpm="scelte" style={{position:"absolute",left:0,right:0,bottom:0,zIndex:16,maxHeight:(_rows901.some(r=>r.desc1303)&&_rows901.length<=4)?"max(44vh, 400px, calc(100% - 12px))":(_b1437?((typeof window!=="undefined"&&window.__CPM_NO_G1646)?"min(480px, 76vh)":"min(560px, 88vh)"):(_rows901.some(r=>r.desc1303)&&_rows901.length<=4)?"max(44vh, 400px, calc(100% - 12px))":(_g197?"max(44vh, 400px)":"44vh")),/* [giro 1646 · PO-1873] a 360x640 col testo grande del gioco (+30%) la prima giocata della prima partita ha titolo e sottotitolo su due righe e due scelte su due righe: con il tetto di 480 px la terza finiva a 690 px su 640. Il tetto sale a 560 px / 88vh (la scheda resta alta quanto il contenuto, il tabellone resta a vista). Rosso __CPM_NO_G1646 *//* [giro 1303] piazzato con descrizioni intere: la scheda prende l'altezza che serve (fino a tutta la scena) invece di far scorrere le scelte *//* [giro 1303] piazzato con descrizioni intere: la scheda prende l'altezza che serve (fino a tutta la scena) invece di far scorrere le scelte *//* [giro 197] sui telefoni bassi il 44vh (282 px a 640) non conteneva titolo + tre scelte: la scheda prende altezza alla scena fino a 400 px; da 909 px di altezza in su resta il 44vh di prima */boxSizing:"border-box",overflow:"hidden",borderRadius:"16px 16px 0 0",background:"rgba(13,15,20,0.97)",borderTop:"1px solid rgba(255,255,255,0.06)",boxShadow:"0 -10px 28px rgba(0,0,0,0.5)",padding:"8px 14px 10px",display:"flex",flexDirection:"column",gap:6}}>
                     {/* [PO-302 tappa 3 · V2Highlight] l'occhiello «La tua giocata» in oro prende il posto della maniglia (stessa riga, +4 px) */}
                     <div data-cpm="occhiello-hl-v2" style={{fontSize:FS.caption,fontWeight:700,letterSpacing:"0.16em",textTransform:"uppercase",color:TINTE.oro,lineHeight:1.2,flexShrink:0}}>La tua giocata</div>
                     {/* [7.902.0 — C3 v2, nota PO 15/09: «la scheda non regge le situazioni con molte opzioni» — misurato: 7 opzioni schiacciate a 34 px] header e riga di stato SEMPRE alla loro dimensione (flexShrink:0): a schiacciarsi, se qualcosa deve, e' la lista sotto, mai queste due righe. */}

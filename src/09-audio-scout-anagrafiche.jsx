@@ -1807,6 +1807,11 @@ function spogliatoio871(p){try{
   return{cl:p.club.id/* [giro 878] il club dello scontro: a gennaio la cessione vale solo li' */,a:S[0].nome,ra:S[0].ruolo,ya:S[0].anni,b:S[1].nome,rb:S[1].ruolo,yb:S[1].anni,tema:temi[h%temi.length]};}catch(_e){return null;}}
 /* chi esce sconfitto dallo scontro (per il pezzo 2: a gennaio puo' chiedere la cessione). Deriva SOLO da dati salvati (d + scelte):
    hai preso posizione E hai parlato davanti a tutti → vince chi hai sostenuto; altrimenti il mister decide per anzianita' (vince a). */
+/* [giro 1833 · PO-2060] «non ti saluta più come prima» detto di un compagno col quale il legame e' alto. Misurato (FC Dorset S3):
+   W9 «Hai scelto Conor Pearce e Conor Pearce ha vinto. Peter Campbell non ti saluta più come prima», W10 «Legame 75% con Peter Campbell».
+   Il legame vero (teammates[].bond) decide la frase: da 60 in su il perdente con te non ce l'ha. Nessun numero cambia. Rosso __CPM_NO_G1833. */
+function amico1833(p,nome){try{if(typeof window!=="undefined"&&window.__CPM_NO_G1833)return false;
+  const t=(p&&p.teammates||[]).find(x=>x&&x.name===nome);return !!t&&(t.bond||0)>=60;}catch(_e){return false;}}
 function perdente871(d,ch){try{if(!d||!ch||ch.length<3)return null;const side=ch[0]==="a"||ch[0]==="b"?ch[0]:null;
   const vince=(side&&ch[2]==="parlo")?side:"a";return vince==="a"?d.b:d.a;}catch(_e){return null;}}
 /* [giro 878 · PO-1004 «Lo spogliatoio diviso», pezzo 2] A GENNAIO IL SENATORE SCONFITTO CHIEDE LA CESSIONE E LASCIA IL CLUB.
