@@ -26,3 +26,11 @@ Non provato sul telefono.
 
 - `portiere-223` (gi17 «Tiro a giro» sul palo, portiere fermo): intermittente anche col 2031 spento (1 corsa su 2). `portiere-265`: rientri provocati non giudicati sul banco, gia' intermittente sulla base.
 - Unione con main 7.999.691: conflitto nell'arrivo del tuffo (giro 2001, la clip non salta) con la delusione del 2028. Tenuti tutti e due: la delusione rallenta la clip solo quando il raccordo del 2001 e' finito.
+
+## Confronto con la base (24/12 sera, richiesto prima dell'unione)
+Base = main 7.999.691 (478b4188), ramo = 0b3c87fe, un controllo alla volta.
+- `disappunto-1590`: identico nei due casi. Braccio verde a posto; braccio rosso con 2 fotogrammi di mani sulla mazza (attesi almeno 3): il guardiano non separa gia' sulla base.
+- `portiere-265`: rosso nei due casi (base 6 difetti su 7, ramo 3 su 7). «In corsa al calcio» sul palo c'e' anche sulla base (4,46-4,57 u/s; ramo 4,91-4,95).
+- Solo sul ramo: un rientro provocato a 1,18 u di lato (limite 1). La sonda manda il portiere a x 87, il tetto d'uscita del 2031 non ce lo lascia arrivare,
+  quindi corre parallelo alla porta e la stessa frenata (1,78 u; base 1,59-2,03) conta come scarto di lato. Nei soli rientri provocati la sonda
+  spegne ora il 2031 in tutti e due i bracci; soglie invariate: 7 rientri giudicati su 7, scarto massimo 0,77. Il codice di gioco non cambia.
