@@ -450,6 +450,25 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2215 | 24/12 | giro 1988: maxischermo con stemmi e colori | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1988.md |
 | PO-2216 | 24/12 | giro 1989: gol di compagni e avversari con la stessa linguetta | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1989.md |
 | PO-2222 | 24/12 | giro 1995: il compagno che segna non ripete il salto di vittoria | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1995.md |
+| PO-2291 | 24/12 | giro 2064: testi carriera | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2292 | 24/12 | giro 2065: «Scontro salvezza» nella card della prossima gara | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2324 | 24/12 | giro 2097: «1 trofeo» invece di «1 trofei» nel confronto bacheca | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2315 | 24/12 | giro 2088: colletto senza strappi scuri dietro la nuca | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2088 | 24/12 | giro 1861: punizioni crossate: se falliscono le respinge un difensore o vanno in angolo | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2089 | 24/12 | giro 1862: difensori fuori barriera ai lati sulle punizioni centrali | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2226 | 24/12 | giro 1999: stacco di 1 s sul guardalinee al fuorigioco | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2306 | 24/12 | giro 2079: tabellino a 5 voci + tutte le statistiche a un tocco | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2307 | 24/12 | giro 2080: secondo passo del dopo partita senza assist e possesso ripetuti | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2308 | 24/12 | giro 2081: rigori in orizzontale su una riga sola | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2310 | 24/12 | giro 2083: camera sul compagno senza corpi davanti | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2311 | 24/12 | giro 2084: camera tiene il pallone nel quadro fino in porta | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2175 | 24/12 | giro 1948: misura attesa da Gioca al primo pallone (solo rapporto) | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2118 | 24/12 | giro 1891: il compagno stoppa il pallone sul piede | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2266 | 24/12 | giro 2039: misura partita su schermi estremi (solo misura) | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2129 | 24/12 | giro 1902: abito per ogni ruolo | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2130 | 24/12 | giro 1903: platea viva | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2131 | 24/12 | giro 1904: bambini e tifosi diversi fra vicini | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
+| PO-2294 | 24/12 | giro 2067: statistiche di squadra dopo un riavvio a metà partita | giro (treno 24/12) | FATTO — su main con la 7.999.689 (24/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
