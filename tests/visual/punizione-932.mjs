@@ -97,7 +97,8 @@ function giudica(r, rosso) {
     if (kMax != null && kMax > 1.5) mot.push(`eroe dopo il calcio a ${kMax.toFixed(2)} u dal punto`);
     const fin = dopo[dopo.length - 1] || W[W.length - 1]; const bx = fin.ball[0], bz = Math.abs(fin.ball[2]);
     if (c.e === 'goal' && !(bx > 48.6 && bz <= 3.3)) mot.push(`gol non in rete ${JSON.stringify(fin.ball)}`);
-    if (c.e === 'saved' && !(bx < 48.4 && bz <= 3.3)) mot.push(`parata non davanti alla linea ${JSON.stringify(fin.ball)}`);
+    /* [giro 1628] la fascia dei pali si giudica all'arrivo sulle mani: poi la respinta esce di lato */
+    const arr = W.find(w => w.u >= 1.1 + w.fd) || fin; if (c.e === 'saved' && !(bx < 48.4 && arr.ball[0] < 48.4 && Math.abs(arr.ball[2]) <= 3.3)) mot.push(`parata non davanti alla linea ${JSON.stringify(arr.ball)} ${JSON.stringify(fin.ball)}`);
     if (c.e === 'wide' && !(bz > 3.6)) mot.push(`fuori non largo ${JSON.stringify(fin.ball)}`);
     if (c.e === 'blocked' && W.some(w => w.ball[0] > 40)) mot.push('barriera non colpita');
     if (!racconto) mot.push('nessun racconto «CALCIO DI PUNIZIONE»');
