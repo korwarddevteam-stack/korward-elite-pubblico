@@ -31245,7 +31245,23 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(ci<0){let bd=1e9;for(let k=0;k<ap.length;k++){const q=ap[k];if(!q||q.team!=='away'||q.gk)continue;const d=Math.hypot(q.x-hx,q.y-hy);if(d<bd){bd=d;ci=k;}}}
             const dd=(C&&C.tipo31==='difesa'&&C.dEroe31!=null&&isFinite(+C.dEroe31))?clamp(+C.dEroe31,1.8,3):2.2;
             S=sr.current._c31={k:P.hlSitKey,i:ci,d:dd};}
-          if(S.i<0)return null;return {i:S.i,x:clamp(hx+S.d,2,98),y:clamp(hy,3,97)};}catch(_e){return null;}})();
+          if(S.i<0)return null;
+          /* [giro 1594 PO-1821, rosso __CPM_NO_G1594] CHI PERDE IL PALLONE NON RESTA A GUARDARE. Misurato (banco gi31 «Chiusura» riuscita; partita
+             vera seme 130 notte h02 «Anticipa sul primo controllo» su Mitchell): il portatore della scena restava inchiodato sul suo punto (eroe + 2,2 u)
+             per tutto l'esito, fermo 6 s sul banco e circa 1,5 s nel gioco vero, mentre il pallone se ne andava. Ora, appena il pallone e' a piu' di
+             2,5 u da lui, si gira e lo rincorre (pressione di chi ha perso palla) per al massimo 6 u dal punto in cui l'ha perso, fermandosi 1,5 u prima
+             del pallone (3,6 u se il pallone e' al piede dell'eroe). Le probabilita' non cambiano: e' solo la sua corsa. */
+          if(isResult&&P.hlSuccess===true&&!(typeof window!=='undefined'&&window.__CPM_NO_G1594)){const _pp94=sr.current.players&&sr.current.players[S.i],_m94=_pp94&&_pp94.mesh;
+            if(_m94&&ball){if(!S.p94)S.p94={x:_m94.position.x,z:_m94.position.z,go:0};
+              const _bx94=ball.position.x-S.p94.x,_bz94=ball.position.z-S.p94.z,_bl94=Math.hypot(_bx94,_bz94);
+              if(!S.p94.go&&Math.hypot(ball.position.x-_m94.position.x,ball.position.z-_m94.position.z)>2.5)S.p94.go=1;
+              if(S.p94.go&&_bl94>0.01){const _st94=(hero&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<1.6)?3.6:1.5;/* col pallone al piede dell'eroe si ferma a 3,6 u: lo accompagna senza incollarsi (regola del giro 1494); sul compagno che riceve pressa fino a 1,5 u */const _r94=Math.max(0,Math.min(6,_bl94-_st94));const _tx94=S.p94.x+_bx94/_bl94*_r94,_tz94=S.p94.z+_bz94/_bl94*_r94;
+                let _ax94=_tx94,_az94=_tz94;/* la strada non passa dentro l'eroe: se l'eroe sta sulla linea della corsa (entro 1,4 u), si gira attorno a lui di 1,8 u dal lato in cui gia' si trova */
+                if(hero){const _sx=_tx94-_m94.position.x,_sz=_tz94-_m94.position.z,_sl=Math.hypot(_sx,_sz);if(_sl>0.5){const _ux=_sx/_sl,_uz=_sz/_sl,_hx=hero.position.x-_m94.position.x,_hz=hero.position.z-_m94.position.z,_pr=_hx*_ux+_hz*_uz,_pe=_hx*(-_uz)+_hz*_ux;
+                  if(_pr>0&&_pr<_sl&&Math.abs(_pe)<1.4){const _sg=_pe>=0?-1:1;_ax94=hero.position.x+(-_uz)*_sg*1.8;_az94=hero.position.z+_ux*_sg*1.8;}}}
+                if(typeof window!=='undefined'&&_CPM_TEST){try{window.__CPM_G1594={k:String(P.hlSitKey),i:S.i,r:+_r94.toFixed(2),corsa:+Math.hypot(_m94.position.x-S.p94.x,_m94.position.z-S.p94.z).toFixed(2)};}catch(_e94){}}
+                return {i:S.i,x:clamp(_ax94+50,2,98),y:clamp(_az94/0.68+50,3,97)};}}}
+          return {i:S.i,x:clamp(hx+S.d,2,98),y:clamp(hy,3,97)};}catch(_e){return null;}})();
         /* [giro 99 — IL COMPAGNO NOMINATO E' QUELLO CHE RICEVE. Rosso __CPM_NO_G99RIC] MISURATO (assist-nome-98, giro 98): il 3D serviva il
            ricevente del cast solo 5 volte su 12 — il ramo del passaggio lo usa solo se e' davanti alla palla ed entro 40u, e il nominato
            stava spesso dietro o lontano (slot di formazione). Ora nelle scene d'attacco il ricevente del cast ha un punto di ricezione
