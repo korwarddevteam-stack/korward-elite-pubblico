@@ -3164,11 +3164,18 @@ function _collo1740(g){const sc=_COL1740.sc;if(!g||!sc||!_g1740()||g.userData.so
   const Q=g.attributes.position,v=[];for(let i=0;i<Q.count;i++)v.push(sc(Q.getX(i),Q.getY(i),Q.getZ(i)));
   /* il collo rientra in piano verso il suo asse. Il vertice sepolto oltre 2 cm (spalle, petto: sul dettaglio 2 i triangoli scendono 8-10 cm) va sotto il vertice del collo piu' vicino, dentro la
      colonna, coi SUOI pesi: coi pesi della spalla, spostato, usciva dalla maglia appena il braccio si muoveva */
+  /* [giro 1795 PO-2022] IL COLLO FINIVA NEL VUOTO: rientrava di 28 mm e si fermava 2 cm sotto il colletto, e da poco sopra si vedevano l'orlo strappato del collo, la fodera e chiazze piu' chiare (la trama
+     del petto). Ora rientra di 10 mm, scende dritto 5,5 cm dentro la maglia e porta giu' il colore del bordo. Rosso __CPM_NO_G1795 */
+  const lungo=!(typeof window!=='undefined'&&window.__CPM_NO_G1795),UV=g.attributes.uv;
   const SI=g.attributes.skinIndex,SW=g.attributes.skinWeight,su=[];for(let i=0;i<Q.count;i++)if(v[i]<=0.02&&v[i]>-0.03)su.push(i);const X=new Float32Array(Q.count*3);for(let i=0;i<Q.count;i++){X[i*3]=Q.getX(i);X[i*3+1]=Q.getY(i);X[i*3+2]=Q.getZ(i);}
-  for(let i=0;i<Q.count;i++){if(!(v[i]>0.003))continue;let k=i;if(v[i]>0.02&&su.length){let b=1e9;for(const j of su){const d=(X[j*3]-X[i*3])**2+(X[j*3+1]-X[i*3+1])**2+(X[j*3+2]-X[i*3+2])**2;if(d<b){b=d;k=j;}}
+  /* la cima del petto e' un pezzo a parte con la sua trama (tinta unita, piu' chiara): dove spunta dal colletto prende il colore del collo accanto, dallo stesso lato della cucitura */
+  let lato=null;if(lungo&&UV&&g.index){const I=g.index;lato=new Float32Array(Q.count);for(let t=0;t<I.count;t+=3){const a=I.getX(t),b=I.getX(t+1),c=I.getX(t+2),m=X[a*3]+X[b*3]+X[c*3];lato[a]+=m;lato[b]+=m;lato[c]+=m;}
+    const don=[],pet=[];for(let i=0;i<Q.count;i++){if(!lato[i]||v[i]<-0.07||Math.hypot(X[i*3],X[i*3+2]-cz)>0.13)continue;const t=UV.getY(i);if(t<0.25)don.push(i);else if(t>0.75)pet.push(i);}
+    if(don.length>20)for(const i of pet){let b=1e9,k=-1;for(const j of don){if((lato[j]>0)!==(lato[i]>0))continue;const d=(X[j*3]-X[i*3])**2+(X[j*3+1]-X[i*3+1])**2+(X[j*3+2]-X[i*3+2])**2;if(d<b){b=d;k=j;}}if(k>=0){UV.setXY(i,UV.getX(k),UV.getY(k));}}}
+  for(let i=0;i<Q.count;i++){if(!(v[i]>0.003))continue;let k=i;if(v[i]>0.02&&su.length){let b=1e9;for(const j of su){if(lato&&lato[j]&&(lato[j]>0)!==(lato[i]>0))continue;const d=(X[j*3]-X[i*3])**2+(X[j*3+1]-X[i*3+1])**2+(X[j*3+2]-X[i*3+2])**2;if(d<b){b=d;k=j;}}
       if(SI&&SW){SI.setXYZW(i,SI.getX(k),SI.getY(k),SI.getZ(k),SI.getW(k));SW.setXYZW(i,SW.getX(k),SW.getY(k),SW.getZ(k),SW.getW(k));}}
-    const x=X[k*3],z=X[k*3+2]-cz,r=Math.hypot(x,z);if(r<0.03)continue;const t=Math.min(1,(v[i]-0.003)/0.017),q=1-Math.min(0.5,t*0.028/r);Q.setXYZ(i,x*q,k===i?X[i*3+1]:X[k*3+1]+v[k]-0.02,z*q+cz);}
-  if(SI&&SW){SI.needsUpdate=true;SW.needsUpdate=true;}Q.needsUpdate=true;return tolti;}
+    const x=X[k*3],z=X[k*3+2]-cz,r=Math.hypot(x,z);if(r<0.03)continue;const t=Math.min(1,(v[i]-0.003)/0.017),q=1-Math.min(0.5,t*(lungo?0.010:0.028)/r);Q.setXYZ(i,x*q,k===i?X[i*3+1]:X[k*3+1]+v[k]-(lungo?0.055:0.02),z*q+cz);if(lungo&&k!==i&&UV)UV.setXY(i,UV.getX(k),UV.getY(k));}
+  if(SI&&SW){SI.needsUpdate=true;SW.needsUpdate=true;}if(lungo&&UV)UV.needsUpdate=true;Q.needsUpdate=true;return tolti;}
 /* [giro 1742 PO-1969] LE CUCITURE DEL BUSTO SI CHIUDONO. La maglia e' in quattro pannelli coi vertici della cucitura diversi (sul dettaglio 2 un lato
    ha un bordo solo di 25 cm, l'altro due): in posa i due bordi si aprono di qualche millimetro. I vertici di faccia (entro 7 mm) prendono posto, pesi e luce
    comuni; quelli che cadono a meta' del bordo dell'altro pannello prendono posto e pesi di quel punto. Cosi' i due bordi si muovono insieme. */

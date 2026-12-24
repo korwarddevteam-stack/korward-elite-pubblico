@@ -1549,6 +1549,7 @@
     "scarpe-1791": "node scarpe-1791.mjs && FL=__CPM_NO_G1791 node scarpe-1791.mjs",
     "suola-1794": "node suola-1794.mjs",
     "orlo-1793": "node orlo-1793.mjs",
+    "collo-1795": "node collo-1795.mjs",
     "guanti-1792": "node guanti-1792.mjs && FL=__CPM_NO_G1792 node guanti-1792.mjs",
     "lod-testa-1749": "node lod-testa-1749.mjs && CPM_ROSSO=1 node lod-testa-1749.mjs",
     "pelle-1740": "node pelle-1740.mjs && FL=__CPM_NO_G1740 node pelle-1740.mjs",
