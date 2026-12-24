@@ -77,7 +77,7 @@ if (SCENE.includes('ritiro')) {
         if (n === 'HyperShirt' && ud.disegnati573 > 0) A.maglia++; else if (n === 'Material.001' && ud.vestiti573 > 0) { A.maniche++; if (m.userData && m.userData.pelle225) A.pelleMani++; } else if (/^HyperLeg/.test(n) && ud.vestiti573 > 0) { A.gambe++; const G = o.geometry, P = G && G.attributes.position; if (G && G.userData && G.userData.pantaloni581 > 0) A.larghi = (A.larghi || 0) + 1;
           if (P) { let sx = 0, sz = 0, k = 0; const ii = []; for (let i = 0; i < P.count; i++) { const y = P.getY(i); if (y > 0.12 && y < 0.20) { sx += P.getX(i); sz += P.getZ(i); k++; ii.push(i); } } if (k) { sx /= k; sz /= k; let rr = 0; ii.forEach(i => { rr += Math.hypot(P.getX(i) - sx, P.getZ(i) - sz); }); A.caviglia = Math.max(A.caviglia || 0, +(rr / k).toFixed(3)); } } }
         if (n === 'HyperShirt' && ud.disegnati573 > 0) A.campioni = ud.campioni581 || 1;
-        else if (n === 'HyperShorts' && m.customProgramCacheKey && /^vita573/.test(m.customProgramCacheKey())) A.vita++; if (m.map && typeof _MASC573 !== 'undefined' && _MASC573 && _MASC573.get(m.map)) A.maschera++; }); });
+        else if (n === 'HyperShorts' && m.customProgramCacheKey && /(^|\|)vita573/.test(m.customProgramCacheKey())) A.vita++; if (m.map && typeof _MASC573 !== 'undefined' && _MASC573 && _MASC573.get(m.map)) A.maschera++; }); });
       vis.updateMatrixWorld(true); const p = new THREE.Vector3(); vis.getWorldPosition(p); return { trovato: true, abito: A, pos: [p.x, p.y, p.z], ry: vis.rotation.y, fig: U.chi240 || null }; });
     let r = await leggi();
     if (FOTO && r && r.trovato) {
