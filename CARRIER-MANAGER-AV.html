@@ -91095,11 +91095,15 @@ const getThisWeekMatchday=()=>{
           const _g834=!(typeof window!=="undefined"&&window.__CPM_NO_G834);
           const _f834=(_g834&&!_naz35&&!_nz131&&oppPos>=0&&typeof forma239==="function")?(()=>{const f=forma239(st[oppPos]);return f?f.map(x=>({won:x==="W",drew:x==="D"})):null;})():null;
           const _h834=_g834&&(!!_f834||(!md._g131&&!_am133&&(player.matchHistory||[]).length>0));
-          const squadra=(t,pos)=>(<div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:6,minWidth:0}}>
-            <div style={{width:64,height:64,borderRadius:RAD.lg,background:TINTE.testo,display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"0 8px 20px rgba(0,0,0,0.25)"}}><TeamBadge team={t} size={46}/></div>
+          /* [giro 1936 · PO-2163] a 360x640 col testo grande la riga «Avvia Stagione / Simula» della prima settimana finiva per 58 px sotto la
+             striscia in basso: alla prima occhiata si vedeva mezzo tasto. Sugli schermi bassi (altezza <= 700) la card stringe margini, stemmi
+             e nomi quanto basta perche' il comando principale stia tutto a vista. Rosso __CPM_NO_G1936 = com'era. */
+          const _b1936=typeof window!=="undefined"&&!window.__CPM_NO_G1936&&(window.innerHeight||900)<=700;
+          const squadra=(t,pos)=>(<div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:_b1936?3:6,minWidth:0}}>
+            <div style={{width:_b1936?48:64,height:_b1936?48:64,borderRadius:RAD.lg,background:TINTE.testo,display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"0 8px 20px rgba(0,0,0,0.25)"}}><TeamBadge team={t} size={_b1936?34:46}/></div>
             {(()=>{const _tn=t.n||t.name||"";const _pl=Math.max(0,..._tn.split(/\s+/).map(w=>w.length));const _no=typeof window!=="undefined"&&!!window.__CPM_NO_G106A;
               /* [giro 106 A] «FC WOLVERHAMPTO / N»: overflowWrap anywhere spezzava la parola a 360 px. Va a capo solo fra parole; la parola piu' lunga decide il gradino (>=13 lettere 13 px, >=11 15 px) */
-              return <span data-cpm="squadra-nome106" style={{...fsTV(_no?FS.subhead:(_pl>=13?FS.body:_pl>=11?FS.bodyLg:FS.subhead),FW.bold),textTransform:"uppercase",letterSpacing:"0.04em",textAlign:"center",overflowWrap:_no?"anywhere":"normal",maxWidth:"100%"}}>{_tn}</span>;})()}
+              return <span data-cpm="squadra-nome106" style={{...fsTV(_no?FS.subhead:((_pl>=13||_b1936)?FS.body:_pl>=11?FS.bodyLg:FS.subhead),FW.bold),...(_b1936?{lineHeight:1.1}:{}),textTransform:"uppercase",letterSpacing:"0.04em",textAlign:"center",overflowWrap:_no?"anywhere":"normal",maxWidth:"100%"}}>{_tn}</span>;})()}
             {_g834?<div data-cpm="forma834" data-chi834={_io(t)?"mia":"avv"} style={{minHeight:_h834?18:0,display:"flex",alignItems:"center",justifyContent:"center"}}>{_io(t)?(!md._g131&&!_am133?<FormaV2 lista={player.matchHistory} vps/>:null):(_f834?<FormaV2 lista={_f834} vps/>:null)}</div>
             :(_io(t)&&!md._g131&&!_am133?<FormaV2 lista={player.matchHistory} vps/>:null)}{/* [giro 131] la forma e' quella del CLUB: sotto la Nazionale non va · [giro 834 · PO-727] l'avversario ha la sua (forma239 della classifica) in un posto di altezza fissa, cosi' le due «ª in classifica» stanno alla stessa altezza; rosso __CPM_NO_G834 */}
             {pos>=0&&<span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:_v(0.85)}}>{pos+1}ª in classifica</span>}
@@ -91117,7 +91121,7 @@ const getThisWeekMatchday=()=>{
             <div aria-hidden="true" style={{position:"absolute",left:"50%",top:0,bottom:0,width:2,marginLeft:-1,background:_v(0.10)}}/>
             <div aria-hidden="true" style={{position:"absolute",left:"50%",top:"50%",width:148,height:148,margin:"-74px 0 0 -74px",borderRadius:"50%",border:"2px solid "+_v(0.10)}}/></>
             :<div aria-hidden="true" data-cpm="accento456" style={{position:"absolute",left:0,right:0,top:0,height:4,background:_k456.accento}}/>}{/* [giro 456] niente strisce ne' linee sotto i testi: il club e' il filetto in testa */}
-            <div style={{position:"relative",padding:"16px 18px 18px",display:"flex",flexDirection:"column",gap:14}}>
+            <div data-cpm="prossima-corpo1936" style={{position:"relative",padding:_b1936?"12px 14px 12px":"16px 18px 18px",display:"flex",flexDirection:"column",gap:_b1936?9:14}}>
               {/* [giro 1540 · PO-1767] col testo al 200% la pillola «SETT. 30 · TRASFERTA» stringeva l'etichetta a una parola per riga e
                  «ANATOLICA» le finiva sotto; la card cresceva di 200 px e «Gioca» scivolava sotto la piega. Ora, quando non ci stanno
                  insieme, la pillola va a capo sotto l'etichetta. Col testo normale restano affiancate. Rosso __CPM_NO_G1540. */}
@@ -91130,7 +91134,7 @@ const getThisWeekMatchday=()=>{
                 return <div data-cpm="chiamata912-prossima" style={{fontSize:FS.small,fontWeight:FW.semibold,color:_ink,lineHeight:1.4}}>{_c.giocata?`🔝 Hai giocato con la prima squadra (${_c.club.n} ${_c.giocata.hs}-${_c.giocata.as} ${_c.giocata.opp}): questa giornata la Primavera la gioca senza di te.`:`📞 Questa settimana sei convocato in prima squadra: ${_c.club.n} - ${_c.opp.n}, parti dalla panchina. La Primavera gioca senza di te.`}</div>;})()}
               <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto minmax(0,1fr)",alignItems:"start"}}>
                 {squadra(home?me:opp,home?myPos:oppPos)}
-                <span style={{...fsTV(FS.display,FW.black),color:_v(0.6),padding:"18px 6px 0"}}>VS</span>
+                <span style={{...fsTV(FS.display,FW.black),color:_v(0.6),padding:_b1936?"10px 6px 0":"18px 6px 0"}}>VS</span>
                 {squadra(home?opp:me,home?oppPos:myPos)}
               </div>
               {_poi&&<div data-cpm="poi131" className="cpm-num" style={{textAlign:"center",fontSize:FS.small,fontWeight:FW.semibold,color:_v(0.85),marginTop:-6}}>{"Poi: "+(_poi.opponentName||"club")+" · sett. "+_poi.week+" · "+(_poi.isHome!==false?"casa":"trasferta")}</div>}
