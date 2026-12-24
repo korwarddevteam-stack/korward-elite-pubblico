@@ -10,7 +10,7 @@
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
 const SOLO = process.env.CPM_SOLO || '', SC = 'sconfitta,mister,capitano,ufficio';
 const corsa = (rosso) => { const f = `/tmp/spog1026-${rosso ? 'rosso' : 'verde'}-${process.pid}.json`;
-  execFileSync('node', ['misura-1026.mjs', SC], { cwd: new URL('.', import.meta.url).pathname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_JSON: f, CPM_FLAG: rosso ? '__CPM_NO_G1026,__CPM_NO_G1044' : '' } });
+  execFileSync('node', ['misura-1026.mjs', SC], { cwd: new URL('.', import.meta.url).pathname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_JSON: f, CPM_FLAG: rosso ? '__CPM_NO_G1026,__CPM_NO_G1044,__CPM_NO_G1822'/* [giro 1822] il mister applaude con un'altra clip: il difetto di prima si vede solo con quella vecchia */ : '' } });
   return JSON.parse(fs.readFileSync(f, 'utf8')); };
 const err = []; let max = (r) => Math.max(0, ...Object.values({ ...r.parla, ...r.seduti }).map(x => x.xz_cm));
 if (SOLO !== 'rosso') { const V = corsa(false);
