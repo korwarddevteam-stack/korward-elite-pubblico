@@ -11448,6 +11448,14 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
         // uscita dal campo: riusa il binario SOSTITUITO (l'eroe esce, la squadra chiude in 10)
         subbedOffRef.current=true;setSubbedOff(true);setOnBench(true);subOffMinRef.current=_ckC;subOffWhyRef.current="Espulso al "+_ckC+"'";}
     }
+    /* [giro 1699 PO-1926 — coordinatore 24/12: «Scena 168: il riquadro dice "Sei stato ammonito" ma l'arbitro non mostra il cartellino»]
+       MISURATO nel codice: la riga dell'esito del fallo si pescava da OUTCOME_TX.foul (3 varianti, 2 col cartellino) a caso sul seme,
+       mentre il cartellino vero lo decide il blocco qui sopra (_carta9: giallo ~29%, rosso ~3%, nessuno il resto; al banco mai). Quindi
+       2 volte su 3 la frase parlava di un'ammonizione che non c'era. Ora la riga segue il cartellino: giallo → ammonizione, rosso →
+       espulsione, nessuno → solo fallo e punizione. Tocca solo le righe di OUTCOME_TX.foul. Rosso __CPM_NO_G1699. */
+    let _txt1699=txt;try{if(!ok&&key==="foul"&&OUTCOME_TX.foul.indexOf(txt)>=0&&!(typeof window!=='undefined'&&window.__CPM_NO_G1699)){
+      const _P=_carta9==="yellow"?["🟡 Fallo! Sei stato ammonito.","😤 Cartellino giallo meritato — attento."]:_carta9==="red"?["🟥 Fallo! L'arbitro ti espelle."]:["⚠️ Fallo! Punizione per gli avversari.","😤 Intervento in ritardo: fischia l'arbitro.","⚠️ Fallo fischiato: palla agli avversari."];
+      _txt1699=_P[(((_seedOvl|0)%_P.length)+_P.length)%_P.length];if(typeof window!=='undefined')(window.__CPM_G1699=window.__CPM_G1699||[]).push({c:_carta9,t:_txt1699,prima:txt});}}catch(_e1699){}
     setEnergy(e=>clamp(e-action.nrg,0,100));
     if(action.rew==="goal")setMxStats(s=>({...s,shots:s.shots+1}));// [5.95.0 QW audit MP-3/MOT-6] la conclusione dell'eroe è un TIRO nelle statistiche (prima solo gli eventi BG incrementavano shots)
     // [7.111.0 collaudo PO «manca il riferimento del compagno che ha fatto/ricevuto l'assist»] la connessione si calcola
@@ -11621,7 +11629,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
        — fatica, pressione, qualita' — quindi una probe non puo' riprodurre a comando quello che il PO ha
        visto in partita. Senza, l'unica alternativa e' dedurre dal codice, cioe' indovinare. Test-only. */
     if((_SIT_TEST||_CPM_TEST)&&typeof window!=='undefined'&&window.__CPM_FORCE_KIND){key=window.__CPM_FORCE_KIND;_outKind=window.__CPM_FORCE_KIND;if(esitoPalo241(_outKind,action.label)!==_outKind){key=_outKind=esitoPalo241(_outKind,action.label);_wood=null;}/* [giro 241] il palo chiesto dal collaudo passa dalla stessa regola del gioco */}
-    setOutcome({text:txt,ok,actionLabel:action.label,outKey:key,mate298:_sp298,overlay:_ovl.text,overlayIcon:_ovl.icon,overlayTone:_ovl.tone,outKind:_outKind,woodwork:_wood,/* [7.217.0] palo o traversa: deciso qui, il 3D lo obbedisce invece di dedurlo per conto suo */revealMs:_rd92,defTraj:_defTraj,cause:(ok?(_posC84[0]&&_posC84[0][1]):(_negC84[0]&&_negC84[0][1]))||null});setChosenAct(action);// [5.84.0 UX-2b] · [7.136.0] overlayIcon
+    setOutcome({text:_txt1699,ok,actionLabel:action.label,outKey:key,mate298:_sp298,overlay:_ovl.text,overlayIcon:_ovl.icon,overlayTone:_ovl.tone,outKind:_outKind,woodwork:_wood,/* [7.217.0] palo o traversa: deciso qui, il 3D lo obbedisce invece di dedurlo per conto suo */revealMs:_rd92,defTraj:_defTraj,cause:(ok?(_posC84[0]&&_posC84[0][1]):(_negC84[0]&&_negC84[0][1]))||null});setChosenAct(action);// [5.84.0 UX-2b] · [7.136.0] overlayIcon
     // LMQP-1/3: registra l'esito risolto + i fatti cinematici DECISI A RUNTIME (deriveHL/hlBallState),
     //   così il check timeline valida gli invarianti CINE sulla decisione LIVE (testa⟹aerea, volée⟹aerea, set-piece⟹palla ferma).
     let _cine={};try{const _s=situationsRef.current[hlIdxRef.current];if(_s){const _h=(typeof deriveHL==="function"&&deriveHL(_s,action))||{};_cine={type:_h.type||null,variant:_h.variant||null,pattern:_h.pattern||null,ballState:(typeof hlBallState==="function"?hlBallState(_s):null)};}}catch(_e){}
