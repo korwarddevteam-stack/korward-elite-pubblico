@@ -29,3 +29,9 @@ meno: non si possono togliere).
 - Non crearli affatto: i procedurali di riserva guidano posizione e logica (rete di sicurezza del 5.46), gli altri servono
   nell'ingresso. Nessun guadagno sulla preparazione da qui.
 Voce chiusa senza modifiche.
+
+## Blocchi da 300-550 ms nelle conclusioni (partita intera del giro 1952): erano il banco
+Percorso vero, CPU x1, 4 highlight: buchi fra due fotogrammi oltre 150 ms dopo il fischio **5**, il più lungo **183 ms** (hl_move),
+gli altri 167 ms (hl_intro, hl_result), con 0 programmi compilati e trame piccole (4-6 caricamenti, ~0 MB). Sul banco senza scheda
+grafica un fotogramma degli highlight dura 67-83 ms: sono due fotogrammi, non blocchi. I 550/300 ms della partita del 1952 venivano dal
+percorso del banco (`apriPartita780`, corpi ancora in costruzione nel primo highlight). Nessuna correzione.
