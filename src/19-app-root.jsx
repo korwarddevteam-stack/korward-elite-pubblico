@@ -567,7 +567,7 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
       // [7.42.1 collaudo PO «il portiere deve TENTARE di pararlo senza riuscirci»]: tuffo sul LATO GIUSTO,
       //   disteso verso l'incrocio (y sale a ~0.62) ma CORTO — le dita sfiorano, la palla entra sopra la mano.
       if(el<8.8){gk.position.x=Math.sin(el*1.7)*0.5;gk.position.y=0;gk.rotation.z=0;}
-      else if(el<9.5){const p=(el-8.8)/0.7;gk.position.x=-p*2.0;gk.position.y=Math.sin(Math.min(p*1.15,1)*Math.PI)*0.62;gk.rotation.z=p*1.3;}
+      else if(el<9.5){const p=(el-8.8)/0.7;if(stG.gx0===undefined)stG.gx0=(typeof _g1718==='function'&&_g1718())?gk.position.x:0;/* [giro 1718] il tuffo parte da dove sta */gk.position.x=stG.gx0*(1-p)-p*2.0;gk.position.y=Math.sin(Math.min(p*1.15,1)*Math.PI)*0.62;gk.rotation.z=p*1.3;}
       // CH38: gli avatar seguono i procedurali (invisibili) — traslazione proc, arti dalle clip
       if(glbOk&&heroAv&&gkAv){
         heroAv.position.copy(hero.position);heroAv.rotation.y=hero.rotation.y;
@@ -577,7 +577,12 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
         if(el>=10.2&&stG.kicked&&!stG.kickBack){stG.kickBack=true;if(heroActs.kick&&heroActs.jog){heroActs.kick.fadeOut(0.32);heroActs.jog.reset().fadeIn(0.32).play();}}
         if(el>=11.75&&!stG.lifted&&heroActs.lift){stG.lifted=true;if(heroActs.jog)heroActs.jog.fadeOut(0.4);heroActs.lift.reset().fadeIn(0.38).play();}/* alzata braccia MORBIDA *//* [7.32.6] arrivo sotto la curva → braccia alzate */
         if(el>=8.75&&!stG.dived&&gkActs.dive){stG.dived=true;if(gkActs.idle)gkActs.idle.fadeOut(0.1);gkActs.dive.reset().fadeIn(0.06).play();}
-        if(heroActs.jog)heroActs.jog.timeScale=clamp(0.55+(stG.vNow||1)*0.55,0.6,1.7);/* [7.37.1 collaudo PO «movimenti da migliorare in fluidità»] cadenza del passo dalla VELOCITÀ REALE del path (anti foot-slide) */
+        /* [giro 1718 · PO-1945] PIEDI. MISURATO (piedi-1716 intro): il portiere traslava di lato a gambe ferme fino a 0,9 m/s con la suola 5 cm sotto il prato;
+           l'eroe correva a una cadenza stimata a occhio (piede a terra a 1-3 m/s) e affondava di 10 cm. La cadenza ora e' velocita' vera diviso strada
+           del piede nella clip; poi l'appoggio del giro 1718 (src/16). Rosso __CPM_NO_G1718. */
+        const _g17=typeof _g1718==='function'&&_g1718();if(_g17&&!stG.ap17){stG.ap17=1;stG.v17=heroActs.jog?_passoClip1718(heroAv,heroActs.jog.getClip()):0;stG.apE=_appoggio1718(heroAv,{terra:0.005,corsa:1});stG.apG=_appoggio1718(gkAv,{terra:0.005,soglia:0.11});if(_test115)window.__CPM_G1718I={v:stG.v17,e:!!stG.apE,g:!!stG.apG};}
+        if(stG.apE)stG.apE.disfa();if(stG.apG)stG.apG.disfa();
+        if(heroActs.jog)heroActs.jog.timeScale=_g17&&stG.v17>0.5?clamp((stG.vNow||0)/stG.v17,0.3,2.2):clamp(0.55+(stG.vNow||1)*0.55,0.6,1.7);/* [7.37.1 collaudo PO «movimenti da migliorare in fluidità»] cadenza del passo dalla VELOCITÀ REALE del path (anti foot-slide) */
         if(heroAv)heroAv.rotation.x=-0.05*Math.min(stG.vNow||0,2.4)*Math.min(1,run*1.4);/* [7.42.0] lean CONTINUO (il gate on/off a run>0.3 scattava = robotico) */
         const _mdt=Math.min(0.12,(Date.now()-(stG.lastT||Date.now()))/1000);stG.lastT=Date.now();/* [7.32.7] cap 0.05→0.12: a fps bassi le clip restavano in SLOW-MO rispetto al corpo (gliding) */
         mixers.forEach(m=>m.update(stRef.current.ferma427?0:_mdt*_rate115(_raw115)));/* [giro 427] col pannello audio aperto anche le clip stanno ferme *//* [giro 115 G184-10] le clip rallentano col corpo (niente piedi che scivolano) */
@@ -591,9 +596,11 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
           if(el<8.75){if(!stG.gB){stG.gB=[];gkAv.traverse(o=>{if(o.isBone&&/^ball_[lr]$/i.test(o.name||""))stG.gB.push(o);});}
             if(stG.gB.length){gkAv.updateMatrixWorld(true);const _v=new THREE.Vector3();let _lo=1e9;stG.gB.forEach(o=>{o.getWorldPosition(_v);if(_v.y<_lo)_lo=_v.y;});
               if(_lo>0&&_lo<1e8)gkAv.position.y-=Math.min(0.3,_lo);}}}}catch(_e){}
+        try{if(stG.apE){const q=stG.apE.quota();if(q<0||!(stG.vNow>0.6))heroAv.position.y-=q;stG.apE.posa(_dtI);}
+          if(stG.apG){const q=stG.apG.quota();if(q<0||el<8.75)gkAv.position.y-=q;if(el<8.75)stG.apG.posa(_dtI);}}catch(_e){}/* [giro 1718] */
         try{if(_test115){/* [giro 118 PO-325] testimone: piedi/scala/posizione del portiere e dell'attaccante, solo sotto ?cpmtest=1 */
           const _m=(av)=>{av.updateMatrixWorld(true);let lo=1e9,ft=1e9,hi=-1e9;const v=new THREE.Vector3();av.traverse(o=>{if(!o.isBone)return;o.getWorldPosition(v);if(v.y<lo)lo=v.y;if(v.y>hi)hi=v.y;if(/^ball_[lr]$/i.test(o.name||"")&&v.y<ft)ft=v.y;});return {lo:Math.round(lo*1000)/1000,ft:Math.round(ft*1000)/1000,hi:Math.round(hi*1000)/1000,x:Math.round(av.position.x*100)/100,y:Math.round(av.position.y*1000)/1000,z:Math.round(av.position.z*100)/100,sx:Math.round(av.scale.x*1000)/1000,sy:Math.round(av.scale.y*1000)/1000};};
-          const w=window.__CPM_INTRO118||(window.__CPM_INTRO118={});w.av={gk:gkAv,hero:heroAv};const L=(w.s=w.s||[]);if(L.length<4000)L.push({el:Math.round(el*100)/100,gk:_m(gkAv),hero:_m(heroAv),gkIdle:gkActs.idle?{w:Math.round(gkActs.idle.getEffectiveWeight()*100)/100,t:Math.round(gkActs.idle.time*100)/100}:null});}}catch(_e){}
+          const w=window.__CPM_INTRO118||(window.__CPM_INTRO118={});w.av={gk:gkAv,hero:heroAv};const L=(w.s=w.s||[]);if(L.length<4000)L.push({el:Math.round(el*100)/100,su:stG.apG?Math.round(stG.apG.quota()*1000)/1000:null,gk:_m(gkAv),hero:_m(heroAv),gkIdle:gkActs.idle?{w:Math.round(gkActs.idle.getEffectiveWeight()*100)/100,t:Math.round(gkActs.idle.time*100)/100}:null});}}catch(_e){}
         if(stG.lifted&&heroActs.lift){const _ap=heroActs.lift.getClip().duration*0.34;if(heroActs.lift.time>=_ap){heroActs.lift.time=_ap;heroActs.lift.paused=true;}}/* congela all'apice (due mani sopra la testa) */
       }
       /* [7.32.5 collaudo PO «la palla continua a perdersela per strada, rimane spesso dietro!»] fix
@@ -1723,7 +1730,7 @@ function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M)
     if(!(typeof window!=='undefined'&&window.__CPM_NO_G1416)){/* [giro 1416 · PO-1643] corpi di riserva a schermo (src/12 _ris1416) e modelli 3D dal telefono o dalla rete */
       const R=window.__CPM_RIS1416;r.push(R&&R.volte?('corpi di riserva a schermo: '+R.volte+' volte, '+R.s.toFixed(0)+' s · perché: '+Object.entries(R.mot).map(([k,v])=>k+' '+v.toFixed(0)+' s').join(', ')+' · dove: '+Object.entries(R.fasi).map(([k,v])=>k+' '+v.toFixed(0)+' s').join(', ')+' · chi: '+Object.keys(R.chi).slice(0,4).join(', ')):'corpi di riserva a schermo: mai');
       const G=M.glb1416;if(G)r.push('modelli 3D: '+G.tel+' dal telefono, '+G.rete+' dalla rete ('+(G.mb).toFixed(1)+' MB)'+(G.lenti?' · '+G.lenti+' file oltre 10 s':''));
-      if(window.__CPM_VIA1200)r.push('partita partita dopo 20 s di attesa coi modelli quasi pronti: '+window.__CPM_VIA1200+' volte');if(window.__CPM_GLLOST)r.push('contesto grafico perso: '+window.__CPM_GLLOST+' volte, ripristinato '+(window.__CPM_GLRESTORED|0));}
+      if(window.__CPM_VIA1200)r.push(t1665('partita avviata','partita partita')+' dopo 20 s di attesa coi modelli quasi pronti: '+window.__CPM_VIA1200+' volte');if(window.__CPM_GLLOST)r.push('contesto grafico perso: '+window.__CPM_GLLOST+' volte, ripristinato '+(window.__CPM_GLRESTORED|0));}
     if(M.comp1466){const P=Object.entries(M.comp1466);r.push(P.length?'compilazione grafica: '+P.map(([k,e])=>k+' '+e.p+' programmi in '+e.f+' fotogrammi, totale '+(e.tot/1000).toFixed(1)+' s, max '+Math.round(e.max)+' ms').join(' · '):'compilazione grafica: nessuna');}else if(!window.__CPM_NO_G1466)r.push('compilazione grafica: nessuna');
     if(M.pix1461){const P=Object.entries(M.pix1461);r.push(P.length?'letture di pixel: '+P.map(([k,e])=>k+' prima '+Math.round(e.prima)+' ms ('+e.dove+') · '+e.n+' volte, max '+Math.round(e.max)+' ms, totale '+(e.tot/1000).toFixed(1)+' s').join(' · '):'letture di pixel: nessuna');}
     (M.avvii||[]).forEach((a,i)=>r.push('avvio partita '+(i+1)+': attesa '+a.s.toFixed(1)+' s · dopo il tocco: '+pz(a.dp)+' · prima del tocco: '+pz(a.pr)));

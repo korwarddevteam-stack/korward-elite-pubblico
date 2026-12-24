@@ -12,13 +12,15 @@ import { PNG } from 'pngjs';
 import { startServer, launchBrowser, apriPartita780, sleep } from './lib/harness.mjs';
 const FLAG = (process.env.FL || '').split(',').filter(Boolean), ROSSO = FLAG.includes('__CPM_NO_G1585');
 const srv = await startServer(); const b = await launchBrowser();
-const prepara = p => p.addInitScript(f => { window.__CPM_GLB = true; window.__CPM_CER_HOLD = 1; const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv); const O = T.WebGLRenderer; const N = function (o) { const rr = new O(o); const r0 = rr.render.bind(rr); rr.render = (sc, cam) => { if (sc && sc.isScene && cam && cam.isPerspectiveCamera) { window.__RR = rr; window.__SC = sc; } return r0(sc, cam); }; return rr; }; N.prototype = O.prototype; T.WebGLRenderer = N; }, 5); for (const k of f) window[k] = 1; }, FLAG);
+/* [giro 1588] lo sponsor ora e' un decalco a parte (sponsor-1588): qui si misura il marchio DIPINTO nella tela, che resta la via di riserva
+   (__CPM_NO_G1588, o un corpo senza geometria adatta al decalco) */
+const prepara = p => p.addInitScript(f => { window.__CPM_GLB = true; window.__CPM_CER_HOLD = 1; window.__CPM_NO_G1588 = 1; const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv); const O = T.WebGLRenderer; const N = function (o) { const rr = new O(o); const r0 = rr.render.bind(rr); rr.render = (sc, cam) => { if (sc && sc.isScene && cam && cam.isPerspectiveCamera) { window.__RR = rr; window.__SC = sc; } return r0(sc, cam); }; return rr; }; N.prototype = O.prototype; T.WebGLRenderer = N; }, 5); for (const k of f) window[k] = 1; }, FLAG);
 const { page } = await apriPartita780(b, srv.address().port, { skipLoadAll: true, name: 'Maglie1585' }, { pagina: { viewport: { width: 412, height: 915 } }, prepara });
 await page.waitForFunction(() => window.__CPM_PHASE && ['matchday', 'formations', 'walkout', 'playing'].includes(window.__CPM_PHASE()), null, { timeout: 90000 });
 await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: 1, policy: 'seeded', tickMs: 300 }));
 await page.waitForFunction(() => window.__CPM_PHASE() === 'playing', null, { timeout: 180000 });
 await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(false)); await sleep(800);
-await page.evaluate(() => window.__CPM_FORCE_CEREMONY({ kind: 'cup', name: 'COPPA NAZIONALE' }));
+await page.evaluate((k) => window.__CPM_FORCE_CEREMONY({ kind: k, name: k === 'int' ? 'KORWARD CHAMPIONS CUP' : k === 'league' ? "CAMPIONI D'ITALIA" : 'COPPA NAZIONALE' }), process.env.CPM_KIND || 'cup')/* CPM_KIND: cup | int | league */;
 { const t0 = Date.now(); while (Date.now() - t0 < 150000) { const ok = await page.evaluate(() => { const A = window.__CPM_AV1029 && window.__CPM_AV1029(); return !!A && A.filter(a => a && a.proc && !a.proc._isHero && a._gName).length >= 4 && !!window.__RR; }); if (ok) break; await sleep(1000); } }
 await sleep(3000);
 const res = await page.evaluate(() => {

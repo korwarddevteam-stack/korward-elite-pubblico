@@ -25,6 +25,7 @@ function gradiente(png, y0, y1, x0 = 0, x1 = 1) {
 }
 async function braccio(rosso, doppio = false) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }); const page = await ctx.newPage(); await installCdnRoutes(page);
+  await page.addInitScript(() => { window.__CPM_NO_G1752 = 1; });/* il giro 1752 ha il suo guardiano (spogliatoio-1752): qui si giudica solo il 1177 */
   if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1177 = 1; });
   if (doppio) await page.addInitScript(() => { window.__DOPPIO1422 = 1; });
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));

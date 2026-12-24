@@ -14,7 +14,8 @@ const corri = (arm) => new Promise((res) => {
   p.stdout.on('data', d => out += d); p.stderr.on('data', d => err += d); p.on('close', (c) => res({ arm, c, out, err }));
 });
 const g = [];
-for (const r of await Promise.all(ARMI.map(corri))) {
+const risultati1325 = []; for (const a of ARMI) risultati1325.push(await corri(a));/* giro 1325: un braccio alla volta (quattro pagine insieme sul runner tagliavano le partite prima dei tiri murati: 1-2 invece di 4) */
+for (const r of risultati1325) {
   const rr = r.out.split('\n').find(l => l.startsWith('RIEPILOGO ')), rt = r.out.split('\n').find(l => l.startsWith('TUFFI735 '));
   if (!rr || !rt) { g.push(r.arm + ': sonda senza riepilogo (uscita ' + r.c + ') ' + r.err.slice(-300)); continue; }
   const R = JSON.parse(rr.slice(10)), T = JSON.parse(rt.slice(9)); const b = R.perEsito.blocked;

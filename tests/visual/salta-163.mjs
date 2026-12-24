@@ -105,6 +105,12 @@ try {
     const st = await stato(page);
     if (st.pro !== 'u18' || st.w > 38 || st.screen !== 'dashboard') break;
     await sblocca1542(page);
+    /* [giro 1650] l'offerta di mercato ufficiale non si chiude con il «dismiss» del banco: torna finche' non le si risponde (misurato: 4 rimesse in 4 s,
+       S1 W20, 1 corsa su 3 sotto carico). Il giocatore preme «Ci penso» (resta in Agente) o «Rifiuta»: lo fa anche il banco. Prova: con quel tasto 5 corse su 5 verdi. */
+    for (let r = 0; r < 4 && (await page.evaluate(() => !!document.querySelector('[data-cpm=offerta23]'))); r++) {
+      const bt = page.getByRole('button', { name: /ci penso|rifiut/i }).first();
+      if (await bt.count()) await bt.click({ timeout: 4000 }).catch(() => {}); else await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} });
+      await sleep(900); }
     if (!(await clicca(page, '[data-cpm="salta163-tasto"]'))) { note.push(`ultime fermate: ${JSON.stringify(await page.evaluate(() => (window.__CPM_SALTA153 || []).slice(-3)))} · modali: ${await page.evaluate(() => [...document.querySelectorAll('[role=dialog],[data-cpm=settimana23],[data-cpm=partita23]')].map(e => (e.getAttribute('data-cpm') || 'dialog') + ':' + e.innerText.replace(/\s+/g, ' ').slice(0, 80)).join(' | '))}`); note.push(`tasto non cliccabile a S${st.s} W${st.w}: ${await page.evaluate(() => (document.querySelector('[data-cpm="salta163-motivo"]') || {}).innerText || '?')}`); break; }
     tocchi++; await sleep(500);
     if (!(await clicca(page, '[data-cpm="salta163-vai"]'))) { note.push('pannello senza «Vai»'); break; }

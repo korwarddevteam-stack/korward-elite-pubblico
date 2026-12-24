@@ -96,6 +96,123 @@ Guardiano `npm run seduto-1710` (verde e rosso `__CPM_NO_G1710`). Verdi: inferme
 
 ![infermeria e fisioterapia, prima e dopo](infermeria-1710-prima-dopo-412.jpg)
 
+## Giro 1711 · PO-1938 · la coppa in mano (Antonio, 23/12: «l'eroe non ha la coppa in mano»)
+
+Difetto: l'eroe la teneva per il piede, coi pugni sotto la base: 1 dito per mano in contatto, il capitano nessuno, e nel passaggio nessuno dei due la toccava.
+Causa: i manici erano fuori portata (con la coppa sopra la testa il polso arrivava 24 cm sotto) e il controllo misurava il polso, non le dita.
+- Coppe cesellate del giro 1750 con `presa` (`_MAN1711`): stelo piu' corto, conca piu' fonda, manici che scendono dove arrivano le mani. Firma e gala' tengono la forma del 1750.
+- `_tiene1711` / `_impugna1711`: mani sui manici (o dietro il bordo del piatto), dita e pollice chiusi sul tubo vero; capitano, passaggio, eroe, pullman scoperto.
+- Salita sul palco: l'eroe volava dal prato al centro del palco in mezzo secondo. Ora stacco di 0,3 s (quello del giro 204), poi l'alzata intera dal petto a sopra la testa.
+- Piatto sul pullman: oro piu' intenso (saturazione 0,40 -> 0,53).
+
+| | prima | dopo |
+|---|---|---|
+| dita sul trofeo, eroe (sinistra+destra) | 1+1 | 4+4 |
+| dita sul trofeo, capitano | 0+2 | 4+4 |
+| passaggio: qualcuno la stringe | 0 su 23 | 23 su 23 |
+| alzata, braccio piu' veloce in un fotogramma | 157 gradi | 18 gradi |
+| alzata, coppa fra le dita | 0% dei fotogrammi | 100% |
+
+Guardiani `coppa-in-mano-1711` (coppa, europea, scudetto, pullman) e `alzata-passi-1711` (1/30 s per passo). Rosso `__CPM_NO_G1711`.
+Foto: `coppa-1711-*.jpg`.
+
+## Giro 1712 · PO-1939 · l'applauso dei compagni e del capitano
+
+Stessa foto: avambracci incrociati di 15 cm, mani infilate una nell'altra. Ora i palmi si toccano davanti al petto con gli avambracci in salita e mai incrociati (`_applauso1712`). Rosso `__CPM_NO_G1712`.
+
+Controlli ritarati: `trofeo-376`, `premiazione-palco-191`, `passaggio-coppa-137`, `coppa-mani-191`, `alza-1584`, `alzata-trofeo` hanno nel braccio rosso anche `__CPM_NO_G1711` (il difetto di allora si vede solo con la presa di allora); `coppe-1750` misura l'ingombro sui manici nuovi e il trofeo senza corpi davanti. Nessuna soglia abbassata.
+
+## Giro 1713 · PO-1940 · le braccia che si contorcono nella premiazione
+
+A meta' festa (cambio festa/alzata) i compagni tornavano alla posa composta e ripartivano da capo: braccia giu', a T e di nuovo su, 154 gradi in un fotogramma da 1/30 s.
+Il capitano, data la coppa, restava 0,8 s con le braccia tese e vuote.
+- Chi ha cominciato a esultare non ricomincia al momento dopo; il capitano applaude appena la coppa non e' piu' sua.
+- `_fluido1713` (src/12, ultimo a scrivere le braccia): nei 0,6 s dopo un cambio di gesto le ossa del braccio hanno una velocita' massima.
+- Misura: scatto piu' grande 154 -> 31 gradi; braccia vuote 0,80 -> 0,07 s. Guardiano `braccia-premio-1713`, rosso `__CPM_NO_G1713`. Foto `braccia-1713-prima-dopo.jpg` (sopra prima, sotto dopo, 7 fotogrammi).
+- Lezione: col freno sempre acceso i palmi dell'applauso non si toccavano piu' (visto da coppa-in-mano-1711): vale solo dopo il cambio di gesto.
+
+`cerimonie-192` era rosso dopo il giro 1711 per la misura (leggeva il piede della coppa e, sul pullman, il punto d'ancora invece delle mani): ora legge la presa dei manici e le mani dopo la presa; verde, soglie invariate.
+
+## Giro 1714 · PO-1941: finale vinta ai rigori, la coppa non si stacca dalle mani
+
+Provata la finale del Mondiale vera: serie di rigori giocata, poi la premiazione, a passi di 1/30 s.
+- **Presa.** Mentre il capitano alzava la coppa sopra le spalle le dita lasciavano i manici per 6 fotogrammi (0,2 s, coppa circa 10 cm sopra le mani). Causa: il freno del 1713 rallentava omero e gomito nel cambio di impugnatura. Ora si raccorda la presa: il palmo resta sul manico e intorno a quel punto girano mano, gomito, dita e spalla, per 0,35 s (`_cambio1714`, src/12). Fotogrammi senza dita: 0; braccio piu' veloce 28 gradi per fotogramma.
+- **Avversari spaiati.** Dopo i rigori restavano in quadro, soli in mezzo al campo, il portiere avversario e un suo compagno. Nella premiazione con la coppa non si disegnano piu'.
+- **Finale persa ai rigori:** nessuna scena in campo, si passa al risultato («2° posto»): niente da correggere.
+- **Coppa internazionale** (coppe europee, Mondiale, Europeo: stessa scena): 12 s misurati, nessuno scatto.
+- Guardiano `npm run presa-coppa-1714`, rosso `__CPM_NO_G1714` (6 fotogrammi a vuoto). Foto `presa-1714-prima-dopo.jpg`.
+
+## Giro 1715 · PO-1942: con la coppa in alto le spalle non si allargano; nuca in panchina
+
+- **Spalle.** Alzando il trofeo le spalle dell'eroe erano 2,63 volte le anche, contro 2,34-2,41 nelle altre scene. Due cause: la clavicola puntava quasi tutta di lato, e la presa si disfaceva DOPO la clip e la regola delle spalle, che a clip ferma prendeva per posa della clip la spalla gia' spostata. Ora la spalla va su e indietro e la presa si disfa in testa al fotogramma: 2,39 in due prove. Rosso `__CPM_NO_G1715`. Foto `spalle-1715-prima-dopo.jpg`.
+- **Nuca in panchina.** Nessun difetto del corpo: il controllo mescolava i fotogrammi da fermo (nuca -0,004) con quelli di corsa (fino a +0,018, busto inclinato). `spalle-146` ora giudica il primo secondo, da fermo, campionato piu' fitto; soglie invariate. L'ingresso 3D dalla panchina dal giro 1564 non si vede piu' in partita: il banco lo riaccende per misurare il corpo.
+- `spalle-146`: verde senza rilievi, i due rossi cadono.
+
+## Giro 1716 · PO-1943: le scarpe poggiano sul pavimento, la punta ha il colore della scarpa
+
+Misurato con una sonda nuova (`piedi-1716.mjs`: vertici veri delle suole contro il pavimento sotto, 17 scene).
+
+- **Difetto.** In infermeria, a bordocampo, alla firma, in ufficio e nello spogliatoio le suole stavano 7-10 cm sotto il pavimento: nella clip da fermo il piede scende di 53-57 gradi, a riposo 26. Della scarpa si vedeva meta'.
+- **Correzione.** `_piedi1716` (src/16), dopo la clip e dopo le spalle: se la punta scende sotto la sua quota d'appoggio il piede ruota sulla caviglia. Corpo e caviglia fermi; chi e' sulle punte o ha i piedi per aria non cambia. Usata anche nella festa e nel ritiro. Dopo: suole fra -0,9 e +1,8 cm.
+- **Colore.** La punta, ora visibile, era del colore dei pantaloni con un bordo a denti: la zona scarpa della trama non contava l'osso `ball_` (src/12, `_trama573`).
+- Guardiano `piedi-a-terra-1716` (1 minuto): verde, rosso `__CPM_NO_G1716` affonda in 5 scene su 5. Foto `piedi-1716-prima-dopo.jpg`.
+- Verdi: mappa-unica, spogliatoio-854, infermeria-1018, bordocampo-876, firma-1019, firma-1617, ufficio-862, gavettone-931, abito-581, tuta-1106, ritiro-971, festa-composta, fascia-434. Al secondo giro infermiera-1049 (al primo aveva misurato 0 pixel, sotto carico) e spogliatoio-1026 (il suo braccio rosso misurava 7,4 cm contro 8: ora prende il massimo delle due scene d'applauso, soglia invariata).
+- festa-882: primo giro rosso (pozza d'acqua mancante in un campione su due, sotto carico), rigirato da solo per intero: verde.
+- Senza difetti nelle altre misure: dita, mani dentro corpi o mobili, corpi fusi (14 scene).
+- Non toccati: scena del filmato d'avvio (suole -5 cm), autografi, presentazione, gala', impegni (suole entro 2 cm).
+
+## Giro 1717 · PO-1944 · i pantaloni della tuta e dell'abito
+
+Difetto (medico in infermeria, mister, presidente): una punta di stoffa dietro il polpaccio, due anelli scuri al ginocchio, una riga di puntini chiari dietro la gamba.
+
+Cause misurate:
+- la punta: `_pantaloni581` allargava la gamba attorno al centro calcolato sui vertici della fetta; fra 0,24 e 0,30 di altezza non ce ne sono e il centro cadeva fuori. Ora il centro viene dal taglio dei triangoli;
+- gli anelli: righe del calzettone rimaste al 12% nella tinta, e pixel trasparenti della trama al 90% del colore. Ora tinta unita;
+- i puntini chiari: i due lati della cucitura del modello non hanno gli stessi vertici, e a gamba piegata si aprono. 46 spigoli per gamba chiusi con triangolini (circa 90 vertici cuciti, nessun vertice nuovo).
+
+Strada scartata: girare i triangoli che guardano in dentro (sono la fodera: affioravano al ginocchio) e disegnare la stoffa da due lati (il giro 1049 l'aveva tolto perche' luccicava).
+
+| | prima | dopo |
+|---|---|---|
+| salto della sezione in 1 cm di altezza | 9,3 mm | 3,9 mm |
+| cuciture aperte per gamba | 46 | 0 |
+| tinta unica | 34% | 97% |
+
+Guardiano `npm run pantaloni-1717` (1 minuto, tre scene, verde e rosso `__CPM_NO_G1717`). Foto `pantaloni-1717-prima-dopo.jpg`. Verdi: mappa-unica, tuta-1106, abito-581, vesti-1252, bordocampo-876, firma-1019, piedi-a-terra-1716; infermiera-1049 rosso sotto carico (0 pixel misurati), verde rifatto. Non girato: validate-situations.
+
+## Giro 1718 · PO-1945 · Chi cammina non striscia i piedi
+
+Presentazione, filmato d'avvio e spogliatoio. Metro: i metri percorsi dal piede piu' fermo dei due (chi cammina davvero ne ha sempre uno fermo), sulle suole vere.
+Cause: la clip del passo girava con una fase sua, slegata dalla strada fatta; il portiere del filmato andava di lato con una posa da fermo; la clip con cui
+l'eroe si alza dalla panca tiene fermo il bacino e trascina i piedi all'indietro.
+Rimedi (src/16 `_appoggio1718`, `_passoClip1718`, `ALZATA17`; src/19 per il filmato): la fase del passo viene dalla strada; chi si gira o si sposta poco tiene un piede piantato e fa
+passi di correzione; l'eroe si alza portando il corpo sopra i piedi, quindi davanti alla panca. Allo stacco verso la porta la camera parte dall'eroe (prima circa 1 s di muro vuoto).
+
+| scivolata del piede fermo | prima | dopo |
+|---|---|---|
+| spogliatoio | 2,39 m | 0,02 m |
+| presentazione | 0,81 m | 0,08 m |
+| filmato d'avvio, portiere | 3,9-4,3 m | 0,12-0,2 m |
+| suola piu' bassa del pavimento | fino a 10 cm | al massimo 2,1 cm |
+
+Guardiano `npm run passi-1718` (verde e rosso `__CPM_NO_G1718`). Foto `passi-1718-prima-dopo.jpg`. Due guardiani cambiano metro, non soglia: intro-118 e presentazione-225 controllo C
+giudicano la suola vera invece dell'osso della punta (il tallone che rotola alza la punta di 6 cm con la suola a terra).
+Verdi: presentazione-225 (bracci verde, rosso, verde256), passi-1718, teste-norma-1505, spogliatoio-854, spogliatoio-1177, serata-261, intro-118, mappa-unica, piedi-a-terra-1716, spalle-146,
+lampeggi-1340, pantaloni-1717. spogliatoio-1026: verde; una volta rosso sotto carico solo nel braccio rosso (7,4 cm contro 8), rifatto da solo 8,9 cm.
+presentazione-142 rosso anche sulla base (altezza delle mani nel saluto): non di questo giro. Gate completo non girato.
+
+## Giro 1719 · PO-1946 · Agli autografi l'eroe firma
+
+Prima l'eroe, con la penna in mano, applaudiva per tutta la scena: la penna gli attraversava la maglia, e nella foto le mani si incrociavano sulla pancia.
+Ora (src/16 `_firma1719`, `_capo1719`, `_spalla1719`): la sinistra regge una cartolina coi colori del club, la destra ci scrive con la penna fra pollice e indice e lascia
+l'inchiostro, lo sguardo sta sul foglio e sale sul tifoso fra una firma e l'altra; nella foto niente penna, le braccia dietro i due tifosi accanto e la testa dritta.
+Le gambe restano quelle della clip di prima (con la clip ferma stava a gambe larghe e alzava un piede).
+
+Misure: punta della penna a 0,9 cm dal foglio mentre scrive, cartolina a 4,8 cm dalle nocche, polsi 24 cm davanti al petto; nella foto mani a 14,5 cm al massimo dalle spalle dei
+tifosi (prima 39), testa 0,07 rad dalla verticale. Guardiano `npm run autografi-1719` (verde e rosso `__CPM_NO_G1719`). Foto `autografi-1719-prima-dopo.jpg`.
+Verdi: autografi-883, 1023, 1184, 1613, gesti-1346, spalle-146, firma-1019, pelle-1043, mappa-unica. autografi-883 e 1023 erano rossi con tre prove in parallelo, verdi da soli. gesti-1346: il
+braccio rosso spegne anche il 1719 (l'eroe che applaudiva contava fra i gemelli) e deve superare il limite del verde (piu' di 1 coppia: qui 2, sul codice di prima 3; una coppia sta a 2,9 gradi su 3 e dipende dal carico). Il verde resta 0. Gate completo non girato.
+
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).

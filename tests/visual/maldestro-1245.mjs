@@ -67,16 +67,18 @@ async function prestito() {
   ris(c, `dopo accettazione: club ${s0 && s0.club && s0.club.n} · loan ${JSON.stringify(s0 && s0.loan).slice(0, 160)}`);
   if (!s0 || !s0.loan) dif(c, 'accettato il prestito ma player.loan e\' vuoto');
   const classe = (s0 && s0.standings) || []; if (s0 && s0.club && !classe.find(t => t.id === s0.club.id)) dif(c, 'club in prestito assente dalla classifica');
-  const stag0 = s0 && s0.season; let rit = false;
+  const stag0 = s0 && s0.season; let rit = false; let tipoLoan = (s0 && s0.loan && s0.loan.type) || '';
   for (let i = 0; i < 700; i++) {
     if ((await H.screen()) === 'seasonAwards') await gala(H);
     if ((await H.screen()) === 'seasonEnd') { const ok = await H.page.evaluate(() => window.__CPM_CAREER.startNewSeason()).catch(e => 'error:' + e.message); if (ok !== true) dif(c, 'startNewSeason: ' + String(ok).slice(0, 120)); await sleep(800); }
     const r = await H.step(); if (typeof r === 'string' && r.startsWith('error:')) { dif(c, 'step ' + r); break; }
     const s = await H.snap(); if (!s) continue;
+    if (s.loan && s.loan.type) tipoLoan = s.loan.type;
     if (i % 60 === 0) ris(c, `diag passo ${i}: S${s.season}W${s.week} r=${r} schermata=${await H.screen()} club=${s.club && s.club.n} svincolato=${s.contractExpired} loan=${!!s.loan}`);
     if (s.season > stag0) { rit = true; ris(c, `rollover S${s.season}: club ${s.club && s.club.n} · loan ${JSON.stringify(s.loan)} · contratto ${JSON.stringify(s.contract)} · classifica ${(s.standings || []).length}`);
       if (s.loan && s.loan.type === 'prestito') dif(c, 'prestito semplice ancora attivo dopo il rollover');
-      if (s.club && s.club.id !== clubPrima && !s.loan) dif(c, `fine prestito: non e' tornato al club madre (${s.club.n})`);
+      /* il tipo del prestito si legge PRIMA del rollover: con obbligo/opzione di riscatto restare al club (loan nullo, contratto nuovo) e' l'acquisto, non un difetto */
+      if (s.club && s.club.id !== clubPrima && !s.loan) { if (/riscatto|opzione|obbligo/i.test(tipoLoan)) ris(c, `riscatto scattato: resta a ${s.club.n} (tipo «${tipoLoan}»)`); else dif(c, `fine prestito: non e' tornato al club madre (${s.club.n}) · tipo «${tipoLoan}»`); }
       if (s.club && !(s.standings || []).find(t => t.id === s.club.id)) dif(c, 'dopo il rientro il club non e\' nella classifica');
       const t = await H.testo(); if (BAD.test(t)) dif(c, 'testo rotto a schermo dopo il rientro: ' + (t.match(BAD) || [''])[0]);
       break; }
@@ -399,7 +401,99 @@ async function rigori() {
   }
 }
 
-const CASI = { 'scena-intervista2': intervista, 'scena-rigori': rigori, 'infortunio-lungo': infortunio, esonero, 'cambio-gennaio': gennaio, 'scena-festa': sceneFesta, 'scena-cerimonia': sceneCerimonia, 'scena-intervista': sceneIntervista, 'scena-spogliatoio': sceneSpogliatoio, prestito, '438': ultimo438, cento, sfondo, ricarica, doppio, vecchio };
+
+/* ── [giro 1245, seguito 23/12] tre percorsi che le campagne non coprivano: Nazionale SENZA infortuni iniettati, trasferimento all'estero, ritiro ── */
+async function nazionale() {
+  const c = 'nazionale'; const H = await nuova(c, { age: 26, ovr: 90, stats: STATS(90), nationalCaps: 8, nationalGoals: 2, contract: { duration: 5, wage: 30000, expiresAtSeason: 5 } });
+  let caps0 = 8, prec = 8, schermate = new Set(), convocato = 0;
+  for (let i = 0; i < 1600; i++) {
+    const r = await H.step(); if (typeof r === 'string' && r.startsWith('error:')) { dif(c, 'step ' + r); break; }
+    const sc = await H.screen(); if (sc) schermate.add(sc); if (sc === 'seasonAwards') await gala(H);
+    if (sc === 'seasonEnd') { const ok = await H.page.evaluate(() => window.__CPM_CAREER.startNewSeason()).catch(e => 'error:' + e.message); if (ok !== true) dif(c, 'startNewSeason: ' + String(ok).slice(0, 100)); await sleep(700); }
+    const st = await H.snap(); if (!st) continue;
+    if (st.injury) await H.page.evaluate(() => { try { window.__CPM_CAREER.patch({ injury: null }); } catch (e) {} });
+    if ((st.nationalCaps | 0) < prec) dif(c, `presenze in Nazionale scese ${prec}→${st.nationalCaps}`); if ((st.nationalCaps | 0) > prec) convocato++; prec = st.nationalCaps | 0;
+    if (st.season > 4 || sc === 'careerEnd') break;
+  }
+  const f = await H.snap(); const tx = await H.testo();
+  ris(c, `presenze ${caps0}→${f && f.nationalCaps} · gol ${f && f.nationalGoals} · incrementi ${convocato} · stagione ${f && f.season} · schermate ${[...schermate].join(',')}`);
+  if (!(f && (f.nationalCaps | 0) > caps0)) dif(c, `nessuna convocazione in ${f && f.season} stagioni con ovr 90 e nessun infortunio (presenze ${caps0}→${f && f.nationalCaps})`);
+  if (BAD.test(tx)) dif(c, 'testo rotto: ' + (tx.match(BAD) || [''])[0]);
+  if (H.err.length) dif(c, 'errori: ' + H.err.slice(0, 2).join(' | '));
+  await H.chiudi();
+}
+async function estero() {
+  const c = 'estero'; const H = await nuova(c, { age: 24, ovr: 74, stats: STATS(74), contract: { duration: 3, wage: 9000, expiresAtSeason: 3 } });
+  for (let k = 0; k < 6; k++) await H.step();
+  const s0 = await H.snap(); const lg0 = s0 && s0.club && s0.club.lg, nat0 = s0 && s0.club && s0.club.nat;
+  const cid = await H.page.evaluate(([lg, nat]) => { const L = CLUBS.filter(x => x && !x.isU18 && x.lg !== lg && x.nat !== nat && !/-nt$/.test(String(x.id || ''))); L.sort((a, b) => (b.p || 0) - (a.p || 0)); return L.length ? L[Math.min(2, L.length - 1)].id : null; }, [lg0, nat0]);
+  if (!cid) { ris(c, 'NON PROVATO: nessun club di un\'altra lega/nazione'); await H.chiudi(); return; }
+  let accettato = false;
+  for (let i = 0; i < 40 && !accettato; i++) {
+    await H.page.evaluate((cid) => { try { return window.__CPM_CAREER.forceOffer(cid); } catch (e) { return 'error:' + e.message; } }, cid); await sleep(500);
+    const ok = await H.page.evaluate(() => { try { return window.__CPM_CAREER.acceptOffer(); } catch (e) { return 'error:' + e.message; } }); await sleep(1500);
+    const sx = await H.snap(); if (sx && sx.club && sx.club.id === cid) { accettato = true; if (i > 0) ris(c, 'accettata al tentativo ' + i); }
+    else if (i === 0) ris(c, 'acceptOffer -> ' + ok + ' · club ' + (sx && sx.club && sx.club.id));
+  }
+  if (!accettato) { ris(c, 'NON PROVATO: l\'offerta non e\' arrivata'); await H.chiudi(); return; }
+  for (let k = 0; k < 40; k++) { const sc = await H.screen(); if (sc === 'career' || sc === 'dashboard') break; const b = H.page.getByRole('button', { name: /inizia|avanti|continua|ok|vai|firma|conferma/i }).first(); if (await b.count()) await b.click({ timeout: 3000 }).catch(() => {}); await sleep(600); }
+  const s1 = await H.snap(); ris(c, `da ${s0.club.n} (${lg0}) a ${s1 && s1.club && s1.club.n} (${s1 && s1.club && s1.club.lg}) · contratto ${JSON.stringify(s1 && s1.contract)}`);
+  if (!s1 || !s1.club || s1.club.id !== cid) dif(c, `dopo l'accettazione il club non e' ${cid}: ${s1 && s1.club && s1.club.id}`);
+  if (s1 && s1.club && !(s1.standings || []).find(t => t.id === s1.club.id)) dif(c, 'il club estero non e\' nella classifica');
+  if (s1 && s1.club && (s1.standings || []).length < 12) dif(c, `classifica con ${(s1.standings || []).length} squadre`);
+  const st0 = s1 && s1.season; let rollover = false;
+  for (let i = 0; i < 700 && !rollover; i++) {
+    if ((await H.screen()) === 'seasonAwards') await gala(H);
+    if ((await H.screen()) === 'seasonEnd') { await H.page.evaluate(() => window.__CPM_CAREER.startNewSeason()).catch(() => {}); await sleep(800); }
+    const r = await H.step(); if (typeof r === 'string' && r.startsWith('error:')) { dif(c, 'step ' + r); break; }
+    const x = await H.snap(); if (x && x.season > st0) { rollover = true; if (x.club && x.club.id !== cid && !x.loan) ris(c, `dopo la stagione il club e' ${x.club.n}`); if (x.club && !(x.standings || []).find(t => t.id === x.club.id)) dif(c, 'dopo il rollover il club non e\' nella classifica'); }
+  }
+  const tx = await H.testo(); if (BAD.test(tx)) dif(c, 'testo rotto: ' + (tx.match(BAD) || [''])[0]);
+  if (H.err.length) dif(c, 'errori: ' + H.err.slice(0, 2).join(' | '));
+  await H.chiudi();
+}
+async function contratti() {
+  /* [giro 1650] anni scritti nell'offerta vs contratto dopo la firma e dopo il cambio stagione (10 trasferimenti) */
+  const c = 'contratti'; const H = await nuova(c, { age: 24, ovr: 74, stats: STATS(74), contract: { duration: 3, wage: 9000, expiresAtSeason: 3 } });
+  for (let k = 0; k < 6; k++) await H.step();
+  for (let n = 0; n < 10; n++) {
+    const s0 = await H.snap();
+    const cid = await H.page.evaluate(([n, cur]) => { const L = CLUBS.filter(x => x && !x.isU18 && x.id !== cur && !/-nt$/.test(String(x.id || ''))); return L[(n * 7 + 3) % L.length].id; }, [n, s0.club.id]);
+    await H.page.evaluate((cid) => window.__CPM_CAREER.forceOffer(cid), cid); await sleep(900);
+    const t = await H.page.evaluate(() => { const e = document.querySelector('[data-cpm="offerta-v2"]'); return e ? e.innerText : ''; }); const m = (t.match(/(\d)\s*ann[io][^\n]{0,40}/i) || ['(offerta non letta)'])[0]; const tipo = (t.match(/(trasferimento definitivo|prestito con obbligo|prestito con opzione|prestito)/i) || [''])[0];
+    await H.page.evaluate(() => window.__CPM_CAREER.acceptOffer()); await sleep(1500);
+    const s1 = await H.snap();
+    ris(c, `n${n} S${s0.season}W${s0.week} età ${s0.age} · offerta «${m}» ${tipo} · dopo firma ${JSON.stringify(s1.contract)} club ${s1.club && s1.club.id === cid ? 'ok' : s1.club && s1.club.id} prestito ${s1.loan ? s1.loan.type : 'no'}`);
+    for (let k = 0; k < 40; k++) { const sc = await H.screen(); if (sc === 'dashboard' || sc === 'career') break; const b = H.page.getByRole('button', { name: /inizia|avanti|continua|ok|vai|firma|conferma/i }).first(); if (await b.count()) await b.click({ timeout: 3000 }).catch(() => {}); await sleep(500); }
+    for (let k = 0; k < 8; k++) await H.step();
+  }
+  await H.chiudi();
+}
+async function ritiro() {
+  const c = 'ritiro'; const H = await nuova(c, { age: 39, ovr: 58, stats: STATS(58), contract: { duration: 3, wage: 4000, expiresAtSeason: 3 } });
+  /* a 40 anni il passaggio di stagione chiude la carriera (src/18, newAgePre>=40): si arriva a fine stagione senza passare dall'apertura di un salvataggio sintetico */
+  await H.page.evaluate(() => window.__CPM_CAREER.patch({ week: 36, weekLived: false, openingDone: true, presidentModalSeason: 1, jerseyNumSeason: 1 })); await sleep(500);
+  let fine = false; const schermate = [];
+  for (let i = 0; i < 2000 && !fine; i++) {
+    const sc = await H.screen(); if (sc && schermate[schermate.length - 1] !== sc) schermate.push(sc);
+    if (sc === 'careerEnd' || sc === 'retired') { fine = true; break; }
+    if (sc === 'seasonAwards') await gala(H);
+    if (sc === 'seasonEnd') { await H.page.evaluate(() => window.__CPM_CAREER.startNewSeason()).catch(() => {}); await sleep(800); }
+    const r = await H.step(); if (typeof r === 'string' && r.startsWith('error:')) { dif(c, 'step ' + r); break; }
+    const st = await H.snap(); if (st && st.injury) await H.page.evaluate(() => { try { window.__CPM_CAREER.patch({ injury: null }); } catch (e) {} });
+    if (i % 100 === 0) ris(c, `diag passo ${i}: r=${r} S${st && st.season}W${st && st.week} eta=${st && st.age} schermata=${sc} svincolato=${st && st.contractExpired} ritirato=${st && st.retired}`);
+    if (st && st.season > 8) break;
+    if (st && st.contractExpired) { const b = H.page.getByRole('button', { name: /ritir|chiudi la carriera|smetto/i }).first(); if (await b.count()) { await b.click({ timeout: 3000 }).catch(() => {}); await sleep(800); } else { await H.page.evaluate(() => window.__CPM_CAREER.patch({ contractExpired: false, contract: { duration: 1, wage: 4000, expiresAtSeason: (window.__CPM_CAREER.get && window.__CPM_CAREER.get().season || 1) + 1 } })).catch(() => {}); } }
+  }
+  const f = await H.snap(); const tx = await H.testo();
+  ris(c, `fine carriera raggiunta: ${fine} · eta ${f && f.age} · stagione ${f && f.season} · schermate ${schermate.join('>')}`);
+  if (!fine) dif(c, `la carriera non finisce a ${f && f.age} anni in ${f && f.season} stagioni (ultima schermata ${schermate[schermate.length - 1]})`);
+  if (fine) { ris(c, 'schermata finale: ' + tx.replace(/\s+/g, ' ').slice(0, 220)); if (BAD.test(tx)) dif(c, 'testo rotto nella schermata finale: ' + (tx.match(BAD) || [''])[0]); }
+  if (H.err.length) dif(c, 'errori: ' + H.err.slice(0, 2).join(' | '));
+  await H.chiudi();
+}
+
+const CASI = { contratti, nazionale, estero, ritiro, 'scena-intervista2': intervista, 'scena-rigori': rigori, 'infortunio-lungo': infortunio, esonero, 'cambio-gennaio': gennaio, 'scena-festa': sceneFesta, 'scena-cerimonia': sceneCerimonia, 'scena-intervista': sceneIntervista, 'scena-spogliatoio': sceneSpogliatoio, prestito, '438': ultimo438, cento, sfondo, ricarica, doppio, vecchio };
 for (const k of (CASO === 'tutti' ? Object.keys(CASI) : CASO.split(','))) { if (!CASI[k]) continue; console.log('== CASO', k); try { await CASI[k](); } catch (e) { dif(k, 'sonda caduta: ' + String(e.message).slice(0, 160)); } }
 console.log('DIFETTI-TOTALI', totale);
 await browser.close(); srv.close(); process.exit(0);

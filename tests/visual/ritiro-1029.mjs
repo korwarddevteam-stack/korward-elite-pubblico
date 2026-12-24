@@ -11,7 +11,7 @@ import { apriRitiro, attendiPronta } from './misura-489.mjs';
 const OUT = new URL('./out/ritiro-1029/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true });
 const srv = await startServer(); const b = await launchBrowser();
 async function braccio(rosso) {
-  const { ctx, page, err, ok } = await apriRitiro(b, srv.address().port, { __CPM_GLB: true, __CPM_TOD: 'day', ...(rosso ? { __CPM_NO_G1029R: 1 } : {}) }, { viewport: { width: 412, height: 838 } });
+  const { ctx, page, err, ok } = await apriRitiro(b, srv.address().port, { __CPM_GLB: true, __CPM_TOD: 'day', __CPM_NO_G1774: 1,/* il giro 1774 cambia gli alberi in entrambi i bracci: qui si giudica il 1029 da solo */ ...(rosso ? { __CPM_NO_G1029R: 1 } : {}) }, { viewport: { width: 412, height: 838 } });
   const s = await attendiPronta(page);
   /* [giro 1050 PO-1253] dal velo dei volti (giro 1029, «scene 3D solo con volti caricati») la tela resta trasparente finche' le teste
      cotte non sono pronte (tetto 10 s): la foto dopo 2,5 s fissi prendeva il velo (fascia senza un pixel verde, n=0 in entrambi i
