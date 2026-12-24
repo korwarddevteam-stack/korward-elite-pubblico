@@ -24,7 +24,7 @@ const uno = async (s, rosso) => {
   const M = {}; for (const [k, br, vi, ga] of G.c || []) { const q = M[k] = M[k] || {}; if (br && ga) q.d = Math.max(q.d || 0, dE(br, ga)); if (vi) { q.v = vi; q.br = br; q.ga = ga || q.ga; } }
   const L = Object.values(M); console.log(et, JSON.stringify(L), G.err || '');
   const lum = q => q.v[0] + q.v[1] + q.v[2], ch = L.filter(q => q.v).sort((x, y) => lum(y) - lum(x))[0]; if (!ch) { er.push(et + ' non giudicata'); return; }
-  const w = +(ch.v[2] / ch.v[0]).toFixed(2); if (rosso ? w <= 0.76 : w > 0.76) er.push(`${et} B pelle chiara blu/rosso ${w}`);
+  const w = +(ch.v[2] / ch.v[0]).toFixed(2); /* [giro 2048] il rosso B si pretende solo in ospedale: a scuola, da quando la pelle dei bimbi ha la sua resa (1904/2047), il viso resta caldo anche a giro 1880 spento e il difetto si vede solo sulle gambe (rosso A) */if (rosso ? (s === 'ospedale' && w <= 0.76) : w > 0.76) er.push(`${et} B pelle chiara blu/rosso ${w}`);
   if (s === 'scuola') { const D = L.filter(q => q.d != null).map(q => q.d); if (D.length < 4) er.push(et + ' A bambini misurati ' + D.length); else if (rosso ? D.filter(x => x > 16).length < 2 : Math.max(...D) > 12) er.push(`${et} A gamba/braccio ${D}`); }
 };
 await Promise.all([(async () => { await uno('scuola', false); await uno('ospedale', true); })(), (async () => { await uno('scuola', true); await uno('ospedale', false); })()]);
