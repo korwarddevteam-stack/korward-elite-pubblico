@@ -1642,7 +1642,7 @@
     "antiz-1344": "node antiz-1344.mjs && ! CPM_ROSSO=1 CPM_SC=ritiro node antiz-1344.mjs",
     "teste-norma-1505": "node teste-norma-1505.mjs",
     "braccia-1580": "node braccia-1580.mjs",
-    "mani-bimbi-1581": "node mani-bimbi-1581.mjs ospedale && FL=__CPM_NO_G1581 node mani-bimbi-1581.mjs ospedale",
+    "mani-bimbi-1581": "node mani-bimbi-1581.mjs ospedale && FL=__CPM_NO_G1581,__CPM_NO_G1875 node mani-bimbi-1581.mjs ospedale",
     "applauso-1582": "node applauso-1582.mjs && FL=__CPM_NO_G1582 node applauso-1582.mjs",
     "cielo-1583": "node cielo-1583.mjs && FL=__CPM_NO_G1583 node cielo-1583.mjs",
     "alza-1584": "NS=6 FL=__CPM_NO_G1711 node alza-1584.mjs && NS=4 FL=__CPM_NO_G1711,__CPM_NO_G1584 node alza-1584.mjs",
@@ -1814,7 +1814,8 @@
     "forza-mister-1822": "node forza-mister-1822.mjs",
     "corpo-eroe-1823": "node corpo-eroe-1823.mjs",
     "corsa-ritiro-1824": "node corsa-ritiro-1824.mjs",
-    "stemma-1838": "node stemma-1838.mjs"
+    "stemma-1838": "node stemma-1838.mjs",
+    "braccia-1875": "node braccia-1875.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
