@@ -45,7 +45,7 @@ await installCdnRoutes(page);
    GLB ACCESO (CPM_GLB=0 per il percorso storico). Rosso `window.__CPM_NO_G450` (CPM_NO_G450=1): il
    teatro resta spento e il guardiano deve tornare a vedere il salto. */
 const _G450 = !!process.env.CPM_NO_G450, _GLB450 = process.env.CPM_GLB !== '0';
-await page.addInitScript(([r, r2, g450, glb]) => { window.__CPM_GLB = glb; window.__CPM_REC = true; window.__CPM_CINE = 1; if (g450) window.__CPM_NO_G450 = 1; if (!window.__CPM_NO_G450) window.__CPM_PRESENT = 1; if (r) window.__CPM_NO_DRB229 = 1; if (r2) window.__CPM_NO_BU229 = 1; }, [!!process.env.CPM_NO_DRB229, !!process.env.CPM_NO_BU229, _G450, _GLB450]);
+await page.addInitScript(([r, r2, g450, glb]) => { window.__CPM_GLB = glb; window.__CPM_REC = true; window.__CPM_CINE = 1; window.__CPM_FORCE_INTRO = 1;/* giro 1325: l'introduzione si gioca davvero, cosi' il pallone arriva dall'eroe prima della scelta */ if (g450) window.__CPM_NO_G450 = 1; if (!window.__CPM_NO_G450) window.__CPM_PRESENT = 1; if (r) window.__CPM_NO_DRB229 = 1; if (r2) window.__CPM_NO_BU229 = 1; }, [!!process.env.CPM_NO_DRB229, !!process.env.CPM_NO_BU229, _G450, _GLB450]);
 process.on('exit', () => console.log(`braccio: ${_G450 ? 'ROSSO (__CPM_NO_G450: teatro spento, deve fallire)' : 'VERDE (teatro armato)'} · GLB ${_GLB450 ? 'acceso' : 'spento'}`));/* braccio stampato per ultimo (PROCESSO.md, controlli instabili) *//* [7.999.161 PO-229] CPM_NO_BU229=1: prova del rosso del lucchetto-gol di scena, dei blocchi post-arco fermi durante la costruzione e del «vai» del dai-e-vai */
 await openMatch(page, port); await sleep(800);
 
@@ -54,7 +54,9 @@ for (const gi of SCENE) {
   for (const k of [0, 1]) {
     let ok = false; try { ok = await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi); } catch (e) { }
     if (!ok) break;
-    await sleep(420);
+    /* giro 1325: si aspetta l'EVENTO hl_choose della scena forzata, non 420 ms: a pochi fotogrammi il pallone non era ancora dall'eroe e la scelta partiva con 15-60 u di salto (Chrome 161) */
+    await page.waitForFunction(g => { try { return window.__CPM_CURSIT().gi === g && window.__CPM_PHASE() === 'hl_choose'; } catch (e) { return false; } }, gi, { timeout: 90000 }).catch(() => {});
+    await sleep(160);
     await page.evaluate(() => { window.__CPM_FROZEN = false; });
     await sleep(160);
     await page.evaluate(() => window.__CPM_REC_DRAIN());
