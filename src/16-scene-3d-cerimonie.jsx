@@ -255,7 +255,7 @@ if(_CPM_TEST&&typeof window!=="undefined"){window.journalistIsFemale=journalistI
    Lo sponsor non esiste nei dati del gioco: si inventa, deterministico sull'id del club (stesso club =
    stesso sponsor per sempre, nessun campo nuovo nel salvataggio) e con nomi di fantasia — il gate del
    copyright (`node tools/audit-copyright.mjs`) deve restare a zero. */
-const _SPONSOR947=["Marelluce","Vesta Assicura","Caff\u00e8 Orvino","Banca Pontebianco","Terranova Energia",
+const _SPONSOR947=["Marelluce","Portolargo Assicura"/* [giro 1971] era «Vesta Assicura»: Vesta e' un assicuratore vero (Norvegia, TrygVesta) */,"Caff\u00e8 Orvino","Banca Pontebianco","Terranova Energia",
   "Selvamare","Ferrogrigio","Lampara Mobile","Cordamarina","Nivalis","Ottobrenove","Vetrarossa"];
 function sponsorDi947(club){try{const k=String((club&&(club.id||club.n))||"x");
   let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;
@@ -11349,6 +11349,7 @@ const DURATA863=9000;
 /* compensazione delle luci sul viso dell'eroe, una per scena (la regia e' una, ma l'eroe e' girato e illuminato in modo diverso): MISURATA col
    guardiano impegni-863 (CPM_SOLO=<tipo> CPM_RESA=r,g,b), viso reso contro figurina. */
 Object.assign(RESA240,{'impegno-spot':[1.45,1.08,0.93],'impegno-scuola':[1.45,1.08,0.93],'impegno-ospedale':[1.23,0.65,0.48],'impegno-beneficenza':[1.28,0.72,0.56]});
+const _g1972=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1972);
 const MARCHI863=["Altrevia","Kavrel Sport","Nordalpa"];
 /* [giro 1029 · PO-1234, Antonio 16/12 23:29 «La scena dell'ospedale pediatrico e' terribile perche' non sono davvero bimbi»] BAMBINI CON
    PROPORZIONI DA BAMBINO. Prima: il corpo del calciatore adulto rimpicciolito a 1,18-1,40 m con la testa x1,14 (un adulto in scala)
@@ -11847,7 +11848,7 @@ function _spot1773(o){const {T,scene,S,homeHex,awayHex,marchio,pallaTex,pav}=o,W
   /* i segni di nastro: sottili, a croce, col lembo strappato */
   S.nastri.forEach((m,i)=>{m.scale.set(i<2?0.62:0.5,1,0.42);});
   /* le scatole di scarpe col marchio, il paio di scarpini sopra, il ciak */
-  {const bx=-0.54,bz=0.42,mk=String(marchio||'').toUpperCase(),te=tela(512,256,(g,w,h)=>{g.fillStyle=homeHex;g.fillRect(0,0,w,128);g.fillStyle='rgba(0,0,0,0.22)';g.fillRect(0,34,w,3);g.fillStyle='#ffffff';g.font="900 62px 'Barlow Condensed',Arial";g.textAlign='center';g.textBaseline='middle';g.fillText(mk,w*0.55,84,300);g.strokeStyle='#ffffff';g.lineWidth=9;g.beginPath();g.arc(66,82,24,0,Math.PI*2);g.stroke();g.fillRect(52,78,28,8);
+  {const bx=-0.54,bz=0.42,mk=String(marchio||'').toUpperCase(),te=tela(512,256,(g,w,h)=>{g.fillStyle=homeHex;g.fillRect(0,0,w,128);g.fillStyle='rgba(0,0,0,0.22)';g.fillRect(0,34,w,3);if(_g1972()){const q=new T.Color(homeHex),sc=(0.2126*q.r+0.7152*q.g+0.0722*q.b)<0.55;disegnaMarchio1926(g,mk,w/2,84,w*0.86,sc,homeHex);}else{g.fillStyle='#ffffff';g.font="900 62px 'Barlow Condensed',Arial";g.textAlign='center';g.textBaseline='middle';g.fillText(mk,w*0.55,84,300);g.strokeStyle='#ffffff';g.lineWidth=9;g.beginPath();g.arc(66,82,24,0,Math.PI*2);g.stroke();g.fillRect(52,78,28,8);}
       g.fillStyle='#15181d';g.fillRect(0,128,w,128);for(let i=0;i<9;i++){g.fillStyle='#f3f3f0';g.beginPath();g.moveTo(i*64,128);g.lineTo(i*64+32,128);g.lineTo(i*64+14,154);g.lineTo(i*64-18,154);g.fill();}g.fillStyle='#f3f3f0';g.font="800 30px 'Barlow Condensed',Arial";g.textAlign='left';g.fillText(mk,18,180,300);g.fillRect(14,198,w-28,2);g.font="700 26px 'Barlow Condensed',Arial";g.fillText('SCENA 7',18,222);g.fillText('CIAK 3',190,222);g.fillText('SPOT',350,222);});
     const P=[],N=[],V=[],q4=(c,ux,uy,w,h,n,v0,v1)=>[[-1,-1,0,v0],[1,-1,1,v0],[1,1,1,v1],[-1,-1,0,v0],[1,1,1,v1],[-1,1,0,v1]].forEach(([a,b,u,v])=>{P.push(c[0]+ux[0]*a*w+uy[0]*b*h,c[1]+ux[1]*a*w+uy[1]*b*h,c[2]+ux[2]*a*w+uy[2]*b*h);N.push(...n);V.push(u,v);});
     [[bx,0.075,bz,0.22],[bx+0.015,0.225,bz-0.01,0.1]].forEach(([x,y,z,ry])=>{const cs=Math.cos(ry),sn=Math.sin(ry);put(B(0.36,0.148,0.23),homeHex,x,y,z,0,ry,0);q4([x+sn*0.1165,y,z+cs*0.1165],[cs,0,-sn],[0,1,0],0.18,0.074,[sn,0,cs],0.5,1);});
@@ -12110,8 +12111,11 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       const lim=new T.Mesh(new T.CylinderGeometry(6,6,6,40,1,true,Math.PI*0.6,Math.PI*0.8),new T.MeshStandardMaterial({color:0xf3f3f1,roughness:0.95,side:T.BackSide}));lim.position.set(0,3,1.2);scene.add(lim);
       const pav=new T.Mesh(new T.CircleGeometry(6.2,40),new T.MeshStandardMaterial({color:0xeeeeec,roughness:0.9}));pav.rotation.x=-Math.PI/2;scene.add(pav);
       /* il marchio inventato sul fondale, con un segno semplice (un anello e una barra) */
-      const mc=stato.marchio;{const c=document.createElement("canvas");c.width=1024;c.height=384;const g=c.getContext("2d");g.clearRect(0,0,1024,384);g.strokeStyle=homeHex;g.lineWidth=26;g.beginPath();g.arc(170,192,92,0,Math.PI*2);g.stroke();g.fillStyle=homeHex;g.fillRect(118,180,104,24);
-        g.fillStyle="#15181f";g.font="900 150px 'Barlow Condensed',Arial,sans-serif";g.textAlign="left";g.textBaseline="middle";g.fillText(mc.toUpperCase(),300,200,700);
+      const mc=stato.marchio;{const c=document.createElement("canvas");c.width=1024;c.height=384;const g=c.getContext("2d");g.clearRect(0,0,1024,384);
+        /* [giro 1972 / PO-2199] il marchio dello spot disegnato come gli sponsor della maglia (giro 1925): simbolo nel colore del marchio e scritta,
+           anche sulle scatole di scarpe del set. Rosso __CPM_NO_G1972 = anello e barra col nome, come prima */
+        if(_g1972())disegnaMarchio1926(g,mc,512,192,1000,false,'#f3f3f1');else{g.strokeStyle=homeHex;g.lineWidth=26;g.beginPath();g.arc(170,192,92,0,Math.PI*2);g.stroke();g.fillStyle=homeHex;g.fillRect(118,180,104,24);
+        g.fillStyle="#15181f";g.font="900 150px 'Barlow Condensed',Arial,sans-serif";g.textAlign="left";g.textBaseline="middle";g.fillText(mc.toUpperCase(),300,200,700);}
         const m=new T.Mesh(new T.PlaneGeometry(4.2,1.575),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true}));m.position.set(0,2.55,-4.3);m.userData.marchio863=mc;scene.add(m);}
       /* due softbox sui cavalletti, la telecamera sul treppiede con la luce rossa, l'asta del microfono */
       [[-2.6,1.2],[2.6,-1.2]].forEach(([x,r])=>{const g=new T.Group();g.position.set(x,0,0.8);g.rotation.y=r*0.6;scene.add(g);

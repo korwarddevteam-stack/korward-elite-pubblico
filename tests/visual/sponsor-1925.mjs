@@ -6,11 +6,13 @@
    (C) la fascia dello sponsor resta sotto lo stemma (1838) e piu' grande di prima;
    (D) [giro 1926 / PO-2153] lo stesso logo, coi colori veri, per scheda Club e sala stampa. Rossi FL=__CPM_NO_G1925 (scritta Arial su due canali), FL=__CPM_NO_G1926 (nome scritto fuori dalla maglia);
    (E) [giro 1927 / PO-2154] il simbolo del marchio sui cartelloni a bordo campo, rosso FL=__CPM_NO_G1927.
-   (F) [giro 1928 / PO-2155] il logo sul decalco della maglia nella serata di presentazione, rosso FL=__CPM_NO_G1928. */
+   (F) [giro 1928 / PO-2155] il logo sul decalco della maglia nella serata di presentazione, rosso FL=__CPM_NO_G1928.
+   (G) [giro 1929 / PO-2156] il simbolo nelle offerte di sponsor e scarpini, e ogni nome inventato ha simbolo e colore, rosso FL=__CPM_NO_G1929.
+   (H) [giro 1970 / PO-2197] niente nomi che ricordano marchi veri; i salvataggi prendono i nomi nuovi con cifre e durata intatte, rosso FL=__CPM_NO_G1970. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes } = await import('./lib/harness.mjs');
-const FLAG = (process.env.FL || '').split(',').filter(Boolean), ROSSO = FLAG.includes('__CPM_NO_G1925') || FLAG.includes('__CPM_NO_G1926') || FLAG.includes('__CPM_NO_G1927') || FLAG.includes('__CPM_NO_G1928'), male = [], cieco = [];
+const FLAG = (process.env.FL || '').split(',').filter(Boolean), ROSSO = FLAG.includes('__CPM_NO_G1925') || FLAG.includes('__CPM_NO_G1926') || FLAG.includes('__CPM_NO_G1927') || FLAG.includes('__CPM_NO_G1928') || FLAG.includes('__CPM_NO_G1929') || FLAG.includes('__CPM_NO_G1970'), male = [], cieco = [];
 const srv = await startServer(), b = await launchBrowser(), page = await b.newPage({ viewport: { width: 400, height: 300 } });
 await installCdnRoutes(page); await page.addInitScript(f => { for (const k of f) window[k] = 1; }, FLAG);
 await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`);
@@ -30,7 +32,15 @@ const r = cieco.length ? null : await page.evaluate(() => {
   /* (F) giro 1928: il decalco della serata di presentazione porta lo stesso logo (simbolo nel colore del marchio) */
   const Fd = []; if (typeof kitCG489 === 'function') { const K = kitCG489(new Map()); if (K && K._decalTex1588) for (const [n, sh] of [['VOLTARA', '#8a1c2b'], ['SIRENA', '#1d4ed8'], ['FALCOMOTO', '#f2f2f2']]) { const t = K._decalTex1588(n, sh), im = t && t.image; if (!im) continue;
     const a = im.getContext('2d').getImageData(0, 0, im.width, im.height).data, ch = sh === '#f2f2f2', A = accento1925(n, sh, null, 'solid', ch ? '#111827' : '#ffffff', ch ? '#ffffff' : '#070910'), q = [1, 3, 5].map(i => parseInt(A.slice(i, i + 2), 16)); let k = 0; for (let i = 0; i < a.length; i += 4) if (a[i + 3] > 200 && Math.abs(a[i] - q[0]) + Math.abs(a[i + 1] - q[1]) + Math.abs(a[i + 2] - q[2]) < 30) k++; Fd.push({ n, k }); } }
-  return { Fd, E, D, R, diversi: imp.size, prove, cattivi: cattivi.slice(0, 6), nc: cattivi.length, F: typeof _FASCIA1925 !== 'undefined' ? _FASCIA1925 : null, Q: typeof _QUI1838 !== 'undefined' ? _QUI1838 : null }; });
+  /* (G) giro 1929: il simbolo come icona nelle offerte di sponsor (marchi personali dai nomi lunghi) e ogni nome con simbolo e colore */
+  const G = []; for (const n of ['Aurea Sportswear', 'Vela Group', 'Banca Vallaurea', 'Ventara Energia', 'Vortex Boots', 'Falco Nove']) G.push({ n, u: typeof simboloSponsor1929 === 'function' ? simboloSponsor1929(n) : null });
+  let senza = 0; for (let i = 0; i < 400; i++) { const M = marchio1925('Marchio prova ' + i); if (!M.sim || !M.acc) senza++; }
+  /* (H) giro 1970: nessun nome che ricorda un marchio vero, e i contratti gia' firmati prendono il nome nuovo con cifre e durata intatte */
+  const VECCHI = Object.keys(typeof MARCHI_RINOMINATI1970 !== 'undefined' ? MARCHI_RINOMINATI1970 : {}); const tutti = [...CLUB_SPONSOR_POOL, ..._SPON_TIERS.flatMap(t => t.brands)];
+  const restano = VECCHI.filter(n => tutti.includes(n)); let H = null;
+  try { const p0 = { name: 'Prova', proStatus: 'pro', season: 3, sponsors: [{ tier: 'tecnico', brand: 'Kappa Ridge', weekly: 1234, season: 2, formula1016: 'gol' }, { tier: 'globale', brand: 'Nexon Worldwide', weekly: 8000, season: 3 }], clubSponsor: { name: 'QUADRIFOGLIO', annual: 4200000, since: 2, until: 5, clubId: 'x' }, clubSponsorOffers: { clubId: 'x', offers: [{ name: 'PIXEL+', annual: 1 }, { name: 'SIRENA', annual: 2 }] } };
+    const m = migratePlayer(p0).player, m2 = migratePlayer(m); H = { s0: m.sponsors[0], s1: m.sponsors[1].brand, cs: m.clubSponsor, of: (m.clubSponsorOffers.offers || []).map(x => x.name), idem: !m2.changed || JSON.stringify(m2.player.sponsors) === JSON.stringify(m.sponsors) }; } catch (e) { H = { err: String(e) }; }
+  return { VECCHI, restano, H, G, senza, Fd, E, D, R, diversi: imp.size, prove, cattivi: cattivi.slice(0, 6), nc: cattivi.length, F: typeof _FASCIA1925 !== 'undefined' ? _FASCIA1925 : null, Q: typeof _QUI1838 !== 'undefined' ? _QUI1838 : null }; });
 if (r) {
   for (const x of r.R) { console.log(`A · ${x.n}: canali ${x.C}, simbolo ${x.s} punti, scritta ${x.f}, da ${x.x0} a ${x.x1}`);
     if (x.C < 3 || x.s < 120) male.push(`${x.n}: niente simbolo a colori`); if (x.f < 150) male.push(`${x.n}: scritta assente`); if (x.x0 < 14 || x.x1 > 241) male.push(`${x.n}: esce dalla fascia`); }
@@ -39,6 +49,10 @@ if (r) {
   if (!r.D.length) male.push('il logo non c\'e\' fuori dalla maglia (giro 1926)'); for (const x of r.D) { if (!x.box && x.k < 300) male.push(`${x.n}: simbolo senza colore fuori dalla maglia`); if (x.t < 400) male.push(`${x.n}: logo vuoto fuori dalla maglia`); }
   console.log('D · loghi fuori dalla maglia: ' + r.D.map(x => `${x.n} ${x.k}/${x.t}`).join(' · '));
   console.log('E · cartelloni: ' + r.E.map(x => `${x.n} ${x.w}/${x.k}`).join(' · ')); for (const x of r.E) if (!x.w || x.k < 800) male.push(`${x.n}: niente simbolo sul cartellone (giro 1927)`);
+  { const H = r.H || {}; console.log(`H · rinominati ${r.VECCHI.length}, ancora in uso ${r.restano.join(',') || 'nessuno'} · contratto ${JSON.stringify(H.s0)} · globale ${H.s1} · maglia ${JSON.stringify(H.cs)} · offerte ${H.of}${H.err ? ' · ' + H.err : ''}`);
+    if (r.VECCHI.length < 9) cieco.push('tabella dei nomi rinominati'); if (r.restano.length) male.push('nomi che ricordano marchi veri ancora in uso: ' + r.restano.join(', '));
+    if (H.err || !H.s0 || H.s0.brand !== 'Crinale Sport' || H.s0.weekly !== 1234 || H.s0.season !== 2 || H.s0.formula1016 !== 'gol' || H.s1 !== 'Orizzalba Worldwide' || !H.cs || H.cs.name !== 'ROSAVENTO' || H.cs.annual !== 4200000 || H.cs.until !== 5 || String(H.of) !== 'VIVISCHERMO,SIRENA' || !H.idem) male.push('il salvataggio non prende i nomi nuovi o perde cifre e durata (giro 1970)'); }
+  console.log('G · icone ' + r.G.map(x => `${x.n} ${x.u ? 'si' : 'no'}`).join(' · ') + ` · nomi senza simbolo ${r.senza}/400`); for (const x of r.G) if (!x.u) male.push(`${x.n}: niente simbolo nell'offerta (giro 1929)`); if (new Set(r.G.map(x => x.u)).size < 4) male.push('icone delle offerte tutte uguali'); if (r.senza) male.push(`${r.senza} nomi senza simbolo o colore`);
   console.log('F · decalco della serata: ' + r.Fd.map(x => `${x.n} ${x.k}`).join(' · ')); if (r.Fd.length < 3) cieco.push('decalco della serata'); for (const x of r.Fd) if (x.k < 300) male.push(`${x.n}: logo vecchio sulla maglia della serata (giro 1928)`);
   console.log('C · fascia', JSON.stringify(r.F), 'stemma', JSON.stringify(r.Q)); if (!r.F) male.push('fascia di prima (20 x 5 cm)'); else { if (r.F.y + r.F.h > (r.Q ? r.Q.y - r.Q.h / 2 : 1.292)) male.push('lo sponsor tocca lo stemma'); if (r.F.x * r.F.h <= 0.2 * 0.05) male.push('fascia non piu\' grande'); }
 }
