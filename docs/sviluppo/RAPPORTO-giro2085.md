@@ -18,3 +18,5 @@ Voce nuova: «Dopo un gol o un assist l'eroe resta dove ha festeggiato, davanti 
 **Non toccato:** nelle azioni fallite la camera parte alle spalle dell'eroe e gli gira davanti in 0,7-1,9 s.
 
 **Guardiano** `npm run posto-2085` (~90 s, quattro scene, verde e rosso). Verdi: finale-1801, ritmo-1979, gol-diversi-1977, festa-libera-1806, cross-finale-1802, esultanza-fronte-1413, test:logic, mappa-unica. Gate completo non girato da qui (lo copre il treno).
+
+**Prova insieme al giro 1892** (70d4ab5d, copia a parte): unione senza conflitti; pallone-vista-2084, compagno-1807, vista-compagno-2083 e finale-1801 verdi. posto-2085: 3 scene su 4 al primo colpo, gi29 una volta senza campioni e poi giusta 9 volte su 9; da qui la ripetizione dichiarata delle scene non giudicate.
