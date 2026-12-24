@@ -3933,7 +3933,12 @@ function alPosto1426(n){return posto1426(n,"a");}
    (prima «contro Francia», «Sconfitti in FINALE da Francia»). I club restano come sono («contro FC Sardo»). */
 const _NAZ1426={"Italia":"f","Spagna":"f","Francia":"f","Germania":"f","Inghilterra":"fv","Portogallo":"m","Brasile":"m","Argentina":"fv","Olanda":"fv","Belgio":"m","Uruguay":"mv","Croazia":"f","Messico":"m","Colombia":"f","Svizzera":"f","Danimarca":"f","Marocco":"m","Senegal":"m","Giappone":"m","Stati Uniti":"p","Serbia":"f","Polonia":"f","Svezia":"f","Turchia":"f","Corea del Sud":"f","Nigeria":"f","Cile":"m","Australia":"fv","Camerun":"m","Egitto":"mv","Ghana":"m","Canada":"m"};
 const _ART1426={"":{f:"la ",m:"il ",fv:"l'",mv:"l'",p:"gli "},"contro":{f:"contro la ",m:"contro il ",fv:"contro l'",mv:"contro l'",p:"contro gli "},"da":{f:"dalla ",m:"dal ",fv:"dall'",mv:"dall'",p:"dagli "},"di":{f:"della ",m:"del ",fv:"dell'",mv:"dell'",p:"degli "},"a":{f:"alla ",m:"al ",fv:"all'",mv:"all'",p:"agli "},"con":{f:"con la ",m:"con il ",fv:"con l'",mv:"con l'",p:"con gli "}};
-function artNaz1426(nome,prep){const pr=prep||"";const g=_NAZ1426[String(nome==null?"":nome).trim()];if(!g||_no1426())return (pr?pr+" ":"")+(nome==null?"":nome);return _ART1426[pr][g]+String(nome).trim();}
+/* [giro 1783 · PO-2010] «La prima maglia della Italia»: MISURATO in tre carriere vere (diario, esordio in Nazionale). Nella tabella
+   l'Italia era «f» invece di «fv», cioe' «della/la/alla Italia». Ora un nome che comincia per vocale prende sempre l'apostrofo
+   («dell'Italia», «l'Italia»), anche se la tabella sbaglia. Rosso window.__CPM_NO_G1783. */
+function _gNaz1783(nome){const n=String(nome==null?"":nome).trim();let g=_NAZ1426[n];
+  if((g==="f"||g==="m")&&/^[AEIOUÀ-Ü]/i.test(n)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1783))g=g+"v";return g;}
+function artNaz1426(nome,prep){const pr=prep||"";const g=_gNaz1783(nome);if(!g||_no1426())return (pr?pr+" ":"")+(nome==null?"":nome);return _ART1426[pr][g]+String(nome).trim();}
 /* [giro 1426] «${artClub1426(club,"")}» / «${artClub1426(club,"di")}» con un nome qualsiasi: club («il FC Sardo», «dell'AT Manzanares»), nazionale
    («l'Italia», «della Francia», quando si gioca in Nazionale il nome della squadra e' la nazione) o ripiego gia' articolato
    («la squadra»: prima «il la squadra»). */
@@ -3960,7 +3965,7 @@ function corpoCammino1480(x,nuovo,euroSig){const _w=typeof window!=='undefined'?
   return "In "+comp+" non avevi ancora giocato "+artClub1426(x.club,"con")+(x.eliminated?", ed erano già fuori":"")+": il cammino è del club. "+Col+" segui il suo.";}
 function artClub1426(nome,prep){const pr=prep||"",n=String(nome==null?"":nome).trim(),P=_PRE1426[pr]||_PRE1426[""];
   if(_no1426())return ({"":"il ","di":"del ","a":"al ","da":"dal ","in":"nel ","con":"col ","su":"sul ","contro":"contro il "}[pr]||"il ")+n;
-  const g=_NAZ1426[n];if(g)return P[g==="m"?0:g==="p"?3:(g==="fv"||g==="mv")?2:1]+n;
+  const g=_gNaz1783(n);/* [giro 1783] anche qui l'Italia vuole l'apostrofo */if(g)return P[g==="m"?0:g==="p"?3:(g==="fv"||g==="mv")?2:1]+n;
   let m=n.match(/^(il|lo|la|i|gli|le) (.*)$/);if(m)return P[m[1]==="la"?1:m[1]==="le"?4:m[1]==="gli"||m[1]==="i"?3:0]+m[2];
   m=n.match(/^l'(.*)$/);if(m)return P[2]+m[1];
   if(/^[AEIOUaeiouÀ-Ü]/.test(n))return P[2]+n;
