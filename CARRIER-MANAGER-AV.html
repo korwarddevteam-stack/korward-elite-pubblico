@@ -72237,7 +72237,7 @@ function etich1775(){return _g1775()?{padding:'4px 11px',borderRadius:RAD.pill,b
 function _g1770(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1770);}catch(_e){return true;}}
 function _r1770(n){const v=Math.sin(n*12.9898+4.1)*43758.5453;return v-Math.floor(v);}
 /* i pentagoni veri: i 12 vertici dell'icosaedro sulla mappa della sfera, con le cuciture (come il pallone della firma, giro 1754) */
-function _tela1770(pallaTex){const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d'),im=g.createImageData(256,128),f=(1+Math.sqrt(5))/2,V=[],L=Math.hypot(1,f);
+function _tela1770(pallaTex){if(pallaTex&&pallaTex.name==='palla1797')return;/* [unione 1770+1797] il pallone di gara vero del giro 1797 non si ridipinge */const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d'),im=g.createImageData(256,128),f=(1+Math.sqrt(5))/2,V=[],L=Math.hypot(1,f);
   for(const a of [-1,1])for(const b of [-f,f])V.push([0,a,b],[a,b,0],[b,0,a]);
   for(let j=0;j<128;j++)for(let i=0;i<256;i++){const th=(j+0.5)/128*Math.PI,ph=(i+0.5)/256*Math.PI*2,x=-Math.cos(ph)*Math.sin(th),y=Math.cos(th),z=Math.sin(ph)*Math.sin(th);let a=-1,b=-1;for(const v of V){const d=(v[0]*x+v[1]*y+v[2]*z)/L;if(d>a){b=a;a=d;}else if(d>b)b=d;}
     const pent=a>0.945,cuc=Math.abs(a-0.945)<0.008||(!pent&&a-b<0.018),v=pent?28:cuc?150:240,k=(j*256+i)*4;im.data[k]=v;im.data[k+1]=v;im.data[k+2]=pent?32:v-3;im.data[k+3]=255;}
@@ -73406,7 +73406,7 @@ function _pallone1754(T,mesh,x,y,z){const W=window.__CPM_FIRMA1754||(window.__CP
   for(const a of [-1,1])for(const b of [-f,f]){V.push([0,a,b],[a,b,0],[b,0,a]);}const L=Math.hypot(1,f);
   for(let j=0;j<128;j++)for(let i=0;i<256;i++){const th=(j+0.5)/128*Math.PI,ph=(i+0.5)/256*Math.PI*2,p=[-Math.cos(ph)*Math.sin(th),Math.cos(th),Math.sin(ph)*Math.sin(th)];const D=V.map(v=>(v[0]*p[0]+v[1]*p[1]+v[2]*p[2])/L).sort((a,b)=>b-a);
     const pent=D[0]>0.945,cuc=Math.abs(D[0]-0.945)<0.008||(!pent&&D[0]-D[1]<0.018),v=pent?28:cuc?150:238,k=(j*256+i)*4;im.data[k]=v;im.data[k+1]=v;im.data[k+2]=pent?32:v-4;im.data[k+3]=255;}
-  g.putImageData(im,0,0);const m=mesh(new T.SphereGeometry(0.108,24,16),new T.MeshStandardMaterial({map:new T.CanvasTexture(c),roughness:0.45}),x,y,z);m.rotation.set(0.5,0.7,0.2);W.pallone=1;return m;}
+  g.putImageData(im,0,0);const m=mesh(new T.SphereGeometry(0.108,24,16),new T.MeshStandardMaterial({map:_pallaTex1797(T)||new T.CanvasTexture(c),roughness:0.45}),x,y,z);m.rotation.set(0.5,0.7,0.2);W.pallone=1;return m;}
 function _firma1178(o){const {T,scene,muroM,homeHex,nomeClub,sigla,escludi}=o;const W={pezzi:0,unite:0,chiamateUnite:0,foto:0,applique:0};
   const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=1;return t;};
   const ag=m=>{m.userData.s1178=1;scene.add(m);W.pezzi++;return m;};const S=(c,r,me)=>new T.MeshStandardMaterial({color:c,roughness:r==null?0.7:r,metalness:me||0});
