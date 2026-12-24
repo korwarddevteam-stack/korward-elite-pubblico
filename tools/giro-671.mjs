@@ -40,8 +40,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT_DEF = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const NO671 = () => process.env.CPM_NO_G671 === '1';
-export const TETTO_671 = 4, MACCHINE_671 = 20, RISERVA_671 = 2;/* = deploy-326 sezione C (giro 514): fuori dal treno 2 macchine */
-export const TETTO_TRENO_671 = 18;/* = TETTO_GRANDE / TETTO_TRENINO di tests/visual/ci-treno-308.mjs (il guardiano lo controlla) */
+export const TETTO_671 = 4, MACCHINE_671 = 20, RISERVA_671 = 3;/* = deploy-326 sezione C (giro 514): fuori dal treno 2 macchine */
+export const TETTO_TRENO_671 = 17;/* = TETTO_GRANDE / TETTO_TRENINO di tests/visual/ci-treno-308.mjs (il guardiano lo controlla) */
 export const WF_TRENO = '.github/workflows/verifica-guardiani.yml', WF_GIRO = '.github/workflows/trenino-giro-671.yml';
 export const RAMI_671 = ['sviluppo/**', 'claude/**'];
 export const NO731 = () => process.env.CPM_NO_G731 === '1';
