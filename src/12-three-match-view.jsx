@@ -3092,7 +3092,7 @@ function ThreeMatchView(props){
     //   di metà campo diventava un FILO storto e le righe apparivano incoerenti in prospettiva. Ora sono NASTRI
     //   mesh a LARGHEZZA REALE dipinti sul prato (come l'intro/IntroCinematic) → leggibili a ogni distanza/angolo.
     //   Stessa geometria/coordinate: cambia SOLO il rendering (nessuna riga spostata; logica di gioco intatta).
-    const lineMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.82,depthWrite:false,side:THREE.DoubleSide});/* [7.66.0 FIX collaudo PO «si vede solo il cerchio»] i nastri retti (perimetro/metà campo/aree) erano triangoli a winding rivolto in BASSO → FrontSide li CULLAVA (invisibili); il cerchio/dischetto (Ring/Circle rivolti in su) si vedevano. DoubleSide li rende da ogni lato. */
+    const lineMat=_g1676()?new THREE.MeshLambertMaterial({color:0,emissive:0xffffff,transparent:true,opacity:0.82,depthWrite:false}):new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.82,depthWrite:false,side:THREE.DoubleSide});/* [giro 1676] righe accese da se' ma della stessa famiglia dello stadio: cosi' prendono l'ombra senza un programma loro *//* [7.66.0 FIX collaudo PO «si vede solo il cerchio»] i nastri retti (perimetro/metà campo/aree) erano triangoli a winding rivolto in BASSO → FrontSide li CULLAVA (invisibili); il cerchio/dischetto (Ring/Circle rivolti in su) si vedevano. DoubleSide li rende da ogni lato. */
     const _LHW=0.16;// [7.69.0 collaudo PO «linee del fallo laterale non visibili»] mezza-larghezza riga (0.11→0.16): più leggibile a grazing-angle dalla camera bassa
     const _lineTris=[];// tutti i segmenti retti in UN buffer → 1 draw call
     const _seg=(x1,z1,x2,z2)=>{const dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz)||1;const px=-dz/L*_LHW,pz=dx/L*_LHW;
@@ -3118,7 +3118,7 @@ function ThreeMatchView(props){
     const _TLZ=33.2;// [7.69.0 collaudo PO] touchline TIRATA DENTRO dal bordo prato (34→33.2): era ESATTAMENTE sul confine prato/piazzale (z=±34 = mezzo prato 68) → a grazing-angle si fondeva col fondo. Ora è su prato pieno = leggibile.
     ln([[-_GLX,-_TLZ],[_GLX,-_TLZ],[_GLX,_TLZ],[-_GLX,_TLZ],[-_GLX,-_TLZ]]);ln([[0,-_TLZ],[0,_TLZ]]);// perimetro + linea di metà campo
     [-1,1].forEach(s=>{const gx=s*_GLX,ix=gx-s*16.5,si=gx-s*5.5;ln([[gx,-20.16],[ix,-20.16],[ix,20.16],[gx,20.16]]);ln([[gx,-9.16],[si,-9.16],[si,9.16],[gx,9.16]]);});// aree 18/6 yard
-    {const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(_lineTris,3));g.computeVertexNormals();scene.add(new THREE.Mesh(g,lineMat));}
+    {const g=new THREE.BufferGeometry();if(_g1676())for(let i=0,L=_lineTris;i<L.length;i+=9)if((L[i+5]-L[i+2])*(L[i+6]-L[i])-(L[i+3]-L[i])*(L[i+8]-L[i+2])<0)for(let k=0;k<3;k++){const t=L[i+3+k];L[i+3+k]=L[i+6+k];L[i+6+k]=t;}/* tutti i triangoli guardano in alto: basta la faccia davanti */g.setAttribute('position',new THREE.Float32BufferAttribute(_lineTris,3));g.computeVertexNormals();scene.add(new THREE.Mesh(g,lineMat));}
     // cerchio di centrocampo = ANELLO a larghezza reale (prima era una polilinea 1px) + dischetto + dischetti rigore
     {const cr=new THREE.Mesh(new THREE.RingGeometry(9.15-_LHW,9.15+_LHW,72),lineMat);cr.rotation.x=-Math.PI/2;cr.position.y=0.03;scene.add(cr);}
     {const cs=new THREE.Mesh(new THREE.CircleGeometry(0.17,18),lineMat);cs.rotation.x=-Math.PI/2;cs.position.y=0.03;scene.add(cs);}
@@ -3150,13 +3150,13 @@ function ThreeMatchView(props){
       const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');x.clearRect(0,0,256,256);
       let sd=866;const r=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;};
       const blob=(d,z,rad,a)=>{const pu=d/18*256,pv=(z+16)/32*256,ru=rad/18*256,rv=rad/32*256;x.save();x.translate(pu,pv);x.scale(ru,rv);
-        const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(58,44,28,'+a+')');g.addColorStop(0.55,'rgba(62,48,30,'+(a*0.55)+')');g.addColorStop(1,'rgba(66,52,34,0)');
+        const g=x.createRadialGradient(0,0,0,0,0,1);const s7=_g1677();g.addColorStop(0,(s7?'rgba(131,115,93,':'rgba(58,44,28,')+a+')');g.addColorStop(0.55,(s7?'rgba(135,120,96,':'rgba(62,48,30,')+(a*0.55)+')');g.addColorStop(1,s7?'rgba(139,124,102,0)':'rgba(66,52,34,0)');/* [giro 1677] stessi colori scritti in sRGB, come gli spalti: un programma solo per tutti e due */
         x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,Math.PI*2);x.fill();x.restore();};
       for(let i=0;i<16;i++)blob(0.6+r()*4.6,(r()-0.5)*8.5,1.1+r()*1.5,0.45+r()*0.3);/* bocca della porta: dove stanno portiere e mischie */
       for(let i=0;i<6;i++)blob(10+r()*2.2,(r()-0.5)*3.2,0.8+r()*1.0,0.35+r()*0.2);/* dischetto */
       for(let i=0;i<20;i++)blob(2.5+r()*13.5,(r()-0.5)*24,0.8+r()*1.3,0.14+r()*0.14);/* il resto dell'area, leggero */
-      {const im=x.getImageData(0,0,256,256),d=im.data;for(let p=0;p<d.length;p+=4){if(d[p+3]<8)continue;const k=r();if(k<0.30){d[p+3]=d[p+3]*0.35|0;}else if(k>0.88){d[p]=d[p]*0.7|0;d[p+1]=d[p+1]*0.7|0;d[p+2]=d[p+2]*0.7|0;d[p+3]=Math.min(255,d[p+3]*1.25)|0;}}x.putImageData(im,0,0);}/* grana: la terra calpestata non e' una nebbia */
-      const tex=new THREE.CanvasTexture(c);
+      {const im=x.getImageData(0,0,256,256),d=im.data;for(let p=0;p<d.length;p+=4){if(d[p+3]<8)continue;const k=r();if(k<0.30){d[p+3]=d[p+3]*0.35|0;}else if(k>0.88){const q7=_g1677()?0.85:0.7;d[p]=d[p]*q7|0;d[p+1]=d[p+1]*q7|0;d[p+2]=d[p+2]*q7|0;d[p+3]=Math.min(255,d[p+3]*1.25)|0;}}x.putImageData(im,0,0);}/* grana: la terra calpestata non e' una nebbia */
+      const tex=new THREE.CanvasTexture(c);if(_g1677())tex.encoding=THREE.sRGBEncoding;
       [-1,1].forEach(s=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(18,32),new THREE.MeshLambertMaterial({map:tex,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
         m.rotation.x=-Math.PI/2;m.position.set(s*(_GLX-9),0.02,0);if(s>0)m.scale.x=-1;/* u=0 sulla linea di porta da entrambi i lati */
         m.renderOrder=-1;m.receiveShadow=true;m.visible=false;m.name='usura866';scene.add(m);_S866.usura.push(m);});
@@ -3402,7 +3402,7 @@ function ThreeMatchView(props){
       try{if(typeof window!=='undefined')window.__CPM_FONDALE70={tipo:_paese70?"paese":"citta",fondo1239:_f1239,tpl:_tp70||null,cap:_cp70,R:_R70,tod};}catch(_e){}
     }}catch(_e70){}
     /* [giro 1676 PO-1903] la luce dell'ora: prima dei giocatori, cosi' veste solo stadio, prato e righe */
-    let _lu1676=null;try{if(_g1676()&&sr.current.stadiumRoot){lineMat.userData.riga1676=true;_lu1676=luce1676(renderer,sr.current.stadiumRoot,tod,wfx);_lu1676.applica(scene);
+    let _lu1676=null;try{if(_g1676()&&sr.current.stadiumRoot){_lu1676=luce1676(renderer,sr.current.stadiumRoot,tod,wfx);_lu1676.applica(scene);
       if(_lu1676.ora==='day'||_lu1676.ora==='dusk'){const q=_lu1676.sole,k=95/Math.hypot(q[0],q[1],q[2]);sun.position.set(q[0]*k,Math.max(q[1]*k,48),q[2]*k);}/* l'ombra dei giocatori va dalla stessa parte (al tramonto non piu' lunga di due corpi) */
       sr.current._lu1676=_lu1676;sr.current._sole1676=[sun.position.x,sun.position.z];if(typeof window!=='undefined')window.__CPM_LUCE1676={ora:_lu1676.ora,disegni:_lu1676.disegni,alto:+_lu1676.alto.toFixed(1),materiali:_lu1676.materiali,U:_lu1676.U};}}catch(_e){try{console.warn('[CPM-1676]',_e&&_e.message);}catch(_e2){}}
     // Factory giocatore (MeshPhong procedurale)
@@ -5122,7 +5122,7 @@ function ThreeMatchView(props){
           const _lin222=h=>(typeof window!=='undefined'&&window.__CPM_NO_G222)?h:'#'+new THREE.Color(h).convertSRGBToLinear().getHexString();
           _applyHyperKit(visual,{shirt:_lin222('#f4d43c'),shorts:_lin222('#1b2638'),socks:'#1b2638',shoes:_lin222('#111827')},appr);if(_lu1705)_lu1705.prepara(visual,false);
           const mx=new THREE.AnimationMixer(visual),idle=mx.clipAction(idleClip);idle.play();mx.setTime(index*.18);
-          const flag=new THREE.Group(),pole=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.52,5),new THREE.MeshLambertMaterial({color:0x303845}));
+          const flag=new THREE.Group(),pole=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.52,5),new THREE.MeshLambertMaterial({color:0x303845}));if(sr.current._lu1676)sr.current._lu1676.veste(pole.material);
           pole.position.y=.26;flag.add(pole);const cloth=new THREE.Mesh(new THREE.PlaneGeometry(.28,.18),new THREE.MeshBasicMaterial({color:0xffb020,side:THREE.DoubleSide}));cloth.position.set(.14,.43,0);flag.add(cloth);flag.position.set(index?-.34:.34,1.02,.05);root.add(flag);
           marker.add(root);made.push({root,visualRoot:visual,mx,idle,proc:marker,_hyper:true,_hyperAssistant:true});
         });
@@ -6635,7 +6635,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
      _ceremonyCarpet.rotation.x=-Math.PI/2;_ceremonyCarpet.position.set(0,0.07,0);_ceremonyCarpet.visible=false;scene.add(_ceremonyCarpet);}
     // 3DV-TIFO: tifo sulle CURVE dietro le porte (gli spalti più in vista nella camera) — bandiere alte, striscioni, sciarpe
     const _mkBigFlag=(x,z,tex,home,yv)=>{const fg=new THREE.Group();/* [7.184.0] yv = quota della fila (anelli curva) */
-      const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,6.5,6),new THREE.MeshLambertMaterial({color:0x8f95a0}));pole.position.y=3.25;fg.add(pole);
+      const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,6.5,6),new THREE.MeshLambertMaterial({color:0x8f95a0}));if(sr.current&&sr.current._lu1676)sr.current._lu1676.veste(pole.material);pole.position.y=3.25;fg.add(pole);
       const piv=new THREE.Group();piv.position.set(0,5.4,0);/* [7.182.0] pivot sull asta (vedi _mkFlag) */
       const fl=new THREE.Mesh(new THREE.PlaneGeometry(3.4,2.0),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
       const _fsc=0.84+((Math.abs(Math.round(x*11+z*17))+_tifoSeed)%8)*0.05;fl.scale.set(_fsc,_fsc,1);
@@ -17012,6 +17012,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            invece di ribaltarsi) e il risultato si riporta indietro. La simulazione non viene toccata.
            __CPM_NO561 = rosso: camera del 7.560, nessun cambio campo. */
         const _mir732=!(typeof window!=='undefined'&&window.__CPM_NO732)&&P.half===2;/* [7.732.0] alla ripresa lo stadio ruota di 180 gradi (vedi buildStadium): la camera NON ruota piu' col 7.561, altrimenti l'eroe attaccherebbe verso lo spettatore */
+        if(_lu1676&&!_lu1676.tardi){_lu1676.tardi=1;_lu1676.applica(scene,1);}/* [giro 1676] panchine, bandierine e arredi nati dopo: stessa ombra e stesso programma dello stadio */
         {const _rt=sr.current.stadiumRoot;if(_rt){const _ty=_mir732?Math.PI:0;if(Math.abs(_rt.rotation.y-_ty)>1e-6)_rt.rotation.y=_ty;if(_lu1676&&_lu1676.U.uK76.value.x!==(_mir732?-1:1)){const v=_mir732?-1:1,q=sr.current._sole1676;_lu1676.gira(v);if(_lu1676.ora==='day'||_lu1676.ora==='dusk'){sun.position.x=q[0]*v;sun.position.z=q[1]*v;if(_omb2112&&!_omb2112.night)for(const l of _omb2112.lights){l.x*=-1;l.z*=-1;}}}
         if(sr.current._bag1678)sr.current._bag1678.U.uS8.value=_mir732?-1:1;/* il riflesso gira con lo stadio */}if(typeof window!=='undefined'&&window.__CPM_REC){try{window.__CPM_MIR732={half:P.half,rot:_rt?+_rt.rotation.y.toFixed(3):null,on:_mir732?1:0};}catch(_e){}}}
         const _r561=!(typeof window!=='undefined'&&window.__CPM_NO561)&&!_mir732&&P.matchPhase==="playing"&&!P.ceremony&&!P.shootout;

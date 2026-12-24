@@ -1950,12 +1950,12 @@ function luce1676(renderer,radice,tod,wfx){
     'float l=(d76(s.xy,z)*2.0+d76(s.xy+u,z)+d76(s.xy-u,z)+d76(s.xy+w*0.6,z)+d76(s.xy-w*0.6,z))/6.0;',
     'return mix(uO76,uL76,l)*(1.0-uK76.z*smoothstep(3.0,uK76.w,vP76.y));}',''].join('\n');
   const F={U,rt,ora,disegni:n,alto,materiali:0,sole:P.s,fatti:new WeakSet(),
-    veste(m){const pr=m&&m.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile;if(!m||F.fatti.has(m)||!(m.isMeshLambertMaterial||m.userData.riga1676)||(m.side===THREE.DoubleSide&&!pr&&!m.userData.riga1676))return;/* i pochi pezzi a due facce, i pali e l'usura restano coi materiali di serie: ogni famiglia in piu' e' un programma da compilare prima del fischio */F.fatti.add(m);const pre=m.onBeforeCompile,pk=m.customProgramCacheKey.bind(m),proto=THREE.Material.prototype,k0=pre===proto.onBeforeCompile?'':(m.customProgramCacheKey===proto.customProgramCacheKey?pre.toString():pk());
+    veste(m){if(!m||F.fatti.has(m)||!m.isMeshLambertMaterial)return;/* si veste TUTTA la famiglia Lambert della scena, arredi compresi: una famiglia mezza vestita sono due programmi da compilare prima del fischio (misurato: 0 in piu' cosi', 3-6 a meta') */F.fatti.add(m);const pre=m.onBeforeCompile,pk=m.customProgramCacheKey.bind(m),proto=THREE.Material.prototype,k0=pre===proto.onBeforeCompile?'':(m.customProgramCacheKey===proto.customProgramCacheKey?pre.toString():pk());
       m.onBeforeCompile=function(sh,re){if(pre!==proto.onBeforeCompile)pre.call(this,sh,re);if(sh.vertexShader.indexOf('#include <project_vertex>')<0||sh.fragmentShader.indexOf('#include <tonemapping_fragment>')<0)return;Object.assign(sh.uniforms,U);
         sh.vertexShader='varying vec3 vP76;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvP76=cameraPosition+mvPosition.xyz*mat3(viewMatrix);');
         sh.fragmentShader=GL+sh.fragmentShader.replace('#include <tonemapping_fragment>','gl_FragColor.rgb*=luce76();\n#include <tonemapping_fragment>');};
       m.customProgramCacheKey=()=>'l1676|'+k0;m.needsUpdate=true;F.materiali++;},
-    applica(rad){rad.traverse(o=>{if(!o.material||!(o.isMesh))return;(Array.isArray(o.material)?o.material:[o.material]).forEach(F.veste);});},
+    applica(rad,tardi){rad.traverse(o=>{if(!o.material||!o.isMesh||(tardi&&o.isSkinnedMesh))return;(Array.isArray(o.material)?o.material:[o.material]).forEach(F.veste);});},
     gira(v){U.uK76.value.x=v;},via(){rt.dispose();}};
   return F;
 }

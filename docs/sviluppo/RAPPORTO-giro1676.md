@@ -10,11 +10,11 @@ spalti, muri e righe si dividono in parte al sole e parte in ombra, con colori p
 | Punti cambiati dall'ombra | 57,4 % | 20,3 % | 25,5 % |
 
 **Interruttore:** `__CPM_NO_G1676`. In qualità ridotta non si accende.
-**Costo (budget-1631 e censimento dei programmi, corpi accesi):** 3 programmi in più di giorno (71 contro 68); disegni e triangoli uguali. La prima
-stesura ne aggiungeva 6: pali, usura e pezzi a due facce sono tornati ai materiali di serie. budget-1631 resta ROSSO: di notte e con la
-pioggia i programmi erano già oltre il tetto (giri 1705/1706), e la durata del fotogramma sul banco (senza scheda grafica) sfora anche coi tre giri spenti.
+**Costo (corpi accesi, 412 px):** nessun programma grafico in più (68 contro 68 coi giri spenti), disegni e triangoli uguali; `budget-1631` VERDE, 6 scene sotto i
+tetti. La prima stesura ne aggiungeva 6: una famiglia di materiali vestita a metà sono due programmi. Ora si veste tutta la famiglia Lambert della scena (anche
+panchine e bandierine, al primo fotogramma), le righe del campo usano lo stesso materiale dello stadio e la terra dell'area di porta la stessa codifica degli spalti.
 **Limiti:** il bordo dell'ombra al tramonto è un po' a gradini; i calciatori non si scuriscono quando entrano in ombra. Mai visto su un telefono vero.
-**Controlli toccati:** `prato-1671` misura il taglio dell'erba con l'ombra spenta nei due bracci (l'ombra tagliava il riquadro). La sua riga «disegni» è
+**Controlli toccati:** `prato-1671` misura il taglio dell'erba con l'ombra spenta nei due bracci (l'ombra tagliava il riquadro). Ultima corsa VERDE; la sua riga «disegni» è
 instabile anche coi tre giri spenti (day 258 contro 212): conta i calciatori in quadro. `ombra-1691` è rosso anche coi tre giri spenti
 (2 fotogrammi in volo, ne vuole 3): non è di questi giri.
 **Memoria (`memoria-275`, partite di fila, corpi accesi):** all'avvio della 2ª partita 525 MB, contro 527 della 7.999.679 senza questi giri e 534 coi tre giri
