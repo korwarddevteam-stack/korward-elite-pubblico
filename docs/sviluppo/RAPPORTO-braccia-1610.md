@@ -341,3 +341,16 @@ Causa: la gamba e' una trama dipinta prima che la scena converta i colori dei ma
 Correzione: `_gambe1880` (src/16) ridipinge la gamba dal colore vero del braccio, scurisce e scalda i soli toni chiari, e nel pigiama la gamba prende il colore dei calzoncini.
 Guardiano `bimbi-pelle-1880`: scarto gamba/braccio 1-9 (rosso `__CPM_NO_G1880` 12-30), blu/rosso del viso piu' chiaro 0,66 e 0,71 (rosso 0,81 e 0,87). Foto `bimbi-pelle-1880-prima-dopo.jpg`.
 Verdi: bimbi-pelle-1880, bimbo-1108, mani-bimbi-1581, mappa-unica, test:logic, pelle-scura-433 (rifatto in sottofondo, in parte sul codice del 1880). bimbo-1109: braccio verde verde, i due bracci rossi oltre il tempo. Non giudicati: pelle-1046, portiere-265. Non girati: catena completa, partita-vera, validate-situations.
+
+## Giro 1881 / PO-2108 — in ospedale e alla beneficenza l'eroe ha le braccia sciolte e saluta
+Sintomo: per tutta la scena mani congiunte sulla pancia, spalle alte e squadrate (clip di applauso Rohr sul corpo in tuta).
+Correzione (`_vivo1881`, src/16): clip di attesa, braccia lungo i fianchi, gambe alla larghezza naturale, due saluti con la destra (gomito basso, palmo avanti, avambraccio che ondeggia), sguardo che passa sui bambini davanti o sulla platea. La mira della mano si corregge a passi: con le ossa a scala non uniforme un passo solo sbagliava di 1-2 cm e la mano scattava.
+Guardiano `saluto-1881`: polsi distanti 1,28 larghezze di spalle (rosso `__CPM_NO_G1881` 0,33), saluto oltre 3 s sopra la spalla, polso piegato al massimo 29 gradi, scatti 1-2,7 cm per passo (soglia 3,5). Foto `saluto-1881-prima-dopo.jpg`.
+
+## Giro 1882 / PO-2109 — alla firma le mani posano sulla scrivania
+Sintomo: le due mani del presidente e la sinistra dell'eroe tese a mezz'aria sopra il piano.
+Causa misurata sulla pelle: punto piu' basso 6-15 mm sopra il sottomano, dita fino a 50 mm; il pollice della posa distesa pende 6 cm e teneva su la mano.
+Correzione (`_posaMano1882`): mano in piano, dita appena piegate, pollice accanto all'indice, polso che scende finche' la pelle tocca, ombra di contatto. 86 ms una volta sola all'apertura.
+Guardiano `mani-firma-1882`: pelle a 1,4-1,6 mm, dita entro 12 mm (rosso `__CPM_NO_G1882` 14-50). Foto `mani-firma-1882-prima-dopo.jpg`.
+Verdi per i due giri: saluto-1881, mani-firma-1882, ospedale-1170, ospedale-1772, impegni-863 (braccio verde), pelle-1043, bimbi-pelle-1880, braccia-1875, polso-1878, viso-braccia-1879, firma-1019 (da solo), firma-1029, firma-1178 (attesa aggiornata: una applique dal giro 1775), firma-1617, firma-1754, penna-firma-1819, foto-firma-1820, test:logic, mappa-unica. Pelle-1046 verde sul 1880.
+Rossi gia' presenti sulla base 1f1bb2a4 (rifatti li'): bimbi-1095 B (teste cotte 0/4 e 0/3), piedi-a-terra-1716 (il braccio rosso non cade piu'). Non girati: catena completa, partita-vera, validate-situations.
