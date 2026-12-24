@@ -32605,7 +32605,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                serve a distinguerli: beat, p, posizione, e se QUESTO frame ha rimappato. */
             if(typeof window!=='undefined'&&window.__CPM_BV613!==undefined){try{const _a613=window.__CPM_BV613;
               if(_a613.length<3000)_a613.push({t:Math.round(performance.now()),bi,k:sg.kind||null,p:+p.toFixed(3),x:+_bxg.toFixed(2),y:+_byg.toFixed(2),fx:+_f0387[0].toFixed(1),tx:+sg.to[0].toFixed(1),rm:sr.current._rm613?1:0,bx0:_pre613?_pre613.x:null,by0:_pre613?_pre613.y:null,fu:(_f0387===sg.from)?0:1});sr.current._rm613=0;}catch(_e){}}
-            const _arcH=sg.kind==="cross"?4.2:sg.kind==="through"?0.35:(sg.kind==="pass"||sg.kind==="give")?1.0:0.0;
+            /* [giro 1568 PO-1795 — rosso __CPM_NO_G1568] IL PASSAGGIO CORTO VA RASOTERRA. Ogni passaggio e restituzione della costruzione
+               aveva la stessa gobba di 1,0 u (pallone a 1,22 u, all'altezza del petto) anche sull'uno-due a 8-12 u: a schermo un pallonetto,
+               non un passaggio. Ora la gobba dipende dalla lunghezza del passaggio: 0,08 fino a 16 u, poi cresce fino a 1,0 a 34 u
+               (il cambio di campo resta alto). Il moto in pianta non cambia. */
+            const _d1568=(sg.kind==="pass"||sg.kind==="give")&&_f0387&&sg.to?Math.hypot(sg.to[0]-_f0387[0],(sg.to[1]-_f0387[1])*0.68):0;
+            const _h1568=(typeof window!=='undefined'&&window.__CPM_NO_G1568)?1.0:(_d1568<=16?0.08:Math.min(1.0,0.08+(_d1568-16)/18*0.92));
+            const _arcH=sg.kind==="cross"?4.2:sg.kind==="through"?0.35:(sg.kind==="pass"||sg.kind==="give")?_h1568:0.0;
             /* [giro 342 PO-629] l'ultimo tratto prima di un colpo di testa porta il pallone ALLA quota del colpo senza gobba: MISURATO (gi108
                spizzata) col seno di 0,35 sul tratto di controllo il pallone passava sopra la testa (0,15 u a -0,04 s), poi scendeva sotto e il
                colpo partiva a 0,41-0,46 u; e sui cross il pallone «galleggiava» accanto alla testa (velocita' minima 0-0,4 u/s). */
