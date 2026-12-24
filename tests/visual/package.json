@@ -1661,6 +1661,10 @@
     "colletto-1817": "node colletto-1817.mjs",
     "penna-firma-1819": "node penna-firma-1819.mjs",
     "foto-firma-1820": "node foto-firma-1820.mjs",
+    "gambe-1821": "node gambe-1821.mjs",
+    "forza-mister-1822": "node forza-mister-1822.mjs",
+    "corpo-eroe-1823": "node corpo-eroe-1823.mjs",
+    "corsa-ritiro-1824": "node corsa-ritiro-1824.mjs",
     "autografi-1613": "node autografi-1613.mjs",
     "spalla-1614": "node spalla-1614.mjs",
     "maglia-1615": "node maglia-1615.mjs",
@@ -1668,7 +1672,6 @@
     "firma-1617": "node firma-1617.mjs",
     "applauso-1618": "node applauso-1618.mjs",
     "gala-1619": "node gala-1619.mjs",
-    "seduto-1623": "node seduto-1623.mjs",
     "seduto-1710": "node seduto-1710.mjs"
   },
   "dependencies": {
