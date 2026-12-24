@@ -8,7 +8,7 @@
 import fs from 'fs';
 import { PNG } from 'pngjs';
 import { startServer, launchBrowser, apriPartita780, sleep } from './lib/harness.mjs';
-const FLAG = (process.env.FL || '').split(',').filter(Boolean), ROSSO = FLAG.includes('__CPM_NO_G1586');
+const FLAG = (process.env.FL || '').split(',').filter(Boolean), ROSSO = FLAG.includes('__CPM_NO_G1586'); if (ROSSO && !FLAG.includes('__CPM_NO_G1740')) FLAG.push('__CPM_NO_G1740');/* giro 1325: il giro 1740 toglie pelle e stoffa coperte e risolve lo stesso difetto: il rosso spegne anche quello */
 const srv = await startServer(); const b = await launchBrowser();
 const prepara = p => p.addInitScript(f => { window.__CPM_GLB = true; window.__CPM_CER_HOLD = 1; const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv); const O = T.WebGLRenderer; const N = function (o) { const rr = new O(o); const r0 = rr.render.bind(rr); rr.render = (sc, cam) => { if (sc && sc.isScene && cam && cam.isPerspectiveCamera) { window.__RR = rr; window.__SC = sc; } return r0(sc, cam); }; return rr; }; N.prototype = O.prototype; T.WebGLRenderer = N; }, 5); for (const k of f) window[k] = 1; }, FLAG);
 const { page } = await apriPartita780(b, srv.address().port, { skipLoadAll: true, name: 'Orlo1586' }, { pagina: { viewport: { width: 412, height: 915 } }, prepara });
