@@ -3655,7 +3655,7 @@ function ThreeMatchView(props){
       if(typeof window!=='undefined'&&window.__CPM_PIEDI451){const S=window.__CPM_P469||(window.__CPM_P469={att:0,passi:0});S.att++;}
     }catch(_e469){try{window.__CPM_E469=String(_e469&&_e469.message||_e469);}catch(_e){}}};
     const _piedi77=(av)=>{try{if(!av||!av.visualRoot||!av._footL||!av._footR||!av.proc||!av.proc._isHero)return;
-      let cer=false;try{cer=ceremonyT>=0;}catch(_e){}
+      let cer=false,_en1857=1;try{cer=ceremonyT>=0;}catch(_e){}
       /* [giro 73 PO-283 «sembra colpire con la testa ma poi calcia con il piede in semi sforbiciata»] MISURATO (corpi-073, angolo
          «Stacco in corsa potente» fallito, GLB acceso): la clip `header` e' pulita (i due piedi salgono e scendono insieme), il calcio
          lo fa il DISAPPUNTO che segue (mx-disappunto, «Golf Bad Shot» 0,5-2,6 s): in cgtrader-clip-po.glb il suo bacino ha DUE chiavi
@@ -3663,7 +3663,12 @@ function ThreeMatchView(props){
          piedi a 0,54-0,58 dal prato col bacino inchiodato a 1,022 — un corpo sospeso che scalcia. Stessa classe di riparaCadute7.
          Qui, finche' il disappunto ha peso, il corpo scende di quanto il piede piu' basso sta sopra la quota a terra (come in
          cerimonia, solo verso il basso). Rosso __CPM_NO_STACCO073. */
-      if(!cer&&av._gDisapp&&av._gAct===av._gDisapp&&(av._gw||0)>0.05&&!(typeof window!=='undefined'&&window.__CPM_NO_STACCO073))cer=true;
+      if(!cer&&av._gDisapp&&av._gAct===av._gDisapp&&(av._gw||0)>0.05&&!(typeof window!=='undefined'&&window.__CPM_NO_STACCO073)){cer=true;
+        /* [giro 1857 PO-2084, rosso __CPM_NO_G1857] CHI SBAGLIA IL TIRO ATTERRA, NON CADE A SCATTO. MISURATO (37 tiri fuori, passo 33 ms, ossa del corpo
+           disegnato): quando il disappunto parte mentre il calcio e' ancora nel suo saltello (due piedi a 0,1-0,26 u dal prato), questa discesa si
+           applicava INTERA al primo fotogramma: bacino e testa giu' di 0,24-0,30 u in 33 ms e piede d'appoggio sotto l'erba. Ora entra con la
+           stessa curva della dissolvenza fra i due gesti (giro 1591, 0,28 s): il corpo scende mentre la posa cambia. */
+        if(!(typeof window!=='undefined'&&window.__CPM_NO_G1857))_en1857=((av._gPrev&&av._gIn1591!=null)?Math.min(1,av._gIn1591):1)*Math.min(1,av._gw||0);/* il peso: dopo la testa il gesto parte dalla corsa, col piede alzato del passo (misurato: 0,09 u sotto l'erba) */}
       const vr=av.visualRoot;if(av._vr77!==vr){if(av._vr77&&av._off77)av._vr77.position.y=av._vy77;av._vr77=vr;av._vy77=vr.position.y;av._off77=0;}
       const ry=av.root?av.root.position.y:0;
       if(!cer||(typeof window!=='undefined'&&window.__CPM_NO_PIEDI77)||av.proc.position.y>0.3){if(av._off77){vr.position.y=av._vy77;av._off77=0;}
@@ -3679,7 +3684,7 @@ function ThreeMatchView(props){
       const _f203=(typeof window!=='undefined'&&window.__CPM_NO_PIEDI203)?f0:Math.max(f0,av._fs203!=null?0.95*av._fs203:0.0634*(av._h||1.86));
       vr.position.y=av._vy77;vr.updateMatrixWorld(true);
       av._footL.getWorldPosition(_v77);const l=_v77.y;av._footR.getWorldPosition(_v77);const raw=Math.min(l,_v77.y)-ry;
-      const d=raw-_f203;if(d<=0.005){av._off77=0;return;}
+      const d=(raw-_f203)*_en1857;if(d<=0.005){av._off77=0;return;}
       (vr.parent||vr).getWorldScale(_s77);const k=_s77.y||1;
       vr.position.y=av._vy77-d/k;av._off77=d;vr.updateMatrixWorld(true);}catch(_e){}};
     /* [7.999.77+ Parte 1 prompt PO «le braccia del mister sono storte o incrociate nelle feste»] CAUSA MISURATA
