@@ -11866,24 +11866,44 @@ function _maglia1109(x,w,h,k){const s=k.shirt||'#cccccc',c2=k.c2||'#f0f0f0',p=k.
    le spalle alte e squadrate e i gomiti larghi: una statua contratta. Ora: clip di attesa, braccia lungo i fianchi, sguardo che passa da un bambino all'altro (o sulla platea) e un saluto con la
    destra: mano all'altezza dell'orecchio, gomito basso, palmo verso chi guarda, avambraccio che ondeggia sul gomito. Tutto funzione del tempo di scena, nessun sorteggio; la posa della clip si
    rimette in testa al fotogramma (nessuna deriva). Rosso __CPM_NO_G1881. */
+/* [giro 2017 · PO-2244] «Braccio storto nella scena 3d in ospedale con i bimbi» (Antonio 24/12): x va dalla spalla sinistra alla destra, quindi x per y punta DIETRO la schiena, non davanti. La mano del
+   saluto saliva dietro la spalla col palmo all'indietro e il gomito all'altezza della spalla; a riposo l'avambraccio andava indietro oltre il braccio. Ora z e' davvero «avanti» e il saluto si
+   costruisce dal gomito: braccio poco staccato dal busto, avambraccio che si piega passando davanti, palmo verso chi guarda, dita aperte come nella posa di riposo del modello. Rosso __CPM_NO_G2017. */
+const _g2017=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2017);
 const _g1881=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1881);
-const SALUTI1881={ospedale:[[1.6,3.2],[8.2,2.6]],beneficenza:[[1.4,3.6],[7.4,3.0]]};/* [inizio, durata] in secondi di scena */
+const SALUTI1881={ospedale:[[1.6,3.4],[8.2,3.2]],beneficenza:[[1.4,3.6],[7.4,3.0]]};/* [inizio, durata] in secondi di scena */
+function _dita2017(av,B){let sk=null;av.traverse(o=>{if(!sk&&o.isSkinnedMesh&&o.skeleton&&B.hand_r&&o.skeleton.bones.includes(B.hand_r))sk=o.skeleton;});if(!sk)return [];const T=THREE,D=[],m=new T.Matrix4(),p=new T.Vector3(),c=new T.Vector3();
+  for(const n of ['thumb','index','middle','ring','pinky'])for(const k of ['01','02','03']){const o=B[n+'_'+k+'_r'],i=sk.bones.indexOf(o),j=o?sk.bones.indexOf(o.parent):-1;if(i<0||j<0)continue;const q=new T.Quaternion();
+    m.copy(sk.boneInverses[i]).invert().premultiply(sk.boneInverses[j]).decompose(p,q,c);D.push([o,q.normalize()]);}return D;}/* dita della destra nella posa di riposo del modello: mano aperta */
 function _vivo1881(av,tipo,mete){const T=THREE,B={},V=()=>new T.Vector3(),Q=()=>new T.Quaternion();av.traverse(o=>{if(o.isBone&&!B[o.name])B[o.name]=o;});
   const [U,F,H,UL,I,M,P]=['upperarm_r','lowerarm_r','hand_r','upperarm_l','index_01_r','middle_01_r','pinky_01_r'].map(n=>B[n]),FL=B.lowerarm_l,HL=B.hand_l;if(!U||!F||!H||!UL||!FL||!HL||!I||!M||!P)return null;
-  const W={a:V(),b:V(),c:V(),d:V(),e:V(),n:V(),f:V(),g:V(),t:V(),q:Q(),q2:Q(),qp:Q(),hq:Q(),m:new T.Matrix4()},x=V(),y=V().set(0,1,0),z=V(),a=V(),b=V(),h1=V(),po=V(),fd=V(),pn=V(),qh=Q(),m3=new T.Matrix4(),TOC=[U,F,H,UL,FL,HL].concat(B.lowerarm_twist_01_r?[B.lowerarm_twist_01_r]:[]),pre=TOC.map(o=>o.quaternion.clone());
-  let base=null,fatto=false,sg=null,mira=null;const G=SALUTI1881[tipo]||[],R={w:0};
-  const mano=()=>{av.updateMatrixWorld(true);const h=H.getWorldPosition(V()),f=M.getWorldPosition(V()).sub(h).normalize(),s=I.getWorldPosition(V()).sub(P.getWorldPosition(V())).normalize(),n=V().crossVectors(s,f).normalize(),qi=H.getWorldQuaternion(Q()).normalize().invert();
+  const W={a:V(),b:V(),c:V(),d:V(),e:V(),n:V(),f:V(),g:V(),t:V(),q:Q(),q2:Q(),qp:Q(),hq:Q(),m:new T.Matrix4()},x=V(),y=V().set(0,1,0),z=V(),a=V(),b=V(),h1=V(),po=V(),fd=V(),pn=V(),qh=Q(),m3=new T.Matrix4(),g17=_g2017(),DITA=g17?_dita2017(av,B):[],TOC=[U,F,H,UL,FL,HL].concat(B.lowerarm_twist_01_r?[B.lowerarm_twist_01_r]:[]).concat(DITA.map(d=>d[0])),pre=TOC.map(o=>o.quaternion.clone());
+  let base=null,baseL=null,fatto=false,sg=null,mira=null;const G=SALUTI1881[tipo]||[],R={w:0};
+  const mano=(H1=H,M1=M,I1=I,P1=P,vs=1)=>{if(!M1||!I1||!P1)return null;av.updateMatrixWorld(true);const h=H1.getWorldPosition(V()),f=M1.getWorldPosition(V()).sub(h).normalize(),s=I1.getWorldPosition(V()).sub(P1.getWorldPosition(V())).normalize(),n=V().crossVectors(s,f).normalize().multiplyScalar(vs),qi=H1.getWorldQuaternion(Q()).normalize().invert();
     f.applyQuaternion(qi);n.applyQuaternion(qi);return new T.Matrix4().makeBasis(f,n,V().crossVectors(f,n)).transpose();};
   const mirata=(u0,f0,h0,tv,sw)=>{const of=u0.userData.of1881||(u0.userData.of1881=new T.Vector3()),q3=[u0,f0,h0].map(o=>o.quaternion.clone()),tc=tv.clone().add(of);let m=1e9,k=0.6;const ot=new T.Vector3();for(let i=0;i<14;i++){[u0,f0,h0].forEach((o,j)=>o.quaternion.copy(q3[j]));u0.updateMatrixWorld(true);_ik1581(u0,f0,h0,tc,W,po);h1.setFromMatrixPosition(h0.matrixWorld);const e=h1.distanceTo(tv);if(e<m){m=e;ot.copy(tc);}else k*=0.7;if(e<sw*0.003)break;tc.addScaledVector(h1.sub(tv),-k);}
     if(ot.distanceTo(tc)>1e-9){[u0,f0,h0].forEach((o,j)=>o.quaternion.copy(q3[j]));u0.updateMatrixWorld(true);_ik1581(u0,f0,h0,ot,W,po);}of.copy(ot).sub(tv);if(m>sw*0.02||of.length()>sw*0.15)of.set(0,0,0);R.err=Math.max(R.err||0,m/sw);R.of=Math.max(R.of||0,ot.distanceTo(tv)/sw);};/* il corpo ha ossa a scala non uniforme: un passo solo manca la mira di 1-2 cm, e a tratti (la mano scattava) */
   R.disfa=()=>{if(fatto){TOC.forEach((o,i)=>o.quaternion.copy(pre[i]));fatto=false;}};
   R.posa=(t,dt)=>{TOC.forEach((o,i)=>pre[i].copy(o.quaternion));fatto=true;
     /* a riposo: braccia lungo i fianchi (la clip di attesa le tiene piegate con le mani davanti all'inguine), la clip resta come respiro */
-    av.updateMatrixWorld(true);a.setFromMatrixPosition(U.matrixWorld);b.setFromMatrixPosition(UL.matrixWorld);{const sw=a.distanceTo(b);x.subVectors(a,b);x.y=0;x.normalize();z.crossVectors(x,y);
+    av.updateMatrixWorld(true);a.setFromMatrixPosition(U.matrixWorld);b.setFromMatrixPosition(UL.matrixWorld);{const sw=a.distanceTo(b);x.subVectors(a,b);x.y=0;x.normalize();z.crossVectors(x,y);if(g17)z.negate();
       for(const [u0,f0,h0,s,o] of [[U,F,H,1,a],[UL,FL,HL,-1,b]]){const L=o.distanceTo(W.c.setFromMatrixPosition(f0.matrixWorld))+W.c.distanceTo(h1.setFromMatrixPosition(h0.matrixWorld));
-        const t0=o.clone().addScaledVector(y,-L*0.955).addScaledVector(x,s*sw*0.13).addScaledVector(z,sw*0.14);t0.lerp(h1,0.12);po.copy(x).multiplyScalar(s*0.18).addScaledVector(z,-1);mirata(u0,f0,h0,t0,sw);}}
-    let w=0,q0=0;for(const [i,d] of G){const u=Math.min((t-i)/0.75,(i+d-t)/0.85);if(u>0){const k=Math.min(1,u);w=k*k*k*(k*(k*6-15)+10);q0=t-i;}}R.w=w;
-    if(w>0){if(!base)base=mano();av.updateMatrixWorld(true);a.setFromMatrixPosition(U.matrixWorld);b.setFromMatrixPosition(UL.matrixWorld);const sw=a.distanceTo(b);x.subVectors(a,b);x.y=0;x.normalize();z.crossVectors(x,y);
+        const t0=o.clone().addScaledVector(y,-L*0.955).addScaledVector(x,s*sw*0.13).addScaledVector(z,sw*0.14);t0.lerp(h1,0.12);po.copy(x).multiplyScalar(s*0.18).addScaledVector(z,-1);mirata(u0,f0,h0,t0,sw);
+        /* giro 2017: la mano segue l'avambraccio col palmo verso la coscia (la clip di attesa la piegava davanti all'inguine) */
+        if(g17){const bs=s>0?(base||(base=mano())):(baseL||(baseL=mano(HL,B.middle_01_l,B.index_01_l,B.pinky_01_l,-1)));if(!bs)continue;h1.setFromMatrixPosition(h0.matrixWorld);fd.copy(h1).sub(W.c.setFromMatrixPosition(f0.matrixWorld)).normalize().addScaledVector(z,0.12).normalize();
+          pn.copy(x).multiplyScalar(-s).addScaledVector(z,-0.35);pn.addScaledVector(fd,-pn.dot(fd)).normalize();m3.makeBasis(fd,pn,W.f.crossVectors(fd,pn)).multiply(bs);W.hq.setFromRotationMatrix(m3);h0.getWorldQuaternion(qh).normalize().slerp(W.hq,0.8);
+          f0.getWorldQuaternion(W.qp).normalize();h0.quaternion.copy(W.qp.invert().multiply(qh)).normalize();h0.updateMatrixWorld(true);}}}
+    let w=0,q0=0;for(const [i,d] of G){const u=g17?Math.min((t-i)/0.95,(i+d-t)/1.05):Math.min((t-i)/0.75,(i+d-t)/0.85);if(u>0){const k=Math.min(1,u);w=k*k*k*(k*(k*6-15)+10);q0=t-i;}}R.w=w;
+    if(w>0&&g17){if(!base)base=mano();av.updateMatrixWorld(true);a.setFromMatrixPosition(U.matrixWorld);b.setFromMatrixPosition(UL.matrixWorld);x.subVectors(a,b);x.y=0;const sw=x.length();x.normalize();z.crossVectors(y,x);
+      const on=Math.sin(q0*Math.PI*2*1.15)*w,W2=k=>{const c=Math.max(0,Math.min(1,k));return c*c*(3-2*c);},e0=W.d.setFromMatrixPosition(F.matrixWorld).clone(),h0=V().setFromMatrixPosition(H.matrixWorld),l1=e0.distanceTo(a),l2=h0.distanceTo(e0);
+      const ub=e0.clone().sub(a).normalize(),fb=h0.clone().sub(e0).normalize();
+      ub.lerp(V().addScaledVector(x,0.52).addScaledVector(y,-0.76).addScaledVector(z,0.36).normalize(),w).normalize();
+      const th=(18+144*w)*Math.PI/180,ft=V().addScaledVector(y,-Math.cos(th)).addScaledVector(z,Math.sin(th)*0.88).addScaledVector(x,Math.sin(th)*0.42+0.02*w+0.19*on).normalize();
+      fb.lerp(ft,W2(w*4)).normalize();H.getWorldQuaternion(qh).normalize();po.copy(ub);mirata(U,F,H,a.clone().addScaledVector(ub,l1).addScaledVector(fb,l2),sw);
+      const g=W2((w-0.25)/0.75);fd.copy(fb).addScaledVector(y,0.10*w).addScaledVector(x,0.06*on).normalize();pn.copy(x).multiplyScalar(-1+0.95*g).addScaledVector(z,g);pn.addScaledVector(fd,-pn.dot(fd)).normalize();
+      m3.makeBasis(fd,pn,W.f.crossVectors(fd,pn)).multiply(base);W.hq.setFromRotationMatrix(m3);qh.slerp(W.hq,W2(w*2.5));
+      F.getWorldQuaternion(W.qp).normalize();H.quaternion.copy(W.qp.invert().multiply(qh)).normalize();for(const [o,q] of DITA)o.quaternion.slerp(q,0.85*w);H.updateMatrixWorld(true);}
+    else if(w>0){if(!base)base=mano();av.updateMatrixWorld(true);a.setFromMatrixPosition(U.matrixWorld);b.setFromMatrixPosition(UL.matrixWorld);const sw=a.distanceTo(b);x.subVectors(a,b);x.y=0;x.normalize();z.crossVectors(x,y);
       const on=Math.sin(q0*Math.PI*2*1.15)*w;/* ondeggio: 1,15 al secondo, una quindicina di gradi */
       W.t.copy(a).addScaledVector(x,sw*(0.36+0.15*on)).addScaledVector(y,sw*(0.34-0.03*on*on)).addScaledVector(z,sw*0.42);
       const h0=W.g.setFromMatrixPosition(H.matrixWorld).clone();/* dal fianco al saluto passando davanti al corpo, non di traverso */
@@ -11897,7 +11917,8 @@ function _vivo1881(av,tipo,mete){const T=THREE,B={},V=()=>new T.Vector3(),Q=()=>
   return R;}
 /* solo banco: polsi dell'eroe in larghezze di spalle (distanza fra i polsi, quota sotto la spalla), piega del gomito e del polso destro, in tutti e due i bracci */
 function _mis1881(av,w){const T=THREE,B={};av.traverse(o=>{if(o.isBone&&!B[o.name])B[o.name]=o;});const P=n=>new T.Vector3().setFromMatrixPosition(B[n].matrixWorld),u=P('upperarm_r'),U=P('upperarm_l'),h=P('hand_r'),H=P('hand_l'),f=P('lowerarm_r'),m=P('middle_01_r'),sw=u.distanceTo(U),g=(a,b)=>a.angleTo(b)*180/Math.PI;
-  return {w:w||0,dist:h.distanceTo(H)/sw,giuR:(u.y-h.y)/sw,giuL:(U.y-H.y)/sw,gomito:g(f.clone().sub(u),h.clone().sub(f)),polso:g(h.clone().sub(f),m.clone().sub(h)),q:[h.x,h.y,h.z]};}
+  return {w:w||0,dist:h.distanceTo(H)/sw,giuR:(u.y-h.y)/sw,giuL:(U.y-H.y)/sw,gomito:g(f.clone().sub(u),h.clone().sub(f)),polso:g(h.clone().sub(f),m.clone().sub(h)),q:[h.x,h.y,h.z],...(()=>{/* giro 2017: «avanti» viene dalla punta dei piedi, non dalle spalle */if(!B.ball_r||!B.foot_r||!B.index_01_r||!B.pinky_01_r)return {};const z=P('ball_r').sub(P('foot_r'));z.y=0;z.normalize();
+    const n=new T.Vector3().crossVectors(P('index_01_r').sub(P('pinky_01_r')),m.clone().sub(h)).normalize();return {av:h.clone().sub(f).dot(z)/sw,avS:h.clone().sub(u).dot(z)/sw,palmo:n.dot(z),gom:(u.y-f.y)/sw};})()};}
 /* [giro 1880 · PO-2107] LE GAMBE DEI BAMBINI DEL COLORE DELLE BRACCIA. La gamba e' una trama (pelle e calzettone), braccia e viso un colore del materiale: lo sviluppo del
    colore delle scene (sviluppoColore178) converte i colori dei materiali DOPO che la trama e' stata dipinta, e le gambe restavano pallide su un bambino di pelle scura.
    La trama si ridipinge quando il colore del braccio cambia (un confronto per fotogramma; le trame sono condivise per colore). Rosso __CPM_NO_G1880. */
