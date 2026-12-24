@@ -19,7 +19,7 @@ async function braccio(nome, rosso) {
   const p = await b.newPage({ viewport: { width: 412, height: 820 }, deviceScaleFactor: 1 }); await installCdnRoutes(p);
   const err = []; p.on('pageerror', e => err.push(e.message.slice(0, 160)));
   /* [giro 1737] i pali ora portano la stoffa a istanze (guardiano scene-tifo-1737): qui si giudica la via di riserva, le tele del giro 843 */
-  await p.addInitScript(r => { window.__CPM_NO_G1737 = 1; if (r) window.__CPM_NO_G843 = 1; }, rosso);
+  await p.addInitScript(r => { window.__CPM_NO_G1737 = 1; window.__CPM_NO_G1755 = 1; if (r) window.__CPM_NO_G843 = 1; }, rosso);
   await p.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await p.waitForFunction(() => typeof window.__CPM_PARATA198_C === 'function', null, { timeout: 120000 });
   await p.evaluate(c => { document.body.innerHTML = '<div id="parata" style="position:fixed;inset:0"></div>';
@@ -49,13 +49,15 @@ async function braccio(nome, rosso) {
       for (const [a, c] of [[-0.95, -0.55], [0.95, -0.55], [0.95, 0.55], [-0.95, 0.55]]) { v.set(a * 0.6, c * 0.6, 0).applyMatrix4(t.matrixWorld).project(cam); if (v.z >= 1 || v.z <= -1) return; pts.push([(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]); }
       const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]); const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
       if (Math.min(...xs) < 0 || Math.max(...xs) > W || Math.min(...ys) < 0 || Math.max(...ys) > H) return;
-      if (Math.max(w, h) / 0.6 < px) return; if (!best || w * h > best.w * best.h) best = { pts, w, h }; });
+      if (Math.max(w, h) / 0.6 < px) return; if (!best || w * h > best.w * best.h) best = { pts, w, h, t }; });
     if (!best) return null;
     const gl = r.getContext(), buf = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+    /* [giro 1755] solo i pixel che cambiano spegnendo la bandiera: tifosi, fumo e palazzi che le passano davanti non sono la bandiera (il rosso usciva 0,37-0,67 a caso, anche sulla base) */
+    best.t.visible = false; r.render(sc, cam); best.t.visible = true; const senza = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, senza);
     const pts = best.pts, dentro = (x, y) => { let s = 0; for (let i = 0; i < 4; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % 4]; s += ((x2 - x1) * (y - y1) - (y2 - y1) * (x - x1)) > 0 ? 1 : -1; } return Math.abs(s) === 4; };
     const xs = pts.map(a => a[0]), ys = pts.map(a => a[1]), pix = [];
     for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y++) for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x++) {
-      if (!dentro(x + 0.5, y + 0.5)) continue; const i = ((H - 1 - y) * W + x) * 4; pix.push([buf[i], buf[i + 1], buf[i + 2]]); }
+      if (!dentro(x + 0.5, y + 0.5)) continue; const i = ((H - 1 - y) * W + x) * 4; if (Math.abs(buf[i] - senza[i]) + Math.abs(buf[i + 1] - senza[i + 1]) + Math.abs(buf[i + 2] - senza[i + 2]) < 24) continue; pix.push([buf[i], buf[i + 1], buf[i + 2]]); }
     if (pix.length < 30) return null;
     const med = [0, 1, 2].map(c => pix.map(a => a[c]).sort((a, b) => a - b)[pix.length >> 1]);
     const lont = pix.filter(a => Math.hypot(a[0] - med[0], a[1] - med[1], a[2] - med[2]) > dist).length / pix.length;

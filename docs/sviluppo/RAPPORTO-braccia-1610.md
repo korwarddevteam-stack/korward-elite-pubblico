@@ -122,6 +122,17 @@ Stessa foto: avambracci incrociati di 15 cm, mani infilate una nell'altra. Ora i
 
 Controlli ritarati: `trofeo-376`, `premiazione-palco-191`, `passaggio-coppa-137`, `coppa-mani-191`, `alza-1584`, `alzata-trofeo` hanno nel braccio rosso anche `__CPM_NO_G1711` (il difetto di allora si vede solo con la presa di allora); `coppe-1750` misura l'ingombro sui manici nuovi e il trofeo senza corpi davanti. Nessuna soglia abbassata.
 
+## Giro 1713 · PO-1940 · le braccia che si contorcono nella premiazione
+
+A meta' festa (cambio festa/alzata) i compagni tornavano alla posa composta e ripartivano da capo: braccia giu', a T e di nuovo su, 154 gradi in un fotogramma da 1/30 s.
+Il capitano, data la coppa, restava 0,8 s con le braccia tese e vuote.
+- Chi ha cominciato a esultare non ricomincia al momento dopo; il capitano applaude appena la coppa non e' piu' sua.
+- `_fluido1713` (src/12, ultimo a scrivere le braccia): nei 0,6 s dopo un cambio di gesto le ossa del braccio hanno una velocita' massima.
+- Misura: scatto piu' grande 154 -> 31 gradi; braccia vuote 0,80 -> 0,07 s. Guardiano `braccia-premio-1713`, rosso `__CPM_NO_G1713`. Foto `braccia-1713-prima-dopo.jpg` (sopra prima, sotto dopo, 7 fotogrammi).
+- Lezione: col freno sempre acceso i palmi dell'applauso non si toccavano piu' (visto da coppa-in-mano-1711): vale solo dopo il cambio di gesto.
+
+`cerimonie-192` era rosso dopo il giro 1711 per la misura (leggeva il piede della coppa e, sul pullman, il punto d'ancora invece delle mani): ora legge la presa dei manici e le mani dopo la presa; verde, soglie invariate.
+
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
