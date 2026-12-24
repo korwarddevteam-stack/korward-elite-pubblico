@@ -185,6 +185,25 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1858 | 24/12 | giro 1631: bilancio grafico degli highlight (budget-1631) | giro (treno 23/12) | FATTO — su main con la 7.999.670 (24/12) | — | — | — | giro1631 |
 | PO-1859 | 24/12 | giro 1632: una qualita' sola che si adatta al telefono | giro (treno 23/12) | FATTO — su main con la 7.999.670 (24/12) | — | — | — | giro1632 |
 | PO-1860 | 24/12 | giro 1633: margine a immagine identica misurato e non trovato | giro (treno 23/12) | FATTO — su main con la 7.999.670 (24/12) | — | — | — | giro1633 |
+| PO-1867 | 24/12 | giro 1640: la guida del primo giorno dice il vero | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1640.md |
+| PO-1821 | 24/12 | giro 1594: chi perde il pallone dopo la chiusura lo rincorre | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1594.md |
+| PO-1894 | 24/12 | giro 1667: avviso gia' letto non torna, volata a pari punti | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1667.md |
+| PO-1895 | 24/12 | giro 1668: avvisi della Nazionale fuori tempo | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1668.md |
+| PO-1896 | 24/12 | giro 1669: Coppa delle Nazioni in italiano | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1669.md |
+| PO-2007 | 24/12 | giro 1780: uscita della Nazionale nel diario | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1780.md |
+| PO-2008 | 24/12 | giro 1781: volata scudetto non ripetuta ogni settimana | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1781.md |
+| PO-1957 | 24/12 | giro 1730: bandiere di stoffa a istanze | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1730.md |
+| PO-1958 | 24/12 | giro 1731: sciarpe tenute dai tifosi | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1731.md |
+| PO-1959 | 24/12 | giro 1732: coreografie coi cartoncini | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1732.md |
+| PO-1960 | 24/12 | giro 1733: fumo colorato e torce dei telefoni | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1733.md |
+| PO-1961 | 24/12 | giro 1734: i tifosi reagiscono | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1734.md |
+| PO-1962 | 24/12 | giro 1735: settore ospiti con vuoto di sicurezza | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1735.md |
+| PO-1967 | 24/12 | giro 1740: la pelle non buca maglia e pantaloncini | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1740.md |
+| PO-1968 | 24/12 | giro 1741: pieghe e cuciture su maglie e pantaloncini | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1741.md |
+| PO-1977 | 24/12 | giro 1750: coppe cesellate e metalli | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1750.md |
+| PO-1978 | 24/12 | giro 1751: sala stampa con giornalisti veri | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1751.md |
+| PO-1938 | 24/12 | giro 1711: coppa stretta fra le mani (prima stesura) | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1711.md |
+| PO-1939 | 24/12 | giro 1712: applauso coi palmi (prima stesura) | giro (treno 24/12) | FATTO — su main con la 7.999.671 (24/12) | — | — | — | RAPPORTO-giro1712.md |
 
 ## Idee da riprendere (1)
 
