@@ -61,12 +61,12 @@ for (const br of bracci) { ris[br] = [];
       const page = await pagina252(b, port, fl271, nome ? { name: nome } : null); gkx = await gkOspite(page);
       const k = await kDi(page, gi, null);
       if (szC) await page.evaluate(([g, z]) => { SITUATIONS[g].startZone = { x: [z[0], z[0]], y: [z[1], z[1]] }; }, [gi, szC]);
-      r = await scena252(page, { gi, k, out, kind, secondi: 4, prima: () => { window.__CPM_GK229 = []; if (window.__SEME252_RESET) window.__SEME252_RESET(window.__SEME252); }, raccogli: () => ({ gk: (window.__CPM_GK229 || []).slice(), kind: window.__CPM_OUTCOME ? window.__CPM_OUTCOME.outKind || null : null, dbg: { gkact: window.__CPM_GKACT || null, t23: (window.__CPM_TIRO23 || []).slice(-1)[0] || null, hero: (() => { try { const p = window.__CPM_PROBE && window.__CPM_PROBE(); return p && p.hero ? [+p.hero.world.x.toFixed(1), +p.hero.world.z.toFixed(1)] : null; } catch (e) { return null; } })() } }) });
+      r = await scena252(page, { gi, k, out, kind, secondi: 4, prima: () => { window.__CPM_G1278 = null; window.__CPM_GK229 = []; if (window.__SEME252_RESET) window.__SEME252_RESET(window.__SEME252); }, raccogli: () => ({ g1278: window.__CPM_G1278 || null, gk: (window.__CPM_GK229 || []).slice(), kind: window.__CPM_OUTCOME ? window.__CPM_OUTCOME.outKind || null : null, dbg: { gkact: window.__CPM_GKACT || null, t23: (window.__CPM_TIRO23 || []).slice(-1)[0] || null, hero: (() => { try { const p = window.__CPM_PROBE && window.__CPM_PROBE(); return p && p.hero ? [+p.hero.world.x.toFixed(1), +p.hero.world.z.toFixed(1)] : null; } catch (e) { return null; } })() } }) });
       await page.close();
       const d = r && r.dbg && r.dbg.gkact && r.dbg.gkact.d148; gxArmo = d ? d.gx : null;
       if (!av || gxArmo == null || gxArmo <= GX_AVANTI) break; r = null; }
     if (!r) { const p = { nonGiud: 'nessuna partita col portiere avanzato all\'armo (x mondo <= ' + GX_AVANTI + '; ultima ' + gxArmo + ', nomi ' + NOMI_AVANTI.join('/') + ')' }; ris[br].push({ gi, out, kind, sz: szC, p, ko: false, avanti: true }); console.log(`  ${br.padEnd(5)} gi${gi}${szC ? '@' + szC.join(',') : ''} ${(kind || out).padEnd(11)} n.g. (${p.nonGiud})`); continue; }
-    const p = analizzaPortiere((r && r.gk) || [], { kind: (r && r.kind) || null }, { kind });
+    const p = analizzaPortiere((r && r.gk) || [], { kind: (r && r.kind) || null, g1278: (r && r.g1278) || null, zq148: r && r.dbg && r.dbg.gkact && r.dbg.gkact.d148 ? r.dbg.gkact.d148.zq : null }, { kind });
     const ko = !p.nonGiud && (p.tardi || p.verso || p.fermo);
     p.gk271 = { nascita: gkx, armo: gxArmo, prove };
     ris[br].push({ gi, out, kind, sz: szC, p, ko, avanti: av });
@@ -130,7 +130,14 @@ function analizzaPortiere(R, act, e) {
   const at04 = ck => { let r = R[R.length - 1]; for (const x of R) if (x.ck >= ck) { r = x; break; } return +r.gz; };
   const zReaz = at04(piano.ck + 0.4);
   const latoP = Math.sign(piano.z - gz0), latoG = Math.sign(zReaz - gz0);
-  out.verso = Math.abs(piano.z - gz0) > 0.6 && Math.abs(zReaz - gz0) > 0.3 && latoP !== latoG;
+  /* [giro 1325] «spiazzato» dal gioco (regola dei giri 702/1278): il tiro e' stato DEVIATO da un difensore dopo il calcio, il pallone che arriva
+     passa a meno di 1,6 u dal portiere ma dall'altro lato, e il portiere ha gia' il tuffo sulla traiettoria di prima (stesso lato di
+     ge-gz e di zq148-gz). E' la regola voluta, non un portiere che va dalla parte sbagliata: a macchina lenta l'eroe calcia da un altro punto e la
+     deviazione e' piu' frequente (Chrome 161, CPU x5: 3 su 3). Se il portiere cambia lato contro ENTRAMBE le traiettorie resta KO; soglie invariate;
+     il rosso (__CPM_NO_G1278) toglie la regola, quindi niente testimone e niente esenzione. */
+  const G = act.g1278, spiazzato1325 = !!(G && act.zq148 != null && Math.abs(G.zq - G.gz) < 1.6 && Math.sign(G.ge - G.gz) === Math.sign(act.zq148 - G.gz));
+  out.spiazzato1325 = spiazzato1325;
+  out.verso = Math.abs(piano.z - gz0) > 0.6 && Math.abs(zReaz - gz0) > 0.3 && latoP !== latoG && !spiazzato1325;
   out.parataSenzaGesto = (e.kind === 'saved' || act.kind === 'saved') && !out.gesto;
   /* [giro 22] posizione del portiere al piano e 0,4 s dopo: separa una reazione sbagliata dal riposizionamento a gesto finito */
   { const at = ck => { let r = R[R.length - 1]; for (const x of R) if (x.ck >= ck) { r = x; break; } return +(+r.gz).toFixed(2); }; out.gz = [+(+gz0).toFixed(2), at(piano.ck), at(piano.ck + 0.4), +(+zFin).toFixed(2)]; out.pz = +(+piano.z).toFixed(2); }

@@ -1274,12 +1274,12 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
   if(!won&&!drew&&(playerCtx.elim||playerCtx.nat)){
     const _E=playerCtx.elim;
     _mLoss.length=0;_pLoss.length=0;
-    if(_E&&playerCtx.nat){_mLoss.push(`"Il torneo finisce qui. Fa male, ma questo gruppo ha dato tutto."`,`"Eliminati. Ci prendiamo le responsabilita': la maglia merita di piu'."`,`"Uscire cosi' brucia. Da domani si pensa gia' al prossimo impegno della Nazionale."`);
+    if(_E&&playerCtx.nat){_mLoss.push(`"Il torneo finisce qui. Fa male, ma questo gruppo ha dato tutto."`,`"Eliminati. Ci prendiamo le responsabilità: la maglia merita di più."`,`"Uscire così brucia. Da domani si pensa già al prossimo impegno della Nazionale."`);
       _pLoss.push(`"Eliminati. Fa malissimo: avevamo il sogno di arrivare in fondo."`,`"Torno al club con l'amaro in bocca. Ma questa maglia la voglio ancora."`,`"Non ci sono parole. Chiedo scusa ai tifosi: ci riproveremo."`);}
-    else if(_E){_mLoss.push(`"Eliminati. Fa male, ma adesso la testa va al campionato."`,`"La coppa finisce qui. Nessun alibi: abbiamo sbagliato noi."`,`"Uscire cosi' brucia. Adesso dobbiamo rialzarci in campionato."`);
+    else if(_E){_mLoss.push(`"Eliminati. Fa male, ma adesso la testa va al campionato."`,`"La coppa finisce qui. Nessun alibi: abbiamo sbagliato noi."`,`"Uscire così brucia. Adesso dobbiamo rialzarci in campionato."`);
       _pLoss.push(`"Eliminati. Brucia tanto: ci tenevamo a questa coppa."`,`"Fuori dalla coppa. Adesso tutte le energie sul campionato."`,`"Serata amara. Chiedo scusa ai tifosi: in campionato dobbiamo rispondere."`);}
-    else{_mLoss.push(`"Sconfitta che fa male. Analizzeremo gli errori prima del prossimo raduno."`,`"Non era la nostra ${_serata}. Ci rivediamo al prossimo impegno della Nazionale."`,`"Abbiamo sbagliato troppo. Ci prendiamo le responsabilita'."`);
-      _pLoss.push(`"Sconfitta che brucia. Torno al club e lavoro per meritarmi la prossima convocazione."`,`"Con questa maglia si deve dare di piu'. Io per primo."`,`"Serata storta. Adesso testa al club, poi di nuovo qui."`);}
+    else{_mLoss.push(`"Sconfitta che fa male. Analizzeremo gli errori prima del prossimo raduno."`,`"Non era la nostra ${_serata}. Ci rivediamo al prossimo impegno della Nazionale."`,`"Abbiamo sbagliato troppo. Ci prendiamo le responsabilità."`);
+      _pLoss.push(`"Sconfitta che brucia. Torno al club e lavoro per meritarmi la prossima convocazione."`,`"Con questa maglia si deve dare di più. Io per primo."`,`"Serata storta. Adesso testa al club, poi di nuovo qui."`);}
   }
   if(_ko1605){for(const L of [_mWin,_pWin,_mDraw,_pDraw]){const k=L.filter(x=>!/punt/i.test(x));if(k.length){L.length=0;L.push(...k);}}}
   const quotes=won
@@ -1540,7 +1540,7 @@ function _auditCopyrightSafety(){
       const _cori=[];try{const _add=o=>{if(!o)return;Object.values(o).forEach(v=>{if(Array.isArray(v))v.forEach(x=>{if(typeof x==="string")_cori.push(x);});else if(v&&typeof v==="object")_add(v);});};_add(CROWD_CHANTS);_add(CROWD_CHANTS_LG);_add(CROWD_CHANTS_NAT);_add(LANG_CHANTS);}catch(_e){}
       const _stad=(id)=>{try{return (typeof CLUB_STADIUMS!=="undefined"&&CLUB_STADIUMS[id])||"";}catch(_e){return "";}};
       CLUBS.forEach(c=>{const T=ultrasToken458(c.n),Y=String(clubFoundedYear(c.id)),C=(T||"").charAt(0);
-        const testi=[];Object.values(ULTRAS_POOLS458).forEach(L=>L.forEach(t=>testi.push(t.replace(/^[PFMNC]\|/,"").replace(/\{T\}/g,T).replace(/\{Y\}/g,"ANNO").replace(/\{C\}/g,C))));/* l'anno si giudica a parte (riga in fondo): «1919» come parola vale per il nome, non per ogni anno */
+        const testi=(typeof MOTTI1736!=="undefined"?MOTTI1736.slice():[]);Object.values(ULTRAS_POOLS458).forEach(L=>L.forEach(t=>testi.push(t.replace(/^[PFMNC]\|/,"").replace(/\{T\}/g,T).replace(/\{Y\}/g,"ANNO").replace(/\{C\}/g,C))));/* l'anno si giudica a parte (riga in fondo): «1919» come parola vale per il nome, non per ogni anno */
         testi.push(c.a||"",String(c.n||"").replace(/^(FC|AC|AS|SC|CF|CD|US|SS|SV|RC)\s+/i,""),_stad(c.id));_cori.forEach(t=>testi.push(t.replace(/\[CLUB\]/g,c.n)));
         const vecchie=[];const pr=(typeof _PRIMA453!=="undefined"&&_PRIMA453[c.id]&&!_NO_G453)?_PRIMA453[c.id]:null;
         if(pr)_n458(pr[0]).trim().split(" ").forEach(w=>{if(w.length>=4&&!_vuote.has(w)&&_n458(c.n).indexOf(w)<0)/* parola gia' dentro il nome nuovo (Emscher → Emschertal): scelta del 453, non un residuo */vecchie.push(" "+w+" ");});
@@ -1807,6 +1807,11 @@ function spogliatoio871(p){try{
   return{cl:p.club.id/* [giro 878] il club dello scontro: a gennaio la cessione vale solo li' */,a:S[0].nome,ra:S[0].ruolo,ya:S[0].anni,b:S[1].nome,rb:S[1].ruolo,yb:S[1].anni,tema:temi[h%temi.length]};}catch(_e){return null;}}
 /* chi esce sconfitto dallo scontro (per il pezzo 2: a gennaio puo' chiedere la cessione). Deriva SOLO da dati salvati (d + scelte):
    hai preso posizione E hai parlato davanti a tutti → vince chi hai sostenuto; altrimenti il mister decide per anzianita' (vince a). */
+/* [giro 1833 · PO-2060] «non ti saluta più come prima» detto di un compagno col quale il legame e' alto. Misurato (FC Dorset S3):
+   W9 «Hai scelto Conor Pearce e Conor Pearce ha vinto. Peter Campbell non ti saluta più come prima», W10 «Legame 75% con Peter Campbell».
+   Il legame vero (teammates[].bond) decide la frase: da 60 in su il perdente con te non ce l'ha. Nessun numero cambia. Rosso __CPM_NO_G1833. */
+function amico1833(p,nome){try{if(typeof window!=="undefined"&&window.__CPM_NO_G1833)return false;
+  const t=(p&&p.teammates||[]).find(x=>x&&x.name===nome);return !!t&&(t.bond||0)>=60;}catch(_e){return false;}}
 function perdente871(d,ch){try{if(!d||!ch||ch.length<3)return null;const side=ch[0]==="a"||ch[0]==="b"?ch[0]:null;
   const vince=(side&&ch[2]==="parlo")?side:"a";return vince==="a"?d.b:d.a;}catch(_e){return null;}}
 /* [giro 878 · PO-1004 «Lo spogliatoio diviso», pezzo 2] A GENNAIO IL SENATORE SCONFITTO CHIEDE LA CESSIONE E LASCIA IL CLUB.

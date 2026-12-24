@@ -276,7 +276,7 @@ const AGENT_ARCH_BY_ID=(id)=>AGENT_ARCHETYPES.find(a=>a.id===id)||null;
    ricorda le frasi, ricorda cosa conta per te. */
 const AGENT_AMBITIONS=[
   {id:"trofei",   label:"Vincere qualcosa di importante"},
-  {id:"champions",label:"Arrivare in Champions"},
+  {id:"champions",label:t1665("Arrivare in Champions Cup","Arrivare in Champions")},
   {id:"soldi",    label:"Guadagnare il più possibile"},
   {id:"titolare", label:"Giocare sempre, ovunque"},
   {id:"crescita", label:"Crescere come giocatore"},
@@ -392,7 +392,7 @@ const AGENT_INTRO_REPLY={
   champions:"Allora sappiamo dove stiamo andando. Per arrivarci ti serve la vetrina giusta, e quella la scelgo io con te.",
   trofei:"Vincere. Bene: è l'unica cosa che alla fine resta scritta. Terrò d'occhio i club che lottano davvero per qualcosa.",
   titolare:"Giocare. È la richiesta più onesta che un giocatore possa farmi: senza campo non esiste il resto. Su questo non transigo.",
-  soldi:"Chiaro, e non c'e' niente di male a dirlo. Il mio lavoro è che tu venga pagato per quello che vali, non un euro di meno.",
+  soldi:"Chiaro, e non c'è niente di male a dirlo. Il mio lavoro è che tu venga pagato per quello che vali, non un euro di meno.",
   crescita:"Diventare più forte. Allora certe offerte le rifiuteremo insieme, anche quando faranno gola.",
   fama:"Vuoi che il tuo nome pesi. Si costruisce dentro e fuori dal campo: della parte fuori mi occupo io.",
   nazionale:"La Nazionale. Si passa dalle prestazioni, ma anche dall'essere nel posto in cui ti guardano. Me lo segno.",
@@ -498,12 +498,16 @@ function agentCheckinAsk(p,ag){
   const _p=p||{};const a=ag||_p.agent||null;
   const adv=(typeof agentAdvice==="function")?agentAdvice(_p,a):{temi:[],amb:[]};
   const amb=(adv.amb&&adv.amb[0])||null;
-  const AMB_TXT={champions:"vincere la Champions",trofei:"vincere qualcosa di importante",soldi:"guadagnare il più possibile",
+  const AMB_TXT={champions:t1665("vincere la Champions Cup","vincere la Champions"),trofei:"vincere qualcosa di importante",soldi:"guadagnare il più possibile",
     titolare:"giocare sempre",crescita:"diventare più forte",fama:"farti un nome",nazionale:"vestire la maglia della Nazionale",
     estero:"provare un campionato straniero",fedelta:"restare legato a questo club"};
   const ricordo=amb?`Mi avevi detto che quello che volevi era ${AMB_TXT[amb]||"qualcosa di importante"}.`:null;
   let lettura="Ti seguo da un po' e volevo sentire la tua, prima di muovermi.";
-  if(adv.temi.indexOf("spazio")>=0)lettura="Secondo me il problema non è il tuo rendimento: è che non stai ricevendo lo spazio che meriti.";
+  /* [giro 1917 · PO-2144] da infortunato il procuratore diceva «Ti vedo bene, e la squadra gira» (carriera vera, stop di 14 settimane,
+     6 ancora da fare): fermo, prima viene il rientro. Rosso window.__CPM_NO_G1917. */
+  const _inf1917=!!(_p.injured||(_p.injury&&(_p.injury.weeksRemaining|0)>0))&&!(typeof window!=="undefined"&&window.__CPM_NO_G1917);
+  if(_inf1917)lettura="Prima pensiamo a rimetterti in piedi: del mercato parliamo quando sei di nuovo in campo.";
+  else   if(adv.temi.indexOf("spazio")>=0)lettura="Secondo me il problema non è il tuo rendimento: è che non stai ricevendo lo spazio che meriti.";
   else if(adv.temi.indexOf("rendimento")>=0)lettura="I numeri non stanno arrivando come speravamo. Non è un dramma, ma va detto.";
   else if(adv.temi.indexOf("scadenza")>=0)lettura="Il tuo contratto si avvicina alla fine, e queste sono le settimane in cui si decide.";
   else if(adv.temi.indexOf("stipendio")>=0)lettura="Il tuo contratto non rispecchia più il giocatore che sei diventato.";
@@ -690,7 +694,7 @@ const AGENT_INIT_TXT={
              stipendio:"Il tuo contratto non rispecchia più il giocatore che sei diventato. Secondo me è il momento di parlarne."},
   sponsor:{immagine:"Ho parlato con uno sponsor che secondo me è perfetto per te: la tua immagine sta iniziando a valere davvero."},
   mercato1:{finestra:"Ti avviso: qualcuno si sta informando su di te. Niente di concreto per ora, ma volevo che lo sapessi da me."},
-  mercato2:{finestra:"Ho risentito chi si era mosso: l'interesse è concreto. Non c'e' ancora niente sul tavolo, ma ci siamo vicini."},
+  mercato2:{finestra:"Ho risentito chi si era mosso: l'interesse è concreto. Non c'è ancora niente sul tavolo, ma ci siamo vicini."},
 };
 function agentInitLine(kind,why){const g=AGENT_INIT_TXT[kind]||{};return g[why]||g[Object.keys(g)[0]]||"";}
 if(typeof window!=='undefined'){window.agentInitiative=agentInitiative;window.agentInitLine=agentInitLine;window.AGENT_INIT_TXT=AGENT_INIT_TXT;}
@@ -887,6 +891,9 @@ function sponsorRinnovo1091(p,newSeason,clubNew){try{
 function sponsorMaglia1090(club,stagione){try{
   if(typeof window!=='undefined'&&window.__CPM_NO_G1090)return null;
   if(!club||club.isU18)return null;
+  /* [giro 1588 · PO-1815] la NAZIONALE non porta sponsor di club: le squadre nazionali (id «-nt», lega «Nazionale») passavano di qui come un club
+     qualunque e genClubSponsor dava loro un marchio. Rosso window.__CPM_NO_G1588N (come prima). */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1588N)&&(/(^|-)nt$/.test(String(club.id||''))||club.lg==='Nazionale'||club.isNat))return null;
   const cid=club.id||club.n;const E=(typeof window!=='undefined'&&window.__CPM_EROE23)||null;
   if(E&&E.sponsor&&E.sponsor.clubId===cid&&E.sponsor.name)return String(E.sponsor.name);
   return genClubSponsor(club,stagione||(E&&E.stagione)||1,club.p).name;

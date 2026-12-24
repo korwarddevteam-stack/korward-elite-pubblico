@@ -412,8 +412,8 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
     bg2.fillStyle="#fafafa";bg2.fillRect(0,0,128,64);
     bg2.fillStyle="#15181e";[[16,14],[52,30],[92,12],[112,42],[30,46],[72,52]].forEach(([x,y])=>{bg2.beginPath();bg2.ellipse(x,y,9,7,0.4,0,Math.PI*2);bg2.fill();});
     bg2.strokeStyle="rgba(20,24,30,0.25)";bg2.lineWidth=2;bg2.beginPath();bg2.moveTo(0,20);bg2.bezierCurveTo(40,34,88,6,128,22);bg2.stroke();bg2.beginPath();bg2.moveTo(0,46);bg2.bezierCurveTo(48,36,80,58,128,44);bg2.stroke();
-    const ballTex=new THREE.CanvasTexture(ballCv);
-    const ball=new THREE.Mesh(new THREE.SphereGeometry(0.12,18,16),new THREE.MeshStandardMaterial({map:ballTex,roughness:0.42}));scene.add(ball);
+    const ballTex=_pallaTex1797(THREE)||new THREE.CanvasTexture(ballCv);
+    const ball=new THREE.Mesh(new THREE.SphereGeometry(0.12,28,20),new THREE.MeshStandardMaterial({map:ballTex,roughness:0.42}));scene.add(ball);
     // [7.32.0 collaudo PO «per il video non i burattini ma la grafica CH38!»] aggancio dei modelli VERI
     //   (footballer.glb + clip per NOME sul rig mixamorig, riusa loadGLB/_glbCache del prefetch al boot):
     //   i procedurali restano come FALLBACK finché il GLB non arriva (mai scena vuota) e guidano posizione/
@@ -1730,7 +1730,7 @@ function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M)
     if(!(typeof window!=='undefined'&&window.__CPM_NO_G1416)){/* [giro 1416 · PO-1643] corpi di riserva a schermo (src/12 _ris1416) e modelli 3D dal telefono o dalla rete */
       const R=window.__CPM_RIS1416;r.push(R&&R.volte?('corpi di riserva a schermo: '+R.volte+' volte, '+R.s.toFixed(0)+' s · perché: '+Object.entries(R.mot).map(([k,v])=>k+' '+v.toFixed(0)+' s').join(', ')+' · dove: '+Object.entries(R.fasi).map(([k,v])=>k+' '+v.toFixed(0)+' s').join(', ')+' · chi: '+Object.keys(R.chi).slice(0,4).join(', ')):'corpi di riserva a schermo: mai');
       const G=M.glb1416;if(G)r.push('modelli 3D: '+G.tel+' dal telefono, '+G.rete+' dalla rete ('+(G.mb).toFixed(1)+' MB)'+(G.lenti?' · '+G.lenti+' file oltre 10 s':''));
-      if(window.__CPM_VIA1200)r.push('partita partita dopo 20 s di attesa coi modelli quasi pronti: '+window.__CPM_VIA1200+' volte');if(window.__CPM_GLLOST)r.push('contesto grafico perso: '+window.__CPM_GLLOST+' volte, ripristinato '+(window.__CPM_GLRESTORED|0));}
+      if(window.__CPM_VIA1200)r.push(t1665('partita avviata','partita partita')+' dopo 20 s di attesa coi modelli quasi pronti: '+window.__CPM_VIA1200+' volte');if(window.__CPM_GLLOST)r.push('contesto grafico perso: '+window.__CPM_GLLOST+' volte, ripristinato '+(window.__CPM_GLRESTORED|0));}
     if(M.comp1466){const P=Object.entries(M.comp1466);r.push(P.length?'compilazione grafica: '+P.map(([k,e])=>k+' '+e.p+' programmi in '+e.f+' fotogrammi, totale '+(e.tot/1000).toFixed(1)+' s, max '+Math.round(e.max)+' ms').join(' · '):'compilazione grafica: nessuna');}else if(!window.__CPM_NO_G1466)r.push('compilazione grafica: nessuna');
     if(M.pix1461){const P=Object.entries(M.pix1461);r.push(P.length?'letture di pixel: '+P.map(([k,e])=>k+' prima '+Math.round(e.prima)+' ms ('+e.dove+') · '+e.n+' volte, max '+Math.round(e.max)+' ms, totale '+(e.tot/1000).toFixed(1)+' s').join(' · '):'letture di pixel: nessuna');}
     (M.avvii||[]).forEach((a,i)=>r.push('avvio partita '+(i+1)+': attesa '+a.s.toFixed(1)+' s · dopo il tocco: '+pz(a.dp)+' · prima del tocco: '+pz(a.pr)));

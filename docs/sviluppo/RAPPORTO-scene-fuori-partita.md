@@ -466,3 +466,33 @@ verde pieno; nella fascia del 12% più basso della maglia si contano i pixel ver
 **Altri verdi:** maglie-1585, kit-061, test:logic.
 **Foto:** `docs/sviluppo/coppa-orlo-1586-prima-dopo-412.jpg`.
 **Resta:** puntini color pelle di 1-3 px vicino al collo (il corpo attraversa la maglia), non toccati.
+
+## Giro 1588 · PO-1815 — lo sponsor sul petto grande e nitido in tutte le scene
+
+**Richiesta (Antonio 23/12 22:34):** «lo sponsor non si vede bene, anche negli spogliatoi ad esempio...».
+**Misurato prima:** nello spogliatoio e in partita il marchio stava nella trama della maglia a 256 px (scelta del 13/12 per la
+memoria): da vicino una macchia coi bordi sbavati, sulle fasce chiare quasi persa. Nella presentazione la maglia era a tinta
+unita, senza marchio. Le nazionali passavano da `sponsorMaglia1090` come un club e prendevano un marchio di club.
+**Correzione:**
+- `_decal1588` (src/12, dentro `kitCG489`): il marchio è uno strato a parte, una griglia di 33x9 punti appoggiata 3 mm fuori dal
+  davanti della maglia (raggio dall'asse del busto contro lo strato più esterno), con una trama sua di 512x158 condivisa per
+  marchio e colore. La memoria delle maglie resta quella a 256 px: in più c'è una trama piccola per marchio e una geometria
+  minuscola per livello di dettaglio. In partita costa un disegno in più per corpo con marchio.
+- La lettera di mezzo si spezzava: i due teli del davanti hanno ossa diverse ai lati della cucitura e in posa si accavallano
+  (provato a lisciare i pesi su 7, 11 e 25 colonne: piega sempre). Ora la toppa prende i pesi del busto sommati e ridotti alle
+  due ossa principali, uguali per tutti i punti: segue il busto come un pezzo stampato.
+- Scritta bianca su maglia scura, scura su maglia chiara, sempre col bordo in contrasto.
+- Presentazione (src/16): i corpi della serata, portiere escluso, portano lo sponsor di maglia del club.
+- Nazionale (src/06): `sponsorMaglia1090` non dà marchio a una squadra con id «-nt», id «nt» o lega «Nazionale». Interruttore
+  `__CPM_NO_G1588N`.
+- Il cambio di sponsor in carriera arriva al petto per costruzione: tutte le vie leggono `window.__CPM_EROE23.sponsor`.
+**Guardiano:** `npm run sponsor-1588`. Primo piano dal davanti, disegnato col decalco e senza; la differenza è la scritta.
+Verde: spogliatoio, presentazione e partita (casa, trasferta, portiere) con larghezza 0,52-0,55 delle spalle, centro entro 0,07,
+contrasto 89-144 su 255, bordi netti 97-100%; carriera PRIMOMARCHIO → SECONDOMARCHIO; Nazionale senza marchio. Le maglie con la
+scritta coperta (busto chinato, braccia davanti: meno dell'85% visibile) non si giudicano. Rosso `__CPM_NO_G1588` (marchio
+dipinto nella trama): nessuna scritta come strato; rosso `__CPM_NO_G1588N`: Italia, Brasile e le altre col marchio di un club.
+**Altri verdi:** sponsor-1090 (24 maglie su 24 col marchio), kit-061, maglie-numero, nome-maglia-2112, orlo-1586, test:logic 81/81.
+`maglie-1585` ora gira con `__CPM_NO_G1588`: misura la via di riserva, il marchio dipinto, che resta per i corpi senza decalco.
+**Foto:** `docs/sviluppo/sponsor-1588-prima-dopo-412.jpg`.
+**Restano da guardare:** festa e scambio di maglia (stessi corpi della partita, quindi stessa via), maglie appese nello
+spogliatoio, figurine, corpi di riserva (senza maglia CGTrader: niente marchio).

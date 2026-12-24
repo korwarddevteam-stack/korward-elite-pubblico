@@ -13,7 +13,7 @@ const page = await b.newPage({ viewport: { width: 412, height: 915 } });
 await installCdnRoutes(page);
 const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
 if (CPU > 1) { const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); }
-await page.addInitScript(([no, glb]) => { window.__CPM_GLB = glb; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_CAM792 = []; if (no) window.__CPM_NO_G792 = 1; try { localStorage.setItem('cpm-devtools', '1'); localStorage.setItem('cpm-match-speed', '2'); } catch (e) {} }, [NO, process.env.CPM_GLB === '1']);
+await page.addInitScript(([no, glb, fl]) => { window.__CPM_GLB = glb; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_CAM792 = []; if (no) window.__CPM_NO_G792 = 1; for (const f of fl) window[f] = 1; try { localStorage.setItem('cpm-devtools', '1'); localStorage.setItem('cpm-match-speed', '2'); } catch (e) {} }, [NO, process.env.CPM_GLB === '1', (process.env.CPM_FLAGS || '').split(',').filter(Boolean)]);
 let righe = [], partita = 1;
 const raccogli = async () => { try { const r = await page.evaluate(() => (window.__CPM_CAM792 || []).splice(0)); righe = righe.concat(r.map(x => ({ ...x, p: partita, gi: FORZA ? GIS[(scene - 1 + GIS.length) % GIS.length] : null }))); } catch (e) {} };
 await openMatch(page, port, { skipLoadAll: true }); await sleep(700);

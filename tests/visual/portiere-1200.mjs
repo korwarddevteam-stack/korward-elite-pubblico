@@ -16,16 +16,16 @@ const med = (v) => { v = v.slice().sort((a, b) => a - b); return v.length ? v[Ma
 const g = [];
 for (const arm of ARMI) {
   const js = `/tmp/portiere-1200-${arm}-${process.pid}.json`;
-  const env = { ...process.env, CPM_PARATA: '1', CPM_GLB: '1', CPM_W1200: '1', CPM_JSON: js, CPM_SEMI: process.env.CPM_SEMI || '1234,99', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G1200' : '' };
+  const env = { ...process.env, CPM_PARATA: '1', CPM_GLB: '1', CPM_W1200: '1', CPM_JSON: js, CPM_SEMI: process.env.CPM_SEMI || '1234,99', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G1200,__CPM_NO_G1680'/* [giro 1680] col bacino fermato un braccio prima del pallone il difetto vecchio non si vede piu' da solo */ : '' };
   const r = spawnSync(process.execPath, [new URL('./misura-710.mjs', import.meta.url).pathname], { env, encoding: 'utf8', maxBuffer: 64 << 20 });
   let out = null; try { out = JSON.parse(fs.readFileSync(js, 'utf8')); fs.unlinkSync(js); } catch (e) {}
   if (!out) { g.push(arm + ': sonda senza dati (uscita ' + r.status + ') ' + String(r.stderr || '').slice(-300)); continue; }
   const AV = [], DR = [], FQ = []; let nq = 0;
   for (const o of out) for (const S of (o.G1200 || [])) {
-    const f = S.f.filter(x => x[6] != null && x[7] != null); if (f.length < 8) continue;
+    const f = S.f.filter(x => x[6] != null && x[7] != null && !(x[18] && !/^hl_/.test(x[18])));/* [giro 1683] fuori dalle scene il campo e' disegnato in 2D: il corpo 3D non si vede e non si giudica (il salto di 2 u del seme 1234 scena 5 cadeva in `playing`) */ if (f.length < 8) continue;
     const sg = f[0][2] >= 0 ? 1 : -1; /* la porta del portiere: +x per l'avversario */
     const h0 = f[0][6], d0 = f[0][7] - f[0][3];
-    AV.push(+Math.max(...f.map(x => sg * (h0 - x[6]))).toFixed(2));
+    if (f.some(x => x[1] === 'gk_dive')) /* [giro 1680] solo i tuffi: il riflesso in piedi non avanza mai e abbassava la mediana del rosso */ AV.push(+Math.max(...f.map(x => sg * (h0 - x[6]))).toFixed(2));
     DR.push(+Math.max(...f.map(x => Math.abs((x[7] - x[3]) - d0))).toFixed(2));
     for (const x of f) if (x.length >= 18 && x[17] >= 0.9) { nq++; if (!(Math.abs(x[15]) <= 0.9 && Math.abs(x[16]) <= 0.9)) FQ.push(o.sd + '/' + S.k + ' t' + x[0] + ' ' + x[15] + ',' + x[16]); }
   }

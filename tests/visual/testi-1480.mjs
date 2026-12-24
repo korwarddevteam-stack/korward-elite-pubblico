@@ -8,6 +8,7 @@
        alla prima stagione «13+ gol (S.1: 12)» invece di «La prima stagione da pro». Il record e' la stagione MIGLIORE gia' chiusa.
    C · cammino di coppa lasciato al club vecchio (corpoCammino1480): con 0 gare niente «0 gare … Fanno parte della tua stagione».
    D · (statico) nessun importo scritto a mano «19.584€»: gli euro passano da fmtEuro23 («19.584 €»).
+   [giro 1785] B accetta anche le frasi intere del giro 1388 («la stagione scorsa: 12», «nella stagione 1: 20»): stesso record, altre parole.
    Verde: tutte le frasi giuste. Rosso window.__CPM_NO_G1480 (com'era): le tre famiglie devono tornare sbagliate. Esce 0 solo se
    il verde e' giusto E il rosso vede. Uso: node testi-1480.mjs (npm run testi-1480). */
 import fs from 'node:fs';
@@ -54,7 +55,7 @@ await browser.close(); srv.close();
 const ATT = ['eliminati agli ottavi di finale', 'eliminati ai quarti di finale', 'eliminati in semifinale', 'eliminati in finale', 'giochi gli ottavi di finale', 'giochi i quarti di finale', 'giochi la semifinale'];
 const fam = x => {
   const A = JSON.stringify(x.turni) === JSON.stringify(ATT);
-  const B = !!(x.s2 && /\(S\.1: 12\)/.test(x.s2.label) && x.s2.target === 13 && x.s2.done && x.s1 && /prima stagione da pro/i.test(x.s1.label) && x.s3 && /\(S\.1: 20\)/.test(x.s3.label) && x.s3.target === 21 && !x.s3.done);
+  const B = !!(x.s2 && /\((S\.1|la stagione scorsa): 12\)/.test(x.s2.label) && x.s2.target === 13 && x.s2.done && x.s1 && /prima stagione da pro/i.test(x.s1.label) && x.s3 && /\((S\.1|nella stagione 1): 20\)/.test(x.s3.label) && x.s3.target === 21 && !x.s3.done);
   const C = /non avevi ancora giocato/.test(x.cam0) && !/0 gare/.test(x.cam0) && /1 gara /.test(x.cam1) && /Fa parte/.test(x.cam1);
   return { A, B, C };
 };
