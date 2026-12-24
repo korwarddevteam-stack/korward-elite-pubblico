@@ -31,3 +31,45 @@ Con la stessa sonda (che ora registra anche il pallone), banco gi16, gi17, gi46 
 - Guardiano `npm run testa-vuoto-1886`: verde, nessun colpo di testa partito oltre 5 u (resta solo quello vero del compagno a 0,6 u su gi46). Rosso: 18,5 · 16,2 · 21,4 u.
 - Verdi: squad-react (la reazione sul cross c'è ancora dove non c'è il compagno: 0,8 u), reazione-252, difesa-343, gate PASS 00001505.
 - Foto: giri/giro1845/testa-vuoto-prima-dopo.jpg (Okoro: prima è fermo in posa di stacco, dopo corre).
+
+# Giro 1887 / PO-2114 — il piede del compagno arriva al pallone
+
+## Misura
+Sonda `tests/visual/misura-1887.mjs` (misura-1885 + ossa dei piedi del corpo disegnato, foot/toe/ball, senza le ossa ik). Sono state misurate tutte le 211 azioni d'assist con esito riuscito. La clip del calcio del compagno (`kick`, 0,458 s, piede avanti a metà clip) partiva nel fotogramma in cui partiva il pallone. Al colpo il pallone era già a 3-10 u dal piede: mediana 3,8 u, 138 calci su 164 oltre 1,5 u.
+
+## Correzione
+In `src/12-three-match-view.jsx` (`sr.current._p1887`):
+- chi chiede il calcio dichiara quanto manca alla partenza del pallone;
+- la clip sta sulla sua fase, cioè contatto meno il tempo che manca;
+- sul tiro dopo lo stop il calcio parte durante lo stop;
+- sui calci col pallone che parte subito (ripiego senza stop, cross del compagno all'apertura, avversario che calcia il pallone in arrivo) la clip comincia dal contatto.
+
+Rosso `__CPM_NO_G1887`.
+
+## Esito
+- Sulle 211 azioni la mediana scende a 0,43 u e restano 3 calci su 163 oltre 1,5 u (gi84 e gi87 a 1,7-1,8 u, gi96 a 2,8 u). Sono tutti calci su cross basso, dove il pallone arriva al compagno. Ho provato a farli cominciare dal contatto: gi16 e gi17 peggiorano, quindi la prova è stata tolta.
+- Guardiano `npm run piede-pallone-1887`: verde 0,32-0,58 u su 7 scene; rosso 1,7-9,4 u, con 5 scene oltre 2 u.
+- Verdi anche doppio-calcio-1885, finalizzatore-415 e frozen-mate.
+
+# Giro 1888 / PO-2115 — il compagno tira da un punto credibile e il tiro va dritto
+
+## Misura
+Con la stessa sonda:
+- **Punto di tiro.** Il compagno riceveva sul fondo, a x 42-43 e 11-21 u di lato, cioè a 6 u dalla linea di porta. Da lì vedeva la porta sotto 5-14 gradi (gi19, 46, 64, 66, 89, 95, 176). La palla convergeva sulla z del ricevente, che corre dritto avanti.
+- **Traiettoria.** Il tiro che segna aveva la x che arrivava subito a 2 u dalla rete (AWAY_GOAL_X-2) e la z che calava piano. Il pallone correva parallelo alla linea di porta e poi entrava, con uno scarto dalla retta fino a 4,4 u.
+
+## Correzione
+In `src/12-three-match-view.jsx`, consegna al ricevente: quando il tocco sarà un tiro (incontro a x>=22, non sulla fascia), la palla gli va incontro dentro un cono verso la porta. Il limite è |z| <= 0,75 × la distanza dalla linea, mai sotto 6, e il ricevente la insegue tagliando verso il centro.
+
+Il tiro che segna va verso la linea di porta e verso un punto dentro i pali (un quarto della z di partenza, al massimo 2,2), con lo stesso passo sulle due coordinate. Il tratto in rete usa lo stesso punto. Esito e probabilità non cambiano.
+
+Rosso `__CPM_NO_G1888`.
+
+## Esito
+- Guardiano `npm run tiro-compagno-1888` (8 scene): verde, con angolo minimo 10,9 gradi da lontano e 14,3 vicino alla porta e scarto massimo 1,7 u. Il rosso ha 6 scene fuori regola: angoli di 8,2 gradi dal fondo e scarti di 3,5-4,3 u.
+- Gate PASS 14/14, fingerprint 00001505, con 1887 e 1888 insieme.
+- Non girati: outcome-not-goal e goal-postarc (il tratto in rete cambia solo nella z di arrivo).
+
+## Visto e non fatto
+- Il portiere sta a x 41 (7 u fuori dalla porta) sui tiri del compagno e il suo tuffo viene rimontato più volte (gi61, gi69). Il portiere appartiene a un altro thread.
+- Dopo il gol il pallone fa un piccolo scatto verso il palo, a z ±3,3 dentro la rete.
