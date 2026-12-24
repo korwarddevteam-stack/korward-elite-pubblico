@@ -70537,6 +70537,9 @@ function _g1752(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G175
 /* [giro 1752 · PO-1979, Antonio 24/12 00:28 «migliora tutti i dettagli 3D»] LO SPOGLIATOIO DA VICINO: legno con la venatura, armadietti illuminati dall'alto con lo
    sportello, asciugamani e maglie che cadono a pieghe, gres lucido che riflette le lampade, ombre dove i mobili toccano terra, isola luminosa sopra il tappeto.
    Va chiamata prima dell'unione del 1177, che fonde anche questi pezzi. Rosso __CPM_NO_G1752, testimone __CPM_SPOG1752. */
+/* [giro 2110 · PO-2337, Antonio 24/12 «migliora tutti i dettagli 3D»] LE RIGHE DEGLI ASCIUGAMANI: le due righe del club erano strisce con pieghe loro, diverse da
+   quelle del telo sotto: entravano e uscivano dalla stoffa e i bordi uscivano strappati. Ora seguono le stesse pieghe, 3 mm davanti. Rosso __CPM_NO_G2110. */
+function _g2110(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2110);}catch(_e){return true;}}
 function _spog1752(o){const {T,scene,homeHex,awayHex,posti,R,tela,bx,ag,L,B,sig,scuro}=o,W={legni:0,pieghe:0,sportelli:0,ombre:0,isola:0};
   const leg=scene.userData._leg1752;if(!leg)return null;
   /* le assi: venatura lungo il lato lungo di ogni pezzo, sfalsata pezzo per pezzo */
@@ -70559,13 +70562,15 @@ function _spog1752(o){const {T,scene,homeHex,awayHex,posti,R,tela,bx,ag,L,B,sig,
       for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),q=(0.375-y)/0.75;P.setZ(i,0.07*(1-Math.pow(Math.abs(x)/0.32,2))+0.02*q*Math.sin(x*26+f)+0.012*q*Math.sin(x*47+f*2));}g.computeVertexNormals();m.geometry.dispose();m.geometry=g;W.pieghe++;
       const gr=bx(0.02,0.07,0.012,leg.mGan,0,1.64,0,m.parent);gr.position.z=-0.03;}}
   const mSp=leg.mLeg,mScu=L(0x1a120b),mBia=L(0xeeeeea),mBan=L(awayHex),mSac=L(homeHex);
+  /* riga cucita su un telo alto H, a dy dal suo centro: stesse colonne e stessa formula, quindi stessa piega */
+  const riga2110=(w,h,mat,x,y,z,f,par,H,dy)=>{const g=new T.PlaneGeometry(w,h,16,1),P=g.attributes.position;for(let i=0;i<P.count;i++){const a=P.getX(i),q=(H/2-dy-P.getY(i))/H;P.setZ(i,0.003+0.012+(0.006+0.022*q)*Math.sin(a*34+f)+0.008*Math.sin(a*71+f*2));P.setX(i,a*(1-0.10*(1-q))+0.01*Math.sin(q*4+f));}g.computeVertexNormals();const m=new T.Mesh(g,mat);m.position.set(x,y+dy,z);W.pieghe++;return ag(m,par);};
   const telo=(w,h,mat,x,y,z,f,par)=>{const g=new T.PlaneGeometry(w,h,16,6),P=g.attributes.position;for(let i=0;i<P.count;i++){const a=P.getX(i),q=(h/2-P.getY(i))/h;P.setZ(i,0.012+(0.006+0.022*q)*Math.sin(a*34+f)+0.008*Math.sin(a*71+f*2));P.setX(i,a*(1-0.10*(1-q))+0.01*Math.sin(q*4+f));if(q>0.99)P.setY(i,P.getY(i)+0.012*Math.sin(a*19+f));}g.computeVertexNormals();const m=new T.Mesh(g,mat);m.position.set(x,y,z);W.pieghe++;return ag(m,par);};
   posti.forEach((p,i)=>{const gr=new T.Group();gr.position.set(p.x,0,p.z);gr.rotation.y=p.ry;scene.add(gr);
     /* lo sportello del vano alto, con le feritoie e la serratura */
     const s=bx(0.47,0.27,0.02,mSp,0.25,1.93,0.2,gr);uvLegno(s,900+i);[0,1,2].forEach(k=>bx(0.26,0.01,0.006,mScu,0.25,1.99-k*0.026,0.212,gr));bx(0.05,0.05,0.012,leg.mGan,0.07,1.9,0.214,gr);bx(0.012,0.022,0.006,mScu,0.07,1.9,0.222,gr);bx(0.02,0.3,0.42,mSp,0.01,1.93,-0.02,gr);W.sportelli++;
     /* il bordo di metallo del ripiano e le cimase */
     bx(0.98,0.014,0.012,leg.mGan,0,1.772,0.236,gr);
-    if(o.SEDE.indexOf(i)>=0){const x=(R(730+i)-0.5)*0.2,mt=(i%2)?mBia:mBan,f=R(735+i)*6;telo(0.36,0.62,mt,x,1.35,-0.03,f,gr);[-0.2,-0.235].forEach(y=>telo(0.352,0.02,mSac,x,1.35+y,-0.024,f,gr));const r=new T.Mesh(new T.CylinderGeometry(0.022,0.022,0.33,8),mt);r.rotation.z=Math.PI/2;r.position.set(x,1.665,-0.045);ag(r,gr);}});
+    if(o.SEDE.indexOf(i)>=0){const x=(R(730+i)-0.5)*0.2,mt=(i%2)?mBia:mBan,f=R(735+i)*6;const te=telo(0.36,0.62,mt,x,1.35,-0.03,f,gr),ri=[-0.2,-0.235].map(y=>_g2110()?riga2110(0.36,0.02,mSac,x,1.35,-0.03,f,gr,0.62,y):telo(0.352,0.02,mSac,x,1.35+y,-0.024,f,gr));if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)(W.righe2110=W.righe2110||[]).push([te].concat(ri).map(m=>({y:m.position.y,z:m.position.z,p:Array.from(m.geometry.attributes.position.array)})));const r=new T.Mesh(new T.CylinderGeometry(0.022,0.022,0.33,8),mt);r.rotation.z=Math.PI/2;r.position.set(x,1.665,-0.045);ag(r,gr);}});
   /* il gres: lastre da 60, fuga sottile, nuvole leggere, lucido (riflette le lampade) */
   const pav=scene.userData._pav1177;if(pav){const S=512,t=tela(S,S,g=>{g.fillStyle="#7b828d";g.fillRect(0,0,S,S);for(let i=0;i<2;i++)for(let j=0;j<2;j++){const v=70+((i*5+j*3)%4)*3;g.fillStyle=`rgb(${v},${v+5},${v+13})`;g.fillRect(i*256+2.5,j*256+2.5,251,251);}
       for(let k=0;k<6000;k++){g.fillStyle=(k%2)?"rgba(255,255,255,0.045)":"rgba(0,0,0,0.07)";g.fillRect((k*73+k*k)%S,(k*151+k*k*3)%S,1,1);}});

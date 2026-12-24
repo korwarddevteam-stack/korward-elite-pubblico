@@ -1845,6 +1845,7 @@
     "ciglia-2024": "node ciglia-2024.mjs",
     "nuca-2087": "node nuca-2087.mjs",
     "tuta-2091": "node tuta-2091.mjs",
+    "asciugamani-2110": "node asciugamani-2110.mjs",
     "righe-2109": "node righe-2109.mjs",
     "ricci-2090": "node ricci-2090.mjs",
     "tempia-2089": "node tempia-2089.mjs && CPM_NO2089=1 node tempia-2089.mjs",
