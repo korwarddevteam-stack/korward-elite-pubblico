@@ -1832,7 +1832,8 @@
     "corsa-ritiro-1824": "node corsa-ritiro-1824.mjs",
     "stemma-1838": "node stemma-1838.mjs",
     "braccia-1875": "node braccia-1875.mjs",
-    "sponsor-1925": "node sponsor-1925.mjs"
+    "sponsor-1925": "node sponsor-1925.mjs",
+    "guardalinee-1839": "node guardalinee-1839.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
