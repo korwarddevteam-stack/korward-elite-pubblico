@@ -11,7 +11,7 @@ const CLUB = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c
 const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser();
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
 const pe = []; page.on('pageerror', e => pe.push(String(e.message || e)));
-await page.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_T1222 = { saltati: 0 }; if (r) window.__CPM_NO_G1222 = true; }, ROSSO);
+await page.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_T1222 = { saltati: 0 }; window.__CPM_NO_G1521 = true;/* giro 1325: dal giro 1521 i corpi si costruiscono a pezzi e la fila non si accumula (max 3): il guardiano misura la fila piena, come quando fu scritto */ if (r) window.__CPM_NO_G1222 = true; }, ROSSO);
 await page.goto(url, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
 await page.evaluate(() => { document.getElementById('root').style.display = 'none'; });
