@@ -457,6 +457,13 @@ export async function sampleBallPath(page, gi, { settle = 450, pollMs = 90, wind
   await page.evaluate(() => { window.__CPM_FROZEN = false; });
   const intent = await page.evaluate(g => (window.__CPM_SITS && window.__CPM_SITS[g] && window.__CPM_SITS[g].intent) || null, gi);
   const bx = () => page.evaluate(() => { const s = (typeof window.__CPM_STATE === 'function') && window.__CPM_STATE(); return s && s.ball ? s.ball.x : null; });
+  /* [giro 1325] LA PARTENZA SI MISURA A PALLA ASSESTATA. Dopo lo sblocco la palla della scena si porta dal punto di prima al suo (gi30: da x 50-64 a 38): se la
+     partenza e' letta prima, la rincorsa della scena conta come «palla che torna indietro» (net -26, o un passo da -12), e sul runner (pagina lenta, un fotogramma
+     ogni 2 s) succede 1 passata su 3. Si aspetta che la x resti ferma (entro 0,3) per almeno 700 ms e 5 letture di fila (tetto 15 s): un fotogramma che non e'
+     arrivato rompe la serie. Il resto (soglie, finestra dopo la risoluzione) e' invariato. */
+  let _run = null, _n = 0; const _t0 = Date.now();
+  while (Date.now() - _t0 < 15000) { const x = await bx(); const t = Date.now(); if (x == null) { await sleep(60); continue; }
+    if (_run && Math.abs(x - _run.x) <= 0.3 && t - _run.t < 1600) { _n++; if (t - _run.t >= 700 && _n >= 5) break; } else { _run = { x, t }; _n = 1; } await sleep(60); }
   const start = await bx();
   await page.evaluate(() => window.__CPM_RESOLVE && window.__CPM_RESOLVE(0));
   const xs = []; if (start != null) xs.push(start);

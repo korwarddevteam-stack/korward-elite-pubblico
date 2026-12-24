@@ -359,3 +359,20 @@ Rossi gia' presenti sulla base 1f1bb2a4 (rifatti li'): bimbi-1095 B (teste cotte
 Nel primo piano della firma l'anulare usciva a pezzi fra medio e mignolo. Causa: `_presa1019` somma la chiusura alla piega che la mano ha gia' (dita a 108° dal palmo), e tutte attorno allo stesso asse. Ora le dita si accostano (`_ditaSF5`), ognuna si piega attorno al suo asse e la chiusura e' quella di chi scrive (78°). Vale anche per gli autografi. Rosso `__CPM_NO_G1883`.
 Guardiano `dita-firma-1883` (soglia 90°). Foto `dita-firma-1883-prima-dopo.jpg`.
 Verdi: dita-firma-1883, penna-firma-1819, mani-firma-1882, foto-firma-1820, firma-1019, firma-1029, firma-1178, firma-1617, autografi-1613, autografi-1719, autografi-1877, test:logic, mappa-unica. Non girati: catena completa, partita-vera, validate-situations.
+
+## Giro 1884 · PO-2111 · da seduti le mani stanno sulle cosce
+Nello spogliatoio i giocatori seduti tenevano mani e avambracci a mezz'aria sopra le ginocchia. Ora il palmo scende sulla coscia vera del corpo (altezza letta dalla pelle e dal pantaloncino), dita appena piegate, gomito largo quanto basta (`_maniSu1884`, disfatta in testa al fotogramma). Chi tiene la testa bassa fra le ginocchia resta com'e'. Rosso `__CPM_NO_G1884`.
+
+## Giro 2012 · PO-2239 · il pantaloncino da seduto non e' un tubo
+Da seduti l'orlo del pantaloncino stava largo attorno al ginocchio, come un tubo vuoto. `_gambale2012` lo accosta alla coscia nella posa seduta (tessuto esterno a 8 mm dalla pelle, fodera a 1 mm), con rampa quando ci si alza. Rosso `__CPM_NO_G2012`. Il conto (50 ms sul banco) si fa un corpo a fotogramma, sotto il velo.
+Guardiano unico `mani-cosce-1884`: mani a 5-6 mm (rosso 24), orlo 84 mm (rosso 102). Foto `mani-cosce-1884-prima-dopo.jpg`.
+Verdi: mani-cosce-1884, mani-firma-1882, spogliatoio-854, spogliatoio-879, spogliatoio-1026 (da solo), spogliatoio-1177 (da solo, dopo aver distribuito il conto), spogliatoio-1752 (da solo), fascia-434, gesti-884, braccia-1875, polso-1878, test:logic, mappa-unica.
+Rossi: passi-1718 anche sulla base fd983302 (presentazione: un piede si riaggancia male nella camminata di ritorno, scia 1,54 m in alcune corse e 0,13 in altre; la suola «sotto il pavimento» e' misurata dal velo dell'ombra 1895): giro 2013. viso-braccia-1879: bracci verdi tutti verdi, due bracci ROSSI (autografi 13, ritiro 12) sotto la soglia 14, scene non toccate qui, non rifatto sulla base. Non girati: catena completa, partita-vera, validate-situations.
+
+## Giro 2013 · PO-2240 · nella presentazione il piede non scatta e non striscia
+Sintomo: camminando avanti e indietro davanti ai tifosi il piede saltava di 45 cm in 1/15 s, e a volte strisciava (scia fino a 1,54 m).
+Causa: la strada del passo si leggeva dalla punta piu' bassa; all'atterraggio di tallone la piu' bassa e' quella del piede che sta passando, quindi la strada restava ferma per sei campioni su 48 e la clip li saltava in un fotogramma. In piu' il piede d'appoggio atterrava 5 cm sopra il prato (gamba gia' dritta) e quello che passava strisciava.
+Correzione (`_cammino225` e `_appoggio1718`, src/16): l'appoggio e' il piede che arretra; il bacino scende di quanto manca alla gamba (al massimo 5 cm); il piede che passa sta 2 cm sopra il prato; niente passetto di assestamento mentre l'altro piede parte. Il passo vero e' 35 cm piu' lungo: il chiamato arriva 35 cm piu' avanti. Rosso `__CPM_NO_G2013`.
+Guardiano `passo-2013` (piede piu' veloce 5,2 m/s, rosso 7,2). passi-1718 torna verde: scia 0,03 m. piedi-1716 non misura piu' dal velo dell'ombra 1895. Foto `passo-presentazione-2013-prima-dopo.jpg`.
+Verdi: passo-2013, passi-1718, presentazione-1179, 200, 214, 522, 550, 1313, 1758, serata-261 (da solo; con tre lavori insieme 4,2° su 4), serata-314, teste-norma-1505, collo-1197, spogliatoio-1026, braccia-1875, polso-1878, test:logic, mappa-unica.
+Rosso gia' noto sulla base: presentazione-142 (non rifatto sulla base in questo giro). Non girati: presentazione-225 (28 minuti), catena completa, partita-vera, validate-situations.

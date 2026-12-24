@@ -1645,7 +1645,13 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
        con 200 e con 600 ms fra i due tocchi). Un tocco su un tasto DIVERSO da quello appena premuto, entro SCAMBIO1935 ms (1 s, contato sul dito: nessuno legge e sceglie un tasto nuovo in meno) e a meno di
        32 px dal punto del tocco prima, si assorbe: quel tasto un attimo prima non era li' (o era coperto). Solo tocco e penna: col mouse il
        puntatore si vede. Il pad della partita e' escluso. Rosso window.__CPM_NO_G1935. */
-    if(!window.__CPM_NO_G1935&&!(el.closest&&el.closest('[data-cpm="dpad"]'))){const C=cur1935,P=prec1935;try{if(window.__CPM_D1935)window.__CPM_D1935.push({dt:C&&P?Math.round(C.t-P.t):null,d:C&&P?Math.round(Math.hypot(C.x-P.x,C.y-P.y)):null,tp:C&&C.tp,p:P&&P.el?P.el.textContent.slice(0,18):null,el:el.textContent.slice(0,18)});}catch(_e){}/* testimone del giro 1935: scrive solo se la sonda ha preparato la lista */
+    if(!window.__CPM_NO_G1935&&!(el.closest&&el.closest('[data-cpm="dpad"]'))){const C=cur1935,P=prec1935;
+      /* [giro 1938 · PO-2165] seconda stagione da tester: durante «Vai al prossimo momento» la corsa chiude da sola le finestre
+         (giro 1100); un tocco su «Ho letto» di una finestra che spariva SOTTO il dito ha aperto «Segnala un problema»: il clic cade
+         sul tasto che c'era dietro. Riprodotto a 360x640 (dito giu' sul tasto, finestra tolta, dito su: clic su «Problemi e idee»).
+         Se il clic arriva su un tasto diverso da quello che il dito ha toccato (e non e' lo stesso tasto ridisegnato con la stessa
+         scritta), si assorbe. Rosso __CPM_NO_G1938. */
+      if(!window.__CPM_NO_G1938&&C&&(C.tp==="touch"||C.tp==="pen")&&e.timeStamp-C.t<1000&&Math.hypot((e.clientX||C.x)-C.x,(e.clientY||C.y)-C.y)<32&&C.el&&C.el!==el&&!C.el.contains(el)&&!el.contains(C.el)&&!(!C.el.isConnected&&C.tx===el.textContent)){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_FANT1938=(window.__CPM_FANT1938|0)+1;}catch(_e){}return;}try{if(window.__CPM_D1935)window.__CPM_D1935.push({dt:C&&P?Math.round(C.t-P.t):null,d:C&&P?Math.round(Math.hypot(C.x-P.x,C.y-P.y)):null,tp:C&&C.tp,p:P&&P.el?P.el.textContent.slice(0,18):null,el:el.textContent.slice(0,18)});}catch(_e){}/* testimone del giro 1935: scrive solo se la sonda ha preparato la lista */
       if(C&&P&&P.el&&(C.tp==="touch"||C.tp==="pen")&&C.t-P.t<SCAMBIO1935&&Math.hypot(C.x-P.x,C.y-P.y)<32&&((P.el!==el&&!P.el.contains(el)&&!el.contains(P.el))||P.tx!==C.tx)/* un tasto diverso, o lo STESSO nodo con un'altra scritta: React lo riusa («Vivi la settimana» diventa «Gioca vs …» sotto il dito) */){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_SCAMBIO1935=(window.__CPM_SCAMBIO1935|0)+1;}catch(_e){}return;}}
     if(attese.has(el)){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_DOPPIO213=(window.__CPM_DOPPIO213|0)+1;}catch(_e){}return;}
     const a={t:performance.now(),fatto:false,ov:null};attese.set(el,a);guarda();

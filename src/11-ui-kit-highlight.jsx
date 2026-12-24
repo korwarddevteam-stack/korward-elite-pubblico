@@ -185,11 +185,31 @@ const Notif=({msg,color,alto})=>{if(typeof window!=='undefined'&&window.__CPM_NO
      Sostieni/Idee, suggerimenti dei tasti): il toast si posava SOPRA «Sostieni il progetto / Idee e feedback» (~20 volte a stagione).
      Ora si misura la barra vera (.cpm-nav-bar) e il toast sta 8 px sopra il suo bordo; senza barra (partita) resta a 96. Rosso __CPM_NO_G1249 */
   let _b1249=null;if(!(typeof window!=='undefined'&&window.__CPM_NO_G1249))try{const nb=document.querySelector('.cpm-nav-bar');const _r1249=nb&&nb.getBoundingClientRect();if(_r1249&&_r1249.height>0){const t=_r1249.top,H=window.innerHeight||0;if(t>H*0.5&&t<H)_b1249=Math.round(H-t)+8;}}catch(_e1249){}
-  return(<div data-cpm="toast-posto" style={{position:"fixed",left:0,right:0,...((alto&&!(typeof window!=='undefined'&&window.__CPM_NO_TOAST247))?{top:"calc(14px + env(safe-area-inset-top, 0px))"}:{bottom:_b1249!=null?_b1249+"px":"calc(96px + env(safe-area-inset-bottom, 0px))"}),zIndex:9999,pointerEvents:"none",display:"flex",justifyContent:"center",padding:"0 16px"}}><div data-cpm="toast23" role="status" className="cpm-rise" style={{
+  const _alto247=!!(alto&&!(typeof window!=='undefined'&&window.__CPM_NO_TOAST247));
+  return(<PostoToast1937 alto={_alto247} basso={_b1249!=null?_b1249:96} calc={_b1249==null} chiave={String(msg)}><div data-cpm="toast23" role="status" className="cpm-rise" style={{
     display:"flex",alignItems:"center",gap:SP.sm,maxWidth:380,minWidth:0,background:TH.surface3,border:"1px solid "+TH.divider,borderLeft:"4px solid "+c,borderRadius:RAD.md,padding:"9px 14px 9px 10px",boxShadow:TH.el3}}>
     {ic&&<span style={{width:30,height:30,borderRadius:"50%",background:TH.surface2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.body,flexShrink:0}}>{ic}</span>}
     <span style={{fontSize:FS.small,fontWeight:FW.semibold,color:TH.text,lineHeight:1.35,minWidth:0,overflowWrap:"anywhere"}}>{tx}</span>
-  </div></div>);};
+  </div></PostoToast1937>);};
+/* [giro 1937 · PO-2164] seconda stagione da tester a 360x640 col testo grande: l'avviso in basso (8 px sopra la barra, giro 1249)
+   si posava sopra un tasto della Home 36 volte in due stagioni (risultato sopra «Vai alla partita», mercato sopra l'offerta di
+   sponsor, «Offerta ufficiale» sopra «Simula fino alla sett. 24 / Annulla» della conferma del salto). Ora l'avviso guarda dove sta:
+   se in basso copre un tasto e in alto ne copre meno, sale in alto (sotto la tacca); ricontrolla quando la pagina scorre e ogni mezzo
+   secondo. In alto non contano i tasti piccoli della testata (salva, opzioni: meno di 60 px). Gli avvisi che chiedono gia' l'alto
+   (intervista, giro 19) restano in alto. Rosso __CPM_NO_G1937 = sempre in basso, com'era. Solo posizione: testo e tempi invariati. */
+function PostoToast1937({alto,basso,calc,chiave,children}){
+  const ref=React.useRef(null);const[su,setSu]=React.useState(false);
+  React.useLayoutEffect(()=>{if(alto||(typeof window!=='undefined'&&(window.__CPM_NO_G1937||window.__CPM_NO_G1200D||window.__CPM_NO_TOAST247||window.__CPM_NO_G1249||window.__CPM_NO_TOAST256)))return;/* i rossi dei guardiani degli avvisi di prima misurano il posto di prima */let raf=0;
+    const misura=()=>{try{const box=ref.current&&ref.current.firstChild;if(!box)return;const q=box.getBoundingClientRect();if(!(q.height>0))return;const H=window.innerHeight||0,h=q.height;
+      const bs=[...document.querySelectorAll('button,[role=button]')].filter(b=>!box.contains(b)&&!(b.closest&&b.closest('.cpm-nav-bar')));
+      const conta=(t,bt,piccoli)=>bs.filter(b=>{const r=b.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;if(!piccoli&&r.width<60)return false;return r.left<q.right&&r.right>q.left&&r.top<bt&&r.bottom>t;}).length;
+      const nB=conta(H-basso-h,H-basso,true),nT=conta(14,14+h,false);const v=nB>0&&nT<nB;setSu(x=>x===v?x:v);
+      try{window.__CPM_T1937={su:v,nB,nT,msg:chiave.slice(0,40)};}catch(_e){}}catch(_e){}};
+    misura();const sc=document.querySelector('.cpm-scroll');const on=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(misura);};
+    if(sc)sc.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);const iv=setInterval(misura,500);
+    return()=>{cancelAnimationFrame(raf);clearInterval(iv);if(sc)sc.removeEventListener('scroll',on);window.removeEventListener('resize',on);};},[alto,basso,chiave]);
+  const alt=alto||su;
+  return(<div ref={ref} data-cpm="toast-posto" data-su1937={su?"1":undefined} style={{position:"fixed",left:0,right:0,...(alt?{top:"calc(14px + env(safe-area-inset-top, 0px))"}:{bottom:calc?"calc(96px + env(safe-area-inset-bottom, 0px))":basso+"px"}),zIndex:9999,pointerEvents:"none",display:"flex",justifyContent:"center",padding:"0 16px"}}>{children}</div>);}
 /* [PO-302 · grafica V2, tappa 1] I MATTONI DELLA V2: numeri in carattere TV, anello conico, forma V/N/P, ritratto e
    figurina con cornice. Solo presentazione: leggono i dati gia' nel salvataggio, nessun campo nuovo.
    Cornice: il gioco non aveva una regola oro/argento per l'eroe; scelta prudente (consegna PO-302): ORO da OVR 85, ARGENTO sotto. */
@@ -1165,7 +1185,13 @@ function formaFolla499(){
    ?qualita=auto la cancella. Banco: window.__CPM_QUAL1632='piena'|'ridotta'; sotto ?cpmtest=1 l'automatico e' spento salvo
    __CPM_Q1632_ON, e __CPM_Q1632_FPS dichiara gli fps (il banco headless non ha un telefono). Rosso __CPM_NO_G1632 = sempre 'piena', mai
    un cambio. Testimone window.__CPM_Q1632. Zero allocazioni a fotogramma. Guardiano npm run qualita-1632. */
-const Q1632={liv:null,scena:null,chiave:null,da:'',on:false,fr:0,t:0,last:0,fin:0,bassi:0,alti:0,fps:0,fase:'',cambi:[]};
+const Q1632={liv:null,scena:null,chiave:null,da:'',on:false,fr:0,t:0,last:0,fin:0,bassi:0,alti:0,fps:0,fase:'',cambi:[],su:0,blocco:0};
+/* [giro 1955 · PO-2182] NIENTE ALTALENA. Se la qualita' e' risalita a 'piena' e poi e' dovuta riscendere, per il resto della sessione resta
+   'ridotta' (Q1632.blocco): su un telefono dove 'ridotta' supera 45 fps e 'piena' sta sotto 24 la regola del giro 1632 cambiava ogni 4-6
+   highlight (misura sulla regola: 22/48 fps, 30 highlight da 8 s -> 12 cambi). Oggi gli effetti cari pesano ~15-20% del fotogramma sul banco
+   (CPU x4, highlight forzato: 60,5 -> 50,9 ms JS), quindi l'altalena non e' ancora possibile; lo diventa se gli effetti cari crescono.
+   Rosso __CPM_NO_G1955 (regola del 1632). Guardiano npm run qualita-1955 (regola in node, senza browser). */
+function _g1955(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1955);}catch(_e){return true;}}
 function _g1632(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1632);}catch(_e){return true;}}
 function _parte1632(){const W=typeof window!=='undefined'?window:null;
   try{if(W&&(W.__CPM_QUAL1632==='piena'||W.__CPM_QUAL1632==='ridotta'))return {liv:W.__CPM_QUAL1632,auto:!!W.__CPM_Q1632_ON,da:'banco'};}catch(_e){}
@@ -1187,8 +1213,8 @@ function passo1632(now,fase,chiave){if(!_g1632())return;const Q=Q1632;if(Q.scena
   const g=Q.last?(now-Q.last)/1000:0;Q.last=now;if(!(g>0&&g<0.6))return;Q.fr++;Q.t+=g;if(Q.t<5)return;
   let fps=Q.fr/Q.t;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&+window.__CPM_Q1632_FPS>0)fps=+window.__CPM_Q1632_FPS;}catch(_e){}
   Q.fr=0;Q.t=0;Q.fin++;Q.fps=+fps.toFixed(1);if(Q.fin<2)return;
-  if(Q.liv==='piena'){Q.bassi=fps<24?Q.bassi+1:0;if(Q.bassi>=2){Q.liv='ridotta';Q.bassi=0;Q.alti=0;try{if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.setItem('cpm-qualita-auto','ridotta');}catch(_e){}}}
-  else{Q.alti=fps>45?Q.alti+1:0;if(Q.alti>=3){Q.liv='piena';Q.alti=0;Q.bassi=0;try{if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.removeItem('cpm-qualita-auto');}catch(_e){}}}}
+  if(Q.liv==='piena'){Q.bassi=fps<24?Q.bassi+1:0;if(Q.bassi>=2){Q.liv='ridotta';Q.bassi=0;Q.alti=0;if(Q.su>0&&_g1955())Q.blocco=1;try{if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.setItem('cpm-qualita-auto','ridotta');}catch(_e){}}}
+  else{Q.alti=fps>45&&!Q.blocco?Q.alti+1:0;if(Q.alti>=3){Q.liv='piena';Q.alti=0;Q.bassi=0;Q.su++;try{if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.removeItem('cpm-qualita-auto');}catch(_e){}}}}
 (function(){try{if(typeof window==='undefined'||!window.location)return;const q=new URLSearchParams(window.location.search||"").get('qualita');
   if(q==='piena'||q==='ridotta')localStorage.setItem('cpm-qualita-forma',q);else if(q==='auto'){localStorage.removeItem('cpm-qualita-forma');localStorage.removeItem('cpm-qualita-auto');}}catch(_e){}})();
 let _F129_ATLAS=null;
@@ -3742,10 +3768,21 @@ function _collo1740(g){const sc=_COL1740.sc;if(!g||!sc||!_g1740()||g.userData.so
   let lato=null;if(lungo&&UV&&g.index){const I=g.index;lato=new Float32Array(Q.count);for(let t=0;t<I.count;t+=3){const a=I.getX(t),b=I.getX(t+1),c=I.getX(t+2),m=X[a*3]+X[b*3]+X[c*3];lato[a]+=m;lato[b]+=m;lato[c]+=m;}
     const don=[],pet=[];for(let i=0;i<Q.count;i++){if(!lato[i]||v[i]<-0.07||Math.hypot(X[i*3],X[i*3+2]-cz)>0.13)continue;const t=UV.getY(i);if(t<0.25)don.push(i);else if(t>0.75)pet.push(i);}
     if(don.length>20)for(const i of pet){let b=1e9,k=-1;for(const j of don){if((lato[j]>0)!==(lato[i]>0))continue;const d=(X[j*3]-X[i*3])**2+(X[j*3+1]-X[i*3+1])**2+(X[j*3+2]-X[i*3+2])**2;if(d<b){b=d;k=j;}}if(k>=0){UV.setXY(i,UV.getX(k),UV.getY(k));}}}
+  /* [giro 1994 · PO-2221] LA STRISCIA CHIARA AI LATI DEL COLLO: li' la pelle che scende verso la spalla guarda in su e prendeva tutta la luce del cielo, pur stando dentro il colletto. Vicino al bordo
+     (da 5 cm sopra) la sua direzione si raddrizza come quella del collo: niente cielo, prende l'ombra del resto. Solo le direzioni per la luce, nessun punto spostato. Rosso __CPM_NO_G1994 */
+  const NN=g.attributes.normal;if(NN&&!(typeof window!=='undefined'&&window.__CPM_NO_G1994)){let n94=0;for(let i=0;i<Q.count;i++){const x=NN.getX(i),y=NN.getY(i),z=NN.getZ(i),a=X[i*3],b=X[i*3+2]-cz,d=Math.hypot(a,b);if(!(y>0.05)||d>0.13||d<0.02)continue;let w=Math.min(1,Math.max(0,(v[i]+0.05)/0.035));w=w*w*(3-2*w);if(!w)continue;
+      const l=Math.hypot(x,z)||1,Y=y*(1-w)-0.25*w*Math.min(1,y/0.4),h=Math.sqrt(Math.max(0,1-Y*Y))/l;NN.setXYZ(i,x*h,Y,z*h);n94++;}NN.needsUpdate=true;try{window.__CPM_LUCE1994=(window.__CPM_LUCE1994|0)+n94;}catch(_eW){}}
   for(let i=0;i<Q.count;i++){if(!(v[i]>0.003))continue;let k=i;if(v[i]>0.02&&su.length){let b=1e9;for(const j of su){if(lato&&lato[j]&&(lato[j]>0)!==(lato[i]>0))continue;const d=(X[j*3]-X[i*3])**2+(X[j*3+1]-X[i*3+1])**2+(X[j*3+2]-X[i*3+2])**2;if(d<b){b=d;k=j;}}
       if(SI&&SW){SI.setXYZW(i,SI.getX(k),SI.getY(k),SI.getZ(k),SI.getW(k));SW.setXYZW(i,SW.getX(k),SW.getY(k),SW.getZ(k),SW.getW(k));}}
     const x=X[k*3],z=X[k*3+2]-cz,r=Math.hypot(x,z);if(r<0.03)continue;const t=Math.min(1,(v[i]-0.003)/0.017),q=1-Math.min(0.5,t*(lungo?0.010:0.028)/r);Q.setXYZ(i,x*q,k===i?X[i*3+1]:X[k*3+1]+v[k]-(lungo?0.055:0.02),z*q+cz);if(lungo&&k!==i&&UV)UV.setXY(i,UV.getX(k),UV.getY(k));}
-  if(SI&&SW){SI.needsUpdate=true;SW.needsUpdate=true;}if(lungo&&UV)UV.needsUpdate=true;Q.needsUpdate=true;return tolti;}
+  if(SI&&SW){SI.needsUpdate=true;SW.needsUpdate=true;}if(lungo&&UV)UV.needsUpdate=true;Q.needsUpdate=true;
+  /* [giro 2023 · PO-2250] IL TRIANGOLO SCURO SUL COLLO (portiere, compagni, avversari): sul collo alleggerito qualche triangolino resta girato al contrario delle direzioni dei suoi vertici, e la
+     pelle, che si disegna sulle due facce, li' prendeva la luce da dentro. Si rigira: stessi punti, stessa forma. Rosso __CPM_NO_G2023 */
+  if(NN&&g.index&&!(typeof window!=='undefined'&&window.__CPM_NO_G2023)){const I=g.index;let n23=0;for(let t=0;t<I.count;t+=3){const a=I.getX(t),b=I.getX(t+1),c=I.getX(t+2);if(Math.max(v[a],v[b],v[c])<-0.09||Math.max(Math.hypot(X[a*3],X[a*3+2]-cz),Math.hypot(X[b*3],X[b*3+2]-cz),Math.hypot(X[c*3],X[c*3+2]-cz))>0.145)continue;
+      const x=Q.getX(a),y=Q.getY(a),z=Q.getZ(a),e=Q.getX(b)-x,f=Q.getY(b)-y,h=Q.getZ(b)-z,p=Q.getX(c)-x,q=Q.getY(c)-y,r=Q.getZ(c)-z,A=f*r-h*q,B=h*p-e*r,C=e*q-f*p;
+      if(A*(NN.getX(a)+NN.getX(b)+NN.getX(c))+B*(NN.getY(a)+NN.getY(b)+NN.getY(c))+C*(NN.getZ(a)+NN.getZ(b)+NN.getZ(c))<0){I.setX(t+1,c);I.setX(t+2,b);n23++;}}
+    if(n23)I.needsUpdate=true;try{(window.__CPM_COLLO2023=window.__CPM_COLLO2023||[]).push([Q.count,n23]);}catch(_eR){}}
+  return tolti;}
 /* [giro 1742 PO-1969] LE CUCITURE DEL BUSTO SI CHIUDONO. La maglia e' in quattro pannelli coi vertici della cucitura diversi (sul dettaglio 2 un lato
    ha un bordo solo di 25 cm, l'altro due): in posa i due bordi si aprono di qualche millimetro. I vertici di faccia (entro 7 mm) prendono posto, pesi e luce
    comuni; quelli che cadono a meta' del bordo dell'altro pannello prendono posto e pesi di quel punto. Cosi' i due bordi si muovono insieme. */
@@ -3892,6 +3929,11 @@ function _sotto1740(scene){try{if(!scene||!_g1740())return 0;let tolti=0;const M
   const NB=24,cz=-0.03,top=new Float32Array(NB).fill(-1),bi=(x,z)=>Math.min(NB-1,Math.floor((Math.atan2(x,z-cz)+Math.PI)/(2*Math.PI)*NB)),P=S.attributes.position;
   for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i);if(Math.hypot(x,z-cz)>0.13)continue;const k=bi(x,z);if(P.getY(i)>top[k])top[k]=P.getY(i);}
   /* prima dell'uscita qui sotto: sul livello piu' leggero la maglia non ha un vertice di colletto per ogni spicchio e il resto si ferma li' */for(const g of M.HyperShirt){_pesi1993(g);_orlo1793(g);tolti+=_spalla1799(g);}_vita1793(S,M.HyperShorts);
+  /* [giro 2023 · PO-2250] sui livelli 1 e 2 (tutti tranne l'eroe) il colletto ha meno vertici che spicchi: qui si usciva, e collo, polsi, cuciture e fodera restavano come nel modello. Lo spicchio vuoto si
+     legge lungo gli spigoli della maglia. Rosso __CPM_NO_G2023 */
+  if(top.some(v=>v<1.3)&&S.index&&!(typeof window!=='undefined'&&window.__CPM_NO_G2023)){const I=S.index,t2=new Float32Array(NB).fill(-1);for(let t=0;t<I.count;t+=3)for(let k=0;k<3;k++){const a=I.getX(t+k),b=I.getX(t+(k+1)%3);if(P.getY(a)<1.3||P.getY(b)<1.3)continue;
+      for(let q=0;q<=10;q++){const x=P.getX(a)+(P.getX(b)-P.getX(a))*q/10,z=P.getZ(a)+(P.getZ(b)-P.getZ(a))*q/10;if(Math.hypot(x,z-cz)>0.13)continue;const y=P.getY(a)+(P.getY(b)-P.getY(a))*q/10,j=bi(x,z);if(y>t2[j])t2[j]=y;}}
+    for(let j=0;j<NB;j++)if(top[j]<1.3)top[j]=t2[j];}
   if(top.some(v=>v<1.3))return 0;
   const sc=(x,y,z)=>{const k=bi(x,z);return Math.min(top[k],top[(k+1)%NB],top[(k+NB-1)%NB])-y;};
   _COL1740.sc=sc;for(const g of M['Material.002']||[])tolti+=_collo1740(g);
