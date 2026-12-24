@@ -485,23 +485,49 @@ const LUCI1895={
   presentazione:{da:[7,12,-8],c:[0,0,6.5],r:11,o:0.6,y:0.03,alto:3,solo:1},
   autografi:{da:[5,7,-5.5],c:[0,0,-1],r:8,o:0.48,alto:4.6},
 };
+/* [giro 1899 · PO-2126] LE OMBRE SUL PIANO E SUL MURO. Sala stampa, ufficio e firma si guardano dalla scrivania in su: l'ombra a terra li' non si vede, e mani,
+   fogli, lampada, microfoni e quadri parevano incollati. Stesse sagome del 1895, tagliate all'altezza del piano, lette da un velo grande quanto il piano; dietro
+   quadri e mobili a muro un alone morbido (una maglia sola), spostato dalla parte opposta alla luce. Le sagome si rifanno solo quando qualcuno si muove.
+   da = da dove viene la luce · y = quota del piano · x,z = i suoi bordi · su = niente di piu' alto fa ombra · aloni = [x0,x1,y0,y1,z,largo,scuro].
+   Rosso __CPM_NO_G1899, testimone __CPM_LUCE1895[nome].piano. */
+const PIANI1899={
+  salastampa:{da:[1.6,1.9,-1.5],y:0.953,su:1.75,x:[-1.45,1.45],z:[-0.38,0.48],o:0.8,aloni:[]},
+  ufficio:{da:[1.9,1.5,-1.7],y:0.803,su:1.9,x:[-0.95,0.95],z:[-0.38,0.48],o:0.8,stanza:[-3.15,3.15,3.0,-2.22,4],aloni:[[-0.56,0.36,1.67,2.31,-2.236,0.11,0.3],[-2.58,-0.88,1.11,2.23,-2.236,0.14,0.42]]},
+  firma:{da:[2,1.7,-1],y:0.803,su:1.9,x:[-0.95,0.95],z:[-0.46,0.46],o:0.8,stanza:[-3.07,3.07,2.84,-2.16,4],aloni:[[-1.08,-0.34,1.38,2.27,-2.232,0.13,0.5],[-3.02,-1.34,0.9,2.1,-2.232,0.26,0.62]]},
+};
+/* il traliccio dei fari (sala stampa, sorteggio): 27 e 45 tubi dello stesso materiale in una maglia sola, un disegno invece di uno per tubo */
+function _traliccio1899(T,gr,mat){if(window.__CPM_NO_G1899)return;const L=gr.children.filter(o=>o.isMesh&&o.material===mat);if(L.length<2)return;L.forEach(o=>o.updateMatrix());const m=new T.Mesh(_unisci1086(L.map(o=>({geo:o.geometry,m4:o.matrix}))),mat);m.name='traliccio1899';L.forEach(o=>{gr.remove(o);o.geometry.dispose();});gr.add(m);}
+function _piano1899(scene,S,P){const T=THREE,cx=(P.x[0]+P.x[1])/2,cz=(P.z[0]+P.z[1])/2,l=Math.hypot(P.x[1]-P.x[0],P.z[1]-P.z[0])/2*1.12,cam=new T.OrthographicCamera(-l,l,l,-l,0.1,9);
+  cam.position.set(cx+P.da[0],P.y+P.da[1],cz+P.da[2]);cam.lookAt(cx,P.y,cz);cam.updateMatrixWorld(true);cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
+  const tela=n=>new T.WebGLRenderTarget(n,n,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,generateMipmaps:false,stencilBuffer:false,depthBuffer:false}),A=tela(640),B=tela(320);
+  const M=new T.Matrix4().set(0.5,0,0,0.5,0,0.5,0,0.5,0,0,0.5,0.5,0,0,0,1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
+  const v=new T.Mesh(new T.PlaneGeometry(P.x[1]-P.x[0],P.z[1]-P.z[0]),S.matVelo(B.texture,M,P.o));v.name='piano1899';v.rotation.x=-Math.PI/2;v.position.set(cx,P.y,cz);v.renderOrder=2;scene.add(v);S.visti.add(v);
+  const sf=S.piano(A.texture,S.SFUMA);sf.children[0].material.uniforms.p.value=0.006/l;S.fondo.name='fondo1895';
+  S.tagli=[new T.Plane(new T.Vector3(0,1,0),-(P.y+0.003)),new T.Plane(new T.Vector3(0,-1,0),P.su)];
+  S.tele.push(A,B);S.piano2=(r)=>{const cp=r.clippingPlanes;S.fondo.visible=false;try{r.clippingPlanes=S.tagli;r.setRenderTarget(A);r.render(S.so,cam);r.autoClear=false;r.render(S.fermi,cam);r.autoClear=true;}finally{r.clippingPlanes=cp;S.fondo.visible=true;}r.setRenderTarget(B);r.render(sf,cam);};}
+function _aloni1899(T,scene,L){if(!L.length)return;const P=[],Q=[],K=[],I=[];for(const [x0,x1,y0,y1,z,g,k] of L){const dx=-g*0.35,dy=-g*0.45,w=(x1-x0)/2+g,h=(y1-y0)/2+g,cx=(x0+x1)/2+dx,cy=(y0+y1)/2+dy,n=P.length/3;for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]){P.push(cx+a*w,cy+b*h,z);Q.push(a*w/g,b*h/g);K.push(w/g-1,h/g-1,k);}I.push(n,n+1,n+2,n,n+2,n+3);}
+  const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('q',new T.Float32BufferAttribute(Q,2));G.setAttribute('k',new T.Float32BufferAttribute(K,3));G.setIndex(I);
+  const m=new T.Mesh(G,new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'attribute vec2 q;attribute vec3 k;varying vec2 a;varying vec3 b;void main(){a=q;b=k;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader:'varying vec2 a;varying vec3 b;void main(){vec2 d=max(abs(a)-b.xy+0.35,0.0)/1.35;float s=1.0-smoothstep(0.0,1.0,length(d));gl_FragColor=vec4(0.012,0.014,0.025,s*b.z);}'}));m.name='aloni1899';m.renderOrder=1;m.raycast=()=>{};scene.add(m);}
 function _luce1895(scene,nome,rd){try{if(!scene||!rd||typeof THREE==='undefined'||!_g1895())return;const u=scene.userData,T=THREE;let S=u.luce1895;
-  if(S===undefined){const L=LUCI1895[u.tipo1895||nome];if(!L){u.luce1895=null;return;}
+  if(S===undefined){const PI1=!window.__CPM_NO_G1899&&PIANI1899[nome],L=LUCI1895[u.tipo1895||nome]||(PI1?{da:[2,5,-2],c:[0,0,0],r:3,o:0,alto:2,muto:1}:null);if(!L){u.luce1895=null;return;}
     const D=Math.hypot(...L.da),cam=new T.OrthographicCamera(-L.r,L.r,L.r,-L.r,0.1,D+L.r*1.8);cam.position.set(L.c[0]+L.da[0],L.c[1]+L.da[1],L.c[2]+L.da[2]);cam.lookAt(...L.c);cam.updateMatrixWorld(true);cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
     const lato=L.r>7?800:576,tela=l=>new T.WebGLRenderTarget(l,l,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,generateMipmaps:false,stencilBuffer:false,depthBuffer:false}),rt=tela(lato),F=tela(lato),B=tela(lato/2);
     const M=new T.Matrix4().set(0.5,0,0,0.5,0,0.5,0,0.5,0,0,0.5,0.5,0,0,0,1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
-    const v=new T.Mesh(new T.PlaneGeometry(L.r*2.4,L.r*2.4),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:B.texture},M:{value:M},o:{value:L.o}},
+    const matVelo=(t,M,o)=>new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:t},M:{value:M},o:{value:o}},
       vertexShader:'uniform mat4 M;varying vec2 q;void main(){vec4 w=modelMatrix*vec4(position,1.0);q=(M*w).xy;gl_Position=projectionMatrix*viewMatrix*w;}',
-      fragmentShader:'uniform sampler2D t;uniform float o;varying vec2 q;void main(){vec2 b=min(q,1.0-q);if(min(b.x,b.y)<=0.0)discard;float s=texture2D(t,q).r;if(s<0.004)discard;gl_FragColor=vec4(0.012,0.016,0.03,s*o);}'}));
+      fragmentShader:'uniform sampler2D t;uniform float o;varying vec2 q;void main(){vec2 b=min(q,1.0-q);if(min(b.x,b.y)<=0.0)discard;float s=texture2D(t,q).r;if(s<0.004)discard;gl_FragColor=vec4(0.012,0.016,0.03,s*o);}'});
+    const v=new T.Mesh(new T.PlaneGeometry(L.r*2.4,L.r*2.4),matVelo(B.texture,M,L.o));if(L.muto)v.visible=false;
     /* due passaggi a tutto quadro: copia (gli arredi sotto i corpi) e sfumatura (cinque letture, bordo spento) */
     const piano=(t,f)=>{const g=new T.Group(),m=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{t:{value:t},p:{value:0.017/L.r}},vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.0,1.0);}',fragmentShader:'uniform sampler2D t;uniform float p;varying vec2 q;void main(){'+f+'}'}));m.frustumCulled=false;m.renderOrder=-9;g.userData.noVelo1029=true;g.userData.sagome1895=1;g.add(m);return g;};
-    const sfuma=piano(rt.texture,'vec2 b=min(q,1.0-q);float e=smoothstep(0.0,0.06,min(b.x,b.y));float s=(texture2D(t,q).r+texture2D(t,q+vec2(0.75,0.25)*p).r+texture2D(t,q+vec2(-0.25,0.75)*p).r+texture2D(t,q+vec2(-0.75,-0.25)*p).r+texture2D(t,q+vec2(0.25,-0.75)*p).r)*0.2;gl_FragColor=vec4(vec3(s*e),1.0);');
+    const SFUMA='vec2 b=min(q,1.0-q);float e=smoothstep(0.0,0.06,min(b.x,b.y));float s=(texture2D(t,q).r+texture2D(t,q+vec2(0.75,0.25)*p).r+texture2D(t,q+vec2(-0.25,0.75)*p).r+texture2D(t,q+vec2(-0.75,-0.25)*p).r+texture2D(t,q+vec2(0.25,-0.75)*p).r)*0.2;gl_FragColor=vec4(vec3(s*e),1.0);',sfuma=piano(rt.texture,SFUMA);
     v.name='velo1895';v.rotation.x=-Math.PI/2;v.position.set(L.c[0],L.y||0.016,L.c[2]);v.renderOrder=2;scene.add(v);
     const so=new T.Group();/* non una Scene: chi guarda i disegni della scena (sonde, velo) la salta */so.userData.noVelo1029=true;so.userData.sagome1895=1;const fermi=new T.Group();fermi.userData.noVelo1029=true;fermi.userData.sagome1895=1;const fondo=piano(F.texture,'gl_FragColor=texture2D(t,q);').children[0];if(!L.solo)so.add(fondo);
-    S=u.luce1895={L,cam,rt,F,B,so,fermi,sfuma,ossa:[],scheletri:new Set(),giri:0,tf:0,uf:-9,rifai:true,mS:new T.MeshBasicMaterial({color:0xffffff,skinning:true,side:T.DoubleSide,toneMapped:false,fog:false,depthTest:false}),mR:new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide,toneMapped:false,fog:false,depthTest:false}),C:[],n:0,visti:new WeakSet([v]),figli:-1,cc:new T.Color()};
+    S=u.luce1895={L,cam,rt,F,B,tele:[rt,F,B],piano,SFUMA,matVelo,fondo,so,fermi,sfuma,ossa:[],scheletri:new Set(),giri:0,tf:0,uf:-9,rifai:true,mS:new T.MeshBasicMaterial({color:0xffffff,skinning:true,side:T.DoubleSide,toneMapped:false,fog:false,depthTest:false}),mR:new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide,toneMapped:false,fog:false,depthTest:false}),C:[],n:0,visti:new WeakSet([v]),figli:-1,cc:new T.Color()};
     scene.traverse(o=>{const m=o.material;if(o.isMesh&&m&&m.map&&m.map===_omb1029sT&&!m.userData.g1895){m.userData.g1895=1;m.opacity*=0.55;}});
-    S.disegna=(r,arredi)=>{const rt0=r.getRenderTarget(),a0=r.getClearAlpha();r.getClearColor(S.cc);const c0=S.cc.getHex(),ac=r.autoClear,X=(t,s2)=>{r.setRenderTarget(t);r.render(s2,cam);};try{r.autoClear=true;r.setClearColor(0x000000,1);if(arredi)X(F,fermi);X(rt,so);X(B,sfuma);}finally{r.setRenderTarget(rt0);r.setClearColor(c0,a0);r.autoClear=ac;}};
-    if(L.stanza)_angoli1895(T,scene,L.stanza);}
+    S.disegna=(r,arredi)=>{const rt0=r.getRenderTarget(),a0=r.getClearAlpha();r.getClearColor(S.cc);const c0=S.cc.getHex(),ac=r.autoClear,X=(t,s2)=>{r.setRenderTarget(t);r.render(s2,cam);};try{r.autoClear=true;r.setClearColor(0x000000,1);if(!L.muto){if(arredi)X(F,fermi);X(rt,so);X(B,sfuma);}if(S.piano2)S.piano2(r);}finally{r.setRenderTarget(rt0);r.setClearColor(c0,a0);r.autoClear=ac;}};
+    if(PI1){_piano1899(scene,S,PI1);_aloni1899(T,scene,PI1.aloni);}
+    const stanza=L.stanza||(PI1&&PI1.stanza);if(stanza)_angoli1895(T,scene,stanza);}
   if(!S)return;const L=S.L;
   /* i corpi e gli arredi arrivano a scena gia' accesa: si riguarda chi c'e' quando cambia il numero dei figli, e comunque ogni pochi fotogrammi */
   if(S.figli!==scene.children.length||S.n%(S.n<400?8:40)===0){S.figli=scene.children.length;const b=new T.Box3();
@@ -519,9 +545,9 @@ function _luce1895(scene,nome,rd){try{if(!scene||!rd||typeof THREE==='undefined'
     if(!mossi)for(const w of S.ossa){const E=w[0].matrixWorld.elements;if(Math.abs(E[12]-w[1])+Math.abs(E[13]-w[2])+Math.abs(E[14]-w[3])>0.016){mossi=true;break;}}
     if(mossi){for(const w of S.ossa){const E=w[0].matrixWorld.elements;w[1]=E[12];w[2]=E[13];w[3]=E[14];}
       S.disegna(rd,arredi||fisso);S.giri++;S.rifai=false;S.uf=S.n;S.tf=ora;
-      try{(window.__CPM_LUCE1895||(window.__CPM_LUCE1895={}))[u.tipo1895||nome]={sagome:q,corpi:S.C.filter(x=>x[0].isSkinnedMesh&&x[1].visible).length,n:S.n,giri:S.giri};}catch(_e){}}}
+      try{(window.__CPM_LUCE1895||(window.__CPM_LUCE1895={}))[u.tipo1895||nome]={sagome:q,corpi:S.C.filter(x=>x[0].isSkinnedMesh&&x[1].visible).length,n:S.n,giri:S.giri,piano:!!S.piano2};}catch(_e){}}}
   S.n++;
-}catch(_e){try{const S=scene.userData.luce1895;if(S){S.rt.dispose();S.F.dispose();S.B.dispose();}scene.userData.luce1895=null;console.warn('luce1895',_e);}catch(_e2){}}}
+}catch(_e){try{const S=scene.userData.luce1895;if(S)S.tele.forEach(t=>t.dispose());scene.userData.luce1895=null;console.warn('luce1895',_e);}catch(_e2){}}}
 /* gli angoli della stanza: la luce rimbalzata che manca dove muro, soffitto e pavimento si incontrano. Una trama sola, sei pannelli al massimo. */
 function _angoli1895(T,scene,[x0,x1,h,z0,z1]){const c=document.createElement('canvas');c.width=8;c.height=64;const g=c.getContext('2d'),q=g.createLinearGradient(0,0,0,64);q.addColorStop(0,'rgba(6,8,14,0.5)');q.addColorStop(0.25,'rgba(6,8,14,0.24)');q.addColorStop(0.6,'rgba(6,8,14,0.07)');q.addColorStop(1,'rgba(6,8,14,0)');g.fillStyle=q;g.fillRect(0,0,8,64);
   const P=[],U=[],I=[],e=0.012;const f=(a,b,d,s)=>{/* striscia lungo a-b che sfuma verso d per s metri */const n=P.length/3;const p=[a,b,[b[0]+d[0]*s,b[1]+d[1]*s,b[2]+d[2]*s],[a[0]+d[0]*s,a[1]+d[1]*s,a[2]+d[2]*s]];for(const v of p)P.push(...v);U.push(0,1,1,1,1,0,0,0);I.push(n,n+1,n+2,n,n+2,n+3);};
@@ -628,7 +654,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
       const nm=nomeClub.toUpperCase();g.textAlign="center";g.textBaseline="middle";g.fillStyle=cLuce;const f=fit(g,nm,232,44);g.font="900 "+f+"px "+FONT;g.fillText(nm,256,264);
       if(typeof _g1926==='function'&&_g1926()&&typeof disegnaMarchio1926==='function'){/* [giro 1926 / PO-2153] il logo dello sponsor, lo stesso della maglia, a cavallo delle tessere */for(const x of [0,TW])disegnaMarchio1926(g,spons,x,264,270,true,"#"+cScuro.getHexString());}
       else{g.fillStyle="rgba(226,232,240,0.86)";const f2=fit(g,spons,200,40,"700");for(const x of [0,TW]){g.font="700 italic "+f2+"px "+FONT;g.fillText(spons,x,264);}}};
-    const tessT=tela(TW,TH2,(g)=>disegnaTessera(g));tessT.wrapS=tessT.wrapT=T.RepeatWrapping;tessT.anisotropy=4;
+    const tessT=tela(TW,TH2,(g)=>disegnaTessera(g));tessT.wrapS=tessT.wrapT=T.RepeatWrapping;tessT.anisotropy=window.__CPM_NO_G1899?4:1;/* [giro 1899] il fondale si guarda di fronte: letture in piu' senza differenza a schermo */
     const PW=7.2,PH=3.5,PZ=-1.75,TPW=1.05,TPH=0.72;tessT.repeat.set(PW/TPW,PH/TPH);tessT.offset.set(0.5-((PW/TPW)%1)/2,0.18);/* una tessera = 1,05 x 0,72 m: marchi da 25-45 cm, come i pannelli veri */
     const pann=new T.Mesh(new T.PlaneGeometry(PW,PH),new T.MeshStandardMaterial({map:tessT,emissiveMap:tessT,emissive:0xffffff,emissiveIntensity:0.36,roughness:0.5,metalness:0.1}));
     pann.position.set(0,PY+PH/2,PZ);ag(pann);
@@ -718,7 +744,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
     /* ── l'americana con i fari e i coni, il pulviscolo ── */
     const mTr=S(0x2a2f3a,0.4,0.8);const truss=new T.Group();truss.position.set(0,3.55,0.6);scene.add(truss);
     for(const [y,z] of [[0,0],[0,0.4],[0.4,0],[0.4,0.4]]){const b=new T.Mesh(new T.CylinderGeometry(0.03,0.03,9,6),mTr);b.rotation.z=Math.PI/2;b.position.set(0,y,z);truss.add(b);stato.pezzi++;}
-    for(let x=-4.4;x<=4.4;x+=0.4){const d=new T.Mesh(new T.CylinderGeometry(0.014,0.014,0.56,4),mTr);d.position.set(x,0.2,0.2);d.rotation.x=(Math.round(x/0.4)%2?1:-1)*Math.PI/4;truss.add(d);stato.pezzi++;}
+    for(let x=-4.4;x<=4.4;x+=0.4){const d=new T.Mesh(new T.CylinderGeometry(0.014,0.014,0.56,4),mTr);d.position.set(x,0.2,0.2);d.rotation.x=(Math.round(x/0.4)%2?1:-1)*Math.PI/4;truss.add(d);stato.pezzi++;}_traliccio1899(T,truss,mTr);
     const conoT=tela(32,256,g=>{const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,"rgba(255,255,255,0.8)");gr.addColorStop(0.55,"rgba(255,255,255,0.14)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,32,256);});
     const fari=[];
     [[-2.2,-0.5,0.12],[-0.8,-0.2,0],[0.8,-0.2,0],[2.2,-0.5,-0.12]].forEach(([x,rx,rz],i)=>{const h=new T.Group();h.position.set(x,-0.15,0.2);h.rotation.set(rx,0,rz);truss.add(h);
@@ -10958,7 +10984,7 @@ function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFi
     const mTr=new T.MeshStandardMaterial({color:0x2a2f3a,roughness:0.4,metalness:0.8});
     const truss=new T.Group();truss.position.set(0,19,3);scene.add(truss);
     for(const [y,z] of [[0,0],[0,0.8],[0.8,0],[0.8,0.8]]){const b=new T.Mesh(new T.CylinderGeometry(0.05,0.05,34,6),mTr);b.rotation.z=Math.PI/2;b.position.set(0,y,z);truss.add(b);}
-    for(let x=-16;x<=16;x+=0.8){const d=new T.Mesh(new T.CylinderGeometry(0.025,0.025,1.13,4),mTr);d.position.set(x,0.4,0.4);d.rotation.x=(Math.round(x/0.8)%2?1:-1)*Math.PI/4;truss.add(d);}
+    for(let x=-16;x<=16;x+=0.8){const d=new T.Mesh(new T.CylinderGeometry(0.025,0.025,1.13,4),mTr);d.position.set(x,0.4,0.4);d.rotation.x=(Math.round(x/0.8)%2?1:-1)*Math.PI/4;truss.add(d);}_traliccio1899(T,truss,mTr);
     const conoT=tela(32,256,g=>{const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,"rgba(255,255,255,0.75)");gr.addColorStop(0.5,"rgba(255,255,255,0.16)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,32,256);});
     const teste=[];
     for(let i=0;i<6;i++){const x=-12.5+i*5;const h=new T.Group();h.position.set(x,-0.3,0.4);truss.add(h);
@@ -13161,7 +13187,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
       g.strokeStyle=awayHex;g.lineWidth=10;g.stroke();g.fillStyle=awayHex;g.fillRect(w*0.46,h*0.2,w*0.08,h*0.62);g.font="900 54px Arial";g.textAlign="center";g.textBaseline="middle";g.fillStyle=awayHex;g.strokeStyle=homeHex;g.lineWidth=8;g.strokeText(sigla,w/2,h*0.46);g.fillText(sigla,w/2,h*0.46);
       g.font="700 20px Georgia";g.fillStyle="#3a2a1a";g.fillText(nomeClub.slice(0,22),w/2,h*0.95);});
     const qS=mesh(new T.PlaneGeometry(0.62,0.78),new T.MeshStandardMaterial({map:stemma,roughness:0.7}),_g1775()?-0.69:-0.35,1.85,-2.22);if(qS)qS.name='stemma1775';/* [giro 1775] lo stemma intero nel quadro */
-    {const dx=_g1775()?-0.25:0;box(0.72,0.05,0.04,std(0xb08a3e,0.35,0.6),-0.35+dx,2.26,-2.21);box(0.72,0.05,0.04,std(0xb08a3e,0.35,0.6),-0.35+dx,1.44,-2.21);box(0.05,0.86,0.04,std(0xb08a3e,0.35,0.6),-0.69+dx,1.85,-2.21);box(0.05,0.86,0.04,std(0xb08a3e,0.35,0.6),-0.01+dx,1.85,-2.21);}
+    {const dx=_g1775()?(window.__CPM_NO_G1899?-0.25:-0.34):0;/* [giro 1899] la cornice attorno allo stemma: stava 9 cm piu' a destra */box(0.72,0.05,0.04,std(0xb08a3e,0.35,0.6),-0.35+dx,2.26,-2.21);if(window.__CPM_FIRMA1754)window.__CPM_FIRMA1754.cornice=-0.35+dx;box(0.72,0.05,0.04,std(0xb08a3e,0.35,0.6),-0.35+dx,1.44,-2.21);box(0.05,0.86,0.04,std(0xb08a3e,0.35,0.6),-0.69+dx,1.85,-2.21);box(0.05,0.86,0.04,std(0xb08a3e,0.35,0.6),-0.01+dx,1.85,-2.21);}
     /* ── la vetrina dei trofei (a sinistra): mobile in legno, vetro, coppe dorate, libri ── */
     const oro=std(0xd4a53a,0.28,0.85),argento=std(0xc9ced6,0.25,0.85);
     {const X=-2.2,Z=-2.0;box(1.5,2.1,0.42,std(0x3a2415,0.55),X,1.05,Z);box(1.38,1.95,0.02,new T.MeshStandardMaterial({color:0x1d140c,roughness:0.6}),X,1.07,Z+0.2);
