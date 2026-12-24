@@ -19,7 +19,7 @@ function gradiente(png, y0, y1, x0, x1) {
 }
 async function braccio(k, rosso) {
   const S = SCENE[k], ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1 }), page = await ctx.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(({ rosso }) => { window.__CPM_NO_G1775 = 1; if (rosso) window.__CPM_NO_G1772 = 1; }, { rosso });
+  await page.addInitScript(({ rosso }) => { window.__CPM_NO_G1775 = 1; window.__CPM_NO_G1797 = 1; if (rosso) window.__CPM_NO_G1772 = 1; }, { rosso });
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(600);
