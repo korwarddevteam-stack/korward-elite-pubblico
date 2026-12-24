@@ -2188,6 +2188,9 @@ function _prep470(poi){const S=TESTE470;if(S.stato===2){poi();return;}S.attese.p
     .then(([j,pelle,geo,volti,visi,visi493])=>{if(visi493&&visi493.t){S.visi493=visi493.t;S.visi493m=visi493.mediana;}S.dati=j;S.volti=(volti&&volti.t)||null;S.visi=(visi&&visi.t)||null;S.pelle=pelle.data;S.geo.lod0=geo;S.atl=_atlante470(geo);
       if(S.atl.uv1){/* pelle.webp e' disegnata nella PRIMA impaginazione: si riporta nella seconda, texel per texel (bilineare sul 1024²) */const N=S.S,W=pelle.width,d=pelle.data,o=new Uint8ClampedArray(N*N*4),A=S.atl;for(let a=0;a<A.lista.length;a++){const i=A.lista[a],fx=Math.min(W-1.001,Math.max(0,A.uv1[i*2]*W-0.5)),fy=Math.min(W-1.001,Math.max(0,A.uv1[i*2+1]*W-0.5)),x=fx|0,y=fy|0,u=fx-x,v=fy-y,j=(y*W+x)*4;for(let k=0;k<4;k++)o[i*4+k]=(d[j+k]*(1-u)+d[j+4+k]*u)*(1-v)+(d[j+W*4+k]*(1-u)+d[j+W*4+4+k]*u)*v;}S.pelle=o;A.uv1=null;}S.stato=2;S.attese.splice(0).forEach(f=>{try{f();}catch(_e){}});})
     .catch(e=>{S.stato=0;S.attese.length=0;try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}});}
+/* quale dei tre corpi e' questa testa: lo dice il nome del file (_segna470, al caricamento). Il numero dei vertici resta solo per i corpi non passati di li': dal giro 1746 le saldature lo cambiano, la testa
+   non era piu' riconosciuta e la trama del volto finiva sulla geometria sbagliata (volti a mosaico e senza capelli nelle scene fuori partita). Guardiano lod-testa-1749 */
+function _lod470(g){return g?((g.userData&&g.userData.lod470)||TESTE470.LOD[g.attributes.position.count]):undefined;}
 function _geo470(lod,poi){const S=TESTE470,g=S.geo[lod];if(g&&g.isBufferGeometry){poi(g);return;}if(g&&g.q){g.q.push(poi);return;}S.geo[lod]={q:[poi]};
   _glb470(_base470()+'assets/teste470/testa-'+lod+'.glb').then(geo=>{const q=S.geo[lod].q;S.geo[lod]=geo;q.forEach(f=>{try{f(geo);}catch(_e){}});}).catch(()=>{delete S.geo[lod];});}
 /* zona dei capelli di una testa qualunque (0..1): sopra la linea anatomica dell'attaccatura (tabella di tools/teste-470.py, in figurine.json) */
@@ -3098,9 +3101,9 @@ function _veste470(av){try{const U=av&&av.userData&&av.userData.testa470;if(!U||
          la geometria arriva da un file: la prima testa di ogni livello di dettaglio metteva SUBITO la trama sulla testa vecchia e la geometria solo a
          file arrivato. Nel mezzo il viso era un mosaico (visto nel ritiro: mezza faccia di capelli e un occhio in fronte); con la rete lenta
          durava quanto il file, col file mancante per sempre. Ora la trama aspetta la sua geometria. Rosso window.__CPM_NO_G1612. */
-      const _met1612=()=>{m.material=Array.isArray(m.material)?nx:nx[0];},_lod1612=S.LOD[(m.userData.geo0_470||m.geometry).attributes.position.count],
+      const _met1612=()=>{m.material=Array.isArray(m.material)?nx:nx[0];},_lod1612=_lod470(m.userData.geo0_470||m.geometry),
         _ora1612=!_lod1612||!!(S.geo[_lod1612]&&S.geo[_lod1612].isBufferGeometry)||(typeof window!=='undefined'&&!!window.__CPM_NO_G1612);if(_ora1612)_met1612();
-      if(!m.userData.geo0_470)_nasc508(m.userData,'geo0_470',m.geometry);const lod=S.LOD[m.userData.geo0_470.attributes.position.count];if(!lod||m.userData.chioma470===U.n)return;m.userData.chioma470=U.n;
+      if(!m.userData.geo0_470)_nasc508(m.userData,'geo0_470',m.geometry);const lod=_lod470(m.userData.geo0_470);if(!lod||m.userData.chioma470===U.n)return;m.userData.chioma470=U.n;
       _geo470(lod,geo=>{const U2=av.userData.testa470;if(!U2||U2.n!==U.n)return;try{_collo1740(geo);const kf491=_corp491(m);m.geometry=_chioma470(geo,U2.mod,kf491);if(!_ora1612)_met1612();U2.g491=kf491||U2.g491||null;U2.geo=(U2.geo||0)+1;if(lod!=='lod2')_nodo470(av,m,U2);_ricci478(av,m,U2,lod);_tenda624(av,m,U2,lod);}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}}});});
     return fatti;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_ERR470=String(_e&&_e.stack||_e);}catch(_e2){}return 0;}}
 /* «lunghi raccolti»: il NODO dietro la testa. Geometria nostra (icosfera con rilievo di ciocche, 320 triangoli), figlia dell'osso della testa. */
@@ -3546,10 +3549,10 @@ function testimone520(){try{const V=_V520;if(!V||!V.rn)return {nessunaScena:1,in
       const ob=m.skeleton&&m.skeleton.bones.find(b=>/^head$/i.test(b.name));if(ob)ob.getWorldPosition(p);else m.getWorldPosition(p);q.copy(p);if(cam)q.project(cam);const dentro=!cam||(q.z<1&&Math.abs(q.x)<=1.05&&Math.abs(q.y)<=1.05);if(!dentro)return;L.push({o,U,m,mt,key,d:cam?cam.position.distanceTo(p):0});});});
   L.sort((a,b)=>a.d-b.d);out.inQuadro=L.length;
   L.slice(0,8).forEach(({U,m,mt,key,d})=>{const g=m.geometry,nv0=m.userData.geo0_470?m.userData.geo0_470.attributes.position.count:g.attributes.position.count,t=mt.map;
-    const r={n:U.n,lod:S.LOD[nv0]||nv0,d:+d.toFixed(1),testa:/t470/.test(key)?'nuova':'nativa',pronta:U.pronta?1:0};
+    const r={n:U.n,lod:_lod470(m.userData.geo0_470||g)||nv0,d:+d.toFixed(1),testa:/t470/.test(key)?'nuova':'nativa',pronta:U.pronta?1:0};
     if(t){const pr=rn.properties.get(t)||{},img=t.image;r.tr={img:img?((img.width|0)+'x'+(img.height|0)):'-',tela:_tela520(img),gl:pr.__webglTexture?1:0,vivo:_glVivo520(rn,t),ver:t.version,pv:pr.__version==null?null:pr.__version};
       if(img&&(img.width|0)){const c=_campione520(img);if(c)r.tr.px=c.px,r.tr.a=c.a;}const g9=gpu590(rn,t);if(g9)r.tr.gpu={st:g9.st,conf:g9.conf,div:g9.div,nero:g9.nero,px:g9.g[0]};}
-    const src=S.geo[(S.LOD[nv0])];r.buf={chioma:g.userData&&g.userData.mosso470!=null?1:0,propria:g.userData&&g.userData.propria520?1:0,condivisa:(src&&src.isBufferGeometry&&(g.index===src.index||g.attributes.uv===src.attributes.uv))?1:0,morta:(g.userData&&g.userData.morta520)|0};
+    const src=S.geo[_lod470(m.userData.geo0_470||g)];r.buf={chioma:g.userData&&g.userData.mosso470!=null?1:0,propria:g.userData&&g.userData.propria520?1:0,condivisa:(src&&src.isBufferGeometry&&(g.index===src.index||g.attributes.uv===src.attributes.uv))?1:0,morta:(g.userData&&g.userData.morta520)|0};
     out.teste.push(r);});
   if(S.atl478&&S.cv478){const pr=rn.properties.get(S.atl478)||{};out.ricci={img:S.cv478.width+'x'+S.cv478.height,tela:_tela520(S.cv478),gl:pr.__webglTexture?1:0,vivo:_glVivo520(rn,S.atl478),gpu:(()=>{const g9=gpu590(rn,S.atl478);return g9?{st:g9.st,conf:g9.conf,div:g9.div}:null;})()};}
   return out;}catch(e){return {errore:String(e&&e.message||e).slice(0,120)};}}
