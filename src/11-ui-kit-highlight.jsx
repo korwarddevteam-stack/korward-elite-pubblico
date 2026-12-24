@@ -2070,6 +2070,10 @@ const _GL1672=['varying vec3 vP72,vN72,vO72;','float h72(vec2 p){return fract(si
 /* [giro 1675 PO-1902] sui telefoni lenti (qualita' ridotta del giro 1632) ringhiere e prato non compilano programmi propri: la ringhiera torna al
    listello pieno, il prato tiene colori, fasce e motivo ma coi materiali di serie (src/12). Rosso __CPM_NO_G1675. */
 const _lieve1675=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1675)&&typeof effetto1632==='function'&&!effetto1632('caro');
+/* [giro 2176 PO-2403, rosso __CPM_NO_G2176C] DOV'E' LA TELECAMERA, DENTRO UN MATERIALE LAMBERT. three r128 non passa cameraPosition ai Lambert: valeva sempre
+   zero, quindi l'ombra della tribuna (giro 1676) camminava sul campo insieme alla camera e grana e taglio dell'erba (giro 1671) partivano dal centro del
+   campo invece che da chi guarda. La posizione si ricava da viewMatrix, che ai Lambert arriva. Chi scrive un materiale Lambert usa questa. */
+const _cam2176=()=>typeof window!=='undefined'&&window.__CPM_NO_G2176C?'cameraPosition':'(-(viewMatrix[3].xyz*mat3(viewMatrix)))';
 function _det1672(m,tipo){
   if(typeof effetto1632==='function'&&!effetto1632('caro'))return m;/* telefoni lenti: materiale liscio, il resto dello stadio uguale */
   const T={cemento:['float jx=r72(u,3.2,0.035,dc),jy=r72(v,1.5,0.03,dc);float col=n72(vec2(u*1.7,v*0.16))*0.6+n72(vec2(u*0.35,v*0.35))*0.4;',
@@ -2083,13 +2087,13 @@ function _det1672(m,tipo){
       'vec2 q=vec2((fract(vO72.x/6.0)-0.5)*6.0,(fract(vO72.y/4.4)-0.5)*4.4);float fl=1.0-smoothstep(0.16,0.24+dc*0.002,length(q*vec2(0.55,1.0)));e72=vec3(1.0,0.95,0.84)*(fl*0.95+0.10*exp(-dot(q,q)*0.55));'],
     scala:['float g=fract(vO72.y/0.62);float vic=1.0-smoothstep(16.0,60.0,dc);k*=mix(0.86,(g<0.42?0.60:1.02),vic);c=mix(c,vec3(0.86,0.78,0.42),vic*0.75*step(0.42,g)*step(g,0.54));k*=1.0-0.35*vic*smoothstep(0.36,0.42,abs(vO72.x));']};const B=Object.keys(T).map((k,i)=>(i?'else ':'')+'if(uT72<'+i+'.5){'+T[k].join('\n')+'}').join('\n'),iT=Object.keys(T).indexOf(tipo);/* un programma solo per tutti i tipi: la scena non deve compilarne sei */
   m.onBeforeCompile=sh=>{sh.uniforms.uT72={value:iT};sh.vertexShader='varying vec3 vP72,vN72,vO72;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n{vec4 w=vec4(position,1.0);vec3 nn=normal;\n#ifdef USE_INSTANCING\nw=instanceMatrix*w;nn=mat3(instanceMatrix)*nn;\n#endif\nvO72=position;vP72=(modelMatrix*w).xyz;vN72=mat3(modelMatrix)*nn;}');
-    sh.fragmentShader='uniform float uT72;\n'+_GL1672+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec3 e72=vec3(0.0);{vec3 aN=abs(normalize(vN72));float dc=length(cameraPosition-vP72);float u=aN.y>0.7?vP72.x:(aN.x>aN.z?vP72.z:vP72.x),v=aN.y>0.7?vP72.z:vP72.y,k=1.0;vec3 c=diffuseColor.rgb;\n'+B+'\ndiffuseColor.rgb=c*k;}').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=e72;');};
+    sh.fragmentShader='uniform float uT72;\n'+_GL1672+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec3 e72=vec3(0.0);{vec3 aN=abs(normalize(vN72));float dc=length('+_cam2176()+'-vP72);float u=aN.y>0.7?vP72.x:(aN.x>aN.z?vP72.z:vP72.x),v=aN.y>0.7?vP72.z:vP72.y,k=1.0;vec3 c=diffuseColor.rgb;\n'+B+'\ndiffuseColor.rgb=c*k;}').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=e72;');};
   m.customProgramCacheKey=()=>'det1672';m.userData.det1672=tipo;m.needsUpdate=true;return m;
 }
 /* ringhiera: un piano alto 1 u con corrimano, due correnti e montanti ogni 1,5 u; da lontano diventa un velo pari alla copertura media */
 function _ringhiera1672(){const m=new THREE.MeshLambertMaterial({color:0xb4bac2,transparent:true,depthWrite:false,side:THREE.DoubleSide});
   m.onBeforeCompile=sh=>{sh.vertexShader='varying vec3 vP72,vN72,vO72;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvO72=position;vN72=normal;vP72=(modelMatrix*vec4(position,1.0)).xyz;');
-    sh.fragmentShader=_GL1672+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float dc=length(cameraPosition-vP72),aa=0.012+dc*0.0014,y=vO72.y;float cm=1.0-smoothstep(0.045,0.045+aa,abs(y-0.44));float co=1.0-smoothstep(0.018,0.018+aa,min(abs(y-0.16),abs(y+0.12)));float mo=1.0-smoothstep(0.035,0.035+aa,abs(fract(vO72.x/1.5)-0.5)*1.5);float fi=1.0-smoothstep(0.03,0.03+aa,abs(y+0.42));float vic=1.0-smoothstep(30.0,90.0,dc);diffuseColor.a=max(max(cm,fi*0.9),max(co*0.75,mo*0.9)*vic+0.16*(1.0-vic))*0.95+0.05;}');};
+    sh.fragmentShader=_GL1672+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float dc=length('+_cam2176()+'-vP72),aa=0.012+dc*0.0014,y=vO72.y;float cm=1.0-smoothstep(0.045,0.045+aa,abs(y-0.44));float co=1.0-smoothstep(0.018,0.018+aa,min(abs(y-0.16),abs(y+0.12)));float mo=1.0-smoothstep(0.035,0.035+aa,abs(fract(vO72.x/1.5)-0.5)*1.5);float fi=1.0-smoothstep(0.03,0.03+aa,abs(y+0.42));float vic=1.0-smoothstep(30.0,90.0,dc);diffuseColor.a=max(max(cm,fi*0.9),max(co*0.75,mo*0.9)*vic+0.16*(1.0-vic))*0.95+0.05;}');};
   m.customProgramCacheKey=()=>'ringhiera1672';return m;}
 
 /* [giro 1676 PO-1903] OGNI ORA HA LA SUA LUCE. Giorno, tramonto e notte avevano la stessa luce piatta: cambiava solo il pezzo di cielo. Ora la
@@ -2102,7 +2106,7 @@ const _g1678=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1678)&&!(typeof
 const _g1677=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1677);
 const _g1676=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1676)&&!(typeof effetto1632==='function'&&!effetto1632('caro'));
 const ORE1676={/* s = verso del sole · L al sole · O all'ombra · q = quanto si scurisce salendo · r = morbidezza del bordo (parti di mappa) */
-  day:{s:[-36,58,-44],L:[1.36,1.29,1.15],O:[0.66,0.73,0.87],q:0,r:0.0011},
+  day:{s:typeof window!=='undefined'&&window.__CPM_NO_G2176C?[-36,58,-44]:[-30,34,-50],/* [giro 2176] sole piu' basso: ora che l'ombra sta ferma, a 45 gradi la tribuna media non arrivava al campo */L:[1.36,1.29,1.15],O:[0.66,0.73,0.87],q:0,r:0.0011},
   dusk:{s:[-78,25,-30],L:[1.36,1.10,0.82],O:[0.72,0.68,0.80],q:0,r:0.0028},
   night:{s:[-7,60,-5],L:[1.06,1.06,1.06],O:[0.46,0.50,0.60],q:0.45,r:0.0040},
   coperto:{s:[-7,60,-5],L:[1.0,1.0,1.0],O:[0.56,0.60,0.66],q:0.12,r:0.0050}};
@@ -2127,14 +2131,24 @@ function luce1676(renderer,radice,tod,wfx){
     'float a=2.0*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))))-1.0;vec2 u=vec2(a,1.0-abs(a))*r*1.2;',
     'float l=d76(s.xy+u*0.8,z),l2=d76(s.xy-u,z);if(l!=l2)l=(l+l2+d76(s.xy+vec2(-u.y,u.x)*0.5,z))/3.0;',/* due letture sfalsate ai lati opposti; la terza solo sul bordo dell'ombra (giro 1679: l'ingresso inquadra tutto lo stadio e pagava tre letture su ogni punto) */
     'return mix(uO76,uL76,l)*(1.0-uK76.z*smoothstep(3.0,uK76.w,vP76.w));}',''].join('\n');
-  const F={U,rt,ora,disegni:n,alto,materiali:0,sole:P.s,fatti:new WeakSet(),
+  /* [giro 2176 PO-2403, rosso __CPM_NO_G2176] LA LUCE DEL PRATO SI CALCOLA UNA VOLTA SOLA. Il prato e' il piano piu' grande del quadro ed e' fermo a quota
+     zero: rifare a ogni fotogramma due o tre letture della mappa di profondita' su ogni suo punto era lavoro buttato. Qui si cuoce dall'alto la sua
+     pianta di luce (16 letture per punto, una volta) e il prato la legge con UNA lettura sfumata: meno conti e bordo dell'ombra morbido, senza grana. */
+  let rc=null;if(!(typeof window!=='undefined'&&window.__CPM_NO_G2176))try{rc=new THREE.WebGLRenderTarget(896,640,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false,depthBuffer:false});
+    const cm=new THREE.ShaderMaterial({uniforms:{uD76:U.uD76,uM76:U.uM76,uR:{value:Math.max(P.r,0.0016)}},depthTest:false,depthWrite:false,toneMapped:false,
+      vertexShader:'varying vec3 vS;uniform mat4 uM76;void main(){vS=(uM76*vec4(position.x*56.0,0.01,position.y*40.0,1.0)).xyz*0.5+0.5;gl_Position=vec4(position.xy,0.0,1.0);}',
+      fragmentShader:'varying vec3 vS;uniform sampler2D uD76;uniform float uR;void main(){float l=0.0;for(int i=0;i<16;i++){float k=float(i)+0.5,a=k*2.3999632,q=sqrt(k/16.0)*uR*1.3;l+=step(vS.z-0.0022,dot(texture2D(uD76,vS.xy+vec2(cos(a),sin(a))*q),vec4(0.99609375/16777216.0,0.99609375/65536.0,0.99609375/256.0,0.99609375)));}gl_FragColor=vec4(vec3(l/16.0),1.0);}'});
+    const cs=new THREE.Scene(),cg=new THREE.PlaneGeometry(2,2),cq=new THREE.Mesh(cg,cm);cq.frustumCulled=false;cs.add(cq);const p0=renderer.getRenderTarget(),s0=renderer.shadowMap.autoUpdate;
+    renderer.shadowMap.autoUpdate=false;renderer.setRenderTarget(rc);renderer.render(cs,new THREE.Camera());renderer.setRenderTarget(p0);renderer.shadowMap.autoUpdate=s0;cm.dispose();cg.dispose();U.uC76={value:rc.texture};}catch(_e){if(rc)rc.dispose();rc=null;}
+  const F={U,rt,rc,ora,disegni:n,alto,materiali:0,sole:P.s,fatti:new WeakSet(),
     veste(m){if(!m||F.fatti.has(m)||!m.isMeshLambertMaterial)return;/* si veste TUTTA la famiglia Lambert della scena, arredi compresi: una famiglia mezza vestita sono due programmi da compilare prima del fischio (misurato: 0 in piu' cosi', 3-6 a meta') */F.fatti.add(m);const pre=m.onBeforeCompile,pk=m.customProgramCacheKey.bind(m),proto=THREE.Material.prototype,k0=pre===proto.onBeforeCompile?'':(m.customProgramCacheKey===proto.customProgramCacheKey?pre.toString():pk());
       m.onBeforeCompile=function(sh,re){if(pre!==proto.onBeforeCompile)pre.call(this,sh,re);if(sh.vertexShader.indexOf('#include <project_vertex>')<0||sh.fragmentShader.indexOf('#include <tonemapping_fragment>')<0)return;Object.assign(sh.uniforms,U);
-        sh.vertexShader='varying vec4 vP76;uniform mat4 uM76;uniform vec4 uK76;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n{vec3 w76=cameraPosition+mvPosition.xyz*mat3(viewMatrix);vP76=vec4((uM76*vec4(w76.x*uK76.x,w76.y,w76.z*uK76.x,1.0)).xyz*0.5+0.5,w76.y);}');
+        if(F.rc&&k0==='prato1671'){/* [giro 2176] */sh.fragmentShader='uniform sampler2D uC76;uniform vec3 uL76,uO76;uniform vec4 uK76;\n'+sh.fragmentShader.replace('#include <tonemapping_fragment>','gl_FragColor.rgb*=mix(uO76,uL76,texture2D(uC76,vP1671.xz*uK76.x/vec2(112.0,80.0)+0.5).r);\n#include <tonemapping_fragment>');return;}
+        sh.vertexShader='varying vec4 vP76;uniform mat4 uM76;uniform vec4 uK76;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n{vec3 w76='+_cam2176()+'+mvPosition.xyz*mat3(viewMatrix);vP76=vec4((uM76*vec4(w76.x*uK76.x,w76.y,w76.z*uK76.x,1.0)).xyz*0.5+0.5,w76.y);}');
         sh.fragmentShader=GL+sh.fragmentShader.replace('#include <tonemapping_fragment>','gl_FragColor.rgb*=luce76();\n#include <tonemapping_fragment>');};
-      m.customProgramCacheKey=()=>'l1676|'+k0;m.needsUpdate=true;F.materiali++;},
+      m.customProgramCacheKey=()=>'l1676|'+k0+(F.rc&&k0==='prato1671'?'|c':'');m.needsUpdate=true;F.materiali++;},
     applica(rad,tardi){rad.traverse(o=>{if(!o.material||!o.isMesh||(tardi&&o.isSkinnedMesh))return;(Array.isArray(o.material)?o.material:[o.material]).forEach(F.veste);});},
-    gira(v){U.uK76.value.x=v;},via(){rt.dispose();}};
+    gira(v){U.uK76.value.x=v;},via(){rt.dispose();if(rc)rc.dispose();}};
   return F;
 }
 /* [giro 1676] un palazzo del fondale: facciata con la luce da un lato, finestre in griglia, cornicione. Da vicino la citta' era una fila di rettangoli piatti */

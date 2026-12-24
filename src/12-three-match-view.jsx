@@ -3569,7 +3569,7 @@ function ThreeMatchView(props){
           'float h71(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
           'float n71(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h71(i),h71(i+vec2(1.0,0.0)),f.x),mix(h71(i+vec2(0.0,1.0)),h71(i+vec2(1.0,1.0)),f.x),f.y);}',
           'float s71(float v,float l,float aa){float q=v/l+0.5;float t=abs(fract(q*0.5)*2.0-1.0);return clamp((0.5-t)/max(aa/l,0.02)*1.0,-1.0,1.0);}',''].join('\n')+sh.fragmentShader.replace('#include <map_fragment>',[
-          '{vec2 p=vP1671.xz;vec3 V=cameraPosition-vP1671;float dc=length(V);vec2 vd=V.xz/max(length(V.xz),0.01);float bl=1.0-abs(V.y)/dc;',
+          '{vec2 p=vP1671.xz;vec3 V='+_cam2176()+'-vP1671;float dc=length(V);vec2 vd=V.xz/max(length(V.xz),0.01);float bl=1.0-abs(V.y)/dc;',
           'float bx=s71(p.x,uN.x,0.10+dc*0.012),bz=s71(p.y,uN.y,0.10+dc*0.012);',
           'float k=uN.z<0.5?bx*(0.60+0.55*abs(vd.y)*bl):uN.z<1.5?bz*(0.60+0.55*abs(vd.x)*bl):0.62*(bx+bz);',/* lungo il taglio il contrasto e' pieno, di traverso si spegne */
           'vec3 g=mix(uSc,uCh,0.5+0.5*k);',
@@ -3915,7 +3915,7 @@ function ThreeMatchView(props){
     /* [giro 1676 PO-1903] la luce dell'ora: prima dei giocatori, cosi' veste solo stadio, prato e righe */
     let _lu1676=null;try{if(_g1676()&&sr.current.stadiumRoot){_lu1676=luce1676(renderer,sr.current.stadiumRoot,tod,wfx);_lu1676.applica(scene);
       if(_lu1676.ora==='day'||_lu1676.ora==='dusk'){const q=_lu1676.sole,k=95/Math.hypot(q[0],q[1],q[2]);sun.position.set(q[0]*k,Math.max(q[1]*k,48),q[2]*k);}/* l'ombra dei giocatori va dalla stessa parte (al tramonto non piu' lunga di due corpi) */
-      sr.current._lu1676=_lu1676;sr.current._sole1676=[sun.position.x,sun.position.z];if(typeof window!=='undefined')window.__CPM_LUCE1676={ora:_lu1676.ora,disegni:_lu1676.disegni,alto:+_lu1676.alto.toFixed(1),materiali:_lu1676.materiali,U:_lu1676.U};}}catch(_e){try{console.warn('[CPM-1676]',_e&&_e.message);}catch(_e2){}}
+      sr.current._lu1676=_lu1676;sr.current._sole1676=[sun.position.x,sun.position.z];if(typeof window!=='undefined')window.__CPM_LUCE1676={ora:_lu1676.ora,disegni:_lu1676.disegni,alto:+_lu1676.alto.toFixed(1),materiali:_lu1676.materiali,U:_lu1676.U,F:_lu1676};}}catch(_e){try{console.warn('[CPM-1676]',_e&&_e.message);}catch(_e2){}}
     // Factory giocatore (MeshPhong procedurale)
     // Sprint 3D-6: varietà deterministica per indice — altezza/corporatura + carnagione,
     // così i 22 giocatori non sono più cloni identici (nessun nuovo prop, seed = indice roster).
