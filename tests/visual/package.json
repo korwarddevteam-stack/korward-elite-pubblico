@@ -1799,7 +1799,11 @@
     "maniche-1799": "node maniche-1799.mjs",
     "colletto-1835": "node colletto-1835.mjs",
     "polsino-1836": "node polsino-1836.mjs",
-    "fronte-1837": "node fronte-1837.mjs"
+    "fronte-1837": "node fronte-1837.mjs",
+    "gambe-1821": "node gambe-1821.mjs",
+    "forza-mister-1822": "node forza-mister-1822.mjs",
+    "corpo-eroe-1823": "node corpo-eroe-1823.mjs",
+    "corsa-ritiro-1824": "node corsa-ritiro-1824.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
