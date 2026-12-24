@@ -9,7 +9,7 @@ const dir = process.argv[2]; const SOGLIA = +(process.env.CPM_SAT941 || 0.45);
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); let rossoVero = false; const out = {};
 for (const rosso of [false, true]) {
   const p = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(p);
-  await p.addInitScript(r => { if (r) window.__CPM_NO_G941 = 1; }, rosso);
+  await p.addInitScript(r => { if (r) window.__CPM_NO_G941 = window.__CPM_NO_G1750 = 1;/* [giro 1750] la coppa cesellata copre quella del 941: il crema di allora si vede con tutt'e due gli interruttori */ }, rosso);
   await p.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await p.waitForFunction(() => typeof window.__CPM_PARATA198_C === 'function', null, { timeout: 120000 });
   await p.evaluate(() => { document.body.innerHTML = '<div id="parata" style="position:fixed;inset:0"></div>';

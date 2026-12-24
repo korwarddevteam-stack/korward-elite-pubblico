@@ -96,6 +96,43 @@ Guardiano `npm run seduto-1710` (verde e rosso `__CPM_NO_G1710`). Verdi: inferme
 
 ![infermeria e fisioterapia, prima e dopo](infermeria-1710-prima-dopo-412.jpg)
 
+## Giro 1711 · PO-1938 · la coppa in mano (Antonio, 23/12: «l'eroe non ha la coppa in mano»)
+
+Difetto: l'eroe la teneva per il piede, coi pugni sotto la base: 1 dito per mano in contatto, il capitano nessuno, e nel passaggio nessuno dei due la toccava.
+Causa: i manici erano fuori portata (con la coppa sopra la testa il polso arrivava 24 cm sotto) e il controllo misurava il polso, non le dita.
+- Coppe cesellate del giro 1750 con `presa` (`_MAN1711`): stelo piu' corto, conca piu' fonda, manici che scendono dove arrivano le mani. Firma e gala' tengono la forma del 1750.
+- `_tiene1711` / `_impugna1711`: mani sui manici (o dietro il bordo del piatto), dita e pollice chiusi sul tubo vero; capitano, passaggio, eroe, pullman scoperto.
+- Salita sul palco: l'eroe volava dal prato al centro del palco in mezzo secondo. Ora stacco di 0,3 s (quello del giro 204), poi l'alzata intera dal petto a sopra la testa.
+- Piatto sul pullman: oro piu' intenso (saturazione 0,40 -> 0,53).
+
+| | prima | dopo |
+|---|---|---|
+| dita sul trofeo, eroe (sinistra+destra) | 1+1 | 4+4 |
+| dita sul trofeo, capitano | 0+2 | 4+4 |
+| passaggio: qualcuno la stringe | 0 su 23 | 23 su 23 |
+| alzata, braccio piu' veloce in un fotogramma | 157 gradi | 18 gradi |
+| alzata, coppa fra le dita | 0% dei fotogrammi | 100% |
+
+Guardiani `coppa-in-mano-1711` (coppa, europea, scudetto, pullman) e `alzata-passi-1711` (1/30 s per passo). Rosso `__CPM_NO_G1711`.
+Foto: `coppa-1711-*.jpg`.
+
+## Giro 1712 · PO-1939 · l'applauso dei compagni e del capitano
+
+Stessa foto: avambracci incrociati di 15 cm, mani infilate una nell'altra. Ora i palmi si toccano davanti al petto con gli avambracci in salita e mai incrociati (`_applauso1712`). Rosso `__CPM_NO_G1712`.
+
+Controlli ritarati: `trofeo-376`, `premiazione-palco-191`, `passaggio-coppa-137`, `coppa-mani-191`, `alza-1584`, `alzata-trofeo` hanno nel braccio rosso anche `__CPM_NO_G1711` (il difetto di allora si vede solo con la presa di allora); `coppe-1750` misura l'ingombro sui manici nuovi e il trofeo senza corpi davanti. Nessuna soglia abbassata.
+
+## Giro 1713 · PO-1940 · le braccia che si contorcono nella premiazione
+
+A meta' festa (cambio festa/alzata) i compagni tornavano alla posa composta e ripartivano da capo: braccia giu', a T e di nuovo su, 154 gradi in un fotogramma da 1/30 s.
+Il capitano, data la coppa, restava 0,8 s con le braccia tese e vuote.
+- Chi ha cominciato a esultare non ricomincia al momento dopo; il capitano applaude appena la coppa non e' piu' sua.
+- `_fluido1713` (src/12, ultimo a scrivere le braccia): nei 0,6 s dopo un cambio di gesto le ossa del braccio hanno una velocita' massima.
+- Misura: scatto piu' grande 154 -> 31 gradi; braccia vuote 0,80 -> 0,07 s. Guardiano `braccia-premio-1713`, rosso `__CPM_NO_G1713`. Foto `braccia-1713-prima-dopo.jpg` (sopra prima, sotto dopo, 7 fotogrammi).
+- Lezione: col freno sempre acceso i palmi dell'applauso non si toccavano piu' (visto da coppa-in-mano-1711): vale solo dopo il cambio di gesto.
+
+`cerimonie-192` era rosso dopo il giro 1711 per la misura (leggeva il piede della coppa e, sul pullman, il punto d'ancora invece delle mani): ora legge la presa dei manici e le mani dopo la presa; verde, soglie invariate.
+
 ## Controlli dei giri 1610-1612
 Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-norma-1505, loco-directional, test:logic, check-src, mappa-unica.
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).

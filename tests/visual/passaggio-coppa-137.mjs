@@ -13,7 +13,7 @@ async function braccio(rosso) {
   const p = await b.newPage({ viewport: { width: 412, height: 915 } });
   await installCdnRoutes(p);
   const errs = []; p.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
-  await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CER_HOLD = true; if (r) window[r] = true; }, rosso);
+  await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CER_HOLD = true; if (r) { window[r] = true; window.__CPM_NO_G1711 = 1; } }, rosso)/* [giro 1711] la presa nuova alza la coppa comunque: i rossi del 137 si misurano sulla scena di prima */;
   await openMatch(p, port); await sleep(3000);
   await p.evaluate(() => window.__CPM_FORCE_CEREMONY({ name: 'CAMPIONI PREMIER DIVISION', kind: 'league' }));
   await p.waitForFunction(() => window.__CPM_CER425 && window.__CPM_CER425.beatsD, null, { timeout: 60000 }).catch(() => {});

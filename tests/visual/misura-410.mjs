@@ -39,7 +39,9 @@ export async function misura410(b, port, sc, dz, flag, foto) {
     /* contatto: primo fotogramma con l'arco vivo e il pallone sul piano del portiere */
     let iA = G.findIndex(f => f.arcT > 0.01); if (iA < 0) { o.err = 'arco mai partito'; return o; }
     if (G[iA].bx >= G[iA].gx - 0.25) { o.err = 'il pallone parte gia\' sul piano del portiere (portiere uscito)'; return o; }
-    let iC = -1; for (let i = iA; i < G.length; i++) { const f = G[i]; if (f.bx >= f.gx - 0.25) { iC = i; break; } if (i > iA + 1 && Math.abs(f.arcT - G[i - 1].arcT) < 1e-3 && (window410fermo(f, G[i - 1]) || process.env.CPM_NO_M1124)) { iC = i - 1; o.cFine = 1; break; } }
+    /* [giro 1680] sulla parata l'arco finisce 0,5 u DAVANTI al portiere (le mani, non il bacino): il pallone non arriva piu' sul suo piano.
+       Arco finito (oltre il 90%, tempo d'arco fermo) col pallone entro 0,9 u dal piano = contatto con le mani, l'ultimo fotogramma dell'arco. */
+    let iC = -1; for (let i = iA; i < G.length; i++) { const f = G[i]; if (f.bx >= f.gx - 0.25) { iC = i; break; } if (i > iA + 1 && f.arcT - G[i - 1].arcT < 1e-3 && f.arcD > 0 && G[i - 1].arcT > 0.9 * f.arcD && f.gx - G[i - 1].bx <= 0.9) { iC = i - 1; o.cMani = 1; break; } if (i > iA + 1 && Math.abs(f.arcT - G[i - 1].arcT) < 1e-3 && (window410fermo(f, G[i - 1]) || process.env.CPM_NO_M1124)) { iC = i - 1; o.cFine = 1; break; } }
     if (iC < 0) { o.err = 'contatto non trovato'; return o; }
     const C = G[iC]; o.arcD = C.arcD; o.tC = C.arcT;
     const iS = G.findIndex((f, i) => i >= iA - 30 && f.cur === 'dive' && f.ct != null && f.ct >= 0.8);
