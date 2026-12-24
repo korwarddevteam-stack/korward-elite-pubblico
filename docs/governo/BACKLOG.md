@@ -223,6 +223,20 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1979 | 24/12 | giro 1752: spogliatoio con legno venato e armadietti illuminati | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1752.md |
 | PO-1980 | 24/12 | giro 1753: infermeria con radiografia vera | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1753.md |
 | PO-1981 | 24/12 | giro 1754: ufficio della firma rifinito | giro (treno 24/12) | FATTO — su main con la 7.999.672 (24/12) | — | — | — | RAPPORTO-giro1754.md |
+| PO-1795 | 24/12 | giro 1568: passaggi corti della costruzione rasoterra | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1568.md |
+| PO-1853 | 24/12 | giro 1626: colpo di testa senza scatto del corpo | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1626.md |
+| PO-1854 | 24/12 | giro 1627: il tiro rasoterra non esce sopra la traversa | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1627.md |
+| PO-1907 | 24/12 | giro 1680: nel tuffo le mani del portiere arrivano sul pallone | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1680.md |
+| PO-1908 | 24/12 | giro 1681: il pallone preso resta fra le mani al petto | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1681.md |
+| PO-1909 | 24/12 | giro 1682: parata in piedi con le due mani | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1682.md |
+| PO-1932 | 24/12 | giro 1705: luce da cinema sull'eroe | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1705.md |
+| PO-1933 | 24/12 | giro 1706: pioggia vera negli highlight | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1706.md |
+| PO-1940 | 24/12 | giro 1713: braccia della premiazione | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1713.md |
+| PO-1971 | 24/12 | giro 1744: piedi piatti sul prato | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1744.md |
+| PO-1972 | 24/12 | giro 1745: scarpini senza schegge | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1745.md |
+| PO-1982 | 24/12 | giro 1755: parata con palazzi e luminarie | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1755.md |
+| PO-1983 | 24/12 | giro 1756: alberi con le foglie a bordo campo | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1756.md |
+| PO-1984 | 24/12 | giro 1757: gala con sipario e fondale | giro (treno 24/12) | FATTO — su main con la 7.999.673 (24/12) | — | — | — | RAPPORTO-giro1757.md |
 
 ## Idee da riprendere (1)
 
