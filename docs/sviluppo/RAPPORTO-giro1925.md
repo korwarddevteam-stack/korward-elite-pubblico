@@ -112,3 +112,13 @@ Richiesta del coordinatore (24/12 11:19): verificare con una ricerca LUNACOLA, V
 - Lasciati: LUNACOLA (nessuna bibita con quel nome trovata), Crinale Sport, LESTOVIA, ROSAVENTO, Banca Vallaurea, Ventara Energia, Orizzalba,
   Vivischermo, Portolargo (nessun risultato). Una ricerca senza risultati non prova che il nome non esista: riduce il rischio.
 - Verdi: sponsor-1925 (parte H col nuovo elenco), save-compat, audit-copyright, sala-1360, cartelloni-1674.
+
+# Giro 1972 / PO-2199 — Il marchio dello spot pubblicitario
+
+- Sul set dello spot (impegni 863, src/16) il fondale e le scatole di scarpe mostravano il marchio inventato (MARCHI863: Altrevia,
+  Kavrel Sport, Nordalpa) come anello + barra + nome. Ora `disegnaMarchio1926`, lo stesso disegno degli sponsor di maglia: simbolo nel
+  colore del marchio, scritta che stacca dal fondo (fondale chiaro; scatola nel colore del club, scritta chiara o scura secondo la luce).
+- Nomi verificati sul web: nessun marchio vero trovato con quei nomi.
+- Rosso `__CPM_NO_G1972` (fondale e scatole come prima). Verdi `spot-1773`, `spot-1171`, `impegni-863` (spot).
+- Cercato, niente da fare: il pullman (1020/1180) non porta sponsor. Firma del contratto e post social: da guardare nel giro successivo.
+- Foto `sponsor-1972-spot.png` (banco spot-1773, corpi accesi).
