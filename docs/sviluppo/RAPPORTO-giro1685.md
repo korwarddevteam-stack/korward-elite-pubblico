@@ -24,8 +24,12 @@ Portiere in guardia fino al calcio; pallone fino al punto alto o basso deciso da
 clip che segue il volo; sul tiro centrale parata in piedi. Tempi, esito e probabilita' non cambiano. Il gancio di solo collaudo
 `__CPM_VIS204_FORCE` accetta anche lato e altezza (src/15).
 
+## Punizioni dei compagni parate
+Usano lo stesso tuffo: ora la stessa presa (mano piu' vicina 0,88 → 0,51 u, misura di `rigore-reazione-1628`, a passi di 50 ms). In quel
+guardiano l'istante del contatto sul rigore parato passa da 0,45 a 0,5 s di volo, perche' ora il pallone arriva fino alle mani; soglie invariate.
+
 ## Guardiano
 `npm run rigori-parata-1685` (~3,5 min), verde + rosso.
 
 ## Non verificato
-Telefono vero. Punizioni dei compagni parate (altro ramo del codice): non toccate.
+Telefono vero.

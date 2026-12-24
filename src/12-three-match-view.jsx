@@ -16218,7 +16218,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            (_snap926, corpo 3D compreso) e il pallone ha l'ultima parola prima del disegno (_b926, come _soHold58). Testimone a fine
            fotogramma __CPM_PUN926 (pallone e corpi DISEGNATI). */
         const _pk926=(P.shootout&&P.shootout.visione&&P.shootout.kick&&P.shootout.kick.pun926&&!(typeof window!=='undefined'&&window.__CPM_NO_G926))?P.shootout.kick:null;
-        if(!_pk926&&sr.current._p926k!=null){sr.current._so1628=false;if(sr.current._r1629){sr.current._r1629=0;sr.current._celLift371=0;sr.current._g577=null;}if(sr.current._soKicker)sr.current._soKicker._cel577=null;sr.current._p926k=null;sr.current._b926=null;sr.current._cam926=null;sr.current._keep926=null;sr.current._w926=null;sr.current._soKicker=null;sr.current._soGk58=null;if(awayGkMesh){awayGkMesh.rotation.z=0;awayGkMesh.position.y=0;}}
+        if(!_pk926&&sr.current._p926k!=null){sr.current._so85=null;if(sr.current._soGk58)sr.current._soGk58._m1680=null;sr.current._so1628=false;if(sr.current._r1629){sr.current._r1629=0;sr.current._celLift371=0;sr.current._g577=null;}if(sr.current._soKicker)sr.current._soKicker._cel577=null;sr.current._p926k=null;sr.current._b926=null;sr.current._cam926=null;sr.current._keep926=null;sr.current._w926=null;sr.current._soKicker=null;sr.current._soGk58=null;if(awayGkMesh){awayGkMesh.rotation.z=0;awayGkMesh.position.y=0;}}
         if(_pk926){
           const _k=_pk926,_pz=_k.pun926;const _GX=48.6;
           const _bx=(+_pz.x)-50,_bz=((+_pz.y)-50)*0.68;/* G2X/G2Z */
@@ -16312,10 +16312,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             /* il portiere: si tuffa sul pallone (parata) o in ritardo; sulla barriera fa solo un passo */
             if(_gkS&&_gkS._glbDriven&&_g1628&&_f>0.25&&!_k.blocked){/* [giro 1628] la quota la fa la clip e la distesa segue il pallone, come sul rigore (prima saltava in piedi di 0,55 e poi si tuffava) */
               const _sv=!_k.scored&&!_k.wide&&!_k.post,_e=clamp((_f-0.25)/0.75,0,1),_gs=_e*_e*(3-2*_e),_dz=_tz-W.gz0;
-              const _gzT=W.gz0+(_sv?(_dz>=0?1:-1)*Math.max(0,Math.abs(_dz)-0.72):clamp(_dz*0.6,-2.7-W.gz0,2.7-W.gz0));/* sul tiro fuori le mani non passano oltre il palo */
-              if(!sr.current._p926Dv){sr.current._p926Dv=true;oppActType='gk_dive';oppActT=0;oppMesh=_gkS;oppDiveDir=_dz>=0?1:-1;_gkS._ext465=0;_gkS._arr855=null;_gkS._fin855=null;_gkS._diveDur=0.90;_gkS._divePz=W.gz0;_gkS._diveToZ=_gzT;}
+              const _p85=_sv&&!(typeof window!=='undefined'&&window.__CPM_NO_G1685),_pp85=_p85&&Math.abs(_dz)<0.7;sr.current._so85=_p85?{gk:_gkS,k:_k.key,f:_f,t:Math.max(0,_u-1.1-_fd),piedi:_pp85,x:_tx,y:_ty,z:_tz}:null;/* [giro 1685] la punizione parata prende la stessa presa del rigore */
+              const _gzT=W.gz0+(_pp85?_dz:_sv?(_dz>=0?1:-1)*Math.max(0,Math.abs(_dz)-(_p85?1.2:0.72)):clamp(_dz*0.6,-2.7-W.gz0,2.7-W.gz0));/* sul tiro fuori le mani non passano oltre il palo */
+              if(!sr.current._p926Dv){sr.current._p926Dv=true;oppActType=_pp85?'gk_block':'gk_dive';oppActT=0;oppMesh=_gkS;oppDiveDir=_dz>=0?1:-1;_gkS._ext465=0;_gkS._m1680=_p85&&!_pp85?{k:sr.current._actSitKey403,fi:0,y0:null,c:null,ct:0}:null;if(_p85)_gkS._diveBallY=_ty;_gkS._arr855=null;_gkS._fin855=null;_gkS._diveDur=0.90;_gkS._divePz=W.gz0;_gkS._diveToZ=_gzT;}
               else _gkS._ext465=Math.max(_gkS._ext465||0,_e);
-              _gkS.position.x=48.0;_gkS.position.z=W.gz0+(_gzT-W.gz0)*_gs;_gkS.position.y=0;_gkS.rotation.z=0;sr.current._so1628=true;}
+              if(_pp85&&_u<1.55+_fd)oppActT=Math.min(oppActT,0.3);_gkS.position.x=48.0;_gkS.position.z=W.gz0+(_gzT-W.gz0)*_gs;_gkS.position.y=0;_gkS.rotation.z=0;sr.current._so1628=true;}
             else if(_gkS&&_f>0.25&&!_k.blocked){const gu=Math.min((_f-0.25)/0.7,1),gs=gu*gu*(3-2*gu);
               const gzT=(_k.scored||_k.wide||_k.post)?W.gz0+(_tz-W.gz0)*0.6:_tz*0.92;
               if(!sr.current._p926Dv){sr.current._p926Dv=true;oppActType='gk_dive';oppActT=0;oppMesh=_gkS;oppDiveDir=gzT>=W.gz0?1:-1;}
@@ -16515,7 +16516,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               }
             }
           }
-        } else if(sr.current._soKey!=null){sr.current._so85=null;sr.current._g85=null;sr.current._so1628=false;if(sr.current._r1629){sr.current._r1629=0;sr.current._celLift371=0;sr.current._g577=null;}if(sr.current._soKicker)sr.current._soKicker._cel577=null;sr.current._soHold58=false;sr.current._soKey=null;sr.current._soT0=null;sr.current._soKicker=null;if(awayGkMesh){awayGkMesh.rotation.z=0;awayGkMesh.position.y=0;}}
+        } else if(sr.current._soKey!=null){sr.current._so85=null;sr.current._g85=null;if(sr.current._soGk58)sr.current._soGk58._m1680=null;sr.current._so1628=false;if(sr.current._r1629){sr.current._r1629=0;sr.current._celLift371=0;sr.current._g577=null;}if(sr.current._soKicker)sr.current._soKicker._cel577=null;sr.current._soHold58=false;sr.current._soKey=null;sr.current._soT0=null;sr.current._soKicker=null;if(awayGkMesh){awayGkMesh.rotation.z=0;awayGkMesh.position.y=0;}}
         // 3DV-13/14: reazione eroe post-azione — miss (testa bassa) o fist (pugno vittoria)
         if(heroPostT>=0){heroPostT+=aDt;const _hpu=Math.min(heroPostT/1.6,1),_hsw=Math.sin(_hpu*Math.PI);
           if(heroPostType==="miss"){if(hero._hd)hero._hd.rotation.x=-_hsw*0.9;hero._aL.rotation.z=_hsw*1.3;hero._aR.rotation.z=-_hsw*1.3;hero.position.y=0;}
