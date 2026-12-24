@@ -4083,7 +4083,11 @@ const getThisWeekMatchday=()=>{
     const sn=p.season||1,wk=p.week||1;
     const ex=p.newCoachExam;
     if(ex&&ex.season===sn){
-      const g=(p.matchHistory||[]).filter(m=>m&&!m.injured&&(m.week||0)>ex.fromWeek);
+      const g0=(p.matchHistory||[]).filter(m=>m&&!m.injured&&(m.week||0)>ex.fromWeek);
+      /* [giro 1919 · PO-2146] l'esame e' «per 4 gare» (testo dell'esonero): il verdetto contava TUTTE le gare dopo l'esonero finche' il
+         riquadro restava in Home («Media 6.9 nelle 19 / 20 / 21 / 22 / 23 gare dell'esame», carriera vera FC Salento, settimane 34-38).
+         Ora giudica le prime ex.games. Rosso window.__CPM_NO_G1919. */
+      const g=(typeof window!=="undefined"&&window.__CPM_NO_G1919)?g0:g0.slice(0,ex.games);
       if(g.length>=ex.games){
         const avg=g.reduce((s,m)=>s+(m.rating||6),0)/g.length;
         return{st:avg>=6.6?"exam_pass":"exam_fail",avg:Math.round(avg*10)/10,games:g.length};
@@ -4307,6 +4311,7 @@ const getThisWeekMatchday=()=>{
   const sponsorShoot=(p)=>{try{
     const sn=p.season||1;const sps=p.sponsors||[];
     if(!sps.length||(p.sponsorEvS||0)===sn)return null;
+    if(p.injured&&!(typeof window!=="undefined"&&window.__CPM_NO_G1918))return null;/* [giro 1918 · PO-2145] «lo shooting nella settimana del big match… arrivi alla gara con meno energia» a un infortunato fermo per 13 settimane: la gara non la gioca. Rosso __CPM_NO_G1918 */
     const th=weekTheme(p);if(!th||["big","europa","finale","derby"].indexOf(th.k)<0)return null;
     const sp=sps[sps.length-1];
     return{sp,bonus:Math.max(1500,(sp.weekly||400)*3)};
@@ -4900,7 +4905,11 @@ const getThisWeekMatchday=()=>{
     const fl=(p.fanLegend||[]).find(f=>f&&f.clubId===cid);
     const seasons=(fl&&fl.seasons)||0;
     const clubGoals=(p.history||[]).filter(h=>h&&h.clubId===cid).reduce((s,h)=>s+(h.goals||0),0)+(p.goals||0);
-    const score0=Math.round(seasons*10+clubGoals*0.5+(p.isCaptain?8:0)+(p.popularity||0)*0.15);
+    /* [giro 1916 · PO-2143] SCELTA DI ANTONIO (scheda 24/12 10:56 Roma, «+5 per ogni trofeo col club»): +5 per ogni trofeo vinto CON
+       QUESTO club (campionato, coppa, coppe europee); la Nazionale (Mondiale, Europeo, Coppa delle Nazioni) resta fuori. MISURATO: un
+       campione di Liga col club restava «Beniamino» a 58. Interruttore window.__CPM_NO_G1916 = come prima. */
+    const _tr1916=(typeof window!=="undefined"&&window.__CPM_NO_G1916)?0:(p.trophies||[]).filter(t=>t&&!t.isNational&&t.type!=="int"&&(t.club===(p.club.n)||t.club===cid)).length;
+    const score0=Math.round(seasons*10+clubGoals*0.5+(p.isCaptain?8:0)+(p.popularity||0)*0.15+_tr1916*5);
     const score=(_g659()&&(p.popularity||0)>=80)?Math.max(score0,32):score0;/* [giro 659 · PO-816] un Idolo (popolarita' 80+, scala GRADINI) non e' «Uno di passaggio» */
     const lg7=(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.injured).slice(-7);
     const contest=lg7.length>=7&&lg7.reduce((s,m)=>s+(m.goals||0),0)===0;
