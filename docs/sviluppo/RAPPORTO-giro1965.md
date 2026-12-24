@@ -16,3 +16,19 @@ vecchio come prima). Rosso `__CPM_NO_G1965`. testi-1923 riallineato alla frase d
 
 Voce nuova: in prestito l'Agente mostra «Contratto in scadenza e stipendio sotto il mercato» (da verificare: e' il contratto del
 prestito o quello col club madre?).
+
+# Giro 1966 (PO-2193, solo sonda) — il trasferimento a gennaio nella sonda dei racconti
+
+**Causa (misurata).** Era la SONDA, non il gioco. Due motivi:
+- `LEGA_DEST="Premier"` non e' il nome di una lega (si chiama «Premier Division»), quindi nessun club trovato;
+- dopo `setOffer` la sonda chiamava l'aggancio `acceptOffer` dopo 600 ms. A stagione in corso il render non era ancora arrivato,
+  quindi l'aggancio vedeva l'offerta vuota e non faceva niente. Misurato con la stessa offerta: sett. 5 firmata; sett. 22 non firmata
+  a 600 ms, firmata a 2,5 s. Il tasto ACCETTA del giocatore funziona sempre (testi-1962).
+
+**Correzione.** `misura-racconti-1480.mjs` preme il tasto ACCETTA della scheda (l'aggancio solo se il tasto non c'e') e scrive la
+riga `trasf-firma` col club dopo la firma. Con la sonda riparata ho fatto due carriere di due stagioni con firma a gennaio
+(trasferimento in Premier Division, prestito con opzione in Lega B). Lo storico porta la parte col club (1964); l'opzione e'
+esercitata «dopo 12 presenze» (1965); totali = somma dello storico.
+
+Voce per i controlli: anche cammini-950, carriera3-94 e classifica-919 usano `acceptOffer` dopo 500-900 ms. A stagione in corso
+possono non firmare e passare senza aver provato niente.
