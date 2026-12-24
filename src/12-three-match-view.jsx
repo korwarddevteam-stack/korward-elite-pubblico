@@ -8337,7 +8337,14 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
              (b) il metro stesso (__CPM_POR526 acc) balla di +-10 punti fra run a codice identico (il
              tick logico ha Math.random dichiarato): prima del redesign serve un metro che regga.
              Il rimedio vero e' il punto A2 completo della ricetta d'audit, non una taratura qui. */
-          if((_no555?(!_colla515&&!_porGlue526):(_pad555==='nessuno'))&&_dd>0.02){const _step=Math.min(_dd,Math.min(_dd*5.2+2.2,34)*aDt);ball.position.x+=_dx/_dd*_step;ball.position.z+=_dz/_dd*_step;if((sr.current._ws524=3)&&sr.current._bj0)(sr.current._bj0.src='inseguitore',sr.current._bj0.srcs.push('inseguitore'));}
+          /* [giro 1761 PO-1988, rosso __CPM_NO_G1761] IL GOL RESTA DOVE E' ENTRATO. Oltre la linea la rete ferma il pallone (_inRete1701), ma
+             due guide continuavano a tirarlo verso il punto logico del gol (x 99, y 51): il lucchetto dell'affermazione (ballLock811, 14 u/s) e, dopo,
+             l'inseguitore. Un tiro all'angolo scivolava sull'erba dentro la porta fino al centro, 2,1 u in 0,25 s, spesso sotto il portiere a terra.
+             Dal primo fotogramma in rete l'inseguitore tace fino a fine scena; il lucchetto tiene il pallone alla sua altezza di porta. */
+          if(isResult&&hlPostArcType&&hlPostArcType.indexOf('in_net')===0&&Math.abs(ball.position.x)>GOAL_LINE_X)sr.current._rete1761=P.hlSitKey;
+          else if(!isResult||sr.current._rete1761!==P.hlSitKey)sr.current._rete1761=null;
+          const _tace1761=sr.current._rete1761!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G1761);
+          if((_no555?(!_colla515&&!_porGlue526):(_pad555==='nessuno'))&&!_tace1761&&_dd>0.02){const _step=Math.min(_dd,Math.min(_dd*5.2+2.2,34)*aDt);ball.position.x+=_dx/_dd*_step;ball.position.z+=_dz/_dd*_step;if((sr.current._ws524=3)&&sr.current._bj0)(sr.current._bj0.src='inseguitore',sr.current._bj0.srcs.push('inseguitore'));}
 
           if(_no555?_porGlue526:(_pad555==='portatore')){const _pm6=sr.current._por526.mesh;
             const _vx6=_pm6._pvx526||0,_vz6=_pm6._pvz526||0;const _sp6=Math.hypot(_vx6,_vz6);
@@ -8597,7 +8604,13 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
               else if(!G.pas){G.pas=true;G.up=+_un.toFixed(3);
                 if(typeof window!=='undefined'&&window.__CPM_REC){try{const W=(window.__CPM_G629=window.__CPM_G629||[]);if(W.length<400)W.push({k:String(P.hlSitKey),f:G.f,u0:G.u0,up:G.up,att:+(G.w||0).toFixed(2),salto:+G.salto.toFixed(3),n:G.n,dur:+_cd.toFixed(2),ad:+ballArcDur.toFixed(2)});}catch(_eW){}}}}}
         }catch(_e629){}}
-        {const _V274=sr.current._volo274;if(_V274&&_V274.on&&_V274.k===P.hlSitKey&&ballArcT<0&&!(typeof window!=='undefined'&&window.__CPM_NO_VOLO274)&&_V274.f<_V274.D-Math.abs(_V274.t0)&&_V274.tr<2.4){ballArcT=Math.min(ballArcT,_V274.t0-aDt);}}/* [giro 53 PO-274] il calcio aspetta il pallone in volo (sotto, ramo _cgKickContact) */
+        {const _V274=sr.current._volo274;if(_V274&&_V274.on&&_V274.k===P.hlSitKey&&ballArcT<0&&!(typeof window!=='undefined'&&window.__CPM_NO_VOLO274)&&_V274.f<_V274.D-Math.abs(_V274.t0)&&_V274.tr<2.4){
+          /* [giro 1762 PO-1989, rosso __CPM_NO_G1762] IL TIRO NON RESTA IN ATTESA PER SEMPRE. Il volo avanza solo mentre la clip del calcio e' in corso
+             (ramo _cgKickContact): se la clip finisce prima dell'arrivo il volo si ferma, e con lui il suo tetto, che contava negli stessi fotogrammi.
+             Misurato su gi161: pallone fermo a terra e tiro mai partito per 13 s. Se il volo non avanza da 0,3 s di scena l'attesa finisce. */
+          if(_V274.fu!==_V274.f){_V274.fu=_V274.f;_V274.st=0;}else _V274.st=(_V274.st||0)+aDt;
+          if(_V274.st>0.3&&!(typeof window!=='undefined'&&window.__CPM_NO_G1762))_V274.on=false;
+          else ballArcT=Math.min(ballArcT,_V274.t0-aDt);}}/* [giro 53 PO-274] il calcio aspetta il pallone in volo (sotto, ramo _cgKickContact) */
         {const _s177=sr.current._g177s;if(_s177&&_s177.k===P.hlSitKey&&ballArcActive&&ballArcT<=0&&isResult&&actType===_s177.t&&_s177.w<1.5&&_g177On()){/* [giro 177] la partenza del pallone e' legata al fotogramma di contatto della clip: finche' la clip del gesto non arriva al contatto l'arco aspetta (tetto 1,5 s: mai un pallone inchiodato) */
           const _a177=_s177.av&&_s177.av._gAct;if(_a177&&_s177.keys.indexOf(_s177.av._gName)>=0){const _pr177=_g177Prof(_s177.av,_a177);if(_pr177){_s177.w+=aDt;const _ts177=Math.max(0.2,+_a177.getEffectiveTimeScale()||1);ballArcT=-Math.max(0,(_pr177.tc-(+_a177.time||0))/_ts177);}}}}
         ballArcT+=aDt;
@@ -9115,7 +9128,18 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
              era SEMPRE un palo laterale: una conclusione diretta all'incrocio convergeva comunque a ±3.66 e
              scendeva, e la traversa non si vedeva mai. Ora, se il tiro era indirizzato ALTO, il pallone sale a
              sbattere sotto la traversa mantenendo la propria direzione, e da lì ricade. */
+          /* [giro 1763 PO-1990, rosso __CPM_NO_G1763] IL PALLONE ARRIVA SUL LEGNO. Misurato sul rigore (gi5): a fine arco la quota cadeva da 1,49 a 0,39 in un
+             fotogramma, il pallone rallentava da 21 a 3 u/s in aria e tornava indietro 0,8 u PRIMA del palo. Ora tiene la velocita' del tiro fino al
+             legno, con la gravita', e solo li' rimbalza (stessa zona di ricaduta del giro 346). */
+          const _g1763=!(typeof window!=='undefined'&&window.__CPM_NO_G1763);
           const _bar215=(P.hlWood!=null)?(P.hlWood==="bar"):(ballArcTgtY!=null&&ballArcTgtY>=1.55);/* [7.217.0] la decisione arriva da handleAction (unica sorgente, condivisa con overlay e cronaca); la deduzione dalla quota resta solo come fallback */
+          if(_g1763){let L=sr.current._legno1763;
+            if(!L||L.k!==P.hlSitKey||L.fine){const v=sr.current._vp1701||{x:18,y:0},b=ball.position,xT=GOAL_LINE_X-0.28,vx=clamp(v.x,14,24),T=Math.max(0.03,(xT-b.x)/vx);
+              const zT=_bar215?clamp(ballArcTgtZ,-3.2,3.2):(ballArcTgtZ>=0?3.6:-3.6),yT=_bar215?2.42:clamp(b.y+clamp(v.y,-5,3)*T-4.9*T*T,0.3,1.9);
+              L=sr.current._legno1763={k:P.hlSitKey,x:b.x,y:b.y,z:b.z,xT,yT,zT,T,t:0,vy:(yT-b.y)/T+4.9*T,bar:_bar215};}
+            L.t=Math.min(L.T,L.t+aDt);const f=L.t/L.T;ball.position.x=L.x+(L.xT-L.x)*f;ball.position.z=L.z+(L.zT-L.z)*f;ball.position.y=Math.max(0.22,L.y+L.vy*L.t-4.9*L.t*L.t);
+            if(L.t>=L.T){L.fine=1;L.t=0;hlInNetFlashed=true;contactFlashT=0;shakePow=0.38;hlPostVY=0;hlPostVX=0;hlPostVZ=0;hlPostArcType="post_rebound";hlPostArcT=0;}}
+          else{
           ball.position.x+=(GOAL_LINE_X-ball.position.x)*Math.min(aDt*6.5,1);/* [6.74.0 3D-1] il contatto avviene SUL palo reale (48.6), non su un muro invisibile a 44-46 */
           if(_bar215){const _cz=clamp(ballArcTgtZ,-3.2,3.2);ball.position.z+=(_cz-ball.position.z)*Math.min(aDt*4.0,1);}
           else{const _pz74=(ballArcTgtZ>=0?3.66:-3.66);ball.position.z+=(_pz74-ball.position.z)*Math.min(aDt*4.0,1);}/* la palla converge sul PALO (±3.66), non verso il centro-porta */
@@ -9125,10 +9149,12 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
             hlInNetFlashed=true;contactFlashT=0;shakePow=0.38;// vibrazione palo più forte
             if(_bar215){hlPostVY=-(2.2+Math.random()*1.8);hlPostVZ*=0.35;}/* [7.215.0] dalla TRAVERSA il pallone ricade, non schizza verso l'alto come dal palo */
             hlPostArcType="post_rebound";hlPostArcT=0;}
-          else if(hlPostArcT>0.9){hlPostArcType="post_rebound";hlPostArcT=0;}}// fallback
+          else if(hlPostArcT>0.9){hlPostArcType="post_rebound";hlPostArcT=0;}}}// fallback
         else if(hlPostArcType==="post_rebound"){// CINE-3: palla rimbalza via dal palo
-          hlPostVY-=aDt*20;ball.position.y+=hlPostVY*aDt;
-          if(ball.position.y<=0.22&&hlPostVY<0){ball.position.y=0.22;hlPostVY*=-0.22;contactFlashT=0;}
+          const _L1763=(sr.current._legno1763&&sr.current._legno1763.k===P.hlSitKey&&sr.current._legno1763.fine)?sr.current._legno1763:null;
+          if(_L1763){const t=(_L1763.t+=aDt);ball.position.y=_cade1628(_L1763.yT,_L1763.bar?-1.5:0.6,t,0.5);ball.position.z-=Math.sign(_L1763.zT)*(_L1763.bar?0.4:1.8)*Math.exp(-1.3*t)*aDt;}
+          else{hlPostVY-=aDt*20;ball.position.y+=hlPostVY*aDt;
+          if(ball.position.y<=0.22&&hlPostVY<0){ball.position.y=0.22;hlPostVY*=-0.22;contactFlashT=0;}}
           /* [giro 346 PO-585 «c'e' uno scambio con un compagno di squadra invisibile» — nota 7.999.198, «Ricevi fra le linee» → «Tiro da
              fuori» → miss, bozza: codice 012 pallone tornato INDIETRO di 19,0 u, scrittore 16 (= questo blocco d'esito). Rosso __CPM_NO_G346A]
              MISURATO (misura-346, 7 pali su 7 da quattro posizioni): dal legno il pallone tornava SEMPRE a x 34 — un punto fisso del campo,
@@ -10498,10 +10524,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                   _m.position.x=_px519+_ux*_L382;_m.position.z=_pz519+_uz*_L382;_m._ctx=_m.position.x;_m._ctz=_m.position.z;_m._vx=0;_m._vz=0;});
                 (window.__CPM_LON382N=window.__CPM_LON382N||[]).push({f:_fam519,L:_L382});}catch(_e382){}}
               let _bm519=null,_bd519=1e9;
+              /* [giro 1764 PO-1991, rosso __CPM_NO_G1764] CHI STA IN BARRIERA NON ESCE SU CHI HA CALCIATO. Misurato (gi161, gi15): su punizione il
+                 difensore piu' vicino al tiro e' un uomo della barriera; la reazione lo faceva uscire dalla fila e camminare fin dentro l'eroe (8 u).
+                 La barriera salta e basta (giro 1760); la respinta (`blocked`) resta com'era. */
+              const _bar1764=(m)=>!!(m&&m._mur1760&&P.hlOutcomeKind!=="blocked"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1764));
               sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||src.team!=='away'||src.gk)return;
-                const _m=pp.mesh;if(!_m||_m===oppMesh)return;const _d=Math.hypot(_m.position.x-_px519,_m.position.z-_pz519);
+                const _m=pp.mesh;if(!_m||_m===oppMesh||_bar1764(_m))return;const _d=Math.hypot(_m.position.x-_px519,_m.position.z-_pz519);
                 if(_d<_bd519){_bd519=_d;_bm519=_m;}});
-              {const _c519=_castDif23(_bm519,_px519,_pz519,9);if(_c519&&_c519!==_bm519){_bm519=_c519;_bd519=Math.hypot(_c519.position.x-_px519,_c519.position.z-_pz519);}}/* [23/09 POC] chi reagisce e' il difensore del brain, se e' li' */
+              {const _c519=_castDif23(_bm519,_px519,_pz519,9);if(_c519&&_c519!==_bm519&&!_bar1764(_c519)){_bm519=_c519;_bd519=Math.hypot(_c519.position.x-_px519,_c519.position.z-_pz519);}}/* [23/09 POC] chi reagisce e' il difensore del brain, se e' li' */
               if(!(_bm519&&_bd519<9)&&typeof window!=='undefined'&&window.__CPM_REA42N!==undefined){try{window.__CPM_REA42N.push({f:_fam519,d:_bm519?+_bd519.toFixed(1):null,k:P.hlOutcomeKind||null});}catch(_e){}}/* [giro 42 testimone] perche' nessun gesto */
               /* [giro 796 PO-1039] il motore ha deciso la deviazione di questo tiro: il 3D la deve mostrare anche se il piu' vicino all'eroe sta
                  oltre i 9 u (prima la scivolata nasceva solo da questa reazione). Il gesto resta col tetto: oltre i 9 u lo fa solo chi devia davvero. */
@@ -19993,7 +20023,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
              50,6) tutto in una volta, e 50,6 sta oltre la rete di fondo (49,4). Ora il bersaglio sta DENTRO la rete (x 49,0, fra la
              linea 48,6 e il fondo) e il pallone ci scivola a velocita' limitata (14 u/s, mai piu' di 0,7u per fotogramma di scena). */
           if(typeof window!=='undefined'&&window.__CPM_NO_RETE252){ball.position.x=G2X(_bl.x);ball.position.z=G2Z(_bl.y);}
-          else{const _tx252=_bl.x>50?Math.min(G2X(_bl.x),49.0):Math.max(G2X(_bl.x),-49.0),_tz252=G2Z(_bl.y);
+          else{const _dentro1761=!(typeof window!=='undefined'&&window.__CPM_NO_G1761)&&Math.abs(ball.position.x)>GOAL_LINE_X&&Math.abs(ball.position.z)<3.6;const _tx252=(_dentro1761&&hlPostArcType&&hlPostArcType.indexOf('in_net')===0)?ball.position.x:_bl.x>50?Math.min(G2X(_bl.x),49.0):Math.max(G2X(_bl.x),-49.0),_tz252=(_dentro1761?ball.position.z:G2Z(_bl.y));/* [giro 1761] chi e' gia' oltre la linea, fra i pali, resta alla sua altezza di porta */
             const _dx252=_tx252-ball.position.x,_dz252=_tz252-ball.position.z,_dd252=Math.hypot(_dx252,_dz252),_st252=14*Math.min(Math.max(aDt,0),0.05);
             if(_dd252<=_st252){ball.position.x=_tx252;ball.position.z=_tz252;}else{ball.position.x+=_dx252/_dd252*_st252;ball.position.z+=_dz252/_dd252*_st252;}}
           if(typeof window!=='undefined'&&window.__CPM_REC){try{window.__CPM_LOCK811=(window.__CPM_LOCK811||0)+1;}catch(_e){}}
