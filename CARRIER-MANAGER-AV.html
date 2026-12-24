@@ -76748,6 +76748,8 @@ function _sciarpa1613(av,c1,c2){try{const T=THREE;let ch=null,nk=null;av.travers
   const me=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:0.95,side:T.DoubleSide}));me.userData.sciarpa1023=true;me.userData.sciarpa1613=true;
   av.updateMatrixWorld(true);const mv=new T.Matrix4(),o=new T.Vector3().setFromMatrixPosition(nk.matrixWorld),qa=new T.Quaternion();av.getWorldQuaternion(qa);mv.compose(o,qa,new T.Vector3(1,1,1));
   me.matrixAutoUpdate=false;me.matrix.copy(ch.matrixWorld).invert().multiply(mv);ch.add(me);return true;}catch(_e){return false;}}
+/* [giro 2040] mezzo campo orizzontale minimo della foto degli autografi in verticale (tan); sul banco __CPM_FILA2040 per tararlo */
+const _FILA2040=0.277;
 function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gradino=2,onFoto}){
   const ref=React.useRef(null);const fotoCb=React.useRef(onFoto);fotoCb.current=onFoto;
   React.useEffect(()=>{
@@ -76762,7 +76764,12 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const scene=new T.Scene();scene.userData.oriz1914=60;/* [giro 1914] */scene.background=new T.Color(0xa9d3ee);
     if(typeof sviluppoColore178==='function')sviluppoColore178(renderer,scene,{luce:1.6,nome:'autografi883'});
     const cam=new T.PerspectiveCamera(40,W()/H(),0.1,200);
-    const _fov=()=>{const a=cam.aspect;cam.fov=a<0.62?Math.min(68,2*Math.atan(Math.tan(20*Math.PI/180)*0.62/a)*180/Math.PI):40;cam.updateProjectionMatrix();};_fov();
+    const _fov=()=>{const a=cam.aspect;cam.fov=a<0.62?Math.min(68,2*Math.atan(Math.tan(20*Math.PI/180)*0.62/a)*180/Math.PI):40;
+      /* [giro 2040 · PO-2267] LA FILA DELLA FOTO STA TUTTA NEL QUADRO IN VERTICALE. Misurato (inquadra-1914, ossa proiettate nello stesso istante
+         della foto): a 360x640, 384x758 e 412x915 i bambini esterni uscivano dal bordo con spalla e mano, a 820x1180 una spalla.
+         Con lo schermo piu' alto che largo il campo orizzontale non scende sotto il mezzo angolo FILA2040 (tetto 68); in orizzontale nulla cambia. Rosso __CPM_NO_G2040. */
+      if(a<1&&!(typeof window!=='undefined'&&window.__CPM_NO_G2040))cam.fov=Math.max(cam.fov,Math.min(68,2*Math.atan(((typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FILA2040)||_FILA2040)/a)*180/Math.PI));
+      cam.updateProjectionMatrix();};_fov();
     const seme=Math.abs(hashStr(String((club&&club.id)||"x")+"|a883|"+gradino+"|"+stagione+"|"+nome));
     const R=n=>(((Math.imul((seme+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
