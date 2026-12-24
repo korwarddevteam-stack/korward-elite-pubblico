@@ -4482,7 +4482,19 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     /* il lessico dei luoghi e' quello che il metro della geografia (geo865) sa leggere: «in area» (76-100), «dal limite» (fuori area 50-86), «trequarti» (58-82), «centrocampo» (32-68); le retrovie non hanno banda e non si contano */
     const _dove=(pt,l)=>{if(!pt)return "";const a=_adv(pt.x,l);const largo=Math.abs(pt.y-50)>=24;if(a>=84&&Math.abs(pt.y-50)<=22)return "in area";if(a>=70)return largo?"dal limite, sulla fascia":"dal limite";if(a>=56)return largo?"sulla fascia, nella trequarti":"sulla trequarti";if(a>=34)return largo?"sulla fascia a centrocampo":"a centrocampo";return "dalle retrovie";};
     const _h=(k)=>Math.abs(hashStr("n870|"+nx+"|"+k+"|"+_sm819()));
-    const _pk=(arr,k)=>arr[_h(k)%arr.length];
+    /* [giro 2003 · PO-2230, coordinatore 24/12 «stesso conteggio delle ripetizioni su dieci partite»] MISURATO (sonda misura-cronaca-1354,
+       10 partite vere): «N allarga troppo: la palla esce» 39 volte di troppo nelle stesse gare (fino a due minuti di distanza),
+       «Pallone di N troppo lungo» 35, «Intercetto di N» 26, «legge il passaggio» 23: la scelta era un sorteggio del minuto fra DUE frasi,
+       senza memoria. Ora la frase uscita in questa partita non torna prima di 25 minuti se ce n'e' un'altra (si parte dalla stessa
+       scelta di prima, deterministica: la sequenza dipende solo dalla partita) e i fatti piu' frequenti hanno frasi in piu', tutte su
+       cio' che il motore ha deciso (nessun luogo, piede o esito inventato). Solo testo: effetti, statistiche e probabilita' invariati.
+       Rosso __CPM_NO_G2003. */
+    const _no2003=(typeof window!=='undefined'&&window.__CPM_NO_G2003);
+    const _v2003=(arr,piu)=>_no2003?arr:arr.concat(piu);
+    const _f2003=(t)=>String(t).replace(/\{P\}/g,"N").replace(/[^\s:,.!«»()]+(?: [^\s:,.!«»()]+)?\s\([A-Z0-9]{2,4}\)/g,"N");
+    const _pk=(arr,k)=>{const i0=_h(k)%arr.length;if(_no2003||arr.length<2)return arr[i0];const M=(rip2003Ref.current=rip2003Ref.current||{});
+      let pick=null,old=null,oldM=1e9;for(let j=0;j<arr.length;j++){const c=arr[(i0+j)%arr.length],f=_f2003(c),u=M[f];if(u==null||(nx-u)>=25){pick=c;break;}if(u<oldM){oldM=u;old=c;}}
+      if(!pick)pick=old||arr[i0];M[_f2003(pick)]=nx;return pick;};
     const PRIO={gol:10,rigore:9,tiro:8,parata:8,palo:8,murato:7,fuori:6,fallo:6,cross:6,contrasto:5,intercetto:5,spazzata:5,presa:5,corner:5,rimessa:5,rinvio:5,battuta:4,centro:4,calcio_inizio:3,recupero:3,palla_persa:3,passaggio:3,conduzione:2,ricezione:1,controllo:1};
     /* [7.870 geografia] il passaggio rasoterra si racconta ALL'ARRIVO (il pallone e' gia' li'): al lancio parlano solo lanci, cambi di gioco e palloni usciti, che hanno l'arco */
     /* [giro 151 PO-354, foto docs/collaudo-po/188-partita2d-scie.png: «Tedesco (SIC) a tu per tu col portiere, conclude di prima!» col
@@ -4541,7 +4553,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     let txt="",at=null,ms=null,ef=null,bpos=null,poss=0;
     const to=(e.to||(arc&&arc.to)||null);const from=(e.from||(arc&&arc.from)||null);
     if(e.t==='passaggio'){const da=_nm(e.da),a=_nm(e.a),d=_dove(to,l);at="pass";
-      if(e.fuori)txt=_pk(["😬 Lancio di "+da+" troppo lungo: pallone fuori, rimessa laterale.","↔️ "+da+" allarga troppo per "+a+": la palla esce sulla fascia."],"p");
+      if(e.fuori)txt=_pk(_v2003(["😬 Lancio di "+da+" troppo lungo: pallone fuori, rimessa laterale.","↔️ "+da+" allarga troppo per "+a+": la palla esce sulla fascia."],["😬 "+da+" cerca "+a+" ma sbaglia la misura: palla fuori, rimessa laterale.","↔️ Passaggio di "+da+" fuori misura: "+a+" non ci arriva, la palla esce.","😬 "+da+" la mette troppo avanti per "+a+": finisce oltre la linea laterale."]),"p");
       /* [7.871 ritmo] il passaggio rasoterra si dice AL LANCIO senza luogo (il pallone e' in volo: il luogo lo dice l'arrivo) */
       else if(e.kind==='corto')txt=_pk(["⚙️ "+da+" appoggia su "+a+".","🔁 Giro palla: "+da+" per "+a+".","⚪ "+da+" e "+a+" scambiano corto."],"p");
       else if(e.kind==='verticale')txt=_pk(["📈 "+da+" verticalizza per "+a+".","➡️ "+da+" cerca "+a+" fra le linee.","⚙️ "+da+" appoggia in avanti per "+a+"."],"p");
@@ -4549,23 +4561,23 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       else if(e.kind==='cambio')txt=_pk(["↔️ "+da+" cambia gioco: la palla vola dall'altra parte per "+a+".","🧭 Apertura di "+da+" a scavalcare il campo: la riceve "+a+" "+d+"."],"p");
       else if(e.kind==='lancio')txt=_pk(["🚀 Lancio lungo di "+da+" per "+a+", "+d+".","🎯 "+da+" alza la testa e pesca "+a+" "+d+"."],"p");
       else txt=_pk(["↩️ "+da+" scarica all'indietro su "+a+": si ricomincia con calma.","🔙 "+da+" torna su "+a+" per far respirare la manovra."],"p");}
-    else if(e.t==='cross'){const da=_nm(e.da),a=_nm(e.a);at="cross";txt=e.corner?_pk(["⚪ "+da+" batte l'angolo: pallone teso in mezzo, mischia in area!","🚩 Dalla bandierina "+da+" mette in area: "+a+" attacca il pallone!"],"c"):_pk(["↗ Cross di "+da+" dalla fascia: "+a+" attacca il primo palo!","🎯 Traversone teso di "+da+" in area: "+a+" stacca!"],"c");}
+    else if(e.t==='cross'){const da=_nm(e.da),a=_nm(e.a);at="cross";txt=e.corner?_pk(["⚪ "+da+" batte l'angolo: pallone teso in mezzo, mischia in area!","🚩 Dalla bandierina "+da+" mette in area: "+a+" attacca il pallone!"],"c"):_pk(_v2003(["↗ Cross di "+da+" dalla fascia: "+a+" attacca il primo palo!","🎯 Traversone teso di "+da+" in area: "+a+" stacca!"],["↗ "+da+" crossa dalla fascia: "+a+" va sul pallone!","🎯 Palla in mezzo di "+da+": "+a+" prova ad arrivarci!"]),"c");}
     else if(e.t==='conduzione'){const c=_nm(e.chi);txt=_pk(["🏃 "+c+" porta palla e guadagna metri "+_dove(to,l)+".","➡️ "+c+" avanza palla al piede: la linea avversaria arretra.","💨 "+c+" accelera in conduzione "+_dove(to,l)+"."],"k");}
     else if(e.t==='tiro'){const c=_nm(e.chi);at="shot";ms=nostro?{shots:1}:{oppShots:1};
       if(e.intent==='header')txt=_pk(["💥 Incornata di "+c+"!","💥 "+c+" stacca di testa e colpisce!"],"t");
       else if(e.intent==='penalty')txt=_pk(["😶 "+c+" dal dischetto: rincorsa e tiro…","😶 "+c+" calcia il rigore!"],"t");
       else if(e.intent==='freekick')txt=_pk(["🎯 Punizione di "+c+": calcia forte sopra la barriera!","🎯 "+c+" batte la punizione a giro!"],"t");
       else if(e.zona==='area')txt=_pk(["💥 "+c+" calcia da due passi!","💥 "+c+" a tu per tu col portiere, conclude di prima!","💥 "+c+" da dentro l'area, tutto solo davanti alla porta!"],"t");
-      else if(e.zona==='limite')txt=_pk(["💥 Conclusione secca di "+c+" dal limite!","💥 "+c+" si gira e lascia partire il destro dal vertice!","💥 "+c+" calcia dal limite dell'area!"],"t");
+      else if(e.zona==='limite')txt=_pk(_v2003(["💥 Conclusione secca di "+c+" dal limite!","💥 "+c+" si gira e lascia partire il destro dal vertice!","💥 "+c+" calcia dal limite dell'area!"],["💥 "+c+" ci prova dal limite!","💥 Dal limite dell'area tenta "+c+"!","💥 "+c+" carica il tiro dal limite!"]),"t");
       else txt=_pk(["💥 "+c+" prova la bordata da fuori!","💥 "+c+" ci prova da lontanissimo!","💥 "+c+" non ci pensa due volte: tiro da lontano!"],"t");}
     else if(e.t==='gol'){const c=_nm(e.chi);const as=e.assist?(" su assist di "+_nm(e.assist)):"";ef=nostro?"team_goal":"opp_goal";at="shot";ms=nostro?{shots:1}:{oppShots:1};bpos={x:nostro?98:2,y:50};
       txt=nostro?_pk(["⚽ GOOOL! "+c+" insacca"+as+" e fa esplodere lo stadio!","⚽ GOL! "+c+" la mette dentro"+as+"!","⚽ RETE! "+c+" non sbaglia"+as+"!"],"g"):_pk(["😱 Gol subito: "+c+" batte il nostro portiere"+as+".","😨 Rete di "+c+": la difesa non ha chiuso in tempo.","😞 "+c+" segna"+as+": gol degli avversari."],"g");}
-    else if(e.t==='parata'){const gk=_nm(e.gk),c=_nm(e.chi);at="save";txt=e.corner?_pk(["🧤 "+gk+" ci arriva in tuffo e devia in angolo: che parata!","🧤 "+gk+" respinge coi pugni sul tiro di "+c+": corner."],"s"):_pk(["🧤 "+gk+" ci arriva in tuffo e respinge!","🧤 Presa sicura di "+gk+": blocca a terra il tiro di "+c+".","🧤 "+gk+" si distende e para!"],"s");}
+    else if(e.t==='parata'){const gk=_nm(e.gk),c=_nm(e.chi);at="save";txt=e.corner?_pk(["🧤 "+gk+" ci arriva in tuffo e devia in angolo: che parata!","🧤 "+gk+" respinge coi pugni sul tiro di "+c+": corner."],"s"):_pk(_v2003(["🧤 "+gk+" ci arriva in tuffo e respinge!","🧤 Presa sicura di "+gk+": blocca a terra il tiro di "+c+".","🧤 "+gk+" si distende e para!"],["🧤 "+gk+" dice di no a "+c+"!","🧤 Parata di "+gk+" sul tiro di "+c+".","🧤 "+gk+" c'è: il tiro di "+c+" non passa."]),"s");}
     else if(e.t==='palo'){txt=_pk(["🔩 PALO! Il tiro di "+_nm(e.chi)+" si stampa sul legno!","🔩 TRAVERSA! "+_nm(e.chi)+" a un soffio dal gol!"],"l");ms=nostro?{shots:1}:{oppShots:1};}
     else if(e.t==='murato'){txt=_pk(["🛡️ "+_nm(e.chi)+" mura la conclusione di "+_nm(e.su)+"!","🛡️ Muro di "+_nm(e.chi)+": il tiro di "+_nm(e.su)+" non passa."],"m");at="tackle";}
-    else if(e.t==='fuori'){txt=e.chi?_pk(["💨 "+_nm(e.chi)+" calcia alto: rinvio dal fondo.","💨 Tiro di "+_nm(e.chi)+" a lato: niente da fare."],"f"):e.da?_pk(["⏸️ Pallone di "+_nm(e.da)+" troppo lungo: esce sulla fascia, rimessa laterale.","↔️ "+_nm(e.da)+" allarga troppo: la palla esce."],"f"):_pk(["⏸️ Pallone fuori: rimessa laterale.","⏸️ La palla esce sulla fascia."],"f");}
+    else if(e.t==='fuori'){txt=e.chi?_pk(_v2003(["💨 "+_nm(e.chi)+" calcia alto: rinvio dal fondo.","💨 Tiro di "+_nm(e.chi)+" a lato: niente da fare."],["💨 La conclusione di "+_nm(e.chi)+" esce: rinvio dal fondo.","💨 "+_nm(e.chi)+" non trova lo specchio: si riparte dal fondo.","💨 Fuori il tiro di "+_nm(e.chi)+": palla sul fondo."]),"f"):e.da?_pk(_v2003(["⏸️ Pallone di "+_nm(e.da)+" troppo lungo: esce sulla fascia, rimessa laterale.","↔️ "+_nm(e.da)+" allarga troppo: la palla esce."],["⏸️ Appoggio impreciso di "+_nm(e.da)+": la palla scivola fuori, rimessa laterale.","↔️ "+_nm(e.da)+" sbaglia la misura: pallone oltre la linea laterale.","😬 Il passaggio di "+_nm(e.da)+" non trova nessuno: è fuori, rimessa laterale.","⏸️ "+_nm(e.da)+" calibra male l'appoggio: rimessa laterale per gli avversari.","↔️ Palla di "+_nm(e.da)+" sulla linea e oltre: si riparte con la rimessa."]),"f"):_pk(["⏸️ Pallone fuori: rimessa laterale.","⏸️ La palla esce sulla fascia."],"f");}
     else if(e.t==='contrasto'){const w=_nm(e.chi),su=_nm(e.su);at="tackle";txt=e.fuori?_pk(["⚔️ "+w+" e "+su+" a contatto sulla fascia: la palla esce, rimessa laterale."],"x"):_pk(["🛡️ "+w+" ruba palla a "+su+" "+_dove(e,l)+"!","⚔️ Contrasto vinto da "+w+" su "+su+": cambia il possesso.","🛡️ "+w+" chiude in scivolata su "+su+" e riparte."],"x");}
-    else if(e.t==='intercetto'){txt=_pk(["✋ "+_nm(e.chi)+" legge il passaggio di "+_nm(e.da)+" e intercetta!","✋ Intercetto di "+_nm(e.chi)+": la palla cambia squadra."],"i");at="tackle";}
+    else if(e.t==='intercetto'){txt=_pk(_v2003(["✋ "+_nm(e.chi)+" legge il passaggio di "+_nm(e.da)+" e intercetta!","✋ Intercetto di "+_nm(e.chi)+": la palla cambia squadra."],["✋ "+_nm(e.chi)+" si mette in mezzo e ruba il passaggio di "+_nm(e.da)+".","✋ Passaggio di "+_nm(e.da)+" letto da "+_nm(e.chi)+": palla recuperata.","✋ "+_nm(e.chi)+" anticipa tutti e intercetta.","✋ Linea di passaggio chiusa da "+_nm(e.chi)+": "+_nm(e.da)+" perde palla."]),"i");at="tackle";}
     else if(e.t==='recupero'){txt=_pk(["🔄 "+_nm(e.chi)+" raccoglie il pallone vagante "+_dove(e,l)+".","🔄 Palla recuperata da "+_nm(e.chi)+"."],"r");}
     else if(e.t==='palla_persa'){txt=_pk(["😬 "+_nm(e.chi)+" perde il controllo: palla vagante.","😬 Controllo sbagliato di "+_nm(e.chi)+"."],"pp");}
     else if(e.t==='fallo'){const c=_nm((_fallo1390.get(e)||{}).chi||e.chi),su=_nm(e.su);ms={fouls:1};/* [giro 1390] il giallo del reparto (src/14, giro 310): la riga nomina come autore chi prende il cartellino, non un altro */
@@ -4579,7 +4591,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
         txt=_kc?_pk(["🟡 Fischia l'arbitro: fallo di "+c+", punizione "+_dove(e,e.per||l)+".","🟡 Entrata in ritardo di "+c+": punizione per "+_club(e.per||l)+"."],"fl")
           :_ks?_pk(["🟡 Fischia l'arbitro: fallo su "+su2+", punizione "+_dove(e,e.per||l)+".","🟡 "+su2+" viene steso: punizione per "+_club(e.per||l)+"."],"fl")
           :_pk(["🟡 Fischia l'arbitro: fallo, punizione "+_dove(e,e.per||l)+".","🟡 Contatto duro e fischio: punizione per "+_club(e.per||l)+"."],"fl");}
-      else txt=_pk(["🟡 Fischia l'arbitro: fallo di "+c+" su "+su+", punizione "+_dove(e,e.per||l)+".","🟡 "+c+" stende "+su+": punizione per "+_club(e.per||l)+"."],"fl");}
+      else txt=_pk(_v2003(["🟡 Fischia l'arbitro: fallo di "+c+" su "+su+", punizione "+_dove(e,e.per||l)+".","🟡 "+c+" stende "+su+": punizione per "+_club(e.per||l)+"."],["🟡 Intervento falloso di "+c+" su "+su+": punizione per "+_club(e.per||l)+".","🟡 "+su+" a terra dopo l'intervento di "+c+": l'arbitro fischia.","🟡 Contatto fra "+c+" e "+su+": è fallo, punizione per "+_club(e.per||l)+"."]),"fl");}
     else if(e.t==='ammonizione'||e.t==='espulsione'){const c=_nm(e.chi);txt=e.t==='ammonizione'?"🟨 Ammonito "+c+".":"🟥 Espulso "+c+(e.per==="seconda ammonizione"?" per doppia ammonizione":"")+": "+_club(e.chi.team||l)+" in dieci.";}/* [giro 1390] cartellino senza fallo nello stesso battito */
     else if(e.t==='rigore'){const c=_nm(e.chi),su=_nm(e.su);ms={fouls:1};txt=_pk(["📢 RIGORE! Fallo di "+c+" su "+su+" in piena area: l'arbitro indica il dischetto.","📢 RIGORE per "+_club(e.per||l)+": "+su+" atterrato in area da "+c+"!"],"rg");}
     else if(e.t==='rimessa'){txt=_pk(["⏸️ Palla sul fondo della fascia: rimessa laterale per "+_club(e.per||l)+".","↔️ Rimessa laterale per "+_club(e.per||l)+"."],"rm");}
@@ -4628,7 +4640,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   /* [7.879] la richiesta di scena al motore e il fatto che ne e' nato */
   const chiestaScena879Ref=useRef(null);const promEroe44Ref=useRef(null);/* [giro 44 PO-226] la promessa della scheda «la risolvo io» */const occEroe879Ref=useRef(null);const occPos137Ref=useRef(null);/* [7.999.137] dove il motore ha visto l'occasione */const mov346Ref=useRef({dx:0,dy:0,sm:0,n:0});/* [giro 346 PO-561] i passi dell'eroe nella scena: spostamento vero e stacco dal marcatore */const nessunaScena6Ref=useRef(false);const extra26Ref=useRef(0);const extra27Ref=useRef(0);/* [7.999.26] scene in piu' aperte dal brain (cross/angolo fuori finestra) *//* [7.999.6] la cronaca spiega una volta sola perche' l'eroe non ha avuto scene */
   const bgCoolRef=useRef(0);
-  const msPend167Ref=useRef(null);/* [giro 167] conti (tiri/falli/angoli) dei fatti vecchi non raccontati, in attesa della prossima riga */
+  const msPend167Ref=useRef(null);const rip2003Ref=useRef(null);/* [giro 2003] ultima volta (minuto) che ogni frase della cronaca e' uscita in questa partita *//* [giro 167] conti (tiri/falli/angoli) dei fatti vecchi non raccontati, in attesa della prossima riga */
   /* [7.486.0] LA COPPIA DI QUESTA PARTITA, seedata su avversario+stagione+settimana: stessa gara, stesse
      voci, come un palinsesto — e nessun campo nuovo da salvare. */
   const telecronistiRef=useRef(null);

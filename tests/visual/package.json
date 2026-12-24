@@ -1773,7 +1773,9 @@
     "fascia-1748": "node fascia-1748.mjs && FL=__CPM_NO_G1748 node fascia-1748.mjs",
     "mani-1747": "node mani-1747.mjs && FL=__CPM_NO_G1747 node mani-1747.mjs",
     "maglia-1749": "node maglia-1749.mjs && CPM_ROSSO=1 node maglia-1749.mjs",
-    "arbitro-1790": "node arbitro-1790.mjs && FL=__CPM_NO_G1790 node arbitro-1790.mjs"
+    "arbitro-1790": "node arbitro-1790.mjs && FL=__CPM_NO_G1790 node arbitro-1790.mjs",
+    "cronaca-2003": "node cronaca-2003.mjs",
+    "fine-2002": "node fine-2002.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
