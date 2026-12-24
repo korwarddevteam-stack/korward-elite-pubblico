@@ -3886,12 +3886,24 @@ function _pesi1993(g){if(typeof window!=='undefined'&&window.__CPM_NO_G1993)retu
     const R=new Map();for(const [o,p] of v.w)R.set(o,p*(1-q));for(const [o,p] of S)R.set(o,(R.get(o)||0)+p*q/t);v.r=[...R].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,4);while(v.r.length<4)v.r.push([0,0]);const s=v.r.reduce((a,b)=>a+b[1],0);for(const e of v.r)e[1]/=s;}
   for(const v of A)if(v.r)for(const i of v.n){I.setXYZW(i,v.r[0][0],v.r[1][0],v.r[2][0],v.r[3][0]);W.setXYZW(i,v.r[0][1],v.r[1][1],v.r[2][1],v.r[3][1]);n++;}
   (I.data||I).needsUpdate=true;(W.data||W).needsUpdate=true;return n;}
+/* [giro 2088 · PO-2315] GLI STRAPPI SCURI SUL RETRO DEL COLLETTO. Appena sotto il bordo la fodera sta a mezzo millimetro dalla stoffa di fuori (sui corpi leggeri proprio addosso): appena il collo si
+   muove, uno spicchio di fodera scura passa davanti. Una volta al caricamento i punti della fodera dietro la nuca (6 cm per lato, sfumando) vanno verso il collo finche' stanno 4 mm dietro la stoffa di fuori; il
+   suo bordo si stacca di un millimetro (la stoffa di fuori resta dov'e'). Rosso __CPM_NO_G2088 */
+function _fodera2088(g){if(typeof window!=='undefined'&&window.__CPM_NO_G2088)return 0;const Q=g.attributes.position,N=g.attributes.normal,I=g.index;if(!Q||!N||!I||g.userData.fodera2088)return 0;g.userData.fodera2088=1;const cz=-0.03,E=[],V=new Map(),fuori=new Set();
+  const dentro=i=>Q.getY(i)>1.455&&Math.hypot(Q.getX(i),Q.getZ(i)-cz)<0.125,rad=i=>{const x=Q.getX(i),z=Q.getZ(i)-cz;return (N.getX(i)*x+N.getZ(i)*z)/(Math.hypot(x,z)||1);};
+  for(let i=0;i<Q.count;i++){if(!dentro(i))continue;const x=Q.getX(i),y=Q.getY(i),z=Q.getZ(i),k=Math.round(x*2e4)+','+Math.round(y*2e4)+','+Math.round(z*2e4);let v=V.get(k);if(!v)V.set(k,v={x,y,z,n:[],f:0});v.n.push(i);if(rad(i)>0.05||N.getY(i)>0.75)v.f=1;}
+  for(let t=0;t<I.count;t+=3){const a=I.getX(t),b=I.getX(t+1),c=I.getX(t+2);if(!(dentro(a)||dentro(b)||dentro(c))||rad(a)+rad(b)+rad(c)+0.6*(N.getY(a)+N.getY(b)+N.getY(c))<0.6)continue;fuori.add(a).add(b).add(c);E.push([a,b,c].map(i=>[Q.getX(i),Q.getY(i),Q.getZ(i)]));}
+  let n=0;for(const v of V.values()){const p=v.z<-0.05?Math.min(1,(0.060-Math.abs(v.x))/0.016):0;if(!(p>0))continue;const r=Math.hypot(v.x,v.z-cz)||1,dx=v.x/r,dz=(v.z-cz)/r;if(v.f){for(const i of v.n)if(!fuori.has(i))Q.setXYZ(i,v.x-dx*0.0012*p,v.y-0.0005*p,v.z-dz*0.0012*p);continue;}const ox=v.x-dx*0.02,oz=v.z-dz*0.02;let s=9;
+    for(const [A,B,C] of E){const e=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],f=[C[0]-A[0],C[1]-A[1],C[2]-A[2]],px=-dz*f[1],py=dz*f[0]-dx*f[2],pz=dx*f[1],d=e[0]*px+e[1]*py+e[2]*pz;if(Math.abs(d)<1e-12)continue;const tx=ox-A[0],ty=v.y-A[1],tz=oz-A[2],u=(tx*px+ty*py+tz*pz)/d;if(u<-0.02||u>1.02)continue;
+      const qx=ty*e[2]-tz*e[1],qy=tz*e[0]-tx*e[2],qz=tx*e[1]-ty*e[0],w=(dx*qx+dz*qz)/d;if(w<-0.02||u+w>1.02)continue;const l=(f[0]*qx+f[1]*qy+f[2]*qz)/d;if(l>0.012&&l<s)s=l;}
+    const m=(0.024-s)*p;if(!(m>0))continue;for(const i of v.n)Q.setXYZ(i,v.x-dx*m,v.y,v.z-dz*m);n++;}
+  if(n)(Q.data||Q).needsUpdate=true;try{(window.__CPM_FODERA2088=window.__CPM_FODERA2088||[]).push([Q.count,V.size,E.length,n]);}catch(_eW){}return n;}
 function _sotto1740(scene){try{if(!scene||!_g1740())return 0;let tolti=0;const M={};scene.traverse(o=>{if(o.isSkinnedMesh&&o.geometry&&o.material&&!Array.isArray(o.material))(M[o.material.name]=M[o.material.name]||[]).push(o.geometry);});
   const S=(M.HyperShirt||[])[0];if(!S)return 0;const taglia=(g,f)=>{if(g.userData.sotto1740)return;const ix=_taglia1740(g,f);g.userData.sotto1740=1;if(!ix)return;tolti+=(g.index.count-ix.length)/3;g.setIndex(new THREE.BufferAttribute(ix,1));};
   /* il colletto: la quota piu' alta della maglia attorno al collo, per angolo */
   const NB=24,cz=-0.03,top=new Float32Array(NB).fill(-1),bi=(x,z)=>Math.min(NB-1,Math.floor((Math.atan2(x,z-cz)+Math.PI)/(2*Math.PI)*NB)),P=S.attributes.position;
   for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i);if(Math.hypot(x,z-cz)>0.13)continue;const k=bi(x,z);if(P.getY(i)>top[k])top[k]=P.getY(i);}
-  /* prima dell'uscita qui sotto: sul livello piu' leggero la maglia non ha un vertice di colletto per ogni spicchio e il resto si ferma li' */for(const g of M.HyperShirt){_pesi1993(g);_orlo1793(g);tolti+=_spalla1799(g);}_vita1793(S,M.HyperShorts);
+  /* prima dell'uscita qui sotto: sul livello piu' leggero la maglia non ha un vertice di colletto per ogni spicchio e il resto si ferma li' */for(const g of M.HyperShirt){_pesi1993(g);_orlo1793(g);tolti+=_spalla1799(g);_fodera2088(g);}_vita1793(S,M.HyperShorts);
   /* [giro 2023 · PO-2250] sui livelli 1 e 2 (tutti tranne l'eroe) il colletto ha meno vertici che spicchi: qui si usciva, e collo, polsi, cuciture e fodera restavano come nel modello. Lo spicchio vuoto si
      legge lungo gli spigoli della maglia. Rosso __CPM_NO_G2023 */
   if(top.some(v=>v<1.3)&&S.index&&!(typeof window!=='undefined'&&window.__CPM_NO_G2023)){const I=S.index,t2=new Float32Array(NB).fill(-1);for(let t=0;t<I.count;t+=3)for(let k=0;k<3;k++){const a=I.getX(t+k),b=I.getX(t+(k+1)%3);if(P.getY(a)<1.3||P.getY(b)<1.3)continue;

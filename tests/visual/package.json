@@ -1844,6 +1844,7 @@
     "scarpino-2025": "node scarpino-2025.mjs",
     "ciglia-2024": "node ciglia-2024.mjs",
     "nuca-2087": "node nuca-2087.mjs",
+    "colletto-2088": "node colletto-2088.mjs && CPM_ROSSO=1 node colletto-2088.mjs",
     "collo-verso-2023": "node collo-verso-2023.mjs",
     "polsino-2022": "node polsino-2022.mjs",
     "collo-luce-1994": "node collo-luce-1994.mjs",
