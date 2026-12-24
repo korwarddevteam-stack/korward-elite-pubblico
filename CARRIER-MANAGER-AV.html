@@ -21821,6 +21821,17 @@ const CHIAVI582={
     {u:0.20,o:{upperarm_r:{R:165,F:-14},lowerarm_r:{R:14},upperarm_l:{F:22},neck_01:{R:8},head:{U:-12}}},
     {u:0.72,o:{upperarm_r:{R:162,F:-12},lowerarm_r:{R:18},upperarm_l:{F:20},neck_01:{R:8},head:{U:-10}}},
     {u:1.00}]};
+/* [giro 1696 PO-1923 — Antonio 24/12 «mi raccomando alla naturalezza dei gesti, in particolare delle braccia...sembrano sempre un po'
+   storte»] MISURATO sul corpo in campo (clip + _braccia1693 + postura, banco): nel contrasto in piedi (contrasto582, anche le scelte «di
+   spalla/spallata» del giro 1599 e «Contrasto…» del 1690) le braccia salivano ORIZZONTALI (82-86 gradi dal busto) col gomito della posa di
+   riposo, cioe' quasi tese: un aeroplano. Un difensore che chiude allarga le braccia per l'equilibrio a meta' altezza, coi gomiti piegati.
+   Qui le chiavi del contrasto: braccia a 56-61 gradi, gomiti piegati a 56-66 e un poco in avanti. Rosso __CPM_NO_G1696 (chiavi di prima). */
+(function _ritocca1696(){if(typeof window!=='undefined'&&window.__CPM_NO_G1696)return;const C=CHIAVI582.contrasto;
+  const put=(k,o)=>{for(const b in o)k.o[b]=Object.assign({},o[b]);};
+  put(C[1],{upperarm_l:{F:18},upperarm_r:{F:-16},lowerarm_l:{R:12},lowerarm_r:{R:12}});
+  put(C[2],{upperarm_l:{F:40,R:12},upperarm_r:{F:-38,R:12},lowerarm_l:{R:34},lowerarm_r:{R:34}});
+  put(C[3],{upperarm_l:{F:36,R:10},upperarm_r:{F:-34,R:10},lowerarm_l:{R:30},lowerarm_r:{R:30}});
+  put(C[4],{upperarm_l:{F:12},upperarm_r:{F:-10},lowerarm_l:{R:10},lowerarm_r:{R:10}});})();
 /* base ferma: la prima posa della clip di riposo tenuta per D secondi (due chiavi per traccia) */
 function _fermo582(idle,D){if(!idle)return null;const tr=[];idle.tracks.forEach(t=>{const n=t.getValueSize();const v=Array.from(t.values.slice(0,n));const T=t.constructor;tr.push(new T(t.name,[0,D],v.concat(v)));});const c=new THREE.AnimationClip(idle.name+'~fermo582',D,tr);return c;}
 /* base in corsa: la clip ripetuta n volte (l'ultima chiave di un giro coincide con la prima del successivo: si salta) */
