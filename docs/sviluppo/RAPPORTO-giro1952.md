@@ -47,3 +47,13 @@ Rosso (`CPM_ROSSO1952=1`): 980 copie, 759 fallite, 5,7 s, 61 nodi pesanti → bo
 - compilazione in conclusione (effetto a punti dei giri 1700-1706): precompilarla prima del fischio, d'accordo con «Rendere il gioco più rapido»;
 - i due blocchi da 300-550 ms in conclusione senza JS del gioco;
 - renderOrder in partita (idea del giro 1898 fuori dal campo; attenzione al prato a -0,5 del giro 1744 e alle trasparenze).
+
+## budget-1631 rosso su main 7.999.685 (verifica chiesta dal coordinatore, 24/12 ~12:15)
+Girato da solo, senza altro in parallelo, con lo stesso guardiano e lo stesso banco, cambiando solo il file del gioco:
+- **685 (0a232d41)**: giorno e notte nei tetti; **pioggia 9 sfori**, JS mediano per fotogramma 186-417 ms (tetti 53-82). Non è il carico
+  della macchina: è un peggioramento vero, e solo con la pioggia.
+- **672 (1651900c, base dei tetti)**: pioggia nei tetti (gi14 56,2 ms · gi50 34,3 ms).
+- Profilo di 685 in pioggia: il tempo va in `toDataURL` + `toJSON` + `copy`, cioè le copie dei corpi di questo giro (maglie e ossa dei
+  giri 1693 e 1875, arrivati dopo la 672). Con la pioggia le copie si moltiplicano.
+- **685 + 1952 (8119a387)**: 6 scene su 6 nei tetti; JS mediano giorno 22,8-41,7 · notte 23,2-38,4 · pioggia 27,9-40,2 ms.
+Le soglie non sono state toccate.
