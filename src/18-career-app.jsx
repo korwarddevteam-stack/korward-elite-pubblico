@@ -3592,9 +3592,11 @@ const getThisWeekMatchday=()=>{
     const _pz=piazzaVoice(p.club),_pzN=_pz.tif.charAt(0).toUpperCase()+_pz.tif.slice(1);
     if(cv)out.push(cv.score>=60?{who:_pzN,e:"❤️‍🔥",t:`Il tuo coro parte anche quando non tocchi palla: sei uno di loro, adesso. ${_pz.det[Math.abs(hashStr(((p.club&&p.club.id)||"")+"|pz1"))%_pz.det.length]}.`}
       :cv.contest?{who:_pzN,e:"📢",t:`Mugugni dopo il digiuno — ma lo striscione è chiaro: «Un gol e torniamo a cantare». ${_pz.det[Math.abs(hashStr(((p.club&&p.club.id)||"")+"|pz2"))%_pz.det.length]}.`}
+      :(cv.score>=32&&!(typeof window!=="undefined"&&window.__CPM_NO_G1915))?{who:_pzN,e:"🔥",t:`Il tuo nome è già nei cori: sei il loro beniamino, e ${_pz.luo} aspettano solo la stagione che ti faccia uno di loro.`}/* [giro 1915 · PO-2142] da «Beniamino della curva» (scheda Club, curvaView 32-59) la voce diceva «Ti osservano ancora», la frase di «Uno di passaggio»: MISURATO su un idolo campione del mondo (Argentina, AT Manzanares, S.5, punteggio 58). Rosso __CPM_NO_G1915 */
       :{who:_pzN,e:"🧣",t:`Ti osservano ancora: i cori si conquistano coi fatti, e ${_pz.luo} il giudizio è già cominciato.`});
     if(p.hasAgent&&p.agentPlan&&p.agentPlan.season===sn){const up=(p.value||10)>=((p.agentPlan.target)||0);
       out.push(up?{who:"Il procuratore",e:"📈",t:"Messaggio alle 7:40: «Il piano corre. Non firmare NIENTE senza chiamarmi»."}
+        :((p.value||10)<(p.agentPlan.base||0)-0.5&&!(typeof window!=="undefined"&&window.__CPM_NO_G1915))?{who:"Il procuratore",e:"📉",t:"«La valutazione è scesa dall'inizio della stagione», dice asciutto. «Servono numeri da copertina per riprenderla»."}/* [giro 1915] valore sotto la partenza del piano (87,5 → 80,9): «ferma» era falso */
         :{who:"Il procuratore",e:"📉",t:"«La valutazione è ferma», dice asciutto. «Serve un mese da copertina, non da comparsa»."});}
     if(out.length<=2)return out;
     const k=(Math.abs(hashStr((p.name||"H")+"|vox|"+sn+"|"+wk))>>>0)%out.length;
@@ -8221,7 +8223,7 @@ const getThisWeekMatchday=()=>{
             if(_wkE287<=37){
               _keptComp7.push({matchday:995,week:_wkE287,opponentId:_oppE287.id,opponentName:_oppE287.n,isHome:(Math.abs(hashStr((newClub.id||"x")+"r16"+(p.season||1)))>>>3)%2===0,played:false,result:null,type:"euro",competition:_euTier287,euroPhase:"r16",cupRoundName:"Ottavi di Finale",opponentData:_oppE287});
               _updEuro7={active:true,competition:_euTier287,phase:"r16",groupOpponents:[],pts:0,groupResults:[],qualified:true,champion:false,eliminated:false,koResults:[],koRound:0};
-              _compLog7.push(`🌍 ${_sigE287}: il club ha superato il girone — entri agli Ottavi (Settimana ${_wkE287})`);
+              _compLog7.push((typeof window!=="undefined"&&window.__CPM_NO_G1874)?`🌍 ${_sigE287}: il club ha superato il girone — entri agli Ottavi (Settimana ${_wkE287})`:`🌍 ${_sigE287}: il girone è già cominciato senza di te: col club nuovo entri direttamente agli Ottavi (Settimana ${_wkE287})`);/* [giro 1874 · PO-2101] il club nuovo il girone non l'ha giocato (si entra dagli Ottavi per regola, giro 287): «ha superato il girone» era falso. Rosso __CPM_NO_G1874 */
             }
           }
         }
