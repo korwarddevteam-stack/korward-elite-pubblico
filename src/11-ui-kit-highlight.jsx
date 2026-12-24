@@ -1381,7 +1381,7 @@ function bordo1679(scene,seed){
   const mat=new THREE.MeshLambertMaterial({map:tx,side:THREE.DoubleSide});/* stessa forma del materiale dell'usura del prato: e' lo stesso programma grafico, zero in piu' */
   let h=Math.abs(hashStr("bordo1679_"+(seed||'')))>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};
   const Y=new THREE.Vector3(0,1,0),a=new THREE.Vector3(),b=new THREE.Vector3(),d=new THREE.Vector3(),q=new THREE.Quaternion(),M=new THREE.Matrix4(),S=new THREE.Vector3(),v=new THREE.Vector3(),N3=new THREE.Matrix3();
-  const SF=new THREE.SphereGeometry(1,7,5),SP=new THREE.SphereGeometry(1,4,3),BX=new THREE.BoxGeometry(1,1,1);
+  const SF=new THREE.SphereGeometry(1,6,4),SP=new THREE.SphereGeometry(1,4,2),BX=new THREE.BoxGeometry(1,1,1);
   const lato=(sx,gente)=>{
     const P=[],N=[],U=[],I=[];const F=new THREE.Matrix4(),T=new THREE.Matrix4();
     const put=(g,m,c)=>{T.multiplyMatrices(F,m);N3.getNormalMatrix(T);const b0=P.length/3,p=g.attributes.position,n=g.attributes.normal,ix=g.index.array;
@@ -1389,7 +1389,7 @@ function bordo1679(scene,seed){
       for(let i=0;i<ix.length;i++)I.push(ix[i]+b0);};
     const palla=(x,y,z,rx,ry,rz,c)=>put(Math.max(rx,ry)<0.07?SP:SF,M.compose(a.set(x,y,z),q.identity(),S.set(rx,ry,rz)),c);
     const cassa=(x,y,z,w,al,p,c,rx)=>put(BX,M.compose(a.set(x,y,z),q.setFromAxisAngle(b.set(1,0,0),rx||0),S.set(w,al,p)),c);
-    const osso=(p0,p1,r0,r1,c,sz)=>{a.fromArray(p0);b.fromArray(p1);d.subVectors(b,a);const l=d.length();q.setFromUnitVectors(Y,d.normalize());const g=new THREE.CylinderGeometry(r1,r0,l,r0>0.12?8:r0>0.03?5:3,1,r0!==0.0661);put(g,M.compose(a.add(b).multiplyScalar(0.5),q,S.set(1,1,sz||1)),c);g.dispose();};
+    const osso=(p0,p1,r0,r1,c,sz)=>{a.fromArray(p0);b.fromArray(p1);d.subVectors(b,a);const l=d.length();q.setFromUnitVectors(Y,d.normalize());const g=new THREE.CylinderGeometry(r1,r0,l,r0>0.12?7:r0>0.03?4:3,1,r0!==0.0661);put(g,M.compose(a.add(b).multiplyScalar(0.5),q,S.set(1,1,sz||1)),c);g.dispose();};
     const testa=(y,z,pe,ca,cap)=>{osso([0,y-0.17,z-0.03],[0,y-0.05,z-0.01],0.05,0.048,pe);palla(0,y,z,0.083,0.113,0.098,pe);
       palla(0,y+0.028,z-0.02,0.090,0.105,0.098,cap?cap:ca);if(cap)cassa(0,y+0.058,z+0.105,0.13,0.014,0.10,cap,0.12);
       for(const s2 of [-1,1])palla(s2*0.084,y-0.012,z-0.004,0.016,0.028,0.018,pe);};
@@ -1431,6 +1431,72 @@ function bordo1679(scene,seed){
     tri+=lato(sx,G);for(const e of G)tutti.push([e.t,+(sx*e.x).toFixed(2),+e.z.toFixed(2)]);}
   SF.dispose();SP.dispose();BX.dispose();
   try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_X1679={tri,tutti};}catch(_e){}
+}
+/* [giro 2107 · PO-2334 e giro 2108 · PO-2335 — rossi __CPM_NO_G2107 e __CPM_NO_G2108] LE PANCHINE. Da vicino erano quattro scatole lisce: un pavimento
+   viola, una striscia azzurra sospesa (la seduta), una parete e un tetto piatto; e il primo panchinaro sedeva fuori dalla panca (posti da bx-7,5 a
+   bx+6,5, panca larga 11,5). Ora: 22 sedili sagomati nel colore della squadra, uno ogni 0,7 u (i panchinari cadono sul centro di un sedile), pensilina
+   curva su costole, base e bordo nel colore della squadra. Il 2108 aggiunge il contorno: area tecnica tratteggiata, frigo, borracce, borse, palloni.
+   Due mesh per lato (corpo + vetri) al posto di quattro; tinte in una tavolozza come `bordo1679` e vetri col materiale della vecchia pensilina:
+   nessun programma grafico in piu'. Le quote che contano per i corpi restano: seduta a y 0,77 e z -38. */
+function _g2107(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2107);}
+function panchina2107(scene,bx,kit){
+  const lato=bx<0?'casa':'ospiti',W=8.3,YO=0.68,ZO=-38;/* origine della mesh = centro della seduta, dove i guardiani la cercano */
+  const K=new THREE.Color(kit),sc=K.clone().multiplyScalar(0.62),lum=0.3*K.r+0.59*K.g+0.11*K.b;
+  const TAV=[0x23272f,0x3a3f49,K.getHex(),sc.getHex(),0xf2f3f4,0xf0762b,0x2f7fd0,lum>0.6?0x20242c:0xf2f3f4];
+  const px=new Uint8Array(8*4);TAV.forEach((c,i)=>{px[i*4]=c>>16;px[i*4+1]=(c>>8)&255;px[i*4+2]=c&255;px[i*4+3]=255;});
+  const tx=new THREE.DataTexture(px,8,1,THREE.RGBAFormat);tx.magFilter=tx.minFilter=THREE.NearestFilter;tx.encoding=THREE.sRGBEncoding;tx.needsUpdate=true;
+  const mk=()=>({P:[],N:[],U:[],I:[]}),A=mk(),V=mk();
+  const e1=new THREE.Vector3(),e2=new THREE.Vector3(),n=new THREE.Vector3(),m=new THREE.Vector3();
+  /* faccia convessa: p = punti, dentro = un punto interno al solido (la normale guarda dall'altra parte) */
+  const faccia=(B,p,dentro,c)=>{e1.fromArray(p[1]).sub(m.fromArray(p[0]));e2.fromArray(p[2]).sub(m);n.crossVectors(e1,e2).normalize();
+    const g=(p[0][0]-dentro[0])*n.x+(p[0][1]-dentro[1])*n.y+(p[0][2]-dentro[2])*n.z,inv=g<0;if(inv)n.negate();const b=B.P.length/3;
+    for(const q of p){B.P.push(q[0],q[1]-YO,q[2]-ZO);B.N.push(n.x,n.y,n.z);B.U.push((c+0.5)/8,0.5);}
+    for(let i=1;i<p.length-1;i++)inv?B.I.push(b,b+i+1,b+i):B.I.push(b,b+i,b+i+1);};
+  /* profilo (z,y) convesso tirato lungo x; `via` = lati che nessuno puo' vedere ('T' = le due teste): non si disegnano */
+  const tira=(pr,x0,x1,c,cT,via)=>{const L=pr.length;let cz=0,cy=0;pr.forEach(q=>{cz+=q[0]/L;cy+=q[1]/L;});const d=[(x0+x1)/2,cy,cz];
+    for(let i=0;i<L;i++){if(via&&via.includes(i))continue;const a=pr[i],b=pr[(i+1)%L];faccia(A,[[x0,a[1],a[0]],[x1,a[1],a[0]],[x1,b[1],b[0]],[x0,b[1],b[0]]],d,c);}
+    if(!(via&&via.includes('T')))for(const x of [x0,x1])faccia(A,pr.map(q=>[x,q[1],q[0]]),d,cT==null?c:cT);};
+  const cassa=(x,y,z,w,h,p,c,via)=>tira([[z-p/2,y-h/2],[z+p/2,y-h/2],[z+p/2,y+h/2],[z-p/2,y+h/2]],x-w/2,x+w/2,c,null,via);/* lati: 0 sotto, 1 davanti, 2 sopra, 3 dietro */
+  const tondo=(x,y0,y1,z,r0,r1,c,k,tappo)=>{for(let i=0;i<k;i++){const a=i/k*6.2832,b=(i+1)/k*6.2832,q=(t,r,y)=>[x+Math.cos(t)*r,y,z+Math.sin(t)*r];
+    faccia(A,[q(a,r0,y0),q(b,r0,y0),q(b,r1,y1),q(a,r1,y1)],[x,(y0+y1)/2,z],c);if(tappo)faccia(A,[q(a,r1,y1),q(b,r1,y1),[x,y1,z]],[x,y0,z],c);}};
+  /* pedana e base */
+  cassa(bx,0.02,-37.87,2*W,0.06,1.95,1);cassa(bx,0.045,-36.93,2*W,0.09,0.08,4);
+  cassa(bx,0.42,-38.80,2*W,0.84,0.07,3);cassa(bx,0.87,-38.79,2*W,0.06,0.10,0);
+  /* sedili: scocca con lo schienale reclinato, cuscino, poggiatesta col filo chiaro */
+  for(let k=0;k<22;k++){const x=bx-7.5+k*0.7,a=x-0.29,b=x+0.29;
+    tira([[-38.34,0.60],[-37.82,0.63],[-37.76,0.71],[-37.80,0.77],[-38.30,0.75]],a,b,2,3,[0,4]);
+    tira([[-38.42,0.62],[-38.31,0.64],[-38.38,1.25],[-38.46,1.30],[-38.53,1.22]],a,b,2,3,[0]);
+    tira([[-38.47,1.32],[-38.38,1.29],[-38.42,1.56],[-38.47,1.60],[-38.54,1.55]],a+0.07,b-0.07,2,3,[0]);
+    cassa(x,1.275,-38.405,0.40,0.035,0.05,7,[0,2,3,'T']);if(k%2===0)cassa(x+0.35*(k<21),0.34,-38.16,0.07,0.54,0.24,0,[0,2,3]);}
+  cassa(bx,0.60,-38.10,2*W-0.6,0.06,0.10,0);
+  /* pensilina curva: costole, correnti, bordo anteriore nel colore della squadra */
+  const C=[[-38.80,0.86],[-38.80,1.70],[-38.66,2.20],[-38.34,2.56],[-37.86,2.76],[-37.05,2.86]],NC=8;
+  const cost=(x,w)=>{for(let i=0;i<C.length-1;i++){const [z0,y0]=C[i],[z1,y1]=C[i+1],l=Math.hypot(z1-z0,y1-y0),nz=-(y1-y0)/l*0.05,ny=(z1-z0)/l*0.05;
+    tira([[z0-nz,y0-ny],[z1-nz,y1-ny],[z1+nz,y1+ny],[z0+nz,y0+ny]],x-w/2,x+w/2,0,null,[1,3]);}};
+  for(let k=0;k<=NC;k++)cost(bx-W+0.04+k*(2*W-0.08)/NC,k%NC?0.06:0.11);
+  cassa(bx,2.56,-38.32,2*W,0.05,0.05,0);cassa(bx,2.87,-37.03,2*W+0.1,0.17,0.10,2);cassa(bx,2.77,-37.02,2*W+0.1,0.035,0.11,7);
+  for(const s of [-1,1]){const x=bx+s*(W-0.04);tira([[-37.42,0.05],[-37.34,0.05],[-37.05,2.80],[-37.13,2.80]],x-0.05,x+0.05,0);cassa(x,0.45,-38.08,0.05,0.80,1.40,3);}
+  /* vetri: un nastro lungo la curva e le due fiancate, visti da entrambe le parti */
+  const vetro=(p)=>{const c=p.reduce((t,q)=>[t[0]+q[0]/p.length,t[1]+q[1]/p.length,t[2]+q[2]/p.length],[0,0,0]);faccia(V,p,[bx,1.4,-37.6],0);faccia(V,p.slice().reverse(),[2*c[0]-bx,2*c[1]-1.4,2*c[2]+37.6],0);};
+  for(let i=0;i<C.length-1;i++)vetro([[bx-W,C[i][1],C[i][0]],[bx+W,C[i][1],C[i][0]],[bx+W,C[i+1][1],C[i+1][0]],[bx-W,C[i+1][1],C[i+1][0]]]);
+  for(const s of [-1,1])vetro([[-37.40,0.86],...[...C]].map(q=>[bx+s*(W-0.04),q[1],q[0]]).concat([[bx+s*(W-0.04),2.80,-37.13]]));
+  /* [giro 2108] contorno */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2108)){
+    const LX=8.9,ZF=-34.45;for(let x=-LX+0.2;x<LX;x+=0.62)cassa(bx+x+0.05,0.012,ZF,0.34,0.024,0.09,4,[0,1,3,'T']);
+    for(const s of [-1,1])for(let z=ZF-0.35;z>-36.9;z-=0.62)cassa(bx+s*LX,0.012,z,0.09,0.024,0.34,4,[0,1,3,'T']);
+    const v=bx<0?1:-1,fx=bx+v*7.55;/* verso il tunnel */
+    cassa(fx,0.27,-37.35,0.62,0.44,0.42,6);cassa(fx,0.52,-37.35,0.66,0.08,0.46,4);cassa(fx,0.33,-37.13,0.30,0.12,0.02,4);
+    for(const o of [-5.4,1.6]){const x=bx+o;cassa(x,0.12,-37.05,0.52,0.05,0.30,0);for(let i=0;i<2;i++)for(let j=0;j<4;j++){const X=x-0.19+j*0.127,Z=-37.12+i*0.14;tondo(X,0.10,0.30,Z,0.042,0.040,4,5);tondo(X,0.30,0.36,Z,0.034,0.016,5,4,1);}
+      cassa(x-0.27,0.20,-37.05,0.02,0.20,0.30,0);cassa(x+0.27,0.20,-37.05,0.02,0.20,0.30,0);}
+    for(const o of [-3.2,4.9]){const x=bx+o;tira([[-37.38,0.05],[-37.02,0.05],[-36.99,0.22],[-37.10,0.36],[-37.30,0.36],[-37.41,0.22]],x-0.36,x+0.36,3,0);cassa(x,0.375,-37.20,0.24,0.03,0.05,4);cassa(x-0.18,0.21,-36.99,0.04,0.30,0.03,4);cassa(x+0.18,0.21,-36.99,0.04,0.30,0.03,4);}
+  }
+  const chiudi=(B,mat,nome,ost)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(B.N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(B.U,2));g.setIndex(B.I);g.computeBoundingSphere();
+    const o=new THREE.Mesh(g,mat);o.name=nome;o.position.set(bx,YO,ZO);o.userData.ost245=ost+':'+lato;scene.add(o);return o;};
+  /* i vertici sono in x assoluta: si riportano all'origine della mesh */
+  for(const B of [A,V])for(let i=0;i<B.P.length;i+=3)B.P[i]-=bx;
+  chiudi(A,new THREE.MeshLambertMaterial({map:tx,side:THREE.DoubleSide}),'panchina2107','panchina-seduta');/* niente ombra propria: la mappa delle ombre qui e' rada e la disegnava a scacchi */
+  chiudi(V,new THREE.MeshLambertMaterial({color:0x667788,transparent:true,opacity:0.30}),'panchina2107-vetri','panchina-pensilina');
+  try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST)(window.__CPM_X2107=window.__CPM_X2107||{})[lato]={tri:(A.I.length+V.I.length)/3,sedili:22,contorno:!window.__CPM_NO_G2108};}catch(_e){}
 }
 /* la rete: un filo per maglia con i livelli piccoli disegnati a mano, cosi' da lontano il filo resta un filo invece di sciogliersi in una velatura */
 function rete1679(){

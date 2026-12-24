@@ -6439,6 +6439,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     const benchFigs=[];
     const _mkBench=(bx,kitCol)=>{
       const dZ=-38.5;// tribuna (nord, z negativo)
+      if(_g2107())panchina2107(scene,bx,kitCol);else{/* [giro 2107] la struttura vera sta in src/11; sotto, le scatole di prima per il rosso */
       // Pavimento dugout (leggermente sotto livello campo)
       const flM=new THREE.MeshLambertMaterial({color:0x1e1e28});
       const dFloor=new THREE.Mesh(new THREE.BoxGeometry(13,0.28,2.6),flM);dFloor.position.set(bx,-0.14,dZ);scene.add(dFloor);
@@ -6449,6 +6450,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       const dRoof=new THREE.Mesh(new THREE.BoxGeometry(13.5,0.22,2.9),rfM);dRoof.position.set(bx,3.0,dZ);dRoof.userData.ost245='panchina-pensilina:'+(bx<0?'casa':'ospiti');scene.add(dRoof);
       // Seduta panchina
       const bSeat=new THREE.Mesh(new THREE.BoxGeometry(11.5,0.18,0.5),new THREE.MeshLambertMaterial({color:0x2a3a4a}));bSeat.position.set(bx,0.68,dZ+0.5);bSeat.userData.ost245='panchina-seduta:'+(bx<0?'casa':'ospiti');scene.add(bSeat);
+      }
       // 6 giocatori seduti
       for(let i=0;i<6;i++){const f=mkFig(kitCol,1.2);f.position.set(bx-7.5+i*2.8,0.72,dZ+0.4);f._home=(bx<0);scene.add(f);benchFigs.push(f);}// 5.45.2: tag lato
       // Coach in piedi sul bordo campo
