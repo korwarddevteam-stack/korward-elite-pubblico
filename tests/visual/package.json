@@ -12,6 +12,7 @@
     "passi-rasoterra-1568": "node passi-rasoterra-1568.mjs",
     "incollati-1569": "node incollati-1569.mjs",
     "retropassaggio-1720": "node retropassaggio-1720.mjs",
+    "pallone-piede-1721": "node pallone-piede-1721.mjs",
     "mento-1107": "node mento-1107.mjs",
     "bimbo-1109": "node bimbo-1109.mjs && ! CPM_ROSSO=1 node bimbo-1109.mjs && ! CPM_ROSSO=L node bimbo-1109.mjs",
     "bimbo-1108": "node bimbo-1108.mjs && CPM_ROSSO=1 node bimbo-1108.mjs && CPM_ROSSO=T node bimbo-1108.mjs",
