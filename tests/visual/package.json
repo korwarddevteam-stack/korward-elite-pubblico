@@ -1546,6 +1546,7 @@
     "scritte-1742": "node scritte-1742.mjs && FL=__CPM_NO_G1742 node scritte-1742.mjs",
     "stoffa-1741": "node stoffa-1741.mjs && FL=__CPM_NO_G1741 node stoffa-1741.mjs",
     "arbitro-1790": "node arbitro-1790.mjs && FL=__CPM_NO_G1790 node arbitro-1790.mjs",
+    "scarpe-1791": "node scarpe-1791.mjs && FL=__CPM_NO_G1791 node scarpe-1791.mjs",
     "lod-testa-1749": "node lod-testa-1749.mjs && CPM_ROSSO=1 node lod-testa-1749.mjs",
     "pelle-1740": "node pelle-1740.mjs && FL=__CPM_NO_G1740 node pelle-1740.mjs",
     "orlo-1586": "node orlo-1586.mjs && FL=__CPM_NO_G1586 node orlo-1586.mjs",
