@@ -32,6 +32,11 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 24/12 | 7.999.679 giri 1767, 1798, 1803, 1815-1820, 1825-1830: rincorsa nei rigori, capelli, camera dopo giocata sbagliata, scambio di maglia e firma, racconti di carriera (colletto-1817: il braccio rosso non separa dopo 1795) | sul ramo, gate completo in corso |
+| 24/12 | 7.999.678 giri 1686-1687, 1692, 1718-1719, 1722, 1782-1789, 1795-1797, 1802, 1810-1813: portiere e respinta, piedi a terra, autografi, racconti di carriera, collo, occhi e pallone di gara, camere dopo cross, premiazione (richiede i modelli asset fd71b9f) | sul ramo, gate completo in corso |
+| 24/12 | 7.999.677 giri 1691, 1766, 1775-1779, 1791-1794, 1800-1801: ombra del pallone, camere (punizioni compagno, interventi, assist), revisione scene fuori campo, scarpini, guanti, orli maglie | sul ramo, gate completo in corso |
+| 24/12 | 7.999.676 giri 1597-1599, 1628-1629, 1634-1635, 1675, 1684-1685, 1690, 1708-1709, 1716-1717, 1720-1721, 1749, 1758-1765, 1770-1774, 1790: contrasti in piedi, portiere in guardia, gol subito (camera e rete), punizioni (barriera, portiere), legno e rete, maglie senza buchi, scene fuori campo, arbitro | sul ramo, gate completo in corso |
+| 24/12 | 7.999.675 correzione urgente: volti a mosaico e senza capelli fuori partita causati dal giro 1746 nella 7.999.674 (la testa era riconosciuta dal numero di vertici, ora dal nome del file); guardiano lod-testa-1749 | gate completo verde sulla punta d9be39ea; lod-testa-1749 verde e rosso, mappa-unica, test:logic |
 | 24/12 | 7.999.674 giri 1596, 1569, 1683, 1707, 1714-1715, 1746-1748 | gate completo verde su 15015804 |
 | 24/12 | 7.999.673 giri 1568, 1626-1627, 1680-1682 (mani del portiere), 1705-1706 (luce, pioggia), 1713, 1744-1745 (piedi, scarpini), 1755-1757 (parata, alberi, gala) | gate completo verde su cf6770ed |
 | 24/12 | 7.999.672 giri 1595, 1566-1567, 1623-1625, 1700-1704 (highlights dell'eroe), 1711, 1736-1738 (tifo), 1742-1743 (maglie, pallone), 1752-1754 (spogliatoio, infermeria, ufficio) | gate completo verde su 29eba4cc |

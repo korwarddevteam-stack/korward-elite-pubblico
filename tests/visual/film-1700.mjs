@@ -56,6 +56,29 @@ if (E.CPM_CEL || E.CPM_HEAT) await page.evaluate(([id, h]) => { /* esultanza e p
   if (h != null) { const g = window.goalContext; window.goalContext = c => { const r = g(c); return r && r.tier !== 'OWN_GOAL' ? { ...r, heat: h } : r; }; }
   if (id) { const o = window.pickCelebration; window.pickCelebration = (c, opt) => (window.CELEBRATIONS || []).find(y => y.id === id) || o(c, opt); } }, [E.CPM_CEL || null, E.CPM_HEAT == null ? null : +E.CPM_HEAT]);
 if (E.CPM_ARRAY) await page.evaluate(k => { for (const q of k.split(',')) window[q] = []; }, E.CPM_ARRAY); /* registro per fotogramma del gioco, salvato in array.json */
+const regArray = async () => { if (E.CPM_ARRAY) fs.writeFileSync(OUT + '/array.json', JSON.stringify(await page.evaluate(k => k.includes(',') ? Object.fromEntries(k.split(',').map(q => [q, window[q]])) : window[k], E.CPM_ARRAY))); };
+/* [giro 1708] SCENE FORZATE a passo fisso: CPM_GI=44,45 (piu' scene sulla stessa partita), CPM_FALLO=chiave d'errore dell'azione da giocare (goal_against) o CPM_AZ=indice.
+   Per ogni fotogramma dell'esito salva la camera disegnata (__CPM_G96) piu' la nostra porta sul quadro in scene.json; foto ogni CPM_OGNI fotogrammi (0 = nessuna). */
+if (E.CPM_GI) {
+  await page.evaluate(() => { window.__CPM_AUTOPLAY(false); window.__CPM_FORCE_INTRO = 1; window.__FILM.on(); });
+  const fuori = {}, SEC = +(E.CPM_SEC || 5);
+  for (const gi of E.CPM_GI.split(',').map(Number)) {
+    const k = E.CPM_AZ != null ? +E.CPM_AZ : await page.evaluate(([g, f]) => window.__CPM_SITS[g].actions.findIndex(a => !f || a.fail === f), [gi, E.CPM_FALLO || '']).catch(() => -1);
+    if (k < 0) continue;
+    await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi);
+    let visto = false, att0 = 0; for (let i = 0; i < 400; i++) { const ph = await page.evaluate(d => window.__FILM.passo(d, true).then(() => window.__CPM_PHASE()), DT); if (ph === 'hl_intro') visto = true; if (ph === 'hl_choose' && (visto || i > 60) && ++att0 > 45) break; }
+    if (E.CPM_ESITO) await page.evaluate(e => { window.__CPM_FORCE_OUTCOME = e; }, E.CPM_ESITO);
+    await page.evaluate(z => window.__CPM_RESOLVE(z), k);
+    const fr = [];
+    for (let i = 0; i < SEC * 1000 / DT; i++) { const foto = OGNI > 0 && i % OGNI === 0;
+      const q = await page.evaluate(async ([d, s]) => { await window.__FILM.passo(d, s); const g = window.__CPM_G96 ? window.__CPM_G96() : null; return g && { ph: window.__CPM_PHASE(), b: g.b, bw: g.bw, hf: g.hf, hh: g.hh, hw: g.hw, c: g.c, fov: g.fov, arc: g.arc, op: window.__CPM_G1708 ? window.__CPM_G1708() : null, rete: (window.__CPM_G1701W || []).splice(0).pop() || null }; }, [DT, !foto]);
+      if (q) fr.push(q); if (!q || q.ph !== 'hl_result') { if (i > 30) break; }
+      if (foto) await page.screenshot({ path: OUT + `/gi${gi}-${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 85, animations: 'allow' }); }
+    fuori[gi] = fr; console.log('gi' + gi, 'azione', k, 'fotogrammi', fr.length, 's', ((Date.now() - T00) / 1000) | 0);
+  }
+  await regArray();
+  fs.writeFileSync(OUT + '/scene.json', JSON.stringify(fuori)); await b.close(); srv.close(); process.exit(0);
+}
 let n = 0, hl = 0, prev = ''; const idx = [], t0 = Date.now(), MAX = +(E.CPM_MAXF || 900), leggi = (E.CPM_LEGGI || '').split(',').filter(Boolean);
 await page.evaluate(() => window.__FILM.on());
 while (Date.now() - t0 < +(E.CPM_TETTO || 500000)) {
@@ -69,6 +92,6 @@ while (Date.now() - t0 < +(E.CPM_TETTO || 500000)) {
     if (++n > MAX) break; }
   else await page.evaluate(d => window.__FILM.passo(d, true), inHl ? DT : 100);
 }
-if (E.CPM_ARRAY) fs.writeFileSync(OUT + '/array.json', JSON.stringify(await page.evaluate(k => k.includes(',') ? Object.fromEntries(k.split(',').map(q => [q, window[q]])) : window[k], E.CPM_ARRAY)));
+await regArray();
 fs.writeFileSync(OUT + '/indice.json', JSON.stringify(idx)); console.log('highlight', hl, 'fotogrammi', n, 'salvati', idx.length, 's', ((Date.now() - t0) / 1000) | 0);
 seg('filmato'); await b.close(); srv.close(); seg('chiuso');

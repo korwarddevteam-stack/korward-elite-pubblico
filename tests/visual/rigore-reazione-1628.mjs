@@ -33,7 +33,7 @@ async function braccio(rosso) {
       const x = await pg.evaluate(pun => {
         const W = (pun ? window.__CPM_PUN926 : window.__CPM_G1628) || [], w = W[W.length - 1]; const v = !!document.querySelector('[data-cpm="visione204"]');
         if (!w) return { v, w: null };
-        const p = pun ? { u: w.u, arr: 1.1 + w.fd, b: w.ball } : { u: w.u, arr: 0.85 + (w.e === 'saved' ? 0.45 : 0.5), b: [w.x, w.y, w.z] };
+        const p = pun ? { u: w.u, arr: 1.1 + w.fd, b: w.ball } : { u: w.u, arr: 0.85 + 0.5/* [giro 1685] anche sulla parata il pallone arriva a fine volo, alle mani (prima a 0,45) */, b: [w.x, w.y, w.z] };
         let gk = null; const gesti = [];
         for (const a of window.__CPM_AV1029()) { if (!a || !a.proc) continue; if (a._gName === 'cielo577' || a._gName === 'testa577') gesti.push(a._gName);
           if (!a._isGk || a.proc.position.x < 40) continue; const m = [];

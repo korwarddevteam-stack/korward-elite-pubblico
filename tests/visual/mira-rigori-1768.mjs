@@ -21,7 +21,7 @@ async function scene(rosso) {
   const out = [];
   for (const c of CASI) {
     for (let k = 0; k < 8; k++) { try { await pg.clock.pauseAt(new Date(await pg.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch (e) { if (k === 7) throw e; } }
-    await pg.evaluate(q => { window.__CPM_G1628 = []; window.__CPM_VIS204_FORCE(q[0], false, q[1], !!q[2]); }, c);
+    await pg.evaluate(q => { window.__CPM_G1628 = []; window.__CPM_VIS204_FORCE(q[0], q[1], !!q[2]); }, c);
     const S = [];
     for (let i = 0; i < 90; i++) {
       await pg.clock.runFor(50);

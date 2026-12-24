@@ -20,7 +20,7 @@ async function scena(SC) {
   if (SC === 'coppa') await page.evaluate(() => window.__CPM_FORCE_CEREMONY({ kind: 'cup', name: 'COPPA NAZIONALE' })); else await page.evaluate(n => window.__CPM_FORCE_SIT(n, true), 30);
   await page.waitForFunction(() => { const A = window.__CPM_AV1029 && window.__CPM_AV1029(); return !!A && A.filter(a => a && a.root && a.root.visible).length >= 15 && !!window.__RR; }, null, { timeout: 150000 }).catch(() => {});
   await sleep(6000);
-  const r = await page.evaluate(() => {
+  const giro = () => page.evaluate(() => {
     const T = THREE, rr = window.__RR, sc = window.__SC, W = rr.domElement.width, H = rr.domElement.height; window.__CPM_FROZEN = true;
     const vis = x => { for (let y = x; y; y = y.parent) if (!y.visible) return false; return true; }, out = [];
     const sposta = { value: 0 }, mk = (c, st) => { const m = new T.MeshBasicMaterial({ color: c, skinning: true, side: T.DoubleSide, fog: false }); if (st) m.onBeforeCompile = s => { s.uniforms.sp = sposta; s.vertexShader = 'uniform float sp;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nmvPosition.z+=sp;gl_Position=projectionMatrix*mvPosition;'); }; return m; };
@@ -31,12 +31,15 @@ async function scena(SC) {
       const sw = []; let maglia = false; a.root.traverse(m => { if (!m.isMesh || !vis(m) || Array.isArray(m.material) || !m.material) return; const n = m.material.name || '', st = n === 'HyperShirt' || n === 'HyperShorts'; if (n === 'HyperShirt') maglia = true; sw.push([m, m.material, m.layers.mask]); m.material = st ? stoffa : pelle; m.layers.enable(7); });
       const p = a.root.getWorldPosition(new T.Vector3()), fw = new T.Vector3(0, 0, 1).applyQuaternion(a.root.getWorldQuaternion(new T.Quaternion())); fw.y = 0; fw.normalize(); let toppe = 0, area = 0;
       if (maglia) for (const ang of [0, 90, 180, 270]) { const f = fw.clone().applyAxisAngle(new T.Vector3(0, 1, 0), ang * Math.PI / 180), cam = new T.PerspectiveCamera(48, W / H, .05, 60); cam.position.copy(p).addScaledVector(f, 1.7); cam.position.y += 1.25; cam.lookAt(p.x, p.y + 1.05, p.z); cam.layers.set(7); cam.updateMatrixWorld();
-        sposta.value = 0; const A = leggi(cam); sposta.value = .03; const B = leggi(cam);
+        sposta.value = 0; const A = leggi(cam); sposta.value = .03; const B = leggi(cam); const t0 = toppe;
         const k = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) { const r = A[4 * i], g = A[4 * i + 1], bl = A[4 * i + 2]; k[i] = g > 200 && r < 60 ? 1 : r > 200 && g < 60 ? 2 : g > 60 || r > 60 ? 3 : 0; if (k[i] === 1) area++; }
         const alto = (1 - new T.Vector3(p.x, p.y + 1.38, p.z).project(cam).y) / 2 * H, lato = .22 / (1.7 * Math.tan(24 * Math.PI / 180)) * H / 2, su = []; const st = []; for (let i0 = 0; i0 < W * H; i0++) { if (k[i0] !== 2) continue; let n = 0, giu = 0, fuori = false, sy = 0, sx = 0, tocca = false; st.push(i0); k[i0] = 4; while (st.length) { const i = st.pop(), x = i % W, y = (i / W) | 0; n++; sy += y; sx += x; if (B[4 * i + 1] > 200 && B[4 * i] < 60) giu++; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) { fuori = true; continue; } const j = Y * W + X; if (k[j] === 1) tocca = true; if (k[j] === 0) fuori = true; else if (k[j] === 2) { k[j] = 4; st.push(j); } } } if (!fuori && giu >= n * .8) toppe += n; else if (tocca && sy / n < alto && Math.abs(sx / n - W / 2) < lato && ang % 180 === 0) su.push(n); }
-        /* sopra le spalle c'e' solo la testa: ogni altro pezzo di pelle staccato e' una punta (22 cm dal collo: una mano alzata sta piu' in la') */ su.sort((x, y) => y - x).slice(1).forEach(n => { toppe += n; }); }
+        /* sopra le spalle c'e' solo la testa: ogni altro pezzo di pelle staccato e' una punta (22 cm dal collo: una mano alzata sta piu' in la'; un pezzo oltre l'1,5% della stoffa e' una mano davanti alla maglia, visto in foto al giro 1749) */ su.sort((x, y) => y - x).slice(1).forEach(n => { if (n < area * .015) toppe += n; }); if (toppe - t0 > 300) { sposta.value = 0; leggi(cam); (window.__FT = window.__FT || []).push([a.proc._num + '-' + ang + '-' + (toppe - t0) + '-' + su.length, rr.domElement.toDataURL('image/jpeg')]); } }
       sw.forEach(([m, mt, l]) => { m.material = mt; m.layers.mask = l; }); if (area) out.push({ num: a.proc._num, eroe: !!a._isHero, gk: !!a._isGk, q: toppe / area, px: toppe }); }
     sc.background = fondo; sc.fog = fogo; rr.outputEncoding = te; rr.toneMapping = tm; return out; });
+  /* due istanti, per ogni corpo il minore: una mano che passa davanti alla maglia non e' una toppa (vista sull'eroe della premiazione, 0,2-0,3% in una corsa su due), la pelle che buca resta li' */
+  const r = await giro(); await new Promise(k => setTimeout(k, 2500)); const r2 = await giro(); for (const x of r) { const y = r2.find(y => y.num === x.num && y.eroe === x.eroe && y.gk === x.gk); if (y && y.q < x.q) Object.assign(x, y); }
+  if (process.env.FOTO) { const fs = await import('fs'); for (const [k, u] of await page.evaluate(() => window.__FT || [])) fs.writeFileSync(`${process.env.FOTO}-${SC}-${k}.jpg`, Buffer.from(u.split(',')[1], 'base64')); }
   await page.close(); return r.map(x => ({ ...x, SC }));
 }
 let res; try { res = (await Promise.all(['coppa', 'gi30'].map(scena))).flat(); } finally { await b.close(); srv.close(); }

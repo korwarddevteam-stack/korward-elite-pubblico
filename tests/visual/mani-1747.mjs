@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* [giro 1747 · PO-1974 «migliora tutti i dettagli 3D»] GUARDIANO: LE DITA DEI COMPAGNI (telefono 384x758, scena gi30 in lettura, corpi accesi).
    Per ogni braccio dei corpi in scena: scheggia = lato piu' lungo medio (pesato per area) dei triangoli dalle nocche in giu' (|x| > 0,60): un dito fatto di pochi triangoli lunghi non si piega. Misurato 40 (corpo medio) contro 66 (leggero di prima): verde <= 45 mm su tutti
-   giunta = distanza massima fra il bordo del polso vecchio e la mano nuova. Verde <= 4 mm.  peso = triangoli del braccio leggero. Verde <= 700
+   giunta = distanza massima fra il bordo del polso vecchio e la mano nuova. Verde <= 4 mm.  peso = triangoli del braccio leggero. Verde <= 720 (dal giro 1749 il corpo medio e' piu' magro sopra e uguale nella mano)
    Rosso FL=__CPM_NO_G1747. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -24,13 +24,13 @@ const r = await page.evaluate(() => { const T = window.THREE, viva = o => { for 
     const g = m.geometry, P = g.attributes.position, I = g.index, V = i => new T.Vector3(P.getX(i), P.getY(i), P.getZ(i)), M = g.userData.mani1747; let area = 0, lung = 0; const nuova = [], bordo = new Set();
     for (let t = 0; t < I.count; t += 3) { const q = [I.getX(t), I.getX(t + 1), I.getX(t + 2)]; if (q.reduce((s, i) => s + Math.abs(P.getX(i)), 0) / 3 > .60) { const v = q.map(V), ar = new T.Triangle(...v).getArea(), l = Math.max(v[0].distanceTo(v[1]), v[1].distanceTo(v[2]), v[2].distanceTo(v[0])); area += ar; lung += ar * l; } if (M) { if (q[0] >= M.mano) nuova.push(new T.Triangle(...q.map(V))); else for (const i of q) if (Math.abs(Math.abs(P.getX(i)) - .525) < 1e-4) bordo.add(i); } }
     let giunta = 0; const c = new T.Vector3(); for (const i of bordo) { const p = V(i); let d = 9; for (const t of nuova) { t.closestPointToPoint(p, c); d = Math.min(d, c.distanceTo(p)); } giunta = Math.max(giunta, d); }
-    F[g.uuid] = { tri: I.count / 3, scheggia: +(1000 * lung / area).toFixed(1), bordo: bordo.size, giunta: +(giunta * 1000).toFixed(1), leggero: I.count / 3 < 700 }; });
+    F[g.uuid] = { tri: I.count / 3, scheggia: +(1000 * lung / area).toFixed(1), bordo: bordo.size, giunta: +(giunta * 1000).toFixed(1), leggero: !!M }; });
   return Object.values(F); });
 if (E.FOTO) await page.screenshot({ path: E.FOTO });
 await b.close(); srv.close();
 console.log(JSON.stringify(r)); const L = r.filter(x => x.leggero);
-if (L.length < 2 || (!ROSSO && L.some(x => x.bordo < 8))) { console.log('❌ NON GIUDICATO: nessun corpo leggero in scena'); process.exit(1); }
-const md = Math.max(...r.map(x => x.scheggia)), mg = Math.max(...L.map(x => x.giunta));
+if ((!ROSSO && L.length < 2) || r.length < 4 || (!ROSSO && L.some(x => x.bordo < 8))) { console.log('❌ NON GIUDICATO: nessun corpo leggero in scena'); process.exit(1); }
+const md = Math.max(...r.map(x => x.scheggia)), mg = Math.max(0, ...L.map(x => x.giunta));
 console.log(`dita, lato medio ${md} mm · giunta ${mg} mm · braccio leggero ${Math.max(...L.map(x => x.tri))} triangoli`);
-const ok = ROSSO ? md > 60 : md <= 45 && mg <= 4;
+const ok = ROSSO ? md > 50 /* misurato 57 sul corpo rifatto al giro 1749 */ : md <= 45 && mg <= 4 && Math.max(...L.map(x => x.tri)) <= 720;
 console.log(ROSSO ? (ok ? '✅ ROSSO come atteso' : '❌ il rosso non riproduce') : (ok ? '✅ PASS mani-1747' : '❌ FAIL mani-1747')); process.exit(ok ? 0 : 1);

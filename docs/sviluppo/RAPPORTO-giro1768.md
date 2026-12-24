@@ -16,3 +16,6 @@ Tiro centrale parato: presa al petto del giro 1410, pallone in mano (presa 1022)
 
 **Guardiano.** `npm run mira-rigori-1768`, rosso `__CPM_NO_G1768`.
 **Non coperto.** Il ripiego 2D della serie mostra ancora tre punti fissi.
+
+**Unione con main (24/12).** Le parate di lato usano la presa con le mani del giro 1685, con la mira del 1768. Il tiro centrale resta la presa in piedi:
+nel volo le mani vanno incontro al pallone (0,27 u al contatto, prima 0,47). Firma del gancio come su main: `__CPM_VIS204_FORCE(esito, lato, alto, eroe)`.
