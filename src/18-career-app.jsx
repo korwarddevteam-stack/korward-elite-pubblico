@@ -591,6 +591,51 @@ function RiepilogoCorsa1243({fn,titolo,clubCol}){const r=fn.rec1243||{};const sq
 const _on1248=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1248);
 const _t1248=()=>_on1248()?{minHeight:44,padding:"10px 14px"}:{};
 const _u1248=()=>_on1248()?{minHeight:44,border:"1px solid "+TH.cardBorder,borderRadius:RAD.md,color:TH.muted,fontSize:FS.small,fontWeight:FW.semibold,fontFamily:"inherit"}:{};
+/* [giro 1939 · PO-2166, scelta di Antonio 24/12 14:14 «Barra Gioca fissa in basso»] con «Da decidere» aperto, a 360x640 col testo
+   grande, il tasto principale della Home (Gioca / Vivi la settimana, data-cpm="avanza23") finiva sotto la piega. L'ordine della Home
+   resta quello: quando nessun tasto principale e' a vista sopra la barra di navigazione, sopra le strisce compare una barra sottile con
+   lo stesso comando (stesso handler, stessa etichetta); sparisce appena il tasto torna sullo schermo. Solo col telefono (con la barra
+   laterale non serve), mai sopra una finestra aperta e mai sopra il fondo di una scelta aperta. Testimone window.__CPM_B1939, rosso __CPM_NO_G1939. */
+function BarraGioca1939({cs,onGo}){
+  const [vis,setVis]=useState(false);
+  const ref=useRef(null),altaRef=useRef(0);
+  useEffect(()=>{
+    if(typeof window==="undefined"||window.__CPM_NO_G1939)return;
+    let raf=0;
+    const calc=()=>{raf=0;try{
+      const nav=document.querySelector(".cpm-nav-bar");
+      if(!nav){setVis(false);return;}
+      const H=window.innerHeight||0,nr=nav.getBoundingClientRect();
+      if(nr.height>H*0.6){setVis(false);window.__CPM_B1939={vis:false,perche:"laterale"};return;}
+      const mia=ref.current?ref.current.getBoundingClientRect().height:0;
+      const sot=nav.querySelector(".cpm-nav-strisce")||nav.querySelector(".cpm-nav-tabs");
+      const cima=sot?sot.getBoundingClientRect().top:nr.top+(mia||0);/* la cima di cio' che sta sotto la barra: la barra stessa non conta come spazio libero */
+      const tt=[...document.querySelectorAll('.cpm-scroll [data-cpm="avanza23"]')];
+      const avista=tt.some(b=>{const r=b.getBoundingClientRect();return r.height>0&&r.top>=0&&r.bottom<=cima+1;});/* a vista = tutto il tasto sopra le strisce: un tasto tagliato lo copre la barra intera */
+      /* una scelta aperta di «Da decidere» viene prima: la barra non ne copre il fondo (giro 1253: la scelta aperta sta tutta a schermo) */
+      if(mia>0)altaRef.current=mia;/* l'altezza vera, ricordata: col testo grande la barra e' piu' alta di 58 e una stima corta la farebbe comparire e sparire */
+      const ap=document.querySelector("[data-dec1253-corpo]"),ar=ap&&ap.getBoundingClientRect(),alta=Math.max(altaRef.current,58)+4;
+      const copre=!!(ar&&ar.height>0&&ar.bottom>cima-alta&&ar.top<cima);
+      const v=tt.length>0&&!avista&&!copre&&!(typeof modaleAperto256==="function"&&modaleAperto256());
+      setVis(v);window.__CPM_B1939={vis:v,tasti:tt.length,avista,copre};
+    }catch(_e){}};
+    const pianifica=()=>{if(!raf)raf=requestAnimationFrame(calc);};
+    const sc=document.querySelector(".cpm-scroll");
+    if(sc)sc.addEventListener("scroll",pianifica,{passive:true});
+    window.addEventListener("resize",pianifica);
+    const iv=setInterval(pianifica,400);
+    pianifica();
+    return()=>{if(sc)sc.removeEventListener("scroll",pianifica);window.removeEventListener("resize",pianifica);clearInterval(iv);if(raf)cancelAnimationFrame(raf);};
+  },[]);
+  if(!vis||!cs)return null;
+  return(<div ref={ref} data-cpm="barra1939" style={{padding:"6px 10px",background:TINTE.bg,borderTop:"1px solid "+TH.cardBorder}}>
+    <style>{'.cpm-root:has([data-cpm="barra1939"]) .cpm-scroll{padding-bottom:calc(192px + env(safe-area-inset-bottom,0px))!important;}'}</style>
+    <button data-cpm="gioca1939" onClick={cs.disabled?undefined:onGo} disabled={cs.disabled} className={cs.disabled?"":"cpm-press"}
+      style={{width:"100%",minHeight:44,borderRadius:RAD.md,border:"none",background:cs.disabled?TH.track:TINTE.testo,color:cs.disabled?TH.faint:TINTE.bg,cursor:cs.disabled?"not-allowed":"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"4px 12px",fontFamily:"inherit"}}>
+      <span data-tronca263="" title={String(cs.label||"")} style={{...fsTV(FS.body,FW.black),letterSpacing:"0.05em",textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%"}}>{cs.label}</span>
+    </button>
+  </div>);
+}
 function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLang,onNewGamePlusCB,onExitToMenu}){
   React.useEffect(()=>{try{if(typeof prepara233==='function')prepara233('partita');}catch(_e){}},[]);/* [giro 233 PO-453] entrando nella carriera (non all'apertura del menu) si chiedono i corpi della partita, con la pillola d'avanzamento: arrivano prima della prima scena 3D */
   const L=LOCALE[lang]||LOCALE.IT;
@@ -3780,7 +3825,7 @@ const getThisWeekMatchday=()=>{
     const _tmAny=_pick7(t=>!_gk7(t))||tms[(sn*7+wk)%tms.length];// sostegno umano
     const ix=tms.indexOf(_tmAny),tm=_tmAny;if(!tm)return null;
     const ixA=tms.indexOf(_tmAtt||tm),tmA=_tmAtt||tm;
-    if(a3>=2&&_ks.indexOf("cena")<0)return{k:"cena",ix:ixA,tm:tmA,e:"🎁",t:`${tmA.name} ti deve una cena`,d:`${a3} assist tuoi nelle ultime gare: in area lo cerchi sempre, e lui lo sa. «Con te alle spalle è un altro calcio», ti dice a fine allenamento.`,db:4,chem:2,mor:2};
+    if(a3>=2&&_ks.indexOf("cena")<0)return{k:"cena",ix:ixA,tm:tmA,e:"🎁",t:`${tmA.name} ti deve una cena`,d:((typeof window!=="undefined"&&window.__CPM_NO_G2059)?0:(sn+wk))%3===1?`${a3} assist tuoi nelle ultime gare. «Stasera offro io: con te alle spalle segno di più», ti dice ridendo nello spogliatoio.`:((typeof window!=="undefined"&&window.__CPM_NO_G2059)?0:(sn+wk))%3===2?`${a3} assist tuoi nelle ultime gare. «Continua a guardarmi così e la cena te la pago tutte le settimane», scherza a fine allenamento.`:`${a3} assist tuoi nelle ultime gare: in area lo cerchi sempre, e lui lo sa. «Con te alle spalle è un altro calcio», ti dice a fine allenamento.`,/* [giro 2059 · PO-2286] tre forme dello stesso momento (3 volte identico in 3 stagioni), dalla settimana; rosso __CPM_NO_G2059 */db:4,chem:2,mor:2};
     if(l3.length>=3&&g3===0&&(p.matches||0)>=5&&_ks.indexOf("sostegno")<0)return{k:"sostegno",ix,tm,e:"🤝",t:`${tm.name} ti prende da parte`,d:`Il momento è secco e negli occhi dei compagni lo leggi. «Ci sono passato anch'io — resta nel gioco, il gol arriva», ti dice ${tm.name} negli spogliatoi.`,db:3,chem:1,mor:3};
     if(w3>=2&&g3>=2&&_ks.indexOf("asse")<0&&_g659()&&(tmA.bond||40)<50)return{k:"asse",ix:ixA,tm:tmA,e:"🔥",t:`L'intesa con ${tmA.name}`,d:`La squadra vola e con ${tmA.name} cominciate a cercarvi: in campo l'intesa sta nascendo, partita dopo partita.`,db:3,chem:2,mor:1};/* [giro 659 · PO-816] «a memoria» solo da Alleato (legame 50+), come lo dice il Club */
     if(w3>=2&&g3>=2&&_ks.indexOf("asse")<0)return{k:"asse",ix:ixA,tm:tmA,e:"🔥",t:`L'asse con ${tmA.name}`,d:`La squadra vola e in campo vi trovate a memoria: con ${tmA.name} è nato un asse che gli avversari hanno iniziato a temere.`,db:3,chem:2,mor:1};
@@ -5080,9 +5125,13 @@ const getThisWeekMatchday=()=>{
       // — ARCO «LA PIAZZA DUBITA» (dalla TUA forma reale) —
       if(lh.length>=6&&wk>=8){
         const last3=lh.slice(-3),g3=last3.reduce((s,m)=>s+(m.goals||0),0);
-        if(g3===0&&!seen[K("dub1")])return{key:K("dub1"),e:"🗞️",title:"La piazza mormora",body:"Tre partite senza gol. I giornali contano, la curva aspetta, qualcuno sussurra. È il momento che separa i giocatori dai bomber: la risposta esiste solo in area di rigore.",fx:{morale:-3}};
+        if(g3===0&&!seen[K("dub1")])return{key:K("dub1"),e:"🗞️",title:"La piazza mormora",body:[/* [giro 2060 · PO-2287] una forma per stagione (in 3 stagioni usciva identica ogni anno); stessi effetti; rosso __CPM_NO_G2060 */
+          "Tre partite senza gol. I giornali contano, la curva aspetta, qualcuno sussurra. È il momento che separa i giocatori dai bomber: la risposta esiste solo in area di rigore.",
+          "Terza partita di fila a secco. In edicola qualcuno parla già di crisi, al bar dello stadio si fanno i conti. Il modo per chiudere il discorso è uno solo: tornare a segnare.",
+          "Tre gare senza gol e la piazza comincia a mugugnare. I titoli si fanno più freddi, gli applausi più corti. Serve un gol, e lo sai meglio di tutti.",
+          "Tre partite, zero gol. Sui social spuntano le prime critiche, in conferenza arriva la domanda che non volevi. La risposta, come sempre, la dà il campo."][(typeof window!=="undefined"&&window.__CPM_NO_G2060)?0:((sn-1)%4)],fx:{morale:-3}};
         const lastG=lh[lh.length-1];
-        if(seen[K("dub1")]&&!seen[K("dub2")]&&lastG&&(lastG.goals||0)>0)return{key:K("dub2"),e:"💥",title:"La risposta del campo",body:`${(lastG.goals||0)>1?"Doppietta":"Gol"} ${artNaz1426(lastG.opponent||"l'avversario","contro")}: hai zittito tutti nel modo che conta. La curva ha cantato il tuo nome fino a notte. I momenti bui servono a questo.`,fx:{morale:6,popularity:5}};
+        if(seen[K("dub1")]&&!seen[K("dub2")]&&lastG&&(lastG.goals||0)>0)return{key:K("dub2"),e:"💥",title:"La risposta del campo",body:`${(lastG.goals||0)>1?"Doppietta":"Gol"} ${artNaz1426(lastG.opponent||"l'avversario","contro")}: ${[(typeof window!=="undefined"&&window.__CPM_NO_G2060)?0:((sn-1)%3)].map(i=>["hai zittito tutti nel modo che conta. La curva ha cantato il tuo nome fino a notte. I momenti bui servono a questo.","la risposta è arrivata dove doveva arrivare. I mugugni si sono spenti al fischio finale, la curva ti ha aspettato sotto il settore.","il digiuno è finito. Chi parlava di crisi oggi scrive di te in un altro modo, e in spogliatoio ti accolgono con un applauso."][i])[0]}`,fx:{morale:6,popularity:5}};
       }
       // — [7.26.0 ONDA 1 §S2 «LE PAROLE DI AGOSTO»] la promessa AMBIZIOSA della conferenza d'apertura ha un
       //   giudice e una scadenza: a W34-35, se i conti sono in ritardo, il capitolo della parola data —
@@ -6249,7 +6298,7 @@ const getThisWeekMatchday=()=>{
     if(player.injured){
       const type=player.injuryType||"stiramento";
       const wk=player.injuryWeeks||1;
-      const rehab=rehab1481(type,wk,player.originalInjuryWeeks||wk);/* [giro 1481 · PO-1710] il racconto dell'infortunio vero */
+      const rehab=rehab1481(type,wk,player.originalInjuryWeeks||wk,((player.season||1)*7+(player.week||1)*3));/* [giro 2058] la forma del passo dalla settimana *//* [giro 1481 · PO-1710] il racconto dell'infortunio vero */
       const ef=rehab.ef||{};
       setPlayer(p=>{
         const newStats={...p.stats};
@@ -6542,7 +6591,7 @@ const getThisWeekMatchday=()=>{
              in cui la fase finale arriva (dalla 24, dove si chiudono le qualificazioni). Rosso __CPM_NO_CAL35. */
           const _em35=player.euroMondiale;const _torneo35=!!(_em35&&_em35.active&&!_em35.done&&(_em35.phase!=="qualificazioni"||_natW>=24||(_g723()&&!!_em35.qualWeeks)/* [giro 723] nelle soste dell'anno di qualificazione la Nazionale gioca la qualificazione, non l'amichevole */))&&!(typeof window!=='undefined'&&window.__CPM_NO_CAL35);
           if(_natW<=37&&!_torneo35){
-            setPlayer(pp=>({...pp,calendar:[...(pp.calendar||[]),{matchday:1470+_natW/* [7.160.0 super-test · CAL-F1] era 970+W: per W20-29 il matchday cadeva in 990-999 = namespace di Coppa (990+round) ed euro KO (996+koRound) → le marcature per matchday cross-contaminavano (semifinale euro marcata dal risultato dell'amichevole, o non più giocabile via _committedMdRef). 1470+W (1475-1507) non collide con nessun range (lega 1-34, euro group 900-905, cup 990-994, euro KO 995-999). Save-safe: unico produttore, identità sempre per uguaglianza esatta dalla stessa voce */,week:_natW,opponentId:"nt-"+_callupOpp.toLowerCase().slice(0,3),opponentName:_callupOpp,isHome:true,played:false,result:null,type:"national",competition:_t440?`Qualificazioni ${_c440w.tipo} · giornata ${_t440.r} di 8`:"Amichevole Internazionale",...(_t440?{q440:_t440.r,s440:_c440w.sT}:{}),...(fin?{finestra:true,ctRole:_ruolo155,ctRel:_rel155?_rel155.v:null}:{})}],...(fin?{log:[`🌍 Sosta di settimana ${_natW}: il CT ti convoca (${_ruolo155}) per ${_t440?`la qualificazione ${_c440w.tipo==="Mondiale"?"al Mondiale":"all'Europeo"}`:"l'amichevole"} con ${_callupOpp}. ${_rel155?_rel155.label+".":""}`,...(pp.log||[])].slice(0,60)}:{})}));
+            setPlayer(pp=>({...pp,calendar:[...(pp.calendar||[]),{matchday:1470+_natW/* [7.160.0 super-test · CAL-F1] era 970+W: per W20-29 il matchday cadeva in 990-999 = namespace di Coppa (990+round) ed euro KO (996+koRound) → le marcature per matchday cross-contaminavano (semifinale euro marcata dal risultato dell'amichevole, o non più giocabile via _committedMdRef). 1470+W (1475-1507) non collide con nessun range (lega 1-34, euro group 900-905, cup 990-994, euro KO 995-999). Save-safe: unico produttore, identità sempre per uguaglianza esatta dalla stessa voce */,week:_natW,opponentId:"nt-"+_callupOpp.toLowerCase().slice(0,3),opponentName:_callupOpp,isHome:true,played:false,result:null,type:"national",competition:_t440?`Qualificazioni ${_c440w.tipo} · giornata ${_t440.r} di 8`:"Amichevole Internazionale",...(_t440?{q440:_t440.r,s440:_c440w.sT}:{}),...(fin?{finestra:true,ctRole:_ruolo155,ctRel:_rel155?_rel155.v:null}:{})}],...(fin?{log:[`🌍 Sosta di settimana ${_natW}: il CT ti convoca${_ruolo155?` (${_ruolo155})`:""} per ${_t440?`la qualificazione ${_c440w.tipo==="Mondiale"?"al Mondiale":"all'Europeo"}`:"l'amichevole"} ${(typeof window!=="undefined"&&window.__CPM_NO_G2005)?"con "+_callupOpp:artNaz1426(_callupOpp,"con")}. ${_rel155?_rel155.label+".":""}`,...(pp.log||[])].slice(0,60)}:{})}));
             setTimeout(()=>notify(fin?`🌍 Il CT ti convoca per la sosta: ${_t440?`qualificazione ${_c440w.tipo}, giornata ${_t440.r} di 8,`:"amichevole"} vs ${_callupOpp}, settimana ${_natW} — ${_ruolo155}.`:`🌍 Convocazione in Nazionale! Amichevole vs ${_callupOpp} — settimana ${_natW}.`,TH.accent),700);
           }
           else if(fin&&!(typeof window!=='undefined'&&window.__CPM_NO_C3D1)&&(_no1351()||!(_em35&&_em35.active&&!_em35.done&&_em35.phase==="qualificazioni"&&(_em35.qualWeeks||[]).indexOf(weekVal)>=0))/* [giro 1351] nella sosta della qualificazione la gara col CT la giochi (euroMondiale_qualif): «ti avrebbe convocato, ma» era falso */){/* [giro 94 D1] convocato ma senza una settimana dove giocare: lo si dice, mai il silenzio */
@@ -8869,8 +8918,8 @@ const getThisWeekMatchday=()=>{
               <Btn data-cpm="patto872-si" v="outline" fw onClick={()=>scegli("si")}>🧣 Vado sotto la curva</Btn>
               <Btn data-cpm="patto872-no" v="ghost" fw onClick={()=>scegli("no")}>Rientro negli spogliatoi</Btn>
             </>:<>
-              <Btn data-cpm="patto872-prometto" v="outline" fw onClick={()=>setPlayer(p=>({...p,patto872:{s:p.season||1,w:p.week||1,k:pr.k,cid:pr.cid,cn:p.club?.n||"",capo:pr.capo,dw:pr.dw,dopp:pr.dopp,dn:pr.dn,stato:"attivo"},log:[`🤝 Patto con la curva: hai dato la tua parola a ${pr.capo}.`,...(p.log||[])].slice(0,60)}))}>🤝 Prometto</Btn>
-              <Btn data-cpm="patto872-no" v="ghost" fw onClick={()=>setPlayer(p=>({...p,patto872:{s:p.season||1,w:p.week||1,k:pr.k,cid:pr.cid,cn:p.club?.n||"",capo:pr.capo,stato:"rifiutato"},log:[`🧣 Niente promesse a ${pr.capo}: la curva prende nota, senza rancore.`,...(p.log||[])].slice(0,60)}))}>Non prometto niente</Btn>
+              <Btn data-cpm="patto872-prometto" v="outline" fw onClick={()=>setPlayer(p=>({...p,patto872:{s:p.season||1,w:p.week||1,k:pr.k,cid:pr.cid,cn:p.club?.n||"",capo:pr.capo,dw:pr.dw,dopp:pr.dopp,dn:pr.dn,stato:"attivo"},log:[`🤝 Patto con la curva: hai dato la tua parola ${adA2005(pr.capo)}.`,...(p.log||[])].slice(0,60)}))}>🤝 Prometto</Btn>
+              <Btn data-cpm="patto872-no" v="ghost" fw onClick={()=>setPlayer(p=>({...p,patto872:{s:p.season||1,w:p.week||1,k:pr.k,cid:pr.cid,cn:p.club?.n||"",capo:pr.capo,stato:"rifiutato"},log:[`🧣 Niente promesse ${adA2005(pr.capo)}: la curva prende nota, senza rancore.`,...(p.log||[])].slice(0,60)}))}>Non prometto niente</Btn>
             </>}
           </div>
         </Card>);})())||null;
@@ -11467,7 +11516,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{fontSize:FS.small,color:TH.muted}}>Il tuo procuratore · rapporto {agentRapportTier(player.agent.rapport)}</div></div>
             </div>
             {_ci377Sel?(
-              <div style={{background:TH.surface2,borderRadius:RAD.md,padding:riquadro531(),fontSize:FS.body,color:TH.text,lineHeight:parole531()}}>«{AGENT_CHECKIN_REPLY[_ci377Sel]||"Ricevuto."}»</div>
+              <div style={{background:TH.surface2,borderRadius:RAD.md,padding:riquadro531(),fontSize:FS.body,color:TH.text,lineHeight:parole531()}}>«{agentReply2057(_ci377Sel,player,player.agent)||"Ricevuto."}»</div>
             ):(
               <div style={{background:TH.surface2,borderRadius:RAD.md,padding:riquadro531(),fontSize:FS.body,color:TH.text,lineHeight:parole531()}}>
                 <div style={{marginBottom:battuta531()}}>«{_ask377.apertura}»</div>
@@ -11489,7 +11538,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{fontSize:FS.small,color:TH.muted}}>Il tuo procuratore · rapporto {agentRapportTier(player.agent.rapport)}</div></div>
             </div>
             {_ci377Sel?(<>
-              <div style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,marginBottom:SP.md,fontSize:FS.body,color:TH.text,lineHeight:1.6}}>«{AGENT_CHECKIN_REPLY[_ci377Sel]||"Ricevuto."}»</div>
+              <div style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,marginBottom:SP.md,fontSize:FS.body,color:TH.text,lineHeight:1.6}}>«{agentReply2057(_ci377Sel,player,player.agent)||"Ricevuto."}»</div>
               <Btn v="primary" size="lg" fw onClick={_chiudi377}>Chiudi</Btn>
             </>):(<>
               <div style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,marginBottom:SP.md,fontSize:FS.body,color:TH.text,lineHeight:1.6}}>
@@ -16145,6 +16194,7 @@ const getThisWeekMatchday=()=>{
       {/* 5.50.8: DONAZIONE su TUTTI i tab — striscia persistente sopra la barra di navigazione (link esterno, nessuna ricompensa in-app) */}
       {/* [giro 1232 · PO-1459] col carattere di SISTEMA al 130% (non la scelta «testo grande» del gioco) a 360 px «☕ Sostieni il prog…»: le due voci vanno a capo sempre; a 100% entrano su una riga e nulla cambia. Rosso __CPM_NO_G1232 */}
       {/* [7.999.49 parte A] le due strisce (sostegno + idee) coprivano ~75 px sopra la navigazione: ora una riga sola, due voci affiancate. Rosso __CPM_NO_STRISCE49 */}
+      {tab==="dashboard"&&<BarraGioca1939 cs={getContinuaState()} onGo={()=>handleContinua()}/>}{/* [giro 1939 · PO-2166] tasto principale a vista anche con «Da decidere» lungo */}
       {!hideStrips&&!(typeof window!=="undefined"&&window.__CPM_NO_STRISCE49)&&(<div className="cpm-nav-strisce" style={{display:"flex",borderTop:"1px solid "+TH.cardBorder,background:TH.surface2}}>
         {donazioneVisibile260()&&<button onClick={openDonation} title="Sostieni lo sviluppo di Korward Elite" className="cpm-t40" style={{flex:"1 1 0",minWidth:0,padding:(_tocco292()||!window.__CPM_NO_G1160P)?(window.__CPM_NO_G1433?"13px 6px":"6px 6px"):"5px 6px",minHeight:window.__CPM_NO_G1433?undefined:40/* [giro 1433 · PO-1660] col testo grande «Sostieni il progetto» va su due righe e coi 13 px sopra e sotto la striscia saliva a 72 px (barre + schede 155 px su 640): ora margine 6 e altezza minima 40 (a schermo i 45 px di prima, a testo normale), la striscia resta dov'e' e col testo grande scende a ~55. Rosso __CPM_NO_G1433 */,border:"none",background:"transparent",color:TH.brandText,cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,whiteSpace:((_g234()&&testoGrande234())||_g1232s())?"normal":"nowrap",lineHeight:((_g234()&&testoGrande234())||_g1232s())?1.2:undefined}}><span ref={(el)=>adatta1575(el,12)} style={{display:"block",overflow:"hidden",textOverflow:"ellipsis"}}>☕ Sostieni il progetto</span></button>}{/* [giro 97 PO-299 D16] il taglio «…» passa allo span: sul bottone tagliava anche l'area di tocco allargata */}
         <button data-cpm="segnala1573" onClick={apriSegnala1573} title={_g1573()?"Segnala un problema o proponi un'idea":"Invia idee e feedback allo sviluppatore"} className="cpm-t40" style={{flex:"1 1 0",minWidth:0,padding:(_tocco292()||!window.__CPM_NO_G1160P)?(window.__CPM_NO_G1433?"13px 6px":"6px 6px"):"5px 6px",minHeight:window.__CPM_NO_G1433?undefined:40/* [giro 1433 · PO-1660] col testo grande «Sostieni il progetto» va su due righe e coi 13 px sopra e sotto la striscia saliva a 72 px (barre + schede 155 px su 640): ora margine 6 e altezza minima 40 (a schermo i 45 px di prima, a testo normale), la striscia resta dov'e' e col testo grande scende a ~55. Rosso __CPM_NO_G1433 */,border:"none",borderLeft:donazioneVisibile260()?"1px solid "+TH.cardBorder:"none"/* [giro 260] da solo nella riga (app), niente filo a sinistra · [giro 370] di nuovo in coppia anche nell'app: il filo torna; senza filo solo col rosso __CPM_NO_G370 */,background:"transparent",color:TH.text,cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,whiteSpace:((_g234()&&testoGrande234())||_g1232s())?"normal":"nowrap",lineHeight:((_g234()&&testoGrande234())||_g1232s())?1.2:undefined}}><span ref={(el)=>adatta1575(el,12)} style={{display:"block",overflow:"hidden",textOverflow:"ellipsis"}}>{_g1573()?"🛠️ Problemi e idee":"💡 Idee e feedback"}</span></button>

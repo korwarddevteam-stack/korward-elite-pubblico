@@ -1,10 +1,17 @@
 # Asset privati (15/12/2026): il repo pubblico non deve mai contenere modelli 3D di terzi (regola: tools/asset-privati.mjs).
 # Al push e sulle pull request: guardiano statico (nessun token). A mano: prova anche il recupero dal repo privato degli asset.
 name: Asset pubblici
+# [giro 1325, richiesta del coordinatore 24/12] Partiva a OGNI push di OGNI ramo (17 corse in coda con i trenini dei giri, 24/12 13:30): ora parte solo
+# quando cambiano i file che il guardiano guarda (modelli 3D e cartella assets, il guardiano stesso, .gitignore, questo file) e, per lo stesso ramo, un
+# push nuovo annulla la corsa vecchia (mai su main). Sulle pull request e a mano gira sempre.
 on:
   push:
+    paths: ['**.glb', '**.gltf', '**.fbx', '**.obj', '**.blend', '**.mtl', 'assets/**', 'tools/asset-privati.mjs', '.gitignore', '.github/workflows/asset-pubblici.yml', '.github/actions/asset-privati/**']
   pull_request:
   workflow_dispatch:
+concurrency:
+  group: asset-pubblici-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 permissions:
   contents: read
 jobs:

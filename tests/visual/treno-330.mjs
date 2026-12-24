@@ -144,7 +144,7 @@ console.log('\n== C. PO-626 b: treno completo solo se il trenino e\' piu\' lento
   ok(c5 === 'trenino', `trenino piu' lento del 5% (6000 contro 5700 s): ${c5} (atteso trenino)`);
   ok(c15 === 'completo', `trenino piu' lento del 15% (6000 contro 5200 s): ${c15} (atteso completo, anche col rosso)`);
   ok(c0 === 'trenino', `trenino lungo quanto la mappa: ${c0}`);
-  ok(T.MARGINE_330 === 0.10 && T.TETTI_328.trenino === 18, `margine dichiarato ${T.MARGINE_330}, tetti ripristinati ${T.TETTI_328.trenino}/${T.TETTI_328.grande}`);
+  ok(T.MARGINE_330 === 0.10 && T.TETTI_328.trenino === 17, `margine dichiarato ${T.MARGINE_330}, tetti ripristinati ${T.TETTI_328.trenino}/${T.TETTI_328.grande}`);
 }
 
 /* ------------------------------------------------ D. carriera di giorno, E. riga della macchina */

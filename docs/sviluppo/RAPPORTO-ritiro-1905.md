@@ -155,3 +155,36 @@ giro. Non girati: gate, partita-vera (partita non toccata: l'involucro restituis
 
 Restano: firma a 412×915 (altro cantiere); controllo «testi sopra i visi» coi rettangoli dei testi; spogliatoio e parata in orizzontale;
 gruppo dell'ospedale spostato di lato in orizzontale; lati neri del galà vincitore in orizzontale.
+
+## Giro 2037 (PO-2264): primo piano della firma senza viso tagliato
+
+Base: unione in locale di o36jtm (fd983302, mani/penna/dita/foto della firma) e tb6wqd (d2b4b924, ambienti: ombre, stemma, viaggi).
+Misura a quattro momenti (1,2 · 3,8 · 5,6 · 9,5 s, tempo virtuale fermo): **384×758 e 412×915 danno lo stesso quadro**, perché la tela della
+scena ha sempre la stessa forma (aspetto 0,833). La «testa fuori a 412» del giro 1914 era un confronto fra due momenti diversi.
+Il difetto vero, uguale su tutti i telefoni: nel **primo piano** (1,9-5,05 s) il bordo alto passava sul naso dell'eroe, con bocca e baffi
+dentro e occhi fuori.
+
+Correzione (`PRIMO2037`, src/16): la camera resta dov'era, lo sguardo scende da 0,80 a 0,71 m e va verso il foglio (z 0,27 → 0,20).
+Il bordo passa sotto il mento; si vedono spalla, braccio, mano, penna e foglio intero. Provini di sei inquadrature, scelta su foto a 2,6, 3,8
+e 4,6 s. Foto: `giri/ritiro-1905/firma-primo-piano-prima-dopo.jpg`.
+
+Guardiano `npm run firma-2037` (384 e 412, ogni fotogramma del primo piano: collo e cima della testa entrambi dentro o entrambi fuori):
+verde 0 su 59 e 0 su 54; rosso `__CPM_NO_G2037` 49 su 49 e 46 su 46. Verdi: penna-firma-1819, mani-firma-1882, dita-firma-1883,
+foto-firma-1820, firma-1754, firma-1617, firma-1019, firma-1029 (camera a 0,87 m dalla mano), piano-1899, revisione-1775, firma-1178,
+test:logic 81, orizzontale-1914.
+
+**Sala stampa, ufficio, viaggi in orizzontale (stesso giro, solo misura).** 384, 915×412, 1180×820, tempo fermo: ufficio, pullman, aereo,
+sorteggio e bordo campo in orizzontale riempiono lo schermo, nessuno tagliato (bordo campo a 384 tocca il bordo sinistro, come prima).
+La sala stampa è una striscia in alto per costruzione della schermata. La firma nel gioco vive dentro il suo involucro a forma fissa
+(0,833): in orizzontale non cambia. Nessuna correzione.
+
+## Giro 2038 / PO-2265 — testi e tasti sopra i visi (fuori campo e partita)
+
+Controllo nuovo `tests/visual/testi-visi-2038.mjs`: rettangoli veri delle righe di testo (Range.getClientRects) e dei tasti contro il riquadro del viso costruito sull'osso della testa (raggio = distanza collo-testa proiettata).
+
+- **Scene fuori campo** (20 scene × 5 misure: 360x640, 384x758, 412x915, tablet, orizzontale): nessun viso coperto.
+- **Partita, scelta degli highlight** (12 scene × 5 misure, corpi accesi): la scheda delle scelte copriva la testa dell'eroe in 6 scene su 12 a 360x640 (gi0, 14, 50, 79, 133, 138) e in gi79 anche a 384x758. Causa: lo scorrimento della finestra di proiezione (7.999.72/86/88, src/12) supponeva la scheda sotto ndc -0,30; misurata, l'orlo alto sta a ndc 0,0-0,05 a 384 e 0,17-0,34 a 360.
+- **Correzione** (src/12, blocco `_cur72`): ogni 12 fotogrammi della scelta si legge l'orlo vero di `[data-cpm=scelte]`; soglia +0,04 e bersaglio +0,14 sopra l'orlo (tetto 0,55, sotto il tabellone), tetto dello scorrimento al 50% solo quando lo chiede la scheda. Rosso `__CPM_NO_G2038`.
+- Misura: eroe coperto 0 su 12 (verde) contro 6 su 12 (rosso). A 384x758 l'aspetto cambia solo dove l'eroe stava sotto la scheda (gi79, gi14 al bordo). Foto `scheda-eroe-prima-dopo.jpg`.
+- Guardiano `npm run scheda-2038` (riga src/12 della mappa). Verdi: pannello-72, sotto-86, test:logic, mappa-unica. `apre-88` è rosso anche col mio rimedio spento (2 campioni contro 3-4, tutti al 2° campione con la camera ancora in viaggio, valori -571..-4930 px): preesistente, non mio. Non girati: hero-in-frame, framing-guard (lo scorrimento vale solo nella scelta).
+- In orizzontale alcune teste di AVVERSARI piccole stanno sotto i tasti (gi146, 161, 168): non toccato.
