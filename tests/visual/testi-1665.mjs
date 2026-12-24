@@ -35,7 +35,7 @@ const ROSSO_ATTESI = ['Questo week', 'lista transfer', 'Caps Naz.', 'Legacy scor
 /* frasi giuste che una regola prende per errore (dichiarate, con il perche') */
 const FALSI = [/la ritiro\.»/ /* «Firma adesso o la ritiro» = la ritiro, verbo */, /Tap-in!/ /* termine del calcio italiano */, /off-the-record/ /* idem del giornalismo */, /^Team building$/ /* idem */,
   /«Sing your heart out»/ /* i motti della curva inglese, citati come scritti sugli striscioni (PIAZZA, src/18) */,
-  /^🏆 BIG WIN$/ /* in correzione nel thread delle schermate (Antonio 23/12): la riga va tolta quando la sua correzione arriva qui */];
+];
 const redFlag = (src, n) => /__CPM_NO|_no\d+\(|_g\d+[a-zA-Z]*\(/.test(src.slice(n.start, n.end));
 /* un interruttore «_gNNN()» e' vero col codice nuovo (ramo vecchio = il secondo); __CPM_NO… e _noNNN() sono veri col rosso (ramo vecchio = il primo) */
 const positivo = (src, n) => { const t = src.slice(n.start, n.end); return /_g\d+[a-zA-Z]*\(/.test(t) && !/__CPM_NO|_no\d+\(/.test(t); };
