@@ -2191,7 +2191,8 @@ function _prep470(poi){const S=TESTE470;if(S.stato===2){poi();return;}S.attese.p
     .catch(e=>{S.stato=0;S.attese.length=0;try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}});}
 /* quale dei tre corpi e' questa testa: lo dice il nome del file (_segna470, al caricamento). Il numero dei vertici resta solo per i corpi non passati di li': dal giro 1746 le saldature lo cambiano, la testa
    non era piu' riconosciuta e la trama del volto finiva sulla geometria sbagliata (volti a mosaico e senza capelli nelle scene fuori partita). Guardiano lod-testa-1749 */
-function _lod470(g){return g?((g.userData&&g.userData.lod470)||TESTE470.LOD[g.attributes.position.count]):undefined;}
+/* col braccio rosso __CPM_NO_LOD1749 i due conteggi aggiunti dal giro 1749 non valgono: coi corpi rifatti la tabella bastava da sola e il rosso non si accendeva piu' */
+function _lod470(g){if(!g)return undefined;const n=g.attributes.position.count;if((n===1731||n===629)&&typeof window!=='undefined'&&window.__CPM_NO_LOD1749)return undefined;return (g.userData&&g.userData.lod470)||TESTE470.LOD[n];}
 function _geo470(lod,poi){const S=TESTE470,g=S.geo[lod];if(g&&g.isBufferGeometry){poi(g);return;}if(g&&g.q){g.q.push(poi);return;}S.geo[lod]={q:[poi]};
   _glb470(_base470()+'assets/teste470/testa-'+lod+'.glb').then(geo=>{const q=S.geo[lod].q;S.geo[lod]=geo;q.forEach(f=>{try{f(geo);}catch(_e){}});}).catch(()=>{delete S.geo[lod];});}
 /* zona dei capelli di una testa qualunque (0..1): sopra la linea anatomica dell'attaccatura (tabella di tools/teste-470.py, in figurine.json) */
