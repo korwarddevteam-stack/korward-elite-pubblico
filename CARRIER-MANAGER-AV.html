@@ -49842,6 +49842,14 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      si fermano senza far correre il tempo di scena: alla ripresa tutto riparte da dove era. Rosso __CPM_NO_G1944. */
   React.useEffect(()=>{if(typeof window==='undefined')return;window.__CPM_PAUSA1944=!window.__CPM_NO_G1944&&!!(paused&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase));},[paused,phase]);
   React.useEffect(()=>()=>{try{window.__CPM_PAUSA1944=false;}catch(_e){}},[]);
+  /* [giro 1945 · PO-2172 «batteria e calore»] APP IN SECONDO PIANO = PARTITA IN PAUSA. Prima, con l'app nascosta (telefono in tasca,
+     un messaggio, un'altra app) il browser ferma il disegno ma non i timer: il cronometro della partita (un minuto ogni 1,7 s, sotto il
+     tetto di un timer al secondo delle pagine nascoste) e la scelta a tempo dell'highlight continuavano, e al ritorno la partita era
+     andata avanti da sola. Ora, se l'app si nasconde durante il gioco o un highlight, la partita va in pausa: al ritorno c'e' il velo
+     PAUSA e si riprende con un tocco. Rosso __CPM_NO_G1945. */
+  React.useEffect(()=>{if(typeof document==='undefined')return;
+    const f=()=>{try{if(window.__CPM_NO_G1945||document.visibilityState!=="hidden")return;if(["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phaseRef.current)){setPaused(true);window.__CPM_P1945=(window.__CPM_P1945|0)+1;}}catch(_e){}};
+    document.addEventListener("visibilitychange",f);return()=>{try{document.removeEventListener("visibilitychange",f);}catch(_e){}};},[]);
   const _blocca417=e=>{if(!pausa417Ref.current)return;const t=e.target;if(t&&t.closest&&t.closest('[data-pausa417ok]'))return;e.preventDefault();e.stopPropagation();};
   React.useLayoutEffect(()=>{const r=radice417Ref.current;if(!r)return;
     if(_pausa417){r.querySelectorAll('button').forEach(b=>{if(b.closest('[data-pausa417ok]')||b.hasAttribute('data-spento417'))return;b.setAttribute('data-spento417',b.getAttribute('aria-disabled')||'');b.setAttribute('aria-disabled','true');});}
