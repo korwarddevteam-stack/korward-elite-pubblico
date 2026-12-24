@@ -17,3 +17,8 @@ Richiesta del PO, 24/12: «spingi tanto sulla grafica soprattutto!».
 **Aperto.** `panchina-293` e' rosso per 0,001 (piedi dal suolo 0,151 su 0,15) e per gli fps del banco (2,7-2,9 su 3). Lo 0,151 c'e' anche coi giri 1676-1679 e 2107 spenti.
 
 Foto: `foto-giro2107/prima-dopo.jpg`.
+
+**Velocita' dopo l'unione con la 7.999.689** (`budget-1631`, banco senza scheda grafica, jsMed della scena 50):
+- stesso codice dei giri, prima e dopo l'unione, una coppia per condizione: pioggia 46,7 → 62,0 ms, giorno 29,7 → 40,9 ms;
+- sulla 689, con e senza i giri 1676-1679 e 2107, due corse per braccio: pioggia 64,9 e 61,8 contro 52,1 e 60,1; giorno 68,9 e 57,4 contro 65,7 e 53,4;
+- esito sulla 689: giorno 1 verde su 4 coi giri, pioggia 0 su 4; senza i giri 0 su 4 (due di giorno, due con la pioggia). Triangoli e programmi: nei tetti, salvo i programmi di giorno nella scena 14, 71 su 70,1 in una corsa per braccio.
