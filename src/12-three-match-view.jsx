@@ -1356,6 +1356,17 @@ function _scegliGesto23(a,want,ai,chiave,lbl,lato){
   if(want==='rientro'||want==='finta'){const _x575=(ai===0&&_PIEDE31==='L'&&a[want==='rientro'?'_gRientroL575':'_gFintaL575'])?a[want==='rientro'?'_gRientroL575':'_gFintaL575']:a.gestures[want];return _x575?_segna(_x575,_nm(_x575)):_x575;}/* [giro 575 PO-755] rientro e finta di corpo fatti da noi; il mancino usa lo specchio */
   if(want==='tunnel'){const _t585=(ai===0&&_PIEDE31==='L'&&a._gTunnelL585)?a._gTunnelL585:a.gestures.tunnel;return _t585?_segna(_t585,_nm(_t585)):_t585;}/* [giro 585 PO-759] il tunnel fatto da noi; il mancino usa lo specchio */
   if(want==='elastico'){const _e584=(ai===0&&_PIEDE31==='L'&&a._gElasticoL584)?a._gElasticoL584:a.gestures.elastico;return _e584?_segna(_e584,_nm(_e584)):_e584;}/* [giro 584 PO-759] l'elastico fatto da noi; il mancino usa lo specchio */
+  /* [giro 1599 PO-1826, rosso __CPM_NO_G1599] «CHIUDI DI SPALLA» NON E' UNA SCIVOLATA. Misurato (banco gi44 «Cross avversario in area»,
+     azione «Chiudi di spalla» riuscita, corpi accesi): l'eroe montava l'allungo del giro 582 (famiglia «lunge» di src/04, regola
+     «spalla»): si sedeva quasi a terra con la gamba tesa raso terra, a 3 u dall'attaccante, che restava in piedi a guardarlo. Ora una scelta dell'eroe che chiude «di spalla» o con una
+     spallata monta il contrasto in piedi del giro 582 (carica col corpo basso e la gamba che chiude): resta in piedi sull'uomo. */
+  if(ai===0&&(want==='tackle'||want==='allungo'||want==='lunge')&&lbl&&/di spalla|spallat/i.test(String(lbl))&&a.gestures&&a.gestures.contrasto&&!(typeof window!=='undefined'&&window.__CPM_NO_G1599)){want='contrasto';try{if(typeof window!=='undefined')(window.__CPM_G1599=window.__CPM_G1599||[]).push(String(lbl));}catch(_e){}}
+  /* [giro 1690 PO-1917, rosso __CPM_NO_G1690] UN CONTRASTO NON E' UNA CORSETTA. Misurato (banco, corpi accesi, esito riuscito): le scelte
+     dell'eroe «Contrasto fisico» (gi32, gi36), «Contrasto duro sull'avversario» (gi127), «Contrasto fisico deciso» (gi128), «… in volo» (gi134),
+     «… duro» (gi138) e «Recupero in velocita'» (gi131) cadono nella famiglia «press» di src/04 e montavano pressing582 (7 scene su 7): l'eroe
+     correva a braccia larghe e il pallone partiva da solo, senza nessun intervento. Ora quelle scelte montano il contrasto in piedi del giro 582
+     (gamba che entra sul pallone), come la spallata del giro 1599. Le probabilita' non cambiano: cambia solo la clip. */
+  if(ai===0&&want==='pressing'&&lbl&&/contrast|recuper/i.test(String(lbl))&&a.gestures&&a.gestures.contrasto&&!(typeof window!=='undefined'&&window.__CPM_NO_G1690)){want='contrasto';try{if(typeof window!=='undefined')(window.__CPM_G1690=window.__CPM_G1690||[]).push(String(lbl));}catch(_e){}}
   if(want==='standTackle'&&a._gDifL582&&a.gestures&&a.gestures.contrasto)want='contrasto';/* [giro 582] il contrasto in piedi non e' piu' la scivolata */
   if(want==='contrasto'||want==='allungo'||want==='pressing'||want==='chiamata'){const _x582=(ai===0&&_PIEDE31==='L'&&a._gDifL582&&a._gDifL582[want])?a._gDifL582[want]:a.gestures[want];return _x582?_segna(_x582,_nm(_x582)):_x582;}/* [giro 582 PO-758] gli interventi difensivi fatti da noi; il mancino usa lo specchio */
   if(want==='velo'){const _v578=(ai===0&&_PIEDE31==='L'&&a._gVeloL578)?a._gVeloL578:a.gestures.velo;return _v578?_segna(_v578,_nm(_v578)):_v578;}/* [giro 578 PO-759] il velo fatto da noi; il mancino usa lo specchio */
@@ -14341,9 +14352,26 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 _q=sr.current._c1263={k:P.hlSitKey,m:_pc415,vx:_vx,vz:_vz,p0x:_pc415.position.x,p0z:_pc415.position.z,ox:ball.position.x-_fx,oz:ball.position.z-_fz,f:0,t:0};
                 hlPostVX=0;hlPostVZ=0;hlPostVY=0;}}
             if(_q){_q.t+=aDt;
+              /* [giro 1598 PO-1825, rosso __CPM_NO_G1598] CHI TI ANTICIPA NON TI PASSA ATTRAVERSO. Misurato (banco gi47 «Filtrante» fallito, esito
+                 intercept, corpi accesi, notte): il difensore che intercetta il passaggio raccoglie il pallone 4 u davanti all'eroe e lo conduce
+                 verso la sua meta' campo, cioe' proprio dove sta l'eroe che ha appena passato: gli passava a 0,55 u col pallone a 0,15 u dai suoi
+                 piedi, corpo dentro corpo. Ora, finche' conduce, aggira l'eroe che ha davanti (entro 8 u lungo la corsa e 3,2 u di lato) puntando un punto 3 u a lato di lui dal lato
+                 scelto una volta sola, come l'eroe vincitore del giro 291 aggira il battuto; il verso di base e la strada di 8 u restano quelli di prima. */
+              if(!_q.f&&hero&&!(typeof window!=='undefined'&&window.__CPM_NO_G1598)){
+                if(_q.bx==null){_q.bx=_q.vx;_q.bz=_q.vz;}
+                const _ex98=hero.position.x-_pc415.position.x,_ez98=hero.position.z-_pc415.position.z;
+                const _al98=_ex98*_q.bx+_ez98*_q.bz,_lt98=_ex98*(-_q.bz)+_ez98*_q.bx;
+                let _nx98=_q.bx,_nz98=_q.bz;
+                _q.aq98=null;if(_al98>-0.3&&_al98<8&&Math.abs(_lt98)<3.2){if(!_q.sd98)_q.sd98=Math.abs(_lt98)>0.3?(_lt98>0?-1:1):(_pc415.position.z>=0?-1:1);
+                  /* punta un punto 3 u a lato dell'eroe: lo supera largo quanto un uomo, poi torna al verso di prima */
+                  const _qx98=_ex98+(-_q.bz)*_q.sd98*3,_qz98=_ez98+_q.bx*_q.sd98*3,_ql98=Math.hypot(_qx98,_qz98)||1;_nx98=_qx98/_ql98;_nz98=_qz98/_ql98;if(_al98>0.6)_q.aq98={x:_pc415.position.x+_qx98,z:_pc415.position.z+_qz98};}
+                const _k98=Math.min(1,aDt*5);let _ax98=_q.vx+(_nx98-_q.vx)*_k98,_az98=_q.vz+(_nz98-_q.vz)*_k98;const _a98=Math.hypot(_ax98,_az98);
+                if(_a98>0.05){_q.vx=_ax98/_a98;_q.vz=_az98/_a98;}else{_q.vx=_nx98;_q.vz=_nz98;}
+                if(_CPM_TEST||_SIT_TEST||(typeof window!=='undefined'&&window.__CPM_REC)){try{const _W98=(window.__CPM_G1598=window.__CPM_G1598||{});const _e98=(_W98[String(_q.k)]=_W98[String(_q.k)]||{min:99,sd:0});const _d98=Math.hypot(_ex98,_ez98);if(_d98<_e98.min)_e98.min=+_d98.toFixed(2);_e98.sd=_q.sd98||0;}catch(_e){}}}
               const _run=Math.hypot(_pc415.position.x-_q.p0x,_pc415.position.z-_q.p0z);
               if(!_q.f&&(_run>=8||_q.t>3.5)){_q.f=1;_q.fx=_pc415.position.x;_q.fz=_pc415.position.z;}
-              const _tx=_q.f?_q.fx:clamp(_pc415.position.x+_q.vx*3,-47,47),_tz=_q.f?_q.fz:clamp(_pc415.position.z+_q.vz*3,-31,31);
+              let _tx=_q.f?_q.fx:clamp(_pc415.position.x+_q.vx*3,-47,47),_tz=_q.f?_q.fz:clamp(_pc415.position.z+_q.vz*3,-31,31);
+              if(!_q.f&&_q.aq98){_tx=clamp(_q.aq98.x,-47,47);_tz=clamp(_q.aq98.z,-31,31);}/* [giro 1598] finche' l'eroe e' davanti il corpo corre al punto a lato di lui, non 3 u avanti: la corsa di prima non lo trascina piu' addosso */
               if(!_q.f)animOne(_pc415,_tx,_tz,aDt,ak,_tx,_tz);
               {const _o=Math.hypot(_q.ox,_q.oz);if(_o>1e-4){const _k=Math.max(0,_o-6*aDt)/_o;_q.ox*=_k;_q.oz*=_k;}}
               ball.position.x=_pc415.position.x+_q.vx*0.6+_q.ox;ball.position.z=_pc415.position.z+_q.vz*0.6+_q.oz;
@@ -15101,7 +15129,17 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               restava li' fermo 0,6-1,0 s col pallone morto davanti ai piedi, e a schermo il contrasto perso sembrava un pallone di nessuno. Ora la
               presa scatta anche quando il vincitore e' arrivato sul suo punto (entro 0,8 u dal bersaglio) col pallone a meno di 2 u. */
            const _ar1593=!(typeof window!=='undefined'&&window.__CPM_NO_G1593)&&!_q31.pres&&_dd<2&&_q31.tx!=null&&Math.hypot(_wm.position.x-_q31.tx,_wm.position.z-_q31.tz)<0.8;
-           if(_dd>1.2&&!_q31.pres&&!_ar1593){_q31.tx=ball.position.x-_vx*0.6;_q31.tz=ball.position.z-_vz*0.6;}
+           /* [giro 1597 PO-1824, rosso __CPM_NO_G1597] ...E NEMMENO SE IL SUO PUNTO STA DI LATO. Misurato (partita vera seme 145 notte, eroe difensore,
+              h01 contrasto perso, esito beaten): il pallone schizza via 4,2 u di lato, il vincitore lo raggiunge a 1,3-1,4 u e li' si ferma 0,4 s
+              (velocita' 0-2 u/s) perche' il suo bersaglio, 0,6 u dietro il pallone nel SUO verso, gli resta a piu' di 0,8 u: la presa del giro 1593
+              non scatta. Ora il pallone e' suo se, col pallone entro 2,2 u, resta quasi fermo (sotto 1,2 u/s) per 0,12 s di scena, oppure se col
+              pallone entro 1,9 u e' gia' a 1,3 u dal suo punto (sta frenando: prima frenava 0,3 s e poi aspettava). */
+           let _st1597=false;if(!_q31.pres&&!(typeof window!=='undefined'&&(window.__CPM_NO_G1597||window.__CPM_NO_G1593))){/* il rosso del 1593 spegne anche questa: e' la stessa presa */const _o97=_q31.o1597||(_q31.o1597={x:_wm.position.x,z:_wm.position.z,t:0});
+             const _v97=Math.hypot(_wm.position.x-_o97.x,_wm.position.z-_o97.z)/Math.max(aDt,1e-3);_o97.x=_wm.position.x;_o97.z=_wm.position.z;
+             if(_dd<2.2&&_v97<1.2)_o97.t+=aDt;else _o97.t=0;
+             const _vi97=_q31.tx!=null&&_dd<1.9&&Math.hypot(_wm.position.x-_q31.tx,_wm.position.z-_q31.tz)<1.3;/* gia' in frenata sul suo punto: la presa non aspetta che si fermi */
+             if((_o97.t>=0.12||_vi97)&&_dd>1.2&&!_ar1593){_st1597=true;if(_CPM_TEST||_SIT_TEST||(typeof window!=='undefined'&&window.__CPM_REC)){try{(window.__CPM_G1597=window.__CPM_G1597||[]).push({k:P.hlSitKey,dd:+_dd.toFixed(2)});}catch(_e){}}}}
+           if(_dd>1.2&&!_q31.pres&&!_ar1593&&!_st1597){_q31.tx=ball.position.x-_vx*0.6;_q31.tz=ball.position.z-_vz*0.6;}
            else{const _pr998=!_q31.pres;_q31.pres=1;/* palla al piede: davanti al vincitore nel suo verso (noi: lontano dal portatore battuto; loro: verso la nostra porta), il corpo avanza a passo di conduzione */
              _q31.tx=clamp(_wm.position.x+_vx*3,-47,47);_q31.tz=clamp(_wm.position.z+_vz*3,-31,31);
              /* [giro hl2112 pezzo 12, rosso __CPM_NO_G2112L] CHI TI HA SALTATO NON VA DA SOLO FINO ALLA LINEA DI FONDO. MISURATO (gi137
