@@ -238,6 +238,8 @@ function FiguraV2({player,w=54,grande=false}){
      l'altezza fissa w*1,4: e' alta quanto il suo contenuto (riga OVR+volto, poi subito la fascia del nome), quindi niente fascia rossa
      vuota fra volto e nome. Rosso __CPM_NO_G199 = altezza fissa e fascia spinta in fondo (marginTop auto). */
   const _c199=!(typeof window!=='undefined'&&window.__CPM_NO_G199);
+  /* [giro 1649 · PO-1876] col testo grande del gioco le sei voci della figurina grande («69 TIR») non stavano nella loro colonna e si attaccavano alla vicina («69 TIR69 PAS68 DRI», Profilo a 360x640): col testo grande la riga scende a FS.body con spazio 3. Rosso __CPM_NO_G1649 */
+  const _t1649=!(typeof window!=='undefined'&&window.__CPM_NO_G1649)&&(typeof livelloTesto235==='function'?livelloTesto235()>0:false);
   return(
     <div data-cpm="figurina-v2-grande" data-g199={_c199?"compatta":"vecchia"} style={{width:w,height:_c199?"auto":h,borderRadius:RAD.xl,padding:4,background:corniceV2(ovr),boxShadow:"0 24px 48px rgba(0,0,0,0.55)",flexShrink:0}}>
       <div style={{position:"relative",width:"100%",height:"100%",borderRadius:RAD.lg,overflow:"hidden",background:club,...righe,color:ink,display:"flex",flexDirection:"column"}}>
@@ -252,7 +254,7 @@ function FiguraV2({player,w=54,grande=false}){
         <div style={{marginTop:_c199?SP.md:"auto",background:"rgba(0,0,0,0.62)",color:"#ffffff",padding:"10px 14px 14px",display:"flex",flexDirection:"column",gap:8}}>
           <span style={{...fsTV(fsC,FW.black),letterSpacing:"0.06em",textAlign:"center",whiteSpace:"nowrap"}}>{cogn}</span>
           <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",rowGap:4,columnGap:6}}>
-            {att.map(([k,a])=>(<span key={a} className="cpm-num" style={{display:"flex",justifyContent:"center",gap:5,...fsTV(FS.bodyLg,FW.bold)}}><span style={{fontWeight:FW.black}}>{Math.round(S[k]||0)}</span><span style={{fontWeight:FW.semibold,letterSpacing:"0.06em"}}>{a}</span></span>))}
+            {att.map(([k,a])=>(<span key={a} data-cpm="att1649" className="cpm-num" style={{display:"flex",justifyContent:"center",gap:_t1649?3:5,...fsTV(_t1649?FS.body:FS.bodyLg,FW.bold)}}><span style={{fontWeight:FW.black}}>{Math.round(S[k]||0)}</span><span style={{fontWeight:FW.semibold,letterSpacing:"0.06em"}}>{a}</span></span>))}
           </div>
         </div>
       </div></div>);}
@@ -3822,12 +3824,28 @@ function _vita1793(S,L){if(!S||!L||(typeof window!=='undefined'&&window.__CPM_NO
       const q=1-0.012*t/r;Q.setXYZ(i,x*q,y,cz+(z-cz)*q);m++;}try{window.__CPM_VITA1793=(window.__CPM_VITA1793||'')+' '+m+'/'+Q.count;}catch(_eW){}
     Q.needsUpdate=true;if(I){I.needsUpdate=true;W.needsUpdate=true;}}
   return m;}
+/* [giro 1799 / PO-2026 «migliora tutti i dettagli 3D»] LA MANICA STRAPPATA. Sui corpi leggeri (lod1, lod2: compagni, avversari e portiere) in cima alla spalla era rimasto un lembo di fodera, fatto di pochi
+   triangoli lunghi: le sue corde uscivano dalla stoffa e il confine fra spalla e manica diventava un taglio seghettato, con schegge del colore della maglia dentro la manica. Il lembo (guarda verso il
+   braccio, con la stoffa subito dietro, sopra 1,40 m, lontano dall'orlo della manica) non si vede mai: esce dal disegno. Rosso __CPM_NO_G1799 */
+function _spalla1799(g){const Q=g.attributes.position,a=g.index&&g.index.array;if(!a||a.length>12000||g.userData.spalla1799||(typeof window!=='undefined'&&window.__CPM_NO_G1799))return 0;g.userData.spalla1799=1;
+  const T=a.length/3,P=new Float64Array(a.length*3);for(let k=0;k<a.length;k++){P[3*k]=Q.getX(a[k]);P[3*k+1]=Q.getY(a[k]);P[3*k+2]=Q.getZ(a[k]);}
+  const cand=[];for(let t=0;t<T;t++){const o=9*t,x=(P[o]+P[o+3]+P[o+6])/3,y=(P[o+1]+P[o+4]+P[o+7])/3,z=(P[o+2]+P[o+5]+P[o+8])/3;if(Math.abs(x)<0.10||y<1.40)continue;
+    const ax=P[o+3]-P[o],ay=P[o+4]-P[o+1],az=P[o+5]-P[o+2],bx=P[o+6]-P[o],by=P[o+7]-P[o+1],bz=P[o+8]-P[o+2];let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const h=Math.hypot(nx,ny,nz);if(h<1e-10)continue;nx/=h;ny/=h;nz/=h;
+    /* guarda verso l'asse della spalla e del braccio, e dietro (-n) entro 2,5 cm c'e' la stoffa esterna */{const qy=y-1.36+0.55*(Math.abs(x)-0.1),qz=z+0.04;if(ny*qy+nz*qz>-0.3*Math.hypot(qy,qz))continue;}let die=9;
+    for(let q=0;q<T;q++){if(q===t)continue;const i=9*q,ex=P[i+3]-P[i],ey=P[i+4]-P[i+1],ez=P[i+5]-P[i+2],fx=P[i+6]-P[i],fy=P[i+7]-P[i+1],fz=P[i+8]-P[i+2],hx=ny*fz-nz*fy,hy=nz*fx-nx*fz,hz=nx*fy-ny*fx,d=ex*hx+ey*hy+ez*hz;if(Math.abs(d)<1e-14)continue;
+      const sx=x-P[i],sy=y-P[i+1],sz=z-P[i+2],u=(sx*hx+sy*hy+sz*hz)/d;if(u<0||u>1)continue;const kx=sy*ez-sz*ey,ky=sz*ex-sx*ez,kz=sx*ey-sy*ex,v=(nx*kx+ny*ky+nz*kz)/d;if(v<0||u+v>1)continue;const l=(fx*kx+fy*ky+fz*kz)/d;if(l<-1e-4)die=Math.min(die,-l);}
+    if(die<0.025)cand.push(t);}
+  /* un pezzo che arriva vicino all'orlo della manica e' la fodera che si vede da sotto: resta */
+  const U={},K=i=>Math.round(P[3*i]*1e5)+','+Math.round(P[3*i+1]*1e5)+','+Math.round(P[3*i+2]*1e5),r=k=>{while(U[k]!==undefined&&U[k]!==k)k=U[k];return k;},mx={};
+  for(const t of cand){const k=[0,1,2].map(j=>r(K(3*t+j)));U[k[1]]=k[0];U[r(k[2])]=r(k[0]);}for(const t of cand){const k=r(K(3*t));for(let j=0;j<3;j++){const i=9*t+3*j;mx[k]=Math.max(mx[k]===undefined?-9:mx[k],0.86*Math.abs(P[i])-0.51*P[i+1]);}}
+  const via=new Set(cand.filter(t=>mx[r(K(3*t))]<-0.42));if(!via.size)return 0;const R=[];for(let t=0;t<T;t++)if(!via.has(t))R.push(a[3*t],a[3*t+1],a[3*t+2]);g.setIndex(new THREE.BufferAttribute(new a.constructor(R),1));
+  try{window.__CPM_SPALLA1799=(window.__CPM_SPALLA1799||'')+' '+via.size+'/'+T;}catch(_eW){}return via.size;}
 function _sotto1740(scene){try{if(!scene||!_g1740())return 0;let tolti=0;const M={};scene.traverse(o=>{if(o.isSkinnedMesh&&o.geometry&&o.material&&!Array.isArray(o.material))(M[o.material.name]=M[o.material.name]||[]).push(o.geometry);});
   const S=(M.HyperShirt||[])[0];if(!S)return 0;const taglia=(g,f)=>{if(g.userData.sotto1740)return;const ix=_taglia1740(g,f);g.userData.sotto1740=1;if(!ix)return;tolti+=(g.index.count-ix.length)/3;g.setIndex(new THREE.BufferAttribute(ix,1));};
   /* il colletto: la quota piu' alta della maglia attorno al collo, per angolo */
   const NB=24,cz=-0.03,top=new Float32Array(NB).fill(-1),bi=(x,z)=>Math.min(NB-1,Math.floor((Math.atan2(x,z-cz)+Math.PI)/(2*Math.PI)*NB)),P=S.attributes.position;
   for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i);if(Math.hypot(x,z-cz)>0.13)continue;const k=bi(x,z);if(P.getY(i)>top[k])top[k]=P.getY(i);}
-  /* prima dell'uscita qui sotto: sul livello piu' leggero la maglia non ha un vertice di colletto per ogni spicchio e il resto si ferma li' */for(const g of M.HyperShirt)_orlo1793(g);_vita1793(S,M.HyperShorts);
+  /* prima dell'uscita qui sotto: sul livello piu' leggero la maglia non ha un vertice di colletto per ogni spicchio e il resto si ferma li' */for(const g of M.HyperShirt){_orlo1793(g);tolti+=_spalla1799(g);}_vita1793(S,M.HyperShorts);
   if(top.some(v=>v<1.3))return 0;
   const sc=(x,y,z)=>{const k=bi(x,z);return Math.min(top[k],top[(k+1)%NB],top[(k+NB-1)%NB])-y;};
   _COL1740.sc=sc;for(const g of M['Material.002']||[])tolti+=_collo1740(g);
@@ -3849,6 +3867,34 @@ function _cosce1740(corpo,intere){try{if(!corpo||(!intere&&!_g1740()))return 0;l
     let c=_G1740.get(g);if(!c){const ix=_taglia1740(g,(x,y)=>y>0.635);if(!ix)return;c=new THREE.BufferGeometry();for(const k in g.attributes)c.setAttribute(k,g.attributes[k]);{const Q=g.attributes.position.clone();_accorcia1749(c,ix);{const Q1=c.attributes.position===g.attributes.position?Q:c.attributes.position;_rientra1740(Q1,i=>Q1.getY(i),0.585,0.625,0.01);c.setAttribute('position',Q1);}}c.setIndex(new THREE.BufferAttribute(ix,1));
       c.userData=Object.assign({},g.userData,{intera1740:g});if(g.boundingSphere)c.boundingSphere=g.boundingSphere.clone();if(g.boundingBox)c.boundingBox=g.boundingBox.clone();_G1740.set(g,c);}
     o.geometry=c;n++;});return n;}catch(_e){return 0;}}
+/* [giro 1817 · PO-2044] PUNTINI DI PELLE SOTTO IL COLLETTO. La testa del corpo finisce con un lembo di petto (da 1,347 m) che sta sotto la maglia
+   per 4-12 cm: pesa sul collo, la maglia sul busto, e quando il capo si china il lembo passa davanti alla stoffa (chiazza rosa sul petto).
+   Una volta al caricamento la pelle COPERTA prende i pesi della maglia piu' vicina e sta 14 mm dentro. Coperta = il raggio orizzontale
+   dall'asse del collo incontra la maglia a quella quota e fino a 4 cm sopra; sfuma fra 1 e 4 cm. La testa cotta (giro 470) ha una geometria sua,
+   una per livello di dettaglio: passa di qui con (corpo, geometria, pezzo che la porta). Quello che si vede non cambia. Rosso __CPM_NO_G1817. */
+function _colletto1817(scene,cotta,suo){try{if(!scene||(typeof window!=='undefined'&&window.__CPM_NO_G1817))return 0;scene.updateMatrixWorld(true);let mossi=0;const sh=[],te=[];
+  scene.traverse(o=>{if(!o.isSkinnedMesh||!o.geometry||!o.material||Array.isArray(o.material)||!o.skeleton)return;const n=o.material.name||'';if(n==='HyperShirt')sh.push(o);else if(cotta?o===suo:n==='Material.002')te.push(o);});
+  for(const P of te){const gp=cotta||P.geometry;if(gp.userData.colletto1817)continue;const S=sh.find(m=>m.skeleton===P.skeleton)||sh.find(m=>m.skeleton.bones.length===P.skeleton.bones.length&&m.skeleton.bones.every((b,i)=>b.name===P.skeleton.bones[i].name));
+    if(!S||!S.matrixWorld.elements.every((e,i)=>Math.abs(e-P.matrixWorld.elements[i])<1e-6))continue;
+    const mapB=S.skeleton.bones.map(b=>P.skeleton.bones.findIndex(x=>x===b||x.name===b.name));if(mapB.some(j=>j<0))continue;
+    const gs=S.geometry,SP=gs.attributes.position,SI=gs.attributes.skinIndex,SW=gs.attributes.skinWeight,PP=gp.attributes.position,PI_=gp.attributes.skinIndex,PW=gp.attributes.skinWeight;if(!SI||!SW||!PI_||!PW)continue;
+    const n=SP.count,X=i=>SP.getX(i),Y=i=>SP.getY(i),Z=i=>SP.getZ(i),ix=gs.index?gs.index.array:null,nt=(ix?ix.length:n)/3,tr=[];
+    let y0=1e9;for(let i=0;i<PP.count;i++)y0=Math.min(y0,PP.getY(i));/* il lembo piu' basso della testa */
+    const alto=y0+0.2;for(let q=0;q<nt;q++){const a=ix?ix[3*q]:3*q,b=ix?ix[3*q+1]:3*q+1,c=ix?ix[3*q+2]:3*q+2;if(Math.max(Y(a),Y(b),Y(c))>y0-0.01)tr.push([X(a),Y(a),Z(a),X(b),Y(b),Z(b),X(c),Y(c),Z(c)]);}
+    const vs=[];for(let i=0;i<n;i++)if(Y(i)>y0-0.05)vs.push(i);
+    let cx=0,cz=0,cn=0;for(let i=0;i<PP.count;i++){const y=PP.getY(i);if(y>y0+0.13&&y<y0+0.17){cx+=PP.getX(i);cz+=PP.getZ(i);cn++;}}if(!cn||!vs.length)continue;cx/=cn;cz/=cn;
+    /* distanza dall'asse della maglia piu' interna lungo (ux,uz) alla quota y */
+    const raggio=(ux,uz,y)=>{let m=1e9;for(const t of tr){if((t[1]<y&&t[4]<y&&t[7]<y)||(t[1]>y&&t[4]>y&&t[7]>y))continue;const pt=[];for(let e=0;e<3;e++){const a=3*e,b=3*((e+1)%3);if((t[a+1]<y)!==(t[b+1]<y)){const k=(y-t[a+1])/(t[b+1]-t[a+1]);pt.push(t[a]+(t[b]-t[a])*k-cx,t[a+2]+(t[b+2]-t[a+2])*k-cz);}}
+      if(pt.length<4)continue;const dx=pt[2]-pt[0],dz=pt[3]-pt[1],det=ux*dz-uz*dx;if(Math.abs(det)<1e-9)continue;const r=(pt[0]*dz-pt[1]*dx)/det,u=(pt[0]*uz-pt[1]*ux)/det;if(u>=-1e-4&&u<=1.0001&&r>0.02&&r<m)m=r;}return m;};
+    gp.userData.colletto1817=1;
+    for(let i=0;i<PP.count;i++){let x=PP.getX(i),y=PP.getY(i),z=PP.getZ(i);if(y>alto)continue;const r=Math.hypot(x-cx,z-cz);if(r<1e-4)continue;const ux=(x-cx)/r,uz=(z-cz)/r,r0=raggio(ux,uz,y);if(r0>1e8)continue;
+      let d=0;for(const h of [0.01,0.02,0.03,0.04]){if(raggio(ux,uz,y+h)>1e8)break;d=h;}const k=Math.max(0,(d-0.005)/0.035);if(!(k>0))continue;
+      let best=-1,bd=1e9;for(const j of vs){const a=X(j)-x,b=Y(j)-y,c=Z(j)-z,e=a*a+b*b+c*c;if(e<bd){bd=e;best=j;}}if(best<0)continue;
+      const W=new Map(),ag=(o,w)=>{if(w>0)W.set(o,(W.get(o)||0)+w);};for(const g of ['getX','getY','getZ','getW']){ag(PI_[g](i),PW[g](i)*(1-k));ag(mapB[SI[g](best)],SW[g](best)*k);}
+      const L=[...W].sort((a,b)=>b[1]-a[1]).slice(0,4);while(L.length<4)L.push([0,0]);const t=L.reduce((a,b)=>a+b[1],0)||1;PI_.setXYZW(i,L[0][0],L[1][0],L[2][0],L[3][0]);PW.setXYZW(i,L[0][1]/t,L[1][1]/t,L[2][1]/t,L[3][1]/t);
+      const lim=r0-0.014*k;if(r>lim){const f=Math.max(0.6,lim/r);PP.setXYZ(i,cx+(x-cx)*f,y,cz+(z-cz)*f);}mossi++;}
+    PP.needsUpdate=true;PI_.needsUpdate=true;PW.needsUpdate=true;}
+  try{window.__CPM_COL1817=(window.__CPM_COL1817|0)+mossi;}catch(_eW){}return mossi;}catch(_e){try{window.__CPM_COL1817E=String(_e);}catch(_){}return 0;}}
 function loadGLB(url){
   // [7.8.1 collaudo PO «mai burattini»] NON cachare i FALLIMENTI: prima un errore transitorio (rete mobile
   //   durante il prefetch al boot) restava cachato come promise RIFIUTATA → ogni retry (incluso il caricamento
@@ -3857,7 +3903,7 @@ function loadGLB(url){
   if(!_glbCache[url])_glbCache[url]=new Promise((res,rej)=>{
     if(typeof THREE.GLTFLoader==='undefined'){rej(new Error('no GLTFLoader'));return;}
     _carica1552(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e233){}/* [ottimizzazione memoria 12/12, rosso __CPM_NO_GLBP] il modello in cache teneva il suo lettore (g.parser) e con lui il file GLB intero
-      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/kit-adapter/i.test(url)&&g&&g.scene){_segna470(g.scene,url);_buchi1745(g.scene);_orlo1586(g.scene);_sotto1740(g.scene);}}catch(_e1586){}try{if(/cgtrader/i.test(url))_giro1611(g);}catch(_e1611){}try{if(/kit-adapter/i.test(url))_piede1744(g);}catch(_e1744){}try{if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
+      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);try{if(/kit-adapter/i.test(url)&&g&&g.scene){_segna470(g.scene,url);_buchi1745(g.scene);_orlo1586(g.scene);_sotto1740(g.scene);_colletto1817(g.scene);}}catch(_e1586){}try{if(/cgtrader/i.test(url))_giro1611(g);}catch(_e1611){}try{if(/kit-adapter/i.test(url))_piede1744(g);}catch(_e1744){}try{if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
   }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});
   return _glbCache[url];
 }

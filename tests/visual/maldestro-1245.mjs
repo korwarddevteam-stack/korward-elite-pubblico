@@ -481,6 +481,14 @@ async function ritiro() {
     if (sc === 'seasonEnd') { await H.page.evaluate(() => window.__CPM_CAREER.startNewSeason()).catch(() => {}); await sleep(800); }
     const r = await H.step(); if (typeof r === 'string' && r.startsWith('error:')) { dif(c, 'step ' + r); break; }
     const st = await H.snap(); if (st && st.injury) await H.page.evaluate(() => { try { window.__CPM_CAREER.patch({ injury: null }); } catch (e) {} });
+    /* src/18 ~8230: con player.retired la schermata disegnata e' sempre quella di fine carriera, qualunque sia lo stato `screen` */
+    if (st && st.retired) { /* ritirato: si arriva alla fine con i TASTI del giocatore, mai col banco */
+      for (let k = 0; k < 40; k++) { const sc2 = await H.screen(); const tx0 = await H.testo(); if (sc2 === 'careerEnd' || /la tua carriera e' finita|carriera conclusa|hall of fame|eredit|legacy/i.test(tx0)) { fine = true; ris(c, `fine carriera dopo ${k} tocchi veri · schermata ${sc2}: «${tx0.replace(/\s+/g, ' ').slice(0, 140)}»`); break; }
+        const tasti = await H.page.evaluate(() => [...document.querySelectorAll('button')].filter(b => !b.disabled && b.offsetParent).map(b => b.innerText.replace(/\s+/g, ' ').trim().slice(0, 28)));
+        if (k < 6) ris(c, `ritirato · schermata ${sc2} · tasti: ${tasti.slice(0, 8).join(' | ')}`);
+        if (tasti.some(t => /rivivi la carriera/i.test(t))) { const rv = H.page.getByRole('button', { name: /rivivi la carriera/i }).first(); await rv.click({ timeout: 3000 }).catch(() => {}); await sleep(1500); const tr = await H.testo(); fine = true; ris(c, `fine carriera: «Rivivi la carriera» dopo ${k} tocchi veri · schermata ${await H.screen()}: «${tr.replace(/\s+/g, ' ').slice(0, 220)}»`); if (BAD.test(tr)) dif(c, 'testo rotto nella fine carriera: ' + (tr.match(BAD) || [''])[0]); break; }
+        const bt = H.page.getByRole('button', { name: /apri la busta|salta il gal|vai al bilancio|continua|avanti|chiudi|ritir|concludi|fine|ok$/i }).first(); if (await bt.count()) await bt.click({ timeout: 3000 }).catch(() => {}); await sleep(900); }
+      if (!fine) dif(c, 'ritirato, ma coi tasti veri non si arriva alla schermata di fine carriera'); break; }
     if (i % 100 === 0) ris(c, `diag passo ${i}: r=${r} S${st && st.season}W${st && st.week} eta=${st && st.age} schermata=${sc} svincolato=${st && st.contractExpired} ritirato=${st && st.retired}`);
     if (st && st.season > 8) break;
     if (st && st.contractExpired) { const b = H.page.getByRole('button', { name: /ritir|chiudi la carriera|smetto/i }).first(); if (await b.count()) { await b.click({ timeout: 3000 }).catch(() => {}); await sleep(800); } else { await H.page.evaluate(() => window.__CPM_CAREER.patch({ contractExpired: false, contract: { duration: 1, wage: 4000, expiresAtSeason: (window.__CPM_CAREER.get && window.__CPM_CAREER.get().season || 1) + 1 } })).catch(() => {}); } }

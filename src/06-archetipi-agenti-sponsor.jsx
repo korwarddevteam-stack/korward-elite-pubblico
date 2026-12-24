@@ -503,7 +503,11 @@ function agentCheckinAsk(p,ag){
     estero:"provare un campionato straniero",fedelta:"restare legato a questo club"};
   const ricordo=amb?`Mi avevi detto che quello che volevi era ${AMB_TXT[amb]||"qualcosa di importante"}.`:null;
   let lettura="Ti seguo da un po' e volevo sentire la tua, prima di muovermi.";
-  if(adv.temi.indexOf("spazio")>=0)lettura="Secondo me il problema non è il tuo rendimento: è che non stai ricevendo lo spazio che meriti.";
+  /* [giro 1917 · PO-2144] da infortunato il procuratore diceva «Ti vedo bene, e la squadra gira» (carriera vera, stop di 14 settimane,
+     6 ancora da fare): fermo, prima viene il rientro. Rosso window.__CPM_NO_G1917. */
+  const _inf1917=!!(_p.injured||(_p.injury&&(_p.injury.weeksRemaining|0)>0))&&!(typeof window!=="undefined"&&window.__CPM_NO_G1917);
+  if(_inf1917)lettura="Prima pensiamo a rimetterti in piedi: del mercato parliamo quando sei di nuovo in campo.";
+  else   if(adv.temi.indexOf("spazio")>=0)lettura="Secondo me il problema non è il tuo rendimento: è che non stai ricevendo lo spazio che meriti.";
   else if(adv.temi.indexOf("rendimento")>=0)lettura="I numeri non stanno arrivando come speravamo. Non è un dramma, ma va detto.";
   else if(adv.temi.indexOf("scadenza")>=0)lettura="Il tuo contratto si avvicina alla fine, e queste sono le settimane in cui si decide.";
   else if(adv.temi.indexOf("stipendio")>=0)lettura="Il tuo contratto non rispecchia più il giocatore che sei diventato.";

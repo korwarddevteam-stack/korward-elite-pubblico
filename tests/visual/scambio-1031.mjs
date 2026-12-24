@@ -15,7 +15,9 @@
      R  piu' raro: su due stagioni in cui OGNI settimana sarebbe buona per uno scambio, al massimo RARO_MAX scambi a stagione, mai due a meno
         di 6 settimane, e lo stesso sorteggio due volte (_raro1031, hashStr).
    ROSSO (window.__CPM_NO_G1031, letto al caricamento: gesti, distanze, sagoma piatta e frequenza del giro 1025) deve fallire P, F, S e R.
-   CPM_SOLO=verde|rosso per un braccio solo. Foto: out/misura-1025/{verde1031,rosso1031}-{3_7,4_65,7_8}-412.png. */
+   ROSSO1815 (__CPM_NO_G1815, giro 1815): la correzione del gomito si somma a ogni fotogramma e le braccia mulinano prima e durante la stretta: deve fallire F.
+   ROSSO1818 (__CPM_NO_G1818, giro 1818): la maglia gia' sopra il capo resta in volo distesa per tre decimi: deve cadere «pende».
+   CPM_SOLO=verde|rosso|rosso1815|rosso1818 per un braccio solo. Foto: out/misura-1025/{verde1031,rosso1031}-{3_7,4_65,7_8}-412.png. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { misuraScambio } from './misura-1025.mjs';
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -68,13 +70,15 @@ function giudica(R) {
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 let esito = true;
 try {
-  for (const braccio of ['verde', 'rosso']) {
+  for (const braccio of ['verde', 'rosso', 'rosso1815', 'rosso1818']) {
     if (SOLO && SOLO !== braccio) continue;
     const rosso = braccio === 'rosso';
-    const R = await misuraScambio(b, port, { no1031: rosso, tag: braccio + '1031', foto: [3.7, 4.65, 7.8], raw: true, extra: raro });
+    const R = await misuraScambio(b, port, { no1031: rosso, flag: /^rosso18/.test(braccio) ? ['__CPM_NO_G' + braccio.slice(5)] : [], fine: braccio === 'rosso1815' ? 2.4 : 9.2, tag: braccio + '1031', foto: braccio === 'rosso1815' ? [] : [3.7, 4.65, 7.8], raw: true, extra: raro });
     if (R.err) { console.log(`  ✗ ${braccio}: ${R.err}`); esito = false; continue; }
     const { ko, N } = giudica(R);
     console.log(braccio.toUpperCase(), JSON.stringify(N));
+    if (braccio === 'rosso1815') { if (N.salto > SALTO_MAX) console.log(`  ✓ rosso1815 visto: braccia che mulinano, mano a ${N.salto} u/s`); else { esito = false; console.log(`  ✗ rosso1815 NON visto: mano a ${N.salto} u/s`); } continue; }
+    if (braccio === 'rosso1818') { if (N.pende < 0.3) console.log(`  ✓ rosso1818 visto: maglia distesa sopra la testa, pende ${N.pende}`); else { esito = false; console.log(`  ✗ rosso1818 NON visto: pende ${N.pende}`); } continue; }
     if (!rosso) { if (ko.length) { esito = false; ko.forEach(k => console.log('  ✗ verde: ' + k)); } else console.log('  ✓ verde: piedi fermi, fluido, maglia di stoffa, corpo vivo, scambio raro'); }
     else { const visti = ['P', 'F', 'S', 'R'].filter(c => ko.some(k => k.startsWith(c + ':') && !/non giudicato/.test(k)));
       if (visti.length === 4) console.log(`  ✓ rosso visto: ${ko.length} difetti (${visti.join(' ')})`);
