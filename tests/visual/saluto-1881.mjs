@@ -14,7 +14,7 @@ const CONTA = `const m=window.__CPM_IMP863&&window.__CPM_IMP863.mis1881;if(m)(wi
 const srv = await startServer(), b = await launchBrowser(), porta = srv.address().port, er = [];
 const med = q => q.slice().sort((x, y) => x - y)[Math.floor(q.length / 2)];
 const uno = async (s, rosso, r17) => {
-  const et = (rosso ? 'rosso ' : r17 ? 'rosso2017 ' : 'verde ') + s; let G = {}; for (let i = 0; i < 2 && !(G.m && G.m.length >= 200); i++) { const r = await apri(b, porta, s, { dsf: 1, sec: 10, eti: '-g81' + (r17 ? 'r' : ''), flag: rosso ? ['__CPM_NO_G1881'] : r17 ? ['__CPM_NO_G2017'] : [], conta: CONTA }); G = r.g1878 || { err: r.err1610 }; }
+  const et = (rosso ? 'rosso ' : r17 ? 'rosso2017 ' : 'verde ') + s; let G = {}; for (let i = 0; i < 2 && !(G.m && G.m.length >= 200); i++) { const r = await apri(b, porta, s, { dsf: 1, sec: 10, eti: '-g81' + (r17 ? 'r' : ''), flag: rosso ? ['__CPM_NO_G1881'] : r17 ? ['__CPM_NO_G2017', '__CPM_NO_G2019'/* spalle cadenti di allora: con le spalle alla quota giusta il saluto rovesciato non sale piu' abbastanza per essere visto */] : [], conta: CONTA }); G = r.g1878 || { err: r.err1610 }; }
   const L = G.m || []; if (L.length < 200) { er.push(et + ' non giudicata ' + (G.err || L.length)); return; }
   const rip = L.filter(q => q.t > 0.5 && !(q.w > 0)), su = L.filter(q => q.giuR < 0), sal = L.filter(q => q.w >= 0.98), v = [], a = [];
   for (let i = 1; i < L.length; i++) if (L[i].t > 0.4) v.push(L[i].q.map((x, j) => x - L[i - 1].q[j])); for (let i = 1; i < v.length; i++) a.push(Math.hypot(...v[i].map((x, j) => x - v[i - 1][j])));
