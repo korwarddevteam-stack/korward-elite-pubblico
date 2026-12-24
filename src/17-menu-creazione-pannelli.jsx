@@ -1217,6 +1217,11 @@ const _no1254=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1254;
    Ora si usa il nome che la voce di calendario porta gia' (md.competition) e, nello storico, andata per le giornate 1-4 e ritorno per
    le 5-8 (le prime quattro si giocano nella stagione prima). Rosso window.__CPM_NO_G1351 = le parole di prima. */
 const _no1351=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1351;
+/* [giro 1867 · PO-2094] LA FINALE PERSA NON E' UN'ELIMINAZIONE. Misurato in carriera vera (Olanda, FC Brabantia): la finale di KCC
+   persa 1-3 lasciava «KCC (sim): 1–3 vs FC Lisboa — ❌ ELIMINATO»; lo stesso per la finale di Coppa (avviso e Notizie) e per la finale
+   di Europeo/Mondiale («eliminato · Finale»). Il diario diceva gia' «finale persa». Rosso window.__CPM_NO_G1867 = le parole di prima. */
+const _no1867=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G1867;
+function perso1867(fin,vecchio,nuovo){return fin&&!_no1867()?(nuovo||"🥈 FINALE PERSA"):vecchio;}
 /* [giro 1353 · PO-1580] carriera lunga contro i fatti: chi resta svincolato TUTTA la stagione (contratto scaduto, «non puoi
    giocare con il club», giri 94/198/913) riceveva lo stesso nel palmares lo scudetto e la Coppa vinti dal club che lo aveva lasciato
    (misurato: tre stagioni svincolato a 0 presenze, 2 campionati e 2 coppe in bacheca) e l'albo segnava quel titolo come suo.
@@ -1288,7 +1293,11 @@ function CardCammino440({player,onChiudi,sempre}){
      finche' non si e' giocata la prima partita della fase finale. MISURATO (carriera vera, Italia, misura-racconti-1480): alla settimana 39 della
      stagione del torneo, coi gironi gia' giocati e l'Italia gia' fuori, la Home diceva ancora «la fase finale si gioca in estate».
      Nel pannello Nazione (sempre) resta. Rosso __CPM_NO_G1666. */
-  {const em=player.euroMondiale;if(!sempre&&c.fatto&&!(typeof window!=="undefined"&&window.__CPM_NO_G1666)&&em&&em.type===c.tipo&&(em.season||s)===c.sT&&((em.groupMatchIdx|0)>0||em.done||em.koPhase))return null;}
+  {const em=player.euroMondiale;/* [giro 1865 · PO-2092] ...ma solo se la Nazionale si e' qualificata: la frase «la fase finale si gioca in estate» c'e' solo li'.
+     MISURATO (carriera vera, Italia, misura-racconti-1480): qualificazione al Mondiale persa all'ultima giornata (14 punti, terza),
+     euroMondiale chiuso subito (done) e la card nascosta da questa regola: in Home nessuna riga diceva che l'Italia era fuori. Ora la
+     card con «il Mondiale si guarda da casa» resta, nella finestra della sosta. Rosso window.__CPM_NO_G1865. */
+  if(!sempre&&c.fatto&&(c.esito&&c.esito.q||(typeof window!=="undefined"&&window.__CPM_NO_G1865))&&!(typeof window!=="undefined"&&window.__CPM_NO_G1666)&&em&&em.type===c.tipo&&(em.season||s)===c.sT&&((em.groupMatchIdx|0)>0||em.done||em.koPhase))return null;}
   /* [giro 1254] in Home solo se il girone ti riguarda: sei nel giro della Nazionale (almeno una presenza, o il CT ti ha chiamato
      per una giornata di questo girone) e non l'hai lasciata. Prima usciva a chiunque fosse pro, anche senza mai una convocazione. */
   if(!sempre&&!_no1254()&&!(!player.addioNaz441&&((player.nationalCaps||0)>0||(player.calendar||[]).some(m=>m&&m.q440&&m.s440===c.sT))))return null;

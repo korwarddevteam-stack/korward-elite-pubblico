@@ -14,7 +14,7 @@ console.log('C) sorgente');
 (html.split('const cpPen=!sim.won&&sim.drew&&(cupWon||!_no1351())').length - 1 === 2) ? ok('Coppa simulata: rigori detti anche all\'eliminazione (2 percorsi)') : ko('Coppa simulata: cpPen senza il caso eliminazione');
 html.includes('const cpPen=!sim.won&&sim.drew&&(koWon||!_no1351())') ? ok('KO europeo simulato: rigori detti anche all\'eliminazione') : ko('KO europeo simulato: cpPen senza il caso eliminazione');
 (html.split('cupRound===4&&!_no1351()?"Coppa vinta":"passi il turno"').length - 1 === 2) ? ok('finale vinta = «Coppa vinta» nelle Notizie (2 percorsi)') : ko('finale vinta scritta «passi il turno»');
-html.includes('won?(isChamp&&!_no1351()?"🏆 CAMPIONE":"✅ PASSA"):"❌ ELIMINATO"}${sim.drew&&!_no1351()?" · ai rigori":""}') ? ok('KO europeo simulato (Simula): campione e rigori detti') : ko('KO europeo simulato (Simula): finale vinta «PASSA», rigori taciuti');
+html.includes('won?(isChamp&&!_no1351()?"🏆 CAMPIONE":"✅ PASSA"):perso1867(phase==="final","❌ ELIMINATO")}${sim.drew&&!_no1351()?" · ai rigori":""}')/* [giro 1867] la sconfitta in finale e' «finale persa» */ ? ok('KO europeo simulato (Simula): campione e rigori detti') : ko('KO europeo simulato (Simula): finale vinta «PASSA», rigori taciuti');
 html.includes('classifica440(_c440n)||[]).find(x=>x.n===_c440n.nation)') ? ok('punti delle qualificazioni dal girone vero') : ko('punti delle qualificazioni contati solo sul ritorno');
 html.includes('_em35.phase==="qualificazioni"&&(_em35.qualWeeks||[]).indexOf(weekVal)>=0') ? ok('sosta della qualificazione: niente «ti avrebbe convocato, ma»') : ko('sosta della qualificazione: torna «ti avrebbe convocato, ma»');
 const srv = await startServer(); const port = srv.address().port; const browser = await launchBrowser();
