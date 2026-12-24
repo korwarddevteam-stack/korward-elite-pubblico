@@ -33,8 +33,8 @@ await page.addInitScript(([glb, vero]) => { window.__CPM_GLB = !!glb; if (vero) 
 const log = (...a) => console.log(...a);
 const VERSIONE = (() => { try { return (fs.readFileSync(new URL('../../CARRIER-MANAGER-AV.html', import.meta.url), 'utf8').match(/GAME_VERSION="([0-9.]+)"/) || [])[1] || '?'; } catch (e) { return '?'; } })(); log('RIS VERSIONE PROVATA', VERSIONE); log('RIS PERCORSO', VERO ? 'gioco vero (__CPM_COMEVERO703)' : 'banco (CPM_BANCO=1)');
 const cdp = await ctx.newCDPSession(page);
-const mis = async () => { try { await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage'); } catch (e) {}
-  return page.evaluate(() => ({ heap: Math.round(performance.memory.usedJSHeapSize / 1e6), dom: document.getElementsByTagName('*').length, tele: document.getElementsByTagName('canvas').length, gap: Math.round(window.__MAXGAP) })).catch(() => null); };
+const mis = async () => { const grezzo = await page.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1e6)).catch(() => null); const nAgg = await page.evaluate(() => Object.getOwnPropertyNames(window).filter(x => /^__CPM/.test(x)).length).catch(() => null); try { await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage'); } catch (e) {}
+  return page.evaluate(([g, n]) => ({ grezzo: g, agganci: n, heap: Math.round(performance.memory.usedJSHeapSize / 1e6), dom: document.getElementsByTagName('*').length, tele: document.getElementsByTagName('canvas').length, gap: Math.round(window.__MAXGAP) }), [grezzo, nAgg]).catch(() => null); };
 const testo = () => page.evaluate(() => document.body.innerText).catch(() => '');
 const t00 = Date.now();
 
@@ -156,7 +156,7 @@ if (senza && senza.heap > HEAP_MAX) prob.push(`heap finale SENZA agganci ${senza
 if (giocate >= 3) { const cr = (fin.heap - righe[1].heap) / Math.max(1, giocate - 1); log('RIS crescita media heap dalla 1ª partita:', cr.toFixed(1), 'MB/partita'); /* con gli agganci di collaudo accesi la crescita e' gonfiata: solo informativa */ }
 if (gap > BLOCCO_MAX) prob.push(`blocco della pagina di ${Math.round(gap)} ms (> ${BLOCCO_MAX})`);
 errori.forEach(e => prob.push(e));
-log('TABELLA n | heap MB | dom | tele | attesa s | durata s | blocco max ms'); righe.forEach(r => log(`${r.n} | ${r.heap} | ${r.dom} | ${r.tele} | ${Math.round(r.attesa / 1000)} | ${Math.round(r.durata / 1000)} | ${r.gap}`));
+log('TABELLA n | heap MB dopo GC (grezzo, agganci __CPM*) | dom | tele | attesa s | durata s | blocco max ms'); righe.forEach(r => log(`${r.n} | ${r.heap} (grezzo ${r.grezzo}, agganci ${r.agganci}) | ${r.dom} | ${r.tele} | ${Math.round(r.attesa / 1000)} | ${Math.round(r.durata / 1000)} | ${r.gap}`));
 log('MAX-BLOCCO-MS', Math.round(gap), 'PARTITE-GIOCATE', giocate, 'GLB', GLB);
 if (process.env.CPM_OUT) fs.writeFileSync(process.env.CPM_OUT, JSON.stringify({ righe, prob, giocate, gap, glb: GLB, tHome }, null, 1));
 prob.forEach(p => log('PROBLEMA', p)); log(prob.length ? `ROSSO: ${prob.length} problemi` : 'VERDE', '· versione provata', VERSIONE);
