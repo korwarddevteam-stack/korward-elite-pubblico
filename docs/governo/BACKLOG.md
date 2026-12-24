@@ -532,6 +532,13 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2375 | 24/12 | giro 2148: le riserve siedono sulla panca | giro (treno 24/12) | FATTO — su main con la 7.999.695 (24/12) | — | — | — | — |
 | PO-2277 | 24/12 | giro 2050: mani e vestiti nelle scene fuori dal campo (dita, penna, punta rossa, nastro, inguine) | giro (treno 24/12) | FATTO — su main con la 7.999.695 (24/12) | — | — | — | — |
 | PO-2269 | 24/12 | giro 2042: verifica delle panchine nuove, solo misura | giro (treno 24/12) | FATTO — su main con la 7.999.695 (24/12) | — | — | — | — |
+| PO-2403 | 24/12 | giro 2176: l'ombra della tribuna sul campo non si sposta piu' con la telecamera | giro (treno 24/12) | FATTO — su main con la 7.999.696 (24/12) | — | — | — | — |
+| PO-2278 | 24/12 | giro 2051: le scene 3D fuori dal campo perdono le attese vuote in apertura e in coda | giro (treno 24/12) | FATTO — su main con la 7.999.696 (24/12) | — | — | — | — |
+| PO-2279 | 24/12 | giro 2052: mentre i corpi si preparano sotto il nero parata e autografi non si disegnano piu' | giro (treno 24/12) | FATTO — su main con la 7.999.696 (24/12) | — | — | — | — |
+| PO-2355 | 24/12 | giro 2128: il cross respinto sbatte addosso al difensore e schizza via di lato | giro (treno 24/12) | FATTO — su main con la 7.999.696 (24/12) | — | — | — | — |
+| PO-2391 | 24/12 | giro 2164: sulla Home una sola finestra si apre da sola per settimana | giro (treno 24/12) | FATTO — su main con la 7.999.696 (24/12) | — | — | — | — |
+| PO-2405 | 24/12 | giro 2178: primi piani degli highlights solo nei momenti che contano, negli altri si parte sull'azione (scelta di Antonio: una via di mezzo) | giro (treno 24/12) | FATTO — su main con la 7.999.696 (24/12) | — | — | — | — |
+| PO-2406 | 24/12 | giro 2179: tiro del compagno fuori, la camera non resta sulla porta vuota | giro (treno 24/12) | FATTO — su main con la 7.999.696 (24/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
