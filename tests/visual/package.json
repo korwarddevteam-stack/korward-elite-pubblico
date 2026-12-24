@@ -1826,6 +1826,7 @@
     "arbitro-1790": "node arbitro-1790.mjs && FL=__CPM_NO_G1790 node arbitro-1790.mjs",
     "scarpe-1791": "node scarpe-1791.mjs && FL=__CPM_NO_G1791 node scarpe-1791.mjs",
     "suola-1794": "node suola-1794.mjs",
+    "collo-luce-1994": "node collo-luce-1994.mjs",
     "colletto-1993": "node colletto-1993.mjs",
     "stemma-1992": "node stemma-1992.mjs",
     "porta-1991": "node porta-1991.mjs",
