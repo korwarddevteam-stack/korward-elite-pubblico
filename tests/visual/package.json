@@ -919,6 +919,8 @@
     "viaggi-1759": "node viaggi-1759.mjs",
     "scuola-1770": "node scuola-1770.mjs",
     "spot-1773": "node spot-1773.mjs",
+    "ufficio-1771": "node ufficio-1771.mjs",
+    "ritiro-1774": "node ritiro-1774.mjs",
     "ospedale-1772": "node ospedale-1772.mjs",
     "aereo-1181": "node aereo-1181.mjs",
     "ritiro-1182": "node ritiro-1182.mjs",
