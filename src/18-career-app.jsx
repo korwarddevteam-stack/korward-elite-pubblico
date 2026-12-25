@@ -2153,6 +2153,10 @@ const getThisWeekMatchday=()=>{
   const openingGate=()=>{const pend=openingPending();if(!pend.length)return false;
     setScreen("dashboard");setTab("dashboard");
     setOpeningWizTot(t=>Math.max(t,pend.length));setOpeningWiz(true);return true;};
+  /* [giro 2389 · PO-2616] L'APERTURA NON SI INTERROMPE: tornati dal ritiro, dalla serata di presentazione o dalla scelta della maglia si finiva
+     sulla Home a ricercare «Avvia Stagione» (due volte a stagione). Ora, se restano passi, la finestra riprende da sola da dove eri.
+     Vale solo per chi è partito dalla finestra. Rosso __CPM_NO_G2389. */
+  const riprendi2389Ref=useRef(false);
   // Handler CONDIVISI card⟷wizard (una sola logica di effetti):
   /* [7.292.0 direttiva PO] LA SERATA DI PRESENTAZIONE, evento pre-campionato: stato dei beat + chiusura. */
   const[presEvent,setPresEvent]=useState(null);/* {beat} */
@@ -2200,6 +2204,8 @@ const getThisWeekMatchday=()=>{
      gerarchie/amichevoli) è derivato dai motori puri ritiroPlan/ritiroHierarchyVerdict/ritiroFriendlies;
      l'unica scelta dell'eroe è COMPORTAMENTALE (impegno/gruppo/concentrazione), mai organizzativa. */
   const[ritiroEvent,setRitiroEvent]=useState(null);/* {beat} */
+  useEffect(()=>{if(!riprendi2389Ref.current||ritiroEvent||presEvent||jerseyPickModal)return;riprendi2389Ref.current=false;
+    if(typeof window!=='undefined'&&window.__CPM_NO_G2389)return;if((player.week||1)===1&&screen==="dashboard")openingGate();},[ritiroEvent,presEvent,jerseyPickModal]);
   /* [giro 2228 · PO-2455, Antonio 24/12 «migliora tutti i dettagli 3D»] I COMPAGNI DEL RITIRO CON LO STESSO VISO. Misurato (384x758, banco): il
      campo del ritiro chiede 12 volti insieme, la cottura ne fa uno alla volta (circa 0,5 s l'uno piu' la lettura) e il velo del giro 1029 si alza
      comunque dopo 10 s: 5 compagni su 12 si vedevano con la testa del pacchetto, uguale per tutti. Ora i volti si mettono in fila appena si apre
@@ -10539,7 +10545,7 @@ const getThisWeekMatchday=()=>{
             {k==="ritiro"&&(()=>{const _pl=ritiroPlan(player);return(<div>
               <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>{_pl.loc.e} La società ha scelto: <strong style={{color:TH.text}}>{_pl.days} giorni a {_pl.loc.n}</strong> ({_pl.loc.clima}). Il pullman parte per il <strong>ritiro pre-campionato</strong>: preparazione decisa dallo staff, gerarchie del mister, amichevoli. Tu pensa a farti trovare pronto.</div>
               <div data-azione1536="1" style={{display:"flex",gap:8}}>
-                <Btn v="primary" fw onClick={()=>{setOpeningWiz(false);setRitiroEvent({beat:0});}}>🚌 Parti per il ritiro</Btn>
+                <Btn v="primary" fw onClick={()=>{setOpeningWiz(false);riprendi2389Ref.current=true;setRitiroEvent({beat:0});}}>🚌 Parti per il ritiro</Btn>
                 <Btn v="ghost" onClick={()=>doRitiro2(null)} style={{flexShrink:0}}>Salta il racconto</Btn>
               </div>
               <div style={{fontSize:FS.caption,color:TH.faint,marginTop:6}}>Anche saltando, ritiro e amichevoli si giocano lo stesso: perdi solo il racconto (e la tua scelta di atteggiamento).</div>
@@ -10595,9 +10601,9 @@ const getThisWeekMatchday=()=>{
               <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>👕 Il magazziniere aspetta: che numero vestirai quest'anno? Il tuo attuale è <strong style={{color:TH.text}}>#{player.jerseyNum||10}</strong>.</div>
               <div data-azione1536="1" style={{display:"flex",gap:8}}>
                 <Btn v="primary" fw onClick={()=>setPlayer(p=>({...p,jerseyNumSeason:p.season||1}))}>Tieni #{player.jerseyNum||10}</Btn>
-                <Btn v="ghost" onClick={()=>{setOpeningWiz(false);setJerseyPickModal(true);}} style={{flexShrink:0}}>👕 Scegli</Btn>
+                <Btn v="ghost" onClick={()=>{setOpeningWiz(false);riprendi2389Ref.current=true;setJerseyPickModal(true);}} style={{flexShrink:0}}>👕 Scegli</Btn>
               </div>
-              <div style={{fontSize:FS.caption,color:TH.faint,marginTop:6}}>{_no190("A")?"Se scegli un numero nuovo, riprendi il wizard col tasto Avanza.":"Se scegli un numero nuovo, poi torni qui col tasto Avanza."}</div>
+              <div style={{fontSize:FS.caption,color:TH.faint,marginTop:6}}>{_no190("A")?"Se scegli un numero nuovo, riprendi il wizard col tasto Avanza.":((typeof window!=="undefined"&&window.__CPM_NO_G2389)?"Se scegli un numero nuovo, poi torni qui col tasto Avanza.":"Se scegli un numero nuovo, poi si riprende da qui.")}</div>
             </div>)}
             {k==="addio"&&(<div>
               <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>🏁 Hai <strong style={{color:TH.text}}>{player.age} anni</strong>. Nello spogliatoio nessuno lo chiede ad alta voce, ma la domanda gira: <strong style={{color:TH.text}}>è l'ultima stagione?</strong> Annunciarlo adesso trasforma ogni partita in un saluto — {_g200x()?"ogni stadio vorrà salutarti.":"ogni stadio vorra' salutarti."}</div>{/* [giro 200 · PO-448 p.9] accento, non apostrofo */}
@@ -10613,10 +10619,10 @@ const getThisWeekMatchday=()=>{
             {k==="presentazione"&&(<div>
               <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>🏟️ Lo stadio si riempie per la <strong style={{color:TH.text}}>serata di presentazione</strong>: luci accese, speaker al centrocampo e la squadra schierata davanti ai tifosi. Il campionato comincia dopo.</div>
               <div data-azione1536="1" style={{display:"flex",gap:8}}>
-                <Btn v="primary" fw onClick={()=>{setOpeningWiz(false);setPresEvent({beat:0});}}>🏟️ Vai allo stadio</Btn>
+                <Btn v="primary" fw onClick={()=>{setOpeningWiz(false);riprendi2389Ref.current=true;setPresEvent({beat:0});}}>🏟️ Vai allo stadio</Btn>
                 <Btn v="ghost" onClick={doSerataPres} style={{flexShrink:0}}>Salta</Btn>
               </div>
-              <div style={{fontSize:FS.caption,color:TH.faint,marginTop:6}}>{_no190("A")?"Dopo la presentazione riprendi il wizard col tasto Avanza.":"Dopo la presentazione si riparte da qui col tasto Avanza."}</div>
+              <div style={{fontSize:FS.caption,color:TH.faint,marginTop:6}}>{_no190("A")?"Dopo la presentazione riprendi il wizard col tasto Avanza.":((typeof window!=="undefined"&&window.__CPM_NO_G2389)?"Dopo la presentazione si riparte da qui col tasto Avanza.":"Dopo la presentazione si riparte da qui.")}</div>
             </div>)}
             {k==="sorteggi"&&(<div>
               <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>🎱 <strong>La notte dei sorteggi</strong> · {_ecNW} — le urne sono pronte: estrai le tue avversarie del girone.</div>
@@ -10649,7 +10655,7 @@ const getThisWeekMatchday=()=>{
                 const t=f.length?f.join(", "):"tutto pronto";return t.charAt(0).toUpperCase()+t.slice(1)+": ora parla il campo.";})()}</div>
               <Btn data-azione1536="1" v="primary" fw onClick={_wdone}>Si parte! →</Btn>
             </div>)}
-            {k&&<button onClick={_wclose} style={{display:"block",margin:"12px auto 0",background:"none",border:"none",color:TH.faint,fontSize:FS.caption,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Chiudi — riprendi quando vuoi col tasto Avanza</button>}
+            {k&&<button onClick={_wclose} style={{display:"block",margin:"12px auto 0",background:"none",border:"none",color:TH.faint,fontSize:FS.caption,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Chiudi — riprendi quando vuoi con «Avvia Stagione»</button>}
           </Modal>);})()}
       {euroGroupModal&&(
         <Modal open dismissable={false} width={400}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}

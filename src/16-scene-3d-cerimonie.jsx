@@ -199,8 +199,21 @@ function getSeasonHeadline(goals,assists,playerPos,isChampion,isRelegated,extra)
   if(assists>=12)return"\"Il regista dei record\"";
   if(playerPos===1&&!isChampion)return"\"Sfiorata la gloria\"";
   if(playerPos<=3)return"\"Stagione di alto livello\"";
+  const _f2390=titoloFatti2390(goals,assists,e);if(_f2390)return"\""+_f2390+"\"";
   return"\"Stagione completata\"";
 }
+/* [giro 2390 · PO-2617] IL TITOLO DELLA TUA STAGIONE DICE QUALCOSA. Fuori dai primi quattro e sotto i 15 gol (cioè quasi tutte le stagioni) il
+   bilancio si apriva con «Stagione completata». Ora il titolo prende il fatto più bello che c'è davvero: stagione record, doppia cifra,
+   gol e assist, salvezza sul filo, poco spazio, metà classifica. Rosso __CPM_NO_G2390. */
+function titoloFatti2390(goals,assists,e){if(typeof window!=='undefined'&&window.__CPM_NO_G2390)return null;
+  const per={};(e.storico||[]).forEach(h=>{if(h&&h.season<e.season)per[h.season]=(per[h.season]||0)+(h.goals||0);});const v=Object.values(per);
+  if(v.length&&goals>=5&&goals>Math.max(...v))return`Mai così tanti gol: ${goals} in una stagione`;
+  if(goals>=10)return`In doppia cifra: ${goals} gol`;
+  if(goals+assists>=10)return`${goals} gol e ${assists} assist: c'era quando serviva`;
+  if(e.salvi)return"Salvi per un soffio";
+  if((e.matches||0)<10)return"Poco spazio, tanta voglia di riprovarci";
+  if(e.pos>=0&&e.n>0)return e.pos<e.n/2?"Nella parte alta della classifica":"Un anno di battaglia in fondo alla classifica";
+  return null;}
 function getBestSeasonMatch(matchHistory){
   if(!matchHistory||!matchHistory.length)return null;
   return[...matchHistory].sort(function(a,b){
@@ -7250,6 +7263,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
   const _tutti201=!(typeof window!=='undefined'&&window.__CPM_NO_TUTTI201);
   const _mom201=_tutti201?_galaSeq.map((a,i)=>({a,i})).filter(x=>x.a.rows&&x.a.rows[0]):_vinti51;
   const _altri51=_tutti201?_galaSeq.filter(a=>!(a.rows&&a.rows[0])):_galaSeq.filter(a=>!(a.rows&&a.rows[0]&&a.rows[0].isPlayer));
+  const BREVE2388=99;/* foglio unico dei vincitori */
   const [g51,setG51]=React.useState(0);// 0 apertura · 1..N momenti · N+1 riepilogo
   /* [7.999.124 PO-199 collaudo PO 03/10 «Nel galà si deve vedere apertura della busta progressivamente dal terzo al primo, non deve
      comparire subito il vincitore del premio... un po' di suspense»] Ogni premio si apre in quattro tempi: la busta (0), il terzo
@@ -7275,17 +7289,18 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
     </div>);};
   return(
     <div style={{width:"100%"}}>
-      {_galaOn&&_g51&&(()=>{const N=_mom201.length;const mom=g51>=1&&g51<=N?_mom201[g51-1]:null;const rie=g51>N;
+      {_galaOn&&_g51&&(()=>{const N=_mom201.length;const mom=g51>=1&&g51<=N?_mom201[g51-1]:null;const breve=g51===BREVE2388;const rie=g51>N&&!breve;
         const _fig=(nome,me,l)=>{try{return <Figurina tipo="giocatore" chiave={me?((player&&player.name)||"eroe"):(nome||"npc")} larg={l}/>;}catch(_e){return null;}};
         const _num=(c,k)=>c&&c.goals!=null&&(k==="capo"||k==="scarpa"||k==="oro"||k==="mvp")?c.goals:null;
         const _chiudi=()=>setGalaOff(true);
         const _fuori2246=!(typeof window!=='undefined'&&window.__CPM_NO_G2246)&&!_galaSeq.some(a=>(a.rows||[]).some(r=>r&&r.isPlayer));
+        const _breve2388=_fuori2246&&!(typeof window!=='undefined'&&window.__CPM_NO_G2388);
         const _rv199=(typeof window!=='undefined'&&window.__CPM_NO_BUSTA199)?3:busta199;
         return(<div data-cpm="gala51" style={{position:"fixed",inset:0,zIndex:9997,background:"#07060c"}}>
           <GalaStage3D beat={mom&&_rv199>=3?3:0} act={mom?mom.i:(g51===0?0:1)} heroWins={!!mom&&_rv199>=3&&!!(mom.a.rows&&mom.a.rows[0]&&mom.a.rows[0].isPlayer)} avatarId={player.avatarId||0} seed={_semeGala1912(player&&player.name,season)} senzaCorpi={false}/>
           <div style={{position:"absolute",inset:0,background:"linear-gradient(180deg,rgba(7,6,12,0.45) 0%,rgba(7,6,12,0) 16%,rgba(7,6,12,0) 60%,rgba(7,6,12,0.7) 100%)",pointerEvents:"none"}}/>
           <div style={{position:"absolute",top:"calc(14px + env(safe-area-inset-top, 0px))",left:0,right:0,textAlign:"center",fontSize:FS.caption,fontWeight:FW.bold,color:"#d4a017",textTransform:"uppercase",letterSpacing:2.4}}>
-            {mom?`Premio · ${mom.a.title}`:rie?"Gli altri premi della serata":`La notte del Galà · Stagione ${season}`}</div>
+            {mom?`Premio · ${mom.a.title}`:breve?"I vincitori della serata":rie?"Gli altri premi della serata":`La notte del Galà · Stagione ${season}`}</div>
           <div data-cpm="gala51-fascia" style={{position:"absolute",left:12,right:12,bottom:"calc(16px + env(safe-area-inset-bottom, 0px))",maxWidth:460,margin:"0 auto",display:"flex",flexDirection:"column",gap:6}}>
             {g51===0&&(<React.Fragment>
               <span style={{alignSelf:"flex-start",background:(_no108("22")?TH.primary:TINTE.oro),color:(_no108("22")?"#fff":TINTE.bg),fontSize:FS.caption,fontWeight:FW.black,letterSpacing:1.6,textTransform:"uppercase",padding:"3px 9px",borderRadius:RAD.xs}}>{(()=>{const Nt=(typeof window!=="undefined"&&window.__CPM_NO_PICCOLI85)?N:_mom201.filter(x=>(!(typeof window!=="undefined"&&window.__CPM_NO_G1354))?!!(x.a.rows&&x.a.rows[0]&&x.a.rows[0].isPlayer):(x.a.rows||[]).some(r=>r&&r.isPlayer)).length;/* [giro 1354 · PO-1581] «1 è per te» conta i premi VINTI (primo della busta), non i podi: col 2° posto all'MVP la serata diceva «1 è per te» e poi il premio andava a un altro. Rosso __CPM_NO_G1354. */return `Stasera ${_galaSeq.length} ${_galaSeq.length===1?"premio":"premi"}`+(Nt===0&&!(typeof window!=="undefined"&&window.__CPM_NO_PICCOLI85)?"":` · ${Nt===0?"nessuno per te":Nt===1?"1 è per te":Nt+" sono per te"}`);})()}</span>
@@ -7298,8 +7313,12 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
               </div>
               {/* [giro 2246 · PO-2473] se non sei fra i primi tre di nessun premio la serata chiede una quindicina di tocchi per gli altri: «Salta il
                  galà» diventa il tasto principale, la serata intera resta un tocco sotto. Rosso __CPM_NO_G2246. */}
-              {_fuori2246&&<Btn v="primary" fw data-cpm="salta-gala" data-evidenza2246="1" style={{minHeight:44}} onClick={_chiudi}>Salta il galà</Btn>}
-              <Btn v={_fuori2246?"secondary":"primary"} fw style={_fuori2246?{minHeight:44}:undefined} onClick={()=>setG51(1)}>{N>0?"Apri la busta":"Vedi i premi della serata"}</Btn>
+              {/* [giro 2388 · PO-2615] IL GALÀ IN BREVE: fuori dai primi tre la scelta era fra saltare tutto (e non sapere chi ha vinto) e una ventina di
+                 tocchi per le buste degli altri. Ora il tasto principale apre un solo foglio nella stessa sala: tutti i vincitori, poi il bilancio.
+                 Le buste una per una e «Salta» restano sotto. Con un podio tuo la serata è quella di sempre (PO-199). Rosso __CPM_NO_G2388. */}
+              {_breve2388&&<Btn v="primary" fw data-cpm="gala-breve2388" style={{minHeight:44}} onClick={()=>setG51(BREVE2388)}>Chi ha vinto, in breve</Btn>}
+              {_fuori2246&&!_breve2388&&<Btn v="primary" fw data-cpm="salta-gala" data-evidenza2246="1" style={{minHeight:44}} onClick={_chiudi}>Salta il galà</Btn>}
+              <Btn v={_fuori2246?"secondary":"primary"} fw style={_fuori2246?{minHeight:44}:undefined} onClick={()=>setG51(1)}>{N>0?(_breve2388?"Apri le buste una per una":"Apri la busta"):"Vedi i premi della serata"}</Btn>
             </React.Fragment>)}
             {mom&&_rv199<3&&(()=>{const rows=mom.a.rows||[];const _pos=[{k:2,l:"3° posto"},{k:1,l:"2° posto"}];return(<React.Fragment>
               <span style={{alignSelf:"flex-start",background:(_no108("22")?TH.primary:TINTE.oro),color:(_no108("22")?"#fff":TINTE.bg),fontSize:FS.caption,fontWeight:FW.black,letterSpacing:1.6,textTransform:"uppercase",padding:"3px 9px",borderRadius:RAD.xs}}>{mom.a.e} {mom.a.title} · {(!(typeof window!=="undefined"&&window.__CPM_NO_PICCOLI85)&&(mom.a.key==="scarpa"||mom.a.key==="oro"))?"Europa":lg}</span>
@@ -7347,6 +7366,21 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
               </div>
               <Btn v="primary" fw onClick={()=>{if(g51>=N&&!_altri51.length)_chiudi();else setG51(x=>x+1);}}>{g51<N?"Prossimo premio →":_altri51.length?"Gli altri premi →":"Vai al bilancio della stagione →"}</Btn>
             </React.Fragment>);})()}
+            {breve&&(<React.Fragment>
+              <div data-cpm="gala-vincitori2388" style={{background:TINTE.sup,border:"1px solid "+TINTE.bordo,borderRadius:RAD.sm,padding:"4px 10px",maxHeight:"62vh",overflowY:"auto",boxShadow:"0 6px 18px rgba(0,0,0,0.4)"}}>
+                {_mom201.map(({a},i)=>{const w=a.rows[0];const ng=_num(w,a.key);return(
+                  <div key={a.key} data-riga2388={a.key} style={{display:"flex",alignItems:"center",gap:10,padding:"7px 0",borderTop:i?"1px solid "+TH.divider:"none",minWidth:0,animation:`logoIn 0.45s ease-out ${i*0.12}s both`}}>
+                    {_fig(w.name,false,26)}
+                    <div style={{flex:1,minWidth:0}}>
+                      <div style={{fontSize:FS.caption,color:TINTE.oro,fontWeight:FW.bold}}>{a.e} {a.title}</div>
+                      <div style={{fontSize:FS.small,fontWeight:FW.black,color:TH.text,overflowWrap:"anywhere"}}>{w.name}</div>
+                      {w.club&&<div style={{fontSize:FS.caption,color:TH.muted,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{w.club}</div>}
+                    </div>
+                    {ng!=null&&<div style={{flexShrink:0,textAlign:"right",fontSize:FS.caption,color:TH.muted}}><b style={{fontSize:FS.subhead,color:TH.text,fontVariantNumeric:"tabular-nums"}}>{ng}</b> gol</div>}
+                  </div>);})}
+              </div>
+              <Btn v="primary" fw style={{minHeight:44}} onClick={_chiudi}>Vai ai tuoi numeri{"\u00a0"}→</Btn>
+            </React.Fragment>)}
             {rie&&(<React.Fragment>
               <span style={{alignSelf:"flex-start",background:(_no108("22")?TH.primary:TINTE.oro),color:(_no108("22")?"#fff":TINTE.bg),fontSize:FS.caption,fontWeight:FW.black,letterSpacing:1.6,textTransform:"uppercase",padding:"3px 9px",borderRadius:RAD.xs}}>Consegnati stasera</span>
               <div style={{background:(_no108("02")?"rgba(255,255,255,0.95)":TINTE.sup),border:"1px solid "+(_no108("02")?"transparent":TINTE.bordo),borderRadius:RAD.sm,padding:"8px 10px",display:"flex",flexDirection:"column",gap:6,boxShadow:"0 6px 18px rgba(0,0,0,0.4)"}}>
@@ -7360,7 +7394,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
               </div>
               <Btn v="primary" fw onClick={_chiudi}>Vai al bilancio della stagione →</Btn>
             </React.Fragment>)}
-            {!rie&&!(_fuori2246&&g51===0)&&<button data-cpm="salta-gala" onClick={_chiudi} style={{alignSelf:"center",background:"none",border:"none",...(_no108("18")?{}:{minHeight:44,minWidth:120,padding:"0 16px"}),color:"rgba(255,255,255,0.75)",fontSize:FS.caption,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Salta il galà</button>}
+            {!rie&&!breve&&!(_fuori2246&&!_breve2388&&g51===0)&&<button data-cpm="salta-gala" onClick={_chiudi} style={{alignSelf:"center",background:"none",border:"none",...(_no108("18")?{}:{minHeight:44,minWidth:120,padding:"0 16px"}),color:"rgba(255,255,255,0.75)",fontSize:FS.caption,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Salta il galà</button>}
           </div>
         </div>);})()}
       {_galaOn&&!_g51&&(
@@ -7701,7 +7735,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
   const statusEmoji=isChampion?"🏆":_isCL132?"🌍":_isEL132?"🟠":_isConL132?"🟢":isPromoted?"⬆️":isRelegated?"⬇️":"🏁";
   const statusLabel=isChampion?"CAMPIONE!":_isCL132?"COPPA CAMPIONI":_isEL132?"COPPA EUROPA":_isConL132?"COPPA CONFERENCE":isPromoted?"PROMOZIONE":isRelegated?"RETROCESSIONE":"Fine stagione";// 5.49.3: nomi competizioni di fantasia (de-branding)
   const phase=getCareerPhase(player.age||17);
-  const _extraNarr100={coachStyle:player.coach?.style,clubPrestige:club?.p||60,season:season||1,isPromoted,euroChamp:euro?.champion,cupChamp:player.cup?.champion};
+  const _extraNarr100={coachStyle:player.coach?.style,clubPrestige:club?.p||60,season:season||1,isPromoted,euroChamp:euro?.champion,cupChamp:player.cup?.champion,/* [giro 2390] */storico:player.history,matches:playerStats.matches||0,pos:playerPos,n:numTeams,salvi:_hasLower98&&!_isYouth99&&!isRelegated&&playerPos>=numTeams-5};
   const narrative=getSeasonNarrative(playerStats.goals||0,playerStats.assists||0,playerStats.matches||0,playerPos,numTeams,isChampion,isRelegated,_extraNarr100);
   const headline=getSeasonHeadline(playerStats.goals||0,playerStats.assists||0,playerPos,isChampion,isRelegated,_extraNarr100);
   // Sprint 100: pick contextual coach dialog
