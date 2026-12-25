@@ -8,3 +8,5 @@
 - **Interruttore:** `__CPM_NO_G2367`. **Guardiano:** `npm run barriera-tempo-2367`.
 - **Controllo corretto:** `barriera-vera-439` giudicava anche i primi fotogrammi, sotto lo stacco nero, prima che il pallone fosse sul punto. Soglie invariate.
 - **Non cambia:** esiti e probabilità.
+- **Seconda parte (rosso `__CPM_NO_G2367B`):** dopo l'unione con la 7.999.710 `corpo-tiro-2314` contava 3-4 scatti del braccio di chi tira (24-30 gradi in un fotogramma). Causa: al cambio fra corsa e scatto la clip che entra stava in un altro punto del passo. Ora parte dallo stesso punto: 0-1 scatti.
+- **Terza parte (rosso `__CPM_NO_G2367C`):** nella partita v603-1 di `barriera-vera-439` un avversario fuori dalla barriera era a 9,04 m dal pallone al momento della scelta. La distanza di 10,15 m (giro 418) valeva solo a corpi congelati: ora vale fino al calcio.

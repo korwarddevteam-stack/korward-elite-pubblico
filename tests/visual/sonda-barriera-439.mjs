@@ -92,10 +92,10 @@ export function giudica(sc) {
   const C0 = sc.campioni.filter(c => String(c.sit) === sit); sc.altre = sc.campioni.length - C0.length;
   /* [giro 2366] L'APERTURA. La barriera nasce gia' al posto giusto rispetto al punto della punizione, ma il pallone ci arriva in pochi fotogrammi: al ritmo
      del telefono (film-1700, 33 ms) il terzo fotogramma, 66 ms, sotto lo stacco nero che ne dura 350; su un banco a 3-6 fotogrammi al secondo sono invece
-     fino a sei letture. Non si giudicano: le letture sotto lo stacco nero e quelle d'apertura (solo hl_intro) finche' il pallone non e' sul suo punto,
+     fino a sei letture. Non si giudicano solo le letture d'apertura (hl_intro) finche' il pallone non e' sul suo punto,
      cioe' dove sta nell'ultima lettura. Dalla prima lettura col pallone al suo posto in poi vale tutto. */
-  const _u = C0[C0.length - 1], _i = C0.findIndex((c, i) => c.ph !== 'hl_intro' || (!c.cut && !(i === 0 && !c.n) /* il primo fotogramma, prima della passata della barriera */ && Math.hypot(c.ball[0] - _u.ball[0], c.ball[1] - _u.ball[1]) < 0.05));
-  const C = _i < 0 ? [] : C0.slice(_i).filter(c => !c.cut); sc.ap = C0.length - C.length; if (!C.length) return { ng: 'nessun campione', motivi: ['non giudicata'] };
+  const _u = C0[C0.length - 1], _i = C0.findIndex((c, i) => c.ph !== 'hl_intro' || (!(i === 0 && !c.n) /* il primo fotogramma, prima della passata della barriera */ && Math.hypot(c.ball[0] - _u.ball[0], c.ball[1] - _u.ball[1]) < 0.05));
+  const C = _i < 0 ? [] : C0.slice(_i); sc.ap = C0.length - C.length; if (!C.length) return { ng: 'nessun campione', motivi: ['non giudicata'] };
   /* il primo fotogramma della scena: il testimone gira PRIMA della passata che scrive la barriera della scena nuova (_w72, src/12),
      quindi non ha ancora i suoi uomini (misurato: n=0 con 4 corpi gia' a 9,15 m). Li' vale la barriera riconosciuta dai corpi,
      dichiarata nel conto (geo). */
