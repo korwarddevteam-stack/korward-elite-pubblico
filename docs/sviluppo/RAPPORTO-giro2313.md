@@ -8,8 +8,8 @@ Quindici tiri filmati a passo fisso (33 ms per fotogramma, corpi accesi), rotazi
 
 | | prima | dopo |
 |---|---|---|
-| scatti delle braccia | 96 | 14 |
-| scatti delle gambe | 77 | 30 |
+| scatti delle braccia | 85 | 14 |
+| scatti delle gambe | 55 | 29 |
 
 ## Cause e correzioni
 - **2313** Il difensore più vicino si buttava anche a pallone già passato, da dietro o troppo di lato (circa 10 scene su 12), e rialzandosi
