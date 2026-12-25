@@ -4871,7 +4871,7 @@ function Filo2794({player,chiave,onCalendario}){
   useEffect(()=>{setAp(null);try{const el=rif.current,q=el&&el.querySelector('[data-w="'+w+'"]');if(q)el.scrollLeft=Math.max(0,q.offsetLeft-el.offsetLeft-(el.clientWidth-q.offsetWidth)/2);}catch(_e){}},[w,player.season]);
   const chi=(m)=>{const c=CLUBS.find(x=>x.id===m.opponentId);return c?c.a:String(m.opponentName||"?").replace(/^(FC|AC|AS|US|SC)\s+/i,"").slice(0,3).toUpperCase();};
   const col=(r)=>r.won?"#4ade80":r.drew?"#e5e7eb":"#fca5a5";
-  const sel=ap&&per[ap]||null;
+  const sel=ap&&per[ap]||null,vt=m=>{const h=(player.matchHistory||[]).find(x=>x&&x.week===m.week&&(x.season==null||x.season===(player.season||1))&&(!x.opponent||x.opponent===m.opponentName)&&+x.rating>0);return h?(+h.rating).toFixed(1).replace(".",","):"";};
   return(<section data-cpm="filo2794" aria-label="La stagione, settimana per settimana" style={{marginBottom:_sb(SP.md)}}>
     <div data-cpm="dove2794" className="cpm-num" style={{display:"flex",justifyContent:"space-between",gap:SP.sm,fontSize:FS.small,lineHeight:1.3,color:TINTE.sec,padding:"0 2px 6px"}}><span style={{minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{(player.club&&(player.club.n||player.club.name))||""}</span><span style={{flexShrink:0,fontWeight:FW.bold,color:TINTE.testo}}>{"Settimana "+w}</span></div>
     <div ref={rif} className="f2794-filo">
@@ -4885,13 +4885,14 @@ function Filo2794({player,chiave,onCalendario}){
         </button>);})}
     </div>
     {ap&&<div data-cpm="filo2794-sett" style={{marginTop:6,padding:"8px 12px",borderRadius:RAD.md,background:TINTE.sup,border:"1px solid "+TINTE.bordo,display:"flex",alignItems:"center",justifyContent:"space-between",gap:SP.sm}}>
-      <span style={{fontSize:FS.small,color:TINTE.testo,lineHeight:1.4,minWidth:0}}>{sel?sel.map((m,i)=>{const r=m.played&&m.result;return <span key={i} style={{display:"block"}}><b>{m.opponentName}</b>{(m.isHome!==false?" in casa":" fuori casa")+(r?", "+r.homeScore+"-"+r.awayScore+(r.won?", vinta":r.drew?", pareggiata":", persa"):"")}</span>;}):"Nessuna partita: si riposa."}</span>
+      <span style={{fontSize:FS.small,color:TINTE.testo,lineHeight:1.4,minWidth:0}}>{sel?sel.map((m,i)=>{const r=m.played&&m.result;return <span key={i} style={{display:"block"}}><b>{m.opponentName}</b>{(m.isHome!==false?" in casa":" fuori casa")+(r?", "+r.homeScore+"-"+r.awayScore+(r.won?", vinta":r.drew?", pareggiata":", persa")+(vt(m)?" · voto "+vt(m):""):"")}</span>;}):"Nessuna partita: si riposa."}</span>
       <button type="button" onClick={onCalendario} className="cpm-press" style={{flexShrink:0,minHeight:44,background:"transparent",border:0,color:TINTE.oro,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Calendario ›</button>
     </div>}
   </section>);}
 /* un momento della settimana: una scelta, grande, col suo contenuto gia' aperto */
-function Momento2794({v,n,tot,corpo,onDopo}){const che=v.k==="fase"?"La tua storia":"Da decidere";/* una tappa della storia non e' una scelta */
-  return(<section data-cpm="momento2794" data-k={v.k} aria-label={che+": "+v.t} style={{marginBottom:_sb(SP.md),borderRadius:RAD.xl,background:TH.card,border:"1px solid "+TINTE.oro,overflow:"hidden"}}>
+function Momento2794({v,n,tot,corpo,onDopo}){const rif=useRef(null),[solo,setSolo]=useState(false);const che=v.k==="fase"||solo?"La tua storia":"Da decidere";/* una tappa della storia non e' una scelta */
+  useEffect(()=>{const L=rif.current?[...rif.current.querySelectorAll(".f2794-corpo button")]:[];setSolo(L.length===1&&!/negozia|firma|rispondi|scegli|apri|vai|parla|chiama/i.test(L[0].textContent||""));},[v.k,v.t]);
+  return(<section ref={rif} data-cpm="momento2794" data-k={v.k} aria-label={che+": "+v.t} style={{marginBottom:_sb(SP.md),borderRadius:RAD.xl,background:TH.card,border:"1px solid "+TINTE.oro,overflow:"hidden"}}>
     <div style={{padding:"14px 16px 4px",display:"flex",gap:SP.md,alignItems:"flex-start"}}>
       <span aria-hidden="true" style={{width:48,height:48,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.lg,background:TINTE.tasto,fontSize:FS.h}}>{v.e}</span>
       <span style={{flex:"1 1 0",minWidth:0}}>
@@ -4903,10 +4904,12 @@ function Momento2794({v,n,tot,corpo,onDopo}){const che=v.k==="fase"?"La tua stor
   </section>);}
 /* la settimana senza partita: che cosa succede adesso e chi arriva dopo */
 function Settimana2794({cs,passi,poi,infortunio}){
-  const l=String(cs.label||"").replace(/^[^\p{L}\d]+/u,"");
+  const l0=String(cs.label||"").replace(/^[^\p{L}\d]+/u,""),av=/^avanza/i.test(l0),vi=/^vivi la settimana/i.test(l0)&&!!cs.sub,su=String(cs.sub||"");
+  /* il tasto in basso dice gia' che cosa fare: qui il titolo dice che settimana e' */
+  const l=av?"Settimana di riposo":vi?su.charAt(0).toUpperCase()+su.slice(1):l0;
   return(<section data-cpm="settimana2794" style={{marginBottom:_sb(SP.md),padding:"18px 18px 16px",borderRadius:RAD.xl,background:TINTE.sup,border:"1px solid "+TINTE.bordo,display:"flex",flexDirection:"column",gap:SP.sm}}>
     <span style={{...fsTV(FS.display,FW.black),lineHeight:1.05,color:TINTE.testo,overflowWrap:"anywhere"}}>{l}</span>
-    {cs.sub&&<span style={{fontSize:FS.body,color:TINTE.sec,lineHeight:1.4}}>{cs.sub}</span>}
+    {su&&!av&&!vi&&<span style={{fontSize:FS.body,color:TINTE.sec,lineHeight:1.4}}>{su}</span>}
     {poi&&<span className="cpm-num" style={{fontSize:FS.body,color:TINTE.testo,lineHeight:1.4}}>{"Poi "+(poi.opponentName||"")+(poi.isHome!==false?" in casa":" fuori casa")+", settimana "+poi.week}</span>}
     <Passi2545 passi={passi} style={{justifyContent:"flex-start",marginTop:4}}/>
   </section>);}

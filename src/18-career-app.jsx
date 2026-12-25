@@ -12820,7 +12820,7 @@ const getThisWeekMatchday=()=>{
       {/* Sprint 119 — Return penalty banner (gradual return form penalty) */}
       {tab==="dashboard"&&!player.injured&&(player.returnPenaltyWeeks||0)>0&&(
         <Card bg={TH.bgAmber} border={TH.bdAmber} style={{marginBottom:8,padding:"7px 12px"}}>
-          <div style={{fontSize:FS.caption,color:TH.txAmber}}><strong>🏃 Rientro graduale</strong> — ancora {player.returnPenaltyWeeks} settiman{player.returnPenaltyWeeks===1?"a":"e"} di adattamento. Form ridotta del 6%.</div>
+          <div style={{fontSize:FS.caption,color:TH.txAmber}}><strong>🏃 Rientro graduale</strong> — ancora {player.returnPenaltyWeeks} settiman{player.returnPenaltyWeeks===1?"a":"e"} di adattamento. Forma ridotta del 6%.</div>
         </Card>
       )}
       {/* Sprint 26A — Il Presidente ti convoca (weeks 1-3, once per season) */}
@@ -14231,7 +14231,7 @@ const getThisWeekMatchday=()=>{
                   {_G416&&(()=>{/* [PO-416 — rosso window.__CPM_NO_G416] LA GERARCHIA DEI TIRATORI: primo e secondo rigorista, battitore delle punizioni, e dove sta l'eroe */
                     const _me=player.name||"";const _nm=v=>v?(v.eroe?"Tu":v.nome):"—";const _st=v=>({fontWeight:v&&v.eroe?FW.black:FW.bold,color:v&&v.eroe?TH.brandText:TH.text});
                     const _q2=g=>g<1.5?"ci sei quasi":g<4?"serve ancora un passo":"la strada è lunga";
-                    const _testo=(()=>{const G=_G416,a=G.eroeRig===1,b=G.eroePun===1;let t;const _rg2648=(G.eroeRig===2&&via2549(2648)?"Per i rigori ":"Nei rigori sei "+G.eroeRig+"°: ")+_q2(G.gapRig)+".";/* [giro 2648] «2° Tu» e' gia' nella riga sopra */
+                    const _testo=(()=>{const G=_G416,a=G.eroeRig===1,b=G.eroePun===1;let t;const _rg2648=(G.eroeRig===2&&via2549(2648)?"Per i rigori ":"Nei rigori sei "+G.eroeRig+"°: ")+(G.eroeRig===2&&via2549(2648)&&G.gapRig>=4?"sei il secondo, ma il primo è ancora lontano":_q2(G.gapRig))+".";/* [giro 2648] «2° Tu» e' gia' nella riga sopra */
                       if(a&&b)t="Rigori e punizioni li calci tu.";else if(a)t="I rigori li calci tu. Nelle punizioni sei "+G.eroePun+"°: "+_q2(G.gapPun)+".";
                       else if(b)t="Le punizioni le calci tu. "+_rg2648;
                       else t=_rg2648+" Nelle punizioni sei "+G.eroePun+"°.";
@@ -16152,7 +16152,7 @@ const getThisWeekMatchday=()=>{
                       <div style={{fontSize:FS.body,fontWeight:800,color:TH.text}}>{wageYear} l'anno</div>{_fil&&!player.contractExpired&&(player.contract?.wage||0)>0&&<div className="cpm-num" style={{fontSize:FS.caption,color:TH.muted}}>{Math.round(player.contract.wage).toString().replace(/\B(?=(\d{3})+$)/g,".")+" € a settimana"}</div>}
                     </div>
                     <div style={{background:TH.surface2,borderRadius:RAD.xs,padding:"7px 9px"}}>
-                      <div style={{fontSize:FS.caption,color:TH.muted}}>{_fil?"QUANTO VALI SUL MERCATO":"STIMA MERCATO"}</div>
+                      <div style={{fontSize:FS.caption,color:TH.muted}}>{_fil?"ALTROVE TI DAREBBERO":"STIMA MERCATO"}</div>
                       <div style={{fontSize:FS.body,fontWeight:800,color:isUnderpaid?TH.txRed:_fil?TH.text:TH.txGreen}}>{marketWage} l'anno</div>
                     </div>
                     {!_fil/* [giro 2794] scadenza e stagioni rimaste sono gia' nella barra qui sopra */&&<><div style={{background:TH.surface2,borderRadius:RAD.xs,padding:"7px 9px"}}>

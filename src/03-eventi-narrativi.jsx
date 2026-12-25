@@ -631,7 +631,7 @@ const WEEKLY_IMPULSES=[
     {txt:"😂 Firmo con dedica: «Al mio primo tifoso per sbaglio»",ef:{morale:6,popularity:2}},
     {txt:"😤 Un giorno la fila la farà per me",ef:{form:2,morale:2}},
   ]},
-  {id:"wi_es_bar",once:true,mile:true,cat:"esordio",cond:p=>(p.season||1)===1&&(no1602()||(p.proStatus||"u18")!=="u18"||(typeof ps153Di912==="function"&&ps153Di912(p).chiamate>0))/* [giro 1602] in Primavera la «prima convocazione» e' quella in prima squadra: usciva alla 6ª settimana con 0 convocazioni */,txt:"Il bar del paese ha incorniciato la tua prima convocazione: sta tra la squadra dell'82 e la foto del sindaco.",choices:[
+  {id:"wi_es_bar",once:true,mile:true,cat:"esordio",cond:p=>(p.season||1)===1&&!((p.proStatus||"u18")!=="u18"&&(p.matches||0)>6)/* [giro 2794] la prima convocazione non alla decima partita */&&(no1602()||(p.proStatus||"u18")!=="u18"||(typeof ps153Di912==="function"&&ps153Di912(p).chiamate>0))/* [giro 1602] in Primavera la «prima convocazione» e' quella in prima squadra: usciva alla 6ª settimana con 0 convocazioni */,txt:"Il bar del paese ha incorniciato la tua prima convocazione: sta tra la squadra dell'82 e la foto del sindaco.",choices:[
     {txt:"🥹 Passo a firmare la cornice di persona",ef:{popularity:4,morale:5}},
     {txt:"☕ Caffè pagato per tutti, una volta sola",ef:{popularity:5,bank:-1500,morale:3}},
   ]},
@@ -2274,7 +2274,7 @@ const CAREER_MOMENTS=[
      {txt:"🧘 «Penso solo alla prossima partita.»",ef:{coachTrust:8,form:8,morale:4},mem:"Ignorasti l'hype e lasciasti parlare il campo. Da predestinato a certezza."},
    ]},
   {id:"cm_astro_prima_big",name:"La Prima da Grande",phase:"astro",tier:"raro",
-   trigger:(p)=>(p.proStatus||"u18")==="pro"&&careerPhase(p)==="astro"&&(p.totalMatches||0)>=8&&(p.totalMatches||0)<=60&&(p.squadRole||"rotazione")!=="titolare"&&(p.calendar||[]).some(m=>m&&!m.played&&m.week>=(p.week||1)&&m.week<=(p.week||1)+1)/* [7.161.0 A4] «domani parti titolare» solo con una gara REALE in arrivo, da non-titolare, da pro */,
+   trigger:(p)=>(p.proStatus||"u18")==="pro"&&careerPhase(p)==="astro"&&(p.totalMatches||0)>=8&&(p.totalMatches||0)<=60&&(p.squadRole||"rotazione")!=="titolare"&&!p.injured/* [giro 2794] non a chi e' fermo */&&(p.calendar||[]).some(m=>m&&!m.played&&m.week>=(p.week||1)&&m.week<=(p.week||1)+1)/* [7.161.0 A4] «domani parti titolare» solo con una gara REALE in arrivo, da non-titolare, da pro */,
    prob:0.10,
    txt:"👕 Il mister ti chiama nel suo ufficio: «Domani parti titolare nel big match. Ti sei guadagnato la maglia. Non pensarci troppo.»",
    choices:[
