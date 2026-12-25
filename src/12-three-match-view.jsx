@@ -13385,7 +13385,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           const eC=Pq.heroStandHome!==false;_U.uG.value.y=Pq.shootout?0:((eC===!Pq.hlDef)?1:-1);
           /* pericolo sventato da noi: le mani nei capelli vanno a chi attaccava, l'applauso ai nostri */
           if(Pq.hlDef&&Pq.hlSuccess===true&&_curPh==="hl_result"){let d=sr.current._d2398;if(!d||d.k!==Pq.hlSitKey)d=sr.current._d2398={k:Pq.hlSitKey,v:false,f:false};if(ballArcActive&&ballArcT>0)d.v=true;else if(d.v&&!d.f&&!ballArcActive){d.f=true;sr.current._oh1734={t:0,casa:!eC};}}
-          if(_CPM_TEST&&typeof window!=='undefined'){const F=window.__CPM_G2398F;if(F){_U.uG.value.set(F[0],F[2]||0);_U.uGs.value=F[1];if(F[3]!=null)_U.uT.value=F[3];}const T=window.__CPM_G2398=window.__CPM_G2398||{max:0,n:0};T.t=_U.uG.value.x;T.s=_U.uGs.value;T.y=_U.uG.value.y;T.max=Math.max(T.max,T.t);if(g2)T.n++;}}
+          if(_CPM_TEST&&typeof window!=='undefined'){const F=window.__CPM_G2398F;if(F){_U.uG.value.x=F[0];_U.uG.value.y=F[2]||0;_U.uGs.value=F[1];if(F[3]!=null)_U.uT.value=F[3];}const T=window.__CPM_G2398=window.__CPM_G2398||{max:0,n:0};T.t=_U.uG.value.x;T.s=_U.uGs.value;T.y=_U.uG.value.y;T.max=Math.max(T.max,T.t);if(g2)T.n++;}
+          /* [giro 2471 — rosso __CPM_NO_G2471] l'ingresso: la tribuna si alza e applaude; finito l'ingresso ci si risiede in 3 s */
+          {const zP=_U.uG.value.z;let z=-1;if(_an&&isWalk)z=Math.min(90,walkT);else if(_an&&zP>=0&&!/^hl_/.test(_curPh||"")){z=zP<100?100:zP+dt;if(z>103)z=-1;}
+            if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_G2471F!=null)z=+window.__CPM_G2471F;_U.uG.value.z=z;if(_CPM_TEST&&typeof window!=='undefined'){const T=window.__CPM_G2471=window.__CPM_G2471||{max:-1};T.z=z;T.max=Math.max(T.max,z<100?z:-1);if(z>=100)T.fine=1;}}}
         /* [giro 1734 PO-1961 — rosso __CPM_NO_G1734] LE REAZIONI: occasione mancata (palo, parata, fuori: 2,8 s, solo la tifoseria di chi ha tirato),
            attesa del rigore (tutti in piedi, a braccetto o con le mani giunte), ultimi cinque minuti in bilico (in piedi, chi batte le mani).
            Quattro numeri per fotogramma, smorzati: nessuna matrice riscritta. Testimone __CPM_R1734. */
