@@ -1934,7 +1934,7 @@
     "applauso-1618": "node applauso-1618.mjs",
     "gala-1619": "node gala-1619.mjs",
     "seduto-1710": "node seduto-1710.mjs",
-    "pallone-1743": "node pallone-1743.mjs && FL=__CPM_NO_G1743 node pallone-1743.mjs",
+    "pallone-1743": "node pallone-1743.mjs && FL=__CPM_NO_G1701 node pallone-1743.mjs && FL=__CPM_NO_G1743 node pallone-1743.mjs",
     "scritte-1742": "node scritte-1742.mjs && FL=__CPM_NO_G1742 node scritte-1742.mjs",
     "scarpini-1745": "node scarpini-1745.mjs && FL=__CPM_NO_G1745 node scarpini-1745.mjs",
     "piedi-1744": "node piedi-1744.mjs && FL=__CPM_NO_G1744 node piedi-1744.mjs",
