@@ -24001,7 +24001,10 @@ function cgCorporatura(visual,appearance){const build=appearance||{};const girth
 const _cgCapTex142=new Map(),_cgCapMat142=new Map();
 function cgCapelli142(visual,appearance){try{if(!visual||typeof THREE==='undefined')return null;const variant=cgVarianteCapelli(appearance&&appearance.hair);
   const applica=(tex)=>{visual.traverse(m=>{if(!m.isMesh||!m.material)return;const src=Array.isArray(m.material)?m.material:[m.material];
-    const nx=src.map(b=>{if(!b||b.name!=='Material.002')return b;const k=b.uuid+'|'+variant;let mt=_cgCapMat142.get(k);if(!mt){mt=b.clone();mt.name='KorwardNativeHair_'+variant;mt.map=tex;mt.color.set(0xffffff);mt.needsUpdate=true;_cgCapMat142.set(k,mt);}return mt;});
+    /* [giro 2622 · PO-2849] IL VISO DELLA FIGURINA NON SI TOCCA PIU'. La mappa dei capelli del pacchetto arriva da un file: se intanto la testa del ritratto
+       era gia' indossata (volti cotti prima della scena), qui le si rimetteva la trama vecchia sulla forma nuova e il viso usciva a pezzi. Rosso __CPM_NO_G2622. */
+    const suo2622=b=>typeof TESTE470!=='undefined'&&!!TESTE470.fatti&&TESTE470.fatti.has(b)&&!(typeof window!=='undefined'&&window.__CPM_NO_G2622);
+    const nx=src.map(b=>{if(!b||b.name!=='Material.002'||suo2622(b))return b;const k=b.uuid+'|'+variant;let mt=_cgCapMat142.get(k);if(!mt){mt=b.clone();mt.name='KorwardNativeHair_'+variant;mt.map=tex;mt.color.set(0xffffff);mt.needsUpdate=true;_cgCapMat142.set(k,mt);}return mt;});
     m.material=Array.isArray(m.material)?nx:nx[0];});visual.userData.cpmNativeHair={variant,applied:1};};
   let t=_cgCapTex142.get(variant);if(t&&t._ok142){applica(t);return variant;}
   /* [giro 1029 · PO-1219 «scene 3D di qualita', badando a prestazioni e memoria»] UNA MAPPA DEI CAPELLI PER COLORE. MISURATO
@@ -67496,6 +67499,8 @@ const stato1902={gala:null};if(typeof window!=='undefined')window.__CPM_G1902W=s
 function kitPres1902(casa,due){const b={shirt:'#262b36',shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'};if(!_g1902())return b;const l=h=>{const c=_rgb573(h);return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];};
   return Object.assign(b,{stile:'giacca',pantaloni:'#1f2430',camicia:'#f3f4f6',cravatta:l(casa)<150?casa:(l(due)<150?due:'#1f3a5f'),scarpe:'#0d0d0f'});}
 /* i tifosi: sei abiti di tutti i giorni; il club sta in una felpa, in un maglione a fascia e nelle sciarpe */
+function _g2621(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2621);}catch(_e){return true;}}
+function abito2621(i,casa){return i%2?{stile:'giubbotto',shirt:'#6b4a35',camicia:'#e8e2d2',pantaloni:'#24303f',scarpe:'#d9d6cf'}:{stile:'maglione',shirt:'#2f4560',c2:'#e9e4d6',pantaloni:'#4a4238',scarpe:'#2a2622'};}
 function abitoTifoso1902(i,casa,due){const A=[{stile:'felpa',shirt:casa,camicia:due,pantaloni:'#2c3a55',scarpe:'#e4e4e2'},{stile:'giubbotto',shirt:'#23304a',camicia:'#e6e3da',pantaloni:'#3a3f49',scarpe:'#2a2622'},{stile:'maglione',shirt:'#e2dccd',c2:casa,pantaloni:'#33415c',scarpe:'#5a4030'},
     {stile:'giubbotto',shirt:'#5b4632',camicia:casa,pantaloni:'#2b3140',scarpe:'#26221e'},{stile:'felpa',shirt:'#6b7280',c2:casa,banda:true,camicia:'#f2f2f2',pantaloni:'#1f2937',scarpe:'#dcdcda'},{stile:'giubbotto',shirt:'#39503f',camicia:'#d9d9d6',pantaloni:'#46423c',scarpe:'#3a2d22'}];return A[((i%6)+6)%6];}
 /* i presentatori del gala': lui in maglione chiaro e scarpe marroni, lei in abito di lana e stivali di cuoio. Si ridipinge la loro trama:
@@ -81297,7 +81302,7 @@ function _g883(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G883)
 const DURATA883=_g2051()?8500:10000,FASE883=4600,FLASH883=_g2051()?5700:6500;
 /* compensazione MISURATA col guardiano autografi-883 (viso reso contro figurina, nel primo tempo): l'eroe come le scene di giorno del 863;
    i bambini, girati verso l'eroe e lontano dalla luce principale, rendevano 0,81 della figurina su tutti e tre i canali (sei su sei) */
-Object.assign(RESA240,{'autografi-883':_g1023()?{eroe:[1.4,0.95,0.8],bambino:[1.78,1.33,1.16],tifoso:[1.74,1.17,0.98]}:{eroe:[1.45,1.08,0.93],bambino:[1.78,1.33,1.16]}});/* [giro 1023] rimisurata col capannello: tifosi e eroe rendevano G/B 13-20% sopra la figurina */
+Object.assign(RESA240,{'autografi-883':_g1023()?{eroe:[1.4,0.95,0.8],bambino:[1.78,1.33,1.16],tifoso:_g2621()?[1.24,0.66,0.45]:[1.74,1.17,0.98]}:{eroe:[1.45,1.08,0.93],bambino:[1.78,1.33,1.16]}});/* [giro 1023] rimisurata col capannello: tifosi e eroe rendevano G/B 13-20% sopra la figurina */
 function gradinoPop883(v){try{const s=(typeof GRADINI235!=='undefined'&&GRADINI235.popolarita&&GRADINI235.popolarita.s)||[20,40,60,80];const x=Math.round(+v||0);return 1+s.filter(t=>x>=t).length;}catch(_e){return 1;}}
 function parolaPop883(n){try{return GRADINI235.popolarita.p[n-1]||"";}catch(_e){return "";}}
 /* {init:n} = prima volta su questo salvataggio (si registra il gradino, niente scena) · {scena:n} = gradino nuovo · null = niente */
@@ -81535,13 +81540,17 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const TUTA1023=[homeHex,'#1f3a5f','#3b3b46',awayHex,'#7a1f2b','#2f4f3a',homeHex,'#8a6d3b'];
     const attacca=(av,osso,mesh,pos)=>{try{let b=null;av.traverse(o=>{if(!b&&o.isBone&&o.name===osso)b=o;});if(!b)return false;av.updateMatrixWorld(true);const ws=new T.Vector3();b.getWorldScale(ws);
       mesh.scale.set(mesh.scale.x/(ws.x||1),mesh.scale.y/(ws.y||1),mesh.scale.z/(ws.z||1));mesh.position.set(pos[0]/(ws.x||1),pos[1]/(ws.y||1),pos[2]/(ws.z||1));b.add(mesh);return true;}catch(_e){return false;}};
+    /* [giro 2621 · PO-2848] AGLI AUTOGRAFI NESSUN GEMELLO: visi e abiti erano sei per otto tifosi, quindi due coppie identiche, vicine nella foto.
+       Ora otto visi (mai lo stesso ritratto due volte, ne' quello dell'eroe) e due abiti in piu'. Rosso __CPM_NO_G2621. */
+    const presi2621=new Set();try{const f=aspettoFigurina225(nome||'eroe');if(f&&f.file)presi2621.add(f.file);}catch(_e){}
+    const chi2621=i=>{const k0='tifoso1023|'+seme+'|'+i;let k=k0;for(let n=1;n<12;n++){let f=null;try{f=aspettoFigurina225(k);}catch(_e){}if(!f||!f.file)return k;if(!presi2621.has(f.file)){presi2621.add(f.file);return k;}k=k0+'|'+n;}return k;};
     const tifosi1023=function*(pkg){stato.vestiti=[];stato.sciarpe=0;stato.telefoni=0;/* [giro 1521] un tifoso per pezzo */
       for(let i=0;i<P1023.length;i++){const col=TUTA1023[(i+seme)%TUTA1023.length],alt=1.64+R(60+i)*0.22;
         const b=corpoCG23(pkg,{shirt:col,shorts:col,socks:col,altezza:alt});if(!b)continue;
-        try{if(K){K._applyHyperKit(b,{shirt:col,shorts:col,socks:col,shoes:'#24262b',pattern:'solid'},null);if(K._vesti573){const ab1902=_g1902()?abitoTifoso1902(i+seme,homeHex,awayHex):{shirt:col,c2:'#f2f2f2'};if(K._vesti573g&&_g1521())yield* K._vesti573g(b,'tuta',ab1902);else K._vesti573(b,'tuta',ab1902);}}}catch(_e){}
+        try{if(K){K._applyHyperKit(b,{shirt:col,shorts:col,socks:col,shoes:'#24262b',pattern:'solid'},null);if(K._vesti573){const ab1902=_g1902()?(_g2621()&&i>5?abito2621(i,homeHex):abitoTifoso1902(i+seme,homeHex,awayHex)):{shirt:col,c2:'#f2f2f2'};if(K._vesti573g&&_g1521())yield* K._vesti573g(b,'tuta',ab1902);else K._vesti573(b,'tuta',ab1902);}}}catch(_e){}
         try{cgCorporatura(b,{girth:0.96+R(65+i)*0.1});}catch(_e){}
         stato.maglie.push(null);stato.vestiti.push({tuta:col});
-        const fb=(typeof figurina240==='function')?figurina240(b,'tifoso1023|'+seme+'|'+(i%6),'autografi-883','tifoso'):null;if(fb)stato.figBambini++;
+        const fb=(typeof figurina240==='function')?figurina240(b,_g2621()?chi2621(i):'tifoso1023|'+seme+'|'+(i%6),'autografi-883','tifoso'):null;if(fb)stato.figBambini++;
         else{try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('autografi1023/'+seme+'/'+i)):null;if(ap)cgCapelli142(b,ap);}catch(_e){}b.userData.chi240={nome:null,ruolo:'tifoso'};}
         if(i%2===0&&_g1613()){if(_sciarpa1613(b,homeHex,awayHex))stato.sciarpe++;}
         else if(i%2===0){/* la sciarpa del club: un anello al collo e i due capi che pendono sul petto */

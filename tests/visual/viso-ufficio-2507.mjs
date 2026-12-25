@@ -14,7 +14,7 @@ const lab = ([r, g, bb]) => { const f = v => { v /= 255; return v <= 0.04045 ? v
 const de = (a, b) => { const A = lab(a), B = lab(b); return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]); };
 const med = a => { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; };
 /* mediana dei pixel di pelle in un riquadro (frazioni) di un'immagine: la stessa regola per il fotogramma e per il ritratto */
-const pelle = (page, src, box) => page.evaluate(async ([src, B]) => { const i = new Image(); i.src = src; await i.decode(); const c = document.createElement('canvas'), W = i.naturalWidth, H = i.naturalHeight, w = Math.round((B[2] - B[0]) * W), h = Math.round((B[3] - B[1]) * H); c.width = w; c.height = h;
+export const pelle = (page, src, box) => page.evaluate(async ([src, B]) => { const i = new Image(); i.src = src; await i.decode(); const c = document.createElement('canvas'), W = i.naturalWidth, H = i.naturalHeight, w = Math.round((B[2] - B[0]) * W), h = Math.round((B[3] - B[1]) * H); c.width = w; c.height = h;
   const g = c.getContext('2d'); g.drawImage(i, -Math.round(B[0] * W), -Math.round(B[1] * H)); const d = g.getImageData(0, 0, w, h).data, q = [[], [], []];
   for (let k = 0; k < d.length; k += 4) { const r = d[k], v = d[k + 1], u = d[k + 2]; if (r > v && v > u && r > 90 && r - u > 14 && v > 55 && r - v < 75) { q[0].push(r); q[1].push(v); q[2].push(u); } }
   return { px: q[0].length, c: q.map(a => { a.sort((x, y) => x - y); return a[a.length >> 1]; }) }; }, [src, box]);
