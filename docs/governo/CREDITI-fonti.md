@@ -17,11 +17,6 @@ Giro 233 (17/11, PO-453 «primo avvio leggero»): le quattro texture della testa
 | Ritratti delle figurine | generati con l'API a pagamento di OpenAI | — | risposta PO 14/10 |
 | Font Great Vibes | Robert Leuschke («The Great Vibes Pro Project Authors») | SIL Open Font License 1.1 | github.com/google/fonts/blob/main/ofl/greatvibes/METADATA.pb, OFL.txt |
 | Font Barlow, Barlow Condensed | Jeremy Tribby («The Barlow Project Authors») | SIL Open Font License 1.1 | github.com/google/fonts/blob/main/ofl/barlow/ e /barlowcondensed/ |
-| Brano «The Ancient Legend» (musica di gioco, giro 2696) | vitalezzz | CC0 | opengameart.org, licenza letta il 25/12 (docs/sviluppo/RAPPORTO-giro2696.md) |
-| Brano «A Legend Will Rise» (musica di gioco, giro 2696) | CodeManu | CC0 | opengameart.org, licenza letta il 25/12 (docs/sviluppo/RAPPORTO-giro2696.md) |
-| Brano «Sad Orchestral Theme» (musica di gioco, giro 2696) | Gichco | CC0 | opengameart.org, licenza letta il 25/12 (docs/sviluppo/RAPPORTO-giro2696.md) |
-| Brano «At Home - Orchestral» (musica di gioco, giro 2696) | Wolfgang_ | CC0 | opengameart.org, licenza letta il 25/12 (docs/sviluppo/RAPPORTO-giro2696.md) |
-| Brano «Prologue Theme» (musica di gioco, giro 2696) | Cleyton Kauffman | CC0 | opengameart.org, licenza letta il 25/12 (docs/sviluppo/RAPPORTO-giro2696.md) |
 | Suoni «The Designer's Choice» (fischietti, applausi/boato, impatti) — giro 149 | Nicholas A. Judy | CC0 1.0 (licenseurl dell'oggetto, caricato dall'autore) | archive.org/details/Designers-Choice-Collection-{Whistles,Crowds,Fight,Cloth,Metal,Sports}, letta il 10/11; file per file in assets/audio/LICENZE.json |
 | Suoni «Interface Sounds» e «85 Short Music Jingles» — giro 149 | Kenney | CC0 (pagina + License.txt nel pacchetto) | opengameart.org/content/interface-sounds · /content/85-short-music-jingles, lette il 10/11 |
 | Musica «Victory Fanfare Short» — giro 149 | cynicmusic | CC0 | opengameart.org/content/victory-fanfare-short, letta il 10/11 |
