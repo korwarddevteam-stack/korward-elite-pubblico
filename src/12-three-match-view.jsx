@@ -17846,7 +17846,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 if(_bp){G.run=_bp.map(j=>G.run[j]);G.a0=_ba;}}}/* il primo si mette DI LATO rispetto alla camera (dal lato da cui arriva): davanti all'eroe lo copriva di schiena, dietro spariva */
             const _d0=Math.hypot(m0.position.x-_hx,m0.position.z-_hz);
             if(_d0<2.6&&_fe){const _da=((G.ac-_fe.y+Math.PI*3)%(Math.PI*2))-Math.PI;_fe.y+=_da*Math.min(1,aDt*3);}/* l'eroe si apre verso la camera: i compagni gli si stringono ai fianchi */
-            G.run.forEach((m,i)=>{const _sa=i===0?G.a0:(i===1?G.a0+Math.PI:G.ac+Math.PI);/* gli altri: lato opposto e dietro l'eroe, mai fra lui e la camera */const _r=_no2677()?(i===0?0.5:0.52):(i===2?0.64:(i===1?0.74:0.61));/* [giro 2677] di fianco 0,57: a 0,5 i piedi aperti dell'eroe entravano nelle scarpe del compagno */const _tx=_hx+_r*Math.sin(_sa),_tz=_hz+_r*Math.cos(_sa);
+            G.run.forEach((m,i)=>{const _sa=i===0?(_no2677()?G.a0:G.a0-0.3*Math.sign(((G.ac+Math.PI-G.a0+Math.PI*3)%(Math.PI*2))-Math.PI)):(i===1?G.a0+Math.PI:G.ac+Math.PI);/* gli altri: lato opposto e dietro l'eroe, mai fra lui e la camera */const _r=_no2677()?(i===0?0.5:0.52):(i===2?0.64:(i===1?0.74:0.61));/* [giro 2677] di fianco 0,57: a 0,5 i piedi aperti dell'eroe entravano nelle scarpe del compagno */const _tx=_hx+_r*Math.sin(_sa),_tz=_hz+_r*Math.cos(_sa);
               const _rel=G.end!=null&&G.t>G.end-0.5;/* congedo: si staccano e tornano */
               m._celT371=1;
               if(!_rel){animOne(m,_tx,_tz,aDt,ak,_hx,_hz);const _ex=_tx-m.position.x,_ez=_tz-m.position.z,_el=Math.hypot(_ex,_ez);if(_el<1.6){const _st=Math.min(_el,3.6*aDt);if(_el>1e-4){m.position.x+=_ex/_el*_st;m.position.z+=_ez/_el*_st;}m._vx=0;m._vz=0;}}
