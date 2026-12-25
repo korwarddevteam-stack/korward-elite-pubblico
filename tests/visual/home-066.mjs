@@ -86,6 +86,9 @@ for (const [nome, pl] of SCENARI) {
     [...col.children].forEach((box, i) => {
       if (!visibile(box)) return;
       const testo = (box.innerText || '').trim().replace(/\s+/g, ' ');
+      /* [giro 2686] la barra in basso si riconosce dalla sua classe, non dalla prima parola: dal giro 1939 comincia con «VIVI LA SETTIMANA» (barra Gioca) e
+         veniva giudicata come un riquadro della Home (fondo scuro, tasti a 14 px): erano 5 «fuori standard» su 5. I suoi angoli li giudica rosa-angoli-299. */
+      if (box.matches('.cpm-nav-bar')) return;
       if (ESCLUDI.test(testo)) return; /* testata dell'eroe, CTA della settimana e piede con la nav: non sono riquadri */
       let cs = getComputedStyle(box); const rb = box.getBoundingClientRect();
       /* un involucro senza scatola (margine, colonna) si giudica sulla sua prima scatola */

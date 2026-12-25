@@ -25,6 +25,9 @@ const SAVE = await p0.evaluate(() => {
   const p = { name: 'Test Naz', nation: 'Italia', avatarId: 0, proStatus: 'pro', season, week, weekLived: true, age: 27, ovr: 92, tutorialDone: true, hasAgent: true, bankBalance: 50000, popularity: 60, coachTrust: 80, position: 'Attaccante',
     nationalCaps: 12, stats: { 'velocità': 92, tecnica: 92, fisico: 92, 'mentalità': 92, tiro: 92, passaggio: 92, dribbling: 92, posizionamento: 92 }, club: me, calendar: cal, matchHistory: [], worldMemory: [], contract: { duration: 3, wage: 8000, expiresAtSeason: 12 },
     cup: { active: false, eliminated: true, results: [], season }, euroMondiale: null, nationsCupQueue: null };
+  /* [giro 2686] come in nazionale-giocata-768 dal giro 1254: le qualificazioni sono un girone vero e la fase finale si gioca in estate solo se passi; l'andata e'
+     gia' vinta, cosi' il girone del Mondiale si apre. Senza, la pre-partita della Nazionale non si apriva mai («non giudicato»). */
+  if (typeof creaCammino440 === 'function') { let c = creaCammino440('Italia', 'Mondiale', 4); for (let r = 1; r <= 4; r++) c = registra440(c, r, 3, 0, true); p.cammino440 = c; }
   p.standings = rebuildStandingsFromCalendar(p); return { phase: 'career', player: p }; });
 await ctx0.close();
 const snap = page => page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const em = p.euroMondiale; return { w: p.week, em: em ? { a: !!em.active, d: !!em.done, ph: em.phase } : null }; });
@@ -38,7 +41,7 @@ async function braccio(rosso) {
   const { ctx, page } = await nuova(rosso); const R = { rosso };
   /* NAZIONALE: si avanza finche' il girone del Mondiale e' aperto, poi si apre la gara */
   for (let i = 0; i < 260; i++) { const st = await snap(page);
-    if (st.em && st.em.a && !st.em.d && (st.em.ph === 'group' || st.em.ph === 'gironi')) { R.trovata = true; break; }
+    if (st.em && st.em.a && !st.em.d && (st.em.ph === 'group' || st.em.ph === 'gironi') && st.w >= 39/* estate (giro 723) */) { R.trovata = true; break; }
     const r = await page.evaluate(() => { try { const C = window.__CPM_CAREER; const x = C.step(); C.dismiss && C.dismiss(); return x; } catch (e) { return 'errore:' + e.message; } });
     await sleep(500); if (r === 'seasonEnd' || /^errore/.test(r)) break; }
   if (R.trovata) {
