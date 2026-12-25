@@ -13,7 +13,7 @@ const FIG = J('../../assets/teste470/figurine.json').t, PELLE = J('../../tools/r
 const MAC = [160, 476, 793, 261, 568, 84, 899, 886], ALTRE = [257, 162, 434, 1], camp = [...MAC, ...ALTRE].map(n => tutti.find(m => num(m) === n)).filter(Boolean);
 const srv = await startServer(), b = await launchBrowser();
 const gira = async rosso => { const ctx = await b.newContext({ viewport: { width: 500, height: 500 } }); await installCdnRoutes(ctx); const p = await ctx.newPage(), err = [], out = []; p.on('pageerror', e => err.push(e.message));
-  await p.addInitScript(r => { if (r) window.__CPM_NO_G2362 = 1; }, rosso); await p.goto(`http://localhost:${srv.address().port}/tests/visual/teste-470.html`);
+  await p.addInitScript(r => { if (r === 1) window.__CPM_NO_G2362 = 1; if (r === 2) window.__CPM_NO_G2503 = 1; }, rosso); await p.goto(`http://localhost:${srv.address().port}/tests/visual/teste-470.html`);
   await p.waitForFunction(() => window.LAB_PRONTO || window.LAB_ERR, null, { timeout: 60000 }); await p.evaluate(() => new Promise(r => _prep470(r)));
   for (const m of camp) out.push(await p.evaluate(async ([n, file, pelle]) => { const S = TESTE470, c = await LAB.corpo('lod0'); LAB.mostra('lod0'); via470(c.av); testa470(c.av, { n, file, p: pelle }); const t0 = performance.now();
     while (!(c.av.userData.testa470 && c.av.userData.testa470.pronta && c.av.userData.testa470.geo) && performance.now() - t0 < 15000) await new Promise(r => setTimeout(r, 30));
@@ -29,10 +29,10 @@ const gira = async rosso => { const ctx = await b.newContext({ viewport: { width
       alone = Math.max(alone, t); }
     return { n, alone, dav: F[0][0] / F[0][1], bar: F[1][0] / F[1][1], letti: Math.min(F[0][1], F[1][1], caselle) }; }, [num(m), '../../' + m.file, PELLE[num(m)] || null]));
   await ctx.close(); return { out, err }; };
-const [V, R] = await Promise.all([gira(false), gira(true)]); await b.close(); srv.close();
+const [V, R] = await Promise.all([gira(0), gira(1)]), T = await gira(2)/* [giro 2503] terzo braccio: il 2503 cambia apposta il tono di guancia e tempia; che QUESTO giro lasci fermo il resto si misura senza di lui */; await b.close(); srv.close();
 const f = x => (+x).toFixed(1), tr = (o, l) => o.filter(x => !l || l.includes(x.n)), ord = a => a.slice().sort((p, q) => p - q), med = a => ord(a)[a.length >> 1], max = a => ord(a).pop();
 if (process.env.CPM_V) V.out.forEach((o, i) => { const q = R.out[i]; console.log(o.n, `alone ${f(o.alone)}/${f(q.alone)} · davanti ${f(o.dav)}/${f(q.dav)} · barba ${f(o.bar)}/${f(q.bar)} · letti ${o.letti}`); });
-const v = max(V.out.map(x => x.alone)), r = med(tr(R.out, MAC).map(x => x.alone)), sc = k => max(V.out.map((o, i) => Math.abs(o[k] / R.out[i][k] - 1) * 100)), sd = sc('dav'), sb = sc('bar');
+const v = max(V.out.map(x => x.alone)), r = med(tr(R.out, MAC).map(x => x.alone)), sc = k => max(T.out.map((o, i) => Math.abs(o[k] / R.out[i][k] - 1) * 100)), sd = sc('dav'), sb = sc('bar');
 console.log(`[aloni-guancia-2362] ROSSO (__CPM_NO_G2362): mediana ${f(r)}`); console.log(`[aloni-guancia-2362] VERDE: peggiore ${f(v)} · davanti della guancia ${f(sd)} % · barba bassa ${f(sb)} %`);
-if (V.err.length || R.err.length || camp.length < 12 || [...V.out, ...R.out].some(x => !(x.letti >= 30))) { console.log('NON GIUDICATO = rosso ' + (V.err[0] || R.err[0] || '')); process.exit(1); }
+if (V.err.length || R.err.length || T.err.length || camp.length < 12 || [...V.out, ...R.out, ...T.out].some(x => !(x.letti >= 30))) { console.log('NON GIUDICATO = rosso ' + (V.err[0] || R.err[0] || '')); process.exit(1); }
 const okV = v <= 16 && sd <= 2 && sb <= 2, okR = r >= 25; console.log(okV ? 'VERDE' : 'ROSSO', '·', okR ? 'rosso come atteso' : 'il rosso NON separa'); process.exit(okV && okR ? 0 : 1);
