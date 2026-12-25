@@ -1425,8 +1425,14 @@ const CHIAVI582={
 (function _alza2431(){if(typeof window!=='undefined'&&window.__CPM_NO_G2431)return;const A=CHIAVI582.allungo;
   const put=(k,o)=>{for(const b in o)k.o[b]=Object.assign({},o[b]);};
   put(A[1],{spine_02:{R:-10},thigh_l:{R:12},calf_l:{R:-24},thigh_r:{R:12},calf_r:{R:-24}});
-  put(A[2],{pelvis:{U:6},spine_01:{R:-16},spine_02:{R:-20},spine_03:{R:-10},neck_01:{R:8},thigh_r:{R:44,F:6},calf_r:{R:-8},foot_r:{R:14,U:-24},thigh_l:{R:34},calf_l:{R:-80},foot_l:{R:38}});
-  put(A[3],{pelvis:{U:5},spine_01:{R:-14},spine_02:{R:-18},spine_03:{R:-9},neck_01:{R:7},thigh_r:{R:42,F:6},calf_r:{R:-8},foot_r:{R:12,U:-22},thigh_l:{R:32},calf_l:{R:-76},foot_l:{R:36}});
+  /* [giro 2531 PO-2758, rosso __CPM_NO_G2531 = chiavi del 2431] Collaudo 7.999.712 (seme 32 highlight 1): col 2431 (bacino 0,76) l'eroe
+     visto da dietro restava rannicchiato, busto arrotolato in avanti. Appoggio 28/-64 e 26/-60, gamba avanti 42/-6 e 40/-6 (il piede che si allunga
+     resta qualche cm sopra il prato: deve ancora arrivare lontano, allungo-629 vuole il piede fuori >= 0,55 u), busto -8/-12/-6. */
+  const _v31=(typeof window!=='undefined'&&window.__CPM_NO_G2531);
+  if(_v31){put(A[2],{pelvis:{U:6},spine_01:{R:-16},spine_02:{R:-20},spine_03:{R:-10},neck_01:{R:8},thigh_r:{R:44,F:6},calf_r:{R:-8},foot_r:{R:14,U:-24},thigh_l:{R:34},calf_l:{R:-80},foot_l:{R:38}});
+  put(A[3],{pelvis:{U:5},spine_01:{R:-14},spine_02:{R:-18},spine_03:{R:-9},neck_01:{R:7},thigh_r:{R:42,F:6},calf_r:{R:-8},foot_r:{R:12,U:-22},thigh_l:{R:32},calf_l:{R:-76},foot_l:{R:36}});}
+  else{put(A[2],{pelvis:{U:5},spine_01:{R:-8},spine_02:{R:-12},spine_03:{R:-6},neck_01:{R:6},thigh_r:{R:42,F:6},calf_r:{R:-6},foot_r:{R:12,U:-22},thigh_l:{R:28},calf_l:{R:-64},foot_l:{R:32}});
+  put(A[3],{pelvis:{U:4},spine_01:{R:-7},spine_02:{R:-11},spine_03:{R:-5},neck_01:{R:5},thigh_r:{R:40,F:6},calf_r:{R:-6},foot_r:{R:10,U:-20},thigh_l:{R:26},calf_l:{R:-60},foot_l:{R:30}});}
   try{window.__CPM_G2431=1;}catch(_e){}})();
 /* [giro 2530 PO-2757, rosso __CPM_NO_G2530] ANCHE L'ANTICIPO NON E' UN AFFONDO. Collaudo 7.999.711 (seme 31 highlight 2, «Anticipa sul primo
    controllo» riuscito, foto 37): anticipo582 apriva un passo lungo ~1,3 gambe con la gamba dietro piegata a 52 gradi e la coscia tirata

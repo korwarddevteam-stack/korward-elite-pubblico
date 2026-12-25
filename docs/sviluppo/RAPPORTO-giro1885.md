@@ -517,3 +517,13 @@ di ~1,3 gambe con la gamba dietro piegata e la coscia tirata indietro, bacino a 
 `_alza2431`) e' un passo di ~1,0 gambe coi piedi alla stessa quota e il busto meno proteso: visto in foto, il passo deciso davanti
 all'avversario. Rosso `__CPM_NO_G2530`. Guardiano `npm run anticipo-2530` (stesso strumento di allungo-2431): verde 0,95, rosso 0,80.
 Gate PASS 00001505, difesa-582 e gesti-difesa-2321 verdi.
+
+## Giro 2531 / PO-2758 — l'allungo sta più dritto
+
+Collaudo 712: sul contrasto perso (seme 32, highlight 1), visto da dietro, l'eroe restava rannicchiato anche dopo la 2431.
+Nuove chiavi dell'allungo (in `_alza2431`, src/12; ramo vecchio col rosso `__CPM_NO_G2531`): bacino più alto, busto -8/-12/-6,
+appoggio 28/-64 e 26/-60, gamba che si allunga 42/-6 e 40/-6 (il piede deve ancora arrivare lontano: la prima stesura più corta
+faceva rosso `allungo-629`, piede fuori 0,48-0,53 u contro 0,55).
+Misure: bacino in allungo 0,83 della quota in piedi (solo 2431: 0,76; rosso: 0,57) · allungo-629 verde 5/5 (piede fuori 0,56-0,68 u,
+pallone mai toccato) · difesa-582 verde con soglie riscritte (avanti >= 40, bacino giù 8-32, busto >= 2) · gesti-difesa-2321 verde ·
+gate PASS 00001505. Guardiano `allungo-2431` con soglia verde alzata a 0,80.
