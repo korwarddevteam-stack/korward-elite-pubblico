@@ -11128,6 +11128,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                if(/incrocio/i.test(_lb79)){ballArcTgtZ=_sg79*(2.55+0.35*_q);ballArcTgtY=clamp(1.92+0.18*_q,1.9,2.12);_st79='incrocio';}
                else if(/centro[- ]?alto|centrale alto/i.test(_lb79)){ballArcTgtZ=_rz801*0.9;ballArcTgtY=clamp(1.75+0.3*_q,1.7,2.1);_st79='centro-alto';}
                else if(/angolat|rasoterra|preciso/i.test(_lb79)){ballArcTgtZ=_sg79*(2.25+0.7*_q);ballArcTgtY=clamp(0.28+0.12*_q,0.26,0.42);_st79='angolo basso';}
+               if(P.hlSpDir){/* [giro 2035] verso deciso con la scelta: lo stesso che dice la frase */
+                 const _al35=P.hlSpDir[0]==="t",_la35=P.hlSpDir[1];_st79="verso "+P.hlSpDir;
+                 ballArcTgtZ=_la35==="c"?_rz801*0.9:(_la35==="l"?-1:1)*(_al35?2.35+0.45*_q:2.25+0.7*_q);
+                 ballArcTgtY=_al35?(_la35==="c"?clamp(1.7+0.25*_q,1.7,2.0):clamp(1.86+0.2*_q,1.85,2.12)):_la35==="c"?0.75:clamp(0.28+0.12*_q,0.26,0.42);}
                if(_st79)ballArcTgtX=Math.max(ballArcTgtX,48.0);/* misurato: senza, l'arco moriva a x 43 e il centro-alto arrivava in porta a quota 0,35; con la fine sulla linea arriva a 46,3 a quota 1,7 */
                if(_st79&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)){try{window.__CPM_STILE79={stile:_st79,lbl:_lb79,z:+ballArcTgtZ.toFixed(2),y:+ballArcTgtY.toFixed(2),esito:P.hlOutcomeKind||null};}catch(_e){}}}}}
           else if(t==="shot"){ballArcT=0;ballArcActive=true;
@@ -11272,6 +11276,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                :(_vf==="freekick_cross_low")?clamp(0.55+(1-_q)*0.30,0.50,0.90)
                :(_vf==="freekick_short")?0.55
                :clamp(0.85+_q*1.25,0.70,2.10);/* [7.215.0] il tiro diretto scavalca la barriera e SCENDE sotto la traversa */
+             if(P.hlSpDir&&(P.hlOutcomeKind==="saved"||P.hlSuccess===true)){/* [giro 2035] il verso della frase, come sul rigore */
+               const _al35=P.hlSpDir[0]==="t",_la35=P.hlSpDir[1];
+               ballArcTgtZ=_la35==="c"?_rz801*0.9:(_la35==="l"?-1:1)*(2.1+0.6*_q);ballArcTgtX=Math.max(ballArcTgtX,48.0);
+               ballArcTgtY=_al35?clamp(1.7+0.35*_q,1.7,2.1):_la35==="c"?0.8:clamp(0.3+0.12*_q,0.28,0.42);}
              /* [giro 746 PO-991] LA PUNIZIONE FUORI ESCE FUORI DAI PALI (come il rigore del giro 393). MISURATO (misura-367, gi13/78/81 forzate
                 «wide», 9 corse, corpi accesi): il bersaglio era _rz*7 scalato per q, cioe' dentro i pali (|z| 0,25-2,66), l'arco moriva a x 41,8-44,3
                 davanti alla porta e il post-arco era la respinta 7.514 (riflessione + spazzata della mano del portiere che non ha toccato niente):
@@ -12406,7 +12414,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                Ora il bruciapelo forza il riflesso solo entro 1,2u (la stessa soglia del riflesso su ogni altro tiro, giro 22/7.999.162);
                oltre, e' un tuffo vero, che parte al calcio legato al volo (7.465: distesa = progresso dell'arco) — quindi prima del piano.
                Cambia solo il gesto: esito, arco e bersaglio restano quelli decisi dal motore. Deterministico, nessun sorteggio. */
-            const _close148=_closeShot203&&!(_gk252&&t!=='penalty'&&!(typeof window!=='undefined'&&window.__CPM_NO_G148)&&_dz203>=1.2);/* il RIGORE resta escluso: misurato (scena3d-96 tel, gi58 parata) col tuffo al posto del riflesso il portiere si muove prima del tiro (D4, 3 fotogrammi) — il rigore ha il suo regime */
+            const _close148=_closeShot203&&!(_gk252&&(t!=='penalty'||!(typeof window!=='undefined'&&window.__CPM_NO_G2035B))/* [giro 2035, rosso __CPM_NO_G2035B] anche sul RIGORE: a bruciapelo (il dischetto lo e' sempre) il riflesso valeva a ogni distanza, e il portiere scivolava in piedi 2,7 u in 0,25 s fino al palo per prenderla a mani alte. Oltre 1,2 u ora si tuffa; aspetta il calcio con _pk96 (giro 96a D4) */&&!(typeof window!=='undefined'&&window.__CPM_NO_G148)&&_dz203>=1.2);/* il RIGORE resta escluso: misurato (scena3d-96 tel, gi58 parata) col tuffo al posto del riflesso il portiere si muove prima del tiro (D4, 3 fotogrammi) — il rigore ha il suo regime */
             /* [giro 410 PO-676 «tiri centrali parati che sembrano gol: il portiere si butta prima», decisione PO 26/11. Rosso __CPM_NO_G410, guardiano
                portiere-410] MISURATO (misura-410, GLB acceso, pagina nuova per scena): con la soglia del riflesso a 1,2 u un tiro parato che gli
                passa a 1,45-1,81 u di lato faceva partire il tuffo, e il tuffo (clip con la sua spinta di lato, vedi _rad410) metteva il corpo a
