@@ -1796,6 +1796,8 @@
     "rinnovo-1933": "node rinnovo-1933.mjs && node rinnovo-1933.mjs --rosso",
     "settimanale-1932": "node settimanale-1932.mjs && node settimanale-1932.mjs --rosso",
     "prestigio-2233": "node prestigio-2233.mjs && CPM_ROSSO=1 node prestigio-2233.mjs",
+    "testi-2235": "node testi-2235-2236.mjs 2235 && node testi-2235-2236.mjs 2235 --rosso",
+    "testi-2236": "node testi-2235-2236.mjs 2236 && node testi-2235-2236.mjs 2236 --rosso",
     "intro-2202": "node intro-2202.mjs && node intro-2202.mjs --rosso",
     "finestre-2164": "node finestre-2164.mjs && node finestre-2164.mjs --rosso",
     "riepilogo-2119": "node riepilogo-2119.mjs && node riepilogo-2119.mjs --rosso",
