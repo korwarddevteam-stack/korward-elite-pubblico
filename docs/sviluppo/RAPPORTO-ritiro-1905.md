@@ -232,3 +232,17 @@ All'ingresso nessuno e' coperto, con le panchine vecchie e con le nuove; nessun 
 sostituzione c'era gia': la camera segue il sostituto da dietro la panchina e chi sta sotto la pensilina (x -6,5, z -36,2) o
 appena oltre si vede attraverso la panchina. Non e' un difetto delle panchine nuove: nessuna correzione. Foto
 panchine-ingresso-prima-dopo-2042.jpg (360, 412, 915x412, tablet; prima a sinistra, dopo a destra).
+
+## Giro 2043 (PO-2270): ripasso delle scene fuori dal campo sulla 7.999.699 — solo misura
+
+`inquadra-1914` (CPM_FERMO=1) su 18 scene × 5 misure (384x758, 360x640, 412x915, 915x412, 820x1180), esclusi aerei, presentazione
+e alberi del ritiro (li rifa' il thread degli ambienti). La sonda ora monta anche la festa dello spogliatoio (`festa` da
+zfight-scene-1241; varianti con `CPM_FLAGS='{"__CPM_SCENA_festa":"selfie"}'`).
+- Protagonisti con testa, mani o spalle fuori: solo firma (primo piano voluto sulle mani, altro thread), bordocampo (vive nel
+  riquadro del 46%), parata sul tablet (un compagno a bordo quadro, il gruppo continua fuori: non e' un difetto sicuro).
+- Lettino (infermeria, fisio), pullman della parata, beneficenza (impegno, ospedale, scuola), sala, galà, autografi: puliti.
+  autografi-2040 verde (0 tagli su 5 misure) e rosso.
+- Festa (secchio, cerchio, selfie) a 9 s: nessun protagonista tagliato su nessuna misura; a 6 s e' ancora il mister.
+- Ingresso coi bambini per mano (pa-2042, nazionale e partita normale, 384x758 e 915x412): nessuno coperto dalle panchine; la fila
+  nella carrellata scorre oltre il bordo per regia (giro 255). Foto ingresso-bambini-384-orizzontale-2043.jpg.
+Nessuna correzione: nessun taglio nuovo nato coi cambi della 7.999.692-699.
