@@ -6666,7 +6666,7 @@ const getThisWeekMatchday=()=>{
       const _impCond=im=>!im.cond||im.cond(player);
       // [7.159.0 C] anti-ripetizione a LUNGO termine: bucket dei «più freschi» (meno visti in carriera) via
       //   impulseFreshBucket → prima di rivedere un impulso il gioco esaurisce il pool (contatore p.impulseSeen).
-      const _pickPool=impulseFreshBucket(WEEKLY_IMPULSES,_seenImp85,player.impulseSeen||{},_impCond);
+      const _pickPool=impulseFreshBucket(WEEKLY_IMPULSES.filter(im=>!im.st2631),_seenImp85,player.impulseSeen||{},_impCond);
       /* [7.433.0] la stagione d'addio non e' una stagione qualunque: se ci sono impulsi dell'addio
          ancora da vivere, 6 settimane su 10 tocca a loro */
       const _fw433=WEEKLY_IMPULSES.filter(im=>(im.addio||im.mile)&&_impCond(im)&&!(player.impulseSeen||{})[im.id]);/* [7.435.0] pietre miliari: addio + esordio + primo anno pro — le cond fanno gia' la stagione giusta */
@@ -6674,7 +6674,7 @@ const getThisWeekMatchday=()=>{
          fatta (segOk154) e una volta sola per scelta; a parita' vince l'origine piu' vecchia, che scade prima. */
       const _seg154=WEEKLY_IMPULSES.filter(im=>im.seg&&_impCond(im)).sort((a,b)=>(((player.impMem||{})[a.seg.da]||{}).a||0)-(((player.impMem||{})[b.seg.da]||{}).a||0));
       const _cal2457=momento2457(player);/* [giro 2457] nelle soste e a campionato finito la scelta e' di quella settimana */
-      const impulse=_seg154.length?_seg154[0]:(_fw433.length&&Math.random()<0.6)?pick(_fw433):_cal2457||(_pickPool.length?pick(_pickPool):null);
+      const impulse=_seg154.length?_seg154[0]:(_fw433.length&&Math.random()<0.6)?pick(_fw433):_cal2457||momento2631(player)/* [giro 2631] dalla terza stagione: quello che questa carriera si porta dietro */||(_pickPool.length?pick(_pickPool):null);
       if(impulse){
         _lastImpulseId=impulse.id;
         setPlayer(p=>({...p,weekLived:true,recentImpulses:[...(p.recentImpulses||[]),impulse.id].slice(-40),impulseSeen:{...(p.impulseSeen||{}),[impulse.id]:((p.impulseSeen||{})[impulse.id]||0)+1},...((typeof window!=="undefined"&&window.__CPM_NO154)?{}:{impMem:{...(p.impMem||{}),[impulse.id]:{c:-1,s:p.season||1,w:p.week||1,a:absW154(p),k:_clubK154(p)}}})}));/* [PO-154] la memoria nasce quando l'impulso esce (c:-1 = senza risposta) e si completa con la scelta *//* [7.106.0] memoria ravvicinata 40 · [7.159.0 C] +contatore a vita per l'anti-ripetizione di lungo periodo */

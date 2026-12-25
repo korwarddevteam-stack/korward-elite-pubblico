@@ -3533,6 +3533,117 @@ MOMENTI_2457.concat(NAZ_2457,FINALE_2458).forEach(x=>WEEKLY_IMPULSES.push(x));
 /* il momento della settimana: fra quelli che hanno il loro fatto, il meno visto in carriera; la vecchia scelta della sosta resta nel giro */
 function momento2457(p){try{if(_no2457())return null;const seen=p.impulseSeen||{};let c=WEEKLY_IMPULSES.filter(im=>(im.cal2457||(im.id==="wi_sosta_nazionali"&&(p.proStatus||"u18")==="pro"&&(p.week||1)!==39&&!!dati2457(p)))&&im.cond(p));if(!c.some(im=>im.cal2457))return null;
   {const x=c.filter(im=>im.cal2457==="fin"&&!/_(annoprima|ultima)$/.test(im.id));if(x.length)c=x;}/* prima quello che c'e' in ballo */const mn=Math.min(...c.map(im=>seen[im.id]||0)),q=c.filter(im=>(seen[im.id]||0)===mn);return q[Math.abs(hashStr((p.name||"")+"|"+(p.season||1)+"|"+(p.week||1)))%q.length];}catch(_e){return null;}}
+/* [giri 2631-2632 · PO-2858/2859] LA MEMORIA LUNGA, dalla terza stagione da professionista. Antonio 25/12: «I player non devono stufarsi mai di
+   giocare, deve essere una sorpresa continua». Scelte della settimana che esistono solo perche' QUESTA carriera e' andata cosi': ex compagni
+   (exCompagni437), ex club (worldMemory + gol veri con loro), rivale, anni nel club, categoria cambiata, trofei, mister passati, il piu' piccolo
+   della rosa, e scelte fatte anni prima (impMem). Stessa finestra di sempre, una scelta a settimana. Freno: non piu' di una ogni 4 settimane, la
+   stessa non torna prima di tre stagioni. Seguiti, addii e momenti di calendario passano davanti. Rosso window.__CPM_NO_G2631. */
+const _no2631=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2631;}catch(_e){return false;}};
+const _n2631=(n)=>["zero","un","due","tre","quattro","cinque","sei","sette","otto","nove","dieci","undici","dodici","tredici","quattordici","quindici"][n]||String(n);
+const _fa2631=(n)=>n===1?"l'anno scorso":_n2631(n)+" anni fa",_st2631=(n)=>n===1?"una stagione":_n2631(n)+" stagioni",_fin2631=(n)=>n===1?"all'anno scorso":"a "+_n2631(n)+" anni fa";
+let _mem2631=[null,null];
+function storia2631(p){if(_mem2631[0]===p)return _mem2631[1];let d=null;try{d=_storia2631(p);}catch(_e){d=null;}_mem2631=[p,d];return d;}
+function _storia2631(p){
+  const S=p.season||1,W=p.week||1;if(_no2631()||(p.proStatus||"u18")!=="pro"||!p.club||p.contractExpired||p.injured||W>38)return null;
+  const H=(p.history||[]).filter(h=>h&&!h.youthHalf323&&h.season<S),s0=typeof p.proSeason==="number"?p.proSeason:null,anniPro=s0!=null?S-s0:H.length;if(S<3||anniPro<2)return null;
+  const cid=p.club.id||p.club.n,cn=p.club.n||p.club.name,im=p.impMem||{},st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)),pos=(id)=>st.findIndex(r=>r&&r.id===id);
+  const gara=(p.calendar||[]).find(m=>m&&m.week===W&&!m.played&&m.type!=="national")||null,avv=gara?{id:gara.opponentId,n:gara.opponentName}:null,con=(id,n)=>!!avv&&((id&&avv.id===id)||(n&&avv.n===n));
+  const EX=(p.exCompagni437||[]).filter(x=>x&&x.nome&&x.s<S).map(x=>({...x,n:S-x.s})),ult=(f)=>EX.filter(f).slice(-1)[0]||null;
+  const XC=[],visti={};for(const m of (p.worldMemory||[]).slice().reverse())if(m&&m.type==="ex_club"&&m.clubId&&m.clubId!==cid&&!visti[m.clubId]){visti[m.clubId]=1;const c=typeof colClub1964==="function"?colClub1964(p,m.clubId):{g:0,m:0};XC.push({id:m.clubId,club:m.club,n:S-m.season,g:c.g,m:c.m,pos:pos(m.clubId)});}
+  let k=0;for(let q=S-1;q>=1;q--){const h=H.find(x=>x.season===q);if(!h||h.clubId!==cid)break;k++;}
+  const R=typeof generateTeamRoster==="function"?(generateTeamRoster(p.club,S)||[]):[],u=R[22]&&R[22].name&&R[22].name!=="Compagno"?{n:R[22].name,eta:typeof etaRosa437==="function"?etaRosa437(p.club,S,22):null}:null;
+  let rest=null;if(k>=3){const P=(generateTeamRoster(p.club,S-k)||[]).map(q=>q&&q.name).filter(Boolean),N=new Set(R.map(q=>q&&q.name));rest={r:P.filter(x=>N.has(x)).length,t:P.length};}
+  const pr=s0!=null?H.find(h=>h.season===s0):null,ua=H.find(h=>h.season===S-1)||null,rv=p.rival&&p.rival.name?p.rival:null,rh=(rv&&rv.history)||[],r1=rh.find(x=>x&&x.season===S-1)||null,r2=rh.find(x=>x&&x.season===S-2)||null;
+  const lg=(p.club.lg)||"",vh=H.filter(h=>h.clubId===cid&&h.league&&h.league!==lg).slice(-1)[0]||null,su=vh&&typeof LEAGUE_PAIRS!=="undefined"?LEAGUE_PAIRS.some(([a,b])=>a===lg&&b===vh.league)?1:LEAGUE_PAIRS.some(([a,b])=>b===lg&&a===vh.league)?-1:0:0;
+  const T=(p.trophies||[]).filter(t=>t&&!t.isNational&&t.club),tr=T.filter(t=>S-(t.season||S)>=2&&(!t.type||(t.type==="cup"&&t.league==="Coppa"))).slice(-1)[0]||null;
+  const mh=(p.coachHistory||[]).filter(c=>c&&c.name&&(!p.coach||c.name!==p.coach.name)&&typeof c.season==="number"&&S-c.season>=2).slice(-1)[0]||null;
+  return{S,W,eta:p.age||24,cid,cn,anniPro,s0,avv,casa:!!(gara&&gara.isHome),pop:p.popularity||0,gol:p.goals||0,gare:p.matches||0,ult,XC,xavv:XC.find(x=>con(x.id,x.club))||null,con,mia:pos(cid),st,giocate:((st[0]||{}).played)||0,
+    k,rest,u,pr,ua,rv,r1,r2,vh,su,lg,tr,nT:T.length,mh,
+    sc:(id,c,min,qui)=>{const o=im[id];return o&&o.c===c&&S-(o.s||S)>=min&&(!qui||!o.k||typeof _clubK154!=="function"||o.k===_clubK154(p))?S-o.s:0;}};}
+const _U2631=(d)=>d.u&&d.u.eta!=null&&d.u.eta<=21&&d.eta>=d.u.eta+4?d.u:null;
+const STORIA_2631=[
+  /* --- ex compagni --- */
+  ["torello","Un ex compagno che ha smesso passa a trovarvi al campo.",d=>{const x=d.ult(x=>x.tipo==="ritiro"&&x.da===d.cn);return x&&`${x.nome} ha smesso ${_fa2631(x.n)}. Oggi si presenta al campo con le scarpe da ginnastica nuove e chiede se può fare il torello con voi.`;},[
+    {txt:"😄 «In mezzo ci vai tu»",ef:{chem:4,morale:1}},{txt:"☕ Prima un caffè, noi due",ef:{morale:4}}]],
+  ["eredita","Il più piccolo della rosa ti chiede una cosa che un giorno avevi chiesto tu.",d=>{const x=d.ult(x=>x.tipo==="ritiro"&&x.arch==="mentore"&&x.eta>(x.te||99)),u=_U2631(d);return x&&u&&`Quando ha smesso, ${_fa2631(x.n)}, ${x.nome} ti aveva chiesto di insegnare a un ragazzo quello che aveva insegnato a te. Oggi ${u.n} ti si avvicina: «Come fai a girarti così?».`;},[
+    {txt:"🎓 Glielo mostro finché gli riesce",ef:{chem:4,coachTrust:2,fatigue:4}},{txt:"📱 Chiamo prima chi l'ha insegnato a me",ef:{morale:4,chem:1}}]],
+  ["difronte","Questa settimana ritrovi un ex compagno, dall'altra parte.",d=>{const x=d.ult(x=>x.tipo==="ceduto"&&d.con(x.clubId,x.club));return x&&`Si gioca contro ${artClub1426(x.club,"")}, e lì c'è ${x.nome}: con voi fino ${_fin2631(x.n)}. Ti ha già scritto: «So tutte le tue finte».`;},[
+    {txt:"😏 «Ne ho imparata una nuova»",ef:{form:3,morale:1}},{txt:"🍕 «Chi perde paga la cena»",ef:{morale:4}}]],
+  ["telefono","Un ex compagno ti chiama dalla sua squadra di adesso.",d=>{const x=d.ult(x=>x.tipo==="ceduto"&&x.club!==d.cn&&!d.con(x.clubId,x.club));return x&&`Squilla il telefono: è ${x.nome}, che ${x.n===1?"l'anno scorso era ancora con te":"non gioca più con te da "+_st2631(x.n)}. ${x.arch==="conflittuale"?"«Qui il posto è mio. Però litigarmelo con te mi teneva sveglio.»":"«Qui si sta bene. Ma nessuno mi passa il pallone come facevi tu.»"}`;},[
+    {txt:"😂 Mezz'ora al telefono, come una volta",ef:{morale:5}},{txt:"🏃 «Ti richiamo, sono in campo»",ef:{form:2,coachTrust:1}}]],
+  /* --- ex club --- */
+  ["exgara","Questa settimana c'è una tua ex squadra.",d=>{const x=d.xavv;return x&&x.g>0&&x.m>0&&`Questa settimana c'è ${artClub1426(x.club,"")}. Con quella maglia hai fatto ${_gol2456(x.g)} in ${_pl2456(x.m,"partita","partite")}, e ${d.casa?"stavolta sono loro a venire da voi":"stavolta entri dallo spogliatoio degli ospiti"}.`;},[
+    {txt:"🤝 Arrivo prima e saluto tutti",ef:{morale:4,popularity:1}},{txt:"🎧 Cuffie, testa bassa, partita",ef:{form:3}}]],
+  ["exsopra","La tua ex squadra in classifica sta sopra di voi.",d=>{const x=d.giocate>=8&&d.mia>=0&&d.XC.find(x=>x.pos>=0&&x.pos<d.mia&&!d.con(x.id,x.club));return x&&x.n>=1&&`${_M2458(artClub1426(x.club,""))}, che hai lasciato ${_fa2631(x.n)}, è ${_al2456(x.pos+1)}; voi siete ${_al2456(d.mia+1)}. Al semaforo un tifoso abbassa il finestrino: «Ci hai mai pensato?».`;},[
+    {txt:"💪 «Il campionato è lungo»",ef:{form:2,coachTrust:2}},{txt:"🙂 «Sono contento per loro»",ef:{popularity:2,morale:1}}]],
+  ["exsotto","La tua ex squadra è scivolata sotto di voi in classifica.",d=>{const x=d.giocate>=8&&d.mia>=0&&d.XC.find(x=>x.pos>=d.mia+5&&!d.con(x.id,x.club));return x&&x.n>=1&&`${_M2458(artClub1426(x.club,""))} è ${_al2456(x.pos+1)}: voi siete ${_al2456(d.mia+1)}. Chi lavora ancora là ti scrive soltanto: «Quando c'eri tu si rideva di più».`;},[
+    {txt:"✍️ Rispondo a tutti, uno per uno",ef:{morale:3,popularity:1}},{txt:"🤐 Non ne parlo con nessuno",ef:{coachTrust:2,form:1}}]],
+  ["museo","Una tua ex squadra vuole una tua maglia da mettere in vetrina.",d=>{const x=d.XC.find(x=>x.n>=2&&x.g>=10);return x&&`${_M2458(artClub1426(x.club,""))} rifà la sala dei ricordi e ti chiede una maglia: ${_gol2456(x.g)} in ${_pl2456(x.m,"partita","partite")} non se li sono dimenticati, anche se te ne sei andato ${_fa2631(x.n)}.`;},[
+    {txt:"👕 La porto io, nel giorno libero",ef:{popularity:4,morale:2,fatigue:4}},{txt:"📦 La spedisco con due righe",ef:{popularity:2,morale:2}}]],
+  /* --- rivale --- */
+  ["conto","Qualcuno ha attaccato in bacheca i gol tuoi e del tuo rivale.",d=>d.rv&&d.r1&&d.ua&&(d.ua.goals||0)+(d.r1.goals||0)>=6&&`In bacheca qualcuno ha attaccato un foglietto con la stagione scorsa: ${d.rv.name} ${_gol2456(d.r1.goals||0)}, tu ${_gol2456(d.ua.goals||0)}. ${(d.ua.goals||0)>(d.r1.goals||0)?"Sotto, a penna: «E quest'anno?»":(d.ua.goals||0)<(d.r1.goals||0)?"Sotto, a penna: «E adesso?»":"Pari. Sotto, a penna: «Spareggio»"}.`,[
+    {txt:"📌 Lo lascio lì, bene in vista",ef:{form:3,coachTrust:1}},{txt:"🗑️ Lo stacco e ci rido su",ef:{morale:4}}]],
+  ["rispetto","Il tuo rivale di sempre parla di te in un'intervista.",d=>d.rv&&(d.rv.seasons||0)>=3&&/^(rispettato|amico)$/.test(d.rv.relationship||"")&&`In un'intervista chiedono a ${d.rv.name} chi l'ha fatto crescere di più. Dopo ${_st2631(d.rv.seasons)} a rincorrervi, fa il tuo nome.`,[
+    {txt:"📞 Lo chiamo per ringraziarlo",ef:{morale:4,popularity:1}},{txt:"🎙️ «Vale anche per me», dico ai giornali",ef:{popularity:3,morale:1}}]],
+  ["cambiorivale","Il tuo rivale ha cambiato squadra.",d=>d.W<=16&&d.rv&&d.r1&&d.r2&&d.rv.club&&d.rv.club.n!==d.cn&&d.r1.club!==d.r2.club&&d.r1.club===d.rv.club.n&&d.r2.club!=="–"&&`${d.rv.name} ha cambiato maglia: dopo ${artClub1426(d.r2.club,"")}, adesso è ${artClub1426(d.r1.club,"di").replace(/^(del|della|dell'|dei|delle|degli)/,m=>({"del":"nel","della":"nella","dell'":"nell'","dei":"nei","delle":"nelle","degli":"negli"}[m]))}. Nello spogliatoio ti guardano tutti per vedere che faccia fai.`,[
+    {txt:"😐 «Buon per lui»",ef:{coachTrust:2,form:1}},{txt:"😎 «Così lo incontro più riposato»",ef:{morale:3,popularity:1}}]],
+  /* --- il club e la strada fatta --- */
+  ["anni","Il magazziniere conta chi c'era il tuo primo giorno.",d=>d.k>=3&&d.rest&&d.rest.r<d.rest.t&&`È la tua ${d.k+1}ª stagione qui di fila. Il magazziniere ha ritrovato l'elenco del primo anno: di ${d.rest.t} nomi, nello spogliatoio ${d.rest.r===0?"non è rimasto nessuno. Solo tu":d.rest.r===1?"ne è rimasto uno, più te":"ne sono rimasti "+d.rest.r+", più te"}.`,[
+    {txt:"📋 Lo appendo dentro l'armadietto",ef:{morale:4,chem:1}},{txt:"👋 Vado a sedermi coi nuovi",ef:{chem:4,coachTrust:1}}]],
+  ["salita","Ritrovi la divisa di quando giocavate una categoria più giù.",d=>d.su>0&&d.S-d.vh.season>=1&&`In magazzino salta fuori una tua divisa di quando questa squadra giocava in ${d.vh.league}. Era ${_fa2631(d.S-d.vh.season)}: ${_pl2456(d.vh.matches||0,"partita","partite")}, ${_gol2456(d.vh.goals||0)}. Adesso siete in ${d.lg}.`,[
+    {txt:"🖼️ La regalo al club, per la parete",ef:{popularity:3,morale:2}},{txt:"🎒 La tengo in borsa, porta bene",ef:{morale:4}}]],
+  ["discesa","Sul muro dello spogliatoio c'è ancora la foto della categoria di prima.",d=>d.su<0&&d.S-d.vh.season>=1&&`Sul muro dello spogliatoio c'è ancora la foto di quando eravate in ${d.vh.league}, ${_fa2631(d.S-d.vh.season)}. Qualcuno propone di toglierla. Guardano te, che nella foto ci sei.`,[
+    {txt:"📌 «Resta lì finché non ci torniamo»",ef:{chem:3,form:2}},{txt:"🧹 «Via, si guarda avanti»",ef:{morale:3,coachTrust:1}}]],
+  ["primoanno","Ritrovi i numeri della tua prima stagione da professionista.",d=>d.pr&&(d.pr.matches||0)>0&&d.gare>=8&&d.pr.season<d.S-1&&`Un sito ha ripescato la tua prima stagione da professionista, ${_fa2631(d.S-d.pr.season)}: ${_pl2456(d.pr.matches,"partita","partite")} e ${_gol2456(d.pr.goals||0)}. Quest'anno sei già a ${_gol2456(d.gol)} in ${_pl2456(d.gare,"partita","partite")}.`,[
+    {txt:"📲 Lo mando a chi c'era allora",ef:{morale:4,popularity:1}},{txt:"🏃 Torno ad allenarmi",ef:{form:3,fatigue:2}}]],
+  ["bacheca","Davanti alla bacheca c'è qualcuno che guarda una tua vecchia foto.",d=>{const t=d.tr,u=_U2631(d);return t&&t.club===d.cn&&u&&`${u.n} è fermo davanti alla bacheca. Guarda la foto ${t.type==="cup"?"della Coppa vinta":"del campionato vinto"} ${_fa2631(d.S-t.season)}, poi guarda te: «Ma com'è, alzarla?».`;},[
+    {txt:"📖 Gli racconto tutto, dall'inizio",ef:{chem:4,morale:2}},{txt:"😉 «Vinci e te lo racconti da solo»",ef:{chem:2,coachTrust:2}}]],
+  ["vecchiafesta","Una foto di festa ti riporta a una squadra di qualche anno fa.",d=>{const t=d.tr;return t&&t.club!==d.cn&&`Il telefono ti mostra una foto di ${_fa2631(d.S-t.season)}: tu, i compagni ${artClub1426(t.club,"di")} e ${t.type==="cup"?"la Coppa":"il trofeo del campionato"} pieno di coriandoli. Nel gruppo di allora qualcuno scrive: «Rifacciamola, la cena».`;},[
+    {txt:"🍝 Prenoto io per tutti",ef:{morale:4,fatigue:2}},{txt:"🏆 «Prima ne vinco un'altra»",ef:{form:3}}]],
+  ["vuota","Un giornale conta le tue stagioni senza un trofeo.",d=>d.nT===0&&d.anniPro>=4&&`Un giornale fa i conti: ${_st2631(d.anniPro)} da professionista già finite, nessun trofeo con un club. Il titolo è una domanda, e la domanda sei tu.`,[
+    {txt:"🔥 Lo ritaglio e lo conservo",ef:{form:3,morale:-1,coachTrust:2}},{txt:"🙃 «Almeno la mensola è pulita»",ef:{morale:3,popularity:1}}]],
+  ["exmister","Un tuo ex allenatore parla di te in televisione.",d=>d.mh&&`In televisione c'è ${/^mister/i.test(d.mh.name)?d.mh.name:"Mister "+d.mh.name}, che ti ha allenato ${_fa2631(d.S-d.mh.season)}. Gli chiedono di te e lui ci pensa un attimo: «Uno così lo vorrei sempre in squadra. Ma ditegli di dormire di più».`,[
+    {txt:"💬 Gli scrivo: «Sto dormendo, mister»",ef:{morale:4,fatigue:-2}},{txt:"🤫 Spengo prima che lo veda il mio",ef:{coachTrust:3}}]],
+  /* --- chi ti guarda --- */
+  ["pranzo","Il più piccolo della rosa si siede accanto a te a pranzo.",d=>{const u=_U2631(d),a=u&&d.s0!=null?u.eta-(d.S-d.s0):0;return a>=6&&a<=16&&`${u.n} ha ${u.eta} anni e si siede accanto a te a pranzo. Quando giocavi la tua prima stagione da professionista ne aveva ${a}: «Avevo la tua figurina».`;},[
+    {txt:"🍝 Gli racconto quel primo anno",ef:{chem:4,morale:1}},{txt:"👂 «E tu, come sei arrivato qui?»",ef:{chem:3,coachTrust:2}}]],
+  ["rincorsa","Qualcuno in allenamento copia la tua rincorsa.",d=>{const u=_U2631(d);return u&&d.pop>=45&&d.k>=2&&`In allenamento ${u.n} batte le punizioni con la tua stessa rincorsa: stessi passi, stessa pausa. Il mister se ne accorge e ride: «Adesso ne ho due».`;},[
+    {txt:"🎯 Sfida dal limite, dieci a testa",ef:{form:2,chem:3,fatigue:3}},{txt:"🤝 «Trova la tua, viene meglio»",ef:{chem:3,coachTrust:2}}]],
+  /* --- le scelte di anni prima --- */
+  ["contratto","Chi avevi aiutato dopo l'allenamento ti manda una foto.",d=>{const n=d.sc("wi_giovane_aiuto",0,2);return n&&`Il ragazzo con cui ti eri fermato dopo l'allenamento, ${_fa2631(n)}, ha firmato il primo contratto da professionista. Ti manda la foto: la penna in mano, e ai piedi scarpini uguali ai tuoi.`;},[
+    {txt:"📞 Lo chiamo subito",ef:{morale:5}},{txt:"🎁 Gli mando i miei, quelli veri",ef:{morale:3,popularity:2}}]],
+  ["nonoggi","Chi avevi mandato via con un «non oggi» parla di te.",d=>{const n=d.sc("wi_giovane_aiuto",1,2);return n&&`«Non oggi», avevi risposto ${_fa2631(n)} al ragazzo che voleva allenarsi con te. Adesso gioca altrove, e in un'intervista ci scherza su: «Mi ha insegnato ad arrangiarmi».`;},[
+    {txt:"📱 «Ti devo un allenamento»",ef:{morale:3,popularity:2}},{txt:"😬 Me lo merito",ef:{morale:-1,form:2,chem:1}}]],
+  ["raccattapalle","Il bambino con la tua maglia è cresciuto.",d=>{const n=d.sc("wi_fan_speciale",0,3);return n&&`Il raccattapalle che ti ha appena passato il pallone è il bambino con cui ti eri fermato fuori dallo stadio, ${_fa2631(n)}. Ha ancora la maglia con la tua firma, ma ormai gli sta stretta.`;},[
+    {txt:"👕 Gliene do una della sua taglia",ef:{popularity:3,morale:3}},{txt:"⚽ Due tiri insieme prima di rientrare",ef:{morale:4,fatigue:2}}]],
+  ["guarita","Dall'ospedale che avevi visitato arriva una visita.",d=>{const n=d.sc("wi_ospedale",0,2);return n&&`Al cancello ti aspetta una bambina con lo zaino di scuola. L'avevi conosciuta in ospedale ${_fa2631(n)}: è guarita, e vuole vedere dove lavori.`;},[
+    {txt:"🏟️ Le faccio fare il giro del campo",ef:{morale:5,popularity:1}},{txt:"👥 La porto a salutare tutta la squadra",ef:{chem:3,morale:3}}]],
+  ["campetto","Sul campetto che hai pagato si gioca un torneo.",d=>{const n=d.sc("wi_beneficenza",0,2);return n&&`Sul campetto che hai pagato ${_fa2631(n)} si gioca il torneo del quartiere. Le porte hanno già cambiato la rete due volte. Ti chiedono di dare il calcio d'inizio.`;},[
+    {txt:"⚽ Ci vado, e gioco dieci minuti",ef:{popularity:3,morale:3,fatigue:4}},{txt:"🎽 Mando le divise per tutti",ef:{popularity:2,morale:2}}]],
+  ["sbiadito","Il murale con la tua faccia ha perso colore.",d=>{const n=d.sc("wi_murale",0,2,1);return n&&`Il murale che eri andato a vedere ${_fa2631(n)} ha perso colore: la pioggia ti ha portato via mezza faccia. Nel quartiere hanno già comprato la vernice.`;},[
+    {txt:"🖌️ Prendo un pennello anch'io",ef:{popularity:4,morale:2,fatigue:3}},{txt:"🌧️ «Lasciatelo così, è più vero»",ef:{popularity:2,morale:2}}]],
+  ["capitolo","La tua biografia è rimasta indietro.",d=>{const n=d.sc("wi_biografia",0,2);return n&&`La biografia che avevi firmato si ferma a ${_fa2631(n)}. L'editore vuole ristamparla con un capitolo in più e chiede come si intitola.`;},[
+    {txt:"✍️ «Il meglio deve venire»",ef:{popularity:3,morale:2}},{txt:"📓 «Lo scrivo quando ho finito»",ef:{coachTrust:3}}]],
+  ["editore","L'editore a cui avevi detto di no si ripresenta.",d=>{const n=d.sc("wi_biografia",1,2);return n&&`«È troppo presto», avevi detto all'editore ${_fa2631(n)}. Si ripresenta con lo stesso contratto e una pagina bianca: «È ancora presto?».`;},[
+    {txt:"📖 «Prima pagina: il primo pallone»",ef:{popularity:3,morale:2}},{txt:"⏳ «Ancora un po'»",ef:{coachTrust:3,form:1}}]],
+  ["biglietto","Nel tuo armadietto c'è ancora quel vecchio biglietto.",d=>{const n=d.sc("wi_pro_armadietto",0,2,1),u=_U2631(d);return n&&u&&`${u.n} indica il biglietto dentro il tuo armadietto: «A chi arriva dopo di me». È lì da prima di te, e da ${_n2631(n)} anni non lo tocca nessuno. «Chi l'ha scritto?»`;},[
+    {txt:"✍️ Ci aggiungo una riga mia",ef:{chem:3,morale:3}},{txt:"🤫 «Uno che ha giocato qui»",ef:{chem:3,coachTrust:1}}]],
+  ["replica","Il tuo documentario è tornato in televisione.",d=>{const n=d.sc("wi_docufilm",0,2);return n&&`Hanno rimandato in onda il documentario girato su di te ${_fa2631(n)}. In spogliatoio qualcuno sa già le battute a memoria e le recita con la tua voce.`;},[
+    {txt:"🎭 Recito anch'io, malissimo",ef:{chem:4,morale:2}},{txt:"📺 A casa lo riguardo da solo",ef:{morale:3,form:1}}]],
+  ["stessogiornalista","Il giornalista a cui avevi detto tutto è tornato.",d=>{const n=d.sc("wi_intervista_scomoda",0,2);return n&&`In sala stampa si alza il giornalista a cui avevi detto quello che pensavi del mister, ${_fa2631(n)}. Ha lo stesso taccuino: «Oggi lo ridirebbe?».`;},[
+    {txt:"😌 «Oggi lo direi al mister, non a lei»",ef:{coachTrust:4,popularity:-1}},{txt:"🔥 «Parola per parola»",ef:{popularity:3,coachTrust:-2,morale:1}}]],
+  ["tuoturno","Un tempo un veterano aveva allenato te. Adesso guardano tutti te.",d=>{const n=d.sc("wi_veterano_allenamento",0,2),u=_U2631(d);return n&&u&&d.eta>=28&&`Un veterano ti aveva allenato in privato, ${_fa2631(n)}. Oggi ${u.n} resta in campo quando gli altri rientrano, e guarda te.`;},[
+    {txt:"💪 Resto: adesso il veterano sono io",ef:{chem:4,coachTrust:2,fatigue:4}},{txt:"📅 «Domani mattina, prima di tutti»",ef:{chem:3,form:1}}]],
+  ["massaggiatore","Il vecchio massaggiatore passa a salutarvi.",d=>{const n=d.sc("wi_massaggiatore_addio",0,2,1);return n&&`Il massaggiatore a cui avevi organizzato la festa d'addio, ${_fa2631(n)}, passa a salutare. Guarda come cammini e scuote la testa: «Il polpaccio sinistro. Come sempre».`;},[
+    {txt:"🛏️ Mi sdraio sul lettino, comanda lui",ef:{fatigue:-5,morale:2}},{txt:"🍷 «Stasera a cena da me»",ef:{morale:5}}]],
+  ["amici","I due compagni che avevi fatto pace te lo ricordano.",d=>{const n=d.sc("wi_compagno_lite",0,2);return n&&`Ti arriva un invito a un battesimo: uno dei due che avevi fatto riappacificare nello spogliatoio, ${_fa2631(n)}, ha scelto l'altro come padrino.`;},[
+    {txt:"🎉 Ci vado, in prima fila",ef:{morale:5,fatigue:2}},{txt:"💌 Un regalo e un biglietto lungo",ef:{morale:3,chem:1}}]]
+].map(([k,txt,f,choices])=>({id:"wi_st_"+k,st2631:1,cat:"scelta",txt,choices,cond:p=>{const d=storia2631(p);if(!d)return false;const m=p.impMem||{},o=m["wi_st_"+k];if(o&&absW154(p)-(o.a||0)<114)return false;try{return !!f(d);}catch(_e){return false;}},f2457:p=>{const d=storia2631(p);try{return (d&&f(d))||txt;}catch(_e){return txt;}}}));
+STORIA_2631.forEach(x=>WEEKLY_IMPULSES.push(x));
+/* la memoria lunga di questa settimana: mai due in quattro settimane; fra quelle che hanno il loro fatto, prima le gare che si giocano adesso, poi la meno vista */
+function momento2631(p){try{const d=storia2631(p);if(!d)return null;const m=p.impMem||{},now=absW154(p);if(STORIA_2631.some(x=>m[x.id]&&now-(m[x.id].a||0)<4))return null;
+  let c=STORIA_2631.filter(x=>x.cond(p));if(!c.length)return null;const g=c.filter(x=>/_(difronte|exgara)$/.test(x.id));if(g.length)c=g;const seen=p.impulseSeen||{},mn=Math.min(...c.map(x=>seen[x.id]||0)),q=c.filter(x=>(seen[x.id]||0)===mn);
+  return q[Math.abs(hashStr((p.name||"")+"|st|"+(p.season||1)+"|"+(p.week||1)))%q.length];}catch(_e){return null;}}
 /* [giro 2457] un avviso corto non si ferma a meta' parola: prima le frasi intere che ci stanno, altrimenti l'ultima parola intera e i puntini */
 function corto2457(t,n){const s=String(t||"").trim();if(s.length<=n)return s;if(_no2457())return s.slice(0,n);
   let a="";for(const m of s.matchAll(/[.!?»]+(?=\s)/g)){const k=m.index+m[0].length;if(k<=n)a=s.slice(0,k);}
@@ -92968,7 +93079,7 @@ const getThisWeekMatchday=()=>{
       const _impCond=im=>!im.cond||im.cond(player);
       // [7.159.0 C] anti-ripetizione a LUNGO termine: bucket dei «più freschi» (meno visti in carriera) via
       //   impulseFreshBucket → prima di rivedere un impulso il gioco esaurisce il pool (contatore p.impulseSeen).
-      const _pickPool=impulseFreshBucket(WEEKLY_IMPULSES,_seenImp85,player.impulseSeen||{},_impCond);
+      const _pickPool=impulseFreshBucket(WEEKLY_IMPULSES.filter(im=>!im.st2631),_seenImp85,player.impulseSeen||{},_impCond);
       /* [7.433.0] la stagione d'addio non e' una stagione qualunque: se ci sono impulsi dell'addio
          ancora da vivere, 6 settimane su 10 tocca a loro */
       const _fw433=WEEKLY_IMPULSES.filter(im=>(im.addio||im.mile)&&_impCond(im)&&!(player.impulseSeen||{})[im.id]);/* [7.435.0] pietre miliari: addio + esordio + primo anno pro — le cond fanno gia' la stagione giusta */
@@ -92976,7 +93087,7 @@ const getThisWeekMatchday=()=>{
          fatta (segOk154) e una volta sola per scelta; a parita' vince l'origine piu' vecchia, che scade prima. */
       const _seg154=WEEKLY_IMPULSES.filter(im=>im.seg&&_impCond(im)).sort((a,b)=>(((player.impMem||{})[a.seg.da]||{}).a||0)-(((player.impMem||{})[b.seg.da]||{}).a||0));
       const _cal2457=momento2457(player);/* [giro 2457] nelle soste e a campionato finito la scelta e' di quella settimana */
-      const impulse=_seg154.length?_seg154[0]:(_fw433.length&&Math.random()<0.6)?pick(_fw433):_cal2457||(_pickPool.length?pick(_pickPool):null);
+      const impulse=_seg154.length?_seg154[0]:(_fw433.length&&Math.random()<0.6)?pick(_fw433):_cal2457||momento2631(player)/* [giro 2631] dalla terza stagione: quello che questa carriera si porta dietro */||(_pickPool.length?pick(_pickPool):null);
       if(impulse){
         _lastImpulseId=impulse.id;
         setPlayer(p=>({...p,weekLived:true,recentImpulses:[...(p.recentImpulses||[]),impulse.id].slice(-40),impulseSeen:{...(p.impulseSeen||{}),[impulse.id]:((p.impulseSeen||{})[impulse.id]||0)+1},...((typeof window!=="undefined"&&window.__CPM_NO154)?{}:{impMem:{...(p.impMem||{}),[impulse.id]:{c:-1,s:p.season||1,w:p.week||1,a:absW154(p),k:_clubK154(p)}}})}));/* [PO-154] la memoria nasce quando l'impulso esce (c:-1 = senza risposta) e si completa con la scelta *//* [7.106.0] memoria ravvicinata 40 · [7.159.0 C] +contatore a vita per l'anti-ripetizione di lungo periodo */
