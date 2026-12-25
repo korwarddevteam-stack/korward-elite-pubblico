@@ -16236,6 +16236,23 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              e' ancora aperta e l'eroe, vincitore, porta gia' via il pallone: il corpo scivolava sul prato fermo in posa per 0,4-0,85 s e
              2,7-6,5 u, coi piedi che salivano fino a 0,3 u. Ora, a clip finita e con l'eroe che si muove oltre 1,5 u/s, il gesto si chiude
              (come il colpo di testa del giro 342): riparte la corsa. Nessun sorteggio aggiunto o tolto. */
+          /* [giro 2121 · PO-2348, rosso __CPM_NO_G2121] DALLA SCIVOLATA CI SI RIALZA. MISURATO (banco gi31 az.0 riuscito, corpi accesi; test sul
+             realismo, partite vere seme 4 e 5): la clip della scivolata va a 1,75x, quindi il rialzo, che nella clip dura 0,88 s (bacino da 0,13 a
+             0,93 m), passava in 0,5 s, e intanto l'eroe veniva trascinato 3 u in avanti dalla sua guida: sembrava tirato su da un filo. Ora, quando il
+             bacino e' sceso sotto 0,2 m (disteso: in volo resta sopra 0,26) e ricomincia a salire, il rialzo va alla velocita' della clip, l'eroe resta fermo dove si rialza (blocco del
+             giro 654) e il gesto resta vivo fino alla fine della clip. Solo a corpi accesi, solo l'eroe, solo le clip che finiscono a terra. */
+          if(actType==="tackle"&&P.matchPhase==="hl_result"&&hero&&hero._glbDriven&&!(typeof window!=='undefined'&&window.__CPM_NO_G2121)){
+            let R=sr.current._rz2121;if(!R||R.k!==P.hlSitKey)R=sr.current._rz2121={k:P.hlSitKey,min:9,on:0,fine:0,x:0,z:0,t0:0,t:0};
+            let _a21=sr.current._hav2121;if(!_a21||_a21.proc!==hero)_a21=sr.current._hav2121=(glbAvatars||[]).find(a=>a&&a.proc===hero)||null;
+            const _ga21=_a21&&_a21._gName==='tackle'&&_a21._gAct,_c21=_ga21?_a21._gAct.getClip():null;
+            if(_c21&&_c21.duration>0&&!R.fine){
+              if(_a21._pel2121===undefined)_a21._pel2121=_findBone904(_a21.visualRoot||_a21.root,/(^|[^a-z])pelvis$|Hips$/i)||null;
+              let h=null;if(_a21._pel2121&&_a21.root){const v=sr.current._v2121||(sr.current._v2121=new THREE.Vector3());_a21._pel2121.getWorldPosition(v);h=v.y;_a21.root.getWorldPosition(v);h-=v.y;}
+              if(h!=null){if(h<R.min)R.min=h;
+                if(!R.on&&R.min<0.2&&h>R.min+0.04&&_a21._gAct.time>_c21.duration*0.45&&_a21._gAct.time<_c21.duration*0.97){R.on=1;R.x=hero.position.x;R.z=hero.position.z;R.t0=_a21._gAct.time;}}
+              if(R.on){R.t+=Math.max(0,aDt||0);try{_a21._gAct.setEffectiveTimeScale(1);}catch(_e){}
+                const _vt21=gwOf('tackle','vita');if(_a21._gAct.time>=_c21.duration*0.98||R.t>2.5){R.fine=1;actT=Math.max(actT,_vt21);}else if(actT>=_vt21-0.05)actT=_vt21-0.05;}}
+            if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{window.__CPM_G2121={on:R.on,fine:R.fine,min:+R.min.toFixed(2),t:+R.t.toFixed(2),t0:+R.t0.toFixed(2)};}catch(_e){}}}
           if(actType==="tackle"&&P.hlDef&&P.matchPhase==="hl_result"&&hero&&!(typeof window!=='undefined'&&window.__CPM_NO_G1595)){
             const _q95=sr.current._hp1595||(sr.current._hp1595={x:hero.position.x,z:hero.position.z});const _v95=Math.hypot(hero.position.x-_q95.x,hero.position.z-_q95.z)/Math.max(aDt,1e-3);_q95.x=hero.position.x;_q95.z=hero.position.z;
             let _a95=sr.current._hav1595;if(!_a95||_a95.proc!==hero)_a95=sr.current._hav1595=(glbAvatars||[]).find(a=>a&&a.proc===hero)||null;
@@ -20705,6 +20722,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               const W=window.__CPM_G654[window.__CPM_G654.length-1];L.d=Math.max(L.d,Math.hypot(hero.position.x-L.x0,hero.position.z-L.z0));W.d=+L.d.toFixed(3);W.c=+_c654.toFixed(3);if(window.__CPM_G654TR){const T=(W.tr=W.tr||[]);if(T.length<150)T.push([+_c654.toFixed(2),+hero.position.x.toFixed(2),+hero.position.z.toFixed(2)]);}
               const _a=glbAvatars&&glbAvatars.find(a=>a&&a.proc===hero);if(_a){if(_a._pel654===undefined)_a._pel654=_findBone904(_a.visualRoot||_a.root,/(^|[^a-z])pelvis$|Hips$/i)||null;if(_a._pel654){const _v=new THREE.Vector3().setFromMatrixPosition(_a._pel654.matrixWorld);if(!L.p0)L.p0={x:_v.x,z:_v.z};L.dp=Math.max(L.dp,Math.hypot(_v.x-L.p0.x,_v.z-L.p0.z));W.dp=+L.dp.toFixed(3);}}}catch(_e){}}}
           else if(!(_c654>0))sr.current._h654=null;
+          {const R=sr.current._rz2121;if(R&&R.on&&!R.fine&&R.k===P.hlSitKey&&isResult&&hero&&hero._glbDriven&&!(typeof window!=='undefined'&&window.__CPM_NO_G2121)){hero.position.x=R.x;hero.position.z=R.z;hero._hvx=0;hero._hvz=0;hero._px=hero.position.x;hero._pz=hero.position.z;}}/* [giro 2121] chi si rialza dalla scivolata non viene trascinato dalla sua guida */
           sr.current._hp654=hero?{k:P.hlSitKey,x:hero.position.x,z:hero.position.z}:null;}
         sr.current._arco83=!!ballArcActive;/* [giro 1683] per la guardia del portiere: il tiro e' in volo */
         for(let _ai=0;_ai<glbAvatars.length;_ai++){const _a=glbAvatars[_ai],_p=_a.proc,_gdx=_p.position.x-_a.lx,_gdz=_p.position.z-_a.lz,_gsp=Math.hypot(_gdx,_gdz);
