@@ -3947,11 +3947,16 @@ const D532={'ritiro-day':_g556d()?[0.732,0.767,0.656]:[0.77,0.731,0.739],/* [gir
    sulla sola PELLE della testa cotta (come D532 per le altre scene): D x (RESA compagno / RESA del ruolo) x fL(bersaglio)^E, una regola per
    tutti i ruoli (l'eroe misurato cade sulla regola dei compagni entro il 5%). Corpo, collo, capelli, testa provvisoria e le altre scene non
    cambiano. Rosso __CPM_NO_G861 (e col rosso 858, che riporta la scena del giro 854). */
-const SPOG861={e:[-0.20,-0.12,-0.16],D:[0.686,0.442,0.446]};
+/* [giro 2619 · PO-2846 «migliora tutti i dettagli 3D»] NELLO SPOGLIATOIO IL MISTER HA LA PELLE DELLA SUA FIGURINA. Tarata sul primo piano della bocca
+   (in ombra sotto le plafoniere), la regola lasciava a schermo fronte e guance pallide, mani quasi bianche e capelli grigi celesti (distanza dal ritratto,
+   mediana di 4 mister: 9,1 -> 5,1). Ora il viso del mister ha il suo peso (SPOG861.r), e con lui mani, capelli e barba; nella festa le sole mani,
+   piu' chiare del viso. Rosso __CPM_NO_G2619, guardiano viso-spogliatoio-2619. */
+const _g2619=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2619);
+const SPOG861={e:[-0.20,-0.12,-0.16],D:[0.686,0.442,0.446],r:_g2619()?{mister:[0.74,0.65,0.59]}:null};
 const _g861=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G861||window.__CPM_NO_G858));
 function _spog861(ruolo,pg){try{const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_SPOG861)||null,S=t||SPOG861;if(!pg)return [1,1,1];
   const rc=resa240('spogliatoio',null,'compagno'),rr=resa240('spogliatoio',null,ruolo||'compagno');
-  return [0,1,2].map(k=>S.D[k]*(rc[k]/Math.max(1e-3,rr[k]))*Math.pow(Math.max(1e-3,_lin470(pg[k])),S.e[k]));}catch(_e){return [1,1,1];}}
+  const q=(S.r&&S.r[ruolo])||[1,1,1];return [0,1,2].map(k=>q[k]*S.D[k]*(rc[k]/Math.max(1e-3,rr[k]))*Math.pow(Math.max(1e-3,_lin470(pg[k])),S.e[k]));}catch(_e){return [1,1,1];}}
 /* [giro 1081 · PO-1311] IL VISO DEL MISTER NELL'UFFICIO. Antonio 17/12: «La qualita' del viso del mister e' molto bassa, sembra ustionato»
    (Mister Conti, volto 587). L'ufficio non aveva compensazione (D532 assente = 1,1,1): misurati i 12 volti del mister (COACH_NAMES) col metro di
    pelle-240 (resa contro ritratto sugli stessi pixel, misura-1043/_p1311d): TUTTI troppo rossi rispetto a verde e blu, di piu' sui visi scuri
@@ -4897,6 +4902,7 @@ if(_g2507()&&!(typeof window!=='undefined'&&window.__CPM_NO_G869))C2230.ufficio=
 const CORPO1879={'impegno-spot':{eroe:[0.69,0.57,0.62]},'impegno-scuola':{eroe:[0.70,0.61,0.68]},sala1187:{eroe:(typeof window!=='undefined'&&window.__CPM_NO_G2505)?[1,1,1]:[0.94,1.09,1.08]}/* [giro 2505] mani sul tavolo */,infermeria:(typeof window!=='undefined'&&window.__CPM_NO_G2506)?{eroe:[0.46,0.32,0.27],medico:[0.84,0.57,0.45]}:{eroe:[0.44,0.38,0.33],medico:[0.80,0.68,0.55]},'autografi-883':{eroe:[0.50,0.46,0.48]},
   festa:{eroe:[1.29,1.30,1.84],compagno:[1.15,1.25,1.6]},spogliatoio:{eroe:[0.60,0.625,0.92],compagno:[0.66,0.62,0.78]},'ritiro-day':{tutti:(typeof window!=='undefined'&&window.__CPM_NO_G2344)?[0.57,0.40,0.32]:[0.75,0.60,0.54]}/* [giro 2344 · PO-2571] di giorno mani e avambracci uscivano arancioni accanto al viso (mano/viso 17 di mediana, avambraccio 9): rimisurati, 5 e 3 */,'ritiro-dusk':{tutti:[0.65,0.74,0.61]}};
 if(_g2507())CORPO1879.ufficio={mister:[0.67,0.64,0.59]};/* [giro 2507] mani e collo come il viso */
+if(_g2619()){CORPO1879.spogliatoio.mister=[0.69,0.65,0.60];CORPO1879.festa.mister=[0.66,0.52,0.42];C2230.spogliatoio.mister=[0.62,0.69,0.70];}/* [giro 2619] mani, collo e chioma del mister nello spogliatoio, come il viso */
 const _cr1879=new Map();
 function resaCorpo1879(scena,ruolo,luci){const r=resa240(luci||scena,null,ruolo);/* `luci` = la scena delle luci: la festa usa quelle dello spogliatoio ma ha braccia sue */try{if(typeof window!=='undefined'&&window.__CPM_NO_G1879)return r;const P=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CORPO1879,t=(P&&P[scena])||CORPO1879[scena];if(!t)return r;
   const f=Array.isArray(t)?t:(t[ruolo]||t.tutti);if(!f)return r;const c=_cr1879.get(r)||{};const k=scena+"|"+ruolo;if(c[k])return c[k];const b=r.corpo||r,n=[r[0],r[1],r[2]];n.corpo=[b[0]*f[0],b[1]*f[1],b[2]*f[2]];c[k]=n;_cr1879.set(r,c);return n;}catch(_e){return r;}}
