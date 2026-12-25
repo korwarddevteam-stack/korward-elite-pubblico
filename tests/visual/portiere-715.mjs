@@ -2,7 +2,7 @@
 /* GUARDIANO giro 715 (PO-942, voce nata dal giro 702): sull'incornata del compagno da cross che finisce in gol il portiere avversario
    restava fermo per tutto il volo del cross e al contatto era ancora in piedi (clip del tuffo a 0,36 s, stacco della clip a 0,8 s).
    Scene di cross forzate a gol (sonda misura-715.mjs: corpi GLB accesi, teatro armato). Per ogni scena col contatto:
-     A) tuffo VISIBILE al contatto: clip >= 0,8 s (in volo) e corpo disteso, testa meno di 0,4 u sopra il bacino (in piedi 0,6);
+     A) tuffo VISIBILE al contatto: clip >= 0,8 s (in volo) e corpo disteso, testa meno di 0,45 u sopra il bacino (in piedi 0,6), la stessa soglia di tuffo-2405;
         [giro 2405] prima si guardava la quota del bacino (< 0,85): sbagliata, in volo sale a 1,15 (clip a 0,96 s), foto del contatto col corpo orizzontale;
      B) PIAZZAMENTO: se all'inizio del volo il portiere era ad almeno 3 u (di lato) da dove arriva l'incornata e il suo posto dentro i pali
         (0,36 x z dell'incornata, fra -2,5 e 2,5: [giro 2405], prima 0,55) e' ad almeno 1 u, all'incornata gli manca meno di 1 u;
@@ -18,7 +18,7 @@ async function corsa(flag) {
   if (!riga) { console.log((r.stdout || '').slice(-1500), (r.stderr || '').slice(-1500)); return null; }
   return JSON.parse(riga.slice(8)).filter(o => !o.nc && o.opp === 'gk_dive');
 }
-const difetti = o => { const d = []; if (!(o.ct >= 0.8 && o.hy - o.vy < 0.4)) d.push(`in piedi al contatto (clip ${o.ct} s, bacino a ${o.vy}, testa a ${o.hy})`); const posto = Math.max(-2.5, Math.min(2.5, 0.36 * o.bzTesta)), manca = +Math.abs(posto - o.pzTesta).toFixed(2); if (o.gap0 >= 3 && Math.abs(posto - o.pzCross) >= 1 && !(manca < 1)) d.push(`fermo nel volo (lontano ${o.gap0} u, dal suo posto a z ${posto.toFixed(1)} gli mancano ${manca} u)`); if (o.vis != null && o.vis < 0.5) d.push(`pallone attraverso il corpo (${o.vis} u)`); return d; };
+const difetti = o => { const d = []; if (!(o.ct >= 0.8 && o.hy - o.vy < 0.45)) d.push(`in piedi al contatto (clip ${o.ct} s, bacino a ${o.vy}, testa a ${o.hy})`); const posto = Math.max(-2.5, Math.min(2.5, 0.36 * o.bzTesta)), manca = +Math.abs(posto - o.pzTesta).toFixed(2); if (o.gap0 >= 3 && Math.abs(posto - o.pzCross) >= 1 && !(manca < 1)) d.push(`fermo nel volo (lontano ${o.gap0} u, dal suo posto a z ${posto.toFixed(1)} gli mancano ${manca} u)`); if (o.vis != null && o.vis < 0.5) d.push(`pallone attraverso il corpo (${o.vis} u)`); return d; };
 function braccio(nome, S) {
   console.log(`portiere-715 · braccio ${nome}`); if (!S) return null; let k = 0;
   for (const o of S) { const d = difetti(o); if (d.length) k++; console.log(`    ${d.length ? '✗' : '✓'} gi${o.gi}:${o.ai} · clip ${o.ct} s · bacino ${o.vy} · portiere da z ${o.pzCross} a ${o.pzTesta} (incornata a z ${o.bzTesta}, guadagno ${o.guadagno} u, raggiungibile ${o.ragg} u) · pallone a ${o.vis} u${d.length ? ' → ' + d.join(' · ') : ''}`); }
