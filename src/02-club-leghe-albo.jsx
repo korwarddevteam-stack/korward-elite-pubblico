@@ -72,6 +72,15 @@ const CLUB_NOMI_453={
   bay:["FC Alpenland","APL"],kol:["FC Rheinbogen","RHB"],s04:["FC Emschertal","EMT"],
   sal:["FC Costiera","CST"],bres:["FC Cidneo","CDN"],ant:["FC Schelde","SCD"],farense:["FC Algarvio","AGV"],kas:["FC Haliç","HLC"],
   pau:["FC Béarnais","BEA"],mon:["FC Rocher","ROC"],
+  /* [giro francesi · Antonio 25/12 «Occhio al copyright delle squadre Francesi, alcuni nomi sono identici»] I club di Ligue Nationale 1 e 2
+     col nome IDENTICO a quello del club vero (o al suo esonimo italiano) prendono un nome di fantasia da fiume, regione o paesaggio.
+     Pau e Monaco tornano a FC Béarnais e FC Rocher (righe sopra): tolti da NOMI_VERI_464. Gli id non cambiano; la migrazione
+     (src/09 _DEF453) porta ogni nome di prima al nome nuovo. Rosso window.__CPM_NO_G453 (tabella intera). */
+  marse:["FC Calanques","CLQ"],lyon:["FC Confluence","CNF"],nice:["FC Azuréen","AZU"],str:["FC Rhénan","RHN"],mtp:["FC Garrigues","GRG"],
+  rei:["FC Champenois","CHM"],len:["FC Artois","ART"],bre2:["FC Iroise","IRO"],cle:["FC Arverne","ARV"],hac:["FC Cauchois","CCH"],
+  gre:["FC Dauphiné","DPH"],nic2:["FC Marais","MRS"],cae:["FC Bocage","BCG"],lav:["FC Bas-Maine","BMN"],ann:["FC Semnoz","SMZ"],
+  tro:["FC Aube","AUB"],ami:["FC Somme","SOM"],dun:["FC Opale","OPL"],gui:["FC Trégor","TRG"],rod:["FC Rouergue","RGU"],
+  aja2:["FC Gravona","GRV"],bas2:["FC Cap Corse","CPC"],aux:["FC Yonne","YNN"],con2:["FC Glénan","GLN"],val2:["FC Escaut","ESC"],
 };
 /* [giro 460 PO-695 — decisione PO 28/11: «Torno a FC Hornets», «I soprannomi vanno bene», «Tutti i 14»; rischio a carico del PO,
    come per le citta' del 17/11] I 14 club della classe B del rapporto 453 (soprannome, stadio o quartiere veri) TORNANO al nome e
@@ -90,8 +99,7 @@ if(!_NO_G460)Object.keys(SOPRANNOMI_460).forEach(id=>{_RIT460[id]=CLUB_NOMI_453[
    (parola del proprio club + il suo stadio). Rosso window.__CPM_NO_G464 = stato del giro 460. */
 const _NO_G464=typeof window!=="undefined"&&!!window.__CPM_NO_G464;
 const _g464=(nuovo,prima)=>(_NO_G453||!_NO_G464)?prima:nuovo;
-const NOMI_VERI_464={avl:"Aston",rsoc:"Sociedad",atm:"Manzanares",bay:"Munchen",kol:"Koln",s04:"Emscher 04",mon:"Monaco",pau:"FC Pau",
-  farense:"Farense",ant:"Antwerp",kas:"Kasimpasa",sal:"1919"};
+const NOMI_VERI_464={avl:"Aston",rsoc:"Sociedad",atm:"Manzanares",bay:"Munchen",kol:"Koln",s04:"Emscher 04",farense:"Farense",ant:"Antwerp",kas:"Kasimpasa",sal:"1919"};
 const _RIT464={};/* id → [nome, sigla] del giro 453 tolti: la migrazione li porta al nome di prima */
 if(!_NO_G464)Object.keys(NOMI_VERI_464).forEach(id=>{_RIT464[id]=CLUB_NOMI_453[id];delete CLUB_NOMI_453[id];});
 const _PRIMA453={};/* id → [nome, sigla] effettivi del 7.999.219 (251 se c'era, altrimenti mkT): la migrazione li porta al nome nuovo */
@@ -522,7 +530,7 @@ const LEAGUE_RECORDS={
   },
   "Ligue Nationale":{
     allTimeScorer:{name:"Pierre Delacroix",goals:274,club:_nc251("psg",_g248("FC Parigi Ovest","FC Lumeranza")),era:"1980–2002"},
-    seasonRecord:{name:"Alain Mercier",goals:37,club:"FC Marseille",season:"1972-73"},
+    seasonRecord:{name:"Alain Mercier",goals:37,club:_nc251("marse","FC Marseille"),season:"1972-73"},
     topScorers:[
       {name:"Pierre Delacroix",goals:274},{name:"Jacques Fontaine",goals:238},
       {name:"Alain Mercier",goals:211},{name:"René Dubois",goals:183},{name:"Michel Garnier",goals:152},
@@ -667,9 +675,9 @@ const clubFoundedYear=(id)=>((!_NO_G458B&&!_NO_G453&&CLUB_NOMI_453[id])?0:CLUB_F
    Guardiano tests/visual/rigori-296.mjs (statico: tutti i club hanno un nome corto <= 10, unico, diverso dalla sigla). */
 const CLUB_CORTI_296={
   lazio:"Celesti",sam:"Sampierd.",mun:"Rovers",wol:"Wolverh.",cel:"Ría Vigo",ray:"Madrid E.",mgb:"Niederrh.",ber:"Köpenick",psg:"Paris IdF",
-  mtp:"Montpell.",spo:"Lisboa N.",casa:"Lisboa O.",vsc:"Vimaran.",rioave:"Vila Conde",bav:"Foz Douro",fama:"Famalic.",spa:"Spangen",
+  spo:"Lisboa N.",casa:"Lisboa O.",vsc:"Vimaran.",rioave:"Vila Conde",bav:"Foz Douro",fama:"Famalic.",spa:"Spangen",
   exc:"Kralingen",usj:"Brux. Sud",stu2:"St-Truiden",bch:"Anversa S.",bas:"Ist. Ovest",cat:"Catanzar.",sal:(_NO_G453||!_NO_G464)?"Salernum":"Costiera"/* [giro 464] */,shu:_NO_G453?"Sheffield":"Forgeham",
-  wba:_NO_G453?"West Brom.":"Tipworth",rsoc:(_NO_G453||!_NO_G464)?"":"Donostia.",vld:(_NO_G453||!_NO_G460)?"":"Valliso."/* [giro 460] torna «FC Pucela» */,bla:_NO_G453?"":"Cottonford",stp:"Hafen",brn:"Braunschw.",val2:"Valencien.",lev:"Val. Nord",
+  wba:_NO_G453?"West Brom.":"Tipworth",rsoc:(_NO_G453||!_NO_G464)?"":"Donostia.",vld:(_NO_G453||!_NO_G460)?"":"Valliso."/* [giro 460] torna «FC Pucela» */,bla:_NO_G453?"":"Cottonford",stp:"Hafen",brn:"Braunschw.",lev:"Val. Nord",
 };
 const CORTO_MAX_296=10;
 const _PREF_SOC296=/^(?:FC|AC|CF|AT|SC|SS|US|AS|U\.S\.|A\.C\.|A\.S\.)\s+(?=\S)/;
