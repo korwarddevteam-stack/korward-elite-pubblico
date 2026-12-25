@@ -874,7 +874,7 @@ function OffersScreen({player,trialStats,onChoose}){
               </div>
               {_g915()&&(()=>{const pr=prom915[i];if(!pr)return null;const riga=(l,v,n)=>(<div style={{display:"flex",gap:SP.sm,alignItems:"baseline"}}><span style={{fontSize:FS.caption,color:TH.muted,minWidth:76,flexShrink:0}}>{l}</span><span style={{fontSize:FS.caption,color:TH.text,lineHeight:1.4}}><strong>{v}</strong>{n?<span style={{color:TH.muted}}> · {n}</span>:null}</span></div>);
                 return(<div data-cpm="offerta915" style={{marginTop:SP.sm,paddingTop:SP.sm,borderTop:"1px solid "+TH.divider,display:"flex",flexDirection:"column",gap:3}}>
-                  {riga("Ruolo",pr.titolare?"Titolare dalla prima":"Parti dalla panchina",`tu ${pr.livello}, la rosa ${pr.livelloRosa}`)}
+                  {riga("Ruolo",pr.titolare?"Titolare dalla prima":"Parti dalla panchina",(typeof window!=="undefined"&&window.__CPM_NO_G2233)?`tu ${pr.livello}, la rosa ${pr.livelloRosa}`:null)/* [giro 2233 · PO-2460] test critico A2: «la rosa 23» era il prestigio del club (gia' scritto sopra, «Prestigio 23/100»), non la forza della squadra: il confronto col tuo 65 non aveva senso. Rosso __CPM_NO_G2233 */}
                   {pr.mister&&riga("Mister",String(pr.mister.name).replace(/^Mister /,""),pr.mister.style)}
                   {pr.stadio&&riga("Dove giochi",pr.stadio.name,`${(pr.stadio.cap||0).toLocaleString("it-IT")} posti${pr.stadio.tipo?" · "+pr.stadio.tipo:""}`)}
                   {riga("Crescita",`+${pr.crescita}% in allenamento`,`3 di base${pr.titolare?" + 2 da titolare":""}${pr.crescita-3-(pr.titolare?2:0)>0?" + 2 strutture":""}, per la stagione`)}
