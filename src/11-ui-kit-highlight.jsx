@@ -132,12 +132,12 @@ const AvvisoSalienti290=({style})=>{
 const _g929=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G929)&&(!_CPM_TEST||!!(typeof window!=='undefined'&&window.__CPM_TIP929));
 const CORTI2654={
   saliente:{icona:"⚽",titolo:"Come si gioca",testo:"Ora guarda la partita: quando la palla arriva a te si ferma tutto e scegli tu la giocata. Il numero accanto a ogni giocata è la tua abilità: più è alto, più spesso riesce."},
-  veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula» gioca da sola la partita di questa settimana. «Vai al prossimo momento» salta le settimane tranquille e si ferma quando serve una tua scelta."},
+  veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula» gioca da sola la partita di questa settimana. La freccia in basso a destra, «Vai al prossimo momento», salta le settimane tranquille e si ferma quando serve una tua scelta."},
 };
 const TESTI929={
   partita:{icona:"⚽",titolo:"Prima del calcio d'inizio: due strade",testo:"«Gioca la partita» te la fa vivere tutta: formazioni, ingresso in campo e la partita con la cronaca, che si ferma quando l'azione arriva a te. «Gioca solo i momenti salienti» salta il resto: giochi solo le tue azioni e la partita scorre veloce. Il risultato lo decide la stessa partita."},
   saliente:{icona:"🎯",titolo:"I tuoi momenti salienti",testo:"Quando l'azione arriva a te la partita si ferma e la scena si avvicina: a volte puoi prima spostarti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta ai tuoi attributi e al punto del campo in cui sei."},
-  veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», accanto al tasto in cima, fa giocare da sola la partita di questa settimana e ti dà subito il risultato. In Home c'è anche «Vai al prossimo momento»: fa scorrere da solo le settimane di routine e si ferma sulle partite che contano, sulle scelte e sulle offerte. Lo puoi fermare quando vuoi."},
+  veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», accanto al tasto in cima, fa giocare da sola la partita di questa settimana e ti dà subito il risultato. In basso a destra c'è la freccia «Vai al prossimo momento»: fa scorrere da solo le settimane di routine e si ferma sulle partite che contano, sulle scelte e sulle offerte. Lo puoi fermare quando vuoi."},
 };
 const Suggerimento929=({k,onChiudi,dentro=false,sopra=false})=>{/* sopra: la nuvoletta in alto, per lasciare visibili i tasti di cui parla */
   const t=(k==="veloce"&&_F2794())?{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», sotto la partita, gioca da sola questa settimana. La freccia dorata in basso salta le settimane tranquille e si ferma quando serve una tua scelta."}:(_g2654()&&CORTI2654[k])||TESTI929[k];if(!t)return null;
