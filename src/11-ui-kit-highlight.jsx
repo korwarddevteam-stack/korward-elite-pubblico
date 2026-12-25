@@ -5305,6 +5305,12 @@ function hlBallState(sit){
    sui piazzati (palla ferma per definizione) e in ogni situazione che il motore non classifica `aerial`.
    Le quote sono quelle del GESTO, non un valore unico: si incorna alla fronte, si va di volée/rovesciata sul
    collo del piede alto, un cross al volo si prende a mezza altezza. */
+/* [giro 2698 PO-2925] COLPO DI TESTA SUL CALCIO D'ANGOLO VERO. Sull'angolo che nasce dal motore (_ORIG26.at 'corner') la variante
+   «in corsa» (header_diving) faceva arrivare il pallone a 1,31 (quota del tuffo) e l'eroe staccava di 0,08: ma il corpo CGTrader non ha una
+   clip di tuffo, colpisce in piedi con la clip 'header', e il pallone gli passava sotto il mento (MISURATO seme 301 h4: pallone 1,48, osso
+   della testa 1,68, corpo a 0,08 dal prato). Sull'angolo il colpo in corsa e' uno stacco: quota del colpo di testa e salto balistico vero.
+   Rosso __CPM_NO_G2698. */
+function _angolo2698(){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2698)return false;}catch(_e){}return !!(_ORIG26&&_ORIG26.active&&_ORIG26.at==='corner');}
 function aerialContactY(P,isHL,isResult,preStrike){const _y=_aerialContactY0(P,isHL,isResult,preStrike);if(_y==null)return _y;try{if(typeof window!=='undefined'&&window.__CPM_CGTRADER_HIGHLIGHT_OPTIMIZED&&!window.__CPM_NO_SCALA21)return _y*0.9;}catch(_e){}return _y;}/* [7.999.21] con i corpi CGTrader ridotti del 10% il contatto aereo scende nella stessa misura */
 function _aerialContactY0(P,isHL,isResult,preStrike){
   /* [7.220.0 revisione PO «la rovesciata non parte con il pallone a mezz'aria ma va PRIMA a terra»] la quota
@@ -5314,7 +5320,7 @@ function _aerialContactY0(P,isHL,isResult,preStrike){
      chiude appena il pallone è stato colpito, così dopo l'azione la palla torna a terra come deve. */
   if(!isHL||!P||P.hlBall!=="aerial"||P.hlSetPiece)return null;
   if(isResult&&!preStrike)return null;
-  if(P.hlType==="header")return P.hlVariant==="header_diving"?1.45:2.15;// tuffo di testa = più basso, in caduta
+  if(P.hlType==="header")return P.hlVariant==="header_diving"&&!_angolo2698()?1.45:2.15;// tuffo di testa = più basso, in caduta (sull'angolo vero no: giro 2698)
   if(P.hlVariant==="shot_volley")return 1.35;                            // volée · mezza volée · rovesciata
   if(P.hlType==="cross")return 1.85;                                     // traversone di prima su palla che scende
   return 1.75;

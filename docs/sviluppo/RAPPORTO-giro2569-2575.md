@@ -66,3 +66,4 @@ Tutti ci arrivano: frequenze e soglie non toccate. Limite: simulazione senza fin
 - Terzo passaggio: il corpo-guida ha le braccia piu' corte di quelle del bambino e arrivava sempre teso (gomiti 173-177, polso con la palla 57). Il gomito si risolve sulle ossa del bambino: 151-155 a braccia libere, 125 con la palla, polso 31 al massimo.
 - Mano del papa': col figlio di 9 anni spariva dietro il collo, ora sta sulla spalla; nel primo pallone il braccio non e' piu' teso (140-159).
 - Guardiano braccia-vita-2570: misura anche le braccia del bambino (ossa `L_/R_`), rosso se il gomito supera 172.
+- Figlio dai 6 anni in su: la mano del papa' affondava nella spalla. Ora e' 3 cm piu' alta e inclinata come la spalla: quattro dita intere sopra la maglia (viste a 7 e 9 anni; caso `marefiglio7` aggiunto al guardiano, 19 scene).
