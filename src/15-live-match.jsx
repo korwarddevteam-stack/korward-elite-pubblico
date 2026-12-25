@@ -866,10 +866,18 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       if(!(typeof window!=='undefined'&&window.__CPM_NO_G939)){const _M939=memRef.current,_o939=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();if(_M939.t&&_o939-_M939.t<_MIN939)return;}
       if(_T939){_T939.n=(_T939.n|0)+1;const _c939=performance.now();try{disegna939();}finally{_T939.ms=+((_T939.ms||0)+performance.now()-_c939).toFixed(2);}}else disegna939();
     };
+    let _R2198=null;const _ro2198=(cv)=>{try{if(typeof ResizeObserver==='undefined')return null;if(!_R2198){_R2198={el:null,wh:null,ro:new ResizeObserver(()=>{const c=_R2198.el;if(!c||!vivo)return;const w=c.clientWidth,h=c.clientHeight;const pr=_R2198.wh;_R2198.wh=[w,h];
+        if(pr&&(pr[0]!==w||pr[1]!==h))try{disegna939();}catch(_e){}})};}if(_R2198.el!==cv){_R2198.ro.disconnect();_R2198.el=cv;_R2198.wh=null;_R2198.ro.observe(cv);}return _R2198;}catch(_e){return null;}};
     const disegna939=()=>{
       const cv=cRef.current;if(!cv)return;
       const dpr=Math.min(2,(typeof window!=='undefined'&&window.devicePixelRatio)||1);
-      const W=cv.clientWidth||320,H=cv.clientHeight||200;
+      /* [giro 2198 · PO-2425] LA MISURA DELLA TELA NON OBBLIGA PIU' IL BROWSER A RICALCOLARE LA PAGINA A OGNI DISEGNO. Nel gioco fluido
+         (70% della partita) React cambia il DOM (cronometro, cronaca) e cv.clientWidth letto qui, 30 volte al secondo, faceva un layout
+         sincrono in piu' a ogni disegno: misurato nel gioco vero a CPU x4, 22,6 ms al secondo su questa sola riga, la prima del campo 2D.
+         Ora le due misure si leggono nel ResizeObserver della tela (gira a layout gia' fatto, nessun costo) e restano in _wh2198; quando
+         cambiano il campo si ridisegna subito, nello stesso fotogramma, come faceva prima la lettura diretta. Prima del primo avviso, o
+         senza ResizeObserver, si legge come prima. Rosso __CPM_NO_G2198 = lettura diretta a ogni disegno. Guardiano campo2d-2198. */
+      let W,H;{const R=_ro2198(cv);if(R&&R.wh&&!(typeof window!=='undefined'&&window.__CPM_NO_G2198)){W=R.wh[0]||320;H=R.wh[1]||200;}else{W=cv.clientWidth||320;H=cv.clientHeight||200;if(R)R.wh=[cv.clientWidth,cv.clientHeight];}}
       if(W<8||H<8)return;
       if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
       const g=cv.getContext('2d');if(!g)return;
@@ -900,7 +908,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       const s=Math.min((W-padx*2)/(vert?LAR:LUN),(H-_t12-_b12-pady*2)/(vert?LUN:LAR));
       const pw=(vert?LAR:LUN)*s,ph=(vert?LUN:LAR)*s;
       const ox=(W-pw)/2,oy=_t12+(H-_t12-_b12-ph)/2;
-      try{if(typeof window!=='undefined'){const _cr=cv.getBoundingClientRect(),_k=_cr.height>0?_cr.height/H:1,_st=document.querySelector('[data-cpm="striscia918"]');window.__CPM_CAMPO19={t12:Math.round(_t12),b12:Math.round(_b12),H:Math.round(H),porta:Math.round(_cr.top+(oy-(vert?LUN*s*0.02:0))*_k),stat:_st?Math.round(_st.getBoundingClientRect().bottom):null};}}catch(_e19){}
+      /* [giro 2198 · PO-2425] il testimone __CPM_CAMPO19 (due getBoundingClientRect e una ricerca nel DOM) girava a OGNI disegno del campo anche nel gioco vero: 30 volte al secondo, e con il DOM della partita che cambia ogni misura obbliga il browser a ricalcolare la pagina. Ora solo sul banco (o con __CPM_REC); rosso __CPM_NO_G2198 = sempre, come prima. Guardiano campo2d-2198. */try{if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC||window.__CPM_NO_G2198)){const _cr=cv.getBoundingClientRect(),_k=_cr.height>0?_cr.height/H:1,_st=document.querySelector('[data-cpm="striscia918"]');window.__CPM_CAMPO19={t12:Math.round(_t12),b12:Math.round(_b12),H:Math.round(H),porta:Math.round(_cr.top+(oy-(vert?LUN*s*0.02:0))*_k),stat:_st?Math.round(_st.getBoundingClientRect().bottom):null};}}catch(_e19){}
       /* metri del campo → pixel dello schermo. In verticale la casa attacca verso l'ALTO. */
       const PX=(mx,my)=>vert?(ox+my*s):(ox+mx*s);
       const PY=(mx,my)=>vert?(oy+(LUN-mx)*s):(oy+my*s);
@@ -1343,7 +1351,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
     rafRef.current=requestAnimationFrame(disegna);
     const _vis12=()=>{try{if(document.visibilityState==='visible')memRef.current.rifai=true;}catch(_e){}};/* [7.999.12] al ritorno dal background lo sfondo si ridisegna */
     try{document.addEventListener('visibilitychange',_vis12);if(typeof window!=='undefined'&&_CPM_TEST){window.__CPM_RIFAI12=()=>{memRef.current.rifai=true;};/* solo collaudo: il danno che fa il telefono (tela di servizio svuotata) e la tela visibile da campionare */window.__CPM_DANNO12=()=>{const M=memRef.current;if(M.sfondo){const v=document.createElement('canvas');v.width=M.sfondo.width;v.height=M.sfondo.height;M.sfondo=v;M.sfondoCtx=v.getContext('2d');return true;}return false;};window.__CPM_CAMPO2D_CV=()=>cRef.current;}}catch(_e){}
-    return()=>{vivo=false;try{cancelAnimationFrame(rafRef.current);}catch(_e){}try{document.removeEventListener('visibilitychange',_vis12);}catch(_e){}};
+    return()=>{vivo=false;try{cancelAnimationFrame(rafRef.current);}catch(_e){}try{if(_R2198)_R2198.ro.disconnect();}catch(_e){}try{document.removeEventListener('visibilitychange',_vis12);}catch(_e){}};
   },[motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEroe,siglaCasa,siglaOspiti,clubPrato,meteo,bigGame,tifoCasa,tifoCasa2,tifoOsp,tifoOsp2,folla]);
   return <canvas ref={cRef} data-cpm="campo2d" style={{width:"100%",height:altezza||"100%",display:"block",background:"#071019"}} />;
 }
@@ -3351,7 +3359,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const voto29Ref=useRef({k:null,v:null});/* [7.999.29] voto del riquadro di fine scena, uno per esito */
   const mStatsSnapRef=useRef(mStats);useEffect(()=>{mStatsSnapRef.current=mStats;},[mStats]);/* [7.178.0 RC-1] lo snapshot di ripresa leggeva mStats dalla CLOSURE del mount (deps []) → doppietta salvata come 0 gol: specchio in ref, sempre fresco *//* [7.163.0 LIVE-F3] ripresa: tabellino personale ripristinato */
   const assistLinksRef=useRef({given:[],received:[]});/* [7.110.0 collaudo PO «memorizza a chi ho fatto l'assist e chi mi ha fatto l'assist»] connessioni coi compagni VERI, seedate, persistite in matchHistory per gli sbocchi narrativi */
-  const [energy,setEnergy]=useState(100);occ28Ctx.current.energy=energy;try{occ28Ctx.current.pitchFx=(weather&&weather.pitchFx)||null;}catch(_e){}/* [7.999.28] energia e meteo letti dal ritmo delle occasioni */
+  const [energy,setEnergy]=useState(100);occ28Ctx.current.energy=energy;try{if(_CPM_TEST&&typeof window!=='undefined'){window.__CPM_ENERGIA2250=(v)=>{if(typeof v==='number')setEnergy(clamp(v,0,100));return occ28Ctx.current.energy;};}}catch(_e){}/* [giro 2250] solo banco (?cpmtest=1): legge/scrive l'energia dell'eroe per la sonda */try{occ28Ctx.current.pitchFx=(weather&&weather.pitchFx)||null;}catch(_e){}/* [7.999.28] energia e meteo letti dal ritmo delle occasioni */
   const [coms,setComs]=useState([]);
   const [outcome,setOutcome]=useState(null);
   const golSubito85Ref=useRef(0);/* [7.999.85 PO-151, collaudo Codex 30/09 su 7.999.82: codice 003 «0-1 sul tabellone prima che il tiro arrivi in porta», scene 133/134/36/44/45/157 fail] il gol SUBITO nella scena difensiva entrava nel punteggio alla risoluzione dell'azione, mentre quello dell'eroe aspetta il pallone in rete (6.5.1). Ora aspetta la rivelazione dell'esito (resultReveal, la stessa che mostra la banda in basso) o, al piu' tardi, l'uscita dalla scena. Rosso __CPM_NO_GA85 */
@@ -7111,6 +7119,9 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
           if(!_no1986()){try{const _eC=isMatchHome!==false,_sc=scoreRef.current;const _M=marcatori1986(mEv1986.current,_eC,_surnBG(player.name||""));let _st=null;try{const _T=motoreRef.current&&motoreRef.current.tabellino&&motoreRef.current.tabellino();if(_T){const _O=ordineTabellino280(_T,isMatchHome!==false);_st={ps:_O.sx.possesso|0,pd:_O.dx.possesso|0,ts:_O.sx.tiri|0,td:_O.dx.tiri|0};}}catch(_e){}
             const _d={key:Date.now(),sx:homeTeamObj,dx:awayTeamObj,gs:(_eC?_sc.home:_sc.away)|0,gd:(_eC?_sc.away:_sc.home)|0,/* il punteggio della partita e' dal lato dell'eroe (home = la sua squadra): la grafica va nel verso della barra */ms:_M.sx,md:_M.dx,st:_st};setHt1986(_d);try{if(typeof window!=='undefined')window.__CPM_HT1986={gs:_d.gs,gd:_d.gd,ms:_d.ms,md:_d.md,st:_st};}catch(_e){}setTimeout(()=>setHt1986(x=>(x&&x.key===_d.key)?null:x),5200);}catch(_e1986){}}/* [giro 1986] */
           addCoach(_htD77>0?"⏸️ «Siamo in vantaggio — testa dritta nel secondo!»":_htD77<0?"⏸️ «Reagiamo nel secondo tempo — ci crediamo!»":"⏸️ «Tutto ancora aperto — il gol cambia tutto.»",45);/* [7.532.0 NO540] l'evento resta in telecronaca, il DISCORSO e' del mister */
+          /* [giro 2250 PO-2477, test critico 24/12] «L'energia scende e non risale mai, neanche all'intervallo»: ogni giocata toglie 12,8 punti in media e dopo ~6 scene la barra e'
+             rossa. All'intervallo si recuperano 25 punti (senza superare 100), con una riga che lo dice. Rosso __CPM_NO_G2250 = come prima. */
+          if(!(typeof window!=='undefined'&&window.__CPM_NO_G2250)){setEnergy(e=>clamp(e+25,0,100));addCom("🥤 Intervallo: recuperi un po' di fiato (energia +25).","#93c5fd");}
           if(motoreRef.current&&!(typeof window!=='undefined'&&window.__CPM_NO870)){try{motoreRef.current.chiedi.riprendi({centro:true,lato:(isMatchHome?"away":"home")});}catch(_e870){}}/* [7.870] secondo tempo: calcio d'inizio nel motore */
           if(!(typeof window!=='undefined'&&window.__CPM_NO536)){kickRef.current=3;ripT0Ref.current=Date.now();/* [7.590.0] anche il duplice fischio e' una ripresa */kickoffSideRef.current=(isMatchHome?"away":"home");if(!(typeof window!=='undefined'&&window.__CPM_NO543))setTurn616(isMatchHome?-1:1,"secondo-tempo");if(!(typeof window!=='undefined'&&window.__CPM_NO732))addCom(["↔️ Le squadre si scambiano il campo: nella ripresa si attacca sotto l'altra curva.","↔️ Cambio di campo: nel secondo tempo si attacca verso l'altra curva.","↔️ Si riparte a campi invertiti: ora la porta da attaccare è sotto l'altra curva.","↔️ Campi invertiti per la ripresa: si attacca sotto l'altra curva."][_i2004],"#93c5fd",45);/* [7.732.0] la riga dice cio' che lo stadio mostra: le curve si scambiano dietro le porte */}/* [7.532.0 collaudo PO «a fine primo tempo, il secondo non riparte da centrocampo»] IL SECONDO TEMPO HA IL SUO CALCIO D'INIZIO: stessa macchina della ripartenza (conto → palla al centro → 2 battute recitate); convenzione: il secondo lo batte l'altra squadra */
           if(!_inHL77)chantFor("half",2000);
