@@ -23311,7 +23311,9 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
               {const d=camera.getWorldDirection(Z7.v),h=Math.hypot(d.x,d.z)||1;Z7.v.set(d.x/h,0,d.z/h).transformDirection(camera.matrixWorldInverse);if(Z7.v.z<-0.1)cy=Math.min(cy,Z7.v.y/-Z7.v.z-0.7*T);}/* [scena3d-96 D8] sopra l'orizzonte al piu' il 15% del quadro: sui rigori il riquadro centrato mostrava il 21-28% di spalti */
               /* [giro 1804 PO-2031, rosso __CPM_NO_G1804, guardiano quadro-tiro-1804] SE NON CI STA TUTTO, RESTA L'EROE. MISURATO (gi77 finita sul palo): eroe e porta agli estremi, riquadro
                  piu' largo dell'apertura massima (1,4): centrandolo l'eroe usciva dal quadro per 0,9 s, tocco compreso. Ora il centro si sposta finche' l'eroe intero e' dentro; esce la porta. */
-              if(_g1804){const Tc=Math.min(T,t0/0.7),mx=0.84*Tc*as;cx=Math.max(Math.min(cx,hv[0]+mx),hv[1]-mx);if(_l2205){const m5=0.91*Tc*as;cx=Math.max(Math.min(cx,b0+m5),b1-m5);}cy=Math.max(Math.min(cy,hv[2]+0.72*Tc),hv[3]-0.8*Tc);}
+              if(_g1804){const Tc=Math.min(T,t0/0.7),mx=0.84*Tc*as;cx=Math.max(Math.min(cx,hv[0]+mx),hv[1]-mx);if(_l2205){const m5=0.91*Tc*as;cx=Math.max(Math.min(cx,b0+m5),b1-m5);}cy=Math.max(Math.min(cy,hv[2]+0.72*Tc),hv[3]-(window.__CPM_NO_G2493?0.8:0.8-0.45*clamp((Tc/t0-1)/0.1,0,1))*Tc);
+                /* [giro 2493 PO-2720, rosso __CPM_NO_G2493, guardiano testa-prato-2493] QUANDO L'OTTICA SI APRE L'EROE NON SALE IN CIMA. MISURATO (partita vera seme 122, colpo di testa da vicino): camera bassa e
+                   ottica aperta per tenere la porta; il limite del 15% di spalti inclinava il quadro in giu' e restavano eroe e porta in alto e mezzo schermo di prato. Ora, aperta l'ottica, la testa resta sotto 0,35. */}
               Z7.c.set(cx,cy,-1).applyMatrix4(camera.matrixWorld);camera.lookAt(Z7.c);}
             if(!ok&&_g1804&&Z7.k7)Z7.k7-=Z7.k7*Math.min(1,aDt/0.12);/* un palo dietro la camera: la correzione vecchia non vale piu', si scioglie */
             if(ok&&T>0){const r=clamp(t0/T,0.7,2.2),k=Math.max(clamp((r-1)/0.12,0,1),clamp((fu-0.9)/0.1,0,1));Z7.q.copy(Z7.q0).invert().multiply(camera.quaternion);
@@ -23326,6 +23328,9 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             if(w7>0.1){S7._hm1700=1;heroMark.visible=false;}}}
           else if(w7>0.002&&Z7.r){const t1=Math.tan(camera.fov*Math.PI/360),m=1+(1/Z7.r-1)*w7;Z7.q.identity().slerp(Z7.d,w7);camera.quaternion.multiply(Z7.q);
             camera.fov=Math.atan(t1*m)*360/Math.PI;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);S7._sh948=(S7._sh948||1)*m;
+            /* [giro 2493] la correzione del tiro si scioglie mentre il finale gia' gira attorno all'eroe: per 0,2 s lui finiva tagliato sul bordo (gi2, bordo 1,17). In quel tratto l'eroe intero ha la precedenza */
+            if((_via||Z7.fine>0)&&!window.__CPM_NO_G2493){const v=Z7.v.set(hero.position.x,1,hero.position.z).applyMatrix4(camera.matrixWorldInverse);
+              if(v.z<-1){const a=v.x/-v.z,l=Math.max(0.02,Math.tan(camera.fov*Math.PI/360)*(camera.aspect||0.75)*0.94-0.8/-v.z);if(Math.abs(a)>l){camera.rotateOnWorldAxis(Z7.c.set(0,1,0),-(Math.atan(a)-Math.sign(a)*Math.atan(l)));camera.updateMatrixWorld(true);}}}
             if(w7>0.1){S7._hm1700=1;heroMark.visible=false;}}
           /* [giro 1809 PO-2036, rosso __CPM_NO_G1809, guardiano arrivo-tiro-1809] IL PALLONE SI VEDE ARRIVARE. MISURATO (25 tiri forzati, 412 px): su 8 il pallone usciva dal quadro per 4-10 fotogrammi proprio
              mentre arrivava in porta, di 0,03-0,23 di mezzo quadro: l'ottica chiusa sull'eroe inseguiva il pallone con un ritardo. Ora si guarda il fotogramma DISEGNATO: se il pallone passa 0,88 l'ottica si apre
