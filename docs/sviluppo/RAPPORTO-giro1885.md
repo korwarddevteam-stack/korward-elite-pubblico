@@ -346,3 +346,18 @@ suona solo il canale della scena, al contatto, con la regola della frase. `_modo
 duello-piedi-2146 verde. Gate PASS 00001505.
 
 **Guardiano:** `npm run duello-motore-2147` (partita vera, verde + rosso).
+
+## Giro 2318 · PO-2545 — Sul tiro che passa oltre il difensore non si butta in scivolata nel vuoto
+
+**Difetto (test critico, «capriola dopo il muro», seme 1 scena 1):** il difensore cade all'indietro a gambe alte. Sul mio ramo la scena e'
+un gol: non c'e' muro, la scivolata parte col pallone gia' in rete.
+
+**Causa misurata:** la reazione di reparto 7.519 (`_dif343` «519», src/12) al contatto del tiro monta `tackle` sul difensore entro 9 u
+anche quando nessuno devia (giro 628: `_arma628` null). Clip mx-soccer-tackle / -2, fotogrammi 162-189, dopo l'ingresso in rete.
+
+**Correzione:** senza deviazione il gesto e' `contrasto` (contrasto582 in piedi, la gamba allungata); con la deviazione resta la scivolata.
+Rosso `__CPM_NO_G2318`.
+
+**Misure:** seme 1 scena 1: verde contrasto582, rosso mx-soccer-tackle-2. squad-react e difesa-343 verdi. Gate PASS 00001505.
+
+**Guardiano:** `npm run tiro-passato-2318` (partita vera, verde + rosso).
