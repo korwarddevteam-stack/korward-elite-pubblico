@@ -27,3 +27,6 @@ era mosso. Ora riparte già girato solo un corpo che cambia posto: 5 corse verdi
 Verdi: validate-situations, replay, test:logic, mappa-unica, arbitro-braccio-2324, disegno-1957.
 Rossi solo nel braccio rosso (il difetto spento non si vede più), col braccio verde a posto: `testa-76` (uguale con `__CPM_NO_G2325`) e
 `testa-vera-63` (misura la quota del pallone; non rifatto senza il 2325). Non girati: partita-vera, career-critical, design-system.
+
+Dopo l unione con la 7.999.706: 10 controlli su 10 verdi (validate-situations, replay, test:logic, mappa-unica, sguardo-pallone-2325,
+arbitro-braccio-2324, corpo-tiro-2314, braccia-portiere-2323, gol-subito-2121, portiere-fluido-2268).
