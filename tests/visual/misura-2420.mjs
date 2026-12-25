@@ -17,7 +17,7 @@ for (const gi of gis) for (const modo of ['success', 'fail']) {
   if (!ok) continue; await sleep(500);
   const acts = await page.evaluate(() => (window.__CPM_ACTSO && window.__CPM_ACTSO()) || null);
   if (!acts || !acts.length) continue;
-  const k = acts[0].i; await page.evaluate(g => { window.__CPM_LASTGI = g; }, gi);
+  const k = (acts[+(process.env.CPM_OPT||0)]||acts[0]).i; await page.evaluate(g => { window.__CPM_LASTGI = g; }, gi);
   await page.evaluate(m => { window.__CPM_FROZEN = false; window.__CPM_PA457 = []; window.__CPM_OUTLOG2420 = []; window.__CPM_FORCE_OUTCOME = m; }, modo);
   try { await page.evaluate(k => window.__CPM_RESOLVE(k), k); } catch (e) { continue; }
   await sleep(1200);
