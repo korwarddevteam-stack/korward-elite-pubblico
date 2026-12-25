@@ -36,3 +36,28 @@ la scheda intera. Rosso `__CPM_NO_G2466` = colonna unica di prima.
 
 ## Aperto
 - «Da fare ora» e il consiglio del procuratore propongono ancora entrambi il compito della settimana (doppione voluto: il primo è il tasto rapido). Da rivedere se Antonio lo segnala.
+
+---
+
+# Giri 2467-2469 · PO-2694/2695/2696 — secondo passaggio: le funzioni
+
+Incarico del coordinatore 25/12 10:38 sulla stessa richiesta di Antonio («… e le funzionalità»): in cima la cosa che conta, ogni tasto con
+una conseguenza chiara, riquadri inutili fusi, un solo punto per il compito della settimana. Nessun equilibrio cambiato, nessuna funzione tolta.
+
+- **2467 / PO-2694** compito della settimana in un punto solo («Da fare ora»): ogni tasto mostra l'effetto (prima solo nel `title`,
+  invisibile sul telefono); «Cerca offerte» a mercato chiuso dice «solo a mercato aperto»; il compito suggerito dal procuratore porta
+  «★ consigliato da <nome>» (stessa regola del consiglio: tema → compito). Il consiglio non ha più il tasto «Assegna», dice dove sceglierlo.
+  Quando il compito è assegnato resta il riquadro di stato di sempre. Rosso `__CPM_NO_G2467`.
+- **2468 / PO-2695** con le sotto-schede «Il tuo procuratore» (nome ripetuto, commissione, Licenzia) si fonde nel riquadro del consiglio:
+  da quando, commissione, «Cambia procuratore», «Licenzia» con la frase su cosa si perde. Il gestore di Licenzia è lo stesso di prima.
+  Rosso `__CPM_NO_G2468`.
+- **2469 / PO-2696** Ufficio · Conto: riquadro «Ogni settimana» = entrano (stipendio + sponsor) · escono (procuratore, staff, accademia) ·
+  restano. Stesse voci di `weeklyEconomyFields`; il premio gol dello scarpino non c'è (dipende dai gol). Solo lettura. Rosso `__CPM_NO_G2469`.
+  ⚠️ Non ho confrontato «restano» con l'aumento vero del conto dopo una settimana giocata: la formula è copiata, non misurata sul conto.
+
+Foto: `giri/agente-ufficio-2466/funzioni-2467-2469.jpg`.
+
+Controlli: `funzioni-2467` (nuovo: verde 4/4 a 384x758 e 360x740 130%, rosso esce ROSSO) · `sotto-2466` aggiornato (proc2468 al posto di
+proc1387 nella sotto-scheda Procuratore) verde e rosso · test:logic · design-system · mappa-unica · save-compat · griglia-mobile ·
+career-critical · agente-198 · proc-1387 · ufficio-1258 · cuore-2278 · patrimonio-303 · acquisti-759: tutti verdi. Unito il ramo c7a30q
+fino a 49ee08d6 (giro 2386): conflitto solo nella riga MAPPA, risolto tenendo i tre guardiani. Non girati gate e partita-vera.

@@ -9,9 +9,9 @@ import fs from 'fs';
 const ROSSO = process.env.CPM_ROSSO === '1';
 const OUT = 'out/sotto-2466'; if (process.env.CPM_FOTO) fs.mkdirSync(OUT, { recursive: true });
 const ATTESE = [
-  ['agente', 'Procuratore', ['proc1387', 'agente-chiedi'], ['contratto-v2', 'mercato1387']],
-  ['agente', 'Contratto', ['contratto-v2'], ['proc1387', 'agente-chiedi', 'mercato1387']],
-  ['agente', 'Mercato', ['mercato1387'], ['proc1387', 'contratto-v2']],
+  ['agente', 'Procuratore', ['proc2468', 'agente-chiedi'], ['contratto-v2', 'mercato1387', 'proc1387']],/* giro 2468: il procuratore e' un riquadro solo */
+  ['agente', 'Contratto', ['contratto-v2'], ['proc2468', 'agente-chiedi', 'mercato1387']],
+  ['agente', 'Mercato', ['mercato1387'], ['proc2468', 'contratto-v2']],
   ['ufficio', 'Conto', ['patrimonio303', 'invest24'], ['staff24-perkTrainer', 'beni24']],
   ['ufficio', 'Staff', ['staff24-perkTrainer'], ['patrimonio303', 'beni24', 'invest24']],
   ['ufficio', 'Propriet', ['accademia24', 'beni24'], ['patrimonio303', 'invest24', 'staff24-perkTrainer']],
