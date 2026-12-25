@@ -2549,6 +2549,7 @@ const getThisWeekMatchday=()=>{
     _wkMomentRef.current=wk;
     try{
       if((player.proStatus||"u18")!=="pro"&&!(player.club))return;
+      if(svincolato2100(player))return;/* [giro 2100] senza squadra niente momenti del club e del mister */
       if(careerMomentModal)return;/* [7.999.49 parte A] un momento aperto e non risposto non viene sostituito ne' ripescato */
       const firedM=player.momentsFired||[];
       const eligible=CAREER_MOMENTS.filter(m=>!firedM.includes(m.id)&&m.trigger(player));
@@ -2586,6 +2587,7 @@ const getThisWeekMatchday=()=>{
     const _em2=player.euroMondiale;
     if(_em2?.active&&!_em2?.done&&!_emInAttesa(_em2,player)){startEuroMondialeMatch();return;}
     const md=getThisWeekMatchday();
+    if(md&&md.type!=="national"&&svincolato2100(player)){doAdvanceWeek();return;}/* [giro 2100] svincolato: si avanza, la gara del club lasciato si simula senza di te */
     if(md){if(openingGate())return;setSimula302(simula===true);setShowMatchPrompt(md);return;} // always ask: Gioca / Simula / Annulla · [7.16.0] W1 vincolante: niente prompt partita con interazioni d'apertura pendenti
     doAdvanceWeek();
   };
@@ -4155,6 +4157,7 @@ const getThisWeekMatchday=()=>{
   try{partenzeSet878(partenze878(player));}catch(_e){}try{eroeClubNaz947(player&&player.proStatus==="pro"&&player.club?player.club.id:null);}catch(_e){}/* [Nazionale dai club] lo slot 10 del club dell'eroe non si convoca *//* [giro 878] la rosa del club sa del senatore ceduto (dato del salvataggio), a ogni disegno */
   const sagaView=(p)=>{try{
     if((p.proStatus||"u18")!=="pro")return null;
+    if(svincolato2100(p))return null;/* [giro 2100] le saghe sono del club */
     const sn=p.season||1,wk=p.week||1;
     for(const A of SAGA_ARCS){
       const st=_sagaState(p,A.id);if(!st||st.done)continue;
@@ -5695,6 +5698,7 @@ const getThisWeekMatchday=()=>{
     if(md&&(!md.type||md.type==="league")&&!(typeof window!=="undefined"&&window.__CPM_NO_G1579)&&!player.injured&&!player.isSuspended){const _c1579=chiamata912(player);
       if(_c1579&&_c1579.giocata)return{label:_g1640()?L.advanceWeek:"⏩ Avanza la settimana"/* [giro 1640] lo stesso nome che usa la guida, «Avanza Settimana» */,sub:"la Primavera gioca senza di te",color:TH.txGreen,disabled:false};
       if(_c1579)return{label:"⚽ "+L.playMatch+" vs "+_c1579.opp.n,sub:"🔝 Prima squadra",color:TH.txGreen,disabled:false};}
+    if(md&&md.type!=="national"&&svincolato2100(player))return{label:L.advanceWeek,sub:"Senza squadra: il campionato va avanti senza di te",color:TH.brandText,disabled:false};/* [giro 2100] niente «Gioca vs» del club lasciato */
     if(md){const isCupM=md.type==="cup";const isEuroM=md.type==="euro_group"||md.type==="euro";const isNatM=md.type==="national";return{label:`${isNatM?"🏳️":isCupM?"🏆":isEuroM?"🌍":"⚽"} ${L.playMatch} vs ${md.opponentName}`,sub:isNatM?`${(md.q440&&md.competition&&!(typeof window!=="undefined"&&window.__CPM_NO_G1513))?String(md.competition).split(" · ")[0].replace(/^Qualificazioni /,"Qualif. "):"Nazionale · Amichevole internazionale"}${/* [giro 1513] una gara di qualificazione non si chiama «Amichevole» sul tasto di gioco */(()=>{/* [giro 134 PO-335 «Sì»] come Coppa Nazioni/Euro: «· poi: <club> W.N», gara del club dallo STESSO helper della riga «Poi:» della card (prossimaClubDopo133). Rosso __CPM_NO_G134A */if(typeof window!=='undefined'&&window.__CPM_NO_G134A)return"";const _p=prossimaClubDopo133(md);return _p?` · poi: ${poiWN137(_p.opponentName,_p.week)}`:"";})()}`:isCupM?`${L.cup} · ${md.cupRoundName||"Turno"}`:isEuroM?`${euroSig(md.competition)||"Europa"} · ${md.cupRoundName||"Gironi"}`:`${md.isHome?"🏠 In casa":"✈️ In trasferta"}`,/* [7.999.49 parte A] niente «W.»: la settimana sta in testata; casa/trasferta a parole */color:isNatM?"#2563eb":isCupM?TH.goldText:isEuroM?"#1d4ed8":TH.txGreen,disabled:false};}
     if((player.week||1)>38)return{label:"🏁 Chiudi la stagione",sub:`S.${player.season||1} completata — premi e verdetti`,color:TH.brandText,disabled:false};/* [7.257.0 screenshot PO «W.39/38 → W.40»] oltre la W.38 l'avanzamento NON va a W.40: fa scattare il rollover (design 6.70/5.75, weekVal>38) — il CTA ora dice la verità invece di promettere una settimana che non esiste */
     return{label:L.advanceWeek,sub:`W.${player.week||1} → W.${(player.week||1)+1}`,color:TH.brandText,disabled:false};
@@ -6425,6 +6429,12 @@ const getThisWeekMatchday=()=>{
       try{if(typeof infermeria1018==='function'&&infermeria1018('fisio')&&wk>=(player.originalInjuryWeeks||wk)&&(scenaInArrivo1242.current=Date.now()))setTimeout(()=>setInf1018({tipo:'fisio',label:iT.label}),250);}catch(_e1018){}/* [giro 1018 · PO-1207] la prima settimana vissuta dell'infortunio passa dall'infermeria (una volta per infortunio: le settimane dopo hanno meno settimane residue) */
       return;
     }
+    if(svincolato2100(player)&&!_f873on){/* [giro 2100] svincolato: una settimana da solo, senza mister ne' compagni (solo testo) */
+      const _sv=settSvinc2100(player);
+      setPlayer(p=>({...p,weekLived:true,svinc2100:_sv.i}));
+      setTimeout(()=>setWeekLiveModal({event:{txt:_sv.t,e:_sv.e},changes:{},svinc2100:true}),50);
+      return;
+    }
     // Sprint 60: quarterly coach review (W8/16/24/32, pro only, once per trigger week)
     const _reviewWeeks=[8,16,24,32];
     const _curW=player.week||1;
@@ -7115,6 +7125,7 @@ const getThisWeekMatchday=()=>{
         const _ok1830=(e)=>{if(_no1830)return true;const t=e.txt;
           if(/supera la tua quota gol/.test(t)){try{return rivalSeasonGoals(p)>((typeof leagueGoalsOf==="function")?leagueGoalsOf(p):(p.goals||0));}catch(_e){return false;}}
           if(/convocato in nazionale per la prima volta/.test(t))return !r.naz1830;
+          if(svincolato2100(p)&&/tuo compagno|Momento tuo/.test(t))return false;/* [giro 2100] senza squadra non ci sono compagni ne' un posto da prendere */
           return true;};
         const re=pick(rivalEvs.filter(_ok1830).length?rivalEvs.filter(_ok1830):rivalEvs);const ef=re.ef||{};
         updP={...updP,morale:clamp((updP.morale||p.morale||70)+(ef.morale||0),0,100)};
@@ -7292,7 +7303,7 @@ const getThisWeekMatchday=()=>{
       },800);
     }
     // Manager proattivo: il mister prende l'iniziativa in base allo stato del giocatore
-    if(!isInU18&&(player.proStatus||"u18")==="pro"&&player.club){
+    if(!isInU18&&(player.proStatus||"u18")==="pro"&&player.club&&!svincolato2100(player)/* [giro 2100] lo svincolato non ha un mister */){
       const frm=player.form||70,mor=player.morale||70,trs=player.coachTrust||60,fat=player.fatigue||0;
       /* [giro 862 · PO-976] nell'ultimo anno di contratto (stessa regola dell'avviso del giro 94) il mister puo' aprire il discorso del rinnovo:
          trigger «scadenza», valutato DOPO gli altri e con un sorteggio in coda (gli altri sorteggi restano nello stesso ordine). Rosso __CPM_NO_G862. */

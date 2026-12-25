@@ -2444,6 +2444,27 @@ function frenoFid2099(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G20
   const wk=(p.season||1)*100+(p.week||1);let cal=p.fidCalo2099||0;
   if(v>T&&prev>T&&cal!==wk){v=Math.max(T,v-1);cal=wk;}/* una volta sola per settimana */
   if(v===cur&&p.fidRif2099===v&&(p.fidCalo2099||0)===cal)return p;return {...p,coachTrust:v,fidRif2099:v,fidCalo2099:cal};}
+/* [giro 2100] SVINCOLATO = SENZA SQUADRA (coordinatore 25/12, dal thread «Trovare errori giocando carriere intere» sulla 7.999.698).
+   Misurato: svincolato dopo un rinnovo rifiutato (fiducia bassa), «Fermati un anno» → «Vivi la settimana» proponeva il torneo di padel
+   coi compagni, «L'Ultimatum» del mister («o a gennaio saluti») e la Home «Gioca vs …» del club lasciato, che apriva il prompt e
+   registrava una gara simulata «non schierato». Chi e' svincolato non ha mister ne' compagni: la settimana vissuta e' una settimana
+   da solo (SVINC2100, solo testo, nessun effetto), i momenti di carriera e le saghe del club non partono, e la Home dice «Avanza»
+   (il campionato del vecchio club va avanti senza di te, come col tasto Avanza di prima). La Nazionale resta com'e' (gia' esclusa
+   da svincolato). Rosso window.__CPM_NO_G2100. */
+function svincolato2100(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2100)return false;
+  return !!p&&!!p.contractExpired&&(p.proStatus||"u18")==="pro"&&!p.loan&&!p.retired;}catch(_e){return false;}}
+const SVINC2100=[
+  {e:"🏃",t:"Corsa al parco all'alba, da solo. Nessun preparatore a contare le ripetute: le conti tu."},
+  {e:"🏋",t:"Palestra di quartiere: pesi, elastici e un vecchio sacco. Ti tieni in forma come puoi."},
+  {e:"⚽",t:"Partitella del giovedì con gli amici di sempre. Ti riconoscono, ma qui nessuno ti chiede niente."},
+  {e:"📺",t:"Guardi le partite in TV, quaderno sulle ginocchia. Segni i movimenti degli attaccanti che ti piacciono."},
+  {e:"🧘",t:"Stretching, sonno, cibo pulito. Senza un club la disciplina la metti tu, ogni giorno."},
+  {e:"🎯",t:"Un campo comunale libero e una rete di sacchi di palloni. Tiri in porta finché fa buio."},
+  {e:"📞",t:"Il telefono resta muto quasi tutta la settimana. Ti alleni lo stesso: quando chiameranno, devi farti trovare pronto."},
+];
+function settSvinc2100(p){const s=(p&&p.season)||1,w=(p&&p.week)||1;const ul=p&&p.svinc2100;
+  let i=Math.abs(hashStr("sv2100|"+s+"|"+w+"|"+((p&&p.name)||"")))%SVINC2100.length;if(ul===i)i=(i+1)%SVINC2100.length;return{i,...SVINC2100[i]};}
+if(typeof window!=='undefined'){window.svincolato2100=svincolato2100;window.settSvinc2100=settSvinc2100;}
 /* [giro 1510, PO-1732] gol della stagione segnati col club attuale: nella stagione del trasferimento si tolgono quelli segnati
    prima col club lasciato (gPrima1510 sulla memoria ex_club). Salvataggio vecchio senza il dato: 0 (non si sa, quindi nessun
    «record col club»). Rosso __CPM_NO_G1510: tutti i gol della stagione, come prima. */
