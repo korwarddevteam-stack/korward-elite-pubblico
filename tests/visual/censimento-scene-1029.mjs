@@ -96,7 +96,7 @@ for (const nome of scelte) {
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
   if (idClub) { const vero = await page.evaluate(id => { const k = CLUBS.find(q => q.id === id); return k && { id: k.id, n: k.n, a: k.a, c: k.c, c2: k.c2, p: k.p, lg: k.lg, nat: k.nat, std: (typeof CLUB_STADIUMS !== 'undefined' && CLUB_STADIUMS[k.id]) || null }; }, idClub);
-    if (!vero) throw new Error('club ' + idClub + ' non trovato'); props[CITTA2508[base]] = vero; if (props.stadio) props.stadio = (typeof vero.std === 'string' && vero.std) || 'Stadio ' + vero.n; }
+    if (!vero) throw new Error('club ' + idClub + ' non trovato'); if (props0.player) props.player = { ...props0.player, club: vero }; else props[CITTA2508[base] || 'club'] = vero;/* [giro 2602] le scene della vita hanno il club dentro player */ if (props.stadio) props.stadio = (typeof vero.std === 'string' && vero.std) || 'Stadio ' + vero.n; }
   const heap0 = await page.evaluate(() => performance.memory ? performance.memory.usedJSHeapSize : 0);
   const mont = await page.evaluate(([comp, props, alto]) => {
     try {
