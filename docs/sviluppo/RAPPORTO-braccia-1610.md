@@ -569,3 +569,10 @@ Guardiano `npm run ingresso-fluido-2283` (verde e tre rossi).
 - `fluidita-2224`: ripresa dello spogliatoio 13 s (il passo misurato cadeva sul bordo), il rosso del riposo spegne anche 2287.
 - Rossi GIA' sulla base 5f76ed47: mani-cosce-1884 (37 mm, ora 28), braccia-1875, panchina-2015, passi-1718, passi-1029 (il braccio rosso non e' rosso).
 - Foto e filmato: `riposo-2287-prima-dopo.jpg`, `ingresso-2283-prima-dopo.mp4`.
+
+## Giri 2288-2289 / PO-2515-2516: la panchina in partita (25/12)
+- **2288** (src/11 `abbassaSedili2288`, src/12 `_abbassa2148`, rosso `__CPM_NO_G2288`). I sedili nuovi del giro 2107 erano a 0,77 e le riserve sedute a 0,40: erano dentro il sedile. Ora il piano segue la seduta dei corpi. Misura coi raggi sulla geometria disegnata: bacino da -25,7..-19,4 cm (dentro) a 11,3..17,6 cm sopra il piano (il bacino e' un osso, sta dentro il corpo).
+- **2289** (src/12 `_posto2289`, tabella `POSTO2289`, rosso `__CPM_NO_G2289`). Le dodici riserve erano la stessa posa dodici volte. Ora ognuna ha il suo busto (17 gradi fra il piu' avanti e il piu' indietro, prima 0) e il suo sguardo (69 gradi, prima 3); le mani restano sulle cosce. Pantaloncino senza denti chiari al cavallo.
+
+Guardiano aggiornato: `npm run panchina-2015` (verde e rosso). Il busto si misura dal bacino al collo.
+Foto: `panchina-2289-prima-dopo.jpg` (sopra prima, sotto dopo).
