@@ -28,6 +28,15 @@ Voce nuova: PO-2819 parole da fatti veri, senza ripetizioni, con effetti.
 - Non girati: gate completo, partita-vera (nessun file della partita toccato).
 
 ## Da sapere
-- «Vai al prossimo momento» non si ferma per queste scene: il riquadro resta in Home alle settimane 18 e 19.
 - Il brindisi non ha musica né voce.
-- Difetto già presente, non toccato: la chiave del volto del presidente usa `player.club` come oggetto («presidente-[object Object]»), quindi il presidente ha lo stesso volto in tutti i club. La scena usa la stessa chiave per restare coerente con l'ufficio.
+- Il viso del presidente uguale in tutti i club è corretto dal giro 2620 (commit 262f09b3, ripreso qui).
+
+## Secondo pezzo (giri 2589-2592, base main 7.999.713)
+- Luogo: dalla seconda stagione, a turno, la tavolata è in trattoria (mattoni, travi, tovaglia a quadri; elegante per il club grande). Il secondo conforto della carriera, il quarto e così via sono a cena invece che nello spogliatoio. Nuove frasi per inizio anno (8 aperture) e cena di squadra (6).
+- Chi usa «Vai al prossimo momento»: se la corsa salta le settimane 18-19, l'invito resta come «brindisi d'inizio anno» fino alla 22ª; se le salta tutte e si ferma dalla 23ª alla 36ª, `recupera2588` (chiamata da `_saltaStop163`) propone una cena di squadra a quella stessa fermata. Nessun motivo di fermata aggiunto. Misurato con `misura-1060.mjs` (`CPM_PRES=1`) su due carriere: prima della cena recuperata una su due non vedeva nessun invito (da W14 a W32 di fila), dopo lo vedono entrambe. Le fermate cambiano da una corsa all'altra anche a rimedio spento (3-6), quindi il loro numero non è confrontabile; che non se ne aggiungano lo dice il codice.
+- Home: riquadro compatto dopo la carta della prossima partita (posto concordato col giro 2544; nella Home nuova va subito dopo la card del salto). Tasti che vanno a capo: nessun testo fuori a 384/100 %, 360/130 %, 360/200 %, 412/200 %, nei sei inviti.
+- Memoria (parte F del guardiano): cinque serate aperte e chiuse due volte. A scena chiusa 0 tele e 0 contesti grafici; oggetti 3D 3531 dopo cinque scene e 3531 dopo dieci; memoria 38 MB e 38 MB. A pagina fresca (prima di ogni modello) si parte da 23 MB: la differenza sono i modelli in cache. React trattiene l'ultima scena chiusa di ciascun componente, vuota.
+- Viso (parte G): per tre club stesso ritratto alla firma, a tavola e nello spogliatoio.
+- Costo: 80-95 chiamate nel quadro più largo (95 solo nel club grande in trattoria).
+- Guardiano `presidente-2588`: verde 7/7, rosso cade. Verdi anche: presidente-club-2620, career-critical, test:logic, tripath-chokepoint, mappa-unica, design-system, save-compat, eta-352, mister-2263. Il controllo spalle-146 è stato interrotto dall'unione di main: era verde sul primo pezzo, non rifatto.
+- Non toccato: gomiti del presidente un po' larghi mentre parla (nota di «Correggere le braccia…»).
