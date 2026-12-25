@@ -51,7 +51,7 @@ try {
   for (const [rosso, flags] of [[false, []], [true, ['__CPM_NO_G621']]]) {
     console.log(rosso ? '\nROSSO __CPM_NO_G621 (Home di prima): deve essere bocciato' : 'VERDE');
     for (const [nome, w, h] of VISTE) for (const [wk, re] of SETT) {
-      const a = await apri(browser, port, base(wk), flags, w, h);
+      const a = await apri(browser, port, base(wk), wk === 23 ? [...flags, '__CPM_NO_G867'] : flags, w, h);/* [giro 2392] alla 23 il riquadro esce solo quando la notte del mercato non c'e' */
       await a.page.evaluate(() => { try { window.__CPM_CAREER.goTab('dashboard'); window.__CPM_CAREER.dismiss(); } catch (e) {} }); await sleep(600);
       const m = await misura(a.page);
       await a.page.screenshot({ path: path.join(FOTO, `621-${rosso ? 'prima' : 'dopo'}-${nome}-w${wk}.png`) });
