@@ -757,3 +757,10 @@ Antonio 25/12: «La maschera dell'ossigeno. Quando urlo non è disegnata molto b
 - Misure in corsa, tre volti: bordo a 1,7 mm dalla pelle, viso mai fuori dal guscio, elastici entro 7,6 mm, mano mai a meno di 9 cm dal tubo.
 - Guardiano `maschera-2773`, rosso `__CPM_NO_G2773`. Verdi: staff-2576, memoria-2576, prova-2579, mappa-unica, test:logic 81/0. Guardati a occhio sette volti (barba, ricci, chiari, scuri). Non girati: gate completo, partita-vera.
 - Foto: maschera-2773.jpg.
+
+## Giri 2770-2772 · PO-2997-2999: sotto la curva gambe e braccia non scattano
+Antonio 25/12 20:10: «Occhio sempre alla naturalezza della braccia, mani, gambe e piedi nelle scene 3d».
+- 2770 salti della fila: il salto si carica e atterra con le ginocchia (`_salto2583`); ginocchia che scattano 47 → 0 (massimo 11,4 cm → 0).
+- 2771 passi rimasti accesi: spegnendo un canale di passo a meta' dissolvenza restava un peso che muoveva le gambe di chi era fermo; compagni con un passo acceso 8 → 0. ⚠️ La pulizia sta nel codice dei corpi usato anche in partita (src/12, dopo `_locoFade`).
+- 2772 gomiti: il verso del gomito passa dalla clip al gesto insieme al peso del gesto (`_polo2772`), e la mano di chi applaude fa un arco invece di tagliare davanti al viso; scatti dell'avambraccio 26 → 0 nelle scuse, 19 → 1 (4 cm) in trasferta.
+- Guardiano `curva-gambe-2770`, rossi `__CPM_NO_G2770/2771/2772`. Verdi: sotto-curva-2583, curva-gambe-2614, loco-directional, fluidita-2224, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
