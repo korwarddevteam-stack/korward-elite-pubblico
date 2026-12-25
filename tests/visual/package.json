@@ -2311,6 +2311,7 @@
     "parata-bus-2625": "node parata-bus-2625.mjs",
     "fisio-mani-2627": "node fisio-mani-2627.mjs",
     "volta-2628": "node volta-2628.mjs",
+    "naturale-2629": "node naturale-2629.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
