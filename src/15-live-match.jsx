@@ -15197,7 +15197,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           })()}
           </div>
           <div data-scheda200="2" style={_v200(1)}>
-          <Sez210 id="post-numeri" titolo="Il tuo tabellino in numeri">
+          <Sez210 id="post-numeri" titolo={via2549(2647)?"Nel dettaglio":"Il tuo tabellino in numeri"/* [giro 2647 · PO-2874] due riquadri vicini con lo stesso titolo. Rosso __CPM_NO_G2647 */}>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
             {/* [23/09 POC — collaudo PO «queste statistiche sono coerenti? vengono da brain?»] NO, venivano da contatori a parte
                 (mxStats) e non tornavano col tabellino della gara (misurato: tiri avversari 11 qui, 20 nel tabellino). Ora sono
