@@ -2432,7 +2432,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const reactiveHLQueueRef=useRef([]);
   const desperateFiredRef=useRef(false);
   const earlyDespRef=useRef(false);
-  const halfFiredRef=useRef(_rsCk138>=45);const oppRedRef=useRef(false);/* [6.0.0 MP-5] */// [5.77.0 MOT-4] l'intervallo scatta UNA volta garantita al 45' · [7.150.0] ripresa dopo il 45' → intervallo già passato (niente falso «fine primo tempo» né reset momentum)
+  const halfFiredRef=useRef(_rsCk138>=45);const oppRedRef=useRef(false);const cx2418Ref=useRef(null);const _cx2418=()=>{try{if(!cx2418Ref.current){let d=null,mw=0;try{d=context==='trial'?null:isDerby(player.club?.id,opponent?.id);}catch(_e){}try{mw=context==='trial'?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);}catch(_e){}cx2418Ref.current={derby:!!d,final:!!_isNeutralFinal,mw:mw|0};}const c=cx2418Ref.current;return{opp10:!!oppRedRef.current,derby:c.derby,final:c.final,mw:c.mw};}catch(_e){return{};}};/* [giro 2418] contesto del momento per il titolo *//* [6.0.0 MP-5] */// [5.77.0 MOT-4] l'intervallo scatta UNA volta garantita al 45' · [7.150.0] ripresa dopo il 45' → intervallo già passato (niente falso «fine primo tempo» né reset momentum)
   useEffect(()=>{try{window.__CPM_VP234&&window.__CPM_VP234.blocca(true);}catch(_z){}return()=>{try{window.__CPM_VP234&&window.__CPM_VP234.blocca(false);}catch(_z){}};},[]);/* [giro 234 PO-455] in partita lo zoom con due dita resta bloccato (classe cpm-partita234 → touch-action, src/00): fuori dalla partita e' libero */
   useEffect(()=>{try{AudioMgr.enterMatch(bgSimSeedRef.current);}catch(_a){}return()=>{try{AudioMgr.exitMatch();}catch(_a){}};},[]);/* [7.62.0 AUDIO] al mount/unmount del match: musica menu OFF + letto-folla ON, e viceversa al ritorno */
   const bgSimSeedRef=useRef(hashStr(String(opponent?.id||opponent?.n||"opp")+"|"+(player?.season||1)+"|"+(player?.week||1)+"|"+(player?.name||""))>>>0);// [5.77.0 MOT-1] seed del micro-sim: stabile per partita
@@ -14071,7 +14071,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               {phase==="hl_intro"&&curSit&&(
                 <div style={{position:"absolute",inset:0,/* [giro 1976 PO-2203] il testo sta in basso, su un velo che lascia scoperto l'eroe ripreso da vicino */...(_no1976()?{background:"radial-gradient(ellipse at center, rgba(5,8,20,0.42) 0%, rgba(5,8,20,0.74) 100%)",backdropFilter:"blur(2px)",justifyContent:"center",padding:"0 14px"}:{background:"linear-gradient(180deg, rgba(5,8,20,0) 52%, rgba(5,8,20,0.80) 70%, rgba(5,8,20,0.94) 100%)",justifyContent:"flex-end",padding:"0 14px max(22px,env(safe-area-inset-bottom))"}),display:"flex",flexDirection:"column",alignItems:"center",zIndex:8,cursor:"pointer"}} data-intro1976="" onClick={startHL}>
                   {_no1976()&&<div style={{fontSize:FS.title,marginBottom:8}}>⚽</div>}
-                  <div style={{fontSize:FS.bodyLg,fontWeight:900,color:"#f59e0b",textAlign:"center",marginBottom:8,textShadow:"0 0 20px #f59e0b"}}>{intentTitle(curSit.text,curSit.intent,_scoreDiff)}</div>
+                  <div style={{fontSize:FS.bodyLg,fontWeight:900,color:"#f59e0b",textAlign:"center",marginBottom:8,textShadow:"0 0 20px #f59e0b"}}>{titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
                   {intentIntro(curSit.intro,_scoreDiff)&&<div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.75)",textAlign:"center",fontStyle:"italic",marginBottom:10,lineHeight:1.4}}>{intentIntro(curSit.intro,_scoreDiff)}</div>}
                   <div style={{fontSize:FS.caption,color:_no108("32")?"rgba(255,255,255,0.3)":TINTE.testo/* [giro 108 G180-32] testo velato a 0,3/0,2 di opacita' sul velo della presentazione: 2,68 e 1,87:1 sul PC (TINTE.sec sul prato velato resta a 3,6:1, misurato). Rosso __CPM_NO_G108_32 */,letterSpacing:2,textTransform:"uppercase",marginBottom:10}}>{curSit.type==="def"?"🛡️ DIFESA":"⚔️ ATTACCO"}</div>
                   <div style={{width:90,height:2,background:"rgba(255,255,255,0.15)",borderRadius:RAD.pill,overflow:"hidden"}}><div style={{height:"100%",background:"#f59e0b",animation:"shrinkBar 2.5s linear forwards"}}/></div>
@@ -14170,7 +14170,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                    Rosso __CPM_NO901 = l'overlay di prima (pad da 40, «⏱ 84%», puntini delle mosse). */
                 _no901?(
                 <div style={{position:"absolute",bottom:0,left:0,right:0,zIndex:16,background:"rgba(5,8,20,0.28)",padding:"8px 10px 10px"}}>
-                  <div style={{color:"#f59e0b",fontSize:FS.caption,fontWeight:800,textShadow:"0 1px 4px rgba(0,0,0,0.9)",marginBottom:5}}>{clock}' — {intentTitle(curSit.text,curSit.intent,_scoreDiff)}</div>
+                  <div style={{color:"#f59e0b",fontSize:FS.caption,fontWeight:800,textShadow:"0 1px 4px rgba(0,0,0,0.9)",marginBottom:5}}>{clock}' — {titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
                   <div style={{display:"flex",alignItems:"center",gap:10}}>
                     {showDPad(curSit)&&<div data-cpm="dpad" style={{flexShrink:0}}><DPad onMove={handleDPad} dark size={40}/></div>}
                     <div style={{flex:1}}>
@@ -14191,7 +14191,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       l'etichetta sopra (il suo senso lo dice la riga di aiuto, che ne prende il colore), le mosse
                       rimaste DENTRO il D-pad al posto dei pallini, aiuto e «Scegli» impilati accanto al pad. */}
                   <div style={{display:"flex",alignItems:"center",gap:8,flexShrink:0}}>
-                    <div data-cpm="titolo-mossa" style={_g197?{flex:1,minWidth:0,fontSize:FS.subhead,fontWeight:900,lineHeight:1.2,color:"#f1f5f9",whiteSpace:"normal",overflowWrap:"anywhere"}:{flex:1,minWidth:0,fontSize:FS.subhead,fontWeight:900,lineHeight:1.15,color:"#f1f5f9",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{intentTitle(curSit.text,curSit.intent,_scoreDiff)}</div>{/* [giro 197] il titolo va a capo intero (due righe con i titoli di oggi): «NITZSCHE ti punta a ce…» si leggeva a meta' a tutte le taglie */}
+                    <div data-cpm="titolo-mossa" style={_g197?{flex:1,minWidth:0,fontSize:FS.subhead,fontWeight:900,lineHeight:1.2,color:"#f1f5f9",whiteSpace:"normal",overflowWrap:"anywhere"}:{flex:1,minWidth:0,fontSize:FS.subhead,fontWeight:900,lineHeight:1.15,color:"#f1f5f9",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>{/* [giro 197] il titolo va a capo intero (due righe con i titoli di oggi): «NITZSCHE ti punta a ce…» si leggeva a meta' a tutte le taglie */}
                     {ZONES[zone]?.label&&<span style={{flexShrink:0,alignSelf:_g197?"flex-start":undefined,padding:"2px 8px",borderRadius:RAD.pill,background:"rgba(255,255,255,0.08)",border:"1px solid rgba(255,255,255,0.14)",fontSize:FS.caption,fontWeight:800,color:"#cbd5e1",whiteSpace:"nowrap"}}>📍 {ZONES[zone]?.label}</span>}
                   </div>
                   {curSit.maxMoves>0&&(phase==="hl_choose"?(()=>{const _k210="press210-"+hlIdx+"-"+(paused?1:0)+_ist229;const _dl210=_no221?(defDist>60?9000:defDist>35?6000:4000):_durEsit221();/* [giro 221 PO-480] la durata del timer vero */return(<div data-cpm="pressione" aria-label="Pressione" key={_k210} style={{position:"relative",height:4,background:TINTE.oro,borderRadius:RAD.pill,overflow:"hidden",flexShrink:0}}><div style={{position:"absolute",top:0,right:0,bottom:0,width:"0%",background:TINTE.tasto,animation:`cpmPress905 ${_dl210}ms linear forwards`,animationDelay:"-"+Math.min(_dl210,_rit210(_k210))+"ms",animationPlayState:paused?"paused":"running"}}/></div>);})()/* [giro 210] in hl_choose la scheda del movimento mostra lo stesso conto alla rovescia della scheda delle giocate */
@@ -14211,7 +14211,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       aiuto, barra «Pressione» da 3 px (ambra → rosso, legata a pressureBar), pallini delle mosse e zona;
                       in fondo il D-pad a 44 px allineato a sinistra e il tasto «Scegli» a destra, alto 52 px. Tutto ≤ 44vh. */}
                   <div style={{width:36,height:4,borderRadius:RAD.pill,background:"rgba(255,255,255,0.22)",alignSelf:"center",flexShrink:0}}/>
-                  <div style={{fontSize:FS.subhead,fontWeight:900,lineHeight:1.15,color:"#f1f5f9",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",flexShrink:0}}>{intentTitle(curSit.text,curSit.intent,_scoreDiff)}</div>
+                  <div style={{fontSize:FS.subhead,fontWeight:900,lineHeight:1.15,color:"#f1f5f9",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",flexShrink:0}}>{titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
                   {movesLeft>0&&<div data-cpm="aiuto" style={{fontSize:FS.caption,lineHeight:1.3,fontWeight:600,color:"#c4b5fd",flexShrink:0}}>Frecce: sposta l'eroe ({movesLeft} {movesLeft===1?"mossa":"mosse"}) · scegli prima che il marcatore arrivi</div>}
                   {curSit.maxMoves>0&&<div data-cpm="pressione" style={{display:"flex",flexDirection:"column",gap:2,flexShrink:0}}>
                     <div style={{fontSize:FS.caption,fontWeight:700,letterSpacing:.4,color:"rgba(255,255,255,0.5)"}}>Pressione</div>
@@ -14237,7 +14237,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                    la fascia bassa sottile di prima, con le percentuali colorate sul bordo dei bottoni. */
                 _no901?(
                 <div data-cpm="scelte" style={{position:"absolute",bottom:0,left:0,right:0,zIndex:16,background:"rgba(5,8,20,0.28)",padding:"8px 10px 10px"}}>
-                  <div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.75)",fontWeight:700,textShadow:"0 1px 3px rgba(0,0,0,0.9)",marginBottom:5}}>{clock}' — {intentTitle(curSit.text,curSit.intent,_scoreDiff)} &nbsp;·&nbsp; <span style={{color:defDist<25?"#f87171":defDist<50?"#f97316":"#4ade80"}}>{defDist<25?"⚠ Addosso":defDist<50?"Vicino":"Libero"}</span>&nbsp;·&nbsp;<span style={{color:energy>50?"#4ade80":energy>25?"#f59e0b":"#f87171"}}>⚡{energy}</span></div>
+                  <div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.75)",fontWeight:700,textShadow:"0 1px 3px rgba(0,0,0,0.9)",marginBottom:5}}>{clock}' — {titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())} &nbsp;·&nbsp; <span style={{color:defDist<25?"#f87171":defDist<50?"#f97316":"#4ade80"}}>{defDist<25?"⚠ Addosso":defDist<50?"Vicino":"Libero"}</span>&nbsp;·&nbsp;<span style={{color:energy>50?"#4ade80":energy>25?"#f59e0b":"#f87171"}}>⚡{energy}</span></div>
                   {(+(safeLS.get("cpm-hl-tips")||0))<5&&<div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.75)",background:"rgba(37,99,235,0.35)",borderRadius:RAD.xs,padding:"5px 8px",marginBottom:6}}>💡 Muoviti col pad per cambiare le opzioni d'azione.</div>}{/* [5.84.0 UX-2c] micro-onboarding one-shot (primi 5 HL del device) */}
                   <div style={{display:"flex",alignItems:"flex-start",gap:10}}>
                     {!curSit.lockMovement&&!hideDirCursor(curSit)&&<div data-cpm="dpad" style={{flexShrink:0,opacity:movesLeft>0?1:0.35,filter:movesLeft>0?"none":"grayscale(1)"}}><DPad onMove={movesLeft>0?handleDPad:()=>{}} dark size={40}/></div>}{/* [5.90.0 FIX PO] a mosse esaurite il pad resta come SCUDO disabilitato: smontarlo faceva slittare i bottoni azione sotto il dito → l'azione partiva "da sola" */}
@@ -14312,7 +14312,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                         la riga di aiuto e la barra della pressione. (Nel rosso __CPM_NO901 il pad c'e' ancora, come prima.) */}
                     <div style={{display:"flex",alignItems:"center",gap:8,flexShrink:0}}>
                       <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:2}}>
-                        <div data-cpm="titolo-hl-v2" style={{fontSize:FS.title,fontWeight:700,lineHeight:1.05,color:TINTE.testo,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",fontFamily:FONT_TV,textTransform:"uppercase"}}>{intentTitle(curSit.text,curSit.intent,_scoreDiff)}</div>
+                        <div data-cpm="titolo-hl-v2" style={{fontSize:FS.title,fontWeight:700,lineHeight:1.05,color:TINTE.testo,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",fontFamily:FONT_TV,textTransform:"uppercase"}}>{titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
                         {_sub901&&(_no190("A")?<div style={{fontSize:FS.caption,lineHeight:1.3,fontWeight:600,color:TINTE.sec,display:"-webkit-box",WebkitLineClamp:1,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{_sub901}</div>
                            :<FraseIntera190 testo={_sub901} righe={2} style={{fontSize:FS.caption,lineHeight:1.3,fontWeight:600,color:TINTE.sec}}/>)}{/* [giro 190 PO-380a G181-01] il consiglio non si taglia coi puntini: frasi intere, al massimo due righe */}
                       </div>
@@ -14435,7 +14435,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               {/* Action zone — desktop only (mobile has overlay on canvas) */}
               {!isNarrow&&phase==="hl_move"&&curSit&&(
                 <div style={{padding:"8px 10px",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
-                  <div style={{color:"#f59e0b",fontSize:FS.caption,fontWeight:700,marginBottom:5}}>{clock}' — {intentTitle(curSit.text,curSit.intent,_scoreDiff)}</div>
+                  <div style={{color:"#f59e0b",fontSize:FS.caption,fontWeight:700,marginBottom:5}}>{clock}' — {titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
                   <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:5}}>
                     {showDPad(curSit)&&<DPad onMove={handleDPad} dark size={isNarrow?52:(_dito292?46:42)}/>}
                     <div style={{flex:1}}>
@@ -14470,7 +14470,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               {/* hl_choose — desktop only (mobile has overlay on canvas) */}
               {!isNarrow&&phase==="hl_choose"&&curSit&&(
                 <div style={{padding:"8px 8px",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
-                  <div style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:4}}>{clock}' — {intentTitle(curSit.text,curSit.intent,_scoreDiff)}</div>
+                  <div style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:4}}>{clock}' — {titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
                   {/* DPad still visible in hl_choose when moves remain */}
                   {showDPad(curSit)&&(
                     <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:5}}>

@@ -5573,6 +5573,30 @@ function intentTitle(text,intent,scoreDiff){
   if(scoreDiff!=null&&stateIncoherent(t,scoreDiff))return intentT;
   return text; // titoli di scena coerenti restano
 }
+/* [giro 2418 PO-2645, idea del coordinatore 25/12] IL TITOLO CONOSCE IL MOMENTO. Il titolo generico («Tentativo di tiro»: 76 scene su 191, 40%) era uguale
+   in ogni partita. Ora, SOLO quando il titolo e' stato riscritto dall'intento (le scene col titolo proprio restano com'erano), si aggiunge un contesto vero:
+   punteggio e minuto (dal 60': «sotto di un gol», «avanti di 2 gol», dal 75' anche «all'85'» e «in parita'»), poi «11 contro 10», poi derby / finale / partita
+   pesante. Al massimo due pezzi. E' solo testo: probabilita', opzioni e gol non cambiano. cx = {opp10,derby,final,mw}. Rosso __CPM_NO_G2418. */
+function contestoMomento2418(scoreDiff,min,cx){
+  const m=Math.max(0,min|0),d=scoreDiff==null?null:scoreDiff,c=cx||{},P=[];
+  const gol=(n)=>n===1?"di un gol":"di "+n+" gol";
+  const al=(m)=>(m>=80&&m<90?"all'":"al ")+m+"'";/* «all'85'» ma «al 78'» e «al 92'» */
+  if(d!=null&&m>=60){
+    if(d<0)P.push("sotto "+gol(-d)+(m>=75?" "+al(m):""));
+    else if(d>0)P.push("avanti "+gol(d)+(m>=75?" "+al(m):""));
+    else if(m>=75)P.push("in parità "+al(m));
+  }
+  if(c.opp10)P.push("11 contro 10");
+  if(c.derby)P.push("derby");else if(c.final)P.push("finale");else if((c.mw|0)>=8)P.push("partita pesante");
+  return P.slice(0,2).join(" · ");
+}
+function titoloMomento2418(text,intent,scoreDiff,min,cx){
+  const base=intentTitle(text,intent,scoreDiff);
+  if(typeof window!=='undefined'&&window.__CPM_NO_G2418)return base;
+  if(base===text)return base;/* titolo di scena proprio: resta com'e' */
+  const c=contestoMomento2418(scoreDiff,min,cx);
+  return c?base+" · "+c:base;
+}
 // true se il testo assume uno stato (sotto/rimonta o in vantaggio) che CONTRADDICE il punteggio reale
 function stateIncoherent(t,scoreDiff){
   const losing=/sotto|rimonta|speranza|ci crediamo|svantaggio|riaprire|accorci|disperazione|\b0 ?- ?[1-9]\b/.test(t);
