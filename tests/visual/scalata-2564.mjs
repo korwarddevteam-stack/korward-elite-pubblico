@@ -77,7 +77,7 @@ async function braccio(flag) {
   await page.evaluate(() => { const C = window.__CPM_CAREER, p = C.snapshot(); C.dismiss(); C.patch({ scalata2564: { id: 'sal', da: 45, s: 1, tappa: 1, sTappa: p.season, ora: 59 }, week: 5 }); C.goTab('club'); });
   await sleep(1200);
   const C = await page.evaluate(() => { const e = document.querySelector('[data-cpm="scalata-2566"]'); if (!e) return null; const r = e.getBoundingClientRect(), s = e.closest('section').getBoundingClientRect(); e.scrollIntoView({ block: 'center' }); return { t: e.innerText, dentro: r.left >= s.left && r.right <= s.right, orizz: document.documentElement.scrollWidth <= 385, prog: /La scalata/.test(e.parentElement.innerText) }; });
-  for (let i = 0; i < 4; i++) { const f = page.getByText('Festeggia', { exact: false }).first(); if (!(await f.count())) break; await f.click({ timeout: 2000 }).catch(() => {}); await sleep(500); await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(400); }
+  for (let i = 0; i < 6; i++) { const f = page.getByText(/^(🎉 )?(Festeggia|Annulla)$/).first(); if (!(await f.count())) break; await f.click({ timeout: 2000 }).catch(() => {}); await sleep(500); await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(400); }
   await sleep(300); await page.screenshot({ path: `out/scalata-2564-club${flag ? '-rosso' : ''}.png` });
   ok(C && /da 45 a 59/.test(C.t) && C.dentro && C.orizz, `C riga nella scheda Club (${C && C.t})`);
   ok(C && C.prog, 'C il progetto del club è «La scalata»');
