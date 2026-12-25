@@ -518,7 +518,7 @@ function GruppoProfilo235({id,titolo,nota,aperta=false,children}){
   const cambia=()=>{setApr(p=>{const n=!p;try{safeLS.set(_k,n?"1":"0");}catch(_e){}return n;});};
   if(!_g235())return <>{figli}</>;
   if(!figli.length)return null;
-  const _no1386=typeof window!=='undefined'&&!!window.__CPM_NO_G1386;const _sez1386=figli.length===1?"1 sezione":figli.length+" sezioni";
+  const _no1386=typeof window!=='undefined'&&!!window.__CPM_NO_G1386;const _sez1386=figli.length===1?"1 sezione":figli.length+" sezioni";const _v2648=!(typeof window!=="undefined"&&window.__CPM_NO_G2648);/* [giro 2648 · PO-2875] «4 sezioni» non aiuta a scegliere cosa aprire: resta la riga che dice cosa c'e' dentro */
   return(
     <section data-gruppo235={titolo} aria-label={titolo} style={{display:"flex",flexDirection:"column"}}>
       <button onClick={cambia} aria-expanded={apr} className="cpm-press cpm-t40 cpm-t40h"
@@ -528,7 +528,7 @@ function GruppoProfilo235({id,titolo,nota,aperta=false,children}){
           <span role="heading" aria-level={2} style={{...fsTV(FS.subhead,FW.bold),textTransform:"uppercase",letterSpacing:"0.04em",color:TINTE.testo}}>{titolo}</span>
           {/* [giro 1386 · PO-1613] «3 sezioni» stava in una colonna a destra e rubava ~70 px al titolo: a 360 px col testo grande
              «CONTRATTO E ATTRIBUTI» andava su due righe. Il conto passa in coda alla riga di spiegazione. Rosso __CPM_NO_G1386. */}
-          {(nota||!_no1386)&&<span data-cpm="nota1386" style={{fontSize:FS.caption,color:TINTE.sec,lineHeight:1.3}}>{nota}{_no1386?null:<span className="cpm-num" style={{fontWeight:FW.bold,whiteSpace:"nowrap"}}>{(nota?" · ":"")+_sez1386}</span>}</span>}
+          {(nota||(!_no1386&&!_v2648))&&<span data-cpm="nota1386" style={{fontSize:FS.caption,color:TINTE.sec,lineHeight:1.3}}>{nota}{_no1386||_v2648?null:<span className="cpm-num" style={{fontWeight:FW.bold,whiteSpace:"nowrap"}}>{(nota?" · ":"")+_sez1386}</span>}</span>}
         </span>
         {_no1386&&<span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TINTE.sec,flexShrink:0}}>{_sez1386}</span>}
         <span aria-hidden style={{fontSize:FS.subhead,color:TINTE.sec,lineHeight:1,transform:apr?"rotate(90deg)":"none",transition:"transform "+MO.fast+"ms"}}>&#8250;</span>

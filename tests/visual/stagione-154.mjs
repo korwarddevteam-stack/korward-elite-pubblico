@@ -30,7 +30,7 @@ for (const rosso of [false, true]) for (const [ni, nome] of NOMI.entries()) {
         const k = alt++ % 2;
         await page.evaluate((k) => { const bs = [...document.querySelectorAll('button')].filter(x => /^\s*\S/.test(x.textContent||'') && x.closest('[data-cpm],div') && !x.disabled);
           /* i pulsanti di scelta dell'impulso: quelli dentro la finestra della settimana */
-          const box = [...document.querySelectorAll('div')].find(d => /Il seguito|Opportunità|Scelta|Tensione|Conseguenza|Esordio|personale|formazione|sociale|leadership/.test((d.firstChild&&d.firstChild.textContent)||'') && d.parentElement && d.parentElement.querySelectorAll('button').length >= 2);
+          const box = [...document.querySelectorAll('div')].find(d => /Impulso della settimana|Il seguito|Opportunità|Scelta|Tensione|Conseguenza|Esordio|personale|formazione|sociale|leadership/.test((d.firstChild&&d.firstChild.textContent)||'') && d.parentElement && d.parentElement.querySelectorAll('button').length >= 2);
           const cand = box ? [...box.parentElement.querySelectorAll('button')] : [];
           if (cand[k]) cand[k].click(); else if (cand[0]) cand[0].click(); }, k);
         await sleep(350);

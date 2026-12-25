@@ -116,6 +116,15 @@ const _contratto49=(p)=>{const s=(p&&p.season)||1,exp=p&&p.contract&&p.contract.
   return{scaduto:false,left:left,exp:exp,breve:"Scade a fine stagione "+exp+" ("+(left===0?"è l'ultima stagione":left+" "+(left===1?"stagione":"stagioni"))+")"};};
 /* [7.999.53 collaudo PO] Diario di carriera sfogliabile: ◀ Stagione N ▶ fra le stagioni che hanno voci, e dentro la stagione
    tutte le voci (dalla piu' recente) in un riquadro con scroll proprio — prima si vedevano solo le ultime 15. */
+/* [giro 2650 · PO-2877] sotto ogni voce ci sono gia' «Settimana N» e in testa «Stagione N»: il corpo non li riscrive, e quando ridice solo il titolo sparisce
+   («3 vittorie consecutive!» / «Striscia vincente: 3 partite di fila»). Si pulisce in lettura: vale anche per i salvataggi vecchi. Rosso __CPM_NO_G2650. */
+function corpoDiario2650(e){const b=String((e&&e.body)||"");if(!via2549(2650))return b;
+  let t=b.replace(/^W\.\d+ — risposta: "([^]*)"$/,"Hai risposto: «$1»").replace(/^S\.\d+(?: · Settimana \d+)?(?: · |$)/,"").replace(/ S\.\d+ · Settimana \d+$/,"").replace(/ · S\.\d+(?= \(|$)/,"");
+  const h=String((e&&e.headline)||"");
+  if(/^Striscia vincente: \d+ partite di fila$/.test(t)||/^Traguardo stagionale completato!$/.test(t)&&/^Obiettivo/.test(h)||/^Il rapporto con .+ ha raggiunto il \d+% — bonus archivio attivato$/.test(t))return"";
+  if(/^Sfida compiuta/.test(h)&&[...SFIDE390,...SFIDE2434].some(s=>s.d===t&&s.id!=="coppa_piccolo"))return"";
+  return t.trim();}
+function titoloDiario2650(e){const h=String((e&&e.headline)||"");return via2549(2650)&&/^Traguardo stagionale completato/.test(String((e&&e.body)||""))?h.replace(/^Obiettivo: /,"Obiettivo raggiunto: "):h;}
 function DiarioSfoglia({diary,DTYPE}){
   const stag=[...new Set((diary||[]).map(e=>(e&&e.season)|0))].filter(x=>x>0).sort((x,y)=>x-y);
   const [sel,setSel]=React.useState(null);
@@ -136,8 +145,8 @@ function DiarioSfoglia({diary,DTYPE}){
         return(<div key={i} style={{display:"flex",gap:8,marginBottom:i<voci.length-1?14:0,position:"relative",alignItems:"flex-start"}}>
           <div style={{width:24,height:24,borderRadius:"50%",background:meta.color,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.caption,flexShrink:0,zIndex:1,boxShadow:"0 0 0 3px white, 0 0 0 4px "+meta.color+"44"}}>{meta.e}</div>
           <div style={{flex:1,paddingTop:2}}>
-            <div style={{fontSize:FS.caption,fontWeight:700,color:TH.text,lineHeight:1.3}}>{entry.headline}</div>
-            <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{entry.body}</div>
+            <div style={{fontSize:FS.caption,fontWeight:700,color:TH.text,lineHeight:1.3}}>{titoloDiario2650(entry)}</div>
+            {(c=>c?<div data-cpm="corpo2650" style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{c}</div>:null)(corpoDiario2650(entry))}
             {entry.foto&&typeof entry.foto==="string"&&entry.foto.indexOf("data:image/")===0&&<img data-cpm="foto882" src={entry.foto} alt="Foto della festa" style={{display:"block",width:"100%",maxWidth:240,aspectRatio:"4/3",objectFit:"cover",marginTop:6,border:"4px solid #fff",borderRadius:RAD.xs,boxShadow:"0 2px 8px rgba(0,0,0,0.25)"}}/>}{/* [giro 882] la foto della festa nello spogliatoio */}
             <div style={{fontSize:FS.caption,color:TH.faint,marginTop:3}}>Settimana {entry.week}</div>
           </div></div>);})}
@@ -9713,9 +9722,9 @@ const getThisWeekMatchday=()=>{
           <div data-cpm="settimana23" style={{display:"flex",flexDirection:"column",gap:_sb(SP.md)}}>
             {_g1266()?(()=>{const m=weekLiveModal;/* [giro 1266 · PO-1493] la testa comune delle finestre */
               let vis;try{vis=m.isSpogliatoio&&m.teammate?.name?<Figurina tipo="giocatore" chiave={m.teammate.name} larg={44}/>:(m.isImpulse?(m.event?.e||"💡"):m.isRehab?"🏥":"📋");}catch(_e){vis="👥";}
-              return <TestaFinestra1266 vis={vis} occhiello={`${L.weekHeader} ${player.week}`}/* il club e' gia' in testa alla Home: a 360 px col testo grande l'occhiello andava su due righe */
+              return <TestaFinestra1266 vis={vis} occhiello={via2549(2642)?null:`${L.weekHeader} ${player.week}`/* [giro 2642 · PO-2869] la settimana e' in testata, dietro la finestra. Rosso __CPM_NO_G2642 */}/* il club e' gia' in testa alla Home: a 360 px col testo grande l'occhiello andava su due righe */
                 titolo={m.isSpogliatoio?(m.teammate?.name||"Un compagno"):m.isImpulse?"Impulso della settimana":m.isRehab?"Riabilitazione":((settimana2456(player)||{}).t||"Questa settimana")}
-                sotto={m.isSpogliatoio?"Lo spogliatoio · "+(archDi1514(m.teammate?.archetype,player,m.teammate?.name)?.name||"compagno"):m.isImpulse?(({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",seguito:"Il seguito"})[m.cat]||m.cat):null}
+                sotto={via2549(2642)&&m.isImpulse&&!/^(addio|esordio|primopro|seguito)$/.test(m.cat||"")?null/* [giro 2642] «Scelta», «Tensione», «personale»: categorie interne, il testo sotto le dice gia' */:m.isSpogliatoio?"Lo spogliatoio · "+(archDi1514(m.teammate?.archetype,player,m.teammate?.name)?.name||"compagno"):m.isImpulse?(({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",seguito:"Il seguito"})[m.cat]||m.cat):null}
                 sottoColore={m.isSpogliatoio?TH.muted:({opportunità:TH.txGreen,scelta:TH.brandText,tensione:TH.txRed,conseguenza:TH.muted,addio:TH.txAmber,esordio:TH.txGreen,primopro:TH.brandText,seguito:TH.txAmber}[m.cat]||TH.brandText)}/>;})():(<>
             <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8}}>{L.weekHeader} {player.week} · {player.club?.name||player.club?.n}</div>
             <div style={{display:"flex",alignItems:"center",gap:SP.md}}>
@@ -9948,14 +9957,14 @@ const getThisWeekMatchday=()=>{
                 <div data-cpm="giornalista1577" style={{fontSize:FS.body,fontWeight:800,color:(_g1577()&&interviewModal.paper?.color)?legCol944(interviewModal.paper.color,TH.surface3):(interviewModal.paper?.color||TH.brandText)}}>{interviewModal.paper?.name||"Giornalista"}</div>
               </div>
               <div style={{marginLeft:"auto",display:"flex",flexDirection:"column",alignItems:"flex-end",gap:3}}>
-                {interviewModal.matchCtx&&!(_iv3d&&interviewModal.partita24&&interviewModal.partita24.hs!=null&&interviewModal.matchCtx!=="prematch")&&<div style={{fontSize:FS.caption,padding:"3px 9px",borderRadius:RAD.xl,background:interviewModal.matchCtx==="win"?TH.bgGreen:interviewModal.matchCtx==="loss"?TH.bgRed:interviewModal.matchCtx==="prematch"?TH.bgBlue:TH.bgAmber,color:interviewModal.matchCtx==="win"?TH.txGreen:interviewModal.matchCtx==="loss"?TH.txRed:interviewModal.matchCtx==="prematch"?"#2563eb":TH.txAmber,fontWeight:700}}>{interviewModal.matchCtx==="win"?"VITTORIA":interviewModal.matchCtx==="loss"?"SCONFITTA":interviewModal.matchCtx==="draw"?"PAREGGIO":interviewModal.matchCtx==="prematch"?"PRE-PARTITA":interviewModal.matchCtx==="presentazione"?"PRESENTAZIONE":"SETTIMANALE"}</div>}
+                {interviewModal.matchCtx&&!(via2549(2641)&&(interviewModal.matchCtx==="weekly"||/^(bigwin|bigloss)$/.test(interviewModal.notable||"")))/* [giro 2641 · PO-2868] «SETTIMANALE» non dice niente al giocatore; «VITTORIA» sopra «GRANDE VITTORIA» era lo stesso fatto due volte. Rosso __CPM_NO_G2641 */&&!(_iv3d&&interviewModal.partita24&&interviewModal.partita24.hs!=null&&interviewModal.matchCtx!=="prematch")&&<div style={{fontSize:FS.caption,padding:"3px 9px",borderRadius:RAD.xl,background:interviewModal.matchCtx==="win"?TH.bgGreen:interviewModal.matchCtx==="loss"?TH.bgRed:interviewModal.matchCtx==="prematch"?TH.bgBlue:TH.bgAmber,color:interviewModal.matchCtx==="win"?TH.txGreen:interviewModal.matchCtx==="loss"?TH.txRed:interviewModal.matchCtx==="prematch"?"#2563eb":TH.txAmber,fontWeight:700}}>{interviewModal.matchCtx==="win"?"VITTORIA":interviewModal.matchCtx==="loss"?"SCONFITTA":interviewModal.matchCtx==="draw"?"PAREGGIO":interviewModal.matchCtx==="prematch"?"PRE-PARTITA":interviewModal.matchCtx==="presentazione"?"PRESENTAZIONE":"SETTIMANALE"}</div>}
                 {interviewModal.notable&&<div style={{fontSize:FS.caption,padding:"2px 7px",borderRadius:RAD.xl,background:TH.bgAmber,color:TH.txAmber,fontWeight:700}}>{interviewModal.notable==="hattrick"?((typeof window!=="undefined"&&window.__CPM_NO_G1577)?"⚽ HAT-TRICK":"⚽ TRIPLETTA"):interviewModal.notable==="bigwin"?((typeof window!=="undefined"&&window.__CPM_NO_G1577)?"🏆 BIG WIN":"🏆 GRANDE VITTORIA"):((typeof window!=="undefined"&&window.__CPM_NO_G1577)?"💢 BIG LOSS":"💢 SCONFITTA PESANTE")}</div>}
               </div>
             </div>
             {/* [7.994.0 «sala viva»] gli altri giornalisti del gioco in sala: figurine piccole, e dopo la prima
                 risposta ognuno reagisce secondo il suo carattere (fan, critico, investigativa) e il tono scelto. */}
             {!(typeof window!=='undefined'&&window.__CPM_NO_IV24)&&(()=>{const altri=(player.journalists||[]).filter(j=>j&&j.id!==interviewModal.journalistId&&j.name!==(interviewModal.paper&&interviewModal.paper.name)).slice(0,3);
-              if(!altri.length)return null;const t1=interviewModal.tone1;
+              if(!altri.length)return null;const t1=interviewModal.tone1;if(!t1&&via2549(2641))return null;/* [giro 2641] prima della risposta la riga diceva «in fila · in fila · in fila»: compare quando i colleghi reagiscono davvero */
               const _zm2048=interviewModal.matchCtx==="weekly"&&typeof _g2048==="function"&&_g2048();const reag=(j)=>{if(!t1)return _zm2048?"in fila":"in sala";if(t1==="diretto")return j.type==="fan"?"applaude":j.type==="critico"?"alza un sopracciglio":"prende appunti fitti";
                 if(t1==="umile")return j.type==="critico"?"annuisce, sorpreso":j.type==="fan"?"sorride":"cerca il titolo";return j.type==="investigativa"?"alza la mano":"scrive";};
               return(<div data-cpm="sala24" style={{display:"flex",gap:10,alignItems:"center",marginBottom:10,padding:"6px 8px",background:TH.surface2,borderRadius:RAD.sm,overflowX:"auto"}}>
@@ -9975,11 +9984,11 @@ const getThisWeekMatchday=()=>{
                 <div style={{border:"1px solid "+TH.cardBorder,borderRadius:RAD.sm,background:TH.surface2,padding:"10px 12px",marginBottom:10}}>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",borderBottom:"2px solid "+TH.text,paddingBottom:4,marginBottom:8}}>
                     <span style={{fontSize:FS.subhead,fontWeight:FW.black,color:TH.text,letterSpacing:.3}}>{testata}</span>
-                    <span className="cpm-num" style={{fontSize:FS.caption,color:TH.muted}}>St. {player.season||1} · Sett. {player.week||1}</span></div>
+                    {!via2549(2641)&&<span className="cpm-num" style={{fontSize:FS.caption,color:TH.muted}}>St. {player.season||1} · Sett. {player.week||1}</span>}</div>
                   <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:3,fontWeight:_W1380}}>Domani in edicola{pt&&pt.hs!=null?(" · "+(((interviewModal&&interviewModal.club)||player.club)?.a||((interviewModal&&interviewModal.club)||player.club)?.n||"")+" "+pt.hs+"-"+pt.as+" "+(interviewModal.opponent||"")):""}</div>
                   <div style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text,lineHeight:1.2,textWrap:"balance",marginBottom:4}}>{pp.titolo}</div>
                   <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.5}}>{pp.sotto}</div>
-                  <div style={{fontSize:FS.caption,color:TH.muted,marginTop:6}}>di {interviewModal.paper?.name||"la redazione"}</div>
+                  {!via2549(2641)&&<div style={{fontSize:FS.caption,color:TH.muted,marginTop:6}}>di {interviewModal.paper?.name||"la redazione"}</div>}{/* [giro 2641] il giornalista e' gia' in testa alla finestra */}
                 </div>
                 <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:5}}>Cosa hanno mosso le tue parole</div>
                 <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:12}}>
@@ -9999,7 +10008,7 @@ const getThisWeekMatchday=()=>{
               <Figurina tipo="giocatore" chiave={player.name} larg={_b1431()?34:44}/>
               <div style={{minWidth:0}}>
                 <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,fontWeight:_W1380}}>Rispondi tu</div>
-                <div style={{fontSize:FS.body,fontWeight:800,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{player.name}</div>
+                {!via2549(2641)&&<div style={{fontSize:FS.body,fontWeight:800,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{player.name}</div>}
               </div>
             </div>}
             {/* Answer choices */}
@@ -10023,7 +10032,7 @@ const getThisWeekMatchday=()=>{
                 );
               })}
             </div>
-            <div data-cpm="tono1577" style={{fontSize:FS.caption,color:TH.faint,marginTop:10,textAlign:"center"}}>Scegli il tono della risposta: gli effetti li vedrai subito dopo.</div>{/* [7.999.49 parte A] gli effetti restano nascosti per scelta (6.5.4), la frase lo dice */}
+            {!(via2549(2641)&&Object.keys(player.ivToni194||{}).some(k=>player.ivToni194[k]>0))/* [giro 2641] la spiegazione serve la prima volta, non a ogni intervista */&&<div data-cpm="tono1577" style={{fontSize:FS.caption,color:TH.faint,marginTop:10,textAlign:"center"}}>Scegli il tono della risposta: gli effetti li vedrai subito dopo.</div>}{/* [7.999.49 parte A] gli effetti restano nascosti per scelta (6.5.4), la frase lo dice */}
             </>)}
           </Card>
           </Intervista416>
@@ -10084,7 +10093,7 @@ const getThisWeekMatchday=()=>{
           momento narrativo siano chiusi (prima si apriva SOPRA la settimana e ne nascondeva evento e «Morale +5»). */}
       {monthlyReviewModal&&!_att354()&&!_proc984&&((typeof window!=='undefined'&&window.__CPM_NO_CODA23)||!(transferOffer||weekLiveModal||careerMomentModal))&&(
         <UfficioColloquio862 tema={ufficio862("verifica",monthlyReviewModal)} club={player.club} coachName={player.coach?.name||"mister"} width={380} style={_g1266()?{}:{textAlign:"center"}}>{/* [giro 862 · PO-976] la verifica «panchina» (forma bassa) o «fiducia» (forma alta) nell'ufficio; la media nella Modal standard (7.993.0) */}
-            {_g1266()?(<div style={{marginBottom:SP.md}}><TestaFinestra1266 vis={<NpcFaceCoach coachName={monthlyReviewModal.coachName||player.coach?.name||"mister"} size={44}/>} occhiello={`Verifica trimestrale · settimana ${monthlyReviewModal.week}`} titolo={monthlyReviewModal.coachName||"Il mister"}
+            {_g1266()?(<div style={{marginBottom:SP.md}}><TestaFinestra1266 vis={<NpcFaceCoach coachName={monthlyReviewModal.coachName||player.coach?.name||"mister"} size={44}/>} occhiello={"Verifica trimestrale"+(via2549(2643)?"":` · settimana ${monthlyReviewModal.week}`)} titolo={monthlyReviewModal.coachName||"Il mister"}
               sotto={monthlyReviewModal.perf==="excellent"?"Forma ottima":monthlyReviewModal.perf==="bad"?"Forma bassa":"Forma nella media"} sottoColore={monthlyReviewModal.perf==="excellent"?TH.txGreen:monthlyReviewModal.perf==="bad"?TH.txRed:TH.txAmber}/></div>):(<>{/* [giro 1266] testa comune; rosso: quella di prima, centrata */}
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>
               🧑‍💼 Verifica Trimestrale · S.{monthlyReviewModal.season} W.{monthlyReviewModal.week}
@@ -10094,7 +10103,7 @@ const getThisWeekMatchday=()=>{
             <div style={{background:TH.bg,borderRadius:RAD.sm,padding:"7px 12px",marginBottom:12,borderLeft:`3px solid ${monthlyReviewModal.perf==="excellent"?TH.success:monthlyReviewModal.perf==="bad"?TH.danger:TH.warning}`}}>
               <div style={{fontSize:FS.body,color:TH.text,lineHeight:1.7,fontStyle:"italic"}}>«{monthlyReviewModal.line}»</div>
             </div>
-            <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:10}}>Come rispondi al tuo allenatore?</div>
+            {!via2549(2643)&&<div style={{fontSize:FS.caption,color:TH.muted,marginBottom:10}}>Come rispondi al tuo allenatore?</div>}
             <div style={{display:"flex",flexDirection:"column",gap:8}}>
               {monthlyReviewModal.choices.map((ch,i)=>(
                 <button key={i} onClick={()=>_rispVerifica660(ch,monthlyReviewModal)/* [giro 660] stesso gestore della risposta automatica */} style={{padding:"7px 11px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:TH.bg,cursor:"pointer",fontFamily:"inherit",fontSize:FS.small,color:TH.text,textAlign:"left",lineHeight:1.5,..._t1248()}}>
@@ -13698,7 +13707,7 @@ const getThisWeekMatchday=()=>{
                   return(<div key={i} style={{display:"flex",alignItems:"center",gap:9,padding:"6px 10px",marginBottom:i<_rows29.length-1?5:0,background:TH.surface2,border:"1px solid "+TH.divider,borderLeft:"3px solid "+_accCol,borderRadius:RAD.sm}}>
                     <span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.black,color:TH.faint,minWidth:26,flexShrink:0}}>S.{r.sn}</span>
                     {_mBg?<span className="cpm-num" style={{display:"inline-flex",width:18,height:18,borderRadius:RAD.pill,background:_mBg,color:TH.bg,alignItems:"center",justifyContent:"center",fontSize:FS.caption,fontWeight:FW.black,flexShrink:0}}>{r.pos}</span>:<span className="cpm-num" style={{minWidth:18,textAlign:"center",fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,flexShrink:0}}>{r.pos>0?r.pos+"°":"—"}</span>}
-                    <span style={{flex:1,fontSize:FS.caption,fontWeight:FW.semibold,color:_isCh?TH.txAmber:TH.text,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{r.league}{_isCh?" 🏆":""}{_prom36?" ⬆️":""}{_rel36?" ⬇️":""}{a?" 👤":""}</span>
+                    <span style={{flex:1,fontSize:FS.caption,fontWeight:FW.semibold,color:_isCh?TH.txAmber:TH.text,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{via2549(2648)&&i>0&&_rows29[i-1].league===r.league?""/* [giro 2648 · PO-2875] la lega si scrive solo quando cambia. Rosso __CPM_NO_G2648 */:r.league}{_isCh?" 🏆":""}{_prom36?" ⬆️":""}{_rel36?" ⬇️":""}{a?" 👤":""}</span>
                     {a?<span style={{fontSize:FS.caption,color:TH.faint,textAlign:"right",maxWidth:"46%",lineHeight:1.3}}>{_right}</span>:null}
                   </div>);})}
                 {_con49&&<div style={{fontSize:FS.caption,color:TH.faint,marginTop:7}}>👤 = stagioni con te in rosa (a destra coppa ed Europa; — = nessuna) · il resto dal registro della lega{_rows29.some(r=>r.der)?"; senza registro il piazzamento è una stima":""}</div>}
@@ -13800,10 +13809,10 @@ const getThisWeekMatchday=()=>{
                   {_G416&&(()=>{/* [PO-416 — rosso window.__CPM_NO_G416] LA GERARCHIA DEI TIRATORI: primo e secondo rigorista, battitore delle punizioni, e dove sta l'eroe */
                     const _me=player.name||"";const _nm=v=>v?(v.eroe?"Tu":v.nome):"—";const _st=v=>({fontWeight:v&&v.eroe?FW.black:FW.bold,color:v&&v.eroe?TH.brandText:TH.text});
                     const _q2=g=>g<1.5?"ci sei quasi":g<4?"serve ancora un passo":"la strada è lunga";
-                    const _testo=(()=>{const G=_G416,a=G.eroeRig===1,b=G.eroePun===1;let t;
+                    const _testo=(()=>{const G=_G416,a=G.eroeRig===1,b=G.eroePun===1;let t;const _rg2648=(G.eroeRig===2&&via2549(2648)?"Per i rigori ":"Nei rigori sei "+G.eroeRig+"°: ")+_q2(G.gapRig)+".";/* [giro 2648] «2° Tu» e' gia' nella riga sopra */
                       if(a&&b)t="Rigori e punizioni li calci tu.";else if(a)t="I rigori li calci tu. Nelle punizioni sei "+G.eroePun+"°: "+_q2(G.gapPun)+".";
-                      else if(b)t="Le punizioni le calci tu. Nei rigori sei "+G.eroeRig+"°: "+_q2(G.gapRig)+".";
-                      else t="Nei rigori sei "+G.eroeRig+"°: "+_q2(G.gapRig)+". Nelle punizioni sei "+G.eroePun+"°.";
+                      else if(b)t="Le punizioni le calci tu. "+_rg2648;
+                      else t=_rg2648+" Nelle punizioni sei "+G.eroePun+"°.";
                       if(G.patto.rig||G.patto.piaz)t+=" Il patto col mister ti tiene davanti.";else if(!(a&&b))t+=" Si sale con tiro, voti e fiducia del mister.";return t;})();
                     const r1=_G416.rig[0],r2=_G416.rig[1],p1=_G416.pun[0];
                     return <div data-cpm="tiratori" data-g416="1" data-eroe-rig={_G416.eroeRig} data-eroe-pun={_G416.eroePun} style={{display:"flex",flexDirection:"column",gap:3,padding:"6px 8px",marginTop:2,marginBottom:8,borderRadius:RAD.sm,background:TH.surface2}}>

@@ -1653,6 +1653,7 @@
     "presentazione-550": "node presentazione-550.mjs",
     "presentazione-522": "node presentazione-522.mjs",
     "ridondanze-2549": "node ridondanze-2549.mjs && CPM_ROSSO=1 node ridondanze-2549.mjs",
+    "ridondanze-2641": "node ridondanze-2641.mjs && CPM_ROSSO=1 node ridondanze-2641.mjs",
     "ridondanze-2554": "node ridondanze-2554.mjs && CPM_ROSSO=1 node ridondanze-2554.mjs",
     "club-337": "node club-337.mjs && CPM_ROSSO=1 node club-337.mjs",
     "promesse-873": "node promesse-873.mjs && CPM_ROSSO=1 node promesse-873.mjs",

@@ -2677,19 +2677,22 @@ const passoSfide390=p=>{const at=sfide390Attive(p);if(!at.length)return null;con
   if(aperte===s0.aperte&&fatte.length===(s0.fatte||[]).length)return null;
   return{p:{...q,sfide390:{aperte,fatte}},msgs};};
 function CardSfide390({player}){const at=sfide390Attive(player);if(!at.length)return null;const n=at.filter(a=>a.fatta).length;
+  /* [giro 2648 · PO-2875] «200 presenze in carriera / Duecento partite giocate…»: la riga sotto diceva il titolo con altre parole. Resta solo cio' che aggiunge
+     (club di prestigio 72 o meno), il conto e la stagione. Rosso __CPM_NO_G2648. */
+  const _v2648=via2549(2648),_sotto=(a,...p)=>[(_v2648&&a.id!=="coppa_piccolo")?"":(_v2648?"Prestigio del club 72 o meno":a.d),...p].filter(Boolean).join(" · ");
   return(<Card data-cpm="sfide-390" style={{padding:"12px 14px"}}>
     <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>Sfide da grande</div>
-    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{n} su {at.length} compiute · aperte dalla stagione 5</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{n} su {at.length} compiute{_v2648?"":" · aperte dalla stagione 5"}</div>
     {at.map(a=>(<div key={a.id} data-sfida={a.id+(a.fatta?":ok":"")} style={{padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
       <div style={{fontSize:FS.small,fontWeight:FW.bold,color:a.fatta?TH.txGreen:TH.text}}>{a.e} {a.t}{a.fatta?" ✓":""}</div>
-      <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{a.d}{a.m>1&&!a.fatta?" · "+a.v+"/"+a.m:""}{a.fatta&&a.season?" · compiuta nella stagione "+a.season:""}</div>
+      {(t=>t?<div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{t}</div>:null)(_sotto(a,a.m>1&&!a.fatta?a.v+"/"+a.m:"",a.fatta&&a.season?(_v2648?"Stagione "+a.season:"compiuta nella stagione "+a.season):""))}
       {a.m>1&&!a.fatta&&<div style={{height:4,borderRadius:RAD.pill,background:TH.cardBorder,marginTop:6}}><div style={{width:Math.round(100*a.v/a.m)+"%",height:4,borderRadius:RAD.pill,background:TH.accentText}}/></div>}
     </div>))}
     {(()=>{const x=sfide2434Attive(player),fa=x.filter(a=>a.fatta),ap=x.filter(a=>!a.fatta).slice(0,3);/* [giro 2434] niente muro di righe: le raggiunte in UNA riga, solo le prossime tre ancora aperte */return(<React.Fragment>
       {fa.length>0&&<div data-cpm="sfide2433-fatte" style={{padding:"8px 0",borderTop:"1px solid "+TH.cardBorder,fontSize:FS.caption,color:TH.txGreen,fontWeight:FW.bold}}>✓ Da campione: {fa.length} su {x.length} · {fa.map(a=>a.t).join(" · ")}</div>}
       {ap.map(a=>(<div key={a.id} data-sfida2433={a.id} style={{padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
         <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{a.e} {a.t}</div>
-        <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{a.d} · {a.v}/{a.m}</div>
+        <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{_sotto(a,a.v+"/"+a.m)}</div>
         <div style={{height:4,borderRadius:RAD.pill,background:TH.cardBorder,marginTop:6}}><div style={{width:Math.round(100*a.v/a.m)+"%",height:4,borderRadius:RAD.pill,background:TH.accentText}}/></div>
       </div>))}
     </React.Fragment>);})()}
