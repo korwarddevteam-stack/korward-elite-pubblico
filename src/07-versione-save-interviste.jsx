@@ -2307,7 +2307,7 @@ function fattoTifosi2487(p,q,bene){try{
   if(bene&&q.won&&!q.cup&&!q.euro){const st=(p.standings||[]).slice().sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0));const cid=p.club&&(p.club.id||p.club.n);
     if(st.length&&(st[0].pts||0)>0&&(st[0].id===cid||st[0].n===(p.club&&p.club.n)))L.push("Primi in classifica, sognare non costa niente 😍");}
   if(bene&&(p.age||99)<=20)L.push("Ha "+p.age+" anni e gioca così: il futuro è suo");
-  if(bene&&g>0&&(p.nationalCaps|0)>0)L.push("Con questi gol il ct non può fare a meno di te");
+  if(bene&&g>0&&(p.nationalCaps|0)>0)L.push("Con questi gol il CT non può fare a meno di te");
   if(!L.length)return null;return L[hashStr((p.name||"")+"|"+q.sn+"|"+q.wk+"|f2487")%L.length];}catch(e){return null;}}
 if(typeof window!=="undefined"){window.scriviPost853=scriviPost853;window.fattoTifosi2487=fattoTifosi2487;}
 /* gli effetti si applicano alla pubblicazione e si mostrano solo dopo la scelta (direttiva 6.5.4) */

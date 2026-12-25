@@ -1182,10 +1182,10 @@ const SEGUITI_2393=[
   _s93(2395,"wi_s93_rivale_no","sm_rival_tension",1,3,10,1,"{compagno} si fermava a lavorare e tu eri andato via con un sorriso. Oggi il mister ha lodato lui, davanti a tutti.",[
     {txt:"🏋️ Da domani resto anch'io",ef:{form:3,fatigue:5},bond:2},
     {txt:"👏 Applaudo: se l'è meritato",ef:{chem:3,morale:-1},bond:3}]),
-  _s93(2395,"wi_s93_cambiata","sm_bad_result",0,4,10,1,"«Da lunedì si cambia», avevi detto a {compagno} dopo quella sconfitta. Da allora i risultati sono arrivati, e oggi è lui a ricordartelo.",[
+  _s93(2395,"wi_s93_cambiata","sm_bad_result",0,4,10,1,"Dopo quella sconfitta {compagno} si era sentito dire da te: «Da lunedì si cambia». Da allora i risultati sono arrivati, e oggi è lui a ricordartelo.",[
     {txt:"💪 «E non è finita»",ef:{form:2,chem:2},bond:4},
     {txt:"🤝 «L'abbiamo cambiata tutti»",ef:{chem:4},bond:4}],p=>_punti2395(p)!=null&&_punti2395(p)>=0.5),
-  _s93(2395,"wi_s93_noncambiata","sm_bad_result",0,4,10,1,"«Da lunedì si cambia», avevi detto a {compagno} dopo quella sconfitta. Da allora avete vinto poco. Lui, piano: «Lunedì è passato da un pezzo».",[
+  _s93(2395,"wi_s93_noncambiata","sm_bad_result",0,4,10,1,"Dopo quella sconfitta {compagno} si era sentito dire da te: «Da lunedì si cambia». Da allora avete vinto poco. Lui, piano: «Lunedì è passato da un pezzo».",[
     {txt:"😔 «È vero. Ripartiamo da me»",ef:{coachTrust:2,morale:-2},bond:3},
     {txt:"😤 «Non dipende solo da me»",ef:{chem:-3},bond:-3}],p=>_punti2395(p)!=null&&_punti2395(p)<=0.34),
   _s93(2395,"wi_s93_sistema","sm_bad_result",1,2,8,1,"Dopo la sconfitta avevi dato la colpa al sistema di gioco. La frase è arrivata al mister, e {compagno} giura di non averla detta a nessuno.",[
