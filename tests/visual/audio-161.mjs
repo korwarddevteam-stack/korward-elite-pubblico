@@ -51,7 +51,7 @@ const def = (s09.match(/^function golSubito161\(/gm) || []).length, chiamate = (
 const rigaDef = (s09.match(/^function golSubito161\(.*$/m) || [''])[0];
 const blocchi161 = [rigaDef, (s09.match(/function _cerStart161[\s\S]*?\n  function ceremony[^\n]*\n[^\n]*\n[^\n]*/) || [''])[0]].join('\n');
 ok('2 un solo punto di emissione, tre chiamate, nessun Math.random', def === 1 && chiamate === 3 && blocchi161.length > 200 && !/Math\.random/.test(blocchi161), `definizioni ${def} · chiamate in src/15 ${chiamate} · blocco ${blocchi161.length} car.`);
-ok('3 CareerApp dichiara la cerimonia con un solo effetto', (s18.match(/AudioMgr\.ceremony\(_cer161\)/g) || []).length === 1, '');
+ok('3 CareerApp dichiara la cerimonia con un solo effetto', (s18.match(/AudioMgr\.ceremony\(_cer161(?:,_b)?\)/g) || []).length === 1, '');
 
 /* ---------------- B. browser sul sito ---------------- */
 if (!process.env.CPM_NO_BUILD) execFileSync('node', [path.join(ROOT, 'tools/build-dist.mjs'), '--web'], { stdio: 'ignore' });

@@ -96,7 +96,7 @@ for (const f of SCELTI) {
   const opt = { viewport: { width: f.w, height: f.h }, deviceScaleFactor: 1 }; if (f.touch) { opt.isMobile = true; opt.hasTouch = true; }
   const ctx = await b.newContext(opt); const page = await ctx.newPage(); await installCdnRoutes(page);
   page.on('pageerror', e => errs.push(`${f.k} · ${String(e.message).slice(0, 120)}`));
-  await page.addInitScript(INIT, { seme: 4242, tema: 'chiaro', rossi: ROSSO269 ? ['__CPM_NO_G235'] : ROSSO456 ? ['__CPM_NO_G456'] : [], save: SAVE });
+  await page.addInitScript(INIT, { seme: 4242, tema: 'chiaro', rossi: ROSSO269 ? ['__CPM_NO_G2550']/* [giro 2550] i gradini del Club erano la copia di quelli di Home: il rosso li rimette */ : ROSSO456 ? ['__CPM_NO_G456'] : [], save: SAVE });
   if (ROSSO) await armaTemaRosso(page);
   await page.addInitScript(() => { try { const v = sessionStorage.getItem('v2s'); if (v) localStorage.setItem('cpm-v3', v); } catch (e) {} });
   await page.addInitScript(() => { const s = document.createElement('style'); s.textContent = '*,*::before,*::after{transition:none!important;animation:none!important}'; document.addEventListener('DOMContentLoaded', () => document.head.appendChild(s)); });
@@ -141,6 +141,7 @@ for (const f of SCELTI) {
     if (!s.pros.acc || s.pros.acc.h < 2 || !(/gradient|rgb/.test(s.pros.acc.img) || (s.pros.acc.bg && s.pros.acc.bg !== '26,30,39'))) KO('HOME', f, 'prossima partita senza il filetto del club (giro 456): ' + JSON.stringify(s.pros.acc));
     if (s.pros.strisce) KO('HOME', f, 'prossima partita con le strisce sotto i testi (tolte dal giro 456)'); if (s.pros.stemmi < 2 || !s.pros.forma || !s.pros.cmd) KO('HOME', f, `prossima partita incompleta (stemmi ${s.pros.stemmi}, forma ${s.pros.forma}, comando ${s.pros.cmd})`); }
   if (!s.eroe || !s.eroe.fig || s.eroe.anelli !== 3) KO('HOME', f, 'figurina piccola o anelli (Forma, Morale, Fatica) mancanti: ' + (s.eroe && s.eroe.anelli));/* [tappa 2] la Fatica e' scesa dalla testata */
+  { const gh = await page.evaluate(() => new Set([...document.querySelectorAll('[data-gradini235]')].map(x => x.getAttribute('data-gradini235'))).size); if (gh < 2) KO('HOME', f, 'fiducia e popolarita\' mancanti in Home (' + gh + ')'); }/* [giro 2550] unica casa dei due gradini */
   /* TEST [tappa 2] */ visti.TEST++;
   const te = await page.evaluate(() => { const h = document.querySelector('[data-cpm="testata-v2"]'); if (!h) return null; const r = x => { const b = x.getBoundingClientRect(); return { w: b.width, h: b.height }; };
     const bt = [...h.querySelectorAll('button')].map(b => ({ l: b.getAttribute('aria-label') || '', ...r(b) }));
@@ -176,7 +177,7 @@ for (const f of SCELTI) {
     ['club', '[data-cpm="club-v2"],[data-cpm="gradini235-club"]', () => { const c = document.querySelector('[data-cpm="club-v2"]');
       const gr = [...document.querySelectorAll('[data-cpm="gradini235-club"] [data-gradini235]')].map(x => x.getAttribute('data-gradini235')).join(',');
       return [!c ? 'manca la fascia del club' : /26, 30, 39|13, 15, 20/.test(getComputedStyle(c).backgroundColor) ? 'fascia non nel colore del club' : null,
-        gr !== 'fiducia,popolarita' ? 'gradini fiducia/popolarita\' mancanti (' + (gr || 'nessuno') + ')' : null]; }],
+        gr ? 'fiducia/popolarita\' ripetute (' + gr + '): dal giro 2550 stanno in Home' : null]; }],
     ['agente', '[data-cpm="agente-v2"],[data-cpm="contratto-v2"]', () => [!(document.querySelector('[data-cpm="agente-v2"]') || /^agente$/i.test((document.querySelector('[data-cpm=titolo235]') || {}).textContent || '')) ? 'manca il titolo Agente' : null, !document.querySelector('[data-cpm="contratto-v2"]') ? 'manca la barra del contratto' : null]],
     ['ufficio', '[data-cpm="ufficio-v2"],[data-cpm="tacca-v2"]', () => [!(document.querySelector('[data-cpm="ufficio-v2"]') || /^ufficio$/i.test((document.querySelector('[data-cpm=titolo235]') || {}).textContent || '')) ? 'manca il titolo Ufficio' : null, document.querySelectorAll('[data-cpm="tacca-v2"]').length < 3 ? 'mancano le tacche dello staff' : null]],
   ];
@@ -199,8 +200,8 @@ if (ROSSO456) {
   esito = SCELTI.every(f => fail.HOME.some(x => x.startsWith(f.k + ': prossima partita'))) && !errs.length;
   console.log(esito ? 'ROSSO 456 OK: con __CPM_NO_G456 (card del giro 106) cade HOME in ogni formato' : 'ROSSO 456 NON RIUSCITO: HOME non cade in ogni formato');
 } else if (ROSSO269) {
-  esito = SCELTI.every(f => fail.SCH.some(x => x.startsWith(f.k + ': club: gradini fiducia'))) && !errs.length;
-  console.log(esito ? 'ROSSO 269 OK: con __CPM_NO_G235 (anelli) cade la misura dei gradini del Club in ogni formato' : 'ROSSO 269 NON RIUSCITO: la misura dei gradini non cade in ogni formato');
+  esito = SCELTI.every(f => fail.SCH.some(x => x.startsWith(f.k + ': club: fiducia/popolarita'))) && !errs.length;
+  console.log(esito ? 'ROSSO 269 OK: con __CPM_NO_G2550 fiducia e popolarita\' tornano doppie nel Club in ogni formato' : 'ROSSO 269 NON RIUSCITO: la misura dei gradini non cade in ogni formato');
 } else if (ROSSO) {
   const cade = k => SCELTI.every(f => fail[k].some(x => x.startsWith(f.k + ':')));
   const K = ['PAL', 'CON'];

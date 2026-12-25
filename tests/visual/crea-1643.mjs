@@ -16,7 +16,7 @@ try {
     for (const sc of SCHERMI) {
       const page = await browser.newPage({ viewport: { width: sc.w, height: sc.h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
       await installCdnRoutes(page);
-      await page.addInitScript(([t, r]) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G1643 = 1;
+      await page.addInitScript(([t, r]) => { window.__CPM_GLB = false; if (r) { window.__CPM_NO_G1643 = 1; window.__CPM_NO_G2653 = 1; } /* [giro 2653] senza i sottotitoli tolti la creazione sta nello schermo anche nel braccio rosso */
         if (!sessionStorage.getItem('p1643')) { localStorage.clear(); localStorage.setItem('cpm-intro-seen', '1'); if (t) localStorage.setItem('cpm-testo-grande', t); sessionStorage.setItem('p1643', '1'); } }, [sc.t, braccio === 'rosso']);
       await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 90000 });
       await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => /nuova carriera/i.test(b.innerText)), null, { timeout: 90000 });

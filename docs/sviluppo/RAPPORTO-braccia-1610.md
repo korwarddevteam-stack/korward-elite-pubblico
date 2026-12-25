@@ -679,3 +679,57 @@ Senza scatti: capitano, sconfitta, fascia, festa in cerchio, selfie. «giro», �
   `scuola-1172` D confronta i fotogrammi con e senza arredi: con la camera nuova il braccio spoglio corre di piu' (18,1 di media contro 15,8) e il rapporto scende sotto 0,85, mentre il gioco vero resta uguale (14,3 contro 14,0, tre misure per parte). Il controllo gira quindi con la camera su cui e' tarato, in tutti e due i bracci.
 - Verdi: firma-volto-2446, arrivo-2447, firma-1019, 1029, 1178, 1617, 1754, 2037, mani-firma-1882, penna-firma-1819, dita-firma-1883, scuola-1770, ospedale-1170, ospedale-1772, bimbi-1095, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
 - Unione con la 7.999.710: dal giro 2416 l'ufficio della firma cambia col club (piccolo, medio, grande). La parete alle spalle dell'eroe segue lo stesso livello: porta chiara e zoccolo senza specchi nel piccolo, filo di luce nel grande. Foto: `firma-2446-uffici.jpg`.
+
+## Giri 2448-2450 (PO-2675, 2676, 2677): festa e presentazione da vicino, l'autista del pullman
+- 2450, Antonio 25/12: «Autista terribile». L'autista era una sagoma piatta disegnata sul parabrezza; il pullman della parata era rosso acceso con la squadra granata e gli specchietti erano blocchi quadrati.
+  Ora nella parata e nell'arrivo allo stadio c'e' un corpo vero dello staff, seduto, in divisa scura, con le mani chiuse sul volante e lo sguardo sulla strada, dentro una cabina con parabrezza trasparente. Il volto e' uno di otto scelti a vista.
+  La carrozzeria passa dalla correzione del giro 1615, gli specchietti sono sagomati. Rosso `__CPM_NO_G2450`. Foto `autista-2450.jpg`.
+  Guardiano `autista-2450`: dita a 0,1-0,9 cm dal centro del tubo, viso verso la strada 0,99, scocca a dE 6,1 dal granata (rosso 10,6) e 2,4 all'arrivo (rosso 13,9), disegni 378 contro 378 e 103 contro 94.
+  Trovato da `viaggi-1900`: col volto dell'autista in arrivo il velo nero dei volti (giro 1029) copriva l'arrivo del pullman. La scena ora dichiara `noVelo1029`.
+- 2448: la festa nello spogliatoio era inquadrata larga, mezzo schermo di soffitto e tappeto. L'ottica si stringe scena per scena e lo sguardo scende sui corpi. Rosso `__CPM_NO_G2448`, guardiano `festa-vicino-2448`. Foto `festa-2448-prima-dopo.jpg`.
+- 2449: alla serata di presentazione chi viene chiamato occupa il 43% dello schermo (era 22%), l'eroe 33% (18%), il primo della fila 23% (6%). Rosso `__CPM_NO_G2449`, guardiano `serata-vicino-2449`. Foto `presentazione-2449-prima-dopo.jpg`.
+- Verdi: autista-2450, festa-vicino-2448, serata-vicino-2449, parata-705, 833, 838, 1163, 1755, vicino-1448, figurine-2155, legibility, pullman-1180, 1315, 1361, 1401, viaggi-1900, festa-882, gavettone-930, gocce-893, mani-secchio-2219, selfie-2218, spogliatoio-1752.
+- Rossi anche sulla base: pullman-1020 (scena vera ferma in formazioni), pullman-1362 (luce 0 sul banco), pullman-204 (maglie della premiazione). Non finiti qui: cerimonie-192. Non girati: gate completo, partita-vera.
+
+## Giri 2623-2624 (PO-2850, PO-2851): il pullman dell'arrivo allo stadio, la serata di beneficenza
+- 2623, Antonio 25/12: «Cura tutte le scene 3d». Il pullman dell'arrivo aveva ruote staccate dalla carrozzeria, muso a scatola e finestrini dipinti. Ora passaruota scavati con dentro scuro, ruote con pneumatico, cerchio e dadi, muso e paraurti curvi, fari a LED, stemma sulla mascherina, vetri trasparenti con file di sedili, cappelliere e luci. Rosso `__CPM_NO_G2623`. Foto `pullman-arrivo-2623.jpg`.
+  Guardiano `pullman-arrivo-2623`: raggi nel vano ruota sul fondo scuro e mai sulla carrozzeria (rosso 45 sulla carrozzeria), sedili veri dietro i vetri (rosso 0), sei ruote a terra entro 2 cm, 94 disegni contro 107.
+- 2624: alla serata della fondazione l'eroe stava muto con le braccia lungo i fianchi, alto il 36% dello schermo. Ora tiene il microfono con la sinistra davanti alla bocca, saluta con la destra, e a meta' scena la camera gli e' davanti sopra la spalla della prima fila (44%). Rosso `__CPM_NO_G2624`. Foto `beneficenza-2624.jpg`.
+  Platea (vale anche in sala stampa): un ciuffo squadrato copriva un orecchio solo (il centro della testa era spostato di 1,2 cm), capelli piu' fini.
+  Guardiano `palco-microfono-2624`: testata a 8-10 cm dalla bocca, polso piegato al massimo 33 gradi, palmo verso il centro.
+- `saluto-1881`: sul palco misura la posa senza microfono; due pagine alla volta invece di tre (sotto carico l'orologio di scena saltava il saluto).
+- Verdi: pullman-arrivo-2623, palco-microfono-2624, autista-2450, pullman-1180, 1315, 1361, viaggi-1900, dettagli-2053, impegni-863, mappa-unica, test:logic 81/0.
+- Rossi non di questi giri: pullman-1401 (aspetta i fondali di prima dei giri 2508-2511), ritmo-2051 sullo spogliatoio (9,75 s contro 10, uguale sulla base). Non girati: gate completo, partita-vera.
+- Trovato da `ritmo-2051`: dal giro 2450 la scena aspettava l'autista fino a 3 s e l'arrivo durava 9,3 s. Ora l'attesa e' al massimo 0,4 s: 7,15 s. Verdi anche ritmo-2051 (pullman), saluto-1881, capelli-2230.
+
+## Giro 2625 (PO-2852): il pullman scoperto della parata da vicino
+- Antonio 25/12: «Cura tutte le scene 3d». Le ruote erano dischi a 18 lati che uscivano dalla fiancata (x 3,30 contro 3,20) senza passaruota, il pannello bianco della scritta tagliava ruota e finestrini, il retro era un muro senza fanali e sotto il pullman mancava l'ombra.
+  Ora: passaruota scavati con la vasca scura, le stesse ruote del pullman dell'arrivo (`_pezziRuota2623`, usata da tutti e due), scritta su due fiancate che segue la ruota, retro con lunotto, fanali, griglia e targa, ombra sulla strada. Rosso `__CPM_NO_G2625`. Foto `parata-bus-2625-prima-dopo.jpg` (sopra prima, sotto dopo).
+- Trovato guardando di sbieco: la vela trasparente scriveva la profondita' e copriva la scritta appena questa diventava trasparente. Ora non la scrive.
+- Guardiano `parata-bus-2625`: ruote dentro 3,14 (rosso 3,30), 20 punti su 20 aperti attorno alle gomme (rosso 0), scritta visibile di sbieco su due fiancate, ombra e fanali, disegni entro 10 dal braccio rosso.
+- Verdi: parata-bus-2625, pullman-1029, parata-1029, 1755, gente-2534, porta-2206, autista-2450, pullman-arrivo-2623, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
+
+## Giro 2626 (PO-2853): gomiti dell'eroe seduto sul lettino
+- Segnalato dal thread degli ambienti: `seduto-1710` rosso anche sulla base (infermeria 4,3 cm, fisioterapia 4,2 cm, soglia 4).
+- Causa misurata: le mani sulle cosce (`_maniSu1884`) riscrivono i gomiti dopo la posa del giro 1710, con l'apertura delle altre scene sedute (0,55). Spento quel passo i gomiti stanno a 2,1 cm.
+- Correzione: solo sul lettino l'apertura e' 0,30. Gomiti a 3,6 e 3,5 cm; le altre scene sedute non cambiano. La soglia non e' stata toccata.
+- Guardiano: `seduto-1710`, con un braccio rosso nuovo (`__CPM_NO_G2626`: 4,3 cm). Verdi anche lettino-2156, mani-cosce-1884, infermeria-1183, mappa-unica, test:logic 81/0. Non girati: gate completo e partita-vera.
+- Foto: lettino-gomiti-2626.jpg (il «dopo» e' preso con 0,35, a occhio identico a 0,30).
+
+## Giro 2627 / PO-2854: il fisioterapista lavora
+- Difetto misurato: per 16 secondi il fisioterapista restava una statua, con le mani ferme sulla fascia e il polso alto piegato di 79 gradi.
+- Correzione (src/16, `_g2627`): i palmi scorrono lungo la gamba (periodo 2,8 s, una mano segue l'altra), il busto respira; seduto 6 cm piu' indietro con il gomito vicino al corpo.
+- Misure: corsa delle mani 3,5 e 3,8 cm, mai piu' di 0,14 cm in un fotogramma, polso 50 gradi, gomito mai teso, testa a 31 cm dal ginocchio come prima.
+- Guardiano: `fisio-mani-2627`, rosso `__CPM_NO_G2627` (mani a 0 cm, polso 76).
+- Due guardiani adeguati, perche' davano per scontato un fisioterapista immobile: `infermeria-1018` (strada delle mani del solo fisioterapista fino a 3 m sommati; i piedi restano fermi) e `seduto-1710` (giudica solo l'eroe).
+- Verdi: fascia-2441, lettino-2156, seduto-1710, infermeria-1183, infermeria-1018 verde (visita e fisio, chiusura a tempo), mappa-unica, test:logic 81/0. Non girati: bracci rossi di infermeria-1018, gate completo, partita-vera.
+- Foto: fisio-mani-2627.jpg (prima e dopo).
+
+## Giro 2628 / PO-2855: al murale ognuno si volta sui piedi
+- Difetto misurato: a meta' scena eroe e cinque tifosi cambiavano verso di 180 gradi nello stesso fotogramma, con la camera quasi ferma; prima della scopertura i tifosi erano statue per 3,6-4 secondi (caricamento compreso).
+- Correzione (src/16, `_volta2628`): si volta prima l'eroe, poi gli altri con partenze sfalsate; tre passi sul posto con un piede sempre piantato, lo sguardo accompagna il corpo; la camera scende sui volti in una ripresa sola; chi aspetta respira. La mano sul cuore parte a voltata finita.
+- Misure: al massimo 7,2 gradi per fotogramma (prima 180), partenze distribuite in 0,87 s, piede fermo entro 1,4 cm (mediana 0,07), statue fino a 0,5 s i tifosi e 0,9 s l'eroe.
+- Guardiano: `volta-2628`, rosso `__CPM_NO_G2628`. Verdi anche gente-2580 (braccio verde), mappa-unica, test:logic 81/0. Non girati: braccio rosso di gente-2580, gate completo, partita-vera.
+- La sonda `fluidita-2224` ora legge anche le ossa dei bambini: scuola calcio, ospedale e autografi senza scatti ne' statue.
+- Misurate e a posto anche nozze, neonato, casa al mare, discorso del presidente, trainer, mental coach, preparatore, investimenti, accademia, vivaio.
+- Foto: volta-2628.jpg.

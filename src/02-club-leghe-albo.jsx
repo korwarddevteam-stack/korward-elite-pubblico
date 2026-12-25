@@ -381,6 +381,82 @@ const U18_CLUBS_P2 = CLUBS.filter(c=>c.lg==="Lega B").sort((a,b)=>b.p-a.p).map(c
 // Pool completo U18 per la schermata offerte
 const ALL_U18_CLUBS = [...U18_CLUBS, ...U18_CLUBS_P2];
 
+/* [giri 2564-2568 · PO-2791-2795, Antonio 25/12 «Deve anche essere possibile il sogno, un club piccolo che diventa più prestigioso»]
+   LA SCALATA DEL CLUB. Misurato prima (sonda misura-scalata-2564, FC Salernum, 15 stagioni, eroe da 72 a 88): il club cresceva solo come
+   `clubPrestigeShifts`, che il gioco legge in classifica e in partita, mentre ambienti, ingaggi, offerte, obiettivi e avversari leggono
+   `club.p`, fermo a 45 per sempre; e due carriere su tre tornavano giù anche con un campione in rosa.
+   Ora la crescita si CONSOLIDA al cambio di stagione: la parte intera passa in `player.forza2564` {idClub: punti} e diventa il prestigio
+   vero del club ovunque (CLUBS e player.club), nello spostamento resta solo la frazione. Unica verità = prestigio d'albo + forza2564 +
+   spostamento. `CLUBS` è condiviso fra le carriere: applicaForza2564 lo rimette sempre dall'albo prima di applicare quella aperta.
+   Campi facoltativi, nessun cambio di SAVE_VERSION: un salvataggio vecchio si converte al primo cambio di stagione.
+   Rosso window.__CPM_NO_G2564 = com'era. Guardiano `npm run scalata-2564`. */
+const _ALBO2564=(()=>{const m={};CLUBS.forEach(c=>{m[c.id||c.n]=c.p;});return m;})();
+const PRESTIGIO_MAX_2564=99;
+const TAPPE_2564=[
+  {p:58,e:"🧱",t:"Non più una piccola",d:"Centro sportivo, spogliatoio e sala stampa cambiano passo: adesso è un club di medio livello."},
+  {p:68,e:"🌱",t:"Una realtà del calcio",d:"Le grandi hanno smesso di guardarlo dall'alto in basso e i giocatori lo scelgono volentieri."},
+  {p:78,e:"🏛️",t:"Un grande club",d:"Uffici, sala stampa e serate sono quelli delle grandi: da adesso si parte per vincere."},
+  {p:88,e:"👑",t:"Tra i grandi d'Europa",d:"Il nome del club fa paura in tutta Europa. Quello che sembrava un sogno è la realtà."}];
+function _no2564(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2564;}catch(_e){return false;}}
+function prestigioAlbo2564(id,ripiego){const v=_ALBO2564[id];return v!=null?v:(ripiego||60);}
+/* spostamento TOTALE di un club rispetto all'albo: parte consolidata + spostamento della stagione */
+function spostamento2564(p,id){return ((p&&p.clubPrestigeShifts||{})[id]||0)+(_no2564()?0:((p&&p.forza2564||{})[id]||0));}
+function applicaForza2564(forza){const f=_no2564()?{}:(forza||{});let n=0;
+  CLUBS.forEach(c=>{const id=c.id||c.n,v=_ALBO2564[id]+(f[id]||0);if(c.p!==v){c.p=v;n++;}});
+  if(n&&typeof _CAND947!=="undefined"){_CAND947.clear();_CACHE947.clear();}/* i convocati dai club leggono il prestigio */
+  return n;}
+/* quanto una stella che RESTA fa crescere il suo club in una stagione: serve che sia più forte del club, che giochi, che segni o faccia
+   segnare e che la squadra non deluda. Più stagioni nel club, più pesa (metà il primo anno, pieno dal quarto). Zero se se ne va. */
+function spintaStella2564(q){
+  if((q.presenze||0)<15||!q.resta||q.retrocesso)return 0;
+  const resa=clamp((((q.gol||0)+(q.assist||0)*0.7)/q.presenze-0.22)/0.28,0,1);
+  const stacco=clamp(((q.ovr||60)-(q.forza||60))/6,0,4);
+  const livello=clamp(((q.ovr||60)-68)/14,0.15,1);/* un buon giocatore aiuta, un campione (82 e oltre) trascina: il sogno resta raro */
+  const anni=[0.5,0.7,0.85,1][Math.min(3,Math.max(0,(q.stagioni||1)-1))];
+  return stacco*resa*anni*livello*(q.sottoAttese?0.5:1);}
+/* chiude la stagione: `tot` = spostamenti totali già calcolati dal cambio di stagione, `n` = stato nuovo dell'eroe */
+function consolida2564(p,n,tot){try{
+  if(_no2564()||(p.proStatus||"u18")!=="pro"||!n.club||n.club.isU18)return n;
+  const idV=p.club&&(p.club.id||p.club.n),idN=n.club.id||n.club.n,resta=idV===idN;
+  const forza={...(p.forza2564||{})},sh={...tot};
+  new Set([...Object.keys(forza),...(resta?[idN]:[])]).forEach(id=>{
+    if(_ALBO2564[id]==null)return;const t=sh[id]||0,k=Math.max(-10,Math.round(t));/* giù: al massimo 10 punti sotto l'albo, il resto resta nello spostamento */
+    if(k)forza[id]=k;else delete forza[id];sh[id]=Math.round((t-k)*10)/10;});
+  const pDi=(id,r)=>_ALBO2564[id]!=null?_ALBO2564[id]+(forza[id]||0):r;
+  const club={...n.club,p:pDi(idN,n.club.p)};
+  const eff=club.p+(sh[idN]||0),prima=prestigioAlbo2564(idN,club.p)+spostamento2564(p,idN);
+  const s0=p.scalata2564,st=(s0&&s0.id===idN)?{...s0}:{id:idN,da:Math.round(!s0&&resta&&stagioniClub2384(p)>=1?Math.min(prima,prestigioAlbo2564(idN,prima)):prima)/* salvataggio vecchio: si parte dall'albo */,s:p.season||1,tappa:TAPPE_2564.filter(x=>prima>=x.p).length};
+  st.ora=Math.round(eff);let voce=null;
+  const liv=TAPPE_2564.filter(x=>eff>=x.p).length;
+  if(resta&&liv>st.tappa){const T=TAPPE_2564[liv-1];st.tappa=liv;st.sTappa=n.season;
+    voce={season:p.season||1,week:38,type:"story",k2564:liv,e:T.e,headline:`${club.n}: ${T.t.charAt(0).toLowerCase()+T.t.slice(1)}`,body:`${T.d} Prestigio ${st.ora}${st.ora>st.da?`: quando sei arrivato era ${st.da}`:""}.`,color:"#f59e0b"};}
+  else if(resta&&st.tappa>0&&eff<TAPPE_2564[st.tappa-1].p-4){st.tappa=liv;delete st.sTappa;
+    voce={season:p.season||1,week:38,type:"story",k2564:-1,e:"📉",headline:`${club.n} fa un passo indietro`,body:`Il prestigio scende a ${st.ora}: quello che si era costruito non è per sempre, e adesso va riconquistato.`,color:"#94a3b8"};}
+  const casa=resta?casa2567(p,n,club):null;/* [giri 2567-2568] stadio e livello del club */
+  const voci=[voce,casa&&casa.stadio].filter(Boolean);
+  return {...n,club,forza2564:forza,clubPrestigeShifts:sh,scalata2564:st,...(casa&&casa.memo?{casa2567:casa.memo}:{}),
+    standings:(n.standings||[]).map(r=>{const id=r&&(r.id||r.n);return r&&!r.isU18&&_ALBO2564[id]!=null&&r.p!==pDi(id,r.p)?{...r,p:pDi(id,r.p)}:r;}),
+    ...(voci.length?{diary:capDiary([...(n.diary||[]),...voci]),log:[...voci.map(v=>`${v.e} ${v.headline}`),...(n.log||[])].slice(0,60)}:{})};
+}catch(_e){if(typeof console!=="undefined")console.warn("[CPM] consolida2564",_e);return n;}}
+/* [giri 2567-2568 · PO-2794/2795] al cambio di stagione, se l'eroe resta: 1) lo stadio che cresce, coi posti veri di prima e di dopo; 2) il passaggio
+   di livello del club (livello2413: piccolo fino a 57, medio, grande da 78), quello che cambia sala stampa, spogliatoio, ufficio e presentazione.
+   Il passaggio si segna UNA volta per livello e per club in casa2567 {v:{club:[livelli]},a:{id,l,s}}: `a` è la festa da fare in questa stagione
+   (momento2588, src/03). Campo pigro, nessun bump. Nasce solo qui, mai al caricamento: un salvataggio vecchio aperto non festeggia niente. */
+function casa2567(p,n,club){try{const id=club.id||club.n,o={},c0=p.casa2567||null;
+  if(!no2567()){const t=x=>((x&&x.clubEvo&&x.clubEvo.clubId===id&&x.clubEvo.stadiumTier)||0),a=stadiumConfigFor(p.club,{stadiumTier:t(p)}),b=stadiumConfigFor(club,{stadiumTier:t(n)}),nuovo=b.template!==a.template&&b.capacity>=a.capacity;
+    if(b.capacity>=a.capacity*1.12||nuovo&&b.capacity>=a.capacity*1.04){const m=v=>Number(v).toLocaleString("it-IT");
+      o.stadio={season:p.season||1,week:38,type:"story",e:"🏟️",headline:nuovo?`${club.n} ha un nuovo stadio`:`${club.n} amplia lo stadio`,body:`Da ${m(a.capacity)} a ${m(b.capacity)} posti: anni di crescita che adesso si vedono anche da fuori.`,color:"#38bdf8"};}}
+  if(!no2568()){const l0=livello2413(p.club),l1=livello2413(club),v=(c0&&c0.v&&c0.v[id])||[];
+    if(l1>l0&&!v.includes(l1))o.memo={v:{...((c0&&c0.v)||{}),[id]:[...v,...[1,2].filter(x=>x<=l1&&!v.includes(x))]},a:{id,l:l1,s:n.season}};
+    else if(c0&&c0.a)o.memo={v:c0.v||{}};}
+  return o;}catch(_e){return null;}}
+function no2568(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2568;}catch(_e){return false;}}
+/* [giro 2566 · PO-2793] quanto è salito il club da quando ci giochi, per chi lo racconta (scheda Club, procuratore, biografia). null = niente da dire */
+function crescita2566(p){const st=p&&p.scalata2564,c=p&&p.club;
+  if(_no2564()||!st||!c||c.isU18||st.id!==(c.id||c.n))return null;
+  const ora=Math.round(clamp((c.p||60)+((p.clubPrestigeShifts||{})[st.id]||0),1,99));/* lo stesso numero scritto nella scheda Club */
+  return ora-st.da<8?null:{da:st.da,ora,s:st.s,punti:ora-st.da};}
+
 // Sprint 84: Paired leagues for promotion/relegation [upper, lower]
 const LEAGUE_PAIRS=[["Lega A","Lega B"],["Premier Division","Championship"],["Deutsche Liga","Deutsche Liga 2"],["Ligue Nationale","Ligue Nationale 2"],["Liga Ibérica","Liga Ibérica 2"]];
 

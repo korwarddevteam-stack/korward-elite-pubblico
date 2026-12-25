@@ -14,7 +14,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 
 async function scena(gi, az, nome, flag) {
   const prepara = p => p.addInitScript(f => {
-    window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day';  if (f) window[f] = 1;
+    window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day';  window.__CPM_NO_G2660 = 1; /* [giro 2660] nei due bracci: il pallone lo va a prendere il portiere se arriva primo, qui si giudica la partenza del difensore */ if (f) window[f] = 1;
     const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv);
       const R = T.WebGLRenderer; const W = function (o) { const r = new R(o), orig = r.render.bind(r);
         r.render = (S, C) => { const M = window.__M1686; if (M && !r.getRenderTarget() && S.isScene) { try { M.tick(S); } catch (e) { M.err = String(e); } } return M ? undefined : orig(S, C); }; return r; };

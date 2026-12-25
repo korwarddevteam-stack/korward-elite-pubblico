@@ -29,7 +29,7 @@ async function braccio(NO) {
   const r = { A: null, B: null, C: null }, ko = { A: [], B: [], C: [] };
   if (/A/.test(MIS)) { const a = r.A = await M.misuraA(browser, port, NO, { dur: 30000 });
     if (a.errore) ko.A.push('non giudicato: ' + a.errore);
-    else if (!(a.corpi.length >= 5 && a.campioni >= 30 && a.el1 - a.el0 >= 15 && a.corpi.every(c => c.vMed != null))) ko.A.push(`non giudicato: fila — corpi ${a.corpi.length}, campioni ${a.campioni}, scena ${(a.el1 - a.el0).toFixed(1)} s`);
+    else if (!(a.corpi.length >= 4/* [giro 2559] un club medio chiama quattro uomini */ && a.campioni >= 30 && a.el1 - a.el0 >= 15 && a.corpi.every(c => c.vMed != null))) ko.A.push(`non giudicato: fila — corpi ${a.corpi.length}, campioni ${a.campioni}, scena ${(a.el1 - a.el0).toFixed(1)} s`);
     else { if (!(a.max <= FERMO)) ko.A.push(`un corpo della fila fermo per ${a.max} s di scena > ${FERMO}`);
       const v = Math.min(...a.corpi.map(c => c.vMed)); if (!(v >= VMED)) ko.A.push(`fila quasi ferma: velocita' mediana ${v} mm/s < ${VMED} (` + a.corpi.map(c => c.vMed).join(' · ') + ')'); } }
   if (/B/.test(MIS)) { const b = r.B = await M.misuraB(browser, port, NO);
