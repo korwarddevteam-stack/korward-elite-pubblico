@@ -11,6 +11,8 @@
    F) MEMORIA  [giro 2592] le cinque serate (Natale al club e in trattoria, conforto nello spogliatoio e a cena, grazie) aperte e chiuse due volte:
                a scena chiusa nessuna tela nella pagina, nessun contesto grafico vivo; nel secondo giro oggetti 3D e memoria non crescono piu' rispetto alla fine del primo (cio' che resta sono i modelli tenuti in cache)
    G) VISO     per tre club il presidente ha lo stesso ritratto alla firma del contratto, a tavola e nello spogliatoio, e i club non hanno tutti lo stesso
+   H) SCATTI   [giro 2592] a tavola e nello spogliatoio nessuna mano, testa, busto o piede salta in un fotogramma (fluida-2588.mjs, orologio finto a 1/30 s);
+               prima della correzione la mano sinistra del presidente ne faceva due (0,20 e 0,10) quando la posa a riposo si spegneva di colpo
    ROSSO window.__CPM_NO_G2588: nessun riquadro in B, C e D.
    Uso: node presidente-2588.mjs · CPM_SOLO=A,B,... (parziale, non vale) · CPM_FOTO=1 foto in out/presidente-2588/ */
 import fs from 'node:fs';
@@ -121,9 +123,9 @@ async function scena(page, tipo) {
 async function memoria(page, ctx) {
   const cdp = await ctx.newCDPSession(page);
   const conta = async (proto, f = 'function(){return this.length}') => { const p = await cdp.send('Runtime.evaluate', { expression: proto, objectGroup: 'm2588' }); if (!p.result.objectId) return 0; const q = await cdp.send('Runtime.queryObjects', { prototypeObjectId: p.result.objectId, objectGroup: 'm2588' }); const r = await cdp.send('Runtime.callFunctionOn', { objectId: q.objects.objectId, returnByValue: true, functionDeclaration: f }); await cdp.send('Runtime.releaseObjectGroup', { objectGroup: 'm2588' }); return r.result.value; };
-  const stato = async () => { await sleep(2500); for (let i = 0; i < 3; i++) { await cdp.send('HeapProfiler.collectGarbage'); await sleep(250); }
+  const stato = async () => { await sleep(2500); const tele = await page.evaluate(() => document.querySelectorAll('canvas').length);/* per prima: il conto degli oggetti e' lento e lo spogliatoio finisce da solo */ for (let i = 0; i < 3; i++) { await cdp.send('HeapProfiler.collectGarbage'); await sleep(250); }
     const vivi = 'function(){return this.filter(c=>{try{return !c.isContextLost()}catch(e){return false}}).length}';
-    const o = { ogg: await conta('THREE.Object3D.prototype'), scene: await conta('THREE.Scene.prototype'), gl: await conta('WebGL2RenderingContext.prototype', vivi) + await conta('WebGLRenderingContext.prototype', vivi), tele: await page.evaluate(() => document.querySelectorAll('canvas').length) };
+    const o = { ogg: await conta('THREE.Object3D.prototype'), scene: await conta('THREE.Scene.prototype'), gl: await conta('WebGL2RenderingContext.prototype', vivi) + await conta('WebGLRenderingContext.prototype', vivi), tele };
     o.mb = Math.round((await cdp.send('Runtime.getHeapUsage')).usedSize / 1e6); return o; };
   const nat = { week: 18, es: ['V'], pos: 5 }, nero = { week: 13, es: ['P', 'P', 'N', 'P'], pos: 12 };
   const S = [['natale al club', 'natale', 3, nat], ['natale in trattoria', 'natale', 5, nat], ['conforto nello spogliatoio', 'conforto', 3, nero], ['conforto a cena', 'conforto', 3, nero, [{ s: 1, w: 9, t: 'conforto' }]], ['grazie', 'grazie', 3, { week: 38, es: ['V', 'V'], pos: 4, ob: 6, tutte: true }]];
@@ -183,8 +185,10 @@ async function giro(rosso) {
   await ctx.close();
 }
 for (const r of (process.env.CPM_BRACCIO === 'verde' ? [false] : process.env.CPM_BRACCIO === 'rosso' ? [true] : [false, true])) await giro(r);
+if (fa('H') && process.env.CPM_BRACCIO !== 'rosso') { const { scatti } = await import('./fluida-2588.mjs'), h = {}; for (const s of ['pres2588', 'conf2588']) h[s] = await scatti(browser, port, s);
+  add('verde', 'H SCATTI', h.pres2588.corpi >= 7 && h.conf2588.corpi >= 7 && !h.pres2588.sc.length && !h.conf2588.sc.length, JSON.stringify(h)); }
 await browser.close(); srv.close();
 const V = esiti.filter(x => x.b === 'verde'), R = esiti.filter(x => x.b === 'rosso'), parz = SOLO.length || process.env.CPM_BRACCIO;
-const verde = V.length === 7 && V.every(x => x.ok), cade = R.length === 3 && R.every(x => !x.ok), ok = !parz && verde && cade;
+const verde = V.length === 8 && V.every(x => x.ok), cade = R.length === 3 && R.every(x => !x.ok), ok = !parz && verde && cade;
 console.log(`\npresidente-2588: ${parz ? 'PARZIALE (non vale)' : ok ? 'VERDE' : 'ROSSO'} — verde ${V.filter(x => x.ok).length}/${V.length} · rosso ${R.length ? (cade ? 'cade su Natale, conforto e grazie' : 'NON cade') : 'non girato'}`);
 process.exit(ok ? 0 : 1);

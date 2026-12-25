@@ -51,3 +51,12 @@ Sonda `misura-carriere-2588.mjs`: settimana per settimana con gli handler veri d
 - Brindisi: presidente e mister col gomito 13-14 cm sotto la spalla e 5 cm fuori (prima circa 5 cm sotto). Tetto nel guardiano, parte B: almeno 12 sotto, al massimo 12 fuori.
 - Non visto uscire da solo in carriera: il grazie con la coppa vinta (provato nel guardiano).
 - Verdi: presidente-2588, mappa-unica, test:logic, design-system, eta-352, presidente-club-2620, save-compat, career-critical, spalle-146. Non girati: gate completo, partita-vera.
+
+## Quarto pezzo (25/12, seguito del giro 2592): la mano del presidente non salta piu'
+
+Segnalato dal thread delle braccia, misurato con `fluida-2588.mjs` (orologio finto a 1/30 s, scatto = 5 cm piu' dei passi vicini).
+
+- **A tavola**: la mano sinistra del presidente faceva 20 cm in un fotogramma quando comincia a parlare e 10 cm quando finisce. La regola delle braccia a riposo si spegneva di colpo: ora esce ed entra in rampa (0,6 s). Zero scatti.
+- **Nello spogliatoio**: 13-18 cm nelle due mani all'inizio del discorso, circa una volta su nove (5 su 54). Quando la clip d'attesa sta ferma il mixer non riscrive le spalle: restavano gia' corrette dalla regola 146 mentre le braccia ripartivano dalla base. `CAPO2592` rimette ogni fotogramma la posa della clip a chi parla. 45 ripetizioni dopo la correzione: passo massimo 4,6 cm, nessuno scatto. Vale anche per il capitano che parla dopo una sconfitta (stesso codice).
+- Guardiano: parte H di `presidente-2588`. Lo scatto dello spogliatoio era raro: una corsa sola verde non lo esclude, la prova sono le 45 ripetizioni.
+- La parte F contava la tela dopo la pulizia della memoria, quando lo spogliatoio poteva essere gia' finito da solo: ora la conta per prima.
