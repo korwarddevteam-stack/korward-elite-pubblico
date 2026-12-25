@@ -22,6 +22,7 @@
     "muro-compagno-2143": "node muro-compagno-2143.mjs && CPM_ROSSO=1 node muro-compagno-2143.mjs",
     "cross-basso-2144": "node cross-basso-2144.mjs && CPM_ROSSO=1 node cross-basso-2144.mjs",
     "duello-piedi-2146": "node duello-piedi-2146.mjs",
+    "duello-motore-2147": "node duello-motore-2147.mjs && CPM_ROSSO=1 node duello-motore-2147.mjs",
     "portatore-2145": "node portatore-2145.mjs && CPM_ROSSO=1 node portatore-2145.mjs",
     "compagno-sbaglia-2141": "node compagno-sbaglia-2141.mjs && CPM_ROSSO=1 node compagno-sbaglia-2141.mjs",
     "ingresso-1564": "node ingresso-1564.mjs",
