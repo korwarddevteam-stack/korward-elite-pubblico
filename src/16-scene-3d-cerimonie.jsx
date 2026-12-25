@@ -5823,7 +5823,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
     cam.position.set(Math.sin(-0.5)*80,34,Math.cos(-0.5)*80);tick();
     const onR=()=>{try{cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};
     window.addEventListener('resize',onR);
-    return()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);if(W25&&W25.chiudi)W25.chiudi();
+    return()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);if(W25&&W25.chiudi)W25.chiudi();try{if(W25&&window.__CPM_PRES2559===W25)window.__CPM_PRES2559=null;/* [giro 2560] il testimone porta il passo della festa, cioe' la scena intera: senza questa riga l'ultima serata restava in memoria */}catch(_e){}
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();
         if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
       try{renderer.dispose();chiudiContestoMF(renderer);}catch(_e){}

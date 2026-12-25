@@ -24,3 +24,17 @@ Richiesta (Antonio, 25/12 12:56): «si deve distinguere in generale se l'eroe gi
 presentazione-2559 era uscita rossa una volta: leggeva solo 220 caratteri, coperti dalla scritta di caricamento; ora ne legge 420.
 **Rosso:** budget-1631, 6 sfori di millisecondi su scene di partita, girato insieme ad altri due controlli; in partita questo giro non cambia niente. Rifatto da solo: vedi RAPPORTO-giro2561.
 **Non girati:** gate completo, partita-vera, pelle-240, web-237.
+
+## Aggiunta: la memoria quando la scena si chiude (25/12 sera)
+Guardiano nuovo `memoria-2560`: sei arrivi (piccolo, medio, grande) aperti e chiusi quattro volte, 24 aperture nella stessa pagina.
+
+| | Memoria | Oggetti 3D | Scene in memoria |
+|---|---|---|---|
+| prima di aprirla | 7,3 MB | 49 | 0 |
+| scena aperta (grande club) | 32,6 MB | 769 | 1 |
+| chiusa, prima della correzione | 29,3 MB | 764 | 1 |
+| chiusa, dopo la correzione | 18,2 MB | 210 | 0 |
+
+- Trovato un difetto del giro 2559, valido anche per la serata della squadra: il testimone `__CPM_PRES2559` portava il passo della festa e teneva in memoria l'ultima scena (una sola, non cresceva). Ora la chiusura lo libera. Parte dei numeri di prima veniva anche da ganci che esistono solo sul banco e che il guardiano ora toglie: quanto pesasse il solo difetto nel gioco non è misurato a parte.
+- Dal primo al quarto giro: 18,0 → 18,2 MB, 210 oggetti fissi, nessun contesto grafico aperto, nessuna tela. I circa 11 MB in più rispetto all'inizio sono le scorte comuni (corpi, volti, movimenti) che restano pronte per le altre scene.
+- Braccio rosso (chiusura del contesto tolta): visto, 5 contesti rimasti aperti.
