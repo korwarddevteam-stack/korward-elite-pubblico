@@ -1,0 +1,29 @@
+# Giri 2569-2575 (PO-2796-2802): le scelte di vita in 3D
+
+- Antonio 25/12 13:01: «Le scelte nell'ufficio o con la gente devono anche mostrare ogni tanto, oppure per determinate cose, delle scene 3D che fanno vedere la conseguenza».
+- Antonio 25/12 14:20: «Mi raccomando alle braccia, la scena con il neonato c'è un braccio storto».
+
+| Giro | Cosa vede chi gioca | Rosso |
+|---|---|---|
+| 2569 | registro delle scene: prima volta e momenti importanti, mai due di fila, si salta con un tasto, il resto resta in coda | `__CPM_NO_G2569` |
+| 2570 | casa al mare con chi esiste nella carriera (compagna, figlio, padre) | `__CPM_NO_G2570` |
+| 2571 | matrimonio in comune, chiesetta o terrazza sul mare, con compagni di squadra veri come invitati | `__CPM_NO_G2571` |
+| 2572 | nascita: l'eroe col neonato in braccio, la compagna accanto | `__CPM_NO_G2572` |
+| 2573-2575 | casa, villa, tenuta, tre auto, tre barche, ristorante: ognuno col suo bene in scena | `__CPM_NO_G2573` |
+
+## Braccia (stessa giornata, dopo la segnalazione)
+- Causa: bersagli delle mani scritti a occhio, fuori dalla portata del braccio (0,44 u): gomito teso a 171-180 gradi, polso fino a 101. Nella nascita la mano sinistra di lei finiva a mezz'aria dietro di lui.
+- Ora: neonato con la testa nell'incavo del gomito e mani col palmo in su, quote prese dalla spalla dell'eroe (`spalla2570`, vale per ogni statura); `abbraccia2570` = braccio attorno alle spalle di lei, che segue il corpo di lei; `manico2570` = mano chiusa sul manico della carrozzina; saluto col gomito sotto la spalla; mano sulla nuca o sulla spalla del figlio secondo la statura.
+- Chi aggiunge una persona a queste scene aggiunge il caso in `braccia-vita-2570.mjs`: polso <= 50, gomito mai sotto 50 ne' rovesciato, almeno 10 cm sotto la spalla, teso solo se pende. 16 casi verdi; rosso `__CPM_NO_BRACCIA2570`.
+
+## Seconda revisione (coordinatore e thread delle braccia, 25/12 14:47)
+- Mano di lui: il polso sta sopra e dietro la spalla di lei e le dita la seguono (prima il verso della piega era assente e la mano sporgeva); `braccia-vita-2570` misura anche questo (polso entro 12 cm dall'articolazione: 9,2).
+- Neonato: le due mani si muovono col fagotto (`PRESA2572`, punti nel riferimento del fagotto). Viso rifatto: una sola superficie liscia con occhi, labbra e rossore dipinti, al posto dei pezzi appoggiati che facevano rughe.
+- Sorriso (`sorride2570`): gli angoli della bocca salgono di 5 mm sulla testa della scena, solo nelle quattro scene della vita privata. Il papa' guarda il figlio, alza gli occhi a meta' scena e torna su di lui. Lei non sorride: il suo modello non ha la testa 470.
+- Casa e ristorante: camera finale piu' vicina e centrata, movimento in 5,2 s. Municipio: colori della citta' (il club) e bandiera del Paese del club (`NAZ2571`).
+
+## Guardiani
+`scelte-2569`, `vita-2570` (dal tasto vero; `CPM_CASO=altro` per il resto della vetrina), `braccia-vita-2570`. Verdi col rosso che separa. Tara dei volti: `tara-2570.mjs`.
+Prima dell'unione col 713: matrimonio-708, acquisti-528, acquisti-759, impegni-863, ufficio-1258, save-compat, design-system, career-critical, griglia-mobile verdi.
+Dopo l'unione, rifatti: scelte-2569, regia-2593, vita-2570, braccia-vita-2570, mappa-unica.
+Memoria: otto aperture e chiusure di fila, 19-22 MB stabili, nessuna tela rimasta. Non provato su un telefono vero.
