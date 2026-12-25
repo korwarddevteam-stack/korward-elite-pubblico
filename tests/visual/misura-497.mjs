@@ -14,7 +14,7 @@ if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) proce
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
 export const VISTE497 = { pc: { width: 1440, height: 670 }, tel: { width: 412, height: 915 } };
 /* vista dalla tribuna opposta verso le torri d'angolo e quella centrale del lato lontano */
-export const CAM497 = { x: 0, y: 16, z: 40, lx: 0, ly: 8, lz: -40 };
+export const CAM497 = { x: 0, y: 16, z: 40, lx: 0, ly: 11, lz: -40 };
 
 export async function misura497(browser, port, { tpl = 'comunale', tod = 'night', vista = 'tel', NO = [], foto = null, cap = 15000, fps = true } = {}) {
   const ctx = await browser.newContext({ viewport: VISTE497[vista], deviceScaleFactor: foto ? 2 : 1 }), page = await ctx.newPage();

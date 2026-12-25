@@ -7048,9 +7048,26 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
          cioe' DAVANTI al tubo del tunnel e alle panchine, fra x -14 e 14: l'8,1% (sudamericano) e il 6,6% (catino) del quadro 3D erano pixel
          neri di quel pannello, sopra e ai lati della bocca, e attraversava il varco del tunnel (invariante 245). Ora, quando il pannello e'
          basso, sul lato del tunnel non si disegna: il nome resta sul pannello del lato Est. Con la copertura (quota >= 12) non cambia nulla. */
+      /* [giro 2262 / PO-2489] L'INSEGNA STA SULLA TRIBUNA, NON IN ARIA. Il pannello stava sempre a z 36,2, sopra la linea laterale, mentre il filo della
+         copertura e' da 3 a 20 u piu' indietro: pendeva nel vuoto davanti alla tribuna, e negli impianti senza copertura copriva il muretto. Ora poggia
+         sul filo della copertura (o sul bordo alto dei posti, sopra le teste) della SUA tribuna, con la cassa dietro e i puntelli; cresce con la distanza
+         per restare leggibile. Rosso __CPM_NO_G2262 = pannello sospeso di prima. */
+      const _in2262=!(typeof window!=='undefined'&&window.__CPM_NO_G2262)&&((sr.current.crowdMats||{}).curve||{}).insegna;
+      if(_in2262&&_in2262.ovest&&_in2262.est){const W=28,H=2.4,mC=new THREE.MeshLambertMaterial({color:0x1b2029}),W2=W+6.4,R=sr.current.stadiumRoot||scene;
+        [['ovest',-1],['est',1]].forEach(([lato,sg])=>{const q=_in2262[lato],n=R.children.length;_mkStriscione(0,0,0,'#0a0c10','#ffb020',_vn658,0,true,W,H);
+          const G=new THREE.Group(),k=Math.max(1,Math.min(1.45,q.z/38)),alza=q.tetto?0.05:2.1,y=q.y+alza+k*H*0.675;R.children.slice(n).forEach(o=>G.add(o));
+          const cs=new THREE.BoxGeometry(W2,H*1.35,0.4),ci=Array.from(cs.index.array);cs.setIndex([...ci.slice(0,24),...ci.slice(30)]);/* senza la faccia davanti: coperta dalla scritta, da lontano le si accavallava */
+          const L=[{geo:cs,m4:_m4_1086(0,0,-0.24,0)}];
+          for(let i=0;i<6;i++){const x=(i-2.5)*W2/6;
+            if(q.tetto){/* puntello obliquo dalla cima della cassa alla falda, dietro */const d=Math.min(2.6,q.prof*0.5)/k,y0=H*0.5,y1=(q.y-0.5+q.pend*d*k-y)/k,l=Math.hypot(d,y0-y1),m=new THREE.Matrix4().makeRotationX(Math.atan2(d,y0-y1));m.setPosition(x,(y0+y1)/2,-0.4-d/2);L.push({geo:new THREE.BoxGeometry(0.16,l,0.16),m4:m});}
+            else L.push({geo:new THREE.BoxGeometry(0.24,5,0.24),m4:_m4_1086(x,-H*0.675-2,-0.4,0)});}
+          const c=new THREE.Mesh(_unisci1086(L),mC);c.name='insegna2262';L.forEach(p=>p.geo.dispose());G.add(c);G.name='nome2262';G.userData.lato2262=lato;
+          G.position.set(0,y,sg*(q.z-(q.tetto?0.05:-0.3)));G.rotation.y=sg<0?0:Math.PI;G.scale.set(k,k,k);R.add(G);});
+      }else{
       if(!(_yLed668<12&&!(typeof window!=='undefined'&&window.__CPM_NO_G529)))_mkStriscione(0,-36.2,0,'#0a0c10','#ffb020',_vn658,_yLed668,true,28,2.4);
       try{if(typeof window!=='undefined')window.__CPM_LED529={y:+_yLed668.toFixed(2),ovest:!(_yLed668<12&&!window.__CPM_NO_G529)};}catch(_e){}
       _mkStriscione(0,36.2,Math.PI,'#0a0c10','#ffb020',_vn658,_yLed668,true,28,2.4);/* [7.661.0] piu' lungo (19->28) e piu' in alto (20,5->23,5), come chiesto in collaudo */
+      }
     }catch(_e658){}}/* [7.659.0] PO in collaudo: «un po piu grande ed in alto, all altezza della copertura» — y 9,2 -> 20,5 (il bordo gradinata sta a 23-26), pannello 14x1.6 -> 19x2.2 */
     const _stadHN=stadiumHomeName||homeClub?.n||"",_stadAN=stadiumAwayName||"";const _stadHNat=stadiumHomeNat||homeClub?.nat||"",_stadANat=stadiumAwayNat||"";const _stadHId=stadiumHomeId||homeClub?.id||"",_stadAId=stadiumAwayId||"";
     // 2 striscioni per tribuna — SOLO colori di casa (§5); il lato ospite vive nella Curva Nord
