@@ -13,7 +13,7 @@ const ROSSO = process.env.CPM_ROSSO2356 === '1';
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function apri(flags) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(o => { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', o.s); window.__CPM_GLB = true; window.__CPM_DISCO502 = 1; window.__CPM_MS2356 = 500;
+  await page.addInitScript(o => { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', o.s); window.__CPM_GLB = true; window.__CPM_DISCO502 = 1; window.__CPM_MS2356 = 500; window.__CPM_NO_G2716 = 1;/* [giro 2716] il salvataggio e' alla settimana 38, in corsa in Europa: le teste della parata si contano nel loro guardiano */
     for (const k of o.f) window[k] = 1; }, { s: SAVE, f: flags });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /continua/i.test(x.textContent || '')), null, { timeout: 90000 });
