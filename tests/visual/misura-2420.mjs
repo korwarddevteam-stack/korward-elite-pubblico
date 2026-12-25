@@ -1,7 +1,7 @@
 /* giro 2420 (PO-2647): il testo dell'esito, registrato quando il gioco lo genera, contro il pallone della STESSA azione.
    Forza scene diverse, esito riuscito e fallito, e confronta cio' che la frase afferma con dove finisce il pallone. */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
-const N = +(process.env.CPM_N || 36);
+const process_kind0 = process.env.CPM_KIND || ''; const N = +(process.env.CPM_N || 36);
 const srv = await startServer(); const port = srv.address().port;
 const b = await launchBrowser();
 const page = await b.newPage({ viewport: { width: 412, height: 915 } });
@@ -18,7 +18,7 @@ for (const gi of gis) for (const modo of ['success', 'fail']) {
   const acts = await page.evaluate(() => (window.__CPM_ACTSO && window.__CPM_ACTSO()) || null);
   if (!acts || !acts.length) continue;
   const k = (acts[+(process.env.CPM_OPT||0)]||acts[0]).i; await page.evaluate(g => { window.__CPM_LASTGI = g; }, gi);
-  await page.evaluate(m => { window.__CPM_FROZEN = false; window.__CPM_PA457 = []; window.__CPM_OUTLOG2420 = []; window.__CPM_FORCE_OUTCOME = m; }, modo);
+  await page.evaluate(([m, process_kind]) => { window.__CPM_FROZEN = false; window.__CPM_PA457 = []; window.__CPM_OUTLOG2420 = []; window.__CPM_FORCE_OUTCOME = m; if (process_kind) window.__CPM_FORCE_KIND = process_kind; }, [modo, process_kind0]);
   try { await page.evaluate(k => window.__CPM_RESOLVE(k), k); } catch (e) { continue; }
   await sleep(1200);
   for (let i = 0; i < 40; i++) { const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null); if (ph !== 'hl_result') break; await sleep(400); }
