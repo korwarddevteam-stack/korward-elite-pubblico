@@ -4109,14 +4109,21 @@ function ThreeMatchView(props){
       for(let x=0;x<=2048;x+=32){const y=_hz70-22-28*Math.sin(x/2048*Math.PI*4+_sd70%7)-14*Math.sin(x/2048*Math.PI*11+1.3);_x70.lineTo(x,y);}
       _x70.lineTo(2048,512);_x70.closePath();_x70.fill();
       _x70.fillStyle=_sil70;
-      if(_f1239==="mare"){/* il mare davanti alle colline, gru del porto e un faro; la citta' e' bassa */
+      /* [giro 2476] monumenti con volume e dettagli; con la foschia si dipinge a parte, o le parti si vedrebbero una attraverso l'altra */
+      const _f2476=tipo=>{if(!(_c76&&_g2476()))return false;let c=_x70,d=null;if(_nebbia70){d=document.createElement("canvas");d.width=2048;d.height=512;c=d.getContext("2d");}
+        c.save();let o=null;try{o=fondale2476(c,tipo,_hz70,tod,_r76);}finally{c.restore();}if(d){_x70.drawImage(d,0,0);d.width=d.height=1;}
+        try{if(typeof window!=='undefined')window.__CPM_FONDALE2476={tipo,...o};}catch(_e){}return true;};
+      if(typeof window!=='undefined')window.__CPM_FONDALE2476=null;
+      if(_f1239==="mare"&&_f2476("mare")){}
+      else if(_f1239==="mare"){/* il mare davanti alle colline, gru del porto e un faro; la citta' e' bassa */
         _x70.fillStyle=tod==="day"?"#5d84a6":tod==="dusk"?"#3a2440":"#050a16";_x70.fillRect(0,_hz70-34,2048,34);
         if(tod!=="day"){_x70.fillStyle="rgba(255,210,150,0.35)";for(let i=0;i<60;i++)_x70.fillRect(_r70()*2048,_hz70-30+_r70()*28,6+_r70()*14,1);}
         else{_x70.fillStyle="rgba(255,255,255,0.35)";for(let i=0;i<50;i++)_x70.fillRect(_r70()*2048,_hz70-30+_r70()*28,8+_r70()*16,1);}
         _x70.fillStyle=_sil70;for(let i=0;i<5;i++){const cx=200+i*380+_r70()*120,h=70+_r70()*30;_x70.fillRect(cx,_hz70-34-h,4,h);_x70.fillRect(cx-30,_hz70-34-h,70,4);_x70.fillRect(cx+34,_hz70-34-h,2,h*0.5);}
         const fx=1700+_r70()*200;_x70.fillRect(fx,_hz70-34-62,9,62);if(tod!=="day"){_x70.fillStyle="rgba(255,240,180,0.95)";_x70.fillRect(fx-2,_hz70-34-68,13,6);_x70.fillStyle=_sil70;}
         let x=0;while(x<2048){const w=22+_r70()*40,h=14+_r70()*30;_x70.fillRect(x,_hz70-h,w,h+72);x+=w+_r70()*30;}
-      }else if(_paese70){/* provincia: alberi e case basse, qualche finestra accesa, un campanile */
+      }else if(_paese70&&_f2476("paese")){}
+      else if(_paese70){/* provincia: alberi e case basse, qualche finestra accesa, un campanile */
         let x=0;while(x<2048){const w=18+_r70()*30;
           if(_r70()<0.62){const h=16+_r70()*26;_x70.beginPath();_x70.ellipse(x+w/2,_hz70-h*0.55,w*0.55,h*0.6,0,0,Math.PI*2);_x70.fill();_x70.fillRect(x+w/2-2,_hz70-h*0.2,4,h*0.2+72);}
           else{const h=14+_r70()*16;_x70.fillRect(x,_hz70-h,w,h+72);_x70.beginPath();_x70.moveTo(x-3,_hz70-h);_x70.lineTo(x+w/2,_hz70-h-9);_x70.lineTo(x+w+3,_hz70-h);_x70.fill();
@@ -4131,10 +4138,10 @@ function ThreeMatchView(props){
           if(_r70()<0.2)_x70.fillRect(x+w*0.5,_hz70-h-14,2,14);
           if(_nt70){for(let wy=_hz70-h+6;wy<_hz70-4;wy+=7)for(let wx=x+4;wx<x+w-4;wx+=6)if(_r70()<0.18){_x70.fillStyle=_r70()<0.8?"rgba(255,214,140,0.8)":"rgba(170,210,255,0.75)";_x70.fillRect(wx,wy,2,3);}_x70.fillStyle=_tc1239;}
           x+=w+(_r70()<0.3?_r70()*16:0);}
-        if(_f1239==="duomo"){/* la cupola e due campanili in mezzo ai palazzi */const cx=700+_r70()*600;if(tod==="day")_x70.fillStyle="#a07a62";
+        if(_f1239==="duomo"&&!_f2476("duomo")){/* la cupola e due campanili in mezzo ai palazzi */const cx=700+_r70()*600;if(tod==="day")_x70.fillStyle="#a07a62";
           _x70.fillRect(cx-60,_hz70-150,120,150);_x70.beginPath();_x70.ellipse(cx,_hz70-150,62,70,0,Math.PI,0);_x70.fill();_x70.fillRect(cx-6,_hz70-232,12,16);
           [-150,150].forEach(d=>{_x70.fillRect(cx+d-11,_hz70-210,22,210);_x70.beginPath();_x70.moveTo(cx+d-13,_hz70-210);_x70.lineTo(cx+d,_hz70-245);_x70.lineTo(cx+d+13,_hz70-210);_x70.fill();});}
-        if(_f1239==="grattacieli"){/* il centro direzionale: torri alte e strette, con le finestre */if(tod==="day")_x70.fillStyle="#46617e";
+        if(_f1239==="grattacieli"&&!_f2476("grattacieli")){/* il centro direzionale: torri alte e strette, con le finestre */if(tod==="day")_x70.fillStyle="#46617e";
           for(let i=0;i<9;i++){const cx=500+i*120+_r70()*60,w=34+_r70()*30,h=180+_r70()*170;_x70.fillRect(cx,_hz70-h,w,h);if(_r70()<0.5)_x70.fillRect(cx+w/2-1,_hz70-h-26,2,26);
             _x70.fillStyle=_nt70?"rgba(170,210,255,0.55)":"rgba(210,225,240,0.35)";for(let wy=_hz70-h+6;wy<_hz70-6;wy+=9)if(_r70()<0.7)_x70.fillRect(cx+3,wy,w-6,2);_x70.fillStyle=tod==="day"?"#46617e":_sil70;}}
       }

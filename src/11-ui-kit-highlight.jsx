@@ -2224,6 +2224,89 @@ function palazzo1676(x,px,py,w,h,tod,r){const g=tod==="day";
   else{const q=x.createLinearGradient(px,py,px+w,py);q.addColorStop(0,"#6b4a55");q.addColorStop(0.25,"#33233a");q.addColorStop(1,"#1c1526");x.fillStyle=q;}
   x.fillRect(px,py,w,h);x.fillStyle=g?"rgba(255,255,255,0.45)":"rgba(255,170,110,0.55)";x.fillRect(px-1,py-1.5,w+2,1.5);
   for(let wy=py+5;wy<py+h-5;wy+=6)for(let wx=px+3;wx<px+w-4;wx+=5){const k=r();x.fillStyle=g?(k<0.12?"rgba(235,244,250,0.75)":"rgba(58,74,92,0.62)"):(k<0.34?"rgba(255,206,128,0.92)":"rgba(16,12,26,0.55)");x.fillRect(wx,wy,2.4,3.2);}}
+/* [giro 2476 PO-2703] I MONUMENTI DEL FONDALE. Dietro gli spalti il duomo era un ritaglio marrone con due minareti, i grattacieli nove barre blu a righe, il
+   porto cinque «T» grigie, il paese una fila di ovali. Ora hanno volume e dettagli: cupola a spicchi con tamburo, lanterna e un campanile solo; torri di vetro
+   raccolte in un centro, con teste diverse; gru, nave e container; case, alberi e chiesa. Di notte il monumento e' illuminato dal basso. Si dipinge una volta sola
+   nella tela del cielo che c'e' gia' (niente texture, mesh o programmi nuovi). Rosso __CPM_NO_G2476. */
+const _g2476=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2476);
+function fondale2476(x,tipo,hz,tod,r){
+  const D=tod==="day",N=tod==="night",PI=Math.PI;
+  const mx=(a,b,k)=>{const p=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),u=p(a),v=p(b);return "rgb("+u.map((c,i)=>Math.round(c+(v[i]-c)*k)).join(",")+")";};
+  const C=c=>D?c:N?mx(c,"#05070e",0.90):mx(c,"#2a1730",0.70),L=c=>D?c:N?mx(c,"#0a0d18",0.84):mx(c,"#c2674f",0.55);/* C ombra o tinta piena, L lato in luce */
+  const H=c=>"#"+[1,3,5].map((i,j)=>Math.round(parseInt(c.substr(i,2),16)*0.6+[196,216,232][j]*0.4).toString(16).padStart(2,"0")).join("");/* piu' lontano, piu' chiaro */
+  const F=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h);},P=(c,p)=>{x.fillStyle=c;x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();x.fill();};
+  const V=(a,w,c,d)=>{const g=x.createLinearGradient(a,0,a+w,0);g.addColorStop(0,L(c));g.addColorStop(0.45,D?c:L(c));g.addColorStop(1,C(d));return g;};/* volume: luce da sinistra, come sui palazzi */
+  const arco=(c,a,b,w,h)=>{x.fillStyle=c;x.beginPath();x.moveTo(a,b);x.lineTo(a,b-h+w/2);x.arc(a+w/2,b-h+w/2,w/2,PI,0);x.lineTo(a+w,b);x.closePath();x.fill();};
+  const buio=D?"rgba(60,48,44,0.72)":N?"rgba(255,206,128,0.85)":"rgba(255,196,120,0.80)";
+  const faro=(a,b,w,h,k)=>{if(!N)return;const g=x.createLinearGradient(0,b+h,0,b);g.addColorStop(0,"rgba(255,190,110,"+k+")");g.addColorStop(1,"rgba(255,190,110,"+(k*0.25).toFixed(3)+")");x.fillStyle=g;x.fillRect(a,b,w,h);};
+  const n2={};
+  if(tipo==="duomo"){const cx=700+r()*600,S="#e2d3bb",O="#a08f78",T="#b9694a",U="#7c4030",y=hz-78;
+    /* navata: corpo di pietra con tetto in cotto e finestre ad arco */
+    F(V(cx-125,250,S,O),cx-125,y+14,250,64);P(V(cx-130,260,T,U),[[cx-130,y+14],[cx-112,y-6],[cx+112,y-6],[cx+130,y+14]]);F(C("#f2e8d6"),cx-128,y+13,256,2.5);
+    for(let i=0;i<9;i++)if(Math.abs(i-4)>2)arco(buio,cx-114+i*26,hz-22,10,30);
+    /* corpo centrale col rosone */
+    F(V(cx-58,116,S,O),cx-58,y-18,116,96);F(C("#f2e8d6"),cx-60,y-20,120,3);x.fillStyle=buio;x.beginPath();x.arc(cx,y+12,11,0,6.29);x.fill();x.strokeStyle=C("#f2e8d6");x.lineWidth=1.5;x.beginPath();for(let i=0;i<4;i++){const a=i*PI/4;x.moveTo(cx-11*Math.cos(a),y+12-11*Math.sin(a));x.lineTo(cx+11*Math.cos(a),y+12+11*Math.sin(a));}x.stroke();
+    /* tamburo */
+    F(V(cx-50,100,S,O),cx-50,y-46,100,28);F(C("#f2e8d6"),cx-54,y-49,108,4);for(let i=0;i<7;i++){x.fillStyle=buio;x.beginPath();x.arc(cx-39+i*13,y-32,3.6,0,6.29);x.fill();}
+    /* cupola a sesto acuto, con le costole chiare */
+    const by=y-49,ch=74,cv=k=>{x.moveTo(cx+k*52,by);x.bezierCurveTo(cx+k*52,by-ch*0.55,cx+k*30,by-ch*0.9,cx+k*7,by-ch);};
+    x.fillStyle=V(cx-52,104,T,U);x.beginPath();cv(-1);x.lineTo(cx+7,by-ch);x.bezierCurveTo(cx+30,by-ch*0.9,cx+52,by-ch*0.55,cx+52,by);x.closePath();x.fill();
+    x.strokeStyle=C("#efe2cc");x.lineWidth=1.8;[-1,-0.62,-0.21,0.21,0.62,1].forEach(k=>{x.beginPath();cv(k);x.stroke();});
+    /* lanterna */
+    F(V(cx-7,14,"#f2e8d6","#b8a68c"),cx-7,by-ch-15,14,16);for(let i=0;i<2;i++)arco(buio,cx-4.5+i*5.5,by-ch-2,3.2,10);P(V(cx-9,18,"#f2e8d6","#b8a68c"),[[cx-9,by-ch-15],[cx,by-ch-27],[cx+9,by-ch-15]]);x.fillStyle=N?"#ffd58a":C("#d9b25a");x.beginPath();x.arc(cx,by-ch-29,2.6,0,6.29);x.fill();
+    /* il campanile: uno, quadrato, a piani con le bifore */
+    const kx=cx+168,kw=30,kh=186;F(V(kx,kw,S,O),kx,hz-kh,kw,kh);for(let i=0;i<4;i++){const q=hz-kh+8+i*42;F(C("#f2e8d6"),kx-1.5,q+34,kw+3,2.5);arco(buio,kx+6,q+30,7,20);arco(buio,kx+17,q+30,7,20);}
+    F(C("#f2e8d6"),kx-3,hz-kh-3,kw+6,5);P(V(kx-1,kw+2,T,U),[[kx-1,hz-kh-3],[kx+kw/2,hz-kh-24],[kx+kw+1,hz-kh-3]]);
+    faro(cx-125,y+14,250,64,0.34);faro(cx-58,y-49,116,63,0.30);faro(kx,hz-kh,kw,kh,0.34);
+    if(N){x.save();x.beginPath();cv(-1);x.lineTo(cx+7,by-ch);x.bezierCurveTo(cx+30,by-ch*0.9,cx+52,by-ch*0.55,cx+52,by);x.closePath();x.clip();faro(cx-52,by-ch,104,ch,0.30);x.restore();faro(cx-7,by-ch-15,14,16,0.4);}
+    n2.cupola=[Math.round(cx),ch];n2.campanili=1;
+  }else if(tipo==="grattacieli"){/* un centro solo: le torri piu' alte in mezzo, quelle dietro piu' chiare per la distanza */
+    const c0=980,tor=[];for(let i=0;i<15;i++){const u=(i/14)*2-1,w=36+r()*28;tor.push({a:c0+u*430+(r()-0.5)*30-w/2,w,h:96+(1-u*u)*120+r()*62,d:i%2,t:(r()*4)|0,k:(r()*4)|0});}
+    tor.sort((p,q)=>q.d-p.d);
+    for(const o of tor){const cl=[["#8fb2cc","#4c6f8d"],["#a9b9c4","#667a89"],["#7f9fae","#3f5d6d"],["#b7b3ab","#77746f"]][o.k].map(c=>D&&o.d?H(c):c),by=hz-o.h,fw=o.w*0.68,a=o.a;
+      const top=o.t===1?14:0;/* testa inclinata */
+      const f1=x.createLinearGradient(0,by,0,hz);f1.addColorStop(0,D?mx(cl[0],"#dcecf8",0.35):L(cl[0]));f1.addColorStop(1,D?cl[0]:C(cl[0]));
+      P(f1,[[a,by+top],[a+fw,by],[a+fw,hz],[a,hz]]);P(C(cl[1]),[[a+fw,by],[a+o.w,by+top*0.6+3],[a+o.w,hz],[a+fw,hz]]);
+      if(o.t===2){const s=o.w*0.22;F(L(cl[0]),a+s*0.6,by-18,fw-s,18);F(C(cl[1]),a+fw-s*0.4,by-18,s*0.9,18);}
+      if(o.t===3||o.h>250){F(C("#8b98a4"),a+fw*0.5-1,by-(o.t===2?48:30),2,30);if(!D){F("#ff5a4a",a+fw*0.5-1.5,by-(o.t===2?50:32),3,3);}}
+      /* piani e montanti */
+      for(let wy=by+top+5;wy<hz-6;wy+=5.5){for(let wx=a+2.5;wx<a+fw-3;wx+=4.6){const k=r();x.fillStyle=D?(k<0.10?"rgba(245,251,255,0.62)":"rgba(38,62,86,0.36)"):N?(k<0.30?"rgba(255,216,146,0.82)":k<0.40?"rgba(176,212,255,0.72)":"rgba(4,6,12,0.5)"):(k<0.34?"rgba(255,206,130,0.88)":"rgba(20,14,32,0.45)");x.fillRect(wx,wy,3.2,3.3);}
+        x.fillStyle=D?"rgba(22,40,60,0.30)":N?(r()<0.25?"rgba(255,206,130,0.30)":"rgba(2,3,8,0.5)"):"rgba(255,190,120,0.12)";x.fillRect(a+fw+2,wy,o.w-fw-4,2.6);}
+      if(D){const q=x.createLinearGradient(a,by,a+fw,by+fw*2.4);q.addColorStop(0,"rgba(255,255,255,0)");q.addColorStop(0.45,"rgba(255,255,255,0.26)");q.addColorStop(0.55,"rgba(255,255,255,0.04)");q.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=q;x.fillRect(a,by+top,fw,o.h-top);}
+}
+    n2.torri=tor.length;
+  }else if(tipo==="mare"){const m=hz-46,g=x.createLinearGradient(0,m,0,hz);g.addColorStop(0,D?"#9fc3da":N?"#0a1424":"#d98a62");g.addColorStop(1,D?"#3f7497":N?"#04080f":"#5b3550");x.fillStyle=g;x.fillRect(0,m,2048,46);
+    for(let i=0;i<130;i++){const q=r();F(D?"rgba(255,255,255,0.34)":N?"rgba(255,214,150,0.22)":"rgba(255,214,150,0.42)",r()*2048,m+2+q*38,5+q*16,1+(q>0.7?0.6:0));}
+    /* vele al largo */
+    if(!N)for(let i=0;i<7;i++){const a=80+i*290+r()*120,b=m+8+r()*8;P(D?"#ffffff":C("#ffffff"),[[a,b],[a,b-17],[a+9,b]]);P(D?"#dfe8ee":C("#dfe8ee"),[[a-1.5,b],[a-1.5,b-13],[a-7,b]]);F(C("#6a4b3a"),a-7,b,16,2);}
+    const TT=["#c8453a","#2f6ea5","#d99a2b","#3f8a5c","#8c97a0","#b8653a"],cas=(a,b,n,h)=>{for(let j=0;j<h;j++)for(let i=0;i<n;i++)if(j<h-1||r()<0.7){const c=TT[(r()*6)|0];F(L(c),a+i*13,b-(j+1)*6,12.4,5.6);F(D?"rgba(0,0,0,0.16)":"rgba(0,0,0,0.3)",a+i*13,b-(j+1)*6+4.4,12.4,1.2);}};
+    /* la nave portacontainer */
+    const nx=560+r()*80,nb=hz-14;P(V(nx,250,"#2f4f74","#1c3049"),[[nx,nb-20],[nx+250,nb-20],[nx+236,nb],[nx+12,nb]]);F(C("#a8392f"),nx+12,nb-3,226,4);cas(nx+18,nb-20,13,4);F(V(nx+198,28,"#f0f2f3","#b4bcc2"),nx+198,nb-58,28,38);for(let i=0;i<4;i++)F(buio,nx+201,nb-54+i*8,22,2.4);F(C("#c8453a"),nx+206,nb-68,9,10);
+    /* le gru di banchina: cavalletto, braccio sul mare, tiranti e carrello */
+    [[430,"#c4473b"],[830,"#2f6ea5"],[985,"#c4473b"],[1290,"#e0a63a"],[1445,"#2f6ea5"]].forEach(q=>{const a=q[0]+r()*24,c=L(q[1]),b=hz-4,h=104+r()*16,t=b-h;x.strokeStyle=c;x.lineWidth=4;x.beginPath();x.moveTo(a,b);x.lineTo(a+4,t);x.moveTo(a+40,b);x.lineTo(a+34,t);x.stroke();
+      x.lineWidth=2;x.beginPath();x.moveTo(a+1,b-30);x.lineTo(a+39,b-30);x.moveTo(a+1,b-30);x.lineTo(a+37,b-66);x.moveTo(a+39,b-30);x.lineTo(a+3,b-66);x.moveTo(a+3,b-66);x.lineTo(a+37,b-66);x.stroke();
+      F(c,a-88,t-3,156,5);x.lineWidth=2.4;x.beginPath();x.moveTo(a+6,t);x.lineTo(a+18,t-34);x.lineTo(a+32,t);x.stroke();x.lineWidth=1.2;x.beginPath();x.moveTo(a+18,t-34);x.lineTo(a-80,t-3);x.moveTo(a+18,t-34);x.lineTo(a-38,t-3);x.moveTo(a+18,t-34);x.lineTo(a+64,t-3);x.stroke();
+      F(L("#e8ecee"),a+44,t-15,20,12);const gx=a-26-r()*40;x.lineWidth=1;x.beginPath();x.moveTo(gx,t);x.lineTo(gx,t+34);x.moveTo(gx+10,t);x.lineTo(gx+10,t+34);x.stroke();F(L(TT[(r()*6)|0]),gx-2,t+34,14,6);if(!D){F("#ff5a4a",a+16.5,t-37,3.4,3.4);for(let i=0;i<5;i++)F("rgba(255,232,180,0.9)",a-74+i*34,t+2,3,2);}});
+    for(let i=0;i<11;i++)cas(380+i*112+r()*40,hz-2,3+((r()*4)|0),2+((r()*3)|0));
+    /* il faro sul molo */
+    const fx=1720+r()*120,ft=hz-104;F(C("#8d8a84"),fx-26,hz-14,62,14);for(let i=0;i<6;i++){const u=i/6,w=17-u*5;F(V(fx+u*2.5,w,i%2?"#c8453a":"#f4f4f1",i%2?"#8c2c24":"#b9bcbd"),fx+u*2.5,hz-14-(i+1)*13,w,13.4);}F(C("#3a4148"),fx-0.5,ft+9,18,3);F(D?"#ffeeb0":"#ffe08a",fx+4,ft,9,9);P(C("#8c2c24"),[[fx+1.5,ft],[fx+8.5,ft-9],[fx+15.5,ft]]);
+    if(!D){const q=x.createRadialGradient(fx+8,ft+4,1,fx+8,ft+4,42);q.addColorStop(0,"rgba(255,232,170,0.75)");q.addColorStop(1,"rgba(255,232,170,0)");x.fillStyle=q;x.fillRect(fx-36,ft-40,90,90);}
+    n2.gru=5;n2.nave=1;n2.faro=1;
+  }else if(tipo==="paese"){const mu=["#efe3cc","#e6cfa8","#dcb694","#f3efe6","#d9c3b0"],te=["#b5613f","#a5533a","#c07650"];
+    const alb=(a,h,b)=>{const c=["#4f7040","#5d8148","#45633a","#6f8f50"][(r()*4)|0];if(r()<0.2){/* cipresso */x.fillStyle=C("#3a5636");x.beginPath();x.ellipse(a,b-h*0.7,h*0.17,h*0.75,0,0,6.29);x.fill();return;}
+      F(C("#5a4636"),a-1.2,b-h*0.4,2.4,h*0.4);for(let i=0;i<4;i++){const e=(i-1.5)*h*0.2,s=h*(0.27+r()*0.08);x.fillStyle=C(c);x.beginPath();x.arc(a+e,b-h*0.6-(i%3)*h*0.09,s,0,6.29);x.fill();x.fillStyle=D?"rgba(226,238,170,0.20)":N?"rgba(120,140,170,0.05)":"rgba(255,170,110,0.16)";x.beginPath();x.arc(a+e-s*0.3,b-h*0.6-(i%3)*h*0.09-s*0.32,s*0.6,0,6.29);x.fill();}};
+    const casa=(a,b,w,h)=>{const c=mu[(r()*5)|0],t=te[(r()*3)|0],tt=h*0.34;F(V(a,w,c,"#a4907c"),a,b-h,w,h);P(V(a-3,w+6,t,"#7c4030"),[[a-3,b-h],[a+w*0.16,b-h-tt],[a+w*0.84,b-h-tt],[a+w+3,b-h]]);if(r()<0.5)F(C("#b89a84"),a+w*0.66,b-h-tt-4,4,7);
+      for(let wy=b-h+5;wy<b-8;wy+=10)for(let wx=a+4;wx<a+w-6;wx+=8.5){const k=r();x.fillStyle=D?"rgba(66,74,82,0.72)":k<0.55?"rgba(255,206,122,0.90)":"rgba(12,10,20,0.6)";x.fillRect(wx,wy,3.4,5);if(D&&k<0.6){F("rgba(74,104,84,0.8)",wx-1.3,wy,1.3,5);F("rgba(74,104,84,0.8)",wx+3.4,wy,1.3,5);}}};
+    for(let a=0;a<2048;a+=26+r()*34)alb(a,34+r()*26,hz-4);
+    const cx=420+r()*1200;let a=0;while(a<2040){const w=28+r()*26;if(r()<0.60&&Math.abs(a+w/2-cx)>86)casa(a,hz,Math.min(w,2044-a),24+r()*24);a+=w*(0.9+r()*0.6);}
+    /* la chiesa: facciata, tetto, campanile con l'orologio */
+    F(V(cx-52,74,"#efe3cc","#b09c84"),cx-52,hz-54,74,54);P(V(cx-57,84,"#b5613f","#7c4030"),[[cx-57,hz-54],[cx-15,hz-82],[cx+27,hz-54]]);x.fillStyle=buio;x.beginPath();x.arc(cx-15,hz-46,6,0,6.29);x.fill();arco(buio,cx-21,hz,12,24);
+    F(V(cx+30,24,"#e6d6bc","#a4907c"),cx+30,hz-122,24,122);arco(buio,cx+35,hz-98,5.5,16);arco(buio,cx+43.5,hz-98,5.5,16);F(C("#f6efe0"),cx+28,hz-95,28,2.4);F(C("#f6efe0"),cx+28,hz-124,28,3);x.fillStyle=N?"#ffe9b8":C("#fbf8f0");x.beginPath();x.arc(cx+42,hz-80,6,0,6.29);x.fill();x.strokeStyle=C("#3a3230");x.lineWidth=1.2;x.beginPath();x.moveTo(cx+42,hz-80);x.lineTo(cx+42,hz-84.5);x.moveTo(cx+42,hz-80);x.lineTo(cx+45,hz-79);x.stroke();P(V(cx+29,26,"#b5613f","#7c4030"),[[cx+28,hz-124],[cx+42,hz-156],[cx+56,hz-124]]);
+    faro(cx+30,hz-122,24,122,0.36);faro(cx-52,hz-54,74,54,0.30);
+    for(let q=0;q<2048;q+=20+r()*46)alb(q,15+r()*13,hz+2);
+    n2.chiesa=1;
+  }
+  return n2;}
 /* [giro 1673 PO-1900] CIELO E RIFLETTORI. Il cielo di giorno era una tinta unita, quello di notte un nero con puntini tutti uguali; negli stadi con le
    luci sul tetto le testate erano scatole bianche appese nel cielo degli angoli, dove il tetto non c'e'; l'alone era un disco grigio. Il cielo si
    dipinge una volta sola nella tela del fondale (nessun costo per fotogramma). Generatore suo: il profilo della citta' resta quello di prima.
