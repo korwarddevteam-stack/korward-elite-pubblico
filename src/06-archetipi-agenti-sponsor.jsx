@@ -660,10 +660,48 @@ function ritornoAg(p){
   if(cuore&&_p.club&&_p.club.id===cuore.id)return null;
   if(cuore)return{tipo:"cuore",club:cuore,testo:`Hai ${_p.age} anni. Se un giorno vuoi chiudere ${artClub1426(cuore.n,"a")}, la squadra che tifavi da bambino, è il momento di parlarne.`};
   return{tipo:"scegli",club:null,testo:`Hai ${_p.age} anni. C'è una squadra a cui sei legato da bambino? Se vuoi tornare a casa, dimmi quale.`};}
+/* [giro 2383 · PO-2610] «FAMMI GIOCARE DI PIU'». Chi e' riserva (o fuori rosa) chiede al procuratore un prestito in un club dove sarebbe
+   titolare. Il prestito per giocare esisteva solo come opportunita' che arriva a caso (wi_prestito_inverno, cm_lotta_prestito_giocare).
+   Nessun mercato nuovo: l'offerta nasce da generateTransferOffer (tipo prestito, minuti da titolare, stipendio e bonus del giro 351), una
+   per finestra (windowOfferUsed); a mercato chiuso resta la pista di sempre (`pistaAgente.tipo`="prestito"). «Titolare» non e' una parola:
+   si chiede a calcCoachDecision, la regola che sceglie davvero la formazione, quante gare di una stagione partiresti dall'inizio in quel
+   club col ruolo che l'offerta ti da' (fiducia 74, giro 94). Il cartellino non conta: e' un prestito. Chi e' in rotazione o titolare non
+   va in prestito (regola del giro 351). Rosso window.__CPM_NO_G2383: niente tasto e niente prestito mirato. */
+function _no2383(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2383;}catch(_e){return false;}}
+function ruoloGioca2383(p){const r=(p&&p.squadRole)||"rotazione";return(r==="riserva"||r==="primavera")?"riserva":r==="rotazione"?"rotazione":"titolare";}
+function quotaTitolare2383(p,club){
+  const q={...p,club,coachTrust:74,squadRole:"titolare",matchHistory:[],calendar:[],form:70,fatigue:25};let n=0;
+  for(let w=1;w<=38;w++)if(calcCoachDecision({...q,week:w},5,()=>0.5).status==="starter")n++;
+  return n/38;}
+function valutaPrestitoAg2383(p,clubId){
+  const _p=p||{},v=valutaClubAgente(_p,clubId);if(!v.club||v.esito==="no"||v.esito==="gia")return v;
+  const club=v.club,out={club,esito:"no",testo:"",ovrServe:null},ruolo=ruoloGioca2383(_p);
+  if(_p.contractExpired){out.testo="Sei svincolato: un prestito non si può fare, ci serve un contratto vero.";return out;}
+  if(ruolo==="titolare"){out.testo="Qui giochi già titolare: un prestito ti farebbe fare un passo indietro.";return out;}
+  if(ruolo==="rotazione"){out.testo="Qui giochi già a rotazione, e un club non presta chi gli serve. Il posto te lo prendi in campo, oppure chiediamo la cessione.";return out;}
+  if(_p.injured||(_p.injury&&(_p.injury.weeksRemaining|0)>0)){out.testo="Prima torna in campo: nessuno prende in prestito un giocatore infortunato.";return out;}
+  if(_scadeAg(_p)){out.testo="Il tuo contratto è in scadenza: per un prestito il club vuole prima il rinnovo. Sistemiamo quello e poi si parte.";return out;}
+  if((+club.p||60)>((_p.club&&+_p.club.p)||60)-3||quotaTitolare2383(_p,club)<0.6){out.esito="nonora";
+    out.testo=`${cap1426(artClub1426(club.n,"in"))} oggi non ti posso garantire il posto: rischieresti un'altra panchina.`;return out;}
+  out.esito="si";const quando=prossimaFinestraAg(_p);out.ora=quando==="adesso";
+  out.quota=quotaTitolare2383(_p,club);
+  out.testo=`${cap1426(artClub1426(club.n,"in"))} parti titolare. Vai in prestito fino a fine stagione, poi torni ${artClub1426((_p.club&&_p.club.n)||"nel tuo club","a")}.`
+    +(out.ora?" Il mercato è aperto: li chiamo adesso.":` Li chiamo ${quando}.`);
+  return out;}
+/* i club piu' forti dove partiresti titolare, prima quelli del tuo Paese; lo sparpaglio cambia di stagione, non a ogni apertura */
+function propostePrestitoAg2383(p,max){
+  if(_no2383()||typeof CLUBS==="undefined"||ruoloGioca2383(p)!=="riserva")return[];
+  const cur=(p&&p.club)||{},ov=(p&&p.leagueOverrides)||{},S=(p&&p.season)||1;
+  return CLUBS.filter(c=>c&&!c.isU18&&c.lg&&c.id!==cur.id&&(+c.p||60)>=35&&(+c.p||60)<=(+cur.p||60)-3)
+    .map(c=>({club:c,lg:ov[c.id]||c.lg,ord:(+c.p||60)+(c.nat===cur.nat?14:0)+Math.abs(hashStr("prest2383|"+((p&&p.name)||"")+"|"+S+"|"+c.id))%7}))
+    .sort((a,b)=>b.ord-a.ord||a.club.n.localeCompare(b.club.n)).slice(0,40)
+    .map(x=>({...x,v:valutaPrestitoAg2383(p,x.club.id)})).filter(x=>x.v.esito==="si").slice(0,max||3)
+    .map(x=>({club:x.club,lg:x.lg,esito:"si",testo:x.v.testo,quota:x.v.quota}));}
 /* il contatto: l'offerta vera, dal generatore di sempre, sul club della pista (null se oggi non si puo') */
 function contattoClubAgente(p,clubId){
-  if(_noCuore())return null;const v=valutaClubAgente(p,clubId);if(v.esito!=="si")return null;
-  const o=generateTransferOffer(p,{mode:"club",clubId,forza:true});
+  if(_noCuore())return null;const _pr2383=!!(p&&p.pistaAgente&&p.pistaAgente.tipo==="prestito")&&!_no2383();
+  const v=_pr2383?valutaPrestitoAg2383(p,clubId):valutaClubAgente(p,clubId);if(v.esito!=="si")return null;
+  const o=generateTransferOffer(p,{mode:"club",clubId,forza:true,...(_pr2383?{prestito2383:true}:{})});
   return(o&&o.club&&o.club.id===clubId)?{...o,pista:(p.pistaAgente&&p.pistaAgente.tipo)||"cuore"}:null;}
 /* [giro 2278 · PO-2505, Antonio 25/12 «L'agente chiede se vuoi giocare nella squadra del cuore, o viceversa l'eroe può chiederlo»]
    LA DOMANDA DELL'AGENTE. Il lato dell'eroe c'era (tasto nel tab Agente), quello dell'agente no. Non e' una finestra in piu': quando il
@@ -705,7 +743,8 @@ function cuoreRisposta2278(p,{r,cuore,pista}={}){
   return out;}
 if(typeof window!=='undefined'){window.cuoreAgente2278=cuoreAgente2278;window.cuoreRisposta2278=cuoreRisposta2278;window.valutaClubAgente=valutaClubAgente;window.legheEsteroAg=legheEsteroAg;window.proposteEsteroAg=proposteEsteroAg;
   window.contattoClubAgente=contattoClubAgente;window.cassaClubAg=cassaClubAg;window.mercatoApertoAg=mercatoApertoAg;
-  window.zonaEuropaAg=zonaEuropaAg;window.proposteEuropaAg=proposteEuropaAg;window.ritornoAg=ritornoAg;}
+  window.zonaEuropaAg=zonaEuropaAg;window.proposteEuropaAg=proposteEuropaAg;window.ritornoAg=ritornoAg;
+  window.valutaPrestitoAg2383=valutaPrestitoAg2383;window.propostePrestitoAg2383=propostePrestitoAg2383;window.quotaTitolare2383=quotaTitolare2383;}
 
 /* [7.378.0 Procuratore R5 §6 «il procuratore NON deve aspettare che il giocatore lo interroghi» +
    §8 «ponte narrativo verso il mercato, con progressione»] L'INIZIATIVA.
@@ -1165,6 +1204,7 @@ function generateTransferOffer(player,pref){
   const _rNow351=_rv351[player.squadRole]!=null?_rv351[player.squadRole]:2;
   const _dp351=club.p-currentP,_verso351=_dp351>=5?"su":_dp351<=-5?"giu":"pari";
   if(_g351&&_verso351==="giu"&&_rNow351>=2)type="trasferimento definitivo";
+  const _pr2383=!!(pref&&pref.prestito2383)&&!_no2383()&&!_noLoan28&&_rNow351<2;if(_pr2383)type="prestito";/* [giro 2383] il prestito per giocare chiesto al procuratore: secco, da titolare */
   const isPrestito=type.includes("prest");
   const isLoanOpt=type==="prestito con opzione";
   const isLoanObl=type==="prestito con obbligo";
@@ -1176,7 +1216,7 @@ function generateTransferOffer(player,pref){
   const duration=isPrestito?1:durata438(player,rng(2,4));/* [PO-438] dai 32 anni al massimo 2, dai 34 uno */
   let minutaggio=isPrestito?rng(30,70):rng(50,90),moralBonus=rng(5,20),growthBonus=rng(5,15);
   if(_g351){/* [giro 351] vedi sopra */
-    const _fl=_verso351==="su"?30:_verso351==="pari"?(_rNow351>=2?70:45):(_rNow351>=3?75:_rNow351===2?70:45);
+    const _fl=_verso351==="su"?30:_verso351==="pari"?(_rNow351>=2?70:45):(_rNow351>=3?75:_rNow351===2?70:_pr2383?72:45);
     if(minutaggio<_fl)minutaggio=rng(_fl,Math.max(_fl,90));
     const _rNew=minutaggio>=70?3:minutaggio>=45?2:1;
     const _curW=Math.max(1,(player.contract&&player.contract.wage)||_ovrToWageWeekly133(pOvr,currentP));
