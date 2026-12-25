@@ -36,8 +36,8 @@ async function scena(c, rosso) {
         S.updateMatrixWorld(true); let os = null; (av.visualRoot || av.root).traverseVisible(o => { if (!os && o.isSkinnedMesh) os = o.skeleton.bones; }); if (!os) return;
         const P = re => { const e = os.find(x => re.test(x.name)).matrixWorld.elements; return [e[12], e[13], e[14]]; };
         const p = [B.x - 50, B.worldY || 0, (B.y - 50) * 0.68], pv = P(/^pelvis$|Hips$/), d = q => Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]);
-        if (pv[0] < 30 || p[0] < pv[0] - 0.7) return;
-        M.c = { palla: p.map(v => +v.toFixed(2)), bacino: pv.map(v => +v.toFixed(2)), mano: +Math.min(d(P(/^hand_l$|LeftHand$/)), d(P(/^hand_r$|RightHand$/))).toFixed(2), g: av._gName || '', clip: av._gAct ? av._gAct.getClip().name : '' };
+        if (pv[0] < 30) return; const gira = M.u && M.u.palla[0] > pv[0] - 1.6 && p[0] < M.u.palla[0] - 0.01; if (gira) { M.c = M.u; return; } /* respinto un po' prima del piano: vale il fotogramma del contatto */
+        const dato = { palla: p.map(v => +v.toFixed(2)), bacino: pv.map(v => +v.toFixed(2)), mano: +Math.min(d(P(/^hand_l$|LeftHand$/)), d(P(/^hand_r$|RightHand$/))).toFixed(2), g: av._gName || '', clip: av._gAct ? av._gAct.getClip().name : '' }; M.u = dato; if (p[0] >= pv[0] - 0.7) M.c = dato;
       } };
     }, c);
     const t0 = Date.now(); let m = null;

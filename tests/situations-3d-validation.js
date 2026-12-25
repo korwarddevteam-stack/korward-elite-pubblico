@@ -72,14 +72,14 @@ const rzIdx=findLine(/const _rz=\(Math\.random\(\)-\.5\)/);
 // includi tutti i rami: penalty, shot, header, cross E freekick (l'ultimo del blocco)
 // [7.196.0 S3] il blocco non finisce piu' col ramo freekick: a valle dei literal per-variante c'e' la
 // normalizzazione della DURATA sulla distanza, che fa parte della traiettoria e va valutata anche qui.
-let arcEnd=-1;for(let i=rzIdx;i<rzIdx+220;i++){if(/ARC_BLOCK_END/.test(L[i])){
+let arcEnd=-1;for(let i=rzIdx;i<rzIdx+400;i++){if(/ARC_BLOCK_END/.test(L[i])){
   // dal marcatore si avanza fino alla graffa che CHIUDE il blocco di normalizzazione (riga di sola parentesi)
   // [7.554.0] la graffa che chiude il blocco puo' essere INCOLLATA a un commento: dal 7.512.0 la riga e'
   //   `...guardia dell'else-chain. */}` e il vecchio schema (riga di SOLA parentesi) non la vedeva piu'.
   //   L'estrattore moriva col FATAL e il check a valle ereditava il JSON del giro precedente — sei giorni
   //   di verde falso in locale contro il rosso vero in CI. Ora si accetta anche la graffa a fine riga.
   for(let j=i;j<i+24;j++){if(/^\s*\}\s*$/.test(L[j])||/\*\/\}\s*$/.test(L[j])){arcEnd=j;break;}}
-  break;}}// finestra 220: il blocco-arco cresce a ogni rifinitura delle traiettorie (F4/F5/F6, 7.213-7.216) — se e troppo stretta l'estrazione fallisce e la suite muore con un FATAL invece di validare
+  break;}}// finestra 400 (era 220, superata dal giro 2035): il blocco-arco cresce a ogni rifinitura delle traiettorie (F4/F5/F6, 7.213-7.216) — se e troppo stretta l'estrazione fallisce e la suite muore con un FATAL invece di validare
 if(arcEnd<0){console.error('FATAL: ramo freekick dell\'arco non trovato — il blocco potrebbe essere cambiato');process.exit(1);}
 const arcBlock=L.slice(rzIdx,arcEnd+1).join('\n');
 /* [7.554.0] IL VOCABOLARIO DEI GESTI ENTRA NEL MODELLO. Dal 7.534 il blocco-arco chiede a `gestoDi(fam,var)`
