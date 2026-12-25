@@ -1553,7 +1553,7 @@ function buildFolla129(scene,planes,o){
   const COLW=0.56,ROWL=0.80;/* passo minimo: un piano stretto (angoli, fascia sommitale) prende un posto ogni k */
   const hx=h=>{const n=parseInt(String(h||"#808080").slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];};
   const un=(rgb,dk)=>rgb.map(t=>Math.max(0,Math.min(255,Math.round(t/Math.max(0.4,dk||1)*0.94))));
-  const per={};const L=[];const corr1735=[];
+  const per={};const L=[];const vuoti2402={};const corr1735=[];
   const _up=new THREE.Vector3(),_v=new THREE.Vector3();
   const _E860=(o&&o.escludi860&&o.escludi860.g)?o.escludi860:null,_e860=new THREE.Vector3();let _n860=0;if(_E860)_E860.g.updateMatrixWorld(true);/* [giro 860 · PO-1087] posti liberi attorno al padre del figlio d'arte (palco VIP) */
   for(const P of planes){
@@ -1568,7 +1568,7 @@ function buildFolla129(scene,planes,o){
       if(st.ri<r0||st.ri>=r0+rowsIn||((st.ri-r0)%kR)||(st.col%kC))continue;
       if(st.aisle&&ob.key==='curvaNord'&&!oggi){const cy=st.by+st.rH*0.80,tt=((1-cy/ob.H)-v0)/(v1-v0);if(tt>=0&&tt<=1){_v.set(((st.bx+st.cW/2)/ob.W-0.5)*P.W,(tt-0.5)*P.L,0).applyMatrix4(wm);corr1735.push({x:_v.x,y:_v.y,z:_v.z,yaw,ri:st.ri,col:st.col});}}/* [giro 1735] le scale della curva ospite: ci stanno gli steward */
       if(st.aisle)continue;/* i corridoi non sono posti: non entrano nel conteggio */
-      sec.slots++;if(st.empty)continue;
+      sec.slots++;if(st.empty){if(_g1732()&&o.sciarpate&&/^curva/.test(ob.key||'')&&!(typeof window!=='undefined'&&window.__CPM_NO_G2402)){const cy=st.by+st.rH*0.80,tt=((1-cy/ob.H)-v0)/(v1-v0);if(tt>=0&&tt<=1){_v.set(((st.bx+st.cW/2)/ob.W-0.5)*P.W,(tt-0.5)*P.L,0).applyMatrix4(wm);(vuoti2402[ob.key]=vuoti2402[ob.key]||[]).push(_v.x,_v.y,_v.z,yaw);}}continue;}/* [giro 2402] i posti liberi delle curve: il cartoncino c'e' anche li' */
       const cy=st.by+st.rH*0.80,tt=((1-cy/ob.H)-v0)/(v1-v0);if(tt<0||tt>1)continue;
       sec.occ++;
       _v.set((st.x/ob.W-0.5)*P.W,(tt-0.5)*P.L,0).applyMatrix4(wm);
@@ -1827,7 +1827,7 @@ function buildFolla129(scene,planes,o){
     const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}));m.name='rete1735';m.raycast=()=>{};scene.add(m);}
   info.ospiti1735={steward:nSt1735,vuoti:nVuoti1735,scale:nScale1735,reti:rete1735.length};
   /* [giro 1732] i posti occupati delle curve [x,y,z,yaw]: li usano i cartoncini della coreografia */
-  const posti={};if((_g1732()||_g1733())&&o.sciarpate)for(const k of ['curvaSud','curvaNord','lati']){const A=L.filter(e=>(k==='lati'?!/^curva/.test(e.ob.key):e.ob.key===k)&&!e.st.vip);const F=new Float32Array(A.length*4);A.forEach((e,i)=>F.set([e.x,e.y,e.z,e.yaw],i*4));posti[k]=F;}
+  const posti={};if((_g1732()||_g1733())&&o.sciarpate)for(const k of ['curvaSud','curvaNord','lati']){const A=L.filter(e=>(k==='lati'?!/^curva/.test(e.ob.key):e.ob.key===k)&&!e.st.vip);const F=new Float32Array(A.length*4);A.forEach((e,i)=>F.set([e.x,e.y,e.z,e.yaw],i*4));posti[k]=F;}for(const k in vuoti2402)posti[k+'V']=new Float32Array(vuoti2402[k]);
   const res={mesh:im,U,info,sciarpate,posti,mat:cur.im.material||cur.mat};/* mat: il materiale da tingere (la serata lo scurisce, K_FOLLA225) */
   /* [giro 499] DECLASSAMENTO: i corpi 3D lasciano il posto alle sagome sugli STESSI posti, con le STESSE uniform (chi tiene U non se ne
      accorge) e lo stesso fattore di colore; la mesh 3D si smonta subito (geometria e materiale). Una volta sola. */
