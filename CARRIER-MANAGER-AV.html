@@ -24017,7 +24017,10 @@ function cgCorporatura(visual,appearance){const build=appearance||{};const girth
 const _cgCapTex142=new Map(),_cgCapMat142=new Map();
 function cgCapelli142(visual,appearance){try{if(!visual||typeof THREE==='undefined')return null;const variant=cgVarianteCapelli(appearance&&appearance.hair);
   const applica=(tex)=>{visual.traverse(m=>{if(!m.isMesh||!m.material)return;const src=Array.isArray(m.material)?m.material:[m.material];
-    const nx=src.map(b=>{if(!b||b.name!=='Material.002')return b;const k=b.uuid+'|'+variant;let mt=_cgCapMat142.get(k);if(!mt){mt=b.clone();mt.name='KorwardNativeHair_'+variant;mt.map=tex;mt.color.set(0xffffff);mt.needsUpdate=true;_cgCapMat142.set(k,mt);}return mt;});
+    /* [giro 2622 · PO-2849] IL VISO DELLA FIGURINA NON SI TOCCA PIU'. La mappa dei capelli del pacchetto arriva da un file: se intanto la testa del ritratto
+       era gia' indossata (volti cotti prima della scena), qui le si rimetteva la trama vecchia sulla forma nuova e il viso usciva a pezzi. Rosso __CPM_NO_G2622. */
+    const suo2622=b=>typeof TESTE470!=='undefined'&&!!TESTE470.fatti&&TESTE470.fatti.has(b)&&!(typeof window!=='undefined'&&window.__CPM_NO_G2622);
+    const nx=src.map(b=>{if(!b||b.name!=='Material.002'||suo2622(b))return b;const k=b.uuid+'|'+variant;let mt=_cgCapMat142.get(k);if(!mt){mt=b.clone();mt.name='KorwardNativeHair_'+variant;mt.map=tex;mt.color.set(0xffffff);mt.needsUpdate=true;_cgCapMat142.set(k,mt);}return mt;});
     m.material=Array.isArray(m.material)?nx:nx[0];});visual.userData.cpmNativeHair={variant,applied:1};};
   let t=_cgCapTex142.get(variant);if(t&&t._ok142){applica(t);return variant;}
   /* [giro 1029 · PO-1219 «scene 3D di qualita', badando a prestazioni e memoria»] UNA MAPPA DEI CAPELLI PER COLORE. MISURATO
@@ -67622,6 +67625,8 @@ function transenne2534(parent,L,opz){const c=document.createElement('canvas');c.
   x.lineWidth=9;for(const k of [44,212]){x.beginPath();x.moveTo(k,100);x.lineTo(k,124);x.stroke();}
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;const g=new THREE.PlaneGeometry(2.36,1.12);g.translate(0,0.56,0);
   const m=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({map:t,alphaTest:0.4,side:THREE.DoubleSide,color:(opz&&opz.color)||0xffffff}),L.length),o=new THREE.Object3D();L.forEach((e,i)=>{o.position.set(e[0],e[3]||0,e[1]);o.rotation.set(0,e[2],0);o.updateMatrix();m.setMatrixAt(i,o.matrix);});m.frustumCulled=false;m.name='transenne2534';parent.add(m);return m;}
+function _g2621(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2621);}catch(_e){return true;}}
+function abito2621(i,casa){return i%2?{stile:'giubbotto',shirt:'#6b4a35',camicia:'#e8e2d2',pantaloni:'#24303f',scarpe:'#d9d6cf'}:{stile:'maglione',shirt:'#2f4560',c2:'#e9e4d6',pantaloni:'#4a4238',scarpe:'#2a2622'};}
 function abitoTifoso1902(i,casa,due){const A=[{stile:'felpa',shirt:casa,camicia:due,pantaloni:'#2c3a55',scarpe:'#e4e4e2'},{stile:'giubbotto',shirt:'#23304a',camicia:'#e6e3da',pantaloni:'#3a3f49',scarpe:'#2a2622'},{stile:'maglione',shirt:'#e2dccd',c2:casa,pantaloni:'#33415c',scarpe:'#5a4030'},
     {stile:'giubbotto',shirt:'#5b4632',camicia:casa,pantaloni:'#2b3140',scarpe:'#26221e'},{stile:'felpa',shirt:'#6b7280',c2:casa,banda:true,camicia:'#f2f2f2',pantaloni:'#1f2937',scarpe:'#dcdcda'},{stile:'giubbotto',shirt:'#39503f',camicia:'#d9d9d6',pantaloni:'#46423c',scarpe:'#3a2d22'}];return A[((i%6)+6)%6];}
 /* i presentatori del gala': lui in maglione chiaro e scarpe marroni, lei in abito di lana e stivali di cuoio. Si ridipinge la loro trama:
@@ -67884,6 +67889,10 @@ const _g414=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G414);
    quelli bianchi). Ora sotto l'orlo del calzettone (la stessa quota di _calza1745, src/12) la tinta non arriva. Nessuna trama e nessun programma in piu':
    la quota si legge dalla posizione del vertice che la gamba porta gia' per lo scarpino. Rosso window.__CPM_NO_G2453. */
 const _g2453=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2453);
+/* [giro 2618 · PO-2845, Antonio 24/12 «migliora tutti i dettagli 3D»] GINOCCHIA DEL COLORE DELLE BRACCIA. La trama delle gambe del pacchetto ha chiazze scure e
+   rosse sotto la rotula e di fianco (dal 10 al 90 per cento dei punti: rosso da 156 a 207): viste da vicino sembravano lividi. Lo scarto dalla pelle media si riduce
+   di due terzi, come le mani del giro 1876; la forma del ginocchio resta (la fa la luce). Nessuna trama e nessun programma in piu'. Rosso window.__CPM_NO_G2618. */
+const _g2618=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2618);
 const _CALZA2453='{vec3 c53=vC1790;float t53=atan(abs(c53.x)-0.13,c53.z+0.087-(c53.y-0.12)*0.125);diffuseColor.rgb=mix(o2453,diffuseColor.rgb,smoothstep(0.0522,0.0538,c53.y-(0.42806-0.02179*cos(t53)+0.01094*sin(t53)+0.00099*cos(2.0*t53)+0.00124*sin(2.0*t53))));}';
 function _pelle225(av,hex,lineare0,resa,uscitaLin,esp,k433){try{if(!av||!hex||typeof THREE==='undefined')return 0;const T=THREE,n=parseInt(hex,16),tg=[(n>>16)&255,(n>>8)&255,n&255],auto240=lineare0==='auto';
   const fL=(v=>{v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4);}),fS=(v=>v/255);let fatti=0;if(!_UNO240)_UNO240=new T.Vector3(1,1,1);
@@ -67910,11 +67919,11 @@ function _pelle225(av,hex,lineare0,resa,uscitaLin,esp,k433){try{if(!av||!hex||ty
       const sc1790=typeof _iniettaScarpa1790==='function'&&/^HyperLeg/.test(nome)&&b.userData&&b.userData.scarpa1790||null,cz2453=!!sc1790&&_g2453();/* [giro 1790] lo scarpino colorato resta anche con la tinta della pelle */
       /* [giro 1876 · PO-2103] MANI E AVAMBRACCI DELLO STESSO COLORE. La trama delle braccia del pacchetto dipinge le mani piu' scure e rosse dell'avambraccio
          (mediane 181,117,96 contro 212,152,122): in primo piano sembravano guanti. Lo scarto dalla pelle media si riduce del 60%, le pieghe restano. Rosso __CPM_NO_G1876. */
-      const br1876=nome==='Material.001'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1876)?new T.Vector3(f(bs[0]),f(bs[1]),f(bs[2])):null;
+      const gi2618=/^HyperLeg/.test(nome)&&_g2618(),br1876=(gi2618||nome==='Material.001'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1876))?new T.Vector3(f(bs[0]),f(bs[1]),f(bs[2])):null;
       c.onBeforeCompile=sh=>{if(sc1790)_iniettaScarpa1790(sh,sc1790,lineare);sh.uniforms.uPelle225={value:u};sh.uniforms.uResa240={value:viva?resa:_UNO240};if(ab573)sh.uniforms.uAbito573={value:ab573};if(masc)sh.uniforms.uMasc240=masc;if(br1876)sh.uniforms.uBase1876={value:br1876};if(sc433)sh.uniforms.uScura433={value:sco433?new T.Vector3(SCURA433[0],SCURA433[1],SCURA433[2]):new T.Vector3(1,1,1)};sh.fragmentShader='uniform vec3 uPelle225;\nuniform vec3 uResa240;\n'+(br1876?'uniform vec3 uBase1876;\n':'')+(ab573?'uniform sampler2D uAbito573;\n':'')+(masc?'uniform sampler2D uMasc240;\n':'')+(sc433?'uniform vec3 uScura433;\n':'')+(oc1796?OCCHI1796:'')+sh.fragmentShader.replace('#include <map_fragment>',
-        '#include <map_fragment>\n{'+(cz2453?'vec3 o2453=diffuseColor.rgb;':'')+(ab573?'vec3 o573=diffuseColor.rgb;':'')+'float mx225=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)),mn225=min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b));float k225=smoothstep('+s0+','+s1+',(mx225-mn225)/max(mx225,0.0001))*step(diffuseColor.b,diffuseColor.r);'+(masc?'float m240=texture2D(uMasc240,vUv).r;'+(dec&&g414?'':'k225*=m240;'):'')+(dec?'vec3 c240=pow(max(diffuseColor.rgb,vec3(0.0)),vec3(2.2))'+(sc433?'*uScura433':'')+';':'')+(br1876?'diffuseColor.rgb*=mix(vec3(1.0),clamp(pow(uBase1876/max(diffuseColor.rgb,vec3(0.02)),vec3(0.6)),0.6,1.7),k225);':'')+(sc433?'diffuseColor.rgb*=mix(uScura433,uPelle225*uResa240,k225);':'diffuseColor.rgb*=mix(vec3(1.0),uPelle225*uResa240,k225);')+(dec?'diffuseColor.rgb=mix(c240,diffuseColor.rgb,m240'+(oc1796?'*(1.0-max(1.0-k225,1.0-smoothstep(0.42,0.62,mx225))*max(oc1796(vUv,vec2(0.7725,0.6079),vec2(-0.22,0.976)),oc1796(vUv,vec2(0.6079,0.7422),vec2(0.797,-0.604))))':'')+');':'')+(ab573?'diffuseColor.rgb=mix(diffuseColor.rgb,o573,texture2D(uAbito573,vUv).r);':'')+(cz2453?_CALZA2453:'')+'}');};
+        '#include <map_fragment>\n{'+(cz2453?'vec3 o2453=diffuseColor.rgb;':'')+(ab573?'vec3 o573=diffuseColor.rgb;':'')+'float mx225=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)),mn225=min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b));float k225=smoothstep('+s0+','+s1+',(mx225-mn225)/max(mx225,0.0001))*step(diffuseColor.b,diffuseColor.r);'+(masc?'float m240=texture2D(uMasc240,vUv).r;'+(dec&&g414?'':'k225*=m240;'):'')+(dec?'vec3 c240=pow(max(diffuseColor.rgb,vec3(0.0)),vec3(2.2))'+(sc433?'*uScura433':'')+';':'')+(br1876?'diffuseColor.rgb*=mix(vec3(1.0),clamp(pow(uBase1876/max(diffuseColor.rgb,vec3(0.02)),vec3('+(gi2618?'0.65':'0.6')+')),0.6,'+(gi2618?'2.4':'1.7')+'),k225);':'')+(sc433?'diffuseColor.rgb*=mix(uScura433,uPelle225*uResa240,k225);':'diffuseColor.rgb*=mix(vec3(1.0),uPelle225*uResa240,k225);')+(dec?'diffuseColor.rgb=mix(c240,diffuseColor.rgb,m240'+(oc1796?'*(1.0-max(1.0-k225,1.0-smoothstep(0.42,0.62,mx225))*max(oc1796(vUv,vec2(0.7725,0.6079),vec2(-0.22,0.976)),oc1796(vUv,vec2(0.6079,0.7422),vec2(0.797,-0.604))))':'')+');':'')+(ab573?'diffuseColor.rgb=mix(diffuseColor.rgb,o573,texture2D(uAbito573,vUv).r);':'')+(cz2453?_CALZA2453:'')+'}');};
       const ba2050=!!ab573&&/^HyperLeg/.test(b.name||'')&&typeof _bacino2050==='function'&&_g2050();if(ba2050)_bacino2050(c,'smoothstep(0.66,0.76,vY2050)');/* [giro 2050] i pantaloni all'inguine: stessa forma liscia dei calzoncini */
-      c.customProgramCacheKey=()=>(ba2050?'b2050':'')+'pelle225'+(lineare?'L':'S')+(masc?'M':'')+(ab573?'A':'')+(dec?'D':'')+(dec&&g414?'G':'')+(oc1796?'O':'')+(sc433?'S':'')+(sc1790?'B':'')+(cz2453?'Z':'')+(br1876?'C':'');if(sc1790)c.extensions=Object.assign({},c.extensions,{derivatives:true});c.userData.auto240=auto240;c.needsUpdate=true;fatti++;return c;});
+      c.customProgramCacheKey=()=>(ba2050?'b2050':'')+'pelle225'+(lineare?'L':'S')+(masc?'M':'')+(ab573?'A':'')+(dec?'D':'')+(dec&&g414?'G':'')+(oc1796?'O':'')+(sc433?'S':'')+(sc1790?'B':'')+(cz2453?'Z':'')+(gi2618?'E':br1876?'C':'');if(sc1790)c.extensions=Object.assign({},c.extensions,{derivatives:true});c.userData.auto240=auto240;c.needsUpdate=true;fatti++;return c;});
     m.material=Array.isArray(m.material)?nx:nx[0];});
   av.userData.pelle225=hex;return fatti;}catch(_e){return 0;}}
 /*TESTE467-INIZIO*/
@@ -69411,11 +69420,16 @@ const D532={'ritiro-day':_g556d()?[0.732,0.767,0.656]:[0.77,0.731,0.739],/* [gir
    sulla sola PELLE della testa cotta (come D532 per le altre scene): D x (RESA compagno / RESA del ruolo) x fL(bersaglio)^E, una regola per
    tutti i ruoli (l'eroe misurato cade sulla regola dei compagni entro il 5%). Corpo, collo, capelli, testa provvisoria e le altre scene non
    cambiano. Rosso __CPM_NO_G861 (e col rosso 858, che riporta la scena del giro 854). */
-const SPOG861={e:[-0.20,-0.12,-0.16],D:[0.686,0.442,0.446]};
+/* [giro 2619 · PO-2846 «migliora tutti i dettagli 3D»] NELLO SPOGLIATOIO IL MISTER HA LA PELLE DELLA SUA FIGURINA. Tarata sul primo piano della bocca
+   (in ombra sotto le plafoniere), la regola lasciava a schermo fronte e guance pallide, mani quasi bianche e capelli grigi celesti (distanza dal ritratto,
+   mediana di 4 mister: 9,1 -> 5,1). Ora il viso del mister ha il suo peso (SPOG861.r), e con lui mani, capelli e barba; nella festa le sole mani,
+   piu' chiare del viso. Rosso __CPM_NO_G2619, guardiano viso-spogliatoio-2619. */
+const _g2619=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2619);
+const SPOG861={e:[-0.20,-0.12,-0.16],D:[0.686,0.442,0.446],r:_g2619()?{mister:[0.74,0.65,0.59]}:null};
 const _g861=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G861||window.__CPM_NO_G858));
 function _spog861(ruolo,pg){try{const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_SPOG861)||null,S=t||SPOG861;if(!pg)return [1,1,1];
   const rc=resa240('spogliatoio',null,'compagno'),rr=resa240('spogliatoio',null,ruolo||'compagno');
-  return [0,1,2].map(k=>S.D[k]*(rc[k]/Math.max(1e-3,rr[k]))*Math.pow(Math.max(1e-3,_lin470(pg[k])),S.e[k]));}catch(_e){return [1,1,1];}}
+  const q=(S.r&&S.r[ruolo])||[1,1,1];return [0,1,2].map(k=>q[k]*S.D[k]*(rc[k]/Math.max(1e-3,rr[k]))*Math.pow(Math.max(1e-3,_lin470(pg[k])),S.e[k]));}catch(_e){return [1,1,1];}}
 /* [giro 1081 · PO-1311] IL VISO DEL MISTER NELL'UFFICIO. Antonio 17/12: «La qualita' del viso del mister e' molto bassa, sembra ustionato»
    (Mister Conti, volto 587). L'ufficio non aveva compensazione (D532 assente = 1,1,1): misurati i 12 volti del mister (COACH_NAMES) col metro di
    pelle-240 (resa contro ritratto sugli stessi pixel, misura-1043/_p1311d): TUTTI troppo rossi rispetto a verde e blu, di piu' sui visi scuri
@@ -69425,7 +69439,11 @@ function _spog861(ruolo,pg){try{const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TE
    pixel di PELLE al bordo della calotta (cov8 sfumato). Ora pesa solo sui pixel del ritratto cotto piu' vicini al colore dei capelli (R.ca)
    che a quello della pelle (R.pe), con una fascia di 0,04: la chioma resta come il giro 869 (anche le chiome chiare: un peso sulla sola
    luminanza le faceva arancioni), la pelle all'attaccatura prende il fattore della pelle. Solo ufficio (chiave di programma |h1311). */
-const UFF1311={D:[1.049,1.267,1.089],e:[-0.224,-0.073,-0.179]};
+const _g2507=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2507);
+/* [giro 2507 · PO-2734 «migliora tutti i dettagli 3D»] AL COLLOQUIO IL MISTER AVEVA IL VISO SBIANCATO (sei allenatori su sei). La regola 1311 era tarata col primo
+   piano del testimone, che inquadra la bocca: la parte del viso piu' in ombra sotto la luce dall'alto. A schermo fronte e guance andavano al bianco. Ritarata sul
+   FOTOGRAMMA vero accanto al ritratto; la chioma (C2230) con meno blu: i grigi uscivano celesti. Guardiano viso-ufficio-2507, rosso __CPM_NO_G2507. */
+const UFF1311={D:_g2507()?[0.64,0.62,0.50]:[1.049,1.267,1.089],e:[-0.224,-0.073,-0.179]};
 const _g1311=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1311);
 function _uff1311(pg){try{const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_UFF1311)||null,S=t||UFF1311;if(!pg)return [1,1,1];
   return [0,1,2].map(k=>S.D[k]*Math.pow(Math.max(1e-3,_lin470(pg[k])),S.e[k]));}catch(_e){return [1,1,1];}}
@@ -70353,8 +70371,11 @@ function resa240(scena,tod,fase){try{const t=(typeof _CPM_TEST!=='undefined'&&_C
 /* [giro 1879 · PO-2106] BRACCIA E GAMBE DEL COLORE DEL VISO. La compensazione delle luci di ogni scena e' tarata sul VISO; le braccia prendono piu' luce (guardano in
    alto) e uscivano molto piu' chiare del viso (fino a +24 di luminosita'): fuori dal viso si applica un fattore per scena e ruolo, MISURATO col guardiano
    viso-braccia-1879 (rapporto viso/avambraccio in lineare, dalla camera vera). Rosso __CPM_NO_G1879. */
+if(_g2507()&&!(typeof window!=='undefined'&&window.__CPM_NO_G869))C2230.ufficio={mister:[0.50,0.66,0.76]};/* [giro 2507] */
 const CORPO1879={'impegno-spot':{eroe:[0.69,0.57,0.62]},'impegno-scuola':{eroe:[0.70,0.61,0.68]},sala1187:{eroe:(typeof window!=='undefined'&&window.__CPM_NO_G2505)?[1,1,1]:[0.94,1.09,1.08]}/* [giro 2505] mani sul tavolo */,infermeria:(typeof window!=='undefined'&&window.__CPM_NO_G2506)?{eroe:[0.46,0.32,0.27],medico:[0.84,0.57,0.45]}:{eroe:[0.44,0.38,0.33],medico:[0.80,0.68,0.55]},'autografi-883':{eroe:[0.50,0.46,0.48]},
   festa:{eroe:[1.29,1.30,1.84],compagno:[1.15,1.25,1.6]},spogliatoio:{eroe:[0.60,0.625,0.92],compagno:[0.66,0.62,0.78]},'ritiro-day':{tutti:(typeof window!=='undefined'&&window.__CPM_NO_G2344)?[0.57,0.40,0.32]:[0.75,0.60,0.54]}/* [giro 2344 · PO-2571] di giorno mani e avambracci uscivano arancioni accanto al viso (mano/viso 17 di mediana, avambraccio 9): rimisurati, 5 e 3 */,'ritiro-dusk':{tutti:[0.65,0.74,0.61]}};
+if(_g2507())CORPO1879.ufficio={mister:[0.67,0.64,0.59]};/* [giro 2507] mani e collo come il viso */
+if(_g2619()){CORPO1879.spogliatoio.mister=[0.69,0.65,0.60];CORPO1879.festa.mister=[0.66,0.52,0.42];C2230.spogliatoio.mister=[0.62,0.69,0.70];}/* [giro 2619] mani, collo e chioma del mister nello spogliatoio, come il viso */
 const _cr1879=new Map();
 function resaCorpo1879(scena,ruolo,luci){const r=resa240(luci||scena,null,ruolo);/* `luci` = la scena delle luci: la festa usa quelle dello spogliatoio ma ha braccia sue */try{if(typeof window!=='undefined'&&window.__CPM_NO_G1879)return r;const P=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CORPO1879,t=(P&&P[scena])||CORPO1879[scena];if(!t)return r;
   const f=Array.isArray(t)?t:(t[ruolo]||t.tutti);if(!f)return r;const c=_cr1879.get(r)||{};const k=scena+"|"+ruolo;if(c[k])return c[k];const b=r.corpo||r,n=[r[0],r[1],r[2]];n.corpo=[b[0]*f[0],b[1]*f[1],b[2]*f[2]];c[k]=n;_cr1879.set(r,c);return n;}catch(_e){return r;}}
@@ -73996,7 +74017,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
       {_presLine100&&(()=>{const _v23=!(typeof window!=='undefined'&&window.__CPM_NO_PRES23);/* [23/09 POC] «standardizza»: il Presidente parlava da una card marrone scura fuori kit; ora Card chiara con la figurina del dirigente. Rosso __CPM_NO_PRES23 */
         return <Card data-cpm={_v23?"presidente23":undefined} style={_v23?{marginBottom:8,padding:"12px 14px"}:{marginBottom:8,padding:"12px 14px",background:"linear-gradient(135deg,#1c0d04,#2d1507)",border:"1px solid rgba(234,179,8,0.3)"}}>
         <div style={{display:"flex",alignItems:"flex-start",gap:10}}>
-          {_v23?<Figurina tipo="dirigente" chiave={"presidente-"+(player.club||"")} larg={44}/>:<div style={{fontSize:FS.h,lineHeight:1}}>🏛️</div>}
+          {_v23?<Figurina tipo="dirigente" chiave={chiavePres2620(player.club)} larg={44}/>:<div style={{fontSize:FS.h,lineHeight:1}}>🏛️</div>}
           <div style={{flex:1}}>
             <div style={{fontSize:FS.caption,color:_v23?TH.muted:"#fde68a",fontWeight:_v23?800:undefined,marginBottom:4,textTransform:"uppercase",letterSpacing:1}}>Il Presidente — fine stagione</div>
             <div style={{fontSize:FS.small,color:_v23?TH.text:"#fef3c7",fontStyle:"italic",lineHeight:1.5}} className="cpm-leggi289">{_presLine100.txt}</div>
@@ -79815,6 +79836,9 @@ if(typeof D532!=='undefined'&&!D532.infermeria&&!(typeof window!=='undefined'&&w
 if(typeof D532!=='undefined'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1043))Object.assign(D532,{'impegno-spot':[1.16,0.94,0.92],'impegno-scuola':[1.10,0.89,0.87],'autografi-883':[0.95,0.81,0.86]});
 /* [giro 1879 · PO-2106] il viso dell'eroe, piu' chino sul pallone di quando fu tarato, era sceso a 12-16 dalla figurina (scuro): ritarato con pelle-1043. Rosso __CPM_NO_G1879 */
 if(typeof D532!=='undefined'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G1043||window.__CPM_NO_G1879)))Object.assign(D532,{'impegno-spot':[1.84,1.5,1.58],'impegno-scuola':[1.65,1.38,1.47]});
+/* [giro 2663 · PO-2890] ALLO SPOT E A SCUOLA CALCIO IL VISO DELL'EROE USCIVA PALLIDO, piu' chiaro delle sue braccia (blu/rosso 1,16-1,45 volte il ritratto):
+   era tarato sulla bocca, in ombra col capo chino sul pallone. Ritarata la sola testa sul fotogramma vero, su quattro carnagioni. Rosso __CPM_NO_G2663. */
+if(!(typeof window!=='undefined'&&(window.__CPM_NO_G2663||window.__CPM_NO_G1879||window.__CPM_NO_G1043)))Object.assign(D532,{'impegno-spot':[1.67,1.14,1.04],'impegno-scuola':[1.5,1.0,0.95]});
 function infermeria1018(tipo){try{if(!_g1018()||!TITOLI1018[tipo]||typeof window==='undefined')return null;
   if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_INFERMERIA1018)return null;
   if(window.__CPM_GLB===false)return null;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test(window.location.search||''))return null;}catch(_e){}
@@ -80850,7 +80874,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
           scene.add(av);const u={av,alt:o.alt,ruolo:o.ruolo};u.r0=[];av.traverse(b=>{if(b.isBone)u.r0.push([b,b.quaternion.clone(),b.position.clone()]);});return u;};
         const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};
         E0=nuovo({kit:kitCasa,alt:Math.min(1.95,ce.height||1.86),girth:ce.girth||1,num:heroNum,chiave:nome||'eroe',ruolo:'eroe'});
-        P0=nuovo({kit:kitPres,alt:1.79,girth:1.04,chiave:"presidente-"+(club||""),ruolo:'presidente',tipoF:'dirigente'});/* la stessa chiave della figurina del presidente nella carriera */
+        P0=nuovo({kit:kitPres,alt:1.79,girth:1.04,chiave:chiavePres2620(club),ruolo:'presidente',tipoF:'dirigente'});/* la stessa chiave della figurina del presidente nella carriera */
         if(!E0||!P0){stato.errore='corpi';return;}
         stato.corpi=2;E0.idle=cIdle;
         /* ── tempo 1: seduti ai lati della scrivania, ognuno nella sua meta' ── */
@@ -80958,6 +80982,10 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
   },[]);
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden",background:"#16181d"}}/>;
 }
+/* [giro 2620 · PO-2847] OGNI CLUB HA IL SUO PRESIDENTE. Il club e' un oggetto: la chiave della figurina era sempre «presidente-[object Object]» e dovunque,
+   dalla scheda alla firma, il presidente aveva lo stesso viso. Ora la chiave porta il club (gli U18 hanno quello della prima squadra). Rosso __CPM_NO_G2620. */
+function _g2620(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2620);}catch(_e){return true;}}
+function chiavePres2620(club){if(!_g2620())return "presidente-"+(club||"");const c=club||"";return "presidente-"+(typeof c==='object'?String(c.id||c.n||c.name||""):String(c)).replace(/[-_ ]?u18$/i,"");}
 const FRASI1019={trasferimento:["Benvenuto. Da oggi questa è casa tua.","Qui si scrive la storia: firma pure.","Ti volevamo da tempo. Ora sei dei nostri."],rinnovo:["Contento che tu resti con noi.","Altri anni insieme: la città sarà felice.","Hai scelto di restare. Lo ricorderemo."]};
 function FirmaScena1019({firma,player,onFine}){
   const fine=React.useRef(false);const [nero,setNero]=React.useState(false);const [fase,setFase]=React.useState('carica');
@@ -81415,7 +81443,7 @@ function _g883(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G883)
 const DURATA883=_g2051()?8500:10000,FASE883=4600,FLASH883=_g2051()?5700:6500;
 /* compensazione MISURATA col guardiano autografi-883 (viso reso contro figurina, nel primo tempo): l'eroe come le scene di giorno del 863;
    i bambini, girati verso l'eroe e lontano dalla luce principale, rendevano 0,81 della figurina su tutti e tre i canali (sei su sei) */
-Object.assign(RESA240,{'autografi-883':_g1023()?{eroe:[1.4,0.95,0.8],bambino:[1.78,1.33,1.16],tifoso:[1.74,1.17,0.98]}:{eroe:[1.45,1.08,0.93],bambino:[1.78,1.33,1.16]}});/* [giro 1023] rimisurata col capannello: tifosi e eroe rendevano G/B 13-20% sopra la figurina */
+Object.assign(RESA240,{'autografi-883':_g1023()?{eroe:[1.4,0.95,0.8],bambino:[1.78,1.33,1.16],tifoso:_g2621()?[1.24,0.66,0.45]:[1.74,1.17,0.98]}:{eroe:[1.45,1.08,0.93],bambino:[1.78,1.33,1.16]}});/* [giro 1023] rimisurata col capannello: tifosi e eroe rendevano G/B 13-20% sopra la figurina */
 function gradinoPop883(v){try{const s=(typeof GRADINI235!=='undefined'&&GRADINI235.popolarita&&GRADINI235.popolarita.s)||[20,40,60,80];const x=Math.round(+v||0);return 1+s.filter(t=>x>=t).length;}catch(_e){return 1;}}
 function parolaPop883(n){try{return GRADINI235.popolarita.p[n-1]||"";}catch(_e){return "";}}
 /* {init:n} = prima volta su questo salvataggio (si registra il gradino, niente scena) · {scena:n} = gradino nuovo · null = niente */
@@ -81653,13 +81681,17 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const TUTA1023=[homeHex,'#1f3a5f','#3b3b46',awayHex,'#7a1f2b','#2f4f3a',homeHex,'#8a6d3b'];
     const attacca=(av,osso,mesh,pos)=>{try{let b=null;av.traverse(o=>{if(!b&&o.isBone&&o.name===osso)b=o;});if(!b)return false;av.updateMatrixWorld(true);const ws=new T.Vector3();b.getWorldScale(ws);
       mesh.scale.set(mesh.scale.x/(ws.x||1),mesh.scale.y/(ws.y||1),mesh.scale.z/(ws.z||1));mesh.position.set(pos[0]/(ws.x||1),pos[1]/(ws.y||1),pos[2]/(ws.z||1));b.add(mesh);return true;}catch(_e){return false;}};
+    /* [giro 2621 · PO-2848] AGLI AUTOGRAFI NESSUN GEMELLO: visi e abiti erano sei per otto tifosi, quindi due coppie identiche, vicine nella foto.
+       Ora otto visi (mai lo stesso ritratto due volte, ne' quello dell'eroe) e due abiti in piu'. Rosso __CPM_NO_G2621. */
+    const presi2621=new Set();try{const f=aspettoFigurina225(nome||'eroe');if(f&&f.file)presi2621.add(f.file);}catch(_e){}
+    const chi2621=i=>{const k0='tifoso1023|'+seme+'|'+i;let k=k0;for(let n=1;n<12;n++){let f=null;try{f=aspettoFigurina225(k);}catch(_e){}if(!f||!f.file)return k;if(!presi2621.has(f.file)){presi2621.add(f.file);return k;}k=k0+'|'+n;}return k;};
     const tifosi1023=function*(pkg){stato.vestiti=[];stato.sciarpe=0;stato.telefoni=0;/* [giro 1521] un tifoso per pezzo */
       for(let i=0;i<P1023.length;i++){const col=TUTA1023[(i+seme)%TUTA1023.length],alt=1.64+R(60+i)*0.22;
         const b=corpoCG23(pkg,{shirt:col,shorts:col,socks:col,altezza:alt});if(!b)continue;
-        try{if(K){K._applyHyperKit(b,{shirt:col,shorts:col,socks:col,shoes:'#24262b',pattern:'solid'},null);if(K._vesti573){const ab1902=_g1902()?abitoTifoso1902(i+seme,homeHex,awayHex):{shirt:col,c2:'#f2f2f2'};if(K._vesti573g&&_g1521())yield* K._vesti573g(b,'tuta',ab1902);else K._vesti573(b,'tuta',ab1902);}}}catch(_e){}
+        try{if(K){K._applyHyperKit(b,{shirt:col,shorts:col,socks:col,shoes:'#24262b',pattern:'solid'},null);if(K._vesti573){const ab1902=_g1902()?(_g2621()&&i>5?abito2621(i,homeHex):abitoTifoso1902(i+seme,homeHex,awayHex)):{shirt:col,c2:'#f2f2f2'};if(K._vesti573g&&_g1521())yield* K._vesti573g(b,'tuta',ab1902);else K._vesti573(b,'tuta',ab1902);}}}catch(_e){}
         try{cgCorporatura(b,{girth:0.96+R(65+i)*0.1});}catch(_e){}
         stato.maglie.push(null);stato.vestiti.push({tuta:col});
-        const fb=(typeof figurina240==='function')?figurina240(b,'tifoso1023|'+seme+'|'+(i%6),'autografi-883','tifoso'):null;if(fb)stato.figBambini++;
+        const fb=(typeof figurina240==='function')?figurina240(b,_g2621()?chi2621(i):'tifoso1023|'+seme+'|'+(i%6),'autografi-883','tifoso'):null;if(fb)stato.figBambini++;
         else{try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('autografi1023/'+seme+'/'+i)):null;if(ap)cgCapelli142(b,ap);}catch(_e){}b.userData.chi240={nome:null,ruolo:'tifoso'};}
         if(i%2===0&&_g1613()){if(_sciarpa1613(b,homeHex,awayHex))stato.sciarpe++;}
         else if(i%2===0){/* la sciarpa del club: un anello al collo e i due capi che pendono sul petto */

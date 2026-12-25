@@ -1883,7 +1883,10 @@ function cgCorporatura(visual,appearance){const build=appearance||{};const girth
 const _cgCapTex142=new Map(),_cgCapMat142=new Map();
 function cgCapelli142(visual,appearance){try{if(!visual||typeof THREE==='undefined')return null;const variant=cgVarianteCapelli(appearance&&appearance.hair);
   const applica=(tex)=>{visual.traverse(m=>{if(!m.isMesh||!m.material)return;const src=Array.isArray(m.material)?m.material:[m.material];
-    const nx=src.map(b=>{if(!b||b.name!=='Material.002')return b;const k=b.uuid+'|'+variant;let mt=_cgCapMat142.get(k);if(!mt){mt=b.clone();mt.name='KorwardNativeHair_'+variant;mt.map=tex;mt.color.set(0xffffff);mt.needsUpdate=true;_cgCapMat142.set(k,mt);}return mt;});
+    /* [giro 2622 · PO-2849] IL VISO DELLA FIGURINA NON SI TOCCA PIU'. La mappa dei capelli del pacchetto arriva da un file: se intanto la testa del ritratto
+       era gia' indossata (volti cotti prima della scena), qui le si rimetteva la trama vecchia sulla forma nuova e il viso usciva a pezzi. Rosso __CPM_NO_G2622. */
+    const suo2622=b=>typeof TESTE470!=='undefined'&&!!TESTE470.fatti&&TESTE470.fatti.has(b)&&!(typeof window!=='undefined'&&window.__CPM_NO_G2622);
+    const nx=src.map(b=>{if(!b||b.name!=='Material.002'||suo2622(b))return b;const k=b.uuid+'|'+variant;let mt=_cgCapMat142.get(k);if(!mt){mt=b.clone();mt.name='KorwardNativeHair_'+variant;mt.map=tex;mt.color.set(0xffffff);mt.needsUpdate=true;_cgCapMat142.set(k,mt);}return mt;});
     m.material=Array.isArray(m.material)?nx:nx[0];});visual.userData.cpmNativeHair={variant,applied:1};};
   let t=_cgCapTex142.get(variant);if(t&&t._ok142){applica(t);return variant;}
   /* [giro 1029 · PO-1219 «scene 3D di qualita', badando a prestazioni e memoria»] UNA MAPPA DEI CAPELLI PER COLORE. MISURATO
