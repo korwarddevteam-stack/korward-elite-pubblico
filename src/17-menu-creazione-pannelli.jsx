@@ -2332,7 +2332,35 @@ function CardSfide390({player}){const at=sfide390Attive(player);if(!at.length)re
       <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{a.d}{a.m>1&&!a.fatta?" · "+a.v+"/"+a.m:""}{a.fatta&&a.season?" · compiuta nella stagione "+a.season:""}</div>
       {a.m>1&&!a.fatta&&<div style={{height:4,borderRadius:RAD.pill,background:TH.cardBorder,marginTop:6}}><div style={{width:Math.round(100*a.v/a.m)+"%",height:4,borderRadius:RAD.pill,background:TH.accentText}}/></div>}
     </div>))}
+    {(()=>{const x=sfide2434Attive(player),fa=x.filter(a=>a.fatta),ap=x.filter(a=>!a.fatta).slice(0,3);/* [giro 2434] niente muro di righe: le raggiunte in UNA riga, solo le prossime tre ancora aperte */return(<React.Fragment>
+      {fa.length>0&&<div data-cpm="sfide2433-fatte" style={{padding:"8px 0",borderTop:"1px solid "+TH.cardBorder,fontSize:FS.caption,color:TH.txGreen,fontWeight:FW.bold}}>✓ Da campione: {fa.length} su {x.length} · {fa.map(a=>a.t).join(" · ")}</div>}
+      {ap.map(a=>(<div key={a.id} data-sfida2433={a.id} style={{padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
+        <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{a.e} {a.t}</div>
+        <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{a.d} · {a.v}/{a.m}</div>
+        <div style={{height:4,borderRadius:RAD.pill,background:TH.cardBorder,marginTop:6}}><div style={{width:Math.round(100*a.v/a.m)+"%",height:4,borderRadius:RAD.pill,background:TH.accentText}}/></div>
+      </div>))}
+    </React.Fragment>);})()}
   </Card>);}
+/* [giro 2434 · PO-2661] SFIDE DA CAMPIONE, la seconda ondata delle «Sfide da grande» (corsa intera sulla 7.999.707: un eroe nel grande club sta 1°-4° ogni anno
+   e le quattro sfide del 390 per lui sono fuori portata — «coppa con un club piccolo» e «titolo all'estero» non si possono fare dal club in cui sta — o lontane,
+   cento presenze in Nazionale a 4 l'anno). Otto tappe (presenze 200/300/400/500, titoli 3/5, coppe europee 2/3: nella corsa lunga cadono verso le stagioni 5, 6, 7, 9, 11 e 12) che crescono con la carriera vincente, dalle stesse liste (trofei, presenze), stesso passo, stesso premio
+   e stessa voce nel diario; salvate in p.sfide2433={fatte:[{id,season}]}. Mostrate in coda alla card «Sfide da grande». Rosso __CPM_NO_G2434. */
+const SFIDE2434=[
+  {id:"pres200",e:"🛡️",t:"200 presenze in carriera",d:"Duecento partite giocate, col club e con la Nazionale.",premio:{pop:4,mor:5},prog:p=>({v:Math.min(200,p.totalMatches||0),m:200})},
+  {id:"euro2",e:"⭐",t:"2 coppe europee",d:"Due coppe europee vinte in carriera.",premio:{pop:5,mor:5},prog:p=>({v:Math.min(2,(p.trophies||[]).filter(t=>t&&t.type==="euro").length),m:2})},
+  {id:"pres300",e:"🛡️",t:"300 presenze in carriera",d:"Trecento partite giocate, col club e con la Nazionale.",premio:{pop:5,mor:5},prog:p=>({v:Math.min(300,p.totalMatches||0),m:300})},
+  {id:"titoli3",e:"🏆",t:"3 titoli di lega",d:"Tre campionati vinti in carriera.",premio:{pop:5,mor:6},prog:p=>({v:Math.min(3,(p.trophies||[]).filter(t=>t&&!t.type).length),m:3})},
+  {id:"pres400",e:"🛡️",t:"400 presenze in carriera",d:"Quattrocento partite giocate, col club e con la Nazionale.",premio:{pop:5,mor:6},prog:p=>({v:Math.min(400,p.totalMatches||0),m:400})},
+  {id:"titoli5",e:"🏆",t:"5 titoli di lega",d:"Cinque campionati vinti in carriera.",premio:{pop:6,mor:6},prog:p=>({v:Math.min(5,(p.trophies||[]).filter(t=>t&&!t.type).length),m:5})},
+  {id:"euro3",e:"👑",t:"3 coppe europee",d:"Tre coppe europee vinte in carriera.",premio:{pop:7,mor:7},prog:p=>({v:Math.min(3,(p.trophies||[]).filter(t=>t&&t.type==="euro").length),m:3})},
+  {id:"pres500",e:"🛡️",t:"500 presenze in carriera",d:"Cinquecento partite giocate: una carriera da leggenda.",premio:{pop:8,mor:8},prog:p=>({v:Math.min(500,p.totalMatches||0),m:500})}
+];
+const sfide2434Attive=p=>{if(typeof window!=="undefined"&&(window.__CPM_NO_G2434||window.__CPM_NO_G390))return[];if((p.proStatus||"u18")!=="pro"||(p.season||1)<5)return[];
+  const f=((p.sfide2433&&p.sfide2433.fatte)||[]);return SFIDE2434.map(d=>{const g=f.find(x=>x.id===d.id),r=d.prog(p);return{...d,fatta:!!g||r.v>=r.m,season:g&&g.season,v:r.v,m:r.m};});};
+const passoSfide2434=p=>{const at=sfide2434Attive(p);if(!at.length)return null;let fatte=(p.sfide2433&&p.sfide2433.fatte)||[];const msgs=[];let q=p;
+  at.forEach(a=>{if(a.fatta&&!fatte.some(x=>x.id===a.id)){fatte=[...fatte,{id:a.id,season:p.season||1}];msgs.push(a.e+" Sfida compiuta: "+a.t+"!");
+    q={...q,popularity:clamp((q.popularity||20)+a.premio.pop,0,100),morale:clamp((q.morale||70)+a.premio.mor,0,100),diary:capDiary([...(q.diary||[]),{season:p.season||1,week:p.week||1,type:"milestone",e:a.e,headline:"Sfida compiuta: "+a.t,body:"S."+(p.season||1)+" · "+a.d,color:TH.goldText}])};}});
+  if(!msgs.length)return null;return{p:{...q,sfide2433:{fatte}},msgs};};
 /* [giro 1137 · PO-435] TRAGUARDI DI GOL FINO A 500 (decisione di Antonio 21/12, «Si, falla»). A 150/200/300/400/500 gol di carriera:
    messaggio (modale del traguardo), MAGLIA CELEBRATIVA nei colori del club del momento, VOCE NELL'ALBO (card del Profilo + diario) e FESTA DEI TIFOSI
    (popolarita' e morale). Salvato p.golTappe435=[{gol,season,week,club,c,c2,msg}] (facoltativo; idempotente per gol). Rosso: __CPM_NO_G435. */

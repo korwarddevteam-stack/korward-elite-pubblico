@@ -71,6 +71,8 @@ for (const [tpl, cap] of [...TEMPLATES.map(t => [t, 0]), ...PICCOLI]) {
   const r = await misura(tpl, false, cap, false);
   const sud = r && r.sud;
   if (!r || !sud) { guasti.push(`[${tpl}${cap ? ' ' + cap : ''}] sagoma della Curva Sud non leggibile (sonda cieca)`); continue; }
+  if (!!r.spento2341 !== (cap > 0 && cap < 12000)) guasti.push(`[${tpl} ${cap}] tabellone ${r.spento2341 ? 'assente in un impianto grande' : 'presente in uno stadio piccolo'} (giro 2341)`);
+  if (r.spento2341) { console.log(`${tpl} ${cap}`.padEnd(16) + ' [2341] stadio piccolo: nessun tabellone'); continue; }
   if (r.sostegno458) { console.log(`${(tpl + (cap ? ' ' + cap : '')).padEnd(16)} [458] sopra la curva: il bordo alto non si confronta con la cima (il pannello non sta piu' dentro la sagoma) · taglia ${r.w}x${r.h}`);
     if (r.h < 7.7 * 0.30 - 0.01) guasti.push(`[${tpl}] tabellone sotto la scala minima (${r.h})`); continue; }
   const cima = Math.max(sud.top, sud.roofTop || 0);
