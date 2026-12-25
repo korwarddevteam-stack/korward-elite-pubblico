@@ -654,3 +654,9 @@ Senza scatti: capitano, sconfitta, fascia, festa in cerchio, selfie. «giro», �
 - Causa 2: per il tuffo il portiere viene specchiato, e spalle e appoggio dei piedi erano calcolati sul corpo specchiato, dove i quaternioni di mondo non sono rotazioni. Ora `_dritto2351` raddrizza, calcola e rispecchia.
 - Dopo: protagonista fermo al massimo 0,6 s, scatti del portiere 0-5 cm. Guardiano `npm run intro-2351` (verde e rosso `__CPM_NO_G2351`).
 - Foto: `intro-2351-prima-dopo.jpg`. Non girati: gate completo, partita-vera.
+
+## Giro 2352 (PO-2579): ingresso in campo, la siepe dentro il tunnel
+- Trovato guardando l'ingresso da vicino: un blocco verde tagliava le gambe a chi era ancora nel tunnel. E' la recinzione della Tribuna Ovest (siepe, cancellata o vetro, lunga quanto la tribuna): il giro 411 aveva scavato il corridoio nel basamento ma non aveva aperto la recinzione, e i ventidue ci passavano attraverso.
+- Ora la recinzione si apre sulla bocca, larga quanto il corridoio (src/11, `recinto2352`). Rosso `__CPM_NO_G2352`.
+- Guardiano `npm run tunnel-siepe-2352`: 18 tipologie di stadio in una pagina, 99 raggi nel corridoio. Verde: 0 raggi sbarrati ovunque. Rosso: 7 stadi con l'ostacolo nei primi 8,5 u (borgo 1,3 · catino 1,8 · provincia 2,2 ...); negli stadi grandi stava piu' in fondo, a 10-14 u.
+- Corpi, mani dei bambini e passo dell'ingresso riguardati ingranditi: a posto.
