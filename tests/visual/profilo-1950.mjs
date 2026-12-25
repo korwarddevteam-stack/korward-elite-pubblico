@@ -39,7 +39,7 @@ async function misura(nome, durata, finito) {
   for (const [k, v] of Object.entries(self).sort((a, b) => b[1] - a[1]).slice(0, TOP)) console.log(`  ${pf(v).padStart(7)} ms/fot ${k}`);
   if (process.env.CPM_CHI) { const par = new Map(); for (const n of profile.nodes) for (const c of (n.children || [])) par.set(c, n.id); const re = new RegExp(process.env.CPM_CHI); const chi = {};
     profile.samples.forEach((id, i) => { const cf = byId.get(id).callFrame; if (!re.test(cf.functionName)) return; let x = par.get(id);
-      while (x) { const q = byId.get(x).callFrame; if (!re.test(q.functionName) && !/three\.min/.test(q.url || '')) { const k = `${q.functionName || '(anon)'}:${q.lineNumber + 1}`; chi[k] = (chi[k] || 0) + (dt[i + 1] || 0) / 1000; break; } x = par.get(x); } });
+      while (x) { const q = byId.get(x).callFrame; if (!re.test(q.functionName) && !/three\.min/.test(q.url || '') && !(process.env.CPM_CHI_SALTA && new RegExp(process.env.CPM_CHI_SALTA).test(q.functionName))) { const k = `${q.functionName || '(anon)'}:${q.lineNumber + 1}`; chi[k] = (chi[k] || 0) + (dt[i + 1] || 0) / 1000; break; } x = par.get(x); } });
     for (const [k, v] of Object.entries(chi).sort((a, b) => b[1] - a[1]).slice(0, 10)) console.log(`  chi chiama ${process.env.CPM_CHI}: ${pf(v)} ms/fot da ${k}`); }
   if (process.env.CPM_PROF_OUT) fs.writeFileSync(`${process.env.CPM_PROF_OUT}-${nome}.cpuprofile`, JSON.stringify(profile));
 }
