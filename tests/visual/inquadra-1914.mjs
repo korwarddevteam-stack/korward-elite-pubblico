@@ -20,7 +20,7 @@ if (process.env.CPM_INV) { const C = SCENE.impegno[1].club; PL.club = C; Object.
   fisio: ['InfermeriaScena1018', { inf: { tipo: 'fisio', club: C, label: 'Fisioterapia' }, player: PL }],
   autografi: ['AutografiScena883', { aut: { gradino: 2 }, player: PL }], parata: ['ParataCompleta198', { club: C, avatarId: 3, heroNum: 9 }],
   bordocampo: ['BordoCampo876', { compito: null, club: C, coachName: 'Rinaldi' }] }); }
-{ const { SCENE: Z } = await import('./zfight-scene-1241.mjs'); if (Z.ritiro) SCENE.ritiro = [Z.ritiro[0], Z.ritiro[1]]; }
+{ const { SCENE: Z } = await import('./zfight-scene-1241.mjs'); if (Z.ritiro) SCENE.ritiro = [Z.ritiro[0], Z.ritiro[1]]; if (Z.festa) SCENE.festa = [Z.festa[0], Z.festa[1]]; }
 const OUT = new URL('./out/inquadra-1914' + (process.env.CPM_SUF || '') + '/', import.meta.url); fs.mkdirSync(OUT, { recursive: true });
 const VPS = (process.env.CPM_VPS || '384x758,360x640,412x915,820x1180,915x412').split(',').map(s => s.split('x').map(Number));
 const scelte = process.argv[2] ? process.argv[2].split(',') : Object.keys(SCENE).filter(n => n !== 'intervista');
