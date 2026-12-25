@@ -1050,6 +1050,13 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2979 | 25/12 | giro 2752: titolo dopo il provino sull interesse dei club | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
 | PO-2988 | 25/12 | giro 2761: contrasto perso con avversario e pallone nel quadro | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
 | PO-2980 | 25/12 | giro 2753: nella settimana della chiamata in prima squadra la card Prossima mostra gli stemmi e la trasferta giusti | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
+| PO-2664 | 25/12 | giro 2437: fiducia del mister dai voti e posto minimo | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2856 | 25/12 | giro 2629: brindisi col presidente a braccio piegato | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2857 | 25/12 | giro 2630: investimento senza scivolare e piedi piantati | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2917 | 25/12 | giro 2690: pressing da fermo | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2973 | 25/12 | giro 2746: camera sul lato libero nel contrasto | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2985 | 25/12 | giro 2758: decisioni in testa alla Home | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2986 | 25/12 | giro 2759: avvisi con il loro riferimento | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
