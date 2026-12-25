@@ -86529,7 +86529,7 @@ function convocazione848(p,k){/* k: {tipo:'national'|'nationsCup'|'euroMondiale'
       if(em.phase!=="group"&&em.phase!=="qualificazioni"&&(em.koPhase==="semi"||em.koPhase==="final")&&(t==="Europeo"||t==="Mondiale")){
         const vig=t+"|"+(em.season||p.season||1)+"|"+em.koPhase;if(!(fatte.tornei||[]).includes(vig)){const d=vigilia2462(p,k,vig);if(d)return{grande:true,chiavi:["t:"+vig],dati:d};}}}
     if(chiavi.length){const prima=chiavi[0]==="prima",tt=torneo?torneo.split("|")[0]:null;
-      const titolo=prima&&tt?"Prima convocazione · "+tt:prima?"Prima convocazione in Nazionale":"Convocato per il "+tt;
+      const titolo=prima&&tt?"Prima convocazione · "+tt:prima?"Prima convocazione in Nazionale":"Convocato per "+(tt==="Europeo"?"l'":"il ")+tt;/* [giro 2692] «per il Europeo» */
       return{grande:true,chiavi,dati:{titolo,punteggio:nd.flag+" "+nation,avversario:"Si comincia contro "+opp+" · "+comp,
         facce:[{eroe:true,id:p.avatarId||0}],voci:[{n:(caps+1)+"ª",et:"presenza",oro:true},{n:p.nationalGoals||0,et:"gol in Nazionale"}],k848:1,
         scena2461:scena2461(p,k,{torneo:tt,host:tt?((p.euroMondiale||{}).host||null):null,gruppo:tt?((p.euroMondiale||{}).groupOpponents||[]):[],comp,idx:tt?((p.euroMondiale||{}).groupMatchIdx|0):0})}};}/* [giro 2461] la scena */
@@ -86883,7 +86883,7 @@ function Convocati2461({dati,onChiudi}){
         <div style={{background:_C2461.rosso,color:"#ffffff",fontSize:FS.caption,fontWeight:FW.black,padding:"0 "+SP.sm+"px",display:"flex",alignItems:"center",letterSpacing:1}}>ULTIM'ORA</div>
         <div style={{flex:1,background:"rgba(255,255,255,0.08)",overflow:"hidden",position:"relative"}}>
           <span style={{position:"absolute",display:"block",whiteSpace:"nowrap",top:4,fontSize:FS.caption,fontWeight:FW.bold,color:_C2461.testo,animation:"cpm2461Ticker 9s linear infinite"}}>
-            {chi?(S.flag+" "+S.nation+" · "+S.titoloGrande.toLowerCase()+" "+(S.al||("al "+S.torneo))+(S.host?" in "+S.host:"")+(S.gol>0?" · "+S.gol+" gol per "+S.eroe:"")):vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" "+(S.del||("del "+S.torneo))+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per il {S.torneo}{S.host?" in "+S.host:""} · c'è anche {S.eroe}</>}</span>
+            {chi?(S.flag+" "+S.nation+" · "+S.titoloGrande.toLowerCase()+" "+(S.al||("al "+S.torneo))+(S.host?" in "+S.host:"")+(S.gol>0?" · "+S.gol+" gol per "+S.eroe:"")):vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" "+(S.del||("del "+S.torneo))+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per {S.torneo==="Europeo"?"l'":"il "}{S.torneo}{S.host?" in "+S.host:""} · c'è anche {S.eroe}</>}</span>
         </div>
       </div>}
       {corpo}
@@ -90510,6 +90510,10 @@ function Passi2545({passi,ink,style}){
 /* [giro 2256 · PO-2483] difetti del testo grande trovati da testo-grande-400 su 7.999.709: barra Gioca (riga troppo bassa per l'emoji) e
    strisce in basso (src/01 adatta1575). Rosso __CPM_NO_G2256 = come prima. */
 function _g2256(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2256);}catch(_e){return true;}}
+/* [giro 2686 · PO-2913] LA BARRA «GIOCA» NON E' UN RIQUADRO. Aveva un fondo e una riga sopra tutti suoi, squadrati, appoggiati sulle strisce con gli angoli
+   tondi (rosa-angoli-299, 412 px): un blocco squadrato contro uno tondo. Il fondo era gia' quello della barra in basso che la contiene: sul telefono restano
+   solo il tasto e il blocco tondo sotto. Rosso __CPM_NO_G2686 */
+const _css2686=()=>(typeof window!=='undefined'&&window.__CPM_NO_G2686)?'':'.cpm-v2nav [data-cpm="barra1939"]{background:transparent!important;border-top:none!important;}';
 function BarraGioca1939({cs,onGo}){
   const [vis,setVis]=useState(false);
   const ref=useRef(null),altaRef=useRef(0);
@@ -90543,7 +90547,7 @@ function BarraGioca1939({cs,onGo}){
   },[]);
   if(!vis||!cs)return null;
   return(<div ref={ref} data-cpm="barra1939" style={{padding:"6px 10px",background:TINTE.bg,borderTop:"1px solid "+TH.cardBorder}}>
-    <style>{'.cpm-root:has([data-cpm="barra1939"]) .cpm-scroll{padding-bottom:calc(192px + env(safe-area-inset-bottom,0px))!important;}'}</style>
+    <style>{'.cpm-root:has([data-cpm="barra1939"]) .cpm-scroll{padding-bottom:calc(192px + env(safe-area-inset-bottom,0px))!important;}'+_css2686()}</style>
     <button data-cpm="gioca1939" onClick={cs.disabled?undefined:onGo} disabled={cs.disabled} className={cs.disabled?"":"cpm-press"}
       style={{width:"100%",minHeight:44,borderRadius:RAD.md,border:"none",background:cs.disabled?TH.track:TINTE.testo,color:cs.disabled?TH.faint:TINTE.bg,cursor:cs.disabled?"not-allowed":"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"4px 12px",fontFamily:"inherit"}}>
       <span data-tronca263="" title={String(cs.label||"")} style={{...fsTV(FS.body,FW.black),letterSpacing:"0.05em",textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%",...(_g2256()?{lineHeight:1.35}:{})/* [giro 2256 · PO-2483] col testo grande l'emoji ⚡ usciva di 3 px dalla riga ritagliata (testo-grande-400) */}}>{cs.label}</span>
@@ -92555,6 +92559,10 @@ const getThisWeekMatchday=()=>{
       if(!player.weekLived){liveCurrentWeek();return;} // rehab session
       _arma2391(1);doAdvanceWeek();return;                            // advance with injury penalty
     }
+    /* [giro 2692 · PO-2919] LA NAZIONALE D'ESTATE NON SI SALTA. Dal giro 723 Coppa Nazioni, Europeo e Mondiale si giocano alla W.39; il giro 2163 chiudeva la
+       stagione al primo tocco di quella settimana SENZA guardare se c'era un torneo aperto: la card diceva «Coppa Nazioni · Finale» e il tasto «Chiudi la
+       stagione», che buttava via il torneo. Prima le gare della Nazionale, poi la chiusura in un tocco. Guardiano estate-2692, rosso __CPM_NO_G2692. */
+    {const _nz=_naz2692();if(_nz){if(_nz.kind==="nationsCup")startNationsCupMatch();else startEuroMondialeMatch();return;}}
     if(_g2163()&&(player.week||1)>38){doAdvanceWeek();return;}/* [giro 2163 · PO-2390] stagione finita: un tocco chiude la stagione (prima il primo tocco segnava solo la settimana vissuta) */
     if(!player.weekLived){liveCurrentWeek();return;}
     // Sprint 158: national match priority routing
@@ -95658,6 +95666,9 @@ const getThisWeekMatchday=()=>{
     return null;
   };
 
+  /* [giro 2692] alla W.39, se il torneo estivo della Nazionale e' aperto, la gara da giocare (altrimenti null). Usata da comando e da «Continua». */
+  const _naz2692=()=>(_g2163()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2692)&&estate723(player)&&!player.injured)?prossimaNazionale131():null;
+
   /* [giro 133 · PO-333 «Sì, nella 188»] la gara del CLUB che segue un'amichevole della Nazionale (voce type "national" del
      calendario del club): la prima gara di club non giocata dopo l'amichevole, dal calendario. Serve alla riga «Poi:» della
      card, la stessa del giro 131. */
@@ -95716,6 +95727,7 @@ const getThisWeekMatchday=()=>{
        e presentazioni»: chi l'aveva appena fatto non capiva cosa restasse. Senza passi d'apertura in sospeso il tasto dice cosa fa
        davvero, «Vivi la Settimana». Rosso __CPM_NO_G1366. */
     if(!player.weekLived&&(player.week||1)===1&&((typeof window!=='undefined'&&window.__CPM_NO_G1366)||openingPending().length>0))return{label:L.startSeason,sub:_sub1368(),color:TH.brandText,disabled:false};
+    {const _nz=_naz2692();if(_nz)return{label:_nz.label,sub:_nz.sub,color:_nz.color,disabled:false,action:_nz.action};}/* [giro 2692] prima il torneo della Nazionale */
     if(_g2163()&&(player.week||1)>38&&!player.injured)return{label:"🏁 Chiudi la stagione",sub:`S.${player.season||1} completata — premi e verdetti`,color:TH.brandText,disabled:false};/* [giro 2163 · PO-2390] alla W.39 il tasto diceva «Vivi la settimana · allenamento, eventi e crescita» e serviva solo a segnare la settimana: un tocco a vuoto prima di «Chiudi la stagione» */
     if(!player.weekLived)return{label:L.liveWeek,sub:(_g2456()&&(player.proStatus||"u18")==="pro"&&!player.contractExpired&&(tema2456()||{}).t)||L.liveWeekSub/* [giro 2456] «allenamento, eventi e crescita» era la stessa riga ogni settimana: ora il titolo della settimana */,color:TH.brandText,disabled:false};
     // Sprint 158: national team matches have priority over club matches

@@ -23,7 +23,11 @@ export const AVV472 = { n: 'FC Altmuhl', a: 'ALT' };
    il tabellino e' piu' corto di quello del 1040, ma il riquadro e' quello pieno; dichiarato qui, soglie invariate. */
 /* [giro 2242 · PO-2469, 25/12] sulla 7.999.698 la stessa partita finisce 3-0 (base e ramo uguali): stesso riquadro pieno, vittoria + «Sostituito
    al 78'» + fuochi, un gol in meno nel tabellino. Si aggiorna qui, dichiarato; soglie invariate. */
-export const SCENARIO472 = { mio: 3, loro: 0, min: /Sostituito al 78'/, festa: /Fuochi d'artificio/ };
+/* [giro 2686 · 25/12] QUINTA volta (625, 1040, 1325, 2242, oggi: 2-0, «Sostituito al 86'», fuochi): il punteggio esatto e il minuto esatto cambiano a ogni
+   ritocco del motore e il guardiano diventa rosso senza che la rassegna abbia niente. Si pretende cio' che rende duro il caso, non i suoi numeri: vittoria,
+   riga della sostituzione con minuto di due cifre, riga dei fuochi. Il punteggio vero resta stampato. Le soglie della rassegna (testo, sovrapposti, altezza,
+   voci) NON cambiano. Una partita senza una delle tre righe resta «scenario cambiato» = rosso. */
+export const SCENARIO472 = { min: /Sostituito al \d\d'/, festa: /Fuochi d'artificio/ };
 
 export async function fissaAvversario472(page, avv = AVV472) {/* [giro 625] avv: solo per la sonda cerca-scenario-625 */
   return page.evaluate((A) => {
@@ -47,5 +51,5 @@ export async function leggiScenario472(page) {
   });
 }
 export function scenarioOk472(s) {
-  return !!s && s.mio === SCENARIO472.mio && s.loro === SCENARIO472.loro && SCENARIO472.min.test(s.testo) && SCENARIO472.festa.test(s.testo);
+  return !!s && Number.isFinite(s.mio) && Number.isFinite(s.loro) && s.mio > s.loro && SCENARIO472.min.test(s.testo) && SCENARIO472.festa.test(s.testo);
 }
