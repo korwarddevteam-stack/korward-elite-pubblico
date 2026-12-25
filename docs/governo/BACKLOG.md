@@ -627,6 +627,19 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2485 | 24/12 | giro 2258: stadi: meno triangoli | giro (treno 25/12) | FATTO — su main con la 7.999.702 (25/12) | — | — | — | — |
 | PO-2490 | 24/12 | giro 2263: righe del mister legate alla settimana vera | giro (treno 25/12) | FATTO — su main con la 7.999.702 (25/12) | — | — | — | — |
 | PO-2491 | 24/12 | giro 2264: varianti dello spogliatoio | giro (treno 25/12) | FATTO — su main con la 7.999.702 (25/12) | — | — | — | — |
+| PO-2348 | 24/12 | giro 2121: il rialzo dopo il contrasto | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
+| PO-2372 | 24/12 | giro 2145: conclusioni dei compagni | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
+| PO-2394 | 24/12 | giro 2167: gesti preparati a passi nel pre-partita | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
+| PO-2427 | 24/12 | giro 2200: fluidità in partita | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
+| PO-2439 | 24/12 | giri 2212-2215: scatti e partenze delle gambe | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
+| PO-2451 | 24/12 | giri 2224-2226: chi sta fermo nelle scene fuori campo respira, il portiere del ritiro si rialza | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
+| PO-2458 | 24/12 | giro 2231: barba e baffi della tinta dei capelli | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
+| PO-2465 | 24/12 | giri 2238-2242: dopo partita più veloce, minuto vero del gol | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
+| PO-2480 | 24/12 | giro 2253: scene dell'eroe sui 90 minuti | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
+| PO-2486 | 24/12 | giro 2259: pallone a posto negli stadi | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
+| PO-2487 | 24/12 | giro 2260: stadi con meno triangoli | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
+| PO-2500 | 24/12 | giro 2273: highlights dell'eroe | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
+| PO-2505 | 24/12 | giri 2278-2279: il procuratore chiede della squadra del cuore | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
