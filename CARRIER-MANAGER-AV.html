@@ -51704,7 +51704,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
          dell'eroe] a fotogrammi lentissimi, dopo 2,6 s di parete il renderer non ha ancora COMINCIATO la conclusione: «non occupata» non
          vuol dire «finita». La riserva aspetta anche i suoi 2,6 s DI SCENA dalla risoluzione (a 20+ fps sono gia' passati). Rosso __CPM_NO_G103A. */
       if(_gv&&typeof ckR==='number'&&!window.__CPM_NO_G103A&&_c&&typeof _c.ck==='number'&&((_c.ck-ckR)<2.6||(o.waitPA&&!(_c.nb>0)&&(_c.ck-ckR)<8.6))&&Date.now()-(t0||Date.now())<_par103)/* sulle scene col tiro del compagno (waitPA) l'esito E' il 3D: finche' la conclusione non e' nemmeno cominciata non si rivela (tetto 8,6 s di scena) */{fxTimeout(()=>_rr(t0||Date.now(),ck0,pa,ckR,o0),180);return;}
-      if(_gv&&_c&&_c.on&&(_c.tl||_c.arc||((pa||o.waitPA)&&_c.pa))){const _ck=typeof _c.ck==='number'?_c.ck:null;
+      /* [giro 2207 PO-2434] TIRO DEL COMPAGNO PARATO: L'ESITO ARRIVA SUBITO DOPO LA PARATA. Misurato (partite vere, semi 82 e 84, terzo saliente):
+         il portiere respinge e poi per 2,5 s di scena il pallone rotola via da solo; quella coda («deflect») contava come conclusione ancora
+         in corso e il riquadro la aspettava tutta. La conclusione e' finita quando la respinta si e' vista: 0,5 s dopo il contatto. Vale solo
+         sulle scene che aspettano il tiro del compagno (waitPA); esito e testi non cambiano. Rosso __CPM_NO_G2207. */
+      const _fin2207=!!(o.waitPA&&_c&&_c.pat==='deflect'&&+_c.pt>=0.5&&!window.__CPM_NO_G2207);
+      if(_gv&&_c&&_c.on&&(_c.tl||_c.arc||((pa||o.waitPA)&&_c.pa&&!_fin2207))){const _ck=typeof _c.ck==='number'?_c.ck:null;
         if(ck0==null)ck0=_ck;const _r103=typeof ckR==='number'&&_ck!=null&&!window.__CPM_NO_G103A&&(_ck-ckR)<8.6;
         if((((_ck!=null&&ck0!=null)?(_ck-ck0):0)<6||_r103)&&Date.now()-(t0||Date.now())<_par103){fxTimeout(()=>_rr(t0||Date.now(),ck0,pa,ckR,o0),180);return;}
         o.cap=(Date.now()-(t0||Date.now())>=_par103)?'parete':'scena';o.rr103={ms:Date.now()-(t0||Date.now()),ck0:ck0,ck:_ck};}}catch(_e){}/* [giro 95] testimone: la riserva ha smesso di aspettare per un tetto (parete = fotogrammi troppo lenti, non giudicabile) */
