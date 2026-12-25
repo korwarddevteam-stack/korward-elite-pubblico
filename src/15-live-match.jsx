@@ -1847,7 +1847,7 @@ function _brainIn82(action,sit,pPos,stats,ex){ex=ex||{};const rew=(action&&actio
   const fam=rew==="goal"?"tiro":rew==="assist"?"assist":((sit&&sit.type==="def")||rew==="recovery")?"difesa":(st==="dribbling"?"dribbling":"altro");
   return{fam,stat:st,intent,x:(pPos&&pPos.x)||60,y:(pPos&&pPos.y)||50,stats:stats||{},mods:+ex.mods||0,mult:ex.mult==null?1:ex.mult,alta:!!ex.alta};}
 const _DOPPIE77={"Gol":1,"Possesso":1,"Tiri":1,"Tiri in porta":1,"Gol attesi (xG)":1};
-function PannelloLive2D({motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosaOsp,nomeEroe,numEroe,inColonna=false}){/* [giro 90 PO-292] inColonna: il pannello vive nella colonna a destra (PC e tablet orizzontale), non sopra il campo */
+function PannelloLive2D({minuto=99,motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosaOsp,nomeEroe,numEroe,inColonna=false}){/* [giro 90 PO-292] inColonna: il pannello vive nella colonna a destra (PC e tablet orizzontale), non sopra il campo */
   const [dati,setDati]=React.useState(null);
   const _no927=(typeof window!=='undefined'&&window.__CPM_NO927);/* ROSSO di collaudo: la stesura di prima, senza memoria e aperta d'ufficio */
   const [vista,setVista]=React.useState(_no927?"pag":_MEM927.vista);/* [7.922 collaudo PO: la tabella pagelle deve essere il default, un po' di statistiche sono gia' sopra] la striscia alta porta gia' possesso, tiri, in porta e xG: il pannello si apre su cio' che li' non c'e'. */
@@ -1922,7 +1922,9 @@ function PannelloLive2D({motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosa
   const prec=(q)=>q.passaggi>0?Math.round(100*(q.passOk||0)/q.passaggi):0;
   /* [giro 110 G180-27] al 1'-2' il possesso a tempo e' un campione di UN minuto: «100% · 0%» (misurato 86%·14% al 1', 90%·10% al 3'). Il motore stesso passa
      dal tempo ai passaggi solo da 40 in su (tabellino): sotto quella soglia la striscia dice «–» e la barra sta a meta'. Rosso __CPM_NO_G110_27. */
-  const _poco110=_g110(27)&&(((+A.passaggi)||0)+((+B.passaggi)||0))<40;
+  const _poco110=_g110(27)&&((((+A.passaggi)||0)+((+B.passaggi)||0))<40||(minuto<10&&!(typeof window!=='undefined'&&window.__CPM_NO_G2249)));
+  /* [giro 2249 PO-2476, test critico 24/12] in una partita di campionato vera le 40 passate arrivano gia' al 4'-5' e la quota da passaggi dice «3% · 97%»
+     (foto 7.999.698; 18/82 al 10', 33/67 al 25'): fino al 10' la striscia dice «–» anche con 40 passate. Rosso __CPM_NO_G2249. */
   /* [7.999.77 collaudo PO «brutte le statistiche con lo scroll, le mostrerei tutte»] a 412x915 il pannello (43%) teneva 9 righe
      su 16: gol, possesso, tiri, tiri in porta e xG erano ripetuti sotto la striscia alta e il tabellone che li mostrano gia'
      sulla stessa schermata. Nel pannello restano le voci che la striscia non ha, a righe piu' fitte: tutte visibili senza
@@ -13283,7 +13285,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
              si sovrappone piu' ai timbri dell'esito. Rosso __CPM_NO_LARGO292 = il pannello sopra il campo, come nella 177. */
           const _panCol292=_largo292()&&!isNarrow&&phase==="playing"&&!(typeof window!=='undefined'&&(window.__CPM_NO917||window.__CPM_NO918));
           try{if(typeof window!=='undefined')window.__CPM_PANCOL292=!!_panCol292;}catch(_e292){}/* letto dal riquadro «A disposizione» (panca64) */
-          const _pan918el=()=>(<PannelloLive2D motore={motoreRef.current}
+          const _pan918el=()=>(<PannelloLive2D minuto={clock} motore={motoreRef.current}
                     latoSx={isMatchHome?"home":"away"}
                     siglaSx={((homeTeamObj&&(homeTeamObj.a||homeTeamObj.n))||"CASA").slice(0,3).toUpperCase()}
                     siglaDx={((awayTeamObj&&(awayTeamObj.a||awayTeamObj.n))||"OSP").slice(0,3).toUpperCase()}
