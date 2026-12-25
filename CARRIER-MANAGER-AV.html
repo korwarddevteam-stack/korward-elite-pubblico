@@ -18628,7 +18628,7 @@ function buildFolla129(scene,planes,o){
       sec.occ++;
       _v.set((st.x/ob.W-0.5)*P.W,(tt-0.5)*P.L,0).applyMatrix4(wm);
       if(_E860){_e860.copy(_v);_E860.g.worldToLocal(_e860);if(Math.abs(_e860.x-_E860.x)<1.5&&_e860.z>_E860.z-2.9&&_e860.z<_E860.z+0.7){_n860++;continue;}}/* [giro 860] il posto del padre e le tre file davanti: liberi (il tifoso in piedi davanti gli copriva il viso) */
-      L.push({x:_v.x,y:_v.y,z:_v.z,yaw,st,ob,r1:rr(),r2:rr(),r3:rr()});
+      L.push({x:_v.x,y:_v.y,z:_v.z,yaw,st,ob,kC,r1:rr(),r2:rr(),r3:rr()});
     }
   }
   try{if(_E860&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined')window.__CPM_G860=Object.assign(window.__CPM_G860||{},{liberi:_n860});}catch(_e){}
@@ -18720,6 +18720,15 @@ function buildFolla129(scene,planes,o){
   const _R2583=_R2471&&!(typeof window!=='undefined'&&window.__CPM_NO_G2583);
   const R83s=_R2583?"float q83=(1.0-vip)*(1.0-hot)*(uQ.x>0.0?isH:1.0-isH)*step(rr*0.8+0.1,abs(uQ.x));standUp=max(standUp,step(0.5,iB.y)*q83*step(rr,0.86));":"";
   const R83b=_R2583?"if(q83>0.5&&ola<=0.5){dy=0.0;if(uQ.y<0.5)pose=rr<0.24?9.0:(rr<0.80?8.0:(rr<0.88?5.0:0.0));else{float b83=step(0.0,sin(uT*(4.0+2.0*rr)+ph*3.0));pose=rr<0.34?(b83>0.5?7.0:0.0):(rr<0.56?6.0:(rr<0.70?3.0:(rr<0.80?(b83>0.5?1.0:7.0):0.0)));}}":"";
+  /* [giro 2705 PO-2932 — rosso __CPM_NO_G2705] SI ABBRACCIA CHI C'E'. Chi sta sulla scala o accanto a un posto vuoto stendeva il braccio dritto nel
+     nulla. iC.z porta i vicini di fila (+2 alla destra del corpo, +4 alla sinistra): il braccio va dietro la schiena del vicino, con la mano sulla
+     spalla lontana; dove il vicino non c'e' quel braccio va su col pugno. Nessun triangolo in piu'. */
+  const _g2705=!(typeof window!=='undefined'&&window.__CPM_NO_G2705)&&_R1734;
+  let nVicini2705=0;if(_g2705){const G=new Map(),K=(x,y,z)=>Math.round(x)+'|'+Math.round(y*2)+'|'+Math.round(z);L.forEach(e=>{const k=K(e.x,e.y,e.z);if(!G.has(k))G.set(k,[]);G.get(k).push(e);});
+    L.forEach(e=>{e.v2705=0;if(e.tam)return;const cx=Math.cos(e.yaw),cz=-Math.sin(e.yaw);
+      for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(let h=-1;h<2;h++)for(const v of G.get(Math.round(e.x+i)+'|'+(Math.round(e.y*2)+h)+'|'+Math.round(e.z+j))||[]){if(v===e||v.tam||v.st.vip||v.st.steward||Math.abs(v.y-e.y)>0.2)continue;
+        const dx=v.x-e.x,dz=v.z-e.z,l=dx*cx+dz*cz,a=Math.abs(dx*cz-dz*cx);if(a<0.3&&Math.abs(l)<0.95&&Math.abs(v.st.col-e.st.col)<=e.kC)e.v2705|=l>0?1:2;}
+      if(e.v2705)nVicini2705++;});}
   const U={uT:{value:0},uEx:{value:0},uGs:{value:0},uQ:{value:new THREE.Vector2(0,0)},uG:{value:new THREE.Vector3(-1,0,-1)},uRH:{value:0.9},uR:{value:new THREE.Vector4(0,0,0,0)},uCo:{value:new THREE.Vector4(999,999,0,0)},uTe:{value:new THREE.Vector4(1,0,1,0)},uTs:{value:new THREE.Vector3(0,0,1)},uLu36:{value:0},uB75:{value:new THREE.Vector4(0,0,0,0)},uK75:{value:new THREE.Vector4(0.3,0.3,1,0)}};
   /* [giro 1736] sotto il bandierone copre-settore il tifoso sta basso: niente teste, sciarpe o bandierine che bucano la tela */
   const R36="{vec3 c36=vec3(instanceMatrix[3]);vec2 k36=uCo.z<0.0?c36.zx:c36.xz;float yF=k36.x>0.0?(uCo.z<0.0?999.0:uCo.x):uCo.y;dy-=1.1*step(abs(k36.y-(uCo.z<0.0?uCo.x:0.0)),abs(uCo.z))*step(c36.y,uCo.w)*smoothstep(yF,yF+0.6,c36.y);}";/* uCo.z negativo = bandierone sulla tribuna lunga z<0: assi scambiati, uCo.x = il suo centro */
@@ -18736,7 +18745,7 @@ function buildFolla129(scene,planes,o){
     else if(st.fam&&e.r2<0.6)va=27+vh%3;else if(st.cap)va=14+vh%4;else va=vh%14;if(e.tam)va=2*(vh%7)+(e.pari75||0);/* [giro 2675] pari = la destra sui quarti */
     iA[k*4]=va;iA[k*4+1]=st.ph||0;iA[k*4+2]=st.sp||1;iA[k*4+3]=st.clapP==null?1:st.clapP;
     iB[k*4]=st.isH?1:0;iB[k*4+1]=st.seated?1:0;iB[k*4+2]=e.tam||((ob.allowOla&&st.band==="low"&&!st.vip)?1:0);iB[k*4+3]=e.r3<0.5?1:0;
-    iC[k*4]=st.col/dK;iC[k*4+1]=ob.colsLow/dK;iC[k*4+2]=st.band==="low"?1:0;iC[k*4+3]=ob.inten;if(e.sc31){iC[k*4+3]+=2;iA[k*4]=(vh%14);iB[k*4+1]=_g2672()?(e.via72?0.3:0.2):0;/* [giro 2672] 0,3 = al gol lascia la sciarpa · 0,2 = la tiene */}/* [giro 1731] in piedi, braccia alte */
+    iC[k*4]=st.col/dK;iC[k*4+1]=ob.colsLow/dK;iC[k*4+2]=(st.band==="low"?1:0)+2*(e.v2705||0);iC[k*4+3]=ob.inten;if(e.sc31){iC[k*4+3]+=2;iA[k*4]=(vh%14);iB[k*4+1]=_g2672()?(e.via72?0.3:0.2):0;/* [giro 2672] 0,3 = al gol lascia la sciarpa · 0,2 = la tiene */}/* [giro 1731] in piedi, braccia alte */
     const dk=st.dk||1,sk=un(hx(st.skin),dk);
     cSh.set(st.steward?[214,232,40]:st.vip?[35,38,46]:un(hx(st.cloth),dk),k*3);cSk.set(sk,k*3);
     cHa.set(st.hair?un(hx(st.hair),dk):sk,k*3);
@@ -18853,6 +18862,9 @@ function buildFolla129(scene,planes,o){
         _g1730()?" if(isFlag>0.5&&sd>0.0)ang=vec4(2.45+0.42*sin(uT*3.4+ph*9.0),0.20,-0.35+0.25*sin(uT*3.4+ph*9.0-0.7),0.0);":" if(isFlag>0.5&&sd>0.0)ang=vec4(2.45,0.20,-0.35,0.0);",/* [giro 1730] ognuno sventola la sua, non tutte alla stessa inclinazione */
         _R2398?" if(isFlag>0.5&&sd>0.0&&desp>0.5)ang=vec4(1.05,0.25,0.10,0.10);":"",/* [giro 2398] gol subito: la bandierina si abbassa */
         G72?" if(w72>0.001){vec4 g72=cheer>0.5?mix(fe72(qa72,sd,L72,t72),fe72(qb72,sd,L72,t72),m72):mix(de72(qa72,sd,L72,t72),de72(qb72,sd,L72,t72),m72);if(isFlag<0.5||sd<0.0)ang=mix(ang,g72,w72);}":"",
+        _g2705&&G72?" {float n5=floor(iC.z*0.5+0.01),vi5=sd>0.0?mod(n5,2.0):step(1.5,n5),bra5=pose>3.5&&pose<4.5?1.0-w72:0.0;"+
+          "if(w72>0.001&&cheer>0.5&&sd*L72>0.0)bra5+=w72*mix(step(0.50,qa72)*step(qa72,0.64),step(0.50,qb72)*step(qb72,0.64),m72);"+
+          "if(isFlag>0.5&&sd>0.0)bra5=0.0;if(bra5>0.001)ang=mix(ang,vi5>0.5?vec4(1.50,-0.42,0.06,0.62):vec4(2.50+0.22*sin(uT*7.0+ph*5.0),0.35,0.12,0.25),bra5);}":"",
         G75?" if(k75>0.001&&isFlag<0.5&&isUmb<0.5){float t75=fract(q75*13.0);ang=mix(ang,t75<0.62?vec4(mix(2.92,2.40,uK75.z),0.22,mix(0.48,0.10,uK75.z),0.0):(t75<0.80?vec4(2.75,0.20,0.15,0.0):(sd>0.0?vec4(2.50+0.35*uK75.w,0.45,0.0,0.35):ang)),k75);}if(suona>0.5)ang=iB.z<2.5?bT75(sd,fract(va*0.5)<0.25?uK75.xy:uK75.yx,mix(uB75.y,uB75.x,isH)):bC75(sd,uK75.x,mix(uB75.y,uB75.x,isH));":"",
         " if(isUmb>0.5&&sd>0.0)ang=vec4(0.25,0.85,0.20,1.10);",
         " vec3 S=vec3(sd*0.205,1.38,0.0);",
@@ -18928,7 +18940,7 @@ function buildFolla129(scene,planes,o){
   let slots=0,occ=0;for(const k in per){slots+=per[k].slots;occ+=per[k].occ;}
   let sig=0;for(let k=0;k<n;k++){const e=L[k];sig=(sig*31+((e.x*100)|0)+((e.z*100)|0)*7+iA[k*4]*13+((iA[k*4+1]*1000)|0))|0;}/* firma del determinismo (guardiano folla) */
   const info={sig,n,slots,occ,ratio:slots?+(occ/slots).toFixed(4):0,dens:o.dens,per,capacity:o.capacity,fill:o.fill,awayFill:o.awayFill,planes:planes.length,
-    g1670:G16?1:0,vestiti:(()=>{const c=[0,0,0,0,0,0,0,0];if(G16)for(let k=0;k<n;k++)if(iA[k*4]<29.5)c[Math.max(0,Math.min(7,Math.round(((iB[k*4+3]%0.5)-0.02)/0.05)))]++;return c;})(),
+    g1670:G16?1:0,g2705:_g2705?{vicini:nVicini2705,gente:n}:null,corpi2705:()=>({m:Array.from(MAT.subarray(0,n*16)),c:Array.from(iC.subarray(0,n*4)),su:L.map(e=>e.tam||e.st.vip||e.st.steward?1:0)}),vestiti:(()=>{const c=[0,0,0,0,0,0,0,0];if(G16)for(let k=0;k<n;k++)if(iA[k*4]<29.5)c[Math.max(0,Math.min(7,Math.round(((iB[k*4+3]%0.5)-0.02)/0.05)))]++;return c;})(),
     forma:im.userData.forma499,triIst:cur.tri,tri:cur.triTot||n*cur.tri,atlas:cur.tex.length?AT.cv.width+"x"+AT.cv.height:null,spicchi:cur.sp||1,gpuMB:+(((cur.tex.length?AT.cv.width*AT.cv.height*4*1.333*2:0)+n*(64+48+36)+(cur.nv?cur.nv*32*(cur.sp||1)*2:0))/1048576).toFixed(1),buildMs:+(((typeof performance!=='undefined'?performance.now():0)-_t0)).toFixed(1)};
   if(_CPM_TEST&&typeof window!=='undefined')info.tifi2704=o.tifi2704||null;info.secondi2704=_biU2704?_biU2704.map(u=>u.value.toArray().map(v=>+v.toFixed(2))):null;info.abiti2704=(casa,osp)=>{const O={};for(const e of L){if(!e.st||e.st.vip||e.st.steward||!e.st.cloth)continue;const k=e.ob.key,q=(O[k]=O[k]||{casa:0,osp:0,sbagliati:0,z:[0,0]}),isH=!!e.st.isH;q[isH?'casa':'osp']++;if(!e.st.team&&e.st.nudo2704&&distTifo2704(e.st.nudo2704,isH?osp:casa)<30&&distTifo2704(e.st.nudo2704,isH?casa:osp)>=30)q.sbagliati++;}return O;};/* [giro 2704] solo banco: chi siede dove e coi colori di chi */
   try{if(typeof window!=='undefined')window.__CPM_FOLLA129=info;}catch(_e){}
