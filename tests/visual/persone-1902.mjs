@@ -17,7 +17,7 @@ const srv = await startServer(), b = await launchBrowser(); let ok = true; const
 async function braccio(nm, rosso, foto) {
   const S = nm === 'sala' ? SALA : Z[nm], ctx = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, deviceScaleFactor: 1.5 }), page = await ctx.newPage(); await installCdnRoutes(page);
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(r => { window.__CPM_GLB = true; if (r) window.__CPM_NO_G1902 = window.__CPM_NO_G1903 = window.__CPM_NO_G1904 = 1; }, rosso);
+  await page.addInitScript(r => { window.__CPM_GLB = true; if (r) window.__CPM_NO_G1902 = window.__CPM_NO_G1903 = window.__CPM_NO_G1904 = window.__CPM_NO_G2053 = 1; }, rosso);/* giro 2053: luci e cartelli piu' leggeri pagano il pubblico vero, il confronto e' con la sala di prima */
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`); await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(400);
   await page.evaluate(([c, p, bimbi]) => {
     const Or = THREE.WebGLRenderer; THREE.WebGLRenderer = function (o) { const r = new Or(o), R = r.render.bind(r); r.render = (s, k) => { if (k.isPerspectiveCamera && s.isScene) window.__SC = [s, k, r, R]; return R(s, k); }; return r; };

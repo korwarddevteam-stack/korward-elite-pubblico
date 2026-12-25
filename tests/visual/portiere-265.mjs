@@ -37,7 +37,12 @@ const srv = await startServer(), port = srv.address().port, b = await launchBrow
 
 async function tiro(sc, rosso) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-  await page.addInitScript(r => { window.__CPM_REC = true; window.__CPM_CINE = 1; if (r[0]) window.__CPM_NO_G265 = 1; if (r[1]) window.__CPM_PRESENT = 1; if (r[2]) window.__CPM_NO_G2031 = 1; }, [rosso, !!process.env.CPM_PRESENT, sc.p]); /* [giro 2031] SOLO nei rientri provocati, nei due bracci: la sonda manda il portiere a x 87 e il tetto d'uscita del 2031 non ce lo lascia arrivare; correva parallelo alla porta e la stessa frenata (1,8 u) contava come scarto di lato (1,18 u). Soglie invariate; nelle altre scene il 2031 resta acceso */
+  /* [giro 2032 PO-2259] DUE CAUSE DEL ROSSO CHE NON SONO NEL GIOCO. 1) Tiri spontanei: senza lo stacco di scena (spento sotto ?cpmtest=1) l'arco si arma a tratti
+     subito dopo la scelta, senza costruzione, e il portiere e' ancora in viaggio: 4,5-4,9 u/s al calcio. Come nel gioco (stacco attivo): 30 tiri su 30 fermo
+     (massimo 1,01 u/s). Ora i tiri girano SEMPRE con lo stacco. 2) Rientri: il tempo per scegliere (9/12/16 s di orologio) scadeva sul banco lento prima dei 2,5 s
+     di scena → «non giudicato». Qui il tempo per scegliere dura 90 s (il gioco arma il tempo RIMASTO, sempre un po' sotto i 9 s: percio' da 4 s in su): la frenata del portiere non dipende da lui. Soglie invariate. */
+  if (sc.p) await page.addInitScript(() => { const st = window.setTimeout; window.setTimeout = (f, ms, ...a) => st(f, ms > 4000 && ms <= 16000 ? 90000 : ms, ...a); });
+  await page.addInitScript(r => { window.__CPM_REC = true; window.__CPM_CINE = 1; if (r[0]) window.__CPM_NO_G265 = 1; if (r[1]) window.__CPM_PRESENT = 1; if (r[2]) window.__CPM_NO_G2031 = 1; }, [rosso, !!process.env.CPM_PRESENT || !sc.p, sc.p]); /* [giro 2031] SOLO nei rientri provocati, nei due bracci: la sonda manda il portiere a x 87 e il tetto d'uscita del 2031 non ce lo lascia arrivare; correva parallelo alla porta e la stessa frenata (1,8 u) contava come scarto di lato (1,18 u). Soglie invariate; nelle altre scene il 2031 resta acceso */
   try {
     await openMatch(page, port); await sleep(800);
     if (!await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), sc.gi)) { await page.close(); return { nonGiud: 'force fallito' }; }
@@ -53,7 +58,7 @@ async function tiro(sc, rosso) {
       await page.close();
       if (R.length < 4 || R[R.length - 1].ck - R[0].ck < 2.5) return { nonGiud: 'meno di 2,5 s di scena dopo il rilascio' };
       const iF = R.findIndex(f => f.ck - R[0].ck >= 2.5), F = R[iF]; if (F.ex == null) return { nonGiud: 'bersaglio del portiere non campionato' };
-      if (R.slice(0, iF + 1).some(f => f.ph !== 'hl_choose')) return { nonGiud: 'la fase di scelta e\' finita prima dei 2,5 s' };
+      { const q = R.slice(0, iF + 1).find(f => f.ph !== 'hl_choose'); if (q) return { nonGiud: `la fase di scelta non e' durata 2,5 s: ${q.ph} a ${(q.ck - R[0].ck).toFixed(2)} s` }; }
       let strada = 0, xMax = -99; for (let i = 0; i <= iF; i++) { if (i) strada += Math.hypot(R[i].gx - R[i - 1].gx, R[i].gz - R[i - 1].gz); xMax = Math.max(xMax, R[i].gx); }
       const px = PUNTO.x - 50, pz = (PUNTO.y - 50) * 0.68, d0p = Math.hypot(R[0].gx - px, R[0].gz - pz); let dPiu = 0, lat = 0;
       for (let i = 0; i <= iF; i++) { const f = R[i]; dPiu = Math.max(dPiu, Math.hypot(f.gx - px, f.gz - pz) - d0p); lat = Math.max(lat, Math.abs((f.gx - px) * (R[0].gz - pz) - (f.gz - pz) * (R[0].gx - px)) / Math.max(0.01, d0p)); }

@@ -556,6 +556,55 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2409 | 24/12 | giro 2182: corpi medio e leggero di nuovo sotto il limite di triangoli, dita invariate | giro (treno 24/12) | FATTO — su main con la 7.999.697 (24/12) | — | — | — | — |
 | PO-2419 | 24/12 | giro 2192: guardiano postura-1334 riparato (era la sonda a sbagliare) | giro (treno 24/12) | FATTO — su main con la 7.999.697 (24/12) | — | — | — | — |
 | PO-2429 | 24/12 | giro 2202: il video d'apertura spiega la partita con le parole della partita | giro (treno 24/12) | FATTO — su main con la 7.999.697 (24/12) | — | — | — | — |
+| PO-2382 | 24/12 | giro 2155: sul pullman della parata ognuno ha pelle, capelli e volto anche a pagina appena ricaricata | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
+| PO-2383 | 24/12 | giro 2156: in infermeria l'eroe e' seduto davvero sul lettino | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
+| PO-2407 | 24/12 | giro 2180: punizione messa in area, la camera scende dietro il giocatore e si vede la mischia | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
+| PO-2408 | 24/12 | giro 2181: esultanza sotto porta, la camera sceglie il lato libero e il portiere non copre il marcatore | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
+| PO-2410 | 24/12 | giro 2183: la vita della tuta non si strappa piu' sui pantaloni | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
+| PO-2411 | 24/12 | giro 2184: la manica della tuta non lascia una riga scura sulla mano, polsino dritto | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
+| PO-2412 | 24/12 | giro 2185: l'orlo dei pantaloni della tuta e' netto sulla scarpa | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
+| PO-2420 | 24/12 | giro 2193: il controllo delle texture salta i materiali invariati (-24/-28%) | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
+| PO-2421 | 24/12 | giro 2194: la pelle delle riserve passa dalla controluce, 7 programmi grafici doppi in meno | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
+| PO-2430 | 24/12 | giro 2203: gol del compagno sul cross, prima l'esultanza se il marcatore e' fuori dal quadro | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
+| PO-2435 | 24/12 | giro 2208: gambe all'impazzata negli highlights, compagni e avversari allo scatto vero con tetto di cadenza | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
+| PO-2259 | 24/12 | giro 2032: sul palo il portiere si tuffa anche se il pallone gli entra a portata in volo | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2260 | 24/12 | giro 2033: controprove del portiere piu' nette | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2261 | 24/12 | giro 2034: sul gol da cross senza ricevente il disegno non si ferma piu' col pallone in rete | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2280 | 24/12 | giro 2053: pubblico con corpi veri in sala stampa e beneficenza, calzoncini da seduti, camice e pigiami | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2369 | 24/12 | giro 2142: «Spazza via il pericolo» e' una spazzata vera, solo vicino alla nostra porta | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2384 | 24/12 | giro 2157: nella festa col secchio il pugno scende prima che salga il secchio | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2431 | 24/12 | giro 2204: entrando nell'esultanza la camera scavalca dall'alto chi e' fermo | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2436 | 24/12 | giro 2209: le gambe di compagni e avversari partono insieme al corpo | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2445 | 24/12 | giro 2218: nel selfie della festa l'eroe sta diritto col telefono in mano | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2392 | 24/12 | giro 2165: il controllo del gioco vero gioca coi modelli 3D accesi | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2422 | 24/12 | giro 2195: fluidita in partita e negli highlights | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2423 | 24/12 | giro 2196: il viso neutro delle teste cerca il vertice vicino in una griglia | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2424 | 24/12 | giro 2197: la mappa delle ombre fisse sul telefono si rifa di rado | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2437 | 24/12 | giro 2210: a fine costruzione dell'azione nessun giocatore si ferma di colpo | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2446 | 24/12 | giro 2219: nella festa le mani seguono il secchio mentre ruota | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2475 | 24/12 | giro 2248: Senza fretta: tempo di scelta negli highlights x4 (Accessibilita) | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2460 | 24/12 | giro 2233: offerte e Home: «Prestigio: loro N · voi M» | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2461 | 24/12 | giro 2234: striscia Sostieni/Idee piu' bassa e tocco 44 px a 360x640 | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2462 | 24/12 | giro 2235: consiglio tattico «prima del 74'» | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2463 | 24/12 | giro 2236: errori d'italiano (mixed zone, «!» nell'annuncio) | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2464 | 24/12 | giro 2237: notizia della settimana aperta con «Popolarita' in salita» | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2270 | 24/12 | giro 2043: scene fuori dal campo ripassate sulla 699: nessun taglio nuovo | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2281 | 24/12 | giro 2054: presentazione in Primavera nel campo piccolo | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2282 | 24/12 | giro 2055: scene fuori dal campo non si chiudono prima del tempo sui telefoni lenti | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2370 | 24/12 | giro 2143: il difensore che mura il tiro del compagno gli sta davanti | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2393 | 24/12 | giro 2166: rapporto: dove va l'attesa dell'ingresso in campo | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2425 | 24/12 | giro 2198: campo 2D: misura dal ResizeObserver | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2432 | 24/12 | giro 2205: tiro defilato: l'eroe intero nel quadro | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2433 | 24/12 | giro 2206: camera dietro l'eroe dopo il tiro fallito | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2438 | 24/12 | giro 2211: salto del pallone di fasce-364 e' lo scatto voluto | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2447 | 24/12 | giro 2220: palleggio con le mani sciolte e i piedi a terra | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2470 | 24/12 | giro 2243: in Home resta il conto della settimana | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2471 | 24/12 | giro 2244: in Primavera il mister parla ogni settimana | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2472 | 24/12 | giro 2245: la scelta dell'estate arriva prima del ritiro | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2473 | 24/12 | giro 2246: «Salta il galà» tasto principale fuori dai primi tre | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2474 | 24/12 | giro 2247: duello capocannoniere solo se recuperabile | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2476 | 24/12 | giro 2249: possesso della striscia corretto alla fonte | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
+| PO-2477 | 24/12 | giro 2250: intervallo: +25 energia all'eroe | giro (treno 25/12) | FATTO — su main con la 7.999.701 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
