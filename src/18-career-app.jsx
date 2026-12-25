@@ -11434,7 +11434,7 @@ const getThisWeekMatchday=()=>{
               let _cg=0,_ca=0,_rS=0,_rN=0; const _spGol=[],_spAst=[],_spVoto=[];
               _mhReal.forEach(m=>{_cg+=(m.goals||0);_spGol.push(_cg);_ca+=(m.assists||0);_spAst.push(_ca);if(m.rating>0){_rS+=m.rating;_rN++;_spVoto.push(Math.round(_rS/_rN*10)/10);}});
               return(
-                <div style={{display:"flex",justifyContent:"space-around",marginBottom:8,gap:4}}>
+                <div ref={(typeof window!=="undefined"&&window.__CPM_NO_G2656)?undefined:dueRighe2656} data-cpm="stagione2656" style={{display:"flex",justifyContent:"space-around",marginBottom:8,gap:4,...((typeof window!=="undefined"&&window.__CPM_NO_G2656)?{}:{flexWrap:"wrap",rowGap:10})}}>{/* [giro 2656 · PO-2883] col testo grande a 360 px «7,4 · Voto medio» usciva di 39 px: se le quattro colonne non ci stanno si va su due righe da due (dueRighe2656). Rosso __CPM_NO_G2656 */}
                   {[{l:L.matches,v:player.matches||0,c:TH.text},{l:L.goals,v:player.goals||0,c:TH.success,sp:_spGol},{l:L.assists,v:player.assists||0,c:TH.accent,sp:_spAst},...(avgRat?[{l:"Voto medio",v:avgRat.toFixed(1).replace(".",","),c:TH.warning,sp:_spVoto}]:[])].map((s,i)=>(
                     <div key={i} style={{textAlign:"center",flex:1}}>
                       <div className="cpm-num" style={{...fsTV(FS.display,FW.black),color:i===3?TINTE.oro:TINTE.testo,marginBottom:3}}>{s.v}</div>{/* [7.999.23] 32 -> 24 px · [PO-302 V2] 34 px Barlow Condensed, il voto in oro */}
@@ -11510,7 +11510,7 @@ const getThisWeekMatchday=()=>{
             <AnelloV2 v={_fat} col={_fc} label="Fatica"/>
           </div>
         </section>);})()}
-      {tab==="dashboard"&&_g235()&&(<div data-cpm="gradini235-home" style={{marginBottom:_sb(9),display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
+      {tab==="dashboard"&&_g235()&&(<div data-cpm="gradini235-home" ref={colonnaSola2657} style={{marginBottom:_sb(9),display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
           {(_g200x()&&player.contractExpired)?null:<GradiniV235 k="fiducia" l="Fiducia del mister" v={player.coachTrust||60}/>}{/* [giro 235] la stessa forma del Club; da svincolato niente fiducia (giro 200) */}
           <GradiniV235 k="popolarita" l="Popolarità" v={player.popularity||20}/>
       </div>)}
@@ -13516,7 +13516,7 @@ const getThisWeekMatchday=()=>{
                   {_g234()&&(pj||cv||sf)&&<div data-cpm="club-dettagli234" style={{flexBasis:"100%",minWidth:0,display:"flex",flexDirection:"column",gap:3}}>{_det234}</div>}
                 </div>
               </section>
-              {_g235()?<div data-cpm="gradini235-club" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
+              {_g235()?<div data-cpm="gradini235-club" ref={colonnaSola2657} style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
                 {(_g200x()&&player.contractExpired)?null:<GradiniV235 k="fiducia" l="Fiducia del mister" v={player.coachTrust||60}/>}
                 <GradiniV235 k="popolarita" l="Popolarità" v={player.popularity||20}/>
               </div>:

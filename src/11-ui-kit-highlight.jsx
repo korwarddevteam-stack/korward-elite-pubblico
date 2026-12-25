@@ -445,9 +445,27 @@ function GradiniV235({k,l,v}){
        nelle due caselle affiancate. L'etichetta prende lo spazio in piu', tacche e parola stanno in fondo, alla stessa altezza. Rosso __CPM_NO_G1384. */}
     <span style={{fontSize:FS.caption,fontWeight:FW.semibold,letterSpacing:"0.06em",textTransform:"uppercase",color:TINTE.sec,...((typeof window!=='undefined'&&window.__CPM_NO_G1384)?{}:{flex:"1 0 auto"})}}>{l}</span>
     <span data-cpm="tacche1384" style={{display:"flex",gap:4}}>{[1,2,3,4,5].map(i=><span key={i} style={{flex:"1 1 0",height:8,borderRadius:RAD.xs,background:i<=n?g.col:TINTE.anello}}/>)}</span>
-    <span style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:6}}><span style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.testo}}>{g.p[n-1]}</span><span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:TINTE.sec}}>{x}/100</span></span>
+    <span style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:6,...((typeof window!=="undefined"&&window.__CPM_NO_G2657)?{}:{flexWrap:"wrap",columnGap:6,rowGap:0})}}>{/* [giro 2657 · PO-2884] «64/100» col testo grande usciva dal riquadro di 36 px: ora va a capo sotto il gradino. Rosso __CPM_NO_G2657 */}<span style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.testo}}>{g.p[n-1]}</span><span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:TINTE.sec}}>{x}/100</span></span>
   </div>);}
 /* Sprint 33 C4 — SVG Sparkline */
+/* [giro 2657 · PO-2884] due caselle affiancate (Fiducia · Popolarità): se una parola non ci sta nella sua casella
+   («POPOLARITÀ» col testo grande a 360 px) le caselle vanno una sotto l'altra. */
+function colonnaSola2657(el){
+  if(!el||el._cs2657||(typeof window!=="undefined"&&window.__CPM_NO_G2657))return;el._cs2657=1;
+  const misura=()=>{el.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";
+    const esce=[...el.children].some(c=>{const q=c.getBoundingClientRect();return [...c.querySelectorAll("*")].some(x=>{if(x.children.length||!(x.textContent||"").trim())return false;const r=x.getBoundingClientRect();return r.width&&(r.right>q.right-2||x.scrollWidth>x.clientWidth+1);});});
+    if(esce)el.style.gridTemplateColumns="minmax(0,1fr)";};
+  misura();try{requestAnimationFrame(misura);if(typeof ResizeObserver!=="undefined"){let w=0;new ResizeObserver(()=>{const v=el.clientWidth;if(v!==w){w=v;misura();}}).observe(el);}}catch(_e){}
+}
+/* [giro 2656 · PO-2883] riga di numeri a colonne (Partite/Gol/Assist/Voto medio): se anche una colonna non ci sta (testo grande, telefono stretto)
+   le colonne diventano due per riga, mai tre più una. Si rimisura al cambio di larghezza. */
+function dueRighe2656(el){
+  if(!el||el._dr2526)return;el._dr2526=1;
+  const misura=()=>{const k=[...el.children];k.forEach(c=>{c.style.flex="1 1 0";c.style.minWidth="0";});
+    const stretta=k.some(c=>c.scrollWidth>c.clientWidth+1||[...c.querySelectorAll("*")].some(x=>!x.children.length&&x.scrollWidth>x.clientWidth+1));
+    k.forEach(c=>{c.style.flex=stretta?"1 1 calc(50% - 4px)":"1 1 0";c.style.minWidth=stretta?"min-content":"0";});};
+  misura();try{requestAnimationFrame(misura);if(typeof ResizeObserver!=="undefined"){let w=0;new ResizeObserver(()=>{const v=el.clientWidth;if(v!==w){w=v;misura();}}).observe(el);}}catch(_e){}
+}
 function Sparkline({data,color,width,height}){
   var w=width||100;var h=height||30;var c=legCol944(color||TH.primary);/* [7.944] la tinta si alza sul fondo scuro: qui il colore arriva dal club, non dalla palette */
   if(!data||data.length<2)return <svg width={w} height={h}></svg>;

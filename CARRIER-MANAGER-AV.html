@@ -16635,9 +16635,27 @@ function GradiniV235({k,l,v}){
        nelle due caselle affiancate. L'etichetta prende lo spazio in piu', tacche e parola stanno in fondo, alla stessa altezza. Rosso __CPM_NO_G1384. */}
     <span style={{fontSize:FS.caption,fontWeight:FW.semibold,letterSpacing:"0.06em",textTransform:"uppercase",color:TINTE.sec,...((typeof window!=='undefined'&&window.__CPM_NO_G1384)?{}:{flex:"1 0 auto"})}}>{l}</span>
     <span data-cpm="tacche1384" style={{display:"flex",gap:4}}>{[1,2,3,4,5].map(i=><span key={i} style={{flex:"1 1 0",height:8,borderRadius:RAD.xs,background:i<=n?g.col:TINTE.anello}}/>)}</span>
-    <span style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:6}}><span style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.testo}}>{g.p[n-1]}</span><span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:TINTE.sec}}>{x}/100</span></span>
+    <span style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:6,...((typeof window!=="undefined"&&window.__CPM_NO_G2657)?{}:{flexWrap:"wrap",columnGap:6,rowGap:0})}}>{/* [giro 2657 · PO-2884] «64/100» col testo grande usciva dal riquadro di 36 px: ora va a capo sotto il gradino. Rosso __CPM_NO_G2657 */}<span style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.testo}}>{g.p[n-1]}</span><span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:TINTE.sec}}>{x}/100</span></span>
   </div>);}
 /* Sprint 33 C4 — SVG Sparkline */
+/* [giro 2657 · PO-2884] due caselle affiancate (Fiducia · Popolarità): se una parola non ci sta nella sua casella
+   («POPOLARITÀ» col testo grande a 360 px) le caselle vanno una sotto l'altra. */
+function colonnaSola2657(el){
+  if(!el||el._cs2657||(typeof window!=="undefined"&&window.__CPM_NO_G2657))return;el._cs2657=1;
+  const misura=()=>{el.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";
+    const esce=[...el.children].some(c=>{const q=c.getBoundingClientRect();return [...c.querySelectorAll("*")].some(x=>{if(x.children.length||!(x.textContent||"").trim())return false;const r=x.getBoundingClientRect();return r.width&&(r.right>q.right-2||x.scrollWidth>x.clientWidth+1);});});
+    if(esce)el.style.gridTemplateColumns="minmax(0,1fr)";};
+  misura();try{requestAnimationFrame(misura);if(typeof ResizeObserver!=="undefined"){let w=0;new ResizeObserver(()=>{const v=el.clientWidth;if(v!==w){w=v;misura();}}).observe(el);}}catch(_e){}
+}
+/* [giro 2656 · PO-2883] riga di numeri a colonne (Partite/Gol/Assist/Voto medio): se anche una colonna non ci sta (testo grande, telefono stretto)
+   le colonne diventano due per riga, mai tre più una. Si rimisura al cambio di larghezza. */
+function dueRighe2656(el){
+  if(!el||el._dr2526)return;el._dr2526=1;
+  const misura=()=>{const k=[...el.children];k.forEach(c=>{c.style.flex="1 1 0";c.style.minWidth="0";});
+    const stretta=k.some(c=>c.scrollWidth>c.clientWidth+1||[...c.querySelectorAll("*")].some(x=>!x.children.length&&x.scrollWidth>x.clientWidth+1));
+    k.forEach(c=>{c.style.flex=stretta?"1 1 calc(50% - 4px)":"1 1 0";c.style.minWidth=stretta?"min-content":"0";});};
+  misura();try{requestAnimationFrame(misura);if(typeof ResizeObserver!=="undefined"){let w=0;new ResizeObserver(()=>{const v=el.clientWidth;if(v!==w){w=v;misura();}}).observe(el);}}catch(_e){}
+}
 function Sparkline({data,color,width,height}){
   var w=width||100;var h=height||30;var c=legCol944(color||TH.primary);/* [7.944] la tinta si alza sul fondo scuro: qui il colore arriva dal club, non dalla palette */
   if(!data||data.length<2)return <svg width={w} height={h}></svg>;
@@ -97736,7 +97754,7 @@ const getThisWeekMatchday=()=>{
               let _cg=0,_ca=0,_rS=0,_rN=0; const _spGol=[],_spAst=[],_spVoto=[];
               _mhReal.forEach(m=>{_cg+=(m.goals||0);_spGol.push(_cg);_ca+=(m.assists||0);_spAst.push(_ca);if(m.rating>0){_rS+=m.rating;_rN++;_spVoto.push(Math.round(_rS/_rN*10)/10);}});
               return(
-                <div style={{display:"flex",justifyContent:"space-around",marginBottom:8,gap:4}}>
+                <div ref={(typeof window!=="undefined"&&window.__CPM_NO_G2656)?undefined:dueRighe2656} data-cpm="stagione2656" style={{display:"flex",justifyContent:"space-around",marginBottom:8,gap:4,...((typeof window!=="undefined"&&window.__CPM_NO_G2656)?{}:{flexWrap:"wrap",rowGap:10})}}>{/* [giro 2656 · PO-2883] col testo grande a 360 px «7,4 · Voto medio» usciva di 39 px: se le quattro colonne non ci stanno si va su due righe da due (dueRighe2656). Rosso __CPM_NO_G2656 */}
                   {[{l:L.matches,v:player.matches||0,c:TH.text},{l:L.goals,v:player.goals||0,c:TH.success,sp:_spGol},{l:L.assists,v:player.assists||0,c:TH.accent,sp:_spAst},...(avgRat?[{l:"Voto medio",v:avgRat.toFixed(1).replace(".",","),c:TH.warning,sp:_spVoto}]:[])].map((s,i)=>(
                     <div key={i} style={{textAlign:"center",flex:1}}>
                       <div className="cpm-num" style={{...fsTV(FS.display,FW.black),color:i===3?TINTE.oro:TINTE.testo,marginBottom:3}}>{s.v}</div>{/* [7.999.23] 32 -> 24 px · [PO-302 V2] 34 px Barlow Condensed, il voto in oro */}
@@ -97812,7 +97830,7 @@ const getThisWeekMatchday=()=>{
             <AnelloV2 v={_fat} col={_fc} label="Fatica"/>
           </div>
         </section>);})()}
-      {tab==="dashboard"&&_g235()&&(<div data-cpm="gradini235-home" style={{marginBottom:_sb(9),display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
+      {tab==="dashboard"&&_g235()&&(<div data-cpm="gradini235-home" ref={colonnaSola2657} style={{marginBottom:_sb(9),display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
           {(_g200x()&&player.contractExpired)?null:<GradiniV235 k="fiducia" l="Fiducia del mister" v={player.coachTrust||60}/>}{/* [giro 235] la stessa forma del Club; da svincolato niente fiducia (giro 200) */}
           <GradiniV235 k="popolarita" l="Popolarità" v={player.popularity||20}/>
       </div>)}
@@ -99818,7 +99836,7 @@ const getThisWeekMatchday=()=>{
                   {_g234()&&(pj||cv||sf)&&<div data-cpm="club-dettagli234" style={{flexBasis:"100%",minWidth:0,display:"flex",flexDirection:"column",gap:3}}>{_det234}</div>}
                 </div>
               </section>
-              {_g235()?<div data-cpm="gradini235-club" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
+              {_g235()?<div data-cpm="gradini235-club" ref={colonnaSola2657} style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
                 {(_g200x()&&player.contractExpired)?null:<GradiniV235 k="fiducia" l="Fiducia del mister" v={player.coachTrust||60}/>}
                 <GradiniV235 k="popolarita" l="Popolarità" v={player.popularity||20}/>
               </div>:
