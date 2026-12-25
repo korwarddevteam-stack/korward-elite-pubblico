@@ -11545,10 +11545,10 @@ function calcSquadRole(player){
   if(ovr>=68&&trust>=55&&avgRat>=6.2)return'rotazione';
   if(ovr>=58&&trust>=40)return'riserva';
   return'primavera';})();
-  if(typeof window!=='undefined'&&window.__CPM_NO_G2437)return _r0;
-  const _cp=(player.club&&(player.club.prestige||player.club.p))||0;if(!_cp)return _r0;
+  if(typeof window!=='undefined'&&(window.__CPM_NO_G2437||window.__CPM_NO_G2437R))return _r0;
+  const _cp=(player.club&&(player.club.prestige||player.club.p))||0;if(!_cp||(player.age||25)>30)return _r0;/* [ritaratura 25/12] chi e' in calo (31+) non ha il posto minimo: difficolta-156 fase «declino» */
   const _mg=ovr-_cp,_o=['primavera','riserva','rotazione','titolare','leader'];
-  const _pav=_mg>=-3?'titolare':_mg>=-10?'rotazione':_mg>=-18?'riserva':'primavera';
+  const _pav=_mg>=-3?'rotazione':_mg>=-12?'riserva':'primavera';/* [ritaratura 25/12] il posto minimo non rende MAI titolare: evita solo la Primavera (difficolta-156) */
   return _o.indexOf(_pav)>_o.indexOf(_r0)?_pav:_r0;
 }
 
@@ -88926,16 +88926,16 @@ function tettoFid2099(p){const M=((p&&p.matchHistory)||[]).filter(m=>m&&m.rating
   return Math.max(55,Math.min(100,Math.round(55+(avg-6.3)*30+g*5)));}
 /* [giro 2437 · PO-2664] I VOTI MUOVONO LA FIDUCIA, PIANO (scelta di Antonio 25/12 20:08 «Voti e posto minimo»). Misurato sulla 7.999.719:
    in 19 settimane di partite con voti 7,1-7,3 la fiducia del mister restava ferma (64,4) e un ovr 91 in un club da 99 e' finito «primavera»
-   a fiducia 5: la fiducia saliva solo con le risposte. Ora ogni partita NUOVA col voto sposta la fiducia: >=7,5 +1,0 · >=7,0 +0,6 · >=6,5 +0,2 ·
+   a fiducia 5: la fiducia saliva solo con le risposte. Ora ogni partita NUOVA col voto sposta la fiducia: [ritarato] >=7,5 +0,6 · >=7,0 +0,25 · 6,0-7,0 nulla ·
    <=6,0 -0,3 · <=5,5 -0,8 · <=5,0 -1,2 (tetto dei risultati del giro 2099 invariato: frenoFid2099 lo applica a ogni rialzo). Si legge da
    matchHistory, quindi vale per partita dal vivo, simulata e della Nazionale, senza toccare i punti in cui la partita si chiude. Al primo
    passaggio (salvataggi vecchi) si contano solo le partite gia' presenti come viste: niente arretrati. Rosso __CPM_NO_G2437 = come prima. */
-function votiFid2437(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2437)return p;}catch(_e){}
+function votiFid2437(p){try{if(typeof window!=='undefined'&&(window.__CPM_NO_G2437||window.__CPM_NO_G2437V))return p;}catch(_e){}
   if(!p||p.proStatus!=='pro')return p;const H=p.matchHistory||[];const s=p.season||1;const n=H.length;const f=p.fidN2437;
   if(!f||f.s!==s){return {...p,fidN2437:{s,n}};}
   if(f.n===n)return p;if(n<f.n)return {...p,fidN2437:{s,n}};
   let d=0;for(let i=f.n;i<n;i++){const m=H[i];if(!m||m.rating==null||m.nonConvocato||m.squalificato||m.svincolato)continue;const r=+m.rating||0;
-    d+=r>=7.5?1:r>=7?0.6:r>=6.5?0.2:r<=5?-1.2:r<=5.5?-0.8:r<=6?-0.3:0;}
+    d+=r>=7.5?0.6:r>=7?0.25:r<=5?-1.2:r<=5.5?-0.8:r<=6?-0.3:0;/* [ritaratura 25/12: il voto neutro del guardiano difficolta-156 e' ~6,75 e non deve spostare nulla] */}
   const cur=+p.coachTrust||0;const v=Math.max(0,Math.min(100,Math.round((cur+d)*10)/10));
   return {...p,coachTrust:v,fidN2437:{s,n}};}
 function frenoFid2099(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2099)return p;}catch(_e){}
