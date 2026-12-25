@@ -978,7 +978,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
     const _m915=misuraProvini915(results),_on915=_g915();/* [giro 915 · PO-467 d] il titolo segue la misura delle offerte, non il voto del singolo provino */
     const _fa=_on915?_m915.fascia:(_r>=7.5?3:_r>=6.5?2:_r>=5.5?1:0);
     const _emoji=["😕","🙂","👏","🌟"][_fa];
-    const _title=["Provino in salita","Prova sufficiente","Bella prova, gli scout ti hanno notato","Prestazione da predestinato!"][_fa];
+    const _title=(_on915&&!(typeof window!=="undefined"&&window.__CPM_NO_G2752)?["I club per ora restano alla finestra","I club ti stanno valutando","Gli scout ti hanno notato","I club più forti ti vogliono"]:["Provino in salita","Prova sufficiente","Bella prova, gli scout ti hanno notato","Prestazione da predestinato!"])[_fa];/* [giro 2752 · PO-2979] la fascia misura l'interesse dei club sui tre provini insieme: il titolo lo dice con parole di club, non con un giudizio sulla prova («Prova sufficiente» dopo un 8 sembrava un brutto voto). Rosso __CPM_NO_G2752 */
     const _mis915=!_on915?null:_m915.k>=3
       ?`Con ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")} ${_m915.proj>50?"ti cercheranno tre club fra i più forti.":"ti cercheranno due club di fascia più bassa: per i più forti serviva un provino migliore."}`
       :`${_g2653()&&_m915.k<=1?"":`Finora ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")}. `}${_m915.proj>50?"Così ti cercheranno i club più forti.":"Per i club più forti serve ancora qualcosa in più."}`;

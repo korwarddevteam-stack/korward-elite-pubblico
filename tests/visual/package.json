@@ -1767,6 +1767,7 @@
     "home-1644": "node home-1644.mjs",
     "avviso-1645": "node avviso-1645.mjs",
     "provino-1641": "node provino-1641.mjs",
+    "titolo-2752": "node titolo-2752.mjs && node titolo-2752.mjs --rosso",
     "provini-915": "node provini-915.mjs",
     "offerte-924": "node offerte-924.mjs",
     "scelte-201": "node scelte-201.mjs && (CPM_ROSSO332=1 node scelte-201.mjs; test $? -eq 1)",
