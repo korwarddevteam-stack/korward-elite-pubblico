@@ -8,8 +8,8 @@ const srv = await startServer(), b = await launchBrowser(), page = await b.newPa
 const err = []; page.on('pageerror', e => err.push(e.message.slice(0, 140)));
 const save = { phase: 'career', player: { name: PR.nome, nation: 'Italia', avatarId: 0, proStatus: 'pro', season: s0, week: 1, weekLived: false, age: PR.eta, ovr: v, tutorialDone: true, position: PR.pos, club: { id: PR.id, n: PR.n, a: PR.n.slice(3, 6).toUpperCase(), p: PR.p, c: '#7a1f1f', c2: '#fff', nat: '🇮🇹', lg: PR.lg },
   stats: Object.fromEntries(['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].map(k => [k, v])), form: 65, morale: 62, fatigue: 10, coachTrust: 62, popularity: 25, matchHistory: [], log: [],
-  contract: { duration: 5, wage: 9000, expiresAtSeason: s0 + 5 }, estateSeason955: s0, campDone: true, presidentModalSeason: s0, jerseyNumSeason: s0, drawSeen: s0, mercatoSeen: s0, presentSeason: s0 } };
-await page.addInitScript(([d, r, seme]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (r) for (const g of [2393, 2394, 2395, 2396]) window['__CPM_NO_G' + g] = 1;
+  contract: { duration: +process.env.CPM_CONTR || 5, wage: 9000, expiresAtSeason: s0 + (+process.env.CPM_CONTR || 5) }, estateSeason955: s0, campDone: true, presidentModalSeason: s0, jerseyNumSeason: s0, drawSeen: s0, mercatoSeen: s0, presentSeason: s0 } };
+await page.addInitScript(([d, r, seme]) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (r) for (const g of [2393, 2394, 2395, 2396, 2631]) window['__CPM_NO_G' + g] = 1;
   let x = seme * 7919 + 1; Math.random = () => { x = (x * 48271) % 2147483647; return x / 2147483647; }; if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(d)); }, [save, ROSSO, seme]);
 await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1200);
@@ -35,5 +35,7 @@ const f = await snap(), seg = R.filter(x => /^wi_(seg|s93)_|infortunato_posto|ca
 console.log(`== ${PR.nome} seme ${seme} ${ROSSO ? 'ROSSO' : 'VERDE'} · fine s${f.season} w${f.week} · settimane con una scelta ${R.length} · scelte che tornano ${seg.length} (nuove ${nuovi.length}) in ${NS} stagioni · per stagione ${[...Array(NS)].map((_, i) => seg.filter(x => x.s === s0 + i).length).join('/')}`);
 console.log(`   morale ${f.morale} forma ${f.form} fiducia ${f.coachTrust} intesa ${f.teamChemistry} pop ${f.popularity} conto ${f.bankBalance} · errori ${err.length} ${err[0] || ''}`);
 if (process.env.CPM_TUTTO) for (const x of seg) console.log(`s${x.s} w${x.w} ${x.id} | ${x.txt}${x.ric ? ' | ' + x.ric.q + ': ' + x.ric.s : ''}`);
+{ const st = R.filter(x => /^wi_st_/.test(x.id || '')); console.log(`   memoria lunga (2631) ${st.length} · diverse ${new Set(st.map(x => x.id)).size} · per stagione ${[...Array(NS)].map((_, i) => st.filter(x => x.s === s0 + i).length).join(' ')} · settimane con scelta mai vista prima ${R.filter((x, i) => !R.slice(0, i).some(z => z.id === x.id)).length}/${R.length}`);
+  if (process.env.CPM_STORIA) for (const x of st) console.log(`s${x.s} w${x.w} ${x.id} | ${x.txt}`); }
 if (/\{\w+\}/.test(R.map(x => x.txt).join(' '))) console.log('SEGNAPOSTO VUOTO: ' + R.filter(x => /\{\w+\}/.test(x.txt)).map(x => x.id + ' ' + x.txt).join(' || '));
 await b.close(); srv.close();

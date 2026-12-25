@@ -20,7 +20,7 @@ try {
     const mot = [];
     const page = await browser.newPage({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
     await installCdnRoutes(page);
-    await page.addInitScript(([d, r]) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G1645 = 1;
+    await page.addInitScript(([d, r]) => { window.__CPM_GLB = false; window.__CPM_NO_G2654 = 1; /* [giro 2654] nel gioco di oggi il suggerimento non esce piu' il primo giorno: qui si tiene il percorso di prima per provare la regola «mai sopra la nuvoletta» */ if (r) window.__CPM_NO_G1645 = 1;
       if (!sessionStorage.getItem('p1645')) { localStorage.clear(); for (const k in d) localStorage.setItem(k, d[k]); sessionStorage.setItem('p1645', '1'); } }, [INIT, braccio === 'rosso']);
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 90000 });
     await page.waitForSelector('[data-cpm="prossima-v2"]', { timeout: 90000 }); await sleep(2000);

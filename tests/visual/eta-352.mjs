@@ -34,6 +34,8 @@ const GIUDICE = {
 };
 /* testi che nominano eta' o anzianita' ma non la presuppongono nell'eroe (dichiarati, col perche') */
 const NEUTRI = [
+  [/Il più piccolo della rosa si siede|ragazzi del tuo primo allenatore ti scrive|c'è qualcuno che guarda una tua vecchia foto|c'è ancora quel vecchio biglietto/, "giro 2631: il piu' giovane e' un compagno, l'eroe ha almeno 4 anni piu' di lui"],
+  [/un veterano aveva allenato te/, "giro 2631: esce solo con l'eroe di 28 anni o piu'"],
   [/ragazzo della Primavera ti chiede|giocatore della primavera ti chiede/i, "l'eroe e' il piu' grande: condizione «pro»"],
   [/vecchio video da ragazzino/, 'ricordo, vale a ogni eta\''],
   [/ragazzi della scuola calcio|ai suoi ragazzi|Due ragazzi del tuo primo|ispirare i giovani|i ragazzi ripetono/, "i ragazzi sono altri, l'eroe e' il modello"],
