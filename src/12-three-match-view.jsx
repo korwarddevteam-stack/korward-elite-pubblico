@@ -21189,6 +21189,9 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           if(_a._locoClips&&(!_a._isGk||_pl89||(_a._l89&&_a._locoName&&_a._locoName!=='run'))&&!_a._isRef&&!_wk245&&_a._locoName!=='walk'&&!(typeof window!=='undefined'&&window.__CPM_NO518)){
             _a._locoDwell=Math.max(0,(_a._locoDwell||0)-dt);
             if(_a._isGk)_a._l89=1;
+            const _rel2613=(_gsp>0.03&&(_a._locoName==='strL'||_a._locoName==='strR')&&!_a._isGk&&!(typeof window!=='undefined'&&window.__CPM_NO_G2613))?Math.abs(((Math.atan2(_gdx,_gdz)-_a.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI):9;
+            /* [giro 2613 PO-2840 — rosso __CPM_NO_G2613] chi corre col passo laterale e intanto si e' girato verso dove va torna subito alla corsa in avanti: l'attesa di 0,25 s fra due cambi teneva il passo laterale per 3-8 fotogrammi con il corpo gia' a 0-29 gradi dalla direzione di corsa (semi 46, 47, 50, 51, 59). Sotto 0,6 rad (34 gradi) l'attesa non vale; l'entrata nel laterale resta a 0,9 rad, quindi niente sfarfallio. */
+            if(_rel2613<0.6)_a._locoDwell=0;
             if((_a._isGk?(!_pl89||_gsp>0.01):_gsp>0.03)&&_a._locoDwell<=0){
               const _mvA=Math.atan2(_gdx,_gdz);let _rel=((_mvA-_a.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
               const _wantL=(_a._isGk&&!_pl89)||Math.abs(_rel)<0.9?'run':Math.abs(_rel)>2.35?'back':(_rel>0?'strL':'strR');
