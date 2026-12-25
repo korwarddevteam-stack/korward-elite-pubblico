@@ -860,6 +860,93 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2756 | 25/12 | giro 2529: controlli compagni riparati | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
 | PO-2761 | 25/12 | giro 2534: gente fitta dietro le transenne | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
 | PO-2766 | 25/12 | giro 2539: tiro al volo: pallone sul piede | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2554 | 25/12 | giro 2327: braccia del portiere aperte lungo tutto il tuffo | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2632 | 25/12 | giro 2405: il portiere si stacca in tempo sul tiro del compagno e sull'incornata | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2633 | 25/12 | giro 2406: parata bassa stesa raso | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2634 | 25/12 | giro 2407: presa a terra sul tiro debole | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2707 | 25/12 | giro 2480: campagna illuminata di notte al posto della fascia nera | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2734 | 25/12 | giro 2507: viso dell'ufficio con i colori della figurina | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2750 | 25/12 | giro 2523: schermate nuove di oggi su telefoni piccoli e testo grande | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2752 | 25/12 | giro 2525: doppioni nelle schermate nuove tolti | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2753 | 25/12 | giro 2526: citta' vera del club di casa dietro gli spalti in partita | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2754 | 25/12 | giro 2527: palazzi con le finestre fino a terra | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2771 | 25/12 | giro 2544: Home guidata: carta Prossima col tasto principale in cima | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2772 | 25/12 | giro 2545: Home: riga dei passi | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2773 | 25/12 | giro 2546: Home: un tasto solo finche' Simula non serve | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2774 | 25/12 | giro 2547: Home: frasi intere al posto delle sigle di settimana | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2775 | 25/12 | giro 2548: Home: via i doppioni | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2845 | 25/12 | giro 2618: ginocchia dello stesso colore delle braccia | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2846 | 25/12 | giro 2619: viso, mani e capelli del mister come la figurina nello spogliatoio | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2847 | 25/12 | giro 2620: ogni club ha il suo presidente, viso diverso | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2848 | 25/12 | giro 2621: autografi con otto tifosi diversi e pelle come nel ritratto | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2849 | 25/12 | giro 2622: viso intero anche con la rete lenta | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2890 | 25/12 | giro 2663: allo spot e a scuola calcio il viso dell'eroe ha il colore della figurina | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2883 | 25/12 | giro 2656: testo grande: La tua stagione senza tagli in Home | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2884 | 25/12 | giro 2657: testo grande: Popolarita' senza tagli in Home e nel Club | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2878 | 25/12 | giro 2651: in Stagione, Club e Carriera una riga col prossimo passo | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2879 | 25/12 | giro 2652: in Home niente titolo dello sponsor doppio e un tasto solo per lo svincolato | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2776 | 25/12 | giro 2549: schermate senza informazioni doppie (Club, Profilo, Nazionale, Coppe, pre-partita, formazioni, dopo partita, bilancio, apertura) | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2777 | 25/12 | giro 2550: schermate senza informazioni doppie (Club, Profilo, Nazionale, Coppe, pre-partita, formazioni, dopo partita, bilancio, apertura) | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2778 | 25/12 | giro 2551: schermate senza informazioni doppie (Club, Profilo, Nazionale, Coppe, pre-partita, formazioni, dopo partita, bilancio, apertura) | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2779 | 25/12 | giro 2552: schermate senza informazioni doppie (Club, Profilo, Nazionale, Coppe, pre-partita, formazioni, dopo partita, bilancio, apertura) | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2780 | 25/12 | giro 2553: schermate senza informazioni doppie (Club, Profilo, Nazionale, Coppe, pre-partita, formazioni, dopo partita, bilancio, apertura) | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2781 | 25/12 | giro 2554: schermate senza informazioni doppie (Club, Profilo, Nazionale, Coppe, pre-partita, formazioni, dopo partita, bilancio, apertura) | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2782 | 25/12 | giro 2555: schermate senza informazioni doppie (Club, Profilo, Nazionale, Coppe, pre-partita, formazioni, dopo partita, bilancio, apertura) | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2783 | 25/12 | giro 2556: schermate senza informazioni doppie (Club, Profilo, Nazionale, Coppe, pre-partita, formazioni, dopo partita, bilancio, apertura) | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2784 | 25/12 | giro 2557: schermate senza informazioni doppie (Club, Profilo, Nazionale, Coppe, pre-partita, formazioni, dopo partita, bilancio, apertura) | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2785 | 25/12 | giro 2558: schermate senza informazioni doppie (Club, Profilo, Nazionale, Coppe, pre-partita, formazioni, dopo partita, bilancio, apertura) | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2868 | 25/12 | giro 2641: finestre, interviste, scene, Club, Profilo, Opzioni e diario senza scritte ripetute | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2869 | 25/12 | giro 2642: finestre, interviste, scene, Club, Profilo, Opzioni e diario senza scritte ripetute | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2870 | 25/12 | giro 2643: finestre, interviste, scene, Club, Profilo, Opzioni e diario senza scritte ripetute | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2871 | 25/12 | giro 2644: finestre, interviste, scene, Club, Profilo, Opzioni e diario senza scritte ripetute | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2872 | 25/12 | giro 2645: finestre, interviste, scene, Club, Profilo, Opzioni e diario senza scritte ripetute | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2873 | 25/12 | giro 2646: finestre, interviste, scene, Club, Profilo, Opzioni e diario senza scritte ripetute | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2874 | 25/12 | giro 2647: finestre, interviste, scene, Club, Profilo, Opzioni e diario senza scritte ripetute | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2875 | 25/12 | giro 2648: finestre, interviste, scene, Club, Profilo, Opzioni e diario senza scritte ripetute | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2876 | 25/12 | giro 2649: finestre, interviste, scene, Club, Profilo, Opzioni e diario senza scritte ripetute | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2877 | 25/12 | giro 2650: finestre, interviste, scene, Club, Profilo, Opzioni e diario senza scritte ripetute | giro (treno 25/12) | FATTO — su main con la 7.999.714 (25/12) | — | — | — | — |
+| PO-2675 | 25/12 | giro 2448: festa vicino: chi festeggia si vede da vicino | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2676 | 25/12 | giro 2449: serata di presentazione da vicino | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2677 | 25/12 | giro 2450: autista del pullman: una persona vera al volante | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2762 | 25/12 | giro 2535: gente fitta e vestita davanti alla parata | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2763 | 25/12 | giro 2536: tifosi con un viso: occhi, bocca che canta, barba, capelli | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2764 | 25/12 | giro 2537: tifosi con maniche lunghe, polsini e mani | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2765 | 25/12 | giro 2538: bandiere di stoffa con pieghe e stemma, sciarpe non a griglia | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2786 | 25/12 | giro 2559: presentazione della squadra diversa per club e stagione | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2796 | 25/12 | giro 2569: scene 3D delle scelte di vita: pezzo comune | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2797 | 25/12 | giro 2570: casa al mare con la famiglia | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2798 | 25/12 | giro 2571: matrimonio in 3D | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2799 | 25/12 | giro 2572: nascita di un figlio in 3D | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2800 | 25/12 | giro 2573: acquisti: casa, villa, auto, barca, ristorante in 3D | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2801 | 25/12 | giro 2574: scene di vita: sorrisi e sguardi | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2802 | 25/12 | giro 2575: scene di vita: prova di chiusura e memoria | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2803 | 25/12 | giro 2576: staff in 3D: preparatore, personal trainer, mental coach | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2804 | 25/12 | giro 2577: staff: testi dei livelli | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2805 | 25/12 | giro 2578: investimenti: esultanza o disperazione in salotto | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2806 | 25/12 | giro 2579: secondo test di preparatore e personal trainer | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2810 | 25/12 | giro 2583: squadra sotto la curva dopo una vittoria importante o una sconfitta pesante | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2815 | 25/12 | giro 2588: il presidente parla alla squadra: brindisi di Natale | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2816 | 25/12 | giro 2589: il presidente: conforto nello spogliatoio | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2817 | 25/12 | giro 2590: il presidente: grazie a tavola a fine stagione | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2818 | 25/12 | giro 2591: il presidente: frasi legate all'obiettivo di agosto | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2819 | 25/12 | giro 2592: il presidente: visite distanziate | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2820 | 25/12 | giro 2593: regia: mai due scene speciali insieme | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2821 | 25/12 | giro 2594: 32 momenti rari che nascono dalla tua carriera | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2825 | 25/12 | giro 2598: citta' controllate sulle fonti | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2826 | 25/12 | giro 2599: citta' del club dietro il campetto della scuola calcio | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2827 | 25/12 | giro 2600: monumenti e mare di 19 citta' nell'ordine giusto | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2830 | 25/12 | giro 2603: aereo: luci blu con stelo e base | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2831 | 25/12 | giro 2604: spot: marchio nel quadro del telefono | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2832 | 25/12 | giro 2605: targhetta del nome sopra la testa di chi e' a terra | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2833 | 25/12 | giro 2606: aereo: marshaller e addetti di terra sul piazzale | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2834 | 25/12 | giro 2607: fisioterapia: mani sulla fascia del ghiaccio | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2835 | 25/12 | giro 2608: aereo: scaletta verso la porta e mezzo che non attraversa l'ala | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2841 | 25/12 | giro 2614: squadra sotto la curva: gambe e piedi alla partenza | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2850 | 25/12 | giro 2623: pullman che arriva allo stadio: autista e sottoscocca rifatti | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2851 | 25/12 | giro 2624: serata di beneficenza: microfono e braccia | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2852 | 25/12 | giro 2625: pullman scoperto della parata: passaruota, ruote, retro | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2891 | 25/12 | giro 2664: sul pullman della festa l'eroe ha il suo viso | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2898 | 25/12 | giro 2671: fiducia del mister con le cinque tacche anche nel Club | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

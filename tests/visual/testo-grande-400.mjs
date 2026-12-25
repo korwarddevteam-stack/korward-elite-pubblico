@@ -63,6 +63,10 @@ const _fl = (process.env.CPM_LARG || '').split(',').map(x => +x).filter(Boolean)
 const TAGLIE = _fl.length ? TAGLIE_TUTTE.filter(t => _fl.includes(t.w)) : TAGLIE_TUTTE;
 const SCHERMATE = [
   { id: 'home', nome: 'Home' }, { id: 'impostazioni', nome: 'Impostazioni' }, { id: 'carriera', nome: 'Carriera (dashboard)' },
+  /* [giro 2523 · PO-2750] le sotto-schede di Agente e Ufficio (giro 2466, 7.999.710), una schermata per sotto-scheda */
+  { id: 'agente-proc', nome: 'Agente · Procuratore', tab: 'agente', sub: 'Procuratore' }, { id: 'agente-contr', nome: 'Agente · Contratto', tab: 'agente', sub: 'Contratto' },
+  { id: 'agente-merc', nome: 'Agente · Mercato', tab: 'agente', sub: 'Mercato' }, { id: 'ufficio-conto', nome: 'Ufficio · Conto', tab: 'ufficio', sub: 'Conto' },
+  { id: 'ufficio-staff', nome: 'Ufficio · Staff', tab: 'ufficio', sub: 'Staff' }, { id: 'ufficio-prop', nome: 'Ufficio · Proprietà', tab: 'ufficio', sub: 'Proprietà' },
   { id: 'prepartita', nome: 'Pre-partita' }, { id: 'partita', nome: 'Partita (HUD)' }, { id: 'fine-partita', nome: 'Fine partita' },
 ];
 const _fs = (process.env.CPM_SCHERMATE || '').split(',').map(x => x.trim()).filter(Boolean);
@@ -249,7 +253,7 @@ if (vuole('home') || vuole('impostazioni')) {
   if (vuole('impostazioni')) { if (await premi(page, 'Opzioni')) await misuraTutte(page, SC('impostazioni')); else nonGiudicate.push('impostazioni: tasto Opzioni non trovato'); }
   await page.close();
 }
-if (vuole('carriera') || vuole('prepartita')) {
+if (vuole('carriera') || vuole('prepartita') || SCHERMATE.some(x => x.sub && vuole(x.id))) {
   const page = await apri(browser, port, { seme: SEME, tema: 'chiaro', rossi: [], save: SAVE }, '?cpmtest=1');
   await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 8000 }); } catch (_e) {}
@@ -258,6 +262,12 @@ if (vuole('carriera') || vuole('prepartita')) {
   else {
     await sleep(900); try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (_e) {} await sleep(400);
     if (vuole('carriera')) { await page.evaluate(() => window.__CPM_CAREER.goTab('dashboard')); await sleep(300); await misuraTutte(page, SC('carriera')); }
+    for (const x of SCHERMATE.filter(y => y.sub && vuole(y.id))) {/* [giro 2523] sotto-schede accese sul banco con __CPM_G2466 */
+      await page.evaluate(t => { window.__CPM_G2466 = 1; window.__CPM_CAREER.goTab(t); }, x.tab); await sleep(500);
+      const ok = await page.evaluate(l => { const b = [...document.querySelectorAll('[role=tab],button')].find(e => (e.textContent || '').replace(/\s+/g, ' ').trim().endsWith(l) && e.getBoundingClientRect().height > 0); if (!b) return false; b.click(); return true; }, x.sub);
+      await sleep(500); try { await page.evaluate(() => { const s = document.querySelector('.cpm-scroll'); if (s) s.scrollTop = 0; }); } catch (_e) {}
+      if (ok) await misuraTutte(page, x); else nonGiudicate.push(`${x.id}: sotto-scheda «${x.sub}» non trovata`);
+    }
     if (vuole('prepartita')) {
       /* stessa via di griglia-mobile (giro 138/145): il salvataggio di prova non ha una gara di lega alla settimana corrente,
          se ne inietta una contro un club della classifica e si apre la pre-partita con la via del giocatore */
