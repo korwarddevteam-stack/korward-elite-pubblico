@@ -627,5 +627,8 @@ Foto: `autografi-2346-prima-dopo.jpg`.
 Sonda `fluidita-2224` corretta: scarta gli scatti coperti dal velo nero (filtro CSS, invisibile nelle foto della tela) o da uno stacco di camera.
 Sospetti chiusi senza modifiche: spogliatoio (mani a 0,13 s sotto il velo; arresto a fine scena, a dissolvenza in corso da 0,9 s), autografi a 6,3 s (stacco), firma (cambio di posto a schermo nero),
 scuola calcio (saltello registrato a 0,77 s dentro la clip: prima e ultima chiave sono uguali). Galà e parata: nessuno scatto.
-Non corretto: fra le due firme il cartoncino torna bianco in un fotogramma, senza che lo si veda cambiare.
 Non girati: gate completo, partita-vera.
+
+## Giro 2347 · PO-2574 — Autografi: la dedica, poi la firma
+Alla ripresa del ciclo il cartoncino tornava bianco in un fotogramma, in mano all'eroe. Ora scrive la dedica, alza gli occhi verso il tifoso e comincia la firma sulla riga sotto.
+Nella scena (4,6 s) la seconda riga si vede solo cominciare. Guardiano `autografi-1719`: cartoncino cancellato 0 volte nel verde, 1 nel rosso `__CPM_NO_G2347`.

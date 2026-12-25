@@ -14189,14 +14189,17 @@ _capo1719(sk,q[0],0.10+0.42*e,W,0.30*e+(W.tifoso||0)*(1-e));
      Misurato (fluidita-2224): finita la firma la punta tornava all'inizio del foglio nel fotogramma in cui il ciclo ricomincia, e la mano saltava di
      7,8 cm. Ora torna a penna alzata, piano, fra 2,45 e 3,15 s del ciclo; anche il tremolio della scrittura si spegne. Rosso __CPM_NO_G2346. */
   const g46=!(typeof window!=='undefined'&&window.__CPM_NO_G2346),k46=g46?Math.min(1,Math.max(0,(g-2.45)/0.7)):0;
-  const u=Math.min(1,Math.max(0,(g-0.4)/1.9))*(1-k46*k46*(3-2*k46)),sx=-0.045+0.09*u+0.006*Math.sin(g*17)*(g46?e:1),sy=-0.045+0.010*Math.sin(g*11.3)*e;v[1].set(-sx,sy,0.003);const tip=F.localToWorld(v[1]);tip.y+=(1-e)*0.05*H;
+  const u=Math.min(1,Math.max(0,(g-0.4)/1.9))*(1-k46*k46*(3-2*k46)),sx=-0.045+0.09*u+0.006*Math.sin(g*17)*(g46?e:1),g47=!(typeof window!=='undefined'&&window.__CPM_NO_G2347),riga=g47?((t%6.4)<3.2?-0.028+0.036*k46*k46*(3-2*k46)*-1:-0.064+0.036*k46*k46*(3-2*k46)):-0.045,
+    /* [giro 2347 · PO-2574] LA DEDICA, POI LA FIRMA. Alla ripresa del ciclo il cartoncino tornava bianco in un fotogramma, in mano all'eroe. Ora la prima volta scrive
+       la dedica, alza gli occhi verso il tifoso e firma sulla riga sotto: niente si cancella finche' le due righe non sono piene. Rosso __CPM_NO_G2347. */
+    sy=riga+0.010*Math.sin(g*11.3)*e;v[1].set(-sx,sy,0.003);const tip=F.localToWorld(v[1]);tip.y+=(1-e)*0.05*H;
   W.tip=W.tip||new T.Vector3();W.tip.copy(tip);const sp=W.sp||(W.sp=new T.Vector3(0.0,0.09,-0.13));/* dal polso alla punta, corretto sotto con la misura */
   for(let k=0;k<2;k++){v[0].copy(sp).multiplyScalar(H).applyQuaternion(q[0]).add(W.tip);_mano1019(av,'r',v[0],[0.55,-0.42,0.72],[0.72,0.62,-0.2],[-0.75,-1,-0.25],true);_presa1019(av,'r',1);
     /* il pizzico fra pollice e indice sta 4 cm sopra la punta, lungo la penna */
     const P=sk.index_03_r.getWorldPosition(v[2]).lerp(sk.thumb_03_r.getWorldPosition(v[4]),0.5);v[4].copy(W.tip);v[4].y+=0.042*H;v[4].sub(P);v[4].applyQuaternion(q[1].copy(q[0]).invert()).multiplyScalar(1/H);if(k===0||v[4].length()>0.004)sp.addScaledVector(v[4],k?0.5:1);}
   const P=sk.index_03_r.getWorldPosition(v[2]).lerp(sk.thumb_03_r.getWorldPosition(v[4]),0.5);W.pizzico=+P.distanceTo(W.tip).toFixed(3);v[4].copy(P).sub(W.tip).normalize();if(_g2050())_penna1819(sk,W.tip,v[4]);/* [giro 2050] l'asta poggia nell'incavo fra pollice e indice, come nella firma del contratto */
   penna.visible=true;penna.position.copy(W.tip).addScaledVector(v[4],0.07);penna.quaternion.setFromUnitVectors(v[1].set(0,1,0),v[4]);
-  if(e>0.9){const cx=(sx/0.15+0.5)*128,cy=(0.5-sy/0.21)*180;if(W.pr&&g>W.pg){W.gc.strokeStyle='#16214f';W.gc.lineWidth=2.4;W.gc.beginPath();W.gc.moveTo(W.pr[0],W.pr[1]);W.gc.lineTo(cx,cy);W.gc.stroke();W.tx.needsUpdate=true;}W.pr=[cx,cy];}else{W.pr=null;if(W.pg>g){W.gc.fillStyle='#fdfcf7';W.gc.fillRect(0,84,128,96);W.tx.needsUpdate=true;}}W.pg=g;
+  if(e>0.9){const cx=(sx/0.15+0.5)*128,cy=(0.5-sy/0.21)*180;if(W.pr&&g>W.pg){W.gc.strokeStyle='#16214f';W.gc.lineWidth=2.4;W.gc.beginPath();W.gc.moveTo(W.pr[0],W.pr[1]);W.gc.lineTo(cx,cy);W.gc.stroke();W.tx.needsUpdate=true;}W.pr=[cx,cy];}else{W.pr=null;if(W.pg>g&&!(g47&&(t%6.4)>=3.2)){W.bianco2347=(W.bianco2347||0)+1;W.gc.fillStyle='#fdfcf7';W.gc.fillRect(0,84,128,96);W.tx.needsUpdate=true;}}W.pg=g;
 }catch(_e){W.err=String(_e&&_e.message||_e);}}
 /* [giro 1877 · PO-2104] AGLI AUTOGRAFI: il telefono stava per aria sopra il polso (attaccato con uno scarto fisso) e nella foto le braccia dell'eroe
    erano tese in orizzontale, come una T. Ora il telefono sta nel palmo, di traverso alle dita che lo stringono; i due tifosi accanto stanno piu' vicini
