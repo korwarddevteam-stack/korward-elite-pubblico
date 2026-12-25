@@ -44204,6 +44204,19 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               if(_c35&&/allungo582/.test(_c35.name||'')){const _u35=(+_a._gAct.time||0)/Math.max(1e-3,_c35.duration),_f35=_u35<0.24?1:(_u35<0.38?(0.38-_u35)/0.14:((_u35<0.70||(ballArcActive&&ballArcT<0.05))?0:Math.min(1,(_u35-0.70)/0.06))),_q35=Math.max(0,Math.min(1,((_a._spS||0)-0.6)/1.4));_t35=1-0.85*_f35*_q35*_q35*(3-2*_q35);}
               _a._w2335=(_a._w2335==null)?_t35:_a._w2335+(_t35-_a._w2335)*Math.min(1,dt*10);if(_a._w2335>0.999&&_t35===1)_a._w2335=1;_a._w89=_a._w2335;}
             if(_a._gAct)_a._gAct.weight=_a._gw*_a._gIn1591*_a._w89;
+            /* [giro 2617 PO-2844, rosso __CPM_NO_G2617] CHI CHIAMA PALLA O FA PRESSING CORRENDO FORTE MUOVE LE GAMBE ALLA SUA VELOCITA'. MISURATO
+               (partite vere semi 61-73, 2432 «ogni compito ha il suo gesto»): pressing582 e chiamata582 hanno per base la corsetta (jog ripetuto due
+               volte) giravano a un ritmo fisso, quello che adatta la clip alla finestra del gesto (misurato 2,42: 7,3 passi/s, sopra il tetto
+               _PASSI2208), a qualunque velocita' del corpo: a 3-4 u/s le gambe correvano il doppio del corpo (all'impazzata), a 9,5 u/s il piede
+               strisciava (seme 72 hl2 c6 chiamata). Ora la clip segue la velocita'
+               come la corsa (velocita' naturale della jog, tetto _PASSI2208) e, finche' il gesto e' voluto, dopo u 0,70 torna indietro di un ciclo
+               di corsa (meta' clip): le chiavi del gesto sono uguali fra u 0,20 e 0,72 e le gambe ritrovano la stessa fase, quindi il salto non si vede. */
+            if(_a._gAct&&!_a._isGk){const _c17=_a._gAct.getClip&&_a._gAct.getClip(),_n17=(_c17&&_c17.name)||'';
+              if(/(pressing|chiamata)582/.test(_n17)){if(!_a._v2617&&_a.run&&(_a.run===_a._runFwd||!_a._runFwd)&&(!_a._locoName||_a._locoName==='run'))_a._v2617=_passoNaturale7(_a)||0;
+                const _D17=_c17.duration/2,_v17=(_a._v2617||0)*(_a._h7||1),_ts17=_v17>0?clamp((_a._spS||0)/_v17,0.5,_PASSI2208*_D17/2):1;
+                if(!(typeof window!=='undefined'&&window.__CPM_NO_G2617)){if(_a._gName)_a._gAct.timeScale=_ts17;
+                  if(_a._gName&&_a._gAct.time>0.70*_c17.duration&&_a._gAct.time<0.98*_c17.duration)_a._gAct.time-=_D17;}
+                if(_a._gName&&_v17>0&&typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{const W=(window.__CPM_G2617=window.__CPM_G2617||{n:0,sc:0,max:0,v:0});const _sc=Math.abs((_a._spS||0)-_v17*Math.abs(_a._gAct.timeScale||0));W.n++;W.sc+=_sc;W.v+=(_a._spS||0);if(_sc>W.max)W.max=_sc;}catch(_e){}}/* testimone: scarto fra la velocita' del corpo e quella che le gambe della clip coprono (in tutti e due i versi: gambe troppo lente = il piede striscia, troppo svelte = gambe all'impazzata) */}}
             if(_ai===0&&typeof window!=='undefined'&&Array.isArray(window.__CPM_G664)&&sr.current._cad8T>0&&window.__CPM_G664.length<400){try{/* [giro 664 PO-848] testimone (solo banco): a ogni fotogramma della caduta, gesto montato, clip e pesi delle azioni vive, bacino e testa sopra la radice */
               const _r=_a.visualRoot||_a.root;if(_a._pel664===undefined){_a._pel664=_findBone904(_r,/(^|[^a-z])pelvis$|Hips$/i)||null;_a._tes664=_findBone904(_r,/(^|[^a-z])head$/i)||null;}
               const _ry=_a.root?_a.root.getWorldPosition(new THREE.Vector3()).y:0;const _yb=_a._pel664?new THREE.Vector3().setFromMatrixPosition(_a._pel664.matrixWorld).y-_ry:null,_yh=_a._tes664?new THREE.Vector3().setFromMatrixPosition(_a._tes664.matrixWorld).y-_ry:null;
