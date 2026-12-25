@@ -52,6 +52,10 @@ const SCENE = {
   sconfitta: ['Spogliatoio854', { club: CLUB, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'sconfitta' }],
   aereo: ['Aereo1348', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }],/* [giro scene fuori partita] */
   autografi: ['AutografiStage883', { club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 }],
+  nozze0: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 3, club: CLUB, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], life: { stage: 'sposato', name: 'Giulia', since: { s: 6, w: 1 } } } }],
+  nozze1: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 3, club: CLUB, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], life: { stage: 'sposato', name: 'Elena', since: { s: 6, w: 1 } } } }],
+  nozze2: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 3, club: CLUB, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], beni24: ['casamare'], life: { stage: 'sposato', name: 'Giulia', since: { s: 6, w: 1 } } } }],
+  nozze3: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 5, club: CLUB, famiglia: { padre: { nome: 'Sergio Ferrante' } }, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], life: { stage: 'sposato', name: 'Chiara', since: { s: 6, w: 1 } } } }],
   mare0: ['CasaMareStage2570', { player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, jerseyNum: 9, club: CLUB, } }],
   mare1: ['CasaMareStage2570', { player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, jerseyNum: 9, club: CLUB, life: { stage: 'coppia', name: 'Giulia', since: { s: 4, w: 3 } } } }],
   mare2: ['CasaMareStage2570', { player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, jerseyNum: 9, club: CLUB, life: { stage: 'genitore', name: 'Giulia', since: { s: 6, w: 1 } } } }],
